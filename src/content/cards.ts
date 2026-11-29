@@ -204,6 +204,18 @@ export const cards = [
     "blurb": "Khi đã biết thêm một dữ kiện, mẫu số không còn là mẫu lúc đầu.",
     "blurbEn": "Once one more fact is known, the denominator is no longer the original sample.",
     "questions": 13
+  },
+  {
+    "id": "thong-ke",
+    "n": "15",
+    "stream": "chance",
+    "grade": "12",
+    "status": "stub",
+    "title": "Thống kê mô tả",
+    "titleEn": "Descriptive statistics",
+    "blurb": "Trung bình, phương sai, bảng tương quan và hệ trục tọa độ.",
+    "blurbEn": "Mean, variance, correlation tables and coordinate systems.",
+    "questions": 12
   }
 ] as const satisfies readonly Card[];
 
