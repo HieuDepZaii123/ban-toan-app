@@ -18,6 +18,7 @@ import { triangleLesson, triangleQuestions } from "../src/content/triangle.ts";
 import { trigLesson, trigQuestions } from "../src/content/trig.ts";
 import type { Lesson, Question } from "../src/content/types.ts";
 import { vectorLesson, vectorQuestions } from "../src/content/vector.ts";
+import { thongKeLesson, thongKeQuestions } from "../src/content/thong-ke.ts";
 import { analyticConceptQuestions } from "../src/content/vary/concept/analytic.ts";
 import { comboConceptQuestions } from "../src/content/vary/concept/combo.ts";
 import { derivativeConceptQuestions } from "../src/content/vary/concept/derivative.ts";
@@ -46,6 +47,8 @@ import { surveyDssQuestions } from "../src/content/vary/dss/survey.ts";
 import { triangleDssQuestions } from "../src/content/vary/dss/triangle.ts";
 import { trigDssQuestions } from "../src/content/vary/dss/trig.ts";
 import { vectorDssQuestions } from "../src/content/vary/dss/vector.ts";
+import { thongKeConceptQuestions } from "../src/content/vary/concept/thong-ke.ts";
+import { thongKeDssQuestions } from "../src/content/vary/dss/thong-ke.ts";
 
 const banks = {
   quadratic: { lesson: quadraticLesson, questions: [...quadraticQuestions, ...quadraticConceptQuestions, ...quadraticDssQuestions] },
@@ -62,6 +65,7 @@ const banks = {
   triangle: { lesson: triangleLesson, questions: [...triangleQuestions, ...triangleConceptQuestions, ...triangleDssQuestions] },
   combo: { lesson: comboLesson, questions: [...comboQuestions, ...comboConceptQuestions, ...comboDssQuestions] },
   probability: { lesson: probabilityLesson, questions: [...probabilityQuestions, ...probabilityConceptQuestions, ...probabilityDssQuestions] },
+  "thong-ke": { lesson: thongKeLesson, questions: [...thongKeQuestions, ...thongKeConceptQuestions, ...thongKeDssQuestions] },
 } satisfies Record<CardId, { lesson: Lesson; questions: Question[] }>;
 
 function isSheet(id: string): id is CardId {

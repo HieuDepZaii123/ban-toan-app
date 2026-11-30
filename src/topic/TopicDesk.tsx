@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState, type ComponentType } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState, type ComponentType } from "react";
 import type { CardId } from "../content/cards.ts";
 import { streamName, topicById } from "../content/catalog.ts";
 import { loadTopic } from "../content/loadTopic.ts";
@@ -8,6 +8,7 @@ import { A } from "../lib/route.tsx";
 import { useRoute } from "../lib/useRoute.ts";
 import { setLast, toggleThink, useSlice, EMPTY_THINK } from "../lib/store.ts";
 import { t } from "../lib/text.ts";
+import { fold } from "../lib/text.ts";
 import { MathText } from "../ui/MathText.tsx";
 import { SiteHeader } from "../ui/SiteHeader.tsx";
 import { SiteFooter } from "../ui/SiteFooter.tsx";
@@ -38,6 +39,7 @@ const VectorLab = lazy(() => import("../labs/VectorLab.tsx").then((mod) => ({ de
 const AnalyticLab = lazy(() => import("../labs/AnalyticLab.tsx").then((mod) => ({ default: mod.AnalyticLab })));
 const ShapeLab = lazy(() => import("../labs/ShapeLab.tsx").then((mod) => ({ default: mod.ShapeLab })));
 const ComboLab = lazy(() => import("../labs/ComboLab.tsx").then((mod) => ({ default: mod.ComboLab })));
+const ThongKeLab = lazy(() => import("../labs/ThongKeLab.tsx").then((mod) => ({ default: mod.ThongKeLab })));
 
 type Loaded = { id: string; lesson: Lesson | null; questions: Question[]; vary: Vary[]; failed: boolean };
 
@@ -56,6 +58,7 @@ const labs = {
   triangle: ShapeLab,
   combo: ComboLab,
   probability: ProbabilityLab,
+  "thong-ke": ThongKeLab,
 } satisfies Record<CardId, ComponentType>;
 
 function isCardId(id: string): id is CardId {
@@ -70,6 +73,7 @@ export function TopicDesk({ id }: { id: string }) {
   const tab = tabParam === "lam" || tabParam === "so" || tabParam === "nc" ? tabParam : "hoc";
   const [pack, setPack] = useState<Loaded | null>(null);
   const [focus, setFocus] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
     if (topic) setLast(topic.id);
@@ -100,6 +104,21 @@ export function TopicDesk({ id }: { id: string }) {
     document.title = `${lang === "en" ? topic.titleEn : topic.title} · Bàn Toán`;
   }, [topic, lang]);
 
+  const ready = pack?.id === topic?.id ? pack : null;
+  const lesson = ready?.lesson ?? null;
+  const questions = ready?.questions ?? [];
+  const vary = ready?.vary ?? [];
+  const foldedQuery = fold(searchQuery.trim());
+  const matches = useMemo(
+    () =>
+      questions.filter((q) => {
+        const hay = fold(`${q.prompt} ${q.promptEn} ${q.hint} ${q.hintEn}`);
+        return foldedQuery === "" || hay.includes(foldedQuery);
+      }),
+    [questions, foldedQuery]
+  );
+  const Lab = topic && isCardId(topic.id) ? labs[topic.id] : null;
+
   if (!topic) {
     return (
       <div className="desk">
@@ -110,12 +129,6 @@ export function TopicDesk({ id }: { id: string }) {
       </div>
     );
   }
-
-  const ready = pack?.id === topic.id ? pack : null;
-  const lesson = ready?.lesson ?? null;
-  const questions = ready?.questions ?? [];
-  const vary = ready?.vary ?? [];
-  const Lab = isCardId(topic.id) ? labs[topic.id] : null;
 
   return (
     <div className={`desk${focus ? " is-focus" : ""}`}>
@@ -196,7 +209,36 @@ export function TopicDesk({ id }: { id: string }) {
           ) : ready.failed ? (
             <p className="empty">{t(lang, "Không mở được nội dung tờ này.", "This sheet's contents did not open.")}</p>
           ) : questions.length > 0 ? (
-            <Practice key={topic.id} topicId={topic.id} questions={questions} vary={vary} />
+            <>
+              <div className="topic-search">
+                <label className="lecture-note">
+                  {t(lang, "Tìm câu trong tờ", "Search questions in this sheet")}
+                  <input
+                    value={searchQuery}
+                    onChange={(event) => setSearchQuery(event.target.value)}
+                    placeholder={t(lang, "Từ khóa trong câu hỏi hoặc gợi ý", "Keyword in the question or hint")}
+                    aria-label={t(lang, "Tìm câu hỏi", "Search questions")}
+                  />
+                </label>
+                {searchQuery.trim() !== "" ? (
+                  <ul className="search-results">
+                    {matches.map((q) => (
+                      <li key={q.id}>
+                        <A href={`/t/${topic.id}?tab=lam&q=${q.id}`}>
+                          <MathText text={lang === "en" ? q.promptEn : q.prompt} />
+                        </A>
+                      </li>
+                    ))}
+                    {matches.length === 0 ? (
+                      <p className="empty">{t(lang, "Không tìm thấy câu nào.", "No matching questions.")}</p>
+                    ) : null}
+                  </ul>
+                ) : null}
+              </div>
+              {searchQuery.trim() === "" ? (
+                <Practice key={topic.id} topicId={topic.id} questions={questions} vary={vary} />
+              ) : null}
+            </>
           ) : (
             <div className="stub-stage" role="note">
               <b>{t(lang, "Đề đang soạn", "Questions still being written")}</b>

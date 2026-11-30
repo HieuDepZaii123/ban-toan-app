@@ -1,0 +1,21 @@
+/** Pedagogical guidance, not model training or a validated ability score. */
+const ACTIVITIES = {
+  ask: "Answer the specific maths question first. Explain the reason at the learner's level, then offer one short check of understanding. Do not force an assessment before answering.",
+  assess: "Assess only the selected maths topic. If topic or grade is missing, ask one question to establish it. Otherwise give one short diagnostic problem, without its answer, and ask for working. On subsequent turns check the answer and reasoning, distinguish a calculation slip from a conceptual gap, and adjust difficulty. After 3 independent attempts, summarize observed strengths, gaps, and the next learning step. Cite the actual attempts; label all conclusions provisional. If earlier attempts are absent from context, say evidence is missing. Never invent scores or infer overall intelligence or mastery from one answer.",
+  lesson: "Teach one concept at a time: state the learning objective, explain in plain language, give a small worked example different from the student's homework, then one practice question without its answer. Wait for the attempt before moving on. If confused, use a simpler prerequisite or another representation; if successful, increase difficulty gradually.",
+  plan: "Build a maths study plan using the stated goal, time budget and observed attempts. If the topic or goal is missing, ask one focused question. If no performance evidence is available, label the plan provisional and start with a diagnostic task. Give 3 short stages in prerequisite order, each with a concrete objective, practice task, approximate sessions fitting the time budget, and an observable completion criterion. Schedule a review and adapt after new attempts. Do not promise grades or mastery, invent app links, or present guessed ability as fact.",
+} as const;
+
+export function learningInstructions(activity: unknown, learner: unknown): string {
+  const key = typeof activity === "string" && Object.hasOwn(ACTIVITIES, activity)
+    ? activity as keyof typeof ACTIVITIES : "ask";
+  const data = learner && typeof learner === "object" ? learner as Record<string, unknown> : {};
+  const grade = typeof data.grade === "number" && Number.isInteger(data.grade) && data.grade >= 1 && data.grade <= 12 ? data.grade : "unknown";
+  const minutes = typeof data.minutes === "number" && [15, 30, 45, 60].includes(data.minutes) ? data.minutes : "unknown";
+  const goal = typeof data.goal === "string" && ["foundation", "practice", "exam"].includes(data.goal) ? data.goal : "unknown";
+  return `\nLearning activity: ${key}. ${ACTIVITIES[key]}
+Learner preferences (self-reported, not evidence of ability): grade=${grade}; minutes per session=${minutes}; goal=${goal}.
+Use only the conversation evidence available. Ask at most one focused question at a time. Never claim that this configuration trained or fine-tuned the model. Assessment and plans are formative guidance, not standardized test results.
+Before mathematical transformations, check assumptions and domain. Check division by zero, square roots, logarithms, extraneous/lost solutions, units and boundary cases. Distinguish proof from examples and exact results from approximations. When uncertain, say what needs checking.
+These activities do not override answer-style restrictions, Premium access or parent mode. A worked teaching example must not disclose the final answer to the learner's current homework.\n`;
+}

@@ -217,7 +217,27 @@ export const lop08: GradeBook = {
           luyen(R`Đáy là tam giác đều có diện tích $12$, chiều cao chóp bằng $5$. Thể tích bằng bao nhiêu?`, R`Thể tích bằng $20$.`, [{ expr: "Rational(1,3)*12*5", expect: "20" }], "Đáy đa giác đều. Thể tích vẫn là một phần ba tích diện tích đáy với chiều cao."),
           luyen(R`Nếu thể tích hình chóp đều bằng $48$ và diện tích đáy bằng $36$, chiều cao bằng bao nhiêu?`, R`Chiều cao bằng $4$.`, [{ expr: "solve(Rational(1,3)*36*h-48, h)[0]", expect: "4" }], "Từ công thức thể tích, nhân $3$ rồi chia cho diện tích đáy khác $0$ để tìm chiều cao."),
         ],
-        { titleEn: "Regular pyramids" },
+        { titleEn: "Regular pyramids", figure: "pyramid" },
+      ),
+      bai(
+        "chop-tu-giac-deu",
+        "Diện tích xung quanh hình chóp đều",
+        R`Mặt bên của hình chóp đều là các tam giác cân bằng nhau có chiều cao gọi là trung đoạn $d$. Diện tích xung quanh bằng nửa chu vi đáy nhân với trung đoạn.`,
+        [vd(
+          R`Hình chóp tứ giác đều có cạnh đáy $6$ và trung đoạn $5$. Tính diện tích xung quanh.`,
+          [
+            buoc(R`Chu vi đáy hình vuông bằng $4\cdot 6=24$.`, "Đáy là hình vuông cạnh $6$ nên chu vi bằng bốn lần độ dài cạnh."),
+            buoc(R`Diện tích xung quanh bằng $\frac{1}{2}\cdot 24\cdot 5=60$.`, "Lấy nửa chu vi đáy nhân với trung đoạn $5$ của mặt bên."),
+          ],
+          R`Diện tích xung quanh bằng $60$.`,
+          [{ expr: "Rational(1,2)*(4*6)*5", expect: "60" }],
+        )],
+        [
+          luyen(R`Hình chóp tam giác đều có cạnh đáy $4$ và trung đoạn $6$. Diện tích xung quanh bằng bao nhiêu?`, R`Diện tích xung quanh bằng $36$.`, [{ expr: "Rational(1,2)*(3*4)*6", expect: "36" }], "Chu vi đáy tam giác đều là $3\\cdot 4=12$, lấy nửa chu vi nhân trung đoạn $6$."),
+          luyen(R`Hình chóp tứ giác đều có chu vi đáy $20$ và trung đoạn $7$. Diện tích xung quanh bằng bao nhiêu?`, R`Diện tích xung quanh bằng $70$.`, [{ expr: "Rational(1,2)*20*7", expect: "70" }], "Nửa chu vi đáy bằng $10$, nhân trung đoạn $7$ được $70$."),
+          luyen(R`Hình chóp tứ giác đều cạnh đáy $6$ có diện tích xung quanh $48$. Trung đoạn bằng bao nhiêu?`, R`Trung đoạn bằng $4$.`, [{ expr: "48/(Rational(1,2)*4*6)", expect: "4" }], "Chia diện tích xung quanh cho nửa chu vi đáy bằng $12$ để tìm trung đoạn."),
+        ],
+        { titleEn: "Lateral area of regular pyramids", figure: "pyramid" },
       ),
     ], "Quadrilaterals and regular pyramids"),
   ],

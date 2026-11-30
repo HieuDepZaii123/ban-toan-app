@@ -106,6 +106,10 @@ export function ChatPanel({ onClose }: { onClose: () => void }) {
   });
   const [localLeft, setLocalLeft] = useState(() => Math.max(0, LOCAL_LIMIT - usedToday()));
   const [tutorMode, setTutorMode] = useState<TutorMode>("hint");
+  const [activity, setActivity] = useState("ask");
+  const [grade, setGrade] = useState("");
+  const [goal, setGoal] = useState("foundation");
+  const [minutes, setMinutes] = useState(30);
   const [photo, setPhoto] = useState<string | null>(null);
   const [studio, setStudio] = useState<StudioStart | null>(null);
   /** Small copies of photos sent this session, shown in the log (not saved: photos stay off the device's storage). */
@@ -228,6 +232,8 @@ export function ChatPanel({ onClose }: { onClose: () => void }) {
             topic: studying?.id ?? "",
             device: deviceId(),
             mode: sentMode,
+            activity,
+            learner: { grade: grade ? Number(grade) : undefined, goal, minutes },
             parent: parentModeOn(),
             ...(attached ? { image: attached } : {}),
           }),
@@ -289,6 +295,36 @@ export function ChatPanel({ onClose }: { onClose: () => void }) {
         {meta.premium ? null : <A href="/nang-cap" className={outOfQuestions ? "pay-btn" : undefined}>{outOfQuestions ? t(lang, "Xem Premium", "See Premium") : t(lang, "Nâng cấp", "Upgrade")}</A>}
       </p>
       {studying ? <p className="chat-context">{t(lang, `Đang học: ${studying.title}`, `Studying: ${studying.title}`)}</p> : null}
+      <details className="chat-learning">
+        <summary>{t(lang, "Gia sư cá nhân · chọn cách học", "Personal tutor · choose how to learn")}</summary>
+        <label>{t(lang, "Cách học", "Learning activity")}
+          <select value={activity} disabled={busy} onChange={(event) => setActivity(event.target.value)}>
+            <option value="ask">{t(lang, "Trả lời câu hỏi", "Questions and answers")}</option>
+            <option value="assess">{t(lang, "Đánh giá khả năng", "Assess understanding")}</option>
+            <option value="lesson">{t(lang, "Giảng bài", "Teach a lesson")}</option>
+            <option value="plan">{t(lang, "Lộ trình phù hợp", "Personal study plan")}</option>
+          </select>
+        </label>
+        <label>{t(lang, "Lớp", "Grade")}
+          <select value={grade} disabled={busy} onChange={(event) => setGrade(event.target.value)}>
+            <option value="">{t(lang, "Chưa chọn", "Not selected")}</option>
+            {Array.from({ length: 12 }, (_, i) => <option key={i + 1} value={i + 1}>{i + 1}</option>)}
+          </select>
+        </label>
+        <label>{t(lang, "Mục tiêu", "Goal")}
+          <select value={goal} disabled={busy} onChange={(event) => setGoal(event.target.value)}>
+            <option value="foundation">{t(lang, "Củng cố nền tảng", "Build foundations")}</option>
+            <option value="practice">{t(lang, "Luyện tập", "Practice")}</option>
+            <option value="exam">{t(lang, "Ôn thi", "Prepare for an exam")}</option>
+          </select>
+        </label>
+        <label>{t(lang, "Phút mỗi buổi", "Minutes per session")}
+          <select value={minutes} disabled={busy} onChange={(event) => setMinutes(Number(event.target.value))}>
+            {[15, 30, 45, 60].map((n) => <option key={n} value={n}>{n}</option>)}
+          </select>
+        </label>
+        <p>{t(lang, "Nhập chủ đề hoặc bài làm rồi gửi. Đánh giá dựa trên bài bạn đã làm, chỉ mang tính định hướng. Các lựa chọn áp dụng khi dùng AI của ứng dụng và giữ đến khi đóng khung chat.", "Enter a topic or your working, then send. Assessment uses your attempts and is provisional. These choices apply to the app's AI and last until this panel closes.")}</p>
+      </details>
       <div className="chat-log" ref={scroller} aria-live="polite">
         {turns.length === 0 ? (
           <p className="chat-note">{t(lang, "Đưa bài toán, mình nêu tư duy giải rồi gợi ý từng bước. Câu hỏi được gửi tới nhà cung cấp AI bên ngoài, nên đừng ghi tên, địa chỉ hay số điện thoại. ", "Send a maths problem and I will show the solution thinking, then hint the steps. Questions go to an outside AI provider, so do not include names, addresses or phone numbers. ")}<A href="/chinh-sach">{t(lang, "Chính sách", "Policy")}</A></p>
@@ -304,6 +340,7 @@ export function ChatPanel({ onClose }: { onClose: () => void }) {
           </article>
         ))}
         {busy ? <p className="chat-typing">{t(lang, "Đang soạn…", "Typing…")}</p> : null}
+        {meta.mode === "demo" ? <p className="chat-note">{t(lang, "Đang dùng câu trả lời mẫu; chưa đánh giá hay cá nhân hóa bằng AI.", "Sample replies only; AI assessment and personalization are not active.")}</p> : null}
         {note ? <p className="chat-note" role="status">{note}</p> : null}
         {premiumAsk ? (
           <p className="chat-note" role="status">

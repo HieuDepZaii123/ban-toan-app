@@ -13,8 +13,9 @@ import { triangleDang } from "./triangle.ts";
 import { trigDang } from "./trig.ts";
 import type { Check, TopicDang } from "./types.ts";
 import { vectorDang } from "./vector.ts";
+import { thongKeDang } from "./thong-ke.ts";
 
-/** All fourteen topics at once, for tests and tools. Pages load one topic through load.ts. */
+/** All topics at once, for tests and tools. Pages load one topic through load.ts. */
 export const allDang: TopicDang[] = [
   derivativeDang,
   surveyDang,
@@ -30,6 +31,7 @@ export const allDang: TopicDang[] = [
   triangleDang,
   quadraticDang,
   ineqDang,
+  thongKeDang,
 ];
 
 function take(found: Check[], item: { check?: Check; checks?: Check[] }): void {

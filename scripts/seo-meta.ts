@@ -1,0 +1,65 @@
+export const SITE_TITLE = "Bàn Toán — Toán lớp 1–12, chuyên đề và lời giải";
+export const SITE_DESCRIPTION = "Học toán lớp 1–12 qua bài học có ví dụ, hình tương tác, bài luyện và lời giải từng bước.";
+
+export function resolveSeoSiteUrl(): URL | null {
+  const configured = process.env.SEO_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : undefined);
+  if (!configured) {
+    if (process.env.VERCEL === "1") {
+      throw new Error("Set SEO_SITE_URL or VERCEL_PROJECT_PRODUCTION_URL to build canonical URLs.");
+    }
+    return null;
+  }
+  const parsed = new URL(configured);
+  if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+    throw new Error("SEO_SITE_URL must use http or https.");
+  }
+  return new URL(parsed.origin);
+}
+
+function escapeHtml(value: string): string {
+  return value.replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  })[char]!);
+}
+
+export function renderSeoHead({
+  title,
+  description,
+  path,
+  siteUrl,
+  noindex = false,
+  article = false,
+}: {
+  title: string;
+  description: string;
+  path: string;
+  siteUrl: URL | null;
+  noindex?: boolean;
+  article?: boolean;
+}): string {
+  const canonical = siteUrl ? new URL(path, siteUrl).href : "";
+  const imageUrl = siteUrl ? new URL("/icon-512.png", siteUrl).href : "";
+  return [
+    `<meta name="description" content="${escapeHtml(description)}" />`,
+    `<title>${escapeHtml(title)}</title>`,
+    canonical ? `<link rel="canonical" href="${escapeHtml(canonical)}" />` : "",
+    noindex ? '<meta name="robots" content="noindex,follow" />' : "",
+    `<meta property="og:type" content="${article ? "article" : "website"}" />`,
+    `<meta property="og:title" content="${escapeHtml(title)}" />`,
+    `<meta property="og:description" content="${escapeHtml(description)}" />`,
+    canonical ? `<meta property="og:url" content="${escapeHtml(canonical)}" />` : "",
+    imageUrl ? `<meta property="og:image" content="${escapeHtml(imageUrl)}" />` : "",
+    canonical ? '<meta property="og:image:width" content="512" />' : "",
+    canonical ? '<meta property="og:image:height" content="512" />' : "",
+    '<meta name="twitter:card" content="summary" />',
+    `<meta name="twitter:title" content="${escapeHtml(title)}" />`,
+    `<meta name="twitter:description" content="${escapeHtml(description)}" />`,
+  ].filter(Boolean).join("\n    ");
+}

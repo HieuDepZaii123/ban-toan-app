@@ -1,6 +1,13 @@
 /** Kiến thức lớp 1–12 theo chương trình GDPT 2018. */
 
-export type FigureKind = "count" | "segment" | "angle" | "triangle" | "rect" | "circle" | "bar";
+export type FigureKind = 
+  | "count" | "segment" | "angle" | "triangle" | "rect" | "circle" | "bar"
+  | "cube"       // khối lập phương (cube)
+  | "prism"      // prisma chóp/lăng
+  | "pyramid"    // hình chóp
+  | "sphere"     // cầu tròn
+  | "cylinder"   // hình trụ
+  | "cone";      // hìnhCone
 
 export type GradeCheck = { expr: string; expect: string };
 

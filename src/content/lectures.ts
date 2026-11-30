@@ -75,6 +75,10 @@ export const lectures: Record<CardId, [LectureVideo, LectureVideo]> = {
     { slot: "probability-basic", youtubeId: "", title: "Xác suất là số ca thuận trên số ca còn", level: "basic" },
     { slot: "probability-exam", youtubeId: "", title: "Xác suất có điều kiện và Bayes", level: "exam" },
   ],
+  "thong-ke": [
+    { slot: "thong-ke-basic", youtubeId: "", title: "Trung bình, phương sai và độ phân tán", level: "basic" },
+    { slot: "thong-ke-exam", youtubeId: "", title: "Tương quan Pearson và hệ trục Oxy", level: "exam" },
+  ],
 };
 
 /** Bài giảng các mảng Khoa học — cùng kiểu id với Toán. */
@@ -98,6 +102,10 @@ export const scienceLectures: Record<ScienceId, [LectureVideo, LectureVideo]> = 
   hoa: [
     { slot: "hoa-basic", youtubeId: "", title: "Lượng chất n = m/M", level: "basic" },
     { slot: "hoa-exam", youtubeId: "", title: "Nồng độ mol và pH", level: "exam" },
+  ],
+  "thong-ke": [
+    { slot: "thong-ke-science-basic", youtubeId: "", title: "Trung bình và phương sai trong dữ liệu", level: "basic" },
+    { slot: "thong-ke-science-exam", youtubeId: "", title: "Tương quan và hệ trục trong thí nghiệm", level: "exam" },
   ],
 };
 

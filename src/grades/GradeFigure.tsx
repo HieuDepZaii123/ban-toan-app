@@ -8,6 +8,12 @@ const LABEL: Record<FigureKind, string> = {
   rect: "Một hình chữ nhật",
   circle: "Một hình tròn",
   bar: "Ba cột cao dần",
+  cube: "Khối lập phương",
+  prism: "Prisma chóp/lăng",
+  pyramid: "Hình chóp",
+  sphere: "Cầu tròn",
+  cylinder: "Hình trụ",
+  cone: "HìnhCone",
 };
 
 export function GradeFigure({ kind }: { kind: FigureKind }) {
@@ -20,6 +26,12 @@ export function GradeFigure({ kind }: { kind: FigureKind }) {
       {kind === "rect" ? <Rect /> : null}
       {kind === "circle" ? <CircleMark /> : null}
       {kind === "bar" ? <Bars /> : null}
+      {kind === "cube" ? <Cube /> : null}
+      {kind === "prism" ? <Prism /> : null}
+      {kind === "pyramid" ? <Pyramid /> : null}
+      {kind === "sphere" ? <Sphere /> : null}
+      {kind === "cylinder" ? <Cylinder /> : null}
+      {kind === "cone" ? <Cone /> : null}
     </svg>
   );
 }
@@ -71,6 +83,95 @@ function Bars() {
       <rect x="28" y="48" width="24" height="24" className="grade-ink" />
       <rect x="68" y="32" width="24" height="40" className="grade-ink" />
       <rect x="108" y="16" width="24" height="56" className="grade-ink" />
+    </>
+  );
+}
+
+function Cube() {
+  return (
+    <>
+      {/* Bán kết (front face) */}
+      <rect x="24" y="16" width="80" height="48" className="grade-stroke" fill="none" />
+      <rect x="28" y="20" width="72" height="40" className="grade-ink" />
+      {/* Hòn dưới (bottom face) */}
+      <line x1="24" y1="64" x2="104" y2="64" className="grade-stroke" />
+      <line x1="28" y1="68" x2="72" y2="68" className="grade-ink" />
+      <line x1="104" y1="68" x2="108" y2="68" className="grade-ink" />
+      {/* cạnh đứng */}
+      <line x1="24" y1="16" x2="24" y2="64" className="grade-stroke" />
+      <line x1="104" y1="16" x2="104" y2="64" className="grade-stroke" />
+      {/* Hòn trên (top face) */}
+      <line x1="28" y1="20" x2="72" y2="20" className="grade-ink" />
+      <line x1="108" y1="20" x2="72" y2="20" className="grade-ink" />
+    </>
+  );
+}
+
+function Prism() {
+  return (
+    <>
+      {/* Hòn dưới */}
+      <polygon points="24,64 104,64 108,48 28,48" className="grade-stroke" fill="none" />
+      <polygon points="28,48 72,48 76,32 28,32" className="grade-ink" fill="none" />
+      {/* Hòn trên */}
+      <polygon points="24,24 104,24 108,8 28,8" className="grade-stroke" fill="none" />
+      <polygon points="28,8 72,8 76,24 28,24" className="grade-ink" fill="none" />
+      {/* Cạnh đứng */}
+      <line x1="24" y1="24" x2="24" y2="64" className="grade-stroke" />
+      <line x1="104" y1="24" x2="104" y2="64" className="grade-stroke" />
+      <line x1="108" y1="48" x2="108" y2="8" className="grade-stroke" />
+      <line x1="28" y1="32" x2="28" y2="8" className="grade-stroke" />
+    </>
+  );
+}
+
+function Pyramid() {
+  return (
+    <>
+      {/* Kim nền vuông */}
+      <polygon points="28,48 72,48 72,28 28,28" className="grade-stroke" fill="none" />
+      {/* Tam giác bên ngửa */}
+      <polygon points="28,28 72,28 72,48" className="grade-stroke" fill="none" />
+      {/* Cạnh đứng */}
+      <line x1="28" y1="28" x2="28" y2="48" className="grade-stroke" />
+      <line x1="72" y1="28" x2="72" y2="48" className="grade-stroke" />
+    </>
+  );
+}
+
+function Sphere() {
+  return (
+    <>
+      <circle cx="80" cy="44" r="28" className="grade-stroke" fill="none" />
+      <circle cx="80" cy="44" r="20" className="grade-ink" />
+    </>
+  );
+}
+
+function Cylinder() {
+  return (
+    <>
+      {/* Bán trên */}
+      <ellipse cx="80" cy="8" rx="24" ry="8" className="grade-stroke" fill="none" />
+      <ellipse cx="80" cy="8" rx="20" ry="6" className="grade-ink" />
+      {/* Bán dưới */}
+      <ellipse cx="80" cy="64" rx="24" ry="8" className="grade-stroke" fill="none" />
+      <ellipse cx="80" cy="64" rx="20" ry="6" className="grade-ink" />
+      {/* Cạnh đứng */}
+      <line x1="56" y1="8" x2="56" y2="64" className="grade-stroke" />
+      <line x1="104" y1="8" x2="104" y2="64" className="grade-stroke" />
+    </>
+  );
+}
+
+function Cone() {
+  return (
+    <>
+      {/* Tròn đáy */}
+      <circle cx="80" cy="64" r="20" className="grade-ink" />
+      {/* Hình chóp */}
+      <polygon points="80,24 56,64 104,64" className="grade-stroke" fill="none" />
+      <line x1="80" y1="24" x2="80" y2="64" className="grade-stroke" />
     </>
   );
 }

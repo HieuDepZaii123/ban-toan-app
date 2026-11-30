@@ -75,6 +75,12 @@ const loaders = {
     questions: [...sheet.probabilityQuestions, ...concept.probabilityConceptQuestions, ...dss.probabilityDssQuestions],
     vary: [...vary.probabilityVary(sheet.probabilityQuestions), ...concept.probabilityConceptVary, ...dss.probabilityDssVary],
   })),
+  "thong-ke": () => Promise.all([import("./thong-ke.ts"), import("./vary/thong-ke.ts"), import("./vary/concept/thong-ke.ts"), import("./vary/dss/thong-ke.ts")]).then(([sheet, vary, concept, dss]) => ({
+    lesson: sheet.thongKeLesson,
+    questions: [...sheet.thongKeQuestions, ...concept.thongKeConceptQuestions, ...dss.thongKeDssQuestions],
+    vary: [...vary.thongKeVary(sheet.thongKeQuestions), ...concept.thongKeConceptVary, ...dss.thongKeDssVary],
+  })),
+
 } satisfies Record<CardId, () => Promise<TopicPack>>;
 
 function isCardId(id: string): id is CardId {
