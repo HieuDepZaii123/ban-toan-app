@@ -1723,3 +1723,8 @@ html[data-lamp="on"] body::before {
 .report-meter span { display: block; height: 100%; background: var(--accent); }
 .report-meter .is-right { background: var(--ok); }
 .report-count { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+.chat-learning { padding: 8px 14px; border-bottom: 1px solid var(--line); max-height: 35vh; overflow-y: auto; }
+.chat-learning summary { cursor: pointer; font-weight: 600; }
+.chat-learning label { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-top: 8px; }
+.chat-learning select { max-width: 100%; min-height: 36px; color: var(--ink); background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; padding: 4px; }
+.chat-learning p { font-size: .8rem; margin: 8px 0 0; }

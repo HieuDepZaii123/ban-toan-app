@@ -39,6 +39,7 @@ const VectorLab = lazy(() => import("../labs/VectorLab.tsx").then((mod) => ({ de
 const AnalyticLab = lazy(() => import("../labs/AnalyticLab.tsx").then((mod) => ({ default: mod.AnalyticLab })));
 const ShapeLab = lazy(() => import("../labs/ShapeLab.tsx").then((mod) => ({ default: mod.ShapeLab })));
 const ComboLab = lazy(() => import("../labs/ComboLab.tsx").then((mod) => ({ default: mod.ComboLab })));
+const ThongKeLab = lazy(() => import("../labs/ThongKeLab.tsx").then((mod) => ({ default: mod.ThongKeLab })));
 
 type Loaded = { id: string; lesson: Lesson | null; questions: Question[]; vary: Vary[]; failed: boolean };
 
@@ -57,6 +58,7 @@ const labs = {
   triangle: ShapeLab,
   combo: ComboLab,
   probability: ProbabilityLab,
+  "thong-ke": ThongKeLab,
 } satisfies Record<CardId, ComponentType>;
 
 function isCardId(id: string): id is CardId {
@@ -102,18 +104,7 @@ export function TopicDesk({ id }: { id: string }) {
     document.title = `${lang === "en" ? topic.titleEn : topic.title} · Bàn Toán`;
   }, [topic, lang]);
 
-  if (!topic) {
-    return (
-      <div className="desk">
-        <main id="content">
-          <h1>{t(lang, "Không có tờ này.", "This sheet is not on the desk.")}</h1>
-          <A href="/">{t(lang, "Về bàn", "Back to the desk")}</A>
-        </main>
-      </div>
-    );
-  }
-
-  const ready = pack?.id === topic.id ? pack : null;
+  const ready = pack?.id === topic?.id ? pack : null;
   const lesson = ready?.lesson ?? null;
   const questions = ready?.questions ?? [];
   const vary = ready?.vary ?? [];
@@ -126,7 +117,18 @@ export function TopicDesk({ id }: { id: string }) {
       }),
     [questions, foldedQuery]
   );
-  const Lab = isCardId(topic.id) ? labs[topic.id] : null;
+  const Lab = topic && isCardId(topic.id) ? labs[topic.id] : null;
+
+  if (!topic) {
+    return (
+      <div className="desk">
+        <main id="content">
+          <h1>{t(lang, "Không có tờ này.", "This sheet is not on the desk.")}</h1>
+          <A href="/">{t(lang, "Về bàn", "Back to the desk")}</A>
+        </main>
+      </div>
+    );
+  }
 
   return (
     <div className={`desk${focus ? " is-focus" : ""}`}>

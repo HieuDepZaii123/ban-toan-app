@@ -2,6 +2,27 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/((?!api/).*)", "destination": "/index.html" }
+    { "source": "/nang-cap", "destination": "/index.html" },
+    { "source": "/chinh-sach", "destination": "/index.html" },
+    { "source": "/tai-lieu", "destination": "/index.html" },
+    { "source": "/tai-lieu/:id", "destination": "/index.html" },
+    { "source": "/thi-thu", "destination": "/index.html" },
+    { "source": "/cham-bai", "destination": "/index.html" },
+    { "source": "/phu-huynh", "destination": "/index.html" },
+    { "source": "/bao-cao", "destination": "/index.html" },
+    { "source": "/on-loi-sai", "destination": "/index.html" },
+    { "source": "/so-cong-thuc", "destination": "/index.html" },
+    { "source": "/danh-gia", "destination": "/index.html" },
+    { "source": "/xuong-hinh", "destination": "/index.html" },
+    { "source": "/luyen", "destination": "/index.html" },
+    { "source": "/so-loi", "destination": "/index.html" },
+    { "source": "/gioi-thieu", "destination": "/index.html" },
+    { "source": "/nghien-cuu", "destination": "/index.html" },
+    { "source": "/soan-tai-lieu", "destination": "/index.html" },
+    { "source": "/may-tinh", "destination": "/index.html" },
+    { "source": "/bao-cao-ca-nhan", "destination": "/index.html" },
+    { "source": "/luyen-thpt", "destination": "/index.html" },
+    { "source": "/luyen-lop", "destination": "/index.html" },
+    { "source": "/luyen-lop/:grade", "destination": "/index.html" }
   ]
 }

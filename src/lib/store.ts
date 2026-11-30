@@ -34,6 +34,7 @@ type Stamps = {
   theme: number;
   lang: number;
   lastId: number;
+  lastStudied: number;
   notes: Record<string, number>;
   right: Record<string, number>;
   wrong: Record<string, number>;
@@ -80,7 +81,7 @@ function preferredTheme(): ThemeName {
 }
 
 function emptyAt(): Stamps {
-  return { theme: 0, lang: 0, lastId: 0, notes: {}, right: {}, wrong: {}, think: {}, params: {}, attempts: {}, scores: {}, studies: {}, streaks: 0, bookmarks: {} };
+  return { theme: 0, lang: 0, lastId: 0, lastStudied: 0, notes: {}, right: {}, wrong: {}, think: {}, params: {}, attempts: {}, scores: {}, studies: {}, streaks: 0, bookmarks: {} };
 }
 
 function blank(): Data {
@@ -151,6 +152,15 @@ function stampMap(value: unknown): Record<string, number> {
   return out;
 }
 
+function bookmarkMap(value: unknown): Record<string, true> {
+  if (!isRecord(value)) return {};
+  const out: Record<string, true> = {};
+  for (const [key, item] of Object.entries(value)) {
+    if (item === true) out[key] = true;
+  }
+  return out;
+}
+
 function loadAt(value: unknown): Stamps {
   const empty = emptyAt();
   if (!isRecord(value)) return empty;
@@ -158,6 +168,7 @@ function loadAt(value: unknown): Stamps {
     theme: typeof value.theme === "number" && Number.isFinite(value.theme) ? value.theme : 0,
     lang: typeof value.lang === "number" && Number.isFinite(value.lang) ? value.lang : 0,
     lastId: typeof value.lastId === "number" && Number.isFinite(value.lastId) ? value.lastId : 0,
+    lastStudied: typeof value.lastStudied === "number" && Number.isFinite(value.lastStudied) ? value.lastStudied : 0,
     notes: stampMap(value.notes),
     right: stampMap(value.right),
     wrong: stampMap(value.wrong),
@@ -166,6 +177,8 @@ function loadAt(value: unknown): Stamps {
     attempts: stampMap(value.attempts),
     scores: stampMap(value.scores),
     studies: stampMap(value.studies),
+    streaks: typeof value.streaks === "number" && Number.isFinite(value.streaks) ? value.streaks : 0,
+    bookmarks: stampMap(value.bookmarks),
   };
 }
 
@@ -285,7 +298,7 @@ export function load(raw: string | null): Data {
       studies: studyMap(parsed.studies),
       streaks: typeof parsed.streaks === "number" && Number.isFinite(parsed.streaks) ? parsed.streaks : 0,
       lastStudied: typeof parsed.lastStudied === "string" ? parsed.lastStudied : null,
-      bookmarks: stampMap(parsed.bookmarks),
+      bookmarks: bookmarkMap(parsed.bookmarks),
       at: loadAt(parsed.at),
     };
   } catch {

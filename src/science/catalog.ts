@@ -34,6 +34,13 @@ export const sciences = [
     blurb: "pH = −log[H⁺]: nồng độ 10⁻³ thì pH = 3.",
     blurbEn: "pH = −log[H⁺]: a concentration of 10⁻³ gives pH = 3.",
   },
+  {
+    id: "thong-ke",
+    title: "Thống kê toán",
+    titleEn: "Statistics in maths",
+    blurb: "Trung bình, phương sai, bảng tương quan và hệ trục tọa độ.",
+    blurbEn: "Mean, variance, correlation tables and coordinate systems.",
+  },
 ] as const;
 
 export type ScienceId = (typeof sciences)[number]["id"];

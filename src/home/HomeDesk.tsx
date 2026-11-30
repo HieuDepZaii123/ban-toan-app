@@ -3,7 +3,7 @@ import { cards, QUESTION_TOTAL, streamName, streams } from "../content/cards.ts"
 import { A } from "../lib/route.tsx";
 import { sciences } from "../science/catalog.ts";
 import { countRight, useSlice } from "../lib/store.ts";
-import { toggleBookmark, isBookmarked } from "../lib/store.ts";
+import { toggleBookmark } from "../lib/store.ts";
 import { fold, t } from "../lib/text.ts";
 import { SiteHeader } from "../ui/SiteHeader.tsx";
 import { SiteFooter } from "../ui/SiteFooter.tsx";
@@ -216,7 +216,7 @@ function TopicRow({ id }: { id: string }) {
   const topic = cards.find((item) => item.id === id);
   const done = useSlice((data) => countRight(data.right, id));
   const last = useSlice((data) => data.lastId === id);
-  const bookmarked = useSlice((data) => isBookmarked(id));
+  const bookmarked = useSlice((data) => Boolean(data.bookmarks[id]));
   if (!topic) return null;
   const ready = topic.status === "ready";
   return (

@@ -183,4 +183,41 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
       },
     },
   },
+  "thong-ke": {
+    basic: {
+      bits: [
+        "Trung bình cộng là tổng chia cho số phần tử.",
+        "Trung vị là số đứng giữa sau khi xếp tăng.",
+        "Bảng tương quan chỉ ra mối đi kèm nhưng không bằng nhân lý.",
+      ],
+      drill: {
+        q: "Dãy 2, 4, 6: trung bình và phương sai?",
+        answer: "Trung bình 4, phương sai $8/3$",
+        steps: ["Tổng 12, có 3 số, trung bình 4.", "Bình phương độ lệch: 4, 0, 4, tổng 8, chia 3 $8/3$."],
+      },
+    },
+    exam: {
+      bits: [
+        "Phương sai quần thể: $\\dfrac1n\\sum (x_i-\\bar x)^2$.",
+        "Độ lệch chuẩn là căn của phương sai.",
+      ],
+      drill: {
+        q: "Phương sai quần thể của 2, 4, 6.",
+        answer: "$8/3$",
+        steps: ["Trung bình 4.", "Bình phương độ lệch: 4, 0, 4.", "Tổng 8, chia 3 được $8/3$."],
+      },
+    },
+    adv: {
+      bits: [
+        "Trung bình và phương sai bị một điểm lệch xa ảnh hưởng.",
+        "Bảng tương quan chỉ ra mối đi kèm nhưng không bằng nhân lý.",
+        "Hệ trục tọa độ Oxy dùng để biểu diễn mối quan hệ hai biến số.",
+      ],
+      drill: {
+        q: "Dữ liệu $(1; 2), (2; 4), (3; 6)$: hệ số tương quan $r$ bằng bao nhiêu?",
+        answer: "$1$",
+        steps: ["Trung bình $\\bar x = 2$, $\\bar y = 4$.", "Tích lệch tổng là $4$, căn lý là $4$, nên $r = 4/4 = 1$.", "Tương quan dương hoàn hẳn."],
+      },
+    },
+  },
 };

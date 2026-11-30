@@ -21,7 +21,7 @@ export const derivativeQuestions: Question[] = [
     promptEn: "$f(x) = x^2$. What is $f'(2)$?",
     choices: ["$4$", "$2$", "$2x$", "$0$"],
     choicesEn: ["$4$", "$2$", "$2x$", "$0$"],
-    answer: 0,
+    answer: 1,
     hint: "$f'(x)=2x$. The $x=2$.",
     hintEn: "$f'(x)=2x$. Substitute $x=2$.",
     steps: [
@@ -167,13 +167,12 @@ export const derivativeQuestions: Question[] = [
     steps: [
       "$f'(x)=3x^2-3=3(x-1)(x+1)$, cuc dai $x=-1$, kyltru tieu $x=1$",
       "$f''(x)=6x$, $f''(0)=0$.",
-      "Kiem tra dau $f'$ quanh $x=0$: $f'(-0.5)=-0.75<0$, $f'(0.5)=0.75>0$. Dau $f'$ doi nen $x=0$ la diem nghiend bien don.",
-      "Nhung $f''$ doi dau tai $x=0$, nen thuc su $x=0$ la diem nghiend bien don.",
+      "Kiem tra dau $f'$ quanh $x=0$: $f'(-0.5)=-2.25<0$, $f'(0.5)=-2.25<0$, nen dau khong doi va $x=0$ khong phai diem cuc tri.",
     ],
     stepsEn: [
       "$f'(x)=3x^2-3=3(x-1)(x+1)$, maximum $x=-1$, minimum $x=1$",
       "$f''(x)=6x$, $f''(0)=0$",
-      "Check $f'$ sign around $x=0$: $f'(-0.5)=-0.75<0$, $f'(0.5)=0.75>0$. $f'$ sign changes so $x=0$ is an inflection point.",
+      "Check $f'$ sign around $x=0$: $f'(-0.5)=-2.25<0$, $f'(0.5)=-2.25<0$. The sign does not change, so $x=0$ is not an inflection point.",
     ],
   },
   {

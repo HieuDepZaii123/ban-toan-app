@@ -1,8 +1,7 @@
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { cards, streamName, streams } from "../content/cards.ts";
 import { topicById } from "../content/catalog.ts";
-import { A } from "../lib/route.tsx";
-import { countRight, getData, useSlice } from "../lib/store.ts";
+import { countRight, useSlice } from "../lib/store.ts";
 import { exportDoc } from "../docs/exportFile.ts";
 import { downloadBytes } from "../docs/download.ts";
 import { t } from "../lib/text.ts";
@@ -51,7 +50,7 @@ export function ProgressReportPage() {
     "",
     ...wrongKeys.map((key) => {
       const [topicId, questionId] = key.split(":");
-      const topic = topicById(topicId);
+      const topic = topicId ? topicById(topicId) : undefined;
       const name = topic ? (lang === "en" ? topic.titleEn : topic.title) : topicId;
       return `- ${name}: ${questionId} (${t(lang, "chọn sai", "wrong choice")} ${data.wrong[key]})`;
     }),
@@ -87,7 +86,7 @@ export function ProgressReportPage() {
       <section className="report-stats">
         <div>
           <dt>{t(lang, "Học liên tiếp", "Streak")}</dt>
-          <dd>{data.streaks} ${t(lang, "ngày", "days")}</dd>
+          <dd>{data.streaks} {t(lang, "ngày", "days")}</dd>
         </div>
         <div>
           <dt>{t(lang, "Câu đúng", "Correct")}</dt>
@@ -147,11 +146,11 @@ export function ProgressReportPage() {
           <ul>
             {wrongKeys.map((key) => {
               const [topicId, questionId] = key.split(":");
-              const topic = topicById(topicId);
+              const topic = topicId ? topicById(topicId) : undefined;
               const name = topic ? (lang === "en" ? topic.titleEn : topic.title) : topicId;
               return (
                 <li key={key}>
-                  <strong>{name}</strong> — {questionId} ({t(lang, "chọn sai", "wrong choice")} ${data.wrong[key]})
+                  <strong>{name}</strong> — {questionId ?? t(lang, "không rõ", "unknown")} ({t(lang, "chọn sai", "wrong choice")} {data.wrong[key]})
                 </li>
               );
             })}

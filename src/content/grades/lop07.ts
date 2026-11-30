@@ -262,5 +262,47 @@ export const lop07: GradeBook = {
         { titleEn: "Probability of an event" },
       ),
     ], "Statistics and probability"),
+    chuong("khoi-7", "Hình khối trong thực tiễn", [
+      bai(
+        "hop-lap-phuong-7",
+        "Hình hộp chữ nhật và hình lập phương",
+        R`Hình hộp chữ nhật có hai đáy kích thước $a, b$ và chiều cao $h$ có diện tích xung quanh $2(a+b)h$ và thể tích $abh$. Với hình lập phương cạnh $a$, thể tích là $a^3$.`,
+        [vd(
+          R`Hình hộp chữ nhật có đáy $4$ và $3$, chiều cao $5$. Tính diện tích xung quanh và thể tích.`,
+          [
+            buoc(R`Diện tích xung quanh bằng $2(4+3)\cdot 5=70$.`, "Chu vi đáy bằng $2(4+3)=14$, nhân với chiều cao $5$ được $70$."),
+            buoc(R`Thể tích bằng $4\cdot 3\cdot 5=60$.`, "Thể tích hình hộp chữ nhật bằng tích ba kích thước dài, rộng và cao."),
+          ],
+          R`Diện tích xung quanh bằng $70$ và thể tích bằng $60$.`,
+          [{ expr: "2*(4+3)*5", expect: "70" }, { expr: "4*3*5", expect: "60" }],
+        )],
+        [
+          luyen(R`Hình lập phương cạnh $4$ có thể tích bằng bao nhiêu?`, R`Thể tích bằng $64$.`, [{ expr: "4**3", expect: "64" }], "Lập phương độ dài cạnh cho thể tích hình lập phương."),
+          luyen(R`Hình hộp chữ nhật đáy $5$ và $2$, cao $3$ có diện tích xung quanh bằng bao nhiêu?`, R`Diện tích xung quanh bằng $42$.`, [{ expr: "2*(5+2)*3", expect: "42" }], "Lấy chu vi đáy nhân với chiều cao."),
+          luyen(R`Hình hộp chữ nhật có diện tích đáy $12$ và chiều cao $6$. Thể tích bằng bao nhiêu?`, R`Thể tích bằng $72$.`, [{ expr: "12*6", expect: "72" }], "Thể tích bằng diện tích đáy nhân chiều cao tương ứng."),
+        ],
+        { titleEn: "Cuboids and cubes", figure: "cube" },
+      ),
+      bai(
+        "lang-tru-dung-7",
+        "Hình lăng trụ đứng tam giác và tứ giác",
+        R`Hình lăng trụ đứng có các mặt bên là hình chữ nhật vuông góc với hai đáy. Diện tích xung quanh bằng chu vi đáy nhân chiều cao, còn thể tích bằng diện tích đáy nhân chiều cao.`,
+        [vd(
+          R`Lăng trụ đứng có đáy là tam giác vuông cạnh góc vuông $3$ và $4$, cạnh huyền $5$, chiều cao $6$. Tính diện tích xung quanh và thể tích.`,
+          [
+            buoc(R`Chu vi đáy là $3+4+5=12$, nên diện tích xung quanh bằng $12\cdot 6=72$.`, "Diện tích xung quanh của lăng trụ đứng bằng chu vi đáy nhân chiều cao."),
+            buoc(R`Diện tích đáy là $\frac{1}{2}\cdot 3\cdot 4=6$, nên thể tích bằng $6\cdot 6=36$.`, "Thể tích lăng trụ đứng bằng diện tích mặt đáy nhân với chiều cao."),
+          ],
+          R`Diện tích xung quanh bằng $72$ và thể tích bằng $36$.`,
+          [{ expr: "(3+4+5)*6", expect: "72" }, { expr: "Rational(1,2)*3*4*6", expect: "36" }],
+        )],
+        [
+          luyen(R`Lăng trụ đứng có chu vi đáy $15$ và chiều cao $4$. Diện tích xung quanh bằng bao nhiêu?`, R`Diện tích xung quanh bằng $60$.`, [{ expr: "15*4", expect: "60" }], "Nhân chu vi đáy với chiều cao của hình lăng trụ đứng."),
+          luyen(R`Lăng trụ đứng có diện tích đáy $18$ và chiều cao $5$. Thể tích bằng bao nhiêu?`, R`Thể tích bằng $90$.`, [{ expr: "18*5", expect: "90" }], "Nhân diện tích đáy với chiều cao để tìm thể tích."),
+          luyen(R`Lăng trụ đứng đáy vuông cạnh $3$ và chiều cao $7$. Diện tích xung quanh bằng bao nhiêu?`, R`Diện tích xung quanh bằng $84$.`, [{ expr: "4*3*7", expect: "84" }], "Chu vi đáy vuông bằng $4\\cdot 3=12$, nhân chiều cao $7$ được $84$."),
+        ],
+        { titleEn: "Right triangular and quadrilateral prisms", figure: "prism" },
+      ),
+    ], "3D solids in practice"),
   ],
 };

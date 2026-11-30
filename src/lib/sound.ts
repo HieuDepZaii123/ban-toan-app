@@ -14,7 +14,7 @@ function audio(): AudioContext | null {
 
 function beep(freq: number, ms: number, type: OscillatorType = "sine"): void {
   const context = audio();
-  if (!ctx) return;
+  if (!context) return;
   const t = context.currentTime;
   const osc = context.createOscillator();
   const gain = context.createGain();

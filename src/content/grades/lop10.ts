@@ -382,6 +382,48 @@ export const lop10: GradeBook = {
         ],
         { titleEn: "The binomial theorem", topicId: "combo" }),
     ], "Combinatorics"),
+    chuong("hinh-khoi-10", "Hình khối trong không gian", [
+      bai(
+        "hinh-hop-10",
+        "Khối hộp và khối lập phương",
+        R`Khối hộp chữ nhật có sáu mặt là hình chữ nhật, mười hai cạnh và tám đỉnh. Diện tích toàn phần bằng hai lần tổng diện tích ba mặt kề nhau, còn thể tích bằng tích của dài, rộng và cao. Với khối lập phương cạnh $a$, diện tích toàn phần bằng $6a^2$ và thể tích bằng $a^3$.`,
+        [vd(
+          R`Một khối hộp có ba kích thước $3$, $4$, $5$. Tính diện tích toàn phần và thể tích của khối hộp đó.`,
+          [
+            buoc(R`Diện tích toàn phần bằng $2(3\cdot 4+3\cdot 5+4\cdot 5)=2\cdot 47=94$.`, "Ba mặt kề nhau có diện tích $12$, $15$ và $20$. Mỗi mặt có một mặt đối diện bằng nó nên lấy hai lần tổng."),
+            buoc(R`Thể tích bằng $3\cdot 4\cdot 5=60$.`, "Nhân đủ ba kích thước dài, rộng và cao. Đổi thứ tự nhân không làm đổi kết quả."),
+          ],
+          R`Khối hộp có diện tích toàn phần bằng $94$ và thể tích bằng $60$.`,
+          [{ expr: "2*(3*4+3*5+4*5)", expect: "94" }, { expr: "3*4*5", expect: "60" }],
+        )],
+        [
+          luyen(R`Khối hộp có đáy vuông cạnh $2$ và chiều cao $5$. Thể tích bằng bao nhiêu?`, R`Thể tích bằng $20$.`, [{ expr: "2*2*5", expect: "20" }], "Diện tích đáy vuông bằng bốn. Nhân với chiều cao năm được thể tích khối hộp."),
+          luyen(R`Khối lập phương cạnh $3$ có diện tích toàn phần bằng bao nhiêu?`, R`Diện tích toàn phần bằng $54$.`, [{ expr: "6*3**2", expect: "54" }], "Sáu mặt vuông cạnh ba nên lấy sáu lần bình phương cạnh."),
+          luyen(R`Khối hộp có chu vi đáy $14$ và chiều cao $6$. Diện tích xung quanh bằng bao nhiêu?`, R`Diện tích xung quanh bằng $84$.`, [{ expr: "14*6", expect: "84" }], "Diện tích xung quanh khối hộp bằng chu vi đáy nhân chiều cao, không cần biết riêng dài và rộng."),
+        ],
+        { titleEn: "Cuboids and cubes", figure: "cube" },
+      ),
+      bai(
+        "da-dien-10",
+        "Đa diện và quan hệ giữa đỉnh, cạnh, mặt",
+        R`Đa diện lồi được giới hạn bởi các mặt đa giác, hai mặt kề nhau chung một cạnh và không cắt nhau. Với đa diện lồi không có lỗ, số đỉnh $V$, số cạnh $E$ và số mặt $F$ thỏa $V-E+F=2$. Đây là hệ thức kiểm tra, không thay thế việc đếm trực tiếp trên hình.`,
+        [vd(
+          R`Hãy đếm số đỉnh, số cạnh và số mặt của khối lập phương, rồi kiểm tra hệ thức đã học.`,
+          [
+            buoc(R`Khối lập phương có $8$ đỉnh, $12$ cạnh và $6$ mặt.`, "Mỗi mặt vuông có bốn đỉnh và bốn cạnh, nhưng các đỉnh và cạnh được chia sẻ giữa các mặt kề nhau."),
+            buoc(R`Ta được $8-12+6=2$, đúng hệ thức của đa diện lồi.`, "Thay số đếm được vào biểu thức số đỉnh trừ số cạnh cộng số mặt. Kết quả bằng hai."),
+          ],
+          R`Khối lập phương có $8$ đỉnh, $12$ cạnh, $6$ mặt và thỏa hệ thức.`,
+          [{ expr: "8-12+6", expect: "2" }],
+        )],
+        [
+          luyen(R`Hình chóp tứ giác có năm đỉnh, tám cạnh và năm mặt. Hiệu số đỉnh trừ số cạnh cộng số mặt bằng bao nhiêu?`, R`Hiệu đó bằng $2$.`, [{ expr: "5-8+5", expect: "2" }], "Thay lần lượt năm đỉnh, tám cạnh và năm mặt vào biểu thức đã học."),
+          luyen(R`Khối hộp chữ nhật có bao nhiêu cạnh?`, R`Khối hộp có $12$ cạnh.`, [{ expr: "4*3", expect: "12" }], "Mỗi mặt đáy và mặt trên có bốn cạnh, cộng thêm bốn cạnh nối hai mặt cho tổng mười hai."),
+          luyen(R`Một đa diện lồi có $7$ mặt và $12$ cạnh. Số đỉnh bằng bao nhiêu?`, R`Số đỉnh bằng $7$.`, [{ expr: "2-7+12", expect: "7" }], "Từ hệ thức, số đỉnh bằng hai cộng số cạnh trừ số mặt, tức hai cộng mười hai trừ bảy."),
+        ],
+        { titleEn: "Polyhedra and their vertices, edges and faces", figure: "pyramid" },
+      ),
+    ], "Solids in space"),
     chuong("thong-ke", "Thống kê", [
       bai("sai-so", "Số gần đúng và sai số",
         R`Nếu $a$ là số gần đúng của số đúng $x$ thì sai số tuyệt đối là $|a-x|$. Sai số tương đối là sai số tuyệt đối chia cho trị tuyệt đối của số đúng khi số đúng khác $0$.`,
