@@ -531,4 +531,67 @@ put("prob-c-case:exact", all(sp.binomial(i, 1) / 2**i == atleast(i) for i in ran
 put("prob-c-case:all", all(sp.Rational(1, 2**i) == atleast(i) for i in range(2, 5)))
 put("prob-c-case:n", all(sp.Rational(1, i) == atleast(i) for i in range(2, 5)))
 
+# Thống kê mô tả: textbook definitions (variance divides by n; quartiles are medians of the halves).
+def mean(xs):
+    return sp.Rational(sum(xs), len(xs))
+
+def median(xs):
+    s = sorted(xs)
+    k = len(s)
+    return sp.Rational(s[(k - 1) // 2] + s[k // 2], 2)
+
+def modes(xs):
+    counts = Counter(xs)
+    top = max(counts.values())
+    return sorted(v for v, c in counts.items() if c == top)
+
+def variance(xs):
+    m = mean(xs)
+    return sum((sp.Integer(x) - m) ** 2 for x in xs) / len(xs)
+
+def quartiles(xs):
+    s = sorted(xs)
+    half = len(s) // 2
+    return median(s[:half]), median(s), median(s[len(s) - half:])
+
+put("tk-c-centre:median", median([1, 2, 3, 100]) == sp.Rational(5, 2))
+put("tk-c-centre:pull", mean([1, 2, 3, 100]) - mean([1, 2, 3]) == sp.Rational(49, 2)
+    and median([1, 2, 3, 100]) - median([1, 2, 3]) == sp.Rational(1, 2))
+put("tk-c-centre:mode", modes([2, 3, 3, 5, 7]) == [3])
+put("tk-c-centre:mean", mean([1, 2, 3, 100]) == sp.Rational(5, 2))
+put("tk-c-centre:unsorted", median([5, 1, 3]) == 1)
+put("tk-c-centre:one-mode", len(modes([1, 1, 2, 2, 3])) == 1)
+put("tk-c-centre:even", median([2, 4, 6, 8]) == 4)
+
+base = [1, 2, 3]
+put("tk-c-spread:zero", variance([5, 5, 5, 5]) == 0)
+put("tk-c-spread:shift", sp.sqrt(variance([x + 10 for x in base])) == sp.sqrt(variance(base)))
+put("tk-c-spread:scale", variance([2 * x for x in base]) == 4 * variance(base))
+put("tk-c-spread:two", sp.sqrt(variance([1, 3])) == 2)
+put("tk-c-spread:one", variance(base) == 1)
+put("tk-c-spread:add", variance([x + 10 for x in base]) == variance(base) + 10)
+put("tk-c-spread:sd4", sp.sqrt(variance([2 * x for x in base])) == 4 * sp.sqrt(variance(base)))
+
+q1, q2, q3 = quartiles(list(range(1, 9)))
+iqr = q3 - q1
+put("tk-c-quartile:q1", q1 == sp.Rational(5, 2))
+put("tk-c-quartile:iqr", iqr == 4)
+put("tk-c-quartile:fence", q3 + sp.Rational(3, 2) * iqr == sp.Rational(25, 2))
+put("tk-c-quartile:q1-two", q1 == 2)
+put("tk-c-quartile:range", iqr == 8 - 1)
+put("tk-c-quartile:q3", q3 == 6)
+put("tk-c-quartile:q2", q2 == 4)
+
+groups = [((0, 10), 2), ((10, 20), 3)]
+mids = [sp.Rational(lo + hi, 2) for (lo, hi), _ in groups]
+freqs = [f for _, f in groups]
+gmean = sum(m * f for m, f in zip(mids, freqs)) / sum(freqs)
+put("tk-c-group:mid", mids[1] == 15)
+put("tk-c-group:mean", gmean == 11)
+put("tk-c-group:balance", sum(f * (m - gmean) for m, f in zip(mids, freqs)) == 0)
+put("tk-c-group:left", mids[1] == 10)
+put("tk-c-group:freq", gmean == sp.Rational(sum(freqs), len(freqs)))
+put("tk-c-group:plain", gmean == sp.Rational(sum(mids), len(mids)))
+put("tk-c-group:sum", sum(f * (m - gmean) for m, f in zip(mids, freqs)) == 3)
+
 print(json.dumps(out, sort_keys=True))

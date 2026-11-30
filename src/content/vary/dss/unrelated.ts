@@ -114,7 +114,7 @@ export const UNRELATED: readonly Unrelated[] = [
     claim: eq(mul(num(3), num(2)), num(5)),
   },
   {
-    id: "u-am", avoid: ["ineq"],
+    id: "u-am", avoid: ["ineq", "tk"],
     vi: "Với hai số $2$ và $8$, trung bình cộng $5$ lớn hơn trung bình nhân $4$.", en: "For $2$ and $8$, the arithmetic mean $5$ exceeds the geometric mean $4$.",
     ownVi: "Tự nó đúng vì $5 > 4$", ownEn: "On its own it is true, since $5 > 4$",
     claim: gt(div(add(num(2), num(8)), num(2)), num(4)),

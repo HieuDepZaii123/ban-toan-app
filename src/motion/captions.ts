@@ -58,8 +58,8 @@ export const captions = {
     "All 36 outcomes of two dice build the histogram of the sum. The bar at 7 is tallest, height 6.",
   ],
   "thong-ke": [
-    "Các điểm chạy trong hệ trục Oxy; đường gần nhất giữ ý nghĩa tương quan tuyến tính.",
-    "Points travel in the Oxy coordinate system; the closest line represents linear correlation.",
+    "Một giá trị chạy ra xa: số trung bình đi theo, vạch trung vị đứng yên.",
+    "One value runs far out: the mean follows it, the median line stays put.",
   ],
 } satisfies Record<CardId, [string, string]>;
 

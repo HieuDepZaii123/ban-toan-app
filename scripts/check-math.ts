@@ -12,6 +12,7 @@ import { ineqQuestions } from "../src/content/ineq.ts";
 import { integralQuestions } from "../src/content/integral.ts";
 import { limitQuestions } from "../src/content/limit.ts";
 import { probabilityQuestions } from "../src/content/probability.ts";
+import { thongKeQuestions } from "../src/content/thong-ke.ts";
 import { quadraticQuestions } from "../src/content/quadratic.ts";
 import { sequenceQuestions } from "../src/content/sequence.ts";
 import { topicSummary } from "../src/content/summary.ts";
@@ -220,6 +221,12 @@ const expected: Record<string, string> = {
   "deriv-concavity": "Quay xuống",
   "deriv-opt-area": String.raw`$x = 2$`,
   "deriv-decrease": "Nghịch biến",
+  "thong-ke-trung-binh": String.raw`$6$`,
+  "thong-ke-trung-vi": String.raw`$5$`,
+  "thong-ke-phuong-sai": String.raw`$5{,}6$`,
+  "thong-ke-do-lech": String.raw`$2$`,
+  "thong-ke-tu-phan-vi": String.raw`$7$`,
+  "thong-ke-ghep-nhom": String.raw`$23$`,
   "lim-hole": String.raw`$2$`,
   "lim-assign": String.raw`$2$`,
   "lim-jump": "Không tồn tại",
@@ -288,9 +295,9 @@ const expected: Record<string, string> = {
   "cmb-order": "6",
 };
 
-assert(topics.length === 14, `topic count ${topics.length}`);
-assert(topics.filter((topic) => topic.status === "ready").length === 14, "ready count");
-assert(QUESTION_TOTAL === 183, `QUESTION_TOTAL ${QUESTION_TOTAL}`);
+assert(topics.length === 15, `topic count ${topics.length}`);
+assert(topics.filter((topic) => topic.status === "ready").length === 15, "ready count");
+assert(QUESTION_TOTAL === 208, `QUESTION_TOTAL ${QUESTION_TOTAL}`);
 
 const banks = [
   ["quadratic", quadraticQuestions],
@@ -307,6 +314,7 @@ const banks = [
   ["triangle", triangleQuestions],
   ["combo", comboQuestions],
   ["probability", probabilityQuestions],
+  ["thong-ke", thongKeQuestions],
 ] as const;
 
 let counted = 0;
@@ -338,7 +346,7 @@ for (const [id, numeric] of banks) {
     checkQuestion(question, question.choices[0]);
   }
 }
-assert(counted === 195, `bank size ${counted}`);
+assert(counted === 208, `bank size ${counted}`);
 checkSheets();
 for (const id of ["ineq", "vector", "analytic", "triangle", "combo"]) {
   assert(questionsFor(id).length === 13, `${id} bank`);

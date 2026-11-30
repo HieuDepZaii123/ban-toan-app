@@ -15,6 +15,7 @@ import { integralDssItems } from "../src/content/vary/dss/integral.ts";
 import { classify, drawFacts, grid, type DssItem } from "../src/content/vary/dss/item.ts";
 import { limitDssItems } from "../src/content/vary/dss/limit.ts";
 import { probabilityDssItems } from "../src/content/vary/dss/probability.ts";
+import { thongKeDssItems } from "../src/content/vary/dss/thong-ke.ts";
 import { quadraticDssItems } from "../src/content/vary/dss/quadratic.ts";
 import { sequenceDssItems } from "../src/content/vary/dss/sequence.ts";
 import { surveyDssItems } from "../src/content/vary/dss/survey.ts";
@@ -52,6 +53,7 @@ const banks: readonly (readonly DssItem[])[] = [
   triangleDssItems,
   comboDssItems,
   probabilityDssItems,
+  thongKeDssItems,
 ];
 
 /** True when the expression reads a parameter or an unknown of the problem. */
@@ -153,8 +155,8 @@ for (const bank of banks) {
   }
 }
 
-assert(items === 42, `expected 42 items, saw ${items}`);
-assert(banks.length === 14, `expected 14 topics, saw ${banks.length}`);
+assert(items === 45, `expected 45 items, saw ${items}`);
+assert(banks.length === 15, `expected 15 topics, saw ${banks.length}`);
 
 if (fails.length > 0) {
   console.error(fails.join("\n"));

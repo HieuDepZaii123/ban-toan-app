@@ -22,6 +22,8 @@ import {
   seqRange,
   shapeInit,
   shapeRange,
+  statsInit,
+  statsRange,
   surveyInit,
   surveyRange,
   trigInit,
@@ -45,4 +47,5 @@ export const lessonBounds: Record<string, { init: Record<string, number>; range:
   triangle: { init: shapeInit, range: shapeRange },
   combo: { init: comboInit, range: comboRange },
   probability: { init: chanceInit, range: chanceRange },
+  "thong-ke": { init: statsInit, range: statsRange },
 };

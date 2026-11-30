@@ -26,6 +26,10 @@ import { ineqVary } from "../src/content/vary/ineq.ts";
 import { integralVary } from "../src/content/vary/integral.ts";
 import { limitVary } from "../src/content/vary/limit.ts";
 import { probabilityVary } from "../src/content/vary/probability.ts";
+import { thongKeVary } from "../src/content/vary/thong-ke.ts";
+import { thongKeQuestions } from "../src/content/thong-ke.ts";
+import { thongKeConceptQuestions, thongKeConceptVary } from "../src/content/vary/concept/thong-ke.ts";
+import { thongKeDssQuestions, thongKeDssVary } from "../src/content/vary/dss/thong-ke.ts";
 import { quadraticVary } from "../src/content/vary/quadratic.ts";
 import { sequenceVary } from "../src/content/vary/sequence.ts";
 import { surveyVary } from "../src/content/vary/survey.ts";
@@ -94,6 +98,7 @@ const banks: { questions: Question[]; vary: Vary[] }[] = [
   { questions: [...triangleQuestions, ...triangleConceptQuestions, ...triangleDssQuestions], vary: [...triangleVary(triangleQuestions), ...triangleConceptVary, ...triangleDssVary] },
   { questions: [...comboQuestions, ...comboConceptQuestions, ...comboDssQuestions], vary: [...comboVary(comboQuestions), ...comboConceptVary, ...comboDssVary] },
   { questions: [...probabilityQuestions, ...probabilityConceptQuestions, ...probabilityDssQuestions], vary: [...probabilityVary(probabilityQuestions), ...probabilityConceptVary, ...probabilityDssVary] },
+  { questions: [...thongKeQuestions, ...thongKeConceptQuestions, ...thongKeDssQuestions], vary: [...thongKeVary(thongKeQuestions), ...thongKeConceptVary, ...thongKeDssVary] },
 ];
 
 let generators = 0;
@@ -261,7 +266,7 @@ for (let i = 0; i < 8 && !moved; i += 1) {
 }
 assert(moved, "a new session reshuffles the questions");
 
-assert(generators === 195, `expected 195 generators, saw ${generators}`);
+assert(generators === 208, `expected 208 generators, saw ${generators}`);
 
 if (fails.length > 0) {
   console.error(fails.join("\n"));

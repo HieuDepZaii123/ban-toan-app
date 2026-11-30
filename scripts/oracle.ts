@@ -518,7 +518,64 @@ export function expectCorrect(id: string, params: Record<string, number>): Choic
       return both(String(comb(n("n"), 3)));
     case "cmb-order":
       return both(String(arrange(n("n"), n("n"))));
+    case "thong-ke-trung-binh":
+    case "thong-ke-trung-vi":
+    case "thong-ke-phuong-sai":
+    case "thong-ke-do-lech":
+    case "thong-ke-tu-phan-vi":
+    case "thong-ke-ghep-nhom":
+      return statistics(id, params);
     default:
       throw new Error(id);
+  }
+}
+
+/**
+ * Thống kê mô tả, computed from the raw list (params v0, v1, …, n) without the generator's helpers:
+ * sort, sums, the textbook variance with divisor n, quartiles as medians of the two halves.
+ */
+function statistics(id: string, params: Record<string, number>): Choice {
+  const n = num(id, params, "n");
+  const xs = Array.from({ length: n }, (_, i) => num(id, params, `v${i}`));
+  const dec = (value: number): Choice => {
+    if (Math.abs(value * 10 - Math.round(value * 10)) > 1e-9) throw new Error(`${id} needs more than one decimal: ${value}`);
+    const text = Number.isInteger(value) ? String(value) : value.toFixed(1);
+    return { vi: `$${text.replace(".", "{,}")}$`, en: `$${text}$` };
+  };
+  const median = (sorted: readonly number[]): number => {
+    const k = sorted.length;
+    const a = sorted[Math.floor((k - 1) / 2)] ?? Number.NaN;
+    const b = sorted[Math.floor(k / 2)] ?? Number.NaN;
+    return (a + b) / 2;
+  };
+  let total = 0;
+  for (const x of xs) total += x;
+  const mean = total / n;
+  let squares = 0;
+  for (const x of xs) squares += (x - mean) ** 2;
+  switch (id) {
+    case "thong-ke-trung-binh":
+      return dec(mean);
+    case "thong-ke-trung-vi":
+      return dec(median([...xs].sort((a, b) => a - b)));
+    case "thong-ke-phuong-sai":
+      return dec(squares / n);
+    case "thong-ke-do-lech":
+      return dec(Math.sqrt(squares / n));
+    case "thong-ke-tu-phan-vi": {
+      const sorted = [...xs].sort((a, b) => a - b);
+      const half = Math.floor(n / 2);
+      return dec(median(sorted.slice(n - half)) - median(sorted.slice(0, half)));
+    }
+    default: {
+      // Grouped: frequencies of [0;10), [10;20), [20;30), [30;40), each group at its midpoint.
+      let count = 0;
+      let weighted = 0;
+      xs.forEach((f, i) => {
+        count += f;
+        weighted += f * (10 * i + 5);
+      });
+      return dec(weighted / count);
+    }
   }
 }
