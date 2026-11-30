@@ -1,6 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
-import { topics, streams } from "../src/content/catalog.ts";
+import { topics, streams, streamName } from "../src/content/catalog.ts";
 import { GRADES, loadGradeBook } from "../src/content/grades/load.ts";
 import { methodsData } from "../src/methods/catalog.ts";
 import { sciences } from "../src/science/catalog.ts";
@@ -236,6 +236,74 @@ for (const method of methodsData.methods) {
     description: method.blurb,
     body: `<article>${breadcrumb(path, method.title)}<h1>${escapeHtml(method.title)}</h1>${paragraph(method.blurb)}<h2>Khi nào dùng</h2>${list(method.spot)}<h2>Cách suy nghĩ</h2>${list(method.thinking)}<h2>Điều cần kiểm tra</h2>${list(method.care)}<h2>Công thức</h2>${list(method.formulas)}${method.examples.map((example) => `<section><h2>${escapeHtml(example.title)}</h2>${paragraph(example.prompt)}${list(example.steps)}${paragraph(example.result)}</section>`).join("")}<h2>Lỗi thường gặp</h2>${list(method.mistakes)}<p><a href="/phuong-phap">Xem mọi phương pháp</a></p></article>`,
     structuredData: [learningResource(method.title, path, method.blurb, "Study guide"), breadcrumbData(path, method.title)],
+  });
+}
+
+addPage({
+  path: "/tim-kiem",
+  title: "Tìm kiếm · Bàn Toán",
+  description: "Tìm chuyên đề, công thức, bài học theo lớp, phương pháp giải và toán ứng dụng trên Bàn Toán.",
+  noindex: true,
+  body: `<article>${breadcrumb("/tim-kiem", "Tìm kiếm")}<h1>Tìm kiếm trên Bàn Toán</h1>${paragraph("Gõ từ khóa không dấu cũng được: đạo hàm, tích phân, xác suất, thống kê. Kết quả gồm chuyên đề, công thức, bài học theo lớp, phương pháp giải và khoa học.")}<h2>Có gì để tìm</h2>${linkList([
+    { href: "/kien-thuc", label: "Kiến thức lớp 1–12" },
+    { href: "/so-cong-thuc", label: "Sổ công thức" },
+    { href: "/phuong-phap", label: "Phương pháp giải" },
+    { href: "/khoa-hoc", label: "Toán ứng dụng trong khoa học" },
+  ])}</article>`,
+});
+
+// Trang SPA tĩnh: metadata riêng cho mỗi route, không index trang tìm kiếm.
+const spaPages: Array<{ path: string; title: string; description: string; noindex?: boolean }> = [
+  { path: "/nang-cap", title: "Nâng cấp Premium · Bàn Toán", description: "Gói Premium mở toàn bộ tài liệu, tệp tải về và tính năng học tập trên Bàn Toán." },
+  { path: "/chinh-sach", title: "Chính sách · Bàn Toán", description: "Chính sách bảo mật, hoàn tiền và yêu cầu dữ liệu cá nhân của Bàn Toán." },
+  { path: "/thi-thu", title: "Thi thử Toán · Bàn Toán", description: "Làm bài thi thử Toán theo lớp, tự chấm điểm và xem lời giải từng bước." },
+  { path: "/cham-bai", title: "Chấm bài Toán · Bàn Toán", description: "Gửi bài làm để nhận nhận xét, điểm và gợi ý cải thiện từ Bàn Toán." },
+  { path: "/phu-huynh", title: "Phòng phụ huynh · Bàn Toán", description: "Theo dõi tiến độ học tập của con, đóng học phí và quản lý gói Premium." },
+  { path: "/bao-cao", title: "Báo cáo học tập · Bàn Toán", description: "Xem báo cáo chi tiết về kết quả học tập, thời gian và điểm số từng chuyên đề." },
+  { path: "/on-loi-sai", title: "Góp ý và báo lỗi · Bàn Toán", description: "Gửi phản hồi, báo lỗi hoặc đề xuất cải thiện cho Bàn Toán." },
+  { path: "/so-cong-thuc", title: "Sổ công thức Toán · Bàn Toán", description: "Tổng hợp công thức Toán lớp 1–12: đại số, hình học, xác suất, thống kê, hàm số và dữ liệu." },
+  { path: "/danh-gia", title: "Đánh giá kiến thức · Bàn Toán", description: "Làm bài đánh giá ngắn để kiểm tra kiến thức và nhận lộ trình học tập phù hợp." },
+  { path: "/xuong-hinh", title: "Xử lý hình ảnh Toán · Bàn Toán", description: "Chụp ảnh bài toán để Bàn Toán nhận dạng, giải và hướng dẫn từng bước." },
+  { path: "/luyen", title: "Luyện tập Toán · Bàn Toán", description: "Bài tập thể hình theo từng chuyên đề, tự động chấm điểm và giải thích lỗi." },
+  { path: "/so-loi", title: "Tổ chức sai lầm · Bàn Toán", description: "Xem và phân loại các lỗi hay gặp khi học Toán, với cách khắc phục từng loại." },
+  { path: "/gioi-thieu", title: "Giới thiệu Bàn Toán · Bàn Toán", description: "Giới thiệu về Bàn Toán, đội ngũ phát triển và mục tiêu giáo dục." },
+  { path: "/nghien-cuu", title: "Nghiên cứu Toán · Bàn Toán", description: "Các bài nghiên cứu, mở rộng và ý tưởng toán học cao cấp trên Bàn Toán." },
+  { path: "/soan-tai-lieu", title: "Soạn tài liệu · Bàn Toán", description: "Tạo tài liệu học tập tùy chỉnh theo lớp và chuyên đề trên Bàn Toán." },
+  { path: "/may-tinh", title: "Máy tính Toán · Bàn Toán", description: "Công cụ tính toán hỗ trợ giải phương trình, hàm số và hình học trên Bàn Toán." },
+  { path: "/bao-cao-ca-nhan", title: "Báo cáo cá nhân · Bàn Toán", description: "Báo cáo tiến độ học tập cá nhân, điểm số và thời gian dành cho từng chuyên đề." },
+];
+for (const page of spaPages) {
+  addPage({
+    path: page.path,
+    title: page.title,
+    description: page.description,
+    noindex: page.noindex,
+    body: `<article>${breadcrumb(page.path, page.title.split(" · ")[0] ?? page.title)}<h1>${escapeHtml(page.title)}</h1>${paragraph(page.description)}<p><a href="/">Về trang chủ Bàn Toán</a></p></article>`,
+    structuredData: [learningResource(page.title, page.path, page.description, "Study guide"), breadcrumbData(page.path, page.title.split(" · ")[0] ?? page.title)],
+  });
+}
+
+// Trang tài liệu từng chuyên đề: /tai-lieu/:id
+for (const topic of topics.filter((t) => t.status === "ready")) {
+  const path = `/tai-lieu/${topic.id}`;
+  addPage({
+    path,
+    title: `${topic.title} — Tài liệu ôn tập · Bàn Toán`,
+    description: `${topic.blurb} Tài liệu ôn tập Toán lớp ${topic.grade}, chuyên đề ${topic.title}.`,
+    body: `<article>${breadcrumb(path, topic.title)}<h1>${escapeHtml(topic.title)} — Tài liệu ôn tập</h1>${paragraph(topic.blurb)}<p><strong>${streamName(topic.stream, "vi")} · Lớp ${topic.grade}</strong></p><p><a href="/t/${topic.id}">Xem chuyên đề trên Bàn Toán</a> · <a href="/kien-thuc/${topic.grade}">Xem kiến thức lớp ${topic.grade}</a></p></article>`,
+    structuredData: [learningResource(`${topic.title} — Tài liệu ôn tập`, path, topic.blurb, "Study guide"), breadcrumbData(path, topic.title)],
+  });
+}
+
+// Trang luyện tập theo lớp: /luyen-lop/:grade
+for (const grade of GRADES) {
+  const path = `/luyen-lop/${grade}`;
+  addPage({
+    path,
+    title: `Luyện tập Toán lớp ${grade} · Bàn Toán`,
+    description: `Bài tập thể hình Toán lớp ${grade}, tự động chấm điểm và giải thích lỗi từng bước.`,
+    body: `<article>${breadcrumb(path, `Lớp ${grade}`)}<h1>Luyện tập Toán lớp ${grade}</h1>${paragraph(`Bài tập thể hình Toán lớp ${grade}, tự động chấm điểm và giải thích lỗi từng bước.`)}<p><a href="/kien-thuc/${grade}">Xem kiến thức lớp ${grade}</a> · <a href="/luyen">Xem mọi bài tập luyện</a></p></article>`,
+    structuredData: [learningResource(`Luyện tập Toán lớp ${grade}`, path, `Bài tập thể hình Toán lớp ${grade}`, "Quiz"), breadcrumbData(path, `Lớp ${grade}`)],
   });
 }
 
