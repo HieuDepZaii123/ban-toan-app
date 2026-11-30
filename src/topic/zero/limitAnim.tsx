@@ -125,7 +125,7 @@ export function SineSqueezeAnim() {
     <Stage
       title={tt("Kẹp sin x / x giữa cos x và 1 khi x về 0", "Squeezing sin x / x between cos x and 1 as x goes to 0")}
       story={tt(
-        R`Trên đường tròn bán kính $1$, tam thức nhỏ, hình quạt và tam thức lớn lồng nhau cho $\sin x\le x\le\tan x$, từ đó $\cos x\le\frac{\sin x}{x}\le 1$. Hãy xem ba số này khi $x$ co về $0$: $\cos x$ dâng lên $1$ từ dưới, còn $\frac{\sin x}{x}$ bị kẹp ở giữa nên cũng đành về $1$.`,
+        R`Trên đường tròn bán kính $1$, tam giác nhỏ, hình quạt và tam giác lớn lồng nhau cho $\sin x\le x\le\tan x$, từ đó $\cos x\le\frac{\sin x}{x}\le 1$. Hãy xem ba số này khi $x$ co về $0$: $\cos x$ dâng lên $1$ từ dưới, còn $\frac{\sin x}{x}$ bị kẹp ở giữa nên cũng đành về $1$.`,
         R`On the unit circle the small triangle, the sector and the large triangle are nested and give $\sin x\le x\le\tan x$, hence $\cos x\le\frac{\sin x}{x}\le 1$. Watch the three numbers as $x$ shrinks to $0$: $\cos x$ rises to $1$ from below, and $\frac{\sin x}{x}$, squeezed in between, has no choice but to go to $1$.`,
       )}
       read={tt(
