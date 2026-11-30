@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { cards, QUESTION_TOTAL, streamName, streams } from "../content/cards.ts";
 import { A } from "../lib/route.tsx";
+import { courses } from "../content/university/courses.ts";
 import { sciences } from "../science/catalog.ts";
 import { countRight, useSlice } from "../lib/store.ts";
 import { fold, t } from "../lib/text.ts";
@@ -83,6 +84,25 @@ export function HomeDesk() {
               </section>
             );
           })
+        )}
+        {folded ? null : (
+          <section className="stream" aria-labelledby="university-home">
+            <h2 id="university-home">{t(lang, "Đại học", "University")}</h2>
+            <p className="lecture-note">
+              {t(lang, "Bốn môn toán đại học cùng khuôn với các chuyên đề: kiến thức, chứng minh, hình hoạt hình và thẻ đoán trước.", "Four university maths courses in the same format as the topics: knowledge, proofs, animated figures and guess-first cards.")}
+            </p>
+            <div className="science-list">
+              {courses.filter((course) => course.ready).map((course) => (
+                <A key={course.id} className="study-card" href={`/dai-hoc/${course.id}`}>
+                  <span>
+                    <strong>{t(lang, course.title, course.titleEn)}</strong>
+                    <small className="lecture-note">{t(lang, course.blurb, course.blurbEn)}</small>
+                  </span>
+                </A>
+              ))}
+            </div>
+            <p><A href="/dai-hoc">{t(lang, "Xem tất cả các môn đại học", "See all university courses")}</A></p>
+          </section>
         )}
         <section className="stream" aria-labelledby="science-home">
           <h2 id="science-home">{t(lang, "Khoa học", "Science")}</h2>
