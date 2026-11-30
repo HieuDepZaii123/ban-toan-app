@@ -519,8 +519,8 @@ function ComparePlans() {
           {rows.map(([what, free, paid]) => (
             <tr key={what}>
               <th scope="row">{what}</th>
-              <td>{free}</td>
-              <td>{paid}</td>
+              <td data-label={t(lang, "Miễn phí", "Free")}>{free}</td>
+              <td data-label="Premium">{paid}</td>
             </tr>
           ))}
         </tbody>

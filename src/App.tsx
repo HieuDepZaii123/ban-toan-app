@@ -11,6 +11,7 @@ import { StudyPlayer } from "./study/StudyPlayer.tsx";
 import { useScrollDirection } from "./ui/scrollDirection.ts";
 import { Atmosphere } from "./ui/Atmosphere.tsx";
 import { RightMenu } from "./ui/RightMenu.tsx";
+import { SiteHeader } from "./ui/SiteHeader.tsx";
 import { effectiveTheme, readThemeMode } from "./ui/themeMode.ts";
 import { useLang } from "./ui/useLang.ts";
 
@@ -64,10 +65,30 @@ function Guarded() {
   const lang = useLang();
   return (
     <Boundary key={path}>
-      <Suspense fallback={<p className="loading">{t(lang, "Đang mở tờ…", "Opening this page…")}</p>}>
+      <Suspense fallback={<PageLoading label={t(lang, "Đang mở trang…", "Opening this page…")} />}>
         <Shell />
       </Suspense>
     </Boundary>
+  );
+}
+
+/**
+ * While a page's code loads: the usual header and a grey outline of a page, instead of a blank screen
+ * with one line of text (which read as broken on a slow connection).
+ */
+function PageLoading({ label }: { label: string }) {
+  return (
+    <div className="desk">
+      <SiteHeader />
+      <main className="page-skel" role="status" aria-live="polite" aria-busy="true">
+        <span className="sr">{label}</span>
+        <i className="skel skel-kicker" aria-hidden="true" />
+        <i className="skel skel-title" aria-hidden="true" />
+        <i className="skel skel-line" aria-hidden="true" />
+        <i className="skel skel-line is-short" aria-hidden="true" />
+        <i className="skel skel-card" aria-hidden="true" />
+      </main>
+    </div>
   );
 }
 
