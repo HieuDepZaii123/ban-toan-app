@@ -195,6 +195,13 @@ const expected: Record<string, string> = {
   "quad-fence": String.raw`$200\text{ m}^2$`,
   "quad-delta": "Parabol tiếp xúc trục Ox tại đúng một điểm",
   "quad-cost": String.raw`$3$ tại $x = 2$`,
+  "quad-axis": String.raw`$x = 3$`,
+  "quad-transform": String.raw`$(2; 3)$`,
+  "quad-factor": String.raw`$(x + 2)(x + 3)$`,
+  "quad-read": String.raw`$(2; -4)$`,
+  "quad-optim": String.raw`$25$`,
+  "quad-compare": "Bề lõm quay xuống và hẹp hơn",
+  "quad-ddelta": String.raw`$c < 1$`,
   "trig-sin": String.raw`$\dfrac{1}{2}$`,
   "trig-cos": String.raw`$-\dfrac{\sqrt{3}}{2}$`,
   "trig-max": String.raw`$\sqrt{2}$`,
@@ -208,6 +215,11 @@ const expected: Record<string, string> = {
   "deriv-cubic": String.raw`$x = -1$ và $x = 1$`,
   "deriv-interval": String.raw`$3$ tại $x = 3$`,
   "deriv-brake": String.raw`$50\text{ m}$`,
+  "deriv-concave": String.raw`$x = 0$`,
+  "deriv-2nd": String.raw`$12$`,
+  "deriv-concavity": "Quay xuống",
+  "deriv-opt-area": String.raw`$x = 2$`,
+  "deriv-decrease": "Nghịch biến",
   "lim-hole": String.raw`$2$`,
   "lim-assign": String.raw`$2$`,
   "lim-jump": "Không tồn tại",
@@ -326,12 +338,12 @@ for (const [id, numeric] of banks) {
     checkQuestion(question, question.choices[0]);
   }
 }
-assert(counted === 183, `bank size ${counted}`);
+assert(counted === 195, `bank size ${counted}`);
 checkSheets();
 for (const id of ["ineq", "vector", "analytic", "triangle", "combo"]) {
   assert(questionsFor(id).length === 13, `${id} bank`);
 }
-assert(questionsFor("derivative").length === 14, "derivative bank");
+assert(questionsFor("derivative").length === 19, "derivative bank");
 assert(topicSummary("ineq", undefined, "vi").includes("6,5"), "ineq summary");
 assert(topicSummary("vector", undefined, "vi").includes("3"), "vector summary");
 assert(topicSummary("analytic", undefined, "vi").includes("√2"), "analytic summary");

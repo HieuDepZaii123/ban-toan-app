@@ -53,7 +53,66 @@ import {
 
 type Choice = { vi: string; en: string };
 
+/** Fixed questions added for quadratic and derivative: each answer is computed here from the formula. */
+function addedFixed(): Record<string, Choice> {
+  const tex = (text: string): Choice => both(`$${text}$`);
+  // y = 2(x - 3)^2 - 5: the axis is x = h.
+  const axisH = 3;
+  // y = x^2 shifted to (x - 2)^2 + 3: the vertex is (h; k).
+  const shift = { h: 2, k: 3 };
+  // x^2 + 5x + 6: integer roots r, s give (x - r)(x - s).
+  const [b, c] = [5, 6];
+  const disc = Math.sqrt(b * b - 4 * c);
+  const roots = [(-b + disc) / 2, (-b - disc) / 2].sort((p, q) => q - p);
+  const factor = roots.map((r) => `(x ${r < 0 ? "+" : "-"} ${Math.abs(r)})`).join("");
+  // y = x^2 - 4x: the vertex is (-b/2a; y).
+  const vx = 4 / 2;
+  const vy = vx * vx - 4 * vx;
+  // Sum 10: the largest x(10 - x) on a fine grid.
+  let best = -Infinity;
+  for (let x = 0; x <= 10; x += 0.001) best = Math.max(best, x * (10 - x));
+  // y = -2x^2 against y = x^2: the sign of a, and |a| against 1.
+  const a = -2;
+  const shapeVi = `Bề lõm quay ${a < 0 ? "xuống" : "lên"} và ${Math.abs(a) > 1 ? "hẹp" : "rộng"} hơn`;
+  const shapeEn = `Opens ${a < 0 ? "downward" : "upward"} and ${Math.abs(a) > 1 ? "narrower" : "wider"}`;
+  // x^2 + 2x + c: Δ = 4 - 4c > 0.
+  const cBound = 4 / 4;
+  // f(x) = x^3 - 3x: f''(x) = 6x changes sign where 6x = 0.
+  const inflection = 0 / 6;
+  // f(x) = x^3: f''(x) = 6x at x = 2.
+  const second = 6 * 2;
+  // -x^2 + 4x: f''(x) = -2.
+  const curvature = -2;
+  // Box from a 12 cm card: the largest x(12 - 2x)^2 on (0; 6) over a fine grid.
+  let boxX = 0;
+  let boxV = -Infinity;
+  for (let x = 0.001; x < 6; x += 0.001) {
+    const v = x * (12 - 2 * x) ** 2;
+    if (v > boxV) {
+      boxV = v;
+      boxX = x;
+    }
+  }
+  // f'(x) < 0 throughout.
+  const slopeSign = -1;
+  return {
+    "quad-axis": tex(`x = ${axisH}`),
+    "quad-transform": tex(`(${shift.h}; ${shift.k})`),
+    "quad-factor": tex(factor),
+    "quad-read": tex(`(${vx}; ${vy})`),
+    "quad-optim": tex(String(Math.round(best))),
+    "quad-compare": { vi: shapeVi, en: shapeEn },
+    "quad-ddelta": tex(`c < ${cBound}`),
+    "deriv-concave": tex(`x = ${inflection}`),
+    "deriv-2nd": tex(String(second)),
+    "deriv-concavity": curvature < 0 ? { vi: "Quay xuống", en: "Concave down" } : { vi: "Quay lên", en: "Concave up" },
+    "deriv-opt-area": tex(`x = ${Math.round(boxX)}`),
+    "deriv-decrease": slopeSign < 0 ? { vi: "Nghịch biến", en: "Decreasing" } : { vi: "Đồng biến", en: "Increasing" },
+  };
+}
+
 const FIXED: Record<string, Choice> = {
+  ...addedFixed(),
   "quad-delta": {
     vi: "Parabol tiếp xúc trục Ox tại đúng một điểm",
     en: "The parabola touches the x-axis at exactly one point",

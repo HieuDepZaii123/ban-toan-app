@@ -47,7 +47,7 @@ export const cards = [
     "titleEn": "Quadratic functions",
     "blurb": "Đỉnh, Δ và các bài toán nâng cao. Chuồng 40 m đạt 200 m².",
     "blurbEn": "Vertex, discriminant and advanced problems. A 40 m fence reaches 200 m².",
-    "questions": 13
+    "questions": 20
   },
   {
     "id": "ineq",
@@ -119,7 +119,7 @@ export const cards = [
     "titleEn": "Derivatives",
     "blurb": "Cát tuyến thành tiếp tuyến khi h về 0.",
     "blurbEn": "The secant becomes the tangent as h goes to 0.",
-    "questions": 14
+    "questions": 19
   },
   {
     "id": "survey",

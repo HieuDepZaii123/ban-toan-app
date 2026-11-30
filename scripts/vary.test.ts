@@ -261,7 +261,7 @@ for (let i = 0; i < 8 && !moved; i += 1) {
 }
 assert(moved, "a new session reshuffles the questions");
 
-assert(generators === 183, `expected 183 generators, saw ${generators}`);
+assert(generators === 195, `expected 195 generators, saw ${generators}`);
 
 if (fails.length > 0) {
   console.error(fails.join("\n"));

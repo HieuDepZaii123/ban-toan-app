@@ -1,7 +1,7 @@
 import type { Question } from "../types.ts";
 import { pick } from "../../lib/prng.ts";
 import { atX, made, metres, questionById, radFrac, read, seconds, texInt } from "./stem.ts";
-import { parametric, type Vary } from "./types.ts";
+import { fixedVary, parametric, type Vary } from "./types.ts";
 
 const BRAKES = [
   { v: 20, a: 4 }, { v: 30, a: 5 }, { v: 24, a: 6 }, { v: 20, a: 5 }, { v: 30, a: 6 },
@@ -23,6 +23,7 @@ export function derivativeVary(questions: readonly Question[]): Vary[] {
       { h: 3, m: 7 }, { h: 3, m: 8 },
     ]), (params) => intervalStem(q("deriv-interval"), params)),
     parametric(q("deriv-brake"), (rng) => pick(rng, BRAKES), (params) => brakeStem(q("deriv-brake"), params)),
+    ...["deriv-concave", "deriv-2nd", "deriv-concavity", "deriv-opt-area", "deriv-decrease"].map((id) => fixedVary(q(id))),
   ];
 }
 
