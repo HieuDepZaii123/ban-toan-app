@@ -16,6 +16,8 @@ OPENAI_API_KEY=
 AI_MODEL=openai/gpt-5.4-mini
 ```
 
+Tham số sinh: nhà miễn phí chạy `temperature` 0.3 và `top_p` 0.9 để giữ phép tính ổn định. Đổi bằng `TUTOR_TEMPERATURE` (0–2) và `TUTOR_TOP_P` (0–1). Đường trả phí (AI Gateway/OpenAI) giữ mặc định của nhà cung cấp trừ khi hai biến này được điền, vì model suy luận có thể từ chối `temperature` khác mặc định.
+
 ### Nhà cung cấp miễn phí
 
 Danh sách lấy từ [mnfst/awesome-free-llm-apis](https://github.com/mnfst/awesome-free-llm-apis) (CC0), chép nguyên `data.json` vào `vendor/awesome-free-llm-apis/`. Trợ lý chỉ dùng những nhà có gói miễn phí lâu dài, cần khóa thật và nói API kiểu OpenAI:

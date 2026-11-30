@@ -234,5 +234,21 @@ export const guides = {
     },
     "trap": "Dương: mẫu là số lần dương. Xúc xắc: $11$ cặp, không $12$, không $36$.",
     "trapEn": "A positive call: the sample is the positive calls. Dice: $11$ pairs, not $12$, not $36$."
+  },
+  "thong-ke": {
+    "soon": "Trung bình và phương sai, bảng tương quan và hệ tọa độ Oxy.",
+    "soonEn": "Mean and variance, correlation tables and Oxy coordinate system.",
+    "think": {
+      "nhin": "Dữ liệu số liệu và đồ thị, độ đi kèm giữa hai biến.",
+      "lam": "Trung bình $\\bar x$, phương sai $s^2$, hệ số tương quan $r$. Đường hồi quy.",
+      "ket": "Biến độc lập/hàng x, phụ thuộc/hàng y. Phân tán và tương quan."
+    },
+    "thinkEn": {
+      "nhin": "Data values and graphs, association between two variables.",
+      "lam": "Mean $\\bar x$, variance $s^2$, correlation coefficient $r$. Regression line.",
+      "ket": "Independent/x variable, dependent/y variable. Distribution and correlation."
+    },
+    "trap": "Tương quan không bằng nhân lý. Một điểm lệch có thể đoán tổng thể.",
+    "trapEn": "Correlation does not imply causation. One outlier may skew the whole dataset."
   }
 } satisfies Record<CardId, Guide>;

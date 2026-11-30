@@ -75,6 +75,7 @@ assert(replyLanguage("Hello") === "en" && replyLanguage("Xin chào") === "vi", "
 const helloEn = demoReply("Hello");
 assert(/solution thinking/i.test(helloEn), "english greeting");
 assert(TUTOR_INSTRUCTIONS.includes("mermaid") && TUTOR_INSTRUCTIONS.includes("Phép chia này đang đùa anh đấy"), "prompt tone");
+assert(/Oxy/.test(TUTOR_INSTRUCTIONS) && /Pearson/.test(TUTOR_INSTRUCTIONS) && /11 trên 36/.test(TUTOR_INSTRUCTIONS), "Bàn Toán approach rules in the prompt");
 const dirty = `<svg onload="alert(1)"><script>alert(1)</script><circle /></svg>`;
 const clean = sanitizeSvg(dirty);
 assert(!/script|onload/i.test(clean) && clean.includes("<circle"), "svg sanitized");

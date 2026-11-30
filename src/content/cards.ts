@@ -45,8 +45,8 @@ export const cards = [
     "status": "ready",
     "title": "Hàm số bậc hai",
     "titleEn": "Quadratic functions",
-    "blurb": "Đỉnh và Δ. Chuồng 40 m đạt 200 m².",
-    "blurbEn": "Vertex and discriminant. A 40 m fence reaches 200 m².",
+    "blurb": "Đỉnh, Δ và các bài toán nâng cao. Chuồng 40 m đạt 200 m².",
+    "blurbEn": "Vertex, discriminant and advanced problems. A 40 m fence reaches 200 m².",
     "questions": 13
   },
   {
@@ -204,6 +204,18 @@ export const cards = [
     "blurb": "Khi đã biết thêm một dữ kiện, mẫu số không còn là mẫu lúc đầu.",
     "blurbEn": "Once one more fact is known, the denominator is no longer the original sample.",
     "questions": 13
+  },
+  {
+    "id": "thong-ke",
+    "n": "15",
+    "stream": "chance",
+    "grade": "12",
+    "status": "ready",
+    "title": "Thống kê mô tả",
+    "titleEn": "Descriptive statistics",
+    "blurb": "Trung bình, phương sai, bảng tương quan và hệ trục tọa độ.",
+    "blurbEn": "Mean, variance, correlation tables and coordinate systems.",
+    "questions": 12
   }
 ] as const satisfies readonly Card[];
 

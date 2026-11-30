@@ -57,6 +57,10 @@ export const captions = {
     "36 kết quả của hai xúc xắc dựng histogram của tổng. Cột 7 cao nhất, bằng 6.",
     "All 36 outcomes of two dice build the histogram of the sum. The bar at 7 is tallest, height 6.",
   ],
+  "thong-ke": [
+    "Các điểm chạy trong hệ trục Oxy; đường gần nhất giữ ý nghĩa tương quan tuyến tính.",
+    "Points travel in the Oxy coordinate system; the closest line represents linear correlation.",
+  ],
 } satisfies Record<CardId, [string, string]>;
 
 export function captionFor(id: string, english: boolean): string {

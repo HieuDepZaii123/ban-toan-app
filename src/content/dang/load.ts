@@ -19,6 +19,7 @@ const loaders: Record<string, () => Promise<TopicDang>> = {
   triangle: () => import("./triangle.ts").then((mod) => mod.triangleDang),
   combo: () => import("./combo.ts").then((mod) => mod.comboDang),
   probability: () => import("./probability.ts").then((mod) => mod.probabilityDang),
+  "thong-ke": () => import("./thong-ke.ts").then((mod) => mod.thongKeDang),
 };
 
 export const DANG_IDS: readonly string[] = Object.keys(loaders);

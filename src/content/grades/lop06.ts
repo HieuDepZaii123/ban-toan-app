@@ -328,6 +328,26 @@ export const lop06: GradeBook = {
         ],
         { titleEn: "Points, lines, rays and line segments", figure: "segment" },
       ),
+      bai(
+        "hinh-hop-6",
+        "Hình hộp chữ nhật và hình lập phương",
+        R`Hình hộp chữ nhật và hình lập phương đều có $6$ mặt, $12$ cạnh và $8$ đỉnh. Mọi mặt của hình lập phương là hình vuông bằng nhau nên diện tích toàn phần bằng $6a^2$ với cạnh $a$.`,
+        [vd(
+          R`Một hình lập phương có cạnh $3$ xentimét. Tính diện tích một mặt và diện tích toàn phần.`,
+          [
+            buoc(R`Diện tích một mặt vuông là $3^2=9$ xentimét vuông.`, "Mỗi mặt của hình lập phương là hình vuông cạnh $3$ xentimét."),
+            buoc(R`Diện tích toàn phần là $6\cdot 9=54$ xentimét vuông.`, "Hình lập phương có sáu mặt vuông bằng nhau nên nhân diện tích một mặt với $6$."),
+          ],
+          R`Diện tích một mặt bằng $9$ xentimét vuông và diện tích toàn phần bằng $54$ xentimét vuông.`,
+          [{ expr: "3**2", expect: "9" }, { expr: "6*3**2", expect: "54" }],
+        )],
+        [
+          luyen(R`Hình lập phương cạnh $4$ xentimét có diện tích toàn phần bằng bao nhiêu?`, R`Diện tích toàn phần bằng $96$ xentimét vuông.`, [{ expr: "6*4**2", expect: "96" }], "Sáu mặt đều là hình vuông cạnh $4$, nên diện tích toàn phần là $6\\cdot 16$."),
+          luyen(R`Một hình hộp chữ nhật có $6$ mặt và $8$ đỉnh. Tổng số mặt và số đỉnh bằng bao nhiêu?`, R`Tổng bằng $14$.`, [{ expr: "6+8", expect: "14" }], "Cộng số mặt và số đỉnh của hình hộp chữ nhật."),
+          luyen(R`Hình lập phương có tổng độ dài $12$ cạnh bằng $36$ xentimét. Mỗi cạnh dài bao nhiêu?`, R`Mỗi cạnh dài $3$ xentimét.`, [{ expr: "36/12", expect: "3" }], "Mười hai cạnh của hình lập phương bằng nhau nên chia tổng độ dài cho $12$."),
+        ],
+        { titleEn: "Cuboids and cubes", figure: "cube" },
+      ),
     ], "Angles and regular shapes"),
     chuong("tk-xs-6", "Thống kê và xác suất thực nghiệm", [
       bai(

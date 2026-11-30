@@ -1,23 +1,32 @@
 import react from "@vitejs/plugin-react";
-import { copyFileSync, existsSync } from "node:fs";
 import { defineConfig, type Plugin } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 import { payApi } from "./server/pay/vitePlugin.ts";
+import { renderSeoHead, resolveSeoSiteUrl, SITE_DESCRIPTION, SITE_TITLE } from "./scripts/seo-meta.ts";
 
-function spa404(): Plugin {
+function seoBase(): Plugin {
+  const siteUrl = resolveSeoSiteUrl();
   return {
-    name: "spa-404",
-    apply: "build",
-    writeBundle() {
-      if (existsSync("dist/index.html")) copyFileSync("dist/index.html", "dist/404.html");
+    name: "seo-base",
+    transformIndexHtml(html) {
+      const head = renderSeoHead({
+        title: SITE_TITLE,
+        description: SITE_DESCRIPTION,
+        path: "/",
+        siteUrl,
+      });
+      return html.replace(
+        /<!-- SEO_HEAD_START -->[\s\S]*?<!-- SEO_HEAD_END -->/,
+        `<!-- SEO_HEAD_START -->\n    ${head}\n    <!-- SEO_HEAD_END -->`,
+      );
     },
   };
 }
 
 export default defineConfig({
   plugins: [
+    seoBase(),
     react(),
-    spa404(),
     payApi(),
     VitePWA({
       registerType: "autoUpdate",

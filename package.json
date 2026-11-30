@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && tsx scripts/build-seo.ts",
     "typecheck": "tsc -b",
     "lint": "oxlint",
     "test": "npm run test:server && npm run test:content && npm run test:ui",

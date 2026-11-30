@@ -12,6 +12,20 @@ function question() {
 }
 
 describe("ChatPanel", () => {
+  test("sends personal learning choices with the question", async () => {
+    const user = userEvent.setup();
+    const server = fakeServer({ "POST /api/chat": () => ({ body: { reply: "Try this diagnostic question." } }) });
+    renderAt("/", <ChatPanel onClose={() => undefined} />);
+    await user.click(screen.getByText("Personal tutor · choose how to learn"));
+    await user.selectOptions(screen.getByLabelText("Learning activity"), "assess");
+    await user.selectOptions(screen.getByLabelText("Grade"), "6");
+    await user.selectOptions(screen.getByLabelText("Goal"), "exam");
+    await user.selectOptions(screen.getByLabelText("Minutes per session"), "15");
+    await user.type(question(), "Fractions{Enter}");
+    await screen.findByText("Try this diagnostic question.");
+    expect(server.sent("POST /api/chat")[0]).toMatchObject({ activity: "assess", learner: { grade: 6, goal: "exam", minutes: 15 }, mode: "hint" });
+  });
+
   test("sends a question as a hint request and shows the reply with the quota left", async () => {
     const user = userEvent.setup();
     const server = fakeServer({

@@ -5,6 +5,7 @@ import { normalizeMath } from "./format.ts";
 import { verifiedNote } from "./facts.ts";
 import type { Limit, Quota } from "./limit.ts";
 import type { ChatImage } from "./model.ts";
+import { learningInstructions } from "./learning.ts";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const MAX_TURNS = 8;
@@ -147,7 +148,7 @@ export async function handleChat(request: Request, env: ChatEnv): Promise<Respon
     const photo = image ? "\nHọc sinh gửi kèm ảnh đề bài / The student attached a photo of the problem: đọc đề trong ảnh trước, chép lại đề bằng $...$ trong một dòng, rồi mới giải." : "";
     const reply = env.mode === "demo"
       ? demoReply(last.content, topicId)
-      : await env.complete(TUTOR_INSTRUCTIONS + MODE_INSTRUCTIONS[mode] + note + photo + verifiedNote(last.content), messages, image ?? undefined);
+      : await env.complete(TUTOR_INSTRUCTIONS + learningInstructions(body.activity, body.learner) + MODE_INSTRUCTIONS[mode] + note + photo + verifiedNote(last.content), messages, image ?? undefined);
     const text = normalizeMath(reply).trim();
     if (!text) return json(502, { error: "model", message: "Trợ lý chưa trả lời được. Thử lại sau.", premium, remaining, limit: dailyLimit });
     return json(200, { reply: text, mode: env.mode, remaining, limit: dailyLimit, premium });

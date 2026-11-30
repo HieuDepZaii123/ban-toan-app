@@ -329,7 +329,7 @@ export const lop09: GradeBook = {
           luyen(R`Đường kính đáy bằng $6$. Bán kính bằng bao nhiêu?`, R`Bán kính bằng $3$.`, [{ expr: "6/2", expect: "3" }], "Bán kính là nửa đường kính. Công thức thể tích dùng bán kính, không dùng đường kính."),
           luyen(R`Hình trụ bán kính $3$ và chiều cao $2$ có thể tích bằng bao nhiêu?`, R`Thể tích bằng $18\pi$.`, [{ expr: "pi*3**2*2", expect: "18*pi" }], "Bình phương bán kính bằng $9$. Nhân với chiều cao $2$ và với $\\pi$."),
         ],
-        { titleEn: "Volume of a cylinder", figure: "circle" },
+        { titleEn: "Volume of a cylinder", figure: "cylinder" },
       ),
       bai(
         "non-cau",
@@ -349,7 +349,27 @@ export const lop09: GradeBook = {
           luyen(R`Hình cầu bán kính $1$ có thể tích bằng bao nhiêu?`, R`Thể tích bằng $\frac{4}{3}\pi$.`, [{ expr: "Rational(4,3)*pi*1**3", expect: "Rational(4,3)*pi" }], "Lập phương bán kính $1$ vẫn bằng $1$. Còn lại đúng hệ số của công thức."),
           luyen(R`Hình nón và hình trụ có cùng đáy bán kính $2$ và cùng chiều cao $3$. Thể tích nón bằng một phần mấy thể tích trụ?`, R`Thể tích nón bằng một phần ba thể tích trụ, tức $4\pi$ khi trụ là $12\pi$.`, [{ expr: "Rational(1,3)*pi*2**2*3", expect: "4*pi" }], "Cùng đáy và cùng chiều cao thì nón bằng một phần ba trụ. Phép tính cho đúng thể tích nón."),
         ],
-        { titleEn: "Volume of a cone and a sphere" },
+        { titleEn: "Volume of a cone and a sphere", figure: "cone" },
+      ),
+      bai(
+        "hinh-cau-9",
+        "Diện tích mặt cầu và diện tích xung quanh hình nón",
+        R`Hình nón bán kính đáy $r$ và đường sinh $l$ có diện tích xung quanh $\pi rl$. Mặt cầu bán kính $r$ có diện tích bằng $4\pi r^2$, gấp bốn lần diện tích hình tròn lớn.`,
+        [vd(
+          R`Hình nón có bán kính đáy $3$ và đường sinh $5$. Mặt cầu có bán kính $2$. Tính diện tích xung quanh hình nón và diện tích mặt cầu.`,
+          [
+            buoc(R`Diện tích xung quanh hình nón bằng $\pi\cdot 3\cdot 5=15\pi$.`, "Thay bán kính đáy $3$ và đường sinh $5$ vào công thức $\\pi rl$."),
+            buoc(R`Diện tích mặt cầu bằng $4\pi\cdot 2^2=16\pi$.`, "Bình phương bán kính bằng $4$, rồi nhân với $4\\pi$ được $16\\pi$."),
+          ],
+          R`Diện tích xung quanh hình nón bằng $15\pi$ và diện tích mặt cầu bằng $16\pi$.`,
+          [{ expr: "pi*3*5", expect: "15*pi" }, { expr: "4*pi*2**2", expect: "16*pi" }],
+        )],
+        [
+          luyen(R`Mặt cầu bán kính $3$ có diện tích bằng bao nhiêu?`, R`Diện tích bằng $36\pi$.`, [{ expr: "4*pi*3**2", expect: "36*pi" }], "Dùng công thức $4\\pi r^2$ với bình phương bán kính bằng $9$."),
+          luyen(R`Hình nón bán kính đáy $4$, chiều cao $3$ có đường sinh $l=\sqrt{3^2+4^2}=5$. Diện tích xung quanh bằng bao nhiêu?`, R`Diện tích xung quanh bằng $20\pi$.`, [{ expr: "pi*4*5", expect: "20*pi" }], "Nhân $\\pi$ với bán kính đáy $4$ và đường sinh $5$."),
+          luyen(R`Mặt cầu có diện tích $100\pi$. Bán kính mặt cầu bằng bao nhiêu?`, R`Bán kính bằng $5$.`, [{ expr: "sqrt(100/4)", expect: "5" }], "Chia diện tích cho $4\\pi$ được $r^2=25$, lấy căn không âm được $5$."),
+        ],
+        { titleEn: "Surface area of a sphere and lateral area of a cone", figure: "sphere" },
       ),
     ], "Cylinders, cones and spheres"),
     chuong("tan-so", "Tần số tương đối", [
