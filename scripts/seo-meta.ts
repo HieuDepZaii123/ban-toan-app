@@ -46,11 +46,17 @@ export function renderSeoHead({
 }): string {
   const canonical = siteUrl ? new URL(path, siteUrl).href : "";
   const imageUrl = siteUrl ? new URL("/icon-512.png", siteUrl).href : "";
+  const hreflang = siteUrl
+    ? [`<link rel="alternate" hreflang="vi" href="${escapeHtml(canonical)}" />`,
+       `<link rel="alternate" hreflang="en" href="${escapeHtml(canonical)}" />`,
+       `<link rel="alternate" hreflang="x-default" href="${escapeHtml(canonical)}" />`]
+    : [];
   return [
     `<meta name="description" content="${escapeHtml(description)}" />`,
     `<title>${escapeHtml(title)}</title>`,
     canonical ? `<link rel="canonical" href="${escapeHtml(canonical)}" />` : "",
     noindex ? '<meta name="robots" content="noindex,follow" />' : "",
+    ...hreflang,
     `<meta property="og:type" content="${article ? "article" : "website"}" />`,
     `<meta property="og:title" content="${escapeHtml(title)}" />`,
     `<meta property="og:description" content="${escapeHtml(description)}" />`,
