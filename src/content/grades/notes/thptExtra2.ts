@@ -209,4 +209,12 @@ export const thptExtra2Notes: NoteBook = {
     R`Điểm tâm tỉ cự $K$ làm mất các số hạng bậc nhất, nên tổng bình phương có trọng số tách thành phần phụ thuộc $M$ chỉ qua $MK^2$ và một hằng số; tìm cực tiểu tổng chính là tìm cực tiểu khoảng cách từ $M$ đến $K$.`,
     R`Dùng trung điểm khi các trọng số không bằng nhau, hoặc quên cộng hằng số sau khi tìm khoảng cách nhỏ nhất.`,
   ),
+  "12/tiep-dien-cau": note(
+    R`Tiếp diện vuông góc với bán kính tại tiếp điểm nên pháp tuyến cho sẵn; với mặt phẳng song song, điều kiện tiếp xúc thành phương trình giá trị tuyệt đối có hai nghiệm, một ở mỗi phía của mặt cầu.`,
+    R`Bỏ sót một trong hai mặt phẳng song song vì chỉ lấy một dấu của giá trị tuyệt đối, hoặc so khoảng cách với bán kính bình phương.`,
+  ),
+  "12/ung-dung-oxyz-thuc-te": note(
+    R`Mỗi câu hỏi thực tế quy về một khoảng cách hoặc một dây cung trong không gian, nên hình học đường thẳng và mặt cầu cho đáp án khi đơn vị đã thống nhất; việc duy nhất cần chọn khi mô hình hóa là đặt gốc tọa độ ở đâu.`,
+    R`Lẫn đơn vị, như ki-lô-mét với mét hoặc giờ với phút, hoặc lấy khoảng cách tới một điểm của đường bay làm khoảng cách tới cả đường bay.`,
+  ),
 };

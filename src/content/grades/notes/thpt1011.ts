@@ -205,4 +205,16 @@ export const thpt1011Notes: NoteBook = {
     R`Thể tích khối chóp tam giác bằng một phần sáu giá trị tuyệt đối của tích hỗn tạp ba vectơ cạnh từ đỉnh, nên khi ba vectơ nhân với ba tỉ số thì thể tích nhân với tích ba tỉ số; mọi chóp đáy tứ giác chia được thành các chóp tam giác.`,
     R`Lấy tỉ số cạnh tính từ đáy thay vì từ đỉnh $S$, hoặc dùng công thức tích ba tỉ số khi hai khối không chung đỉnh.`,
   ),
+  "10/duong-tron-3-diem": note(
+    R`Dạng khai triển có ba số tự do, và một đường tròn được xác định bởi ba điểm, nên ba phép thế cho đúng ba phương trình cần thiết; điều kiện $a^2+b^2-c>0$ chỉ bảo đảm bán kính là số thực dương.`,
+    R`Đọc tâm là $(-a;\ -b)$ vì thấy dấu trừ, hoặc quên kiểm tra $a^2+b^2-c$ dương trước khi gọi đó là đường tròn.`,
+  ),
+  "10/dien-tich-heron": note(
+    R`Mọi công thức đều biểu diễn cùng một diện tích theo cách khác nhau, nên một bài thường cần một công thức để tìm $S$ và công thức khác để đổi $S$ thành $r$ hoặc $R$; định lí côsin cho góc mà công thức Heron không cho.`,
+    R`Dùng chu vi thay cho nửa chu vi trong công thức Heron, hoặc tính góc đối diện nhầm cạnh trong định lí côsin.`,
+  ),
+  "10/bpt-tham-so": note(
+    R`Parabol quay lên mà không cắt trục hoành thì nằm hẳn trên trục, parabol quay xuống mà không vượt qua trục thì nằm hẳn dưới trục, nên dấu của $a$ và dấu của $\Delta$ quyết định bất phương trình có đúng với mọi $x$ hay không.`,
+    R`Quên trường hợp $a=0$, hoặc dùng $\Delta<0$ khi bất phương trình không ngặt và dấu bằng được phép xảy ra.`,
+  ),
 };

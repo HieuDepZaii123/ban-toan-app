@@ -57,11 +57,11 @@ try {
     if (!/cả bốn ý/.test((await note.textContent()) ?? "")) fail(path, "chưa chọn gì mà không nhắc chọn đủ bốn ý");
     for (let i = 0; i < 4; i += 1) await rows.nth(i).getByLabel(truth[i] ? "Sai" : "Đúng", { exact: true }).check();
     await check.click();
-    if (!/Đúng 0\/4/.test((await note.textContent()) ?? "")) fail(path, `chọn sai cả bốn ý phải báo 0/4, đang là: ${await note.textContent()}`);
+    if (!/Đúng 0\/4 ý, tương ứng 0 trên 1 điểm/.test((await note.textContent()) ?? "")) fail(path, `chọn sai cả bốn ý phải báo 0/4, đang là: ${await note.textContent()}`);
     if (await check.isDisabled()) fail(path, "nút kiểm tra bị khóa khi chưa đúng");
     await rows.nth(0).getByLabel(truth[0] ? "Đúng" : "Sai", { exact: true }).check();
     await check.click();
-    if (!/Đúng 1\/4/.test((await note.textContent()) ?? "")) fail(path, `sửa đúng một ý phải báo 1/4, đang là: ${await note.textContent()}`);
+    if (!/Đúng 1\/4 ý, tương ứng 0,1 trên 1 điểm/.test((await note.textContent()) ?? "")) fail(path, `sửa đúng một ý phải báo 1/4, đang là: ${await note.textContent()}`);
     for (let i = 1; i < 4; i += 1) await rows.nth(i).getByLabel(truth[i] ? "Đúng" : "Sai", { exact: true }).check();
     await check.click();
     if (!/Đúng cả rồi/.test((await note.textContent()) ?? "")) fail(path, "đúng cả bốn ý mà không báo đúng");

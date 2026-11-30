@@ -11,6 +11,7 @@ import { lop12VectoKg } from "./lop11extra3.ts";
 import { lop12VectoUngDung } from "./lop12extra10.ts";
 import { lop12MatCauVtt, lop12OxyzVanDungCao } from "./lop12extra11.ts";
 import { vdcCucTriBinhPhuong, vdcDungHinhOxyz } from "./lop12extra12.ts";
+import { tiepDienCau, ungDungOxyzThucTe } from "./lop12extra13.ts";
 import { lop12OxyzTongHop } from "./lop12extra8.ts";
 
 const R = String.raw;
@@ -305,5 +306,5 @@ const lop12Base: GradeBook = {
 /** Hai chương bổ sung xen vào sau chương cùng mạch: ứng dụng đạo hàm sau khảo sát, kĩ thuật tích phân sau tích phân. */
 export const lop12: GradeBook = {
   ...lop12Base,
-  chapters: lop12Base.chapters.flatMap((chapter) => (chapter.id === "khao-sat" ? [chapter, lop12UngDung, lop12DoThi, lop12TuongGiao, lop12VectoKg, lop12VectoUngDung] : chapter.id === "tich-phan" ? [chapter, lop12KyThuat, lop12TichPhanNC] : chapter.id === "oxyz" ? [chapter, lop12TichCoHuong, lop12PtOxyz, lop12QuanHeOxyz, lop12DtOxyzNC, lop12OxyzNC, lop12MatCauVtt, lop12OxyzTongHop, { ...lop12OxyzVanDungCao, lessons: [...lop12OxyzVanDungCao.lessons, vdcDungHinhOxyz, vdcCucTriBinhPhuong] }] : chapter.id === "tk-12" ? [chapter, lop12TkNC] : chapter.id === "xs-12" ? [chapter, lop12XsNC] : [chapter])),
+  chapters: lop12Base.chapters.flatMap((chapter) => (chapter.id === "khao-sat" ? [chapter, lop12UngDung, lop12DoThi, lop12TuongGiao, lop12VectoKg, lop12VectoUngDung] : chapter.id === "tich-phan" ? [chapter, lop12KyThuat, lop12TichPhanNC] : chapter.id === "oxyz" ? [chapter, lop12TichCoHuong, lop12PtOxyz, lop12QuanHeOxyz, lop12DtOxyzNC, lop12OxyzNC, { ...lop12MatCauVtt, lessons: [...lop12MatCauVtt.lessons, tiepDienCau] }, lop12OxyzTongHop, { ...lop12OxyzVanDungCao, lessons: [...lop12OxyzVanDungCao.lessons, vdcDungHinhOxyz, vdcCucTriBinhPhuong, ungDungOxyzThucTe] }] : chapter.id === "tk-12" ? [chapter, lop12TkNC] : chapter.id === "xs-12" ? [chapter, lop12XsNC] : [chapter])),
 };

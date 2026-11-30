@@ -311,7 +311,10 @@ function AskForm({ ask, index, lang, correct, onCorrect, onNote }: { ask: GradeA
       }
       const right = marks.filter((mark, i) => mark === ask.truth[i]).length;
       const all = right === ask.truth.length;
-      onNote(all ? t(lang, "Đúng cả rồi.", "All correct.") : t(lang, `Đúng ${right}/${ask.truth.length} ý. Xem lại các ý còn lại rồi thử lại nhé.`, `${right} of ${ask.truth.length} correct. Look at the rest again and try once more.`));
+      const SCALE = [0, 0.1, 0.25, 0.5, 1];
+      const score = ask.truth.length === 4 ? SCALE[right]! : right / ask.truth.length;
+      const shown = lang === "vi" ? String(score).replace(".", ",") : String(score);
+      onNote(all ? t(lang, "Đúng cả rồi, được trọn điểm.", "All correct, full marks.") : t(lang, `Đúng ${right}/${ask.truth.length} ý, tương ứng ${shown} trên 1 điểm theo thang đề thi 2025. Xem lại các ý còn lại rồi thử lại nhé.`, `${right} of ${ask.truth.length} correct, worth ${shown} out of 1 mark on the 2025 exam scale. Look at the rest again and try once more.`));
       if (all) onCorrect();
       return;
     }
