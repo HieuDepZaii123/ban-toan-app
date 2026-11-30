@@ -140,12 +140,11 @@ export const probabilityKnowledge: TopicKnowledge = {
           ],
           suyKhac: [
             {
-              cach: "Bằng quy nạp theo số nhánh, gộp các nhánh",
+              cach: "Bằng chuẩn hóa xác suất có điều kiện",
               buoc: [
-                R`Giả sử mọi $P(B_i)>0$. Với một nhánh ($n=1$) thì $B_1=\Omega$ và $P(A)=P(B_1)P(A\mid B_1)$ đúng, vì $P(B_1)=1$ và $P(A\mid\Omega)=P(A)$. Giả sử công thức đúng cho mọi nhóm đầy đủ có $n-1$ nhánh trên mọi không gian xác suất.`,
-                R`Với $n$ nhánh, gộp $C=B_2\cup\dots\cup B_n$. Khi đó $B_1$ và $C$ rời nhau và phủ kín $\Omega$, nên $A$ tách thành $A\cap B_1$ và $A\cap C$ rời nhau. Theo quy tắc nhân, $P(A)=P(B_1)P(A\mid B_1)+P(C)P(A\mid C)$.`,
-                R`Xác suất có điều kiện $P(\cdot\mid C)$ cũng là một xác suất (không âm, $P(C\mid C)=1$, cộng được cho biến cố rời nhau) trên không gian thu hẹp thành $C$, trong đó $B_2,\dots,B_n$ là nhóm đầy đủ có $n-1$ nhánh. Theo giả thiết quy nạp, $P(A\mid C)=\sum_{i=2}^{n}P(B_i\mid C)\,P(A\mid B_i\cap C)$, với $B_i\cap C=B_i$ và $P(B_i\mid C)=\frac{P(B_i)}{P(C)}$.`,
-                R`Thay vào bước hai: $P(C)P(A\mid C)=\sum_{i=2}^{n}P(B_i)P(A\mid B_i)$, nên $P(A)=\sum_{i=1}^{n}P(B_i)P(A\mid B_i)$. Cách này đi từ trường hợp hai nhánh lên $n$ nhánh, không cần tách $A$ thành $n$ phần cùng lúc.`,
+                R`Giả sử $P(A)>0$. Khi biết $A$ xảy ra, các nhánh $B_1,\dots,B_n$ vẫn đôi một xung khắc và phủ kín không gian thu hẹp $A$, nên các xác suất có điều kiện cộng lại bằng $1$: $\sum_{i=1}^{n}P(B_i\mid A)=1$.`,
+                R`Theo định nghĩa, $P(B_i\mid A)=\frac{P(B_i\cap A)}{P(A)}$, và theo quy tắc nhân, $P(B_i\cap A)=P(B_i)P(A\mid B_i)$. Thay vào tổng ở bước một: $\frac{1}{P(A)}\sum_{i=1}^{n}P(B_i)P(A\mid B_i)=1$.`,
+                R`Nhân hai vế với $P(A)$ được $P(A)=\sum_{i=1}^{n}P(B_i)P(A\mid B_i)$. Nếu $P(A)=0$ thì mỗi số hạng $P(B_i)P(A\mid B_i)=P(B_i\cap A)$ không vượt quá $P(A)=0$, nên hai vế cùng bằng $0$. Hướng này đi từ việc các xác suất có điều kiện phải tổng bằng $1$, thay vì cộng các phần của $A$; nó chung ý với cách thứ nhất ở chỗ các nhánh chia hết mọi kết quả.`,
               ],
             },
           ],
@@ -161,9 +160,9 @@ export const probabilityKnowledge: TopicKnowledge = {
             {
               cach: "Bằng tỉ lệ cược giữa hai nhánh",
               buoc: [
-                R`Cố định $B=B_i$ và $\overline{B}$ là hợp các nhánh còn lại; giả sử $P(A)>0$, $P(\overline{B})>0$. Theo định nghĩa, $P(B\mid A)=\frac{P(B\cap A)}{P(A)}$ và $P(\overline{B}\mid A)=\frac{P(\overline{B}\cap A)}{P(A)}$. Lập tỉ số hai xác suất: $P(A)$ triệt tiêu, được $r=\frac{P(B\mid A)}{P(\overline{B}\mid A)}=\frac{P(B\cap A)}{P(\overline{B}\cap A)}$ (giả sử $P(\overline{B}\cap A)>0$).`,
-                R`Áp dụng quy tắc nhân cho cả tử và mẫu: $r=\frac{P(B)}{P(\overline{B})}\cdot\frac{P(A\mid B)}{P(A\mid \overline{B})}$. Vế phải là tỉ lệ cược lúc đầu nhân với tỉ số khả dĩ của bằng chứng $A$; đến đây chưa cần tính $P(A)$.`,
-                R`Hai xác suất sau khi biết $A$ có tổng bằng $1$, tức $P(B\mid A)(1+r)=1$, nên $P(B\mid A)=\frac{r}{1+r}$. Nhân tử số và mẫu số của $\frac{r}{1+r}$ với $P(\overline{B})P(A\mid \overline{B})$ được $P(B\mid A)=\frac{P(B)P(A\mid B)}{P(B)P(A\mid B)+P(\overline{B})P(A\mid \overline{B})}$.`,
+                R`Cố định $B=B_i$ và $\overline{B}$ là hợp các nhánh còn lại; giả sử $P(A)>0$ để chia được cho $P(A)$. Theo định nghĩa, $P(B\mid A)=\frac{P(B\cap A)}{P(A)}$ và $P(\overline{B}\mid A)=\frac{P(\overline{B}\cap A)}{P(A)}$. Nếu $P(\overline{B}\cap A)=0$ thì $P(\overline{B}\mid A)=0$, $P(B\mid A)=1$ và công thức đúng ngay. Ngược lại lập tỉ số: $P(A)$ triệt tiêu, được $r=\frac{P(B\mid A)}{P(\overline{B}\mid A)}=\frac{P(B\cap A)}{P(\overline{B}\cap A)}$.`,
+                R`Giả sử thêm $P(\overline{B})>0$ rồi áp dụng quy tắc nhân cho tử và mẫu: $r=\frac{P(B)}{P(\overline{B})}\cdot\frac{P(A\mid B)}{P(A\mid \overline{B})}$. Vế phải là tỉ lệ cược lúc đầu nhân với tỉ số khả dĩ của bằng chứng $A$; đến đây chưa cần tính $P(A)$.`,
+                R`Hai xác suất sau khi biết $A$ có tổng bằng $1$, tức $P(\overline{B}\mid A)(1+r)=1$, nên $P(\overline{B}\mid A)=\frac{1}{1+r}$ và $P(B\mid A)=r\,P(\overline{B}\mid A)=\frac{r}{1+r}$. Nhân tử số và mẫu số của $\frac{r}{1+r}$ với $P(\overline{B})P(A\mid \overline{B})$ được $P(B\mid A)=\frac{P(B)P(A\mid B)}{P(B)P(A\mid B)+P(\overline{B})P(A\mid \overline{B})}$.`,
                 R`Mẫu số là $P(A)$ theo xác suất toàn phần với nhóm hai nhánh $B,\overline{B}$, nên đây đúng là công thức Bayes cho nhánh $B_i$.`,
               ],
             },

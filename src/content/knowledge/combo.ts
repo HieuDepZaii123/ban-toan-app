@@ -42,11 +42,11 @@ export const comboKnowledge: TopicKnowledge = {
           ],
           suyKhac: [
             {
-              cach: "Bằng quy nạp theo số cách của phương án thứ hai",
+              cach: "Bằng hàm chỉ thị",
               buoc: [
-                R`Quy nạp theo $n$. Với $n=0$, phương án thứ hai không có cách nào nên tổng số cách là $m=m+0$.`,
-                R`Giả sử khi phương án thứ hai có $n$ cách thì tổng là $m+n$. Thêm một cách mới thứ $n+1$ cho phương án thứ hai; vì hai phương án không có cách chung nên cách này chưa được đếm, và tổng tăng đúng $1$, thành $m+n+1$.`,
-                R`Nếu hai phương án có $c$ cách chung thì tách phương án thứ hai thành các cách đã có ở phương án thứ nhất ($c$ cách) và các cách còn lại ($n-c$ cách, rời với phương án thứ nhất). Áp dụng kết quả trên cho phần rời được $m+(n-c)$.`,
+                R`Với một tập $S$ các cách, đặt $1_S(x)=1$ nếu cách $x$ thuộc $S$ và $1_S(x)=0$ nếu không. Số cách của $S$ là tổng $\sum_x 1_S(x)$ lấy trên mọi cách $x$ có thể xét.`,
+                R`Nếu hai phương án không có cách chung thì mỗi cách $x$ thuộc nhiều nhất một phương án. Xét ba khả năng: $x$ chỉ ở phương án thứ nhất, chỉ ở phương án thứ hai, hoặc ở cả hai (không xảy ra). Trong hai khả năng đầu, $1_{A\cup B}(x)=1_A(x)+1_B(x)=1$; nếu $x$ ở ngoài cả hai thì cả hai vế bằng $0$.`,
+                R`Cộng đẳng thức $1_{A\cup B}=1_A+1_B$ trên mọi cách $x$ được $m+n$ ở vế phải, đúng là số cách của $A\cup B$.`,
               ],
             },
           ],

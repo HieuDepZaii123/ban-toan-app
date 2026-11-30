@@ -225,10 +225,10 @@ export const analyticKnowledge: TopicKnowledge = {
             {
               cach: "Bằng hệ ba mặt phẳng",
               buoc: [
-                R`Viết đường thẳng thành giao của hai mặt phẳng không song song có pháp tuyến $\vec{n}_1$, $\vec{n}_2$. Chỉ phương $\vec{u}$ vuông góc với cả hai pháp tuyến nên cùng phương với $\vec{n}_1\times\vec{n}_2$. Điểm chung của đường thẳng và mặt phẳng $(P)$ có pháp tuyến $\vec{n}$ là nghiệm của hệ ba phương trình bậc nhất ba ẩn.`,
-                R`Định thức của hệ là $\det(\vec{n}_1,\vec{n}_2,\vec{n})=(\vec{n}_1\times\vec{n}_2)\cdot\vec{n}$, tức bằng $k\,\vec{u}\cdot\vec{n}$ với một số $k\neq0$.`,
+                R`Mọi đường thẳng trong không gian viết được thành giao của hai mặt phẳng không song song có pháp tuyến $\vec{n}_1$, $\vec{n}_2$. Chỉ phương $\vec{u}$ vuông góc với cả hai pháp tuyến nên cùng phương với $\vec{n}_1\times\vec{n}_2$. Điểm chung của đường thẳng và mặt phẳng $(P)$ có pháp tuyến $\vec{n}$ là nghiệm của hệ ba phương trình bậc nhất ba ẩn.`,
+                R`Định thức của hệ là $\det(\vec{n}_1,\vec{n}_2,\vec{n})=(\vec{n}_1\times\vec{n}_2)\cdot\vec{n}$, tức bằng $k\,\vec{u}\cdot\vec{n}$ với một số $k\neq0$ (vì hai pháp tuyến không cùng phương nên tích có hướng khác $\vec{0}$).`,
                 R`Nếu $\vec{u}\cdot\vec{n}\neq0$ thì định thức khác $0$ và theo quy tắc Cramer hệ có đúng một nghiệm: đường thẳng cắt mặt phẳng tại đúng một điểm.`,
-                R`Nếu $\vec{u}\cdot\vec{n}=0$ thì định thức bằng $0$, không còn nghiệm duy nhất. Khi đó một điểm $M$ của đường thẳng quyết định: nếu $M\notin(P)$ thì hệ vô nghiệm (song song), nếu $M\in(P)$ thì cả đường thẳng nằm trong $(P)$ (vô số nghiệm).`,
+                R`Nếu $\vec{u}\cdot\vec{n}=0$ thì định thức bằng $0$, không còn nghiệm duy nhất. Lấy $M$ thuộc đường thẳng: mọi điểm của đường có dạng $M+t\vec{u}$ và $\vec{n}\cdot(M+t\vec{u})=\vec{n}\cdot M$ không đổi theo $t$. Vậy các điểm của đường thẳng hoặc đều thuộc $(P)$ (khi $M\in(P)$: cả đường nằm trong $(P)$, vô số nghiệm), hoặc đều không thuộc $(P)$ (khi $M\notin(P)$: hệ vô nghiệm, song song).`,
               ],
             },
           ],
