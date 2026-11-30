@@ -32,7 +32,7 @@ assert.equal(/từ chối|chỉ hỗ trợ/i.test(weather), false);
 assert.equal(/thời tiết/.test(weather), true);
 assert.equal(/1\)/.test(mockTutor("đạo hàm của x^2")), true);
 
-for (const card of cards) assert.ok(advanced[card.id], card.id);
+for (const card of cards.filter((item) => item.status === "ready")) assert.ok(advanced[card.id], card.id);
 
 // Đánh giá: lời giải gọi đáp án bằng chữ cái đang hiện, không phải vị trí gốc trước khi xáo.
 let moved = 0;

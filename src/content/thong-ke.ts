@@ -6,12 +6,13 @@ export const thongKeLesson: Lesson = {
   basic: [
     { k: "mo", vi: R`Thống kê mô tả là tập hợp các phương pháp thu thập, tổng hợp và trình bày dữ liệu số.`, en: R`Descriptive statistics is a collection of methods for collecting, organizing and presenting numerical data.` },
     { k: "dinh", vi: R`Trung bình cộng $\bar x = \dfrac{\sum x_i}{n}$: tổng các giá trị chia cho số phần tử. Phương sai quần thể $s^2 = \dfrac{\sum (x_i-\bar x)^2}{n}$.`, en: R`Arithmetic mean $\bar x = \dfrac{\sum x_i}{n}$: sum of values divided by number of elements. Population variance $s^2 = \dfrac{\sum (x_i-\bar x)^2}{n}$.` },
-    { k: "vd", vi: R`Dãy 2, 4, 4, 6, 8: trung bình 4,8. Phương sai tính bằng bao nhiêu?`, en: R`List 2, 4, 4, 6, 8: mean 4.8. What is the variance?` },
+    { k: "vd", vi: R`Dãy $2, 4, 4, 6, 8$: $\bar x = 4{,}8$, tổng bình phương độ lệch $20{,}8$, nên $s^2 = 20{,}8/5 = 4{,}16$.`, en: R`List $2, 4, 4, 6, 8$: $\bar x = 4.8$, squared deviations add to $20.8$, so $s^2 = 20.8/5 = 4.16$.` },
   ],
   exam: [
-    { k: "dinh", vi: R`Bảng tương quan Pearson $r = \dfrac{\sum (x_i-\bar x)(y_i-\bar y)}{\sqrt{\sum (x_i-\bar x)^2 \sum (y_i-\bar y)^2}}$. Giá trị $r$ nằm giữa $-1$ và $1$.`, en: R`Pearson correlation coefficient $r = \dfrac{\sum (x_i-\bar x)(y_i-\bar y)}{\sqrt{\sum (x_i-\bar x)^2 \sum (y_i-\bar y)^2}}$. Value of $r$ is between $-1$ and $1$.` },
-    { k: "vd", vi: R`Từ bảng dưới đây, tính $r$ và diễn giải: cột x và cột y có mối quan hệ tuyến tính mạnh không?`, en: R`From the table below, calculate $r$ and interpret: do the x and y columns have a strong linear relationship?` },
-    { k: "kiem", vi: R`Tính sai số tuyệt đối và tương đối khi xấp xỉ giá trị.`, en: R`Calculate absolute and relative error when approximating a value.` },
+    { k: "dinh", vi: R`Hệ số tương quan Pearson $r = \dfrac{\sum (x_i-\bar x)(y_i-\bar y)}{\sqrt{\sum (x_i-\bar x)^2 \sum (y_i-\bar y)^2}}$. Giá trị $r$ nằm giữa $-1$ và $1$.`, en: R`Pearson correlation coefficient $r = \dfrac{\sum (x_i-\bar x)(y_i-\bar y)}{\sqrt{\sum (x_i-\bar x)^2 \sum (y_i-\bar y)^2}}$. Value of $r$ is between $-1$ and $1$.` },
+    { k: "vd", vi: R`Với $x = 1, 2, 3, 4, 5$ và $y = 2, 3, 5, 6, 7$: $r = \dfrac{13}{\sqrt{10\cdot 17{,}2}} \approx 0{,}99$, quan hệ tuyến tính dương rất mạnh.`, en: R`For $x = 1, 2, 3, 4, 5$ and $y = 2, 3, 5, 6, 7$: $r = \dfrac{13}{\sqrt{10\cdot 17.2}} \approx 0.99$, a very strong positive linear relationship.` },
+    { k: "loi", vi: R`Phương sai quần thể chia cho $n$, phương sai mẫu chia cho $n-1$. Với $2, 4, 4, 6, 8$: chia $5$ được $4{,}16$, chia $4$ được $5{,}2$. Đọc kỹ đề hỏi loại nào.`, en: R`Population variance divides by $n$, sample variance by $n-1$. For $2, 4, 4, 6, 8$: dividing by $5$ gives $4.16$, by $4$ gives $5.2$. Read which one is asked.` },
+    { k: "kiem", vi: R`Dãy $1, 2, 3$: $\bar x = 2$ và $s^2 = \dfrac{1 + 0 + 1}{3} = \dfrac{2}{3}$.`, en: R`List $1, 2, 3$: $\bar x = 2$ and $s^2 = \dfrac{1 + 0 + 1}{3} = \dfrac{2}{3}$.` },
   ],
 };
 
@@ -40,20 +41,20 @@ export const thongKeQuestions: Question[] = [
     id: "thong-ke-phuong-sai",
     prompt: "Dãy 2, 4, 4, 6, 8. Tính phương sai quần thể.",
     promptEn: "List 2, 4, 4, 6, 8. Calculate population variance.",
-    choices: [R`$8/3$`, R`$16/5$`, R`$8/5$`, R`$4$`],
-    choicesEn: [R`$8/3$`, R`$16/5$`, R`$8/5$`, R`$4$`],
+    choices: [R`$8/3$`, R`$104/25$`, R`$8/5$`, R`$4$`],
+    choicesEn: [R`$8/3$`, R`$104/25$`, R`$8/5$`, R`$4$`],
     answer: 1,
-    hint: "Trung bình 4,8; bình phương độ lệch: 7,84; 0,64; 0,64; 1,44; 10,24; tổng 20,8 chia 5 được 4,16 = 16/5.",
-    hintEn: "Mean 4.8; squared deviations: 7.84, 0.64, 0.64, 1.44, 10.24; sum 20.8 divided by 5 gives 4.16 = 16/5.",
+    hint: "Trung bình 4,8; bình phương độ lệch: 7,84; 0,64; 0,64; 1,44; 10,24; tổng 20,8 chia 5 được 4,16 = 104/25.",
+    hintEn: "Mean 4.8; squared deviations: 7.84, 0.64, 0.64, 1.44, 10.24; sum 20.8 divided by 5 gives 4.16 = 104/25.",
     steps: [
       R`Trung bình $\bar x = (2+4+4+6+8)/5 = 24/5 = 4{,}8$.`,
       R`Bình phương độ lệch: $(2-4{,}8)^2=7{,}84$, $(4-4{,}8)^2=0{,}64$, $(4-4{,}8)^2=0{,}64$, $(6-4{,}8)^2=1{,}44$, $(8-4{,}8)^2=10{,}24$.`,
-      R`Tổng bình phương: $7{,}84+0{,}64+0{,}64+1{,}44+10{,}24=20{,}8$.`,
+      R`Tổng bình phương $20{,}8$, chia cho $5$: phương sai $4{,}16 = 104/25$.`,
     ],
     stepsEn: [
       R`Arithmetic mean $\bar x = (2+4+4+6+8)/5 = 24/5 = 4.8$.`,
       R`Squared deviations: $(2-4.8)^2=7.84$, $(4-4.8)^2=0.64$, $(4-4.8)^2=0.64$, $(6-4.8)^2=1.44$, $(8-4.8)^2=10.24$.`,
-      R`Sum of squared deviations is $20.8$. Variance: $20.8/5 = 4.16 = 16/5$.`,
+      R`Sum of squared deviations is $20.8$. Variance: $20.8/5 = 4.16 = 104/25$.`,
     ],
   },
   {
@@ -63,8 +64,8 @@ export const thongKeQuestions: Question[] = [
     choices: [R`$r \approx 0{,}99$`, R`$r \approx 0{,}85$`, R`$r \approx -0{,}99$`, R`$r \approx -0{,}85$`],
     choicesEn: [R`$r \approx 0{,}99$`, R`$r \approx 0{,}85$`, R`$r \approx -0{,}99$`, R`$r \approx -0{,}85$`],
     answer: 0,
-    hint: "Sử dụng công thức $r = \dfrac{\sum (x_i-\bar x)(y_i-\bar y)}{\sqrt{\sum (x_i-\bar x)^2 \sum (y_i-\bar y)^2}}$.",
-    hintEn: "Use the formula $r = \dfrac{\sum (x_i-\bar x)(y_i-\bar y)}{\sqrt{\sum (x_i-\bar x)^2 \sum (y_i-\bar y)^2}}$.",
+    hint: R`Sử dụng công thức $r = \dfrac{\sum (x_i-\bar x)(y_i-\bar y)}{\sqrt{\sum (x_i-\bar x)^2 \sum (y_i-\bar y)^2}}$.`,
+    hintEn: R`Use the formula $r = \dfrac{\sum (x_i-\bar x)(y_i-\bar y)}{\sqrt{\sum (x_i-\bar x)^2 \sum (y_i-\bar y)^2}}$.`,
     steps: [
       R`Trung bình $\bar x = 3$ và $\bar y = 4{,}6$.`,
       R`Tổng tích độ lệch: $13$; tổng bình phương: $\sum (x_i-\bar x)^2 = 10$ và $\sum (y_i-\bar y)^2 = 17{,}2$.`,
@@ -83,8 +84,8 @@ export const thongKeQuestions: Question[] = [
     choices: [R`$\dfrac{2\sqrt{5}}{5}$`, R`$\dfrac{4\sqrt{5}}{5}$`, R`$\dfrac{6\sqrt{5}}{5}$`, R`$\dfrac{8\sqrt{5}}{5}$`],
     choicesEn: [R`$\dfrac{2\sqrt{5}}{5}$`, R`$\dfrac{4\sqrt{5}}{5}$`, R`$\dfrac{6\sqrt{5}}{5}$`, R`$\dfrac{8\sqrt{5}}{5}$`],
     answer: 0,
-    hint: "Công thức khoảng cách từ điểm $(x_0; y_0)$ tới đường thẳng $Ax + By + C = 0$ là $\dfrac{|Ax_0+By_0+C|}{\sqrt{A^2+B^2}}$.",
-    hintEn: "The formula for distance from point $(x_0; y_0)$ to line $Ax + By + C = 0$ is $\dfrac{|Ax_0+By_0+C|}{\sqrt{A^2+B^2}}$.",
+    hint: R`Công thức khoảng cách từ điểm $(x_0; y_0)$ tới đường thẳng $Ax + By + C = 0$ là $\dfrac{|Ax_0+By_0+C|}{\sqrt{A^2+B^2}}$.`,
+    hintEn: R`The formula for distance from point $(x_0; y_0)$ to line $Ax + By + C = 0$ is $\dfrac{|Ax_0+By_0+C|}{\sqrt{A^2+B^2}}$.`,
     steps: [
       R`Viết đường thẳng thành dạng chung: $2x - y + 1 = 0$, nên $A=2$, $B=-1$, $C=1$.`,
       R`Thay điểm $(3; 5)$ vào: $|2\cdot 3 + (-1)\cdot 5 + 1| = |6 - 5 + 1| = 2$.`,

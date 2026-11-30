@@ -17,7 +17,8 @@ function assert(cond: boolean, message: string): void {
 assert(allStudies.length === 28, `expected 28 investigations, found ${allStudies.length}`);
 assert(studyBriefs.length === 28, "the notebook lists 28 investigations");
 
-for (const card of cards) {
+// A topic still marked "stub" (Sắp có) gets its investigations when it opens.
+for (const card of cards.filter((item) => item.status === "ready")) {
   const found = allStudies.filter((study) => study.topic === card.id);
   assert(found.length === 2, `${card.id} has ${found.length} investigations`);
 }

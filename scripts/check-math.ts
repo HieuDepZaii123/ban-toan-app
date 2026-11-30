@@ -276,7 +276,7 @@ const expected: Record<string, string> = {
   "cmb-order": "6",
 };
 
-assert(topics.length === 14, `topic count ${topics.length}`);
+assert(topics.length === 15, `topic count ${topics.length}`);
 assert(topics.filter((topic) => topic.status === "ready").length === 14, "ready count");
 assert(QUESTION_TOTAL === 183, `QUESTION_TOTAL ${QUESTION_TOTAL}`);
 
