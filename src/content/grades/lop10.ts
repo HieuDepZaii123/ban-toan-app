@@ -7,6 +7,7 @@ import { lop10ConicNC } from "./lop1011extra3.ts";
 import { lop10DuongTronNC } from "./lop1011extra4.ts";
 import { bptThamSo, dienTichHeron, duongTronBaDiem } from "./lop1011extra5.ts";
 import { baiCua, gop } from "./merge.ts";
+import { dinhLiCosin, menhDeLuongTu, quyTacVectoMp, soGanDungQuyTron } from "./lop1011extra6.ts";
 
 const R = String.raw;
 
@@ -456,14 +457,15 @@ export const lop10: GradeBook = {
   ...lop10Base,
   chapters: lop10Base.chapters.flatMap((chapter) => {
     if (chapter.id === "ham-bac-hai") return [lop10HamSo, { ...chapter, lessons: [...chapter.lessons, bptThamSo] }, lop10UngDung];
-    if (chapter.id === "luong-giac") return [{ ...chapter, lessons: [...chapter.lessons, dienTichHeron] }];
-    if (chapter.id === "vecto") return [chapter, lop10ToaDoVt];
+    if (chapter.id === "luong-giac") return [{ ...chapter, lessons: [...chapter.lessons.flatMap((l) => (l.id === "giai-tam-giac" ? [dinhLiCosin, l] : [l])), dienTichHeron] }];
+    if (chapter.id === "vecto") return [{ ...chapter, lessons: [quyTacVectoMp, ...chapter.lessons] }, lop10ToaDoVt];
     if (chapter.id === "toa-do") {
       const duongThang = { ...chapter, title: "Đường thẳng trong mặt phẳng", lessons: baiCua(chapter, "duong-thang") };
       const duongTron = { ...lop10DuongTronNC, title: "Đường tròn trong mặt phẳng", lessons: [...baiCua(chapter, "duong-tron"), ...lop10DuongTronNC.lessons, duongTronBaDiem] };
       return [gop(duongThang, null, lop10DuongThangNC), duongTron, lop10ConicNC];
     }
-    if (chapter.id === "thong-ke") return [gop(chapter, null, lop10ThongKeNC)];
+    if (chapter.id === "thong-ke") return [gop({ ...chapter, lessons: chapter.lessons.flatMap((l) => (l.id === "sai-so" ? [l, soGanDungQuyTron] : [l])) }, null, lop10ThongKeNC)];
+    if (chapter.id === "menh-de") return [{ ...chapter, lessons: [...chapter.lessons, menhDeLuongTu] }];
     return [chapter];
   }),
 };

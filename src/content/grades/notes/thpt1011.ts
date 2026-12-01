@@ -217,4 +217,20 @@ export const thpt1011Notes: NoteBook = {
     R`Parabol quay lên mà không cắt trục hoành thì nằm hẳn trên trục, parabol quay xuống mà không vượt qua trục thì nằm hẳn dưới trục, nên dấu của $a$ và dấu của $\Delta$ quyết định bất phương trình có đúng với mọi $x$ hay không.`,
     R`Quên trường hợp $a=0$, hoặc dùng $\Delta<0$ khi bất phương trình không ngặt và dấu bằng được phép xảy ra.`,
   ),
+  "10/menh-de-luong-tu": note(
+    R`Một phản ví dụ đủ để bác bỏ mệnh đề "với mọi", còn một ví dụ đủ để chứng minh mệnh đề "tồn tại"; sự bất đối xứng này là lý do phủ định đổi chỗ hai lượng từ.`,
+    R`Chỉ phủ định phần bên trong mà giữ nguyên lượng từ, hoặc cho rằng mệnh đề kéo theo sai khi mệnh đề đảo của nó sai.`,
+  ),
+  "10/dinh-li-cosin": note(
+    R`Định lí côsin là định lí Pi-ta-go cộng thêm một số hạng phụ thuộc góc, cho biết tam giác lệch khỏi tam giác vuông bao nhiêu; công thức trung tuyến suy ra từ việc áp dụng nó hai lần.`,
+    R`Dùng góc không xen giữa hai cạnh đã cho, hoặc quên dấu trừ trước $2bc\cos A$ khi góc tù.`,
+  ),
+  "10/quy-tac-vecto-mp": note(
+    R`Mỗi quy tắc nói rằng các vectơ nối đuôi nhau cộng lại bằng vectơ từ đuôi đầu tiên đến đầu cuối cùng, nên một tổng dài rút gọn được bằng cách nối các điểm liên tiếp; hệ thức trung điểm và trọng tâm cùng ý này.`,
+    R`Nối các vectơ không nối đuôi nhau, hoặc đảo thứ tự ở quy tắc hiệu và ra $\overrightarrow{BC}$ thay cho $\overrightarrow{CB}$.`,
+  ),
+  "10/so-gan-dung-quy-tron": note(
+    R`Quy tròn làm số lệch nhiều nhất nửa đơn vị của hàng giữ lại, nên nửa đơn vị đó là độ chính xác; sai số tương đối so độ bất định này với độ lớn của chính số đó.`,
+    R`Lấy cả đơn vị của hàng làm độ chính xác thay cho nửa đơn vị, hoặc chia độ chính xác cho số đúng thay cho số gần đúng.`,
+  ),
 };
