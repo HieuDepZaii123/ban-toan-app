@@ -3,6 +3,7 @@
  * Chạy: tsx scripts/university.test.ts
  */
 import { execFileSync } from "node:child_process";
+import { cards } from "../src/content/cards.ts";
 import { UNI_TOPICS } from "../src/content/university.ts";
 import { MARK, mathProblems } from "./testkit.ts";
 
@@ -11,7 +12,9 @@ function assert(cond: boolean, message: string): void {
   if (!cond) fails.push(message);
 }
 
-assert(UNI_TOPICS.length >= 3, `cần ít nhất 3 chủ đề, có ${UNI_TOPICS.length}`);
+const university = cards.filter((card) => card.grade === "university").map((card) => card.id).sort();
+assert(university.length >= 3, `cần ít nhất 3 chủ đề đại học, có ${university.length}`);
+assert(JSON.stringify(UNI_TOPICS.map((topic) => topic.id).sort()) === JSON.stringify(university), "mỗi chủ đề đại học có đúng một bài khởi động cùng id");
 assert(new Set(UNI_TOPICS.map((topic) => topic.id)).size === UNI_TOPICS.length, "trùng id chủ đề");
 for (const topic of UNI_TOPICS) {
   assert(topic.lines.length === topic.linesEn.length && topic.lines.length >= 2, `${topic.id}: ý chính thiếu hoặc lệch tiếng`);

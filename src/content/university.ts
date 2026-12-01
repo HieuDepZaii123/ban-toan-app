@@ -1,6 +1,7 @@
 /**
- * Cấp Đại học: chủ đề vượt chương trình phổ thông lớp 1–12. Mỗi chủ đề có vài ý chính,
- * một bài tự giải, lời giải từng bước và đáp số. Số liệu kiểm trong scripts/university.test.ts.
+ * Cấp Đại học: bài khởi động cho mỗi chủ đề có `grade: "university"` trong cards.ts (cùng id).
+ * Trang /dai-hoc là mục lục: tên và mô tả lấy từ thẻ chủ đề, rồi ý chính, một bài tự giải và lời giải.
+ * Số liệu kiểm trong scripts/university.test.ts.
  */
 export type UniTopic = {
   id: string;
@@ -22,7 +23,7 @@ const R = String.raw;
 
 export const UNI_TOPICS: UniTopic[] = [
   {
-    id: "linearalgebra",
+    id: "linear-algebra",
     title: "Đại số tuyến tính",
     titleEn: "Linear algebra",
     blurb: "Ma trận, định thức và hạng: viết một hệ phương trình gọn thành $Ax=b$.",
@@ -51,7 +52,7 @@ export const UNI_TOPICS: UniTopic[] = [
     ],
   },
   {
-    id: "calculusadvanced",
+    id: "calculus-advanced",
     title: "Giải tích",
     titleEn: "Calculus",
     blurb: "Nguyên hàm và đổi biến: cầu nối từ tích phân lớp 12 sang giải tích đại học.",
@@ -80,7 +81,7 @@ export const UNI_TOPICS: UniTopic[] = [
     ],
   },
   {
-    id: "probabilityadvanced",
+    id: "probability-advanced",
     title: "Xác suất: phân phối chuẩn",
     titleEn: "Probability: the normal distribution",
     blurb: "Đường cong hình chuông và quy tắc 68–95–99,7.",
