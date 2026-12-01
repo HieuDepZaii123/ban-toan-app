@@ -7,6 +7,7 @@ import { collectGradeChecks, gradeBooks, lessonsOf } from "../src/content/grades
 import { GRADES, loadGradeBook } from "../src/content/grades/load.ts";
 import { findLesson } from "../src/content/grades/lessons.ts";
 import { cards } from "../src/content/cards.ts";
+import { EXPLAIN } from "../src/content/grades/explain.ts";
 import { MARK } from "./testkit.ts";
 
 const fails: string[] = [];
@@ -132,7 +133,16 @@ for (const book of gradeBooks) {
   }
 }
 
-for (const card of cards) assert(linked.has(card.id), `chuyên đề ${card.id} chưa được nối từ lớp 10–12`);
+// Mỗi bài có đúng một mục giải thích viết riêng, và không có mục thừa.
+const lessonIds = gradeBooks.flatMap((book) => book.chapters.flatMap((chapter) => chapter.lessons.map((lesson) => lesson.id)));
+assert(new Set(lessonIds).size === lessonIds.length, "mã bài trùng giữa các lớp");
+for (const id of lessonIds) assert(id in EXPLAIN, `bài ${id} chưa có Vì sao đúng / Lỗi hay gặp viết riêng`);
+for (const id of Object.keys(EXPLAIN)) assert(lessonIds.includes(id), `mục giải thích thừa: ${id}`);
+
+for (const card of cards) {
+  if (card.grade === "university") continue; // Đại học: không thuộc chương trình lớp 10–12.
+  assert(linked.has(card.id), `chuyên đề ${card.id} chưa được nối từ lớp 10–12`);
+}
 
 const allBlob = JSON.stringify(gradeBooks);
 assert(!allBlob.includes("BPT"), "còn viết tắt BPT");

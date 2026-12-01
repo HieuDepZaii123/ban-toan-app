@@ -17,36 +17,31 @@ export function SearchPage() {
   const { search, go } = useRoute();
   const urlQuery = new URLSearchParams(search).get("q") ?? "";
   const [query, setQuery] = useState(urlQuery);
-  const [results, setResults] = useState<SearchResult[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [seenUrl, setSeenUrl] = useState(urlQuery);
+  // Kết quả của lần tìm xong gần nhất; "đang tìm" khi lần đó chưa khớp ô nhập.
+  const [found, setFound] = useState<{ key: string; rows: SearchResult[] }>({ key: "", rows: [] });
+  if (seenUrl !== urlQuery) {
+    setSeenUrl(urlQuery);
+    setQuery(urlQuery);
+  }
+  const key = `${lang}|${query}`;
+  const results = useMemo(() => (query.trim() ? found.rows : []), [query, found.rows]);
+  const loading = query.trim() !== "" && found.key !== key;
 
   useEffect(() => {
     document.title = t(lang, "Tìm kiếm · Bàn Toán", "Search · Bàn Toán");
   }, [lang]);
 
   useEffect(() => {
-    setQuery(urlQuery);
-  }, [urlQuery]);
-
-  useEffect(() => {
-    if (!query.trim()) {
-      setResults([]);
-      setLoading(false);
-      return;
-    }
+    if (!query.trim()) return;
     let live = true;
-    setLoading(true);
     const timer = window.setTimeout(() => {
       void searchSite(query, lang, 60)
         .then((rows) => {
-          if (!live) return;
-          setResults(rows);
-          setLoading(false);
+          if (live) setFound({ key: `${lang}|${query}`, rows });
         })
         .catch(() => {
-          if (!live) return;
-          setResults([]);
-          setLoading(false);
+          if (live) setFound({ key: `${lang}|${query}`, rows: [] });
         });
     }, 100);
     return () => {

@@ -197,11 +197,9 @@ const expected: Record<string, string> = {
   "quad-delta": "Parabol tiếp xúc trục Ox tại đúng một điểm",
   "quad-cost": String.raw`$3$ tại $x = 2$`,
   "quad-axis": String.raw`$x = 3$`,
-  "quad-transform": "2; 3",
+  "quad-transform": String.raw`$(2; 3)$`,
   "quad-factor": String.raw`$(x + 2)(x + 3)$`,
-  "quad-read": String.raw`$(2; -4)$`,
-  "quad-optim": String.raw`$800\text{ m}^2$`,
-  "quad-compare": "xuống",
+  "quad-compare": "Bề lõm quay xuống và hẹp hơn",
   "quad-ddelta": String.raw`$c < 1$`,
   "trig-sin": String.raw`$\dfrac{1}{2}$`,
   "trig-cos": String.raw`$-\dfrac{\sqrt{3}}{2}$`,
@@ -216,11 +214,15 @@ const expected: Record<string, string> = {
   "deriv-cubic": String.raw`$x = -1$ và $x = 1$`,
   "deriv-interval": String.raw`$3$ tại $x = 3$`,
   "deriv-brake": String.raw`$50\text{ m}$`,
-  "deriv-concave": String.raw`Cực đại tại $x=-1$, cực tiểu tại $x=1$, $f''(0)=0$ là điểm uốn`,
   "deriv-2nd": String.raw`$12$`,
-  "deriv-concavity": "lõm xuống",
-  "deriv-opt-area": String.raw`$\dfrac{8}{3}$`,
-  "deriv-decrease": String.raw`$\uparrow$`,
+  "deriv-opt-area": String.raw`$x = 2$`,
+  "deriv-decrease": "Nghịch biến",
+  "thong-ke-trung-binh": String.raw`$6$`,
+  "thong-ke-trung-vi": String.raw`$5$`,
+  "thong-ke-phuong-sai": String.raw`$5{,}6$`,
+  "thong-ke-do-lech-chuan": String.raw`$2$`,
+  "thong-ke-tu-phan-vi": String.raw`$7$`,
+  "thong-ke-ghep-nhom": String.raw`$23$`,
   "lim-hole": String.raw`$2$`,
   "lim-assign": String.raw`$2$`,
   "lim-jump": "Không tồn tại",
@@ -296,7 +298,7 @@ const expected: Record<string, string> = {
 
 assert(topics.length === 18, `topic count ${topics.length}`);
 assert(topics.filter((topic) => topic.status === "ready").length === 18, "ready count");
-assert(QUESTION_TOTAL === 246, `QUESTION_TOTAL ${QUESTION_TOTAL}`);
+assert(QUESTION_TOTAL === 248, `QUESTION_TOTAL ${QUESTION_TOTAL}`);
 
 const banks = [
   ["quadratic", quadraticQuestions],
@@ -345,12 +347,12 @@ for (const [id, numeric] of banks) {
     checkQuestion(question, question.choices[0]);
   }
 }
-assert(counted === 195, `bank size ${counted}`);
+assert(counted === 209, `bank size ${counted}`);
 checkSheets();
 for (const id of ["ineq", "vector", "analytic", "triangle", "combo"]) {
   assert(questionsFor(id).length === 13, `${id} bank`);
 }
-assert(questionsFor("derivative").length === 19, "derivative bank");
+assert(questionsFor("derivative").length === 17, "derivative bank");
 assert(topicSummary("ineq", undefined, "vi").includes("6,5"), "ineq summary");
 assert(topicSummary("vector", undefined, "vi").includes("3"), "vector summary");
 assert(topicSummary("analytic", undefined, "vi").includes("√2"), "analytic summary");
