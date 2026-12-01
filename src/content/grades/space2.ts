@@ -425,5 +425,24 @@ export const spaceFigures2: Record<string, SpaceFigure> = {
     view: { dx: 0.3, dz: 0.25 },
     alt: { vi: "Hai mặt cầu cùng bán kính có tâm I và K cắt nhau theo một đường tròn nằm trong mặt phẳng vuông góc với đường nối hai tâm tại trung điểm M.", en: "Two spheres of equal radius with centres I and K meet in a circle lying in the plane perpendicular to the line of centres at the midpoint M." },
   },
+  "11/vdc-hinh-kg-11": {
+    ...(() => {
+      const f = pyr([0, 0, 2], { A: [0, 0, 0], B: [2, 0, 0], C: [2, 2, 0], D: [0, 2, 0] }, ["CD", "DA"]);
+      return { points: { ...f.points, O: [1, 1, 0] as P3 }, edges: [...f.edges, { a: "B", b: "D", s: "hidden" as const }, { a: "A", b: "O", s: "hl" as const }, { a: "S", b: "O", s: "hl2" as const }] };
+    })(),
+    planes: [{ pts: ["S", "B", "D"], tone: "a" }],
+    right: [{ at: "A", p: "B", q: "S" }],
+    dots: ["O"],
+    alt: { vi: "Hình chóp S.ABCD có đáy là hình vuông và SA vuông góc với đáy; O là tâm đáy, mặt phẳng SBD được tô màu và góc SOA là góc giữa hai mặt phẳng SBD và ABCD.", en: "A pyramid S.ABCD with a square base and SA perpendicular to the base; O is the centre of the base, the plane SBD is shaded and the angle SOA is the angle between the planes SBD and ABCD." },
+  },
+  "11/ung-dung-kg-11": {
+    ...(() => {
+      const f = pyr([3, 3, 4], { A: [0, 0, 0], B: [6, 0, 0], C: [6, 6, 0], D: [0, 6, 0] }, ["CD", "DA"]);
+      return { points: { ...f.points, M: [3, 0, 0] as P3, O: [3, 3, 0] as P3 }, edges: [...f.edges, { a: "S", b: "M", s: "hl" as const }, { a: "S", b: "O", s: "hl2" as const }, { a: "O", b: "M", s: "hidden" as const }] };
+    })(),
+    right: [{ at: "O", p: "S", q: "M" }],
+    dots: ["M", "O"],
+    alt: { vi: "Mái nhà hình chóp tứ giác đều S.ABCD với tâm đáy O và M là trung điểm của một cạnh đáy; tam giác vuông SOM có hai cạnh góc vuông là chiều cao SO và OM, còn cạnh huyền SM là trung đoạn của mái.", en: "A roof in the shape of a regular square pyramid S.ABCD with the centre O of the base and M the midpoint of a base side; the right triangle SOM has legs SO, the height, and OM, and its hypotenuse SM is the slant height of the roof." },
+  },
 };
 export { cross };

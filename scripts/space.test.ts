@@ -338,6 +338,16 @@ const sum = (p: P3) => p[0] + p[1] + p[2];
   assert.ok(near(on(k, "F")[0], 1), "tiêu điểm cách đỉnh 1");
   assert.ok(near(on(k, "S2")[2] ** 2, 4 * on(k, "S2")[0]), "điểm phản xạ thuộc parabol");
 }
+{
+  const k = "11/vdc-hinh-kg-11";
+  const S = on(k, "S"), A = on(k, "A"), O = on(k, "O");
+  assert.ok(near(len(sub(O, A)), Math.SQRT2) && near(len(sub(S, A)), 2) && near(len(sub(S, O)), Math.sqrt(6)), "AO = căn 2, SA = 2, SO = căn 6");
+}
+{
+  const k = "11/ung-dung-kg-11";
+  const S = on(k, "S"), M = on(k, "M"), O = on(k, "O");
+  assert.ok(near(len(sub(S, O)), 4) && near(len(sub(O, M)), 3) && near(len(sub(S, M)), 5), "SO = 4, OM = 3, SM = 5");
+}
 // Hình của chương đại cương lớp 11.
 {
   const k = "11/giao-tuyen";

@@ -237,4 +237,16 @@ export const thpt1011Notes: NoteBook = {
     R`Mọi ứng dụng đều quy về đọc một số đo thành tọa độ rồi dùng phương trình chính tắc, nên ý nghĩa vật lý, tiêu điểm là nơi tín hiệu hội tụ, đến thẳng từ hình học của đường conic.`,
     R`Đặt đỉnh parabol sai chỗ làm độ sâu và nửa bề rộng đổi vai trò, hoặc lấy cả bề rộng miệng thay cho nửa bề rộng.`,
   ),
+  "10/vdc-bac-hai-10": note(
+    R`Mọi biểu thức đối xứng của hai nghiệm chỉ phụ thuộc tổng và tích, nên điều kiện về nghiệm thành phương trình theo tham số mà không cần giải phương trình bậc hai; biệt thức cho biết nghiệm có tồn tại hay không.`,
+    R`Quên kiểm tra biệt thức không âm sau khi giải ra tham số, hoặc chỉ yêu cầu tổng dương cho hai nghiệm dương.`,
+  ),
+  "11/vdc-hinh-kg-11": note(
+    R`Cả ba đại lượng nằm trong cùng một tam giác vuông nhỏ gồm đường cao, đoạn trong đáy và cạnh bên, nên một hình vẽ cho cả thể tích, góc và khoảng cách.`,
+    R`Dùng cả đường chéo thay cho nửa đường chéo trong tam giác vuông, hoặc đọc góc giữa hai mặt từ cặp đường thẳng sai.`,
+  ),
+  "11/ung-dung-kg-11": note(
+    R`Câu hỏi thực tế về mái nhà hay dây neo thực chất là câu hỏi về một tam giác vuông ẩn trong hình, nên việc chính là tìm tam giác đó và gọi đúng hai cạnh góc vuông.`,
+    R`Dùng chiều cao của khối chóp thay cho trung đoạn khi tính diện tích mặt bên, hoặc dùng cả cạnh đáy thay cho nửa cạnh đáy.`,
+  ),
 };
