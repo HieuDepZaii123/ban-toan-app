@@ -108,22 +108,4 @@ export const advanced: Record<string, { lines: string[]; drill: string; answer: 
     answer: "$1$",
     steps: ["$E[X]=0\\cdot0{,}5+2\\cdot0{,}5$.", "Kết quả $1$."],
   },
-  linearalgebra: {
-    lines: ["Hệ phương trình Ax=b có nghiệm khi rank(A) = rank M.", "Định thức không bằng 0 nghĩa là ma trận khả nghịch."],
-    drill: "Xác định xem hệ $\\begin{cases} x+y=2 \\\\ x-y=0 \\end{cases}$ có nghiệm không.",
-    answer: "Có nghiệm duy nhất $x=y=1$.",
-    steps: ["Ma trận $A=\\begin{pmatrix}1&1\\\\1&-1\\\\end{pmatrix}$, định thức $-2\\neq0$, nên khả nghịch.", "Giải hệ được $x=y=1$.", "Hệ có nghiệm duy nhất."],
-  },
-  calculusadvanced: {
-    lines: ["Tích phân bất định có hằng số C trên mỗi khoảng liên thông.", "Quy tắc thay thế: $\\int f(g(x))g'(x)dx = \\int f(u)du$ với $u=g(x)$."],
-    drill: "Tính $\\int 2x\\cos(x^2)dx$.",
-    answer: "$\\sin(x^2) + C$.",
-    steps: ["Thay $u=x^2$, $du=2x\\,dx$.", "$\\int \\cos u\\,du=\\sin u+C=\\sin(x^2)+C$.", "Kết quả."],
-  },
-  probabilityadvanced: {
-    lines: ["Phân phối chuẩn: hàm mật độ $f(x)=\\dfrac{1}{\\sqrt{2\\pi\\sigma^2}}e^{-\\dfrac{(x-\\mu)^2}{2\\sigma^2}}$.", "Quy tắc 68–95–99,7 cho phân phối chuẩn."],
-    drill: "Xác suất biến ngẫu nhiên $X\\sim N(0,1)$ nằm trong $[-1;1]$ là bao nhiêu?",
-    answer: "Khoảng $68\\%$.",
-    steps: ["Khoảng $68\\%$ giá trị nằm trong một độ lệch chuẩn quanh trung bình.", "Với $\\mu=0$, $\\sigma=1$, đoạn $[-1;1]$ là $\\pm1$ độ lệch chuẩn.", "Kết quả khoảng $68\\%$."],
-  },
 };
