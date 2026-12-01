@@ -80,7 +80,8 @@ export const NAV_GROUPS: NavGroup[] = [
     en: "More",
     top: false,
     pages: [
-      { href: "/gioi-thieu", id: "refer", label: "Giới thiệu", en: "Refer" },
+      { href: "/gioi-thieu", id: "about", label: "Giới thiệu", en: "About" },
+      { href: "/gioi-thieu-ban-be", id: "refer", label: "Giới thiệu bạn bè", en: "Refer a friend" },
       { href: "/phu-huynh", id: "parent", label: "Phụ huynh", en: "Parents", also: ["/bao-cao"] },
       { href: "/chinh-sach", id: "policy", label: "Chính sách", en: "Policy" },
     ],

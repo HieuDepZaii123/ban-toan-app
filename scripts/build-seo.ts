@@ -266,7 +266,8 @@ const spaPages: Array<{ path: string; title: string; description: string; noinde
   { path: "/xuong-hinh", title: "Xử lý hình ảnh Toán · Bàn Toán", description: "Chụp ảnh bài toán để Bàn Toán nhận dạng, giải và hướng dẫn từng bước." },
   { path: "/luyen", title: "Luyện tập Toán · Bàn Toán", description: "Bài tập thể hình theo từng chuyên đề, tự động chấm điểm và giải thích lỗi." },
   { path: "/so-loi", title: "Tổ chức sai lầm · Bàn Toán", description: "Xem và phân loại các lỗi hay gặp khi học Toán, với cách khắc phục từng loại." },
-  { path: "/gioi-thieu", title: "Giới thiệu Bàn Toán · Bàn Toán", description: "Giới thiệu về Bàn Toán, đội ngũ phát triển và mục tiêu giáo dục." },
+  { path: "/gioi-thieu", title: "Giới thiệu Bàn Toán · Bàn Toán", description: "Bàn Toán là nền tảng học toán lớp 1–12 kiểu bàn học sống: hình tương tác, ví dụ giải, bài luyện và lời giải từng bước." },
+  { path: "/gioi-thieu-ban-be", title: "Giới thiệu bạn bè · Bàn Toán", description: "Chia sẻ link giới thiệu Bàn Toán; hoa hồng ghi khi bạn bè trả Premium và được duyệt chi.", noindex: true },
   { path: "/nghien-cuu", title: "Nghiên cứu Toán · Bàn Toán", description: "Các bài nghiên cứu, mở rộng và ý tưởng toán học cao cấp trên Bàn Toán." },
   { path: "/soan-tai-lieu", title: "Soạn tài liệu · Bàn Toán", description: "Tạo tài liệu học tập tùy chỉnh theo lớp và chuyên đề trên Bàn Toán." },
   { path: "/may-tinh", title: "Máy tính Toán · Bàn Toán", description: "Công cụ tính toán hỗ trợ giải phương trình, hàm số và hình học trên Bàn Toán." },
@@ -329,7 +330,15 @@ await writeFile(robotsPath, robots, "utf8");
 
 if (siteUrl) {
   const entries = pages.filter((page) => !page.noindex);
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.map((page) => `  <url><loc>${escapeHtml(new URL(page.path, siteUrl).href)}</loc></url>`).join("\n")}\n</urlset>\n`;
+  const urlXml = (page: SeoPage): string => {
+    const loc = escapeHtml(new URL(page.path, siteUrl).href);
+    const isHome = page.path === "/";
+    const isTopicOrLesson = page.path.startsWith("/t/") || page.path.startsWith("/kien-thuc/") || page.path.startsWith("/phuong-phap/") || page.path.startsWith("/tai-lieu/") || page.path.startsWith("/luyen-lop/");
+    const priority = isHome ? "1.0" : isTopicOrLesson ? "0.8" : "0.6";
+    const changefreq = isHome || isTopicOrLesson ? "weekly" : "monthly";
+    return `  <url><loc>${loc}</loc><changefreq>${changefreq}</changefreq><priority>${priority}</priority></url>`;
+  };
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.map(urlXml).join("\n")}\n</urlset>\n`;
   await writeFile(join(dist, "sitemap.xml"), xml, "utf8");
 } else {
   console.warn("SEO_SITE_URL is unset; canonical URLs and sitemap.xml were omitted.");

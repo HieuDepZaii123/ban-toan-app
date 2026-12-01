@@ -29,6 +29,7 @@ const WorkshopPage = lazy(() => import("./pages/WorkshopPage.tsx").then((mod) =>
 const DrillPage = lazy(() => import("./pages/DrillPage.tsx").then((mod) => ({ default: mod.DrillPage })));
 const MissPage = lazy(() => import("./pages/MissPage.tsx").then((mod) => ({ default: mod.MissPage })));
 const ReferPage = lazy(() => import("./pages/ReferPage.tsx").then((mod) => ({ default: mod.ReferPage })));
+const AboutPage = lazy(() => import("./pages/AboutPage.tsx").then((mod) => ({ default: mod.AboutPage })));
 const ResearchIdeasPage = lazy(() => import("./pages/ResearchIdeasPage.tsx").then((mod) => ({ default: mod.ResearchIdeasPage })));
 const DocPage = lazy(() => import("./pages/DocPage.tsx").then((mod) => ({ default: mod.DocPage })));
 const MethodsPage = lazy(() => import("./pages/MethodsPage.tsx").then((mod) => ({ default: mod.MethodsPage })));
@@ -117,7 +118,8 @@ function Shell() {
   if (path === "/xuong-hinh") return <WorkshopPage />;
   if (path === "/luyen") return <DrillPage />;
   if (path === "/so-loi") return <MissPage />;
-  if (path === "/gioi-thieu") return <ReferPage />;
+  if (path === "/gioi-thieu") return <AboutPage />;
+  if (path === "/gioi-thieu-ban-be") return <ReferPage />;
   if (path === "/nghien-cuu") return <ResearchIdeasPage />;
   if (path === "/soan-tai-lieu") return <DocPage />;
   if (path === "/may-tinh") return <CalcPage />;
