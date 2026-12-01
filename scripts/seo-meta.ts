@@ -55,8 +55,13 @@ export function renderSeoHead({
     `<meta name="description" content="${escapeHtml(description)}" />`,
     `<title>${escapeHtml(title)}</title>`,
     canonical ? `<link rel="canonical" href="${escapeHtml(canonical)}" />` : "",
-    noindex ? '<meta name="robots" content="noindex,follow" />' : "",
+    noindex
+      ? '<meta name="robots" content="noindex,follow" />'
+      : '<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1" />',
     ...hreflang,
+    `<meta property="og:site_name" content="Bàn Toán" />`,
+    `<meta property="og:locale" content="vi_VN" />`,
+    `<meta property="og:locale:alternate" content="en_US" />`,
     `<meta property="og:type" content="${article ? "article" : "website"}" />`,
     `<meta property="og:title" content="${escapeHtml(title)}" />`,
     `<meta property="og:description" content="${escapeHtml(description)}" />`,
@@ -64,7 +69,8 @@ export function renderSeoHead({
     imageUrl ? `<meta property="og:image" content="${escapeHtml(imageUrl)}" />` : "",
     canonical ? '<meta property="og:image:width" content="512" />' : "",
     canonical ? '<meta property="og:image:height" content="512" />' : "",
-    '<meta name="twitter:card" content="summary" />',
+    `<meta name="twitter:card" content="summary" />`,
+    imageUrl ? `<meta name="twitter:image" content="${escapeHtml(imageUrl)}" />` : "",
     `<meta name="twitter:title" content="${escapeHtml(title)}" />`,
     `<meta name="twitter:description" content="${escapeHtml(description)}" />`,
   ].filter(Boolean).join("\n    ");
