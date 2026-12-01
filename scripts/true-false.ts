@@ -5,6 +5,7 @@
  */
 import { spawn, type ChildProcess } from "node:child_process";
 import { createRequire } from "node:module";
+import { gradeBooks } from "../src/content/grades/index.ts";
 
 const require = createRequire(import.meta.url);
 function loadPlaywright(): typeof import("playwright") {
@@ -35,10 +36,15 @@ const fails: string[] = [];
 const fail = (where: string, what: string) => fails.push(`${where}: ${what}`);
 const { chromium } = loadPlaywright();
 const browser = await chromium.launch();
+const truthOf = (grade: number, lessonId: string): boolean[] => {
+  const book = gradeBooks.find((x) => x.grade === grade)!;
+  for (const chapter of book.chapters) for (const lesson of chapter.lessons) if (lesson.id === lessonId) for (const drill of lesson.drills) if (drill.ask?.kind === "truefalse") return drill.ask.truth;
+  throw new Error(`Không có câu đúng/sai trong bài ${grade}/${lessonId}`);
+};
 const CASES = [
-  { path: "/kien-thuc/12/vtt-hai-dt", truth: [true, false, true, false] },
-  { path: "/kien-thuc/12/pt-mp-dang", truth: [true, true, false, false] },
-  { path: "/kien-thuc/10/hypebol-tieu-diem", truth: [true, true, false, false] },
+  { path: "/kien-thuc/12/vtt-hai-dt", truth: truthOf(12, "vtt-hai-dt") },
+  { path: "/kien-thuc/12/pt-mp-dang", truth: truthOf(12, "pt-mp-dang") },
+  { path: "/kien-thuc/10/hypebol-tieu-diem", truth: truthOf(10, "hypebol-tieu-diem") },
 ];
 try {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });

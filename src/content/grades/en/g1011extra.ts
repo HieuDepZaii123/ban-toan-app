@@ -267,7 +267,7 @@ export const g11Extra2En: Record<string, LessonEn> = {
     dr: [
       [R`Solve $4^x-5\cdot2^x+4=0$. What is the larger solution for $x$?`, R`The larger solution is $2$.`, R`Setting $t=2^x$ gives $t^2-5t+4=0$, so $t=1$ or $t=4$; the larger solution corresponds to $2^x=4$.`],
       [R`Solve $9^x-10\cdot3^x+9=0$. What is the larger solution for $x$?`, R`The larger solution is $2$.`, R`Setting $t=3^x$ gives $t=1$ or $t=9$; the larger solution corresponds to $3^x=9$.`],
-      [R`The equation $4^x-3\cdot2^x+m=0$ has exactly one solution $x$ when $t=2^x$ is a positive double root. Find $m$.`, R`The required value is $m=\frac{9}{4}$.`, R`The equation $t^2-3t+m=0$ has a double root when $\Delta=9-4m=0$, and then $t=\frac{3}{2}>0$.`],
+      [R`The equation $4^x-3\cdot2^x+m=0$ has exactly one solution $x$ when $t=2^x$ is a positive double root. Find $m$ in this case.`, R`The required value is $m=\frac{9}{4}$.`, R`The equation $t^2-3t+m=0$ has a double root when $\Delta=9-4m=0$, and then $t=\frac{3}{2}>0$. Also when $m\le0$ the equation in $t$ has exactly one positive root, so the original equation also has exactly one solution.`],
     ],
   },
   "bpt-log-dk": {

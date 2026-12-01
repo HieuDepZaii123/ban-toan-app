@@ -115,7 +115,7 @@ export const thpt1011Notes: NoteBook = {
   ),
   "12/dong-phang-3-vecto": note(
     R`Nếu $\vec c=m\vec a+n\vec b$ thì $\vec c$ nằm trong mặt phẳng của $\vec a$ và $\vec b$, nên ba vectơ cùng nằm trong một mặt phẳng. Ngược lại ba cạnh của hình hộp không đồng phẳng.`,
-    R`Cho rằng ba vectơ đồng phẳng chỉ vì có một cặp cùng phương. Điều kiện đúng là một vectơ viết được qua hai vectơ không cùng phương còn lại.`,
+    R`Dùng điều kiện $\vec c=m\vec a+n\vec b$ khi $\vec a$ và $\vec b$ cùng phương rồi không tìm được $m$, $n$, dù ba vectơ vẫn đồng phẳng. Điều kiện này chỉ dùng khi $\vec a$ và $\vec b$ không cùng phương.`,
   ),
   "11/goc-hai-dt-cheo": note(
     R`Góc giữa hai đường thẳng chỉ phụ thuộc phương của chúng, nên tịnh tiến một đường thẳng cắt đường kia mà không đổi góc. Dùng vectơ chỉ phương cho công thức gọn và không cần dựng hình.`,

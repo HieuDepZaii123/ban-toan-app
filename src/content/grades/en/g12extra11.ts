@@ -22,7 +22,7 @@ export const g12Extra11En: Record<string, LessonEn> = {
     dr: [
       [R`A plane $(P)$ at distance $5$ from the centre of a sphere of radius $13$. Find the radius of the circle of intersection.`, R`The radius equals $12$.`, R`We have $r=\sqrt{13^2-5^2}=\sqrt{144}=12$.`],
       [R`A line at distance $6$ from the centre of a sphere of radius $10$ meets the sphere. Find the length of the chord.`, R`The chord has length $16$.`, R`We have $2\sqrt{10^2-6^2}=2\cdot8=16$.`],
-      [R`Let $(S):\ x^2+y^2+z^2=25$. Decide whether each statement is true or false.`, R`Statements a, b and d are true, statement c is false.`, R`The planes $z=3$ and $z=-3$ cut in circles of radius $\sqrt{25-9}=4$ with centre $(0;\ 0;\ 3)$, while the plane $z=5$ is tangent so the intersection is a single point and not a circle of radius $5$.`, [], [R`The plane $z=3$ meets $(S)$ in a circle of radius $4$.`, R`The centre of the circle of intersection with the plane $z=3$ is $(0;\ 0;\ 3)$.`, R`The plane $z=5$ meets $(S)$ in a circle of radius $5$.`, R`The plane $z=-3$ meets $(S)$ in a circle of radius $4$.`]],
+      [R`Let $(S):\ x^2+y^2+z^2=25$. Decide whether each statement is true or false.`, R`Statements b, c and d are true, statement a is false.`, R`The planes $z=3$ and $z=-3$ cut in circles of radius $\sqrt{25-9}=4$ with centre $(0;\ 0;\ 3)$, while the plane $z=5$ is tangent so the intersection is a single point and not a circle of radius $5$.`, [], [R`The plane $z=5$ meets $(S)$ in a circle of radius $5$.`, R`The plane $z=3$ meets $(S)$ in a circle of radius $4$.`, R`The plane $z=-3$ meets $(S)$ in a circle of radius $4$.`, R`The centre of the circle of intersection with the plane $z=3$ is $(0;\ 0;\ 3)$.`]],
     ],
   },
   "hai-cau-kc-ss": {
@@ -86,7 +86,7 @@ export const g12Extra11En: Record<string, LessonEn> = {
     dr: [
       [R`The sphere has centre $O$ and radius $3$, and $A(2;\ 3;\ 6)$. Find the least value of $MA$ for $M$ on the sphere.`, R`The least value equals $4$.`, R`We have $OA=7$, so the least value is $7-3=4$.`],
       [R`The sphere $x^2+y^2+z^2=4$ and $(P):\ 2x-y+2z-9=0$. Find the greatest distance from a point of the sphere to $(P)$.`, R`The greatest distance equals $5$.`, R`The distance from $O$ to $(P)$ is $3$, so the greatest distance is $3+2=5$.`],
-      [R`Let the sphere be $x^2+y^2+z^2=4$ and $A(0;\ 0;\ 5)$. Decide whether each statement is true or false.`, R`Statements a, b and d are true, statement c is false.`, R`We have $OA=5$, so the least $MA$ equals $5-2=3$ and not $1$, the greatest equals $7$, and the point $(0;\ 0;\ 2)$ lies on the segment $OA$ so it gives the least value.`, [], [R`The least value of $MA$ equals $3$.`, R`The greatest value of $MA$ equals $7$.`, R`The least value of $MA$ equals $1$.`, R`The point $(0;\ 0;\ 2)$ is the point of the sphere closest to $A$.`]],
+      [R`Let the sphere be $x^2+y^2+z^2=4$ and $A(0;\ 0;\ 5)$. Decide whether each statement is true or false.`, R`Statements a, b and c are true, statement d is false.`, R`We have $OA=5$, so the least $MA$ equals $5-2=3$ and not $1$, the greatest equals $7$, and the point $(0;\ 0;\ 2)$ lies on the segment $OA$ so it gives the least value.`, [], [R`The point $(0;\ 0;\ 2)$ is the point of the sphere closest to $A$.`, R`The least value of $MA$ equals $3$.`, R`The greatest value of $MA$ equals $7$.`, R`The least value of $MA$ equals $1$.`]],
     ],
   },
 };

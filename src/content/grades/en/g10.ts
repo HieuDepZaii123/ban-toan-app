@@ -389,7 +389,7 @@ export const g10En: Record<string, LessonEn> = {
   },
   "sai-so": {
     s: R`If $a$ approximates the exact value $x$, the absolute error is $|a-x|$. The relative error is the absolute error divided by the absolute value of the exact value, when that value is not $0$.`,
-    w: R`The absolute error measures the distance between the approximation and the exact value on the number line. The relative error compares that distance with the size of the exact value, so it can compare the precision of large and small measurements.`,
+    w: R`The absolute error measures the distance between the approximation and the exact value on the number line. The relative error compares that distance with the size of the approximation, so it can compare the precision of large and small measurements.`,
     p: R`Comparing precision using only the absolute error. An error of $1$ metre when measuring $1$ kilometre is far more precise than an error of $1$ metre when measuring $10$ metres.`,
     ex: [
       [R`Use $3.14$ as an approximation of $\pi$. What is the absolute error?`, [

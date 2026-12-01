@@ -82,7 +82,7 @@ export const thptNotes: NoteBook = {
     R`Quên lũy thừa của hệ số đi kèm biến. Trong $(1+2x)^5$, hệ số của $x^2$ là $C_5^2\cdot 2^2=40$, không phải $10$.`,
   ),
   "10/sai-so": note(
-    R`Sai số tuyệt đối đo khoảng cách giữa số gần đúng và số đúng trên trục số. Sai số tương đối so khoảng cách ấy với độ lớn của số đúng, nên so sánh được độ chính xác của những phép đo lớn nhỏ khác nhau.`,
+    R`Sai số tuyệt đối đo khoảng cách giữa số gần đúng và số đúng trên trục số. Sai số tương đối so khoảng cách ấy với độ lớn của số gần đúng, nên so sánh được độ chính xác của những phép đo lớn nhỏ khác nhau.`,
     R`So sánh độ chính xác chỉ bằng sai số tuyệt đối. Sai $1$ mét khi đo $1$ kilômét chính xác hơn nhiều so với sai $1$ mét khi đo $10$ mét.`,
   ),
   "10/trung-vi": note(

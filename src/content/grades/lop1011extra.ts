@@ -326,7 +326,7 @@ export const lop11MuLogNC: GradeChapter = chuong("mu-log-nc", "Mũ và logarit n
     [
       luyen(R`Giải $4^x-5\cdot2^x+4=0$. Nghiệm lớn của $x$ là bao nhiêu?`, R`Nghiệm lớn bằng $2$.`, [{ expr: "log(4)/log(2)", expect: "2" }], R`Đặt $t=2^x$ được $t^2-5t+4=0$, nên $t=1$ hoặc $t=4$; nghiệm lớn ứng với $2^x=4$.`),
       luyen(R`Giải $9^x-10\cdot3^x+9=0$. Nghiệm lớn của $x$ là bao nhiêu?`, R`Nghiệm lớn bằng $2$.`, [{ expr: "log(9)/log(3)", expect: "2" }], R`Đặt $t=3^x$ được $t=1$ hoặc $t=9$; nghiệm lớn ứng với $3^x=9$.`),
-      luyen(R`Phương trình $4^x-3\cdot2^x+m=0$ có đúng một nghiệm $x$ khi $t=2^x$ là nghiệm kép dương. Tìm $m$.`, R`Giá trị cần tìm là $m=\frac{9}{4}$.`, [{ expr: "solve(9-4*x, x)[0]", expect: "Rational(9,4)" }], R`Phương trình $t^2-3t+m=0$ có nghiệm kép khi $\Delta=9-4m=0$, và khi đó $t=\frac{3}{2}>0$.`),
+      luyen(R`Phương trình $4^x-3\cdot2^x+m=0$ có đúng một nghiệm $x$ khi $t=2^x$ là nghiệm kép dương. Tìm $m$ trong trường hợp này.`, R`Giá trị cần tìm là $m=\frac{9}{4}$.`, [{ expr: "solve(9-4*x, x)[0]", expect: "Rational(9,4)" }], R`Phương trình $t^2-3t+m=0$ có nghiệm kép khi $\Delta=9-4m=0$, và khi đó $t=\frac{3}{2}>0$. Ngoài ra khi $m\le0$ phương trình theo $t$ cũng có đúng một nghiệm dương nên phương trình ban đầu cũng có đúng một nghiệm.`),
     ],
     { topicId: "exp" }),
   bai("bpt-log-dk", "Bất phương trình logarit và điều kiện xác định",

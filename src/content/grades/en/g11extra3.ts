@@ -67,7 +67,7 @@ export const g11Extra4En: Record<string, LessonEn> = {
   "dong-phang-3-vecto": {
     s: R`Three vectors $\vec a$, $\vec b$, $\vec c$ are coplanar when $\vec c=m\vec a+n\vec b$ with $\vec a$, $\vec b$ not parallel. Four points $A$, $B$, $C$, $D$ are coplanar when the three vectors $\overrightarrow{AB}$, $\overrightarrow{AC}$, $\overrightarrow{AD}$ are coplanar.`,
     w: R`If $\vec c=m\vec a+n\vec b$ then $\vec c$ lies in the plane of $\vec a$ and $\vec b$, so the three vectors lie in one plane. By contrast the three edges of a box are not coplanar.`,
-    p: R`Believing that three vectors are coplanar just because one pair is parallel. The correct condition is that one vector can be written in terms of the other two non-parallel vectors.`,
+    p: R`Using the condition $\vec c=m\vec a+n\vec b$ when $\vec a$ and $\vec b$ are parallel and then failing to find $m$, $n$, although the three vectors are still coplanar. This condition applies only when $\vec a$ and $\vec b$ are not parallel.`,
     ex: [
       [R`Let $\overrightarrow{AB}=(1;\ 0;\ 0)$, $\overrightarrow{AC}=(0;\ 1;\ 0)$, $\overrightarrow{AD}=(2;\ 3;\ 0)$. Are the four points coplanar?`, [
         [R`We have $\overrightarrow{AD}=2\overrightarrow{AB}+3\overrightarrow{AC}$.`, R`Compare coordinates; the third coordinate is $0$ in all of them.`],
