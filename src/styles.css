@@ -1855,3 +1855,11 @@ html[data-lamp="on"] body::before {
 .model-median { stroke: var(--plot-alt); stroke-width: 2.5; }
 .model-label { fill: var(--ink-soft); font-size: 11px; }
 .model-note { color: var(--ink-soft); font-size: .86rem; }
+
+/* Đại học: thẻ chủ đề vượt chương trình lớp 1–12. */
+.uni-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-top: 16px; align-items: start; }
+.uni-card { background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; min-width: 0; }
+.uni-card h2 { margin: 0 0 4px; font-size: 1.15rem; }
+.uni-card .uni-open { font-weight: 600; }
+.uni-card .uni-warm { margin: 10px 0 0; font-size: 0.95rem; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.04em; }
+.study-controls { display: grid; gap: 8px; margin: 10px 0; max-width: 560px; }
