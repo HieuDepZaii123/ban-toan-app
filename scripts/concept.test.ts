@@ -12,6 +12,7 @@ import { ineqPools } from "../src/content/vary/concept/ineq.ts";
 import { integralPools } from "../src/content/vary/concept/integral.ts";
 import { limitPools } from "../src/content/vary/concept/limit.ts";
 import { probabilityPools } from "../src/content/vary/concept/probability.ts";
+import { thongKePools } from "../src/content/vary/concept/thong-ke.ts";
 import { quadraticPools } from "../src/content/vary/concept/quadratic.ts";
 import { sequencePools } from "../src/content/vary/concept/sequence.ts";
 import { surveyPools } from "../src/content/vary/concept/survey.ts";
@@ -36,6 +37,7 @@ const pools: Pool[] = [
   ...trianglePools,
   ...comboPools,
   ...probabilityPools,
+  ...thongKePools,
 ];
 
 const fails: string[] = [];
@@ -51,8 +53,8 @@ function checkTex(label: string, text: string): void {
 const proved = JSON.parse(execFileSync("python3", ["scripts/concept_sympy.py"], { encoding: "utf8" })) as Record<string, boolean>;
 const claimIds = pools.flatMap((pool) => pool.claims.map((item) => item.id));
 
-assert(pools.length === 56, `pool count ${pools.length}`);
-assert(new Set(pools.map((pool) => pool.id)).size === 56, "duplicate pool ids");
+assert(pools.length === 60, `pool count ${pools.length}`);
+assert(new Set(pools.map((pool) => pool.id)).size === 60, "duplicate pool ids");
 assert(new Set(claimIds).size === claimIds.length, "duplicate claim ids");
 for (const id of claimIds) assert(typeof proved[id] === "boolean", `sympy missed ${id}`);
 for (const id of Object.keys(proved)) assert(claimIds.includes(id), `sympy extra ${id}`);

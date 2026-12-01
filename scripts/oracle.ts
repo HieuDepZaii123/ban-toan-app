@@ -64,6 +64,18 @@ const FIXED: Record<string, Choice> = {
   "lim-sinc": { vi: String.raw`$1$`, en: String.raw`$1$` },
   "surv-flat": { vi: "Không có cực trị", en: "No extremum" },
   "vec-cross": { vi: String.raw`$(0;\ 0;\ 1)$`, en: String.raw`$(0;\ 0;\ 1)$` },
+  "thong-ke-trung-vi": { vi: String.raw`$8{,}5$`, en: String.raw`$8.5$` },
+  "thong-ke-mot": { vi: String.raw`$8$`, en: String.raw`$8$` },
+  "thong-ke-tu-phan-vi": { vi: String.raw`$6{,}5$`, en: String.raw`$6.5$` },
+  "thong-ke-do-lech-chuan": { vi: String.raw`$\sqrt{5}$`, en: String.raw`$\sqrt{5}$` },
+  "thong-ke-bang-tan-so": { vi: String.raw`$6{,}4$`, en: String.raw`$6.4$` },
+  "thong-ke-cong-them": { vi: String.raw`$9$`, en: String.raw`$9$` },
+  "thong-ke-nhan-len": { vi: String.raw`$6$`, en: String.raw`$6$` },
+  "thong-ke-ngoai-lai": { vi: String.raw`$5$`, en: String.raw`$5$` },
+  "thong-ke-tuong-quan-am": { vi: String.raw`$-1$`, en: String.raw`$-1$` },
+  "thong-ke-trung-binh": { vi: String.raw`$\dfrac{24}{4}=6$`, en: String.raw`$\dfrac{24}{4}=6$` },
+  "thong-ke-phuong-sai": { vi: String.raw`$104/25$`, en: String.raw`$104/25$` },
+  "thong-ke-tuong-quan": { vi: String.raw`$r \approx 0{,}99$`, en: String.raw`$r \approx 0.99$` },
 };
 
 type Exact = { coef: number; rad: number | null; den: number };

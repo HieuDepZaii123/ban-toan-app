@@ -11,6 +11,7 @@ import { ineqQuestions } from "../src/content/ineq.ts";
 import { integralQuestions } from "../src/content/integral.ts";
 import { limitQuestions } from "../src/content/limit.ts";
 import { probabilityQuestions } from "../src/content/probability.ts";
+import { thongKeQuestions } from "../src/content/thong-ke.ts";
 import { quadraticQuestions } from "../src/content/quadratic.ts";
 import { sequenceQuestions } from "../src/content/sequence.ts";
 import { surveyQuestions } from "../src/content/survey.ts";
@@ -26,6 +27,7 @@ import { ineqVary } from "../src/content/vary/ineq.ts";
 import { integralVary } from "../src/content/vary/integral.ts";
 import { limitVary } from "../src/content/vary/limit.ts";
 import { probabilityVary } from "../src/content/vary/probability.ts";
+import { thongKeVary } from "../src/content/vary/thong-ke.ts";
 import { quadraticVary } from "../src/content/vary/quadratic.ts";
 import { sequenceVary } from "../src/content/vary/sequence.ts";
 import { surveyVary } from "../src/content/vary/survey.ts";
@@ -41,6 +43,7 @@ import { ineqConceptQuestions, ineqConceptVary } from "../src/content/vary/conce
 import { integralConceptQuestions, integralConceptVary } from "../src/content/vary/concept/integral.ts";
 import { limitConceptQuestions, limitConceptVary } from "../src/content/vary/concept/limit.ts";
 import { probabilityConceptQuestions, probabilityConceptVary } from "../src/content/vary/concept/probability.ts";
+import { thongKeConceptQuestions, thongKeConceptVary } from "../src/content/vary/concept/thong-ke.ts";
 import { quadraticConceptQuestions, quadraticConceptVary } from "../src/content/vary/concept/quadratic.ts";
 import { sequenceConceptQuestions, sequenceConceptVary } from "../src/content/vary/concept/sequence.ts";
 import { surveyConceptQuestions, surveyConceptVary } from "../src/content/vary/concept/survey.ts";
@@ -55,6 +58,7 @@ import { ineqDssQuestions, ineqDssVary } from "../src/content/vary/dss/ineq.ts";
 import { integralDssQuestions, integralDssVary } from "../src/content/vary/dss/integral.ts";
 import { limitDssQuestions, limitDssVary } from "../src/content/vary/dss/limit.ts";
 import { probabilityDssQuestions, probabilityDssVary } from "../src/content/vary/dss/probability.ts";
+import { thongKeDssQuestions, thongKeDssVary } from "../src/content/vary/dss/thong-ke.ts";
 import { quadraticDssQuestions, quadraticDssVary } from "../src/content/vary/dss/quadratic.ts";
 import { sequenceDssQuestions, sequenceDssVary } from "../src/content/vary/dss/sequence.ts";
 import { surveyDssQuestions, surveyDssVary } from "../src/content/vary/dss/survey.ts";
@@ -94,6 +98,7 @@ const banks: { questions: Question[]; vary: Vary[] }[] = [
   { questions: [...triangleQuestions, ...triangleConceptQuestions, ...triangleDssQuestions], vary: [...triangleVary(triangleQuestions), ...triangleConceptVary, ...triangleDssVary] },
   { questions: [...comboQuestions, ...comboConceptQuestions, ...comboDssQuestions], vary: [...comboVary(comboQuestions), ...comboConceptVary, ...comboDssVary] },
   { questions: [...probabilityQuestions, ...probabilityConceptQuestions, ...probabilityDssQuestions], vary: [...probabilityVary(probabilityQuestions), ...probabilityConceptVary, ...probabilityDssVary] },
+  { questions: [...thongKeQuestions, ...thongKeConceptQuestions, ...thongKeDssQuestions], vary: [...thongKeVary(thongKeQuestions), ...thongKeConceptVary, ...thongKeDssVary] },
 ];
 
 let generators = 0;
@@ -261,7 +266,7 @@ for (let i = 0; i < 8 && !moved; i += 1) {
 }
 assert(moved, "a new session reshuffles the questions");
 
-assert(generators === 183, `expected 183 generators, saw ${generators}`);
+assert(generators === 202, `expected 202 generators, saw ${generators}`);
 
 if (fails.length > 0) {
   console.error(fails.join("\n"));

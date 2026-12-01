@@ -1,5 +1,5 @@
 export const SITE_TITLE = "Bàn Toán — Toán lớp 1–12, chuyên đề và lời giải";
-export const SITE_DESCRIPTION = "Học toán lớp 1–12 qua bài học có ví dụ, hình tương tác, bài luyện và lời giải từng bước.";
+export const SITE_DESCRIPTION = "Không học thuộc công thức toán học, hãy hiểu nó. Toán lớp 1–12 với bài học có ví dụ, hình tương tác, bài luyện và lời giải từng bước.";
 
 export function resolveSeoSiteUrl(): URL | null {
   const configured = process.env.SEO_SITE_URL ??

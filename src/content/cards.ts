@@ -215,7 +215,7 @@ export const cards = [
     "titleEn": "Descriptive statistics",
     "blurb": "Trung bình, phương sai, bảng tương quan và hệ trục tọa độ.",
     "blurbEn": "Mean, variance, correlation tables and coordinate systems.",
-    "questions": 12
+    "questions": 19
   }
 ] as const satisfies readonly Card[];
 

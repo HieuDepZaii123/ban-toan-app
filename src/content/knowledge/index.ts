@@ -1,6 +1,6 @@
 import type { TopicKnowledge } from "./types.ts";
 
-/** Mỗi chuyên đề một tệp, tải khi cần: trang một tờ không phải mang cả mười bốn bộ. */
+/** Mỗi chuyên đề một tệp, tải khi cần: trang một tờ không phải mang cả mười lăm bộ. */
 const loaders: Record<string, () => Promise<TopicKnowledge>> = {
   quadratic: () => import("./quadratic.ts").then((mod) => mod.quadraticKnowledge),
   ineq: () => import("./ineq.ts").then((mod) => mod.ineqKnowledge),
@@ -16,6 +16,7 @@ const loaders: Record<string, () => Promise<TopicKnowledge>> = {
   triangle: () => import("./triangle.ts").then((mod) => mod.triangleKnowledge),
   combo: () => import("./combo.ts").then((mod) => mod.comboKnowledge),
   probability: () => import("./probability.ts").then((mod) => mod.probabilityKnowledge),
+  "thong-ke": () => import("./thong-ke.ts").then((mod) => mod.thongKeKnowledge),
 };
 
 export const KNOWLEDGE_IDS: readonly string[] = Object.keys(loaders);
