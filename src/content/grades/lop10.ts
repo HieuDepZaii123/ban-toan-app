@@ -9,6 +9,7 @@ import { bptThamSo, dienTichHeron, duongTronBaDiem } from "./lop1011extra5.ts";
 import { baiCua, gop } from "./merge.ts";
 import { ungDungConic } from "./lop1011extra7.ts";
 import { vdcBacHai10 } from "./lop1011extra8.ts";
+import { vdcXs10 } from "./lop1011extra9.ts";
 import { dinhLiCosin, menhDeLuongTu, quyTacVectoMp, soGanDungQuyTron } from "./lop1011extra6.ts";
 
 const R = String.raw;
@@ -460,6 +461,7 @@ export const lop10: GradeBook = {
   chapters: lop10Base.chapters.flatMap((chapter) => {
     if (chapter.id === "ham-bac-hai") return [lop10HamSo, { ...chapter, lessons: [...chapter.lessons, bptThamSo, vdcBacHai10] }, lop10UngDung];
     if (chapter.id === "luong-giac") return [{ ...chapter, lessons: [...chapter.lessons.flatMap((l) => (l.id === "giai-tam-giac" ? [dinhLiCosin, l] : [l])), dienTichHeron] }];
+    if (chapter.id === "xs") return [{ ...chapter, lessons: [...chapter.lessons, vdcXs10] }];
     if (chapter.id === "vecto") return [{ ...chapter, lessons: [quyTacVectoMp, ...chapter.lessons] }, lop10ToaDoVt];
     if (chapter.id === "toa-do") {
       const duongThang = { ...chapter, title: "Đường thẳng trong mặt phẳng", lessons: baiCua(chapter, "duong-thang") };

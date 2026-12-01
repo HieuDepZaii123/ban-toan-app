@@ -13,6 +13,7 @@ import { lop12MatCauVtt, lop12OxyzVanDungCao } from "./lop12extra11.ts";
 import { vdcCucTriBinhPhuong, vdcDungHinhOxyz } from "./lop12extra12.ts";
 import { tiepDienCau, ungDungOxyzThucTe } from "./lop12extra13.ts";
 import { ptMatCauTongQuat } from "./lop12extra14.ts";
+import { ungDungXs12, vdcGtlnThamSo, vdcTichPhanThamSo } from "./lop12extra15.ts";
 import { lop12OxyzTongHop } from "./lop12extra8.ts";
 import { baiCua, gop } from "./merge.ts";
 
@@ -309,8 +310,8 @@ const lop12Base: GradeBook = {
 export const lop12: GradeBook = {
   ...lop12Base,
   chapters: lop12Base.chapters.flatMap((chapter) => {
-    if (chapter.id === "khao-sat") return [chapter, lop12UngDung, gop(lop12DoThi, null, lop12TuongGiao), gop(lop12VectoKg, "Vectơ trong không gian và ứng dụng", lop12VectoUngDung)];
-    if (chapter.id === "tich-phan") return [chapter, lop12KyThuat, lop12TichPhanNC];
+    if (chapter.id === "khao-sat") return [{ ...chapter, lessons: [...chapter.lessons, vdcGtlnThamSo] }, lop12UngDung, gop(lop12DoThi, null, lop12TuongGiao), gop(lop12VectoKg, "Vectơ trong không gian và ứng dụng", lop12VectoUngDung)];
+    if (chapter.id === "tich-phan") return [chapter, lop12KyThuat, { ...lop12TichPhanNC, lessons: [...lop12TichPhanNC.lessons, vdcTichPhanThamSo] }];
     if (chapter.id === "oxyz") {
       const toaDo = gop(chapter, "Tọa độ, mặt phẳng, mặt cầu và tích có hướng trong Oxyz", lop12TichCoHuong);
       const phuongTrinh = gop(lop12PtOxyz, "Phương trình, góc và quan hệ vuông góc trong Oxyz", lop12QuanHeOxyz);
@@ -320,7 +321,7 @@ export const lop12: GradeBook = {
       return [toaDo, phuongTrinh, duongThang, matCau, lop12OxyzTongHop, vanDungCao];
     }
     if (chapter.id === "tk-12") return [gop(chapter, null, lop12TkNC)];
-    if (chapter.id === "xs-12") return [gop(chapter, null, lop12XsNC)];
+    if (chapter.id === "xs-12") return [gop({ ...chapter, lessons: [...chapter.lessons, ungDungXs12] }, null, lop12XsNC)];
     return [chapter];
   }),
 };

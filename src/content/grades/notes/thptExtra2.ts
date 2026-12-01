@@ -221,4 +221,16 @@ export const thptExtra2Notes: NoteBook = {
     R`Dạng khai triển có bốn số tự do và một mặt cầu được xác định bởi bốn điểm, nên bốn phép thế cho đúng bốn phương trình cần thiết; điều kiện trên $a^2+b^2+c^2-d$ chỉ bảo đảm bình phương bán kính dương.`,
     R`Đọc tâm là $(-a;\ -b;\ -c)$ vì thấy dấu trừ, hoặc quên kiểm tra bình phương bán kính dương trước khi gọi đó là mặt cầu.`,
   ),
+  "12/vdc-gtln-tham-so": note(
+    R`Tham số chỉ cộng thêm vào hàm số làm cả đồ thị dịch lên xuống, nên không đổi điểm cao nhất hay thấp nhất, và điều kiện về tham số thành một phương trình bậc nhất đơn giản.`,
+    R`Xét cả điểm tới hạn nằm ngoài đoạn, hoặc quên so sánh giá trị ở hai đầu mút.`,
+  ),
+  "12/vdc-tp-tham-so": note(
+    R`Tích phân chứa tham số là một hàm của tham số nên điều kiện thành phương trình thường; điều kiện chia đôi diện tích chỉ là phần bên trái bằng một nửa tổng.`,
+    R`Quên kiểm tra nghiệm có thuộc đoạn đang xét, hoặc chia đôi hàm dưới dấu tích phân thay cho chia đôi tích phân.`,
+  ),
+  "12/ung-dung-xs-12": note(
+    R`Xác suất của nguyên nhân khi biết kết quả phụ thuộc vào việc nguyên nhân phổ biến đến đâu ngay từ đầu, nên bệnh hiếm vẫn ít có khả năng dù xét nghiệm dương tính; công thức chỉ cân mỗi nguyên nhân theo mức phổ biến và khả năng cho ra kết quả.`,
+    R`Nhầm $P(A\mid B)$ với $P(B\mid A)$, hoặc quên nhân mỗi nguyên nhân với xác suất ban đầu của nó.`,
+  ),
 };

@@ -249,4 +249,8 @@ export const thpt1011Notes: NoteBook = {
     R`Câu hỏi thực tế về mái nhà hay dây neo thực chất là câu hỏi về một tam giác vuông ẩn trong hình, nên việc chính là tìm tam giác đó và gọi đúng hai cạnh góc vuông.`,
     R`Dùng chiều cao của khối chóp thay cho trung đoạn khi tính diện tích mặt bên, hoặc dùng cả cạnh đáy thay cho nửa cạnh đáy.`,
   ),
+  "10/vdc-xs-10": note(
+    R`Đếm biến cố đối thường ngắn hơn nhiều so với đếm chính biến cố, nhất là khi đề nói "ít nhất một"; quy tắc phần bù biến một phân tích nhiều trường hợp thành một phép trừ.`,
+    R`Đếm có thứ tự ở tử số mà không thứ tự ở mẫu số, hoặc dùng công thức khi các kết quả không đồng khả năng.`,
+  ),
 };
