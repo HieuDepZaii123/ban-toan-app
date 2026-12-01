@@ -77,7 +77,7 @@ export const lectures: Record<CardId, [LectureVideo, LectureVideo]> = {
   ],
   "thong-ke": [
     { slot: "thong-ke-basic", youtubeId: "", title: "Trung bình, phương sai và độ phân tán", level: "basic" },
-    { slot: "thong-ke-exam", youtubeId: "", title: "Tương quan Pearson và hệ trục Oxy", level: "exam" },
+    { slot: "thong-ke-exam", youtubeId: "", title: "Tứ phân vị, độ lệch chuẩn và mẫu ghép nhóm", level: "exam" },
   ],
 };
 
@@ -105,7 +105,7 @@ export const scienceLectures: Record<ScienceId, [LectureVideo, LectureVideo]> = 
   ],
   "thong-ke": [
     { slot: "thong-ke-science-basic", youtubeId: "", title: "Trung bình và phương sai trong dữ liệu", level: "basic" },
-    { slot: "thong-ke-science-exam", youtubeId: "", title: "Tương quan và hệ trục trong thí nghiệm", level: "exam" },
+    { slot: "thong-ke-science-exam", youtubeId: "", title: "Độ lệch chuẩn của các lần đo trong thí nghiệm", level: "exam" },
   ],
 };
 

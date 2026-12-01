@@ -563,21 +563,25 @@ put("tk-phuong-sai:chia-hai", sum(sq) / 2 == var3)
 put("tk-phuong-sai:can", sp.sqrt(var3) == var3)
 put("tk-phuong-sai:tong-8", var3 == 8)
 
-def pearson(xs, ys):
-    mx = sp.Rational(sum(xs), len(xs))
-    my = sp.Rational(sum(ys), len(ys))
-    sxy = sum((a - mx) * (b - my) for a, b in zip(xs, ys))
-    sxx = sum((a - mx) ** 2 for a in xs)
-    syy = sum((b - my) ** 2 for b in ys)
-    return mx, my, sxy, sp.simplify(sxy / sp.sqrt(sxx * syy))
+# Quartiles as in the textbook: medians of the lower and upper halves (the middle value left out when n is odd).
+def median_of(xs):
+    s = sorted(xs)
+    k = len(s)
+    return sp.Rational(s[(k - 1) // 2] + s[k // 2], 2)
 
-px, py = [1, 2, 3], [2, 4, 6]
-mx, my, sxy, r = pearson(px, py)
-put("tk-tuong-quan:tinh", mx == 2 and my == 4 and sxy == 4)
-put("tk-tuong-quan:kq", r == 1)
-put("tk-tuong-quan:khong", r == 0)
-put("tk-tuong-quan:lon-hon-1", bool(r > 1))
-put("tk-tuong-quan:doi-vai", pearson(py, px)[3] == -r)
-put("tk-tuong-quan:tich-2", sxy == 2)
+def quartiles(xs):
+    s = sorted(xs)
+    half = len(s) // 2
+    return median_of(s[:half]), median_of(s), median_of(s[len(s) - half:])
+
+q1, q2, q3 = quartiles(list(range(1, 9)))
+iqr = q3 - q1
+put("tk-c-quartile:q1", q1 == sp.Rational(5, 2))
+put("tk-c-quartile:iqr", iqr == 4)
+put("tk-c-quartile:fence", q3 + sp.Rational(3, 2) * iqr == sp.Rational(25, 2))
+put("tk-c-quartile:q1-two", q1 == 2)
+put("tk-c-quartile:range", iqr == 8 - 1)
+put("tk-c-quartile:q3", q3 == 6)
+put("tk-c-quartile:q2", q2 == 4)
 
 print(json.dumps(out, sort_keys=True))

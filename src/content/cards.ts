@@ -47,7 +47,7 @@ export const cards = [
     "titleEn": "Quadratic functions",
     "blurb": "Đỉnh, Δ và các bài toán nâng cao. Chuồng 40 m đạt 200 m².",
     "blurbEn": "Vertex, discriminant and advanced problems. A 40 m fence reaches 200 m².",
-    "questions": 13
+    "questions": 18
   },
   {
     "id": "ineq",
@@ -119,7 +119,7 @@ export const cards = [
     "titleEn": "Derivatives",
     "blurb": "Cát tuyến thành tiếp tuyến khi h về 0.",
     "blurbEn": "The secant becomes the tangent as h goes to 0.",
-    "questions": 14
+    "questions": 17
   },
   {
     "id": "survey",
@@ -213,9 +213,9 @@ export const cards = [
     "status": "ready",
     "title": "Thống kê mô tả",
     "titleEn": "Descriptive statistics",
-    "blurb": "Trung bình, phương sai, bảng tương quan và hệ trục tọa độ.",
-    "blurbEn": "Mean, variance, correlation tables and coordinate systems.",
-    "questions": 19
+    "blurb": "Trung bình, trung vị, tứ phân vị, phương sai và mẫu số liệu ghép nhóm.",
+    "blurbEn": "Mean, median, quartiles, variance and grouped data.",
+    "questions": 18
   }
 ] as const satisfies readonly Card[];
 

@@ -24,15 +24,15 @@ export function Welcome({ start, searching = false }: { start?: ReactNode; searc
       <p className="lead">
         {t(
           lang,
-          "Có 182 bài học từ lớp 1 đến lớp 12, 14 chuyên đề ôn thi THPT và 28 bài tự khám phá. Kèm gợi ý và lời giải.",
-          "182 lessons from grade 1 to 12, 14 topics for the upper-secondary exam and 28 hands-on investigations. With hints and worked solutions.",
+          "Có 189 bài học từ lớp 1 đến lớp 12, 15 chuyên đề ôn thi THPT và 30 bài tự khám phá. Kèm gợi ý và lời giải.",
+          "189 lessons from grade 1 to 12, 15 topics for the upper-secondary exam and 30 hands-on investigations. With hints and worked solutions.",
         )}{" "}
         <a href="#vi-sao">{t(lang, "Cách Bàn Toán hoạt động", "How Bàn Toán works")}</a>
       </p>
       {start}
       {/* While searching, the results come straight after the search box. */}
       {searching ? null : <>
-      {/* Counts are the app's real numbers (14 topics, 182 grade lessons, 28 studies). */}
+      {/* Counts are the app's real numbers (15 topics, 189 grade lessons, 30 studies). */}
       <div className="pillars">
         {PILLARS.map((pillar) => (
           <article key={pillar.id} className="pillar" aria-labelledby={`pillar-${pillar.id}`}>

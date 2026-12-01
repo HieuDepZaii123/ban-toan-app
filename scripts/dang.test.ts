@@ -61,7 +61,7 @@ function walk(topic: TopicDang): void {
 
 const RICH = new Set([
   "derivative", "survey", "integral", "exp", "analytic", "probability", "trig", "sequence", "limit",
-  "vector", "triangle", "quadratic", "combo", "ineq",
+  "vector", "triangle", "quadratic", "combo", "ineq", "thong-ke",
 ]);
 const RICH_KINDS = ["thuc-te", "tu-ra-de", "mo", "phan-bien", "doc", "uoc-luong"] as const;
 

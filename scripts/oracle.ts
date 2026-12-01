@@ -53,7 +53,52 @@ import {
 
 type Choice = { vi: string; en: string };
 
+/** Fixed questions added for quadratic and derivative: each answer is computed here from the formula. */
+function addedFixed(): Record<string, Choice> {
+  const tex = (text: string): Choice => both(`$${text}$`);
+  // y = 2(x - 3)^2 - 5: the axis is x = h.
+  const axisH = 3;
+  // y = x^2 shifted to (x - 2)^2 + 3: the vertex is (h; k).
+  const shift = { h: 2, k: 3 };
+  // x^2 + 5x + 6: integer roots r, s give (x - r)(x - s).
+  const [b, c] = [5, 6];
+  const disc = Math.sqrt(b * b - 4 * c);
+  const roots = [(-b + disc) / 2, (-b - disc) / 2].sort((p, q) => q - p);
+  const factor = roots.map((r) => `(x ${r < 0 ? "+" : "-"} ${Math.abs(r)})`).join("");
+  // y = -2x^2 against y = x^2: the sign of a, and |a| against 1.
+  const a = -2;
+  const shapeVi = `Bề lõm quay ${a < 0 ? "xuống" : "lên"} và ${Math.abs(a) > 1 ? "hẹp" : "rộng"} hơn`;
+  const shapeEn = `Opens ${a < 0 ? "downward" : "upward"} and ${Math.abs(a) > 1 ? "narrower" : "wider"}`;
+  // x^2 + 2x + c: Δ = 4 - 4c > 0.
+  const cBound = 4 / 4;
+  // f(x) = x^3: f''(x) = 6x at x = 2.
+  const second = 6 * 2;
+  // Box from a 12 cm card: the largest x(12 - 2x)^2 on (0; 6) over a fine grid.
+  let boxX = 0;
+  let boxV = -Infinity;
+  for (let x = 0.001; x < 6; x += 0.001) {
+    const v = x * (12 - 2 * x) ** 2;
+    if (v > boxV) {
+      boxV = v;
+      boxX = x;
+    }
+  }
+  // f'(x) < 0 throughout.
+  const slopeSign = -1;
+  return {
+    "quad-axis": tex(`x = ${axisH}`),
+    "quad-transform": tex(`(${shift.h}; ${shift.k})`),
+    "quad-factor": tex(factor),
+    "quad-compare": { vi: shapeVi, en: shapeEn },
+    "quad-ddelta": tex(`c < ${cBound}`),
+    "deriv-2nd": tex(String(second)),
+    "deriv-opt-area": tex(`x = ${Math.round(boxX)}`),
+    "deriv-decrease": slopeSign < 0 ? { vi: "Nghịch biến", en: "Decreasing" } : { vi: "Đồng biến", en: "Increasing" },
+  };
+}
+
 const FIXED: Record<string, Choice> = {
+  ...addedFixed(),
   "quad-delta": {
     vi: "Parabol tiếp xúc trục Ox tại đúng một điểm",
     en: "The parabola touches the x-axis at exactly one point",
@@ -64,18 +109,11 @@ const FIXED: Record<string, Choice> = {
   "lim-sinc": { vi: String.raw`$1$`, en: String.raw`$1$` },
   "surv-flat": { vi: "Không có cực trị", en: "No extremum" },
   "vec-cross": { vi: String.raw`$(0;\ 0;\ 1)$`, en: String.raw`$(0;\ 0;\ 1)$` },
-  "thong-ke-trung-vi": { vi: String.raw`$8{,}5$`, en: String.raw`$8.5$` },
   "thong-ke-mot": { vi: String.raw`$8$`, en: String.raw`$8$` },
-  "thong-ke-tu-phan-vi": { vi: String.raw`$6{,}5$`, en: String.raw`$6.5$` },
-  "thong-ke-do-lech-chuan": { vi: String.raw`$\sqrt{5}$`, en: String.raw`$\sqrt{5}$` },
   "thong-ke-bang-tan-so": { vi: String.raw`$6{,}4$`, en: String.raw`$6.4$` },
   "thong-ke-cong-them": { vi: String.raw`$9$`, en: String.raw`$9$` },
   "thong-ke-nhan-len": { vi: String.raw`$6$`, en: String.raw`$6$` },
   "thong-ke-ngoai-lai": { vi: String.raw`$5$`, en: String.raw`$5$` },
-  "thong-ke-tuong-quan-am": { vi: String.raw`$-1$`, en: String.raw`$-1$` },
-  "thong-ke-trung-binh": { vi: String.raw`$\dfrac{24}{4}=6$`, en: String.raw`$\dfrac{24}{4}=6$` },
-  "thong-ke-phuong-sai": { vi: String.raw`$104/25$`, en: String.raw`$104/25$` },
-  "thong-ke-tuong-quan": { vi: String.raw`$r \approx 0{,}99$`, en: String.raw`$r \approx 0.99$` },
 };
 
 type Exact = { coef: number; rad: number | null; den: number };
@@ -471,7 +509,64 @@ export function expectCorrect(id: string, params: Record<string, number>): Choic
       return both(String(comb(n("n"), 3)));
     case "cmb-order":
       return both(String(arrange(n("n"), n("n"))));
+    case "thong-ke-trung-binh":
+    case "thong-ke-trung-vi":
+    case "thong-ke-phuong-sai":
+    case "thong-ke-do-lech-chuan":
+    case "thong-ke-tu-phan-vi":
+    case "thong-ke-ghep-nhom":
+      return statistics(id, params);
     default:
       throw new Error(id);
+  }
+}
+
+/**
+ * Thống kê mô tả, computed from the raw list (params v0, v1, …, n) without the generator's helpers:
+ * sort, sums, the textbook variance with divisor n, quartiles as medians of the two halves.
+ */
+function statistics(id: string, params: Record<string, number>): Choice {
+  const n = num(id, params, "n");
+  const xs = Array.from({ length: n }, (_, i) => num(id, params, `v${i}`));
+  const dec = (value: number): Choice => {
+    if (Math.abs(value * 10 - Math.round(value * 10)) > 1e-9) throw new Error(`${id} needs more than one decimal: ${value}`);
+    const text = Number.isInteger(value) ? String(value) : value.toFixed(1);
+    return { vi: `$${text.replace(".", "{,}")}$`, en: `$${text}$` };
+  };
+  const median = (sorted: readonly number[]): number => {
+    const k = sorted.length;
+    const a = sorted[Math.floor((k - 1) / 2)] ?? Number.NaN;
+    const b = sorted[Math.floor(k / 2)] ?? Number.NaN;
+    return (a + b) / 2;
+  };
+  let total = 0;
+  for (const x of xs) total += x;
+  const mean = total / n;
+  let squares = 0;
+  for (const x of xs) squares += (x - mean) ** 2;
+  switch (id) {
+    case "thong-ke-trung-binh":
+      return dec(mean);
+    case "thong-ke-trung-vi":
+      return dec(median([...xs].sort((a, b) => a - b)));
+    case "thong-ke-phuong-sai":
+      return dec(squares / n);
+    case "thong-ke-do-lech-chuan":
+      return dec(Math.sqrt(squares / n));
+    case "thong-ke-tu-phan-vi": {
+      const sorted = [...xs].sort((a, b) => a - b);
+      const half = Math.floor(n / 2);
+      return dec(median(sorted.slice(n - half)) - median(sorted.slice(0, half)));
+    }
+    default: {
+      // Grouped: frequencies of [0;10), [10;20), [20;30), [30;40), each group at its midpoint.
+      let count = 0;
+      let weighted = 0;
+      xs.forEach((f, i) => {
+        count += f;
+        weighted += f * (10 * i + 5);
+      });
+      return dec(weighted / count);
+    }
   }
 }

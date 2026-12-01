@@ -14,6 +14,7 @@ export const tutorTopics = [
   { id: "triangle", title: "Hình phẳng và không gian", keys: ["tam giác", "thể tích", "chóp", "hộp"] },
   { id: "combo", title: "Tổ hợp và thống kê", keys: ["tổ hợp", "chỉnh hợp", "giai thừa", "trung vị", "trung bình"] },
   { id: "probability", title: "Xác suất", keys: ["xác suất", "bayes", "xúc xắc"] },
+  { id: "thong-ke", title: "Thống kê mô tả", keys: ["phương sai", "độ lệch chuẩn", "tứ phân vị", "ghép nhóm", "thống kê"] },
 ] as const;
 
 export type TutorTopic = (typeof tutorTopics)[number];

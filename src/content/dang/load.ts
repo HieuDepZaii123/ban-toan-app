@@ -1,8 +1,8 @@
 import type { TopicDang } from "./types.ts";
 
 /**
- * Dạng bài của một tờ, tải khi cần. index.ts giữ bản gom đủ mười bốn tờ cho test;
- * trang chỉ dùng tệp này để không phải mang dạng bài của cả mười bốn tờ (~290 KB).
+ * Dạng bài của một tờ, tải khi cần. index.ts giữ bản gom đủ mọi tờ cho test;
+ * trang chỉ dùng tệp này để không phải mang dạng bài của mọi tờ.
  */
 const loaders: Record<string, () => Promise<TopicDang>> = {
   quadratic: () => import("./quadratic.ts").then((mod) => mod.quadraticDang),

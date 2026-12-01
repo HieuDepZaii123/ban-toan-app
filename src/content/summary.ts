@@ -70,8 +70,8 @@ const summaries = {
   combo: comboSummary,
   probability: chanceSummary,
   "thong-ke": (_params, lang) => lang === "en"
-    ? "Mean, variance and Pearson correlation describe and compare numerical data."
-    : "Trung bình, phương sai và hệ số tương quan Pearson mô tả và so sánh dữ liệu số.",
+    ? "The mean and median say where data gather; the variance, standard deviation and quartiles say how widely they spread."
+    : "Số trung bình và trung vị cho biết dữ liệu tụ quanh đâu; phương sai, độ lệch chuẩn và tứ phân vị cho biết dữ liệu trải rộng bao nhiêu.",
 } satisfies Record<CardId, SummaryFn>;
 
 export function topicSummary(id: string, params: Record<string, number> | undefined, lang: Lang): string {

@@ -28,7 +28,7 @@ export const studyBriefs = [
   { id: "cmb-r-mean", topic: "combo", title: "Trung bình và trung vị", titleEn: "Mean and median" },
   { id: "prob-r-lln", topic: "probability", title: "Luật số lớn với xúc xắc", titleEn: "Law of large numbers" },
   { id: "prob-r-bayes", topic: "probability", title: "Xác suất sau khi dương tính", titleEn: "Probability after a positive test" },
-  { id: "tk-r-shift", topic: "thong-ke", title: "Cộng thêm vào mọi số", titleEn: "Adding to every value" },
-  { id: "tk-r-scale", topic: "thong-ke", title: "Nhân mọi số với k", titleEn: "Multiplying every value by k" },
+  { id: "tk-r-shift", topic: "thong-ke", title: "Cộng cùng một số vào mọi giá trị", titleEn: "Adding the same number to every value" },
+  { id: "tk-r-scale", topic: "thong-ke", title: "Nhân mọi giá trị với cùng một số", titleEn: "Multiplying every value by the same number" },
 ] as const;
 

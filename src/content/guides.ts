@@ -236,19 +236,19 @@ export const guides = {
     "trapEn": "A positive call: the sample is the positive calls. Dice: $11$ pairs, not $12$, not $36$."
   },
   "thong-ke": {
-    "soon": "Trung bình và phương sai, bảng tương quan và hệ tọa độ Oxy.",
-    "soonEn": "Mean and variance, correlation tables and Oxy coordinate system.",
+    "soon": "Số trung bình, trung vị, tứ phân vị, phương sai, độ lệch chuẩn và mẫu số liệu ghép nhóm.",
+    "soonEn": "Mean, median, quartiles, variance, standard deviation and grouped data.",
     "think": {
-      "nhin": "Dữ liệu số liệu và đồ thị, độ đi kèm giữa hai biến.",
-      "lam": "Trung bình $\\bar x$, phương sai $s^2$, hệ số tương quan $r$. Đường hồi quy.",
-      "ket": "Biến độc lập/hàng x, phụ thuộc/hàng y. Phân tán và tương quan."
+      "nhin": "Đề hỏi dữ liệu tụ quanh đâu, hay trải rộng bao nhiêu? Có giá trị nào rất xa các giá trị khác không?",
+      "lam": "Sắp xếp trước. $\\bar x=\\frac{\\sum x_i}{n}$, trung vị là số đứng giữa, $s^2=\\frac{\\sum (x_i-\\bar x)^2}{n}$, $s=\\sqrt{s^2}$.",
+      "ket": "Có giá trị bất thường thì dùng trung vị và $\\Delta_Q$; không có thì dùng $\\bar x$ và $s$."
     },
     "thinkEn": {
-      "nhin": "Data values and graphs, association between two variables.",
-      "lam": "Mean $\\bar x$, variance $s^2$, correlation coefficient $r$. Regression line.",
-      "ket": "Independent/x variable, dependent/y variable. Distribution and correlation."
+      "nhin": "Is the question about where the data gather, or how widely they spread? Is any value far from the rest?",
+      "lam": "Sort first. $\\bar x=\\frac{\\sum x_i}{n}$, the median is the middle value, $s^2=\\frac{\\sum (x_i-\\bar x)^2}{n}$, $s=\\sqrt{s^2}$.",
+      "ket": "With outliers, use the median and $\\Delta_Q$; without them, use $\\bar x$ and $s$."
     },
-    "trap": "Tương quan không bằng nhân lý. Một điểm lệch có thể đoán tổng thể.",
-    "trapEn": "Correlation does not imply causation. One outlier may skew the whole dataset."
+    "trap": "Trung vị cần sắp xếp trước. Phương sai chia cho $n$, và độ lệch chuẩn là căn của phương sai, không phải phương sai.",
+    "trapEn": "The median needs sorting first. The variance divides by $n$, and the standard deviation is its square root, not the variance itself."
   }
 } satisfies Record<CardId, Guide>;
