@@ -165,6 +165,14 @@ h3 { letter-spacing: -0.01em; line-height: 1.35; }
 .about-reveal > .policy:nth-child(6) { animation-delay: .37s; }
 .about-reveal > .policy:nth-child(7) { animation-delay: .42s; }
 .about-reveal > .policy:nth-child(8) { animation-delay: .47s; }
+.about-reveal > p:last-child { animation: aboutRise .42s cubic-bezier(.2, .7, .2, 1) .52s both; }
+.about-reveal .policy li { animation: aboutRise .36s cubic-bezier(.2, .7, .2, 1) both; }
+.about-reveal .policy li:nth-child(1) { animation-delay: .08s; }
+.about-reveal .policy li:nth-child(2) { animation-delay: .14s; }
+.about-reveal .policy li:nth-child(3) { animation-delay: .20s; }
+.about-reveal .policy li:nth-child(4) { animation-delay: .26s; }
+.about-reveal .policy li:nth-child(5) { animation-delay: .32s; }
+.about-reveal .policy li:nth-child(6) { animation-delay: .38s; }
 @keyframes aboutRise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 .desk.is-focus > header.bar { display: none; }
 .bar {
@@ -1305,7 +1313,8 @@ html[data-lamp="on"] body::before {
 .hero-welcome .kicker { margin-bottom: 2px; }
 /* Three entry points under the title: one sheet of paper each, the app's teal for the drawing and links. */
 .pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
-.pillar { background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 14px; display: grid; grid-template-rows: auto auto auto 1fr auto; gap: 6px; min-width: 0; }
+.pillar { background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 14px; display: grid; grid-template-rows: auto auto auto 1fr auto; gap: 6px; min-width: 0; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.pillar:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,.06); border-color: color-mix(in srgb, var(--accent) 30%, var(--line)); }
 .pillar h2 { margin: 2px 0 0; font-size: 1.15rem; }
 .pillar-mark { width: 72px; height: 44px; color: var(--accent); }
 .pillar-mark path, .pillar-mark circle { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
@@ -1755,7 +1764,10 @@ html[data-lamp="on"] body::before {
   background: transparent;
   color: var(--ink);
   font: inherit;
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease, transform .15s ease;
 }
+.practice-actions button:hover:not(:disabled), .card-nav button:hover:not(:disabled) { transform: translateY(-1px); border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+.practice-actions button:active:not(:disabled), .card-nav button:active:not(:disabled) { transform: translateY(0); }
 .practice-actions button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
 .practice-actions button:disabled { opacity: 0.5; }
 .practice-link { display: inline-flex; align-items: center; min-height: 40px; padding: 0 4px; color: var(--accent); }
