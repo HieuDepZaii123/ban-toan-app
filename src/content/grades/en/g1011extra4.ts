@@ -17,7 +17,7 @@ export const g10Extra5En: Record<string, LessonEn> = {
       [R`Find $m$ so that the line $\Delta:\ x+y+m=0$ is tangent to the circle $x^2+y^2=2$.`, [
         [R`The centre is $O(0;\ 0)$ and $R=\sqrt2$, so the distance from $O$ to $\Delta$ is $\frac{\left|m\right|}{\sqrt2}$.`, R`Substitute the coordinates of the centre into the left side and divide by the length of the normal.`],
         [R`Tangency means $\frac{\left|m\right|}{\sqrt2}=\sqrt2$, that is $\left|m\right|=2$.`, R`The condition for tangency is that the distance from the centre equals the radius.`],
-      ], R`The required value is $m=2$ or $m=-2$.`],
+      ], R`We obtain $m=2$ or $m=-2$.`],
     ],
     dr: [
       [R`Find the distance from $I(2;\ 1)$ to the line $4x-3y+5=0$.`, R`The distance equals $2$.`, R`We have $\frac{\left|8-3+5\right|}{\sqrt{16+9}}=\frac{10}{5}=2$.`],
@@ -40,8 +40,8 @@ export const g10Extra5En: Record<string, LessonEn> = {
       ], R`The two tangents are $3x-4y-15=0$ and $3x+4y-15=0$.`],
     ],
     dr: [
-      [R`The tangent to $x^2+y^2=25$ at $M_0(3;\ 4)$ has coefficient $3$ for $x$, coefficient $4$ for $y$ and constant $c$. Find $c$.`, R`The required value is $c=-25$.`, R`The equation is $3(x-3)+4(y-4)=0$, so the constant is $-9-16=-25$.`],
-      [R`A tangent of $x^2+y^2=4$ parallel to the line $x+y=0$ has the form $x+y+c=0$. Find the positive value of $c$.`, R`The required value is $c=2\sqrt2$.`, R`We need $\frac{\left|c\right|}{\sqrt2}=2$, so $\left|c\right|=2\sqrt2$.`],
+      [R`The tangent to $x^2+y^2=25$ at $M_0(3;\ 4)$ has coefficient $3$ for $x$, coefficient $4$ for $y$ and constant $c$. Find $c$.`, R`We obtain $c=-25$.`, R`The equation is $3(x-3)+4(y-4)=0$, so the constant is $-9-16=-25$.`],
+      [R`A tangent of $x^2+y^2=4$ parallel to the line $x+y=0$ has the form $x+y+c=0$. Find the positive value of $c$.`, R`We obtain $c=2\sqrt2$.`, R`We need $\frac{\left|c\right|}{\sqrt2}=2$, so $\left|c\right|=2\sqrt2$.`],
       [R`How many tangents can be drawn from $A(5;\ 0)$ to the circle $x^2+y^2=9$?`, R`Two tangents can be drawn.`, R`Since $OA^2-R^2=25-9=16>0$, the point $A$ lies outside the circle and there are two tangents.`, [], [R`$0$ tangents.`, R`$1$ tangent.`, R`$2$ tangents.`]],
     ],
   },

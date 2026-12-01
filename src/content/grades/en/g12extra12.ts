@@ -13,7 +13,7 @@ export const g12Extra12En: Record<string, LessonEn> = {
         [R`Let $M(1+s;\ 1-2s;\ s)$ be the intersection with $d_2$, so $\overrightarrow{AM}=(1+s;\ 1-2s;\ s)$.`, R`The intersection point lies on $d_2$, so its coordinates are given by the parameter $s$.`],
         [R`The direction vector of $d_1$ is $\vec{u_1}=(1;\ 1;\ 0)$ and the condition $\overrightarrow{AM}\cdot\vec{u_1}=0$ gives $(1+s)+(1-2s)=0$, so $s=2$.`, R`Being perpendicular to $d_1$ means that the dot product of the two direction vectors is zero.`],
         [R`Then $M(3;\ -3;\ 2)$ and the required line is $x=3k;\ y=-3k;\ z=2k$.`, R`The line passes through $A$ with direction vector $\overrightarrow{AM}$.`],
-      ], R`The required line is $x=3k;\ y=-3k;\ z=2k$.`],
+      ], R`The line is $x=3k;\ y=-3k;\ z=2k$.`],
       [R`Write the equation of the sphere through $A(0;\ 0;\ 0)$ and $B(2;\ 2;\ 0)$ whose centre lies on the line $d:\ x=t;\ y=t;\ z=2t$.`, [
         [R`The centre is $I(t;\ t;\ 2t)$, and $IA^2=6t^2$, $IB^2=2(t-2)^2+4t^2$.`, R`Express the squared distances from the centre to the two points with the parameter.`],
         [R`Setting $IA^2=IB^2$ gives $6t^2=6t^2-8t+8$, so $t=1$ and $I(1;\ 1;\ 2)$.`, R`The two squares $t^2$ cancel so the remaining equation is linear.`],
@@ -21,8 +21,8 @@ export const g12Extra12En: Record<string, LessonEn> = {
       ], R`The sphere is $(x-1)^2+(y-1)^2+(z-2)^2=6$.`],
     ],
     dr: [
-      [R`Let $A(0;\ 0;\ 0)$, $\vec{u_1}=(1;\ 0;\ 1)$ and $d_2:\ x=s;\ y=3;\ z=2-3s$. The line through $A$ perpendicular to $\vec{u_1}$ and meeting $d_2$ at $M$ corresponds to which value of $s$?`, R`The required value is $s=1$.`, R`The condition $\overrightarrow{AM}\cdot\vec{u_1}=s+(2-3s)=2-2s=0$ gives $s=1$.`],
-      [R`A sphere with centre $I(1;\ 1;\ 2)$ passes through $A(0;\ 0;\ 0)$. Find $R^2$.`, R`The required value is $R^2=6$.`, R`We have $R^2=IA^2=1+1+4=6$.`],
+      [R`Let $A(0;\ 0;\ 0)$, $\vec{u_1}=(1;\ 0;\ 1)$ and $d_2:\ x=s;\ y=3;\ z=2-3s$. The line through $A$ perpendicular to $\vec{u_1}$ and meeting $d_2$ at $M$ corresponds to which value of $s$?`, R`We obtain $s=1$.`, R`The condition $\overrightarrow{AM}\cdot\vec{u_1}=s+(2-3s)=2-2s=0$ gives $s=1$.`],
+      [R`A sphere with centre $I(1;\ 1;\ 2)$ passes through $A(0;\ 0;\ 0)$. Find $R^2$.`, R`We obtain $R^2=6$.`, R`We have $R^2=IA^2=1+1+4=6$.`],
       [R`Let $A(0;\ 0;\ 0)$, $B(2;\ 2;\ 0)$ and let $(S)$ be the sphere with centre $I(1;\ 1;\ 2)$ and $R^2=6$. Decide whether each statement is true or false.`, R`Statements a, b and c are true, statement d is false.`, R`We have $IA=IB=\sqrt6$ so $A$, $B$ lie on $(S)$, the point $C(0;\ 0;\ 2)$ has $IC^2=2\ne6$, and the plane $z=0$ is at distance $2$ from the centre so it cuts in a circle with $r^2=6-4=2$.`, [], [R`The sphere passes through $B$.`, R`The plane $z=0$ meets the sphere in a circle whose squared radius equals $2$.`, R`The sphere passes through $A$.`, R`The sphere passes through the point $C(0;\ 0;\ 2)$.`]],
     ],
   },

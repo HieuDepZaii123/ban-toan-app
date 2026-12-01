@@ -41,7 +41,7 @@ export const g10Extra2En: Record<string, LessonEn> = {
     dr: [
       [R`For $f(x)=x^3-3x$, simplify $f(x)+f(-x)$ to decide whether the function is even or odd.`, R`It equals $0$ for every $x$, so the function is odd.`, R`We have $f(-x)=-x^3+3x=-f(x)$, so $f(x)+f(-x)=0$ for every $x$, which is exactly an odd function.`],
       [R`For $f(x)=x^2+1$, what is $f(3)-f(-3)$?`, R`It equals $0$.`, R`The function is even, so $f(-3)=f(3)$ and the difference is $0$.`],
-      [R`Find $m$ so that $f(x)=x^3+mx^2$ is an odd function.`, R`The required value is $m=0$.`, R`An odd function needs $f(1)+f(-1)=2m=0$, and for $m=0$ we get $f(x)=x^3$, which is indeed odd.`],
+      [R`Find $m$ so that $f(x)=x^3+mx^2$ is an odd function.`, R`We obtain $m=0$.`, R`An odd function needs $f(1)+f(-1)=2m=0$, and for $m=0$ we get $f(x)=x^3$, which is indeed odd.`],
     ],
   },
   "tinh-tien-do-thi": {
@@ -60,8 +60,8 @@ export const g10Extra2En: Record<string, LessonEn> = {
     ],
     dr: [
       [R`The graph of $y=|x|$ is translated $2$ units left and $1$ unit down. What is the smallest value of the new function?`, R`The smallest value is $-1$.`, R`The new function is $y=|x+2|-1$, smallest at $x=-2$ where it equals $0-1=-1$.`],
-      [R`The graph of $y=x^2$ is translated $a$ units right and $5$ units up and passes through $(4;\ 6)$ with $a<4$. Find $a$.`, R`The required value is $a=3$.`, R`The new function is $y=(x-a)^2+5$, so $(4-a)^2+5=6$, that is $(4-a)^2=1$, and with $a<4$ we get $a=3$.`],
-      [R`The graph of $y=x^2$ is translated $2$ units right and $b$ units up, and then passes through the point $(0;\ 7)$. Find $b$.`, R`The required value is $b=3$.`, R`The new function is $y=(x-2)^2+b$, and substituting $(0;\ 7)$ gives $4+b=7$, so $b=3$.`],
+      [R`The graph of $y=x^2$ is translated $a$ units right and $5$ units up and passes through $(4;\ 6)$ with $a<4$. Find $a$.`, R`We obtain $a=3$.`, R`The new function is $y=(x-a)^2+5$, so $(4-a)^2+5=6$, that is $(4-a)^2=1$, and with $a<4$ we get $a=3$.`],
+      [R`The graph of $y=x^2$ is translated $2$ units right and $b$ units up, and then passes through the point $(0;\ 7)$. Find $b$.`, R`We obtain $b=3$.`, R`The new function is $y=(x-2)^2+b$, and substituting $(0;\ 7)$ gives $4+b=7$, so $b=3$.`],
     ],
   },
   "don-dieu-bac-hai": {
@@ -81,7 +81,7 @@ export const g10Extra2En: Record<string, LessonEn> = {
     dr: [
       [R`The function $y=x^2+6x$ is decreasing on the interval $(-\infty;\ a)$. Find the largest $a$.`, R`The largest value is $a=-3$.`, R`The parabola opens upwards, so it is decreasing to the left of the vertex, and the vertex has x-coordinate $-\frac{6}{2\cdot1}=-3$.`],
       [R`The function $y=-x^2+2x-5$ is increasing on the interval $(-\infty;\ a)$. Find the largest $a$.`, R`The largest value is $a=1$.`, R`The parabola opens downwards, so it is increasing to the left of the vertex, and the vertex has x-coordinate $-\frac{2}{2\cdot(-1)}=1$.`],
-      [R`Find $m$ so that $y=x^2-mx+1$ is decreasing on $(-\infty;\ 3)$ and increasing on $(3;\ +\infty)$.`, R`The required value is $m=6$.`, R`The vertex is at $x=\frac{m}{2}$ and must equal $3$, so $m=6$.`],
+      [R`Find $m$ so that $y=x^2-mx+1$ is decreasing on $(-\infty;\ 3)$ and increasing on $(3;\ +\infty)$.`, R`We obtain $m=6$.`, R`The vertex is at $x=\frac{m}{2}$ and must equal $3$, so $m=6$.`],
     ],
   },
   "toa-do-vt": {
@@ -101,7 +101,7 @@ export const g10Extra2En: Record<string, LessonEn> = {
     dr: [
       [R`Let $A(1;\ 1)$ and $B(7;\ 9)$. Find the length $AB$.`, R`The length is $10$.`, R`The vector $\overrightarrow{AB}=(6;\ 8)$ has length $\sqrt{36+64}=10$.`],
       [R`Let $\vec a=(3;\ 1)$ and $\vec b=(-1;\ 2)$. What is the second coordinate of $\vec a+\vec b$?`, R`The second coordinate is $3$.`, R`Add the two second coordinates of the vectors: $1+2=3$.`],
-      [R`Find the positive $m$ so that the vector $(m;\ 4)$ has length $5$.`, R`The required value is $m=3$.`, R`We need $\sqrt{m^2+16}=5$, that is $m^2=9$, and we take the positive value $m=3$.`],
+      [R`Find the positive $m$ so that the vector $(m;\ 4)$ has length $5$.`, R`We obtain $m=3$.`, R`We need $\sqrt{m^2+16}=5$, that is $m^2=9$, and we take the positive value $m=3$.`],
     ],
   },
   "trung-diem-trong-tam": {
@@ -156,12 +156,12 @@ export const g10Extra2En: Record<string, LessonEn> = {
       [R`Find $m$ so that $\vec a=(1;\ m)$ is perpendicular to $\vec b=(2;\ 4)$.`, [
         [R`We need $1\cdot2+m\cdot4=0$.`, R`Two vectors are perpendicular when their dot product is $0$.`],
         [R`Solving gives $4m=-2$, so $m=-\frac{1}{2}$.`, R`Divide both sides of $4m=-2$ by $4$.`],
-      ], R`The required value is $m=-\frac{1}{2}$.`],
+      ], R`We obtain $m=-\frac{1}{2}$.`],
     ],
     dr: [
-      [R`Find $m$ so that $(1;\ 2)$ is parallel to $(3;\ m)$.`, R`The required value is $m=6$.`, R`We need $1\cdot m-3\cdot2=0$, so $m=6$.`],
-      [R`Find $m$ so that $(m;\ 3)$ is perpendicular to $(2;\ -1)$.`, R`The required value is $m=\frac{3}{2}$.`, R`We need $2m-3=0$, so $m=\frac{3}{2}$.`],
-      [R`The three points $A(0;\ 0)$, $B(1;\ 2)$ and $C(3;\ m)$ are collinear. Find $m$.`, R`The required value is $m=6$.`, R`The vectors $(1;\ 2)$ and $(3;\ m)$ are parallel, so $1\cdot m-3\cdot2=0$ and $m=6$.`],
+      [R`Find $m$ so that $(1;\ 2)$ is parallel to $(3;\ m)$.`, R`We obtain $m=6$.`, R`We need $1\cdot m-3\cdot2=0$, so $m=6$.`],
+      [R`Find $m$ so that $(m;\ 3)$ is perpendicular to $(2;\ -1)$.`, R`We obtain $m=\frac{3}{2}$.`, R`We need $2m-3=0$, so $m=\frac{3}{2}$.`],
+      [R`The three points $A(0;\ 0)$, $B(1;\ 2)$ and $C(3;\ m)$ are collinear. Find $m$.`, R`We obtain $m=6$.`, R`The vectors $(1;\ 2)$ and $(3;\ m)$ are parallel, so $1\cdot m-3\cdot2=0$ and $m=6$.`],
     ],
   },
 };
@@ -267,7 +267,7 @@ export const g11Extra2En: Record<string, LessonEn> = {
     dr: [
       [R`Solve $4^x-5\cdot2^x+4=0$. What is the larger solution for $x$?`, R`The larger solution is $2$.`, R`Setting $t=2^x$ gives $t^2-5t+4=0$, so $t=1$ or $t=4$; the larger solution corresponds to $2^x=4$.`],
       [R`Solve $9^x-10\cdot3^x+9=0$. What is the larger solution for $x$?`, R`The larger solution is $2$.`, R`Setting $t=3^x$ gives $t=1$ or $t=9$; the larger solution corresponds to $3^x=9$.`],
-      [R`The equation $4^x-3\cdot2^x+m=0$ has exactly one solution $x$ when $t=2^x$ is a positive double root. Find $m$ in this case.`, R`The required value is $m=\frac{9}{4}$.`, R`The equation $t^2-3t+m=0$ has a double root when $\Delta=9-4m=0$, and then $t=\frac{3}{2}>0$. Also when $m\le0$ the equation in $t$ has exactly one positive root, so the original equation also has exactly one solution.`],
+      [R`The equation $4^x-3\cdot2^x+m=0$ has exactly one solution $x$ when $t=2^x$ is a positive double root. Find $m$ in this case.`, R`We obtain $m=\frac{9}{4}$.`, R`The equation $t^2-3t+m=0$ has a double root when $\Delta=9-4m=0$, and then $t=\frac{3}{2}>0$. Also when $m\le0$ the equation in $t$ has exactly one positive root, so the original equation also has exactly one solution.`],
     ],
   },
   "bpt-log-dk": {

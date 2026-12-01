@@ -60,7 +60,7 @@ export const g10Extra7En: Record<string, LessonEn> = {
     ],
     dr: [
       [R`The parallelogram $ABCD$ has $A(0;\ 0)$, $B(3;\ 0)$, $C(4;\ 2)$. Find the abscissa of the vertex $D$.`, R`The abscissa of $D$ equals $1$.`, R`From $\overrightarrow{AD}=\overrightarrow{AC}-\overrightarrow{AB}=(1;\ 2)$ we get $D(1;\ 2)$.`],
-      [R`Let $I$ be the midpoint of $AB$ and $M$ any point, with $\overrightarrow{MA}+\overrightarrow{MB}=k\overrightarrow{MI}$. Find $k$.`, R`The required value is $k=2$.`, R`Since $I$ is the midpoint, $\overrightarrow{MI}=\frac12\left(\overrightarrow{MA}+\overrightarrow{MB}\right)$, so $k=2$.`],
+      [R`Let $I$ be the midpoint of $AB$ and $M$ any point, with $\overrightarrow{MA}+\overrightarrow{MB}=k\overrightarrow{MI}$. Find $k$.`, R`We obtain $k=2$.`, R`Since $I$ is the midpoint, $\overrightarrow{MI}=\frac12\left(\overrightarrow{MA}+\overrightarrow{MB}\right)$, so $k=2$.`],
       [R`For any three points $A$, $B$, $C$, which vector equals the difference $\overrightarrow{AB}-\overrightarrow{AC}$?`, R`The difference equals $\overrightarrow{CB}$.`, R`By the difference rule, $\overrightarrow{AB}-\overrightarrow{AC}=\overrightarrow{CB}$.`, [], [R`$\overrightarrow{CB}$`, R`$\overrightarrow{BC}$`, R`$\overrightarrow{BA}$`]],
     ],
   },

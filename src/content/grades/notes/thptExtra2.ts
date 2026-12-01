@@ -217,4 +217,8 @@ export const thptExtra2Notes: NoteBook = {
     R`Mỗi câu hỏi thực tế quy về một khoảng cách hoặc một dây cung trong không gian, nên hình học đường thẳng và mặt cầu cho đáp án khi đơn vị đã thống nhất; việc duy nhất cần chọn khi mô hình hóa là đặt gốc tọa độ ở đâu.`,
     R`Lẫn đơn vị, như ki-lô-mét với mét hoặc giờ với phút, hoặc lấy khoảng cách tới một điểm của đường bay làm khoảng cách tới cả đường bay.`,
   ),
+  "12/pt-mat-cau-tq": note(
+    R`Dạng khai triển có bốn số tự do và một mặt cầu được xác định bởi bốn điểm, nên bốn phép thế cho đúng bốn phương trình cần thiết; điều kiện trên $a^2+b^2+c^2-d$ chỉ bảo đảm bình phương bán kính dương.`,
+    R`Đọc tâm là $(-a;\ -b;\ -c)$ vì thấy dấu trừ, hoặc quên kiểm tra bình phương bán kính dương trước khi gọi đó là mặt cầu.`,
+  ),
 };

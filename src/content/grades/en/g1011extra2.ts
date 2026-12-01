@@ -19,7 +19,7 @@ export const g10Extra3En: Record<string, LessonEn> = {
       ], R`The intersection is $(2;\ 1)$.`],
     ],
     dr: [
-      [R`Find $m$ so that $x+my-1=0$ is parallel to $2x+4y+3=0$.`, R`The required value is $m=2$.`, R`We need $1\cdot4-2\cdot m=0$, so $m=2$, and then the lines do not coincide since $\frac{-1}{3}\ne\frac{1}{2}$.`],
+      [R`Find $m$ so that $x+my-1=0$ is parallel to $2x+4y+3=0$.`, R`We obtain $m=2$.`, R`We need $1\cdot4-2\cdot m=0$, so $m=2$, and then the lines do not coincide since $\frac{-1}{3}\ne\frac{1}{2}$.`],
       [R`The lines $2x+y-5=0$ and $x-y-1=0$ meet at $(x_0;\ y_0)$. Compute $x_0+y_0$.`, R`The sum is $3$.`, R`Adding the two equations gives $3x=6$, so $x_0=2$ and $y_0=5-2\cdot2=1$.`],
       [R`What is the relation between the lines $x+2y-3=0$ and $2x+4y-6=0$?`, R`The lines coincide.`, R`The determinant is $0$ and the second equation is twice the first, so the lines coincide.`, [], ["The lines coincide.", "The lines are parallel and do not coincide.", "The lines intersect."]],
     ],
@@ -36,11 +36,11 @@ export const g10Extra3En: Record<string, LessonEn> = {
       [R`Find $m$ so that $mx+y-1=0$ is perpendicular to $x+2y+3=0$.`, [
         [R`The normals are $(m;\ 1)$ and $(1;\ 2)$.`, R`Take the coefficients of $x$ and $y$.`],
         [R`We need $m\cdot1+1\cdot2=0$, so $m=-2$.`, R`Two lines are perpendicular when the dot product of the normals is $0$.`],
-      ], R`The required value is $m=-2$.`],
+      ], R`We obtain $m=-2$.`],
     ],
     dr: [
       [R`Find the angle between $x+y=0$ and $x=0$ in degrees.`, R`The angle is $45$ degrees.`, R`The normals $(1;\ 1)$ and $(1;\ 0)$ give $\cos\varphi=\frac{1}{\sqrt2}$, that is $\varphi=45^\circ$.`],
-      [R`Find $m$ so that $3x+my+1=0$ is perpendicular to $2x-y+5=0$.`, R`The required value is $m=6$.`, R`We need $3\cdot2+m\cdot(-1)=0$, so $m=6$.`],
+      [R`Find $m$ so that $3x+my+1=0$ is perpendicular to $2x-y+5=0$.`, R`We obtain $m=6$.`, R`We need $3\cdot2+m\cdot(-1)=0$, so $m=6$.`],
       [R`Find the angle between $x-\sqrt3y=0$ and $y=0$ in degrees.`, R`The angle is $30$ degrees.`, R`The normal $(1;\ -\sqrt3)$ has length $2$ and $(0;\ 1)$ has length $1$, so $\cos\varphi=\frac{\sqrt3}{2}$ and $\varphi=30^\circ$.`],
     ],
   },
@@ -60,7 +60,7 @@ export const g10Extra3En: Record<string, LessonEn> = {
     ],
     dr: [
       [R`Find the distance between $x+y-2=0$ and $x+y+4=0$.`, R`The distance is $3\sqrt2$.`, R`We have $\frac{|4-(-2)|}{\sqrt2}=\frac{6}{\sqrt2}=3\sqrt2$.`],
-      [R`The lines $2x-y+1=0$ and $2x-y+m=0$ are at distance $\sqrt5$. Find the positive value of $m$.`, R`The required value is $m=6$.`, R`We need $\frac{|m-1|}{\sqrt5}=\sqrt5$, that is $|m-1|=5$, so $m=6$ or $m=-4$; take the positive value.`],
+      [R`The lines $2x-y+1=0$ and $2x-y+m=0$ are at distance $\sqrt5$. Find the positive value of $m$.`, R`We obtain $m=6$.`, R`We need $\frac{|m-1|}{\sqrt5}=\sqrt5$, that is $|m-1|=5$, so $m=6$ or $m=-4$; take the positive value.`],
       [R`Find the distance from the origin $O$ to the line through $A(3;\ 0)$ and $B(0;\ 4)$.`, R`The distance is $\frac{12}{5}$.`, R`The line $AB$ is $4x+3y-12=0$, so the distance from $O$ is $\frac{12}{\sqrt{16+9}}=\frac{12}{5}$.`],
     ],
   },
@@ -72,16 +72,16 @@ export const g10Extra3En: Record<string, LessonEn> = {
       [R`Write the line through $A(1;\ 2)$ parallel to $2x-y+3=0$.`, [
         [R`The required line has the form $2x-y+c'=0$.`, R`Parallel lines have the same normal.`],
         [R`The point $A$ lies on it, so $2\cdot1-2+c'=0$, that is $c'=0$.`, R`Substitute the coordinates of $A$ to find the constant.`],
-      ], R`The required line is $2x-y=0$.`],
+      ], R`The line is $2x-y=0$.`],
       [R`Write the line through $A(1;\ 2)$ perpendicular to $x+3y-1=0$.`, [
         [R`The normal of the required line is the direction vector of the given line, that is $(3;\ -1)$.`, R`The direction vector of $x+3y-1=0$ is $(3;\ -1)$ because it is perpendicular to the normal $(1;\ 3)$.`],
         [R`The equation is $3(x-1)-(y-2)=0$, that is $3x-y-1=0$.`, R`Use the formula for a line through a point with a known normal.`],
-      ], R`The required line is $3x-y-1=0$.`],
+      ], R`The line is $3x-y-1=0$.`],
     ],
     dr: [
-      [R`The line through $B(2;\ 3)$ parallel to $3x+y-1=0$ has the form $3x+y+c=0$. Find $c$.`, R`The required value is $c=-9$.`, R`The point $B$ lies on it, so $3\cdot2+3+c=0$, that is $c=-9$.`],
-      [R`The perpendicular bisector of $A(0;\ 0)$ and $B(2;\ 4)$ has the form $x+2y+c=0$. Find $c$.`, R`The required value is $c=-5$.`, R`The line passes through the midpoint $M(1;\ 2)$, so $1+2\cdot2+c=0$, that is $c=-5$.`],
-      [R`The line through $C(1;\ 1)$ perpendicular to $x-2y+3=0$ has the form $2x+y+c=0$. Find $c$.`, R`The required value is $c=-3$.`, R`The point $C$ lies on it, so $2\cdot1+1+c=0$, that is $c=-3$.`],
+      [R`The line through $B(2;\ 3)$ parallel to $3x+y-1=0$ has the form $3x+y+c=0$. Find $c$.`, R`We obtain $c=-9$.`, R`The point $B$ lies on it, so $3\cdot2+3+c=0$, that is $c=-9$.`],
+      [R`The perpendicular bisector of $A(0;\ 0)$ and $B(2;\ 4)$ has the form $x+2y+c=0$. Find $c$.`, R`We obtain $c=-5$.`, R`The line passes through the midpoint $M(1;\ 2)$, so $1+2\cdot2+c=0$, that is $c=-5$.`],
+      [R`The line through $C(1;\ 1)$ perpendicular to $x-2y+3=0$ has the form $2x+y+c=0$. Find $c$.`, R`We obtain $c=-3$.`, R`The point $C$ lies on it, so $2\cdot1+1+c=0$, that is $c=-3$.`],
     ],
   },
   "so-trung-binh": {

@@ -35,12 +35,22 @@ const circle = (prefix: string, cx: number, cz: number, r: number) =>
   curve(prefix, steps(60, 0, 2 * Math.PI).map((t) => [cx + r * Math.cos(t), cz + r * Math.sin(t)] as [number, number]));
 const cA = circle("C", 1, -2, 5);
 const cT = circle("T", 0, 0, 3);
+const ant = curve("N", steps(32, -2, 2).map((z) => [(z * z) / 4, z] as [number, number]));
+const antAxes = cross("A", 4, 3);
 const cO = circle("U", 0, 0, 5);
 const cO2 = circle("V", 8, 0, 5);
 const axesA = cross("A", 7.5, 7.5);
 const axesT = cross("A", 4.2, 4.2);
 
 export const spaceConic: Record<string, SpaceFigure> = {
+  "10/ung-dung-conic": {
+    points: { ...ant.points, ...antAxes.points, V: [0, 0, 0], F: [1, 0, 0], U1: [1, 0, -2], U2: [1, 0, 2], S1: [3.2, 0, 1], S2: [0.25, 0, 1] },
+    edges: [...ant.edges, ...antAxes.edges, { a: "U1", b: "U2", s: "hidden" }, { a: "S1", b: "S2", s: "hl" }, { a: "S2", b: "F", s: "hl" }],
+    dots: ["V", "F", "S2"],
+    hide: [...ant.hide, ...antAxes.hide, "U1", "U2", "S1"],
+    view: FLAT,
+    alt: { vi: "Mặt cắt của ăng-ten parabol có đỉnh V và tiêu điểm F; một tia song song với trục tới gương rồi phản xạ qua tiêu điểm F, nơi đặt máy thu.", en: "A cross-section of a parabolic antenna with vertex V and focus F; a ray parallel to the axis hits the mirror and is reflected through the focus F, where the receiver is placed." },
+  },
   "10/vtt-dt-tron": {
     points: { ...cA.points, ...axesA.points, I: [1, 0, -2], F: [2.8, 0, 0.4], A: [-0.4, 0, 2.8], B: [6, 0, -2] },
     edges: [...cA.edges, ...axesA.edges, { a: "A", b: "B", s: "hl" }, { a: "I", b: "F", s: "hl2" }],

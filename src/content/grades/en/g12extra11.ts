@@ -56,15 +56,15 @@ export const g12Extra11En: Record<string, LessonEn> = {
         [R`With $H(t;\ 1+t;\ 2t)$ and $\vec u=(1;\ 1;\ 2)$, the condition $\overrightarrow{AH}\cdot\vec u=0$ gives $6t=0$, so $H(0;\ 1;\ 0)$.`, R`The vector joining $A$ to its projection on $d$ is perpendicular to the direction vector of $d$.`],
         [R`The largest distance is $AH=\sqrt{1+1+0}=\sqrt2$, attained when the normal is $\overrightarrow{HA}=(1;\ -1;\ 0)$.`, R`For a plane containing $d$, the distance to $A$ does not exceed the length of the perpendicular segment $AH$.`],
         [R`The plane through $H$ with that normal is $x-y+1=0$, and it contains $d$ because $(1;\ -1;\ 0)\cdot(1;\ 1;\ 2)=0$.`, R`The normal is perpendicular to the direction vector of $d$ and the plane passes through the point $H$ of $d$.`],
-      ], R`The required plane is $x-y+1=0$ and the largest distance equals $\sqrt2$.`],
+      ], R`The plane is $x-y+1=0$ and the largest distance equals $\sqrt2$.`],
       [R`Find $m$ so that the plane $(P_m):\ 2x+2y+mz-6=0$ is tangent to the sphere $x^2+y^2+z^2=4$.`, [
         [R`The distance from the centre $O$ to $(P_m)$ is $\frac{6}{\sqrt{8+m^2}}$ and the radius equals $2$.`, R`Substitute the coordinates of the centre into the left side and divide by the length of the normal.`],
         [R`Tangency means $\frac{6}{\sqrt{8+m^2}}=2$, that is $8+m^2=9$ and $m^2=1$.`, R`Square both sides and solve the equation for $m^2$.`],
-      ], R`The required value is $m=1$ or $m=-1$.`],
+      ], R`We obtain $m=1$ or $m=-1$.`],
     ],
     dr: [
       [R`Let $A$ be the origin $O$ and let $d$ pass through $P_0(3;\ 0;\ 0)$ with direction vector $(0;\ 3;\ 4)$. Find the largest distance from $O$ to a plane containing $d$.`, R`The largest distance equals $3$.`, R`Since $\overrightarrow{OP_0}\cdot\vec u=0$, the point $P_0$ is the projection of $O$ onto $d$ and the largest distance equals $OP_0=3$.`],
-      [R`The plane $2x+y+2z+m=0$ with $m>0$ is tangent to the sphere $x^2+y^2+z^2=9$. Find $m$.`, R`The required value is $m=9$.`, R`The distance from $O$ is $\frac{m}{3}$ and must equal the radius $3$, so $m=9$.`],
+      [R`The plane $2x+y+2z+m=0$ with $m>0$ is tangent to the sphere $x^2+y^2+z^2=9$. Find $m$.`, R`We obtain $m=9$.`, R`The distance from $O$ is $\frac{m}{3}$ and must equal the radius $3$, so $m=9$.`],
       [R`Among the planes containing a line $d$, what property does the plane farthest from a point $A$ have?`, R`It is perpendicular to $AH$, where $H$ is the projection of $A$ onto $d$.`, R`The distance from $A$ to any plane containing $d$ does not exceed $AH$, with equality when the plane is perpendicular to $AH$.`, [], [R`It is perpendicular to $AH$ with $H$ the projection of $A$ onto $d$.`, R`It is parallel to $AH$.`, R`It passes through the point $A$.`]],
     ],
   },

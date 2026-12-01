@@ -233,4 +233,8 @@ export const thpt1011Notes: NoteBook = {
     R`Quy tròn làm số lệch nhiều nhất nửa đơn vị của hàng giữ lại, nên nửa đơn vị đó là độ chính xác; sai số tương đối so độ bất định này với độ lớn của chính số đó.`,
     R`Lấy cả đơn vị của hàng làm độ chính xác thay cho nửa đơn vị, hoặc chia độ chính xác cho số đúng thay cho số gần đúng.`,
   ),
+  "10/ung-dung-conic": note(
+    R`Mọi ứng dụng đều quy về đọc một số đo thành tọa độ rồi dùng phương trình chính tắc, nên ý nghĩa vật lý, tiêu điểm là nơi tín hiệu hội tụ, đến thẳng từ hình học của đường conic.`,
+    R`Đặt đỉnh parabol sai chỗ làm độ sâu và nửa bề rộng đổi vai trò, hoặc lấy cả bề rộng miệng thay cho nửa bề rộng.`,
+  ),
 };

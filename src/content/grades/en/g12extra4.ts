@@ -39,7 +39,7 @@ export const g12Extra4En: Record<string, LessonEn> = {
       ], R`There are two distinct points when $m\ne2$.`],
     ],
     dr: [
-      [R`Find $m$ so that $y=2x+m$ is tangent to $y=x^2$.`, R`The required value is $m=-1$.`, R`The equation $x^2-2x-m=0$ has $\Delta=4+4m=0$ when $m=-1$, that is a double root.`],
+      [R`Find $m$ so that $y=2x+m$ is tangent to $y=x^2$.`, R`We obtain $m=-1$.`, R`The equation $x^2-2x-m=0$ has $\Delta=4+4m=0$ when $m=-1$, that is a double root.`],
       [R`How many integers $m$ in $[-5;\ 5]$ make $y=x+m$ meet $y=x^2$ at two distinct points?`, R`There are $6$ integers.`, R`The condition is $m>-\frac{1}{4}$, so $m\in\{0;\ 1;\ 2;\ 3;\ 4;\ 5\}$, which has $6$ numbers.`],
       [R`The line $y=mx+1$ meets the parabola $y=x^2$ at two points with x-coordinates $x_1$ and $x_2$. Find $x_1x_2$.`, R`The product is $-1$.`, R`The equation $x^2-mx-1=0$ has product of roots $\frac{c}{a}=-1$ by Vieta's formulas, for every $m$.`],
     ],
@@ -59,8 +59,8 @@ export const g12Extra4En: Record<string, LessonEn> = {
       ], R`There are two values $m=-2$ and $m=2$.`],
     ],
     dr: [
-      [R`Find $m$ so that $y=x^2$ is tangent to $y=4x+m$.`, R`The required value is $m=-4$.`, R`The equation $x^2-4x-m=0$ has a double root when $\Delta=16+4m=0$, that is $m=-4$.`],
-      [R`Find the positive value of $m$ for which $y=x^3$ is tangent to $y=12x+m$.`, R`The required value is $m=16$.`, R`We need $3x^2=12$, so $x=\pm2$, and $m=x^3-12x$ equals $-16$ for $x=2$ and $16$ for $x=-2$.`],
+      [R`Find $m$ so that $y=x^2$ is tangent to $y=4x+m$.`, R`We obtain $m=-4$.`, R`The equation $x^2-4x-m=0$ has a double root when $\Delta=16+4m=0$, that is $m=-4$.`],
+      [R`Find the positive value of $m$ for which $y=x^3$ is tangent to $y=12x+m$.`, R`We obtain $m=16$.`, R`We need $3x^2=12$, so $x=\pm2$, and $m=x^3-12x$ equals $-16$ for $x=2$ and $16$ for $x=-2$.`],
       [R`The graph of $y=x^3$ is tangent to the line $y=3x+2$. Find the x-coordinate of the point of tangency.`, R`The x-coordinate of the point of tangency is $-1$.`, R`The equation $x^3-3x-2=(x+1)^2(x-2)$ has the double root $x=-1$ so that is the point of tangency, while $x=2$ is the other intersection.`],
     ],
   },
@@ -80,7 +80,7 @@ export const g12Extra4En: Record<string, LessonEn> = {
     ],
     dr: [
       [R`Find the second coordinate of $\left[\vec a,\vec b\right]$ for $\vec a=(2;\ 1;\ 0)$ and $\vec b=(1;\ 3;\ 1)$.`, R`The second coordinate is $-2$.`, R`The second coordinate is $a_3b_1-a_1b_3=0\cdot1-2\cdot1=-2$.`],
-      [R`Find $m$ so that $\vec a=(1;\ 2;\ m)$ and $\vec b=(2;\ 4;\ 6)$ are parallel.`, R`The required value is $m=3$.`, R`They are parallel when $\left[\vec a,\vec b\right]=\vec0$; the second coordinate is $m\cdot2-1\cdot6=0$, so $m=3$.`],
+      [R`Find $m$ so that $\vec a=(1;\ 2;\ m)$ and $\vec b=(2;\ 4;\ 6)$ are parallel.`, R`We obtain $m=3$.`, R`They are parallel when $\left[\vec a,\vec b\right]=\vec0$; the second coordinate is $m\cdot2-1\cdot6=0$, so $m=3$.`],
       [R`Find the length of $\left[\vec a,\vec b\right]$ for $\vec a=(3;\ 0;\ 0)$ and $\vec b=(0;\ 4;\ 0)$.`, R`The length is $12$.`, R`The cross product is $(0;\ 0;\ 12)$ because the two vectors are perpendicular with lengths $3$ and $4$.`],
     ],
   },
@@ -120,7 +120,7 @@ export const g12Extra4En: Record<string, LessonEn> = {
     ],
     dr: [
       [R`The tetrahedron $OABC$ has $A(2;\ 0;\ 0)$, $B(0;\ 3;\ 0)$, $C(0;\ 0;\ 4)$. Find its volume.`, R`The volume is $4$.`, R`The triple product is $2\cdot3\cdot4=24$, so the volume is $\frac{24}{6}=4$.`],
-      [R`The four points $A(0;\ 0;\ 0)$, $B(1;\ 0;\ 0)$, $C(0;\ 1;\ 0)$, $D(1;\ 1;\ m)$ are coplanar. Find $m$.`, R`The required value is $m=0$.`, R`The triple product of $\overrightarrow{AB}$, $\overrightarrow{AC}$, $\overrightarrow{AD}$ equals $m$, so they are coplanar when $m=0$.`],
+      [R`The four points $A(0;\ 0;\ 0)$, $B(1;\ 0;\ 0)$, $C(0;\ 1;\ 0)$, $D(1;\ 1;\ m)$ are coplanar. Find $m$.`, R`We obtain $m=0$.`, R`The triple product of $\overrightarrow{AB}$, $\overrightarrow{AC}$, $\overrightarrow{AD}$ equals $m$, so they are coplanar when $m=0$.`],
       [R`A box has $\overrightarrow{AB}=(1;\ 0;\ 0)$, $\overrightarrow{AD}=(1;\ 2;\ 0)$, $\overrightarrow{AA'}=(0;\ 1;\ 3)$. Find its volume.`, R`The volume is $6$.`, R`The cross product of $\overrightarrow{AD}$ and $\overrightarrow{AA'}$ is $(6;\ -3;\ 1)$, and its dot product with $\overrightarrow{AB}$ is $6$.`],
     ],
   },
@@ -132,16 +132,16 @@ export const g12Extra4En: Record<string, LessonEn> = {
       [R`Write the equation of the plane through $A(1;\ 0;\ 0)$, $B(0;\ 1;\ 0)$, $C(0;\ 0;\ 1)$.`, [
         [R`We have $\overrightarrow{AB}=(-1;\ 1;\ 0)$ and $\overrightarrow{AC}=(-1;\ 0;\ 1)$, and the cross product is $(1;\ 1;\ 1)$.`, R`The cross product is a normal vector of the plane.`],
         [R`The equation is $1(x-1)+y+z=0$, that is $x+y+z-1=0$.`, R`Use the point $A$ as the point on the plane.`],
-      ], R`The required plane is $x+y+z-1=0$.`],
+      ], R`The plane is $x+y+z-1=0$.`],
       [R`Write the equation of the plane through $A(0;\ 0;\ 1)$, $B(1;\ 0;\ 0)$, $C(0;\ 2;\ 0)$.`, [
         [R`We have $\overrightarrow{AB}=(1;\ 0;\ -1)$ and $\overrightarrow{AC}=(0;\ 2;\ -1)$, and the cross product is $(2;\ 1;\ 2)$.`, R`Compute each coordinate of the cross product.`],
         [R`The equation has the form $2x+y+2z+d=0$ and passes through $A$, so $d=-2$, that is $2x+y+2z-2=0$.`, R`Substitute the coordinates of $A$ to find the constant.`],
-      ], R`The required plane is $2x+y+2z-2=0$.`],
+      ], R`The plane is $2x+y+2z-2=0$.`],
     ],
     dr: [
-      [R`The plane through $A(1;\ 0;\ 0)$, $B(0;\ 2;\ 0)$, $C(0;\ 0;\ 3)$ has an equation in which the coefficient of $x$ is $6$ and the constant term is $d$. Find $d$.`, R`The required value is $d=-6$.`, R`The point $A$ lies on the plane, so $6\cdot1+d=0$, that is $d=-6$.`],
+      [R`The plane through $A(1;\ 0;\ 0)$, $B(0;\ 2;\ 0)$, $C(0;\ 0;\ 3)$ has an equation in which the coefficient of $x$ is $6$ and the constant term is $d$. Find $d$.`, R`We obtain $d=-6$.`, R`The point $A$ lies on the plane, so $6\cdot1+d=0$, that is $d=-6$.`],
       [R`Find the distance from the origin $O$ to the plane $6x+3y+2z-6=0$.`, R`The distance is $\frac{6}{7}$.`, R`We have $\frac{|-6|}{\sqrt{36+9+4}}=\frac{6}{7}$.`],
-      [R`The three points $A(0;\ 0;\ 0)$, $B(1;\ 2;\ 3)$, $C(2;\ 4;\ m)$ are collinear. Find $m$.`, R`The required value is $m=6$.`, R`We need $\left[\overrightarrow{AB},\overrightarrow{AC}\right]=\vec0$; the second coordinate is $3\cdot2-1\cdot m=0$, so $m=6$.`],
+      [R`The three points $A(0;\ 0;\ 0)$, $B(1;\ 2;\ 3)$, $C(2;\ 4;\ m)$ are collinear. Find $m$.`, R`We obtain $m=6$.`, R`We need $\left[\overrightarrow{AB},\overrightarrow{AC}\right]=\vec0$; the second coordinate is $3\cdot2-1\cdot m=0$, so $m=6$.`],
     ],
   },
 };

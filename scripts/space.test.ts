@@ -313,6 +313,31 @@ const sum = (p: P3) => p[0] + p[1] + p[2];
   const vol = (a: number[], b: number[], c: number[]) => Math.abs(dot(cross(a as [number, number, number], b as [number, number, number]), c as [number, number, number])) / 6;
   assert.ok(near(vol(sub(M, S), sub(N, S), sub(P, S)) / vol(sub(A, S), sub(B, S), sub(C, S)), 1 / 4), "tỉ số thể tích bằng 1/4");
 }
+{
+  const k = "12/ung-dung-oxyz-thuc-te";
+  const Q1 = on(k, "Q1"), Q2 = on(k, "Q2"), P1 = on(k, "P1"), P2 = on(k, "P2");
+  assert.ok(near(len(Q1), 17) && near(len(Q2), 17), "Q1, Q2 thuộc mặt cầu bán kính 17");
+  assert.ok(near(len(cross(sub(P2, P1), Q1)) / len(sub(P2, P1)), 15), "khoảng cách từ O đến đường bay bằng 15");
+  assert.ok(near(len(sub(Q2, Q1)), 16), "đoạn trong vùng quét dài 16");
+}
+{
+  const k = "12/tiep-dien-cau";
+  const M = on(k, "M");
+  assert.ok(near(len(M), 3) && near(M[2], 3), "M thuộc mặt cầu và mặt phẳng z = 3");
+  for (const n of ["P1", "P2", "P3", "P4"]) assert.ok(near(on(k, n)[2], 3), `${n} thuộc tiếp diện`);
+}
+{
+  const k = "12/hai-cau-kc-ss";
+  const I = on(k, "I"), K = on(k, "K");
+  for (const n of Object.keys(spaceFigures[k]!.points).filter((x) => /^R\d+$/.test(x))) assert.ok(near(len(sub(on(k, n), I)), 5) && near(len(sub(on(k, n), K)), 5), `${n} thuộc cả hai mặt cầu`);
+}
+// Hình ăng-ten parabol lớp 10.
+{
+  const k = "10/ung-dung-conic";
+  for (const n of Object.keys(spaceFigures[k]!.points).filter((x) => /^N\d+$/.test(x))) assert.ok(near(on(k, n)[2] ** 2, 4 * on(k, n)[0]), `${n} thuộc parabol z^2 = 4x`);
+  assert.ok(near(on(k, "F")[0], 1), "tiêu điểm cách đỉnh 1");
+  assert.ok(near(on(k, "S2")[2] ** 2, 4 * on(k, "S2")[0]), "điểm phản xạ thuộc parabol");
+}
 // Hình của chương đại cương lớp 11.
 {
   const k = "11/giao-tuyen";

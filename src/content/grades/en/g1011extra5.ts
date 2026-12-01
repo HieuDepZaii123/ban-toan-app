@@ -23,16 +23,17 @@ export const g10Extra6En: Record<string, LessonEn> = {
       [R`Find the radius of the circle $x^2+y^2+2x-4y-4=0$.`, R`The radius equals $3$.`, R`We have $a=-1$, $b=2$, $c=-4$, so $R=\sqrt{1+4+4}=3$.`],
       [R`Find the largest integer value of $m$ for which $x^2+y^2-2x+4y+m=0$ is the equation of a circle.`, R`The largest value is $m=4$.`, R`We need $a^2+b^2-c=1+4-m>0$, so $m<5$, and the largest integer is $4$.`],
       [R`What is the radius of the circle through $O(0;\ 0)$, $A(6;\ 0)$ and $B(0;\ 8)$?`, R`The radius equals $5$.`, R`Substituting the three points gives $c=0$, $a=3$, $b=4$, so $R=\sqrt{9+16}=5$.`],
+      [R`What is the radius of the circle through $A(1;\ 1)$, $B(1;\ -3)$ and $C(5;\ 1)$?`, R`The radius equals $2\sqrt2$.`, R`Substituting the three points gives $b=-1$, $a=3$, $c=2$, so $R=\sqrt{9+1-2}=\sqrt8=2\sqrt2$.`],
     ],
   },
   "dien-tich-heron": {
     s: R`The area of a triangle can be computed as $S=\frac12ab\sin C$ or by Heron's formula $S=\sqrt{p(p-a)(p-b)(p-c)}$ with $p=\frac{a+b+c}{2}$. The inradius is $r=\frac{S}{p}$ and the circumradius is $R=\frac{abc}{4S}$. When the three sides are known, the angle $C$ is found with the law of cosines $\cos C=\frac{a^2+b^2-c^2}{2ab}$.`,
     w: R`Every formula expresses the same area in a different way, so a problem usually needs one of them to find $S$ and another to turn $S$ into $r$ or $R$; the law of cosines supplies the angle that Heron's formula does not.`,
-    p: R`Using the perimeter instead of the half perimeter in Heron's formula, or computing the angle opposite the wrong side in the law of cosines.`,
+    p: R`Using the perimeter instead of the semi-perimeter in Heron's formula, or computing the angle opposite the wrong side in the law of cosines.`,
     ex: [
       [R`A triangle has sides $13$, $14$, $15$. Find its area, inradius and circumradius.`, [
-        [R`The half perimeter is $p=21$, so $S=\sqrt{21\cdot8\cdot7\cdot6}=84$.`, R`Apply Heron's formula with $p-a=8$, $p-b=7$, $p-c=6$.`],
-        [R`The inradius is $r=\frac{84}{21}=4$.`, R`The area equals the half perimeter times the inradius.`],
+        [R`The semi-perimeter is $p=21$, so $S=\sqrt{21\cdot8\cdot7\cdot6}=84$.`, R`Apply Heron's formula with $p-a=8$, $p-b=7$, $p-c=6$.`],
+        [R`The inradius is $r=\frac{84}{21}=4$.`, R`The area equals the semi-perimeter times the inradius.`],
         [R`The circumradius is $R=\frac{13\cdot14\cdot15}{4\cdot84}=\frac{65}{8}$.`, R`Use $S=\frac{abc}{4R}$ and solve for $R$.`],
       ], R`The area is $84$, $r=4$ and $R=\frac{65}{8}$.`],
       [R`A triangle has sides $3$, $5$, $7$. Find its largest angle and its area.`, [
@@ -41,7 +42,7 @@ export const g10Extra6En: Record<string, LessonEn> = {
       ], R`The largest angle is $120^\circ$ and the area equals $\frac{15\sqrt3}{4}$.`],
     ],
     dr: [
-      [R`Find the area of the triangle with sides $6$, $8$, $10$ by Heron's formula.`, R`The area equals $24$.`, R`The half perimeter is $p=12$ so $S=\sqrt{12\cdot6\cdot4\cdot2}=24$.`],
+      [R`Find the area of the triangle with sides $6$, $8$, $10$ by Heron's formula.`, R`The area equals $24$.`, R`The semi-perimeter is $p=12$ so $S=\sqrt{12\cdot6\cdot4\cdot2}=24$.`],
       [R`Find the inradius of the triangle with sides $6$, $8$, $10$.`, R`The inradius equals $2$.`, R`We have $r=\frac{S}{p}=\frac{24}{12}=2$.`],
       [R`Find the circumradius of the triangle with sides $6$, $8$, $10$.`, R`The circumradius equals $5$.`, R`We have $R=\frac{abc}{4S}=\frac{480}{96}=5$.`],
     ],

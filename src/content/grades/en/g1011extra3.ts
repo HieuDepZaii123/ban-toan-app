@@ -21,7 +21,7 @@ export const g10Extra4En: Record<string, LessonEn> = {
     ],
     dr: [
       [R`What is the focal length of the ellipse $\frac{x^2}{16}+\frac{y^2}{7}=1$?`, R`The focal length is $6$.`, R`We have $c^2=16-7=9$, so $c=3$ and the focal length is $2c=6$.`],
-      [R`An ellipse has $a=5$ and eccentricity $e=\frac35$. Find $b$.`, R`The required value is $b=4$.`, R`From $c=ae=3$ we get $b^2=a^2-c^2=25-9=16$, so $b=4$.`],
+      [R`An ellipse has $a=5$ and eccentricity $e=\frac35$. Find $b$.`, R`We obtain $b=4$.`, R`From $c=ae=3$ we get $b^2=a^2-c^2=25-9=16$, so $b=4$.`],
       [R`On which axis do the foci of the ellipse $\frac{x^2}{9}+\frac{y^2}{16}=1$ lie?`, R`The foci lie on the vertical axis.`, R`The larger denominator $16$ lies under $y^2$, so the major axis and both foci lie on the vertical axis, with $c^2=16-9=7$.`, [], ["The horizontal axis.", "The vertical axis.", "Both axes."]],
     ],
   },
@@ -75,15 +75,15 @@ export const g10Extra4En: Record<string, LessonEn> = {
       [R`Write the equation of the ellipse with foci $(\pm3;\ 0)$ and eccentricity $e=\frac35$.`, [
         [R`We have $c=3$ and $e=\frac{c}{a}=\frac35$, so $a=5$.`, R`The eccentricity gives the length of the semi-major axis.`],
         [R`Then $b^2=a^2-c^2=25-9=16$.`, R`Use the relation for the ellipse to find the semi-minor axis.`],
-      ], R`The required ellipse is $\frac{x^2}{25}+\frac{y^2}{16}=1$.`],
+      ], R`The ellipse is $\frac{x^2}{25}+\frac{y^2}{16}=1$.`],
       [R`Write the equation of the hyperbola with foci $(\pm5;\ 0)$ and asymptotes $y=\pm\frac34x$.`, [
         [R`We have $\frac{b}{a}=\frac34$ so $b=\frac34a$, and $c^2=a^2+b^2=25$.`, R`The slope of an asymptote gives the ratio between $a$ and $b$.`],
         [R`Hence $a^2\left(1+\frac{9}{16}\right)=25$, which gives $a^2=16$ and $b^2=9$.`, R`Substitute $b=\frac34a$ into the relation and solve for $a^2$.`],
-      ], R`The required hyperbola is $\frac{x^2}{16}-\frac{y^2}{9}=1$.`],
+      ], R`The hyperbola is $\frac{x^2}{16}-\frac{y^2}{9}=1$.`],
     ],
     dr: [
-      [R`An ellipse has major axis of length $10$ and focal length $6$. Find $b^2$.`, R`The required value is $b^2=16$.`, R`We have $2a=10$ so $a=5$, and $2c=6$ so $c=3$, which gives $b^2=25-9=16$.`],
-      [R`A hyperbola has focal length $10$ and $a=3$. Find $b$.`, R`The required value is $b=4$.`, R`We have $c=5$ so $b^2=c^2-a^2=25-9=16$ and $b=4$.`],
+      [R`An ellipse has major axis of length $10$ and focal length $6$. Find $b^2$.`, R`We obtain $b^2=16$.`, R`We have $2a=10$ so $a=5$, and $2c=6$ so $c=3$, which gives $b^2=25-9=16$.`],
+      [R`A hyperbola has focal length $10$ and $a=3$. Find $b$.`, R`We obtain $b=4$.`, R`We have $c=5$ so $b^2=c^2-a^2=25-9=16$ and $b=4$.`],
       [R`What is the equation of the parabola with vertex $O$ and focus $F(3;\ 0)$?`, R`The equation is $y^2=12x$.`, R`From $\frac{p}{2}=3$ we get $p=6$ so $y^2=2px=12x$.`, [], [R`$y^2=6x$`, R`$y^2=12x$`, R`$y^2=3x$`]],
     ],
   },

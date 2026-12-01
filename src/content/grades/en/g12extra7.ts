@@ -22,7 +22,7 @@ export const g12Extra7En: Record<string, LessonEn> = {
     ],
     dr: [
       [R`Let $d_1$ pass through $A(0;\ 0;\ 0)$ with direction vector $(1;\ 0;\ 1)$ and $d_2$ through $B(1;\ 1;\ 0)$ with direction vector $(0;\ 1;\ 1)$. Compute $\left[\vec{u_1},\vec{u_2}\right]\cdot\overrightarrow{AB}$.`, R`The result is $-2$, so the lines are skew.`, R`The cross product is $(-1;\ -1;\ 1)$ and $\overrightarrow{AB}=(1;\ 1;\ 0)$, so the dot product is $-2$.`],
-      [R`The lines $d:\ x=t,\ y=t,\ z=2t$ and $d':\ x=1+s,\ y=1+s,\ z=m+2s$. Find $m$ so that the lines coincide.`, R`The required value is $m=2$.`, R`The direction vectors are equal; the point $(1;\ 1;\ m)$ lies on $d$ for $t=1$, so $z=2$ and $m=2$.`],
+      [R`The lines $d:\ x=t,\ y=t,\ z=2t$ and $d':\ x=1+s,\ y=1+s,\ z=m+2s$. Find $m$ so that the lines coincide.`, R`We obtain $m=2$.`, R`The direction vectors are equal; the point $(1;\ 1;\ m)$ lies on $d$ for $t=1$, so $z=2$ and $m=2$.`],
       [R`What is the relative position of $d:\ x=1+t,\ y=1,\ z=2-t$ and $d':\ x=s,\ y=1+s,\ z=3+s$?`, R`The lines meet at the point $(0;\ 1;\ 3)$.`, R`The directions are not parallel; from $y=1$ we get $s=0$, and the point $(0;\ 1;\ 3)$ corresponds to $t=-1$ on $d$.`, [], ["The lines coincide.", "The lines are parallel.", "The lines intersect.", "The lines are skew."]],
       [R`Let $d_1$ pass through $A(0;\ 0;\ 0)$ with direction vector $(1;\ 0;\ 1)$ and $d_2$ pass through $B(1;\ 1;\ 0)$ with direction vector $(0;\ 1;\ 1)$. Decide whether each statement is true or false.`, R`Statements b and c are true, statements a and d are false.`, R`The scalar triple product equals $-2$, which is different from $0$, so the lines are skew: they do not meet and do not lie in one plane.`, [], [R`The lines lie in one plane.`, R`The scalar triple product $\left[\vec{u_1},\vec{u_2}\right]\cdot\overrightarrow{AB}$ equals $-2$.`, R`The lines are not parallel because the direction vectors are not parallel.`, R`The lines meet.`]],
     ],
@@ -44,8 +44,8 @@ export const g12Extra7En: Record<string, LessonEn> = {
     ],
     dr: [
       [R`The lines $d:\ x=t,\ y=1+t,\ z=2t$ and $d':\ x=2+s,\ y=3-s,\ z=4+s$ meet. Find the abscissa of the intersection.`, R`The abscissa is $2$.`, R`From $t=2+s$ and $1+t=3-s$ we get $s=0$ and $t=2$, so the abscissa is $2$.`],
-      [R`The lines $d:\ x=1+t,\ y=t,\ z=m$ and $d':\ x=1+s,\ y=2-s,\ z=1+s$ meet. Find $m$.`, R`The required value is $m=2$.`, R`From $t=s$ and $t=2-s$ we get $s=1$, then $z=1+1=2$ so $m=2$.`],
-      [R`The lines $d:\ x=2t,\ y=1+t,\ z=3$ and $d':\ x=1+s,\ y=2s,\ z=3$ meet. Find the value of $t$ at the intersection.`, R`The required value is $t=1$.`, R`From $2t=1+s$ and $1+t=2s$ we get $s=2t-1$ and then $3t=3$, so $t=1$.`],
+      [R`The lines $d:\ x=1+t,\ y=t,\ z=m$ and $d':\ x=1+s,\ y=2-s,\ z=1+s$ meet. Find $m$.`, R`We obtain $m=2$.`, R`From $t=s$ and $t=2-s$ we get $s=1$, then $z=1+1=2$ so $m=2$.`],
+      [R`The lines $d:\ x=2t,\ y=1+t,\ z=3$ and $d':\ x=1+s,\ y=2s,\ z=3$ meet. Find the value of $t$ at the intersection.`, R`We obtain $t=1$.`, R`From $2t=1+s$ and $1+t=2s$ we get $s=2t-1$ and then $3t=3$, so $t=1$.`],
     ],
   },
   "duong-cat-hai-dt": {
@@ -58,7 +58,7 @@ export const g12Extra7En: Record<string, LessonEn> = {
         [R`Setting $\overrightarrow{AP}=k\overrightarrow{AQ}$: the $z$-coordinate gives $-2=-k$, so $k=2$.`, R`The $z$-coordinate has no parameter, so it gives the ratio at once.`],
         [R`From $t-2=-4$ we get $t=-2$, and from $-1=2(s-1)$ we get $s=\frac12$.`, R`Use the $x$ and $y$ coordinates in turn to find $t$ and $s$.`],
         [R`A direction vector is $-2\overrightarrow{AQ}$, that is $(4;\ 1;\ 2)$, so the line is $x=2+4k,\ y=1+k,\ z=2+2k$.`, R`With the point $A$ and a direction vector we can write the equations.`],
-      ], R`The required line is $x=2+4k,\ y=1+k,\ z=2+2k$.`],
+      ], R`The line is $x=2+4k,\ y=1+k,\ z=2+2k$.`],
       [R`Find the common perpendicular of $d_1:\ x=t,\ y=0,\ z=0$ and $d_2:\ x=1+s,\ y=s,\ z=1$.`, [
         [R`Take $P(t;\ 0;\ 0)$ and $Q(1+s;\ s;\ 1)$; then $\overrightarrow{PQ}=(1+s-t;\ s;\ 1)$.`, R`The two feet of the common perpendicular lie on the two lines.`],
         [R`Perpendicularity to $\vec{u_1}=(1;\ 0;\ 0)$ gives $t=1+s$.`, R`The dot product with $\vec{u_1}$ keeps only the $x$-component.`],
@@ -66,8 +66,8 @@ export const g12Extra7En: Record<string, LessonEn> = {
       ], R`The feet of the common perpendicular are $P(1;\ 0;\ 0)$ and $Q(1;\ 0;\ 1)$, so the line is $x=1,\ y=0$ and its length is $PQ=1$.`],
     ],
     dr: [
-      [R`With $d_1$, $d_2$ and $A(2;\ 1;\ 2)$ as in the first example, the line through $A$ meets $d_2$ at $Q(0;\ s;\ 1)$. Find $s$.`, R`The required value is $s=\frac12$.`, R`From $-1=2(s-1)$ we get $s-1=-\frac12$, so $s=\frac12$.`],
-      [R`The common perpendicular of $d_1$ and $d_2$ in the second example meets $d_1$ at $P(t;\ 0;\ 0)$. Find $t$.`, R`The required value is $t=1$.`, R`From $s=0$ and $t=1+s$ we get $t=1$.`],
+      [R`With $d_1$, $d_2$ and $A(2;\ 1;\ 2)$ as in the first example, the line through $A$ meets $d_2$ at $Q(0;\ s;\ 1)$. Find $s$.`, R`We obtain $s=\frac12$.`, R`From $-1=2(s-1)$ we get $s-1=-\frac12$, so $s=\frac12$.`],
+      [R`The common perpendicular of $d_1$ and $d_2$ in the second example meets $d_1$ at $P(t;\ 0;\ 0)$. Find $t$.`, R`We obtain $t=1$.`, R`From $s=0$ and $t=1+s$ we get $t=1$.`],
       [R`Find the distance between $d_1$ through $O$ with direction vector $(1;\ 0;\ 0)$ and $d_2$ through $B(1;\ 0;\ 1)$ with direction vector $(1;\ 1;\ 0)$.`, R`The distance is $1$.`, R`The cross product $(0;\ 0;\ 1)$ has length $1$ and its dot product with $\overrightarrow{OB}$ is $1$, so the distance is $\frac11=1$.`],
     ],
   },
@@ -80,15 +80,15 @@ export const g12Extra7En: Record<string, LessonEn> = {
         [R`Substituting $d$ into $(P)$: $1+t+2+2t+3-6=3t=0$ so $t=0$ and the intersection is $M(1;\ 2;\ 3)$.`, R`The intersection corresponds to the value of $t$ that makes the plane equation equal $0$.`],
         [R`A direction vector of $\Delta$ is $\left[\vec n,\vec u\right]=(-2;\ 1;\ 1)$ with $\vec n=(1;\ 1;\ 1)$ and $\vec u=(1;\ 2;\ 0)$.`, R`This vector is perpendicular to both the normal and the direction vector of $d$.`],
         [R`Therefore $\Delta:\ x=1-2k,\ y=2+k,\ z=3+k$.`, R`With the point $M$ and a direction vector we can write the equations.`],
-      ], R`The required line is $x=1-2k,\ y=2+k,\ z=3+k$.`],
+      ], R`The line is $x=1-2k,\ y=2+k,\ z=3+k$.`],
       [R`With $(P)$ and $d$ as in the previous example, write the projection of $d$ onto $(P)$.`, [
         [R`The normal of $(Q)$ is $\left[\vec u,\vec n\right]=(2;\ -1;\ -1)$, and $(Q)$ passes through $M(1;\ 2;\ 3)$, so $2x-y-z+3=0$.`, R`Substitute $M$ to find the constant: $2-2-3+d=0$ gives $d=3$.`],
         [R`A direction vector of the intersection line is $\left[\vec{n_P},\vec{n_Q}\right]=(0;\ 3;\ -3)$, and we choose $(0;\ 1;\ -1)$.`, R`The intersection of two planes is perpendicular to both normals.`],
       ], R`The projection of $d$ is $x=1,\ y=2+k,\ z=3-k$.`],
     ],
     dr: [
-      [R`The plane $(P):\ z-3=0$ has normal $(0;\ 0;\ 1)$ and the line $d$ has direction vector $(1;\ 2;\ 1)$. A direction vector of a line inside $(P)$ and perpendicular to $d$ has the form $(a;\ 1;\ 0)$. Find $a$.`, R`The required value is $a=-2$.`, R`The cross product $\left[(0;\ 0;\ 1),(1;\ 2;\ 1)\right]=(-2;\ 1;\ 0)$ gives $a=-2$.`],
-      [R`The line $d:\ x=2t,\ y=1+t,\ z=3-t$ meets $(P):\ x+y+z-6=0$. Find the value of $t$ at the intersection.`, R`The required value is $t=1$.`, R`Substituting gives $2t+4-6=0$, so $t=1$ and the intersection is $(2;\ 2;\ 2)$.`],
+      [R`The plane $(P):\ z-3=0$ has normal $(0;\ 0;\ 1)$ and the line $d$ has direction vector $(1;\ 2;\ 1)$. A direction vector of a line inside $(P)$ and perpendicular to $d$ has the form $(a;\ 1;\ 0)$. Find $a$.`, R`We obtain $a=-2$.`, R`The cross product $\left[(0;\ 0;\ 1),(1;\ 2;\ 1)\right]=(-2;\ 1;\ 0)$ gives $a=-2$.`],
+      [R`The line $d:\ x=2t,\ y=1+t,\ z=3-t$ meets $(P):\ x+y+z-6=0$. Find the value of $t$ at the intersection.`, R`We obtain $t=1$.`, R`Substituting gives $2t+4-6=0$, so $t=1$ and the intersection is $(2;\ 2;\ 2)$.`],
       [R`The plane $(Q)$ contains $d$ with direction vector $(1;\ 0;\ 1)$ and is perpendicular to $(P)$ with normal $(0;\ 1;\ 0)$. Find the third component of the normal $\left[\vec u,\vec n\right]$.`, R`The third component is $1$.`, R`The cross product $\left[(1;\ 0;\ 1),(0;\ 1;\ 0)\right]=(-1;\ 0;\ 1)$ has third component $1$.`],
     ],
   },

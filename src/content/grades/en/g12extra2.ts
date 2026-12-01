@@ -60,11 +60,11 @@ export const g12Extra2En: Record<string, LessonEn> = {
       [R`Find $m$ so that $y=x^3-3x^2+mx$ has an extremum at $x=2$.`, [
         [R`The necessary condition is $y'(2)=12-12+m=0$, so $m=0$.`, R`An extreme point must make the derivative equal to $0$.`],
         [R`With $m=0$ we have $y'=3x(x-2)$, which changes sign at $x=2$.`, R`Check the sufficient condition: the derivative must change sign.`],
-      ], R`The required value is $m=0$.`],
+      ], R`We obtain $m=0$.`],
     ],
     dr: [
       [R`Find $m$ so that $y=x^3-6x^2+mx$ has two extreme points.`, R`The condition is $m<12$.`, R`The derivative $3x^2-12x+m$ has $\Delta'=36-3m>0$, so $m<12$.`],
-      [R`Find $m$ so that $y=x^3+3x^2+mx$ has a minimum at $x=1$.`, R`The required value is $m=-9$.`, R`From $y'(1)=3+6+m=0$ we get $m=-9$, and $y''(1)=6+6=12>0$, so it is a minimum.`],
+      [R`Find $m$ so that $y=x^3+3x^2+mx$ has a minimum at $x=1$.`, R`We obtain $m=-9$.`, R`From $y'(1)=3+6+m=0$ we get $m=-9$, and $y''(1)=6+6=12>0$, so it is a minimum.`],
       [R`How many integers $m$ in $[-5;\ 5]$ make $y=x^3-3x^2+mx+1$ have two extreme points?`, R`There are $8$ integer values of $m$.`, R`The condition is $m<3$, so the integers from $-5$ to $2$ count: $2-(-5)+1=8$ numbers.`],
     ],
   },
@@ -204,7 +204,7 @@ export const g12Extra2En: Record<string, LessonEn> = {
     ],
     dr: [
       [R`Find the distance from $I(0;\ 0;\ 0)$ to the plane $2x+y+2z-9=0$.`, R`The distance is $3$.`, R`We have $\frac{|-9|}{\sqrt{4+1+4}}=\frac{9}{3}=3$.`],
-      [R`Find the positive $D$ so that the plane $x+2y+2z+D=0$ is tangent to the sphere with centre $O$ and radius $3$.`, R`The required value is $D=9$.`, R`We need $\frac{|D|}{\sqrt{1+4+4}}=3$, that is $|D|=9$, and we take the positive value $D=9$.`],
+      [R`Find the positive $D$ so that the plane $x+2y+2z+D=0$ is tangent to the sphere with centre $O$ and radius $3$.`, R`We obtain $D=9$.`, R`We need $\frac{|D|}{\sqrt{1+4+4}}=3$, that is $|D|=9$, and we take the positive value $D=9$.`],
       [R`Find the radius of the sphere with centre $I(1;\ 1;\ 1)$ tangent to the plane $x+y+z-6=0$ (answer in the form $\sqrt{3}$).`, R`The radius is $\sqrt{3}$.`, R`The radius equals the distance $\frac{|3-6|}{\sqrt{3}}=\frac{3}{\sqrt{3}}=\sqrt{3}$.`],
     ],
   },

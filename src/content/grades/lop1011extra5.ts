@@ -27,6 +27,7 @@ export const duongTronBaDiem: GradeLesson = bai("duong-tron-3-diem", "Phương t
     luyen(R`Tìm bán kính của đường tròn $x^2+y^2+2x-4y-4=0$.`, R`Bán kính bằng $3$.`, [{ expr: "sqrt(1+4+4)", expect: "3" }], R`Ta có $a=-1$, $b=2$, $c=-4$ nên $R=\sqrt{1+4+4}=3$.`),
     luyen(R`Tìm giá trị nguyên lớn nhất của $m$ để $x^2+y^2-2x+4y+m=0$ là phương trình đường tròn.`, R`Giá trị lớn nhất là $m=4$.`, [{ expr: "solve(1+4-x, x)[0]-1", expect: "4" }], R`Cần $a^2+b^2-c=1+4-m>0$ nên $m<5$, và số nguyên lớn nhất là $4$.`),
     luyen(R`Đường tròn đi qua $O(0;\ 0)$, $A(6;\ 0)$ và $B(0;\ 8)$ có bán kính bằng bao nhiêu?`, R`Bán kính bằng $5$.`, [{ expr: "sqrt(3**2+4**2)", expect: "5" }], R`Thay ba điểm được $c=0$, $a=3$, $b=4$ nên $R=\sqrt{9+16}=5$.`),
+    luyen(R`Đường tròn đi qua $A(1;\ 1)$, $B(1;\ -3)$ và $C(5;\ 1)$ có bán kính bằng bao nhiêu?`, R`Bán kính bằng $2\sqrt2$.`, [{ expr: "sqrt(3**2+1-2)", expect: "2*sqrt(2)" }], R`Thay ba điểm được $b=-1$, $a=3$, $c=2$ nên $R=\sqrt{9+1-2}=\sqrt8=2\sqrt2$.`),
   ],
   { topicId: "analytic" });
 

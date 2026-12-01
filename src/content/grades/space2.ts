@@ -397,5 +397,33 @@ export const spaceFigures2: Record<string, SpaceFigure> = {
     dots: ["M", "N", "P"],
     alt: { vi: "Hình chóp tam giác S.ABC với ba điểm M, N, P nằm trên ba cạnh bên SA, SB, SC; mặt phẳng MNP được tô màu và tách ra khối chóp nhỏ S.MNP có thể tích bằng tích ba tỉ số cạnh nhân thể tích khối chóp lớn.", en: "A triangular pyramid S.ABC with three points M, N, P on the lateral edges SA, SB, SC; the plane MNP is shaded and cuts off the small pyramid S.MNP whose volume is the product of the three edge ratios times the volume of the large pyramid." },
   },
+  "12/ung-dung-oxyz-thuc-te": {
+    points: { O: [0, 0, 0], P1: [-14, 12, 9], P2: [14, 12, 9], Q1: [-8, 12, 9], Q2: [8, 12, 9] },
+    edges: [{ a: "P1", b: "P2" }, { a: "Q1", b: "Q2", s: "hl" }],
+    spheres: [{ c: "O", r: 17 }],
+    dots: ["O", "Q1", "Q2"],
+    hide: ["P1", "P2"],
+    view: { dx: 0.3, dz: 0.25 },
+    alt: { vi: "Vùng quét của radar đặt ở gốc O là một hình cầu; đường bay thẳng của máy bay cắt hình cầu tại hai điểm Q1 và Q2, và đoạn Q1Q2 là quãng đường máy bay đi trong vùng quét.", en: "The scanning region of a radar at the origin O is a ball; the straight flight path of the plane meets the ball at two points Q1 and Q2, and the segment Q1Q2 is the distance the plane flies inside the scanning region." },
+  },
+  "12/tiep-dien-cau": {
+    points: { I: [0, 0, 0], M: [0, 0, 3], ...quad([-4, -4, 3], [8, 0, 0], [0, 8, 0]) },
+    edges: [...quadEdges(["P1", "P2", "P3", "P4"]), { a: "I", b: "M", s: "hl2" }],
+    planes: [{ pts: ["P1", "P2", "P3", "P4"], tone: "a" }],
+    spheres: [{ c: "I", r: 3 }],
+    dots: ["I", "M"],
+    hide: ["P1", "P2", "P3", "P4"],
+    view: { dx: 0.3, dz: 0.25 },
+    alt: { vi: "Mặt cầu tâm I và tiếp diện tại điểm tiếp xúc M; bán kính IM vuông góc với tiếp diện và mặt phẳng chỉ có một điểm chung với mặt cầu.", en: "A sphere with centre I and its tangent plane at the point of contact M; the radius IM is perpendicular to the tangent plane and the plane has exactly one point in common with the sphere." },
+  },
+  "12/hai-cau-kc-ss": {
+    points: { I: [0, 0, 0], K: [8, 0, 0], M: [4, 0, 0], ...Object.fromEntries(Array.from({ length: 25 }, (_, i) => [`R${i}`, [4, 3 * Math.cos((2 * Math.PI * i) / 24), 3 * Math.sin((2 * Math.PI * i) / 24)] as P3])) },
+    edges: [...Array.from({ length: 24 }, (_, i) => ({ a: `R${i}`, b: `R${i + 1}`, s: "hl" as const })), { a: "I", b: "K", s: "hidden" }],
+    spheres: [{ c: "I", r: 5 }, { c: "K", r: 5 }],
+    dots: ["I", "K", "M"],
+    hide: Array.from({ length: 25 }, (_, i) => `R${i}`),
+    view: { dx: 0.3, dz: 0.25 },
+    alt: { vi: "Hai mặt cầu cùng bán kính có tâm I và K cắt nhau theo một đường tròn nằm trong mặt phẳng vuông góc với đường nối hai tâm tại trung điểm M.", en: "Two spheres of equal radius with centres I and K meet in a circle lying in the plane perpendicular to the line of centres at the midpoint M." },
+  },
 };
 export { cross };

@@ -79,9 +79,9 @@ export const g11Extra4En: Record<string, LessonEn> = {
       ], R`The three vectors are not coplanar.`],
     ],
     dr: [
-      [R`Let $\overrightarrow{AB}=(1;\ 0;\ 0)$, $\overrightarrow{AC}=(0;\ 1;\ 0)$, $\overrightarrow{AD}=(1;\ 2;\ m)$. Find $m$ so that the four points are coplanar.`, R`The required value is $m=0$.`, R`We need $\overrightarrow{AD}$ to lie in the plane of $\overrightarrow{AB}$, $\overrightarrow{AC}$, that is the third coordinate equals $0$.`],
+      [R`Let $\overrightarrow{AB}=(1;\ 0;\ 0)$, $\overrightarrow{AC}=(0;\ 1;\ 0)$, $\overrightarrow{AD}=(1;\ 2;\ m)$. Find $m$ so that the four points are coplanar.`, R`We obtain $m=0$.`, R`We need $\overrightarrow{AD}$ to lie in the plane of $\overrightarrow{AB}$, $\overrightarrow{AC}$, that is the third coordinate equals $0$.`],
       [R`Let $\vec c=2\vec a-\vec b$ with $\vec a$, $\vec b$ not parallel. Are $\vec a$, $\vec b$, $\vec c$ coplanar?`, R`Yes, because $\vec c$ can be written through $\vec a$ and $\vec b$.`, R`If one vector is a linear combination of the other two, all three lie in the same plane.`, [], ["Yes, because $\\vec c$ can be written through $\\vec a$ and $\\vec b$.", "No, because there are three different vectors."]],
-      [R`Let $\vec a=(1;\ 1;\ 0)$, $\vec b=(0;\ 1;\ 1)$, $\vec c=(1;\ 2;\ k)$. Find $k$ so that the three vectors are coplanar.`, R`The required value is $k=1$.`, R`We need $\vec c=\vec a+\vec b=(1;\ 2;\ 1)$, so $k=1$.`],
+      [R`Let $\vec a=(1;\ 1;\ 0)$, $\vec b=(0;\ 1;\ 1)$, $\vec c=(1;\ 2;\ k)$. Find $k$ so that the three vectors are coplanar.`, R`We obtain $k=1$.`, R`We need $\vec c=\vec a+\vec b=(1;\ 2;\ 1)$, so $k=1$.`],
     ],
   },
   "goc-hai-dt-cheo": {

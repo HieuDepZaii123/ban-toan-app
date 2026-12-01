@@ -20,7 +20,7 @@ export const g12Extra6En: Record<string, LessonEn> = {
     ],
     dr: [
       [R`The line $d:\ x=1+t,\ y=-2t,\ z=3+t$. What is the ordinate of the point of $d$ whose abscissa is $4$?`, R`The ordinate is $-6$.`, R`From $1+t=4$ we get $t=3$, so $y=-2\cdot3=-6$.`],
-      [R`The line $d:\ x=1+2t,\ y=3-t,\ z=-2+t$. Find $m$ so that $A(5;\ m;\ 0)$ lies on $d$.`, R`The required value is $m=1$.`, R`From $1+2t=5$ we get $t=2$, then $z=-2+2=0$ matches and $y=3-2=1$.`],
+      [R`The line $d:\ x=1+2t,\ y=3-t,\ z=-2+t$. Find $m$ so that $A(5;\ m;\ 0)$ lies on $d$.`, R`We obtain $m=1$.`, R`From $1+2t=5$ we get $t=2$, then $z=-2+2=0$ matches and $y=3-2=1$.`],
       [R`The line through $A(1;\ 2;\ 3)$ and $B(4;\ 2;\ 1)$ has parametric equation $z=3+ct$. Find $c$.`, R`The coefficient is $c=-2$.`, R`The direction vector $\overrightarrow{AB}=(3;\ 0;\ -2)$ gives $c=1-3=-2$.`],
     ],
   },
@@ -52,7 +52,7 @@ export const g12Extra6En: Record<string, LessonEn> = {
       [R`Write the equation of the plane through $M(1;\ 2;\ 3)$ with direction vectors $\vec u=(1;\ 0;\ 1)$ and $\vec v=(0;\ 1;\ 2)$.`, [
         [R`The cross product is $\left[\vec u,\vec v\right]=(-1;\ -2;\ 1)$, and we choose the normal $(1;\ 2;\ -1)$.`, R`Changing the sign of the whole vector makes the $x$ coefficient positive and the plane stays the same.`],
         [R`The equation has the form $x+2y-z+d=0$ and passes through $M$, so $1+4-3+d=0$, that is $d=-2$.`, R`Substitute the coordinates of $M$ to find the constant.`],
-      ], R`The required plane is $x+2y-z-2=0$.`],
+      ], R`The plane is $x+2y-z-2=0$.`],
       [R`Write the equation of the perpendicular bisector plane of $AB$ with $A(1;\ 2;\ 3)$ and $B(3;\ 4;\ 1)$.`, [
         [R`The midpoint is $M(2;\ 3;\ 2)$ and $\overrightarrow{AB}=(2;\ 2;\ -2)$, so we choose the normal $(1;\ 1;\ -1)$.`, R`The normal is parallel to $\overrightarrow{AB}$.`],
         [R`The equation $x+y-z+d=0$ passes through $M$, so $2+3-2+d=0$, that is $d=-3$.`, R`Substitute the coordinates of the midpoint $M$.`],
@@ -60,8 +60,8 @@ export const g12Extra6En: Record<string, LessonEn> = {
     ],
     dr: [
       [R`A plane meets the axes at $A(2;\ 0;\ 0)$, $B(0;\ 3;\ 0)$, $C(0;\ 0;\ 6)$. Find the distance from the origin $O$ to the plane.`, R`The distance is $\frac{3\sqrt{14}}{7}$.`, R`We have $\frac{|-6|}{\sqrt{9+4+1}}=\frac{6}{\sqrt{14}}=\frac{3\sqrt{14}}{7}$.`],
-      [R`The plane through $M(1;\ 1;\ 1)$ with normal $(2;\ -1;\ 3)$ has the form $2x-y+3z+d=0$. Find $d$.`, R`The required value is $d=-4$.`, R`Substituting $M$ gives $2-1+3+d=0$, so $d=-4$.`],
-      [R`The perpendicular bisector plane of $AB$ with $A(0;\ 0;\ 0)$ and $B(4;\ 0;\ 0)$ has the form $x+d=0$. Find $d$.`, R`The required value is $d=-2$.`, R`The plane passes through the midpoint $(2;\ 0;\ 0)$, so $2+d=0$ and $d=-2$.`],
+      [R`The plane through $M(1;\ 1;\ 1)$ with normal $(2;\ -1;\ 3)$ has the form $2x-y+3z+d=0$. Find $d$.`, R`We obtain $d=-4$.`, R`Substituting $M$ gives $2-1+3+d=0$, so $d=-4$.`],
+      [R`The perpendicular bisector plane of $AB$ with $A(0;\ 0;\ 0)$ and $B(4;\ 0;\ 0)$ has the form $x+d=0$. Find $d$.`, R`We obtain $d=-2$.`, R`The plane passes through the midpoint $(2;\ 0;\ 0)$, so $2+d=0$ and $d=-2$.`],
       [R`Let $(P):\ x+2y-z-2=0$ be a plane. Decide whether each statement is true or false.`, R`Statements a and c are true, statements b and d are false.`, R`Substituting $M$ gives $1+4-3-2=0$, the normal is read from the coefficients, the dot product of the normal with $(0;\ 0;\ 1)$ equals $-1$, which is different from $0$, and the distance from $O$ is $\frac{2}{\sqrt6}$.`, [], [R`A normal vector of the plane is $(1;\ 2;\ -1)$.`, R`The distance from the origin $O$ to the plane equals $2$.`, R`The plane passes through $M(1;\ 2;\ 3)$.`, R`The plane is parallel to the axis $Oz$.`]],
     ],
   },
@@ -77,10 +77,10 @@ export const g12Extra6En: Record<string, LessonEn> = {
       [R`Write the plane through $A(1;\ 0;\ 0)$ containing the line $d:\ x=t,\ y=1+t,\ z=2$.`, [
         [R`The point $B(0;\ 1;\ 2)\in d$, the direction vector is $\vec u=(1;\ 1;\ 0)$ and $\overrightarrow{AB}=(-1;\ 1;\ 2)$.`, R`Take the point of $d$ for $t=0$.`],
         [R`The normal $\left[\vec u,\overrightarrow{AB}\right]=(2;\ -2;\ 2)$, so we choose $(1;\ -1;\ 1)$; passing through $A$ gives $x-y+z-1=0$.`, R`Substitute the coordinates of $A$ to find the constant.`],
-      ], R`The required plane is $x-y+z-1=0$.`],
+      ], R`The plane is $x-y+z-1=0$.`],
     ],
     dr: [
-      [R`The plane through $A(1;\ 2;\ 3)$ parallel to $(P):\ 2x-y+2z-7=0$ has the form $2x-y+2z+d=0$. Find $d$.`, R`The required value is $d=-6$.`, R`Substituting $A$ gives $2-2+6+d=0$, so $d=-6$.`],
+      [R`The plane through $A(1;\ 2;\ 3)$ parallel to $(P):\ 2x-y+2z-7=0$ has the form $2x-y+2z+d=0$. Find $d$.`, R`We obtain $d=-6$.`, R`Substituting $A$ gives $2-2+6+d=0$, so $d=-6$.`],
       [R`The line through $A(2;\ 0;\ 1)$ has direction vector $(1;\ 2;\ -1)$. What is the ordinate of the point with $t=2$?`, R`The ordinate is $4$.`, R`The equation has $y=0+2t$, so for $t=2$ we get $y=4$.`],
       [R`The line through the origin $O$ perpendicular to the plane $x+y+z-3=0$ has equations $x=t$, $y=t$, $z=t$. Find $t$ for the projection of $O$ onto the plane.`, R`The value is $t=1$.`, R`Substituting gives $3t-3=0$, so $t=1$ and the projection is $(1;\ 1;\ 1)$.`],
     ],

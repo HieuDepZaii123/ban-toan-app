@@ -12,6 +12,7 @@ import { lop12VectoUngDung } from "./lop12extra10.ts";
 import { lop12MatCauVtt, lop12OxyzVanDungCao } from "./lop12extra11.ts";
 import { vdcCucTriBinhPhuong, vdcDungHinhOxyz } from "./lop12extra12.ts";
 import { tiepDienCau, ungDungOxyzThucTe } from "./lop12extra13.ts";
+import { ptMatCauTongQuat } from "./lop12extra14.ts";
 import { lop12OxyzTongHop } from "./lop12extra8.ts";
 import { baiCua, gop } from "./merge.ts";
 
@@ -314,7 +315,7 @@ export const lop12: GradeBook = {
       const toaDo = gop(chapter, "Tọa độ, mặt phẳng, mặt cầu và tích có hướng trong Oxyz", lop12TichCoHuong);
       const phuongTrinh = gop(lop12PtOxyz, "Phương trình, góc và quan hệ vuông góc trong Oxyz", lop12QuanHeOxyz);
       const duongThang = { ...lop12DtOxyzNC, title: "Đường thẳng trong Oxyz: vị trí, khoảng cách và hình chiếu", lessons: [...lop12DtOxyzNC.lessons, ...baiCua(lop12OxyzNC, "kc-hai-dt", "hinh-chieu-dx")] };
-      const matCau = { ...lop12MatCauVtt, lessons: [...baiCua(lop12OxyzNC, "mat-cau-tx"), ...lop12MatCauVtt.lessons, tiepDienCau] };
+      const matCau = { ...lop12MatCauVtt, lessons: [...baiCua(lop12OxyzNC, "mat-cau-tx"), ptMatCauTongQuat, ...lop12MatCauVtt.lessons, tiepDienCau] };
       const vanDungCao = { ...lop12OxyzVanDungCao, lessons: [...lop12OxyzVanDungCao.lessons, vdcDungHinhOxyz, vdcCucTriBinhPhuong, ungDungOxyzThucTe] };
       return [toaDo, phuongTrinh, duongThang, matCau, lop12OxyzTongHop, vanDungCao];
     }

@@ -19,7 +19,7 @@ export const g12Extra5En: Record<string, LessonEn> = {
       ], R`The angle between the vectors is $60^\circ$.`],
     ],
     dr: [
-      [R`Find $m$ so that $\vec a=(1;\ m;\ 2)$ is perpendicular to $\vec b=(2;\ 1;\ 1)$.`, R`The required value is $m=-4$.`, R`We need $1\cdot2+m\cdot1+2\cdot1=0$, so $m=-4$.`],
+      [R`Find $m$ so that $\vec a=(1;\ m;\ 2)$ is perpendicular to $\vec b=(2;\ 1;\ 1)$.`, R`We obtain $m=-4$.`, R`We need $1\cdot2+m\cdot1+2\cdot1=0$, so $m=-4$.`],
       [R`Compute the dot product of $(3;\ -1;\ 2)$ and $(1;\ 4;\ 2)$.`, R`The dot product is $3$.`, R`We have $3\cdot1+(-1)\cdot4+2\cdot2=3-4+4=3$.`],
       [R`Find the angle between $(1;\ 0;\ 0)$ and $(1;\ 1;\ \sqrt2)$ in degrees.`, R`The angle is $60$ degrees.`, R`The dot product is $1$ and $|(1;\ 1;\ \sqrt2)|=2$, so $\cos\varphi=\frac12$ and $\varphi=60^\circ$.`],
     ],
@@ -36,11 +36,11 @@ export const g12Extra5En: Record<string, LessonEn> = {
       [R`Find $m$ so that two lines with direction vectors $(1;\ 1;\ m)$ and $(1;\ 2;\ -1)$ are perpendicular.`, [
         [R`We need $1\cdot1+1\cdot2+m\cdot(-1)=0$.`, R`Two lines are perpendicular when the dot product of the direction vectors is $0$.`],
         [R`So $3-m=0$ and $m=3$.`, R`Solve the linear equation in $m$.`],
-      ], R`The required value is $m=3$.`],
+      ], R`We obtain $m=3$.`],
     ],
     dr: [
       [R`Find the angle between two lines with direction vectors $(1;\ 1;\ 0)$ and $(0;\ 1;\ 0)$ in degrees.`, R`The angle is $45$ degrees.`, R`The dot product is $1$, the lengths are $\sqrt2$ and $1$, so $\cos\varphi=\frac{1}{\sqrt2}$ and $\varphi=45^\circ$.`],
-      [R`Find $m$ so that two lines with direction vectors $(m;\ 1;\ 2)$ and $(1;\ -3;\ 1)$ are perpendicular.`, R`The required value is $m=1$.`, R`We need $m-3+2=0$, so $m=1$.`],
+      [R`Find $m$ so that two lines with direction vectors $(m;\ 1;\ 2)$ and $(1;\ -3;\ 1)$ are perpendicular.`, R`We obtain $m=1$.`, R`We need $m-3+2=0$, so $m=1$.`],
       [R`Two lines have direction vectors $(1;\ 2;\ 3)$ and $(2;\ 4;\ 6)$. What is the relation between the direction vectors?`, R`The direction vectors are parallel.`, R`Since $(2;\ 4;\ 6)=2\cdot(1;\ 2;\ 3)$ the cross product is $\vec0$, the lines are parallel or coincide, and they are not perpendicular.`, [], ["The direction vectors are parallel.", "The direction vectors are perpendicular.", "Neither parallel nor perpendicular."]],
     ],
   },
@@ -56,11 +56,11 @@ export const g12Extra5En: Record<string, LessonEn> = {
       [R`Find $m$ so that $(P):\ x+y+z=0$ is perpendicular to $(Q):\ 2x-y+mz+1=0$.`, [
         [R`The normals are $(1;\ 1;\ 1)$ and $(2;\ -1;\ m)$.`, R`Take the coefficients of $x$, $y$, $z$ in each equation.`],
         [R`We need $1\cdot2+1\cdot(-1)+1\cdot m=0$, so $m=-1$.`, R`Two planes are perpendicular when the dot product of the normals is $0$.`],
-      ], R`The required value is $m=-1$.`],
+      ], R`We obtain $m=-1$.`],
     ],
     dr: [
       [R`Find the angle between $(P):\ \sqrt3x+y=0$ and $(Q):\ y=0$ in degrees.`, R`The angle is $60$ degrees.`, R`The normal $(\sqrt3;\ 1;\ 0)$ has length $2$ and $(0;\ 1;\ 0)$ has length $1$, so $\cos\varphi=\frac12$ and $\varphi=60^\circ$.`],
-      [R`Find $m$ so that $(P):\ x+my+2z-1=0$ is parallel to $(Q):\ 2x+4y+4z+3=0$.`, R`The required value is $m=2$.`, R`The normal $(2;\ 4;\ 4)$ is twice $(1;\ 2;\ 2)$ so $m=2$, and the constant $-1$ is not proportional to $\frac32$, so the planes do not coincide.`],
+      [R`Find $m$ so that $(P):\ x+my+2z-1=0$ is parallel to $(Q):\ 2x+4y+4z+3=0$.`, R`We obtain $m=2$.`, R`The normal $(2;\ 4;\ 4)$ is twice $(1;\ 2;\ 2)$ so $m=2$, and the constant $-1$ is not proportional to $\frac32$, so the planes do not coincide.`],
       [R`What is the relation between the planes $2x-y+z=0$ and $x+y-z=0$?`, R`The planes are perpendicular.`, R`The normals $(2;\ -1;\ 1)$ and $(1;\ 1;\ -1)$ have dot product $2-1-1=0$.`, [], ["The planes are perpendicular.", "The planes are parallel.", "They intersect but are not perpendicular."]],
     ],
   },
@@ -79,8 +79,8 @@ export const g12Extra5En: Record<string, LessonEn> = {
       ], R`The angle between the line and the plane is $45^\circ$.`],
     ],
     dr: [
-      [R`Find $m$ so that the line with direction vector $(1;\ 2;\ m)$ is perpendicular to the plane with normal $(2;\ 4;\ 6)$.`, R`The required value is $m=3$.`, R`The direction vector must be parallel to the normal, so $\frac{1}{2}=\frac{m}{6}$ and $m=3$.`],
-      [R`Find $m$ so that the line with direction vector $(1;\ -1;\ 2)$ is parallel to the plane with normal $(1;\ m;\ -1)$ (a point of the line is not on the plane).`, R`The required value is $m=-1$.`, R`We need $\vec u\cdot\vec n=1-m-2=0$, so $m=-1$.`],
+      [R`Find $m$ so that the line with direction vector $(1;\ 2;\ m)$ is perpendicular to the plane with normal $(2;\ 4;\ 6)$.`, R`We obtain $m=3$.`, R`The direction vector must be parallel to the normal, so $\frac{1}{2}=\frac{m}{6}$ and $m=3$.`],
+      [R`Find $m$ so that the line with direction vector $(1;\ -1;\ 2)$ is parallel to the plane with normal $(1;\ m;\ -1)$ (a point of the line is not on the plane).`, R`We obtain $m=-1$.`, R`We need $\vec u\cdot\vec n=1-m-2=0$, so $m=-1$.`],
       [R`Find the angle between the line with direction vector $(1;\ 0;\ \sqrt3)$ and the plane $z=0$ in degrees.`, R`The angle is $60$ degrees.`, R`The normal $(0;\ 0;\ 1)$ gives $\sin\varphi=\frac{\sqrt3}{2}$, that is $\varphi=60^\circ$.`],
     ],
   },
