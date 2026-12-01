@@ -1762,3 +1762,8 @@ html[data-lamp="on"] body::before {
 .tk-line .tk-label { fill: var(--ink-soft); font-size: 12px; }
 .tk-own { display: grid; gap: 4px; font-size: 0.93rem; color: var(--ink-soft); }
 .tk-own input { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--sheet); color: var(--ink); }
+
+/* Đại học: thẻ chủ đề vượt chương trình lớp 1–12. */
+.uni-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-top: 16px; align-items: start; }
+.uni-card { background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; min-width: 0; }
+.uni-card h2 { margin: 0 0 4px; font-size: 1.15rem; }

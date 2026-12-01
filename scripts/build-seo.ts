@@ -254,6 +254,7 @@ addPage({
 
 // Trang SPA tĩnh: metadata riêng cho mỗi route, không index trang tìm kiếm.
 const spaPages: Array<{ path: string; title: string; description: string; noindex?: boolean }> = [
+  { path: "/dai-hoc", title: "Toán đại học · Bàn Toán", description: "Đại số tuyến tính, giải tích và phân phối chuẩn: ý chính, bài tự giải và lời giải từng bước." },
   { path: "/nang-cap", title: "Nâng cấp Premium · Bàn Toán", description: "Gói Premium mở toàn bộ tài liệu, tệp tải về và tính năng học tập trên Bàn Toán." },
   { path: "/chinh-sach", title: "Chính sách · Bàn Toán", description: "Chính sách bảo mật, hoàn tiền và yêu cầu dữ liệu cá nhân của Bàn Toán." },
   { path: "/thi-thu", title: "Thi thử Toán · Bàn Toán", description: "Làm bài thi thử Toán theo lớp, tự chấm điểm và xem lời giải từng bước." },

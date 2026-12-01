@@ -32,6 +32,7 @@ const AboutPage = lazy(() => import("./pages/AboutPage.tsx").then((mod) => ({ de
 const ResearchIdeasPage = lazy(() => import("./pages/ResearchIdeasPage.tsx").then((mod) => ({ default: mod.ResearchIdeasPage })));
 const DocPage = lazy(() => import("./pages/DocPage.tsx").then((mod) => ({ default: mod.DocPage })));
 const MethodsPage = lazy(() => import("./pages/MethodsPage.tsx").then((mod) => ({ default: mod.MethodsPage })));
+const UniversityPage = lazy(() => import("./pages/UniversityPage.tsx").then((mod) => ({ default: mod.UniversityPage })));
 const ThptPracticePage = lazy(() => import("./pages/ThptPracticePage.tsx").then((mod) => ({ default: mod.ThptPracticePage })));
 const CheckPage = lazy(() => import("./check/CheckPage.tsx").then((mod) => ({ default: mod.CheckPage })));
 const ParentPage = lazy(() => import("./parent/ParentPage.tsx").then((mod) => ({ default: mod.ParentPage })));
@@ -108,6 +109,7 @@ function Shell() {
   if (path === "/luyen-thpt") return <ThptPracticePage />;
   if (path === "/khoa-hoc" || path.startsWith("/khoa-hoc/")) return <ScienceDesk path={path} />;
   if (path === "/kien-thuc" || path.startsWith("/kien-thuc/")) return <GradeDesk />;
+  if (path === "/dai-hoc") return <UniversityPage />;
   if (path === "/" || path === "") return <HomeDesk />;
   return <NotFound />;
 }
