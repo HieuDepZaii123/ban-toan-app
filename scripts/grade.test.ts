@@ -132,7 +132,8 @@ for (const book of gradeBooks) {
   }
 }
 
-for (const card of cards) assert(linked.has(card.id), `chuyên đề ${card.id} chưa được nối từ lớp 10–12`);
+// Chủ đề cấp Đại học nằm ngoài chương trình lớp 1–12; trang /dai-hoc là lối vào của chúng.
+for (const card of cards.filter((item) => item.grade !== "university")) assert(linked.has(card.id), `chuyên đề ${card.id} chưa được nối từ lớp 10–12`);
 
 const allBlob = JSON.stringify(gradeBooks);
 assert(!allBlob.includes("BPT"), "còn viết tắt BPT");
