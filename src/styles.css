@@ -1862,3 +1862,4 @@ html[data-lamp="on"] body::before {
 .uni-card h2 { margin: 0 0 4px; font-size: 1.15rem; }
 .uni-card .uni-open { font-weight: 600; }
 .uni-card .uni-warm { margin: 10px 0 0; font-size: 0.95rem; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.04em; }
+.study-controls { display: grid; gap: 8px; margin: 10px 0; max-width: 560px; }

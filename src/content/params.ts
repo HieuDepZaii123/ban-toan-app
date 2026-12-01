@@ -162,7 +162,7 @@ export const comboRange: Range = {
 };
 
 /** Thống kê mô tả: năm giá trị v1…v5, rồi mẫu mới c·v + k ở cảnh Độ phân tán. */
-export const statsInit = { scene: 0, v1: 2, v2: 4, v3: 4, v4: 6, v5: 9, k: 0, c: 1 };
+export const statsInit = { scene: 0, v1: 2, v2: 4, v3: 4, v4: 6, v5: 9, k: 0, c: 1, s: 1 };
 export const statsRange: Range = {
   scene: [0, 1, 1],
   v1: [0, 20, 1],
@@ -172,4 +172,17 @@ export const statsRange: Range = {
   v5: [0, 20, 1],
   k: [-5, 5, 1],
   c: [0.5, 3, 0.5],
+  s: [-2, 2, 0.5],
 };
+
+/** Đại số tuyến tính: hệ số k của ma trận co giãn, phần tử t của ma trận tam giác. */
+export const laInit = { k: 1, t: 0 };
+export const laRange: Range = { k: [0.5, 3, 0.5], t: [-3, 3, 1] };
+
+/** Giải tích nâng cao: công bội r của chuỗi hình học, hệ số a của f(x, y). */
+export const caInit = { r: 0.5, a: 1 };
+export const caRange: Range = { r: [-0.9, 0.9, 0.05], a: [-3, 3, 0.5] };
+
+/** Xác suất nâng cao: xác suất thành công p. */
+export const paInit = { p: 0.5 };
+export const paRange: Range = { p: [0, 1, 0.05] };
