@@ -233,4 +233,12 @@ export const thptExtra2Notes: NoteBook = {
     R`Xác suất của nguyên nhân khi biết kết quả phụ thuộc vào việc nguyên nhân phổ biến đến đâu ngay từ đầu, nên bệnh hiếm vẫn ít có khả năng dù xét nghiệm dương tính; công thức chỉ cân mỗi nguyên nhân theo mức phổ biến và khả năng cho ra kết quả.`,
     R`Nhầm $P(A\mid B)$ với $P(B\mid A)$, hoặc quên nhân mỗi nguyên nhân với xác suất ban đầu của nó.`,
   ),
+  "12/ung-dung-tp-12": note(
+    R`Chọn hệ trục tốt biến hình thực tế thành công thức đơn giản, rồi diện tích chỉ là một tích phân xác định; tính đối xứng cho phép tính trên một nửa đoạn rồi nhân đôi.`,
+    R`Lấy hàm dưới trừ hàm trên nên ra diện tích âm, hoặc dùng cả bề rộng thay cho nửa bề rộng khi công thức viết trên $[0;\ 3]$.`,
+  ),
+  "12/ung-dung-tk-12": note(
+    R`Số trung bình cho biết dữ liệu tập trung quanh đâu và phương sai cho biết chúng gom chặt thế nào quanh đó, nên hai máy cùng trung bình chỉ phân biệt được bằng độ phân tán.`,
+    R`So sánh hai máy chỉ bằng số trung bình, hoặc lấy cận nhóm thay cho trung điểm nhóm làm giá trị đại diện.`,
+  ),
 };

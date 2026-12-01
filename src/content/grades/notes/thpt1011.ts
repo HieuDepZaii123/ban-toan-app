@@ -253,4 +253,12 @@ export const thpt1011Notes: NoteBook = {
     R`Đếm biến cố đối thường ngắn hơn nhiều so với đếm chính biến cố, nhất là khi đề nói "ít nhất một"; quy tắc phần bù biến một phân tích nhiều trường hợp thành một phép trừ.`,
     R`Đếm có thứ tự ở tử số mà không thứ tự ở mẫu số, hoặc dùng công thức khi các kết quả không đồng khả năng.`,
   ),
+  "11/day-so-tq": note(
+    R`Dãy số chỉ là danh sách các số được đánh chỉ số bởi $n$, nên mọi tính chất của nó đến từ việc so sánh các số hạng liên tiếp; dấu của hiệu cho biết ngay dãy tăng hay giảm.`,
+    R`Đoán công thức tổng quát từ quá ít số hạng mà không kiểm lại bằng công thức truy hồi, hoặc kết luận dãy tăng chỉ từ hai số hạng đầu.`,
+  ),
+  "11/tong-cap-so": note(
+    R`Tổng cấp số cộng bằng số số hạng nhân với trung bình của số hạng đầu và cuối vì các số hạng ghép đối xứng; tổng cấp số nhân có được bằng cách nhân tổng với công bội rồi trừ đi.`,
+    R`Dùng công thức cấp số cộng cho dãy nhân với một tỉ số không đổi, hoặc quên công thức tổng cấp số nhân cần công bội khác $1$.`,
+  ),
 };

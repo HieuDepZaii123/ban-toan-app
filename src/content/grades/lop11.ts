@@ -8,6 +8,7 @@ import { tySoTheTich } from "./lop11extra5.ts";
 import { lop11DaiCuong, songSongMoi, theTichMoi, vuongGocMoi } from "./lop11extra4.ts";
 import { baiCua, gop } from "./merge.ts";
 import { ungDungKg11, vdcHinhKg11 } from "./lop11extra6.ts";
+import { daySoTongQuat, tongCapSo } from "./lop11extra7.ts";
 
 const R = String.raw;
 
@@ -443,6 +444,7 @@ export const lop11: GradeBook = {
     }
     if (chapter.id === "luong-giac") return [gop(chapter, null, lop11LuongGiacNC)];
     if (chapter.id === "mu-log") return [gop(chapter, null, lop11MuLogNC)];
+    if (chapter.id === "day-so") return [{ ...chapter, lessons: [daySoTongQuat, ...chapter.lessons, tongCapSo] }];
     return [chapter];
   }),
 };
