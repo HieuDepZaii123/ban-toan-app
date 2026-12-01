@@ -89,7 +89,7 @@ export const g12ExtraEn: Record<string, LessonEn> = {
       [R`Compute $\displaystyle\int_0^2 (2x+1)^3\,dx$ by putting $t=2x+1$.`, R`The value is $78$.`, R`With $t=2x+1$ we have $dt=2\,dx$, the limits run from $1$ to $5$, and $\frac{1}{2}\cdot\frac{5^4-1}{4}=78$.`],
       [R`Compute $\displaystyle\int_0^1 x(x^2+1)^2\,dx$.`, R`The value is $\frac{7}{6}$.`, R`Put $t=x^2+1$, so $x\,dx=\frac{1}{2}dt$, the limits run from $1$ to $2$, and $\frac{1}{2}\cdot\frac{2^3-1}{3}=\frac{7}{6}$.`],
       [R`Compute $\displaystyle\int_0^{\frac{\pi}{2}}\cos x\,e^{\sin x}\,dx$.`, R`The value is $e-1$.`, R`Put $t=\sin x$, so $dt=\cos x\,dx$, the limits run from $0$ to $1$, and $\int_0^1 e^t\,dt=e-1$.`],
-      [R`Compute $\int_0^12x(x^2+1)^3\,dx$ using $u=x^2+1$.`, R`The integral equals $\frac{15}{4}$.`, R`Then $du=2x\,dx$ and the limits become $1$ and $2$, so the integral is $\int_1^2u^3\,du=\frac{16-1}{4}=\frac{15}{4}$.`],
+      [R`Compute $\int_0^1 2x(x^2+1)^3\,dx$ using $u=x^2+1$.`, R`The integral equals $\frac{15}{4}$.`, R`Then $du=2x\,dx$ and the limits become $1$ and $2$, so the integral is $\int_1^2u^3\,du=\frac{16-1}{4}=\frac{15}{4}$.`],
     ],
   },
   "tung-phan-bai": {

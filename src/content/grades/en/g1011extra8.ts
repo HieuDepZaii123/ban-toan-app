@@ -23,7 +23,7 @@ export const g10Extra9En: Record<string, LessonEn> = {
     dr: [
       [R`The equation $x^2-4x+m=0$ has two roots $x_1$, $x_2$ with $x_1^2+x_2^2=10$. Find $m$.`, R`We obtain $m=3$.`, R`We have $x_1^2+x_2^2=16-2m=10$ so $m=3$, and for $m=3$ the equation has $\Delta=16-12>0$.`],
       [R`Find the largest integer value of $m$ for which $x^2-6x+m=0$ has two distinct roots.`, R`The largest value is $m=8$.`, R`We need $\Delta=36-4m>0$ so $m<9$, and the largest integer is $8$.`],
-      [R`Consider the equation $x^2-2x+m=0$. Decide whether each statement is true or false.`, R`Statements b and c are true, statements a and d are false.`, R`The equation has roots when $\Delta=4-4m\ge0$, that is $m\le1$, both roots are positive when $0<m\le1$, and for $m=2$ we have $\Delta=-4<0$ so there are no roots.`, [], [R`The equation has roots for every $m$.`, R`The equation has roots when $m\le1$.`, R`The equation has two positive roots when $0<m\le1$.`, R`For $m=2$ the equation has two distinct roots.`]],
+      [R`Consider the equation $x^2-2x+m=0$. Decide whether each statement is true or false.`, R`Statements b and c are true, statements a and d are false.`, R`The equation has roots when $\Delta=4-4m\ge0$, that is $m\le1$, two distinct positive roots when $0<m<1$, and for $m=2$ we have $\Delta=-4<0$ so there are no roots.`, [], [R`The equation has roots for every $m$.`, R`The equation has roots when $m\le1$.`, R`The equation has two distinct positive roots when $0<m<1$.`, R`For $m=2$ the equation has two distinct roots.`]],
       [R`The equation $x^2-5x+m=0$ has two roots $x_1$, $x_2$ with $x_1^2+x_2^2=13$. Find $m$.`, R`We obtain $m=6$.`, R`We have $x_1^2+x_2^2=25-2m=13$ so $m=6$, and then $\Delta=25-24>0$.`],
     ],
   },

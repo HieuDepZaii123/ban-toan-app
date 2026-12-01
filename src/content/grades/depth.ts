@@ -55,7 +55,7 @@ function spellings(value: number, expect: string): string[] {
   return [...out];
 }
 
-const YES_NO = /^kiểm tra|có thuộc|có phải|có là|đúng không|hay không|có\s.*\skhông\s*\?|có cắt|có song song|có vuông góc/i;
+const YES_NO = /^kiểm tra|có thuộc|có phải|có là|đúng không|hay không|có\s.*\skhông\s*\?|có cắt|có song song|có vuông góc|đúng hay sai|chẵn hay lẻ|phương trình nào|nào lớn hơn|nào nhỏ hơn/i;
 const SEVERAL = /\bhoặc\b|;|\bvà\s*\$?x\s*=|x_1|x_2/i;
 
 /**

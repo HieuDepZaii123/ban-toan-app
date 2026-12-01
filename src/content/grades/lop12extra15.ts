@@ -53,13 +53,13 @@ export const vdcTichPhanThamSo: GradeLesson = bai("vdc-tp-tham-so", "Tích phân
   [
     luyen(R`Tìm $a>0$ để $\int_0^ax\,dx=8$.`, R`Giá trị cần tìm là $a=4$.`, [{ expr: "Max(*solve(x**2/2-8, x))", expect: "4" }], R`Ta có $\int_0^ax\,dx=\frac{a^2}{2}=8$ nên $a^2=16$ và $a=4$ vì $a>0$.`),
     luyen(R`Tìm $m$ để $\int_0^2(3x^2+m)\,dx=14$.`, R`Giá trị cần tìm là $m=3$.`, [{ expr: "solve(8+2*x-14, x)[0]", expect: "3" }], R`Ta có $\int_0^2(3x^2+m)\,dx=8+2m=14$ nên $m=3$.`),
-    { ...luyen(R`Xét các tích phân trên đoạn $[0;\ 1]$. Xét tính đúng sai của từng ý.`, R`Ý a sai, ý b đúng, ý c sai, ý d đúng.`, [{ expr: "Rational(1,3)+1", expect: "4/3" }], R`Ta có $\int_0^12x\,dx=1$, $\int_0^1(2x+1)\,dx=2$, $\int_0^1(x^2+1)\,dx=\frac43$ chứ không phải $1$, và $\int_0^1x^2\,dx=\frac13$.`), ask: { kind: "truefalse", statements: [R`Tích phân $\int_0^12x\,dx$ bằng $2$.`, R`Tích phân $\int_0^1(2x+1)\,dx$ bằng $2$.`, R`Tích phân $\int_0^1(x^2+1)\,dx$ bằng $1$.`, R`Tích phân $\int_0^1x^2\,dx$ bằng $\frac13$.`], truth: [false, true, false, true] } },
+    { ...luyen(R`Xét các tích phân trên đoạn $[0;\ 1]$. Xét tính đúng sai của từng ý.`, R`Ý a sai, ý b đúng, ý c sai, ý d đúng.`, [{ expr: "Rational(1,3)+1", expect: "4/3" }], R`Ta có $\int_0^1 2x\,dx=1$, $\int_0^1(2x+1)\,dx=2$, $\int_0^1(x^2+1)\,dx=\frac43$ chứ không phải $1$, và $\int_0^1x^2\,dx=\frac13$.`), ask: { kind: "truefalse", statements: [R`Tích phân $\int_0^1 2x\,dx$ bằng $2$.`, R`Tích phân $\int_0^1(2x+1)\,dx$ bằng $2$.`, R`Tích phân $\int_0^1(x^2+1)\,dx$ bằng $1$.`, R`Tích phân $\int_0^1x^2\,dx$ bằng $\frac13$.`], truth: [false, true, false, true] } },
     luyen(R`Tìm $k>0$ để $\int_0^k2x\,dx=9$.`, R`Giá trị cần tìm là $k=3$.`, [{ expr: "sqrt(9)", expect: "3" }], R`Ta có $\int_0^k2x\,dx=k^2=9$ nên $k=3$ vì $k>0$.`),
   ],
   { topicId: "integral" });
 
 export const ungDungXs12: GradeLesson = bai("ung-dung-xs-12", "Bài toán thực tế về xác suất: xét nghiệm và hai máy sản xuất",
-  R`Khi một sự kiện có nhiều nguyên nhân, ta dùng công thức xác suất toàn phần $P(A)=\sum P(B_i)P(A\mid B_i)$, rồi công thức Bayes $P(B_i\mid A)=\frac{P(B_i)P(A\mid B_i)}{P(A)}$ để tìm xác suất của nguyên nhân khi biết kết quả. Trong xét nghiệm, độ nhạy là $P(D\midB)$ và dương tính giả là $P(D\mid\overline{B})$. Xác suất của nguyên nhân sau khi biết kết quả thường khác nhiều so với xác suất ban đầu.`,
+  R`Khi một sự kiện có nhiều nguyên nhân, ta dùng công thức xác suất toàn phần $P(A)=\sum P(B_i)P(A\mid B_i)$, rồi công thức Bayes $P(B_i\mid A)=\frac{P(B_i)P(A\mid B_i)}{P(A)}$ để tìm xác suất của nguyên nhân khi biết kết quả. Trong xét nghiệm, độ nhạy là $P(D\mid B)$ và dương tính giả là $P(D\mid\overline{B})$. Xác suất của nguyên nhân sau khi biết kết quả thường khác nhiều so với xác suất ban đầu.`,
   [
     vd(R`Một bệnh có tỉ lệ mắc $\frac{1}{100}$ trong dân số. Xét nghiệm cho kết quả dương tính với người bệnh với xác suất $\frac{19}{20}$ và với người không bệnh với xác suất $\frac1{10}$. Một người xét nghiệm dương tính. Xác suất người đó thực sự bị bệnh là bao nhiêu?`,
       [

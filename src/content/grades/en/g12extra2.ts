@@ -5,7 +5,7 @@ const R = String.raw;
 
 export const g12Extra2En: Record<string, LessonEn> = {
   "nhan-dang-do-thi": {
-    s: R`From a formula or a variation table we can read features of the graph. A cubic $y=ax^3+bx^2+cx+d$ crosses the y-axis at $y=d$, and has a maximum followed by a minimum when $a>0$. A linear-fractional function $y=\frac{ax+b}{cx+d}$ has vertical asymptote $x=-\frac{d}{c}$, horizontal asymptote $y=\frac{a}{c}$, and is increasing on each interval when $ad-bc>0$.`,
+    s: R`From a formula or a variation table we can read features of the graph. A cubic $y=ax^3+bx^2+cx+d$ crosses the y-axis at $y=d$, and when $a>0$ has a maximum followed by a minimum if $y'=0$ has two distinct roots. A linear-fractional function $y=\frac{ax+b}{cx+d}$ has vertical asymptote $x=-\frac{d}{c}$, horizontal asymptote $y=\frac{a}{c}$, and is increasing on each interval when $ad-bc>0$.`,
     w: R`The value $y(0)$ is exactly the constant term, and the extreme points are roots of the derivative. For a linear-fractional function the numerator of the derivative is $ad-bc$, so its sign decides whether the function increases or decreases.`,
     p: R`Confusing the horizontal asymptote with the vertical one, or taking the horizontal asymptote to be a ratio involving the constant terms. It is the ratio of the coefficients of $x$ in the numerator and denominator.`,
     ex: [

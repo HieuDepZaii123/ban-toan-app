@@ -44,12 +44,12 @@ export const g12Extra15En: Record<string, LessonEn> = {
     dr: [
       [R`Find $a>0$ such that $\int_0^ax\,dx=8$.`, R`We obtain $a=4$.`, R`We have $\int_0^ax\,dx=\frac{a^2}{2}=8$ so $a^2=16$ and $a=4$ because $a>0$.`],
       [R`Find $m$ such that $\int_0^2(3x^2+m)\,dx=14$.`, R`We obtain $m=3$.`, R`We have $\int_0^2(3x^2+m)\,dx=8+2m=14$ so $m=3$.`],
-      [R`Consider integrals over the interval $[0;\ 1]$. Decide whether each statement is true or false.`, R`Statements b and d are true, statements a and c are false.`, R`We have $\int_0^12x\,dx=1$, $\int_0^1(2x+1)\,dx=2$, $\int_0^1(x^2+1)\,dx=\frac43$ and not $1$, and $\int_0^1x^2\,dx=\frac13$.`, [], [R`The integral $\int_0^12x\,dx$ equals $2$.`, R`The integral $\int_0^1(2x+1)\,dx$ equals $2$.`, R`The integral $\int_0^1(x^2+1)\,dx$ equals $1$.`, R`The integral $\int_0^1x^2\,dx$ equals $\frac13$.`]],
+      [R`Consider integrals over the interval $[0;\ 1]$. Decide whether each statement is true or false.`, R`Statements b and d are true, statements a and c are false.`, R`We have $\int_0^1 2x\,dx=1$, $\int_0^1(2x+1)\,dx=2$, $\int_0^1(x^2+1)\,dx=\frac43$ and not $1$, and $\int_0^1x^2\,dx=\frac13$.`, [], [R`The integral $\int_0^1 2x\,dx$ equals $2$.`, R`The integral $\int_0^1(2x+1)\,dx$ equals $2$.`, R`The integral $\int_0^1(x^2+1)\,dx$ equals $1$.`, R`The integral $\int_0^1x^2\,dx$ equals $\frac13$.`]],
       [R`Find $k>0$ such that $\int_0^k2x\,dx=9$.`, R`We obtain $k=3$.`, R`We have $\int_0^k2x\,dx=k^2=9$ so $k=3$ because $k>0$.`],
     ],
   },
   "ung-dung-xs-12": {
-    s: R`When an event has several possible causes, we use the law of total probability $P(A)=\sum P(B_i)P(A\mid B_i)$ and then Bayes' formula $P(B_i\mid A)=\frac{P(B_i)P(A\mid B_i)}{P(A)}$ to find the probability of a cause given the outcome. In medical testing, the sensitivity is $P(D\midB)$ and the false positive rate is $P(D\mid\overline{B})$. The probability of a cause after the outcome is known is often very different from its starting probability.`,
+    s: R`When an event has several possible causes, we use the law of total probability $P(A)=\sum P(B_i)P(A\mid B_i)$ and then Bayes' formula $P(B_i\mid A)=\frac{P(B_i)P(A\mid B_i)}{P(A)}$ to find the probability of a cause given the outcome. In medical testing, the sensitivity is $P(D\mid B)$ and the false positive rate is $P(D\mid\overline{B})$. The probability of a cause after the outcome is known is often very different from its starting probability.`,
     w: R`The probability of a cause given a result depends on how common the cause is at the start, so a rare condition remains unlikely even after a positive test; the formula simply weighs each cause by how often it happens and how likely it is to give the result.`,
     p: R`Confusing $P(A\mid B)$ with $P(B\mid A)$, or forgetting to weigh each cause by its starting probability.`,
     ex: [

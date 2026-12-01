@@ -101,7 +101,7 @@ const rational: Family = {
     const a = pick(rng, [1, 2, 3, -1, -2]);
     const d = pick(rng, [1, 2, 3, -1, -2]);
     let b = pick(rng, [-3, -1, 1, 2, 4]);
-    if (a * d - b === 0) b += 1;
+    while (b === 0 || b === a || a * d - b === 0) b += 1;
     const D = a * d - b;
     const f = `\\frac{${a === 1 ? "" : a === -1 ? "-" : a}x${signed(b)}}{x${signed(d)}}`;
     const up = D > 0;
@@ -239,7 +239,8 @@ const conditional: Family = {
   make: (rng) => {
     const a = int(rng, 3, 8);
     const b = int(rng, 2, 8);
-    const c = int(rng, 2, 8);
+    let c = int(rng, 2, 8);
+    if (c === b) c += 1;
     const dd = int(rng, 3, 8);
     const N = a + b + c + dd;
     const ab = a + b;
@@ -406,8 +407,8 @@ const variationBase = (graph: boolean): Family => ({
   vi: graph ? "Đọc đồ thị hàm số" : "Đọc bảng biến thiên",
   en: graph ? "Reading a graph" : "Reading a variation table",
   make: (rng) => {
-    const up = graph ? { vi: "đồ thị đi lên", en: "the graph goes up" } : { vi: "${up.vi}", en: "${up.en}" };
-    const down = graph ? { vi: "đồ thị đi xuống", en: "the graph goes down" } : { vi: "${down.vi}", en: "${down.en}" };
+    const up = graph ? { vi: "đồ thị đi lên", en: "the graph goes up" } : { vi: "mũi tên trong bảng đi lên", en: "the arrow in the table points up" };
+    const down = graph ? { vi: "đồ thị đi xuống", en: "the graph goes down" } : { vi: "mũi tên trong bảng đi xuống", en: "the arrow in the table points down" };
     const a = int(rng, -3, 1);
     const t = bbt(a, a + 2 * int(rng, 1, 2), pick(rng, [-4, -2, 0, 1, 3, 5]));
     const k = t.m + 1;

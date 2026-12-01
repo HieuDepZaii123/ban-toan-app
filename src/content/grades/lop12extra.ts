@@ -117,7 +117,7 @@ export const lop12KyThuat: GradeChapter = chuong("ky-thuat-tp", "Kĩ thuật tí
       luyen(R`Tính $\displaystyle\int_0^2 (2x+1)^3\,dx$ bằng cách đặt $t=2x+1$.`, R`Giá trị bằng $78$.`, [{ expr: "integrate((2*x+1)**3,(x,0,2))", expect: "78" }], R`Với $t=2x+1$ thì $dt=2\,dx$, cận từ $1$ đến $5$, và $\frac{1}{2}\cdot\frac{5^4-1}{4}=78$.`),
       luyen(R`Tính $\displaystyle\int_0^1 x(x^2+1)^2\,dx$.`, R`Giá trị bằng $\frac{7}{6}$.`, [{ expr: "integrate(x*(x**2+1)**2,(x,0,1))", expect: "Rational(7,6)" }], R`Đặt $t=x^2+1$ thì $x\,dx=\frac{1}{2}dt$, cận từ $1$ đến $2$, và $\frac{1}{2}\cdot\frac{2^3-1}{3}=\frac{7}{6}$.`),
       luyen(R`Tính $\displaystyle\int_0^{\frac{\pi}{2}}\cos x\,e^{\sin x}\,dx$.`, R`Giá trị bằng $e-1$.`, [{ expr: "integrate(cos(x)*exp(sin(x)),(x,0,pi/2))", expect: "E-1" }], R`Đặt $t=\sin x$ thì $dt=\cos x\,dx$, cận từ $0$ đến $1$, và $\int_0^1 e^t\,dt=e-1$.`),
-      luyen(R`Tính $\int_0^12x(x^2+1)^3\,dx$ bằng cách đặt $u=x^2+1$.`, R`Tích phân bằng $\frac{15}{4}$.`, [{ expr: "(2**4-1)/4", expect: "15/4" }], R`Khi đó $du=2x\,dx$, cận đổi thành $1$ và $2$, nên tích phân là $\int_1^2u^3\,du=\frac{16-1}{4}=\frac{15}{4}$.`),
+      luyen(R`Tính $\int_0^1 2x(x^2+1)^3\,dx$ bằng cách đặt $u=x^2+1$.`, R`Tích phân bằng $\frac{15}{4}$.`, [{ expr: "(2**4-1)/4", expect: "15/4" }], R`Khi đó $du=2x\,dx$, cận đổi thành $1$ và $2$, nên tích phân là $\int_1^2u^3\,du=\frac{16-1}{4}=\frac{15}{4}$.`),
     ],
     { topicId: "integral" }),
   bai("tung-phan-bai", "Tích phân từng phần",

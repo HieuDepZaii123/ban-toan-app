@@ -6,7 +6,7 @@ const R = String.raw;
 
 export const lop12DoThi: GradeChapter = chuong("do-thi-ham", "Đồ thị hàm số, tương giao và tiếp tuyến", [
   bai("nhan-dang-do-thi", "Nhận dạng đồ thị hàm bậc ba và hàm phân thức",
-    R`Từ công thức hoặc bảng biến thiên có thể đọc đặc điểm của đồ thị. Hàm bậc ba $y=ax^3+bx^2+cx+d$ cắt trục tung tại $y=d$, và có cực đại rồi cực tiểu khi $a>0$. Hàm phân thức $y=\frac{ax+b}{cx+d}$ có tiệm cận đứng $x=-\frac{d}{c}$, tiệm cận ngang $y=\frac{a}{c}$, và đồng biến trên từng khoảng khi $ad-bc>0$.`,
+    R`Từ công thức hoặc bảng biến thiên có thể đọc đặc điểm của đồ thị. Hàm bậc ba $y=ax^3+bx^2+cx+d$ cắt trục tung tại $y=d$, và khi $a>0$ có cực đại rồi cực tiểu nếu $y'=0$ có hai nghiệm phân biệt. Hàm phân thức $y=\frac{ax+b}{cx+d}$ có tiệm cận đứng $x=-\frac{d}{c}$, tiệm cận ngang $y=\frac{a}{c}$, và đồng biến trên từng khoảng khi $ad-bc>0$.`,
     [
       vd(R`Đọc đặc điểm của đồ thị hàm số $y=x^3-3x^2+2$.`,
         [
