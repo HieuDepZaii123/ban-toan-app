@@ -1738,3 +1738,14 @@ html[data-lamp="on"] body::before {
 .chat-learning label { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-top: 8px; }
 .chat-learning select { max-width: 100%; min-height: 36px; color: var(--ink); background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; padding: 4px; }
 .chat-learning p { font-size: .8rem; margin: 8px 0 0; }
+
+/* Thống kê: hai trục số, dãy gốc ở trên, dãy k·x + c ở dưới; vạch đứng là trung bình. */
+.tk-lab { display: grid; gap: 10px; }
+.tk-line { width: 100%; max-width: 560px; height: auto; background: var(--sheet); border: 1px solid var(--line); border-radius: 12px; }
+.tk-line .axis { stroke: var(--line); stroke-width: 1.5; }
+.tk-line .tk-old { fill: var(--muted); }
+.tk-line .tk-new { fill: var(--accent); }
+.tk-line .tk-mean { stroke: var(--ink); stroke-width: 2; stroke-dasharray: 3 3; }
+.tk-line .tk-label { fill: var(--ink-soft); font-size: 12px; }
+.tk-own { display: grid; gap: 4px; font-size: 0.93rem; color: var(--ink-soft); }
+.tk-own input { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--sheet); color: var(--ink); }

@@ -160,3 +160,10 @@ export const comboRange: Range = {
   seat: [0, 5, 1],
   outlier: [0, 20, 1],
 };
+
+/** Thống kê: dãy 2, 4, 4, 6, 8 biến thành k·x + c. */
+export const tkInit = { c: 0, k: 1 };
+export const tkRange: Range = {
+  c: [-5, 5, 1],
+  k: [0.5, 3, 0.5],
+};
