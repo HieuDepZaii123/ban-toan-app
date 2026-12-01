@@ -79,14 +79,21 @@ function numberAsk(drill: GradeDrill): number | null {
   return said ? value : null;
 }
 
+/** Thang độ khó 1–3 sao: câu đầu bám ví dụ, câu giữa đổi dạng, câu cuối vận dụng; bài nâng cao dịch lên một bậc. */
+function starsAt(index: number, count: number, hard: boolean): number {
+  const base = (count <= 3 ? [1, 1, 2][index] : [1, 1, 2, 3][Math.min(index, 3)]) ?? 2;
+  return Math.min(3, base + (hard && index > 0 ? 1 : 0));
+}
+
 export function deepen(book: GradeBook): GradeBook {
   return {
     ...book,
     chapters: book.chapters.map((chapter) => ({
       ...chapter,
       lessons: chapter.lessons.map((lesson) => {
+        const hard = /vận dụng cao|nâng cao|cực trị|tham số/i.test(lesson.title);
         const drills = lesson.drills.map((drill, index, all) => {
-          const starred = index === all.length - 1 && (drill.stars ?? 0) < 2 ? { ...drill, stars: 2 } : drill;
+          const starred = drill.stars ? drill : { ...drill, stars: starsAt(index, all.length, hard) };
           if (starred.ask) return starred;
           const value = numberAsk(starred);
           if (value === null) return starred;

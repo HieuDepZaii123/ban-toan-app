@@ -27,6 +27,7 @@ const lop08Base: GradeBook = {
           luyen(R`Tính $(8-3)^2$.`, R`Giá trị bằng $25$.`, [{ expr: "(8-3)**2", expect: "25" }], "Khai triển $64-48+9$. Tổng này bằng bình phương của $5$."),
           luyen(R`Tính $17^2-3^2$ bằng $(17-3)(17+3)$.`, R`Hiệu bằng $280$.`, [{ expr: "(17-3)*(17+3)", expect: "280" }], "Hiệu hai bình phương bằng tích của hiệu và tổng. Tích $14$ với $20$ bằng $280$."),
           luyen(R`Tính $(a-b)^2$ khi $a=6$ và $b=1$.`, R`Giá trị bằng $25$.`, [{ expr: "6**2-2*6*1+1**2", expect: "25" }], "Số hạng giữa mang dấu trừ. Phép $36-12+1$ bằng $25$."),
+          luyen(R`Khai triển $(2x-3y)^2$. Hệ số của $xy$ bằng bao nhiêu?`, R`Hệ số bằng $-12$.`, [{ expr: "-2*2*3", expect: "-12" }], R`Số hạng giữa là $-2\cdot2x\cdot3y=-12xy$, nên hệ số của $xy$ là $-12$.`),
         ],
       ),
       bai(
@@ -46,6 +47,7 @@ const lop08Base: GradeBook = {
           luyen(R`Tính $(4-1)^3$.`, R`Giá trị bằng $27$.`, [{ expr: "(4-1)**3", expect: "27" }], "Bình phương của hiệu đổi dấu các số hạng bậc lẻ. Kết quả trùng $3^3$."),
           luyen(R`Tính $3^3+1^3$ bằng $(3+1)(9-3+1)$.`, R`Tổng hai lập phương bằng $28$.`, [{ expr: "(3+1)*(3**2-3*1+1**2)", expect: "28" }], "Tổng hai lập phương bằng tổng nhân với hiệu của hai bình phương và tích."),
           luyen(R`Tính $6^3-3^3$.`, R`Hiệu bằng $189$.`, [{ expr: "6**3-3**3", expect: "189" }], "Có thể tính $216-27$, hoặc $(6-3)(36+18+9)$. Cả hai cách cùng ra $189$."),
+          luyen(R`Khai triển $(x+2)^3$. Hệ số của $x$ bằng bao nhiêu?`, R`Hệ số bằng $12$.`, [{ expr: "3*2**2", expect: "12" }], R`Số hạng chứa $x$ là $3\cdot x\cdot2^2=12x$, nên hệ số là $12$.`),
         ],
       ),
       bai(

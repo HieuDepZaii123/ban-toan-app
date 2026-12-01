@@ -22,6 +22,7 @@ export const g8En: Record<string, LessonEn> = {
       [R`Compute $(8-3)^2$.`, R`The value is $25$.`, R`Expand to $64-48+9$. This sum is the square of $5$.`],
       [R`Compute $17^2-3^2$ as $(17-3)(17+3)$.`, R`The difference is $280$.`, R`The difference of two squares is the difference times the sum. The product of $14$ and $20$ is $280$.`],
       [R`Compute $(a-b)^2$ when $a=6$ and $b=1$.`, R`The value is $25$.`, R`The middle term carries a minus sign. The calculation $36-12+1$ gives $25$.`],
+      [R`Expand $(2x-3y)^2$. What is the coefficient of $xy$?`, R`The coefficient equals $-12$.`, R`The middle term is $-2\cdot2x\cdot3y=-12xy$, so the coefficient of $xy$ is $-12$.`],
     ],
   },
   "hieu-binh": {
@@ -42,6 +43,7 @@ export const g8En: Record<string, LessonEn> = {
       [R`Compute $(4-1)^3$.`, R`The value is $27$.`, R`The cube of a difference changes the sign of the odd-numbered terms. The result matches $3^3$.`],
       [R`Compute $3^3+1^3$ as $(3+1)(9-3+1)$.`, R`The sum of the two cubes is $28$.`, R`The sum of two cubes is the sum times the squares minus the product.`],
       [R`Compute $6^3-3^3$.`, R`The difference is $189$.`, R`You can compute $216-27$, or $(6-3)(36+18+9)$. Both give $189$.`],
+      [R`Expand $(x+2)^3$. What is the coefficient of $x$?`, R`The coefficient equals $12$.`, R`The term in $x$ is $3\cdot x\cdot2^2=12x$, so the coefficient is $12$.`],
     ],
   },
   "phan-tich": {

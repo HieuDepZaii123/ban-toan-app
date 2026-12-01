@@ -83,6 +83,8 @@ for (const book of gradeBooks) {
     if (lesson.whyTrue) checkProse(`L${book.grade} vì sao`, lesson.whyTrue);
     if (lesson.pitfalls) checkProse(`L${book.grade} lỗi`, lesson.pitfalls);
     assert(lesson.drills.some((drill) => (drill.stars ?? 0) >= 2), `${lesson.id} thiếu bài nâng cao`);
+    assert(lesson.drills.some((drill) => (drill.stars ?? 0) === 1), `${lesson.id} thiếu bài mức 1 sao`);
+    assert(lesson.drills.every((drill, i, all) => i === 0 || (drill.stars ?? 0) >= (all[i - 1]?.stars ?? 0) - 1), `${lesson.id} thang sao không tăng dần`);
     checkProse(`L${book.grade} ${lesson.title}`, lesson.title);
     checkProse(`L${book.grade} tóm tắt`, lesson.summary);
     if (lesson.topicId) {

@@ -130,6 +130,7 @@ const lop09Base: GradeBook = {
           luyen(R`Giải $x+y=10$ và $x-y=4$.`, R`Nghiệm là $x=7$ và $y=3$.`, [{ expr: "solve([x+y-10, x-y-4],[x,y])[x]", expect: "7" }], "Cộng hai phương trình để khử $y$. Nghiệm $x=7$ được thế lại để tìm $y=3$."),
           luyen(R`Từ $2x=8$, tìm $x$.`, R`Nghiệm là $x=4$.`, [{ expr: "solve(2*x-8, x)[0]", expect: "4" }], "Hệ số của $x$ khác $0$. Chia cả hai vế cho $2$."),
           luyen(R`Cặp $x=1$, $y=1$ có thỏa $x+2y=3$ không?`, R`Có, vì vế trái bằng $3$.`, [{ expr: "1+2*1", expect: "3" }], "Thay cả hai ẩn vào cùng một phương trình. Vế trái khớp vế phải."),
+          luyen(R`Giải hệ $2x+3y=12$ và $2x-y=4$. Tìm $y$.`, R`Giá trị cần tìm là $y=2$.`, [{ expr: "solve([2*x+3*y-12, 2*x-y-4],[x,y])[y]", expect: "2" }], R`Trừ vế theo vế được $4y=8$ nên $y=2$, rồi thế lại được $x=3$.`),
         ],
       ),
       bai(

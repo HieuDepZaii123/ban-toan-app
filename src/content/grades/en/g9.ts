@@ -122,6 +122,7 @@ export const g9En: Record<string, LessonEn> = {
       [R`Solve $x+y=10$ and $x-y=4$.`, R`The solution is $x=7$ and $y=3$.`, R`Add the two equations to eliminate $y$. The value $x=7$ is substituted back to find $y=3$.`],
       [R`From $2x=8$, find $x$.`, R`The solution is $x=4$.`, R`The coefficient of $x$ is not $0$. Divide both sides by $2$.`],
       [R`Does the pair $x=1$, $y=1$ satisfy $x+2y=3$?`, R`Yes, because the left-hand side equals $3$.`, R`Substitute both unknowns into the same equation. The left-hand side matches the right.`],
+      [R`Solve the system $2x+3y=12$ and $2x-y=4$. Find $y$.`, R`We obtain $y=2$.`, R`Subtracting the equations gives $4y=8$ so $y=2$, and substituting back gives $x=3$.`],
     ],
   },
   "he-the": {
