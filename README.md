@@ -37,7 +37,7 @@ Menu chia năm nhóm, đúng như `src/ui/navLinks.ts`.
 
 **Premium** (`/nang-cap`): thêm đề thi thử, ôn lỗi sai theo lịch, tài liệu ôn tập và nhiều lượt trợ lý hơn. Thanh toán bằng MoMo, VietQR/chuyển khoản, hoặc USDT/USDC cho người mua ở ngoài Việt Nam. Xem `docs/THANH-TOAN.md`.
 
-**Khác**: Giới thiệu bạn bè (`/gioi-thieu`), Phụ huynh và báo cáo tiến độ (`/phu-huynh`, `/bao-cao`), Chính sách bảo mật, điều khoản và hoàn tiền (`/chinh-sach`).
+**Khác**: Giới thiệu Bàn Toán (`/gioi-thieu`), Giới thiệu bạn bè (`/gioi-thieu-ban-be`), Phụ huynh và báo cáo tiến độ (`/phu-huynh`, `/bao-cao`), Chính sách bảo mật, điều khoản và hoàn tiền (`/chinh-sach`).
 
 ## Mười bốn tờ chuyên đề
 

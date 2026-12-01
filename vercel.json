@@ -17,6 +17,7 @@
     { "source": "/luyen", "destination": "/index.html" },
     { "source": "/so-loi", "destination": "/index.html" },
     { "source": "/gioi-thieu", "destination": "/index.html" },
+    { "source": "/gioi-thieu-ban-be", "destination": "/index.html" },
     { "source": "/nghien-cuu", "destination": "/index.html" },
     { "source": "/soan-tai-lieu", "destination": "/index.html" },
     { "source": "/may-tinh", "destination": "/index.html" },

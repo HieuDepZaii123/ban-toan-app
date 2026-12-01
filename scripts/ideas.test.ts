@@ -31,6 +31,7 @@ const ROUTES = new Set([
   "/nghien-cuu",
   "/khoa-hoc",
   "/gioi-thieu",
+  "/gioi-thieu-ban-be",
   "/nang-cap",
 ]);
 const STUDY_IDS = new Set<string>(studyBriefs.map((item) => item.id));
