@@ -63,8 +63,8 @@ export const g12Extra10En: Record<string, LessonEn> = {
     ],
     dr: [
       [R`The pyramid $S.ABC$ has $SA$, $AB$, $AC$ pairwise perpendicular with $SA=AB=AC=1$. Find its volume.`, R`The volume equals $\frac16$.`, R`Taking $A$ as the origin, the determinant of the three edge vectors is $1$, so the volume is $\frac16$.`],
-      [R`For the pyramid above, the plane $(SBC)$ has equation $x+y+z-1=0$. Compute $\overrightarrow{AS}\cdot\vec n$ with $\vec n=(1;\ 1;\ 1)$ and $S(0;\ 0;\ 1)$.`, R`The dot product equals $1$.`, R`We have $\overrightarrow{AS}=(0;\ 0;\ 1)$, so its dot product with $(1;\ 1;\ 1)$ is $1$.`],
-      [R`For the pyramid above, what are the coordinates of the centroid of triangle $SBC$?`, R`The centroid is $\left(\frac13;\ \frac13;\ \frac13\right)$.`, R`With $S(0;\ 0;\ 1)$, $B(1;\ 0;\ 0)$, $C(0;\ 1;\ 0)$ each coordinate of the centroid equals $\frac{1}{3}$.`, [], [R`$\left(\frac13;\ \frac13;\ \frac13\right)$`, R`$\left(\frac12;\ \frac12;\ \frac12\right)$`, R`$\left(1;\ 1;\ 1\right)$`]],
+      [R`The pyramid $S.ABC$ has $SA$, $AB$, $AC$ pairwise perpendicular with $SA=AB=AC=1$. Take $A$ as the origin, $B$ on the $x$-axis, $C$ on the $y$-axis and $S$ on the $z$-axis. Find the distance from $A$ to $(SBC)$.`, R`The distance equals $\frac{\sqrt3}{3}$.`, R`The plane $(SBC)$ has equation $x+y+z-1=0$, so the distance from the origin is $\frac{1}{\sqrt3}=\frac{\sqrt3}{3}$.`],
+      [R`For the pyramid above with the axes placed in this way, what are the coordinates of the centroid of triangle $SBC$?`, R`The centroid is $\left(\frac13;\ \frac13;\ \frac13\right)$.`, R`With $S(0;\ 0;\ 1)$, $B(1;\ 0;\ 0)$, $C(0;\ 1;\ 0)$ each coordinate of the centroid equals $\frac{1}{3}$.`, [], [R`$\left(\frac13;\ \frac13;\ \frac13\right)$`, R`$\left(\frac12;\ \frac12;\ \frac12\right)$`, R`$\left(1;\ 1;\ 1\right)$`]],
     ],
   },
 };

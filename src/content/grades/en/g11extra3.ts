@@ -101,7 +101,7 @@ export const g11Extra4En: Record<string, LessonEn> = {
     dr: [
       [R`The cube $ABCD.A'B'C'D'$ has edge $1$. Find the angle between $AB'$ and $CD'$ in degrees.`, R`The angle is $90$ degrees.`, R`We have $\overrightarrow{AB'}=(1;\ 0;\ 1)$ and $\overrightarrow{CD'}=(-1;\ 0;\ 1)$, whose dot product is $-1+1=0$.`],
       [R`In a regular tetrahedron $ABCD$, what is the angle between the opposite edges $AB$ and $CD$?`, R`It is $90^\circ$.`, R`With the coordinates of a regular tetrahedron, $\overrightarrow{AB}\cdot\overrightarrow{CD}=0$, so the opposite edges are perpendicular.`, [], ["$0^\\circ$", "$60^\\circ$", "$90^\\circ$"]],
-      [R`A box has a square base with side $1$ and $AA'=\sqrt2$. Find the angle between $BD'$ and $AA'$ in degrees.`, R`The angle is $45$ degrees.`, R`We have $\overrightarrow{BD'}=(-1;\ 1;\ \sqrt2)$ of length $2$ and $\overrightarrow{AA'}=(0;\ 0;\ \sqrt2)$, so $\cos\varphi=\frac{2}{2\sqrt2}=\frac{\sqrt2}{2}$.`],
+      [R`A right box has a square base with side $1$ and $AA'=\sqrt2$. Find the angle between $BD'$ and $AA'$ in degrees.`, R`The angle is $45$ degrees.`, R`We have $\overrightarrow{BD'}=(-1;\ 1;\ \sqrt2)$ of length $2$ and $\overrightarrow{AA'}=(0;\ 0;\ \sqrt2)$, so $\cos\varphi=\frac{2}{2\sqrt2}=\frac{\sqrt2}{2}$.`],
     ],
   },
   "goc-duong-mat-11": {

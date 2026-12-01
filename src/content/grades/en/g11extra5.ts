@@ -5,7 +5,7 @@ const R = String.raw;
 
 export const g11Extra5En: Record<string, LessonEn> = {
   "song-song": {
-    s: R`A line $d$ is parallel to a plane $(P)$ if $d$ is not in $(P)$ and is parallel to a line lying in $(P)$. Two planes are parallel if one contains two intersecting lines both parallel to the other plane. The midline of a triangle is parallel to the third side and half as long. If two planes meet along a line $d$ and contain two parallel lines, the line of intersection is parallel to those two lines.`,
+    s: R`A line $d$ is parallel to a plane $(P)$ if $d$ is not in $(P)$ and is parallel to a line lying in $(P)$. Two planes are parallel if one contains two intersecting lines both parallel to the other plane. The midline of a triangle is parallel to the third side and half as long. If two distinct planes meet along a line $d$ and each contains one of two parallel lines, then $d$ is parallel to those two lines or coincides with one of them.`,
     w: R`A line parallel to a line of a plane never meets that plane, since a meeting point would lie on the plane's line, which it does not meet. This is why the condition needs only one line of the plane.`,
     p: R`Forgetting to check that the line is not in the plane. A line lying in the plane is parallel to many lines of it but is not called parallel to the plane.`,
     ex: [

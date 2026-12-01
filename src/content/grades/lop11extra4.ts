@@ -6,7 +6,7 @@ const R = String.raw;
 
 /** Bốn bài của chương "khong-gian" được viết lại, giữ nguyên mã bài. */
 export const songSongMoi: GradeLesson = bai("song-song", "Quan hệ song song",
-  R`Đường thẳng $d$ song song với mặt phẳng $(P)$ nếu $d$ không nằm trong $(P)$ và song song với một đường thẳng nằm trong $(P)$. Hai mặt phẳng song song nếu một mặt chứa hai đường thẳng cắt nhau cùng song song với mặt kia. Đường trung bình của tam giác song song với cạnh thứ ba và bằng nửa cạnh ấy. Hai mặt phẳng cắt nhau theo giao tuyến $d$ mà chứa hai đường thẳng song song thì giao tuyến song song với hai đường đó.`,
+  R`Đường thẳng $d$ song song với mặt phẳng $(P)$ nếu $d$ không nằm trong $(P)$ và song song với một đường thẳng nằm trong $(P)$. Hai mặt phẳng song song nếu một mặt chứa hai đường thẳng cắt nhau cùng song song với mặt kia. Đường trung bình của tam giác song song với cạnh thứ ba và bằng nửa cạnh ấy. Nếu hai mặt phẳng phân biệt cắt nhau theo giao tuyến $d$ và mỗi mặt phẳng chứa một trong hai đường thẳng song song thì $d$ song song với hai đường đó hoặc trùng với một trong hai đường.`,
   [
     vd(R`Hình chóp $S.ABCD$ có đáy là hình bình hành, $M$ và $N$ là trung điểm của $SA$ và $SB$, và $CD=8$. Chứng tỏ $MN\parallel(SCD)$ và tính $MN$.`,
       [

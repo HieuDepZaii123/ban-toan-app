@@ -40,9 +40,9 @@ export const g12Extra9En: Record<string, LessonEn> = {
       ], R`The closest point is $M(0;\ 1;\ 0)$ and $MA=\sqrt2$.`],
     ],
     dr: [
-      [R`Let $(P):\ z=0$ and let $A(0;\ 0;\ 1)$ and $B(0;\ 4;\ 4)$ lie on the same side of $(P)$. Find the maximum of $\left|MA-MB\right|$ for $M\in(P)$.`, R`The maximum equals $5$.`, R`We have $\left|MA-MB\right|\le AB=\sqrt{0+16+9}=5$, and equality is attained.`],
+      [R`Let $(P):\ z=0$ and let $A(0;\ 0;\ 1)$ and $B(0;\ 4;\ 4)$ lie on the same side of $(P)$. Find the maximum of $\left|MA-MB\right|$ for $M\in(P)$.`, R`The maximum equals $5$.`, R`We have $\left|MA-MB\right|\le AB=\sqrt{0+16+9}=5$, and equality is attained because the line $AB$ meets $(P)$ at $\left(0;\ -\frac43;\ 0\right)$.`],
       [R`Find the least distance from the origin $O$ to a point of the line through $P_0(3;\ 0;\ 0)$ with direction vector $(0;\ 3;\ 4)$.`, R`The least distance equals $3$.`, R`Since $\overrightarrow{OP_0}\cdot\vec u=0$, the point $P_0$ is the foot of the perpendicular and the distance equals $OP_0=3$.`],
-      [R`Let $(P):\ z=0$ and let $A(0;\ 0;\ 1)$, $B(0;\ 3;\ -2)$ lie on opposite sides of $(P)$. To find the maximum of $\left|MA-MB\right|$, what should we do first?`, R`Reflect one point in $(P)$ to reduce to the case of two points on the same side.`, R`For points on opposite sides, the intersection of $AB$ with $(P)$ gives a small difference and not the maximum, so we reflect a point first and take $A'B=\sqrt{10}$.`, [], [R`Reflect one point in $(P)$ and then use the triangle inequality.`, R`Take the intersection of $AB$ with $(P)$.`, R`Conclude that there is no maximum.`]],
+      [R`Let $(P):\ z=0$ and let $A(0;\ 0;\ 1)$, $B(0;\ 3;\ -2)$ lie on opposite sides of $(P)$. To find the maximum of $\left|MA-MB\right|$, what should we do first?`, R`Reflect one point in $(P)$ to reduce to the case of two points on the same side.`, R`For points on opposite sides, at the intersection of $AB$ with $(P)$ it is $MA+MB$ that is least and not $\left|MA-MB\right|$ that is greatest, so we reflect a point first and take $A'B=\sqrt{10}$, since $A'B$ is not parallel to $(P)$.`, [], [R`Reflect one point in $(P)$ and then use the triangle inequality.`, R`Take the intersection of $AB$ with $(P)$.`, R`Conclude that there is no maximum.`]],
     ],
   },
 };

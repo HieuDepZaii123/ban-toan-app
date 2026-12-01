@@ -76,8 +76,8 @@ export const lop12VectoUngDung: GradeChapter = chuong("vecto-kg-ung-dung", "Ứn
     ],
     [
       luyen(R`Hình chóp $S.ABC$ có $SA$, $AB$, $AC$ đôi một vuông góc và $SA=AB=AC=1$. Tính thể tích.`, R`Thể tích bằng $\frac16$.`, [{ expr: "Abs(Matrix([[1,0,0],[0,1,0],[0,0,1]]).det())/6", expect: "1/6" }], R`Đặt $A$ làm gốc, định thức ba vectơ cạnh bằng $1$ nên thể tích là $\frac16$.`),
-      luyen(R`Với hình chóp trên, mặt phẳng $(SBC)$ có phương trình $x+y+z-1=0$. Tính $\overrightarrow{AS}\cdot\vec n$ với $\vec n=(1;\ 1;\ 1)$ và $S(0;\ 0;\ 1)$.`, R`Tích vô hướng bằng $1$.`, [{ expr: "Matrix([0,0,1]).dot(Matrix([1,1,1]))", expect: "1" }], R`Ta có $\overrightarrow{AS}=(0;\ 0;\ 1)$ nên tích vô hướng với $(1;\ 1;\ 1)$ bằng $1$.`),
-      { ...luyen(R`Với hình chóp trên, tọa độ trọng tâm của tam giác $SBC$ là điểm nào?`, R`Trọng tâm là $\left(\frac13;\ \frac13;\ \frac13\right)$.`, [{ expr: "(0+1+0)*Rational(1,3)", expect: "1/3" }], R`Với $S(0;\ 0;\ 1)$, $B(1;\ 0;\ 0)$, $C(0;\ 1;\ 0)$ mỗi tọa độ của trọng tâm bằng $\frac{1}{3}$.`), ask: { kind: "choice", options: [R`$\left(\frac13;\ \frac13;\ \frac13\right)$`, R`$\left(\frac12;\ \frac12;\ \frac12\right)$`, R`$\left(1;\ 1;\ 1\right)$`], correct: 0 } },
+      luyen(R`Hình chóp $S.ABC$ có $SA$, $AB$, $AC$ đôi một vuông góc và $SA=AB=AC=1$. Đặt $A$ làm gốc, $B$ trên trục $x$, $C$ trên trục $y$ và $S$ trên trục $z$. Tính khoảng cách từ $A$ đến $(SBC)$.`, R`Khoảng cách bằng $\frac{\sqrt3}{3}$.`, [{ expr: "1/sqrt(3)", expect: "sqrt(3)/3" }], R`Mặt phẳng $(SBC)$ có phương trình $x+y+z-1=0$ nên khoảng cách từ gốc là $\frac{1}{\sqrt3}=\frac{\sqrt3}{3}$.`),
+      { ...luyen(R`Với hình chóp trên và cách đặt hệ trục như vậy, tọa độ trọng tâm của tam giác $SBC$ là điểm nào?`, R`Trọng tâm là $\left(\frac13;\ \frac13;\ \frac13\right)$.`, [{ expr: "(0+1+0)*Rational(1,3)", expect: "1/3" }], R`Với $S(0;\ 0;\ 1)$, $B(1;\ 0;\ 0)$, $C(0;\ 1;\ 0)$ mỗi tọa độ của trọng tâm bằng $\frac{1}{3}$.`), ask: { kind: "choice", options: [R`$\left(\frac13;\ \frac13;\ \frac13\right)$`, R`$\left(\frac12;\ \frac12;\ \frac12\right)$`, R`$\left(1;\ 1;\ 1\right)$`], correct: 0 } },
     ],
     { topicId: "analytic" }),
 ]);

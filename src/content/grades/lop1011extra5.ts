@@ -78,6 +78,6 @@ export const bptThamSo: GradeLesson = bai("bpt-tham-so", "Bất phương trình 
   [
     luyen(R`Ngưỡng của $m$ để $x^2+4x+m>0$ đúng với mọi $x$ là bao nhiêu?`, R`Ngưỡng của $m$ là $4$, và cần $m>4$.`, [{ expr: "solve(16-4*x, x)[0]", expect: "4" }], R`Ta có $\Delta=16-4m<0$ nên $m>4$.`),
     luyen(R`Tìm giá trị lớn nhất của $m$ để $-x^2+2x+m\le0$ đúng với mọi $x$.`, R`Giá trị lớn nhất là $m=-1$.`, [{ expr: "solve(4+4*x, x)[0]", expect: "-1" }], R`Ta có $a=-1<0$ và $\Delta=4+4m\le0$, nên $m\le-1$.`),
-    { ...luyen(R`Điều kiện của $m$ để $mx^2+2x+1>0$ đúng với mọi $x$ là gì?`, R`Điều kiện là $m>1$.`, [{ expr: "solve(4-4*x, x)[0]", expect: "1" }], R`Cần $m>0$ và $\Delta=4-4m<0$, nên $m>1$; với $m=1$ ta có $(x+1)^2$ bằng $0$ tại $x=-1$ nên loại.`), ask: { kind: "choice", options: [R`$m>1$`, R`$m<1$`, R`$m\ge1$`], correct: 0 } },
+    { ...luyen(R`Điều kiện của $m$ để $mx^2+2x+1>0$ đúng với mọi $x$ là gì?`, R`Điều kiện là $m>1$.`, [{ expr: "solve(4-4*x, x)[0]", expect: "1" }], R`Với $m=0$ bất phương trình là $2x+1>0$, không đúng với mọi $x$. Cần $m>0$ và $\Delta=4-4m<0$, nên $m>1$; với $m=1$ ta có $(x+1)^2$ bằng $0$ tại $x=-1$ nên loại.`), ask: { kind: "choice", options: [R`$m>1$`, R`$m<1$`, R`$m\ge1$`], correct: 0 } },
   ],
   { topicId: "quadratic" });

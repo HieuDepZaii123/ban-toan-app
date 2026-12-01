@@ -125,7 +125,7 @@ export const lop11GocVuongGoc: GradeChapter = chuong("goc-vuong-goc-11", "Góc v
     [
       luyen(R`Hình lập phương $ABCD.A'B'C'D'$ có cạnh $1$. Tính góc giữa $AB'$ và $CD'$ theo đơn vị độ.`, R`Góc bằng $90$ độ.`, [{ expr: "acos(Abs(1*(-1)+0*0+1*1)/(sqrt(2)*sqrt(2)))*180/pi", expect: "90" }], R`Ta có $\overrightarrow{AB'}=(1;\ 0;\ 1)$ và $\overrightarrow{CD'}=(-1;\ 0;\ 1)$ có tích vô hướng $-1+1=0$.`),
       { ...luyen(R`Trong tứ diện đều $ABCD$, góc giữa hai cạnh đối $AB$ và $CD$ bằng bao nhiêu?`, R`Bằng $90^\circ$.`, [{ expr: "Matrix([0,-2,-2]).dot(Matrix([0,-2,2]))", expect: "0" }], R`Với tọa độ tứ diện đều, $\overrightarrow{AB}\cdot\overrightarrow{CD}=0$ nên hai cạnh đối vuông góc.`), ask: { kind: "choice", options: ["$0^\\circ$", "$60^\\circ$", "$90^\\circ$"], correct: 2 } },
-      luyen(R`Hình hộp có đáy là hình vuông cạnh $1$ và $AA'=\sqrt2$. Tính góc giữa $BD'$ và $AA'$ theo đơn vị độ.`, R`Góc bằng $45$ độ.`, [{ expr: "acos(Abs(sqrt(2)*sqrt(2))/(2*sqrt(2)))*180/pi", expect: "45" }], R`Ta có $\overrightarrow{BD'}=(-1;\ 1;\ \sqrt2)$ dài $2$ và $\overrightarrow{AA'}=(0;\ 0;\ \sqrt2)$, nên $\cos\varphi=\frac{2}{2\sqrt2}=\frac{\sqrt2}{2}$.`),
+      luyen(R`Hình hộp đứng có đáy là hình vuông cạnh $1$ và $AA'=\sqrt2$. Tính góc giữa $BD'$ và $AA'$ theo đơn vị độ.`, R`Góc bằng $45$ độ.`, [{ expr: "acos(Abs(sqrt(2)*sqrt(2))/(2*sqrt(2)))*180/pi", expect: "45" }], R`Ta có $\overrightarrow{BD'}=(-1;\ 1;\ \sqrt2)$ dài $2$ và $\overrightarrow{AA'}=(0;\ 0;\ \sqrt2)$, nên $\cos\varphi=\frac{2}{2\sqrt2}=\frac{\sqrt2}{2}$.`),
     ],
     { topicId: "triangle" }),
   bai("goc-duong-mat-11", "Góc giữa đường thẳng và mặt phẳng: hình chiếu vuông góc",
