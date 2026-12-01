@@ -28,7 +28,11 @@ export const lop09: GradeBook = {
           luyen(R`Tính $\sqrt{9}+\sqrt{16}$.`, R`Tổng bằng $7$.`, [{ expr: "sqrt(9)+sqrt(16)", expect: "7" }], "Mỗi căn của số chính phương là một số nguyên không âm. Cộng $3$ với $4$."),
           luyen(R`Rút gọn $\sqrt{(-3)^2\cdot 2}$.`, R`Dạng rút gọn là $3\sqrt{2}$.`, [{ expr: "sqrt((-3)**2*2)", expect: "Abs(-3)*sqrt(2)" }], "Vì $-3$ âm, thừa số đưa ra ngoài căn là $|-3|=3$, không phải $-3$."),
         ],
-        { titleEn: "Taking a factor out of a square root" },
+        {
+          titleEn: "Taking a factor out of a square root",
+          whyTrue: R`Với $b\ge 0$, $\sqrt{a^2 b}=\sqrt{a^2}\cdot\sqrt{b}$. Căn số học của $a^2$ là số không âm có bình phương bằng $a^2$, tức là $|a|$. Vì vậy $\sqrt{a^2 b}=|a|\sqrt{b}$.`,
+          pitfalls: R`Viết $\sqrt{(-3)^2\cdot 2}=-3\sqrt{2}$ là sai: vế trái không âm mà vế phải âm. Đúng là $|-3|\sqrt{2}=3\sqrt{2}$.`,
+        },
       ),
       bai(
         "nhan-can",
