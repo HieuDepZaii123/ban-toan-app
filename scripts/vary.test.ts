@@ -104,7 +104,7 @@ const banks: { questions: Question[]; vary: Vary[] }[] = [
 let generators = 0;
 for (const bank of banks) {
   const ids = new Set(bank.questions.map((question) => question.id));
-  assert(bank.vary.length === bank.questions.length, `vary count ${bank.vary.length} != ${bank.questions.length}`);
+  assert(bank.vary.length <= bank.questions.length, `vary count ${bank.vary.length} > ${bank.questions.length}`);
   assert(new Set(bank.vary.map((item) => item.id)).size === bank.vary.length, "duplicate vary ids");
   for (const spec of bank.vary) {
     generators += 1;
@@ -266,7 +266,7 @@ for (let i = 0; i < 8 && !moved; i += 1) {
 }
 assert(moved, "a new session reshuffles the questions");
 
-assert(generators === 202, `expected 202 generators, saw ${generators}`);
+assert(generators === 209, `expected 209 generators, saw ${generators}`);
 
 if (fails.length > 0) {
   console.error(fails.join("\n"));

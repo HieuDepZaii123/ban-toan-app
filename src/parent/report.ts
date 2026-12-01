@@ -7,7 +7,7 @@ import { isRecord } from "../lib/isRecord.ts";
 
 /** Where the mock-exam page keeps its history (src/pages/ExamPage.tsx). */
 export const EXAM_KEY = "ban-toan-thi2025-v1";
-/** Where the marking page logs each result (src/check/CheckPage.tsx). */
+/** Where the marking page logs each result (src/pages/CheckPage.tsx). */
 const CHECK_LOG_KEY = "ban-toan-checks";
 const CHECK_LOG_MAX = 200;
 const WEEK_MS = 7 * 86_400_000;

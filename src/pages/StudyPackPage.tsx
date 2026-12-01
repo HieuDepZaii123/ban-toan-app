@@ -45,7 +45,7 @@ function PackIndex() {
           <li key={topic.id}>
             <A href={`/tai-lieu/${topic.id}`}>
               <b>{lang === "en" ? topic.titleEn : topic.title}</b>
-              <span>{t(lang, `Lớp ${topic.grade}`, `Grade ${topic.grade}`)} · {streamName(topic.stream, lang)}</span>
+              <span>{topic.grade === "university" ? t(lang, "Đại học", "University") : t(lang, `Lớp ${topic.grade}`, `Grade ${topic.grade}`)} · {streamName(topic.stream, lang)}</span>
             </A>
           </li>
         ))}

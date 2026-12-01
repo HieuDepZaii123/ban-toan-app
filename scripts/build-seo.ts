@@ -145,15 +145,19 @@ for (const topic of topics) {
   const path = `/t/${topic.id}`;
   const stream = streams.find((item) => item.id === topic.stream);
   const ready = topic.status === "ready";
-  const title = `${topic.title} — Toán lớp ${topic.grade} · Bàn Toán`;
+  const gradeLabel = topic.grade === "university" ? "Đại học" : `Lớp ${topic.grade}`;
+  const title = `${topic.title} — Toán ${gradeLabel.toLowerCase()} · Bàn Toán`;
   const descriptionText = `${topic.blurb} ${topic.think.nhin} ${topic.think.lam}`;
   const label = topic.title;
+  const gradeLink = topic.grade === "university"
+    ? `<a href="/kien-thuc">Xem kiến thức</a>`
+    : `<a href="/kien-thuc/${topic.grade}">Xem kiến thức lớp ${topic.grade}</a>`;
   addPage({
     path,
     title,
     description: descriptionText,
     noindex: !ready,
-    body: `<article>${breadcrumb(path, label)}<h1>${escapeHtml(topic.title)}</h1>${paragraph(topic.blurb)}<p><strong>${escapeHtml(stream?.vi ?? "Toán")} · Lớp ${escapeHtml(topic.grade)}</strong></p><section><h2>Nhận biết</h2>${paragraph(topic.think.nhin)}<h2>Cách làm</h2>${paragraph(topic.think.lam)}<h2>Kết quả</h2>${paragraph(topic.think.ket)}<h2>Lỗi thường gặp</h2>${paragraph(topic.trap)}</section><p><a href="/kien-thuc/${topic.grade}">Xem kiến thức lớp ${topic.grade}</a></p></article>`,
+    body: `<article>${breadcrumb(path, label)}<h1>${escapeHtml(topic.title)}</h1>${paragraph(topic.blurb)}<p><strong>${escapeHtml(stream?.vi ?? "Toán")} · ${escapeHtml(gradeLabel)}</strong></p><section><h2>Nhận biết</h2>${paragraph(topic.think.nhin)}<h2>Cách làm</h2>${paragraph(topic.think.lam)}<h2>Kết quả</h2>${paragraph(topic.think.ket)}<h2>Lỗi thường gặp</h2>${paragraph(topic.trap)}</section><p>${gradeLink}</p></article>`,
     structuredData: ready
       ? [learningResource(topic.title, path, descriptionText, "Study guide"), breadcrumbData(path, label)]
       : undefined,
@@ -311,9 +315,10 @@ for (const grade of GRADES) {
 
 const template = await readFile(join(dist, "index.html"), "utf8");
 for (const page of pages) {
-  if (page.path === "/") continue;
-  const file = join(dist, page.path.slice(1), "index.html");
-  await mkdir(dirname(file), { recursive: true });
+  const file = page.path === "/"
+    ? join(dist, "index.html")
+    : join(dist, page.path.slice(1), "index.html");
+  if (page.path !== "/") await mkdir(dirname(file), { recursive: true });
   await writeFile(file, pageHtml(page, template), "utf8");
 }
 

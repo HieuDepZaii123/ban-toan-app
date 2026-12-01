@@ -33,6 +33,45 @@ export function AboutPage() {
         </p>
       </section>
 
+      <section className="policy" aria-labelledby="about-story">
+        <h2 id="about-story">{t(lang, "Câu chuyện Bàn Toán", "The Bàn Toán story")}</h2>
+        <p>
+          {t(
+            lang,
+            "Hình dung một bạn lớp 8 mở bài parabol. Thay vì đọc lời giải có sẵn, bạn kéo đỉnh của đường cong, xem đỉnh dịch thế nào khi đổi hệ số, rồi tự viết bước đầu tiên. Mình không chốt đáp số ngay: mình hỏi bạn đang vướng chỗ nào, nêu hướng đi rồi để bạn tự đi. Khi bạn nhầm dấu, mình sửa đúng bước đó và để phần còn lại cho bạn. Đọc, thử, sửa trong cùng một trang — đó là bàn học mà Bàn Toán muốn dựng.",
+            "Picture a grade 8 student opening a parabola lesson. Instead of reading a ready-made answer, they drag the vertex, see how it moves when the coefficient changes, then write the first step themselves. The tutor does not lock the answer: it asks where they are stuck, sets out the approach and leaves the rest to them. When a sign slips, only that step is corrected. Reading, trying and fixing on one page — that is the study desk Bàn Toán wants to build.",
+          )}
+        </p>
+        <p>
+          {t(
+            lang,
+            "Đây là một ví dụ minh họa cách học, không phải lời kể về một học sinh hay một con số thực tế.",
+            "This is an illustration of how learning works, not an account of a real student or a real statistic.",
+          )}
+        </p>
+      </section>
+
+      <section className="policy" aria-labelledby="about-benefits">
+        <h2 id="about-benefits">{t(lang, "Lợi ích", "Benefits")}</h2>
+        <ul>
+          <li>{t(lang, "Thấy trước khi tính: kéo hình để hiểu quan hệ giữa hệ số và đồ thị.", "See before calculating: move figures to understand how coefficients affect a graph.")}</li>
+          <li>{t(lang, "Hiểu cách làm: lời giải từng bước, có giả thiết và điều kiện, không chỉ đáp số.", "Understand the method: step-by-step solutions with assumptions and conditions, not just answers.")}</li>
+          <li>{t(lang, "Tự sửa lỗi: trợ lý chỉ bước sai đầu tiên rồi để bạn tiếp tục.", "Fix your own mistakes: the tutor flags the first wrong step and lets you carry on.")}</li>
+          <li>{t(lang, "Học theo nhịp của mình: chọn lớp hoặc chuyên đề, ôn tập hoặc kiểm tra lỗi sai.", "Learn at your own pace: pick a grade or topic, review, or check mistakes.")}</li>
+          <li>{t(lang, "Phụ huynh và giáo viên có tài liệu, ví dụ và báo cáo tiến độ để kèm học.", "Parents and teachers get materials, examples and progress reports for support at home.")}</li>
+        </ul>
+      </section>
+
+      <section className="policy" aria-labelledby="about-special">
+        <h2 id="about-special">{t(lang, "Điểm đặc biệt", "What makes it different")}</h2>
+        <ul>
+          <li>{t(lang, "Bàn học sống: đọc bài, kéo hình, luyện tập và xem lời giải tại một chỗ.", "A living desk: reading, figures, practice and solutions in one place.")}</li>
+          <li>{t(lang, "Trợ lý nêu tư duy giải trước, gợi ý từng bước, không chốt đáp số khi bạn chưa hỏi.", "The tutor sets out the thinking first and hints each step; it does not lock the answer unasked.")}</li>
+          <li>{t(lang, "Kiểm tra điều kiện: chia cho 0, căn, logarit, bình phương hai vế, đơn vị và trường hợp biên.", "Conditions are checked: division by zero, roots, logarithms, squaring, units and boundary cases.")}</li>
+          <li>{t(lang, "Không bịa số liệu, nguồn hay kết quả; chi tiết dữ liệu nằm trong Chính sách.", "No invented numbers, sources or results; data details are in the Policy.")}</li>
+          <li>{t(lang, "Dùng thử miễn phí; Premium mở thêm chế độ lời giải đầy đủ và kiểm tra bài làm.", "Free to try; Premium adds full worked solutions and checking your work.")}</li>
+        </ul>
+      </section>
       <section className="policy" aria-labelledby="about-who">
         <h2 id="about-who">{t(lang, "Dành cho ai", "Who it is for")}</h2>
         <ul>

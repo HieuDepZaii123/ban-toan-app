@@ -11,6 +11,7 @@ import { StudyPlayer } from "./study/StudyPlayer.tsx";
 import { useScrollDirection } from "./ui/scrollDirection.ts";
 import { Atmosphere } from "./ui/Atmosphere.tsx";
 import { RightMenu } from "./ui/RightMenu.tsx";
+import { SiteHeader } from "./ui/SiteHeader.tsx";
 import { effectiveTheme, readThemeMode } from "./ui/themeMode.ts";
 import { useLang } from "./ui/useLang.ts";
 
@@ -30,13 +31,14 @@ const MissPage = lazy(() => import("./pages/MissPage.tsx").then((mod) => ({ defa
 const ReferPage = lazy(() => import("./pages/ReferPage.tsx").then((mod) => ({ default: mod.ReferPage })));
 const AboutPage = lazy(() => import("./pages/AboutPage.tsx").then((mod) => ({ default: mod.AboutPage })));
 const ResearchIdeasPage = lazy(() => import("./pages/ResearchIdeasPage.tsx").then((mod) => ({ default: mod.ResearchIdeasPage })));
+const SearchPage = lazy(() => import("./pages/SearchPage.tsx").then((mod) => ({ default: mod.SearchPage })));
 const DocPage = lazy(() => import("./pages/DocPage.tsx").then((mod) => ({ default: mod.DocPage })));
 const MethodsPage = lazy(() => import("./pages/MethodsPage.tsx").then((mod) => ({ default: mod.MethodsPage })));
 const UniversityPage = lazy(() => import("./pages/UniversityPage.tsx").then((mod) => ({ default: mod.UniversityPage })));
 const ThptPracticePage = lazy(() => import("./pages/ThptPracticePage.tsx").then((mod) => ({ default: mod.ThptPracticePage })));
-const CheckPage = lazy(() => import("./check/CheckPage.tsx").then((mod) => ({ default: mod.CheckPage })));
-const ParentPage = lazy(() => import("./parent/ParentPage.tsx").then((mod) => ({ default: mod.ParentPage })));
-const ReportPage = lazy(() => import("./parent/ReportPage.tsx").then((mod) => ({ default: mod.ReportPage })));
+const CheckPage = lazy(() => import("./pages/CheckPage.tsx").then((mod) => ({ default: mod.CheckPage })));
+const ParentPage = lazy(() => import("./pages/ParentPage.tsx").then((mod) => ({ default: mod.ParentPage })));
+const ReportPage = lazy(() => import("./pages/ReportPage.tsx").then((mod) => ({ default: mod.ReportPage })));
 const GradePracticePage = lazy(() => import("./pages/GradePracticePage.tsx").then((mod) => ({ default: mod.GradePracticePage })));
 const CalcPage = lazy(() => import("./pages/CalcPage.tsx").then((mod) => ({ default: mod.CalcPage })));
 const ProgressReportPage = lazy(() => import("./pages/ProgressReportPage.tsx").then((mod) => ({ default: mod.ProgressReportPage })));
@@ -67,10 +69,30 @@ function Guarded() {
   const lang = useLang();
   return (
     <Boundary key={path}>
-      <Suspense fallback={<p className="loading">{t(lang, "Đang mở tờ…", "Opening this page…")}</p>}>
+      <Suspense fallback={<PageLoading label={t(lang, "Đang mở trang…", "Opening this page…")} />}>
         <Shell />
       </Suspense>
     </Boundary>
+  );
+}
+
+/**
+ * While a page's code loads: the usual header and a grey outline of a page, instead of a blank screen
+ * with one line of text (which read as broken on a slow connection).
+ */
+function PageLoading({ label }: { label: string }) {
+  return (
+    <div className="desk">
+      <SiteHeader />
+      <main className="page-skel" role="status" aria-live="polite" aria-busy="true">
+        <span className="sr">{label}</span>
+        <i className="skel skel-kicker" aria-hidden="true" />
+        <i className="skel skel-title" aria-hidden="true" />
+        <i className="skel skel-line" aria-hidden="true" />
+        <i className="skel skel-line is-short" aria-hidden="true" />
+        <i className="skel skel-card" aria-hidden="true" />
+      </main>
+    </div>
   );
 }
 
@@ -101,6 +123,7 @@ function Shell() {
   if (path === "/gioi-thieu") return <AboutPage />;
   if (path === "/gioi-thieu-ban-be") return <ReferPage />;
   if (path === "/nghien-cuu") return <ResearchIdeasPage />;
+  if (path === "/tim-kiem") return <SearchPage />;
   if (path === "/soan-tai-lieu") return <DocPage />;
   if (path === "/may-tinh") return <CalcPage />;
   if (path === "/bao-cao-ca-nhan") return <ProgressReportPage />;

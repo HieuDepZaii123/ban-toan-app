@@ -1,13 +1,15 @@
-import { add, div, eq, gt, lt, mul, num, par, sq, sub, wr } from "./expr.ts";
+import { add, div, eq, ge, gt, lt, mul, never, num, par, sq, sub, wr, type E } from "./expr.ts";
 import { fact, publishAll, varyAll, type DssItem } from "./item.ts";
 
 const R = String.raw;
+const INSTRUCTION = R`Mỗi mệnh đề là Đúng, Sai, Chưa đủ, hay Không liên quan?`;
+const INSTRUCTION_EN = R`Mark each statement true, false, not enough, or unrelated.`;
 
 /** Ba số cách đều a, a+d, a+2d: d hiện trong đề, a chưa biết. */
 const descriptive: DssItem = {
   id: "tk-descriptive",
-  context: (p) => R`Cho ba số $a$, $a+${p.d}$ và $a+${2 * (p.d ?? 1)}$ với $a$ là số nguyên dương chưa biết. Mỗi mệnh đề là Đúng, Sai, hay Chưa đủ?`,
-  contextEn: (p) => R`Take the three numbers $a$, $a+${p.d}$ and $a+${2 * (p.d ?? 1)}$, where $a$ is an unknown positive integer. Mark each statement true, false, or not enough.`,
+  context: (p) => R`Cho ba số $a$, $a+${p.d}$ và $a+${2 * (p.d ?? 1)}$ với $a$ là số nguyên dương chưa biết. Mỗi mệnh đề là Đúng, Sai, Chưa đủ, hay Không liên quan?`,
+  contextEn: (p) => R`Take the three numbers $a$, $a+${p.d}$ and $a+${2 * (p.d ?? 1)}$, where $a$ is an unknown positive integer. Mark each statement true, false, not enough, or unrelated.`,
   hint: R`Ba số cách đều: trung bình cộng là số đứng giữa. Dời cả ba số thì khoảng cách giữa chúng không đổi.`,
   hintEn: R`Three equally spaced numbers: the mean is the middle one. Shifting all three keeps the gaps between them.`,
   rows: [{ d: 1 }, { d: 2 }, { d: 3 }, { d: 5 }],
@@ -70,79 +72,11 @@ const descriptive: DssItem = {
   ],
 };
 
-/** Cộng cùng một số c vào mọi giá trị: trung bình dời theo c, phương sai giữ nguyên. c chưa biết dấu. */
-const shift: DssItem = {
-  id: "tk-shift",
-  context: (p) => R`Một dãy số có trung bình $${p.m}$ và phương sai $${p.v}$. Cộng cùng một số $c\ne 0$ (chưa biết) vào mọi giá trị. Mỗi mệnh đề về dãy mới là Đúng, Sai, hay Chưa đủ?`,
-  contextEn: (p) => R`A list has mean $${p.m}$ and variance $${p.v}$. The same unknown number $c\ne 0$ is added to every value. Mark each statement about the new list true, false, or not enough.`,
-  hint: R`Cộng $c$ vào mọi số thì trung bình cũng cộng $c$. Mọi độ lệch so với trung bình giữ nguyên, nên phương sai không đổi.`,
-  hintEn: R`Adding $c$ to every value adds $c$ to the mean. Every deviation from the mean stays the same, so the variance does not change.`,
-  rows: [{ m: 10, v: 4 }, { m: 8, v: 9 }, { m: 6, v: 16 }, { m: 12, v: 25 }],
-  fixed: (p) => ({ m: p.m ?? 10, v: p.v ?? 4 }),
-  free: [{ name: "c", values: [-3, -1, 2, 5] }],
-  fits: () => [eq(par("m"), par("m"))],
-  facts: [
-    fact("tk-shift:mean", "dung",
-      R`Trung bình mới bằng trung bình cũ cộng $c$.`,
-      R`The new mean is the old mean plus $c$.`,
-      (p) => R`Tổng tăng thêm $nc$, chia cho $n$ số thì trung bình thành $${p.m}+c$.`,
-      (p) => R`The total grows by $nc$; dividing by $n$ values makes the mean $${p.m}+c$.`,
-      eq(add(par("m"), wr("c")), add(wr("c"), par("m")))),
-    fact("tk-shift:var", "dung",
-      R`Phương sai mới bằng phương sai cũ.`,
-      R`The new variance equals the old variance.`,
-      (p) => R`Mỗi độ lệch $(x_i+c)-(${p.m}+c)=x_i-${p.m}$ giữ nguyên, nên phương sai vẫn là $${p.v}$.`,
-      (p) => R`Each deviation $(x_i+c)-(${p.m}+c)=x_i-${p.m}$ is unchanged, so the variance is still $${p.v}$.`,
-      eq(sub(add(par("m"), wr("c")), add(par("m"), wr("c"))), num(0))),
-    fact("tk-shift:sd", "dung",
-      R`Độ lệch chuẩn mới bằng độ lệch chuẩn cũ.`,
-      R`The new standard deviation equals the old one.`,
-      (p) => R`Phương sai vẫn là $${p.v}$, nên độ lệch chuẩn vẫn là $\sqrt{${p.v}}$.`,
-      (p) => R`The variance is still $${p.v}$, so the standard deviation is still $\sqrt{${p.v}}$.`,
-      eq(par("v"), par("v"))),
-    fact("tk-shift:varc", "sai",
-      R`Phương sai mới bằng phương sai cũ cộng $c$.`,
-      R`The new variance is the old variance plus $c$.`,
-      (p) => R`Phản ví dụ $c=2$: phương sai vẫn là $${p.v}$, không phải $${(p.v ?? 0) + 2}$.`,
-      (p) => R`Counterexample $c=2$: the variance stays $${p.v}$, not $${(p.v ?? 0) + 2}$.`,
-      eq(par("v"), add(par("v"), wr("c"))),
-      { counter: () => ({ c: 2 }) }),
-    fact("tk-shift:same", "sai",
-      R`Trung bình mới bằng trung bình cũ.`,
-      R`The new mean equals the old mean.`,
-      (p) => R`Phản ví dụ $c=2$: trung bình mới là $${(p.m ?? 0) + 2}$.`,
-      (p) => R`Counterexample $c=2$: the new mean is $${(p.m ?? 0) + 2}$.`,
-      eq(add(par("m"), wr("c")), par("m")),
-      { counter: () => ({ c: 2 }) }),
-    fact("tk-shift:sq", "sai",
-      R`Phương sai mới bằng phương sai cũ cộng $c^2$.`,
-      R`The new variance is the old variance plus $c^2$.`,
-      (p) => R`Phản ví dụ $c=2$: phương sai vẫn là $${p.v}$, không phải $${(p.v ?? 0) + 4}$.`,
-      (p) => R`Counterexample $c=2$: the variance stays $${p.v}$, not $${(p.v ?? 0) + 4}$.`,
-      eq(par("v"), add(par("v"), sq(wr("c")))),
-      { counter: () => ({ c: 2 }) }),
-    fact("tk-shift:up", "thieu",
-      R`Trung bình mới lớn hơn trung bình cũ.`,
-      R`The new mean is greater than the old mean.`,
-      (p) => R`Với $c=2$ trung bình là $${(p.m ?? 0) + 2}$; với $c=-1$ trung bình là $${(p.m ?? 0) - 1}$.`,
-      (p) => R`For $c=2$ the mean is $${(p.m ?? 0) + 2}$; for $c=-1$ it is $${(p.m ?? 0) - 1}$.`,
-      gt(add(par("m"), wr("c")), par("m")),
-      { yes: () => ({ c: 2 }), no: () => ({ c: -1 }) }),
-    fact("tk-shift:up3", "thieu",
-      R`Trung bình mới lớn hơn trung bình cũ cộng $3$.`,
-      R`The new mean is greater than the old mean plus $3$.`,
-      () => R`Với $c=5$ thì đúng, với $c=2$ thì sai, nên chưa đủ.`,
-      () => R`For $c=5$ it holds, for $c=2$ it fails, so the data are not enough.`,
-      gt(add(par("m"), wr("c")), add(par("m"), num(3))),
-      { yes: () => ({ c: 5 }), no: () => ({ c: 2 }) }),
-  ],
-};
-
 /** Nhân mọi giá trị với k: trung bình nhân k, phương sai nhân k². k chưa biết dấu, |k| ≥ 2. */
 const scale: DssItem = {
   id: "tk-scale",
-  context: (p) => R`Một dãy số có trung bình $${p.m}$ và phương sai $${p.v}$. Nhân mọi giá trị với cùng một số $k$ chưa biết, $|k|\ge 2$. Mỗi mệnh đề về dãy mới là Đúng, Sai, hay Chưa đủ?`,
-  contextEn: (p) => R`A list has mean $${p.m}$ and variance $${p.v}$. Every value is multiplied by the same unknown number $k$ with $|k|\ge 2$. Mark each statement about the new list true, false, or not enough.`,
+  context: (p) => R`Một dãy số có trung bình $${p.m}$ và phương sai $${p.v}$. Nhân mọi giá trị với cùng một số $k$ chưa biết, $|k|\ge 2$. Mỗi mệnh đề về dãy mới là Đúng, Sai, Chưa đủ, hay Không liên quan?`,
+  contextEn: (p) => R`A list has mean $${p.m}$ and variance $${p.v}$. Every value is multiplied by the same unknown number $k$ with $|k|\ge 2$. Mark each statement about the new list true, false, not enough, or unrelated.`,
   hint: R`Nhân mọi số với $k$ thì trung bình nhân $k$, còn mỗi độ lệch nhân $k$ nên bình phương độ lệch nhân $k^2$.`,
   hintEn: R`Multiplying every value by $k$ multiplies the mean by $k$; each deviation is multiplied by $k$, so each squared deviation by $k^2$.`,
   rows: [{ m: 5, v: 3 }, { m: 4, v: 2 }, { m: 6, v: 5 }, { m: 3, v: 7 }],
@@ -206,6 +140,81 @@ const scale: DssItem = {
   ],
 };
 
-export const thongKeDssItems: readonly DssItem[] = [descriptive, shift, scale];
+/** Mean of four known values a, b, c, d and the unknown x. */
+const mean5: E = div(add(add(add(add(par("a"), par("b")), par("c")), par("d")), wr("x")), num(5));
+
+/**
+ * Một giá trị $x \ge 6$ chưa biết làm số trung bình chạy theo, còn trung vị đứng yên ở $5$.
+ * Mọi hàng: tổng bốn số đã biết là 18, số thứ ba khi sắp xếp là 5 và số lớn nhất không quá 6.
+ */
+const outlier: DssItem = {
+  id: "tk-d-outlier",
+  context: (p) => R`Mẫu gồm năm số $${p.a}, ${p.b}, ${p.c}, ${p.d}$ và $x$, với $x$ chưa biết và $x \ge 6$. ${INSTRUCTION}`,
+  contextEn: (p) => R`The data are $${p.a}, ${p.b}, ${p.c}, ${p.d}$ and $x$, with $x$ unknown and $x \ge 6$. ${INSTRUCTION_EN}`,
+  hint: R`Vì $x$ lớn nhất, trung vị là số đứng thứ ba và không phụ thuộc $x$. Số trung bình $\dfrac{18 + x}{5}$ thì tăng theo $x$.`,
+  hintEn: R`Since $x$ is the largest, the median is the third value and does not depend on $x$. The mean $\dfrac{18 + x}{5}$ grows with $x$.`,
+  rows: [{ a: 3, b: 4, c: 5, d: 6 }, { a: 2, b: 5, c: 5, d: 6 }, { a: 4, b: 4, c: 5, d: 5 }, { a: 3, b: 5, c: 5, d: 5 }],
+  fixed: () => ({}),
+  free: [{ name: "x", values: [6, 7, 8, 10, 12, 15, 20, 30] }],
+  fits: () => [ge(wr("x"), num(6))],
+  facts: [
+    fact("tk-d-outlier:median", "dung",
+      R`Trung vị của mẫu bằng $5$.`,
+      R`The median is $5$.`,
+      (p) => R`Sắp xếp: $${p.a}, ${p.b}, ${p.c}, ${p.d}, x$ (vì $x \ge 6$). Số đứng giữa là $${p.c} = 5$.`,
+      (p) => R`Sorted: $${p.a}, ${p.b}, ${p.c}, ${p.d}, x$ (since $x \ge 6$). The middle value is $${p.c} = 5$.`,
+      // The third sorted value is c whenever x is at least every known value.
+      eq(par("c"), num(5))),
+    fact("tk-d-outlier:above4", "dung",
+      R`Số trung bình lớn hơn $4$.`,
+      R`The mean is greater than $4$.`,
+      () => R`Nhỏ nhất khi $x = 6$: $\bar x = \dfrac{24}{5} = 4{,}8 > 4$.`,
+      () => R`It is smallest at $x = 6$: $\bar x = \dfrac{24}{5} = 4.8 > 4$.`,
+      gt(mean5, num(4))),
+    fact("tk-d-outlier:range", "dung",
+      R`Khoảng biến thiên của mẫu là $x$ trừ đi số nhỏ nhất trong bốn số đã biết.`,
+      R`The range is $x$ minus the smallest of the four known values.`,
+      (p) => R`$x$ là giá trị lớn nhất và $${p.a}$ là giá trị nhỏ nhất, nên khoảng biến thiên là $x - ${p.a}$.`,
+      (p) => R`$x$ is the largest value and $${p.a}$ the smallest, so the range is $x - ${p.a}$.`,
+      ge(wr("x"), par("d"))),
+    fact("tk-d-outlier:median-moves", "sai",
+      R`Khi $x$ tăng thì trung vị tăng theo.`,
+      R`As $x$ grows, the median grows too.`,
+      () => R`Trung vị luôn là $5$: ví dụ $x = 6$ và $x = 30$ cùng cho trung vị $5$.`,
+      () => R`The median is always $5$: for example $x = 6$ and $x = 30$ both give median $5$.`,
+      never,
+      { counter: () => ({ x: 30 }) }),
+    fact("tk-d-outlier:three", "sai",
+      R`Số trung bình bằng $3$.`,
+      R`The mean is $3$.`,
+      () => R`Số trung bình ít nhất là $4{,}8$, ví dụ $x = 6$.`,
+      () => R`The mean is at least $4.8$, for example at $x = 6$.`,
+      eq(mean5, num(3)),
+      { counter: () => ({ x: 6 }) }),
+    fact("tk-d-outlier:mean-over-median", "thieu",
+      R`Số trung bình lớn hơn trung vị.`,
+      R`The mean is greater than the median.`,
+      () => R`$\dfrac{18 + x}{5} > 5 \iff x > 7$: đúng với $x = 20$, sai với $x = 6$.`,
+      () => R`$\dfrac{18 + x}{5} > 5 \iff x > 7$: true for $x = 20$, false for $x = 6$.`,
+      gt(mean5, num(5)),
+      { yes: () => ({ x: 20 }), no: () => ({ x: 6 }) }),
+    fact("tk-d-outlier:below6", "thieu",
+      R`Số trung bình nhỏ hơn $6$.`,
+      R`The mean is less than $6$.`,
+      () => R`$\dfrac{18 + x}{5} < 6 \iff x < 12$: đúng với $x = 6$, sai với $x = 20$.`,
+      () => R`$\dfrac{18 + x}{5} < 6 \iff x < 12$: true for $x = 6$, false for $x = 20$.`,
+      lt(mean5, num(6)),
+      { yes: () => ({ x: 6 }), no: () => ({ x: 20 }) }),
+    fact("tk-d-outlier:wide", "thieu",
+      R`Khoảng biến thiên lớn hơn $5$.`,
+      R`The range is greater than $5$.`,
+      (p) => R`Khoảng biến thiên là $x - ${p.a}$: lớn hơn $5$ khi $x = 20$, không lớn hơn $5$ khi $x = 6$.`,
+      (p) => R`The range is $x - ${p.a}$: more than $5$ at $x = 20$, not more than $5$ at $x = 6$.`,
+      gt(sub(wr("x"), par("a")), num(5)),
+      { yes: () => ({ x: 20 }), no: () => ({ x: 6 }) }),
+  ],
+};
+
+export const thongKeDssItems: readonly DssItem[] = [descriptive, scale, outlier];
 export const thongKeDssQuestions = publishAll(thongKeDssItems);
 export const thongKeDssVary = varyAll(thongKeDssItems);

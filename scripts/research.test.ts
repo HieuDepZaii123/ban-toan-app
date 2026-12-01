@@ -14,8 +14,8 @@ function assert(cond: boolean, message: string): void {
   if (!cond) fails.push(message);
 }
 
-assert(allStudies.length === 30, `expected 30 investigations, found ${allStudies.length}`);
-assert(studyBriefs.length === 30, "the notebook lists 30 investigations");
+assert(allStudies.length === 36, `expected 36 investigations, found ${allStudies.length}`);
+assert(studyBriefs.length === 36, "the notebook lists 36 investigations");
 
 for (const card of cards) {
   const found = allStudies.filter((study) => study.topic === card.id);

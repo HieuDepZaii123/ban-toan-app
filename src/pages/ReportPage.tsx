@@ -3,8 +3,8 @@ import { A } from "../lib/route.tsx";
 import { t } from "../lib/text.ts";
 import { PageFrame } from "../ui/PageFrame.tsx";
 import { useLang } from "../ui/useLang.ts";
-import { decodeReport, type Report } from "./report.ts";
-import { ReportView } from "./ReportView.tsx";
+import { decodeReport, type Report } from "../parent/report.ts";
+import { ReportView } from "../parent/ReportView.tsx";
 
 function fromHash(): Report | null {
   const code = new URLSearchParams(window.location.hash.slice(1)).get("r") ?? "";

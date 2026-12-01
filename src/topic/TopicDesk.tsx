@@ -7,8 +7,7 @@ import type { Vary } from "../content/vary/types.ts";
 import { A } from "../lib/route.tsx";
 import { useRoute } from "../lib/useRoute.ts";
 import { setLast, toggleThink, useSlice, EMPTY_THINK } from "../lib/store.ts";
-import { t } from "../lib/text.ts";
-import { fold } from "../lib/text.ts";
+import { matchesTerms, searchTerms, t } from "../lib/text.ts";
 import { MathText } from "../ui/MathText.tsx";
 import { SiteHeader } from "../ui/SiteHeader.tsx";
 import { SiteFooter } from "../ui/SiteFooter.tsx";
@@ -43,7 +42,7 @@ const ThongKeLab = lazy(() => import("../labs/ThongKeLab.tsx").then((mod) => ({ 
 
 type Loaded = { id: string; lesson: Lesson | null; questions: Question[]; vary: Vary[]; failed: boolean };
 
-const labs = {
+const labs: Partial<Record<CardId, ComponentType>> = {
   quadratic: QuadraticLab,
   ineq: IneqLab,
   exp: ExpLab,
@@ -59,7 +58,7 @@ const labs = {
   combo: ComboLab,
   probability: ProbabilityLab,
   "thong-ke": ThongKeLab,
-} satisfies Record<CardId, ComponentType>;
+};
 
 function isCardId(id: string): id is CardId {
   return Object.prototype.hasOwnProperty.call(labs, id);
@@ -108,16 +107,13 @@ export function TopicDesk({ id }: { id: string }) {
   const lesson = ready?.lesson ?? null;
   const questions = ready?.questions ?? [];
   const vary = ready?.vary ?? [];
-  const foldedQuery = fold(searchQuery.trim());
+  const terms = useMemo(() => searchTerms(searchQuery), [searchQuery]);
   const matches = useMemo(
     () =>
-      questions.filter((q) => {
-        const hay = fold(`${q.prompt} ${q.promptEn} ${q.hint} ${q.hintEn}`);
-        return foldedQuery === "" || hay.includes(foldedQuery);
-      }),
-    [questions, foldedQuery]
+      questions.filter((q) => matchesTerms(`${q.prompt} ${q.promptEn} ${q.hint} ${q.hintEn}`, terms)),
+    [questions, terms]
   );
-  const Lab = topic && isCardId(topic.id) ? labs[topic.id] : null;
+  const Lab = topic && isCardId(topic.id) ? labs[topic.id] ?? null : null;
 
   if (!topic) {
     return (
@@ -139,7 +135,7 @@ export function TopicDesk({ id }: { id: string }) {
           <div className="topic-bar">
             <div className="topic-title">
               <h1>{lang === "en" ? topic.titleEn : topic.title}</h1>
-              <span>{streamName(topic.stream, lang)} · {t(lang, "Lớp", "Grade")} {topic.grade}</span>
+              <span>{streamName(topic.stream, lang)} · {topic.grade === "university" ? t(lang, "Đại học", "University") : `${t(lang, "Lớp", "Grade")} ${topic.grade}`}</span>
             </div>
             <nav className="tabs" aria-label={t(lang, "Việc trên tờ", "Work on this sheet")}>
               {(["hoc", "lam", "so", "nc"] as const).map((item) => (

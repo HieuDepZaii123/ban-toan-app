@@ -29,8 +29,8 @@ const REASONS: { id: string; noVi: string; noEn: string; yesVi: string; yesEn: s
     id: "so-moi",
     noVi: "Không học vẹt đáp án,", noEn: "Don't memorise answers.",
     yesVi: "hãy hiểu vì sao nó đúng.", yesEn: "Know why they are right.",
-    bodyVi: "Mỗi lần làm lại là một bộ số mới và đáp án đúng đổi chỗ, nên không thể nhớ đáp án. Các lựa chọn sai là những lỗi hay gặp. Câu Đúng / Sai / Chưa đủ tập cho em xem đề đã cho đủ dữ kiện chưa.",
-    bodyEn: "Each try has new numbers and the right answer moves, so you cannot just remember it. The wrong choices are common mistakes. True / False / Not enough questions train you to check whether you have enough information.",
+    bodyVi: "Mỗi lần làm lại là một bộ số mới và đáp án đúng đổi chỗ, nên không thể nhớ đáp án. Các lựa chọn sai là những lỗi hay gặp. Câu Đúng / Sai / Chưa đủ / Không liên quan tập cho em xem đề đã cho đủ dữ kiện chưa, và mệnh đề có dùng dữ kiện của đề hay không.",
+    bodyEn: "Each try has new numbers and the right answer moves, so you cannot just remember it. The wrong choices are common mistakes. True / False / Not enough / Unrelated questions train you to check whether you have enough information, and whether a statement uses the problem's data at all.",
   },
   {
     // scripts/*: SymPy oracles run in CI on every change

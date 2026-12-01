@@ -58,8 +58,20 @@ export const captions = {
     "All 36 outcomes of two dice build the histogram of the sum. The bar at 7 is tallest, height 6.",
   ],
   "thong-ke": [
-    "Các điểm chạy trong hệ trục Oxy; đường gần nhất giữ ý nghĩa tương quan tuyến tính.",
-    "Points travel in the Oxy coordinate system; the closest line represents linear correlation.",
+    "Một giá trị chạy ra xa: số trung bình đi theo, vạch trung vị đứng yên.",
+    "One value runs far out: the mean follows it, the median line stays put.",
+  ],
+  "linear-algebra": [
+    "Ma trận biến đổi hình vuông đơn vị; định thức cho tỉ lệ diện tích.",
+    "A matrix transforms the unit square; the determinant gives the area scale.",
+  ],
+  "calculus-advanced": [
+    "Tổng riêng của chuỗi tiến gần giá trị hội tụ khi thêm số hạng.",
+    "Partial sums of a series approach the convergent value as terms are added.",
+  ],
+  "probability-advanced": [
+    "Đường cong chuẩn mô tả xác suất tập trung quanh trung bình.",
+    "The normal curve describes probability concentrated around the mean.",
   ],
 } satisfies Record<CardId, [string, string]>;
 
