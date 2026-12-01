@@ -70,7 +70,7 @@ export const lop09: GradeBook = {
           luyen(R`Tính $y=-x^2$ tại $x=5$.`, R`Tung độ bằng $-25$.`, [{ expr: "-(5**2)", expect: "-25" }], "Hệ số âm nên tung độ âm khi $x$ khác $0$. Bình phương $5$ bằng $25$."),
           luyen(R`Đỉnh của parabol $y=ax^2$ có tọa độ nào?`, R`Đỉnh là gốc $O(0;0)$.`, [{ expr: "0*0**2", expect: "0" }], "Công thức $y=ax^2$ không có hạng tử bậc nhất, nên trục đối xứng là trục tung và đỉnh nằm tại gốc."),
         ],
-        { titleEn: "The function $y=ax^2$" },
+        { titleEn: "The function $y=ax^2$", widget: "quadratic" },
       ),
       bai(
         "doi-xung",
@@ -90,7 +90,7 @@ export const lop09: GradeBook = {
           luyen(R`Tính $y=\frac{1}{2}x^2$ tại $x=6$.`, R`Tung độ bằng $18$.`, [{ expr: "Rational(1,2)*6**2", expect: "18" }], "Bình phương $6$ bằng $36$. Một nửa của $36$ bằng $18$."),
           luyen(R`Hệ số $a$ của $y=-3x^2$ cho giá trị lớn nhất hay nhỏ nhất tại đỉnh?`, R`Cho giá trị lớn nhất, và giá trị đó bằng $0$.`, [{ expr: "(-3)*0**2", expect: "0" }], "Hệ số âm làm parabol quay bề lõm xuống. Đỉnh là điểm cao nhất."),
         ],
-        { titleEn: "Symmetry of the graph of $y=ax^2$" },
+        { titleEn: "Symmetry of the graph of $y=ax^2$", widget: "quadratic" },
       ),
     ], "The function $y=ax^2$"),
     chuong("he-pt", "Hệ phương trình bậc nhất hai ẩn", [
@@ -158,7 +158,7 @@ export const lop09: GradeBook = {
           luyen(R`Tính $\Delta$ của $x^2+x+1=0$.`, R`Biệt thức bằng $-3$, nên $\Delta<0$ và phương trình vô nghiệm thực.`, [{ expr: "1**2-4*1*1", expect: "-3" }], "Bình phương hệ số bậc nhất trừ bốn lần tích hai hệ số còn lại. Kết quả âm nên không có nghiệm thực."),
           luyen(R`Phương trình $0\cdot x^2+2x-6=0$ có nghiệm nào?`, R`Vì hệ số bậc hai bằng $0$, đây là phương trình bậc nhất và nghiệm là $x=3$.`, [{ expr: "solve(2*x-6, x)[0]", expect: "3" }], "Công thức biệt thức không dùng khi $a=0$. Phương trình còn lại là bậc nhất một ẩn."),
         ],
-        { titleEn: "The discriminant and the three cases for roots" },
+        { titleEn: "The discriminant and the three cases for roots", widget: "quadratic" },
       ),
       bai(
         "viete",
@@ -181,7 +181,7 @@ export const lop09: GradeBook = {
           luyen(R`Cùng phương trình đó, tích hai nghiệm bằng bao nhiêu?`, R`Tích bằng $-4$.`, [{ expr: "solve(x**2+3*x-4, x)[0]*solve(x**2+3*x-4, x)[1]", expect: "-4" }], "Tích hai nghiệm bằng hạng tử tự do khi hệ số của $x^2$ bằng $1$."),
           luyen(R`Phương trình $2x^2-8x+6=0$ có tổng hai nghiệm bằng bao nhiêu?`, R`Tổng bằng $4$.`, [{ expr: "-(-8)/2", expect: "4" }], "Tổng bằng trừ hệ số bậc nhất, chia cho hệ số bậc hai. Mẫu $2$ khác $0$."),
         ],
-        { titleEn: "Vieta's theorem" },
+        { titleEn: "Vieta's theorem", widget: "quadratic" },
       ),
     ], "Quadratic equations"),
     chuong("bpt", "Bất phương trình bậc nhất một ẩn", [
