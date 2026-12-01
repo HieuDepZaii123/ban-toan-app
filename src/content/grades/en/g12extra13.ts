@@ -22,6 +22,7 @@ export const g12Extra13En: Record<string, LessonEn> = {
       [R`The sphere with centre $O$ and radius $5$ contains $M_0(3;\ 4;\ 0)$. The tangent plane at $M_0$ has the form $3x+4y+c=0$. Find $c$.`, R`We obtain $c=-25$.`, R`The tangent plane is $3(x-3)+4(y-4)=0$, so the constant equals $-9-16=-25$.`],
       [R`The sphere $x^2+y^2+z^2=4$ has two tangent planes parallel to $2x-y+2z+3=0$ of the form $2x-y+2z+D'=0$. Find the positive value of $D'$.`, R`We obtain $D'=6$.`, R`The distance from $O$ is $\frac{\left|D'\right|}{3}=2$, so $\left|D'\right|=6$.`],
       [R`Let $(S):\ x^2+y^2+z^2=9$ be a sphere. Decide whether each statement is true or false.`, R`Statements b and d are true, statements a and c are false.`, R`The planes $z=3$ and $2x+2y+z-9=0$ are at distance exactly $3$ from $O$ so they are tangent, while $x=4$ is at distance $4>3$ from $O$ and $x+y+z=3$ is at distance $\sqrt3<3$ from $O$, so they are not tangent.`, [], [R`The plane $x+y+z=3$ is tangent to $(S)$.`, R`The plane $2x+2y+z-9=0$ is tangent to $(S)$.`, R`The plane $x=4$ is tangent to $(S)$.`, R`The plane $z=3$ is tangent to $(S)$.`]],
+      [R`The sphere with centre $O$ and radius $3$ contains $M_0(1;\ 2;\ 2)$. The tangent plane at $M_0$ has the form $x+2y+2z+c=0$. Find $c$.`, R`We obtain $c=-9$.`, R`The tangent plane is $(x-1)+2(y-2)+2(z-2)=0$ so the constant equals $-1-4-4=-9$.`],
     ],
   },
   "ung-dung-oxyz-thuc-te": {

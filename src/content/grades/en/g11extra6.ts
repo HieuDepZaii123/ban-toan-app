@@ -23,6 +23,7 @@ export const g11Extra6En: Record<string, LessonEn> = {
       [R`Let $S.ABC$ with $M$, $N$, $P$ on $SA$, $SB$, $SC$ and $\frac{SM}{SA}=\frac13$, $\frac{SN}{SB}=\frac12$, $\frac{SP}{SC}=\frac15$. Find $\frac{V_{S.MNP}}{V_{S.ABC}}$.`, R`The ratio equals $\frac{1}{30}$.`, R`Multiply the three edge ratios: $\frac13\cdot\frac12\cdot\frac15=\frac{1}{30}$.`],
       [R`With the points above and $V_{S.ABC}=60$, find $V_{S.MNP}$.`, R`The volume equals $2$.`, R`We have $V_{S.MNP}=60\cdot\frac1{30}=2$.`],
       [R`In the second example, what is the ratio of the volume of the part containing the apex $S$ to that of the other part?`, R`The ratio is $3:5$.`, R`The part containing $S$ takes $\frac38$ of the volume and the other part takes $\frac58$, so the ratio is $3:5$.`, [], [R`$3:5$`, R`$1:1$`, R`$1:3$`]],
+      [R`The pyramid $S.ABC$ has volume $48$. The points $M$, $N$, $P$ lie on $SA$, $SB$, $SC$ with $\frac{SM}{SA}=\frac12$, $\frac{SN}{SB}=\frac13$, $\frac{SP}{SC}=\frac14$. Find $V_{S.MNP}$.`, R`The volume equals $2$.`, R`The volume ratio is $\frac12\cdot\frac13\cdot\frac14=\frac1{24}$ so $V_{S.MNP}=\frac{48}{24}=2$.`],
     ],
   },
 };

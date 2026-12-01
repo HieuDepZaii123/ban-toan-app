@@ -22,6 +22,7 @@ export const g12Extra9En: Record<string, LessonEn> = {
       [R`Find the distance from the origin $O$ to the plane $2x-2y+z-6=0$.`, R`The distance equals $2$.`, R`We have $\frac{\left|-6\right|}{\sqrt{4+4+1}}=\frac63=2$.`],
       [R`Find the distance between the planes $2x+2y-z+3=0$ and $2x+2y-z-6=0$.`, R`The distance equals $3$.`, R`The planes have the same normal, so the distance is $\frac{\left|3+6\right|}{3}=3$.`],
       [R`Let $(P):\ x+2y+2z-6=0$. Decide whether each statement is true or false.`, R`Statements a, b and c are true, statement d is false.`, R`The distance from $O$ is $\frac63=2$, from $M(1;\ 1;\ 1)$ it is $\frac{1}{3}$, between the two parallel planes it is $\frac{\left|-6-3\right|}{3}=3$ and not $1$, and the new constant $D'$ satisfies $\left|D'+6\right|=9$, which has exactly two values.`, [], [R`The distance from $M(1;\ 1;\ 1)$ to $(P)$ equals $\frac13$.`, R`The distance from the origin $O$ to $(P)$ equals $2$.`, R`There are exactly two planes parallel to $(P)$ at distance $3$ from $(P)$.`, R`The distance between $(P)$ and $(Q):\ x+2y+2z+3=0$ equals $1$.`]],
+      [R`Find the distance from $M(1;\ 1;\ 1)$ to the line through $O$ with direction vector $(0;\ 0;\ 1)$.`, R`The distance equals $\sqrt2$.`, R`The projection of $M$ onto the line is $(0;\ 0;\ 1)$ so the distance equals $\sqrt{1+1}=\sqrt2$.`],
     ],
   },
   "cuc-tri-hieu-oxyz": {

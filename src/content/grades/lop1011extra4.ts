@@ -28,6 +28,7 @@ export const lop10DuongTronNC: GradeChapter = chuong("duong-tron-nc", "Đường
       luyen(R`Tính khoảng cách từ $I(2;\ 1)$ đến đường thẳng $4x-3y+5=0$.`, R`Khoảng cách bằng $2$.`, [{ expr: "Abs(4*2-3*1+5)/sqrt(16+9)", expect: "2" }], R`Ta có $\frac{\left|8-3+5\right|}{\sqrt{16+9}}=\frac{10}{5}=2$.`),
       { ...luyen(R`Đường tròn $x^2+y^2=9$ và đường thẳng $x+y-6=0$ có bao nhiêu điểm chung?`, R`Không có điểm chung nào.`, [{ expr: "6/sqrt(2)", expect: "3*sqrt(2)" }], R`Khoảng cách từ tâm là $\frac{6}{\sqrt2}=3\sqrt2$, lớn hơn bán kính $3$.`), ask: { kind: "choice", options: ["$0$ điểm.", "$1$ điểm.", "$2$ điểm."], correct: 0 } },
       luyen(R`Đường thẳng $x=3$ cắt đường tròn $x^2+y^2=25$ tại hai điểm. Tính độ dài dây cung.`, R`Dây cung dài $8$.`, [{ expr: "2*sqrt(25-9)", expect: "8" }], R`Khoảng cách từ tâm là $3$ nên dây cung dài $2\sqrt{25-9}=8$.`),
+      luyen(R`Đường thẳng $3x-4y+m=0$ với $m>0$ tiếp xúc với đường tròn $x^2+y^2=4$. Tìm $m$.`, R`Giá trị cần tìm là $m=10$.`, [{ expr: "2*5", expect: "10" }], R`Khoảng cách từ tâm là $\frac{m}{5}=2$ nên $m=10$.`),
     ],
     { topicId: "analytic" }),
   bai("tiep-tuyen-tron", "Tiếp tuyến của đường tròn",
@@ -52,6 +53,7 @@ export const lop10DuongTronNC: GradeChapter = chuong("duong-tron-nc", "Đường
       luyen(R`Tiếp tuyến của $x^2+y^2=25$ tại $M_0(3;\ 4)$ có hệ số của $x$ bằng $3$, hệ số của $y$ bằng $4$ và hằng số $c$. Tìm $c$.`, R`Giá trị cần tìm là $c=-25$.`, [{ expr: "-(3*3+4*4)", expect: "-25" }], R`Phương trình là $3(x-3)+4(y-4)=0$ nên hằng số là $-9-16=-25$.`),
       luyen(R`Tiếp tuyến của $x^2+y^2=4$ song song với đường $x+y=0$ có dạng $x+y+c=0$. Tìm giá trị dương của $c$.`, R`Giá trị cần tìm là $c=2\sqrt2$.`, [{ expr: "sqrt(2)*2", expect: "2*sqrt(2)" }], R`Cần $\frac{\left|c\right|}{\sqrt2}=2$ nên $\left|c\right|=2\sqrt2$.`),
       { ...luyen(R`Từ $A(5;\ 0)$ kẻ được bao nhiêu tiếp tuyến đến đường tròn $x^2+y^2=9$?`, R`Kẻ được hai tiếp tuyến.`, [{ expr: "5**2+0-9", expect: "16" }], R`Vì $OA^2-R^2=25-9=16>0$ nên $A$ nằm ngoài đường tròn và có hai tiếp tuyến.`), ask: { kind: "choice", options: ["$0$ tiếp tuyến.", "$1$ tiếp tuyến.", "$2$ tiếp tuyến."], correct: 2 } },
+      luyen(R`Từ điểm $A(0;\ 5)$ kẻ các tiếp tuyến đến đường tròn $x^2+y^2=9$. Tính độ dài đoạn tiếp tuyến từ $A$ đến tiếp điểm.`, R`Độ dài bằng $4$.`, [{ expr: "sqrt(25-9)", expect: "4" }], R`Tam giác $OAT$ vuông tại tiếp điểm $T$ nên $AT=\sqrt{OA^2-R^2}=\sqrt{25-9}=4$.`),
     ],
     { topicId: "analytic" }),
   bai("hai-duong-tron", "Vị trí tương đối của hai đường tròn",
@@ -77,6 +79,7 @@ export const lop10DuongTronNC: GradeChapter = chuong("duong-tron-nc", "Đường
       luyen(R`Tính khoảng cách hai tâm của $(x-1)^2+y^2=1$ và $(x+2)^2+y^2=4$.`, R`Khoảng cách bằng $3$.`, [{ expr: "sqrt((1-(-2))**2+0)", expect: "3" }], R`Tâm là $(1;\ 0)$ và $(-2;\ 0)$ nên khoảng cách bằng $\left|1+2\right|=3$.`),
       { ...luyen(R`Đường tròn tâm $O$ bán kính $5$ và đường tròn tâm $(3;\ 0)$ bán kính $2$ có vị trí tương đối nào?`, R`Hai đường tròn tiếp xúc trong.`, [{ expr: "sqrt((3-0)**2+0**2)", expect: "3" }], R`Khoảng cách hai tâm bằng $3$ và $R-R'=5-2=3$ nên chúng tiếp xúc trong.`), ask: { kind: "choice", options: ["Tiếp xúc ngoài.", "Tiếp xúc trong.", "Cắt nhau tại hai điểm."], correct: 1 } },
       luyen(R`Hai đường tròn $x^2+y^2=25$ và $x^2+(y-6)^2=25$ cắt nhau. Tính độ dài dây chung.`, R`Dây chung dài $8$.`, [{ expr: "2*sqrt(25-9)", expect: "8" }], R`Trừ vế được $12y-36=0$ nên $y=3$ và $x^2=16$, do đó dây chung dài $2\cdot4=8$.`),
+      luyen(R`Đường tròn $x^2+y^2=1$ và đường tròn $(x-3)^2+y^2=r^2$ với $r>0$ tiếp xúc ngoài. Tìm $r$.`, R`Giá trị cần tìm là $r=2$.`, [{ expr: "sqrt(9)-1", expect: "2" }], R`Khoảng cách hai tâm là $3$ và bằng tổng bán kính $1+r$, nên $r=2$.`),
     ],
     { topicId: "analytic" }),
 ]);

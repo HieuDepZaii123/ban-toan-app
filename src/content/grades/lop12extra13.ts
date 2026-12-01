@@ -26,6 +26,7 @@ export const tiepDienCau: GradeLesson = bai("tiep-dien-cau", "Tiếp diện củ
     luyen(R`Mặt cầu tâm $O$ bán kính $5$ và $M_0(3;\ 4;\ 0)$ thuộc mặt cầu. Tiếp diện tại $M_0$ có dạng $3x+4y+c=0$. Tìm $c$.`, R`Giá trị cần tìm là $c=-25$.`, [{ expr: "-(3*3+4*4)", expect: "-25" }], R`Tiếp diện là $3(x-3)+4(y-4)=0$ nên hằng số bằng $-9-16=-25$.`),
     luyen(R`Mặt cầu $x^2+y^2+z^2=4$ có hai tiếp diện song song với $2x-y+2z+3=0$ dạng $2x-y+2z+D'=0$. Tìm giá trị dương của $D'$.`, R`Giá trị cần tìm là $D'=6$.`, [{ expr: "2*sqrt(4+1+4)", expect: "6" }], R`Khoảng cách từ $O$ là $\frac{\left|D'\right|}{3}=2$ nên $\left|D'\right|=6$.`),
     { ...luyen(R`Cho mặt cầu $(S):\ x^2+y^2+z^2=9$. Xét tính đúng sai của từng ý.`, R`Ý a sai, ý b đúng, ý c sai, ý d đúng.`, [{ expr: "9/sqrt(4+4+1)", expect: "3" }], R`Mặt phẳng $z=3$ và $2x+2y+z-9=0$ cách $O$ đúng $3$ nên tiếp xúc, còn $x=4$ cách $O$ là $4>3$ và $x+y+z=3$ cách $O$ là $\sqrt3<3$ nên không tiếp xúc.`), ask: { kind: "truefalse", statements: [R`Mặt phẳng $x+y+z=3$ tiếp xúc với $(S)$.`, R`Mặt phẳng $2x+2y+z-9=0$ tiếp xúc với $(S)$.`, R`Mặt phẳng $x=4$ tiếp xúc với $(S)$.`, R`Mặt phẳng $z=3$ tiếp xúc với $(S)$.`], truth: [false, true, false, true] } },
+    luyen(R`Mặt cầu tâm $O$ bán kính $3$ chứa $M_0(1;\ 2;\ 2)$. Tiếp diện tại $M_0$ có dạng $x+2y+2z+c=0$. Tìm $c$.`, R`Giá trị cần tìm là $c=-9$.`, [{ expr: "-(1+2*2+2*2)", expect: "-9" }], R`Tiếp diện là $(x-1)+2(y-2)+2(z-2)=0$ nên hằng số bằng $-1-4-4=-9$.`),
   ],
   { topicId: "analytic" });
 

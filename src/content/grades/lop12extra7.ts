@@ -55,6 +55,7 @@ export const lop12DtOxyzNC: GradeChapter = chuong("dt-oxyz-nc", "Đường thẳ
       luyen(R`Hai đường $d:\ x=t,\ y=1+t,\ z=2t$ và $d':\ x=2+s,\ y=3-s,\ z=4+s$ cắt nhau. Tìm hoành độ giao điểm.`, R`Hoành độ giao điểm bằng $2$.`, [{ expr: "2+solve(1+(2+x)-(3-x), x)[0]", expect: "2" }], R`Từ $t=2+s$ và $1+t=3-s$ ta được $s=0$ và $t=2$, nên hoành độ bằng $2$.`),
       luyen(R`Hai đường $d:\ x=1+t,\ y=t,\ z=m$ và $d':\ x=1+s,\ y=2-s,\ z=1+s$ cắt nhau. Tìm $m$.`, R`Giá trị cần tìm là $m=2$.`, [{ expr: "solve(m-(1+1), m)[0]", expect: "2" }], R`Từ $t=s$ và $t=2-s$ ta được $s=1$, rồi $z=1+1=2$ nên $m=2$.`),
       luyen(R`Hai đường $d:\ x=2t,\ y=1+t,\ z=3$ và $d':\ x=1+s,\ y=2s,\ z=3$ cắt nhau. Tìm $t$ của giao điểm.`, R`Giá trị cần tìm là $t=1$.`, [{ expr: "solve(2*(2*x-1)-1-x, x)[0]", expect: "1" }], R`Từ $2t=1+s$ và $1+t=2s$ ta được $s=2t-1$ rồi $3t=3$, nên $t=1$.`),
+      luyen(R`Hai đường $d:\ x=t;\ y=2t;\ z=3$ và $d':\ x=s;\ y=s+1;\ z=3$ cắt nhau tại $M$. Tìm hoành độ của $M$.`, R`Hoành độ của $M$ bằng $1$.`, [{ expr: "solve(2*x-x-1, x)[0]", expect: "1" }], R`Từ $t=s$ và $2t=s+1$ ta được $t=1$, nên $M(1;\ 2;\ 3)$ có hoành độ $1$.`),
     ],
     { topicId: "analytic" }),
   bai("duong-cat-hai-dt", "Đường thẳng cắt hai đường cho trước và đường vuông góc chung",
@@ -107,6 +108,7 @@ export const lop12DtOxyzNC: GradeChapter = chuong("dt-oxyz-nc", "Đường thẳ
       luyen(R`Mặt phẳng $(P):\ z-3=0$ có pháp tuyến $(0;\ 0;\ 1)$ và đường $d$ có chỉ phương $(1;\ 2;\ 1)$. Chỉ phương của đường nằm trong $(P)$ và vuông góc $d$ có dạng $(a;\ 1;\ 0)$. Tìm $a$.`, R`Giá trị cần tìm là $a=-2$.`, [{ expr: "Matrix([0,0,1]).cross(Matrix([1,2,1]))[0]", expect: "-2" }], R`Tích có hướng $\left[(0;\ 0;\ 1);(1;\ 2;\ 1)\right]=(-2;\ 1;\ 0)$ nên $a=-2$.`),
       luyen(R`Đường $d:\ x=2t,\ y=1+t,\ z=3-t$ cắt $(P):\ x+y+z-6=0$. Tìm $t$ của giao điểm.`, R`Giá trị cần tìm là $t=1$.`, [{ expr: "solve(2*x+1+x+3-x-6, x)[0]", expect: "1" }], R`Thay vào được $2t+4-6=0$, nên $t=1$ và giao điểm là $(2;\ 2;\ 2)$.`),
       luyen(R`Mặt phẳng $(Q)$ chứa $d$ có chỉ phương $(1;\ 0;\ 1)$ và vuông góc với $(P)$ có pháp tuyến $(0;\ 1;\ 0)$. Tìm thành phần thứ ba của pháp tuyến $\left[\vec u,\vec n\right]$.`, R`Thành phần thứ ba bằng $1$.`, [{ expr: "Matrix([1,0,1]).cross(Matrix([0,1,0]))[2]", expect: "1" }], R`Tích có hướng $\left[(1;\ 0;\ 1);(0;\ 1;\ 0)\right]=(-1;\ 0;\ 1)$ nên thành phần thứ ba bằng $1$.`),
+      luyen(R`Đường thẳng $d$ qua $A(1;\ 2;\ 3)$ với chỉ phương $(1;\ 1;\ -1)$ cắt mặt phẳng $z=0$ tại điểm ứng với $t=3$. Tìm tung độ giao điểm.`, R`Tung độ giao điểm bằng $5$.`, [{ expr: "2+1*3", expect: "5" }], R`Phương trình có $y=2+t$ nên với $t=3$ ta được $y=5$, và cao độ $z=3-3=0$ khớp.`),
     ],
     { topicId: "analytic" }),
 ]);

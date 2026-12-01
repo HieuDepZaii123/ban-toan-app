@@ -54,6 +54,7 @@ export const dienTichHeron: GradeLesson = bai("dien-tich-heron", "Diện tích t
     luyen(R`Tính diện tích tam giác có ba cạnh $6$, $8$, $10$ bằng công thức Heron.`, R`Diện tích bằng $24$.`, [{ expr: "sqrt(12*6*4*2)", expect: "24" }], R`Nửa chu vi $p=12$ nên $S=\sqrt{12\cdot6\cdot4\cdot2}=24$.`),
     luyen(R`Tính bán kính đường tròn nội tiếp tam giác có ba cạnh $6$, $8$, $10$.`, R`Bán kính bằng $2$.`, [{ expr: "24/12", expect: "2" }], R`Ta có $r=\frac{S}{p}=\frac{24}{12}=2$.`),
     luyen(R`Tính bán kính đường tròn ngoại tiếp tam giác có ba cạnh $6$, $8$, $10$.`, R`Bán kính bằng $5$.`, [{ expr: "6*8*10/(4*24)", expect: "5" }], R`Ta có $R=\frac{abc}{4S}=\frac{480}{96}=5$.`),
+    luyen(R`Tam giác có ba cạnh $5$, $12$, $13$. Tính bán kính đường tròn nội tiếp.`, R`Bán kính bằng $2$.`, [{ expr: "30/15", expect: "2" }], R`Diện tích là $\frac12\cdot5\cdot12=30$ và nửa chu vi là $15$ nên $r=\frac{30}{15}=2$.`),
   ],
   { topicId: "triangle" });
 
@@ -80,5 +81,6 @@ export const bptThamSo: GradeLesson = bai("bpt-tham-so", "Bất phương trình 
     luyen(R`Ngưỡng của $m$ để $x^2+4x+m>0$ đúng với mọi $x$ là bao nhiêu?`, R`Ngưỡng của $m$ là $4$, và cần $m>4$.`, [{ expr: "solve(16-4*x, x)[0]", expect: "4" }], R`Ta có $\Delta=16-4m<0$ nên $m>4$.`),
     luyen(R`Tìm giá trị lớn nhất của $m$ để $-x^2+2x+m\le0$ đúng với mọi $x$.`, R`Giá trị lớn nhất là $m=-1$.`, [{ expr: "solve(4+4*x, x)[0]", expect: "-1" }], R`Ta có $a=-1<0$ và $\Delta=4+4m\le0$, nên $m\le-1$.`),
     { ...luyen(R`Điều kiện của $m$ để $mx^2+2x+1>0$ đúng với mọi $x$ là gì?`, R`Điều kiện là $m>1$.`, [{ expr: "solve(4-4*x, x)[0]", expect: "1" }], R`Với $m=0$ bất phương trình là $2x+1>0$, không đúng với mọi $x$. Cần $m>0$ và $\Delta=4-4m<0$, nên $m>1$; với $m=1$ ta có $(x+1)^2$ bằng $0$ tại $x=-1$ nên loại.`), ask: { kind: "choice", options: [R`$m>1$`, R`$m<1$`, R`$m\ge1$`], correct: 0 } },
+    luyen(R`Có bao nhiêu số nguyên $m$ để $x^2-2mx+4>0$ đúng với mọi $x$?`, R`Có $3$ số nguyên là $-1$, $0$, $1$.`, [{ expr: "2*2-1", expect: "3" }], R`Cần $\Delta'=m^2-4<0$ nên $-2<m<2$, và các số nguyên trong khoảng đó là $-1$, $0$, $1$.`),
   ],
   { topicId: "quadratic" });

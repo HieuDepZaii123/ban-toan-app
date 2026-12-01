@@ -45,6 +45,7 @@ export const g10Extra6En: Record<string, LessonEn> = {
       [R`Find the area of the triangle with sides $6$, $8$, $10$ by Heron's formula.`, R`The area equals $24$.`, R`The semi-perimeter is $p=12$ so $S=\sqrt{12\cdot6\cdot4\cdot2}=24$.`],
       [R`Find the inradius of the triangle with sides $6$, $8$, $10$.`, R`The inradius equals $2$.`, R`We have $r=\frac{S}{p}=\frac{24}{12}=2$.`],
       [R`Find the circumradius of the triangle with sides $6$, $8$, $10$.`, R`The circumradius equals $5$.`, R`We have $R=\frac{abc}{4S}=\frac{480}{96}=5$.`],
+      [R`A triangle has sides $5$, $12$, $13$. Find the inradius.`, R`The inradius equals $2$.`, R`The area is $\frac12\cdot5\cdot12=30$ and the semi-perimeter is $15$ so $r=\frac{30}{15}=2$.`],
     ],
   },
   "bpt-tham-so": {
@@ -66,6 +67,7 @@ export const g10Extra6En: Record<string, LessonEn> = {
       [R`What is the threshold of $m$ for $x^2+4x+m>0$ to hold for every $x$?`, R`The threshold of $m$ is $4$, and we need $m>4$.`, R`We have $\Delta=16-4m<0$, so $m>4$.`],
       [R`Find the largest value of $m$ for which $-x^2+2x+m\le0$ holds for every $x$.`, R`The largest value is $m=-1$.`, R`We have $a=-1<0$ and $\Delta=4+4m\le0$, so $m\le-1$.`],
       [R`What is the condition on $m$ for $mx^2+2x+1>0$ to hold for every $x$?`, R`The condition is $m>1$.`, R`For $m=0$ the inequality is $2x+1>0$, which does not hold for every $x$. We need $m>0$ and $\Delta=4-4m<0$, so $m>1$; for $m=1$ the expression $(x+1)^2$ equals $0$ at $x=-1$, so we reject it.`, [], [R`$m>1$`, R`$m<1$`, R`$m\ge1$`]],
+      [R`How many integers $m$ make $x^2-2mx+4>0$ hold for every $x$?`, R`There are $3$ integers: $-1$, $0$, $1$.`, R`We need $\Delta'=m^2-4<0$ so $-2<m<2$, and the integers in that interval are $-1$, $0$, $1$.`],
     ],
   },
 };

@@ -23,6 +23,7 @@ export const g10Extra5En: Record<string, LessonEn> = {
       [R`Find the distance from $I(2;\ 1)$ to the line $4x-3y+5=0$.`, R`The distance equals $2$.`, R`We have $\frac{\left|8-3+5\right|}{\sqrt{16+9}}=\frac{10}{5}=2$.`],
       [R`How many points do the circle $x^2+y^2=9$ and the line $x+y-6=0$ have in common?`, R`They have no common point.`, R`The distance from the centre is $\frac{6}{\sqrt2}=3\sqrt2$, which is larger than the radius $3$.`, [], [R`$0$ points.`, R`$1$ point.`, R`$2$ points.`]],
       [R`The line $x=3$ meets the circle $x^2+y^2=25$ at two points. Find the chord length.`, R`The chord has length $8$.`, R`The distance from the centre is $3$, so the chord has length $2\sqrt{25-9}=8$.`],
+      [R`The line $3x-4y+m=0$ with $m>0$ is tangent to the circle $x^2+y^2=4$. Find $m$.`, R`We obtain $m=10$.`, R`The distance from the centre is $\frac{m}{5}=2$ so $m=10$.`],
     ],
   },
   "tiep-tuyen-tron": {
@@ -43,6 +44,7 @@ export const g10Extra5En: Record<string, LessonEn> = {
       [R`The tangent to $x^2+y^2=25$ at $M_0(3;\ 4)$ has coefficient $3$ for $x$, coefficient $4$ for $y$ and constant $c$. Find $c$.`, R`We obtain $c=-25$.`, R`The equation is $3(x-3)+4(y-4)=0$, so the constant is $-9-16=-25$.`],
       [R`A tangent of $x^2+y^2=4$ parallel to the line $x+y=0$ has the form $x+y+c=0$. Find the positive value of $c$.`, R`We obtain $c=2\sqrt2$.`, R`We need $\frac{\left|c\right|}{\sqrt2}=2$, so $\left|c\right|=2\sqrt2$.`],
       [R`How many tangents can be drawn from $A(5;\ 0)$ to the circle $x^2+y^2=9$?`, R`Two tangents can be drawn.`, R`Since $OA^2-R^2=25-9=16>0$, the point $A$ lies outside the circle and there are two tangents.`, [], [R`$0$ tangents.`, R`$1$ tangent.`, R`$2$ tangents.`]],
+      [R`From the point $A(0;\ 5)$ tangents are drawn to the circle $x^2+y^2=9$. Find the length of the tangent segment from $A$ to the point of contact.`, R`The length equals $4$.`, R`The triangle $OAT$ is right-angled at the point of contact $T$ so $AT=\sqrt{OA^2-R^2}=\sqrt{25-9}=4$.`],
     ],
   },
   "hai-duong-tron": {
@@ -64,6 +66,7 @@ export const g10Extra5En: Record<string, LessonEn> = {
       [R`Find the distance between the centres of $(x-1)^2+y^2=1$ and $(x+2)^2+y^2=4$.`, R`The distance equals $3$.`, R`The centres are $(1;\ 0)$ and $(-2;\ 0)$, so the distance equals $\left|1+2\right|=3$.`],
       [R`What is the relative position of the circle with centre $O$ and radius $5$ and the circle with centre $(3;\ 0)$ and radius $2$?`, R`The circles are internally tangent.`, R`The distance between the centres is $3$ and $R-R'=5-2=3$, so they are internally tangent.`, [], [R`Externally tangent.`, R`Internally tangent.`, R`Meeting at two points.`]],
       [R`The circles $x^2+y^2=25$ and $x^2+(y-6)^2=25$ meet. Find the length of the common chord.`, R`The common chord has length $8$.`, R`Subtracting gives $12y-36=0$ so $y=3$ and $x^2=16$, hence the common chord has length $2\cdot4=8$.`],
+      [R`The circle $x^2+y^2=1$ and the circle $(x-3)^2+y^2=r^2$ with $r>0$ are externally tangent. Find $r$.`, R`We obtain $r=2$.`, R`The distance between the centres is $3$ and equals the sum of the radii $1+r$, so $r=2$.`],
     ],
   },
 };

@@ -23,6 +23,7 @@ export const g10Extra4En: Record<string, LessonEn> = {
       [R`What is the focal length of the ellipse $\frac{x^2}{16}+\frac{y^2}{7}=1$?`, R`The focal length is $6$.`, R`We have $c^2=16-7=9$, so $c=3$ and the focal length is $2c=6$.`],
       [R`An ellipse has $a=5$ and eccentricity $e=\frac35$. Find $b$.`, R`We obtain $b=4$.`, R`From $c=ae=3$ we get $b^2=a^2-c^2=25-9=16$, so $b=4$.`],
       [R`On which axis do the foci of the ellipse $\frac{x^2}{9}+\frac{y^2}{16}=1$ lie?`, R`The foci lie on the vertical axis.`, R`The larger denominator $16$ lies under $y^2$, so the major axis and both foci lie on the vertical axis, with $c^2=16-9=7$.`, [], ["The horizontal axis.", "The vertical axis.", "Both axes."]],
+      [R`An ellipse has focal length $6$ and eccentricity $e=\frac35$. Find the length of the major axis.`, R`The major axis has length $10$.`, R`We have $c=3$ so $a=\frac{c}{e}=5$ and the major axis has length $2a=10$.`],
     ],
   },
   "hypebol-tieu-diem": {
@@ -65,6 +66,7 @@ export const g10Extra4En: Record<string, LessonEn> = {
       [R`What is the abscissa of the focus of the parabola $y^2=20x$?`, R`The abscissa is $5$.`, R`From $2p=20$ we get $p=10$ and the abscissa of the focus is $\frac{p}{2}=5$.`],
       [R`The point $M$ lies on the parabola $y^2=8x$ and has abscissa $6$. Find the distance from $M$ to the focus.`, R`The distance is $8$.`, R`We have $p=4$, so $MF=x_M+\frac{p}{2}=6+2=8$.`],
       [R`What is the focus of the parabola $x^2=8y$?`, R`The focus is $F(0;\ 2)$.`, R`From $2p=8$ we get $p=4$ and the focus lies on the vertical axis at $\left(0;\ \frac{p}{2}\right)=(0;\ 2)$.`, [], [R`$F(2;\ 0)$`, R`$F(0;\ 2)$`, R`$F(0;\ 4)$`]],
+      [R`A point $M$ of the parabola $y^2=12x$ has $MF=9$. Find the abscissa of $M$.`, R`The abscissa of $M$ equals $6$.`, R`We have $p=6$ so $MF=x_M+\frac p2=x_M+3=9$ and $x_M=6$.`],
     ],
   },
   "lap-pt-conic": {
@@ -85,6 +87,7 @@ export const g10Extra4En: Record<string, LessonEn> = {
       [R`An ellipse has major axis of length $10$ and focal length $6$. Find $b^2$.`, R`We obtain $b^2=16$.`, R`We have $2a=10$ so $a=5$, and $2c=6$ so $c=3$, which gives $b^2=25-9=16$.`],
       [R`A hyperbola has focal length $10$ and $a=3$. Find $b$.`, R`We obtain $b=4$.`, R`We have $c=5$ so $b^2=c^2-a^2=25-9=16$ and $b=4$.`],
       [R`What is the equation of the parabola with vertex $O$ and focus $F(3;\ 0)$?`, R`The equation is $y^2=12x$.`, R`From $\frac{p}{2}=3$ we get $p=6$ so $y^2=2px=12x$.`, [], [R`$y^2=6x$`, R`$y^2=12x$`, R`$y^2=3x$`]],
+      [R`An ellipse has foci $(\pm4;\ 0)$ and passes through the point $(0;\ 3)$. Find $a^2$.`, R`We obtain $a^2=25$.`, R`The point $(0;\ 3)$ gives $b=3$, and $a^2=b^2+c^2=9+16=25$.`],
     ],
   },
 };

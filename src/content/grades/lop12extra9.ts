@@ -26,6 +26,7 @@ export const kcDiemOxyz: GradeLesson = bai("kc-diem-oxyz", "Khoảng cách trong
     luyen(R`Tính khoảng cách từ gốc $O$ đến mặt phẳng $2x-2y+z-6=0$.`, R`Khoảng cách bằng $2$.`, [{ expr: "6/sqrt(4+4+1)", expect: "2" }], R`Ta có $\frac{\left|-6\right|}{\sqrt{4+4+1}}=\frac63=2$.`),
     luyen(R`Tính khoảng cách giữa hai mặt phẳng $2x+2y-z+3=0$ và $2x+2y-z-6=0$.`, R`Khoảng cách bằng $3$.`, [{ expr: "Abs(3-(-6))/sqrt(4+4+1)", expect: "3" }], R`Hai mặt có cùng pháp tuyến nên khoảng cách là $\frac{\left|3+6\right|}{3}=3$.`),
     { ...luyen(R`Cho $(P):\ x+2y+2z-6=0$. Xét tính đúng sai của từng ý.`, R`Ý a đúng, ý b đúng, ý c đúng, ý d sai.`, [{ expr: "6/sqrt(1+4+4)", expect: "2" }], R`Khoảng cách từ $O$ là $\frac63=2$, từ $M(1;\ 1;\ 1)$ là $\frac{1}{3}$, giữa hai mặt song song là $\frac{\left|-6-3\right|}{3}=3$ chứ không phải $1$, và hằng số mới $D'$ thỏa $\left|D'+6\right|=9$ cho đúng hai giá trị.`), ask: { kind: "truefalse", statements: [R`Khoảng cách từ $M(1;\ 1;\ 1)$ đến $(P)$ bằng $\frac13$.`, R`Khoảng cách từ gốc $O$ đến $(P)$ bằng $2$.`, R`Có đúng hai mặt phẳng song song với $(P)$ và cách $(P)$ một khoảng bằng $3$.`, R`Khoảng cách giữa $(P)$ và $(Q):\ x+2y+2z+3=0$ bằng $1$.`], truth: [true, true, true, false] } },
+    luyen(R`Tính khoảng cách từ $M(1;\ 1;\ 1)$ đến đường thẳng qua $O$ với chỉ phương $(0;\ 0;\ 1)$.`, R`Khoảng cách bằng $\sqrt2$.`, [{ expr: "sqrt(1+1)", expect: "sqrt(2)" }], R`Hình chiếu của $M$ lên đường thẳng là $(0;\ 0;\ 1)$ nên khoảng cách bằng $\sqrt{1+1}=\sqrt2$.`),
   ],
   { topicId: "analytic" });
 

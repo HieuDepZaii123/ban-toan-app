@@ -23,6 +23,7 @@ export const g12Extra11En: Record<string, LessonEn> = {
       [R`A plane $(P)$ at distance $5$ from the centre of a sphere of radius $13$. Find the radius of the circle of intersection.`, R`The radius equals $12$.`, R`We have $r=\sqrt{13^2-5^2}=\sqrt{144}=12$.`],
       [R`A line at distance $6$ from the centre of a sphere of radius $10$ meets the sphere. Find the length of the chord.`, R`The chord has length $16$.`, R`We have $2\sqrt{10^2-6^2}=2\cdot8=16$.`],
       [R`Let $(S):\ x^2+y^2+z^2=25$. Decide whether each statement is true or false.`, R`Statements b, c and d are true, statement a is false.`, R`The planes $z=3$ and $z=-3$ cut in circles of radius $\sqrt{25-9}=4$ with centre $(0;\ 0;\ 3)$, while the plane $z=5$ is tangent so the intersection is a single point and not a circle of radius $5$.`, [], [R`The plane $z=5$ meets $(S)$ in a circle of radius $5$.`, R`The plane $z=3$ meets $(S)$ in a circle of radius $4$.`, R`The plane $z=-3$ meets $(S)$ in a circle of radius $4$.`, R`The centre of the circle of intersection with the plane $z=3$ is $(0;\ 0;\ 3)$.`]],
+      [R`A plane is at distance $3$ from the centre of a sphere of radius $5$. The area of the disc of intersection equals how many times $\pi$?`, R`The area equals $16\pi$.`, R`The radius of the disc of intersection is $\sqrt{25-9}=4$ so the area is $16\pi$.`],
     ],
   },
   "hai-cau-kc-ss": {
@@ -45,6 +46,7 @@ export const g12Extra11En: Record<string, LessonEn> = {
       [R`A sphere of radius $3$ and a sphere of radius $2$ have centres at distance $5$. What is their relative position?`, R`The spheres are externally tangent.`, R`The distance between the centres equals $5=3+2$, so the spheres are externally tangent.`, [], [R`Outside each other.`, R`Externally tangent.`, R`Meeting in a circle.`]],
       [R`The line through $A(1;\ 2;\ 3)$ with direction vector $(1;\ 0;\ -1)$ is parallel to $(P):\ 2x-y+2z+3=0$. Find the distance between the line and the plane.`, R`The distance equals $3$.`, R`The distance equals the distance from $A$ to $(P)$, that is $\frac{\left|2-2+6+3\right|}{3}=3$.`],
       [R`The line $\Delta_1$ through $O$ and the line $\Delta_2$ through $B(5;\ 0;\ 0)$ both have direction vector $(0;\ 3;\ 4)$. Find the distance between the lines.`, R`The distance equals $5$.`, R`The cross product $\left[\overrightarrow{OB},\vec u\right]=(0;\ -20;\ 15)$ has length $25$ and $\left|\vec u\right|=5$, so the distance equals $5$.`],
+      [R`Two spheres of equal radius $5$ have centres at distance $6$ and meet. Find the radius of the circle of intersection.`, R`The radius equals $4$.`, R`The plane of the circle of intersection passes through the midpoint of the centres so it is at distance $3$ from each, and $r=\sqrt{25-9}=4$.`],
     ],
   },
   "mp-chua-dt-cuc-tri": {

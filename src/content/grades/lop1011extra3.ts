@@ -28,6 +28,7 @@ export const lop10ConicNC: GradeChapter = chuong("conic-nc", "Elip, hypebol và 
       luyen(R`Elip $\frac{x^2}{16}+\frac{y^2}{7}=1$ có tiêu cự bằng bao nhiêu?`, R`Tiêu cự bằng $6$.`, [{ expr: "2*sqrt(16-7)", expect: "6" }], R`Ta có $c^2=16-7=9$ nên $c=3$ và tiêu cự $2c=6$.`),
       luyen(R`Elip có $a=5$ và tâm sai $e=\frac35$. Tìm $b$.`, R`Giá trị cần tìm là $b=4$.`, [{ expr: "sqrt(25-9)", expect: "4" }], R`Từ $c=ae=3$ ta được $b^2=a^2-c^2=25-9=16$ nên $b=4$.`),
       { ...luyen(R`Tiêu điểm của elip $\frac{x^2}{9}+\frac{y^2}{16}=1$ nằm trên trục nào?`, R`Tiêu điểm nằm trên trục tung.`, [{ expr: "16-9", expect: "7" }], R`Mẫu lớn hơn là $16$ nằm dưới $y^2$, nên trục lớn và hai tiêu điểm nằm trên trục tung với $c^2=16-9=7$.`), ask: { kind: "choice", options: ["Trục hoành.", "Trục tung.", "Cả hai trục."], correct: 1 } },
+      luyen(R`Elip có tiêu cự bằng $6$ và tâm sai $e=\frac35$. Tìm độ dài trục lớn.`, R`Độ dài trục lớn bằng $10$.`, [{ expr: "2*3/Rational(3,5)", expect: "10" }], R`Ta có $c=3$ nên $a=\frac{c}{e}=5$ và trục lớn dài $2a=10$.`),
     ],
     { topicId: "analytic" }),
   bai("hypebol-tieu-diem", "Tiêu điểm, tâm sai và tiệm cận của hypebol",
@@ -78,6 +79,7 @@ export const lop10ConicNC: GradeChapter = chuong("conic-nc", "Elip, hypebol và 
       luyen(R`Parabol $y^2=20x$ có tiêu điểm với hoành độ bằng bao nhiêu?`, R`Hoành độ bằng $5$.`, [{ expr: "20/4", expect: "5" }], R`Từ $2p=20$ ta được $p=10$ và hoành độ tiêu điểm là $\frac{p}{2}=5$.`),
       luyen(R`Điểm $M$ thuộc parabol $y^2=8x$ có hoành độ $6$. Tính khoảng cách từ $M$ đến tiêu điểm.`, R`Khoảng cách bằng $8$.`, [{ expr: "6+8/4", expect: "8" }], R`Ta có $p=4$ nên $MF=x_M+\frac{p}{2}=6+2=8$.`),
       { ...luyen(R`Tiêu điểm của parabol $x^2=8y$ là điểm nào?`, R`Tiêu điểm là $F(0;\ 2)$.`, [{ expr: "8/4", expect: "2" }], R`Từ $2p=8$ ta được $p=4$ và tiêu điểm nằm trên trục tung tại $\left(0;\ \frac{p}{2}\right)=(0;\ 2)$.`), ask: { kind: "choice", options: [R`$F(2;\ 0)$`, R`$F(0;\ 2)$`, R`$F(0;\ 4)$`], correct: 1 } },
+      luyen(R`Điểm $M$ thuộc parabol $y^2=12x$ có $MF=9$. Tìm hoành độ của $M$.`, R`Hoành độ của $M$ bằng $6$.`, [{ expr: "9-12/4", expect: "6" }], R`Ta có $p=6$ nên $MF=x_M+\frac p2=x_M+3=9$ và $x_M=6$.`),
     ],
     { topicId: "analytic" }),
   bai("lap-pt-conic", "Lập phương trình chính tắc của elip, hypebol và parabol",
@@ -102,6 +104,7 @@ export const lop10ConicNC: GradeChapter = chuong("conic-nc", "Elip, hypebol và 
       luyen(R`Elip có độ dài trục lớn bằng $10$ và tiêu cự bằng $6$. Tìm $b^2$.`, R`Giá trị cần tìm là $b^2=16$.`, [{ expr: "25-9", expect: "16" }], R`Ta có $2a=10$ nên $a=5$, và $2c=6$ nên $c=3$, suy ra $b^2=25-9=16$.`),
       luyen(R`Hypebol có tiêu cự bằng $10$ và $a=3$. Tìm $b$.`, R`Giá trị cần tìm là $b=4$.`, [{ expr: "sqrt(25-9)", expect: "4" }], R`Ta có $c=5$ nên $b^2=c^2-a^2=25-9=16$ và $b=4$.`),
       { ...luyen(R`Parabol đỉnh $O$ có tiêu điểm $F(3;\ 0)$ có phương trình nào?`, R`Phương trình là $y^2=12x$.`, [{ expr: "2*3*2", expect: "12" }], R`Từ $\frac{p}{2}=3$ ta được $p=6$ nên $y^2=2px=12x$.`), ask: { kind: "choice", options: [R`$y^2=6x$`, R`$y^2=12x$`, R`$y^2=3x$`], correct: 1 } },
+      luyen(R`Elip có tiêu điểm $(\pm4;\ 0)$ và đi qua điểm $(0;\ 3)$. Tìm $a^2$.`, R`Giá trị cần tìm là $a^2=25$.`, [{ expr: "3**2+4**2", expect: "25" }], R`Điểm $(0;\ 3)$ cho $b=3$, và $a^2=b^2+c^2=9+16=25$.`),
     ],
     { topicId: "analytic" }),
 ]);

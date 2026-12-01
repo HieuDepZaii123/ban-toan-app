@@ -22,6 +22,7 @@ export const g12Extra16En: Record<string, LessonEn> = {
       [R`A parabolic gate is $2$ m high and $4$ m wide at the base. Find the area of the gate.`, R`The area equals $\frac{16}{3}$ m$^2$.`, R`The area of a parabolic segment is two thirds of the enclosing rectangle $4\cdot2$, that is $\frac23\cdot8=\frac{16}{3}$.`],
       [R`Find the area of the region bounded by $y=x$ and $y=x^2$.`, R`The area equals $\frac16$.`, R`The graphs meet at $x=0$ and $x=1$ so $S=\int_0^1(x-x^2)\,dx=\frac12-\frac13=\frac16$.`],
       [R`For the parabolic gate $4$ m high and $6$ m wide of the first example, decide whether each statement is true or false.`, R`Statements b and d are true, statements a and c are false.`, R`The area is $16$ m$^2$, which is two thirds of the rectangle $6\cdot4=24$, and not $12$ m$^2$ or half of the rectangle.`, [], [R`The area of the gate equals $12$ m$^2$.`, R`The area of the gate equals $16$ m$^2$.`, R`The area of the gate equals half of the area of the enclosing rectangle.`, R`The area of the gate equals two thirds of the area of the enclosing rectangle.`]],
+      [R`A parabolic gate is $3$ m high and $6$ m wide at the base. Find the area of the gate.`, R`The area equals $12$ m$^2$.`, R`The area equals two thirds of the enclosing rectangle $6\cdot3=18$, that is $12$ m$^2$.`],
     ],
   },
   "ung-dung-tk-12": {
@@ -43,6 +44,7 @@ export const g12Extra16En: Record<string, LessonEn> = {
       [R`Machine $3$ has $8$ packs in $[48;\ 50)$, $9$ packs in $[50;\ 52)$ and $8$ packs in $[52;\ 54)$. Find the variance.`, R`The variance equals $\frac{64}{25}$.`, R`The mean is $51$ so the variance is $\frac{8\cdot4+0+8\cdot4}{25}=\frac{64}{25}$.`],
       [R`A sample has variance $\frac{16}{5}$. Find the standard deviation.`, R`The standard deviation equals $\frac{4\sqrt5}{5}$.`, R`The standard deviation is $\sqrt{\frac{16}{5}}=\frac{4}{\sqrt5}=\frac{4\sqrt5}{5}$.`],
       [R`For the two machines of the first example, decide whether each statement is true or false.`, R`Statements b and c are true, statements a and d are false.`, R`The two machines have the same mean $51$ grams, machine $1$ has variance $\frac85$, smaller than $\frac{16}{5}$ of machine $2$, so it is more stable, and we cannot say machine $2$ is heavier because the means are equal.`, [], [R`Machine $2$ has a larger mean mass than machine $1$.`, R`The two machines have the same mean mass of $51$ grams.`, R`Machine $1$ is more stable than machine $2$.`, R`Machine $2$ is more stable than machine $1$.`]],
+      [R`A grouped sample has $2$ values in $[0;\ 10)$, $6$ values in $[10;\ 20)$ and $2$ values in $[20;\ 30)$. Find the mean.`, R`The mean equals $15$.`, R`The representative values are $5$, $15$, $25$ so $\bar x=\frac{10+90+50}{10}=15$.`],
     ],
   },
 };

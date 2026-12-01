@@ -26,6 +26,7 @@ export const daySoTongQuat: GradeLesson = bai("day-so-tq", "Dãy số: số hạ
     luyen(R`Cho dãy $u_n=n^2-3n$. Tính $u_5$.`, R`Số hạng $u_5$ bằng $10$.`, [{ expr: "5**2-3*5", expect: "10" }], R`Thay $n=5$ vào công thức: $u_5=25-15=10$.`),
     luyen(R`Cho dãy có $u_1=1$ và $u_{n+1}=u_n+2n$. Tính $u_4$.`, R`Số hạng $u_4$ bằng $13$.`, [{ expr: "1+2*1+2*2+2*3", expect: "13" }], R`Ta có $u_2=1+2=3$, $u_3=3+4=7$ và $u_4=7+6=13$.`),
     { ...luyen(R`Cho dãy $u_n=\frac{n+1}{n}$. Xét tính đúng sai của từng ý.`, R`Ý a sai, ý b đúng, ý c đúng, ý d sai.`, [{ expr: "(1+1)/1", expect: "2" }], R`Ta có $u_n=1+\frac1n$ nên $u_1=2$ và dãy giảm, nên $u_n>2$ không đúng với mọi $n$ và dãy không tăng.`), ask: { kind: "truefalse", statements: [R`Mọi số hạng đều thỏa $u_n>2$.`, R`Số hạng đầu $u_1=2$.`, R`Dãy $(u_n)$ là dãy giảm.`, R`Dãy $(u_n)$ là dãy tăng.`], truth: [false, true, true, false] } },
+    luyen(R`Cho dãy $u_n=2n+1$. Tính $u_{10}$.`, R`Số hạng $u_{10}$ bằng $21$.`, [{ expr: "2*10+1", expect: "21" }], R`Thay $n=10$ vào công thức: $u_{10}=2\cdot10+1=21$.`),
   ],
   { topicId: "sequence" });
 
@@ -51,5 +52,6 @@ export const tongCapSo: GradeLesson = bai("tong-cap-so", "Tổng của cấp s�
     luyen(R`Cấp số cộng có $u_1=5$ và $d=3$. Tính tổng $10$ số hạng đầu.`, R`Tổng bằng $185$.`, [{ expr: "10*(5+32)/2", expect: "185" }], R`Ta có $u_{10}=5+9\cdot3=32$ nên $S_{10}=\frac{10\cdot37}{2}=185$.`),
     luyen(R`Cấp số nhân có $u_1=1$ và $q=2$. Tính tổng $8$ số hạng đầu.`, R`Tổng bằng $255$.`, [{ expr: "(1-2**8)/(1-2)", expect: "255" }], R`Ta có $S_8=\frac{1-256}{1-2}=255$.`),
     { ...luyen(R`Mỗi tháng một người gửi tiết kiệm nhiều hơn tháng trước $100$ nghìn đồng, tháng đầu gửi $500$ nghìn đồng. Xét tính đúng sai của từng ý.`, R`Ý a sai, ý b đúng, ý c sai, ý d đúng.`, [{ expr: "12*(500+1600)/2", expect: "12600" }], R`Số tiền gửi lập thành cấp số cộng công sai $100$, tháng thứ mười hai gửi $1600$ nghìn đồng và tổng mười hai tháng là $\frac{12\cdot(500+1600)}{2}=12600$ nghìn đồng chứ không phải $12000$.`), ask: { kind: "truefalse", statements: [R`Tổng số tiền gửi trong $12$ tháng bằng $12000$ nghìn đồng.`, R`Số tiền gửi tháng thứ $12$ là $1600$ nghìn đồng.`, R`Số tiền gửi các tháng lập thành cấp số nhân.`, R`Số tiền gửi các tháng lập thành cấp số cộng.`], truth: [false, true, false, true] } },
+    luyen(R`Cấp số cộng có $u_1=2$, công sai $d=3$ và tổng $n$ số hạng đầu bằng $77$. Tìm $n$.`, R`Giá trị cần tìm là $n=7$.`, [{ expr: "Max(*solve(3*x**2+x-154, x))", expect: "7" }], R`Từ $S_n=\frac{n(4+3(n-1))}{2}=77$ ta được $3n^2+n-154=0$, nên $n=7$ vì $n>0$.`),
   ],
   { topicId: "sequence" });

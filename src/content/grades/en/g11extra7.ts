@@ -23,6 +23,7 @@ export const g11Extra7En: Record<string, LessonEn> = {
       [R`The pyramid $S.ABCD$ has a square base of side $2$, $SA\perp(ABCD)$ and $SA=3$. Find the volume.`, R`The volume equals $4$.`, R`We have $V=\frac13\cdot4\cdot3=4$.`],
       [R`For the pyramid with a square base of side $2$ and $SA=1$, find the tangent of the angle between $(SBD)$ and $(ABCD)$.`, R`The tangent equals $\frac{\sqrt2}{2}$.`, R`We have $AO=\sqrt2$ so $\tan=\frac{SA}{AO}=\frac{1}{\sqrt2}=\frac{\sqrt2}{2}$.`],
       [R`For the pyramid of the first example, decide whether each statement is true or false.`, R`Statements b and c are true, statements a and d are false.`, R`The volume is $\frac83$, the distance from $A$ to $(SBD)$ is $\frac{2\sqrt3}{3}$, the tangent equals $\sqrt2$ and not $2$, and $SO=\sqrt{4+2}=\sqrt6$ and not $\sqrt8$.`, [], [R`The tangent of the angle between $(SBD)$ and $(ABCD)$ equals $2$.`, R`The volume of the pyramid equals $\frac83$.`, R`The distance from $A$ to $(SBD)$ equals $\frac{2\sqrt3}{3}$.`, R`The length $SO$ equals $\sqrt8$.`]],
+      [R`The pyramid $S.ABCD$ has a square base of side $4$, $SA\perp(ABCD)$ and $SA=4$. Find the distance from $A$ to $(SBD)$.`, R`The distance equals $\frac{4\sqrt3}{3}$.`, R`With $AO=2\sqrt2$ we have $d=\frac{SA\cdot AO}{\sqrt{SA^2+AO^2}}=\frac{8\sqrt2}{\sqrt{24}}=\frac{4\sqrt3}{3}$.`],
     ],
   },
   "ung-dung-kg-11": {
@@ -43,6 +44,7 @@ export const g11Extra7En: Record<string, LessonEn> = {
       [R`A roof in the shape of a regular square pyramid has a base side of $8$ m and a height of $3$ m. Find the slant height of the roof.`, R`The slant height equals $5$ m.`, R`Half of the base side is $4$, so the slant height is $\sqrt{3^2+4^2}=5$ m.`],
       [R`A pole $8$ m high is held by a guy wire $10$ m long. How far from the foot of the pole does the wire touch the ground?`, R`The wire touches the ground $6$ m from the foot of the pole.`, R`By Pythagoras the distance is $\sqrt{10^2-8^2}=6$ m.`],
       [R`For the roof of the first example, decide whether each statement is true or false.`, R`Statements a and c are true, statements b and d are false.`, R`The slant height is $5$ m, each lateral face has area $15$ m$^2$ so the roof is $60$ m$^2$ and not $30$ m$^2$, and the volume of the pyramid is $\frac13\cdot36\cdot4=48$ m$^3$.`, [], [R`The slant height of the roof equals $5$ m.`, R`The area of the roof equals $30$ m$^2$.`, R`The volume of the pyramid under the roof equals $48$ m$^3$.`, R`Each lateral face is a triangle with base $6$ m and height $4$ m.`]],
+      [R`A pole $9$ m high is held by a guy wire $15$ m long. How far from the foot of the pole does the wire touch the ground?`, R`The wire touches the ground $12$ m from the foot of the pole.`, R`By Pythagoras the distance is $\sqrt{15^2-9^2}=\sqrt{144}=12$ m.`],
     ],
   },
 };

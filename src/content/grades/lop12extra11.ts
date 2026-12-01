@@ -28,6 +28,7 @@ export const lop12MatCauVtt: GradeChapter = chuong("mat-cau-vtt", "Mặt cầu: 
       luyen(R`Mặt phẳng $(P)$ cách tâm mặt cầu bán kính $13$ một khoảng $5$. Tính bán kính đường tròn giao.`, R`Bán kính bằng $12$.`, [{ expr: "sqrt(169-25)", expect: "12" }], R`Ta có $r=\sqrt{13^2-5^2}=\sqrt{144}=12$.`),
       luyen(R`Đường thẳng cách tâm mặt cầu bán kính $10$ một khoảng $6$ và cắt mặt cầu. Tính độ dài dây cung.`, R`Dây cung dài $16$.`, [{ expr: "2*sqrt(100-36)", expect: "16" }], R`Ta có $2\sqrt{10^2-6^2}=2\cdot8=16$.`),
       { ...luyen(R`Cho $(S):\ x^2+y^2+z^2=25$. Xét tính đúng sai của từng ý.`, R`Ý a sai, ý b đúng, ý c đúng, ý d đúng.`, [{ expr: "sqrt(25-9)", expect: "4" }], R`Mặt phẳng $z=3$ và $z=-3$ cắt theo đường tròn bán kính $\sqrt{25-9}=4$ với tâm $(0;\ 0;\ 3)$, còn mặt phẳng $z=5$ tiếp xúc nên giao chỉ là một điểm chứ không phải đường tròn bán kính $5$.`), ask: { kind: "truefalse", statements: [R`Mặt phẳng $z=5$ cắt $(S)$ theo đường tròn bán kính $5$.`, R`Mặt phẳng $z=3$ cắt $(S)$ theo đường tròn bán kính $4$.`, R`Mặt phẳng $z=-3$ cắt $(S)$ theo đường tròn bán kính $4$.`, R`Tâm của đường tròn giao với mặt phẳng $z=3$ là $(0;\ 0;\ 3)$.`], truth: [false, true, true, true] } },
+      luyen(R`Mặt phẳng cách tâm mặt cầu bán kính $5$ một khoảng $3$. Diện tích hình tròn giao bằng bao nhiêu lần $\pi$?`, R`Diện tích bằng $16\pi$.`, [{ expr: "sqrt(25-9)**2", expect: "16" }], R`Bán kính hình tròn giao là $\sqrt{25-9}=4$ nên diện tích là $16\pi$.`),
     ],
     { topicId: "analytic" }),
   bai("hai-cau-kc-ss", "Hai mặt cầu và khoảng cách giữa các đối tượng song song",
@@ -54,6 +55,7 @@ export const lop12MatCauVtt: GradeChapter = chuong("mat-cau-vtt", "Mặt cầu: 
       { ...luyen(R`Mặt cầu bán kính $3$ và mặt cầu bán kính $2$ có hai tâm cách nhau $5$. Hai mặt cầu có vị trí tương đối nào?`, R`Hai mặt cầu tiếp xúc ngoài.`, [{ expr: "sqrt(0**2+0**2+5**2)", expect: "5" }], R`Vì khoảng cách hai tâm bằng $5=3+2$ nên hai mặt cầu tiếp xúc ngoài.`), ask: { kind: "choice", options: ["Ngoài nhau.", "Tiếp xúc ngoài.", "Cắt nhau theo một đường tròn."], correct: 1 } },
       luyen(R`Đường thẳng đi qua $A(1;\ 2;\ 3)$ với chỉ phương $(1;\ 0;\ -1)$ song song với $(P):\ 2x-y+2z+3=0$. Tính khoảng cách giữa đường thẳng và mặt phẳng.`, R`Khoảng cách bằng $3$.`, [{ expr: "Abs(2*1-2+2*3+3)/sqrt(4+1+4)", expect: "3" }], R`Khoảng cách bằng khoảng cách từ $A$ đến $(P)$, tức $\frac{\left|2-2+6+3\right|}{3}=3$.`),
       luyen(R`Đường $\Delta_1$ qua $O$ và đường $\Delta_2$ qua $B(5;\ 0;\ 0)$ cùng có chỉ phương $(0;\ 3;\ 4)$. Tính khoảng cách giữa hai đường.`, R`Khoảng cách bằng $5$.`, [{ expr: "Matrix([5,0,0]).cross(Matrix([0,3,4])).norm()/5", expect: "5" }], R`Tích có hướng $\left[\overrightarrow{OB},\vec u\right]=(0;\ -20;\ 15)$ có độ dài $25$ và $\left|\vec u\right|=5$, nên khoảng cách bằng $5$.`),
+      luyen(R`Hai mặt cầu cùng bán kính $5$ có hai tâm cách nhau $6$ và cắt nhau. Tính bán kính đường tròn giao.`, R`Bán kính bằng $4$.`, [{ expr: "sqrt(25-9)", expect: "4" }], R`Mặt phẳng chứa đường tròn giao đi qua trung điểm hai tâm nên cách mỗi tâm $3$, và $r=\sqrt{25-9}=4$.`),
     ],
     { topicId: "analytic" }),
 ]);

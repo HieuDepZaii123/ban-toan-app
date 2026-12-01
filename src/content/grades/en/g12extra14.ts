@@ -24,6 +24,7 @@ export const g12Extra14En: Record<string, LessonEn> = {
       [R`Find the radius of the sphere $x^2+y^2+z^2+2x-2y-7=0$.`, R`The radius equals $3$.`, R`We have $a=-1$, $b=1$, $c=0$, $d=-7$, so $R=\sqrt{1+1+0+7}=3$.`],
       [R`Find the largest integer value of $m$ for which $x^2+y^2+z^2-4x+2y+m=0$ is the equation of a sphere.`, R`The largest value is $m=4$.`, R`We need $a^2+b^2+c^2-d=4+1+0-m>0$, so $m<5$, and the largest integer is $4$.`],
       [R`Let $(S):\ x^2+y^2+z^2-2x-4y-6z=0$ be a sphere. Decide whether each statement is true or false.`, R`Statements a and d are true, statements b and c are false.`, R`The sphere passes through $O$, has centre $I(1;\ 2;\ 3)$ and radius $\sqrt{14}$ and not $14$, and the point $A(1;\ 2;\ 3)$ is the centre itself so it does not lie on $(S)$.`, [], [R`The sphere $(S)$ passes through the origin $O$.`, R`The radius of $(S)$ equals $14$.`, R`The point $A(1;\ 2;\ 3)$ lies on $(S)$.`, R`The centre of $(S)$ is the point $I(1;\ 2;\ 3)$.`]],
+      [R`What is the radius of the sphere through $O(0;\ 0;\ 0)$, $A(2;\ 0;\ 0)$, $B(0;\ 2;\ 0)$ and $C(0;\ 0;\ 2)$?`, R`The radius equals $\sqrt3$.`, R`Substituting the points gives $d=0$, $a=b=c=1$ so $R=\sqrt{1+1+1}=\sqrt3$.`],
     ],
   },
 };

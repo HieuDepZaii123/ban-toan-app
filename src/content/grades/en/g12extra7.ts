@@ -46,6 +46,7 @@ export const g12Extra7En: Record<string, LessonEn> = {
       [R`The lines $d:\ x=t,\ y=1+t,\ z=2t$ and $d':\ x=2+s,\ y=3-s,\ z=4+s$ meet. Find the abscissa of the intersection.`, R`The abscissa is $2$.`, R`From $t=2+s$ and $1+t=3-s$ we get $s=0$ and $t=2$, so the abscissa is $2$.`],
       [R`The lines $d:\ x=1+t,\ y=t,\ z=m$ and $d':\ x=1+s,\ y=2-s,\ z=1+s$ meet. Find $m$.`, R`We obtain $m=2$.`, R`From $t=s$ and $t=2-s$ we get $s=1$, then $z=1+1=2$ so $m=2$.`],
       [R`The lines $d:\ x=2t,\ y=1+t,\ z=3$ and $d':\ x=1+s,\ y=2s,\ z=3$ meet. Find the value of $t$ at the intersection.`, R`We obtain $t=1$.`, R`From $2t=1+s$ and $1+t=2s$ we get $s=2t-1$ and then $3t=3$, so $t=1$.`],
+      [R`The lines $d:\ x=t;\ y=2t;\ z=3$ and $d':\ x=s;\ y=s+1;\ z=3$ meet at $M$. Find the abscissa of $M$.`, R`The abscissa of $M$ equals $1$.`, R`From $t=s$ and $2t=s+1$ we get $t=1$, so $M(1;\ 2;\ 3)$ has abscissa $1$.`],
     ],
   },
   "duong-cat-hai-dt": {
@@ -90,6 +91,7 @@ export const g12Extra7En: Record<string, LessonEn> = {
       [R`The plane $(P):\ z-3=0$ has normal $(0;\ 0;\ 1)$ and the line $d$ has direction vector $(1;\ 2;\ 1)$. A direction vector of a line inside $(P)$ and perpendicular to $d$ has the form $(a;\ 1;\ 0)$. Find $a$.`, R`We obtain $a=-2$.`, R`The cross product $\left[(0;\ 0;\ 1),(1;\ 2;\ 1)\right]=(-2;\ 1;\ 0)$ gives $a=-2$.`],
       [R`The line $d:\ x=2t,\ y=1+t,\ z=3-t$ meets $(P):\ x+y+z-6=0$. Find the value of $t$ at the intersection.`, R`We obtain $t=1$.`, R`Substituting gives $2t+4-6=0$, so $t=1$ and the intersection is $(2;\ 2;\ 2)$.`],
       [R`The plane $(Q)$ contains $d$ with direction vector $(1;\ 0;\ 1)$ and is perpendicular to $(P)$ with normal $(0;\ 1;\ 0)$. Find the third component of the normal $\left[\vec u,\vec n\right]$.`, R`The third component is $1$.`, R`The cross product $\left[(1;\ 0;\ 1),(0;\ 1;\ 0)\right]=(-1;\ 0;\ 1)$ has third component $1$.`],
+      [R`The line $d$ through $A(1;\ 2;\ 3)$ with direction vector $(1;\ 1;\ -1)$ meets the plane $z=0$ at the point corresponding to $t=3$. Find the ordinate of the intersection.`, R`The ordinate of the intersection equals $5$.`, R`The equation has $y=2+t$ so for $t=3$ we get $y=5$, and the third coordinate $z=3-3=0$ matches.`],
     ],
   },
 };

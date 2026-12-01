@@ -23,6 +23,7 @@ export const g12Extra15En: Record<string, LessonEn> = {
       [R`Let $f(x)=x^3-3x+m$. The greatest value of $f$ on the interval $[0;\ 2]$ equals $5$. Find $m$.`, R`We obtain $m=3$.`, R`We have $f(0)=m$, $f(1)=m-2$ and $f(2)=m+2$, so the greatest value is $m+2=5$, that is $m=3$.`],
       [R`Let $f(x)=x^2-2x+m$. The least value of $f$ on the interval $[0;\ 3]$ equals $2$. Find $m$.`, R`We obtain $m=3$.`, R`The vertex $x=1$ lies in the interval so the least value is $f(1)=m-1=2$, which gives $m=3$.`],
       [R`For $f(x)=x^3-3x^2+m$ on the interval $[-1;\ 2]$, decide whether each statement is true or false.`, R`Statements b and c are true, statements a and d are false.`, R`The greatest value is $m$ and the least is $m-4$, their difference $4$ does not depend on $m$, and $f'$ changes sign at $x=0$ so the greatest value is not at an endpoint.`, [], [R`The greatest value of $f$ is attained at the endpoint $x=-1$.`, R`The least value of $f$ equals $m-4$.`, R`The difference between the greatest and the least values equals $4$ for every $m$.`, R`The difference between the greatest and the least values depends on $m$.`]],
+      [R`Let $f(x)=x^3-3x^2+m$. The least value of $f$ on the interval $[0;\ 3]$ equals $1$. Find $m$.`, R`We obtain $m=5$.`, R`We have $f(0)=m$, $f(2)=m-4$ and $f(3)=m$, so the least value is $m-4=1$ and $m=5$.`],
     ],
   },
   "vdc-tp-tham-so": {
@@ -44,6 +45,7 @@ export const g12Extra15En: Record<string, LessonEn> = {
       [R`Find $a>0$ such that $\int_0^ax\,dx=8$.`, R`We obtain $a=4$.`, R`We have $\int_0^ax\,dx=\frac{a^2}{2}=8$ so $a^2=16$ and $a=4$ because $a>0$.`],
       [R`Find $m$ such that $\int_0^2(3x^2+m)\,dx=14$.`, R`We obtain $m=3$.`, R`We have $\int_0^2(3x^2+m)\,dx=8+2m=14$ so $m=3$.`],
       [R`Consider integrals over the interval $[0;\ 1]$. Decide whether each statement is true or false.`, R`Statements b and d are true, statements a and c are false.`, R`We have $\int_0^12x\,dx=1$, $\int_0^1(2x+1)\,dx=2$, $\int_0^1(x^2+1)\,dx=\frac43$ and not $1$, and $\int_0^1x^2\,dx=\frac13$.`, [], [R`The integral $\int_0^12x\,dx$ equals $2$.`, R`The integral $\int_0^1(2x+1)\,dx$ equals $2$.`, R`The integral $\int_0^1(x^2+1)\,dx$ equals $1$.`, R`The integral $\int_0^1x^2\,dx$ equals $\frac13$.`]],
+      [R`Find $k>0$ such that $\int_0^k2x\,dx=9$.`, R`We obtain $k=3$.`, R`We have $\int_0^k2x\,dx=k^2=9$ so $k=3$ because $k>0$.`],
     ],
   },
   "ung-dung-xs-12": {
@@ -64,6 +66,7 @@ export const g12Extra15En: Record<string, LessonEn> = {
       [R`A disease affects $\frac1{10}$ of a population. A test is positive for an ill person with probability $\frac45$ and for a healthy person with probability $\frac15$. A person tests positive. Find the probability that the person is ill.`, R`The probability equals $\frac{4}{13}$.`, R`We have $P(D)=\frac1{10}\cdot\frac45+\frac9{10}\cdot\frac15=\frac{26}{100}$ and $P(B\mid D)=\frac{8}{26}=\frac4{13}$.`],
       [R`Machines $A$ and $B$ each make half of the products, with defect rates $\frac1{10}$ and $\frac3{10}$ respectively. Find the probability that a product chosen at random is defective.`, R`The probability equals $\frac15$.`, R`We have $\frac12\cdot\frac1{10}+\frac12\cdot\frac3{10}=\frac{1}{20}+\frac{3}{20}=\frac15$.`],
       [R`For the two machines of the second example, decide whether each statement is true or false.`, R`Statements b and c are true, statements a and d are false.`, R`The probability of a defect is $0.032$ and not $0.05$, and $P(B\mid F)=\frac{0.02}{0.032}=\frac58$ while $P(A\mid F)=\frac38$ and not $\frac35$.`, [], [R`The probability that a defective product was made by machine $A$ is $\frac35$.`, R`The probability of a defect equals $\frac{4}{125}$.`, R`The probability that a defective product was made by machine $B$ is $\frac58$.`, R`The probability of a defect equals $0.05$.`]],
+      [R`A disease affects $\frac1{50}$ of a population. A test is positive for an ill person with probability $\frac9{10}$ and for a healthy person with probability $\frac1{20}$. A person tests positive. Find the probability that the person is ill.`, R`The probability equals $\frac{18}{67}$.`, R`We have $P(D)=\frac1{50}\cdot\frac9{10}+\frac{49}{50}\cdot\frac1{20}=\frac{67}{1000}$ and $P(B\mid D)=\frac{18}{67}$.`],
     ],
   },
 };

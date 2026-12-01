@@ -22,6 +22,7 @@ export const g10Extra7En: Record<string, LessonEn> = {
       [R`What is the negation of the proposition $\forall x\in\mathbb R:\ x^2-2x+1\ge0$?`, R`The negation is $\exists x\in\mathbb R:\ x^2-2x+1<0$.`, R`The negation of "for every" is "there exists", and the negation of $\ge0$ is $<0$.`, [], [R`$\exists x\in\mathbb R:\ x^2-2x+1<0$`, R`$\forall x\in\mathbb R:\ x^2-2x+1<0$`, R`$\exists x\in\mathbb R:\ x^2-2x+1\ge0$`]],
       [R`Find a natural number $x$ with $x^2=16$ to show that the proposition $\exists x\in\mathbb N:\ x^2=16$ is true.`, R`The natural number is $4$.`, R`The equation $x^2=16$ has two solutions $\pm4$, and only $4$ is a natural number.`],
       [R`Consider the following propositions over $\mathbb R$. Decide whether each statement is true or false.`, R`Statements b and d are true, statements a and c are false.`, R`The proposition $\forall x:\ x^2\ge0$ is true and its negation is $\exists x:\ x^2<0$ but that negation is false, while "if $x^2=1$ then $x=1$" is false for $x=-1$.`, [], [R`The proposition $\exists x\in\mathbb R:\ x^2<0$ is true.`, R`The proposition $\forall x\in\mathbb R:\ x^2\ge0$ is true.`, R`The proposition "if $x^2=1$ then $x=1$" is true.`, R`The negation of that proposition is $\exists x\in\mathbb R:\ x^2<0$.`]],
+      [R`Find the smallest natural number $n$ with $n^2>50$ to show that the proposition $\exists n\in\mathbb N:\ n^2>50$ is true.`, R`The smallest natural number is $8$.`, R`Since $7^2=49$ is not larger than $50$ while $8^2=64>50$, the smallest number is $8$.`],
     ],
   },
   "dinh-li-cosin": {
@@ -42,6 +43,7 @@ export const g10Extra7En: Record<string, LessonEn> = {
       [R`A triangle has $b=3$, $c=4$ and $A=90^\circ$. Find the side $a$.`, R`The side $a$ equals $5$.`, R`Since $\cos90^\circ=0$ we get $a^2=9+16=25$ and $a=5$.`],
       [R`A triangle has $a=7$, $b=5$, $c=8$. Find $\cos A$.`, R`The cosine of the angle $A$ equals $\frac12$.`, R`We have $\cos A=\frac{25+64-49}{2\cdot5\cdot8}=\frac{40}{80}=\frac12$.`],
       [R`An isosceles triangle has $b=c=2$ and $A=120^\circ$. Find the side $a$.`, R`The side $a$ equals $2\sqrt3$.`, R`Since $\cos120^\circ=-\frac12$ we get $a^2=4+4+4=12$ and $a=2\sqrt3$.`],
+      [R`A triangle has sides $13$, $14$, $15$. Find the cosine of the angle opposite the side $15$.`, R`The cosine equals $\frac{5}{13}$.`, R`We have $\cos C=\frac{169+196-225}{2\cdot13\cdot14}=\frac{140}{364}=\frac5{13}$.`],
     ],
   },
   "quy-tac-vecto-mp": {
@@ -62,6 +64,7 @@ export const g10Extra7En: Record<string, LessonEn> = {
       [R`The parallelogram $ABCD$ has $A(0;\ 0)$, $B(3;\ 0)$, $C(4;\ 2)$. Find the abscissa of the vertex $D$.`, R`The abscissa of $D$ equals $1$.`, R`From $\overrightarrow{AD}=\overrightarrow{AC}-\overrightarrow{AB}=(1;\ 2)$ we get $D(1;\ 2)$.`],
       [R`Let $I$ be the midpoint of $AB$ and $M$ any point, with $\overrightarrow{MA}+\overrightarrow{MB}=k\overrightarrow{MI}$. Find $k$.`, R`We obtain $k=2$.`, R`Since $I$ is the midpoint, $\overrightarrow{MI}=\frac12\left(\overrightarrow{MA}+\overrightarrow{MB}\right)$, so $k=2$.`],
       [R`For any three points $A$, $B$, $C$, which vector equals the difference $\overrightarrow{AB}-\overrightarrow{AC}$?`, R`The difference equals $\overrightarrow{CB}$.`, R`By the difference rule, $\overrightarrow{AB}-\overrightarrow{AC}=\overrightarrow{CB}$.`, [], [R`$\overrightarrow{CB}$`, R`$\overrightarrow{BC}$`, R`$\overrightarrow{BA}$`]],
+      [R`Let $ABCD$ be a parallelogram with $\overrightarrow{AB}+\overrightarrow{AC}+\overrightarrow{AD}=k\overrightarrow{AC}$. Find $k$.`, R`We obtain $k=2$.`, R`By the parallelogram rule $\overrightarrow{AB}+\overrightarrow{AD}=\overrightarrow{AC}$ so the sum equals $2\overrightarrow{AC}$.`],
     ],
   },
   "so-gan-dung-quy-tron": {
@@ -82,6 +85,7 @@ export const g10Extra7En: Record<string, LessonEn> = {
       [R`An approximation $a=50$ has absolute error at most $1$. Find the largest value of the relative error.`, R`The largest value is $\frac{1}{50}$.`, R`The largest relative error equals $\frac{d}{\left|a\right|}=\frac{1}{50}$.`],
       [R`Round the number $1\,987$ to the hundreds place.`, R`The rounded number is $2000$.`, R`The tens digit is $8$ so the hundreds digit increases from $9$ to $10$, and we get $2000$.`],
       [R`When a number is rounded to the thousands place, what is the accuracy?`, R`The accuracy is $500$.`, R`The accuracy is half a unit of the thousands place, that is $\frac{1000}{2}=500$.`, [], ["$500$", "$1000$", "$100$"]],
+      [R`Round the number $3\,456$ to the tens place.`, R`The rounded number is $3460$.`, R`The units digit is $6$ so the tens digit increases from $5$ to $6$, and we get $3460$.`],
     ],
   },
 };
