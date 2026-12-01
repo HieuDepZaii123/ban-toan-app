@@ -116,32 +116,6 @@ export const lop10UngDung: GradeChapter = chuong("ung-dung-b2", "Ứng dụng h�
 ]);
 
 export const lop11GocKhongGian: GradeChapter = chuong("goc-kc-11", "Góc, thể tích và khoảng cách trong hình học không gian", [
-  bai("goc-dt-mp", "Góc giữa đường thẳng và mặt phẳng",
-    R`Góc giữa đường thẳng và mặt phẳng là góc giữa đường thẳng đó và hình chiếu vuông góc của nó lên mặt phẳng. Khi cạnh bên vuông góc với đáy, hình chiếu của một đường xiên lên đáy là đoạn nối chân đường vuông góc với chân đường xiên, nên góc cần tìm nằm trong một tam giác vuông.`,
-    [
-      vd(R`Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh $3$, $SA\perp(ABCD)$ và $SA=3$. Tính góc giữa $SB$ và mặt phẳng đáy.`,
-        [
-          buoc(R`Hình chiếu của $SB$ lên $(ABCD)$ là $AB$, vì $SA\perp(ABCD)$ và $A$ là chân đường vuông góc.`, R`Hình chiếu của một đường xiên đi qua chân đường vuông góc và chân đường xiên.`),
-          buoc(R`Tam giác $SAB$ vuông tại $A$ có $\tan\widehat{SBA}=\frac{SA}{AB}=\frac{3}{3}=1$.`, R`Trong tam giác vuông, tang của một góc nhọn bằng cạnh đối chia cạnh kề.`),
-          buoc(R`Suy ra góc giữa $SB$ và đáy bằng $45^\circ$.`, R`Góc nhọn có tang bằng $1$ là góc $45^\circ$.`),
-        ],
-        R`Góc giữa $SB$ và mặt phẳng đáy bằng $45^\circ$.`,
-        [{ expr: "atan(Rational(3,3))*180/pi", expect: "45" }],
-      ),
-      vd(R`Với hình chóp ở ví dụ trước, tính tang của góc giữa $SC$ và mặt phẳng đáy.`,
-        [
-          buoc(R`Hình chiếu của $SC$ lên đáy là $AC$, và $AC=3\sqrt{2}$.`, R`Đường chéo hình vuông cạnh $3$ dài $3\sqrt{2}$ theo định lí Py-ta-go.`),
-          buoc(R`Tam giác $SAC$ vuông tại $A$ nên $\tan\widehat{SCA}=\frac{SA}{AC}=\frac{3}{3\sqrt{2}}=\frac{\sqrt{2}}{2}$.`, R`Rút gọn phân số bằng cách chia tử và mẫu cho $3$, rồi trục căn ở mẫu.`),
-        ],
-        R`Tang của góc giữa $SC$ và đáy bằng $\frac{\sqrt{2}}{2}$.`,
-        [{ expr: "3/(3*sqrt(2))", expect: "sqrt(2)/2" }],
-      ),
-    ],
-    [
-      luyen(R`Cho chóp $S.ABC$ có $SA\perp(ABC)$, $SA=4$ và $AB=4$. Tính góc giữa $SB$ và mặt phẳng $(ABC)$.`, R`Góc bằng $45^\circ$.`, [{ expr: "atan(Rational(4,4))*180/pi", expect: "45" }], R`Tam giác $SAB$ vuông cân tại $A$ vì $SA=AB$, nên góc ở $B$ bằng $45^\circ$.`),
-      luyen(R`Chóp $S.ABCD$ có đáy là hình chữ nhật với hai cạnh $3$ và $4$, $SA\perp(ABCD)$ và $SA=10$. Tính tang của góc giữa $SC$ và đáy.`, R`Tang bằng $2$.`, [{ expr: "10/sqrt(3**2+4**2)", expect: "2" }], R`Đường chéo $AC=\sqrt{3^2+4^2}=5$ nên $\tan=\frac{SA}{AC}=\frac{10}{5}=2$.`),
-      luyen(R`Hình chóp đều $S.ABCD$ có đáy là hình vuông cạnh $2$ và cạnh bên bằng $3$. Tính côsin của góc giữa cạnh bên và mặt đáy.`, R`Côsin bằng $\frac{\sqrt{2}}{3}$.`, [{ expr: "(2*sqrt(2)/2)/3", expect: "sqrt(2)/3" }], R`Chân đường cao là tâm $O$ của đáy với $AO=\frac{2\sqrt{2}}{2}=\sqrt{2}$, và côsin bằng cạnh kề $AO$ chia cạnh huyền $SA$.`),
-    ]),
   bai("the-tich-goc", "Thể tích khối chóp khi biết góc",
     R`Khi đề cho góc giữa cạnh bên và mặt đáy, dùng góc đó để tính chiều cao rồi áp dụng $V=\frac{1}{3}Bh$ cho khối chóp và $V=Bh$ cho khối lăng trụ, với $B$ là diện tích đáy.`,
     [

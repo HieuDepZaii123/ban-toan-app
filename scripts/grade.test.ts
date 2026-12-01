@@ -43,7 +43,7 @@ const linked = new Set<string>();
 for (const book of gradeBooks) {
   assert(book.chapters.length >= 1, `lớp ${book.grade} thiếu chương`);
   for (const chapter of book.chapters) {
-    assert(chapter.lessons.length >= 2 && chapter.lessons.length <= 5, `lớp ${book.grade} chương ${chapter.title} cần 2 đến 5 bài`);
+    assert(chapter.lessons.length >= 2 && chapter.lessons.length <= 9, `lớp ${book.grade} chương ${chapter.title} cần 2 đến 9 bài`);
   }
   if (book.grade >= 10) {
     const blob = JSON.stringify(book);

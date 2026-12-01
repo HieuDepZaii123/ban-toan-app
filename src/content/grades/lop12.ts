@@ -13,6 +13,7 @@ import { lop12MatCauVtt, lop12OxyzVanDungCao } from "./lop12extra11.ts";
 import { vdcCucTriBinhPhuong, vdcDungHinhOxyz } from "./lop12extra12.ts";
 import { tiepDienCau, ungDungOxyzThucTe } from "./lop12extra13.ts";
 import { lop12OxyzTongHop } from "./lop12extra8.ts";
+import { baiCua, gop } from "./merge.ts";
 
 const R = String.raw;
 
@@ -306,5 +307,19 @@ const lop12Base: GradeBook = {
 /** Hai chương bổ sung xen vào sau chương cùng mạch: ứng dụng đạo hàm sau khảo sát, kĩ thuật tích phân sau tích phân. */
 export const lop12: GradeBook = {
   ...lop12Base,
-  chapters: lop12Base.chapters.flatMap((chapter) => (chapter.id === "khao-sat" ? [chapter, lop12UngDung, lop12DoThi, lop12TuongGiao, lop12VectoKg, lop12VectoUngDung] : chapter.id === "tich-phan" ? [chapter, lop12KyThuat, lop12TichPhanNC] : chapter.id === "oxyz" ? [chapter, lop12TichCoHuong, lop12PtOxyz, lop12QuanHeOxyz, lop12DtOxyzNC, lop12OxyzNC, { ...lop12MatCauVtt, lessons: [...lop12MatCauVtt.lessons, tiepDienCau] }, lop12OxyzTongHop, { ...lop12OxyzVanDungCao, lessons: [...lop12OxyzVanDungCao.lessons, vdcDungHinhOxyz, vdcCucTriBinhPhuong, ungDungOxyzThucTe] }] : chapter.id === "tk-12" ? [chapter, lop12TkNC] : chapter.id === "xs-12" ? [chapter, lop12XsNC] : [chapter])),
+  chapters: lop12Base.chapters.flatMap((chapter) => {
+    if (chapter.id === "khao-sat") return [chapter, lop12UngDung, gop(lop12DoThi, null, lop12TuongGiao), gop(lop12VectoKg, "Vectơ trong không gian và ứng dụng", lop12VectoUngDung)];
+    if (chapter.id === "tich-phan") return [chapter, lop12KyThuat, lop12TichPhanNC];
+    if (chapter.id === "oxyz") {
+      const toaDo = gop(chapter, "Tọa độ, mặt phẳng, mặt cầu và tích có hướng trong Oxyz", lop12TichCoHuong);
+      const phuongTrinh = gop(lop12PtOxyz, "Phương trình, góc và quan hệ vuông góc trong Oxyz", lop12QuanHeOxyz);
+      const duongThang = { ...lop12DtOxyzNC, title: "Đường thẳng trong Oxyz: vị trí, khoảng cách và hình chiếu", lessons: [...lop12DtOxyzNC.lessons, ...baiCua(lop12OxyzNC, "kc-hai-dt", "hinh-chieu-dx")] };
+      const matCau = { ...lop12MatCauVtt, lessons: [...baiCua(lop12OxyzNC, "mat-cau-tx"), ...lop12MatCauVtt.lessons, tiepDienCau] };
+      const vanDungCao = { ...lop12OxyzVanDungCao, lessons: [...lop12OxyzVanDungCao.lessons, vdcDungHinhOxyz, vdcCucTriBinhPhuong, ungDungOxyzThucTe] };
+      return [toaDo, phuongTrinh, duongThang, matCau, lop12OxyzTongHop, vanDungCao];
+    }
+    if (chapter.id === "tk-12") return [gop(chapter, null, lop12TkNC)];
+    if (chapter.id === "xs-12") return [gop(chapter, null, lop12XsNC)];
+    return [chapter];
+  }),
 };

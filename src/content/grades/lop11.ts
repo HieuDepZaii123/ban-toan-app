@@ -6,6 +6,7 @@ import { lop11ChieuSongSong } from "./lop1011extra2.ts";
 import { lop11GocVuongGoc, lop11KhoangCachKg, lop11TyLeKg } from "./lop11extra3.ts";
 import { tySoTheTich } from "./lop11extra5.ts";
 import { lop11DaiCuong, songSongMoi, theTichMoi, vuongGocMoi } from "./lop11extra4.ts";
+import { baiCua, gop } from "./merge.ts";
 
 const R = String.raw;
 
@@ -432,5 +433,15 @@ const lop11Base: GradeBook = {
 /** Chương bổ sung xen vào cạnh chương cùng mạch. */
 export const lop11: GradeBook = {
   ...lop11Base,
-  chapters: lop11Base.chapters.flatMap((chapter) => (chapter.id === "khong-gian" ? [lop11DaiCuong, { ...chapter, lessons: [songSongMoi, vuongGocMoi] }, lop11ChieuSongSong, { ...lop11TyLeKg, lessons: [...lop11TyLeKg.lessons, tySoTheTich] }, lop11GocVuongGoc, { ...lop11GocKhongGian, lessons: [...lop11GocKhongGian.lessons.flatMap((l) => (l.id === "the-tich-goc" ? [l, theTichMoi] : [l]))] }, lop11KhoangCachKg] : chapter.id === "luong-giac" ? [chapter, lop11LuongGiacNC] : chapter.id === "mu-log" ? [chapter, lop11MuLogNC] : [chapter])),
+  chapters: lop11Base.chapters.flatMap((chapter) => {
+    if (chapter.id === "khong-gian") {
+      const quanHe = gop({ ...chapter, lessons: [songSongMoi, vuongGocMoi] }, null, lop11ChieuSongSong, { ...lop11TyLeKg, lessons: [...lop11TyLeKg.lessons, tySoTheTich] });
+      const goc = gop(lop11GocVuongGoc, "Góc, thể tích và quan hệ vuông góc trong không gian", { ...lop11GocKhongGian, lessons: [...baiCua(lop11GocKhongGian, "the-tich-goc"), theTichMoi] });
+      const khoangCach = { ...lop11KhoangCachKg, lessons: [...baiCua(lop11GocKhongGian, "kc-diem-mp"), ...lop11KhoangCachKg.lessons] };
+      return [lop11DaiCuong, quanHe, goc, khoangCach];
+    }
+    if (chapter.id === "luong-giac") return [gop(chapter, null, lop11LuongGiacNC)];
+    if (chapter.id === "mu-log") return [gop(chapter, null, lop11MuLogNC)];
+    return [chapter];
+  }),
 };

@@ -93,27 +93,6 @@ export const g10ExtraEn: Record<string, LessonEn> = {
 };
 
 export const g11ExtraEn: Record<string, LessonEn> = {
-  "goc-dt-mp": {
-    s: R`The angle between a line and a plane is the angle between the line and its orthogonal projection onto the plane. When a lateral edge is perpendicular to the base, the projection of a slanted line onto the base is the segment joining the foot of the perpendicular to the foot of the slanted line, so the required angle lies in a right triangle.`,
-    w: R`The angle between a line and a plane is defined as the smallest angle the line makes with the lines in the plane, and that is exactly the angle with the projection. When the lateral edge is perpendicular to the base, the projection already lies in the base, so the right triangle is easy to see.`,
-    p: R`Taking the angle between $SB$ and $SA$ in place of the angle between $SB$ and the base. The correct angle is between $SB$ and its projection $AB$ onto the base.`,
-    ex: [
-      [R`Pyramid $S.ABCD$ has a square base of side $3$, $SA\perp(ABCD)$ and $SA=3$. Find the angle between $SB$ and the base plane.`, [
-        [R`The projection of $SB$ onto $(ABCD)$ is $AB$, because $SA\perp(ABCD)$ and $A$ is the foot of the perpendicular.`, R`The projection of a slanted line passes through the foot of the perpendicular and the foot of the slanted line.`],
-        [R`Triangle $SAB$ is right-angled at $A$ with $\tan\widehat{SBA}=\frac{SA}{AB}=\frac{3}{3}=1$.`, R`In a right triangle, the tangent of an acute angle is the opposite side over the adjacent side.`],
-        [R`So the angle between $SB$ and the base is $45^\circ$.`, R`An acute angle with tangent $1$ is the angle $45^\circ$.`],
-      ], R`The angle between $SB$ and the base plane is $45^\circ$.`],
-      [R`For the pyramid in the previous example, find the tangent of the angle between $SC$ and the base plane.`, [
-        [R`The projection of $SC$ onto the base is $AC$, and $AC=3\sqrt{2}$.`, R`The diagonal of a square of side $3$ is $3\sqrt{2}$ by the Pythagorean theorem.`],
-        [R`Triangle $SAC$ is right-angled at $A$, so $\tan\widehat{SCA}=\frac{SA}{AC}=\frac{3}{3\sqrt{2}}=\frac{\sqrt{2}}{2}$.`, R`Simplify the fraction by dividing numerator and denominator by $3$, then rationalise the denominator.`],
-      ], R`The tangent of the angle between $SC$ and the base is $\frac{\sqrt{2}}{2}$.`],
-    ],
-    dr: [
-      [R`Pyramid $S.ABC$ has $SA\perp(ABC)$, $SA=4$ and $AB=4$. Find the angle between $SB$ and the plane $(ABC)$.`, R`The angle is $45^\circ$.`, R`Triangle $SAB$ is right isosceles at $A$ because $SA=AB$, so the angle at $B$ is $45^\circ$.`],
-      [R`Pyramid $S.ABCD$ has a rectangular base with sides $3$ and $4$, $SA\perp(ABCD)$ and $SA=10$. Find the tangent of the angle between $SC$ and the base.`, R`The tangent is $2$.`, R`The diagonal is $AC=\sqrt{3^2+4^2}=5$, so $\tan=\frac{SA}{AC}=\frac{10}{5}=2$.`],
-      [R`A regular pyramid $S.ABCD$ has a square base of side $2$ and lateral edges equal to $3$. Find the cosine of the angle between a lateral edge and the base.`, R`The cosine is $\frac{\sqrt{2}}{3}$.`, R`The foot of the height is the centre $O$ of the base with $AO=\frac{2\sqrt{2}}{2}=\sqrt{2}$, and the cosine is the adjacent side $AO$ over the hypotenuse $SA$.`],
-    ],
-  },
   "the-tich-goc": {
     s: R`When the problem gives the angle between a lateral edge and the base, use that angle to find the height, then apply $V=\frac{1}{3}Bh$ for a pyramid and $V=Bh$ for a prism, where $B$ is the base area.`,
     w: R`The volume of a pyramid is one third of the volume of the prism with the same base and height. The height comes from the given angle through the right triangle that contains the lateral edge.`,

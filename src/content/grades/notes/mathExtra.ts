@@ -21,10 +21,6 @@ export const mathExtraNotes: NoteBook = {
     R`Quỹ đạo của vật chịu trọng lực không đổi là parabol đối xứng qua đường thẳng đứng đi qua đỉnh. Vì thế điểm cao nhất nằm chính giữa chỗ ném và chỗ chạm đất.`,
     R`Lấy nghiệm $x=0$ làm tầm xa. Đó là chỗ ném, còn tầm xa là nghiệm dương còn lại của phương trình $y=0$.`,
   ),
-  "11/goc-dt-mp": note(
-    R`Góc giữa đường thẳng và mặt phẳng được định nghĩa là góc nhỏ nhất mà đường thẳng tạo với các đường trong mặt phẳng, và đó chính là góc với hình chiếu. Khi cạnh bên vuông góc với đáy, hình chiếu nằm sẵn trong đáy nên tam giác vuông cần tìm hiện ra ngay.`,
-    R`Lấy góc giữa $SB$ và $SA$ thay cho góc giữa $SB$ và đáy. Góc đúng phải là góc giữa $SB$ và hình chiếu $AB$ của nó trên đáy.`,
-  ),
   "11/the-tich-goc": note(
     R`Thể tích khối chóp bằng một phần ba thể tích khối lăng trụ cùng đáy và cùng chiều cao. Chiều cao tìm được từ góc cho trước qua tam giác vuông chứa cạnh bên.`,
     R`Dùng công thức lăng trụ $V=Bh$ cho khối chóp nên kết quả gấp ba lần. Khối chóp luôn có hệ số một phần ba.`,

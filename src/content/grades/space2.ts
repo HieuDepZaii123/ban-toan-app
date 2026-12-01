@@ -58,14 +58,6 @@ export const spaceFigures2: Record<string, SpaceFigure> = {
     view: { dx: 0.25, dz: 0.3 },
     alt: { vi: "Lăng trụ đứng ABC.A'B'C' có đáy là tam giác vuông tại A, và hình chóp A'.ABC cùng đáy, cùng chiều cao với lăng trụ (cạnh A'B, A'C tô màu).", en: "A right prism ABC.A'B'C' with a base right-angled at A, and the pyramid A'.ABC with the same base and height (edges A'B and A'C highlighted)." },
   },
-  "11/goc-dt-mp": {
-    points: { ...sabcd.points },
-    edges: sabcd.edges.map((e) => (e.a === "S" && e.b === "B" ? { ...e, s: "hl" as const } : e.a === "A" && e.b === "B" ? { ...e, s: "hl2" as const } : e)).concat([{ a: "A", b: "C", s: "hl2" }]),
-    planes: [{ pts: ["A", "B", "C", "D"], tone: "a" }],
-    right: [{ at: "A", p: "S", q: "B" }],
-    angles: [{ at: "B", p: "S", q: "A", label: "45°" }],
-    alt: { vi: "Hình chóp S.ABCD có SA vuông góc với đáy hình vuông. Hình chiếu của SB là AB nên góc giữa SB và đáy là góc SBA; hình chiếu của SC là AC.", en: "A pyramid S.ABCD with SA perpendicular to the square base. The projection of SB is AB so the angle between SB and the base is the angle SBA; the projection of SC is AC." },
-  },
   "11/the-tich-goc": {
     points: { S: [0, 0, 5 * Math.sqrt(3)], A: [0, 0, 0], B: [3, 0, 0], C: [3, 4, 0] },
     edges: [{ a: "S", b: "A" }, { a: "S", b: "B" }, { a: "S", b: "C", s: "hl" }, { a: "A", b: "B" }, { a: "B", b: "C" }, { a: "A", b: "C", s: "hl2" }],
