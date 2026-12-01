@@ -3,6 +3,7 @@ import { A } from "../lib/route.tsx";
 import { AreaNav } from "./AreaNav.tsx";
 import { Logo } from "./Logo.tsx";
 import { Prefs } from "./Prefs.tsx";
+import { QuickSearch } from "./QuickSearch.tsx";
 
 /**
  * Đầu trang chung cho mọi trang: logo | nhóm | Tùy chọn, Mục lục; hàng thứ hai mặc định là các trang
@@ -13,7 +14,10 @@ export function SiteHeader({ sub }: { sub?: ReactNode }) {
     <header className="bar">
       <A className="brand" href="/"><Logo /> Bàn Toán</A>
       <AreaNav sub={sub} />
-      <Prefs />
+      <div className="bar-actions">
+        <QuickSearch />
+        <Prefs />
+      </div>
     </header>
   );
 }

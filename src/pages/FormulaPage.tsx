@@ -1,6 +1,7 @@
 import katex from "katex";
 import { useEffect, useMemo, useState } from "react";
 import { formulaGroups, searchFormulas } from "../content/formulaBook.ts";
+import { useRoute } from "../lib/useRoute.ts";
 import { t } from "../lib/text.ts";
 import { PageFrame } from "../ui/PageFrame.tsx";
 import { useLang } from "../ui/useLang.ts";
@@ -9,10 +10,23 @@ const formulaCount = formulaGroups.reduce((sum, group) => sum + group.items.leng
 
 export function FormulaPage() {
   const lang = useLang();
-  const [query, setQuery] = useState("");
+  const { search, go } = useRoute();
+  const urlQuery = new URLSearchParams(search).get("q") ?? "";
+  const [query, setQuery] = useState(urlQuery);
   useEffect(() => {
     document.title = t(lang, "Sổ công thức · Bàn Toán", "Formulas · Bàn Toán");
   }, [lang]);
+  useEffect(() => {
+    setQuery(urlQuery);
+  }, [urlQuery]);
+  const updateQuery = (value: string) => {
+    setQuery(value);
+    const params = new URLSearchParams(search);
+    if (value.trim()) params.set("q", value);
+    else params.delete("q");
+    const suffix = params.toString();
+    go(`/so-cong-thuc${suffix ? `?${suffix}` : ""}`, "replace");
+  };
   const groups = searchFormulas(query);
   return (
     <PageFrame
@@ -23,7 +37,7 @@ export function FormulaPage() {
       <form className="search" role="search" onSubmit={(event) => event.preventDefault()}>
         <input
           value={query}
-          onChange={(event) => setQuery(event.target.value)}
+          onChange={(event) => updateQuery(event.target.value)}
           placeholder={t(lang, "Tìm, ví dụ Viète hoặc đạo hàm", "Search, e.g. Viète or derivative")}
           aria-label={t(lang, "Tìm công thức", "Search formulas")}
         />

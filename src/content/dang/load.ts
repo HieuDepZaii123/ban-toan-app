@@ -20,6 +20,9 @@ const loaders: Record<string, () => Promise<TopicDang>> = {
   combo: () => import("./combo.ts").then((mod) => mod.comboDang),
   probability: () => import("./probability.ts").then((mod) => mod.probabilityDang),
   "thong-ke": () => import("./thong-ke.ts").then((mod) => mod.thongKeDang),
+  "linear-algebra": () => import("./linear-algebra.ts").then((mod) => mod.linearAlgebraDang),
+  "calculus-advanced": () => import("./calculus-advanced.ts").then((mod) => mod.calculusAdvancedDang),
+  "probability-advanced": () => import("./probability-advanced.ts").then((mod) => mod.probabilityAdvancedDang),
 };
 
 export const DANG_IDS: readonly string[] = Object.keys(loaders);

@@ -1,4 +1,4 @@
-import { fold } from "../lib/text.ts";
+import { matchesTerms, searchTerms } from "../lib/text.ts";
 
 type FormulaItem = { name: string; tex: string };
 type FormulaGroup = { title: string; items: FormulaItem[] };
@@ -59,10 +59,10 @@ export const formulaGroups: FormulaGroup[] = [
 ];
 
 export function searchFormulas(query: string): FormulaGroup[] {
-  const needle = fold(query.trim());
-  if (!needle) return formulaGroups;
+  const terms = searchTerms(query);
+  if (terms.length === 0) return formulaGroups;
   return formulaGroups.flatMap((group) => {
-    const items = group.items.filter((item) => fold(`${group.title} ${item.name} ${item.tex}`).includes(needle));
+    const items = group.items.filter((item) => matchesTerms(`${group.title} ${item.name} ${item.tex}`, terms));
     return items.length ? [{ title: group.title, items }] : [];
   });
 }

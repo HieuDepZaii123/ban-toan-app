@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { cards, QUESTION_TOTAL, streamName, streams } from "../content/cards.ts";
 import { A } from "../lib/route.tsx";
+import { useRoute } from "../lib/useRoute.ts";
 import { sciences } from "../science/catalog.ts";
 import { countRight, useSlice } from "../lib/store.ts";
 import { toggleBookmark } from "../lib/store.ts";
-import { fold, t } from "../lib/text.ts";
+import { matchesTerms, searchTerms, t } from "../lib/text.ts";
 import { SiteHeader } from "../ui/SiteHeader.tsx";
 import { SiteFooter } from "../ui/SiteFooter.tsx";
 import { useLang } from "../ui/useLang.ts";
@@ -15,34 +16,31 @@ import { WhyDifferent } from "./WhyDifferent.tsx";
 
 export function HomeDesk() {
   const lang = useLang();
-  const [query, setQuery] = useState("");
-  const searchRef = useRef<HTMLInputElement>(null);
-  const folded = fold(query.trim());
+  const { search, go } = useRoute();
+  const urlQuery = new URLSearchParams(search).get("q") ?? "";
+  const [query, setQuery] = useState(urlQuery);
+  const terms = useMemo(() => searchTerms(query), [query]);
 
   useEffect(() => {
     document.title = "Bàn Toán";
   }, []);
 
   useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey) return;
-      const target = event.target;
-      if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) return;
-      event.preventDefault();
-      searchRef.current?.focus();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
+    setQuery(urlQuery);
+  }, [urlQuery]);
+
+  const updateQuery = (value: string) => {
+    setQuery(value);
+    go(value ? `/?q=${encodeURIComponent(value)}` : "/", "replace");
+  };
 
   const visible = useMemo(
     () =>
       cards.filter((topic) => {
-        if (!folded) return true;
-        const hay = fold(`${topic.title} ${topic.titleEn} ${topic.blurb} ${topic.blurbEn} ${streamName(topic.stream, "vi")} ${streamName(topic.stream, "en")}`);
-        return hay.includes(folded);
+        const hay = `${topic.title} ${topic.titleEn} ${topic.blurb} ${topic.blurbEn} ${streamName(topic.stream, "vi")} ${streamName(topic.stream, "en")}`;
+        return matchesTerms(hay, terms);
       }),
-    [folded],
+    [terms],
   );
 
   return (
@@ -51,17 +49,16 @@ export function HomeDesk() {
       <SiteHeader />
       <main id="content">
         <Welcome
-          searching={folded !== ""}
+          searching={terms.length > 0}
           start={
-            <section className={`home-start${folded ? " is-searching" : ""}`} aria-label={t(lang, "Bắt đầu", "Start")}>
-              {folded ? null : <Continue />}
+            <section className={`home-start${terms.length > 0 ? " is-searching" : ""}`} aria-label={t(lang, "Bắt đầu", "Start")}>
+              {terms.length > 0 ? null : <Continue />}
               <div className="home-find">
                 <form className="search home-search" role="search" onSubmit={(event) => event.preventDefault()}>
                   <input
                     id="search"
-                    ref={searchRef}
                     value={query}
-                    onChange={(event) => setQuery(event.target.value)}
+                    onChange={(event) => updateQuery(event.target.value)}
                     placeholder={t(lang, "Tìm tờ, ví dụ đạo hàm", "Find a sheet, for example derivative")}
                     aria-label={t(lang, "Tìm chuyên đề", "Search topics")}
                     autoComplete="off"
@@ -74,7 +71,13 @@ export function HomeDesk() {
         />
         <div id="chuyen-de" className="topic-anchor" />
         {visible.length === 0 ? (
-          <p className="empty">{t(lang, `Không thấy tờ nào với “${query.trim()}”.`, `No sheet matches “${query.trim()}”.`)}</p>
+          <p className="empty">
+            {t(lang, `Không thấy tờ nào với “${query.trim()}”.`, `No sheet matches “${query.trim()}”.`)}
+            {" "}
+            <button type="button" className="text-btn" onClick={() => updateQuery("")}>
+              {t(lang, "Xóa tìm kiếm", "Clear search")}
+            </button>
+          </p>
         ) : (
           streams.map((stream) => {
             const rows = visible.filter((topic) => topic.stream === stream.id);
@@ -227,7 +230,7 @@ function TopicRow({ id }: { id: string }) {
       <span className="topic-copy">
         <strong>{lang === "en" ? topic.titleEn : topic.title}</strong>
         <small>
-          {t(lang, "Lớp", "Grade")} {topic.grade}
+          {topic.grade === "university" ? t(lang, "Đại học", "University") : `${t(lang, "Lớp", "Grade")} ${topic.grade}`}
           {" · "}
           {streamName(topic.stream, lang)}
         </small>

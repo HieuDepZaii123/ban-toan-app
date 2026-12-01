@@ -79,6 +79,18 @@ export const lectures: Record<CardId, [LectureVideo, LectureVideo]> = {
     { slot: "thong-ke-basic", youtubeId: "", title: "Trung bình, phương sai và độ phân tán", level: "basic" },
     { slot: "thong-ke-exam", youtubeId: "", title: "Tứ phân vị, độ lệch chuẩn và mẫu ghép nhóm", level: "exam" },
   ],
+  "linear-algebra": [
+    { slot: "linear-algebra-basic", youtubeId: "", title: "Ma trận, định thức và hệ tuyến tính", level: "basic" },
+    { slot: "linear-algebra-exam", youtubeId: "", title: "Giá trị riêng và độc lập tuyến tính", level: "exam" },
+  ],
+  "calculus-advanced": [
+    { slot: "calculus-advanced-basic", youtubeId: "", title: "Chuỗi và hội tụ", level: "basic" },
+    { slot: "calculus-advanced-exam", youtubeId: "", title: "Đạo hàm riêng và tích phân bội", level: "exam" },
+  ],
+  "probability-advanced": [
+    { slot: "probability-advanced-basic", youtubeId: "", title: "Biến ngẫu nhiên, kỳ vọng và phương sai", level: "basic" },
+    { slot: "probability-advanced-exam", youtubeId: "", title: "Phân phối chuẩn và định lý giới hạn trung tâm", level: "exam" },
+  ],
 };
 
 /** Bài giảng các mảng Khoa học — cùng kiểu id với Toán. */

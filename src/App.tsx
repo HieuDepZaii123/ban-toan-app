@@ -31,12 +31,13 @@ const MissPage = lazy(() => import("./pages/MissPage.tsx").then((mod) => ({ defa
 const ReferPage = lazy(() => import("./pages/ReferPage.tsx").then((mod) => ({ default: mod.ReferPage })));
 const AboutPage = lazy(() => import("./pages/AboutPage.tsx").then((mod) => ({ default: mod.AboutPage })));
 const ResearchIdeasPage = lazy(() => import("./pages/ResearchIdeasPage.tsx").then((mod) => ({ default: mod.ResearchIdeasPage })));
+const SearchPage = lazy(() => import("./pages/SearchPage.tsx").then((mod) => ({ default: mod.SearchPage })));
 const DocPage = lazy(() => import("./pages/DocPage.tsx").then((mod) => ({ default: mod.DocPage })));
 const MethodsPage = lazy(() => import("./pages/MethodsPage.tsx").then((mod) => ({ default: mod.MethodsPage })));
 const ThptPracticePage = lazy(() => import("./pages/ThptPracticePage.tsx").then((mod) => ({ default: mod.ThptPracticePage })));
-const CheckPage = lazy(() => import("./check/CheckPage.tsx").then((mod) => ({ default: mod.CheckPage })));
-const ParentPage = lazy(() => import("./parent/ParentPage.tsx").then((mod) => ({ default: mod.ParentPage })));
-const ReportPage = lazy(() => import("./parent/ReportPage.tsx").then((mod) => ({ default: mod.ReportPage })));
+const CheckPage = lazy(() => import("./pages/CheckPage.tsx").then((mod) => ({ default: mod.CheckPage })));
+const ParentPage = lazy(() => import("./pages/ParentPage.tsx").then((mod) => ({ default: mod.ParentPage })));
+const ReportPage = lazy(() => import("./pages/ReportPage.tsx").then((mod) => ({ default: mod.ReportPage })));
 const GradePracticePage = lazy(() => import("./pages/GradePracticePage.tsx").then((mod) => ({ default: mod.GradePracticePage })));
 const CalcPage = lazy(() => import("./pages/CalcPage.tsx").then((mod) => ({ default: mod.CalcPage })));
 const ProgressReportPage = lazy(() => import("./pages/ProgressReportPage.tsx").then((mod) => ({ default: mod.ProgressReportPage })));
@@ -121,6 +122,7 @@ function Shell() {
   if (path === "/gioi-thieu") return <AboutPage />;
   if (path === "/gioi-thieu-ban-be") return <ReferPage />;
   if (path === "/nghien-cuu") return <ResearchIdeasPage />;
+  if (path === "/tim-kiem") return <SearchPage />;
   if (path === "/soan-tai-lieu") return <DocPage />;
   if (path === "/may-tinh") return <CalcPage />;
   if (path === "/bao-cao-ca-nhan") return <ProgressReportPage />;

@@ -234,7 +234,7 @@ function controlChars(value: unknown, where: string): void {
 
 assert(hasControl(String.fromCharCode(11)), "bộ dò ký tự điều khiển");
 assert(!hasControl("ok"), "bộ dò ký tự điều khiển");
-assert(allDang.length === 15, "đủ 15 chủ đề");
+assert(allDang.length === 18, "đủ 18 chủ đề");
 // The page loads one topic through load.ts: every topic must load, and load the same object the tests check.
 assert(DANG_IDS.length === allDang.length && allDang.every((topic) => DANG_IDS.includes(topic.id)), "load.ts có đủ các chủ đề của index.ts");
 for (const topic of allDang) assert((await loadDang(topic.id)) === topic, `${topic.id}: load.ts trả đúng dạng bài`);

@@ -70,8 +70,17 @@ const summaries = {
   combo: comboSummary,
   probability: chanceSummary,
   "thong-ke": (_params, lang) => lang === "en"
-    ? "The mean and median say where data gather; the variance, standard deviation and quartiles say how widely they spread."
-    : "Số trung bình và trung vị cho biết dữ liệu tụ quanh đâu; phương sai, độ lệch chuẩn và tứ phân vị cho biết dữ liệu trải rộng bao nhiêu.",
+    ? "Mean, variance and Pearson correlation describe and compare numerical data."
+    : "Trung bình, phương sai và hệ số tương quan Pearson mô tả và so sánh dữ liệu số.",
+  "linear-algebra": (_params, lang) => lang === "en"
+    ? "Matrices, determinants and eigenvalues describe linear systems and transformations."
+    : "Ma trận, định thức và giá trị riêng mô tả hệ tuyến tính và phép biến đổi.",
+  "calculus-advanced": (_params, lang) => lang === "en"
+    ? "Series, partial derivatives and multiple integrals extend single-variable calculus."
+    : "Chuỗi, đạo hàm riêng và tích phân bội mở rộng giải tích một biến.",
+  "probability-advanced": (_params, lang) => lang === "en"
+    ? "Random variables, expectation, variance and limit theorems model uncertainty."
+    : "Biến ngẫu nhiên, kỳ vọng, phương sai và định lý giới hạn mô hình hóa sự ngẫu nhiên.",
 } satisfies Record<CardId, SummaryFn>;
 
 export function topicSummary(id: string, params: Record<string, number> | undefined, lang: Lang): string {

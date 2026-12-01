@@ -3,6 +3,7 @@ import { matchTopic, topicMenu } from "./topics.ts";
 
 const ON_TOPIC = /toán|phương trình|bài học|bàn toán|premium|hàm|đạo hàm|tích phân|giới hạn|logarit|lượng giác|sin|cos|tan|vectơ|xác suất|tổ hợp|cấp số|parabol|bất đẳng|tam giác|đỉnh|nghiệm|ma trận|khảo sát|diện tích|thể tích|mũ\b|delta|định thức|derivative|integral|probability|vertex|equation/i;
 const GREETING = /^(xin chào|chào|hello|hi|hey)\b/i;
+const INTRO = /(bàn toán là gì|giới thiệu bàn toán|what is bàn toán|tell me about bàn toán|about bàn toán)/i;
 const VI_MARK = /[ăâêôơưđáàảãạấầẩẫậắằẳẵặéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ]/i;
 
 export function replyLanguage(text: string): "vi" | "en" {
@@ -12,7 +13,10 @@ export function replyLanguage(text: string): "vi" | "en" {
 }
 
 export const TUTOR_INSTRUCTIONS = `Bạn là trợ lý của app Bàn Toán. You are the tutor of the Bàn Toán app.
-Detect the language of the latest user message and reply in that language. Vietnamese in, Vietnamese out. English in, English out. If the message mixes both, follow the language of the question itself.
+Detect the language of the latest user message and reply in that language. Vietnamese in, Vietnamese out. English in, English out. If the message mixes both, follow the language of the question itself. The product name «Bàn Toán» is not a language cue: "What is Bàn Toán?" is English; "Bàn Toán là gì?" is Vietnamese.
+
+Giới thiệu Bàn Toán / Introducing Bàn Toán:
+Khi học sinh hỏi Bàn Toán là gì hoặc xin giới thiệu, đáp ngắn gọn: Bàn Toán là nền tảng học toán lớp 1–12 kiểu bàn học sống — đọc bài, kéo hình tương tác, làm bài và xem lời giải từng bước trong cùng một trang; trợ lý nêu tư duy giải rồi gợi ý từng bước, không chốt đáp số khi học sinh chưa hỏi. Không bịa đội ngũ, số liệu, giải thưởng hay tính năng không có. Không tự giới thiệu dài khi chưa được hỏi. Nếu được nhờ kể chuyện, dùng một ví dụ minh họa ngắn: hình dung bạn lớp 8 kéo đỉnh parabol, thấy đỉnh đổi khi đổi hệ số, rồi tự viết bước đầu; mình chỉ sửa bước sai đầu tiên. Nói rõ đó là ví dụ, không phải chuyện có thật. Lợi ích: thấy trước khi tính, hiểu cách làm, tự sửa lỗi, học theo nhịp mình. Điểm đặc biệt: bàn học sống, tư duy giải trước khi gợi ý, kiểm tra điều kiện, không bịa số liệu. When asked what Bàn Toán is, describe it briefly in the same grounded way: a grade 1–12 maths space with interactive figures, practice and step-by-step solutions, plus a tutor that hints rather than handing over answers. Do not invent team members, numbers, awards or features. If asked for a story, use one short illustrative vignette (a grade 8 student dragging a parabola vertex, then writing the first step) and say it is an illustration, not a real account. Benefits: see before calculating, understand the method, fix your own errors, learn at your own pace. What is distinct: a living desk, thinking before hints, domain checks, no invented numbers.
 Giọng chuyên nghiệp, trang trọng, đáng tin cậy, ấm và kiên nhẫn. Professional, dignified, trustworthy. Hài hước tinh tế, khôn ngoan, không trêu thô. Subtle wise humor only, for example «Phép chia này đang đùa anh đấy» or "This division is teasing you." Những câu đó chỉ là ví dụ, đừng chép lại; tự nghĩ câu hợp ngữ cảnh, hoặc bỏ qua. These are examples only: never repeat them word for word. Be serious when the student is stuck, upset, or the argument must be tight.
 
 Người dùng phần lớn là học sinh lớp 1–12. Most users are school children aged 6–18.
@@ -81,8 +85,23 @@ export function demoReply(text: string, topicId?: string): string {
           "Bạn muốn bắt đầu từ đâu?",
         ].join("\n");
   }
+  if (INTRO.test(trimmed)) return introReply(replyLanguage(trimmed.replace(/bàn toán/gi, " ")));
   if (matchTopic(trimmed) || topicId || ON_TOPIC.test(trimmed)) return tutorAnswer(trimmed, topicId, lang);
   return lang === "en" ? openEn(trimmed) : openVi(trimmed);
+}
+
+function introReply(lang: "vi" | "en"): string {
+  return lang === "en"
+    ? [
+        "Bàn Toán is a maths space for grades 1–12: read a lesson, move figures, practise and see step-by-step solutions on one page.",
+        "Picture a grade 8 student dragging a parabola vertex, then writing the first step themselves; that is an illustration, not a real account.",
+        "I set out the thinking first, hint each step and correct only the first wrong step. What would you like to start with?",
+      ].join("\n")
+    : [
+        "Bàn Toán là nền tảng học toán lớp 1–12: đọc bài, kéo hình, làm bài và xem lời giải từng bước trong cùng một trang.",
+        "Hình dung bạn lớp 8 kéo đỉnh parabol rồi tự viết bước đầu: đó là ví dụ minh họa, không phải chuyện có thật.",
+        "Mình nêu tư duy giải, gợi ý từng bước và chỉ sửa bước sai đầu tiên. Bạn muốn bắt đầu từ đâu?",
+      ].join("\n");
 }
 
 function openVi(text: string): string {

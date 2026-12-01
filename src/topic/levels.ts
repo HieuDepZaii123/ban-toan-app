@@ -85,10 +85,28 @@ export const advanced: Record<string, { lines: string[]; drill: string; answer: 
     steps: ["Cả ba sấp có xác suất $1/8$.", "$1-1/8=7/8$."],
   },
   "thong-ke": {
-    lines: ["Cộng cùng một số vào mọi giá trị: trung bình dời theo, phương sai giữ nguyên.", "Nhân mọi giá trị với $k$: trung bình nhân $k$, phương sai nhân $k^2$, độ lệch chuẩn nhân $|k|$."],
-    drill: "Dãy có trung bình $6$, phương sai $4$. Mỗi giá trị đổi thành $3x+1$. Tìm trung bình và phương sai mới.",
-    answer: "Trung bình $19$, phương sai $36$.",
-    steps: ["Trung bình mới $3\\cdot 6+1=19$.", "Cộng $1$ không đổi phương sai; nhân $3$ thì phương sai nhân $9$: $4\\cdot 9=36$."],
+    lines: ["Cộng cùng số vào mọi điểm thì trung bình dịch chuyển nhưng phương sai không đổi.", "Hệ số Pearson $r$ đo mức độ liên hệ tuyến tính, không chứng minh nhân quả."],
+    drill: "Dãy $2,4,4,6,8$. Tính phương sai quần thể.",
+    answer: "$\\dfrac{104}{25}=4{,}16$",
+    steps: ["Trung bình $\\bar x=(2+4+4+6+8)/5=4{,}8$.", "Tổng bình phương độ lệch là $20{,}8$.", "Chia cho $n=5$ được $4{,}16=104/25$."],
+  },
+  "linear-algebra": {
+    lines: ["Hệ $Ax=b$ có nghiệm duy nhất khi $\\det(A)\\neq0$; nếu $\\det(A)=0$ cần kiểm tra hạng.", "Giá trị riêng thỏa $A v=\\lambda v$, với $v\\neq0$."],
+    drill: "Tính định thức của $\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}$.",
+    answer: "$-2$",
+    steps: ["Áp dụng $ad-bc$.", "$1\\cdot4-2\\cdot3=4-6=-2$."],
+  },
+  "calculus-advanced": {
+    lines: ["Chuỗi hình học $\\sum r^n$ hội tụ khi $|r|<1$.", "Đạo hàm riêng lấy theo một biến, coi biến còn lại là hằng."],
+    drill: "Cho $f(x,y)=x^2y$. Tính $\\partial f/\\partial x$ tại $(2,3)$.",
+    answer: "$12$",
+    steps: ["$\\partial f/\\partial x=2xy$.", "Thay $(2,3)$: $2\\cdot2\\cdot3=12$."],
+  },
+  "probability-advanced": {
+    lines: ["$E[X]=\\sum xP(X=x)$, $\\operatorname{Var}(X)=E[X^2]-(E[X])^2$.", "CLT: trung bình mẫu lớn xấp xỉ chuẩn khi phương sai hữu hạn."],
+    drill: "Cho $P(X=0)=0{,}5$, $P(X=2)=0{,}5$. Tính $E[X]$.",
+    answer: "$1$",
+    steps: ["$E[X]=0\\cdot0{,}5+2\\cdot0{,}5$.", "Kết quả $1$."],
   },
   linearalgebra: {
     lines: ["Hệ phương trình Ax=b có nghiệm khi rank(A) = rank M.", "Định thức không bằng 0 nghĩa là ma trận khả nghịch."],

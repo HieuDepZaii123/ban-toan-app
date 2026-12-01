@@ -18,6 +18,14 @@ export const SEARCH_GROUPS = [
 
 export type SearchKind = (typeof SEARCH_GROUPS)[number]["kind"];
 
+export const SEARCH_SUGGESTIONS = [
+  { vi: "Đạo hàm", en: "Derivative" },
+  { vi: "Tích phân", en: "Integral" },
+  { vi: "Xác suất", en: "Probability" },
+  { vi: "Thống kê", en: "Statistics" },
+  { vi: "Cauchy", en: "Cauchy" },
+] as const;
+
 export type SearchResult = {
   id: string;
   kind: SearchKind;
@@ -81,8 +89,8 @@ function staticDocs(): SearchDoc[] {
           topic.blurbEn,
           streamName(topic.stream, "vi"),
           streamName(topic.stream, "en"),
-          `Lớp ${topic.grade}`,
-          `Grade ${topic.grade}`,
+          topic.grade === "university" ? "Đại học" : `Lớp ${topic.grade}`,
+          topic.grade === "university" ? "University" : `Grade ${topic.grade}`,
         ],
       ),
     );

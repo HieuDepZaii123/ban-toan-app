@@ -17,6 +17,9 @@ const loaders: Record<string, () => Promise<TopicKnowledge>> = {
   combo: () => import("./combo.ts").then((mod) => mod.comboKnowledge),
   probability: () => import("./probability.ts").then((mod) => mod.probabilityKnowledge),
   "thong-ke": () => import("./thong-ke.ts").then((mod) => mod.thongKeKnowledge),
+  "linear-algebra": () => import("./linear-algebra.ts").then((mod) => mod.linearAlgebraKnowledge),
+  "calculus-advanced": () => import("./calculus-advanced.ts").then((mod) => mod.calculusAdvancedKnowledge),
+  "probability-advanced": () => import("./probability-advanced.ts").then((mod) => mod.probabilityAdvancedKnowledge),
 };
 
 export const KNOWLEDGE_IDS: readonly string[] = Object.keys(loaders);

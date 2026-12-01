@@ -2,18 +2,16 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { A } from "../lib/route.tsx";
 import { useRoute } from "../lib/useRoute.ts";
-import type { SearchResult } from "../lib/search.ts";
-import { groupLabel, resultDetail, resultTitle } from "../lib/search.ts";
+import {
+  SEARCH_SUGGESTIONS,
+  groupLabel,
+  resultDetail,
+  resultTitle,
+  searchSite,
+  type SearchResult,
+} from "../lib/search.ts";
 import { t } from "../lib/text.ts";
 import { useLang } from "./useLang.ts";
-
-const SUGGESTIONS = [
-  { vi: "Đạo hàm", en: "Derivative" },
-  { vi: "Tích phân", en: "Integral" },
-  { vi: "Xác suất", en: "Probability" },
-  { vi: "Thống kê", en: "Statistics" },
-  { vi: "Cauchy", en: "Cauchy" },
-];
 
 function typing(target: EventTarget | null): boolean {
   return target instanceof HTMLInputElement ||
@@ -69,18 +67,11 @@ export function QuickSearch() {
   }, [open, close]);
 
   useEffect(() => {
-    if (!open) return;
-    if (!query.trim()) {
-      setResults([]);
-      setLoading(false);
-      setActive(0);
-      return;
-    }
+    if (!open || !query.trim()) return;
     let live = true;
     setLoading(true);
     const timer = window.setTimeout(() => {
-      void import("../lib/search.ts")
-        .then((mod) => mod.searchSite(query, lang, 8))
+      void searchSite(query, lang, 8)
         .then((rows) => {
           if (!live) return;
           setResults(rows);
@@ -99,7 +90,7 @@ export function QuickSearch() {
     };
   }, [open, query, lang]);
 
-  const onInputKey = (event: React.KeyboardEvent<HTMLInputElement>) => {
+  const onInputKey = (event: ReactKeyboardEvent<HTMLInputElement>) => {
     if (event.key === "ArrowDown") {
       event.preventDefault();
       setActive((value) => (results.length === 0 ? 0 : (value + 1) % results.length));
@@ -156,7 +147,7 @@ export function QuickSearch() {
                   <div className="quick-suggest">
                     <p className="lecture-note">{t(lang, "Tìm phổ biến", "Popular searches")}</p>
                     <div className="quick-chips">
-                      {SUGGESTIONS.map((item) => (
+                      {SEARCH_SUGGESTIONS.map((item) => (
                         <button
                           key={item.en}
                           type="button"
