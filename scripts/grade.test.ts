@@ -132,7 +132,10 @@ for (const book of gradeBooks) {
   }
 }
 
-for (const card of cards) assert(linked.has(card.id), `chuyên đề ${card.id} chưa được nối từ lớp 10–12`);
+for (const card of cards) {
+  if (card.grade === "university") continue; // Đại học: không thuộc chương trình lớp 10–12.
+  assert(linked.has(card.id), `chuyên đề ${card.id} chưa được nối từ lớp 10–12`);
+}
 
 const allBlob = JSON.stringify(gradeBooks);
 assert(!allBlob.includes("BPT"), "còn viết tắt BPT");
