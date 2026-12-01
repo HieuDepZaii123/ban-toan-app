@@ -130,6 +130,7 @@ export const lop12TichPhanNC: GradeChapter = chuong("tp-nang-cao", "Tích phân 
       luyen(R`Tính $\displaystyle\int_0^4 |x-2|\,dx$.`, R`Giá trị bằng $4$.`, [{ expr: "integrate(2-x, (x, 0, 2))+integrate(x-2, (x, 2, 4))", expect: "4" }], R`Chia tại $x=2$: $\int_0^2(2-x)\,dx=2$ và $\int_2^4(x-2)\,dx=2$.`),
       luyen(R`Tính $\displaystyle\int_{-2}^1 |x|\,dx$.`, R`Giá trị bằng $\frac{5}{2}$.`, [{ expr: "integrate(-x, (x, -2, 0))+integrate(x, (x, 0, 1))", expect: "Rational(5,2)" }], R`Chia tại $x=0$: $\int_{-2}^0(-x)\,dx=2$ và $\int_0^1 x\,dx=\frac{1}{2}$.`),
       luyen(R`Tính $\displaystyle\int_0^{\pi}|\cos x|\,dx$.`, R`Giá trị bằng $2$.`, [{ expr: "integrate(cos(x), (x, 0, pi/2))-integrate(cos(x), (x, pi/2, pi))", expect: "2" }], R`Chia tại $x=\frac{\pi}{2}$: mỗi đoạn cho $1$, tổng là $2$.`),
+      luyen(R`Tính $\int_{-1}^2\left|x\right|dx$.`, R`Tích phân bằng $\frac52$.`, [{ expr: "Rational(1,2)+2", expect: "5/2" }], R`Tách tại $0$: $\int_{-1}^0(-x)\,dx=\frac12$ và $\int_0^2x\,dx=2$, tổng là $\frac52$.`),
     ],
     { topicId: "integral" }),
   bai("tp-chan-le", "Tích phân trên đoạn đối xứng và hàm chẵn, hàm lẻ",

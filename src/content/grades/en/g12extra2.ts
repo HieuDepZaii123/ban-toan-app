@@ -106,6 +106,7 @@ export const g12Extra2En: Record<string, LessonEn> = {
       [R`Compute $\displaystyle\int_0^4 |x-2|\,dx$.`, R`The value is $4$.`, R`Split at $x=2$: $\int_0^2(2-x)\,dx=2$ and $\int_2^4(x-2)\,dx=2$.`],
       [R`Compute $\displaystyle\int_{-2}^1 |x|\,dx$.`, R`The value is $\frac{5}{2}$.`, R`Split at $x=0$: $\int_{-2}^0(-x)\,dx=2$ and $\int_0^1 x\,dx=\frac{1}{2}$.`],
       [R`Compute $\displaystyle\int_0^{\pi}|\cos x|\,dx$.`, R`The value is $2$.`, R`Split at $x=\frac{\pi}{2}$: each piece gives $1$, so the total is $2$.`],
+      [R`Compute $\int_{-1}^2\left|x\right|dx$.`, R`The integral equals $\frac52$.`, R`Split at $0$: $\int_{-1}^0(-x)\,dx=\frac12$ and $\int_0^2x\,dx=2$, and the sum is $\frac52$.`],
     ],
   },
   "tp-chan-le": {

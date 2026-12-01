@@ -104,6 +104,7 @@ export const g12En: Record<string, LessonEn> = {
       [R`Is the derivative of $\frac{x^3}{3}$ equal to $x^2$?`, R`Yes, so $\frac{x^3}{3}$ is an antiderivative of $x^2$.`, R`Getting the original function back by differentiating is enough to confirm an antiderivative.`],
       [R`Is the derivative of $x^2+7$ the same as the derivative of $x^2$?`, R`Yes, both derivatives equal $2x$.`, R`A constant has derivative $0$. Two antiderivatives of the same function differ by a constant.`],
       [R`One antiderivative of $3x^2$ is $x^3$. What is the derivative of $x^3$?`, R`The derivative is $3x^2$.`, R`Check an antiderivative by differentiating it back.`],
+      [R`Let $F(x)$ be an antiderivative of $f(x)=3x^2+2$ with $F(0)=1$. Compute $F(1)$.`, R`The value $F(1)$ equals $4$.`, R`We have $F(x)=x^3+2x+C$ and $F(0)=1$ so $C=1$, hence $F(1)=1+2+1=4$.`],
     ],
   },
   "tich-phan-bai": {
@@ -124,6 +125,7 @@ export const g12En: Record<string, LessonEn> = {
       [R`Compute $\int_0^2 x\,\mathrm{d}x$.`, R`The integral equals $2$.`, R`The antiderivative $\frac{x^2}{2}$ at $2$ minus its value at $0$ gives $2$.`],
       [R`Compute $\int_0^1 1\,\mathrm{d}x$.`, R`The integral equals $1$.`, R`The antiderivative of the constant $1$ is $x$. The difference between the limits is $1$.`],
       [R`Compute $\int_1^3 2x\,\mathrm{d}x$.`, R`The integral equals $8$.`, R`The antiderivative $x^2$ at $3$ minus at $1$ is $9-1$.`],
+      [R`Compute $\int_1^2(2x+1)\,dx$.`, R`The integral equals $4$.`, R`The antiderivative is $x^2+x$ so the value is $(4+2)-(1+1)=4$.`],
     ],
   },
   "dien-tich": {
@@ -144,6 +146,7 @@ export const g12En: Record<string, LessonEn> = {
       [R`What is the area under $y=1$ from $0$ to $3$?`, R`The area is $3$.`, R`The region is a rectangle of height $1$ and width $3$. The integral gives the same result.`],
       [R`What is the area under $y=2x$ from $0$ to $1$?`, R`The area is $1$.`, R`The function is non-negative on the interval. The antiderivative $x^2$ gives the difference $1$.`],
       [R`What is the area under $y=3x^2$ from $0$ to $1$?`, R`The area is $1$.`, R`The function is non-negative on the interval. The integral was just computed in the integrals lesson.`],
+      [R`Compute the area of the region bounded by $y=x$ and $y=x^2$.`, R`The area equals $\frac16$.`, R`The graphs meet at $x=0$ and $x=1$, and $\int_0^1(x-x^2)\,dx=\frac12-\frac13=\frac16$.`],
     ],
   },
   "the-tich-tp": {
@@ -164,6 +167,7 @@ export const g12En: Record<string, LessonEn> = {
       [R`Compute $\pi\int_0^1 1\,\mathrm{d}x$.`, R`The volume is $\pi$.`, R`This is a cylinder of radius $1$ and height $1$. The integral confirms the cylinder formula.`],
       [R`Compute $\int_0^1 x^2\,\mathrm{d}x$ before multiplying by $\pi$.`, R`The integral is $\frac{1}{3}$.`, R`Multiply by $\pi$ after the integral is done. This order avoids mistakes with the coefficient.`],
       [R`If the boundary function is $2$ on $[0,1]$, what is the volume of the solid?`, R`The volume is $4\pi$.`, R`The squared radius is $4$. The integral of the constant $4$ over an interval of length $1$ is $4$.`],
+      [R`The region bounded by $y=x$, the $Ox$ axis and $x=2$ is rotated about $Ox$. The volume equals how many times $\pi$?`, R`The volume equals $\frac{8\pi}{3}$.`, R`We have $V=\pi\int_0^2x^2\,dx=\pi\cdot\frac{8}{3}$.`],
     ],
   },
   "vecto-kg": {
