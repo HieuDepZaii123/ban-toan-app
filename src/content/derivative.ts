@@ -157,27 +157,7 @@ export const derivativeQuestions: Question[] = [
       R`$100$ m is $20 \cdot 5$, forgetting that the car is slowing. $80$ m is $20 \cdot 4$, using the acceleration $4$ as if it were the number of seconds. $20$ m is a speed, not a distance.`,
     ],
   },
-  // Thêm từ main (69f48b8), viết lại: đúng dấu, đúng toán, đáp án đúng đứng đầu (ứng dụng tự xáo).
-  {
-    id: "deriv-concave",
-    prompt: R`Đồ thị $f(x) = x^3 - 3x$ có điểm uốn tại hoành độ nào?`,
-    promptEn: R`At which $x$ does the graph of $f(x) = x^3 - 3x$ have its inflection point?`,
-    choices: [R`$x = 0$`, R`$x = 1$`, R`$x = -1$`, "Không có điểm uốn"],
-    choicesEn: [R`$x = 0$`, R`$x = 1$`, R`$x = -1$`, "No inflection point"],
-    answer: 0,
-    hint: R`Điểm uốn là nơi $f''$ đổi dấu.`,
-    hintEn: R`An inflection point is where $f''$ changes sign.`,
-    steps: [
-      R`$f'(x) = 3x^2 - 3$, $f''(x) = 6x$.`,
-      R`$f''(x) = 6x$ đổi dấu tại $x = 0$ (âm bên trái, dương bên phải), nên điểm uốn là $(0; 0)$.`,
-      R`$x = \pm 1$ là nghiệm của $f'(x) = 0$: đó là cực đại $x = -1$ và cực tiểu $x = 1$, không phải điểm uốn.`,
-    ],
-    stepsEn: [
-      R`$f'(x) = 3x^2 - 3$, $f''(x) = 6x$.`,
-      R`$f''(x) = 6x$ changes sign at $x = 0$ (negative on the left, positive on the right), so the inflection point is $(0; 0)$.`,
-      R`$x = \pm 1$ solve $f'(x) = 0$: they are the maximum $x = -1$ and the minimum $x = 1$, not inflection points.`,
-    ],
-  },
+  // Thêm sau (PR #61): đúng chương trình GDPT 2018, không trùng câu sẵn có; đáp án đúng đứng đầu, ứng dụng tự xáo.
   {
     id: "deriv-2nd",
     prompt: R`Cho $f(x) = x^3$. Tính $f''(2)$.`,
@@ -196,26 +176,6 @@ export const derivativeQuestions: Question[] = [
       R`$f'(x) = 3x^2$, $f''(x) = 6x$.`,
       R`$f''(2) = 6 \cdot 2 = 12$.`,
       R`$6$ is the coefficient of $f''$ before substituting. $8 = f(2)$. $24 = 3 \cdot 2^3$ is a wrong derivative.`,
-    ],
-  },
-  {
-    id: "deriv-concavity",
-    prompt: R`Trên khoảng $(0; 4)$, đồ thị $f(x) = -x^2 + 4x$ có bề lõm quay về phía nào?`,
-    promptEn: R`On $(0; 4)$, which way does the graph of $f(x) = -x^2 + 4x$ bend?`,
-    choices: ["Quay xuống", "Quay lên", R`Đổi chiều tại $x = 2$`, "Không xác định được"],
-    choicesEn: ["Concave down", "Concave up", R`It changes at $x = 2$`, "It cannot be decided"],
-    answer: 0,
-    hint: R`Xét dấu $f''(x)$.`,
-    hintEn: R`Look at the sign of $f''(x)$.`,
-    steps: [
-      R`$f'(x) = -2x + 4$, $f''(x) = -2$.`,
-      R`$f''(x) = -2 < 0$ trên cả khoảng, nên bề lõm quay xuống.`,
-      R`$x = 2$ là nơi $f'(x) = 0$ (đỉnh), không phải nơi đổi chiều lõm: $f''$ không đổi dấu.`,
-    ],
-    stepsEn: [
-      R`$f'(x) = -2x + 4$, $f''(x) = -2$.`,
-      R`$f''(x) = -2 < 0$ on the whole interval, so the graph is concave down.`,
-      R`$x = 2$ is where $f'(x) = 0$ (the vertex), not a change of concavity: $f''$ keeps its sign.`,
     ],
   },
   {

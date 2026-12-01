@@ -147,7 +147,7 @@ export const quadraticQuestions: Question[] = [
       R`$C(2) = 8 - 16 + 11 = 3$. The $11$ is $C(0)$. Using $x = -\dfrac{b}{a} = 4$ puts the value $3$ in the wrong place: $C(4) = 11$, not $3$.`,
     ],
   },
-  // Thêm từ main (69f48b8), viết lại: đúng dấu, đúng toán, đáp án đúng đứng đầu (ứng dụng tự xáo).
+  // Thêm sau (PR #61): đúng chương trình GDPT 2018, không trùng câu sẵn có; đáp án đúng đứng đầu, ứng dụng tự xáo.
   {
     id: "quad-axis",
     prompt: R`Parabol $y = 2(x - 3)^2 - 5$ có trục đối xứng là đường thẳng nào?`,
@@ -206,46 +206,6 @@ export const quadraticQuestions: Question[] = [
       R`We need two numbers with sum $5$ and product $6$: $2$ and $3$.`,
       R`So $x^2 + 5x + 6 = (x + 2)(x + 3)$. Expanding: $x^2 + 3x + 2x + 6$, which checks.`,
       R`$(x - 2)(x - 3)$ gives $-5x$. $(x + 1)(x + 6)$ has product $6$ but sum $7$. $(x - 1)(x - 6)$ has the wrong signs and sum.`,
-    ],
-  },
-  {
-    id: "quad-read",
-    prompt: R`Parabol $y = x^2 - 4x$ có đỉnh là điểm nào?`,
-    promptEn: R`What is the vertex of the parabola $y = x^2 - 4x$?`,
-    choices: [R`$(2; -4)$`, R`$(-2; 12)$`, R`$(4; 0)$`, R`$(2; 4)$`],
-    choicesEn: [R`$(2; -4)$`, R`$(-2; 12)$`, R`$(4; 0)$`, R`$(2; 4)$`],
-    answer: 0,
-    hint: R`Hoành độ đỉnh $x = -\dfrac{b}{2a}$, rồi thế vào để tìm tung độ.`,
-    hintEn: R`The vertex has $x = -\dfrac{b}{2a}$; substitute to get $y$.`,
-    steps: [
-      R`$a = 1$, $b = -4$, nên $x = -\dfrac{-4}{2} = 2$.`,
-      R`$y(2) = 4 - 8 = -4$. Đỉnh là $(2; -4)$.`,
-      R`$(-2; 12)$ lấy nhầm $x = \dfrac{b}{2a}$. $(4; 0)$ là một giao điểm với trục $Ox$. $(2; 4)$ sai dấu tung độ.`,
-    ],
-    stepsEn: [
-      R`$a = 1$, $b = -4$, so $x = -\dfrac{-4}{2} = 2$.`,
-      R`$y(2) = 4 - 8 = -4$. The vertex is $(2; -4)$.`,
-      R`$(-2; 12)$ uses $x = \dfrac{b}{2a}$ by mistake. $(4; 0)$ is one of the $x$-intercepts. $(2; 4)$ has the wrong sign of $y$.`,
-    ],
-  },
-  {
-    id: "quad-optim",
-    prompt: R`Hai số có tổng bằng $10$. Tích của chúng lớn nhất bằng bao nhiêu?`,
-    promptEn: R`Two numbers add up to $10$. What is the largest possible product?`,
-    choices: [R`$25$`, R`$24$`, R`$50$`, R`$100$`],
-    choicesEn: [R`$25$`, R`$24$`, R`$50$`, R`$100$`],
-    answer: 0,
-    hint: R`Gọi một số là $x$, số kia là $10 - x$. Tích là một hàm bậc hai của $x$.`,
-    hintEn: R`Call one number $x$ and the other $10 - x$. The product is a quadratic in $x$.`,
-    steps: [
-      R`Tích $P = x(10 - x) = -x^2 + 10x$, parabol có $a = -1 < 0$ nên đỉnh là giá trị lớn nhất.`,
-      R`Đỉnh tại $x = -\dfrac{10}{2 \cdot (-1)} = 5$, và $P(5) = 5 \cdot 5 = 25$.`,
-      R`$24 = 4 \cdot 6$ là một tích nhỏ hơn. $50 = 5 \cdot 10$ nhân nhầm với tổng. $100 = 10^2$ bình phương tổng.`,
-    ],
-    stepsEn: [
-      R`The product $P = x(10 - x) = -x^2 + 10x$ has $a = -1 < 0$, so the vertex is the maximum.`,
-      R`The vertex is at $x = -\dfrac{10}{2 \cdot (-1)} = 5$, and $P(5) = 5 \cdot 5 = 25$.`,
-      R`$24 = 4 \cdot 6$ is a smaller product. $50 = 5 \cdot 10$ multiplies by the sum. $100 = 10^2$ squares the sum.`,
     ],
   },
   {

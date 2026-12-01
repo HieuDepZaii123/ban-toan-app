@@ -1,7 +1,7 @@
 import type { Question } from "../types.ts";
 import { pick } from "../../lib/prng.ts";
 import { made, mathDec, questionById, read } from "./stem.ts";
-import { parametric, type Vary } from "./types.ts";
+import { fixedVary, parametric, type Vary } from "./types.ts";
 
 type Lang = "vi" | "en";
 
@@ -39,9 +39,11 @@ export function thongKeVary(questions: readonly Question[]): Vary[] {
     parametric(q("thong-ke-trung-binh"), (rng) => asParams(pick(rng, MEANS)), (params) => meanStem(q("thong-ke-trung-binh"), params)),
     parametric(q("thong-ke-trung-vi"), (rng) => asParams(pick(rng, MEDIANS)), (params) => medianStem(q("thong-ke-trung-vi"), params)),
     parametric(q("thong-ke-phuong-sai"), (rng) => asParams(pick(rng, VARIANCES)), (params) => varianceStem(q("thong-ke-phuong-sai"), params)),
-    parametric(q("thong-ke-do-lech"), (rng) => asParams(pick(rng, DEVIATIONS)), (params) => deviationStem(q("thong-ke-do-lech"), params)),
+    parametric(q("thong-ke-do-lech-chuan"), (rng) => asParams(pick(rng, DEVIATIONS)), (params) => deviationStem(q("thong-ke-do-lech-chuan"), params)),
     parametric(q("thong-ke-tu-phan-vi"), (rng) => asParams(pick(rng, QUARTILES)), (params) => quartileStem(q("thong-ke-tu-phan-vi"), params)),
     parametric(q("thong-ke-ghep-nhom"), (rng) => asParams(pick(rng, GROUPS)), (params) => groupStem(q("thong-ke-ghep-nhom"), params)),
+    // Câu cố định từ bản trên main: số liệu là một phần của ý câu hỏi.
+    ...["thong-ke-mot", "thong-ke-bang-tan-so", "thong-ke-cong-them", "thong-ke-nhan-len", "thong-ke-ngoai-lai"].map((id) => fixedVary(q(id))),
   ];
 }
 

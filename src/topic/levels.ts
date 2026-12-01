@@ -85,10 +85,10 @@ export const advanced: Record<string, { lines: string[]; drill: string; answer: 
     steps: ["Cả ba sấp có xác suất $1/8$.", "$1-1/8=7/8$."],
   },
   "thong-ke": {
-    lines: ["Ghép hai mẫu: số trung bình chung là trung bình có trọng số theo cỡ mẫu, không phải trung bình của hai số trung bình.", "Thêm hoặc bớt một giá trị: sửa tổng rồi chia lại, không cần cộng lại từ đầu."],
-    drill: "Lớp A có $20$ bạn, điểm trung bình $7$; lớp B có $30$ bạn, điểm trung bình $8$. Điểm trung bình của cả hai lớp.",
-    answer: "$7{,}6$",
-    steps: ["Tổng điểm lớp A là $20 \\cdot 7 = 140$, lớp B là $30 \\cdot 8 = 240$.", "Trung bình chung $\\dfrac{140 + 240}{50} = \\dfrac{380}{50} = 7{,}6$.", "Không lấy $\\dfrac{7 + 8}{2} = 7{,}5$, vì hai lớp có sĩ số khác nhau."],
+    lines: ["Cộng cùng một số vào mọi giá trị: trung bình dời theo, phương sai giữ nguyên.", "Nhân mọi giá trị với $k$: trung bình nhân $k$, phương sai nhân $k^2$, độ lệch chuẩn nhân $|k|$."],
+    drill: "Dãy có trung bình $6$, phương sai $4$. Mỗi giá trị đổi thành $3x+1$. Tìm trung bình và phương sai mới.",
+    answer: "Trung bình $19$, phương sai $36$.",
+    steps: ["Trung bình mới $3\\cdot 6+1=19$.", "Cộng $1$ không đổi phương sai; nhân $3$ thì phương sai nhân $9$: $4\\cdot 9=36$."],
   },
   linearalgebra: {
     lines: ["Hệ phương trình Ax=b có nghiệm khi rank(A) = rank M.", "Định thức không bằng 0 nghĩa là ma trận khả nghịch."],

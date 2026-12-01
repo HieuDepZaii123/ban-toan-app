@@ -199,8 +199,6 @@ const expected: Record<string, string> = {
   "quad-axis": String.raw`$x = 3$`,
   "quad-transform": String.raw`$(2; 3)$`,
   "quad-factor": String.raw`$(x + 2)(x + 3)$`,
-  "quad-read": String.raw`$(2; -4)$`,
-  "quad-optim": String.raw`$25$`,
   "quad-compare": "Bề lõm quay xuống và hẹp hơn",
   "quad-ddelta": String.raw`$c < 1$`,
   "trig-sin": String.raw`$\dfrac{1}{2}$`,
@@ -216,15 +214,13 @@ const expected: Record<string, string> = {
   "deriv-cubic": String.raw`$x = -1$ và $x = 1$`,
   "deriv-interval": String.raw`$3$ tại $x = 3$`,
   "deriv-brake": String.raw`$50\text{ m}$`,
-  "deriv-concave": String.raw`$x = 0$`,
   "deriv-2nd": String.raw`$12$`,
-  "deriv-concavity": "Quay xuống",
   "deriv-opt-area": String.raw`$x = 2$`,
   "deriv-decrease": "Nghịch biến",
   "thong-ke-trung-binh": String.raw`$6$`,
   "thong-ke-trung-vi": String.raw`$5$`,
   "thong-ke-phuong-sai": String.raw`$5{,}6$`,
-  "thong-ke-do-lech": String.raw`$2$`,
+  "thong-ke-do-lech-chuan": String.raw`$2$`,
   "thong-ke-tu-phan-vi": String.raw`$7$`,
   "thong-ke-ghep-nhom": String.raw`$23$`,
   "lim-hole": String.raw`$2$`,
@@ -293,11 +289,16 @@ const expected: Record<string, string> = {
   "cmb-mean": "4",
   "cmb-comm": "56",
   "cmb-order": "6",
+  "thong-ke-mot": String.raw`$8$`,
+  "thong-ke-bang-tan-so": String.raw`$6{,}4$`,
+  "thong-ke-cong-them": String.raw`$9$`,
+  "thong-ke-nhan-len": String.raw`$6$`,
+  "thong-ke-ngoai-lai": String.raw`$5$`,
 };
 
 assert(topics.length === 15, `topic count ${topics.length}`);
 assert(topics.filter((topic) => topic.status === "ready").length === 15, "ready count");
-assert(QUESTION_TOTAL === 208, `QUESTION_TOTAL ${QUESTION_TOTAL}`);
+assert(QUESTION_TOTAL === 209, `QUESTION_TOTAL ${QUESTION_TOTAL}`);
 
 const banks = [
   ["quadratic", quadraticQuestions],
@@ -346,12 +347,12 @@ for (const [id, numeric] of banks) {
     checkQuestion(question, question.choices[0]);
   }
 }
-assert(counted === 208, `bank size ${counted}`);
+assert(counted === 209, `bank size ${counted}`);
 checkSheets();
 for (const id of ["ineq", "vector", "analytic", "triangle", "combo"]) {
   assert(questionsFor(id).length === 13, `${id} bank`);
 }
-assert(questionsFor("derivative").length === 19, "derivative bank");
+assert(questionsFor("derivative").length === 17, "derivative bank");
 assert(topicSummary("ineq", undefined, "vi").includes("6,5"), "ineq summary");
 assert(topicSummary("vector", undefined, "vi").includes("3"), "vector summary");
 assert(topicSummary("analytic", undefined, "vi").includes("√2"), "analytic summary");

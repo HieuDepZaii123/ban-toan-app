@@ -1,6 +1,6 @@
 import type { TopicKnowledge } from "./types.ts";
 
-/** Mỗi chuyên đề một tệp, tải khi cần: trang một tờ không phải mang mọi bộ. */
+/** Mỗi chuyên đề một tệp, tải khi cần: trang một tờ không phải mang cả mười lăm bộ. */
 const loaders: Record<string, () => Promise<TopicKnowledge>> = {
   quadratic: () => import("./quadratic.ts").then((mod) => mod.quadraticKnowledge),
   ineq: () => import("./ineq.ts").then((mod) => mod.ineqKnowledge),

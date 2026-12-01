@@ -546,7 +546,7 @@ function PremiumBenefits() {
           {t(lang, ": đề miễn phí cũng xem điểm từng phần và chủ đề mất điểm. Premium là làm thêm đề, rồi ôn câu sai theo lịch.", ": the free paper also shows the score of each part and the topics that cost points. Premium is further papers, then reviewing missed questions on a schedule.")}
         </li>
         <li>
-          <b>{t(lang, "Tài liệu ôn tập 14 chuyên đề", "Study notes for 14 topics")}</b>
+          <b>{t(lang, "Tài liệu ôn tập 15 chuyên đề", "Study notes for 15 topics")}</b>
           {t(lang, ": bài giảng viết, lỗi hay gặp, ví dụ giải từng bước và đề tự luyện có đáp án, đọc trên trang hoặc tải PDF, Word để in.", ": written lecture notes, common mistakes, examples solved step by step and a self-test with answers, to read here or download as PDF or Word.")}
           {" "}<A href="/tai-lieu">{t(lang, "Xem tài liệu", "See the notes")}</A>
         </li>

@@ -65,24 +65,14 @@ function addedFixed(): Record<string, Choice> {
   const disc = Math.sqrt(b * b - 4 * c);
   const roots = [(-b + disc) / 2, (-b - disc) / 2].sort((p, q) => q - p);
   const factor = roots.map((r) => `(x ${r < 0 ? "+" : "-"} ${Math.abs(r)})`).join("");
-  // y = x^2 - 4x: the vertex is (-b/2a; y).
-  const vx = 4 / 2;
-  const vy = vx * vx - 4 * vx;
-  // Sum 10: the largest x(10 - x) on a fine grid.
-  let best = -Infinity;
-  for (let x = 0; x <= 10; x += 0.001) best = Math.max(best, x * (10 - x));
   // y = -2x^2 against y = x^2: the sign of a, and |a| against 1.
   const a = -2;
   const shapeVi = `Bề lõm quay ${a < 0 ? "xuống" : "lên"} và ${Math.abs(a) > 1 ? "hẹp" : "rộng"} hơn`;
   const shapeEn = `Opens ${a < 0 ? "downward" : "upward"} and ${Math.abs(a) > 1 ? "narrower" : "wider"}`;
   // x^2 + 2x + c: Δ = 4 - 4c > 0.
   const cBound = 4 / 4;
-  // f(x) = x^3 - 3x: f''(x) = 6x changes sign where 6x = 0.
-  const inflection = 0 / 6;
   // f(x) = x^3: f''(x) = 6x at x = 2.
   const second = 6 * 2;
-  // -x^2 + 4x: f''(x) = -2.
-  const curvature = -2;
   // Box from a 12 cm card: the largest x(12 - 2x)^2 on (0; 6) over a fine grid.
   let boxX = 0;
   let boxV = -Infinity;
@@ -99,13 +89,9 @@ function addedFixed(): Record<string, Choice> {
     "quad-axis": tex(`x = ${axisH}`),
     "quad-transform": tex(`(${shift.h}; ${shift.k})`),
     "quad-factor": tex(factor),
-    "quad-read": tex(`(${vx}; ${vy})`),
-    "quad-optim": tex(String(Math.round(best))),
     "quad-compare": { vi: shapeVi, en: shapeEn },
     "quad-ddelta": tex(`c < ${cBound}`),
-    "deriv-concave": tex(`x = ${inflection}`),
     "deriv-2nd": tex(String(second)),
-    "deriv-concavity": curvature < 0 ? { vi: "Quay xuống", en: "Concave down" } : { vi: "Quay lên", en: "Concave up" },
     "deriv-opt-area": tex(`x = ${Math.round(boxX)}`),
     "deriv-decrease": slopeSign < 0 ? { vi: "Nghịch biến", en: "Decreasing" } : { vi: "Đồng biến", en: "Increasing" },
   };
@@ -123,6 +109,11 @@ const FIXED: Record<string, Choice> = {
   "lim-sinc": { vi: String.raw`$1$`, en: String.raw`$1$` },
   "surv-flat": { vi: "Không có cực trị", en: "No extremum" },
   "vec-cross": { vi: String.raw`$(0;\ 0;\ 1)$`, en: String.raw`$(0;\ 0;\ 1)$` },
+  "thong-ke-mot": { vi: String.raw`$8$`, en: String.raw`$8$` },
+  "thong-ke-bang-tan-so": { vi: String.raw`$6{,}4$`, en: String.raw`$6.4$` },
+  "thong-ke-cong-them": { vi: String.raw`$9$`, en: String.raw`$9$` },
+  "thong-ke-nhan-len": { vi: String.raw`$6$`, en: String.raw`$6$` },
+  "thong-ke-ngoai-lai": { vi: String.raw`$5$`, en: String.raw`$5$` },
 };
 
 type Exact = { coef: number; rad: number | null; den: number };
@@ -521,7 +512,7 @@ export function expectCorrect(id: string, params: Record<string, number>): Choic
     case "thong-ke-trung-binh":
     case "thong-ke-trung-vi":
     case "thong-ke-phuong-sai":
-    case "thong-ke-do-lech":
+    case "thong-ke-do-lech-chuan":
     case "thong-ke-tu-phan-vi":
     case "thong-ke-ghep-nhom":
       return statistics(id, params);
@@ -560,7 +551,7 @@ function statistics(id: string, params: Record<string, number>): Choice {
       return dec(median([...xs].sort((a, b) => a - b)));
     case "thong-ke-phuong-sai":
       return dec(squares / n);
-    case "thong-ke-do-lech":
+    case "thong-ke-do-lech-chuan":
       return dec(Math.sqrt(squares / n));
     case "thong-ke-tu-phan-vi": {
       const sorted = [...xs].sort((a, b) => a - b);
