@@ -329,7 +329,15 @@ await writeFile(robotsPath, robots, "utf8");
 
 if (siteUrl) {
   const entries = pages.filter((page) => !page.noindex);
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.map((page) => `  <url><loc>${escapeHtml(new URL(page.path, siteUrl).href)}</loc></url>`).join("\n")}\n</urlset>\n`;
+  const urlXml = (page: SeoPage): string => {
+    const loc = escapeHtml(new URL(page.path, siteUrl).href);
+    const isHome = page.path === "/";
+    const isTopicOrLesson = page.path.startsWith("/t/") || page.path.startsWith("/kien-thuc/") || page.path.startsWith("/phuong-phap/") || page.path.startsWith("/tai-lieu/") || page.path.startsWith("/luyen-lop/");
+    const priority = isHome ? "1.0" : isTopicOrLesson ? "0.8" : "0.6";
+    const changefreq = isHome || isTopicOrLesson ? "weekly" : "monthly";
+    return `  <url><loc>${loc}</loc><changefreq>${changefreq}</changefreq><priority>${priority}</priority></url>`;
+  };
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.map(urlXml).join("\n")}\n</urlset>\n`;
   await writeFile(join(dist, "sitemap.xml"), xml, "utf8");
 } else {
   console.warn("SEO_SITE_URL is unset; canonical URLs and sitemap.xml were omitted.");
