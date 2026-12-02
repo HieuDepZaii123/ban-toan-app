@@ -76,22 +76,22 @@ export const thongKeQuestions: Question[] = [
   },
   {
     id: "thong-ke-phuong-sai",
-    prompt: "Dãy 2, 4, 4, 6, 8. Tính phương sai quần thể.",
-    promptEn: "List 2, 4, 4, 6, 8. Calculate population variance.",
-    choices: [R`$8/3$`, R`$104/25$`, R`$8/5$`, R`$4$`],
-    choicesEn: [R`$8/3$`, R`$104/25$`, R`$8/5$`, R`$4$`],
-    answer: 1,
-    hint: "Trung bình 4,8; bình phương độ lệch: 7,84; 0,64; 0,64; 1,44; 10,24; tổng 20,8 chia 5 được 4,16 = 104/25.",
-    hintEn: "Mean 4.8; squared deviations: 7.84, 0.64, 0.64, 1.44, 10.24; sum 20.8 divided by 5 gives 4.16 = 104/25.",
+    prompt: "Dãy 2, 4, 4, 6, 9. Tính phương sai quần thể.",
+    promptEn: "List 2, 4, 4, 6, 9. Calculate population variance.",
+    choices: [R`$5{,}6$`, R`$28$`, R`$7$`, R`$2$`],
+    choicesEn: [R`$5.6$`, R`$28$`, R`$7$`, R`$2$`],
+    answer: 0,
+    hint: "Trung bình 5; bình phương độ lệch: 9; 1; 1; 1; 16; tổng 28 chia 5 được 5,6.",
+    hintEn: "Mean 5; squared deviations: 9, 1, 1, 1, 16; sum 28 divided by 5 gives 5.6.",
     steps: [
       R`$\bar x = \dfrac{25}{5} = 5$. Độ lệch: $-3, -1, -1, 1, 4$.`,
       R`Tổng bình phương độ lệch: $9 + 1 + 1 + 1 + 16 = 28$, nên $s^2 = \dfrac{28}{5} = 5{,}6$.`,
       R`$28$ quên chia cho $n$. $7$ chia nhầm cho $n - 1 = 4$. $2$ là trung bình các độ lệch tuyệt đối, không phải phương sai.`,
     ],
     stepsEn: [
-      R`Arithmetic mean $\bar x = (2+4+4+6+8)/5 = 24/5 = 4.8$.`,
-      R`Squared deviations: $(2-4.8)^2=7.84$, $(4-4.8)^2=0.64$, $(4-4.8)^2=0.64$, $(6-4.8)^2=1.44$, $(8-4.8)^2=10.24$.`,
-      R`Sum of squared deviations is $20.8$. Variance: $20.8/5 = 4.16 = 104/25$.`,
+      R`Arithmetic mean $\bar x = (2+4+4+6+9)/5 = 25/5 = 5$. Deviations: $-3, -1, -1, 1, 4$.`,
+      R`Squared deviations: $9 + 1 + 1 + 1 + 16 = 28$. Variance: $28/5 = 5.6$.`,
+      R`$28$ forgets to divide by $n$. $7$ divides by $n - 1 = 4$. $2$ is the mean absolute deviation, not the variance.`,
     ],
   },
   {
@@ -101,8 +101,8 @@ export const thongKeQuestions: Question[] = [
     choices: [R`$2$`, R`$4$`, R`$32$`, R`$\sqrt{\dfrac{32}{7}}$`],
     choicesEn: [R`$2$`, R`$4$`, R`$32$`, R`$\sqrt{\dfrac{32}{7}}$`],
     answer: 0,
-    hint: R`Dùng công thức $r = \dfrac{\sum (x_i-\bar x)(y_i-\bar y)}{\sqrt{\sum (x_i-\bar x)^2 \sum (y_i-\bar y)^2}}$.`,
-    hintEn: R`Use the formula $r = \dfrac{\sum (x_i-\bar x)(y_i-\bar y)}{\sqrt{\sum (x_i-\bar x)^2 \sum (y_i-\bar y)^2}}$.`,
+    hint: R`Tính $\bar x$, tổng bình phương độ lệch rồi chia cho $n$ được phương sai; độ lệch chuẩn là căn bậc hai của phương sai.`,
+    hintEn: R`Find $\bar x$ and the sum of squared deviations, divide by $n$ for the variance, then take its square root for the standard deviation.`,
 
     steps: [
       R`$\bar x = \dfrac{40}{8} = 5$. Tổng bình phương độ lệch: $9 + 1 + 1 + 1 + 0 + 0 + 4 + 16 = 32$.`,

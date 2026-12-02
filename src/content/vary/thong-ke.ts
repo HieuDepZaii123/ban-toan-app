@@ -34,17 +34,20 @@ const list = (values: readonly number[]): string => `$${values.join(", ")}$`;
 const sum = (values: readonly number[]): number => values.reduce((total, value) => total + value, 0);
 
 export function thongKeVary(questions: readonly Question[]): Vary[] {
+  const has = (id: string) => questions.some((question) => question.id === id);
   const q = (id: string) => questionById(questions, id);
-  return [
-    parametric(q("thong-ke-trung-binh"), (rng) => asParams(pick(rng, MEANS)), (params) => meanStem(q("thong-ke-trung-binh"), params)),
-    parametric(q("thong-ke-trung-vi"), (rng) => asParams(pick(rng, MEDIANS)), (params) => medianStem(q("thong-ke-trung-vi"), params)),
-    parametric(q("thong-ke-phuong-sai"), (rng) => asParams(pick(rng, VARIANCES)), (params) => varianceStem(q("thong-ke-phuong-sai"), params)),
-    parametric(q("thong-ke-do-lech-chuan"), (rng) => asParams(pick(rng, DEVIATIONS)), (params) => deviationStem(q("thong-ke-do-lech-chuan"), params)),
-    parametric(q("thong-ke-tu-phan-vi"), (rng) => asParams(pick(rng, QUARTILES)), (params) => quartileStem(q("thong-ke-tu-phan-vi"), params)),
-    parametric(q("thong-ke-ghep-nhom"), (rng) => asParams(pick(rng, GROUPS)), (params) => groupStem(q("thong-ke-ghep-nhom"), params)),
-    // Câu cố định từ bản trên main: số liệu là một phần của ý câu hỏi.
-    ...["thong-ke-mot", "thong-ke-bang-tan-so", "thong-ke-cong-them", "thong-ke-nhan-len", "thong-ke-ngoai-lai"].map((id) => fixedVary(q(id))),
-  ];
+  const out: Vary[] = [];
+  if (has("thong-ke-trung-binh")) out.push(parametric(q("thong-ke-trung-binh"), (rng) => asParams(pick(rng, MEANS)), (params) => meanStem(q("thong-ke-trung-binh"), params)));
+  if (has("thong-ke-trung-vi")) out.push(parametric(q("thong-ke-trung-vi"), (rng) => asParams(pick(rng, MEDIANS)), (params) => medianStem(q("thong-ke-trung-vi"), params)));
+  if (has("thong-ke-phuong-sai")) out.push(parametric(q("thong-ke-phuong-sai"), (rng) => asParams(pick(rng, VARIANCES)), (params) => varianceStem(q("thong-ke-phuong-sai"), params)));
+  if (has("thong-ke-do-lech-chuan")) out.push(parametric(q("thong-ke-do-lech-chuan"), (rng) => asParams(pick(rng, DEVIATIONS)), (params) => deviationStem(q("thong-ke-do-lech-chuan"), params)));
+  if (has("thong-ke-tu-phan-vi")) out.push(parametric(q("thong-ke-tu-phan-vi"), (rng) => asParams(pick(rng, QUARTILES)), (params) => quartileStem(q("thong-ke-tu-phan-vi"), params)));
+  if (has("thong-ke-ghep-nhom")) out.push(parametric(q("thong-ke-ghep-nhom"), (rng) => asParams(pick(rng, GROUPS)), (params) => groupStem(q("thong-ke-ghep-nhom"), params)));
+  // Câu cố định từ bản trên main: số liệu là một phần của ý câu hỏi.
+  for (const id of ["thong-ke-mot", "thong-ke-bang-tan-so", "thong-ke-cong-them", "thong-ke-nhan-len", "thong-ke-ngoai-lai"]) {
+    if (has(id)) out.push(fixedVary(q(id)));
+  }
+  return out;
 }
 
 function meanStem(question: Question, params: Record<string, number>) {

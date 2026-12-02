@@ -1867,3 +1867,13 @@ html[data-lamp="on"] body::before {
 .model-median { stroke: var(--plot-alt); stroke-width: 2.5; }
 .model-label { fill: var(--ink-soft); font-size: 11px; }
 .model-note { color: var(--ink-soft); font-size: .86rem; }
+
+/* Daily goal and badges on a topic sheet */
+.daily-goal { margin: 14px 0 22px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--sheet); }
+.daily-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+.daily-head span { color: var(--ink-soft); font-size: .86rem; font-variant-numeric: tabular-nums; }
+.daily-track { height: 8px; margin: 8px 0 10px; border-radius: 999px; overflow: hidden; background: color-mix(in srgb, var(--line) 70%, transparent); }
+.daily-track span { display: block; height: 100%; background: var(--accent); transition: width 240ms ease; }
+.badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.badges li { padding: 3px 9px; border: 1px dashed var(--line); border-radius: 999px; color: var(--muted); font-size: .78rem; }
+.badges li.is-earned { border-style: solid; border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); background: var(--accent-soft); color: var(--accent); }

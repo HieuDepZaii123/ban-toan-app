@@ -287,16 +287,17 @@ const expected: Record<string, string> = {
   "cmb-mean": "4",
   "cmb-comm": "56",
   "cmb-order": "6",
-  "thong-ke-mot": String.raw`$8$`,
-  "thong-ke-bang-tan-so": String.raw`$6{,}4$`,
-  "thong-ke-cong-them": String.raw`$9$`,
-  "thong-ke-nhan-len": String.raw`$6$`,
-  "thong-ke-ngoai-lai": String.raw`$5$`,
+  "thong-ke-trung-binh": String.raw`$6$`,
+  "thong-ke-trung-vi": String.raw`$5$`,
+  "thong-ke-phuong-sai": String.raw`$5{,}6$`,
+  "thong-ke-do-lech-chuan": String.raw`$2$`,
+  "thong-ke-tu-phan-vi": String.raw`$7$`,
+  "thong-ke-thang-do": String.raw`$18$`,
 };
 
 assert(topics.length === 18, `topic count ${topics.length}`);
 assert(topics.filter((topic) => topic.status === "ready").length === 18, "ready count");
-assert(QUESTION_TOTAL === 246, `QUESTION_TOTAL ${QUESTION_TOTAL}`);
+assert(QUESTION_TOTAL === 241, `QUESTION_TOTAL ${QUESTION_TOTAL}`);
 
 const banks = [
   ["quadratic", quadraticQuestions],
@@ -345,7 +346,7 @@ for (const [id, numeric] of banks) {
     checkQuestion(question, question.choices[0]);
   }
 }
-assert(counted === 195, `bank size ${counted}`);
+assert(counted === 208, `bank size ${counted}`);
 checkSheets();
 for (const id of ["ineq", "vector", "analytic", "triangle", "combo"]) {
   assert(questionsFor(id).length === 13, `${id} bank`);
