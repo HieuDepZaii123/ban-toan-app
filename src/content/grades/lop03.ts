@@ -90,7 +90,7 @@ export const lop03: GradeBook = {
           luyen(R`Tính $15\times 4$.`, R`Tích bằng $60$.`, [{ expr: "15*4", expect: "60" }], "Bốn lần $15$ bằng $60$. Có thể tính $10\\times 4$ rồi cộng $5\\times 4$."),
           luyen(R`Tính $25\times 4$.`, R`Tích bằng $100$.`, [{ expr: "25*4", expect: "100" }], "Bốn lần $25$ bằng một trăm."),
         ],
-        { titleEn: "Multiplying two-digit numbers" },
+        { titleEn: "Multiplying two-digit numbers", figure: "multiplication-model" },
       ),
       bai(
         "chia-du",

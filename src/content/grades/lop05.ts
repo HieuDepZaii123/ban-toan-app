@@ -222,7 +222,7 @@ export const lop05: GradeBook = {
           luyen(R`Đổi $100\,000$ xentimét ra kilômét thì được bao nhiêu?`, R`Bằng $1$ kilômét.`, [{ expr: "100000/100000", expect: "1" }], "Chia cho $100\\,000$ vì đó là số xentimét trong một kilômét."),
           luyen(R`Bản đồ $1:100\,000$, quãng đường thực $4$ kilômét. Trên bản đồ dài bao nhiêu xentimét?`, R`Dài $4$ xentimét.`, [{ expr: "4*100000/100000", expect: "4" }], "Bốn kilômét là $400\\,000$ xentimét. Chia cho mẫu tỉ lệ $100\\,000$ được $4$ xentimét."),
         ],
-        { titleEn: "Map scales" },
+        { titleEn: "Map scales", figure: "map-scale" },
       ),
       bai(
         "chuyen-dong",
@@ -242,7 +242,7 @@ export const lop05: GradeBook = {
           luyen(R`Đi $45$ kilômét trong $3$ giờ, đều. Vận tốc bằng bao nhiêu?`, R`Vận tốc bằng $15$ kilômét mỗi giờ.`, [{ expr: "45/3", expect: "15" }], "Chia quãng đường cho thời gian."),
           luyen(R`Vận tốc $20$ kilômét mỗi giờ, quãng đường $80$ kilômét. Thời gian bằng bao nhiêu giờ?`, R`Thời gian bằng $4$ giờ.`, [{ expr: "80/20", expect: "4" }], "Thời gian bằng quãng đường chia vận tốc, khi vận tốc khác $0$."),
         ],
-        { titleEn: "Uniform motion" },
+        { titleEn: "Uniform motion", figure: "motion-graph" },
       ),
     ], "Ratios, map scales and uniform motion"),
     chuong("thoi-gian", "Số đo thời gian", [

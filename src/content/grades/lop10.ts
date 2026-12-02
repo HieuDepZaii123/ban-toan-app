@@ -99,7 +99,7 @@ export const lop10: GradeBook = {
           luyen(R`Điểm $(4;0)$ có phải đỉnh của miền $x\le 3$, $x+y\le 4$, $x\ge 0$, $y\ge 0$ không?`, R`Không, vì hoành độ $4$ vượt quá $3$.`, [{ expr: "4-3", expect: "1" }], "Giao của hai biên chưa đủ. Điểm còn phải thỏa mọi bất phương trình khác của hệ."),
           luyen(R`Trên bốn đỉnh $(0;0)$, $(3;0)$, $(3;1)$, $(0;4)$, giá trị lớn nhất của $x+2y$ bằng bao nhiêu?`, R`Giá trị lớn nhất bằng $8$, tại $(0;4)$.`, [{ expr: "0+2*4", expect: "8" }], "Hàm bậc nhất trên đa giác đóng đạt lớn nhất tại một đỉnh. Đã xét đủ bốn đỉnh."),
         ],
-        { titleEn: "Systems of linear inequalities in two variables", topicId: "ineq" }),
+        { titleEn: "Systems of linear inequalities in two variables", topicId: "ineq", figure: "feasible-region" }),
     ], "Linear inequalities and systems in two variables"),
     chuong("ham-bac-hai", "Hàm số bậc hai", [
       bai("do-thi", "Hàm số bậc hai và đồ thị",

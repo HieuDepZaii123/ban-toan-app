@@ -19,9 +19,9 @@ function AreaDemo() {
   const topBase = Math.min(top, base);
   const area = shape === "triangle" ? (base * height) / 2 : ((base + topBase) * height) / 2;
   const left = 30;
-  const right = 30 + base * 20;
+  const right = left + base * 18;
   const apexX = (left + right) / 2;
-  const topWidth = 30 + topBase * 14;
+  const topWidth = topBase * 18;
   const topLeft = (left + right - topWidth) / 2;
   const topRight = topLeft + topWidth;
   const topY = 96 - height * 11;

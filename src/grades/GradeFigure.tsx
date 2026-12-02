@@ -16,6 +16,16 @@ const LABEL: Record<FigureKind, string> = {
   "right-triangle": "Tam giác vuông ghi các cạnh đối, kề và huyền",
   "vector-plane": "Hai vectơ trên mặt phẳng tọa độ",
   "parallel-lines": "Hai đường thẳng song song và một đường vuông góc",
+  clock: "Đồng hồ chỉ 3 giờ đúng",
+  calendar: "Lịch tháng 3 có 31 ngày và đánh dấu ngày 10",
+  ruler: "Thước từ 0 đến 100 xentimét",
+  "multiplication-model": "Mô hình diện tích 23 nhân 4 bằng 80 cộng 12",
+  "map-scale": "Tỉ lệ bản đồ 1 xentimét ứng với 1 kilômét",
+  "motion-graph": "Đồ thị quãng đường theo thời gian của xe đi đều",
+  proportion: "Đồ thị minh họa tỉ lệ thuận và tỉ lệ nghịch",
+  "feasible-region": "Miền nghiệm có các đỉnh 0 0, 3 0, 3 1 và 0 4",
+  "sine-curve": "Đồ thị hàm sin từ 0 đến 2 pi",
+  "integral-area": "Diện tích tam giác dưới y bằng x trên đoạn từ 0 đến 2",
   cube: "Khối lập phương",
   prism: "Một hình lăng trụ",
   pyramid: "Hình chóp",
@@ -42,6 +52,16 @@ export function GradeFigure({ kind }: { kind: FigureKind }) {
       {kind === "right-triangle" ? <RightTriangle /> : null}
       {kind === "vector-plane" ? <VectorPlane /> : null}
       {kind === "parallel-lines" ? <ParallelLines /> : null}
+      {kind === "clock" ? <Clock /> : null}
+      {kind === "calendar" ? <Calendar /> : null}
+      {kind === "ruler" ? <Ruler /> : null}
+      {kind === "multiplication-model" ? <MultiplicationModel /> : null}
+      {kind === "map-scale" ? <MapScale /> : null}
+      {kind === "motion-graph" ? <MotionGraph /> : null}
+      {kind === "proportion" ? <Proportion /> : null}
+      {kind === "feasible-region" ? <FeasibleRegion /> : null}
+      {kind === "sine-curve" ? <SineCurve /> : null}
+      {kind === "integral-area" ? <IntegralArea /> : null}
       {kind === "cube" ? <Cube /> : null}
       {kind === "prism" ? <Prism /> : null}
       {kind === "pyramid" ? <Pyramid /> : null}
@@ -128,11 +148,11 @@ function PercentBar() {
 function MixedNumber() {
   return (
     <>
-      {[0, 1].map((unit) => <rect key={unit} x={16 + unit * 52} y="24" width="48" height="40" className="grade-stroke" fill="var(--accent)" />)}
-      <rect x="120" y="24" width="48" height="40" className="grade-stroke" fill="none" />
-      <path d="M136 24 V64 M152 24 V64" className="grade-stroke" />
-      <rect x="120" y="24" width="16" height="40" fill="var(--accent)" />
-      <text x="24" y="82" fontSize="7" className="grade-ink">2 + 1/3 = 2⅓</text>
+      {[0, 1].map((unit) => <rect key={unit} x={16 + unit * 44} y="24" width="40" height="40" className="grade-stroke" fill="var(--accent)" />)}
+      <rect x="108" y="24" width="36" height="40" className="grade-stroke" fill="none" />
+      <path d="M120 24 V64 M132 24 V64" className="grade-stroke" />
+      <rect x="108" y="24" width="12" height="40" fill="var(--accent)" />
+      <text x="16" y="82" fontSize="7" className="grade-ink">2 + 1/3 = 2⅓</text>
     </>
   );
 }
@@ -140,14 +160,14 @@ function MixedNumber() {
 function AreaModel() {
   return (
     <>
-      <rect x="28" y="12" width="104" height="64" className="grade-stroke" fill="var(--accent-soft)" />
-      <rect x="80" y="12" width="52" height="32" fill="var(--accent)" />
-      <rect x="28" y="44" width="52" height="32" fill="var(--accent)" />
-      <path d="M80 12 V76 M28 44 H132" className="grade-stroke" />
-      <text x="44" y="34" fontSize="8" className="grade-ink">a²</text>
-      <text x="96" y="34" fontSize="8" className="grade-ink">ab</text>
-      <text x="44" y="66" fontSize="8" className="grade-ink">ab</text>
-      <text x="96" y="66" fontSize="8" className="grade-ink">b²</text>
+      <rect x="48" y="12" width="64" height="64" className="grade-stroke" fill="var(--accent-soft)" />
+      <rect x="88" y="12" width="24" height="40" fill="var(--accent)" />
+      <rect x="48" y="52" width="40" height="24" fill="var(--accent)" />
+      <path d="M88 12 V76 M48 52 H112" className="grade-stroke" />
+      <text x="62" y="34" fontSize="8" className="grade-ink">a²</text>
+      <text x="94" y="34" fontSize="8" className="grade-ink">ab</text>
+      <text x="62" y="68" fontSize="8" className="grade-ink">ab</text>
+      <text x="94" y="68" fontSize="8" className="grade-ink">b²</text>
     </>
   );
 }
@@ -219,22 +239,176 @@ function ParallelLines() {
   );
 }
 
+function Clock() {
+  return (
+    <>
+      <circle cx="80" cy="44" r="32" className="grade-stroke" fill="none" />
+      {Array.from({ length: 12 }, (_, index) => {
+        const angle = (index * Math.PI) / 6;
+        const inner = index % 3 === 0 ? 24 : 27;
+        return <line key={index} x1={80 + inner * Math.sin(angle)} y1={44 - inner * Math.cos(angle)} x2={80 + 30 * Math.sin(angle)} y2={44 - 30 * Math.cos(angle)} className="grade-stroke" />;
+      })}
+      <line x1="80" y1="44" x2="80" y2="19" className="grade-ink" />
+      <line x1="80" y1="44" x2="98" y2="44" className="grade-ink" />
+      <circle cx="80" cy="44" r="2" className="grade-ink" />
+      <text x="77" y="12" fontSize="7" className="grade-ink">12</text>
+      <text x="116" y="47" fontSize="7" className="grade-ink">3</text>
+      <text x="77" y="83" fontSize="7" className="grade-ink">6</text>
+      <text x="40" y="47" fontSize="7" className="grade-ink">9</text>
+    </>
+  );
+}
+
+function Calendar() {
+  return (
+    <>
+      <rect x="28" y="14" width="104" height="62" rx="3" className="grade-stroke" fill="none" />
+      <path d="M28 30 H132" className="grade-stroke" />
+      <text x="55" y="26" fontSize="8" className="grade-ink">THÁNG 3</text>
+      <circle cx="82" cy="51" r="11" className="grade-stroke" fill="var(--accent-soft)" />
+      <text x="76" y="54" fontSize="8" className="grade-ink">10</text>
+      <text x="56" y="70" fontSize="7" className="grade-ink">31 ngày</text>
+    </>
+  );
+}
+
+function Ruler() {
+  const marks = [0, 25, 50, 75, 100];
+  return (
+    <>
+      <text x="48" y="16" fontSize="8" className="grade-ink">1 m = 100 cm</text>
+      <line x1="20" y1="42" x2="140" y2="42" className="grade-stroke" />
+      {marks.map((value) => {
+        const x = 20 + value * 1.2;
+        return (
+          <g key={value}>
+            <line x1={x} y1="34" x2={x} y2="50" className="grade-ink" />
+            <text x={x - 5} y="64" fontSize="7" className="grade-ink">{value}</text>
+          </g>
+        );
+      })}
+      <text x="122" y="76" fontSize="7" className="grade-ink">cm</text>
+    </>
+  );
+}
+
+function MultiplicationModel() {
+  return (
+    <>
+      <rect x="24" y="18" width="88" height="42" className="grade-stroke" fill="var(--accent-soft)" />
+      <rect x="112" y="18" width="24" height="42" className="grade-stroke" fill="var(--accent)" />
+      <text x="44" y="42" fontSize="8" className="grade-ink">20 × 4 = 80</text>
+      <text x="115" y="42" fontSize="7" className="grade-ink">12</text>
+      <text x="48" y="74" fontSize="8" className="grade-ink">23 × 4 = 80 + 12 = 92</text>
+    </>
+  );
+}
+
+function MapScale() {
+  return (
+    <>
+      <text x="20" y="17" fontSize="7" className="grade-ink">Bản đồ (cm)</text>
+      <text x="20" y="50" fontSize="7" className="grade-ink">Thực tế (km)</text>
+      {[0, 1, 2].map((part) => (
+        <g key={part}>
+          <rect x={20 + part * 36} y="22" width="36" height="12" className="grade-stroke" fill={part % 2 === 0 ? "var(--accent)" : "var(--accent-soft)"} />
+          <rect x={20 + part * 36} y="55" width="36" height="12" className="grade-stroke" fill={part % 2 === 0 ? "var(--accent)" : "var(--accent-soft)"} />
+        </g>
+      ))}
+      <text x="132" y="32" fontSize="7" className="grade-ink">3 cm</text>
+      <text x="132" y="65" fontSize="7" className="grade-ink">3 km</text>
+      <text x="66" y="82" fontSize="7" className="grade-ink">1 cm ứng với 1 km</text>
+    </>
+  );
+}
+
+function MotionGraph() {
+  return (
+    <>
+      <line x1="24" y1="70" x2="146" y2="70" className="grade-stroke" />
+      <line x1="24" y1="70" x2="24" y2="12" className="grade-stroke" />
+      <polyline points="24,70 64,50.7 104,31.3 144,12" className="grade-ink" fill="none" />
+      <circle cx="104" cy="31.3" r="3" className="grade-ink" />
+      <text x="106" y="28" fontSize="7" className="grade-ink">(2 h, 60 km)</text>
+      <text x="130" y="82" fontSize="7" className="grade-ink">t (h)</text>
+      <text x="26" y="12" fontSize="7" className="grade-ink">s (km)</text>
+      <text x="20" y="80" fontSize="7" className="grade-ink">0</text>
+      <text x="140" y="22" fontSize="7" className="grade-ink">90</text>
+    </>
+  );
+}
+
+function Proportion() {
+  return (
+    <>
+      <text x="26" y="14" fontSize="7" className="grade-ink">Thuận</text>
+      <text x="102" y="14" fontSize="7" className="grade-ink">Nghịch</text>
+      <line x1="18" y1="72" x2="76" y2="72" className="grade-stroke" />
+      <line x1="22" y1="76" x2="22" y2="24" className="grade-stroke" />
+      <line x1="86" y1="72" x2="148" y2="72" className="grade-stroke" />
+      <line x1="90" y1="76" x2="90" y2="24" className="grade-stroke" />
+      <polyline points="22,72 42,54 62,36" className="grade-ink" fill="none" />
+      <path d="M94 30 C108 34 119 45 144 66" className="grade-ink" fill="none" />
+      <text x="36" y="83" fontSize="7" className="grade-ink">y/x không đổi</text>
+      <text x="102" y="83" fontSize="7" className="grade-ink">xy không đổi</text>
+    </>
+  );
+}
+
+function FeasibleRegion() {
+  return (
+    <>
+      <line x1="18" y1="72" x2="148" y2="72" className="grade-stroke" />
+      <line x1="24" y1="80" x2="24" y2="10" className="grade-stroke" />
+      <polygon points="24,72 114,72 114,60 24,24" className="grade-stroke" fill="var(--accent-soft)" />
+      <line x1="114" y1="72" x2="114" y2="60" className="grade-ink" />
+      <text x="132" y="82" fontSize="7" className="grade-ink">x</text>
+      <text x="16" y="12" fontSize="7" className="grade-ink">y</text>
+      <text x="116" y="57" fontSize="7" className="grade-ink">(3,1)</text>
+    </>
+  );
+}
+
+function SineCurve() {
+  const points = Array.from({ length: 25 }, (_, index) => {
+    const angle = (index / 24) * Math.PI * 2;
+    return `${20 + index * 5},${44 - Math.sin(angle) * 25}`;
+  }).join(" ");
+  return (
+    <>
+      <line x1="18" y1="44" x2="146" y2="44" className="grade-stroke" />
+      <line x1="20" y1="12" x2="20" y2="76" className="grade-stroke" />
+      <polyline points={points} className="grade-ink" fill="none" />
+      <text x="16" y="56" fontSize="7" className="grade-ink">0</text>
+      <text x="77" y="56" fontSize="7" className="grade-ink">π</text>
+      <text x="135" y="56" fontSize="7" className="grade-ink">2π</text>
+      <text x="24" y="18" fontSize="7" className="grade-ink">1</text>
+      <text x="24" y="74" fontSize="7" className="grade-ink">−1</text>
+    </>
+  );
+}
+
+function IntegralArea() {
+  return (
+    <>
+      <line x1="20" y1="68" x2="146" y2="68" className="grade-stroke" />
+      <line x1="28" y1="78" x2="28" y2="12" className="grade-stroke" />
+      <polygon points="28,68 124,68 124,20" className="grade-stroke" fill="var(--accent-soft)" />
+      <line x1="28" y1="68" x2="124" y2="20" className="grade-ink" />
+      <text x="102" y="28" fontSize="7" className="grade-ink">y = x</text>
+      <text x="26" y="80" fontSize="7" className="grade-ink">0</text>
+      <text x="120" y="80" fontSize="7" className="grade-ink">2</text>
+      <text x="62" y="58" fontSize="7" className="grade-ink">S = 2</text>
+    </>
+  );
+}
+
 function Cube() {
   return (
     <>
-      {/* Bán kết (front face) */}
-      <rect x="24" y="16" width="80" height="48" className="grade-stroke" fill="none" />
-      <rect x="28" y="20" width="72" height="40" className="grade-ink" />
-      {/* Hòn dưới (bottom face) */}
-      <line x1="24" y1="64" x2="104" y2="64" className="grade-stroke" />
-      <line x1="28" y1="68" x2="72" y2="68" className="grade-ink" />
-      <line x1="104" y1="68" x2="108" y2="68" className="grade-ink" />
-      {/* cạnh đứng */}
-      <line x1="24" y1="16" x2="24" y2="64" className="grade-stroke" />
-      <line x1="104" y1="16" x2="104" y2="64" className="grade-stroke" />
-      {/* Hòn trên (top face) */}
-      <line x1="28" y1="20" x2="72" y2="20" className="grade-ink" />
-      <line x1="108" y1="20" x2="72" y2="20" className="grade-ink" />
+      <polygon points="80,8 112,24 80,40 48,24" className="grade-stroke" fill="var(--accent-soft)" />
+      <polygon points="48,24 80,40 80,80 48,64" className="grade-stroke" fill="var(--accent-soft)" />
+      <polygon points="80,40 112,24 112,64 80,80" className="grade-stroke" fill="var(--accent)" />
     </>
   );
 }
@@ -242,17 +416,14 @@ function Cube() {
 function Prism() {
   return (
     <>
-      {/* Hòn dưới */}
-      <polygon points="24,64 104,64 108,48 28,48" className="grade-stroke" fill="none" />
-      <polygon points="28,48 72,48 76,32 28,32" className="grade-ink" fill="none" />
-      {/* Hòn trên */}
-      <polygon points="24,24 104,24 108,8 28,8" className="grade-stroke" fill="none" />
-      <polygon points="28,8 72,8 76,24 28,24" className="grade-ink" fill="none" />
-      {/* Cạnh đứng */}
-      <line x1="24" y1="24" x2="24" y2="64" className="grade-stroke" />
-      <line x1="104" y1="24" x2="104" y2="64" className="grade-stroke" />
-      <line x1="108" y1="48" x2="108" y2="8" className="grade-stroke" />
-      <line x1="28" y1="32" x2="28" y2="8" className="grade-stroke" />
+      <polygon points="36,24 36,68 72,46" className="grade-stroke" fill="var(--accent-soft)" />
+      <polygon points="36,24 72,46 108,24 72,8" className="grade-stroke" fill="var(--accent)" />
+      <polygon points="36,68 72,46 108,68 72,84" className="grade-stroke" fill="var(--accent-soft)" />
+      <polygon points="108,24 108,68 144,46" className="grade-stroke" fill="var(--accent-soft)" />
+      <line x1="36" y1="24" x2="108" y2="24" className="grade-stroke" />
+      <line x1="36" y1="68" x2="108" y2="68" className="grade-stroke" />
+      <line x1="72" y1="46" x2="144" y2="46" className="grade-stroke" />
+      <line x1="108" y1="24" x2="108" y2="68" className="grade-stroke" />
     </>
   );
 }
@@ -260,13 +431,10 @@ function Prism() {
 function Pyramid() {
   return (
     <>
-      {/* Kim nền vuông */}
-      <polygon points="28,48 72,48 72,28 28,28" className="grade-stroke" fill="none" />
-      {/* Tam giác bên ngửa */}
-      <polygon points="28,28 72,28 72,48" className="grade-stroke" fill="none" />
-      {/* Cạnh đứng */}
-      <line x1="28" y1="28" x2="28" y2="48" className="grade-stroke" />
-      <line x1="72" y1="28" x2="72" y2="48" className="grade-stroke" />
+      <polygon points="80,34 120,54 80,78 40,54" className="grade-stroke" fill="var(--accent-soft)" />
+      <polygon points="80,10 80,34 40,54" className="grade-stroke" fill="var(--accent-soft)" />
+      <polygon points="80,10 120,54 80,34" className="grade-stroke" fill="var(--accent)" />
+      <line x1="80" y1="10" x2="80" y2="78" className="grade-stroke" strokeDasharray="4 3" />
     </>
   );
 }
@@ -274,8 +442,10 @@ function Pyramid() {
 function Sphere() {
   return (
     <>
-      <circle cx="80" cy="44" r="28" className="grade-stroke" fill="none" />
-      <circle cx="80" cy="44" r="20" className="grade-ink" />
+      <circle cx="80" cy="44" r="32" className="grade-stroke" fill="var(--accent-soft)" />
+      <path d="M48 44 C62 34 98 34 112 44" className="grade-stroke" fill="none" strokeDasharray="4 3" />
+      <path d="M48 44 C62 54 98 54 112 44" className="grade-stroke" fill="none" />
+      <path d="M80 12 C96 26 96 62 80 76 M80 12 C64 26 64 62 80 76" className="grade-stroke" fill="none" />
     </>
   );
 }
@@ -283,15 +453,10 @@ function Sphere() {
 function Cylinder() {
   return (
     <>
-      {/* Bán trên */}
-      <ellipse cx="80" cy="8" rx="24" ry="8" className="grade-stroke" fill="none" />
-      <ellipse cx="80" cy="8" rx="20" ry="6" className="grade-ink" />
-      {/* Bán dưới */}
-      <ellipse cx="80" cy="64" rx="24" ry="8" className="grade-stroke" fill="none" />
-      <ellipse cx="80" cy="64" rx="20" ry="6" className="grade-ink" />
-      {/* Cạnh đứng */}
-      <line x1="56" y1="8" x2="56" y2="64" className="grade-stroke" />
-      <line x1="104" y1="8" x2="104" y2="64" className="grade-stroke" />
+      <path d="M52 20 V64 C52 70 108 70 108 64 V20 Z" className="grade-stroke" fill="var(--accent-soft)" />
+      <ellipse cx="80" cy="20" rx="28" ry="10" className="grade-stroke" fill="var(--accent-soft)" />
+      <path d="M52 64 A28 10 0 0 0 108 64" className="grade-stroke" fill="none" />
+      <path d="M108 64 A28 10 0 0 0 52 64" className="grade-stroke" fill="none" strokeDasharray="4 3" />
     </>
   );
 }
@@ -299,11 +464,10 @@ function Cylinder() {
 function Cone() {
   return (
     <>
-      {/* Tròn đáy */}
-      <circle cx="80" cy="64" r="20" className="grade-ink" />
-      {/* Hình chóp */}
-      <polygon points="80,24 56,64 104,64" className="grade-stroke" fill="none" />
-      <line x1="80" y1="24" x2="80" y2="64" className="grade-stroke" />
+      <path d="M80 12 L48 66 A32 11 0 0 0 112 66 Z" className="grade-stroke" fill="var(--accent-soft)" />
+      <path d="M48 66 A32 11 0 0 0 112 66" className="grade-stroke" fill="none" />
+      <path d="M112 66 A32 11 0 0 0 48 66" className="grade-stroke" fill="none" strokeDasharray="4 3" />
+      <line x1="80" y1="12" x2="80" y2="66" className="grade-stroke" strokeDasharray="4 3" />
     </>
   );
 }

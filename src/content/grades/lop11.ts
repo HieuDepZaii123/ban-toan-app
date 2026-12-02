@@ -57,7 +57,7 @@ export const lop11: GradeBook = {
           luyen(R`Chu kỳ của $y=\sin x$ bằng bao nhiêu radian?`, R`Chu kỳ bằng $2\pi$.`, [{ expr: "sin(0)-sin(2*pi)", expect: "0" }], "Sau một vòng $2\\pi$, sin trở lại cùng giá trị."),
           luyen(R`Tập giá trị của $y=\sin x$ có chứa số $2$ không?`, R`Không chứa, vì sin chỉ nhận giá trị trong $[-1;1]$.`, [{ expr: "solveset(sin(x)-2, x, S.Reals)", expect: "EmptySet" }], "Phương trình $\\sin x=2$ vô nghiệm trên số thực, nên $2$ không thuộc tập giá trị."),
         ],
-        { titleEn: "Trigonometric functions and their graphs", topicId: "trig" }),
+        { titleEn: "Trigonometric functions and their graphs", topicId: "trig", figure: "sine-curve" }),
       bai("pt-lg", "Phương trình lượng giác",
         R`Nếu $\sin\alpha=m$ với $m\in[-1;1]$ thì $\sin x=m$ có nghiệm tổng quát $x=\alpha+k\cdot 2\pi$ và $x=\pi-\alpha+k\cdot 2\pi$, $k\in\mathbb{Z}$. Nếu $\cos\alpha=m$ với $m\in[-1;1]$ thì $\cos x=m$ có nghiệm $x=\pm\alpha+k\cdot 2\pi$. Nếu $\tan\alpha=m$ thì $\tan x=m$ có nghiệm $x=\alpha+k\pi$.`,
         [vd(R`Giải $\sin x=\frac{1}{2}$, với $\alpha=\frac{\pi}{6}$.`,
