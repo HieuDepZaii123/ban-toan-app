@@ -2,6 +2,7 @@
 
 export type FigureKind = 
   | "count" | "segment" | "angle" | "triangle" | "rect" | "circle" | "bar"
+  | "pie" | "percent-bar" | "mixed-number" | "area-model" | "number-line" | "right-triangle" | "vector-plane" | "parallel-lines"
   | "cube"       // khối lập phương (cube)
   | "prism"      // prisma chóp/lăng
   | "pyramid"    // hình chóp
@@ -24,7 +25,7 @@ type AskNumber = { kind: "number"; value: number; tolerance?: number };
 type AskChoice = { kind: "choice"; options: string[]; correct: number };
 export type GradeAsk = AskNumber | AskChoice;
 
-export type GradeWidget = "fraction" | "line" | "linear" | "quadratic" | "triangle" | "circle";
+export type GradeWidget = "fraction" | "line" | "linear" | "quadratic" | "area" | "circle" | "unit-circle";
 
 export type GradeDrill = {
   prompt: string;

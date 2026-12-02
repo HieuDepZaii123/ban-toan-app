@@ -242,7 +242,7 @@ export const lop10: GradeBook = {
           luyen(R`Tính $2(1;4)$.`, R`Tích bằng $(2;8)$.`, [{ expr: "2*4", expect: "8" }], "Tích với một số nhân cả hai tọa độ của vectơ."),
           luyen(R`Tính $2(1;0)+(0;5)$.`, R`Kết quả là $(2;5)$.`, [{ expr: "2*1+0", expect: "2" }], "Nhân trước, rồi cộng từng tọa độ của vectơ còn lại."),
         ],
-        { titleEn: "Adding, subtracting and scaling vectors", topicId: "vector", figure: "segment" }),
+        { titleEn: "Adding, subtracting and scaling vectors", topicId: "vector", figure: "vector-plane" }),
       bai("tich-vh", "Tích vô hướng",
         R`Tích vô hướng là $x_1x_2+y_1y_2$. Khi cả hai vectơ khác vectơ không, $\cos(\vec u,\vec v)=\frac{\vec u\cdot\vec v}{|\vec u||\vec v|}$. Hai vectơ vuông góc khi và chỉ khi tích vô hướng bằng $0$.`,
         [vd(R`Cho $\vec u=(1;2)$ và $\vec v=(3;-1)$. Tính tích vô hướng.`,
@@ -258,7 +258,7 @@ export const lop10: GradeBook = {
           luyen(R`Tính $\cos$ của góc giữa $(1;2)$ và $(3;-1)$, biết tích vô hướng bằng $1$ và mẫu bằng $\sqrt{50}$.`, R`Côsin bằng $\frac{\sqrt{2}}{10}$.`, [{ expr: "1/sqrt(50)", expect: "sqrt(2)/10" }], "Côsin là tích vô hướng chia cho tích hai độ dài. Mẫu khác $0$ vì cả hai vectơ đều khác vectơ không."),
           luyen(R`Độ dài vectơ $(3;4)$ bằng bao nhiêu?`, R`Độ dài bằng $5$.`, [{ expr: "sqrt(3**2+4**2)", expect: "5" }], "Độ dài là căn không âm của tổng bình phương hai tọa độ."),
         ],
-        { titleEn: "The scalar product", topicId: "vector" }),
+        { titleEn: "The scalar product", topicId: "vector", figure: "vector-plane" }),
     ], "Vectors"),
     chuong("toa-do", "Phương pháp tọa độ trong mặt phẳng", [
       bai("duong-thang", "Phương trình đường thẳng",

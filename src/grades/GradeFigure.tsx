@@ -8,12 +8,20 @@ const LABEL: Record<FigureKind, string> = {
   rect: "Một hình chữ nhật",
   circle: "Một hình tròn",
   bar: "Ba cột cao dần",
+  pie: "Biểu đồ quạt với một phần tư được tô",
+  "percent-bar": "Một phần tư thanh biểu diễn một trăm phần trăm",
+  "mixed-number": "Hai đơn vị và một phần ba đơn vị",
+  "area-model": "Hình vuông chia thành a bình phương, hai ab và b bình phương",
+  "number-line": "Trục số minh họa nghiệm x lớn hơn 3",
+  "right-triangle": "Tam giác vuông ghi các cạnh đối, kề và huyền",
+  "vector-plane": "Hai vectơ trên mặt phẳng tọa độ",
+  "parallel-lines": "Hai đường thẳng song song và một đường vuông góc",
   cube: "Khối lập phương",
-  prism: "Prisma chóp/lăng",
+  prism: "Một hình lăng trụ",
   pyramid: "Hình chóp",
   sphere: "Cầu tròn",
   cylinder: "Hình trụ",
-  cone: "HìnhCone",
+  cone: "Một hình nón",
 };
 
 export function GradeFigure({ kind }: { kind: FigureKind }) {
@@ -26,6 +34,14 @@ export function GradeFigure({ kind }: { kind: FigureKind }) {
       {kind === "rect" ? <Rect /> : null}
       {kind === "circle" ? <CircleMark /> : null}
       {kind === "bar" ? <Bars /> : null}
+      {kind === "pie" ? <Pie /> : null}
+      {kind === "percent-bar" ? <PercentBar /> : null}
+      {kind === "mixed-number" ? <MixedNumber /> : null}
+      {kind === "area-model" ? <AreaModel /> : null}
+      {kind === "number-line" ? <NumberLineFigure /> : null}
+      {kind === "right-triangle" ? <RightTriangle /> : null}
+      {kind === "vector-plane" ? <VectorPlane /> : null}
+      {kind === "parallel-lines" ? <ParallelLines /> : null}
       {kind === "cube" ? <Cube /> : null}
       {kind === "prism" ? <Prism /> : null}
       {kind === "pyramid" ? <Pyramid /> : null}
@@ -83,6 +99,122 @@ function Bars() {
       <rect x="28" y="48" width="24" height="24" className="grade-ink" />
       <rect x="68" y="32" width="24" height="40" className="grade-ink" />
       <rect x="108" y="16" width="24" height="56" className="grade-ink" />
+    </>
+  );
+}
+
+function Pie() {
+  return (
+    <>
+      <circle cx="54" cy="44" r="30" className="grade-stroke" fill="none" />
+      <path d="M54 44 L54 14 A30 30 0 0 1 84 44 Z" className="grade-stroke" fill="var(--accent)" />
+      <text x="100" y="40" fontSize="7" className="grade-ink">90° = 25%</text>
+      <text x="100" y="55" fontSize="7" className="grade-ink">một phần tư</text>
+    </>
+  );
+}
+
+function PercentBar() {
+  return (
+    <>
+      {[0, 1, 2, 3].map((part) => (
+        <rect key={part} x={20 + part * 30} y="28" width="28" height="32" className="grade-stroke" fill={part === 0 ? "var(--accent)" : "none"} />
+      ))}
+      <text x="82" y="76" fontSize="7" className="grade-ink">25% = 1/4</text>
+    </>
+  );
+}
+
+function MixedNumber() {
+  return (
+    <>
+      {[0, 1].map((unit) => <rect key={unit} x={16 + unit * 52} y="24" width="48" height="40" className="grade-stroke" fill="var(--accent)" />)}
+      <rect x="120" y="24" width="48" height="40" className="grade-stroke" fill="none" />
+      <path d="M136 24 V64 M152 24 V64" className="grade-stroke" />
+      <rect x="120" y="24" width="16" height="40" fill="var(--accent)" />
+      <text x="24" y="82" fontSize="7" className="grade-ink">2 + 1/3 = 2⅓</text>
+    </>
+  );
+}
+
+function AreaModel() {
+  return (
+    <>
+      <rect x="28" y="12" width="104" height="64" className="grade-stroke" fill="var(--accent-soft)" />
+      <rect x="80" y="12" width="52" height="32" fill="var(--accent)" />
+      <rect x="28" y="44" width="52" height="32" fill="var(--accent)" />
+      <path d="M80 12 V76 M28 44 H132" className="grade-stroke" />
+      <text x="44" y="34" fontSize="8" className="grade-ink">a²</text>
+      <text x="96" y="34" fontSize="8" className="grade-ink">ab</text>
+      <text x="44" y="66" fontSize="8" className="grade-ink">ab</text>
+      <text x="96" y="66" fontSize="8" className="grade-ink">b²</text>
+    </>
+  );
+}
+
+function NumberLineFigure() {
+  return (
+    <>
+      <line x1="20" y1="42" x2="120" y2="42" className="grade-stroke" />
+      <line x1="120" y1="42" x2="142" y2="42" className="grade-ink" />
+      <path d="M142 42 L134 38 M142 42 L134 46" className="grade-ink" />
+      {[0, 1, 2, 3, 4, 5].map((tick) => {
+        const x = 20 + tick * 20;
+        return (
+          <g key={tick}>
+            <line x1={x} y1="36" x2={x} y2="48" className="grade-stroke" />
+            <text x={x - 3} y="64" fontSize="7" className="grade-ink">{tick - 2}</text>
+          </g>
+        );
+      })}
+      <circle cx="120" cy="42" r="5" className="grade-stroke" fill="var(--surface)" />
+      <text x="50" y="18" fontSize="8" className="grade-ink">x &gt; 3</text>
+    </>
+  );
+}
+
+function RightTriangle() {
+  return (
+    <>
+      <polygon points="28,72 132,72 132,16" className="grade-stroke" fill="var(--accent-soft)" />
+      <path d="M122 72 V62 H132" className="grade-stroke" fill="none" />
+      <path d="M38 72 A18 18 0 0 1 43 58" className="grade-stroke" fill="none" />
+      <text x="136" y="46" fontSize="7" className="grade-ink">đối</text>
+      <text x="72" y="68" fontSize="7" className="grade-ink">kề</text>
+      <text x="76" y="32" fontSize="7" className="grade-ink">huyền</text>
+    </>
+  );
+}
+
+function VectorPlane() {
+  return (
+    <>
+      <defs>
+        <marker id="grade-vector-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+          <path d="M0 0 L6 3 L0 6 Z" className="grade-ink" />
+        </marker>
+      </defs>
+      <line x1="20" y1="50" x2="148" y2="50" className="grade-stroke" />
+      <line x1="56" y1="80" x2="56" y2="8" className="grade-stroke" />
+      <line x1="56" y1="50" x2="82" y2="18" className="grade-ink" markerEnd="url(#grade-vector-arrow)" />
+      <line x1="56" y1="50" x2="134" y2="68" className="grade-stroke" markerEnd="url(#grade-vector-arrow)" />
+      <text x="82" y="18" fontSize="8" className="grade-ink">u</text>
+      <text x="132" y="82" fontSize="8" className="grade-ink">v</text>
+      <text x="142" y="46" fontSize="8" className="grade-ink">x</text>
+      <text x="60" y="12" fontSize="8" className="grade-ink">y</text>
+    </>
+  );
+}
+
+function ParallelLines() {
+  return (
+    <>
+      <line x1="18" y1="28" x2="142" y2="28" className="grade-stroke" />
+      <line x1="18" y1="64" x2="142" y2="64" className="grade-stroke" />
+      <line x1="74" y1="12" x2="74" y2="80" className="grade-ink" />
+      <path d="M68 28 H74 V34 M68 64 H74 V70" className="grade-stroke" fill="none" />
+      <text x="102" y="22" fontSize="7" className="grade-ink">song song</text>
+      <text x="78" y="78" fontSize="7" className="grade-ink">vuông góc</text>
     </>
   );
 }

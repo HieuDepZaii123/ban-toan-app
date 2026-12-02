@@ -25,7 +25,7 @@ export const lop11: GradeBook = {
           luyen(R`Tính $\cos\frac{7\pi}{6}$.`, R`Côsin bằng $-\frac{\sqrt{3}}{2}$.`, [{ expr: "cos(7*pi/6)", expect: "-sqrt(3)/2" }], "Góc này hơn $\\pi$ và chưa tới $\\frac{3\\pi}{2}$, nên ở góc phần tư thứ ba, côsin âm."),
           luyen(R`Hai góc $\frac{\pi}{3}$ và $\frac{7\pi}{3}$ có cùng sin hay không?`, R`Có, vì hai góc hơn nhau đúng $2\pi$.`, [{ expr: "sin(pi/3)-sin(7*pi/3)", expect: "0" }], "Thêm một vòng $2\\pi$ không đổi tung độ trên đường tròn đơn vị."),
         ],
-        { titleEn: "Trigonometric angles", topicId: "trig" }),
+        { titleEn: "Trigonometric angles", topicId: "trig", widget: "unit-circle" }),
       bai("cong-thuc", "Công thức cộng, nhân đôi và biến đổi tổng thành tích",
         R`Công thức cộng: $\sin(a+b)=\sin a\cos b+\cos a\sin b$. Nhân đôi: $\cos 2a=2\cos^2 a-1$. Tổng thành tích: $\sin a+\sin b=2\sin\frac{a+b}{2}\cos\frac{a-b}{2}$.`,
         [vd(R`Tính $\sin 75^\circ$ bằng công thức cộng của $45^\circ$ và $30^\circ$.`,

@@ -73,7 +73,7 @@ export const lop05: GradeBook = {
           luyen(R`Tính $50\%$ của $18$.`, R`Kết quả bằng $9$.`, [{ expr: "18*Rational(1,2)", expect: "9" }], "Năm mươi phần trăm bằng một nửa. Nửa của $18$ là $9$."),
           luyen(R`Một lớp $40$ bạn có $30\%$ đạt giải. Có bao nhiêu bạn đạt giải?`, R`Có $12$ bạn đạt giải.`, [{ expr: "40*Rational(30,100)", expect: "12" }], "Lấy $30$ phần trăm của $40$. Nhân $40$ với $\\frac{30}{100}$ được $12$."),
         ],
-        { titleEn: "Finding a percentage of a number" },
+        { titleEn: "Finding a percentage of a number", figure: "percent-bar" },
       ),
       bai(
         "doi-phan-tram",
@@ -118,7 +118,7 @@ export const lop05: GradeBook = {
           luyen(R`Hình thang hai đáy $2$ và $6$, cao $5$, có diện tích bằng bao nhiêu?`, R`Diện tích bằng $20$.`, [{ expr: "(2+6)/2*5", expect: "20" }], "Trung bình hai đáy bằng $4$. Nhân với chiều cao $5$ được $20$."),
           luyen(R`Hình chữ nhật $4$ trên $4$ có diện tích bằng bao nhiêu?`, R`Diện tích bằng $16$.`, [{ expr: "4*4", expect: "16" }], "Hình chữ nhật này có hai kích thước bằng nhau, nên là hình vuông cạnh $4$. Diện tích là bình phương cạnh."),
         ],
-        { titleEn: "Area of triangles and trapeziums", figure: "triangle", widget: "triangle" },
+        { titleEn: "Area of triangles and trapeziums", figure: "triangle", widget: "area" },
       ),
       bai(
         "hinh-tron-5",
@@ -306,7 +306,7 @@ export const lop05: GradeBook = {
           luyen(R`Quạt $72$ độ ứng với phần nào của cả nhóm?`, R`Ứng với $\frac{1}{5}$ cả nhóm.`, [{ expr: "Rational(72,360)", expect: "Rational(1,5)" }], "Chia số đo quạt cho $360$ độ."),
           luyen(R`Hai quạt $90$ độ và $120$ độ. Phần còn lại của hình tròn là bao nhiêu độ?`, R`Phần còn lại là $150$ độ.`, [{ expr: "360-90-120", expect: "150" }], "Tổng các quạt của một biểu đồ đủ nhóm bằng $360$ độ."),
         ],
-        { titleEn: "Pie charts", figure: "circle" },
+        { titleEn: "Pie charts", figure: "pie" },
       ),
       bai(
         "doc-quat",
@@ -326,7 +326,7 @@ export const lop05: GradeBook = {
           luyen(R`Nhóm $30$ bạn, quạt $120$ độ. Quạt đó có bao nhiêu bạn?`, R`Có $10$ bạn.`, [{ expr: "Rational(120,360)*30", expect: "10" }], "Phần $\\frac{120}{360}$ bằng $\\frac{1}{3}$. Một phần ba của $30$ là $10$."),
           luyen(R`Quạt $360$ độ của nhóm $15$ bạn có bao nhiêu bạn?`, R`Có $15$ bạn.`, [{ expr: "Rational(360,360)*15", expect: "15" }], "Cả hình tròn là cả nhóm."),
         ],
-        { titleEn: "Reading data from pie charts" },
+        { titleEn: "Reading data from pie charts", figure: "pie" },
       ),
     ], "Pie charts"),
   ],

@@ -28,7 +28,7 @@ export const lop08: GradeBook = {
           luyen(R`Tính $17^2-3^2$ bằng $(17-3)(17+3)$.`, R`Hiệu bằng $280$.`, [{ expr: "(17-3)*(17+3)", expect: "280" }], "Hiệu hai bình phương bằng tích của hiệu và tổng. Tích $14$ với $20$ bằng $280$."),
           luyen(R`Tính $(a-b)^2$ khi $a=6$ và $b=1$.`, R`Giá trị bằng $25$.`, [{ expr: "6**2-2*6*1+1**2", expect: "25" }], "Số hạng giữa mang dấu trừ. Phép $36-12+1$ bằng $25$."),
         ],
-        { titleEn: "Square of a sum and of a difference" },
+        { titleEn: "Square of a sum and of a difference", figure: "area-model" },
       ),
       bai(
         "hieu-binh",
