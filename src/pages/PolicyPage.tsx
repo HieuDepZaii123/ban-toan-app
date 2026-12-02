@@ -27,6 +27,13 @@ export function PolicyPage() {
         "Bàn Toán is for students in grades 1–12. This page says which data stays on your device, which leaves it, and how buying and refunding Premium works.",
       )}
     >
+      <p>
+        {t(
+          lang,
+          "Bàn Toán là nền tảng học toán lớp 1–12 kiểu “bàn học sống”: bài đọc, hình tương tác, bài luyện và lời giải từng bước nằm cùng một trang để học sinh tự đọc, thử và sửa. Chính sách này giải thích cách dữ liệu được xử lý, quyền riêng tư và các điều khoản sử dụng liên quan.",
+          "Bàn Toán is a grade 1–12 maths platform shaped like a “living study desk”: reading, interactive figures, practice and step-by-step solutions on one page so students can read, try and fix their work. This policy explains how data is handled, privacy and the terms of use.",
+        )}
+      </p>
       <section className="policy" aria-labelledby="p-data">
         <h2 id="p-data">{t(lang, "1. Dữ liệu ở lại trên máy", "1. Data that stays on your device")}</h2>
         <p>{t(lang,
