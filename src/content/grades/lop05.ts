@@ -118,7 +118,7 @@ export const lop05: GradeBook = {
           luyen(R`Hình thang hai đáy $2$ và $6$, cao $5$, có diện tích bằng bao nhiêu?`, R`Diện tích bằng $20$.`, [{ expr: "(2+6)/2*5", expect: "20" }], "Trung bình hai đáy bằng $4$. Nhân với chiều cao $5$ được $20$."),
           luyen(R`Hình chữ nhật $4$ trên $4$ có diện tích bằng bao nhiêu?`, R`Diện tích bằng $16$.`, [{ expr: "4*4", expect: "16" }], "Hình chữ nhật này có hai kích thước bằng nhau, nên là hình vuông cạnh $4$. Diện tích là bình phương cạnh."),
         ],
-        { titleEn: "Area of triangles and trapeziums", figure: "triangle" },
+        { titleEn: "Area of triangles and trapeziums", figure: "triangle", widget: "triangle" },
       ),
       bai(
         "hinh-tron-5",
@@ -138,7 +138,7 @@ export const lop05: GradeBook = {
           luyen(R`Hình tròn bán kính $1$ xentimét, lấy $3{,}14$. Chu vi bằng bao nhiêu?`, R`Chu vi bằng $6{,}28$ xentimét.`, [{ expr: "Rational(314,100)*2*1", expect: "Rational(157,25)" }], "Nhân $2$ với $3{,}14$ và với bán kính $1$."),
           luyen(R`Hình tròn bán kính $3$ xentimét, lấy $3{,}14$. Diện tích bằng bao nhiêu?`, R`Diện tích bằng $28{,}26$ xentimét vuông.`, [{ expr: "Rational(314,100)*3**2", expect: "Rational(1413,50)" }], "Bình phương bán kính bằng $9$. Nhân $9$ với $3{,}14$."),
         ],
-        { titleEn: "Circumference and area of a circle", figure: "circle" },
+        { titleEn: "Circumference and area of a circle", figure: "circle", widget: "circle" },
       ),
     ], "Area"),
     chuong("the-tich", "Thể tích hình hộp", [
