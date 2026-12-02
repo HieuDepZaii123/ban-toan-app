@@ -202,7 +202,11 @@ h3 { letter-spacing: -0.01em; line-height: 1.35; }
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  /* Keep the name on one line; the header grid can leave it only its min-content width. */
+  white-space: nowrap;
 }
+/* The logo is a square mark: never let flex shrink it into a sliver. */
+.brand .bt-logo, .back .bt-logo { flex: none; }
 .bar-title { flex: 1; min-width: 0; }
 .bar-title strong, .bar-title span { display: block; }
 .bar-title strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
