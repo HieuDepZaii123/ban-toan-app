@@ -123,6 +123,7 @@ export const g10En: Record<string, LessonEn> = {
       [R`Is the value of $x^2-5x+6$ at $x=\frac{5}{2}$ negative or positive?`, R`The value is $-\frac{1}{4}$, so it is negative.`, R`The leading coefficient is positive, so the quadratic is negative exactly between the roots.`],
       [R`What are the two roots of $-x^2+1=0$?`, R`The roots are $x=-1$ and $x=1$.`, R`The leading coefficient is negative, so the intervals outside the roots carry the negative sign.`],
       [R`What is $-x^2+1$ at $x=0$?`, R`The value is $1$, so the interval $(-1,1)$ is positive.`, R`One point inside the middle interval is enough to decide the sign on all of it.`],
+      [R`Lan writes $x^2-4>0\iff x>2$. Where is the mistake?`, R`The case $x<-2$ is missing, because $x=-3$ also gives $x^2-4>0$.`, R`For $x=-3$ we have $(-3)^2-4=5>0$, so the solution set is $x<-2$ or $x>2$.`, [], [R`The case $x<-2$ is missing, because $x=-3$ also gives $x^2-4>0$.`, R`It should be $x>4$.`, R`There is no mistake, because $x=-3$ does not satisfy the inequality.`]],
     ],
   },
   "bpt-bac-hai": {
@@ -345,6 +346,7 @@ export const g10En: Record<string, LessonEn> = {
       [R`How many $3$-digit passwords with distinct digits can be made from the five digits $1, 2, 3, 4, 5$?`, R`There are $60$ passwords.`, R`Permutations use every object in order. Arrangements use only some of them and still count order.`],
       [R`Choose a leader and then a deputy from $5$ students. How many ways are there?`, R`There are $20$ ways.`, R`The two roles are different, so order counts. Choose the leader first, then the deputy from those remaining.`],
       [R`Compute $3!$.`, R`The number of permutations is $6$.`, R`Three distinct objects can be arranged in $3\cdot 2\cdot 1$ ways.`],
+      [R`Nam counts the ways to line up $4$ pupils as $4^2=16$. Where is the mistake?`, R`It should be a permutation: $4!=24$.`, R`Each pupil stands in only one position, so the number of ways is $4\cdot3\cdot2\cdot1=24$.`, [], [R`It should be $4+4=8$.`, R`It should be a permutation: $4!=24$.`, R`There is no mistake, because each position has $4$ choices.`]],
     ],
   },
   "to-hop-bai": {

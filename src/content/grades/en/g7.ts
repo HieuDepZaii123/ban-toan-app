@@ -122,6 +122,7 @@ export const g7En: Record<string, LessonEn> = {
       [R`Expand $(x+2)(x+3)$, then evaluate at $x=1$.`, R`The polynomial is $x^2+5x+6$, and its value at $x=1$ is $12$.`, R`Multiplying term by term gives $x^2+3x+2x+6$. At $x=1$, the product of the two factors $3$ and $4$ is also $12$.`],
       [R`Compute $4x-x$ when $x=6$.`, R`The value is $18$.`, R`The difference of two monomials of the same degree is a monomial with coefficient $3$. Multiplying $3$ by $6$ gives $18$.`],
       [R`What is the polynomial $x^2-4$ at $x=3$?`, R`The value is $5$.`, R`Substitute $3$ for the variable. The square is $9$, and subtracting $4$ leaves $5$.`],
+      [R`Mai computes $(x+2)(x+3)=x^2+6$. Where is the mistake?`, R`The term $5x$ is missing: the correct result is $x^2+5x+6$.`, R`Multiplying every pair gives $x^2+3x+2x+6=x^2+5x+6$.`, [], [R`The correct result is $x^2+5$.`, R`The term $5x$ is missing: the correct result is $x^2+5x+6$.`, R`There is no mistake.`]],
     ],
   },
   "tong-goc": {

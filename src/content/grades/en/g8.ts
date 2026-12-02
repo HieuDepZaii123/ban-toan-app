@@ -64,6 +64,7 @@ export const g8En: Record<string, LessonEn> = {
       [R`Factorise $x^2-9$.`, R`The factorised form is $(x-3)(x+3)$.`, R`This is a difference of two squares. The two factors are the difference and the sum of $x$ and $3$.`],
       [R`Find the value of $(x-2)(x-3)$ when $x=4$.`, R`The value is $2$.`, R`With a factorised polynomial, substitute into each factor and multiply. The product $2\cdot 1$ is $2$.`],
       [R`Take out the common factor of $6x+9$. After taking out $3$, what is the term without $x$ inside the brackets?`, R`That term is $3$, and the polynomial equals $3(2x+3)$.`, R`The common factor is $3$. Putting $x=1$ into the original polynomial gives $15$, the same as the factorised form.`],
+      [R`An factorises $x^2-9=(x-3)^2$. Where is the mistake?`, R`It should be $(x-3)(x+3)$, because $x^2-9$ is a difference of two squares.`, R`The mistake is forgetting the middle term: $(x-3)^2=x^2-6x+9$, while $x^2-9=(x-3)(x+3)$.`, [], [R`It should be $(x-3)(x+3)$, because $x^2-9$ is a difference of two squares.`, R`It should be $(x+3)^2$.`, R`There is no mistake, because $(x-3)^2$ expands to $x^2-9$.`]],
     ],
   },
   "phan-thuc": {
@@ -104,6 +105,7 @@ export const g8En: Record<string, LessonEn> = {
       [R`Solve $2x+8=0$.`, R`The solution is $x=-4$.`, R`The coefficient of $x$ is not $0$. Dividing $-8$ by $2$ gives a negative solution.`],
       [R`Solve $5x=15$.`, R`The solution is $x=3$.`, R`Rewrite it as $5x-15=0$, then divide by the coefficient, which is not $0$.`],
       [R`Solve $4x-8=0$.`, R`The solution is $x=2$.`, R`The single solution is the opposite of the constant term divided by the coefficient of $x$.`],
+      [R`Binh solves $2x+6=0$ and writes $x=3$. Where is the mistake?`, R`Moving $6$ to the right side must change its sign: $2x=-6$ so $x=-3$.`, R`Moving a term across the equals sign changes its sign, so $2x=-6$ and $x=-3$. Check: $2\cdot(-3)+6=0$.`, [], [R`Moving $6$ to the right side must change its sign: $2x=-6$ so $x=-3$.`, R`We must divide by $6$ and not by $2$.`, R`There is no mistake, because $x=3$ satisfies the equation.`]],
     ],
   },
   "ham-bac-nhat": {

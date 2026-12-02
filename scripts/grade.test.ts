@@ -85,6 +85,7 @@ for (const book of gradeBooks) {
     assert(lesson.drills.some((drill) => (drill.stars ?? 0) >= 2), `${lesson.id} thiếu bài nâng cao`);
     assert(lesson.drills.some((drill) => (drill.stars ?? 0) === 1), `${lesson.id} thiếu bài mức 1 sao`);
     assert(lesson.drills.every((drill, i, all) => i === 0 || (drill.stars ?? 0) >= (all[i - 1]?.stars ?? 0) - 1), `${lesson.id} thang sao không tăng dần`);
+    for (const drill of lesson.drills) for (const check of drill.checks) assert(!/^-?\(?\d+\)?$/.test(check.expr.replace(/\s/g, "")), `${lesson.id} check chỉ là một số, không kiểm gì`);
     checkProse(`L${book.grade} ${lesson.title}`, lesson.title);
     checkProse(`L${book.grade} tóm tắt`, lesson.summary);
     if (lesson.topicId) {

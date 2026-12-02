@@ -129,6 +129,7 @@ const lop07Base: GradeBook = {
           luyen(R`Viết gọn $(x+2)(x+3)$ rồi tính tại $x=1$.`, R`Đa thức là $x^2+5x+6$, và giá trị tại $x=1$ bằng $12$.`, [{ expr: "(1+2)*(1+3)", expect: "12" }], "Nhân từng số hạng được $x^2+3x+2x+6$. Tại $x=1$, tích hai thừa số $3$ và $4$ cũng bằng $12$."),
           luyen(R`Tính $4x-x$ khi $x=6$.`, R`Giá trị bằng $18$.`, [{ expr: "(4-1)*6", expect: "18" }], "Hiệu hai đơn thức cùng bậc là đơn thức hệ số $3$. Nhân $3$ với $6$ được $18$."),
           luyen(R`Đa thức $x^2-4$ tại $x=3$ bằng bao nhiêu?`, R`Giá trị bằng $5$.`, [{ expr: "3**2-4", expect: "5" }], "Thay $3$ vào biến. Bình phương bằng $9$, trừ $4$ còn $5$."),
+          { ...luyen(R`Mai tính $(x+2)(x+3)=x^2+6$. Lỗi sai nằm ở đâu?`, R`Thiếu số hạng $5x$: kết quả đúng là $x^2+5x+6$.`, [{ expr: "expand((x+2)*(x+3))", expect: "x**2+5*x+6" }], R`Nhân từng cặp được $x^2+3x+2x+6=x^2+5x+6$.`), ask: { kind: "choice", options: [R`Kết quả đúng là $x^2+5$.`, R`Thiếu số hạng $5x$: kết quả đúng là $x^2+5x+6$.`, R`Không có lỗi.`], correct: 1 } },
         ],
       ),
     ]),

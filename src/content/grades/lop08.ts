@@ -70,6 +70,7 @@ const lop08Base: GradeBook = {
           luyen(R`Phân tích $x^2-9$.`, R`Dạng nhân tử là $(x-3)(x+3)$.`, [{ expr: "factor(x**2-9)", expect: "(x-3)*(x+3)" }], "Đây là hiệu hai bình phương. Hai nhân tử là hiệu và tổng của $x$ với $3$."),
           luyen(R`Tính giá trị của $(x-2)(x-3)$ khi $x=4$.`, R`Giá trị bằng $2$.`, [{ expr: "(4-2)*(4-3)", expect: "2" }], "Đa thức đã tách nhân tử thì thay số vào từng nhân tử rồi nhân. Tích $2\\cdot 1$ bằng $2$."),
           luyen(R`Đặt thừa số chung của $6x+9$. Hệ số trong ngoặc của hạng tử không chứa $x$, khi đã đặt $3$, bằng bao nhiêu?`, R`Hạng tử đó là $3$, và đa thức bằng $3(2x+3)$.`, [{ expr: "factor(6*x+9).subs(x,1)", expect: "15" }], "Thừa số chung bằng $3$. Thay $x=1$ vào đa thức gốc được $15$, trùng giá trị của dạng đã phân tích."),
+          { ...luyen(R`An phân tích $x^2-9=(x-3)^2$. Lỗi sai nằm ở đâu?`, R`Phải là $(x-3)(x+3)$, vì $x^2-9$ là hiệu hai bình phương.`, [{ expr: "expand((x-3)*(x+3))", expect: "x**2-9" }], R`Lỗi là quên số hạng giữa: $(x-3)^2=x^2-6x+9$, còn $x^2-9=(x-3)(x+3)$.`), ask: { kind: "choice", options: [R`Phải là $(x-3)(x+3)$, vì $x^2-9$ là hiệu hai bình phương.`, R`Phải là $(x+3)^2$.`, R`Không có lỗi, vì $(x-3)^2$ khai triển ra $x^2-9$.`], correct: 0 } },
         ],
       ),
       bai(
@@ -110,6 +111,7 @@ const lop08Base: GradeBook = {
           luyen(R`Giải $2x+8=0$.`, R`Nghiệm là $x=-4$.`, [{ expr: "solve(2*x+8, x)[0]", expect: "-4" }], "Hệ số của $x$ khác $0$. Chia $-8$ cho $2$ được nghiệm âm."),
           luyen(R`Giải $5x=15$.`, R`Nghiệm là $x=3$.`, [{ expr: "solve(5*x-15, x)[0]", expect: "3" }], "Chuyển về $5x-15=0$ rồi chia cho hệ số khác $0$."),
           luyen(R`Giải $4x-8=0$.`, R`Nghiệm là $x=2$.`, [{ expr: "solve(4*x-8, x)[0]", expect: "2" }], "Nghiệm duy nhất là số đối của hạng tử tự do, chia cho hệ số của $x$."),
+          { ...luyen(R`Bình giải $2x+6=0$ và viết $x=3$. Lỗi sai nằm ở đâu?`, R`Chuyển $6$ sang vế phải phải đổi dấu: $2x=-6$ nên $x=-3$.`, [{ expr: "solve(2*x+6, x)[0]", expect: "-3" }], R`Khi chuyển vế phải đổi dấu, nên $2x=-6$ và $x=-3$. Thử lại: $2\cdot(-3)+6=0$.`), ask: { kind: "choice", options: [R`Chuyển $6$ sang vế phải phải đổi dấu: $2x=-6$ nên $x=-3$.`, R`Phải chia cho $6$ chứ không chia cho $2$.`, R`Không có lỗi, vì $x=3$ thỏa phương trình.`], correct: 0 } },
         ],
       ),
       bai(

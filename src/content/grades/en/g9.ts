@@ -62,6 +62,7 @@ export const g9En: Record<string, LessonEn> = {
       [R`Compute $\sqrt[3]{64}$.`, R`The result is $4$.`, R`We have $4^3=64$, so the cube root of $64$ is $4$.`],
       [R`Compute $\sqrt[3]{-125}$.`, R`The result is $-5$.`, R`We have $(-5)^3=-125$, so the cube root is $-5$.`],
       [R`A cube has volume $216$ cubic centimetres. How many centimetres long is its edge?`, R`The edge is $6$ centimetres long.`, R`The volume is the cube of the edge, and $6^3=216$.`],
+      [R`Ha says there is no cube root of $-8$ because $-8<0$. Where is the mistake?`, R`The cube root is defined for every real number and $\sqrt[3]{-8}=-2$.`, R`The cube of $-2$ equals $-8$, so $\sqrt[3]{-8}=-2$. Unlike the square root, the cube root exists for negative numbers.`, [], [R`It should be $\sqrt[3]{-8}=2$.`, R`The cube root is defined for every real number and $\sqrt[3]{-8}=-2$.`, R`Ha is right, the cube root exists only for non-negative numbers.`]],
     ],
   },
   "y-ax2": {

@@ -270,6 +270,9 @@ function DrillBlock({ drill, index, lang, speech, correct, onCorrect }: { drill:
   const [open, setOpen] = useState(false);
   const [hints, setHints] = useState(0);
   const [note, setNote] = useState("");
+  const hintList = drill.hints ?? ((drill.stars ?? 0) >= 2 && drill.why
+    ? [t(lang, "Gạch dưới dữ kiện và điều cần tìm, rồi nhìn lại ví dụ của bài để chọn cùng cách làm.", "Underline the given data and what you must find, then look back at the example of the lesson and pick the same method."), drill.why]
+    : undefined);
   return (
     <div className="fitem">
       <p>
@@ -280,12 +283,12 @@ function DrillBlock({ drill, index, lang, speech, correct, onCorrect }: { drill:
       <Speak speech={speech} text={drill.prompt} />
       {drill.ask ? <AskForm ask={drill.ask} index={index} lang={lang} correct={correct} onCorrect={onCorrect} onNote={setNote} /> : null}
       {note ? <p role="status" className={correct ? "ask-ok" : "ask-miss"}>{note}</p> : null}
-      {drill.hints && hints < drill.hints.length ? (
+      {hintList && hints < hintList.length ? (
         <button type="button" className="text-btn" onClick={() => setHints((value) => value + 1)}>
           {t(lang, `Gợi ý ${hints + 1}`, `Hint ${hints + 1}`)}
         </button>
       ) : null}
-      {drill.hints?.slice(0, hints).map((hint) => <p key={hint} className="lecture-note">{t(lang, "Gợi ý: ", "Hint: ")}<MathText text={hint} /></p>)}
+      {hintList?.slice(0, hints).map((hint) => <p key={hint} className="lecture-note">{t(lang, "Gợi ý: ", "Hint: ")}<MathText text={hint} /></p>)}
       <button type="button" className="text-btn" aria-expanded={open} onClick={() => setOpen((value) => !value)}>
         {open ? t(lang, "Ẩn đáp án", "Hide answer") : t(lang, "Xem đáp án", "Show answer")}
       </button>

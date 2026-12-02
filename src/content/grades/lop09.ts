@@ -65,6 +65,7 @@ const lop09Base: GradeBook = {
           luyen(R`Tính $\sqrt[3]{64}$.`, R`Kết quả bằng $4$.`, [{ expr: "real_root(64,3)", expect: "4" }], R`Ta có $4^3=64$, nên căn bậc ba của $64$ là $4$.`),
           luyen(R`Tính $\sqrt[3]{-125}$.`, R`Kết quả bằng $-5$.`, [{ expr: "real_root(-125,3)", expect: "-5" }], R`Ta có $(-5)^3=-125$, nên căn bậc ba là $-5$.`),
           luyen(R`Một khối lập phương có thể tích $216$ xentimét khối. Cạnh của khối dài bao nhiêu xentimét?`, R`Cạnh dài $6$ xentimét.`, [{ expr: "real_root(216,3)", expect: "6" }], R`Thể tích bằng lập phương của cạnh, và $6^3=216$.`),
+          { ...luyen(R`Hà nói không có căn bậc ba của $-8$ vì $-8<0$. Lỗi sai nằm ở đâu?`, R`Căn bậc ba xác định với mọi số thực và $\sqrt[3]{-8}=-2$.`, [{ expr: "(-2)**3", expect: "-8" }], R`Lập phương của $-2$ bằng $-8$, nên $\sqrt[3]{-8}=-2$. Khác căn bậc hai, căn bậc ba có với số âm.`), ask: { kind: "choice", options: [R`Phải là $\sqrt[3]{-8}=2$.`, R`Căn bậc ba xác định với mọi số thực và $\sqrt[3]{-8}=-2$.`, R`Hà đúng, căn bậc ba chỉ có với số không âm.`], correct: 1 } },
         ],
         {
           whyTrue: R`Hàm số $y=x^3$ luôn tăng và nhận mọi giá trị thực. Vì thế với mỗi số $a$ có đúng một số $x$ thỏa $x^3=a$, kể cả khi $a$ âm.`,
