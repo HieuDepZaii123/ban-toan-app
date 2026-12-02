@@ -227,7 +227,7 @@ export const cards = [
     "titleEn": "Linear algebra",
     "blurb": "Ma trận, định thức, không gian vectơ và hệ phương trình tuyến tính.",
     "blurbEn": "Matrices, determinants, vector spaces and linear systems.",
-    "questions": 11
+    "questions": 12
   },
   {
     "id": "calculus-advanced",
@@ -239,7 +239,7 @@ export const cards = [
     "titleEn": "Advanced calculus",
     "blurb": "Chuỗi, đạo hàm riêng, tích phân bội và định lý cơ bản.",
     "blurbEn": "Series, partial derivatives, multiple integrals and fundamental theorems.",
-    "questions": 11
+    "questions": 12
   },
   {
     "id": "probability-advanced",
@@ -251,7 +251,7 @@ export const cards = [
     "titleEn": "Advanced probability",
     "blurb": "Biến ngẫu nhiên, phân phối, kỳ vọng và định lý giới hạn.",
     "blurbEn": "Random variables, distributions, expectation and limit theorems.",
-    "questions": 11
+    "questions": 12
   }
 ] as const satisfies readonly Card[];
 
