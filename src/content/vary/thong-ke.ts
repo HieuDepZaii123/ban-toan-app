@@ -44,7 +44,7 @@ export function thongKeVary(questions: readonly Question[]): Vary[] {
   if (has("thong-ke-tu-phan-vi")) out.push(parametric(q("thong-ke-tu-phan-vi"), (rng) => asParams(pick(rng, QUARTILES)), (params) => quartileStem(q("thong-ke-tu-phan-vi"), params)));
   if (has("thong-ke-ghep-nhom")) out.push(parametric(q("thong-ke-ghep-nhom"), (rng) => asParams(pick(rng, GROUPS)), (params) => groupStem(q("thong-ke-ghep-nhom"), params)));
   // Câu cố định từ bản trên main: số liệu là một phần của ý câu hỏi.
-  for (const id of ["thong-ke-mot", "thong-ke-bang-tan-so", "thong-ke-cong-them", "thong-ke-nhan-len", "thong-ke-ngoai-lai"]) {
+  for (const id of ["thong-ke-mot", "thong-ke-bang-tan-so", "thong-ke-cong-them", "thong-ke-nhan-len", "thong-ke-ngoai-lai", "thong-ke-thang-do"]) {
     if (has(id)) out.push(fixedVary(q(id)));
   }
   return out;

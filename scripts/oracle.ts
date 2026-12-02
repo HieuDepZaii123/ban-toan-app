@@ -104,6 +104,18 @@ const FIXED: Record<string, Choice> = {
   "thong-ke-cong-them": { vi: String.raw`$9$`, en: String.raw`$9$` },
   "thong-ke-nhan-len": { vi: String.raw`$6$`, en: String.raw`$6$` },
   "thong-ke-ngoai-lai": { vi: String.raw`$5$`, en: String.raw`$5$` },
+  "thong-ke-thang-do": { vi: String.raw`$18$`, en: String.raw`$18$` },
+  // quad-read: y = -x^2 + 4x - 8 = -(x - 2)^2 - 4, so the vertex is (2; -4).
+  "quad-read": { vi: String.raw`$(2; -4)$`, en: String.raw`$(2, -4)$` },
+  // quad-optim: S = x(80 - 2x) peaks at x = 20, giving 800 m^2.
+  "quad-optim": { vi: String.raw`$800\text{ m}^2$`, en: String.raw`$800\text{ m}^2$` },
+  // deriv-concave: f' = 3x^2 - 3, f'' = 6x, so max at -1, min at 1 and f'' changes sign at 0.
+  "deriv-concave": {
+    vi: String.raw`Cực đại tại $x=-1$, cực tiểu tại $x=1$, $f''(0)=0$ là điểm uốn`,
+    en: String.raw`Maximum at $x=-1$, minimum at $x=1$, $f''(0)=0$ is an inflection point`,
+  },
+  // deriv-concavity: f'' = -2 < 0 on the whole interval.
+  "deriv-concavity": { vi: "lõm xuống", en: "concave down" },
 };
 
 type Exact = { coef: number; rad: number | null; den: number };

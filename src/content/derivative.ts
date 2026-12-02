@@ -212,9 +212,9 @@ export const derivativeQuestions: Question[] = [
     id: "deriv-concavity",
     prompt: R`Đồ thị $f(x)=-x^2+4x$ trên đoạn $[0;4]$ lồi lên hay lõm xuống?`,
     promptEn: R`Is the graph of $f(x)=-x^2+4x$ on $[0,4]$ concave up or concave down?`,
-    choices: ["lồi lên", "lõm xuống", "vừa lồi vừa lõm", "không rõ"],
-    choicesEn: ["concave up", "concave down", "neither", "not clear"],
-    answer: 1,
+    choices: ["lõm xuống", "lồi lên", "vừa lồi vừa lõm", "không rõ"],
+    choicesEn: ["concave down", "concave up", "neither", "not clear"],
+    answer: 0,
     hint: R`$f'(x)=-2x+4$, $f''(x)=-2<0$. Khi $f''<0$ đồ thị lõm xuống.`,
     hintEn: R`$f'(x)=-2x+4$, $f''(x)=-2<0$. When $f''<0$ the graph is concave down.`,
     steps: [
