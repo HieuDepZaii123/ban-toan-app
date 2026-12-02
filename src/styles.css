@@ -207,11 +207,6 @@ h3 { letter-spacing: -0.01em; line-height: 1.35; }
 }
 /* The logo is a square mark: never let flex shrink it into a sliver. */
 .brand .bt-logo, .back .bt-logo { flex: none; }
-/* On very narrow phones keep the Tùy chọn / Mục lục header buttons on one line. */
-@media (max-width: 420px) {
-  .prefs { gap: 4px; }
-  .prefs .head-btn { padding: 0 6px; white-space: nowrap; font-size: 0.82rem; letter-spacing: -0.01em; }
-}
 .bar-title { flex: 1; min-width: 0; }
 .bar-title strong, .bar-title span { display: block; }
 .bar-title strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -1886,3 +1881,9 @@ html[data-lamp="on"] body::before {
 .badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .badges li { padding: 3px 9px; border: 1px dashed var(--line); border-radius: 999px; color: var(--muted); font-size: .78rem; }
 .badges li.is-earned { border-style: solid; border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); background: var(--accent-soft); color: var(--accent); }
+/* On very narrow phones keep the Tùy chọn / Mục lục header buttons on one line.
+   Comes last so it wins over `.prefs > .head-btn { font: inherit }`. */
+@media (max-width: 420px) {
+  .prefs { gap: 4px; }
+  .prefs > .head-btn { padding: 0 6px; white-space: nowrap; font-size: 0.82rem; letter-spacing: -0.01em; }
+}
