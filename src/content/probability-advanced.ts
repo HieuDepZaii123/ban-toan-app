@@ -39,8 +39,8 @@ export const probabilityAdvancedQuestions: Question[] = [
   },
   {
     id: "pa-variance",
-    prompt: R`Với $X$ ở câu trên, $E[X^2]=1{,}7$. Tính $\operatorname{Var}(X)$.`,
-    promptEn: R`With $X$ above, $E[X^2]=1.7$. Compute $\operatorname{Var}(X)$.`,
+    prompt: R`Cho $E[X]=1{,}1$ và $E[X^2]=1{,}7$. Tính $\operatorname{Var}(X)$.`,
+    promptEn: R`Given $E[X]=1.1$ and $E[X^2]=1.7$, compute $\operatorname{Var}(X)$.`,
     choices: [R`$0{,}49$`, R`$0{,}6$`, R`$1{,}21$`, R`$0{,}11$`],
     choicesEn: [R`$0.49$`, R`$0.6$`, R`$1.21$`, R`$0.11$`],
     answer: 0,
@@ -99,8 +99,8 @@ export const probabilityAdvancedQuestions: Question[] = [
   },
   {
     id: "pa-clt",
-    prompt: R`Định lý giới hạn trung tâm (CLT) cho phép xấp xỉ phân phối nào khi $n$ lớn?`,
-    promptEn: R`Which distribution does the Central Limit Theorem (CLT) approximate for large $n$?`,
+    prompt: R`Một mẫu gồm $n$ biến độc lập, cùng phân phối, có phương sai hữu hạn và dương. Khi $n$ lớn, định lý giới hạn trung tâm cho phép dùng xấp xỉ nào?`,
+    promptEn: R`A sample consists of $n$ independent, identically distributed variables with finite positive variance. For large $n$, which approximation does the central limit theorem justify?`,
     choices: [R`Phân phối chuẩn cho trung bình mẫu`, R`Phân phối đều cho mọi biến`, R`Phân phối nhị thức cho mọi $p$`, R`Phân phối Poisson cho trung bình mẫu`],
     choicesEn: [R`A normal distribution for the sample mean`, R`A uniform distribution for every variable`, R`A binomial distribution for every $p$`, R`A Poisson distribution for the sample mean`],
     answer: 0,

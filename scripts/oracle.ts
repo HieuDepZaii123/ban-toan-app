@@ -116,6 +116,28 @@ const FIXED: Record<string, Choice> = {
   },
   // deriv-concavity: f'' = -2 < 0 on the whole interval.
   "deriv-concavity": { vi: "lõm xuống", en: "concave down" },
+  // University sheets keep their numbers, so the canonical choice is the answer.
+  "la-det-2x2": { vi: String.raw`$1$`, en: String.raw`$1$` },
+  "la-system-unique": { vi: String.raw`$(3;1)$`, en: String.raw`$(3,1)$` },
+  "la-matrix-mul": { vi: String.raw`$4$`, en: String.raw`$4$` },
+  "la-independence": {
+    vi: String.raw`Không, vì $(2,4)=2(1,2)$`,
+    en: String.raw`No, because $(2,4)=2(1,2)$`,
+  },
+  "la-eigenvalue": { vi: String.raw`$3$ và $5$`, en: String.raw`$3$ and $5$` },
+  "ca-geo-series": { vi: String.raw`$\dfrac{3}{2}$`, en: String.raw`$\dfrac{3}{2}$` },
+  "ca-partial": { vi: String.raw`$4$`, en: String.raw`$4$` },
+  "ca-double-integral": { vi: String.raw`$2$`, en: String.raw`$2$` },
+  "ca-convergence": { vi: "Hội tụ", en: "Converges" },
+  "ca-gradient": { vi: String.raw`$(2,4)$`, en: String.raw`$(2,4)$` },
+  "pa-expectation": { vi: String.raw`$1{,}1$`, en: String.raw`$1.1$` },
+  "pa-variance": { vi: String.raw`$0{,}49$`, en: String.raw`$0.49$` },
+  "pa-binomial": { vi: String.raw`$\dfrac{3}{8}$`, en: String.raw`$\dfrac{3}{8}$` },
+  "pa-normal": { vi: String.raw`$2$`, en: String.raw`$2$` },
+  "pa-clt": {
+    vi: "Phân phối chuẩn cho trung bình mẫu",
+    en: "A normal distribution for the sample mean",
+  },
 };
 
 type Exact = { coef: number; rad: number | null; den: number };
