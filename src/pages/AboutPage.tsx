@@ -3,6 +3,7 @@ import { A } from "../lib/route.tsx";
 import { t } from "../lib/text.ts";
 import { PageFrame } from "../ui/PageFrame.tsx";
 import { useLang } from "../ui/useLang.ts";
+import { ABOUT_FAQ } from "./aboutFaq.ts";
 
 /** Trang giới thiệu Bàn Toán. Không bịa đội ngũ, số liệu hay giải thưởng. */
 export function AboutPage() {
@@ -123,6 +124,16 @@ export function AboutPage() {
           <li>{t(lang, "Dùng trợ lý khi bí: gợi ý từng bước trước, lời giải đầy đủ có thể nằm trong Premium. Xem Chính sách để biết dữ liệu nào được gửi đi.", "Use the tutor when stuck: it hints step by step first; full solutions may require Premium. See Policy for what data is sent.")}</li>
           <li>{t(lang, "Ôn lại câu đã làm sai theo gợi ý ôn tập nếu có, để củng cố đúng chỗ còn hổng.", "Revisit missed questions through review prompts when available to reinforce weak spots.")}</li>
         </ol>
+      </section>
+
+      <section className="policy" aria-labelledby="about-faq">
+        <h2 id="about-faq">{t(lang, "Câu hỏi thường gặp", "Frequently asked questions")}</h2>
+        {ABOUT_FAQ.map((item) => (
+          <div key={item.q}>
+            <h3>{t(lang, item.q, item.qEn)}</h3>
+            <p>{t(lang, item.a, item.aEn)}</p>
+          </div>
+        ))}
       </section>
 
       <section className="policy" aria-labelledby="about-features">
