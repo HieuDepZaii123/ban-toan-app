@@ -175,7 +175,7 @@ export const lop08: GradeBook = {
           luyen(R`Tam giác vuông cân có cạnh góc vuông $1$. Cạnh huyền bằng bao nhiêu?`, R`Cạnh huyền bằng $\sqrt{2}$.`, [{ expr: "sqrt(1**2+1**2)", expect: "sqrt(2)" }], "Hai cạnh góc vuông bằng nhau. Tổng hai bình phương bằng $2$, căn không âm là $\\sqrt{2}$."),
           luyen(R`Kiểm tra bộ độ dài $6, 8, 10$ có phải tam giác vuông không.`, R`Có, vì $6^2+8^2=10^2$.`, [{ expr: "6**2+8**2-10**2", expect: "0" }], "Đảo định lí Pythagore: nếu bình phương một cạnh bằng tổng bình phương hai cạnh kia thì tam giác vuông tại góc giữa hai cạnh đó."),
         ],
-        { titleEn: "Pythagoras' theorem", figure: "triangle" },
+        { titleEn: "Pythagoras' theorem", figure: "pythagorean" },
       ),
     ], "Similar triangles and Pythagoras' theorem"),
     chuong("tu-giac", "Tứ giác và hình chóp đều", [

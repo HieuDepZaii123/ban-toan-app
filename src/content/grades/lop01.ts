@@ -194,7 +194,7 @@ export const lop01: GradeBook = {
           luyen(R`Ba hình tam giác có tất cả bao nhiêu cạnh?`, R`Có tất cả $9$ cạnh.`, [{ expr: "3*3", expect: "9" }], "Mỗi hình tam giác có ba cạnh. Ba hình thì lấy ba lần số ba."),
           luyen(R`Hai hình chữ nhật có tất cả bao nhiêu cạnh?`, R`Có tất cả $8$ cạnh.`, [{ expr: "4+4", expect: "8" }], "Mỗi hình chữ nhật có bốn cạnh. Hai hình thì cộng bốn với bốn."),
         ],
-        { titleEn: "Circles, squares and triangles", figure: "rect" },
+        { titleEn: "Circles, squares and triangles", figure: "basic-shapes" },
       ),
       bai(
         "do-cm",

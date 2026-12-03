@@ -79,7 +79,7 @@ function UnitCircleDemo() {
         <line x1={px} y1={py} x2={px} y2={cy} className="grade-stroke" strokeDasharray="4 3" />
         <line x1={cx} y1={cy} x2={px} y2={cy} className="grade-stroke" strokeDasharray="4 3" />
         <circle cx={px} cy={py} r="5" className="grade-ink" />
-        <text x={cx + radius / 2 - 5} y={cy + 15} className="grade-ink">cos θ</text>
+        <text x={cos < 0 ? cx - radius / 2 + 5 : cx + radius / 2 - 5} y={cy + 15} className="grade-ink">cos θ</text>
         <text x={px + 5} y={py - 5} className="grade-ink">P</text>
         <text x="244" y={cy - 4} className="grade-ink">x</text>
         <text x={cx + 4} y="14" className="grade-ink">y</text>
@@ -102,12 +102,12 @@ function CircleDrag() {
   return (
     <div className="grade-widget">
       <p className="lecture-note">Kéo bán kính để thấy đường kính, chu vi và diện tích đổi thế nào (lấy π = 3,14).</p>
-      <svg viewBox="0 0 280 120" role="img" aria-label={`Hình tròn bán kính ${r}, đường kính ${2 * r}`}>
-        <line x1="140" y1="60" x2={140 + px} y2="60" className="grade-stroke" />
-        <line x1={140 - px} y1="60" x2={140 + px} y2="60" className="grade-stroke" strokeDasharray="4 3" />
-        <circle cx="140" cy="60" r={px} className="grade-stroke" fill="var(--accent-soft)" />
-        <circle cx="140" cy="60" r="4" className="grade-ink" />
-        <circle cx={140 + px} cy="60" r="4" className="grade-ink" />
+      <svg viewBox="0 0 280 140" role="img" aria-label={`Hình tròn bán kính ${r}, đường kính ${2 * r}`}>
+        <line x1="140" y1="70" x2={140 + px} y2="70" className="grade-stroke" />
+        <line x1={140 - px} y1="70" x2={140 + px} y2="70" className="grade-stroke" strokeDasharray="4 3" />
+        <circle cx="140" cy="70" r={px} className="grade-stroke" fill="var(--accent-soft)" />
+        <circle cx="140" cy="70" r="4" className="grade-ink" />
+        <circle cx={140 + px} cy="70" r="4" className="grade-ink" />
       </svg>
       <label className="grade-ask">Bán kính <input type="range" min={1} max={5} step={1} value={r} aria-valuemin={1} aria-valuemax={5} aria-valuenow={r} onChange={(e) => setR(Number(e.target.value))} /></label>
       <p>Đường kính = {2 * r}. Chu vi = 2πr ≈ {circ.toFixed(1)}. Diện tích = πr² ≈ {area.toFixed(1)}.</p>

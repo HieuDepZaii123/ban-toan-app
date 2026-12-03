@@ -4,6 +4,7 @@ export type FigureKind =
   | "count" | "segment" | "angle" | "triangle" | "rect" | "circle" | "bar"
   | "pie" | "percent-bar" | "mixed-number" | "area-model" | "number-line" | "right-triangle" | "vector-plane" | "parallel-lines"
   | "clock" | "calendar" | "ruler" | "multiplication-model" | "map-scale" | "motion-graph" | "proportion" | "feasible-region" | "sine-curve" | "integral-area"
+  | "basic-shapes" | "pythagorean" | "parabola" | "symmetry"
   | "cube"       // khối lập phương (cube)
   | "prism"      // prisma chóp/lăng
   | "pyramid"    // hình chóp

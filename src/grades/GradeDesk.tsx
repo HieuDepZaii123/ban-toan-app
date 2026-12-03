@@ -192,7 +192,7 @@ function LessonView({ book, chapterTitle, lesson }: { book: GradeBook; chapterTi
             <p><MathText text={lesson.pitfalls} /></p>
           </>
         ) : null}
-        {lesson.figure ? <GradeFigure kind={lesson.figure} /> : null}
+        {lesson.figure ? <GradeFigure kind={lesson.figure} lang={lang} /> : null}
         {lesson.widget ? <GradeWidgetView kind={lesson.widget} /> : null}
         {topic ? <p><A href={`/t/${topic.id}`}>{t(lang, `Mở chuyên đề ${topic.title}`, `Open the topic: ${topic.titleEn}`)}</A></p> : null}
       </article>

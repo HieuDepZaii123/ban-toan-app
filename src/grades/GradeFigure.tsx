@@ -26,6 +26,10 @@ const LABEL: Record<FigureKind, string> = {
   "feasible-region": "Miền nghiệm có các đỉnh 0 0, 3 0, 3 1 và 0 4",
   "sine-curve": "Đồ thị hàm sin từ 0 đến 2 pi",
   "integral-area": "Diện tích tam giác dưới y bằng x trên đoạn từ 0 đến 2",
+  "basic-shapes": "Hình tròn, hình vuông và hình tam giác",
+  pythagorean: "Tam giác vuông có hai hình vuông dựng trên hai cạnh góc vuông",
+  parabola: "Parabol có đỉnh, trục tọa độ và chiều mở lên",
+  symmetry: "Đồ thị y bằng x bình đối xứng qua trục tung",
   cube: "Khối lập phương",
   prism: "Một hình lăng trụ",
   pyramid: "Hình chóp",
@@ -34,9 +38,47 @@ const LABEL: Record<FigureKind, string> = {
   cone: "Một hình nón",
 };
 
-export function GradeFigure({ kind }: { kind: FigureKind }) {
+const LABEL_EN: Record<FigureKind, string> = {
+  count: "Five dots grouped together",
+  segment: "A line segment with two endpoints",
+  angle: "An angle formed by two rays",
+  triangle: "A triangle",
+  rect: "A rectangle",
+  circle: "A circle",
+  bar: "Three bars of increasing height",
+  pie: "A pie chart with one quarter shaded",
+  "percent-bar": "One quarter of a bar representing one hundred percent",
+  "mixed-number": "Two and one-third units",
+  "area-model": "A square split into a squared, two ab, and b squared",
+  "number-line": "A number line showing the solution x greater than 3",
+  "right-triangle": "A right triangle labeled opposite, adjacent, and hypotenuse",
+  "vector-plane": "Two vectors on a coordinate plane",
+  "parallel-lines": "Two parallel lines and a perpendicular transversal",
+  clock: "A clock showing exactly 3 o'clock",
+  calendar: "A March calendar with 31 days and the 10th highlighted",
+  ruler: "A ruler from 0 to 100 centimeters",
+  "multiplication-model": "An area model showing 23 times 4 as 80 plus 12",
+  "map-scale": "A map scale where 1 centimeter represents 1 kilometer",
+  "motion-graph": "A distance-time graph for a vehicle moving at constant speed",
+  proportion: "Graphs of direct and inverse proportion",
+  "feasible-region": "A feasible region with vertices 0,0; 3,0; 3,1; and 0,4",
+  "sine-curve": "The graph of the sine function from 0 to 2 pi",
+  "integral-area": "The triangular area under y equals x from 0 to 2",
+  "basic-shapes": "A circle, a square, and a triangle",
+  pythagorean: "A right triangle with squares on its two legs",
+  parabola: "An upward-opening parabola with its vertex and coordinate axes",
+  symmetry: "The graph of y equals x squared, symmetric about the y-axis",
+  cube: "A cube",
+  prism: "A prism",
+  pyramid: "A pyramid",
+  sphere: "A sphere",
+  cylinder: "A cylinder",
+  cone: "A cone",
+};
+
+export function GradeFigure({ kind, lang = "vi" }: { kind: FigureKind; lang?: "vi" | "en" }) {
   return (
-    <svg className="grade-figure" viewBox="0 0 160 88" role="img" aria-label={LABEL[kind]}>
+    <svg className="grade-figure" viewBox="0 0 160 88" role="img" aria-label={lang === "en" ? LABEL_EN[kind] : LABEL[kind]}>
       {kind === "count" ? <CountDots /> : null}
       {kind === "segment" ? <Segment /> : null}
       {kind === "angle" ? <AngleMark /> : null}
@@ -62,6 +104,10 @@ export function GradeFigure({ kind }: { kind: FigureKind }) {
       {kind === "feasible-region" ? <FeasibleRegion /> : null}
       {kind === "sine-curve" ? <SineCurve /> : null}
       {kind === "integral-area" ? <IntegralArea /> : null}
+      {kind === "basic-shapes" ? <BasicShapes /> : null}
+      {kind === "pythagorean" ? <Pythagorean /> : null}
+      {kind === "parabola" ? <Parabola /> : null}
+      {kind === "symmetry" ? <Symmetry /> : null}
       {kind === "cube" ? <Cube /> : null}
       {kind === "prism" ? <Prism /> : null}
       {kind === "pyramid" ? <Pyramid /> : null}
@@ -296,7 +342,7 @@ function MultiplicationModel() {
   return (
     <>
       <rect x="24" y="18" width="88" height="42" className="grade-stroke" fill="var(--accent-soft)" />
-      <rect x="112" y="18" width="24" height="42" className="grade-stroke" fill="var(--accent)" />
+      <rect x="112" y="18" width="13" height="42" className="grade-stroke" fill="var(--accent)" />
       <text x="44" y="42" fontSize="8" className="grade-ink">20 × 4 = 80</text>
       <text x="115" y="42" fontSize="7" className="grade-ink">12</text>
       <text x="48" y="74" fontSize="8" className="grade-ink">23 × 4 = 80 + 12 = 92</text>
@@ -403,6 +449,68 @@ function IntegralArea() {
   );
 }
 
+function BasicShapes() {
+  return (
+    <>
+      <circle cx="30" cy="40" r="18" className="grade-stroke" fill="var(--accent-soft)" />
+      <rect x="68" y="22" width="36" height="36" className="grade-stroke" fill="var(--accent)" />
+      <polygon points="136,20 114,60 158,60" className="grade-stroke" fill="var(--accent-soft)" />
+      <text x="17" y="78" fontSize="7" className="grade-ink">Hình tròn</text>
+      <text x="70" y="78" fontSize="7" className="grade-ink">Hình vuông</text>
+      <text x="120" y="78" fontSize="7" className="grade-ink">Tam giác</text>
+    </>
+  );
+}
+
+function Pythagorean() {
+  return (
+    <>
+      <rect x="28" y="16" width="30" height="30" className="grade-stroke" fill="var(--accent-soft)" />
+      <rect x="58" y="46" width="40" height="40" className="grade-stroke" fill="var(--accent)" />
+      <polygon points="58,46 98,46 58,16" className="grade-stroke" fill="var(--sheet)" />
+      <path d="M58 38 V46 H66" className="grade-stroke" fill="none" />
+      <text x="37" y="34" fontSize="8" className="grade-ink">a²</text>
+      <text x="72" y="70" fontSize="8" className="grade-ink">b²</text>
+      <text x="92" y="25" fontSize="8" className="grade-ink">c</text>
+      <text x="104" y="48" fontSize="8" className="grade-ink">a² + b² = c²</text>
+    </>
+  );
+}
+
+function Parabola() {
+  const points = Array.from({ length: 17 }, (_, index) => {
+    const x = -4 + index / 2;
+    return `${80 + x * 14},${66 - x * x * 3}`;
+  }).join(" ");
+  return (
+    <>
+      <line x1="20" y1="66" x2="146" y2="66" className="grade-stroke" />
+      <line x1="80" y1="82" x2="80" y2="10" className="grade-stroke" />
+      <polyline points={points} className="grade-ink" fill="none" />
+      <circle cx="80" cy="66" r="3" className="grade-ink" />
+      <text x="84" y="76" fontSize="7" className="grade-ink">O (0,0)</text>
+      <text x="146" y="63" fontSize="7" className="grade-ink">x</text>
+      <text x="84" y="12" fontSize="7" className="grade-ink">y</text>
+    </>
+  );
+}
+
+function Symmetry() {
+  return (
+    <>
+      <line x1="20" y1="68" x2="142" y2="68" className="grade-stroke" />
+      <line x1="80" y1="10" x2="80" y2="82" className="grade-stroke" strokeDasharray="4 3" />
+      <polyline points="34,20 46,40 58,54 70,62 80,64 90,62 102,54 114,40 126,20" className="grade-ink" fill="none" />
+      <circle cx="58" cy="54" r="3" className="grade-ink" />
+      <circle cx="102" cy="54" r="3" className="grade-ink" />
+      <path d="M58 54 H102" className="grade-stroke" strokeDasharray="3 3" />
+      <text x="42" y="48" fontSize="7" className="grade-ink">(-2,4)</text>
+      <text x="103" y="48" fontSize="7" className="grade-ink">(2,4)</text>
+      <text x="82" y="16" fontSize="7" className="grade-ink">trục đối xứng</text>
+    </>
+  );
+}
+
 function Cube() {
   return (
     <>
@@ -416,14 +524,14 @@ function Cube() {
 function Prism() {
   return (
     <>
-      <polygon points="36,24 36,68 72,46" className="grade-stroke" fill="var(--accent-soft)" />
-      <polygon points="36,24 72,46 108,24 72,8" className="grade-stroke" fill="var(--accent)" />
-      <polygon points="36,68 72,46 108,68 72,84" className="grade-stroke" fill="var(--accent-soft)" />
-      <polygon points="108,24 108,68 144,46" className="grade-stroke" fill="var(--accent-soft)" />
-      <line x1="36" y1="24" x2="108" y2="24" className="grade-stroke" />
-      <line x1="36" y1="68" x2="108" y2="68" className="grade-stroke" />
+      <polygon points="40,24 40,68 72,46" className="grade-stroke" fill="var(--accent-soft)" />
+      <polygon points="40,24 72,46 144,46 112,24" className="grade-stroke" fill="var(--accent)" />
+      <polygon points="40,68 72,46 144,46 112,68" className="grade-stroke" fill="var(--accent-soft)" />
+      <polygon points="112,24 112,68 144,46" className="grade-stroke" fill="var(--accent-soft)" />
+      <line x1="40" y1="24" x2="112" y2="24" className="grade-stroke" />
+      <line x1="40" y1="68" x2="112" y2="68" className="grade-stroke" />
       <line x1="72" y1="46" x2="144" y2="46" className="grade-stroke" />
-      <line x1="108" y1="24" x2="108" y2="68" className="grade-stroke" />
+      <line x1="112" y1="24" x2="112" y2="68" className="grade-stroke" />
     </>
   );
 }
@@ -432,9 +540,9 @@ function Pyramid() {
   return (
     <>
       <polygon points="80,34 120,54 80,78 40,54" className="grade-stroke" fill="var(--accent-soft)" />
-      <polygon points="80,10 80,34 40,54" className="grade-stroke" fill="var(--accent-soft)" />
-      <polygon points="80,10 120,54 80,34" className="grade-stroke" fill="var(--accent)" />
-      <line x1="80" y1="10" x2="80" y2="78" className="grade-stroke" strokeDasharray="4 3" />
+      <polygon points="80,10 40,54 80,78" className="grade-stroke" fill="var(--accent-soft)" />
+      <polygon points="80,10 80,78 120,54" className="grade-stroke" fill="var(--accent)" />
+      <line x1="80" y1="10" x2="80" y2="34" className="grade-stroke" strokeDasharray="4 3" />
     </>
   );
 }

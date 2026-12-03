@@ -117,7 +117,7 @@ export const lop10: GradeBook = {
           luyen(R`Tìm tung độ đỉnh của $y=x^2-6x+5$.`, R`Tung độ đỉnh bằng $-4$.`, [{ expr: "-((-6)**2-4*1*5)/(4*1)", expect: "-4" }], "Biệt thức bằng $36-20=16$. Tung độ đỉnh là $-16$ chia cho $4$."),
           luyen(R`Hệ số bậc hai của $y=-2x^2+x$ cho bề lõm quay về phía nào?`, R`Bề lõm quay xuống, vì hệ số bậc hai âm.`, [{ expr: "-(2)", expect: "-2" }], "Dấu âm của hệ số bậc hai là điều kiện đủ để bề lõm quay xuống."),
         ],
-        { titleEn: "Quadratic functions and their graphs", topicId: "quadratic", widget: "quadratic" }),
+        { titleEn: "Quadratic functions and their graphs", topicId: "quadratic", figure: "parabola", widget: "quadratic" }),
       bai("dau-tam-thuc", "Dấu của tam thức bậc hai",
         R`Nếu $a\neq 0$ và $\Delta>0$ thì hai nghiệm chia trục hoành thành ba khoảng. Dấu ở hai khoảng ngoài cùng trùng dấu của $a$, và đổi khi đi qua mỗi nghiệm đơn.`,
         [vd(R`Xét dấu $f(x)=x^2-5x+6$.`,

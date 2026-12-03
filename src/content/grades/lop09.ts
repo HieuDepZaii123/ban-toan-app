@@ -90,7 +90,7 @@ export const lop09: GradeBook = {
           luyen(R`Tính $y=\frac{1}{2}x^2$ tại $x=6$.`, R`Tung độ bằng $18$.`, [{ expr: "Rational(1,2)*6**2", expect: "18" }], "Bình phương $6$ bằng $36$. Một nửa của $36$ bằng $18$."),
           luyen(R`Hệ số $a$ của $y=-3x^2$ cho giá trị lớn nhất hay nhỏ nhất tại đỉnh?`, R`Cho giá trị lớn nhất, và giá trị đó bằng $0$.`, [{ expr: "(-3)*0**2", expect: "0" }], "Hệ số âm làm parabol quay bề lõm xuống. Đỉnh là điểm cao nhất."),
         ],
-        { titleEn: "Symmetry of the graph of $y=ax^2$", widget: "quadratic" },
+        { titleEn: "Symmetry of the graph of $y=ax^2$", figure: "symmetry", widget: "quadratic" },
       ),
     ], "The function $y=ax^2$"),
     chuong("he-pt", "Hệ phương trình bậc nhất hai ẩn", [

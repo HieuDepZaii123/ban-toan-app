@@ -95,6 +95,7 @@ test("unit-circle demonstration updates sine and cosine with the angle", () => {
 test("new diagrams are wired to the lessons they explain", () => {
   expect(lesson(lop01, "xem-gio").figure).toBe("clock");
   expect(lesson(lop01, "xem-lich").figure).toBe("calendar");
+  expect(lesson(lop01, "hinh-quen").figure).toBe("basic-shapes");
   expect(lesson(lop02, "met-cm").figure).toBe("ruler");
   expect(lesson(lop03, "nhan-hai-chu").figure).toBe("multiplication-model");
   expect(lesson(lop04, "vuong-song").figure).toBe("parallel-lines");
@@ -106,25 +107,36 @@ test("new diagrams are wired to the lessons they explain", () => {
   expect(lesson(lop06, "hon-so").figure).toBe("mixed-number");
   expect(lesson(lop07, "dai-luong-ti-le").figure).toBe("proportion");
   expect(lesson(lop08, "binh-phuong-tong").figure).toBe("area-model");
+  expect(lesson(lop08, "pitago").figure).toBe("pythagorean");
   expect(lesson(lop09, "bpt-mot-an").figure).toBe("number-line");
   expect(lesson(lop09, "canh-lg").figure).toBe("right-triangle");
   expect(lesson(lop10, "he-bpt").figure).toBe("feasible-region");
+  expect(lesson(lop10, "do-thi").figure).toBe("parabola");
   expect(lesson(lop10, "tich-vh").figure).toBe("vector-plane");
   expect(lesson(lop11, "goc-lg").widget).toBe("unit-circle");
   expect(lesson(lop11, "do-thi-lg").figure).toBe("sine-curve");
   expect(lesson(lop12, "dien-tich").figure).toBe("integral-area");
+  expect(lesson(lop09, "doi-xung").figure).toBe("symmetry");
 });
 
 test("new static diagrams have accessible descriptions", () => {
   const kinds = [
     "pie", "percent-bar", "mixed-number", "area-model", "number-line", "right-triangle", "vector-plane", "parallel-lines",
     "clock", "calendar", "ruler", "multiplication-model", "map-scale", "motion-graph", "proportion", "feasible-region", "sine-curve", "integral-area",
+    "basic-shapes", "pythagorean", "parabola", "symmetry",
   ] as const;
   for (const kind of kinds) {
     const { unmount } = render(<GradeFigure kind={kind} />);
     expect(screen.getByRole("img", { name: /.+/ })).toBeInTheDocument();
     unmount();
   }
+});
+
+test("grade figure descriptions follow the selected language", () => {
+  const { rerender } = render(<GradeFigure kind="pythagorean" />);
+  expect(screen.getByRole("img", { name: "Tam giác vuông có hai hình vuông dựng trên hai cạnh góc vuông" })).toBeInTheDocument();
+  rerender(<GradeFigure kind="pythagorean" lang="en" />);
+  expect(screen.getByRole("img", { name: "A right triangle with squares on its two legs" })).toBeInTheDocument();
 });
 
 test("the square-area diagram uses square dimensions for the (a+b)^2 identity", () => {
