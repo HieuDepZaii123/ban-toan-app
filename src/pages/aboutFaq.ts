@@ -34,18 +34,18 @@ export const ABOUT_FAQ: AboutFaqItem[] = [
     q: "Nên bắt đầu học từ đâu?",
     a: "Chọn lớp ở mục Kiến thức lớp 1–12 hoặc chọn một chuyên đề ở trang chủ, đọc ví dụ, làm bài luyện rồi xem lại lỗi sai. Khi bí, dùng trợ lý để được gợi ý từng bước.",
     qEn: "Where should I start?",
-    aEn: "Pick a grade under Grades 1–12 or a topic on the home page, read the example, do the practice, then review the mistakes. When stuck, ask the tutor for a step-by-step hint.",
+    aEn: "Pick a grade under Grades 1–12 or a topic on the home page, read the example, do the practice questions, then review the mistakes. When stuck, ask the tutor for a step-by-step hint.",
   },
   {
     q: "Bàn Toán có những công cụ nào?",
     a: "Phương pháp giải, sổ công thức, toán ứng dụng trong khoa học, tài liệu ôn tập, đề luyện và chấm bài, xưởng hình phẳng và không gian.",
     qEn: "Which tools does Bàn Toán include?",
-    aEn: "Problem-solving methods, a formula book, applied maths in science, study notes, practice sets with marking, and a flat and spatial geometry workshop.",
+    aEn: "Problem-solving methods, a formula book, applied maths in science, study notes, practice sets with marking, and a plane and solid geometry workshop.",
   },
   {
     q: "Bàn Toán có bản tiếng Anh không?",
-    a: "Có. Giao diện có nút đổi ngôn ngữ Việt–Anh, và nhiều bài học, chuyên đề có bản tiếng Anh.",
+    a: "Có. Giao diện, trang giới thiệu và phần mô tả chuyên đề có bản tiếng Anh; nội dung bài học chi tiết theo lớp và các bước giải hiện vẫn bằng tiếng Việt.",
     qEn: "Is there an English version?",
-    aEn: "Yes. The interface has a Vietnamese–English switch, and many lessons and topics have an English version.",
+    aEn: "Yes. The interface, About page and topic descriptions have an English version; detailed lesson content and worked steps are still in Vietnamese.",
   },
 ];
