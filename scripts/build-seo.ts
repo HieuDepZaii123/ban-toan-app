@@ -209,7 +209,7 @@ addPage({
   path: "/khoa-hoc",
   title: "Toán ứng dụng trong khoa học · Bàn Toán",
   description: "Khám phá cách dùng toán trong lập trình, dữ liệu, vật lý, hóa học và thống kê.",
-  body: `<article>${breadcrumb("/khoa-hoc", "Toán ứng dụng")}<h1>Toán ứng dụng trong khoa học</h1>${paragraph("Các bài học kết nối toán học với lập trình, dữ liệu, vật lý, hóa học và thống kê.")}${linkList(sciences.map((science) => ({ href: `/khoa-hoc/${science.id}`, label: science.title })))}</article>`,
+  body: `<article>${breadcrumb("/khoa-hoc", "Toán ứng dụng")}<h1>Toán ứng dụng trong khoa học</h1>${paragraph("Các bài học kết nối toán học với lập trình, dữ liệu, vật lý, hóa học, thống kê và tài chính.")}${linkList(sciences.map((science) => ({ href: `/khoa-hoc/${science.id}`, label: science.title })))}</article>`,
   structuredData: [learningResource("Toán ứng dụng trong khoa học", "/khoa-hoc", "Toán học ứng dụng trong lập trình, dữ liệu, vật lý, hóa học và thống kê.", "Course"), breadcrumbData("/khoa-hoc", "Toán ứng dụng")],
 });
 

@@ -41,6 +41,13 @@ export const sciences = [
     blurb: "Trung bình, phương sai, bảng tương quan và hệ trục tọa độ.",
     blurbEn: "Mean, variance, correlation tables and coordinate systems.",
   },
+  {
+    id: "tai-chinh",
+    title: "Toán trong tài chính",
+    titleEn: "Maths in finance",
+    blurb: "Lập ngân sách, so sánh lãi đơn và lãi kép, ước tính sức mua.",
+    blurbEn: "Budgeting, comparing simple and compound interest, and estimating purchasing power.",
+  },
 ] as const;
 
 export type ScienceId = (typeof sciences)[number]["id"];
