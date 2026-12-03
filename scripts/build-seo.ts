@@ -1,4 +1,3 @@
-import { execFileSync } from "node:child_process";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { topics, streams, streamName } from "../src/content/catalog.ts";
@@ -6,6 +5,7 @@ import { GRADES, loadGradeBook } from "../src/content/grades/load.ts";
 import { methodsData } from "../src/methods/catalog.ts";
 import { sciences } from "../src/science/catalog.ts";
 import { renderSeoHead, resolveSeoSiteUrl, SITE_DESCRIPTION, SITE_TITLE } from "./seo-meta.ts";
+import { ABOUT_FAQ } from "../src/pages/aboutFaq.ts";
 
 type SeoPage = {
   path: string;
@@ -147,19 +147,7 @@ addPage({
     name: "Bàn Toán",
     description: homeDescription,
     inLanguage: "vi",
-    ...(siteUrl
-      ? {
-        url: siteUrl.href,
-        potentialAction: {
-          "@type": "SearchAction",
-          target: {
-            "@type": "EntryPoint",
-            urlTemplate: new URL("/tim-kiem?q={search_term_string}", siteUrl).href,
-          },
-          "query-input": "required name=search_term_string",
-        },
-      }
-      : {}),
+    ...(siteUrl ? { url: siteUrl.href } : {}),
   }],
 });
 
@@ -355,31 +343,15 @@ const robots = (await readFile(robotsPath, "utf8")).replace(
 );
 await writeFile(robotsPath, robots, "utf8");
 
-function sitemapLastmod(): string {
-  const configured = process.env.SEO_LASTMOD?.trim();
-  if (configured && /^\d{4}-\d{2}-\d{2}$/.test(configured)) return configured;
-  try {
-    const committed = execFileSync("git", ["log", "-1", "--format=%cs"], {
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "ignore"],
-    }).trim();
-    if (/^\d{4}-\d{2}-\d{2}$/.test(committed)) return committed;
-  } catch {
-    // Không có git (ví dụ trên Vercel): dùng ngày build.
-  }
-  return new Date().toISOString().slice(0, 10);
-}
-
 if (siteUrl) {
   const entries = pages.filter((page) => !page.noindex);
-  const lastmod = sitemapLastmod();
   const urlXml = (page: SeoPage): string => {
     const loc = escapeHtml(new URL(page.path, siteUrl).href);
     const isHome = page.path === "/";
     const isTopicOrLesson = page.path.startsWith("/t/") || page.path.startsWith("/kien-thuc/") || page.path.startsWith("/phuong-phap/") || page.path.startsWith("/tai-lieu/") || page.path.startsWith("/luyen-lop/");
     const priority = isHome ? "1.0" : isTopicOrLesson ? "0.8" : "0.6";
     const changefreq = isHome || isTopicOrLesson ? "weekly" : "monthly";
-    return `  <url><loc>${loc}</loc><lastmod>${lastmod}</lastmod><changefreq>${changefreq}</changefreq><priority>${priority}</priority></url>`;
+    return `  <url><loc>${loc}</loc><changefreq>${changefreq}</changefreq><priority>${priority}</priority></url>`;
   };
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.map(urlXml).join("\n")}\n</urlset>\n`;
   await writeFile(join(dist, "sitemap.xml"), xml, "utf8");
