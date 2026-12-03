@@ -1,3 +1,5 @@
+import katex from "katex";
+import { methodEn } from "../src/methods/methods-en.ts";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { topics, streams, streamName } from "../src/content/catalog.ts";
@@ -364,13 +366,69 @@ for (const grade of GRADES) {
   });
 }
 
+const englishMethods = "/en/phuong-phap";
+addPage({
+  path: englishMethods,
+  title: methodsData.titleEn + " · Bàn Toán",
+  description: methodsData.leadEn,
+  body: `<h1>${escapeHtml(methodsData.titleEn)}</h1>${paragraph(methodsData.leadEn)}${linkList(methodsData.methods.map(m => ({href: englishMethods + "/" + m.id, label: m.titleEn})))}`,
+});
+
+function englishMath(value: string): string {
+  return value.split("$").map((part, index) => index % 2
+    ? katex.renderToString(part, { output: "mathml", throwOnError: true })
+    : escapeHtml(part)).join("");
+}
+
+function englishList(lines: string[]): string {
+  return "<ol>" + lines.map(line => `<li>${englishMath(line)}</li>`).join("") + "</ol>";
+}
+
+for (const m of methodsData.methods) {
+  const en = methodEn(m.id);
+  if (!en) throw new Error("Missing English method " + m.id);
+  const sections = [
+    ["When to use", en.spot], ["Solution strategy", en.thinking],
+    ["Domain and conditions", en.care], ["Formulas", en.formulas ?? m.formulas],
+    ["Common mistakes", en.mistakes],
+  ] as const;
+  const examples = m.examples.map(({id}) => en.examples[id]!);
+  const practice = m.practice.map(({id}) => en.practice[id]!);
+  addPage({
+    path: englishMethods + "/" + m.id, title: m.titleEn + " · Bàn Toán", description: en.blurb,
+    body: `<a href="/en/phuong-phap">All solving methods</a><h1>${escapeHtml(m.titleEn)}</h1><p>${englishMath(en.blurb)}</p>`
+      + sections.map(([label, lines]) => `<h2>${label}</h2>${englishList(lines)}`).join("")
+      + examples.map(e => `<h2>${englishMath(e.title)}</h2><p>${englishMath(e.prompt)}</p>${englishList(e.steps)}<p>${englishMath(e.result)}</p>`).join("")
+      + "<h2>Practice</h2>" + practice.map(e => `<p>${englishMath(e.prompt)}</p><details><summary>Show solution</summary>${englishList(e.steps)}<p>${englishMath(e.answer)}</p></details>`).join(""),
+  });
+}
+
 const template = await readFile(join(dist, "index.html"), "utf8");
 for (const page of pages) {
   const file = page.path === "/"
     ? join(dist, "index.html")
     : join(dist, page.path.slice(1), "index.html");
   if (page.path !== "/") await mkdir(dirname(file), { recursive: true });
-  await writeFile(file, pageHtml(page, template), "utf8");
+  const english = page.path.startsWith("/en/");
+  const paired = english || pages.some(p => p.path === "/en" + page.path);
+  let html = pageHtml(page, template);
+  if (paired) {
+    const vi = english ? page.path.slice(3) : page.path;
+    const en = "/en" + vi;
+    if (english) {
+      const head = renderSeoHead({ ...page, siteUrl });
+      html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${head}<style>body{max-width:48rem;margin:auto;padding:1.2rem;font:1.1rem/1.65 system-ui;color:#172e35}math{font-size:1.1em}li{margin:.4em 0}summary{cursor:pointer}a{color:#075d74}</style></head><body><nav><a href="${vi}" lang="vi">Tiếng Việt</a></nav><main>${page.body}</main></body></html>`
+        .replace('content="vi_VN"', 'content="en_US"')
+        .replace(/<meta property="og:locale:alternate"[^>]*>/, '<meta property="og:locale:alternate" content="vi_VN" />');
+    }
+    if (siteUrl) {
+      html = html.replace(/<link rel="alternate" hreflang="[^"]+"[^>]*>/g, "")
+        .replace("</head>", ["vi", "en", "x-default"].map(lang =>
+          `<link rel="alternate" hreflang="${lang}" href="${escapeHtml(new URL(lang === "en" ? en : vi, siteUrl).href)}">`
+        ).join("\n") + "</head>");
+    }
+  }
+  await writeFile(file, html, "utf8");
 }
 
 const notFound = `<!doctype html>
