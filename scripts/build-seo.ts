@@ -138,7 +138,9 @@ addPage({
     "@type": "EducationalOrganization",
     name: "Bàn Toán",
     description: homeDescription,
-    ...(siteUrl ? { url: siteUrl.href } : {}),
+    ...(siteUrl
+      ? { url: siteUrl.href, logo: new URL("/icon-512.png", siteUrl).href }
+      : {}),
   }, {
     "@context": "https://schema.org",
     "@type": "WebSite",
