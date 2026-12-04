@@ -90,7 +90,7 @@ export const lop09: GradeBook = {
           luyen(R`Tính $y=\frac{1}{2}x^2$ tại $x=6$.`, R`Tung độ bằng $18$.`, [{ expr: "Rational(1,2)*6**2", expect: "18" }], "Bình phương $6$ bằng $36$. Một nửa của $36$ bằng $18$."),
           luyen(R`Hệ số $a$ của $y=-3x^2$ cho giá trị lớn nhất hay nhỏ nhất tại đỉnh?`, R`Cho giá trị lớn nhất, và giá trị đó bằng $0$.`, [{ expr: "(-3)*0**2", expect: "0" }], "Hệ số âm làm parabol quay bề lõm xuống. Đỉnh là điểm cao nhất."),
         ],
-        { titleEn: "Symmetry of the graph of $y=ax^2$", widget: "quadratic" },
+        { titleEn: "Symmetry of the graph of $y=ax^2$", figure: "symmetry", widget: "quadratic" },
       ),
     ], "The function $y=ax^2$"),
     chuong("he-pt", "Hệ phương trình bậc nhất hai ẩn", [
@@ -203,7 +203,7 @@ export const lop09: GradeBook = {
           luyen(R`Giải bất phương trình $x-1\ge 0$.`, R`Tập nghiệm là $[1;+\infty)$.`, [{ expr: "solve_univariate_inequality(x-1>=0, x, relational=False)", expect: "Interval(1, oo)" }], "Nghiệm biên $x=1$ làm vế trái bằng $0$ và được nhận vì bất phương trình không chặt."),
           luyen(R`Số $x=3$ có thuộc tập nghiệm của bất phương trình $2x-6>0$ không?`, R`Không thuộc. Bất phương trình chặt, dấu lớn hơn, nên $x=3$ không thuộc tập nghiệm.`, [{ expr: "solve_univariate_inequality(2*x-6>0, x, relational=False)", expect: "Interval.open(3, oo)" }], "Điểm biên của một bất phương trình chặt bị loại. Tập nghiệm là khoảng mở."),
         ],
-        { titleEn: "Solving linear inequalities in one unknown" },
+        { titleEn: "Solving linear inequalities in one unknown", figure: "number-line" },
       ),
       bai(
         "bpt-am",
@@ -265,7 +265,7 @@ export const lop09: GradeBook = {
           luyen(R`Cạnh đối bằng $6$ và tang bằng $\frac{3}{4}$. Cạnh kề bằng bao nhiêu?`, R`Cạnh kề bằng $8$.`, [{ expr: "6/Rational(3,4)", expect: "8" }], "Tang bằng đối chia kề, nên cạnh kề bằng cạnh đối chia cho tang."),
           luyen(R`Cạnh huyền $25$ và cạnh đối $7$. Sin của góc đối cạnh $7$ bằng bao nhiêu?`, R`Sin bằng $\frac{7}{25}$.`, [{ expr: "Rational(7,25)", expect: "7/25" }], "Sin là tỉ số cạnh đối trên cạnh huyền. Hai số đã cho chưa có ước chung lớn hơn $1$."),
         ],
-        { titleEn: "Finding sides with trigonometric ratios" },
+        { titleEn: "Finding sides with trigonometric ratios", figure: "right-triangle" },
       ),
     ], "Trigonometric ratios of acute angles"),
     chuong("tron", "Đường tròn", [

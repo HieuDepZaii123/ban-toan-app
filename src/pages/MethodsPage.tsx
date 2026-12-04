@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { methodById, methodsData, type PracticeItem } from "../methods/catalog.ts";
+import { guideEn, methodEn, type MethodPracticeEn } from "../methods/methods-en.ts";
 import { A } from "../lib/route.tsx";
 import { t } from "../lib/text.ts";
 import { MathText } from "../ui/MathText.tsx";
@@ -40,18 +41,20 @@ function Chooser() {
       title={t(lang, methodsData.title, methodsData.titleEn)}
       lead={t(lang, methodsData.lead, methodsData.leadEn)}
     >
+      <a href="/en/phuong-phap" lang="en">English edition</a>
       <section className="tool-card">
         <h2>{t(lang, "Chọn cách", "Choose a method")}</h2>
         <ul className="method-guide">
           {methodsData.guide.map((row) => {
             const target = methodById(row.methodId);
+            const guide = lang === "en" ? guideEn(row.methodId) : undefined;
             return (
               <li key={row.methodId}>
-                <MathText text={row.when} />
+                <MathText text={guide?.when ?? row.when} />
                 <span>
                   {target ? <A href={`/phuong-phap/${target.id}`}>{t(lang, target.title, target.titleEn)}</A> : null}
                   {" · "}
-                  <A href={row.topicHref}>{row.topicLabel}</A>
+                  <A href={row.topicHref}>{guide?.topicLabel ?? row.topicLabel}</A>
                 </span>
               </li>
             );
@@ -62,7 +65,7 @@ function Chooser() {
         {methodsData.methods.map((item) => (
           <A key={item.id} className="tool-card" href={`/phuong-phap/${item.id}`}>
             <strong>{t(lang, item.title, item.titleEn)}</strong>
-            <span>{t(lang, item.blurb, item.titleEn)}</span>
+            <span>{t(lang, item.blurb, methodEn(item.id)?.blurb ?? item.blurb)}</span>
           </A>
         ))}
       </div>
@@ -72,40 +75,45 @@ function Chooser() {
 
 function MethodView({ method }: { method: NonNullable<ReturnType<typeof methodById>> }) {
   const lang = useLang();
+  const en = lang === "en" ? methodEn(method.id) : undefined;
   return (
     <PageFrame
       kicker={t(lang, "Phương pháp giải", "Solving methods")}
       title={t(lang, method.title, method.titleEn)}
-      lead={t(lang, method.blurb, method.titleEn)}
+      lead={en?.blurb ?? method.blurb}
     >
       <p><A href="/phuong-phap">{t(lang, "Về trang chọn cách", "Back to the chooser")}</A></p>
-      <Block title={t(lang, "Khi nào dùng", "When to use")} lines={method.spot} />
-      <Block title={t(lang, "Tư duy giải", "Solution thinking")} lines={method.thinking} />
-      <Block title={t(lang, "Miền và điều kiện", "Domain and care")} lines={method.care} />
+      <a href={`/en/phuong-phap/${method.id}`} lang="en">English edition</a>
+      <Block title={t(lang, "Khi nào dùng", "When to use")} lines={en?.spot ?? method.spot} />
+      <Block title={t(lang, "Tư duy giải", "Solution strategy")} lines={en?.thinking ?? method.thinking} />
+      <Block title={t(lang, "Miền và điều kiện", "Domain and conditions")} lines={en?.care ?? method.care} />
       <section className="tool-card">
         <h2>{t(lang, "Công thức", "Formulas")}</h2>
-        {method.formulas.map((line) => <p key={line}><MathText text={line} /></p>)}
+        {(en?.formulas ?? method.formulas).map((line) => <p key={line}><MathText text={line} /></p>)}
       </section>
-      {method.examples.map((example, index) => (
-        <article key={example.id} className="tool-card">
-          <h2>{t(lang, `Ví dụ ${index + 1}. ${example.title}`, `Example ${index + 1}. ${example.title}`)}</h2>
-          <p><MathText text={example.prompt} /></p>
-          <ol className="method-steps">
-            {example.steps.map((step) => <li key={step}><MathText text={step} /></li>)}
-          </ol>
-          <p><b>{t(lang, "Kết quả.", "Result.")}</b> <MathText text={example.result} /></p>
-        </article>
-      ))}
-      <Block title={t(lang, "Lỗi hay gặp", "Common mistakes")} lines={method.mistakes} />
+      {method.examples.map((example, index) => {
+        const translated = en?.examples[example.id];
+        return (
+          <article key={example.id} className="tool-card">
+            <h2>{t(lang, `Ví dụ ${index + 1}. ${example.title}`, `Example ${index + 1}. ${translated?.title ?? example.title}`)}</h2>
+            <p><MathText text={translated?.prompt ?? example.prompt} /></p>
+            <ol className="method-steps">
+              {(translated?.steps ?? example.steps).map((step) => <li key={step}><MathText text={step} /></li>)}
+            </ol>
+            <p><b>{t(lang, "Kết quả.", "Result.")}</b> <MathText text={translated?.result ?? example.result} /></p>
+          </article>
+        );
+      })}
+      <Block title={t(lang, "Lỗi hay gặp", "Common mistakes")} lines={en?.mistakes ?? method.mistakes} />
       <section className="tool-card">
         <h2>{t(lang, "Luyện ngắn", "Short practice")}</h2>
-        {method.practice.map((item) => <PracticeView key={item.id} item={item} />)}
+        {method.practice.map((item) => <PracticeView key={item.id} item={item} en={en?.practice[item.id]} />)}
       </section>
       <p className="lecture-note">
         {method.links.map((link, index) => (
           <span key={link.href}>
             {index > 0 ? " · " : ""}
-            <A href={link.href}>{link.label}</A>
+            <A href={link.href}>{en?.links[link.href] ?? link.label}</A>
           </span>
         ))}
       </p>
@@ -124,20 +132,20 @@ function Block({ title, lines }: { title: string; lines: string[] }) {
   );
 }
 
-function PracticeView({ item }: { item: PracticeItem }) {
+function PracticeView({ item, en }: { item: PracticeItem; en?: MethodPracticeEn }) {
   const lang = useLang();
   const [open, setOpen] = useState(false);
   return (
     <article>
-      <p><MathText text={item.prompt} /></p>
+      <p><MathText text={en?.prompt ?? item.prompt} /></p>
       <button type="button" className="text-btn" aria-expanded={open} onClick={() => setOpen((value) => !value)}>
         {open ? t(lang, "Ẩn lời giải", "Hide the solution") : t(lang, "Hiện lời giải", "Show the solution")}
       </button>
       {open ? (
         <>
-          <p><b>{t(lang, "Đáp số.", "Result.")}</b> <MathText text={item.answer} /></p>
+          <p><b>{t(lang, "Đáp số.", "Result.")}</b> <MathText text={en?.answer ?? item.answer} /></p>
           <ol className="method-steps">
-            {item.steps.map((step) => <li key={step}><MathText text={step} /></li>)}
+            {(en?.steps ?? item.steps).map((step) => <li key={step}><MathText text={step} /></li>)}
           </ol>
         </>
       ) : null}

@@ -194,7 +194,7 @@ export const lop01: GradeBook = {
           luyen(R`Ba hình tam giác có tất cả bao nhiêu cạnh?`, R`Có tất cả $9$ cạnh.`, [{ expr: "3*3", expect: "9" }], "Mỗi hình tam giác có ba cạnh. Ba hình thì lấy ba lần số ba."),
           luyen(R`Hai hình chữ nhật có tất cả bao nhiêu cạnh?`, R`Có tất cả $8$ cạnh.`, [{ expr: "4+4", expect: "8" }], "Mỗi hình chữ nhật có bốn cạnh. Hai hình thì cộng bốn với bốn."),
         ],
-        { titleEn: "Circles, squares and triangles", figure: "rect" },
+        { titleEn: "Circles, squares and triangles", figure: "basic-shapes" },
       ),
       bai(
         "do-cm",
@@ -234,7 +234,7 @@ export const lop01: GradeBook = {
           luyen(R`Từ $1$ giờ đúng đến $4$ giờ đúng là mấy giờ?`, R`Là $3$ giờ.`, [{ expr: "4-1", expect: "3" }], "Hiệu hai giờ đúng trên mặt đồng hồ là khoảng thời gian."),
           luyen(R`Bây giờ $9$ giờ đúng. Thêm $1$ giờ nữa là mấy giờ?`, R`Là $10$ giờ đúng.`, [{ expr: "9+1", expect: "10" }], "Thêm một giờ đúng là đi tới số tiếp theo trên mặt đồng hồ."),
         ],
-        { titleEn: "Telling the time to the hour" },
+        { titleEn: "Telling the time to the hour", figure: "clock" },
       ),
       bai(
         "xem-lich",
@@ -254,7 +254,7 @@ export const lop01: GradeBook = {
           luyen(R`Tháng $4$ có $30$ ngày. Đã qua $12$ ngày. Còn bao nhiêu ngày?`, R`Còn $18$ ngày.`, [{ expr: "30-12", expect: "18" }], "Lấy số ngày của tháng trừ số ngày đã qua."),
           luyen(R`Một tuần đã qua $3$ ngày. Còn bao nhiêu ngày trong tuần?`, R`Còn $4$ ngày.`, [{ expr: "7-3", expect: "4" }], "Một tuần có bảy ngày. Bảy trừ ba ngày đã qua còn bốn ngày."),
         ],
-        { titleEn: "Reading a calendar" },
+        { titleEn: "Reading a calendar", figure: "calendar" },
       ),
     ], "Measuring length, telling the time and reading a calendar"),
   ],

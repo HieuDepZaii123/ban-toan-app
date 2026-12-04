@@ -58,42 +58,32 @@ function addedFixed(): Record<string, Choice> {
   const tex = (text: string): Choice => both(`$${text}$`);
   // y = 2(x - 3)^2 - 5: the axis is x = h.
   const axisH = 3;
-  // y = x^2 shifted to (x - 2)^2 + 3: the vertex is (h; k).
+  // y = x^2 shifted to (x - 2)^2 + 3: the new axis is x = h and the vertex has y = k.
   const shift = { h: 2, k: 3 };
   // x^2 + 5x + 6: integer roots r, s give (x - r)(x - s).
   const [b, c] = [5, 6];
   const disc = Math.sqrt(b * b - 4 * c);
   const roots = [(-b + disc) / 2, (-b - disc) / 2].sort((p, q) => q - p);
   const factor = roots.map((r) => `(x ${r < 0 ? "+" : "-"} ${Math.abs(r)})`).join("");
-  // y = -2x^2 against y = x^2: the sign of a, and |a| against 1.
+  // y = -2x^2 against y = x^2: the sign of a decides which way the parabola opens.
   const a = -2;
-  const shapeVi = `Bề lõm quay ${a < 0 ? "xuống" : "lên"} và ${Math.abs(a) > 1 ? "hẹp" : "rộng"} hơn`;
-  const shapeEn = `Opens ${a < 0 ? "downward" : "upward"} and ${Math.abs(a) > 1 ? "narrower" : "wider"}`;
   // x^2 + 2x + c: Δ = 4 - 4c > 0.
   const cBound = 4 / 4;
   // f(x) = x^3: f''(x) = 6x at x = 2.
   const second = 6 * 2;
-  // Box from a 12 cm card: the largest x(12 - 2x)^2 on (0; 6) over a fine grid.
-  let boxX = 0;
-  let boxV = -Infinity;
-  for (let x = 0.001; x < 6; x += 0.001) {
-    const v = x * (12 - 2 * x) ** 2;
-    if (v > boxV) {
-      boxV = v;
-      boxX = x;
-    }
-  }
-  // f'(x) < 0 throughout.
-  const slopeSign = -1;
+  // Area under y = x^2 from 0 to 2: [x^3 / 3] = 8/3.
+  const areaNumerator = 2 ** 3;
+  // f'(x) > 0 throughout.
+  const slopeSign = 1;
   return {
     "quad-axis": tex(`x = ${axisH}`),
-    "quad-transform": tex(`(${shift.h}; ${shift.k})`),
+    "quad-transform": { vi: `${shift.h}; ${shift.k}`, en: `${shift.h}; ${shift.k}` },
     "quad-factor": tex(factor),
-    "quad-compare": { vi: shapeVi, en: shapeEn },
+    "quad-compare": { vi: a < 0 ? "xuống" : "lên", en: a < 0 ? "down" : "up" },
     "quad-ddelta": tex(`c < ${cBound}`),
     "deriv-2nd": tex(String(second)),
-    "deriv-opt-area": tex(`x = ${Math.round(boxX)}`),
-    "deriv-decrease": slopeSign < 0 ? { vi: "Nghịch biến", en: "Decreasing" } : { vi: "Đồng biến", en: "Increasing" },
+    "deriv-opt-area": tex(`\\dfrac{${areaNumerator}}{3}`),
+    "deriv-decrease": { vi: slopeSign > 0 ? "$\\uparrow$" : "$\\downarrow$", en: slopeSign > 0 ? "$\\uparrow$" : "$\\downarrow$" },
   };
 }
 
@@ -114,6 +104,40 @@ const FIXED: Record<string, Choice> = {
   "thong-ke-cong-them": { vi: String.raw`$9$`, en: String.raw`$9$` },
   "thong-ke-nhan-len": { vi: String.raw`$6$`, en: String.raw`$6$` },
   "thong-ke-ngoai-lai": { vi: String.raw`$5$`, en: String.raw`$5$` },
+  "thong-ke-thang-do": { vi: String.raw`$18$`, en: String.raw`$18$` },
+  // quad-read: y = -x^2 + 4x - 8 = -(x - 2)^2 - 4, so the vertex is (2; -4).
+  "quad-read": { vi: String.raw`$(2; -4)$`, en: String.raw`$(2, -4)$` },
+  // quad-optim: S = x(80 - 2x) peaks at x = 20, giving 800 m^2.
+  "quad-optim": { vi: String.raw`$800\text{ m}^2$`, en: String.raw`$800\text{ m}^2$` },
+  // deriv-concave: f' = 3x^2 - 3, f'' = 6x, so max at -1, min at 1 and f'' changes sign at 0.
+  "deriv-concave": {
+    vi: String.raw`Cực đại tại $x=-1$, cực tiểu tại $x=1$, $f''(0)=0$ là điểm uốn`,
+    en: String.raw`Maximum at $x=-1$, minimum at $x=1$, $f''(0)=0$ is an inflection point`,
+  },
+  // deriv-concavity: f'' = -2 < 0 on the whole interval.
+  "deriv-concavity": { vi: "lõm xuống", en: "concave down" },
+  // University sheets keep their numbers, so the canonical choice is the answer.
+  "la-det-2x2": { vi: String.raw`$1$`, en: String.raw`$1$` },
+  "la-system-unique": { vi: String.raw`$(3;1)$`, en: String.raw`$(3,1)$` },
+  "la-matrix-mul": { vi: String.raw`$4$`, en: String.raw`$4$` },
+  "la-independence": {
+    vi: String.raw`Không, vì $(2,4)=2(1,2)$`,
+    en: String.raw`No, because $(2,4)=2(1,2)$`,
+  },
+  "la-eigenvalue": { vi: String.raw`$3$ và $5$`, en: String.raw`$3$ and $5$` },
+  "ca-geo-series": { vi: String.raw`$\dfrac{3}{2}$`, en: String.raw`$\dfrac{3}{2}$` },
+  "ca-partial": { vi: String.raw`$4$`, en: String.raw`$4$` },
+  "ca-double-integral": { vi: String.raw`$2$`, en: String.raw`$2$` },
+  "ca-convergence": { vi: "Hội tụ", en: "Converges" },
+  "ca-gradient": { vi: String.raw`$(2,4)$`, en: String.raw`$(2,4)$` },
+  "pa-expectation": { vi: String.raw`$1{,}1$`, en: String.raw`$1.1$` },
+  "pa-variance": { vi: String.raw`$0{,}49$`, en: String.raw`$0.49$` },
+  "pa-binomial": { vi: String.raw`$\dfrac{3}{8}$`, en: String.raw`$\dfrac{3}{8}$` },
+  "pa-normal": { vi: String.raw`$2$`, en: String.raw`$2$` },
+  "pa-clt": {
+    vi: "Phân phối chuẩn cho trung bình mẫu",
+    en: "A normal distribution for the sample mean",
+  },
 };
 
 type Exact = { coef: number; rad: number | null; den: number };

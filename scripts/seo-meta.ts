@@ -46,9 +46,10 @@ export function renderSeoHead({
 }): string {
   const canonical = siteUrl ? new URL(path, siteUrl).href : "";
   const imageUrl = siteUrl ? new URL("/icon-512.png", siteUrl).href : "";
+  // Chỉ có một URL cho mỗi trang (bản tiếng Anh là tuỳ chọn trong giao diện,
+  // không có URL riêng), nên khai báo hreflang="en" trỏ về trang tiếng Việt là sai.
   const hreflang = siteUrl
     ? [`<link rel="alternate" hreflang="vi" href="${escapeHtml(canonical)}" />`,
-       `<link rel="alternate" hreflang="en" href="${escapeHtml(canonical)}" />`,
        `<link rel="alternate" hreflang="x-default" href="${escapeHtml(canonical)}" />`]
     : [];
   return [

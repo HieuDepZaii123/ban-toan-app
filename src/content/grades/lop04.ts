@@ -132,7 +132,7 @@ export const lop04: GradeBook = {
           luyen(R`Hình bình hành cạnh $5$ và $3$ có chu vi bằng bao nhiêu?`, R`Chu vi bằng $16$.`, [{ expr: "(5+3)*2", expect: "16" }], "Hai cặp cạnh đối bằng nhau. Chu vi là hai lần tổng hai cạnh kề."),
           luyen(R`Một đường thẳng vuông góc với cả hai đường song song. Tổng hai góc vuông đó bằng bao nhiêu độ?`, R`Tổng bằng $180^\circ$, vì mỗi góc là $90^\circ$.`, [{ expr: "90+90", expect: "180" }], "Đường vuông góc với một trong hai đường song song thì vuông góc với đường còn lại. Hai góc vuông cộng thành góc bẹt."),
         ],
-        { titleEn: "Perpendicular and parallel lines" },
+        { titleEn: "Perpendicular and parallel lines", figure: "parallel-lines" },
       ),
     ], "Angles and pairs of lines"),
     chuong("thong-ke-4", "Trung bình cộng và biểu đồ cột", [
@@ -154,7 +154,7 @@ export const lop04: GradeBook = {
           luyen(R`Ba số có tổng $15$. Trung bình cộng bằng bao nhiêu?`, R`Trung bình bằng $5$.`, [{ expr: "Rational(15,3)", expect: "5" }], "Chia tổng cho số các số. Ở đây có đúng ba số."),
           luyen(R`Trung bình cộng của $2$ và $8$ bằng bao nhiêu?`, R`Trung bình bằng $5$.`, [{ expr: "Rational(2+8,2)", expect: "5" }], "Tổng hai số là $10$. Chia cho $2$ được $5$."),
         ],
-        { titleEn: "Finding the average" },
+        { titleEn: "Finding the average", figure: "bar" },
       ),
       bai(
         "bieu-do-cot-4",

@@ -180,7 +180,7 @@ export const lop06: GradeBook = {
           luyen(R`Phân số $\frac{11}{4}$ viết thành hỗn số có phần nguyên nào?`, R`Phần nguyên là $2$, vì $\frac{11}{4}=2\frac{3}{4}$.`, [{ expr: "11//4", expect: "2" }], "Chia tử cho mẫu. Thương nguyên là phần nguyên của hỗn số, dư là tử của phần phân số."),
           luyen(R`Tính $3\frac{1}{2}+1\frac{1}{2}$.`, R`Tổng bằng $5$.`, [{ expr: "(3+Rational(1,2))+(1+Rational(1,2))", expect: "5" }], "Cộng phần nguyên với nhau và phần phân số với nhau. Một nửa cộng một nửa thành một đơn vị."),
         ],
-        { titleEn: "Mixed numbers" },
+        { titleEn: "Mixed numbers", figure: "mixed-number" },
       ),
     ], "Negative fractions and mixed numbers"),
     chuong("thap-phan", "Số thập phân âm và ước lượng", [
@@ -408,7 +408,7 @@ export const lop06: GradeBook = {
           luyen(R`Số liệu giả định. Thử $20$ lần, mặt ngửa $9$ lần. Mặt sấp xảy ra bao nhiêu lần nếu mỗi lần ra đúng một mặt?`, R`Mặt sấp xảy ra $11$ lần.`, [{ expr: "20-9", expect: "11" }], "Mỗi lần thử ra đúng một mặt. Phần còn lại là mặt sấp."),
           luyen(R`Số liệu giả định. Thử $5$ lần và cả $5$ lần đều thuận. Xác suất thực nghiệm bằng bao nhiêu?`, R`Bằng $1$.`, [{ expr: "5/5", expect: "1" }], "Mọi lần thử đều thuận thì ước lượng bằng một. Mẫu lớn hơn có thể cho số khác."),
         ],
-        { titleEn: "Experimental probability" },
+        { titleEn: "Experimental probability", figure: "bar" },
       ),
     ], "Statistics and experimental probability"),
   ],

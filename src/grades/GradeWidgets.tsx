@@ -5,7 +5,114 @@ export function GradeWidgetView({ kind }: { kind: GradeWidget }) {
   if (kind === "fraction") return <FractionBar />;
   if (kind === "line") return <NumberLine />;
   if (kind === "linear") return <LinearSlider />;
+  if (kind === "area") return <AreaDemo />;
+  if (kind === "circle") return <CircleDrag />;
+  if (kind === "unit-circle") return <UnitCircleDemo />;
   return <QuadraticSlider />;
+}
+
+function AreaDemo() {
+  const [shape, setShape] = useState<"triangle" | "trapezoid">("triangle");
+  const [base, setBase] = useState(6);
+  const [top, setTop] = useState(3);
+  const [height, setHeight] = useState(4);
+  const topBase = Math.min(top, base);
+  const area = shape === "triangle" ? (base * height) / 2 : ((base + topBase) * height) / 2;
+  const left = 30;
+  const right = left + base * 18;
+  const apexX = (left + right) / 2;
+  const topWidth = topBase * 18;
+  const topLeft = (left + right - topWidth) / 2;
+  const topRight = topLeft + topWidth;
+  const topY = 96 - height * 11;
+  return (
+    <div className="grade-widget">
+      <p className="lecture-note">Chọn hình rồi đổi kích thước để thấy diện tích thay đổi.</p>
+      <div role="group" aria-label="Chọn hình tính diện tích">
+        <button type="button" aria-pressed={shape === "triangle"} onClick={() => setShape("triangle")}>Tam giác</button>
+        <button type="button" aria-pressed={shape === "trapezoid"} onClick={() => setShape("trapezoid")}>Hình thang</button>
+      </div>
+      <svg viewBox="0 0 280 120" role="img" aria-label={shape === "triangle" ? `Tam giác đáy ${base}, chiều cao ${height}, diện tích ${area}` : `Hình thang hai đáy ${base} và ${topBase}, chiều cao ${height}, diện tích ${area}`}>
+        {shape === "triangle" ? (
+          <polygon points={`${left},96 ${right},96 ${apexX},${topY}`} className="grade-stroke" fill="var(--accent-soft)" />
+        ) : (
+          <polygon points={`${left},96 ${right},96 ${topRight},${topY} ${topLeft},${topY}`} className="grade-stroke" fill="var(--accent-soft)" />
+        )}
+        <line x1={apexX} y1="96" x2={apexX} y2={topY} className="grade-stroke" strokeDasharray="4 3" />
+        <circle cx={left} cy="96" r="3" className="grade-ink" />
+        <circle cx={right} cy="96" r="3" className="grade-ink" />
+        <text x={apexX + 4} y={(96 + topY) / 2} className="grade-ink">h={height}</text>
+        <text x={apexX - 10} y="112" className="grade-ink">đáy={base}</text>
+        {shape === "trapezoid" ? <text x={apexX - 10} y={topY - 5} className="grade-ink">đáy={topBase}</text> : null}
+      </svg>
+      <label className="grade-ask">Đáy <input type="range" min={2} max={10} step={1} value={base} aria-valuemin={2} aria-valuemax={10} aria-valuenow={base} onChange={(e) => setBase(Number(e.target.value))} /></label>
+      {shape === "trapezoid" ? <label className="grade-ask">Đáy nhỏ <input type="range" min={1} max={base} step={1} value={topBase} aria-valuemin={1} aria-valuemax={base} aria-valuenow={topBase} onChange={(e) => setTop(Number(e.target.value))} /></label> : null}
+      <label className="grade-ask">Chiều cao <input type="range" min={1} max={6} step={1} value={height} aria-valuemin={1} aria-valuemax={6} aria-valuenow={height} onChange={(e) => setHeight(Number(e.target.value))} /></label>
+      <p>{shape === "triangle"
+        ? `Diện tích = đáy × chiều cao ÷ 2 = ${base} × ${height} ÷ 2 = ${area}.`
+        : `Diện tích = (đáy lớn + đáy nhỏ) × chiều cao ÷ 2 = (${base} + ${topBase}) × ${height} ÷ 2 = ${area}.`}</p>
+    </div>
+  );
+}
+
+function UnitCircleDemo() {
+  const [degrees, setDegrees] = useState(60);
+  const radians = (degrees * Math.PI) / 180;
+  const cos = Math.cos(radians);
+  const sin = Math.sin(radians);
+  const cx = 140;
+  const cy = 104;
+  const radius = 76;
+  const px = cx + radius * cos;
+  const py = cy - radius * sin;
+  const arcX = cx + 22 * cos;
+  const arcY = cy - 22 * sin;
+  return (
+    <div className="grade-widget">
+      <p className="lecture-note">Trên đường tròn đơn vị, hoành độ là cos θ và tung độ là sin θ.</p>
+      <svg viewBox="0 0 280 210" role="img" aria-label={`Góc ${degrees} độ, điểm trên đường tròn đơn vị có tọa độ (${cos.toFixed(2)}, ${sin.toFixed(2)})`}>
+        <line x1="38" y1={cy} x2="242" y2={cy} className="grade-stroke" />
+        <line x1={cx} y1="12" x2={cx} y2="196" className="grade-stroke" />
+        <circle cx={cx} cy={cy} r={radius} className="grade-stroke" fill="none" />
+        <path d={`M ${cx + 22} ${cy} A 22 22 0 ${degrees > 180 ? 1 : 0} 0 ${arcX} ${arcY}`} className="grade-ink" fill="none" />
+        <line x1={cx} y1={cy} x2={px} y2={py} className="grade-stroke" />
+        <line x1={px} y1={py} x2={px} y2={cy} className="grade-stroke" strokeDasharray="4 3" />
+        <line x1={cx} y1={cy} x2={px} y2={cy} className="grade-stroke" strokeDasharray="4 3" />
+        <circle cx={px} cy={py} r="5" className="grade-ink" />
+        <text x={cos < 0 ? cx - radius / 2 + 5 : cx + radius / 2 - 5} y={cy + 15} className="grade-ink">cos θ</text>
+        <text x={px + 5} y={py - 5} className="grade-ink">P</text>
+        <text x="244" y={cy - 4} className="grade-ink">x</text>
+        <text x={cx + 4} y="14" className="grade-ink">y</text>
+      </svg>
+      <label className="grade-ask">
+        Góc θ
+        <input type="range" min={0} max={360} step={15} value={degrees} aria-valuemin={0} aria-valuemax={360} aria-valuenow={degrees} onChange={(event) => setDegrees(Number(event.target.value))} />
+      </label>
+      <p>θ = {degrees}°. cos θ ≈ {cos.toFixed(2)}; sin θ ≈ {sin.toFixed(2)}.</p>
+    </div>
+  );
+}
+
+/** Kéo bán kính: thấy rõ chu vi, diện tích và đường kính đổi thế nào. */
+function CircleDrag() {
+  const [r, setR] = useState(2);
+  const px = r * 14;
+  const area = 3.14 * r * r;
+  const circ = 2 * 3.14 * r;
+  return (
+    <div className="grade-widget">
+      <p className="lecture-note">Kéo bán kính để thấy đường kính, chu vi và diện tích đổi thế nào (lấy π = 3,14).</p>
+      <svg viewBox="0 0 280 140" role="img" aria-label={`Hình tròn bán kính ${r}, đường kính ${2 * r}`}>
+        <line x1="140" y1="70" x2={140 + px} y2="70" className="grade-stroke" />
+        <line x1={140 - px} y1="70" x2={140 + px} y2="70" className="grade-stroke" strokeDasharray="4 3" />
+        <circle cx="140" cy="70" r={px} className="grade-stroke" fill="var(--accent-soft)" />
+        <circle cx="140" cy="70" r="4" className="grade-ink" />
+        <circle cx={140 + px} cy="70" r="4" className="grade-ink" />
+      </svg>
+      <label className="grade-ask">Bán kính <input type="range" min={1} max={5} step={1} value={r} aria-valuemin={1} aria-valuemax={5} aria-valuenow={r} onChange={(e) => setR(Number(e.target.value))} /></label>
+      <p>Đường kính = {2 * r}. Chu vi = 2πr ≈ {circ.toFixed(1)}. Diện tích = πr² ≈ {area.toFixed(1)}.</p>
+    </div>
+  );
 }
 
 function FractionBar() {

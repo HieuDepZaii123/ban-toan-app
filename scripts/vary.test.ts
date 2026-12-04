@@ -3,68 +3,8 @@
  * The correct slot never repeats, and over a long run it stays near uniform.
  * Run with: tsx scripts/vary.test.ts
  */
-import { analyticQuestions } from "../src/content/analytic.ts";
-import { comboQuestions } from "../src/content/combo.ts";
-import { derivativeQuestions } from "../src/content/derivative.ts";
-import { expQuestions } from "../src/content/exp.ts";
-import { ineqQuestions } from "../src/content/ineq.ts";
-import { integralQuestions } from "../src/content/integral.ts";
-import { limitQuestions } from "../src/content/limit.ts";
-import { probabilityQuestions } from "../src/content/probability.ts";
-import { thongKeQuestions } from "../src/content/thong-ke.ts";
-import { quadraticQuestions } from "../src/content/quadratic.ts";
-import { sequenceQuestions } from "../src/content/sequence.ts";
-import { surveyQuestions } from "../src/content/survey.ts";
-import { triangleQuestions } from "../src/content/triangle.ts";
-import { trigQuestions } from "../src/content/trig.ts";
-import type { Question } from "../src/content/types.ts";
-import { vectorQuestions } from "../src/content/vector.ts";
-import { analyticVary } from "../src/content/vary/analytic.ts";
-import { comboVary } from "../src/content/vary/combo.ts";
-import { derivativeVary } from "../src/content/vary/derivative.ts";
-import { expVary } from "../src/content/vary/exp.ts";
-import { ineqVary } from "../src/content/vary/ineq.ts";
-import { integralVary } from "../src/content/vary/integral.ts";
-import { limitVary } from "../src/content/vary/limit.ts";
-import { probabilityVary } from "../src/content/vary/probability.ts";
-import { thongKeVary } from "../src/content/vary/thong-ke.ts";
-import { quadraticVary } from "../src/content/vary/quadratic.ts";
-import { sequenceVary } from "../src/content/vary/sequence.ts";
-import { surveyVary } from "../src/content/vary/survey.ts";
-import { triangleVary } from "../src/content/vary/triangle.ts";
-import { trigVary } from "../src/content/vary/trig.ts";
-import type { Vary } from "../src/content/vary/types.ts";
-import { vectorVary } from "../src/content/vary/vector.ts";
-import { analyticConceptQuestions, analyticConceptVary } from "../src/content/vary/concept/analytic.ts";
-import { comboConceptQuestions, comboConceptVary } from "../src/content/vary/concept/combo.ts";
-import { derivativeConceptQuestions, derivativeConceptVary } from "../src/content/vary/concept/derivative.ts";
-import { expConceptQuestions, expConceptVary } from "../src/content/vary/concept/exp.ts";
-import { ineqConceptQuestions, ineqConceptVary } from "../src/content/vary/concept/ineq.ts";
-import { integralConceptQuestions, integralConceptVary } from "../src/content/vary/concept/integral.ts";
-import { limitConceptQuestions, limitConceptVary } from "../src/content/vary/concept/limit.ts";
-import { probabilityConceptQuestions, probabilityConceptVary } from "../src/content/vary/concept/probability.ts";
-import { thongKeConceptQuestions, thongKeConceptVary } from "../src/content/vary/concept/thong-ke.ts";
-import { quadraticConceptQuestions, quadraticConceptVary } from "../src/content/vary/concept/quadratic.ts";
-import { sequenceConceptQuestions, sequenceConceptVary } from "../src/content/vary/concept/sequence.ts";
-import { surveyConceptQuestions, surveyConceptVary } from "../src/content/vary/concept/survey.ts";
-import { triangleConceptQuestions, triangleConceptVary } from "../src/content/vary/concept/triangle.ts";
-import { trigConceptQuestions, trigConceptVary } from "../src/content/vary/concept/trig.ts";
-import { vectorConceptQuestions, vectorConceptVary } from "../src/content/vary/concept/vector.ts";
-import { analyticDssQuestions, analyticDssVary } from "../src/content/vary/dss/analytic.ts";
-import { comboDssQuestions, comboDssVary } from "../src/content/vary/dss/combo.ts";
-import { derivativeDssQuestions, derivativeDssVary } from "../src/content/vary/dss/derivative.ts";
-import { expDssQuestions, expDssVary } from "../src/content/vary/dss/exp.ts";
-import { ineqDssQuestions, ineqDssVary } from "../src/content/vary/dss/ineq.ts";
-import { integralDssQuestions, integralDssVary } from "../src/content/vary/dss/integral.ts";
-import { limitDssQuestions, limitDssVary } from "../src/content/vary/dss/limit.ts";
-import { probabilityDssQuestions, probabilityDssVary } from "../src/content/vary/dss/probability.ts";
-import { thongKeDssQuestions, thongKeDssVary } from "../src/content/vary/dss/thong-ke.ts";
-import { quadraticDssQuestions, quadraticDssVary } from "../src/content/vary/dss/quadratic.ts";
-import { sequenceDssQuestions, sequenceDssVary } from "../src/content/vary/dss/sequence.ts";
-import { surveyDssQuestions, surveyDssVary } from "../src/content/vary/dss/survey.ts";
-import { triangleDssQuestions, triangleDssVary } from "../src/content/vary/dss/triangle.ts";
-import { trigDssQuestions, trigDssVary } from "../src/content/vary/dss/trig.ts";
-import { vectorDssQuestions, vectorDssVary } from "../src/content/vary/dss/vector.ts";
+import { cards, QUESTION_TOTAL } from "../src/content/cards.ts";
+import { loadTopic } from "../src/content/loadTopic.ts";
 import { mulberry32, nextPos, slotRng } from "../src/lib/prng.ts";
 import { sessionQuestions } from "../src/topic/show.ts";
 import { expectCorrect } from "./oracle.ts";
@@ -77,29 +17,16 @@ function assert(cond: boolean, message: string): void {
   if (!cond && fails.length < 40) fails.push(message);
 }
 
+const checkedText = new Set<string>();
 function checkTex(label: string, text: string): boolean {
+  if (checkedText.has(text)) return false;
   const problems = mathProblems(label, text, { strict: "ignore" });
   for (const problem of problems) assert(false, problem);
+  if (problems.length === 0) checkedText.add(text);
   return problems.length > 0;
 }
 
-const banks: { questions: Question[]; vary: Vary[] }[] = [
-  { questions: [...quadraticQuestions, ...quadraticConceptQuestions, ...quadraticDssQuestions], vary: [...quadraticVary(quadraticQuestions), ...quadraticConceptVary, ...quadraticDssVary] },
-  { questions: [...ineqQuestions, ...ineqConceptQuestions, ...ineqDssQuestions], vary: [...ineqVary(ineqQuestions), ...ineqConceptVary, ...ineqDssVary] },
-  { questions: [...expQuestions, ...expConceptQuestions, ...expDssQuestions], vary: [...expVary(expQuestions), ...expConceptVary, ...expDssVary] },
-  { questions: [...sequenceQuestions, ...sequenceConceptQuestions, ...sequenceDssQuestions], vary: [...sequenceVary(sequenceQuestions), ...sequenceConceptVary, ...sequenceDssVary] },
-  { questions: [...trigQuestions, ...trigConceptQuestions, ...trigDssQuestions], vary: [...trigVary(trigQuestions), ...trigConceptVary, ...trigDssVary] },
-  { questions: [...limitQuestions, ...limitConceptQuestions, ...limitDssQuestions], vary: [...limitVary(limitQuestions), ...limitConceptVary, ...limitDssVary] },
-  { questions: [...derivativeQuestions, ...derivativeConceptQuestions, ...derivativeDssQuestions], vary: [...derivativeVary(derivativeQuestions), ...derivativeConceptVary, ...derivativeDssVary] },
-  { questions: [...surveyQuestions, ...surveyConceptQuestions, ...surveyDssQuestions], vary: [...surveyVary(surveyQuestions), ...surveyConceptVary, ...surveyDssVary] },
-  { questions: [...integralQuestions, ...integralConceptQuestions, ...integralDssQuestions], vary: [...integralVary(integralQuestions), ...integralConceptVary, ...integralDssVary] },
-  { questions: [...vectorQuestions, ...vectorConceptQuestions, ...vectorDssQuestions], vary: [...vectorVary(vectorQuestions), ...vectorConceptVary, ...vectorDssVary] },
-  { questions: [...analyticQuestions, ...analyticConceptQuestions, ...analyticDssQuestions], vary: [...analyticVary(analyticQuestions), ...analyticConceptVary, ...analyticDssVary] },
-  { questions: [...triangleQuestions, ...triangleConceptQuestions, ...triangleDssQuestions], vary: [...triangleVary(triangleQuestions), ...triangleConceptVary, ...triangleDssVary] },
-  { questions: [...comboQuestions, ...comboConceptQuestions, ...comboDssQuestions], vary: [...comboVary(comboQuestions), ...comboConceptVary, ...comboDssVary] },
-  { questions: [...probabilityQuestions, ...probabilityConceptQuestions, ...probabilityDssQuestions], vary: [...probabilityVary(probabilityQuestions), ...probabilityConceptVary, ...probabilityDssVary] },
-  { questions: [...thongKeQuestions, ...thongKeConceptQuestions, ...thongKeDssQuestions], vary: [...thongKeVary(thongKeQuestions), ...thongKeConceptVary, ...thongKeDssVary] },
-];
+const banks = await Promise.all(cards.map((card) => loadTopic(card.id)));
 
 let generators = 0;
 for (const bank of banks) {
@@ -181,7 +108,9 @@ for (const bank of banks) {
       assert(prompts.size === 1, `${spec.id} concept prompt changed`);
       assert(answers.size > 1, `${spec.id} never changed the true statement`);
     } else if (dss) {
-      assert(prompts.size > 1, `${spec.id} never changed its numbers`);
+      if (Object.keys(canonical.params).length > 0) {
+        assert(prompts.size > 1, `${spec.id} never changed its numbers`);
+      }
       assert(answers.size > 1, `${spec.id} never changed its statements`);
     } else if (spec.fixed) {
       assert(prompts.size === 1, `${spec.id} fixed question changed its prompt`);
@@ -266,7 +195,7 @@ for (let i = 0; i < 8 && !moved; i += 1) {
 }
 assert(moved, "a new session reshuffles the questions");
 
-assert(generators === 209, `expected 209 generators, saw ${generators}`);
+assert(generators === QUESTION_TOTAL, `expected ${QUESTION_TOTAL} generators, saw ${generators}`);
 
 if (fails.length > 0) {
   console.error(fails.join("\n"));

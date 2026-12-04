@@ -23,7 +23,7 @@ export function derivativeVary(questions: readonly Question[]): Vary[] {
       { h: 3, m: 7 }, { h: 3, m: 8 },
     ]), (params) => intervalStem(q("deriv-interval"), params)),
     parametric(q("deriv-brake"), (rng) => pick(rng, BRAKES), (params) => brakeStem(q("deriv-brake"), params)),
-    ...["deriv-2nd", "deriv-opt-area", "deriv-decrease"].map((id) => fixedVary(q(id))),
+    ...["deriv-concave", "deriv-concavity", "deriv-2nd", "deriv-opt-area", "deriv-decrease"].map((id) => fixedVary(q(id))),
   ];
 }
 

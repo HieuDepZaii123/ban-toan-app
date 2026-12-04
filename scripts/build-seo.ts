@@ -1,3 +1,5 @@
+import katex from "katex";
+import { methodEn } from "../src/methods/methods-en.ts";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { topics, streams, streamName } from "../src/content/catalog.ts";
@@ -5,6 +7,7 @@ import { GRADES, loadGradeBook } from "../src/content/grades/load.ts";
 import { methodsData } from "../src/methods/catalog.ts";
 import { sciences } from "../src/science/catalog.ts";
 import { renderSeoHead, resolveSeoSiteUrl, SITE_DESCRIPTION, SITE_TITLE } from "./seo-meta.ts";
+import { ABOUT_FAQ } from "../src/pages/aboutFaq.ts";
 
 type SeoPage = {
   path: string;
@@ -125,6 +128,33 @@ function linkList(items: Array<{ href: string; label: string }>): string {
   return `<ul>${items.map((item) => `<li><a href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a></li>`).join("")}</ul>`;
 }
 
+/** FAQPage phải khớp câu chữ người đọc thấy, nên dùng chung ABOUT_FAQ với trang Giới thiệu. */
+function faqData(path: string): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    inLanguage: "vi",
+    ...(siteUrl ? { url: new URL(path, siteUrl).href } : {}),
+    mainEntity: ABOUT_FAQ.map((item) => ({
+      "@type": "Question",
+      name: plainText(item.q),
+      acceptedAnswer: { "@type": "Answer", text: plainText(item.a) },
+    })),
+  };
+}
+
+/** Các bước lấy đúng danh sách "Cách suy nghĩ" đang hiển thị trên trang phương pháp. */
+function howToData(name: string, steps: string[], text: string): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name,
+    description: description(text),
+    inLanguage: "vi",
+    step: steps.map((step) => ({ "@type": "HowToStep", text: plainText(step) })),
+  };
+}
+
 const homeTitle = SITE_TITLE;
 const homeDescription = SITE_DESCRIPTION;
 addPage({
@@ -137,6 +167,15 @@ addPage({
     "@type": "EducationalOrganization",
     name: "Bàn Toán",
     description: homeDescription,
+    ...(siteUrl
+      ? { url: siteUrl.href, logo: new URL("/icon-512.png", siteUrl).href }
+      : {}),
+  }, {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Bàn Toán",
+    description: homeDescription,
+    inLanguage: "vi",
     ...(siteUrl ? { url: siteUrl.href } : {}),
   }],
 });
@@ -209,7 +248,7 @@ addPage({
   path: "/khoa-hoc",
   title: "Toán ứng dụng trong khoa học · Bàn Toán",
   description: "Khám phá cách dùng toán trong lập trình, dữ liệu, vật lý, hóa học và thống kê.",
-  body: `<article>${breadcrumb("/khoa-hoc", "Toán ứng dụng")}<h1>Toán ứng dụng trong khoa học</h1>${paragraph("Các bài học kết nối toán học với lập trình, dữ liệu, vật lý, hóa học và thống kê.")}${linkList(sciences.map((science) => ({ href: `/khoa-hoc/${science.id}`, label: science.title })))}</article>`,
+  body: `<article>${breadcrumb("/khoa-hoc", "Toán ứng dụng")}<h1>Toán ứng dụng trong khoa học</h1>${paragraph("Các bài học kết nối toán học với lập trình, dữ liệu, vật lý, hóa học, thống kê và tài chính.")}${linkList(sciences.map((science) => ({ href: `/khoa-hoc/${science.id}`, label: science.title })))}</article>`,
   structuredData: [learningResource("Toán ứng dụng trong khoa học", "/khoa-hoc", "Toán học ứng dụng trong lập trình, dữ liệu, vật lý, hóa học và thống kê.", "Course"), breadcrumbData("/khoa-hoc", "Toán ứng dụng")],
 });
 
@@ -239,7 +278,7 @@ for (const method of methodsData.methods) {
     title: `${method.title} — Phương pháp giải Toán · Bàn Toán`,
     description: method.blurb,
     body: `<article>${breadcrumb(path, method.title)}<h1>${escapeHtml(method.title)}</h1>${paragraph(method.blurb)}<h2>Khi nào dùng</h2>${list(method.spot)}<h2>Cách suy nghĩ</h2>${list(method.thinking)}<h2>Điều cần kiểm tra</h2>${list(method.care)}<h2>Công thức</h2>${list(method.formulas)}${method.examples.map((example) => `<section><h2>${escapeHtml(example.title)}</h2>${paragraph(example.prompt)}${list(example.steps)}${paragraph(example.result)}</section>`).join("")}<h2>Lỗi thường gặp</h2>${list(method.mistakes)}<p><a href="/phuong-phap">Xem mọi phương pháp</a></p></article>`,
-    structuredData: [learningResource(method.title, path, method.blurb, "Study guide"), breadcrumbData(path, method.title)],
+    structuredData: [learningResource(method.title, path, method.blurb, "Study guide"), breadcrumbData(path, method.title), howToData(`Cách áp dụng ${method.title}`, method.thinking, method.blurb)],
   });
 }
 
@@ -270,7 +309,6 @@ const spaPages: Array<{ path: string; title: string; description: string; noinde
   { path: "/xuong-hinh", title: "Xử lý hình ảnh Toán · Bàn Toán", description: "Chụp ảnh bài toán để Bàn Toán nhận dạng, giải và hướng dẫn từng bước." },
   { path: "/luyen", title: "Luyện tập Toán · Bàn Toán", description: "Bài tập thể hình theo từng chuyên đề, tự động chấm điểm và giải thích lỗi." },
   { path: "/so-loi", title: "Tổ chức sai lầm · Bàn Toán", description: "Xem và phân loại các lỗi hay gặp khi học Toán, với cách khắc phục từng loại." },
-  { path: "/gioi-thieu", title: "Giới thiệu Bàn Toán · Bàn Toán", description: "Bàn Toán là nền tảng học toán lớp 1–12 kiểu bàn học sống: hình tương tác, ví dụ giải, bài luyện và lời giải từng bước." },
   { path: "/gioi-thieu-ban-be", title: "Giới thiệu bạn bè · Bàn Toán", description: "Chia sẻ link giới thiệu Bàn Toán; hoa hồng ghi khi bạn bè trả Premium và được duyệt chi.", noindex: true },
   { path: "/nghien-cuu", title: "Nghiên cứu Toán · Bàn Toán", description: "Các bài nghiên cứu, mở rộng và ý tưởng toán học cao cấp trên Bàn Toán." },
   { path: "/soan-tai-lieu", title: "Soạn tài liệu · Bàn Toán", description: "Tạo tài liệu học tập tùy chỉnh theo lớp và chuyên đề trên Bàn Toán." },
@@ -287,6 +325,22 @@ for (const page of spaPages) {
     structuredData: [learningResource(page.title, page.path, page.description, "Study guide"), breadcrumbData(page.path, page.title.split(" · ")[0] ?? page.title)],
   });
 }
+
+// Trang Giới thiệu: phần FAQ hiển thị trên giao diện, kèm FAQPage khớp đúng câu chữ.
+const aboutPath = "/gioi-thieu";
+const aboutLead = "Bàn Toán là nền tảng học toán lớp 1–12 kiểu bàn học sống: đọc bài, kéo hình, làm bài tập và xem lời giải từng bước trong cùng một trang.";
+addPage({
+  path: aboutPath,
+  title: "Giới thiệu Bàn Toán · Bàn Toán",
+  description: aboutLead,
+  body: `<article>${breadcrumb(aboutPath, "Giới thiệu")}<h1>Giới thiệu Bàn Toán</h1>${paragraph(aboutLead)}<section><h2>Câu hỏi thường gặp</h2>${ABOUT_FAQ.map((item) => `<h3>${escapeHtml(plainText(item.q))}</h3>${paragraph(item.a)}`).join("")}</section><p>${linkList([
+    { href: "/kien-thuc", label: "Kiến thức lớp 1–12" },
+    { href: "/phuong-phap", label: "Phương pháp giải" },
+    { href: "/so-cong-thuc", label: "Sổ công thức" },
+    { href: "/chinh-sach", label: "Chính sách" },
+  ])}</p></article>`,
+  structuredData: [faqData(aboutPath), breadcrumbData(aboutPath, "Giới thiệu")],
+});
 
 // Trang tài liệu từng chuyên đề: /tai-lieu/:id
 for (const topic of topics.filter((t) => t.status === "ready")) {
@@ -312,13 +366,69 @@ for (const grade of GRADES) {
   });
 }
 
+const englishMethods = "/en/phuong-phap";
+addPage({
+  path: englishMethods,
+  title: methodsData.titleEn + " · Bàn Toán",
+  description: methodsData.leadEn,
+  body: `<h1>${escapeHtml(methodsData.titleEn)}</h1>${paragraph(methodsData.leadEn)}${linkList(methodsData.methods.map(m => ({href: englishMethods + "/" + m.id, label: m.titleEn})))}`,
+});
+
+function englishMath(value: string): string {
+  return value.split("$").map((part, index) => index % 2
+    ? katex.renderToString(part, { output: "mathml", throwOnError: true })
+    : escapeHtml(part)).join("");
+}
+
+function englishList(lines: string[]): string {
+  return "<ol>" + lines.map(line => `<li>${englishMath(line)}</li>`).join("") + "</ol>";
+}
+
+for (const m of methodsData.methods) {
+  const en = methodEn(m.id);
+  if (!en) throw new Error("Missing English method " + m.id);
+  const sections = [
+    ["When to use", en.spot], ["Solution strategy", en.thinking],
+    ["Domain and conditions", en.care], ["Formulas", en.formulas ?? m.formulas],
+    ["Common mistakes", en.mistakes],
+  ] as const;
+  const examples = m.examples.map(({id}) => en.examples[id]!);
+  const practice = m.practice.map(({id}) => en.practice[id]!);
+  addPage({
+    path: englishMethods + "/" + m.id, title: m.titleEn + " · Bàn Toán", description: en.blurb,
+    body: `<a href="/en/phuong-phap">All solving methods</a><h1>${escapeHtml(m.titleEn)}</h1><p>${englishMath(en.blurb)}</p>`
+      + sections.map(([label, lines]) => `<h2>${label}</h2>${englishList(lines)}`).join("")
+      + examples.map(e => `<h2>${englishMath(e.title)}</h2><p>${englishMath(e.prompt)}</p>${englishList(e.steps)}<p>${englishMath(e.result)}</p>`).join("")
+      + "<h2>Practice</h2>" + practice.map(e => `<p>${englishMath(e.prompt)}</p><details><summary>Show solution</summary>${englishList(e.steps)}<p>${englishMath(e.answer)}</p></details>`).join(""),
+  });
+}
+
 const template = await readFile(join(dist, "index.html"), "utf8");
 for (const page of pages) {
   const file = page.path === "/"
     ? join(dist, "index.html")
     : join(dist, page.path.slice(1), "index.html");
   if (page.path !== "/") await mkdir(dirname(file), { recursive: true });
-  await writeFile(file, pageHtml(page, template), "utf8");
+  const english = page.path.startsWith("/en/");
+  const paired = english || pages.some(p => p.path === "/en" + page.path);
+  let html = pageHtml(page, template);
+  if (paired) {
+    const vi = english ? page.path.slice(3) : page.path;
+    const en = "/en" + vi;
+    if (english) {
+      const head = renderSeoHead({ ...page, siteUrl });
+      html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${head}<style>body{max-width:48rem;margin:auto;padding:1.2rem;font:1.1rem/1.65 system-ui;color:#172e35}math{font-size:1.1em}li{margin:.4em 0}summary{cursor:pointer}a{color:#075d74}</style></head><body><nav><a href="${vi}" lang="vi">Tiếng Việt</a></nav><main>${page.body}</main></body></html>`
+        .replace('content="vi_VN"', 'content="en_US"')
+        .replace(/<meta property="og:locale:alternate"[^>]*>/, '<meta property="og:locale:alternate" content="vi_VN" />');
+    }
+    if (siteUrl) {
+      html = html.replace(/<link rel="alternate" hreflang="[^"]+"[^>]*>/g, "")
+        .replace("</head>", ["vi", "en", "x-default"].map(lang =>
+          `<link rel="alternate" hreflang="${lang}" href="${escapeHtml(new URL(lang === "en" ? en : vi, siteUrl).href)}">`
+        ).join("\n") + "</head>");
+    }
+  }
+  await writeFile(file, html, "utf8");
 }
 
 const notFound = `<!doctype html>
