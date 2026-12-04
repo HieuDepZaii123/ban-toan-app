@@ -26,3 +26,5 @@ data/
 *.sln
 *.sw?
 
+
+dist-check
