@@ -235,3 +235,12 @@ store.setItem(CALC_ANS_KEY, "nope");
 assert.equal(readAns(store), null);
 
 console.log("calc ok");
+
+
+// Invalid output bases previously threw (0) or never terminated (1).
+for (const base of [0, 1, -2, 3, 2.5, NaN, Infinity]) {
+  assert.equal(convertBase("10", 10, base), null);
+  assert.equal(convertBase("10", base, 10), null);
+}
+assert.equal(convertBase("1".repeat(4097), 2, 16), null);
+assert.equal(convertBase("F".repeat(4096), 16, 2)?.length, 16384);

@@ -142,7 +142,7 @@ export function CalcPage() {
       lead={t(
         lang,
         "Sáu chế độ: tính biểu thức và cho cả dạng đúng (phân số, căn, bội của π); giải phương trình bậc hai, bậc ba và hệ bậc nhất; lập bảng giá trị và vẽ đồ thị; thống kê; đạo hàm, tích phân, tìm nghiệm bằng số; phân tích thừa số và đổi cơ số.",
-        "Six modes: evaluate expressions with exact forms (fractions, surds, multiples of π); solve quadratics, cubics and linear systems; build tables and graphs; statistics; numerical derivatives, integrals and roots; factorisation and base conversion.",
+        "Six modes: evaluate expressions with approximate recognized forms (fractions, surds, multiples of π); solve quadratics, cubics and linear systems; build tables and graphs; statistics; numerical derivatives, integrals and roots; factorisation and base conversion.",
       )}
     >
       <div className="read-switch calc-tabs" role="tablist" aria-label={t(lang, "Chế độ máy tính", "Calculator mode")}>
@@ -178,7 +178,7 @@ export function CalcPage() {
             <div className={error ? "calc-result is-error" : "calc-result"} role="status">
               {error ? error : value === null ? "0" : <MathText text={`$${numberTex(value, 12)}$`} />}
             </div>
-            {exact ? <p className="calc-exact"><span>{t(lang, "Dạng đúng: ", "Exact form: ")}</span><MathText text={`$${exact}$`} /></p> : null}
+            {exact ? <p className="calc-exact"><span>{t(lang, "Dạng gợi ý gần đúng: ", "Approximate recognized form: ")}</span><MathText text={`$\\approx ${exact}$`} /></p> : null}
           </div>
 
           <div className="calc-keys">

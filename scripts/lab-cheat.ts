@@ -3,10 +3,25 @@
  * thì bộ đếm "đã giải" phải vẫn bằng 0. Cần máy chủ xem thử đang chạy ở BASE (mặc định http://127.0.0.1:4173).
  * Chạy: tsx scripts/lab-cheat.ts
  */
+import { spawn, type ChildProcess } from "node:child_process";
 import { chromium } from "playwright";
 import { allLabSpecs } from "../src/content/labSpecs.ts";
 
-const BASE = process.env.BASE ?? "http://127.0.0.1:4173";
+const BASE = process.env.BASE_URL ?? process.env.BASE ?? "http://127.0.0.1:43993";
+let server: ChildProcess | undefined;
+async function ready() {
+  try { return (await fetch(BASE)).ok; } catch { return false; }
+}
+if (!(await ready())) {
+  if (process.env.BASE_URL || process.env.BASE) throw new Error(`Unavailable server: ${BASE}`);
+  server = spawn("npx", ["vite", "preview", "--port", "43993", "--strictPort"], { stdio: "ignore", detached: true });
+  process.on("exit", () => { if (server?.pid) { try { process.kill(-server.pid); } catch { /* already stopped */ } } });
+  const deadline = Date.now() + 30000;
+  while (!(await ready())) {
+    if (Date.now() > deadline) throw new Error("Preview server failed to start");
+    await new Promise(resolve => setTimeout(resolve, 200));
+  }
+}
 const fails: string[] = [];
 const browser = await chromium.launch();
 
