@@ -23,9 +23,9 @@ for (const item of sharedDrill.slice(26)) {
 
 const HAND = ["l1-cong", "l1-tru", "l1-qua", "l1-lon"];
 assert.deepEqual(handPractice.slice(0, 4).map((item) => item.id), HAND);
-assert.equal(handPractice.length, 36);
-assert.deepEqual(gradePractice.slice(0, 36), handPractice);
-assert.equal(gradePractice.length, 36 + 9 * 100);
+assert.equal(handPractice.length, 48);
+assert.deepEqual(gradePractice.slice(0, 48), handPractice);
+assert.equal(gradePractice.length, 48 + 9 * 100);
 for (let grade = 1; grade <= 9; grade += 1) {
   const rows = questionsForGrade(grade);
   assert.equal(handPractice.filter((item) => item.grade === grade).length, 4, `lớp ${grade} câu viết tay`);
@@ -33,7 +33,12 @@ for (let grade = 1; grade <= 9; grade += 1) {
   assert.ok(rows.every((item) => item.grade === grade), `lớp ${grade} lẫn lớp khác`);
   checkShape(rows, `lớp ${grade}`);
 }
-for (const grade of [10, 11, 12]) assert.equal(questionsForGrade(grade).length, 0, `lớp ${grade} thuộc luyện THPT riêng`);
+for (const grade of [10, 11, 12]) {
+  const rows = questionsForGrade(grade);
+  assert.equal(rows.length, 4, `lớp ${grade} có 4 câu viết tay`);
+  assert.ok(rows.every(item => item.grade === grade));
+  checkShape(rows, `lớp ${grade}`);
+}
 assert.equal(new Set(gradePractice.map((item) => item.id)).size, gradePractice.length);
 assert.ok(checkMarked(gradePractice.slice(handPractice.length)) >= 800, "so được quá ít đáp án");
 
