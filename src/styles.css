@@ -1933,6 +1933,13 @@ html[data-lamp="on"] body::before {
 .model-label { fill: var(--ink-soft); font-size: 11px; }
 .model-note { color: var(--ink-soft); font-size: .86rem; }
 
+/* Đại học: thẻ chủ đề vượt chương trình lớp 1–12. */
+.uni-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-top: 16px; align-items: start; }
+.uni-card { background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; min-width: 0; }
+.uni-card h2 { margin: 0 0 4px; font-size: 1.15rem; }
+.uni-card .uni-open { font-weight: 600; }
+.uni-card .uni-warm { margin: 10px 0 0; font-size: 0.95rem; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.04em; }
+.study-controls { display: grid; gap: 8px; margin: 10px 0; max-width: 560px; }
 /* Daily goal and badges on a topic sheet */
 .daily-goal { margin: 14px 0 22px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--sheet); }
 .daily-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }

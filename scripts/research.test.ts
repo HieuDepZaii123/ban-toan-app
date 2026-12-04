@@ -6,6 +6,7 @@ import { cards } from "../src/content/cards.ts";
 import { geomPartial, medianOf } from "../src/lib/math.ts";
 import { studyBriefs } from "../src/research/briefs.ts";
 import { allStudies } from "../src/research/index.ts";
+import { lessonBounds } from "../src/research/bounds.ts";
 import { BARE, MARK, mathProblems } from "./testkit.ts";
 
 const fails: string[] = [];
@@ -32,6 +33,22 @@ for (const study of allStudies) {
   assert(study.guesses.some((guess) => guess.id === study.answerId), `${study.id} answer is not one of the hypotheses`);
   assert(new Set(study.guesses.map((guess) => guess.id)).size === 3, `${study.id} hypothesis ids repeat`);
   assert(study.samples.length >= 5, `${study.id} needs at least 5 sample points`);
+  if (study.controls) {
+    const range = lessonBounds[study.topic]?.range;
+    for (const key of study.controls) {
+      const bounds = range?.[key];
+      assert(bounds !== undefined, `${study.id} control ${key} has no range in lessonBounds`);
+      if (!bounds) continue;
+      // Mỗi điểm mẫu phải kéo tới được bằng thanh trượt, và thanh trượt cho ít nhất STUDY_ROWS giá trị khác nhau.
+      for (const sample of study.samples) {
+        const value = sample[key];
+        if (typeof value !== "number") continue;
+        const steps = (value - bounds[0]) / bounds[2];
+        assert(value >= bounds[0] - 1e-9 && value <= bounds[1] + 1e-9 && Math.abs(steps - Math.round(steps)) < 1e-6, `${study.id} sample ${key}=${value} is off the slider`);
+      }
+      assert((bounds[1] - bounds[0]) / bounds[2] + 1 >= 5, `${study.id} control ${key} has too few positions`);
+    }
+  }
   assert(study.columns.some((column) => column.key === study.plotX), `${study.id} plot x is not a column`);
   assert(study.columns.some((column) => column.key === study.plotY), `${study.id} plot y is not a column`);
   const vi = [
