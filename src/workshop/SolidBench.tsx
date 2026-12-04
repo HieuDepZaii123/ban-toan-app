@@ -1,3 +1,4 @@
+import type { LessonModel } from "../grades/lessonSolids.ts";
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { t } from "../lib/text.ts";
 import { MathText } from "../ui/MathText.tsx";
@@ -7,6 +8,7 @@ import {
   SOLID_LABEL,
   solidFormula,
   solidMesh,
+  solidVolume,
   usesB,
   usesH,
   type SolidKind,
@@ -201,7 +203,7 @@ function Stage({
   );
 }
 
-function Bench({ title, view, setView }: { title: string; view: View; setView: (next: View) => void }) {
+function Bench({ title, view, setView, lessonStart }: { title: string; view: View; setView: (next: View) => void; lessonStart?: SolidParams }) {
   const [yaw, setYaw] = useState(0.7);
   const [pitch, setPitch] = useState(0.45);
   const [zoom, setZoom] = useState(1);
@@ -230,21 +232,21 @@ function Bench({ title, view, setView }: { title: string; view: View; setView: (
   return (
     <section className="solid-bench" aria-label={title}>
       <h2>{title}</h2>
-      <div className="solid-kinds" role="toolbar" aria-label="Dạng khối">
+      {!lessonStart && <div className="solid-kinds" role="toolbar" aria-label="Dạng khối">
         {KINDS.map((kind) => (
           <button key={kind} type="button" className="solid-kind" aria-pressed={view.kind === kind} onClick={() => setKind(kind)}>
             <Icon kind={kind} />
             {t(lang, SOLID_LABEL[kind], kind === "tru" ? "Cylinder" : kind === "non" ? "Cone" : kind === "cau" ? "Sphere" : kind === "lang" ? "Prism" : kind === "chop" ? "Pyramid" : kind === "tu" ? "Tetrahedron" : kind === "hop" ? "Box" : "Cube")}
           </button>
         ))}
-      </div>
+      </div>}
       <div className="read-switch">
         <button type="button" onClick={() => setZoom((value) => Math.min(2.2, value + 0.2))}>{t(lang, "Phóng to", "Zoom in")}</button>
         <button type="button" onClick={() => setZoom((value) => Math.max(0.6, value - 0.2))}>{t(lang, "Thu nhỏ", "Zoom out")}</button>
         <button type="button" onClick={() => setYaw((value) => value - Math.PI / 12)}>{t(lang, "Xoay trái", "Rotate left")}</button>
         <button type="button" onClick={() => setYaw((value) => value + Math.PI / 12)}>{t(lang, "Xoay phải", "Rotate right")}</button>
         <button type="button" aria-pressed={spin} onClick={() => setSpin((value) => !value)}>{spin ? t(lang, "Dừng xoay", "Stop spin") : t(lang, "Tự xoay", "Spin")}</button>
-        <button type="button" onClick={() => { setView({ kind: view.kind, params: { ...START } }); setYaw(0.7); setPitch(0.45); setZoom(1); setSpin(false); }}>{t(lang, "Đặt lại", "Reset")}</button>
+        <button type="button" onClick={() => { setView({ kind: view.kind, params: { ...(lessonStart ?? START) } }); setYaw(0.7); setPitch(0.45); setZoom(1); setSpin(false); }}>{t(lang, "Đặt lại", "Reset")}</button>
         <button type="button" aria-pressed={labels} onClick={() => setLabels((value) => !value)}>{t(lang, "Nhãn điểm", "Labels")}</button>
         <button type="button" aria-pressed={axes} onClick={() => setAxes((value) => !value)}>{t(lang, "Trục", "Axes")}</button>
       </div>
@@ -278,9 +280,21 @@ function Bench({ title, view, setView }: { title: string; view: View; setView: (
           <span>{view.params.h}</span>
         </label>
       ) : null}
-      <p><MathText text={solidFormula(view.kind, view.params)} /></p>
+      <p><MathText text={lessonStart && (view.kind === "hop" || view.kind === "lap") ? `$V=${view.kind === "lap" ? view.params.a + "^3" : [view.params.a, view.params.b, view.params.h].join("\\times ")}=${solidVolume(view.kind, view.params)}\\,\\mathrm{cm}^3$` : solidFormula(view.kind, view.params)} /></p>
     </section>
   );
+}
+
+export function LessonSolid({ model }: { model: LessonModel }) {
+  const lang = useLang();
+  const [view, setView] = useState<View>(model);
+  const title = model.kind === "lang" ? t(lang, "Lăng trụ đứng đáy tam giác vuông", "Right triangular prism")
+    : model.kind === "chop" ? t(lang, "Hình chóp đều đáy vuông", "Regular square pyramid")
+    : model.kind === "tru" ? t(lang, "Hình trụ (cm)", "Cylinder (cm)")
+    : model.kind === "non" ? t(lang, "Hình nón (cm)", "Cone (cm)")
+    : model.kind === "cau" ? t(lang, "Hình cầu (cm)", "Sphere (cm)")
+    : t(lang, "Mô hình 3D (cm)", "3D model (cm)");
+  return <Bench title={title} view={view} setView={setView} lessonStart={model.params} />;
 }
 
 export function SolidBench() {
