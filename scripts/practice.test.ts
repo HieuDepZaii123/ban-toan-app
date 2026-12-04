@@ -73,3 +73,8 @@ const rows = [
 ];
 execFileSync("python3", ["scripts/practice_sympy.py"], { input: JSON.stringify(rows), stdio: ["pipe", "inherit", "inherit"] });
 console.log("practice bank ok");
+
+const migrated = parseGradeBag(JSON.stringify({ picks: { "10:l10-dinh-3": 2 }, at: { "10": "l10-dinh-3" } }));
+assert.equal(migrated.picks["10:quick-l10-dinh-3"], 2);
+assert.equal(migrated.at["10"], "quick-l10-dinh-3");
+assert.deepEqual(parseGradeBag(JSON.stringify(migrated)), migrated);
