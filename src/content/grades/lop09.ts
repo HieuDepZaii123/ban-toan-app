@@ -158,7 +158,7 @@ export const lop09: GradeBook = {
           luyen(R`Tính $\Delta$ của $x^2+x+1=0$.`, R`Biệt thức bằng $-3$, nên $\Delta<0$ và phương trình vô nghiệm thực.`, [{ expr: "1**2-4*1*1", expect: "-3" }], "Bình phương hệ số bậc nhất trừ bốn lần tích hai hệ số còn lại. Kết quả âm nên không có nghiệm thực."),
           luyen(R`Phương trình $0\cdot x^2+2x-6=0$ có nghiệm nào?`, R`Vì hệ số bậc hai bằng $0$, đây là phương trình bậc nhất và nghiệm là $x=3$.`, [{ expr: "solve(2*x-6, x)[0]", expect: "3" }], "Công thức biệt thức không dùng khi $a=0$. Phương trình còn lại là bậc nhất một ẩn."),
         ],
-        { titleEn: "The discriminant and the three cases for roots", widget: "quadratic" },
+        { titleEn: "The discriminant and the three cases for roots", widget: "quadratic-general" },
       ),
       bai(
         "viete",
@@ -181,7 +181,7 @@ export const lop09: GradeBook = {
           luyen(R`Cùng phương trình đó, tích hai nghiệm bằng bao nhiêu?`, R`Tích bằng $-4$.`, [{ expr: "solve(x**2+3*x-4, x)[0]*solve(x**2+3*x-4, x)[1]", expect: "-4" }], "Tích hai nghiệm bằng hạng tử tự do khi hệ số của $x^2$ bằng $1$."),
           luyen(R`Phương trình $2x^2-8x+6=0$ có tổng hai nghiệm bằng bao nhiêu?`, R`Tổng bằng $4$.`, [{ expr: "-(-8)/2", expect: "4" }], "Tổng bằng trừ hệ số bậc nhất, chia cho hệ số bậc hai. Mẫu $2$ khác $0$."),
         ],
-        { titleEn: "Vieta's theorem", widget: "quadratic" },
+        { titleEn: "Vieta's theorem", widget: "quadratic-general" },
       ),
     ], "Quadratic equations"),
     chuong("bpt", "Bất phương trình bậc nhất một ẩn", [

@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { GradeWidget } from "../content/grades/types.ts";
 
 export function GradeWidgetView({ kind }: { kind: GradeWidget }) {
+  if (kind === "quadratic-general") return <GeneralQuadratic />;
   if (kind === "fraction") return <FractionBar />;
   if (kind === "line") return <NumberLine />;
   if (kind === "linear") return <LinearSlider />;
@@ -196,7 +197,7 @@ function QuadraticSlider() {
         Hệ số a
         <input type="range" min={-2} max={2} step={1} value={a} aria-valuemin={-2} aria-valuemax={2} aria-valuenow={a} onChange={(event) => setA(Number(event.target.value))} />
       </label>
-      <p>Tại x bằng 2, y bằng {a * 4}. Đỉnh vẫn ở gốc tọa độ.</p>
+      <p>Tại x bằng 2, y bằng {a * 4}. {a === 0 ? "Đồ thị là trục hoành, không có đỉnh parabol." : "Đỉnh vẫn ở gốc tọa độ."}</p>
     </div>
   );
 }
@@ -215,4 +216,27 @@ function Graph({ points, label }: { points: { x: number; y: number }[]; label: s
       <polyline points={xy} className="grade-stroke" fill="none" />
     </svg>
   );
+}
+
+
+function GeneralQuadratic() {
+  const [coefficients, setCoefficients] = useState({ a: 1, b: -3, c: 2 });
+  const { a, b, c } = coefficients;
+  const delta = b * b - 4 * a * c;
+  const points = Array.from({ length: 81 }, (_, i) => {
+    const x = -2 + i / 20;
+    return { x, y: a * x * x + b * x + c };
+  });
+  return <div className="grade-widget">
+    <Graph points={points} label={`y = ${a}x² + ${b}x + ${c}`} />
+    {(["a", "b", "c"] as const).map(key => <label key={key}>Hệ số {key}
+      <input type="range" min={-5} max={5} step={1} value={coefficients[key]}
+        onChange={event => setCoefficients(previous => ({ ...previous, [key]: Number(event.target.value) }))} />
+    </label>)}
+    {a === 0 ? <p>Không phải phương trình bậc hai. {b === 0 ? (c === 0 ? "Vô số nghiệm." : "Vô nghiệm.") : `Nghiệm x = ${-c / b}.`}</p> : <>
+      <p>Delta = {delta}. {delta < 0 ? "Vô nghiệm thực." : delta === 0 ? "Nghiệm kép." : "Hai nghiệm thực phân biệt."}</p>
+      {delta >= 0 && <p>Viète: tổng hai nghiệm = {-b / a}; tích hai nghiệm = {c / a}.</p>}
+      <p>Đỉnh ({-b / (2 * a)}; {-delta / (4 * a)}).</p>
+    </>}
+  </div>;
 }

@@ -144,3 +144,17 @@ test("the square-area diagram uses square dimensions for the (a+b)^2 identity", 
   const outer = container.querySelector("rect.grade-stroke");
   expect(outer?.getAttribute("width")).toBe(outer?.getAttribute("height"));
 });
+
+
+test("general quadratic handles Delta, Viete and degenerate coefficients", () => {
+  render(<GradeWidgetView kind="quadratic-general" />);
+  expect(screen.getByText(/Delta = 1/)).toBeInTheDocument();
+  expect(screen.getByText(/tổng hai nghiệm = 3; tích hai nghiệm = 2/)).toBeInTheDocument();
+  fireEvent.change(screen.getByRole("slider", { name: "Hệ số b" }), { target: { value: "0" } });
+  expect(screen.getByText(/Vô nghiệm thực/)).toBeInTheDocument();
+  expect(screen.queryByText(/Viète:/)).not.toBeInTheDocument();
+  fireEvent.change(screen.getByRole("slider", { name: "Hệ số c" }), { target: { value: "0" } });
+  expect(screen.getByText(/Nghiệm kép/)).toBeInTheDocument();
+  fireEvent.change(screen.getByRole("slider", { name: "Hệ số a" }), { target: { value: "0" } });
+  expect(screen.getByText(/Vô số nghiệm/)).toBeInTheDocument();
+});
