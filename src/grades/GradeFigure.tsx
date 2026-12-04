@@ -496,11 +496,15 @@ function Parabola() {
 }
 
 function Symmetry() {
+  const points = Array.from({ length: 17 }, (_, index) => {
+    const x = -4 + index * 0.5;
+    return `${80 + 11 * x},${68 - 3.5 * x * x}`;
+  }).join(" ");
   return (
     <>
       <line x1="20" y1="68" x2="142" y2="68" className="grade-stroke" />
       <line x1="80" y1="10" x2="80" y2="82" className="grade-stroke" strokeDasharray="4 3" />
-      <polyline points="34,20 46,40 58,54 70,62 80,64 90,62 102,54 114,40 126,20" className="grade-ink" fill="none" />
+      <polyline points={points} className="grade-ink" fill="none" />
       <circle cx="58" cy="54" r="3" className="grade-ink" />
       <circle cx="102" cy="54" r="3" className="grade-ink" />
       <path d="M58 54 H102" className="grade-stroke" strokeDasharray="3 3" />
