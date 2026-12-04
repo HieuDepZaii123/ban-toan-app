@@ -1,3 +1,6 @@
+/// <reference types="node" />
+import { readFileSync } from "node:fs";
+const styles = readFileSync("src/styles.css", "utf8");
 import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, test } from "vitest";
 import { GradeWidgetView } from "./GradeWidgets.tsx";
@@ -61,7 +64,7 @@ test("area demonstration switches from a triangle to a trapezoid", () => {
   expect(screen.getByText(/6 × 4 ÷ 2 = 12\./)).toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "Hình thang" }));
   expect(screen.getByText(/\(6 \+ 3\) × 4 ÷ 2 = 18\./)).toBeInTheDocument();
-  const points = container.querySelector("polygon")?.getAttribute("points")?.split(" ").map((point) => point.split(",").map(Number));
+  const points = container.querySelector("polygon")?.getAttribute("points")?.split(" ").map((point) => point.split(",").map(Number) as [number, number]);
   expect(points).toHaveLength(4);
   const pointX = (index: number) => Number(points?.[index]?.[0]);
   expect(pointX(2) - pointX(3)).toBeLessThan(pointX(1) - pointX(0));
@@ -144,3 +147,53 @@ test("the square-area diagram uses square dimensions for the (a+b)^2 identity", 
   const outer = container.querySelector("rect.grade-stroke");
   expect(outer?.getAttribute("width")).toBe(outer?.getAttribute("height"));
 });
+
+
+test.each([
+  ["symmetry", 11, 68, 3.5],
+  ["parabola", 14, 66, 3],
+] as const)("%s has its vertex at the origin and symmetric samples on y = x²", (kind, scaleX, originY, scaleY) => {
+  const { container } = render(<GradeFigure kind={kind} />);
+  const points = container.querySelector("polyline")!.getAttribute("points")!
+    .split(" ").map((point) => point.split(",").map(Number) as [number, number]);
+  expect(points).toHaveLength(17);
+  expect(points[8]).toEqual([80, originY]);
+  points.forEach(([X, Y], index) => {
+    const x = (X - 80) / scaleX;
+    expect(x).toBe(-4 + index * 0.5);
+    expect((originY - Y) / scaleY).toBeCloseTo(x ** 2);
+    expect(Y).toBeLessThanOrEqual(originY);
+    expect(X + points[16 - index]![0]).toBeCloseTo(160);
+    expect(Y).toBeCloseTo(points[16 - index]![1]);
+  });
+  for (const marker of container.querySelectorAll("circle")) {
+    expect(points).toContainEqual([Number(marker.getAttribute("cx")), Number(marker.getAttribute("cy"))]);
+  }
+});
+
+test.each(["symmetry", "parabola", "motion-graph", "proportion", "sine-curve"] as const)(
+  "%s keeps graph strokes unfilled under the application CSS",
+  (kind) => {
+    const style = document.createElement("style");
+    style.textContent = styles;
+    document.head.append(style);
+    try {
+      const { container } = render(<GradeFigure kind={kind} />);
+      const curves = container.querySelectorAll("polyline.grade-ink, path.grade-ink");
+      expect(curves).toHaveLength(kind === "proportion" ? 2 : 1);
+      for (const curve of curves) {
+        expect(curve).toHaveAttribute("fill", "none");
+        // jsdom does not reliably compute SVG fill; inspect the loaded CSS rule.
+        const rule = Array.from(style.sheet!.cssRules).find(
+          (rule) => rule instanceof CSSStyleRule && curve.matches(rule.selectorText)
+            && rule.selectorText === '.grade-ink[fill="none"]',
+        ) as CSSStyleRule | undefined;
+        expect(rule?.style.getPropertyValue("fill")).toBe("none");
+      }
+      const label = container.querySelector("text.grade-ink")!;
+      expect(getComputedStyle(label).fill).not.toBe("none");
+    } finally {
+      style.remove();
+    }
+  },
+);
