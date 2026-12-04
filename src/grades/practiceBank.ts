@@ -108,8 +108,8 @@ export const handPractice: GradeQuestion[] = [
   q("l9-xs", 9, "Hộp có $2$ bi đỏ và $1$ bi xanh. Lấy ngẫu nhiên $1$ bi. Xác suất được bi đỏ là", ["$\\dfrac{2}{3}$", "$\\dfrac{1}{2}$", "$\\dfrac{1}{3}$", "$\\dfrac{3}{2}$"], 0,
     ["Có $3$ bi, mỗi bi một khả năng như nhau.", "Bi đỏ có $2$ viên.", "$P=\\dfrac{2}{3}$. Bi xanh mới là $\\dfrac{1}{3}$."], "Rational(2,3)", "Rational(2,3)"),
 
-  q("l10-taphop", 10, "Cho $A=\\{1,2,3,4\\}$, $B=\\{3,4,5\\}$. Tập $A\\cap B$ là", ["$\\{3,4\\}$", "$\\{1,2,3,4,5\\}$", "$\\{1,2\\}$", "$\\{5\\}$"], 0,
-    ["Giao của hai tập là các phần tử thuộc cả $A$ và $B$.", "Phần tử chung là $3$ và $4$.", "Vậy $A\\cap B=\\{3,4\\}$."], "Intersection(FiniteSet(1,2,3,4), FiniteSet(3,4,5))", "FiniteSet(3,4)"),
+  q("l10-taphop", 10, "Cho $A=\\{1,2,3,4\\}$, $B=\\{3,4,5\\}$. Tổng các phần tử của $A\\cap B$ bằng", ["$7$", "$15$", "$3$", "$5$"], 0,
+    ["Giao của hai tập là các phần tử thuộc cả $A$ và $B$.", "Phần tử chung là $3$ và $4$, nên $A\\cap B=\\{3,4\\}$.", "Tổng các phần tử là $3+4=7$."], "3+4", "7"),
   q("l10-dinh", 10, "Đỉnh của parabol $y=x^2-2x-3$ có hoành độ bằng", ["$1$", "$-1$", "$2$", "$-4$"], 0,
     ["Với $y=ax^2+bx+c$, hoành độ đỉnh là $x=-\\dfrac{b}{2a}$.", "Ở đây $a=1$, $b=-2$, nên $x=-\\dfrac{-2}{2}=1$.", "Hoành độ đỉnh là $1$; tung độ khi đó là $-4$."], "-(-2)/(2*1)", "1"),
   q("l10-bpt", 10, "Điểm nào dưới đây thuộc miền nghiệm của $2x+y\\le 6$?", ["$(1,2)$", "$(2,3)$", "$(3,2)$", "$(4,1)$"], 0,
