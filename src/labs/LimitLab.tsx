@@ -1,3 +1,4 @@
+import { DragGraph } from "./DragGraph.tsx";
 import { useRef, type PointerEvent } from "react";
 import { limitInit, limitRange } from "../content/params.ts";
 import { fmt, snap } from "../lib/format.ts";
@@ -10,7 +11,6 @@ import { useLang } from "../ui/useLang.ts";
 import { Slider } from "../ui/Slider.tsx";
 import { useCalm, useClock } from "./clock.ts";
 import { dashed, dot, drawAxes, drawGrid, halo, makeMap, paintBase, readColors, strokeFn, type PlotColors } from "./draw.ts";
-import { Graph } from "./Graph.tsx";
 import { useLessonState } from "./lessonState.ts";
 import { SceneBar } from "./SceneBar.tsx";
 
@@ -131,23 +131,9 @@ export function LimitLab() {
           { id: 2, vi: "Nguội", en: "Cooling" },
         ]}
       />
-      <div
-        className="graph-wrap"
-        onPointerDown={onDown}
-        onPointerMove={(event) => {
-          if (!dragging.current) return;
-          const p = point(event);
-          apply(p.x, p.y);
-        }}
-        onPointerUp={() => {
-          dragging.current = false;
-        }}
-        onPointerCancel={() => {
-          dragging.current = false;
-        }}
-      >
-        <Graph draw={draw} label={live} />
-      </div>
+      <DragGraph draw={draw} label={live} dragging={dragging} onPointerDown={onDown}
+        onDrag={(event) => { const p = point(event);
+          apply(p.x, p.y); }} />
       <Live text={live} />
       {scene === 0 ? (
         <dl className="readout">

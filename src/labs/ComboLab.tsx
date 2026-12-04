@@ -1,3 +1,4 @@
+import { DragGraph } from "./DragGraph.tsx";
 import { useRef, type PointerEvent } from "react";
 import { comboInit, comboRange } from "../content/params.ts";
 import { fmt, snap } from "../lib/format.ts";
@@ -10,7 +11,6 @@ import { useLang } from "../ui/useLang.ts";
 import { Slider } from "../ui/Slider.tsx";
 import { useCalm, useClock } from "./clock.ts";
 import { dot, drawAxes, drawGrid, halo, makeMap, nearestHandle, paintBase, readColors, type PlotColors } from "./draw.ts";
-import { Graph } from "./Graph.tsx";
 import { useLessonState } from "./lessonState.ts";
 import { SceneBar } from "./SceneBar.tsx";
 
@@ -123,22 +123,8 @@ export function ComboLab() {
           { id: 2, vi: "Điểm số", en: "Scores" },
         ]}
       />
-      <div
-        className="graph-wrap"
-        onPointerDown={onDown}
-        onPointerMove={(event) => {
-          if (!drag.current) return;
-          apply(pointOf(event));
-        }}
-        onPointerUp={() => {
-          drag.current = false;
-        }}
-        onPointerCancel={() => {
-          drag.current = false;
-        }}
-      >
-        <Graph draw={draw} label={live} />
-      </div>
+      <DragGraph draw={draw} label={live} dragging={drag} onPointerDown={onDown}
+        onDrag={(event) => { apply(pointOf(event)); }} />
       <Live text={live} />
       {scene === 0 ? (
         <dl className="readout">
