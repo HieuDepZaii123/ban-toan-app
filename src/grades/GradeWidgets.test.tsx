@@ -44,7 +44,7 @@ test("interactive linear demonstration renders and responds to coefficients", ()
 
 test("grade 9 quadratic lessons are wired to the quadratic demonstration", () => {
   for (const id of ["y-ax2", "doi-xung", "delta", "viete"]) {
-    expect(lesson(lop09, id).widget, id).toBe("quadratic");
+    expect(lesson(lop09, id).widget, id).toBe(["delta", "viete"].includes(id) ? "quadratic-general" : "quadratic");
   }
 });
 
