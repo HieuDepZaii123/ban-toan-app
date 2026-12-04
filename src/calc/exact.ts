@@ -1,4 +1,4 @@
-/** Dạng đúng của một kết quả: phân số, căn, bội của π. Dùng cho phím đổi S⇔D. */
+/** Dạng gọn nhận dạng gần đúng từ kết quả số: phân số, căn, bội của π. Dùng cho phím đổi S⇔D. */
 import { gcd } from "./evaluate.ts";
 
 export type Fraction = { n: number; d: number };
@@ -42,7 +42,7 @@ function fracTex(n: number, d: number): string {
 }
 
 /**
- * Trả về công thức TeX của dạng đúng, hoặc null nếu số không có dạng gọn.
+ * Nhận dạng công thức TeX gần đúng; không chứng minh biểu thức gốc bằng công thức này.
  * Thử lần lượt: phân số, bội hữu tỉ của π, và căn bậc hai của một số hữu tỉ.
  */
 export function exactTex(value: number): string | null {
@@ -86,7 +86,7 @@ export function numberTex(value: number, digits = 10): string {
   return rounded.toString().replace(".", "{,}");
 }
 
-/** Số có dạng đúng thì hiện dạng đúng, không thì hiện số thập phân. */
+/** Hiện dạng gọn nhận dạng gần đúng, hoặc số thập phân. */
 export function niceTex(value: number): string {
   return exactTex(value) ?? numberTex(value);
 }
