@@ -19,6 +19,9 @@ ns = {
     "pi": sp.pi,
     "Rational": sp.Rational,
     "x": x,
+    "n": sp.Symbol("n", integer=True, positive=True),
+    "Intersection": sp.Intersection,
+    "FiniteSet": sp.FiniteSet,
     "y": y,
     "expand": sp.expand,
     "limit": sp.limit,
@@ -45,9 +48,10 @@ def main() -> None:
     rows = json.load(sys.stdin)
     fails = []
     for row in rows:
-        lhs = sp.nsimplify(eval(row["lhs"], {"__builtins__": {}}, ns))
-        rhs = sp.nsimplify(eval(row["rhs"], {"__builtins__": {}}, ns))
-        if sp.simplify(lhs - rhs) != 0:
+        lhs = eval(row["lhs"], {"__builtins__": {}}, ns)
+        rhs = eval(row["rhs"], {"__builtins__": {}}, ns)
+        equal = lhs == rhs if isinstance(lhs, sp.Set) or isinstance(rhs, sp.Set) else sp.simplify(sp.nsimplify(lhs) - sp.nsimplify(rhs)) == 0
+        if not equal:
             fails.append(f"{row['where']}: {lhs} != {rhs}")
     if fails:
         print("\n".join(fails), file=sys.stderr)
