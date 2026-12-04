@@ -1,7 +1,7 @@
 import type { ScienceId } from "./catalog.ts";
 
-type ScienceDrill = { q: string; answer: string; steps: string[] };
-export type ScienceLayer = { bits: string[]; code?: string; drill: ScienceDrill };
+type ScienceDrill = { q: string; answer: string; steps: string[]; qEn?: string; answerEn?: string; stepsEn?: string[] };
+export type ScienceLayer = { bits: string[]; bitsEn?: string[]; code?: string; drill: ScienceDrill };
 type ScienceLesson = { basic: ScienceLayer; exam: ScienceLayer; adv: ScienceLayer };
 
 export const scienceLessons: Record<ScienceId, ScienceLesson> = {
@@ -217,6 +217,68 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
         q: "Dữ liệu $(1; 2), (2; 4), (3; 6)$: hệ số tương quan $r$ bằng bao nhiêu?",
         answer: "$1$",
         steps: ["Trung bình $\\bar x = 2$, $\\bar y = 4$.", "Tích lệch tổng là $4$, căn lý là $4$, nên $r = 4/4 = 1$.", "Tương quan dương hoàn hẳn."],
+      },
+    },
+  },
+  "tai-chinh": {
+    basic: {
+      bits: [
+        "Ngân sách là cách ghi lại thu nhập và chi tiêu trong một khoảng thời gian.",
+        "Ví dụ giả định: thu 12 triệu, chi cố định 5,4 triệu, chi thay đổi 3 triệu và dành dụm 2,4 triệu. Còn lại $12-5{,}4-3-2{,}4=1{,}2$ triệu.",
+        "Tỉ lệ tiết kiệm trong ví dụ là khoản dành dụm chia cho thu nhập. Đây là bài tập số học, không phải lời khuyên tài chính.",
+      ],
+      bitsEn: [
+        "A budget records income and spending over a chosen period.",
+        "Example assumptions: income is 12 million VND, fixed costs 5.4 million, variable costs 3 million and savings 2.4 million. The remainder is $12-5.4-3-2.4=1.2$ million.",
+        "A savings ratio is the amount saved divided by income. This is an arithmetic example, not financial advice.",
+      ],
+      drill: {
+        q: "Với các số liệu giả định trên, khoản chi bằng 2,4 triệu chiếm bao nhiêu phần trăm thu nhập 12 triệu?",
+        answer: "$20\\%$",
+        steps: ["Chia khoản chi cho thu nhập: $2{,}4/12=0{,}2$.", "Đổi sang phần trăm: $0{,}2\\cdot100\\%=20\\%$."],
+        qEn: "Using those example figures, what percentage of 12 million VND income is a 2.4 million expense?",
+        answerEn: "$20\\%$",
+        stepsEn: ["Divide the amount by income: $2.4/12=0.2$.", "Convert to a percentage: $0.2\\cdot100\\%=20\\%$."],
+      },
+    },
+    exam: {
+      bits: [
+        "Lãi đơn tính lãi trên vốn ban đầu: $A=P(1+rt)$.",
+        "Lãi kép nhập lãi vào vốn mỗi kỳ: $A=P(1+r)^t$. Lãi suất $r$ viết dưới dạng số thập phân, thời gian $t$ phải cùng đơn vị với kỳ lãi.",
+        "Ví dụ giả định: $P=100$ triệu, lãi suất năm $6\\%$, sau 3 năm: lãi đơn được $118$ triệu; ghép lãi mỗi năm được khoảng $119{,}10$ triệu.",
+      ],
+      bitsEn: [
+        "Simple interest is calculated on the original principal: $A=P(1+rt)$.",
+        "Compound interest adds each period's interest to the balance: $A=P(1+r)^t$. Write the rate $r$ as a decimal and use matching time periods.",
+        "Example assumptions: $P=100$ million VND, annual rate $6\\%$, 3 years: simple interest gives 118 million; annual compounding gives about 119.10 million.",
+      ],
+      drill: {
+        q: "Gửi giả định 50 triệu đồng với lãi kép 4% mỗi năm trong 2 năm, không nộp thêm hoặc rút tiền. Số dư là bao nhiêu?",
+        answer: "54,08 triệu đồng",
+        steps: ["Dùng $A=P(1+r)^t$ với $P=50$, $r=0{,}04$, $t=2$.", "$A=50(1{,}04)^2=54{,}08$ triệu đồng."],
+        qEn: "A hypothetical 50 million VND balance earns 4% compound interest yearly for 2 years, with no deposits or withdrawals. What is the balance?",
+        answerEn: "54.08 million VND",
+        stepsEn: ["Use $A=P(1+r)^t$ with $P=50$, $r=0.04$, $t=2$.", "$A=50(1.04)^2=54.08$ million VND."],
+      },
+    },
+    adv: {
+      bits: [
+        "Nếu lạm phát mỗi năm là $i$, giá trị sức mua hiện tại của số dư tương lai $A$ sau $t$ năm được ước tính bằng $A/(1+i)^t$.",
+        "Mô hình giả định lãi suất và lạm phát giữ nguyên; chưa tính thuế, phí, rủi ro hay thay đổi giá thực tế.",
+        "So sánh sức mua là một phép tính theo giả định, không dự báo chắc chắn và không phải khuyến nghị đầu tư.",
+      ],
+      bitsEn: [
+        "If annual inflation is $i$, the estimated present purchasing power of a future balance $A$ after $t$ years is $A/(1+i)^t$.",
+        "The model assumes the interest and inflation rates stay constant; it excludes taxes, fees, risk and actual price changes.",
+        "A purchasing-power comparison is conditional arithmetic, not a certain forecast or an investment recommendation.",
+      ],
+      drill: {
+        q: "Số dư giả định 121 triệu đồng sau 2 năm; lạm phát 10% mỗi năm. Sức mua quy về hiện tại gần bằng bao nhiêu?",
+        answer: "100 triệu đồng",
+        steps: ["Chia số dư cho hệ số giá: $121/(1{,}10)^2$.", "$(1{,}10)^2=1{,}21$, nên sức mua ước tính là $100$ triệu đồng."],
+        qEn: "A hypothetical balance is 121 million VND after 2 years, with 10% annual inflation. What is its approximate present purchasing power?",
+        answerEn: "100 million VND",
+        stepsEn: ["Divide the balance by the price-level factor: $121/(1.10)^2$.", "$(1.10)^2=1.21$, so estimated purchasing power is 100 million VND."],
       },
     },
   },

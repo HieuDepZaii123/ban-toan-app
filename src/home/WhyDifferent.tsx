@@ -188,8 +188,15 @@ export function WhyDifferent() {
         <p>
           {t(
             lang,
-            "“Bàn Toán” là một chiếc bàn để học, làm việc, nghiên cứu và sáng tạo toán. Ý tưởng lấy từ chiếc bàn học: tông màu vàng gỗ, và có đầy đủ công cụ cho người học.",
-            "“Bàn Toán” means “maths desk”: a desk for learning, working on, investigating and creating maths. The idea comes from a study desk, in warm wood-yellow tones, with every tool a learner needs.",
+            "“Bàn Toán” là một chiếc bàn để học, làm việc, nghiên cứu và sáng tạo toán. Ý tưởng lấy từ chiếc bàn học: tông màu vàng gỗ, chỗ để mở bài, vẽ hình, thử số và ghi lại cách nghĩ, cùng những công cụ đủ dùng cho từng bước học.",
+            "“Bàn Toán” means “maths desk”: a desk for learning, working on, investigating and creating maths. The idea comes from a study desk in warm wood tones—a place to open lessons, draw figures, try numbers and write down your thinking, with tools ready for each step.",
+          )}
+        </p>
+        <p>
+          {t(
+            lang,
+            "Trang web cố gắng gom bài đọc, hình tương tác, bài luyện và lời giải vào cùng một chỗ, giống việc ngồi vào một bàn thật để làm toán thay vì lật qua nhiều tab rời rạc.",
+            "The site tries to bring lessons, interactive figures, practice and solutions into one place, like sitting at a real desk instead of jumping between separate tabs.",
           )}
         </p>
         <h3>{t(lang, "Thực trạng học toán hiện nay", "How maths is learned today")}</h3>

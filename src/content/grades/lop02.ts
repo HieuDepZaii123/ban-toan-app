@@ -174,7 +174,7 @@ export const lop02: GradeBook = {
           luyen(R`Đổi $400$ xentimét ra mét.`, R`Bằng $4$ mét.`, [{ expr: "400/100", expect: "4" }], "Chia số xentimét cho $100$. Bốn trăm xentimét là bốn mét."),
           luyen(R`Một đoạn $1$ mét nối với một đoạn $20$ xentimét. Cả đoạn dài bao nhiêu xentimét?`, R`Cả đoạn dài $120$ xentimét.`, [{ expr: "100+20", expect: "120" }], "Đổi mét ra xentimét trước khi cộng. Một mét là $100$ xentimét, thêm $20$ được $120$."),
         ],
-        { titleEn: "Metres and centimetres" },
+        { titleEn: "Metres and centimetres", figure: "ruler" },
       ),
     ], "Length of a broken line"),
   ],

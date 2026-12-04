@@ -17,6 +17,7 @@ import { Motion } from "../motion/Motion.tsx";
 import { Notebook } from "./Notebook.tsx";
 import { Practice } from "./Practice.tsx";
 import { DangHoc } from "./DangHoc.tsx";
+import { DailyGoal } from "./DailyGoal.tsx";
 import { FocusBar } from "./FocusBar.tsx";
 import { KnowledgeRead } from "./KnowledgeRead.tsx";
 import { LectureVideos } from "./LectureVideos.tsx";
@@ -167,6 +168,7 @@ export function TopicDesk({ id }: { id: string }) {
         }
       />
       <main id="content">
+        <DailyGoal />
         {tab === "hoc" ? (
           <div className="hoc">
             <Motion id={topic.id} variant="stage" label={captionFor(topic.id, lang === "en")} />

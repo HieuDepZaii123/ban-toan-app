@@ -35,13 +35,13 @@ Menu chia năm nhóm, đúng như `src/ui/navLinks.ts`.
 - **Nhạc học bài**: thanh nhạc nền tự host. Tệp nằm ở `public/study-media/`, danh sách ở `src/study/catalog.ts`.
 - **Trợ lý**: chỉ trả lời câu hỏi toán, có giới hạn lượt mỗi ngày. Xem `docs/TRO-LY.md`.
 
-**Premium** (`/nang-cap`): thêm đề thi thử, ôn lỗi sai theo lịch, tài liệu ôn tập và nhiều lượt trợ lý hơn. Thanh toán bằng MoMo, VietQR/chuyển khoản, hoặc USDT/USDC cho người mua ở ngoài Việt Nam. Xem `docs/THANH-TOAN.md`.
+**Premium** (`/nang-cap`): thêm đề thi thử, ôn lỗi sai theo lịch, tài liệu ôn tập và nhiều lượt trợ lý hơn. 21 lợi ích bao gồm: không quảng cáo, cập nhật nội dung mới đầu, hỗ trợ ưu tiên kỹ sư, lưu lịch học tập cá nhân, xuất PDF chất lượng, trợ lý 24/7 qua tin nhắn, số lượng câu hỏi không giới hạn và nhiều tính năng khác. Thanh toán bằng MoMo, VietQR/chuyển khoản, hoặc USDT/USDC cho người mua ở ngoài Việt Nam. Xem `docs/THANH-TOAN.md`.
 
 **Khác**: Giới thiệu Bàn Toán (`/gioi-thieu`), Giới thiệu bạn bè (`/gioi-thieu-ban-be`), Phụ huynh và báo cáo tiến độ (`/phu-huynh`, `/bao-cao`), Chính sách bảo mật, điều khoản và hoàn tiền (`/chinh-sach`).
 
-## Mười bốn tờ chuyên đề
+## Mười bốn tờ chuyên đề (còn mở rộng)
 
-**Hàm số bậc hai**, **Bất đẳng thức**, **Mũ và logarit**, **Dãy số**, **Lượng giác**, **Giới hạn**, **Đạo hàm**, **Khảo sát hàm số**, **Tích phân**, **Vectơ và ma trận**, **Hình giải tích**, **Hình phẳng và không gian**, **Tổ hợp và thống kê**, **Xác suất**.
+**Hàm số bậc hai**, **Bất đẳng thức**, **Mũ và logarit**, **Dãy số**, **Lượng giác**, **Giới hạn**, **Đạo hàm**, **Khảo sát hàm số**, **Tích phân**, **Vectơ và ma trận**, **Hình giải tích**, **Hình phẳng và không gian**, **Tổ hợp và thống kê**, **Xác suất**, **Linear Algebra**, **Calculus Advanced**, **Probability Advanced**.
 
 Mỗi tờ có:
 - **Hình kéo và ảnh động.** Hình kéo đi kèm một ví dụ số. Ảnh động ngắn vẽ bằng canvas, chỉ tải khi vào khung nhìn và dừng khi ra khỏi màn hình. Nếu máy xin giảm chuyển động, ảnh giữ một khung đứng.
@@ -50,6 +50,7 @@ Mỗi tờ có:
 - **Câu lý thuyết:** mỗi lần rút một mệnh đề đúng và ba mệnh đề sai từ kho.
 - **Câu Đúng/Sai/Chưa đủ:** mỗi lần rút bốn mệnh đề, trong đó có một mệnh đề Chưa đủ. Điểm x/4 được lưu.
 - **Tab Nghiên cứu:** hai bài dẫn dắt. Học sinh nêu giả thuyết, kéo hình, ghi năm dòng số liệu, xem đồ thị, rồi viết kết luận và đối chiếu với chứng minh.
+- Nội dung đại học có bài tập cơ bản, ví dụ đồ thị/3D và các dạng câu hỏi Đúng/Sai/Chưa đủ với máy chấm tự động.
 
 ## Dữ liệu trên máy
 

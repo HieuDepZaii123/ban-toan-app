@@ -183,7 +183,70 @@ export function ExamPage() {
           </table>
         </section>
       ) : null}
+      {premium.kind === "active" && saved.history.length >= 2 ? <ScoreTrend history={saved.history} /> : null}
     </PageFrame>
+  );
+}
+
+function ScoreTrend({ history }: { history: HistoryRow[] }) {
+  const lang = useLang();
+  const rows = [...history].sort((a, b) => a.at - b.at).slice(-10);
+  const first = rows[0]!;
+  const last = rows[rows.length - 1]!;
+  const left = 44;
+  const right = 536;
+  const top = 18;
+  const bottom = 164;
+  const points = rows.map((row, index) => ({
+    row,
+    x: left + (index / (rows.length - 1)) * (right - left),
+    y: top + ((10 - row.total) / 10) * (bottom - top),
+  }));
+  const line = points.map((point) => `${point.x},${point.y}`).join(" ");
+  const delta = last.total - first.total;
+  const deltaText = delta > 0
+    ? t(lang, `Tăng ${decimalComma(delta, lang)} điểm`, `Up ${decimalComma(delta, lang)} points`)
+    : delta < 0
+      ? t(lang, `Giảm ${decimalComma(Math.abs(delta), lang)} điểm`, `Down ${decimalComma(Math.abs(delta), lang)} points`)
+      : t(lang, "Không đổi", "No change");
+
+  return (
+    <section className="exam-trend" aria-labelledby="exam-trend-title">
+      <div className="exam-trend-heading">
+        <h2 id="exam-trend-title">{t(lang, "Tiến bộ qua các lần thi", "Score progress")}</h2>
+        <p>{t(lang, `Điểm tổng · ${rows.length} đề gần nhất`, `Total score · last ${rows.length} papers`)} — <b>{deltaText}</b></p>
+      </div>
+      <svg
+        viewBox="0 0 560 194"
+        role="img"
+        aria-label={t(
+          lang,
+          `Biểu đồ điểm tổng qua ${rows.length} đề, từ ${decimalComma(first.total, lang)} đến ${decimalComma(last.total, lang)} trên 10.`,
+          `Total scores across ${rows.length} papers, from ${decimalComma(first.total, lang)} to ${decimalComma(last.total, lang)} out of 10.`,
+        )}
+      >
+        {[0, 2, 4, 6, 8, 10].map((score) => {
+          const y = top + ((10 - score) / 10) * (bottom - top);
+          return (
+            <g key={score}>
+              <line x1={left} y1={y} x2={right} y2={y} className="exam-trend-grid" />
+              <text x={left - 10} y={y + 4} textAnchor="end" className="exam-trend-label">{score}</text>
+            </g>
+          );
+        })}
+        <polyline points={line} className="exam-trend-line" />
+        {points.map(({ row, x, y }, index) => (
+          <g key={row.at} data-score-point={row.total}>
+            <circle cx={x} cy={y} r="5" className="exam-trend-point" />
+            {index === 0 || index === points.length - 1 || index % 2 === 0 ? (
+              <text x={x} y={bottom + 20} textAnchor="middle" className="exam-trend-label exam-trend-date">
+                {new Date(row.at).toLocaleDateString(lang === "vi" ? "vi-VN" : "en-GB", { day: "numeric", month: "short" })}
+              </text>
+            ) : null}
+          </g>
+        ))}
+      </svg>
+    </section>
   );
 }
 

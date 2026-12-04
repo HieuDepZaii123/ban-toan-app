@@ -3,6 +3,7 @@ import { A } from "../lib/route.tsx";
 import { t } from "../lib/text.ts";
 import { PageFrame } from "../ui/PageFrame.tsx";
 import { useLang } from "../ui/useLang.ts";
+import { ABOUT_FAQ } from "./aboutFaq.ts";
 
 /** Trang giới thiệu Bàn Toán. Không bịa đội ngũ, số liệu hay giải thưởng. */
 export function AboutPage() {
@@ -27,8 +28,22 @@ export function AboutPage() {
         <p>
           {t(
             lang,
-            "Bàn Toán không chỉ đưa đáp án. Nó cho học sinh nhìn lại bài toán, thao tác với hình, thử bước làm, xem sai lầm thường gặp và hiểu vì sao kết quả đúng hoặc sai.",
-            "Bàn Toán is not just an answer key. Students revisit the problem, move figures, try steps, see common mistakes and learn why an answer is right or wrong.",
+            "Bàn Toán là một không gian học toán lớp 1–12 theo kiểu “bàn học sống”: bài đọc, hình tương tác, bài luyện và lời giải từng bước nằm cùng một trang để học sinh không phải nhảy qua lại giữa nhiều nguồn.",
+            "Bàn Toán is a grade 1–12 maths space shaped like a “living study desk”: lessons, interactive figures, practice and step-by-step solutions sit on the same page so students do not have to jump between sources.",
+          )}
+        </p>
+        <p>
+          {t(
+            lang,
+            "Nền tảng ưu tiên hiểu cách làm hơn chép đáp án. Khi cần, hệ thống kiểm tra điều kiện (chia cho 0, căn, logarit, bình phương hai vế, đơn vị, trường hợp biên), ghi rõ giả thiết và nêu lỗi thường gặp để người học tự sửa.",
+            "It favours understanding the method over copying answers. When relevant, it checks conditions (division by zero, roots, logarithms, squaring, units, edge cases), states assumptions and points out common mistakes so learners can fix their own work.",
+          )}
+        </p>
+        <p>
+          {t(
+            lang,
+            "Nội dung được tổ chức theo lớp và theo chuyên đề, có ví dụ giải mẫu, công thức, phương pháp và các công cụ hỗ trợ như luyện tập, chấm bài, sổ công thức và xưởng hình.",
+            "Content is organised by grade and by topic, with worked examples, formulas, methods and tools such as practice sets, marking help, a formula book and a geometry workshop.",
           )}
         </p>
       </section>
@@ -51,6 +66,24 @@ export function AboutPage() {
         </p>
       </section>
 
+      <section className="policy" aria-labelledby="about-name">
+        <h2 id="about-name">{t(lang, "Vì sao gọi là Bàn Toán", "Why it is called Bàn Toán")}</h2>
+        <p>
+          {t(
+            lang,
+            "“Bàn Toán” gợi đến chiếc bàn học: một chỗ để mở sách, vẽ hình, thử số và ghi lại cách nghĩ. Tên gọi nhấn vào trải nghiệm học tập trên cùng một “mặt bàn” kỹ thuật số — nơi có bài giảng, hình kéo được, bài luyện, lời giải từng bước và công cụ hỗ trợ.",
+            "“Bàn Toán” evokes a study desk: a place to open a book, draw figures, try numbers and write down your thinking. The name points to learning on a single digital “desk” — with lessons, draggable figures, practice, step-by-step solutions and supporting tools.",
+          )}
+        </p>
+        <p>
+          {t(
+            lang,
+            "Tông màu ấm và cách bố trí giao diện hướng đến cảm giác gọn gàng, dễ tập trung, giống việc ngồi vào bàn học thật để làm toán từng phần một.",
+            "Warm tones and a tidy layout aim for a calm, focused feel, like sitting at a real desk to work through maths step by step.",
+          )}
+        </p>
+      </section>
+
       <section className="policy" aria-labelledby="about-benefits">
         <h2 id="about-benefits">{t(lang, "Lợi ích", "Benefits")}</h2>
         <ul>
@@ -69,6 +102,7 @@ export function AboutPage() {
           <li>{t(lang, "Trợ lý nêu tư duy giải trước, gợi ý từng bước, không chốt đáp số khi bạn chưa hỏi.", "The tutor sets out the thinking first and hints each step; it does not lock the answer unasked.")}</li>
           <li>{t(lang, "Kiểm tra điều kiện: chia cho 0, căn, logarit, bình phương hai vế, đơn vị và trường hợp biên.", "Conditions are checked: division by zero, roots, logarithms, squaring, units and boundary cases.")}</li>
           <li>{t(lang, "Không bịa số liệu, nguồn hay kết quả; chi tiết dữ liệu nằm trong Chính sách.", "No invented numbers, sources or results; data details are in the Policy.")}</li>
+          <li>{t(lang, "Không cần tài khoản để bắt đầu; tiến độ và bài làm lưu trên máy của bạn (xem Chính sách).", "No account to start; progress and work stay on your device (see Policy).")}</li>
           <li>{t(lang, "Dùng thử miễn phí; Premium mở thêm chế độ lời giải đầy đủ và kiểm tra bài làm.", "Free to try; Premium adds full worked solutions and checking your work.")}</li>
         </ul>
       </section>
@@ -84,11 +118,22 @@ export function AboutPage() {
       <section className="policy" aria-labelledby="about-how">
         <h2 id="about-how">{t(lang, "Cách học trên Bàn Toán", "How learning works")}</h2>
         <ol>
-          <li>{t(lang, "Chọn lớp hoặc chuyên đề.", "Choose a grade or topic.")}</li>
-          <li>{t(lang, "Đọc ví dụ và kéo thao tác hình khi cần.", "Read examples and move figures when needed.")}</li>
-          <li>{t(lang, "Làm bài tập, xem lỗi sai và lời giải từng bước.", "Practise, see mistakes and step-by-step solutions.")}</li>
-          <li>{t(lang, "Dùng trợ lý khi bí; xem chính sách để biết dữ liệu nào được gửi đi.", "Ask the tutor when stuck; see policy for what data is sent.")}</li>
+          <li>{t(lang, "Chọn lớp hoặc chuyên đề phù hợp với mục tiêu ôn tập hoặc học mới.", "Pick a grade or topic that matches review goals or new material.")}</li>
+          <li>{t(lang, "Đọc ví dụ, làm theo các bước và kéo thao tác hình khi bài có mô phỏng.", "Read examples, follow the steps and move figures when a simulation is available.")}</li>
+          <li>{t(lang, "Làm bài luyện, xem lỗi sai và đối chiếu lời giải từng bước; chú ý điều kiện và giả thiết khi có.", "Do practice, review mistakes and compare with step-by-step solutions; note assumptions and conditions when stated.")}</li>
+          <li>{t(lang, "Dùng trợ lý khi bí: gợi ý từng bước trước, lời giải đầy đủ có thể nằm trong Premium. Xem Chính sách để biết dữ liệu nào được gửi đi.", "Use the tutor when stuck: it hints step by step first; full solutions may require Premium. See Policy for what data is sent.")}</li>
+          <li>{t(lang, "Ôn lại câu đã làm sai theo gợi ý ôn tập nếu có, để củng cố đúng chỗ còn hổng.", "Revisit missed questions through review prompts when available to reinforce weak spots.")}</li>
         </ol>
+      </section>
+
+      <section className="policy" aria-labelledby="about-faq">
+        <h2 id="about-faq">{t(lang, "Câu hỏi thường gặp", "Frequently asked questions")}</h2>
+        {ABOUT_FAQ.map((item) => (
+          <div key={item.q}>
+            <h3>{t(lang, item.q, item.qEn)}</h3>
+            <p>{t(lang, item.a, item.aEn)}</p>
+          </div>
+        ))}
       </section>
 
       <section className="policy" aria-labelledby="about-features">

@@ -502,6 +502,7 @@ function ComparePlans() {
     [t(lang, "Trợ lý", "Tutor"), t(lang, "Gợi ý, 8 câu mỗi ngày", "Hints, 8 questions a day"), t(lang, "Lời giải đầy đủ, kiểm tra bài làm, ảnh đề, 40 câu mỗi ngày", "Full solutions, checking work, photos, 40 questions a day")],
     [t(lang, "Thi thử THPT 2025", "2025 mock exam"), t(lang, "Đề đầu, đủ 90 phút. Bảng điểm từng phần, chủ đề mất điểm và lời giải xem được ngay", "The first paper, full 90 minutes. The score table, topics and solutions stay visible"), t(lang, "Làm thêm đề, không giới hạn. Bảng điểm mỗi đề vẫn xem như đề miễn phí", "Further papers, without a cap. Each paper's score table stays visible, as on the free paper")],
     [t(lang, "Ôn lỗi sai", "Mistake review"), t(lang, "Câu sai được ghi lại. Lịch ôn thì khóa", "Missed questions are recorded. The review schedule is locked"), t(lang, "Ôn theo lịch 1, 3, 7 và 14 ngày", "Review on days 1, 3, 7 and 14")],
+    [t(lang, "Tiến bộ thi thử", "Mock-exam progress"), t(lang, "Bảng điểm các đề đã làm", "Score table for papers sat"), t(lang, "Biểu đồ điểm tổng qua 10 đề gần nhất", "Total-score trend across the 10 latest papers")],
     [t(lang, "Tài liệu ôn tập", "Study notes"), t(lang, "Phần «Ý chính»", "The “Main idea” section"), t(lang, "Đủ bộ, tải PDF và Word", "The full set, PDF and Word downloads")],
   ] as const;
   return (
@@ -546,6 +547,10 @@ function PremiumBenefits() {
           {t(lang, ": đề miễn phí cũng xem điểm từng phần và chủ đề mất điểm. Premium là làm thêm đề, rồi ôn câu sai theo lịch.", ": the free paper also shows the score of each part and the topics that cost points. Premium is further papers, then reviewing missed questions on a schedule.")}
         </li>
         <li>
+          <b>{t(lang, "Biểu đồ tiến bộ thi thử", "Mock-exam progress chart")}</b>
+          {t(lang, ": theo dõi điểm tổng qua 10 đề gần nhất để biết kết quả đang tăng hay giảm.", ": track total scores across your 10 latest papers to see whether your results are improving.")}
+        </li>
+        <li>
           <b>{t(lang, "Tài liệu ôn tập 15 chuyên đề", "Study notes for 15 topics")}</b>
           {t(lang, ": bài giảng viết, lỗi hay gặp, ví dụ giải từng bước và đề tự luyện có đáp án, đọc trên trang hoặc tải PDF, Word để in.", ": written lecture notes, common mistakes, examples solved step by step and a self-test with answers, to read here or download as PDF or Word.")}
           {" "}<A href="/tai-lieu">{t(lang, "Xem tài liệu", "See the notes")}</A>
@@ -569,6 +574,34 @@ function PremiumBenefits() {
         <li>
           <b>{t(lang, "Chụp ảnh đề bài", "Photo of a problem")}</b>
           {t(lang, ": chụp đề trong sách hay đề thi, trợ lý đọc ảnh rồi giúp bạn giải.", ": photograph a problem from a book or paper and the tutor reads it and helps.")}
+        </li>
+        <li>
+          <b>{t(lang, "Không quảng cáo", "No ads")}</b>
+          {t(lang, ": trải nghiệm học tập không bị gián đoạn bởi quảng cáo.", ": ad-free learning experience.")}
+        </li>
+        <li>
+          <b>{t(lang, "Cập nhật nội dung mới đầu", "Early access to new content")}</b>
+          {t(lang, ": các bài học, đề thi và tính năng mới được cập trước khi công khai.", ": new lessons, papers and features released before public launch.")}
+        </li>
+        <li>
+          <b>{t(lang, "Hỗ trợ ưu tiên từ kỹ sư", "Priority engineer support")}</b>
+          {t(lang, ": liên hệ trực tiếp với team phát triển khi gặp vấn đề kỹ thuật.", ": direct line to the dev team for technical issues.")}
+        </li>
+        <li>
+          <b>{t(lang, "Lưu lịch học tập cá nhân", "Personal study tracker")}</b>
+          {t(lang, ": theo dõi tiến độ, lưu bài đã làm và đề xuất lộ trình ôn tập cá nhân.", ": track progress, save completed papers, personalised review recommendations.")}
+        </li>
+        <li>
+          <b>{t(lang, "In và xuất PDF chất lượng", "High-quality PDF export")}</b>
+          {t(lang, ": in ra bài làm, đề thi và lời giải với định dạng PDF in ưu.", ": print your work, papers and solutions as print-ready PDF.")}
+        </li>
+        <li>
+          <b>{t(lang, "Trợ lý 24/7 qua tin nhắn", "24/7 tutor via messaging")}</b>
+          {t(lang, ": gửi câu hỏi bất cứ khi nào, nhận lời giải ngay cả ngoài giờ học.", ": ask anytime, get solutions even outside class hours.")}
+        </li>
+        <li>
+          <b>{t(lang, "Số lượng câu hỏi không giới hạn", "Unlimited daily questions")}</b>
+          {t(lang, ": không có hạn ngạch số lượng câu hỏi hỏi mỗi ngày.", ": no daily limit on the number of questions you can ask.")}
         </li>
         <li>
           <b>{t(lang, "Chế độ phụ huynh và báo cáo tuần", "Parent mode and a weekly report")}</b>

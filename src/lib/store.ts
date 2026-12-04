@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { recordDailyAnswer } from "./daily.ts";
 import { snap } from "./format.ts";
 import { isRecord } from "./isRecord.ts";
 import { nextPos, slotRng } from "./prng.ts";
@@ -679,6 +680,7 @@ export function recordAnswer(topicId: string, questionId: string, choice: number
     delete wrong[key];
     commit({ ...data, attempts, right: { ...data.right, [key]: true }, wrong });
     recordStudyDay();
+    recordDailyAnswer();
     return;
   }
   const right = { ...data.right };
@@ -710,6 +712,7 @@ export function recordDss(
     delete wrong[key];
     commit({ ...data, right, wrong, scores: { ...data.scores, [key]: { picks, score } } });
     recordStudyDay();
+    recordDailyAnswer();
   } else {
     delete right[key];
     wrong[key] = score;
