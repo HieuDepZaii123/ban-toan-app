@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import { bisection } from "../src/algo/index.ts";
+assert.equal(bisection(x => x, 0, 1, 40)[0]?.mid, 0);
+assert.equal(bisection(x => x - 1, 0, 1, 40)[0]?.mid, 1);
+assert.deepEqual(bisection(() => NaN, -1, 1, 40), []);
+assert.deepEqual(bisection(x => x, -1, 1, Infinity), []);
+assert.deepEqual(bisection(x => x, 1, -1, 40), []);
+assert.deepEqual(bisection(() => 1e-300, -1, 1, 40), []);
+let calls = 0;
+bisection(x => { calls++; return x*x - 2; }, 0, 2, 40);
+assert.ok(calls <= 42, `redundant evaluations: ${calls}`);
+console.log("bisection edge cases ok");
