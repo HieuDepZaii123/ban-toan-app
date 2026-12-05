@@ -31,7 +31,7 @@ const banks = await Promise.all(cards.map((card) => loadTopic(card.id)));
 let generators = 0;
 for (const bank of banks) {
   const ids = new Set(bank.questions.map((question) => question.id));
-  assert(bank.vary.length <= bank.questions.length, `vary count ${bank.vary.length} > ${bank.questions.length}`);
+  assert(bank.vary.length === bank.questions.length, `vary count ${bank.vary.length} != ${bank.questions.length}`);
   assert(new Set(bank.vary.map((item) => item.id)).size === bank.vary.length, "duplicate vary ids");
   for (const spec of bank.vary) {
     generators += 1;
