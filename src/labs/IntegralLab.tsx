@@ -1,9 +1,9 @@
+import { pointerPoint as point } from "./pointer.ts";
 import { DragGraph } from "./DragGraph.tsx";
 import { useRef, type PointerEvent } from "react";
 import { integralInit, integralRange } from "../content/params.ts";
 import { fmt, snap } from "../lib/format.ts";
 import { archIntegral, archRiemann, archVolumeCoeff, archY, betweenIntegral } from "../lib/math.ts";
-import { writeParams } from "../lib/store.ts";
 import { t } from "../lib/text.ts";
 import { Live } from "../ui/Live.tsx";
 import { MathText } from "../ui/MathText.tsx";
@@ -19,7 +19,7 @@ type Hit = { hx: number; hy: number; to: (px: number) => number };
 export function IntegralLab() {
   const lang = useLang();
   const calm = useCalm();
-  const { values, ref, patch, play, halt, playing } = useLessonState("integral", integralInit, integralRange);
+  const { values, patch, playing, stop, choose, togglePlayback } = useLessonState("integral", integralInit, integralRange);
   const hit = useRef<Hit | null>(null);
   const dragging = useRef(false);
   const scene = values.scene ?? 0;
@@ -32,31 +32,15 @@ export function IntegralLab() {
   const band = betweenIntegral(gap);
   const coeff = archVolumeCoeff(span);
 
-  const stop = () => {
-    halt();
-    writeParams("integral", ref.current);
-  };
-
   useClock(playing && scene === 0 && !calm, 3200, false, (u) => patch({ strips: snap(1 + 23 * u, 1, 1, 24) }, true), stop);
   useClock(playing && scene === 1 && !calm, 2600, false, (u) => patch({ gap: snap(0.2 + 0.8 * u, 0.05, 0.2, 1) }, true), stop);
   useClock(playing && scene === 2 && !calm, 2800, false, (u) => patch({ span: snap(0.2 + 1.8 * u, 0.05, 0.2, 2) }, true), stop);
 
-  const toggle = () => {
-    if (calm) return;
-    if (playing) {
-      stop();
-      return;
-    }
-    play();
+  const toggle = () => togglePlayback(calm, () => {
     if (scene === 0) patch({ strips: 1 }, true);
     if (scene === 1) patch({ gap: 0.2 }, true);
     if (scene === 2) patch({ span: 0.2 }, true);
-  };
-
-  const choose = (next: number) => {
-    stop();
-    patch({ scene: next });
-  };
+  });
 
   const areaText = Math.abs(upper - 2) < 1e-9 ? "4/3" : fmt(area);
   const bandText = Math.abs(gap - 1) < 1e-9 ? "1/6" : fmt(band);
@@ -73,11 +57,6 @@ export function IntegralLab() {
     if (scene === 0) hit.current = drawArea(ctx, width, height, upper, strips, colors);
     else if (scene === 1) hit.current = drawGap(ctx, width, height, gap, colors);
     else hit.current = drawSolid(ctx, width, height, span, colors);
-  };
-
-  const point = (event: PointerEvent<HTMLDivElement>) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    return { x: event.clientX - rect.left, y: event.clientY - rect.top };
   };
 
   const onDown = (event: PointerEvent<HTMLDivElement>) => {

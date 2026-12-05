@@ -1,9 +1,9 @@
+import { pointerPoint as pointOf } from "./pointer.ts";
 import { DragGraph } from "./DragGraph.tsx";
 import { useRef, type PointerEvent } from "react";
 import { comboInit, comboRange } from "../content/params.ts";
 import { fmt, snap } from "../lib/format.ts";
 import { arrange, comb, meanOf, medianOf } from "../lib/math.ts";
-import { writeParams } from "../lib/store.ts";
 import { t } from "../lib/text.ts";
 import { Live } from "../ui/Live.tsx";
 import { MathText } from "../ui/MathText.tsx";
@@ -30,7 +30,7 @@ type Hit = { handles: { id: string; x: number; y: number }[]; toValue: (px: numb
 export function ComboLab() {
   const lang = useLang();
   const calm = useCalm();
-  const { values, ref, patch, play, halt, playing } = useLessonState("combo", comboInit, comboRange);
+  const { values, ref, patch, playing, stop, choose, togglePlayback } = useLessonState("combo", comboInit, comboRange);
   const hit = useRef<Hit>(null);
   const drag = useRef(false);
   const scene = values.scene ?? 0;
@@ -44,31 +44,15 @@ export function ComboLab() {
   const waysA = arrange(n, k);
   const waysC = comb(n, k);
 
-  const stop = () => {
-    halt();
-    writeParams("combo", ref.current);
-  };
-
   useClock(playing && scene === 0 && !calm, 2200, false, (u) => patch({ k: snap(Math.round(1 + u), 1, 0, ref.current.n ?? 5) }, true), stop);
   useClock(playing && scene === 1 && !calm, 3200, false, (u) => patch({ seat: snap(Math.round(u * 5), 1, 0, 5) }, true), stop);
   useClock(playing && scene === 2 && !calm, 2600, false, (u) => patch({ outlier: snap(6 + 14 * u, 1, 0, 20) }, true), stop);
 
-  const toggle = () => {
-    if (calm) return;
-    if (playing) {
-      stop();
-      return;
-    }
-    play();
+  const toggle = () => togglePlayback(calm, () => {
     if (scene === 0) patch({ k: 1 }, true);
     if (scene === 1) patch({ seat: 0 }, true);
     if (scene === 2) patch({ outlier: 6 }, true);
-  };
-
-  const choose = (next: number) => {
-    stop();
-    patch({ scene: next });
-  };
+  });
 
   const live = scene === 0
     ? t(lang, `A(${fmt(n)}, ${fmt(k)}) = ${fmt(waysA)}. C(${fmt(n)}, ${fmt(k)}) = ${fmt(waysC)}.`, `A(${fmt(n)}, ${fmt(k)}) = ${fmt(waysA)}. C(${fmt(n)}, ${fmt(k)}) = ${fmt(waysC)}.`)
@@ -81,11 +65,6 @@ export function ComboLab() {
     if (scene === 0) hit.current = drawWays(ctx, width, height, n, k, waysA, waysC, colors);
     else if (scene === 1) hit.current = drawSeats(ctx, width, height, seat, colors);
     else hit.current = drawScores(ctx, width, height, scores, mean, median, colors);
-  };
-
-  const pointOf = (event: PointerEvent<HTMLDivElement>) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    return { x: event.clientX - rect.left, y: event.clientY - rect.top };
   };
 
   const apply = (pxy: { x: number; y: number }) => {
