@@ -1,8 +1,9 @@
+import { pointerPoint as point } from "./pointer.ts";
+import { DragGraph } from "./DragGraph.tsx";
 import { useRef, type PointerEvent } from "react";
 import { limitInit, limitRange } from "../content/params.ts";
 import { fmt, snap } from "../lib/format.ts";
 import { coolingTemp, holeY, jumpStudy } from "../lib/math.ts";
-import { writeParams } from "../lib/store.ts";
 import { t } from "../lib/text.ts";
 import { Live } from "../ui/Live.tsx";
 import { MathText } from "../ui/MathText.tsx";
@@ -10,7 +11,6 @@ import { useLang } from "../ui/useLang.ts";
 import { Slider } from "../ui/Slider.tsx";
 import { useCalm, useClock } from "./clock.ts";
 import { dashed, dot, drawAxes, drawGrid, halo, makeMap, paintBase, readColors, strokeFn, type PlotColors } from "./draw.ts";
-import { Graph } from "./Graph.tsx";
 import { useLessonState } from "./lessonState.ts";
 import { SceneBar } from "./SceneBar.tsx";
 
@@ -19,7 +19,7 @@ type Hit = { hx: number; hy: number; to: (px: number, py: number) => number };
 export function LimitLab() {
   const lang = useLang();
   const calm = useCalm();
-  const { values, ref, patch, play, halt, playing } = useLessonState("limit", limitInit, limitRange);
+  const { values, patch, playing, stop, choose, togglePlayback } = useLessonState("limit", limitInit, limitRange);
   const hit = useRef<Hit | null>(null);
   const dragging = useRef(false);
   const scene = values.scene ?? 0;
@@ -32,31 +32,15 @@ export function LimitLab() {
   const time = values.time ?? 0;
   const study = jumpStudy(left, right, at);
 
-  const stop = () => {
-    halt();
-    writeParams("limit", ref.current);
-  };
-
   useClock(playing && scene === 0 && !calm, 2800, false, (u) => patch({ h: snap(1.5 * (1 - u), 0.05, -2, 2) }, true), stop);
   useClock(playing && scene === 1 && !calm, 3200, false, (u) => patch({ probe: snap(-2.2 + 4.4 * u, 0.05, -2.5, 2.5) }, true), stop);
   useClock(playing && scene === 2 && !calm, 3600, false, (u) => patch({ time: snap(16 * u, 0.1, 0, 20) }, true), stop);
 
-  const toggle = () => {
-    if (calm) return;
-    if (playing) {
-      stop();
-      return;
-    }
-    play();
+  const toggle = () => togglePlayback(calm, () => {
     if (scene === 0) patch({ h: 1.5 }, true);
     if (scene === 1) patch({ probe: -2.2 }, true);
     if (scene === 2) patch({ time: 0 }, true);
-  };
-
-  const choose = (next: number) => {
-    stop();
-    patch({ scene: next });
-  };
+  });
 
   const live = scene === 0
     ? t(
@@ -89,11 +73,6 @@ export function LimitLab() {
     if (scene === 0) hit.current = drawHole(ctx, width, height, h, assigned, colors);
     else if (scene === 1) hit.current = drawJump(ctx, width, height, left, right, at, probe, colors);
     else hit.current = drawCooling(ctx, width, height, time, colors);
-  };
-
-  const point = (event: PointerEvent<HTMLDivElement>) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    return { x: event.clientX - rect.left, y: event.clientY - rect.top };
   };
 
   const onDown = (event: PointerEvent<HTMLDivElement>) => {
@@ -131,23 +110,9 @@ export function LimitLab() {
           { id: 2, vi: "Nguội", en: "Cooling" },
         ]}
       />
-      <div
-        className="graph-wrap"
-        onPointerDown={onDown}
-        onPointerMove={(event) => {
-          if (!dragging.current) return;
-          const p = point(event);
-          apply(p.x, p.y);
-        }}
-        onPointerUp={() => {
-          dragging.current = false;
-        }}
-        onPointerCancel={() => {
-          dragging.current = false;
-        }}
-      >
-        <Graph draw={draw} label={live} />
-      </div>
+      <DragGraph draw={draw} label={live} dragging={dragging} onPointerDown={onDown}
+        onDrag={(event) => { const p = point(event);
+          apply(p.x, p.y); }} />
       <Live text={live} />
       {scene === 0 ? (
         <dl className="readout">

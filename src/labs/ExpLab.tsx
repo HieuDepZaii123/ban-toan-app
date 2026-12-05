@@ -1,8 +1,9 @@
+import { pointerPoint as point } from "./pointer.ts";
+import { DragGraph } from "./DragGraph.tsx";
 import { useRef, type PointerEvent } from "react";
 import { expInit, expRange } from "../content/params.ts";
 import { fmt, snap } from "../lib/format.ts";
 import { baseOk, compoundAmount, decayMass, expY, logY, simpleAmount, yearsToDouble } from "../lib/math.ts";
-import { writeParams } from "../lib/store.ts";
 import { t } from "../lib/text.ts";
 import { Live } from "../ui/Live.tsx";
 import { MathText } from "../ui/MathText.tsx";
@@ -10,7 +11,6 @@ import { useLang } from "../ui/useLang.ts";
 import { Slider } from "../ui/Slider.tsx";
 import { useCalm, useClock } from "./clock.ts";
 import { dashed, dot, drawAxes, drawGrid, halo, makeMap, paintBase, readColors, strokeFn, type Map2, type PlotColors } from "./draw.ts";
-import { Graph } from "./Graph.tsx";
 import { useLessonState } from "./lessonState.ts";
 import { SceneBar } from "./SceneBar.tsx";
 
@@ -21,7 +21,7 @@ const NONE: Hit = { hx: -999, hy: -999, hx2: -999, hy2: -999, to: () => 0, to2: 
 export function ExpLab() {
   const lang = useLang();
   const calm = useCalm();
-  const { values, ref, patch, play, halt, playing } = useLessonState("exp", expInit, expRange);
+  const { values, patch, playing, stop, choose, togglePlayback } = useLessonState("exp", expInit, expRange);
   const hit = useRef<Hit>(NONE);
   const which = useRef<1 | 2>(1);
   const dragging = useRef(false);
@@ -37,31 +37,15 @@ export function ExpLab() {
   const doubling = yearsToDouble(rate);
   const mass = decayMass(massTime);
 
-  const stop = () => {
-    halt();
-    writeParams("exp", ref.current);
-  };
-
   useClock(playing && scene === 0 && !calm, 3200, false, (u) => patch({ x: snap(-1.5 + 4.5 * u, 0.1, -2, 3) }, true), stop);
   useClock(playing && scene === 1 && !calm, 3400, false, (u) => patch({ years: snap(15 * u, 1, 0, 15) }, true), stop);
   useClock(playing && scene === 2 && !calm, 3600, false, (u) => patch({ massTime: snap(40 * u, 1, 0, 40) }, true), stop);
 
-  const toggle = () => {
-    if (calm) return;
-    if (playing) {
-      stop();
-      return;
-    }
-    play();
+  const toggle = () => togglePlayback(calm, () => {
     if (scene === 0) patch({ x: -1.5 }, true);
     if (scene === 1) patch({ years: 0 }, true);
     if (scene === 2) patch({ massTime: 0 }, true);
-  };
-
-  const choose = (next: number) => {
-    stop();
-    patch({ scene: next });
-  };
+  });
 
   const live = scene === 0
     ? allowed
@@ -88,11 +72,6 @@ export function ExpLab() {
     if (scene === 0) hit.current = drawBase(ctx, width, height, base, x, colors);
     else if (scene === 1) hit.current = drawInterest(ctx, width, height, rate, years, colors);
     else hit.current = drawDecay(ctx, width, height, massTime, colors);
-  };
-
-  const point = (event: PointerEvent<HTMLDivElement>) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    return { x: event.clientX - rect.left, y: event.clientY - rect.top };
   };
 
   const onDown = (event: PointerEvent<HTMLDivElement>) => {
@@ -131,22 +110,8 @@ export function ExpLab() {
           { id: 2, vi: "Phân rã", en: "Decay" },
         ]}
       />
-      <div
-        className="graph-wrap"
-        onPointerDown={onDown}
-        onPointerMove={(event) => {
-          if (!dragging.current) return;
-          apply(point(event).x);
-        }}
-        onPointerUp={() => {
-          dragging.current = false;
-        }}
-        onPointerCancel={() => {
-          dragging.current = false;
-        }}
-      >
-        <Graph draw={draw} label={live} />
-      </div>
+      <DragGraph draw={draw} label={live} dragging={dragging} onPointerDown={onDown}
+        onDrag={(event) => { apply(point(event).x); }} />
       <Live text={live} />
       {scene === 0 ? (
         <dl className="readout">
