@@ -9,6 +9,7 @@
 import { createHash } from "node:crypto";
 import { clientIp, type ChatEnv } from "./handlers.ts";
 import { firstWrongStep } from "../../src/check/arith.ts";
+import { isCriterion, markingPrompts, type Criterion } from "../../src/check/criteria.ts";
 
 const DAY_MS = 86_400_000;
 export const WEEK_MS = 7 * DAY_MS;
@@ -27,6 +28,7 @@ export type CheckEnv = ChatEnv & {
 type CheckVerdict = "ok" | "wrong" | "unclear";
 
 type CheckJson = {
+  criterion?: Criterion;
   verdict?: CheckVerdict;
   /** 1-based index of the first wrong step, when verdict is "wrong". */
   step?: number | null;
@@ -54,7 +56,9 @@ const CHECK_INSTRUCTIONS = `Bạn là người chấm bài toán của app Bàn 
 You get the problem and the student's numbered steps. Find the FIRST step that is mathematically wrong: a calculation error, a wrong rule, a lost sign, a wrong transformation, or a conclusion that does not follow. Judge each step from the previous ones, not from the final answer. A step that is correct but different from your own method is correct.
 Reply with ONE JSON object and nothing else, no code fence:
 {"verdict":"ok"|"wrong"|"unclear","step":<number of the first wrong step, or null>,"why":"<one or two short sentences: what is wrong in that step>","hint":"<one question or hint that lets the student find the fix themselves, without giving it>","fix":"<the corrected version of that one step only>"}
-Use "unclear" only when the steps cannot be read or do not belong to the problem.
+Use the following curriculum-informed prompts only where relevant to the task and supported by the student's written work:
+${markingPrompts.map((prompt) => prompt.en).join("\n")}
+For a wrong step add "criterion" with exactly one value: "conditions" for a violated assumption, "calculation" for an incorrect equality or computation, "reasoning" for an invalid inference, "conclusion" for an answer inconsistent with the question, "modelling" for an incorrect translation of the situation, "communication" for notation or units that change the meaning, or "tools" for demonstrated misuse or misreading of a tool. Do not penalise an alternative valid method, style or an unused optional tool. Explain the specific evidence in why and give an actionable hint. If valid working is incomplete or ambiguous, use "unclear" and identify the missing information. Do not assign a score or infer general proficiency from one answer.
 Write why, hint and fix in the language of the problem (Vietnamese or English). Formulas inside $...$ on one line. Never solve the rest of the problem. Never give the final answer unless the student already reached it.`;
 
 function readSteps(value: unknown): string[] {
@@ -84,7 +88,8 @@ export function parseVerdict(text: string, steps: number): CheckJson | null {
   const str = (value: unknown) => (typeof value === "string" ? value.trim().slice(0, 600) : "");
   const step = typeof row.step === "number" && Number.isInteger(row.step) && row.step >= 1 && row.step <= steps ? row.step : null;
   if (verdict === "wrong" && step === null) return { verdict: "unclear", step: null, why: str(row.why), hint: str(row.hint) };
-  return { verdict, step: verdict === "wrong" ? step : null, why: str(row.why), hint: str(row.hint), fix: verdict === "wrong" ? str(row.fix) : "" };
+  const criterion = verdict === "wrong" && isCriterion(row.criterion) ? row.criterion : undefined;
+  return { verdict, criterion, step: verdict === "wrong" ? step : null, why: str(row.why), hint: str(row.hint), fix: verdict === "wrong" ? str(row.fix) : "" };
 }
 
 /** Offline marking: checks arithmetic and algebraic identities line by line (see src/check/arith.ts). */
@@ -94,6 +99,7 @@ export function demoVerdict(steps: string[], lang: "vi" | "en"): CheckJson {
     return {
       verdict: "wrong",
       step: found.step,
+      criterion: "calculation",
       why: lang === "en"
         ? `The two sides of step ${found.step} are not equal: ${found.left} ≠ ${found.right}.`
         : `Hai vế của bước ${found.step} không bằng nhau: ${found.left} ≠ ${found.right}.`,
@@ -105,7 +111,7 @@ export function demoVerdict(steps: string[], lang: "vi" | "en"): CheckJson {
     return {
       verdict: "ok",
       step: null,
-      why: lang === "en" ? "Every step checks out." : "Các bước đều đúng.",
+      why: lang === "en" ? "No discrepancy detected in the local calculation check. Domain, reasoning and conclusion still need review." : "Kiểm tra cục bộ chưa phát hiện sai lệch khi tính. Điều kiện, lập luận và kết luận vẫn cần được kiểm tra.",
       hint: "",
     };
   }

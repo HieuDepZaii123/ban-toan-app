@@ -1,8 +1,10 @@
+import { useLang } from "../ui/useLang.ts";
 import { useEffect, useLayoutEffect, useRef } from "react";
 
 type Draw = (ctx: CanvasRenderingContext2D, width: number, height: number) => void;
 
 export function Graph({ draw, label }: { draw: Draw; label: string }) {
+  const lang = useLang();
   const ref = useRef<HTMLCanvasElement>(null);
   const drawRef = useRef(draw);
 
@@ -44,5 +46,18 @@ export function Graph({ draw, label }: { draw: Draw; label: string }) {
     };
   }, []);
 
-  return <canvas ref={ref} className="graph" role="img" aria-label={label} />;
+  const save = () => {
+    if (!ref.current) return;
+    const link = document.createElement("a");
+    link.download = "ban-toan.png";
+    link.href = ref.current.toDataURL("image/png");
+    link.click();
+  };
+
+  return <div style={{ position: "relative", width: "100%", height: "100%" }}>
+    <canvas ref={ref} className="graph" role="img" aria-label={label} />
+    <button type="button" style={{ position: "absolute", right: 4, top: 4 }}
+      aria-label={lang === "en" ? "Download graph as PNG" : "Tải đồ thị dạng PNG"}
+      onPointerDown={event => event.stopPropagation()} onClick={save}>↓ PNG</button>
+  </div>;
 }

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { deviceId } from "../lib/device.ts";
+import { criteria, isCriterion, markingPrompts, type Criterion } from "../check/criteria.ts";
 import { A } from "../lib/route.tsx";
 import { t } from "../lib/text.ts";
 import { savedLicense } from "../premium/license.ts";
@@ -10,6 +11,8 @@ import { PageFrame } from "../ui/PageFrame.tsx";
 import { useLang } from "../ui/useLang.ts";
 
 type Result = {
+  criterion?: Criterion;
+  mode?: "demo" | "live";
   verdict?: "ok" | "wrong" | "unclear";
   step?: number | null;
   why?: string;
@@ -87,6 +90,12 @@ export function CheckPage() {
           void submit();
         }}
       >
+        <div>
+          <b>{t(lang, "Tiêu chí chấm bài", "Marking criteria")}</b>
+          <p>{t(lang, "Bàn Toán chỉ xét tiêu chí liên quan đến đề và các bước em đã viết.", "Only criteria relevant to the question and your written working apply.")}</p>
+          <ul>{markingPrompts.map((prompt) => <li key={prompt.en}>{prompt[lang]}</li>)}</ul>
+          <small><a href="https://thcsvotruongtoanvc.edu.vn/image/catalog/THONG%20TU%2032%20CTR%20GDPT%202018/3--CT_Toan.pdf#page=117">{t(lang, "Tham khảo Chương trình môn Toán GDPT 2018, mục IV.2 và VII", "Based on the 2018 Vietnamese mathematics curriculum, sections IV.2 and VII")}</a></small>
+        </div>
         <label>
           <b>{t(lang, "Đề bài", "Problem")}</b>
           <textarea value={problem} maxLength={600} onChange={(event) => setProblem(event.target.value)} placeholder={t(lang, "Ví dụ: Giải phương trình 2x + 6 = 0", "Example: Solve 2x + 6 = 0")} />
@@ -120,7 +129,9 @@ export function CheckPage() {
         <section className={`check-result is-${result.verdict}`} aria-live="polite" aria-labelledby="check-title">
           <h2 id="check-title">
             {result.verdict === "ok"
-              ? t(lang, "Các bước đều đúng", "Every step checks out")
+              ? result.mode === "demo"
+                ? t(lang, "Chưa phát hiện lỗi tính toán", "No calculation error detected")
+                : t(lang, "Các bước đều đúng", "Every step checks out")
               : result.verdict === "wrong"
                 ? t(lang, `Bước ${result.step} sai`, `Step ${result.step} is wrong`)
                 : t(lang, "Chưa chấm chắc được", "Could not mark this for sure")}
@@ -132,6 +143,7 @@ export function CheckPage() {
               </li>
             ))}
           </ol>
+          {result.verdict === "wrong" && isCriterion(result.criterion) ? <p><b>{t(lang, "Loại lỗi", "Error category")}</b> · {criteria[result.criterion][lang]}</p> : null}
           {result.why ? <p><MathText text={result.why} /></p> : null}
           {result.hint ? <p><b>{t(lang, "Gợi ý: ", "Hint: ")}</b><MathText text={result.hint} /></p> : null}
           {result.fix ? (

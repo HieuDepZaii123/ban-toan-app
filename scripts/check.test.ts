@@ -48,6 +48,13 @@ function assert(cond: boolean, message: string): void {
   const okFix = parseVerdict('{"verdict":"ok","step":null,"why":"Đúng.","hint":"","fix":"leak"}', 2);
   assert(okFix?.fix === "", "an ok verdict carries no fix");
   const demo = demoVerdict(["2 + 2 = 5"], "en");
+  assert(demo.criterion === "calculation", "offline equality error has the calculation criterion");
+  assert(parseVerdict('{"verdict":"wrong","step":1,"criterion":"conditions"}', 1)?.criterion === "conditions", "reports a domain error");
+  for (const criterion of ["modelling", "communication", "tools"]) {
+    assert(parseVerdict(JSON.stringify({ verdict: "wrong", step: 1, criterion }), 1)?.criterion === criterion, `reports ${criterion} errors`);
+  }
+  assert(parseVerdict('{"verdict":"wrong","step":1,"criterion":"other"}', 1)?.criterion === undefined, "ignores unknown categories");
+  assert(parseVerdict('{"verdict":"unclear","criterion":"reasoning"}', 1)?.criterion === undefined, "does not label uncertainty as an error");
   assert(demo.verdict === "wrong" && demo.step === 1 && /not equal/.test(demo.why ?? ""), "demo verdict explains the wrong step");
 }
 

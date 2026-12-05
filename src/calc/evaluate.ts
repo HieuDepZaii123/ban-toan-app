@@ -22,7 +22,7 @@ type Tok =
 
 type Node =
   | { t: "num"; v: number }
-  | { t: "name"; name: "pi" | "e" | "ans" }
+  | { t: "name"; name: "pi" | "e" | "ans" | "x" | "a" }
   | { t: "neg"; arg: Node }
   | { t: "bin"; op: "+" | "-" | "*" | "/" | "^"; left: Node; right: Node }
   | { t: "call"; name: string; arg: Node };
@@ -79,7 +79,7 @@ function tokenize(source: string): Tok[] {
   return tokens;
 }
 
-function parse(tokens: Tok[]): Node {
+function parse(tokens: Tok[], graph = false): Node {
   let at = 0;
   const peek = () => tokens[at] ?? { k: "eof" as const };
   const take = () => {
@@ -139,6 +139,8 @@ function parse(tokens: Tok[]): Node {
         if (!eatOp(")")) throw new CalcFail("syntax");
         return { t: "call", name: token.name, arg };
       }
+      if (graph && (token.name === "x" || token.name === "a")) return { t: "name", name: token.name };
+      if (graph && token.name === "ans") throw new CalcFail("syntax");
       if (token.name === "pi" || token.name === "e" || token.name === "ans") return { t: "name", name: token.name };
       throw new CalcFail("syntax");
     }
@@ -161,18 +163,20 @@ function singularTan(radians: number): boolean {
   return Math.abs(steps - nearest) < 1e-9 && Math.abs(nearest) % 2 === 1;
 }
 
-function evalNode(node: Node, mode: CalcMode, ans: number | null): number {
+function evalNode(node: Node, mode: CalcMode, ans: number | null, x = NaN, a = NaN): number {
   if (node.t === "num") return node.v;
   if (node.t === "name") {
+    if (node.name === "x") return x;
+    if (node.name === "a") return a;
     if (node.name === "pi") return Math.PI;
     if (node.name === "e") return Math.E;
     if (ans === null || !Number.isFinite(ans)) throw new CalcFail("ans");
     return ans;
   }
-  if (node.t === "neg") return -evalNode(node.arg, mode, ans);
+  if (node.t === "neg") return -evalNode(node.arg, mode, ans, x, a);
   if (node.t === "bin") {
-    const left = evalNode(node.left, mode, ans);
-    const right = evalNode(node.right, mode, ans);
+    const left = evalNode(node.left, mode, ans, x, a);
+    const right = evalNode(node.right, mode, ans, x, a);
     if (node.op === "+") return left + right;
     if (node.op === "-") return left - right;
     if (node.op === "*") return left * right;
@@ -182,7 +186,7 @@ function evalNode(node: Node, mode: CalcMode, ans: number | null): number {
     }
     return left ** right;
   }
-  const arg = evalNode(node.arg, mode, ans);
+  const arg = evalNode(node.arg, mode, ans, x, a);
   if (node.name === "sqrt") {
     if (arg < 0) throw new CalcFail("sqrt");
     return Math.sqrt(arg);
@@ -216,4 +220,80 @@ export function formatCalc(value: number): string {
   if (!Number.isFinite(value)) return "";
   const text = Number(value.toPrecision(12)).toString();
   return text === "-0" ? "0" : text;
+}
+
+export type Curve = (x: number, a: number) => number;
+
+export function compileCurve(source: string, mode: CalcMode): Curve | null {
+  try {
+    const tree = parse(tokenize(source), true);
+    return (x: number, a: number) => {
+      try {
+        const value = evalNode(tree, mode, null, x, a);
+        return Number.isFinite(value) ? value : NaN;
+      } catch {
+        return NaN;
+      }
+    };
+  } catch {
+    return null;
+  }
+}
+
+export type Intersection = { x: number; y: number };
+
+/**
+ * Tìm giao điểm của hai hàm trên một đoạn bằng chia đôi dấu hiệu.
+ * Chỉ trả về nghiệm có hai bên xác định và đổi dấu thực sự; bỏ qua điểm tiếp xúc
+ * (f-g không đổi dấu) để không khẳng định nghiệm khi chưa kiểm chứng được.
+ */
+export function findIntersections(
+  f: Curve,
+  g: Curve,
+  a: number,
+  from: number,
+  to: number,
+  steps = 400,
+): Intersection[] {
+  const delta = (x: number) => {
+    const left = f(x, a);
+    const right = g(x, a);
+    return Number.isFinite(left) && Number.isFinite(right) ? left - right : NaN;
+  };
+  const out: Intersection[] = [];
+  const n = Math.max(1, Math.min(5000, Math.floor(steps)));
+  const span = (to - from) / n;
+  let previousX = from;
+  let previous = delta(from);
+  for (let i = 1; i <= n; i += 1) {
+    const x = from + span * i;
+    const current = delta(x);
+    if (Number.isFinite(previous) && Number.isFinite(current) && previous !== 0) {
+      // Nghiệm đúng tại nút: lấy một điểm, không lặp lại ở khoảng kế tiếp.
+      if (current === 0) {
+        const y = f(x, a);
+        if (!out.some((point) => Math.abs(point.x - x) < span * 1e-6)) out.push({ x, y });
+      } else if (previous * current < 0) {
+        let lo = previousX;
+        let hi = x;
+        let fLo = previous;
+        for (let k = 0; k < 60; k += 1) {
+          const mid = (lo + hi) / 2;
+          const fMid = delta(mid);
+          if (!Number.isFinite(fMid)) break;
+          if (fMid === 0) { lo = hi = mid; break; }
+          if (fLo * fMid < 0) hi = mid;
+          else { lo = mid; fLo = fMid; }
+        }
+        const root = (lo + hi) / 2;
+        const y = f(root, a);
+        if (Number.isFinite(y) && !out.some((point) => Math.abs(point.x - root) < span * 1e-6)) {
+          out.push({ x: root, y });
+        }
+      }
+    }
+    previousX = x;
+    previous = current;
+  }
+  return out;
 }
