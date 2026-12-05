@@ -1,4 +1,4 @@
-import { screen, within } from "@testing-library/react";
+import { fireEvent, screen, within } from "@testing-library/react";
 import { expect, test } from "vitest";
 import { questionsForGrade } from "../grades/practiceBank.ts";
 import { GRADE_PRACTICE_KEY } from "../grades/practiceStore.ts";
@@ -30,4 +30,28 @@ test.each(["legacy", "legacy first", "canonical first"])("resumes grade practice
     expect(localStorage.getItem(THPT_KEY)).toBe(thpt);
     page.unmount();
   }
+});
+
+test("keeps the saved choice A on the resumed parabola question", () => {
+  setLang("en");
+  localStorage.setItem(GRADE_PRACTICE_KEY, JSON.stringify({
+    at: { "10": "l10-dinh-3" }, picks: { "10:l10-dinh-3": 0 },
+  }));
+  function checkChoice() {
+    const card = within(screen.getByRole("article"));
+    expect(card.getByRole("heading").querySelector("annotation")).toHaveTextContent("y=-x^2-2x-9");
+    const choice = card.getByText("A").closest("button")!;
+    expect(choice).toHaveClass("is-wrong");
+    expect(choice.querySelector(".katex-html")).toHaveTextContent(/^1$/);
+  }
+  const open = () => renderAt("/luyen-lop/10", <GradePracticePage path="/luyen-lop/10" />);
+  const first = open();
+  checkChoice();
+  first.unmount();
+  open();
+  checkChoice();
+
+  fireEvent.click(screen.getByRole("button", { name: /^Quadratic functions/ }));
+  fireEvent.click(screen.getByRole("button", { name: "Review misses (1)" }));
+  checkChoice();
 });
