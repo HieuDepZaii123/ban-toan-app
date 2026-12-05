@@ -76,7 +76,13 @@ const LABEL_EN: Record<FigureKind, string> = {
   cone: "A cone",
 };
 
-export function GradeFigure({ kind, lang = "vi" }: { kind: FigureKind; lang?: "vi" | "en" }) {
+type Lang = "vi" | "en";
+
+function pick(lang: Lang, vi: string, en: string): string {
+  return lang === "en" ? en : vi;
+}
+
+export function GradeFigure({ kind, lang = "vi" }: { kind: FigureKind; lang?: Lang }) {
   return (
     <svg className="grade-figure" viewBox="0 0 160 88" role="img" aria-label={lang === "en" ? LABEL_EN[kind] : LABEL[kind]}>
       {kind === "count" ? <CountDots /> : null}
@@ -86,28 +92,28 @@ export function GradeFigure({ kind, lang = "vi" }: { kind: FigureKind; lang?: "v
       {kind === "rect" ? <Rect /> : null}
       {kind === "circle" ? <CircleMark /> : null}
       {kind === "bar" ? <Bars /> : null}
-      {kind === "pie" ? <Pie /> : null}
+      {kind === "pie" ? <Pie lang={lang} /> : null}
       {kind === "percent-bar" ? <PercentBar /> : null}
       {kind === "mixed-number" ? <MixedNumber /> : null}
       {kind === "area-model" ? <AreaModel /> : null}
       {kind === "number-line" ? <NumberLineFigure /> : null}
-      {kind === "right-triangle" ? <RightTriangle /> : null}
+      {kind === "right-triangle" ? <RightTriangle lang={lang} /> : null}
       {kind === "vector-plane" ? <VectorPlane /> : null}
-      {kind === "parallel-lines" ? <ParallelLines /> : null}
+      {kind === "parallel-lines" ? <ParallelLines lang={lang} /> : null}
       {kind === "clock" ? <Clock /> : null}
-      {kind === "calendar" ? <Calendar /> : null}
+      {kind === "calendar" ? <Calendar lang={lang} /> : null}
       {kind === "ruler" ? <Ruler /> : null}
       {kind === "multiplication-model" ? <MultiplicationModel /> : null}
-      {kind === "map-scale" ? <MapScale /> : null}
+      {kind === "map-scale" ? <MapScale lang={lang} /> : null}
       {kind === "motion-graph" ? <MotionGraph /> : null}
-      {kind === "proportion" ? <Proportion /> : null}
+      {kind === "proportion" ? <Proportion lang={lang} /> : null}
       {kind === "feasible-region" ? <FeasibleRegion /> : null}
       {kind === "sine-curve" ? <SineCurve /> : null}
       {kind === "integral-area" ? <IntegralArea /> : null}
-      {kind === "basic-shapes" ? <BasicShapes /> : null}
+      {kind === "basic-shapes" ? <BasicShapes lang={lang} /> : null}
       {kind === "pythagorean" ? <Pythagorean /> : null}
       {kind === "parabola" ? <Parabola /> : null}
-      {kind === "symmetry" ? <Symmetry /> : null}
+      {kind === "symmetry" ? <Symmetry lang={lang} /> : null}
       {kind === "cube" ? <Cube /> : null}
       {kind === "prism" ? <Prism /> : null}
       {kind === "pyramid" ? <Pyramid /> : null}
@@ -169,13 +175,13 @@ function Bars() {
   );
 }
 
-function Pie() {
+function Pie({ lang }: { lang: Lang }) {
   return (
     <>
       <circle cx="54" cy="44" r="30" className="grade-stroke" fill="none" />
       <path d="M54 44 L54 14 A30 30 0 0 1 84 44 Z" className="grade-stroke" fill="var(--accent)" />
       <text x="100" y="40" fontSize="7" className="grade-ink">90° = 25%</text>
-      <text x="100" y="55" fontSize="7" className="grade-ink">một phần tư</text>
+      <text x="100" y="55" fontSize="7" className="grade-ink">{pick(lang, "một phần tư", "one quarter")}</text>
     </>
   );
 }
@@ -239,15 +245,15 @@ function NumberLineFigure() {
   );
 }
 
-function RightTriangle() {
+function RightTriangle({ lang }: { lang: Lang }) {
   return (
     <>
       <polygon points="28,72 132,72 132,16" className="grade-stroke" fill="var(--accent-soft)" />
       <path d="M122 72 V62 H132" className="grade-stroke" fill="none" />
       <path d="M38 72 A18 18 0 0 1 43 58" className="grade-stroke" fill="none" />
-      <text x="136" y="46" fontSize="7" className="grade-ink">đối</text>
-      <text x="72" y="68" fontSize="7" className="grade-ink">kề</text>
-      <text x="76" y="32" fontSize="7" className="grade-ink">huyền</text>
+      <text x="136" y="46" fontSize="7" className="grade-ink">{pick(lang, "đối", "opp.")}</text>
+      <text x="72" y="68" fontSize="7" className="grade-ink">{pick(lang, "kề", "adj.")}</text>
+      <text x="76" y="32" fontSize="7" className="grade-ink">{pick(lang, "huyền", "hyp.")}</text>
     </>
   );
 }
@@ -272,15 +278,15 @@ function VectorPlane() {
   );
 }
 
-function ParallelLines() {
+function ParallelLines({ lang }: { lang: Lang }) {
   return (
     <>
       <line x1="18" y1="28" x2="142" y2="28" className="grade-stroke" />
       <line x1="18" y1="64" x2="142" y2="64" className="grade-stroke" />
       <line x1="74" y1="12" x2="74" y2="80" className="grade-ink" />
       <path d="M68 28 H74 V34 M68 64 H74 V70" className="grade-stroke" fill="none" />
-      <text x="102" y="22" fontSize="7" className="grade-ink">song song</text>
-      <text x="78" y="78" fontSize="7" className="grade-ink">vuông góc</text>
+      <text x="102" y="22" fontSize="7" className="grade-ink">{pick(lang, "song song", "parallel")}</text>
+      <text x="78" y="78" fontSize="7" className="grade-ink">{pick(lang, "vuông góc", "perpendicular")}</text>
     </>
   );
 }
@@ -305,15 +311,15 @@ function Clock() {
   );
 }
 
-function Calendar() {
+function Calendar({ lang }: { lang: Lang }) {
   return (
     <>
       <rect x="28" y="14" width="104" height="62" rx="3" className="grade-stroke" fill="none" />
       <path d="M28 30 H132" className="grade-stroke" />
-      <text x="55" y="26" fontSize="8" className="grade-ink">THÁNG 3</text>
+      <text x="55" y="26" fontSize="8" className="grade-ink">{pick(lang, "THÁNG 3", "MARCH")}</text>
       <circle cx="82" cy="51" r="11" className="grade-stroke" fill="var(--accent-soft)" />
       <text x="76" y="54" fontSize="8" className="grade-ink">10</text>
-      <text x="56" y="70" fontSize="7" className="grade-ink">31 ngày</text>
+      <text x="56" y="70" fontSize="7" className="grade-ink">{pick(lang, "31 ngày", "31 days")}</text>
     </>
   );
 }
@@ -350,11 +356,11 @@ function MultiplicationModel() {
   );
 }
 
-function MapScale() {
+function MapScale({ lang }: { lang: Lang }) {
   return (
     <>
-      <text x="20" y="17" fontSize="7" className="grade-ink">Bản đồ (cm)</text>
-      <text x="20" y="50" fontSize="7" className="grade-ink">Thực tế (km)</text>
+      <text x="20" y="17" fontSize="7" className="grade-ink">{pick(lang, "Bản đồ (cm)", "Map (cm)")}</text>
+      <text x="20" y="50" fontSize="7" className="grade-ink">{pick(lang, "Thực tế (km)", "Real (km)")}</text>
       {[0, 1, 2].map((part) => (
         <g key={part}>
           <rect x={20 + part * 36} y="22" width="36" height="12" className="grade-stroke" fill={part % 2 === 0 ? "var(--accent)" : "var(--accent-soft)"} />
@@ -363,7 +369,7 @@ function MapScale() {
       ))}
       <text x="132" y="32" fontSize="7" className="grade-ink">3 cm</text>
       <text x="132" y="65" fontSize="7" className="grade-ink">3 km</text>
-      <text x="66" y="82" fontSize="7" className="grade-ink">1 cm ứng với 1 km</text>
+      <text x="66" y="82" fontSize="7" className="grade-ink">{pick(lang, "1 cm ứng với 1 km", "1 cm = 1 km")}</text>
     </>
   );
 }
@@ -384,19 +390,19 @@ function MotionGraph() {
   );
 }
 
-function Proportion() {
+function Proportion({ lang }: { lang: Lang }) {
   return (
     <>
-      <text x="26" y="14" fontSize="7" className="grade-ink">Thuận</text>
-      <text x="102" y="14" fontSize="7" className="grade-ink">Nghịch</text>
+      <text x="26" y="14" fontSize="7" className="grade-ink">{pick(lang, "Thuận", "Direct")}</text>
+      <text x="102" y="14" fontSize="7" className="grade-ink">{pick(lang, "Nghịch", "Inverse")}</text>
       <line x1="18" y1="72" x2="76" y2="72" className="grade-stroke" />
       <line x1="22" y1="76" x2="22" y2="24" className="grade-stroke" />
       <line x1="86" y1="72" x2="148" y2="72" className="grade-stroke" />
       <line x1="90" y1="76" x2="90" y2="24" className="grade-stroke" />
       <polyline points="22,72 42,54 62,36" className="grade-ink" fill="none" />
       <path d="M94 30 C108 34 119 45 144 66" className="grade-ink" fill="none" />
-      <text x="36" y="83" fontSize="7" className="grade-ink">y/x không đổi</text>
-      <text x="102" y="83" fontSize="7" className="grade-ink">xy không đổi</text>
+      <text x="36" y="83" fontSize="7" className="grade-ink">{pick(lang, "y/x không đổi", "y/x constant")}</text>
+      <text x="102" y="83" fontSize="7" className="grade-ink">{pick(lang, "xy không đổi", "xy constant")}</text>
     </>
   );
 }
@@ -449,15 +455,15 @@ function IntegralArea() {
   );
 }
 
-function BasicShapes() {
+function BasicShapes({ lang }: { lang: Lang }) {
   return (
     <>
       <circle cx="30" cy="40" r="18" className="grade-stroke" fill="var(--accent-soft)" />
       <rect x="68" y="22" width="36" height="36" className="grade-stroke" fill="var(--accent)" />
       <polygon points="136,20 114,60 158,60" className="grade-stroke" fill="var(--accent-soft)" />
-      <text x="17" y="78" fontSize="7" className="grade-ink">Hình tròn</text>
-      <text x="70" y="78" fontSize="7" className="grade-ink">Hình vuông</text>
-      <text x="120" y="78" fontSize="7" className="grade-ink">Tam giác</text>
+      <text x="17" y="78" fontSize="7" className="grade-ink">{pick(lang, "Hình tròn", "Circle")}</text>
+      <text x="70" y="78" fontSize="7" className="grade-ink">{pick(lang, "Hình vuông", "Square")}</text>
+      <text x="120" y="78" fontSize="7" className="grade-ink">{pick(lang, "Tam giác", "Triangle")}</text>
     </>
   );
 }
@@ -495,7 +501,7 @@ function Parabola() {
   );
 }
 
-function Symmetry() {
+function Symmetry({ lang }: { lang: Lang }) {
   return (
     <>
       <line x1="20" y1="68" x2="142" y2="68" className="grade-stroke" />
@@ -506,7 +512,7 @@ function Symmetry() {
       <path d="M58 54 H102" className="grade-stroke" strokeDasharray="3 3" />
       <text x="42" y="48" fontSize="7" className="grade-ink">(-2,4)</text>
       <text x="103" y="48" fontSize="7" className="grade-ink">(2,4)</text>
-      <text x="82" y="16" fontSize="7" className="grade-ink">trục đối xứng</text>
+      <text x="82" y="16" fontSize="7" className="grade-ink">{pick(lang, "trục đối xứng", "axis of symmetry")}</text>
     </>
   );
 }
