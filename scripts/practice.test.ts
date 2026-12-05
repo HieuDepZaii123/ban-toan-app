@@ -34,6 +34,7 @@ for (let grade = 1; grade <= 9; grade += 1) {
   checkShape(rows, `lớp ${grade}`);
 }
 for (const grade of [10, 11, 12]) {
+  assert.equal(handPractice.filter(item => item.grade === grade).length, 4);
   const rows = questionsForGrade(grade);
   assert.equal(rows.length, 154, `lớp ${grade} có 4 câu viết tay và 150 câu sinh`);
   assert.ok(rows.every(item => item.grade === grade));

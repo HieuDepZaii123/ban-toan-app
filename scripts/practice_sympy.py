@@ -4,7 +4,7 @@ import sys
 
 import sympy as sp
 
-x, y = sp.symbols("x y")
+x, y, n = sp.symbols("x y n")
 ns = {
     "integrate": sp.integrate,
     "diff": sp.diff,
@@ -19,10 +19,10 @@ ns = {
     "pi": sp.pi,
     "Rational": sp.Rational,
     "x": x,
-    "n": sp.Symbol("n", integer=True, positive=True),
     "Intersection": sp.Intersection,
     "FiniteSet": sp.FiniteSet,
     "y": y,
+    "n": n,
     "expand": sp.expand,
     "limit": sp.limit,
     "oo": sp.oo,
