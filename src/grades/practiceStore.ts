@@ -16,6 +16,10 @@ export function gradePickKey(grade: number, id: string): string {
   return `${grade}:${id}`;
 }
 
+function quickId(id: string): string {
+  return /^l(?:10|11|12)-.+-\d+$/.test(id) ? `quick-${id}` : id;
+}
+
 export function parseGradeBag(raw: string | null): GradePracticeBag {
   if (!raw) return emptyGradeBag();
   try {
@@ -25,13 +29,17 @@ export function parseGradeBag(raw: string | null): GradePracticeBag {
     const picks: Record<string, number> = {};
     if (row.picks && typeof row.picks === "object") {
       for (const [key, value] of Object.entries(row.picks)) {
-        if (typeof value === "number" && value >= 0 && value <= 3) picks[key] = value;
+        if (typeof value === "number" && value >= 0 && value <= 3) {
+          picks[key] = value;
+          const migrated = key.replace(/^(10|11|12):(.+)$/, (_, grade: string, id: string) => `${grade}:${quickId(id)}`);
+          if (!Object.hasOwn(row.picks, migrated)) picks[migrated] = value;
+        }
       }
     }
     const at: Record<string, string> = {};
     if (row.at && typeof row.at === "object") {
       for (const [key, value] of Object.entries(row.at)) {
-        if (typeof value === "string") at[key] = value;
+        if (typeof value === "string") at[key] = ["10", "11", "12"].includes(key) ? quickId(value) : value;
       }
     }
     return { picks, at };
