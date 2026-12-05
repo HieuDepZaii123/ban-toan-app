@@ -35,8 +35,8 @@ export function solidSurface(kind: SolidKind, p: SolidParams): number {
   }
   if (kind === "cau") return 4 * Math.PI * p.a * p.a;
   if (kind === "lang") {
-    const hyp = Math.sqrt(p.a * p.a + p.b * p.b);
-    return p.a * p.b + p.b * p.h + p.a * p.h + hyp * Math.sqrt(hyp * hyp + p.b * p.b);
+    const perimeter = p.a + p.b + Math.hypot(p.a, p.b);
+    return p.a * p.b + p.h * perimeter;
   }
   if (kind === "chop") {
     const faceSlant = Math.sqrt(p.b * p.b + (p.a / 2) * (p.a / 2));
@@ -44,7 +44,7 @@ export function solidSurface(kind: SolidKind, p: SolidParams): number {
   }
   if (kind === "tu") return Math.sqrt(3) * p.a * p.a;
   if (kind === "lap") return 6 * p.a * p.a;
-  return p.a * p.b * p.h;
+  return 2 * (p.a * p.b + p.a * p.h + p.b * p.h);
 }
 
 /** Công thức đang dùng, số lấy từ thanh trượt. */

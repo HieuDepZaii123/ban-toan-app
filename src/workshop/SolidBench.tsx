@@ -227,6 +227,7 @@ function Bench({ title, view, setView, lessonStart }: { title: string; view: Vie
   }, [spin]);
 
   const lang = useLang();
+  const surface = solidSurface(view.kind, view.params).toLocaleString(lang, { maximumFractionDigits: 2, useGrouping: false }).replace(",", "{,}");
   const setKind = (kind: SolidKind) => setView({ ...view, kind });
   const setParam = (key: "a" | "b" | "h", value: number) => setView({ ...view, params: { ...view.params, [key]: value } });
 
@@ -281,7 +282,8 @@ function Bench({ title, view, setView, lessonStart }: { title: string; view: Vie
           <span>{view.params.h}</span>
         </label>
       ) : null}
-      <p><MathText text={lessonStart && (view.kind === "hop" || view.kind === "lap") ? `$V=${view.kind === "lap" ? view.params.a + "^3" : [view.params.a, view.params.b, view.params.h].join("\\times ")}=${solidVolume(view.kind, view.params)}\\,\\mathrm{cm}^3, S=${solidSurface(view.kind, view.params)}\\mathrm{cm}^2$` : `${solidFormula(view.kind, view.params)}, Surface: ${solidSurface(view.kind, view.params)}\\mathrm{cm}^2`} /></p>
+      <p><MathText text={lessonStart && (view.kind === "hop" || view.kind === "lap") ? `$V=${view.kind === "lap" ? view.params.a + "^3" : [view.params.a, view.params.b, view.params.h].join("\\times ")}=${solidVolume(view.kind, view.params)}\\,\\mathrm{cm}^3$` : solidFormula(view.kind, view.params)} /></p>
+      <p>{t(lang, "Diện tích toàn phần", "Total surface area")}: <MathText text={`$S=${surface}\\,\\mathrm{cm}^2$`} /></p>
     </section>
   );
 }
