@@ -26,6 +26,27 @@ export function solidVolume(kind: SolidKind, p: SolidParams): number {
   return p.a * p.b * p.h;
 }
 
+/** Diện tích bề mặt của khối sól. */
+export function solidSurface(kind: SolidKind, p: SolidParams): number {
+  if (kind === "tru") return 2 * Math.PI * p.a * p.a + 2 * Math.PI * p.a * p.b;
+  if (kind === "non") {
+    const slant = Math.sqrt(p.a * p.a + p.b * p.b);
+    return Math.PI * p.a * p.a + Math.PI * p.a * slant;
+  }
+  if (kind === "cau") return 4 * Math.PI * p.a * p.a;
+  if (kind === "lang") {
+    const hyp = Math.sqrt(p.a * p.a + p.b * p.b);
+    return p.a * p.b + p.b * p.h + p.a * p.h + hyp * Math.sqrt(hyp * hyp + p.b * p.b);
+  }
+  if (kind === "chop") {
+    const faceSlant = Math.sqrt(p.b * p.b + (p.a / 2) * (p.a / 2));
+    return p.a * p.a + 4 * (p.a * faceSlant / 2);
+  }
+  if (kind === "tu") return Math.sqrt(3) * p.a * p.a;
+  if (kind === "lap") return 6 * p.a * p.a;
+  return p.a * p.b * p.h;
+}
+
 /** Công thức đang dùng, số lấy từ thanh trượt. */
 function tex(body: string): string {
   return `$${body}$`;
