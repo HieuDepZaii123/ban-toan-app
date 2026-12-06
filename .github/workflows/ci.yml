@@ -80,6 +80,19 @@ jobs:
       - run: npm run test:content
       - run: npm run test:ui
       - run: npm run build
+
+  brand-seo:
+    name: Brand and SEO regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
         env:
           SEO_SITE_URL: https://seo-test.example
       - run: npm run test:seo
