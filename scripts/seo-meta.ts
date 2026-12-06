@@ -1,17 +1,13 @@
 export const SITE_TITLE = "Bàn Toán — Toán lớp 1–12, chuyên đề và lời giải";
 export const SITE_DESCRIPTION = "Không học thuộc công thức toán học, hãy hiểu nó. Toán lớp 1–12 với bài học có ví dụ, hình tương tác, bài luyện và lời giải từng bước.";
 
-export function resolveSeoSiteUrl(): URL | null {
-  const configured = process.env.SEO_SITE_URL ??
-    (process.env.VERCEL_PROJECT_PRODUCTION_URL
-      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-      : undefined);
-  if (!configured) {
-    if (process.env.VERCEL === "1") {
-      throw new Error("Set SEO_SITE_URL or VERCEL_PROJECT_PRODUCTION_URL to build canonical URLs.");
-    }
-    return null;
-  }
+export const PRODUCTION_SITE_URL = "https://ban-toan.app";
+
+export function resolveSeoSiteUrl(env: NodeJS.ProcessEnv = process.env): URL {
+  // Production must not inherit the former Vercel alias from stale environment settings.
+  const configured = env.VERCEL_ENV === "production"
+    ? PRODUCTION_SITE_URL
+    : env.SEO_SITE_URL?.trim() || PRODUCTION_SITE_URL;
   const parsed = new URL(configured);
   if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
     throw new Error("SEO_SITE_URL must use http or https.");
@@ -46,8 +42,7 @@ export function renderSeoHead({
 }): string {
   const canonical = siteUrl ? new URL(path, siteUrl).href : "";
   const imageUrl = siteUrl ? new URL("/icon-512.png", siteUrl).href : "";
-  // Chỉ có một URL cho mỗi trang (bản tiếng Anh là tuỳ chọn trong giao diện,
-  // không có URL riêng), nên khai báo hreflang="en" trỏ về trang tiếng Việt là sai.
+  // build-seo replaces these defaults with reciprocal links for translated routes.
   const hreflang = siteUrl
     ? [`<link rel="alternate" hreflang="vi" href="${escapeHtml(canonical)}" />`,
        `<link rel="alternate" hreflang="x-default" href="${escapeHtml(canonical)}" />`]
@@ -68,6 +63,7 @@ export function renderSeoHead({
     `<meta property="og:description" content="${escapeHtml(description)}" />`,
     canonical ? `<meta property="og:url" content="${escapeHtml(canonical)}" />` : "",
     imageUrl ? `<meta property="og:image" content="${escapeHtml(imageUrl)}" />` : "",
+    imageUrl ? '<meta property="og:image:alt" content="Logo Bàn Toán — biểu tượng compa" />' : "",
     canonical ? '<meta property="og:image:width" content="512" />' : "",
     canonical ? '<meta property="og:image:height" content="512" />' : "",
     `<meta name="twitter:card" content="summary" />`,

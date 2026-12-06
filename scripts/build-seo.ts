@@ -505,13 +505,13 @@ for (const page of pages) {
   if (page.path !== "/") await mkdir(dirname(file), { recursive: true });
   const english = page.path === "/en" || page.path.startsWith("/en/");
   const vi = page.path === "/en" ? "/" : english ? page.path.slice(3) : page.path;
-  const en = page.path === "/en" ? "/en" : english ? page.path : "/en" + page.path;
+  const en = page.path === "/" || page.path === "/en" ? "/en" : english ? page.path : "/en" + page.path;
   const paired = pages.some((candidate) => candidate.path === vi) && pages.some((candidate) => candidate.path === en);
   let html = pageHtml(page, template);
   if (paired) {
     if (english) {
       const head = renderSeoHead({ ...page, siteUrl });
-      html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${head}<style>body{max-width:48rem;margin:auto;padding:1.2rem;font:1.1rem/1.65 system-ui;color:#172e35}math{font-size:1.1em}li{margin:.4em 0}summary{cursor:pointer}a{color:#075d74}</style></head><body><nav><a href="${vi}" lang="vi">Tiếng Việt</a></nav><main>${page.body}</main></body></html>`
+      html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${head}<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png"><style>body{max-width:48rem;margin:auto;padding:1.2rem;font:1.1rem/1.65 system-ui;color:#172e35}math{font-size:1.1em}li{margin:.4em 0}summary{cursor:pointer}a{color:#075d74}</style></head><body><nav><a href="${vi}" lang="vi">Tiếng Việt</a></nav><main>${page.body}</main></body></html>`
         .replace('content="vi_VN"', 'content="en_US"')
         .replace(/<meta property="og:locale:alternate"[^>]*>/, '<meta property="og:locale:alternate" content="vi_VN" />');
     }

@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /api/
-Disallow: /tim-kiem
 Sitemap: __SEO_SITE_URL__/sitemap.xml
