@@ -4,6 +4,12 @@ import { Resvg } from "@resvg/resvg-js";
 import { JSDOM } from "jsdom";
 import { renderSeoHead, resolveSeoSiteUrl } from "./seo-meta.ts";
 
+assert.equal(resolveSeoSiteUrl({}).href, "https://ban-toan.app/");
+assert.equal(resolveSeoSiteUrl({ SEO_SITE_URL: " " }).href, "https://ban-toan.app/");
+assert.equal(resolveSeoSiteUrl({ VERCEL_ENV: "production", SEO_SITE_URL: "https://ban-toan.vercel.app" }).href, "https://ban-toan.app/");
+assert.equal(resolveSeoSiteUrl({ VERCEL_ENV: "preview", VERCEL_PROJECT_PRODUCTION_URL: "old.vercel.app" }).href, "https://ban-toan.app/");
+assert.equal(resolveSeoSiteUrl({ SEO_SITE_URL: "https://seo-test.example/path" }).href, "https://seo-test.example/");
+assert.throws(() => resolveSeoSiteUrl({ SEO_SITE_URL: "file:///tmp/site" }), /http or https/);
 const site = resolveSeoSiteUrl();
 assert.ok(site, "Build with SEO_SITE_URL before running test:seo");
 const read = (path: string) => readFileSync(new URL(`../dist/${path}`, import.meta.url), "utf8");
