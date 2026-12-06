@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, test } from "vitest";
+import styles from "../styles.css?raw";
 import { GradeWidgetView } from "./GradeWidgets.tsx";
 import { lop09 } from "../content/grades/lop09.ts";
 import { lop10 } from "../content/grades/lop10.ts";
@@ -161,4 +162,23 @@ test("the square-area diagram uses square dimensions for the (a+b)^2 identity", 
   const { container } = render(<GradeFigure kind="area-model" />);
   const outer = container.querySelector("rect.grade-stroke");
   expect(outer?.getAttribute("width")).toBe(outer?.getAttribute("height"));
+});
+
+
+test("parabola vertex coincides with the coordinate origin", () => {
+  const { container } = render(<GradeFigure kind="parabola" />);
+  const curve = container.querySelector("polyline")!;
+  const points = curve.getAttribute("points")!.split(" ").map(p => p.split(",").map(Number) as [number, number]);
+  expect(points[8]).toEqual([80, 66]);
+  expect(points.every(([x, y]) => y <= 66 && Math.abs(y - (66 - 3 * ((x - 80) / 14) ** 2)) < 1e-9)).toBe(true);
+  expect(curve).toHaveAttribute("fill", "none");
+});
+
+test("accent fill respects explicitly unfilled SVG shapes", () => {
+  const style = document.createElement("style");
+  style.textContent = styles;
+  document.head.append(style);
+  const { container } = render(<GradeFigure kind="parabola" />);
+  expect(getComputedStyle(container.querySelector("polyline")!).fill).not.toBe("var(--accent)");
+  style.remove();
 });
