@@ -1,6 +1,6 @@
 /** Số liệu khối trong xưởng. Slider nào hiện thì phải vào công thức và hình. */
 
-export type SolidKind = "tru" | "non" | "cau" | "lang" | "chop" | "tu" | "hop" | "lap";
+export type SolidKind = "tru" | "non" | "cau" | "lang" | "chop" | "tu" | "hop" | "lap" | "prism";
 
 export type SolidParams = { a: number; b: number; h: number };
 
@@ -13,6 +13,7 @@ export const SOLID_LABEL: Record<SolidKind, string> = {
   tu: "Tứ diện",
   hop: "Hộp",
   lap: "Lập phương",
+  prism: "Hình cơ cấu",
 };
 
 export function solidVolume(kind: SolidKind, p: SolidParams): number {
@@ -23,6 +24,7 @@ export function solidVolume(kind: SolidKind, p: SolidParams): number {
   if (kind === "chop") return (p.a * p.a * p.b) / 3;
   if (kind === "tu") return (p.a ** 3 * Math.SQRT2) / 12;
   if (kind === "lap") return p.a * p.a * p.a;
+  if (kind === "prism") return p.a * p.b * p.h;
   return p.a * p.b * p.h;
 }
 
@@ -44,6 +46,7 @@ export function solidSurface(kind: SolidKind, p: SolidParams): number {
   }
   if (kind === "tu") return Math.sqrt(3) * p.a * p.a;
   if (kind === "lap") return 6 * p.a * p.a;
+  if (kind === "prism") return 2 * (p.a * p.b + p.a * p.h + p.b * p.h);
   return p.a * p.b * p.h;
 }
 
@@ -64,15 +67,16 @@ export function solidFormula(kind: SolidKind, p: SolidParams): string {
   if (kind === "chop") return `Chóp: diện tích đáy ${tex(`S=${trim(p.a * p.a)}`)}, thể tích ${tex(`V=${v}`)}. Không lấy $S$ làm $V$.`;
   if (kind === "tu") return `Tứ diện đều: sáu cạnh cùng ${tex(`a=${a}`)}. ${tex(`V=\\dfrac{a^{3}\\sqrt{2}}{12}\\approx ${v}`)}.`;
   if (kind === "lap") return `Lập phương: ${tex(`V=${a}^{3}=${v}`)}. Đường chéo không gian ${tex(`d=${a}\\sqrt{3}`)}.`;
+  if (kind === "prism") return `Hình cơ cấu chữ nhật: ${tex(`V=${a}\\cdot ${b}\\cdot ${h}=${v}`)}.`;
   return `Hộp: ${tex(`V=${a}\\cdot ${b}\\cdot ${h}=${v}`)}.`;
 }
 
 export function usesB(kind: SolidKind): boolean {
-  return kind !== "cau" && kind !== "tu" && kind !== "lap";
+  return kind !== "cau" && kind !== "tu" && kind !== "lap" && kind !== "prism";
 }
 
 export function usesH(kind: SolidKind): boolean {
-  return kind === "lang" || kind === "hop";
+  return kind === "lang" || kind === "hop" || kind === "prism";
 }
 
 function trim(n: number): string {
@@ -89,6 +93,7 @@ export function solidMesh(kind: SolidKind, p: SolidParams): { verts: Pt3[]; edge
   if (kind === "chop") return pyramidMesh(p.a, p.b);
   if (kind === "lang") return prismMesh(p.a, p.b, p.h);
   if (kind === "lap") return boxMesh(p.a, p.a, p.a);
+  if (kind === "prism") return boxMesh(p.a, p.b, p.h);
   return boxMesh(p.a, p.b, p.h);
 }
 
