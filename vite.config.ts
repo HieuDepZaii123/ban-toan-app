@@ -67,7 +67,7 @@ export default defineConfig({
           "**/chunk-[A-Z0-9][A-Z0-9][A-Z0-9][A-Z0-9][A-Z0-9][A-Z0-9][A-Z0-9][A-Z0-9]-*.js",
         ],
         navigateFallback: "index.html",
-        navigateFallbackDenylist: [/^\/api\//],
+        navigateFallbackDenylist: [/^\/api\//, /^\/en(?:\/|$|\?)/],
         runtimeCaching: [
           {
             urlPattern: /\/assets\/.*\.js$/i,
