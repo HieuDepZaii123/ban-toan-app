@@ -7,6 +7,7 @@ vi.mock("../ui/useLang.ts", () => ({ useLang: () => "en" }));
 vi.mock("./photo.ts", async (importOriginal) => ({
   ...await importOriginal<typeof import("./photo.ts")>(),
   toCanvas: () => document.createElement("canvas"),
+  renderCrop: () => null,
 }));
 
 const originalDevices = Object.getOwnPropertyDescriptor(navigator, "mediaDevices");
@@ -73,6 +74,34 @@ describe("camera lifecycle", () => {
     fireEvent.click(await screen.findByRole("button", { name: "Switch" }));
     await act(async () => { resolve(); });
     expect((await screen.findByRole("button", { name: "Light" })).getAttribute("aria-pressed")).toBe("false");
+  });
+  test("toggles torch on and off", async () => {
+    const rear = media();
+    devices(vi.fn().mockResolvedValue(rear.stream));
+    studio();
+    const light = await screen.findByRole("button", { name: "Light" });
+    fireEvent.click(light);
+    await waitFor(() => expect(light.getAttribute("aria-pressed")).toBe("true"));
+    fireEvent.click(light);
+    await waitFor(() => expect(light.getAttribute("aria-pressed")).toBe("false"));
+    expect(rear.track.applyConstraints).toHaveBeenLastCalledWith({ advanced: [{ torch: false }] });
+  });
+  test("cancels pending capture on unmount", async () => {
+    const rear = media();
+    devices(vi.fn().mockResolvedValue(rear.stream));
+    const view = studio();
+    await screen.findByRole("button", { name: "Light" });
+    const video = screen.getByLabelText("Camera viewfinder");
+    Object.defineProperties(video, { videoWidth: { value: 640 }, videoHeight: { value: 480 } });
+    fireEvent.loadedData(video);
+    vi.useFakeTimers();
+    try {
+      fireEvent.click(screen.getByRole("button", { name: "Take photo" }));
+      expect((screen.getByRole("button", { name: "Take photo" }) as HTMLButtonElement).disabled).toBe(true);
+      view.unmount();
+      expect(vi.getTimerCount()).toBe(0);
+      expect(rear.track.stop).toHaveBeenCalledTimes(1);
+    } finally { vi.useRealTimers(); }
   });
   test("stops a stream returned after unmount", async () => {
     const late = media();
