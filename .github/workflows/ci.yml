@@ -98,3 +98,15 @@ jobs:
       - run: npm run test:seo
         env:
           SEO_SITE_URL: https://seo-test.example
+
+  dependency-audit:
+    name: Dependency security audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm audit --audit-level=high
