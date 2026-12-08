@@ -110,3 +110,19 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm audit --audit-level=high
+
+  audit-repair-preview:
+    name: Preview compatible dependency repairs
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: cp package-lock.json /tmp/lock-before.json
+      - run: npm audit fix --package-lock-only --ignore-scripts
+        continue-on-error: true
+      - run: |
+          node -e 'const a=require("/tmp/lock-before.json").packages,b=require("./package-lock.json").packages; for(const k of new Set([...Object.keys(a),...Object.keys(b)])) if(JSON.stringify(a[k])!==JSON.stringify(b[k])) console.log("LOCK_DELTA "+JSON.stringify([k,b[k]??null]))'
+      - run: npm audit --audit-level=high
