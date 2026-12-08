@@ -13,7 +13,14 @@ assert.throws(() => resolveSeoSiteUrl({ SEO_SITE_URL: "file:///tmp/site" }), /ht
 const site = resolveSeoSiteUrl();
 assert.ok(site, "Build with SEO_SITE_URL before running test:seo");
 const read = (path: string) => readFileSync(new URL(`../dist/${path}`, import.meta.url), "utf8");
-const doc = (path: string) => new JSDOM(read(path)).window.document;
+const documents = new Map<string, Document>();
+const doc = (path: string) => {
+  const cached = documents.get(path);
+  if (cached) return cached;
+  const document = new JSDOM(read(path)).window.document;
+  documents.set(path, document);
+  return document;
+};
 const home = doc("index.html");
 const english = doc("en/index.html");
 const search = doc("tim-kiem/index.html");
@@ -65,6 +72,11 @@ for (const size of [180, 192, 512]) {
   assert.equal(png.readUInt32BE(16), size);
   assert.equal(png.readUInt32BE(20), size);
 }
+const maskable = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#0e6b5e"/><g transform="translate(12 12) scale(.625)">${artwork}</g></svg>`;
+const maskablePng = readFileSync(new URL("../dist/icon-maskable-512.png", import.meta.url));
+assert.equal(maskablePng.readUInt32BE(16), 512);
+assert.equal(maskablePng.readUInt32BE(20), 512);
+assert.deepEqual(maskablePng, new Resvg(maskable, { fitTo: { mode: "width", value: 512 } }).render().asPng());
 const manifest = JSON.parse(read("manifest.webmanifest"));
 assert.equal(manifest.name, "Bàn Toán");
 assert.ok(manifest.icons.some((icon: { src: string; purpose: string }) => icon.purpose === "maskable" && icon.src === "icon-maskable-512.png"));
