@@ -36,6 +36,25 @@ const locations = [...sitemap.querySelectorAll("loc")].map((el) => el.textConten
 assert.ok(locations.includes(site.href));
 assert.ok(!locations.includes(new URL("/tim-kiem", site).href));
 assert.ok(locations.every((url) => new URL(url).origin === site.origin));
+
+// Verify every indexable page, not only the two homepages.
+const indexed = new Set(locations);
+assert.equal(indexed.size, locations.length, "Duplicate sitemap URLs");
+for (const href of locations) {
+  const path = new URL(href).pathname;
+  const page = doc(path === "/" ? "index.html" : path.replace(/^\//, "").replace(/\/$/, "") + "/index.html");
+  assert.equal(page.querySelectorAll('link[rel="canonical"]').length, 1, href);
+  assert.equal(page.querySelector('link[rel="canonical"]')?.getAttribute("href"), href);
+  assert.ok(!/\bnoindex\b/i.test(page.querySelector('meta[name="robots"]')?.getAttribute("content") ?? ""), href);
+  for (const alternate of page.querySelectorAll('link[rel="alternate"][hreflang]')) {
+    const target = alternate.getAttribute("href") ?? "";
+    assert.ok(indexed.has(target), `Non-indexable hreflang target: ${href} -> ${target}`);
+    const targetPath = new URL(target).pathname;
+    const targetPage = doc(targetPath === "/" ? "index.html" : targetPath.replace(/^\//, "").replace(/\/$/, "") + "/index.html");
+    assert.ok([...targetPage.querySelectorAll('link[rel="alternate"][hreflang]')].some(link => link.getAttribute("href") === href), `Missing reciprocal hreflang: ${href} -> ${target}`);
+  }
+}
+
 const escaped = new JSDOM(`<head>${renderSeoHead({ title: '<script>alert("x")</script>', description: '"<&', path: "/", siteUrl: site })}</head>`).window.document;
 assert.equal(escaped.querySelector("title")?.textContent, '<script>alert("x")</script>');
 assert.equal(escaped.querySelector("script"), null);
