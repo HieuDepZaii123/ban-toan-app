@@ -592,13 +592,13 @@ function Cone() {
 function Trapezoid() {
   return (
     <>
-      <!-- Lower base (longer) -->
+      {/* Lower base (longer) */}
       <line x1="20" y1="70" x2="140" y2="70" className="grade-stroke" />
-      <!-- Upper base (shorter) -->
+      {/* Upper base (shorter) */}
       <line x1="50" y1="40" x2="110" y2="40" className="grade-stroke" />
-      <!-- Left leg -->
+      {/* Left leg */}
       <line x1="20" y1="70" x2="50" y2="40" className="grade-stroke" />
-      <!-- Right leg -->
+      {/* Right leg */}
       <line x1="140" y1="70" x2="110" y2="40" className="grade-stroke" />
     </>
   );
