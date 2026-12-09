@@ -10,7 +10,19 @@ export type FigureKind =
   | "pyramid"    // hình chóp
   | "sphere"     // cầu tròn
   | "cylinder"   // hình trụ
-  | "cone";      // hìnhCone
+  | "cone"       // hình nón
+  | "cone-truncated" // hình nón chóp (truncated cone)
+  | "pyramid-truncated" // lăng trụ chóp截断 (truncated pyramid)
+  | "graph-quadratic" // đồ thị hàm bậc hai (quadratic graph)
+  | "graph-exponential" // đồ thị hàm mũ (exponential graph)
+  | "graph-absolute"  // đồ thị hàm giá trị tuyệt đối (absolute value graph)
+  | "word-problem"   // bài tập ngữ cảnh (word problem)
+  | "proof-step"     // bước chứng minh (proof step)
+  | "inequality"     // không đẳng thức (inequality)
+  | "sequence"       // cấp số lượng (sequence)
+  | "logic"          // bài toán lý/logic
+  | "statistics"     // thống kê (statistics)
+  | "trapezoid"      // hình thang (trapezoid)
 
 export type GradeCheck = { expr: string; expect: string };
 
