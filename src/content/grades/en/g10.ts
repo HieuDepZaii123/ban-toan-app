@@ -346,7 +346,7 @@ export const g10En: Record<string, LessonEn> = {
       [R`How many $3$-digit passwords with distinct digits can be made from the five digits $1, 2, 3, 4, 5$?`, R`There are $60$ passwords.`, R`Permutations use every object in order. Arrangements use only some of them and still count order.`],
       [R`Choose a leader and then a deputy from $5$ students. How many ways are there?`, R`There are $20$ ways.`, R`The two roles are different, so order counts. Choose the leader first, then the deputy from those remaining.`],
       [R`Compute $3!$.`, R`The number of permutations is $6$.`, R`Three distinct objects can be arranged in $3\cdot 2\cdot 1$ ways.`],
-      [R`Nam counts the ways to line up $4$ pupils as $4^2=16$. Where is the mistake?`, R`It should be a permutation: $4!=24$.`, R`Each pupil stands in only one position, so the number of ways is $4\cdot3\cdot2\cdot1=24$.`, [], [R`It should be $4+4=8$.`, R`It should be a permutation: $4!=24$.`, R`There is no mistake, because each position has $4$ choices.`]],
+      [R`Nam counts the ways to line up $4$ pupils as $4^2=16$. Where is the mistake?`, R`It should be a permutation: $4!=24$.`, R`Each pupil stands in only one position, so the number of ways is $4\cdot3\cdot2\cdot1=24$.`, ["Once one pupil is at the front, who can still take the second position?", "Draw a box for each position and write how many choices remain in each box."], [R`It should be $4+4=8$.`, R`It should be a permutation: $4!=24$.`, R`There is no mistake, because each position has $4$ choices.`]],
     ],
   },
   "to-hop-bai": {

@@ -271,8 +271,9 @@ function DrillBlock({ drill, index, lang, speech, correct, onCorrect }: { drill:
   const [open, setOpen] = useState(false);
   const [hints, setHints] = useState(0);
   const [note, setNote] = useState("");
-  const hintList = drill.hints ?? ((drill.stars ?? 0) >= 2 && drill.why
-    ? [t(lang, "Gạch dưới dữ kiện và điều cần tìm, rồi nhìn lại ví dụ của bài để chọn cùng cách làm.", "Underline the given data and what you must find, then look back at the example of the lesson and pick the same method."), drill.why]
+  const hintList = drill.hints?.length ? drill.hints : ((drill.stars ?? 0) >= 2
+    ? [t(lang, "Gạch dưới dữ kiện và điều cần tìm, rồi nhìn lại ví dụ của bài để chọn cùng cách làm.", "Underline the given data and what you must find, then look back at the example of the lesson and pick the same method."),
+       t(lang, "Đối chiếu bước vừa làm với điều kiện của đề trước khi chọn đáp án.", "Check your last step against the conditions in the question before choosing your answer.")]
     : undefined);
   return (
     <div className="fitem">
