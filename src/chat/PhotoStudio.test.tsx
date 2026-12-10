@@ -13,7 +13,7 @@ vi.mock("./photo.ts", async (importOriginal) => ({
 const originalDevices = Object.getOwnPropertyDescriptor(navigator, "mediaDevices");
 const originalHidden = Object.getOwnPropertyDescriptor(document, "hidden");
 function media(torch = true) {
-  const track = { stop: vi.fn(), getCapabilities: () => ({ torch }), applyConstraints: vi.fn(async (_constraints: MediaTrackConstraints) => {}) };
+  const track = Object.assign(new EventTarget(), { stop: vi.fn(), getCapabilities: () => ({ torch }), applyConstraints: vi.fn(async (_constraints: MediaTrackConstraints) => {}) });
   const stream = { getTracks: () => [track], getVideoTracks: () => [track] } as unknown as MediaStream;
   return { track, stream };
 }
@@ -113,6 +113,41 @@ describe("camera lifecycle", () => {
     view.unmount();
     await act(async () => { resolve(late.stream); });
     expect(late.track.stop).toHaveBeenCalledTimes(1);
+  });
+  test("reports torch failure without changing the pressed state", async () => {
+    const rear = media();
+    rear.track.applyConstraints.mockRejectedValueOnce(new Error("unsupported"));
+    devices(vi.fn().mockResolvedValue(rear.stream));
+    studio();
+    const light = await screen.findByRole("button", { name: "Light" });
+    fireEvent.click(light);
+    expect(await screen.findByText("Could not change the camera light.")).toBeTruthy();
+    expect(light.getAttribute("aria-pressed")).toBe("false");
+  });
+  test("releases interrupted camera and offers the library", async () => {
+    const rear = media();
+    devices(vi.fn().mockResolvedValue(rear.stream));
+    studio();
+    await screen.findByRole("button", { name: "Light" });
+    act(() => { rear.track.dispatchEvent(new Event("ended")); });
+    expect(await screen.findByText("Choose a saved picture")).toBeTruthy();
+    expect(rear.track.stop).toHaveBeenCalledTimes(1);
+  });
+  test("reopens camera after returning to the page", async () => {
+    const rear = media(), resumed = media();
+    const get = vi.fn().mockResolvedValueOnce(rear.stream).mockResolvedValueOnce(resumed.stream);
+    devices(get);
+    const view = studio();
+    await screen.findByRole("button", { name: "Light" });
+    Object.defineProperty(document, "hidden", { configurable: true, value: true });
+    fireEvent(document, new Event("visibilitychange"));
+    await waitFor(() => expect(rear.track.stop).toHaveBeenCalledTimes(1));
+    Object.defineProperty(document, "hidden", { configurable: true, value: false });
+    fireEvent(document, new Event("visibilitychange"));
+    await screen.findByRole("button", { name: "Light" });
+    expect(get).toHaveBeenCalledTimes(2);
+    view.unmount();
+    expect(resumed.track.stop).toHaveBeenCalledTimes(1);
   });
   test("releases camera when the page is hidden", async () => {
     const rear = media();
