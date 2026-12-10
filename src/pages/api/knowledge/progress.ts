@@ -1,11 +1,11 @@
-import { loadKnowledgeEn } from "../../../content/i18n/load";
-
+import type { ApiResponse, QueryRequest } from "../types.ts";
 // In-memory store for progress (would be database in production)
-const progressStore: Record<string, { completed: string[]; lastAccessed: number }> = {};
+const progressStore: Record<string, { completed: string[]; lastAccessed: number }> = Object.create(null);
 
-export default function handler(req, res) {
+export default function handler(req: QueryRequest, res: ApiResponse) {
   const { topic, userId, action } = req.query;
   
+  if (!userId) return res.status(400).json({ error: "Missing userId" });
   if (action === "record") {
     if (!progressStore[userId]) {
       progressStore[userId] = { completed: [], lastAccessed: Date.now() };

@@ -16,6 +16,7 @@ export const linearAlgebraStudies: Study[] = [
     block: R`Cần $k$ hữu hạn; ở đây xét $k>0$ để diện tích không đổi dấu.`,
     blockEn: R`Need finite $k$; here consider $k>0$ so area sign does not flip.`,
     preset: { k: 1 },
+    controls: ["k"],
     guesses: [
       { id: "linear", vi: R`Diện tích nhân với $k$.`, en: R`Area scales by $k$.` },
       { id: "square", vi: R`Diện tích nhân với $k^2$.`, en: R`Area scales by $k^2$.` },
@@ -54,6 +55,7 @@ export const linearAlgebraStudies: Study[] = [
     block: R`Ma trận tam giác trên có giá trị riêng trên đường chéo.`,
     blockEn: R`An upper triangular matrix has eigenvalues on its diagonal.`,
     preset: { t: 0 },
+    controls: ["t"],
     guesses: [
       { id: "t", vi: R`Tổng giá trị riêng bằng $4+t$.`, en: R`Eigenvalue sum is $4+t$.` },
       { id: "trace", vi: R`Tổng giá trị riêng bằng vết $4$, không phụ thuộc $t$.`, en: R`Eigenvalue sum equals trace $4$, independent of $t$.` },
@@ -70,8 +72,13 @@ export const linearAlgebraStudies: Study[] = [
     plotY: "sum",
     measure: (params) => {
       const t = num(params, "t");
-      const l1 = 1;
-      const l2 = 3;
+      // Giá trị riêng của [[1, t], [0, 3]]: nghiệm của λ² − (a + d)λ + (ad − bc) = 0, tính từ các phần tử.
+      const [a, b, c, d] = [1, t, 0, 3];
+      const trace = a + d;
+      const det = a * d - b * c;
+      const root = Math.sqrt(trace * trace - 4 * det);
+      const l1 = (trace - root) / 2;
+      const l2 = (trace + root) / 2;
       return { t, l1, l2, sum: l1 + l2 };
     },
     formula: () => 4,

@@ -55,7 +55,7 @@ export function Graph({ draw, label }: { draw: Draw; label: string }) {
   };
 
   // Touch-friendly: detect if we're on a touch device
-  const isTouchDevice = "ontouchstart" in window || navigator.maxTouchPoints > 0;
+  const isTouchDevice = typeof window !== "undefined" && ("ontouchstart" in window || navigator.maxTouchPoints > 0);
 
   return <div style={{ position: "relative", width: "100%", height: "100%" }}>
     <canvas
@@ -63,13 +63,11 @@ export function Graph({ draw, label }: { draw: Draw; label: string }) {
       className="graph"
       role="img"
       aria-label={label}
-      // Make canvas interactable on touch devices
-      onPointerDown={isTouchDevice ? (e: PointerEvent) => e.stopPropagation() : undefined}
     />
     {isTouchDevice ? (
       // On touch devices, show a hint about dragging
       <p className="absolute text-sm text-gray-500 select-none pointer-events-none bottom-2 left-1/2 -translate-x-1/2">
-        {t(lang, "Vuốt/dragging supported", "Swipe/drag supported")}
+        {lang === "en" ? "Swipe/drag supported" : "Hỗ trợ vuốt và kéo"}
       </p>
     ) : null}
     <button type="button" style={{ position: "absolute", right: 4, top: 4 }}

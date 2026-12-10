@@ -14,6 +14,7 @@ Menu chia năm nhóm, đúng như `src/ui/navLinks.ts`.
 - **Chuyên đề** (`/`, `/t/<id>`): mười bốn tờ THPT. Xem [Mười bốn tờ chuyên đề](#mười-bốn-tờ-chuyên-đề).
 - **Lớp 1–12** (`/kien-thuc`, `/kien-thuc/<lớp>`): bài học theo từng lớp, mỗi bài có ví dụ giải từng bước và câu luyện.
 - **Công thức** (`/so-cong-thuc`): sổ công thức theo nhóm.
+- **Toán đại học** (`/dai-hoc`): đại số tuyến tính, giải tích và xác suất với bài khởi động có lời giải.
 - **Phương pháp giải** (`/phuong-phap`): cách giải theo dạng, có phép kiểm SymPy.
 - **Tài liệu ôn tập** (`/tai-lieu`): gói ôn theo chủ đề, xuất ra PDF hoặc Word.
 - **Khoa học** (`/khoa-hoc`): lập trình toán, ứng dụng dữ liệu, đề trường chuyên, vật lý toán.

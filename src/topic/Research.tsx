@@ -3,10 +3,11 @@ import { lessonBounds } from "../research/bounds.ts";
 import { STUDY_ROWS, studyDone } from "../research/done.ts";
 import { studiesFor } from "../research/index.ts";
 import type { Study } from "../research/types.ts";
-import { readParams, saveStudy, stageParams, studyKey, useSlice, type StudyLog } from "../lib/store.ts";
+import { readParams, saveStudy, stageParams, studyKey, useSlice, writeParams, type StudyLog } from "../lib/store.ts";
 import { t } from "../lib/text.ts";
 import { fmt } from "../lib/format.ts";
 import { MathText } from "../ui/MathText.tsx";
+import { Slider } from "../ui/Slider.tsx";
 import { useLang } from "../ui/useLang.ts";
 import { useRoute } from "../lib/useRoute.ts";
 import { StudyPlot } from "./StudyPlot.tsx";
@@ -182,6 +183,7 @@ function StudyDesk({ topicId, study, Lab }: { topicId: string; study: Study; Lab
           ) : (
             <div className="graph-wrap skeleton" aria-hidden="true" />
           )}
+          <StudyControls topicId={topicId} study={study} params={params} />
           <div className="practice-nav">
             <button type="button" className="study-ghi" onClick={record}>
               {t(lang, "Ghi", "Record")}
@@ -289,5 +291,31 @@ function StudyDesk({ topicId, study, Lab }: { topicId: string; study: Study; Lab
         </section>
       </div>
     </section>
+  );
+}
+
+/** Thanh trượt cho các tham số bài nghiên cứu khai báo trong `controls`; ghi thẳng vào params của chủ đề. */
+function StudyControls({ topicId, study, params }: { topicId: string; study: Study; params: Record<string, number> | undefined }) {
+  const range = lessonBounds[topicId]?.range;
+  if (!study.controls || !range) return null;
+  const current = { ...study.preset, ...params };
+  return (
+    <div className="study-controls">
+      {study.controls.map((key) => {
+        const bounds = range[key];
+        if (!bounds) return null;
+        return (
+          <Slider
+            key={key}
+            label={key}
+            min={bounds[0]}
+            max={bounds[1]}
+            step={bounds[2]}
+            value={current[key] ?? bounds[0]}
+            onChange={(next) => writeParams(topicId, { ...current, [key]: next })}
+          />
+        );
+      })}
+    </div>
   );
 }

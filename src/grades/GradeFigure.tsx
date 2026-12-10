@@ -37,6 +37,17 @@ const LABEL: Record<FigureKind, string> = {
   cylinder: "Hình trụ",
   cone: "Một hình nón",
   "trapezoid": "Hình thang",
+  "cone-truncated": "Hình nón cụt",
+  "pyramid-truncated": "Hình chóp cụt",
+  "graph-quadratic": "Đồ thị hàm bậc hai",
+  "graph-exponential": "Đồ thị hàm mũ",
+  "graph-absolute": "Đồ thị hàm giá trị tuyệt đối",
+  "word-problem": "Bài toán có lời văn",
+  "proof-step": "Bước chứng minh",
+  "inequality": "Bất đẳng thức",
+  "sequence": "Dãy số",
+  "logic": "Lập luận logic",
+  "statistics": "Thống kê",
 };
 
 const LABEL_EN: Record<FigureKind, string> = {
@@ -76,6 +87,17 @@ const LABEL_EN: Record<FigureKind, string> = {
   cylinder: "A cylinder",
   cone: "A cone",
   "trapezoid": "A trapezoid",
+  "cone-truncated": "Truncated cone",
+  "pyramid-truncated": "Truncated pyramid",
+  "graph-quadratic": "Quadratic graph",
+  "graph-exponential": "Exponential graph",
+  "graph-absolute": "Absolute value graph",
+  "word-problem": "Word problem",
+  "proof-step": "Proof step",
+  "inequality": "Inequality",
+  "sequence": "Sequence",
+  "logic": "Logic",
+  "statistics": "Statistics",
 };
 
 type Lang = "vi" | "en";
@@ -592,13 +614,13 @@ function Cone() {
 function Trapezoid() {
   return (
     <>
-      <!-- Lower base (longer) -->
+      {/* Lower base (longer) */}
       <line x1="20" y1="70" x2="140" y2="70" className="grade-stroke" />
-      <!-- Upper base (shorter) -->
+      {/* Upper base (shorter) */}
       <line x1="50" y1="40" x2="110" y2="40" className="grade-stroke" />
-      <!-- Left leg -->
+      {/* Left leg */}
       <line x1="20" y1="70" x2="50" y2="40" className="grade-stroke" />
-      <!-- Right leg -->
+      {/* Right leg */}
       <line x1="140" y1="70" x2="110" y2="40" className="grade-stroke" />
     </>
   );

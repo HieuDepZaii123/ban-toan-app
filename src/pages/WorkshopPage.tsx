@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Activity, useEffect, useState } from "react";
 import { t } from "../lib/text.ts";
 import { PageFrame } from "../ui/PageFrame.tsx";
 import { useLang } from "../ui/useLang.ts";
@@ -22,7 +22,8 @@ export function WorkshopPage() {
         <button type="button" role="tab" aria-selected={tab === "phang"} onClick={() => setTab("phang")}>{t(lang, "Mặt phẳng", "Plane")}</button>
         <button type="button" role="tab" aria-selected={tab === "khoi"} onClick={() => setTab("khoi")}>{t(lang, "Khối", "Solids")}</button>
       </div>
-      {tab === "phang" ? <PlaneShop /> : <><SolidBench /><SolidConstruct /></>}
+      <Activity mode={tab === "phang" ? "visible" : "hidden"}><div><PlaneShop /></div></Activity>
+      <Activity mode={tab === "khoi" ? "visible" : "hidden"}><div><SolidBench /><SolidConstruct /></div></Activity>
     </PageFrame>
   );
 }

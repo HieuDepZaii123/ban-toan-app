@@ -121,6 +121,23 @@ function CameraStage({ onShot, onLibrary, onClose }: {
   const [track, setTrack] = useState<MediaStreamTrack | null>(null);
   const [torch, setTorch] = useState(false);
   const [flash, setFlash] = useState(false);
+  const shotTimer = useRef<number | null>(null);
+  const torchPending = useRef(false);
+  const generation = useRef(0);
+  const [active, setActive] = useState(() => !document.hidden);
+
+  useEffect(() => {
+    const visibility = () => setActive(!document.hidden);
+    const hide = () => setActive(false);
+    document.addEventListener("visibilitychange", visibility);
+    window.addEventListener("pagehide", hide);
+    window.addEventListener("pageshow", visibility);
+    return () => {
+      document.removeEventListener("visibilitychange", visibility);
+      window.removeEventListener("pagehide", hide);
+      window.removeEventListener("pageshow", visibility);
+    };
+  }, []);
   const view = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ width: 0, height: 0 });
   const frame = useFit(view, size.width, size.height, 0);
@@ -128,8 +145,11 @@ function CameraStage({ onShot, onLibrary, onClose }: {
   useEffect(() => {
     let live = true;
     let media: MediaStream | null = null;
-    navigator.mediaDevices
-      .getUserMedia({ video: { facingMode: { ideal: facing }, width: { ideal: 2560 }, height: { ideal: 1440 } }, audio: false })
+    const devices = navigator.mediaDevices;
+    if (!active) return;
+    setFailed("");
+    if (!devices?.getUserMedia) { setFailed("none"); return; }
+    void Promise.resolve().then(() => devices.getUserMedia({ video: { facingMode: { ideal: facing }, width: { ideal: 2560 }, height: { ideal: 1440 } }, audio: false }))
       .then((stream) => {
         if (!live) return stream.getTracks().forEach((item) => item.stop());
         media = stream;
@@ -139,7 +159,7 @@ function CameraStage({ onShot, onLibrary, onClose }: {
           void el.play().catch(() => { /* muted inline video may autoplay; a refusal just leaves the first frame */ });
         }
         setTrack(stream.getVideoTracks()[0] ?? null);
-        void navigator.mediaDevices.enumerateDevices()
+        void Promise.resolve().then(() => devices.enumerateDevices())
           .then((list) => { if (live) setCameras(list.filter((item) => item.kind === "videoinput").length); })
           .catch(() => {});
       })
@@ -150,32 +170,44 @@ function CameraStage({ onShot, onLibrary, onClose }: {
       });
     return () => {
       live = false;
+      generation.current += 1;
+      torchPending.current = false;
+      if (shotTimer.current !== null) window.clearTimeout(shotTimer.current);
+      shotTimer.current = null;
+      setFlash(false);
+      if (video.current?.srcObject === media && video.current) video.current.srcObject = null;
       media?.getTracks().forEach((item) => item.stop());
       setReady(false);
       setTrack(null);
       setTorch(false);
     };
-  }, [facing]);
+  }, [facing, active]);
 
   useEffect(() => { if (ready) shutter.current?.focus(); }, [ready]);
 
   const canTorch = (track?.getCapabilities?.() as { torch?: boolean } | undefined)?.torch === true;
 
   function toggleTorch(): void {
-    if (!track) return;
+    if (!track || torchPending.current || !canTorch) return;
+    const current = generation.current;
+    torchPending.current = true;
     const next = !torch;
-    track.applyConstraints({ advanced: [{ torch: next } as MediaTrackConstraintSet] })
-      .then(() => setTorch(next))
-      .catch(() => {});
+    void Promise.resolve().then(() => track.applyConstraints({ advanced: [{ torch: next } as MediaTrackConstraintSet] }))
+      .then(() => { if (generation.current === current) setTorch(next); })
+      .catch(() => {})
+      .finally(() => { if (generation.current === current) torchPending.current = false; });
   }
 
   function shoot(): void {
     const el = video.current;
-    if (!el || !el.videoWidth) return;
+    if (!active || !ready || shotTimer.current !== null || !el || !el.videoWidth) return;
     const canvas = toCanvas(el, el.videoWidth, el.videoHeight);
     if (!canvas) return;
     setFlash(true);
-    window.setTimeout(() => onShot(canvas), 120);
+    shotTimer.current = window.setTimeout(() => {
+      shotTimer.current = null;
+      onShot(canvas);
+    }, 120);
   }
 
   if (failed) {
@@ -237,12 +269,12 @@ function CameraStage({ onShot, onLibrary, onClose }: {
           ref={shutter}
           type="button"
           className="studio-shutter"
-          disabled={!ready}
+          disabled={!ready || !active || flash}
           onClick={shoot}
           aria-label={t(lang, "Chụp", "Take photo")}
         />
         {cameras > 1 ? (
-          <button type="button" className="studio-btn" onClick={() => setFacing((side) => (side === "environment" ? "user" : "environment"))}>
+          <button type="button" className="studio-btn" disabled={flash} onClick={() => setFacing((side) => (side === "environment" ? "user" : "environment"))}>
             {t(lang, "Đổi camera", "Switch")}
           </button>
         ) : <span className="studio-spacer" />}

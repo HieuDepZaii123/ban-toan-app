@@ -1,3 +1,4 @@
+import { UNI_TOPICS } from "../src/content/university.ts";
 import katex from "katex";
 import { methodEn } from "../src/methods/methods-en.ts";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -419,6 +420,25 @@ function enList(lines: string[], ordered = false): string {
   if (lines.length === 0) return "";
   const tag = ordered ? "ol" : "ul";
   return `<${tag}>${lines.map((line) => `<li>${englishMath(line)}</li>`).join("")}</${tag}>`;
+}
+
+for (const en of [false, true]) {
+  const path = en ? "/en/dai-hoc" : "/dai-hoc";
+  const title = en ? "University maths" : "Toán đại học";
+  const lead = en ? "Explore linear algebra, calculus and probability with worked exercises."
+    : "Tìm hiểu đại số tuyến tính, giải tích và xác suất qua bài tập có lời giải.";
+  const sections = UNI_TOPICS.map(topic => {
+    const label = en ? topic.titleEn : topic.title;
+    const href = (en ? "/en/t/" : "/t/") + topic.id;
+    return `<section><h2><a href="${href}">${escapeHtml(label)}</a></h2>`
+      + enList(en ? topic.linesEn : topic.lines) + enParagraph(en ? topic.drillEn : topic.drill)
+      + `<details><summary>${en ? "Show solution" : "Xem lời giải"}</summary>`
+      + enList(en ? topic.stepsEn : topic.steps, true) + enParagraph(en ? topic.answerEn : topic.answer)
+      + "</details></section>";
+  });
+  addPage({ path, title: title + " · Bàn Toán", description: lead,
+    body: `<h1>${title}</h1>${paragraph(lead)}${sections.join("")}`,
+    structuredData: [learningResource(title, path, lead, "Study guide", en ? "en" : "vi")] });
 }
 
 const englishRoot = "/en";

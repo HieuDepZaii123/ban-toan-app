@@ -5,15 +5,25 @@
 import assert from "node:assert/strict";
 import katex from "katex";
 import { gradeGeo, GEO_QUIZ } from "../src/workshop/geoQuiz.ts";
-import { solidFormula, solidVolume, tetraEdgeLengths } from "../src/workshop/solids.ts";
+import { solidFormula, solidSurface, solidVolume, tetraEdgeLengths } from "../src/workshop/solids.ts";
 import { withoutPoint, withoutSeg } from "../src/workshop/select.ts";
 
 const chop = solidVolume("chop", { a: 6, b: 4, h: 1 });
 assert.equal(chop, 48);
 assert.notEqual(chop, 36);
 
-const prism = solidVolume("lang", { a: 3, b: 4, h: 6 });
-assert.equal(prism, 36);
+const box = { a: 2, b: 3, h: 4 };
+assert.equal(solidSurface("hop", box), 52);
+assert.equal(solidVolume("hop", box), 24);
+const cube = { a: 3, b: 3, h: 3 };
+assert.equal(solidSurface("hop", cube), 54);
+assert.equal(solidSurface("lap", cube), 54);
+
+for (const [h, surface, volume] of [[6, 84, 36], [8, 108, 48]] as const) {
+  const prism = { a: 3, b: 4, h };
+  assert.equal(solidSurface("lang", prism), surface);
+  assert.equal(solidVolume("lang", prism), volume);
+}
 
 const cylinderShort = solidVolume("tru", { a: 2, b: 3, h: 1 });
 const cylinderTall = solidVolume("tru", { a: 2, b: 5, h: 1 });

@@ -1,3 +1,4 @@
+import { BASES, BASE_INPUT_LIMIT, convertBase } from "../calc/base.ts";
 import { FunctionPlotter } from "../calc/FunctionPlotter.tsx";
 import { useEffect, useRef, useState } from "react";
 import { evaluate, formatCalc, type CalcCode, type CalcMode } from "../calc/evaluate.ts";
@@ -196,6 +197,7 @@ export function CalcPage() {
           )}
         </div>
       </section>
+      <BaseConverter lang={lang} />
       <FunctionPlotter mode={mode} />
       {/* The rules used to fill the lead and pushed the keypad below the fold on phones. */}
       <details className="calc-help">
@@ -209,4 +211,28 @@ export function CalcPage() {
       </details>
     </PageFrame>
   );
+}
+
+function BaseConverter({ lang }: { lang: Lang }) {
+  const [text, setText] = useState("");
+  const [from, setFrom] = useState(10);
+  const [to, setTo] = useState(2);
+  const result = convertBase(text, from, to);
+  const options = BASES.map(base => <option key={base} value={base}>{base}</option>);
+  return <details className="calc-help">
+    <summary>{t(lang, "Đổi cơ số", "Base conversion")}</summary>
+    <label>{t(lang, "Số nguyên không âm", "Nonnegative integer")}
+      <input value={text} onChange={event => setText(event.target.value)} spellCheck={false} />
+    </label>
+    <label>{t(lang, "Từ cơ số", "From base")}
+      <select value={from} onChange={event => setFrom(Number(event.target.value))}>{options}</select>
+    </label>
+    <label>{t(lang, "Sang cơ số", "To base")}
+      <select value={to} onChange={event => setTo(Number(event.target.value))}>{options}</select>
+    </label>
+    <p aria-live="polite" style={{ overflowWrap: "anywhere" }}>{text.trim() && (result ??
+      (text.length > BASE_INPUT_LIMIT
+        ? t(lang, `Nhập tối đa ${BASE_INPUT_LIMIT} ký tự.`, `Enter up to ${BASE_INPUT_LIMIT} characters.`)
+        : t(lang, "Chữ số không hợp lệ cho cơ số đã chọn.", "Invalid digits for the selected base.")))}</p>
+  </details>;
 }

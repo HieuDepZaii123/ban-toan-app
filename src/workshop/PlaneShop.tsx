@@ -46,6 +46,9 @@ export function PlaneShop() {
   const [transformKind, setTransformKind] = useState<"dich" | "xoay" | "tile">("dich");
   const [transformValue, setTransformValue] = useState(1);
   const [coeff, setCoeff] = useState({ a: 1, b: 0, c: 0 });
+  const [keyboardX, setKeyboardX] = useState("48");
+  const [keyboardY, setKeyboardY] = useState("72");
+  const [movingPoint, setMovingPoint] = useState<number | null>(null);
   const drag = useRef<number | null>(null);
 
   useEffect(() => {
@@ -213,6 +216,7 @@ export function PlaneShop() {
       setSegs(withoutSeg(segs, selected.index));
     }
     setSelected(null);
+    setMovingPoint(null);
     setPending([]);
   }
 
@@ -222,6 +226,11 @@ export function PlaneShop() {
     const box = node.getBoundingClientRect();
     const x = event.clientX - box.left;
     const y = event.clientY - box.top;
+    setMovingPoint(null);
+    actAt(x, y);
+  }
+
+  function actAt(x: number, y: number) {
     if (tool === "chon") {
       setSelected(pickAt(x, y));
       return;
@@ -348,6 +357,10 @@ export function PlaneShop() {
     const x = event.clientX - box.left;
     const y = event.clientY - box.top;
     const index = drag.current;
+    movePoint(index, x, y);
+  }
+
+  function movePoint(index: number, x: number, y: number) {
     const next = pointsRef.current.map((point, i) => i === index ? { ...point, x, y } : point);
     pointsRef.current = next;
     setPoints(next);
@@ -364,7 +377,7 @@ export function PlaneShop() {
     <div className="workshop">
       <div className="read-switch" role="toolbar" aria-label={t(lang, "Công cụ dựng hình", "Drawing tools")}>
         {TOOLS.map((item) => (
-          <button key={item.id} type="button" aria-pressed={tool === item.id} onClick={() => { setTool(item.id); setPending([]); }}>
+          <button key={item.id} type="button" aria-pressed={tool === item.id} onClick={() => { setTool(item.id); setPending([]); setMovingPoint(null); drag.current = null; }}>
             {t(lang, item.vi, item.en)}
           </button>
         ))}
@@ -378,6 +391,31 @@ export function PlaneShop() {
         onPointerUp={() => { drag.current = null; }}
         onPointerLeave={() => { drag.current = null; }}
       />
+      <details>
+        <summary>{t(lang, "Dựng hình bằng bàn phím", "Construct with the keyboard")}</summary>
+        <p>{t(lang, "Nhập tọa độ theo pixel từ góc trên bên trái. Dùng công cụ Kéo để chọn điểm rồi nhập vị trí mới.", "Enter pixel coordinates from the top left. With Drag, select a point first, then enter its destination.")}</p>
+        <form onSubmit={event => {
+          event.preventDefault();
+          const x = Number(keyboardX), y = Number(keyboardY);
+          if (!keyboardX || !keyboardY || !Number.isFinite(x) || !Number.isFinite(y)) return;
+          if (tool !== "move") {
+            actAt(x, y);
+          } else if (movingPoint === null) {
+            const index = nearIndex(points, x, y, 18);
+            setMovingPoint(index < 0 ? null : index);
+            setNote(index < 0 ? t(lang, "Không có điểm tại đây.", "No point here.") : points[index]!.name);
+          } else {
+            movePoint(movingPoint, x, y);
+            setMovingPoint(null);
+            setNote(t(lang, "Đã di chuyển điểm.", "Point moved."));
+          }
+        }}>
+          <label>x (px) <input type="number" required min="0" step="any" value={keyboardX} onChange={e => setKeyboardX(e.target.value)} /></label>
+          <label>y (px) <input type="number" required min="0" max="420" step="any" value={keyboardY} onChange={e => setKeyboardY(e.target.value)} /></label>
+          <button type="submit">{movingPoint === null ? t(lang, "Dùng tọa độ", "Use coordinates") : t(lang, "Di chuyển đến đây", "Move here")}</button>
+        </form>
+        <p aria-live="polite">{points.map(point => `${point.name} (${Number(point.x.toFixed(2))}, ${Number(point.y.toFixed(2))})`).join(" · ")}</p>
+      </details>
       {circle && <p role="status">{t(lang, "Tâm", "Centre")} {points[circle.a]!.name} · {t(lang, "qua", "through")} {points[circle.b]!.name} · r ≈ {(Math.hypot(points[circle.b]!.x - points[circle.a]!.x, points[circle.b]!.y - points[circle.a]!.y) / scale).toFixed(2)} {t(lang, "ô lưới", "grid units")}</p>}
       <p className="lecture-note">{hint} {selected ? t(lang, "Đang chọn một thành phần. Xóa chỉ xóa phần đó.", "One part is selected. Delete removes only that part.") : t(lang, "Chưa chọn thành phần.", "Nothing is selected.")} {t(lang, "Độ dài ghi theo ô lưới.", "Lengths are in grid squares.")}</p>
       <p className="lecture-note">{t(lang, "Song song: cộng vector AB vào điểm C để được D. Khi ấy CD cùng hướng và bằng AB, nên CD song song AB.", "Parallel: add vector AB to point C to get D. Then CD has the same direction and length as AB, so CD is parallel to AB.")}</p>

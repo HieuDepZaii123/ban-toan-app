@@ -1,8 +1,8 @@
+import { pointerPoint as pointer } from "./pointer.ts";
 import { useRef, useState, type PointerEvent } from "react";
 import { quadRange, quadInit } from "../content/params.ts";
 import { fmt, quadText, snap, vertexText } from "../lib/format.ts";
 import { fence, opening, quadStudy, rootsText } from "../lib/math.ts";
-import { writeParams } from "../lib/store.ts";
 import { t } from "../lib/text.ts";
 import { Live } from "../ui/Live.tsx";
 import { MathText } from "../ui/MathText.tsx";
@@ -19,18 +19,13 @@ type FenceHit = { hx: number; hy: number; origin: number; scale: number };
 export function QuadraticLab() {
   const lang = useLang();
   const calm = useCalm();
-  const { values, ref, patch, play, halt, playing } = useLessonState("quadratic", quadInit, quadRange);
+  const { values, patch, playing, stop, togglePlayback } = useLessonState("quadratic", quadInit, quadRange);
   const [mark, setMark] = useState<number | null>(null);
   const hit = useRef<FenceHit | null>(null);
   const plot = useRef<ReturnType<typeof makeMap> | null>(null);
   const dragMap = useRef<ReturnType<typeof makeMap> | null>(null);
   const dragging = useRef(false);
   const scene = values.scene ?? 0;
-
-  const stop = () => {
-    halt();
-    writeParams("quadratic", ref.current);
-  };
 
   useClock(playing && scene === 0 && !calm, 8000, true, (u) => setMark(-5 + 10 * u));
   useClock(
@@ -48,17 +43,11 @@ export function QuadraticLab() {
     stop,
   );
 
-  const toggle = () => {
-    if (calm) return;
-    if (playing) {
-      stop();
-      return;
-    }
-    play();
+  const toggle = () => togglePlayback(calm, () => {
     if (scene === 0) setMark(-5);
     if (scene === 1) patch({ va: -2 }, true);
     if (scene === 2) patch({ fence: 0.5 }, true);
-  };
+  });
 
   const choose = (next: number) => {
     stop();
@@ -95,11 +84,6 @@ export function QuadraticLab() {
     }
     hit.current = null;
     plot.current = drawParabola(ctx, width, height, a, b, c, mark, colors);
-  };
-
-  const pointer = (event: PointerEvent<HTMLDivElement>) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    return { x: event.clientX - rect.left, y: event.clientY - rect.top };
   };
 
   const onDown = (event: PointerEvent<HTMLDivElement>) => {

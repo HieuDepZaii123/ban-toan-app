@@ -336,6 +336,7 @@ function plainMath(text: string): string {
 
 function near(raw: string, value: number, tolerance: number): boolean {
   const text = raw.trim().replace(",", ".");
+  if (!text) return false; // blank/space → always wrong (only explicit "0" is correct)
   const slash = text.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
   const got = slash ? Number(slash[1]) / Number(slash[2]) : Number(text);
   return Number.isFinite(got) && Math.abs(got - value) <= tolerance;

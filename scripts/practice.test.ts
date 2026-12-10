@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Đề luyện chung và luyện nhanh lớp 1–9: id ổn định, đáp số sympy.
  * Run with: tsx scripts/practice.test.ts
  */
@@ -25,11 +25,11 @@ const HAND = ["l1-cong", "l1-tru", "l1-qua", "l1-lon"];
 assert.deepEqual(handPractice.slice(0, 4).map((item) => item.id), HAND);
 assert.equal(handPractice.length, 48);
 assert.deepEqual(gradePractice.slice(0, 48), handPractice);
-assert.equal(gradePractice.length, 48 + 9 * 100 + 3 * 150);
+assert.equal(gradePractice.length, 48 + 3 * 130 + 6 * 100 + 3 * 150);
 for (let grade = 1; grade <= 9; grade += 1) {
   const rows = questionsForGrade(grade);
   assert.equal(handPractice.filter((item) => item.grade === grade).length, 4, `lớp ${grade} câu viết tay`);
-  assert.equal(rows.length, 104, `lớp ${grade} cần 4 câu viết tay và 100 câu sinh`);
+  assert.equal(rows.length, grade <= 3 ? 134 : 104, `lớp ${grade} số câu luyện`);
   assert.ok(rows.every((item) => item.grade === grade), `lớp ${grade} lẫn lớp khác`);
   checkShape(rows, `lớp ${grade}`);
 }
@@ -42,6 +42,21 @@ for (let grade = 10; grade <= 12; grade += 1) {
 }
 assert.equal(new Set(gradePractice.map((item) => item.id)).size, gradePractice.length);
 assert.ok(checkMarked(gradePractice.slice(handPractice.length)) >= 1000, "số được quá ít đáp án");
+for (const [grade, key] of [[1, "thoi"], [2, "tien-le"], [3, "lat-san"]] as const) {
+  const rows = questionsForGrade(grade).filter((item) => item.id.startsWith(`l${grade}-${key}-`));
+  assert.equal(rows.length, 10);
+  for (const item of rows) {
+    assert.ok(item.en, item.id);
+    const numbers = (text: string) => [...text.matchAll(/\d+/g)].map(([value]) => Number(value));
+    const values = numbers(item.en.prompt);
+    assert.deepEqual(values, numbers(item.prompt), item.id);
+    const [a, b, c, d] = values as [number, number, number, number];
+    const result = grade === 1 ? a + b : grade === 2 ? c - a - b : a * b - d;
+    assert.equal(item.choices[item.answer], `$${result}$`, item.id);
+  }
+
+}
+checkShape(gradePractice.flatMap((item) => item.en ? [{ ...item, ...item.en }] : []), "English practical problems");
 const ids = sharedDrill.map((item) => item.id);
 assert.equal(resolveDrillIndex(ids, "5", null), 5);
 assert.equal(resolveDrillIndex(ids, "0", "bac1"), ids.indexOf("bac1"));
@@ -71,6 +86,6 @@ const rows = [
   ...thpt,
   ...sympyRows(gradePractice),
 ];
-execFileSync("python3", ["scripts/practice_sympy.py"], { input: JSON.stringify(rows), stdio: ["pipe", "inherit", "inherit"] });
+execFileSync(process.platform === "win32" ? "python" : "python3", ["scripts/practice_sympy.py"], { input: JSON.stringify(rows), stdio: ["pipe", "inherit", "inherit"] });
 console.log("practice bank ok");
 

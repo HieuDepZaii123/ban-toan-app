@@ -38,8 +38,12 @@ export function GeoQuiz({ onShow }: { onShow: (item: GeoItem) => void }) {
   const item = GEO_QUIZ[index]!;
   const score = GEO_QUIZ.filter((row) => ok[row.id]).length;
 
+  const shownIndex = useRef<number | null>(null);
   useEffect(() => {
-    show.current(GEO_QUIZ[index]!);
+    if (shownIndex.current !== index) {
+      shownIndex.current = index;
+      show.current(GEO_QUIZ[index]!);
+    }
     try { localStorage.setItem(KEY, JSON.stringify({ index, ok })); } catch { /* ignore */ }
   }, [index, ok]);
 

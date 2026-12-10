@@ -23,6 +23,7 @@ import { KnowledgeRead } from "./KnowledgeRead.tsx";
 import { LectureVideos } from "./LectureVideos.tsx";
 import { SangTao } from "./SangTao.tsx";
 
+const FromZero = lazy(() => import("./zero/FromZero.tsx"));
 const Research = lazy(() => import("./Research.tsx").then((mod) => ({ default: mod.Research })));
 
 const QuadraticLab = lazy(() => import("../labs/QuadraticLab.tsx").then((mod) => ({ default: mod.QuadraticLab })));
@@ -183,6 +184,7 @@ export function TopicDesk({ id }: { id: string }) {
                   <p>{lang === "en" ? topic.soonEn : topic.soon}</p>
                 </>
               )}
+              {topic.grade !== "university" && <AlgorithmDemo key={topic.id} topicId={topic.id} />}
               <KnowledgeRead topicId={topic.id} />
               <DangHoc topicId={topic.id} />
               <LectureVideos topicId={topic.id} />
@@ -316,4 +318,15 @@ function Guide({ topic }: { topic: TopicMeta }) {
       <p className="trap"><MathText text={lang === "en" ? topic.trapEn : topic.trap} /></p>
     </div>
   );
+}
+
+function AlgorithmDemo({ topicId }: { topicId: string }) {
+  const lang = useLang();
+  const [open, setOpen] = useState(false);
+  return <details onToggle={event => setOpen(event.currentTarget.open)}>
+    <summary>{t(lang, "Suy từ số 0", "From zero")}</summary>
+    {open && <Suspense fallback={<p>{t(lang, "Đang tải mô phỏng…", "Loading simulations…")}</p>}>
+      <FromZero topicId={topicId} />
+    </Suspense>}
+  </details>;
 }

@@ -244,8 +244,8 @@ export type Intersection = { x: number; y: number };
 
 /**
  * Tìm giao điểm của hai hàm trên một đoạn bằng chia đôi dấu hiệu.
- * Chỉ trả về nghiệm có hai bên xác định và đổi dấu thực sự; bỏ qua điểm tiếp xúc
- * (f-g không đổi dấu) để không khẳng định nghiệm khi chưa kiểm chứng được.
+ * Ghi nhận điểm bằng nhau trên lưới và xấp xỉ giao điểm giữa hai nút đổi dấu.
+ * Phép dò có thể bỏ sót tiếp điểm nằm giữa hai nút.
  */
 export function findIntersections(
   f: Curve,
@@ -255,39 +255,51 @@ export function findIntersections(
   to: number,
   steps = 400,
 ): Intersection[] {
+  if (!Number.isFinite(from) || !Number.isFinite(to) || from >= to ||
+      !Number.isInteger(steps) || steps < 1) return [];
   const delta = (x: number) => {
     const left = f(x, a);
     const right = g(x, a);
     return Number.isFinite(left) && Number.isFinite(right) ? left - right : NaN;
   };
   const out: Intersection[] = [];
-  const n = Math.max(1, Math.min(5000, Math.floor(steps)));
+  const n = Math.min(5000, steps);
   const span = (to - from) / n;
+  if (!Number.isFinite(span)) return [];
   let previousX = from;
   let previous = delta(from);
   for (let i = 1; i <= n; i += 1) {
-    const x = from + span * i;
+    const x = i === n ? to : from + span * i;
     const current = delta(x);
+    if (i === 1 && previous === 0 && Number.isFinite(current) && current !== 0) {
+      out.push({ x: from, y: f(from, a) });
+    }
     if (Number.isFinite(previous) && Number.isFinite(current) && previous !== 0) {
       // Nghiệm đúng tại nút: lấy một điểm, không lặp lại ở khoảng kế tiếp.
       if (current === 0) {
         const y = f(x, a);
         if (!out.some((point) => Math.abs(point.x - x) < span * 1e-6)) out.push({ x, y });
-      } else if (previous * current < 0) {
+      } else if (Math.sign(previous) !== Math.sign(current)) {
         let lo = previousX;
         let hi = x;
         let fLo = previous;
+        let fHi = current;
+        let valid = true;
         for (let k = 0; k < 60; k += 1) {
-          const mid = (lo + hi) / 2;
+          const mid = lo + (hi - lo) / 2;
+          if (mid === lo || mid === hi) break;
           const fMid = delta(mid);
-          if (!Number.isFinite(fMid)) break;
-          if (fMid === 0) { lo = hi = mid; break; }
-          if (fLo * fMid < 0) hi = mid;
+          if (!Number.isFinite(fMid)) { valid = false; break; }
+          if (fMid === 0) { lo = hi = mid; fLo = fHi = 0; break; }
+          if (Math.sign(fLo) !== Math.sign(fMid)) { hi = mid; fHi = fMid; }
           else { lo = mid; fLo = fMid; }
         }
-        const root = (lo + hi) / 2;
+        const root = Math.abs(fLo) <= Math.abs(fHi) ? lo : hi;
         const y = f(root, a);
-        if (Number.isFinite(y) && !out.some((point) => Math.abs(point.x - root) < span * 1e-6)) {
+        // A sign change across a pole or jump alone does not establish an intersection.
+        const residual = Math.min(Math.abs(fLo), Math.abs(fHi));
+        const endpointError = Math.min(Math.abs(previous), Math.abs(current));
+        if (valid && Number.isFinite(y) && residual < endpointError && residual <= Math.max(Math.abs(previous), Math.abs(current)) * 1e-6 && !out.some((point) => Math.abs(point.x - root) < span * 1e-6)) {
           out.push({ x: root, y });
         }
       }

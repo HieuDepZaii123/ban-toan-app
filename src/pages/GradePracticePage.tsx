@@ -172,12 +172,15 @@ function GradeRun({ grade }: { grade: number }) {
 
 function QuestionCard({ question, picked, dang, onChoose, footer }: { question: GradeQuestion; picked: number | undefined; dang?: string; onChoose: (choice: number) => void; footer?: ReactNode }) {
   const lang = useLang();
+  // Older saved exercises used the unprefixed ID to shuffle their answer choices.
+  const shuffleId = question.id.replace(/^quick-(l(?:10|11|12)-.+-\d+)$/, "$1");
+  const text = lang === "en" && question.en ? question.en : question;
   return (
     <article className="tool-card">
       {dang ? <p className="lecture-note">{t(lang, "Dạng bài", "Exercise type")}: {dang}</p> : null}
-      <h2><MathText text={question.prompt} /></h2>
+      <h2><MathText text={text.prompt} /></h2>
       <div className="choices" role="group" aria-label={t(lang, "Các lựa chọn", "Choices")}>
-        {displayOrder(question.id, question.choices.length).map((choiceIndex, shownAt) => {
+        {displayOrder(shuffleId, question.choices.length).map((choiceIndex, shownAt) => {
           const choice = question.choices[choiceIndex] ?? "";
           const state = picked === undefined ? "" : choiceIndex === question.answer ? " is-right" : picked === choiceIndex ? " is-wrong" : "";
           return (
@@ -191,7 +194,7 @@ function QuestionCard({ question, picked, dang, onChoose, footer }: { question: 
       {picked !== undefined ? (
         <div className="solution">
           <p><b>{picked === question.answer ? t(lang, "Đúng.", "Right.") : t(lang, "Chưa đúng.", "Not yet.")}</b></p>
-          <ol className="method-steps">{question.steps.map((step) => <li key={step}><MathText text={step} /></li>)}</ol>
+          <ol className="method-steps">{text.steps.map((step) => <li key={step}><MathText text={step} /></li>)}</ol>
         </div>
       ) : null}
       {footer}

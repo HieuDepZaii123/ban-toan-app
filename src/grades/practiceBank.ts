@@ -2,6 +2,7 @@
 import { generatePractice } from "./practiceGen.ts";
 
 export type GradeQuestion = {
+  en?: { prompt: string; steps: [string, string, string] };
   id: string;
   grade: number;
   prompt: string;
@@ -137,7 +138,7 @@ export const handPractice: GradeQuestion[] = [
 ];
 
 /** Câu viết tay đứng trước, rồi câu sinh từ mẫu cho mỗi lớp 1–12 (lớp 1–9: 100 câu, lớp 10–12: 150 câu). */
-export const gradePractice: GradeQuestion[] = [...handPractice, ...generatePractice(handPractice, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])];
+export const gradePractice: GradeQuestion[] = [...handPractice, ...generatePractice(handPractice, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]).map(item => item.grade >= 10 ? { ...item, id: `quick-${item.id}` } : item)];
 
 export function questionsForGrade(grade: number): GradeQuestion[] {
   return gradePractice.filter((item) => item.grade === grade);

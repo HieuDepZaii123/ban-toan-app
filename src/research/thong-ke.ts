@@ -27,6 +27,7 @@ export const statsStudies: Study[] = [
     block: R`Cần số điểm $n>0$; ở đây cố định $n=5$.`,
     blockEn: R`The number of points must satisfy $n>0$; here $n=5$ is fixed.`,
     preset: { k: 0 },
+    controls: ["k"],
     guesses: [
       { id: "both", vi: R`Cả trung bình và phương sai đều tăng $k$.`, en: R`Both the mean and variance increase by $k$.` },
       { id: "shift-mean", vi: R`Chỉ trung bình đổi thành trung bình cũ $+k$; phương sai không đổi.`, en: R`Only the mean changes, to old mean $+k$; variance is unchanged.` },
@@ -65,6 +66,7 @@ export const statsStudies: Study[] = [
     block: R`Cần số điểm $n>0$ và $s$ hữu hạn; ở đây cố định $n=5$.`,
     blockEn: R`The number of points must satisfy $n>0$ and $s$ must be finite; here $n=5$ is fixed.`,
     preset: { s: 1 },
+    controls: ["s"],
     guesses: [
       { id: "linear", vi: R`Phương sai đổi tỷ lệ với $s$.`, en: R`Variance scales linearly with $s$.` },
       { id: "square", vi: R`Phương sai đổi tỷ lệ với $s^2$; độ lệch chuẩn đổi tỷ lệ với $|s|$.`, en: R`Variance scales with $s^2$; standard deviation scales with $|s|$.` },

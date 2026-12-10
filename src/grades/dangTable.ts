@@ -15,6 +15,7 @@ export type GradeDang = {
 
 const lowerDang: GradeDang[] = [
   /* ---------- lớp 1 ---------- */
+  { id: "d1-thoi", grade: 1, vi: "Giờ đến", en: "Arrival times", keys: ["thoi"] },
   { id: "d1-cong-tru-10", grade: 1, vi: "Cộng, trừ trong phạm vi 10", en: "Addition and subtraction within 10", keys: ["cong10", "tru10"] },
   { id: "d1-them-bot", grade: 1, vi: "Bài toán thêm, bớt", en: "Add-to and take-away word problems", keys: ["them", "bot"] },
   { id: "d1-so-sanh", grade: 1, vi: "So sánh số có hai chữ số", en: "Comparing two-digit numbers", keys: ["solon"] },
@@ -23,6 +24,7 @@ const lowerDang: GradeDang[] = [
   { id: "d1-chuc", grade: 1, vi: "Chục, đơn vị và số tròn chục", en: "Tens, ones and round tens", keys: ["chuc", "chan"] },
 
   /* ---------- lớp 2 ---------- */
+  { id: "d2-tien-le", grade: 2, vi: "Tiền trả lại", en: "Making change", keys: ["tien-le"] },
   { id: "d2-cong-tru-nho", grade: 2, vi: "Cộng, trừ có nhớ trong phạm vi 100", en: "Addition and subtraction within 100 with regrouping", keys: ["congnho", "trunho"] },
   { id: "d2-nhan-chia", grade: 2, vi: "Bảng nhân 2, 5 và phép chia", en: "Times tables of 2 and 5, and division", keys: ["bang", "chia"] },
   { id: "d2-nhom", grade: 2, vi: "Bài toán có phép nhân", en: "Multiplication word problems", keys: ["nhom"] },
@@ -33,6 +35,7 @@ const lowerDang: GradeDang[] = [
   { id: "d2-o-trong", grade: 2, vi: "Tìm số trong ô trống", en: "Missing number in an equation", keys: ["oTrong"] },
 
   /* ---------- lớp 3 ---------- */
+  { id: "d3-lat-san", grade: 3, vi: "Lát sân", en: "Tiling a patio", keys: ["lat-san"] },
   { id: "d3-nhan-chia", grade: 3, vi: "Nhân, chia số có hai, ba chữ số", en: "Multiplying and dividing two- and three-digit numbers", keys: ["nhan", "chia"] },
   { id: "d3-chia-du", grade: 3, vi: "Phép chia có dư", en: "Division with remainder", keys: ["du"] },
   { id: "d3-chu-vi-dien-tich", grade: 3, vi: "Chu vi và diện tích hình chữ nhật, hình vuông", en: "Perimeter and area of rectangles and squares", keys: ["cvcn", "dtcn", "vuong"] },

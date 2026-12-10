@@ -74,19 +74,45 @@ export const lop03: GradeBook = {
     chuong("so-sanh", "So sánh hai số", [
       bai(
         "so-lon-hon",
-        "Số lớn hơn, nhỏ hơn bằng ký hiệu",
-        R`Số liệu giả định. Dùng ký hiệu >, <, = để so sánh hai số. Số lớn hơn ký hiệu >, số nhỏ hơn ký hiệu <, hai bằng nhau ký hiệu =.`,
+        "So sánh hai số có hai chữ số",
+        "So sánh hàng chục trước. Nếu hàng chục bằng nhau, so sánh hàng đơn vị.",
         [vd(
-          R`So sánh 25 và 30. Kết quả là 25 < 30.`,
-          [buoc(R`Xem hàng chục: 2 nhỏ hơn 3.`, "Hàng chục quyết định số lớn hơn nhỏ hơn khi hàng đơn vị bằng nhau."), buoc(R`Vậy 25 < 30.`, "Hai chục hai, nhưng chục 2 nhỏ hơn chục 3 nên 25 nhỏ hơn 30.")],
+          "So sánh $25$ và $30$.",
+          [
+            buoc("Số $25$ có hai chục, số $30$ có ba chục.", "Chữ số bên trái cho biết số chục của mỗi số."),
+            buoc("Vì hai chục ít hơn ba chục nên $25<30$.", "Mọi số có hai chục đều nhỏ hơn số có ba chục."),
           ],
-          R`25 < 30`,
-          [{ expr: "25 < 30", expect: "true" }],
+          "Kết quả là $25<30$.",
+          [{ expr: "25-30", expect: "-5" }],
         )],
-        [luyen(R`So sánh 45 và 38. Kết quả là 45 > 38.`, [{ expr: "45 > 38", expect: "true" }], "Hàng chục 4 lớn hơn chục 3 nên 45 lớn hơn 38."), luyen(R`So sánh 67 và 67. Kết quả là 67 = 67.`, [{ expr: "67 = 67", expect: "true" }], "Hai số bằng nhau thì dùng ký hiệu =.")],
-      ],
-      { titleEn: "Comparing numbers with > < =", figure: "inequality" },
-    ),
+        [
+          luyen("So sánh $45$ và $38$.", "Kết quả là $45>38$.", [{ expr: "45-38", expect: "7" }], "Hai số có hàng chục khác nhau nên chỉ cần so sánh hàng chục."),
+          luyen("So sánh $67$ và $67$.", "Kết quả là $67=67$.", [{ expr: "67-67", expect: "0" }], "Cả hàng chục và hàng đơn vị đều giống nhau."),
+          luyen("So sánh $43$ và $48$.", "Kết quả là $43<48$.", [{ expr: "43-48", expect: "-5" }], "Hai số cùng hàng chục nên so sánh tiếp hàng đơn vị."),
+        ],
+        { titleEn: "Comparing two-digit numbers" },
+      ),
+      bai(
+        "kien-tra-dang-nhap",
+        "Điền dấu so sánh",
+        "Dùng dấu $>$, $<$ hoặc $=$ để viết kết quả so sánh.",
+        [vd(
+          "Điền dấu thích hợp giữa $5$ và $3$.",
+          [
+            buoc("Lấy $5-3=2$.", "Hiệu cho biết số đứng trước nhiều hơn bao nhiêu đơn vị."),
+            buoc("Chọn dấu lớn hơn.", "Số đứng trước nhiều hơn số đứng sau hai đơn vị."),
+          ],
+          "Kết quả là $5>3$.",
+          [{ expr: "5-3", expect: "2" }],
+        )],
+        [
+          luyen("Điền dấu giữa $8$ và $2$.", "Kết quả là $8>2$.", [{ expr: "8-2", expect: "6" }], "Số đứng trước lớn hơn nên dùng dấu lớn hơn."),
+          luyen("Điền dấu giữa $4$ và $4$.", "Kết quả là $4=4$.", [{ expr: "4-4", expect: "0" }], "Hai số bằng nhau nên dùng dấu bằng."),
+          luyen("Điền dấu giữa $3$ và $7$.", "Kết quả là $3<7$.", [{ expr: "3-7", expect: "-4" }], "Số đứng trước nhỏ hơn nên dùng dấu nhỏ hơn."),
+        ],
+        { titleEn: "Choosing a comparison sign" },
+      ),
+    ], "Comparing numbers"),
     chuong("nhan-chia", "Nhân và chia", [
       bai(
         "nhan-hai-chu",
@@ -318,46 +344,47 @@ export const lop03: GradeBook = {
         { titleEn: "Comparing two likelihoods" },
       ),
     ], "Likelihood"),
-  ],
     chuong("da-dang", "Đa dạng toán học", [
       bai(
         "buoc-dao-ham",
-        "Bước chứng minh với hàm số",
-        R`Số liệu giả định. Khi chứng minh một định nghĩa về hàm số, ta thường dùng phương pháp thay thế hoặc biến đổi để hiện thực sự định nghĩa.`,
+        "Thay số đối vào hàm số",
+        "Với số thực $x$, thay từng chỗ có $x$ bằng $(-x)$ rồi rút gọn.",
         [vd(
-          R`Cho hàm số $f(x) = x^2$. Chứng minh $f(-x) = f(x)$.`,
-          [buoc(R$f(-x) = (-x)^2 = x^2 = f(x)$.`, "Thay thế $-x$ vào hàm và đơn giản hóa.")],
-          R$f(-x) = f(x)$,],
-          [{ expr: "(-x)^2", expect: "x^2" }],
+          "Cho $f(x)=x^2$. Chứng minh $f(-x)=f(x)$.",
+          [
+            buoc("Thay vào công thức được $f(-x)=(-x)^2$.", "Dấu ngoặc cho biết ta bình phương toàn bộ số đối."),
+            buoc("Tích $(-x)(-x)$ bằng $x^2$.", "Hai thừa số cùng đổi dấu nên tích giữ nguyên."),
+          ],
+          "Vậy $f(-x)=f(x)$ với mọi số thực $x$.",
+          [{ expr: "(-x)**2", expect: "x**2" }],
         )],
-        [luyen(R$Cho hàm số $g(x) = x^2 + 3$. Chứng minh $g(-x) = g(x)$.`, [{ expr: "(-x)^2 + 3 = x^2 + 3" }], "Thay $-x$ vào hàm g."), luyen(R$Cho hàm số $h(x) = x^2 + x$. Chứng minh $h(-x) = h(x) + 2x$`, [{ expr: "(-x)^2 + (-x) = x^2 - x" }], "So sánh $h(-x)$ với $h(x)$.")]],
+        [
+          luyen("Cho $g(x)=x^2+3$. Tính $g(-x)$.", "Kết quả là $x^2+3$.", [{ expr: "(-x)**2+3", expect: "x**2+3" }], "Bình phương của hai số đối nhau bằng nhau."),
+          luyen("Cho $h(x)=x^2+x$. Tính $h(-x)$.", "Kết quả là $x^2-x$.", [{ expr: "(-x)**2+(-x)", expect: "x**2-x" }], "Phần bình phương giữ nguyên, còn số hạng bậc nhất đổi dấu."),
+          luyen("Cho $k(x)=2x$. Tính $k(-x)$.", "Kết quả là $-2x$.", [{ expr: "2*(-x)", expect: "-2*x" }], "Nhân hai với số đối cho số đối của tích ban đầu."),
+        ],
+        { titleEn: "Substituting the opposite input" },
       ),
-      chuong("logic", "Bài toán lý/logic", [
-        bai(
-          "kien-tra-dang-nhap",
-          "Kiểm tra định dạng nhập",
-          R`Số liệu giả định. Kiểm tra xem đầu vào có đúng định dạng số không. Dùng ký hiệu `, `>`, `<`, `=` để so sánh hai số.`,
-          [vd(
-            R`Kiểm tra xem `, `5` và `, `3` có hợp lệ không. Kết quả là `, `5 > 3`.`,
-            [buoc(R$5 lớn hơn 3 nên hợp lệ.`, "So sánh hai số nguyên.")],
-            R`5 > 3`,
-            [{ expr: "5 > 3", expect: "true" }],
-          )],
-          [luyen(R$Kiểm tra `, `8` và `, `2`. Kết quả là `, `8 > 2`.`, [{ expr: "8 > 2", expect: "true" }], "8 lớn hơn 2."), luyen(R$Kiểm tra `, `4` và `, `4`. Kết quả là `, `4 = 4`.`, [{ expr: "4 = 4", expect: "true" }], "Hai bằng nhau.")]],
-        ),
+      bai(
+        "trung-vi-phat-so",
+        "Trung bình và phương sai",
+        "Phương sai của cả bộ số là trung bình cộng các bình phương độ lệch so với trung bình.",
+        [vd(
+          "Tính trung bình và phương sai của $2,4,6$.",
+          [
+            buoc("Trung bình bằng $(2+4+6)/3=4$.", "Cộng ba giá trị rồi chia cho số giá trị."),
+            buoc("Các độ lệch là $-2,0,2$ nên tổng bình phương độ lệch bằng $8$.", "Bình phương từng độ lệch trước khi cộng để các dấu không triệt tiêu nhau."),
+          ],
+          "Trung bình bằng $4$ và phương sai bằng $8/3$.",
+          [{ expr: "(2+4+6)/3", expect: "4" }, { expr: "(4+0+4)/3", expect: "8/3" }],
+        )],
+        [
+          luyen("Tính trung bình và phương sai của $1,2,3$.", "Trung bình bằng $2$ và phương sai bằng $2/3$.", [{ expr: "(1+2+3)/3", expect: "2" }, { expr: "(1+0+1)/3", expect: "2/3" }], "Hai giá trị ngoài cùng cách trung bình một đơn vị."),
+          luyen("Tính trung bình và phương sai của $5,5,5$.", "Trung bình bằng $5$ và phương sai bằng $0$.", [{ expr: "(5+5+5)/3", expect: "5" }, { expr: "(5-5)**2", expect: "0" }], "Mọi giá trị đều bằng trung bình nên mọi độ lệch đều bằng không."),
+          luyen("Tính trung bình và phương sai của $2,6$.", "Trung bình bằng $4$ và phương sai bằng $4$.", [{ expr: "(2+6)/2", expect: "4" }, { expr: "(4+4)/2", expect: "4" }], "Hai giá trị đều cách trung bình hai đơn vị."),
+        ],
+        { titleEn: "Mean and variance" },
       ),
-      chuong("thong-ke", "Thống kê mô tả", [
-        bai(
-          "trung-vi-phat-so",
-          "Trung bình và phương sai",
-          R`Số liệu giả định. Tính trung bình cộng và phương sai cho bộ dữ liệu nhỏ.`,
-          [vd(
-            R`Tính trung bình và phương sai cho bộ số $2, 4, 6$.`,
-            [buoc(R$Trung bình = $(2 + 4 + 6) : 3 = 4$.`, "Cộng ba số rồi chia cho 3."), buoc(R$Phương sai = $((2-4)^2 + (4-4)^2 + (6-4)^2) : 3 = $\frac{8}{3}$.`, "Quy tắc phương sai.")],
-            R$Trung bình là $4$ và phương sai là $\frac{8}{3}$,],
-            [{ expr: "(2+4+6)/3", expect: "4" }, { expr: "((2-4)^2+(4-4)^2+(6-4)^2)/3", expect: "8/3" }],
-          )],
-          [luyen(R$Tính trung bình và phương sai cho bộ số $1, 2, 3$.`, R$Trung bình là $2$ và phương sai là $\frac{2}{3}$.`, [{ expr: "(1+2+3)/3", expect: "2" }, { expr: "((1-2)^2+(2-2)^2+(3-2)^2)/3", expect: "2/3" }], "Áp dụng cùng công thức."), luyen(R$Tính trung bình và phương sai cho bộ số $5, 5, 5$.`, R$Trung bình là $5$ và phương sai là $0$.`, [{ expr: "(5+5+5)/3", expect: "5" }, { expr: "((5-5)^2+(5-5)^2+(5-5)^2)/3", expect: "0" }], "Tất cả số bằng nhau nên phương sai bằng $0$.")]],
-      ),
+    ], "Further mathematics"),
   ],
 };

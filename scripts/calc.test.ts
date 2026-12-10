@@ -1,3 +1,4 @@
+import { convertBase } from "../src/calc/base.ts";
 /**
  * Máy tính khoa học: thứ tự phép tính, miền thực, và bộ nhớ riêng.
  * Run with: tsx scripts/calc.test.ts
@@ -101,5 +102,24 @@ store.setItem(CALC_HISTORY_KEY, "{");
 assert.deepEqual(readHistory(store), []);
 store.setItem(CALC_ANS_KEY, "nope");
 assert.equal(readAns(store), null);
+
+for (const base of [0, 1, -2, 3, 2.5, NaN, Infinity]) {
+  assert.equal(convertBase("10", 10, base), null);
+  assert.equal(convertBase("10", base, 10), null);
+}
+assert.equal(convertBase(" ff ", 16, 10), "255");
+assert.equal(convertBase("008", 8, 2), null);
+assert.equal(convertBase("000", 8, 2), "0");
+assert.equal(convertBase("1".repeat(4097), 2, 16), null);
+assert.equal(convertBase("F".repeat(4096), 16, 2)?.length, 16384);
+
+const zero = () => 0;
+assert.deepEqual(findIntersections(x => x, zero, 0, 0, 1), [{ x: 0, y: 0 }]);
+assert.deepEqual(findIntersections(x => x - 1, zero, 0, 0, 1), [{ x: 1, y: 0 }]);
+assert.deepEqual(findIntersections(x => x, zero, 0, -1, 1, Infinity), []);
+assert.deepEqual(findIntersections(x => 1 / x, zero, 0, -1, 1, 1), []);
+assert.deepEqual(findIntersections(x => 1 / (x - 0.3), zero, 0, -1, 1, 1), []);
+assert.deepEqual(findIntersections(x => x < 0 ? -1 : 1, zero, 0, -1, 1, 1), []);
+assert.deepEqual(findIntersections(x => 1e-300 * x, zero, 0, -1, 1, 1), [{ x: 0, y: 0 }]);
 
 console.log("calc ok");

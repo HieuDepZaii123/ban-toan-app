@@ -89,7 +89,7 @@ export function FunctionPlotter({ mode }: { mode: CalcMode }) {
       <dd>{curve ? formatCalc(curve(trace, a)) || (en ? "Undefined" : "Không xác định") : "—"}</dd>
     </div>)}</dl>
     <div className="crossings">
-      <b>{en ? "Intersections" : "Giao điểm"}</b>
+      <b>{en ? "Approximate intersections" : "Giao điểm gần đúng"}</b>
       {crossings.length === 0
         ? <span>{en ? "None in view" : "Không có trong khung"}</span>
         : <ul>{crossings.map((point, i) => <li key={`${point.x}-${i}`}>
@@ -102,7 +102,7 @@ export function FunctionPlotter({ mode }: { mode: CalcMode }) {
       <small>{en ? "Sign-change roots only; tangency is not reported." : "Chỉ nghiệm đổi dấu; điểm tiếp xúc không được báo."}</small>
     </div>
     {zeros.length > 0 && <div className="crossings">
-      <b>{en ? "Zeros" : "Nghiệm"}</b>
+      <b>{en ? "Approximate zeros" : "Nghiệm gần đúng"}</b>
       <ul>{zeros.map(item => <li key={item.label}>{item.label}: {item.points.map(point => formatCalc(point.x)).join(", ")}</li>)}</ul>
     </div>}
   </section>;

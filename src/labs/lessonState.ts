@@ -41,5 +41,23 @@ export function useLessonState(id: string, initial: Record<string, number>, rang
     });
   };
 
-  return { values, ref, patch, setValues, play, halt, playing };
+  const stop = () => {
+    halt();
+    writeParams(id, ref.current);
+  };
+  const choose = (scene: number) => {
+    stop();
+    patch({ scene });
+  };
+  const togglePlayback = (calm: boolean, onStart: () => void) => {
+    if (calm) return;
+    if (playing) {
+      stop();
+      return;
+    }
+    play();
+    onStart();
+  };
+
+  return { values, ref, patch, setValues, play, halt, playing, stop, choose, togglePlayback };
 }

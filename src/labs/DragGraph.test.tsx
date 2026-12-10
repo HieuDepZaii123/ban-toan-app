@@ -1,0 +1,22 @@
+import { fireEvent, render } from "@testing-library/react";
+import { expect, test, vi } from "vitest";
+import { DragGraph } from "./DragGraph.tsx";
+vi.mock("./Graph.tsx", () => ({ Graph: () => <canvas /> }));
+test("drag movement requires active capture and stops on release or cancellation", () => {
+  const dragging = { current: false };
+  const onDrag = vi.fn();
+  const down = vi.fn(() => { dragging.current = true; });
+  const { container } = render(<DragGraph draw={() => {}} label="plot" dragging={dragging} onPointerDown={down} onDrag={onDrag} />);
+  const target = container.firstChild as HTMLElement;
+  fireEvent.pointerMove(target);
+  expect(onDrag).not.toHaveBeenCalled();
+  fireEvent.pointerDown(target);
+  fireEvent.pointerMove(target);
+  expect(onDrag).toHaveBeenCalledTimes(1);
+  fireEvent.pointerUp(target);
+  fireEvent.pointerMove(target);
+  expect(onDrag).toHaveBeenCalledTimes(1);
+  fireEvent.pointerDown(target);
+  fireEvent.pointerCancel(target);
+  expect(dragging.current).toBe(false);
+});

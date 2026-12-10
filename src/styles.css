@@ -782,7 +782,7 @@ html[data-lamp="on"] body::before {
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
 }
-.grade-ink { fill: var(--accent); }
+.grade-ink:not([fill="none"]) { fill: var(--accent); }
 .grade-ink:not(text) {
   stroke: var(--accent);
   stroke-width: 2;
@@ -1950,3 +1950,67 @@ html[data-lamp="on"] body::before {
   .prefs { gap: 4px; }
   .prefs > .head-btn { padding: 0 6px; white-space: nowrap; font-size: 0.82rem; letter-spacing: -0.01em; }
 }
+
+/* Đại học: thẻ chủ đề vượt chương trình lớp 1–12. */
+.uni-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; margin-top: 16px; align-items: start; }
+.uni-card { background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; min-width: 0; }
+.uni-card h2 { margin: 0 0 4px; font-size: 1.15rem; }
+.uni-card .uni-open { font-weight: 600; }
+.uni-card .uni-warm { margin: 10px 0 0; font-size: 0.95rem; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.04em; }
+.study-controls { display: grid; gap: 8px; margin: 10px 0; max-width: 560px; }
+
+/* Suy từ số 0: các hình chạy thuật toán thật */
+.fz { margin: 20px 0; display: grid; gap: 14px; }
+.fz h2 { margin: 0; }
+.fz-lead { margin: 0; color: var(--ink-soft); }
+.fz-card { margin: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--sheet); padding: 14px 16px; display: grid; gap: 10px; }
+.fz-card h3 { margin: 0; font-size: 1.05rem; }
+.fz-discover { margin: 0; border: 1px dashed var(--accent); border-radius: 12px; background: var(--sheet); padding: 14px 16px; display: grid; gap: 10px; }
+.fz-discover h3 { margin: 0; font-size: 1.05rem; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.fz-due { font-size: 0.75rem; font-weight: 600; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 1px 8px; }
+.fz-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.fz-choice { min-height: 44px; }
+.fz-choice.ok { border-color: var(--accent); background: var(--accent-soft); }
+.fz-choice.no { border-color: var(--plot-alt); }
+.fz-story, .fz-read, .fz-why { margin: 0; overflow-wrap: anywhere; }
+.fz-story { color: var(--ink-soft); }
+.fz-read { padding: 8px 10px; border-left: 3px solid var(--plot-alt); background: var(--accent-soft); }
+.fz-why { border-top: 1px dashed var(--line); padding-top: 8px; }
+.fz-card .graph { width: 100%; height: 280px; border: 1px solid var(--line); border-radius: 8px; background: var(--plot-bg); }
+.fz-controls { display: grid; gap: 6px 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.fz-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.fz-pick { display: grid; gap: 4px; font-size: 0.9rem; }
+.fz-pick select { min-height: 40px; }
+.fz-list { display: flex; flex-wrap: wrap; gap: 4px; max-height: 150px; overflow: auto; }
+.fz-chip { padding: 2px 8px; border: 1px solid var(--line); border-radius: 999px; font-family: ui-monospace, monospace; font-size: 0.85rem; background: var(--plot-bg); }
+.fz-pascal { display: grid; gap: 2px; justify-items: center; font-size: 0.85rem; overflow-x: auto; }
+.fz-prow { display: flex; gap: 10px; }
+.fz-prow.cur { font-weight: 700; color: var(--accent); }
+.fz-prow .hit { background: var(--accent-soft); outline: 2px solid var(--accent); border-radius: 4px; padding: 0 3px; }
+.fz-pick input[type="checkbox"] { width: 22px; height: 22px; justify-self: start; }
+.fz-pair { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }
+.fz-pair .graph { height: 220px; }
+@media (max-width: 640px) { .fz-pair { grid-template-columns: 1fr; } }
+.fz-vt { display: flex; gap: 12px; overflow-x: auto; padding: 4px 0; }
+.fz-vt-piece { display: flex; border: 1px solid var(--line); border-radius: 8px; background: var(--plot-bg); }
+.fz-vt-col { min-width: 84px; padding: 8px 10px; display: grid; gap: 2px; text-align: center; border-right: 1px dashed var(--line); font-size: 0.85rem; }
+.fz-vt-col:last-child { border-right: 0; }
+.fz-vt-x { font-weight: 700; }
+.fz-vt-y { color: var(--ink-soft); }
+.fz-vt-up { color: var(--accent); font-weight: 600; }
+.fz-vt-down { color: var(--clay); font-weight: 600; }
+.fz-links { border: 1px solid var(--line); border-radius: 12px; background: var(--sheet); padding: 14px 16px; display: grid; gap: 10px; }
+.fz-links h3 { margin: 0; }
+.fz-map { width: 100%; height: auto; max-height: 420px; }
+.fz-edge { stroke: var(--line); stroke-width: 1; }
+.fz-edge.on { stroke: var(--accent); stroke-width: 2.4; }
+.fz-node { cursor: pointer; outline: none; }
+.fz-node circle { fill: var(--plot-bg); stroke: var(--ink-soft); stroke-width: 1.5; }
+.fz-node text { font-size: 11.5px; fill: var(--ink-soft); }
+.fz-node.near circle { fill: var(--accent-soft); stroke: var(--accent); }
+.fz-node.near text { fill: var(--ink); font-weight: 600; }
+.fz-node.self circle { fill: var(--accent); stroke: var(--accent); }
+.fz-node.self text { fill: var(--ink); font-weight: 700; font-size: 13px; }
+.fz-node:focus-visible circle, .fz-node:hover circle { stroke-width: 3; }
+.fz-edge-list { margin: 0; padding-left: 1.2rem; display: grid; gap: 4px; }
+.fz-bridge-title { margin: 8px 0 0; }

@@ -1,14 +1,15 @@
 import { useChat } from "./useChat";
 import { useLang } from "./useLang";
-import { t } from "./text";
+import { t } from "../lib/text.ts";
 
 export function ChatPanel() {
   const lang = useLang();
   const { messages, loading, error, sendMessage, clearChat, demoMode } = useChat();
 
-  const handleSend = async (e: React.FormEvent) => {
+  const handleSend = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const input = e.target.elements.message as HTMLInputElement;
+    const input = e.currentTarget.elements.namedItem("message");
+    if (!(input instanceof HTMLInputElement)) return;
     const content = input.value.trim();
     if (!content) return;
 
@@ -26,7 +27,7 @@ export function ChatPanel() {
       {demoMode && (
         <div className="p-3 bg-blue-50 rounded">
           <p className="text-sm text-blue-800">
-            {t(lang, "Chế độ demo": "Chế độ demo": Using demo responses. Configure AI keys for live tutoring.)}
+            {t(lang, "Đang dùng câu trả lời minh họa. Cấu hình khóa AI để bật trợ giảng trực tuyến.", "Using demo responses. Configure AI keys for live tutoring.")}
           </p>
         </div>
       )}

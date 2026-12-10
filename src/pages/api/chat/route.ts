@@ -1,14 +1,14 @@
-import { hasFreeKey, freeCandidates, freeOrder } from "../../server/chat/free";
-import type { NextApiRequest, NextApiResponse } from "next";
+import { freeCandidates } from "../../../../server/chat/free.ts";
+import type { ApiResponse } from "../types.ts";
 
 /**
  * Route a math question to the best available AI provider.
  * Returns step-by-step hints or full solution in demo mode.
  */
-export default function handler(req: NextApiRequest, res: NextApiResponse) {
-  const { question, mode = "hint", sessionId } = req.body;
+export default async function handler(req: { body: { question?: string; mode?: string } }, res: ApiResponse) {
+  const { question, mode = "hint" } = req.body;
 
-  if (!question) {
+  if (typeof question !== "string" || !question.trim()) {
     return res.status(400).json({ error: "Câu hỏi không được rỗng" });
   }
 
@@ -31,7 +31,7 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
   }
 
   // Try free AI providers in order
-  const candidates = freeCandidates(process.env as any);
+  const candidates = freeCandidates();
 
   if (candidates.length === 0) {
     return res.status(200).json({
@@ -45,7 +45,7 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
   // Try each provider until one works
   for (const candidate of candidates) {
     try {
-      const response = fetchAIQuestion(candidate, question);
+      const response = await fetchAIQuestion(candidate, question);
       return res.status(200).json({
         response,
         mode: "ai",
@@ -71,8 +71,7 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
  * Fetch a math question from an AI provider.
  */
 async function fetchAIQuestion(candidate: { id: string; baseURL: string; apiKey: string; model: string }, question: string) {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 15000);
+
 
   const payload = {
     model: candidate.model,
@@ -87,7 +86,7 @@ async function fetchAIQuestion(candidate: { id: string; baseURL: string; apiKey:
       Authorization: `Bearer ${candidate.apiKey}`,
     },
     body: JSON.stringify(payload),
-    signal: controller.signal,
+    signal: AbortSignal.timeout(15000),
   });
 
   if (!res.ok) {
@@ -96,7 +95,11 @@ async function fetchAIQuestion(candidate: { id: string; baseURL: string; apiKey:
   }
 
   const data = await res.json();
-  return data.choices?.[0]?.message?.content || "Không có phản hồi từ AI.";
+  if (data && typeof data === "object" && "choices" in data && Array.isArray(data.choices)) {
+    const content = data.choices[0]?.message?.content;
+    if (typeof content === "string" && content.trim()) return content;
+  }
+  throw new Error("Empty provider response");
 }
 
 export const config = {
