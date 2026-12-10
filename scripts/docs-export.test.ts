@@ -86,14 +86,16 @@ const opened = await PDFDocument.load(pdfCopy);
 assert.ok(opened.getPageCount() >= 2, `pages ${opened.getPageCount()}`);
 assert.equal((await PDFDocument.load(emptyCopy)).getPageCount(), 1);
 
-const artifacts = "/opt/cursor/artifacts";
-mkdirSync(artifacts, { recursive: true });
-writeFileSync(`${artifacts}/soan-vi-du.txt`, txt);
-writeFileSync(`${artifacts}/soan-vi-du.docx`, docx);
-writeFileSync(`${artifacts}/soan-vi-du.pdf`, pdfCopy);
-writeFileSync(`${artifacts}/soan-trong.txt`, docToTxt(""));
-writeFileSync(`${artifacts}/soan-trong.docx`, docToDocx(""));
-writeFileSync(`${artifacts}/soan-trong.pdf`, emptyCopy);
+const artifacts = process.env.DOCS_EXPORT_ARTIFACTS_DIR;
+if (artifacts) {
+  mkdirSync(artifacts, { recursive: true });
+  writeFileSync(`${artifacts}/soan-vi-du.txt`, txt);
+  writeFileSync(`${artifacts}/soan-vi-du.docx`, docx);
+  writeFileSync(`${artifacts}/soan-vi-du.pdf`, pdfCopy);
+  writeFileSync(`${artifacts}/soan-trong.txt`, docToTxt(""));
+  writeFileSync(`${artifacts}/soan-trong.docx`, docToDocx(""));
+  writeFileSync(`${artifacts}/soan-trong.pdf`, emptyCopy);
+}
 
 const task = getDocument({ data: new Uint8Array(pdfCopy) });
 const parsed = await task.promise;
