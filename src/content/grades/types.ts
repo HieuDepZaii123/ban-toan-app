@@ -17,7 +17,8 @@ export type AskNumber = { kind: "number"; value: number; tolerance?: number };
 export type AskChoice = { kind: "choice"; options: string[]; correct: number };
 /** Câu đúng/sai theo cấu trúc Phần II đề THPT: mỗi ý một lựa chọn Đúng hoặc Sai. */
 export type AskTrueFalse = { kind: "truefalse"; statements: string[]; truth: boolean[] };
-export type GradeAsk = AskNumber | AskChoice | AskTrueFalse;
+export type AskReducedFraction = { kind: "reducedFraction"; numerator: number; denominator: number };
+export type GradeAsk = AskReducedFraction | AskNumber | AskChoice | AskTrueFalse;
 
 export type GradeWidget = "fraction" | "line" | "linear" | "quadratic";
 

@@ -3,7 +3,9 @@
  * Chạy: tsx scripts/grade.test.ts
  */
 import { execFileSync } from "node:child_process";
-import { collectGradeChecks, gradeBooks, lessonsOf } from "../src/content/grades/index.ts";
+import { matchesGradeAnswer } from "../src/grades/gradeAnswer.ts";
+import { lessonInEnglish } from "../src/content/grades/en/index.ts";
+import { collectGradeChecks, gradeBooks, lessonAt, lessonsOf } from "../src/content/grades/index.ts";
 import { cards } from "../src/content/cards.ts";
 import { noteKeys } from "../src/content/grades/notes/index.ts";
 import { kidSummaries } from "../src/content/grades/notes/kidVoice.ts";
@@ -36,6 +38,30 @@ function checkProse(where: string, text: string): void {
 assert(gradeBooks.length === 12, "đủ 12 lớp");
 const grades = gradeBooks.map((book) => book.grade).sort((a, b) => a - b);
 assert(grades.join(",") === "1,2,3,4,5,6,7,8,9,10,11,12", "thiếu một lớp");
+
+const zero = lessonAt(1, "so-0")?.lesson.drills.find((d) => d.prompt.includes("6-6"))?.ask;
+assert(zero?.kind === "number" && matchesGradeAnswer("0", zero)
+  && !matchesGradeAnswer("", zero) && !matchesGradeAnswer("  ", zero), "Phân biệt đáp số 0 và ô trống");
+
+for (const [lessonId, original, reduced, decimal] of [
+  ["phan-bang", "4/10", "2/5", "0.4"], ["quy-dong", "6/8", "3/4", "0.75"],
+] as const) {
+  const lesson = lessonAt(4, lessonId)!.lesson;
+  const index = lesson.drills.findIndex((d) => d.prompt.startsWith("Rút gọn"));
+  for (const version of [lesson, lessonInEnglish(4, lesson)]) {
+    const ask = version?.drills[index]?.ask;
+    assert(ask?.kind === "reducedFraction" && matchesGradeAnswer(reduced, ask)
+      && [original, decimal, "1/0", ""].every((value) => !matchesGradeAnswer(value, ask)),
+    `Chỉ nhận dạng tối giản của ${original}`);
+  }
+}
+
+const vertexLesson = lessonAt(9, "doi-xung")!.lesson;
+const vertexIndex = vertexLesson.drills.findIndex((d) => d.prompt.includes("-3x^2"));
+const viVertex = vertexLesson.drills[vertexIndex]?.ask;
+const enVertex = lessonInEnglish(9, vertexLesson)?.drills[vertexIndex]?.ask;
+assert(viVertex?.kind === "choice" && viVertex.options[viVertex.correct] === "Giá trị lớn nhất."
+  && enVertex?.kind === "choice" && enVertex.options[enVertex.correct] === "A maximum.", "Chấm loại cực trị ở cả hai ngôn ngữ");
 
 const topicIds = new Set<string>(cards.map((card) => card.id));
 const linked = new Set<string>();
@@ -196,7 +222,7 @@ if (fails.length) {
 }
 
 const checks = collectGradeChecks();
-execFileSync("python3", ["scripts/dang_sympy.py"], {
+execFileSync(process.platform === "win32" ? "python" : "python3", ["scripts/dang_sympy.py"], {
   input: JSON.stringify(checks),
   stdio: ["pipe", "inherit", "inherit"],
 });

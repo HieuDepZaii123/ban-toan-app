@@ -65,7 +65,7 @@ const lop04Base: GradeBook = {
         )],
         [
           luyen(R`Phân số $\frac{1}{3}$ có bằng $\frac{2}{6}$ không?`, R`Có, hai phân số bằng nhau.`, [{ expr: "Rational(1,3)-Rational(2,6)", expect: "0" }], "Nhân tử và mẫu của phân số thứ nhất với $2$ được phân số thứ hai."),
-          luyen(R`Rút gọn $\frac{4}{10}$.`, R`Phân số tối giản là $\frac{2}{5}$.`, [{ expr: "Rational(4,10)", expect: "Rational(2,5)" }], "Chia tử và mẫu cho ước chung $2$. Giá trị phân số không đổi."),
+          { ...luyen(R`Rút gọn $\frac{4}{10}$.`, R`Phân số tối giản là $\frac{2}{5}$.`, [{ expr: "Rational(4,10)", expect: "Rational(2,5)" }], "Chia tử và mẫu cho ước chung $2$. Giá trị phân số không đổi."), ask: { kind: "reducedFraction", numerator: 2, denominator: 5 } },
           luyen(R`Hai phân số $\frac{3}{5}$ và $\frac{6}{10}$ có bằng nhau không?`, R`Có.`, [{ expr: "Rational(3,5)-Rational(6,10)", expect: "0" }], "Nhân tử và mẫu của $\\frac{3}{5}$ với $2$ được $\\frac{6}{10}$."),
         ],
       ),
@@ -102,7 +102,7 @@ const lop04Base: GradeBook = {
           [{ expr: "Rational(1,2)*6", expect: "3" }, { expr: "Rational(1,3)*6", expect: "2" }],
         )],
         [
-          luyen(R`Rút gọn $\frac{6}{8}$.`, R`Phân số tối giản là $\frac{3}{4}$.`, [{ expr: "Rational(6,8)", expect: "Rational(3,4)" }], R`Chia cả tử và mẫu cho $2$ thì được $\frac{3}{4}$.`),
+          { ...luyen(R`Rút gọn $\frac{6}{8}$.`, R`Phân số tối giản là $\frac{3}{4}$.`, [{ expr: "Rational(6,8)", expect: "Rational(3,4)" }], R`Chia cả tử và mẫu cho $2$ thì được $\frac{3}{4}$.`), ask: { kind: "reducedFraction", numerator: 3, denominator: 4 } },
           luyen(R`Viết $\frac{2}{5}$ thành phân số có mẫu $10$. Tử số mới bằng bao nhiêu?`, R`Tử số mới bằng $4$.`, [{ expr: "Rational(2,5)*10", expect: "4" }], R`Nhân cả tử và mẫu với $2$, vì $5\times 2=10$.`),
           luyen(R`Quy đồng $\frac{3}{4}$ và $\frac{5}{6}$ với mẫu chung $12$. Tử số mới của phân số thứ nhất bằng bao nhiêu?`, R`Tử số mới bằng $9$.`, [{ expr: "Rational(3,4)*12", expect: "9" }], R`Mẫu $4$ nhân $3$ được $12$, nên tử cũng nhân $3$: $3\times 3=9$.`),
         ],

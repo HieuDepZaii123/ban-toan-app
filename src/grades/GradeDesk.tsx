@@ -1,3 +1,4 @@
+import { matchesGradeAnswer } from "./gradeAnswer.ts";
 import { gradeTitle } from "../content/grades/titlesEn.ts";
 import { lessonInEnglish } from "../content/grades/en/index.ts";
 import { plainMath } from "../lib/plainMath.ts";
@@ -321,7 +322,7 @@ function AskForm({ ask, index, lang, correct, onCorrect, onNote }: { ask: GradeA
       if (all) onCorrect();
       return;
     }
-    const ok = ask.kind === "number" ? near(text, ask.value, ask.tolerance ?? 0.001) : choice === ask.correct;
+    const ok = ask.kind === "choice" ? choice === ask.correct : matchesGradeAnswer(text, ask);
     onNote(ok ? t(lang, "Đúng rồi.", "Correct.") : t(lang, "Chưa đúng. Xem gợi ý rồi thử lại nhé.", "Not yet. Read a hint and try again."));
     if (ok) onCorrect();
   }
@@ -362,18 +363,12 @@ function AskForm({ ask, index, lang, correct, onCorrect, onNote }: { ask: GradeA
     <form className="grade-ask" onSubmit={(event) => { event.preventDefault(); check(); }}>
       <label>
         {t(lang, `Nhập đáp số cho bài ${index + 1}`, `Type the answer to exercise ${index + 1}`)}
-        <input inputMode="decimal" aria-label={t(lang, `Đáp số bài ${index + 1}`, `Answer to exercise ${index + 1}`)} value={text} onChange={(event) => setText(event.target.value)} />
+        {ask.kind === "reducedFraction" && t(lang, " · Nhập phân số tối giản dạng a/b.", " · Enter a fraction in lowest terms as a/b.")}
+        <input inputMode={ask.kind === "reducedFraction" ? "text" : "decimal"} aria-label={t(lang, `Đáp số bài ${index + 1}`, `Answer to exercise ${index + 1}`)} value={text} onChange={(event) => setText(event.target.value)} />
       </label>
       <button type="submit" className="text-btn" disabled={correct}>{t(lang, "Kiểm tra", "Check")}</button>
     </form>
   );
-}
-
-function near(raw: string, value: number, tolerance: number): boolean {
-  const text = raw.trim().replace(",", ".");
-  const slash = text.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
-  const got = slash ? Number(slash[1]) / Number(slash[2]) : Number(text);
-  return Number.isFinite(got) && Math.abs(got - value) <= tolerance;
 }
 
 function parseGradePath(path: string): { grade?: number; lesson?: string } {

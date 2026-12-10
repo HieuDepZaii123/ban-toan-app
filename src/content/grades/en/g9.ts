@@ -102,7 +102,7 @@ export const g9En: Record<string, LessonEn> = {
     dr: [
       [R`Take $y=x^2$. What is the difference between the heights at $x=4$ and at $x=-4$?`, R`The difference is $0$.`, R`Two opposite inputs give the same square. The difference of the two heights is $0$.`],
       [R`Compute $y=\frac{1}{2}x^2$ at $x=6$.`, R`The value is $18$.`, R`The square of $6$ is $36$. Half of $36$ is $18$.`],
-      [R`Does the coefficient $a$ of $y=-3x^2$ give a maximum or a minimum at the vertex?`, R`It gives a maximum, and that maximum is $0$.`, R`A negative coefficient makes the parabola open downwards. The vertex is the highest point.`],
+      [R`Does the coefficient $a$ of $y=-3x^2$ give a maximum or a minimum at the vertex?`, R`It gives a maximum, and that maximum is $0$.`, R`A negative coefficient makes the parabola open downwards. The vertex is the highest point.`, undefined, ["A maximum.", "A minimum."]],
     ],
   },
   "he-hai-an": {
