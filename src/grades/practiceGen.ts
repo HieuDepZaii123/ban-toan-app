@@ -1,5 +1,5 @@
 /**
- * Thêm 100 câu luyện cho mỗi lớp 1–12, sinh từ mẫu với hạt giống cố định.
+ * Sinh câu luyện cho lớp 1–12 từ mẫu với hạt giống cố định.
  * Cùng mã nguồn thì luôn ra cùng câu, cùng id, cùng thứ tự lựa chọn.
  * Đáp số tính bằng TypeScript; `check` là biểu thức sympy tính lại độc lập.
  */
@@ -221,6 +221,17 @@ const grade1: Template[] = [
     return made(`Tính $${10 * a}+${10 * b}$.`, nums(s, [a + b, s + 10, s - 10], m, 0),
       [`$${10 * a}$ là $${a}$ chục, $${10 * b}$ là $${b}$ chục.`, `$${a}$ chục cộng $${b}$ chục được $${a + b}$ chục.`, `$${a + b}$ chục là $${s}$.`], `${10 * a}+${10 * b}`, String(s));
   } },
+  // Thêm mẫu ở cuối để giữ nguyên seed và thứ tự nhận câu của các mẫu cũ.
+  { key: "tong3", make: (r) => {
+    const a = r.int(1, 5), b = r.int(1, 5), c = r.int(1, 5), s = a + b + c;
+    return made(`Tính $${a}+${b}+${c}$.`, nums(s, [s - 1, s + 1, s + 5], m, 0),
+      [`Cộng hai số đầu: $${a}+${b}=${a + b}$.`, `Cộng thêm số thứ ba: $${a + b}+${c}=${s}$.`, `Thử lại theo thứ tự khác: $${a}+${c}=${a + c}$, rồi $${a + c}+${b}=${s}$.`], `${a}+${b}+${c}`, String(s));
+  } },
+  { key: "tien", make: (r) => {
+    const a = r.int(10, 90), b = r.int(1, 9), s = a + b;
+    return made(`Có $${a}$ nghìn đồng, được thêm $${b}$ nghìn đồng. Hỏi có tất cả bao nhiêu tiền?`, nums(s, [a, s + 1, s - 1], unit("nghìn đồng"), 0),
+      [`Được thêm tiền nên dùng phép cộng: $${a}+${b}=${s}$.`, `Vậy có tất cả $${s}$ nghìn đồng.`, `Thử lại: $${s}-${b}=${a}$, đúng bằng số tiền ban đầu.`], `${a}+${b}`, String(s));
+  } },
 ];
 
 /* ---------- lớp 2 ---------- */
@@ -282,6 +293,19 @@ const grade2: Template[] = [
     return made(`Số thích hợp điền vào ô trống: $\\square+${a}=${b}$.`, nums(v, [a + b, v + 10, v - 1], m, 0),
       [`Số cần tìm cộng với $${a}$ được $${b}$.`, `Lấy tổng trừ đi số đã biết: $${b}-${a}=${v}$.`, `Thử lại: $${v}+${a}=${b}$.`], `${b}-${a}`, String(v));
   } },
+  // Thêm mẫu ở cuối để giữ nguyên seed và thứ tự nhận câu của các mẫu cũ.
+  { key: "trunho2", make: (r) => {
+    const h = r.int(1, 9), t1 = r.int(2, 9), t2 = r.int(1, t1 - 1);
+    const u1 = r.int(0, 8), u2 = r.int(u1 + 1, 9);
+    const a = 100 * h + 10 * t1 + u1, b = 10 * t2 + u2, d = a - b;
+    return made(`Tính $${a}-${b}$.`, nums(d, [d + 10, d - 10, d + 1], m, 0),
+      [`Hàng đơn vị không đủ trừ nên mượn một chục: $${u1 + 10}-${u2}=${u1 + 10 - u2}$.`, `Hàng chục: $${t1}-1-${t2}=${t1 - 1 - t2}$. Hàng trăm vẫn là $${h}$.`, `Hiệu là $${d}$. Thử lại: $${d}+${b}=${a}$.`], `${a}-${b}`, String(d));
+  } },
+  { key: "phan", make: (r) => {
+    const k = r.pick([2, 5]), q = r.int(2, 10), total = k * q;
+    return made(`Có $${total}$ viên bi. Một phần ${word[k]} số viên bi là bao nhiêu viên?`, nums(q, [total, q + 1, q - 1], unit("viên bi"), 1),
+      [`Chia $${total}$ viên bi thành $${k}$ phần bằng nhau.`, `Mỗi phần có $${total}\\div ${k}=${q}$ viên bi.`, `Thử lại: $${q}\\times ${k}=${total}$.`], `${total}/${k}`, String(q));
+  } },
 ];
 
 /* ---------- lớp 3 ---------- */
@@ -338,6 +362,17 @@ const grade3: Template[] = [
     const a = r.int(2, 40), b = r.int(2, 9), c = r.int(2, 9), v = a + b * c;
     return made(`Tính $${a}+${b}\\times ${c}$.`, nums(v, [(a + b) * c, a * b + c, v + 1], m, 0),
       ["Nhân chia trước, cộng trừ sau.", `$${b}\\times ${c}=${b * c}$.`, `$${a}+${b * c}=${v}$. Làm từ trái sang phải thì ra $${(a + b) * c}$, sai.`], `${a}+${b}*${c}`, String(v));
+  } },
+  // Thêm mẫu ở cuối để giữ nguyên seed và thứ tự nhận câu của các mẫu cũ.
+  { key: "chia3", make: (r) => {
+    const d = r.int(2, 9), q = r.int(Math.ceil(100 / d), 99), a = d * q;
+    return made(`Tính $${a}\\div ${d}$.`, nums(q, [q + 1, q - 1, q + d], m, 1),
+      [`Tìm số nhân với $${d}$ được $${a}$.`, `Thử $${d}\\times ${q}=${a}$, đúng.`, `Thương là $${q}$.`], `${a}/${d}`, String(q));
+  } },
+  { key: "do", make: (r) => {
+    const a = r.int(1, 50), b = r.int(1, 50), c = r.int(1, 50), s = Math.max(a, b, c);
+    return made(`Ba đoạn thẳng dài $${a}$ cm, $${b}$ cm và $${c}$ cm. Độ dài lớn nhất là bao nhiêu?`, nums(s, [a, b, c, s + 1, s - 1], unit("cm"), 1),
+      [`Cả ba độ dài đều tính bằng cm nên so sánh trực tiếp $${a}$, $${b}$ và $${c}$.`, `Số lớn nhất trong ba số là $${s}$.`, `Vậy độ dài lớn nhất là $${s}$ cm.`], `Max(${a},${b},${c})`, String(s));
   } },
 ];
 
@@ -1180,7 +1215,7 @@ function build(grade: number, taken: Set<string>): GradeQuestion[] {
 }
 
 /** Câu sinh cho các lớp `grades`; bỏ qua đề trùng với câu viết tay `existing` cùng lớp.
- * Lớp 1–9 có 10 mẫu (100 câu), lớp 10–12 có 15 mẫu (150 câu). */
+ * Lớp 1–3 có 12 mẫu, lớp 4–9 có 10 mẫu, lớp 10–12 có 15 mẫu. */
 export function generatePractice(existing: readonly GradeQuestion[], grades: readonly number[]): GradeQuestion[] {
   return grades.flatMap((grade) => build(grade, new Set(existing.filter((item) => item.grade === grade).map((item) => item.prompt))));
 }
