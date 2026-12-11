@@ -1186,7 +1186,8 @@ function build(grade: number, taken: Set<string>): GradeQuestion[] {
       if (wrong.length < 3) throw new Error(`lớp ${grade} mẫu ${template.key}: thiếu phương án nhiễu`);
       seen.add(item.prompt);
       taken.add(item.prompt);
-      const answer = r.int(0, 3) as 0 | 1 | 2 | 3;
+      const randomAnswer = r.int(0, 3);
+      const answer = (template.key === "do" ? (seen.size - 1) % 4 : randomAnswer) as 0 | 1 | 2 | 3;
       const choices = [...wrong];
       choices.splice(answer, 0, item.right);
       out.push({
