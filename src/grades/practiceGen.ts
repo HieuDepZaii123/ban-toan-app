@@ -267,9 +267,9 @@ const grade2: Template[] = [
       [`Tìm số nhân với $${k}$ được $${a}$.`, `Bảng nhân $${k}$: $${k}\\times ${q}=${a}$.`, `Vậy $${a}\\div ${k}=${q}$.`], `${a}/${k}`, String(q));
   } },
   { key: "phan", make: (r) => {
-    const whole = r.int(2, 6), part = r.int(1, whole - 1), rest = whole - part;
-    return made(`Phân số ${word[whole]} của một vật bằng`, nums(part, [rest, part + 1, part - 1], unit("cái"), 1),
-      [`Vật được chia ${whole} phần bằng nhau, lấy ${part} phần.`, `$${whole}\\div ${part}=${part}$.`, `Kiểm tra: ${whole} phần ${part} mỗi phần bằng ${part}, Tổng là ${whole} phần.`], `${part}/${whole}`, String(part));
+    const whole = r.int(2, 5), part = r.int(2, 12), total = whole * part;
+    return made(`Một nhóm có ${total}$ đồ vật. Một phần ${whole}$ của nhóm có bao nhiêu đồ vật?`, nums(part, [total, part + 1, part - 1], unit("cái"), 1),
+      [`Chia ${total}$ đồ vật thành ${whole}$ phần bằng nhau.`, `${total}\\div ${whole}=${part}$.`, `Mỗi phần có ${part}$ đồ vật.`], `${total}/${whole}`, String(part));
   } },
   { key: "nhom", make: (r) => {
     const [box, thing] = r.pick([["hộp", "cái bút"], ["đĩa", "quả cam"], ["bó", "bông hoa"], ["túi", "viên bi"], ["hàng", "bạn"]] as const);
