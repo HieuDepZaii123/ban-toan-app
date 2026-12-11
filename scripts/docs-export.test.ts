@@ -86,7 +86,7 @@ const opened = await PDFDocument.load(pdfCopy);
 assert.ok(opened.getPageCount() >= 2, `pages ${opened.getPageCount()}`);
 assert.equal((await PDFDocument.load(emptyCopy)).getPageCount(), 1);
 
-const artifacts = process.env.DOCS_EXPORT_ARTIFACTS_DIR;
+const artifacts = process.env.TEST_ARTIFACT_DIR || process.env.DOCS_EXPORT_ARTIFACTS_DIR;
 if (artifacts) {
   mkdirSync(artifacts, { recursive: true });
   writeFileSync(`${artifacts}/soan-vi-du.txt`, txt);
