@@ -221,6 +221,14 @@ const grade1: Template[] = [
     return made(`Tính $${10 * a}+${10 * b}$.`, nums(s, [a + b, s + 10, s - 10], m, 0),
       [`$${10 * a}$ là $${a}$ chục, $${10 * b}$ là $${b}$ chục.`, `$${a}$ chục cộng $${b}$ chục được $${a + b}$ chục.`, `$${a + b}$ chục là $${s}$.`], `${10 * a}+${10 * b}`, String(s));
   } },
+  { key: "tong3", make: (r) => {
+    const a = r.int(1, 5), b = r.int(1, 5), c = r.int(1, 5), s = a + b + c;
+    return made(`Tính $${a}+${b}+${c}$.`, nums(s, [s-1,s+1,s+5], m, 0), [`Cộng hai số đầu: $${a}+${b}=${a+b}$.`, `Cộng tiếp: $${a+b}+${c}=${s}$.`, `Kiểm tra: $${a+c}+${b}=${s}$.`], `${a}+${b}+${c}`, String(s));
+  } },
+  { key: "tien", make: (r) => {
+    const a = r.int(10,90), b = r.int(1,9), s = a+b;
+    return made(`Có $${a}$ nghìn đồng, được thêm $${b}$ nghìn đồng. Hỏi có tất cả bao nhiêu tiền?`, nums(s,[a,s+1,s-1],unit("nghìn đồng"),0), [`Cộng số tiền: $${a}+${b}=${s}$.`, `Có tất cả $${s}$ nghìn đồng.`, `Kiểm tra: $${s}-${b}=${a}$.`], `${a}+${b}`, String(s));
+  } },
 ];
 
 /* ---------- lớp 2 ---------- */
@@ -282,6 +290,15 @@ const grade2: Template[] = [
     return made(`Số thích hợp điền vào ô trống: $\\square+${a}=${b}$.`, nums(v, [a + b, v + 10, v - 1], m, 0),
       [`Số cần tìm cộng với $${a}$ được $${b}$.`, `Lấy tổng trừ đi số đã biết: $${b}-${a}=${v}$.`, `Thử lại: $${v}+${a}=${b}$.`], `${b}-${a}`, String(v));
   } },
+  { key: "trunho2", make: (r) => {
+    const h=r.int(1,9), t1=r.int(2,9), t2=r.int(1,t1-1), u1=r.int(0,8), u2=r.int(u1+1,9);
+    const a=100*h+10*t1+u1, b=10*t2+u2, d=a-b;
+    return made(`Tính $${a}-${b}$.`, nums(d,[d+10,d-10,d+1],m,0), [`Mượn một chục: $${u1+10}-${u2}=${u1+10-u2}$.`, `Hàng chục: $${t1}-1-${t2}=${t1-1-t2}$; hàng trăm giữ nguyên.`, `Kiểm tra: $${d}+${b}=${a}$.`], `${a}-${b}`, String(d));
+  } },
+  { key: "phan", make: (r) => {
+    const k=r.pick([2,5]), q=r.int(2,10), total=k*q;
+    return made(`Một phần ${word[k]} của $${total}$ viên bi là bao nhiêu viên bi?`, nums(q,[q+1,q-1,total],unit("viên bi"),1), [`Chia đều thành $${k}$ phần.`, `$${total}\\div ${k}=${q}$.`, `Kiểm tra: $${q}\\times ${k}=${total}$.`], `${total}/${k}`, String(q));
+  } },
 ];
 
 /* ---------- lớp 3 ---------- */
@@ -338,6 +355,14 @@ const grade3: Template[] = [
     const a = r.int(2, 40), b = r.int(2, 9), c = r.int(2, 9), v = a + b * c;
     return made(`Tính $${a}+${b}\\times ${c}$.`, nums(v, [(a + b) * c, a * b + c, v + 1], m, 0),
       ["Nhân chia trước, cộng trừ sau.", `$${b}\\times ${c}=${b * c}$.`, `$${a}+${b * c}=${v}$. Làm từ trái sang phải thì ra $${(a + b) * c}$, sai.`], `${a}+${b}*${c}`, String(v));
+  } },
+  { key: "chia3", make: (r) => {
+    const d=r.int(2,9), q=r.int(Math.ceil(100/d),99), a=d*q;
+    return made(`Tính $${a}\\div ${d}$.`, nums(q,[q+1,q-1,q+d],m,1), [`Tìm số nhân với $${d}$ được $${a}$.`, `$${d}\\times ${q}=${a}$.`, `Thương là $${q}$.`], `${a}/${d}`, String(q));
+  } },
+  { key: "do", make: (r) => {
+    const a=r.int(1,50), b=r.int(1,50), c=r.int(1,50), s=Math.max(a,b,c);
+    return made(`Ba đoạn dây dài $${a}$ cm, $${b}$ cm và $${c}$ cm. Đoạn dài nhất dài bao nhiêu?`, nums(s,[a,b,c,s+1,s-1],unit("cm"),1), [`So sánh ba độ dài $${a}$, $${b}$ và $${c}$.`, `Số lớn nhất là $${s}$.`, `Đoạn dài nhất dài $${s}$ cm.`], `Max(${a},${b},${c})`, String(s));
   } },
 ];
 
@@ -1180,7 +1205,7 @@ function build(grade: number, taken: Set<string>): GradeQuestion[] {
 }
 
 /** Câu sinh cho các lớp `grades`; bỏ qua đề trùng với câu viết tay `existing` cùng lớp.
- * Lớp 1–9 có 10 mẫu (100 câu), lớp 10–12 có 15 mẫu (150 câu). */
+ * Lớp 1–3 có 12 mẫu (120 câu), lớp 4–9 có 10 mẫu (100 câu), lớp 10–12 có 15 mẫu (150 câu). */
 export function generatePractice(existing: readonly GradeQuestion[], grades: readonly number[]): GradeQuestion[] {
   return grades.flatMap((grade) => build(grade, new Set(existing.filter((item) => item.grade === grade).map((item) => item.prompt))));
 }
