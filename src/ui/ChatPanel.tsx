@@ -26,7 +26,7 @@ export function ChatPanel() {
       {demoMode && (
         <div className="p-3 bg-blue-50 rounded">
           <p className="text-sm text-blue-800">
-            {t(lang, "Chế độ demo": "Chế độ demo": Using demo responses. Configure AI keys for live tutoring.)}
+            {t(lang, "Chế độ demo: Đang dùng câu trả lời mẫu. Cấu hình khóa AI để sử dụng trợ lý trực tiếp.", "Demo mode: Using demo responses. Configure AI keys for live tutoring.")}
           </p>
         </div>
       )}

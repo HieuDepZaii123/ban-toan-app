@@ -224,13 +224,13 @@ const grade1: Template[] = [
   { key: "tong3", make: (r) => {
     const a = r.int(1, 5), b = r.int(1, 5), c = r.int(1, 5), s = a + b + c;
     return made(`Tính $${a}+${b}+${c}$.`, nums(s, [s - 1, s + 1, s + 5], m, 0),
-      [`Cộng hai số đầu: $${a}+${b}=${a + b}$.`, `Cộng ba số: $${a}+${b}+${c}=${s}$.`, `Kiểm tra: $${a}+${c}=${a + c}$, cộng với $${b}$ vẫn ra ${s - a}$.`], `${a}+${b}+${c}`, String(s));
+      [`Cộng hai số đầu: $${a}+${b}=${a + b}$.`, `Cộng ba số: $${a}+${b}+${c}=${s}$.`, `Kiểm tra: $${a}+${c}=${a + c}$, cộng với $${b}$ vẫn ra ${s}$.`], `${a}+${b}+${c}`, String(s));
   } },
   { key: "tien", make: (r) => {
     const a = r.int(10, 99), b = r.int(1, 9), s = a + b;
     const wrong = [s - b, s + 1, s - 1];
-    return made(`Tính tiền: $${a}$ + $${b}$.`, nums(s, wrong, m, 0),
-      [`Tổng là $${s}$.`, `Kiểm tra: $${s} - $${b} = $${a}$`, `Hoán vị: $${a} + $${b} = $${s}$`], `${a}+${b}`, String(s));
+    return made(`Có ${a}$ nghìn đồng, được thêm ${b}$ nghìn đồng. Có tất cả bao nhiêu nghìn đồng?`, nums(s, wrong, m, 0),
+      [`Tổng là $${s}$.`, `Kiểm tra: $${s} - $${b} = $${a}$`, `Hoán vị: ${b}+${a}=${s}$.`], `${a}+${b}`, String(s));
   } },
 ];
 
@@ -254,7 +254,7 @@ const grade2: Template[] = [
     const a = r.int(100, 999), b = r.int(10, a - 1), d = a - b;
     const naive = a - 1;
     return made(`Tính $${a}-${b}$.`, nums(d, [naive, d + 1, d - 1], m, 0),
-      [`Trừ hàng chục: $${t1}-${t2}=${t1 - t2}$ (với $a=${t1} chục ${u1}, b=${t2} chục ${u2}$).`, `Mượn hàng chục: $${a}-${b}=${d}$.`, `Kiểm tra: $${d}+${b}=${a}$.`], `${a}-${b}`, String(d));
+      [`Đặt tính ${a}-${b}$, thẳng các hàng.`, `Trừ từ phải sang trái, mượn khi cần: ${a}-${b}=${d}$.`, `Kiểm tra: ${d}+${b}=${a}$.`], `${a}-${b}`, String(d));
   } },
   { key: "bang", make: (r) => {
     const k = r.pick([2, 5]), n = r.int(2, 10), p = k * n;
@@ -268,8 +268,8 @@ const grade2: Template[] = [
   } },
   { key: "phan", make: (r) => {
     const whole = r.int(2, 6), part = r.int(1, whole - 1), rest = whole - part;
-    return made(`Phân số ${word[whole]} của một vật bằng`, nums(part, [rest, part + 1, part - 1], unit("cái"), 1),
-      [`Vật được chia ${whole} phần bằng nhau, lấy ${part} phần.`, `$${whole}\\div ${part}=${part}$.`, `Kiểm tra: ${whole} phần ${part} mỗi phần bằng ${part}, Tổng là ${whole} phần.`], `${part}/${whole}`, String(part));
+    return made(`Một vật chia thành $${whole}$ phần bằng nhau, lấy $${part}$ phần. Còn lại bao nhiêu phần?`, nums(rest, [part, rest + 1, rest - 1], m, 1),
+      [`Có $${whole}$ phần bằng nhau.`, `Bớt $${part}$ phần: $${whole}-${part}=${rest}$.`, `Còn $${rest}$ phần; kiểm tra $${rest}+${part}=${whole}$.`], `${whole}-${part}`, String(rest));
   } },
   { key: "nhom", make: (r) => {
     const [box, thing] = r.pick([["hộp", "cái bút"], ["đĩa", "quả cam"], ["bó", "bông hoa"], ["túi", "viên bi"], ["hàng", "bạn"]] as const);
@@ -327,8 +327,8 @@ const grade3: Template[] = [
   } },
   { key: "do", make: (r) => {
     const a = r.int(1, 50), b = r.int(1, 50), c = r.int(1, 50), s = Math.max(a, b, c) - Math.min(a, b, c);
-    return made(`Độ dài vật $${s}$ cm: đo biết ba đoạn $${a}$ cm, $${b}$ cm, $${c}$ cm. Đo dài nhất là`, nums(s, [s + 1, s - 1, s + 5], unit("cm"), 1),
-      [`Ba đoạn dài $${a}$ cm, $${b}$ cm, $${c}$ cm. Đo dài nhất là $${s}$ cm.`, `Đo dài cả ba đoạn: $${a} + $${b} + $${c} = $${a + b + c}$ cm.`, `Kiểm tra: $${s} = $${Math.max(a, b, c)} - $${Math.min(a, b, c)}$`], `Math.max(${a},${b},${c}) - Math.min(${a},${b},${c})`, String(s));
+    return made(`Ba đoạn dài $${a}$ cm, $${b}$ cm, $${c}$ cm. Đoạn dài nhất hơn đoạn ngắn nhất bao nhiêu cm?`, nums(s, [s + 1, s - 1, s + 5], unit("cm"), 0),
+      [`Đoạn dài nhất: $${Math.max(a, b, c)}$ cm.`, `Đoạn ngắn nhất: $${Math.min(a, b, c)}$ cm.`, `Hiệu là $${Math.max(a, b, c)}-${Math.min(a, b, c)}=${s}$ cm.`], `Max(${a},${b},${c})-Min(${a},${b},${c})`, String(s));
   } },
   { key: "du", make: (r) => {
     const d = r.int(3, 9), q = r.int(3, 20), rem = r.int(1, d - 1), a = d * q + rem;
