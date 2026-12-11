@@ -1,6 +1,6 @@
 /**
  * Dạng bài tập của từng lớp, gắn với các mẫu sinh câu trong practiceGen.
- * Lớp 1–9 gom mười mẫu thành các dạng theo mạch kiến thức; lớp 10–12 dùng
+ * Lớp 1–9 gom mẫu thành các dạng theo mạch kiến thức; lớp 10–12 dùng
  * đúng chủ đề của Luyện THPT để một câu chỉ thuộc một dạng.
  */
 import { templateKeyOf, thptTopics } from "./practiceGen.ts";
@@ -22,6 +22,9 @@ const lowerDang: GradeDang[] = [
   { id: "d1-lien", grade: 1, vi: "Số liền trước, số liền sau", en: "Previous and next number", keys: ["lien"] },
   { id: "d1-chuc", grade: 1, vi: "Chục, đơn vị và số tròn chục", en: "Tens, ones and round tens", keys: ["chuc", "chan"] },
 
+  { id: "d1-cong-ba-so", grade: 1, vi: "Cộng ba số", en: "Adding three numbers", keys: ["tong3"] },
+  { id: "d1-tien", grade: 1, vi: "Bài toán về tiền", en: "Money word problems", keys: ["tien"] },
+
   /* ---------- lớp 2 ---------- */
   { id: "d2-cong-tru-nho", grade: 2, vi: "Cộng, trừ có nhớ trong phạm vi 100", en: "Addition and subtraction within 100 with regrouping", keys: ["congnho", "trunho"] },
   { id: "d2-nhan-chia", grade: 2, vi: "Bảng nhân 2, 5 và phép chia", en: "Times tables of 2 and 5, and division", keys: ["bang", "chia"] },
@@ -32,13 +35,18 @@ const lowerDang: GradeDang[] = [
   { id: "d2-cong-ba-so", grade: 2, vi: "Cộng hai số có ba chữ số", en: "Adding three-digit numbers", keys: ["cong3"] },
   { id: "d2-o-trong", grade: 2, vi: "Tìm số trong ô trống", en: "Missing number in an equation", keys: ["oTrong"] },
 
+  { id: "d2-tru-ba-so", grade: 2, vi: "Trừ có nhớ với số có ba chữ số", en: "Subtracting from three-digit numbers with regrouping", keys: ["trunho2"] },
+  { id: "d2-mot-phan", grade: 2, vi: "Một phần hai và một phần năm", en: "One-half and one-fifth", keys: ["phan"] },
+
   /* ---------- lớp 3 ---------- */
-  { id: "d3-nhan-chia", grade: 3, vi: "Nhân, chia số có hai, ba chữ số", en: "Multiplying and dividing two- and three-digit numbers", keys: ["nhan", "chia"] },
+  { id: "d3-nhan-chia", grade: 3, vi: "Nhân, chia số có hai, ba chữ số", en: "Multiplying and dividing two- and three-digit numbers", keys: ["nhan", "chia", "chia3"] },
   { id: "d3-chia-du", grade: 3, vi: "Phép chia có dư", en: "Division with remainder", keys: ["du"] },
   { id: "d3-chu-vi-dien-tich", grade: 3, vi: "Chu vi và diện tích hình chữ nhật, hình vuông", en: "Perimeter and area of rectangles and squares", keys: ["cvcn", "dtcn", "vuong"] },
   { id: "d3-mot-phan", grade: 3, vi: "Một phần mấy của một số", en: "Unit fractions of a number", keys: ["motphan"] },
   { id: "d3-gap-giam", grade: 3, vi: "Gấp lên và giảm đi một số lần", en: "Scaling up and down by a factor", keys: ["gap", "giam"] },
   { id: "d3-thu-tu", grade: 3, vi: "Thứ tự thực hiện phép tính", en: "Order of operations", keys: ["thutu"] },
+
+  { id: "d3-do", grade: 3, vi: "So sánh độ dài", en: "Comparing lengths", keys: ["do"] },
 
   /* ---------- lớp 4 ---------- */
   { id: "d4-trung-binh", grade: 4, vi: "Trung bình cộng", en: "Arithmetic mean", keys: ["tbc"] },
