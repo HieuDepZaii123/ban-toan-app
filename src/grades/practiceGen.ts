@@ -268,8 +268,8 @@ const grade2: Template[] = [
   } },
   { key: "phan", make: (r) => {
     const whole = r.int(2, 5), part = r.int(2, 12), total = whole * part;
-    return made(`Một nhóm có ${total}$ đồ vật. Một phần ${whole}$ của nhóm có bao nhiêu đồ vật?`, nums(part, [total, part + 1, part - 1], unit("cái"), 1),
-      [`Chia ${total}$ đồ vật thành ${whole}$ phần bằng nhau.`, `${total}\\div ${whole}=${part}$.`, `Mỗi phần có ${part}$ đồ vật.`], `${total}/${whole}`, String(part));
+    return made(`Một nhóm có $${total}$ đồ vật. Một phần $${whole}$ của nhóm có bao nhiêu đồ vật?`, nums(part, [total, part + 1, part - 1], unit("cái"), 1),
+      [`Chia $${total}$ đồ vật thành $${whole}$ phần bằng nhau.`, `$${total}\\div ${whole}=${part}$.`, `Mỗi phần có $${part}$ đồ vật.`], `${total}/${whole}`, String(part));
   } },
   { key: "nhom", make: (r) => {
     const [box, thing] = r.pick([["hộp", "cái bút"], ["đĩa", "quả cam"], ["bó", "bông hoa"], ["túi", "viên bi"], ["hàng", "bạn"]] as const);
