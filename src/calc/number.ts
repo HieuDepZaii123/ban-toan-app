@@ -51,10 +51,13 @@ export function factorTex(factors: [number, number][]): string {
   return factors.map(([p, power]) => (power === 1 ? String(p) : `${p}^{${power}}`)).join("\\cdot ");
 }
 
+export const BASE_INPUT_LIMIT = 4096;
+const BASES = new Set([2, 8, 10, 16]);
 const DIGITS = "0123456789ABCDEF";
 
 /** Đổi một số nguyên không âm viết ở cơ số `from` sang cơ số `to` (2, 8, 10 hoặc 16). */
 export function convertBase(text: string, from: number, to: number): string | null {
+  if (!BASES.has(from) || !BASES.has(to) || text.length > BASE_INPUT_LIMIT) return null;
   const clean = text.trim().toUpperCase();
   if (!clean) return null;
   let value = 0n;

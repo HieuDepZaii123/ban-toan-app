@@ -80,16 +80,16 @@ export function EquationPanel({ lang, mode, vars }: PanelProps) {
       const [a, b, c] = values as [number, number, number];
       const solved = solveQuadratic(a, b, c);
       if (solved.kind === "not-quadratic") {
-        result = <Line text={b === 0 ? t(lang, "Với $a=0$ và $b=0$, đây không còn là phương trình có ẩn.", "With $a=0$ and $b=0$ there is no unknown left.") : t(lang, `Vì $a=0$ nên đây là phương trình bậc nhất, nghiệm $x=${niceTex(-c / b)}$.`, `Since $a=0$ this is linear, with root $x=${niceTex(-c / b)}$.`)} />;
+        result = <Line text={b === 0 ? t(lang, "Với $a=0$ và $b=0$, đây không còn là phương trình có ẩn.", "With $a=0$ and $b=0$ there is no unknown left.") : t(lang, `Vì $a=0$ nên đây là phương trình bậc nhất, nghiệm $x\\approx ${niceTex(-c / b)}$.`, `Since $a=0$ this is linear, with root $x\\approx ${niceTex(-c / b)}$.`)} />;
       } else {
-        const delta = `$\\Delta=b^2-4ac=${niceTex(solved.delta)}$`;
+        const delta = `$\\Delta=b^2-4ac\\approx ${niceTex(solved.delta)}$`;
         result = (
           <>
             <Line text={delta} />
-            {solved.kind === "two" ? <Line text={t(lang, `Hai nghiệm phân biệt: $x_1=${niceTex(solved.roots[0])}$, $x_2=${niceTex(solved.roots[1])}$.`, `Two distinct roots: $x_1=${niceTex(solved.roots[0])}$, $x_2=${niceTex(solved.roots[1])}$.`)} /> : null}
+            {solved.kind === "two" ? <Line text={t(lang, `Hai nghiệm phân biệt: $x_1\\approx ${niceTex(solved.roots[0])}$, $x_2\\approx ${niceTex(solved.roots[1])}$.`, `Two distinct roots: $x_1\\approx ${niceTex(solved.roots[0])}$, $x_2\\approx ${niceTex(solved.roots[1])}$.`)} /> : null}
             {solved.kind === "two" && solved.roots.some((x) => niceTex(x) !== numberTex(x)) ? <Line text={`$x_1\\approx ${numberTex(solved.roots[0])}$, $x_2\\approx ${numberTex(solved.roots[1])}$`} /> : null}
-            {solved.kind === "double" ? <Line text={t(lang, `Nghiệm kép: $x=${niceTex(solved.root)}$.`, `Double root: $x=${niceTex(solved.root)}$.`)} /> : null}
-            {solved.kind === "complex" ? <Line text={t(lang, `Vô nghiệm trên tập số thực, vì $\\Delta<0$. Trên tập số phức: $x=${numberTex(solved.roots[0].re)}\\pm ${numberTex(solved.roots[0].im)}\\,i$.`, `No real root, because $\\Delta<0$. Over the complex numbers: $x=${numberTex(solved.roots[0].re)}\\pm ${numberTex(solved.roots[0].im)}\\,i$.`)} /> : null}
+            {solved.kind === "double" ? <Line text={t(lang, `Nghiệm kép: $x\\approx ${niceTex(solved.root)}$.`, `Double root: $x\\approx ${niceTex(solved.root)}$.`)} /> : null}
+            {solved.kind === "complex" ? <Line text={t(lang, `Vô nghiệm trên tập số thực, vì $\\Delta<0$. Trên tập số phức: $x\\approx ${numberTex(solved.roots[0].re)}\\pm ${numberTex(solved.roots[0].im)}\\,i$.`, `No real root, because $\\Delta<0$. Over the complex numbers: $x\\approx ${numberTex(solved.roots[0].re)}\\pm ${numberTex(solved.roots[0].im)}\\,i$.`)} /> : null}
             {solved.kind !== "complex" ? <Line text={t(lang, `Đỉnh parabol: $\\left(${niceTex(-b / (2 * a))};${niceTex(c - (b * b) / (4 * a))}\\right)$.`, `Vertex: $\\left(${niceTex(-b / (2 * a))},${niceTex(c - (b * b) / (4 * a))}\\right)$.`)} /> : null}
           </>
         );
@@ -102,7 +102,7 @@ export function EquationPanel({ lang, mode, vars }: PanelProps) {
         : (
           <>
             <Line text={t(lang, `Có ${roots.length} nghiệm thực phân biệt:`, `${roots.length} distinct real root${roots.length === 1 ? "" : "s"}:`)} />
-            {roots.map((x, index) => <Line key={x} text={`$x_${index + 1}=${niceTex(x)}${niceTex(x) === numberTex(x) ? "" : `\\approx ${numberTex(x)}`}$`} />)}
+            {roots.map((x, index) => <Line key={x} text={`$x_${index + 1}\\approx ${niceTex(x)}${niceTex(x) === numberTex(x) ? "" : `\\approx ${numberTex(x)}`}$`} />)}
           </>
         );
     }
@@ -126,7 +126,7 @@ export function EquationPanel({ lang, mode, vars }: PanelProps) {
     else {
       const solved = solveSystem(rows as number[][]);
       result = solved.kind === "unique"
-        ? <Line text={t(lang, "Nghiệm duy nhất: ", "Unique solution: ") + solved.values.map((v, i) => `$${unknowns[i]}=${niceTex(v)}$`).join(", ") + "."} />
+        ? <Line text={t(lang, "Nghiệm duy nhất: ", "Unique solution: ") + solved.values.map((v, i) => `$${unknowns[i]}\\approx ${niceTex(v)}$`).join(", ") + "."} />
         : <Line text={solved.kind === "none" ? t(lang, "Hệ vô nghiệm: các phương trình mâu thuẫn nhau.", "No solution: the equations contradict each other.") : t(lang, "Hệ có vô số nghiệm: có phương trình suy ra được từ các phương trình còn lại.", "Infinitely many solutions: one equation follows from the others.")} />;
     }
   }
@@ -318,7 +318,7 @@ export function CalculusPanel({ lang, mode, vars }: PanelProps) {
           <Out>{a === null || b === null ? <p>{t(lang, "Nhập hai cận.", "Enter both limits.")}</p> : <Line text={area === null ? `$\\int_{${numberTex(a)}}^{${numberTex(b)}} f(x)\\,dx$: ${undefinedText}` : `$\\int_{${numberTex(a)}}^{${numberTex(b)}} f(x)\\,dx\\approx ${niceTex(Number(area.toPrecision(10)))}${niceTex(Number(area.toPrecision(10))) === numberTex(Number(area.toPrecision(10))) ? "" : `\\approx ${numberTex(area)}`}$`} />}</Out>
           <h3>{t(lang, "Nghiệm của f(x) = 0", "A root of f(x) = 0")}</h3>
           <div className="calc-grid"><Field label={t(lang, "Tìm gần $x=$", "Search near $x=$")} value={guess} onChange={setGuess} /></div>
-          <Out>{start === null ? <p>{t(lang, "Nhập giá trị bắt đầu.", "Enter a starting value.")}</p> : <Line text={root === null ? t(lang, "Không tìm thấy chỗ hàm đổi dấu quanh giá trị này. Hãy thử một giá trị bắt đầu khác.", "No sign change was found around this value. Try another starting value.") : `$x\\approx ${numberTex(root)}$${niceTex(root) === numberTex(root) ? "" : `, $x=${niceTex(root)}$`}`} />}</Out>
+          <Out>{start === null ? <p>{t(lang, "Nhập giá trị bắt đầu.", "Enter a starting value.")}</p> : <Line text={root === null ? t(lang, "Không tìm thấy chỗ hàm đổi dấu quanh giá trị này. Hãy thử một giá trị bắt đầu khác.", "No sign change was found around this value. Try another starting value.") : `$x\\approx ${numberTex(root)}$${niceTex(root) === numberTex(root) ? "" : `, $x\\approx ${niceTex(root)}$`}`} />}</Out>
           <p className="lecture-note">{t(lang, "Các kết quả ở đây là số gần đúng, dùng để kiểm tra lại bài làm tay.", "These are numerical approximations, meant for checking hand work.")}</p>
         </>
       )}
