@@ -79,14 +79,13 @@ export const lop03: GradeBook = {
         [vd(
           R`So sánh 25 và 30. Kết quả là 25 < 30.`,
           [buoc(R`Xem hàng chục: 2 nhỏ hơn 3.`, "Hàng chục quyết định số lớn hơn nhỏ hơn khi hàng đơn vị bằng nhau."), buoc(R`Vậy 25 < 30.`, "Hai chục hai, nhưng chục 2 nhỏ hơn chục 3 nên 25 nhỏ hơn 30.")],
-          ],
           R`25 < 30`,
           [{ expr: "25 < 30", expect: "true" }],
         )],
-        [luyen(R`So sánh 45 và 38. Kết quả là 45 > 38.`, [{ expr: "45 > 38", expect: "true" }], "Hàng chục 4 lớn hơn chục 3 nên 45 lớn hơn 38."), luyen(R`So sánh 67 và 67. Kết quả là 67 = 67.`, [{ expr: "67 = 67", expect: "true" }], "Hai số bằng nhau thì dùng ký hiệu =.")],
-      ],
-      { titleEn: "Comparing numbers with > < =", figure: "inequality" },
-    ),
+        [luyen(R`So sánh 45 và 38.`, R`45 > 38`, [{ expr: "45 > 38", expect: "true" }], "Hàng chục 4 lớn hơn chục 3 nên 45 lớn hơn 38."), luyen(R`So sánh 67 và 67.`, R`67 = 67`, [{ expr: "67 = 67", expect: "true" }], "Hai số bằng nhau thì dùng ký hiệu =.")],
+        { titleEn: "Comparing numbers with > < =", figure: "inequality" },
+      ),
+    ], "Comparing numbers"),
     chuong("nhan-chia", "Nhân và chia", [
       bai(
         "nhan-hai-chu",
@@ -318,46 +317,29 @@ export const lop03: GradeBook = {
         { titleEn: "Comparing two likelihoods" },
       ),
     ], "Likelihood"),
-  ],
     chuong("da-dang", "Đa dạng toán học", [
-      bai(
-        "buoc-dao-ham",
-        "Bước chứng minh với hàm số",
-        R`Số liệu giả định. Khi chứng minh một định nghĩa về hàm số, ta thường dùng phương pháp thay thế hoặc biến đổi để hiện thực sự định nghĩa.`,
-        [vd(
-          R`Cho hàm số $f(x) = x^2$. Chứng minh $f(-x) = f(x)$.`,
-          [buoc(R$f(-x) = (-x)^2 = x^2 = f(x)$.`, "Thay thế $-x$ vào hàm và đơn giản hóa.")],
-          R$f(-x) = f(x)$,],
-          [{ expr: "(-x)^2", expect: "x^2" }],
-        )],
-        [luyen(R$Cho hàm số $g(x) = x^2 + 3$. Chứng minh $g(-x) = g(x)$.`, [{ expr: "(-x)^2 + 3 = x^2 + 3" }], "Thay $-x$ vào hàm g."), luyen(R$Cho hàm số $h(x) = x^2 + x$. Chứng minh $h(-x) = h(x) + 2x$`, [{ expr: "(-x)^2 + (-x) = x^2 - x" }], "So sánh $h(-x)$ với $h(x)$.")]],
-      ),
-      chuong("logic", "Bài toán lý/logic", [
-        bai(
-          "kien-tra-dang-nhap",
-          "Kiểm tra định dạng nhập",
-          R`Số liệu giả định. Kiểm tra xem đầu vào có đúng định dạng số không. Dùng ký hiệu `, `>`, `<`, `=` để so sánh hai số.`,
-          [vd(
-            R`Kiểm tra xem `, `5` và `, `3` có hợp lệ không. Kết quả là `, `5 > 3`.`,
-            [buoc(R$5 lớn hơn 3 nên hợp lệ.`, "So sánh hai số nguyên.")],
-            R`5 > 3`,
-            [{ expr: "5 > 3", expect: "true" }],
-          )],
-          [luyen(R$Kiểm tra `, `8` và `, `2`. Kết quả là `, `8 > 2`.`, [{ expr: "8 > 2", expect: "true" }], "8 lớn hơn 2."), luyen(R$Kiểm tra `, `4` và `, `4`. Kết quả là `, `4 = 4`.`, [{ expr: "4 = 4", expect: "true" }], "Hai bằng nhau.")]],
-        ),
-      ),
-      chuong("thong-ke", "Thống kê mô tả", [
-        bai(
-          "trung-vi-phat-so",
-          "Trung bình và phương sai",
-          R`Số liệu giả định. Tính trung bình cộng và phương sai cho bộ dữ liệu nhỏ.`,
-          [vd(
-            R`Tính trung bình và phương sai cho bộ số $2, 4, 6$.`,
-            [buoc(R$Trung bình = $(2 + 4 + 6) : 3 = 4$.`, "Cộng ba số rồi chia cho 3."), buoc(R$Phương sai = $((2-4)^2 + (4-4)^2 + (6-4)^2) : 3 = $\frac{8}{3}$.`, "Quy tắc phương sai.")],
-            R$Trung bình là $4$ và phương sai là $\frac{8}{3}$,],
-            [{ expr: "(2+4+6)/3", expect: "4" }, { expr: "((2-4)^2+(4-4)^2+(6-4)^2)/3", expect: "8/3" }],
-          )],
-          [luyen(R$Tính trung bình và phương sai cho bộ số $1, 2, 3$.`, R$Trung bình là $2$ và phương sai là $\frac{2}{3}$.`, [{ expr: "(1+2+3)/3", expect: "2" }, { expr: "((1-2)^2+(2-2)^2+(3-2)^2)/3", expect: "2/3" }], "Áp dụng cùng công thức."), luyen(R$Tính trung bình và phương sai cho bộ số $5, 5, 5$.`, R$Trung bình là $5$ và phương sai là $0$.`, [{ expr: "(5+5+5)/3", expect: "5" }, { expr: "((5-5)^2+(5-5)^2+(5-5)^2)/3", expect: "0" }], "Tất cả số bằng nhau nên phương sai bằng $0$.")]],
-      ),
+      bai("buoc-dao-ham", "Bước chứng minh với hàm số",
+        R`Thay giá trị vào biểu thức để kiểm tra đẳng thức.`,
+        [vd(R`Cho $f(x)=x^2$. Chứng minh $f(-x)=f(x)$.`,
+          [buoc(R`$f(-x)=(-x)^2=x^2=f(x)$.`, "Bình phương hai số đối nhau bằng nhau.")],
+          R`$f(-x)=f(x)$.`, [{expr:"(-x)^2",expect:"x^2"}])],
+        [luyen(R`Cho $g(x)=x^2+3$. So sánh $g(-x)$ và $g(x)$.`, R`$g(-x)=g(x)$.`, [{expr:"(-x)^2+3",expect:"x^2+3"}]),
+         luyen(R`Cho $h(x)=x^2+x$. Tính $h(-x)$.`, R`$h(-x)=h(x)-2x$.`, [{expr:"(-x)^2-x",expect:"x^2-x"}])]),
+    ]),
+    chuong("logic", "Bài toán lý/logic", [
+      bai("kien-tra-dang-nhap", "Kiểm tra định dạng nhập",
+        "Dùng ký hiệu >, <, = để so sánh hai số.",
+        [vd("So sánh 5 và 3.", [buoc("5 lớn hơn 3.", "So sánh hai số nguyên.")], "5 > 3", [{expr:"5 > 3",expect:"true"}])],
+        [luyen("So sánh 8 và 2.", "8 > 2", [{expr:"8 > 2",expect:"true"}]), luyen("So sánh 4 và 4.", "4 = 4", [{expr:"4 = 4",expect:"true"}])]),
+    ]),
+    chuong("thong-ke", "Thống kê mô tả", [
+      bai("trung-vi-phat-so", "Trung bình và phương sai",
+        "Tính trung bình cộng và phương sai của bộ dữ liệu nhỏ.",
+        [vd("Tính trung bình và phương sai của 2, 4, 6.",
+          [buoc("Trung bình bằng 4.", "Cộng ba số rồi chia cho 3."), buoc(R`Phương sai bằng $\frac{8}{3}$.`, "Lấy trung bình bình phương độ lệch.")],
+          R`Trung bình là $4$, phương sai là $\frac{8}{3}$.`, [{expr:"(2+4+6)/3",expect:"4"},{expr:"((2-4)^2+(4-4)^2+(6-4)^2)/3",expect:"8/3"}])],
+        [luyen("Tính trung bình và phương sai của 1, 2, 3.", R`Trung bình là $2$, phương sai là $\frac{2}{3}$.`, [{expr:"(1+2+3)/3",expect:"2"},{expr:"((1-2)^2+(2-2)^2+(3-2)^2)/3",expect:"2/3"}]),
+         luyen("Tính trung bình và phương sai của 5, 5, 5.", "Trung bình là 5, phương sai là 0.", [{expr:"(5+5+5)/3",expect:"5"},{expr:"0",expect:"0"}])]),
+    ]),
   ],
 };
