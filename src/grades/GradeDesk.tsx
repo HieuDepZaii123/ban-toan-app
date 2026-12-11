@@ -1,3 +1,4 @@
+import { matchesGradeAnswer } from "./gradeAnswer.ts";
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { cards } from "../content/cards.ts";
 import { findLesson, lessonsOf } from "../content/grades/lessons.ts";
@@ -295,7 +296,7 @@ function AskForm({ ask, index, correct, onCorrect, onNote }: { ask: GradeAsk; in
   const [text, setText] = useState("");
   const [choice, setChoice] = useState(-1);
   function check() {
-    const ok = ask.kind === "number" ? near(text, ask.value, ask.tolerance ?? 0.001) : choice === ask.correct;
+    const ok = ask.kind === "choice" ? choice === ask.correct : matchesGradeAnswer(text, ask);
     onNote(ok ? t(lang, "Đúng.", "Correct.") : t(lang, "Chưa đúng. Hãy xem gợi ý rồi thử lại.", "Not yet. Read a hint and try again."));
     if (ok) onCorrect();
   }
@@ -317,7 +318,8 @@ function AskForm({ ask, index, correct, onCorrect, onNote }: { ask: GradeAsk; in
     <form className="grade-ask" onSubmit={(event) => { event.preventDefault(); check(); }}>
       <label>
         {t(lang, `Nhập đáp số cho bài ${index + 1}`, `Enter the answer to exercise ${index + 1}`)}
-        <input inputMode="decimal" aria-label={t(lang, `Đáp số bài ${index + 1}`, `Answer to exercise ${index + 1}`)} value={text} onChange={(event) => setText(event.target.value)} />
+        {ask.kind === "reducedFraction" && t(lang, " · Nhập phân số tối giản dạng a/b.", " · Enter a fraction in lowest terms as a/b.")}
+        <input inputMode={ask.kind === "reducedFraction" ? "text" : "decimal"} aria-label={t(lang, `Đáp số bài ${index + 1}`, `Answer to exercise ${index + 1}`)} value={text} onChange={(event) => setText(event.target.value)} />
       </label>
       <button type="submit" className="text-btn" disabled={correct}>{t(lang, "Kiểm tra", "Check")}</button>
     </form>
@@ -332,13 +334,6 @@ function tr(lang: "vi" | "en", item: { title: string; titleEn?: string }): strin
 /** A title for the browser tab, where formulas cannot render: "$y=ax^2$" becomes "y=ax^2". */
 function plainMath(text: string): string {
   return text.replace(/\$([^$]*)\$/g, "$1").replace(/\\circ/g, "°").replace(/\^°/g, "°");
-}
-
-function near(raw: string, value: number, tolerance: number): boolean {
-  const text = raw.trim().replace(",", ".");
-  const slash = text.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
-  const got = slash ? Number(slash[1]) / Number(slash[2]) : Number(text);
-  return Number.isFinite(got) && Math.abs(got - value) <= tolerance;
 }
 
 function parseGradePath(path: string): { grade?: number; lesson?: string } {

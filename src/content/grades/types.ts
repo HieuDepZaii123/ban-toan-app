@@ -35,9 +35,10 @@ export type GradeExample = {
   checks: GradeCheck[];
 };
 
-type AskNumber = { kind: "number"; value: number; tolerance?: number };
+export type AskNumber = { kind: "number"; value: number; tolerance?: number };
 type AskChoice = { kind: "choice"; options: string[]; correct: number };
-export type GradeAsk = AskNumber | AskChoice;
+export type AskReducedFraction = { kind: "reducedFraction"; numerator: number; denominator: number };
+export type GradeAsk = AskNumber | AskChoice | AskReducedFraction;
 
 export type GradeWidget = "fraction" | "line" | "linear" | "quadratic" | "area" | "circle" | "unit-circle";
 

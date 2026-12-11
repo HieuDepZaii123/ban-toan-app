@@ -1,4 +1,6 @@
 {
+"Giá trị lớn nhất.": "A maximum.",
+"Giá trị nhỏ nhất.": "A minimum.",
 "Với $b\\ge 0$, $\\sqrt{a^2 b}=|a|\\sqrt{b}$. Căn số học không âm, nên thừa số đưa ra ngoài căn là trị tuyệt đối của $a$, không phải chính $a$ khi $a$ âm.": "With $b\\ge 0$, $\\sqrt{a^2 b}=|a|\\sqrt{b}$. Since the principal square root is non-negative, the factor taken outside the radical is the absolute value of $a$, not exactly $a$ when $a$ is negative.",
 "Rút gọn $\\sqrt{12}$.": "Simplify $\\sqrt{12}$.",
 "Viết $12=2^2\\cdot 3$.": "Write $12=2^2\\cdot 3$.",
