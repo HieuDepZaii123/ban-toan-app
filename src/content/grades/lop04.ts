@@ -24,9 +24,9 @@ export const lop04: GradeBook = {
           [{ expr: "2*1000000+345*1000+678", expect: "2345678" }],
         )],
         [
-          luyen(R`Bốn triệu bằng bao nhiêu?`, R`Bốn triệu bằng $4\,000\,000$.`, [{ expr: "4*1000000", expect: "4000000" }], "Mỗi triệu là $1\\,000\\,000$. Bốn lần số đó nằm trong lớp triệu."),
-          luyen(R`Số nào lớn hơn, $3\,000\,000$ hay $999\,999$?`, R`Số $3\,000\,000$ lớn hơn.`, [{ expr: "3000000-999999", expect: "2000001" }], "Số có lớp triệu lớn hơn số chỉ tới lớp nghìn."),
-          luyen(R`Tính $1\,000\,000+20\,000$.`, R`Tổng bằng $1\,020\,000$.`, [{ expr: "1000000+20000", expect: "1020000" }], "Một triệu thêm hai mươi nghìn. Hàng triệu vẫn là $1$."),
+          luyen(R`Bốn triệu bằng bao nhiêu?`, R`Bốn triệu bằng $4\,000\,000$.`, [{ expr: "4*1000000", expect: "4000000" }], "Mỗi triệu là $1\\,000\\,000$. Bốn lần số đó nằm trong lớp tríu."),
+          luyen(R`Số nào lớn hơn, $3\,000\,000$ hay $999\,999$?`, R`Số $3\,000\,000$ lớn hơn.`, [{ expr: "3000000-999999", expect: "2000001" }], "Số có lớp tríu l?n hon s? ch? t?i l?p nghìn."),
+          luyen(R`Tính $1\,000\,000+20\,000$.`, R`Tổng bằng $1\,020\,000$.`, [{ expr: "1000000+20000", expect: "1020000" }], "Một triệu th�m hai mươi nghìn. Hàng tríu v�n l� $1$."),
         ],
         { titleEn: "Reading numbers in the millions" },
       ),
@@ -67,7 +67,7 @@ export const lop04: GradeBook = {
         )],
         [
           luyen(R`Phân số $\frac{1}{3}$ có bằng $\frac{2}{6}$ không?`, R`Có, hai phân số bằng nhau.`, [{ expr: "Rational(1,3)-Rational(2,6)", expect: "0" }], "Nhân tử và mẫu của phân số thứ nhất với $2$ được phân số thứ hai."),
-          luyen(R`Rút gọn $\frac{4}{10}$.`, R`Phân số tối giản là $\frac{2}{5}$.`, [{ expr: "Rational(4,10)", expect: "Rational(2,5)" }], "Chia tử và mẫu cho ước chung $2$. Giá trị phân số không đổi."),
+          { ...luyen(R`Rút gọn $\frac{4}{10}$.`, R`Phân số tối giản là $\frac{2}{5}$.`, [{ expr: "Rational(4,10)", expect: "Rational(2,5)" }], "Chia tử và mẫu cho ước chung $2$. Giá trị phân số không đổi."), ask: { kind: "reducedFraction", numerator: 2, denominator: 5 } },
           luyen(R`Hai phân số $\frac{3}{5}$ và $\frac{6}{10}$ có bằng nhau không?`, R`Có.`, [{ expr: "Rational(3,5)-Rational(6,10)", expect: "0" }], "Nhân tử và mẫu của $\\frac{3}{5}$ với $2$ được $\\frac{6}{10}$."),
         ],
         { titleEn: "Equivalent fractions" },
@@ -80,15 +80,15 @@ export const lop04: GradeBook = {
           R`So sánh $\frac{3}{7}$ với $\frac{5}{7}$, rồi tính $\frac{3}{4}:\frac{1}{2}$.`,
           [
             buoc(R`Cùng mẫu $7$ và $3<5$, nên $\frac{3}{7}<\frac{5}{7}$.`, "Mẫu dương và bằng nhau thì chỉ so sánh tử."),
-            buoc(R`Phép chia bằng $\frac{3}{4}\times\frac{2}{1}=\frac{3}{2}$.`, "Phân số đảo của $\\frac{1}{2}$ là $\\frac{2}{1}$. Nhân tử với tử và mẫu với mẫu."),
+            buoc(R`Phép chia bằng $\frac{3}{4}\\times\\frac{2}{1}=\\frac{3}{2}$.`, "Phân số đảo của $\\frac{1}{2}$ là $\\frac{2}{1}$. Nhân tử với tử và mẫu với mẫu."),
           ],
-          R`Phân số $\frac{3}{7}$ bé hơn $\frac{5}{7}$, và thương bằng $\frac{3}{2}$.`,
+          R`Phân số $\\frac{3}{7}$ bé hơn $\\frac{5}{7}$, và thương bằng $\\frac{3}{2}$.`,
           [{ expr: "Rational(5,7)-Rational(3,7)", expect: "Rational(2,7)" }, { expr: "Rational(3,4)/Rational(1,2)", expect: "Rational(3,2)" }],
         )],
         [
-          luyen(R`So sánh $\frac{1}{2}$ và $\frac{1}{3}$.`, R`Phân số $\frac{1}{2}$ lớn hơn.`, [{ expr: "Rational(1,2)-Rational(1,3)", expect: "Rational(1,6)" }], "Quy đồng mẫu $6$ được $\\frac{3}{6}$ và $\\frac{2}{6}$. Tử lớn hơn thì phân số lớn hơn."),
-          luyen(R`Tính $\frac{2}{3}:\frac{4}{5}$.`, R`Thương bằng $\frac{5}{6}$.`, [{ expr: "Rational(2,3)/Rational(4,5)", expect: "Rational(5,6)" }], "Nhân $\\frac{2}{3}$ với phân số đảo $\\frac{5}{4}$, rồi rút gọn."),
-          luyen(R`Tính $\frac{2}{8}+\frac{1}{8}$.`, R`Tổng bằng $\frac{3}{8}$.`, [{ expr: "Rational(2,8)+Rational(1,8)", expect: "Rational(3,8)" }], "Cùng mẫu thì cộng tử và giữ mẫu. Đây là phép cộng, không phải phép nhân."),
+          luyen(R`So sánh $\\frac{1}{2}$ và $\\frac{1}{3}$.`, R`Phân số $\\frac{1}{2}$ lớn hơn.`, [{ expr: "Rational(1,2)-Rational(1,3)", expect: "Rational(1,6)" }], "Quy đồng mẫu $6$ được $\\frac{3}{6}$ và $\\frac{2}{6}$. Tử lớn hơn thì phân số lớn hơn."),
+          luyen(R`Tính $\\frac{2}{3}:\\frac{4}{5}$.`, R`Thương bằng $\\frac{5}{6}$.`, [{ expr: "Rational(2,3)/Rational(4,5)", expect: "Rational(5,6)" }], "Nhân $\\frac{2}{3}$ với phân số đảo \\frac{5}{4}$, rồi rút gọn."),
+          luyen(R`Tính $\\frac{2}{8}+\\frac{1}{8}$.`, R`Tổng bằng \\frac{3}{8}$.`, [{ expr: "Rational(2,8)+Rational(1,8)", expect: "Rational(3,8)" }], "Cùng mẫu thì cộng tử và giữ mẫu. Đây là phép cộng, không phải phép nhân."),
         ],
         { titleEn: "Comparing and dividing fractions" },
       ),
@@ -161,7 +161,7 @@ export const lop04: GradeBook = {
         "Biểu đồ cột",
         R`Trên biểu đồ cột, chiều cao mỗi cột là số liệu của nhóm đó. Cột cao nhất là nhóm có số liệu lớn nhất.`,
         [vd(
-          R`Ba cột cao $2$, $5$ và $3$. Cột nào cao nhất, và tổng ba cột bằng bao nhiêu?`,
+          R`Ba cột cao $2, 5$ và $3$. Cột nào cao nhất, và tổng ba cột bằng bao nhiêu?`,
           [
             buoc(R`Cột cao nhất có độ cao $5$.`, "So sánh ba số liệu đọc trên biểu đồ."),
             buoc(R`Tổng bằng $2+5+3=10$.`, "Cộng đủ ba cột khi cần cả nhóm số liệu."),

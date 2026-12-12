@@ -9,22 +9,22 @@ type Named = Pt & { name: string };
 type Sel = { kind: "point" | "seg" | "circle"; index: number };
 
 const TOOLS: { id: Tool; vi: string; en: string; hintVi: string; hintEn: string }[] = [
-  { id: "circle", vi: "Compa", en: "Compass", hintVi: "Chọn tâm đường tròn.", hintEn: "Pick the centre of the circle." },
-  { id: "chon", vi: "Chọn", en: "Select", hintVi: "Chạm một điểm hoặc một đoạn để tô sáng.", hintEn: "Tap a point or a segment to highlight it." },
-  { id: "move", vi: "Kéo", en: "Drag", hintVi: "Kéo một điểm đã dựng.", hintEn: "Drag a point you already placed." },
-  { id: "point", vi: "Điểm", en: "Point", hintVi: "Chạm lên lưới để đặt điểm.", hintEn: "Tap the grid to place a point." },
-  { id: "seg", vi: "Đoạn", en: "Segment", hintVi: "Chọn hai điểm để nối đoạn.", hintEn: "Pick two points to draw a segment." },
-  { id: "mid", vi: "Trung điểm", en: "Midpoint", hintVi: "Chọn hai điểm. Trung điểm hiện ra và nối vào đoạn.", hintEn: "Pick two points. The midpoint appears on the segment." },
-  { id: "perp", vi: "Vuông góc", en: "Perpendicular", hintVi: "Chọn hai điểm của đường, rồi điểm cần hạ vuông góc.", hintEn: "Pick two points of a line, then the point to drop a perpendicular from." },
-  { id: "parallel", vi: "Song song", en: "Parallel", hintVi: "Chọn hai điểm của đường, rồi điểm cần dựng đường song song qua đó.", hintEn: "Pick two points of a line, then the point to draw a parallel through." },
-  { id: "intersect", vi: "Giao điểm", en: "Intersection", hintVi: "Chọn bốn điểm, mỗi cặp xác định một đường thẳng.", hintEn: "Pick four points; each pair defines one line." },
-  { id: "lineCircle", vi: "Giao đường–tròn", en: "Line–circle", hintVi: "Chọn hai điểm của đường thẳng, rồi tâm và một điểm trên đường tròn.", hintEn: "Pick two points of the line, then the centre and a point on the circle." },
-  { id: "bisect", vi: "Phân giác", en: "Angle bisector", hintVi: "Chọn ba điểm A, B, C. Phân giác góc ABC được dựng qua B.", hintEn: "Pick three points A, B, C. The bisector of angle ABC is drawn through B." },
+  { id: "point", vi: "Điểm", en: "Point", hintVi: "Chạm vào lưới để đặt điểm mới. Mỗi điểm được đặt được tên P1, P2...", hintEn: "Tap on the grid to place a new point. Each point is named P1, P2, ..." },
+  { id: "seg", vi: "Đoạn", en: "Segment", hintVi: "Chọn hai điểm đã đặt để nối thành đoạn thẳng.", hintEn: "Pick two already-placed points to draw a segment." },
+  { id: "circle", vi: "Compa", en: "Compass", hintVi: "Chọn tâm điểm rồi chọn một điểm khác trên đường tròn.", hintEn: "Pick the center point, then pick another point on the circumference." },
+  { id: "goc", vi: "Đo góc", en: "Measure angle", hintVi: "Chọn ba điểm A, B, C theo thứ tự để đo góc ABC (°).", hintEn: "Pick three points A, B, C in order to measure angle ABC in degrees." },
+  { id: "perp", vi: "Vuông góc", en: "Perpendicular", hintVi: "Chọn hai điểm xác định đường, rồi chọn điểm để hạ đường vuông góc.", hintEn: "Pick two points defining a line, then pick the point to drop a perpendicular from." },
+  { id: "parallel", vi: "Song song", en: "Parallel", hintVi: "Chọn hai điểm xác định đường, rồi chọn điểm cần dựng đường song song qua đó.", hintEn: "Pick two points defining a line, then pick the point through which to draw the parallel." },
+  { id: "mid", vi: "Trung điểm", en: "Midpoint", hintVi: "Chọn hai điểm. Trung điểm sẽ hiện ra và đoạn nối sẽ được cắt đôi.", hintEn: "Pick two points. The midpoint appears and the segment is bisected." },
+  { id: "bisect", vi: "Phân giác", en: "Angle bisector", hintVi: "Chọn ba điểm A, B, C. Phân giác sẽ dựng qua B và chia đôi góc ABC.", hintEn: "Pick three points A, B, C. The bisector is drawn through B, dividing angle ABC in two." },
   { id: "mediatrix", vi: "Trung trực", en: "Perpendicular bisector", hintVi: "Chọn hai điểm. Trung trực đi qua trung điểm và vuông góc với đoạn nối.", hintEn: "Pick two points. The perpendicular bisector crosses the midpoint at right angles." },
-  { id: "goc", vi: "Đo góc", en: "Measure angle", hintVi: "Chọn ba điểm A, B, C để đo góc ABC tính bằng độ.", hintEn: "Pick three points A, B, C to measure angle ABC in degrees." },
-  { id: "transform", vi: "Biến đổi", en: "Transform", hintVi: "Chọn một điểm rồi dùng điều khiển để tịnh tiến, xoay hoặc phóng tỉ lệ.", hintEn: "Pick a point, then use the controls to translate, rotate or scale it." },
-  { id: "extreme", vi: "Cực trị", en: "Extremum", hintVi: "Nhập a, b, c để xem đỉnh parabol y = ax² + bx + c.", hintEn: "Enter a, b, c to see the vertex of y = ax² + bx + c." },
-  { id: "root", vi: "Nghiệm", en: "Roots", hintVi: "Nhập a, b, c để giải phương trình ax² + bx + c = 0.", hintEn: "Enter a, b, c to solve ax² + bx + c = 0." },
+  { id: "intersect", vi: "Giao điểm", en: "Intersection", hintVi: "Chọn bốn điểm: hai điểm cho đường thẳng thứ nhất, hai điểm cho đường thẳng thứ hai.", hintEn: "Pick four points: two for the first line, two for the second line." },
+  { id: "lineCircle", vi: "Giao đường–tròn", en: "Line–circle", hintVi: "Chọn hai điểm đường thẳng, tâm đường tròn, rồi một điểm trên đường tròn.", hintEn: "Pick two points on the line, the circle center, then a point on the circumference." },
+  { id: "chon", vi: "Chọn", en: "Select", hintVi: "Chạm vào điểm hoặc đoạn để tô sáng và chọn nó.", hintEn: "Tap on a point or segment to select and highlight it." },
+  { id: "move", vi: "Kéo", en: "Drag", hintVi: "Kéo một điểm đã dựng để di chuyển nó.", hintEn: "Drag an already-placed point to move it." },
+  { id: "transform", vi: "Biến đổi", en: "Transform", hintVi: "Chọn điểm rồi dùng thanh trượt để tịnh tiến, xoay hoặc phóng tỉ lệ.", hintEn: "Pick a point, then use the controls to translate, rotate or scale it." },
+  { id: "extreme", vi: "Cực trị", en: "Extremum", hintVi: "Nhập hệ số a, b, c để thấy đỉnh parabol y = ax² + bx + c.", hintEn: "Enter coefficients a, b, c to see the vertex of y = ax² + bx + c." },
+  { id: "root", vi: "Nghiệm", en: "Roots", hintVi: "Nhập hệ số a, b, c để giải phương trình ax² + bx + c = 0.", hintEn: "Enter coefficients a, b, c to solve ax² + bx + c = 0." },
 ];
 const NAMES = "ABCDEFGHJKLMNPQRSTUVWXYZ";
 

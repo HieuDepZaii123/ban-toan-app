@@ -35,9 +35,11 @@ const knowledgeLoaders: Record<string, () => Promise<{ default: EnDict }>> = {
   combo: () => import("./knowledge/combo.json"),
   probability: () => import("./knowledge/probability.json"),
   "thong-ke": () => import("./knowledge/thong-ke.json"),
-  "linear-algebra": () => import("./knowledge/linear-algebra.json"),
-  "calculus-advanced": () => import("./knowledge/calculus-advanced.json"),
-  "probability-advanced": () => import("./knowledge/probability-advanced.json"),
+  "linear-algebra": () => import("./knowledge-university/linear-algebra.json"),
+  "calculus-advanced": () => import("./knowledge-university/calculus-advanced.json"),
+  "probability-advanced": () => import("./knowledge-university/probability-advanced.json"),
+  optimization: () => import("./knowledge-university/optimization.json"),
+  "stochastic-calculus": () => import("./knowledge-university/stochastic-calculus.json"),
 };
 
 export function loadGradeEn(grade: number): Promise<EnDict | null> {

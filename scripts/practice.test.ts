@@ -42,6 +42,24 @@ for (let grade = 10; grade <= 12; grade += 1) {
 }
 assert.equal(new Set(gradePractice.map((item) => item.id)).size, gradePractice.length);
 assert.ok(checkMarked(gradePractice.slice(handPractice.length)) >= 1000, "số được quá ít đáp án");
+
+// Regression: preserve all six restored template ID ranges and independently
+// derive the answer from the numbers actually shown in each prompt.
+for (const [grade, key] of [[1,"tong3"],[1,"tien"],[2,"trunho2"],[2,"phan"],[3,"chia3"],[3,"do"]] as const) {
+  const prefix = `l${grade}-${key}-`;
+  const items = gradePractice.filter(item => item.id.startsWith(prefix));
+  assert.deepEqual(items.map(item => item.id), Array.from({length:10}, (_, i) => prefix + (i+1)));
+  checkShape(items, prefix);
+  assert.equal(checkMarked(items), 10, prefix);
+  for (const item of items) {
+    const numbers = [...item.prompt.matchAll(/\d+/g)].map(match => Number(match[0]));
+    const [a,b,c] = numbers;
+    const expected = key === "tong3" ? a+b+c : key === "tien" ? a+b :
+      key === "chia3" ? a/b : key === "do" ? Math.max(a,b,c)-Math.min(a,b,c) : a-b;
+    assert.equal(Number(item.expect), expected, item.id);
+  }
+}
+
 const ids = sharedDrill.map((item) => item.id);
 assert.equal(resolveDrillIndex(ids, "5", null), 5);
 assert.equal(resolveDrillIndex(ids, "0", "bac1"), ids.indexOf("bac1"));

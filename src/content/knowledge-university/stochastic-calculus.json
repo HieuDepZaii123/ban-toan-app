@@ -1,0 +1,21 @@
+{
+  "Calođer Brownian motion: $B_t$ là quá trình Brownian có $B_0 = 0$, tăng trưởng $B_t \sim N(0, t)$.": "Brownian motion: $B_t$ with $B_0 = 0$, $B_t \sim N(0, t)$, independent increments.",
+  "Ito's lemma: $df(B_t) = f'(B_t) dB_t + \frac{1}{2} f''(B_t) dt$.": "Ito's lemma: $df(B_t) = f'(B_t) dB_t + \frac{1}{2} f''(B_t) dt$, extension of chain rule for stochastic processes.",
+  "Stochastic differential equation: $dX_t = \mu(X_t, t) dt + \sigma(X_t, t) dB_t$.": "SDE: $dX_t = \mu(X_t, t) dt + \sigma(X_t, t) dB_t$, drift $\mu$ and diffusion $\sigma$.",
+  "Phương trình Black-Scholes: $dS_t = \mu S_t dt + \sigma S_t dB_t$, dùng để chốt giá option.": "Black-Scholes SDE: $dS_t = \mu S_t dt + \sigma S_t dB_t$, for option pricing.",
+  "Black-Scholes formula: $C = S_0 \Phi(d_1) - K e^{-rT} \Phi(d_2)$, với $d_1 = \frac{\ln(S_0/K) + (r + \sigma^2/2)T}{\sigma\sqrt{T}}$.": "Black-Scholes formula: $C = S_0 \Phi(d_1) - K e^{-rT} \Phi(d_2)$, where $d_1 = \frac{\ln(S_0/K) + (r + \sigma^2/2)T}{\sigma\sqrt{T}}$.",
+  "Môi trường rủi ro: $dS_t = \mu S_t dt + \sigma S_t dB_t$ với $\mu$ là drift, $\sigma$ là volatility.": "Risk-neutral framework: $dS_t = \mu S_t dt + \sigma S_t dB_t$, $\mu$ drift, $\sigma$ volatility.",
+  "Phân phối log-normal: $S_T = S_0 e^{(\mu - \sigma^2/2)T + \sigma B_T} \sim \ln\mathcal{N}(\ln S_0 + (\mu - \sigma^2/2)T, \sigma^2 T)$.": "Log-normal distribution: $S_T = S_0 e^{(\mu - \sigma^2/2)T + \sigma B_T} \sim \ln\mathcal{N}(\ln S_0 + (\mu - \sigma^2/2)T, \sigma^2 T)$.",
+  "VaR (Value at Risk): $VaR_\alpha = -\inf\{x: P(Loss > x) \leq 1-\alpha\}$, chỉ số rủi ro giá trị tại mức $\alpha$.": "VaR: $VaR_\alpha = -\inf\{x: P(Loss > x) \leq 1-\alpha\}$, loss quantile at confidence $\alpha$.",
+  "CVaR (Conditional VaR): $CVaR_\alpha = E[Loss | Loss > VaR_\alpha]$, kỳ vọng mất mát vượt qua VaR.": "CVaR: $CVaR_\alpha = E[Loss | Loss > VaR_\alpha]$, expected loss beyond VaR.",
+  "Hệ số khuấy động: $\gamma = \frac{E[(R_t - \mu)^3]}{\sigma^3}$, đo độ lệch đối xứng của phân phối lợi nhuận.": "Skewness: $\gamma = \frac{E[(R_t - \mu)^3]}{\sigma^3}$, asymmetry of return distribution.",
+  "Kurtosis: $\kappa = \frac{E[(R_t - \mu)^4]}{\sigma^4} - 3$, đo độ dày đuôi phân phối (3 = chuẩn).": "Kurtosis: $\kappa = \frac{E[(R_t - \mu)^4]}{\sigma^4} - 3$, tail weight (3 = normal).",
+  "Phổ onward returns: $R_{t+1} = \mu + \phi R_t + \epsilon_{t+1}$, mô hình AutoRegressive.": "AR model: $R_{t+1} = \mu + \phi R_t + \epsilon_{t+1}$, autoregressive process.",
+  "MA model: $R_{t+1} = \mu + \epsilon_{t+1} + \theta \epsilon_t$, Moving Average.": "MA model: $R_{t+1} = \mu + \epsilon_{t+1} + \theta \epsilon_t$, moving average.",
+  "ARIMA: $(p, d, q)$ kết hợp AR, differencing, MA cho dữ liệu thời gian không định về.": "ARIMA: $(p, d, q)$ combination of AR, differencing, MA for non-stationary time series.",
+  "Markowitz portfolio: $\min \omega^T \Sigma \omega$ sao cho $\omega^T \mu = \mu_p$, $\sum \omega_i = 1$.": "Markowitz: minimize $\omega^T \Sigma \omega$ subject to expected return $\mu_p$ and weights sum to 1.",
+  "Efficient frontier: tập các portfolio tối ưu hóa trade-off rủi ro/lợi nhuận.": "Efficient frontier: set of optimal portfolios offering best expected return for given risk.",
+  "Capital Market Line: $E[R_p] = R_f + \frac{E[R_m] - R_f}{\sigma_m} \sigma_p$, đường nghiệm giữa rủi ro và trả biến.": "CML: $E[R_p] = R_f + \frac{E[R_m] - R_f}{\sigma_m} \sigma_p$, line from risk-free to market portfolio.",
+  "Stochastic calculus nền tảng cho pricing option và quản lý rủi ro trong tài chính lượng.": "Stochastic calculus foundations for option pricing and risk management in quantitative finance.",
+  "Dùng để mô hình hóa giá cổ phiếu, tỷ giá hối đoái, lãi suất và các sản phẩm tài chính phức tạp.": "Used to model stock prices, FX rates, interest rates and complex financial products."
+}
