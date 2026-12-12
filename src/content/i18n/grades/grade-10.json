@@ -1,4 +1,6 @@
 {
+"Sau khi đã chọn trưởng nhóm, những bạn nào còn có thể làm phó nhóm?": "Once the leader is chosen, who can still be the deputy?",
+"Với mỗi cách chọn trưởng nhóm, có bao nhiêu cách hoàn tất cặp trưởng và phó?": "For each choice of leader, how many ways can you complete the pair?",
 "Mệnh đề là câu khẳng định hoặc đúng hoặc sai, không thể vừa đúng vừa sai. Phủ định của một mệnh đề đúng là mệnh đề sai, và ngược lại.": "A proposition is an affirmative statement that is either true or false; it cannot be both.",
 "Xét mệnh đề $P$: \"$6$ là số chẵn\". Nêu tính đúng sai của $P$ và của phủ định $P$.": "Consider the proposition $P$: \"$6$ is an even number\". Determine the truth value of $P$ and its negation $P$.",
 "Mệnh đề $P$ đúng vì $6$ chia cho $2$ dư $0$.": "Proposition $P$ is true because $6$ divided by $2$ leaves a remainder of $0$.",

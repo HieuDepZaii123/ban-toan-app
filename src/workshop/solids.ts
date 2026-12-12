@@ -1,9 +1,10 @@
-/** Số liệu khối trong xưởng. Slider nào hiện thì phải vào công thức và hình. */
-
+/** Solid kinds (shapes) supported in the geometry workshop. */
 export type SolidKind = "tru" | "non" | "cau" | "lang" | "chop" | "tu" | "hop" | "lap" | "prism";
 
+/** Parameters for all solid shapes: a, b, h (base length, width/other base, height). */
 export type SolidParams = { a: number; b: number; h: number };
 
+/** Labels for each solid kind (Vietnamese/English). */
 export const SOLID_LABEL: Record<SolidKind, string> = {
   tru: "Trụ",
   non: "Nón",
@@ -16,6 +17,10 @@ export const SOLID_LABEL: Record<SolidKind, string> = {
   prism: "Hình cơ cấu",
 };
 
+/**
+ * Tính thể tích khối (cm³).
+ * Mỗi hình có công thức riêng tùy hình cơ sở và chiều cao.
+ */
 export function solidVolume(kind: SolidKind, p: SolidParams): number {
   if (kind === "tru") return Math.PI * p.a * p.a * p.b;
   if (kind === "non") return (Math.PI * p.a * p.a * p.b) / 3;
@@ -28,7 +33,10 @@ export function solidVolume(kind: SolidKind, p: SolidParams): number {
   return p.a * p.b * p.h;
 }
 
-/** Diện tích bề mặt của khối sól. */
+/**
+ * Diện tích bề mặt của khối sól (cm²).
+ * Mỗi hình có công thức tính theo các cạnh a, b, h khác nhau.
+ */
 export function solidSurface(kind: SolidKind, p: SolidParams): number {
   if (kind === "tru") return 2 * Math.PI * p.a * p.a + 2 * Math.PI * p.a * p.b;
   if (kind === "non") {

@@ -147,36 +147,57 @@ function CameraStage({ onShot, onLibrary, onClose }: {
     let live = true;
     let media: MediaStream | null = null;
     let currentTrack: MediaStreamTrack | null = null;
-    const ended = () => {
-      if (!live) return;
+    let attachedVideo: HTMLVideoElement | null = null;
+    const releaseStream = () => {
+      currentTrack?.removeEventListener("ended", ended);
+      if (attachedVideo && attachedVideo.srcObject === media) attachedVideo.srcObject = null;
+      media?.getTracks().forEach((item) => item.stop());
+      attachedVideo = null;
+      currentTrack = null;
+      media = null;
+    };
+    const resetCamera = () => {
       generation.current += 1;
       torchPending.current = false;
       if (shotTimer.current !== null) window.clearTimeout(shotTimer.current);
       shotTimer.current = null;
-      media?.getTracks().forEach(item => item.stop());
-      media = null;
+      releaseStream();
       setReady(false);
       setTrack(null);
       setTorch(false);
+      setTorchError(false);
       setFlash(false);
+    };
+    const ended = () => {
+      if (!live) return;
+      resetCamera();
       setFailed("none");
     };
     const devices = navigator.mediaDevices;
     if (!active) return;
-    setFailed("");
-    if (!devices?.getUserMedia) { setFailed("none"); return; }
-    void Promise.resolve().then(() => devices.getUserMedia({ video: { facingMode: { ideal: facing }, width: { ideal: 2560 }, height: { ideal: 1440 } }, audio: false }))
-      .then((stream) => {
+    void Promise.resolve()
+      .then(async () => {
+        if (!live) return;
+        if (!devices?.getUserMedia) {
+          setFailed("none");
+          return;
+        }
+        setFailed("");
+        const stream = await devices.getUserMedia({
+          video: { facingMode: { ideal: facing }, width: { ideal: 2560 }, height: { ideal: 1440 } },
+          audio: false,
+        });
         if (!live) return stream.getTracks().forEach((item) => item.stop());
         media = stream;
         const el = video.current;
         if (el) {
+          attachedVideo = el;
           el.srcObject = stream;
           void el.play().catch(() => { /* muted inline video may autoplay; a refusal just leaves the first frame */ });
         }
         currentTrack = stream.getVideoTracks()[0] ?? null;
         if (!currentTrack) { ended(); return; }
-        currentTrack.addEventListener?.("ended", ended);
+        currentTrack.addEventListener("ended", ended);
         setTrack(currentTrack);
         void Promise.resolve().then(() => devices.enumerateDevices())
           .then((list) => { if (live) setCameras(list.filter((item) => item.kind === "videoinput").length); })
@@ -184,23 +205,13 @@ function CameraStage({ onShot, onLibrary, onClose }: {
       })
       .catch((error: unknown) => {
         if (!live) return;
+        resetCamera();
         const name = error instanceof DOMException ? error.name : "";
         setFailed(name === "NotAllowedError" || name === "SecurityError" ? "denied" : "none");
       });
     return () => {
       live = false;
-      currentTrack?.removeEventListener?.("ended", ended);
-      generation.current += 1;
-      torchPending.current = false;
-      if (shotTimer.current !== null) window.clearTimeout(shotTimer.current);
-      shotTimer.current = null;
-      setFlash(false);
-      if (video.current?.srcObject === media && video.current) video.current.srcObject = null;
-      media?.getTracks().forEach((item) => item.stop());
-      setReady(false);
-      setTrack(null);
-      setTorch(false);
-      setTorchError(false);
+      resetCamera();
     };
   }, [facing, active]);
 
