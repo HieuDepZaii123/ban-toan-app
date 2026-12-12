@@ -1,8 +1,9 @@
+import { pointerPoint as point } from "./pointer.ts";
+import { DragGraph } from "./DragGraph.tsx";
 import { useRef, type PointerEvent } from "react";
 import { seqInit, seqRange } from "../content/params.ts";
 import { fmt, snap } from "../lib/format.ts";
 import { arithSum, arithTerm, bouncePath, geomInfinite, geomPartial, geomTerm, savingsSum } from "../lib/math.ts";
-import { writeParams } from "../lib/store.ts";
 import { t } from "../lib/text.ts";
 import { Live } from "../ui/Live.tsx";
 import { MathText } from "../ui/MathText.tsx";
@@ -10,7 +11,6 @@ import { useLang } from "../ui/useLang.ts";
 import { Slider } from "../ui/Slider.tsx";
 import { useCalm, useClock } from "./clock.ts";
 import { dot, drawAxes, halo, makeMap, paintBase, readColors, type Map2, type PlotColors } from "./draw.ts";
-import { Graph } from "./Graph.tsx";
 import { useLessonState } from "./lessonState.ts";
 import { SceneBar } from "./SceneBar.tsx";
 
@@ -21,7 +21,7 @@ const NONE: Hit = { hx: -999, hy: -999, hx2: -999, hy2: -999, to: () => 0, to2: 
 export function SequenceLab() {
   const lang = useLang();
   const calm = useCalm();
-  const { values, ref, patch, play, halt, playing } = useLessonState("sequence", seqInit, seqRange);
+  const { values, patch, playing, stop, choose, togglePlayback } = useLessonState("sequence", seqInit, seqRange);
   const hit = useRef<Hit>(NONE);
   const which = useRef<1 | 2>(1);
   const dragging = useRef(false);
@@ -43,31 +43,15 @@ export function SequenceLab() {
   const path = bouncePath(drop, ratio);
   const saved = savingsSum(months);
 
-  const stop = () => {
-    halt();
-    writeParams("sequence", ref.current);
-  };
-
   useClock(playing && scene === 0 && !calm, 2800, false, (u) => patch({ n: snap(1 + 9 * u, 1, 1, 12) }, true), stop);
   useClock(playing && scene === 1 && !calm, 2800, false, (u) => patch({ gn: snap(1 + 7 * u, 1, 1, 8) }, true), stop);
   useClock(playing && scene === 2 && !calm, 3000, false, (u) => patch({ months: snap(1 + 11 * u, 1, 1, 12) }, true), stop);
 
-  const toggle = () => {
-    if (calm) return;
-    if (playing) {
-      stop();
-      return;
-    }
-    play();
+  const toggle = () => togglePlayback(calm, () => {
     if (scene === 0) patch({ n: 1 }, true);
     if (scene === 1) patch({ gn: 1 }, true);
     if (scene === 2) patch({ months: 1 }, true);
-  };
-
-  const choose = (next: number) => {
-    stop();
-    patch({ scene: next });
-  };
+  });
 
   const live = scene === 0
     ? t(
@@ -92,11 +76,6 @@ export function SequenceLab() {
     if (scene === 0) hit.current = drawArith(ctx, width, height, u1, d, n, colors);
     else if (scene === 1) hit.current = drawGeom(ctx, width, height, g1, q, gn, colors);
     else hit.current = drawSave(ctx, width, height, drop, ratio, months, colors);
-  };
-
-  const point = (event: PointerEvent<HTMLDivElement>) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    return { x: event.clientX - rect.left, y: event.clientY - rect.top };
   };
 
   const onDown = (event: PointerEvent<HTMLDivElement>) => {
@@ -136,23 +115,9 @@ export function SequenceLab() {
           { id: 2, vi: "Tiết kiệm", en: "Savings" },
         ]}
       />
-      <div
-        className="graph-wrap"
-        onPointerDown={onDown}
-        onPointerMove={(event) => {
-          if (!dragging.current) return;
-          const p = point(event);
-          apply(p.x, p.y);
-        }}
-        onPointerUp={() => {
-          dragging.current = false;
-        }}
-        onPointerCancel={() => {
-          dragging.current = false;
-        }}
-      >
-        <Graph draw={draw} label={live} />
-      </div>
+      <DragGraph draw={draw} label={live} dragging={dragging} onPointerDown={onDown}
+        onDrag={(event) => { const p = point(event);
+          apply(p.x, p.y); }} />
       <Live text={live} />
       {scene === 0 ? (
         <dl className="readout">

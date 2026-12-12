@@ -172,12 +172,14 @@ function GradeRun({ grade }: { grade: number }) {
 
 function QuestionCard({ question, picked, dang, onChoose, footer }: { question: GradeQuestion; picked: number | undefined; dang?: string; onChoose: (choice: number) => void; footer?: ReactNode }) {
   const lang = useLang();
+  // Preserve choice letters from before generated upper-grade IDs gained their namespace.
+  const shuffleId = question.id.replace(/^quick-(l(?:10|11|12)-.+-\d+)$/, "$1");
   return (
     <article className="tool-card">
       {dang ? <p className="lecture-note">{t(lang, "Dạng bài", "Exercise type")}: {dang}</p> : null}
       <h2><MathText text={question.prompt} /></h2>
       <div className="choices" role="group" aria-label={t(lang, "Các lựa chọn", "Choices")}>
-        {displayOrder(question.id, question.choices.length).map((choiceIndex, shownAt) => {
+        {displayOrder(shuffleId, question.choices.length).map((choiceIndex, shownAt) => {
           const choice = question.choices[choiceIndex] ?? "";
           const state = picked === undefined ? "" : choiceIndex === question.answer ? " is-right" : picked === choiceIndex ? " is-wrong" : "";
           return (

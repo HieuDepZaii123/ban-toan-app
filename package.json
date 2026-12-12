@@ -21,7 +21,9 @@
     "free-llm:sync": "tsx scripts/sync-free-llm.ts",
     "db:migrate": "tsx scripts/db.ts migrate",
     "db:status": "tsx scripts/db.ts status",
-    "db:copy-sqlite": "tsx scripts/db.ts copy-sqlite"
+    "db:copy-sqlite": "tsx scripts/db.ts copy-sqlite",
+    "icons:build": "tsx scripts/build-icons.ts",
+    "test:seo": "tsx scripts/seo.test.ts"
   },
   "dependencies": {
     "@ai-sdk/openai": "^4.0.104",
@@ -38,9 +40,11 @@
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.5.15",
+    "@resvg/resvg-js": "^2.6.2",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.10",
+    "@types/jsdom": "^30.0.0",
     "@types/node": "^24.13.3",
     "@types/pg": "^8.23.1",
     "@types/qrcode": "^1.5.6",
