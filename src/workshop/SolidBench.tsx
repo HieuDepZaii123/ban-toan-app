@@ -321,7 +321,7 @@ function Bench({ title, view, setView, lessonStart }: { title: string; view: Vie
           <span>{view.params.h}</span>
         </label>
       ) : null}
-      <p><MathText text={lessonStart && (view.kind === "hop" || view.kind === "lap") ? `$V=${view.kind === "lap" ? view.params.a + "^3" : [view.params.a, view.params.b, view.params.h].join("\\times ")}=${solidVolume(view.kind, view.params)}\\,\\mathrm{cm}^3, S=${solidSurface(view.kind, view.params)}\\mathrm{cm}^2$` : `${solidFormula(view.kind, view.params)}, Surface: ${solidSurface(view.kind, view.params)}\\mathrm{cm}^2`} /></p>
+      <p><MathText text={lessonStart && (view.kind === "hop" || view.kind === "lap") ? `$V=${view.kind === "lap" ? view.params.a + "^3" : [view.params.a, view.params.b, view.params.h].join("\\times ")}=${solidVolume(view.kind, view.params)}\\,\\mathrm{cm}^3, S=${solidSurface(view.kind, view.params)}\\mathrm{cm}^2$` : `${solidFormula(view.kind, view.params)}, ${t(lang, "Diện tích", "Surface area")}: $${solidSurface(view.kind, view.params)}\\,\\mathrm{cm}^2$`} /></p>
     </section>
   );
 }
