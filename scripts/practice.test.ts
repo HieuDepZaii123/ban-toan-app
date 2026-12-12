@@ -3,6 +3,7 @@
  * Run with: tsx scripts/practice.test.ts
  */
 import assert from "node:assert/strict";
+import katex from "katex";
 import { execFileSync } from "node:child_process";
 import { sharedDrill } from "../src/content/sharedDrill.ts";
 import { gradePractice, handPractice, questionsForGrade } from "../src/grades/practiceBank.ts";
@@ -47,7 +48,14 @@ for (const [grade, keys] of [[1, ["tong3", "tien"]], [2, ["trunho2", "phan"]], [
     checkShape(rows, key);
     for (const q of rows) {
       assert.equal(Number(q.choices[q.answer].match(/\$([0-9]+)\$/)?.[1]), Number(q.expect), q.id);
+      const numbers = [...q.prompt.matchAll(/\d+/g)].map(m => Number(m[0]));
+      const [a,b,c] = numbers;
+      const expected = key === "tong3" ? a+b+c : key === "tien" ? a+b :
+        key === "trunho2" ? a-b : key === "phan" ? a/(q.prompt.includes("phần hai") ? 2 : 5) :
+        key === "chia3" ? a/b : Math.max(a,b,c);
+      assert.equal(Number(q.expect), expected, q.id);
       for (const str of [q.prompt, ...q.choices, ...q.steps]) {
+        for (const match of str.matchAll(/\$([^$]+)\$/g)) katex.renderToString(match[1], {throwOnError: true});
         assert.equal((str.match(/\$/g)?.length ?? 0) % 2, 0, q.id);
       }
     }

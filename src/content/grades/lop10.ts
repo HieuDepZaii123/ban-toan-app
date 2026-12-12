@@ -345,7 +345,7 @@ export const lop10: GradeBook = {
         )],
         [
           luyen(R`Số mật khẩu $3$ chữ số khác nhau lập từ năm chữ số $1,2,3,4,5$ bằng bao nhiêu?`, R`Có $60$ mật khẩu.`, [{ expr: "5*4*3", expect: "60" }], W.hv),
-          luyen(R`Chọn lần lượt trưởng và phó từ $5$ bạn. Có bao nhiêu cách?`, R`Có $20$ cách.`, [{ expr: "5*4", expect: "20" }], "Hai chức vụ khác nhau nên kể thứ tự. Chọn trưởng trước rồi chọn phó trong số bạn còn lại."),
+          { ...luyen(R`Chọn lần lượt trưởng và phó từ $5$ bạn. Có bao nhiêu cách?`, R`Có $20$ cách.`, [{ expr: "5*4", expect: "20" }], "Hai chức vụ khác nhau nên kể thứ tự. Chọn trưởng trước rồi chọn phó trong số bạn còn lại."), hints: ["Sau khi đã chọn trưởng nhóm, những bạn nào còn có thể làm phó nhóm?", "Với mỗi cách chọn trưởng nhóm, có bao nhiêu cách hoàn tất cặp trưởng và phó?"] },
           luyen(R`Tính $3!$.`, R`Hoán vị bằng $6$.`, [{ expr: "factorial(3)", expect: "6" }], "Ba phần tử khác nhau có $3\\cdot 2\\cdot 1$ cách xếp đủ."),
         ],
         { titleEn: "Permutations and arrangements", topicId: "combo" }),
