@@ -26,7 +26,7 @@ export const lop04: GradeBook = {
         [
           luyen(R`Bốn triệu bằng bao nhiêu?`, R`Bốn triệu bằng $4\,000\,000$.`, [{ expr: "4*1000000", expect: "4000000" }], "Mỗi triệu là $1\\,000\\,000$. Bốn lần số đó nằm trong lớp tríu."),
           luyen(R`Số nào lớn hơn, $3\,000\,000$ hay $999\,999$?`, R`Số $3\,000\,000$ lớn hơn.`, [{ expr: "3000000-999999", expect: "2000001" }], "Số có lớp tríu l?n hon s? ch? t?i l?p nghìn."),
-          luyen(R`Tính $1\,000\,000+20\,000$.`, R`Tổng bằng $1\,020\,000$.`, [{ expr: "1000000+20000", expect: "1020000" }], "Một triệu th�m hai mươi nghìn. Hàng tríu v�n l� $1$."),
+          luyen(R`Tính $1\,000\,000+20\,000$.`, R`Tổng bằng $1\,020\,000$.`, [{ expr: "1000000+20000", expect: "1020000" }], "Một triệu thêm hai mươi nghìn. Hàng triệu vẫn là $1$."),
         ],
         { titleEn: "Reading numbers in the millions" },
       ),
@@ -87,8 +87,8 @@ export const lop04: GradeBook = {
         )],
         [
           luyen(R`So sánh $\\frac{1}{2}$ và $\\frac{1}{3}$.`, R`Phân số $\\frac{1}{2}$ lớn hơn.`, [{ expr: "Rational(1,2)-Rational(1,3)", expect: "Rational(1,6)" }], "Quy đồng mẫu $6$ được $\\frac{3}{6}$ và $\\frac{2}{6}$. Tử lớn hơn thì phân số lớn hơn."),
-          luyen(R`Tính $\\frac{2}{3}:\\frac{4}{5}$.`, R`Thương bằng $\\frac{5}{6}$.`, [{ expr: "Rational(2,3)/Rational(4,5)", expect: "Rational(5,6)" }], "Nhân $\\frac{2}{3}$ với phân số đảo \\frac{5}{4}$, rồi rút gọn."),
-          luyen(R`Tính $\\frac{2}{8}+\\frac{1}{8}$.`, R`Tổng bằng \\frac{3}{8}$.`, [{ expr: "Rational(2,8)+Rational(1,8)", expect: "Rational(3,8)" }], "Cùng mẫu thì cộng tử và giữ mẫu. Đây là phép cộng, không phải phép nhân."),
+          luyen(R`Tính $\frac{2}{3}:\frac{4}{5}$.`, R`Thương bằng $\frac{5}{6}$.`, [{ expr: "Rational(2,3)/Rational(4,5)", expect: "Rational(5,6)" }], "Nhân $\\frac{2}{3}$ với phân số đảo $\\frac{5}{4}$, rồi rút gọn."),
+          luyen(R`Tính $\frac{2}{8}+\frac{1}{8}$.`, R`Tổng bằng $\frac{3}{8}$.`, [{ expr: "Rational(2,8)+Rational(1,8)", expect: "Rational(3,8)" }], "Cùng mẫu thì cộng tử và giữ mẫu. Đây là phép cộng, không phải phép nhân."),
         ],
         { titleEn: "Comparing and dividing fractions" },
       ),
