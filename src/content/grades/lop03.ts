@@ -133,6 +133,7 @@ export const lop03: GradeBook = {
         ],
         { titleEn: "Exact division and division with remainders" },
       ),
+      bai("bieu-thuc-3","Tính giá trị biểu thức","Thực hiện phép nhân và chia trước phép cộng và trừ. Nếu có dấu ngoặc thì tính trong ngoặc trước.",[vd("Tính $24+6\\times 3$.",[buoc("Tính tích $6\\times 3=18$.","Xác định các đại lượng và mối liên hệ giữa chúng trong đề bài."),buoc("Cộng $24+18=42$.","Dùng quy tắc vừa học để tính đại lượng cần tìm.")],"Kết quả bằng $42$.",[{expr:"24+6*3",expect:"42"}])],[{...luyen("Tính $12+4\\times 5$.","Kết quả bằng $32$.",[{expr:"12+4*5",expect:"32"}],"Nhân bốn với năm trước rồi cộng thêm mười hai."),stars:1},{...luyen("Tính $(12+4)\\times 5$.","Kết quả bằng $80$.",[{expr:"(12+4)*5",expect:"80"}],"Tính tổng trong ngoặc trước rồi nhân với năm."),stars:2},{...luyen("Có ba hộp, mỗi hộp tám bút và thêm năm bút rời. Có tất cả bao nhiêu bút?","Kết quả bằng $29$.",[{expr:"3*8+5",expect:"29"}],"Nhân số hộp với số bút mỗi hộp rồi cộng số bút rời."),stars:3}],{titleEn:"Evaluating expressions",figure:"count",whyTrue:"Thực hiện phép nhân và chia trước phép cộng và trừ. Nếu có dấu ngoặc thì tính trong ngoặc trước.",pitfalls:"Cần đọc kỹ yêu cầu và kiểm tra đơn vị trước khi trả lời."}),
     ], "Multiplication and division"),
     chuong("mot-phan", "Một phần mấy", [
       bai(
@@ -213,11 +214,13 @@ export const lop03: GradeBook = {
         )],
         [
           luyen(R`Hình vuông cạnh $4$ xentimét có chu vi bằng bao nhiêu?`, R`Chu vi bằng $16$ xentimét.`, [{ expr: "4*4", expect: "16" }], "Hình vuông có bốn cạnh bằng nhau. Chu vi bằng bốn lần một cạnh."),
-          luyen(R`Hình chữ nhật dài $9$ và rộng $2$ có diện tích bằng bao nhiêu?`, R`Diện tích bằng $18$.`, [{ expr: "9*2", expect: "18" }], "Diện tích là số ô vuông phủ kín hình, tính bằng dài nhân rộng."),
+          luyen(R`Hình chữ nhật dài $9$ xentimét và rộng $2$ xentimét có diện tích bằng bao nhiêu?`, R`Diện tích bằng $18$ xentimét vuông.`, [{ expr: "9*2", expect: "18" }], "Diện tích là số ô vuông phủ kín hình, tính bằng dài nhân rộng."),
           luyen(R`Hình chữ nhật dài $6$ và rộng $1$ có chu vi bằng bao nhiêu?`, R`Chu vi bằng $14$.`, [{ expr: "(6+1)*2", expect: "14" }], "Cộng dài với rộng được $7$, rồi nhân $2$."),
         ],
         { titleEn: "Perimeter of a rectangle", figure: "rect" },
       ),
+      bai("dien-tich-3","Diện tích hình chữ nhật và hình vuông","Diện tích cho biết phần mặt hình chiếm chỗ. Hình chữ nhật có diện tích bằng chiều dài nhân chiều rộng khi cùng đơn vị đo.",[vd("Hình chữ nhật dài sáu xentimét, rộng bốn xentimét. Tính diện tích.",[buoc("Mỗi hàng có sáu ô vuông cạnh một xentimét.","Xác định các đại lượng và mối liên hệ giữa chúng trong đề bài."),buoc("Có bốn hàng nên tính $6\\times4=24$.","Dùng quy tắc vừa học để tính đại lượng cần tìm.")],"Diện tích bằng $24$ xentimét vuông.",[{expr:"6*4",expect:"24"}])],[{...luyen("Hình vuông cạnh năm xentimét có diện tích bao nhiêu xentimét vuông?","Kết quả bằng $25$.",[{expr:"5*5",expect:"25"}],"Hình vuông có chiều dài và chiều rộng đều bằng năm xentimét."),stars:1},{...luyen("Hình chữ nhật dài tám xentimét, rộng ba xentimét có diện tích bao nhiêu xentimét vuông?","Kết quả bằng $24$.",[{expr:"8*3",expect:"24"}],"Nhân chiều dài với chiều rộng để đếm số ô vuông."),stars:2},{...luyen("Hai hình vuông cạnh ba xentimét không chồng lên nhau. Tổng diện tích bằng bao nhiêu xentimét vuông?","Kết quả bằng $18$.",[{expr:"2*3*3",expect:"18"}],"Tính diện tích một hình vuông rồi nhân đôi kết quả."),stars:3}],{titleEn:"Area of rectangles and squares",figure:"area-model",whyTrue:"Diện tích cho biết phần mặt hình chiếm chỗ. Hình chữ nhật có diện tích bằng chiều dài nhân chiều rộng khi cùng đơn vị đo.",pitfalls:"Cần đọc kỹ yêu cầu và kiểm tra đơn vị trước khi trả lời."}),
+      bai("thoi-gian-3","Đọc giờ và tính thời gian","Một giờ có sáu mươi phút. Có thể đếm số phút từ thời điểm bắt đầu đến thời điểm kết thúc.",[vd("Buổi đọc sách bắt đầu lúc tám giờ mười phút và kết thúc lúc tám giờ bốn mươi phút. Buổi đọc kéo dài bao nhiêu phút?",[buoc("Hai thời điểm cùng nằm trong giờ thứ tám.","Xác định các đại lượng và mối liên hệ giữa chúng trong đề bài."),buoc("Lấy số phút cuối trừ số phút đầu: $40-10=30$.","Dùng quy tắc vừa học để tính đại lượng cần tìm.")],"Buổi đọc kéo dài $30$ phút.",[{expr:"40-10",expect:"30"}])],[{...luyen("Hai giờ bằng bao nhiêu phút?","Kết quả bằng $120$.",[{expr:"2*60",expect:"120"}],"Mỗi giờ có sáu mươi phút nên nhân hai với sáu mươi."),stars:1},{...luyen("Từ chín giờ mười lăm đến chín giờ bốn mươi lăm là bao nhiêu phút?","Kết quả bằng $30$.",[{expr:"45-15",expect:"30"}],"Hai thời điểm cùng giờ nên lấy số phút sau trừ số phút trước."),stars:2},{...luyen("Một tiết học kéo dài ba mươi lăm phút và nghỉ mười phút. Tổng thời gian bằng bao nhiêu phút?","Kết quả bằng $45$.",[{expr:"35+10",expect:"45"}],"Cộng thời gian học với thời gian nghỉ để tìm tổng số phút."),stars:3}],{titleEn:"Reading clocks and elapsed time",figure:"clock",whyTrue:"Một giờ có sáu mươi phút. Có thể đếm số phút từ thời điểm bắt đầu đến thời điểm kết thúc.",pitfalls:"Cần đọc kỹ yêu cầu và kiểm tra đơn vị trước khi trả lời."}),
     ], "Units of measurement and perimeter"),
     chuong("hinh-3", "Trung điểm, hình tròn và bảng số liệu", [
       bai(
@@ -263,7 +266,7 @@ export const lop03: GradeBook = {
       bai(
         "bang-so-lieu",
         "Bảng số liệu",
-        R`Bảng số liệu xếp số theo hàng và cột. Muốn biết cả bảng thì cộng các số. Ô lớn nhất là số lớn nhất trong bảng.`,
+        R`Bảng số liệu xếp số theo hàng và cột. Muốn tìm tổng số lượng của các nhóm không trùng nhau và cùng đơn vị thì cộng các số tương ứng. Ô lớn nhất là số lớn nhất trong bảng.`,
         [vd(
           R`Ba lớp có $20$, $25$ và $30$ bạn. Cả ba lớp có bao nhiêu bạn, và lớp nào đông nhất?`,
           [
@@ -285,7 +288,7 @@ export const lop03: GradeBook = {
       bai(
         "chan-chan",
         "Chắc chắn, có thể và không thể",
-        R`Số liệu giả định. Một việc chắc chắn xảy ra khi mọi kết quả đều thuận. Một việc không thể xảy ra khi không có kết quả thuận nào. Còn lại là việc có thể xảy ra.`,
+        R`Một việc chắc chắn xảy ra nếu lần nào cũng xảy ra. Một việc không thể xảy ra nếu không có cách nào xảy ra. Chẳng hạn, trong túi chỉ có bi đỏ thì không thể rút được bi xanh.`,
         [vd(
           R`Túi chỉ có $5$ viên bi đỏ. Rút một viên. Việc được bi đỏ thuộc loại nào? Việc được bi xanh thuộc loại nào?`,
           [
@@ -305,7 +308,7 @@ export const lop03: GradeBook = {
       bai(
         "so-kha-nang",
         "So sánh hai khả năng",
-        R`Số liệu giả định. Khi rút ngẫu nhiên một viên, việc nào có nhiều viên thuận hơn thì dễ xảy ra hơn.`,
+        R`Khi các viên bi cùng kích thước được trộn đều trong túi, màu có nhiều viên hơn sẽ dễ được rút hơn.`,
         [vd(
           R`Túi có $4$ bi đỏ và $1$ bi xanh. Việc nào dễ xảy ra hơn khi rút một viên?`,
           [
@@ -318,7 +321,7 @@ export const lop03: GradeBook = {
         [
           luyen(R`Số liệu giả định. Túi có $2$ bi đỏ và $6$ bi xanh. Màu nào dễ được rút hơn?`, R`Bi xanh dễ được rút hơn.`, [{ expr: "6-2", expect: "4" }], "Sáu lớn hơn hai, nên bi xanh có nhiều kết quả thuận hơn."),
           luyen(R`Túi có $3$ bi đỏ và $3$ bi xanh. Hai việc rút đỏ và rút xanh có cùng khả năng không?`, R`Có, hai việc cùng khả năng.`, [{ expr: "3-3", expect: "0" }], "Hai màu có cùng số viên thì không màu nào dễ hơn."),
-          luyen(R`Túi có $1$ bi đỏ và $8$ bi xanh. Hiệu số bi xanh trừ bi đỏ bằng bao nhiêu?`, R`Hiệu bằng $7$, nên bi xanh dễ được rút hơn.`, [{ expr: "8-1", expect: "7" }], "Hiệu dương cho biết màu đứng trước trong phép trừ ít hơn màu đứng sau."),
+          luyen(R`Túi có $1$ bi đỏ và $8$ bi xanh. Hiệu số bi xanh trừ bi đỏ bằng bao nhiêu?`, R`Hiệu bằng $7$, nên bi xanh dễ được rút hơn.`, [{ expr: "8-1", expect: "7" }], "Có tám viên bi xanh và một viên bi đỏ. Bi xanh nhiều hơn nên dễ được rút hơn nếu các viên bi có cùng kích thước và được trộn đều."),
         ],
         { titleEn: "Comparing two likelihoods" },
       ),
@@ -362,6 +365,7 @@ export const lop03: GradeBook = {
          luyen("Tính kết quả của phép tính $86-39$.", "Kết quả bằng $47$.", [{expr:"86-39",expect:"47"}], "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."),
          luyen("Tính kết quả của phép tính $100-45$.", "Kết quả bằng $55$.", [{expr:"100-45",expect:"55"}], "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả.")],
         {titleEn:"Finding the remaining quantity"}),
+      bai("tien-viet-3","Tiền Việt Nam","Khi mua hàng, cộng giá các món để tìm số tiền phải trả. Lấy số tiền đưa trừ số tiền phải trả để tìm tiền thừa.",[vd("Một quyển vở giá sáu nghìn đồng, một bút giá bốn nghìn đồng. Đưa hai mươi nghìn đồng thì nhận lại bao nhiêu đồng?",[buoc("Tổng tiền mua là $6000+4000=10000$ đồng.","Xác định các đại lượng và mối liên hệ giữa chúng trong đề bài."),buoc("Tiền thừa bằng $20000-10000=10000$ đồng.","Dùng quy tắc vừa học để tính đại lượng cần tìm.")],"Nhận lại $10000$ đồng.",[{expr:"20000-(6000+4000)",expect:"10000"}])],[{...luyen("Hai bút giá ba nghìn đồng mỗi chiếc. Phải trả bao nhiêu đồng?","Kết quả bằng $6000$.",[{expr:"2*3000",expect:"6000"}],"Nhân giá một chiếc bút với số chiếc cần mua."),stars:1},{...luyen("Mua vở giá bảy nghìn đồng và đưa mười nghìn đồng. Nhận lại bao nhiêu đồng?","Kết quả bằng $3000$.",[{expr:"10000-7000",expect:"3000"}],"Lấy số tiền đưa trừ giá quyển vở để tìm tiền thừa."),stars:2},{...luyen("Mua ba vở giá năm nghìn đồng mỗi quyển và một bút giá hai nghìn đồng. Phải trả bao nhiêu đồng?","Kết quả bằng $17000$.",[{expr:"3*5000+2000",expect:"17000"}],"Tính tiền ba quyển vở trước rồi cộng giá chiếc bút."),stars:3}],{titleEn:"Vietnamese money",figure:"count",whyTrue:"Khi mua hàng, cộng giá các món để tìm số tiền phải trả. Lấy số tiền đưa trừ số tiền phải trả để tìm tiền thừa.",pitfalls:"Cần đọc kỹ yêu cầu và kiểm tra đơn vị trước khi trả lời."}),
     ], "Practical arithmetic"),
     chuong("thong-ke", "Đọc và tính với số liệu", [
       bai("trung-vi-phat-so", "Tính tổng hai ô số liệu", "Cộng các số để tìm tổng. Có thể cộng theo từng hàng rồi kiểm tra kết quả.",
