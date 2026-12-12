@@ -1,3 +1,4 @@
+import { EXPLAIN } from "./explain.ts";
 import type { GradeBook, GradeDrill, GradeLesson, GradeWidget } from "./types.ts";
 
 const WIDGET: Record<string, GradeWidget> = {
@@ -22,35 +23,6 @@ function numberOf(text: string): number | null {
   const rat = text.match(/^Rational\((-?\d+),(-?\d+)\)$/);
   if (rat) return Number(rat[1]) / Number(rat[2]);
   return null;
-}
-
-function pitfall(lesson: GradeLesson): string {
-  const blob = `${lesson.title} ${lesson.summary}`.toLowerCase();
-  if (blob.includes("giới hạn") || blob.includes("tiệm cận")) {
-    return "Rút gọn trước khi thế số. Nếu hai phía khác nhau thì dừng.";
-  }
-  if (blob.includes("đạo hàm") || blob.includes("cực trị") || blob.includes("khảo sát")) {
-    return "Đạo hàm đúng số mũ, rồi xét dấu hai bên điểm đạo hàm bằng không.";
-  }
-  if (blob.includes("xác suất") || blob.includes("biến cố")) {
-    return "Liệt kê lại không gian mẫu trước khi cộng hai xác suất.";
-  }
-  if (blob.includes("phân số") || blob.includes("một phần")) {
-    return "Đưa về cùng một cách chia, rồi mới cộng hoặc so sánh.";
-  }
-  if (blob.includes("trừ")) {
-    return "Trừ từng hàng. Hàng không đủ thì mượn, rồi kiểm bằng phép cộng.";
-  }
-  if (blob.includes("cộng") || blob.includes("nhân") || blob.includes("chia")) {
-    return "Tính từng hàng, rồi kiểm lại bằng phép ngược.";
-  }
-  return "Giữ đủ điều kiện của bài, rồi kiểm bằng phép tính ngược.";
-}
-
-function whyTrue(lesson: GradeLesson): string {
-  const reason = lesson.examples[0]?.steps.map((step) => step.why).sort((a, b) => b.length - a.length)[0]
-    ?? "Quy tắc trong tóm tắt khớp dữ kiện của bài.";
-  return reason.startsWith("$") ? `Vì ${reason}` : reason;
 }
 
 function assumed(chapterTitle: string, lesson: GradeLesson): string | undefined {
@@ -108,8 +80,8 @@ export function deepen(book: GradeBook): GradeBook {
         });
         return {
           ...lesson,
-          whyTrue: lesson.whyTrue ?? whyTrue(lesson),
-          pitfalls: lesson.pitfalls ?? pitfall(lesson),
+          whyTrue: lesson.whyTrue ?? EXPLAIN[lesson.id]?.why,
+          pitfalls: lesson.pitfalls ?? EXPLAIN[lesson.id]?.pit,
           dataNote: assumed(chapter.title, lesson),
           widget: lesson.widget ?? WIDGET[lesson.id],
           drills,

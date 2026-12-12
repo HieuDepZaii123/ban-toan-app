@@ -25,9 +25,11 @@ export function QuickSearch() {
   const { go } = useRoute();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const [results, setResults] = useState<SearchResult[]>([]);
+  const [found, setFound] = useState<{ key: string; rows: SearchResult[] }>({ key: "", rows: [] });
   const [active, setActive] = useState(0);
-  const [loading, setLoading] = useState(false);
+  const results = found.rows;
+  // "Đang tìm" khi lần tìm xong gần nhất chưa khớp ô nhập.
+  const loading = query.trim() !== "" && found.key !== `${lang}|${query}`;
   const opener = useRef<HTMLButtonElement>(null);
   const input = useRef<HTMLInputElement>(null);
 
@@ -69,19 +71,15 @@ export function QuickSearch() {
   useEffect(() => {
     if (!open || !query.trim()) return;
     let live = true;
-    setLoading(true);
     const timer = window.setTimeout(() => {
       void searchSite(query, lang, 8)
         .then((rows) => {
           if (!live) return;
-          setResults(rows);
+          setFound({ key: `${lang}|${query}`, rows });
           setActive(0);
-          setLoading(false);
         })
         .catch(() => {
-          if (!live) return;
-          setResults([]);
-          setLoading(false);
+          if (live) setFound({ key: `${lang}|${query}`, rows: [] });
         });
     }, 80);
     return () => {
