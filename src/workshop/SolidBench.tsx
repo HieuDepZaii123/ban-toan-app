@@ -9,7 +9,6 @@ import {
   solidFormula,
   solidMesh,
   solidSurface,
-  solidVolume,
   usesB,
   usesH,
   type SolidKind,
@@ -19,6 +18,7 @@ import {
 
 // Map SolidKind to accessibility description
 const SOLID_DESCRIPTIONS: Record<SolidKind, { vi: string; en: string }> = {
+  prism: { vi: "Lăng trụ đáy chữ nhật.", en: "Rectangular prism." },
   tru: {
     vi: "Hình trụ - một khối có hai đáy tròn vuông góc và bề mặt tác tròn.",
     en: "Cylinder - a solid with two circular bases perpendicular to the lateral surface.",
@@ -40,7 +40,7 @@ const SOLID_DESCRIPTIONS: Record<SolidKind, { vi: string; en: string }> = {
     en: "Pyramid - a solid with a square base and a vertex at the top center.",
   },
   tu: {
-    vi: "Tứ diện đều - khối có 6 mặt tam giác đều.",
+    vi: "Tứ diện đều - khối có 4 mặt tam giác đều.",
     en: "Regular tetrahedron - a solid with 4 equilateral triangular faces.",
   },
   hop: {
@@ -51,12 +51,6 @@ const SOLID_DESCRIPTIONS: Record<SolidKind, { vi: string; en: string }> = {
     vi: "Lập phương (cube) - khối có 6 mặt vuông bằng nhau.",
     en: "Cube - a solid with 6 equal square faces.",
   },
-};
-
-// Undo/Redo stack types
-type UndoEntry = {
-  kind: "point" | "segment" | "circle" | "reset";
-  data: any;
 };
 
 const MAX_UNDO_STEPS = 20;
@@ -225,7 +219,7 @@ function Stage({ view, yaw, pitch, zoom, labels, axes, onRotate }: { view: View;
         const current = drag.current;
         if (!current) return;
         onRotate((event.clientX - current.x) * 0.01, (event.clientY - current.y) * 0.01);
-        drag.current = { x: event.clientX, y: event.currentY };
+        drag.current = { x: event.clientX, y: event.clientY };
       }}
       onPointerUp={() => { drag.current = null; }}
       onPointerCancel={() => { drag.current = null; }}
@@ -241,9 +235,8 @@ function Bench({ title, view, setView, lessonStart }: { title: string; view: Vie
   const [axes, setAxes] = useState(true);
   const [spin, setSpin] = useState(false);
   const [showSteps, setShowSteps] = useState(false);
-  const [undoStack, setUndoStack] = useState<UndoEntry[]>([]);
-  const [redoStack, setRedoStack] = useState<UndoEntry[]>([]);
-  const [isFocused, setIsFocused] = useState(false);
+  const [undoStack, setUndoStack] = useState<View[]>([]);
+  const [redoStack, setRedoStack] = useState<View[]>([]);
 
   useEffect(() => {
     if (!spin) return;
@@ -259,110 +252,30 @@ function Bench({ title, view, setView, lessonStart }: { title: string; view: Vie
     return () => cancelAnimationFrame(frame);
   }, [spin]);
 
-  // Undo/Redo handlers
+  const changeView = (next: View) => {
+    setUndoStack(current => [...current, view].slice(-MAX_UNDO_STEPS));
+    setRedoStack([]);
+    setView(next);
+  };
   const handleUndo = () => {
-    if (undoStack.length === 0) return;
-    const last = undoStack[undoStack.length - 1];
-    setRedoStack((current) => [...current, last]);
-    setUndoStack((current) => {
-      const newStack = current.slice(0, -1);
-      // Keep only MAX_UNDO_STEPS
-      return newStack.length > MAX_UNDO_STEPS ? newStack.slice(newStack.length - MAX_UNDO_STEPS) : newStack;
-    });
-    // Apply the inverse of the last action
-    if (last.kind === "point") {
-      const nextPoints = points.filter((_, index) => index !== last.data.index);
-      setPoints(nextPoints);
-    } else if (last.kind === "segment") {
-      setSegs((current) => current.filter((seg) => !(seg.a === last.data.a && seg.b === last.data.b)));
-    } else if (last.kind === "circle") {
-      setCircles((current) => current.filter((circle) => !(circle.a === last.data.a && circle.b === last.data.b)));
-    } else if (last.kind === "reset") {
-      setView({ kind: "chop", params: { ...START, a: 6, b: 4 } });
-      setYaw(0.7);
-      setPitch(0.45);
-      setZoom(1);
-      setSpin(false);
-      setShowSteps(false);
-      setUndoStack([]);
-      setRedoStack([]);
-    }
+    const previous = undoStack.at(-1);
+    if (!previous) return;
+    setRedoStack(current => [...current, view].slice(-MAX_UNDO_STEPS));
+    setUndoStack(current => current.slice(0, -1));
+    setView(previous);
   };
-
   const handleRedo = () => {
-    if (redoStack.length === 0) return;
-    const last = redoStack[redoStack.length - 1];
-    setUndoStack((current) => {
-      const newStack = [...current, last];
-      // Keep only MAX_UNDO_STEPS
-      return newStack.length > MAX_UNDO_STEPS ? newStack.slice(newStack.length - MAX_UNDO_STEPS) : newStack;
-    });
-    setRedoStack((current) => current.slice(0, -1));
-    // Apply the redo action
-    if (last.kind === "point") {
-      const nextPoints = [...points, last.data.point];
-      setPoints(nextPoints);
-    } else if (last.kind === "segment") {
-      setSegs((current) => [...current, { a: last.data.a, b: last.data.b }]);
-    } else if (last.kind === "circle") {
-      setCircles((current) => [...current, { a: last.data.a, b: last.data.b }]);
-    } else if (last.kind === "reset") {
-      // Redo reset is a no-op since reset already applied
-    }
+    const next = redoStack.at(-1);
+    if (!next) return;
+    setUndoStack(current => [...current, view].slice(-MAX_UNDO_STEPS));
+    setRedoStack(current => current.slice(0, -1));
+    setView(next);
   };
-
   const lang = useLang();
-  const setKind = (kind: SolidKind) => setView({ ...view, kind });
-  const setParam = (key: "a" | "b" | "h", value: number) => setView({ ...view, params: { ...view.params, [key]: value } });
-
-  // Generate step-by-step explanation text for volume and surface area
-  const stepsText = useMemo(() => {
-    const v = solidVolume(view.kind, view.params);
-    const s = solidSurface(view.kind, view.params);
-    const a = view.params.a;
-    const b = view.params.b;
-    const h = view.params.h;
-
-    if (view.kind === "tru") {
-      return `Thể tích trụ: V = π · r² · h = π · ${a}² · ${h} ≈ ${v} cm³. Diện tích bề mặt: S = 2πr² (đáy) + 2πrh (bề mặt tác) = 2π${a}² + 2π${a}${h} ≈ ${s} cm².`;
-    }
-    if (view.kind === "non") {
-      constslant = Math.sqrt(a * a + h * h);
-      return `Thể tích nón: V = (1/3)πr²h = (1/3)π${a}²${h} ≈ ${v} cm³. Diện tích bề mặt: S = πr² (đáy) + πrl (bề mặt sườn) = π${a}² + π${a}·${slant} ≈ ${s} cm².`;
-    }
-    if (view.kind === "cau") {
-      return `Thể tích cầu: V = (4/3)πr³ = (4/3)π${a}³ ≈ ${v} cm³. Diện tích bề mặt: S = 4πr² = 4π${a}² ≈ ${s} cm².`;
-    }
-    if (view.kind === "lang") {
-      const hyp = Math.sqrt(a * a + b * b);
-      return `Lăng trụ tam giác: Diện tích đáy = (1/2)×${a}×${b}. Thể tích V = (diện tích đáy)×${h}/2 = (1/2×${a}×${b})×${h}/2 = ${v} cm³. Diện tích bề mặt phức tạp: 6 mặt chữ nhật + 2 mặt tam giác.`;
-    }
-    if (view.kind === "chop") {
-      const faceSlant = Math.sqrt(b * b + (a / 2) * (a / 2));
-      return `Hình chóp: Diện tích đáy = ${a}². Thể tích V = (1/3)×${a}²×${h} = ${v} cm³. Diện tích bề mặt: đáy ${a}² + 4×(½×${a}×${faceSlant}) = ${s} cm².`;
-    }
-    if (view.kind === "tu") {
-      return `Tứ diện đều: Sáu diện đều, mỗi diện là tam giác đều. Cạnh ${a}. Thể tích V = (a³√2)/12 ≈ ${v} cm³. Diện tích bề mặt = √3·${a}² ≈ ${s} cm².`;
-    }
-    if (view.kind === "lap") {
-      const d = a * Math.sqrt(3);
-      return `Lập phương (cube): V = ${a}³ = ${v} cm³. Diện tích bề mặt = 6×${a}² = ${s} cm². Đường chéo không gian d = ${a}√3.`;
-    }
-    if (view.kind === "prism") {
-      return `Hình cơ cấu chữ nhật: V = ${a}×${b}×${h} = ${v} cm³. Diện tích bề mặt = 2(${a}×${b} + ${a}×${h} + ${b}×${h}) = ${s} cm².`;
-    }
-    return "";
-  }, [view.kind, view.params.a, view.params.b, view.params.h, solidVolume, solidSurface]);
-
-  // Save state to undo stack
-  const saveState = (entry: UndoEntry) => {
-    setUndoStack((current) => {
-      const newStack = [...current, entry];
-      // Keep only MAX_UNDO_STEPS
-      return newStack.length > MAX_UNDO_STEPS ? newStack.slice(newStack.length - MAX_UNDO_STEPS) : newStack;
-    });
-    setRedoStack([]); // Clear redo stack on new action
-  };
+  const setKind = (kind: SolidKind) => changeView({ ...view, kind });
+  const setParam = (key: "a" | "b" | "h", value: number) =>
+    changeView({ ...view, params: { ...view.params, [key]: value } });
+  const stepsText = solidFormula(view.kind, view.params);
 
   return (
     <section className="solid-bench" aria-label={title}>
@@ -378,16 +291,16 @@ function Bench({ title, view, setView, lessonStart }: { title: string; view: Vie
         ))}
       </div>}
       <div className="read-switch" role="navigation" aria-label={t(lang, "Công cụ điều khiển", "Control toolbar")}>
-        <button type="button" onClick={() => setZoom((value) => Math.min(2.2, value + 0.2))} aria-label={t(lang, "Phóng to", "Zoom in")}>${t(lang, "Phóng to", "Zoom in")}</button>
-        <button type="button" onClick={() => setZoom((value) => Math.max(0.6, value - 0.2))} aria-label={t(lang, "Thu nhỏ", "Zoom out")}>${t(lang, "Thu nhỏ", "Zoom out")}</button>
-        <button type="button" onClick={() => setYaw((value) => value - Math.PI / 12)} aria-label={t(lang, "Xoay trái", "Rotate left")}>${t(lang, "Xoay trái", "Rotate left")}</button>
-        <button type="button" onClick={() => setYaw((value) => value + Math.PI / 12)} aria-label={t(lang, "Xoay phải", "Rotate right")}>${t(lang, "Xoay phải", "Rotate right")}</button>
-        <button type="button" aria-pressed={spin} onClick={() => setSpin((value) => !value)} aria-label={spin ? t(lang, "Dừng xoay", "Stop spin") : t(lang, "Tự xoay", "Spin")}>${spin ? t(lang, "Dừng xoay", "Stop spin") : t(lang, "Tự xoay", "Spin")}</button>
-        <button type="button" aria-pressed={labels} onClick={() => setLabels((value) => !value)} aria-label={t(lang, "Nhãn điểm", "Labels")}>${t(lang, "Nhãn điểm", "Labels")}</button>
-        <button type="button" aria-pressed={axes} onClick={() => setAxes((value) => !value)} aria-label={t(lang, "Trục", "Axes")}>${t(lang, "Trục", "Axes")}</button>
-        <button type="button" aria-pressed={showSteps} onClick={() => setShowSteps((value) => !value)} aria-label={showSteps ? t(lang, "Ẩn bước giải", "Hide steps") : t(lang, "Hiện bước giải", "Show steps")}>${showSteps ? t(lang, "Ẩn bước giải", "Hide steps") : t(lang, "Hiện bước giải", "Show steps")}</button>
-        <button type="button" aria-label="Undo" onClick={handleUndo}>Undo</button>
-        <button type="button" aria-label="Redo" onClick={handleRedo}>Redo</button>
+        <button type="button" onClick={() => setZoom((value) => Math.min(2.2, value + 0.2))} aria-label={t(lang, "Phóng to", "Zoom in")}>{t(lang, "Phóng to", "Zoom in")}</button>
+        <button type="button" onClick={() => setZoom((value) => Math.max(0.6, value - 0.2))} aria-label={t(lang, "Thu nhỏ", "Zoom out")}>{t(lang, "Thu nhỏ", "Zoom out")}</button>
+        <button type="button" onClick={() => setYaw((value) => value - Math.PI / 12)} aria-label={t(lang, "Xoay trái", "Rotate left")}>{t(lang, "Xoay trái", "Rotate left")}</button>
+        <button type="button" onClick={() => setYaw((value) => value + Math.PI / 12)} aria-label={t(lang, "Xoay phải", "Rotate right")}>{t(lang, "Xoay phải", "Rotate right")}</button>
+        <button type="button" aria-pressed={spin} onClick={() => setSpin((value) => !value)} aria-label={spin ? t(lang, "Dừng xoay", "Stop spin") : t(lang, "Tự xoay", "Spin")}>{spin ? t(lang, "Dừng xoay", "Stop spin") : t(lang, "Tự xoay", "Spin")}</button>
+        <button type="button" aria-pressed={labels} onClick={() => setLabels((value) => !value)} aria-label={t(lang, "Nhãn điểm", "Labels")}>{t(lang, "Nhãn điểm", "Labels")}</button>
+        <button type="button" aria-pressed={axes} onClick={() => setAxes((value) => !value)} aria-label={t(lang, "Trục", "Axes")}>{t(lang, "Trục", "Axes")}</button>
+        <button type="button" aria-pressed={showSteps} onClick={() => setShowSteps((value) => !value)} aria-label={showSteps ? t(lang, "Ẩn bước giải", "Hide steps") : t(lang, "Hiện bước giải", "Show steps")}>{showSteps ? t(lang, "Ẩn bước giải", "Hide steps") : t(lang, "Hiện bước giải", "Show steps")}</button>
+        <button type="button" aria-label="Undo" disabled={!undoStack.length} onClick={handleUndo}>Undo</button>
+        <button type="button" aria-label="Redo" disabled={!redoStack.length} onClick={handleRedo}>Redo</button>
       </div>
       <Stage
         view={view}
@@ -419,8 +332,10 @@ function Bench({ title, view, setView, lessonStart }: { title: string; view: Vie
           <span>{view.params.h}</span>
         </label>
       ) : null}
-      <p><MathText text={lessonStart && (view.kind === "hop" || view.kind === "lap") ? `$V=${view.kind === "lap" ? view.params.a + "^3" : [view.params.a, view.params.b, view.params.h].join("\\times ")}=${solidVolume(view.kind, view.params)}\,\mathrm{cm}^3, S=${solidSurface(view.kind, view.params)}\,\mathrm{cm}^2$` : `${solidFormula(view.kind, view.params)}, Surface: ${solidSurface(view.kind, view.params)}\,\mathrm{cm}^2$`} /></p>
-      {showSteps && <p className="lecture-note steps-text">{stepsText}</p>}
+      <p><MathText text={solidFormula(view.kind, view.params)} />{"; "}
+        <MathText text={`$S=${solidSurface(view.kind, view.params)}\\,\\mathrm{cm}^2$`} />
+      </p>
+      {showSteps && <p className="lecture-note steps-text"><MathText text={stepsText} /></p>}
     </section>
   );
 }

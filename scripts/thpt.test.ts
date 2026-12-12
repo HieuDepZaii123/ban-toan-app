@@ -33,7 +33,8 @@ assert.equal(new Set(thptBank.map((item) => item.id)).size, 450);
 const quickById = new Map(gradePractice.map((item) => [item.id, item]));
 assert.ok(
   thptBank.every((item) => {
-    const quick = quickById.get(item.id);
+    const quick = quickById.get(`quick-${item.id}`);
+    assert.ok(!quickById.has(item.id), "quick and THPT IDs must remain distinct");
     return quick?.prompt === item.prompt && quick.answer === item.answer;
   }),
   "luyện THPT dùng chung ngân hàng câu hỏi với luyện nhanh lớp 10-12",

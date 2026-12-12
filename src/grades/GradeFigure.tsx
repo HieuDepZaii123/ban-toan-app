@@ -1,6 +1,7 @@
 import type { FigureKind } from "../content/grades/types.ts";
 
 const LABEL: Record<FigureKind, string> = {
+  inequality: "So sánh 3 nhỏ hơn 5",
   count: "Năm chấm tròn xếp thành một nhóm",
   segment: "Một đoạn thẳng có hai đầu mút",
   angle: "Một góc tạo bởi hai tia",
@@ -40,6 +41,7 @@ const LABEL: Record<FigureKind, string> = {
 };
 
 const LABEL_EN: Record<FigureKind, string> = {
+  inequality: "Comparing 3 less than 5",
   count: "Five dots grouped together",
   segment: "A line segment with two endpoints",
   angle: "An angle formed by two rays",
@@ -87,6 +89,7 @@ function pick(lang: Lang, vi: string, en: string): string {
 export function GradeFigure({ kind, lang = "vi" }: { kind: FigureKind; lang?: Lang }) {
   return (
     <svg className="grade-figure" viewBox="0 0 160 88" role="img" aria-label={lang === "en" ? LABEL_EN[kind] : LABEL[kind]}>
+      {kind === "inequality" ? <text x="80" y="48" textAnchor="middle" className="grade-ink">3 &lt; 5</text> : null}
       {kind === "count" ? <CountDots /> : null}
       {kind === "segment" ? <Segment /> : null}
       {kind === "angle" ? <AngleMark /> : null}
@@ -505,11 +508,15 @@ function Parabola() {
 }
 
 function Symmetry({ lang }: { lang: Lang }) {
+  const points = Array.from({ length: 17 }, (_, index) => {
+    const x = -4 + index * 0.5;
+    return `${80 + 11 * x},${68 - 3.5 * x * x}`;
+  }).join(" ");
   return (
     <>
       <line x1="20" y1="68" x2="142" y2="68" className="grade-stroke" />
       <line x1="80" y1="10" x2="80" y2="82" className="grade-stroke" strokeDasharray="4 3" />
-      <polyline points="34,20 46,40 58,54 70,62 80,64 90,62 102,54 114,40 126,20" className="grade-ink" fill="none" />
+      <polyline points={points} className="grade-ink" fill="none" />
       <circle cx="58" cy="54" r="3" className="grade-ink" />
       <circle cx="102" cy="54" r="3" className="grade-ink" />
       <path d="M58 54 H102" className="grade-stroke" strokeDasharray="3 3" />
