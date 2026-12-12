@@ -1,4 +1,5 @@
-import styles from "../styles.css?raw";
+/// <reference types="node" />
+import { readFileSync } from "node:fs";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, test } from "vitest";
 import { GradeWidgetView } from "./GradeWidgets.tsx";
@@ -15,6 +16,9 @@ import { lop03 } from "../content/grades/lop03.ts";
 import { lop07 } from "../content/grades/lop07.ts";
 import { lop12 } from "../content/grades/lop12.ts";
 import { GradeFigure } from "./GradeFigure.tsx";
+
+// Vitest stubs CSS imports; read the real stylesheet for regression assertions.
+const styles = readFileSync("src/styles.css", "utf8");
 
 function lesson(book: typeof lop01 | typeof lop02 | typeof lop03 | typeof lop04 | typeof lop05 | typeof lop06 | typeof lop07 | typeof lop08 | typeof lop09 | typeof lop10 | typeof lop11 | typeof lop12, id: string) {
   for (const chapter of book.chapters) {
