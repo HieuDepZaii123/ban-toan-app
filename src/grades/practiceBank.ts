@@ -1,4 +1,4 @@
-/** Luyện nhanh lớp 1–9. Tách khỏi bài học trong /kien-thuc và khỏi luyện THPT (src/thpt). */
+/** Luyện nhanh lớp 1-12. Tách khỏi bài học trong /kien-thuc; lớp 10-12 dùng chung ngân hàng sinh với luyện THPT (src/thpt). */
 import { generatePractice } from "./practiceGen.ts";
 
 export type GradeQuestion = {

@@ -121,6 +121,24 @@ function CameraStage({ onShot, onLibrary, onClose }: {
   const [track, setTrack] = useState<MediaStreamTrack | null>(null);
   const [torch, setTorch] = useState(false);
   const [flash, setFlash] = useState(false);
+  const [torchError, setTorchError] = useState(false);
+  const shotTimer = useRef<number | null>(null);
+  const torchPending = useRef(false);
+  const generation = useRef(0);
+  const [active, setActive] = useState(() => !document.hidden);
+
+  useEffect(() => {
+    const visibility = () => setActive(!document.hidden);
+    const hide = () => setActive(false);
+    document.addEventListener("visibilitychange", visibility);
+    window.addEventListener("pagehide", hide);
+    window.addEventListener("pageshow", visibility);
+    return () => {
+      document.removeEventListener("visibilitychange", visibility);
+      window.removeEventListener("pagehide", hide);
+      window.removeEventListener("pageshow", visibility);
+    };
+  }, []);
   const view = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ width: 0, height: 0 });
   const frame = useFit(view, size.width, size.height, 0);
@@ -128,54 +146,101 @@ function CameraStage({ onShot, onLibrary, onClose }: {
   useEffect(() => {
     let live = true;
     let media: MediaStream | null = null;
-    navigator.mediaDevices
-      .getUserMedia({ video: { facingMode: { ideal: facing }, width: { ideal: 2560 }, height: { ideal: 1440 } }, audio: false })
-      .then((stream) => {
+    let currentTrack: MediaStreamTrack | null = null;
+    let attachedVideo: HTMLVideoElement | null = null;
+    const releaseStream = () => {
+      currentTrack?.removeEventListener("ended", ended);
+      if (attachedVideo && attachedVideo.srcObject === media) attachedVideo.srcObject = null;
+      media?.getTracks().forEach((item) => item.stop());
+      attachedVideo = null;
+      currentTrack = null;
+      media = null;
+    };
+    const resetCamera = () => {
+      generation.current += 1;
+      torchPending.current = false;
+      if (shotTimer.current !== null) window.clearTimeout(shotTimer.current);
+      shotTimer.current = null;
+      releaseStream();
+      setReady(false);
+      setTrack(null);
+      setTorch(false);
+      setTorchError(false);
+      setFlash(false);
+    };
+    const ended = () => {
+      if (!live) return;
+      resetCamera();
+      setFailed("none");
+    };
+    const devices = navigator.mediaDevices;
+    if (!active) return;
+    void Promise.resolve()
+      .then(async () => {
+        if (!live) return;
+        if (!devices?.getUserMedia) {
+          setFailed("none");
+          return;
+        }
+        setFailed("");
+        const stream = await devices.getUserMedia({
+          video: { facingMode: { ideal: facing }, width: { ideal: 2560 }, height: { ideal: 1440 } },
+          audio: false,
+        });
         if (!live) return stream.getTracks().forEach((item) => item.stop());
         media = stream;
         const el = video.current;
         if (el) {
+          attachedVideo = el;
           el.srcObject = stream;
           void el.play().catch(() => { /* muted inline video may autoplay; a refusal just leaves the first frame */ });
         }
-        setTrack(stream.getVideoTracks()[0] ?? null);
-        void navigator.mediaDevices.enumerateDevices()
+        currentTrack = stream.getVideoTracks()[0] ?? null;
+        if (!currentTrack) { ended(); return; }
+        currentTrack.addEventListener("ended", ended);
+        setTrack(currentTrack);
+        void Promise.resolve().then(() => devices.enumerateDevices())
           .then((list) => { if (live) setCameras(list.filter((item) => item.kind === "videoinput").length); })
           .catch(() => {});
       })
       .catch((error: unknown) => {
         if (!live) return;
+        resetCamera();
         const name = error instanceof DOMException ? error.name : "";
         setFailed(name === "NotAllowedError" || name === "SecurityError" ? "denied" : "none");
       });
     return () => {
       live = false;
-      media?.getTracks().forEach((item) => item.stop());
-      setReady(false);
-      setTrack(null);
-      setTorch(false);
+      resetCamera();
     };
-  }, [facing]);
+  }, [facing, active]);
 
   useEffect(() => { if (ready) shutter.current?.focus(); }, [ready]);
 
   const canTorch = (track?.getCapabilities?.() as { torch?: boolean } | undefined)?.torch === true;
 
   function toggleTorch(): void {
-    if (!track) return;
+    if (!track || torchPending.current || !canTorch) return;
+    const current = generation.current;
+    torchPending.current = true;
+    setTorchError(false);
     const next = !torch;
-    track.applyConstraints({ advanced: [{ torch: next } as MediaTrackConstraintSet] })
-      .then(() => setTorch(next))
-      .catch(() => {});
+    void Promise.resolve().then(() => track.applyConstraints({ advanced: [{ torch: next } as MediaTrackConstraintSet] }))
+      .then(() => { if (generation.current === current) setTorch(next); })
+      .catch(() => { if (generation.current === current) setTorchError(true); })
+      .finally(() => { if (generation.current === current) torchPending.current = false; });
   }
 
   function shoot(): void {
     const el = video.current;
-    if (!el || !el.videoWidth) return;
+    if (!active || !ready || shotTimer.current !== null || !el || !el.videoWidth) return;
     const canvas = toCanvas(el, el.videoWidth, el.videoHeight);
     if (!canvas) return;
     setFlash(true);
-    window.setTimeout(() => onShot(canvas), 120);
+    shotTimer.current = window.setTimeout(() => {
+      shotTimer.current = null;
+      onShot(canvas);
+    }, 120);
   }
 
   if (failed) {
@@ -226,23 +291,24 @@ function CameraStage({ onShot, onLibrary, onClose }: {
           </div>
         ) : null}
       </div>
+      {torchError ? <p role="status">{t(lang, "Không đổi được trạng thái đèn.", "Could not change the camera light.")}</p> : null}
       <p className="studio-tip">
         {ready
           ? t(lang, "Giữ máy song song với trang giấy, để đề bài nằm trong khung. Bước sau có thể cắt lại.", "Hold the phone parallel to the page with the problem inside the frame. You can crop next.")
           : t(lang, "Đang mở máy ảnh…", "Opening the camera…")}
       </p>
       <div className="studio-bottom">
-        <button type="button" className="studio-btn" onClick={onLibrary}>{t(lang, "Thư viện", "Library")}</button>
+        <button type="button" className="studio-btn" disabled={flash} onClick={onLibrary}>{t(lang, "Thư viện", "Library")}</button>
         <button
           ref={shutter}
           type="button"
           className="studio-shutter"
-          disabled={!ready}
+          disabled={!ready || !active || flash}
           onClick={shoot}
           aria-label={t(lang, "Chụp", "Take photo")}
         />
         {cameras > 1 ? (
-          <button type="button" className="studio-btn" onClick={() => setFacing((side) => (side === "environment" ? "user" : "environment"))}>
+          <button type="button" className="studio-btn" disabled={flash} onClick={() => setFacing((side) => (side === "environment" ? "user" : "environment"))}>
             {t(lang, "Đổi camera", "Switch")}
           </button>
         ) : <span className="studio-spacer" />}
@@ -291,6 +357,8 @@ function EditStage({ image, enhance, onEnhance, onRotate, retakeLabel, onRetake,
   const [error, setError] = useState("");
   const drag = useRef<{ grip: Grip; x: number; y: number; crop: Crop } | null>(null);
   const done = useRef<HTMLButtonElement>(null);
+  const finishTimer = useRef<number | null>(null);
+  useEffect(() => () => { if (finishTimer.current !== null) window.clearTimeout(finishTimer.current); }, []);
 
   // One downscaled preview of the whole picture, plain and cleaned up, so toggling is instant.
   const preview = useMemo(() => ({
@@ -329,10 +397,12 @@ function EditStage({ image, enhance, onEnhance, onRotate, retakeLabel, onRetake,
   }
 
   function finish(): void {
+    if (finishTimer.current !== null) return;
     setBusy(true);
     setError("");
     // Let the button show its busy state before the (synchronous) encode.
-    window.setTimeout(() => {
+    finishTimer.current = window.setTimeout(() => {
+      finishTimer.current = null;
       const url = exportPhoto(image, crop, enhance);
       setBusy(false);
       if (url) onDone(url);

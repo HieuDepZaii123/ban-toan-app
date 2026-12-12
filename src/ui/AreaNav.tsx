@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { routePath } from "../lib/langPath.ts";
 import { A } from "../lib/route.tsx";
 import { t } from "../lib/text.ts";
 import { useRoute } from "../lib/useRoute.ts";
@@ -9,7 +10,7 @@ import { useLang } from "./useLang.ts";
 export function AreaNav({ sub }: { sub?: ReactNode }) {
   const { path } = useRoute();
   const lang = useLang();
-  const here = locate(path);
+  const here = locate(routePath(path));
   const top = NAV_GROUPS.filter((group) => group.top);
   return (
     <>

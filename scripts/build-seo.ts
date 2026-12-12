@@ -4,6 +4,8 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { topics, streams, streamName } from "../src/content/catalog.ts";
 import { GRADES, loadGradeBook } from "../src/content/grades/load.ts";
+import { localizeGradeBook, localizeKnowledge, type EnDict } from "../src/content/i18n/en.ts";
+import { loadKnowledge } from "../src/content/knowledge/index.ts";
 import { methodsData } from "../src/methods/catalog.ts";
 import { sciences } from "../src/science/catalog.ts";
 import { renderSeoHead, resolveSeoSiteUrl, SITE_DESCRIPTION, SITE_TITLE } from "./seo-meta.ts";
@@ -64,7 +66,7 @@ function list(items: string[]): string {
   return `<ul>${items.map((item) => `<li>${escapeHtml(plainText(item))}</li>`).join("")}</ul>`;
 }
 
-function breadcrumb(path: string, label: string): string {
+function breadcrumb(path: string, label: string, english = false): string {
   const parentPath = path.startsWith("/t/")
     ? "/"
     : path.includes("/")
@@ -73,7 +75,7 @@ function breadcrumb(path: string, label: string): string {
   const parent = parentPath && parentPath !== "/"
     ? `<a href="${escapeHtml(parentPath)}">Bàn Toán</a> / `
     : `<a href="/">Bàn Toán</a> / `;
-  return `<nav aria-label="Điều hướng">${parent}<span>${escapeHtml(label)}</span></nav>`;
+  return `<nav aria-label="${english ? "Navigation" : "Điều hướng"}">${parent}<span>${escapeHtml(label)}</span></nav>`;
 }
 
 function pageHtml(page: SeoPage, template: string): string {
@@ -94,14 +96,14 @@ function pageHtml(page: SeoPage, template: string): string {
     .replace(/<div id="root">[\s\S]*?<\/div>/, `<div id="root">${body}</div>`);
 }
 
-function learningResource(name: string, path: string, text: string, type: string): Record<string, unknown> {
+function learningResource(name: string, path: string, text: string, type: string, language = "vi"): Record<string, unknown> {
   return {
     "@context": "https://schema.org",
     "@type": "LearningResource",
     name,
     description: description(text),
     learningResourceType: type,
-    inLanguage: "vi",
+    inLanguage: language,
     ...(siteUrl ? { url: new URL(path, siteUrl).href } : {}),
     provider: {
       "@type": "Organization",
@@ -403,18 +405,110 @@ for (const m of methodsData.methods) {
   });
 }
 
+/** English editions sit beside the Vietnamese content, one JSON file per grade or topic. */
+async function readEn(kind: "grades" | "knowledge", id: string): Promise<EnDict> {
+  const file = new URL(`../src/content/i18n/${kind}/${id}.json`, import.meta.url);
+  return JSON.parse(await readFile(file, "utf8")) as EnDict;
+}
+
+function enParagraph(value: string): string {
+  return `<p>${englishMath(value)}</p>`;
+}
+
+function enList(lines: string[], ordered = false): string {
+  if (lines.length === 0) return "";
+  const tag = ordered ? "ol" : "ul";
+  return `<${tag}>${lines.map((line) => `<li>${englishMath(line)}</li>`).join("")}</${tag}>`;
+}
+
+const englishRoot = "/en";
+const englishGradeIndex = "/en/kien-thuc";
+addPage({
+  path: englishRoot,
+  title: "Bàn Toán — Math grades 1–12, topics and step-by-step solutions",
+  description: "Learn mathematics by understanding it. Lessons for grades 1–12 with worked examples, interactive figures, practice and step-by-step solutions.",
+  body: `<article><h1>Learn math with Bàn Toán</h1>${enParagraph("Bàn Toán is a living desk for mathematics from grade 1 to grade 12: read a lesson, move the figures, practise, and read step-by-step solutions on the same page.")}<h2>Mathematics by grade</h2>${linkList(GRADES.map((grade) => ({ href: `${englishGradeIndex}/${grade}`, label: `Grade ${grade}` })))}<h2>Upper-secondary topics</h2>${linkList(topics.filter((topic) => topic.status === "ready").map((topic) => ({ href: `/en/t/${topic.id}`, label: topic.titleEn })))}<h2>Solving methods</h2><p><a href="${englishMethods}">The four solving methods in English</a></p></article>`,
+  structuredData: [{
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    name: "Bàn Toán",
+    description: "Mathematics lessons for grades 1–12 with worked examples, interactive figures and practice.",
+    ...(siteUrl ? { url: new URL("/en", siteUrl).href, logo: new URL("/icon-512.png", siteUrl).href } : {}),
+  }],
+});
+
+addPage({
+  path: englishGradeIndex,
+  title: "Mathematics grades 1–12 · Bàn Toán",
+  description: "Choose a grade from 1 to 12 to study mathematics with worked examples, interactive figures and practice.",
+  body: `<article>${breadcrumb(englishGradeIndex, "Grades 1–12", true)}<h1>Mathematics grades 1–12</h1>${enParagraph("Choose a grade to see the lessons, worked examples and practice for the 2018 curriculum.")}<h2>Choose a grade</h2>${linkList(GRADES.map((grade) => ({ href: `${englishGradeIndex}/${grade}`, label: `Grade ${grade}` })))}</article>`,
+  structuredData: [learningResource("Mathematics grades 1–12", englishGradeIndex, "Mathematics lessons from grade 1 to grade 12.", "Course", "en")],
+});
+
+for (const grade of GRADES) {
+  const book = await loadGradeBook(grade);
+  if (!book) throw new Error(`Could not load grade book ${grade}.`);
+  const enBook = localizeGradeBook(book, await readEn("grades", `grade-${grade}`));
+  const gradePath = `${englishGradeIndex}/${grade}`;
+  const lessons = enBook.chapters.flatMap((chapter) => chapter.lessons.map((lesson) => ({ chapter, lesson })));
+  addPage({
+    path: gradePath,
+    title: `Grade ${grade} math: lessons and examples · Bàn Toán`,
+    description: `${enBook.title} ${lessons.length} mathematics lessons for grade ${grade}, with summaries, examples and practice.`,
+    body: `<article>${breadcrumb(gradePath, `Grade ${grade}`, true)}<h1>Grade ${grade} mathematics</h1>${enParagraph(enBook.title)}<h2>Lessons</h2>${linkList(lessons.map(({ lesson }) => ({ href: `${gradePath}/${lesson.id}`, label: lesson.title })))}</article>`,
+    structuredData: [learningResource(`Grade ${grade} mathematics`, gradePath, enBook.title, "Course", "en"), breadcrumbData(gradePath, `Grade ${grade}`)],
+  });
+  for (const { chapter, lesson } of lessons) {
+    const path = `${gradePath}/${lesson.id}`;
+    const title = `${plainText(lesson.title)} — Grade ${grade} math · Bàn Toán`;
+    const details = [
+      `<article>${breadcrumb(path, lesson.title, true)}<h1>${escapeHtml(plainText(lesson.title))}</h1><p><strong>${escapeHtml(plainText(chapter.title))}</strong></p>`,
+      enParagraph(lesson.summary),
+      lesson.whyTrue ? `<h2>Why it works</h2>${enParagraph(lesson.whyTrue)}` : "",
+      lesson.pitfalls ? `<h2>Common mistake</h2>${enParagraph(lesson.pitfalls)}` : "",
+      lesson.examples.map((example, index) => `<section><h2>Example ${index + 1}</h2>${enParagraph(example.prompt)}${enList(example.steps.map((step) => `${step.claim} — ${step.why}`))}${enParagraph(example.ket)}</section>`).join(""),
+      `<p><a href="${gradePath}">All grade ${grade} mathematics lessons</a></p></article>`,
+    ].join("");
+    addPage({
+      path,
+      title,
+      description: `${lesson.summary} ${lesson.whyTrue ?? ""}`,
+      body: details,
+      structuredData: [learningResource(title, path, lesson.summary, "Lesson", "en"), breadcrumbData(path, lesson.title)],
+    });
+  }
+}
+
+for (const topic of topics) {
+  if (topic.status !== "ready") continue;
+  const pack = await loadKnowledge(topic.id);
+  if (!pack) continue;
+  const enPack = localizeKnowledge(pack, await readEn("knowledge", topic.id));
+  const path = `/en/t/${topic.id}`;
+  const sections = enPack.sections.map((section) =>
+    `<section><h2>${englishMath(section.title)}</h2>${section.items.map((item) => `${item.title ? `<h3>${englishMath(item.title)}</h3>` : ""}${enParagraph(item.text)}`).join("")}</section>`,
+  ).join("");
+  addPage({
+    path,
+    title: `${topic.titleEn} — Mathematics topic · Bàn Toán`,
+    description: topic.blurbEn,
+    body: `<article>${breadcrumb(path, topic.titleEn, true)}<h1>${escapeHtml(topic.titleEn)}</h1>${enParagraph(topic.blurbEn)}<section><h2>Overview</h2><h3>What it is</h3>${enParagraph(enPack.tongQuat.la)}<h3>What it is for</h3>${enParagraph(enPack.tongQuat.dungDe)}<h3>Where it connects</h3>${enParagraph(enPack.tongQuat.lienHe)}</section>${enPack.canBiet.length ? `<section><h2>Prerequisites</h2>${enList(enPack.canBiet)}</section>` : ""}${sections}<section><h2>Remember</h2>${enList(enPack.canNho, true)}</section>${enPack.lienQuan.length ? `<section><h2>Related topics</h2><ul>${enPack.lienQuan.map((item) => { const related = topics.find((candidate) => candidate.id === item.id); return `<li><a href="/en/t/${item.id}">${escapeHtml(related?.titleEn ?? item.id)}</a>: ${englishMath(item.vi)}</li>`; }).join("")}</ul></section>` : ""}<p><a href="${englishGradeIndex}">Mathematics by grade</a></p></article>`,
+    structuredData: [learningResource(topic.titleEn, path, topic.blurbEn, "Study guide", "en"), breadcrumbData(path, topic.titleEn)],
+  });
+}
+
 const template = await readFile(join(dist, "index.html"), "utf8");
 for (const page of pages) {
   const file = page.path === "/"
     ? join(dist, "index.html")
     : join(dist, page.path.slice(1), "index.html");
   if (page.path !== "/") await mkdir(dirname(file), { recursive: true });
-  const english = page.path.startsWith("/en/");
-  const paired = english || pages.some(p => p.path === "/en" + page.path);
+  const english = page.path === "/en" || page.path.startsWith("/en/");
+  const vi = page.path === "/en" ? "/" : english ? page.path.slice(3) : page.path;
+  const en = page.path === "/en" ? "/en" : english ? page.path : "/en" + page.path;
+  const paired = pages.some((candidate) => candidate.path === vi) && pages.some((candidate) => candidate.path === en);
   let html = pageHtml(page, template);
   if (paired) {
-    const vi = english ? page.path.slice(3) : page.path;
-    const en = "/en" + vi;
     if (english) {
       const head = renderSeoHead({ ...page, siteUrl });
       html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${head}<style>body{max-width:48rem;margin:auto;padding:1.2rem;font:1.1rem/1.65 system-ui;color:#172e35}math{font-size:1.1em}li{margin:.4em 0}summary{cursor:pointer}a{color:#075d74}</style></head><body><nav><a href="${vi}" lang="vi">Tiếng Việt</a></nav><main>${page.body}</main></body></html>`

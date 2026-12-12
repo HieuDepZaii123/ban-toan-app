@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { routePath } from "../lib/langPath.ts";
 import { A } from "../lib/route.tsx";
 import { useRoute } from "../lib/useRoute.ts";
 import { t } from "../lib/text.ts";
@@ -88,7 +89,7 @@ function loadHistory(): Turn[] {
 export function ChatPanel({ onClose }: { onClose: () => void }) {
   const lang = useLang();
   const { path } = useRoute();
-  const studying = topicById(sheetId(path));
+  const studying = topicById(sheetId(routePath(path)));
   const quick = studying ? TOPIC_QUICK[studying.id] : (lang === "en" ? QUICK_EN : QUICK);
   const [turns, setTurns] = useState<Turn[]>(loadHistory);
   const [draft, setDraft] = useState("");

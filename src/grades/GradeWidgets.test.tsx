@@ -33,6 +33,13 @@ test("interactive quadratic demonstration renders and responds to the slider", (
   expect(screen.getByText(/Tại x bằng 2, y bằng 8\./)).toBeInTheDocument();
 });
 
+test("interactive demonstrations follow the interface language", () => {
+  render(<GradeWidgetView kind="quadratic" lang="en" />);
+  expect(screen.getByRole("slider", { name: "Coefficient a" })).toBeInTheDocument();
+  expect(screen.getByText(/At x = 2, y = 4\./)).toBeInTheDocument();
+  expect(screen.queryByText(/Hệ số a/)).not.toBeInTheDocument();
+});
+
 test("interactive linear demonstration renders and responds to coefficients", () => {
   render(<GradeWidgetView kind="linear" />);
   const b = screen.getByRole("slider", { name: "Số hạng b" });
@@ -137,6 +144,17 @@ test("grade figure descriptions follow the selected language", () => {
   expect(screen.getByRole("img", { name: "Tam giác vuông có hai hình vuông dựng trên hai cạnh góc vuông" })).toBeInTheDocument();
   rerender(<GradeFigure kind="pythagorean" lang="en" />);
   expect(screen.getByRole("img", { name: "A right triangle with squares on its two legs" })).toBeInTheDocument();
+});
+
+test("grade figure labels inside the diagram follow the selected language", () => {
+  const { rerender } = render(<GradeFigure kind="pie" lang="en" />);
+  expect(screen.getByText("one quarter")).toBeInTheDocument();
+  expect(screen.queryByText("một phần tư")).not.toBeInTheDocument();
+  rerender(<GradeFigure kind="calendar" lang="en" />);
+  expect(screen.getByText("MARCH")).toBeInTheDocument();
+  expect(screen.getByText("31 days")).toBeInTheDocument();
+  rerender(<GradeFigure kind="calendar" />);
+  expect(screen.getByText("THÁNG 3")).toBeInTheDocument();
 });
 
 test("the square-area diagram uses square dimensions for the (a+b)^2 identity", () => {

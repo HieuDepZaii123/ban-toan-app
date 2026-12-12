@@ -22,6 +22,8 @@ export function QuadraticLab() {
   const { values, ref, patch, play, halt, playing } = useLessonState("quadratic", quadInit, quadRange);
   const [mark, setMark] = useState<number | null>(null);
   const hit = useRef<FenceHit | null>(null);
+  const plot = useRef<ReturnType<typeof makeMap> | null>(null);
+  const dragMap = useRef<ReturnType<typeof makeMap> | null>(null);
   const dragging = useRef(false);
   const scene = values.scene ?? 0;
 
@@ -64,9 +66,13 @@ export function QuadraticLab() {
     patch({ scene: next });
   };
 
-  const study = scene === 1
-    ? quadStudy(values.va ?? 1, -2 * (values.va ?? 1) * (values.vh ?? 1), (values.va ?? 1) * (values.vh ?? 1) ** 2 + (values.vk ?? -4))
-    : quadStudy(values.a ?? 1, values.b ?? -2, values.c ?? -3);
+  const h = values.vh ?? 1;
+  const k = values.vk ?? -4;
+  const a = scene === 1 ? values.va ?? 1 : values.a ?? 1;
+  const b = scene === 1 ? -2 * a * h : values.b ?? -2;
+  const c = scene === 1 ? a * h ** 2 + k : values.c ?? -3;
+  const evaluate = (x: number) => (a * x + b) * x + c;
+  const study = quadStudy(a, b, c);
   const pen = fence(values.fence ?? 10);
   const formula = scene === 1
     ? vertexText(values.va ?? 1, values.vh ?? 1, values.vk ?? -4)
@@ -88,10 +94,7 @@ export function QuadraticLab() {
       return;
     }
     hit.current = null;
-    const a = scene === 1 ? values.va ?? 1 : values.a ?? 1;
-    const b = scene === 1 ? -2 * a * (values.vh ?? 1) : values.b ?? -2;
-    const c = scene === 1 ? a * (values.vh ?? 1) ** 2 + (values.vk ?? -4) : values.c ?? -3;
-    drawParabola(ctx, width, height, a, b, c, scene === 0 ? mark : null, colors);
+    plot.current = drawParabola(ctx, width, height, a, b, c, mark, colors);
   };
 
   const pointer = (event: PointerEvent<HTMLDivElement>) => {
@@ -100,6 +103,15 @@ export function QuadraticLab() {
   };
 
   const onDown = (event: PointerEvent<HTMLDivElement>) => {
+    if (scene === 1 && a !== 0 && plot.current) {
+      const map = plot.current;
+      const p = pointer(event);
+      if (Math.hypot(p.x - map.x(h), p.y - map.y(k)) > 24) return;
+      stop();
+      dragMap.current = map;
+      event.currentTarget.setPointerCapture(event.pointerId);
+      return;
+    }
     const g = hit.current;
     if (!g) return;
     const p = pointer(event);
@@ -111,11 +123,17 @@ export function QuadraticLab() {
   };
 
   const onMove = (event: PointerEvent<HTMLDivElement>) => {
+    if (scene === 1 && dragMap.current) {
+      const p = pointer(event);
+      patch({ vh: snap(dragMap.current.toX(p.x), 0.1, -4, 4), vk: snap(dragMap.current.toY(p.y), 0.1, -6, 6) });
+      return;
+    }
     if (!dragging.current || !hit.current) return;
     patch({ fence: meters(pointer(event).x, hit.current) });
   };
 
   const onUp = () => {
+    dragMap.current = null;
     dragging.current = false;
   };
 
@@ -155,6 +173,23 @@ export function QuadraticLab() {
           <div className="wide"><dt>{t(lang, "Bề lõm", "Opening")}</dt><dd>{opening(scene === 1 ? values.va ?? 1 : values.a ?? 1, lang)}</dd></div>
         </dl>
       )}
+      {scene !== 2 && (
+        <details key={scene} onToggle={(event) => {
+          if (event.currentTarget.open && mark === null) setMark(0);
+        }}>
+          <summary>{t(lang, "Dò điểm và bảng giá trị", "Trace point and value table")}</summary>
+          <Slider label={t(lang, "Hoành độ điểm M", "Point M x-coordinate")} min={-5} max={5} step={0.1}
+            value={mark ?? 0} onChange={(x) => { stop(); setMark(x); }} />
+          <table>
+            <caption>{t(lang, "Giá trị quanh M (làm tròn đến 3 chữ số thập phân)", "Values near M (rounded to 3 decimal places)")}</caption>
+            <thead><tr><th>x</th><th>f(x)</th></tr></thead>
+            <tbody>{[-1, 0, 1].map((offset) => {
+              const x = (mark ?? 0) + offset;
+              return <tr key={offset}><th scope="row">{offset === 0 ? "M · " : ""}{fmt(x, 3)}</th><td>{fmt(evaluate(x), 3)}</td></tr>;
+            })}</tbody>
+          </table>
+        </details>
+      )}
       {scene === 0 ? (
         <>
           <Slider label="a" min={-3} max={3} step={0.1} value={values.a ?? 1} onChange={(a) => { stop(); patch({ a }); }} />
@@ -165,6 +200,7 @@ export function QuadraticLab() {
       {scene === 1 ? (
         <>
           <Slider label="a" min={-3} max={3} step={0.1} value={values.va ?? 1} onChange={(va) => { stop(); patch({ va }); }} />
+          {a !== 0 && <p className="note">{t(lang, "Kéo đỉnh trên đồ thị hoặc chỉnh h và k.", "Drag the vertex on the graph or adjust h and k.")}</p>}
           <Slider label="h" min={-4} max={4} step={0.1} value={values.vh ?? 1} onChange={(vh) => { stop(); patch({ vh }); }} />
           <Slider label="k" min={-6} max={6} step={0.1} value={values.vk ?? -4} onChange={(vk) => { stop(); patch({ vk }); }} />
         </>
@@ -231,6 +267,10 @@ function drawParabola(
     yHi = Math.max(4, mid + 8);
   }
   const yPad = Math.max(1.5, (yHi - yLo) * 0.12);
+  if (mark !== null) {
+    yLo = Math.min(yLo, f(mark));
+    yHi = Math.max(yHi, f(mark));
+  }
   const y0 = yLo - yPad;
   const y1 = yHi + yPad;
   const map = makeMap(width, height, pad, x0, x1, y0, y1);
@@ -238,10 +278,14 @@ function drawParabola(
   drawGrid(ctx, map, x0, x1, y0, y1, colors);
   drawAxes(ctx, map, x0, x1, y0, y1, colors, "x", "y", width, pad);
   strokeFn(ctx, map, width, height, pad, x0, x1, f, colors.curve);
-  if (study.linear) {
-    halo(ctx, "a = 0: không có hai nghiệm", width / 2, pad + 8, colors.alt, colors.bg);
-    return;
+  if (mark !== null && mark >= x0 && mark <= x1) {
+    const py = f(mark);
+    if (py > y0 && py < y1) {
+      dot(ctx, map.x(mark), map.y(py), colors.ink, colors.bg, 6);
+      halo(ctx, "M", map.x(mark) + 12, map.y(py) - 12, colors.ink, colors.bg, "left");
+    }
   }
+  if (study.linear) return map;
   const vx = -b / (2 * a);
   const vy = f(vx);
   if (vx > x0 && vx < x1) dashed(ctx, map.x(vx), map.y(y0), map.x(vx), map.y(y1), colors.soft);
@@ -256,13 +300,7 @@ function drawParabola(
     dot(ctx, px, py, colors.alt, colors.bg, 5.5);
     halo(ctx, `(${fmt(vx)}; ${fmt(vy)})`, px, a > 0 ? py - 16 : py + 16, colors.alt, colors.bg);
   }
-  if (mark !== null && mark > x0 && mark < x1) {
-    const py = f(mark);
-    if (py > y0 && py < y1) {
-      dot(ctx, map.x(mark), map.y(py), colors.ink, colors.bg, 6);
-      halo(ctx, "M", map.x(mark) + 12, map.y(py) - 12, colors.ink, colors.bg, "left");
-    }
-  }
+  return map;
 }
 
 function drawFence(ctx: CanvasRenderingContext2D, width: number, height: number, xMeters: number, colors: PlotColors): FenceHit {

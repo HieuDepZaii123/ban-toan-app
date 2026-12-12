@@ -34,20 +34,28 @@ export function fiveNumber(values: readonly number[]): FiveNumber {
   };
 }
 
-/** Four equal-width bins; constant data uses one bin centered on that value. */
+/** Equal-width bins with a closed right edge on the final bin. */
 export function histogramBins(values: readonly number[], binCount = 4): HistogramBin[] {
   if (values.length === 0) return [];
   const { min, max } = extent(values);
   if (min === max) return [{ start: min - 0.5, end: max + 0.5, count: values.length }];
-  const width = (max - min) / binCount;
-  const bins = Array.from({ length: binCount }, (_, index) => ({
-    start: min + index * width,
-    end: min + (index + 1) * width,
-    count: 0,
-  }));
+  const range = max - min;
+  const halfRange = max / 2 - min / 2;
+  const edge = (fraction: number) => Number.isFinite(range)
+    ? min + fraction * range
+    : (min / 2 + fraction * halfRange) * 2;
+  const bins: HistogramBin[] = [];
+  let start = min;
+  for (let index = 1; index <= binCount; index += 1) {
+    const end = index === binCount ? max : edge(index / binCount);
+    if (end <= start) return [{ start: min, end: max, count: values.length }];
+    bins.push({ start, end, count: 0 });
+    start = end;
+  }
+  const last = bins[bins.length - 1]!;
   for (const value of values) {
-    const index = Math.min(binCount - 1, Math.floor((value - min) / width));
-    bins[index]!.count += 1;
+    const bin = bins.find(({ end }) => value < end) ?? last;
+    bin.count += 1;
   }
   return bins;
 }
