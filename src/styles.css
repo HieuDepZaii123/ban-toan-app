@@ -782,7 +782,7 @@ html[data-lamp="on"] body::before {
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
 }
-.grade-ink { fill: var(--accent); }
+.grade-ink:not([fill="none"]) { fill: var(--accent); }
 .grade-ink:not(text) {
   stroke: var(--accent);
   stroke-width: 2;
