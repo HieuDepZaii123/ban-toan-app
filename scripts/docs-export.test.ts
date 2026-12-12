@@ -3,6 +3,8 @@
  * Run with: tsx scripts/docs-export.test.ts
  */
 import assert from "node:assert/strict";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { getDocument, GlobalWorkerOptions } from "pdfjs-dist/legacy/build/pdf.mjs";
 
@@ -86,7 +88,7 @@ const opened = await PDFDocument.load(pdfCopy);
 assert.ok(opened.getPageCount() >= 2, `pages ${opened.getPageCount()}`);
 assert.equal((await PDFDocument.load(emptyCopy)).getPageCount(), 1);
 
-const artifacts = "/opt/cursor/artifacts";
+const artifacts = process.env.TEST_ARTIFACT_DIR ?? join(tmpdir(), "ban-toan-docs-artifacts");
 mkdirSync(artifacts, { recursive: true });
 writeFileSync(`${artifacts}/soan-vi-du.txt`, txt);
 writeFileSync(`${artifacts}/soan-vi-du.docx`, docx);

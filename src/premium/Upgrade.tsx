@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { topics } from "../content/catalog.ts";
 import { chainChoices, type CryptoChainId } from "./cryptoChoices.ts";
 import { ChainPicker, CryptoPay, type CryptoCheck, type CryptoView } from "./CryptoPay.tsx";
 import { checkoutRef } from "../lib/referral.ts";
@@ -531,6 +532,7 @@ function ComparePlans() {
 }
 
 function PremiumBenefits() {
+  const packCount = topics.filter((topic) => topic.status === "ready").length;
   const lang = useLang();
   return (
     <section className="pay-benefits" aria-labelledby="benefits-title">
@@ -551,7 +553,7 @@ function PremiumBenefits() {
           {t(lang, ": theo dõi điểm tổng qua 10 đề gần nhất để biết kết quả đang tăng hay giảm.", ": track total scores across your 10 latest papers to see whether your results are improving.")}
         </li>
         <li>
-          <b>{t(lang, "Tài liệu ôn tập 15 chuyên đề", "Study notes for 15 topics")}</b>
+          <b>{t(lang, `Tài liệu ôn tập ${packCount} chuyên đề`, `Study notes for ${packCount} topics`)}</b>
           {t(lang, ": bài giảng viết, lỗi hay gặp, ví dụ giải từng bước và đề tự luyện có đáp án, đọc trên trang hoặc tải PDF, Word để in.", ": written lecture notes, common mistakes, examples solved step by step and a self-test with answers, to read here or download as PDF or Word.")}
           {" "}<A href="/tai-lieu">{t(lang, "Xem tài liệu", "See the notes")}</A>
         </li>
@@ -598,10 +600,6 @@ function PremiumBenefits() {
         <li>
           <b>{t(lang, "Trợ lý 24/7 qua tin nhắn", "24/7 tutor via messaging")}</b>
           {t(lang, ": gửi câu hỏi bất cứ khi nào, nhận lời giải ngay cả ngoài giờ học.", ": ask anytime, get solutions even outside class hours.")}
-        </li>
-        <li>
-          <b>{t(lang, "Số lượng câu hỏi không giới hạn", "Unlimited daily questions")}</b>
-          {t(lang, ": không có hạn ngạch số lượng câu hỏi hỏi mỗi ngày.", ": no daily limit on the number of questions you can ask.")}
         </li>
         <li>
           <b>{t(lang, "Chế độ phụ huynh và báo cáo tuần", "Parent mode and a weekly report")}</b>

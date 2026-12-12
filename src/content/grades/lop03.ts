@@ -71,6 +71,21 @@ export const lop03: GradeBook = {
         { titleEn: "Roman numerals" },
       ),
     ], "Numbers to 100 000"),
+    chuong("so-sanh", "So sánh hai số", [
+      bai(
+        "so-lon-hon",
+        "Số lớn hơn, nhỏ hơn bằng ký hiệu",
+        R`Số liệu giả định. Dùng ký hiệu >, <, = để so sánh hai số. Số lớn hơn ký hiệu >, số nhỏ hơn ký hiệu <, hai bằng nhau ký hiệu =.`,
+        [vd(
+          R`So sánh 25 và 30. Kết quả là 25 < 30.`,
+          [buoc(R`Xem hàng chục: 2 nhỏ hơn 3.`, "Hàng chục quyết định số lớn hơn nhỏ hơn khi hàng đơn vị bằng nhau."), buoc(R`Vậy 25 < 30.`, "Hai chục hai, nhưng chục 2 nhỏ hơn chục 3 nên 25 nhỏ hơn 30.")],
+          R`25 < 30`,
+          [{ expr: "25 < 30", expect: "true" }],
+        )],
+        [luyen(R`So sánh 45 và 38.`, R`45 > 38`, [{ expr: "45 > 38", expect: "true" }], "Hàng chục 4 lớn hơn chục 3 nên 45 lớn hơn 38."), luyen(R`So sánh 67 và 67.`, R`67 = 67`, [{ expr: "67 = 67", expect: "true" }], "Hai số bằng nhau thì dùng ký hiệu =.")],
+        { titleEn: "Comparing numbers with > < =", figure: "inequality" },
+      ),
+    ], "Comparing numbers"),
     chuong("nhan-chia", "Nhân và chia", [
       bai(
         "nhan-hai-chu",
@@ -131,6 +146,7 @@ export const lop03: GradeBook = {
           luyen(R`Một phần ba của $12$ bằng bao nhiêu?`, R`Kết quả bằng $4$.`, [{ expr: "12/3", expect: "4" }], "Chia $12$ thành ba phần bằng nhau. Mỗi phần là $4$."),
           luyen(R`Một phần tư của $20$ bằng bao nhiêu?`, R`Kết quả bằng $5$.`, [{ expr: "20/4", expect: "5" }], "Chia $20$ cho $4$. Mỗi phần là $5$."),
           luyen(R`Một phần hai của $10$ bằng bao nhiêu?`, R`Kết quả bằng $5$.`, [{ expr: "10/2", expect: "5" }], "Chia $10$ thành hai phần bằng nhau. Mỗi phần là $5$."),
+          luyen(R`Một phần năm của $30$ bằng bao nhiêu?`, R`Kết quả bằng $6$.`, [{ expr: "30/5", expect: "6" }], "Chia $30$ cho $5$. Mỗi phần là $6$."),
         ],
         { titleEn: "One half, one third and one quarter" },
       ),
@@ -301,5 +317,29 @@ export const lop03: GradeBook = {
         { titleEn: "Comparing two likelihoods" },
       ),
     ], "Likelihood"),
+    chuong("da-dang", "Đa dạng toán học", [
+      bai("buoc-dao-ham", "Bước chứng minh với hàm số",
+        R`Thay giá trị vào biểu thức để kiểm tra đẳng thức.`,
+        [vd(R`Cho $f(x)=x^2$. Chứng minh $f(-x)=f(x)$.`,
+          [buoc(R`$f(-x)=(-x)^2=x^2=f(x)$.`, "Bình phương hai số đối nhau bằng nhau.")],
+          R`$f(-x)=f(x)$.`, [{expr:"(-x)^2",expect:"x^2"}])],
+        [luyen(R`Cho $g(x)=x^2+3$. So sánh $g(-x)$ và $g(x)$.`, R`$g(-x)=g(x)$.`, [{expr:"(-x)^2+3",expect:"x^2+3"}]),
+         luyen(R`Cho $h(x)=x^2+x$. Tính $h(-x)$.`, R`$h(-x)=h(x)-2x$.`, [{expr:"(-x)^2-x",expect:"x^2-x"}])]),
+    ]),
+    chuong("logic", "Bài toán lý/logic", [
+      bai("kien-tra-dang-nhap", "Kiểm tra định dạng nhập",
+        "Dùng ký hiệu >, <, = để so sánh hai số.",
+        [vd("So sánh 5 và 3.", [buoc("5 lớn hơn 3.", "So sánh hai số nguyên.")], "5 > 3", [{expr:"5 > 3",expect:"true"}])],
+        [luyen("So sánh 8 và 2.", "8 > 2", [{expr:"8 > 2",expect:"true"}]), luyen("So sánh 4 và 4.", "4 = 4", [{expr:"4 = 4",expect:"true"}])]),
+    ]),
+    chuong("thong-ke", "Thống kê mô tả", [
+      bai("trung-vi-phat-so", "Trung bình và phương sai",
+        "Tính trung bình cộng và phương sai của bộ dữ liệu nhỏ.",
+        [vd("Tính trung bình và phương sai của 2, 4, 6.",
+          [buoc("Trung bình bằng 4.", "Cộng ba số rồi chia cho 3."), buoc(R`Phương sai bằng $\frac{8}{3}$.`, "Lấy trung bình bình phương độ lệch.")],
+          R`Trung bình là $4$, phương sai là $\frac{8}{3}$.`, [{expr:"(2+4+6)/3",expect:"4"},{expr:"((2-4)^2+(4-4)^2+(6-4)^2)/3",expect:"8/3"}])],
+        [luyen("Tính trung bình và phương sai của 1, 2, 3.", R`Trung bình là $2$, phương sai là $\frac{2}{3}$.`, [{expr:"(1+2+3)/3",expect:"2"},{expr:"((1-2)^2+(2-2)^2+(3-2)^2)/3",expect:"2/3"}]),
+         luyen("Tính trung bình và phương sai của 5, 5, 5.", "Trung bình là 5, phương sai là 0.", [{expr:"(5+5+5)/3",expect:"5"},{expr:"0",expect:"0"}])]),
+    ]),
   ],
 };

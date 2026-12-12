@@ -1,4 +1,4 @@
-/** Luyện nhanh lớp 1–9. Tách khỏi bài học trong /kien-thuc và khỏi luyện THPT (src/thpt). */
+/** Luyện nhanh lớp 1-12. Tách khỏi bài học trong /kien-thuc; lớp 10-12 dùng chung ngân hàng sinh với luyện THPT (src/thpt). */
 import { generatePractice } from "./practiceGen.ts";
 
 export type GradeQuestion = {
@@ -25,7 +25,7 @@ function q(
   return { id, grade, prompt, choices, answer, steps, check, expect };
 }
 
-/** Bốn câu viết tay đầu tiên của lớp 1–9; giữ nguyên id để không mất tiến độ đã lưu. */
+/** Bốn câu viết tay đầu tiên của mỗi lớp 1–12; giữ nguyên id để không mất tiến độ đã lưu. */
 export const handPractice: GradeQuestion[] = [
   q("l1-cong", 1, "Tính $4+3$.", ["$7$", "$6$", "$8$", "$5$"], 0,
     ["Gộp nhóm $4$ với nhóm $3$.", "Đếm tiếp: $5, 6, 7$.", "Tổng là $7$."], "4+3", "7"),
@@ -107,10 +107,37 @@ export const handPractice: GradeQuestion[] = [
     ["Cộng hai phương trình: $2x=6$, nên $x=3$.", "Thế vào $x+y=5$: $y=2$.", "Thử $x-y=3-2=1$, đúng."], "(5+1)/2", "3"),
   q("l9-xs", 9, "Hộp có $2$ bi đỏ và $1$ bi xanh. Lấy ngẫu nhiên $1$ bi. Xác suất được bi đỏ là", ["$\\dfrac{2}{3}$", "$\\dfrac{1}{2}$", "$\\dfrac{1}{3}$", "$\\dfrac{3}{2}$"], 0,
     ["Có $3$ bi, mỗi bi một khả năng như nhau.", "Bi đỏ có $2$ viên.", "$P=\\dfrac{2}{3}$. Bi xanh mới là $\\dfrac{1}{3}$."], "Rational(2,3)", "Rational(2,3)"),
+
+  q("l10-taphop", 10, "Cho $A=\\{1,2,3,4\\}$, $B=\\{3,4,5\\}$. Tổng các phần tử của $A\\cap B$ bằng", ["$7$", "$15$", "$3$", "$5$"], 0,
+    ["Giao của hai tập là các phần tử thuộc cả $A$ và $B$.", "Phần tử chung là $3$ và $4$, nên $A\\cap B=\\{3,4\\}$.", "Tổng các phần tử là $3+4=7$."], "3+4", "7"),
+  q("l10-dinh", 10, "Đỉnh của parabol $y=x^2-2x-3$ có hoành độ bằng", ["$1$", "$-1$", "$2$", "$-4$"], 0,
+    ["Với $y=ax^2+bx+c$, hoành độ đỉnh là $x=-\\dfrac{b}{2a}$.", "Ở đây $a=1$, $b=-2$, nên $x=-\\dfrac{-2}{2}=1$.", "Hoành độ đỉnh là $1$; tung độ khi đó là $-4$."], "-(-2)/(2*1)", "1"),
+  q("l10-bpt", 10, "Điểm nào dưới đây thuộc miền nghiệm của $2x+y\\le 6$?", ["$(1,2)$", "$(2,3)$", "$(3,2)$", "$(4,1)$"], 0,
+    ["Thay tọa độ từng điểm vào $2x+y$.", "Với $(1,2)$: $2\\cdot 1+2=4\\le 6$, đúng.", "Các điểm còn lại cho $7,8,9$, đều lớn hơn $6$."], "2*1+2", "4"),
+  q("l10-cosin", 10, "Tam giác có $a=3$, $b=4$, $\\widehat C=60^\\circ$. Khi đó $c^2$ bằng", ["$13$", "$25$", "$37$", "$7$"], 0,
+    ["Theo định lí cosin: $c^2=a^2+b^2-2ab\\cos C$.", "$\\cos 60^\\circ=\\dfrac{1}{2}$, nên $c^2=9+16-2\\cdot 3\\cdot 4\\cdot \\dfrac{1}{2}=13$.", "Vậy $c^2=13$, không phải $25$ (đó là khi $\\cos C=0$)."], "3**2+4**2-2*3*4*cos(pi/3)", "13"),
+
+  q("l11-limvc", 11, "Giới hạn $\\lim\\limits_{n\\to +\\infty}\\dfrac{2n+1}{n+3}$ bằng", ["$2$", "$1$", "$\\dfrac{1}{3}$", "$+\\infty$"], 0,
+    ["Chia cả tử và mẫu cho $n$: $\\dfrac{2+1/n}{1+3/n}$.", "Khi $n\\to+\\infty$, $1/n\\to 0$ và $3/n\\to 0$.", "Giới hạn bằng $\\dfrac{2}{1}=2$."], "limit((2*n+1)/(n+3), n, oo)", "2"),
+  q("l11-daoham", 11, "Cho $f(x)=x^3$. Giá trị $f'(2)$ bằng", ["$12$", "$8$", "$6$", "$4$"], 0,
+    ["Đạo hàm của $x^3$ là $3x^2$.", "Thay $x=2$: $f'(2)=3\\cdot 2^2=12$.", "Giá trị $f(2)=8$ là giá trị hàm, không phải đạo hàm."], "diff(x**3,x).subs(x,2)", "12"),
+  q("l11-log", 11, "Giá trị của $\\log_2 8$ bằng", ["$3$", "$4$", "$2$", "$8$"], 0,
+    ["Tìm số mũ $x$ sao cho $2^x=8$.", "Vì $2^3=8$ nên $x=3$.", "Vậy $\\log_2 8=3$."], "log(8,2)", "3"),
+  q("l11-xsdoclap", 11, "Hai biến cố độc lập $A,B$ có $P(A)=\\dfrac{1}{2}$, $P(B)=\\dfrac{1}{3}$. Khi đó $P(AB)$ bằng", ["$\\dfrac{1}{6}$", "$\\dfrac{5}{6}$", "$\\dfrac{1}{5}$", "$\\dfrac{2}{3}$"], 0,
+    ["Với hai biến cố độc lập, $P(AB)=P(A)P(B)$.", "$P(AB)=\\dfrac{1}{2}\\cdot\\dfrac{1}{3}=\\dfrac{1}{6}$.", "Không cộng xác suất; cộng là quy tắc khác và cần xét giao."], "Rational(1,2)*Rational(1,3)", "Rational(1,6)"),
+
+  q("l12-cucdai", 12, "Giá trị lớn nhất của hàm $y=-x^2+4x+1$ là", ["$5$", "$4$", "$1$", "$9$"], 0,
+    ["Đây là parabol có $a=-1<0$ nên có giá trị lớn nhất tại đỉnh.", "Hoành độ đỉnh $x=-\\dfrac{4}{2(-1)}=2$.", "Giá trị tại đỉnh: $y=-(2)^2+4\\cdot 2+1=5$."], "maximum(-x**2+4*x+1, x)", "5"),
+  q("l12-nguyenham", 12, "Tích phân $\\int_0^1 2x\\,dx$ bằng", ["$1$", "$2$", "$0$", "$\\dfrac{1}{2}$"], 0,
+    ["Nguyên hàm của $2x$ là $x^2$.", "Tính $x^2\\big|_0^1=1^2-0^2=1$.", "Tích phân bằng $1$."], "integrate(2*x,(x,0,1))", "1"),
+  q("l12-kc3d", 12, "Trong không gian $Oxyz$, khoảng cách từ $O(0,0,0)$ đến $M(1,2,2)$ bằng", ["$3$", "$5$", "$\\sqrt{5}$", "$9$"], 0,
+    ["Khoảng cách $OM=\\sqrt{x^2+y^2+z^2}$.", "$OM=\\sqrt{1^2+2^2+2^2}=\\sqrt{9}$.", "Vậy $OM=3$."], "sqrt(1**2+2**2+2**2)", "3"),
+  q("l12-dieukien", 12, "Cho $P(B)=0{,}4$, $P(AB)=0{,}2$. Xác suất $P(A\\mid B)$ bằng", ["$0{,}5$", "$0{,}2$", "$0{,}8$", "$0{,}08$"], 0,
+    ["Công thức xác suất có điều kiện: $P(A\\mid B)=\\dfrac{P(AB)}{P(B)}$ khi $P(B)>0$.", "Thay số: $P(A\\mid B)=\\dfrac{0{,}2}{0{,}4}$.", "Kết quả bằng $0{,}5$. Không nhân hai xác suất."], "Rational(2,10)/Rational(4,10)", "Rational(1,2)"),
 ];
 
-/** Câu viết tay đứng trước, rồi 100 câu sinh từ mẫu cho mỗi lớp 1–9. */
-export const gradePractice: GradeQuestion[] = [...handPractice, ...generatePractice(handPractice, [1, 2, 3, 4, 5, 6, 7, 8, 9])];
+/** Câu viết tay đứng trước, rồi câu sinh từ mẫu cho mỗi lớp 1–12 (lớp 1–9: 100 câu, lớp 10–12: 150 câu). */
+export const gradePractice: GradeQuestion[] = [...handPractice, ...generatePractice(handPractice, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])];
 
 export function questionsForGrade(grade: number): GradeQuestion[] {
   return gradePractice.filter((item) => item.grade === grade);

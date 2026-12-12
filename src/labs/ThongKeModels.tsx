@@ -1,4 +1,4 @@
-import { fmt } from "../lib/format.ts";
+import { decimalComma, fmt } from "../lib/format.ts";
 import { t } from "../lib/text.ts";
 import { useLang } from "../ui/useLang.ts";
 import { fiveNumber, histogramBins } from "./thongKeStats.ts";
@@ -63,6 +63,18 @@ export function Histogram({ values }: { values: readonly number[] }) {
   const top = 24;
   const base = H - 36;
   const barWidth = (right - left) / bins.length;
+  const constant = bins.length === 1 && values.every(value => value === values[0]);
+  const ticks = constant ? [values[0]!] : [bins[0]!.start, ...bins.map(bin => bin.end)];
+  const binWidth = bins[0]!.end - bins[0]!.start;
+  const labelDigits = Math.min(6, Math.max(1, Math.ceil(-Math.log10(binWidth))));
+  const decimal = new Intl.NumberFormat(lang, { maximumFractionDigits: labelDigits, useGrouping: false });
+  const scientific = new Intl.NumberFormat(lang, { notation: "scientific", maximumSignificantDigits: 3 });
+  const formatTick = (value: number) => value !== 0 && (Math.abs(value) < 1e-6 || Math.abs(value) >= 1e6)
+    ? scientific.format(value)
+    : decimal.format(value);
+  const absoluteLabels = ticks.map(formatTick);
+  const offset = new Set(absoluteLabels).size < ticks.length ? ticks[0]! : null;
+  const labels = offset === null ? absoluteLabels : ticks.map(value => formatTick(value - offset));
   const title = t(lang, "Histogram tần số", "Frequency histogram");
   return (
     <svg className="thong-ke-model" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={title}>
@@ -70,15 +82,27 @@ export function Histogram({ values }: { values: readonly number[] }) {
       {bins.map((bin, index) => {
         const height = (bin.count / maxCount) * (base - top);
         return (
-          <g key={`${bin.start}-${bin.end}`}>
+          <g key={index}>
             <rect x={left + index * barWidth} y={base - height} width={Math.max(0, barWidth - 2)} height={height} className="model-bar" />
             <text x={left + index * barWidth + barWidth / 2} y={base - height - 4} textAnchor="middle" className="model-label">{bin.count}</text>
-            <text x={left + index * barWidth + barWidth / 2} y={H - 14} textAnchor="middle" className="model-label">{fmt(bin.start, 1)}</text>
           </g>
         );
       })}
       <line x1={left} y1={base} x2={right} y2={base} className="model-axis" />
       <text x={PAD} y={16} className="model-label">{t(lang, "tần số", "frequency")}</text>
+      <g aria-label={t(lang, "Trục giá trị", "Value axis")}>
+        {labels.map((label, index) => (
+          <text key={index} x={constant ? (left + right) / 2 : left + index * barWidth} y={H - 14}
+            textAnchor={index === labels.length - 1 && !constant ? "end" : "middle"} className="model-label">
+            {label}
+          </text>
+        ))}
+        {offset !== null ? (
+          <text x={right} y={16} textAnchor="end" className="model-label">
+            {offset < 0 ? "x + " : "x − "}{decimalComma(Math.abs(offset), lang)}
+          </text>
+        ) : null}
+      </g>
     </svg>
   );
 }

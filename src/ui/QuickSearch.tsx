@@ -111,13 +111,15 @@ export function QuickSearch() {
         ref={opener}
         type="button"
         className="head-btn quick-search-trigger"
+        title={t(lang, "Tìm kiếm", "Search")}
         aria-label={t(lang, "Tìm kiếm (nhấn / hoặc Ctrl+K)", "Search (press / or Ctrl+K)")}
         aria-expanded={open}
         aria-keyshortcuts="/ Control+K Meta+K"
         onClick={show}
       >
-        <span aria-hidden="true">⌕</span>
-        {t(lang, "Tìm", "Search")}
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M5 2.5 20 14l-7 .8 3.4 6-2.8 1.6-3.4-6L5 21z" />
+        </svg>
         <kbd>/</kbd>
       </button>
       {open

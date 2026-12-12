@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
+import { routePath } from "../lib/langPath.ts";
 import { A } from "../lib/route.tsx";
 import { t } from "../lib/text.ts";
 import { useRoute } from "../lib/useRoute.ts";
@@ -16,7 +17,7 @@ export function RightMenu() {
   const panelRef = useRef<HTMLElement>(null);
   const openerRef = useRef<HTMLButtonElement>(null);
   const titleId = useId();
-  const current = menuArea(path);
+  const current = menuArea(routePath(path));
 
   useEffect(() => {
     const show = () => setOpen(true);

@@ -2,6 +2,7 @@ import { Component, lazy, Suspense, useEffect, type ReactNode } from "react";
 import { ChatEntry } from "./chat/ChatEntry.tsx";
 import { HomeDesk } from "./home/HomeDesk.tsx";
 import { captureReferral } from "./lib/referral.ts";
+import { routePath } from "./lib/langPath.ts";
 import { A, RouteProvider } from "./lib/route.tsx";
 import { PageFrame } from "./ui/PageFrame.tsx";
 import { useRoute } from "./lib/useRoute.ts";
@@ -105,33 +106,37 @@ function topicId(path: string): string {
 
 function Shell() {
   const { path } = useRoute();
-  if (path.startsWith("/t/")) return <TopicDesk id={topicId(path)} />;
-  if (path === "/nang-cap") return <Upgrade />;
-  if (path === "/chinh-sach") return <PolicyPage />;
-  if (path === "/thi-thu") return <ExamPage />;
-  if (path === "/cham-bai") return <CheckPage />;
-  if (path === "/phu-huynh") return <ParentPage />;
-  if (path === "/bao-cao") return <ReportPage />;
-  if (path === "/on-loi-sai") return <ReviewPage />;
-  if (path === "/tai-lieu" || path.startsWith("/tai-lieu/")) return <StudyPackPage path={path} />;
-  if (path === "/so-cong-thuc") return <FormulaPage />;
-  if (path === "/danh-gia") return <AssessPage />;
-  if (path === "/xuong-hinh") return <WorkshopPage />;
-  if (path === "/luyen") return <DrillPage />;
-  if (path === "/so-loi") return <MissPage />;
-  if (path === "/gioi-thieu") return <AboutPage />;
-  if (path === "/gioi-thieu-ban-be") return <ReferPage />;
-  if (path === "/nghien-cuu") return <ResearchIdeasPage />;
-  if (path === "/tim-kiem") return <SearchPage />;
-  if (path === "/soan-tai-lieu") return <DocPage />;
-  if (path === "/may-tinh") return <CalcPage />;
-  if (path === "/bao-cao-ca-nhan") return <ProgressReportPage />;
-  if (path === "/phuong-phap" || path.startsWith("/phuong-phap/")) return <MethodsPage path={path} />;
-  if (path === "/luyen-lop" || path.startsWith("/luyen-lop/")) return <GradePracticePage path={path} />;
-  if (path === "/luyen-thpt") return <ThptPracticePage />;
-  if (path === "/khoa-hoc" || path.startsWith("/khoa-hoc/")) return <ScienceDesk path={path} />;
-  if (path === "/kien-thuc" || path.startsWith("/kien-thuc/")) return <GradeDesk />;
-  if (path === "/" || path === "") return <HomeDesk />;
+  const route = routePath(path);
+  if (route.startsWith("/t/")) return <TopicDesk id={topicId(route)} />;
+  if (route === "/nang-cap") return <Upgrade />;
+  if (route === "/chinh-sach") return <PolicyPage />;
+  if (route === "/thi-thu") return <ExamPage />;
+  if (route === "/cham-bai") return <CheckPage />;
+  if (route === "/phu-huynh") return <ParentPage />;
+  if (route === "/bao-cao") return <ReportPage />;
+  if (route === "/on-loi-sai") return <ReviewPage />;
+  if (route === "/tai-lieu" || route.startsWith("/tai-lieu/")) return <StudyPackPage path={route} />;
+  if (route === "/so-cong-thuc") return <FormulaPage />;
+  if (route === "/danh-gia") return <AssessPage />;
+  if (route === "/xuong-hinh") return <WorkshopPage />;
+  if (route === "/luyen") return <DrillPage />;
+  if (route === "/en/luyen") return <DrillPage />;
+  if (route === "/so-loi") return <MissPage />;
+  if (route === "/gioi-thieu") return <AboutPage />;
+  if (route === "/gioi-thieu-ban-be") return <ReferPage />;
+  if (route === "/nghien-cuu") return <ResearchIdeasPage />;
+  if (route === "/tim-kiem") return <SearchPage />;
+  if (route === "/soan-tai-lieu") return <DocPage />;
+  if (route === "/may-tinh") return <CalcPage />;
+  if (route === "/bao-cao-ca-nhan") return <ProgressReportPage />;
+  if (route === "/phuong-phap" || route.startsWith("/phuong-phap/")) return <MethodsPage path={route} />;
+  if (route === "/luyen-lop" || route.startsWith("/luyen-lop/")) return <GradePracticePage path={route} />;
+  if (route === "/en/luyen-lop" || route.startsWith("/en/luyen-lop/")) return <GradePracticePage path={route} />;
+  if (route === "/luyen-thpt") return <ThptPracticePage />;
+  if (route === "/en/luyen-thpt") return <ThptPracticePage />;
+  if (route === "/khoa-hoc" || route.startsWith("/khoa-hoc/")) return <ScienceDesk path={route} />;
+  if (route === "/kien-thuc" || route.startsWith("/kien-thuc/")) return <GradeDesk />;
+  if (route === "/" || route === "") return <HomeDesk />;
   return <NotFound />;
 }
 
@@ -165,7 +170,7 @@ function Broken() {
 
 function ThemeBridge() {
   const theme = useSlice((data) => data.theme);
-  const lang = useSlice((data) => data.lang);
+  const lang = useLang();
   useEffect(() => {
     const apply = () => {
       const next = effectiveTheme(readThemeMode(theme));

@@ -222,10 +222,10 @@ function TopicRow({ id }: { id: string }) {
   const bookmarked = useSlice((data) => Boolean(data.bookmarks[id]));
   if (!topic) return null;
   const ready = topic.status === "ready";
+  const bookmarkLabel = t(lang, "Lưu chuyên đề", "Bookmark topic") + " · " + (lang === "en" ? topic.titleEn : topic.title);
   return (
     <A className={`topic${last ? " is-last" : ""}${ready ? "" : " is-stub"}${bookmarked ? " is-bookmarked" : ""}`} href={`/t/${topic.id}`} data-topic={topic.id}>
       <span className="num">{topic.n}</span>
-      {bookmarked ? (<span className="topic-bookmark" aria-label={t(lang, "Đã lưu", "Bookmarked")}>★</span>) : null}
       <Motion id={topic.id} variant="card" />
       <span className="topic-copy">
         <strong>{lang === "en" ? topic.titleEn : topic.title}</strong>
@@ -236,8 +236,10 @@ function TopicRow({ id }: { id: string }) {
         </small>
       </span>
       <span className="topic-meta">{ready ? `${Math.min(done, topic.questions)}/${topic.questions}` : t(lang, "Đang soạn", "In draft")}</span>
-      <button type="button" className="topic-bookmark-btn" aria-pressed={bookmarked} onClick={(event) => { event.preventDefault(); toggleBookmark(id); }}>
-        {bookmarked ? t(lang, "Bỏ lưu", "Unbookmark") : t(lang, "Lưu", "Bookmark")}
+      <button type="button" className="topic-bookmark-btn" aria-label={bookmarkLabel} title={bookmarked ? t(lang, "Bỏ lưu", "Unbookmark") : bookmarkLabel} aria-pressed={bookmarked} onClick={(event) => { event.preventDefault(); toggleBookmark(id); }}>
+        <svg aria-hidden="true" width="16" height="18" viewBox="0 0 16 18" fill={bookmarked ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
+          <path d="M3 2h10v14l-5-3-5 3z" />
+        </svg>
       </button>
     </A>
   );
