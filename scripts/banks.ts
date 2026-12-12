@@ -19,6 +19,9 @@ import { trigLesson, trigQuestions } from "../src/content/trig.ts";
 import type { Lesson, Question } from "../src/content/types.ts";
 import { vectorLesson, vectorQuestions } from "../src/content/vector.ts";
 import { thongKeLesson, thongKeQuestions } from "../src/content/thong-ke.ts";
+import { linearAlgebraLesson, linearAlgebraQuestions } from "../src/content/linear-algebra.ts";
+import { calculusAdvancedLesson, calculusAdvancedQuestions } from "../src/content/calculus-advanced.ts";
+import { probabilityAdvancedLesson, probabilityAdvancedQuestions } from "../src/content/probability-advanced.ts";
 import { analyticConceptQuestions } from "../src/content/vary/concept/analytic.ts";
 import { comboConceptQuestions } from "../src/content/vary/concept/combo.ts";
 import { derivativeConceptQuestions } from "../src/content/vary/concept/derivative.ts";
@@ -49,6 +52,12 @@ import { trigDssQuestions } from "../src/content/vary/dss/trig.ts";
 import { vectorDssQuestions } from "../src/content/vary/dss/vector.ts";
 import { thongKeConceptQuestions } from "../src/content/vary/concept/thong-ke.ts";
 import { thongKeDssQuestions } from "../src/content/vary/dss/thong-ke.ts";
+import { linearAlgebraConceptQuestions } from "../src/content/vary/concept/linear-algebra.ts";
+import { linearAlgebraDssQuestions } from "../src/content/vary/dss/linear-algebra.ts";
+import { calculusAdvancedConceptQuestions } from "../src/content/vary/concept/calculus-advanced.ts";
+import { calculusAdvancedDssQuestions } from "../src/content/vary/dss/calculus-advanced.ts";
+import { probabilityAdvancedConceptQuestions } from "../src/content/vary/concept/probability-advanced.ts";
+import { probabilityAdvancedDssQuestions } from "../src/content/vary/dss/probability-advanced.ts";
 
 const banks = {
   quadratic: { lesson: quadraticLesson, questions: [...quadraticQuestions, ...quadraticConceptQuestions, ...quadraticDssQuestions] },
@@ -66,6 +75,9 @@ const banks = {
   combo: { lesson: comboLesson, questions: [...comboQuestions, ...comboConceptQuestions, ...comboDssQuestions] },
   probability: { lesson: probabilityLesson, questions: [...probabilityQuestions, ...probabilityConceptQuestions, ...probabilityDssQuestions] },
   "thong-ke": { lesson: thongKeLesson, questions: [...thongKeQuestions, ...thongKeConceptQuestions, ...thongKeDssQuestions] },
+  "linear-algebra": { lesson: linearAlgebraLesson, questions: [...linearAlgebraQuestions, ...linearAlgebraConceptQuestions, ...linearAlgebraDssQuestions] },
+  "calculus-advanced": { lesson: calculusAdvancedLesson, questions: [...calculusAdvancedQuestions, ...calculusAdvancedConceptQuestions, ...calculusAdvancedDssQuestions] },
+  "probability-advanced": { lesson: probabilityAdvancedLesson, questions: [...probabilityAdvancedQuestions, ...probabilityAdvancedConceptQuestions, ...probabilityAdvancedDssQuestions] },
 } satisfies Record<CardId, { lesson: Lesson; questions: Question[] }>;
 
 function isSheet(id: string): id is CardId {

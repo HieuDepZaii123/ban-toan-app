@@ -80,6 +80,21 @@ const loaders = {
     questions: [...sheet.thongKeQuestions, ...concept.thongKeConceptQuestions, ...dss.thongKeDssQuestions],
     vary: [...vary.thongKeVary(sheet.thongKeQuestions), ...concept.thongKeConceptVary, ...dss.thongKeDssVary],
   })),
+  "linear-algebra": () => Promise.all([import("./linear-algebra.ts"), import("./vary/linear-algebra.ts"), import("./vary/concept/linear-algebra.ts"), import("./vary/dss/linear-algebra.ts")]).then(([sheet, vary, concept, dss]) => ({
+    lesson: sheet.linearAlgebraLesson,
+    questions: [...sheet.linearAlgebraQuestions, ...concept.linearAlgebraConceptQuestions, ...dss.linearAlgebraDssQuestions],
+    vary: [...vary.linearAlgebraVary(sheet.linearAlgebraQuestions), ...concept.linearAlgebraConceptVary, ...dss.linearAlgebraDssVary],
+  })),
+  "calculus-advanced": () => Promise.all([import("./calculus-advanced.ts"), import("./vary/calculus-advanced.ts"), import("./vary/concept/calculus-advanced.ts"), import("./vary/dss/calculus-advanced.ts")]).then(([sheet, vary, concept, dss]) => ({
+    lesson: sheet.calculusAdvancedLesson,
+    questions: [...sheet.calculusAdvancedQuestions, ...concept.calculusAdvancedConceptQuestions, ...dss.calculusAdvancedDssQuestions],
+    vary: [...vary.calculusAdvancedVary(sheet.calculusAdvancedQuestions), ...concept.calculusAdvancedConceptVary, ...dss.calculusAdvancedDssVary],
+  })),
+  "probability-advanced": () => Promise.all([import("./probability-advanced.ts"), import("./vary/probability-advanced.ts"), import("./vary/concept/probability-advanced.ts"), import("./vary/dss/probability-advanced.ts")]).then(([sheet, vary, concept, dss]) => ({
+    lesson: sheet.probabilityAdvancedLesson,
+    questions: [...sheet.probabilityAdvancedQuestions, ...concept.probabilityAdvancedConceptQuestions, ...dss.probabilityAdvancedDssQuestions],
+    vary: [...vary.probabilityAdvancedVary(sheet.probabilityAdvancedQuestions), ...concept.probabilityAdvancedConceptVary, ...dss.probabilityAdvancedDssVary],
+  })),
 
 } satisfies Record<CardId, () => Promise<TopicPack>>;
 

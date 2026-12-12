@@ -2,9 +2,9 @@ import { useEffect, useMemo, useState } from "react";
 import { t } from "../lib/text.ts";
 import { PageFrame } from "../ui/PageFrame.tsx";
 import { useLang } from "../ui/useLang.ts";
-import { disableParentMode, enableParentMode, parentSince, PIN_RULE, useParentMode } from "./parentMode.ts";
-import { encodeReport, reportFromDevice } from "./report.ts";
-import { ReportView } from "./ReportView.tsx";
+import { disableParentMode, enableParentMode, parentSince, PIN_RULE, useParentMode } from "../parent/parentMode.ts";
+import { encodeReport, reportFromDevice } from "../parent/report.ts";
+import { ReportView } from "../parent/ReportView.tsx";
 
 export function ParentPage() {
   const lang = useLang();

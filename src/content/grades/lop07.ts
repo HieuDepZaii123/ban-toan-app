@@ -93,7 +93,7 @@ export const lop07: GradeBook = {
           luyen(R`Bốn máy làm xong một lô hàng trong $6$ giờ. Ba máy cùng năng suất làm trong bao nhiêu giờ?`, R`Ba máy làm trong $8$ giờ.`, [{ expr: "4*6/3", expect: "8" }], "Số máy tỉ lệ nghịch với số giờ. Tích $4\\cdot 6$ giữ nguyên, rồi chia cho $3$."),
           luyen(R`Giá trị $y$ tỉ lệ thuận với $x$ và $y=12$ khi $x=3$. Tìm $y$ khi $x=5$.`, R`Giá trị $y$ bằng $20$.`, [{ expr: "12/3*5", expect: "20" }], "Thương $y$ chia cho $x$ bằng $4$, không đổi. Nhân $4$ với $5$ được $20$."),
         ],
-        { titleEn: "Direct and inverse proportion" },
+        { titleEn: "Direct and inverse proportion", figure: "proportion" },
       ),
     ], "Proportions and proportional quantities"),
     chuong("dai-so", "Biểu thức đại số và đa thức một biến", [

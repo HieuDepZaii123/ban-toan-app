@@ -26,3 +26,6 @@ data/
 *.sln
 *.sw?
 
+
+dist-check
+.vercel

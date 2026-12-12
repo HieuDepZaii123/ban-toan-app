@@ -125,7 +125,7 @@ export function ProgressReportPage() {
                 <div>
                   <strong>{lang === "en" ? topic.titleEn : topic.title}</strong>
                   <span className="lecture-note">
-                    {t(lang, "Lớp", "Grade")} {topic.grade} · {streamName(topic.stream, lang)}
+                    {topic.grade === "university" ? t(lang, "Đại học", "University") : `${t(lang, "Lớp", "Grade")} ${topic.grade}`} · {streamName(topic.stream, lang)}
                   </span>
                 </div>
                 <div className="report-progress">

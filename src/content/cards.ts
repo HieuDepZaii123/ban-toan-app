@@ -27,7 +27,7 @@ type Card = {
   id: string;
   n: string;
   stream: StreamId;
-  grade: "10" | "11" | "12";
+  grade: "10" | "11" | "12" | "university";
   status: "ready" | "stub";
   title: string;
   titleEn: string;
@@ -47,7 +47,7 @@ export const cards = [
     "titleEn": "Quadratic functions",
     "blurb": "Đỉnh, Δ và các bài toán nâng cao. Chuồng 40 m đạt 200 m².",
     "blurbEn": "Vertex, discriminant and advanced problems. A 40 m fence reaches 200 m².",
-    "questions": 13
+    "questions": 20
   },
   {
     "id": "ineq",
@@ -119,7 +119,7 @@ export const cards = [
     "titleEn": "Derivatives",
     "blurb": "Cát tuyến thành tiếp tuyến khi h về 0.",
     "blurbEn": "The secant becomes the tangent as h goes to 0.",
-    "questions": 14
+    "questions": 19
   },
   {
     "id": "survey",
@@ -215,6 +215,42 @@ export const cards = [
     "titleEn": "Descriptive statistics",
     "blurb": "Trung bình, phương sai, bảng tương quan và hệ trục tọa độ.",
     "blurbEn": "Mean, variance, correlation tables and coordinate systems.",
+    "questions": 13
+  },
+  {
+    "id": "linear-algebra",
+    "n": "16",
+    "stream": "algebra",
+    "grade": "university",
+    "status": "ready",
+    "title": "Đại số tuyến tính",
+    "titleEn": "Linear algebra",
+    "blurb": "Ma trận, định thức, không gian vectơ và hệ phương trình tuyến tính.",
+    "blurbEn": "Matrices, determinants, vector spaces and linear systems.",
+    "questions": 12
+  },
+  {
+    "id": "calculus-advanced",
+    "n": "17",
+    "stream": "analysis",
+    "grade": "university",
+    "status": "ready",
+    "title": "Giải tích nâng cao",
+    "titleEn": "Advanced calculus",
+    "blurb": "Chuỗi, đạo hàm riêng, tích phân bội và định lý cơ bản.",
+    "blurbEn": "Series, partial derivatives, multiple integrals and fundamental theorems.",
+    "questions": 12
+  },
+  {
+    "id": "probability-advanced",
+    "n": "18",
+    "stream": "chance",
+    "grade": "university",
+    "status": "ready",
+    "title": "Xác suất nâng cao",
+    "titleEn": "Advanced probability",
+    "blurb": "Biến ngẫu nhiên, phân phối, kỳ vọng và định lý giới hạn.",
+    "blurbEn": "Random variables, distributions, expectation and limit theorems.",
     "questions": 12
   }
 ] as const satisfies readonly Card[];

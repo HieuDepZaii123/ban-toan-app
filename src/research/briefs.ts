@@ -28,5 +28,13 @@ export const studyBriefs = [
   { id: "cmb-r-mean", topic: "combo", title: "Trung bình và trung vị", titleEn: "Mean and median" },
   { id: "prob-r-lln", topic: "probability", title: "Luật số lớn với xúc xắc", titleEn: "Law of large numbers" },
   { id: "prob-r-bayes", topic: "probability", title: "Xác suất sau khi dương tính", titleEn: "Probability after a positive test" },
+  { id: "thong-ke-r-shift", topic: "thong-ke", title: "Tịnh tiến không đổi phương sai", titleEn: "Translation preserves variance" },
+  { id: "thong-ke-r-scale", topic: "thong-ke", title: "Thang đo và phương sai", titleEn: "Scale and variance" },
+  { id: "la-r-det", topic: "linear-algebra", title: "Định thức và tỉ lệ diện tích", titleEn: "Determinant and area scaling" },
+  { id: "la-r-eigen", topic: "linear-algebra", title: "Vết và tổng giá trị riêng", titleEn: "Trace and eigenvalue sum" },
+  { id: "ca-r-geom", topic: "calculus-advanced", title: "Tổng chuỗi hình học", titleEn: "Geometric series sum" },
+  { id: "ca-r-partial", topic: "calculus-advanced", title: "Đạo hàm riêng của hàm bậc hai", titleEn: "Partial derivative of a quadratic" },
+  { id: "pa-r-bernoulli", topic: "probability-advanced", title: "Kỳ vọng Bernoulli", titleEn: "Bernoulli expectation" },
+  { id: "pa-r-binomial", topic: "probability-advanced", title: "Phương sai nhị thức", titleEn: "Binomial variance" },
 ] as const;
 

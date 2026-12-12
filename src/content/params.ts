@@ -160,3 +160,16 @@ export const comboRange: Range = {
   seat: [0, 5, 1],
   outlier: [0, 20, 1],
 };
+
+/** Thống kê mô tả: năm giá trị v1…v5, rồi mẫu mới c·v + k ở cảnh Độ phân tán. */
+export const statsInit = { scene: 0, v1: 2, v2: 4, v3: 4, v4: 6, v5: 9, k: 0, c: 1 };
+export const statsRange: Range = {
+  scene: [0, 1, 1],
+  v1: [0, 20, 1],
+  v2: [0, 20, 1],
+  v3: [0, 20, 1],
+  v4: [0, 20, 1],
+  v5: [0, 20, 1],
+  k: [-5, 5, 1],
+  c: [0.5, 3, 0.5],
+};

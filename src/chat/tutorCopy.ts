@@ -118,6 +118,14 @@ const SHEETS: Record<TutorTopic["id"], Sheet> = {
       R`Chỉ $(6;6)$ thỏa, nên $\dfrac{1}{11}$. Chia cho $36$ là sai.`,
     ],
   },
+  "thong-ke": {
+    lead: R`Mẫu $2, 4, 4, 6, 9$: $\bar x=5$, trung vị $4$, phương sai $5{,}6$.`,
+    steps: [
+      R`Tổng $25$, chia $5$: $\bar x=5$. Sắp xếp xong, số đứng giữa là $4$.`,
+      R`Độ lệch $-3,-1,-1,1,4$, bình phương cộng lại được $28$.`,
+      R`$s^2=\dfrac{28}{5}=5{,}6$, chia cho $n$ chứ không chia $n-1$. Bạn kiểm $s\approx 2{,}37$.`,
+    ],
+  },
 };
 
 export const TOPIC_QUICK: Record<TutorTopic["id"], readonly [string, string, string]> = {
@@ -135,6 +143,7 @@ export const TOPIC_QUICK: Record<TutorTopic["id"], readonly [string, string, str
   triangle: ["diện tích tam giác đáy 6", "thể tích của chóp", "thể tích hộp"],
   combo: ["tổ hợp C(8,3)", "chỉnh hợp khác tổ hợp", "trung vị của dãy điểm"],
   probability: ["xác suất hai xúc xắc", "Bayes khi xét nghiệm dương", "mẫu số sau điều kiện"],
+  "thong-ke": ["phương sai của 2, 4, 4, 6, 9", "trung vị khi có số chẵn giá trị", "độ lệch chuẩn khi cộng thêm 5"],
 };
 
 export function topicById(id: string): TutorTopic | undefined {
@@ -254,6 +263,14 @@ const EN_SHEETS: Record<TutorTopic["id"], Sheet> = {
       R`Only $(6;6)$ works, so $\dfrac{1}{11}$. Dividing by $36$ is the wrong sample.`,
     ],
   },
+  "thong-ke": {
+    lead: R`The data $2, 4, 4, 6, 9$: $\bar x=5$, median $4$, variance $5.6$.`,
+    steps: [
+      R`The sum is $25$; divide by $5$: $\bar x=5$. Sorted, the middle value is $4$.`,
+      R`The deviations $-3,-1,-1,1,4$ have squares adding up to $28$.`,
+      R`$s^2=\dfrac{28}{5}=5.6$, dividing by $n$, not $n-1$. Check $s\approx 2.37$.`,
+    ],
+  },
 };
 
 const EN_TITLE: Record<TutorTopic["id"], string> = {
@@ -271,6 +288,7 @@ const EN_TITLE: Record<TutorTopic["id"], string> = {
   triangle: "Plane and solid geometry",
   combo: "Combinatorics",
   probability: "Probability",
+  "thong-ke": "Descriptive statistics",
 };
 
 function thinkingVi(title: string): string {

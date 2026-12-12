@@ -130,7 +130,7 @@ export const lop12: GradeBook = {
           luyen(R`Diện tích dưới $y=2x$ từ $0$ đến $1$ bằng bao nhiêu?`, R`Diện tích bằng $1$.`, [{ expr: "integrate(2*x, (x,0,1))", expect: "1" }], "Hàm không âm trên đoạn. Nguyên hàm $x^2$ cho hiệu $1$."),
           luyen(R`Diện tích dưới $y=3x^2$ từ $0$ đến $1$ bằng bao nhiêu?`, R`Diện tích bằng $1$.`, [{ expr: "integrate(3*x**2, (x,0,1))", expect: "1" }], "Hàm không âm trên đoạn. Tích phân vừa tính ở bài tích phân."),
         ],
-        { titleEn: "Applications of integrals: area", topicId: "integral" }),
+        { titleEn: "Applications of integrals: area", topicId: "integral", figure: "integral-area" }),
       bai("the-tich-tp", "Ứng dụng tích phân: thể tích",
         R`Khối tròn xoay sinh bởi hình phẳng $0\le y\le f(x)$, $a\le x\le b$, khi quay quanh trục hoành, có thể tích $\pi\int_a^b \bigl(f(x)\bigr)^2\,\mathrm{d}x$ nếu $f$ liên tục.`,
         [vd(R`Hình $0\le y\le x$ trên $[0;1]$ quay quanh trục hoành. Tính thể tích khối tròn xoay.`,

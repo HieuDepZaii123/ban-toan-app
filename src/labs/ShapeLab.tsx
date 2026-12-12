@@ -13,6 +13,7 @@ import { dashed, dot, fitIso, halo, makeMap, nearestHandle, paintBase, readColor
 import { Graph } from "./Graph.tsx";
 import { useLessonState } from "./lessonState.ts";
 import { SceneBar } from "./SceneBar.tsx";
+import { SolidBench } from "../workshop/SolidBench.tsx";
 
 type Drag = {
   id: string;
@@ -235,6 +236,7 @@ export function ShapeLab() {
           }
         />
       </p>
+      <SolidBench />
     </div>
   );
 }

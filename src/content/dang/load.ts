@@ -1,8 +1,8 @@
 import type { TopicDang } from "./types.ts";
 
 /**
- * Dạng bài của một tờ, tải khi cần. index.ts giữ bản gom đủ mười bốn tờ cho test;
- * trang chỉ dùng tệp này để không phải mang dạng bài của cả mười bốn tờ (~290 KB).
+ * Dạng bài của một tờ, tải khi cần. index.ts giữ bản gom đủ mọi tờ cho test;
+ * trang chỉ dùng tệp này để không phải mang dạng bài của mọi tờ.
  */
 const loaders: Record<string, () => Promise<TopicDang>> = {
   quadratic: () => import("./quadratic.ts").then((mod) => mod.quadraticDang),
@@ -20,6 +20,9 @@ const loaders: Record<string, () => Promise<TopicDang>> = {
   combo: () => import("./combo.ts").then((mod) => mod.comboDang),
   probability: () => import("./probability.ts").then((mod) => mod.probabilityDang),
   "thong-ke": () => import("./thong-ke.ts").then((mod) => mod.thongKeDang),
+  "linear-algebra": () => import("./linear-algebra.ts").then((mod) => mod.linearAlgebraDang),
+  "calculus-advanced": () => import("./calculus-advanced.ts").then((mod) => mod.calculusAdvancedDang),
+  "probability-advanced": () => import("./probability-advanced.ts").then((mod) => mod.probabilityAdvancedDang),
 };
 
 export const DANG_IDS: readonly string[] = Object.keys(loaders);

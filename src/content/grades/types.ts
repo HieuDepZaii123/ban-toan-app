@@ -2,12 +2,27 @@
 
 export type FigureKind = 
   | "count" | "segment" | "angle" | "triangle" | "rect" | "circle" | "bar"
+  | "pie" | "percent-bar" | "mixed-number" | "area-model" | "number-line" | "right-triangle" | "vector-plane" | "parallel-lines"
+  | "clock" | "calendar" | "ruler" | "multiplication-model" | "map-scale" | "motion-graph" | "proportion" | "feasible-region" | "sine-curve" | "integral-area"
+  | "basic-shapes" | "pythagorean" | "parabola" | "symmetry"
   | "cube"       // khối lập phương (cube)
   | "prism"      // prisma chóp/lăng
   | "pyramid"    // hình chóp
   | "sphere"     // cầu tròn
   | "cylinder"   // hình trụ
-  | "cone";      // hìnhCone
+  | "cone"       // hình nón
+  | "cone-truncated" // hình nón chóp (truncated cone)
+  | "pyramid-truncated" // lăng trụ chóp截断 (truncated pyramid)
+  | "graph-quadratic" // đồ thị hàm bậc hai (quadratic graph)
+  | "graph-exponential" // đồ thị hàm mũ (exponential graph)
+  | "graph-absolute"  // đồ thị hàm giá trị tuyệt đối (absolute value graph)
+  | "word-problem"   // bài tập ngữ cảnh (word problem)
+  | "proof-step"     // bước chứng minh (proof step)
+  | "inequality"     // không đẳng thức (inequality)
+  | "sequence"       // cấp số lượng (sequence)
+  | "logic"          // bài toán lý/logic
+  | "statistics"     // thống kê (statistics)
+  | "trapezoid"      // hình thang (trapezoid)
 
 export type GradeCheck = { expr: string; expect: string };
 
@@ -20,11 +35,12 @@ export type GradeExample = {
   checks: GradeCheck[];
 };
 
-type AskNumber = { kind: "number"; value: number; tolerance?: number };
+export type AskNumber = { kind: "number"; value: number; tolerance?: number };
 type AskChoice = { kind: "choice"; options: string[]; correct: number };
-export type GradeAsk = AskNumber | AskChoice;
+export type AskReducedFraction = { kind: "reducedFraction"; numerator: number; denominator: number };
+export type GradeAsk = AskNumber | AskChoice | AskReducedFraction;
 
-export type GradeWidget = "fraction" | "line" | "linear" | "quadratic";
+export type GradeWidget = "fraction" | "line" | "linear" | "quadratic" | "area" | "circle" | "unit-circle";
 
 export type GradeDrill = {
   prompt: string;
