@@ -37,7 +37,7 @@ test("draws a parallel through a point using the direction of two chosen points"
   const tool = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
   const tap = (x: number, y: number) => fireEvent.pointerDown(canvas, { clientX: x, clientY: y });
   tool("Parallel");
-  expect(screen.getByText(/Pick two points of a line/)).toBeTruthy();
+  expect(screen.getByText(/Pick two points defining a line/)).toBeTruthy();
   tap(48, 72);
   tap(96, 72);
   expect(screen.getByText(/Pick the point to draw the parallel through/)).toBeTruthy();

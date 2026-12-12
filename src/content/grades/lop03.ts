@@ -74,16 +74,24 @@ export const lop03: GradeBook = {
     chuong("so-sanh", "So sánh hai số", [
       bai(
         "so-lon-hon",
-        "Số lớn hơn, nhỏ hơn bằng ký hiệu",
-        R`Số liệu giả định. Dùng ký hiệu >, <, = để so sánh hai số. Số lớn hơn ký hiệu >, số nhỏ hơn ký hiệu <, hai bằng nhau ký hiệu =.`,
+        "So sánh hai số",
+        R`Dùng dấu $>$, $<$ hoặc $=$ để so sánh hai số.`,
         [vd(
-          R`So sánh 25 và 30. Kết quả là 25 < 30.`,
-          [buoc(R`Xem hàng chục: 2 nhỏ hơn 3.`, "Hàng chục quyết định số lớn hơn nhỏ hơn khi hàng đơn vị bằng nhau."), buoc(R`Vậy 25 < 30.`, "Hai chục hai, nhưng chục 2 nhỏ hơn chục 3 nên 25 nhỏ hơn 30.")],
-          R`25 < 30`,
-          [{ expr: "25 < 30", expect: "true" }],
+          R`So sánh $25$ và $30$.`,
+          [
+            buoc(R`Xét hàng chục: $2$ nhỏ hơn $3$.`, "Với hai số có cùng số chữ số, so sánh từ trái sang phải."),
+            buoc(R`Vậy $25$ nhỏ hơn $30$.`, "Hàng chục khác nhau nên không cần so sánh hàng đơn vị."),
+          ],
+          R`Kết quả là $25 < 30$.`,
+          [{ expr: "30-25", expect: "5" }],
         )],
-        [luyen(R`So sánh 45 và 38.`, R`45 > 38`, [{ expr: "45 > 38", expect: "true" }], "Hàng chục 4 lớn hơn chục 3 nên 45 lớn hơn 38."), luyen(R`So sánh 67 và 67.`, R`67 = 67`, [{ expr: "67 = 67", expect: "true" }], "Hai số bằng nhau thì dùng ký hiệu =.")],
-        { titleEn: "Comparing numbers with > < =", figure: "inequality" },
+        [luyen(R`So sánh $45$ và $38$.`, R`Kết quả là $45 > 38$.`, [{ expr: "45-38", expect: "7" }], "Chữ số hàng chục của số thứ nhất lớn hơn."), luyen(R`So sánh $67$ và $67$.`, R`Kết quả là $67 = 67$.`, [{ expr: "67-67", expect: "0" }], "Hai số có các chữ digit ở từng hàng giống nhau."), { ...luyen(R`So sánh $305$ và $350$.`, R`Kết quả là $305 < 350$.`, [{ expr: "350-305", expect: "45" }], "Hàng trăm bằng nhau nên so sánh tiếp hàng chục."), stars: 2 }, ],
+        ],
+        {
+          titleEn: "Comparing numbers",
+          whyTrue: "Giá trị của hàng khác nhau đầu tiên quyết định số nào lớn hơn.",
+          pitfalls: "Khi hàng chục đã khác nhau, không dùng hàng đơn vị để đổi kết quả.",
+        },
       ),
     ], "Comparing numbers"),
     chuong("nhan-chia", "Nhân và chia", [

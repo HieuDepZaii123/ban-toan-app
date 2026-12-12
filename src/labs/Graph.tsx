@@ -54,24 +54,8 @@ export function Graph({ draw, label }: { draw: Draw; label: string }) {
     link.click();
   };
 
-  // Touch-friendly: detect if we're on a touch device
-  const isTouchDevice = "ontouchstart" in window || navigator.maxTouchPoints > 0;
-
   return <div style={{ position: "relative", width: "100%", height: "100%" }}>
-    <canvas
-      ref={ref}
-      className="graph"
-      role="img"
-      aria-label={label}
-      // Make canvas interactable on touch devices
-      onPointerDown={isTouchDevice ? (e: PointerEvent) => e.stopPropagation() : undefined}
-    />
-    {isTouchDevice ? (
-      // On touch devices, show a hint about dragging
-      <p className="absolute text-sm text-gray-500 select-none pointer-events-none bottom-2 left-1/2 -translate-x-1/2">
-        {t(lang, "Vuốt/dragging supported", "Swipe/drag supported")}
-      </p>
-    ) : null}
+    <canvas ref={ref} className="graph" role="img" aria-label={label} />
     <button type="button" style={{ position: "absolute", right: 4, top: 4 }}
       aria-label={lang === "en" ? "Download graph as PNG" : "Tải đồ thị dạng PNG"}
       onPointerDown={event => event.stopPropagation()} onClick={save}>↓ PNG</button>
