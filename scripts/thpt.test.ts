@@ -30,8 +30,14 @@ import { checkMarked, checkShape, sympyRows } from "./questionCheck.ts";
 
 assert.equal(thptBank.length, 450);
 assert.equal(new Set(thptBank.map((item) => item.id)).size, 450);
-const quickIds = new Set(gradePractice.map((item) => item.id));
-assert.ok(thptBank.every((item) => !quickIds.has(item.id)), "luyện THPT phải tách khỏi luyện nhanh");
+const quickById = new Map(gradePractice.map((item) => [item.id, item]));
+assert.ok(
+  thptBank.every((item) => {
+    const quick = quickById.get(item.id);
+    return quick?.prompt === item.prompt && quick.answer === item.answer;
+  }),
+  "luyện THPT dùng chung ngân hàng câu hỏi với luyện nhanh lớp 10-12",
+);
 for (const grade of THPT_GRADES) {
   const rows = thptBank.filter((item) => item.grade === grade);
   assert.equal(rows.length, 150, `lớp ${grade} cần 150 câu`);

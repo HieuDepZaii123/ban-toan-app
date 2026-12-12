@@ -3,7 +3,7 @@
  * Run with: tsx scripts/calc.test.ts
  */
 import assert from "node:assert/strict";
-import { evaluate, formatCalc } from "../src/calc/evaluate.ts";
+import { compileCurve, evaluate, findIntersections, formatCalc } from "../src/calc/evaluate.ts";
 import { CALC_ANS_KEY, CALC_HISTORY_KEY, CALC_MODE_KEY, HISTORY_LIMIT, pushHistory, readAns, readHistory, readMode, writeAns, writeHistory, writeMode, type CalcStore } from "../src/calc/memory.ts";
 
 function value(source: string, mode: "deg" | "rad" = "deg", ans: number | null = null): number {
@@ -48,6 +48,26 @@ assert.equal(code("Ans"), "ans");
 for (const bad of ["", "2+", "(2+3", "2(3)", "sin 30", "5!", "50%", "eval(1)", "Function('return 1')()", "alert(1)", "constructor", "__proto__", "process.exit(1)", ";alert(1)"]) {
   assert.equal(code(bad), "syntax", bad);
 }
+
+assert.equal(compileCurve("a*x^2", "rad")?.(-2, 3), 12);
+assert.equal(compileCurve("1/x", "rad")?.(0, 1), NaN);
+assert.equal(compileCurve("sqrt(x)", "rad")?.(-1, 1), NaN);
+assert.equal(compileCurve("ans", "deg"), null);
+assert.equal(code("x"), "syntax");
+
+const cross = findIntersections(
+  (x) => x * x,
+  (x) => x + 2,
+  0,
+  -5,
+  5,
+);
+assert.equal(cross.length, 2);
+assert.ok(Math.abs((cross[0]?.x ?? 0) - -1) < 1e-4, String(cross[0]?.x));
+assert.ok(Math.abs((cross[1]?.x ?? 0) - 2) < 1e-4, String(cross[1]?.x));
+assert.ok(Math.abs((cross[0]?.y ?? 0) - 1) < 1e-4, String(cross[0]?.y));
+assert.equal(findIntersections((x) => x * x, (x) => x * x + 1, 0, -5, 5).length, 0);
+assert.equal(findIntersections((_x) => NaN, (x) => x, 0, -5, 5).length, 0);
 
 const memory = new Map<string, string>();
 const store: CalcStore = {

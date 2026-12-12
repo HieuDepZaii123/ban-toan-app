@@ -1,3 +1,4 @@
+import { FunctionPlotter } from "../calc/FunctionPlotter.tsx";
 import { useEffect, useRef, useState } from "react";
 import { evaluate, formatCalc, type CalcCode, type CalcMode } from "../calc/evaluate.ts";
 import { pushHistory, readAns, readHistory, readMode, writeAns, writeHistory, writeMode, type CalcEntry } from "../calc/memory.ts";
@@ -195,6 +196,7 @@ export function CalcPage() {
           )}
         </div>
       </section>
+      <FunctionPlotter mode={mode} />
       {/* The rules used to fill the lead and pushed the keypad below the fold on phones. */}
       <details className="calc-help">
         <summary>{t(lang, "Cách gõ", "How to type")}</summary>

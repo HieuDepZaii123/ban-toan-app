@@ -15,7 +15,7 @@ export function AboutPage() {
   return (
     <PageFrame
       kicker={t(lang, "Giới thiệu", "About")}
-      title={t(lang, "Giới thiệu Bàn Toán", "About Bàn Toán")}
+      title={t(lang, "Về Bàn Toán", "About Bàn Toán")}
       lead={t(
         lang,
         "Bàn Toán là nền tảng học toán lớp 1–12 kiểu bàn học sống: đọc bài, kéo hình, làm bài tập và xem lời giải từng bước trong cùng một trang.",
@@ -28,22 +28,22 @@ export function AboutPage() {
         <p>
           {t(
             lang,
-            "Bàn Toán là một không gian học toán lớp 1–12 theo kiểu “bàn học sống”: bài đọc, hình tương tác, bài luyện và lời giải từng bước nằm cùng một trang để học sinh không phải nhảy qua lại giữa nhiều nguồn.",
-            "Bàn Toán is a grade 1–12 maths space shaped like a “living study desk”: lessons, interactive figures, practice and step-by-step solutions sit on the same page so students do not have to jump between sources.",
+            "Bàn Toán là nền tảng học toán lớp 1–12 kiểu bàn học sống: đọc bài, kéo hình tương tác, làm bài tập và xem lời giải từng bước — tất cả nằm trên cùng một trang. Không cần nhảy giữa nhiều ứng dụng hoặc nguồn bên ngoài.",
+            "Bàn Toán is a grade 1–12 maths learning space where every lesson, interactive figure and step-by-step solution lives on one page. No more jumping between tabs, apps or sources.",
           )}
         </p>
         <p>
           {t(
             lang,
-            "Nền tảng ưu tiên hiểu cách làm hơn chép đáp án. Khi cần, hệ thống kiểm tra điều kiện (chia cho 0, căn, logarit, bình phương hai vế, đơn vị, trường hợp biên), ghi rõ giả thiết và nêu lỗi thường gặp để người học tự sửa.",
-            "It favours understanding the method over copying answers. When relevant, it checks conditions (division by zero, roots, logarithms, squaring, units, edge cases), states assumptions and points out common mistakes so learners can fix their own work.",
+            "Nền tảng ưu tiên hiểu cách làm chép đáp. Khi cần, hệ thống kiểm tra điều kiện (chia cho 0, căn, logarit, bình phương hai vế, đơn vị, trường hợp biên), ghi rõ giả thiết và nêu lỗi thường gặp để người học tự sửa sai đúng bước, giữ lại tư duy học tập của mình.",
+            "It favours understanding the method over copying answers. When relevant, it checks conditions (division by zero, roots, logarithms, squaring, units, edge cases), states assumptions and points out common mistakes so learners can fix each step and keep their learning flow.",
           )}
         </p>
         <p>
           {t(
             lang,
-            "Nội dung được tổ chức theo lớp và theo chuyên đề, có ví dụ giải mẫu, công thức, phương pháp và các công cụ hỗ trợ như luyện tập, chấm bài, sổ công thức và xưởng hình.",
-            "Content is organised by grade and by topic, with worked examples, formulas, methods and tools such as practice sets, marking help, a formula book and a geometry workshop.",
+            "Nội dung được tổ chức theo lớp và chuyên đề, có ví dụ giải mẫu, công thức, phương pháp và các công cụ: luyện tập, chấm bài, sổ công thức, xưởng hình. Tất cả nằm trên cùng một trang — học tập tập trung, không mất thời gian chuyển trang.",
+            "Content organised by grade and topic, with examples, formulas, methods and tools: practice, marking, a formula book and a geometry workshop. All on one page — focused learning, no tab-switching loss.",
           )}
         </p>
       </section>
@@ -66,24 +66,6 @@ export function AboutPage() {
         </p>
       </section>
 
-      <section className="policy" aria-labelledby="about-name">
-        <h2 id="about-name">{t(lang, "Vì sao gọi là Bàn Toán", "Why it is called Bàn Toán")}</h2>
-        <p>
-          {t(
-            lang,
-            "“Bàn Toán” gợi đến chiếc bàn học: một chỗ để mở sách, vẽ hình, thử số và ghi lại cách nghĩ. Tên gọi nhấn vào trải nghiệm học tập trên cùng một “mặt bàn” kỹ thuật số — nơi có bài giảng, hình kéo được, bài luyện, lời giải từng bước và công cụ hỗ trợ.",
-            "“Bàn Toán” evokes a study desk: a place to open a book, draw figures, try numbers and write down your thinking. The name points to learning on a single digital “desk” — with lessons, draggable figures, practice, step-by-step solutions and supporting tools.",
-          )}
-        </p>
-        <p>
-          {t(
-            lang,
-            "Tông màu ấm và cách bố trí giao diện hướng đến cảm giác gọn gàng, dễ tập trung, giống việc ngồi vào bàn học thật để làm toán từng phần một.",
-            "Warm tones and a tidy layout aim for a calm, focused feel, like sitting at a real desk to work through maths step by step.",
-          )}
-        </p>
-      </section>
-
       <section className="policy" aria-labelledby="about-benefits">
         <h2 id="about-benefits">{t(lang, "Lợi ích", "Benefits")}</h2>
         <ul>
@@ -91,7 +73,7 @@ export function AboutPage() {
           <li>{t(lang, "Hiểu cách làm: lời giải từng bước, có giả thiết và điều kiện, không chỉ đáp số.", "Understand the method: step-by-step solutions with assumptions and conditions, not just answers.")}</li>
           <li>{t(lang, "Tự sửa lỗi: trợ lý chỉ bước sai đầu tiên rồi để bạn tiếp tục.", "Fix your own mistakes: the tutor flags the first wrong step and lets you carry on.")}</li>
           <li>{t(lang, "Học theo nhịp của mình: chọn lớp hoặc chuyên đề, ôn tập hoặc kiểm tra lỗi sai.", "Learn at your own pace: pick a grade or topic, review, or check mistakes.")}</li>
-          <li>{t(lang, "Phụ huynh và giáo viên có tài liệu, ví dụ và báo cáo tiến độ để kèm học.", "Parents and teachers get materials, examples and progress reports for support at home.")}</li>
+          <li>{t(lang, "Tiến độ tự lưu trên máy: không cần tài khoản, dữ liệu an toàn riêng tư.", "Progress saved on your device: no account needed, data stays private.")}</li>
         </ul>
       </section>
 
@@ -104,14 +86,14 @@ export function AboutPage() {
           <li>{t(lang, "Không bịa số liệu, nguồn hay kết quả; chi tiết dữ liệu nằm trong Chính sách.", "No invented numbers, sources or results; data details are in the Policy.")}</li>
           <li>{t(lang, "Không cần tài khoản để bắt đầu; tiến độ và bài làm lưu trên máy của bạn (xem Chính sách).", "No account to start; progress and work stay on your device (see Policy).")}</li>
           <li>{t(lang, "Dùng thử miễn phí; Premium mở thêm chế độ lời giải đầy đủ và kiểm tra bài làm.", "Free to try; Premium adds full worked solutions and checking your work.")}</li>
+          <li>{t(lang, "Trải nghiệm 'một trang': bài đọc, hình, bài luyện, lời giải nằm chung một nơi — học tập liên tục không bị gián đoạn.", "A 'one-page' experience: lessons, figures, practice and solutions together — continuous learning without interruption.")}</li>
         </ul>
       </section>
       <section className="policy" aria-labelledby="about-who">
         <h2 id="about-who">{t(lang, "Dành cho ai", "Who it is for")}</h2>
         <ul>
           <li>{t(lang, "Học sinh lớp 1–12 cần học lại, ôn tập, luyện tập hoặc kiểm tra lỗi sai.", "Grade 1–12 students who need review, practice or mistake checks.")}</li>
-          <li>{t(lang, "Phụ huynh muốn xem tiến độ, lỗi thường gặp và tài liệu để kèm con.", "Parents who want progress, common mistakes and materials for helping at home.")}</li>
-          <li>{t(lang, "Giáo viên cần ví dụ tương tác, sổ công thức, phương pháp và tài liệu minh họa.", "Teachers who need interactive examples, formulas, methods and illustrative materials.")}</li>
+          <li>{t(lang, "Phụ huynh và giáo viên có tài liệu, ví dụ để hỗ trợ học tập.", "Parents and teachers get materials and examples for learning support.")}</li>
         </ul>
       </section>
 
@@ -141,29 +123,16 @@ export function AboutPage() {
         <ul>
           <li><A href="/kien-thuc">{t(lang, "Kiến thức lớp 1–12 theo GDPT 2018", "Grade 1–12 lessons under GDPT 2018")}</A></li>
           <li><A href="/phuong-phap">{t(lang, "Phương pháp giải toán", "Problem-solving methods")}</A></li>
-          <li><A href="/so-cong-thuc">{t(lang, "Sổ công thức", "Formula book")}</A></li>
-          <li><A href="/khoa-hoc">{t(lang, "Toán ứng dụng trong khoa học", "Applied maths in science")}</A></li>
-          <li><A href="/tai-lieu">{t(lang, "Tài liệu ôn tập", "Study notes")}</A></li>
-          <li><A href="/luyen">{t(lang, "Đề luyện và chấm bài", "Practice and marking")}</A></li>
           <li><A href="/xuong-hinh">{t(lang, "Xưởng hình phẳng và không gian", "Flat and spatial geometry workshop")}</A></li>
           <li><A href="/nang-cap">{t(lang, "Premium", "Premium")}</A></li>
         </ul>
       </section>
 
-      <section className="policy" aria-labelledby="about-principles">
-        <h2 id="about-principles">{t(lang, "Nguyên tắc", "Principles")}</h2>
-        <ul>
-          <li>{t(lang, "Ưu tiên hiểu cách làm, không chỉ chép đáp án.", "Prefer understanding the method, not copying answers.")}</li>
-          <li>{t(lang, "Nêu giả thiết, điều kiện áp dụng, cách kiểm tra và lỗi thường gặp khi nội dung cần.", "State assumptions, conditions, checks and common mistakes when needed.")}</li>
-          <li>{t(lang, "Không bịa số liệu, nguồn hay kết quả. Thông tin dữ liệu nằm trong Chính sách.", "Do not invent numbers, sources or results. Data details are in Policy.")}</li>
-        </ul>
-      </section>
-
       <p>
         <A href="/kien-thuc">{t(lang, "Bắt đầu học", "Start learning")}</A>
-        {" · "}
+        {" · "}        
         <A href="/chinh-sach">{t(lang, "Chính sách", "Policy")}</A>
-        {" · "}
+        {" · "}        
         <A href="/gioi-thieu-ban-be">{t(lang, "Giới thiệu bạn bè", "Refer a friend")}</A>
       </p>
       </div>

@@ -511,6 +511,54 @@ export function tetraVerts(edge: number): [number, number, number][] {
   ];
 }
 
+/** Chữ nhật vuông có cạnh a, chiều cao h. */
+export function prismVolume(a: number, h: number): number {
+  return (a * a * h) / 2;
+}
+
+export function prismSurface(a: number, h: number): number {
+  const baseArea = a * a / 2;
+  const basePerimeter = 3 * a;
+  return basePerimeter * h + 2 * baseArea;
+}
+
+/** Vuông trụ bán kính a, chiều cao h. */
+export function cylinderVolume(a: number, h: number): number {
+  return Math.PI * a * a * h;
+}
+
+export function cylinderSurface(a: number, h: number): number {
+  return 2 * Math.PI * a * a + 2 * Math.PI * a * h;
+}
+
+/** Lõi hình bán kính a, chiều cao h. */
+export function coneVolume(a: number, h: number): number {
+  return (Math.PI * a * a * h) / 3;
+}
+
+export function coneSurface(a: number, h: number): number {
+  const slant = Math.sqrt(a * a + h * h);
+  return Math.PI * a * a + Math.PI * a * slant;
+}
+
+/** Hình cầu bán kính a. */
+export function sphereVolume(a: number): number {
+  return (4 * Math.PI * a * a * a) / 3;
+}
+
+export function sphereSurface(a: number): number {
+  return 4 * Math.PI * a * a;
+}
+
+/** Hình chóp đều cạnh a. */
+export function tetrahedronVolume(a: number): number {
+  return (a * a * a * Math.sqrt(2)) / 12;
+}
+
+export function tetrahedronSurface(a: number): number {
+  return a * a * Math.sqrt(3);
+}
+
 /** P(n, k) = n! / (n−k)!. Order counts. */
 export function arrange(n: number, k: number): number {
   const nn = Math.round(n);
