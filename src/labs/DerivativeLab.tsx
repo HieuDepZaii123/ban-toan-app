@@ -1,8 +1,8 @@
+import { pointerPoint as point } from "./pointer.ts";
 import { useRef, type PointerEvent } from "react";
 import { derivInit, derivRange } from "../content/params.ts";
 import { fmt, snap } from "../lib/format.ts";
 import { apex, brakeMotion, brakeTimeFromDistance, flightTime, projectile, secantSlope } from "../lib/math.ts";
-import { writeParams } from "../lib/store.ts";
 import { t } from "../lib/text.ts";
 import { Live } from "../ui/Live.tsx";
 import { MathText } from "../ui/MathText.tsx";
@@ -22,7 +22,7 @@ type Hit =
 export function DerivativeLab() {
   const lang = useLang();
   const calm = useCalm();
-  const { values, ref, patch, play, halt, playing } = useLessonState("derivative", derivInit, derivRange);
+  const { values, ref, patch, playing, stop, choose, togglePlayback } = useLessonState("derivative", derivInit, derivRange);
   const hit = useRef<Hit | null>(null);
   const dragging = useRef(false);
   const scene = values.scene ?? 0;
@@ -35,11 +35,6 @@ export function DerivativeLab() {
   const ball = projectile(v0, time);
   const motion = brakeMotion(brakeT);
   const slope = secantSlope(1, h);
-
-  const stop = () => {
-    halt();
-    writeParams("derivative", ref.current);
-  };
 
   useClock(
     playing && scene === 0 && !calm,
@@ -63,22 +58,11 @@ export function DerivativeLab() {
     stop,
   );
 
-  const toggle = () => {
-    if (calm) return;
-    if (playing) {
-      stop();
-      return;
-    }
-    play();
+  const toggle = () => togglePlayback(calm, () => {
     if (scene === 0) patch({ h: 1.5 }, true);
     if (scene === 1) patch({ time: 0 }, true);
     if (scene === 2) patch({ brake: 0 }, true);
-  };
-
-  const choose = (next: number) => {
-    stop();
-    patch({ scene: next });
-  };
+  });
 
   const live = scene === 0
     ? t(lang, `Cát tuyến qua x = 1 và x = ${fmt(1 + h)}, hệ số góc ${fmt(slope)}. Tiếp tuyến có hệ số góc 2.`, `Secant through x = 1 and x = ${fmt(1 + h)}, slope ${fmt(slope)}. The tangent slope is 2.`)
@@ -91,11 +75,6 @@ export function DerivativeLab() {
     if (scene === 0) hit.current = drawSecant(ctx, width, height, h, colors);
     else if (scene === 1) hit.current = drawThrow(ctx, width, height, v0, time, colors);
     else hit.current = drawBrake(ctx, width, height, brakeT, colors);
-  };
-
-  const point = (event: PointerEvent<HTMLDivElement>) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    return { x: event.clientX - rect.left, y: event.clientY - rect.top };
   };
 
   const apply = (px: number) => {

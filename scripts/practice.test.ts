@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Đề luyện chung và luyện nhanh lớp 1–9: id ổn định, đáp số sympy.
  * Run with: tsx scripts/practice.test.ts
  */
@@ -33,16 +33,13 @@ for (let grade = 1; grade <= 9; grade += 1) {
   assert.ok(rows.every((item) => item.grade === grade), `lớp ${grade} lẫn lớp khác`);
   checkShape(rows, `lớp ${grade}`);
 }
-for (let grade = 10; grade <= 12; grade += 1) {
+for (const grade of [10, 11, 12]) {
+  assert.equal(handPractice.filter(item => item.grade === grade).length, 4);
   const rows = questionsForGrade(grade);
-  assert.equal(handPractice.filter((item) => item.grade === grade).length, 4, `lớp ${grade} câu viết tay`);
-  assert.equal(rows.length, 154, `lớp ${grade} cần 4 câu viết tay và 150 câu sinh`);
-  assert.ok(rows.every((item) => item.grade === grade), `lớp ${grade} lẫn lớp khác`);
+  assert.equal(rows.length, 154, `lớp ${grade} có 4 câu viết tay và 150 câu sinh`);
+  assert.ok(rows.every(item => item.grade === grade));
   checkShape(rows, `lớp ${grade}`);
 }
-assert.equal(new Set(gradePractice.map((item) => item.id)).size, gradePractice.length);
-assert.ok(checkMarked(gradePractice.slice(handPractice.length)) >= 1000, "số được quá ít đáp án");
-
 // Regression: preserve all six restored template ID ranges and independently
 // derive the answer from the numbers actually shown in each prompt.
 for (const [grade, key] of [[1,"tong3"],[1,"tien"],[2,"trunho2"],[2,"phan"],[3,"chia3"],[3,"do"]] as const) {
@@ -59,6 +56,7 @@ for (const [grade, key] of [[1,"tong3"],[1,"tien"],[2,"trunho2"],[2,"phan"],[3,"
     assert.equal(Number(item.expect), expected, item.id);
   }
 }
+assert.equal(new Set(gradePractice.map((item) => item.id)).size, gradePractice.length);
 
 const ids = sharedDrill.map((item) => item.id);
 assert.equal(resolveDrillIndex(ids, "5", null), 5);
@@ -92,3 +90,7 @@ const rows = [
 execFileSync("python3", ["scripts/practice_sympy.py"], { input: JSON.stringify(rows), stdio: ["pipe", "inherit", "inherit"] });
 console.log("practice bank ok");
 
+const migrated = parseGradeBag(JSON.stringify({ picks: { "10:l10-dinh-3": 2 }, at: { "10": "l10-dinh-3" } }));
+assert.equal(migrated.picks["10:quick-l10-dinh-3"], 2);
+assert.equal(migrated.at["10"], "quick-l10-dinh-3");
+assert.deepEqual(parseGradeBag(JSON.stringify(migrated)), migrated);

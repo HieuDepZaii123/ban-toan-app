@@ -1,8 +1,9 @@
+import { pointerPoint as point } from "./pointer.ts";
+import { DragGraph } from "./DragGraph.tsx";
 import { useRef, type PointerEvent } from "react";
 import { surveyInit, surveyRange } from "../content/params.ts";
 import { fmt, snap } from "../lib/format.ts";
 import { cubic, cubicSecond, cubicSlope, pureCubic, pureCubicSlope, rationalOblique, rationalY } from "../lib/math.ts";
-import { writeParams } from "../lib/store.ts";
 import { t } from "../lib/text.ts";
 import { Live } from "../ui/Live.tsx";
 import { MathText } from "../ui/MathText.tsx";
@@ -10,7 +11,6 @@ import { useLang } from "../ui/useLang.ts";
 import { Slider } from "../ui/Slider.tsx";
 import { useCalm, useClock } from "./clock.ts";
 import { clipLine, dashed, dot, drawAxes, drawGrid, halo, makeMap, paintBase, readColors, strokeFn, type PlotColors } from "./draw.ts";
-import { Graph } from "./Graph.tsx";
 import { useLessonState } from "./lessonState.ts";
 import { SceneBar } from "./SceneBar.tsx";
 
@@ -19,7 +19,7 @@ type Hit = { hx: number; hy: number; to: (px: number) => number };
 export function SurveyLab() {
   const lang = useLang();
   const calm = useCalm();
-  const { values, ref, patch, play, halt, playing } = useLessonState("survey", surveyInit, surveyRange);
+  const { values, patch, playing, stop, choose, togglePlayback } = useLessonState("survey", surveyInit, surveyRange);
   const hit = useRef<Hit>({ hx: 0, hy: 0, to: () => 0 });
   const dragging = useRef(false);
   const scene = values.scene ?? 0;
@@ -29,31 +29,15 @@ export function SurveyLab() {
   const slope = cubicSlope(x);
   const pureSlope = pureCubicSlope(px);
 
-  const stop = () => {
-    halt();
-    writeParams("survey", ref.current);
-  };
-
   useClock(playing && scene === 0 && !calm, 3600, false, (u) => patch({ x: snap(-2.2 + 4.4 * u, 0.05, -2.4, 2.4) }, true), stop);
   useClock(playing && scene === 1 && !calm, 3200, false, (u) => patch({ rx: snap(1.8 + 2 * u, 0.05, -1.5, 4) }, true), stop);
   useClock(playing && scene === 2 && !calm, 3200, false, (u) => patch({ px: snap(-1.8 + 3.6 * u, 0.05, -2, 2) }, true), stop);
 
-  const toggle = () => {
-    if (calm) return;
-    if (playing) {
-      stop();
-      return;
-    }
-    play();
+  const toggle = () => togglePlayback(calm, () => {
     if (scene === 0) patch({ x: -2.2 }, true);
     if (scene === 1) patch({ rx: 1.8 }, true);
     if (scene === 2) patch({ px: -1.8 }, true);
-  };
-
-  const choose = (next: number) => {
-    stop();
-    patch({ scene: next });
-  };
+  });
 
   const trend = Math.abs(slope) < 0.02
     ? t(lang, "dừng", "stationary")
@@ -84,11 +68,6 @@ export function SurveyLab() {
     if (scene === 0) hit.current = drawCubic(ctx, width, height, x, colors);
     else if (scene === 1) hit.current = drawRational(ctx, width, height, rx, colors);
     else hit.current = drawPure(ctx, width, height, px, colors);
-  };
-
-  const point = (event: PointerEvent<HTMLDivElement>) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    return { x: event.clientX - rect.left, y: event.clientY - rect.top };
   };
 
   const onDown = (event: PointerEvent<HTMLDivElement>) => {
@@ -123,22 +102,8 @@ export function SurveyLab() {
           { id: 2, vi: "y = x³", en: "y = x³" },
         ]}
       />
-      <div
-        className="graph-wrap"
-        onPointerDown={onDown}
-        onPointerMove={(event) => {
-          if (!dragging.current) return;
-          apply(point(event).x);
-        }}
-        onPointerUp={() => {
-          dragging.current = false;
-        }}
-        onPointerCancel={() => {
-          dragging.current = false;
-        }}
-      >
-        <Graph draw={draw} label={live} />
-      </div>
+      <DragGraph draw={draw} label={live} dragging={dragging} onPointerDown={onDown}
+        onDrag={(event) => { apply(point(event).x); }} />
       <Live text={live} />
       {scene === 0 ? (
         <>
