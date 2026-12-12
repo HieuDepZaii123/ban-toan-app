@@ -223,14 +223,11 @@ const grade1: Template[] = [
   } },
   { key: "tong3", make: (r) => {
     const a = r.int(1, 5), b = r.int(1, 5), c = r.int(1, 5), s = a + b + c;
-    return made(`Tính $${a}+${b}+${c}$.`, nums(s, [s - 1, s + 1, s + 5], m, 0),
-      [`Cộng hai số đầu: $${a}+${b}=${a + b}$.`, `Cộng ba số: $${a}+${b}+${c}=${s}$.`, `Kiểm tra: $${a}+${c}=${a + c}$, cộng với $${b}$ vẫn ra ${s}$.`], `${a}+${b}+${c}`, String(s));
+    return made(`Tính $${a}+${b}+${c}$.`, nums(s, [s-1,s+1,s+5], m, 0), [`Cộng hai số đầu: $${a}+${b}=${a+b}$.`, `Cộng tiếp: $${a+b}+${c}=${s}$.`, `Kiểm tra: $${a+c}+${b}=${s}$.`], `${a}+${b}+${c}`, String(s));
   } },
   { key: "tien", make: (r) => {
-    const a = r.int(10, 99), b = r.int(1, 9), s = a + b;
-    const wrong = [s - b, s + 1, s - 1];
-    return made(`Có ${a}$ nghìn đồng, được thêm ${b}$ nghìn đồng. Có tất cả bao nhiêu nghìn đồng?`, nums(s, wrong, m, 0),
-      [`Tổng là $${s}$.`, `Kiểm tra: $${s} - $${b} = $${a}$`, `Hoán vị: ${b}+${a}=${s}$.`], `${a}+${b}`, String(s));
+    const a = r.int(10,90), b = r.int(1,9), s = a+b;
+    return made(`Có $${a}$ nghìn đồng, được thêm $${b}$ nghìn đồng. Hỏi có tất cả bao nhiêu tiền?`, nums(s,[a,s+1,s-1],unit("nghìn đồng"),0), [`Cộng số tiền: $${a}+${b}=${s}$.`, `Có tất cả $${s}$ nghìn đồng.`, `Kiểm tra: $${s}-${b}=${a}$.`], `${a}+${b}`, String(s));
   } },
 ];
 
@@ -248,13 +245,7 @@ const grade2: Template[] = [
     const a = 10 * t1 + u1, b = 10 * t2 + u2, d = a - b;
     const naive = 10 * (t1 - t2) + (u2 - u1);
     return made(`Tính $${a}-${b}$.`, nums(d, [naive, d + 10, d - 1], m, 0),
-      [`Đơn vị $${u1}$ không trừ được $${u2}$, mượn $1$ chục: $${10 + u1}-${u2}=${10 + u1 - u2}$.`, `Chục: $${t1}-1-${t2}=${t1 - 1 - t2}.`, `Hiệu là $${d}$. Thử lại: $${d}+${b}=${a}$.`], `${a}-${b}`, String(d));
-  } },
-  { key: "trunho2", make: (r) => {
-    const a = r.int(100, 999), b = r.int(10, a - 1), d = a - b;
-    const naive = a - 1;
-    return made(`Tính $${a}-${b}$.`, nums(d, [naive, d + 1, d - 1], m, 0),
-      [`Đặt tính ${a}-${b}$, thẳng các hàng.`, `Trừ từ phải sang trái, mượn khi cần: ${a}-${b}=${d}$.`, `Kiểm tra: ${d}+${b}=${a}$.`], `${a}-${b}`, String(d));
+      [`Đơn vị $${u1}$ không trừ được $${u2}$, mượn $1$ chục: $${10 + u1}-${u2}=${10 + u1 - u2}$.`, `Chục: $${t1}-1-${t2}=${t1 - 1 - t2}$.`, `Hiệu là $${d}$. Thử lại: $${d}+${b}=${a}$.`], `${a}-${b}`, String(d));
   } },
   { key: "bang", make: (r) => {
     const k = r.pick([2, 5]), n = r.int(2, 10), p = k * n;
@@ -265,11 +256,6 @@ const grade2: Template[] = [
     const k = r.pick([2, 5]), q = r.int(2, 10), a = k * q;
     return made(`Tính $${a}\\div ${k}$.`, nums(q, [a - k, q + 1, q - 1], m, 1),
       [`Tìm số nhân với $${k}$ được $${a}$.`, `Bảng nhân $${k}$: $${k}\\times ${q}=${a}$.`, `Vậy $${a}\\div ${k}=${q}$.`], `${a}/${k}`, String(q));
-  } },
-  { key: "phan", make: (r) => {
-    const whole = r.int(2, 6), part = r.int(1, whole - 1), rest = whole - part;
-    return made(`Một vật chia thành $${whole}$ phần bằng nhau, lấy $${part}$ phần. Còn lại bao nhiêu phần?`, nums(rest, [part, rest + 1, rest - 1], m, 1),
-      [`Có $${whole}$ phần bằng nhau.`, `Bớt $${part}$ phần: $${whole}-${part}=${rest}$.`, `Còn $${rest}$ phần; kiểm tra $${rest}+${part}=${whole}$.`], `${whole}-${part}`, String(rest));
   } },
   { key: "nhom", make: (r) => {
     const [box, thing] = r.pick([["hộp", "cái bút"], ["đĩa", "quả cam"], ["bó", "bông hoa"], ["túi", "viên bi"], ["hàng", "bạn"]] as const);
@@ -304,6 +290,15 @@ const grade2: Template[] = [
     return made(`Số thích hợp điền vào ô trống: $\\square+${a}=${b}$.`, nums(v, [a + b, v + 10, v - 1], m, 0),
       [`Số cần tìm cộng với $${a}$ được $${b}$.`, `Lấy tổng trừ đi số đã biết: $${b}-${a}=${v}$.`, `Thử lại: $${v}+${a}=${b}$.`], `${b}-${a}`, String(v));
   } },
+  { key: "trunho2", make: (r) => {
+    const h=r.int(1,9), t1=r.int(2,9), t2=r.int(1,t1-1), u1=r.int(0,8), u2=r.int(u1+1,9);
+    const a=100*h+10*t1+u1, b=10*t2+u2, d=a-b;
+    return made(`Tính $${a}-${b}$.`, nums(d,[d+10,d-10,d+1],m,0), [`Mượn một chục: $${u1+10}-${u2}=${u1+10-u2}$.`, `Hàng chục: $${t1}-1-${t2}=${t1-1-t2}$; hàng trăm giữ nguyên.`, `Kiểm tra: $${d}+${b}=${a}$.`], `${a}-${b}`, String(d));
+  } },
+  { key: "phan", make: (r) => {
+    const k=r.pick([2,5]), q=r.int(2,10), total=k*q;
+    return made(`Một phần ${word[k]} của $${total}$ viên bi là bao nhiêu viên bi?`, nums(q,[q+1,q-1,total],unit("viên bi"),1), [`Chia đều thành $${k}$ phần.`, `$${total}\\div ${k}=${q}$.`, `Kiểm tra: $${q}\\times ${k}=${total}$.`], `${total}/${k}`, String(q));
+  } },
 ];
 
 /* ---------- lớp 3 ---------- */
@@ -319,16 +314,6 @@ const grade3: Template[] = [
     const d = r.int(2, 9), q = r.int(11, 199), a = d * q;
     return made(`Tính $${a}\\div ${d}$.`, nums(q, [q + 1, q - 1, q + 10], m, 1),
       [`Tìm số nhân với $${d}$ được $${a}$.`, `Thử $${d}\\times ${q}=${a}$, đúng.`, `Thương là $${q}$.`], `${a}/${d}`, String(q));
-  } },
-  { key: "chia3", make: (r) => {
-    const d = r.pick([2, 3, 4, 5, 6, 7, 8, 9]), q = r.int(13, 99), a = d * q;
-    return made(`Tính $${a}\\div ${d}$.`, nums(q, [q + 1, q - 1, q + d], m, 1),
-      [`Tìm số nhân với $${d}$ được $${a}$.`, `Thử $${d}\\times ${q}=${a}$, đúng.`, `Thương là $${q}$.`], `${a}/${d}`, String(q));
-  } },
-  { key: "do", make: (r) => {
-    const a = r.int(1, 50), b = r.int(1, 50), c = r.int(1, 50), s = Math.max(a, b, c) - Math.min(a, b, c);
-    return made(`Ba đoạn dài $${a}$ cm, $${b}$ cm, $${c}$ cm. Đoạn dài nhất hơn đoạn ngắn nhất bao nhiêu cm?`, nums(s, [s + 1, s - 1, s + 5], unit("cm"), 0),
-      [`Đoạn dài nhất: $${Math.max(a, b, c)}$ cm.`, `Đoạn ngắn nhất: $${Math.min(a, b, c)}$ cm.`, `Hiệu là $${Math.max(a, b, c)}-${Math.min(a, b, c)}=${s}$ cm.`], `Max(${a},${b},${c})-Min(${a},${b},${c})`, String(s));
   } },
   { key: "du", make: (r) => {
     const d = r.int(3, 9), q = r.int(3, 20), rem = r.int(1, d - 1), a = d * q + rem;
@@ -370,6 +355,14 @@ const grade3: Template[] = [
     const a = r.int(2, 40), b = r.int(2, 9), c = r.int(2, 9), v = a + b * c;
     return made(`Tính $${a}+${b}\\times ${c}$.`, nums(v, [(a + b) * c, a * b + c, v + 1], m, 0),
       ["Nhân chia trước, cộng trừ sau.", `$${b}\\times ${c}=${b * c}$.`, `$${a}+${b * c}=${v}$. Làm từ trái sang phải thì ra $${(a + b) * c}$, sai.`], `${a}+${b}*${c}`, String(v));
+  } },
+  { key: "chia3", make: (r) => {
+    const d=r.int(2,9), q=r.int(Math.ceil(100/d),99), a=d*q;
+    return made(`Tính $${a}\\div ${d}$.`, nums(q,[q+1,q-1,q+d],m,1), [`Tìm số nhân với $${d}$ được $${a}$.`, `$${d}\\times ${q}=${a}$.`, `Thương là $${q}$.`], `${a}/${d}`, String(q));
+  } },
+  { key: "do", make: (r) => {
+    const a=r.int(1,50), b=r.int(1,50), c=r.int(1,50), s=Math.max(a,b,c);
+    return made(`Ba đoạn dây dài $${a}$ cm, $${b}$ cm và $${c}$ cm. Đoạn dài nhất dài bao nhiêu?`, nums(s,[a,b,c,s+1,s-1],unit("cm"),1), [`So sánh ba độ dài $${a}$, $${b}$ và $${c}$.`, `Số lớn nhất là $${s}$.`, `Đoạn dài nhất dài $${s}$ cm.`], `Max(${a},${b},${c})`, String(s));
   } },
 ];
 
@@ -1193,7 +1186,8 @@ function build(grade: number, taken: Set<string>): GradeQuestion[] {
       if (wrong.length < 3) throw new Error(`lớp ${grade} mẫu ${template.key}: thiếu phương án nhiễu`);
       seen.add(item.prompt);
       taken.add(item.prompt);
-      const answer = r.int(0, 3) as 0 | 1 | 2 | 3;
+      const randomAnswer = r.int(0, 3);
+      const answer = (template.key === "do" ? (seen.size - 1) % 4 : randomAnswer) as 0 | 1 | 2 | 3;
       const choices = [...wrong];
       choices.splice(answer, 0, item.right);
       out.push({
@@ -1212,7 +1206,7 @@ function build(grade: number, taken: Set<string>): GradeQuestion[] {
 }
 
 /** Câu sinh cho các lớp `grades`; bỏ qua đề trùng với câu viết tay `existing` cùng lớp.
- * Lớp 1–9 có 10 mẫu (100 câu), lớp 10–12 có 15 mẫu (150 câu). */
+ * Lớp 1–3 có 12 mẫu (120 câu), lớp 4–9 có 10 mẫu (100 câu), lớp 10–12 có 15 mẫu (150 câu). */
 export function generatePractice(existing: readonly GradeQuestion[], grades: readonly number[]): GradeQuestion[] {
   return grades.flatMap((grade) => build(grade, new Set(existing.filter((item) => item.grade === grade).map((item) => item.prompt))));
 }

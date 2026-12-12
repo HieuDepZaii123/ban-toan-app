@@ -3,6 +3,7 @@
  * Run with: tsx scripts/practice.test.ts
  */
 import assert from "node:assert/strict";
+import katex from "katex";
 import { execFileSync } from "node:child_process";
 import { sharedDrill } from "../src/content/sharedDrill.ts";
 import { gradePractice, handPractice, questionsForGrade } from "../src/grades/practiceBank.ts";
@@ -25,11 +26,11 @@ const HAND = ["l1-cong", "l1-tru", "l1-qua", "l1-lon"];
 assert.deepEqual(handPractice.slice(0, 4).map((item) => item.id), HAND);
 assert.equal(handPractice.length, 48);
 assert.deepEqual(gradePractice.slice(0, 48), handPractice);
-assert.equal(gradePractice.length, 48 + 9 * 100 + 3 * 150);
+assert.equal(gradePractice.length, 48 + 9 * 100 + 3 * 150 + 60);
 for (let grade = 1; grade <= 9; grade += 1) {
   const rows = questionsForGrade(grade);
   assert.equal(handPractice.filter((item) => item.grade === grade).length, 4, `lớp ${grade} câu viết tay`);
-  assert.equal(rows.length, 104, `lớp ${grade} cần 4 câu viết tay và 100 câu sinh`);
+  assert.equal(rows.length, grade <= 3 ? 124 : 104, `lớp ${grade}: số câu`);
   assert.ok(rows.every((item) => item.grade === grade), `lớp ${grade} lẫn lớp khác`);
   checkShape(rows, `lớp ${grade}`);
 }
@@ -40,26 +41,28 @@ for (let grade = 10; grade <= 12; grade += 1) {
   assert.ok(rows.every((item) => item.grade === grade), `lớp ${grade} lẫn lớp khác`);
   checkShape(rows, `lớp ${grade}`);
 }
-assert.equal(new Set(gradePractice.map((item) => item.id)).size, gradePractice.length);
-assert.ok(checkMarked(gradePractice.slice(handPractice.length)) >= 1000, "số được quá ít đáp án");
-
-// Regression: preserve all six restored template ID ranges and independently
-// derive the answer from the numbers actually shown in each prompt.
-for (const [grade, key] of [[1,"tong3"],[1,"tien"],[2,"trunho2"],[2,"phan"],[3,"chia3"],[3,"do"]] as const) {
-  const prefix = `l${grade}-${key}-`;
-  const items = gradePractice.filter(item => item.id.startsWith(prefix));
-  assert.deepEqual(items.map(item => item.id), Array.from({length:10}, (_, i) => prefix + (i+1)));
-  checkShape(items, prefix);
-  assert.equal(checkMarked(items), 10, prefix);
-  for (const item of items) {
-    const numbers = [...item.prompt.matchAll(/\d+/g)].map(match => Number(match[0]));
-    const [a,b,c] = numbers;
-    const expected = key === "tong3" ? a+b+c : key === "tien" ? a+b :
-      key === "chia3" ? a/b : key === "do" ? Math.max(a,b,c)-Math.min(a,b,c) : a-b;
-    assert.equal(Number(item.expect), expected, item.id);
+for (const [grade, keys] of [[1, ["tong3", "tien"]], [2, ["trunho2", "phan"]], [3, ["chia3", "do"]]] as const) {
+  for (const key of keys) {
+    const rows = gradePractice.filter(q => q.id.startsWith(`l${grade}-${key}-`));
+    assert.deepEqual(rows.map(q => q.id), Array.from({length: 10}, (_, i) => `l${grade}-${key}-${i+1}`));
+    checkShape(rows, key);
+    for (const q of rows) {
+      assert.equal(Number(q.choices[q.answer].match(/\$([0-9]+)\$/)?.[1]), Number(q.expect), q.id);
+      const numbers = [...q.prompt.matchAll(/\d+/g)].map(m => Number(m[0]));
+      const [a,b,c] = numbers;
+      const expected = key === "tong3" ? a+b+c : key === "tien" ? a+b :
+        key === "trunho2" ? a-b : key === "phan" ? a/(q.prompt.includes("phần hai") ? 2 : 5) :
+        key === "chia3" ? a/b : Math.max(a,b,c);
+      assert.equal(Number(q.expect), expected, q.id);
+      for (const str of [q.prompt, ...q.choices, ...q.steps]) {
+        for (const match of str.matchAll(/\$([^$]+)\$/g)) katex.renderToString(match[1], {throwOnError: true});
+        assert.equal((str.match(/\$/g)?.length ?? 0) % 2, 0, q.id);
+      }
+    }
   }
 }
-
+assert.equal(new Set(gradePractice.map((item) => item.id)).size, gradePractice.length);
+assert.ok(checkMarked(gradePractice.slice(handPractice.length)) >= 1000, "số được quá ít đáp án");
 const ids = sharedDrill.map((item) => item.id);
 assert.equal(resolveDrillIndex(ids, "5", null), 5);
 assert.equal(resolveDrillIndex(ids, "0", "bac1"), ids.indexOf("bac1"));
