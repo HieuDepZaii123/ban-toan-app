@@ -1222,5 +1222,5 @@ export function generatePractice(existing: readonly GradeQuestion[], grades: rea
 
 /** Mẫu sinh ra câu `id`, ví dụ `l10-dinh-3` → `dinh`. */
 export function templateKeyOf(id: string): string {
-  return /^l\d+-(.+)-\d+$/.exec(id)?.[1] ?? "";
+  return /^(?:quick-)?l\d+-(.+)-\d+$/.exec(id)?.[1] ?? "";
 }

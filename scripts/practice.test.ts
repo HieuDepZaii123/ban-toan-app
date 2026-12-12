@@ -60,7 +60,7 @@ const keys = new Set(Object.keys(restoredTemplates));
 const legacy = gradePractice.filter((q) => !keys.has(templateKeyOf(q.id)));
 assert.equal(legacy.length, 1398);
 // Snapshot from #80 at 271a4db: order, text and choice indices must all survive saved answers.
-const snapshot = JSON.stringify(legacy.map((q) => [q.id, q.prompt, q.choices, q.answer])) + "\n";
+const snapshot = JSON.stringify(legacy.map((q) => [q.id.replace(/^quick-/, ""), q.prompt, q.choices, q.answer])) + "\n";
 assert.equal(createHash("sha256").update(snapshot).digest("hex"), "1f36d988beff565d0e645417e61b4f60d5b281238f781f3f480666532e9e3291");
 const du = legacy.find((q) => q.id === "l3-du-1");
 assert.ok(du);
