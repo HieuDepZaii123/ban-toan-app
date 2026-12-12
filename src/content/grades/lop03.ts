@@ -71,21 +71,7 @@ export const lop03: GradeBook = {
         { titleEn: "Roman numerals" },
       ),
     ], "Numbers to 100 000"),
-    chuong("so-sanh", "So sánh hai số", [
-      bai(
-        "so-lon-hon",
-        "Số lớn hơn, nhỏ hơn bằng ký hiệu",
-        R`Số liệu giả định. Dùng ký hiệu >, <, = để so sánh hai số. Số lớn hơn ký hiệu >, số nhỏ hơn ký hiệu <, hai bằng nhau ký hiệu =.`,
-        [vd(
-          R`So sánh 25 và 30. Kết quả là 25 < 30.`,
-          [buoc(R`Xem hàng chục: 2 nhỏ hơn 3.`, "Hàng chục quyết định số lớn hơn nhỏ hơn khi hàng đơn vị bằng nhau."), buoc(R`Vậy 25 < 30.`, "Hai chục hai, nhưng chục 2 nhỏ hơn chục 3 nên 25 nhỏ hơn 30.")],
-          R`25 < 30`,
-          [{ expr: "25 < 30", expect: "true" }],
-        )],
-        [luyen(R`So sánh 45 và 38.`, R`45 > 38`, [{ expr: "45 > 38", expect: "true" }], "Hàng chục 4 lớn hơn chục 3 nên 45 lớn hơn 38."), luyen(R`So sánh 67 và 67.`, R`67 = 67`, [{ expr: "67 = 67", expect: "true" }], "Hai số bằng nhau thì dùng ký hiệu =.")],
-        { titleEn: "Comparing numbers with > < =", figure: "inequality" },
-      ),
-    ], "Comparing numbers"),
+    chuong("so-sanh","So sánh hai số",[bai("so-lon-hon","So sánh số tự nhiên","So sánh từ hàng cao nhất; nếu bằng nhau thì xét hàng tiếp theo.",[vd("So sánh $25$ và $30$.",[buoc("Hàng chục của số thứ nhất là $2$.","Xét chữ số hàng chục của hai số trước."),buoc("Số thứ nhất nhỏ hơn số thứ hai.","Hai chục ít hơn ba chục nên không cần xét hàng đơn vị.")],"Số $25$ nhỏ hơn số $30$.",[{expr:"30-25",expect:"5"}])],[luyen("So sánh $45$ và $38$.","Số $45$ lớn hơn số $38$.",[{expr:"45-38",expect:"7"}],"So sánh các chữ số từ hàng cao nhất hoặc tính hiệu hai số."),luyen("So sánh $67$ và $67$.","Số $67$ bằng số $67$.",[{expr:"67-67",expect:"0"}],"So sánh các chữ số từ hàng cao nhất hoặc tính hiệu hai số."),luyen("So sánh $12$ và $19$.","Số $12$ nhỏ hơn số $19$.",[{expr:"12-19",expect:"-7"}],"So sánh các chữ số từ hàng cao nhất hoặc tính hiệu hai số.")],{titleEn:"Comparing natural numbers"}),bai("so-sanh-hang-3","So sánh theo hàng","So sánh từ hàng cao nhất; nếu bằng nhau thì xét hàng tiếp theo.",[vd("So sánh $25$ và $30$.",[buoc("Hàng chục của số thứ nhất là $2$.","Xét chữ số hàng chục của hai số trước."),buoc("Số thứ nhất nhỏ hơn số thứ hai.","Hai chục ít hơn ba chục nên không cần xét hàng đơn vị.")],"Số $25$ nhỏ hơn số $30$.",[{expr:"30-25",expect:"5"}])],[luyen("So sánh $123$ và $132$.","Số $123$ nhỏ hơn số $132$.",[{expr:"123-132",expect:"-9"}],"So sánh các chữ số từ hàng cao nhất hoặc tính hiệu hai số."),luyen("So sánh $205$ và $199$.","Số $205$ lớn hơn số $199$.",[{expr:"205-199",expect:"6"}],"So sánh các chữ số từ hàng cao nhất hoặc tính hiệu hai số."),luyen("So sánh $400$ và $400$.","Số $400$ bằng số $400$.",[{expr:"400-400",expect:"0"}],"So sánh các chữ số từ hàng cao nhất hoặc tính hiệu hai số.")],{titleEn:"Comparing place values"})],"Comparing numbers"),
     chuong("nhan-chia", "Nhân và chia", [
       bai(
         "nhan-hai-chu",
@@ -312,34 +298,13 @@ export const lop03: GradeBook = {
         [
           luyen(R`Số liệu giả định. Túi có $2$ bi đỏ và $6$ bi xanh. Màu nào dễ được rút hơn?`, R`Bi xanh dễ được rút hơn.`, [{ expr: "6-2", expect: "4" }], "Sáu lớn hơn hai, nên bi xanh có nhiều kết quả thuận hơn."),
           luyen(R`Túi có $3$ bi đỏ và $3$ bi xanh. Hai việc rút đỏ và rút xanh có cùng khả năng không?`, R`Có, hai việc cùng khả năng.`, [{ expr: "3-3", expect: "0" }], "Hai màu có cùng số viên thì không màu nào dễ hơn."),
-          luyen(R`Túi có $1$ bi đỏ và $8$ bi xanh. Hiệu số bi xanh trừ bi đỏ bằng bao nhiêu?`, R`Hiệu bằng $7$, nên bi xanh dễ được rút hơn.`, [{ expr: "8-1", expect: "7" }], "Hiệu dương cho biết màu đứng trước trong phép trừ ít hơn màu đứng sau."),
+          luyen(R`Túi có $1$ bi đỏ và $8$ bi xanh. Hiệu số bi xanh trừ bi đỏ bằng bao nhiêu?`, R`Hiệu bằng $7$, nên bi xanh dễ được rút hơn.`, [{ expr: "8-1", expect: "7" }], "Hiệu dương cho biết số bi xanh nhiều hơn số bi đỏ."),
         ],
         { titleEn: "Comparing two likelihoods" },
       ),
     ], "Likelihood"),
-    chuong("da-dang", "Đa dạng toán học", [
-      bai("buoc-dao-ham", "Bước chứng minh với hàm số",
-        R`Thay giá trị vào biểu thức để kiểm tra đẳng thức.`,
-        [vd(R`Cho $f(x)=x^2$. Chứng minh $f(-x)=f(x)$.`,
-          [buoc(R`$f(-x)=(-x)^2=x^2=f(x)$.`, "Bình phương hai số đối nhau bằng nhau.")],
-          R`$f(-x)=f(x)$.`, [{expr:"(-x)^2",expect:"x^2"}])],
-        [luyen(R`Cho $g(x)=x^2+3$. So sánh $g(-x)$ và $g(x)$.`, R`$g(-x)=g(x)$.`, [{expr:"(-x)^2+3",expect:"x^2+3"}]),
-         luyen(R`Cho $h(x)=x^2+x$. Tính $h(-x)$.`, R`$h(-x)=h(x)-2x$.`, [{expr:"(-x)^2-x",expect:"x^2-x"}])]),
-    ]),
-    chuong("logic", "Bài toán lý/logic", [
-      bai("kien-tra-dang-nhap", "Kiểm tra định dạng nhập",
-        "Dùng ký hiệu >, <, = để so sánh hai số.",
-        [vd("So sánh 5 và 3.", [buoc("5 lớn hơn 3.", "So sánh hai số nguyên.")], "5 > 3", [{expr:"5 > 3",expect:"true"}])],
-        [luyen("So sánh 8 và 2.", "8 > 2", [{expr:"8 > 2",expect:"true"}]), luyen("So sánh 4 và 4.", "4 = 4", [{expr:"4 = 4",expect:"true"}])]),
-    ]),
-    chuong("thong-ke", "Thống kê mô tả", [
-      bai("trung-vi-phat-so", "Trung bình và phương sai",
-        "Tính trung bình cộng và phương sai của bộ dữ liệu nhỏ.",
-        [vd("Tính trung bình và phương sai của 2, 4, 6.",
-          [buoc("Trung bình bằng 4.", "Cộng ba số rồi chia cho 3."), buoc(R`Phương sai bằng $\frac{8}{3}$.`, "Lấy trung bình bình phương độ lệch.")],
-          R`Trung bình là $4$, phương sai là $\frac{8}{3}$.`, [{expr:"(2+4+6)/3",expect:"4"},{expr:"((2-4)^2+(4-4)^2+(6-4)^2)/3",expect:"8/3"}])],
-        [luyen("Tính trung bình và phương sai của 1, 2, 3.", R`Trung bình là $2$, phương sai là $\frac{2}{3}$.`, [{expr:"(1+2+3)/3",expect:"2"},{expr:"((1-2)^2+(2-2)^2+(3-2)^2)/3",expect:"2/3"}]),
-         luyen("Tính trung bình và phương sai của 5, 5, 5.", "Trung bình là 5, phương sai là 0.", [{expr:"(5+5+5)/3",expect:"5"},{expr:"0",expect:"0"}])]),
-    ]),
+    chuong("da-dang","Tính giá trị biểu thức",[bai("buoc-dao-ham","Tính tổng hai số","Cộng các đơn vị trước, sau đó cộng các chục và nhớ nếu cần.",[vd("Tính $12+8$.",[buoc("Xét hai số $12$ và $8$.","Cộng các đơn vị trước, sau đó cộng các chục và nhớ nếu cần."),buoc("Kết quả bằng $20$.","Cộng các đơn vị trước, sau đó cộng các chục và nhớ nếu cần.")],"Kết quả bằng $20$.",[{"expr":"12+8","expect":"20"}])],[luyen("Tính $15+7$.","Kết quả bằng $22$.",[{"expr":"15+7","expect":"22"}],"Cộng các đơn vị trước, sau đó cộng các chục và nhớ nếu cần."),luyen("Tính $21+9$.","Kết quả bằng $30$.",[{"expr":"21+9","expect":"30"}],"Cộng các đơn vị trước, sau đó cộng các chục và nhớ nếu cần."),luyen("Tính $34+6$.","Kết quả bằng $40$.",[{"expr":"34+6","expect":"40"}],"Cộng các đơn vị trước, sau đó cộng các chục và nhớ nếu cần.")],{titleEn:"Adding numbers"}),bai("tinh-hieu-3","Tính hiệu hai số","Lấy số bị trừ bớt đi số trừ để tìm phần còn lại.",[vd("Tính $32-12$.",[buoc("Xét hai số $32$ và $12$.","Lấy số bị trừ bớt đi số trừ để tìm phần còn lại."),buoc("Kết quả bằng $20$.","Lấy số bị trừ bớt đi số trừ để tìm phần còn lại.")],"Kết quả bằng $20$.",[{"expr":"32-12","expect":"20"}])],[luyen("Tính $45-15$.","Kết quả bằng $30$.",[{"expr":"45-15","expect":"30"}],"Lấy số bị trừ bớt đi số trừ để tìm phần còn lại."),luyen("Tính $28-8$.","Kết quả bằng $20$.",[{"expr":"28-8","expect":"20"}],"Lấy số bị trừ bớt đi số trừ để tìm phần còn lại."),luyen("Tính $36-16$.","Kết quả bằng $20$.",[{"expr":"36-16","expect":"20"}],"Lấy số bị trừ bớt đi số trừ để tìm phần còn lại.")],{titleEn:"Subtracting numbers"})],"Numerical expressions"),
+    chuong("logic","Suy luận số học",[bai("kien-tra-dang-nhap","Tìm số còn lại","Lấy số ban đầu trừ số đã bớt để tìm số còn lại.",[vd("Tính $18-5$.",[buoc("Xét hai số $18$ và $5$.","Lấy số ban đầu trừ số đã bớt để tìm số còn lại."),buoc("Kết quả bằng $13$.","Lấy số ban đầu trừ số đã bớt để tìm số còn lại.")],"Kết quả bằng $13$.",[{"expr":"18-5","expect":"13"}])],[luyen("Tính $24-6$.","Kết quả bằng $18$.",[{"expr":"24-6","expect":"18"}],"Lấy số ban đầu trừ số đã bớt để tìm số còn lại."),luyen("Tính $30-12$.","Kết quả bằng $18$.",[{"expr":"30-12","expect":"18"}],"Lấy số ban đầu trừ số đã bớt để tìm số còn lại."),luyen("Tính $17-9$.","Kết quả bằng $8$.",[{"expr":"17-9","expect":"8"}],"Lấy số ban đầu trừ số đã bớt để tìm số còn lại.")],{titleEn:"Finding the remainder"}),bai("logic-gop-nhom-3","Gộp hai nhóm","Cộng số lượng của hai nhóm để biết tất cả có bao nhiêu.",[vd("Tính $8+7$.",[buoc("Xét hai số $8$ và $7$.","Cộng số lượng của hai nhóm để biết tất cả có bao nhiêu."),buoc("Kết quả bằng $15$.","Cộng số lượng của hai nhóm để biết tất cả có bao nhiêu.")],"Kết quả bằng $15$.",[{"expr":"8+7","expect":"15"}])],[luyen("Tính $9+6$.","Kết quả bằng $15$.",[{"expr":"9+6","expect":"15"}],"Cộng số lượng của hai nhóm để biết tất cả có bao nhiêu."),luyen("Tính $12+4$.","Kết quả bằng $16$.",[{"expr":"12+4","expect":"16"}],"Cộng số lượng của hai nhóm để biết tất cả có bao nhiêu."),luyen("Tính $15+5$.","Kết quả bằng $20$.",[{"expr":"15+5","expect":"20"}],"Cộng số lượng của hai nhóm để biết tất cả có bao nhiêu.")],{titleEn:"Combining groups"})],"Arithmetic reasoning"),
+    chuong("thong-ke","Đọc số liệu",[bai("trung-vi-phat-so","Tính tổng số liệu","Cộng số liệu của hai nhóm để tìm tổng số lượng.",[vd("Tính $12+9$.",[buoc("Xét hai số $12$ và $9$.","Cộng số liệu của hai nhóm để tìm tổng số lượng."),buoc("Kết quả bằng $21$.","Cộng số liệu của hai nhóm để tìm tổng số lượng.")],"Kết quả bằng $21$.",[{"expr":"12+9","expect":"21"}])],[luyen("Tính $8+6$.","Kết quả bằng $14$.",[{"expr":"8+6","expect":"14"}],"Cộng số liệu của hai nhóm để tìm tổng số lượng."),luyen("Tính $15+11$.","Kết quả bằng $26$.",[{"expr":"15+11","expect":"26"}],"Cộng số liệu của hai nhóm để tìm tổng số lượng."),luyen("Tính $20+13$.","Kết quả bằng $33$.",[{"expr":"20+13","expect":"33"}],"Cộng số liệu của hai nhóm để tìm tổng số lượng.")],{titleEn:"Adding data values"}),bai("thong-ke-chenh-lech-3","Tìm chênh lệch số liệu","Lấy số liệu lớn trừ số liệu nhỏ để tìm phần chênh lệch.",[vd("Tính $19-12$.",[buoc("Xét hai số $19$ và $12$.","Lấy số liệu lớn trừ số liệu nhỏ để tìm phần chênh lệch."),buoc("Kết quả bằng $7$.","Lấy số liệu lớn trừ số liệu nhỏ để tìm phần chênh lệch.")],"Kết quả bằng $7$.",[{"expr":"19-12","expect":"7"}])],[luyen("Tính $25-10$.","Kết quả bằng $15$.",[{"expr":"25-10","expect":"15"}],"Lấy số liệu lớn trừ số liệu nhỏ để tìm phần chênh lệch."),luyen("Tính $16-9$.","Kết quả bằng $7$.",[{"expr":"16-9","expect":"7"}],"Lấy số liệu lớn trừ số liệu nhỏ để tìm phần chênh lệch."),luyen("Tính $30-18$.","Kết quả bằng $12$.",[{"expr":"30-18","expect":"12"}],"Lấy số liệu lớn trừ số liệu nhỏ để tìm phần chênh lệch.")],{titleEn:"Comparing data values"})],"Reading data"),
   ],
 };
