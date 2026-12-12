@@ -25,11 +25,11 @@ const HAND = ["l1-cong", "l1-tru", "l1-qua", "l1-lon"];
 assert.deepEqual(handPractice.slice(0, 4).map((item) => item.id), HAND);
 assert.equal(handPractice.length, 48);
 assert.deepEqual(gradePractice.slice(0, 48), handPractice);
-assert.equal(gradePractice.length, 48 + 9 * 100 + 3 * 150);
+assert.equal(gradePractice.length, 48 + 3 * 120 + 6 * 100 + 3 * 150);
 for (let grade = 1; grade <= 9; grade += 1) {
   const rows = questionsForGrade(grade);
   assert.equal(handPractice.filter((item) => item.grade === grade).length, 4, `lớp ${grade} câu viết tay`);
-  assert.equal(rows.length, 104, `lớp ${grade} cần 4 câu viết tay và 100 câu sinh`);
+  assert.equal(rows.length, grade <= 3 ? 124 : 104, `lớp ${grade}: gồm hai mẫu đã khôi phục cho lớp 1–3`);
   assert.ok(rows.every((item) => item.grade === grade), `lớp ${grade} lẫn lớp khác`);
   checkShape(rows, `lớp ${grade}`);
 }
@@ -54,8 +54,10 @@ for (const [grade, key] of [[1,"tong3"],[1,"tien"],[2,"trunho2"],[2,"phan"],[3,"
   for (const item of items) {
     const numbers = [...item.prompt.matchAll(/\d+/g)].map(match => Number(match[0]));
     const [a,b,c] = numbers;
-    const expected = key === "tong3" ? a+b+c : key === "tien" ? a+b :
-      key === "chia3" ? a/b : key === "do" ? Math.max(a,b,c)-Math.min(a,b,c) : a-b;
+    assert.ok(a !== undefined && b !== undefined);
+    if (key === "tong3" || key === "do") assert.ok(c !== undefined);
+    const expected = key === "tong3" ? a+b+c! : key === "tien" ? a+b :
+      key === "chia3" ? a/b : key === "do" ? Math.max(a,b,c!)-Math.min(a,b,c!) : a-b;
     assert.equal(Number(item.expect), expected, item.id);
   }
 }

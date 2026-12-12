@@ -1,14 +1,14 @@
-import { hasFreeKey, freeCandidates, freeOrder } from "../../server/chat/free";
-import type { NextApiRequest, NextApiResponse } from "next";
+import { freeCandidates } from "../../../../server/chat/free.ts";
+import type { ApiRequest, ApiResponse } from "../types.ts";
 
 /**
  * Route a math question to the best available AI provider.
  * Returns step-by-step hints or full solution in demo mode.
  */
-export default function handler(req: NextApiRequest, res: NextApiResponse) {
-  const { question, mode = "hint", sessionId } = req.body;
+export default async function handler(req: ApiRequest, res: ApiResponse) {
+  const { question, mode = "hint" } = req.body;
 
-  if (!question) {
+  if (typeof question !== "string" || !question.trim()) {
     return res.status(400).json({ error: "Câu hỏi không được rỗng" });
   }
 
@@ -31,7 +31,7 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
   }
 
   // Try free AI providers in order
-  const candidates = freeCandidates(process.env as any);
+  const candidates = freeCandidates(process.env);
 
   if (candidates.length === 0) {
     return res.status(200).json({
@@ -45,7 +45,7 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
   // Try each provider until one works
   for (const candidate of candidates) {
     try {
-      const response = fetchAIQuestion(candidate, question);
+      const response = await fetchAIQuestion(candidate, question);
       return res.status(200).json({
         response,
         mode: "ai",
@@ -80,23 +80,27 @@ async function fetchAIQuestion(candidate: { id: string; baseURL: string; apiKey:
     temperature: 0.7,
   };
 
-  const res = await fetch(`${candidate.baseURL}/chat/completions`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${candidate.apiKey}`,
-    },
-    body: JSON.stringify(payload),
-    signal: controller.signal,
-  });
+  try {
+    const res = await fetch(`${candidate.baseURL}/chat/completions`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${candidate.apiKey}`,
+      },
+      body: JSON.stringify(payload),
+      signal: controller.signal,
+    });
 
-  if (!res.ok) {
-    const errText = await res.text();
-    throw new Error(`Provider ${candidate.id} returned ${res.status}: ${errText}`);
+    if (!res.ok) {
+      const errText = await res.text();
+      throw new Error(`Provider ${candidate.id} returned ${res.status}: ${errText}`);
+    }
+
+    const data = await res.json();
+    return data.choices?.[0]?.message?.content || "Không có phản hồi từ AI.";
+  } finally {
+    clearTimeout(timeout);
   }
-
-  const data = await res.json();
-  return data.choices?.[0]?.message?.content || "Không có phản hồi từ AI.";
 }
 
 export const config = {

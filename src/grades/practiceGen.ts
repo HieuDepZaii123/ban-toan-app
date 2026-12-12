@@ -224,13 +224,13 @@ const grade1: Template[] = [
   { key: "tong3", make: (r) => {
     const a = r.int(1, 5), b = r.int(1, 5), c = r.int(1, 5), s = a + b + c;
     return made(`Tính $${a}+${b}+${c}$.`, nums(s, [s - 1, s + 1, s + 5], m, 0),
-      [`Cộng hai số đầu: $${a}+${b}=${a + b}$.`, `Cộng ba số: $${a}+${b}+${c}=${s}$.`, `Kiểm tra: $${a}+${c}=${a + c}$, cộng với $${b}$ vẫn ra ${s}$.`], `${a}+${b}+${c}`, String(s));
+      [`Cộng hai số đầu: $${a}+${b}=${a + b}$.`, `Cộng ba số: $${a}+${b}+${c}=${s}$.`, `Kiểm tra: $${a}+${c}=${a + c}$, cộng với $${b}$ vẫn ra $${s}$.`], `${a}+${b}+${c}`, String(s));
   } },
   { key: "tien", make: (r) => {
     const a = r.int(10, 99), b = r.int(1, 9), s = a + b;
     const wrong = [s - b, s + 1, s - 1];
-    return made(`Có ${a}$ nghìn đồng, được thêm ${b}$ nghìn đồng. Có tất cả bao nhiêu nghìn đồng?`, nums(s, wrong, m, 0),
-      [`Tổng là $${s}$.`, `Kiểm tra: $${s} - $${b} = $${a}$`, `Hoán vị: ${b}+${a}=${s}$.`], `${a}+${b}`, String(s));
+    return made(`Có $${a}$ nghìn đồng, được thêm $${b}$ nghìn đồng. Có tất cả bao nhiêu nghìn đồng?`, nums(s, wrong, m, 0),
+      [`Tổng là $${s}$.`, `Kiểm tra: $${s} - ${b} = ${a}$`, `Hoán vị: $${b}+${a}=${s}$.`], `${a}+${b}`, String(s));
   } },
 ];
 
@@ -248,13 +248,13 @@ const grade2: Template[] = [
     const a = 10 * t1 + u1, b = 10 * t2 + u2, d = a - b;
     const naive = 10 * (t1 - t2) + (u2 - u1);
     return made(`Tính $${a}-${b}$.`, nums(d, [naive, d + 10, d - 1], m, 0),
-      [`Đơn vị $${u1}$ không trừ được $${u2}$, mượn $1$ chục: $${10 + u1}-${u2}=${10 + u1 - u2}$.`, `Chục: $${t1}-1-${t2}=${t1 - 1 - t2}.`, `Hiệu là $${d}$. Thử lại: $${d}+${b}=${a}$.`], `${a}-${b}`, String(d));
+      [`Đơn vị $${u1}$ không trừ được $${u2}$, mượn $1$ chục: $${10 + u1}-${u2}=${10 + u1 - u2}$.`, `Chục: $${t1}-1-${t2}=${t1 - 1 - t2}$.`, `Hiệu là $${d}$. Thử lại: $${d}+${b}=${a}$.`], `${a}-${b}`, String(d));
   } },
   { key: "trunho2", make: (r) => {
     const a = r.int(100, 999), b = r.int(10, a - 1), d = a - b;
     const naive = a - 1;
     return made(`Tính $${a}-${b}$.`, nums(d, [naive, d + 1, d - 1], m, 0),
-      [`Đặt tính ${a}-${b}$, thẳng các hàng.`, `Trừ từ phải sang trái, mượn khi cần: ${a}-${b}=${d}$.`, `Kiểm tra: ${d}+${b}=${a}$.`], `${a}-${b}`, String(d));
+      [`Đặt tính $${a}-${b}$, thẳng các hàng.`, `Trừ từ phải sang trái, mượn khi cần: $${a}-${b}=${d}$.`, `Kiểm tra: $${d}+${b}=${a}$.`], `${a}-${b}`, String(d));
   } },
   { key: "bang", make: (r) => {
     const k = r.pick([2, 5]), n = r.int(2, 10), p = k * n;

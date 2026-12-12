@@ -1,3 +1,4 @@
+import { t } from "../lib/text.ts";
 import { useLang } from "../ui/useLang.ts";
 import { useEffect, useLayoutEffect, useRef } from "react";
 
@@ -63,8 +64,6 @@ export function Graph({ draw, label }: { draw: Draw; label: string }) {
       className="graph"
       role="img"
       aria-label={label}
-      // Make canvas interactable on touch devices
-      onPointerDown={isTouchDevice ? (e: PointerEvent) => e.stopPropagation() : undefined}
     />
     {isTouchDevice ? (
       // On touch devices, show a hint about dragging
