@@ -33,7 +33,7 @@ export const lop03: GradeBook = {
       bai(
         "lam-tron-3",
         "Làm tròn số",
-        R`Làm tròn đến một hàng: nhìn chữ số ngay bên phải hàng đó. Từ $5$ trở lên thì tăng chữ số của hàng làm tròn. Nhỏ hơn $5$ thì giữ nguyên.`,
+        R`Làm tròn đến một hàng: nhìn chữ số ngay bên phải hàng đó. Từ $5$ trở lên thì tăng chữ số của hàng làm tròn. Nhỏ hơn $5$ thì giữ nguyên. Thay các chữ số bên phải hàng làm tròn bằng $0$.`,
         [vd(
           R`Làm tròn $46$ và $23$ đến hàng chục.`,
           [
@@ -47,6 +47,7 @@ export const lop03: GradeBook = {
           luyen(R`Làm tròn $860$ đến hàng trăm.`, R`Kết quả là $900$.`, [{ expr: "round(860,-2)", expect: "900" }], "Chữ số hàng chục là $6$, nên tăng hàng trăm từ $8$ lên $9$."),
           luyen(R`Làm tròn $820$ đến hàng trăm.`, R`Kết quả là $800$.`, [{ expr: "round(820,-2)", expect: "800" }], "Chữ số hàng chục là $2$, nhỏ hơn $5$, nên giữ hàng trăm."),
           luyen(R`Làm tròn $74$ đến hàng chục.`, R`Kết quả là $70$.`, [{ expr: "round(74,-1)", expect: "70" }], "Chữ số đơn vị là $4$, nên số tròn chục gần nhất theo quy tắc này là $70$."),
+          luyen(R`Làm tròn $46720$ đến hàng nghìn và hàng chục nghìn.`, R`Lần lượt được $47000$ và $50000$.`, [{expr:"round(46720,-3)",expect:"47000"},{expr:"round(46720,-4)",expect:"50000"}], "Hàng trăm là bảy nên tăng hàng nghìn. Hàng nghìn là sáu nên tăng hàng chục nghìn."),
         ],
         { titleEn: "Rounding numbers" },
       ),
@@ -145,6 +146,20 @@ export const lop03: GradeBook = {
         { titleEn: "Exact division and division with remainders" },
       ),
       bai("bieu-thuc-3","Tính giá trị biểu thức","Thực hiện phép nhân và chia trước phép cộng và trừ. Nếu có dấu ngoặc thì tính trong ngoặc trước.",[vd("Tính $24+6\\times 3$.",[buoc("Tính tích $6\\times 3=18$.","Xác định các đại lượng và mối liên hệ giữa chúng trong đề bài."),buoc("Cộng $24+18=42$.","Dùng quy tắc vừa học để tính đại lượng cần tìm.")],"Kết quả bằng $42$.",[{expr:"24+6*3",expect:"42"}])],[{...luyen("Tính $12+4\\times 5$.","Giỏ còn $32$ quả cam.",[{expr:"12+4*5",expect:"32"}],"Nhân bốn với năm trước rồi cộng thêm mười hai."),stars:1},{...luyen("Tính $(12+4)\\times 5$.","Kết quả bằng $80$.",[{expr:"(12+4)*5",expect:"80"}],"Tính tổng trong ngoặc trước rồi nhân với năm."),stars:2},{...luyen("Có ba hộp, mỗi hộp tám bút và thêm năm bút rời. Có tất cả bao nhiêu bút?","Kết quả bằng $29$.",[{expr:"3*8+5",expect:"29"}],"Nhân số hộp với số bút mỗi hộp rồi cộng số bút rời."),stars:3}],{titleEn:"Evaluating expressions",figure:"count",whyTrue:"Thực hiện phép nhân và chia trước phép cộng và trừ. Nếu có dấu ngoặc thì tính trong ngoặc trước.",pitfalls:"Cần đọc kỹ yêu cầu và kiểm tra đơn vị trước khi trả lời."}),
+      bai("nhan-chia-100000","Nhân và chia số có nhiều chữ số cho số có một chữ số",
+        "Khi nhân, tính từ hàng đơn vị sang trái và nhớ nếu cần. Khi chia, tính từ hàng cao nhất sang phải, hạ lần lượt từng chữ số.",
+        [vd("Tính $12345\times 3$.",
+          [buoc("Nhân hàng đơn vị: $5\times3=15$, viết năm nhớ một. Nhân hàng chục: $4\times3+1=13$, viết ba nhớ một.", "Mỗi mười đơn vị đổi thành một đơn vị ở hàng bên trái."),
+           buoc("Nhân hàng trăm: $3\times3+1=10$, viết không nhớ một. Nhân hàng nghìn: $2\times3+1=7$, hàng chục nghìn: $1\times3=3$.", "Ghép các chữ số từ trái sang phải để đọc kết quả.")],
+          "Tích bằng $37035$.", [{expr:"12345*3",expect:"37035"}]),
+         vd("Tính $86424:4$.",
+          [buoc("Lấy tám chia bốn được hai. Hạ sáu, chia bốn được một, dư hai.", "Bắt đầu chia từ hàng chục nghìn."),
+           buoc("Hạ bốn được hai mươi tư, chia bốn được sáu. Hạ hai, chia bốn được không, dư hai. Hạ bốn được hai mươi tư, chia bốn được sáu.", "Viết cả chữ số không ở thương để giữ đúng giá trị hàng.")],
+          "Thương bằng $21606$.", [{expr:"86424/4",expect:"21606"}])],
+        [{...luyen("Tính $12034\times2$.", "Tích bằng $24068$.", [{expr:"12034*2",expect:"24068"}], "Nhân lần lượt từng chữ số với hai, bắt đầu từ hàng đơn vị."),stars:1},
+         {...luyen("Tính $72515:5$.", "Thương bằng $14503$.", [{expr:"72515/5",expect:"14503"}], "Chia từ trái sang phải và giữ chữ số không ở hàng chục của thương."),stars:2},
+         {...luyen("Ba kho mỗi kho có $12450$ kilôgam gạo. Chia đều toàn bộ gạo cho năm điểm nhận. Mỗi điểm nhận bao nhiêu kilôgam?", "Mỗi điểm nhận $7470$ kilôgam.", [{expr:"3*12450/5",expect:"7470"}], "Tính tổng khối lượng ba kho rồi chia đều cho năm điểm nhận."),stars:3}],
+        {titleEn:"Multiplication and division to 100 000"}),
     ], "Multiplication and division"),
     chuong("mot-phan", "Một phần mấy", [
       bai(
