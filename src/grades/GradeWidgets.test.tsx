@@ -1,6 +1,4 @@
-/// <reference types="node" />
-import { readFileSync } from "node:fs";
-const styles = readFileSync("src/styles.css", "utf8");
+import styles from "../styles.css?raw";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, test } from "vitest";
 import { GradeWidgetView } from "./GradeWidgets.tsx";
@@ -71,7 +69,7 @@ test("area demonstration switches from a triangle to a trapezoid", () => {
   expect(screen.getByText(/6 × 4 ÷ 2 = 12\./)).toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "Hình thang" }));
   expect(screen.getByText(/\(6 \+ 3\) × 4 ÷ 2 = 18\./)).toBeInTheDocument();
-  const points = container.querySelector("polygon")?.getAttribute("points")?.split(" ").map((point) => point.split(",").map(Number) as [number, number]);
+  const points = container.querySelector("polygon")?.getAttribute("points")?.split(" ").map((point) => point.split(",").map(Number));
   expect(points).toHaveLength(4);
   const pointX = (index: number) => Number(points?.[index]?.[0]);
   expect(pointX(2) - pointX(3)).toBeLessThan(pointX(1) - pointX(0));
@@ -165,7 +163,6 @@ test("the square-area diagram uses square dimensions for the (a+b)^2 identity", 
   const outer = container.querySelector("rect.grade-stroke");
   expect(outer?.getAttribute("width")).toBe(outer?.getAttribute("height"));
 });
-
 
 test.each([
   ["symmetry", 11, 68, 3.5],
