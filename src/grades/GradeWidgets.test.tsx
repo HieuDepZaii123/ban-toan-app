@@ -162,3 +162,15 @@ test("the square-area diagram uses square dimensions for the (a+b)^2 identity", 
   const outer = container.querySelector("rect.grade-stroke");
   expect(outer?.getAttribute("width")).toBe(outer?.getAttribute("height"));
 });
+
+ test("quadratic demonstration distinguishes discriminant cases and a zero", () => {
+  render(<GradeWidgetView kind="quadratic" />);
+  expect(screen.getByText("Nghiệm kép")).toBeInTheDocument();
+  fireEvent.change(screen.getByRole("slider", { name: "Hệ số c" }), { target: { value: "1" } });
+  expect(screen.getByText("Vô nghiệm thực")).toBeInTheDocument();
+  fireEvent.change(screen.getByRole("slider", { name: "Hệ số c" }), { target: { value: "-1" } });
+  expect(screen.getByText("Hai nghiệm thực phân biệt")).toBeInTheDocument();
+  expect(screen.getByText("x₁ + x₂ = 0; x₁ × x₂ = -1")).toBeInTheDocument();
+  fireEvent.change(screen.getByRole("slider", { name: "Hệ số a" }), { target: { value: "0" } });
+  expect(screen.getByText("Không phải parabol (a = 0).")).toBeInTheDocument();
+});

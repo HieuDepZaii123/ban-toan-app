@@ -189,16 +189,34 @@ function LinearSlider({ lang }: { lang: Lang }) {
 
 function QuadraticSlider({ lang }: { lang: Lang }) {
   const [a, setA] = useState(1);
-  const points = [-2, -1, 0, 1, 2].map((x) => ({ x, y: a * x * x }));
+  const [b, setB] = useState(0);
+  const [c, setC] = useState(0);
+  const points = Array.from({ length: 41 }, (_, i) => {
+    const x = -2 + i / 10;
+    return { x, y: a * x * x + b * x + c };
+  });
+  const delta = b * b - 4 * a * c;
+  const controls = [
+    { key: "a", value: a, set: setA },
+    { key: "b", value: b, set: setB },
+    { key: "c", value: c, set: setC },
+  ];
   return (
     <div className="grade-widget">
-      <p className="lecture-note">{t(lang, "Đồ thị của y bằng a x bình khi đổi hệ số a.", "The graph of y = ax² as coefficient a changes.")}</p>
-      <Graph points={points} label={t(lang, `Đồ thị y bằng ${a} x bình`, `Graph of y = ${a}x²`)} />
-      <label className="grade-ask">
-        {t(lang, "Hệ số a", "Coefficient a")}
-        <input type="range" min={-2} max={2} step={1} value={a} aria-valuemin={-2} aria-valuemax={2} aria-valuenow={a} onChange={(event) => setA(Number(event.target.value))} />
-      </label>
-      <p>{t(lang, `Tại x bằng 2, y bằng ${a * 4}. Đỉnh vẫn ở gốc tọa độ.`, `At x = 2, y = ${a * 4}. The vertex stays at the origin.`)}</p>
+      <p className="lecture-note">{t(lang, "Đồ thị y = ax² + bx + c.", "Graph of y = ax² + bx + c.")}</p>
+      <Graph points={points} label={t(lang, "Đồ thị hàm số", "Function graph")} />
+      {controls.map(({ key, value, set }) => (
+        <label className="grade-ask" key={key}>
+          {t(lang, "Hệ số " + key, "Coefficient " + key)}
+          <input type="range" min={-2} max={2} step={1} value={value} onChange={(event) => set(Number(event.target.value))} />
+        </label>
+      ))}
+      <p>{t(lang, `Tại x bằng 2, y bằng ${4 * a + 2 * b + c}.`, `At x = 2, y = ${4 * a + 2 * b + c}.`)}</p>
+      {a === 0 ? <p>{t(lang, "Không phải parabol (a = 0).", "Not a parabola (a = 0).")}</p> : <>
+        <p>Δ = {delta}</p>
+        <p>{t(lang, delta < 0 ? "Vô nghiệm thực" : delta === 0 ? "Nghiệm kép" : "Hai nghiệm thực phân biệt", delta < 0 ? "No real roots" : delta === 0 ? "Repeated root" : "Two distinct real roots")}</p>
+        {delta >= 0 && <p>x₁ + x₂ = {-b / a}; x₁ × x₂ = {c / a}</p>}
+      </>}
     </div>
   );
 }
