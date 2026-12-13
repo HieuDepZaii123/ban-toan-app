@@ -467,4 +467,16 @@ export const EXPLAIN_HIGH: Record<string, Explain> = {
     why: R`Viết $P(A\cap B)$ theo hai cách: $P(A\mid B)P(B)$ và $P(B\mid A)P(A)$. Cho hai biểu thức bằng nhau rồi chia cho $P(A)$.`,
     pit: R`Nhầm $P(B\mid A)$ với $P(A\mid B)$. Xác suất dương tính khi có bệnh khác xác suất có bệnh khi dương tính.`,
   },
+  "z-test": {
+    why: R`Trung bình mẫu có phân phối xấp xỉ chuẩn quanh $\mu_0$ với độ lệch $\sigma/\sqrt n$. Chia khoảng lệch cho độ lệch đó thì được $z$ chuẩn hóa, so được với ngưỡng $1,96$ của mức $5\%$.`,
+    pit: R`Dùng $z$ khi chưa biết $\sigma$ và mẫu nhỏ, hoặc quên rằng kiểm định hai phía dùng $\alpha/2$ mỗi đuôi. Mẫu nhỏ phải chuyển sang kiểm định $t$.`,
+  },
+  "t-test": {
+    why: R`Phương sai tổng thể chưa biết nên được thay bằng phương sai mẫu, làm thống kê dao động rộng hơn. Phân phối $t$ với $n-1$ bậc tự do mô tả đúng phần dao động thêm đó.`,
+    pit: R`Tra bảng với bậc tự do sai hoặc dùng ngưỡng $1,96$ cho mẫu nhỏ. Với $df=15$ và mức $5\%$ hai phía, ngưỡng đúng là $2,131$.`,
+  },
+  "f-test": {
+    why: R`Nếu hai tổng thể cùng phương sai thì $s_1^2/s_2^2$ xấp xỉ $1$. Bình phương của một thống kê $t$ cũng chính là một thống kê $F$ có tử và mẫu mỗi bên một bậc tự do.`,
+    pit: R`Đặt phương sai nhỏ ở tử rồi so với bảng một phía, hoặc coi $F$ lớn là bằng chứng hai trung bình khác nhau. $F$ so sánh phương sai, không so sánh trung bình.`,
+  },
 };
