@@ -10,7 +10,7 @@ export type AssessQuestion = {
 };
 
 type AssessBank = {
-  id: "tuduy" | "tonghop" | "hsg";
+  id: "tuduy" | "tonghop" | "hsg" | "dgnl" | "dgtd";
   name: string;
   desc: string;
   questions: AssessQuestion[];
@@ -58,6 +58,44 @@ export const assessBanks: AssessBank[] = [
       { t: "x + 2y + 3z = 14. Giá trị nhỏ nhất của x² + y² + z²?", numeric: 14, steps: ["Cauchy: 14² ≤ 14(x²+y²+z²).", "Min = 14 khi (x,y,z) = (1,2,3)."] },
       { t: "Bao nhiêu số n, 1 ≤ n ≤ 1000, để n² + 1 chia hết cho 5?", numeric: 400, steps: ["n² ≡ 4 (mod 5) khi n ≡ 2 hoặc 3.", "Mỗi 5 số có 2 số.", "1000/5·2 = 400."] },
       { t: "10! có bao nhiêu ước nguyên dương?", numeric: 270, steps: ["10! = 2⁸·3⁴·5²·7.", "9·5·3·2 = 270."] },
+    ],
+  },
+  {
+    id: "dgnl",
+    name: "ĐGNL · Tư duy định lượng",
+    desc: "Mô phỏng phần Tư duy định lượng của kỳ thi Đánh giá năng lực do Đại học Quốc gia tổ chức.",
+    questions: [
+      { t: "Máy A làm xong một công việc trong 6 giờ, máy B làm xong trong 4 giờ. Hai máy cùng làm thì xong trong bao nhiêu giờ?", numeric: 2.4, steps: ["Mỗi giờ A làm 1/6 việc, B làm 1/4 việc.", "Cùng làm: 1/6 + 1/4 = 5/12 việc mỗi giờ.", "Thời gian: 12/5 = 2,4 giờ."] },
+      { t: "Một mặt hàng tăng giá 20% rồi sau đó giảm 20%. So với giá ban đầu, giá mới thay đổi bao nhiêu phần trăm (nhập số dương nếu tăng, số âm nếu giảm)?", numeric: -4, steps: ["Lấy giá gốc 100.", "Tăng 20%: 120.", "Giảm 20% của 120 là 24, còn 96.", "Giảm 4% so với giá gốc."] },
+      { t: "Doanh thu bốn quý của một cửa hàng lần lượt là 120, 150, 180 và 210 triệu đồng. Doanh thu trung bình mỗi quý (triệu đồng)?", numeric: 165, steps: ["Tổng: 120 + 150 + 180 + 210 = 660.", "660/4 = 165 triệu đồng."] },
+      { t: "Dân số một huyện là 1 triệu người, tăng 2% mỗi năm. Sau ít nhất bao nhiêu năm dân số vượt 1,2 triệu?", numeric: 10, steps: ["Cần 1,02ⁿ > 1,2.", "1,02⁹ ≈ 1,195; 1,02¹⁰ ≈ 1,219.", "Vậy cần 10 năm."] },
+      { t: "Tam giác vuông có hai cạnh góc vuông 6 cm và 8 cm. Đường cao ứng với cạnh huyền dài bao nhiêu cm?", numeric: 4.8, steps: ["Cạnh huyền: √(6² + 8²) = 10.", "Diện tích: 6·8/2 = 24 = 10·h/2.", "h = 4,8 cm."] },
+      { t: "Từ các chữ số 1, 2, 3, 4, 5 lập được bao nhiêu số tự nhiên có ba chữ số đôi một khác nhau?", numeric: 60, steps: ["Chọn chữ số hàng trăm: 5 cách.", "Hàng chục: 4 cách; hàng đơn vị: 3 cách.", "5·4·3 = 60."] },
+      { t: "Biết \"nếu trời mưa thì đường ướt\". Quan sát thấy đường không ướt. Kết luận nào đúng?", choices: ["Trời mưa", "Trời không mưa", "Đường sẽ ướt sau đó", "Không kết luận được"], answer: 1, steps: ["Mệnh đề P ⇒ Q tương đương với phản đảo ¬Q ⇒ ¬P.", "¬Q đúng (đường không ướt) nên ¬P đúng.", "Vậy trời không mưa."] },
+      { t: "Số tự nhiên nhỏ nhất có bốn chữ số chia hết cho cả 3, 4 và 5 là bao nhiêu?", numeric: 1020, steps: ["Bội chung nhỏ nhất của 3, 4, 5 là 60.", "Số nhỏ nhất có bốn chữ số chia hết cho 60: ⌈1000/60⌉ = 17.", "17·60 = 1020."] },
+      { t: "Gieo ba đồng xu cân đối. Xác suất có ít nhất hai mặt ngửa?", numeric: 0.5, tol: 0.001, steps: ["Không gian mẫu: 2³ = 8 kết quả đồng khả năng.", "Đúng 2 ngửa: 3 kết quả; đúng 3 ngửa: 1 kết quả.", "(3 + 1)/8 = 0,5."] },
+      { t: "Một cửa hàng bán 200 sản phẩm mỗi tháng. Giá bán 50 nghìn đồng/sản phẩm, chi phí biến đổi 30 nghìn đồng/sản phẩm, chi phí cố định 3 triệu đồng/tháng. Lợi nhuận mỗi tháng (triệu đồng)?", numeric: 1, steps: ["Lãi gộp mỗi sản phẩm: 50 − 30 = 20 nghìn đồng.", "200·20 nghìn = 4 triệu đồng.", "4 − 3 = 1 triệu đồng."] },
+      { t: "Một lớp có 40 học sinh, điểm trung bình 6,5. Nhận thêm 10 học sinh có điểm trung bình 8,0. Điểm trung bình của 50 học sinh?", numeric: 6.8, steps: ["Tổng điểm cũ: 40·6,5 = 260.", "Tổng điểm mới: 10·8 = 80.", "(260 + 80)/50 = 6,8."] },
+      { t: "Sau khi giảm giá 25%, một chiếc áo còn 360 nghìn đồng. Giá ban đầu của áo là bao nhiêu nghìn đồng?", numeric: 480, steps: ["Giá bán = 75% giá gốc.", "Giá gốc = 360 : 0,75 = 480 nghìn đồng."] },
+    ],
+  },
+  {
+    id: "dgtd",
+    name: "ĐGTD · Tư duy toán học",
+    desc: "Mô phỏng phần Tư duy Toán học của kỳ thi Đánh giá tư duy do Đại học Quốc gia tổ chức.",
+    questions: [
+      { t: "Lợi nhuận (triệu đồng) khi bán x sản phẩm là P(x) = −2x² + 120x − 1000. Lợi nhuận lớn nhất là bao nhiêu triệu đồng?", numeric: 800, steps: ["P là parabol quay xuống, đỉnh tại x = −120/(2·(−2)) = 30.", "P(30) = −2·900 + 3600 − 1000 = 800."] },
+      { t: "Dùng 40 m lưới rào ba cạnh của một mảnh vườn hình chữ nhật, cạnh thứ tư là bức tường. Diện tích lớn nhất (m²)?", numeric: 200, steps: ["Gọi chiều rộng w (hai cạnh), chiều dài l: 2w + l = 40.", "S = w(40 − 2w) = −2w² + 40w, đỉnh tại w = 10.", "l = 20, S = 200 m²."] },
+      { t: "Hình nón có bán kính đáy 6 cm và chiều cao 8 cm. Thể tích bằng bao nhiêu π cm³?", numeric: 96, steps: ["V = ⅓πr²h.", "V = ⅓π·36·8 = 96π.", "Hệ số của π là 96."] },
+      { t: "Gửi 200 triệu đồng với lãi kép 8%/năm. Sau 5 năm số tiền nhận được khoảng bao nhiêu triệu đồng (làm tròn 2 chữ số thập phân)?", numeric: 293.87, tol: 0.1, steps: ["Số tiền: 200·1,08⁵.", "1,08⁵ ≈ 1,469328.", "200·1,469328 ≈ 293,87 triệu đồng."] },
+      { t: "Cho f(x) = x³ − 3x² + 2. Giá trị cực tiểu của f là bao nhiêu?", numeric: -2, steps: ["f′(x) = 3x² − 6x = 3x(x − 2).", "f′ đổi dấu từ − sang + tại x = 2 nên đây là điểm cực tiểu.", "f(2) = 8 − 12 + 2 = −2."] },
+      { t: "Nhà máy có hai dây chuyền: A sản xuất 60% sản phẩm với 2% phế phẩm, B sản xuất 40% với 5% phế phẩm. Chọn ngẫu nhiên một sản phẩm thấy là phế phẩm. Xác suất sản phẩm đó do A sản xuất?", numeric: 0.375, tol: 0.001, steps: ["P(phế) = 0,6·0,02 + 0,4·0,05 = 0,012 + 0,02 = 0,032.", "P(A | phế) = 0,012/0,032 = 0,375."] },
+      { t: "Giải phương trình log₂x + log₂(x − 2) = 3. Nghiệm x bằng bao nhiêu?", numeric: 4, steps: ["Điều kiện x > 2.", "log₂[x(x − 2)] = 3 nên x(x − 2) = 8.", "x² − 2x − 8 = 0 ⇒ x = 4 hoặc x = −2.", "Loại x = −2 theo điều kiện, được x = 4."] },
+      { t: "Một rạp có hàng ghế đầu 20 chỗ, mỗi hàng sau nhiều hơn hàng trước 2 chỗ, tất cả 15 hàng. Tổng số ghế?", numeric: 510, steps: ["Cấp số cộng: u₁ = 20, d = 2, n = 15.", "S = n/2·[2u₁ + (n − 1)d] = 7,5·(40 + 28).", "S = 7,5·68 = 510."] },
+      { t: "Với x > 0, giá trị nhỏ nhất của biểu thức x + 4/x là bao nhiêu?", numeric: 4, steps: ["Bất đẳng thức AM–GM: x + 4/x ≥ 2√(x·4/x) = 4.", "Đẳng thức khi x = 2."] },
+      { t: "Hộp có 4 bi đỏ và 6 bi xanh, lấy ra cùng lúc 2 bi. Xác suất cả hai bi đều đỏ là bao nhiêu phần trăm (làm tròn 1 chữ số thập phân)?", numeric: 13.3, tol: 0.06, steps: ["Số cách lấy 2 bi: C(10, 2) = 45.", "Số cách lấy 2 bi đỏ: C(4, 2) = 6.", "6/45 = 2/15 ≈ 13,3%."] },
+      { t: "Một vật chuyển động với quãng đường s(t) = t³ − 6t² + 9t (mét, t tính bằng giây). Vật dừng lại lần đầu tại thời điểm nào (giây)?", numeric: 1, steps: ["v(t) = s′(t) = 3t² − 12t + 9 = 3(t − 1)(t − 3).", "v = 0 tại t = 1 và t = 3.", "Lần đầu là t = 1 giây."] },
+      { t: "Hình trụ có bán kính đáy 3 cm, chiều cao 10 cm. Diện tích toàn phần bằng bao nhiêu π cm²?", numeric: 78, steps: ["S = 2πr² + 2πrh.", "S = 2π·9 + 2π·3·10 = 18π + 60π = 78π.", "Hệ số của π là 78."] },
     ],
   },
 ];
