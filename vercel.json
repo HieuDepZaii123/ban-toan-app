@@ -2,6 +2,8 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
+    { "source": "/dai-hoc", "destination": "/dai-hoc/index.html" },
+    { "source": "/en/dai-hoc", "destination": "/en/dai-hoc/index.html" },
     { "source": "/nang-cap", "destination": "/index.html" },
     { "source": "/chinh-sach", "destination": "/index.html" },
     { "source": "/tai-lieu", "destination": "/index.html" },

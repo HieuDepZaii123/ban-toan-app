@@ -1,0 +1,586 @@
+use super::{Node, Node::*};
+
+pub(super) static LOP08: Node = Object(&[
+    ("grade", Int(8)),
+    ("band", Text("thcs")),
+    ("title", Text("Hằng đẳng thức, phân thức, hàm số bậc nhất, Pythagore, tứ giác và hình chóp đều.")),
+    ("titleEn", Text("Algebraic identities, algebraic fractions, linear functions, Pythagoras, quadrilaterals and regular pyramids.")),
+    ("chapters", List(&[
+        Object(&[
+            ("id", Text("dang-thuc")),
+            ("title", Text("Hằng đẳng thức, phân tích đa thức và phân thức")),
+            ("lessons", List(&[
+                Object(&[
+                    ("id", Text("binh-phuong-tong")),
+                    ("title", Text("Bình phương của tổng và của hiệu")),
+                    ("summary", Text("Với mọi số $a, b$, $(a+b)^2=a^2+2ab+b^2$ và $(a-b)^2=a^2-2ab+b^2$. Hiệu hai bình phương là $a^2-b^2=(a-b)(a+b)$.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Tính $(10+3)^2$ và $(10-3)^2$.")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Ta có $(10+3)^2=100+60+9=169$.")),
+                                    ("why", Text("Ba số hạng là bình phương số thứ nhất, hai lần tích, và bình phương số thứ hai.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Ta có $(10-3)^2=100-60+9=49$.")),
+                                    ("why", Text("Bình phương của hiệu đổi dấu số hạng $2ab$. Kết quả trùng $7^2$.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Hai giá trị lần lượt bằng $169$ và $49$.")),
+                            ("checks", List(&[
+                                Object(&[("expr", Text("(10+3)**2")), ("expect", Text("169"))]),
+                                Object(&[("expr", Text("(10-3)**2")), ("expect", Text("49"))]),
+                            ])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Tính $(8-3)^2$.")),
+                            ("answer", Text("Giá trị bằng $25$.")),
+                            ("checks", List(&[Object(&[("expr", Text("(8-3)**2")), ("expect", Text("25"))])])),
+                            ("why", Text("Khai triển $64-48+9$. Tổng này bằng bình phương của $5$.")),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Tính $17^2-3^2$ bằng $(17-3)(17+3)$.")),
+                            ("answer", Text("Hiệu bằng $280$.")),
+                            ("checks", List(&[Object(&[("expr", Text("(17-3)*(17+3)")), ("expect", Text("280"))])])),
+                            ("why", Text("Hiệu hai bình phương bằng tích của hiệu và tổng. Tích $14$ với $20$ bằng $280$.")),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Tính $(a-b)^2$ khi $a=6$ và $b=1$.")),
+                            ("answer", Text("Giá trị bằng $25$.")),
+                            ("checks", List(&[Object(&[("expr", Text("6**2-2*6*1+1**2")), ("expect", Text("25"))])])),
+                            ("why", Text("Số hạng giữa mang dấu trừ. Phép $36-12+1$ bằng $25$.")),
+                        ]),
+                    ])),
+                    ("titleEn", Text("Square of a sum and of a difference")),
+                    ("figure", Text("area-model")),
+                    ("topicId", Undefined),
+                    ("whyTrue", Undefined),
+                    ("pitfalls", Undefined),
+                    ("dataNote", Undefined),
+                    ("widget", Undefined),
+                ]),
+                Object(&[
+                    ("id", Text("hieu-binh")),
+                    ("title", Text("Lập phương và hiệu, tổng hai lập phương")),
+                    ("summary", Text("Hằng đẳng thức $(a+b)^3=a^3+3a^2b+3ab^2+b^3$ và $(a-b)^3=a^3-3a^2b+3ab^2-b^3$. Ngoài ra $a^3+b^3=(a+b)(a^2-ab+b^2)$ và $a^3-b^3=(a-b)(a^2+ab+b^2)$.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Tính $(2+1)^3$ và $5^3-2^3$.")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Ta có $(2+1)^3=8+3\\cdot 4\\cdot 1+3\\cdot 2\\cdot 1+1=27$.")),
+                                    ("why", Text("Bốn số hạng là lập phương, ba lần bình phương thứ nhất nhân số thứ hai, ba lần số thứ nhất nhân bình phương thứ hai, và lập phương số thứ hai.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Ta có $5^3-2^3=(5-2)(25+10+4)=117$.")),
+                                    ("why", Text("Hiệu hai lập phương tách thành hiệu nhân với tổng bình phương và tích.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Lập phương của tổng bằng $27$ và hiệu hai lập phương bằng $117$.")),
+                            ("checks", List(&[
+                                Object(&[("expr", Text("(2+1)**3")), ("expect", Text("27"))]),
+                                Object(&[("expr", Text("(5-2)*(5**2+5*2+2**2)")), ("expect", Text("117"))]),
+                            ])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Tính $(4-1)^3$.")),
+                            ("answer", Text("Giá trị bằng $27$.")),
+                            ("checks", List(&[Object(&[("expr", Text("(4-1)**3")), ("expect", Text("27"))])])),
+                            ("why", Text("Bình phương của hiệu đổi dấu các số hạng bậc lẻ. Kết quả trùng $3^3$.")),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Tính $3^3+1^3$ bằng $(3+1)(9-3+1)$.")),
+                            ("answer", Text("Tổng hai lập phương bằng $28$.")),
+                            ("checks", List(&[Object(&[("expr", Text("(3+1)*(3**2-3*1+1**2)")), ("expect", Text("28"))])])),
+                            ("why", Text("Tổng hai lập phương bằng tổng nhân với hiệu của hai bình phương và tích.")),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Tính $6^3-3^3$.")),
+                            ("answer", Text("Hiệu bằng $189$.")),
+                            ("checks", List(&[Object(&[("expr", Text("6**3-3**3")), ("expect", Text("189"))])])),
+                            ("why", Text("Có thể tính $216-27$, hoặc $(6-3)(36+18+9)$. Cả hai cách cùng ra $189$.")),
+                        ]),
+                    ])),
+                    ("titleEn", Text("Cubes, and the sum and difference of two cubes")),
+                    ("figure", Undefined),
+                    ("topicId", Undefined),
+                    ("whyTrue", Undefined),
+                    ("pitfalls", Undefined),
+                    ("dataNote", Undefined),
+                    ("widget", Undefined),
+                ]),
+                Object(&[
+                    ("id", Text("phan-tich")),
+                    ("title", Text("Phân tích đa thức thành nhân tử")),
+                    ("summary", Text("Phân tích thành nhân tử là viết đa thức thành tích các đa thức bậc nhỏ hơn. Đặt thừa số chung ra ngoài ngoặc, hoặc dùng hằng đẳng thức, rồi có thể tách tiếp.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Phân tích $x^2-5x+6$ và $2x^2+4x$.")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Tam thức $x^2-5x+6$ bằng $(x-2)(x-3)$.")),
+                                    ("why", Text("Hai số $-2$ và $-3$ có tổng $-5$ và tích $6$. Đây là cách tách thành hai nhân tử bậc nhất.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Đa thức $2x^2+4x$ bằng $2x(x+2)$.")),
+                                    ("why", Text("Thừa số chung của hai số hạng là $2x$. Trong ngoặc còn $x+2$.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Hai phân tích là $(x-2)(x-3)$ và $2x(x+2)$.")),
+                            ("checks", List(&[
+                                Object(&[("expr", Text("factor(x**2-5*x+6)")), ("expect", Text("(x-2)*(x-3)"))]),
+                                Object(&[("expr", Text("factor(2*x**2+4*x)")), ("expect", Text("2*x*(x+2)"))]),
+                            ])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Phân tích $x^2-9$.")),
+                            ("answer", Text("Dạng nhân tử là $(x-3)(x+3)$.")),
+                            ("checks", List(&[Object(&[("expr", Text("factor(x**2-9)")), ("expect", Text("(x-3)*(x+3)"))])])),
+                            ("why", Text("Đây là hiệu hai bình phương. Hai nhân tử là hiệu và tổng của $x$ với $3$.")),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Tính giá trị của $(x-2)(x-3)$ khi $x=4$.")),
+                            ("answer", Text("Giá trị bằng $2$.")),
+                            ("checks", List(&[Object(&[("expr", Text("(4-2)*(4-3)")), ("expect", Text("2"))])])),
+                            ("why", Text("Đa thức đã tách nhân tử thì thay số vào từng nhân tử rồi nhân. Tích $2\\cdot 1$ bằng $2$.")),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Đặt thừa số chung của $6x+9$. Hệ số trong ngoặc của hạng tử không chứa $x$, khi đã đặt $3$, bằng bao nhiêu?")),
+                            ("answer", Text("Hạng tử đó là $3$, và đa thức bằng $3(2x+3)$.")),
+                            ("checks", List(&[Object(&[("expr", Text("factor(6*x+9).subs(x,1)")), ("expect", Text("15"))])])),
+                            ("why", Text("Thừa số chung bằng $3$. Thay $x=1$ vào đa thức gốc được $15$, trùng giá trị của dạng đã phân tích.")),
+                        ]),
+                    ])),
+                    ("titleEn", Text("Factorising polynomials")),
+                    ("figure", Undefined),
+                    ("topicId", Undefined),
+                    ("whyTrue", Undefined),
+                    ("pitfalls", Undefined),
+                    ("dataNote", Undefined),
+                    ("widget", Undefined),
+                ]),
+                Object(&[
+                    ("id", Text("phan-thuc")),
+                    ("title", Text("Phân thức đại số")),
+                    ("summary", Text("Phân thức đại số là thương của hai đa thức, mẫu không phải đa thức không. Rút gọn được khi tử và mẫu có nhân tử chung, và giá trị làm mẫu bằng $0$ bị loại khỏi điều kiện xác định.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Rút gọn $\\frac{x^2-1}{x-1}$ với $x\\neq 1$.")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Tử là $(x-1)(x+1)$.")),
+                                    ("why", Text("Hiệu hai bình phương tách được nhân tử $x-1$, cùng nhân tử với mẫu.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Với $x\\neq 1$, phân thức bằng $x+1$.")),
+                                    ("why", Text("Chia tử và mẫu cho nhân tử chung $x-1$. Điều kiện $x\\neq 1$ giữ nguyên sau khi rút gọn.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Phân thức rút gọn thành $x+1$ khi $x\\neq 1$.")),
+                            ("checks", List(&[Object(&[("expr", Text("simplify((x**2-1)/(x-1))")), ("expect", Text("x+1"))])])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Tính giá trị của phân thức đã rút gọn $x+1$ tại $x=2$.")),
+                            ("answer", Text("Giá trị bằng $3$.")),
+                            ("checks", List(&[Object(&[("expr", Text("(2**2-1)/(2-1)")), ("expect", Text("3"))])])),
+                            ("why", Text("Điểm $x=2$ không làm mẫu bằng $0$. Giá trị của phân thức gốc trùng $2+1$.")),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Rút gọn $\\frac{x^2-4}{x-2}$ với $x\\neq 2$.")),
+                            ("answer", Text("Phân thức bằng $x+2$.")),
+                            ("checks", List(&[Object(&[("expr", Text("simplify((x**2-4)/(x-2))")), ("expect", Text("x+2"))])])),
+                            ("why", Text("Tử có nhân tử $x-2$. Sau khi chia, còn $x+2$, với điều kiện mẫu khác $0$.")),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Tại $x=3$, phân thức $\\frac{x^2-4}{x-2}$ bằng bao nhiêu?")),
+                            ("answer", Text("Giá trị bằng $5$.")),
+                            ("checks", List(&[Object(&[("expr", Text("(3**2-4)/(3-2)")), ("expect", Text("5"))])])),
+                            ("why", Text("Mẫu tại $x=3$ khác $0$. Thay vào dạng rút gọn $x+2$ cũng được $5$.")),
+                        ]),
+                    ])),
+                    ("titleEn", Text("Algebraic fractions")),
+                    ("figure", Undefined),
+                    ("topicId", Undefined),
+                    ("whyTrue", Undefined),
+                    ("pitfalls", Undefined),
+                    ("dataNote", Undefined),
+                    ("widget", Undefined),
+                ]),
+            ])),
+            ("titleEn", Text("Identities, factorising and algebraic fractions")),
+        ]),
+        Object(&[
+            ("id", Text("pt-ham")),
+            ("title", Text("Phương trình bậc nhất và hàm số bậc nhất")),
+            ("lessons", List(&[
+                Object(&[
+                    ("id", Text("pt-bac-nhat")),
+                    ("title", Text("Phương trình bậc nhất một ẩn")),
+                    ("summary", Text("Phương trình $ax+b=0$ với $a\\neq 0$ có nghiệm duy nhất $x=-\\frac{b}{a}$. Nếu $a=0$ thì không dùng công thức này.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Giải $3x-12=0$.")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Hệ số của $x$ bằng $3$, khác $0$.")),
+                                    ("why", Text("Đây là điều kiện để phương trình bậc nhất có đúng một nghiệm.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Nghiệm là $x=4$.")),
+                                    ("why", Text("Chuyển số hạng không chứa $x$ rồi chia cho hệ số của $x$. Thử lại, vế trái bằng $0$.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Nghiệm duy nhất là $x=4$.")),
+                            ("checks", List(&[Object(&[("expr", Text("solve(3*x-12, x)[0]")), ("expect", Text("4"))])])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Giải $2x+8=0$.")),
+                            ("answer", Text("Nghiệm là $x=-4$.")),
+                            ("checks", List(&[Object(&[("expr", Text("solve(2*x+8, x)[0]")), ("expect", Text("-4"))])])),
+                            ("why", Text("Hệ số của $x$ khác $0$. Chia $-8$ cho $2$ được nghiệm âm.")),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Giải $5x=15$.")),
+                            ("answer", Text("Nghiệm là $x=3$.")),
+                            ("checks", List(&[Object(&[("expr", Text("solve(5*x-15, x)[0]")), ("expect", Text("3"))])])),
+                            ("why", Text("Chuyển về $5x-15=0$ rồi chia cho hệ số khác $0$.")),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Giải $4x-8=0$.")),
+                            ("answer", Text("Nghiệm là $x=2$.")),
+                            ("checks", List(&[Object(&[("expr", Text("solve(4*x-8, x)[0]")), ("expect", Text("2"))])])),
+                            ("why", Text("Nghiệm duy nhất là số đối của hạng tử tự do, chia cho hệ số của $x$.")),
+                        ]),
+                    ])),
+                    ("titleEn", Text("Linear equations in one unknown")),
+                    ("figure", Undefined),
+                    ("topicId", Undefined),
+                    ("whyTrue", Undefined),
+                    ("pitfalls", Undefined),
+                    ("dataNote", Undefined),
+                    ("widget", Undefined),
+                ]),
+                Object(&[
+                    ("id", Text("ham-bac-nhat")),
+                    ("title", Text("Hàm số bậc nhất")),
+                    ("summary", Text("Đồ thị của hàm số $y=ax+b$ với $a\\neq 0$ là một đường thẳng. Hệ số $a$ là hệ số góc: khi $x$ tăng $1$ thì $y$ tăng thêm $a$.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Cho $y=2x+1$. Tính $y$ khi $x=3$, và độ tăng của $y$ khi $x$ tăng thêm $1$.")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Thay $x=3$ được $y=2\\cdot 3+1=7$.")),
+                                    ("why", Text("Mỗi giá trị của $x$ cho đúng một giá trị của $y$ trên đường thẳng.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Khi $x$ tăng $1$, $y$ tăng thêm $2$.")),
+                                    ("why", Text("Hệ số góc chính là $a=2$. Đây là mức thay đổi của tung độ trên mỗi đơn vị hoành độ.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Tại $x=3$, tung độ bằng $7$, và hệ số góc bằng $2$.")),
+                            ("checks", List(&[Object(&[("expr", Text("2*3+1")), ("expect", Text("7"))])])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Cho $y=-x+4$. Tính $y$ khi $x=1$.")),
+                            ("answer", Text("Tung độ bằng $3$.")),
+                            ("checks", List(&[Object(&[("expr", Text("-1+4")), ("expect", Text("3"))])])),
+                            ("why", Text("Thay hoành độ vào đúng hàm đã cho. Hệ số góc âm nên đường thẳng đi xuống.")),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Đồ thị của $y=3x-6$ cắt trục hoành tại điểm có hoành độ bao nhiêu?")),
+                            ("answer", Text("Hoành độ giao điểm bằng $2$.")),
+                            ("checks", List(&[Object(&[("expr", Text("solve(3*x-6, x)[0]")), ("expect", Text("2"))])])),
+                            ("why", Text("Giao với trục hoành là điểm có tung độ bằng $0$. Giải phương trình bậc nhất đó.")),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Hai điểm trên đồ thị $y=2x$ có hoành độ $1$ và $4$. Hiệu tung độ bằng bao nhiêu?")),
+                            ("answer", Text("Hiệu tung độ bằng $6$.")),
+                            ("checks", List(&[Object(&[("expr", Text("2*4-2*1")), ("expect", Text("6"))])])),
+                            ("why", Text("Hệ số góc $2$ nhân với hiệu hoành độ $3$ cũng ra hiệu tung độ $6$.")),
+                        ]),
+                    ])),
+                    ("titleEn", Text("Linear functions")),
+                    ("figure", Undefined),
+                    ("topicId", Undefined),
+                    ("whyTrue", Undefined),
+                    ("pitfalls", Undefined),
+                    ("dataNote", Undefined),
+                    ("widget", Undefined),
+                ]),
+            ])),
+            ("titleEn", Text("Linear equations and linear functions")),
+        ]),
+        Object(&[
+            ("id", Text("tam-giac")),
+            ("title", Text("Tam giác đồng dạng và định lí Pythagore")),
+            ("lessons", List(&[
+                Object(&[
+                    ("id", Text("ti-so-dong-dang")),
+                    ("title", Text("Tỉ số đồng dạng")),
+                    ("summary", Text("Hai tam giác đồng dạng có các cạnh tương ứng tỉ lệ. Nếu tỉ số đồng dạng bằng $k$ thì mỗi cạnh của tam giác này bằng $k$ lần cạnh tương ứng của tam giác kia.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Tam giác nhỏ đồng dạng với tam giác lớn theo tỉ số $\\frac{2}{3}$. Cạnh tương ứng của tam giác lớn dài $12$. Cạnh của tam giác nhỏ dài bao nhiêu?")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Cạnh nhỏ bằng $\\frac{2}{3}\\cdot 12$.")),
+                                    ("why", Text("Tỉ số đồng dạng nhân với cạnh của tam giác lấy làm gốc so sánh.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Kết quả bằng $8$.")),
+                                    ("why", Text("Rút gọn $\\frac{2}{3}$ nhân $12$ được $8$. Đơn vị đo theo đề không đổi.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Cạnh của tam giác nhỏ dài $8$.")),
+                            ("checks", List(&[Object(&[("expr", Text("Rational(2,3)*12")), ("expect", Text("8"))])])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Tỉ số đồng dạng bằng $3$. Cạnh gốc dài $5$. Cạnh tương ứng bằng bao nhiêu?")),
+                            ("answer", Text("Cạnh tương ứng dài $15$.")),
+                            ("checks", List(&[Object(&[("expr", Text("3*5")), ("expect", Text("15"))])])),
+                            ("why", Text("Nhân tỉ số đồng dạng với cạnh gốc. Cạnh ảnh dài gấp ba cạnh gốc.")),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Hai đoạn $4$ và $10$ có tỉ số bằng bao nhiêu?")),
+                            ("answer", Text("Tỉ số bằng $\\frac{2}{5}$.")),
+                            ("checks", List(&[Object(&[("expr", Text("Rational(4,10)")), ("expect", Text("Rational(2,5)"))])])),
+                            ("why", Text("Chia độ dài đoạn nhỏ cho đoạn lớn rồi rút gọn. Ước chung của $4$ và $10$ là $2$.")),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Trong tam giác $ABC$, đường thẳng song song với $BC$ cắt $AB$ và $AC$. Đường này chia mỗi cạnh kể từ đỉnh $A$ theo tỉ số $\\frac{1}{2}$, và $BC=18$. Đoạn nằm giữa hai giao điểm dài bao nhiêu?")),
+                            ("answer", Text("Đoạn đó dài $9$.")),
+                            ("checks", List(&[Object(&[("expr", Text("18*Rational(1,2)")), ("expect", Text("9"))])])),
+                            ("why", Text("Định lí Thales cần điều kiện đường thẳng song song với cạnh thứ ba. Khi ấy đoạn chắn bằng nửa cạnh $BC$.")),
+                        ]),
+                    ])),
+                    ("titleEn", Text("Similarity ratio")),
+                    ("figure", Text("triangle")),
+                    ("topicId", Undefined),
+                    ("whyTrue", Undefined),
+                    ("pitfalls", Undefined),
+                    ("dataNote", Undefined),
+                    ("widget", Undefined),
+                ]),
+                Object(&[
+                    ("id", Text("pitago")),
+                    ("title", Text("Định lí Pythagore")),
+                    ("summary", Text("Trong tam giác vuông, bình phương cạnh huyền bằng tổng bình phương hai cạnh góc vuông. Cạnh huyền là cạnh đối diện góc vuông. Căn lấy khi tìm độ dài là căn không âm.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Tam giác vuông có hai cạnh góc vuông $3$ và $4$. Tính cạnh huyền.")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Tổng hai bình phương bằng $9+16=25$.")),
+                                    ("why", Text("Định lí Pythagore cộng bình phương hai cạnh góc vuông, chưa lấy căn.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Cạnh huyền bằng $\\sqrt{25}=5$.")),
+                                    ("why", Text("Độ dài là căn không âm của tổng vừa tính. Bộ $3, 4, 5$ là một tam giác vuông.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Cạnh huyền bằng $5$.")),
+                            ("checks", List(&[Object(&[("expr", Text("sqrt(3**2+4**2)")), ("expect", Text("5"))])])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Cạnh huyền bằng $13$, một cạnh góc vuông bằng $5$. Cạnh góc vuông còn lại bằng bao nhiêu?")),
+                            ("answer", Text("Cạnh còn lại bằng $12$.")),
+                            ("checks", List(&[Object(&[("expr", Text("sqrt(13**2-5**2)")), ("expect", Text("12"))])])),
+                            ("why", Text("Từ định lí Pythagore, bình phương cạnh còn lại bằng hiệu hai bình phương. Căn không âm bằng $12$.")),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Tam giác vuông cân có cạnh góc vuông $1$. Cạnh huyền bằng bao nhiêu?")),
+                            ("answer", Text("Cạnh huyền bằng $\\sqrt{2}$.")),
+                            ("checks", List(&[Object(&[("expr", Text("sqrt(1**2+1**2)")), ("expect", Text("sqrt(2)"))])])),
+                            ("why", Text("Hai cạnh góc vuông bằng nhau. Tổng hai bình phương bằng $2$, căn không âm là $\\sqrt{2}$.")),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Kiểm tra bộ độ dài $6, 8, 10$ có phải tam giác vuông không.")),
+                            ("answer", Text("Có, vì $6^2+8^2=10^2$.")),
+                            ("checks", List(&[Object(&[("expr", Text("6**2+8**2-10**2")), ("expect", Text("0"))])])),
+                            ("why", Text("Đảo định lí Pythagore: nếu bình phương một cạnh bằng tổng bình phương hai cạnh kia thì tam giác vuông tại góc giữa hai cạnh đó.")),
+                        ]),
+                    ])),
+                    ("titleEn", Text("Pythagoras' theorem")),
+                    ("figure", Text("pythagorean")),
+                    ("topicId", Undefined),
+                    ("whyTrue", Undefined),
+                    ("pitfalls", Undefined),
+                    ("dataNote", Undefined),
+                    ("widget", Undefined),
+                ]),
+            ])),
+            ("titleEn", Text("Similar triangles and Pythagoras' theorem")),
+        ]),
+        Object(&[
+            ("id", Text("tu-giac")),
+            ("title", Text("Tứ giác và hình chóp đều")),
+            ("lessons", List(&[
+                Object(&[
+                    ("id", Text("binh-hanh")),
+                    ("title", Text("Hình bình hành và hình chữ nhật")),
+                    ("summary", Text("Hình bình hành có các cặp cạnh đối song song và bằng nhau. Diện tích bằng đáy nhân chiều cao tương ứng. Hình chữ nhật là hình bình hành có một góc vuông, diện tích bằng dài nhân rộng.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Hình bình hành có đáy $6$ và chiều cao tương ứng $4$. Tính diện tích. Hình chữ nhật dài $6$ và rộng $4$ thì diện tích bằng bao nhiêu?")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Diện tích hình bình hành bằng $6\\cdot 4=24$.")),
+                                    ("why", Text("Chiều cao phải vuông góc với đường chứa đáy đã chọn. Nhân đúng cặp đáy và cao đó.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Diện tích hình chữ nhật cùng số đo cũng bằng $24$.")),
+                                    ("why", Text("Hình chữ nhật dùng dài nhân rộng. Ở đây hai phép nhân cùng ra $24$.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Cả hai diện tích đều bằng $24$.")),
+                            ("checks", List(&[Object(&[("expr", Text("6*4")), ("expect", Text("24"))])])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Hình thoi có hai đường chéo $6$ và $8$. Diện tích bằng nửa tích hai đường chéo. Tính diện tích.")),
+                            ("answer", Text("Diện tích bằng $24$.")),
+                            ("checks", List(&[Object(&[("expr", Text("Rational(1,2)*6*8")), ("expect", Text("24"))])])),
+                            ("why", Text("Hình thoi là một hình bình hành đặc biệt. Công thức đường chéo lấy một nửa tích hai đường chéo.")),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Hình chữ nhật dài $7$ và rộng $3$ có diện tích bằng bao nhiêu?")),
+                            ("answer", Text("Diện tích bằng $21$.")),
+                            ("checks", List(&[Object(&[("expr", Text("7*3")), ("expect", Text("21"))])])),
+                            ("why", Text("Diện tích hình chữ nhật là tích chiều dài với chiều rộng.")),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Hình vuông cạnh $5$ có chu vi bằng bao nhiêu?")),
+                            ("answer", Text("Chu vi bằng $20$.")),
+                            ("checks", List(&[Object(&[("expr", Text("4*5")), ("expect", Text("20"))])])),
+                            ("why", Text("Hình vuông có bốn cạnh bằng nhau. Chu vi bằng bốn lần một cạnh.")),
+                        ]),
+                    ])),
+                    ("titleEn", Text("Parallelograms and rectangles")),
+                    ("figure", Text("rect")),
+                    ("topicId", Undefined),
+                    ("whyTrue", Undefined),
+                    ("pitfalls", Undefined),
+                    ("dataNote", Undefined),
+                    ("widget", Undefined),
+                ]),
+                Object(&[
+                    ("id", Text("chop-deu")),
+                    ("title", Text("Hình chóp đều")),
+                    ("summary", Text("Hình chóp đều có đáy là đa giác đều và chân đường cao trùng với tâm của đáy. Thể tích bằng $\\frac{1}{3}$ diện tích đáy nhân chiều cao.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Hình chóp đều có đáy hình vuông cạnh $6$ và chiều cao $4$. Tính thể tích.")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Diện tích đáy bằng $6\\cdot 6=36$.")),
+                                    ("why", Text("Đáy là hình vuông, một đa giác đều. Chân đường cao là tâm của hình vuông đó.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Thể tích bằng $\\frac{1}{3}\\cdot 36\\cdot 4=48$.")),
+                                    ("why", Text("Công thức hình chóp lấy một phần ba tích diện tích đáy với chiều cao.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Thể tích bằng $48$.")),
+                            ("checks", List(&[Object(&[("expr", Text("Rational(1,3)*6*6*4")), ("expect", Text("48"))])])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Hình chóp đều đáy vuông cạnh $4$, chiều cao $3$. Thể tích bằng bao nhiêu?")),
+                            ("answer", Text("Thể tích bằng $16$.")),
+                            ("checks", List(&[Object(&[("expr", Text("Rational(1,3)*4*4*3")), ("expect", Text("16"))])])),
+                            ("why", Text("Diện tích đáy bằng $16$. Một phần ba của $16\\cdot 3$ bằng $16$.")),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Đáy là tam giác đều có diện tích $12$, chiều cao chóp bằng $5$. Thể tích bằng bao nhiêu?")),
+                            ("answer", Text("Thể tích bằng $20$.")),
+                            ("checks", List(&[Object(&[("expr", Text("Rational(1,3)*12*5")), ("expect", Text("20"))])])),
+                            ("why", Text("Đáy đa giác đều. Thể tích vẫn là một phần ba tích diện tích đáy với chiều cao.")),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Nếu thể tích hình chóp đều bằng $48$ và diện tích đáy bằng $36$, chiều cao bằng bao nhiêu?")),
+                            ("answer", Text("Chiều cao bằng $4$.")),
+                            ("checks", List(&[Object(&[("expr", Text("solve(Rational(1,3)*36*h-48, h)[0]")), ("expect", Text("4"))])])),
+                            ("why", Text("Từ công thức thể tích, nhân $3$ rồi chia cho diện tích đáy khác $0$ để tìm chiều cao.")),
+                        ]),
+                    ])),
+                    ("titleEn", Text("Regular pyramids")),
+                    ("figure", Text("pyramid")),
+                    ("topicId", Undefined),
+                    ("whyTrue", Undefined),
+                    ("pitfalls", Undefined),
+                    ("dataNote", Undefined),
+                    ("widget", Undefined),
+                ]),
+                Object(&[
+                    ("id", Text("chop-tu-giac-deu")),
+                    ("title", Text("Diện tích xung quanh hình chóp đều")),
+                    ("summary", Text("Mặt bên của hình chóp đều là các tam giác cân bằng nhau có chiều cao gọi là trung đoạn $d$. Diện tích xung quanh bằng nửa chu vi đáy nhân với trung đoạn.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Hình chóp tứ giác đều có cạnh đáy $6$ và trung đoạn $5$. Tính diện tích xung quanh.")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Chu vi đáy hình vuông bằng $4\\cdot 6=24$.")),
+                                    ("why", Text("Đáy là hình vuông cạnh $6$ nên chu vi bằng bốn lần độ dài cạnh.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Diện tích xung quanh bằng $\\frac{1}{2}\\cdot 24\\cdot 5=60$.")),
+                                    ("why", Text("Lấy nửa chu vi đáy nhân với trung đoạn $5$ của mặt bên.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Diện tích xung quanh bằng $60$.")),
+                            ("checks", List(&[Object(&[("expr", Text("Rational(1,2)*(4*6)*5")), ("expect", Text("60"))])])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Hình chóp tam giác đều có cạnh đáy $4$ và trung đoạn $6$. Diện tích xung quanh bằng bao nhiêu?")),
+                            ("answer", Text("Diện tích xung quanh bằng $36$.")),
+                            ("checks", List(&[Object(&[("expr", Text("Rational(1,2)*(3*4)*6")), ("expect", Text("36"))])])),
+                            ("why", Text("Chu vi đáy tam giác đều là $3\\cdot 4=12$, lấy nửa chu vi nhân trung đoạn $6$.")),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Hình chóp tứ giác đều có chu vi đáy $20$ và trung đoạn $7$. Diện tích xung quanh bằng bao nhiêu?")),
+                            ("answer", Text("Diện tích xung quanh bằng $70$.")),
+                            ("checks", List(&[Object(&[("expr", Text("Rational(1,2)*20*7")), ("expect", Text("70"))])])),
+                            ("why", Text("Nửa chu vi đáy bằng $10$, nhân trung đoạn $7$ được $70$.")),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Hình chóp tứ giác đều cạnh đáy $6$ có diện tích xung quanh $48$. Trung đoạn bằng bao nhiêu?")),
+                            ("answer", Text("Trung đoạn bằng $4$.")),
+                            ("checks", List(&[Object(&[("expr", Text("48/(Rational(1,2)*4*6)")), ("expect", Text("4"))])])),
+                            ("why", Text("Chia diện tích xung quanh cho nửa chu vi đáy bằng $12$ để tìm trung đoạn.")),
+                        ]),
+                    ])),
+                    ("titleEn", Text("Lateral area of regular pyramids")),
+                    ("figure", Text("pyramid")),
+                    ("topicId", Undefined),
+                    ("whyTrue", Undefined),
+                    ("pitfalls", Undefined),
+                    ("dataNote", Undefined),
+                    ("widget", Undefined),
+                ]),
+            ])),
+            ("titleEn", Text("Quadrilaterals and regular pyramids")),
+        ]),
+    ])),
+]);

@@ -1,308 +1,1039 @@
+// Generated from content-rust/src/library. Run npm run content:generate.
 import type { GradeBook } from "./types.ts";
-import { bai, buoc, chuong, luyen, vd } from "./types.ts";
-
-const R = String.raw;
 
 export const lop07: GradeBook = {
-  grade: 7,
-  band: "thcs",
-  title: "Số hữu tỉ, tỉ lệ thuận, đa thức một biến và tam giác bằng nhau.",
-  titleEn: "Rational numbers, direct proportion, polynomials in one variable and congruent triangles.",
-  chapters: [
-    chuong("huu-ti", "Số hữu tỉ và số thực", [
-      bai(
-        "huu-ti-bai",
-        "Phép tính với số hữu tỉ",
-        R`Số hữu tỉ viết được thành phân số có tử và mẫu nguyên, mẫu khác $0$. Các quy tắc dấu của số nguyên vẫn dùng khi nhân và cộng.`,
-        [vd(
-          R`Tính $\left(-\frac{1}{2}\right)+\frac{3}{4}$ và $\left(-\frac{2}{5}\right)\cdot\left(-\frac{5}{2}\right)$.`,
-          [
-            buoc(R`Tổng bằng $-\frac{2}{4}+\frac{3}{4}=\frac{1}{4}$.`, "Quy đồng mẫu $4$ rồi cộng tử. Tử $-2+3$ bằng $1$."),
-            buoc(R`Tích bằng $1$.`, "Hai số âm nhân với nhau ra số dương, và các thừa số $2$ cùng $5$ được rút gọn hết."),
+  "grade": 7,
+  "band": "thcs",
+  "title": "Số hữu tỉ, tỉ lệ thuận, đa thức một biến và tam giác bằng nhau.",
+  "titleEn": "Rational numbers, direct proportion, polynomials in one variable and congruent triangles.",
+  "chapters": [
+    {
+      "id": "huu-ti",
+      "title": "Số hữu tỉ và số thực",
+      "lessons": [
+        {
+          "id": "huu-ti-bai",
+          "title": "Phép tính với số hữu tỉ",
+          "summary": "Số hữu tỉ viết được thành phân số có tử và mẫu nguyên, mẫu khác $0$. Các quy tắc dấu của số nguyên vẫn dùng khi nhân và cộng.",
+          "examples": [
+            {
+              "prompt": "Tính $\\left(-\\frac{1}{2}\\right)+\\frac{3}{4}$ và $\\left(-\\frac{2}{5}\\right)\\cdot\\left(-\\frac{5}{2}\\right)$.",
+              "steps": [
+                {
+                  "claim": "Tổng bằng $-\\frac{2}{4}+\\frac{3}{4}=\\frac{1}{4}$.",
+                  "why": "Quy đồng mẫu $4$ rồi cộng tử. Tử $-2+3$ bằng $1$."
+                },
+                {
+                  "claim": "Tích bằng $1$.",
+                  "why": "Hai số âm nhân với nhau ra số dương, và các thừa số $2$ cùng $5$ được rút gọn hết."
+                }
+              ],
+              "ket": "Tổng bằng $\\frac{1}{4}$ và tích bằng $1$.",
+              "checks": [
+                {
+                  "expr": "Rational(-1,2)+Rational(3,4)",
+                  "expect": "Rational(1,4)"
+                },
+                {
+                  "expr": "Rational(-2,5)*Rational(-5,2)",
+                  "expect": "1"
+                }
+              ]
+            }
           ],
-          R`Tổng bằng $\frac{1}{4}$ và tích bằng $1$.`,
-          [
-            { expr: "Rational(-1,2)+Rational(3,4)", expect: "Rational(1,4)" },
-            { expr: "Rational(-2,5)*Rational(-5,2)", expect: "1" },
+          "drills": [
+            {
+              "prompt": "Tính $\\frac{5}{6}-\\frac{1}{6}$.",
+              "answer": "Hiệu bằng $\\frac{2}{3}$.",
+              "checks": [
+                {
+                  "expr": "Rational(5,6)-Rational(1,6)",
+                  "expect": "Rational(2,3)"
+                }
+              ],
+              "why": "Cùng mẫu thì trừ tử. Hiệu $\\frac{4}{6}$ rút gọn thành $\\frac{2}{3}$."
+            },
+            {
+              "prompt": "Tính $\\left(-\\frac{3}{4}\\right)\\cdot\\frac{2}{3}$.",
+              "answer": "Tích bằng $-\\frac{1}{2}$.",
+              "checks": [
+                {
+                  "expr": "Rational(-3,4)*Rational(2,3)",
+                  "expect": "Rational(-1,2)"
+                }
+              ],
+              "why": "Hai thừa số khác dấu nên tích âm. Rút gọn $3$ và $2$ được $\\frac{1}{2}$."
+            },
+            {
+              "prompt": "Tính $\\frac{7}{2}+\\left(-\\frac{1}{2}\\right)$.",
+              "answer": "Tổng bằng $3$.",
+              "checks": [
+                {
+                  "expr": "Rational(7,2)+Rational(-1,2)",
+                  "expect": "3"
+                }
+              ],
+              "why": "Cùng mẫu, cộng tử $7+(-1)$ được $6$. Phân số $\\frac{6}{2}$ bằng $3$."
+            }
           ],
-        )],
-        [
-          luyen(R`Tính $\frac{5}{6}-\frac{1}{6}$.`, R`Hiệu bằng $\frac{2}{3}$.`, [{ expr: "Rational(5,6)-Rational(1,6)", expect: "Rational(2,3)" }], "Cùng mẫu thì trừ tử. Hiệu $\\frac{4}{6}$ rút gọn thành $\\frac{2}{3}$."),
-          luyen(R`Tính $\left(-\frac{3}{4}\right)\cdot\frac{2}{3}$.`, R`Tích bằng $-\frac{1}{2}$.`, [{ expr: "Rational(-3,4)*Rational(2,3)", expect: "Rational(-1,2)" }], "Hai thừa số khác dấu nên tích âm. Rút gọn $3$ và $2$ được $\\frac{1}{2}$."),
-          luyen(R`Tính $\frac{7}{2}+\left(-\frac{1}{2}\right)$.`, R`Tổng bằng $3$.`, [{ expr: "Rational(7,2)+Rational(-1,2)", expect: "3" }], "Cùng mẫu, cộng tử $7+(-1)$ được $6$. Phân số $\\frac{6}{2}$ bằng $3$."),
-        ],
-        { titleEn: "Operations with rational numbers" },
-      ),
-      bai(
-        "so-thuc",
-        "Số thực và căn bậc hai số học",
-        R`Mỗi số hữu tỉ là một số thực. Căn bậc hai số học của một số không âm là số thực không âm có bình phương bằng số đó. Căn của một số chính phương là một số nguyên.`,
-        [vd(
-          R`Tính $\sqrt{16}$ và $\left(\sqrt{2}\right)^2$.`,
-          [
-            buoc(R`Căn bậc hai số học của $16$ bằng $4$.`, "Bình phương của $4$ bằng $16$ và $4$ không âm. Đây là số hữu tỉ."),
-            buoc(R`Bình phương của $\sqrt{2}$ bằng $2$.`, "Theo định nghĩa, bình phương của căn bậc hai số học trả lại đúng số trong căn."),
+          "titleEn": "Operations with rational numbers",
+          "figure": undefined,
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "so-thuc",
+          "title": "Số thực và căn bậc hai số học",
+          "summary": "Mỗi số hữu tỉ là một số thực. Căn bậc hai số học của một số không âm là số thực không âm có bình phương bằng số đó. Căn của một số chính phương là một số nguyên.",
+          "examples": [
+            {
+              "prompt": "Tính $\\sqrt{16}$ và $\\left(\\sqrt{2}\\right)^2$.",
+              "steps": [
+                {
+                  "claim": "Căn bậc hai số học của $16$ bằng $4$.",
+                  "why": "Bình phương của $4$ bằng $16$ và $4$ không âm. Đây là số hữu tỉ."
+                },
+                {
+                  "claim": "Bình phương của $\\sqrt{2}$ bằng $2$.",
+                  "why": "Theo định nghĩa, bình phương của căn bậc hai số học trả lại đúng số trong căn."
+                }
+              ],
+              "ket": "Căn của $16$ bằng $4$ và bình phương của $\\sqrt{2}$ bằng $2$.",
+              "checks": [
+                {
+                  "expr": "sqrt(16)",
+                  "expect": "4"
+                },
+                {
+                  "expr": "sqrt(2)**2",
+                  "expect": "2"
+                }
+              ]
+            }
           ],
-          R`Căn của $16$ bằng $4$ và bình phương của $\sqrt{2}$ bằng $2$.`,
-          [{ expr: "sqrt(16)", expect: "4" }, { expr: "sqrt(2)**2", expect: "2" }],
-        )],
-        [
-          luyen(R`Tính $\sqrt{36}$.`, R`Căn bậc hai số học bằng $6$.`, [{ expr: "sqrt(36)", expect: "6" }], "Bình phương của $6$ bằng $36$ và $6$ không âm, nên đúng là căn số học."),
-          luyen(R`Tính $\sqrt{9}+\sqrt{4}$.`, R`Tổng bằng $5$.`, [{ expr: "sqrt(9)+sqrt(4)", expect: "5" }], "Mỗi căn của số chính phương là một số nguyên. Cộng $3$ với $2$ được $5$."),
-          luyen(R`Số $-\sqrt{4}$ có phải căn bậc hai số học của $4$ không?`, R`Không. Căn số học bằng $2$, còn $-\sqrt{4}$ bằng $-2$.`, [{ expr: "-sqrt(4)", expect: "-2" }], "Căn bậc hai số học được quy ước không âm. Số âm có bình phương bằng $4$ nhưng không phải căn số học."),
-        ],
-        { titleEn: "Real numbers and square roots" },
-      ),
-    ], "Rational and real numbers"),
-    chuong("ti-le", "Tỉ lệ thức và đại lượng tỉ lệ", [
-      bai(
-        "ti-le-thuc",
-        "Tính chất cơ bản của tỉ lệ thức",
-        R`Tỉ lệ thức $\frac{a}{b}=\frac{c}{d}$ với $b,d\neq 0$ tương đương $ad=bc$. Từ một tích đã biết và một thừa số khác $0$, tìm được thừa số còn lại.`,
-        [vd(
-          R`Cho $\frac{2}{3}=\frac{x}{12}$. Tìm $x$.`,
-          [
-            buoc(R`Tích chéo cho $3x=2\cdot 12=24$.`, "Hai tích chéo của một tỉ lệ thức bằng nhau. Đây là điều kiện cần và đủ khi các mẫu khác $0$."),
-            buoc(R`Vì $3\neq 0$, ta được $x=8$.`, "Chia cả hai vế cho $3$. Thử lại: $\\frac{2}{3}$ và $\\frac{8}{12}$ cùng bằng một số sau khi rút gọn."),
+          "drills": [
+            {
+              "prompt": "Tính $\\sqrt{36}$.",
+              "answer": "Căn bậc hai số học bằng $6$.",
+              "checks": [
+                {
+                  "expr": "sqrt(36)",
+                  "expect": "6"
+                }
+              ],
+              "why": "Bình phương của $6$ bằng $36$ và $6$ không âm, nên đúng là căn số học."
+            },
+            {
+              "prompt": "Tính $\\sqrt{9}+\\sqrt{4}$.",
+              "answer": "Tổng bằng $5$.",
+              "checks": [
+                {
+                  "expr": "sqrt(9)+sqrt(4)",
+                  "expect": "5"
+                }
+              ],
+              "why": "Mỗi căn của số chính phương là một số nguyên. Cộng $3$ với $2$ được $5$."
+            },
+            {
+              "prompt": "Số $-\\sqrt{4}$ có phải căn bậc hai số học của $4$ không?",
+              "answer": "Không. Căn số học bằng $2$, còn $-\\sqrt{4}$ bằng $-2$.",
+              "checks": [
+                {
+                  "expr": "-sqrt(4)",
+                  "expect": "-2"
+                }
+              ],
+              "why": "Căn bậc hai số học được quy ước không âm. Số âm có bình phương bằng $4$ nhưng không phải căn số học."
+            }
           ],
-          R`Giá trị $x$ bằng $8$.`,
-          [{ expr: "solve(3*x-24, x)[0]", expect: "8" }],
-        )],
-        [
-          luyen(R`Cho $\frac{4}{5}=\frac{y}{20}$. Tìm $y$.`, R`Giá trị $y$ bằng $16$.`, [{ expr: "solve(5*y-80, y)[0]", expect: "16" }], "Tích chéo cho $5y=80$. Hệ số của $y$ khác $0$ nên chia được."),
-          luyen(R`Nếu $ab=24$ và $a=6$, tìm $b$.`, R`Giá trị $b$ bằng $4$.`, [{ expr: "solve(6*b-24, b)[0]", expect: "4" }], "Từ tích hai thừa số, chia cho thừa số khác $0$ để tìm thừa số còn lại."),
-          luyen(R`Cho $\frac{3}{x}=\frac{1}{4}$ với $x\neq 0$. Tìm $x$.`, R`Giá trị $x$ bằng $12$.`, [{ expr: "solve(x-12, x)[0]", expect: "12" }], "Tích chéo cho $x=12$. Thử lại, cả hai vế của tỉ lệ thức bằng $\\frac{1}{4}$."),
-        ],
-        { titleEn: "Basic properties of proportions" },
-      ),
-      bai(
-        "dai-luong-ti-le",
-        "Đại lượng tỉ lệ thuận và tỉ lệ nghịch",
-        R`Hai đại lượng tỉ lệ thuận khi thương của chúng không đổi. Hai đại lượng tỉ lệ nghịch khi tích của chúng không đổi. Biết một cặp giá trị thì tìm được cặp còn lại.`,
-        [vd(
-          R`Một xe đi đều $60$ kilômét trong $2$ giờ. Hỏi trong $3$ giờ xe đi bao nhiêu kilômét? Sáu người làm xong một việc trong $4$ ngày. Tám người làm việc đó trong bao nhiêu ngày, nếu năng suất mỗi người như nhau?`,
-          [
-            buoc(R`Quãng đường tỉ lệ thuận với thời gian, nên trong $3$ giờ xe đi $\frac{60}{2}\cdot 3=90$ kilômét.`, "Thương quãng đường chia cho thời gian là vận tốc, không đổi khi xe đi đều."),
-            buoc(R`Số người tỉ lệ nghịch với số ngày, nên tám người làm trong $\frac{6\cdot 4}{8}=3$ ngày.`, "Tích số người với số ngày không đổi khi khối lượng việc và năng suất mỗi người không đổi."),
+          "titleEn": "Real numbers and square roots",
+          "figure": undefined,
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        }
+      ],
+      "titleEn": "Rational and real numbers"
+    },
+    {
+      "id": "ti-le",
+      "title": "Tỉ lệ thức và đại lượng tỉ lệ",
+      "lessons": [
+        {
+          "id": "ti-le-thuc",
+          "title": "Tính chất cơ bản của tỉ lệ thức",
+          "summary": "Tỉ lệ thức $\\frac{a}{b}=\\frac{c}{d}$ với $b,d\\neq 0$ tương đương $ad=bc$. Từ một tích đã biết và một thừa số khác $0$, tìm được thừa số còn lại.",
+          "examples": [
+            {
+              "prompt": "Cho $\\frac{2}{3}=\\frac{x}{12}$. Tìm $x$.",
+              "steps": [
+                {
+                  "claim": "Tích chéo cho $3x=2\\cdot 12=24$.",
+                  "why": "Hai tích chéo của một tỉ lệ thức bằng nhau. Đây là điều kiện cần và đủ khi các mẫu khác $0$."
+                },
+                {
+                  "claim": "Vì $3\\neq 0$, ta được $x=8$.",
+                  "why": "Chia cả hai vế cho $3$. Thử lại: $\\frac{2}{3}$ và $\\frac{8}{12}$ cùng bằng một số sau khi rút gọn."
+                }
+              ],
+              "ket": "Giá trị $x$ bằng $8$.",
+              "checks": [
+                {
+                  "expr": "solve(3*x-24, x)[0]",
+                  "expect": "8"
+                }
+              ]
+            }
           ],
-          R`Xe đi $90$ kilômét, và tám người làm trong $3$ ngày.`,
-          [{ expr: "60/2*3", expect: "90" }, { expr: "6*4/8", expect: "3" }],
-        )],
-        [
-          luyen(R`Một vòi chảy đều được $15$ lít trong $5$ phút. Trong $8$ phút vòi chảy được bao nhiêu lít?`, R`Vòi chảy được $24$ lít.`, [{ expr: "15/5*8", expect: "24" }], "Lượng nước tỉ lệ thuận với thời gian. Lưu lượng $3$ lít mỗi phút nhân với $8$ phút."),
-          luyen(R`Bốn máy làm xong một lô hàng trong $6$ giờ. Ba máy cùng năng suất làm trong bao nhiêu giờ?`, R`Ba máy làm trong $8$ giờ.`, [{ expr: "4*6/3", expect: "8" }], "Số máy tỉ lệ nghịch với số giờ. Tích $4\\cdot 6$ giữ nguyên, rồi chia cho $3$."),
-          luyen(R`Giá trị $y$ tỉ lệ thuận với $x$ và $y=12$ khi $x=3$. Tìm $y$ khi $x=5$.`, R`Giá trị $y$ bằng $20$.`, [{ expr: "12/3*5", expect: "20" }], "Thương $y$ chia cho $x$ bằng $4$, không đổi. Nhân $4$ với $5$ được $20$."),
-        ],
-        { titleEn: "Direct and inverse proportion", figure: "proportion" },
-      ),
-    ], "Proportions and proportional quantities"),
-    chuong("dai-so", "Biểu thức đại số và đa thức một biến", [
-      bai(
-        "gia-tri-bt",
-        "Giá trị của biểu thức",
-        R`Thay số vào mỗi chữ rồi tính theo đúng thứ tự phép tính. Hai chữ khác nhau có thể nhận hai giá trị khác nhau.`,
-        [vd(
-          R`Tính giá trị của $2x+3$ khi $x=4$.`,
-          [
-            buoc(R`Thay $x=4$ được $2\cdot 4+3$.`, "Mỗi chỗ có chữ $x$ đều nhận cùng giá trị $4$."),
-            buoc(R`Nhân trước rồi cộng: $8+3=11$.`, "Thứ tự nhân trước cộng sau vẫn giữ khi đã thay số."),
+          "drills": [
+            {
+              "prompt": "Cho $\\frac{4}{5}=\\frac{y}{20}$. Tìm $y$.",
+              "answer": "Giá trị $y$ bằng $16$.",
+              "checks": [
+                {
+                  "expr": "solve(5*y-80, y)[0]",
+                  "expect": "16"
+                }
+              ],
+              "why": "Tích chéo cho $5y=80$. Hệ số của $y$ khác $0$ nên chia được."
+            },
+            {
+              "prompt": "Nếu $ab=24$ và $a=6$, tìm $b$.",
+              "answer": "Giá trị $b$ bằng $4$.",
+              "checks": [
+                {
+                  "expr": "solve(6*b-24, b)[0]",
+                  "expect": "4"
+                }
+              ],
+              "why": "Từ tích hai thừa số, chia cho thừa số khác $0$ để tìm thừa số còn lại."
+            },
+            {
+              "prompt": "Cho $\\frac{3}{x}=\\frac{1}{4}$ với $x\\neq 0$. Tìm $x$.",
+              "answer": "Giá trị $x$ bằng $12$.",
+              "checks": [
+                {
+                  "expr": "solve(x-12, x)[0]",
+                  "expect": "12"
+                }
+              ],
+              "why": "Tích chéo cho $x=12$. Thử lại, cả hai vế của tỉ lệ thức bằng $\\frac{1}{4}$."
+            }
           ],
-          R`Giá trị của biểu thức bằng $11$.`,
-          [{ expr: "2*4+3", expect: "11" }],
-        )],
-        [
-          luyen(R`Tính $x^2-1$ khi $x=5$.`, R`Giá trị bằng $24$.`, [{ expr: "5**2-1", expect: "24" }], "Thay đúng một giá trị vào mọi chỗ có $x$. Bình phương $5$ rồi trừ $1$."),
-          luyen(R`Cộng đơn thức $3x+5x$.`, R`Tổng bằng $8x$.`, [{ expr: "3+5", expect: "8" }], "Hai đơn thức cùng biến và cùng số mũ thì cộng hệ số. Biến $x$ được giữ nguyên."),
-          luyen(R`Tính $a+b$ khi $a=2$ và $b=-7$.`, R`Tổng bằng $-5$.`, [{ expr: "2+(-7)", expect: "-5" }], "Hai chữ khác nhau nhận hai giá trị khác nhau. Cộng $2$ với $-7$ được $-5$."),
-        ],
-        { titleEn: "Evaluating an expression" },
-      ),
-      bai(
-        "da-thuc",
-        "Đa thức một biến",
-        R`Đa thức một biến là tổng các đơn thức của cùng biến đó. Cộng đa thức thì cộng các hệ số của cùng số mũ. Nhân hai đa thức thì nhân từng số hạng rồi cộng các tích.`,
-        [vd(
-          R`Tính $(2x+1)+(3x-4)$ và kiểm tra khi $x=2$.`,
-          [
-            buoc(R`Cộng hệ số của $x$ và các hạng tử tự do: $(2+3)x+(1-4)=5x-3$.`, "Chỉ cộng các số hạng cùng bậc. Hạng tử tự do là số hạng không chứa biến."),
-            buoc(R`Khi $x=2$, giá trị bằng $5\cdot 2-3=7$.`, "Thay số sau khi đã thu gọn. Cùng kết quả nếu thay vào tổng ban đầu."),
+          "titleEn": "Basic properties of proportions",
+          "figure": undefined,
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "dai-luong-ti-le",
+          "title": "Đại lượng tỉ lệ thuận và tỉ lệ nghịch",
+          "summary": "Hai đại lượng tỉ lệ thuận khi thương của chúng không đổi. Hai đại lượng tỉ lệ nghịch khi tích của chúng không đổi. Biết một cặp giá trị thì tìm được cặp còn lại.",
+          "examples": [
+            {
+              "prompt": "Một xe đi đều $60$ kilômét trong $2$ giờ. Hỏi trong $3$ giờ xe đi bao nhiêu kilômét? Sáu người làm xong một việc trong $4$ ngày. Tám người làm việc đó trong bao nhiêu ngày, nếu năng suất mỗi người như nhau?",
+              "steps": [
+                {
+                  "claim": "Quãng đường tỉ lệ thuận với thời gian, nên trong $3$ giờ xe đi $\\frac{60}{2}\\cdot 3=90$ kilômét.",
+                  "why": "Thương quãng đường chia cho thời gian là vận tốc, không đổi khi xe đi đều."
+                },
+                {
+                  "claim": "Số người tỉ lệ nghịch với số ngày, nên tám người làm trong $\\frac{6\\cdot 4}{8}=3$ ngày.",
+                  "why": "Tích số người với số ngày không đổi khi khối lượng việc và năng suất mỗi người không đổi."
+                }
+              ],
+              "ket": "Xe đi $90$ kilômét, và tám người làm trong $3$ ngày.",
+              "checks": [
+                {
+                  "expr": "60/2*3",
+                  "expect": "90"
+                },
+                {
+                  "expr": "6*4/8",
+                  "expect": "3"
+                }
+              ]
+            }
           ],
-          R`Tổng là đa thức $5x-3$, và giá trị tại $x=2$ bằng $7$.`,
-          [{ expr: "(2+3)*2+(1-4)", expect: "7" }],
-        )],
-        [
-          luyen(R`Viết gọn $(x+2)(x+3)$ rồi tính tại $x=1$.`, R`Đa thức là $x^2+5x+6$, và giá trị tại $x=1$ bằng $12$.`, [{ expr: "(1+2)*(1+3)", expect: "12" }], "Nhân từng số hạng được $x^2+3x+2x+6$. Tại $x=1$, tích hai thừa số $3$ và $4$ cũng bằng $12$."),
-          luyen(R`Tính $4x-x$ khi $x=6$.`, R`Giá trị bằng $18$.`, [{ expr: "(4-1)*6", expect: "18" }], "Hiệu hai đơn thức cùng bậc là đơn thức hệ số $3$. Nhân $3$ với $6$ được $18$."),
-          luyen(R`Đa thức $x^2-4$ tại $x=3$ bằng bao nhiêu?`, R`Giá trị bằng $5$.`, [{ expr: "3**2-4", expect: "5" }], "Thay $3$ vào biến. Bình phương bằng $9$, trừ $4$ còn $5$."),
-        ],
-        { titleEn: "Polynomials in one variable" },
-      ),
-    ], "Algebraic expressions and polynomials in one variable"),
-    chuong("tam-giac", "Tam giác", [
-      bai(
-        "tong-goc",
-        "Tổng ba góc trong của một tam giác",
-        R`Tổng số đo ba góc trong của một tam giác bằng $180^\circ$. Biết hai góc thì góc còn lại bằng $180^\circ$ trừ tổng hai góc đó.`,
-        [vd(
-          R`Tam giác có hai góc $50^\circ$ và $60^\circ$. Góc thứ ba bằng bao nhiêu độ?`,
-          [
-            buoc(R`Tổng hai góc đã biết bằng $110^\circ$.`, "Cộng đúng hai số đo đã cho, chưa trừ khỏi $180^\\circ$."),
-            buoc(R`Góc thứ ba bằng $180^\circ-110^\circ=70^\circ$.`, "Tổng ba góc trong bằng $180^\\circ$. Góc còn lại bằng $180^\\circ$ trừ tổng hai góc đã biết."),
+          "drills": [
+            {
+              "prompt": "Một vòi chảy đều được $15$ lít trong $5$ phút. Trong $8$ phút vòi chảy được bao nhiêu lít?",
+              "answer": "Vòi chảy được $24$ lít.",
+              "checks": [
+                {
+                  "expr": "15/5*8",
+                  "expect": "24"
+                }
+              ],
+              "why": "Lượng nước tỉ lệ thuận với thời gian. Lưu lượng $3$ lít mỗi phút nhân với $8$ phút."
+            },
+            {
+              "prompt": "Bốn máy làm xong một lô hàng trong $6$ giờ. Ba máy cùng năng suất làm trong bao nhiêu giờ?",
+              "answer": "Ba máy làm trong $8$ giờ.",
+              "checks": [
+                {
+                  "expr": "4*6/3",
+                  "expect": "8"
+                }
+              ],
+              "why": "Số máy tỉ lệ nghịch với số giờ. Tích $4\\cdot 6$ giữ nguyên, rồi chia cho $3$."
+            },
+            {
+              "prompt": "Giá trị $y$ tỉ lệ thuận với $x$ và $y=12$ khi $x=3$. Tìm $y$ khi $x=5$.",
+              "answer": "Giá trị $y$ bằng $20$.",
+              "checks": [
+                {
+                  "expr": "12/3*5",
+                  "expect": "20"
+                }
+              ],
+              "why": "Thương $y$ chia cho $x$ bằng $4$, không đổi. Nhân $4$ với $5$ được $20$."
+            }
           ],
-          R`Góc thứ ba bằng $70^\circ$.`,
-          [{ expr: "180-50-60", expect: "70" }],
-        )],
-        [
-          luyen(R`Tam giác đều có mỗi góc bằng bao nhiêu độ?`, R`Mỗi góc bằng $60^\circ$.`, [{ expr: "180/3", expect: "60" }], "Ba góc bằng nhau và có tổng $180^\\circ$. Chia đều cho ba góc."),
-          luyen(R`Tam giác vuông có một góc nhọn $35^\circ$. Góc nhọn còn lại bằng bao nhiêu độ?`, R`Góc còn lại bằng $55^\circ$.`, [{ expr: "90-35", expect: "55" }], "Hai góc nhọn của tam giác vuông có tổng $90^\\circ$. Góc vuông đã chiếm $90^\\circ$ trong tổng $180^\\circ$."),
-          luyen(R`Tam giác có các góc $40^\circ$, $60^\circ$ và $80^\circ$. Tổng ba góc bằng bao nhiêu độ?`, R`Tổng bằng $180^\circ$.`, [{ expr: "40+60+80", expect: "180" }], "Cộng đủ ba số đo. Kết quả khớp định lí tổng ba góc trong."),
-        ],
-        { titleEn: "Angle sum of a triangle", figure: "triangle" },
-      ),
-      bai(
-        "bang-nhau",
-        "Tam giác bằng nhau",
-        R`Hai tam giác bằng nhau khi các cạnh và các góc tương ứng bằng nhau. Trường hợp cạnh-cạnh-cạnh: nếu ba cạnh của tam giác này lần lượt bằng ba cạnh của tam giác kia thì hai tam giác bằng nhau.`,
-        [vd(
-          R`Tam giác $ABC$ có các cạnh $5$, $6$ và $7$. Tam giác $DEF$ có các cạnh $5$, $6$ và $7$. Hai tam giác có bằng nhau không, và chu vi mỗi tam giác bằng bao nhiêu?`,
-          [
-            buoc(R`Ba cặp cạnh tương ứng bằng nhau, nên hai tam giác bằng nhau theo trường hợp cạnh-cạnh-cạnh.`, "Đủ ba cạnh, không cần thêm một góc. Các góc tương ứng khi đó cũng bằng nhau."),
-            buoc(R`Chu vi mỗi tam giác bằng $5+6+7=18$.`, "Hai tam giác bằng nhau có chu vi bằng nhau vì các cạnh tương ứng bằng nhau."),
+          "titleEn": "Direct and inverse proportion",
+          "figure": "proportion",
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        }
+      ],
+      "titleEn": "Proportions and proportional quantities"
+    },
+    {
+      "id": "dai-so",
+      "title": "Biểu thức đại số và đa thức một biến",
+      "lessons": [
+        {
+          "id": "gia-tri-bt",
+          "title": "Giá trị của biểu thức",
+          "summary": "Thay số vào mỗi chữ rồi tính theo đúng thứ tự phép tính. Hai chữ khác nhau có thể nhận hai giá trị khác nhau.",
+          "examples": [
+            {
+              "prompt": "Tính giá trị của $2x+3$ khi $x=4$.",
+              "steps": [
+                {
+                  "claim": "Thay $x=4$ được $2\\cdot 4+3$.",
+                  "why": "Mỗi chỗ có chữ $x$ đều nhận cùng giá trị $4$."
+                },
+                {
+                  "claim": "Nhân trước rồi cộng: $8+3=11$.",
+                  "why": "Thứ tự nhân trước cộng sau vẫn giữ khi đã thay số."
+                }
+              ],
+              "ket": "Giá trị của biểu thức bằng $11$.",
+              "checks": [
+                {
+                  "expr": "2*4+3",
+                  "expect": "11"
+                }
+              ]
+            }
           ],
-          R`Hai tam giác bằng nhau và mỗi tam giác có chu vi $18$.`,
-          [{ expr: "5+6+7", expect: "18" }],
-        )],
-        [
-          luyen(R`Tam giác bằng nhau với tam giác có các cạnh $5$, $6$ và $7$. Chu vi của tam giác kia bằng bao nhiêu?`, R`Chu vi bằng $18$.`, [{ expr: "5+6+7", expect: "18" }], "Tam giác bằng nhau thì các cạnh tương ứng bằng nhau, nên chu vi bằng tổng đúng ba cạnh đã cho."),
-          luyen(R`Tam giác có các cạnh $3$, $4$ và $5$. Chu vi bằng bao nhiêu?`, R`Chu vi bằng $12$.`, [{ expr: "3+4+5", expect: "12" }], "Chu vi là tổng ba cạnh. Bộ ba này cũng là một trường hợp dùng được cho cạnh-cạnh-cạnh khi tam giác kia có cùng ba cạnh."),
-          luyen(R`Hai tam giác có các cạnh $7$, $8$, $9$ và $7$, $8$, $9$. Chúng bằng nhau theo trường hợp nào, và chu vi mỗi tam giác bằng bao nhiêu?`, R`Bằng nhau theo cạnh-cạnh-cạnh. Chu vi bằng $24$.`, [{ expr: "7+8+9", expect: "24" }], "Đủ ba cặp cạnh tương ứng bằng nhau thì dùng cạnh-cạnh-cạnh. Chu vi là tổng ba cạnh."),
-        ],
-        { titleEn: "Congruent triangles", figure: "triangle" },
-      ),
-      bai(
-        "can-deu",
-        "Tam giác cân và tam giác đều",
-        R`Tam giác cân có hai cạnh bên bằng nhau và hai góc đáy bằng nhau. Tam giác đều có ba cạnh bằng nhau và mỗi góc bằng $60^\circ$.`,
-        [vd(
-          R`Tam giác cân có góc ở đỉnh bằng $40^\circ$. Mỗi góc đáy bằng bao nhiêu độ?`,
-          [
-            buoc(R`Hai góc đáy cộng lại bằng $180^\circ-40^\circ=140^\circ$.`, "Tổng ba góc trong bằng $180^\\circ$. Góc đỉnh đã biết nên phần còn lại thuộc hai góc đáy."),
-            buoc(R`Hai góc đáy bằng nhau, nên mỗi góc bằng $70^\circ$.`, "Tam giác cân có hai góc đáy bằng nhau. Chia $140^\\circ$ cho $2$ ra $70^\\circ$."),
+          "drills": [
+            {
+              "prompt": "Tính $x^2-1$ khi $x=5$.",
+              "answer": "Giá trị bằng $24$.",
+              "checks": [
+                {
+                  "expr": "5**2-1",
+                  "expect": "24"
+                }
+              ],
+              "why": "Thay đúng một giá trị vào mọi chỗ có $x$. Bình phương $5$ rồi trừ $1$."
+            },
+            {
+              "prompt": "Cộng đơn thức $3x+5x$.",
+              "answer": "Tổng bằng $8x$.",
+              "checks": [
+                {
+                  "expr": "3+5",
+                  "expect": "8"
+                }
+              ],
+              "why": "Hai đơn thức cùng biến và cùng số mũ thì cộng hệ số. Biến $x$ được giữ nguyên."
+            },
+            {
+              "prompt": "Tính $a+b$ khi $a=2$ và $b=-7$.",
+              "answer": "Tổng bằng $-5$.",
+              "checks": [
+                {
+                  "expr": "2+(-7)",
+                  "expect": "-5"
+                }
+              ],
+              "why": "Hai chữ khác nhau nhận hai giá trị khác nhau. Cộng $2$ với $-7$ được $-5$."
+            }
           ],
-          R`Mỗi góc đáy bằng $70^\circ$.`,
-          [{ expr: "(180-40)/2", expect: "70" }],
-        )],
-        [
-          luyen(R`Tam giác đều cạnh $6$ có chu vi bằng bao nhiêu?`, R`Chu vi bằng $18$.`, [{ expr: "6*3", expect: "18" }], "Ba cạnh của tam giác đều bằng nhau. Nhân độ dài một cạnh với $3$."),
-          luyen(R`Tam giác cân có hai góc đáy, mỗi góc $50^\circ$. Góc ở đỉnh bằng bao nhiêu độ?`, R`Góc ở đỉnh bằng $80^\circ$.`, [{ expr: "180-50-50", expect: "80" }], "Hai góc đáy bằng nhau. Phần còn lại của tổng $180^\\circ$ là góc đỉnh."),
-          luyen(R`Góc ngoài kề bù với một góc trong $50^\circ$ bằng bao nhiêu độ?`, R`Góc kề bù bằng $130^\circ$.`, [{ expr: "180-50", expect: "130" }], "Hai góc kề bù có tổng $180^\\circ$. Biết một góc thì góc kia là phần bù đến $180^\\circ$."),
-        ],
-        { titleEn: "Isosceles and equilateral triangles", figure: "triangle" },
-      ),
-    ], "Triangles"),
-    chuong("thong-ke", "Thống kê và xác suất", [
-      bai(
-        "doan-thang",
-        "Biểu đồ đoạn thẳng",
-        R`Biểu đồ đoạn thẳng nối các điểm theo thứ tự thời gian. Đoạn đi lên khi số liệu tăng, đi xuống khi số liệu giảm. Hiệu hai mốc liên tiếp là mức thay đổi.`,
-        [vd(
-          R`Nhiệt độ ba buổi là $20^\circ\mathrm{C}$, $26^\circ\mathrm{C}$ và $23^\circ\mathrm{C}$. Từ buổi một sang buổi hai, nhiệt độ tăng bao nhiêu độ?`,
-          [
-            buoc(R`Hai mốc liên tiếp là $20$ và $26$.`, "Biểu đồ đoạn thẳng đọc theo đúng thứ tự các mốc, không nhảy cóc."),
-            buoc(R`Mức tăng bằng $26-20=6$ độ.`, "Hiệu dương nghĩa là đoạn thẳng đi lên."),
+          "titleEn": "Evaluating an expression",
+          "figure": undefined,
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "da-thuc",
+          "title": "Đa thức một biến",
+          "summary": "Đa thức một biến là tổng các đơn thức của cùng biến đó. Cộng đa thức thì cộng các hệ số của cùng số mũ. Nhân hai đa thức thì nhân từng số hạng rồi cộng các tích.",
+          "examples": [
+            {
+              "prompt": "Tính $(2x+1)+(3x-4)$ và kiểm tra khi $x=2$.",
+              "steps": [
+                {
+                  "claim": "Cộng hệ số của $x$ và các hạng tử tự do: $(2+3)x+(1-4)=5x-3$.",
+                  "why": "Chỉ cộng các số hạng cùng bậc. Hạng tử tự do là số hạng không chứa biến."
+                },
+                {
+                  "claim": "Khi $x=2$, giá trị bằng $5\\cdot 2-3=7$.",
+                  "why": "Thay số sau khi đã thu gọn. Cùng kết quả nếu thay vào tổng ban đầu."
+                }
+              ],
+              "ket": "Tổng là đa thức $5x-3$, và giá trị tại $x=2$ bằng $7$.",
+              "checks": [
+                {
+                  "expr": "(2+3)*2+(1-4)",
+                  "expect": "7"
+                }
+              ]
+            }
           ],
-          R`Nhiệt độ tăng $6$ độ.`,
-          [{ expr: "26-20", expect: "6" }],
-        )],
-        [
-          luyen(R`Từ $26^\circ\mathrm{C}$ xuống $23^\circ\mathrm{C}$, nhiệt độ giảm bao nhiêu độ?`, R`Nhiệt độ giảm $3$ độ.`, [{ expr: "26-23", expect: "3" }], "Hiệu của mốc trước trừ mốc sau là mức giảm. Đoạn thẳng tương ứng đi xuống."),
-          luyen(R`Một đoạn thẳng trên biểu đồ nối mốc $4$ với mốc $9$. Mức tăng bằng bao nhiêu?`, R`Mức tăng bằng $5$.`, [{ expr: "9-4", expect: "5" }], "Đi từ trái sang phải theo thời gian. Mốc sau lớn hơn mốc trước nên đoạn đi lên."),
-          luyen(R`Ba mốc $2, 5, 5$. Đoạn thứ hai đi lên, đi xuống hay nằm ngang?`, R`Đoạn thứ hai nằm ngang.`, [{ expr: "5-5", expect: "0" }], "Hai mốc bằng nhau thì hiệu bằng $0$. Đoạn thẳng nằm ngang."),
-        ],
-        { titleEn: "Line graphs", figure: "segment" },
-      ),
-      bai(
-        "quat-tron",
-        "Biểu đồ quạt tròn",
-        R`Một biểu đồ quạt tròn lấy cả hình tròn, tức $360^\circ$, để biểu diễn cả nhóm được khảo sát. Góc ở tâm của một quạt bằng số phần của nhóm đó nhân với $360^\circ$.`,
-        [vd(
-          R`Một lớp $40$ bạn có $10$ bạn chọn môn A. Quạt của môn A có số đo bao nhiêu độ?`,
-          [
-            buoc(R`Phần của môn A là $\frac{10}{40}=\frac{1}{4}$.`, "Tử đếm bạn chọn môn A. Mẫu đếm cả lớp, tức cả hình tròn."),
-            buoc(R`Số đo quạt bằng $\frac{1}{4}\cdot 360^\circ=90^\circ$.`, "Nhân phần đó với một vòng $360^\\circ$. Quạt vuông là một phần tư hình tròn."),
+          "drills": [
+            {
+              "prompt": "Viết gọn $(x+2)(x+3)$ rồi tính tại $x=1$.",
+              "answer": "Đa thức là $x^2+5x+6$, và giá trị tại $x=1$ bằng $12$.",
+              "checks": [
+                {
+                  "expr": "(1+2)*(1+3)",
+                  "expect": "12"
+                }
+              ],
+              "why": "Nhân từng số hạng được $x^2+3x+2x+6$. Tại $x=1$, tích hai thừa số $3$ và $4$ cũng bằng $12$."
+            },
+            {
+              "prompt": "Tính $4x-x$ khi $x=6$.",
+              "answer": "Giá trị bằng $18$.",
+              "checks": [
+                {
+                  "expr": "(4-1)*6",
+                  "expect": "18"
+                }
+              ],
+              "why": "Hiệu hai đơn thức cùng bậc là đơn thức hệ số $3$. Nhân $3$ với $6$ được $18$."
+            },
+            {
+              "prompt": "Đa thức $x^2-4$ tại $x=3$ bằng bao nhiêu?",
+              "answer": "Giá trị bằng $5$.",
+              "checks": [
+                {
+                  "expr": "3**2-4",
+                  "expect": "5"
+                }
+              ],
+              "why": "Thay $3$ vào biến. Bình phương bằng $9$, trừ $4$ còn $5$."
+            }
           ],
-          R`Quạt của môn A là $90^\circ$.`,
-          [{ expr: "Rational(10,40)*360", expect: "90" }],
-        )],
-        [
-          luyen(R`Một nửa hình tròn ứng với bao nhiêu độ?`, R`Một nửa là $180^\circ$.`, [{ expr: "Rational(1,2)*360", expect: "180" }], "Một nửa của $360^\\circ$ là góc bẹt. Quạt này chiếm nửa biểu đồ."),
-          luyen(R`Nhóm chiếm $\frac{1}{5}$ số bạn. Quạt đó bao nhiêu độ?`, R`Quạt là $72^\circ$.`, [{ expr: "Rational(1,5)*360", expect: "72" }], "Nhân phần của nhóm với $360^\\circ$. Một phần năm của $360$ là $72$."),
-          luyen(R`Ba quạt $90^\circ$, $120^\circ$ và phần còn lại. Phần còn lại bao nhiêu độ?`, R`Phần còn lại là $150^\circ$.`, [{ expr: "360-90-120", expect: "150" }], "Tổng các quạt của một biểu đồ đủ nhóm bằng $360^\\circ$. Trừ hai quạt đã biết."),
-        ],
-        { titleEn: "Pie charts", figure: "circle" },
-      ),
-      bai(
-        "xs-bien-co",
-        "Xác suất của biến cố",
-        R`Khi các kết quả đồng khả năng, xác suất của biến cố $A$ là $\frac{n(A)}{n(\Omega)}$. Tử đếm kết quả thuận lợi. Mẫu đếm mọi kết quả có thể.`,
-        [vd(
-          R`Túi có $3$ bi đỏ và $2$ bi xanh, các bi cùng khả năng được rút. Xác suất rút được bi đỏ bằng bao nhiêu?`,
-          [
-            buoc(R`Có $5$ bi, nên $n(\Omega)=5$. Có $3$ bi đỏ.`, "Mỗi bi là một kết quả. Bi đỏ là kết quả thuận lợi của biến cố đang xét."),
-            buoc(R`Xác suất bằng $\frac{3}{5}$.`, "Chia số kết quả thuận lợi cho số kết quả có thể. Phân số này đã tối giản."),
+          "titleEn": "Polynomials in one variable",
+          "figure": undefined,
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        }
+      ],
+      "titleEn": "Algebraic expressions and polynomials in one variable"
+    },
+    {
+      "id": "tam-giac",
+      "title": "Tam giác",
+      "lessons": [
+        {
+          "id": "tong-goc",
+          "title": "Tổng ba góc trong của một tam giác",
+          "summary": "Tổng số đo ba góc trong của một tam giác bằng $180^\\circ$. Biết hai góc thì góc còn lại bằng $180^\\circ$ trừ tổng hai góc đó.",
+          "examples": [
+            {
+              "prompt": "Tam giác có hai góc $50^\\circ$ và $60^\\circ$. Góc thứ ba bằng bao nhiêu độ?",
+              "steps": [
+                {
+                  "claim": "Tổng hai góc đã biết bằng $110^\\circ$.",
+                  "why": "Cộng đúng hai số đo đã cho, chưa trừ khỏi $180^\\circ$."
+                },
+                {
+                  "claim": "Góc thứ ba bằng $180^\\circ-110^\\circ=70^\\circ$.",
+                  "why": "Tổng ba góc trong bằng $180^\\circ$. Góc còn lại bằng $180^\\circ$ trừ tổng hai góc đã biết."
+                }
+              ],
+              "ket": "Góc thứ ba bằng $70^\\circ$.",
+              "checks": [
+                {
+                  "expr": "180-50-60",
+                  "expect": "70"
+                }
+              ]
+            }
           ],
-          R`Xác suất rút được bi đỏ bằng $\frac{3}{5}$.`,
-          [{ expr: "Rational(3,5)", expect: "3/5" }],
-        )],
-        [
-          luyen(R`Một xúc xắc cân đối có $6$ mặt. Xác suất ra mặt $6$ bằng bao nhiêu?`, R`Xác suất bằng $\frac{1}{6}$.`, [{ expr: "Rational(1,6)", expect: "1/6" }], "Có một mặt thuận lợi trong sáu mặt đồng khả năng."),
-          luyen(R`Túi $3$ bi đỏ và $2$ bi xanh. Xác suất rút được bi xanh bằng bao nhiêu?`, R`Xác suất bằng $\frac{2}{5}$.`, [{ expr: "Rational(2,5)", expect: "2/5" }], "Hai bi xanh trên năm bi. Đây là biến cố còn lại so với biến cố rút bi đỏ."),
-          luyen(R`Xác suất bi đỏ $\frac{3}{5}$ và xác suất bi xanh $\frac{2}{5}$. Tổng hai xác suất bằng bao nhiêu?`, R`Tổng bằng $1$.`, [{ expr: "Rational(3,5)+Rational(2,5)", expect: "1" }], "Hai biến cố này không xảy ra cùng lúc và phủ hết các bi trong túi."),
-        ],
-        { titleEn: "Probability of an event" },
-      ),
-    ], "Statistics and probability"),
-    chuong("khoi-7", "Hình khối trong thực tiễn", [
-      bai(
-        "hop-lap-phuong-7",
-        "Hình hộp chữ nhật và hình lập phương",
-        R`Hình hộp chữ nhật có hai đáy kích thước $a, b$ và chiều cao $h$ có diện tích xung quanh $2(a+b)h$ và thể tích $abh$. Với hình lập phương cạnh $a$, thể tích là $a^3$.`,
-        [vd(
-          R`Hình hộp chữ nhật có đáy $4$ và $3$, chiều cao $5$. Tính diện tích xung quanh và thể tích.`,
-          [
-            buoc(R`Diện tích xung quanh bằng $2(4+3)\cdot 5=70$.`, "Chu vi đáy bằng $2(4+3)=14$, nhân với chiều cao $5$ được $70$."),
-            buoc(R`Thể tích bằng $4\cdot 3\cdot 5=60$.`, "Thể tích hình hộp chữ nhật bằng tích ba kích thước dài, rộng và cao."),
+          "drills": [
+            {
+              "prompt": "Tam giác đều có mỗi góc bằng bao nhiêu độ?",
+              "answer": "Mỗi góc bằng $60^\\circ$.",
+              "checks": [
+                {
+                  "expr": "180/3",
+                  "expect": "60"
+                }
+              ],
+              "why": "Ba góc bằng nhau và có tổng $180^\\circ$. Chia đều cho ba góc."
+            },
+            {
+              "prompt": "Tam giác vuông có một góc nhọn $35^\\circ$. Góc nhọn còn lại bằng bao nhiêu độ?",
+              "answer": "Góc còn lại bằng $55^\\circ$.",
+              "checks": [
+                {
+                  "expr": "90-35",
+                  "expect": "55"
+                }
+              ],
+              "why": "Hai góc nhọn của tam giác vuông có tổng $90^\\circ$. Góc vuông đã chiếm $90^\\circ$ trong tổng $180^\\circ$."
+            },
+            {
+              "prompt": "Tam giác có các góc $40^\\circ$, $60^\\circ$ và $80^\\circ$. Tổng ba góc bằng bao nhiêu độ?",
+              "answer": "Tổng bằng $180^\\circ$.",
+              "checks": [
+                {
+                  "expr": "40+60+80",
+                  "expect": "180"
+                }
+              ],
+              "why": "Cộng đủ ba số đo. Kết quả khớp định lí tổng ba góc trong."
+            }
           ],
-          R`Diện tích xung quanh bằng $70$ và thể tích bằng $60$.`,
-          [{ expr: "2*(4+3)*5", expect: "70" }, { expr: "4*3*5", expect: "60" }],
-        )],
-        [
-          luyen(R`Hình lập phương cạnh $4$ có thể tích bằng bao nhiêu?`, R`Thể tích bằng $64$.`, [{ expr: "4**3", expect: "64" }], "Lập phương độ dài cạnh cho thể tích hình lập phương."),
-          luyen(R`Hình hộp chữ nhật đáy $5$ và $2$, cao $3$ có diện tích xung quanh bằng bao nhiêu?`, R`Diện tích xung quanh bằng $42$.`, [{ expr: "2*(5+2)*3", expect: "42" }], "Lấy chu vi đáy nhân với chiều cao."),
-          luyen(R`Hình hộp chữ nhật có diện tích đáy $12$ và chiều cao $6$. Thể tích bằng bao nhiêu?`, R`Thể tích bằng $72$.`, [{ expr: "12*6", expect: "72" }], "Thể tích bằng diện tích đáy nhân chiều cao tương ứng."),
-        ],
-        { titleEn: "Cuboids and cubes", figure: "cube" },
-      ),
-      bai(
-        "lang-tru-dung-7",
-        "Hình lăng trụ đứng tam giác và tứ giác",
-        R`Hình lăng trụ đứng có các mặt bên là hình chữ nhật vuông góc với hai đáy. Diện tích xung quanh bằng chu vi đáy nhân chiều cao, còn thể tích bằng diện tích đáy nhân chiều cao.`,
-        [vd(
-          R`Lăng trụ đứng có đáy là tam giác vuông cạnh góc vuông $3$ và $4$, cạnh huyền $5$, chiều cao $6$. Tính diện tích xung quanh và thể tích.`,
-          [
-            buoc(R`Chu vi đáy là $3+4+5=12$, nên diện tích xung quanh bằng $12\cdot 6=72$.`, "Diện tích xung quanh của lăng trụ đứng bằng chu vi đáy nhân chiều cao."),
-            buoc(R`Diện tích đáy là $\frac{1}{2}\cdot 3\cdot 4=6$, nên thể tích bằng $6\cdot 6=36$.`, "Thể tích lăng trụ đứng bằng diện tích mặt đáy nhân với chiều cao."),
+          "titleEn": "Angle sum of a triangle",
+          "figure": "triangle",
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "bang-nhau",
+          "title": "Tam giác bằng nhau",
+          "summary": "Hai tam giác bằng nhau khi các cạnh và các góc tương ứng bằng nhau. Trường hợp cạnh-cạnh-cạnh: nếu ba cạnh của tam giác này lần lượt bằng ba cạnh của tam giác kia thì hai tam giác bằng nhau.",
+          "examples": [
+            {
+              "prompt": "Tam giác $ABC$ có các cạnh $5$, $6$ và $7$. Tam giác $DEF$ có các cạnh $5$, $6$ và $7$. Hai tam giác có bằng nhau không, và chu vi mỗi tam giác bằng bao nhiêu?",
+              "steps": [
+                {
+                  "claim": "Ba cặp cạnh tương ứng bằng nhau, nên hai tam giác bằng nhau theo trường hợp cạnh-cạnh-cạnh.",
+                  "why": "Đủ ba cạnh, không cần thêm một góc. Các góc tương ứng khi đó cũng bằng nhau."
+                },
+                {
+                  "claim": "Chu vi mỗi tam giác bằng $5+6+7=18$.",
+                  "why": "Hai tam giác bằng nhau có chu vi bằng nhau vì các cạnh tương ứng bằng nhau."
+                }
+              ],
+              "ket": "Hai tam giác bằng nhau và mỗi tam giác có chu vi $18$.",
+              "checks": [
+                {
+                  "expr": "5+6+7",
+                  "expect": "18"
+                }
+              ]
+            }
           ],
-          R`Diện tích xung quanh bằng $72$ và thể tích bằng $36$.`,
-          [{ expr: "(3+4+5)*6", expect: "72" }, { expr: "Rational(1,2)*3*4*6", expect: "36" }],
-        )],
-        [
-          luyen(R`Lăng trụ đứng có chu vi đáy $15$ và chiều cao $4$. Diện tích xung quanh bằng bao nhiêu?`, R`Diện tích xung quanh bằng $60$.`, [{ expr: "15*4", expect: "60" }], "Nhân chu vi đáy với chiều cao của hình lăng trụ đứng."),
-          luyen(R`Lăng trụ đứng có diện tích đáy $18$ và chiều cao $5$. Thể tích bằng bao nhiêu?`, R`Thể tích bằng $90$.`, [{ expr: "18*5", expect: "90" }], "Nhân diện tích đáy với chiều cao để tìm thể tích."),
-          luyen(R`Lăng trụ đứng đáy vuông cạnh $3$ và chiều cao $7$. Diện tích xung quanh bằng bao nhiêu?`, R`Diện tích xung quanh bằng $84$.`, [{ expr: "4*3*7", expect: "84" }], "Chu vi đáy vuông bằng $4\\cdot 3=12$, nhân chiều cao $7$ được $84$."),
-        ],
-        { titleEn: "Right triangular and quadrilateral prisms", figure: "prism" },
-      ),
-    ], "3D solids in practice"),
-  ],
+          "drills": [
+            {
+              "prompt": "Tam giác bằng nhau với tam giác có các cạnh $5$, $6$ và $7$. Chu vi của tam giác kia bằng bao nhiêu?",
+              "answer": "Chu vi bằng $18$.",
+              "checks": [
+                {
+                  "expr": "5+6+7",
+                  "expect": "18"
+                }
+              ],
+              "why": "Tam giác bằng nhau thì các cạnh tương ứng bằng nhau, nên chu vi bằng tổng đúng ba cạnh đã cho."
+            },
+            {
+              "prompt": "Tam giác có các cạnh $3$, $4$ và $5$. Chu vi bằng bao nhiêu?",
+              "answer": "Chu vi bằng $12$.",
+              "checks": [
+                {
+                  "expr": "3+4+5",
+                  "expect": "12"
+                }
+              ],
+              "why": "Chu vi là tổng ba cạnh. Bộ ba này cũng là một trường hợp dùng được cho cạnh-cạnh-cạnh khi tam giác kia có cùng ba cạnh."
+            },
+            {
+              "prompt": "Hai tam giác có các cạnh $7$, $8$, $9$ và $7$, $8$, $9$. Chúng bằng nhau theo trường hợp nào, và chu vi mỗi tam giác bằng bao nhiêu?",
+              "answer": "Bằng nhau theo cạnh-cạnh-cạnh. Chu vi bằng $24$.",
+              "checks": [
+                {
+                  "expr": "7+8+9",
+                  "expect": "24"
+                }
+              ],
+              "why": "Đủ ba cặp cạnh tương ứng bằng nhau thì dùng cạnh-cạnh-cạnh. Chu vi là tổng ba cạnh."
+            }
+          ],
+          "titleEn": "Congruent triangles",
+          "figure": "triangle",
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "can-deu",
+          "title": "Tam giác cân và tam giác đều",
+          "summary": "Tam giác cân có hai cạnh bên bằng nhau và hai góc đáy bằng nhau. Tam giác đều có ba cạnh bằng nhau và mỗi góc bằng $60^\\circ$.",
+          "examples": [
+            {
+              "prompt": "Tam giác cân có góc ở đỉnh bằng $40^\\circ$. Mỗi góc đáy bằng bao nhiêu độ?",
+              "steps": [
+                {
+                  "claim": "Hai góc đáy cộng lại bằng $180^\\circ-40^\\circ=140^\\circ$.",
+                  "why": "Tổng ba góc trong bằng $180^\\circ$. Góc đỉnh đã biết nên phần còn lại thuộc hai góc đáy."
+                },
+                {
+                  "claim": "Hai góc đáy bằng nhau, nên mỗi góc bằng $70^\\circ$.",
+                  "why": "Tam giác cân có hai góc đáy bằng nhau. Chia $140^\\circ$ cho $2$ ra $70^\\circ$."
+                }
+              ],
+              "ket": "Mỗi góc đáy bằng $70^\\circ$.",
+              "checks": [
+                {
+                  "expr": "(180-40)/2",
+                  "expect": "70"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Tam giác đều cạnh $6$ có chu vi bằng bao nhiêu?",
+              "answer": "Chu vi bằng $18$.",
+              "checks": [
+                {
+                  "expr": "6*3",
+                  "expect": "18"
+                }
+              ],
+              "why": "Ba cạnh của tam giác đều bằng nhau. Nhân độ dài một cạnh với $3$."
+            },
+            {
+              "prompt": "Tam giác cân có hai góc đáy, mỗi góc $50^\\circ$. Góc ở đỉnh bằng bao nhiêu độ?",
+              "answer": "Góc ở đỉnh bằng $80^\\circ$.",
+              "checks": [
+                {
+                  "expr": "180-50-50",
+                  "expect": "80"
+                }
+              ],
+              "why": "Hai góc đáy bằng nhau. Phần còn lại của tổng $180^\\circ$ là góc đỉnh."
+            },
+            {
+              "prompt": "Góc ngoài kề bù với một góc trong $50^\\circ$ bằng bao nhiêu độ?",
+              "answer": "Góc kề bù bằng $130^\\circ$.",
+              "checks": [
+                {
+                  "expr": "180-50",
+                  "expect": "130"
+                }
+              ],
+              "why": "Hai góc kề bù có tổng $180^\\circ$. Biết một góc thì góc kia là phần bù đến $180^\\circ$."
+            }
+          ],
+          "titleEn": "Isosceles and equilateral triangles",
+          "figure": "triangle",
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        }
+      ],
+      "titleEn": "Triangles"
+    },
+    {
+      "id": "thong-ke",
+      "title": "Thống kê và xác suất",
+      "lessons": [
+        {
+          "id": "doan-thang",
+          "title": "Biểu đồ đoạn thẳng",
+          "summary": "Biểu đồ đoạn thẳng nối các điểm theo thứ tự thời gian. Đoạn đi lên khi số liệu tăng, đi xuống khi số liệu giảm. Hiệu hai mốc liên tiếp là mức thay đổi.",
+          "examples": [
+            {
+              "prompt": "Nhiệt độ ba buổi là $20^\\circ\\mathrm{C}$, $26^\\circ\\mathrm{C}$ và $23^\\circ\\mathrm{C}$. Từ buổi một sang buổi hai, nhiệt độ tăng bao nhiêu độ?",
+              "steps": [
+                {
+                  "claim": "Hai mốc liên tiếp là $20$ và $26$.",
+                  "why": "Biểu đồ đoạn thẳng đọc theo đúng thứ tự các mốc, không nhảy cóc."
+                },
+                {
+                  "claim": "Mức tăng bằng $26-20=6$ độ.",
+                  "why": "Hiệu dương nghĩa là đoạn thẳng đi lên."
+                }
+              ],
+              "ket": "Nhiệt độ tăng $6$ độ.",
+              "checks": [
+                {
+                  "expr": "26-20",
+                  "expect": "6"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Từ $26^\\circ\\mathrm{C}$ xuống $23^\\circ\\mathrm{C}$, nhiệt độ giảm bao nhiêu độ?",
+              "answer": "Nhiệt độ giảm $3$ độ.",
+              "checks": [
+                {
+                  "expr": "26-23",
+                  "expect": "3"
+                }
+              ],
+              "why": "Hiệu của mốc trước trừ mốc sau là mức giảm. Đoạn thẳng tương ứng đi xuống."
+            },
+            {
+              "prompt": "Một đoạn thẳng trên biểu đồ nối mốc $4$ với mốc $9$. Mức tăng bằng bao nhiêu?",
+              "answer": "Mức tăng bằng $5$.",
+              "checks": [
+                {
+                  "expr": "9-4",
+                  "expect": "5"
+                }
+              ],
+              "why": "Đi từ trái sang phải theo thời gian. Mốc sau lớn hơn mốc trước nên đoạn đi lên."
+            },
+            {
+              "prompt": "Ba mốc $2, 5, 5$. Đoạn thứ hai đi lên, đi xuống hay nằm ngang?",
+              "answer": "Đoạn thứ hai nằm ngang.",
+              "checks": [
+                {
+                  "expr": "5-5",
+                  "expect": "0"
+                }
+              ],
+              "why": "Hai mốc bằng nhau thì hiệu bằng $0$. Đoạn thẳng nằm ngang."
+            }
+          ],
+          "titleEn": "Line graphs",
+          "figure": "segment",
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "quat-tron",
+          "title": "Biểu đồ quạt tròn",
+          "summary": "Một biểu đồ quạt tròn lấy cả hình tròn, tức $360^\\circ$, để biểu diễn cả nhóm được khảo sát. Góc ở tâm của một quạt bằng số phần của nhóm đó nhân với $360^\\circ$.",
+          "examples": [
+            {
+              "prompt": "Một lớp $40$ bạn có $10$ bạn chọn môn A. Quạt của môn A có số đo bao nhiêu độ?",
+              "steps": [
+                {
+                  "claim": "Phần của môn A là $\\frac{10}{40}=\\frac{1}{4}$.",
+                  "why": "Tử đếm bạn chọn môn A. Mẫu đếm cả lớp, tức cả hình tròn."
+                },
+                {
+                  "claim": "Số đo quạt bằng $\\frac{1}{4}\\cdot 360^\\circ=90^\\circ$.",
+                  "why": "Nhân phần đó với một vòng $360^\\circ$. Quạt vuông là một phần tư hình tròn."
+                }
+              ],
+              "ket": "Quạt của môn A là $90^\\circ$.",
+              "checks": [
+                {
+                  "expr": "Rational(10,40)*360",
+                  "expect": "90"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Một nửa hình tròn ứng với bao nhiêu độ?",
+              "answer": "Một nửa là $180^\\circ$.",
+              "checks": [
+                {
+                  "expr": "Rational(1,2)*360",
+                  "expect": "180"
+                }
+              ],
+              "why": "Một nửa của $360^\\circ$ là góc bẹt. Quạt này chiếm nửa biểu đồ."
+            },
+            {
+              "prompt": "Nhóm chiếm $\\frac{1}{5}$ số bạn. Quạt đó bao nhiêu độ?",
+              "answer": "Quạt là $72^\\circ$.",
+              "checks": [
+                {
+                  "expr": "Rational(1,5)*360",
+                  "expect": "72"
+                }
+              ],
+              "why": "Nhân phần của nhóm với $360^\\circ$. Một phần năm của $360$ là $72$."
+            },
+            {
+              "prompt": "Ba quạt $90^\\circ$, $120^\\circ$ và phần còn lại. Phần còn lại bao nhiêu độ?",
+              "answer": "Phần còn lại là $150^\\circ$.",
+              "checks": [
+                {
+                  "expr": "360-90-120",
+                  "expect": "150"
+                }
+              ],
+              "why": "Tổng các quạt của một biểu đồ đủ nhóm bằng $360^\\circ$. Trừ hai quạt đã biết."
+            }
+          ],
+          "titleEn": "Pie charts",
+          "figure": "circle",
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "xs-bien-co",
+          "title": "Xác suất của biến cố",
+          "summary": "Khi các kết quả đồng khả năng, xác suất của biến cố $A$ là $\\frac{n(A)}{n(\\Omega)}$. Tử đếm kết quả thuận lợi. Mẫu đếm mọi kết quả có thể.",
+          "examples": [
+            {
+              "prompt": "Túi có $3$ bi đỏ và $2$ bi xanh, các bi cùng khả năng được rút. Xác suất rút được bi đỏ bằng bao nhiêu?",
+              "steps": [
+                {
+                  "claim": "Có $5$ bi, nên $n(\\Omega)=5$. Có $3$ bi đỏ.",
+                  "why": "Mỗi bi là một kết quả. Bi đỏ là kết quả thuận lợi của biến cố đang xét."
+                },
+                {
+                  "claim": "Xác suất bằng $\\frac{3}{5}$.",
+                  "why": "Chia số kết quả thuận lợi cho số kết quả có thể. Phân số này đã tối giản."
+                }
+              ],
+              "ket": "Xác suất rút được bi đỏ bằng $\\frac{3}{5}$.",
+              "checks": [
+                {
+                  "expr": "Rational(3,5)",
+                  "expect": "3/5"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Một xúc xắc cân đối có $6$ mặt. Xác suất ra mặt $6$ bằng bao nhiêu?",
+              "answer": "Xác suất bằng $\\frac{1}{6}$.",
+              "checks": [
+                {
+                  "expr": "Rational(1,6)",
+                  "expect": "1/6"
+                }
+              ],
+              "why": "Có một mặt thuận lợi trong sáu mặt đồng khả năng."
+            },
+            {
+              "prompt": "Túi $3$ bi đỏ và $2$ bi xanh. Xác suất rút được bi xanh bằng bao nhiêu?",
+              "answer": "Xác suất bằng $\\frac{2}{5}$.",
+              "checks": [
+                {
+                  "expr": "Rational(2,5)",
+                  "expect": "2/5"
+                }
+              ],
+              "why": "Hai bi xanh trên năm bi. Đây là biến cố còn lại so với biến cố rút bi đỏ."
+            },
+            {
+              "prompt": "Xác suất bi đỏ $\\frac{3}{5}$ và xác suất bi xanh $\\frac{2}{5}$. Tổng hai xác suất bằng bao nhiêu?",
+              "answer": "Tổng bằng $1$.",
+              "checks": [
+                {
+                  "expr": "Rational(3,5)+Rational(2,5)",
+                  "expect": "1"
+                }
+              ],
+              "why": "Hai biến cố này không xảy ra cùng lúc và phủ hết các bi trong túi."
+            }
+          ],
+          "titleEn": "Probability of an event",
+          "figure": undefined,
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        }
+      ],
+      "titleEn": "Statistics and probability"
+    },
+    {
+      "id": "khoi-7",
+      "title": "Hình khối trong thực tiễn",
+      "lessons": [
+        {
+          "id": "hop-lap-phuong-7",
+          "title": "Hình hộp chữ nhật và hình lập phương",
+          "summary": "Hình hộp chữ nhật có hai đáy kích thước $a, b$ và chiều cao $h$ có diện tích xung quanh $2(a+b)h$ và thể tích $abh$. Với hình lập phương cạnh $a$, thể tích là $a^3$.",
+          "examples": [
+            {
+              "prompt": "Hình hộp chữ nhật có đáy $4$ và $3$, chiều cao $5$. Tính diện tích xung quanh và thể tích.",
+              "steps": [
+                {
+                  "claim": "Diện tích xung quanh bằng $2(4+3)\\cdot 5=70$.",
+                  "why": "Chu vi đáy bằng $2(4+3)=14$, nhân với chiều cao $5$ được $70$."
+                },
+                {
+                  "claim": "Thể tích bằng $4\\cdot 3\\cdot 5=60$.",
+                  "why": "Thể tích hình hộp chữ nhật bằng tích ba kích thước dài, rộng và cao."
+                }
+              ],
+              "ket": "Diện tích xung quanh bằng $70$ và thể tích bằng $60$.",
+              "checks": [
+                {
+                  "expr": "2*(4+3)*5",
+                  "expect": "70"
+                },
+                {
+                  "expr": "4*3*5",
+                  "expect": "60"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Hình lập phương cạnh $4$ có thể tích bằng bao nhiêu?",
+              "answer": "Thể tích bằng $64$.",
+              "checks": [
+                {
+                  "expr": "4**3",
+                  "expect": "64"
+                }
+              ],
+              "why": "Lập phương độ dài cạnh cho thể tích hình lập phương."
+            },
+            {
+              "prompt": "Hình hộp chữ nhật đáy $5$ và $2$, cao $3$ có diện tích xung quanh bằng bao nhiêu?",
+              "answer": "Diện tích xung quanh bằng $42$.",
+              "checks": [
+                {
+                  "expr": "2*(5+2)*3",
+                  "expect": "42"
+                }
+              ],
+              "why": "Lấy chu vi đáy nhân với chiều cao."
+            },
+            {
+              "prompt": "Hình hộp chữ nhật có diện tích đáy $12$ và chiều cao $6$. Thể tích bằng bao nhiêu?",
+              "answer": "Thể tích bằng $72$.",
+              "checks": [
+                {
+                  "expr": "12*6",
+                  "expect": "72"
+                }
+              ],
+              "why": "Thể tích bằng diện tích đáy nhân chiều cao tương ứng."
+            }
+          ],
+          "titleEn": "Cuboids and cubes",
+          "figure": "cube",
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "lang-tru-dung-7",
+          "title": "Hình lăng trụ đứng tam giác và tứ giác",
+          "summary": "Hình lăng trụ đứng có các mặt bên là hình chữ nhật vuông góc với hai đáy. Diện tích xung quanh bằng chu vi đáy nhân chiều cao, còn thể tích bằng diện tích đáy nhân chiều cao.",
+          "examples": [
+            {
+              "prompt": "Lăng trụ đứng có đáy là tam giác vuông cạnh góc vuông $3$ và $4$, cạnh huyền $5$, chiều cao $6$. Tính diện tích xung quanh và thể tích.",
+              "steps": [
+                {
+                  "claim": "Chu vi đáy là $3+4+5=12$, nên diện tích xung quanh bằng $12\\cdot 6=72$.",
+                  "why": "Diện tích xung quanh của lăng trụ đứng bằng chu vi đáy nhân chiều cao."
+                },
+                {
+                  "claim": "Diện tích đáy là $\\frac{1}{2}\\cdot 3\\cdot 4=6$, nên thể tích bằng $6\\cdot 6=36$.",
+                  "why": "Thể tích lăng trụ đứng bằng diện tích mặt đáy nhân với chiều cao."
+                }
+              ],
+              "ket": "Diện tích xung quanh bằng $72$ và thể tích bằng $36$.",
+              "checks": [
+                {
+                  "expr": "(3+4+5)*6",
+                  "expect": "72"
+                },
+                {
+                  "expr": "Rational(1,2)*3*4*6",
+                  "expect": "36"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Lăng trụ đứng có chu vi đáy $15$ và chiều cao $4$. Diện tích xung quanh bằng bao nhiêu?",
+              "answer": "Diện tích xung quanh bằng $60$.",
+              "checks": [
+                {
+                  "expr": "15*4",
+                  "expect": "60"
+                }
+              ],
+              "why": "Nhân chu vi đáy với chiều cao của hình lăng trụ đứng."
+            },
+            {
+              "prompt": "Lăng trụ đứng có diện tích đáy $18$ và chiều cao $5$. Thể tích bằng bao nhiêu?",
+              "answer": "Thể tích bằng $90$.",
+              "checks": [
+                {
+                  "expr": "18*5",
+                  "expect": "90"
+                }
+              ],
+              "why": "Nhân diện tích đáy với chiều cao để tìm thể tích."
+            },
+            {
+              "prompt": "Lăng trụ đứng đáy vuông cạnh $3$ và chiều cao $7$. Diện tích xung quanh bằng bao nhiêu?",
+              "answer": "Diện tích xung quanh bằng $84$.",
+              "checks": [
+                {
+                  "expr": "4*3*7",
+                  "expect": "84"
+                }
+              ],
+              "why": "Chu vi đáy vuông bằng $4\\cdot 3=12$, nhân chiều cao $7$ được $84$."
+            }
+          ],
+          "titleEn": "Right triangular and quadrilateral prisms",
+          "figure": "prism",
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        }
+      ],
+      "titleEn": "3D solids in practice"
+    }
+  ]
 };

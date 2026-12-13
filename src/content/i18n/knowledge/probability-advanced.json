@@ -68,5 +68,20 @@
 "Chuẩn hóa phân phối chuẩn bằng $Z=\\frac{X-\\mu}{\\sigma}$ khi $\\sigma>0$.": "Standardize a normal distribution using $Z=\\frac{X-\\mu}{\\sigma}$ when $\\sigma>0$.",
 "Xác suất cơ bản cung cấp phép đếm, biến cố và quy tắc cộng nhân trước khi dùng biến ngẫu nhiên.": "Basic probability provides counting, events, and addition/multiplication rules before using random variables.",
 "Thống kê mô tả dùng trung bình, phương sai và tương quan để tóm tắt dữ liệu quan sát.": "Descriptive statistics uses mean, variance, and correlation to summarize observed data.",
-"Giải tích nâng cao cung cấp tích phân và giới hạn để xử lý mật độ và định lý giới hạn.": "Advanced calculus provides integrals and limits for handling densities and limit theorems."
+"Giải tích nâng cao cung cấp tích phân và giới hạn để xử lý mật độ và định lý giới hạn.": "Advanced calculus provides integrals and limits for handling densities and limit theorems.",
+"Học máy và xác suất": "Machine learning and probability",
+"Hợp lý cực đại": "Maximum likelihood",
+"Entropy chéo": "Cross-entropy",
+"Bayes cho bộ phân loại": "Bayes for a classifier",
+"Đánh giá mô hình": "Evaluating a model",
+"So với đường cơ sở": "Compare with the baseline",
+"Sai số của dự đoán tự tin": "The cost of a confident prediction",
+"Với dữ liệu độc lập, hàm hợp lý là tích xác suất của từng quan sát, $L(\\theta)=\\prod p(x_i\\mid\\theta)$. Lấy logarit biến tích thành tổng, nên tối đa hoá log hợp lý dễ tính hơn và cho cùng nghiệm.": "For independent data, the likelihood is the product of the probabilities of each observation, $L(\\theta)=\\prod p(x_i\\mid\\theta)$. Taking logarithms turns the product into a sum, so maximising the log likelihood is easier to compute and gives the same answer.",
+"Với nhãn đúng $y$ và xác suất dự đoán $p$, mất mát $H=-\\sum y\\log p$ phạt nặng dự đoán tự tin nhưng sai. Với hai lớp và $p$ là xác suất của lớp đúng, công thức rút gọn còn $-\\log p$.": "With the true label $y$ and predicted probability $p$, the loss $H=-\\sum y\\log p$ punishes confident wrong predictions severely. For two classes with $p$ the probability of the correct class, the formula reduces to $-\\log p$.",
+"$P(C\\mid x)\\propto P(x\\mid C)P(C)$ đổi xác suất tiên nghiệm của lớp thành xác suất hậu nghiệm khi đã thấy dữ liệu $x$. Bộ phân loại Bayes chọn lớp có hậu nghiệm lớn nhất, nên tiên nghiệm sai làm lệch quyết định.": "$P(C\\mid x)\\propto P(x\\mid C)P(C)$ turns a class prior into a posterior once the data $x$ is seen. A Bayes classifier picks the class with the largest posterior, so a wrong prior shifts the decision.",
+"Chia dữ liệu thành tập huấn luyện và tập kiểm tra, chọn tham số trên tập huấn luyện rồi báo kết quả trên tập kiểm tra. Độ chính xác cao trên tập huấn luyện mà thấp trên tập kiểm tra là dấu hiệu học vẹt, không phải mô hình tốt.": "Split the data into a training set and a test set, choose parameters on the training set, then report results on the test set. High training accuracy with low test accuracy signals memorising, not a good model.",
+"Luôn so độ chính xác với đường cơ sở của dữ liệu, ví dụ đoán lớp chiếm đa số. Bộ dữ liệu $80\\%$ một lớp thì đoán bừa cũng được $80\\%$, nên con số $85\\%$ chỉ hơn cơ sở $5$ điểm phần trăm.": "Always compare accuracy with the data's baseline, for example always guessing the majority class. If 80% of the data is one class, blind guessing already scores 80%, so 85% is only five percentage points above the baseline.",
+"Nếu mô hình cho xác suất $0{,}9$ cho lớp đúng thì $-\\log 0{,}9\\approx0{,}105$; nếu chỉ cho $0{,}1$ thì $-\\log 0{,}1\\approx2{,}303$, tức mất mát lớn hơn khoảng $22$ lần cho cùng một mẫu.": "If the model gives probability $0.9$ to the correct class, then $-\\log 0.9\\approx0.105$; if it gives only $0.1$, then $-\\log 0.1\\approx2.303$, a loss about 22 times larger for the same sample.",
+"Hợp lý cực đại chọn tham số làm dữ liệu đã quan sát dễ xảy ra nhất; lấy logarit cho cùng nghiệm và dễ tính.": "Maximum likelihood picks the parameters that make the observed data most likely; taking logarithms gives the same answer and is easier to compute.",
+"Mất mát entropy chéo bằng $-\\log p$ khi chỉ có một nhãn đúng, nên dự đoán tự tin mà sai bị phạt rất nặng.": "Cross-entropy loss equals $-\\log p$ with a single correct label, so a confident wrong prediction is punished very heavily."
 }
