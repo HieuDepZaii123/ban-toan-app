@@ -18,6 +18,29 @@ export const formulaGroups: FormulaGroup[] = [
     ],
   },
   {
+    title: "Hằng đẳng thức và căn thức",
+    items: [
+      { name: "Bình phương", tex: String.raw`(a\pm b)^2=a^2\pm 2ab+b^2` },
+      { name: "Hiệu hai bình phương", tex: String.raw`a^2-b^2=(a-b)(a+b)` },
+      { name: "Lập phương", tex: String.raw`(a\pm b)^3=a^3\pm 3a^2b+3ab^2\pm b^3` },
+      { name: "Tổng và hiệu lập phương", tex: String.raw`a^3\pm b^3=(a\pm b)(a^2\mp ab+b^2)` },
+      { name: "Căn và số mũ", tex: String.raw`\sqrt[n]{a^m}=a^{m/n},\quad \sqrt{a^2}=|a|` },
+      { name: "Quy tắc căn", tex: String.raw`\sqrt{ab}=\sqrt a\sqrt b,\quad \sqrt{\frac ab}=\frac{\sqrt a}{\sqrt b}` },
+      { name: "Trục căn thức", tex: String.raw`\frac{1}{\sqrt a-\sqrt b}=\frac{\sqrt a+\sqrt b}{a-b}` },
+    ],
+  },
+  {
+    title: "Toán trong đời sống",
+    items: [
+      { name: "Lãi kép", tex: String.raw`A=P(1+r)^n,\quad n=\frac{\ln 2}{\ln(1+r)}` },
+      { name: "Lãi đơn", tex: String.raw`A=P(1+nr)` },
+      { name: "Pythagore", tex: String.raw`d=\sqrt{a^2+b^2}` },
+      { name: "Quãng đường", tex: String.raw`s=vt,\quad v=\frac{s}{t}` },
+      { name: "Tỉ lệ phần trăm", tex: String.raw`p\%=\frac{p}{100},\quad (1+\frac{p}{100})(1-\frac{p}{100})` },
+      { name: "Trung bình và độ lệch", tex: String.raw`\bar x=\frac1n\sum x_i,\quad s=\sqrt{\frac1n\sum(x_i-\bar x)^2}` },
+    ],
+  },
+  {
     title: "Lượng giác",
     items: [
       { name: "Cơ bản", tex: String.raw`\sin^2 x+\cos^2 x=1,\quad 1+\tan^2 x=\dfrac{1}{\cos^2 x}` },

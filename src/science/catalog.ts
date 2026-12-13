@@ -48,6 +48,13 @@ export const sciences = [
     blurb: "Lập ngân sách, so sánh lãi đơn và lãi kép, ước tính sức mua.",
     blurbEn: "Budgeting, comparing simple and compound interest, and estimating purchasing power.",
   },
+  {
+    id: "doi-song",
+    title: "Toán trong đời sống",
+    titleEn: "Maths in everyday life",
+    blurb: "Giảm giá, đo đạc, lãi kép, thang logarit và vì sao toán cần thiết.",
+    blurbEn: "Discounts, measuring, compound interest, log scales and why maths matters.",
+  },
 ] as const;
 
 export type ScienceId = (typeof sciences)[number]["id"];

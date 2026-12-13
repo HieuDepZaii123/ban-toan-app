@@ -123,6 +123,10 @@ export const scienceLectures: Record<ScienceId, [LectureVideo, LectureVideo]> = 
     { slot: "tai-chinh-basic", youtubeId: "", title: "Ngân sách, thu nhập và chi tiêu", level: "basic" },
     { slot: "tai-chinh-exam", youtubeId: "", title: "Lãi đơn, lãi kép và sức mua", level: "exam" },
   ],
+  "doi-song": [
+    { slot: "doi-song-basic", youtubeId: "", title: "Phần trăm, đo đạc và lựa chọn hằng ngày", level: "basic" },
+    { slot: "doi-song-exam", youtubeId: "", title: "Lãi kép và thang đo logarit quanh ta", level: "exam" },
+  ],
 };
 
 export function isYoutubeId(value: string): boolean {

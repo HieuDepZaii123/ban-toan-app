@@ -282,4 +282,64 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
       },
     },
   },
+  "doi-song": {
+    basic: {
+      bits: [
+        "Toán trong đời sống là dùng số, tỉ lệ và hình học để trả lời câu hỏi hằng ngày: mua gì, đo gì, chọn phương án nào.",
+        "Giảm giá 20% rồi tăng 20% không trở lại giá cũ, vì $0{,}8\\cdot1{,}2=0{,}96$ nên giá mới còn 96% giá ban đầu.",
+        "Một chiếc thang dài 5 m dựng cách chân tường 3 m thì đầu thang cao $\\sqrt{5^2-3^2}=4$ m, nhờ định lí Pythagore.",
+      ],
+      bitsEn: [
+        "Everyday maths uses numbers, ratios and geometry to answer daily questions: what to buy, what to measure, which option to choose.",
+        "A 20% discount followed by a 20% rise does not return to the old price, because $0.8\\cdot1.2=0.96$, so the new price is 96% of the original.",
+        "A 5 m ladder standing 3 m from a wall reaches $\\sqrt{5^2-3^2}=4$ m high, by the Pythagorean theorem.",
+      ],
+      drill: {
+        q: "Một món giá 500 nghìn đồng được giảm 20% rồi tăng lại 20%. Giá cuối là bao nhiêu?",
+        answer: "480 nghìn đồng",
+        steps: ["Sau khi giảm: $500\\cdot0{,}8=400$ nghìn.", "Sau khi tăng: $400\\cdot1{,}2=480$ nghìn.", "So với ban đầu, giá còn $480/500=96\\%$."],
+        qEn: "An item costs 500 thousand VND, is discounted 20% and then raised 20%. What is the final price?",
+        answerEn: "480 thousand VND",
+        stepsEn: ["After the discount: $500\\cdot0.8=400$ thousand.", "After the rise: $400\\cdot1.2=480$ thousand.", "Compared with the start, the price is $480/500=96\\%$."],
+      },
+    },
+    exam: {
+      bits: [
+        "Lãi kép $A=P(1+r)^n$ mô tả tiền gửi, lạm phát và tăng trưởng dân số; lãi đơn $A=P(1+nr)$ chỉ đúng khi lãi không được nhập vào vốn.",
+        "Với lãi $8\\%$ mỗi năm, vốn gần gấp đôi sau $\\frac{\\ln 2}{\\ln 1{,}08}\\approx9$ năm, nên quy tắc nhẩm 72 chia 8 cũng cho cùng câu trả lời.",
+      ],
+      bitsEn: [
+        "Compound interest $A=P(1+r)^n$ models savings, inflation and population growth; simple interest $A=P(1+nr)$ holds only when interest is never added to the principal.",
+        "At 8% a year, savings nearly double in $\\frac{\\ln 2}{\\ln 1.08}\\approx9$ years, so the mental rule of 72 divided by 8 gives the same answer.",
+      ],
+      drill: {
+        q: "Gửi giả định 100 triệu đồng với lãi kép 8% mỗi năm trong 9 năm, không rút hay nộp thêm. Số dư gần mốc nào?",
+        answer: "khoảng 199,9 triệu đồng",
+        steps: ["Dùng $A=P(1+r)^n$ với $P=100$, $r=0{,}08$, $n=9$.", "$1{,}08^9\\approx1{,}999$, nên $A\\approx199{,}9$ triệu.", "Gần gấp đôi, khớp với quy tắc $72/8=9$ năm."],
+        qEn: "A hypothetical 100 million VND deposit earns 8% compound interest yearly for 9 years, with no withdrawals or deposits. Which level is the balance near?",
+        answerEn: "about 199.9 million VND",
+        stepsEn: ["Use $A=P(1+r)^n$ with $P=100$, $r=0.08$, $n=9$.", "$1.08^9\\approx1.999$, so $A\\approx199.9$ million.", "Nearly double, matching the rule of $72/8=9$ years."],
+      },
+    },
+    adv: {
+      bits: [
+        "Logarit nén thang đo: pH, decibel và độ Richter đều dùng logarit, nên tăng 1 đơn vị nghĩa là gấp 10 lần chứ không phải cộng thêm 1.",
+        "Thống kê giúp đọc dữ liệu có nhiễu: trung bình bị kéo bởi giá trị ngoại lai, trung vị thì không, nên phải xem cả hai cùng độ lệch chuẩn.",
+        "Tối ưu hoá là bài toán tìm phương án tốt nhất trong giới hạn: đạo hàm cho điểm dừng, còn điều kiện biên quyết định kết quả thực tế.",
+      ],
+      bitsEn: [
+        "Logarithms compress scales: pH, decibels and the Richter scale are all logarithmic, so one extra unit means ten times as much, not one more.",
+        "Statistics reads noisy data: the mean is pulled by outliers while the median is not, so look at both together with the standard deviation.",
+        "Optimisation finds the best option within limits: the derivative locates stationary points, while boundary conditions decide the real answer.",
+      ],
+      drill: {
+        q: "Nồng độ ion $\\mathrm{H^+}$ là $10^{-4}$ mol/L. pH bằng bao nhiêu, và khi nồng độ giảm còn $10^{-5}$ thì pH tăng thêm mấy đơn vị?",
+        answer: "pH 4; tăng thêm 1 đơn vị",
+        steps: ["$pH=-\\log(10^{-4})=4$.", "$-\\log(10^{-5})=5$.", "Nồng độ giảm 10 lần thì pH tăng đúng 1 đơn vị."],
+        qEn: "The $\\mathrm{H^+}$ concentration is $10^{-4}$ mol/L. What is the pH, and how many units does it rise when the concentration falls to $10^{-5}$?",
+        answerEn: "pH 4; it rises by 1 unit",
+        stepsEn: ["$pH=-\\log(10^{-4})=4$.", "$-\\log(10^{-5})=5$.", "A tenfold drop in concentration raises pH by exactly 1 unit."],
+      },
+    },
+  },
 };
