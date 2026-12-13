@@ -10,7 +10,7 @@ export type AssessQuestion = {
 };
 
 type AssessBank = {
-  id: "tuduy" | "tonghop" | "hsg" | "dgnl" | "dgtd";
+  id: "tuduy" | "tonghop" | "hsg" | "danh-gia-nang-luc" | "danh-gia-tu-duy";
   name: string;
   desc: string;
   questions: AssessQuestion[];
@@ -61,7 +61,7 @@ export const assessBanks: AssessBank[] = [
     ],
   },
   {
-    id: "dgnl",
+    id: "danh-gia-nang-luc",
     name: "ĐGNL · Tư duy định lượng",
     desc: "Mô phỏng phần Tư duy định lượng của kỳ thi Đánh giá năng lực do Đại học Quốc gia tổ chức.",
     questions: [
@@ -80,7 +80,7 @@ export const assessBanks: AssessBank[] = [
     ],
   },
   {
-    id: "dgtd",
+    id: "danh-gia-tu-duy",
     name: "ĐGTD · Tư duy toán học",
     desc: "Mô phỏng phần Tư duy Toán học của kỳ thi Đánh giá tư duy do Đại học Quốc gia tổ chức.",
     questions: [
