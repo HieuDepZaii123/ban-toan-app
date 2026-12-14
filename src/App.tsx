@@ -26,6 +26,7 @@ const ScienceDesk = lazy(() => import("./science/ScienceDesk.tsx").then((mod) =>
 const UniversityPage = lazy(() => import("./pages/UniversityPage.tsx").then((mod) => ({ default: mod.UniversityPage })));
 const GradeDesk = lazy(() => import("./grades/GradeDesk.tsx").then((mod) => ({ default: mod.GradeDesk })));
 const FormulaPage = lazy(() => import("./pages/FormulaPage.tsx").then((mod) => ({ default: mod.FormulaPage })));
+const QuantPage = lazy(() => import("./pages/QuantPage.tsx"));
 const AssessPage = lazy(() => import("./pages/AssessPage.tsx").then((mod) => ({ default: mod.AssessPage })));
 const WorkshopPage = lazy(() => import("./pages/WorkshopPage.tsx").then((mod) => ({ default: mod.WorkshopPage })));
 const DrillPage = lazy(() => import("./pages/DrillPage.tsx").then((mod) => ({ default: mod.DrillPage })));
@@ -118,6 +119,7 @@ function Shell() {
   if (route === "/on-loi-sai") return <ReviewPage />;
   if (route === "/tai-lieu" || route.startsWith("/tai-lieu/")) return <StudyPackPage path={route} />;
   if (route === "/so-cong-thuc") return <FormulaPage />;
+  if (route === "/phan-tich-dinh-luong") return <QuantPage />;
   if (route === "/danh-gia") return <AssessPage />;
   if (route === "/xuong-hinh") return <WorkshopPage />;
   if (route === "/luyen") return <DrillPage />;

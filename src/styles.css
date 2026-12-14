@@ -1950,3 +1950,8 @@ html[data-lamp="on"] body::before {
   .prefs { gap: 4px; }
   .prefs > .head-btn { padding: 0 6px; white-space: nowrap; font-size: 0.82rem; letter-spacing: -0.01em; }
 }
+@media (max-width: 360px) {
+  .bar:has(> .area-nav) { column-gap: 4px; }
+  .bar > .brand { font-size: 0.85rem; gap: 4px; }
+  .bar > .bar-actions { gap: 4px; }
+}
