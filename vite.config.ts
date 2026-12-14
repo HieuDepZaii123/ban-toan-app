@@ -24,6 +24,13 @@ function seoBase(): Plugin {
 }
 
 export default defineConfig({
+  // Only expose the public pair supplied by the Vercel integration.
+  define: {
+    "import.meta.env.NEXT_PUBLIC_SUPABASE_URL": JSON.stringify(process.env.NEXT_PUBLIC_SUPABASE_URL || ""),
+    "import.meta.env.NEXT_PUBLIC_SUPABASE_KEY": JSON.stringify(
+      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "",
+    ),
+  },
   plugins: [
     seoBase(),
     react(),
