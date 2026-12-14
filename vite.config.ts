@@ -31,7 +31,7 @@ export default defineConfig({
     VitePWA({
       registerType: "autoUpdate",
       injectRegister: null,
-      includeAssets: ["favicon.svg", "icon-180.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png"],
+      includeAssets: ["favicon.svg", "favicon.ico", "icon-180.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png"],
       manifest: {
         name: "Bàn Toán",
         short_name: "Bàn Toán",
