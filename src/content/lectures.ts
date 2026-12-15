@@ -123,6 +123,18 @@ export const scienceLectures: Record<ScienceId, [LectureVideo, LectureVideo]> = 
     { slot: "tai-chinh-basic", youtubeId: "", title: "Ngân sách, thu nhập và chi tiêu", level: "basic" },
     { slot: "tai-chinh-exam", youtubeId: "", title: "Lãi đơn, lãi kép và sức mua", level: "exam" },
   ],
+  "cau-truc-von": [
+    { slot: "cau-truc-von-basic", youtubeId: "", title: "Nợ, vốn chủ sở hữu và đòn bẩy", level: "basic" },
+    { slot: "cau-truc-von-exam", youtubeId: "", title: "Chứng minh hai mệnh đề Modigliani–Miller", level: "exam" },
+  ],
+  "dinh-gia": [
+    { slot: "dinh-gia-basic", youtubeId: "", title: "Dòng tiền và giá trị theo thời gian", level: "basic" },
+    { slot: "dinh-gia-exam", youtubeId: "", title: "DCF, trái phiếu và định giá cổ phiếu", level: "exam" },
+  ],
+  "ke-toan": [
+    { slot: "ke-toan-basic", youtubeId: "", title: "Tài sản, nợ và vốn chủ sở hữu", level: "basic" },
+    { slot: "ke-toan-exam", youtubeId: "", title: "Doanh thu, lợi nhuận và dòng tiền", level: "exam" },
+  ],
 };
 
 export function isYoutubeId(value: string): boolean {

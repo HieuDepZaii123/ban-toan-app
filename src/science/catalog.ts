@@ -48,6 +48,27 @@ export const sciences = [
     blurb: "Lập ngân sách, so sánh lãi đơn và lãi kép, ước tính sức mua.",
     blurbEn: "Budgeting, comparing simple and compound interest, and estimating purchasing power.",
   },
+  {
+    id: "cau-truc-von",
+    title: "Cấu trúc vốn và định lý Modigliani–Miller",
+    titleEn: "Capital structure and the Modigliani–Miller theorem",
+    blurb: "Đòn bẩy, WACC và chứng minh hai mệnh đề MM khi có và không có thuế.",
+    blurbEn: "Leverage, WACC and proofs of MM I and II with and without corporate tax.",
+  },
+  {
+    id: "dinh-gia",
+    title: "Dòng tiền và định giá",
+    titleEn: "Cash flow and valuation",
+    blurb: "Dòng tiền, DCF, so sánh mua và thuê, định giá trái phiếu và cổ phiếu.",
+    blurbEn: "Cash flow, DCF, buying versus leasing, bond and stock valuation.",
+  },
+  {
+    id: "ke-toan",
+    title: "Toán trong kế toán",
+    titleEn: "Maths in accounting",
+    blurb: "Theo sổ một cửa hàng để hiểu tài sản, dòng tiền, lợi nhuận và điểm hòa vốn.",
+    blurbEn: "Follow a shop’s books to understand assets, cash flow, profit and break-even sales.",
+  },
 ] as const;
 
 export type ScienceId = (typeof sciences)[number]["id"];
