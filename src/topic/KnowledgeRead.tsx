@@ -65,6 +65,16 @@ export function KnowledgeRead({ topicId }: { topicId: string }) {
     <section className="knowledge" aria-labelledby="knowledge-title">
       <h2 id="knowledge-title">{t(lang, "Kiến thức tổng quát và chi tiết", "Overview and details")}</h2>
       {lang === "vi" ? <p className="lecture-note"><a href={`/en/t/${topicId}`} lang="en">English edition</a></p> : null}
+      {["combo", "probability", "thong-ke", "probability-advanced"].includes(topicId) && (
+        <div className="kn-related">
+          <A href="/so-cong-thuc?xstk=1">{t(lang, "Sổ tay Xác suất và thống kê · 70 mục", "Probability and statistics handbook (Vietnamese)")}</A>
+          {topicId === "thong-ke" && <>
+            <A href="/so-cong-thuc?xstk=14">{t(lang, "Vì sao chia cho n − 1?", "Why divide by n − 1? (Vietnamese)")}</A>
+            <A href="/so-cong-thuc?xstk=20">{t(lang, "ANOVA và bậc tự do", "ANOVA and degrees of freedom (Vietnamese)")}</A>
+            <A href="/so-cong-thuc?xstk=21">{t(lang, "Kiểm định F và các giả định", "F-test assumptions (Vietnamese)")}</A>
+          </>}
+        </div>
+      )}
       <div className="kn-general">
         <p><b>{t(lang, "Là gì.", "What it is.")}</b> <MathText text={pack.tongQuat.la} /></p>
         <p><b>{t(lang, "Dùng để làm gì.", "What it is for.")}</b> <MathText text={pack.tongQuat.dungDe} /></p>

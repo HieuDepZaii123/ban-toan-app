@@ -1,33 +1,34 @@
 import katex from "katex";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo } from "react";
 import { formulaGroups, searchFormulas } from "../content/formulaBook.ts";
 import { useRoute } from "../lib/useRoute.ts";
 import { t } from "../lib/text.ts";
 import { PageFrame } from "../ui/PageFrame.tsx";
 import { useLang } from "../ui/useLang.ts";
+import { handbookMatches } from "../content/statisticsIndex.ts";
+import { HandbookIntro, HandbookLinks, StatisticsHandbook } from "./StatisticsHandbook.tsx";
 
 const formulaCount = formulaGroups.reduce((sum, group) => sum + group.items.length, 0);
 
 export function FormulaPage() {
   const lang = useLang();
   const { search, go } = useRoute();
-  const urlQuery = new URLSearchParams(search).get("q") ?? "";
-  const [query, setQuery] = useState(urlQuery);
+  const number = Number(new URLSearchParams(search).get("xstk"));
+  const reading = Number.isInteger(number) && number >= 1 && number <= 25;
+  const query = new URLSearchParams(search).get("q") ?? "";
   useEffect(() => {
-    document.title = t(lang, "Sổ công thức · Bàn Toán", "Formulas · Bàn Toán");
-  }, [lang]);
-  useEffect(() => {
-    setQuery(urlQuery);
-  }, [urlQuery]);
+    document.title = reading ? "Xác suất và thống kê · Bàn Toán" : t(lang, "Sổ công thức · Bàn Toán", "Formulas · Bàn Toán");
+  }, [lang, reading]);
   const updateQuery = (value: string) => {
-    setQuery(value);
     const params = new URLSearchParams(search);
     if (value.trim()) params.set("q", value);
     else params.delete("q");
     const suffix = params.toString();
     go(`/so-cong-thuc${suffix ? `?${suffix}` : ""}`, "replace");
   };
+  if (reading) return <StatisticsHandbook n={number} />;
   const groups = searchFormulas(query);
+  const matches = query.trim() ? handbookMatches(query) : [];
   return (
     <PageFrame
       kicker={t(lang, "Sổ công thức", "Formula book")}
@@ -42,7 +43,12 @@ export function FormulaPage() {
           aria-label={t(lang, "Tìm công thức", "Search formulas")}
         />
       </form>
-      {groups.length === 0 ? <p className="empty">{t(lang, `Không thấy công thức khớp «${query.trim()}».`, `No formulas match «${query.trim()}».`)}</p> : null}
+      {!query.trim() && <HandbookIntro />}
+      {matches.length > 0 && <section lang="vi">
+        <h2>Sổ tay Xác suất và thống kê</h2>
+        <HandbookLinks results={matches} compact />
+      </section>}
+      {groups.length === 0 && matches.length === 0 ? <p className="empty">{t(lang, `Không thấy công thức khớp «${query.trim()}».`, `No formulas match «${query.trim()}».`)}</p> : null}
       <div className="panel">
         {groups.map((group) => (
           <section key={group.title} className="tool-card">
