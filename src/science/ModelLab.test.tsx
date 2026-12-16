@@ -44,3 +44,20 @@ test("CNN plays, pauses and steps in both directions",()=>{
     expect(slider.value).toBe("2");
   } finally { vi.useRealTimers(); }
 });
+
+test("enlarging keeps both trials and updates only the current value",()=>{
+  render(<ModelLab lab="cnn" lang="en"/>);
+  fireEvent.click(screen.getByText("Pin to compare"));
+  // jsdom does not implement the native dialog lifecycle.
+  const modal=document.querySelector("dialog")!;
+  modal.showModal=()=>{modal.open=true;};
+  modal.close=()=>{modal.open=false;modal.dispatchEvent(new Event("close"));};
+  fireEvent.click(screen.getByText("Enlarge"));
+  const dialog=screen.getByRole("dialog");
+  expect(dialog.querySelectorAll("svg")).toHaveLength(2);
+  fireEvent.change(screen.getByRole("slider"),{target:{value:2}});
+  expect(dialog.querySelector(".ml-pinned span")?.textContent).toContain("(1, 1)");
+  expect(dialog.querySelector("output")?.textContent).toContain("(1, 2)");
+  fireEvent.click(screen.getByText("Close"));
+  expect(screen.getByRole("slider")).toHaveValue("2");
+});

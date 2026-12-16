@@ -25,26 +25,45 @@ type Point = [number, number];
 const sum = (a: number[]) => a.reduce((s,x) => s+x,0);
 const seq = (n:number) => Array.from({length:n},(_,i)=>i);
 const sq = (x:number) => x*x;
-const ink = "#12599a", hot = "#ad4614";
+const ink = "var(--ml-blue)", hot = "var(--ml-orange)";
+const grid = "var(--ml-grid)";
+const legends: Partial<Record<Lab, [string,string,string,string]>> = {
+  linear:["Dự đoán","Prediction","Quan sát","Observed"],
+  logistic:["Dưới ngưỡng","Below threshold","Đạt ngưỡng","At or above"],
+  means:["Cụm A","Cluster A","Cụm B","Cluster B"],
+  tree:["Lớp A","Class A","Lớp B","Class B"],
+  knn:["Lớp A","Class A","Lớp B","Class B"],
+  forest:["Vùng bỏ phiếu 1","Vote 1 region","Giá trị x","Input x"],
+  matrix:["Đúng","Correct","Nhầm","Incorrect"],
+  pca:["Hình chiếu","Projection","Điểm gốc","Original"],
+  boost:["Dự đoán","Prediction","Mục tiêu","Target"],
+  tune:["Huấn luyện","Training","Xác thực","Validation"],
+  ridge:["Ridge","Ridge","Dữ liệu gốc","Original data"],
+};
 const line = ([x,y]:Point,[a,b]:Point,color=ink,dash=false) =>
   <line x1={x} y1={y} x2={a} y2={b} stroke={color} strokeWidth={dash?1.4:2} strokeDasharray={dash?"4 3":undefined}/>;
-const dot = ([x,y]:Point,color=hot,r=4) => <circle cx={x} cy={y} r={r} fill={color}/>;
-const label = (x:number,y:number,text:string,color="#24354a") =>
-  <text x={x} y={y} textAnchor="middle" fontSize="12" fill={color}>{text}</text>;
-const curve = (points:Point[],color=ink) =>
-  <polyline points={points.map(p=>p.join(",")).join(" ")} fill="none" stroke={color} strokeWidth="2.5"/>;
+const dot = ([x,y]:Point,color=hot,r=4) => <circle cx={x} cy={y} r={r} fill={color} stroke="var(--ml-paper)" strokeWidth="1.2"/>;
+const label = (x:number,y:number,text:string,color="var(--ml-text)") =>
+  <text x={x} y={y} textAnchor="middle" fontSize="12.5" fontWeight="600" fill={color}>{text}</text>;
+const curve = (points:Point[],color=ink,dashed=false) =>
+  <polyline strokeDasharray={dashed?"6 3":undefined} points={points.map(p=>p.join(",")).join(" ")} fill="none" stroke={color} strokeWidth="2.5"/>;
 
 function simulate(lab:Lab,v:number,en:boolean,variant:number) {
   const t = (vi:string,eng:string)=>en?eng:vi;
   const f = (x:number)=>Number(x.toFixed(3)).toLocaleString(en?"en":"vi");
   const pct = (x:number)=>f(100*x)+"%";
-  const bars = (names:string[],values:number[]) => values.map((x,i)=>{
+  const bars = (names:string[],values:number[]) => <>
+    {[0,50,100].map(n=><g key={n}>
+      {label(78+n*1.6,lab==="rag"?61:32,n+"%")}
+      {line([78+n*1.6,lab==="rag"?67:39],[78+n*1.6,lab==="rag"?137:161],grid,true)}
+    </g>)}
+    {values.map((x,i)=>{
     const y=100+(i-(values.length-1)/2)*Math.min(39,166/values.length);
-    return <g key={i}>{label(42,y+4,names[i]!)}
-      <rect x="83" y={y-8} width="173" height="16" rx="4" fill="#e2eaf4"/>
-      <rect x="83" y={y-8} width={173*x} height="16" rx="4" fill={ink}/>
-      {label(291,y+4,pct(x))}</g>;
-  });
+    return <g key={i}>{label(36,y+4,names[i]!)}
+      <rect x="78" y={y-9} width="160" height="18" rx="4" fill="var(--ml-tint)"/>
+      <rect x="78" y={y-9} width={160*x} height="18" rx="4" fill={lab==="bayes"&&i===1?hot:ink}/>
+      {label(279,y+4,pct(x))}</g>;
+  })}</>;
   function result(title:string,graphic:ReactNode,metric:string,note:string) {
     return {title,graphic,metric,note};
   }
@@ -59,7 +78,7 @@ function simulate(lab:Lab,v:number,en:boolean,variant:number) {
         {label(66,64,"+")}{label(66,122,"−")}
         {cells.map((n,i)=>{
           const x=98+i%2*99,y=34+Math.floor(i/2)*58;
-          return <g key={i}><rect x={x} y={y} width="94" height="53" rx="6" fill={i===0||i===3?ink:hot} opacity={.1+.1*n}/>
+          return <g key={i}><rect x={x} y={y} width="94" height="53" rx="6" fill={i===0||i===3?ink:hot} stroke={i===0||i===3?ink:hot} strokeOpacity=".55" fillOpacity={.06+.045*n}/>
             {label(x+47,y+31,["TP","FN","FP","TN"][i]+" = "+n)}</g>;
         })}
         {label(160,169,"+   "+positive.join("   "))}
@@ -71,7 +90,7 @@ function simulate(lab:Lab,v:number,en:boolean,variant:number) {
       const w=20/(10+v);
       const xy=(x:number,y:number):Point=>[160+60*x,100-18*y];
       return result(t("Đường gốc nét đứt · Ridge nét liền","Dashed baseline · Solid ridge fit"),<>
-        {line([15,100],[305,100],"#9eacbc")}{line([160,10],[160,190],"#9eacbc")}
+        {line([15,100],[305,100],grid)}{line([160,10],[160,190],grid)}
         {line(xy(-2,-4),xy(2,4),hot,true)}
         {line(xy(-2,-2*w),xy(2,2*w))}
         {[-2,-1,1,2].map(x=><g key={x}>{dot(xy(x,2*x))}{label(160+60*x,116,String(x))}</g>)}
@@ -82,10 +101,10 @@ function simulate(lab:Lab,v:number,en:boolean,variant:number) {
       const margin=Math.min(v-3,7-v);
       const x=(n:number)=>30+26*n;
       return result(t("Khe phân cách một chiều","One-dimensional separation"),<>
-        <rect x={x(v-margin)} y="40" width={52*margin} height="102" fill="#d2e8ed"/>
-        {line([20,100],[300,100],"#8898ad")}
+        <rect x={x(v-margin)} y="40" width={52*margin} height="102" fill="var(--ml-tint)"/>
+        {line([20,100],[300,100],grid)}
         {line([x(v),30],[x(v),150],ink)}
-        {[1,2,3,7,8,9].map(n=><g key={n}>{dot([x(n),100],n<5?ink:hot,9)}{label(x(n),104,n<5?"−":"+","white")}</g>)}
+        {[1,2,3,7,8,9].map(n=><g key={n}>{dot([x(n),100],n<5?ink:hot,9)}{label(x(n),104,n<5?"−":"+","var(--ml-paper)")}</g>)}
         {[3,7].map(n=><circle key={n} cx={x(n)} cy="100" r="13" fill="none" stroke={hot}/>)}
         {seq(11).map(n=><g key={n}>{label(x(n),171,String(n))}</g>)}
       </>, "min("+f(v-3)+(en?", ":" ; ")+f(7-v)+") = "+f(margin),
@@ -97,17 +116,20 @@ function simulate(lab:Lab,v:number,en:boolean,variant:number) {
       const col=(row:number,x:number)=>sum(seq(3).map(i=>Number(pixels[row+i]!.charAt(x))));
       const a=col(top,left+2),b=col(top,left);
       return result(t("Ảnh nhị phân → Bản đồ đặc trưng","Binary image → Feature map"),<>
+        {label(82,17,t("Ảnh","Input"))}{label(250,30,t("Đầu ra","Output"))}
         {seq(25).map(i=>{
           const r=Math.floor(i/5),c=i%5,n=pixels[r]!.charAt(c);
-          return <g key={i}><rect x={13+c*28} y={27+r*28} width="27" height="27" fill={n==="1"?"#e0ebf5":ink}/>
-            {label(26+c*28,45+r*28,n,n==="1"?ink:"white")}</g>;
+          return <g key={i}><rect x={13+c*28} y={27+r*28} width="27" height="27" fill={n==="1"?"#eef7fc":"#134b70"}/>
+            {label(26+c*28,45+r*28,n,n==="1"?"#134b70":"white")}</g>;
         })}
-        <rect x={12+28*left} y={26+28*top} width="85" height="85" fill="none" stroke={hot} strokeWidth="3"/>
-        {label(176,100,"→")}
+        <rect x={12+28*left} y={26+28*top} width="85" height="85" rx="4" fill="none" stroke="var(--ml-paper)" strokeWidth="6"/>
+        <rect x={12+28*left} y={26+28*top} width="85" height="85" rx="4" fill="none" stroke={hot} strokeWidth="3"/>
+        <path d="M162 98h26m-7-7 7 7-7 7" stroke={hot} strokeWidth="2.5" fill="none"/>
+        {label(82,187,t("Phải − trái","Right − left"))}{label(250,187,a+" − "+b+" = "+(a-b),hot)}
         {seq(9).map(i=>{
           const r=Math.floor(i/3),c=i%3,n=col(r,c+2)-col(r,c);
-          return <g key={i}><rect x={199+c*35} y={45+r*35} width="32" height="32" rx="4" fill={i===v-1?hot:"#d9e6ef"}/>
-            {label(215+c*35,65+r*35,i<v?String(n):"·",i===v-1?"white":ink)}</g>;
+          return <g key={i}><rect x={199+c*35} y={45+r*35} width="32" height="32" rx="4" fill={i===v-1?hot:"var(--ml-tint)"}/>
+            {label(215+c*35,65+r*35,i<v?String(n):"·",i===v-1?"var(--ml-paper)":ink)}</g>;
         })}
       </>,"("+(top+1)+", "+(left+1)+") → "+a+" − "+b+" = "+(a-b),
       t("Khung cam đi từ trái sang phải, rồi xuống hàng. Mỗi hàng của bộ lọc là [−1, 0, 1]. Ô cam bên phải ghi tổng cột phải trừ tổng cột trái của khung.","The orange window moves across then down. Each filter row is [−1, 0, 1]. The orange output is the right column sum minus the left column sum."));
@@ -118,6 +140,8 @@ function simulate(lab:Lab,v:number,en:boolean,variant:number) {
       const point=(x:number,y:number):Point=>[25+53*x,175-5*y];
       const pred=(x:number)=>4+v*x;
       return result(t("Quãng đường (km) và thời gian (phút)","Distance (km) and time (minutes)"),<>
+        {[10,20,30].map(y=><g key={y}>{line(point(0,y),point(5,y),grid,true)}</g>)}
+        {label(52,16,t("phút","min"))}{label(307,191,"km")}
         {line([25,10],[25,175])}{line([25,175],[306,175])}
         {line(point(0,4),point(5,pred(5)))}
         {ys.map((y,i)=><g key={i}>{line(point(i+1,y),point(i+1,pred(i+1)),hot,true)}
@@ -131,6 +155,8 @@ function simulate(lab:Lab,v:number,en:boolean,variant:number) {
       const xy=(x:number,y:number):Point=>[160+34*x,172-145*y];
       const boundary=Math.log(v/(1-v));
       return result(t("Xác suất theo điểm z","Probability by score z"),<>
+        <rect x={xy(boundary,0)[0]} y="27" width={296-xy(boundary,0)[0]} height="145" fill={hot} opacity=".08"/>
+        {line(xy(-4,0),xy(4,0),grid)}{line(xy(-4,0),xy(-4,1),grid)}
         {curve(seq(81).map(i=>xy(i/10-4,p(i/10-4))))}
         {line(xy(-4,v),xy(4,v),hot,true)}{line(xy(boundary,0),xy(boundary,v),hot)}
         {label(12,31,"1")}{label(12,175,"0")}
@@ -149,8 +175,12 @@ function simulate(lab:Lab,v:number,en:boolean,variant:number) {
         return members.length?[mean(0),mean(1)]:c;
       });
       return result(t("Hai cụm và tâm hình vuông","Two clusters with square centres"),<>
+        {centers.map(([x,y],i)=><g key={i}>
+          {line([x,y],[x,46+i*110],grid,true)}
+          {label(Math.max(25,x),40+i*130,(i?"B":"A")+" · "+data.filter(p=>group(p)===i).length,i?hot:ink)}
+        </g>)}
         {data.map((p,i)=><g key={i}>{line(p,centers[group(p)]!,group(p)?hot:ink,true)}{dot(p,group(p)?hot:ink,5)}</g>)}
-        {centers.map(([x,y],i)=><rect key={i} x={x-6} y={y-6} width="12" height="12" stroke={i?hot:ink} fill="white" strokeWidth="3"/>)}
+        {centers.map(([x,y],i)=><rect key={i} x={x-6} y={y-6} width="12" height="12" stroke={i?hot:ink} fill="var(--ml-paper)" strokeWidth="3"/>)}
       </>, "SSE ≈ "+f(sum(data.map(p=>dist(p,centers[group(p)]!)))),
       t("Mỗi vòng đưa tâm về trung bình cụm rồi gán lại điểm gần nhất. Tổng bình phương khoảng cách không tăng. Tâm đứng yên vẫn có thể chỉ là tối ưu cục bộ.","Move centres to cluster means and reassign to the nearest centre. Squared distance sum cannot increase. Stable centres may still be locally optimal."));
     }
@@ -160,9 +190,10 @@ function simulate(lab:Lab,v:number,en:boolean,variant:number) {
       const a=classes.slice(0,v).split("A").length-1;
       const [x,y]=points[v-1]!;
       return result(t("Các láng giềng quanh dấu +","Neighbours around +"),<>
-        <circle cx="160" cy="100" r={Math.hypot(x-160,y-100)} fill="#e4eff8" stroke={ink} strokeDasharray="4 3"/>
-        {label(160,104,"+")}
-        {points.map(([a,b],i)=><g key={i}>{dot([a,b],classes.charAt(i)==="A"?ink:hot,9)}{label(a,b+4,classes.charAt(i),"white")}</g>)}
+        <circle cx="160" cy="100" r={Math.hypot(x-160,y-100)} fill="var(--ml-tint)" stroke={ink} strokeDasharray="4 3"/>
+        {label(160,104,"+")}{label(38,25,"k = "+v)}
+        {points.slice(0,v).map(([a,b],i)=><circle key={i} cx={a} cy={b} r="11.5" fill="none" stroke={classes[i]==="A"?ink:hot} strokeWidth="1.4"/>)}
+        {points.map(([a,b],i)=><g key={i}>{dot([a,b],classes.charAt(i)==="A"?ink:hot,9)}{label(a,b+4,classes.charAt(i),"var(--ml-paper)")}</g>)}
       </>, "A × "+a+" · B × "+(v-a)+" → "+(2*a>v?"A":"B"),
       t("Vòng tròn đi qua hàng xóm thứ k. Tăng k làm giảm ảnh hưởng của một mẫu đơn lẻ nhưng có thể xóa ranh giới nhỏ.","The circle reaches neighbour k. Larger k reduces individual influence but can erase small local boundaries."));
     }
@@ -173,10 +204,12 @@ function simulate(lab:Lab,v:number,en:boolean,variant:number) {
       const parts=[data.slice(0,n),data.slice(n)];
       const score=sum(parts.map(s=>gini(s)*s.length))/8;
       return result(t("Chia 8 mẫu thành hai lá","Split 8 samples into two leaves"),<>
-        {data.split("").map((s,i)=><g key={i}>{label(34+36*i,22,String(i+1))}{dot([34+36*i,43],s==="A"?ink:hot,12)}{label(34+36*i,47,s,"white")}</g>)}
+        {data.split("").map((s,i)=><g key={i}>{label(34+36*i,22,String(i+1))}{dot([34+36*i,43],s==="A"?ink:hot,12)}{label(34+36*i,47,s,"var(--ml-paper)")}</g>)}
         {line([16+36*n,10],[16+36*n,64],hot,true)}
-        {label(160,89,"x ≤ "+f(v)+" ?")}
-        {parts.map((s,i)=><g key={i}>{line([160,95],[80+i*160,134])}{label(80+i*160,150,(i?"> ":"≤ ")+f(v)+" · "+s)}{label(80+i*160,172,"Gini "+f(gini(s)))}</g>)}
+        <rect x="115" y="68" width="90" height="28" rx="14" fill="var(--ml-tint)"/>
+        {label(160,87,"x ≤ "+f(v)+" ?")}
+        {parts.map((s,i)=><g key={i}>{line([160,95],[80+i*160,134])}<rect x={7+i*160} y="129" width="146" height="57" rx="9" fill="var(--ml-tint)"/>
+          {label(80+i*160,150,(i?"> ":"≤ ")+f(v)+" · "+s)}{label(80+i*160,172,"Gini "+f(gini(s)))}</g>)}
       </>, "Δ Gini ≈ "+f(.5)+" − "+f(score)+" ≈ "+f(.5-score),
       t("Chọn ngưỡng làm giảm Gini nhiều nhất. Cần tính theo số mẫu mỗi lá, vì một lá thuần chỉ chứa một mẫu có thể gây hiểu lầm.","Maximise Gini reduction. Weight leaves by sample count because a pure one-sample leaf can be misleading."));
     }
@@ -187,7 +220,7 @@ function simulate(lab:Lab,v:number,en:boolean,variant:number) {
         {thresholds.map((x,i)=>{
           const y=28+i*36;
           return <g key={i}>{label(42,y+4,"x ≥ "+x)}
-            {line([83,y],[263,y],"#bbc7d5")}{line([83+x*18,y],[263,y],ink)}
+            {line([83,y],[263,y],grid)}{line([83+x*18,y],[263,y],ink)}
             {dot([83+18*v,y],hot,6)}{label(289,y+4,v>=x?"1":"0")}</g>;
         })}
       </>, yes+"/5 → "+t("Lớp ","Class ")+(yes>=3?1:0),
@@ -213,9 +246,10 @@ function simulate(lab:Lab,v:number,en:boolean,variant:number) {
         {h.map((a,i)=>{
           const y=49+i*102,c=a>0?hot:ink;
           return <g key={i}>{line([48,98],[148,y],c,!a)}{line([148,y],[271,98],c,!a)}
-            {dot([148,y],c,22)}{label(148,y+4,f(a),"white")}{label(148,y+(i?38:-30),i?"ReLU(1 − x)":"ReLU(x − 1)")}</g>;
+            {dot([148,y],c,22)}{label(148,y+4,f(a),"var(--ml-paper)")}{label(148,y+(i?38:-30),i?"ReLU(1 − x)":"ReLU(x − 1)")}</g>;
         })}
-        {dot([48,98],ink,24)}{label(48,102,f(v),"white")}{dot([271,98],ink,24)}{label(271,102,f(sum(h)),"white")}
+        {label(48,142,t("Đầu vào","Input"))}{label(271,142,t("Đầu ra","Output"))}
+        {dot([48,98],ink,24)}{label(48,102,f(v),"var(--ml-paper)")}{dot([271,98],ink,24)}{label(271,102,f(sum(h)),"var(--ml-paper)")}
       </>, "y = "+f(h[0])+" + "+f(h[1])+" = "+f(sum(h)),
       t("Nét đứt chỉ nhánh có đầu ra 0. Qua x = 1, nhánh hoạt động đổi chỗ. Nếu bỏ cả hai ReLU, hai biểu thức cộng lại luôn bằng 0.","Dashed paths output zero. The active path switches at x = 1. Without both ReLUs the two terms would always cancel."));
     }
@@ -240,10 +274,10 @@ function simulate(lab:Lab,v:number,en:boolean,variant:number) {
       const weight=(i:number)=>3-3*(1-rate)**i;
       const loss=(i:number,target:number)=>sq(weight(i)-target)/2;
       return result(t("Lỗi huấn luyện (xanh) và xác thực (cam)","Training (blue) and validation (orange) losses"),<>
-        {[0,1,2,3,4].map(y=><g key={y}>{label(12,170-y*32,String(y))}{line([30,166-y*32],[300,166-y*32],"#dce4ee",true)}</g>)}
+        {[0,1,2,3,4].map(y=><g key={y}>{label(12,170-y*32,String(y))}{line([30,166-y*32],[300,166-y*32],grid,true)}</g>)}
         {[3,2].map((a,j)=>{
           const path=seq(v+1).map((i):Point=>[30+i*16,166-loss(i,a)*32]);
-          return <g key={a}>{curve(path,j?hot:ink)}{dot(path[v]!,j?hot:ink)}</g>;
+          return <g key={a}>{curve(path,j?hot:ink,j===1)}{dot(path[v]!,j?hot:ink)}</g>;
         })}
         {[0,4,8,12,16].map(i=><g key={i}>{label(30+i*16,188,String(i))}</g>)}
       </>, "w ≈ "+f(weight(v))+" · "+t("Xác thực","Validation")+" ≈ "+f(loss(v,2)),
@@ -254,11 +288,11 @@ function simulate(lab:Lab,v:number,en:boolean,variant:number) {
       const count=hits.slice(0,v).filter(Boolean).length;
       return result(t("Truy xuất theo thứ hạng · ✓ liên quan","Ranked retrieval · ✓ relevant"),<>
         {hits.map((hit,i)=><g key={i}>
-          <rect x={14+i*50} y="22" width="42" height="63" rx="5" fill={i<v?ink:"#e1e7ed"}/>
-          {label(35+i*50,45,"#"+(i+1),i<v?"white":ink)}
-          {label(35+i*50,69,hit?"✓":"×",i<v?"white":ink)}
+          <rect x={14+i*50} y="22" width="42" height="63" rx="5" fill={i<v?ink:"var(--ml-tint)"}/>
+          {label(35+i*50,45,"#"+(i+1),i<v?"var(--ml-paper)":ink)}
+          {label(35+i*50,69,hit?"✓":"×",i<v?"var(--ml-paper)":ink)}
         </g>)}
-        <g transform="translate(0 48)">{bars(["Precision","Recall"],[count/v,count/3])}</g>
+        <g transform="translate(0 45)">{bars(["Precision","Recall"],[count/v,count/3])}</g>
       </>, "Precision = "+count+"/"+v+" · Recall = "+count+"/3",
       t("Ô xanh được chuyển vào ngữ cảnh. Ghim B ở k = 3 rồi chọn A hoặc C. Thứ tự nguồn thay đổi dù số nguồn liên quan vẫn là ba. Đây là bước truy xuất. Cần kiểm tra riêng từng phát biểu sinh ra với nguồn.","Blue passages enter the context. Pin B at k = 3 and try A or C. All rankings contain three relevant sources. This models retrieval. Check generated claims separately against sources."));
     }
@@ -269,6 +303,8 @@ function simulate(lab:Lab,v:number,en:boolean,variant:number) {
       const axis=(s:number):Point=>[160+s*u,100-s*w];
       const ratio=sum(data.map(p=>sq(project(p))))/sum(data.map(([x,y])=>x*x+y*y));
       return result(t("Chiếu dữ liệu đã căn giữa lên một trục","Project centred data onto an axis"),<>
+        {line([33,100],[287,100],grid)}{line([160,8],[160,192],grid)}
+        {label(294,104,"x")}{label(174,16,"y")}
         {line(axis(-94),axis(94))}
         {data.map(([x,y],i)=>{
           const p:Point=[160+x,100-y],q=axis(project([x,y]));
@@ -296,6 +332,9 @@ export function ModelLab({lab,lang}:{lab:Lab;lang:"vi"|"en"}) {
   const [variant,setVariant]=useState(1);
   const [saved,save]=useState<Trial|null>(null);
   const [playing,play]=useState(false);
+  const zoom=useRef<HTMLDialogElement>(null);
+  const [expanded,expand]=useState(false);
+  const legend=legends[lab];
   const root=useRef<HTMLDivElement>(null);
   const move=(x:number)=>Number(Math.min(max,Math.max(min,x)).toFixed(4));
   const change=(x:number)=>{play(false);setValue(move(x));};
@@ -314,24 +353,41 @@ export function ModelLab({lab,lang}:{lab:Lab;lang:"vi"|"en"}) {
   function chart(trial:Trial,data:ReturnType<typeof simulate>,pinned:boolean){
     const caption=(pinned?(en?"Pinned":"Đã ghim"):(en?"Current":"Hiện tại"))+" · "+name+" = "+trial.value.toLocaleString(lang)
       +(options?" · "+variantSpec?.[en?1:0]+" = "+options[trial.variant]:"");
-    return <figure>
+    return <figure className={pinned?"ml-pinned":"ml-current"}>
       {saved&&<figcaption>{caption}</figcaption>}
       <svg viewBox="0 0 320 200" role="img" aria-label={data.title+" · "+caption+" · "+data.metric}>{data.graphic}</svg>
       {pinned?<span>{data.metric}</span>:<output>{data.metric}</output>}
     </figure>;
   }
-  return <div className="model-lab" ref={root}>
-    <strong>{en?"Simulation":"Mô phỏng"} · {current.title}</strong>
+  const visuals=<>
+    {legend&&<div className="ml-key"><span>{legend[en?1:0]}</span><span>{legend[en?3:2]}</span></div>}
     <div className="ml-charts">
       {saved&&chart(saved,simulate(lab,saved.value,en,saved.variant),true)}
       {chart({value,variant},current,false)}
     </div>
+  </>;
+  const slider=<label>{name} <b>{value.toLocaleString(lang)}</b>
+    <input type="range" aria-label={name} min={min} max={max} step={step} value={value} onChange={e=>change(e.target.valueAsNumber)}/>
+  </label>;
+  return <div className="model-lab" ref={root}>
+    <div className="ml-heading"><strong>{current.title}</strong>
+      <button type="button" aria-haspopup="dialog" onClick={()=>{play(false);expand(true);zoom.current?.showModal();}}>
+        <span aria-hidden="true">⤢ </span>{en?"Enlarge":"Phóng to"}
+      </button>
+    </div>
+    <dialog ref={zoom} aria-label={current.title} onClose={()=>expand(false)}>
+      {expanded&&<>
+        <div className="ml-heading"><strong>{current.title}</strong>
+          <button type="button" onClick={()=>zoom.current?.close()}>{en?"Close":"Đóng"}</button>
+        </div>
+        {visuals}{slider}
+      </>}
+    </dialog>
+    {!expanded&&visuals}
     {options&&<label>{variantSpec?.[en?1:0]} <select value={variant} onChange={e=>{play(false);setVariant(Number(e.target.value));}}>
       {options.map((x,i)=><option key={x} value={i}>{x}</option>)}
     </select></label>}
-    <label>{name} <b>{value.toLocaleString(lang)}</b>
-      <input type="range" aria-label={name} min={min} max={max} step={step} value={value} onChange={e=>change(e.target.valueAsNumber)}/>
-    </label>
+    {!expanded&&slider}
     <div className="ml-actions">
       <button type="button" disabled={value<=min} aria-label={en?"Previous step":"Lùi một bước"} onClick={()=>change(value-step)}>−</button>
       <button type="button" onClick={()=>{if(!playing&&value>=max)setValue(min);play(!playing);}}>
