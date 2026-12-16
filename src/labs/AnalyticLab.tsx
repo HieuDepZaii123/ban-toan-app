@@ -36,7 +36,6 @@ export function AnalyticLab() {
   const calm = useCalm();
   const { values, patch, playing, stop, choose, togglePlayback } = useLessonState("analytic", analyticInit, analyticRange);
   const hit = useRef<Hit>(null);
-  const drag = useRef(false);
   const scene = values.scene ?? 0;
   const a = values.a ?? 1;
   const b = values.b ?? 1;
@@ -135,11 +134,10 @@ export function AnalyticLab() {
     if (!g) return;
     const at = pointOf(event);
     if (!nearestHandle(g.handles, at.x, at.y, scene === 1 ? 36 : 1000)) return;
-    drag.current = true;
     originDrag.current = { x: at.x, y: at.y, qx, qy };
-    event.currentTarget.setPointerCapture(event.pointerId);
     stop();
     if (scene !== 1) apply(at);
+    return true;
   };
 
   return (
@@ -157,7 +155,7 @@ export function AnalyticLab() {
           { id: 2, vi: "Đường tròn", en: "Circle" },
         ]}
       />
-      <DragGraph draw={draw} label={live} dragging={drag} onPointerDown={onDown}
+      <DragGraph draw={draw} label={live} onStart={onDown}
         onDrag={(event) => { apply(pointOf(event)); }} />
       <Live text={live} />
       {scene === 0 ? (

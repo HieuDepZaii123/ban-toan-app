@@ -349,7 +349,7 @@ function SittingView({ sitting, onChange, onFinish, onStart }: { sitting: Sittin
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [answers, cursor, onChange, onStart, slots, sitting]);
+  }, [answers, cursor, onChange, onFinish, onStart, slots, sitting]);
 
   function cardRef(index: number) {
     return (node: HTMLElement | null) => {
@@ -456,7 +456,7 @@ function SittingView({ sitting, onChange, onFinish, onStart }: { sitting: Sittin
 /** Pointer from the result to the mistake review plan, with how many questions wait there today. */
 function ReviewLink() {
   const lang = useLang();
-  const plan = useMemo(() => schedule(loadReview(), Date.now()), []);
+  const [plan] = useState(() => schedule(loadReview(), Date.now()));
   if (plan.total === 0) return null;
   return (
     <p className="exam-2025">

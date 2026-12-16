@@ -343,32 +343,17 @@ function StudyTimer() {
   const lang = useLang();
   const [running, setRunning] = useState(false);
   const [seconds, setSeconds] = useState(0);
-  const [sessionSaved, setSessionSaved] = useState(false);
 
   useEffect(() => {
-    let id: number;
-    if (running) {
-      id = window.setInterval(() => {
-        setSeconds((value) => {
-          const next = value + 1;
-          if (next % 300 === 0 && !sessionSaved) {
-            // Every 5 minutes of study, record the day
-            recordStudyDay();
-            setSessionSaved(true);
-          }
-          return next;
-        });
-      }, 1000);
-    }
-    return () => { if (id) window.clearInterval(id); };
-  }, [running, sessionSaved]);
+    if (!running) return;
+    const id = window.setInterval(() => setSeconds((value) => value + 1), 1000);
+    return () => window.clearInterval(id);
+  }, [running]);
 
   useEffect(() => {
-    if (!running && seconds > 0 && !sessionSaved) {
-      recordStudyDay();
-      setSessionSaved(true);
-    }
-  }, [running, seconds, sessionSaved]);
+    // The store counts a calendar day only once, including across multiple pauses.
+    if (seconds > 0 && (!running || seconds % 300 === 0)) recordStudyDay();
+  }, [running, seconds]);
 
   const minutes = Math.floor(seconds / 60);
   const secs = seconds % 60;
@@ -380,10 +365,10 @@ function StudyTimer() {
         <span className="timer-label">{t(lang, "Đồng hồ học tập", "Study timer")}</span>
         <span className="timer-time">{pad(minutes)}:{pad(secs)}</span>
       </summary>
-      <button type="button" className="timer-reset" onClick={() => { setSeconds(0); setSessionSaved(false); }}>
+      <button type="button" className="timer-reset" onClick={() => setSeconds(0)}>
         {t(lang, "Đặt lại", "Reset")}
       </button>
-      <p className="lecture-note">{t(lang, "Mỗi 5 phút ghi lại một ngày học.", "A study day is recorded every 5 minutes.")}</p>
+      <p className="lecture-note">{t(lang, "Ghi nhận ngày học khi tạm dừng hoặc sau mỗi 5 phút. Mỗi ngày chỉ tính một lần.", "Study is recorded on pause or every 5 minutes. Each day counts once.")}</p>
     </details>
   );
 }

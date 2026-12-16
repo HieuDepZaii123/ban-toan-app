@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { Resvg } from "@resvg/resvg-js";
 import { JSDOM } from "jsdom";
+import { sciences } from "../src/science/catalog.ts";
 import { renderSeoHead, resolveSeoSiteUrl } from "./seo-meta.ts";
 
 assert.equal(resolveSeoSiteUrl({}).href, "https://ban-toan.app/");
@@ -47,6 +48,41 @@ assert.ok(locations.every((url) => new URL(url).origin === site.origin));
 // Verify every indexable page, not only the two homepages.
 const indexed = new Set(locations);
 assert.equal(indexed.size, locations.length, "Duplicate sitemap URLs");
+
+// A missing escape in TeX can leave "5" visible while the percent sign is commented out.
+const zTest = doc("en/kien-thuc/12/z-test/index.html");
+const levels = [...zTest.querySelectorAll("math")].filter(el => el.querySelector("annotation")?.textContent?.includes("5\\%"));
+assert.ok(levels.length > 0 && levels.every(el => el.querySelector("mrow")?.textContent?.includes("5%")));
+
+// A sitemap-only loop misses a whole edition when the generator forgets to emit it.
+const mathStyles = new Set([...home.querySelectorAll('link[rel="stylesheet"][href]')]
+  .map(el => el.getAttribute("href")!)
+  .filter(href => href.startsWith("/assets/") && read(href.slice(1)).includes(".katex-mathml")));
+assert.ok(mathStyles.size > 0, "Formula CSS must load with the page before the interactive lesson");
+assert.ok(english.querySelector('a[href="/en/khoa-hoc"]'));
+for (const lang of ["vi", "en"]) {
+  const root = lang === "en" ? "/en/khoa-hoc" : "/khoa-hoc";
+  const directory = doc(root.slice(1) + "/index.html");
+  for (const science of [null, ...sciences]) {
+    const suffix = science ? "/" + science.id : "";
+    const path = root + suffix;
+    const page = doc(path.slice(1) + "/index.html");
+    assert.ok(indexed.has(new URL(path, site).href), path);
+    assert.ok([...page.querySelectorAll('link[rel="stylesheet"]')].some(el => mathStyles.has(el.getAttribute("href")!)), path);
+    assert.equal(page.documentElement.lang, lang, path);
+    assert.ok(page.querySelector('#root') && page.querySelector('script[type="module"][src]'), path);
+    assert.equal(page.querySelector('link[hreflang="vi"]')?.getAttribute("href"), new URL("/khoa-hoc" + suffix, site).href);
+    assert.equal(page.querySelector('link[hreflang="en"]')?.getAttribute("href"), new URL("/en/khoa-hoc" + suffix, site).href);
+    assert.equal(page.querySelector('meta[property="og:locale"]')?.getAttribute("content"), lang === "en" ? "en_US" : "vi_VN");
+    const data = [...page.querySelectorAll('script[type="application/ld+json"]')].map(el => JSON.parse(el.textContent!));
+    assert.deepEqual(data.map(item => item["@type"]).sort(), ["BreadcrumbList", "LearningResource"]);
+    assert.equal(data.find(item => item["@type"] === "LearningResource").inLanguage, lang);
+    if (science) {
+      assert.ok(directory.querySelector(`a[href="${path}"]`), path);
+      assert.equal(page.querySelector("h1")?.textContent, lang === "en" ? science.titleEn : science.title);
+    }
+  }
+}
 for (const href of locations) {
   const path = new URL(href).pathname;
   const page = doc(path === "/" ? "index.html" : path.replace(/^\//, "").replace(/\/$/, "") + "/index.html");

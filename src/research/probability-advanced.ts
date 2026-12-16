@@ -38,7 +38,7 @@ export const probabilityAdvancedStudies: Study[] = [
     plotY: "ex",
     measure: (params) => {
       const p = num(params, "p");
-      return { p, ex: 0 * (1 - p) + 1 * p };
+      return { p, ex: p };
     },
     formula: (p) => p,
     tol: 1e-9,

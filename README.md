@@ -16,7 +16,7 @@ Menu chia năm nhóm, đúng như `src/ui/navLinks.ts`.
 - **Công thức** (`/so-cong-thuc`): sổ công thức theo nhóm.
 - **Phương pháp giải** (`/phuong-phap`): cách giải theo dạng, có phép kiểm SymPy.
 - **Tài liệu ôn tập** (`/tai-lieu`): gói ôn theo chủ đề, xuất ra PDF hoặc Word.
-- **Khoa học** (`/khoa-hoc`): lập trình toán, ứng dụng dữ liệu, đề trường chuyên, vật lý toán.
+- **Khoa học** có hai đường dẫn `/khoa-hoc` và `/en/khoa-hoc`. Mỗi chuyên đề trong `src/science/catalog.ts` đều có trang trực tiếp cho cả hai ngôn ngữ. Mở lại trang vẫn dùng được các công cụ tương tác và sổ công thức.
 - **Nghiên cứu** (`/nghien-cuu`): các bài dẫn dắt nêu giả thuyết, đo, rồi kết luận.
 
 **Luyện tập**

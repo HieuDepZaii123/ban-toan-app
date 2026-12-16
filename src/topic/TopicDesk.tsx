@@ -41,6 +41,7 @@ const ShapeLab = lazy(() => import("../labs/ShapeLab.tsx").then((mod) => ({ defa
 const ComboLab = lazy(() => import("../labs/ComboLab.tsx").then((mod) => ({ default: mod.ComboLab })));
 const ThongKeLab = lazy(() => import("../labs/ThongKeLab.tsx").then((mod) => ({ default: mod.ThongKeLab })));
 
+const EMPTY_QUESTIONS: Question[] = [];
 type Loaded = { id: string; lesson: Lesson | null; questions: Question[]; vary: Vary[]; failed: boolean };
 
 const labs: Partial<Record<CardId, ComponentType>> = {
@@ -106,7 +107,7 @@ export function TopicDesk({ id }: { id: string }) {
 
   const ready = pack?.id === topic?.id ? pack : null;
   const lesson = ready?.lesson ?? null;
-  const questions = ready?.questions ?? [];
+  const questions = ready?.questions ?? EMPTY_QUESTIONS;
   const vary = ready?.vary ?? [];
   const terms = useMemo(() => searchTerms(searchQuery), [searchQuery]);
   const matches = useMemo(

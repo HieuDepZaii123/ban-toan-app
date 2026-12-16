@@ -7,9 +7,8 @@ import {
   groupLabel,
   resultDetail,
   resultTitle,
-  searchSite,
-  type SearchResult,
 } from "../lib/search.ts";
+import { useSiteSearch } from "./useSiteSearch.ts";
 import { t } from "../lib/text.ts";
 import { useLang } from "./useLang.ts";
 
@@ -24,14 +23,20 @@ export function QuickSearch() {
   const lang = useLang();
   const { go } = useRoute();
   const [open, setOpen] = useState(false);
-  const [query, setQuery] = useState("");
-  const [results, setResults] = useState<SearchResult[]>([]);
+  const [query, setText] = useState("");
+  const { results, loading } = useSiteSearch(open ? query : "", lang, 8, 80);
   const [active, setActive] = useState(0);
-  const [loading, setLoading] = useState(false);
+  const setQuery = (value: string) => {
+    setText(value);
+    setActive(0);
+  };
   const opener = useRef<HTMLButtonElement>(null);
   const input = useRef<HTMLInputElement>(null);
 
-  const show = useCallback(() => setOpen(true), []);
+  const show = useCallback(() => {
+    setOpen(true);
+    setActive(0);
+  }, []);
   const close = useCallback(() => {
     setOpen(false);
     opener.current?.focus();
@@ -65,30 +70,6 @@ export function QuickSearch() {
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [open, close]);
-
-  useEffect(() => {
-    if (!open || !query.trim()) return;
-    let live = true;
-    setLoading(true);
-    const timer = window.setTimeout(() => {
-      void searchSite(query, lang, 8)
-        .then((rows) => {
-          if (!live) return;
-          setResults(rows);
-          setActive(0);
-          setLoading(false);
-        })
-        .catch(() => {
-          if (!live) return;
-          setResults([]);
-          setLoading(false);
-        });
-    }, 80);
-    return () => {
-      live = false;
-      window.clearTimeout(timer);
-    };
-  }, [open, query, lang]);
 
   const onInputKey = (event: ReactKeyboardEvent<HTMLInputElement>) => {
     if (event.key === "ArrowDown") {

@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import "katex/dist/katex.min.css";
 import regularUrl from "../docs/fonts/Sans-Regular.ttf";
 import boldUrl from "../docs/fonts/Sans-Bold.ttf";
 import italicUrl from "../docs/fonts/Sans-Italic.ttf";

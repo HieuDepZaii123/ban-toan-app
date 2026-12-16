@@ -31,7 +31,7 @@ export function FinanceFormulas() {
           placeholder={vi ? "Ví dụ: hòa vốn, WACC, ROE" : "Try break-even, WACC, ROE"}
           style={{ display: "block", width: "100%", boxSizing: "border-box", padding: "0.65rem", font: "inherit" }} />
       </label>
-      <p aria-live="polite">{count ? count + (vi ? " công thức" : " formulas") :
+      <p aria-live="polite">{count ? count + (vi ? " công thức" : count === 1 ? " formula" : " formulas") :
         (vi ? "Không tìm thấy. Thử nhập tên ngắn hơn." : "No matches. Try a shorter name.")}</p>
       {matches.map(({ title, items }) => items.length > 0 && (
         <section key={title[0]}>

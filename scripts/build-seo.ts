@@ -19,6 +19,7 @@ type SeoPage = {
   body: string;
   structuredData?: Record<string, unknown>[];
   noindex?: boolean;
+  interactive?: boolean;
 };
 
 const dist = resolve("dist");
@@ -247,23 +248,40 @@ for (const grade of GRADES) {
   }
 }
 
-addPage({
-  path: "/khoa-hoc",
-  title: "Toán ứng dụng trong khoa học · Bàn Toán",
-  description: "Khám phá cách dùng toán trong lập trình, dữ liệu, vật lý, hóa học và thống kê.",
-  body: `<article>${breadcrumb("/khoa-hoc", "Toán ứng dụng")}<h1>Toán ứng dụng trong khoa học</h1>${paragraph("Các bài học kết nối toán học với lập trình, dữ liệu, vật lý, hóa học, thống kê và tài chính.")}${linkList(sciences.map((science) => ({ href: `/khoa-hoc/${science.id}`, label: science.title })))}</article>`,
-  structuredData: [learningResource("Toán ứng dụng trong khoa học", "/khoa-hoc", "Toán học ứng dụng trong lập trình, dữ liệu, vật lý, hóa học và thống kê.", "Course"), breadcrumbData("/khoa-hoc", "Toán ứng dụng")],
-});
-
-for (const science of sciences) {
-  const path = `/khoa-hoc/${science.id}`;
+// Every science page needs the React entry point for labs, searches and saved progress.
+const scienceEn = "/en/khoa-hoc";
+for (const lang of ["vi", "en"] as const) {
+  const en = lang === "en";
+  const root = en ? scienceEn : "/khoa-hoc";
+  const heading = en ? "Applied mathematics in science" : "Toán ứng dụng trong khoa học";
+  const intro = en
+    ? "Explore maths in programming, data analysis, physics, chemistry, statistics, finance and accounting."
+    : "Khám phá cách dùng toán trong lập trình, phân tích dữ liệu, vật lý, hóa học, thống kê, tài chính và kế toán.";
+  const links = sciences.map((science) => ({
+    href: `${root}/${science.id}`,
+    label: en ? science.titleEn : science.title,
+  }));
   addPage({
-    path,
-    title: `${science.title} · Bàn Toán`,
-    description: science.blurb,
-    body: `<article>${breadcrumb(path, science.title)}<h1>${escapeHtml(science.title)}</h1>${paragraph(science.blurb)}<p><a href="/khoa-hoc">Xem các chủ đề toán ứng dụng</a></p></article>`,
-    structuredData: [learningResource(science.title, path, science.blurb, "Study guide"), breadcrumbData(path, science.title)],
+    path: root,
+    interactive: true,
+    title: `${heading} · Bàn Toán`,
+    description: intro,
+    body: `<article>${breadcrumb(root, heading, en)}<h1>${heading}</h1>${paragraph(intro)}${linkList(links)}</article>`,
+    structuredData: [learningResource(heading, root, intro, "Course", lang), breadcrumbData(root, heading)],
   });
+  for (const science of sciences) {
+    const path = `${root}/${science.id}`;
+    const title = en ? science.titleEn : science.title;
+    const blurb = en ? science.blurbEn : science.blurb;
+    addPage({
+      path,
+      interactive: true,
+      title: `${title} · Bàn Toán`,
+      description: blurb,
+      body: `<article>${breadcrumb(path, title, en)}<h1>${escapeHtml(title)}</h1>${paragraph(blurb)}<p><a href="${root}">${en ? "All science topics" : "Xem các chủ đề toán ứng dụng"}</a></p></article>`,
+      structuredData: [learningResource(title, path, blurb, "Study guide", lang), breadcrumbData(path, title)],
+    });
+  }
 }
 
 addPage({
@@ -447,7 +465,7 @@ addPage({
   path: englishRoot,
   title: "Bàn Toán — Math grades 1–12, topics and step-by-step solutions",
   description: "Learn mathematics by understanding it. Lessons for grades 1–12 with worked examples, interactive figures, practice and step-by-step solutions.",
-  body: `<article><h1>Learn math with Bàn Toán</h1>${enParagraph("Bàn Toán is a living desk for mathematics from grade 1 to grade 12: read a lesson, move the figures, practise, and read step-by-step solutions on the same page.")}<h2>Mathematics by grade</h2>${linkList(GRADES.map((grade) => ({ href: `${englishGradeIndex}/${grade}`, label: `Grade ${grade}` })))}<h2>Upper-secondary topics</h2>${linkList(topics.filter((topic) => topic.status === "ready").map((topic) => ({ href: `/en/t/${topic.id}`, label: topic.titleEn })))}<h2>Solving methods</h2><p><a href="${englishMethods}">The four solving methods in English</a></p></article>`,
+  body: `<article><h1>Learn math with Bàn Toán</h1>${enParagraph("Bàn Toán is a living desk for mathematics from grade 1 to grade 12: read a lesson, move the figures, practise, and read step-by-step solutions on the same page.")}<h2>Mathematics by grade</h2>${linkList(GRADES.map((grade) => ({ href: `${englishGradeIndex}/${grade}`, label: `Grade ${grade}` })))}<h2>Upper-secondary topics</h2>${linkList(topics.filter((topic) => topic.status === "ready").map((topic) => ({ href: `/en/t/${topic.id}`, label: topic.titleEn })))}<h2>Applications</h2><p><a href="${scienceEn}">Applied mathematics in science</a></p><h2>Solving methods</h2><p><a href="${englishMethods}">The four solving methods in English</a></p></article>`,
   structuredData: [{
     "@context": "https://schema.org",
     "@type": "EducationalOrganization",
@@ -529,9 +547,12 @@ for (const page of pages) {
   const paired = pages.some((candidate) => candidate.path === vi) && pages.some((candidate) => candidate.path === en);
   let html = pageHtml(page, template);
   if (paired) {
-    if (english) {
+    if (english && !page.interactive) {
       const head = renderSeoHead({ ...page, siteUrl });
-      html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${head}<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png"><style>body{max-width:48rem;margin:auto;padding:1.2rem;font:1.1rem/1.65 system-ui;color:#172e35}math{font-size:1.1em}li{margin:.4em 0}summary{cursor:pointer}a{color:#075d74}</style></head><body><nav><a href="${vi}" lang="vi">Tiếng Việt</a></nav><main>${page.body}</main></body></html>`
+      html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${head}<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png"><style>body{max-width:48rem;margin:auto;padding:1.2rem;font:1.1rem/1.65 system-ui;color:#172e35}math{font-size:1.1em}li{margin:.4em 0}summary{cursor:pointer}a{color:#075d74}</style></head><body><nav><a href="${vi}" lang="vi">Tiếng Việt</a></nav><main>${page.body}</main></body></html>`;
+    }
+    if (english) {
+      html = html.replace('<html lang="vi">', '<html lang="en">')
         .replace('content="vi_VN"', 'content="en_US"')
         .replace(/<meta property="og:locale:alternate"[^>]*>/, '<meta property="og:locale:alternate" content="vi_VN" />');
     }
@@ -562,7 +583,7 @@ if (siteUrl) {
   const urlXml = (page: SeoPage): string => {
     const loc = escapeHtml(new URL(page.path, siteUrl).href);
     const isHome = page.path === "/";
-    const isTopicOrLesson = page.path.startsWith("/t/") || page.path.startsWith("/kien-thuc/") || page.path.startsWith("/phuong-phap/") || page.path.startsWith("/tai-lieu/") || page.path.startsWith("/luyen-lop/");
+    const isTopicOrLesson = /^\/(?:en\/)?khoa-hoc\//.test(page.path) || page.path.startsWith("/t/") || page.path.startsWith("/kien-thuc/") || page.path.startsWith("/phuong-phap/") || page.path.startsWith("/tai-lieu/") || page.path.startsWith("/luyen-lop/");
     const priority = isHome ? "1.0" : isTopicOrLesson ? "0.8" : "0.6";
     const changefreq = isHome || isTopicOrLesson ? "weekly" : "monthly";
     return `  <url><loc>${loc}</loc><changefreq>${changefreq}</changefreq><priority>${priority}</priority></url>`;

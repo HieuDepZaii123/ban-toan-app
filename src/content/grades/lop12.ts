@@ -1084,25 +1084,25 @@ export const lop12: GradeBook = {
         {
           "id": "z-test",
           "title": "Kiểm định z",
-          "summary": "Kiểm định $z$ so sánh trung bình mẫu với một giá trị giả định $\\mu_0$ khi đã biết độ lệch chuẩn tổng thể $\\sigma$, hoặc khi mẫu lớn. Thống kê là $z=\\frac{\\bar x-\\mu_0}{\\sigma/\\sqrt n}$. Với mức ý nghĩa $\\alpha=5\\%$ hai phía, ngưỡng là $1,96$.",
+          "summary": "Với mẫu ngẫu nhiên độc lập và độ lệch chuẩn tổng thể $\\sigma>0$ đã biết, dùng $z=\\frac{\\bar x-\\mu_0}{\\sigma/\\sqrt n}$ để kiểm định $H_0$ cho rằng $\\mu=\\mu_0$. Khi tổng thể có phân phối chuẩn, kiểm định hai phía ở mức $\\alpha=5\\%$ có ngưỡng xấp xỉ $\\pm 1{,}96$.",
           "examples": [
             {
-              "prompt": "Mẫu $n=36$ có trung bình $\\bar x=7,5$. Giả thuyết $H_0$: $\\mu_0=8$ và $\\sigma=1$. Kiểm định ở mức $5\\%$.",
+              "prompt": "Lấy mẫu ngẫu nhiên gồm $36$ quan sát độc lập từ tổng thể chuẩn có $\\sigma=1$. Biết $\\bar x=7{,}5$, hãy kiểm định $H_0$ cho rằng $\\mu=8$ so với $H_1$ cho rằng $\\mu\\ne 8$ ở mức $5\\%$.",
               "steps": [
                 {
                   "claim": "Sai số chuẩn bằng $\\sigma/\\sqrt n=1/6$.",
                   "why": "Sai số chuẩn đo độ dao động của trung bình mẫu, nhỏ hơn độ lệch chuẩn của từng quan sát."
                 },
                 {
-                  "claim": "Thống kê $z=(7,5-8)/(1/6)=-3$.",
-                  "why": "Tử là khoảng cách từ trung bình mẫu tới giá trị giả định, mẫu là sai số chuẩn."
+                  "claim": "Thống kê $z=(7{,}5-8)/(1/6)=-3$.",
+                  "why": "Tử số là độ lệch có dấu giữa trung bình mẫu và giá trị giả định. Mẫu số là sai số chuẩn."
                 },
                 {
                   "claim": "Vì $|z|=3>1,96$ nên bác bỏ $H_0$ ở mức $5\\%$.",
-                  "why": "Ngưỡng hai phía $1,96$ ứng với $5%$. Giá trị tuyệt đối vượt ngưỡng thì kết luận có khác biệt."
+                  "why": "Chia mức ý nghĩa $5\\%$ đều cho hai đuôi, mỗi đuôi $2{,}5\\%$. Giá trị $|z|$ vượt ngưỡng xấp xỉ $1{,}96$."
                 }
               ],
-              "ket": "Trung bình khác $8$ ở mức ý nghĩa $5\\%$.",
+              "ket": "Ở mức ý nghĩa $5\\%$, có đủ bằng chứng để kết luận trung bình tổng thể khác $8$.",
               "checks": [
                 {
                   "expr": "(Rational(15,2)-8)/(1/sqrt(36))",
@@ -1135,7 +1135,7 @@ export const lop12: GradeBook = {
               "why": "Chia độ lệch chuẩn cho căn bậc hai của cỡ mẫu, tức chia $10$ cho $10$."
             },
             {
-              "prompt": "Mẫu $n=64$ có $\\bar x=48$, $\\mu_0=50$ và $\\sigma=8$. Tính $z$ và cho biết có bác bỏ $H_0$ ở mức $5\\%$ không.",
+              "prompt": "Mẫu $n=64$ có $\\bar x=48$, $\\mu_0=50$ và $\\sigma=8$. Tính $z$ và cho biết có bác bỏ $H_0$ trong kiểm định hai phía ở mức $5\\%$ không.",
               "answer": "Ta có $z=-2$ nên bác bỏ $H_0$ vì $|z|>1,96$.",
               "checks": [
                 {
@@ -1154,8 +1154,8 @@ export const lop12: GradeBook = {
           "titleEn": "The z-test",
           "figure": undefined,
           "topicId": "thong-ke",
-          "whyTrue": "Trung bình mẫu dao động quanh trung bình tổng thể theo phân phối chuẩn khi mẫu lớn. Chia khoảng lệch cho sai số chuẩn thì được một đại lượng so sánh được với ngưỡng chuẩn.",
-          "pitfalls": "Dùng kiểm định $z$ khi chưa biết $\\sigma$ và mẫu nhỏ, hoặc quên nhân đôi mức ý nghĩa khi kiểm định hai phía. Trường hợp đó phải dùng kiểm định $t$.",
+          "whyTrue": "Khi $H_0$ đúng và tổng thể chuẩn, thống kê $z$ có phân phối chuẩn tắc. Với tổng thể không chuẩn có phương sai hữu hạn, có thể dùng xấp xỉ chuẩn nếu mẫu độc lập, cùng phân phối và đủ lớn.",
+          "pitfalls": "Kiểm định hai phía dành $\\alpha/2$ cho mỗi đuôi. Nếu chưa biết $\\sigma$ và lấy mẫu ngẫu nhiên độc lập từ tổng thể chuẩn, dùng kiểm định $t$ với $n-1$ bậc tự do khi $n>1$ và độ lệch chuẩn mẫu dương.",
           "dataNote": undefined,
           "widget": undefined
         },

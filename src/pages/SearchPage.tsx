@@ -1,12 +1,11 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo } from "react";
 import { A } from "../lib/route.tsx";
 import { useRoute } from "../lib/useRoute.ts";
 import {
   SEARCH_GROUPS,
   SEARCH_SUGGESTIONS,
-  searchSite,
-  type SearchResult,
 } from "../lib/search.ts";
+import { useSiteSearch } from "../ui/useSiteSearch.ts";
 import { t } from "../lib/text.ts";
 import { PageFrame } from "../ui/PageFrame.tsx";
 import { useLang } from "../ui/useLang.ts";
@@ -15,45 +14,12 @@ import { useLang } from "../ui/useLang.ts";
 export function SearchPage() {
   const lang = useLang();
   const { search, go } = useRoute();
-  const urlQuery = new URLSearchParams(search).get("q") ?? "";
-  const [query, setQuery] = useState(urlQuery);
-  const [results, setResults] = useState<SearchResult[]>([]);
-  const [loading, setLoading] = useState(false);
+  const query = new URLSearchParams(search).get("q") ?? "";
+  const { results, loading } = useSiteSearch(query, lang, 60, 100);
 
   useEffect(() => {
     document.title = t(lang, "Tìm kiếm · Bàn Toán", "Search · Bàn Toán");
   }, [lang]);
-
-  useEffect(() => {
-    setQuery(urlQuery);
-  }, [urlQuery]);
-
-  useEffect(() => {
-    if (!query.trim()) {
-      setResults([]);
-      setLoading(false);
-      return;
-    }
-    let live = true;
-    setLoading(true);
-    const timer = window.setTimeout(() => {
-      void searchSite(query, lang, 60)
-        .then((rows) => {
-          if (!live) return;
-          setResults(rows);
-          setLoading(false);
-        })
-        .catch(() => {
-          if (!live) return;
-          setResults([]);
-          setLoading(false);
-        });
-    }, 100);
-    return () => {
-      live = false;
-      window.clearTimeout(timer);
-    };
-  }, [query, lang]);
 
   const groups = useMemo(
     () =>
@@ -64,7 +30,6 @@ export function SearchPage() {
   );
 
   const update = (value: string) => {
-    setQuery(value);
     const params = new URLSearchParams(search);
     if (value.trim()) params.set("q", value);
     else params.delete("q");

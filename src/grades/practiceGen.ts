@@ -4,6 +4,7 @@
  * Đáp số tính bằng TypeScript; `check` là biểu thức sympy tính lại độc lập.
  */
 import type { GradeQuestion } from "./practiceBank.ts";
+import { originalPracticeId } from "./practiceId.ts";
 
 const PER_TEMPLATE = 10;
 
@@ -1220,7 +1221,7 @@ export function generatePractice(existing: readonly GradeQuestion[], grades: rea
   return grades.flatMap((grade) => build(grade, new Set(existing.filter((item) => item.grade === grade).map((item) => item.prompt))));
 }
 
-/** Mẫu sinh ra câu `id`, ví dụ `l10-dinh-3` → `dinh`. */
+/** Cả `l10-dinh-3` và `quick-l10-dinh-3` đều thuộc mẫu `dinh`. */
 export function templateKeyOf(id: string): string {
-  return /^l\d+-(.+)-\d+$/.exec(id)?.[1] ?? "";
+  return /^l\d+-(.+)-\d+$/.exec(originalPracticeId(id))?.[1] ?? "";
 }

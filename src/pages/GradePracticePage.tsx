@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { dangOf, gradeDangs } from "../grades/dangTable.ts";
 import { questionsForGrade, type GradeQuestion } from "../grades/practiceBank.ts";
+import { originalPracticeId } from "../grades/practiceId.ts";
 import {
   GRADE_PRACTICE_KEY,
   answerGrade,
@@ -45,7 +46,7 @@ export function GradePracticePage({ path }: { path: string }) {
   if (!Number.isInteger(grade) || grade < 1 || grade > 12) {
     return <Picker missing />;
   }
-  return <GradeRun grade={grade} />;
+  return <GradeRun key={grade} grade={grade} />;
 }
 
 function Picker({ missing = false }: { missing?: boolean }) {
@@ -86,41 +87,45 @@ function GradeRun({ grade }: { grade: number }) {
   const [bag, setBag] = useState(loadBag);
   const [dangId, setDangId] = useState("");
   const [onlyWrong, setOnlyWrong] = useState(false);
-  const [index, setIndex] = useState(() => gradeIndex(ids, loadBag(), grade));
-  const pool = items.flatMap((item, at) => (!dangId || dangOf(grade, item.id)?.id === dangId ? [at] : []));
+  const index = gradeIndex(ids, bag, grade);
+  const types = items.map((item) => dangOf(grade, item.id));
+  const pool = items.flatMap((_, at) => !dangId || types[at]?.id === dangId ? [at] : []);
   const active = pool.includes(index) ? index : pool[0] ?? 0;
-  const question = items[active] ?? items[0];
+  const question = items[active];
+  const questionId = question?.id;
   useEffect(() => {
-    if (!question) return;
-    const next = rememberGrade(bag, grade, question.id);
-    saveBag(next);
-    if (next.at[String(grade)] !== bag.at[String(grade)]) setBag(next);
-  }, [grade, active]);
+    if (questionId) saveBag(rememberGrade(bag, grade, questionId));
+  }, [bag, grade, questionId]);
   if (!question) return <Picker missing />;
+
   const picked = bag.picks[gradePickKey(grade, question.id)];
-  const wrongAt = items.flatMap((item, at) => {
+  const wrongAt: number[] = [];
+  let right = 0;
+  for (const at of pool) {
+    const item = items[at]!;
     const choice = bag.picks[gradePickKey(grade, item.id)];
-    return choice !== undefined && choice !== item.answer ? [at] : [];
-  });
-  const right = items.filter((item) => bag.picks[gradePickKey(grade, item.id)] === item.answer).length;
+    if (choice === item.answer) right++;
+    else if (choice !== undefined) wrongAt.push(at);
+  }
 
   const choose = (choice: number) => {
-    const next = answerGrade(bag, grade, question.id, choice);
-    setBag(next);
-    saveBag(next);
+    setBag((prev) => answerGrade(prev, grade, question.id, choice));
+  };
+  const jumpTo = (at: number) => {
+    const id = ids[at];
+    if (id) setBag((prev) => rememberGrade(prev, grade, id));
   };
   const chooseDang = (id: string) => {
     setDangId(id);
-    const first = items.findIndex((item) => !id || dangOf(grade, item.id)?.id === id);
-    if (first >= 0) setIndex(first);
+    setOnlyWrong(false);
+    jumpTo(types.findIndex((type) => !id || type?.id === id));
   };
   const move = (delta: number) => {
-    const base = onlyWrong && wrongAt.length > 0 ? wrongAt.filter((at) => pool.includes(at)) : pool;
-    const nav = base.length > 0 ? base : pool;
+    const nav = onlyWrong && wrongAt.length > 0 ? wrongAt : pool;
     const place = nav.indexOf(active);
-    setIndex(nav[(place + delta + nav.length) % nav.length] ?? 0);
+    jumpTo(nav[(place + delta + nav.length) % nav.length] ?? active);
   };
-  const dang = dangOf(grade, question.id);
+  const dang = types[active];
 
   return (
     <PageFrame
@@ -135,7 +140,7 @@ function GradeRun({ grade }: { grade: number }) {
             {t(lang, `Tất cả (${items.length})`, `All (${items.length})`)}
           </button>
           {dangs.map((item) => {
-            const count = items.filter((entry) => dangOf(grade, entry.id)?.id === item.id).length;
+            const count = types.filter((type) => type?.id === item.id).length;
             if (count === 0) return null;
             return (
               <button key={item.id} type="button" className="text-btn" aria-pressed={dangId === item.id} onClick={() => chooseDang(item.id)}>
@@ -152,7 +157,7 @@ function GradeRun({ grade }: { grade: number }) {
         index={Math.max(0, pool.indexOf(active))}
         actions={
           <>
-            <button type="button" aria-pressed={onlyWrong} disabled={wrongAt.length === 0} onClick={() => { setOnlyWrong((value) => !value); if (!onlyWrong && wrongAt[0] !== undefined) setIndex(wrongAt[0]); }}>
+            <button type="button" aria-pressed={onlyWrong} disabled={wrongAt.length === 0} onClick={() => { setOnlyWrong((value) => !value); if (!onlyWrong && wrongAt[0] !== undefined) jumpTo(wrongAt[0]); }}>
               {t(lang, `Ôn câu sai (${wrongAt.length})`, `Review misses (${wrongAt.length})`)}
             </button>
             <A className="practice-link" href={`/kien-thuc/${grade}`}>{t(lang, `Bài học lớp ${grade}`, `Grade ${grade} lessons`)}</A>
@@ -173,7 +178,7 @@ function GradeRun({ grade }: { grade: number }) {
 function QuestionCard({ question, picked, dang, onChoose, footer }: { question: GradeQuestion; picked: number | undefined; dang?: string; onChoose: (choice: number) => void; footer?: ReactNode }) {
   const lang = useLang();
   // Preserve choice letters from before generated upper-grade IDs gained their namespace.
-  const shuffleId = question.id.replace(/^quick-(l(?:10|11|12)-.+-\d+)$/, "$1");
+  const shuffleId = originalPracticeId(question.id);
   return (
     <article className="tool-card">
       {dang ? <p className="lecture-note">{t(lang, "Dạng bài", "Exercise type")}: {dang}</p> : null}

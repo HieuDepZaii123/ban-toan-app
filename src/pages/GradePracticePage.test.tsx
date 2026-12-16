@@ -55,3 +55,26 @@ test("keeps the saved choice A on the resumed parabola question", () => {
   fireEvent.click(screen.getByRole("button", { name: "Review misses (1)" }));
   checkChoice();
 });
+
+test("counts and reviews only the misses in the chosen exercise type", () => {
+  setLang("en");
+  const questions = questionsForGrade(10);
+  const wrong = (id: string) => (questions.find(q => q.id === id)!.answer + 1) % 4;
+  localStorage.setItem(GRADE_PRACTICE_KEY, JSON.stringify({
+    at: { "10": "l10-taphop" },
+    picks: { "10:l10-taphop": wrong("l10-taphop"), "10:l10-dinh-3": wrong("quick-l10-dinh-3") },
+  }));
+  renderAt("/luyen-lop/10", <GradePracticePage path="/luyen-lop/10" />);
+  expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "2");
+  fireEvent.click(screen.getByRole("button", { name: /^Quadratic functions/ }));
+  expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "1");
+  fireEvent.click(screen.getByRole("button", { name: "Review misses (1)" }));
+  const current = () => JSON.parse(localStorage.getItem(GRADE_PRACTICE_KEY)!).at["10"];
+  expect(current()).toBe("quick-l10-dinh-3");
+  fireEvent.click(screen.getByRole("button", { name: /Next/ }));
+  expect(current()).toBe("quick-l10-dinh-3");
+  fireEvent.click(screen.getByRole("button", { name: /^Sets/ }));
+  expect(screen.getByRole("button", { name: "Review misses (1)" })).toHaveAttribute("aria-pressed", "false");
+  expect(current()).toBe("l10-taphop");
+  expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "1");
+});

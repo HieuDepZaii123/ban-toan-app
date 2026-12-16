@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { cards, streamName, streams } from "../content/cards.ts";
 import { topicById } from "../content/catalog.ts";
 import { countRight, useSlice } from "../lib/store.ts";
@@ -11,12 +11,12 @@ import { useLang } from "../ui/useLang.ts";
 export function ProgressReportPage() {
   const lang = useLang();
   const data = useSlice((d) => d);
-  const now = new Date();
+  const [now] = useState(() => new Date());
   const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
 
   const totalQuestions = cards.reduce((sum, c) => sum + c.questions, 0);
   const done = countRight(data.right);
-  const wrongKeys = Object.keys(data.wrong);
+  const wrongKeys = useMemo(() => Object.keys(data.wrong), [data.wrong]);
   const bookmarks = Object.keys(data.bookmarks);
 
   const byTopic = useMemo(

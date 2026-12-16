@@ -73,7 +73,7 @@ function cleanAttrs(raw: string): string {
     let value = m[2] ?? "";
     if (/^["']/.test(value)) value = value.slice(1, -1);
     value = decode(value);
-    const flat = value.replace(/[\s\u0000-\u001f]/g, "").toLowerCase();
+    const flat = value.replace(/[\s\p{Cc}]/gu, "").toLowerCase();
     if (/javascript:|vbscript:|data:/.test(flat)) continue;
     if (unsafeCss(value)) continue;
     out += ` ${name === "viewbox" ? "viewBox" : name === "preserveaspectratio" ? "preserveAspectRatio" : name}="${escapeAttr(value)}"`;

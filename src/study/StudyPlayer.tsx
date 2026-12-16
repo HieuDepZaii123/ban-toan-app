@@ -46,6 +46,7 @@ export function StudyPlayer() {
   }, [book.ids, category.id, playing, repeat, shuffle, track?.id, volume]);
 
   function stop() {
+    playingRef.current = false;
     setPlaying(false);
     video.current?.pause();
   }
@@ -53,8 +54,17 @@ export function StudyPlayer() {
   function play() {
     const el = video.current;
     if (!el) return;
+    void el.play().catch(() => {
+      if (el !== video.current) return;
+      playingRef.current = false;
+      setPlaying(false);
+    });
+  }
+
+  function selectTrack(id: string) {
+    if (!id) stop();
     setBroken(false);
-    void el.play().catch(() => setPlaying(false));
+    setTrackId(id);
   }
 
   // Chỉ đọc ref và setter ổn định, nên bản tạo lúc mount vẫn đúng khi gọi từ onStateChange.
@@ -70,23 +80,18 @@ export function StudyPlayer() {
       if (auto || playingRef.current) play();
       return;
     }
-    setTrackId(pick.id);
+    selectTrack(pick.id);
   });
 
-  // A new track: the <video> src changes; keep playing if music was on.
-  useEffect(() => {
-    if (!track) {
-      // Danh sách trống (đổi sang thể loại đã xóa hết, hoặc vừa xóa bài cuối): dừng hẳn bài cũ.
-      stop();
-      return;
-    }
-    setBroken(false);
-    if (playingRef.current) play();
-  }, [track?.id]);
-
+  // A new track mounts a new <video>, so reapply the volume before resuming it.
+  const currentId = track?.id;
   useEffect(() => {
     if (video.current) video.current.volume = Math.max(0, Math.min(1, volume / 100));
-  }, [volume]);
+  }, [volume, currentId]);
+
+  useEffect(() => {
+    if (currentId && playingRef.current) play();
+  }, [currentId]);
 
   useEffect(() => {
     const show = () => setOpen(true);
@@ -105,11 +110,12 @@ export function StudyPlayer() {
 
   function removeTrack(id: string) {
     setBook(hideTrack(book, category.id, id));
-    if (track?.id === id) setTrackId(afterDelete(playlist.map((item) => item.id), id, id).nextId);
+    if (track?.id === id) selectTrack(afterDelete(playlist.map((item) => item.id), id, id).nextId);
   }
 
   function toggle() {
     if (playing) return stop();
+    setBroken(false);
     playingRef.current = true;
     play();
   }
@@ -150,8 +156,7 @@ export function StudyPlayer() {
               const next = categoryById(event.target.value);
               const first = visibleTracks(next, book.ids)[0];
               setCategoryId(next.id);
-              setTrackId(first?.id ?? "");
-              setBroken(false);
+              selectTrack(first?.id ?? "");
             }}>
               {STUDY_CATEGORIES.map((item) => <option key={item.id} value={item.id}>{t(lang, item.title, item.titleEn)}</option>)}
             </select>
@@ -159,7 +164,7 @@ export function StudyPlayer() {
           <ul className="study-queue">
             {playlist.map((item) => (
               <li key={item.id} aria-current={item.id === track?.id ? "true" : undefined}>
-                <button type="button" className="study-pick" onClick={() => setTrackId(item.id)}>{t(lang, item.title, item.titleEn)}</button>
+                <button type="button" className="study-pick" onClick={() => selectTrack(item.id)}>{t(lang, item.title, item.titleEn)}</button>
                 <button
                   type="button"
                   className="text-btn"

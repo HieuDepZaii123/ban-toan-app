@@ -1,3 +1,6 @@
+/* Keep formula styles in the main sheet so a late CSS request cannot block a lesson. */
+@import "katex/dist/katex.min.css";
+
 @font-face {
   font-family: "Be Vietnam Pro";
   font-style: normal;

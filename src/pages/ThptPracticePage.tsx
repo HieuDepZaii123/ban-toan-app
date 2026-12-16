@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { freshSeed } from "../lib/prng.ts";
 import { A } from "../lib/route.tsx";
 import { t } from "../lib/text.ts";
@@ -110,10 +110,10 @@ function Home({ bag, update, setView }: { bag: ThptBag; update: (bag: ThptBag) =
   const practise = (ids: string[], title: string) => {
     if (ids.length) setView({ kind: "practice", ids, title });
   };
-  const begin = () => {
+  const begin = (startedAt: number) => {
     const ids = pickExam(scope, size, freshSeed());
     if (!ids.length) return;
-    update(startExam(bag, ids, minutes, bag.grades, Date.now()));
+    update(startExam(bag, ids, minutes, bag.grades, startedAt));
     setView({ kind: "exam" });
   };
 
@@ -190,7 +190,7 @@ function Home({ bag, update, setView }: { bag: ThptBag; update: (bag: ThptBag) =
           ))}
         </div>
         <div className="read-switch">
-          <button type="button" disabled={!scope.length || !!bag.active} onClick={begin}>
+          <button type="button" disabled={!scope.length || !!bag.active} onClick={() => begin(Date.now())}>
             {t(lang, `Bắt đầu thi ${Math.min(size, scope.length)} câu`, `Start ${Math.min(size, scope.length)}-question exam`)}
           </button>
         </div>
@@ -326,17 +326,17 @@ function ExamRun({ bag, update, onDone, onExit }: { bag: ThptBag; update: (bag: 
   const [index, setIndex] = useState(0);
   const [now, setNow] = useState(() => Date.now());
   const left = secondsLeft(active, now);
-  const submit = () => {
+  const submit = useCallback(() => {
     update(finishExam(bag, (id) => thptById.get(id)?.answer, Date.now()));
     onDone();
-  };
+  }, [bag, update, onDone]);
   useEffect(() => {
     const id = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(id);
   }, []);
   useEffect(() => {
     if (left === 0) submit();
-  }, [left]);
+  }, [left, submit]);
 
   const question = thptById.get(active.ids[index] ?? "");
   const answered = Object.keys(active.answers).length;

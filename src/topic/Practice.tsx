@@ -51,7 +51,7 @@ export function Practice({ topicId, questions, vary }: { topicId: string; questi
       event.preventDefault();
       const correct = display === shown.answer;
       recordAnswer(topicId, question.id, display, correct);
-      correct ? soundCorrect() : soundWrong();
+      (correct ? soundCorrect : soundWrong)();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -106,7 +106,7 @@ export function Practice({ topicId, questions, vary }: { topicId: string; questi
                 const correct = displayIndex === shown.answer;
                 if (!answeredNow(getData(), keyId)) {
                   recordAnswer(topicId, question.id, displayIndex, correct);
-                  correct ? soundCorrect() : soundWrong();
+                  (correct ? soundCorrect : soundWrong)();
                 }
               }}
             >

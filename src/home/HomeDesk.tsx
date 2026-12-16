@@ -17,20 +17,14 @@ import { WhyDifferent } from "./WhyDifferent.tsx";
 export function HomeDesk() {
   const lang = useLang();
   const { search, go } = useRoute();
-  const urlQuery = new URLSearchParams(search).get("q") ?? "";
-  const [query, setQuery] = useState(urlQuery);
+  const query = new URLSearchParams(search).get("q") ?? "";
   const terms = useMemo(() => searchTerms(query), [query]);
 
   useEffect(() => {
     document.title = "Bàn Toán";
   }, []);
 
-  useEffect(() => {
-    setQuery(urlQuery);
-  }, [urlQuery]);
-
   const updateQuery = (value: string) => {
-    setQuery(value);
     go(value ? `/?q=${encodeURIComponent(value)}` : "/", "replace");
   };
 
