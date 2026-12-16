@@ -22,7 +22,7 @@ const LAYERS = [
 export function ScienceStudy({ id }: { id: ScienceId }) {
   const lang = useLang();
   const lesson = scienceLessons[id];
-  const foundation = id === "vat-ly" || id === "hoa" || id === "sinh-hoc" || id === "kinh-te" ? scienceFoundations[id][lang] : null;
+  const foundation = id === "vat-ly" || id === "hoa" || id === "sinh-hoc" || id === "kinh-te" || id === "tai-chinh" || id === "ke-toan" || id === "thong-ke" ? scienceFoundations[id][lang] : null;
   const [layer, setLayer] = useState<(typeof LAYERS)[number][0]>("basic");
   if (id === "python") return <ProgrammingDesk lang={lang} levels={LAYERS} />;
   return (

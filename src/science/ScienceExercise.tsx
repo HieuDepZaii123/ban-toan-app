@@ -13,8 +13,8 @@ export function Exercise({ drill, lang, number, children }: { drill: ScienceLaye
       {children}
       <div className="read-switch">
         <button type="button" aria-expanded={open > 0} onClick={() => setOpen(open > 0 ? 0 : 1)}>{t(lang, "Gợi ý", "Hint")}</button>
-        <button type="button" aria-expanded={open === steps.length} onClick={() => setOpen(children && open === steps.length ? 0 : steps.length)}>
-          {children && open === steps.length ? t(lang, "Ẩn lời giải", "Hide solution") : t(lang, "Lời giải", "Solution")}
+        <button type="button" aria-expanded={open === steps.length} onClick={() => setOpen((children || number) && open === steps.length ? 0 : steps.length)}>
+          {(children || number) && open === steps.length ? t(lang, "Ẩn lời giải", "Hide solution") : t(lang, "Lời giải", "Solution")}
         </button>
       </div>
       {open > 0 ? (

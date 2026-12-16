@@ -45,8 +45,8 @@ export const sciences = [
     id: "thong-ke",
     title: "Thống kê toán",
     titleEn: "Statistics in maths",
-    blurb: "Trung bình, phương sai, bảng tương quan và hệ trục tọa độ.",
-    blurbEn: "Mean, variance, correlation tables and coordinate systems.",
+    blurb: "Trung bình, phương sai, tương quan, tọa độ, z-score và mức ý nghĩa alpha.",
+    blurbEn: "Mean, variance, correlation, coordinates, z-scores and significance level alpha.",
   },
   {
     id: "kinh-te",
@@ -59,8 +59,8 @@ export const sciences = [
     id: "tai-chinh",
     title: "Toán trong tài chính",
     titleEn: "Maths in finance",
-    blurb: "Lập ngân sách, so sánh lãi đơn và lãi kép, ước tính sức mua.",
-    blurbEn: "Budgeting, comparing simple and compound interest, and estimating purchasing power.",
+    blurb: "Lập ngân sách, so sánh lãi đơn và lãi kép, sức mua, premium/discount và alpha Jensen.",
+    blurbEn: "Budgeting, comparing simple and compound interest, purchasing power, premiums, discounts and Jensen’s alpha.",
   },
   {
     id: "cau-truc-von",
@@ -87,8 +87,8 @@ export const sciences = [
     id: "ke-toan",
     title: "Toán trong kế toán",
     titleEn: "Maths in accounting",
-    blurb: "Theo sổ một cửa hàng để hiểu tài sản, dòng tiền, lợi nhuận và điểm hòa vốn.",
-    blurbEn: "Follow a shop’s books to understand assets, cash flow, profit and break-even sales.",
+    blurb: "Theo sổ một cửa hàng để hiểu tài sản, dòng tiền, lợi nhuận, điểm hòa vốn và ghi Nợ/Có (debit/credit).",
+    blurbEn: "Follow a shop’s books to understand assets, cash flow, profit, break-even sales and debits/credits.",
   },
   {
     id: "may-hoc",

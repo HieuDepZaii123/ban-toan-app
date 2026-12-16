@@ -229,6 +229,14 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
         "Trung vị là số đứng giữa sau khi xếp tăng.",
         "Bảng tương quan chỉ ra mối đi kèm nhưng không bằng nhân lý.",
       ],
+      extraDrills: [{
+        q: "Một điểm số là 64, trung bình nhóm 70, độ lệch chuẩn 4. Tính và giải thích z.",
+        qEn: "A score is 64, the group mean is 70 and its standard deviation is 4. Find and interpret z.",
+        steps: ["Lấy điểm trừ trung bình.", "Chia độ lệch −6 cho 4."],
+        stepsEn: ["Subtract the mean from the score.", "Divide the deviation −6 by 4."],
+        answer: "z = −1,5, thấp hơn trung bình 1,5 độ lệch chuẩn.",
+        answerEn: "z = −1.5, or 1.5 standard deviations below the mean.",
+      }],
       drill: {
         q: "Dãy 2, 4, 6: trung bình và phương sai?",
         answer: "Trung bình 4, phương sai $8/3$",
@@ -252,6 +260,14 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
         "Bảng tương quan chỉ ra mối đi kèm nhưng không bằng nhân lý.",
         "Hệ trục tọa độ Oxy dùng để biểu diễn mối quan hệ hai biến số.",
       ],
+      extraDrills: [{
+        q: "Kiểm định H₀ cho rằng alpha tài chính bằng 0. Chọn mức ý nghĩa 5% trước khi tính được p = 0,08. Kết luận gì?",
+        qEn: "Test H₀ that financial alpha is zero. The prespecified significance level is 5% and p = 0.08. What follows?",
+        steps: ["Đổi ngưỡng sang số thập phân.", "0,08 > 0,05. Dữ liệu chưa đủ mạnh để bác bỏ giả thuyết gốc."],
+        stepsEn: ["Convert the threshold to a decimal.", "0.08 > 0.05. The evidence is insufficient to reject the null."],
+        answer: "Chưa bác bỏ H₀, chưa thể kết luận alpha bằng 0.",
+        answerEn: "Fail to reject H₀. This does not establish that alpha is zero.",
+      }],
       drill: {
         q: "Dữ liệu $(1; 2), (2; 4), (3; 6)$: hệ số tương quan $r$ bằng bao nhiêu?",
         answer: "$1$",
@@ -271,6 +287,14 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
         "Example assumptions: income is 12 million VND, fixed costs 5.4 million, variable costs 3 million and savings 2.4 million. The remainder is $12-5.4-3-2.4=1.2$ million.",
         "A savings ratio is the amount saved divided by income. This is an arithmetic example, not financial advice.",
       ],
+      extraDrills: [{
+        q: "Một chứng chỉ ETF giá 51, NAV cùng thời điểm là 50. Giá cao hay thấp hơn NAV bao nhiêu phần trăm?",
+        qEn: "An ETF trades at 51 with a simultaneous NAV of 50 per share. What is the premium or discount?",
+        steps: ["Dùng NAV làm mẫu số.", "(51 − 50)/50 = 0,02 > 0."],
+        stepsEn: ["Use NAV as the denominator.", "(51 − 50)/50 = 0.02 > 0."],
+        answer: "Premium 2%.",
+        answerEn: "2% premium.",
+      }],
       drill: {
         q: "Với các số liệu giả định trên, khoản chi bằng 2,4 triệu chiếm bao nhiêu phần trăm thu nhập 12 triệu?",
         answer: "$20\\%$",
@@ -291,6 +315,14 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
         "Compound interest adds each period's interest to the balance: $A=P(1+r)^t$. Write the rate $r$ as a decimal and use matching time periods.",
         "Example assumptions: $P=100$ million VND, annual rate $6\\%$, 3 years: simple interest gives 118 million; annual compounding gives about 119.10 million.",
       ],
+      extraDrills: [{
+        q: "Trái phiếu mệnh giá 200 được niêm yết ở mức discount 6%. Giá là bao nhiêu?",
+        qEn: "A bond with face value 200 trades at a 6% discount. Find its price.",
+        steps: ["Giá thấp hơn mệnh giá.", "Phần giảm là 200 × 0,06 = 12. Lấy 200 − 12."],
+        stepsEn: ["The price is below par.", "The discount is 200 × 0.06 = 12. Subtract 12 from 200."],
+        answer: "188 đơn vị tiền.",
+        answerEn: "188 monetary units.",
+      }],
       drill: {
         q: "Gửi giả định 50 triệu đồng với lãi kép 4% mỗi năm trong 2 năm, không nộp thêm hoặc rút tiền. Số dư là bao nhiêu?",
         answer: "54,08 triệu đồng",
@@ -311,6 +343,14 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
         "The model assumes the interest and inflation rates stay constant; it excludes taxes, fees, risk and actual price changes.",
         "A purchasing-power comparison is conditional arithmetic, not a certain forecast or an investment recommendation.",
       ],
+      extraDrills: [{
+        q: "Cùng một năm, danh mục lãi 12%, thị trường lãi 9%, lãi suất phi rủi ro 3%, β = 1,2. Tính alpha theo CAPM.",
+        qEn: "Over one year a portfolio returns 12%, the market 9% and the risk-free asset 3%. With β = 1.2, find CAPM alpha.",
+        steps: ["Tính phần bù thị trường trước.", "Mốc là 3% + 1,2 × (9% − 3%) = 10,2%. Lấy 12% trừ mốc."],
+        stepsEn: ["Find the market risk premium first.", "The benchmark is 3% + 1.2 × (9% − 3%) = 10.2%. Subtract it from 12%."],
+        answer: "Alpha dương 1,8 điểm phần trăm.",
+        answerEn: "Positive alpha of 1.8 percentage points.",
+      }],
       drill: {
         q: "Số dư giả định 121 triệu đồng sau 2 năm; lạm phát 10% mỗi năm. Sức mua quy về hiện tại gần bằng bao nhiêu?",
         answer: "100 triệu đồng",
@@ -579,6 +619,14 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
         "Assets = liabilities + equity. Buying inventory for 3 million in cash swaps one asset for another. Assets still total 10 million.",
         "Debit and credit mean the left and right sides of an account. Debit inventory and credit cash by 3 million each. A debit need not mean borrowing.",
       ],
+      extraDrills: [{
+        q: "Tài sản 90 triệu, nợ phải trả 35 triệu. Nếu vay thêm 10 triệu và nhận tiền ngay, vốn chủ còn bao nhiêu?",
+        qEn: "Assets are 90 million VND and liabilities 35 million. Find equity after borrowing another 10 million in cash.",
+        steps: ["Tiền và nợ cùng tăng.", "Sau vay, tài sản 100 triệu và nợ 45 triệu. Vốn chủ bằng hiệu hai số."],
+        stepsEn: ["Cash and liabilities both rise.", "After borrowing, assets are 100 million and liabilities 45 million. Take the difference."],
+        answer: "55 triệu đồng, không đổi.",
+        answerEn: "55 million VND, unchanged.",
+      }],
       drill: {
         q: "Sau khi mua hàng, cửa hàng trả 1 triệu nợ gốc bằng tiền mặt. Vốn chủ còn bao nhiêu triệu đồng?",
         qEn: "After buying stock, the shop repays 1 million in principal. What is equity in millions of VND?",
@@ -598,6 +646,14 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
         "Cost of goods sold is the cost of the items delivered. At a cost of 3 million, gross profit is 5 − 3 = 2 million. Divide by positive revenue for a gross margin of 40%.",
         "Net cash flow is cash received less cash paid during the period. Collecting the remaining 3 million converts a receivable to cash without earning revenue again.",
       ],
+      extraDrills: [{
+        q: "Mua hàng nhập kho 12 triệu, trả ngay 5 triệu, còn lại mua chịu. Bỏ qua thuế. Ghi Nợ và Có thế nào?",
+        qEn: "Buy inventory for 12 million VND, pay 5 million now and owe the rest. Ignore taxes. Record the entry.",
+        steps: ["Tách tổng giá mua thành tiền trả và khoản còn nợ.", "Hàng tăng 12, tiền giảm 5, phải trả tăng 7. Tổng hai bên đều là 12 triệu."],
+        stepsEn: ["Split the cost into cash paid and the amount owed.", "Inventory rises by 12, cash falls by 5, payables rise by 7. Each side totals 12 million."],
+        answer: "Nợ Hàng tồn kho 12, Có Tiền 5, Có Phải trả người bán 7 (triệu đồng).",
+        answerEn: "Debit Inventory 12, credit Cash 5 and credit Accounts Payable 7 (million VND).",
+      }],
       drill: {
         q: "Trong tháng chỉ thu 2 triệu từ khách và chi 3 triệu mua lô hàng trên. Dòng tiền thuần là bao nhiêu triệu đồng?",
         qEn: "The only cash movements this month are 2 million collected and 3 million paid for stock. Net cash flow in millions of VND?",

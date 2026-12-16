@@ -4,7 +4,73 @@ export type ScienceFoundation = {
   concepts: { title: string; description: string }[];
 };
 
-export const scienceFoundations: Record<"vat-ly" | "hoa" | "sinh-hoc" | "kinh-te", Record<"vi" | "en", ScienceFoundation>> = {
+export const scienceFoundations: Record<"vat-ly" | "hoa" | "sinh-hoc" | "kinh-te" | "tai-chinh" | "ke-toan" | "thong-ke", Record<"vi" | "en", ScienceFoundation>> = {
+  "tai-chinh": {
+    vi: {
+      title: "Giá so với giá trị tham chiếu và hiệu quả đầu tư",
+      introduction: "Trước khi nói giá cao hay thấp, hãy xác định mốc so sánh. Các ví dụ dưới đây dùng số liệu giả định.",
+      concepts: [
+        { title: "Premium và discount", description: "Gọi P là giá thị trường và B > 0 là giá tham chiếu cùng đơn vị, cùng thời điểm. Chênh lệch tương đối là (P − B)/B. Dương là premium (giá cao hơn mốc), âm là discount (giá thấp hơn mốc), bằng 0 là ngang giá. Mẫu số là B." },
+        { title: "Chọn đúng mốc", description: "Trái phiếu mệnh giá 100 có giá niêm yết 103 thì cao hơn mệnh giá 3%. Với quỹ ETF, so giá một chứng chỉ với giá trị tài sản ròng (NAV) trên mỗi chứng chỉ. Giá 48 so với NAV 50 là discount 4%. Chênh lệch này không bảo đảm giá sẽ quay về NAV. Phần bù rủi ro (risk premium) lại so sánh lợi suất." },
+        { title: "Alpha của Jensen (α)", description: "Theo mô hình CAPM, lợi suất tham chiếu là Rf + β(Rm − Rf). Rf là lãi suất phi rủi ro, Rm là lợi suất thị trường, β đo độ nhạy với thị trường. Lấy lợi suất danh mục trừ mốc này để tính alpha cho kỳ đang xét. Dùng cùng kỳ và cùng đồng tiền." },
+        { title: "Lãi mà alpha vẫn âm", description: "Nếu Rf = 2%, Rm = 8% và β = 1,5 thì mốc là 11%. Danh mục lãi 10% vẫn kém mốc 1 điểm phần trăm. Alpha bằng 0 nghĩa là vừa bằng mốc. Alpha dương một kỳ chưa chứng minh kỹ năng, kết quả phụ thuộc mô hình và cách tính phí." },
+      ],
+    },
+    en: {
+      title: "Price versus reference value and investment performance",
+      introduction: "First identify the benchmark. All examples below use hypothetical data.",
+      concepts: [
+        { title: "Premium and discount", description: "Let P be the market price and B > 0 the reference value in the same units at the same time. The relative gap is (P − B)/B. A positive gap is a premium, a negative gap a discount, and zero means the price matches the reference." },
+        { title: "Choosing the reference", description: "A bond quoted at 103 per 100 of face value trades at a 3% premium. For an ETF, compare price with net asset value (NAV) per share. A price of 48 versus NAV of 50 means a 4% discount. Convergence is not guaranteed. A risk premium compares returns instead." },
+        { title: "Jensen’s alpha (α)", description: "Under CAPM the benchmark return is Rf + β(Rm − Rf). Rf is the risk-free rate, Rm the market return and β the portfolio’s sensitivity to the market. Subtract this benchmark from the portfolio return for the period. Use the same period and currency." },
+        { title: "Positive return, negative alpha", description: "With Rf = 2%, Rm = 8% and β = 1.5, the benchmark is 11%. A 10% return trails it by one percentage point. Zero alpha means matching the benchmark. One positive period cannot establish skill. Model choice and fees matter." },
+      ],
+    },
+  },
+  "ke-toan": {
+    vi: {
+      title: "Phương trình kế toán và ghi sổ kép",
+      introduction: "Một cửa hàng có 100 triệu đồng tiền mặt, trong đó 40 triệu đi vay và 60 triệu do chủ góp. Cùng một khoản tiền được nhìn từ hai phía.",
+      concepts: [
+        { title: "Tài sản = Nợ phải trả + Vốn chủ sở hữu", description: "Tài sản là nguồn lực doanh nghiệp kiểm soát. Nợ phải trả là nghĩa vụ hiện tại. Vốn chủ sở hữu là phần còn lại sau khi trừ nợ. Ban đầu 100 = 40 + 60, đơn vị triệu đồng. Tiền vay làm tăng cả tiền và nghĩa vụ trả nợ, nên không tạo doanh thu." },
+        { title: "Nợ (Debit, Dr) và Có (Credit, Cr)", description: "Nợ là bên trái tài khoản chữ T, Có là bên phải. Tài sản và chi phí thường tăng bên Nợ. Nợ phải trả, vốn chủ sở hữu và doanh thu thường tăng bên Có. Giảm thì ghi bên ngược lại. Chi phí làm giảm lợi nhuận và qua đó giảm vốn chủ. Chữ Nợ trong bút toán chỉ bên ghi sổ, khác với khoản nợ phải trả." },
+        { title: "Mua chịu rồi trả một phần", description: "Mua chịu hàng 20 triệu, ghi Nợ Hàng tồn kho 20 và Có Phải trả người bán 20. Khi đó 120 = 60 + 60. Trả người bán 5 triệu, ghi Nợ Phải trả người bán 5 và Có Tiền 5. Còn 115 = 55 + 60. Trả nợ gốc không làm phát sinh chi phí." },
+        { title: "Kiểm tra bút toán", description: "Mỗi nghiệp vụ tác động ít nhất hai tài khoản và tổng Nợ phải bằng tổng Có. Nếu trả ngay 3 triệu tiền điện đã dùng trong tháng, ghi Nợ Chi phí điện 3 và Có Tiền 3. Còn 112 = 55 + 57. Ghi nhầm chi phí điện thành hàng tồn kho vẫn cân sổ nhưng làm sai lợi nhuận." },
+      ],
+    },
+    en: {
+      title: "The accounting equation and double entry",
+      introduction: "A shop holds 100 million VND in cash, financed by a loan of 40 million and an owner contribution of 60 million. These are two views of the same resources.",
+      concepts: [
+        { title: "Assets = Liabilities + Equity", description: "Assets are resources the business controls. Liabilities are present obligations. Equity is the residual after deducting liabilities. Initially 100 = 40 + 60 in millions of VND. Borrowing raises cash and liabilities equally, generating no revenue." },
+        { title: "Debit (Dr) and credit (Cr)", description: "Debit is the left side of a T-account and credit the right. Assets and expenses usually increase with debits. Liabilities, equity and revenue usually increase with credits. Reverse the entry for decreases. Expenses reduce profit and thus equity. A debit does not necessarily mean a debt." },
+        { title: "Buying on account and settling part of the bill", description: "Buy 20 million of inventory on account. Debit Inventory 20 and credit Accounts Payable 20, giving 120 = 60 + 60. Pay the supplier 5. Debit Accounts Payable 5 and credit Cash 5, leaving 115 = 55 + 60. Repaying principal creates no expense." },
+        { title: "Checking an entry", description: "Every transaction affects at least two accounts and total debits must equal total credits. Pay 3 million for this month’s electricity. Debit Utilities Expense 3 and credit Cash 3, leaving 112 = 55 + 57. Debiting Inventory by mistake would still balance but overstate profit." },
+      ],
+    },
+  },
+  "thong-ke": {
+    vi: {
+      title: "Đọc z-score và mức ý nghĩa α",
+      introduction: "Z-score mô tả vị trí của một giá trị. Alpha trong kiểm định là ngưỡng rủi ro chọn trước khi xem kết quả.",
+      concepts: [
+        { title: "Điểm chuẩn hóa z-score", description: "Với trung bình μ và độ lệch chuẩn σ > 0 của nhóm tham chiếu, z = (x − μ)/σ. Dấu cho biết phía trên hay dưới trung bình. |z| cho biết khoảng cách tính bằng độ lệch chuẩn. Nếu σ = 0 thì không xác định được z." },
+        { title: "Từ lợi suất đến z", description: "Nếu lợi suất tháng trung bình 1% và độ lệch chuẩn 2 điểm phần trăm, tháng đạt −3% có z = −2. Tháng đó thấp hơn trung bình hai độ lệch chuẩn. Chuẩn hóa không đòi hỏi phân phối chuẩn và không tự cho biết xác suất hay tín hiệu mua bán." },
+        { title: "Mức ý nghĩa alpha (α)", description: "Giả thuyết gốc H₀ là phát biểu đem kiểm định. Chọn α = 5% nghĩa là khi H₀ đúng và các giả định thỏa mãn, quy tắc kiểm định kiểm soát xác suất bác bỏ nhầm H₀ ở mức tối đa 5%. Đây không phải xác suất H₀ đúng hay sai." },
+        { title: "So sánh p với α", description: "Giá trị p là xác suất, nếu H₀ đúng, thu được thống kê kiểm định ít nhất cực đoan như đã quan sát theo hướng kiểm định. Với p ≤ α, bác bỏ H₀. Với p > α, chưa đủ bằng chứng bác bỏ. Ví dụ p = 0,03 đạt ngưỡng 5% nhưng chưa đạt ngưỡng 1%. Khi kiểm định alpha tài chính bằng 0, mức ý nghĩa và alpha tài chính là hai đại lượng khác nhau." },
+      ],
+    },
+    en: {
+      title: "Interpreting z-scores and significance level α",
+      introduction: "A z-score locates a value. In hypothesis testing, alpha sets an error threshold before examining results.",
+      concepts: [
+        { title: "Standard score (z-score)", description: "For a reference group with mean μ and standard deviation σ > 0, z = (x − μ)/σ. The sign indicates above or below the mean. |z| measures distance in standard deviations. If σ = 0, z is undefined." },
+        { title: "From return to z", description: "With mean monthly return 1% and standard deviation 2 percentage points, a −3% month has z = −2, two standard deviations below average. Standardizing requires no normality assumption and by itself gives neither a probability nor a trading signal." },
+        { title: "Significance level alpha (α)", description: "The null hypothesis H₀ is the claim being tested. Choosing α = 5% limits the probability of falsely rejecting a true H₀ to at most 5% under the test assumptions. It does not give the probability that H₀ is true or false." },
+        { title: "Comparing p with α", description: "Under H₀, the p-value is the probability of a test statistic at least as extreme as observed in the direction(s) tested. Reject H₀ if p ≤ α. Otherwise evidence is insufficient to reject it. A p-value of 0.03 meets a 5% threshold but not 1%. When testing whether financial alpha equals zero, the significance level and financial alpha are distinct." },
+      ],
+    },
+  },
   "vat-ly": {
     vi: {
       title: "Kiến thức đại cương về Vật lý",

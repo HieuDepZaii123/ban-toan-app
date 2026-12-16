@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { expect, test } from "vitest";
 import { setLang } from "../lib/store.ts";
 import { ScienceStudy } from "./ScienceStudy.tsx";
@@ -9,7 +9,7 @@ test("accounting lesson covers cash flow and restores monthly sales", () => {
   expect(screen.getByText(/Chủ góp/)).toBeInTheDocument();
   const tab = (name: string) => fireEvent.click(screen.getByRole("tab", { name }));
   tab("Chuẩn thi");
-  fireEvent.click(screen.getByText("Lời giải"));
+  fireEvent.click(within(screen.getByRole("group", { name: "Bài luyện 1" })).getByText("Lời giải"));
   expect(screen.getByText(/tiền mặt giảm/)).toBeInTheDocument();
   tab("Nâng cao");
   for (const [value, result] of [[149,"Lợi nhuận = -20"], [150,"Hòa vốn"], [151,"Lợi nhuận = 20"]] as const) {
