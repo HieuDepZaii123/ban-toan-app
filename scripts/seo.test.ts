@@ -5,10 +5,10 @@ import { JSDOM } from "jsdom";
 import { sciences } from "../src/science/catalog.ts";
 import { renderSeoHead, resolveSeoSiteUrl } from "./seo-meta.ts";
 
-assert.equal(resolveSeoSiteUrl({}).href, "https://ban-toan.app/");
-assert.equal(resolveSeoSiteUrl({ SEO_SITE_URL: " " }).href, "https://ban-toan.app/");
-assert.equal(resolveSeoSiteUrl({ VERCEL_ENV: "production", SEO_SITE_URL: "https://ban-toan.vercel.app" }).href, "https://ban-toan.app/");
-assert.equal(resolveSeoSiteUrl({ VERCEL_ENV: "preview", VERCEL_PROJECT_PRODUCTION_URL: "old.vercel.app" }).href, "https://ban-toan.app/");
+assert.equal(resolveSeoSiteUrl({}).href, "https://ban-toan.vercel.app/");
+assert.equal(resolveSeoSiteUrl({ SEO_SITE_URL: " " }).href, "https://ban-toan.vercel.app/");
+assert.equal(resolveSeoSiteUrl({ VERCEL_ENV: "production", SEO_SITE_URL: "https://stale.example" }).href, "https://ban-toan.vercel.app/");
+assert.equal(resolveSeoSiteUrl({ VERCEL_ENV: "preview", VERCEL_PROJECT_PRODUCTION_URL: "old.vercel.app" }).href, "https://ban-toan.vercel.app/");
 assert.equal(resolveSeoSiteUrl({ SEO_SITE_URL: "https://seo-test.example/path" }).href, "https://seo-test.example/");
 assert.throws(() => resolveSeoSiteUrl({ SEO_SITE_URL: "file:///tmp/site" }), /http or https/);
 const site = resolveSeoSiteUrl();

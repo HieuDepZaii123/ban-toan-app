@@ -4,11 +4,13 @@ import { GRADES, loadGradeBook } from "../content/grades/load.ts";
 import { methodsData } from "../methods/catalog.ts";
 import { sciences } from "../science/catalog.ts";
 import { NAV_GROUPS } from "../ui/navLinks.ts";
+import { simulations, simulationHref } from "../simulations/catalog.ts";
 import type { Lang } from "./math.ts";
 import { fold } from "./text.ts";
 
 export const SEARCH_GROUPS = [
   { kind: "topic", vi: "Chuyên đề", en: "Topics" },
+  { kind: "simulation", vi: "Mô phỏng", en: "Simulations" },
   { kind: "formula", vi: "Công thức", en: "Formulas" },
   { kind: "lesson", vi: "Bài học theo lớp", en: "Grade lessons" },
   { kind: "method", vi: "Phương pháp giải", en: "Methods" },
@@ -69,6 +71,14 @@ function doc(base: Omit<SearchDoc, "titleHay" | "hay">, titleParts: string[], ha
 
 function staticDocs(): SearchDoc[] {
   const docs: SearchDoc[] = [];
+
+  for (const sim of simulations) {
+    docs.push(doc({
+      id: `simulation:${sim.id}`, kind: "simulation", title: sim.title[0], titleEn: sim.title[1],
+      detail: `Mô phỏng · ${sim.subject[0]}`, detailEn: `Simulation · ${sim.subject[1]}`,
+      href: simulationHref(sim.id), weight: 1.7,
+    }, sim.title, [...sim.subject, ...sim.group, "mô phỏng thí nghiệm simulation simulations interactive"]));
+  }
 
   for (const topic of cards) {
     docs.push(
@@ -240,6 +250,7 @@ function allDocs(): Promise<SearchDoc[]> {
 
 const KIND_ORDER: Record<SearchKind, number> = {
   topic: 0,
+  simulation: 6,
   formula: 1,
   lesson: 2,
   method: 3,

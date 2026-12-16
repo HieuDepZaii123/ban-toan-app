@@ -1,6 +1,8 @@
 import { useEffect } from "react";
 import { cards } from "../content/cards.ts";
 import { UNI_TOPICS } from "../content/university.ts";
+import { simulationHref, titleFor } from "../simulations/catalog.ts";
+import "../simulations/links.css";
 import { A } from "../lib/route.tsx";
 import { t } from "../lib/text.ts";
 import { DrillReveal } from "../topic/SangTao.tsx";
@@ -41,6 +43,9 @@ export function UniversityPage() {
               <p>
                 <A className="uni-open" href={`/t/${card.id}`}>{t(lang, "Mở chủ đề", "Open the topic")} →</A>
               </p>
+              <A className="sim-link" href={simulationHref(card.id)}>
+                {t(lang, "Mô phỏng", "Simulate")} · {titleFor(card.id, lang)} <span aria-hidden="true">→</span>
+              </A>
               {warm ? (
                 <>
                   <h3 className="uni-warm">{t(lang, "Bài khởi động", "Warm-up")}</h3>

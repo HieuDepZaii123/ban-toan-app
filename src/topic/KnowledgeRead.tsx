@@ -6,6 +6,8 @@ import { hasKnowledge, loadKnowledge } from "../content/knowledge/index.ts";
 import type { KnowKind, TopicKnowledge } from "../content/knowledge/types.ts";
 import { A } from "../lib/route.tsx";
 import { t } from "../lib/text.ts";
+import { simulationHref, titleFor, topicSimulations } from "../simulations/catalog.ts";
+import type { CardId } from "../content/cards.ts";
 import { MathText } from "../ui/MathText.tsx";
 import { useLang } from "../ui/useLang.ts";
 
@@ -60,6 +62,7 @@ export function KnowledgeRead({ topicId }: { topicId: string }) {
     return <p className="lecture-note">{t(lang, "Đang mở phần kiến thức…", "Opening this knowledge section…")}</p>;
   }
   const kindLabel = lang === "en" ? KIND_LABEL_EN : KIND_LABEL;
+  const sim = Object.hasOwn(topicSimulations, topicId) ? topicId as CardId : undefined;
 
   return (
     <section className="knowledge" aria-labelledby="knowledge-title">
@@ -91,6 +94,11 @@ export function KnowledgeRead({ topicId }: { topicId: string }) {
       {pack.sections.map((section, index) => (
         <details key={section.title} className="kn-section" open={index === 0}>
           <summary>{section.title}</summary>
+          {sim && topicSimulations[sim][2] === index && (
+            <A className="sim-link" href={simulationHref(sim)}>
+              {t(lang, "Mô phỏng", "Simulate")} · {titleFor(sim, lang)} <span aria-hidden="true">→</span>
+            </A>
+          )}
           {section.items.map((item, at) => (
             <div key={`${at}-${item.title ?? item.kind}`} className={`kn-item kn-${item.kind}`}>
               <p>

@@ -52,7 +52,10 @@ function description(value: string): string {
   return `${cut}…`;
 }
 
+const pagePaths = new Set<string>();
 function addPage(page: SeoPage): void {
+  if (pagePaths.has(page.path)) throw new Error(`Duplicate SEO route: ${page.path}`);
+  pagePaths.add(page.path);
   pages.push({
     ...page,
     description: description(page.description),
@@ -582,8 +585,9 @@ if (siteUrl) {
   const entries = pages.filter((page) => !page.noindex);
   const urlXml = (page: SeoPage): string => {
     const loc = escapeHtml(new URL(page.path, siteUrl).href);
-    const isHome = page.path === "/";
-    const isTopicOrLesson = /^\/(?:en\/)?khoa-hoc\//.test(page.path) || page.path.startsWith("/t/") || page.path.startsWith("/kien-thuc/") || page.path.startsWith("/phuong-phap/") || page.path.startsWith("/tai-lieu/") || page.path.startsWith("/luyen-lop/");
+    const path = page.path.replace(/^\/en(?=\/|$)/, "") || "/";
+    const isHome = path === "/";
+    const isTopicOrLesson = /^\/(khoa-hoc|t|kien-thuc|phuong-phap|tai-lieu|luyen-lop)\//.test(path);
     const priority = isHome ? "1.0" : isTopicOrLesson ? "0.8" : "0.6";
     const changefreq = isHome || isTopicOrLesson ? "weekly" : "monthly";
     return `  <url><loc>${loc}</loc><changefreq>${changefreq}</changefreq><priority>${priority}</priority></url>`;

@@ -24,6 +24,7 @@ export const probabilityAdvancedStudies: Study[] = [
     block: R`Cần $0\le p\le 1$.`,
     blockEn: R`Need $0\le p\le 1$.`,
     preset: { p: 0.5 },
+    controls: ["p"],
     guesses: [
       { id: "p", vi: R`$E[X]=p$.`, en: R`$E[X]=p$.` },
       { id: "one-minus", vi: R`$E[X]=1-p$.`, en: R`$E[X]=1-p$.` },
@@ -60,6 +61,7 @@ export const probabilityAdvancedStudies: Study[] = [
     block: R`Cần $0\le p\le 1$.`,
     blockEn: R`Need $0\le p\le 1$.`,
     preset: { p: 0.5 },
+    controls: ["p"],
     guesses: [
       { id: "npq", vi: R`$\operatorname{Var}(X)=10p(1-p)$.`, en: R`$\operatorname{Var}(X)=10p(1-p)$.` },
       { id: "np", vi: R`$\operatorname{Var}(X)=10p$.`, en: R`$\operatorname{Var}(X)=10p$.` },
