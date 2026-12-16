@@ -224,6 +224,182 @@ pub(super) static LOP09: Node = Object(&[
                     ("dataNote", Undefined),
                     ("widget", Text("quadratic")),
                 ]),
+                Object(&[
+                    ("id", Text("hoc-may-9")),
+                    ("title", Text("Bình phương sai số")),
+                    ("titleEn", Text("Squared error")),
+                    ("summary", Text("Bình phương phần dư khiến hai sai số trái dấu không triệt tiêu nhau. Sai lệch gấp đôi tạo mức phạt gấp bốn.")),
+                    ("dataNote", Text("Thử trên mô phỏng với bộ số riêng. Tìm độ dốc cho sai số bình phương trung bình nhỏ nhất trên thanh trượt.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Với giá trị thật 5 và dự đoán 8, bình phương sai số bằng bao nhiêu?")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Phần dư là 5 − 8 = −3.")),
+                                    ("why", Text("Tính hiệu giữa giá trị thật và dự đoán.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Ta tính được (5-8)² = 9.")),
+                                    ("why", Text("Bình phương toàn bộ hiệu vừa tính.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Kết quả là 9.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("(5-8)**2")),
+                                    ("expect", Text("9")),
+                                ]),
+                            ])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Với giá trị thật 7 và dự đoán 5, bình phương sai số bằng bao nhiêu?")),
+                            ("answer", Text("Kết quả là 4.")),
+                            ("why", Text("Bình phương toàn bộ hiệu vừa tính. Ta tính được (7-5)² = 4.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("(7-5)**2")),
+                                    ("expect", Text("4")),
+                                ]),
+                            ])),
+                            ("stars", Int(1)),
+                            ("hints", List(&[
+                                Text("Tính hiệu giữa giá trị thật và dự đoán."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(4)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Với giá trị thật 2 và dự đoán 10, bình phương sai số bằng bao nhiêu?")),
+                            ("answer", Text("Kết quả là 64.")),
+                            ("why", Text("Bình phương toàn bộ hiệu vừa tính. Ta tính được (2-10)² = 64.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("(2-10)**2")),
+                                    ("expect", Text("64")),
+                                ]),
+                            ])),
+                            ("stars", Int(2)),
+                            ("hints", List(&[
+                                Text("Tính hiệu giữa giá trị thật và dự đoán."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(64)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Với giá trị thật -3 và dự đoán 6, bình phương sai số bằng bao nhiêu?")),
+                            ("answer", Text("Kết quả là 81.")),
+                            ("why", Text("Bình phương toàn bộ hiệu vừa tính. Ta tính được (-3-6)² = 81.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("(-3-6)**2")),
+                                    ("expect", Text("81")),
+                                ]),
+                            ])),
+                            ("stars", Int(3)),
+                            ("hints", List(&[
+                                Text("Tính hiệu giữa giá trị thật và dự đoán."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(81)),
+                            ])),
+                        ]),
+                    ])),
+                ]),
+                Object(&[
+                    ("id", Text("hoc-may-tiep-9")),
+                    ("title", Text("Hai sai số có triệt tiêu nhau?")),
+                    ("titleEn", Text("Do opposite errors cancel?")),
+                    ("summary", Text("MSE là trung bình các bình phương phần dư. Bình phương khiến hai sai số trái dấu không thể bù trừ nhau.")),
+                    ("dataNote", Text("Thử trên mô phỏng với bộ số riêng. Thay đổi độ dốc và quan sát MSE khi đường thẳng đi qua giữa các điểm.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Hai phần dư là -3 và 3. Tính MSE của hai dự đoán.")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Hai bình phương đều bằng 9 dù phần dư có tổng bằng 0.")),
+                                    ("why", Text("Bình phương từng số trước khi cộng.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Ta tính được ((-3)²+(3)²) ÷ 2 = 9.")),
+                                    ("why", Text("Có hai dự đoán nên chia tổng bình phương cho 2.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Kết quả là 9.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("((-3)**2+(3)**2)/2")),
+                                    ("expect", Text("9")),
+                                ]),
+                            ])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Hai phần dư là 0 và 4. Tính MSE của hai dự đoán.")),
+                            ("answer", Text("Kết quả là 8.")),
+                            ("why", Text("Có hai dự đoán nên chia tổng bình phương cho 2. Ta tính được ((0)²+(4)²) ÷ 2 = 8.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("((0)**2+(4)**2)/2")),
+                                    ("expect", Text("8")),
+                                ]),
+                            ])),
+                            ("stars", Int(1)),
+                            ("hints", List(&[
+                                Text("Bình phương từng số trước khi cộng."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(8)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Hai phần dư là -1 và 5. Tính MSE của hai dự đoán.")),
+                            ("answer", Text("Kết quả là 13.")),
+                            ("why", Text("Có hai dự đoán nên chia tổng bình phương cho 2. Ta tính được ((-1)²+(5)²) ÷ 2 = 13.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("((-1)**2+(5)**2)/2")),
+                                    ("expect", Text("13")),
+                                ]),
+                            ])),
+                            ("stars", Int(2)),
+                            ("hints", List(&[
+                                Text("Bình phương từng số trước khi cộng."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(13)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Hai phần dư là -6 và -2. Tính MSE của hai dự đoán.")),
+                            ("answer", Text("Kết quả là 20.")),
+                            ("why", Text("Có hai dự đoán nên chia tổng bình phương cho 2. Ta tính được ((-6)²+(-2)²) ÷ 2 = 20.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("((-6)**2+(-2)**2)/2")),
+                                    ("expect", Text("20")),
+                                ]),
+                            ])),
+                            ("stars", Int(3)),
+                            ("hints", List(&[
+                                Text("Bình phương từng số trước khi cộng."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(20)),
+                            ])),
+                        ]),
+                    ])),
+                ]),
             ])),
             ("titleEn", Text("The function $y=ax^2$")),
         ]),

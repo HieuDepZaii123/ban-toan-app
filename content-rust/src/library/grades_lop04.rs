@@ -421,6 +421,182 @@ pub(super) static LOP04: Node = Object(&[
                     ("dataNote", Undefined),
                     ("widget", Undefined),
                 ]),
+                Object(&[
+                    ("id", Text("hoc-may-4")),
+                    ("title", Text("Tìm tâm của một nhóm")),
+                    ("titleEn", Text("Finding a cluster centre")),
+                    ("summary", Text("Trong K-means, mỗi nhóm có một tâm. Trên trục số, tâm mới là trung bình cộng các vị trí trong nhóm.")),
+                    ("dataNote", Text("Thử trên mô phỏng với bộ số riêng. Tiến một vòng và theo dõi tâm nào di chuyển.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Một nhóm có ba điểm ở 2, 4, 9. Tâm mới ở số nào?")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Tổng vị trí là 2 + 4 + 9 = 15.")),
+                                    ("why", Text("Cộng cả ba vị trí trong cùng nhóm.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Ta tính được (2+4+9) ÷ 3 = 5.")),
+                                    ("why", Text("Chia tổng cho đúng số điểm đã cộng.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Kết quả là 5.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("(2+4+9)/3")),
+                                    ("expect", Text("5")),
+                                ]),
+                            ])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Một nhóm có ba điểm ở 1, 3, 5. Tâm mới ở số nào?")),
+                            ("answer", Text("Kết quả là 3.")),
+                            ("why", Text("Chia tổng cho đúng số điểm đã cộng. Ta tính được (1+3+5) ÷ 3 = 3.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("(1+3+5)/3")),
+                                    ("expect", Text("3")),
+                                ]),
+                            ])),
+                            ("stars", Int(1)),
+                            ("hints", List(&[
+                                Text("Cộng cả ba vị trí trong cùng nhóm."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(3)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Một nhóm có ba điểm ở 4, 7, 13. Tâm mới ở số nào?")),
+                            ("answer", Text("Kết quả là 8.")),
+                            ("why", Text("Chia tổng cho đúng số điểm đã cộng. Ta tính được (4+7+13) ÷ 3 = 8.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("(4+7+13)/3")),
+                                    ("expect", Text("8")),
+                                ]),
+                            ])),
+                            ("stars", Int(2)),
+                            ("hints", List(&[
+                                Text("Cộng cả ba vị trí trong cùng nhóm."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(8)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Một nhóm có ba điểm ở 6, 6, 15. Tâm mới ở số nào?")),
+                            ("answer", Text("Kết quả là 9.")),
+                            ("why", Text("Chia tổng cho đúng số điểm đã cộng. Ta tính được (6+6+15) ÷ 3 = 9.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("(6+6+15)/3")),
+                                    ("expect", Text("9")),
+                                ]),
+                            ])),
+                            ("stars", Int(3)),
+                            ("hints", List(&[
+                                Text("Cộng cả ba vị trí trong cùng nhóm."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(9)),
+                            ])),
+                        ]),
+                    ])),
+                ]),
+                Object(&[
+                    ("id", Text("hoc-may-tiep-4")),
+                    ("title", Text("Tâm cụm dịch đi đâu?")),
+                    ("titleEn", Text("Updating a cluster centre")),
+                    ("summary", Text("Biết trung bình và số điểm, ta tìm lại tổng cũ. Khi thêm một điểm vào cụm, cả tổng và số điểm đều thay đổi.")),
+                    ("dataNote", Text("Thử trên mô phỏng với bộ số riêng. So sánh hai vòng đầu và tìm tâm dịch chuyển nhiều hơn.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Ba điểm trên trục số có trung bình 4. Thêm điểm 12 vào nhóm. Tâm mới ở số nào?")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Tổng cũ bằng 3 × 4 = 12. Tổng mới bằng 24.")),
+                                    ("why", Text("Nhân trung bình cũ với 3 để lấy tổng cũ.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Ta tính được (3 × 4+12) ÷ 4 = 6.")),
+                                    ("why", Text("Chia tổng mới cho 4 vì bốn điểm có vai trò ngang nhau.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Kết quả là 6.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("(3*4+12)/4")),
+                                    ("expect", Text("6")),
+                                ]),
+                            ])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Ba điểm trên trục số có trung bình 6. Thêm điểm 6 vào nhóm. Tâm mới ở số nào?")),
+                            ("answer", Text("Kết quả là 6.")),
+                            ("why", Text("Chia tổng mới cho 4 vì bốn điểm có vai trò ngang nhau. Ta tính được (3 × 6+6) ÷ 4 = 6.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("(3*6+6)/4")),
+                                    ("expect", Text("6")),
+                                ]),
+                            ])),
+                            ("stars", Int(1)),
+                            ("hints", List(&[
+                                Text("Nhân trung bình cũ với 3 để lấy tổng cũ."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(6)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Ba điểm trên trục số có trung bình 8. Thêm điểm 4 vào nhóm. Tâm mới ở số nào?")),
+                            ("answer", Text("Kết quả là 7.")),
+                            ("why", Text("Chia tổng mới cho 4 vì bốn điểm có vai trò ngang nhau. Ta tính được (3 × 8+4) ÷ 4 = 7.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("(3*8+4)/4")),
+                                    ("expect", Text("7")),
+                                ]),
+                            ])),
+                            ("stars", Int(2)),
+                            ("hints", List(&[
+                                Text("Nhân trung bình cũ với 3 để lấy tổng cũ."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(7)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Ba điểm trên trục số có trung bình 13. Thêm điểm 1 vào nhóm. Tâm mới ở số nào?")),
+                            ("answer", Text("Kết quả là 10.")),
+                            ("why", Text("Chia tổng mới cho 4 vì bốn điểm có vai trò ngang nhau. Ta tính được (3 × 13+1) ÷ 4 = 10.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("(3*13+1)/4")),
+                                    ("expect", Text("10")),
+                                ]),
+                            ])),
+                            ("stars", Int(3)),
+                            ("hints", List(&[
+                                Text("Nhân trung bình cũ với 3 để lấy tổng cũ."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(10)),
+                            ])),
+                        ]),
+                    ])),
+                ]),
             ])),
             ("titleEn", Text("Averages and bar charts")),
         ]),

@@ -465,5 +465,53 @@ export const EXPLAIN_HIGH: Record<string, Explain> = {
   "f-test": {
     "why": "Nếu hai tổng thể cùng phương sai thì $s_1^2/s_2^2$ xấp xỉ $1$. Bình phương của một thống kê $t$ cũng chính là một thống kê $F$ có tử và mẫu mỗi bên một bậc tự do.",
     "pit": "Đặt phương sai nhỏ ở tử rồi so với bảng một phía, hoặc coi $F$ lớn là bằng chứng hai trung bình khác nhau. $F$ so sánh phương sai, không so sánh trung bình."
+  },
+  "hoc-may-7": {
+    "why": "Chỉ đếm tài liệu liên quan trong kết quả. Chia cho số tài liệu liên quan trong toàn kho rồi nhân 100.",
+    "pit": "Chia cho 10 sẽ cho độ chính xác truy xuất, một chỉ số khác."
+  },
+  "hoc-may-8": {
+    "why": "Thay đầu vào bằng 4 rồi nhân với hệ số góc. Cộng hệ số tự do sau phép nhân.",
+    "pit": "Không nhân cả hệ số tự do với đầu vào."
+  },
+  "hoc-may-9": {
+    "why": "Tính hiệu giữa giá trị thật và dự đoán. Bình phương toàn bộ hiệu vừa tính.",
+    "pit": "Bình phương của hiệu khác hiệu hai bình phương nói chung."
+  },
+  "hoc-may-10": {
+    "why": "Đếm số mẫu B bằng cách lấy 10 trừ số mẫu A. Hai thứ tự AB và BA có xác suất bằng nhau nên cần nhân đôi.",
+    "pit": "Khi so sánh phép chia, cần tính trọng số theo kích thước lá."
+  },
+  "hoc-may-11": {
+    "why": "Lấy phần dư ban đầu làm số hạng ở bước 0. Mỗi cây chia đôi phần dư nên sau n cây ta chia cho 2 mũ n.",
+    "pit": "Hệ số giảm cố định chỉ đúng theo giả thiết của bài."
+  },
+  "hoc-may-12": {
+    "why": "Tính đạo hàm tại điểm hiện tại bằng 2(w − c). Trừ một phần tư đạo hàm để đi về phía cực tiểu.",
+    "pit": "Đạo hàm âm làm w tăng. Giảm lỗi huấn luyện chưa đảm bảo giảm lỗi xác thực."
+  },
+  "hoc-may-tiep-7": {
+    "why": "Khoanh nhóm đã lấy rồi đếm tài liệu đúng trong nhóm. Lấy số đúng chia số đã lấy rồi nhân 100. Ở đây số đã lấy luôn dương.",
+    "pit": "Nếu chưa lấy tài liệu nào, phép chia này không xác định."
+  },
+  "hoc-may-tiep-8": {
+    "why": "Trừ 1 trước, sau đó so sánh với 0. Chọn số lớn hơn giữa 0 và hiệu vừa tính, hoặc 0 khi hai số bằng nhau.",
+    "pit": "Đừng đổi số âm thành số đối của nó. Đó là thao tác lấy giá trị tuyệt đối."
+  },
+  "hoc-may-tiep-9": {
+    "why": "Bình phương từng số trước khi cộng. Có hai dự đoán nên chia tổng bình phương cho 2.",
+    "pit": "Bình phương của trung bình có thể bằng 0 dù cả hai dự đoán đều sai."
+  },
+  "hoc-may-tiep-10": {
+    "why": "Hãy coi giá trị thứ hai xuất hiện ba lần và giá trị đầu xuất hiện một lần. Giá trị thứ hai đóng góp ba phần, giá trị đầu đóng góp một phần.",
+    "pit": "Đầu ra phải nằm giữa hai giá trị, kể cả hai đầu mút."
+  },
+  "hoc-may-tiep-11": {
+    "why": "Với số dương a, exp(ln(a)) = a. Chia giá trị mũ thứ nhất cho tổng cả hai rồi nhân 100.",
+    "pit": "Không chia trực tiếp hai logarit. Cả hai có thể bằng 0 mà Softmax vẫn xác định."
+  },
+  "hoc-may-tiep-12": {
+    "why": "Đếm số thư có từ khóa riêng trong mỗi nhóm. Chia số thư rác khớp cho tổng số thư khớp dương. Nhân cả tử và mẫu với 10 để bỏ số thập phân.",
+    "pit": "80% là xác suất thấy từ khóa khi biết thư rác. Đảo điều kiện có thể thay đổi kết quả."
   }
 };

@@ -1,0 +1,37 @@
+.model-lab {
+  margin-block: 1rem;
+  padding: clamp(10px, 3vw, 20px);
+  border: 1px solid #859bb975;
+  border-radius: 16px;
+  background: #789cbd0d;
+  overflow-wrap: anywhere;
+}
+.model-lab svg {
+  display: block;
+  width: min(100%, 440px);
+  margin: 12px auto;
+  background: #f9fbff;
+  border-radius: 12px;
+}
+.model-lab label { display: block; }
+.model-lab label b { float: right; font-variant-numeric: tabular-nums; }
+.model-lab input[type=range] { display: block; width: 100%; margin: 0; min-height: 36px; accent-color: #1376a1; }
+.model-lab > div { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+.model-lab output { font-weight: 650; font-variant-numeric: tabular-nums; }
+.model-lab button { color: inherit; border: 1px solid #859bb995; background: transparent; border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+.model-lab p:last-child { margin-bottom: 0; }
+
+.model-lab .ml-charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  align-items: start;
+  margin-block: 14px;
+  gap: 12px;
+}
+.model-lab figure { margin: 0; min-width: 0; text-align: center; font-variant-numeric: tabular-nums; }
+.model-lab figcaption { font-size: .9rem; font-weight: 600; }
+.model-lab .ml-actions { justify-content: flex-start; }
+.model-lab button { min-height: 40px; min-width: 40px; }
+.model-lab button:disabled { opacity: .5; cursor: default; }
+.model-lab button:hover:not(:disabled) { background: #4488bb20; }
+.model-lab select { font: inherit; padding: 5px 10px; margin-bottom: 8px; }

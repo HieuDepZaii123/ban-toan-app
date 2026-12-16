@@ -152,6 +152,94 @@ export const lop01: GradeBook = {
           "pitfalls": undefined,
           "dataNote": undefined,
           "widget": undefined
+        },
+        {
+          "id": "hoc-may-1",
+          "title": "Đếm phiếu của năm cây",
+          "titleEn": "Counting five votes",
+          "summary": "Mỗi cây giơ một thẻ ghi 0 hoặc 1. Bên có nhiều thẻ hơn sẽ thắng.",
+          "dataNote": "Thử trên mô phỏng với bộ số riêng. Kéo thanh trượt đến 4 rồi đếm các số 1 bên phải.",
+          "examples": [
+            {
+              "prompt": "Có 5 thẻ, trong đó có 4 thẻ ghi 0. Có mấy thẻ ghi 1?",
+              "steps": [
+                {
+                  "claim": "Ta có 5 thẻ và 4 thẻ ghi 0.",
+                  "why": "Bớt số thẻ ghi 0 khỏi cả nhóm."
+                },
+                {
+                  "claim": "Ta tính được 5-4 = 1.",
+                  "why": "Mỗi thẻ còn lại đều ghi số 1."
+                }
+              ],
+              "ket": "Kết quả là 1 thẻ.",
+              "checks": [
+                {
+                  "expr": "5-4",
+                  "expect": "1"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Có 5 thẻ, trong đó có 1 thẻ ghi 0. Có mấy thẻ ghi 1?",
+              "answer": "Kết quả là 4 thẻ.",
+              "why": "Mỗi thẻ còn lại đều ghi số 1. Ta tính được 5-1 = 4.",
+              "checks": [
+                {
+                  "expr": "5-1",
+                  "expect": "4"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Bớt số thẻ ghi 0 khỏi cả nhóm."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 4
+              }
+            },
+            {
+              "prompt": "Có 5 thẻ, trong đó có 3 thẻ ghi 0. Có mấy thẻ ghi 1?",
+              "answer": "Kết quả là 2 thẻ.",
+              "why": "Mỗi thẻ còn lại đều ghi số 1. Ta tính được 5-3 = 2.",
+              "checks": [
+                {
+                  "expr": "5-3",
+                  "expect": "2"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Bớt số thẻ ghi 0 khỏi cả nhóm."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 2
+              }
+            },
+            {
+              "prompt": "Có 5 thẻ, trong đó có 5 thẻ ghi 0. Có mấy thẻ ghi 1?",
+              "answer": "Kết quả là 0 thẻ.",
+              "why": "Mỗi thẻ còn lại đều ghi số 1. Ta tính được 5-5 = 0.",
+              "checks": [
+                {
+                  "expr": "5-5",
+                  "expect": "0"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Bớt số thẻ ghi 0 khỏi cả nhóm."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 0
+              }
+            }
+          ]
         }
       ],
       "titleEn": "Numbers to 10"
@@ -297,6 +385,94 @@ export const lop01: GradeBook = {
           "pitfalls": undefined,
           "dataNote": undefined,
           "widget": undefined
+        },
+        {
+          "id": "hoc-may-tiep-1",
+          "title": "Thắng bao nhiêu phiếu?",
+          "titleEn": "How many votes ahead?",
+          "summary": "Mỗi cây chọn một màu. Ghép mỗi phiếu xanh với một phiếu vàng để xem bên nào còn dư.",
+          "dataNote": "Thử trên mô phỏng với bộ số riêng. Coi 1 là xanh, 0 là vàng. Tìm lúc xanh thắng sát nhất.",
+          "examples": [
+            {
+              "prompt": "Xanh có 3 phiếu, vàng có 2 phiếu. Xanh hơn vàng mấy phiếu?",
+              "steps": [
+                {
+                  "claim": "Hai phiếu vàng ghép được với hai trong ba phiếu xanh.",
+                  "why": "Ghép mỗi phiếu vàng với đúng một phiếu xanh."
+                },
+                {
+                  "claim": "Ta tính được 3-2 = 1.",
+                  "why": "Mỗi đôi bỏ đi một phiếu mỗi bên nên số hơn kém vẫn giữ nguyên."
+                }
+              ],
+              "ket": "Kết quả là 1 phiếu.",
+              "checks": [
+                {
+                  "expr": "3-2",
+                  "expect": "1"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Xanh có 4 phiếu, vàng có 1 phiếu. Xanh hơn vàng mấy phiếu?",
+              "answer": "Kết quả là 3 phiếu.",
+              "why": "Mỗi đôi bỏ đi một phiếu mỗi bên nên số hơn kém vẫn giữ nguyên. Ta tính được 4-1 = 3.",
+              "checks": [
+                {
+                  "expr": "4-1",
+                  "expect": "3"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Ghép mỗi phiếu vàng với đúng một phiếu xanh."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 3
+              }
+            },
+            {
+              "prompt": "Xanh có 5 phiếu, vàng có 0 phiếu. Xanh hơn vàng mấy phiếu?",
+              "answer": "Kết quả là 5 phiếu.",
+              "why": "Mỗi đôi bỏ đi một phiếu mỗi bên nên số hơn kém vẫn giữ nguyên. Ta tính được 5-0 = 5.",
+              "checks": [
+                {
+                  "expr": "5-0",
+                  "expect": "5"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Ghép mỗi phiếu vàng với đúng một phiếu xanh."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 5
+              }
+            },
+            {
+              "prompt": "Xanh có 5 phiếu, vàng có 4 phiếu. Xanh hơn vàng mấy phiếu?",
+              "answer": "Kết quả là 1 phiếu.",
+              "why": "Mỗi đôi bỏ đi một phiếu mỗi bên nên số hơn kém vẫn giữ nguyên. Ta tính được 5-4 = 1.",
+              "checks": [
+                {
+                  "expr": "5-4",
+                  "expect": "1"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Ghép mỗi phiếu vàng với đúng một phiếu xanh."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 1
+              }
+            }
+          ]
         }
       ],
       "titleEn": "Addition and subtraction within 10"

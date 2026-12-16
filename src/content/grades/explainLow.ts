@@ -321,5 +321,53 @@ export const EXPLAIN_LOW: Record<string, Explain> = {
   "xs-thuc-nghiem": {
     "why": "Mỗi lần thử ghi lại việc đó có xảy ra hay không. Tỉ lệ số lần xảy ra cho biết việc đó thường xảy ra đến đâu.",
     "pit": "Coi xác suất thực nghiệm từ vài lần thử là giá trị cố định. Thử thêm thì con số này có thể thay đổi."
+  },
+  "hoc-may-1": {
+    "why": "Bớt số thẻ ghi 0 khỏi cả nhóm. Mỗi thẻ còn lại đều ghi số 1.",
+    "pit": "Đừng cộng các số 0 để đếm thẻ ghi 0. Hãy chạm vào từng thẻ."
+  },
+  "hoc-may-2": {
+    "why": "Đếm các thẻ từ 1 đến mốc trước. Lấy tổng số thẻ trừ số thẻ bên trái.",
+    "pit": "Thẻ đúng bằng mốc vẫn nằm bên trái."
+  },
+  "hoc-may-3": {
+    "why": "Trừ vị trí nhỏ khỏi vị trí lớn cho từng nhà. So sánh hai khoảng cách rồi chọn số nhỏ hơn.",
+    "pit": "Nhà có số nhỏ hơn chưa chắc gần hơn."
+  },
+  "hoc-may-4": {
+    "why": "Cộng cả ba vị trí trong cùng nhóm. Chia tổng cho đúng số điểm đã cộng.",
+    "pit": "Đừng lấy trung bình của riêng hai điểm ngoài cùng."
+  },
+  "hoc-may-5": {
+    "why": "Lấy số lần đúng chia cho tổng số lần thử. Nhân tỉ số với 100 để đổi sang phần trăm.",
+    "pit": "Đừng chỉ đếm những lần máy đoán đúng nhãn dương."
+  },
+  "hoc-may-6": {
+    "why": "Viết nhiệt độ thật trước dấu trừ. Trừ số âm tương đương cộng số đối của nó.",
+    "pit": "Lấy khoảng cách sẽ làm mất dấu của phần dư."
+  },
+  "hoc-may-tiep-1": {
+    "why": "Ghép mỗi phiếu vàng với đúng một phiếu xanh. Mỗi đôi bỏ đi một phiếu mỗi bên nên số hơn kém vẫn giữ nguyên.",
+    "pit": "Số phiếu chênh lệch có thể nhỏ hơn số phiếu xanh."
+  },
+  "hoc-may-tiep-2": {
+    "why": "Đếm số ô của một hàng rồi cộng lại cho đủ số hàng. Phép nhân viết gọn phép cộng các nhóm bằng nhau.",
+    "pit": "Đếm cả ô tối vì chúng cũng là một phần của ảnh."
+  },
+  "hoc-may-tiep-3": {
+    "why": "Từ số hình đã chọn, bớt đi số hình chó. Hai nhóm không trùng nhau và gộp lại vừa đủ số hình đã chọn.",
+    "pit": "Một hình ở xa hơn không được bỏ thêm phiếu dù trông rất giống."
+  },
+  "hoc-may-tiep-4": {
+    "why": "Nhân trung bình cũ với 3 để lấy tổng cũ. Chia tổng mới cho 4 vì bốn điểm có vai trò ngang nhau.",
+    "pit": "Lấy trung bình của tâm cũ và điểm mới sẽ cho riêng điểm mới quá nhiều trọng lượng."
+  },
+  "hoc-may-tiep-5": {
+    "why": "Lấy số lần dự đoán trừ số lần đúng để tìm số lần sai. Chia số sai cho tổng số lần rồi nhân 100.",
+    "pit": "Mẫu số phải gồm cả những lần đúng."
+  },
+  "hoc-may-tiep-6": {
+    "why": "Viết số bên phải trước dấu trừ. Dấu âm cho biết bên trái có nhiều ô sáng hơn. Hai tổng bằng nhau cho kết quả 0.",
+    "pit": "Kết quả 0 vẫn có thể đi cùng một cột giữa rất sáng."
   }
 };

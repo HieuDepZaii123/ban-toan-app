@@ -324,6 +324,182 @@ pub(super) static LOP06: Node = Object(&[
                     ("dataNote", Undefined),
                     ("widget", Undefined),
                 ]),
+                Object(&[
+                    ("id", Text("hoc-may-6")),
+                    ("title", Text("Sai số có dấu")),
+                    ("titleEn", Text("Signed residuals")),
+                    ("summary", Text("Phần dư bằng giá trị thật trừ dự đoán. Dấu của nó cho biết máy dự đoán cao hay thấp.")),
+                    ("dataNote", Text("Thử trên mô phỏng với bộ số riêng. Thay đổi độ dốc và tìm một điểm nằm dưới đường dự đoán.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Nhiệt độ thật là -2 °C, dự báo là -5 °C. Phần dư bằng bao nhiêu độ C?")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Phép trừ cần tính là −2 − (−5).")),
+                                    ("why", Text("Viết nhiệt độ thật trước dấu trừ.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Ta tính được -2-(-5) = 3.")),
+                                    ("why", Text("Trừ số âm tương đương cộng số đối của nó.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Kết quả là 3 °C.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("-2-(-5)")),
+                                    ("expect", Text("3")),
+                                ]),
+                            ])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Nhiệt độ thật là 6 °C, dự báo là 8 °C. Phần dư bằng bao nhiêu độ C?")),
+                            ("answer", Text("Kết quả là -2 °C.")),
+                            ("why", Text("Trừ số âm tương đương cộng số đối của nó. Ta tính được 6-(8) = -2.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("6-(8)")),
+                                    ("expect", Text("-2")),
+                                ]),
+                            ])),
+                            ("stars", Int(1)),
+                            ("hints", List(&[
+                                Text("Viết nhiệt độ thật trước dấu trừ."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(-2)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Nhiệt độ thật là -3 °C, dự báo là 4 °C. Phần dư bằng bao nhiêu độ C?")),
+                            ("answer", Text("Kết quả là -7 °C.")),
+                            ("why", Text("Trừ số âm tương đương cộng số đối của nó. Ta tính được -3-(4) = -7.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("-3-(4)")),
+                                    ("expect", Text("-7")),
+                                ]),
+                            ])),
+                            ("stars", Int(2)),
+                            ("hints", List(&[
+                                Text("Viết nhiệt độ thật trước dấu trừ."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(-7)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Nhiệt độ thật là -9 °C, dự báo là -2 °C. Phần dư bằng bao nhiêu độ C?")),
+                            ("answer", Text("Kết quả là -7 °C.")),
+                            ("why", Text("Trừ số âm tương đương cộng số đối của nó. Ta tính được -9-(-2) = -7.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("-9-(-2)")),
+                                    ("expect", Text("-7")),
+                                ]),
+                            ])),
+                            ("stars", Int(3)),
+                            ("hints", List(&[
+                                Text("Viết nhiệt độ thật trước dấu trừ."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(-7)),
+                            ])),
+                        ]),
+                    ])),
+                ]),
+                Object(&[
+                    ("id", Text("hoc-may-tiep-6")),
+                    ("title", Text("Tìm biên ảnh bằng phép trừ")),
+                    ("titleEn", Text("Detecting edges by subtraction")),
+                    ("summary", Text("Trong ảnh nhị phân, ô sáng mang giá trị 1, ô tối mang giá trị 0. Bộ lọc lấy tổng cột phải trừ tổng cột trái của khung 3 × 3.")),
+                    ("dataNote", Text("Thử trên mô phỏng với bộ số riêng. Tìm vị trí cho kết quả lớn nhất rồi kiểm tra hai cột ngoài.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Cột trái có 3 ô sáng, cột phải có 1 ô sáng. Đáp ứng của bộ lọc bằng bao nhiêu?")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Tổng phải là 1 và tổng trái là 3.")),
+                                    ("why", Text("Viết số bên phải trước dấu trừ.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Ta tính được 1-3 = -2.")),
+                                    ("why", Text("Dấu âm cho biết bên trái có nhiều ô sáng hơn. Hai tổng bằng nhau cho kết quả 0.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Kết quả là -2.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("1-3")),
+                                    ("expect", Text("-2")),
+                                ]),
+                            ])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Cột trái có 0 ô sáng, cột phải có 3 ô sáng. Đáp ứng của bộ lọc bằng bao nhiêu?")),
+                            ("answer", Text("Kết quả là 3.")),
+                            ("why", Text("Dấu âm cho biết bên trái có nhiều ô sáng hơn. Hai tổng bằng nhau cho kết quả 0. Ta tính được 3-0 = 3.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("3-0")),
+                                    ("expect", Text("3")),
+                                ]),
+                            ])),
+                            ("stars", Int(1)),
+                            ("hints", List(&[
+                                Text("Viết số bên phải trước dấu trừ."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(3)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Cột trái có 2 ô sáng, cột phải có 2 ô sáng. Đáp ứng của bộ lọc bằng bao nhiêu?")),
+                            ("answer", Text("Kết quả là 0.")),
+                            ("why", Text("Dấu âm cho biết bên trái có nhiều ô sáng hơn. Hai tổng bằng nhau cho kết quả 0. Ta tính được 2-2 = 0.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("2-2")),
+                                    ("expect", Text("0")),
+                                ]),
+                            ])),
+                            ("stars", Int(2)),
+                            ("hints", List(&[
+                                Text("Viết số bên phải trước dấu trừ."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(0)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Cột trái có 3 ô sáng, cột phải có 0 ô sáng. Đáp ứng của bộ lọc bằng bao nhiêu?")),
+                            ("answer", Text("Kết quả là -3.")),
+                            ("why", Text("Dấu âm cho biết bên trái có nhiều ô sáng hơn. Hai tổng bằng nhau cho kết quả 0. Ta tính được 0-3 = -3.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("0-3")),
+                                    ("expect", Text("-3")),
+                                ]),
+                            ])),
+                            ("stars", Int(3)),
+                            ("hints", List(&[
+                                Text("Viết số bên phải trước dấu trừ."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(-3)),
+                            ])),
+                        ]),
+                    ])),
+                ]),
             ])),
             ("titleEn", Text("Integers")),
         ]),

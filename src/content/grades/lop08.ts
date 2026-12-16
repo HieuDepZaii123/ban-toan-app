@@ -443,6 +443,182 @@ export const lop08: GradeBook = {
           "pitfalls": undefined,
           "dataNote": undefined,
           "widget": undefined
+        },
+        {
+          "id": "hoc-may-8",
+          "title": "Dự đoán bằng đường thẳng",
+          "titleEn": "Predicting with a line",
+          "summary": "Mô hình tuyến tính dự đoán theo quy tắc y = wx + b. Tăng x một đơn vị làm dự đoán thay đổi w đơn vị.",
+          "dataNote": "Thử trên mô phỏng với bộ số riêng. Đổi độ dốc rồi quan sát giao điểm với trục tung.",
+          "examples": [
+            {
+              "prompt": "Với w = 2 và b = 3, giá trị dự đoán tại x = 4 là bao nhiêu?",
+              "steps": [
+                {
+                  "claim": "Phần phụ thuộc vào x là 2 × 4 = 8.",
+                  "why": "Thay đầu vào bằng 4 rồi nhân với hệ số góc."
+                },
+                {
+                  "claim": "Ta tính được 2 × 4+(3) = 11.",
+                  "why": "Cộng hệ số tự do sau phép nhân."
+                }
+              ],
+              "ket": "Kết quả là 11.",
+              "checks": [
+                {
+                  "expr": "2*4+(3)",
+                  "expect": "11"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Với w = 3 và b = 1, giá trị dự đoán tại x = 4 là bao nhiêu?",
+              "answer": "Kết quả là 13.",
+              "why": "Cộng hệ số tự do sau phép nhân. Ta tính được 3 × 4+(1) = 13.",
+              "checks": [
+                {
+                  "expr": "3*4+(1)",
+                  "expect": "13"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Thay đầu vào bằng 4 rồi nhân với hệ số góc."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 13
+              }
+            },
+            {
+              "prompt": "Với w = 5 và b = -7, giá trị dự đoán tại x = 4 là bao nhiêu?",
+              "answer": "Kết quả là 13.",
+              "why": "Cộng hệ số tự do sau phép nhân. Ta tính được 5 × 4+(-7) = 13.",
+              "checks": [
+                {
+                  "expr": "5*4+(-7)",
+                  "expect": "13"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Thay đầu vào bằng 4 rồi nhân với hệ số góc."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 13
+              }
+            },
+            {
+              "prompt": "Với w = -2 và b = 12, giá trị dự đoán tại x = 4 là bao nhiêu?",
+              "answer": "Kết quả là 4.",
+              "why": "Cộng hệ số tự do sau phép nhân. Ta tính được -2 × 4+(12) = 4.",
+              "checks": [
+                {
+                  "expr": "-2*4+(12)",
+                  "expect": "4"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Thay đầu vào bằng 4 rồi nhân với hệ số góc."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "hoc-may-tiep-8",
+          "title": "Khi nào nơ-ron bật?",
+          "titleEn": "When does a neuron activate?",
+          "summary": "Hàm ReLU giữ nguyên số dương và đưa các giá trị còn lại về 0. Với đầu vào x − 1, đồ thị nằm ngang bên trái mốc 1 rồi đi lên.",
+          "dataNote": "Thử trên mô phỏng với bộ số riêng. Theo dõi riêng nhánh x − 1 khi kéo x qua 1. So sánh với tổng hai nhánh.",
+          "examples": [
+            {
+              "prompt": "Tính ReLU(x − 1) khi x = -2.",
+              "steps": [
+                {
+                  "claim": "Đầu vào của ReLU là −2 − 1 = −3.",
+                  "why": "Trừ 1 trước, sau đó so sánh với 0."
+                },
+                {
+                  "claim": "Ta tính được max(0, -2 ? 1) = 0.",
+                  "why": "Chọn số lớn hơn giữa 0 và hiệu vừa tính, hoặc 0 khi hai số bằng nhau."
+                }
+              ],
+              "ket": "Kết quả là 0.",
+              "checks": [
+                {
+                  "expr": "Max(0,-2-1)",
+                  "expect": "0"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Tính ReLU(x − 1) khi x = 3.",
+              "answer": "Kết quả là 2.",
+              "why": "Chọn số lớn hơn giữa 0 và hiệu vừa tính, hoặc 0 khi hai số bằng nhau. Ta tính được max(0, 3 ? 1) = 2.",
+              "checks": [
+                {
+                  "expr": "Max(0,3-1)",
+                  "expect": "2"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Trừ 1 trước, sau đó so sánh với 0."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 2
+              }
+            },
+            {
+              "prompt": "Tính ReLU(x − 1) khi x = 1.",
+              "answer": "Kết quả là 0.",
+              "why": "Chọn số lớn hơn giữa 0 và hiệu vừa tính, hoặc 0 khi hai số bằng nhau. Ta tính được max(0, 1 ? 1) = 0.",
+              "checks": [
+                {
+                  "expr": "Max(0,1-1)",
+                  "expect": "0"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Trừ 1 trước, sau đó so sánh với 0."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 0
+              }
+            },
+            {
+              "prompt": "Tính ReLU(x − 1) khi x = 9.",
+              "answer": "Kết quả là 8.",
+              "why": "Chọn số lớn hơn giữa 0 và hiệu vừa tính, hoặc 0 khi hai số bằng nhau. Ta tính được max(0, 9 ? 1) = 8.",
+              "checks": [
+                {
+                  "expr": "Max(0,9-1)",
+                  "expect": "8"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Trừ 1 trước, sau đó so sánh với 0."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 8
+              }
+            }
+          ]
         }
       ],
       "titleEn": "Linear equations and linear functions"

@@ -305,6 +305,182 @@ export const lop07: GradeBook = {
           "pitfalls": undefined,
           "dataNote": undefined,
           "widget": undefined
+        },
+        {
+          "id": "hoc-may-7",
+          "title": "Tìm đủ tài liệu liên quan",
+          "titleEn": "Retrieval recall",
+          "summary": "RAG tìm tài liệu trước khi tạo câu trả lời. Độ bao phủ đo phần tài liệu liên quan đã tìm được.",
+          "dataNote": "Thử trên mô phỏng với bộ số riêng. Tăng số tài liệu lấy ra. Khi nào độ bao phủ giữ nguyên?",
+          "examples": [
+            {
+              "prompt": "Kho có 8 tài liệu liên quan. Máy trả 10 tài liệu, trong đó 6 tài liệu liên quan. Độ bao phủ là bao nhiêu phần trăm?",
+              "steps": [
+                {
+                  "claim": "Có 6 trong 8 tài liệu liên quan được tìm thấy.",
+                  "why": "Chỉ đếm tài liệu liên quan trong kết quả."
+                },
+                {
+                  "claim": "Ta tính được 6 × 100 ÷ 8 = 75.",
+                  "why": "Chia cho số tài liệu liên quan trong toàn kho rồi nhân 100."
+                }
+              ],
+              "ket": "Kết quả là 75 %.",
+              "checks": [
+                {
+                  "expr": "6*100/8",
+                  "expect": "75"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Kho có 4 tài liệu liên quan. Máy trả 10 tài liệu, trong đó 2 tài liệu liên quan. Độ bao phủ là bao nhiêu phần trăm?",
+              "answer": "Kết quả là 50 %.",
+              "why": "Chia cho số tài liệu liên quan trong toàn kho rồi nhân 100. Ta tính được 2 × 100 ÷ 4 = 50.",
+              "checks": [
+                {
+                  "expr": "2*100/4",
+                  "expect": "50"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Chỉ đếm tài liệu liên quan trong kết quả."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 50
+              }
+            },
+            {
+              "prompt": "Kho có 20 tài liệu liên quan. Máy trả 10 tài liệu, trong đó 7 tài liệu liên quan. Độ bao phủ là bao nhiêu phần trăm?",
+              "answer": "Kết quả là 35 %.",
+              "why": "Chia cho số tài liệu liên quan trong toàn kho rồi nhân 100. Ta tính được 7 × 100 ÷ 20 = 35.",
+              "checks": [
+                {
+                  "expr": "7*100/20",
+                  "expect": "35"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Chỉ đếm tài liệu liên quan trong kết quả."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 35
+              }
+            },
+            {
+              "prompt": "Kho có 25 tài liệu liên quan. Máy trả 10 tài liệu, trong đó 9 tài liệu liên quan. Độ bao phủ là bao nhiêu phần trăm?",
+              "answer": "Kết quả là 36 %.",
+              "why": "Chia cho số tài liệu liên quan trong toàn kho rồi nhân 100. Ta tính được 9 × 100 ÷ 25 = 36.",
+              "checks": [
+                {
+                  "expr": "9*100/25",
+                  "expect": "36"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Chỉ đếm tài liệu liên quan trong kết quả."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 36
+              }
+            }
+          ]
+        },
+        {
+          "id": "hoc-may-tiep-7",
+          "title": "Tìm đúng trong những gì đã lấy",
+          "titleEn": "Precision of retrieved results",
+          "summary": "Precision đo phần tài liệu hữu ích trong nhóm đã lấy. Recall đo phần tìm được trong toàn bộ tài liệu liên quan.",
+          "dataNote": "Thử trên mô phỏng với bộ số riêng. Tăng số tài liệu lấy đến khi gặp một tài liệu không liên quan. So sánh hai tỉ lệ.",
+          "examples": [
+            {
+              "prompt": "Máy lấy 5 tài liệu, trong đó 4 tài liệu liên quan. Precision bằng bao nhiêu phần trăm? Nhập số.",
+              "steps": [
+                {
+                  "claim": "Trong 5 tài liệu đã lấy có 4 tài liệu đúng.",
+                  "why": "Khoanh nhóm đã lấy rồi đếm tài liệu đúng trong nhóm."
+                },
+                {
+                  "claim": "Ta tính được 100 × 4 ÷ 5 = 80.",
+                  "why": "Lấy số đúng chia số đã lấy rồi nhân 100. Ở đây số đã lấy luôn dương."
+                }
+              ],
+              "ket": "Kết quả là 80 %.",
+              "checks": [
+                {
+                  "expr": "100*4/5",
+                  "expect": "80"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Máy lấy 4 tài liệu, trong đó 1 tài liệu liên quan. Precision bằng bao nhiêu phần trăm? Nhập số.",
+              "answer": "Kết quả là 25 %.",
+              "why": "Lấy số đúng chia số đã lấy rồi nhân 100. Ở đây số đã lấy luôn dương. Ta tính được 100 × 1 ÷ 4 = 25.",
+              "checks": [
+                {
+                  "expr": "100*1/4",
+                  "expect": "25"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Khoanh nhóm đã lấy rồi đếm tài liệu đúng trong nhóm."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 25
+              }
+            },
+            {
+              "prompt": "Máy lấy 8 tài liệu, trong đó 6 tài liệu liên quan. Precision bằng bao nhiêu phần trăm? Nhập số.",
+              "answer": "Kết quả là 75 %.",
+              "why": "Lấy số đúng chia số đã lấy rồi nhân 100. Ở đây số đã lấy luôn dương. Ta tính được 100 × 6 ÷ 8 = 75.",
+              "checks": [
+                {
+                  "expr": "100*6/8",
+                  "expect": "75"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Khoanh nhóm đã lấy rồi đếm tài liệu đúng trong nhóm."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 75
+              }
+            },
+            {
+              "prompt": "Máy lấy 20 tài liệu, trong đó 13 tài liệu liên quan. Precision bằng bao nhiêu phần trăm? Nhập số.",
+              "answer": "Kết quả là 65 %.",
+              "why": "Lấy số đúng chia số đã lấy rồi nhân 100. Ở đây số đã lấy luôn dương. Ta tính được 100 × 13 ÷ 20 = 65.",
+              "checks": [
+                {
+                  "expr": "100*13/20",
+                  "expect": "65"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Khoanh nhóm đã lấy rồi đếm tài liệu đúng trong nhóm."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 65
+              }
+            }
+          ]
         }
       ],
       "titleEn": "Proportions and proportional quantities"

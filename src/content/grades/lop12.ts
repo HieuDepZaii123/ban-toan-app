@@ -1073,6 +1073,94 @@ export const lop12: GradeBook = {
           "pitfalls": undefined,
           "dataNote": undefined,
           "widget": undefined
+        },
+        {
+          "id": "hoc-may-12",
+          "title": "Một bước giảm theo đạo hàm",
+          "titleEn": "One gradient descent step",
+          "summary": "Xét hàm mất mát L(w) = (w − c)². Với tốc độ học 1/4, cập nhật bằng cách trừ một phần tư đạo hàm tại w.",
+          "dataNote": "Thử trên mô phỏng với bộ số riêng. Đổi tốc độ học và tìm bước có lỗi xác thực thấp nhất trong ví dụ mô phỏng.",
+          "examples": [
+            {
+              "prompt": "Ban đầu w = 10 và c = 2. Sau một bước, w mới bằng bao nhiêu?",
+              "steps": [
+                {
+                  "claim": "Đạo hàm bằng 2 × (10 − 2) = 16.",
+                  "why": "Tính đạo hàm tại điểm hiện tại bằng 2(w − c)."
+                },
+                {
+                  "claim": "Ta tính được 10-2 × (10-2) ÷ 4 = 6.",
+                  "why": "Trừ một phần tư đạo hàm để đi về phía cực tiểu."
+                }
+              ],
+              "ket": "Kết quả là 6.",
+              "checks": [
+                {
+                  "expr": "10-2*(10-2)/4",
+                  "expect": "6"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Ban đầu w = 6 và c = 0. Sau một bước, w mới bằng bao nhiêu?",
+              "answer": "Kết quả là 3.",
+              "why": "Trừ một phần tư đạo hàm để đi về phía cực tiểu. Ta tính được 6-2 × (6-0) ÷ 4 = 3.",
+              "checks": [
+                {
+                  "expr": "6-2*(6-0)/4",
+                  "expect": "3"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Tính đạo hàm tại điểm hiện tại bằng 2(w − c)."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 3
+              }
+            },
+            {
+              "prompt": "Ban đầu w = 2 và c = 8. Sau một bước, w mới bằng bao nhiêu?",
+              "answer": "Kết quả là 5.",
+              "why": "Trừ một phần tư đạo hàm để đi về phía cực tiểu. Ta tính được 2-2 × (2-8) ÷ 4 = 5.",
+              "checks": [
+                {
+                  "expr": "2-2*(2-8)/4",
+                  "expect": "5"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Tính đạo hàm tại điểm hiện tại bằng 2(w − c)."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 5
+              }
+            },
+            {
+              "prompt": "Ban đầu w = -6 và c = 4. Sau một bước, w mới bằng bao nhiêu?",
+              "answer": "Kết quả là -1.",
+              "why": "Trừ một phần tư đạo hàm để đi về phía cực tiểu. Ta tính được -6-2 × (-6-4) ÷ 4 = -1.",
+              "checks": [
+                {
+                  "expr": "-6-2*(-6-4)/4",
+                  "expect": "-1"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Tính đạo hàm tại điểm hiện tại bằng 2(w − c)."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": -1
+              }
+            }
+          ]
         }
       ],
       "titleEn": "Statistics for grouped data"
@@ -1548,6 +1636,94 @@ export const lop12: GradeBook = {
           "pitfalls": undefined,
           "dataNote": undefined,
           "widget": undefined
+        },
+        {
+          "id": "hoc-may-tiep-12",
+          "title": "Một từ khóa có đủ để kết luận?",
+          "titleEn": "Is one keyword enough?",
+          "summary": "Bộ lọc thư dùng xác suất có điều kiện. Khi biết thư có từ khóa, ta chỉ xét những thư chứa từ đó, kể cả thư thường.",
+          "dataNote": "Thử trên mô phỏng với bộ số riêng. Đặt tỉ lệ thư rác ở 20% rồi so với ví dụ. Giảm xuống 1% và giải thích sự thay đổi.",
+          "examples": [
+            {
+              "prompt": "Có 20 thư rác và 80 thư thường. Đúng 80% thư rác và 10% thư thường có từ khóa. Chọn đều một thư trong nhóm có từ khóa. Xác suất là thư rác bằng bao nhiêu phần trăm? Nhập số.",
+              "steps": [
+                {
+                  "claim": "Có 16 thư rác và 8 thư thường chứa từ khóa. Trong 24 thư này, 16/24 là thư rác.",
+                  "why": "Đếm số thư có từ khóa riêng trong mỗi nhóm."
+                },
+                {
+                  "claim": "Ta tính được 100 × 8 × 20 ÷ (8 × 20+80) = 200/3.",
+                  "why": "Chia số thư rác khớp cho tổng số thư khớp dương. Nhân cả tử và mẫu với 10 để bỏ số thập phân."
+                }
+              ],
+              "ket": "Kết quả là 200/3 %.",
+              "checks": [
+                {
+                  "expr": "100*8*20/(8*20+80)",
+                  "expect": "200/3"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Có 10 thư rác và 80 thư thường. Đúng 80% thư rác và 10% thư thường có từ khóa. Chọn đều một thư trong nhóm có từ khóa. Xác suất là thư rác bằng bao nhiêu phần trăm? Nhập số.",
+              "answer": "Kết quả là 50 %.",
+              "why": "Chia số thư rác khớp cho tổng số thư khớp dương. Nhân cả tử và mẫu với 10 để bỏ số thập phân. Ta tính được 100 × 8 × 10 ÷ (8 × 10+80) = 50.",
+              "checks": [
+                {
+                  "expr": "100*8*10/(8*10+80)",
+                  "expect": "50"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Đếm số thư có từ khóa riêng trong mỗi nhóm."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 50
+              }
+            },
+            {
+              "prompt": "Có 15 thư rác và 40 thư thường. Đúng 80% thư rác và 10% thư thường có từ khóa. Chọn đều một thư trong nhóm có từ khóa. Xác suất là thư rác bằng bao nhiêu phần trăm? Nhập số.",
+              "answer": "Kết quả là 75 %.",
+              "why": "Chia số thư rác khớp cho tổng số thư khớp dương. Nhân cả tử và mẫu với 10 để bỏ số thập phân. Ta tính được 100 × 8 × 15 ÷ (8 × 15+40) = 75.",
+              "checks": [
+                {
+                  "expr": "100*8*15/(8*15+40)",
+                  "expect": "75"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Đếm số thư có từ khóa riêng trong mỗi nhóm."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 75
+              }
+            },
+            {
+              "prompt": "Có 5 thư rác và 160 thư thường. Đúng 80% thư rác và 10% thư thường có từ khóa. Chọn đều một thư trong nhóm có từ khóa. Xác suất là thư rác bằng bao nhiêu phần trăm? Nhập số.",
+              "answer": "Kết quả là 20 %.",
+              "why": "Chia số thư rác khớp cho tổng số thư khớp dương. Nhân cả tử và mẫu với 10 để bỏ số thập phân. Ta tính được 100 × 8 × 5 ÷ (8 × 5+160) = 20.",
+              "checks": [
+                {
+                  "expr": "100*8*5/(8*5+160)",
+                  "expect": "20"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Đếm số thư có từ khóa riêng trong mỗi nhóm."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 20
+              }
+            }
+          ]
         }
       ],
       "titleEn": "Probability"

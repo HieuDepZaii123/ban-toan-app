@@ -97,7 +97,7 @@ export function GradeDesk() {
       </Suspense>
     </PageFrame>
   );
-  return <LessonView book={book} chapterTitle={tr(lang, found.chapter)} lesson={found.lesson} />;
+  return <LessonView key={found.lesson.id} book={book} chapterTitle={tr(lang, found.chapter)} lesson={found.lesson} />;
 }
 
 function useDone(): string[] {
@@ -197,8 +197,37 @@ function GradeIndex({ book }: { book: GradeBook }) {
   );
 }
 
+const ModelLab = lazy(() => import("../science/ModelLab.tsx").then(({ ModelLab }) => ({ default: ModelLab })));
+const gradeLabs = {
+  "hoc-may-tiep-1": "forest",
+  "hoc-may-tiep-2": "cnn",
+  "hoc-may-tiep-3": "knn",
+  "hoc-may-tiep-4": "means",
+  "hoc-may-tiep-5": "matrix",
+  "hoc-may-tiep-6": "cnn",
+  "hoc-may-tiep-7": "rag",
+  "hoc-may-tiep-8": "neural",
+  "hoc-may-tiep-9": "linear",
+  "hoc-may-tiep-10": "attention",
+  "hoc-may-tiep-11": "attention",
+  "hoc-may-tiep-12": "bayes",
+  "hoc-may-1": "forest",
+  "hoc-may-2": "tree",
+  "hoc-may-3": "knn",
+  "hoc-may-4": "means",
+  "hoc-may-5": "matrix",
+  "hoc-may-6": "linear",
+  "hoc-may-7": "rag",
+  "hoc-may-8": "linear",
+  "hoc-may-9": "linear",
+  "hoc-may-10": "tree",
+  "hoc-may-11": "boost",
+  "hoc-may-12": "tune",
+} as const;
+
 function LessonView({ book, chapterTitle, lesson }: { book: GradeBook; chapterTitle: string; lesson: GradeBook["chapters"][number]["lessons"][number] }) {
   const lang = useLang();
+  const lab = gradeLabs[lesson.id as keyof typeof gradeLabs];
   const solid = lessonSolids[`${book.grade}/${lesson.id}`];
   const sim = gradeSimulation(book.grade, lesson.id);
   const topic = lesson.topicId ? cards.find((card) => card.id === lesson.topicId) : undefined;
@@ -234,6 +263,7 @@ function LessonView({ book, chapterTitle, lesson }: { book: GradeBook; chapterTi
         {lesson.widget ? <GradeWidgetView kind={lesson.widget} lang={lang} /> : null}
         {topic ? <p><A href={`/t/${topic.id}`}>{t(lang, `Mở chuyên đề ${topic.title}`, `Open the topic: ${topic.titleEn}`)}</A></p> : null}
       </article>
+      {lab && <Suspense fallback={null}><ModelLab key={lesson.id} lab={lab} lang={lang} /></Suspense>}
       {lesson.examples.map((example, index) => (
         <ExampleBlock key={example.prompt} example={example} index={index} />
       ))}

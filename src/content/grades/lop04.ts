@@ -600,6 +600,182 @@ export const lop04: GradeBook = {
           "pitfalls": undefined,
           "dataNote": undefined,
           "widget": undefined
+        },
+        {
+          "id": "hoc-may-4",
+          "title": "Tìm tâm của một nhóm",
+          "titleEn": "Finding a cluster centre",
+          "summary": "Trong K-means, mỗi nhóm có một tâm. Trên trục số, tâm mới là trung bình cộng các vị trí trong nhóm.",
+          "dataNote": "Thử trên mô phỏng với bộ số riêng. Tiến một vòng và theo dõi tâm nào di chuyển.",
+          "examples": [
+            {
+              "prompt": "Một nhóm có ba điểm ở 2, 4, 9. Tâm mới ở số nào?",
+              "steps": [
+                {
+                  "claim": "Tổng vị trí là 2 + 4 + 9 = 15.",
+                  "why": "Cộng cả ba vị trí trong cùng nhóm."
+                },
+                {
+                  "claim": "Ta tính được (2+4+9) ÷ 3 = 5.",
+                  "why": "Chia tổng cho đúng số điểm đã cộng."
+                }
+              ],
+              "ket": "Kết quả là 5.",
+              "checks": [
+                {
+                  "expr": "(2+4+9)/3",
+                  "expect": "5"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Một nhóm có ba điểm ở 1, 3, 5. Tâm mới ở số nào?",
+              "answer": "Kết quả là 3.",
+              "why": "Chia tổng cho đúng số điểm đã cộng. Ta tính được (1+3+5) ÷ 3 = 3.",
+              "checks": [
+                {
+                  "expr": "(1+3+5)/3",
+                  "expect": "3"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Cộng cả ba vị trí trong cùng nhóm."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 3
+              }
+            },
+            {
+              "prompt": "Một nhóm có ba điểm ở 4, 7, 13. Tâm mới ở số nào?",
+              "answer": "Kết quả là 8.",
+              "why": "Chia tổng cho đúng số điểm đã cộng. Ta tính được (4+7+13) ÷ 3 = 8.",
+              "checks": [
+                {
+                  "expr": "(4+7+13)/3",
+                  "expect": "8"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Cộng cả ba vị trí trong cùng nhóm."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 8
+              }
+            },
+            {
+              "prompt": "Một nhóm có ba điểm ở 6, 6, 15. Tâm mới ở số nào?",
+              "answer": "Kết quả là 9.",
+              "why": "Chia tổng cho đúng số điểm đã cộng. Ta tính được (6+6+15) ÷ 3 = 9.",
+              "checks": [
+                {
+                  "expr": "(6+6+15)/3",
+                  "expect": "9"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Cộng cả ba vị trí trong cùng nhóm."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 9
+              }
+            }
+          ]
+        },
+        {
+          "id": "hoc-may-tiep-4",
+          "title": "Tâm cụm dịch đi đâu?",
+          "titleEn": "Updating a cluster centre",
+          "summary": "Biết trung bình và số điểm, ta tìm lại tổng cũ. Khi thêm một điểm vào cụm, cả tổng và số điểm đều thay đổi.",
+          "dataNote": "Thử trên mô phỏng với bộ số riêng. So sánh hai vòng đầu và tìm tâm dịch chuyển nhiều hơn.",
+          "examples": [
+            {
+              "prompt": "Ba điểm trên trục số có trung bình 4. Thêm điểm 12 vào nhóm. Tâm mới ở số nào?",
+              "steps": [
+                {
+                  "claim": "Tổng cũ bằng 3 × 4 = 12. Tổng mới bằng 24.",
+                  "why": "Nhân trung bình cũ với 3 để lấy tổng cũ."
+                },
+                {
+                  "claim": "Ta tính được (3 × 4+12) ÷ 4 = 6.",
+                  "why": "Chia tổng mới cho 4 vì bốn điểm có vai trò ngang nhau."
+                }
+              ],
+              "ket": "Kết quả là 6.",
+              "checks": [
+                {
+                  "expr": "(3*4+12)/4",
+                  "expect": "6"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Ba điểm trên trục số có trung bình 6. Thêm điểm 6 vào nhóm. Tâm mới ở số nào?",
+              "answer": "Kết quả là 6.",
+              "why": "Chia tổng mới cho 4 vì bốn điểm có vai trò ngang nhau. Ta tính được (3 × 6+6) ÷ 4 = 6.",
+              "checks": [
+                {
+                  "expr": "(3*6+6)/4",
+                  "expect": "6"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Nhân trung bình cũ với 3 để lấy tổng cũ."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 6
+              }
+            },
+            {
+              "prompt": "Ba điểm trên trục số có trung bình 8. Thêm điểm 4 vào nhóm. Tâm mới ở số nào?",
+              "answer": "Kết quả là 7.",
+              "why": "Chia tổng mới cho 4 vì bốn điểm có vai trò ngang nhau. Ta tính được (3 × 8+4) ÷ 4 = 7.",
+              "checks": [
+                {
+                  "expr": "(3*8+4)/4",
+                  "expect": "7"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Nhân trung bình cũ với 3 để lấy tổng cũ."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 7
+              }
+            },
+            {
+              "prompt": "Ba điểm trên trục số có trung bình 13. Thêm điểm 1 vào nhóm. Tâm mới ở số nào?",
+              "answer": "Kết quả là 10.",
+              "why": "Chia tổng mới cho 4 vì bốn điểm có vai trò ngang nhau. Ta tính được (3 × 13+1) ÷ 4 = 10.",
+              "checks": [
+                {
+                  "expr": "(3*13+1)/4",
+                  "expect": "10"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Nhân trung bình cũ với 3 để lấy tổng cũ."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 10
+              }
+            }
+          ]
         }
       ],
       "titleEn": "Averages and bar charts"

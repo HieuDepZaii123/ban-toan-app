@@ -305,6 +305,182 @@ export const lop05: GradeBook = {
           "pitfalls": undefined,
           "dataNote": undefined,
           "widget": undefined
+        },
+        {
+          "id": "hoc-may-5",
+          "title": "Tỉ lệ dự đoán đúng",
+          "titleEn": "Prediction accuracy",
+          "summary": "Độ chính xác tổng thể là phần trăm dự đoán đúng trong tất cả các lần thử. Cả hai loại nhãn đều được tính.",
+          "dataNote": "Thử trên mô phỏng với bộ số riêng. Đổi ngưỡng và cộng hai ô đúng TP và TN.",
+          "examples": [
+            {
+              "prompt": "Trong 20 lần thử, số lần đúng là 16. Tính độ chính xác theo phần trăm.",
+              "steps": [
+                {
+                  "claim": "Tỉ số đúng là 16/20.",
+                  "why": "Lấy số lần đúng chia cho tổng số lần thử."
+                },
+                {
+                  "claim": "Ta tính được 16 × 100 ÷ 20 = 80.",
+                  "why": "Nhân tỉ số với 100 để đổi sang phần trăm."
+                }
+              ],
+              "ket": "Kết quả là 80 %.",
+              "checks": [
+                {
+                  "expr": "16*100/20",
+                  "expect": "80"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Trong 10 lần thử, số lần đúng là 7. Tính độ chính xác theo phần trăm.",
+              "answer": "Kết quả là 70 %.",
+              "why": "Nhân tỉ số với 100 để đổi sang phần trăm. Ta tính được 7 × 100 ÷ 10 = 70.",
+              "checks": [
+                {
+                  "expr": "7*100/10",
+                  "expect": "70"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Lấy số lần đúng chia cho tổng số lần thử."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 70
+              }
+            },
+            {
+              "prompt": "Trong 25 lần thử, số lần đúng là 23. Tính độ chính xác theo phần trăm.",
+              "answer": "Kết quả là 92 %.",
+              "why": "Nhân tỉ số với 100 để đổi sang phần trăm. Ta tính được 23 × 100 ÷ 25 = 92.",
+              "checks": [
+                {
+                  "expr": "23*100/25",
+                  "expect": "92"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Lấy số lần đúng chia cho tổng số lần thử."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 92
+              }
+            },
+            {
+              "prompt": "Trong 50 lần thử, số lần đúng là 41. Tính độ chính xác theo phần trăm.",
+              "answer": "Kết quả là 82 %.",
+              "why": "Nhân tỉ số với 100 để đổi sang phần trăm. Ta tính được 41 × 100 ÷ 50 = 82.",
+              "checks": [
+                {
+                  "expr": "41*100/50",
+                  "expect": "82"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Lấy số lần đúng chia cho tổng số lần thử."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 82
+              }
+            }
+          ]
+        },
+        {
+          "id": "hoc-may-tiep-5",
+          "title": "Máy đoán sai bao nhiêu phần trăm?",
+          "titleEn": "What percentage is wrong?",
+          "summary": "Mỗi dự đoán được chấm đúng hoặc sai. Hai tỉ lệ cộng lại bằng 100% khi có ít nhất một dự đoán.",
+          "dataNote": "Thử trên mô phỏng với bộ số riêng. Đổi ngưỡng và cộng hai ô báo nhầm và bỏ sót.",
+          "examples": [
+            {
+              "prompt": "Máy đoán đúng 17 lần trong 20 lần. Tỉ lệ sai là bao nhiêu phần trăm? Nhập số.",
+              "steps": [
+                {
+                  "claim": "Có 20 − 17 = 3 lần sai.",
+                  "why": "Lấy số lần dự đoán trừ số lần đúng để tìm số lần sai."
+                },
+                {
+                  "claim": "Ta tính được (20-17) × 100 ÷ 20 = 15.",
+                  "why": "Chia số sai cho tổng số lần rồi nhân 100."
+                }
+              ],
+              "ket": "Kết quả là 15 %.",
+              "checks": [
+                {
+                  "expr": "(20-17)*100/20",
+                  "expect": "15"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Máy đoán đúng 10 lần trong 10 lần. Tỉ lệ sai là bao nhiêu phần trăm? Nhập số.",
+              "answer": "Kết quả là 0 %.",
+              "why": "Chia số sai cho tổng số lần rồi nhân 100. Ta tính được (10-10) × 100 ÷ 10 = 0.",
+              "checks": [
+                {
+                  "expr": "(10-10)*100/10",
+                  "expect": "0"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Lấy số lần dự đoán trừ số lần đúng để tìm số lần sai."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 0
+              }
+            },
+            {
+              "prompt": "Máy đoán đúng 21 lần trong 25 lần. Tỉ lệ sai là bao nhiêu phần trăm? Nhập số.",
+              "answer": "Kết quả là 16 %.",
+              "why": "Chia số sai cho tổng số lần rồi nhân 100. Ta tính được (25-21) × 100 ÷ 25 = 16.",
+              "checks": [
+                {
+                  "expr": "(25-21)*100/25",
+                  "expect": "16"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Lấy số lần dự đoán trừ số lần đúng để tìm số lần sai."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 16
+              }
+            },
+            {
+              "prompt": "Máy đoán đúng 60 lần trong 80 lần. Tỉ lệ sai là bao nhiêu phần trăm? Nhập số.",
+              "answer": "Kết quả là 25 %.",
+              "why": "Chia số sai cho tổng số lần rồi nhân 100. Ta tính được (80-60) × 100 ÷ 80 = 25.",
+              "checks": [
+                {
+                  "expr": "(80-60)*100/80",
+                  "expect": "25"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Lấy số lần dự đoán trừ số lần đúng để tìm số lần sai."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 25
+              }
+            }
+          ]
         }
       ],
       "titleEn": "Percentages"

@@ -947,6 +947,94 @@ export const lop10: GradeBook = {
           "pitfalls": undefined,
           "dataNote": undefined,
           "widget": undefined
+        },
+        {
+          "id": "hoc-may-tiep-10",
+          "title": "Trọng số chú ý và trung bình",
+          "titleEn": "Attention as a weighted mean",
+          "summary": "Một đầu chú ý kết hợp các vectơ giá trị theo từng tọa độ. Ta xét một tọa độ theo trọng số không âm có tổng bằng 1. Trọng số càng lớn thì cùng một thay đổi của giá trị càng ảnh hưởng đến đầu ra.",
+          "dataNote": "Thử trên mô phỏng với bộ số riêng. Đặt q bằng 0. Kiểm tra xem trung bình của 2, 4 và 9 có bằng đầu ra không.",
+          "examples": [
+            {
+              "prompt": "Hai giá trị 4 và 12 có trọng số lần lượt 1/4 và 3/4. Tính đầu ra.",
+              "steps": [
+                {
+                  "claim": "Bốn phần gồm 4, 12, 12 và 12.",
+                  "why": "Hãy coi giá trị thứ hai xuất hiện ba lần và giá trị đầu xuất hiện một lần."
+                },
+                {
+                  "claim": "Ta tính được (4+3 × 12) ÷ 4 = 10.",
+                  "why": "Giá trị thứ hai đóng góp ba phần, giá trị đầu đóng góp một phần."
+                }
+              ],
+              "ket": "Kết quả là 10.",
+              "checks": [
+                {
+                  "expr": "(4+3*12)/4",
+                  "expect": "10"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Hai giá trị 0 và 8 có trọng số lần lượt 1/4 và 3/4. Tính đầu ra.",
+              "answer": "Kết quả là 6.",
+              "why": "Giá trị thứ hai đóng góp ba phần, giá trị đầu đóng góp một phần. Ta tính được (0+3 × 8) ÷ 4 = 6.",
+              "checks": [
+                {
+                  "expr": "(0+3*8)/4",
+                  "expect": "6"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Hãy coi giá trị thứ hai xuất hiện ba lần và giá trị đầu xuất hiện một lần."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 6
+              }
+            },
+            {
+              "prompt": "Hai giá trị 16 và 4 có trọng số lần lượt 1/4 và 3/4. Tính đầu ra.",
+              "answer": "Kết quả là 7.",
+              "why": "Giá trị thứ hai đóng góp ba phần, giá trị đầu đóng góp một phần. Ta tính được (16+3 × 4) ÷ 4 = 7.",
+              "checks": [
+                {
+                  "expr": "(16+3*4)/4",
+                  "expect": "7"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Hãy coi giá trị thứ hai xuất hiện ba lần và giá trị đầu xuất hiện một lần."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 7
+              }
+            },
+            {
+              "prompt": "Hai giá trị -4 và 8 có trọng số lần lượt 1/4 và 3/4. Tính đầu ra.",
+              "answer": "Kết quả là 5.",
+              "why": "Giá trị thứ hai đóng góp ba phần, giá trị đầu đóng góp một phần. Ta tính được (-4+3 × 8) ÷ 4 = 5.",
+              "checks": [
+                {
+                  "expr": "(-4+3*8)/4",
+                  "expect": "5"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Hãy coi giá trị thứ hai xuất hiện ba lần và giá trị đầu xuất hiện một lần."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 5
+              }
+            }
+          ]
         }
       ],
       "titleEn": "Vectors"
@@ -1823,6 +1911,94 @@ export const lop10: GradeBook = {
           "pitfalls": undefined,
           "dataNote": undefined,
           "widget": undefined
+        },
+        {
+          "id": "hoc-may-10",
+          "title": "Độ hỗn tạp Gini",
+          "titleEn": "Gini impurity",
+          "summary": "Với hai nhãn có tỉ lệ p và 1 − p, Gini bằng 2p(1 − p). Đây là xác suất hai lần rút độc lập có hoàn lại cho nhãn khác nhau.",
+          "dataNote": "Thử trên mô phỏng với bộ số riêng. Tìm một lá chỉ có nhãn A và đọc Gini của lá đó.",
+          "examples": [
+            {
+              "prompt": "Lá có 10 mẫu gồm 3 mẫu A và các mẫu còn lại là B. Tính 100 lần chỉ số Gini.",
+              "steps": [
+                {
+                  "claim": "Hai tỉ lệ là 3/10 và 7/10.",
+                  "why": "Đếm số mẫu B bằng cách lấy 10 trừ số mẫu A."
+                },
+                {
+                  "claim": "Ta tính được 100 × 2 × (3/10) × (7/10) = 42.",
+                  "why": "Hai thứ tự AB và BA có xác suất bằng nhau nên cần nhân đôi."
+                }
+              ],
+              "ket": "Kết quả là 42.",
+              "checks": [
+                {
+                  "expr": "2*3*(10-3)",
+                  "expect": "42"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Lá có 10 mẫu gồm 1 mẫu A và các mẫu còn lại là B. Tính 100 lần chỉ số Gini.",
+              "answer": "Kết quả là 18.",
+              "why": "Hai thứ tự AB và BA có xác suất bằng nhau nên cần nhân đôi. Ta tính được 100 × 2 × (1/10) × (9/10) = 18.",
+              "checks": [
+                {
+                  "expr": "2*1*(10-1)",
+                  "expect": "18"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Đếm số mẫu B bằng cách lấy 10 trừ số mẫu A."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 18
+              }
+            },
+            {
+              "prompt": "Lá có 10 mẫu gồm 5 mẫu A và các mẫu còn lại là B. Tính 100 lần chỉ số Gini.",
+              "answer": "Kết quả là 50.",
+              "why": "Hai thứ tự AB và BA có xác suất bằng nhau nên cần nhân đôi. Ta tính được 100 × 2 × (5/10) × (5/10) = 50.",
+              "checks": [
+                {
+                  "expr": "2*5*(10-5)",
+                  "expect": "50"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Đếm số mẫu B bằng cách lấy 10 trừ số mẫu A."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 50
+              }
+            },
+            {
+              "prompt": "Lá có 10 mẫu gồm 8 mẫu A và các mẫu còn lại là B. Tính 100 lần chỉ số Gini.",
+              "answer": "Kết quả là 32.",
+              "why": "Hai thứ tự AB và BA có xác suất bằng nhau nên cần nhân đôi. Ta tính được 100 × 2 × (8/10) × (2/10) = 32.",
+              "checks": [
+                {
+                  "expr": "2*8*(10-8)",
+                  "expect": "32"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Đếm số mẫu B bằng cách lấy 10 trừ số mẫu A."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 32
+              }
+            }
+          ]
         }
       ],
       "titleEn": "Statistics"

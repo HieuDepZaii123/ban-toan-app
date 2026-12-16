@@ -450,6 +450,182 @@ export const lop06: GradeBook = {
           "pitfalls": undefined,
           "dataNote": undefined,
           "widget": undefined
+        },
+        {
+          "id": "hoc-may-6",
+          "title": "Sai số có dấu",
+          "titleEn": "Signed residuals",
+          "summary": "Phần dư bằng giá trị thật trừ dự đoán. Dấu của nó cho biết máy dự đoán cao hay thấp.",
+          "dataNote": "Thử trên mô phỏng với bộ số riêng. Thay đổi độ dốc và tìm một điểm nằm dưới đường dự đoán.",
+          "examples": [
+            {
+              "prompt": "Nhiệt độ thật là -2 °C, dự báo là -5 °C. Phần dư bằng bao nhiêu độ C?",
+              "steps": [
+                {
+                  "claim": "Phép trừ cần tính là −2 − (−5).",
+                  "why": "Viết nhiệt độ thật trước dấu trừ."
+                },
+                {
+                  "claim": "Ta tính được -2-(-5) = 3.",
+                  "why": "Trừ số âm tương đương cộng số đối của nó."
+                }
+              ],
+              "ket": "Kết quả là 3 °C.",
+              "checks": [
+                {
+                  "expr": "-2-(-5)",
+                  "expect": "3"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Nhiệt độ thật là 6 °C, dự báo là 8 °C. Phần dư bằng bao nhiêu độ C?",
+              "answer": "Kết quả là -2 °C.",
+              "why": "Trừ số âm tương đương cộng số đối của nó. Ta tính được 6-(8) = -2.",
+              "checks": [
+                {
+                  "expr": "6-(8)",
+                  "expect": "-2"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Viết nhiệt độ thật trước dấu trừ."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": -2
+              }
+            },
+            {
+              "prompt": "Nhiệt độ thật là -3 °C, dự báo là 4 °C. Phần dư bằng bao nhiêu độ C?",
+              "answer": "Kết quả là -7 °C.",
+              "why": "Trừ số âm tương đương cộng số đối của nó. Ta tính được -3-(4) = -7.",
+              "checks": [
+                {
+                  "expr": "-3-(4)",
+                  "expect": "-7"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Viết nhiệt độ thật trước dấu trừ."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": -7
+              }
+            },
+            {
+              "prompt": "Nhiệt độ thật là -9 °C, dự báo là -2 °C. Phần dư bằng bao nhiêu độ C?",
+              "answer": "Kết quả là -7 °C.",
+              "why": "Trừ số âm tương đương cộng số đối của nó. Ta tính được -9-(-2) = -7.",
+              "checks": [
+                {
+                  "expr": "-9-(-2)",
+                  "expect": "-7"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Viết nhiệt độ thật trước dấu trừ."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": -7
+              }
+            }
+          ]
+        },
+        {
+          "id": "hoc-may-tiep-6",
+          "title": "Tìm biên ảnh bằng phép trừ",
+          "titleEn": "Detecting edges by subtraction",
+          "summary": "Trong ảnh nhị phân, ô sáng mang giá trị 1, ô tối mang giá trị 0. Bộ lọc lấy tổng cột phải trừ tổng cột trái của khung 3 × 3.",
+          "dataNote": "Thử trên mô phỏng với bộ số riêng. Tìm vị trí cho kết quả lớn nhất rồi kiểm tra hai cột ngoài.",
+          "examples": [
+            {
+              "prompt": "Cột trái có 3 ô sáng, cột phải có 1 ô sáng. Đáp ứng của bộ lọc bằng bao nhiêu?",
+              "steps": [
+                {
+                  "claim": "Tổng phải là 1 và tổng trái là 3.",
+                  "why": "Viết số bên phải trước dấu trừ."
+                },
+                {
+                  "claim": "Ta tính được 1-3 = -2.",
+                  "why": "Dấu âm cho biết bên trái có nhiều ô sáng hơn. Hai tổng bằng nhau cho kết quả 0."
+                }
+              ],
+              "ket": "Kết quả là -2.",
+              "checks": [
+                {
+                  "expr": "1-3",
+                  "expect": "-2"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Cột trái có 0 ô sáng, cột phải có 3 ô sáng. Đáp ứng của bộ lọc bằng bao nhiêu?",
+              "answer": "Kết quả là 3.",
+              "why": "Dấu âm cho biết bên trái có nhiều ô sáng hơn. Hai tổng bằng nhau cho kết quả 0. Ta tính được 3-0 = 3.",
+              "checks": [
+                {
+                  "expr": "3-0",
+                  "expect": "3"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Viết số bên phải trước dấu trừ."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 3
+              }
+            },
+            {
+              "prompt": "Cột trái có 2 ô sáng, cột phải có 2 ô sáng. Đáp ứng của bộ lọc bằng bao nhiêu?",
+              "answer": "Kết quả là 0.",
+              "why": "Dấu âm cho biết bên trái có nhiều ô sáng hơn. Hai tổng bằng nhau cho kết quả 0. Ta tính được 2-2 = 0.",
+              "checks": [
+                {
+                  "expr": "2-2",
+                  "expect": "0"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Viết số bên phải trước dấu trừ."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 0
+              }
+            },
+            {
+              "prompt": "Cột trái có 3 ô sáng, cột phải có 0 ô sáng. Đáp ứng của bộ lọc bằng bao nhiêu?",
+              "answer": "Kết quả là -3.",
+              "why": "Dấu âm cho biết bên trái có nhiều ô sáng hơn. Hai tổng bằng nhau cho kết quả 0. Ta tính được 0-3 = -3.",
+              "checks": [
+                {
+                  "expr": "0-3",
+                  "expect": "-3"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Viết số bên phải trước dấu trừ."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": -3
+              }
+            }
+          ]
         }
       ],
       "titleEn": "Integers"

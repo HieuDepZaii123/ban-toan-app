@@ -320,6 +320,182 @@ pub(super) static LOP08: Node = Object(&[
                     ("dataNote", Undefined),
                     ("widget", Undefined),
                 ]),
+                Object(&[
+                    ("id", Text("hoc-may-8")),
+                    ("title", Text("Dự đoán bằng đường thẳng")),
+                    ("titleEn", Text("Predicting with a line")),
+                    ("summary", Text("Mô hình tuyến tính dự đoán theo quy tắc y = wx + b. Tăng x một đơn vị làm dự đoán thay đổi w đơn vị.")),
+                    ("dataNote", Text("Thử trên mô phỏng với bộ số riêng. Đổi độ dốc rồi quan sát giao điểm với trục tung.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Với w = 2 và b = 3, giá trị dự đoán tại x = 4 là bao nhiêu?")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Phần phụ thuộc vào x là 2 × 4 = 8.")),
+                                    ("why", Text("Thay đầu vào bằng 4 rồi nhân với hệ số góc.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Ta tính được 2 × 4+(3) = 11.")),
+                                    ("why", Text("Cộng hệ số tự do sau phép nhân.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Kết quả là 11.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("2*4+(3)")),
+                                    ("expect", Text("11")),
+                                ]),
+                            ])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Với w = 3 và b = 1, giá trị dự đoán tại x = 4 là bao nhiêu?")),
+                            ("answer", Text("Kết quả là 13.")),
+                            ("why", Text("Cộng hệ số tự do sau phép nhân. Ta tính được 3 × 4+(1) = 13.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("3*4+(1)")),
+                                    ("expect", Text("13")),
+                                ]),
+                            ])),
+                            ("stars", Int(1)),
+                            ("hints", List(&[
+                                Text("Thay đầu vào bằng 4 rồi nhân với hệ số góc."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(13)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Với w = 5 và b = -7, giá trị dự đoán tại x = 4 là bao nhiêu?")),
+                            ("answer", Text("Kết quả là 13.")),
+                            ("why", Text("Cộng hệ số tự do sau phép nhân. Ta tính được 5 × 4+(-7) = 13.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("5*4+(-7)")),
+                                    ("expect", Text("13")),
+                                ]),
+                            ])),
+                            ("stars", Int(2)),
+                            ("hints", List(&[
+                                Text("Thay đầu vào bằng 4 rồi nhân với hệ số góc."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(13)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Với w = -2 và b = 12, giá trị dự đoán tại x = 4 là bao nhiêu?")),
+                            ("answer", Text("Kết quả là 4.")),
+                            ("why", Text("Cộng hệ số tự do sau phép nhân. Ta tính được -2 × 4+(12) = 4.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("-2*4+(12)")),
+                                    ("expect", Text("4")),
+                                ]),
+                            ])),
+                            ("stars", Int(3)),
+                            ("hints", List(&[
+                                Text("Thay đầu vào bằng 4 rồi nhân với hệ số góc."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(4)),
+                            ])),
+                        ]),
+                    ])),
+                ]),
+                Object(&[
+                    ("id", Text("hoc-may-tiep-8")),
+                    ("title", Text("Khi nào nơ-ron bật?")),
+                    ("titleEn", Text("When does a neuron activate?")),
+                    ("summary", Text("Hàm ReLU giữ nguyên số dương và đưa các giá trị còn lại về 0. Với đầu vào x − 1, đồ thị nằm ngang bên trái mốc 1 rồi đi lên.")),
+                    ("dataNote", Text("Thử trên mô phỏng với bộ số riêng. Theo dõi riêng nhánh x − 1 khi kéo x qua 1. So sánh với tổng hai nhánh.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Tính ReLU(x − 1) khi x = -2.")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Đầu vào của ReLU là −2 − 1 = −3.")),
+                                    ("why", Text("Trừ 1 trước, sau đó so sánh với 0.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Ta tính được max(0, -2 ? 1) = 0.")),
+                                    ("why", Text("Chọn số lớn hơn giữa 0 và hiệu vừa tính, hoặc 0 khi hai số bằng nhau.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Kết quả là 0.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("Max(0,-2-1)")),
+                                    ("expect", Text("0")),
+                                ]),
+                            ])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Tính ReLU(x − 1) khi x = 3.")),
+                            ("answer", Text("Kết quả là 2.")),
+                            ("why", Text("Chọn số lớn hơn giữa 0 và hiệu vừa tính, hoặc 0 khi hai số bằng nhau. Ta tính được max(0, 3 ? 1) = 2.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("Max(0,3-1)")),
+                                    ("expect", Text("2")),
+                                ]),
+                            ])),
+                            ("stars", Int(1)),
+                            ("hints", List(&[
+                                Text("Trừ 1 trước, sau đó so sánh với 0."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(2)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Tính ReLU(x − 1) khi x = 1.")),
+                            ("answer", Text("Kết quả là 0.")),
+                            ("why", Text("Chọn số lớn hơn giữa 0 và hiệu vừa tính, hoặc 0 khi hai số bằng nhau. Ta tính được max(0, 1 ? 1) = 0.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("Max(0,1-1)")),
+                                    ("expect", Text("0")),
+                                ]),
+                            ])),
+                            ("stars", Int(2)),
+                            ("hints", List(&[
+                                Text("Trừ 1 trước, sau đó so sánh với 0."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(0)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Tính ReLU(x − 1) khi x = 9.")),
+                            ("answer", Text("Kết quả là 8.")),
+                            ("why", Text("Chọn số lớn hơn giữa 0 và hiệu vừa tính, hoặc 0 khi hai số bằng nhau. Ta tính được max(0, 9 ? 1) = 8.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("Max(0,9-1)")),
+                                    ("expect", Text("8")),
+                                ]),
+                            ])),
+                            ("stars", Int(3)),
+                            ("hints", List(&[
+                                Text("Trừ 1 trước, sau đó so sánh với 0."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(8)),
+                            ])),
+                        ]),
+                    ])),
+                ]),
             ])),
             ("titleEn", Text("Linear equations and linear functions")),
         ]),

@@ -170,6 +170,94 @@ export const lop02: GradeBook = {
           "pitfalls": undefined,
           "dataNote": undefined,
           "widget": undefined
+        },
+        {
+          "id": "hoc-may-2",
+          "title": "Chia thẻ theo một mốc",
+          "titleEn": "Splitting cards at a cutoff",
+          "summary": "Một cây quyết định đặt câu hỏi để chia nhóm. Thẻ có số không lớn hơn mốc đi về bên trái.",
+          "dataNote": "Thử trên mô phỏng với bộ số riêng. Dịch vạch chia một bước rồi xem thẻ nào đổi bên.",
+          "examples": [
+            {
+              "prompt": "Các thẻ mang số từ 1 đến 8, mỗi số một thẻ. Với mốc 3, có mấy thẻ đi sang phải?",
+              "steps": [
+                {
+                  "claim": "Bên trái có 3 thẻ.",
+                  "why": "Đếm các thẻ từ 1 đến mốc trước."
+                },
+                {
+                  "claim": "Ta tính được 8-3 = 5.",
+                  "why": "Lấy tổng số thẻ trừ số thẻ bên trái."
+                }
+              ],
+              "ket": "Kết quả là 5 thẻ.",
+              "checks": [
+                {
+                  "expr": "8-3",
+                  "expect": "5"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Các thẻ mang số từ 1 đến 8, mỗi số một thẻ. Với mốc 2, có mấy thẻ đi sang phải?",
+              "answer": "Kết quả là 6 thẻ.",
+              "why": "Lấy tổng số thẻ trừ số thẻ bên trái. Ta tính được 8-2 = 6.",
+              "checks": [
+                {
+                  "expr": "8-2",
+                  "expect": "6"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Đếm các thẻ từ 1 đến mốc trước."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 6
+              }
+            },
+            {
+              "prompt": "Các thẻ mang số từ 1 đến 8, mỗi số một thẻ. Với mốc 6, có mấy thẻ đi sang phải?",
+              "answer": "Kết quả là 2 thẻ.",
+              "why": "Lấy tổng số thẻ trừ số thẻ bên trái. Ta tính được 8-6 = 2.",
+              "checks": [
+                {
+                  "expr": "8-6",
+                  "expect": "2"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Đếm các thẻ từ 1 đến mốc trước."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 2
+              }
+            },
+            {
+              "prompt": "Các thẻ mang số từ 1 đến 8, mỗi số một thẻ. Với mốc 7, có mấy thẻ đi sang phải?",
+              "answer": "Kết quả là 1 thẻ.",
+              "why": "Lấy tổng số thẻ trừ số thẻ bên trái. Ta tính được 8-7 = 1.",
+              "checks": [
+                {
+                  "expr": "8-7",
+                  "expect": "1"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Đếm các thẻ từ 1 đến mốc trước."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 1
+              }
+            }
+          ]
         }
       ],
       "titleEn": "Addition and subtraction within 100"
@@ -315,6 +403,94 @@ export const lop02: GradeBook = {
           "pitfalls": undefined,
           "dataNote": undefined,
           "widget": undefined
+        },
+        {
+          "id": "hoc-may-tiep-2",
+          "title": "Khung ảnh có bao nhiêu ô?",
+          "titleEn": "Counting pixels in a window",
+          "summary": "Máy đọc ảnh bằng cách nhìn từng vùng nhỏ. Khung chữ nhật có các hàng dài bằng nhau.",
+          "dataNote": "Thử trên mô phỏng với bộ số riêng. Dịch khung một bước. Số ô trong khung có đổi không?",
+          "examples": [
+            {
+              "prompt": "Khung có 3 hàng, mỗi hàng 3 ô. Máy nhìn thấy mấy ô trong một lần?",
+              "steps": [
+                {
+                  "claim": "Ba hàng cho 3 + 3 + 3 ô.",
+                  "why": "Đếm số ô của một hàng rồi cộng lại cho đủ số hàng."
+                },
+                {
+                  "claim": "Ta tính được 3 × 3 = 9.",
+                  "why": "Phép nhân viết gọn phép cộng các nhóm bằng nhau."
+                }
+              ],
+              "ket": "Kết quả là 9 ô.",
+              "checks": [
+                {
+                  "expr": "3*3",
+                  "expect": "9"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Khung có 2 hàng, mỗi hàng 4 ô. Máy nhìn thấy mấy ô trong một lần?",
+              "answer": "Kết quả là 8 ô.",
+              "why": "Phép nhân viết gọn phép cộng các nhóm bằng nhau. Ta tính được 2 × 4 = 8.",
+              "checks": [
+                {
+                  "expr": "2*4",
+                  "expect": "8"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Đếm số ô của một hàng rồi cộng lại cho đủ số hàng."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 8
+              }
+            },
+            {
+              "prompt": "Khung có 5 hàng, mỗi hàng 3 ô. Máy nhìn thấy mấy ô trong một lần?",
+              "answer": "Kết quả là 15 ô.",
+              "why": "Phép nhân viết gọn phép cộng các nhóm bằng nhau. Ta tính được 5 × 3 = 15.",
+              "checks": [
+                {
+                  "expr": "5*3",
+                  "expect": "15"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Đếm số ô của một hàng rồi cộng lại cho đủ số hàng."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 15
+              }
+            },
+            {
+              "prompt": "Khung có 4 hàng, mỗi hàng 5 ô. Máy nhìn thấy mấy ô trong một lần?",
+              "answer": "Kết quả là 20 ô.",
+              "why": "Phép nhân viết gọn phép cộng các nhóm bằng nhau. Ta tính được 4 × 5 = 20.",
+              "checks": [
+                {
+                  "expr": "4*5",
+                  "expect": "20"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Đếm số ô của một hàng rồi cộng lại cho đủ số hàng."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 20
+              }
+            }
+          ]
         }
       ],
       "titleEn": "Multiplication and division tables"

@@ -309,6 +309,182 @@ export const lop09: GradeBook = {
           "pitfalls": undefined,
           "dataNote": undefined,
           "widget": "quadratic"
+        },
+        {
+          "id": "hoc-may-9",
+          "title": "Bình phương sai số",
+          "titleEn": "Squared error",
+          "summary": "Bình phương phần dư khiến hai sai số trái dấu không triệt tiêu nhau. Sai lệch gấp đôi tạo mức phạt gấp bốn.",
+          "dataNote": "Thử trên mô phỏng với bộ số riêng. Tìm độ dốc cho sai số bình phương trung bình nhỏ nhất trên thanh trượt.",
+          "examples": [
+            {
+              "prompt": "Với giá trị thật 5 và dự đoán 8, bình phương sai số bằng bao nhiêu?",
+              "steps": [
+                {
+                  "claim": "Phần dư là 5 − 8 = −3.",
+                  "why": "Tính hiệu giữa giá trị thật và dự đoán."
+                },
+                {
+                  "claim": "Ta tính được (5-8)² = 9.",
+                  "why": "Bình phương toàn bộ hiệu vừa tính."
+                }
+              ],
+              "ket": "Kết quả là 9.",
+              "checks": [
+                {
+                  "expr": "(5-8)**2",
+                  "expect": "9"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Với giá trị thật 7 và dự đoán 5, bình phương sai số bằng bao nhiêu?",
+              "answer": "Kết quả là 4.",
+              "why": "Bình phương toàn bộ hiệu vừa tính. Ta tính được (7-5)² = 4.",
+              "checks": [
+                {
+                  "expr": "(7-5)**2",
+                  "expect": "4"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Tính hiệu giữa giá trị thật và dự đoán."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 4
+              }
+            },
+            {
+              "prompt": "Với giá trị thật 2 và dự đoán 10, bình phương sai số bằng bao nhiêu?",
+              "answer": "Kết quả là 64.",
+              "why": "Bình phương toàn bộ hiệu vừa tính. Ta tính được (2-10)² = 64.",
+              "checks": [
+                {
+                  "expr": "(2-10)**2",
+                  "expect": "64"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Tính hiệu giữa giá trị thật và dự đoán."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 64
+              }
+            },
+            {
+              "prompt": "Với giá trị thật -3 và dự đoán 6, bình phương sai số bằng bao nhiêu?",
+              "answer": "Kết quả là 81.",
+              "why": "Bình phương toàn bộ hiệu vừa tính. Ta tính được (-3-6)² = 81.",
+              "checks": [
+                {
+                  "expr": "(-3-6)**2",
+                  "expect": "81"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Tính hiệu giữa giá trị thật và dự đoán."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 81
+              }
+            }
+          ]
+        },
+        {
+          "id": "hoc-may-tiep-9",
+          "title": "Hai sai số có triệt tiêu nhau?",
+          "titleEn": "Do opposite errors cancel?",
+          "summary": "MSE là trung bình các bình phương phần dư. Bình phương khiến hai sai số trái dấu không thể bù trừ nhau.",
+          "dataNote": "Thử trên mô phỏng với bộ số riêng. Thay đổi độ dốc và quan sát MSE khi đường thẳng đi qua giữa các điểm.",
+          "examples": [
+            {
+              "prompt": "Hai phần dư là -3 và 3. Tính MSE của hai dự đoán.",
+              "steps": [
+                {
+                  "claim": "Hai bình phương đều bằng 9 dù phần dư có tổng bằng 0.",
+                  "why": "Bình phương từng số trước khi cộng."
+                },
+                {
+                  "claim": "Ta tính được ((-3)²+(3)²) ÷ 2 = 9.",
+                  "why": "Có hai dự đoán nên chia tổng bình phương cho 2."
+                }
+              ],
+              "ket": "Kết quả là 9.",
+              "checks": [
+                {
+                  "expr": "((-3)**2+(3)**2)/2",
+                  "expect": "9"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Hai phần dư là 0 và 4. Tính MSE của hai dự đoán.",
+              "answer": "Kết quả là 8.",
+              "why": "Có hai dự đoán nên chia tổng bình phương cho 2. Ta tính được ((0)²+(4)²) ÷ 2 = 8.",
+              "checks": [
+                {
+                  "expr": "((0)**2+(4)**2)/2",
+                  "expect": "8"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Bình phương từng số trước khi cộng."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 8
+              }
+            },
+            {
+              "prompt": "Hai phần dư là -1 và 5. Tính MSE của hai dự đoán.",
+              "answer": "Kết quả là 13.",
+              "why": "Có hai dự đoán nên chia tổng bình phương cho 2. Ta tính được ((-1)²+(5)²) ÷ 2 = 13.",
+              "checks": [
+                {
+                  "expr": "((-1)**2+(5)**2)/2",
+                  "expect": "13"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Bình phương từng số trước khi cộng."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 13
+              }
+            },
+            {
+              "prompt": "Hai phần dư là -6 và -2. Tính MSE của hai dự đoán.",
+              "answer": "Kết quả là 20.",
+              "why": "Có hai dự đoán nên chia tổng bình phương cho 2. Ta tính được ((-6)²+(-2)²) ÷ 2 = 20.",
+              "checks": [
+                {
+                  "expr": "((-6)**2+(-2)**2)/2",
+                  "expect": "20"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Bình phương từng số trước khi cộng."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 20
+              }
+            }
+          ]
         }
       ],
       "titleEn": "The function $y=ax^2$"

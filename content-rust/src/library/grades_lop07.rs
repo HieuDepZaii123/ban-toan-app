@@ -222,6 +222,182 @@ pub(super) static LOP07: Node = Object(&[
                     ("dataNote", Undefined),
                     ("widget", Undefined),
                 ]),
+                Object(&[
+                    ("id", Text("hoc-may-7")),
+                    ("title", Text("Tìm đủ tài liệu liên quan")),
+                    ("titleEn", Text("Retrieval recall")),
+                    ("summary", Text("RAG tìm tài liệu trước khi tạo câu trả lời. Độ bao phủ đo phần tài liệu liên quan đã tìm được.")),
+                    ("dataNote", Text("Thử trên mô phỏng với bộ số riêng. Tăng số tài liệu lấy ra. Khi nào độ bao phủ giữ nguyên?")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Kho có 8 tài liệu liên quan. Máy trả 10 tài liệu, trong đó 6 tài liệu liên quan. Độ bao phủ là bao nhiêu phần trăm?")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Có 6 trong 8 tài liệu liên quan được tìm thấy.")),
+                                    ("why", Text("Chỉ đếm tài liệu liên quan trong kết quả.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Ta tính được 6 × 100 ÷ 8 = 75.")),
+                                    ("why", Text("Chia cho số tài liệu liên quan trong toàn kho rồi nhân 100.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Kết quả là 75 %.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("6*100/8")),
+                                    ("expect", Text("75")),
+                                ]),
+                            ])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Kho có 4 tài liệu liên quan. Máy trả 10 tài liệu, trong đó 2 tài liệu liên quan. Độ bao phủ là bao nhiêu phần trăm?")),
+                            ("answer", Text("Kết quả là 50 %.")),
+                            ("why", Text("Chia cho số tài liệu liên quan trong toàn kho rồi nhân 100. Ta tính được 2 × 100 ÷ 4 = 50.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("2*100/4")),
+                                    ("expect", Text("50")),
+                                ]),
+                            ])),
+                            ("stars", Int(1)),
+                            ("hints", List(&[
+                                Text("Chỉ đếm tài liệu liên quan trong kết quả."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(50)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Kho có 20 tài liệu liên quan. Máy trả 10 tài liệu, trong đó 7 tài liệu liên quan. Độ bao phủ là bao nhiêu phần trăm?")),
+                            ("answer", Text("Kết quả là 35 %.")),
+                            ("why", Text("Chia cho số tài liệu liên quan trong toàn kho rồi nhân 100. Ta tính được 7 × 100 ÷ 20 = 35.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("7*100/20")),
+                                    ("expect", Text("35")),
+                                ]),
+                            ])),
+                            ("stars", Int(2)),
+                            ("hints", List(&[
+                                Text("Chỉ đếm tài liệu liên quan trong kết quả."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(35)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Kho có 25 tài liệu liên quan. Máy trả 10 tài liệu, trong đó 9 tài liệu liên quan. Độ bao phủ là bao nhiêu phần trăm?")),
+                            ("answer", Text("Kết quả là 36 %.")),
+                            ("why", Text("Chia cho số tài liệu liên quan trong toàn kho rồi nhân 100. Ta tính được 9 × 100 ÷ 25 = 36.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("9*100/25")),
+                                    ("expect", Text("36")),
+                                ]),
+                            ])),
+                            ("stars", Int(3)),
+                            ("hints", List(&[
+                                Text("Chỉ đếm tài liệu liên quan trong kết quả."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(36)),
+                            ])),
+                        ]),
+                    ])),
+                ]),
+                Object(&[
+                    ("id", Text("hoc-may-tiep-7")),
+                    ("title", Text("Tìm đúng trong những gì đã lấy")),
+                    ("titleEn", Text("Precision of retrieved results")),
+                    ("summary", Text("Precision đo phần tài liệu hữu ích trong nhóm đã lấy. Recall đo phần tìm được trong toàn bộ tài liệu liên quan.")),
+                    ("dataNote", Text("Thử trên mô phỏng với bộ số riêng. Tăng số tài liệu lấy đến khi gặp một tài liệu không liên quan. So sánh hai tỉ lệ.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Máy lấy 5 tài liệu, trong đó 4 tài liệu liên quan. Precision bằng bao nhiêu phần trăm? Nhập số.")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Trong 5 tài liệu đã lấy có 4 tài liệu đúng.")),
+                                    ("why", Text("Khoanh nhóm đã lấy rồi đếm tài liệu đúng trong nhóm.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Ta tính được 100 × 4 ÷ 5 = 80.")),
+                                    ("why", Text("Lấy số đúng chia số đã lấy rồi nhân 100. Ở đây số đã lấy luôn dương.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Kết quả là 80 %.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("100*4/5")),
+                                    ("expect", Text("80")),
+                                ]),
+                            ])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Máy lấy 4 tài liệu, trong đó 1 tài liệu liên quan. Precision bằng bao nhiêu phần trăm? Nhập số.")),
+                            ("answer", Text("Kết quả là 25 %.")),
+                            ("why", Text("Lấy số đúng chia số đã lấy rồi nhân 100. Ở đây số đã lấy luôn dương. Ta tính được 100 × 1 ÷ 4 = 25.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("100*1/4")),
+                                    ("expect", Text("25")),
+                                ]),
+                            ])),
+                            ("stars", Int(1)),
+                            ("hints", List(&[
+                                Text("Khoanh nhóm đã lấy rồi đếm tài liệu đúng trong nhóm."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(25)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Máy lấy 8 tài liệu, trong đó 6 tài liệu liên quan. Precision bằng bao nhiêu phần trăm? Nhập số.")),
+                            ("answer", Text("Kết quả là 75 %.")),
+                            ("why", Text("Lấy số đúng chia số đã lấy rồi nhân 100. Ở đây số đã lấy luôn dương. Ta tính được 100 × 6 ÷ 8 = 75.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("100*6/8")),
+                                    ("expect", Text("75")),
+                                ]),
+                            ])),
+                            ("stars", Int(2)),
+                            ("hints", List(&[
+                                Text("Khoanh nhóm đã lấy rồi đếm tài liệu đúng trong nhóm."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(75)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Máy lấy 20 tài liệu, trong đó 13 tài liệu liên quan. Precision bằng bao nhiêu phần trăm? Nhập số.")),
+                            ("answer", Text("Kết quả là 65 %.")),
+                            ("why", Text("Lấy số đúng chia số đã lấy rồi nhân 100. Ở đây số đã lấy luôn dương. Ta tính được 100 × 13 ÷ 20 = 65.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("100*13/20")),
+                                    ("expect", Text("65")),
+                                ]),
+                            ])),
+                            ("stars", Int(3)),
+                            ("hints", List(&[
+                                Text("Khoanh nhóm đã lấy rồi đếm tài liệu đúng trong nhóm."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(65)),
+                            ])),
+                        ]),
+                    ])),
+                ]),
             ])),
             ("titleEn", Text("Proportions and proportional quantities")),
         ]),
