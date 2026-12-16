@@ -978,5 +978,188 @@ pub(super) static LOP05: Node = Object(&[
             ])),
             ("titleEn", Text("Pie charts")),
         ]),
+        Object(&[
+            ("id", Text("kinh-te-5")),
+            ("title", Text("Toán và kinh tế trong đời sống")),
+            ("titleEn", Text("Everyday maths and economics")),
+            ("lessons", List(&[
+                Object(&[
+                    ("id", Text("giam-gia")),
+                    ("title", Text("Giá sau khi giảm")),
+                    ("titleEn", Text("Sale prices")),
+                    ("summary", Text("Giảm 20% nghĩa là bớt 20 trên mỗi 100 đồng giá gốc. Người mua trả 80% giá gốc.")),
+                    ("dataNote", Text("Số liệu giả định.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Ba lô giá 150 nghìn đồng, giảm 20%. Phải trả bao nhiêu nghìn đồng?")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Phải trả 100% − 20% = 80% giá gốc.")),
+                                    ("why", Text("Giá gốc gồm phần được giảm và phần phải trả. Hai phần cộng lại bằng 100% giá gốc.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Ta tính được $150\\times (100-20)\\div 100=120$.")),
+                                    ("why", Text("Tìm phần trăm còn phải trả rồi nhân với giá gốc.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Kết quả là 120 nghìn đồng.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("150*(100-20)/100")),
+                                    ("expect", Text("120")),
+                                ]),
+                            ])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Ba lô giá 80 nghìn đồng, giảm 10%. Phải trả bao nhiêu nghìn đồng?")),
+                            ("answer", Text("Kết quả là 72 nghìn đồng.")),
+                            ("why", Text("Tìm phần trăm còn phải trả rồi nhân với giá gốc. Ta tính được $80\\times (100-10)\\div 100=72$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("80*(100-10)/100")),
+                                    ("expect", Text("72")),
+                                ]),
+                            ])),
+                            ("stars", Int(1)),
+                            ("hints", List(&[
+                                Text("Tìm phần trăm còn phải trả rồi nhân với giá gốc."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(72)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Ba lô giá 120 nghìn đồng, giảm 25%. Phải trả bao nhiêu nghìn đồng?")),
+                            ("answer", Text("Kết quả là 90 nghìn đồng.")),
+                            ("why", Text("Tìm phần trăm còn phải trả rồi nhân với giá gốc. Ta tính được $120\\times (100-25)\\div 100=90$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("120*(100-25)/100")),
+                                    ("expect", Text("90")),
+                                ]),
+                            ])),
+                            ("stars", Int(2)),
+                            ("hints", List(&[
+                                Text("Tìm phần trăm còn phải trả rồi nhân với giá gốc."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(90)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Ba lô giá 350 nghìn đồng, giảm 16%. Phải trả bao nhiêu nghìn đồng?")),
+                            ("answer", Text("Kết quả là 294 nghìn đồng.")),
+                            ("why", Text("Tìm phần trăm còn phải trả rồi nhân với giá gốc. Ta tính được $350\\times (100-16)\\div 100=294$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("350*(100-16)/100")),
+                                    ("expect", Text("294")),
+                                ]),
+                            ])),
+                            ("stars", Int(3)),
+                            ("hints", List(&[
+                                Text("Tìm phần trăm còn phải trả rồi nhân với giá gốc."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(294)),
+                            ])),
+                        ]),
+                    ])),
+                ]),
+                Object(&[
+                    ("id", Text("ti-le-chi")),
+                    ("title", Text("Tỉ lệ chi tiêu")),
+                    ("titleEn", Text("Spending shares")),
+                    ("summary", Text("Tỉ lệ chi cho một mục cho biết mục đó chiếm bao nhiêu phần trăm tổng quỹ ban đầu.")),
+                    ("dataNote", Text("Số liệu giả định.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Chi 30 nghìn đồng mua giấy từ quỹ 120 nghìn đồng. Tiền giấy chiếm bao nhiêu phần trăm quỹ ban đầu?")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Tiền giấy bằng một phần tư quỹ.")),
+                                    ("why", Text("Chia khoản chi cho tổng quỹ dương rồi nhân với 100 để biểu diễn theo phần trăm.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Ta tính được $30\\div 120\\times 100=25$.")),
+                                    ("why", Text("Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Kết quả là 25 phần trăm.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("30/120*100")),
+                                    ("expect", Text("25")),
+                                ]),
+                            ])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Chi 20 nghìn đồng mua giấy từ quỹ 100 nghìn đồng. Tiền giấy chiếm bao nhiêu phần trăm quỹ ban đầu?")),
+                            ("answer", Text("Kết quả là 20 phần trăm.")),
+                            ("why", Text("Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100. Ta tính được $20\\div 100\\times 100=20$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("20/100*100")),
+                                    ("expect", Text("20")),
+                                ]),
+                            ])),
+                            ("stars", Int(1)),
+                            ("hints", List(&[
+                                Text("Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(20)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Chi 45 nghìn đồng mua giấy từ quỹ 150 nghìn đồng. Tiền giấy chiếm bao nhiêu phần trăm quỹ ban đầu?")),
+                            ("answer", Text("Kết quả là 30 phần trăm.")),
+                            ("why", Text("Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100. Ta tính được $45\\div 150\\times 100=30$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("45/150*100")),
+                                    ("expect", Text("30")),
+                                ]),
+                            ])),
+                            ("stars", Int(2)),
+                            ("hints", List(&[
+                                Text("Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(30)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Chi 72 nghìn đồng mua giấy từ quỹ 160 nghìn đồng. Tiền giấy chiếm bao nhiêu phần trăm quỹ ban đầu?")),
+                            ("answer", Text("Kết quả là 45 phần trăm.")),
+                            ("why", Text("Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100. Ta tính được $72\\div 160\\times 100=45$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("72/160*100")),
+                                    ("expect", Text("45")),
+                                ]),
+                            ])),
+                            ("stars", Int(3)),
+                            ("hints", List(&[
+                                Text("Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(45)),
+                            ])),
+                        ]),
+                    ])),
+                ]),
+            ])),
+        ]),
     ])),
 ]);

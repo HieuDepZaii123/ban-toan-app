@@ -569,7 +569,7 @@ pub(super) static LOP09: Node = Object(&[
                     ("whyTrue", Undefined),
                     ("pitfalls", Undefined),
                     ("dataNote", Undefined),
-                    ("widget", Text("quadratic")),
+                    ("widget", Text("quadratic-general")),
                 ]),
                 Object(&[
                     ("id", Text("viete")),
@@ -621,7 +621,7 @@ pub(super) static LOP09: Node = Object(&[
                     ("whyTrue", Undefined),
                     ("pitfalls", Undefined),
                     ("dataNote", Undefined),
-                    ("widget", Text("quadratic")),
+                    ("widget", Text("quadratic-general")),
                 ]),
             ])),
             ("titleEn", Text("Quadratic equations")),
@@ -1248,6 +1248,189 @@ pub(super) static LOP09: Node = Object(&[
                 ]),
             ])),
             ("titleEn", Text("Relative frequency")),
+        ]),
+        Object(&[
+            ("id", Text("kinh-te-9")),
+            ("title", Text("Toán và kinh tế trong đời sống")),
+            ("titleEn", Text("Everyday maths and economics")),
+            ("lessons", List(&[
+                Object(&[
+                    ("id", Text("hoa-von")),
+                    ("title", Text("Điểm hòa vốn của gian hàng")),
+                    ("titleEn", Text("A stall’s break-even point")),
+                    ("summary", Text("Hòa vốn khi doanh thu bằng tổng chi phí. Giả sử làm bao nhiêu bán hết bấy nhiêu, giá bán và chi phí mỗi sản phẩm không đổi.")),
+                    ("dataNote", Text("Số liệu giả định.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Tiền thuê quầy là 120 nghìn đồng. Mỗi túi bán 20 nghìn đồng và tốn 12 nghìn đồng để làm. Không có chi phí khác. Bán bao nhiêu túi thì hòa vốn?")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Gọi x là số túi, ta có $20x=120+12x$.")),
+                                    ("why", Text("Mỗi sản phẩm bán ra giúp bù một phần chi phí cố định bằng giá bán trừ chi phí biến đổi của sản phẩm đó.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Ta tính được $120\\div (20-12)=15$.")),
+                                    ("why", Text("Chia tiền thuê cho phần mỗi túi đóng góp sau khi trừ chi phí làm túi.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Kết quả là 15 túi.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("120/(20-12)")),
+                                    ("expect", Text("15")),
+                                ]),
+                            ])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Tiền thuê quầy là 90 nghìn đồng. Mỗi túi bán 15 nghìn đồng và tốn 10 nghìn đồng để làm. Không có chi phí khác. Bán bao nhiêu túi thì hòa vốn?")),
+                            ("answer", Text("Kết quả là 18 túi.")),
+                            ("why", Text("Chia tiền thuê cho phần mỗi túi đóng góp sau khi trừ chi phí làm túi. Ta tính được $90\\div (15-10)=18$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("90/(15-10)")),
+                                    ("expect", Text("18")),
+                                ]),
+                            ])),
+                            ("stars", Int(1)),
+                            ("hints", List(&[
+                                Text("Chia tiền thuê cho phần mỗi túi đóng góp sau khi trừ chi phí làm túi."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(18)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Tiền thuê quầy là 240 nghìn đồng. Mỗi túi bán 32 nghìn đồng và tốn 20 nghìn đồng để làm. Không có chi phí khác. Bán bao nhiêu túi thì hòa vốn?")),
+                            ("answer", Text("Kết quả là 20 túi.")),
+                            ("why", Text("Chia tiền thuê cho phần mỗi túi đóng góp sau khi trừ chi phí làm túi. Ta tính được $240\\div (32-20)=20$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("240/(32-20)")),
+                                    ("expect", Text("20")),
+                                ]),
+                            ])),
+                            ("stars", Int(2)),
+                            ("hints", List(&[
+                                Text("Chia tiền thuê cho phần mỗi túi đóng góp sau khi trừ chi phí làm túi."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(20)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Tiền thuê quầy là 375 nghìn đồng. Mỗi túi bán 40 nghìn đồng và tốn 25 nghìn đồng để làm. Không có chi phí khác. Bán bao nhiêu túi thì hòa vốn?")),
+                            ("answer", Text("Kết quả là 25 túi.")),
+                            ("why", Text("Chia tiền thuê cho phần mỗi túi đóng góp sau khi trừ chi phí làm túi. Ta tính được $375\\div (40-25)=25$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("375/(40-25)")),
+                                    ("expect", Text("25")),
+                                ]),
+                            ])),
+                            ("stars", Int(3)),
+                            ("hints", List(&[
+                                Text("Chia tiền thuê cho phần mỗi túi đóng góp sau khi trừ chi phí làm túi."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(25)),
+                            ])),
+                        ]),
+                    ])),
+                ]),
+                Object(&[
+                    ("id", Text("he-gia-ve")),
+                    ("title", Text("Hệ phương trình giá vé")),
+                    ("titleEn", Text("Ticket prices and simultaneous equations")),
+                    ("summary", Text("Hai loại vé có giá cố định. Dùng số vé và tổng tiền để tìm số vé từng loại.")),
+                    ("dataNote", Text("Số liệu giả định.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Thu 160 nghìn đồng từ 10 vé. Vé thường giá 10 nghìn đồng, vé đặc biệt giá 20 nghìn đồng. Đã bán bao nhiêu vé đặc biệt?")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Gọi x là số vé đặc biệt và y là số vé thường. Ta có $x+y=10$ và $20x+10y=160$.")),
+                                    ("why", Text("Nếu tạm tính tất cả theo giá thấp, mỗi vé giá cao làm tổng tiền tăng đúng bằng chênh lệch hai giá.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Ta tính được $(160-10\\times 10)\\div (20-10)=6$.")),
+                                    ("why", Text("Trừ tiền giả định nếu toàn vé thường rồi chia cho chênh lệch giá vé.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Kết quả là 6 vé đặc biệt.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("(160-10*10)/(20-10)")),
+                                    ("expect", Text("6")),
+                                ]),
+                            ])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Thu 90 nghìn đồng từ 6 vé. Vé thường giá 10 nghìn đồng, vé đặc biệt giá 20 nghìn đồng. Đã bán bao nhiêu vé đặc biệt?")),
+                            ("answer", Text("Kết quả là 3 vé đặc biệt.")),
+                            ("why", Text("Trừ tiền giả định nếu toàn vé thường rồi chia cho chênh lệch giá vé. Ta tính được $(90-6\\times 10)\\div (20-10)=3$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("(90-6*10)/(20-10)")),
+                                    ("expect", Text("3")),
+                                ]),
+                            ])),
+                            ("stars", Int(1)),
+                            ("hints", List(&[
+                                Text("Trừ tiền giả định nếu toàn vé thường rồi chia cho chênh lệch giá vé."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(3)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Thu 225 nghìn đồng từ 12 vé. Vé thường giá 15 nghìn đồng, vé đặc biệt giá 30 nghìn đồng. Đã bán bao nhiêu vé đặc biệt?")),
+                            ("answer", Text("Kết quả là 3 vé đặc biệt.")),
+                            ("why", Text("Trừ tiền giả định nếu toàn vé thường rồi chia cho chênh lệch giá vé. Ta tính được $(225-12\\times 15)\\div (30-15)=3$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("(225-12*15)/(30-15)")),
+                                    ("expect", Text("3")),
+                                ]),
+                            ])),
+                            ("stars", Int(2)),
+                            ("hints", List(&[
+                                Text("Trừ tiền giả định nếu toàn vé thường rồi chia cho chênh lệch giá vé."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(3)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Thu 560 nghìn đồng từ 25 vé. Vé thường giá 20 nghìn đồng, vé đặc biệt giá 35 nghìn đồng. Đã bán bao nhiêu vé đặc biệt?")),
+                            ("answer", Text("Kết quả là 4 vé đặc biệt.")),
+                            ("why", Text("Trừ tiền giả định nếu toàn vé thường rồi chia cho chênh lệch giá vé. Ta tính được $(560-25\\times 20)\\div (35-20)=4$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("(560-25*20)/(35-20)")),
+                                    ("expect", Text("4")),
+                                ]),
+                            ])),
+                            ("stars", Int(3)),
+                            ("hints", List(&[
+                                Text("Trừ tiền giả định nếu toàn vé thường rồi chia cho chênh lệch giá vé."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(4)),
+                            ])),
+                        ]),
+                    ])),
+                ]),
+            ])),
         ]),
     ])),
 ]);

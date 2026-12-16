@@ -12,6 +12,8 @@ import { MathText } from "../ui/MathText.tsx";
 import { SiteHeader } from "../ui/SiteHeader.tsx";
 import { SiteFooter } from "../ui/SiteFooter.tsx";
 import { useLang } from "../ui/useLang.ts";
+import { Recall } from "../study/Recall.tsx";
+import { TopicHandbookLinks } from "../pages/TopicalHandbooks.tsx";
 import { captionFor } from "../motion/captions.ts";
 import { Motion } from "../motion/Motion.tsx";
 import { Notebook } from "./Notebook.tsx";
@@ -26,6 +28,7 @@ import { titleFor, topicSimulations } from "../simulations/catalog.ts";
 import "../simulations/links.css";
 
 const SimulationDesk = lazy(() => import("../simulations/SimulationDesk.tsx"));
+const FromZero = lazy(() => import("./zero/FromZero.tsx"));
 const Research = lazy(() => import("./Research.tsx").then((mod) => ({ default: mod.Research })));
 
 const QuadraticLab = lazy(() => import("../labs/QuadraticLab.tsx").then((mod) => ({ default: mod.QuadraticLab })));
@@ -44,7 +47,6 @@ const ShapeLab = lazy(() => import("../labs/ShapeLab.tsx").then((mod) => ({ defa
 const ComboLab = lazy(() => import("../labs/ComboLab.tsx").then((mod) => ({ default: mod.ComboLab })));
 const ThongKeLab = lazy(() => import("../labs/ThongKeLab.tsx").then((mod) => ({ default: mod.ThongKeLab })));
 
-const EMPTY_QUESTIONS: Question[] = [];
 type Loaded = { id: string; lesson: Lesson | null; questions: Question[]; vary: Vary[]; failed: boolean };
 
 const labs: Partial<Record<CardId, ComponentType>> = {
@@ -112,7 +114,7 @@ export function TopicDesk({ id }: { id: string }) {
 
   const ready = pack?.id === topic?.id ? pack : null;
   const lesson = ready?.lesson ?? null;
-  const questions = ready?.questions ?? EMPTY_QUESTIONS;
+  const questions = useMemo(() => ready?.questions ?? [], [ready]);
   const vary = ready?.vary ?? [];
   const terms = useMemo(() => searchTerms(searchQuery), [searchQuery]);
   const matches = useMemo(
@@ -174,6 +176,7 @@ export function TopicDesk({ id }: { id: string }) {
             <SimulationDesk id={topic.id}/>
           </Suspense>
         ) : <DailyGoal />}
+        {tab === "hoc" ? <TopicHandbookLinks topic={topic.id} /> : null}
         {tab === "hoc" ? (
           <div className="hoc">
             <Motion id={topic.id} variant="stage" label={captionFor(topic.id, lang === "en")} />
@@ -181,13 +184,19 @@ export function TopicDesk({ id }: { id: string }) {
               {!ready ? (
                 <p className="loading">{t(lang, "Đang mở tờ…", "Opening this sheet…")}</p>
               ) : lesson ? (
-                <LessonRead key={topic.id} lesson={lesson} />
+                <>
+                  <Recall key={`recall-${topic.id}`} path={`/t/${topic.id}`} title={topic.title} titleEn={topic.titleEn}
+                    answer={lesson.exam.find(bit => bit.k === "dinh")?.[lang] ?? lesson.basic[0]?.[lang] ?? (lang === "en" ? topic.blurbEn : topic.blurb)}
+                    trap={lang === "en" ? topic.trapEn : topic.trap} />
+                  <LessonRead key={topic.id} lesson={lesson} />
+                </>
               ) : (
                 <>
                   <p>{lang === "en" ? topic.blurbEn : topic.blurb}</p>
                   <p>{lang === "en" ? topic.soonEn : topic.soon}</p>
                 </>
               )}
+              {topic.grade !== "university" && <AlgorithmDemo key={topic.id} topicId={topic.id} />}
               <KnowledgeRead topicId={topic.id} />
               <DangHoc topicId={topic.id} />
               <LectureVideos topicId={topic.id} />
@@ -320,4 +329,15 @@ function Guide({ topic }: { topic: TopicMeta }) {
       <p className="trap"><MathText text={lang === "en" ? topic.trapEn : topic.trap} /></p>
     </div>
   );
+}
+
+function AlgorithmDemo({ topicId }: { topicId: string }) {
+  const lang = useLang();
+  const [open, setOpen] = useState(false);
+  return <details onToggle={event => setOpen(event.currentTarget.open)}>
+    <summary>{t(lang, "Suy từ số 0", "From zero")}</summary>
+    {open && <Suspense fallback={<p>{t(lang, "Đang tải mô phỏng…", "Loading simulations…")}</p>}>
+      <FromZero topicId={topicId} />
+    </Suspense>}
+  </details>;
 }

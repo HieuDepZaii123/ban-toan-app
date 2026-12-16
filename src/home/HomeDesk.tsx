@@ -9,6 +9,7 @@ import { matchesTerms, searchTerms, t } from "../lib/text.ts";
 import { SiteHeader } from "../ui/SiteHeader.tsx";
 import { SiteFooter } from "../ui/SiteFooter.tsx";
 import { useLang } from "../ui/useLang.ts";
+import { RecallList } from "../study/Recall.tsx";
 import { Motion } from "../motion/Motion.tsx";
 import { Room } from "./Room.tsx";
 import { DeskTools, Welcome } from "./Welcome.tsx";
@@ -17,7 +18,14 @@ import { WhyDifferent } from "./WhyDifferent.tsx";
 export function HomeDesk() {
   const lang = useLang();
   const { search, go } = useRoute();
-  const query = new URLSearchParams(search).get("q") ?? "";
+  const urlQuery = new URLSearchParams(search).get("q") ?? "";
+  const [query, setQuery] = useState(urlQuery);
+  // Back/forward changes ?q=: React's documented "adjust state when a prop changes" pattern.
+  const [syncedUrl, setSyncedUrl] = useState(urlQuery);
+  if (syncedUrl !== urlQuery) {
+    setSyncedUrl(urlQuery);
+    setQuery(urlQuery);
+  }
   const terms = useMemo(() => searchTerms(query), [query]);
 
   useEffect(() => {
@@ -25,6 +33,7 @@ export function HomeDesk() {
   }, []);
 
   const updateQuery = (value: string) => {
+    setQuery(value);
     go(value ? `/?q=${encodeURIComponent(value)}` : "/", "replace");
   };
 
@@ -63,6 +72,7 @@ export function HomeDesk() {
             </section>
           }
         />
+        {!terms.length && <RecallList />}
         <div id="chuyen-de" className="topic-anchor" />
         {visible.length === 0 ? (
           <p className="empty">

@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useLang } from "../ui/useLang.ts";
 import { A } from "../lib/route.tsx";
 import { MathText } from "../ui/MathText.tsx";
 import { diagramBlocks, sanitizeSvg } from "./diagram.ts";
@@ -42,8 +43,36 @@ function Prose({ text }: { text: string }) {
   );
 }
 
+// Render drawings in an image context: no SVG markup, styles or identifiers
+// from a chat response become part of the page's own DOM.
+function DiagramImage({ svg, fallback }: { svg: string; fallback: string }) {
+  const lang = useLang();
+  const [bad, setBad] = useState(false);
+  const drawing = useMemo(() => {
+    const clean = sanitizeSvg(svg);
+    if (!clean) return null;
+    const doc = new DOMParser().parseFromString(clean, "image/svg+xml");
+    if (doc.documentElement.localName !== "svg" || doc.querySelector("parsererror")) return null;
+    const label = doc.querySelector("title")?.textContent || doc.documentElement.getAttribute("aria-label") ||
+      Array.from(doc.querySelectorAll("text"), el => el.textContent).join(" ").trim();
+    const url = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(doc));
+    return { label: label.slice(0, 500), url };
+  }, [svg]);
+  if (!drawing || bad) return <pre className="chat-ascii">{fallback}</pre>;
+  return (
+    <div className="chat-diagram">
+      <img
+        src={drawing.url}
+        alt={drawing.label || (lang === "en" ? "Math diagram" : "Sơ đồ toán học")}
+        style={{ maxWidth: "100%", height: "auto" }}
+        onError={() => setBad(true)}
+      />
+    </div>
+  );
+}
+
 function MermaidBlock({ source }: { source: string }) {
-  const host = useRef<HTMLDivElement>(null);
+  const [svg, setSvg] = useState("");
   const [failed, setFailed] = useState(false);
   useEffect(() => {
     let cancel = false;
@@ -51,11 +80,20 @@ function MermaidBlock({ source }: { source: string }) {
     void (async () => {
       try {
         const mermaid = (await import("mermaid")).default;
-        mermaid.initialize({ startOnLoad: false, securityLevel: "strict", fontFamily: "inherit", flowchart: { htmlLabels: false } });
+        if (cancel) return;
+        mermaid.initialize({
+          startOnLoad: false,
+          suppressErrorRendering: true,
+          securityLevel: "strict",
+          fontFamily: "inherit",
+          // The SVG filter removes foreignObject. Keep labels as native SVG text.
+          htmlLabels: false,
+          layout: "dagre",
+        });
         const drawn = await mermaid.render(id, source);
-        const clean = sanitizeSvg(drawn.svg);
-        if (!cancel && host.current) host.current.innerHTML = clean;
-        if (!clean && !cancel) setFailed(true);
+        if (cancel) return;
+        setSvg(drawn.svg);
+        if (!drawn.svg) setFailed(true);
       } catch {
         if (!cancel) setFailed(true);
       }
@@ -63,20 +101,15 @@ function MermaidBlock({ source }: { source: string }) {
     return () => { cancel = true; };
   }, [source]);
   if (failed) return <pre className="chat-ascii">{source}</pre>;
-  return <div className="chat-diagram" ref={host} />;
+  return svg ? <DiagramImage svg={svg} fallback={source} /> : <div className="chat-diagram" />;
 }
 
 export function ChatText({ text }: { text: string }) {
   return (
     <div className="chat-copy">
       {diagramBlocks(text).map((block, index) => {
-        if (block.kind === "mermaid") return <MermaidBlock key={index} source={block.text} />;
-        if (block.kind === "svg") {
-          const clean = sanitizeSvg(block.text);
-          return clean
-            ? <div key={index} className="chat-diagram" dangerouslySetInnerHTML={{ __html: clean }} />
-            : <pre key={index} className="chat-ascii">{block.text}</pre>;
-        }
+        if (block.kind === "mermaid") return <MermaidBlock key={`${index}:${block.text}`} source={block.text} />;
+        if (block.kind === "svg") return <DiagramImage key={`${index}:${block.text}`} svg={block.text} fallback={block.text} />;
         if (block.kind === "ascii") return <pre key={index} className="chat-ascii">{block.text}</pre>;
         return <Prose key={index} text={block.text} />;
       })}

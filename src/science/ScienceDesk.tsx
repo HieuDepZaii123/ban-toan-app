@@ -47,12 +47,12 @@ function ScienceHome() {
   return (
     <>
       <p className="kicker">{t(lang, "Khoa học", "Science")}</p>
-      <h1>{t(lang, `${sciences.length} mảng toán ứng dụng`, `${sciences.length} areas of applied maths`)}</h1>
+      <h1>{t(lang, "Các mảng bên cạnh Toán.", "Areas alongside maths.")}</h1>
       <p className="lead">
         {t(
           lang,
-          "Mỗi chuyên đề có ba mức và bài luyện. Mở tài chính, kế toán, định giá hoặc cấu trúc vốn để tra cứu thuật ngữ và công thức.",
-          "Each topic has three levels and practice exercises. Open finance, accounting, valuation or capital structure to explore the glossary and formula book.",
+          "Từ lập trình, dữ liệu, vật lý, hóa học và sinh học đến thống kê, tài chính, kế toán, đời sống và học máy. Mỗi mảng có nội dung theo ba mức.",
+          "From programming, data, physics, chemistry and biology to statistics, finance, accounting, everyday life and machine learning. Each area offers three levels of study.",
         )}
       </p>
       <div className="science-list">

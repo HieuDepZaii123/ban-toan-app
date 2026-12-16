@@ -1,11 +1,10 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { setTheme, useSlice } from "../lib/store.ts";
-import { LangSwitch } from "./LangSwitch.tsx";
-import { useLang } from "./useLang.ts";
 import { t } from "../lib/text.ts";
 import { OPEN_MENU_EVENT } from "./events.ts";
+import { LangSwitch } from "./LangSwitch.tsx";
 import { effectiveTheme, readThemeMode, writeThemeMode, type ThemeMode } from "./themeMode.ts";
-
+import { useLang } from "./useLang.ts";
 
 /** Nút Tùy chọn (giao diện, tiếng mưa, ngôn ngữ) và nút Mục lục ở góc phải thanh đầu trang. */
 export function Prefs() {

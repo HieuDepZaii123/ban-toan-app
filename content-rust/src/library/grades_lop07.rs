@@ -922,5 +922,188 @@ pub(super) static LOP07: Node = Object(&[
             ])),
             ("titleEn", Text("3D solids in practice")),
         ]),
+        Object(&[
+            ("id", Text("kinh-te-7")),
+            ("title", Text("Toán và kinh tế trong đời sống")),
+            ("titleEn", Text("Everyday maths and economics")),
+            ("lessons", List(&[
+                Object(&[
+                    ("id", Text("nang-suat-in")),
+                    ("title", Text("Năng suất và thời gian sản xuất")),
+                    ("titleEn", Text("Productivity and production time")),
+                    ("summary", Text("Với cùng một đơn hàng, số máy và thời gian tỉ lệ nghịch nếu các máy chạy đều, nhanh như nhau và chia việc được đều.")),
+                    ("dataNote", Text("Số liệu giả định.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Có 3 máy in xong một đơn hàng trong 8 giờ. Dùng 4 máy cùng năng suất, chia đều việc và không có thời gian chờ thì cần mấy giờ?")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Đơn hàng cần 3 × 8 = 24 giờ máy.")),
+                                    ("why", Text("Tổng số giờ máy cần cho đơn hàng không đổi. Hai máy chạy một giờ làm được bằng một máy chạy hai giờ.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Ta tính được $3\\times 8\\div 4=6$.")),
+                                    ("why", Text("Nhân số máy ban đầu với số giờ rồi chia cho số máy mới.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Kết quả là 6 giờ.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("3*8/4")),
+                                    ("expect", Text("6")),
+                                ]),
+                            ])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Có 2 máy in xong một đơn hàng trong 6 giờ. Dùng 3 máy cùng năng suất, chia đều việc và không có thời gian chờ thì cần mấy giờ?")),
+                            ("answer", Text("Kết quả là 4 giờ.")),
+                            ("why", Text("Nhân số máy ban đầu với số giờ rồi chia cho số máy mới. Ta tính được $2\\times 6\\div 3=4$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("2*6/3")),
+                                    ("expect", Text("4")),
+                                ]),
+                            ])),
+                            ("stars", Int(1)),
+                            ("hints", List(&[
+                                Text("Nhân số máy ban đầu với số giờ rồi chia cho số máy mới."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(4)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Có 5 máy in xong một đơn hàng trong 6 giờ. Dùng 2 máy cùng năng suất, chia đều việc và không có thời gian chờ thì cần mấy giờ?")),
+                            ("answer", Text("Kết quả là 15 giờ.")),
+                            ("why", Text("Nhân số máy ban đầu với số giờ rồi chia cho số máy mới. Ta tính được $5\\times 6\\div 2=15$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("5*6/2")),
+                                    ("expect", Text("15")),
+                                ]),
+                            ])),
+                            ("stars", Int(2)),
+                            ("hints", List(&[
+                                Text("Nhân số máy ban đầu với số giờ rồi chia cho số máy mới."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(15)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Có 6 máy in xong một đơn hàng trong 14 giờ. Dùng 7 máy cùng năng suất, chia đều việc và không có thời gian chờ thì cần mấy giờ?")),
+                            ("answer", Text("Kết quả là 12 giờ.")),
+                            ("why", Text("Nhân số máy ban đầu với số giờ rồi chia cho số máy mới. Ta tính được $6\\times 14\\div 7=12$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("6*14/7")),
+                                    ("expect", Text("12")),
+                                ]),
+                            ])),
+                            ("stars", Int(3)),
+                            ("hints", List(&[
+                                Text("Nhân số máy ban đầu với số giờ rồi chia cho số máy mới."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(12)),
+                            ])),
+                        ]),
+                    ])),
+                ]),
+                Object(&[
+                    ("id", Text("gia-ti-le")),
+                    ("title", Text("Đơn hàng và tỉ lệ thuận")),
+                    ("titleEn", Text("Orders and direct proportion")),
+                    ("summary", Text("Nếu đơn giá không đổi và không có phụ phí thì tổng tiền tỉ lệ thuận với số sản phẩm.")),
+                    ("dataNote", Text("Số liệu giả định.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Một đơn giá 180 nghìn đồng cho 3 áo. Cùng đơn giá, mua 5 áo hết bao nhiêu nghìn đồng?")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Giá mỗi áo là 180 ÷ 3 = 60 nghìn đồng.")),
+                                    ("why", Text("Chia tổng tiền cho số sản phẩm dương luôn cho cùng một đơn giá.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Ta tính được $180\\div 3\\times 5=300$.")),
+                                    ("why", Text("Tìm giá một áo rồi nhân với số áo mới.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Kết quả là 300 nghìn đồng.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("180/3*5")),
+                                    ("expect", Text("300")),
+                                ]),
+                            ])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Một đơn giá 120 nghìn đồng cho 4 áo. Cùng đơn giá, mua 6 áo hết bao nhiêu nghìn đồng?")),
+                            ("answer", Text("Kết quả là 180 nghìn đồng.")),
+                            ("why", Text("Tìm giá một áo rồi nhân với số áo mới. Ta tính được $120\\div 4\\times 6=180$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("120/4*6")),
+                                    ("expect", Text("180")),
+                                ]),
+                            ])),
+                            ("stars", Int(1)),
+                            ("hints", List(&[
+                                Text("Tìm giá một áo rồi nhân với số áo mới."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(180)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Một đơn giá 315 nghìn đồng cho 7 áo. Cùng đơn giá, mua 9 áo hết bao nhiêu nghìn đồng?")),
+                            ("answer", Text("Kết quả là 405 nghìn đồng.")),
+                            ("why", Text("Tìm giá một áo rồi nhân với số áo mới. Ta tính được $315\\div 7\\times 9=405$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("315/7*9")),
+                                    ("expect", Text("405")),
+                                ]),
+                            ])),
+                            ("stars", Int(2)),
+                            ("hints", List(&[
+                                Text("Tìm giá một áo rồi nhân với số áo mới."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(405)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Một đơn giá 450 nghìn đồng cho 12 áo. Cùng đơn giá, mua 8 áo hết bao nhiêu nghìn đồng?")),
+                            ("answer", Text("Kết quả là 300 nghìn đồng.")),
+                            ("why", Text("Tìm giá một áo rồi nhân với số áo mới. Ta tính được $450\\div 12\\times 8=300$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("450/12*8")),
+                                    ("expect", Text("300")),
+                                ]),
+                            ])),
+                            ("stars", Int(3)),
+                            ("hints", List(&[
+                                Text("Tìm giá một áo rồi nhân với số áo mới."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(300)),
+                            ])),
+                        ]),
+                    ])),
+                ]),
+            ])),
+        ]),
     ])),
 ]);

@@ -795,5 +795,188 @@ pub(super) static LOP01: Node = Object(&[
             ])),
             ("titleEn", Text("Measuring length, telling the time and reading a calendar")),
         ]),
+        Object(&[
+            ("id", Text("kinh-te-1")),
+            ("title", Text("Toán và kinh tế trong đời sống")),
+            ("titleEn", Text("Everyday maths and economics")),
+            ("lessons", List(&[
+                Object(&[
+                    ("id", Text("doi-the")),
+                    ("title", Text("Đổi thẻ ở hội chợ")),
+                    ("titleEn", Text("Trading tokens at the fair")),
+                    ("summary", Text("Mỗi món quà cần một số thẻ. Chọn món vừa đủ thẻ rồi đếm xem còn lại bao nhiêu.")),
+                    ("dataNote", Text("Số liệu giả định.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Có 6 thẻ, đổi một nhãn dán hết 2 thẻ. Còn mấy thẻ?")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Cần đưa 2 thẻ.")),
+                                    ("why", Text("Số thẻ đã dùng và số thẻ còn lại gộp thành số thẻ lúc đầu.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Ta tính được $6-2=4$.")),
+                                    ("why", Text("Bớt số thẻ đã đưa cho quầy quà.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Kết quả là 4 thẻ.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("6-2")),
+                                    ("expect", Text("4")),
+                                ]),
+                            ])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Có 5 thẻ, đổi một nhãn dán hết 1 thẻ. Còn mấy thẻ?")),
+                            ("answer", Text("Kết quả là 4 thẻ.")),
+                            ("why", Text("Bớt số thẻ đã đưa cho quầy quà. Ta tính được $5-1=4$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("5-1")),
+                                    ("expect", Text("4")),
+                                ]),
+                            ])),
+                            ("stars", Int(1)),
+                            ("hints", List(&[
+                                Text("Bớt số thẻ đã đưa cho quầy quà."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(4)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Có 9 thẻ, đổi một nhãn dán hết 4 thẻ. Còn mấy thẻ?")),
+                            ("answer", Text("Kết quả là 5 thẻ.")),
+                            ("why", Text("Bớt số thẻ đã đưa cho quầy quà. Ta tính được $9-4=5$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("9-4")),
+                                    ("expect", Text("5")),
+                                ]),
+                            ])),
+                            ("stars", Int(2)),
+                            ("hints", List(&[
+                                Text("Bớt số thẻ đã đưa cho quầy quà."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(5)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Có 8 thẻ, đổi một nhãn dán hết 8 thẻ. Còn mấy thẻ?")),
+                            ("answer", Text("Kết quả là 0 thẻ.")),
+                            ("why", Text("Bớt số thẻ đã đưa cho quầy quà. Ta tính được $8-8=0$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("8-8")),
+                                    ("expect", Text("0")),
+                                ]),
+                            ])),
+                            ("stars", Int(3)),
+                            ("hints", List(&[
+                                Text("Bớt số thẻ đã đưa cho quầy quà."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(0)),
+                            ])),
+                        ]),
+                    ])),
+                ]),
+                Object(&[
+                    ("id", Text("gom-the")),
+                    ("title", Text("Gộp thẻ để chọn quà")),
+                    ("titleEn", Text("Pooling tokens for a prize")),
+                    ("summary", Text("Hai bạn có thể góp thẻ để đổi chung một món quà.")),
+                    ("dataNote", Text("Số liệu giả định.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Lan góp 3 thẻ, An góp 2 thẻ. Cả hai có mấy thẻ?")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Lan có 3 thẻ, An có 2 thẻ.")),
+                                    ("why", Text("Hai nhóm thẻ riêng biệt gộp lại có số thẻ bằng tổng của hai nhóm.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Ta tính được $3+2=5$.")),
+                                    ("why", Text("Cộng số thẻ của hai bạn lại.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Kết quả là 5 thẻ.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("3+2")),
+                                    ("expect", Text("5")),
+                                ]),
+                            ])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Lan góp 2 thẻ, An góp 4 thẻ. Cả hai có mấy thẻ?")),
+                            ("answer", Text("Kết quả là 6 thẻ.")),
+                            ("why", Text("Cộng số thẻ của hai bạn lại. Ta tính được $2+4=6$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("2+4")),
+                                    ("expect", Text("6")),
+                                ]),
+                            ])),
+                            ("stars", Int(1)),
+                            ("hints", List(&[
+                                Text("Cộng số thẻ của hai bạn lại."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(6)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Lan góp 5 thẻ, An góp 3 thẻ. Cả hai có mấy thẻ?")),
+                            ("answer", Text("Kết quả là 8 thẻ.")),
+                            ("why", Text("Cộng số thẻ của hai bạn lại. Ta tính được $5+3=8$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("5+3")),
+                                    ("expect", Text("8")),
+                                ]),
+                            ])),
+                            ("stars", Int(2)),
+                            ("hints", List(&[
+                                Text("Cộng số thẻ của hai bạn lại."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(8)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Lan góp 4 thẻ, An góp 6 thẻ. Cả hai có mấy thẻ?")),
+                            ("answer", Text("Kết quả là 10 thẻ.")),
+                            ("why", Text("Cộng số thẻ của hai bạn lại. Ta tính được $4+6=10$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("4+6")),
+                                    ("expect", Text("10")),
+                                ]),
+                            ])),
+                            ("stars", Int(3)),
+                            ("hints", List(&[
+                                Text("Cộng số thẻ của hai bạn lại."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(10)),
+                            ])),
+                        ]),
+                    ])),
+                ]),
+            ])),
+        ]),
     ])),
 ]);

@@ -1210,6 +1210,189 @@ export const lop07: GradeBook = {
         }
       ],
       "titleEn": "3D solids in practice"
+    },
+    {
+      "id": "kinh-te-7",
+      "title": "Toán và kinh tế trong đời sống",
+      "titleEn": "Everyday maths and economics",
+      "lessons": [
+        {
+          "id": "nang-suat-in",
+          "title": "Năng suất và thời gian sản xuất",
+          "titleEn": "Productivity and production time",
+          "summary": "Với cùng một đơn hàng, số máy và thời gian tỉ lệ nghịch nếu các máy chạy đều, nhanh như nhau và chia việc được đều.",
+          "dataNote": "Số liệu giả định.",
+          "examples": [
+            {
+              "prompt": "Có 3 máy in xong một đơn hàng trong 8 giờ. Dùng 4 máy cùng năng suất, chia đều việc và không có thời gian chờ thì cần mấy giờ?",
+              "steps": [
+                {
+                  "claim": "Đơn hàng cần 3 × 8 = 24 giờ máy.",
+                  "why": "Tổng số giờ máy cần cho đơn hàng không đổi. Hai máy chạy một giờ làm được bằng một máy chạy hai giờ."
+                },
+                {
+                  "claim": "Ta tính được $3\\times 8\\div 4=6$.",
+                  "why": "Nhân số máy ban đầu với số giờ rồi chia cho số máy mới."
+                }
+              ],
+              "ket": "Kết quả là 6 giờ.",
+              "checks": [
+                {
+                  "expr": "3*8/4",
+                  "expect": "6"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Có 2 máy in xong một đơn hàng trong 6 giờ. Dùng 3 máy cùng năng suất, chia đều việc và không có thời gian chờ thì cần mấy giờ?",
+              "answer": "Kết quả là 4 giờ.",
+              "why": "Nhân số máy ban đầu với số giờ rồi chia cho số máy mới. Ta tính được $2\\times 6\\div 3=4$.",
+              "checks": [
+                {
+                  "expr": "2*6/3",
+                  "expect": "4"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Nhân số máy ban đầu với số giờ rồi chia cho số máy mới."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 4
+              }
+            },
+            {
+              "prompt": "Có 5 máy in xong một đơn hàng trong 6 giờ. Dùng 2 máy cùng năng suất, chia đều việc và không có thời gian chờ thì cần mấy giờ?",
+              "answer": "Kết quả là 15 giờ.",
+              "why": "Nhân số máy ban đầu với số giờ rồi chia cho số máy mới. Ta tính được $5\\times 6\\div 2=15$.",
+              "checks": [
+                {
+                  "expr": "5*6/2",
+                  "expect": "15"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Nhân số máy ban đầu với số giờ rồi chia cho số máy mới."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 15
+              }
+            },
+            {
+              "prompt": "Có 6 máy in xong một đơn hàng trong 14 giờ. Dùng 7 máy cùng năng suất, chia đều việc và không có thời gian chờ thì cần mấy giờ?",
+              "answer": "Kết quả là 12 giờ.",
+              "why": "Nhân số máy ban đầu với số giờ rồi chia cho số máy mới. Ta tính được $6\\times 14\\div 7=12$.",
+              "checks": [
+                {
+                  "expr": "6*14/7",
+                  "expect": "12"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Nhân số máy ban đầu với số giờ rồi chia cho số máy mới."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 12
+              }
+            }
+          ]
+        },
+        {
+          "id": "gia-ti-le",
+          "title": "Đơn hàng và tỉ lệ thuận",
+          "titleEn": "Orders and direct proportion",
+          "summary": "Nếu đơn giá không đổi và không có phụ phí thì tổng tiền tỉ lệ thuận với số sản phẩm.",
+          "dataNote": "Số liệu giả định.",
+          "examples": [
+            {
+              "prompt": "Một đơn giá 180 nghìn đồng cho 3 áo. Cùng đơn giá, mua 5 áo hết bao nhiêu nghìn đồng?",
+              "steps": [
+                {
+                  "claim": "Giá mỗi áo là 180 ÷ 3 = 60 nghìn đồng.",
+                  "why": "Chia tổng tiền cho số sản phẩm dương luôn cho cùng một đơn giá."
+                },
+                {
+                  "claim": "Ta tính được $180\\div 3\\times 5=300$.",
+                  "why": "Tìm giá một áo rồi nhân với số áo mới."
+                }
+              ],
+              "ket": "Kết quả là 300 nghìn đồng.",
+              "checks": [
+                {
+                  "expr": "180/3*5",
+                  "expect": "300"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Một đơn giá 120 nghìn đồng cho 4 áo. Cùng đơn giá, mua 6 áo hết bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 180 nghìn đồng.",
+              "why": "Tìm giá một áo rồi nhân với số áo mới. Ta tính được $120\\div 4\\times 6=180$.",
+              "checks": [
+                {
+                  "expr": "120/4*6",
+                  "expect": "180"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Tìm giá một áo rồi nhân với số áo mới."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 180
+              }
+            },
+            {
+              "prompt": "Một đơn giá 315 nghìn đồng cho 7 áo. Cùng đơn giá, mua 9 áo hết bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 405 nghìn đồng.",
+              "why": "Tìm giá một áo rồi nhân với số áo mới. Ta tính được $315\\div 7\\times 9=405$.",
+              "checks": [
+                {
+                  "expr": "315/7*9",
+                  "expect": "405"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Tìm giá một áo rồi nhân với số áo mới."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 405
+              }
+            },
+            {
+              "prompt": "Một đơn giá 450 nghìn đồng cho 12 áo. Cùng đơn giá, mua 8 áo hết bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 300 nghìn đồng.",
+              "why": "Tìm giá một áo rồi nhân với số áo mới. Ta tính được $450\\div 12\\times 8=300$.",
+              "checks": [
+                {
+                  "expr": "450/12*8",
+                  "expect": "300"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Tìm giá một áo rồi nhân với số áo mới."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 300
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 };

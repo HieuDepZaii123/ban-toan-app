@@ -1,8 +1,9 @@
-import { cards, streamName } from "../content/cards.ts";
+import { cards, streamName, type CardId } from "../content/cards.ts";
 import { formulaGroups } from "../content/formulaBook.ts";
 import { GRADES, loadGradeBook } from "../content/grades/load.ts";
 import { methodsData } from "../methods/catalog.ts";
 import { sciences } from "../science/catalog.ts";
+import { programHref, programTopics } from "../science/programmingIndex.ts";
 import { NAV_GROUPS } from "../ui/navLinks.ts";
 import { simulations, simulationHref } from "../simulations/catalog.ts";
 import type { Lang } from "./math.ts";
@@ -53,6 +54,11 @@ const FORMULA_GROUP_EN: Record<string, string> = {
   "Tổ hợp và xác suất": "Combinatorics and probability",
 };
 
+// Include names used inside a lesson without loading every full lesson into quick search.
+const TOPIC_KEYWORDS: Partial<Record<CardId, string>> = {
+  ineq: "Cauchy Cô-si Cosi Cauchy-Schwarz inequality AM-GM AMGM",
+};
+
 /** Folded text used for both indexing and queries: no accents, no punctuation noise. */
 function clean(value: string): string {
   return fold(value)
@@ -97,6 +103,7 @@ function staticDocs(): SearchDoc[] {
         [
           topic.blurb,
           topic.blurbEn,
+          TOPIC_KEYWORDS[topic.id] ?? "",
           streamName(topic.stream, "vi"),
           streamName(topic.stream, "en"),
           topic.grade === "university" ? "Đại học" : `Lớp ${topic.grade}`,
@@ -114,14 +121,14 @@ function staticDocs(): SearchDoc[] {
             id: `formula:${group.title}:${item.name}`,
             kind: "formula",
             title: item.name,
-            titleEn: item.name,
-            detail: `${group.title}: ${item.tex}`,
-            detailEn: `${FORMULA_GROUP_EN[group.title] ?? group.title}: ${item.tex}`,
+            titleEn: item.nameEn ?? item.name,
+            detail: `${group.title}: ${item.note ?? item.tex}`,
+            detailEn: `${FORMULA_GROUP_EN[group.title] ?? group.title}: ${item.noteEn ?? item.tex}`,
             href: `/so-cong-thuc?q=${encodeURIComponent(item.name)}`,
             weight: 2.4,
           },
-          [item.name, group.title, FORMULA_GROUP_EN[group.title] ?? ""],
-          [group.title, FORMULA_GROUP_EN[group.title] ?? "", item.name, item.tex],
+          [item.name, item.nameEn ?? "", group.title, FORMULA_GROUP_EN[group.title] ?? ""],
+          [item.note ?? "", item.noteEn ?? "", item.tex],
         ),
       );
     }
@@ -140,10 +147,23 @@ function staticDocs(): SearchDoc[] {
           href: `/khoa-hoc/${science.id}`,
           weight: 2.2,
         },
-        [science.title, science.titleEn],
+        [science.title, science.titleEn, science.id === "python" ? "Python lập trình toán maths programming" : ""],
         [science.title, science.titleEn, science.blurb, science.blurbEn],
       ),
     );
+  }
+
+  for (const topic of programTopics) {
+    docs.push(doc({
+      id: `science:python:${topic.id}`,
+      kind: "science",
+      title: topic.vi,
+      titleEn: topic.en,
+      detail: "Toán trong lập trình · Python",
+      detailEn: "Maths in programming · Python",
+      href: programHref(topic.id),
+      weight: 1.8,
+    }, [topic.vi, topic.en], ["Python", topic.tags]));
   }
 
   for (const method of methodsData.methods) {

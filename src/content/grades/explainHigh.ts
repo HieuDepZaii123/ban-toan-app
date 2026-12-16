@@ -466,6 +466,30 @@ export const EXPLAIN_HIGH: Record<string, Explain> = {
     "why": "Nếu hai tổng thể cùng phương sai thì $s_1^2/s_2^2$ xấp xỉ $1$. Bình phương của một thống kê $t$ cũng chính là một thống kê $F$ có tử và mẫu mỗi bên một bậc tự do.",
     "pit": "Đặt phương sai nhỏ ở tử rồi so với bảng một phía, hoặc coi $F$ lớn là bằng chứng hai trung bình khác nhau. $F$ so sánh phương sai, không so sánh trung bình."
   },
+  "nang-suat-in": {
+    "why": "Tổng số giờ máy cần cho đơn hàng không đổi. Hai máy chạy một giờ làm được bằng một máy chạy hai giờ.",
+    "pit": "Nếu máy phải chờ nhau hoặc mất thời gian chuẩn bị, quy tắc này có thể không còn đúng."
+  },
+  "chi-phi-in": {
+    "why": "Trừ phí cố định khỏi tổng tiền sẽ còn chi phí in. Chia phần này cho đơn giá dương để tìm số tờ.",
+    "pit": "Phí thiết kế chỉ tính một lần. Nếu kết quả không nguyên thì không có số tờ phù hợp chính xác."
+  },
+  "hoa-von": {
+    "why": "Mỗi sản phẩm bán ra giúp bù một phần chi phí cố định bằng giá bán trừ chi phí biến đổi của sản phẩm đó.",
+    "pit": "Khi chi phí cố định dương, giá bán phải cao hơn chi phí biến đổi mỗi món mới có thể hòa vốn. Nếu thương không nguyên, làm tròn lên chỉ cho mức bán tối thiểu để không lỗ."
+  },
+  "gia-ti-le": {
+    "why": "Chia tổng tiền cho số sản phẩm dương luôn cho cùng một đơn giá.",
+    "pit": "Nếu cửa hàng giảm giá theo số lượng thì cần kiểm tra lại đơn giá."
+  },
+  "so-sanh-goi": {
+    "why": "Khoản chênh lệch phí ban đầu được bù dần bằng phần tiết kiệm mỗi giờ.",
+    "pit": "Chỉ xét thời gian thuê dương. Nếu đơn giá giờ bằng nhau thì không chia cho hiệu hai đơn giá."
+  },
+  "he-gia-ve": {
+    "why": "Nếu tạm tính tất cả theo giá thấp, mỗi vé giá cao làm tổng tiền tăng đúng bằng chênh lệch hai giá.",
+    "pit": "Hai giá phải khác nhau. Số vé mỗi loại phải là số nguyên không âm và tổng bằng số vé đã bán."
+  },
   "hoc-may-7": {
     "why": "Chỉ đếm tài liệu liên quan trong kết quả. Chia cho số tài liệu liên quan trong toàn kho rồi nhân 100.",
     "pit": "Chia cho 10 sẽ cho độ chính xác truy xuất, một chỉ số khác."

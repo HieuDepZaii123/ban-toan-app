@@ -981,6 +981,189 @@ export const lop08: GradeBook = {
         }
       ],
       "titleEn": "Quadrilaterals and regular pyramids"
+    },
+    {
+      "id": "kinh-te-8",
+      "title": "Toán và kinh tế trong đời sống",
+      "titleEn": "Everyday maths and economics",
+      "lessons": [
+        {
+          "id": "chi-phi-in",
+          "title": "Lập phương trình chi phí",
+          "titleEn": "Writing a cost equation",
+          "summary": "Một đơn in có phí thiết kế cố định và tiền in theo số tờ. Gọi x là số tờ, x là số nguyên không âm.",
+          "dataNote": "Số liệu giả định.",
+          "examples": [
+            {
+              "prompt": "Tổng tiền là 90 nghìn đồng, gồm phí thiết kế 30 nghìn đồng và 3 nghìn đồng mỗi tờ. Đã in bao nhiêu tờ?",
+              "steps": [
+                {
+                  "claim": "Gọi x là số tờ, ta có $30+3x=90$.",
+                  "why": "Trừ phí cố định khỏi tổng tiền sẽ còn chi phí in. Chia phần này cho đơn giá dương để tìm số tờ."
+                },
+                {
+                  "claim": "Ta tính được $(90-30)\\div 3=20$.",
+                  "why": "Trừ phí thiết kế rồi chia cho giá in mỗi tờ."
+                }
+              ],
+              "ket": "Kết quả là 20 tờ.",
+              "checks": [
+                {
+                  "expr": "(90-30)/3",
+                  "expect": "20"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Tổng tiền là 60 nghìn đồng, gồm phí thiết kế 20 nghìn đồng và 2 nghìn đồng mỗi tờ. Đã in bao nhiêu tờ?",
+              "answer": "Kết quả là 20 tờ.",
+              "why": "Trừ phí thiết kế rồi chia cho giá in mỗi tờ. Ta tính được $(60-20)\\div 2=20$.",
+              "checks": [
+                {
+                  "expr": "(60-20)/2",
+                  "expect": "20"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Trừ phí thiết kế rồi chia cho giá in mỗi tờ."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 20
+              }
+            },
+            {
+              "prompt": "Tổng tiền là 145 nghìn đồng, gồm phí thiết kế 25 nghìn đồng và 4 nghìn đồng mỗi tờ. Đã in bao nhiêu tờ?",
+              "answer": "Kết quả là 30 tờ.",
+              "why": "Trừ phí thiết kế rồi chia cho giá in mỗi tờ. Ta tính được $(145-25)\\div 4=30$.",
+              "checks": [
+                {
+                  "expr": "(145-25)/4",
+                  "expect": "30"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Trừ phí thiết kế rồi chia cho giá in mỗi tờ."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 30
+              }
+            },
+            {
+              "prompt": "Tổng tiền là 255 nghìn đồng, gồm phí thiết kế 45 nghìn đồng và 6 nghìn đồng mỗi tờ. Đã in bao nhiêu tờ?",
+              "answer": "Kết quả là 35 tờ.",
+              "why": "Trừ phí thiết kế rồi chia cho giá in mỗi tờ. Ta tính được $(255-45)\\div 6=35$.",
+              "checks": [
+                {
+                  "expr": "(255-45)/6",
+                  "expect": "35"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Trừ phí thiết kế rồi chia cho giá in mỗi tờ."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 35
+              }
+            }
+          ]
+        },
+        {
+          "id": "so-sanh-goi",
+          "title": "So sánh hai gói thuê xe",
+          "titleEn": "Comparing bike rentals",
+          "summary": "Mỗi gói có phí ban đầu và tiền thuê theo giờ. Tìm thời gian hai gói có cùng tổng chi phí bằng cách lập phương trình.",
+          "dataNote": "Số liệu giả định.",
+          "examples": [
+            {
+              "prompt": "Gói A thu trước 40 nghìn đồng và gói B thu trước 10 nghìn đồng. Mỗi giờ B thu 15 nghìn đồng còn A thu 10 nghìn đồng. Sau mấy giờ hai gói có giá bằng nhau?",
+              "steps": [
+                {
+                  "claim": "Gọi x là số giờ, ta có $40+10x=10+15x$.",
+                  "why": "Khoản chênh lệch phí ban đầu được bù dần bằng phần tiết kiệm mỗi giờ."
+                },
+                {
+                  "claim": "Ta tính được $(40-10)\\div (15-10)=6$.",
+                  "why": "Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ."
+                }
+              ],
+              "ket": "Kết quả là 6 giờ.",
+              "checks": [
+                {
+                  "expr": "(40-10)/(15-10)",
+                  "expect": "6"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Gói A thu trước 30 nghìn đồng và gói B thu trước 10 nghìn đồng. Mỗi giờ B thu 12 nghìn đồng còn A thu 7 nghìn đồng. Sau mấy giờ hai gói có giá bằng nhau?",
+              "answer": "Kết quả là 4 giờ.",
+              "why": "Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ. Ta tính được $(30-10)\\div (12-7)=4$.",
+              "checks": [
+                {
+                  "expr": "(30-10)/(12-7)",
+                  "expect": "4"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 4
+              }
+            },
+            {
+              "prompt": "Gói A thu trước 55 nghìn đồng và gói B thu trước 15 nghìn đồng. Mỗi giờ B thu 18 nghìn đồng còn A thu 10 nghìn đồng. Sau mấy giờ hai gói có giá bằng nhau?",
+              "answer": "Kết quả là 5 giờ.",
+              "why": "Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ. Ta tính được $(55-15)\\div (18-10)=5$.",
+              "checks": [
+                {
+                  "expr": "(55-15)/(18-10)",
+                  "expect": "5"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 5
+              }
+            },
+            {
+              "prompt": "Gói A thu trước 78 nghìn đồng và gói B thu trước 18 nghìn đồng. Mỗi giờ B thu 25 nghìn đồng còn A thu 19 nghìn đồng. Sau mấy giờ hai gói có giá bằng nhau?",
+              "answer": "Kết quả là 10 giờ.",
+              "why": "Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ. Ta tính được $(78-18)\\div (25-19)=10$.",
+              "checks": [
+                {
+                  "expr": "(78-18)/(25-19)",
+                  "expect": "10"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 10
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 };

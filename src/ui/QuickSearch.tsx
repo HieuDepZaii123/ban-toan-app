@@ -7,8 +7,9 @@ import {
   groupLabel,
   resultDetail,
   resultTitle,
+  searchSite,
+  type SearchResult,
 } from "../lib/search.ts";
-import { useSiteSearch } from "./useSiteSearch.ts";
 import { t } from "../lib/text.ts";
 import { useLang } from "./useLang.ts";
 
@@ -23,20 +24,18 @@ export function QuickSearch() {
   const lang = useLang();
   const { go } = useRoute();
   const [open, setOpen] = useState(false);
-  const [query, setText] = useState("");
-  const { results, loading } = useSiteSearch(open ? query : "", lang, 8, 80);
+  const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
-  const setQuery = (value: string) => {
-    setText(value);
-    setActive(0);
-  };
+  const [found, setFound] = useState<{ key: string; rows: SearchResult[] }>({ key: "", rows: [] });
+  const trimmed = query.trim();
+  const foundKey = `${lang}:${trimmed}`;
+  // Results and the loading flag are derived from the response that matches the current query.
+  const results = found.key === foundKey ? found.rows : [];
+  const loading = open && trimmed !== "" && found.key !== foundKey;
   const opener = useRef<HTMLButtonElement>(null);
   const input = useRef<HTMLInputElement>(null);
 
-  const show = useCallback(() => {
-    setOpen(true);
-    setActive(0);
-  }, []);
+  const show = useCallback(() => setOpen(true), []);
   const close = useCallback(() => {
     setOpen(false);
     opener.current?.focus();
@@ -70,6 +69,27 @@ export function QuickSearch() {
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [open, close]);
+
+  useEffect(() => {
+    if (!open || !trimmed) return;
+    let live = true;
+    const timer = window.setTimeout(() => {
+      void searchSite(trimmed, lang, 8)
+        .then((rows) => {
+          if (!live) return;
+          setFound({ key: foundKey, rows });
+          setActive(0);
+        })
+        .catch(() => {
+          if (!live) return;
+          setFound({ key: foundKey, rows: [] });
+        });
+    }, 80);
+    return () => {
+      live = false;
+      window.clearTimeout(timer);
+    };
+  }, [open, trimmed, lang, foundKey]);
 
   const onInputKey = (event: ReactKeyboardEvent<HTMLInputElement>) => {
     if (event.key === "ArrowDown") {

@@ -758,5 +758,188 @@ pub(super) static LOP08: Node = Object(&[
             ])),
             ("titleEn", Text("Quadrilaterals and regular pyramids")),
         ]),
+        Object(&[
+            ("id", Text("kinh-te-8")),
+            ("title", Text("Toán và kinh tế trong đời sống")),
+            ("titleEn", Text("Everyday maths and economics")),
+            ("lessons", List(&[
+                Object(&[
+                    ("id", Text("chi-phi-in")),
+                    ("title", Text("Lập phương trình chi phí")),
+                    ("titleEn", Text("Writing a cost equation")),
+                    ("summary", Text("Một đơn in có phí thiết kế cố định và tiền in theo số tờ. Gọi x là số tờ, x là số nguyên không âm.")),
+                    ("dataNote", Text("Số liệu giả định.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Tổng tiền là 90 nghìn đồng, gồm phí thiết kế 30 nghìn đồng và 3 nghìn đồng mỗi tờ. Đã in bao nhiêu tờ?")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Gọi x là số tờ, ta có $30+3x=90$.")),
+                                    ("why", Text("Trừ phí cố định khỏi tổng tiền sẽ còn chi phí in. Chia phần này cho đơn giá dương để tìm số tờ.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Ta tính được $(90-30)\\div 3=20$.")),
+                                    ("why", Text("Trừ phí thiết kế rồi chia cho giá in mỗi tờ.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Kết quả là 20 tờ.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("(90-30)/3")),
+                                    ("expect", Text("20")),
+                                ]),
+                            ])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Tổng tiền là 60 nghìn đồng, gồm phí thiết kế 20 nghìn đồng và 2 nghìn đồng mỗi tờ. Đã in bao nhiêu tờ?")),
+                            ("answer", Text("Kết quả là 20 tờ.")),
+                            ("why", Text("Trừ phí thiết kế rồi chia cho giá in mỗi tờ. Ta tính được $(60-20)\\div 2=20$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("(60-20)/2")),
+                                    ("expect", Text("20")),
+                                ]),
+                            ])),
+                            ("stars", Int(1)),
+                            ("hints", List(&[
+                                Text("Trừ phí thiết kế rồi chia cho giá in mỗi tờ."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(20)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Tổng tiền là 145 nghìn đồng, gồm phí thiết kế 25 nghìn đồng và 4 nghìn đồng mỗi tờ. Đã in bao nhiêu tờ?")),
+                            ("answer", Text("Kết quả là 30 tờ.")),
+                            ("why", Text("Trừ phí thiết kế rồi chia cho giá in mỗi tờ. Ta tính được $(145-25)\\div 4=30$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("(145-25)/4")),
+                                    ("expect", Text("30")),
+                                ]),
+                            ])),
+                            ("stars", Int(2)),
+                            ("hints", List(&[
+                                Text("Trừ phí thiết kế rồi chia cho giá in mỗi tờ."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(30)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Tổng tiền là 255 nghìn đồng, gồm phí thiết kế 45 nghìn đồng và 6 nghìn đồng mỗi tờ. Đã in bao nhiêu tờ?")),
+                            ("answer", Text("Kết quả là 35 tờ.")),
+                            ("why", Text("Trừ phí thiết kế rồi chia cho giá in mỗi tờ. Ta tính được $(255-45)\\div 6=35$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("(255-45)/6")),
+                                    ("expect", Text("35")),
+                                ]),
+                            ])),
+                            ("stars", Int(3)),
+                            ("hints", List(&[
+                                Text("Trừ phí thiết kế rồi chia cho giá in mỗi tờ."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(35)),
+                            ])),
+                        ]),
+                    ])),
+                ]),
+                Object(&[
+                    ("id", Text("so-sanh-goi")),
+                    ("title", Text("So sánh hai gói thuê xe")),
+                    ("titleEn", Text("Comparing bike rentals")),
+                    ("summary", Text("Mỗi gói có phí ban đầu và tiền thuê theo giờ. Tìm thời gian hai gói có cùng tổng chi phí bằng cách lập phương trình.")),
+                    ("dataNote", Text("Số liệu giả định.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Gói A thu trước 40 nghìn đồng và gói B thu trước 10 nghìn đồng. Mỗi giờ B thu 15 nghìn đồng còn A thu 10 nghìn đồng. Sau mấy giờ hai gói có giá bằng nhau?")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Gọi x là số giờ, ta có $40+10x=10+15x$.")),
+                                    ("why", Text("Khoản chênh lệch phí ban đầu được bù dần bằng phần tiết kiệm mỗi giờ.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Ta tính được $(40-10)\\div (15-10)=6$.")),
+                                    ("why", Text("Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Kết quả là 6 giờ.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("(40-10)/(15-10)")),
+                                    ("expect", Text("6")),
+                                ]),
+                            ])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Gói A thu trước 30 nghìn đồng và gói B thu trước 10 nghìn đồng. Mỗi giờ B thu 12 nghìn đồng còn A thu 7 nghìn đồng. Sau mấy giờ hai gói có giá bằng nhau?")),
+                            ("answer", Text("Kết quả là 4 giờ.")),
+                            ("why", Text("Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ. Ta tính được $(30-10)\\div (12-7)=4$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("(30-10)/(12-7)")),
+                                    ("expect", Text("4")),
+                                ]),
+                            ])),
+                            ("stars", Int(1)),
+                            ("hints", List(&[
+                                Text("Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(4)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Gói A thu trước 55 nghìn đồng và gói B thu trước 15 nghìn đồng. Mỗi giờ B thu 18 nghìn đồng còn A thu 10 nghìn đồng. Sau mấy giờ hai gói có giá bằng nhau?")),
+                            ("answer", Text("Kết quả là 5 giờ.")),
+                            ("why", Text("Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ. Ta tính được $(55-15)\\div (18-10)=5$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("(55-15)/(18-10)")),
+                                    ("expect", Text("5")),
+                                ]),
+                            ])),
+                            ("stars", Int(2)),
+                            ("hints", List(&[
+                                Text("Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(5)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Gói A thu trước 78 nghìn đồng và gói B thu trước 18 nghìn đồng. Mỗi giờ B thu 25 nghìn đồng còn A thu 19 nghìn đồng. Sau mấy giờ hai gói có giá bằng nhau?")),
+                            ("answer", Text("Kết quả là 10 giờ.")),
+                            ("why", Text("Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ. Ta tính được $(78-18)\\div (25-19)=10$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("(78-18)/(25-19)")),
+                                    ("expect", Text("10")),
+                                ]),
+                            ])),
+                            ("stars", Int(3)),
+                            ("hints", List(&[
+                                Text("Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(10)),
+                            ])),
+                        ]),
+                    ])),
+                ]),
+            ])),
+        ]),
     ])),
 ]);

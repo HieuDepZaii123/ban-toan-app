@@ -1290,6 +1290,189 @@ export const lop05: GradeBook = {
         }
       ],
       "titleEn": "Pie charts"
+    },
+    {
+      "id": "kinh-te-5",
+      "title": "Toán và kinh tế trong đời sống",
+      "titleEn": "Everyday maths and economics",
+      "lessons": [
+        {
+          "id": "giam-gia",
+          "title": "Giá sau khi giảm",
+          "titleEn": "Sale prices",
+          "summary": "Giảm 20% nghĩa là bớt 20 trên mỗi 100 đồng giá gốc. Người mua trả 80% giá gốc.",
+          "dataNote": "Số liệu giả định.",
+          "examples": [
+            {
+              "prompt": "Ba lô giá 150 nghìn đồng, giảm 20%. Phải trả bao nhiêu nghìn đồng?",
+              "steps": [
+                {
+                  "claim": "Phải trả 100% − 20% = 80% giá gốc.",
+                  "why": "Giá gốc gồm phần được giảm và phần phải trả. Hai phần cộng lại bằng 100% giá gốc."
+                },
+                {
+                  "claim": "Ta tính được $150\\times (100-20)\\div 100=120$.",
+                  "why": "Tìm phần trăm còn phải trả rồi nhân với giá gốc."
+                }
+              ],
+              "ket": "Kết quả là 120 nghìn đồng.",
+              "checks": [
+                {
+                  "expr": "150*(100-20)/100",
+                  "expect": "120"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Ba lô giá 80 nghìn đồng, giảm 10%. Phải trả bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 72 nghìn đồng.",
+              "why": "Tìm phần trăm còn phải trả rồi nhân với giá gốc. Ta tính được $80\\times (100-10)\\div 100=72$.",
+              "checks": [
+                {
+                  "expr": "80*(100-10)/100",
+                  "expect": "72"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Tìm phần trăm còn phải trả rồi nhân với giá gốc."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 72
+              }
+            },
+            {
+              "prompt": "Ba lô giá 120 nghìn đồng, giảm 25%. Phải trả bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 90 nghìn đồng.",
+              "why": "Tìm phần trăm còn phải trả rồi nhân với giá gốc. Ta tính được $120\\times (100-25)\\div 100=90$.",
+              "checks": [
+                {
+                  "expr": "120*(100-25)/100",
+                  "expect": "90"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Tìm phần trăm còn phải trả rồi nhân với giá gốc."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 90
+              }
+            },
+            {
+              "prompt": "Ba lô giá 350 nghìn đồng, giảm 16%. Phải trả bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 294 nghìn đồng.",
+              "why": "Tìm phần trăm còn phải trả rồi nhân với giá gốc. Ta tính được $350\\times (100-16)\\div 100=294$.",
+              "checks": [
+                {
+                  "expr": "350*(100-16)/100",
+                  "expect": "294"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Tìm phần trăm còn phải trả rồi nhân với giá gốc."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 294
+              }
+            }
+          ]
+        },
+        {
+          "id": "ti-le-chi",
+          "title": "Tỉ lệ chi tiêu",
+          "titleEn": "Spending shares",
+          "summary": "Tỉ lệ chi cho một mục cho biết mục đó chiếm bao nhiêu phần trăm tổng quỹ ban đầu.",
+          "dataNote": "Số liệu giả định.",
+          "examples": [
+            {
+              "prompt": "Chi 30 nghìn đồng mua giấy từ quỹ 120 nghìn đồng. Tiền giấy chiếm bao nhiêu phần trăm quỹ ban đầu?",
+              "steps": [
+                {
+                  "claim": "Tiền giấy bằng một phần tư quỹ.",
+                  "why": "Chia khoản chi cho tổng quỹ dương rồi nhân với 100 để biểu diễn theo phần trăm."
+                },
+                {
+                  "claim": "Ta tính được $30\\div 120\\times 100=25$.",
+                  "why": "Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100."
+                }
+              ],
+              "ket": "Kết quả là 25 phần trăm.",
+              "checks": [
+                {
+                  "expr": "30/120*100",
+                  "expect": "25"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Chi 20 nghìn đồng mua giấy từ quỹ 100 nghìn đồng. Tiền giấy chiếm bao nhiêu phần trăm quỹ ban đầu?",
+              "answer": "Kết quả là 20 phần trăm.",
+              "why": "Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100. Ta tính được $20\\div 100\\times 100=20$.",
+              "checks": [
+                {
+                  "expr": "20/100*100",
+                  "expect": "20"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 20
+              }
+            },
+            {
+              "prompt": "Chi 45 nghìn đồng mua giấy từ quỹ 150 nghìn đồng. Tiền giấy chiếm bao nhiêu phần trăm quỹ ban đầu?",
+              "answer": "Kết quả là 30 phần trăm.",
+              "why": "Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100. Ta tính được $45\\div 150\\times 100=30$.",
+              "checks": [
+                {
+                  "expr": "45/150*100",
+                  "expect": "30"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 30
+              }
+            },
+            {
+              "prompt": "Chi 72 nghìn đồng mua giấy từ quỹ 160 nghìn đồng. Tiền giấy chiếm bao nhiêu phần trăm quỹ ban đầu?",
+              "answer": "Kết quả là 45 phần trăm.",
+              "why": "Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100. Ta tính được $72\\div 160\\times 100=45$.",
+              "checks": [
+                {
+                  "expr": "72/160*100",
+                  "expect": "45"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 45
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 };

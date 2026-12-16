@@ -1,11 +1,54 @@
-import { fireEvent, screen, within } from "@testing-library/react";
-import { expect, test } from "vitest";
+import { StrictMode } from "react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import { expect, test, vi } from "vitest";
 import { questionsForGrade } from "../grades/practiceBank.ts";
 import { GRADE_PRACTICE_KEY } from "../grades/practiceStore.ts";
+import { RouteProvider } from "../lib/route.tsx";
 import { setLang } from "../lib/store.ts";
 import { renderAt } from "../test/render.tsx";
 import { THPT_KEY } from "../thpt/store.ts";
 import { GradePracticePage } from "./GradePracticePage.tsx";
+
+test("saves one position per move and resumes each grade on a route change", () => {
+  setLang("en");
+  const saved = () => JSON.parse(localStorage.getItem(GRADE_PRACTICE_KEY)!);
+  const writes = vi.spyOn(Storage.prototype, "setItem");
+  const grade = (n: number) => <StrictMode><RouteProvider><GradePracticePage path={`/luyen-lop/${n}`} /></RouteProvider></StrictMode>;
+  const view = render(grade(10));
+  const next = () => fireEvent.click(screen.getByRole("button", { name: /Next/ }));
+  writes.mockClear();
+  next();
+  expect(writes.mock.calls.filter(([key]) => key === GRADE_PRACTICE_KEY)).toHaveLength(1);
+  const tenth = questionsForGrade(10)[1]!.id;
+  expect(saved().at["10"]).toBe(tenth);
+  fireEvent.click(within(screen.getByRole("group", { name: "Choices" })).getAllByRole("button")[0]!);
+  const choice = saved().picks[`10:${tenth}`];
+  expect(choice).toBeDefined();
+  view.rerender(grade(11));
+  expect(saved().at["11"]).toBe(questionsForGrade(11)[0]!.id);
+  next();
+  next();
+  view.rerender(grade(10));
+  expect(saved().at).toEqual({ "10": tenth, "11": questionsForGrade(11)[2]!.id });
+  expect(saved().picks[`10:${tenth}`]).toBe(choice);
+  expect(screen.getByText(/^Question 2\//)).toBeInTheDocument();
+});
+
+test("counts only answers inside the chosen exercise type without losing the others", () => {
+  setLang("en");
+  const question = questionsForGrade(10).find((item) => item.id === "quick-l10-dinh-3")!;
+  localStorage.setItem(GRADE_PRACTICE_KEY, JSON.stringify({
+    at: { "10": question.id }, picks: { [`10:${question.id}`]: (question.answer + 1) % 4 },
+  }));
+  renderAt("/luyen-lop/10", <GradePracticePage path="/luyen-lop/10" />);
+  fireEvent.click(screen.getByRole("button", { name: "Review misses (1)" }));
+  const other = screen.getAllByRole("button", { pressed: false }).find((button) => !button.textContent?.startsWith("Quadratic functions"))!;
+  fireEvent.click(other);
+  expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "0");
+  expect(screen.getByRole("button", { name: "Review misses (0)" })).toBeDisabled();
+  fireEvent.click(screen.getByRole("button", { name: /^All \(/ }));
+  expect(screen.getByRole("button", { name: "Review misses (1)" })).toHaveAttribute("aria-pressed", "false");
+});
 
 test.each(["legacy", "legacy first", "canonical first"])("resumes grade practice after reload (%s)", (order) => {
   setLang("en");

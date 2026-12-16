@@ -42,7 +42,7 @@ type OrderView = {
   plan: PlanId;
   method: PayMethod;
   amount: number;
-  status: "pending" | "paid" | "expired";
+  status: "pending" | "paid" | "expired" | "refunded";
   transferCode: string;
   expiresAt: number;
   licenseKey: string | null;
@@ -83,12 +83,8 @@ export function Upgrade() {
   const [plan, setPlan] = useState<PlanId>("month");
   const [method, setMethod] = useState<PayMethod>("wallet");
   const [chain, setChain] = useState<CryptoChainId>("tron-usdt");
-  const [order, setOrder] = useState<OrderView | null>(null);
   const [busy, setBusy] = useState(false);
   const [formError, setFormError] = useState("");
-  const [copied, setCopied] = useState("");
-  const [tick, setTick] = useState(0);
-
   useEffect(() => {
     document.title = lang === "en" ? "Upgrade · Bàn Toán" : "Nâng cấp · Bàn Toán";
   }, [lang]);
@@ -119,40 +115,12 @@ export function Upgrade() {
     };
   }, []);
 
-  useEffect(() => {
-    if (!orderId) return;
-    let live = true;
-    const pull = () => {
-      void fetch(`/api/premium/status?orderId=${encodeURIComponent(orderId)}`).then(async (res) => {
-        if (!live || !res.ok) return;
-        const next = await res.json() as OrderView;
-        setOrder(next);
-        if (next.licenseKey) {
-          localStorage.setItem(LICENSE_KEY, next.licenseKey);
-          window.dispatchEvent(new Event("ban-toan-premium"));
-        }
-      }).catch(() => undefined);
-    };
-    pull();
-    const timer = window.setInterval(pull, 3000);
-    return () => {
-      live = false;
-      window.clearInterval(timer);
-    };
-  }, [orderId]);
-
-  useEffect(() => {
-    if (!order || order.status !== "pending") return;
-    const timer = window.setInterval(() => setTick((value) => value + 1), 1000);
-    return () => window.clearInterval(timer);
-  }, [order]);
-
   async function submit(): Promise<void> {
     setFormError("");
     setBusy(true);
     try {
       const res = await fetch("/api/premium/create", {
-        method: "POST",
+        method: "POST", cache: "no-store", credentials: "same-origin", redirect: "error",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ email, plan, method, chain: method === "crypto" ? chain : undefined, ...checkoutRef() }),
       });
@@ -161,21 +129,13 @@ export function Upgrade() {
         setFormError(body.message || t(lang, "Chưa tạo được đơn.", "The order was not created."));
         return;
       }
-      setOrder(body);
+      // Check the browser can send its receipt before showing any payment links.
+      // A blocked cookie must be visible before the buyer sends money.
       go(`/nang-cap?orderId=${encodeURIComponent(body.orderId)}`);
     } catch {
       setFormError(t(lang, "Không nối được máy chủ thanh toán.", "The payment server did not answer."));
     } finally {
       setBusy(false);
-    }
-  }
-
-  async function copy(label: string, value: string): Promise<void> {
-    try {
-      await navigator.clipboard.writeText(value);
-      setCopied(label);
-    } catch {
-      setCopied("");
     }
   }
 
@@ -186,8 +146,6 @@ export function Upgrade() {
   const canPay = methodOpen(method) && (method !== "crypto" || chainOpen(chain));
   const month = plans?.plans.find((item) => item.id === "month");
   const year = plans?.plans.find((item) => item.id === "year");
-  const waiting = order?.status === "pending";
-
   return (
     <div className="desk">
       <a className="skip" href="#content">{t(lang, "Vào nội dung", "Skip to content")}</a>
@@ -219,6 +177,7 @@ export function Upgrade() {
           <A href="/gioi-thieu-ban-be">{t(lang, "Giới thiệu bạn bè", "Refer a friend")}</A>
         </p>
         <LicenseBox />
+        {!orderId && <p className="pay-note">{t(lang, "Mở lại đơn bằng trình duyệt này trong 48 giờ và giữ cookie cho tới khi đã chép mã. Mã Premium dùng được suốt thời hạn gói.", "Keep cookies enabled and reopen your order in this browser within 48 hours to copy the key. The key lasts for the full plan term.")}</p>}
         {loadError ? <p className="empty">{t(lang, "Không tải được bảng giá.", "The price list did not load.")}</p> : null}
         {!orderId ? (
           <form
@@ -311,11 +270,7 @@ export function Upgrade() {
             </button>
           </form>
         ) : (
-          order ? (
-            <OrderPanel order={order} waiting={waiting} copied={copied} remain={left(order.expiresAt)} beat={tick} onCopy={copy} onReplace={setOrder} />
-          ) : (
-            <p className="loading">{t(lang, "Đang mở đơn…", "Opening the order…")}</p>
-          )
+          <CheckoutStatus key={orderId} orderId={orderId} />
         )}
       </main>
     </div>
@@ -359,6 +314,96 @@ function MethodCard({ id, title, body, on, closed = false, onPick }: { id: PayMe
   );
 }
 
+function CheckoutStatus({ orderId }: { orderId: string }) {
+  const lang = useLang();
+  const [order, setOrder] = useState<OrderView | null>(null);
+  const [orderError, setOrderError] = useState<"access" | "network" | null>(null);
+  const [copied, setCopied] = useState("");
+  const [tick, setTick] = useState(0);
+
+  useEffect(() => {
+    let live = true;
+    let timer: number | undefined;
+    const pull = async () => {
+      try {
+        const res = await fetch(`/api/premium/status?orderId=${encodeURIComponent(orderId)}`, {
+          cache: "no-store", credentials: "same-origin", redirect: "error",
+        });
+        if (!live) return;
+        if ([400, 401, 403, 404].includes(res.status)) {
+          setOrder(null);
+          setOrderError("access");
+          return;
+        }
+        if (!res.ok) throw new Error("status");
+        const next = await res.json() as OrderView;
+        if (!live) return;
+        if (next.orderId !== orderId) {
+          setOrder(null);
+          setOrderError("access");
+          return;
+        }
+        setOrder(next);
+        setOrderError(null);
+        if (next.status === "paid" && next.licenseKey) {
+          try {
+            localStorage.setItem(LICENSE_KEY, next.licenseKey);
+            window.dispatchEvent(new Event("ban-toan-premium"));
+          } catch {
+            // Keep the returned key visible so the buyer can copy it.
+          }
+        }
+        if (next.status !== "pending") return;
+      } catch {
+        if (!live) return;
+        setOrderError("network");
+      }
+      timer = window.setTimeout(() => void pull(), 3000);
+    };
+    void pull();
+    return () => {
+      live = false;
+      window.clearTimeout(timer);
+    };
+  }, [orderId]);
+
+  useEffect(() => {
+    if (!order || order.status !== "pending") return;
+    const timer = window.setInterval(() => setTick((value) => value + 1), 1000);
+    return () => window.clearInterval(timer);
+  }, [order]);
+
+  async function copy(label: string, value: string): Promise<void> {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopied(label);
+    } catch {
+      setCopied("");
+    }
+  }
+
+  const waiting = order?.status === "pending";
+
+  return (
+    orderError === "access" ? (
+      <section className="pay-card">
+        <p role="alert">{t(lang,
+          "Không mở được đơn. Hãy bật cookie và dùng đúng trình duyệt đã tạo đơn trong vòng 48 giờ. Nếu đã trả tiền, đừng thanh toán lại. Hãy dùng mã đã lưu hoặc liên hệ hỗ trợ.",
+          "This order could not be opened. Allow cookies and use the original browser within 48 hours. If you already paid, do not pay again. Use your saved key or contact support.",
+        )}</p>
+        <A href="/chinh-sach">{t(lang, "Liên hệ hỗ trợ", "Contact support")}</A>
+        <A href="/nang-cap">{t(lang, "Về trang Premium", "Back to Premium")}</A>
+      </section>
+    ) : orderError === "network" ? (
+      <p role="status">{t(lang, "Đang kết nối lại để kiểm tra đơn. Đừng thanh toán lần nữa.", "Reconnecting to check the order. Please do not pay again.")}</p>
+    ) : order?.orderId === orderId ? (
+      <OrderPanel order={order} waiting={waiting} copied={copied} remain={left(order.expiresAt)} beat={tick} onCopy={copy} onReplace={setOrder} />
+    ) : (
+      <p className="loading">{t(lang, "Đang mở đơn…", "Opening the order…")}</p>
+    )
+  );
+}
+
 function OrderPanel({
   order,
   waiting,
@@ -377,6 +422,9 @@ function OrderPanel({
   onReplace: (order: OrderView) => void;
 }) {
   const lang = useLang();
+  if (order.status === "refunded") {
+    return <p role="status">{t(lang, "Đơn đã hoàn tiền. Mã của đơn này đã ngừng hoạt động.", "Refunded. This key is no longer active.")}</p>;
+  }
   return (
     <section className="pay" aria-live="polite">
       <p className="status" role="status" data-beat={beat}>
@@ -387,30 +435,34 @@ function OrderPanel({
             : t(lang, `Đang chờ thanh toán · còn ${remain}`, `Waiting for payment · ${remain} left`)}
       </p>
       <p className="pay-note">{t(lang, `Số tiền ${vnd(order.amount)} do server tính. Mã đơn ${order.orderId}.`, `Amount ${vnd(order.amount)} was set by the server. Order ${order.orderId}.`)}</p>
-      {order.licenseKey ? (
+      {order.status === "paid" && order.licenseKey ? (
         <p className="pay-card">
           <b>{t(lang, "Mã kích hoạt", "License key")}</b>
           <code>{order.licenseKey}</code>
           <small>{t(lang, "Chép mã này lại. Trên máy khác, nhập mã ở ô «Đã có mã Premium?» trên trang này.", "Copy this key. On another device, enter it in the “Already have a key?” box on this page.")}</small>
         </p>
       ) : null}
-      {order.method === "wallet" ? <WalletBlock order={order} /> : null}
-      {order.method === "crypto" && order.crypto ? (
-        <CryptoPay
-          orderId={order.orderId}
-          status={order.status}
-          crypto={order.crypto}
-          check={order.cryptoCheck}
-          remain={remain}
-          copied={copied}
-          onCopy={onCopy}
-          onUpdated={(next) => onReplace(next as OrderView)}
-        />
-      ) : null}
-      {order.method === "qr" || order.method === "bank" ? <QrBlock order={order} /> : null}
-      {order.bank && (order.method === "bank" || order.method === "qr") ? (
-        <BankBlock order={order} bank={order.bank} copied={copied} onCopy={onCopy} />
-      ) : null}
+      {order.status === "pending" && (
+        <>
+          {order.method === "wallet" ? <WalletBlock order={order} /> : null}
+          {order.method === "crypto" && order.crypto ? (
+            <CryptoPay
+              orderId={order.orderId}
+              status={order.status}
+              crypto={order.crypto}
+              check={order.cryptoCheck}
+              remain={remain}
+              copied={copied}
+              onCopy={onCopy}
+              onUpdated={(next) => { if (next.orderId === order.orderId) onReplace(next as OrderView); }}
+            />
+          ) : null}
+          {order.method === "qr" || order.method === "bank" ? <QrBlock order={order} /> : null}
+          {order.bank && (order.method === "bank" || order.method === "qr") ? (
+            <BankBlock order={order} bank={order.bank} copied={copied} onCopy={onCopy} />
+          ) : null}
+        </>
+      )}
       {waiting ? <p className="pay-note">{t(lang, "Trang tự cập nhật khi đơn được xác nhận.", "This page updates itself when the order is confirmed.")}</p> : null}
       {order.status === "expired" ? (
         <p className="pay-note">{expiredOrderNote(order.method).text}</p>

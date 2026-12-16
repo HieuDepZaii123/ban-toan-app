@@ -14,9 +14,10 @@ Menu chia năm nhóm, đúng như `src/ui/navLinks.ts`.
 - **Chuyên đề** (`/`, `/t/<id>`): mười bốn tờ THPT. Xem [Mười bốn tờ chuyên đề](#mười-bốn-tờ-chuyên-đề).
 - **Lớp 1–12** (`/kien-thuc`, `/kien-thuc/<lớp>`): bài học theo từng lớp, mỗi bài có ví dụ giải từng bước và câu luyện.
 - **Công thức** (`/so-cong-thuc`): sổ công thức theo nhóm.
+- **Toán đại học** (`/dai-hoc`): đại số tuyến tính, giải tích và xác suất với bài khởi động có lời giải.
 - **Phương pháp giải** (`/phuong-phap`): cách giải theo dạng, có phép kiểm SymPy.
 - **Tài liệu ôn tập** (`/tai-lieu`): gói ôn theo chủ đề, xuất ra PDF hoặc Word.
-- **Khoa học** có hai đường dẫn `/khoa-hoc` và `/en/khoa-hoc`. Mỗi chuyên đề trong `src/science/catalog.ts` đều có trang trực tiếp cho cả hai ngôn ngữ. Mở lại trang vẫn dùng được các công cụ tương tác và sổ công thức.
+- **Khoa học** (`/khoa-hoc`): lập trình toán, ứng dụng dữ liệu, đề trường chuyên, vật lý toán.
 - **Nghiên cứu** (`/nghien-cuu`): các bài dẫn dắt nêu giả thuyết, đo, rồi kết luận.
 
 **Luyện tập**
@@ -30,7 +31,7 @@ Menu chia năm nhóm, đúng như `src/ui/navLinks.ts`.
 
 **Công cụ**
 - **Soạn tài liệu** (`/soan-tai-lieu`): soạn đề hoặc phiếu học, xuất PDF/Word.
-- **Xưởng hình** (`/xuong-hinh`): dựng hình phẳng, xoay khối không gian, luyện đề hình.
+- **Xưởng hình** (`/xuong-hinh`): dựng hình phẳng, ghép hình và chứng minh, khảo sát khối và luyện định lý. Xem [hướng dẫn Xưởng Hình](docs/XUONG-HINH.md).
 - **Máy tính** (`/may-tinh`).
 - **Nhạc học bài**: thanh nhạc nền tự host. Tệp nằm ở `public/study-media/`, danh sách ở `src/study/catalog.ts`.
 - **Trợ lý**: chỉ trả lời câu hỏi toán, có giới hạn lượt mỗi ngày. Xem `docs/TRO-LY.md`.

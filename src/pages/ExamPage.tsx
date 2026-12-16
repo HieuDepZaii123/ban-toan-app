@@ -456,7 +456,8 @@ function SittingView({ sitting, onChange, onFinish, onStart }: { sitting: Sittin
 /** Pointer from the result to the mistake review plan, with how many questions wait there today. */
 function ReviewLink() {
   const lang = useLang();
-  const [plan] = useState(() => schedule(loadReview(), Date.now()));
+  const [today] = useState(() => Date.now());
+  const plan = useMemo(() => schedule(loadReview(), today), [today]);
   if (plan.total === 0) return null;
   return (
     <p className="exam-2025">

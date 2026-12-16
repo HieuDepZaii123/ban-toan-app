@@ -28,7 +28,10 @@ function loadBag(): GradePracticeBag {
 }
 
 function saveBag(bag: GradePracticeBag) {
-  try { localStorage.setItem(GRADE_PRACTICE_KEY, JSON.stringify(bag)); } catch { /* ignore */ }
+  try {
+    const value = JSON.stringify(bag);
+    if (localStorage.getItem(GRADE_PRACTICE_KEY) !== value) localStorage.setItem(GRADE_PRACTICE_KEY, value);
+  } catch { /* In-memory practice still works without storage. */ }
 }
 
 export function GradePracticePage({ path }: { path: string }) {
@@ -84,48 +87,49 @@ function GradeRun({ grade }: { grade: number }) {
   const items = questionsForGrade(grade);
   const dangs = gradeDangs(grade);
   const ids = items.map((item) => item.id);
-  const [bag, setBag] = useState(loadBag);
+  const [bag, setBag] = useState(() => {
+    const saved = loadBag();
+    const first = items[gradeIndex(ids, saved, grade)];
+    return first ? rememberGrade(saved, grade, first.id) : saved;
+  });
   const [dangId, setDangId] = useState("");
   const [onlyWrong, setOnlyWrong] = useState(false);
   const index = gradeIndex(ids, bag, grade);
-  const types = items.map((item) => dangOf(grade, item.id));
-  const pool = items.flatMap((_, at) => !dangId || types[at]?.id === dangId ? [at] : []);
+  const pool = items.flatMap((item, at) => (!dangId || dangOf(grade, item.id)?.id === dangId ? [at] : []));
   const active = pool.includes(index) ? index : pool[0] ?? 0;
-  const question = items[active];
-  const questionId = question?.id;
-  useEffect(() => {
-    if (questionId) saveBag(rememberGrade(bag, grade, questionId));
-  }, [bag, grade, questionId]);
+  const question = items[active] ?? items[0];
+  useEffect(() => { saveBag(bag); }, [bag]);
   if (!question) return <Picker missing />;
-
   const picked = bag.picks[gradePickKey(grade, question.id)];
-  const wrongAt: number[] = [];
-  let right = 0;
-  for (const at of pool) {
+  const wrongAt = pool.filter((at) => {
     const item = items[at]!;
     const choice = bag.picks[gradePickKey(grade, item.id)];
-    if (choice === item.answer) right++;
-    else if (choice !== undefined) wrongAt.push(at);
-  }
+    return choice !== undefined && choice !== item.answer;
+  });
+  const right = pool.filter((at) => {
+    const item = items[at]!;
+    return bag.picks[gradePickKey(grade, item.id)] === item.answer;
+  }).length;
 
-  const choose = (choice: number) => {
-    setBag((prev) => answerGrade(prev, grade, question.id, choice));
+  const setIndex = (at: number) => {
+    const next = items[at];
+    if (next && next.id !== question.id) setBag(rememberGrade(bag, grade, next.id));
   };
-  const jumpTo = (at: number) => {
-    const id = ids[at];
-    if (id) setBag((prev) => rememberGrade(prev, grade, id));
+  const choose = (choice: number) => {
+    setBag(answerGrade(bag, grade, question.id, choice));
   };
   const chooseDang = (id: string) => {
     setDangId(id);
     setOnlyWrong(false);
-    jumpTo(types.findIndex((type) => !id || type?.id === id));
+    const first = items.findIndex((item) => !id || dangOf(grade, item.id)?.id === id);
+    if (first >= 0) setIndex(first);
   };
   const move = (delta: number) => {
     const nav = onlyWrong && wrongAt.length > 0 ? wrongAt : pool;
     const place = nav.indexOf(active);
-    jumpTo(nav[(place + delta + nav.length) % nav.length] ?? active);
+    setIndex(nav[(place + delta + nav.length) % nav.length] ?? 0);
   };
-  const dang = types[active];
+  const dang = dangOf(grade, question.id);
 
   return (
     <PageFrame
@@ -140,7 +144,7 @@ function GradeRun({ grade }: { grade: number }) {
             {t(lang, `Tất cả (${items.length})`, `All (${items.length})`)}
           </button>
           {dangs.map((item) => {
-            const count = types.filter((type) => type?.id === item.id).length;
+            const count = items.filter((entry) => dangOf(grade, entry.id)?.id === item.id).length;
             if (count === 0) return null;
             return (
               <button key={item.id} type="button" className="text-btn" aria-pressed={dangId === item.id} onClick={() => chooseDang(item.id)}>
@@ -157,7 +161,7 @@ function GradeRun({ grade }: { grade: number }) {
         index={Math.max(0, pool.indexOf(active))}
         actions={
           <>
-            <button type="button" aria-pressed={onlyWrong} disabled={wrongAt.length === 0} onClick={() => { setOnlyWrong((value) => !value); if (!onlyWrong && wrongAt[0] !== undefined) jumpTo(wrongAt[0]); }}>
+            <button type="button" aria-pressed={onlyWrong} disabled={wrongAt.length === 0} onClick={() => { setOnlyWrong((value) => !value); if (!onlyWrong && wrongAt[0] !== undefined) setIndex(wrongAt[0]); }}>
               {t(lang, `Ôn câu sai (${wrongAt.length})`, `Review misses (${wrongAt.length})`)}
             </button>
             <A className="practice-link" href={`/kien-thuc/${grade}`}>{t(lang, `Bài học lớp ${grade}`, `Grade ${grade} lessons`)}</A>
@@ -177,12 +181,13 @@ function GradeRun({ grade }: { grade: number }) {
 
 function QuestionCard({ question, picked, dang, onChoose, footer }: { question: GradeQuestion; picked: number | undefined; dang?: string; onChoose: (choice: number) => void; footer?: ReactNode }) {
   const lang = useLang();
-  // Preserve choice letters from before generated upper-grade IDs gained their namespace.
+  // Older saved exercises used the unprefixed ID to shuffle their answer choices.
   const shuffleId = originalPracticeId(question.id);
+  const text = lang === "en" && question.en ? question.en : question;
   return (
     <article className="tool-card">
       {dang ? <p className="lecture-note">{t(lang, "Dạng bài", "Exercise type")}: {dang}</p> : null}
-      <h2><MathText text={question.prompt} /></h2>
+      <h2><MathText text={text.prompt} /></h2>
       <div className="choices" role="group" aria-label={t(lang, "Các lựa chọn", "Choices")}>
         {displayOrder(shuffleId, question.choices.length).map((choiceIndex, shownAt) => {
           const choice = question.choices[choiceIndex] ?? "";
@@ -198,7 +203,7 @@ function QuestionCard({ question, picked, dang, onChoose, footer }: { question: 
       {picked !== undefined ? (
         <div className="solution">
           <p><b>{picked === question.answer ? t(lang, "Đúng.", "Right.") : t(lang, "Chưa đúng.", "Not yet.")}</b></p>
-          <ol className="method-steps">{question.steps.map((step) => <li key={step}><MathText text={step} /></li>)}</ol>
+          <ol className="method-steps">{text.steps.map((step) => <li key={step}><MathText text={step} /></li>)}</ol>
         </div>
       ) : null}
       {footer}

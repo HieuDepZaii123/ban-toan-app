@@ -10,7 +10,7 @@ const foundations = {
   multiply: ["Xếp hàng để nhân", "Multiplication in rows", "2/bang-nhan"],
   divide: ["Chia đều và tìm số dư", "Equal groups and remainders", "3/chia-du"],
   mean: ["Chia đều để tìm trung bình", "Balancing the mean", "4/trung-binh-4"],
-  discount: ["Giá sau khi giảm", "The price after a discount", "5/mot-phan-tram"],
+  discount: ["Giá sau khi giảm", "The price after a discount", "5/giam-gia"],
   gcd: ["Lát nền bằng ô vuông", "Tiling a rectangle with squares", "6/ucln"],
   angles: ["Ba góc của tam giác", "Angles in a triangle", "7/tong-goc"],
   fractions: ["Chia nhỏ để thấy phân số bằng nhau", "Equivalent fractions in strips", "4/phan-bang"],
@@ -24,9 +24,9 @@ export type SimulationId = BasicId | CardId;
 
 // Section indices refer to the untranslated knowledge packs. Both editions share the same order.
 export const topicSimulations = {
-  quadratic: ["Ghép hình bình phương của tổng", "Building the square of a sum", 1],
+  quadratic: ["Ghép hình bình phương của tổng", "Building the square of a sum", 6],
   ineq: ["Nhân hai vế với số âm", "Multiplying an inequality by a negative", 0],
-  exp: ["Căn có trả lại số ban đầu?", "Does a root undo a power?", 0],
+  exp: ["Căn có trả lại số ban đầu?", "Does a root undo a power?", 7],
   sequence: ["Tổng riêng của cấp số nhân", "Geometric partial sums", 4],
   trig: ["Biên độ và chu kì sóng sin", "Amplitude and period of a sine wave", 4],
   limit: ["Khi nào dãy nằm trong dải ε?", "When does a sequence stay inside ε?", 0],

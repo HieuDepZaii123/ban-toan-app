@@ -96,8 +96,8 @@ export const lectures: Record<CardId, [LectureVideo, LectureVideo]> = {
 /** Bài giảng các mảng Khoa học — cùng kiểu id với Toán. */
 export const scienceLectures: Record<ScienceId, [LectureVideo, LectureVideo]> = {
   python: [
-    { slot: "python-basic", youtubeId: SAMPLE_YOUTUBE_ID, title: "Biến, vòng lặp và một hàm tính toán", level: "basic" },
-    { slot: "python-exam", youtubeId: "", title: "Vẽ đồ thị từ dãy số tính được", level: "exam" },
+    { slot: "python-basic", youtubeId: SAMPLE_YOUTUBE_ID, title: "Python cơ bản, vòng lặp và biểu diễn số", level: "basic" },
+    { slot: "python-exam", youtubeId: "", title: "Phân nhánh, tìm kiếm và đếm bằng Python", level: "exam" },
   ],
   "du-lieu": [
     { slot: "du-lieu-basic", youtubeId: "", title: "Trung bình và trung vị trên một dãy điểm", level: "basic" },
@@ -111,6 +111,14 @@ export const scienceLectures: Record<ScienceId, [LectureVideo, LectureVideo]> = 
     { slot: "vat-ly-basic", youtubeId: "", title: "Rơi tự do và vận tốc theo thời gian", level: "basic" },
     { slot: "vat-ly-exam", youtubeId: "", title: "Định luật Ohm và công suất", level: "exam" },
   ],
+  "kinh-te": [
+    { slot: "kinh-te-basic", youtubeId: "", title: "Khan hiếm và chi phí cơ hội", level: "basic" },
+    { slot: "kinh-te-exam", youtubeId: "", title: "Cung cầu và giá cân bằng", level: "exam" },
+  ],
+  "sinh-hoc": [
+    { slot: "sinh-hoc-basic", youtubeId: "", title: "Đo tế bào bằng thước tỉ lệ", level: "basic" },
+    { slot: "sinh-hoc-exam", youtubeId: "", title: "Xác suất di truyền một tính trạng", level: "exam" },
+  ],
   hoa: [
     { slot: "hoa-basic", youtubeId: "", title: "Lượng chất n = m/M", level: "basic" },
     { slot: "hoa-exam", youtubeId: "", title: "Nồng độ mol và pH", level: "exam" },
@@ -123,6 +131,10 @@ export const scienceLectures: Record<ScienceId, [LectureVideo, LectureVideo]> = 
     { slot: "tai-chinh-basic", youtubeId: "", title: "Ngân sách, thu nhập và chi tiêu", level: "basic" },
     { slot: "tai-chinh-exam", youtubeId: "", title: "Lãi đơn, lãi kép và sức mua", level: "exam" },
   ],
+  "doi-song": [
+    { slot: "doi-song-basic", youtubeId: "", title: "Phần trăm, đo đạc và lựa chọn hằng ngày", level: "basic" },
+    { slot: "doi-song-exam", youtubeId: "", title: "Lãi kép và thang đo logarit quanh ta", level: "exam" },
+  ],
   "cau-truc-von": [
     { slot: "cau-truc-von-basic", youtubeId: "", title: "Nợ, vốn chủ sở hữu và đòn bẩy", level: "basic" },
     { slot: "cau-truc-von-exam", youtubeId: "", title: "Chứng minh hai mệnh đề Modigliani–Miller", level: "exam" },
@@ -134,6 +146,10 @@ export const scienceLectures: Record<ScienceId, [LectureVideo, LectureVideo]> = 
   "ke-toan": [
     { slot: "ke-toan-basic", youtubeId: "", title: "Tài sản, nợ và vốn chủ sở hữu", level: "basic" },
     { slot: "ke-toan-exam", youtubeId: "", title: "Doanh thu, lợi nhuận và dòng tiền", level: "exam" },
+  ],
+  "may-hoc": [
+    { slot: "may-hoc-basic", youtubeId: "", title: "Dữ liệu, ma trận và một mô hình dự đoán", level: "basic" },
+    { slot: "may-hoc-exam", youtubeId: "", title: "Gradient descent và entropy chéo", level: "exam" },
   ],
 };
 

@@ -1,47 +1,16 @@
+import { programLayer } from "./programmingLessons.ts";
 import type { ScienceId } from "./catalog.ts";
+import { models, type ModelLesson } from "./modelLessons.ts";
 
 type ScienceDrill = { q: string; answer: string; steps: string[]; qEn?: string; answerEn?: string; stepsEn?: string[] };
-export type ScienceLayer = { bits: string[]; bitsEn?: string[]; code?: string; drill: ScienceDrill; extraDrills?: ScienceDrill[] };
+export type ScienceLayer = { bits: string[]; bitsEn?: string[]; code?: string; drill: ScienceDrill; extraDrills?: ScienceDrill[]; models?: ModelLesson[] };
 type ScienceLesson = { basic: ScienceLayer; exam: ScienceLayer; adv: ScienceLayer };
 
 export const scienceLessons: Record<ScienceId, ScienceLesson> = {
   python: {
-    basic: {
-      bits: [
-        "Biến giữ một số. `for i in range(1, n+1)` chạy i từ 1 đến n.",
-        "Hàm nhận đầu vào và trả một giá trị: `def f(x): return x*x`.",
-      ],
-      code: "s = 0\nfor i in range(1, 11):\n    s = s + i\n# s = 55",
-      drill: {
-        q: "Tổng 1 + 2 + … + 10 tính bằng vòng lặp trên bằng bao nhiêu?",
-        answer: "55",
-        steps: ["Có 10 số.", "Tổng n số đầu là n(n+1)/2.", "10·11/2 = 55."],
-      },
-    },
-    exam: {
-      bits: [
-        "Bậc hai trong chương trình: tính $\\Delta=b^2-4ac$, rồi phân nhánh theo dấu.",
-        "Với $x^2-5x+6=0$: $\\Delta=1$, nghiệm 2 và 3.",
-      ],
-      code: "delta = b*b - 4*a*c\nif delta > 0:\n    x1 = (-b + delta**0.5) / (2*a)\n    x2 = (-b - delta**0.5) / (2*a)",
-      drill: {
-        q: "$\\Delta$ của $x^2-5x+6=0$ bằng bao nhiêu?",
-        answer: "1",
-        steps: ["$b^2-4ac=25-24$.", "$\\Delta=1$."],
-      },
-    },
-    adv: {
-      bits: [
-        "Tổng Riemann của $x^2$ trên $[0;1]$ tiến tới tích phân $\\int_0^1 x^2\\,dx=\\dfrac13$.",
-        "Càng nhiều hình chữ nhật, tổng càng sát $1/3$.",
-      ],
-      code: "n = 100\ns = 0\nfor i in range(1, n+1):\n    x = i / n\n    s = s + x*x * (1/n)",
-      drill: {
-        q: "$\\int_0^1 x^2\\,dx$ bằng bao nhiêu?",
-        answer: "$1/3$",
-        steps: ["Nguyên hàm $x^3/3$.", "Từ 0 đến 1 còn $1/3$."],
-      },
-    },
+    basic: programLayer("basic"),
+    exam: programLayer("exam"),
+    adv: programLayer("adv"),
   },
   "du-lieu": {
     basic: {
@@ -145,6 +114,76 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
         q: "Hiệu điện thế 12 V, điện trở 4 Ω. Cường độ dòng điện bằng bao nhiêu ampe?",
         answer: "3",
         steps: ["$I=U/R$.", "$12/4=3$."],
+      },
+    },
+  },
+  "kinh-te": {
+    basic: {
+      bits: ["Đo chi phí cơ hội bằng sản lượng bị bỏ qua khi chỉ có hai lựa chọn loại trừ nhau.", "Ví dụ, cùng một giờ lò có thể nướng 30 ổ bánh mì hoặc 10 bánh ngọt. Chọn cả mẻ bánh mì đồng nghĩa bỏ qua 10 bánh ngọt."],
+      bitsEn: ["With two mutually exclusive options, measure opportunity cost in units of the output forgone.", "For example, an oven can bake 30 loaves or 10 cakes in an hour. Choosing the full batch of bread costs 10 cakes."],
+      drill: {
+        q: "Một ca lò làm được 60 ổ bánh mì hoặc 24 bánh ngọt. Nếu có thể chia thời gian theo tỉ lệ với tốc độ không đổi, làm 20 ổ bánh mì phải bỏ qua bao nhiêu bánh ngọt?",
+        qEn: "An oven can produce 60 loaves or 24 cakes per shift. If time can be split at constant production rates, how many cakes are forgone to make 20 loaves?",
+        steps: ["Tìm phần ca cần để làm 20 ổ.", "20/60 = 1/3 ca.", "Trong thời gian đó lò có thể làm 24 × 1/3 = 8 bánh ngọt."],
+        stepsEn: ["Find the fraction of a shift needed for 20 loaves.", "20/60 = 1/3 of a shift.", "In that time the oven could make 24 × 1/3 = 8 cakes."],
+        answer: "8 bánh ngọt", answerEn: "8 cakes",
+      },
+    },
+    exam: {
+      bits: ["Gọi p là giá tính bằng nghìn đồng mỗi ổ. Lượng cầu và lượng cung tính bằng ổ mỗi ngày. Chỉ xét giá và lượng không âm.", "Ví dụ, với $Q_d=80-2p$ và $Q_s=20+2p$, cân bằng khi $80-2p=20+2p$. Giá là 15 nghìn đồng mỗi ổ, hai bên cùng đạt 50 ổ mỗi ngày."],
+      bitsEn: ["Let p be the price in thousands of VND per loaf. Both quantities are in loaves per day. Only nonnegative prices and quantities are valid.", "For example, with $Q_d=80-2p$ and $Q_s=20+2p$, equilibrium requires $80-2p=20+2p$. At 15 thousand VND per loaf, both quantities equal 50 loaves per day."],
+      drill: {
+        q: "Với cùng đơn vị, cho $Q_d=100-3p$ và $Q_s=20+p$. Tìm giá và lượng cân bằng.",
+        qEn: "Using the same units, suppose $Q_d=100-3p$ and $Q_s=20+p$. Find the equilibrium price and quantity.",
+        steps: ["Đặt lượng cầu bằng lượng cung.", "100 − 3p = 20 + p nên 4p = 80 và p = 20.", "Thay lại, 100 − 60 = 20 + 20 = 40. Giá và lượng đều dương."],
+        stepsEn: ["Set quantity demanded equal to quantity supplied.", "100 − 3p = 20 + p gives 4p = 80 and p = 20.", "Check both sides. 100 − 60 = 20 + 20 = 40. Price and quantity are positive."],
+        answer: "20 nghìn đồng/ổ, 40 ổ/ngày", answerEn: "20 thousand VND per loaf, 40 loaves per day",
+      },
+    },
+    adv: {
+      bits: ["So sánh sức mua bằng số giỏ hàng giống nhau mà thu nhập mua được. Với thu nhập ban đầu và giá giỏ đều dương, nếu thu nhập tăng theo tỉ lệ g và giá tăng theo tỉ lệ i cùng kỳ, mức thay đổi tương đối là $(1+g)/(1+i)-1$ với $i>-1$. Viết các tỉ lệ dưới dạng thập phân.", "Ví dụ, thu nhập tăng 10% và giá giỏ tăng 10% thì 1,10/1,10 = 1. Sức mua theo giỏ này giữ nguyên."],
+      bitsEn: ["Measure purchasing power in identical baskets affordable on a given income. With positive initial income and basket prices, income growth g and basket price growth i over the same period give a relative change of $(1+g)/(1+i)-1$ for $i>-1$. Express rates as decimals.", "For example, if income and the basket price both rise by 10%, then 1.10/1.10 = 1. Purchasing power for this basket is unchanged."],
+      drill: {
+        q: "Sau một năm, thu nhập tăng 8% và giá cùng giỏ hàng tăng 12,5%. Sức mua theo giỏ này thay đổi bao nhiêu phần trăm?",
+        qEn: "Over one year income rises 8% and the same basket costs 12.5% more. What is the percentage change in purchasing power for this basket?",
+        steps: ["Chia hệ số tăng thu nhập cho hệ số tăng giá.", "1,08/1,125 = 0,96.", "Sức mua còn 96% mức cũ, tức giảm 4%."],
+        stepsEn: ["Divide the income growth factor by the price growth factor.", "1.08/1.125 = 0.96.", "Purchasing power is 96% of its original level, a fall of 4%."],
+        answer: "Giảm 4%", answerEn: "Down 4%",
+      },
+    },
+  },
+  "sinh-hoc": {
+    basic: {
+      bits: ["Đọc ảnh tế bào bằng thước tỉ lệ. Đo tế bào và thanh chuẩn trên cùng ảnh, cùng đơn vị.", "Ví dụ, thanh chuẩn 10 µm dài 2 cm trên ảnh. Tế bào dài 6 cm trên ảnh có chiều dài thật 6/2 × 10 = 30 µm."],
+      bitsEn: ["Read a cell image using its scale bar. Measure both lengths on the same image in the same units.", "Example: a 10 µm bar measures 2 cm on the image. A cell measuring 6 cm on it is actually 6/2 × 10 = 30 µm long."],
+      drill: {
+        q: "Trên ảnh lá đậu, thanh chuẩn 20 µm dài 4 cm. Một tế bào dài 9 cm trên ảnh. Chiều dài thật là bao nhiêu?",
+        qEn: "On a bean leaf image, a 20 µm bar measures 4 cm and a cell measures 9 cm. How long is the actual cell?",
+        steps: ["Tìm độ dài thật ứng với 1 cm trên ảnh.", "Mỗi cm ứng với 20/4 = 5 µm.", "Chiều dài thật là 9 × 5 = 45 µm."],
+        stepsEn: ["Find the actual length represented by 1 cm.", "Each cm represents 20/4 = 5 µm.", "The actual length is 9 × 5 = 45 µm."],
+        answer: "45 µm",
+      },
+    },
+    exam: {
+      bits: ["Mô hình một gen có hai alen. A trội hoàn toàn so với a nên chỉ aa cho hoa trắng. Giả sử mỗi cây Aa truyền A hoặc a với xác suất bằng nhau và hai lần truyền độc lập.", "Ví dụ, với Aa × aa, cây thứ hai luôn truyền a. Xác suất con có hoa trắng là 1/2 × 1 = 50%."],
+      bitsEn: ["Model one gene with two alleles. A is completely dominant over a, so only aa gives white flowers. Each Aa parent passes on A or a with equal probability, independently of the other parent.", "Example: in Aa × aa the second parent always passes on a. The probability of white flowers is 1/2 × 1 = 50%."],
+      drill: {
+        q: "Lai Aa × Aa theo mô hình trên. Xác suất một cây con có hoa trắng là bao nhiêu?",
+        qEn: "For Aa × Aa in this model, what is the probability that an offspring has white flowers?",
+        steps: ["Xác định alen cần nhận từ mỗi cây.", "Để có aa, cây con phải nhận a từ cả hai cây, mỗi bên có xác suất 1/2.", "Nhân hai xác suất độc lập được 1/4. Bốn cây con thực tế có thể có nhiều hơn hoặc ít hơn một cây hoa trắng."],
+        stepsEn: ["Identify the allele needed from each parent.", "An aa offspring needs a from both parents, each with probability 1/2.", "Multiply the independent probabilities to get 1/4. Four actual offspring may include more or fewer than one white-flowered plant."],
+        answer: "25%",
+      },
+    },
+    adv: {
+      bits: ["Ước tính số cây trong vườn bằng ô mẫu cùng diện tích, chọn ngẫu nhiên và đại diện. Lấy tổng số cây quan sát chia tổng diện tích mẫu rồi nhân diện tích vườn.", "Ví dụ, 12 cây trong 6 m² cho mật độ 2 cây/m². Với vườn 80 m², ước tính có 160 cây. Chỉ khảo sát chỗ nhiều nắng có thể làm kết quả bị lệch."],
+      bitsEn: ["Estimate plant abundance using equal-sized, randomly chosen representative plots. Divide the total count by the sampled area and multiply by the garden area.", "Example: 12 plants in 6 m² gives 2 plants/m², suggesting 160 plants in 80 m². Sampling only sunny spots can bias the estimate."],
+      drill: {
+        q: "Vườn 120 m² có ba ô mẫu đại diện không chồng nhau, mỗi ô 2 m², lần lượt có 3, 5 và 7 cây đậu. Ước tính số cây trong vườn.",
+        qEn: "Three representative, non-overlapping plots of 2 m² each contain 3, 5 and 7 bean plants. Estimate the number in a 120 m² garden.",
+        steps: ["Cộng số cây và diện tích của cả ba ô.", "Có 15 cây trên 6 m², mật độ mẫu là 2,5 cây/m².", "Nhân 2,5 với 120. Nếu cây mọc thành cụm, ba ô có thể chưa phản ánh đúng mật độ toàn vườn."],
+        stepsEn: ["Add the counts and the areas of all three plots.", "There are 15 plants in 6 m², giving 2.5 plants/m².", "Multiply 2.5 by 120. If plants grow in clusters, three plots may poorly reflect the whole garden."],
+        answer: "Khoảng 300 cây", answerEn: "About 300 plants",
       },
     },
   },
@@ -584,6 +623,157 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
         answer: "200",
         steps: ["Cần bù 3 triệu định phí và kiếm 1 triệu, tổng cộng 4.000 nghìn đồng.", "4.000 ÷ 20 = 200 cuốn. Bán 199 cuốn chỉ lãi 980 nghìn đồng."],
         stepsEn: ["Cover 3,000 in costs plus 1,000 in profit.", "4,000 ÷ 20 = 200 books. At 199 profit is only 980 thousand."],
+      },
+    },
+  },
+  "doi-song": {
+    basic: {
+      bits: [
+        "Toán trong đời sống là dùng số, tỉ lệ và hình học để trả lời câu hỏi hằng ngày: mua gì, đo gì, chọn phương án nào.",
+        "Giảm giá 20% rồi tăng 20% không trở lại giá cũ, vì $0{,}8\\cdot1{,}2=0{,}96$ nên giá mới còn 96% giá ban đầu.",
+        "Một chiếc thang dài 5 m dựng cách chân tường 3 m thì đầu thang cao $\\sqrt{5^2-3^2}=4$ m, nhờ định lí Pythagore.",
+      ],
+      bitsEn: [
+        "Everyday maths uses numbers, ratios and geometry to answer daily questions: what to buy, what to measure, which option to choose.",
+        "A 20% discount followed by a 20% rise does not return to the old price, because $0.8\\cdot1.2=0.96$, so the new price is 96% of the original.",
+        "A 5 m ladder standing 3 m from a wall reaches $\\sqrt{5^2-3^2}=4$ m high, by the Pythagorean theorem.",
+      ],
+      drill: {
+        q: "Một món giá 500 nghìn đồng được giảm 20% rồi tăng lại 20%. Giá cuối là bao nhiêu?",
+        answer: "480 nghìn đồng",
+        steps: ["Sau khi giảm: $500\\cdot0{,}8=400$ nghìn.", "Sau khi tăng: $400\\cdot1{,}2=480$ nghìn.", "So với ban đầu, giá còn $480/500=96\\%$."],
+        qEn: "An item costs 500 thousand VND, is discounted 20% and then raised 20%. What is the final price?",
+        answerEn: "480 thousand VND",
+        stepsEn: ["After the discount: $500\\cdot0.8=400$ thousand.", "After the rise: $400\\cdot1.2=480$ thousand.", "Compared with the start, the price is $480/500=96\\%$."],
+      },
+    },
+    exam: {
+      bits: [
+        "Lãi kép $A=P(1+r)^n$ mô tả tiền gửi, lạm phát và tăng trưởng dân số; lãi đơn $A=P(1+nr)$ chỉ đúng khi lãi không được nhập vào vốn.",
+        "Với lãi $8\\%$ mỗi năm, vốn gần gấp đôi sau $\\frac{\\ln 2}{\\ln 1{,}08}\\approx9$ năm, nên quy tắc nhẩm 72 chia 8 cũng cho cùng câu trả lời.",
+      ],
+      bitsEn: [
+        "Compound interest $A=P(1+r)^n$ models savings, inflation and population growth; simple interest $A=P(1+nr)$ holds only when interest is never added to the principal.",
+        "At 8% a year, savings nearly double in $\\frac{\\ln 2}{\\ln 1.08}\\approx9$ years, so the mental rule of 72 divided by 8 gives the same answer.",
+      ],
+      drill: {
+        q: "Gửi giả định 100 triệu đồng với lãi kép 8% mỗi năm trong 9 năm, không rút hay nộp thêm. Số dư gần mốc nào?",
+        answer: "khoảng 199,9 triệu đồng",
+        steps: ["Dùng $A=P(1+r)^n$ với $P=100$, $r=0{,}08$, $n=9$.", "$1{,}08^9\\approx1{,}999$, nên $A\\approx199{,}9$ triệu.", "Gần gấp đôi, khớp với quy tắc $72/8=9$ năm."],
+        qEn: "A hypothetical 100 million VND deposit earns 8% compound interest yearly for 9 years, with no withdrawals or deposits. Which level is the balance near?",
+        answerEn: "about 199.9 million VND",
+        stepsEn: ["Use $A=P(1+r)^n$ with $P=100$, $r=0.08$, $n=9$.", "$1.08^9\\approx1.999$, so $A\\approx199.9$ million.", "Nearly double, matching the rule of $72/8=9$ years."],
+      },
+    },
+    adv: {
+      bits: [
+        "Logarit nén thang đo: pH, decibel và độ Richter đều dùng logarit, nên tăng 1 đơn vị nghĩa là gấp 10 lần chứ không phải cộng thêm 1.",
+        "Thống kê giúp đọc dữ liệu có nhiễu: trung bình bị kéo bởi giá trị ngoại lai, trung vị thì không, nên phải xem cả hai cùng độ lệch chuẩn.",
+        "Tối ưu hoá là bài toán tìm phương án tốt nhất trong giới hạn: đạo hàm cho điểm dừng, còn điều kiện biên quyết định kết quả thực tế.",
+      ],
+      bitsEn: [
+        "Logarithms compress scales: pH, decibels and the Richter scale are all logarithmic, so one extra unit means ten times as much, not one more.",
+        "Statistics reads noisy data: the mean is pulled by outliers while the median is not, so look at both together with the standard deviation.",
+        "Optimisation finds the best option within limits: the derivative locates stationary points, while boundary conditions decide the real answer.",
+      ],
+      drill: {
+        q: "Nồng độ ion $\\mathrm{H^+}$ là $10^{-4}$ mol/L. pH bằng bao nhiêu, và khi nồng độ giảm còn $10^{-5}$ thì pH tăng thêm mấy đơn vị?",
+        answer: "pH 4; tăng thêm 1 đơn vị",
+        steps: ["$pH=-\\log(10^{-4})=4$.", "$-\\log(10^{-5})=5$.", "Nồng độ giảm 10 lần thì pH tăng đúng 1 đơn vị."],
+        qEn: "The $\\mathrm{H^+}$ concentration is $10^{-4}$ mol/L. What is the pH, and how many units does it rise when the concentration falls to $10^{-5}$?",
+        answerEn: "pH 4; it rises by 1 unit",
+        stepsEn: ["$pH=-\\log(10^{-4})=4$.", "$-\\log(10^{-5})=5$.", "A tenfold drop in concentration raises pH by exactly 1 unit."],
+      },
+    },
+  },
+  "may-hoc": {
+    basic: {
+      models: models.basic,
+      bits: [
+        "Đại số. Để dự đoán thời gian giao hàng, đặt $x_1$ là số kilômét và $x_2$ là số điểm dừng. Mô hình $\\hat y=3x_1+4x_2+1$ tính bằng phút. Mỗi điểm dừng thêm làm dự đoán tăng 4 phút nếu quãng đường giữ nguyên.",
+        "Thống kê. Hai chuyến có sai số dự đoán $-2$ và $+2$ phút. Trung bình bằng 0 dù cả hai đều sai! Trung bình bình phương sai số (MSE) là $(4+4)/2=4$ phút², lấy căn được RMSE bằng 2 phút.",
+        "Hình học. Trên hệ trục Oxy, hai trục biểu diễn quãng đường và số điểm dừng đã chuẩn hóa bằng dữ liệu huấn luyện. Với chuyến mới $P=(1,1)$, hai chuyến cũ $A=(1,2)$ và $B=(4,1)$ cách P lần lượt 1 và 3. Phương pháp một láng giềng gần nhất dùng thời gian của A để dự đoán.",
+        "Học máy là dùng dữ liệu để chọn tham số cho một mô hình dự đoán; toán cung cấp cách viết mô hình, đo sai số và cập nhật tham số.",
+        "Mỗi mẫu là một hàng trong ma trận dữ liệu; mô hình tuyến tính tính $\\hat y=Xw+b\\mathbf{1}$, nên dự đoán cho cả tập dữ liệu là một phép nhân ma trận.",
+        "Phần tử ma trận (matrix coefficient). Với $X=\\begin{bmatrix}1&2\\\\2&1\\\\3&2\\end{bmatrix}$, mỗi hàng là một chuyến, hai cột là số km và số điểm dừng. Đọc hàng trước, cột sau: $X_{21}=2$ nghĩa là chuyến thứ hai dài 2 km. Đây là dữ liệu quan sát. Hệ số $w_1=3$ của mô hình cho biết mỗi km thêm làm dự đoán tăng 3 phút khi số điểm dừng giữ nguyên.",
+        "Hiệp phương sai (covariance) cho biết hai biến thường lệch khỏi trung bình cùng chiều hay ngược chiều. Với $n>1$ cặp quan sát, hiệp phương sai mẫu là $s_{xy}=\\frac{\\sum_{i=1}^n(x_i-\\bar x)(y_i-\\bar y)}{n-1}$. Ba chuyến dài $x=(1,2,3)$ km mất $y=(10,14,18)$ phút. Trung bình là 2 km và 14 phút, nên $s_{xy}=(4+0+4)/2=4$ km·phút. Dấu dương cho thấy chuyến dài hơn thường mất nhiều thời gian hơn trong mẫu này.",
+        "Tương quan (correlation). Hệ số Pearson $r=s_{xy}/(s_x s_y)$ đo chiều và độ mạnh của liên hệ tuyến tính khi cả hai độ lệch chuẩn mẫu đều dương. Ở đây $s_x=1$ km, $s_y=4$ phút nên $r=1$: ba điểm nằm trên một đường thẳng đi lên. Giá trị $-1$ ứng với đường thẳng đi xuống, còn $0$ vẫn có thể đi kèm quan hệ phi tuyến. Tương quan không chứng minh nhân quả.",
+        "Sai số trung bình bình phương $L=\\frac1n\\sum(y_i-\\hat y_i)^2$ là thước đo mất mát đơn giản nhất.",
+      ],
+      bitsEn: [
+        "Algebra. Let $x_1$ be kilometres travelled and $x_2$ the number of stops. The model $\\hat y=3x_1+4x_2+1$ predicts delivery time in minutes. At fixed distance, each extra stop adds four predicted minutes.",
+        "Statistics. Prediction errors of $-2$ and $+2$ minutes average to zero even though both predictions are wrong. Mean squared error (MSE) is $(4+4)/2=4$ square minutes. Its square root (RMSE) is two minutes.",
+        "Geometry. Plot distance and stop count on coordinate axes after standardising both using training data. For a new trip $P=(1,1)$, past trips $A=(1,2)$ and $B=(4,1)$ are respectively 1 and 3 units away. One-nearest-neighbour regression predicts A’s delivery time.",
+        "Machine learning uses data to choose the parameters of a prediction model; maths supplies the model, the error measure and the update rule.",
+        "Each sample is a row of the data matrix; a linear model computes $\\hat y=Xw+b\\mathbf{1}$, so predicting the whole data set is one matrix multiplication.",
+        "Matrix coefficient (entry). In $X=\\begin{bmatrix}1&2\\\\2&1\\\\3&2\\end{bmatrix}$ each row represents one trip. The columns give kilometres and stops. Read row first, then column: $X_{21}=2$ means trip two covered 2 km. This is an observation. The model coefficient $w_1=3$ adds three predicted minutes per extra kilometre at fixed stop count.",
+        "Covariance tells us whether two variables tend to deviate from their means in the same or opposite directions. For $n>1$ paired observations, sample covariance is $s_{xy}=\\frac{\\sum_{i=1}^n(x_i-\\bar x)(y_i-\\bar y)}{n-1}$. Trips of $x=(1,2,3)$ km took $y=(10,14,18)$ minutes. The means are 2 km and 14 minutes, giving $s_{xy}=(4+0+4)/2=4$ km·min. The positive sign means longer trips tended to take longer in this sample.",
+        "Correlation. Pearson’s coefficient $r=s_{xy}/(s_x s_y)$ measures the strength and direction of a linear relationship when both sample standard deviations are positive. Here $s_x=1$ km and $s_y=4$ minutes, so $r=1$: the three points lie on a rising line. A falling line gives $-1$, while $0$ still allows nonlinear relationships. Correlation does not prove causation.",
+        "Mean squared error $L=\\frac1n\\sum(y_i-\\hat y_i)^2$ is the simplest loss measure.",
+      ],
+      drill: {
+        q: "Với $X=(1,2)$, $w=(3,4)$ và $b=1$, mô hình dự đoán cho chuyến này bao nhiêu phút? Nếu thực tế mất 15 phút, sai số bình phương là bao nhiêu?",
+        answer: "12 phút, 9 phút²",
+        steps: ["$Xw=1\\cdot3+2\\cdot4=11$.", "Cộng độ lệch: $11+1=12$.", "$(15-12)^2=9$."],
+        qEn: "With $X=(1,2)$, $w=(3,4)$ and $b=1$, what does the model predict in minutes? If the trip takes 15 minutes, what is the squared error?",
+        answerEn: "12 minutes, 9 minutes²",
+        stepsEn: ["$Xw=1\\cdot3+2\\cdot4=11$.", "Add the bias: $11+1=12$.", "$(15-12)^2=9$."],
+      },
+      extraDrills: [{
+        q: "Ba chuyến dài 1, 2, 3 km mất 10, 14, 18 phút. Nếu đổi cột đầu của X từ km sang mét, phần tử $X_{21}$, hiệp phương sai mẫu và hệ số Pearson thay đổi thế nào?",
+        answer: "2000 m, 4000 m·phút và $r=1$.",
+        steps: ["Hàng 2, cột 1 ghi quãng đường chuyến thứ hai: 2 km bằng 2000 m.", "Mỗi độ lệch quãng đường nhân 1000 nên hiệp phương sai cũng nhân 1000.", "Độ lệch chuẩn quãng đường cũng nhân 1000. Hai hệ số triệt tiêu trong $r=4000/(1000\\cdot4)=1$."],
+        qEn: "Trips of 1, 2 and 3 km took 10, 14 and 18 minutes. Convert the first column of X to metres. What happens to $X_{21}$, sample covariance and Pearson’s coefficient?",
+        answerEn: "2000 m, 4000 m·min and $r=1$.",
+        stepsEn: ["Row 2, column 1 records trip two: 2 km equals 2000 m.", "Each distance deviation scales by 1000, so covariance does too.", "Distance standard deviation also scales by 1000. The factors cancel in $r=4000/(1000\\cdot4)=1$."],
+      }],
+    },
+    exam: {
+      models: models.exam,
+      bits: [
+        "Giải tích. Giữ các hệ số khác cố định. Nếu dự đoán thiếu 3 phút, tăng hệ số tự do thêm $w$ phút cho mất mát $L(w)=(w-3)^2$. Tại $w=0$, đạo hàm bằng $-6$. Với bước học $0{,}1$, ta tăng dự đoán thêm $0{,}6$ phút, giảm mất mát từ $9$ xuống $5{,}76$.",
+        "Giảm gradient cập nhật $w\\leftarrow w-\\eta\\nabla L(w)$; tốc độ học $\\eta$ quá lớn có thể gây phân kỳ, quá nhỏ làm hội tụ chậm.",
+        "Khi phân loại các mẫu độc lập với nhãn one-hot và xác suất dương, lấy logarit hàm hợp lý biến tích xác suất thành tổng, nên tối đa hoá log hợp lý tương đương tối thiểu hoá entropy chéo $H=-\\sum y\\log p$.",
+        "Mạng nơron dùng quy tắc chuỗi để lan truyền ngược sai số, nên đạo hàm là phép tính trung tâm của toàn bộ quá trình huấn luyện.",
+      ],
+      bitsEn: [
+        "Calculus. Keep other coefficients fixed. For a prediction three minutes short, increasing the intercept by $w$ minutes gives loss $L(w)=(w-3)^2$. At zero the derivative is $-6$. A learning rate of $0.1$ adds $0.6$ minutes and reduces loss from $9$ to $5.76$.",
+        "Gradient descent updates $w\\leftarrow w-\\eta\\nabla L(w)$; too large a learning rate $\\eta$ can cause divergence, too small converges slowly.",
+        "For independent observations with one-hot labels and positive class probabilities, taking logarithms turns the likelihood product into a sum, so maximising log likelihood is equivalent to minimising cross-entropy $H=-\\sum y\\log p$.",
+        "Neural networks use the chain rule for backpropagation, so derivatives are the central computation of training.",
+      ],
+      drill: {
+        q: "Với $L(w)=w^2$, $w=3$ và $\\eta=0{,}1$, một bước giảm gradient cho $w$ mới bằng bao nhiêu?",
+        answer: "2,4",
+        steps: ["$L'(w)=2w$, nên tại $w=3$ gradient bằng $6$.", "$w-\\eta L'=3-0{,}1\\cdot6=2{,}4$."],
+        qEn: "For $L(w)=w^2$, $w=3$ and $\\eta=0.1$, what is the new $w$ after one gradient descent step?",
+        answerEn: "2.4",
+        stepsEn: ["$L'(w)=2w$, so at $w=3$ the gradient is $6$.", "$w-\\eta L'=3-0.1\\cdot6=2.4$."],
+      },
+    },
+    adv: {
+      models: models.adv,
+      bits: [
+        "Thống kê. Dùng các tuần đầu để huấn luyện, tuần tiếp theo để chọn mô hình rồi kiểm tra một lần trên tuần cuối. So sánh RMSE với cách luôn đoán thời gian trung bình của tập huấn luyện. Kiểm tra riêng giờ cao điểm vì sai số chung có thể che khuất nhóm này.",
+        "Hình học và đại số. Với hai vectơ khác 0, độ tương đồng cosin đo mức cùng hướng. Trong tìm kiếm văn bản theo số lần xuất hiện của từ, $(1,2)$ và $(2,4)$ có cosin bằng 1 dù độ dài khác nhau. Vectơ toàn 0 cần xử lý riêng vì mẫu số bằng 0.",
+        "Hồi quy bình phương nhỏ nhất có nghiệm $w=(X^TX)^{-1}X^Ty$ khi ma trận khả nghịch; nếu không, dùng giả nghịch đảo hoặc phương pháp lặp.",
+        "SVD giữ $k$ giá trị kỳ dị lớn nhất cho xấp xỉ hạng $k$ tốt nhất, là nền của PCA và nén dữ liệu nhiều chiều.",
+        "Đánh giá phải trên tập kiểm tra tách riêng và so với đường cơ sở của dữ liệu; độ chính xác cao trên tập huấn luyện chưa nói lên điều gì.",
+      ],
+      bitsEn: [
+        "Statistics. Train on early weeks, select a model on the next week and test once on the final week. Compare RMSE against always predicting the training mean. Check rush hour separately because overall error can hide poor performance there.",
+        "Geometry and algebra. Cosine similarity compares directions of nonzero vectors. In text retrieval, word counts $(1,2)$ and $(2,4)$ have cosine similarity 1 despite different lengths. A zero vector makes the denominator zero.",
+        "Least squares has the solution $w=(X^TX)^{-1}X^Ty$ when the matrix is invertible; otherwise use the pseudoinverse or an iterative method.",
+        "SVD keeps the $k$ largest singular values for the best rank-$k$ approximation, the basis of PCA and of compressing high-dimensional data.",
+        "Evaluate on a separate test set and compare with the data's baseline; high training accuracy alone proves nothing.",
+      ],
+      drill: {
+        q: "Dữ liệu có $100$ mẫu và $5$ đặc trưng. Với $P=(1,1)$, so sánh khoảng cách đến $A=(2,3)$ và $B=(4,1)$. Ma trận $X^TX$ có cỡ bao nhiêu?",
+        answer: "$PA=\\sqrt5<PB=3$, $5\\times5$",
+        steps: ["$PA=\\sqrt{1^2+2^2}=\\sqrt5$, $PB=\\sqrt{3^2+0^2}=3$.", "$X$ có cỡ $100\\times5$.", "$X^T$ có cỡ $5\\times100$, nên $X^TX$ có cỡ $5\\times5$."],
+        qEn: "The data matrix has 100 samples and 5 features. For $P=(1,1)$, compare distances to $A=(2,3)$ and $B=(4,1)$. What size is $X^TX$?",
+        answerEn: "$PA=\\sqrt5<PB=3$, $5\\times5$",
+        stepsEn: ["$PA=\\sqrt{1^2+2^2}=\\sqrt5$, $PB=\\sqrt{3^2+0^2}=3$.", "$X$ is $100\\times5$.", "$X^T$ is $5\\times100$, so $X^TX$ is $5\\times5$."],
       },
     },
   },

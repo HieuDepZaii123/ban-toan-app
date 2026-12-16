@@ -1,5 +1,7 @@
+import { A } from "../lib/route.tsx";
 import { t } from "../lib/text.ts";
 import { useLang } from "../ui/useLang.ts";
+import { STORY_PREVIEW } from "./storyPreview.ts";
 
 /**
  * "Cách Bàn Toán hoạt động": what the app does, one card per feature, each a thing it does today.
@@ -174,31 +176,14 @@ const BENEFITS: { id: string; vi: string; en: string; aimVi: string; aimEn: stri
 
 export function WhyDifferent() {
   const lang = useLang();
+  const story = STORY_PREVIEW[lang];
   return (
     <section id="vi-sao" className="stream why" aria-labelledby="why-title">
       <div className="why-story">
-        <h2 id="why-story-title">{t(lang, "Vì sao có Bàn Toán", "Why Bàn Toán exists")}</h2>
-        <p>
-          {t(
-            lang,
-            "Mình tạo ra Bàn Toán vì muốn thay đổi tận gốc cách học, tiếp cận và nhìn nhận toán: theo hướng nghiên cứu, sáng tạo và tạo ra những ý tưởng thiết thực cho đời sống hằng ngày, không gò bó.",
-            "I built Bàn Toán to change, from the ground up, how maths is learned, approached and seen: through investigation and creativity, producing ideas that are useful in everyday life, without being boxed in.",
-          )}
-        </p>
-        <p>
-          {t(
-            lang,
-            "“Bàn Toán” là một chiếc bàn để học, làm việc, nghiên cứu và sáng tạo toán. Ý tưởng lấy từ chiếc bàn học: tông màu vàng gỗ, chỗ để mở bài, vẽ hình, thử số và ghi lại cách nghĩ, cùng những công cụ đủ dùng cho từng bước học.",
-            "“Bàn Toán” means “maths desk”: a desk for learning, working on, investigating and creating maths. The idea comes from a study desk in warm wood tones—a place to open lessons, draw figures, try numbers and write down your thinking, with tools ready for each step.",
-          )}
-        </p>
-        <p>
-          {t(
-            lang,
-            "Trang web cố gắng gom bài đọc, hình tương tác, bài luyện và lời giải vào cùng một chỗ, giống việc ngồi vào một bàn thật để làm toán thay vì lật qua nhiều tab rời rạc.",
-            "The site tries to bring lessons, interactive figures, practice and solutions into one place, like sitting at a real desk instead of jumping between separate tabs.",
-          )}
-        </p>
+        <h2 id="why-story-title">{story.title}</h2>
+        <p>{story.text}</p>
+        <p><strong>{story.motto}</strong></p>
+        <p><A href={story.href}>{story.link}</A></p>
         <h3>{t(lang, "Thực trạng học toán hiện nay", "How maths is learned today")}</h3>
         <ul className="why-problems">
           {PROBLEMS.map((item) => (

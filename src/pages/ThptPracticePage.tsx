@@ -1,6 +1,11 @@
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { freshSeed } from "../lib/prng.ts";
 import { A } from "../lib/route.tsx";
+
+/** Read the clock outside render so exam creation stays a pure event handler. */
+function clockNow(): number {
+  return Date.now();
+}
 import { t } from "../lib/text.ts";
 import { decimalComma } from "../lib/format.ts";
 import type { Lang } from "../lib/math.ts";
@@ -110,10 +115,10 @@ function Home({ bag, update, setView }: { bag: ThptBag; update: (bag: ThptBag) =
   const practise = (ids: string[], title: string) => {
     if (ids.length) setView({ kind: "practice", ids, title });
   };
-  const begin = (startedAt: number) => {
+  const begin = () => {
     const ids = pickExam(scope, size, freshSeed());
     if (!ids.length) return;
-    update(startExam(bag, ids, minutes, bag.grades, startedAt));
+    update(startExam(bag, ids, minutes, bag.grades, clockNow()));
     setView({ kind: "exam" });
   };
 
@@ -190,7 +195,7 @@ function Home({ bag, update, setView }: { bag: ThptBag; update: (bag: ThptBag) =
           ))}
         </div>
         <div className="read-switch">
-          <button type="button" disabled={!scope.length || !!bag.active} onClick={() => begin(Date.now())}>
+          <button type="button" disabled={!scope.length || !!bag.active} onClick={begin}>
             {t(lang, `Bắt đầu thi ${Math.min(size, scope.length)} câu`, `Start ${Math.min(size, scope.length)}-question exam`)}
           </button>
         </div>
@@ -326,17 +331,21 @@ function ExamRun({ bag, update, onDone, onExit }: { bag: ThptBag; update: (bag: 
   const [index, setIndex] = useState(0);
   const [now, setNow] = useState(() => Date.now());
   const left = secondsLeft(active, now);
-  const submit = useCallback(() => {
+  const submit = () => {
     update(finishExam(bag, (id) => thptById.get(id)?.answer, Date.now()));
     onDone();
-  }, [bag, update, onDone]);
+  };
+  const submitRef = useRef(submit);
+  useEffect(() => {
+    submitRef.current = submit;
+  });
   useEffect(() => {
     const id = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(id);
   }, []);
   useEffect(() => {
-    if (left === 0) submit();
-  }, [left, submit]);
+    if (left === 0) submitRef.current();
+  }, [left]);
 
   const question = thptById.get(active.ids[index] ?? "");
   const answered = Object.keys(active.answers).length;

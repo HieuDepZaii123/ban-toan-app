@@ -1531,6 +1531,189 @@ export const lop03: GradeBook = {
         }
       ],
       "titleEn": "Further mathematics"
+    },
+    {
+      "id": "kinh-te-3",
+      "title": "Toán và kinh tế trong đời sống",
+      "titleEn": "Everyday maths and economics",
+      "lessons": [
+        {
+          "id": "tien-thua",
+          "title": "Tính tiền trả lại",
+          "titleEn": "Checking change",
+          "summary": "Khi mua nhiều món cùng giá, tính tiền cả nhóm trước rồi tìm tiền thừa.",
+          "dataNote": "Số liệu giả định.",
+          "examples": [
+            {
+              "prompt": "Đưa 50 nghìn đồng mua 3 quyển vở, mỗi quyển 8 nghìn đồng. Được trả lại bao nhiêu nghìn đồng?",
+              "steps": [
+                {
+                  "claim": "Tiền vở là 3 × 8 = 24 nghìn đồng.",
+                  "why": "Tiền mua hàng và tiền thừa cộng lại bằng số tiền đã đưa."
+                },
+                {
+                  "claim": "Ta tính được $50-3\\times 8=26$.",
+                  "why": "Nhân số vở với đơn giá rồi trừ tổng đó khỏi số tiền đã đưa."
+                }
+              ],
+              "ket": "Kết quả là 26 nghìn đồng.",
+              "checks": [
+                {
+                  "expr": "50-3*8",
+                  "expect": "26"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Đưa 20 nghìn đồng mua 2 quyển vở, mỗi quyển 6 nghìn đồng. Được trả lại bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 8 nghìn đồng.",
+              "why": "Nhân số vở với đơn giá rồi trừ tổng đó khỏi số tiền đã đưa. Ta tính được $20-2\\times 6=8$.",
+              "checks": [
+                {
+                  "expr": "20-2*6",
+                  "expect": "8"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Nhân số vở với đơn giá rồi trừ tổng đó khỏi số tiền đã đưa."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 8
+              }
+            },
+            {
+              "prompt": "Đưa 50 nghìn đồng mua 4 quyển vở, mỗi quyển 9 nghìn đồng. Được trả lại bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 14 nghìn đồng.",
+              "why": "Nhân số vở với đơn giá rồi trừ tổng đó khỏi số tiền đã đưa. Ta tính được $50-4\\times 9=14$.",
+              "checks": [
+                {
+                  "expr": "50-4*9",
+                  "expect": "14"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Nhân số vở với đơn giá rồi trừ tổng đó khỏi số tiền đã đưa."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 14
+              }
+            },
+            {
+              "prompt": "Đưa 100 nghìn đồng mua 7 quyển vở, mỗi quyển 8 nghìn đồng. Được trả lại bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 44 nghìn đồng.",
+              "why": "Nhân số vở với đơn giá rồi trừ tổng đó khỏi số tiền đã đưa. Ta tính được $100-7\\times 8=44$.",
+              "checks": [
+                {
+                  "expr": "100-7*8",
+                  "expect": "44"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Nhân số vở với đơn giá rồi trừ tổng đó khỏi số tiền đã đưa."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 44
+              }
+            }
+          ]
+        },
+        {
+          "id": "chia-deu",
+          "title": "Chia đều tiền vật liệu",
+          "titleEn": "Sharing material costs",
+          "summary": "Khi góp đều, mỗi bạn trả một phần bằng nhau của tổng chi phí.",
+          "dataNote": "Số liệu giả định.",
+          "examples": [
+            {
+              "prompt": "Vật liệu hết 36 nghìn đồng. Có 4 bạn góp đều. Mỗi bạn góp bao nhiêu nghìn đồng?",
+              "steps": [
+                {
+                  "claim": "Có 4 phần góp bằng nhau.",
+                  "why": "Cộng các phần bằng nhau sẽ thu lại toàn bộ tiền vật liệu."
+                },
+                {
+                  "claim": "Ta tính được $36\\div 4=9$.",
+                  "why": "Chia tổng số tiền cho số bạn cùng góp."
+                }
+              ],
+              "ket": "Kết quả là 9 nghìn đồng.",
+              "checks": [
+                {
+                  "expr": "36/4",
+                  "expect": "9"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Vật liệu hết 20 nghìn đồng. Có 5 bạn góp đều. Mỗi bạn góp bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 4 nghìn đồng.",
+              "why": "Chia tổng số tiền cho số bạn cùng góp. Ta tính được $20\\div 5=4$.",
+              "checks": [
+                {
+                  "expr": "20/5",
+                  "expect": "4"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Chia tổng số tiền cho số bạn cùng góp."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 4
+              }
+            },
+            {
+              "prompt": "Vật liệu hết 42 nghìn đồng. Có 7 bạn góp đều. Mỗi bạn góp bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 6 nghìn đồng.",
+              "why": "Chia tổng số tiền cho số bạn cùng góp. Ta tính được $42\\div 7=6$.",
+              "checks": [
+                {
+                  "expr": "42/7",
+                  "expect": "6"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Chia tổng số tiền cho số bạn cùng góp."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 6
+              }
+            },
+            {
+              "prompt": "Vật liệu hết 72 nghìn đồng. Có 8 bạn góp đều. Mỗi bạn góp bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 9 nghìn đồng.",
+              "why": "Chia tổng số tiền cho số bạn cùng góp. Ta tính được $72\\div 8=9$.",
+              "checks": [
+                {
+                  "expr": "72/8",
+                  "expect": "9"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Chia tổng số tiền cho số bạn cùng góp."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 9
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 };

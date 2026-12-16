@@ -322,6 +322,54 @@ export const EXPLAIN_LOW: Record<string, Explain> = {
     "why": "Mỗi lần thử ghi lại việc đó có xảy ra hay không. Tỉ lệ số lần xảy ra cho biết việc đó thường xảy ra đến đâu.",
     "pit": "Coi xác suất thực nghiệm từ vài lần thử là giá trị cố định. Thử thêm thì con số này có thể thay đổi."
   },
+  "doi-the": {
+    "why": "Số thẻ đã dùng và số thẻ còn lại gộp thành số thẻ lúc đầu.",
+    "pit": "Thẻ đã đổi quà không thể dùng thêm lần nữa."
+  },
+  "tiet-kiem": {
+    "why": "Tiền đã có cộng với phần còn thiếu vừa bằng giá sách.",
+    "pit": "Phần còn thiếu khác với toàn bộ giá sách."
+  },
+  "tien-thua": {
+    "why": "Tiền mua hàng và tiền thừa cộng lại bằng số tiền đã đưa.",
+    "pit": "Chỉ trừ giá một món sẽ làm tiền thừa nhiều hơn thực tế."
+  },
+  "chia-quy": {
+    "why": "Mẫu số cho biết số phần bằng nhau của cả quỹ. Tử số đếm số phần được chọn.",
+    "pit": "Mỗi phần phải có cùng giá trị. Mẫu số phải lớn hơn không trong bài này."
+  },
+  "giam-gia": {
+    "why": "Giá gốc gồm phần được giảm và phần phải trả. Hai phần cộng lại bằng 100% giá gốc.",
+    "pit": "Đọc kỹ đề hỏi số tiền giảm hay số tiền phải trả."
+  },
+  "don-gia": {
+    "why": "Nhân đơn giá với khối lượng ban đầu sẽ thu lại giá gói.",
+    "pit": "Gói có giá thấp hơn vẫn có thể đắt hơn tính trên mỗi ki-lô-gam."
+  },
+  "gom-the": {
+    "why": "Hai nhóm thẻ riêng biệt gộp lại có số thẻ bằng tổng của hai nhóm.",
+    "pit": "Chỉ đếm mỗi thẻ một lần khi gộp."
+  },
+  "gio-hang": {
+    "why": "Tổng tiền gồm giá của cả hai món khi không có phụ phí hay giảm giá.",
+    "pit": "Đọc kỹ giá từng món và dùng cùng đơn vị tiền."
+  },
+  "chia-deu": {
+    "why": "Cộng các phần bằng nhau sẽ thu lại toàn bộ tiền vật liệu.",
+    "pit": "Chia cho số người cùng góp, kể cả người đã ứng tiền."
+  },
+  "doanh-thu-quay": {
+    "why": "Khi giá không đổi, mỗi cuốn bán thêm làm doanh thu tăng đúng bằng giá một cuốn.",
+    "pit": "Chỉ tính số cuốn đã bán, không tính hàng còn trên kệ."
+  },
+  "ti-le-chi": {
+    "why": "Chia khoản chi cho tổng quỹ dương rồi nhân với 100 để biểu diễn theo phần trăm.",
+    "pit": "Mẫu số là quỹ ban đầu, không phải số tiền còn lại."
+  },
+  "so-du-quy": {
+    "why": "Một khoản chi làm số dư giảm đúng bằng số tiền đã chi.",
+    "pit": "Thay đổi âm cho biết quỹ giảm, chưa đủ để kết luận số dư cuối kỳ âm."
+  },
   "hoc-may-1": {
     "why": "Bớt số thẻ ghi 0 khỏi cả nhóm. Mỗi thẻ còn lại đều ghi số 1.",
     "pit": "Đừng cộng các số 0 để đếm thẻ ghi 0. Hãy chạm vào từng thẻ."

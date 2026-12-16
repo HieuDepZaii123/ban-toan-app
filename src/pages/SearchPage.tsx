@@ -1,11 +1,12 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { A } from "../lib/route.tsx";
 import { useRoute } from "../lib/useRoute.ts";
 import {
   SEARCH_GROUPS,
   SEARCH_SUGGESTIONS,
+  searchSite,
+  type SearchResult,
 } from "../lib/search.ts";
-import { useSiteSearch } from "../ui/useSiteSearch.ts";
 import { t } from "../lib/text.ts";
 import { PageFrame } from "../ui/PageFrame.tsx";
 import { useLang } from "../ui/useLang.ts";
@@ -14,22 +15,56 @@ import { useLang } from "../ui/useLang.ts";
 export function SearchPage() {
   const lang = useLang();
   const { search, go } = useRoute();
-  const query = new URLSearchParams(search).get("q") ?? "";
-  const { results, loading } = useSiteSearch(query, lang, 60, 100);
+  const urlQuery = new URLSearchParams(search).get("q") ?? "";
+  const [query, setQuery] = useState(urlQuery);
+  // Back/forward changes ?q=: React's documented "adjust state when a prop changes" pattern.
+  const [syncedUrl, setSyncedUrl] = useState(urlQuery);
+  if (syncedUrl !== urlQuery) {
+    setSyncedUrl(urlQuery);
+    setQuery(urlQuery);
+  }
+  const [found, setFound] = useState<{ key: string; rows: SearchResult[] }>({ key: "", rows: [] });
+  const trimmed = query.trim();
+  const foundKey = `${lang}:${trimmed}`;
+  // Results and the loading flag are derived from the response that matches the current query.
+  const results = found.key === foundKey ? found.rows : [];
+  const loading = trimmed !== "" && found.key !== foundKey;
 
   useEffect(() => {
     document.title = t(lang, "Tìm kiếm · Bàn Toán", "Search · Bàn Toán");
   }, [lang]);
 
+  useEffect(() => {
+    if (!trimmed) return;
+    let live = true;
+    const timer = window.setTimeout(() => {
+      void searchSite(trimmed, lang, 60)
+        .then((rows) => {
+          if (live) setFound({ key: foundKey, rows });
+        })
+        .catch(() => {
+          if (live) setFound({ key: foundKey, rows: [] });
+        });
+    }, 100);
+    return () => {
+      live = false;
+      window.clearTimeout(timer);
+    };
+  }, [trimmed, lang, foundKey]);
+
   const groups = useMemo(
     () =>
       SEARCH_GROUPS
-        .map((group) => ({ ...group, rows: results.filter((item) => item.kind === group.kind) }))
+        .map((group) => ({
+          ...group,
+          rows: (found.key === foundKey ? found.rows : []).filter((item) => item.kind === group.kind),
+        }))
         .filter((group) => group.rows.length > 0),
-    [results],
+    [found, foundKey],
   );
 
   const update = (value: string) => {
+    setQuery(value);
     const params = new URLSearchParams(search);
     if (value.trim()) params.set("q", value);
     else params.delete("q");
@@ -75,7 +110,7 @@ export function SearchPage() {
 
       {query.trim() && !loading ? (
         <p className="search-count" aria-live="polite">
-          {t(lang, `${results.length} kết quả cho “${query.trim()}”.`, `${results.length} results for “${query.trim()}”.`)}
+          {t(lang, `${results.length} kết quả cho “${trimmed}”.`, `${results.length} ${results.length === 1 ? "result" : "results"} for “${trimmed}”.`)}
         </p>
       ) : null}
 

@@ -16,7 +16,7 @@ export function ProgressReportPage() {
 
   const totalQuestions = cards.reduce((sum, c) => sum + c.questions, 0);
   const done = countRight(data.right);
-  const wrongKeys = useMemo(() => Object.keys(data.wrong), [data.wrong]);
+  const wrongKeys = Object.keys(data.wrong);
   const bookmarks = Object.keys(data.bookmarks);
 
   const byTopic = useMemo(

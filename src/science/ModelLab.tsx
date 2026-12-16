@@ -20,7 +20,7 @@ const controls = {
   rag: ["Số đoạn truy xuất k", "Retrieved passages k", 1, 6, 1, 3],
   pca: ["Góc trục (°)", "Axis angle (°)", 0, 180, 1, 15],
 } as const;
-type Lab = keyof typeof controls;
+type Lab = import("./modelLessons.ts").ModelLesson["lab"];
 type Point = [number, number];
 const sum = (a: number[]) => a.reduce((s,x) => s+x,0);
 const seq = (n:number) => Array.from({length:n},(_,i)=>i);

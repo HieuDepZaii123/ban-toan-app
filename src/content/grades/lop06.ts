@@ -1569,6 +1569,189 @@ export const lop06: GradeBook = {
         }
       ],
       "titleEn": "Statistics and experimental probability"
+    },
+    {
+      "id": "kinh-te-6",
+      "title": "Toán và kinh tế trong đời sống",
+      "titleEn": "Everyday maths and economics",
+      "lessons": [
+        {
+          "id": "don-gia",
+          "title": "So sánh giá theo khối lượng",
+          "titleEn": "Comparing unit prices",
+          "summary": "Để so hai gói cùng chất lượng, quy giá về cùng một khối lượng. Giá mỗi ki-lô-gam bằng giá gói chia cho số ki-lô-gam dương.",
+          "dataNote": "Số liệu giả định.",
+          "examples": [
+            {
+              "prompt": "Gói A giá 48 nghìn đồng nặng 2 kg. Gói B giá 63 nghìn đồng nặng 3 kg. Mỗi kg của A đắt hơn B bao nhiêu nghìn đồng?",
+              "steps": [
+                {
+                  "claim": "Đơn giá A và B lần lượt là 24 và 21 nghìn đồng mỗi kg.",
+                  "why": "Nhân đơn giá với khối lượng ban đầu sẽ thu lại giá gói."
+                },
+                {
+                  "claim": "Ta tính được $48\\div 2-63\\div 3=3$.",
+                  "why": "Chia giá từng gói cho khối lượng rồi lấy đơn giá A trừ đơn giá B."
+                }
+              ],
+              "ket": "Kết quả là 3 nghìn đồng mỗi kg.",
+              "checks": [
+                {
+                  "expr": "48/2-63/3",
+                  "expect": "3"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Gói A giá 30 nghìn đồng nặng 2 kg. Gói B giá 42 nghìn đồng nặng 3 kg. Mỗi kg của A đắt hơn B bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 1 nghìn đồng mỗi kg.",
+              "why": "Chia giá từng gói cho khối lượng rồi lấy đơn giá A trừ đơn giá B. Ta tính được $30\\div 2-42\\div 3=1$.",
+              "checks": [
+                {
+                  "expr": "30/2-42/3",
+                  "expect": "1"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Chia giá từng gói cho khối lượng rồi lấy đơn giá A trừ đơn giá B."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 1
+              }
+            },
+            {
+              "prompt": "Gói A giá 84 nghìn đồng nặng 3 kg. Gói B giá 125 nghìn đồng nặng 5 kg. Mỗi kg của A đắt hơn B bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 3 nghìn đồng mỗi kg.",
+              "why": "Chia giá từng gói cho khối lượng rồi lấy đơn giá A trừ đơn giá B. Ta tính được $84\\div 3-125\\div 5=3$.",
+              "checks": [
+                {
+                  "expr": "84/3-125/5",
+                  "expect": "3"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Chia giá từng gói cho khối lượng rồi lấy đơn giá A trừ đơn giá B."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 3
+              }
+            },
+            {
+              "prompt": "Gói A giá 135 nghìn đồng nặng 6 kg. Gói B giá 78 nghìn đồng nặng 4 kg. Mỗi kg của A đắt hơn B bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 3 nghìn đồng mỗi kg.",
+              "why": "Chia giá từng gói cho khối lượng rồi lấy đơn giá A trừ đơn giá B. Ta tính được $135\\div 6-78\\div 4=3$.",
+              "checks": [
+                {
+                  "expr": "135/6-78/4",
+                  "expect": "3"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Chia giá từng gói cho khối lượng rồi lấy đơn giá A trừ đơn giá B."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 3
+              }
+            }
+          ]
+        },
+        {
+          "id": "so-du-quy",
+          "title": "Số nguyên và thay đổi số dư",
+          "titleEn": "Integers and balance changes",
+          "summary": "Ghi thu là số dương và chi là số âm. Thay đổi ròng bằng tổng có dấu của các khoản này.",
+          "dataNote": "Số liệu giả định.",
+          "examples": [
+            {
+              "prompt": "Trong ngày quỹ thu 35 nghìn đồng và chi 50 nghìn đồng. Mức thay đổi có dấu là bao nhiêu nghìn đồng?",
+              "steps": [
+                {
+                  "claim": "Khoản chi được ghi là −50 nghìn đồng.",
+                  "why": "Một khoản chi làm số dư giảm đúng bằng số tiền đã chi."
+                },
+                {
+                  "claim": "Ta tính được $35-50=-15$.",
+                  "why": "Lấy tổng thu trừ tổng chi trong ngày."
+                }
+              ],
+              "ket": "Kết quả là -15 nghìn đồng.",
+              "checks": [
+                {
+                  "expr": "35-50",
+                  "expect": "-15"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Trong ngày quỹ thu 80 nghìn đồng và chi 30 nghìn đồng. Mức thay đổi có dấu là bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 50 nghìn đồng.",
+              "why": "Lấy tổng thu trừ tổng chi trong ngày. Ta tính được $80-30=50$.",
+              "checks": [
+                {
+                  "expr": "80-30",
+                  "expect": "50"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Lấy tổng thu trừ tổng chi trong ngày."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 50
+              }
+            },
+            {
+              "prompt": "Trong ngày quỹ thu 45 nghìn đồng và chi 45 nghìn đồng. Mức thay đổi có dấu là bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 0 nghìn đồng.",
+              "why": "Lấy tổng thu trừ tổng chi trong ngày. Ta tính được $45-45=0$.",
+              "checks": [
+                {
+                  "expr": "45-45",
+                  "expect": "0"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Lấy tổng thu trừ tổng chi trong ngày."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 0
+              }
+            },
+            {
+              "prompt": "Trong ngày quỹ thu 67 nghìn đồng và chi 105 nghìn đồng. Mức thay đổi có dấu là bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là -38 nghìn đồng.",
+              "why": "Lấy tổng thu trừ tổng chi trong ngày. Ta tính được $67-105=-38$.",
+              "checks": [
+                {
+                  "expr": "67-105",
+                  "expect": "-38"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Lấy tổng thu trừ tổng chi trong ngày."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": -38
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 };

@@ -13,6 +13,21 @@ const norm = (a: Pt3) => Math.sqrt(dot(a, a));
 
 export type Plane = { point: Pt3; normal: Pt3 };
 
+// All points entered by the user are integers in [-1000,1000]. The dot,
+// cross and scalar triple products below then stay exact in a JS number.
+export function fourPoints(a:Pt3,b:Pt3,c:Pt3,d:Pt3) {
+  if (![a,b,c,d].every(p=>[p.x,p.y,p.z].every(x=>Number.isInteger(x) && Math.abs(x)<=1000))) return null;
+  const u = sub(b,a), v = sub(d,c), ac = sub(c,a);
+  if (!norm(u) || !norm(v)) return null;
+  const n = cross(u,v), normal = cross(u,ac);
+  const mixed = dot(normal,sub(d,a));
+  const relation = norm(n) === 0 ? (norm(normal) ? "parallel" : "same") :
+    mixed === 0 ? "intersecting" : "skew";
+  return { u,v,n,normal, mixed, relation, dot:dot(u,v), equal:dot(u,u)===dot(v,v) };
+}
+
+export const inPlane = (plane:Plane, point:Pt3) => dot(plane.normal,sub(point,plane.point)) === 0;
+
 /** Mặt phẳng qua ba điểm không thẳng hàng. Pháp tuyến là tích vector của hai cạnh. */
 export function planeFrom3(a: Pt3, b: Pt3, c: Pt3): Plane | null {
   const normal = cross(sub(b, a), sub(c, a));

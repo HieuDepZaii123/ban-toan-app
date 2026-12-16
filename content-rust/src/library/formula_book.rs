@@ -61,13 +61,13 @@ pub(super) static FORMULAGROUPS: Node = List(&[
     Object(&[
         ("title", Text("Học máy")),
         ("items", List(&[
-            Object(&[("name", Text("Hồi quy tuyến tính")), ("tex", Text("\\hat y=Xw+b,\\quad w=(X^TX)^{-1}X^Ty"))]),
+            Object(&[("name", Text("Hồi quy tuyến tính")), ("tex", Text("\\hat y=Xw+b\\mathbf{1},\\quad \\hat w=(X^TX)^{-1}X^Ty\\ (b=0,\\ \\det(X^TX)\\ne0)"))]),
             Object(&[("name", Text("Mất mát bình phương")), ("tex", Text("L=\\frac1n\\sum_{i=1}^{n}(y_i-\\hat y_i)^2"))]),
             Object(&[("name", Text("Giảm gradient")), ("tex", Text("w\\leftarrow w-\\eta\\nabla L(w)"))]),
             Object(&[("name", Text("Sigmoid")), ("tex", Text("\\sigma(z)=\\frac1{1+e^{-z}}"))]),
             Object(&[("name", Text("Softmax")), ("tex", Text("p_i=\\frac{e^{z_i}}{\\sum_j e^{z_j}}"))]),
             Object(&[("name", Text("Entropy chéo")), ("tex", Text("H=-\\sum_i y_i\\log p_i"))]),
-            Object(&[("name", Text("Cosin")), ("tex", Text("\\cos(u,v)=\\frac{u\\cdot v}{\\|u\\|\\,\\|v\\|}"))]),
+            Object(&[("name", Text("Cosin")), ("tex", Text("\\cos(u,v)=\\frac{u\\cdot v}{\\|u\\|\\,\\|v\\|},\\quad u,v\\ne0"))]),
         ])),
     ]),
     Object(&[
@@ -111,11 +111,17 @@ pub(super) static FORMULAGROUPS: Node = List(&[
             ]),
             Object(&[
                 ("name", Text("Khối đa diện")),
-                ("tex", Text("V_{\\text{chóp}}=\\dfrac{1}{3}Sh,\\quad V_{\\text{lăng trụ}}=Sh,\\quad V_{\\text{tứ diện đều}}=\\dfrac{a^3\\sqrt{2}}{12}")),
+                ("nameEn", Text("Polyhedra")),
+                ("note", Text("V₁ là thể tích khối chóp và V₂ là thể tích khối lăng trụ có diện tích đáy S, chiều cao h. V₃ là thể tích khối tứ diện đều cạnh a.")),
+                ("noteEn", Text("V₁ is the volume of a pyramid and V₂ that of a prism with base area S and height h. V₃ is the volume of a regular tetrahedron with edge length a.")),
+                ("tex", Text("V_1=\\dfrac{1}{3}Sh,\\quad V_2=Sh,\\quad V_3=\\dfrac{a^3\\sqrt{2}}{12}")),
             ]),
             Object(&[
                 ("name", Text("Khối tròn xoay")),
-                ("tex", Text("V_{\\text{trụ}}=\\pi r^2 h,\\quad V_{\\text{nón}}=\\dfrac{1}{3}\\pi r^2 h,\\quad V_{\\text{cầu}}=\\dfrac{4}{3}\\pi r^3")),
+                ("nameEn", Text("Solids of revolution")),
+                ("note", Text("V₁ là thể tích khối trụ và V₂ là thể tích khối nón có bán kính đáy r, chiều cao h. V₃ là thể tích khối cầu bán kính r.")),
+                ("noteEn", Text("V₁ is the volume of a cylinder and V₂ that of a cone with base radius r and height h. V₃ is the volume of a sphere of radius r.")),
+                ("tex", Text("V_1=\\pi r^2 h,\\quad V_2=\\dfrac{1}{3}\\pi r^2 h,\\quad V_3=\\dfrac{4}{3}\\pi r^3")),
             ]),
             Object(&[("name", Text("Vectơ")), ("tex", Text("\\vec u\\cdot\\vec v=x_1x_2+y_1y_2+z_1z_2"))]),
             Object(&[("name", Text("Oxyz")), ("tex", Text("d=\\dfrac{|ax_0+by_0+cz_0+d|}{\\sqrt{a^2+b^2+c^2}}"))]),

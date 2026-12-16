@@ -1064,6 +1064,189 @@ export const lop01: GradeBook = {
         }
       ],
       "titleEn": "Measuring length, telling the time and reading a calendar"
+    },
+    {
+      "id": "kinh-te-1",
+      "title": "Toán và kinh tế trong đời sống",
+      "titleEn": "Everyday maths and economics",
+      "lessons": [
+        {
+          "id": "doi-the",
+          "title": "Đổi thẻ ở hội chợ",
+          "titleEn": "Trading tokens at the fair",
+          "summary": "Mỗi món quà cần một số thẻ. Chọn món vừa đủ thẻ rồi đếm xem còn lại bao nhiêu.",
+          "dataNote": "Số liệu giả định.",
+          "examples": [
+            {
+              "prompt": "Có 6 thẻ, đổi một nhãn dán hết 2 thẻ. Còn mấy thẻ?",
+              "steps": [
+                {
+                  "claim": "Cần đưa 2 thẻ.",
+                  "why": "Số thẻ đã dùng và số thẻ còn lại gộp thành số thẻ lúc đầu."
+                },
+                {
+                  "claim": "Ta tính được $6-2=4$.",
+                  "why": "Bớt số thẻ đã đưa cho quầy quà."
+                }
+              ],
+              "ket": "Kết quả là 4 thẻ.",
+              "checks": [
+                {
+                  "expr": "6-2",
+                  "expect": "4"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Có 5 thẻ, đổi một nhãn dán hết 1 thẻ. Còn mấy thẻ?",
+              "answer": "Kết quả là 4 thẻ.",
+              "why": "Bớt số thẻ đã đưa cho quầy quà. Ta tính được $5-1=4$.",
+              "checks": [
+                {
+                  "expr": "5-1",
+                  "expect": "4"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Bớt số thẻ đã đưa cho quầy quà."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 4
+              }
+            },
+            {
+              "prompt": "Có 9 thẻ, đổi một nhãn dán hết 4 thẻ. Còn mấy thẻ?",
+              "answer": "Kết quả là 5 thẻ.",
+              "why": "Bớt số thẻ đã đưa cho quầy quà. Ta tính được $9-4=5$.",
+              "checks": [
+                {
+                  "expr": "9-4",
+                  "expect": "5"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Bớt số thẻ đã đưa cho quầy quà."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 5
+              }
+            },
+            {
+              "prompt": "Có 8 thẻ, đổi một nhãn dán hết 8 thẻ. Còn mấy thẻ?",
+              "answer": "Kết quả là 0 thẻ.",
+              "why": "Bớt số thẻ đã đưa cho quầy quà. Ta tính được $8-8=0$.",
+              "checks": [
+                {
+                  "expr": "8-8",
+                  "expect": "0"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Bớt số thẻ đã đưa cho quầy quà."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "gom-the",
+          "title": "Gộp thẻ để chọn quà",
+          "titleEn": "Pooling tokens for a prize",
+          "summary": "Hai bạn có thể góp thẻ để đổi chung một món quà.",
+          "dataNote": "Số liệu giả định.",
+          "examples": [
+            {
+              "prompt": "Lan góp 3 thẻ, An góp 2 thẻ. Cả hai có mấy thẻ?",
+              "steps": [
+                {
+                  "claim": "Lan có 3 thẻ, An có 2 thẻ.",
+                  "why": "Hai nhóm thẻ riêng biệt gộp lại có số thẻ bằng tổng của hai nhóm."
+                },
+                {
+                  "claim": "Ta tính được $3+2=5$.",
+                  "why": "Cộng số thẻ của hai bạn lại."
+                }
+              ],
+              "ket": "Kết quả là 5 thẻ.",
+              "checks": [
+                {
+                  "expr": "3+2",
+                  "expect": "5"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Lan góp 2 thẻ, An góp 4 thẻ. Cả hai có mấy thẻ?",
+              "answer": "Kết quả là 6 thẻ.",
+              "why": "Cộng số thẻ của hai bạn lại. Ta tính được $2+4=6$.",
+              "checks": [
+                {
+                  "expr": "2+4",
+                  "expect": "6"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Cộng số thẻ của hai bạn lại."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 6
+              }
+            },
+            {
+              "prompt": "Lan góp 5 thẻ, An góp 3 thẻ. Cả hai có mấy thẻ?",
+              "answer": "Kết quả là 8 thẻ.",
+              "why": "Cộng số thẻ của hai bạn lại. Ta tính được $5+3=8$.",
+              "checks": [
+                {
+                  "expr": "5+3",
+                  "expect": "8"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Cộng số thẻ của hai bạn lại."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 8
+              }
+            },
+            {
+              "prompt": "Lan góp 4 thẻ, An góp 6 thẻ. Cả hai có mấy thẻ?",
+              "answer": "Kết quả là 10 thẻ.",
+              "why": "Cộng số thẻ của hai bạn lại. Ta tính được $4+6=10$.",
+              "checks": [
+                {
+                  "expr": "4+6",
+                  "expect": "10"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Cộng số thẻ của hai bạn lại."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 10
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 };

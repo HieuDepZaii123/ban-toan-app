@@ -106,7 +106,7 @@ export const formulaGroups: FormulaGroup[] = [
     "items": [
       {
         "name": "Hồi quy tuyến tính",
-        "tex": "\\hat y=Xw+b,\\quad w=(X^TX)^{-1}X^Ty"
+        "tex": "\\hat y=Xw+b\\mathbf{1},\\quad \\hat w=(X^TX)^{-1}X^Ty\\ (b=0,\\ \\det(X^TX)\\ne0)"
       },
       {
         "name": "Mất mát bình phương",
@@ -130,7 +130,7 @@ export const formulaGroups: FormulaGroup[] = [
       },
       {
         "name": "Cosin",
-        "tex": "\\cos(u,v)=\\frac{u\\cdot v}{\\|u\\|\\,\\|v\\|}"
+        "tex": "\\cos(u,v)=\\frac{u\\cdot v}{\\|u\\|\\,\\|v\\|},\\quad u,v\\ne0"
       }
     ]
   },
@@ -193,11 +193,17 @@ export const formulaGroups: FormulaGroup[] = [
       },
       {
         "name": "Khối đa diện",
-        "tex": "V_{\\text{chóp}}=\\dfrac{1}{3}Sh,\\quad V_{\\text{lăng trụ}}=Sh,\\quad V_{\\text{tứ diện đều}}=\\dfrac{a^3\\sqrt{2}}{12}"
+        "nameEn": "Polyhedra",
+        "note": "V₁ là thể tích khối chóp và V₂ là thể tích khối lăng trụ có diện tích đáy S, chiều cao h. V₃ là thể tích khối tứ diện đều cạnh a.",
+        "noteEn": "V₁ is the volume of a pyramid and V₂ that of a prism with base area S and height h. V₃ is the volume of a regular tetrahedron with edge length a.",
+        "tex": "V_1=\\dfrac{1}{3}Sh,\\quad V_2=Sh,\\quad V_3=\\dfrac{a^3\\sqrt{2}}{12}"
       },
       {
         "name": "Khối tròn xoay",
-        "tex": "V_{\\text{trụ}}=\\pi r^2 h,\\quad V_{\\text{nón}}=\\dfrac{1}{3}\\pi r^2 h,\\quad V_{\\text{cầu}}=\\dfrac{4}{3}\\pi r^3"
+        "nameEn": "Solids of revolution",
+        "note": "V₁ là thể tích khối trụ và V₂ là thể tích khối nón có bán kính đáy r, chiều cao h. V₃ là thể tích khối cầu bán kính r.",
+        "noteEn": "V₁ is the volume of a cylinder and V₂ that of a cone with base radius r and height h. V₃ is the volume of a sphere of radius r.",
+        "tex": "V_1=\\pi r^2 h,\\quad V_2=\\dfrac{1}{3}\\pi r^2 h,\\quad V_3=\\dfrac{4}{3}\\pi r^3"
       },
       {
         "name": "Vectơ",

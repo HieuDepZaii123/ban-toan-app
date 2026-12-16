@@ -1169,5 +1169,188 @@ pub(super) static LOP06: Node = Object(&[
             ])),
             ("titleEn", Text("Statistics and experimental probability")),
         ]),
+        Object(&[
+            ("id", Text("kinh-te-6")),
+            ("title", Text("Toán và kinh tế trong đời sống")),
+            ("titleEn", Text("Everyday maths and economics")),
+            ("lessons", List(&[
+                Object(&[
+                    ("id", Text("don-gia")),
+                    ("title", Text("So sánh giá theo khối lượng")),
+                    ("titleEn", Text("Comparing unit prices")),
+                    ("summary", Text("Để so hai gói cùng chất lượng, quy giá về cùng một khối lượng. Giá mỗi ki-lô-gam bằng giá gói chia cho số ki-lô-gam dương.")),
+                    ("dataNote", Text("Số liệu giả định.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Gói A giá 48 nghìn đồng nặng 2 kg. Gói B giá 63 nghìn đồng nặng 3 kg. Mỗi kg của A đắt hơn B bao nhiêu nghìn đồng?")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Đơn giá A và B lần lượt là 24 và 21 nghìn đồng mỗi kg.")),
+                                    ("why", Text("Nhân đơn giá với khối lượng ban đầu sẽ thu lại giá gói.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Ta tính được $48\\div 2-63\\div 3=3$.")),
+                                    ("why", Text("Chia giá từng gói cho khối lượng rồi lấy đơn giá A trừ đơn giá B.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Kết quả là 3 nghìn đồng mỗi kg.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("48/2-63/3")),
+                                    ("expect", Text("3")),
+                                ]),
+                            ])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Gói A giá 30 nghìn đồng nặng 2 kg. Gói B giá 42 nghìn đồng nặng 3 kg. Mỗi kg của A đắt hơn B bao nhiêu nghìn đồng?")),
+                            ("answer", Text("Kết quả là 1 nghìn đồng mỗi kg.")),
+                            ("why", Text("Chia giá từng gói cho khối lượng rồi lấy đơn giá A trừ đơn giá B. Ta tính được $30\\div 2-42\\div 3=1$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("30/2-42/3")),
+                                    ("expect", Text("1")),
+                                ]),
+                            ])),
+                            ("stars", Int(1)),
+                            ("hints", List(&[
+                                Text("Chia giá từng gói cho khối lượng rồi lấy đơn giá A trừ đơn giá B."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(1)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Gói A giá 84 nghìn đồng nặng 3 kg. Gói B giá 125 nghìn đồng nặng 5 kg. Mỗi kg của A đắt hơn B bao nhiêu nghìn đồng?")),
+                            ("answer", Text("Kết quả là 3 nghìn đồng mỗi kg.")),
+                            ("why", Text("Chia giá từng gói cho khối lượng rồi lấy đơn giá A trừ đơn giá B. Ta tính được $84\\div 3-125\\div 5=3$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("84/3-125/5")),
+                                    ("expect", Text("3")),
+                                ]),
+                            ])),
+                            ("stars", Int(2)),
+                            ("hints", List(&[
+                                Text("Chia giá từng gói cho khối lượng rồi lấy đơn giá A trừ đơn giá B."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(3)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Gói A giá 135 nghìn đồng nặng 6 kg. Gói B giá 78 nghìn đồng nặng 4 kg. Mỗi kg của A đắt hơn B bao nhiêu nghìn đồng?")),
+                            ("answer", Text("Kết quả là 3 nghìn đồng mỗi kg.")),
+                            ("why", Text("Chia giá từng gói cho khối lượng rồi lấy đơn giá A trừ đơn giá B. Ta tính được $135\\div 6-78\\div 4=3$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("135/6-78/4")),
+                                    ("expect", Text("3")),
+                                ]),
+                            ])),
+                            ("stars", Int(3)),
+                            ("hints", List(&[
+                                Text("Chia giá từng gói cho khối lượng rồi lấy đơn giá A trừ đơn giá B."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(3)),
+                            ])),
+                        ]),
+                    ])),
+                ]),
+                Object(&[
+                    ("id", Text("so-du-quy")),
+                    ("title", Text("Số nguyên và thay đổi số dư")),
+                    ("titleEn", Text("Integers and balance changes")),
+                    ("summary", Text("Ghi thu là số dương và chi là số âm. Thay đổi ròng bằng tổng có dấu của các khoản này.")),
+                    ("dataNote", Text("Số liệu giả định.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Trong ngày quỹ thu 35 nghìn đồng và chi 50 nghìn đồng. Mức thay đổi có dấu là bao nhiêu nghìn đồng?")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Khoản chi được ghi là −50 nghìn đồng.")),
+                                    ("why", Text("Một khoản chi làm số dư giảm đúng bằng số tiền đã chi.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Ta tính được $35-50=-15$.")),
+                                    ("why", Text("Lấy tổng thu trừ tổng chi trong ngày.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Kết quả là -15 nghìn đồng.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("35-50")),
+                                    ("expect", Text("-15")),
+                                ]),
+                            ])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Trong ngày quỹ thu 80 nghìn đồng và chi 30 nghìn đồng. Mức thay đổi có dấu là bao nhiêu nghìn đồng?")),
+                            ("answer", Text("Kết quả là 50 nghìn đồng.")),
+                            ("why", Text("Lấy tổng thu trừ tổng chi trong ngày. Ta tính được $80-30=50$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("80-30")),
+                                    ("expect", Text("50")),
+                                ]),
+                            ])),
+                            ("stars", Int(1)),
+                            ("hints", List(&[
+                                Text("Lấy tổng thu trừ tổng chi trong ngày."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(50)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Trong ngày quỹ thu 45 nghìn đồng và chi 45 nghìn đồng. Mức thay đổi có dấu là bao nhiêu nghìn đồng?")),
+                            ("answer", Text("Kết quả là 0 nghìn đồng.")),
+                            ("why", Text("Lấy tổng thu trừ tổng chi trong ngày. Ta tính được $45-45=0$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("45-45")),
+                                    ("expect", Text("0")),
+                                ]),
+                            ])),
+                            ("stars", Int(2)),
+                            ("hints", List(&[
+                                Text("Lấy tổng thu trừ tổng chi trong ngày."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(0)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Trong ngày quỹ thu 67 nghìn đồng và chi 105 nghìn đồng. Mức thay đổi có dấu là bao nhiêu nghìn đồng?")),
+                            ("answer", Text("Kết quả là -38 nghìn đồng.")),
+                            ("why", Text("Lấy tổng thu trừ tổng chi trong ngày. Ta tính được $67-105=-38$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("67-105")),
+                                    ("expect", Text("-38")),
+                                ]),
+                            ])),
+                            ("stars", Int(3)),
+                            ("hints", List(&[
+                                Text("Lấy tổng thu trừ tổng chi trong ngày."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(-38)),
+                            ])),
+                        ]),
+                    ])),
+                ]),
+            ])),
+        ]),
     ])),
 ]);

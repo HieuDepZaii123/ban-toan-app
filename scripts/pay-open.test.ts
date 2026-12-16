@@ -14,7 +14,7 @@ const noFetch = (async () => {
 }) as typeof fetch;
 
 async function call(env: ReturnType<typeof payEnv>, path: string, body?: unknown): Promise<{ status: number; json: Record<string, unknown> }> {
-  const res = await handlePremium(new Request(`http://pay.local${path}`, body === undefined ? {} : { method: "POST", body: JSON.stringify(body) }), env);
+  const res = await handlePremium(new Request(`http://pay.local${path}`, body === undefined ? {} : { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }), env);
   return { status: res.status, json: (await res.json()) as Record<string, unknown> };
 }
 

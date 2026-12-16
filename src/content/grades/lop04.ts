@@ -779,6 +779,189 @@ export const lop04: GradeBook = {
         }
       ],
       "titleEn": "Averages and bar charts"
+    },
+    {
+      "id": "kinh-te-4",
+      "title": "Toán và kinh tế trong đời sống",
+      "titleEn": "Everyday maths and economics",
+      "lessons": [
+        {
+          "id": "chia-quy",
+          "title": "Chia quỹ lớp theo phân số",
+          "titleEn": "Dividing a class fund",
+          "summary": "Muốn dành một phần quỹ cho sách, chia quỹ thành các phần bằng nhau theo mẫu số rồi lấy số phần bằng tử số.",
+          "dataNote": "Số liệu giả định.",
+          "examples": [
+            {
+              "prompt": "Quỹ có 120 nghìn đồng. Chia đều thành 4 phần và dành 3 phần mua sách. Tiền sách là bao nhiêu nghìn đồng?",
+              "steps": [
+                {
+                  "claim": "Mỗi phần có 30 nghìn đồng.",
+                  "why": "Mẫu số cho biết số phần bằng nhau của cả quỹ. Tử số đếm số phần được chọn."
+                },
+                {
+                  "claim": "Ta tính được $120\\div 4\\times 3=90$.",
+                  "why": "Tìm giá trị một phần rồi nhân với số phần dành cho sách."
+                }
+              ],
+              "ket": "Kết quả là 90 nghìn đồng.",
+              "checks": [
+                {
+                  "expr": "120/4*3",
+                  "expect": "90"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Quỹ có 60 nghìn đồng. Chia đều thành 3 phần và dành 1 phần mua sách. Tiền sách là bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 20 nghìn đồng.",
+              "why": "Tìm giá trị một phần rồi nhân với số phần dành cho sách. Ta tính được $60\\div 3\\times 1=20$.",
+              "checks": [
+                {
+                  "expr": "60/3*1",
+                  "expect": "20"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Tìm giá trị một phần rồi nhân với số phần dành cho sách."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 20
+              }
+            },
+            {
+              "prompt": "Quỹ có 150 nghìn đồng. Chia đều thành 5 phần và dành 2 phần mua sách. Tiền sách là bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 60 nghìn đồng.",
+              "why": "Tìm giá trị một phần rồi nhân với số phần dành cho sách. Ta tính được $150\\div 5\\times 2=60$.",
+              "checks": [
+                {
+                  "expr": "150/5*2",
+                  "expect": "60"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Tìm giá trị một phần rồi nhân với số phần dành cho sách."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 60
+              }
+            },
+            {
+              "prompt": "Quỹ có 280 nghìn đồng. Chia đều thành 8 phần và dành 5 phần mua sách. Tiền sách là bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 175 nghìn đồng.",
+              "why": "Tìm giá trị một phần rồi nhân với số phần dành cho sách. Ta tính được $280\\div 8\\times 5=175$.",
+              "checks": [
+                {
+                  "expr": "280/8*5",
+                  "expect": "175"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Tìm giá trị một phần rồi nhân với số phần dành cho sách."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 175
+              }
+            }
+          ]
+        },
+        {
+          "id": "doanh-thu-quay",
+          "title": "Doanh thu quầy sách",
+          "titleEn": "Bookstall revenue",
+          "summary": "Doanh thu là số tiền thu được từ bán hàng trước khi trừ chi phí.",
+          "dataNote": "Số liệu giả định.",
+          "examples": [
+            {
+              "prompt": "Quầy bán 12 cuốn sách cùng giá 15 nghìn đồng mỗi cuốn. Doanh thu là bao nhiêu nghìn đồng?",
+              "steps": [
+                {
+                  "claim": "Giá mỗi cuốn là 15 nghìn đồng.",
+                  "why": "Khi giá không đổi, mỗi cuốn bán thêm làm doanh thu tăng đúng bằng giá một cuốn."
+                },
+                {
+                  "claim": "Ta tính được $12\\times 15=180$.",
+                  "why": "Nhân số cuốn đã bán với giá một cuốn."
+                }
+              ],
+              "ket": "Kết quả là 180 nghìn đồng.",
+              "checks": [
+                {
+                  "expr": "12*15",
+                  "expect": "180"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Quầy bán 10 cuốn sách cùng giá 18 nghìn đồng mỗi cuốn. Doanh thu là bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 180 nghìn đồng.",
+              "why": "Nhân số cuốn đã bán với giá một cuốn. Ta tính được $10\\times 18=180$.",
+              "checks": [
+                {
+                  "expr": "10*18",
+                  "expect": "180"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Nhân số cuốn đã bán với giá một cuốn."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 180
+              }
+            },
+            {
+              "prompt": "Quầy bán 25 cuốn sách cùng giá 16 nghìn đồng mỗi cuốn. Doanh thu là bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 400 nghìn đồng.",
+              "why": "Nhân số cuốn đã bán với giá một cuốn. Ta tính được $25\\times 16=400$.",
+              "checks": [
+                {
+                  "expr": "25*16",
+                  "expect": "400"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Nhân số cuốn đã bán với giá một cuốn."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 400
+              }
+            },
+            {
+              "prompt": "Quầy bán 36 cuốn sách cùng giá 24 nghìn đồng mỗi cuốn. Doanh thu là bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 864 nghìn đồng.",
+              "why": "Nhân số cuốn đã bán với giá một cuốn. Ta tính được $36\\times 24=864$.",
+              "checks": [
+                {
+                  "expr": "36*24",
+                  "expect": "864"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Nhân số cuốn đã bán với giá một cuốn."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 864
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 };

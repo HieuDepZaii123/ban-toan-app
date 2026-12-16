@@ -22,8 +22,12 @@ function inMath(text: string): string[] {
 function textProblems(text: string): string[] {
   const out: string[] = [];
   for (const math of inMath(text)) {
-    if ([...math].some((ch) => ch.charCodeAt(0) < 32)) out.push("control character inside $…$ (lost backslash?)");
+    const hasControl = [...math].some((char) => {
+      const code = char.codePointAt(0) ?? 0;
+      return code < 32 || code === 127;
+    });
     if (/(^|[^\\])(?:\\\\)*%/.test(math)) out.push("unescaped percent sign inside $…$");
+    if (hasControl) out.push("control character inside $…$ (lost backslash?)");
   }
   if (text.includes("$$")) out.push('doubled "$$"');
   if ((text.match(/\$/g) ?? []).length % 2 === 1) out.push("unbalanced $");

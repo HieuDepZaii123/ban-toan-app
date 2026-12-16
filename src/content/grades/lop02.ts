@@ -788,6 +788,189 @@ export const lop02: GradeBook = {
         }
       ],
       "titleEn": "Length of a broken line"
+    },
+    {
+      "id": "kinh-te-2",
+      "title": "Toán và kinh tế trong đời sống",
+      "titleEn": "Everyday maths and economics",
+      "lessons": [
+        {
+          "id": "tiet-kiem",
+          "title": "Tiết kiệm để mua sách",
+          "titleEn": "Saving for a book",
+          "summary": "Đặt mục tiêu rồi tính xem còn thiếu bao nhiêu. Các số tiền trong bài đều tính bằng nghìn đồng.",
+          "dataNote": "Số liệu giả định.",
+          "examples": [
+            {
+              "prompt": "Sách giá 35 nghìn đồng. Mai đã dành được 12 nghìn đồng. Mai cần thêm bao nhiêu nghìn đồng?",
+              "steps": [
+                {
+                  "claim": "Mai đã có 12 nghìn đồng.",
+                  "why": "Tiền đã có cộng với phần còn thiếu vừa bằng giá sách."
+                },
+                {
+                  "claim": "Ta tính được $35-12=23$.",
+                  "why": "Lấy giá sách trừ số tiền đã có."
+                }
+              ],
+              "ket": "Kết quả là 23 nghìn đồng.",
+              "checks": [
+                {
+                  "expr": "35-12",
+                  "expect": "23"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Sách giá 28 nghìn đồng. Mai đã dành được 15 nghìn đồng. Mai cần thêm bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 13 nghìn đồng.",
+              "why": "Lấy giá sách trừ số tiền đã có. Ta tính được $28-15=13$.",
+              "checks": [
+                {
+                  "expr": "28-15",
+                  "expect": "13"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Lấy giá sách trừ số tiền đã có."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 13
+              }
+            },
+            {
+              "prompt": "Sách giá 50 nghìn đồng. Mai đã dành được 26 nghìn đồng. Mai cần thêm bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 24 nghìn đồng.",
+              "why": "Lấy giá sách trừ số tiền đã có. Ta tính được $50-26=24$.",
+              "checks": [
+                {
+                  "expr": "50-26",
+                  "expect": "24"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Lấy giá sách trừ số tiền đã có."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 24
+              }
+            },
+            {
+              "prompt": "Sách giá 82 nghìn đồng. Mai đã dành được 47 nghìn đồng. Mai cần thêm bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 35 nghìn đồng.",
+              "why": "Lấy giá sách trừ số tiền đã có. Ta tính được $82-47=35$.",
+              "checks": [
+                {
+                  "expr": "82-47",
+                  "expect": "35"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Lấy giá sách trừ số tiền đã có."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 35
+              }
+            }
+          ]
+        },
+        {
+          "id": "gio-hang",
+          "title": "Giỏ hàng hai món",
+          "titleEn": "A two-item basket",
+          "summary": "Trước khi mua hàng, cộng giá từng món để biết cần mang bao nhiêu tiền.",
+          "dataNote": "Số liệu giả định.",
+          "examples": [
+            {
+              "prompt": "Một hộp bút giá 24 nghìn đồng và một quyển sổ giá 18 nghìn đồng. Mua cả hai hết bao nhiêu nghìn đồng?",
+              "steps": [
+                {
+                  "claim": "Cả hai giá đều tính bằng nghìn đồng.",
+                  "why": "Tổng tiền gồm giá của cả hai món khi không có phụ phí hay giảm giá."
+                },
+                {
+                  "claim": "Ta tính được $24+18=42$.",
+                  "why": "Cộng giá hộp bút với giá quyển sổ."
+                }
+              ],
+              "ket": "Kết quả là 42 nghìn đồng.",
+              "checks": [
+                {
+                  "expr": "24+18",
+                  "expect": "42"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Một hộp bút giá 12 nghìn đồng và một quyển sổ giá 15 nghìn đồng. Mua cả hai hết bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 27 nghìn đồng.",
+              "why": "Cộng giá hộp bút với giá quyển sổ. Ta tính được $12+15=27$.",
+              "checks": [
+                {
+                  "expr": "12+15",
+                  "expect": "27"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Cộng giá hộp bút với giá quyển sổ."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 27
+              }
+            },
+            {
+              "prompt": "Một hộp bút giá 35 nghìn đồng và một quyển sổ giá 27 nghìn đồng. Mua cả hai hết bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 62 nghìn đồng.",
+              "why": "Cộng giá hộp bút với giá quyển sổ. Ta tính được $35+27=62$.",
+              "checks": [
+                {
+                  "expr": "35+27",
+                  "expect": "62"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Cộng giá hộp bút với giá quyển sổ."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 62
+              }
+            },
+            {
+              "prompt": "Một hộp bút giá 46 nghìn đồng và một quyển sổ giá 49 nghìn đồng. Mua cả hai hết bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 95 nghìn đồng.",
+              "why": "Cộng giá hộp bút với giá quyển sổ. Ta tính được $46+49=95$.",
+              "checks": [
+                {
+                  "expr": "46+49",
+                  "expect": "95"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Cộng giá hộp bút với giá quyển sổ."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 95
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 };
