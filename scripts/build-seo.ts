@@ -515,6 +515,7 @@ for (const grade of GRADES) {
       title,
       description: `${lesson.summary} ${lesson.whyTrue ?? ""}`,
       body: details,
+      interactive: true,
       structuredData: [learningResource(title, path, lesson.summary, "Lesson", "en"), breadcrumbData(path, lesson.title)],
     });
   }
@@ -531,6 +532,7 @@ for (const topic of topics) {
   ).join("");
   addPage({
     path,
+    interactive: true,
     title: `${topic.titleEn} — Mathematics topic · Bàn Toán`,
     description: topic.blurbEn,
     body: `<article>${breadcrumb(path, topic.titleEn, true)}<h1>${escapeHtml(topic.titleEn)}</h1>${enParagraph(topic.blurbEn)}<section><h2>Overview</h2><h3>What it is</h3>${enParagraph(enPack.tongQuat.la)}<h3>What it is for</h3>${enParagraph(enPack.tongQuat.dungDe)}<h3>Where it connects</h3>${enParagraph(enPack.tongQuat.lienHe)}</section>${enPack.canBiet.length ? `<section><h2>Prerequisites</h2>${enList(enPack.canBiet)}</section>` : ""}${sections}<section><h2>Remember</h2>${enList(enPack.canNho, true)}</section>${enPack.lienQuan.length ? `<section><h2>Related topics</h2><ul>${enPack.lienQuan.map((item) => { const related = topics.find((candidate) => candidate.id === item.id); return `<li><a href="/en/t/${item.id}">${escapeHtml(related?.titleEn ?? item.id)}</a>: ${englishMath(item.vi)}</li>`; }).join("")}</ul></section>` : ""}<p><a href="${englishGradeIndex}">Mathematics by grade</a></p></article>`,

@@ -87,6 +87,9 @@ for (const href of locations) {
   const path = new URL(href).pathname;
   const page = doc(path === "/" ? "index.html" : path.replace(/^\//, "").replace(/\/$/, "") + "/index.html");
   assert.equal(page.querySelectorAll('link[rel="canonical"]').length, 1, href);
+  if (/^\/en\/(?:t\/[^/]+|kien-thuc\/\d+\/[^/]+)$/.test(path)) {
+    assert.ok(page.querySelector("#root") && page.querySelector('script[type="module"][src]'), href);
+  }
   assert.equal(page.querySelector('link[rel="canonical"]')?.getAttribute("href"), href);
   assert.ok(!/\bnoindex\b/i.test(page.querySelector('meta[name="robots"]')?.getAttribute("content") ?? ""), href);
   for (const alternate of page.querySelectorAll('link[rel="alternate"][hreflang]')) {
