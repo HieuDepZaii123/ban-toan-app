@@ -1,3 +1,6 @@
+import { wordMath } from "./wordMath.ts";
+import { schoolMath } from "./schoolMath.ts";
+import { appliedProblem } from "./applied.ts";
 import { studyCard } from "./studyCards.ts";
 import { checkedEquation, findEquation, verifiedNote } from "./facts.ts";
 import { replyLanguage, type TutorMode } from "./policy.ts";
@@ -61,6 +64,29 @@ export function tutorMath(messages: Turn[], language: unknown, mode: TutorMode, 
   const en = /\p{L}/u.test(problem.replace(/x|\\d?frac|\\cdot/gi, "")) ? replyLanguage(problem) === "en" : language === "en";
   const previous = messages.at(-2);
   const prior = previous?.role === "assistant" ? previous.content : "";
+  if (mode === "solve" || (mode === "hint" && (!activity || activity === "guide" || activity === "ask"))) {
+    const applied = appliedProblem(problem) ?? schoolMath(problem) ?? (arithmetic(problem, en) ? undefined : wordMath(problem));
+    if (applied) {
+      const fallback = mode === "solve" ? applied.full : next ? applied.cue : applied.hint;
+      return { note: "\nLocal word problem reference for this turn only. Respect the selected mode.\n" + fallback, fallback };
+    }
+    const attempt = /^([+−-]?\d{1,13}(?:[.,]\d{1,6})?)\s*(km|m|cm|l|lít|ml|hộp|viên|đồng|vnd|usd|boxes|tiles)?$/iu;
+    const guess = attempt.exec(last.trim());
+    if (mode === "hint" && prior && guess) {
+      const original = messages.slice(0,-2).reverse().find(m => m.role === "user" && !followup.test(m.content) && !attempt.test(m.content.trim()));
+      const task = original && appliedProblem(original.content);
+      if (task && task.value !== null) {
+        const unit = (s: string) => s.toLowerCase().replace("đồng","vnd").replace("lít","l");
+        const wrongUnit = guess[2] && unit(guess[2]) !== unit(task.unit);
+        const correct = Number(guess[1]!.replace(",",".").replace("−","-")) === task.value;
+        const feedback = wrongUnit
+          ? (task.en ? "Convert your answer to " : "Hãy đổi kết quả sang ") + task.unit + "."
+          : correct ? (task.en ? "Correct numerical value. Explain your calculation in " : "Giá trị đúng rồi. Hãy giải thích cách tính theo đơn vị ") + task.unit + "."
+          : (task.en ? "Check the calculation. " : "Kiểm tra lại phép tính. ") + task.cue;
+        return { note: "\nFeedback on the proposed final quantity only: " + feedback, fallback: feedback };
+      }
+    }
+  }
   if (mode === "hint" && (!activity || ["guide", "ask", "lesson", "practice"].includes(typeof activity === "string" ? activity : ""))) {
     const card = studyCard(last, prior, en, activity);
     if (card) return { note: "", fallback: card };
