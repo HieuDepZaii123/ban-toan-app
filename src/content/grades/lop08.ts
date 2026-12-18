@@ -124,7 +124,7 @@ export const lop08: GradeBook = {
                   "expect": "27"
                 }
               ],
-              "why": "Bình phương của hiệu đổi dấu các số hạng bậc lẻ. Kết quả trùng $3^3$."
+              "why": "Khi chuyển từ lập phương của tổng sang lập phương của hiệu, các hạng tử chứa lũy thừa lẻ của số thứ hai đổi dấu. Kết quả bằng $3^3$."
             },
             {
               "prompt": "Tính $3^3+1^3$ bằng $(3+1)(9-3+1)$.",
@@ -135,7 +135,7 @@ export const lop08: GradeBook = {
                   "expect": "28"
                 }
               ],
-              "why": "Tổng hai lập phương bằng tổng nhân với hiệu của hai bình phương và tích."
+              "why": "Tổng hai lập phương bằng tổng hai số nhân với phần còn lại sau khi lấy tổng hai bình phương trừ tích hai số."
             },
             {
               "prompt": "Tính $6^3-3^3$.",
@@ -378,7 +378,7 @@ export const lop08: GradeBook = {
         {
           "id": "ham-bac-nhat",
           "title": "Hàm số bậc nhất",
-          "summary": "Đồ thị của hàm số $y=ax+b$ với $a\\neq 0$ là một đường thẳng. Hệ số $a$ là hệ số góc: khi $x$ tăng $1$ thì $y$ tăng thêm $a$.",
+          "summary": "Đồ thị của hàm số $y=ax+b$ với $a\\neq 0$ là đường thẳng. Hệ số góc là $a$. Khi $x$ tăng $1$ đơn vị, độ biến thiên của $y$ bằng $a$.",
           "examples": [
             {
               "prompt": "Cho $y=2x+1$. Tính $y$ khi $x=3$, và độ tăng của $y$ khi $x$ tăng thêm $1$.",
@@ -547,7 +547,7 @@ export const lop08: GradeBook = {
                   "why": "Trừ 1 trước, sau đó so sánh với 0."
                 },
                 {
-                  "claim": "Ta tính được max(0, -2 ? 1) = 0.",
+                  "claim": "Ta tính được max(0, -2 − 1) = 0.",
                   "why": "Chọn số lớn hơn giữa 0 và hiệu vừa tính, hoặc 0 khi hai số bằng nhau."
                 }
               ],
@@ -564,7 +564,7 @@ export const lop08: GradeBook = {
             {
               "prompt": "Tính ReLU(x − 1) khi x = 3.",
               "answer": "Kết quả là 2.",
-              "why": "Chọn số lớn hơn giữa 0 và hiệu vừa tính, hoặc 0 khi hai số bằng nhau. Ta tính được max(0, 3 ? 1) = 2.",
+              "why": "Chọn số lớn hơn giữa 0 và hiệu vừa tính, hoặc 0 khi hai số bằng nhau. Ta tính được max(0, 3 − 1) = 2.",
               "checks": [
                 {
                   "expr": "Max(0,3-1)",
@@ -583,7 +583,7 @@ export const lop08: GradeBook = {
             {
               "prompt": "Tính ReLU(x − 1) khi x = 1.",
               "answer": "Kết quả là 0.",
-              "why": "Chọn số lớn hơn giữa 0 và hiệu vừa tính, hoặc 0 khi hai số bằng nhau. Ta tính được max(0, 1 ? 1) = 0.",
+              "why": "Chọn số lớn hơn giữa 0 và hiệu vừa tính, hoặc 0 khi hai số bằng nhau. Ta tính được max(0, 1 − 1) = 0.",
               "checks": [
                 {
                   "expr": "Max(0,1-1)",
@@ -602,7 +602,7 @@ export const lop08: GradeBook = {
             {
               "prompt": "Tính ReLU(x − 1) khi x = 9.",
               "answer": "Kết quả là 8.",
-              "why": "Chọn số lớn hơn giữa 0 và hiệu vừa tính, hoặc 0 khi hai số bằng nhau. Ta tính được max(0, 9 ? 1) = 8.",
+              "why": "Chọn số lớn hơn giữa 0 và hiệu vừa tính, hoặc 0 khi hai số bằng nhau. Ta tính được max(0, 9 − 1) = 8.",
               "checks": [
                 {
                   "expr": "Max(0,9-1)",
@@ -677,7 +677,7 @@ export const lop08: GradeBook = {
               "why": "Chia độ dài đoạn nhỏ cho đoạn lớn rồi rút gọn. Ước chung của $4$ và $10$ là $2$."
             },
             {
-              "prompt": "Trong tam giác $ABC$, đường thẳng song song với $BC$ cắt $AB$ và $AC$. Đường này chia mỗi cạnh kể từ đỉnh $A$ theo tỉ số $\\frac{1}{2}$, và $BC=18$. Đoạn nằm giữa hai giao điểm dài bao nhiêu?",
+              "prompt": "Trong tam giác $ABC$, một đường thẳng song song với $BC$ cắt $AB$ và $AC$. Trên mỗi cạnh, đoạn từ $A$ đến giao điểm dài bằng $\\frac{1}{2}$ độ dài cả cạnh. Biết $BC=18$, tính độ dài đoạn nối hai giao điểm.",
               "answer": "Đoạn đó dài $9$.",
               "checks": [
                 {
@@ -685,7 +685,7 @@ export const lop08: GradeBook = {
                   "expect": "9"
                 }
               ],
-              "why": "Định lí Thales cần điều kiện đường thẳng song song với cạnh thứ ba. Khi ấy đoạn chắn bằng nửa cạnh $BC$."
+              "why": "Đường thẳng song song với cạnh thứ ba nên ta áp dụng định lí Thales. Theo giả thiết, tỉ số đồng dạng là một phần hai nên đoạn chắn dài bằng nửa cạnh $BC$."
             }
           ],
           "titleEn": "Similarity ratio",

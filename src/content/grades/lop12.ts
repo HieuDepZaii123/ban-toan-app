@@ -14,7 +14,7 @@ export const lop12: GradeBook = {
         {
           "id": "cuc-tri",
           "title": "Tính đơn điệu và cực trị",
-          "summary": "Nếu $f$ có đạo hàm tại một điểm cực trị thì $f'(x)=0$ tại điểm đó. Đây là điều kiện cần. Điều kiện đủ là $f'$ đổi dấu khi đi qua điểm đó. Nếu $f'$ không đổi dấu thì điểm dừng không phải cực trị.",
+          "summary": "Nếu $f$ khả vi tại một điểm cực trị nằm trong khoảng xét thì $f'(x)=0$ tại đó. Đây là điều kiện cần. Nếu hàm khả vi trong lân cận và $f'$ đổi dấu khi qua điểm này thì có cực trị. Nếu $f'$ cùng dương hoặc cùng âm ở hai phía thì không có cực trị tại đó.",
           "examples": [
             {
               "prompt": "Xét $f(x)=-x^2+4x$. Tìm điểm cực trị và loại điểm dừng của $g(x)=x^3$.",
@@ -24,7 +24,7 @@ export const lop12: GradeBook = {
                   "why": "Hàm đa thức có đạo hàm mọi nơi. Điểm cực trị, nếu có, phải làm đạo hàm bằng $0$."
                 },
                 {
-                  "claim": "Đạo hàm $f'(1)$ bằng $2>0$ và $f'(3)$ bằng $-2<0$, nên $f'$ đổi từ dương sang âm. Điểm $x=2$ là điểm cực đại.",
+                  "claim": "Ta có $f'(1)$ bằng $2>0$ và $f'(3)$ bằng $-2<0$. Vì $f'$ là hàm bậc nhất có nghiệm 2 nên đạo hàm đổi từ dương sang âm tại đó. Hàm số đạt cực đại tại $x=2$.",
                   "why": "Đổi dấu của đạo hàm là điều kiện đủ. Với $g(x)=x^3$, $g'(0)=0$ nhưng $g'$ không đổi dấu, nên $x=0$ không phải cực trị."
                 }
               ],
@@ -99,7 +99,7 @@ export const lop12: GradeBook = {
         {
           "id": "gtln",
           "title": "Giá trị lớn nhất và giá trị nhỏ nhất trên một đoạn",
-          "summary": "Hàm liên tục trên đoạn $[a;b]$ đạt giá trị lớn nhất và giá trị nhỏ nhất. Nếu đạo hàm chỉ bằng $0$ tại những điểm trong đoạn, so sánh giá trị tại các điểm đó và tại hai đầu mút.",
+          "summary": "Hàm liên tục trên đoạn $[a;b]$ đạt giá trị lớn nhất và nhỏ nhất. Hãy so sánh giá trị ở hai đầu mút và tại các điểm bên trong mà đạo hàm bằng $0$ hoặc không tồn tại.",
           "examples": [
             {
               "prompt": "Tìm giá trị lớn nhất và giá trị nhỏ nhất của $f(x)=-x^2+4x$ trên $[0;3]$.",
@@ -187,7 +187,7 @@ export const lop12: GradeBook = {
                 },
                 {
                   "claim": "Khi $x\\to 1^+$, tử tiến tới $3$ và mẫu $x^2-1=(x-1)(x+1)$ tiến tới $0$ vì $x-1\\to 0^+$ còn $x+1\\to 2>0$. Vậy $\\lim_{x\\to 1^+}\\frac{2x^2+1}{x^2-1}=+\\infty$. Khi $x\\to 1^-$, mẫu tiến tới $0^-$, nên giới hạn bên trái bằng $-\\infty$.",
-                  "why": "Tử hữu hạn khác $0$ và mẫu tiến tới $0$ theo một phía thì thương ra vô cực về phía dấu của mẫu."
+                  "why": "Nếu tử tiến tới một số hữu hạn lớn hơn $0$ và mẫu tiến tới $0$ từ một phía, thương tiến tới vô cực cùng dấu với mẫu."
                 },
                 {
                   "claim": "Khi $x\\to -1^-$, nhân tử $x+1\\to 0^-$ và $x-1\\to -2$, mẫu tiến tới $0^+$, tử tiến tới $3$, nên giới hạn bên trái bằng $+\\infty$. Khi $x\\to -1^+$, mẫu tiến tới $0^-$, nên giới hạn bên phải bằng $-\\infty$.",
@@ -556,7 +556,7 @@ export const lop12: GradeBook = {
         {
           "id": "the-tich-tp",
           "title": "Ứng dụng tích phân: thể tích",
-          "summary": "Khối tròn xoay sinh bởi hình phẳng $0\\le y\\le f(x)$, $a\\le x\\le b$, khi quay quanh trục hoành, có thể tích $\\pi\\int_a^b \\bigl(f(x)\\bigr)^2\\,\\mathrm{d}x$ nếu $f$ liên tục.",
+          "summary": "Khi quay miền $0\\le y\\le f(x)$, $a\\le x\\le b$ quanh trục hoành, thể tích khối tròn xoay là $\\pi\\int_a^b \\bigl(f(x)\\bigr)^2\\,\\mathrm{d}x$ nếu $f$ liên tục và không âm trên đoạn đang xét.",
           "examples": [
             {
               "prompt": "Hình $0\\le y\\le x$ trên $[0;1]$ quay quanh trục hoành. Tính thể tích khối tròn xoay.",
@@ -741,7 +741,7 @@ export const lop12: GradeBook = {
               "why": "Điểm thuộc mặt phẳng khi và chỉ khi thỏa phương trình."
             },
             {
-              "prompt": "Pháp tuyến của $2x-y+z+1=0$ có tọa độ nào? Vectơ $(1;2;0)$ có nằm trong mặt phẳng theo hướng vuông góc với pháp tuyến đó không?",
+              "prompt": "Nêu tọa độ một vectơ pháp tuyến của mặt phẳng $2x-y+z+1=0$. Vectơ $(1;2;0)$ có vuông góc với pháp tuyến đó và do đó có phương song song với mặt phẳng không?",
               "answer": "Một pháp tuyến là $(2;-1;1)$, và vectơ $(1;2;0)$ vuông góc với pháp tuyến này.",
               "checks": [
                 {
@@ -1172,25 +1172,25 @@ export const lop12: GradeBook = {
         {
           "id": "z-test",
           "title": "Kiểm định z",
-          "summary": "Với mẫu ngẫu nhiên độc lập và độ lệch chuẩn tổng thể $\\sigma>0$ đã biết, dùng $z=\\frac{\\bar x-\\mu_0}{\\sigma/\\sqrt n}$ để kiểm định $H_0$ cho rằng $\\mu=\\mu_0$. Khi tổng thể có phân phối chuẩn, kiểm định hai phía ở mức $\\alpha=5\\%$ có ngưỡng xấp xỉ $\\pm 1{,}96$.",
+          "summary": "Kiểm định $z$ so sánh trung bình mẫu với một giá trị giả định $\\mu_0$ khi đã biết độ lệch chuẩn tổng thể $\\sigma$, hoặc khi mẫu lớn. Thống kê là $z=\\frac{\\bar x-\\mu_0}{\\sigma/\\sqrt n}$. Với mức ý nghĩa $\\alpha=5\\%$ hai phía, ngưỡng là $1,96$.",
           "examples": [
             {
-              "prompt": "Lấy mẫu ngẫu nhiên gồm $36$ quan sát độc lập từ tổng thể chuẩn có $\\sigma=1$. Biết $\\bar x=7{,}5$, hãy kiểm định $H_0$ cho rằng $\\mu=8$ so với $H_1$ cho rằng $\\mu\\ne 8$ ở mức $5\\%$.",
+              "prompt": "Mẫu $n=36$ có trung bình $\\bar x=7,5$. Giả thuyết $H_0$: $\\mu_0=8$ và $\\sigma=1$. Kiểm định ở mức $5\\%$.",
               "steps": [
                 {
                   "claim": "Sai số chuẩn bằng $\\sigma/\\sqrt n=1/6$.",
                   "why": "Sai số chuẩn đo độ dao động của trung bình mẫu, nhỏ hơn độ lệch chuẩn của từng quan sát."
                 },
                 {
-                  "claim": "Thống kê $z=(7{,}5-8)/(1/6)=-3$.",
-                  "why": "Tử số là độ lệch có dấu giữa trung bình mẫu và giá trị giả định. Mẫu số là sai số chuẩn."
+                  "claim": "Thống kê $z=(7,5-8)/(1/6)=-3$.",
+                  "why": "Tử là khoảng cách từ trung bình mẫu tới giá trị giả định, mẫu là sai số chuẩn."
                 },
                 {
                   "claim": "Vì $|z|=3>1,96$ nên bác bỏ $H_0$ ở mức $5\\%$.",
-                  "why": "Chia mức ý nghĩa $5\\%$ đều cho hai đuôi, mỗi đuôi $2{,}5\\%$. Giá trị $|z|$ vượt ngưỡng xấp xỉ $1{,}96$."
+                  "why": "Ngưỡng hai phía $1,96$ ứng với $5\\%$. Giá trị tuyệt đối vượt ngưỡng thì kết luận có khác biệt."
                 }
               ],
-              "ket": "Ở mức ý nghĩa $5\\%$, có đủ bằng chứng để kết luận trung bình tổng thể khác $8$.",
+              "ket": "Trung bình khác $8$ ở mức ý nghĩa $5\\%$.",
               "checks": [
                 {
                   "expr": "(Rational(15,2)-8)/(1/sqrt(36))",
@@ -1223,7 +1223,7 @@ export const lop12: GradeBook = {
               "why": "Chia độ lệch chuẩn cho căn bậc hai của cỡ mẫu, tức chia $10$ cho $10$."
             },
             {
-              "prompt": "Mẫu $n=64$ có $\\bar x=48$, $\\mu_0=50$ và $\\sigma=8$. Tính $z$ và cho biết có bác bỏ $H_0$ trong kiểm định hai phía ở mức $5\\%$ không.",
+              "prompt": "Mẫu $n=64$ có $\\bar x=48$, $\\mu_0=50$ và $\\sigma=8$. Tính $z$ và cho biết có bác bỏ $H_0$ ở mức $5\\%$ không.",
               "answer": "Ta có $z=-2$ nên bác bỏ $H_0$ vì $|z|>1,96$.",
               "checks": [
                 {
@@ -1242,8 +1242,8 @@ export const lop12: GradeBook = {
           "titleEn": "The z-test",
           "figure": undefined,
           "topicId": "thong-ke",
-          "whyTrue": "Khi $H_0$ đúng và tổng thể chuẩn, thống kê $z$ có phân phối chuẩn tắc. Với tổng thể không chuẩn có phương sai hữu hạn, có thể dùng xấp xỉ chuẩn nếu mẫu độc lập, cùng phân phối và đủ lớn.",
-          "pitfalls": "Kiểm định hai phía dành $\\alpha/2$ cho mỗi đuôi. Nếu chưa biết $\\sigma$ và lấy mẫu ngẫu nhiên độc lập từ tổng thể chuẩn, dùng kiểm định $t$ với $n-1$ bậc tự do khi $n>1$ và độ lệch chuẩn mẫu dương.",
+          "whyTrue": "Trung bình mẫu dao động quanh trung bình tổng thể theo phân phối chuẩn khi mẫu lớn. Chia khoảng lệch cho sai số chuẩn thì được một đại lượng so sánh được với ngưỡng chuẩn.",
+          "pitfalls": "Dùng kiểm định $z$ khi chưa biết $\\sigma$ và mẫu nhỏ, hoặc quên nhân đôi mức ý nghĩa khi kiểm định hai phía. Trường hợp đó phải dùng kiểm định $t$.",
           "dataNote": undefined,
           "widget": undefined
         },
@@ -1428,7 +1428,7 @@ export const lop12: GradeBook = {
           "summary": "Nếu $P(B)>0$ thì $P(A\\mid B)=\\frac{P(A\\cap B)}{P(B)}$. Mẫu là xác suất của điều kiện, không phải xác suất của toàn bộ không gian mẫu.",
           "examples": [
             {
-              "prompt": "Gieo hai xúc xắc phân biệt. Biết tổng bằng $8$, tính xác suất có một mặt bằng $6$.",
+              "prompt": "Gieo độc lập hai xúc xắc cân đối, phân biệt được. Biết tổng bằng $8$, tính xác suất có một mặt bằng $6$.",
               "steps": [
                 {
                   "claim": "Các kết quả tổng $8$ là $(2;6)$, $(3;5)$, $(4;4)$, $(5;3)$ và $(6;2)$, có $5$ kết quả.",
@@ -1461,7 +1461,7 @@ export const lop12: GradeBook = {
               "why": "Chia xác suất giao cho xác suất của điều kiện, và mẫu khác $0$."
             },
             {
-              "prompt": "Trong các kết quả tổng $8$ là $(3;5)$, $(4;4)$ và $(5;3)$, mỗi kết quả có tổng bằng bao nhiêu?",
+              "prompt": "Trong các cặp có tổng $8$, xét ba cặp $(3;5)$, $(4;4)$ và $(5;3)$. Kiểm tra tổng của mỗi cặp.",
               "answer": "Mỗi kết quả có tổng bằng $8$, và đây là ba kết quả không có mặt $6$.",
               "checks": [
                 {
@@ -1618,7 +1618,7 @@ export const lop12: GradeBook = {
               "why": "Tích này là tử của công thức Bayes trước khi chia cho $P(A)$."
             },
             {
-              "prompt": "Nếu $P(A\\mid B)=P(A)$ và $P(B)>0$, công thức Bayes cho $P(B\\mid A)$ bằng gì?",
+              "prompt": "Nếu $P(A\\mid B)=P(A)$, $P(B)>0$ và xác suất của A cũng dương, công thức Bayes cho $P(B\\mid A)$ bằng bao nhiêu?",
               "answer": "Kết quả bằng $P(B)$.",
               "checks": [
                 {
@@ -1626,7 +1626,7 @@ export const lop12: GradeBook = {
                   "expect": "Rational(2,5)"
                 }
               ],
-              "why": "Khi xác suất có điều kiện trùng xác suất không điều kiện, Bayes trả lại đúng $P(B)$."
+              "why": "Khi cả hai biến cố đều có xác suất dương và biết B không làm thay đổi xác suất của A, công thức Bayes cho kết quả $P(B)$."
             }
           ],
           "titleEn": "Bayes' formula",
