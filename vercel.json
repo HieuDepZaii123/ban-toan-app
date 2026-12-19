@@ -16,6 +16,8 @@
   "rewrites": [
     { "source": "/dai-hoc", "destination": "/dai-hoc/index.html" },
     { "source": "/en/dai-hoc", "destination": "/en/dai-hoc/index.html" },
+    { "source": "/dai-hoc/:id", "destination": "/dai-hoc/:id/index.html" },
+    { "source": "/en/dai-hoc/:id", "destination": "/en/dai-hoc/:id/index.html" },
     { "source": "/en/khoa-hoc", "destination": "/en/khoa-hoc/index.html" },
     { "source": "/en/khoa-hoc/:id", "destination": "/en/khoa-hoc/:id/index.html" },
     { "source": "/nang-cap", "destination": "/index.html" },
