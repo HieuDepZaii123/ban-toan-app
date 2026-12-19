@@ -32,7 +32,19 @@ for (const [page, path, lang] of [[home, "/", "vi"], [english, "/en", "en"], [se
   assert.equal(page.querySelector('link[rel="apple-touch-icon"]')?.getAttribute("href"), "/icon-180.png");
   for (const data of page.querySelectorAll('script[type="application/ld+json"]')) JSON.parse(data.textContent ?? "");
 }
+const notFound = doc("404.html");
+assert.equal(notFound.querySelector('link[rel="icon"]')?.getAttribute("href"), "/favicon.svg");
+assert.equal(notFound.querySelector('main img')?.getAttribute("src"), "/favicon.svg");
+assert.equal(english.querySelector('header a[href="/en"] img')?.getAttribute("src"), "/favicon.svg");
+assert.equal(english.querySelector('meta[property="og:locale"]')?.getAttribute("content"), "en_US");
+const logoUrl = new URL("/icon-512.png", site).href;
 for (const page of [home, english]) {
+  const organization = [...page.querySelectorAll('script[type="application/ld+json"]')]
+    .map(script => JSON.parse(script.textContent ?? ""))
+    .find(item => item["@type"] === "EducationalOrganization");
+  assert.equal(organization?.logo, logoUrl);
+  assert.equal(page.querySelector('meta[property="og:image"]')?.getAttribute("content"), logoUrl);
+  assert.equal(page.querySelector('meta[name="twitter:image"]')?.getAttribute("content"), logoUrl);
   assert.equal(page.querySelector('link[hreflang="vi"]')?.getAttribute("href"), site.href);
   assert.equal(page.querySelector('link[hreflang="en"]')?.getAttribute("href"), new URL("/en", site).href);
 }
@@ -105,6 +117,17 @@ const escaped = new JSDOM(`<head>${renderSeoHead({ title: '<script>alert("x")</s
 assert.equal(escaped.querySelector("title")?.textContent, '<script>alert("x")</script>');
 assert.equal(escaped.querySelector("script"), null);
 const artwork = read("favicon.svg");
+const ico = readFileSync(new URL("../dist/favicon.ico", import.meta.url));
+assert.equal(ico.readUInt16LE(2), 1);
+assert.equal(ico.readUInt16LE(4), 3);
+for (const [index, size] of [16, 32, 48].entries()) {
+  const entry = 6 + index * 16;
+  assert.equal(ico[entry], size);
+  assert.equal(ico[entry + 1], size);
+  const offset = ico.readUInt32LE(entry + 12);
+  const bytes = ico.readUInt32LE(entry + 8);
+  assert.deepEqual(ico.subarray(offset, offset + bytes), new Resvg(artwork, { fitTo: { mode: "width", value: size } }).render().asPng());
+}
 for (const size of [180, 192, 512]) {
   const png = readFileSync(new URL(`../dist/icon-${size}.png`, import.meta.url));
   assert.deepEqual(png, new Resvg(artwork, { fitTo: { mode: "width", value: size } }).render().asPng(), "Run icons:build after editing the logo");

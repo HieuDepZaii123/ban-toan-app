@@ -87,6 +87,7 @@ Chép `.env.example` thành `.env` rồi điền. Mọi biến đều có ghi ch
 - **Thanh toán:** MoMo, ngân hàng nhận tiền, webhook Casso/SePay, ví crypto, `ADMIN_TOKEN`, hoa hồng giới thiệu. Xem `docs/THANH-TOAN.md`.
 - **Trợ lý:** AI Gateway hoặc OpenAI, các nhà cung cấp LLM miễn phí kèm thứ tự dự phòng, giới hạn lượt mỗi ngày. Xem `docs/TRO-LY.md`.
 - **Phía trình duyệt** (`VITE_*`, lộ ra trong bundle nên không để bí mật ở đây): `VITE_SUPPORT_EMAIL` (email hiện trên trang chính sách), `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`.
+  Trên Vercel, để trống cả hai biến VITE_SUPABASE_* để dùng NEXT_PUBLIC_SUPABASE_URL và NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY (hoặc NEXT_PUBLIC_SUPABASE_ANON_KEY) do tích hợp cung cấp. Khi thiếu một phần cấu hình, bài luyện chỉ lưu trên thiết bị.
 
 ## Máy chủ (API)
 
