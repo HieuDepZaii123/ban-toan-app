@@ -3,9 +3,9 @@ import hosting from "./vercel.json" with { type: "json" };
 import { defineConfig, type Plugin } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 import { payApi } from "./server/pay/vitePlugin.ts";
-import { optionalAssets } from "./scripts/offlineAssets.ts";
+import { optionalAssets } from "./scripts/build/offlineAssets.ts";
 import { vendorData } from "./scripts/vendorData.ts";
-import { offlineShell } from "./scripts/offlineShell.ts";
+import { offlineShell } from "./scripts/build/offlineShell.ts";
 import { renderSeoHead, resolveSeoSiteUrl, SITE_DESCRIPTION, SITE_TITLE } from "./scripts/seo-meta.ts";
 
 function seoBase(): Plugin {

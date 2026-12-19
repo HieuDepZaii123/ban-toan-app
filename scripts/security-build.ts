@@ -1,5 +1,5 @@
 /** Offline build guard. No requests and no credential text in failure messages. */
-import { checkDocument } from "./scriptPolicy.ts";
+import { checkDocument } from "./build/scriptPolicy.ts";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 

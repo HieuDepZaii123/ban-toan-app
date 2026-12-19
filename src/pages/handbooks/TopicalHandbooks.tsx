@@ -1,14 +1,14 @@
 import { useEffect, useState, type CSSProperties } from "react";
-import type { Book, Page } from "../content/handbooks/types.ts";
-import { loaders } from "../content/handbooks/load.ts";
-import { handbooks, type HandbookHit } from "../content/handbookIndex.ts";
-import { A } from "../lib/route.tsx";
-import { BookLanguage } from "./handbooks/BookLanguage.tsx";
-import { translatedBook, t, useEdition } from "./handbooks/language.ts";
-import { MathText } from "../ui/MathText.tsx";
-import { PageFrame } from "../ui/PageFrame.tsx";
-import { shelfText } from "./handbooks/shelf.ts";
-import { InteractiveFigure, StaticFigure } from "./handbooks/figures.tsx";
+import type { Book, Page } from "../../content/handbooks/types.ts";
+import { loaders } from "../../content/handbooks/load.ts";
+import { handbooks, type HandbookHit } from "../../content/handbookIndex.ts";
+import { A } from "../../lib/route.tsx";
+import { BookLanguage } from "./BookLanguage.tsx";
+import { translatedBook, t, useEdition } from "./language.ts";
+import { MathText } from "../../ui/MathText.tsx";
+import { PageFrame } from "../../ui/PageFrame.tsx";
+import { shelfText } from "./shelf.ts";
+import { InteractiveFigure, StaticFigure } from "./figures.tsx";
 import "./topicalHandbooks.css";
 
 const href = (slug: string, page = 0) =>

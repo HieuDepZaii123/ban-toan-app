@@ -1,11 +1,13 @@
 # Cấu trúc thư mục Bàn Toán
 
-Kho ứng dụng nằm trong `repo/`; chạy lệnh npm tại thư mục này.
+Chạy các lệnh npm từ thư mục gốc chứa `package.json`.
 
-## Mã nguồn ứng dụng (`repo/src/`)
+## Mã nguồn ứng dụng (`src/`)
 
-- `src/pages/`: route/page React, gồm trang chủ riêng `src/home/`, tìm kiếm, chấm bài, phụ huynh, kiến thức, thi luyện.
-- `src/content/`: nội dung toán, dữ liệu theo lớp (`grades/`), kho kiến thức (`knowledge/`), đạng bài (`dang/`), đề biến đổi (`vary/`), phương pháp.
+- `src/pages/`: các trang React theo route. Trang chủ nằm trong `src/home/`.
+- `src/pages/handbooks/`: giao diện sổ tay, hình minh họa, CSS và kiểm thử. Nội dung chuyên đề nằm trong `src/content/handbooks/`.
+- `src/content/about/`: câu chuyện, điểm khác biệt và câu hỏi thường gặp dùng chung cho trang Giới thiệu và bản HTML do `scripts/build-seo.ts` tạo.
+- `src/content/`: nội dung toán, dữ liệu theo lớp (`grades/`), kho kiến thức (`knowledge/`), dạng bài (`dang/`), đề biến đổi (`vary/`), phương pháp.
 - `src/lib/`: tiện ích dùng chung, router, tìm kiếm, lưu trữ, định dạng.
 - `src/ui/`: component hiển thị dùng lại, header/nav, CSS không tách component.
 - `src/topic/`, `src/grades/`, `src/science/`, `src/methods/`: logic và component theo khu vực.
@@ -19,6 +21,9 @@ Kho ứng dụng nằm trong `repo/`; chạy lệnh npm tại thư mục này.
 - `api/`: wrapper Vercel gọi code trong `server/`.
 - `public/`: file tĩnh phục vụ nguyên trạng, không sửa file generated.
 - `scripts/`: build, sync generated file, kiểm tra số học/nội dung, test script.
+- `scripts/build/`: các hàm hỗ trợ Vite, chế độ ngoại tuyến và chính sách bảo mật script. Các lệnh build và test chạy từ `scripts/`.
+- `scripts/tutor/`: bộ đánh giá gia sư và dữ liệu câu hỏi. Ví dụ: `node --import tsx scripts/tutor/tutor100-edges.mjs`.
+- `content-rust/`: nguồn Rust và công cụ tạo nội dung. Đối chiếu bằng `npm run content:check`.
 - `docs/`: tài liệu vận hành và cấu trúc.
 - `vendor/`: dữ liệu bên thứ ba kèm nguồn/license.
 - `.github/`: CI. `.claude/`: skills/editor config của repo, không phải app code.
