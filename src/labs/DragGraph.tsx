@@ -7,7 +7,7 @@ export function DragGraph({ dragging, onPointerDown, onDrag, ...graph }: Compone
   onPointerDown: PointerEventHandler<HTMLDivElement>;
   onDrag: PointerEventHandler<HTMLDivElement>;
 }) {
-  const stop = () => { dragging.current = false; };
+  const stop = () => { const ref = dragging; ref.current = false; };
   return <div className="graph-wrap" onPointerDown={onPointerDown}
     onPointerMove={event => { if (dragging.current) onDrag(event); }}
     onPointerUp={stop} onPointerCancel={stop}>

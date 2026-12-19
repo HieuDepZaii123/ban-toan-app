@@ -12,6 +12,8 @@ import { MathText } from "../ui/MathText.tsx";
 import { SiteHeader } from "../ui/SiteHeader.tsx";
 import { SiteFooter } from "../ui/SiteFooter.tsx";
 import { useLang } from "../ui/useLang.ts";
+import { Recall } from "../study/Recall.tsx";
+import { TopicHandbookLinks } from "../pages/TopicalHandbooks.tsx";
 import { captionFor } from "../motion/captions.ts";
 import { Motion } from "../motion/Motion.tsx";
 import { Notebook } from "./Notebook.tsx";
@@ -22,7 +24,10 @@ import { FocusBar } from "./FocusBar.tsx";
 import { KnowledgeRead } from "./KnowledgeRead.tsx";
 import { LectureVideos } from "./LectureVideos.tsx";
 import { SangTao } from "./SangTao.tsx";
+import { titleFor, topicSimulations } from "../simulations/catalog.ts";
+import "../simulations/links.css";
 
+const SimulationDesk = lazy(() => import("../simulations/SimulationDesk.tsx"));
 const FromZero = lazy(() => import("./zero/FromZero.tsx"));
 const Research = lazy(() => import("./Research.tsx").then((mod) => ({ default: mod.Research })));
 
@@ -63,7 +68,7 @@ const labs: Partial<Record<CardId, ComponentType>> = {
 };
 
 function isCardId(id: string): id is CardId {
-  return Object.prototype.hasOwnProperty.call(labs, id);
+  return Object.hasOwn(topicSimulations, id);
 }
 
 export function TopicDesk({ id }: { id: string }) {
@@ -71,7 +76,7 @@ export function TopicDesk({ id }: { id: string }) {
   const lang = useLang();
   const { search, go } = useRoute();
   const tabParam = new URLSearchParams(search).get("tab");
-  const tab = tabParam === "lam" || tabParam === "so" || tabParam === "nc" ? tabParam : "hoc";
+  const tab = tabParam === "lam" || tabParam === "so" || tabParam === "nc" || tabParam === "mo-phong" ? tabParam : "hoc";
   const [pack, setPack] = useState<Loaded | null>(null);
   const [focus, setFocus] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -102,12 +107,14 @@ export function TopicDesk({ id }: { id: string }) {
       document.title = "Bàn Toán";
       return;
     }
-    document.title = `${lang === "en" ? topic.titleEn : topic.title} · Bàn Toán`;
-  }, [topic, lang]);
+    const title = tab === "mo-phong" && isCardId(topic.id)
+      ? titleFor(topic.id, lang) : lang === "en" ? topic.titleEn : topic.title;
+    document.title = `${title} · Bàn Toán`;
+  }, [topic, lang, tab]);
 
   const ready = pack?.id === topic?.id ? pack : null;
   const lesson = ready?.lesson ?? null;
-  const questions = ready?.questions ?? [];
+  const questions = useMemo(() => ready?.questions ?? [], [ready]);
   const vary = ready?.vary ?? [];
   const terms = useMemo(() => searchTerms(searchQuery), [searchQuery]);
   const matches = useMemo(
@@ -139,37 +146,37 @@ export function TopicDesk({ id }: { id: string }) {
               <h1>{lang === "en" ? topic.titleEn : topic.title}</h1>
               <span>{streamName(topic.stream, lang)} · {topic.grade === "university" ? t(lang, "Đại học", "University") : `${t(lang, "Lớp", "Grade")} ${topic.grade}`}</span>
             </div>
-            <nav className="tabs" aria-label={t(lang, "Việc trên tờ", "Work on this sheet")}>
-              {(["hoc", "lam", "so", "nc"] as const).map((item) => (
-                <a
+            <nav className="tabs with-sim" aria-label={t(lang, "Việc trên tờ", "Work on this sheet")}>
+              {(["hoc", "mo-phong", "lam", "so", "nc"] as const).map((item) => (
+                <A
                   key={item}
                   aria-current={tab === item ? "page" : undefined}
                   className="tab"
                   href={`/t/${topic.id}?tab=${item}`}
-                  onClick={(event) => {
-                    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-                    event.preventDefault();
-                    go(`/t/${topic.id}?tab=${item}`);
-                  }}
                 >
-                  {item === "hoc"
+                  {item === "mo-phong" ? t(lang, "Mô phỏng", "Simulate") : item === "hoc"
                     ? t(lang, "Học", "Study")
                     : item === "lam"
                       ? t(lang, "Làm", "Practice")
                       : item === "so"
                         ? t(lang, "Sổ", "Notebook")
                         : t(lang, "Nghiên cứu", "Research")}
-                </a>
+                </A>
               ))}
             </nav>
-            <button type="button" className="text-btn topic-focus" onClick={() => { setFocus(true); go(`/t/${topic.id}?tab=hoc`); }}>
+            <button type="button" className="text-btn topic-focus" onClick={() => { setFocus(true); if (tab !== "mo-phong") go(`/t/${topic.id}?tab=hoc`); }}>
               {t(lang, "Tập trung", "Focus")}
             </button>
           </div>
         }
       />
       <main id="content">
-        <DailyGoal />
+        {tab === "mo-phong" && isCardId(topic.id) ? (
+          <Suspense fallback={<p className="loading">{t(lang, "Đang mở mô phỏng…", "Opening simulation…")}</p>}>
+            <SimulationDesk id={topic.id}/>
+          </Suspense>
+        ) : <DailyGoal />}
+        {tab === "hoc" ? <TopicHandbookLinks topic={topic.id} /> : null}
         {tab === "hoc" ? (
           <div className="hoc">
             <Motion id={topic.id} variant="stage" label={captionFor(topic.id, lang === "en")} />
@@ -177,7 +184,12 @@ export function TopicDesk({ id }: { id: string }) {
               {!ready ? (
                 <p className="loading">{t(lang, "Đang mở tờ…", "Opening this sheet…")}</p>
               ) : lesson ? (
-                <LessonRead key={topic.id} lesson={lesson} />
+                <>
+                  <Recall key={`recall-${topic.id}`} path={`/t/${topic.id}`} title={topic.title} titleEn={topic.titleEn}
+                    answer={lesson.exam.find(bit => bit.k === "dinh")?.[lang] ?? lesson.basic[0]?.[lang] ?? (lang === "en" ? topic.blurbEn : topic.blurb)}
+                    trap={lang === "en" ? topic.trapEn : topic.trap} />
+                  <LessonRead key={topic.id} lesson={lesson} />
+                </>
               ) : (
                 <>
                   <p>{lang === "en" ? topic.blurbEn : topic.blurb}</p>
@@ -194,12 +206,11 @@ export function TopicDesk({ id }: { id: string }) {
               <Suspense fallback={<div className="graph-wrap skeleton" aria-hidden="true" />}>
                 <Lab />
               </Suspense>
-            ) : (
-              <div className="stub-stage" role="note">
-                <b>{t(lang, "Chưa có hình kéo", "No interactive figure yet")}</b>
-                <p>{lang === "en" ? topic.soonEn : topic.soon}</p>
-              </div>
-            )}
+            ) : isCardId(topic.id) ? (
+              <Suspense fallback={<div className="graph-wrap skeleton" aria-hidden="true" />}>
+                <SimulationDesk id={topic.id} embedded/>
+              </Suspense>
+            ) : null}
             <Guide topic={topic} />
           </div>
         ) : null}

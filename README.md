@@ -31,7 +31,7 @@ Menu chia năm nhóm, đúng như `src/ui/navLinks.ts`.
 
 **Công cụ**
 - **Soạn tài liệu** (`/soan-tai-lieu`): soạn đề hoặc phiếu học, xuất PDF/Word.
-- **Xưởng hình** (`/xuong-hinh`): dựng hình phẳng, xoay khối không gian, luyện đề hình.
+- **Xưởng hình** (`/xuong-hinh`): dựng hình phẳng, ghép hình và chứng minh, khảo sát khối và luyện định lý. Xem [hướng dẫn Xưởng Hình](docs/XUONG-HINH.md).
 - **Máy tính** (`/may-tinh`).
 - **Nhạc học bài**: thanh nhạc nền tự host. Tệp nằm ở `public/study-media/`, danh sách ở `src/study/catalog.ts`.
 - **Trợ lý**: chỉ trả lời câu hỏi toán, có giới hạn lượt mỗi ngày. Xem `docs/TRO-LY.md`.

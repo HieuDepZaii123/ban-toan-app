@@ -10,7 +10,7 @@ import {
   searchSite,
   type SearchResult,
 } from "../lib/search.ts";
-import { t } from "../lib/text.ts";
+import { uiText as t, useInterfaceLanguage } from "./interfaceLanguage.ts";
 import { useLang } from "./useLang.ts";
 
 function typing(target: EventTarget | null): boolean {
@@ -22,12 +22,17 @@ function typing(target: EventTarget | null): boolean {
 /** Tìm nhanh trên mọi trang: mở bằng nút Tìm, dấu / hoặc Ctrl/⌘+K. */
 export function QuickSearch() {
   const lang = useLang();
+  const ui = useInterfaceLanguage();
   const { go } = useRoute();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const [results, setResults] = useState<SearchResult[]>([]);
   const [active, setActive] = useState(0);
-  const [loading, setLoading] = useState(false);
+  const [found, setFound] = useState<{ key: string; rows: SearchResult[] }>({ key: "", rows: [] });
+  const trimmed = query.trim();
+  const foundKey = `${lang}:${trimmed}`;
+  // Results and the loading flag are derived from the response that matches the current query.
+  const results = found.key === foundKey ? found.rows : [];
+  const loading = open && trimmed !== "" && found.key !== foundKey;
   const opener = useRef<HTMLButtonElement>(null);
   const input = useRef<HTMLInputElement>(null);
 
@@ -67,28 +72,25 @@ export function QuickSearch() {
   }, [open, close]);
 
   useEffect(() => {
-    if (!open || !query.trim()) return;
+    if (!open || !trimmed) return;
     let live = true;
-    setLoading(true);
     const timer = window.setTimeout(() => {
-      void searchSite(query, lang, 8)
+      void searchSite(trimmed, lang, 8)
         .then((rows) => {
           if (!live) return;
-          setResults(rows);
+          setFound({ key: foundKey, rows });
           setActive(0);
-          setLoading(false);
         })
         .catch(() => {
           if (!live) return;
-          setResults([]);
-          setLoading(false);
+          setFound({ key: foundKey, rows: [] });
         });
     }, 80);
     return () => {
       live = false;
       window.clearTimeout(timer);
     };
-  }, [open, query, lang]);
+  }, [open, trimmed, lang, foundKey]);
 
   const onInputKey = (event: ReactKeyboardEvent<HTMLInputElement>) => {
     if (event.key === "ArrowDown") {
@@ -111,8 +113,8 @@ export function QuickSearch() {
         ref={opener}
         type="button"
         className="head-btn quick-search-trigger"
-        title={t(lang, "Tìm kiếm", "Search")}
-        aria-label={t(lang, "Tìm kiếm (nhấn / hoặc Ctrl+K)", "Search (press / or Ctrl+K)")}
+        title={t(ui, "Tìm kiếm", "Search")}
+        aria-label={t(ui, "Tìm kiếm (nhấn / hoặc Ctrl+K)", "Search (press / or Ctrl+K)")}
         aria-expanded={open}
         aria-keyshortcuts="/ Control+K Meta+K"
         onClick={show}
@@ -126,7 +128,7 @@ export function QuickSearch() {
         ? createPortal(
             <div className="quick-search-layer">
               <div className="quick-search-backdrop" onPointerDown={close} aria-hidden="true" />
-              <div className="quick-search-panel" role="dialog" aria-modal="true" aria-label={t(lang, "Tìm kiếm", "Search")}>
+              <div className="quick-search-panel" role="dialog" aria-modal="true" aria-label={t(ui, "Tìm kiếm", "Search")}>
                 <form className="quick-search-field" role="search" onSubmit={(event) => event.preventDefault()}>
                   <span aria-hidden="true">⌕</span>
                   <input
@@ -134,20 +136,20 @@ export function QuickSearch() {
                     value={query}
                     onChange={(event) => setQuery(event.target.value)}
                     onKeyDown={onInputKey}
-                    placeholder={t(lang, "Tìm chủ đề, công thức, bài học…", "Find a topic, formula, lesson…")}
-                    aria-label={t(lang, "Tìm kiếm", "Search")}
+                    placeholder={t(ui, "Tìm chủ đề, công thức, bài học…", "Find a topic, formula, lesson…")}
+                    aria-label={t(ui, "Tìm kiếm", "Search")}
                     autoComplete="off"
                   />
                   {query ? (
                     <button type="button" className="quick-clear" onClick={() => { setQuery(""); input.current?.focus(); }}>
-                      {t(lang, "Xóa", "Clear")}
+                      {t(ui, "Xóa", "Clear")}
                     </button>
                   ) : null}
                 </form>
 
                 {!query.trim() ? (
                   <div className="quick-suggest">
-                    <p className="lecture-note">{t(lang, "Tìm phổ biến", "Popular searches")}</p>
+                    <p className="lecture-note">{t(ui, "Tìm phổ biến", "Popular searches")}</p>
                     <div className="quick-chips">
                       {SEARCH_SUGGESTIONS.map((item) => (
                         <button
@@ -163,7 +165,7 @@ export function QuickSearch() {
                   </div>
                 ) : null}
 
-                {query.trim() && loading ? <p className="loading">{t(lang, "Đang tìm…", "Searching…")}</p> : null}
+                {query.trim() && loading ? <p className="loading">{t(ui, "Đang tìm…", "Searching…")}</p> : null}
 
                 {query.trim() && !loading && results.length > 0 ? (
                   <ol className="quick-results">
@@ -185,13 +187,13 @@ export function QuickSearch() {
                 ) : null}
 
                 {query.trim() && !loading && results.length === 0 ? (
-                  <p className="empty">{t(lang, `Không thấy “${query.trim()}”.`, `No match for “${query.trim()}”.`)}</p>
+                  <p className="empty">{ui === "fr" ? `Aucun résultat pour « ${query.trim()} ».` : ui === "ja" ? `「${query.trim()}」に一致する結果はありません。` : t(ui, `Không thấy “${query.trim()}”.`, `No match for “${query.trim()}”.`)}</p>
                 ) : null}
 
                 <div className="quick-foot">
-                  <span>{t(lang, "↑↓ để chọn · Enter để mở · Esc để đóng", "↑↓ to choose · Enter to open · Esc to close")}</span>
+                  <span>{t(ui, "↑↓ để chọn · Enter để mở · Esc để đóng", "↑↓ to choose · Enter to open · Esc to close")}</span>
                   <A href={query.trim() ? `/tim-kiem?q=${encodeURIComponent(query.trim())}` : "/tim-kiem"} onClick={close}>
-                    {t(lang, "Xem mọi kết quả", "All results")}
+                    {t(ui, "Xem mọi kết quả", "All results")}
                   </A>
                 </div>
               </div>

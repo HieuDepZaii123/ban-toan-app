@@ -298,5 +298,21 @@ export const guides = {
     },
     "trap": "Kỳ vọng không phải là giá trị \"có thể xảy ra nhất\". Với biến liên tục, $P(X=a)=0$ nhưng sự kiện vẫn có thể nằm trong khoảng.",
     "trapEn": "Expectation is not the \"most likely\" value. For continuous variables, $P(X=a)=0$ while values in an interval still occur."
+  },
+  "distributions": {
+    "soon": "Mô phỏng nhị thức, Poisson, chuẩn, đều và mũ, rồi đối chiếu với kỳ vọng và phương sai.",
+    "soonEn": "Simulate binomial, Poisson, normal, uniform and exponential data, then compare with expectation and variance.",
+    "think": {
+      "nhin": "Biến đếm hay liên tục? Tham số nào đổi?",
+      "lam": "Chạy nhiều lượt với cùng hạt giống, đọc histogram và trung bình mẫu.",
+      "ket": "So sánh tần suất với xác suất, trung bình mẫu với E(X), phương sai mẫu với Var(X)."
+    },
+    "thinkEn": {
+      "nhin": "Counting or continuous data? Which parameter changes?",
+      "lam": "Run many trials with the same seed, then read the histogram and sample mean.",
+      "ket": "Compare frequency with probability, sample mean with E(X), sample variance with Var(X)."
+    },
+    "trap": "Tăng số lượt lặp không đổi kỳ vọng lý thuyết; nó chỉ làm tần suất gần hơn xác suất.",
+    "trapEn": "More repeats do not change theoretical expectation; they only bring frequencies closer to probabilities."
   }
 } satisfies Record<CardId, Guide>;

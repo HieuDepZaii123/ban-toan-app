@@ -1,28 +1,32 @@
 import { setLang } from "../lib/store.ts";
-import { isEnglishPath, routePath } from "../lib/langPath.ts";
-import { t } from "../lib/text.ts";
+import { isEnglishPath } from "../lib/langPath.ts";
+import { languages, saveInterfaceLanguage, type InterfaceLanguage, uiText as t, useInterfaceLanguage } from "./interfaceLanguage.ts";
 import { useRoute } from "../lib/useRoute.ts";
-import { useLang } from "./useLang.ts";
 
-/** Switching edition also moves between /en and the Vietnamese route, so the URL matches the page. */
-function editionPath(path: string, next: "vi" | "en"): string {
-  const base = routePath(path);
-  return next === "en" ? (base === "/" ? "/en" : `/en${base}`) : base;
-}
-
-export function LangSwitch() {
-  const lang = useLang();
-  const { path, go } = useRoute();
-  const change = (next: "vi" | "en") => {
+export function LangSwitch({ className = "lang-switch" }: { className?: string }) {
+  const lang = useInterfaceLanguage();
+  const { path, replaceEdition } = useRoute();
+  const change = (next: InterfaceLanguage) => {
     if (next === lang) return;
-    setLang(next);
-    if (next === "en") go(path);
-    else if (isEnglishPath(path)) window.location.assign(editionPath(path, "vi"));
+    saveInterfaceLanguage(next);
+    const edition = next === "vi" ? "vi" : "en";
+    setLang(edition);
+    // The story has a shareable address in both languages. On other pages,
+    // keep the current view unless the /en prefix would override the choice.
+    if (isEnglishPath(path) || path === "/gioi-thieu") replaceEdition(edition);
   };
   return (
-    <div className="lang-switch" role="group" aria-label={t(lang, "Ngôn ngữ", "Language")}>
-      <button type="button" aria-pressed={lang === "vi"} onClick={() => change("vi")}>Tiếng Việt</button>
-      <button type="button" aria-pressed={lang === "en"} onClick={() => change("en")}>English</button>
+    <div className={className} role="group" aria-label={t(lang, "Ngôn ngữ", "Language")}>
+      {(Object.keys(languages) as InterfaceLanguage[]).map(code => (
+        <button key={code} type="button" lang={code} aria-pressed={lang === code} onClick={() => change(code)}>
+          {languages[code]}
+        </button>
+      ))}
+      {(lang === "fr" || lang === "ja") && (
+        <small lang={lang} role="status">
+          {lang === "fr" ? "Les cours non traduits sont affichés en anglais." : "未翻訳の教材は英語で表示されます。"}
+        </small>
+      )}
     </div>
   );
 }

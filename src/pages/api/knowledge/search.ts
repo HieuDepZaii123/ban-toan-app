@@ -15,7 +15,7 @@ export default async function handler(req: QueryRequest, res: ApiResponse) {
       .map(([key, value]) => ({ key, value }));
     
     res.status(200).json({ topic: topic, query: query, results });
-  } catch (error) {
+  } catch {
     res.status(404).json({ error: "Topic not found" });
   }
 }

@@ -22,7 +22,11 @@ function inMath(text: string): string[] {
 function textProblems(text: string): string[] {
   const out: string[] = [];
   for (const math of inMath(text)) {
-    if (/[\u0000-\u001f]/.test(math) || /\n/.test(math)) out.push("control character inside $…$ (lost backslash?)");
+    const hasControl = [...math].some((char) => {
+      const code = char.codePointAt(0) ?? 0;
+      return code < 32 || code === 127;
+    });
+    if (hasControl) out.push("control character inside $…$ (lost backslash?)");
   }
   if (text.includes("$$")) out.push('doubled "$$"');
   if ((text.match(/\$/g) ?? []).length % 2 === 1) out.push("unbalanced $");

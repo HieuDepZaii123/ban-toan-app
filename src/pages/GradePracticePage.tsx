@@ -27,7 +27,10 @@ function loadBag(): GradePracticeBag {
 }
 
 function saveBag(bag: GradePracticeBag) {
-  try { localStorage.setItem(GRADE_PRACTICE_KEY, JSON.stringify(bag)); } catch { /* ignore */ }
+  try {
+    const value = JSON.stringify(bag);
+    if (localStorage.getItem(GRADE_PRACTICE_KEY) !== value) localStorage.setItem(GRADE_PRACTICE_KEY, value);
+  } catch { /* In-memory practice still works without storage. */ }
 }
 
 export function GradePracticePage({ path }: { path: string }) {
@@ -45,7 +48,7 @@ export function GradePracticePage({ path }: { path: string }) {
   if (!Number.isInteger(grade) || grade < 1 || grade > 12) {
     return <Picker missing />;
   }
-  return <GradeRun grade={grade} />;
+  return <GradeRun key={grade} grade={grade} />;
 }
 
 function Picker({ missing = false }: { missing?: boolean }) {
@@ -83,40 +86,45 @@ function GradeRun({ grade }: { grade: number }) {
   const items = questionsForGrade(grade);
   const dangs = gradeDangs(grade);
   const ids = items.map((item) => item.id);
-  const [bag, setBag] = useState(loadBag);
+  const [bag, setBag] = useState(() => {
+    const saved = loadBag();
+    const first = items[gradeIndex(ids, saved, grade)];
+    return first ? rememberGrade(saved, grade, first.id) : saved;
+  });
   const [dangId, setDangId] = useState("");
   const [onlyWrong, setOnlyWrong] = useState(false);
-  const [index, setIndex] = useState(() => gradeIndex(ids, loadBag(), grade));
+  const index = gradeIndex(ids, bag, grade);
   const pool = items.flatMap((item, at) => (!dangId || dangOf(grade, item.id)?.id === dangId ? [at] : []));
   const active = pool.includes(index) ? index : pool[0] ?? 0;
   const question = items[active] ?? items[0];
-  useEffect(() => {
-    if (!question) return;
-    const next = rememberGrade(bag, grade, question.id);
-    saveBag(next);
-    if (next.at[String(grade)] !== bag.at[String(grade)]) setBag(next);
-  }, [grade, active]);
+  useEffect(() => { saveBag(bag); }, [bag]);
   if (!question) return <Picker missing />;
   const picked = bag.picks[gradePickKey(grade, question.id)];
-  const wrongAt = items.flatMap((item, at) => {
+  const wrongAt = pool.filter((at) => {
+    const item = items[at]!;
     const choice = bag.picks[gradePickKey(grade, item.id)];
-    return choice !== undefined && choice !== item.answer ? [at] : [];
+    return choice !== undefined && choice !== item.answer;
   });
-  const right = items.filter((item) => bag.picks[gradePickKey(grade, item.id)] === item.answer).length;
+  const right = pool.filter((at) => {
+    const item = items[at]!;
+    return bag.picks[gradePickKey(grade, item.id)] === item.answer;
+  }).length;
 
+  const setIndex = (at: number) => {
+    const next = items[at];
+    if (next && next.id !== question.id) setBag(rememberGrade(bag, grade, next.id));
+  };
   const choose = (choice: number) => {
-    const next = answerGrade(bag, grade, question.id, choice);
-    setBag(next);
-    saveBag(next);
+    setBag(answerGrade(bag, grade, question.id, choice));
   };
   const chooseDang = (id: string) => {
     setDangId(id);
+    setOnlyWrong(false);
     const first = items.findIndex((item) => !id || dangOf(grade, item.id)?.id === id);
     if (first >= 0) setIndex(first);
   };
   const move = (delta: number) => {
-    const base = onlyWrong && wrongAt.length > 0 ? wrongAt.filter((at) => pool.includes(at)) : pool;
-    const nav = base.length > 0 ? base : pool;
+    const nav = onlyWrong && wrongAt.length > 0 ? wrongAt : pool;
     const place = nav.indexOf(active);
     setIndex(nav[(place + delta + nav.length) % nav.length] ?? 0);
   };

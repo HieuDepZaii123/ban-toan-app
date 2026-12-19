@@ -50,6 +50,60 @@ describe("camera lifecycle", () => {
     studio();
     expect(await screen.findByText(/Camera access was refused/)).toBeTruthy();
   });
+  test.each(["visibility", "retry"])("recovers after permission is granted (%s)", async (way) => {
+    const rear = media();
+    const get = vi.fn().mockRejectedValueOnce(new DOMException("denied", "NotAllowedError")).mockResolvedValueOnce(rear.stream);
+    devices(get);
+    const view = studio();
+    await screen.findByText(/Camera access was refused/);
+    if (way === "visibility") {
+      for (const hidden of [true, false]) {
+        Object.defineProperty(document, "hidden", { configurable: true, value: hidden });
+        fireEvent(document, new Event("visibilitychange"));
+      }
+    } else {
+      fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+    }
+    await waitFor(() => expect(get).toHaveBeenCalledTimes(2));
+    const video = await screen.findByLabelText<HTMLVideoElement>("Camera viewfinder");
+    await waitFor(() => expect(video.srcObject).toBe(rear.stream));
+    expect(screen.queryByText(/Camera access was refused/)).toBeNull();
+    fireEvent.loadedData(video);
+    expect(screen.getByRole("button", { name: "Take photo" })).toBeEnabled();
+    expect(rear.track.stop).not.toHaveBeenCalled();
+    view.unmount();
+    expect(video.srcObject).toBeNull();
+    expect(rear.track.stop).toHaveBeenCalledTimes(1);
+  });
+  test("releases the stream if the viewfinder cannot play it", async () => {
+    const rear = media();
+    devices(vi.fn().mockResolvedValue(rear.stream));
+    vi.mocked(HTMLMediaElement.prototype.play).mockRejectedValueOnce(new DOMException("failed", "NotSupportedError"));
+    const view = studio();
+    await screen.findByText(/camera could not start/i);
+    expect(screen.queryByLabelText("Camera viewfinder")).toBeNull();
+    expect(rear.track.stop).toHaveBeenCalledTimes(1);
+    view.unmount();
+    expect(rear.track.stop).toHaveBeenCalledTimes(1);
+  });
+  test("discards a late stream after resuming the page without replacing the live preview", async () => {
+    const stale = media(), current = media();
+    let resolve!: (stream: MediaStream) => void;
+    const get = vi.fn().mockImplementationOnce(() => new Promise<MediaStream>(done => { resolve = done; })).mockResolvedValueOnce(current.stream);
+    devices(get);
+    const view = studio();
+    await waitFor(() => expect(get).toHaveBeenCalledTimes(1));
+    fireEvent(window, new Event("pagehide"));
+    fireEvent(window, new Event("pageshow"));
+    const video = await screen.findByLabelText<HTMLVideoElement>("Camera viewfinder");
+    await waitFor(() => expect(video.srcObject).toBe(current.stream));
+    await act(async () => { resolve(stale.stream); });
+    expect(stale.track.stop).toHaveBeenCalledTimes(1);
+    expect(video.srcObject).toBe(current.stream);
+    expect(current.track.stop).not.toHaveBeenCalled();
+    view.unmount();
+    expect(current.track.stop).toHaveBeenCalledTimes(1);
+  });
   test("switches facing mode, stops the old stream and releases the new one on close", async () => {
     const rear = media(), front = media(false);
     const get = vi.fn().mockResolvedValueOnce(rear.stream).mockResolvedValueOnce(front.stream);

@@ -6,19 +6,32 @@ import { t } from "../lib/text.ts";
 import { PageFrame } from "../ui/PageFrame.tsx";
 import { useLang } from "../ui/useLang.ts";
 
+import { handbookMatches } from "../content/statisticsIndex.ts";
+import { topicalHandbookMatches } from "../content/handbookIndex.ts";
+import { HandbookIntro, HandbookLinks, StatisticsHandbook } from "./StatisticsHandbook.tsx";
+import { TopicalHandbook, TopicalHandbookShelf } from "./TopicalHandbooks.tsx";
+
 const formulaCount = formulaGroups.reduce((sum, group) => sum + group.items.length, 0);
 
 export function FormulaPage() {
   const lang = useLang();
   const { search, go } = useRoute();
+  const params = new URLSearchParams(search);
+  const number = Number(params.get("xstk"));
+  const reading = Number.isInteger(number) && number >= 1 && number <= 25;
+  const bookSlug = params.get("book");
+  const pageNumber = Number(params.get("p") ?? 0);
   const urlQuery = new URLSearchParams(search).get("q") ?? "";
   const [query, setQuery] = useState(urlQuery);
-  useEffect(() => {
-    document.title = t(lang, "Sổ công thức · Bàn Toán", "Formulas · Bàn Toán");
-  }, [lang]);
-  useEffect(() => {
+  // Back/forward changes ?q=: React's documented "adjust state when a prop changes" pattern.
+  const [syncedUrl, setSyncedUrl] = useState(urlQuery);
+  if (syncedUrl !== urlQuery) {
+    setSyncedUrl(urlQuery);
     setQuery(urlQuery);
-  }, [urlQuery]);
+  }
+  useEffect(() => {
+    document.title = reading ? "Xác suất và thống kê · Bàn Toán" : t(lang, "Sổ công thức · Bàn Toán", "Formulas · Bàn Toán");
+  }, [lang, reading]);
   const updateQuery = (value: string) => {
     setQuery(value);
     const params = new URLSearchParams(search);
@@ -27,7 +40,11 @@ export function FormulaPage() {
     const suffix = params.toString();
     go(`/so-cong-thuc${suffix ? `?${suffix}` : ""}`, "replace");
   };
+  if (reading) return <StatisticsHandbook n={number} />;
+  if (bookSlug) return <TopicalHandbook slug={bookSlug} pageNumber={pageNumber} />;
   const groups = searchFormulas(query);
+  const matches = query.trim() ? handbookMatches(query) : [];
+  const topicalMatches = query.trim() ? topicalHandbookMatches(query) : [];
   return (
     <PageFrame
       kicker={t(lang, "Sổ công thức", "Formula book")}
@@ -42,14 +59,27 @@ export function FormulaPage() {
           aria-label={t(lang, "Tìm công thức", "Search formulas")}
         />
       </form>
-      {groups.length === 0 ? <p className="empty">{t(lang, `Không thấy công thức khớp «${query.trim()}».`, `No formulas match «${query.trim()}».`)}</p> : null}
+      {!query.trim() && <>
+        <HandbookIntro />
+        <TopicalHandbookShelf />
+      </>}
+      {matches.length > 0 && <section lang="vi">
+        <h2>Sổ tay Xác suất và thống kê</h2>
+        <HandbookLinks results={matches} compact />
+      </section>}
+      {topicalMatches.length > 0 && <section>
+        <h2>{t(lang, "Sổ tay chuyên đề", "Topic handbooks")}</h2>
+        <TopicalHandbookShelf results={topicalMatches} />
+      </section>}
+      {groups.length === 0 && matches.length === 0 && topicalMatches.length === 0 ? <p className="empty">{t(lang, `Không thấy công thức khớp «${query.trim()}».`, `No formulas match «${query.trim()}».`)}</p> : null}
       <div className="panel">
         {groups.map((group) => (
           <section key={group.title} className="tool-card">
             <h2>{group.title}</h2>
             {group.items.map((item) => (
               <article key={item.name} className="fitem">
-                <small>{item.name}</small>
+                <small>{t(lang, item.name, item.nameEn ?? item.name)}</small>
+                {item.note ? <p className="lecture-note">{t(lang, item.note, item.noteEn ?? item.note)}</p> : null}
                 <Tex tex={item.tex} />
               </article>
             ))}

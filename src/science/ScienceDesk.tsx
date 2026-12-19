@@ -1,23 +1,24 @@
+import { useReading } from "../content/i18n/useReading.ts";
 import { useEffect } from "react";
 import { A } from "../lib/route.tsx";
-import { t } from "../lib/text.ts";
+import { uiText as t, useInterfaceLanguage } from "../ui/interfaceLanguage.ts";
 import { LectureVideos } from "../topic/LectureVideos.tsx";
 import { SiteHeader } from "../ui/SiteHeader.tsx";
 import { SiteFooter } from "../ui/SiteFooter.tsx";
-import { useLang } from "../ui/useLang.ts";
 import { scienceById, sciences, type ScienceId } from "./catalog.ts";
 import { ScienceStudy } from "./ScienceStudy.tsx";
 
 export function ScienceDesk({ path }: { path: string }) {
-  const lang = useLang();
+  const lang = useInterfaceLanguage();
+  const { translate } = useReading("science");
   const id = path.startsWith("/khoa-hoc/") ? decodeURIComponent(path.slice("/khoa-hoc/".length)) : "";
   const topic = id ? scienceById(id) : undefined;
 
   useEffect(() => {
     document.title = topic
-      ? `${t(lang, topic.title, topic.titleEn)} · Bàn Toán`
+      ? `${t(lang, topic.title, translate(topic.titleEn))} · Bàn Toán`
       : t(lang, "Khoa học · Bàn Toán", "Science · Bàn Toán");
-  }, [topic, lang]);
+  }, [topic, lang, translate]);
 
   return (
     <div className="desk">
@@ -27,8 +28,8 @@ export function ScienceDesk({ path }: { path: string }) {
         {!id ? <ScienceHome /> : topic ? (
           <ScienceTopic
             id={topic.id}
-            title={t(lang, topic.title, topic.titleEn)}
-            blurb={t(lang, topic.blurb, topic.blurbEn)}
+            title={t(lang, topic.title, translate(topic.titleEn))}
+            blurb={t(lang, topic.blurb, translate(topic.blurbEn))}
           />
         ) : (
           <p className="empty">
@@ -43,24 +44,25 @@ export function ScienceDesk({ path }: { path: string }) {
 }
 
 function ScienceHome() {
-  const lang = useLang();
+  const { translate } = useReading("science");
+  const lang = useInterfaceLanguage();
   return (
     <>
       <p className="kicker">{t(lang, "Khoa học", "Science")}</p>
-      <h1>{t(lang, "Tám mảng sát toán.", "Eight areas beside the maths.")}</h1>
+      <h1>{t(lang, "Các mảng bên cạnh Toán.", "Areas alongside maths.")}</h1>
       <p className="lead">
         {t(
           lang,
-          "Lập trình, số liệu, đề chuyên, vật lý, hóa, thống kê, tài chính và đời sống. Mỗi mảng có ba mức và một video.",
-          "Programming, data, specialist papers, physics, chemistry, statistics, finance and everyday life. Each area has three levels and a video.",
+          "Từ lập trình, dữ liệu, vật lý, hóa học và sinh học đến thống kê, tài chính, kế toán, đời sống và học máy. Mỗi mảng có nội dung theo ba mức.",
+          "From programming, data, physics, chemistry and biology to statistics, finance, accounting, everyday life and machine learning. Each area offers three levels of study.",
         )}
       </p>
       <div className="science-list">
         {sciences.map((item) => (
           <A key={item.id} className="study-card" href={`/khoa-hoc/${item.id}`}>
             <span>
-              <strong>{t(lang, item.title, item.titleEn)}</strong>
-              <small className="lecture-note">{t(lang, item.blurb, item.blurbEn)}</small>
+              <strong>{t(lang, item.title, translate(item.titleEn))}</strong>
+              <small className="lecture-note">{t(lang, item.blurb, translate(item.blurbEn))}</small>
             </span>
           </A>
         ))}
@@ -70,7 +72,7 @@ function ScienceHome() {
 }
 
 function ScienceTopic({ id, title, blurb }: { id: string; title: string; blurb: string }) {
-  const lang = useLang();
+  const lang = useInterfaceLanguage();
   return (
     <>
       <p className="kicker">{t(lang, "Khoa học", "Science")}</p>
@@ -84,4 +86,3 @@ function ScienceTopic({ id, title, blurb }: { id: string; title: string; blurb: 
     </>
   );
 }
-

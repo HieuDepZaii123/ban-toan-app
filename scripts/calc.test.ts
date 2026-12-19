@@ -20,6 +20,22 @@ function code(source: string, mode: "deg" | "rad" = "deg", ans: number | null = 
   return outcome.ok ? "" : outcome.code;
 }
 
+for (const [expr, expected] of [
+  ["5!",120], ["0!",1], ["-3!^2",-36], ["200*(1+15%)",230], ["50%",0.5],
+  ["asin(0.5)",30], ["acos(-1)",180], ["atan(1)",45], ["cbrt(-27)",-3],
+  ["exp(0)",1], ["logb(2,8)",3], ["hypot(3,4)",5], ["gcd(-18,12)",6],
+  ["lcm(4,6)",12], ["lcm(0,0)",0], ["mod(-7,3)",2], ["nCr(5,2)",10],
+  ["nPr(5,2)",20], ["nCr(1000,999)",1000], ["nPr(0,0)",1],
+  ["median(4,1,2,8)",3], ["mean(2,4,9)",5], ["sd(1,3)",1], ["stdev(1,2,3)",1],
+  ["sum(min(2,3),max(1,5))",7], ["round(-1.5)",-1], ["floor(-1.2)",-2], ["ceil(-1.2)",-1],
+] as const) assert.ok(Math.abs(value(expr)-expected)<1e-10, expr);
+assert.equal(value("acos(-1)", "rad"), Math.PI);
+assert.equal(compileCurve("hypot(x,a)", "deg")?.(3,4),5);
+for (const [expr, issue] of [
+  ["asin(2)","angle"], ["(-1)!","count"], ["171!","overflow"], ["ncr(2,3)","count"],
+  ["mod(1,0)","div0"], ["gcd(0,0)","domain"], ["lcm(1.1,2)","integer"],
+  ["logb(1,3)","base"], ["logb(2,0)","log"], ["stdev(3)","sample"], ["atan(1e300^2)","overflow"],
+] as const) assert.equal(code(expr), issue);
 assert.equal(value("2+3*4"), 14);
 assert.equal(value("(2+3)*4"), 20);
 assert.equal(value("-2^2"), -4);
@@ -46,7 +62,7 @@ assert.equal(value("abs(-3)"), 3);
 assert.equal(value("Ans+1", "deg", 4), 5);
 assert.equal(code("Ans"), "ans");
 
-for (const bad of ["", "2+", "(2+3", "2(3)", "sin 30", "5!", "50%", "eval(1)", "Function('return 1')()", "alert(1)", "constructor", "__proto__", "process.exit(1)", ";alert(1)"]) {
+for (const bad of ["", "2+", "(2+3", "2(3)", "sin 30", "5!!", "50%%", "mean()", "sin(1,2)", "gcd(2)", "sum(2,)", "eval(1)", "Function('return 1')()", "alert(1)", "constructor", "__proto__", "process.exit(1)", ";alert(1)"]) {
   assert.equal(code(bad), "syntax", bad);
 }
 

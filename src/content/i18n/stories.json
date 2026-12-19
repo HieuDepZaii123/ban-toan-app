@@ -1,0 +1,1751 @@
+[
+ {
+  "ids": [
+   "cuc-tri"
+  ],
+  "fr": [
+   "Suis une colline avec le doigt. Si tu montes puis descends, tu as passé un sommet. Il peut y en avoir un autre plus haut."
+  ],
+  "ja": [
+   "やまの えを ゆびで たどろう。のぼってから くだる ところが やまの てっぺん。くだってから のぼる ところが たにの そこだよ。ほかに もっと たかい やまや ふかい たにが あるかもね。"
+  ]
+ },
+ {
+  "ids": [
+   "gtln",
+   "optimization"
+  ],
+  "fr": [
+   "Pour trouver le point le plus haut ou le plus bas du chemin, regarde tout le chemin, même le départ et l’arrivée. Optimiser, c’est choisir le meilleur résultat parmi les choix permis."
+  ],
+  "ja": [
+   "みちで いちばん たかい ところや ひくい ところを さがそう。はじめと おわりも みてね。できる なかで いちばん よい ものを えらぶんだ。"
+  ]
+ },
+ {
+  "ids": [
+   "tiem-can"
+  ],
+  "fr": [
+   "Imagine une courbe qui se rapproche de plus en plus d’une droite quand tu vas très loin. Cette droite te montre où va la courbe. La courbe peut même couper cette droite."
+  ],
+  "ja": [
+   "ずっと さきへ いくと、まがった せんが まっすぐな せんに どんどん ちかづくよ。とちゅうで まじわる ことも あるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "bbt",
+   "survey"
+  ],
+  "fr": [
+   "Une flèche vers le haut dit « ça monte ». Une flèche vers le bas dit « ça descend ». En les lisant dans l’ordre, tu peux dessiner les bosses du chemin."
+  ],
+  "ja": [
+   "あがる ときは ↑、さがる ときは ↓。じゅんに ならべると、みちが どこで やまや たにに なるか わかるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "nguyen-ham"
+  ],
+  "fr": [
+   "Tu sais à quelle vitesse l’eau arrive. Si rien ne sort du seau, une primitive te dit combien d’eau il peut contenir à chaque instant. Pour connaître la quantité exacte, il faut aussi savoir combien il y avait au départ."
+  ],
+  "ja": [
+   "バケツに みずが はいる はやさが わかると、みずが どれだけ ふえたか わかるよ。いまの りょうを しるには、はじめに あった みずの ぶんも たすんだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "tich-phan-bai",
+   "integral"
+  ],
+  "fr": [
+   "Un robinet coule parfois vite, parfois lentement. Coupe le temps en tout petits moments. Additionne l’eau versée pendant chacun. L’intégrale donne le total quand ces moments deviennent de plus en plus courts."
+  ],
+  "ja": [
+   "みずが はやく でたり、ゆっくり でたり するよ。じかんを こまかく わけて、その あいだに でた みずを たすよ。どんどん こまかく した ときの こたえが せきぶんだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "dien-tich"
+  ],
+  "fr": [
+   "Découpe en pensée une feuille arrondie en bandes très fines. En ajoutant leurs aires, tu trouves la place que prend la feuille. Plus les bandes sont fines, mieux tu suis le bord."
+  ],
+  "ja": [
+   "まるい はっぱを ほそい しまに わけて、ひろさを たそう。ほそく するほど ふちの かたちに あうよ。"
+  ]
+ },
+ {
+  "ids": [
+   "the-tich-tp"
+  ],
+  "fr": [
+   "Imagine une pomme coupée en tranches. Chaque tranche a une surface et une épaisseur. En ajoutant la place occupée par toutes les tranches très fines, tu retrouves le volume de la pomme."
+  ],
+  "ja": [
+   "りんごを うすく きったと おもってね。ひときれずつ ひろさと あつさから かさを だして たすと、りんごの かさが わかるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "vecto-kg",
+   "vector",
+   "tong-hieu"
+  ],
+  "fr": [
+   "Une flèche dit dans quel sens aller et de combien. Mets deux flèches bout à bout pour réunir les trajets. Retourne une flèche pour revenir en arrière. Allonge-la pour aller plus loin."
+  ],
+  "ja": [
+   "やじるしは、どっちに どれだけ すすむかを おしえてくれるよ。ふたつ つないだら、はじめの ところから さいごの ところまで まっすぐ やじるしを かこう。これが ふたつを たした やじるしだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "mat-phang"
+  ],
+  "fr": [
+   "Imagine une table bien plate qui continue de tous les côtés. L’équation du plan est une règle qui dit si un point est sur cette table."
+  ],
+  "ja": [
+   "たいらな つくえが どこまでも つづくと おもってね。てんの ばしょを しきに いれると、そこが つくえの めんに あるか わかるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "duong-cau"
+  ],
+  "fr": [
+   "Imagine un rayon de lumière qui passe près d’un ballon. Sa ligne peut manquer le ballon, toucher sa peau en un point ou la traverser en deux points."
+  ],
+  "ja": [
+   "ボールの そばに まっすぐな せんを ひこう。ボールに あたらない、ひとつの てんで ふれる、ふたつの てんで つきぬける、の どれかだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "goc-kc-12",
+   "analytic"
+  ],
+  "fr": [
+   "Pour dire où se trouve un jouet, mesure combien tu vas à droite, en avant et en haut. Ces trois nombres permettent aussi de trouver la distance en ligne droite et la direction."
+  ],
+  "ja": [
+   "おもちゃまで みぎに いくつ、まえに いくつ、うえに いくつかな。この みっつから まっすぐの きょりや むきが わかるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "khoang-12"
+  ],
+  "fr": [
+   "Range les enfants du plus petit au plus grand. Combien de centimètres séparent le plus petit du plus grand ? C’est l’étendue. Imagine maintenant que tu enlèves le quart des enfants à chaque bout. L’écart entre les deux limites du groupe du milieu s’appelle l’écart interquartile. Si tu connais seulement les groupes de tailles, tu peux estimer ces écarts."
+  ],
+  "ja": [
+   "せの ひくい じゅんに ならぼう。いちばん たかい ひとと いちばん ひくい ひとの さは どれくらいかな。つぎは まんなかの はんぶんに ちゅうもくして、そこの りょうはしの さも みよう。くみごとの にんずうしか わからない ときは、およその さを もとめるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "lech-chuan",
+   "phuong-sai",
+   "trung-vi-phat-so"
+  ],
+  "fr": [
+   "Deux équipes ont la même moyenne. Les scores sont-ils aussi proches les uns des autres ? Pour chaque score, regarde de combien il s’écarte de la moyenne. Multiplie cet écart par lui-même. La moyenne de ces produits est la variance. Sa racine carrée, c’est l’écart-type. Il se mesure en points, comme les scores."
+  ],
+  "ja": [
+   "へいきんが おなじでも、みんなの てんすうは どれくらい ちらばっているかな。ひとりずつ、へいきんと なんてん ちがうかを みよう。2てん ちがえば 2×2、3てん ちがえば 3×3だよ。こうして できた かずの へいきんが「ぶんさん」。おなじ かずを ふたつ かけると ぶんさんに なるよ。その かずの うち、ゼロか それより おおきい ほうが「ひょうじゅんへんさ」だよ。"
+  ]
+ },
+ {
+  "ids": [
+   "hoc-may-12"
+  ],
+  "fr": [
+   "La machine veut faire moins d’erreurs. Imagine-la sur une pente où la hauteur dit la taille de l’erreur. Elle regarde de quel côté ça descend le plus et fait un petit pas. Un trop grand pas peut la faire remonter."
+  ],
+  "ja": [
+   "まちがいが おおいほど たかい やまだと おもってね。いちばん さがる むきに すこし すすむよ。おおきく すすみすぎると また のぼる ことも あるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "z-test"
+  ],
+  "fr": [
+   "On veut savoir si les sachets contiennent en moyenne le poids annoncé. On en pèse quelques-uns. Si on connaît déjà la variation habituelle des poids, le test z dit si l’écart observé serait étonnant si l’annonce était juste."
+  ],
+  "ja": [
+   "ふくろの おもさは かいてある とおりかな。いくつか はかるよ。いつもの ばらつきが わかっている とき、かいてある とおりなら こんなに ずれるのは めずらしいか しらべるのが zけんていだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "t-test"
+  ],
+  "fr": [
+   "On ne connaît pas toujours les écarts habituels de poids. Le test t les estime avec les sachets pesés. Il en tient compte pour juger si la moyenne trouvée est étonnante."
+  ],
+  "ja": [
+   "いつもの おもさの ばらつきが わからない ときは、はかった ふくろから およそを だすよ。それも つかって、へいきんの ずれが めずらしいか みるのが tけんていだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "f-test"
+  ],
+  "fr": [
+   "Deux machines remplissent des sachets. L’une donne-t-elle des poids plus irréguliers ? On compare les deux mesures de dispersion en divisant l’une par l’autre. Le test F aide à juger si cette différence peut venir du hasard."
+  ],
+  "ja": [
+   "ふたつの きかいで ふくろに つめるよ。どちらが おもさの ばらつきが おおきいかな。ふたつの ばらつきの おおきさを わりざんで くらべて、たまたま でも ありそうか みるのが Fけんていだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "co-dieu-kien",
+   "probability-advanced"
+  ],
+  "fr": [
+   "Tu apprends que la bille tirée est bleue. Pour savoir quelle chance tu as de trouver une étoile, compte les billes qui en portent une parmi les bleues. La nouvelle information change le groupe à compter."
+  ],
+  "ja": [
+   "ひいた たまは あおだと わかったよ。ほしが ついている かな。あおい たまだけを あつめて、その うち いくつに ほしが ついているか しらべよう。"
+  ]
+ },
+ {
+  "ids": [
+   "toan-phan"
+  ],
+  "fr": [
+   "Tu choisis un sac, puis une bille. Pour trouver la chance d’avoir du rouge, compte chaque chemin vers le rouge. Multiplie la chance du sac par celle du rouge dans ce sac, puis ajoute les résultats."
+  ],
+  "ja": [
+   "ふくろを えらんでから たまを ひくよ。ふくろを えらぶ わりあいと、その なかの あかの わりあいを かけるよ。どの ふくろの ぶんも たすと、あかが でる わりあいだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "bayes",
+   "hoc-may-tiep-12"
+  ],
+  "fr": [
+   "Tu vois un mot dans un message. Est-ce une publicité ? Regarde combien de messages sont des pubs au départ et combien, dans chaque groupe, ont ce mot. Parmi tous ceux qui ont le mot, cherche la part des pubs. Un indice change ton avis sans te donner une certitude."
+  ],
+  "ja": [
+   "ある ことばが あったら こうこくかな。はじめに こうこくが どのくらい あるか、こうこくにも ほかの ぶんにも その ことばが どのくらい あるかを みよう。その ことばが ある ぶんの うち、こうこくが どれだけか わかるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "dinh-nghia-dh",
+   "derivative",
+   "calculus-advanced"
+  ],
+  "fr": [
+   "Tu roules à vélo. À quelle vitesse avances-tu maintenant ? Divise la distance parcourue par le temps mis pour la parcourir. Recommence sur des durées de plus en plus courtes à partir du même instant. Si les résultats se rapprochent d’un nombre, ce nombre donne ta vitesse à cet instant. C’est l’idée de la dérivée."
+  ],
+  "ja": [
+   "じてんしゃの いまの はやさを しりたいね。すすんだ ながさを かかった じかんで わるよ。じかんを どんどん みじかく すると、こたえが ひとつの かずに ちかづく ことが あるよ。それが いまの はやさ。これが びぶんの かんがえだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "tich-thuong"
+  ],
+  "fr": [
+   "Si un tapis s’allonge et s’élargit, son aire change pour deux raisons. Pour une multiplication ou une division, il faut suivre les deux changements. Quand un changement en entraîne un autre, on multiplie les vitesses de changement le long de la chaîne."
+  ],
+  "ja": [
+   "じゅうたんの たても よこも のびると、ひろさは りょうほうの せいで かわるよ。かけざんも わりざんも ふたつの かわりかたを みるよ。ひとつの へんかが つぎを おこす ときは、かわる わりあいを かけるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "dh-lg-mu"
+  ],
+  "fr": [
+   "Une balançoire monte et descend. Un tas qui double chaque jour grandit autrement. Chaque règle a sa propre façon de changer. Sa dérivée dit à quelle vitesse elle change maintenant."
+  ],
+  "ja": [
+   "ぶらんこの たかさと、まいにち ばいに なる まめの かずは かわりかたが ちがうよ。いま どれだけ はやく かわるかを しめす しきも ちがうよ。"
+  ]
+ },
+ {
+  "ids": [
+   "cap-hai"
+  ],
+  "fr": [
+   "La pente de la piste indique dans quelle direction tu partirais tout droit. La dérivée seconde dit comment cette pente change. À vélo, si la première dérivée donne ta vitesse, la seconde dit comment ta vitesse change."
+  ],
+  "ja": [
+   "みちを すすむと、のぼりざかが だんだん きゅうに なったり、ゆるやかに なったり するね。たかさの かわりかたが かたむき。その かたむきが どう かわるかを みるのが、2かい めの びぶんだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "gh-day",
+   "limit"
+  ],
+  "fr": [
+   "Chaque pas te fait parcourir la moitié du chemin qui reste. Tu peux arriver aussi près de la porte que tu veux, sans la toucher. La limite est la valeur dont on peut rester aussi près qu’on veut en avançant assez loin."
+  ],
+  "ja": [
+   "ドアまで のこりの はんぶんずつ すすもう。まだ ドアに つかないね。でも、くりかえせば どこまでも ちかづけるよ。こんなふうに ちかづいていく さきが「きょくげん」だよ。"
+  ]
+ },
+ {
+  "ids": [
+   "gh-ham"
+  ],
+  "fr": [
+   "Approche un pont par la gauche puis par la droite. Vers quelle hauteur vas-tu de chaque côté ? Si les hauteurs diffèrent, il n’y a pas de limite commune. On peut aussi regarder ce qui se passe en allant très loin."
+  ],
+  "ja": [
+   "はしに ひだりと みぎから ちかづこう。ちがう たかさに ちかづくなら、ひとつの いきさきには ならないね。ずっと とおくへ いく ときも しらべられるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "lien-tuc"
+  ],
+  "fr": [
+   "Sur une route sans trou ni saut, en arrivant tout près d’un point, tu arrives aussi tout près de sa hauteur réelle. C’est cela, être continu à cet endroit."
+  ],
+  "ja": [
+   "みちに あなも だんさも ないと、ある ばしょに ちかづくほど そこの たかさにも ちかづくよ。これが つながっている という ことだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "goc-lg"
+  ],
+  "fr": [
+   "Une roue peut faire un tour entier et revenir au même endroit. Pour décrire son mouvement, dis de quel côté elle tourne et combien de tours elle fait."
+  ],
+  "ja": [
+   "くるまの わは ひとまわりで もとに もどるね。どちらに どれだけ まわったか いうと、うごきが わかるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "cong-thuc"
+  ],
+  "fr": [
+   "Tu tournes un peu, puis encore autant. Les formules relient la position finale aux deux petits tours. Elles servent aussi à réunir deux vagues pour les étudier."
+  ],
+  "ja": [
+   "すこし まわって、また おなじだけ まわろう。ふたつの まわりかたから さいごの ばしょを だす きまりが あるよ。なみを あわせる ときにも つかうよ。"
+  ]
+ },
+ {
+  "ids": [
+   "do-thi-lg",
+   "trig",
+   "gtlg"
+  ],
+  "fr": [
+   "Sur une grande roue, ta hauteur et ta position à gauche ou à droite changent avec l’angle. Le sinus et le cosinus décrivent ces deux mouvements par rapport au rayon. Après un tour, ils recommencent."
+  ],
+  "ja": [
+   "かんらんしゃで まわると、まんなかから うえや よこに どれだけ はなれるかが かわるよ。はんけいを もとに この ふたつを あらわすのが サインと コサイン。ひとまわりで また おなじだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "pt-lg"
+  ],
+  "fr": [
+   "À quels moments la nacelle passe-t-elle à la hauteur de ta fenêtre ? Chercher les angles qui donnent une hauteur choisie, c’est résoudre ce genre d’équation. Pense aussi aux tours suivants."
+  ],
+  "ja": [
+   "かんらんしゃが まどと おなじ たかさに なるのは どこかな。その たかさに なる かくどを さがすよ。つぎの ひとまわりも わすれずにね。"
+  ]
+ },
+ {
+  "ids": [
+   "cap-so",
+   "sequence"
+  ],
+  "fr": [
+   "Une suite est une liste dans un ordre précis. Si tu ajoutes toujours le même nombre, elle est arithmétique. Si tu multiplies toujours par le même nombre, elle est géométrique."
+  ],
+  "ja": [
+   "じゅんに ならべた かずの れつだよ。いつも おなじ かずを たす ならびと、おなじ かずを かける ならびが あるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "don-dieu"
+  ],
+  "fr": [
+   "Compare chaque marche à la précédente. Ça monte toujours ? Ça descend toujours ? Même en montant, on peut rester sous un plafond."
+  ],
+  "ja": [
+   "ひとつ まえと くらべよう。ずっと あがるかな、さがるかな。あがりつづけても こえない てんじょうが ある ことも あるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "hoc-may-11"
+  ],
+  "fr": [
+   "La machine fait une première estimation. Elle regarde de combien elle s’est trompée. Un deuxième modèle apprend à corriger cette erreur, que le premier ait prévu trop ou trop peu. On répète avec les erreurs qui restent."
+  ],
+  "ja": [
+   "さいしょの よそうと ほんとうの さを みよう。つぎの きかいは その ずれを なおす れんしゅうを するよ。のこった ずれで また ためすよ。"
+  ]
+ },
+ {
+  "ids": [
+   "phep-tinh-log",
+   "ham-mu",
+   "pt-log",
+   "exp"
+  ],
+  "fr": [
+   "En partant de 1, double trois fois. Tu obtiens 8. La puissance indique le résultat. Le logarithme pose la question à l’envers : combien de fois a-t-on doublé pour obtenir 8 ? On peut aussi chercher quand on dépasse 8."
+  ],
+  "ja": [
+   "1から 3かい ばいに すると 8。なんかい ばいに したら 8に なるかな。ぎゃくに かいすうを きくのが たいすうだよ。いつ 8を こえるかも しらべられるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "hoc-may-tiep-11"
+  ],
+  "fr": [
+   "La machine transforme les scores en parts positives qui font un tout. Plus le score est grand, plus la part est grande. Le réglage appelé température peut rendre les parts plus égales ou plus différentes."
+  ],
+  "ja": [
+   "てんすうを ひとつの ケーキの わけまえに かえるよ。たかい てんほど おおきな ぶん。おんどという つまみで さを ちいさくしたり おおきくしたり できるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "song-song",
+   "vuong-song",
+   "vuong-goc"
+  ],
+  "fr": [
+   "Les bords opposés d’une feuille vont dans le même sens et ne se rencontrent pas. Ils sont parallèles. Deux bords voisins font un coin droit. Ils sont perpendiculaires. Regarde aussi le sol et le mur."
+  ],
+  "ja": [
+   "ながしかくの かみを みよう。むかいあう へんは どこまで のばしても まじわらないよ。これが「へいこう」。となりあう へんは ちょっかくに まじわるよ。これが「すいちょく」だよ。"
+  ]
+ },
+ {
+  "ids": [
+   "goc-kc"
+  ],
+  "fr": [
+   "Un livre ouvert a deux pages qui se rejoignent au pli. L’angle entre elles dit à quel point il est ouvert. Une distance mesure le plus court chemin entre deux objets."
+  ],
+  "ja": [
+   "ほんを ひらくと、ふたつの ページが おりめで あうよ。ひらきぐあいが かくど。きょりは いちばん みじかい みちの ながさだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "the-tich-11"
+  ],
+  "fr": [
+   "À base et hauteur égales, une pyramide occupe le tiers de la place d’un prisme. Il faut donc trois fois son contenu pour remplir le prisme."
+  ],
+  "ja": [
+   "ピラミッドと はこの そこが おなじ ひろさで、たかさも おなじだと するよ。ピラミッドに すなを いっぱい いれて、はこに うつそう。3ばいぶんで はこが いっぱい。だから ピラミッドの かさは はこの 3ぶんの1だよ。"
+  ]
+ },
+ {
+  "ids": [
+   "tb-nhom",
+   "tu-phan-vi-11"
+  ],
+  "fr": [
+   "Si les tailles sont rangées par groupes, on a perdu les tailles exactes. On peut estimer la moyenne avec le milieu de chaque groupe. En comptant les enfants dans l’ordre, on repère le quart, la moitié et les trois quarts. On cherche aussi où ils sont les plus nombreux."
+  ],
+  "ja": [
+   "せの たかさを いくつかの くみに わけて、にんずうを かぞえるよ。くみの まんなかの たかさを、その くみの にんずうぶん つかうと、およその へいきんが わかるよ。ひくい くみから じゅんに かぞえると、みんなを 4つに わける さかいも みつもれるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "hop-giao",
+   "phep-tap",
+   "quy-tac-cong"
+  ],
+  "fr": [
+   "Qui aime les pommes ou les poires ? Réunis les deux groupes. Ceux qui aiment les deux sont dans les deux groupes à la fois. Si tu ajoutes les nombres, enlève une fois ceux que tu as comptés deux fois."
+  ],
+  "ja": [
+   "りんごか なしが すきな ひとを あつめよう。どちらも すきな ひとは りょうほうの くみに いるね。たしたら、にど かぞえた ぶんを いちど ひこう。"
+  ]
+ },
+ {
+  "ids": [
+   "doc-lap"
+  ],
+  "fr": [
+   "Si le premier résultat ne change pas les chances du second, ils sont indépendants. Pour avoir les deux à la fois, multiplie leurs chances. Pense à deux lancers d’une pièce équilibrée."
+  ],
+  "ja": [
+   "いちどめの こたえで にどめの でやすさが かわらなければ、ふたつは どくりつだよ。どちらも おこる わりあいは、ふたつの わりあいを かけるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "menh-de-bai"
+  ],
+  "fr": [
+   "Une proposition est une phrase dont on peut dire si elle est vraie ou fausse. « Deux et deux font cinq » est une proposition fausse. « Viens ici » est une demande."
+  ],
+  "ja": [
+   "ほんとうか うそかが きまる ぶんだよ。「2と2で5」は まちがい。「こっちに きて」は おねがいだから ちがうよ。"
+  ]
+ },
+ {
+  "ids": [
+   "bpt-hai",
+   "he-bpt",
+   "ineq"
+  ],
+  "fr": [
+   "Tu peux acheter des pommes et des poires. Chaque paire de nombres est un choix. Garde les choix qui respectent le prix limite. S’il faut aussi tout mettre dans un panier, garde seulement ceux qui respectent les deux règles."
+  ],
+  "ja": [
+   "りんごと なしを いくつずつ かうかな。おかねが たりる くみあわせを のこそう。かごにも はいる ものだけに すると、ふたつの きまりを まもれるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "do-thi",
+   "quadratic",
+   "y-ax2",
+   "doi-xung"
+  ],
+  "fr": [
+   "Un nombre multiplié par lui-même donne le même résultat que son opposé multiplié par lui-même. C’est pourquoi quand a est différent de zéro, la courbe de y = ax² a deux côtés en miroir. On appelle cette forme une parabole. Son sommet peut être en haut ou en bas."
+  ],
+  "ja": [
+   "2を ふたつ かけても、マイナス2を ふたつ かけても 4。だから y = ax² の せんは ひだりと みぎが かがみの ように なるよ。おわんの むきは うえか しただよ。"
+  ]
+ },
+ {
+  "ids": [
+   "dau-tam-thuc",
+   "bpt-bac-hai"
+  ],
+  "fr": [
+   "Imagine une courbe et un trait horizontal à zéro. Au-dessus, le résultat est positif. En dessous, il est négatif. Chercher quand le résultat est positif, c’est trouver les morceaux au-dessus du trait."
+  ],
+  "ja": [
+   "ゼロの よこせんを ひこう。まがった せんが それより うえなら プラス、したなら マイナス。どこから どこまで うえか さがせるね。"
+  ]
+ },
+ {
+  "ids": [
+   "quy-ve-bac-hai"
+  ],
+  "fr": [
+   "On transforme une question difficile en une équation qu’on sait résoudre. Mais certaines transformations ajoutent des réponses qui ne marchent pas. Essaie chaque réponse dans la question du début."
+  ],
+  "ja": [
+   "むずかしい しきを とける かたちに かえよう。よけいな こたえが まじる ことも あるから、もとの しきで ためそう。"
+  ]
+ },
+ {
+  "ids": [
+   "dinh-li-sin",
+   "giai-tam-giac",
+   "triangle"
+  ],
+  "fr": [
+   "Dans un triangle, regarde chaque côté et l’angle qui lui fait face. Un plus grand angle fait face à un côté plus long. Diviser chaque longueur par le sinus de son angle donne toujours le même nombre. On s’en sert pour mesurer sans traverser une rivière."
+  ],
+  "ja": [
+   "さんかくの へんと むかいの かどを みよう。おおきい かどの むかいは ながいよ。へんの ながさを むかいの かどの サインで わると、どこも おなじ かず。かわを わたらずに はばを はかれるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "tich-vh"
+  ],
+  "fr": [
+   "Tu tires une luge de travers. Seule une partie de ta force la tire vers l’avant. Le produit scalaire mesure combien deux flèches vont ensemble, en tenant compte de leurs longueurs. À angle droit, il vaut zéro."
+  ],
+  "ja": [
+   "そりを ななめに ひくと、まえに ひくのは ちからの いちぶだよ。ふたつの やじるしが どれだけ おなじ むきかを ながさも いれて はかるよ。ちょっかくなら ゼロだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "hoc-may-tiep-10"
+  ],
+  "fr": [
+   "Pour comprendre un mot, la machine écoute davantage certains mots autour. Elle donne à chacun une part d’attention et mélange leurs informations selon ces parts."
+  ],
+  "ja": [
+   "ことばの いみを かんがえる とき、まわりの ことばを おなじだけ みるとは かぎらないよ。だいじな ことばの ぶんを おおく して あわせるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "duong-thang",
+   "duong-tron"
+  ],
+  "fr": [
+   "Une équation est une règle pour choisir des points. Pour une droite, les points sont alignés. Pour un cercle, ils sont tous à la même distance du centre. Essaie avec une ficelle tendue et un crayon."
+  ],
+  "ja": [
+   "しきは てんを えらぶ きまりだよ。まっすぐ ならぶと ちょくせん。まんなかから おなじ きょりの てんを ぜんぶ あつめると まる。ひもと えんぴつで ためそう。"
+  ]
+ },
+ {
+  "ids": [
+   "ba-conic"
+  ],
+  "fr": [
+   "Imagine que tu coupes un cône bien long. Selon le sens de la coupe, tu peux voir un ovale fermé, une courbe en bol ou, avec deux cônes pointe contre pointe, deux branches séparées."
+  ],
+  "ja": [
+   "とんがりぼうしを きる むきで、たまごの ような まるや おわんの ような せんに なるよ。さきを あわせた ふたつの ぼうしなら、はなれた ふたつの せんにも なるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "quy-tac",
+   "combo"
+  ],
+  "fr": [
+   "Choisis un seul fruit parmi deux pommes et trois poires. Tu ajoutes les choix. Choisis une pomme puis une poire. Pour chaque pomme, trois poires sont possibles. Tu multiplies."
+  ],
+  "ja": [
+   "りんご2こと なし3こから ひとつなら たしざん。りんごと なしを ひとつずつなら、どの りんごにも なしが 3とおり。だから かけざんだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "hoan-vi",
+   "to-hop-bai"
+  ],
+  "fr": [
+   "Pour une file, Léa puis Tom et Tom puis Léa font deux ordres. Pour une équipe, ce sont les mêmes enfants. Avant de compter, demande-toi si l’ordre change le choix."
+  ],
+  "ja": [
+   "ならぶ ときは、あいちゃんが さきか けんくんが さきかで ちがうね。ふたりの チームなら おなじ。じゅんばんが だいじか かんがえよう。"
+  ]
+ },
+ {
+  "ids": [
+   "nhi-thuc"
+  ],
+  "fr": [
+   "Dans chaque parenthèse, choisis la première lettre ou la seconde. Plusieurs chemins donnent le même produit. Le nombre devant ce produit compte ces chemins."
+  ],
+  "ja": [
+   "かっこの なかで いつも ひだりか みぎを えらんで かけるよ。おなじ こたえに なる えらびかたが いくつ あるかが、まえに つく かずだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "da-dien-10"
+  ],
+  "fr": [
+   "Sur une boîte, les coins sont les sommets, les bords où deux faces se rejoignent sont les arêtes et les parties plates sont les faces. Compte chaque partie une seule fois."
+  ],
+  "ja": [
+   "はこの かどが ちょうてん、かどを つなぐ せんが へん、たいらな ところが めん。ひとつずつ かぞえよう。"
+  ]
+ },
+ {
+  "ids": [
+   "sai-so",
+   "uoc-luong"
+  ],
+  "fr": [
+   "Tu penses qu’une ficelle mesure 10 cm. Elle mesure 11 cm. Ton estimation est proche. L’écart de 1 cm montre de combien tu t’es trompé."
+  ],
+  "ja": [
+   "ひもは 10センチくらいかな。はかると 11センチ。およその かずと ほんとうの ながさの さは 1センチだね。"
+  ]
+ },
+ {
+  "ids": [
+   "trung-vi"
+  ],
+  "fr": [
+   "Range les nombres. Le milieu donne la médiane. S’il y a deux nombres au milieu, prends leur moyenne. Les quartiles marquent les quarts. Le mode est le nombre le plus fréquent."
+  ],
+  "ja": [
+   "かずを ちいさい じゅんに ならべよう。まんなかの かずが「ちゅうおうち」。まんなかに ふたつ ある ときは、その ふたつの へいきんだよ。4つに わける さかいも みよう。いちばん よく でる かずが「さいひんち」だよ。"
+  ]
+ },
+ {
+  "ids": [
+   "hoc-may-10"
+  ],
+  "fr": [
+   "Imagine que tu tires une bille, la remets, puis tires encore. L’indice de Gini mesure la chance d’avoir deux couleurs différentes. Avec une seule couleur, il vaut zéro."
+  ],
+  "ja": [
+   "たまを ひいて もどし、また ひくよ。いろが ちがう ことが どれくらい あるかで、まざりぐあいが わかるよ。ひといろなら ゼロだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "liet-ke",
+   "probability",
+   "xs-bien-co"
+  ],
+  "fr": [
+   "Fais la liste des résultats qui ont tous la même chance. Compte ceux que tu souhaites, puis divise par le nombre de tous les résultats. Sur un dé équilibré, trois faces sur six sont paires."
+  ],
+  "ja": [
+   "おなじ でやすさの こたえを ぜんぶ ならべよう。ほしい こたえの かずを ぜんぶの かずで わるよ。さいころで ぐうすうは 6つの うち 3つだね。"
+  ]
+ },
+ {
+  "ids": [
+   "bien-co-doi"
+  ],
+  "fr": [
+   "Il pleut ou il ne pleut pas. Ces deux possibilités couvrent tout et ne se produisent pas ensemble au même endroit au même instant. Si tu connais une chance, enlève-la du tout pour trouver l’autre."
+  ],
+  "ja": [
+   "いま ここで あめが ふっているか、ふっていないか、どちらかだよ。ぜんぶから ひとつの ぶんを ひくと、もう ひとつの ぶんだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "rut-gon-can",
+   "nhan-can",
+   "so-thuc"
+  ],
+  "fr": [
+   "Quelle longueur de côté donne un carré de 9 cases ? 3, car 3 fois 3 font 9. C’est la racine carrée de 9. Pour les nombres positifs ou nuls, on peut aussi séparer la racine d’un produit en deux racines multipliées."
+  ],
+  "ja": [
+   "9ますの ましかくは たてに いくつ？ 3と3を かけて9だから 3だね。これが 9の ルート。マイナスでない かずなら、かけてから ルートを とっても、べつべつに とって かけても おなじだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "hoc-may-9",
+   "hoc-may-tiep-9"
+  ],
+  "fr": [
+   "Tu vises le centre. Un tir va trop à gauche et un autre autant à droite. Les écarts signés s’annulent, mais tu as raté deux fois. Multiplie chaque écart par lui-même pour que les deux erreurs comptent."
+  ],
+  "ja": [
+   "まとを ねらって、ひだりに 1、みぎに 1ずれたよ。マイナス1と プラス1を たすと ゼロ。でも、どちらも はずれだね。ずれの おおきさを それぞれ ふたつ かけてから たすと、1×1と 1×1で 2。どちらの ずれも かぞえられるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "he-hai-an",
+   "he-the",
+   "he-gia-ve"
+  ],
+  "fr": [
+   "Deux indices parlent des deux mêmes choses cachées. Si deux paniers ont les mêmes pommes, enlève-les des deux pour comparer le reste. Ou remplace le prix inconnu par ce que le premier indice te dit. La réponse doit marcher pour les deux indices."
+  ],
+  "ja": [
+   "ふたつの なぞに おなじ ものが でるよ。おなじ ぶんを ひいて のこりを くらべるか、わかった ことを もう ひとつの なぞに いれてみよう。どちらにも あう こたえを さがすよ。"
+  ]
+ },
+ {
+  "ids": [
+   "delta",
+   "viete"
+  ],
+  "fr": [
+   "Une parabole peut couper la ligne zéro deux fois, la toucher une fois ou la manquer. Le signe du discriminant indique lequel de ces cas se produit : positif, nul ou négatif. Quand on a deux solutions, les règles de Viète relient leur somme et leur produit aux nombres de l’équation."
+  ],
+  "ja": [
+   "おわんの せんと ゼロの せんが あうのは 2かい、1かい、または 0かい。はんべつしきが プラス、ゼロ、マイナスの じゅんだよ。ふたつの こたえを たした かずと かけた かずは もとの しきからも わかるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "bpt-mot-an",
+   "bpt-am"
+  ],
+  "fr": [
+   "Une inéquation cherche tous les nombres assez grands ou assez petits. Sur une ligne, 2 est à droite de 1. Change les signes et −2 est à gauche de −1. Voilà pourquoi diviser par un nombre négatif retourne le signe de comparaison."
+  ],
+  "ja": [
+   "あう かずを ぜんぶ さがそう。2は 1より おおきいけど、マイナス2は マイナス1より ちいさいよ。マイナスの かずで わると くらべる むきが ぎゃくに なるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "ti-so-lg",
+   "canh-lg"
+  ],
+  "fr": [
+   "Imagine une rampe qui monte depuis le sol. Regarde l’angle qu’elle fait avec le sol. Divise la hauteur par la longueur de la rampe pour trouver le sinus. Pour le cosinus, divise la distance au sol par la longueur de la rampe. Pour la tangente, divise la hauteur par la distance au sol. Si l’angle ne change pas, ces trois résultats restent les mêmes."
+  ],
+  "ja": [
+   "まっすぐな すべりだいと じめんが つくる かくどを みよう。てっぺんの ましたから すべりおりる ところまでが よこの ながさだよ。たかさを すべる ながさで わると サイン。よこの ながさを すべる ながさで わると コサイン。たかさを よこの ながさで わると タンジェントだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "tiep-tuyen"
+  ],
+  "fr": [
+   "Une roue touche le sol en un seul point sur ton dessin. La droite du sol est tangente au cercle. Elle fait un angle droit avec le rayon qui arrive à ce point."
+  ],
+  "ja": [
+   "わが ゆかに ひとつの てんで ふれているね。そこから まんなかに ひいた せんと ゆかは ちょっかくに なるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "goc-noi-tiep"
+  ],
+  "fr": [
+   "Marque deux points sur un cercle. Regarde le même arc depuis le centre puis depuis le bord opposé. L’angle au bord vaut la moitié de celui du centre."
+  ],
+  "ja": [
+   "まるの ふちの おなじ ぶぶんを、まんなかと むこうの ふちから みよう。ふちから みた かくどは まんなかから みた かくどの はんぶんだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "tru",
+   "non-cau",
+   "hinh-cau-9"
+  ],
+  "fr": [
+   "Le volume dit combien de place prend l’objet. L’aire dit combien de papier il faudrait pour le couvrir. Une boîte ronde a des couches identiques. Dans un cône ou une boule, les couches changent de taille."
+  ],
+  "ja": [
+   "なかに どれだけ はいるかが「かさ」。そとがわを すきまなく つつむのに いる かみの ひろさが「ひょうめんせき」だよ。つつは どこも おなじ ふとさ。とんがりぼうしや ボールは ばしょで ふとさが かわるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "tan-so-tuong-doi",
+   "tong-tuong-doi",
+   "hoc-may-5",
+   "hoc-may-tiep-5"
+  ],
+  "fr": [
+   "Sur dix réponses, huit sont justes et deux sont fausses. Huit, c’est le nombre de réussites. Huit sur dix, c’est leur part. Avec les deux autres, tu retrouves le tout, soit 100 %."
+  ],
+  "ja": [
+   "10かいの うち 8かい あたり、2かい はずれ。8は あたりの かず。10の うち 8は あたりの わりあい。はずれと あわせて ぜんぶで 100パーセントだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "hoa-von"
+  ],
+  "fr": [
+   "Tu as payé la table du stand et le matériel. Dès que l’argent des ventes couvre exactement ces frais, tu n’as ni gagné ni perdu. C’est le seuil de rentabilité."
+  ],
+  "ja": [
+   "おみせの ばしょと ざいりょうに つかった おかねを、うった おかねで ちょうど はらえたよ。もうけも そんも ゼロの ところだね。"
+  ]
+ },
+ {
+  "ids": [
+   "binh-phuong-tong"
+  ],
+  "fr": [
+   "Allonge les deux côtés d’un carré. Tu ajoutes deux bandes et un petit carré dans le coin. Si tu comptes seulement les deux carrés, tu oublies les deux bandes. Pour raccourcir, attention au coin enlevé deux fois."
+  ],
+  "ja": [
+   "ましかくの たてと よこを のばすと、ほそい ところが ふたつと、かどに ちいさな ましかくが ふえるよ。ちぢめる ときは かどを にど ひかないでね。"
+  ]
+ },
+ {
+  "ids": [
+   "hieu-binh",
+   "phan-tich",
+   "da-thuc"
+  ],
+  "fr": [
+   "Un polynôme réunit des morceaux comme un nombre, une longueur, son carré ou son cube. Factoriser, c’est retrouver une multiplication derrière une somme ou une différence. On peut ainsi regrouper des petits cubes en blocs."
+  ],
+  "ja": [
+   "ましかくに ならべた つみきの すみから、ちいさな ましかくを とろう。のこった ところを ふたつに わけて ならべなおすと、ながしかくに なるよ。ひきざんで もとめた かずが、たてと よこの かけざんでも わかるね。"
+  ]
+ },
+ {
+  "ids": [
+   "phan-thuc"
+  ],
+  "fr": [
+   "Une fraction est une division. Même avec des lettres, tu ne peux pas partager en zéro groupe. Avant de simplifier, note les nombres qui rendraient le bas égal à zéro."
+  ],
+  "ja": [
+   "ぶんすうは わりざんだよ。もじが あっても ゼロでは われないね。みじかく かく まえに、したが ゼロに なる かずを はずそう。"
+  ]
+ },
+ {
+  "ids": [
+   "pt-bac-nhat",
+   "gia-tri-bt",
+   "chi-phi-in"
+  ],
+  "fr": [
+   "Une lettre tient la place d’un nombre. Si tu connais le nombre de feuilles, remplace la lettre pour calculer le prix. Si tu connais le prix, fais le chemin inverse pour trouver le nombre de feuilles."
+  ],
+  "ja": [
+   "もじは かずの かわりだよ。かみの まいすうを いれると ねだんが わかるよ。ねだんが わかっていれば、ぎゃくに まいすうを さがせるね。"
+  ]
+ },
+ {
+  "ids": [
+   "ham-bac-nhat",
+   "hoc-may-8",
+   "so-sanh-goi"
+  ],
+  "fr": [
+   "Pour louer un vélo, tu paies une somme au départ, puis le même prix pour chaque heure. Sur le dessin, le prix suit une droite. Là où deux droites se croisent, les deux vélos coûtent autant. Une droite peut aussi servir à faire une prévision."
+  ],
+  "ja": [
+   "じてんしゃを かりると、はじめの おかねに 1じかんごとに おなじ ぶんが ふえるよ。えに すると まっすぐな せん。ふたつの せんが あう ところでは ねだんが おなじだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "hoc-may-tiep-8"
+  ],
+  "fr": [
+   "Un petit calcul dans la machine ressemble à un interrupteur. Il additionne les indices, certains comptant plus que d’autres. Dans ce modèle, il s’allume si le total franchit le seuil prévu."
+  ],
+  "ja": [
+   "きかいの なかの スイッチを かんがえよう。てがかりに おもみを つけて たすよ。きめた さかいを こえたら スイッチが はいるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "ti-so-dong-dang",
+   "ban-do"
+  ],
+  "fr": [
+   "Sur une carte, chaque longueur est réduite de la même façon. Si 1 cm représente 2 km, 3 cm représentent 6 km. La forme reste la même."
+  ],
+  "ja": [
+   "ちずでは どの ながさも おなじ わりあいで ちぢめるよ。1センチが 2キロなら 3センチは 6キロ。かたちは おなじだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "pitago"
+  ],
+  "fr": [
+   "Dessine un triangle avec un coin droit. Construis un carré sur chacun des trois côtés. Les deux petits carrés couvrent ensemble autant de place que le grand. Cela permet de trouver la longueur d’une diagonale."
+  ],
+  "ja": [
+   "ちょっかくの ある さんかくの へんに ひとつずつ ましかくを かこう。ちいさな ふたつの ひろさを たすと、おおきな ましかくの ひろさに なるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "binh-hanh"
+  ],
+  "fr": [
+   "Fais glisser le haut d’un rectangle sur le côté. Les bords opposés restent parallèles. C’est un parallélogramme. Avec quatre coins droits, c’est un rectangle."
+  ],
+  "ja": [
+   "ながしかくの うえを よこに ずらしても、むかいの へんは へいこうだね。これが へいこうしへんけい。かどが ぜんぶ ちょっかくなら ちょうほうけいだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "chop-deu",
+   "chop-tu-giac-deu"
+  ],
+  "fr": [
+   "Une pyramide régulière a sa pointe juste au-dessus du centre de sa base régulière. Pour couvrir ses côtés, additionne les aires des triangles. Ne compte pas le dessous."
+  ],
+  "ja": [
+   "そこが ましかくで、そこの まんなかの まうえに てっぺんが ある ピラミッドを みよう。よこを つつむ かみの ひろさは、まわりの 4つの さんかくの ひろさを たすと わかるよ。そこは いれないよ。"
+  ]
+ },
+ {
+  "ids": [
+   "huu-ti-bai",
+   "phan-am",
+   "hon-so"
+  ],
+  "fr": [
+   "Une fraction dit combien de parts égales on prend. Une pizza et demie, c’est trois moitiés. Un signe moins peut indiquer ce qu’on doit rendre. Pour additionner, compte des parts de même taille."
+  ],
+  "ja": [
+   "おなじ おおきさに わけた いくつぶんかな。ピザ1まいと はんぶんは、はんぶんが みっつ。マイナスは かえす ぶんにも つかうよ。たす ときは おおきさを そろえよう。"
+  ]
+ },
+ {
+  "ids": [
+   "ti-le-thuc",
+   "dai-luong-ti-le",
+   "gia-ti-le",
+   "nang-suat-in"
+  ],
+  "fr": [
+   "Au même prix par fruit, deux fois plus de fruits coûtent deux fois plus. Pour le même travail partagé également, deux fois plus de machines identiques mettent deux fois moins de temps. Regarde ce qui reste pareil."
+  ],
+  "ja": [
+   "おなじ ねだんの りんごを 2ばい かうと、おかねも 2ばい。おなじ しごとを おなじ はやさの きかいで わけると、2ばいの だいすうなら じかんは はんぶんだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "hoc-may-7",
+   "hoc-may-tiep-7"
+  ],
+  "fr": [
+   "Tu cherches les dessins de chats. Sur tous les chats, quelle part as-tu trouvée ? C’est le rappel. Parmi les dessins que tu as choisis, quelle part montre vraiment un chat ? C’est la précision."
+  ],
+  "ja": [
+   "ねこの えを さがそう。ねこの え ぜんぶの うち、いくつ みつけたかな。もってきた え ぜんぶの うち、いくつが ねこかな。くらべる もとが ちがうよ。"
+  ]
+ },
+ {
+  "ids": [
+   "tong-goc",
+   "bang-nhau",
+   "can-deu"
+  ],
+  "fr": [
+   "Les trois coins d’un triangle mis côte à côte font un angle plat. Si deux côtés ont la même longueur, les angles qui leur font face sont égaux. Avec trois côtés égaux, les trois angles sont égaux. Deux triangles superposables ont la même forme et la même taille."
+  ],
+  "ja": [
+   "さんかくの かどを みっつ ならべると まっすぐ。おなじ ながさの へんの むかいは おなじ かくど。3へんが おなじなら かども みんな おなじ。ぴったり かさなる さんかくは かたちも おおきさも おなじだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "doan-thang"
+  ],
+  "fr": [
+   "Note la hauteur d’une plante chaque jour. Relie les points dans l’ordre. Les parties qui montent le plus vite montrent quand la plante a le plus grandi par jour."
+  ],
+  "ja": [
+   "まいにち くさの たかさに てんを うって つなごう。いちばん ぐんと あがる ところが いちにちで いちばん のびた ところだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "lang-tru-dung-7",
+   "hinh-hop-6",
+   "hop-lap-phuong-7",
+   "hinh-hop-10",
+   "hop",
+   "lap-phuong"
+  ],
+  "fr": [
+   "Imagine des couches identiques empilées bien droit. Pour trouver le volume, multiplie l’aire de la base par la hauteur. Dans un cube, longueur, largeur et hauteur sont égales."
+  ],
+  "ja": [
+   "おなじ かたちを まっすぐ かさねるよ。そこの ひろさに たかさを かけると かさが わかるよ。さいころの かたちは たて、よこ、たかさが みんな おなじだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "doc-100000",
+   "doc-trieu",
+   "chuc",
+   "tram"
+  ],
+  "fr": [
+   "La place d’un chiffre dit ce qu’il vaut. Dans 23, le 2 veut dire deux paquets de dix. Chaque pas vers la gauche fait un paquet dix fois plus grand. Pour lire un grand nombre, sépare les chiffres par groupes de trois depuis la droite."
+  ],
+  "ja": [
+   "23の 2は 10が ふたつの こと。ひだりへ ひとつ いくたびに ひとまとまりが 10ばいに なるよ。おおきな かずは みぎから 4けたずつに すると まんや おくが よめるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "so-sanh-chuc",
+   "so-sanh-tram",
+   "so-sanh-trieu",
+   "so-lon-hon",
+   "kien-tra-dang-nhap"
+  ],
+  "fr": [
+   "Pour comparer deux nombres entiers positifs écrits sans zéro devant, regarde celui qui a le plus de chiffres. S’ils ont autant de chiffres, avance depuis la gauche. Le premier chiffre différent décide. Le côté ouvert du signe regarde le plus grand."
+  ],
+  "ja": [
+   "0、1、2と かぞえる かずを くらべよう。あたまに 0を つけずに かくと、けたの おおい ほうが おおきいよ。けたの かずが おなじなら、ひだりから みて、はじめて ちがう ところで くらべよう。しるしは おおきい ほうに ひらくよ。"
+  ]
+ },
+ {
+  "ids": [
+   "hoc-may-1",
+   "hoc-may-tiep-1",
+   "hoc-may-tiep-3"
+  ],
+  "fr": [
+   "Chaque petit modèle ou voisin donne une voix. Compte les voix de chaque côté. Le plus grand nombre gagne. Leur différence donne l’avance. S’il y a égalité, il faut une règle pour décider."
+  ],
+  "ja": [
+   "ひとつずつ えらんだ こたえを かぞえるよ。おおい ほうが かち。ひきざんで いくつ おおいか わかるよ。おなじなら きめかたが いるね。"
+  ]
+ },
+ {
+  "ids": [
+   "cong-nho",
+   "cong-khong-nho",
+   "tru-nho",
+   "tru-khong-nho"
+  ],
+  "fr": [
+   "Dix unités font un paquet de dix. Pour ajouter, fais un paquet dès que tu as dix unités. Pour enlever, ouvre un paquet si tu n’as pas assez d’unités. Tu changes le rangement, pas le nombre d’objets."
+  ],
+  "ja": [
+   "10こで ひとたば。たして 10こに なったら たばに するよ。ひく ときに ばらが たりなければ ひとたば ほどくよ。ならべかたが かわっても かずは おなじだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "so-la-ma"
+  ],
+  "fr": [
+   "Les chiffres romains utilisent des lettres. V vaut cinq et I vaut un. Après V, on ajoute un : VI vaut six. Devant V, on enlève un : IV vaut quatre."
+  ],
+  "ja": [
+   "むかしの ローマの かずだよ。Vは5、Iは1。VIは うしろに 1を たして6。IVは まえの 1を ひいて4だよ。"
+  ]
+ },
+ {
+  "ids": [
+   "doi-the",
+   "gom-the",
+   "tien-thua",
+   "tiet-kiem",
+   "gio-hang",
+   "doi-song"
+  ],
+  "fr": [
+   "Réunis les prix pour savoir combien payer. Compare avec ce que tu as. Si tu as plus, la différence est ce qui reste. Si tu as moins, elle dit combien il te manque."
+  ],
+  "ja": [
+   "ねだんを たして、もっている ぶんと くらべよう。おおく もっていたら さが のこり。すくなければ さが たりない ぶんだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "hinh-deu"
+  ],
+  "fr": [
+   "Une figure régulière a tous ses côtés égaux et tous ses angles égaux. Plie-la pour que les deux moitiés se couvrent exactement. Le pli est un axe de symétrie."
+  ],
+  "ja": [
+   "へんが みんな おなじ ながさで、かども みんな おなじ ひらきの かたちだよ。おって ぴったり かさなる とき、おりめが たいしょうの じくだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "gap-khuc",
+   "chu-vi-3"
+  ],
+  "fr": [
+   "Une ligne brisée change de direction. Additionne la longueur de tous ses morceaux. Si tu fais tout le tour d’une figure, tu mesures son périmètre. Pour un rectangle, compte deux longueurs et deux largeurs."
+  ],
+  "ja": [
+   "まがった みちも まっすぐな ところを ひとつずつ たそう。ぐるっと ひとまわりが まわりの ながさ。ながしかくなら たてと よこを 2かいずつ たすよ。"
+  ]
+ },
+ {
+  "ids": [
+   "diem-duong"
+  ],
+  "fr": [
+   "Un point marque un endroit. Un segment relie deux points et s’arrête aux deux bouts. Une demi-droite continue d’un seul côté. Une droite continue des deux côtés."
+  ],
+  "ja": [
+   "てんは ばしょの しるし。ふたつの てんの あいだだけなら せんぶん。かたほうに ずっと のびると はんちょくせん、りょうほうなら ちょくせんだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "met-cm",
+   "don-vi-do",
+   "do-cm"
+  ],
+  "fr": [
+   "Mesurer une longueur, c’est compter combien de fois une petite longueur tient dedans. Un mètre contient 100 centimètres. Avant d’ajouter deux mesures, écris-les dans la même unité."
+  ],
+  "ja": [
+   "ながさは おなじ ながさが いくつぶんかで はかるよ。1メートルは 100センチ。たす まえに おなじ たんいに そろえよう。"
+  ]
+ },
+ {
+  "ids": [
+   "doi-gio",
+   "khoang-gio",
+   "xem-gio"
+  ],
+  "fr": [
+   "La petite aiguille montre les heures, la grande les minutes. Un tour de la grande aiguille dure 60 minutes, soit une heure. Pour savoir combien de temps a passé, avance du début jusqu’à la fin."
+  ],
+  "ja": [
+   "みじかい はりは なんじ、ながい はりは なんぷん。ながい はりが ひとまわりで 60ぷん、つまり 1じかん。はじまりから おわりまで すすんだ ぶんが かかった じかんだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "nhan-hai-chu",
+   "nhan-thap-phan"
+  ],
+  "fr": [
+   "Multiplier, c’est prendre plusieurs fois une quantité ou une partie de cette quantité. Pour 12 fois, prends 10 fois puis 2 fois et réunis. Pour 0,5 fois, prends la moitié."
+  ],
+  "ja": [
+   "12ばいなら 10ばいと 2ばいを あわせるよ。0.5ばいなら はんぶん。かけざんでも ちいさく なる ことが あるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "ti-so-5",
+   "ti-so-phan-tram",
+   "so-sanh-ti-so",
+   "mot-phan-tram",
+   "doi-phan-tram",
+   "ti-le-chi",
+   "giam-gia"
+  ],
+  "fr": [
+   "Un rapport compare deux quantités. Un pourcentage compare à 100. La moitié, c’est 50 sur 100. Pour une réduction de 50 %, enlève la moitié du prix de départ."
+  ],
+  "ja": [
+   "ふたつの かずを くらべるよ。ぜんぶを 100と みた ときの いくつぶんかが パーセント。はんぶんは 50パーセント。50パーセントびきなら もとの ねだんの はんぶんを ひくよ。"
+  ]
+ },
+ {
+  "ids": [
+   "quat-5",
+   "doc-quat",
+   "quat-tron"
+  ],
+  "fr": [
+   "Le disque entier représente tout le groupe. Une part qui remplit la moitié du disque représente la moitié du groupe. Regarde aussi combien de personnes il y a au total."
+  ],
+  "ja": [
+   "まる ぜんぶが みんなの ぶん。まるの はんぶんなら ひとの かずも はんぶん。なんにんか しるには ぜんぶで なんにんかも みよう。"
+  ]
+ },
+ {
+  "ids": [
+   "chia-du",
+   "bang-chia",
+   "chia-quy",
+   "chia-deu",
+   "don-gia"
+  ],
+  "fr": [
+   "Diviser, c’est faire des parts égales. Avec 7 pommes entières pour 3 enfants, chacun reçoit 2 pommes et il en reste 1. Si rien ne reste, le partage est exact. Pour le prix d’un seul objet, partage le prix entre les objets identiques."
+  ],
+  "ja": [
+   "7この りんごを 3にんで おなじ かずずつ わけると、2こずつで 1こ あまるよ。あまりが ゼロなら ぴったり。おなじ ものの ねだんも わると ひとつぶんが わかるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "ucln",
+   "so-nguyen-to"
+  ],
+  "fr": [
+   "Un nombre premier, comme 5, ne se partage exactement qu’en un groupe ou en groupes de un. Pour 6 et 8, le plus grand paquet commun contient 2 objets. Le premier total positif qu’on peut faire avec des paquets de 6 ou de 8 est 24."
+  ],
+  "ja": [
+   "5は 1と 5でしか わりきれないから そすうだよ。6こと 8こを どちらも ぴったり わけられる いちばん おおきな まとまりは 2こ。6こずつでも 8こずつでも つくれる はじめの おなじ かずは 24だよ。"
+  ]
+ },
+ {
+  "ids": [
+   "trung-binh-4",
+   "hoc-may-4",
+   "hoc-may-tiep-4"
+  ],
+  "fr": [
+   "Si tu partages tout à parts égales, chacun reçoit la moyenne. Pour des points sur une ligne, la moyenne de leurs positions donne leur centre. Si un point arrive, ajoute sa position au total et divise par le nouveau nombre de points."
+  ],
+  "ja": [
+   "ぜんぶを おなじだけ わけた ひとりぶんが へいきん。せんの うえの てんの ばしょも ならすと まんなかが わかるよ。てんが ふえたら あたらしい かずで わりなおそう。"
+  ]
+ },
+ {
+  "ids": [
+   "phan-nho",
+   "phan-lon",
+   "phan-bang",
+   "so-sanh-phan-4",
+   "trung-diem"
+  ],
+  "fr": [
+   "Coupe en parts égales. Le nombre du bas dit en combien de parts, celui du haut combien tu en prends. Une moitié vaut deux quarts. Le milieu partage un segment en deux longueurs égales. Diviser par un quart demande combien de quarts tiennent dedans."
+  ],
+  "ja": [
+   "おなじ おおきさに わけるよ。したの かずは いくつに わけたか、うえは いくつ とるか。はんぶんは 4つに わけた 2つぶん。まんなかの てんは せんを おなじ ながさに わけるよ。4ぶんの1で わるのは、それが いくつ はいるか きく ことだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "lam-tron",
+   "lam-tron-3"
+  ],
+  "fr": [
+   "Arrondir, c’est remplacer un nombre par un nombre proche, plus facile à dire. À la dizaine près, 28 devient 30 parce qu’il est plus près de 30 que de 20."
+  ],
+  "ja": [
+   "ちかくて いいやすい かずに するよ。28は 20より 30に ちかいから、10ずつで みると およそ 30だよ。"
+  ]
+ },
+ {
+  "ids": [
+   "thu-tu-tinh"
+  ],
+  "fr": [
+   "Les parenthèses disent ce qu’il faut faire ensemble en premier. Ensuite viennent les puissances, puis les multiplications et divisions, puis les additions et soustractions. À chaque paire de même rang, avance de gauche à droite."
+  ],
+  "ja": [
+   "まず かっこの なか。つぎに 2³の ように おなじ かずを くりかえし かける「べき」。その あと、かけざんと わりざんを ひだりから じゅんに するよ。さいごに たしざんと ひきざんを ひだりから じゅんに しよう。"
+  ]
+ },
+ {
+  "ids": [
+   "luy-thua"
+  ],
+  "fr": [
+   "Dans 2³, le petit 3 dit d’écrire trois fois le 2 et de multiplier. On obtient 2 × 2 × 2, donc 8."
+  ],
+  "ja": [
+   "2³の ちいさい 3は、2を みっつ ならべて かける しるし。2 × 2 × 2で 8だよ。"
+  ]
+ },
+ {
+  "ids": [
+   "cong-tru-nguyen",
+   "tri-tuyet-doi",
+   "thap-phan-am",
+   "so-du-quy"
+  ],
+  "fr": [
+   "Sur une ligne, les nombres négatifs sont à gauche de zéro. En partant de zéro, avancer de 3 puis reculer de 5 mène à −2. La distance à zéro est 2, sans le signe. Une dépense fait aussi reculer ton solde."
+  ],
+  "ja": [
+   "ゼロの ひだりが マイナス。ゼロから みぎに 3、ひだりに 5で マイナス2。ゼロまでの きょりは 2だよ。おかねを つかうと のこりも へるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "goc-4",
+   "so-do-goc"
+  ],
+  "fr": [
+   "Un angle mesure une ouverture, pas la longueur des deux branches. Un coin de feuille fait 90 degrés. Moins ouvert, il est aigu. Plus ouvert mais pas encore plat, il est obtus. À plat, il fait 180 degrés."
+  ],
+  "ja": [
+   "かくどは せんの ながさでなく ひらきぐあいだよ。かみの かどは 90ど。それより せまいと えいかく。ひろくて 180どより ちいさいと どんかく。まっすぐなら 180どだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "hinh-tron-3",
+   "hinh-tron-5"
+  ],
+  "fr": [
+   "Le rayon va du centre au bord. La circonférence est la longueur du tour. L’aire est la place à l’intérieur. Pour une pizza, pense à la longueur de la croûte puis à la place pour la sauce."
+  ],
+  "ja": [
+   "まんなかから ふちまでが はんけい。ピザの ふちを ひとまわり した ながさが えんしゅう。ソースを ぬる ところの ひろさが めんせきだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "tam-giac-thang"
+  ],
+  "fr": [
+   "Deux triangles identiques assemblés peuvent former un parallélogramme. Un seul prend la moitié de la place. Avec deux trapèzes identiques, les deux bases mises bout à bout donnent la base du grand parallélogramme."
+  ],
+  "ja": [
+   "おなじ さんかくを ふたつ あわせると へいこうしへんけいに できるよ。ひとつの ひろさは はんぶん。だいけいも ふたつ あわせると、うえと したを たした ながさが そこの ながさだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "buoc-dao-ham"
+  ],
+  "fr": [
+   "Sur une droite graduée, 2 et −2 sont à la même distance de zéro, de chaque côté. Ce sont des nombres opposés. Remplace 2 par (−2) dans le calcul 2 × 2. Tu obtiens (−2) × (−2). Les deux calculs donnent 4."
+  ],
+  "ja": [
+   "0から みぎに 2つ すすむと 2、ひだりに 2つ すすむと −2 だよ。2 × 2 の ふたつの 2を、どちらも (−2) に かえてみよう。(−2) × (−2) も、こたえは 4 だよ。"
+  ]
+ },
+ {
+  "ids": [
+   "chuyen-dong"
+  ],
+  "fr": [
+   "Si tu avances toujours à la même vitesse, chaque seconde ajoute la même distance. Multiplie la distance d’une seconde par le nombre de secondes pour trouver tout le trajet."
+  ],
+  "ja": [
+   "おなじ はやさで すすむと、1びょうごとに おなじ だけ すすむよ。1びょうに すすむ ながさに、なんびょう すすんだかを かけると、ぜんぶで どれだけ すすんだかが わかるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "tai-chinh"
+  ],
+  "fr": [
+   "Investir, c’est utiliser de l’argent aujourd’hui dans l’espoir d’en avoir plus demain. Tu peux aussi en perdre. Pour savoir si une idée aide vraiment, écris la règle avant le jeu, essaie-la sur de nouveaux jours et retire tous les frais. Gagner une fois ne suffit pas."
+  ],
+  "ja": [
+   "いま おかねを つかって、あとで ふえる ことを ねらうよ。へる ことも あるよ。やりかたを さきに きめて、まだ みていない ひで ためそう。かかった おかねも ひくよ。いちど かっても つぎは わからないよ。"
+  ]
+ },
+ {
+  "ids": [
+   "ke-toan",
+   "doanh-thu-quay"
+  ],
+  "fr": [
+   "La recette, c’est tout ce que les clients paient. Le bénéfice, c’est ce qui reste après les frais. Note chaque vente et chaque dépense. Si tu reçois 5 pièces pour un livre qui t’en a coûté 3, tu gagnes 2 pièces sans autres frais."
+  ],
+  "ja": [
+   "ものを うって もらった おかねが「うりあげ」。そこから かかった おかねを ひくと、もうけが わかるよ。コイン 3まいで かった ほんを 5まいで うったよ。ほかに おかねが かからなければ、もうけは 2まいだね。でた おかねも はいった おかねも かいて おこう。"
+  ]
+ },
+ {
+  "ids": [
+   "kinh-te"
+  ],
+  "fr": [
+   "On n’a pas toujours assez de temps ou d’argent pour tout faire. Choisir une chose oblige parfois à renoncer à une autre. Si tu peux acheter un seul goûter, que laisses-tu en choisissant le pain ?"
+  ],
+  "ja": [
+   "じかんも おかねも かぎりが あるよ。おやつを ひとつだけ かえる とき、パンを えらぶと なにを あきらめるかな。えらぶ ときは そちらも かんがえるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "dinh-gia"
+  ],
+  "fr": [
+   "L’argent entre et sort à des moments différents. Une pièce aujourd’hui peut déjà servir. Une pièce promise pour plus tard peut ne pas arriver. Pour comparer, on cherche ce que les sommes futures vaudraient aujourd’hui."
+  ],
+  "ja": [
+   "いまの コインは すぐ つかえるね。あとで もらう やくそくは もらえない ことも あるよ。いつ はいって いつ でるかを みて、いまなら いくらかに なおして くらべるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "cau-truc-von"
+  ],
+  "fr": [
+   "Une boutique peut utiliser l’argent des propriétaires ou en emprunter. Dans un monde imaginaire sans impôts ni frais et avec les mêmes projets, changer seulement ce partage ne change pas la valeur totale de la boutique. Dans la vie, les frais et les difficultés de remboursement comptent."
+  ],
+  "ja": [
+   "おみせの おかねには じぶんの ぶんと かりた ぶんが あるよ。ぜいきんや てすうりょうが ない りそうの せかいでは、しごとが おなじなら わけかたを かえても おみせの ねうちは おなじ。ほんとうは かえせない ことも かんがえるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "chuyen"
+  ],
+  "fr": [
+   "Une question difficile cache souvent plusieurs petites questions. Dis ce que tu sais, dessine ce que tu cherches et explique pourquoi chaque pas marche. Un seul essai réussi ne montre pas que ça marche toujours."
+  ],
+  "ja": [
+   "むずかしい といを ちいさく わけよう。わかる ことと さがす ものを えに して、どうして そうなるかを ひとつずつ いおう。いちど できても いつも できるとは かぎらないよ。"
+  ]
+ },
+ {
+  "ids": [
+   "python"
+  ],
+  "fr": [
+   "Un programme est une liste de consignes pour la machine. Une boucle dit de refaire une étape. Une condition dit de la faire seulement si une règle est vraie. Par exemple, tant que la boîte contient des crayons, range-les un par un.",
+   "Donne deux consignes à ton robot pour ranger un livre dans une boîte fermée.",
+   "Ouvre la boîte. Pose le livre dedans. Si tu inverses les étapes, le couvercle te gêne !"
+  ],
+  "ja": [
+   "プログラムは、きかいに してほしい ことを じゅんに かいた ものだよ。「はこに えんぴつが あったら 1ぽん とりだす」を くりかえすと、はこは からに なるね。",
+   "ふたの しまった はこに ほんを いれるよ。ふたつの しじを だしてみよう。",
+   "ふたを あけて。ほんを いれて。ぎゃくだと ふたが じゃまだね。"
+  ]
+ },
+ {
+  "ids": [
+   "vat-ly"
+  ],
+  "fr": [
+   "La physique cherche des règles pour expliquer ce qui bouge ou change. Un miroir renvoie la lumière vers tes yeux. Entre l’air et l’eau, la lumière peut changer de direction. C’est pour cela qu’une paille droite semble pliée dans un verre.",
+   "Regarde dans un miroir et lève la main. Que fait la main que tu vois ?",
+   "Elle se lève aussi. La lumière va de ta main au miroir puis à tes yeux."
+  ],
+  "ja": [
+   "ものが どう うごくか、どう かわるかの きまりを さがすよ。かがみは ひかりを はねかえすよ。みずと くうきの さかいでは ひかりの むきが かわる ことが あるよ。だから コップの ストローが まがって みえるんだ。",
+   "かがみの まえで てを あげよう。かがみの なかの ては どうなる？",
+   "いっしょに あがるね。てから きた ひかりが かがみで はねて、めに とどくよ。"
+  ]
+ },
+ {
+  "ids": [
+   "hoa"
+  ],
+  "fr": [
+   "La chimie étudie de quoi les choses sont faites et comment elles changent. Le sucre qui se dissout se disperse dans l’eau. Il reste du sucre. Quand le fer rouille, il se forme une autre matière.",
+   "Avec un adulte, remue un peu de sucre dans un verre d’eau froide. Où sont les grains ?",
+   "Le sucre est toujours là. Il est réparti dans l’eau en morceaux trop petits pour tes yeux."
+  ],
+  "ja": [
+   "ものが なにで できていて、どう かわるかを しらべるよ。みずに とけた さとうは みえなくても さとうの まま。てつが さびると べつの ものが できるよ。",
+   "おとなと いっしょに みずに さとうを すこし いれて まぜよう。つぶは どこ？",
+   "みえなくても さとうは あるよ。とても ちいさく なって みずの なかに ひろがったんだ。"
+  ]
+ },
+ {
+  "ids": [
+   "sinh-hoc"
+  ],
+  "fr": [
+   "La biologie étudie comment les êtres vivants grandissent et vivent. Une racine prend de l’eau. Les feuilles se servent de lumière pour fabriquer du sucre. Chaque partie aide la plante à vivre.",
+   "Avec un adulte, pose un haricot sur du coton humide. Dessine-le chaque matin. Que vois-tu sortir ?",
+   "Souvent, une petite racine sort en premier. Elle aide la plante à prendre de l’eau."
+  ],
+  "ja": [
+   "いきものが どう くらし、どう そだつかを しらべよう。ねっこは みずを すうよ。はっぱは ひかりを つかって、さとうの なかまの「とう」を つくるよ。はたらきが ちがうね。",
+   "おとなと いっしょに、ぬらした わたの うえに まめを おこう。まいあさ まめの えを かこう。なにが でてくるかな？",
+   "ねっこが さきに でる ことが おおいよ。ねっこから みずを すうんだ。"
+  ]
+ },
+ {
+  "ids": [
+   "may-hoc"
+  ],
+  "fr": [
+   "Une machine apprend une règle en regardant beaucoup d’exemples. Puis on lui montre des choses nouvelles pour voir si elle a appris la bonne règle. Si elle n’a vu que des pommes rouges, une pomme verte peut la tromper.",
+   "Dessine une pomme rouge, une verte et une poire verte. La couleur suffit-elle pour ranger les fruits ?",
+   "Non. Regarde aussi la forme. Essaie ensuite avec un nouveau dessin."
+  ],
+  "ja": [
+   "きかいは たくさんの れいから きまりを みつけるよ。はじめて みる もので ためすよ。あかい りんごしか みていないと、みどりの りんごを まちがえるかも。",
+   "あかい りんご、みどりの りんご、みどりの なしを かこう。いろだけで わけられる？",
+   "むずかしいね。かたちも みよう。べつの えでも ためそう。"
+  ]
+ },
+ {
+  "ids": [
+   "hoc-may-2"
+  ],
+  "fr": [
+   "Pour ranger des cartes, pose une seule question : le nombre dépasse-t-il 3 ? Si oui, à droite. Sinon, à gauche. Le 3 va à gauche. Un arbre de décision enchaîne ces questions."
+  ],
+  "ja": [
+   "3より おおきいかな。そうなら みぎ、ちがえば ひだり。3も ひだりだよ。こんな しつもんを つないで なかまわけ するよ。"
+  ]
+ },
+ {
+  "ids": [
+   "hoc-may-tiep-2",
+   "hoc-may-tiep-6"
+  ],
+  "fr": [
+   "Une image est faite de petits carrés. Une machine regarde quelques rangées à la fois. Trois rangées de deux font six carrés. Si deux voisins ont des luminosités très différentes, la machine a peut-être trouvé un bord."
+  ],
+  "ja": [
+   "えは ちいさな ますの あつまり。きかいは すこしずつ みるよ。2ますずつ 3れつなら 6ます。となりと あかるさが ぐんと ちがう ところは ものの ふちかも。"
+  ]
+ },
+ {
+  "ids": [
+   "hoc-may-3"
+  ],
+  "fr": [
+   "Pour deviner ce qu’est une chose, cherche d’abord ce qui lui ressemble le plus. Sur une ligne, le voisin le plus proche est celui qui se trouve à la plus petite distance de toi, à droite ou à gauche."
+  ],
+  "ja": [
+   "どれに にているかで よそうするよ。せんの うえなら、ひだりも みぎも みて、はなれた ながさが いちばん みじかい ものを さがそう。"
+  ]
+ },
+ {
+  "ids": [
+   "hoc-may-6"
+  ],
+  "fr": [
+   "Une erreur signée dit de combien et dans quel sens la prédiction se trompe. Si tu attends 3 enfants et que 5 arrivent, il en vient 2 de plus. Avec 1 seul, il en vient 2 de moins."
+  ],
+  "ja": [
+   "よそうと ほんとうの さは、おおいか すくないかも おしえるよ。3にんと おもって 5にんなら 2にん おおいね。1にんなら 2にん すくないね。"
+  ]
+ },
+ {
+  "ids": [
+   "du-lieu",
+   "thu-thap",
+   "bieu-dien-6",
+   "bang-so-lieu",
+   "bieu-do-cot-4"
+  ],
+  "fr": [
+   "Une donnée est une chose que tu as notée. Pose la même question à chacun. Range les réponses dans un tableau. Une barre plus haute veut dire plus de réponses si les barres partent du même zéro et utilisent la même échelle."
+  ],
+  "ja": [
+   "しらべて かいた ことが データだよ。みんなに おなじ ことを きいて、こたえを ひょうに しよう。ゼロと めもりを そろえた ぼうの えなら、たかい ほうが おおいよ。"
+  ]
+ },
+ {
+  "ids": [
+   "thong-ke"
+  ],
+  "fr": [
+   "Pour savoir ce que pense toute l’école, on demande à quelques élèves choisis dans toute l’école. C’est un échantillon. Une hypothèse est une idée à vérifier. On se demande si les réponses seraient rares si cette idée était vraie. Une seule enquête peut se tromper."
+  ],
+  "ja": [
+   "がっこうの みんなの ことを しりたいね。いろいろな クラスから くじで えらんだ ひとに きこう。えらんだ ひとたちが「サンプル」だよ。「こうかな」と おもった ことが ほんとうなら、こんな こたえが でるのは めずらしいかな。いちど しらべただけでは いいきれないよ。"
+  ]
+ },
+ {
+  "ids": [
+   "stochastic-calculus"
+  ],
+  "fr": [
+   "Imagine une marche où chaque pas peut être un peu différent, au hasard. Une partie du mouvement suit une tendance, l’autre nous surprend. On étudie ce qui peut arriver en réunissant de tout petits changements, même quand on ne connaît pas le prochain pas."
+  ],
+  "ja": [
+   "つぎの いっぽが どちらに ずれるか わからない あるきかたを かんがえよう。すすみやすい むきと、たまたまの ずれが あるよ。ちいさな うごきを あわせて、どこへ いきそうか しらべるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "chan-chan",
+   "so-kha-nang",
+   "xs-thuc-nghiem"
+  ],
+  "fr": [
+   "Un sac contient trois billes bleues et une rouge. Sans regarder, si chaque bille a la même chance, le bleu est plus probable. Le vert est impossible. Remets la bille à chaque fois et compte combien de fois le bleu sort. La part des tirages où tu obtiens une bille bleue peut changer à chaque essai."
+  ],
+  "ja": [
+   "あおが 3こ、あかが 1こ。どの たまも おなじ でやすさなら あおが でやすいね。みどりは でないよ。まいかい もどして、なんかいの うち なんかい あおが でたか しらべよう。ためすたびに かわる ことも あるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "linear-algebra"
+  ],
+  "fr": [
+   "Une flèche peut décrire plusieurs pas à la fois, par exemple deux vers la droite et un vers le haut. Un tableau de nombres peut donner une règle pour déplacer ou étirer toutes les flèches. On s’en sert pour faire tourner un dessin."
+  ],
+  "ja": [
+   "みぎに 2、うえに 1を ひとつの やじるしで かけるよ。かずを ならべた ひょうで、やじるしを どちらに むけるか、どれだけ のばすかを きめられるよ。えを まわす ときにも つかうよ。"
+  ]
+ },
+ {
+  "ids": [
+   "dem-10"
+  ],
+  "fr": [
+   "Compter, c’est donner un nombre à chaque objet, une seule fois. Le dernier nombre dit combien il y en a en tout.",
+   "Il y a 4 bols. Pose une cuillère par bol. Combien de cuillères faut-il ?",
+   "4 cuillères. Chaque bol a la sienne."
+  ],
+  "ja": [
+   "ひとつずつ ゆびで さして、ひとつに ひとつずつ かずを いおう。さいごに いった かずが ぜんぶの かずだよ。",
+   "おわんが 4つ あるよ。おわんに スプーンを 1ぽんずつ おくと、なんぼん いるかな？",
+   "4ほんだよ。どの おわんにも 1ぽんずつ あるね。"
+  ]
+ },
+ {
+  "ids": [
+   "so-sanh"
+  ],
+  "fr": [
+   "Comparer, c’est chercher où il y en a le plus. Mets les objets deux par deux, un de chaque côté. S’il n’en reste aucun, il y en a autant des deux côtés.",
+   "Aligne 3 jetons rouges et 2 bleus. Fais des paires avec un jeton de chaque couleur. De quelle couleur est le jeton qui reste ?",
+   "Il reste un jeton rouge. Il y a un jeton rouge de plus que de jetons bleus."
+  ],
+  "ja": [
+   "くらべるのは どちらが おおいか しらべる こと。ひとつずつ くみに して、どちらも あまらなければ おなじ かずだよ。",
+   "あかい いし 3こと あおい いし 2こを ひとつずつ くみに しよう。なにいろが あまる？",
+   "あかが 1こ あまるね。"
+  ]
+ },
+ {
+  "ids": [
+   "cong-10"
+  ],
+  "fr": [
+   "Additionner, c’est réunir deux groupes et chercher combien ils font ensemble. Chaque objet compte une fois.",
+   "Mets 3 crayons dans un pot, puis ajoute 2 crayons. Combien de crayons peux-tu partager ?",
+   "5 crayons. Pars de 3 et compte les deux crayons ajoutés. Tu arrives à 4, puis à 5."
+  ],
+  "ja": [
+   "たしざんは ふたつの まとまりを あわせて、ぜんぶで いくつかを しらべる ときに つかうよ。",
+   "あかい えんぴつ 3ぼんと あおい えんぴつ 2ほんを はこに いれるよ。ぜんぶで なんぼん？",
+   "5ほんだよ。3ぼんから はじめて、4、5と かぞえよう。"
+  ]
+ },
+ {
+  "ids": [
+   "tru-10"
+  ],
+  "fr": [
+   "Soustraire, c’est enlever une quantité pour savoir ce qui reste. C’est aussi une façon de trouver la différence entre deux quantités.",
+   "Tu as 5 pommes. Dessine un rond pour chaque pomme. Barre 2 ronds pour les pommes que tu donnes. Combien de pommes reste-t-il pour le goûter ?",
+   "3 pommes. Les 2 pommes données et les 3 qui restent font bien 5 pommes."
+  ],
+  "ja": [
+   "ひきざんを つかうと、とった あとに いくつ のこるかが わかるよ。ふたつの かずが いくつ ちがうかも わかるよ。",
+   "まるを 5こ かいて、2こ けそう。まるは あと いくつ？",
+   "3こだよ。けした 2こと あわせると、もとの 5こに なるね。"
+  ]
+ },
+ {
+  "ids": [
+   "hinh-quen"
+  ],
+  "fr": [
+   "Une forme reste la même quand tu la tournes. Regarde les coins et les bords. Un cercle n’a pas de coin. Un triangle en a trois. Un carré a quatre coins droits et quatre côtés égaux.",
+   "Cherche un carré sur un jeu de dames. Combien de côtés suit ton doigt pour en faire le tour ?",
+   "4. Un rond, lui, n’a pas de coin."
+  ],
+  "ja": [
+   "むきを かえても かたちは おなじ。まるに かどは ないよ。さんかくには みっつ。ましかくは かみの すみの ような かどが よっつで、へんの ながさは みんな おなじだよ。",
+   "ましかくの ふちを ゆびで なぞろう。へんは いくつ？",
+   "4つだよ。かどから つぎの かどまでが ひとつの へんだね。"
+  ]
+ },
+ {
+  "ids": [
+   "xem-lich"
+  ],
+  "fr": [
+   "Un calendrier range les jours dans l’ordre. Chaque case est un jour. Avancer d’une case, c’est passer au lendemain. Après sept jours, on retrouve le même jour de la semaine.",
+   "Aujourd’hui, c’est lundi. La sortie a lieu dans 2 jours. Avance de 2 cases sur le calendrier. Quel jour sera la sortie ?",
+   "Mercredi. Tu passes d’abord à mardi, puis à mercredi."
+  ],
+  "ja": [
+   "カレンダーは ひを じゅんに ならべた もの。ひとます すすむと あした。なのか すすむと おなじ ようびに なるよ。",
+   "きょうは げつようび。えんそくは ふつか あと。ふたつ すすむと なにようび？",
+   "すいようび。かようび、すいようびと すすむよ。"
+  ]
+ },
+ {
+  "ids": [
+   "bang-nhan"
+  ],
+  "fr": [
+   "Multiplier, c’est compter des groupes de même taille en une seule fois. Trois groupes de deux donnent le même total que deux plus deux plus deux.",
+   "Dessine 3 assiettes. Sur chacune, dessine 2 points pour représenter 2 biscuits. Combien de biscuits faut-il ?",
+   "6 biscuits. Deux plus deux plus deux font six."
+  ],
+  "ja": [
+   "かけざんを つかうと、おなじ かずずつ ある ものが ぜんぶで いくつか わかるよ。2こずつ 3くみなら、2と 2と 2を たすのと おなじだよ。",
+   "おさらを 3まい かいて、どの おさらにも まるを ふたつずつ かこう。まるは ぜんぶで なんこ？",
+   "6こだよ。2こと 2こと 2こだね。"
+  ]
+ }
+]

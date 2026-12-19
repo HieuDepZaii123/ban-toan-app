@@ -2,7 +2,8 @@ import { binomialNext, naturalFrequencies, twoStageLeaves } from "../../algo/ind
 import { Graph } from "../../labs/Graph.tsx";
 import { fmt } from "../../lib/format.ts";
 import { Slider } from "../../ui/Slider.tsx";
-import { PlayButtons, useLoop } from "./anim.tsx";
+import { PlayButtons } from "./anim.tsx";
+import { useLoop } from "./motion.ts";
 import { frame, label, line, useTx } from "./kit.ts";
 import { Stage } from "./widgets.tsx";
 

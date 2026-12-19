@@ -1,14 +1,14 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { setLang, setTheme, useSlice } from "../lib/store.ts";
-import { t } from "../lib/text.ts";
+import { setTheme, useSlice } from "../lib/store.ts";
+import { uiText as t, useInterfaceLanguage } from "./interfaceLanguage.ts";
 import { OPEN_MENU_EVENT } from "./events.ts";
+import { LangSwitch } from "./LangSwitch.tsx";
 import { effectiveTheme, readThemeMode, writeThemeMode, type ThemeMode } from "./themeMode.ts";
-
 
 /** Nút Tùy chọn (giao diện, tiếng mưa, ngôn ngữ) và nút Mục lục ở góc phải thanh đầu trang. */
 export function Prefs() {
   const theme = useSlice((data) => data.theme);
-  const lang = useSlice((data) => data.lang);
+  const lang = useInterfaceLanguage();
   const [open, setOpen] = useState(false);
   const [mode, setMode] = useState<ThemeMode>(() => readThemeMode(theme));
   const [rain, setRain] = useState(() => {
@@ -46,7 +46,7 @@ export function Prefs() {
   };
 
   return (
-    <div className="prefs" ref={box}>
+    <div className="prefs" lang={lang} ref={box}>
       <button
         ref={opener}
         type="button"
@@ -98,12 +98,9 @@ export function Prefs() {
               }}
             />
           </label>
-          <div className="prefs-row">
+          <div className="prefs-row prefs-language">
             <span>{t(lang, "Ngôn ngữ", "Language")}</span>
-            <div className="seg" role="group" aria-label={t(lang, "Ngôn ngữ", "Language")}>
-              <button type="button" aria-pressed={lang === "vi"} onClick={() => setLang("vi")}>Tiếng Việt</button>
-              <button type="button" aria-pressed={lang === "en"} onClick={() => setLang("en")}>English</button>
-            </div>
+            <LangSwitch className="seg" />
           </div>
         </div>
       ) : null}

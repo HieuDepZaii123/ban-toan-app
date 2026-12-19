@@ -1,0 +1,846 @@
+{
+  "slug": "giai-tich",
+  "title": "Lượng giác và giải tích",
+  "titleEn": "Trigonometry and calculus",
+  "summary": "Góc quay, giới hạn, đạo hàm, khảo sát và tích phân.",
+  "summaryEn": "Angles, limits, derivatives, curve sketching and integrals.",
+  "subtitle": "Từ góc quay đến lượng tích lũy",
+  "overview": "Từ một tỉ số trên đường tròn, ta tìm được độ dốc của đồ thị, dự đoán chiều biến thiên rồi cộng lại những thay đổi rất nhỏ.",
+  "accent": "245C8F",
+  "topics": [
+    {
+      "id": "trig",
+      "label": "Lượng giác",
+      "labelEn": "Trigonometry"
+    },
+    {
+      "id": "limit",
+      "label": "Giới hạn",
+      "labelEn": "Limits"
+    },
+    {
+      "id": "derivative",
+      "label": "Đạo hàm",
+      "labelEn": "Derivatives"
+    },
+    {
+      "id": "survey",
+      "label": "Khảo sát hàm số",
+      "labelEn": "Curve sketching"
+    },
+    {
+      "id": "integral",
+      "label": "Tích phân",
+      "labelEn": "Integrals"
+    }
+  ],
+  "pages": [
+    {
+      "topic": "trig",
+      "title": "Góc quay và cung tròn",
+      "keywords": "radian độ độ dài cung diện tích quạt tròn",
+      "lead": "Đi cùng một góc quay, điểm xa tâm đi được quãng đường dài hơn. Đơn vị radian giúp tách góc quay khỏi bán kính.",
+      "entries": [
+        {
+          "title": "Từ độ sang radian",
+          "tex": "\\theta=\\frac{\\pi}{180}\\alpha,\\qquad s=r\\theta",
+          "meaning": "$\\alpha$ là số đo bằng độ và $\\theta$ là số đo bằng radian của cùng một góc. $s$ là độ dài cung đi qua.",
+          "condition": "$r>0$. Với cung có hướng, $s=r\\theta$ có dấu. Độ dài đường đi khi quay một chiều là $r|\\theta|$.",
+          "kind": "definition",
+          "why": "Một radian chắn cung dài đúng bằng bán kính. Cả đường tròn có độ dài $2\\pi r$ nên một vòng ứng với $2\\pi$ radian và $360^\\circ$. Lấy cùng một phần của hai số đo cho công thức đổi đơn vị.",
+          "example": "Với $r=6$ cm, góc $60^\\circ=\\pi/3$ rad chắn cung dài $6\\pi/3=2\\pi$ cm."
+        },
+        {
+          "title": "Diện tích hình quạt",
+          "tex": "S=\\frac12r^2\\theta=\\frac12rs",
+          "meaning": "Diện tích tỉ lệ với góc ở tâm và với bình phương bán kính.",
+          "condition": "$0\\le\\theta\\le2\\pi$ đo bằng radian, $s$ là độ dài cung tương ứng, $r>0$.",
+          "kind": "proof",
+          "why": "Các quạt có góc bằng nhau trên cùng đĩa có diện tích bằng nhau. Chia đĩa thành các quạt đều rồi dùng tính cộng và liên tục của diện tích, ta được tỉ lệ $\\theta/(2\\pi)$ của diện tích $\\pi r^2$. Thay $r\\theta=s$ cho dạng thứ hai.",
+          "example": "Quạt ở ví dụ trên chiếm $1/6$ đĩa, có diện tích $36\\pi/6=6\\pi$ cm²."
+        }
+      ],
+      "check": {
+        "question": "Một cung dài $5\\pi$ cm trên đường tròn bán kính $10$ cm. Tính góc ở tâm bằng độ và diện tích quạt tương ứng.",
+        "hint": "Chia độ dài cung cho bán kính để tìm góc theo radian.",
+        "solution": "$\\theta=5\\pi/10=\\pi/2$ nên góc bằng $90^\\circ$. Diện tích là $10\\cdot5\\pi/2=25\\pi$ cm², đúng bằng một phần tư diện tích đĩa."
+      }
+    },
+    {
+      "topic": "trig",
+      "title": "Đọc đường tròn lượng giác",
+      "keywords": "sin cos tan cot Pythagore đường tròn đơn vị góc đặc biệt",
+      "lead": "Trên hệ trục $Oxy$, một điểm chạy quanh đường tròn bán kính $1$. Hình chiếu lên hai trục tạo ra hai hàm lượng giác.",
+      "figure": "circle",
+      "entries": [
+        {
+          "title": "Hệ thức cơ bản",
+          "tex": "P=(\\cos x,\\sin x),\\qquad \\cos^2x+\\sin^2x=1",
+          "meaning": "Hoành độ là cosin, tung độ là sin. Mỗi tọa độ nằm trong đoạn $[-1,1]$.",
+          "condition": "$x$ là góc quay có hướng từ tia $Ox$ dương, chiều dương ngược chiều kim đồng hồ.",
+          "kind": "proof",
+          "why": "Đường tròn tâm $O$ bán kính $1$ có phương trình $X^2+Y^2=1$ theo định lý Pythagore. Thay hai tọa độ của $P$ vào phương trình.",
+          "example": "Góc $\\pi/4$ nằm ở góc phần tư thứ nhất với hai tọa độ bằng nhau. Vì $2X^2=1$ và $X>0$ nên $\\sin(\\pi/4)=\\cos(\\pi/4)=\\sqrt2/2$."
+        },
+        {
+          "title": "Tang và hệ số góc",
+          "tex": "\\tan x=\\frac{\\sin x}{\\cos x},\\qquad 1+\\tan^2x=\\frac1{\\cos^2x}",
+          "meaning": "Tang là hệ số góc của đường thẳng $OP$. Khi đường thẳng đứng, tỉ số này không xác định.",
+          "condition": "$\\cos x\\ne0$, tức $x\\ne\\pi/2+k\\pi$ với $k\\in\\mathbb Z$. Tương tự $\\cot x=\\cos x/\\sin x$ cần $\\sin x\\ne0$.",
+          "kind": "proof",
+          "why": "Từ $O$ đến $P$, độ tăng tung độ chia cho độ tăng hoành độ là $\\sin x/\\cos x$. Chia hệ thức cơ bản cho $\\cos^2x$ được đẳng thức thứ hai.",
+          "example": "Ở góc $3\\pi/4$, hoành độ âm, tung độ dương và có cùng độ lớn, nên $\\tan(3\\pi/4)=-1$."
+        }
+      ],
+      "check": {
+        "question": "Biết $\\sin x=3/5$ và $\\pi/2<x<\\pi$. Tính $\\cos x$ và $\\tan x$.",
+        "hint": "Dùng góc phần tư để chọn dấu sau khi lấy căn.",
+        "solution": "$\\cos^2x=1-9/25=16/25$. Ở góc phần tư II, $\\cos x<0$ nên $\\cos x=-4/5$ và $\\tan x=-3/4$. Thử lại $1+9/16=25/16$."
+      }
+    },
+    {
+      "topic": "trig",
+      "title": "Quay hai lần và công thức cộng",
+      "keywords": "sin cos góc cộng trừ rotation hiệu góc đối xứng",
+      "lead": "Quay một vectơ lần lượt qua hai góc có cùng kết quả với quay một lần qua tổng hai góc.",
+      "entries": [
+        {
+          "title": "Sin của tổng và hiệu",
+          "tex": "\\sin(a\\pm b)=\\sin a\\cos b\\pm\\cos a\\sin b",
+          "meaning": "Tung độ mới gồm phần do cả hai tọa độ cũ đóng góp.",
+          "condition": "$a,b$ là hai góc thực cùng đơn vị. Dùng hệ trục vuông góc với hai trục cùng tỉ lệ.",
+          "kind": "proof",
+          "why": "Phép quay góc $a$ biến hai vectơ đơn vị thành $(\\cos a,\\sin a)$ và $(-\\sin a,\\cos a)$. Điểm góc $b$ có tọa độ $(\\cos b,\\sin b)$. Tổ hợp hai vectơ mới theo đúng hai hệ số này cho tung độ $\\sin(a+b)$. Đổi $b$ thành $-b$ để được hiệu.",
+          "example": "$\\sin75^\\circ=\\sin(45^\\circ+30^\\circ)=(\\sqrt6+\\sqrt2)/4$."
+        },
+        {
+          "title": "Cosin của tổng và hiệu",
+          "tex": "\\cos(a\\pm b)=\\cos a\\cos b\\mp\\sin a\\sin b",
+          "meaning": "Cùng phép quay trên, đọc hoành độ thay cho tung độ. Dấu trừ đến từ hướng của vectơ đơn vị thứ hai.",
+          "condition": "Mọi góc thực. Với dấu cộng trong ngoặc, lấy dấu trừ ở vế phải.",
+          "kind": "proof",
+          "why": "Hoành độ của tổ hợp trên là $\\cos a\\cos b-\\sin a\\sin b$. Vì phản xạ qua $Ox$ giữ hoành độ và đổi dấu tung độ, $\\cos(-b)=\\cos b$ và $\\sin(-b)=-\\sin b$. Thay vào để có công thức hiệu.",
+          "example": "$\\cos15^\\circ=\\cos(45^\\circ-30^\\circ)=(\\sqrt6+\\sqrt2)/4$, khớp với $\\sin75^\\circ$ vì hai góc phụ nhau."
+        }
+      ],
+      "check": {
+        "question": "Tính chính xác $\\cos105^\\circ$ và kiểm tra dấu bằng đường tròn đơn vị.",
+        "hint": "Tách $105^\\circ=60^\\circ+45^\\circ$.",
+        "solution": "$\\cos105^\\circ=\\tfrac12\\cdot\\tfrac{\\sqrt2}2-\\tfrac{\\sqrt3}2\\cdot\\tfrac{\\sqrt2}2=(\\sqrt2-\\sqrt6)/4<0$. Góc nằm ở góc phần tư II, hoành độ âm như dự kiến."
+      }
+    },
+    {
+      "topic": "trig",
+      "title": "Góc đôi, hạ bậc và đổi tích",
+      "keywords": "nhân đôi bình phương sin cos biến đổi tích thành tổng",
+      "lead": "Cùng một công thức, đọc xuôi để nhân đôi góc, đọc ngược để hạ bậc trước khi lấy tích phân.",
+      "entries": [
+        {
+          "title": "Công thức góc đôi và hạ bậc",
+          "tex": "\\sin 2x=2\\sin x\\cos x,\\qquad \\cos 2x=2\\cos^2x-1",
+          "meaning": "Hạ bậc cho $\\cos^2x=(1+\\cos2x)/2$ và $\\sin^2x=(1-\\cos2x)/2$.",
+          "condition": "$x$ thực. Khi lấy căn các công thức hạ bậc phải chọn dấu theo góc.",
+          "kind": "proof",
+          "why": "Cho $a=b=x$ trong công thức cộng. Ta được $\\cos2x=\\cos^2x-\\sin^2x$. Thay $\\sin^2x=1-\\cos^2x$ hoặc $\\cos^2x=1-\\sin^2x$ rồi giải theo từng bình phương.",
+          "example": "$\\sin^2(15^\\circ)=(1-\\cos30^\\circ)/2=(2-\\sqrt3)/4$. Vì $15^\\circ$ thuộc góc phần tư I nên chọn căn dương nếu cần $\\sin15^\\circ$."
+        },
+        {
+          "title": "Đổi tích thành tổng",
+          "tex": "2\\sin a\\cos b=\\sin(a+b)+\\sin(a-b)",
+          "meaning": "Một tích được tách thành hai dao động có góc bằng tổng và hiệu.",
+          "condition": "Mọi góc $a,b$ cùng đơn vị. Thứ tự $a-b$ quan trọng vì sin là hàm lẻ.",
+          "kind": "proof",
+          "why": "Cộng hai công thức khai triển $\\sin(a+b)$ và $\\sin(a-b)$. Hai hạng $\\cos a\\sin b$ có dấu đối nhau, còn lại hai lần $\\sin a\\cos b$.",
+          "example": "$2\\sin(3x)\\cos x=\\sin(4x)+\\sin(2x)$. Tích ban đầu nay có thể lấy nguyên hàm từng hạng."
+        }
+      ],
+      "check": {
+        "question": "Tính $\\sin^2(75^\\circ)$ và đối chiếu với $\\sin^2(15^\\circ)$.",
+        "hint": "Dùng $\\cos150^\\circ=-\\cos30^\\circ$.",
+        "solution": "$\\sin^2(75^\\circ)=(1-\\cos150^\\circ)/2=(2+\\sqrt3)/4$. Cộng với $(2-\\sqrt3)/4$ được $1$, phù hợp với hai góc phụ nhau."
+      }
+    },
+    {
+      "topic": "trig",
+      "title": "Tìm đủ nghiệm theo chu kỳ",
+      "keywords": "phương trình lượng giác nghiệm tổng quát tuần hoàn sin cos tan",
+      "lead": "Cùng một hoành độ có thể ứng với hai điểm trên đường tròn. Còn cùng một hướng đường thẳng chỉ cần quay nửa vòng để lặp lại.",
+      "entries": [
+        {
+          "title": "Phương trình sin và cosin",
+          "tex": "\\cos x=\\cos a\\iff x=2k\\pi\\pm a",
+          "meaning": "Với sin, hai họ nghiệm là $x=a+2k\\pi$ và $x=\\pi-a+2k\\pi$ khi $\\sin x=\\sin a$.",
+          "condition": "$x,a$ tính bằng radian và $k\\in\\mathbb Z$. Vế phải dạng hằng số phải thuộc $[-1,1]$. Các họ có thể trùng nhau tại hai biên.",
+          "kind": "proof",
+          "why": "Cùng hoành độ trên đường tròn đơn vị cho hai góc đối nhau qua $Ox$. Cùng tung độ cho hai góc đối xứng qua $Oy$. Mỗi vòng tròn thêm $2\\pi$ giữ nguyên cả hai tọa độ.",
+          "example": "$\\cos x=1/2$ cho $x=2k\\pi\\pm\\pi/3$. Trong $[0,2\\pi)$ nhận $\\pi/3$ và $5\\pi/3$."
+        },
+        {
+          "title": "Phương trình tang",
+          "tex": "\\tan x=\\tan a\\iff x=a+k\\pi",
+          "meaning": "Hai hướng đối nhau trên cùng một đường thẳng có cùng hệ số góc.",
+          "condition": "$\\cos x\\cos a\\ne0$, $k\\in\\mathbb Z$, góc tính bằng radian.",
+          "kind": "proof",
+          "why": "Nhân chéo được $\\sin x\\cos a-\\cos x\\sin a=0$, tức $\\sin(x-a)=0$. Trên đường tròn, tung độ bằng $0$ đúng tại các góc $k\\pi$. Mọi nghiệm vừa tìm đều có cosin khác $0$ vì $\\cos a\\ne0$.",
+          "example": "$\\tan(2x)=1$ cho $2x=\\pi/4+k\\pi$ nên $x=\\pi/8+k\\pi/2$. Cần chia cả phần chu kỳ cho $2$."
+        }
+      ],
+      "check": {
+        "question": "Giải $2\\sin x\\cos x=\\sin x$ trên $[0,2\\pi)$.",
+        "hint": "Đưa về tích có nhân tử $\\sin x$. Đừng chia mất họ nghiệm bằng $0$.",
+        "solution": "$\\sin x(2\\cos x-1)=0$. Nhánh thứ nhất cho $0,\\pi$. Nhánh thứ hai cho $\\pi/3,5\\pi/3$. Cả bốn nghiệm thỏa phương trình, còn $2\\pi$ ở đầu mút bị loại."
+      }
+    },
+    {
+      "topic": "limit",
+      "title": "Đủ gần nghĩa là gì?",
+      "keywords": "epsilon N giới hạn dãy số nghịch đảo hội tụ tỉ số đa thức",
+      "lead": "Muốn chứng minh một dãy tiến về $0$, hãy tìm số thứ tự từ đó mọi số hạng đều nằm trong sai số đã chọn.",
+      "entries": [
+        {
+          "title": "Tiêu chuẩn sai số của giới hạn dãy",
+          "tex": "u_n\\to L\\iff\\forall\\varepsilon>0,\\ \\exists N,\\ \\forall n\\ge N:\\ |u_n-L|<\\varepsilon",
+          "meaning": "Độ chính xác do người kiểm tra chọn trước. Mốc $N$ có thể phụ thuộc vào độ chính xác đó.",
+          "condition": "$n,N$ là các số nguyên dương. $L$ là số thực hữu hạn.",
+          "kind": "definition",
+          "why": "Đây là định nghĩa hội tụ. Áp dụng cho $u_n=1/n$, chọn $N=\\lfloor1/\\varepsilon\\rfloor+1$. Từ $n\\ge N>1/\\varepsilon$ suy ra $0<1/n<\\varepsilon$, nên $1/n\\to0$.",
+          "example": "Với sai số $0{,}01$, chọn $N=101$. Ở $n=100$, sai số đúng bằng ngưỡng nên chưa thỏa dấu nhỏ hơn nghiêm ngặt."
+        },
+        {
+          "title": "Tỉ số hai biểu thức bậc nhất",
+          "tex": "\\lim_{n\\to\\infty}\\frac{an+b}{cn+d}=\\frac ac",
+          "meaning": "Các hệ số bậc cao nhất quyết định tỉ lệ dài hạn.",
+          "condition": "$a,b,c,d$ cố định, $c\\ne0$. Mẫu khác $0$ từ một chỉ số đủ lớn.",
+          "kind": "proof",
+          "why": "Chia tử và mẫu cho $n>0$, được $(a+b/n)/(c+d/n)$. Hai số hạng chứa $1/n$ tiến về $0$. Quy tắc giới hạn của thương áp dụng vì giới hạn mẫu là $c\\ne0$.",
+          "example": "$\\dfrac{3n-2}{2n+5}\\to\\dfrac32$. Dãy vẫn nhỏ hơn $3/2$ ở mọi $n>0$ vì hiệu với $3/2$ là $-19/(4n+10)$."
+        }
+      ],
+      "check": {
+        "question": "Tìm số nguyên dương nhỏ nhất $N$ sao cho $|5/n|<0{,}02$ với mọi $n\\ge N$.",
+        "hint": "Giải một bất phương trình theo $n$ rồi chú ý dấu nghiêm ngặt.",
+        "solution": "Vì $n>0$, điều kiện tương đương $n>250$. Vậy $N=251$. Tại $250$, sai số bằng $0{,}02$ nên không thể chọn mốc nhỏ hơn."
+      }
+    },
+    {
+      "topic": "limit",
+      "title": "Điểm bị khuyết và dạng 0 trên 0",
+      "keywords": "liên hợp giới hạn hàm số rút gọn vô định khử nhân tử",
+      "lead": "Giới hạn chỉ nhìn vào các điểm đủ gần. Hai biểu thức có thể cùng giới hạn dù một biểu thức bị khuyết tại điểm đang xét.",
+      "figure": "hole",
+      "entries": [
+        {
+          "title": "Khử một nhân tử chung",
+          "tex": "\\lim_{x\\to a}\\frac{x^2-a^2}{x-a}=2a",
+          "meaning": "Giá trị $0/0$ khi thay trực tiếp chỉ báo rằng phép thế chưa cho kết quả.",
+          "condition": "$a$ thực. Trong phép rút gọn luôn giữ $x\\ne a$.",
+          "kind": "proof",
+          "why": "Với $x\\ne a$, tử là $(x-a)(x+a)$. Sau khi chia, biểu thức bằng $x+a$. Khoảng cách đến $2a$ đúng bằng $|x-a|$, tiến về $0$.",
+          "example": "Tại $a=3$, đường thẳng $y=x+3$ thiếu điểm $(3,6)$ nếu dùng phân thức gốc. Giới hạn vẫn là $6$."
+        },
+        {
+          "title": "Khử căn bằng liên hợp",
+          "tex": "\\lim_{x\\to a}\\frac{\\sqrt x-\\sqrt a}{x-a}=\\frac1{2\\sqrt a}",
+          "meaning": "Tỉ số thay đổi của căn giảm khi điểm xuất phát tăng.",
+          "condition": "$a>0$, $x\\ge0$, $x\\ne a$. Tại $a=0$ chỉ xét được từ phải và không có giới hạn hữu hạn.",
+          "kind": "proof",
+          "why": "Nhân tử và mẫu với $\\sqrt x+\\sqrt a>0$ rồi khử $x-a$, còn $1/(\\sqrt x+\\sqrt a)$. Dùng tính liên tục của căn và $2\\sqrt a\\ne0$.",
+          "example": "Với $a=4$, giới hạn là $1/4$. Tại $a=0$, biểu thức là $1/\\sqrt x$ với $x>0$ và tiến ra $+\\infty$ khi $x\\to0^+$."
+        }
+      ],
+      "check": {
+        "question": "Tìm $\\lim_{x\\to0}\\dfrac{\\sqrt{9+x}-3}{x}$.",
+        "hint": "Nhân với liên hợp rồi rút gọn tại $x\\ne0$.",
+        "solution": "Với $x$ gần $0$ và khác $0$, biểu thức bằng $1/(\\sqrt{9+x}+3)$. Mẫu tiến về $6$, nên giới hạn là $1/6$."
+      }
+    },
+    {
+      "topic": "limit",
+      "title": "Hai giới hạn lượng giác nền tảng",
+      "keywords": "định lý kẹp sin x trên x cos radian vô cùng bé",
+      "lead": "Góc càng nhỏ, độ dài cung và tung độ điểm trên đường tròn đơn vị càng gần nhau theo tỉ lệ.",
+      "entries": [
+        {
+          "title": "Giới hạn sin trên góc",
+          "tex": "\\lim_{x\\to0}\\frac{\\sin x}{x}=1",
+          "meaning": "Ở gần $0$, $\\sin x$ xấp xỉ $x$ với sai số nhỏ so với $|x|$.",
+          "condition": "$x$ đo bằng radian. Trong thương, $x\\ne0$.",
+          "kind": "proof",
+          "why": "Khi $0<x<\\pi/2$, so sánh diện tích tam giác nội tiếp, quạt và tam giác giới hạn bởi tiếp tuyến tại $(1,0)$ cho $\\sin x/2\\le x/2\\le\\tan x/2$. Suy ra $\\cos x\\le\\sin x/x\\le1$. Định lý kẹp cho giới hạn phải. Thương là hàm chẵn nên giới hạn trái cũng bằng $1$.",
+          "example": "$\\sin(5x)/x=5\\sin(5x)/(5x)\\to5$. Nếu $x$ là số đo bằng độ, $\\sin(x^\\circ)/x\\to\\pi/180$."
+        },
+        {
+          "title": "Độ lệch của cosin so với một",
+          "tex": "\\lim_{x\\to0}\\frac{1-\\cos x}{x^2}=\\frac12",
+          "meaning": "$1-\\cos x$ nhỏ cỡ bình phương của góc, nên chia riêng cho $x$ sẽ cho giới hạn $0$.",
+          "condition": "Góc tính bằng radian, $x\\ne0$ trong lân cận đang xét.",
+          "kind": "proof",
+          "why": "Dùng $1-\\cos x=2\\sin^2(x/2)$ để viết thương bằng $\\tfrac12[\\sin(x/2)/(x/2)]^2$. Áp dụng giới hạn vừa chứng minh.",
+          "example": "$(1-\\cos3x)/x^2=9(1-\\cos3x)/(3x)^2\\to9/2$."
+        }
+      ],
+      "check": {
+        "question": "Tìm $\\lim_{x\\to0}\\dfrac{1-\\cos(2x)}{x\\sin(3x)}$.",
+        "hint": "Chia cả tử và mẫu cho $x^2$.",
+        "solution": "Tử sau khi chia tiến về $2^2/2=2$. Mẫu tiến về $3$ vì $\\sin(3x)/x\\to3$. Mẫu khác $0$ khi $x$ đủ gần $0$ và khác $0$, nên giới hạn là $2/3$."
+      }
+    },
+    {
+      "topic": "limit",
+      "title": "Giới hạn mũ và logarit",
+      "keywords": "số e Euler tăng trưởng liên tục lãi kép ln tương đương",
+      "lead": "Vì sao một phép nhân lặp lại với hệ số tiến về $1$ có thể cho kết quả khác $1$?",
+      "entries": [
+        {
+          "title": "Logarit gần một",
+          "tex": "\\lim_{u\\to0}\\frac{\\ln(1+u)}u=1",
+          "meaning": "Với biến động nhỏ, thay đổi theo thang logarit xấp xỉ mức thay đổi tương đối.",
+          "condition": "$u>-1$ và $u\\ne0$. Dùng cách định nghĩa $\\ln x=\\int_1^x dt/t$ trên $x>0$.",
+          "kind": "proof",
+          "why": "Đặt $t=1+su$ thì $\\ln(1+u)/u=\\int_0^1(1+su)^{-1}\\,ds$. Tích phân nằm giữa giá trị nhỏ hơn và lớn hơn của $1$ và $1/(1+u)$, bất kể dấu của $u$. Cả hai tiến về $1$.",
+          "example": "Với $u=0{,}01$, $\\ln(1{,}01)\\approx0{,}00995$. Hai giá trị gần nhau nhưng chỉ trùng ở mức xấp xỉ."
+        },
+        {
+          "title": "Giới hạn mũ liên tục",
+          "tex": "\\lim_{x\\to+\\infty}\\left(1+\\frac{a}{x}\\right)^x=e^a",
+          "meaning": "Độ tăng mỗi bước giảm tỉ lệ nghịch với số bước, nên hiệu ứng cộng dồn vẫn hữu hạn.",
+          "condition": "$a\\in\\mathbb R$ cố định. Cơ số dương khi $x$ đủ lớn. $e$ là số dương có logarit tự nhiên bằng $1$.",
+          "kind": "proof",
+          "why": "Với $a\\ne0$, logarit của biểu thức là $a\\ln(1+a/x)/(a/x)\\to a$. Lấy hàm mũ liên tục cho kết quả $e^a$. Với $a=0$ biểu thức luôn bằng $1$.",
+          "example": "$(1+1/n)^n\\to e\\approx2{,}71828$. Giá trị tại $n=2$ mới bằng $2{,}25$."
+        }
+      ],
+      "check": {
+        "question": "Tính $\\lim_{n\\to\\infty}(1-2/n)^{3n}$ với $n>2$.",
+        "hint": "Tách mũ $3$ ra ngoài rồi dùng $a=-2$.",
+        "solution": "$(1-2/n)^n$ có cơ số dương và tiến về $e^{-2}$. Lập phương giá trị này cho $e^{-6}$, dương và nhỏ hơn $1$."
+      }
+    },
+    {
+      "topic": "limit",
+      "title": "Liên tục và sự tồn tại nghiệm",
+      "keywords": "giới hạn một phía Bolzano giá trị trung gian chia đôi bisection",
+      "lead": "Hai đầu đoạn có giá trị trái dấu. Điều gì ngăn đồ thị nhảy qua trục hoành mà không chạm trục?",
+      "entries": [
+        {
+          "title": "Nối hai nhánh liên tục",
+          "tex": "\\lim_{x\\to a^-}f(x)=f(a)=\\lim_{x\\to a^+}f(x)",
+          "meaning": "Hàm liên tục tại một điểm trong nếu cả hai nhánh nối vào đúng giá trị đã cho ở điểm ấy.",
+          "condition": "$f$ xác định trên một lân cận của $a$. Ở đầu mút miền, dùng giới hạn từ phía nằm trong miền.",
+          "kind": "definition",
+          "why": "Theo định nghĩa, liên tục nghĩa là $f(x)\\to f(a)$ khi $x\\to a$. Giới hạn hai phía tồn tại khi hai giới hạn một phía cùng tồn tại và bằng nhau. Có thể chọn bán kính lân cận nhỏ hơn trong hai bán kính một phía.",
+          "example": "Với $f(x)=x^2$ khi $x<1$ và $f(x)=2x+m$ khi $x\\ge1$, cần $1=2+m$. Chọn $m=-1$ thì cả hai giới hạn và $f(1)$ đều bằng $1$."
+        },
+        {
+          "title": "Nghiệm nằm giữa hai đầu đoạn",
+          "tex": "f(a)f(b)<0\\quad\\Longrightarrow\\quad\\exists c\\in(a,b): f(c)=0",
+          "meaning": "Đây là trường hợp đặc biệt của định lý giá trị trung gian. Nó bảo đảm ít nhất một nghiệm.",
+          "condition": "$a<b$ và $f$ liên tục trên $[a,b]$. Để suy ra nghiệm duy nhất có thể kiểm tra thêm tính đơn điệu nghiêm ngặt.",
+          "kind": "proof",
+          "why": "Chia đôi đoạn. Nếu trung điểm là nghiệm thì dừng, nếu không giữ nửa có hai đầu trái dấu. Lặp lại cho các đoạn đóng lồng nhau, độ dài về $0$. Hai dãy đầu mút tiến tới cùng $c$. Tính liên tục buộc $f(c)$ vừa không dương vừa không âm, nên bằng $0$.",
+          "example": "$f(x)=x^3+x-1$ có $f(0)=-1$, $f(1)=1$. Hàm liên tục và tăng nghiêm ngặt nên có đúng một nghiệm trong $(0,1)$."
+        }
+      ],
+      "check": {
+        "question": "Vì sao $f(x)=1/x$ nhận hai dấu khác nhau tại $-1$ và $1$ nhưng không có nghiệm ở giữa?",
+        "hint": "Kiểm tra toàn bộ đoạn trước khi dùng định lý.",
+        "solution": "Hàm không xác định tại $0$, nên không liên tục trên $[-1,1]$. Với mọi $x\\ne0$, giả sử $1/x=0$ rồi nhân với $x$ sẽ cho $1=0$, vô lý."
+      }
+    },
+    {
+      "topic": "derivative",
+      "title": "Từ cát tuyến đến tiếp tuyến",
+      "keywords": "đạo hàm định nghĩa số gia vi phân hệ số góc tốc độ tức thời tangent",
+      "lead": "Trên đồ thị $y=f(x)$, cố định một điểm rồi kéo điểm thứ hai lại gần. Điều gì xảy ra với độ dốc của đường nối chúng?",
+      "figure": "secant",
+      "entries": [
+        {
+          "title": "Đạo hàm tại một điểm",
+          "tex": "f'(a)=\\lim_{h\\to0}\\frac{f(a+h)-f(a)}{h}",
+          "meaning": "Đạo hàm là tốc độ thay đổi tức thời của đầu ra tính theo một đơn vị đầu vào.",
+          "condition": "$f$ xác định quanh $a$, $h\\ne0$ trong thương. Giới hạn hai phía phải tồn tại và hữu hạn.",
+          "kind": "definition",
+          "why": "Hệ số góc cát tuyến là độ thay đổi tung độ chia độ thay đổi hoành độ. Nếu hai hướng tiến lại cho cùng một độ dốc hữu hạn, ta gọi giá trị giới hạn ấy là đạo hàm.",
+          "example": "Với $f(x)=x^2$, thương là $(2ah+h^2)/h=2a+h\\to2a$. Tại $a=2$, độ dốc là $4$."
+        },
+        {
+          "title": "Phương trình tiếp tuyến",
+          "tex": "y=f(a)+f'(a)(x-a)",
+          "meaning": "Đường thẳng này cho xấp xỉ tuyến tính tốt nhất gần $a$ theo nghĩa sai số chia cho $|x-a|$ tiến về $0$.",
+          "condition": "$f$ khả vi tại $a$. Tiếp tuyến thẳng đứng cần xét riêng khi không có đạo hàm hữu hạn.",
+          "kind": "proof",
+          "why": "Mọi đường thẳng không thẳng đứng qua điểm đã cho có dạng $y=f(a)+m(x-a)$. Chia sai lệch $f(x)-y$ cho $x-a$ và lấy giới hạn được $f'(a)-m$. Chỉ $m=f'(a)$ làm giới hạn này bằng $0$.",
+          "example": "Với $f(x)=x^2$ tại $2$, tiếp tuyến $y=4x-4$. Nó cho $2{,}01^2\\approx4{,}04$, còn giá trị đúng là $4{,}0401$."
+        }
+      ],
+      "check": {
+        "question": "Hàm $f(x)=|x|$ có liên tục và có đạo hàm tại $0$ không?",
+        "hint": "So sánh $|h|/h$ khi $h>0$ và $h<0$.",
+        "solution": "Vì $|x|\\to0=f(0)$, hàm liên tục tại $0$. Thương sai phân bằng $1$ khi $h>0$ và $-1$ khi $h<0$, nên hai giới hạn khác nhau và đạo hàm không tồn tại."
+      }
+    },
+    {
+      "topic": "derivative",
+      "title": "Lũy thừa và tính tuyến tính",
+      "keywords": "đạo hàm đa thức nhị thức Newton hệ số bậc",
+      "lead": "Hệ số $n$ trong đạo hàm của $x^n$ đến từ những hạng tử chứa đúng một thừa số $h$.",
+      "entries": [
+        {
+          "title": "Đạo hàm của lũy thừa nguyên dương",
+          "tex": "(x^n)'=nx^{n-1}",
+          "meaning": "Khi $x$ thay đổi rất ít, $x^n$ thay đổi ở tốc độ phụ thuộc cả bậc và vị trí.",
+          "condition": "$n$ nguyên dương. Với $n=1$, đạo hàm luôn bằng $1$, kể cả tại $0$. Hằng số có đạo hàm bằng $0$.",
+          "kind": "proof",
+          "why": "Với $n\\ge2$, khai triển $(x+h)^n$. Bớt $x^n$ rồi chia $h\\ne0$ còn $nx^{n-1}$ và các hạng chứa ít nhất một lũy thừa dương của $h$. Chúng tiến về $0$. Với $n=1$ thương sai phân bằng $1$.",
+          "example": "$(x^4)'=4x^3$. Tại $x=-2$ giá trị là $-32$, phù hợp với việc $x^4$ giảm khi $x$ tăng từ $-2$ về $0$."
+        },
+        {
+          "title": "Tách tổng và hệ số",
+          "tex": "(\\alpha f+\\beta g)'=\\alpha f'+\\beta g'",
+          "meaning": "Tính đạo hàm của tổng bằng cách theo dõi đóng góp của từng hàm.",
+          "condition": "$\\alpha,\\beta$ là hằng số. Cả $f$ và $g$ khả vi tại điểm xét.",
+          "kind": "proof",
+          "why": "Tách hiệu hai giá trị của $\\alpha f+\\beta g$ thành $\\alpha$ lần hiệu của $f$ cộng $\\beta$ lần hiệu của $g$. Chia cho cùng một $h$ rồi dùng tính tuyến tính của giới hạn hữu hạn.",
+          "example": "$y=3x^4-5x^2+7$ cho $y'=12x^3-10x$. Hằng số $7$ làm đồ thị dịch lên, độ dốc giữ nguyên."
+        }
+      ],
+      "check": {
+        "question": "Tìm tiếp tuyến của $f(x)=x^3-2x+1$ tại $x=-1$.",
+        "hint": "Tính riêng $f(-1)$ và $f'(-1)$ rồi dùng dạng điểm và hệ số góc.",
+        "solution": "$f(-1)=-1+2+1=2$, $f'(x)=3x^2-2$ cho $f'(-1)=1$. Vậy $y=2+(x+1)=x+3$. Tại $x=-1$ đường thẳng cũng cho $2$."
+      }
+    },
+    {
+      "topic": "derivative",
+      "title": "Tích, nghịch đảo và thương",
+      "keywords": "quy tắc đạo hàm nhân chia hàm hữu tỉ product quotient",
+      "lead": "Khi cả chiều dài lẫn chiều rộng thay đổi, diện tích nhận phần tăng từ cả hai phía.",
+      "entries": [
+        {
+          "title": "Quy tắc tích",
+          "tex": "(uv)'=u'v+uv'",
+          "meaning": "Trong mỗi số hạng, giữ một thừa số ở giá trị ban đầu và lấy tốc độ thay đổi của thừa số kia.",
+          "condition": "$u,v$ khả vi tại điểm xét, do đó liên tục tại điểm ấy.",
+          "kind": "proof",
+          "why": "Đặt $\\Delta u=u(x+h)-u(x)$, tương tự cho $v$. Khi đó $\\Delta(uv)=v\\Delta u+u\\Delta v+\\Delta u\\Delta v$. Chia cho $h$. Hạng cuối tiến về $u'(x)\\cdot0=0$ vì $\\Delta v\\to0$.",
+          "example": "Với $u=x^2,v=x+1$, ta được $2x(x+1)+x^2=3x^2+2x$. Khai triển tích trước rồi đạo hàm cũng cho cùng kết quả."
+        },
+        {
+          "title": "Quy tắc thương",
+          "tex": "\\left(\\frac uv\\right)'=\\frac{u'v-uv'}{v^2}",
+          "meaning": "Mẫu tăng trong khi tử dương giữ nguyên sẽ làm thương giảm. Dấu trừ ghi nhận ảnh hưởng của mẫu.",
+          "condition": "$u,v$ khả vi và $v(x)\\ne0$. Nhờ liên tục, $v$ cũng khác $0$ khi ở đủ gần $x$.",
+          "kind": "proof",
+          "why": "Hiệu $1/v(x+h)-1/v(x)$ bằng $-\\Delta v/[v(x+h)v(x)]$. Chia cho $h$ rồi lấy giới hạn được $(1/v)'=-v'/v^2$. Dùng quy tắc tích cho $u(1/v)$ rồi quy đồng.",
+          "example": "Với $y=(x+1)/(x-1)$, $y'=[(x-1)-(x+1)]/(x-1)^2=-2/(x-1)^2$ khi $x\\ne1$."
+        }
+      ],
+      "check": {
+        "question": "Tính đạo hàm của $y=(x^2-1)/(x-1)$ và nêu miền áp dụng.",
+        "hint": "Có thể phân tích tử hoặc dùng quy tắc thương. Giữ điều kiện ban đầu.",
+        "solution": "Miền là $x\\ne1$. Rút gọn được $y=x+1$ nên $y'=1$ trên miền đó. Tại $1$ hàm gốc không xác định nên không có đạo hàm ở đó."
+      }
+    },
+    {
+      "topic": "derivative",
+      "title": "Hàm hợp và các hàm lượng giác",
+      "keywords": "quy tắc dây chuyền chain rule sin cos tan hàm trong",
+      "lead": "Đổi biến đầu vào có thể làm đồ thị chạy nhanh gấp nhiều lần. Hệ số ấy phải xuất hiện trong đạo hàm.",
+      "entries": [
+        {
+          "title": "Quy tắc dây chuyền",
+          "tex": "(f\\circ g)'(x)=f'(g(x))\\,g'(x)",
+          "meaning": "Tốc độ từ $x$ đến $g(x)$ nhân với tốc độ từ $g(x)$ đến đầu ra cuối cùng.",
+          "condition": "$g$ khả vi tại $x$, $f$ khả vi tại $u=g(x)$ và phép hợp xác định quanh $x$.",
+          "kind": "proof",
+          "why": "Viết $f(u+k)-f(u)=[f'(u)+r(k)]k$, với $r(k)\\to0$ và đặt $r(0)=0$. Thay $k=g(x+h)-g(x)\\to0$, chia cho $h$ rồi lấy giới hạn. Cách này vẫn đúng khi $k=0$ ở vài bước.",
+          "example": "$[(3x^2+1)^4]'=4(3x^2+1)^3\\cdot6x$. Tại $x=0$, tốc độ của biến trong bằng $0$ nên cả đạo hàm bằng $0$."
+        },
+        {
+          "title": "Đạo hàm sin và cosin",
+          "tex": "(\\sin x)'=\\cos x,\\qquad(\\cos x)'=-\\sin x",
+          "meaning": "Độ dốc của từng tọa độ trên đường tròn cho tọa độ còn lại với dấu phù hợp chiều quay.",
+          "condition": "$x$ tính theo radian. Nếu dùng độ thì phải nhân thêm $\\pi/180$ theo quy tắc hàm hợp.",
+          "kind": "proof",
+          "why": "Khai triển $\\sin(x+h)$ rồi trừ $\\sin x$, chia cho $h$. Hai thương cơ bản là $(\\cos h-1)/h\\to0$ và $\\sin h/h\\to1$, còn $\\cos x$. Dùng $\\cos x=\\sin(x+\\pi/2)$ để suy ra đạo hàm thứ hai.",
+          "example": "$[\\cos(3x)]'=-3\\sin(3x)$. Dùng quy tắc thương với $\\tan x=\\sin x/\\cos x$ cho $(\\tan x)'=1/\\cos^2x$ khi $\\cos x\\ne0$."
+        }
+      ],
+      "check": {
+        "question": "Tìm đạo hàm của $y=\\sin^2(2x)$ tại $x=\\pi/8$.",
+        "hint": "Đi từ ngoài vào trong qua ba phép tính là bình phương, sin và nhân đôi.",
+        "solution": "$y'=2\\sin(2x)\\cos(2x)\\cdot2=2\\sin(4x)$. Thay $x=\\pi/8$ được $2\\sin(\\pi/2)=2$."
+      }
+    },
+    {
+      "topic": "derivative",
+      "title": "Hàm mũ và logarit",
+      "keywords": "đạo hàm ln log cơ số a số e số mũ thực",
+      "lead": "Dùng logarit để biến thay đổi tỉ lệ thành một hiệu, rồi đảo lại để tìm đạo hàm hàm mũ.",
+      "entries": [
+        {
+          "title": "Đạo hàm của logarit",
+          "tex": "(\\ln x)'=\\frac1x,\\qquad(\\log_a x)'=\\frac1{x\\ln a}",
+          "meaning": "Cùng một mức tăng tuyệt đối sẽ tạo thay đổi logarit nhỏ hơn ở giá trị xuất phát lớn hơn, khi dùng cơ số lớn hơn $1$.",
+          "condition": "$x>0$, $a>0$, $a\\ne1$. Trên mỗi khoảng không đi qua $0$, $(\\ln|x|)'=1/x$.",
+          "kind": "proof",
+          "why": "Với $h$ đủ nhỏ, thương sai phân của $\\ln x$ là $\\ln(1+h/x)/h$. Đặt $u=h/x$, thương thành $[\\ln(1+u)/u]/x\\to1/x$. Đổi cơ số rồi lấy đạo hàm cho công thức thứ hai.",
+          "example": "$[\\ln(x^2+1)]'=2x/(x^2+1)$ với mọi $x$. Ở $x=1$ độ dốc bằng $1$."
+        },
+        {
+          "title": "Đạo hàm của hàm mũ",
+          "tex": "(e^x)'=e^x,\\qquad(a^x)'=a^x\\ln a",
+          "meaning": "Tốc độ thay đổi tỉ lệ với giá trị đang có. $e$ là cơ số khiến hệ số tỉ lệ bằng $1$.",
+          "condition": "$a>0$ là hằng số. Với $a=1$ vế phải bằng $0$ đúng như đạo hàm của hằng số.",
+          "kind": "theorem",
+          "why": "Theo định lý đạo hàm hàm ngược, vì $(\\ln t)'=1/t\\ne0$ với $t>0$, hàm ngược tại $x$ có đạo hàm $1/(1/e^x)=e^x$. Viết $a^x=e^{x\\ln a}$ rồi áp dụng quy tắc dây chuyền.",
+          "example": "$(2^{3x})'=3(\\ln2)2^{3x}$. Với số mũ thực $r$ cố định, viết $x^r=e^{r\\ln x}$ còn cho $(x^r)'=rx^{r-1}$ trên $x>0$."
+        }
+      ],
+      "check": {
+        "question": "Tính đạo hàm của $y=x^x$ trên $x>0$ và tìm nơi đạo hàm bằng $0$.",
+        "hint": "Viết lại $x^x=e^{x\\ln x}$ vì cả cơ số và số mũ đều thay đổi.",
+        "solution": "$y'=e^{x\\ln x}(\\ln x+1)=x^x(\\ln x+1)$. Thừa số $x^x$ dương nên $y'=0$ đúng khi $\\ln x=-1$, tức $x=1/e$."
+      }
+    },
+    {
+      "topic": "survey",
+      "title": "Từ dấu đạo hàm đến chiều biến thiên",
+      "keywords": "khảo sát hàm số định lý giá trị trung bình Lagrange Rolle đơn điệu cực trị",
+      "lead": "Một đạo hàm dương tại từng điểm trong khoảng cho phép so sánh hai giá trị ở xa nhau nhờ định lý giá trị trung bình.",
+      "figure": "cubic",
+      "entries": [
+        {
+          "title": "Định lý giá trị trung bình",
+          "tex": "f(b)-f(a)=f'(c)(b-a),\\qquad a<c<b",
+          "meaning": "Có ít nhất một tiếp tuyến song song với cát tuyến nối hai đầu đoạn.",
+          "condition": "$a<b$, $f$ liên tục trên $[a,b]$ và khả vi trên $(a,b)$.",
+          "kind": "theorem",
+          "why": "Đặt $m=[f(b)-f(a)]/(b-a)$ và $g(x)=f(x)-m(x-a)$. Hàm $g$ có hai giá trị đầu mút bằng nhau và thỏa điều kiện của định lý Rolle. Suy ra tồn tại $c$ với $g'(c)=0$, tức $f'(c)=m$.",
+          "example": "Với $f(x)=x^2$ trên $[1,5]$, hệ số góc cát tuyến là $(25-1)/4=6$. Giải $2c=6$ được $c=3$ nằm trong khoảng."
+        },
+        {
+          "title": "Tiêu chuẩn tăng và giảm",
+          "tex": "x_1<x_2,\\quad f'>0\\Rightarrow f(x_1)<f(x_2)",
+          "meaning": "Hàm tăng nghiêm ngặt trên khoảng có $f'>0$. Nếu $f'<0$ trên cả khoảng thì $f(x_1)>f(x_2)$ khi $x_1<x_2$, hàm giảm nghiêm ngặt.",
+          "condition": "$f$ khả vi trên khoảng xét. Để kể cả đầu mút, cần liên tục tại đầu mút đó.",
+          "kind": "proof",
+          "why": "Chọn $x_1<x_2$ bất kỳ cùng khoảng. Theo định lý trên, $f(x_2)-f(x_1)=f'(c)(x_2-x_1)$. Vì thừa số thứ hai dương, dấu của hiệu đúng bằng dấu của $f'(c)$.",
+          "example": "$f(x)=x^3-3x$ có $f'=3(x-1)(x+1)$. Hàm tăng trên từng khoảng $(-\\infty,-1)$, $(1,+\\infty)$ và giảm trên $(-1,1)$."
+        }
+      ],
+      "check": {
+        "question": "Nếu $f'(0)=0$, hàm có nhất thiết ngừng tăng khi đi qua $0$ không?",
+        "hint": "So sánh hai giá trị bất kỳ của $x^3$.",
+        "solution": "Không. Với $f(x)=x^3$, $f'(0)=0$. Nếu $a<b$ thì $b^3-a^3=(b-a)(a^2+ab+b^2)>0$ vì thừa số thứ hai chỉ bằng $0$ khi $a=b=0$. Hàm vẫn tăng nghiêm ngặt."
+      }
+    },
+    {
+      "topic": "survey",
+      "title": "Điểm dừng, cực trị và biên",
+      "keywords": "Fermat cực đại cực tiểu giá trị lớn nhất nhỏ nhất bảng biến thiên",
+      "lead": "Tìm nghiệm của đạo hàm mới chỉ lập danh sách ứng viên. Dấu hai bên và miền xét quyết định vai trò của từng điểm.",
+      "entries": [
+        {
+          "title": "Điều kiện cần tại cực trị trong",
+          "tex": "f'(c)=0",
+          "meaning": "Tại một đỉnh trơn hoặc đáy trơn, tiếp tuyến nằm ngang. Điều ngược lại có thể sai.",
+          "condition": "$c$ ở trong miền và $f$ khả vi tại $c$. Cực trị tại đầu mút hoặc góc nhọn không bắt buộc có đạo hàm bằng $0$.",
+          "kind": "proof",
+          "why": "Tại cực đại, $f(c+h)-f(c)\\le0$ với $h$ đủ nhỏ. Chia cho $h>0$ được thương không dương, chia cho $h<0$ được thương không âm. Hai giới hạn phải bằng nhau, nên cùng bằng $0$. Cực tiểu tương tự với dấu đảo lại.",
+          "example": "$x^3-3x$ có đạo hàm đổi từ dương sang âm tại $-1$ và ngược lại tại $1$. Giá trị cực đại là $2$, cực tiểu là $-2$. Còn $x^3$ có điểm dừng tại $0$ nhưng không có cực trị."
+        },
+        {
+          "title": "So sánh giá trị trên đoạn đóng",
+          "tex": "E=\\{a,b\\}\\cup\\{x\\in(a,b):f'(x)=0\\}\\cup D",
+          "meaning": "Gọi $D$ là tập điểm trong $(a,b)$ mà đạo hàm không tồn tại. Khi $E$ hữu hạn, so sánh các giá trị $f$ trên $E$ để tìm lớn nhất và nhỏ nhất toàn đoạn.",
+          "condition": "$f$ liên tục trên đoạn đóng, hữu hạn $[a,b]$, $a<b$. Không dùng danh sách này nguyên xi cho khoảng mở.",
+          "kind": "theorem",
+          "why": "Định lý giá trị lớn nhất và nhỏ nhất bảo đảm hai giá trị đều đạt. Một điểm đạt nằm ở đầu mút, hoặc nằm bên trong. Khi ở trong và khả vi, điều kiện vừa chứng minh bắt buộc đạo hàm bằng $0$.",
+          "example": "Với $f(x)=|x-1|$ trên $[-2,2]$, xét $-2,1,2$. Các giá trị là $3,0,1$, vậy lớn nhất $3$, nhỏ nhất $0$."
+        }
+      ],
+      "check": {
+        "question": "Tìm giá trị lớn nhất và nhỏ nhất của $x^3-3x$ trên $[0,3]$.",
+        "hint": "Chỉ giữ các điểm dừng thuộc đoạn rồi thêm hai đầu mút.",
+        "solution": "$f'=3(x^2-1)$ chỉ triệt tiêu tại $1$ trong đoạn. Ba giá trị là $f(0)=0$, $f(1)=-2$, $f(3)=18$. Lớn nhất $18$ tại $3$, nhỏ nhất $-2$ tại $1$."
+      }
+    },
+    {
+      "topic": "survey",
+      "title": "Tiệm cận và lỗ khuyết",
+      "keywords": "tiệm cận đứng ngang xiên phân thức hữu tỉ bậc nhất trên bậc nhất",
+      "lead": "Nghiệm của mẫu là nơi cần kiểm tra. Muốn biết đồ thị vọt lên vô hạn hay chỉ thiếu một điểm, hãy nhìn giới hạn.",
+      "entries": [
+        {
+          "title": "Phân thức bậc nhất trên bậc nhất",
+          "tex": "\\frac{ax+b}{cx+d}=\\frac ac+\\frac{bc-ad}{c(cx+d)}",
+          "meaning": "Khi $ad-bc\\ne0$, đồ thị có tiệm cận ngang $y=a/c$ và tiệm cận đứng $x=-d/c$.",
+          "condition": "$c\\ne0$, $cx+d\\ne0$. Nếu $ad-bc=0$ biểu thức bằng hằng số trên miền xác định và bị khuyết tại $-d/c$.",
+          "kind": "proof",
+          "why": "Trừ $a/c$ rồi quy đồng cho phần dư như trên. Nó tiến về $0$ khi $|x|\\to\\infty$. Nếu tử phần dư khác $0$, độ lớn của phần dư tăng không giới hạn khi mẫu tiến về $0$.",
+          "example": "$(2x+1)/(x-3)=2+7/(x-3)$. Hai tiệm cận là $y=2$, $x=3$. Còn $(2x-6)/(x-3)$ chỉ thiếu điểm $(3,2)$."
+        },
+        {
+          "title": "Tìm tiệm cận xiên",
+          "tex": "m=\\lim_{x\\to+\\infty}\\frac{f(x)}x,\\qquad b=\\lim_{x\\to+\\infty}[f(x)-mx]",
+          "meaning": "Đường $y=mx+b$ mô tả xu hướng nếu chênh lệch theo chiều đứng tiến về $0$.",
+          "condition": "Hai giới hạn hữu hạn và $m\\ne0$. Phải tính riêng ở $-\\infty$ nếu cần. Với $m=0$ ta xét tiệm cận ngang.",
+          "kind": "definition",
+          "why": "Nếu $f(x)=mx+b+r(x)$ với $r(x)\\to0$, chia cho $x$ cho giới hạn $m$. Trừ $mx$ cho giới hạn $b$. Ngược lại, giới hạn thứ hai đúng nghĩa là $f(x)-(mx+b)\\to0$.",
+          "example": "$(x^2+1)/(x-1)=x+1+2/(x-1)$ nên $y=x+1$ là tiệm cận xiên ở cả hai phía vô cực."
+        }
+      ],
+      "check": {
+        "question": "Tìm các tiệm cận của $f(x)=(3x-6)/(2x-4)$.",
+        "hint": "So sánh hai nghiệm của tử và mẫu trước khi kết luận về tiệm cận đứng.",
+        "solution": "Với $x\\ne2$ hàm bằng $3/2$. Giới hạn tại $2$ hữu hạn nên không có tiệm cận đứng. Khi $x\\to\\pm\\infty$, $f(x)-3/2=0$ nên theo định nghĩa giới hạn, $y=3/2$ là tiệm cận ngang."
+      }
+    },
+    {
+      "topic": "survey",
+      "title": "Đếm giao điểm theo tham số",
+      "keywords": "bậc ba bậc bốn trùng phương biện luận số nghiệm phân biệt",
+      "lead": "Dịch đường thẳng ngang $y=m$ qua đồ thị. Số giao điểm thay đổi khi đường ngang đi qua cực trị.",
+      "entries": [
+        {
+          "title": "Hàm bậc ba có hai điểm quay đầu",
+          "tex": "x^3-3x=m,\\qquad f(-1)=2,\\quad f(1)=-2",
+          "meaning": "Có ba nghiệm thực phân biệt khi $-2<m<2$, hai nghiệm phân biệt khi $|m|=2$ và một nghiệm khi $|m|>2$.",
+          "condition": "$m$ thực. Đếm nghiệm phân biệt, điểm tiếp xúc chỉ tính một lần.",
+          "kind": "proof",
+          "why": "Vì $f'(x)=3(x^2-1)$, ba nhánh liên tục lần lượt tăng từ $-\\infty$ tới $2$, giảm từ $2$ tới $-2$, rồi tăng tới $+\\infty$. Trên mỗi nhánh đơn điệu, mọi mức thuộc ảnh đạt đúng một lần. Đầu mút chung chỉ tính một lần.",
+          "example": "Khi $m=2$, $x^3-3x-2=(x-2)(x+1)^2$. Hai giao điểm ứng với $x=-1$ và $x=2$."
+        },
+        {
+          "title": "Đổi biến trong hàm trùng phương",
+          "tex": "ax^4+bx^2+c=m\\iff at^2+bt+c-m=0,\\quad t=x^2",
+          "meaning": "Mỗi nghiệm $t>0$ ứng với hai nghiệm $x$ đối nhau. Nghiệm $t=0$ chỉ cho một giá trị $x$.",
+          "condition": "$a\\ne0$ và chỉ giữ nghiệm $t\\ge0$ khi xét $x$ thực. Một nghiệm kép của phương trình theo $t$ chỉ tính một lần nếu đếm giá trị.",
+          "kind": "proof",
+          "why": "Hàm $x\\mapsto x^2$ có ảnh $[0,+\\infty)$. Ảnh ngược của $t>0$ là $\\{-\\sqrt t,\\sqrt t\\}$, của $0$ là $\\{0\\}$ và của $t<0$ là tập rỗng.",
+          "example": "$x^4-5x^2+4=0$ cho $(t-1)(t-4)=0$, suy ra $x=\\pm1,\\pm2$. Thay vào đều thỏa."
+        }
+      ],
+      "check": {
+        "question": "Tìm số nghiệm phân biệt của $(x^2-1)^2=m$ với $m=0,1,4$.",
+        "hint": "Giải $x^2=1\\pm\\sqrt m$ và gộp các giá trị trùng.",
+        "solution": "Với $m=0$, $x^2=1$ nên có $2$ nghiệm. Với $m=1$, $x^2=0$ hoặc $2$, có $3$ nghiệm. Với $m=4$ chỉ $x^2=3$ hợp lệ, có $2$ nghiệm."
+      }
+    },
+    {
+      "topic": "integral",
+      "title": "Nguyên hàm và hằng số C",
+      "keywords": "bảng nguyên hàm x mũ âm logarit tích phân bất định",
+      "lead": "Vì sao khi lấy nguyên hàm của $1/x$ ta cần cả dấu giá trị tuyệt đối lẫn hằng số?",
+      "entries": [
+        {
+          "title": "Họ nguyên hàm trên một khoảng",
+          "tex": "F'=f\\quad\\Longrightarrow\\quad\\int f(x)\\,dx=F(x)+C",
+          "meaning": "Đạo hàm bỏ mất thông tin về độ cao ban đầu. $C$ biểu thị tất cả lựa chọn cho độ cao đó.",
+          "condition": "$F$ là một nguyên hàm của $f$ trên một khoảng. Trên những khoảng rời nhau có thể chọn các hằng số khác nhau.",
+          "kind": "proof",
+          "why": "Nếu $G'=f$ thì $(G-F)'=0$. Định lý giá trị trung bình cho $G-F$ không đổi giữa hai điểm bất kỳ trong khoảng. Ngược lại, mọi $F+C$ đều có đạo hàm $f$.",
+          "example": "Biết $F'(x)=2x$ và $F(1)=5$. Từ $F(x)=x^2+C$ suy ra $C=4$, vậy $F(x)=x^2+4$."
+        },
+        {
+          "title": "Lũy thừa và ngoại lệ số mũ âm một",
+          "tex": "\\int x^r\\,dx=\\frac{x^{r+1}}{r+1}+C,\\quad \\int\\frac{dx}{x}=\\ln|x|+C",
+          "meaning": "Tăng số mũ thêm một rồi chia để bù hệ số do đạo hàm tạo ra. Khi $r=-1$ quy tắc ấy đòi chia cho $0$.",
+          "condition": "Với $r$ thực, dùng công thức đầu trên $x>0$, $r\\ne-1$. Với $r$ nguyên không âm dùng trên cả $\\mathbb R$. Công thức sau áp dụng trên từng khoảng không chứa $0$.",
+          "kind": "proof",
+          "why": "Đạo hàm $x^{r+1}/(r+1)$ cho $x^r$. Với $x>0$, $(\\ln x)'=1/x$. Với $x<0$, $[\\ln(-x)]'=(-1)/(-x)=1/x$.",
+          "example": "Trên $x>0$, $\\int(3x^2+2/x)\\,dx=x^3+2\\ln x+C$. Lấy đạo hàm để kiểm tra cả hai hạng."
+        }
+      ],
+      "check": {
+        "question": "Tìm nguyên hàm của $1/x$ trên $(-\\infty,0)$ thỏa $F(-1)=3$.",
+        "hint": "Viết $|x|=-x$ trên miền đã cho.",
+        "solution": "$F(x)=\\ln(-x)+C$. Vì $\\ln1=0$, suy ra $C=3$. Thử lại $F'(x)=1/x$ và $F(-1)=3$. Điều kiện này không quyết định hằng số ở phía dương."
+      }
+    },
+    {
+      "topic": "integral",
+      "title": "Tổng Riemann và định lý cơ bản",
+      "keywords": "diện tích có dấu Newton Leibniz tích phân xác định cộng dồn",
+      "lead": "Tích phân đo tổng tích lũy. Vì sao ta chỉ cần tính một nguyên hàm ở hai đầu mút để có tổng ấy?",
+      "figure": "riemann",
+      "entries": [
+        {
+          "title": "Tổng của các lát nhỏ",
+          "tex": "\\int_a^b f(x)\\,dx=\\lim_{n\\to\\infty}\\sum_{i=1}^n f(a+i\\Delta x)\\Delta x",
+          "meaning": "Mỗi lát có chiều rộng $\\Delta x=(b-a)/n$. Chiều cao ở đầu phải mang dấu của hàm.",
+          "condition": "$a<b$, $f$ liên tục trên $[a,b]$ là điều kiện đủ. $n$ là số khoảng con bằng nhau.",
+          "kind": "definition",
+          "why": "Tích phân Riemann là giới hạn chung của các tổng khi độ rộng lớn nhất của các khoảng con về $0$. Trên đoạn đóng, liên tục đều làm chênh lệch giữa tổng trên và dưới tiến về $0$, nên cách chọn đầu phải cũng cho giới hạn đó.",
+          "example": "Với $f(x)=x^2$ trên $[0,1]$, tổng phải bằng $\\sum_{i=1}^n i^2/n^3=(n+1)(2n+1)/(6n^2)\\to1/3$."
+        },
+        {
+          "title": "Công thức Newton–Leibniz",
+          "tex": "\\int_a^b f(x)\\,dx=F(b)-F(a)",
+          "meaning": "Một nguyên hàm ghi lại giá trị tích lũy đến từng mốc. Hiệu hai mốc bỏ đi phần có trước đoạn xét.",
+          "condition": "$f$ liên tục trên $[a,b]$. $F$ liên tục trên đoạn và $F'=f$ ở bên trong.",
+          "kind": "proof",
+          "why": "Đặt $G(x)=\\int_a^x f(t)\\,dt$. Thương sai phân của $G$ bằng giá trị trung bình của $f$ trên khoảng giữa $x$ và $x+h$. Do liên tục, trung bình này tiến về $f(x)$. Vậy $G'=F'$ và $G-F$ là hằng số. Dùng $G(a)=0$ suy ra kết quả.",
+          "example": "$\\int_0^1 x^2\\,dx=[x^3/3]_0^1=1/3$, khớp với giới hạn của tổng hình chữ nhật."
+        }
+      ],
+      "check": {
+        "question": "Cho $G(x)=\\int_1^{x^2}(1+t^2)\\,dt$. Tính $G'(2)$.",
+        "hint": "Kết hợp đạo hàm của hàm tích lũy với quy tắc hàm hợp.",
+        "solution": "Cận trên là $u=x^2$ nên $G'(x)=(1+u^2)u'=2x(1+x^4)$. Vì thế $G'(2)=4(1+16)=68$. Cận dưới cố định không đóng góp vào đạo hàm."
+      }
+    },
+    {
+      "topic": "integral",
+      "title": "Đổi biến và đổi cận",
+      "keywords": "tích phân phép thế hàm hợp substitution đổi biến lượng giác",
+      "lead": "Phép đổi biến thực hiện ngược quy tắc dây chuyền. Một thừa số nhỏ như $2x$ quyết định có thể thay biến trực tiếp hay không.",
+      "entries": [
+        {
+          "title": "Đặt biến phụ",
+          "tex": "\\int f(g(x))g'(x)\\,dx=F(g(x))+C",
+          "meaning": "Dấu hiệu nhận ra phép thế là hàm bên trong đi kèm đạo hàm của chính nó, có thể sai khác một hằng số khác $0$.",
+          "condition": "$g$ khả vi trên khoảng xét, $F'=f$ trên khoảng chứa mọi giá trị của $g$.",
+          "kind": "proof",
+          "why": "Theo quy tắc dây chuyền, $[F(g(x))]'=F'(g(x))g'(x)$. Thay $F'=f$ rồi dùng định nghĩa nguyên hàm.",
+          "example": "$\\int x\\cos(x^2)\\,dx=\\tfrac12\\sin(x^2)+C$. Đạo hàm vế phải cho $\\tfrac12\\cos(x^2)\\cdot2x$."
+        },
+        {
+          "title": "Đổi cả hai cận",
+          "tex": "\\int_a^b f(g(x))g'(x)\\,dx=\\int_{g(a)}^{g(b)} f(u)\\,du",
+          "meaning": "Cận mới ghi giá trị của biến mới tại hai đầu cũ. Khi thứ tự cận đảo, dấu tích phân tự thay đổi.",
+          "condition": "$g$ có đạo hàm liên tục trên $[a,b]$, $f$ liên tục trên khoảng chứa ảnh của $g$. Công thức này không đòi $g$ một-một.",
+          "kind": "proof",
+          "why": "Cả hai vế đều bằng $F(g(b))-F(g(a))$ theo công thức Newton–Leibniz. Nếu $g(a)=g(b)$ thì hiệu bằng $0$ dù hàm dưới dấu tích phân có thể khác $0$ ở nhiều điểm.",
+          "example": "$\\int_0^1 2x/(1+x^2)\\,dx=\\int_1^2 du/u=\\ln2$ khi đặt $u=1+x^2$."
+        }
+      ],
+      "check": {
+        "question": "Tính $\\int_0^{\\pi/2}\\sin x\\cos^2x\\,dx$ bằng cách đặt $u=\\cos x$.",
+        "hint": "Giữ đồng thời dấu âm của $du=-\\sin x\\,dx$ và hai cận mới.",
+        "solution": "Tại $0$ có $u=1$, tại $\\pi/2$ có $u=0$. Tích phân bằng $-\\int_1^0u^2\\,du=\\int_0^1 u^2\\,du=1/3$. Kết quả dương phù hợp dấu của hàm."
+      }
+    },
+    {
+      "topic": "integral",
+      "title": "Tích phân từng phần",
+      "keywords": "từng phần nguyên hàm x e mũ x logarit tích phân lặp",
+      "lead": "Có những tích khó lấy nguyên hàm trực tiếp nhưng một trong hai thừa số lại đơn giản đi khi đạo hàm.",
+      "entries": [
+        {
+          "title": "Đảo quy tắc đạo hàm tích",
+          "tex": "\\int_a^b u\\,dv=[uv]_a^b-\\int_a^b v\\,du",
+          "meaning": "Chuyển đạo hàm từ $v$ sang $u$ và giữ lại tích ở biên. Ở đây $dv=v'(x)\\,dx$, $du=u'(x)\\,dx$.",
+          "condition": "$u,v$ có đạo hàm liên tục trên đoạn. Với nguyên hàm, dùng $uv-\\int v\\,du$ và chỉ cần một hằng số cuối.",
+          "kind": "proof",
+          "why": "Từ $(uv)'=u'v+uv'$, lấy tích phân hai vế trên $[a,b]$. Vế trái bằng $u(b)v(b)-u(a)v(a)$. Chuyển tích phân chứa $u'v$ sang vế kia.",
+          "example": "$\\int_0^1 xe^x\\,dx=[xe^x]_0^1-\\int_0^1 e^x\\,dx=e-(e-1)=1$. Chọn $u=x$ vì $u'=1$."
+        },
+        {
+          "title": "Nguyên hàm của logarit",
+          "tex": "\\int\\ln x\\,dx=x\\ln x-x+C",
+          "meaning": "Thừa số còn thiếu trong tích là $1$. Đạo hàm của logarit và nguyên hàm của $1$ khử nhau.",
+          "condition": "$x>0$. Khi tích phân có cận dưới $0$, phải xét giới hạn riêng.",
+          "kind": "proof",
+          "why": "Chọn $u=\\ln x$ và $dv=dx$. Khi đó $v=x$ và $v\\,du=x\\,dx/x=dx$. Công thức từng phần cho kết quả. Kiểm tra bằng $(x\\ln x-x)'=\\ln x+1-1$.",
+          "example": "$\\int_1^e\\ln x\\,dx=[x\\ln x-x]_1^e=0-(-1)=1$."
+        }
+      ],
+      "check": {
+        "question": "Tính $\\int_0^1 x^2e^x\\,dx$.",
+        "hint": "Đặt $u=x^2$ và dùng kết quả $\\int_0^1 xe^x\\,dx$ ở trên.",
+        "solution": "Tích ở biên bằng $[x^2e^x]_0^1=e$. Phần còn lại là $2\\int_0^1 xe^x\\,dx=2$. Kết quả $e-2\\approx0{,}7183$."
+      }
+    },
+    {
+      "topic": "integral",
+      "title": "Diện tích, độ dời và quãng đường",
+      "keywords": "giá trị tuyệt đối giao điểm đổi dấu vận tốc signed area",
+      "lead": "Một số đo có dấu có thể bằng $0$ ngay cả khi đường đã đi rất dài.",
+      "figure": "area",
+      "entries": [
+        {
+          "title": "Diện tích giữa hai đồ thị",
+          "tex": "S=\\int_a^b |f(x)-g(x)|\\,dx",
+          "meaning": "Mỗi dải đứng có chiều cao bằng khoảng cách giữa hai tung độ. Phần nằm dưới trục hoành vẫn góp diện tích dương.",
+          "condition": "$a<b$, hai hàm liên tục trên đoạn. Nếu bỏ dấu giá trị tuyệt đối, cần xác định thứ tự trên từng khoảng.",
+          "kind": "argument",
+          "why": "Ở mỗi $x$, lấy hàm lớn trừ hàm nhỏ cho $\\max(f,g)-\\min(f,g)=|f-g|$. Nhân chiều cao đó với độ rộng lát nhỏ, cộng rồi cho độ rộng lớn nhất về $0$.",
+          "example": "Giữa $y=x$ và $y=x^2$ trên $[0,1]$, đường thẳng nằm trên. Diện tích là $\\int_0^1(x-x^2)\\,dx=1/2-1/3=1/6$ đơn vị diện tích."
+        },
+        {
+          "title": "Độ dời và quãng đường",
+          "tex": "\\Delta s=\\int_a^b v(t)\\,dt,\\qquad D=\\int_a^b |v(t)|\\,dt",
+          "meaning": "Độ dời ghi kết quả ròng theo trục đã chọn, quãng đường cộng cả lượt đi và lượt về.",
+          "condition": "Chuyển động thẳng, vị trí $s(t)$ có đạo hàm liên tục $v(t)$. Với $t$ tính bằng giây, $v$ tính bằng m/s thì cả hai tích phân tính bằng mét.",
+          "kind": "argument",
+          "why": "Vì $s'=v$, tích phân thứ nhất bằng $s(b)-s(a)$. Trên mỗi khoảng chuyển động một chiều, khoảng đường đi bằng trị tuyệt đối của độ dời. Cộng các khoảng cho công thức tốc độ $|v|$, cũng là công thức độ dài đường đi.",
+          "example": "$v(t)=t-1$ m/s trên $[0,2]$ giây. Hai tam giác có diện tích $1/2$ mỗi bên. Độ dời $0$ m và quãng đường $1$ m."
+        }
+      ],
+      "check": {
+        "question": "Tính diện tích giữa $y=x$ và $y=x^2$ trên đoạn $[0,2]$.",
+        "hint": "Hai đường đổi thứ tự tại $x=1$. Tách tích phân ở đó.",
+        "solution": "Trên $[0,1]$ được $1/6$. Trên $[1,2]$, $\\int_1^2(x^2-x)\\,dx=[x^3/3-x^2/2]_1^2=5/6$. Tổng bằng $1$ đơn vị diện tích."
+      }
+    },
+    {
+      "topic": "integral",
+      "title": "Thể tích qua lát cắt",
+      "keywords": "khối tròn xoay đĩa vành khăn Cavalieri mặt cắt",
+      "lead": "Khi quay một miền quanh trục, nên đo khoảng cách đến trục trước khi bình phương.",
+      "entries": [
+        {
+          "title": "Phương pháp lát cắt",
+          "tex": "V=\\int_a^b A(x)\\,dx",
+          "meaning": "$A(x)$ là diện tích thiết diện vuông góc với trục $Ox$ tại vị trí $x$. Diện tích nhân với độ dày cho thể tích.",
+          "condition": "Xét khối có các thiết diện đo được và diện tích biến thiên liên tục trên đoạn, đơn vị chiều dài thống nhất.",
+          "kind": "argument",
+          "why": "Theo nguyên lý tích phân theo lát, một lát mỏng có thể được xấp xỉ bằng khối có đáy $A(x_i)$ và bề dày $\\Delta x_i$. Giới hạn các tổng $\\sum A(x_i)\\Delta x_i$ là tích phân của diện tích theo trục.",
+          "example": "Một khối dài $3$ cm có thiết diện vuông cạnh $x$ cm ở vị trí $x$ cm tính từ đầu nhọn. Thể tích $\\int_0^3 x^2\\,dx=9$ cm³."
+        },
+        {
+          "title": "Đĩa tròn và vành khăn",
+          "tex": "V=\\pi\\int_a^b\\bigl(R(x)^2-r(x)^2\\bigr)\\,dx",
+          "meaning": "Mỗi thiết diện là đĩa lớn bỏ đi đĩa nhỏ. Nếu miền chạm trục ở mọi lát thì $r=0$.",
+          "condition": "Quay quanh $Ox$ với thiết diện là một vành khăn hoặc đĩa, $0\\le r(x)\\le R(x)$. Hai bán kính là khoảng cách đến trục.",
+          "kind": "proof",
+          "why": "Diện tích thiết diện bằng $\\pi R^2-\\pi r^2$. Thay vào công thức lát cắt. Vì bình phương được áp dụng trước khi trừ, biểu thức $\\pi(R-r)^2$ thường cho kết quả sai.",
+          "example": "Quay miền $0\\le y\\le x$ với $0\\le x\\le2$ quanh $Ox$ cho $V=\\pi\\int_0^2 x^2\\,dx=8\\pi/3$, trùng với thể tích nón bán kính $2$, cao $2$."
+        }
+      ],
+      "check": {
+        "question": "Quay miền giữa $y=2$ và $y=x$ trên $[0,1]$ quanh $Ox$. Tính thể tích.",
+        "hint": "Ở mỗi lát, bán kính ngoài là $2$, bán kính trong là $x$.",
+        "solution": "$V=\\pi\\int_0^1(4-x^2)\\,dx=\\pi(4-1/3)=11\\pi/3$ đơn vị thể tích. Kết quả nhỏ hơn thể tích trụ đầy $4\\pi$, đúng bằng phần trụ trừ nón rỗng."
+      }
+    }
+  ],
+  "refs": [
+    {
+      "name": "OpenStax · Algebra and Trigonometry 2e",
+      "url": "https://openstax.org/details/books/algebra-and-trigonometry-2e",
+      "first": 1,
+      "last": 5
+    },
+    {
+      "name": "MIT OpenCourseWare · Single Variable Calculus",
+      "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
+      "first": 6,
+      "last": 25
+    },
+    {
+      "name": "OpenStax · Calculus, Volume 1",
+      "url": "https://openstax.org/details/books/calculus-volume-1",
+      "first": 6,
+      "last": 25
+    },
+    {
+      "name": "OpenStax · Calculus, Volume 2",
+      "url": "https://openstax.org/details/books/calculus-volume-2",
+      "first": 20,
+      "last": 25
+    }
+  ]
+}

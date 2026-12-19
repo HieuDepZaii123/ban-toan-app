@@ -1,3 +1,6 @@
+/* All math views share these styles, including the static lesson HTML before React loads. */
+@import "katex/dist/katex.min.css";
+
 @font-face {
   font-family: "Be Vietnam Pro";
   font-style: normal;
@@ -1445,7 +1448,7 @@ html[data-lamp="on"] body::before {
 .peek-plot .tangent { stroke: var(--plot-alt); stroke-width: 0.05; }
 .peek-plot circle { fill: var(--plot-alt); }
 .tex-block { overflow-x: auto; }
-.fitem { padding: 8px 0; border-top: 1px solid var(--line); }
+.fitem { min-width: 0; padding: 8px 0; border-top: 1px solid var(--line); }
 .sang-tao { margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--line); display: grid; gap: 8px; }
 .dang-hoc { display: grid; gap: 12px; margin-top: 16px; }
 .focus-bar {
@@ -1687,7 +1690,21 @@ html[data-lamp="on"] body::before {
 .prefs-row select { min-height: 40px; padding: 0 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--sheet); color: var(--ink); font: inherit; }
 .prefs-row input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--accent); }
 .prefs-row .rain-vol { width: 140px; accent-color: var(--accent); }
-.prefs-row .seg button { white-space: nowrap; }
+.prefs-language { flex-direction: column; align-items: stretch; gap: 6px; }
+.prefs-language .seg, .menu-lang .lang-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.prefs-language .seg button, .menu-lang .lang-switch button {
+  border-radius: 9px;
+  margin: 0;
+  padding: 4px 6px;
+  min-height: 44px;
+}
+.prefs-language small, .menu-lang small { grid-column: 1 / -1; color: var(--muted); }
+.prefs-panel { max-height: 75dvh; overflow-y: auto; }
+.prefs-row select { min-width: 0; max-width: 64%; }
 /* Mục lục mở từ nút ở đầu trang; tab dọc chỉ còn khi trang không có đầu trang (chế độ tập trung, trang lỗi). */
 .desk:has(> header.bar):not(.is-focus) ~ .menu-tab { display: none; }
 .menu-group + .menu-group { margin-top: 14px; }
@@ -1949,6 +1966,14 @@ html[data-lamp="on"] body::before {
 @media (max-width: 420px) {
   .prefs { gap: 4px; }
   .prefs > .head-btn { padding: 0 6px; white-space: nowrap; font-size: 0.82rem; letter-spacing: -0.01em; }
+}
+@media (max-width: 380px) {
+  .bar:has(> .area-nav) { column-gap: 6px; padding-inline: 10px; }
+  .bar > .sub-nav { margin-inline: -10px; }
+  .bar > .brand { gap: 4px; font-size: .93rem; }
+  .bar > .brand .bt-logo { width: 20px; height: 20px; }
+  .bar > .bar-actions { gap: 4px; }
+  .bar > .area-nav a { padding-inline: 6px; font-size: .84rem; }
 }
 
 /* Đại học: thẻ chủ đề vượt chương trình lớp 1–12. */

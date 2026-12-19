@@ -1,0 +1,131 @@
+import { useSyncExternalStore } from "react";
+import { useLang } from "./useLang.ts";
+
+export const languages = { vi: "Tiếng Việt", en: "English", fr: "Français", ja: "日本語" };
+export type InterfaceLanguage = keyof typeof languages;
+
+// Lessons and shareable URLs still have only two editions.
+const key = "bt-interface-language";
+let temporary: string | null | undefined;
+function read() {
+  if (temporary !== undefined) return temporary;
+  try { return localStorage.getItem(key); } catch { return null; }
+}
+function subscribe(update: () => void) {
+  window.addEventListener(key, update);
+  window.addEventListener("storage", update);
+  return () => {
+    window.removeEventListener(key, update);
+    window.removeEventListener("storage", update);
+  };
+}
+export function saveInterfaceLanguage(next: InterfaceLanguage) {
+  const value = next === "fr" || next === "ja" ? next : null;
+  try {
+    if (value) localStorage.setItem(key, value);
+    else localStorage.removeItem(key);
+    temporary = undefined;
+  } catch { temporary = value; }
+  window.dispatchEvent(new Event(key));
+}
+export function useInterfaceLanguage(): InterfaceLanguage {
+  const edition = useLang();
+  const choice = useSyncExternalStore(subscribe, read, () => null);
+  return edition === "en" && (choice === "fr" || choice === "ja") ? choice : edition;
+}
+
+const labels: Record<string, [string, string]> = {
+  "Areas alongside maths.": ["Les sciences et les maths", "数学とつながる分野"],
+  "From programming, data, physics, chemistry and biology to statistics, finance, accounting, everyday life and machine learning. Each area offers three levels of study.": [
+    "Explore la programmation, les données, la physique, la chimie, la biologie, les statistiques, la finance, la comptabilité, la vie quotidienne ou l’apprentissage automatique. Chaque domaine propose trois niveaux.",
+    "プログラミング、データ、物理、化学、生物、統計、金融、会計、日々の暮らし、機械学習を取り上げます。どの分野も三つのレベルから選べます。",
+  ],
+  "Skip to content": ["Aller au contenu", "本文へ"], "Science · Bàn Toán": ["Sciences · Bàn Toán", "科学 · Bàn Toán"],
+  "← Science areas": ["← Domaines scientifiques", "← 科学の分野"], "Back to Science": ["Retour aux sciences", "科学に戻る"],
+  "This area is not on the desk.": ["Ce domaine est introuvable.", "この分野は見つかりません。"],
+  "Try the algorithm": ["Essayer l’algorithme", "アルゴリズムを試す"], Reset: ["Réinitialiser", "リセット"],
+  "Back to example": ["Revenir à l’exemple", "例に戻る"], "Try it": ["Essayer", "試してみよう"],
+  Simulation: ["Simulation", "シミュレーション"], Step: ["Étape", "手順"], First: ["Début", "最初"], Last: ["Fin", "最後"],
+  "Previous step": ["Étape précédente", "前の手順"], "Following step": ["Étape suivante", "次の手順"],
+  "Simulation step": ["Étape de la simulation", "シミュレーションの手順"],
+  Copied: ["Copié", "コピー済み"], Copy: ["Copier", "コピー"], "Save .py": ["Enregistrer le fichier .py", ".py を保存"],
+  "Select the code to copy or save the .py file.": ["Sélectionne le code pour le copier ou enregistre le fichier .py.", "コードを選んでコピーするか、.py ファイルを保存しましょう。"],
+  "Python code": ["Code Python", "Python コード"], "Final output": ["Résultat final", "最終結果"],
+  "Enter a number or a fraction with a nonzero denominator, such as 3/4.": ["Entre un nombre ou une fraction dont le dénominateur est différent de zéro, comme 3/4.", "数か、3/4 のように分母がゼロでない分数を入力しましょう。"],
+  "Correct!": ["Bravo !", "正解！"], "Not quite. Try again or open the hint below.": ["Essaie encore ou lis l’indice ci-dessous.", "もう一度試すか、下のヒントを見てみよう。"],
+  "Your answer": ["Ta réponse", "あなたの答え"], "Number or fraction": ["Nombre ou fraction", "数または分数"],
+  "Overview and details": ["Vue d’ensemble et détails", "概要と詳しい説明"],
+  "Opening this knowledge section…": ["Ouverture du cours…", "教材を開いています…"],
+  "What it is.": ["Définition", "どんなもの？"], "What it is for.": ["Utilité", "何に使う？"],
+  "Where it connects.": ["Liens avec les autres notions", "ほかの単元とのつながり"],
+  "Prerequisites:": ["À savoir avant de commencer", "先に知っておくこと"],
+  Remember: ["À retenir", "覚えておこう"], "Related topics": ["Thèmes associés", "関連する単元"],
+  Definition: ["Définition", "定義"], Theorem: ["Théorème", "定理"], Formula: ["Formule", "公式"],
+  Property: ["Propriété", "性質"], Method: ["Méthode", "解き方"], Note: ["Remarque", "注意"], Example: ["Exemple", "例"],
+  "Probability and statistics handbook (Vietnamese)": ["Guide de probabilités et de statistique (en vietnamien)", "確率・統計の手引き（ベトナム語）"],
+  "Why divide by n − 1? (Vietnamese)": ["Pourquoi diviser par n − 1 ? (en vietnamien)", "なぜ n − 1 で割るの？（ベトナム語）"],
+  "ANOVA and degrees of freedom (Vietnamese)": ["Analyse de variance et degrés de liberté (en vietnamien)", "分散分析と自由度（ベトナム語）"],
+  "F-test assumptions (Vietnamese)": ["Conditions du test F (en vietnamien)", "F検定の前提（ベトナム語）"],
+  "Lesson level": ["Niveau du cours", "学習レベル"], Foundations: ["Bases", "基礎"], "Exam practice": ["Préparation aux examens", "試験対策"],
+  Advanced: ["Approfondissement", "発展"], "Explore machine learning": ["Explorer l’apprentissage automatique", "機械学習を学ぶ"],
+  "Mathematical foundations": ["Bases mathématiques", "数学の基礎"], "Answer:": ["Réponse", "答え"],
+  Hint: ["Indice", "ヒント"], "Next step": ["Étape suivante", "次のステップ"], Solution: ["Solution", "解説"], "Hide solution": ["Masquer la solution", "解説を隠す"],
+  "Why does this work?": ["Pourquoi ça marche ?", "どうしてこうなるの？"], "Watch out. ": ["Attention ! ", "注意　"],
+  "Previous lesson": ["Leçon précédente", "前のレッスン"], "Next lesson": ["Leçon suivante", "次のレッスン"],
+  "Programming lessons": ["Cours de programmation", "プログラミングのレッスン"], "Lesson navigation": ["Parcourir les leçons", "レッスンの移動"],
+  Summary: ["En bref", "まとめ"], "Why it works": ["Pourquoi ça marche", "どうしてかな"],
+  "Common mistake": ["Piège à éviter", "まちがえやすい ところ"], Simulate: ["Essayer", "ためす"],
+  "Why:": ["Pourquoi ?", "わけ"], "Conclusion.": ["Conclusion", "まとめ"], Score: ["Score", "てんすう"],
+  "Show the answer": ["Voir la réponse", "こたえを みる"], "Hide the answer": ["Cacher la réponse", "こたえを かくす"],
+  "Hint:": ["Indice", "ヒント"], "Answer.": ["Réponse", "こたえ"], Check: ["Vérifier", "たしかめる"],
+  "Correct.": ["Bravo !", "せいかい！"], "Not yet. Read a hint and try again.": ["Lis un indice et réessaie.", "ヒントを みて もういちど。"],
+  "All grades": ["Toutes les classes", "すべての学年"], "Quick practice": ["Exercice rapide", "れんしゅう"],
+  "Opening the book…": ["Ouverture du livre…", "ほんを ひらいています…"], Done: ["Terminé", "おわり"],
+  "Chapter research project": ["Projet du chapitre", "この章の研究課題"], "Links to an existing topic": ["Thème associé", "関連する単元"],
+  "2018 curriculum": ["Programme de 2018", "2018年の教育課程"], "Primary 1–5": ["Primaire 1–5", "1～5年生"],
+  "Lower secondary 6–9": ["Secondaire 6–9", "6～9年生"], "Upper secondary 10–12": ["Secondaire 10–12", "10～12年生"],
+  Settings: ["Paramètres", "設定"], Menu: ["Menu", "メニュー"],
+  Appearance: ["Apparence", "外観"], Day: ["Jour", "昼間"],
+  "Warm night": ["Nuit douce", "暖色の夜間モード"], "Auto after 21:00": ["Auto après 21 h", "21時以降は自動"],
+  "Rain sound": ["Bruit de pluie", "雨音"], "Rain volume": ["Volume de la pluie", "雨音の音量"],
+  Language: ["Langue", "言語"], Close: ["Fermer", "閉じる"], "Close menu": ["Fermer le menu", "メニューを閉じる"],
+  "Study music": ["Musique pour étudier", "勉強用BGM"], Sections: ["Rubriques", "カテゴリー"],
+  Learn: ["Apprendre", "学習"], Practice: ["Exercices", "演習"], Tools: ["Outils", "ツール"],
+  Premium: ["Premium", "プレミアム"], More: ["Plus", "その他"], Topics: ["Thèmes", "単元"],
+  "Grades 1–12": ["Classes 1 à 12", "1～12年生"], University: ["Université", "大学"],
+  Formulas: ["Formules", "公式集"], Methods: ["Méthodes", "解法"], "Study notes": ["Fiches de révision", "復習資料"],
+  Science: ["Sciences", "科学"], Research: ["Recherche", "研究"], "Mixed drill": ["Exercices variés", "総合演習"],
+  "Grades 1–9": ["Classes 1 à 9", "1～9年生"], "Grades 10–12": ["Classes 10 à 12", "10～12年生"],
+  "2025 mock exam": ["Examen blanc 2025", "2025年模試"], "Mistake review": ["Revoir ses erreurs", "間違いの復習"],
+  "Mark my working": ["Corriger ma solution", "解答の採点"], "Miss book": ["Carnet d’erreurs", "間違いノート"],
+  Assess: ["Évaluation", "実力診断"], Documents: ["Documents", "資料作成"], Workshop: ["Atelier", "図形工房"],
+  Calculator: ["Calculatrice", "電卓"], About: ["À propos", "サイト紹介"], "Refer a friend": ["Inviter un ami", "友達を招待"],
+  Parents: ["Parents", "保護者向け"], Policy: ["Politique", "ポリシー"],
+  Search: ["Rechercher", "検索"], "Search (press / or Ctrl+K)": ["Rechercher (/ ou Ctrl+K)", "検索（/ または Ctrl+K）"],
+  "Find a topic, formula, lesson…": ["Thème, formule, cours…", "単元・公式・授業を検索…"],
+  Clear: ["Effacer", "クリア"], "Popular searches": ["Recherches fréquentes", "よく検索される語句"],
+  "Searching…": ["Recherche en cours…", "検索中…"], "All results": ["Tous les résultats", "すべての検索結果"],
+  "↑↓ to choose · Enter to open · Esc to close": ["↑↓ choisir · Entrée ouvrir · Échap fermer", "↑↓ 選択 · Enter 開く · Esc 閉じる"],
+};
+export function uiText(lang: InterfaceLanguage, vi: string, en: string) {
+  if (lang === "vi") return vi;
+  if (lang === "en") return en;
+  const i = lang === "fr" ? 0 : 1;
+  if (labels[en]) return labels[en][i];
+  const n = en.match(/\d+(?:\/\d+)?/)?.[0];
+  if (!n) return en;
+  switch (en.replace(n, "#")) {
+    case "Grade #": return i ? n + "年生" : "Classe " + n;
+    case "Grade # progress": return i ? n + "年生の進みぐあい" : "Progression en classe " + n;
+    case "# lessons done": return i ? n + " レッスン おわり" : n + " leçons terminées";
+    case "Back to grade # lessons": return i ? n + "年生の もくじへ" : "Retour aux leçons de la classe " + n;
+    case "Example #": return i ? "れい " + n : "Exemple " + n;
+    case "Show step #": return i ? "ステップ " + n + " を みる" : "Voir l’étape " + n;
+    case "Hint #": return i ? "ヒント " + n : "Indice " + n;
+    case "Exercise #.": return i ? "もんだい " + n : "Exercice " + n;
+    case "Answer to exercise #": return i ? "もんだい " + n + " の こたえ" : "Réponse à l’exercice " + n;
+    case "Enter the answer to exercise #": return i ? "もんだい " + n + " の こたえを かこう" : "Écris la réponse à l’exercice " + n;
+    case "Choose a conclusion for exercise #": return i ? "もんだい " + n + " の こたえを えらぼう" : "Choisis la réponse à l’exercice " + n;
+    default: return en;
+  }
+}

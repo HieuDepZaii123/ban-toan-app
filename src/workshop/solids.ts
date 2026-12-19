@@ -66,16 +66,18 @@ export function solidFormula(kind: SolidKind, p: SolidParams): string {
   const a = trim(p.a);
   const b = trim(p.b);
   const h = trim(p.h);
-  const v = trim(solidVolume(kind, p));
+  const volume = solidVolume(kind, p);
+  const v = trim(volume);
+  const relation = +volume.toFixed(4) === volume ? "=" : "\\approx ";
   if (kind === "tru") return `Trụ: ${tex(`V=\\pi\\cdot ${a}^{2}\\cdot ${b}\\approx ${v}`)}. Thanh $b$ là chiều cao.`;
   if (kind === "non") return `Nón: ${tex(`V=\\dfrac{1}{3}\\pi\\cdot ${a}^{2}\\cdot ${b}\\approx ${v}`)}. Không lấy diện tích đáy.`;
   if (kind === "cau") return `Cầu: ${tex(`V=\\dfrac{4}{3}\\pi\\cdot ${a}^{3}\\approx ${v}`)}. Chỉ có bán kính $a$.`;
-  if (kind === "lang") return `Lăng trụ tam giác: đáy ${tex(`\\dfrac{1}{2}\\cdot ${a}\\cdot ${b}`)}, cao ${tex(h)}. Thể tích ${tex(`V=${v}`)}.`;
-  if (kind === "chop") return `Chóp: diện tích đáy ${tex(`S=${trim(p.a * p.a)}`)}, thể tích ${tex(`V=${v}`)}. Không lấy $S$ làm $V$.`;
+  if (kind === "lang") return `Lăng trụ tam giác: đáy ${tex(`\\dfrac{1}{2}\\cdot ${a}\\cdot ${b}`)}, cao ${tex(h)}. Thể tích ${tex(`V${relation}${v}`)}.`;
+  if (kind === "chop") return `Chóp: diện tích đáy ${tex(`S=${trim(p.a * p.a)}`)}, thể tích ${tex(`V${relation}${v}`)}. Không lấy $S$ làm $V$.`;
   if (kind === "tu") return `Tứ diện đều: sáu cạnh cùng ${tex(`a=${a}`)}. ${tex(`V=\\dfrac{a^{3}\\sqrt{2}}{12}\\approx ${v}`)}.`;
-  if (kind === "lap") return `Lập phương: ${tex(`V=${a}^{3}=${v}`)}. Đường chéo không gian ${tex(`d=${a}\\sqrt{3}`)}.`;
-  if (kind === "prism") return `Hình cơ cấu chữ nhật: ${tex(`V=${a}\\cdot ${b}\\cdot ${h}=${v}`)}.`;
-  return `Hộp: ${tex(`V=${a}\\cdot ${b}\\cdot ${h}=${v}`)}.`;
+  if (kind === "lap") return `Lập phương: ${tex(`V=${a}^{3}${relation}${v}`)}. Đường chéo không gian ${tex(`d=${a}\\sqrt{3}`)}.`;
+  if (kind === "prism") return `Hình cơ cấu chữ nhật: ${tex(`V=${a}\\cdot ${b}\\cdot ${h}${relation}${v}`)}.`;
+  return `Hộp: ${tex(`V=${a}\\cdot ${b}\\cdot ${h}${relation}${v}`)}.`;
 }
 
 export function usesB(kind: SolidKind): boolean {
@@ -87,7 +89,7 @@ export function usesH(kind: SolidKind): boolean {
 }
 
 function trim(n: number): string {
-  const rounded = Math.round(n * 100) / 100;
+  const rounded = +n.toFixed(4);
   return String(rounded).replace(".", "{,}");
 }
 

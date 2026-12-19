@@ -1,0 +1,167 @@
+.planeWorkshop {
+  display: grid;
+  gap: 12px;
+}
+
+.planeWorkshop h2 {
+  margin: 0 0 8px;
+  font-size: 1.12rem;
+}
+
+.planeToolGroups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.planeToolGroup {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--plot-bg);
+}
+
+.planeToolGroup h3 {
+  margin: 0 0 6px;
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+
+.planeToolGroup .read-switch {
+  gap: 5px;
+}
+
+.planeToolGroup .read-switch button {
+  flex: 1 1 42%;
+  min-width: 0;
+  padding: 5px 6px;
+  border-radius: 9px;
+  overflow-wrap: normal;
+}
+
+.planeToolHint {
+  margin: 0;
+  padding: 10px 12px;
+  border-inline-start: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+.planeBoard {
+  min-width: 0;
+}
+
+.planeBoard h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.planeBoard h2::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.planeBoard .plane-canvas {
+  min-height: 260px;
+}
+
+.planeWorkshop > details:not(.construction),
+.planeWorkshop > .construction {
+  min-width: 0;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--sheet);
+}
+
+.planeWorkshop > details:not(.construction) > summary,
+.planeWorkshop > .construction > summary {
+  min-height: 44px;
+  padding-block: 10px;
+  color: var(--accent);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.planeWorkshop > details:not(.construction) > :not(summary) {
+  margin-bottom: 12px;
+}
+
+.planeKeyboard form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px;
+}
+
+.planeKeyboard form label {
+  flex: 1 1 110px;
+}
+
+.planeKeyboard input {
+  width: 100%;
+}
+
+.planeSettings .read-switch {
+  gap: 6px;
+}
+
+.planeWorkspace > .read-switch {
+  margin-block: 8px;
+}
+
+.planeWorkspace input {
+  max-width: 100%;
+}
+
+@media (min-width: 900px) {
+  .planeWorkshop {
+    grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.85fr);
+    align-items: start;
+  }
+
+  .planeWorkspace {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .planeBoard {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+  }
+
+  .planeWorkshop > details {
+    grid-column: 2;
+  }
+
+  .planeWorkshop > .construction {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .planeToolGroups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .planeToolGroup .read-switch button {
+    flex-basis: 46%;
+    padding: 4px;
+    font-size: 0.88rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .planeToolGroups {
+    grid-template-columns: 1fr;
+  }
+}
+

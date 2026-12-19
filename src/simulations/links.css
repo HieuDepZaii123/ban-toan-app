@@ -1,0 +1,34 @@
+.sim-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .6rem .8rem;
+  margin-block: .3rem;
+  max-width: 100%;
+  min-height: 44px;
+  border-radius: 0 8px 8px 0;
+  border-left: 3px solid currentColor;
+  color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 600;
+  line-height: 1.5;
+  font-size: .91rem;
+  text-underline-offset: 4px;
+}
+.sim-link:hover { background: var(--plot-bg); }
+.topic-bar .tabs.with-sim { flex-wrap: wrap; overflow: visible; }
+.topic-bar .tabs.with-sim .tab { padding-inline: .52rem; }
+@media (max-width: 640px) {
+  .topic-bar .tabs.with-sim .tab { font-size: .85rem; padding-inline: .29rem; }
+}
+@media (max-width: 395px) {
+  .topic-bar .tabs.with-sim { margin-inline: -6px; gap: 1px; }
+  .topic-bar .tabs.with-sim .tab { font-size: .76rem; padding-inline: 1px; letter-spacing: -.015em; }
+}
+@media (max-width: 480px) {
+  .topic-bar:has(.with-sim) .topic-title span { display: none; }
+  .topic-bar:has(.with-sim) .topic-title h1 { white-space: normal; font-size: .93rem; line-height: 1.3; }
+}
+@media (max-height: 500px) {
+  .desk .bar:has(.with-sim) { position: static; }
+}

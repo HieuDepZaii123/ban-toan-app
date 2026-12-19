@@ -115,7 +115,7 @@ export const university: Record<string, { lines: string[]; drill: string; answer
   linearalgebra: {
     lines: ["Hệ $Ax=b$ có nghiệm duy nhất khi $\\det(A)\\neq0$; nếu $\\det(A)=0$ cần kiểm tra hạng.", "Giá trị riêng thỏa $A v=\\lambda v$, với $v\\neq0$ là phương vector tương ứng."],
     drill: "Tính định thức của $\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}$ và các giá trị riêng tương ứng.",
-    answer: "$\det = -2$, hai giá trị riêng $\\lambda_1 \\approx 5.37, \\lambda_2 \\approx -0.37$",
+    answer: "$\\det = -2$, hai giá trị riêng $\\lambda_1 \\approx 5.37, \\lambda_2 \\approx -0.37$",
     steps: ["Định thức $ad-bc = 1\\cdot4-2\\cdot3 = -2$.", "Giá trị riêng thỏa phương trình $\\det(A-\\lambda I)=0$.", "Solve $\\lambda^2 + \\lambda - 2 = 0$ để được $\\lambda = \\frac{-1\\pm\\sqrt{1+8}}{2}$."],
   },
   calculusadvanced: {

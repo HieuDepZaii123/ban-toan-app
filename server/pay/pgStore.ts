@@ -6,7 +6,7 @@
 import { ensureSchema } from "../db/schema.ts";
 import { isUniqueViolation, num, numOrNull, type SqlClient, type SqlQuery } from "../db/sql.ts";
 import { newAffiliateCode } from "./affiliate.ts";
-import { CryptoAmountTaken, fromSql, hashKey, newLicenseKey, type AffiliateStats, type MarkPaid, type OrderRow, type PayStore, type SqlOrder } from "./store.ts";
+import { CryptoAmountTaken, fromSql, settlementKey, type AffiliateStats, type MarkPaid, type OrderRow, type PayStore, type SqlOrder } from "./store.ts";
 
 const DAY_MS = 86_400_000;
 
@@ -72,11 +72,11 @@ export function pgStore(client: SqlClient): PayStore {
         await client.query(
           `INSERT INTO orders (
             order_id, request_id, email, plan, method, amount, transfer_code, status, created_at, expires_at,
-            crypto_chain, crypto_asset, crypto_units, crypto_rate, crypto_suffix, crypto_source, ref_code, ref_bps
-          ) VALUES ($1, $2, $3, $4, $5, $6, $7, 'pending', $8, $9, $10, $11, $12, $13, $14, $15, $16, $17)`,
+            crypto_chain, crypto_asset, crypto_units, crypto_rate, crypto_suffix, crypto_source, ref_code, ref_bps, license_hash
+          ) VALUES ($1, $2, $3, $4, $5, $6, $7, 'pending', $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18)`,
           [
             row.orderId, row.requestId, row.email, row.plan, row.method, row.amount, row.transferCode, row.createdAt, row.expiresAt,
-            row.cryptoChain, row.cryptoAsset, row.cryptoUnits, row.cryptoRate, row.cryptoSuffix, row.cryptoSource, row.refCode, row.refBps,
+            row.cryptoChain, row.cryptoAsset, row.cryptoUnits, row.cryptoRate, row.cryptoSuffix, row.cryptoSource, row.refCode, row.refBps, row.licenseHash,
           ],
         );
       } catch (error) {
@@ -166,7 +166,7 @@ export function pgStore(client: SqlClient): PayStore {
         if (!current) return { ok: false, error: "not_found" };
         const order = fromSql(current, now);
         if (order.amount !== amount) return { ok: false, error: "amount" };
-        if (order.status === "paid" && order.licenseKey) {
+        if (order.status === "paid" && (order.licenseHash || order.licenseKey)) {
           return { ok: true, applied: false, licenseKey: order.licenseKey, expiresAt: (order.paidAt ?? now) + termMs(order) };
         }
         if (allowLate) {
@@ -182,11 +182,11 @@ export function pgStore(client: SqlClient): PayStore {
           [eventKind, eventId, orderId],
         );
         if (event.rowCount === 0) return { ok: false, error: "duplicate" };
-        const licenseKey = newLicenseKey();
+        const { licenseKey, hash } = settlementKey(order);
         const paid = await tx.query(
           `UPDATE orders SET status = 'paid', paid_at = $1, momo_trans_id = $2, license_key = $3, license_hash = $4
            WHERE order_id = $5 AND status = 'pending'`,
-          [now, transId, licenseKey, hashKey(licenseKey), orderId],
+          [now, transId, licenseKey, hash, orderId],
         );
         if (paid.rowCount === 0) throw new Error("order changed while row was locked");
         if (order.refCode && order.refBps && order.refBps > 0) {
