@@ -83,7 +83,7 @@ export const lop06: GradeBook = {
         {
           "id": "luy-thua",
           "title": "Lũy thừa với số mũ tự nhiên",
-          "summary": "Với số mũ nguyên dương, $a^n$ là tích của $n$ thừa số bằng $a$. Riêng $a^1=a$. Số mũ cho biết số lần nhân, không phải số đem nhân thêm vào $a$.",
+          "summary": "Với số mũ nguyên dương, $a^n$ là tích của $n$ thừa số bằng $a$. Đặc biệt, $a^1=a$. Số mũ cho biết có bao nhiêu thừa số $a$ trong tích.",
           "examples": [
             {
               "prompt": "Tính $2^5$.",
@@ -159,14 +159,14 @@ export const lop06: GradeBook = {
         {
           "id": "ucln",
           "title": "Ước chung lớn nhất và bội chung nhỏ nhất",
-          "summary": "Ước chung lớn nhất của hai số nguyên dương là số nguyên dương lớn nhất chia hết cả hai. Bội chung nhỏ nhất là số nguyên dương nhỏ nhất mà cả hai cùng chia hết.",
+          "summary": "Ước chung lớn nhất của hai số nguyên dương là số nguyên dương lớn nhất mà cả hai số cùng chia hết cho nó. Bội chung nhỏ nhất là số nguyên dương nhỏ nhất chia hết cho cả hai số.",
           "examples": [
             {
               "prompt": "Tìm ước chung lớn nhất và bội chung nhỏ nhất của $12$ và $18$.",
               "steps": [
                 {
                   "claim": "Ước chung lớn nhất bằng $6$.",
-                  "why": "Số $6$ chia hết $12$ và $18$, và không có ước chung nào lớn hơn."
+                  "why": "Số $6$ là ước của cả $12$ và $18$. Không có ước chung nào lớn hơn."
                 },
                 {
                   "claim": "Bội chung nhỏ nhất bằng $36$.",
@@ -196,7 +196,7 @@ export const lop06: GradeBook = {
                   "expect": "4"
                 }
               ],
-              "why": "Số $4$ chia hết cả $8$ và $12$, và không có ước chung dương nào lớn hơn."
+              "why": "Số $4$ là ước của cả $8$ và $12$. Không có ước chung dương nào lớn hơn."
             },
             {
               "prompt": "Tìm bội chung nhỏ nhất của $4$ và $6$.",
@@ -360,7 +360,7 @@ export const lop06: GradeBook = {
                   "expect": "-12"
                 }
               ],
-              "why": "Hai thừa số khác dấu, nên tích âm và bằng $6\\cdot 2$."
+              "why": "Hai thừa số trái dấu nên tích âm. Giá trị tuyệt đối của tích bằng $6\\cdot 2$, vì vậy tích bằng −12."
             },
             {
               "prompt": "Tính $(-8)-(-3)$.",
@@ -483,7 +483,7 @@ export const lop06: GradeBook = {
             {
               "prompt": "Nhiệt độ thật là 6 °C, dự báo là 8 °C. Phần dư bằng bao nhiêu độ C?",
               "answer": "Kết quả là -2 °C.",
-              "why": "Trừ số âm tương đương cộng số đối của nó. Ta tính được 6-(8) = -2.",
+              "why": "Trừ một số là cộng với số đối của nó. Ta tính được 6-(8) = -2.",
               "checks": [
                 {
                   "expr": "6-(8)",
@@ -502,7 +502,7 @@ export const lop06: GradeBook = {
             {
               "prompt": "Nhiệt độ thật là -3 °C, dự báo là 4 °C. Phần dư bằng bao nhiêu độ C?",
               "answer": "Kết quả là -7 °C.",
-              "why": "Trừ số âm tương đương cộng số đối của nó. Ta tính được -3-(4) = -7.",
+              "why": "Trừ một số là cộng với số đối của nó. Ta tính được -3-(4) = -7.",
               "checks": [
                 {
                   "expr": "-3-(4)",
@@ -681,7 +681,7 @@ export const lop06: GradeBook = {
                   "expect": "Rational(-1,2)"
                 }
               ],
-              "why": "Một phân số âm nhân một phân số dương cho tích âm. Rút gọn còn một nửa."
+              "why": "Một phân số âm nhân với một phân số dương cho tích âm. Rút gọn được âm một phần hai."
             },
             {
               "prompt": "Số đối của $-\\frac{5}{6}$ bằng bao nhiêu?",
@@ -789,7 +789,7 @@ export const lop06: GradeBook = {
               "steps": [
                 {
                   "claim": "Đổi $-1{,}5=-\\frac{3}{2}$ và $2{,}5=\\frac{5}{2}$.",
-                  "why": "Một chữ số thập phân là phân số mẫu $2$ hoặc mẫu $10$ sau khi rút gọn."
+                  "why": "Trong ví dụ này, cả hai số đều viết được dưới dạng phân số mẫu $2$ bằng cách rút gọn phân số mẫu $10$ cho 5."
                 },
                 {
                   "claim": "Tổng bằng $\\frac{2}{2}=1$.",
@@ -1108,7 +1108,7 @@ export const lop06: GradeBook = {
               "why": "Hai góc kề bù có tổng số đo $180^\\circ$. Góc còn lại bằng $180^\\circ$ trừ góc đã biết."
             },
             {
-              "prompt": "Một góc $90^\\circ$ được chia thành hai góc $40^\\circ$ và một góc còn lại. Góc còn lại bằng bao nhiêu độ?",
+              "prompt": "Chia góc $90^\\circ$ thành hai góc, trong đó một góc bằng $40^\\circ$. Góc còn lại bằng bao nhiêu độ?",
               "answer": "Góc còn lại bằng $50^\\circ$.",
               "checks": [
                 {
@@ -1148,7 +1148,7 @@ export const lop06: GradeBook = {
               "steps": [
                 {
                   "claim": "Chu vi bằng $4\\cdot 5=20$.",
-                  "why": "Hình đều nên bốn cạnh cùng độ dài. Chu vi là tổng bốn cạnh."
+                  "why": "Hình vuông có bốn cạnh bằng nhau. Chu vi là tổng độ dài bốn cạnh."
                 },
                 {
                   "claim": "Hình vuông có $4$ trục đối xứng.",
@@ -1431,7 +1431,7 @@ export const lop06: GradeBook = {
           "summary": "Số liệu giả định. Biểu đồ cột dùng độ cao để biểu diễn số lần. Cột cao nhất là giá trị gặp nhiều nhất. Tổng độ cao các cột bằng cỡ mẫu khi mỗi đơn vị là một lần.",
           "examples": [
             {
-              "prompt": "Số liệu giả định. Ba cột cao $2$, $6$ và $4$. Giá trị nào gặp nhiều nhất, và cỡ mẫu bằng bao nhiêu?",
+              "prompt": "Số liệu giả định. Ba cột có tần số lần lượt là $2$, $6$ và $4$. Cột nào biểu diễn giá trị xuất hiện nhiều nhất? Cỡ mẫu bằng bao nhiêu?",
               "steps": [
                 {
                   "claim": "Cột cao nhất là cột $6$.",

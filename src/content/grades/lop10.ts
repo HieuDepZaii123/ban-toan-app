@@ -671,7 +671,7 @@ export const lop10: GradeBook = {
               "steps": [
                 {
                   "claim": "Định lí sin cho $\\frac{6}{\\sin 30^\\circ}=2R$.",
-                  "why": "Cạnh và góc đối diện lập thành một tỉ số bằng đường kính đường tròn ngoại tiếp."
+                  "why": "Trong một tam giác, độ dài một cạnh chia cho sin của góc đối diện bằng đường kính đường tròn ngoại tiếp."
                 },
                 {
                   "claim": "Vì $\\sin 30^\\circ=\\frac{1}{2}$, ta có $2R=12$.",
@@ -1752,7 +1752,7 @@ export const lop10: GradeBook = {
                   "expect": "1"
                 }
               ],
-              "why": "Trị tuyệt đối của hiệu không phụ thuộc thứ tự trừ khi đã đặt trong dấu trị tuyệt đối."
+              "why": "Đổi chỗ hai số trong phép trừ không làm thay đổi giá trị tuyệt đối của hiệu."
             },
             {
               "prompt": "Sai số tuyệt đối bằng $1$ và số đúng bằng $20$. Sai số tương đối bằng bao nhiêu?",
