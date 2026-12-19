@@ -34,9 +34,9 @@ export type TopicKnowledge = {
   /** Tổng quát: là gì, dùng để làm gì, nối với chuyên đề nào. */
   tongQuat: { la: string; dungDe: string; lienHe: string };
   /** Bắt đầu từ con số không: vài đoạn đi từ chuyện đời thường tới khái niệm chính của chuyên đề. */
-  tuDau: string[];
+  tuDau?: string[];
   /** Cách đọc ký hiệu: ký hiệu (trong $...$) và nghĩa của nó bằng lời. */
-  kyHieu: { kh: string; doc: string }[];
+  kyHieu?: { kh: string; doc: string }[];
   /** Cần biết trước khi học. */
   canBiet: string[];
   sections: KnowSection[];

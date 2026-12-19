@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import { QUESTION_TOTAL } from "../content/cards.ts";
+import { simulationHref } from "../simulations/catalog.ts";
 import { A } from "../lib/route.tsx";
 import { countRight, useSlice } from "../lib/store.ts";
 import { t } from "../lib/text.ts";
@@ -8,39 +9,152 @@ import { useLang } from "../ui/useLang.ts";
 const CURVE_KEY = "bt-curve";
 const NOTE_KEY = "bt-notes-pad";
 
-/** Đầu trang chủ: một câu nói bàn này là gì. Logo đã có trên thanh đầu trang. */
-export function Welcome() {
+/**
+ * Đầu trang chủ: tiêu đề, một câu "Không …, hãy …", rồi `start` (học tiếp và tìm tờ: việc chính nên nằm ngay dưới tiêu đề),
+ * rồi ba lối vào chính và phần miễn phí / Premium.
+ */
+export function Welcome({ start, searching = false }: { start?: ReactNode; searching?: boolean }) {
   const lang = useLang();
   return (
     <section className="hero-welcome">
-      <h1>{t(lang, "Mười bốn chuyên đề, có số để tự kiểm.", "Fourteen topics, with a number you can check.")}</h1>
+      <p className="kicker">{t(lang, "Toán lớp 1–12", "Maths, grades 1–12")}</p>
+      <h1>
+        <span className="no">{t(lang, "Không học thuộc công thức toán học,", "Don't memorise maths formulas.")}</span>{" "}
+        <span className="yes">{t(lang, "hãy hiểu nó.", "Understand them.")}</span>
+      </h1>
       <p className="lead">
         {t(
           lang,
-          "Kéo một tham số, đọc số vừa tính, rồi làm câu có lời giải. Mỗi tờ có phần Cơ bản, phần Chuẩn thi, và một câu khó hơn.",
-          "Drag one parameter, read the number you just got, then work a question with a solution. Each sheet has a basic part, an exam part, and one harder question.",
-        )}
+          "Có 189 bài học từ lớp 1 đến lớp 12, 15 chuyên đề ôn thi THPT và 30 bài tự khám phá. Kèm gợi ý và lời giải.",
+          "189 lessons from grade 1 to 12, 15 topics for the upper-secondary exam and 30 hands-on investigations. With hints and worked solutions.",
+        )}{" "}
+        <a href="#vi-sao">{t(lang, "Cách Bàn Toán hoạt động", "How Bàn Toán works")}</a>
       </p>
+      {start}
+      {/* While searching, the results come straight after the search box. */}
+      {searching ? null : <>
+      {/* Counts are the app's real numbers (15 topics, 189 grade lessons, 30 studies). */}
+      <div className="pillars">
+        {PILLARS.map((pillar) => (
+          <article key={pillar.id} className="pillar" aria-labelledby={`pillar-${pillar.id}`}>
+            <PillarMark id={pillar.id} />
+            <h2 id={`pillar-${pillar.id}`}>{t(lang, pillar.vi, pillar.en)}</h2>
+            <p className="pillar-gist">
+              <span className="no">{t(lang, pillar.noVi, pillar.noEn)}</span>{" "}
+              <span className="yes">{t(lang, pillar.yesVi, pillar.yesEn)}</span>
+            </p>
+            <p className="pillar-body">{t(lang, pillar.bodyVi, pillar.bodyEn)}</p>
+            <p className="pillar-links">
+              {pillar.links.map((link) => (
+                link.href.startsWith("#")
+                  ? <a key={link.href} href={link.href}>{t(lang, link.vi, link.en)}</a>
+                  : <A key={link.href} href={link.href}>{t(lang, link.vi, link.en)}</A>
+              ))}
+            </p>
+          </article>
+        ))}
+      </div>
       <p className="lead home-premium">
         {t(
           lang,
-          "Bài học và luyện tập miễn phí. Đề thi thử đầu tiên miễn phí. Premium dành cho đề không giới hạn, ôn lỗi sai theo lịch và trợ lý sâu hơn.",
-          "Lessons and practice stay free. The first mock exam is free. Premium is for unlimited papers, scheduled mistake review and a deeper tutor.",
+          "Bài học và luyện tập miễn phí. Đề thi thử đầu tiên cũng miễn phí. Gói Premium mở thêm: làm đề không giới hạn, tự nhắc ôn câu sai và trợ lý có lời giải đầy đủ.",
+          "Lessons and practice are free. The first mock exam is free too. Premium adds unlimited papers, reminders to review what you missed and full solutions from the tutor.",
         )}{" "}
         <A href="/nang-cap">{t(lang, "Xem Premium", "See Premium")}</A>
       </p>
+      </>}
     </section>
   );
 }
 
-/** Các tiện ích nhỏ của góc bàn: đường tiến độ, tiếp tuyến, sổ tay, bàn bên cạnh. */
+type PillarId = "hoc" | "nghien-cuu" | "sang-tao";
+
+const PILLARS: {
+  id: PillarId;
+  vi: string; en: string;
+  /** "Không …," then "hãy …": the habit to drop, then what to do instead. */
+  noVi: string; noEn: string;
+  yesVi: string; yesEn: string;
+  bodyVi: string; bodyEn: string;
+  links: { href: string; vi: string; en: string }[];
+}[] = [
+  {
+    id: "hoc",
+    vi: "Học", en: "Learn",
+    noVi: "Không chép công thức,", noEn: "Don't copy the formula.",
+    yesVi: "hãy nhìn nó chuyển động.", yesEn: "Watch it move.",
+    bodyVi: "Kéo thanh trượt, đồ thị và con số đổi theo ngay. Lời giải đi từng bước, bước nào cũng nói rõ vì sao.",
+    bodyEn: "Move a slider and the graph and the numbers change right away. Solutions go step by step and say why at every step.",
+    links: [
+      { href: "#chuyen-de", vi: "Chuyên đề", en: "Topics" },
+      { href: simulationHref("quadratic"), vi: "Mô phỏng", en: "Simulations" },
+      { href: "/kien-thuc", vi: "Lớp 1–12", en: "Grades 1–12" },
+      { href: "/thi-thu", vi: "Thi thử 2025", en: "2025 mock exam" },
+      { href: "/bao-cao-ca-nhan", vi: "Báo cáo", en: "Report" },
+    ],
+  },
+  {
+    id: "nghien-cuu",
+    vi: "Nghiên cứu", en: "Investigate",
+    noVi: "Không làm theo bài mẫu,", noEn: "Don't follow the example.",
+    yesVi: "hãy tự đặt câu hỏi.", yesEn: "Ask your own question.",
+    bodyVi: "Đoán trước kết quả, đo vài con số, nhìn đồ thị rồi tự rút ra kết luận. Cuối bài, so kết luận của mình với lời chứng minh.",
+    bodyEn: "Guess first, measure a few numbers, look at the graph and draw your own conclusion. Then check it against the proof.",
+    links: [
+      { href: "/nghien-cuu", vi: "Nghiên cứu", en: "Research" },
+      { href: "/khoa-hoc", vi: "Khoa học", en: "Science" },
+    ],
+  },
+  {
+    id: "sang-tao",
+    vi: "Dựng hình và soạn đề", en: "Build and write",
+    noVi: "Không chỉ giải đề có sẵn,", noEn: "Don't just solve set problems.",
+    yesVi: "hãy tự ra đề.", yesEn: "Make your own.",
+    bodyVi: "Vẽ hình, xoay tám loại hình khối. Tự soạn đề và phiếu học có công thức, rồi lưu ra PDF hoặc Word để in.",
+    bodyEn: "Draw figures and turn eight kinds of solid. Write tests and worksheets with formulas, then save them as PDF or Word to print.",
+    links: [
+      { href: "/xuong-hinh", vi: "Xưởng hình", en: "Workshop" },
+      { href: "/soan-tai-lieu", vi: "Soạn tài liệu", en: "Documents" },
+    ],
+  },
+];
+
+/** A small drawing for each pillar: a parabola with its tangent, measured points with a fitted line, a cube. */
+function PillarMark({ id }: { id: PillarId }) {
+  return (
+    <svg className="pillar-mark" viewBox="0 0 72 44" aria-hidden="true">
+      {id === "hoc" ? (
+        <>
+          <path d="M8 6 Q36 64 64 6" />
+          <path className="soft" d="M22 40 L62 10" />
+          <circle cx="46" cy="22" r="3" />
+        </>
+      ) : null}
+      {id === "nghien-cuu" ? (
+        <>
+          <path className="soft" d="M6 38 L66 8" />
+          {[[12, 33], [20, 31], [27, 25], [35, 24], [43, 18], [51, 16], [60, 10]].map(([x, y]) => (
+            <circle key={x} cx={x} cy={y} r="2.6" />
+          ))}
+        </>
+      ) : null}
+      {id === "sang-tao" ? (
+        <>
+          <path d="M18 14 H46 V40 H18 Z M18 14 L30 4 H58 L46 14 M58 4 V30 L46 40" />
+          <path className="soft" d="M18 40 L30 30 H58 M30 30 V4" />
+        </>
+      ) : null}
+    </svg>
+  );
+}
+
+/** Các tiện ích nhỏ của góc bàn: đường tiến độ, tiếp tuyến, sổ tay. */
 export function DeskTools() {
   return (
     <div className="home-tools">
       <ProgressCurve />
       <FormulaPeek />
       <NotePad />
-      <Circle />
     </div>
   );
 }
@@ -79,7 +193,7 @@ function FormulaPeek() {
   return (
     <section className="tool-card peek" tabIndex={0}>
       <b>{t(lang, "Tiếp tuyến của y = x²", "Tangent to y = x²")}</b>
-      <p className="lecture-note">{t(lang, "Rê vào thẻ: tiếp tuyến chạy theo x.", "Hover the card: the tangent follows x.")}</p>
+      <p className="lecture-note">{t(lang, "Kéo thanh trượt: đường tiếp tuyến chạy theo x.", "Move the slider: the tangent line follows x.")}</p>
       <div className="peek-stage">
         <svg viewBox="-2.2 -0.4 4.4 4.6" className="peek-plot" aria-hidden="true">
           <line x1="-2" y1="0" x2="2" y2="0" className="axis" />
@@ -146,28 +260,6 @@ function NotePad() {
           try { localStorage.setItem(NOTE_KEY, event.target.value); } catch { /* ignore */ }
         }}
       />
-    </section>
-  );
-}
-
-function Circle() {
-  const lang = useLang();
-  const done = useSlice((data) => countRight(data.right));
-  const friends = [
-    { name: "Lan", line: "Đạo hàm · 11 câu" },
-    { name: "Minh", line: "Xác suất · 8 câu" },
-    { name: "Hà", line: "Hình · 13 câu" },
-  ];
-  return (
-    <section className="tool-card" aria-label={t(lang, "Bảng trên máy này", "Scores on this device")}>
-      <b>{t(lang, "Bàn bên cạnh", "Nearby desk")}</b>
-      <p className="lecture-note">{t(lang, "Bảng giả lập, không có máy chủ.", "A local board, with no server.")}</p>
-      <ul>
-        <li><span>{t(lang, "Bạn", "You")}</span><b>{done}</b></li>
-        {friends.map((friend) => (
-          <li key={friend.name}><span>{friend.name}</span><small>{friend.line}</small></li>
-        ))}
-      </ul>
     </section>
   );
 }

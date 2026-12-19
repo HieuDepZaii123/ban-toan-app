@@ -8,7 +8,7 @@ import { newAffiliateCode } from "./affiliate.ts";
 import { pgStore } from "./pgStore.ts";
 import type { PayMethod, PlanId } from "./env.ts";
 
-export type OrderStatus = "pending" | "paid" | "expired" | "refunded";
+type OrderStatus = "pending" | "paid" | "expired" | "refunded";
 
 export type OrderRow = {
   orderId: string;
@@ -39,7 +39,7 @@ export type OrderRow = {
   refBps: number | null;
 };
 
-export type CryptoQuoteRow = {
+type CryptoQuoteRow = {
   chain: string;
   asset: string;
   units: string;
@@ -49,7 +49,7 @@ export type CryptoQuoteRow = {
 };
 
 export type MarkPaid =
-  | { ok: true; applied: boolean; licenseKey: string; expiresAt: number }
+  | { ok: true; applied: boolean; licenseKey: string | null; expiresAt: number }
   | { ok: false; error: "not_found" | "expired" | "amount" | "duplicate" };
 
 export type SqlOrder = {
@@ -132,10 +132,18 @@ export type AffiliateStats = {
   commissionApproved: number;
 };
 
-export type AffiliateAdminRow = AffiliateStats & { code: string; email: string | null; createdAt: number };
+type AffiliateAdminRow = AffiliateStats & { code: string; email: string | null; createdAt: number };
 
 export function hashKey(key: string): string {
   return createHash("sha256").update(key).digest("hex");
+}
+
+// New web orders already have a verifier. Preserve pre-existing pending
+// orders without assigning them a receipt or granting access by order ID.
+export function settlementKey(order: OrderRow): { licenseKey: string | null; hash: string } {
+  if (order.licenseHash) return { licenseKey: null, hash: order.licenseHash };
+  const licenseKey = newLicenseKey();
+  return { licenseKey, hash: hashKey(licenseKey) };
 }
 
 export function newLicenseKey(): string {
@@ -270,8 +278,8 @@ function openSqlite(dbPath: string): SyncStore {
   const insert = db.prepare(`
     INSERT INTO orders (
       order_id, request_id, email, plan, method, amount, transfer_code, status, created_at, expires_at,
-      crypto_chain, crypto_asset, crypto_units, crypto_rate, crypto_suffix, crypto_source, ref_code, ref_bps
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      crypto_chain, crypto_asset, crypto_units, crypto_rate, crypto_suffix, crypto_source, ref_code, ref_bps, license_hash
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `);
   const byId = db.prepare("SELECT * FROM orders WHERE order_id = ?");
   const byTransfer = db.prepare("SELECT * FROM orders WHERE transfer_code = ?");
@@ -349,6 +357,7 @@ function openSqlite(dbPath: string): SyncStore {
         row.cryptoSource,
         row.refCode,
         row.refBps,
+        row.licenseHash,
       );
     },
     getOrder(orderId, now) {
@@ -434,7 +443,7 @@ function openSqlite(dbPath: string): SyncStore {
           db.exec("ROLLBACK");
           return { ok: false, error: "amount" };
         }
-        if (order.status === "paid" && order.licenseKey) {
+        if (order.status === "paid" && (order.licenseHash || order.licenseKey)) {
           db.exec("ROLLBACK");
           const term = order.plan === "year" ? 365 : 30;
           return { ok: true, applied: false, licenseKey: order.licenseKey, expiresAt: (order.paidAt ?? now) + term * 86_400_000 };
@@ -451,8 +460,8 @@ function openSqlite(dbPath: string): SyncStore {
           db.exec("ROLLBACK");
           return { ok: false, error: "duplicate" };
         }
-        const licenseKey = newLicenseKey();
-        const result = pay.run(now, transId, licenseKey, hashKey(licenseKey), orderId) as { changes: number };
+        const { licenseKey, hash } = settlementKey(order);
+        const result = pay.run(now, transId, licenseKey, hash, orderId) as { changes: number };
         if (!result.changes) {
           db.exec("ROLLBACK");
           return { ok: false, error: "duplicate" };
@@ -533,7 +542,7 @@ function openSqlite(dbPath: string): SyncStore {
   }
 }
 
-export type StoreConfig = { databaseUrl: string; dbPath: string };
+type StoreConfig = { databaseUrl: string; dbPath: string };
 
 const stores = new Map<string, PayStore>();
 

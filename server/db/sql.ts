@@ -17,7 +17,7 @@ export type SqlClient = SqlQuery & {
 };
 
 /** Mã lỗi Postgres khi vi phạm ràng buộc UNIQUE. */
-export const UNIQUE_VIOLATION = "23505";
+const UNIQUE_VIOLATION = "23505";
 
 export function isUniqueViolation(error: unknown, constraint?: string): boolean {
   if (!error || typeof error !== "object") return false;
@@ -38,7 +38,7 @@ export function numOrNull(value: unknown): number | null {
 
 const INT8 = 20;
 
-export type PgOptions = {
+type PgOptions = {
   max?: number;
   idleTimeoutMillis?: number;
   /** Đặt search_path cho mọi kết nối (test dùng một schema riêng cho mỗi lần chạy). */
@@ -77,7 +77,7 @@ export function pgClient(connectionString: string, options: PgOptions = {}): Sql
         oid === INT8 ? (value: string) => Number(value) : pg.types.getTypeParser(oid, format)) as typeof pg.types.getTypeParser,
     },
   });
-  pool.on("error", (error) => console.error("[db] idle client error", error));
+  pool.on("error", () => console.error("[db] idle client error"));
   const run = async <T>(target: pg.Pool | pg.PoolClient, text: string, params?: readonly unknown[]): Promise<SqlResult<T>> => {
     const result = await target.query(text, params as unknown[] | undefined);
     return { rows: result.rows as T[], rowCount: result.rowCount ?? 0 };

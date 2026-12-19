@@ -2,9 +2,10 @@ import { demoReply, MODE_INSTRUCTIONS, TUTOR_INSTRUCTIONS, type TutorMode } from
 import { tutorTopics } from "./topics.ts";
 import { createHash } from "node:crypto";
 import { normalizeMath } from "./format.ts";
-import { verifiedNote } from "./facts.ts";
+import { tutorMath } from "./tutorMath.ts";
 import type { Limit, Quota } from "./limit.ts";
 import type { ChatImage } from "./model.ts";
+import { learningInstructions } from "./learning.ts";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const MAX_TURNS = 8;
@@ -43,9 +44,9 @@ export function readImage(value: unknown): ChatImage | null | "bad" {
   return { mediaType: m[1] as ChatImage["mediaType"], data: new Uint8Array(Buffer.from(m[2]!, "base64")) };
 }
 
-export type ChatJson = {
+type ChatJson = {
   reply?: string;
-  mode?: "live" | "demo";
+  mode?: "live" | "demo" | "math";
   remaining?: number;
   limit?: number;
   premium?: boolean;
@@ -140,19 +141,24 @@ export async function handleChat(request: Request, env: ChatEnv): Promise<Respon
     });
   }
   const remaining = dailyLimit - (claim.used[1] ?? 0) - 1;
+  const math = image ? null : tutorMath(messages, body.language, mode, body.activity);
+  const fallback = () => math?.fallback
+    ? json(200, { reply: math.fallback, mode: "math", remaining, limit: dailyLimit, premium })
+    : json(502, { error: "model", message: "Trợ lý chưa trả lời được. Thử lại sau.", premium, remaining, limit: dailyLimit });
   try {
+    if (env.mode === "demo" && math?.fallback) return fallback();
     const sheet = topicId ? `\nHọc sinh đang mở tờ /t/${topicId}.` : "";
     // Parent mode on this device: no full worked solution until the student has shown their own attempt.
     const note = body.parent === true ? `${sheet}\n${PARENT_NOTE}` : sheet;
     const photo = image ? "\nHọc sinh gửi kèm ảnh đề bài / The student attached a photo of the problem: đọc đề trong ảnh trước, chép lại đề bằng $...$ trong một dòng, rồi mới giải." : "";
     const reply = env.mode === "demo"
       ? demoReply(last.content, topicId)
-      : await env.complete(TUTOR_INSTRUCTIONS + MODE_INSTRUCTIONS[mode] + note + photo + verifiedNote(last.content), messages, image ?? undefined);
+      : await env.complete(TUTOR_INSTRUCTIONS + learningInstructions(body.activity, body.learner, mode, body.language) + MODE_INSTRUCTIONS[mode] + note + photo + (math?.note ?? ""), messages, image ?? undefined);
     const text = normalizeMath(reply).trim();
-    if (!text) return json(502, { error: "model", message: "Trợ lý chưa trả lời được. Thử lại sau.", premium, remaining, limit: dailyLimit });
+    if (!text) return fallback();
     return json(200, { reply: text, mode: env.mode, remaining, limit: dailyLimit, premium });
   } catch {
-    return json(502, { error: "model", message: "Trợ lý chưa trả lời được. Thử lại sau.", premium, remaining, limit: dailyLimit });
+    return fallback();
   }
 }
 
@@ -165,9 +171,9 @@ function readMessages(value: unknown): ChatTurn[] {
     const role = row.role === "assistant" ? "assistant" : row.role === "user" ? "user" : null;
     const content = typeof row.content === "string" ? row.content.trim() : "";
     if (!role || !content) continue;
-    turns.push({ role, content: content.slice(0, MAX_CHARS) });
+    turns.push({ role, content: content.slice(0, MAX_CHARS + 1) });
   }
-  return turns.slice(-MAX_TURNS);
+  return turns.slice(-MAX_TURNS).map((turn, i, list) => i === list.length - 1 ? turn : { ...turn, content: turn.content.slice(0, MAX_CHARS) });
 }
 
 /** Prefer headers the platform sets itself (Vercel overwrites these), then the first forwarded hop. */

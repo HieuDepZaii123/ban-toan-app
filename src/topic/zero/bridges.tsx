@@ -168,20 +168,29 @@ function RiemannSeqBridge() {
   const left = (m: number) => riemann(f, 0, 1, m, "left");
   const mid = (m: number) => riemann(f, 0, 1, m, "mid");
   const N = 60;
+  const decimal = (x: number, digits = 6) => {
+    const text = fmt(x, digits);
+    return tt(text.replace(",", "{,}"), text.replace(",", "."));
+  };
+  const leftError = (m: number) => Math.abs(left(m) - 1 / 3);
+  const midError = (m: number) => Math.abs(mid(m) - 1 / 3);
+  const ratio = decimal(leftError(2 * n) / leftError(n), 3);
+  const doubled = `$${2 * n}$`;
+  const limit = R`$\frac{1}{3}\approx${decimal(1 / 3)}$`;
   return (
     <Stage
       title={tt("Cầu nối: tổng Riemann là một dãy số, tích phân là giới hạn của nó", "Bridge: Riemann sums form a sequence, the integral is its limit")}
       story={tt(
-        R`Chia $[0;1]$ thành $n$ dải và cộng diện tích các hình chữ nhật dưới $y=x^2$: ta được số $S_n$. Cho $n=1,2,3,\dots$ thì $S_n$ là một dãy số, và dãy ấy hội tụ về $\frac{1}{3}$, chính là tích phân. Hai cách chọn chiều cao dải cho hai dãy hội tụ với tốc độ khác nhau: sai số của quy tắc mép trái giảm như $\frac{1}{n}$, của quy tắc giữa dải giảm như $\frac{1}{n^2}$. Ba chuyên đề dãy số, giới hạn và tích phân là một câu chuyện.`,
-        R`Cut $[0;1]$ into $n$ strips and add the areas of the rectangles under $y=x^2$: you get a number $S_n$. For $n=1,2,3,\dots$ the $S_n$ form a sequence, and it converges to $\frac{1}{3}$, which is the integral. The two ways of choosing the strip height give two sequences converging at different speeds: the error of the left rule shrinks like $\frac{1}{n}$, of the midpoint rule like $\frac{1}{n^2}$. The topics of sequences, limits and integrals tell one story.`,
+        R`Chia $[0;1]$ thành $n$ dải bằng nhau. Trên mỗi dải, lấy chiều cao hình chữ nhật bằng giá trị của $y=x^2$ tại mép trái hoặc tại trung điểm. Cộng diện tích các hình chữ nhật, ta được hai tổng $L_n$ và $M_n$. Cả hai đều tiến tới $\int_0^1 x^2\,dx=\frac{1}{3}$ khi $n$ tăng vô hạn.`,
+        R`Divide $[0,1]$ into $n$ equal strips. On each strip, use the value of $y=x^2$ at the left endpoint or at the midpoint as the rectangle's height. Adding the areas gives two sums, $L_n$ and $M_n$. Both approach $\int_0^1 x^2\,dx=\frac{1}{3}$ as $n$ tends to infinity.`,
       )}
       read={tt(
-        `$n=${n}$: quy tắc mép trái $S_n=${fmt(left(n), 6)}$ (sai số $${fmt(Math.abs(left(n) - 1 / 3), 6)}$), quy tắc giữa dải $${fmt(mid(n), 6)}$ (sai số $${fmt(Math.abs(mid(n) - 1 / 3), 8)}$). Khi gấp đôi $n$ lên ${2 * n}$: sai số mép trái $${fmt(Math.abs(left(2 * n) - 1 / 3), 6)}$ (tỉ số $${fmt(Math.abs(left(2 * n) - 1 / 3) / Math.abs(left(n) - 1 / 3), 3)}$, gần $\\frac{1}{2}$), sai số giữa dải $${fmt(Math.abs(mid(2 * n) - 1 / 3), 8)}$ (tỉ số $${fmt(Math.abs(mid(2 * n) - 1 / 3) / Math.abs(mid(n) - 1 / 3), 3)}$, gần $\\frac{1}{4}$). Giới hạn $\\frac{1}{3}=${fmt(1 / 3, 6)}$.`,
-        `$n=${n}$: the left rule gives $S_n=${fmt(left(n), 6)}$ (error $${fmt(Math.abs(left(n) - 1 / 3), 6)}$), the midpoint rule $${fmt(mid(n), 6)}$ (error $${fmt(Math.abs(mid(n) - 1 / 3), 8)}$). Doubling $n$ to ${2 * n}$: the left error becomes $${fmt(Math.abs(left(2 * n) - 1 / 3), 6)}$ (ratio $${fmt(Math.abs(left(2 * n) - 1 / 3) / Math.abs(left(n) - 1 / 3), 3)}$, close to $\\frac{1}{2}$), the midpoint error $${fmt(Math.abs(mid(2 * n) - 1 / 3), 8)}$ (ratio $${fmt(Math.abs(mid(2 * n) - 1 / 3) / Math.abs(mid(n) - 1 / 3), 3)}$, close to $\\frac{1}{4}$). The limit $\\frac{1}{3}=${fmt(1 / 3, 6)}$.`,
+        R`Với $n=${n}$, tổng mép trái $L_n\approx${decimal(left(n))}$ (sai số $${decimal(leftError(n))}$), tổng giữa dải $M_n\approx${decimal(mid(n))}$ (sai số $${decimal(midError(n), 8)}$). Gấp đôi số dải lên ${doubled}, sai số mép trái còn $${decimal(leftError(2 * n))}$ (tỉ số xấp xỉ $${ratio}$), sai số giữa dải còn $${decimal(midError(2 * n), 8)}$ (đúng bằng $\frac{1}{4}$ sai số cũ). Giới hạn chung là ${limit}.`,
+        R`For $n=${n}$, the left sum is $L_n\approx${decimal(left(n))}$ (error $${decimal(leftError(n))}$) and the midpoint sum is $M_n\approx${decimal(mid(n))}$ (error $${decimal(midError(n), 8)}$). Doubling the strip count to ${doubled} gives a left error of $${decimal(leftError(2 * n))}$ (ratio about $${ratio}$) and a midpoint error of $${decimal(midError(2 * n), 8)}$ (exactly $\frac{1}{4}$ of its previous value). Both sums approach ${limit}.`,
       )}
       why={tt(
-        R`Giới hạn của dãy $S_n$ là định nghĩa của tích phân. Tốc độ hội tụ cho biết dãy «ngoan» đến đâu: sai số giảm như $\frac{1}{n^2}$ nghĩa là chỉ cần $n$ nhỏ đã rất chính xác. Đây cũng là lý do thuật toán Simpson và các quy tắc bậc cao hơn được dùng trong máy tính.`,
-        R`The limit of the sequence $S_n$ is the definition of the integral. The speed of convergence tells how well-behaved a sequence is: an error shrinking like $\frac{1}{n^2}$ means a small $n$ is already very accurate. That is also why Simpson's rule and higher-order rules are used in computers.`,
+        R`Với $n$ nguyên dương, cộng các bình phương cho ta $\frac{1}{3}-L_n=\frac{3n-1}{6n^2}$ và $\frac{1}{3}-M_n=\frac{1}{12n^2}$. Khi thay $n$ bằng $2n$, tỉ số sai số mới so với cũ tiến tới $\frac{1}{2}$ ở quy tắc mép trái và luôn bằng $\frac{1}{4}$ ở quy tắc giữa dải.`,
+        R`For positive integers $n$, summing squares gives $\frac{1}{3}-L_n=\frac{3n-1}{6n^2}$ and $\frac{1}{3}-M_n=\frac{1}{12n^2}$. When $n$ doubles, the ratio of the new error to the old one approaches $\frac{1}{2}$ for the left rule and is always $\frac{1}{4}$ for the midpoint rule.`,
       )}
     >
       <Graph

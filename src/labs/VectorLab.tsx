@@ -1,8 +1,8 @@
+import { pointerPoint as point } from "./pointer.ts";
 import { useRef, type PointerEvent } from "react";
 import { vectorInit, vectorRange } from "../content/params.ts";
 import { fmt, showExact, snap } from "../lib/format.ts";
 import { det2, solve2, vec3Add, vec3Cross, vec3Dot, vec3Len } from "../lib/math.ts";
-import { writeParams } from "../lib/store.ts";
 import { t } from "../lib/text.ts";
 import { Live } from "../ui/Live.tsx";
 import { MathText } from "../ui/MathText.tsx";
@@ -33,7 +33,7 @@ type Hit = { map: Map2 | null; handles: { id: string; x: number; y: number }[] }
 export function VectorLab() {
   const lang = useLang();
   const calm = useCalm();
-  const { values, ref, patch, play, halt, playing } = useLessonState("vector", vectorInit, vectorRange);
+  const { values, patch, playing, stop, choose, togglePlayback } = useLessonState("vector", vectorInit, vectorRange);
   const hit = useRef<Hit>(null);
   const drag = useRef<string | null>(null);
   const scene = values.scene ?? 0;
@@ -44,31 +44,15 @@ export function VectorLab() {
   const det = det2(values.m11 ?? 2, values.m12 ?? 1, values.m21 ?? 1, values.m22 ?? -1);
   const solved = solve2(values.s11 ?? 2, values.s12 ?? 1, values.t1 ?? 5, values.s21 ?? 1, values.s22 ?? -1, values.t2 ?? 1);
 
-  const stop = () => {
-    halt();
-    writeParams("vector", ref.current);
-  };
-
   useClock(playing && scene === 0 && !calm, 2600, false, (uNow) => patch({ uz: snap(2 * uNow, 0.5, -4, 4) }, true), stop);
   useClock(playing && scene === 1 && !calm, 2600, false, (uNow) => patch({ m22: snap(0.5 + (-1 - 0.5) * uNow, 0.5, -4, 4) }, true), stop);
   useClock(playing && scene === 2 && !calm, 2600, false, (uNow) => patch({ t2: snap(4 + (1 - 4) * uNow, 0.5, -6, 8) }, true), stop);
 
-  const toggle = () => {
-    if (calm) return;
-    if (playing) {
-      stop();
-      return;
-    }
-    play();
+  const toggle = () => togglePlayback(calm, () => {
     if (scene === 0) patch({ uz: 0 }, true);
     if (scene === 1) patch({ m22: 0.5 }, true);
     if (scene === 2) patch({ t2: 4 }, true);
-  };
-
-  const choose = (next: number) => {
-    stop();
-    patch({ scene: next });
-  };
+  });
 
   const live = scene === 0
     ? t(
@@ -102,11 +86,6 @@ export function VectorLab() {
         colors,
       );
     }
-  };
-
-  const point = (event: PointerEvent<HTMLDivElement>) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    return { x: event.clientX - rect.left, y: event.clientY - rect.top };
   };
 
   const apply = (pxy: { x: number; y: number }, id: string) => {

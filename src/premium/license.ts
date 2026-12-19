@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 export const LICENSE_KEY = "ban-toan-license";
 const CACHE_KEY = "ban-toan-premium-cache";
 
-export type PremiumState =
+type PremiumState =
   | { kind: "none" }
   | { kind: "checking" }
   | { kind: "active"; until: number }
@@ -40,9 +40,13 @@ function writeCache(key: string, until: number | null): void {
 }
 
 /** Ask the server whether a key is a paid, unexpired, unrefunded licence. */
-export async function checkLicense(key: string): Promise<{ active: boolean; until: number | null } | "offline"> {
+async function checkLicense(key: string): Promise<{ active: boolean; until: number | null } | "offline"> {
   try {
-    const res = await fetch(`/api/premium/status?license=${encodeURIComponent(key)}`, { headers: { accept: "application/json" } });
+    if (!/^bt_[A-Za-z0-9_-]{16,128}$/.test(key)) return { active: false, until: null };
+    const res = await fetch("/api/premium/status", {
+      headers: { accept: "application/json", authorization: `Bearer ${key}` },
+      cache: "no-store", credentials: "omit", redirect: "error",
+    });
     if (!res.ok) return "offline";
     const body = (await res.json()) as { active?: unknown; premiumUntil?: unknown };
     const until = typeof body.premiumUntil === "number" ? body.premiumUntil : null;
@@ -55,7 +59,7 @@ export async function checkLicense(key: string): Promise<{ active: boolean; unti
 /** Save a key that the server confirmed. Returns the end of the paid term, or null if the key is not active. */
 export async function activateLicense(raw: string): Promise<number | null | "offline"> {
   const key = raw.trim();
-  if (!/^bt_[A-Za-z0-9_-]{16,}$/.test(key)) return null;
+  if (!/^bt_[A-Za-z0-9_-]{16,128}$/.test(key)) return null;
   const result = await checkLicense(key);
   if (result === "offline") return "offline";
   if (!result.active || result.until === null) return null;
@@ -83,14 +87,16 @@ export function usePremium(): PremiumState {
   });
   useEffect(() => {
     let live = true;
+    let generation = 0;
     const run = () => {
+      const ticket = ++generation;
       const key = savedLicense();
       if (!key) {
         setState({ kind: "none" });
         return;
       }
       void checkLicense(key).then((result) => {
-        if (!live) return;
+        if (!live || ticket !== generation || savedLicense() !== key) return;
         if (result === "offline") {
           const until = readCache(key);
           setState(until ? { kind: "active", until } : { kind: "inactive" });

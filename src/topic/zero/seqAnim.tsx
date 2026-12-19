@@ -3,7 +3,8 @@ import { dashed, dot } from "../../labs/draw.ts";
 import { Graph } from "../../labs/Graph.tsx";
 import { fmt } from "../../lib/format.ts";
 import { Slider } from "../../ui/Slider.tsx";
-import { PlayButtons, useLoop, wave } from "./anim.tsx";
+import { PlayButtons } from "./anim.tsx";
+import { useLoop, wave } from "./motion.ts";
 import { frame, label, line, useTx } from "./kit.ts";
 import { Stage } from "./widgets.tsx";
 

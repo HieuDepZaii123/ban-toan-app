@@ -1,8 +1,8 @@
+import { pointerPoint as point } from "./pointer.ts";
 import { useRef, type PointerEvent } from "react";
 import { trigInit, trigRange } from "../content/params.ts";
 import { fmt, snap } from "../lib/format.ts";
 import { cosDeg, quadrant, showCos, showSin, showSinCos, showTan, sinDeg, treeHeight } from "../lib/math.ts";
-import { writeParams } from "../lib/store.ts";
 import { t } from "../lib/text.ts";
 import { Live } from "../ui/Live.tsx";
 import { MathText } from "../ui/MathText.tsx";
@@ -21,18 +21,13 @@ type Hit =
 export function TrigLab() {
   const lang = useLang();
   const calm = useCalm();
-  const { values, ref, patch, play, halt, playing } = useLessonState("trig", trigInit, trigRange);
+  const { values, patch, playing, stop, choose, togglePlayback } = useLessonState("trig", trigInit, trigRange);
   const hit = useRef<Hit | null>(null);
   const dragging = useRef(false);
   const scene = values.scene ?? 0;
   const angle = values.angle ?? 150;
   const distance = values.distance ?? 20;
   const tilt = values.tilt ?? 30;
-
-  const stop = () => {
-    halt();
-    writeParams("trig", ref.current);
-  };
 
   useClock(
     playing && scene === 0 && !calm,
@@ -48,21 +43,10 @@ export function TrigLab() {
     stop,
   );
 
-  const toggle = () => {
-    if (calm) return;
-    if (playing) {
-      stop();
-      return;
-    }
-    play();
+  const toggle = () => togglePlayback(calm, () => {
     if (scene === 0) patch({ angle: 0 }, true);
     if (scene === 1) patch({ tilt: 8 }, true);
-  };
-
-  const choose = (next: number) => {
-    stop();
-    patch({ scene: next });
-  };
+  });
 
   const above = distance * Math.tan((tilt * Math.PI) / 180);
   const total = treeHeight(distance, tilt);
@@ -75,11 +59,6 @@ export function TrigLab() {
     hit.current = scene === 0
       ? drawCircle(ctx, width, height, angle, colors)
       : drawTree(ctx, width, height, distance, tilt, colors);
-  };
-
-  const point = (event: PointerEvent<HTMLDivElement>) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    return { x: event.clientX - rect.left, y: event.clientY - rect.top };
   };
 
   const apply = (p: { x: number; y: number }) => {

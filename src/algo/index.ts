@@ -51,17 +51,25 @@ export function descendQuadratic(a: number, b: number, c: number, x0: number, lr
 export type BisectStep = { lo: number; hi: number; mid: number; fmid: number };
 
 export function bisection(f: Fn, lo: number, hi: number, rounds: number): BisectStep[] {
-  if (f(lo) * f(hi) > 0) return [];
+  if (!Number.isFinite(lo) || !Number.isFinite(hi) || lo > hi ||
+      !Number.isInteger(rounds) || rounds < 1 || rounds > 10000) return [];
+  let fa = f(lo);
+  const fb = f(hi);
+  if (!Number.isFinite(fa) || !Number.isFinite(fb)) return [];
+  if (fa === 0) return [{ lo, hi, mid: lo, fmid: fa }];
+  if (fb === 0) return [{ lo, hi, mid: hi, fmid: fb }];
+  if (Math.sign(fa) === Math.sign(fb)) return [];
   const rows: BisectStep[] = [];
   let a = lo;
   let b = hi;
   for (let i = 0; i < rounds; i++) {
-    const mid = (a + b) / 2;
+    const mid = a / 2 + b / 2;
     const fmid = f(mid);
+    if (!Number.isFinite(fmid)) return [];
     rows.push({ lo: a, hi: b, mid, fmid });
-    if (fmid === 0) break;
-    if (f(a) * fmid < 0) b = mid;
-    else a = mid;
+    if (fmid === 0 || mid === a || mid === b) break;
+    if (Math.sign(fa) !== Math.sign(fmid)) b = mid;
+    else { a = mid; fa = fmid; }
   }
   return rows;
 }

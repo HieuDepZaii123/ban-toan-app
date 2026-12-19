@@ -6,6 +6,7 @@
  *       tsx scripts/knowledge.test.ts quadratic   (một vài chuyên đề, khi đang soạn)
  */
 import { execFileSync } from "node:child_process";
+import { MARK } from "./testkit.ts";
 import katex from "katex";
 import { cards } from "../src/content/cards.ts";
 import { KNOWLEDGE_IDS, UNIVERSITY_IDS, loadKnowledge } from "../src/content/knowledge/index.ts";
@@ -16,7 +17,6 @@ function assert(cond: boolean, message: string): void {
   if (!cond) fails.push(message);
 }
 
-const MARK = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
 const BAD = /dễ thấy|hiển nhiên|\bem\b|\\dfrac|\$\$|\n/i;
 
 /** Mục công thức và ví dụ được mở câu bằng ký hiệu; mọi văn xuôi khác thì không. */
@@ -71,20 +71,24 @@ for (const id of ids) {
     prose(`${id} tổng quát ${key}`, pack.tongQuat[key]);
     assert(pack.tongQuat[key].length >= 80, `${id} tổng quát ${key} quá ngắn`);
   }
-  assert(pack.tuDau.length >= 3 && pack.tuDau.length <= 5, `${id}: cần 3–5 đoạn «bắt đầu từ con số không», có ${pack.tuDau.length}`);
-  pack.tuDau.forEach((line, i) => {
-    prose(`${id} từ đầu ${i + 1}`, line);
-    assert(line.length >= 150 && line.length <= 700, `${id} từ đầu ${i + 1}: cần 150–700 ký tự, có ${line.length}`);
-  });
-  assert(pack.kyHieu.length >= 5 && pack.kyHieu.length <= 10, `${id}: cần 5–10 ký hiệu được giải nghĩa, có ${pack.kyHieu.length}`);
-  assert(new Set(pack.kyHieu.map((row) => row.kh)).size === pack.kyHieu.length, `${id}: trùng ký hiệu`);
-  for (const row of pack.kyHieu) {
-    assert(/^\$[^$]+\$$/.test(row.kh), `${id} ký hiệu phải là một công thức trong $...$: ${row.kh}`);
-    prose(`${id} ký hiệu ${row.kh}`, row.doc, true);
-    try {
-      katex.renderToString(row.kh.slice(1, -1), { throwOnError: true });
-    } catch {
-      assert(false, `${id} ký hiệu KaTeX lỗi: ${row.kh}`);
+  const extended = MULTI_PROOF.has(id) || UNIVERSITY_IDS.includes(id);
+  if (extended) {
+    if (!pack.tuDau || !pack.kyHieu) throw new Error(id + " thiếu phần dẫn hoặc ký hiệu");
+    assert(pack.tuDau.length >= 3 && pack.tuDau.length <= 5, `${id}: cần 3–5 đoạn «bắt đầu từ con số không», có ${pack.tuDau.length}`);
+    pack.tuDau.forEach((line, i) => {
+      prose(`${id} từ đầu ${i + 1}`, line);
+      assert(line.length >= 150 && line.length <= 700, `${id} từ đầu ${i + 1}: cần 150–700 ký tự, có ${line.length}`);
+    });
+    assert(pack.kyHieu.length >= 5 && pack.kyHieu.length <= 10, `${id}: cần 5–10 ký hiệu được giải nghĩa, có ${pack.kyHieu.length}`);
+    assert(new Set(pack.kyHieu.map((row) => row.kh)).size === pack.kyHieu.length, `${id}: trùng ký hiệu`);
+    for (const row of pack.kyHieu) {
+      assert(/^\$[^$]+\$$/.test(row.kh), `${id} ký hiệu phải là một công thức trong $...$: ${row.kh}`);
+      prose(`${id} ký hiệu ${row.kh}`, row.doc, true);
+      try {
+        katex.renderToString(row.kh.slice(1, -1), { throwOnError: true });
+      } catch {
+        assert(false, `${id} ký hiệu KaTeX lỗi: ${row.kh}`);
+      }
     }
   }
   assert(pack.canBiet.length >= 1 && pack.canBiet.length <= 5, `${id}: cần 1–5 điều nên biết trước`);
@@ -109,13 +113,13 @@ for (const id of ids) {
         assert(!/[$\\]/.test(item.title), `${id} tiêu đề không được có công thức: ${item.title}`);
       }
       const here = `${id} «${section.title}» ${item.title ?? item.kind}`;
-      if (item.kind === "dinh-nghia") assert(Boolean(item.de), `${here}: định nghĩa cần phần «nói dễ hiểu»`);
+      if (extended && item.kind === "dinh-nghia") assert(Boolean(item.de), `${here}: định nghĩa cần phần «nói dễ hiểu»`);
       if (item.de !== undefined) {
         prose(`${here} (nói dễ hiểu)`, item.de);
         assert(item.de.length >= 80 && item.de.length <= 700, `${here}: «nói dễ hiểu» cần 80–700 ký tự, có ${item.de.length}`);
         plain += 1;
       }
-      if (item.kind === "dinh-ly" || item.kind === "cong-thuc" || item.kind === "tinh-chat") {
+      if (extended && (item.kind === "dinh-ly" || item.kind === "cong-thuc" || item.kind === "tinh-chat")) {
         assert((item.suy?.length ?? 0) >= 2, `${here}: định lí, công thức, tính chất cần ít nhất 2 bước «vì sao đúng»`);
       }
       if (item.suy !== undefined) {

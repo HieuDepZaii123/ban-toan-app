@@ -1,8 +1,8 @@
+import { pointerPoint as point } from "./pointer.ts";
 import { useRef, type PointerEvent } from "react";
 import { ineqInit, ineqRange } from "../content/params.ts";
 import { fmt, snap } from "../lib/format.ts";
 import { amGm, cauchyPair, workshopOk, workshopProfit } from "../lib/math.ts";
-import { writeParams } from "../lib/store.ts";
 import { t } from "../lib/text.ts";
 import { Live } from "../ui/Live.tsx";
 import { MathText } from "../ui/MathText.tsx";
@@ -26,7 +26,7 @@ const VERTICES: readonly (readonly [number, number])[] = [
 export function IneqLab() {
   const lang = useLang();
   const calm = useCalm();
-  const { values, ref, patch, play, halt, playing } = useLessonState("ineq", ineqInit, ineqRange);
+  const { values, ref, patch, playing, stop, choose, togglePlayback } = useLessonState("ineq", ineqInit, ineqRange);
   const hit = useRef<Hit>(null);
   const drag = useRef<string | null>(null);
   const scene = values.scene ?? 0;
@@ -42,11 +42,6 @@ export function IneqLab() {
   const pair = cauchyPair(p, q, c, d);
   const profit = workshopProfit(x, y);
   const inside = workshopOk(x, y);
-
-  const stop = () => {
-    halt();
-    writeParams("ineq", ref.current);
-  };
 
   useClock(
     playing && scene === 0 && !calm,
@@ -94,22 +89,11 @@ export function IneqLab() {
     stop,
   );
 
-  const toggle = () => {
-    if (calm) return;
-    if (playing) {
-      stop();
-      return;
-    }
-    play();
+  const toggle = () => togglePlayback(calm, () => {
     if (scene === 0) patch({ b: 12 }, true);
     if (scene === 1) patch({ d: 4 }, true);
     if (scene === 2) patch({ x: 0, y: 0 }, true);
-  };
-
-  const choose = (next: number) => {
-    stop();
-    patch({ scene: next });
-  };
+  });
 
   const live = scene === 0
     ? means
@@ -136,11 +120,6 @@ export function IneqLab() {
     if (scene === 0) hit.current = drawMeans(ctx, width, height, a, b, means, colors);
     else if (scene === 1) hit.current = drawCauchy(ctx, width, height, p, q, c, d, pair, colors);
     else hit.current = drawShop(ctx, width, height, x, y, inside, profit, colors);
-  };
-
-  const point = (event: PointerEvent<HTMLDivElement>) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    return { x: event.clientX - rect.left, y: event.clientY - rect.top };
   };
 
   const apply = (pxy: { x: number; y: number }, id: string) => {

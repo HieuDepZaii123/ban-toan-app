@@ -16,6 +16,10 @@ const loaders = {
   triangle: () => import("./clips/triangle.ts"),
   combo: () => import("./clips/combo.ts"),
   probability: () => import("./clips/probability.ts"),
+  "thong-ke": () => import("./clips/thong-ke.ts"),
+  "linear-algebra": () => import("./clips/linear-algebra.ts"),
+  "calculus-advanced": () => import("./clips/calculus-advanced.ts"),
+  "probability-advanced": () => import("./clips/probability-advanced.ts"),
 } satisfies Record<CardId, () => Promise<Clip>>;
 
 function isCardId(id: string): id is CardId {

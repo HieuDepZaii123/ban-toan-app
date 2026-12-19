@@ -1,10 +1,21 @@
 /** Kiến thức lớp 1–12 theo chương trình GDPT 2018. */
 
-export type FigureKind = "count" | "segment" | "angle" | "triangle" | "rect" | "circle" | "bar";
+export type FigureKind = 
+  | "count" | "segment" | "angle" | "triangle" | "rect" | "circle" | "bar"
+  | "pie" | "percent-bar" | "mixed-number" | "area-model" | "number-line" | "right-triangle" | "vector-plane" | "parallel-lines"
+  | "clock" | "calendar" | "ruler" | "multiplication-model" | "map-scale" | "motion-graph" | "proportion" | "feasible-region" | "sine-curve" | "integral-area"
+  | "basic-shapes" | "pythagorean" | "parabola" | "symmetry"
+  | "cube"       // khối lập phương (cube)
+  | "prism"      // prisma chóp/lăng
+  | "pyramid"    // hình chóp
+  | "sphere"     // cầu tròn
+  | "cylinder"   // hình trụ
+  | "cone"       // hình nón
+  | "trapezoid";
 
 export type GradeCheck = { expr: string; expect: string };
 
-export type GradeStep = { claim: string; why: string };
+type GradeStep = { claim: string; why: string };
 
 export type GradeExample = {
   prompt: string;
@@ -14,10 +25,11 @@ export type GradeExample = {
 };
 
 export type AskNumber = { kind: "number"; value: number; tolerance?: number };
-export type AskChoice = { kind: "choice"; options: string[]; correct: number };
-export type GradeAsk = AskNumber | AskChoice;
+type AskChoice = { kind: "choice"; options: string[]; correct: number };
+export type AskReducedFraction = { kind: "reducedFraction"; numerator: number; denominator: number };
+export type GradeAsk = AskNumber | AskChoice | AskReducedFraction;
 
-export type GradeWidget = "fraction" | "line" | "linear" | "quadratic";
+export type GradeWidget = "fraction" | "line" | "linear" | "quadratic" | "quadratic-general" | "area" | "circle" | "unit-circle";
 
 export type GradeDrill = {
   prompt: string;
@@ -34,6 +46,8 @@ export type GradeDrill = {
 export type GradeLesson = {
   id: string;
   title: string;
+  /** English title, shown when the site language is English. */
+  titleEn?: string;
   summary: string;
   /** Vì sao quy tắc trong bài đúng. */
   whyTrue?: string;
@@ -49,14 +63,16 @@ export type GradeLesson = {
   topicId?: string;
 };
 
-export type GradeChapter = { id: string; title: string; lessons: GradeLesson[] };
+type GradeChapter = { id: string; title: string; titleEn?: string; lessons: GradeLesson[] };
 
-export type GradeBand = "tieu-hoc" | "thcs" | "thpt";
+type GradeBand = "tieu-hoc" | "thcs" | "thpt";
 
 export type GradeBook = {
   grade: number;
   band: GradeBand;
   title: string;
+  /** English version of the one-line book description. */
+  titleEn?: string;
   chapters: GradeChapter[];
 };
 
@@ -78,15 +94,16 @@ export function bai(
   summary: string,
   examples: GradeExample[],
   drills: GradeDrill[],
-  extra?: { figure?: FigureKind; topicId?: string; whyTrue?: string; pitfalls?: string; dataNote?: string; widget?: GradeWidget },
+  extra?: { titleEn?: string; figure?: FigureKind; topicId?: string; whyTrue?: string; pitfalls?: string; dataNote?: string; widget?: GradeWidget },
 ): GradeLesson {
   return {
     id, title, summary, examples, drills,
+    ...(extra?.titleEn ? { titleEn: extra.titleEn } : {}),
     figure: extra?.figure, topicId: extra?.topicId, whyTrue: extra?.whyTrue,
     pitfalls: extra?.pitfalls, dataNote: extra?.dataNote, widget: extra?.widget,
   };
 }
 
-export function chuong(id: string, title: string, lessons: GradeLesson[]): GradeChapter {
-  return { id, title, lessons };
+export function chuong(id: string, title: string, lessons: GradeLesson[], titleEn?: string): GradeChapter {
+  return { id, title, lessons, ...(titleEn ? { titleEn } : {}) };
 }

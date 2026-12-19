@@ -274,6 +274,17 @@ export const derivativeKnowledge: TopicKnowledge = {
         { kind: "luu-y", text: R`Luôn đối chiếu nghiệm của $f'=0$ với miền xác định của bài toán. Nếu nghiệm nằm ngoài miền, giá trị tối ưu nằm ở đầu mút.` },
       ],
     },
+    {
+      title: "Gradient descent và học máy",
+      items: [
+        { kind: "dinh-nghia", title: "Hàm mất mát", text: R`Học máy chọn tham số để hàm mất mát nhỏ nhất, ví dụ trung bình bình phương sai số $L(w)=\frac1n\sum(y_i-\hat y_i)^2$. Đạo hàm của $L$ cho biết tăng hay giảm một tham số thì sai số thay đổi bao nhiêu.`, de: "Hãy so sánh dự đoán của mô hình với đáp án đã biết. Hàm mất mát gán một số cho sai lệch đó để ta biết lần điều chỉnh nào tốt hơn." },
+        { kind: "cong-thuc", title: "Bước giảm gradient", text: R`$w_{t+1}=w_t-\eta\nabla L(w_t)$ với $\eta>0$ là tốc độ học. Dấu trừ để đi ngược gradient; $\eta$ quá lớn làm dao động và phân kỳ, còn quá nhỏ làm hội tụ rất chậm.`, suy: ["Gần điểm hiện tại, thay đổi của hàm khả vi được xấp xỉ bởi tích vô hướng giữa gradient và độ dịch chuyển.", "Dịch theo hướng ngược gradient với bước dương đủ nhỏ cho thay đổi âm khi gradient khác không. Từ đó ta trừ gradient đã nhân với tốc độ học."] },
+        { kind: "tinh-chat", title: "Gradient và đường mức", text: R`Gradient chỉ hướng tăng nhanh nhất, nên nó vuông góc với đường mức của hàm. Vì thế bước giảm gradient đi thẳng xuống dốc, và tại điểm dừng gradient bằng vectơ không.`, suy: ["Khi di chuyển dọc theo đường mức, giá trị hàm giữ nguyên nên đạo hàm theo hướng tiếp tuyến bằng không.", "Đạo hàm này bằng tích vô hướng của gradient với vectơ tiếp tuyến. Tại điểm chính quy, gradient vì thế vuông góc với tiếp tuyến."] },
+        { kind: "cach-lam", title: "Kiểm tra một bước cập nhật", text: R`Chọn $L(w)=w^2$ có $L'(w)=2w$; với $w_0=3$ và $\eta=0{,}1$ thì $w_1=3-0{,}1\cdot6=2{,}4$. Lặp lại thì $w$ tiến về $0$, là điểm mất mát nhỏ nhất của hàm này.` },
+        { kind: "luu-y", title: "Lan truyền ngược là quy tắc chuỗi", text: R`Mạng nơron nhiều lớp dùng quy tắc chuỗi để tính đạo hàm của mất mát theo từng trọng số, từ lớp cuối về lớp đầu. Không có phép tính mới nào ngoài đạo hàm hàm hợp, nhưng số phép tính tăng theo số lớp.` },
+        { kind: "vi-du", title: "Hai bước giảm gradient", text: R`Với $L(x)=x^2+2x$ có $L'(x)=2x+2$ và điểm cực tiểu $x=-1$. Bắt đầu $x_0=2$ với $\eta=0{,}1$: $x_1=2-0{,}1\cdot6=1{,}4$, rồi $x_2=1{,}4-0{,}1\cdot4{,}8=0{,}92$, nên dãy tiến dần về $-1$.` },
+      ],
+    },
   ],
   canNho: [
     R`Định nghĩa: $f'(a)=\lim_{h\to 0}\frac{f(a+h)-f(a)}{h}$, là hệ số góc của tiếp tuyến tại $a$.`,
@@ -291,6 +302,11 @@ export const derivativeKnowledge: TopicKnowledge = {
     { id: "integral", vi: R`Tích phân là phép toán ngược của đạo hàm: nguyên hàm của $f$ là hàm có đạo hàm bằng $f$.` },
   ],
   checks: [
+    { expr: "3-Rational(1,10)*6", expect: "Rational(12,5)" },
+    { expr: "diff(x**2+2*x, x).subs(x, 2)", expect: "6" },
+    { expr: "diff(x**2+2*x, x).subs(x, Rational(7,5))", expect: "Rational(24,5)" },
+    { expr: "Rational(7,5)-Rational(1,10)*Rational(24,5)", expect: "Rational(23,25)" },
+    { expr: "diff(w**2, w).subs(w, 3)", expect: "6" },
     { expr: "simplify(((sin(x)+exp(x))**2 - sin(x)**2 - exp(x)**2)/2 - sin(x)*exp(x))", expect: "0" },
     { expr: "simplify(diff(sin(x)/exp(x), x) - (cos(x)*exp(x) - sin(x)*exp(x))/exp(x)**2)", expect: "0" },
     { expr: "simplify(diff(sin(x)*exp(-x), x) - diff(sin(x)/exp(x), x))", expect: "0" },

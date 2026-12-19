@@ -4,14 +4,16 @@
  */
 import { execFileSync } from "node:child_process";
 import { collectGradeChecks, gradeBooks, lessonsOf } from "../src/content/grades/index.ts";
+import { GRADES, loadGradeBook } from "../src/content/grades/load.ts";
+import { findLesson } from "../src/content/grades/lessons.ts";
 import { cards } from "../src/content/cards.ts";
+import { MARK } from "./testkit.ts";
 
 const fails: string[] = [];
 function assert(cond: boolean, message: string): void {
   if (!cond) fails.push(message);
 }
 
-const MARK = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
 const BAD = /dễ thấy|hiển nhiên|\\dfrac/i;
 const VOCATIVE = /(^|[^\p{L}\p{N}_])em(?=[^\p{L}\p{N}_]|$)/iu;
 
@@ -28,6 +30,16 @@ function checkProse(where: string, text: string): void {
 }
 
 assert(gradeBooks.length === 12, "đủ 12 lớp");
+// Pages load one grade through load.ts: same grades, same content as the aggregate the tests check, cached once.
+assert(GRADES.join() === gradeBooks.map((book) => book.grade).join(), "load.ts có đủ 12 lớp, đúng thứ tự");
+for (const book of gradeBooks) {
+  const lazy = await loadGradeBook(book.grade);
+  assert(JSON.stringify(lazy) === JSON.stringify(book), `lớp ${book.grade}: load.ts cho cùng nội dung`);
+  assert(lazy === (await loadGradeBook(book.grade)), `lớp ${book.grade}: tải lần hai dùng lại cùng sách`);
+  const first = lessonsOf(book)[0]!.lesson;
+  assert(findLesson(book, first.id)?.lesson === first && findLesson(book, "khong-co") === undefined, `lớp ${book.grade}: findLesson`);
+}
+assert((await loadGradeBook(13)) === null, "lớp lạ trả null");
 const grades = gradeBooks.map((book) => book.grade).sort((a, b) => a - b);
 assert(grades.join(",") === "1,2,3,4,5,6,7,8,9,10,11,12", "thiếu một lớp");
 
@@ -120,7 +132,10 @@ for (const book of gradeBooks) {
   }
 }
 
-for (const card of cards) assert(linked.has(card.id), `chuyên đề ${card.id} chưa được nối từ lớp 10–12`);
+for (const card of cards) {
+  if (card.grade === "university") continue;
+  assert(linked.has(card.id), `chuyên đề ${card.id} chưa được nối từ lớp 10–12`);
+}
 
 const allBlob = JSON.stringify(gradeBooks);
 assert(!allBlob.includes("BPT"), "còn viết tắt BPT");
@@ -159,6 +174,22 @@ assert(g10.includes("vectơ pháp tuyến") && g10.includes("2px"), "lớp 10 th
 assert(g11.includes("nghiệm tổng quát") && g11.includes("ba đường vuông góc") && g11.includes("đáy đa giác"), "lớp 11 thiếu nghiệm tổng quát hoặc hình không gian tổng hợp");
 assert(!g11.includes("Oxyz") && !g11.includes("(1;0;0)"), "lớp 11 còn tọa độ Oxyz");
 assert(g12.includes("giá trị đại diện") && g12.includes("nội suy") && g12.includes("tiệm cận đứng"), "lớp 12 thiếu mẫu ghép nhóm hoặc hai tiệm cận đứng");
+
+// English titles: every book, chapter and lesson has one, and it must be real English.
+function checkEnglish(where: string, vi: string, en: string | undefined): void {
+  assert(en !== undefined, `${where}: thiếu titleEn`);
+  if (en === undefined) return;
+  assert(en.trim() !== "", `${where}: titleEn rỗng`);
+  assert(!MARK.test(en.replace(/\$[^$]*\$/g, "")), `${where}: titleEn còn dấu tiếng Việt: ${en}`);
+  assert(en !== vi || !MARK.test(vi), `${where}: titleEn chép nguyên tiếng Việt`);
+}
+for (const book of gradeBooks) {
+  checkEnglish(`lớp ${book.grade}`, book.title, book.titleEn);
+  for (const chapter of book.chapters) {
+    checkEnglish(`lớp ${book.grade} chương ${chapter.id}`, chapter.title, chapter.titleEn);
+    for (const lesson of chapter.lessons) checkEnglish(`lớp ${book.grade} bài ${lesson.id}`, lesson.title, lesson.titleEn);
+  }
+}
 
 if (fails.length) {
   console.error(fails.join("\n"));

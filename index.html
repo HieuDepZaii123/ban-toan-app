@@ -3,12 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="referrer" content="no-referrer" />
     <meta name="theme-color" content="#e7e0d2" />
-    <meta name="description" content="Bàn làm việc toán THPT: kéo tham số, nhìn đồ thị đổi, rồi luyện có lời giải." />
+    <!-- SEO_HEAD_START -->
+    <meta name="description" content="Không học thuộc công thức toán học, hãy hiểu nó. Toán lớp 1–12 với bài học có ví dụ, hình tương tác, bài luyện và lời giải từng bước." />
+    <title>Bàn Toán — Toán lớp 1–12, chuyên đề và lời giải</title>
+    <!-- SEO_HEAD_END -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/icon-192.png" />
-    <title>Bàn Toán</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png" />
     <script>
       // Some browsers (private modes, school-managed profiles) throw on any storage access.
       // Swap in an in-memory store first, so the app still runs; progress just is not kept.
@@ -37,6 +39,69 @@
       })();
     </script>
     <script>
+      // The React error boundary cannot catch a failed entry script or the main stylesheet.
+      (function () {
+        var key = "ban-toan-entry-retry";
+        var scriptFailed = false;
+        function showProblem() {
+          if (!document.body) {
+            document.addEventListener("DOMContentLoaded", showProblem, { once: true });
+            return;
+          }
+          if (document.getElementById("asset-notice")) return;
+          var en = document.documentElement.lang === "en";
+          var notice = document.createElement("div");
+          notice.id = "asset-notice";
+          notice.setAttribute("role", "alert");
+          notice.style.cssText = "position:fixed;inset:auto 12px 12px;z-index:10000;margin:auto;max-width:32rem;padding:12px;background:#fff7df;color:#302510;border:1px solid #896d32;border-radius:8px";
+          notice.textContent = en ? "Part of this page could not load. " : "Một phần của trang chưa tải được. ";
+          var button = document.createElement("button");
+          button.type = "button";
+          button.textContent = en ? "Reload" : "Tải lại";
+          button.onclick = function () { location.reload(); };
+          notice.appendChild(button);
+          document.body.appendChild(notice);
+        }
+        function onError(event) {
+          var tag = event.target;
+          var url = tag.tagName === "SCRIPT" && tag.type === "module" ? tag.src
+            : tag.tagName === "LINK" && tag.rel === "stylesheet" ? tag.href : "";
+          if (!url || !url.startsWith(location.origin + "/assets/index-")) return;
+          if (tag.tagName === "LINK") {
+            // Retry only the stylesheet, preserving any work already entered on the page.
+            if (tag.hasAttribute("data-retry")) return;
+            var retry = tag.cloneNode(false);
+            retry.setAttribute("data-retry", "1");
+            retry.addEventListener("error", showProblem, { once: true });
+            tag.replaceWith(retry);
+            return;
+          }
+          scriptFailed = true;
+          if (document.querySelector("meta[name=offline-shell]")) {
+            document.documentElement.setAttribute("data-reader", "");
+            window.dispatchEvent(new Event("bt-reader"));
+            return;
+          }
+          try {
+            // The in-memory fallback above is lost on reload, so it cannot prevent a loop.
+            if (sessionStorage instanceof Storage && sessionStorage.getItem(key) !== location.pathname) {
+              sessionStorage.setItem(key, location.pathname);
+              location.reload();
+              return;
+            }
+          } catch (e) { /* Still offer a manual reload without storage. */ }
+          showProblem();
+        }
+        window.addEventListener("error", onError, true);
+        window.addEventListener("load", function () {
+          window.removeEventListener("error", onError, true);
+          if (!scriptFailed) {
+            try { sessionStorage.removeItem(key); } catch (e) { /* Storage is optional. */ }
+          }
+        }, { once: true });
+      })();
+    </script>
+    <script>
       try {
         var saved = JSON.parse(localStorage.getItem("ban-toan") || "null");
         var mode = localStorage.getItem("bt-theme");
@@ -44,7 +109,7 @@
         var night = mode === "night" || (mode === "auto" && (hour >= 21 || hour < 5));
         if (mode !== "day" && mode !== "night" && mode !== "auto") night = saved && saved.theme === "night";
         document.documentElement.dataset.theme = night ? "night" : "paper";
-        if (saved && saved.lang === "en") document.documentElement.lang = "en";
+        if ((saved && saved.lang === "en") || location.pathname === "/en" || location.pathname.indexOf("/en/") === 0) document.documentElement.lang = "en";
         if (location.pathname === "/" || location.pathname === "") {
           var room = JSON.parse(localStorage.getItem("ban-toan-room") || "null");
           if (!room || room.lamp !== false) document.documentElement.dataset.lamp = "on";
@@ -53,7 +118,19 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main id="content">
+        <article>
+          <h1>Học toán lớp 1–12 cùng Bàn Toán</h1>
+          <p>Bàn Toán là không gian học toán theo kiểu “bàn học sống”: bài đọc, hình tương tác, bài luyện và lời giải từng bước trên cùng một trang, từ lớp 1 đến lớp 12.</p>
+          <nav aria-label="Chủ đề chính">
+            <a href="/kien-thuc">Kiến thức Toán lớp 1–12</a>
+            <a href="/phuong-phap">Phương pháp giải Toán</a>
+            <a href="/khoa-hoc">Toán ứng dụng trong khoa học</a>
+          </nav>
+        </article>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

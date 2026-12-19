@@ -302,6 +302,17 @@ export const expKnowledge: TopicKnowledge = {
         { kind: "luu-y", text: R`Lãi kép khác lãi đơn: số tiền là $P(1+r)^n$, không phải $P(1+nr)$. Với thời gian dài, hai kết quả cách xa nhau rất nhanh.` },
       ],
     },
+    {
+      title: "Căn thức và số mũ",
+      items: [
+        { kind: "dinh-nghia", title: "Căn bậc n", text: R`Với $n$ chẵn, $\sqrt[n]{a}$ chỉ xác định khi $a\ge 0$ và là số không âm có lũy thừa bậc $n$ bằng $a$. Với $n$ lẻ, căn xác định với mọi số thực, chẳng hạn $\sqrt[3]{-8}=-2$ vì $(-2)^3=-8$.`, de: "Tìm căn là tìm một số mà khi nâng lên lũy thừa đã cho sẽ trả lại số ban đầu. Với bậc chẵn, ta chọn kết quả không âm." },
+        { kind: "cong-thuc", title: "Căn viết thành số mũ", text: R`$\sqrt[n]{a}=a^{1/n}$ và $\sqrt[n]{a^m}=a^{m/n}$ với $a>0$. Chiều ngược lại cũng đúng, nên mọi biểu thức căn đều viết được dạng lũy thừa và dùng được quy tắc cộng, trừ số mũ; với $a\le 0$ thì phải quay về định nghĩa căn.`, suy: ["Với cơ số dương, nâng lũy thừa có số mũ bằng một chia cho bậc căn lên đúng bậc đó.", "Hai số mũ nhân với nhau được một. Kết quả bằng cơ số ban đầu, nên lũy thừa dương đã chọn là căn cần tìm."] },
+        { kind: "tinh-chat", title: "Quy tắc căn của tích và thương", text: R`$\sqrt{ab}=\sqrt a\sqrt b$ và $\sqrt{\frac ab}=\frac{\sqrt a}{\sqrt b}$ với $a,b\ge 0$ và $b>0$. Căn của một tổng thì không tách được: $\sqrt{9+16}=5$ còn $\sqrt 9+\sqrt{16}=7$, nên $\sqrt{a+b}\neq\sqrt a+\sqrt b$ nói chung.`, suy: ["Nâng tích hai căn lên cùng bậc, ta được tích của hai số dưới dấu căn. Với thương, thực hiện tương tự khi mẫu khác không.", "Đối với bậc chẵn, hai căn đều không âm nên tích hay thương cũng không âm. Điều này xác định đúng căn cần tìm."] },
+        { kind: "tinh-chat", title: "Căn của bình phương", text: R`$\sqrt{a^2}=|a|$ với mọi số thực $a$, nên $\sqrt{x^2}=x$ chỉ đúng khi $x\ge 0$. Tổng quát $\sqrt[n]{a^n}=|a|$ khi $n$ chẵn và $\sqrt[n]{a^n}=a$ khi $n$ lẻ, nên dấu của biểu thức phải xét trước khi rút gọn.`, suy: ["Một số và số đối của nó có cùng bình phương.", "Căn bậc hai lấy giá trị không âm trong hai số đó. Giá trị này chính là giá trị tuyệt đối của số đã cho."] },
+        { kind: "cach-lam", title: "Trục căn thức ở mẫu", text: R`Nhân cả tử và mẫu với biểu thức liên hợp: $\frac{1}{\sqrt a-\sqrt b}=\frac{\sqrt a+\sqrt b}{a-b}$ với $a\neq b$ và $a,b\ge 0$. Với mẫu chỉ có một căn thì nhân thêm chính căn đó, chẳng hạn $\frac{2}{\sqrt 3}=\frac{2\sqrt 3}{3}$.` },
+        { kind: "vi-du", title: "Rút gọn căn", text: R`Có $\sqrt{50}=\sqrt{25\cdot 2}=5\sqrt 2$ và $\sqrt{12}=2\sqrt 3$ vì tách được thừa số chính phương. Còn $8^{2/3}=\sqrt[3]{64}=4$ và $\sqrt{6{,}25}=2{,}5$, đúng bằng $2{,}5^2=6{,}25$.` },
+      ],
+    },
   ],
   canNho: [
     R`Quy tắc lũy thừa: nhân cộng số mũ, chia trừ số mũ, lũy thừa của lũy thừa nhân số mũ.`,
@@ -313,6 +324,7 @@ export const expKnowledge: TopicKnowledge = {
     R`Bất phương trình mũ và logarit: cơ số lớn hơn $1$ giữ chiều, cơ số nhỏ hơn $1$ đổi chiều.`,
     R`Bài logarit luôn đặt điều kiện dương trước và thử lại nghiệm ở cuối.`,
     R`Lãi kép là $A=P(1+r)^n$; chu kì bán rã cho tỉ lệ $\left(\frac{1}{2}\right)^{t/T}$.`,
+    R`Căn viết thành số mũ: $\sqrt[n]{a^m}=a^{m/n}$ với $a>0$, còn $\sqrt{a^2}=|a|$ nên $\sqrt{x^2}=x$ chỉ khi $x\ge 0$.`,
   ],
   lienQuan: [
     { id: "sequence", vi: R`Dãy các giá trị $a^n$ là cấp số nhân, và tổng lãi kép nhiều kì dùng công thức tổng cấp số nhân.` },
@@ -320,6 +332,12 @@ export const expKnowledge: TopicKnowledge = {
     { id: "integral", vi: R`Nguyên hàm của $e^x$ là $e^x$ và của $\frac{1}{x}$ là $\ln|x|$, nên diện tích dưới đường mũ tính được trực tiếp.` },
   ],
   checks: [
+    { expr: "sqrt(50)", expect: "5*sqrt(2)" },
+    { expr: "sqrt(12)", expect: "2*sqrt(3)" },
+    { expr: "sqrt(9+16)", expect: "5" },
+    { expr: "sqrt(9)+sqrt(16)", expect: "7" },
+    { expr: "simplify(2/sqrt(3) - 2*sqrt(3)/3)", expect: "0" },
+    { expr: "sqrt(Rational(25,4))", expect: "Rational(5,2)" },
     { expr: "diff(log(c*x), x) - 1/x", expect: "0" },
     { expr: "limit(log(1+s)/s, s, 0)", expect: "1" },
     { expr: "simplify(diff(a**x, x) - a**x*log(a))", expect: "0" },

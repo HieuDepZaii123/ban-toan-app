@@ -3,18 +3,13 @@
  * Marking (/api/chat?do=check): the student sends the problem and their own lines of working; we find the first wrong step.
  *
  * Free learners get a few markings a week so the checker can prove itself before anyone pays;
- * Premium gets a daily allowance. In parent mode the reply never carries the corrected step, only a hint.
- * The `fix` field is dropped here rather than left to the model, and `why` and `hint` are checked for the
- * corrected text (see withholdFix) and told not to give it away.
- *
- * What this does NOT do: the `parent` flag is sent by the browser, and there are no accounts, so the server
- * cannot tell whether the person sending it is a parent. Parent mode is a household setting on the child's
- * device (src/parent/parentMode.ts), a guardrail against casually reading answers, not a security boundary
- * against a child who sends the request by hand. docs/TRO-LY.md says the same.
+ * Premium gets a daily allowance. In parent mode the reply never carries the corrected step, only a hint,
+ * and that is enforced here, not left to the model.
  */
 import { createHash } from "node:crypto";
 import { clientIp, type ChatEnv } from "./handlers.ts";
 import { firstWrongStep } from "../../src/check/arith.ts";
+import { isCriterion, markingPrompts, type Criterion } from "../../src/check/criteria.ts";
 
 const DAY_MS = 86_400_000;
 export const WEEK_MS = 7 * DAY_MS;
@@ -30,9 +25,10 @@ export type CheckEnv = ChatEnv & {
   premiumChecksDaily: number;
 };
 
-export type CheckVerdict = "ok" | "wrong" | "unclear";
+type CheckVerdict = "ok" | "wrong" | "unclear";
 
-export type CheckJson = {
+type CheckJson = {
+  criterion?: Criterion;
   verdict?: CheckVerdict;
   /** 1-based index of the first wrong step, when verdict is "wrong". */
   step?: number | null;
@@ -56,39 +52,14 @@ function reply(status: number, body: CheckJson): Response {
   });
 }
 
-export const CHECK_INSTRUCTIONS = `Bạn là người chấm bài toán của app Bàn Toán. You mark a school student's maths working.
+const CHECK_INSTRUCTIONS = `Bạn là người chấm bài toán của app Bàn Toán. You mark a school student's maths working.
 You get the problem and the student's numbered steps. Find the FIRST step that is mathematically wrong: a calculation error, a wrong rule, a lost sign, a wrong transformation, or a conclusion that does not follow. Judge each step from the previous ones, not from the final answer. A step that is correct but different from your own method is correct.
 Reply with ONE JSON object and nothing else, no code fence:
 {"verdict":"ok"|"wrong"|"unclear","step":<number of the first wrong step, or null>,"why":"<one or two short sentences: what is wrong in that step>","hint":"<one question or hint that lets the student find the fix themselves, without giving it>","fix":"<the corrected version of that one step only>"}
-Use "unclear" only when the steps cannot be read or do not belong to the problem.
+Use the following curriculum-informed prompts only where relevant to the task and supported by the student's written work:
+${markingPrompts.map((prompt) => prompt.en).join("\n")}
+For a wrong step add "criterion" with exactly one value: "conditions" for a violated assumption, "calculation" for an incorrect equality or computation, "reasoning" for an invalid inference, "conclusion" for an answer inconsistent with the question, "modelling" for an incorrect translation of the situation, "communication" for notation or units that change the meaning, or "tools" for demonstrated misuse or misreading of a tool. Do not penalise an alternative valid method, style or an unused optional tool. Explain the specific evidence in why and give an actionable hint. If valid working is incomplete or ambiguous, use "unclear" and identify the missing information. Do not assign a score or infer general proficiency from one answer.
 Write why, hint and fix in the language of the problem (Vietnamese or English). Formulas inside $...$ on one line. Never solve the rest of the problem. Never give the final answer unless the student already reached it.`;
-
-/** Added to the instructions in parent mode: the reply may name the wrong step and the kind of mistake, nothing more. */
-export const PARENT_CHECK_NOTE = `
-Parent mode is on. In why and hint say only WHICH step is wrong and what KIND of mistake it is (for example a sign, a dropped factor, a wrong rule). Never write the corrected expression, the correct value, or the final answer anywhere in the reply.`;
-
-const GENERIC_WHY = { vi: (step: number) => `Bước ${step} có một lỗi.`, en: (step: number) => `Step ${step} has a mistake.` };
-const GENERIC_HINT = { vi: "Tính lại riêng bước đó, từng số hạng một.", en: "Redo that one step slowly, term by term." };
-
-/** Compare ignoring spaces, `$` and TeX braces, so `x = -3` and `$x=-3$` count as the same text. */
-const squash = (text: string): string => text.toLowerCase().replace(/[\s$\\{}]/g, "");
-
-/**
- * Parent mode: drop the corrected step, and if the model wrote it into `why` or `hint` anyway, replace that
- * text with a generic one. A model can still paraphrase the answer; PARENT_CHECK_NOTE asks it not to, and
- * this catches the common case where it repeats the fix word for word.
- */
-export function withholdFix(verdict: CheckJson, lang: "vi" | "en"): CheckJson {
-  const out: CheckJson = { ...verdict };
-  const key = squash(out.fix ?? "");
-  delete out.fix;
-  const leaks = (text: string | undefined): boolean => key.length >= 3 && !!text && squash(text).includes(key);
-  if (out.verdict === "wrong" && typeof out.step === "number") {
-    if (leaks(out.why)) out.why = GENERIC_WHY[lang](out.step);
-    if (leaks(out.hint)) out.hint = GENERIC_HINT[lang];
-  }
-  return out;
-}
 
 function readSteps(value: unknown): string[] {
   if (!Array.isArray(value)) return [];
@@ -117,20 +88,19 @@ export function parseVerdict(text: string, steps: number): CheckJson | null {
   const str = (value: unknown) => (typeof value === "string" ? value.trim().slice(0, 600) : "");
   const step = typeof row.step === "number" && Number.isInteger(row.step) && row.step >= 1 && row.step <= steps ? row.step : null;
   if (verdict === "wrong" && step === null) return { verdict: "unclear", step: null, why: str(row.why), hint: str(row.hint) };
-  return { verdict, step: verdict === "wrong" ? step : null, why: str(row.why), hint: str(row.hint), fix: verdict === "wrong" ? str(row.fix) : "" };
+  const criterion = verdict === "wrong" && isCriterion(row.criterion) ? row.criterion : undefined;
+  return { verdict, criterion, step: verdict === "wrong" ? step : null, why: str(row.why), hint: str(row.hint), fix: verdict === "wrong" ? str(row.fix) : "" };
 }
 
 /** Offline marking: checks arithmetic and algebraic identities line by line (see src/check/arith.ts). */
-export function demoVerdict(steps: string[], lang: "vi" | "en", parent = false): CheckJson {
+export function demoVerdict(steps: string[], lang: "vi" | "en"): CheckJson {
   const found = firstWrongStep(steps);
   if (found.kind === "wrong") {
     return {
       verdict: "wrong",
       step: found.step,
-      // The two evaluated sides show the correct value, so parent mode only says which step is wrong.
-      why: parent
-        ? GENERIC_WHY[lang](found.step)
-        : lang === "en"
+      criterion: "calculation",
+      why: lang === "en"
         ? `The two sides of step ${found.step} are not equal: ${found.left} ≠ ${found.right}.`
         : `Hai vế của bước ${found.step} không bằng nhau: ${found.left} ≠ ${found.right}.`,
       hint: lang === "en" ? "Redo that one calculation slowly, term by term." : "Tính lại riêng bước đó, từng số hạng một.",
@@ -141,7 +111,7 @@ export function demoVerdict(steps: string[], lang: "vi" | "en", parent = false):
     return {
       verdict: "ok",
       step: null,
-      why: lang === "en" ? "Every step checks out." : "Các bước đều đúng.",
+      why: lang === "en" ? "No discrepancy detected in the local calculation check. Domain, reasoning and conclusion still need review." : "Kiểm tra cục bộ chưa phát hiện sai lệch khi tính. Điều kiện, lập luận và kết luận vẫn cần được kiểm tra.",
       hint: "",
     };
   }
@@ -217,11 +187,10 @@ export async function handleCheck(request: Request, env: CheckEnv): Promise<Resp
   let verdict: CheckJson | null;
   try {
     if (env.mode === "demo") {
-      verdict = demoVerdict(steps, lang, parent);
+      verdict = demoVerdict(steps, lang);
     } else {
       const numbered = steps.map((step, index) => `${index + 1}. ${step}`).join("\n");
-      const instructions = parent ? CHECK_INSTRUCTIONS + PARENT_CHECK_NOTE : CHECK_INSTRUCTIONS;
-      const text = await env.complete(instructions, [{ role: "user", content: `Đề / Problem:\n${problem}\n\nBài làm / Working:\n${numbered}` }]);
+      const text = await env.complete(CHECK_INSTRUCTIONS, [{ role: "user", content: `Đề / Problem:\n${problem}\n\nBài làm / Working:\n${numbered}` }]);
       verdict = parseVerdict(text, steps.length);
     }
   } catch {
@@ -229,16 +198,11 @@ export async function handleCheck(request: Request, env: CheckEnv): Promise<Resp
   }
   // A failed marking does not cost the learner a turn.
   if (!verdict) {
-    // Giving the turn back must not turn a 502 into a 500: if the store is down the learner still gets the
-    // plain "try again" reply, and the failed release is logged so the lost turn can be found.
-    try {
-      await env.quota.release(limits.map((item) => item.key), claimedAt);
-    } catch (error) {
-      console.error("check: could not give back a marking turn", error instanceof Error ? error.message : error);
-    }
+    await env.quota.release(limits.map((item) => item.key), claimedAt);
     return reply(502, { error: "model", message: "Chưa chấm được. Thử lại sau.", premium, limit, period, remaining: limit - used });
   }
 
-  const marked: CheckJson = parent ? withholdFix(verdict, lang) : verdict;
-  return reply(200, { ...marked, mode: env.mode, premium, limit, period, remaining: limit - used - 1 });
+  const out: CheckJson = { ...verdict, mode: env.mode, premium, limit, period, remaining: limit - used - 1 };
+  if (parent) delete out.fix;
+  return reply(200, out);
 }

@@ -1,10 +1,12 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { isRecord } from "../lib/isRecord.ts";
+import { decimalComma } from "../lib/format.ts";
 import { A } from "../lib/route.tsx";
 import { t } from "../lib/text.ts";
 import { usePremium } from "../premium/license.ts";
 import { useParentMode } from "../parent/parentMode.ts";
 import { EXAM_KEY } from "../parent/report.ts";
-import { thptById, topicById } from "../thpt/bank.ts";
+import { thptById } from "../thpt/bank.ts";
 import {
   buildPaper,
   emptyAnswers,
@@ -12,7 +14,7 @@ import {
   scorePaper,
   shortRight,
   shortValue,
-  TF_TOPIC_NAMES,
+  thptTopicName,
   type Answers,
   type Paper,
   type PaperScore,
@@ -30,31 +32,32 @@ type Sitting = { seed: number; startedAt: number; answers: Answers };
 type Finished = Sitting & { finishedAt: number };
 type HistoryRow = { at: number; total: number; mcq: number; tf: number; short: number };
 type Saved = { active: Sitting | null; last: Finished | null; history: HistoryRow[] };
+/** One question of the paper in reading order, so the arrow keys can walk the whole paper. */
+type Slot = { kind: "mcq"; id: string } | { kind: "tf"; qi: number } | { kind: "short"; id: string };
 
-const isObj = (value: unknown): value is { [key: string]: unknown } => !!value && typeof value === "object" && !Array.isArray(value);
 
 function readAnswers(value: unknown): Answers {
   const out = emptyAnswers();
-  if (!isObj(value)) return out;
-  if (isObj(value.mcq)) for (const [k, v] of Object.entries(value.mcq)) if (typeof v === "number" && v >= 0 && v <= 3) out.mcq[k] = v;
-  if (isObj(value.tf)) for (const [k, v] of Object.entries(value.tf)) if (typeof v === "boolean") out.tf[k] = v;
-  if (isObj(value.short)) for (const [k, v] of Object.entries(value.short)) if (typeof v === "string") out.short[k] = v.slice(0, 8);
+  if (!isRecord(value)) return out;
+  if (isRecord(value.mcq)) for (const [k, v] of Object.entries(value.mcq)) if (typeof v === "number" && v >= 0 && v <= 3) out.mcq[k] = v;
+  if (isRecord(value.tf)) for (const [k, v] of Object.entries(value.tf)) if (typeof v === "boolean") out.tf[k] = v;
+  if (isRecord(value.short)) for (const [k, v] of Object.entries(value.short)) if (typeof v === "string") out.short[k] = v.slice(0, 8);
   return out;
 }
 
 function readSitting(value: unknown): Sitting | null {
-  if (!isObj(value) || typeof value.seed !== "number" || typeof value.startedAt !== "number") return null;
+  if (!isRecord(value) || typeof value.seed !== "number" || typeof value.startedAt !== "number") return null;
   return { seed: value.seed >>> 0, startedAt: value.startedAt, answers: readAnswers(value.answers) };
 }
 
 function load(): Saved {
   try {
     const raw: unknown = JSON.parse(localStorage.getItem(KEY) || "null");
-    if (!isObj(raw)) return { active: null, last: null, history: [] };
+    if (!isRecord(raw)) return { active: null, last: null, history: [] };
     const last = readSitting(raw.last);
-    const finishedAt = isObj(raw.last) && typeof raw.last.finishedAt === "number" ? raw.last.finishedAt : null;
+    const finishedAt = isRecord(raw.last) && typeof raw.last.finishedAt === "number" ? raw.last.finishedAt : null;
     const history = Array.isArray(raw.history)
-      ? raw.history.filter((row): row is HistoryRow => isObj(row) && typeof row.at === "number" && typeof row.total === "number" && typeof row.mcq === "number" && typeof row.tf === "number" && typeof row.short === "number")
+      ? raw.history.filter((row): row is HistoryRow => isRecord(row) && typeof row.at === "number" && typeof row.total === "number" && typeof row.mcq === "number" && typeof row.tf === "number" && typeof row.short === "number")
       : [];
     return { active: readSitting(raw.active), last: last && finishedAt ? { ...last, finishedAt } : null, history: history.slice(0, HISTORY) };
   } catch {
@@ -70,11 +73,6 @@ function save(next: Saved): void {
   }
 }
 
-function topicName(id: string): { vi: string; en: string } {
-  const topic = topicById(id);
-  return topic ? { vi: topic.vi, en: topic.en } : TF_TOPIC_NAMES.get(id) ?? { vi: id, en: id };
-}
-
 function clock(ms: number): string {
   const total = Math.max(0, Math.ceil(ms / 1000));
   const h = Math.floor(total / 3600);
@@ -83,7 +81,6 @@ function clock(ms: number): string {
   return `${h > 0 ? `${h}:` : ""}${String(m).padStart(h > 0 ? 2 : 1, "0")}:${String(s).padStart(2, "0")}`;
 }
 
-const fmt = (value: number, lang: "vi" | "en") => (lang === "vi" ? String(value).replace(".", ",") : String(value));
 
 export function ExamPage() {
   const lang = useLang();
@@ -109,7 +106,7 @@ export function ExamPage() {
 
   function finish(sitting: Sitting) {
     const paper = buildPaper(sitting.seed);
-    const score = scorePaper(paper, sitting.answers, topicName);
+    const score = scorePaper(paper, sitting.answers, thptTopicName);
     const finishedAt = Math.min(Date.now(), sitting.startedAt + LIMIT_MS);
     // Missed questions go into the review plan (kept for everyone; reviewing them is Premium).
     saveReview(addPaper(loadReview(), paper, sitting.answers, score.losses, Date.now()));
@@ -122,7 +119,7 @@ export function ExamPage() {
   }
 
   if (saved.active) {
-    return <SittingView sitting={saved.active} onChange={(answers) => saved.active && update({ ...saved, active: { ...saved.active, answers } })} onFinish={finish} />;
+    return <SittingView sitting={saved.active} onChange={(answers) => saved.active && update({ ...saved, active: { ...saved.active, answers } })} onFinish={finish} onStart={start} />;
   }
 
   return (
@@ -176,21 +173,84 @@ export function ExamPage() {
               {saved.history.map((row) => (
                 <tr key={row.at}>
                   <td>{new Date(row.at).toLocaleDateString(lang === "vi" ? "vi-VN" : "en-GB")}</td>
-                  <td><b>{fmt(row.total, lang)}</b></td>
-                  <td>{fmt(row.mcq, lang)}</td>
-                  <td>{fmt(row.tf, lang)}</td>
-                  <td>{fmt(row.short, lang)}</td>
+                  <td><b>{decimalComma(row.total, lang)}</b></td>
+                  <td>{decimalComma(row.mcq, lang)}</td>
+                  <td>{decimalComma(row.tf, lang)}</td>
+                  <td>{decimalComma(row.short, lang)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </section>
       ) : null}
+      {premium.kind === "active" && saved.history.length >= 2 ? <ScoreTrend history={saved.history} /> : null}
     </PageFrame>
   );
 }
 
-function SittingView({ sitting, onChange, onFinish }: { sitting: Sitting; onChange: (answers: Answers) => void; onFinish: (sitting: Sitting) => void }) {
+function ScoreTrend({ history }: { history: HistoryRow[] }) {
+  const lang = useLang();
+  const rows = [...history].sort((a, b) => a.at - b.at).slice(-10);
+  const first = rows[0]!;
+  const last = rows[rows.length - 1]!;
+  const left = 44;
+  const right = 536;
+  const top = 18;
+  const bottom = 164;
+  const points = rows.map((row, index) => ({
+    row,
+    x: left + (index / (rows.length - 1)) * (right - left),
+    y: top + ((10 - row.total) / 10) * (bottom - top),
+  }));
+  const line = points.map((point) => `${point.x},${point.y}`).join(" ");
+  const delta = last.total - first.total;
+  const deltaText = delta > 0
+    ? t(lang, `Tăng ${decimalComma(delta, lang)} điểm`, `Up ${decimalComma(delta, lang)} points`)
+    : delta < 0
+      ? t(lang, `Giảm ${decimalComma(Math.abs(delta), lang)} điểm`, `Down ${decimalComma(Math.abs(delta), lang)} points`)
+      : t(lang, "Không đổi", "No change");
+
+  return (
+    <section className="exam-trend" aria-labelledby="exam-trend-title">
+      <div className="exam-trend-heading">
+        <h2 id="exam-trend-title">{t(lang, "Tiến bộ qua các lần thi", "Score progress")}</h2>
+        <p>{t(lang, `Điểm tổng · ${rows.length} đề gần nhất`, `Total score · last ${rows.length} papers`)} — <b>{deltaText}</b></p>
+      </div>
+      <svg
+        viewBox="0 0 560 194"
+        role="img"
+        aria-label={t(
+          lang,
+          `Biểu đồ điểm tổng qua ${rows.length} đề, từ ${decimalComma(first.total, lang)} đến ${decimalComma(last.total, lang)} trên 10.`,
+          `Total scores across ${rows.length} papers, from ${decimalComma(first.total, lang)} to ${decimalComma(last.total, lang)} out of 10.`,
+        )}
+      >
+        {[0, 2, 4, 6, 8, 10].map((score) => {
+          const y = top + ((10 - score) / 10) * (bottom - top);
+          return (
+            <g key={score}>
+              <line x1={left} y1={y} x2={right} y2={y} className="exam-trend-grid" />
+              <text x={left - 10} y={y + 4} textAnchor="end" className="exam-trend-label">{score}</text>
+            </g>
+          );
+        })}
+        <polyline points={line} className="exam-trend-line" />
+        {points.map(({ row, x, y }, index) => (
+          <g key={row.at} data-score-point={row.total}>
+            <circle cx={x} cy={y} r="5" className="exam-trend-point" />
+            {index === 0 || index === points.length - 1 || index % 2 === 0 ? (
+              <text x={x} y={bottom + 20} textAnchor="middle" className="exam-trend-label exam-trend-date">
+                {new Date(row.at).toLocaleDateString(lang === "vi" ? "vi-VN" : "en-GB", { day: "numeric", month: "short" })}
+              </text>
+            ) : null}
+          </g>
+        ))}
+      </svg>
+    </section>
+  );
+}
+
+function SittingView({ sitting, onChange, onFinish, onStart }: { sitting: Sitting; onChange: (answers: Answers) => void; onFinish: (sitting: Sitting) => void; onStart: () => void }) {
   const lang = useLang();
   const paper = useMemo(() => buildPaper(sitting.seed), [sitting.seed]);
   const [now, setNow] = useState(() => Date.now());
@@ -207,6 +267,97 @@ function SittingView({ sitting, onChange, onFinish }: { sitting: Sitting; onChan
   const done = Object.keys(answers.mcq).length + paper.tf.reduce((n, _, qi) => n + [0, 1, 2, 3].filter((si) => `${qi}:${si}` in answers.tf).length, 0) + paper.short.filter((id) => (answers.short[id] ?? "").trim() !== "").length;
   const total = paper.mcq.length + paper.tf.length * 4 + paper.short.length;
 
+  const slots = useMemo<Slot[]>(
+    () => [
+      ...paper.mcq.map((id) => ({ kind: "mcq" as const, id })),
+      ...paper.tf.map((_, qi) => ({ kind: "tf" as const, qi })),
+      ...paper.short.map((id) => ({ kind: "short" as const, id })),
+    ],
+    [paper],
+  );
+  const [cursor, setCursor] = useState(0);
+  const cards = useRef(new Map<number, HTMLElement>());
+  const walked = useRef(false);
+
+  useEffect(() => {
+    if (!walked.current) return;
+    cards.current.get(cursor)?.scrollIntoView?.({ block: "center", behavior: "smooth" });
+  }, [cursor]);
+
+  useEffect(() => {
+    const walk = (step: number) => {
+      walked.current = true;
+      setCursor((at) => Math.min(slots.length - 1, Math.max(0, at + step)));
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      const target = event.target instanceof HTMLElement ? event.target : null;
+      const tag = target?.tagName ?? "";
+      const typing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || target?.isContentEditable === true;
+      if (event.key === "Enter") {
+        // Enter walks to the next question; on a button or a link it keeps its usual meaning.
+        if (typing) {
+          event.preventDefault();
+          (target as HTMLInputElement).blur();
+        } else if (tag === "BUTTON" || tag === "A") {
+          return;
+        } else {
+          event.preventDefault();
+        }
+        walk(1);
+        return;
+      }
+      if (typing) return;
+      if (event.key === "ArrowDown" || event.key === "ArrowRight" || event.key === "PageDown") {
+        event.preventDefault();
+        walk(1);
+        return;
+      }
+      if (event.key === "ArrowUp" || event.key === "ArrowLeft" || event.key === "PageUp") {
+        event.preventDefault();
+        walk(-1);
+        return;
+      }
+      if (event.key === "r" || event.key === "R") {
+        event.preventDefault();
+        onStart();
+        return;
+      }
+      if (event.key === "s" || event.key === "S") {
+        event.preventDefault();
+        onFinish(sitting);
+        return;
+      }
+      const slot = slots[cursor];
+      if (!slot) return;
+      const key = event.key.toLowerCase();
+      if (slot.kind === "mcq") {
+        const at = "1234".includes(key) ? Number(key) - 1 : "abcd".indexOf(key);
+        const question = thptById.get(slot.id);
+        if (at < 0 || !question || at >= question.choices.length) return;
+        event.preventDefault();
+        onChange({ ...answers, mcq: { ...answers.mcq, [slot.id]: at } });
+        return;
+      }
+      if (slot.kind === "tf" && (key === "t" || key === "f")) {
+        // T/F fill the statements of the current question in order, one press each.
+        const si = [0, 1, 2, 3].find((at) => !(`${slot.qi}:${at}` in answers.tf));
+        if (si === undefined) return;
+        event.preventDefault();
+        onChange({ ...answers, tf: { ...answers.tf, [`${slot.qi}:${si}`]: key === "t" } });
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [answers, cursor, onChange, onFinish, onStart, slots, sitting]);
+
+  function cardRef(index: number) {
+    return (node: HTMLElement | null) => {
+      if (node) cards.current.set(index, node);
+      else cards.current.delete(index);
+    };
+  }
+
   function submit() {
     if (done < total && !window.confirm(t(lang, `Còn ${total - done} ý chưa làm. Nộp bài?`, `${total - done} items are unanswered. Submit anyway?`))) return;
     onFinish(sitting);
@@ -219,6 +370,13 @@ function SittingView({ sitting, onChange, onFinish }: { sitting: Sitting; onChan
         <span>{t(lang, `Đã làm ${done}/${total}`, `Answered ${done}/${total}`)}</span>
         <button type="button" className="pay-btn" onClick={submit}>{t(lang, "Nộp bài", "Submit")}</button>
       </div>
+      <p className="exam-keys">
+        {t(
+          lang,
+          "Phím tắt: A–D hoặc 1–4 chọn đáp án · T/F cho Đúng/Sai · ↑ ↓ chuyển câu · Enter sang câu tiếp · R đề mới · S nộp bài.",
+          "Keys: A–D or 1–4 to answer · T/F for true/false · ↑ ↓ move between questions · Enter for the next question · R new paper · S submit.",
+        )}
+      </p>
 
       <section className="exam-part" aria-labelledby="part1">
         <h2 id="part1">{t(lang, "Phần I. Trắc nghiệm nhiều lựa chọn", "Part I. Multiple choice")}</h2>
@@ -226,7 +384,7 @@ function SittingView({ sitting, onChange, onFinish }: { sitting: Sitting; onChan
           const question = thptById.get(id);
           if (!question) return null;
           return (
-            <article key={id} className="exam-q">
+            <article key={id} ref={cardRef(index)} className={`exam-q${cursor === index ? " is-current" : ""}`} aria-current={cursor === index ? "true" : undefined} onFocusCapture={() => setCursor(index)}>
               <h3><span className="exam-no">{t(lang, `Câu ${index + 1}.`, `Q${index + 1}.`)}</span> <MathText text={question.prompt} /></h3>
               <div className="choices" role="group" aria-label={t(lang, `Câu ${index + 1}`, `Question ${index + 1}`)}>
                 {question.choices.map((choice, at) => (
@@ -243,25 +401,28 @@ function SittingView({ sitting, onChange, onFinish }: { sitting: Sitting; onChan
 
       <section className="exam-part" aria-labelledby="part2">
         <h2 id="part2">{t(lang, "Phần II. Đúng/Sai", "Part II. True/false")}</h2>
-        {paper.tf.map((question, qi) => (
-          <article key={question.id} className="exam-q">
-            <h3><span className="exam-no">{t(lang, `Câu ${qi + 1}.`, `Q${qi + 1}.`)}</span> <MathText text={lang === "en" ? question.contextEn : question.contextVi} /></h3>
-            <ol className="exam-tf" type="a">
-              {question.statements.map((statement, si) => {
-                const key = `${qi}:${si}`;
-                return (
-                  <li key={si}>
-                    <span className="exam-tf-text"><MathText text={lang === "en" ? statement.en : statement.vi} /></span>
-                    <span className="exam-tf-pick" role="group" aria-label={t(lang, `Ý ${"abcd"[si]}`, `Statement ${"abcd"[si]}`)}>
-                      <button type="button" className="text-btn" aria-pressed={answers.tf[key] === true} onClick={() => onChange({ ...answers, tf: { ...answers.tf, [key]: true } })}>{t(lang, "Đúng", "True")}</button>
-                      <button type="button" className="text-btn" aria-pressed={answers.tf[key] === false} onClick={() => onChange({ ...answers, tf: { ...answers.tf, [key]: false } })}>{t(lang, "Sai", "False")}</button>
-                    </span>
-                  </li>
-                );
-              })}
-            </ol>
-          </article>
-        ))}
+        {paper.tf.map((question, qi) => {
+          const at = paper.mcq.length + qi;
+          return (
+            <article key={question.id} ref={cardRef(at)} className={`exam-q${cursor === at ? " is-current" : ""}`} aria-current={cursor === at ? "true" : undefined} onFocusCapture={() => setCursor(at)}>
+              <h3><span className="exam-no">{t(lang, `Câu ${qi + 1}.`, `Q${qi + 1}.`)}</span> <MathText text={lang === "en" ? question.contextEn : question.contextVi} /></h3>
+              <ol className="exam-tf" type="a">
+                {question.statements.map((statement, si) => {
+                  const key = `${qi}:${si}`;
+                  return (
+                    <li key={si}>
+                      <span className="exam-tf-text"><MathText text={lang === "en" ? statement.en : statement.vi} /></span>
+                      <span className="exam-tf-pick" role="group" aria-label={t(lang, `Ý ${"abcd"[si]}`, `Statement ${"abcd"[si]}`)}>
+                        <button type="button" className="text-btn" aria-pressed={answers.tf[key] === true} onClick={() => onChange({ ...answers, tf: { ...answers.tf, [key]: true } })}>{t(lang, "Đúng", "True")}</button>
+                        <button type="button" className="text-btn" aria-pressed={answers.tf[key] === false} onClick={() => onChange({ ...answers, tf: { ...answers.tf, [key]: false } })}>{t(lang, "Sai", "False")}</button>
+                      </span>
+                    </li>
+                  );
+                })}
+              </ol>
+            </article>
+          );
+        })}
       </section>
 
       <section className="exam-part" aria-labelledby="part3">
@@ -269,8 +430,9 @@ function SittingView({ sitting, onChange, onFinish }: { sitting: Sitting; onChan
         {paper.short.map((id, index) => {
           const question = thptById.get(id);
           if (!question) return null;
+          const at = paper.mcq.length + paper.tf.length + index;
           return (
-            <article key={id} className="exam-q">
+            <article key={id} ref={cardRef(at)} className={`exam-q${cursor === at ? " is-current" : ""}`} aria-current={cursor === at ? "true" : undefined} onFocusCapture={() => setCursor(at)}>
               <h3><span className="exam-no">{t(lang, `Câu ${index + 1}.`, `Q${index + 1}.`)}</span> <MathText text={question.prompt} /></h3>
               <label className="exam-short">
                 <span>{t(lang, "Đáp số", "Answer")}</span>
@@ -294,7 +456,8 @@ function SittingView({ sitting, onChange, onFinish }: { sitting: Sitting; onChan
 /** Pointer from the result to the mistake review plan, with how many questions wait there today. */
 function ReviewLink() {
   const lang = useLang();
-  const plan = useMemo(() => schedule(loadReview(), Date.now()), []);
+  const [today] = useState(() => Date.now());
+  const plan = useMemo(() => schedule(loadReview(), today), [today]);
   if (plan.total === 0) return null;
   return (
     <p className="exam-2025">
@@ -308,17 +471,17 @@ function Result({ finished }: { finished: Finished }) {
   const lang = useLang();
   const premium = usePremium();
   const paper: Paper = useMemo(() => buildPaper(finished.seed), [finished.seed]);
-  const score: PaperScore = useMemo(() => scorePaper(paper, finished.answers, topicName), [paper, finished.answers]);
+  const score: PaperScore = useMemo(() => scorePaper(paper, finished.answers, thptTopicName), [paper, finished.answers]);
   const { answers } = finished;
   const parent = useParentMode();
   const locked = <p className="exam-locked">{t(lang, "Chế độ phụ huynh: lời giải chỉ mở ở câu con đã làm.", "Parent mode: solutions open only for questions you attempted.")}</p>;
   const minutes = Math.round((finished.finishedAt - finished.startedAt) / 60000);
   return (
     <section className="exam-result" aria-labelledby="exam-score">
-      <h2 id="exam-score">{t(lang, `Điểm lần gần nhất: ${fmt(score.total, lang)}/10`, `Last score: ${fmt(score.total, lang)}/10`)}</h2>
+      <h2 id="exam-score">{t(lang, `Điểm lần gần nhất: ${decimalComma(score.total, lang)}/10`, `Last score: ${decimalComma(score.total, lang)}/10`)}</h2>
       <p>
         {t(lang,
-          `Phần I ${fmt(score.mcq, lang)}/3 (${score.mcqRight}/12 câu) · Phần II ${fmt(score.tf, lang)}/4 (${score.tfStatementsRight}/16 ý) · Phần III ${fmt(score.short, lang)}/3 (${score.shortRight}/6 câu) · ${minutes} phút`,
+          `Phần I ${decimalComma(score.mcq, lang)}/3 (${score.mcqRight}/12 câu) · Phần II ${decimalComma(score.tf, lang)}/4 (${score.tfStatementsRight}/16 ý) · Phần III ${decimalComma(score.short, lang)}/3 (${score.shortRight}/6 câu) · ${minutes} phút`,
           `Part I ${score.mcq}/3 (${score.mcqRight}/12) · Part II ${score.tf}/4 (${score.tfStatementsRight}/16 statements) · Part III ${score.short}/3 (${score.shortRight}/6) · ${minutes} min`)}
       </p>
       {score.losses.length > 0 ? (
@@ -326,7 +489,7 @@ function Result({ finished }: { finished: Finished }) {
           <h3>{t(lang, "Mất điểm nhiều nhất ở", "Most points lost in")}</h3>
           <ul className="exam-losses">
             {score.losses.slice(0, 5).map((loss) => (
-              <li key={loss.topic}>{lang === "en" ? loss.en : loss.vi}: −{fmt(loss.lost, lang)}</li>
+              <li key={loss.topic}>{lang === "en" ? loss.en : loss.vi}: −{decimalComma(loss.lost, lang)}</li>
             ))}
           </ul>
         </>
@@ -388,7 +551,7 @@ function Result({ finished }: { finished: Finished }) {
             <article key={id} className={`exam-q ${right ? "is-right" : "is-wrong"}`}>
               <h4>{right ? "✓" : "✗"} {t(lang, `Câu ${index + 1}.`, `Q${index + 1}.`)} <MathText text={question.prompt} /></h4>
               <p>
-                {t(lang, "Đáp số: ", "Answer: ")}<b>{fmt(shortValue(question) ?? 0, lang)}</b>
+                {t(lang, "Đáp số: ", "Answer: ")}<b>{decimalComma(shortValue(question) ?? 0, lang)}</b>
                 {" · "}{typed.trim() ? t(lang, `Bạn ghi ${typed.trim()}`, `You wrote ${typed.trim()}`) : t(lang, "Bỏ trống", "Left blank")}
               </p>
               {parent && !typed.trim() ? locked : <ol>{question.steps.map((step) => <li key={step}><MathText text={step} /></li>)}</ol>}

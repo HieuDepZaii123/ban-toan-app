@@ -1,5 +1,5 @@
 /**
- * Ngân hàng luyện THPT lớp 10–12, độc lập với luyện nhanh lớp 1–9.
+ * Ngân hàng luyện THPT lớp 10-12, dùng chung ngân hàng sinh câu hỏi với luyện nhanh lớp 10-12.
  * 15 mẫu mỗi lớp × 10 câu = 150 câu mỗi lớp, mỗi câu thuộc một chủ đề theo chương.
  */
 import type { GradeQuestion } from "../grades/practiceBank.ts";
@@ -8,7 +8,7 @@ import { generatePractice, templateKeyOf, thptTopics } from "../grades/practiceG
 export const THPT_GRADES = [10, 11, 12] as const;
 
 export type ThptQuestion = GradeQuestion & { topic: string };
-export type ThptTopic = (typeof thptTopics)[number];
+type ThptTopic = (typeof thptTopics)[number];
 
 export { thptTopics };
 

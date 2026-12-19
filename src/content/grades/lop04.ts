@@ -1,174 +1,967 @@
+// Generated from content-rust/src/library. Run npm run content:generate.
 import type { GradeBook } from "./types.ts";
-import { bai, buoc, chuong, luyen, vd } from "./types.ts";
-
-const R = String.raw;
 
 export const lop04: GradeBook = {
-  grade: 4,
-  band: "tieu-hoc",
-  title: "Số đến lớp triệu, phân số, góc, đường thẳng và biểu đồ cột.",
-  chapters: [
-    chuong("lop-trieu", "Số đến lớp triệu", [
-      bai(
-        "doc-trieu",
-        "Đọc số có lớp triệu",
-        R`Lớp triệu gồm hàng trăm triệu, chục triệu và triệu. Số $2\,345\,678$ có $2$ ở lớp triệu.`,
-        [vd(
-          R`Viết số gồm $2$ triệu, $345$ nghìn và $678$ đơn vị.`,
-          [
-            buoc(R`Hai triệu là $2\,000\,000$, ba trăm bốn mươi lăm nghìn là $345\,000$.`, "Lớp triệu đứng trước lớp nghìn. Mỗi lớp có ba hàng."),
-            buoc(R`Cộng $2\,000\,000+345\,000+678=2\,345\,678$.`, "Ghép lớp triệu, lớp nghìn và lớp đơn vị."),
+  "grade": 4,
+  "band": "tieu-hoc",
+  "title": "Số đến lớp triệu, phân số, góc, đường thẳng và biểu đồ cột.",
+  "titleEn": "Numbers into the millions, fractions, angles, lines and bar charts.",
+  "chapters": [
+    {
+      "id": "lop-trieu",
+      "title": "Số đến lớp triệu",
+      "lessons": [
+        {
+          "id": "doc-trieu",
+          "title": "Đọc số có lớp triệu",
+          "summary": "Lớp triệu gồm hàng trăm triệu, chục triệu và triệu. Số $2\\,345\\,678$ có $2$ ở lớp triệu.",
+          "examples": [
+            {
+              "prompt": "Viết số gồm $2$ triệu, $345$ nghìn và $678$ đơn vị.",
+              "steps": [
+                {
+                  "claim": "Hai triệu là $2\\,000\\,000$, ba trăm bốn mươi lăm nghìn là $345\\,000$.",
+                  "why": "Lớp triệu đứng trước lớp nghìn. Mỗi lớp có ba hàng."
+                },
+                {
+                  "claim": "Cộng $2\\,000\\,000+345\\,000+678=2\\,345\\,678$.",
+                  "why": "Ghép lớp triệu, lớp nghìn và lớp đơn vị."
+                }
+              ],
+              "ket": "Số cần viết là $2\\,345\\,678$.",
+              "checks": [
+                {
+                  "expr": "2*1000000+345*1000+678",
+                  "expect": "2345678"
+                }
+              ]
+            }
           ],
-          R`Số cần viết là $2\,345\,678$.`,
-          [{ expr: "2*1000000+345*1000+678", expect: "2345678" }],
-        )],
-        [
-          luyen(R`Bốn triệu bằng bao nhiêu?`, R`Bốn triệu bằng $4\,000\,000$.`, [{ expr: "4*1000000", expect: "4000000" }], "Mỗi triệu là $1\\,000\\,000$. Bốn lần số đó nằm trong lớp triệu."),
-          luyen(R`Số nào lớn hơn, $3\,000\,000$ hay $999\,999$?`, R`Số $3\,000\,000$ lớn hơn.`, [{ expr: "3000000-999999", expect: "2000001" }], "Số có lớp triệu lớn hơn số chỉ tới lớp nghìn."),
-          luyen(R`Tính $1\,000\,000+20\,000$.`, R`Tổng bằng $1\,020\,000$.`, [{ expr: "1000000+20000", expect: "1020000" }], "Một triệu thêm hai mươi nghìn. Hàng triệu vẫn là $1$."),
-        ],
-      ),
-      bai(
-        "so-sanh-trieu",
-        "So sánh số trong phạm vi lớp triệu",
-        R`So sánh từ lớp triệu sang lớp nghìn, rồi đến lớp đơn vị. Lớp đầu tiên khác nhau quyết định số nào lớn hơn.`,
-        [vd(
-          R`So sánh $2\,450\,000$ và $2\,399\,000$.`,
-          [
-            buoc(R`Cả hai số có $2$ triệu.`, "Lớp triệu bằng nhau thì xét tiếp lớp nghìn."),
-            buoc(R`Lớp nghìn của số thứ nhất là $450$, của số thứ hai là $399$, nên số thứ nhất lớn hơn.`, "Hàng trăm nghìn $4$ lớn hơn hàng trăm nghìn $3$."),
+          "drills": [
+            {
+              "prompt": "Bốn triệu bằng bao nhiêu?",
+              "answer": "Bốn triệu bằng $4\\,000\\,000$.",
+              "checks": [
+                {
+                  "expr": "4*1000000",
+                  "expect": "4000000"
+                }
+              ],
+              "why": "Mỗi triệu là $1\\,000\\,000$. Bốn lần số đó nằm trong lớp triệu."
+            },
+            {
+              "prompt": "Số nào lớn hơn, $3\\,000\\,000$ hay $999\\,999$?",
+              "answer": "Số $3\\,000\\,000$ lớn hơn.",
+              "checks": [
+                {
+                  "expr": "3000000-999999",
+                  "expect": "2000001"
+                }
+              ],
+              "why": "Số có lớp triệu lớn hơn số chỉ tới lớp nghìn."
+            },
+            {
+              "prompt": "Tính $1\\,000\\,000+20\\,000$.",
+              "answer": "Tổng bằng $1\\,020\\,000$.",
+              "checks": [
+                {
+                  "expr": "1000000+20000",
+                  "expect": "1020000"
+                }
+              ],
+              "why": "Một triệu thêm hai mươi nghìn. Hàng triệu vẫn là $1$."
+            }
           ],
-          R`Số $2\,450\,000$ lớn hơn số $2\,399\,000$.`,
-          [{ expr: "2450000-2399000", expect: "51000" }],
-        )],
-        [
-          luyen(R`Số nào lớn hơn, $5\,000\,000$ hay $4\,999\,999$?`, R`Số $5\,000\,000$ lớn hơn.`, [{ expr: "5000000-4999999", expect: "1" }], "Năm triệu đứng ngay sau $4\\,999\\,999$, nên lớn hơn đúng $1$."),
-          luyen(R`So sánh $1\,200\,000$ và $1\,200\,500$.`, R`Số $1\,200\,500$ lớn hơn.`, [{ expr: "1200500-1200000", expect: "500" }], "Hai lớp triệu và lớp nghìn giống nhau. Lớp đơn vị $500$ lớn hơn $0$."),
-          luyen(R`Sắp $30\,000$ và $3\,000\,000$. Số nhỏ hơn là số nào?`, R`Số nhỏ hơn là $30\,000$.`, [{ expr: "3000000/30000", expect: "100" }], "Ba mươi nghìn thuộc lớp nghìn. Ba triệu thuộc lớp triệu và lớn hơn đúng một trăm lần."),
-        ],
-      ),
-    ]),
-    chuong("phan-so", "Phân số", [
-      bai(
-        "phan-bang",
-        "Phân số bằng nhau",
-        R`Hai phân số bằng nhau khi nhân tử và mẫu của phân số này với cùng một số khác $0$ thì được phân số kia.`,
-        [vd(
-          R`Chứng tỏ $\frac{1}{2}=\frac{2}{4}$.`,
-          [
-            buoc(R`Nhân tử và mẫu của $\frac{1}{2}$ với $2$.`, "Nhân tử và mẫu với cùng một số khác $0$ thì giá trị phân số không đổi."),
-            buoc(R`Được $\frac{2}{4}$, nên hai phân số bằng nhau.`, "Hiệu hai phân số bằng $0$ khi chúng biểu diễn cùng một số."),
+          "titleEn": "Reading numbers in the millions",
+          "figure": undefined,
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "so-sanh-trieu",
+          "title": "So sánh số trong phạm vi lớp triệu",
+          "summary": "So sánh từ lớp triệu sang lớp nghìn, rồi đến lớp đơn vị. Lớp đầu tiên khác nhau quyết định số nào lớn hơn.",
+          "examples": [
+            {
+              "prompt": "So sánh $2\\,450\\,000$ và $2\\,399\\,000$.",
+              "steps": [
+                {
+                  "claim": "Cả hai số có $2$ triệu.",
+                  "why": "Lớp triệu bằng nhau thì xét tiếp lớp nghìn."
+                },
+                {
+                  "claim": "Lớp nghìn của số thứ nhất là $450$, của số thứ hai là $399$, nên số thứ nhất lớn hơn.",
+                  "why": "Hàng trăm nghìn $4$ lớn hơn hàng trăm nghìn $3$."
+                }
+              ],
+              "ket": "Số $2\\,450\\,000$ lớn hơn số $2\\,399\\,000$.",
+              "checks": [
+                {
+                  "expr": "2450000-2399000",
+                  "expect": "51000"
+                }
+              ]
+            }
           ],
-          R`Hai phân số bằng nhau.`,
-          [{ expr: "Rational(1,2)-Rational(2,4)", expect: "0" }],
-        )],
-        [
-          luyen(R`Phân số $\frac{1}{3}$ có bằng $\frac{2}{6}$ không?`, R`Có, hai phân số bằng nhau.`, [{ expr: "Rational(1,3)-Rational(2,6)", expect: "0" }], "Nhân tử và mẫu của phân số thứ nhất với $2$ được phân số thứ hai."),
-          luyen(R`Rút gọn $\frac{4}{10}$.`, R`Phân số tối giản là $\frac{2}{5}$.`, [{ expr: "Rational(4,10)", expect: "Rational(2,5)" }], "Chia tử và mẫu cho ước chung $2$. Giá trị phân số không đổi."),
-          luyen(R`Hai phân số $\frac{3}{5}$ và $\frac{6}{10}$ có bằng nhau không?`, R`Có.`, [{ expr: "Rational(3,5)-Rational(6,10)", expect: "0" }], "Nhân tử và mẫu của $\\frac{3}{5}$ với $2$ được $\\frac{6}{10}$."),
-        ],
-      ),
-      bai(
-        "so-sanh-phan-4",
-        "So sánh và chia phân số",
-        R`Hai phân số dương cùng mẫu thì phân số có tử lớn hơn là phân số lớn hơn. Chia cho một phân số khác $0$ là nhân với phân số đảo.`,
-        [vd(
-          R`So sánh $\frac{3}{7}$ với $\frac{5}{7}$, rồi tính $\frac{3}{4}:\frac{1}{2}$.`,
-          [
-            buoc(R`Cùng mẫu $7$ và $3<5$, nên $\frac{3}{7}<\frac{5}{7}$.`, "Mẫu dương và bằng nhau thì chỉ so sánh tử."),
-            buoc(R`Phép chia bằng $\frac{3}{4}\times\frac{2}{1}=\frac{3}{2}$.`, "Phân số đảo của $\\frac{1}{2}$ là $\\frac{2}{1}$. Nhân tử với tử và mẫu với mẫu."),
+          "drills": [
+            {
+              "prompt": "Số nào lớn hơn, $5\\,000\\,000$ hay $4\\,999\\,999$?",
+              "answer": "Số $5\\,000\\,000$ lớn hơn.",
+              "checks": [
+                {
+                  "expr": "5000000-4999999",
+                  "expect": "1"
+                }
+              ],
+              "why": "Năm triệu đứng ngay sau $4\\,999\\,999$, nên lớn hơn đúng $1$."
+            },
+            {
+              "prompt": "So sánh $1\\,200\\,000$ và $1\\,200\\,500$.",
+              "answer": "Số $1\\,200\\,500$ lớn hơn.",
+              "checks": [
+                {
+                  "expr": "1200500-1200000",
+                  "expect": "500"
+                }
+              ],
+              "why": "Hai lớp triệu và lớp nghìn giống nhau. Lớp đơn vị $500$ lớn hơn $0$."
+            },
+            {
+              "prompt": "Sắp $30\\,000$ và $3\\,000\\,000$. Số nhỏ hơn là số nào?",
+              "answer": "Số nhỏ hơn là $30\\,000$.",
+              "checks": [
+                {
+                  "expr": "3000000/30000",
+                  "expect": "100"
+                }
+              ],
+              "why": "Ba mươi nghìn thuộc lớp nghìn. Ba triệu thuộc lớp triệu và lớn hơn đúng một trăm lần."
+            }
           ],
-          R`Phân số $\frac{3}{7}$ bé hơn $\frac{5}{7}$, và thương bằng $\frac{3}{2}$.`,
-          [{ expr: "Rational(5,7)-Rational(3,7)", expect: "Rational(2,7)" }, { expr: "Rational(3,4)/Rational(1,2)", expect: "Rational(3,2)" }],
-        )],
-        [
-          luyen(R`So sánh $\frac{1}{2}$ và $\frac{1}{3}$.`, R`Phân số $\frac{1}{2}$ lớn hơn.`, [{ expr: "Rational(1,2)-Rational(1,3)", expect: "Rational(1,6)" }], "Quy đồng mẫu $6$ được $\\frac{3}{6}$ và $\\frac{2}{6}$. Tử lớn hơn thì phân số lớn hơn."),
-          luyen(R`Tính $\frac{2}{3}:\frac{4}{5}$.`, R`Thương bằng $\frac{5}{6}$.`, [{ expr: "Rational(2,3)/Rational(4,5)", expect: "Rational(5,6)" }], "Nhân $\\frac{2}{3}$ với phân số đảo $\\frac{5}{4}$, rồi rút gọn."),
-          luyen(R`Tính $\frac{2}{8}+\frac{1}{8}$.`, R`Tổng bằng $\frac{3}{8}$.`, [{ expr: "Rational(2,8)+Rational(1,8)", expect: "Rational(3,8)" }], "Cùng mẫu thì cộng tử và giữ mẫu. Đây là phép cộng, không phải phép nhân."),
-        ],
-      ),
-    ]),
-    chuong("goc-duong", "Góc và hai đường thẳng", [
-      bai(
-        "goc-4",
-        "Góc nhọn, góc tù, góc bẹt và đo góc",
-        R`Góc nhọn nhỏ hơn $90^\circ$. Góc vuông bằng $90^\circ$. Góc tù lớn hơn $90^\circ$ và nhỏ hơn $180^\circ$. Góc bẹt bằng $180^\circ$. Đơn vị đo góc là độ.`,
-        [vd(
-          R`Góc $40^\circ$ và góc $120^\circ$ là góc gì?`,
-          [
-            buoc(R`Góc $40^\circ$ nhỏ hơn $90^\circ$, nên là góc nhọn.`, "So sánh số đo với góc vuông."),
-            buoc(R`Góc $120^\circ$ lớn hơn $90^\circ$ và nhỏ hơn $180^\circ$, nên là góc tù.`, "Góc chưa tới góc bẹt thì chưa thành một góc bẹt."),
+          "titleEn": "Comparing numbers in the millions",
+          "figure": undefined,
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        }
+      ],
+      "titleEn": "Numbers into the millions"
+    },
+    {
+      "id": "phan-so",
+      "title": "Phân số",
+      "lessons": [
+        {
+          "id": "phan-bang",
+          "title": "Phân số bằng nhau",
+          "summary": "Hai phân số bằng nhau khi nhân tử và mẫu của phân số này với cùng một số khác $0$ thì được phân số kia.",
+          "examples": [
+            {
+              "prompt": "Chứng tỏ $\\frac{1}{2}=\\frac{2}{4}$.",
+              "steps": [
+                {
+                  "claim": "Nhân tử và mẫu của $\\frac{1}{2}$ với $2$.",
+                  "why": "Nhân tử và mẫu với cùng một số khác $0$ thì giá trị phân số không đổi."
+                },
+                {
+                  "claim": "Được $\\frac{2}{4}$, nên hai phân số bằng nhau.",
+                  "why": "Hiệu hai phân số bằng $0$ khi chúng biểu diễn cùng một số."
+                }
+              ],
+              "ket": "Hai phân số bằng nhau.",
+              "checks": [
+                {
+                  "expr": "Rational(1,2)-Rational(2,4)",
+                  "expect": "0"
+                }
+              ]
+            }
           ],
-          R`Góc $40^\circ$ là góc nhọn và góc $120^\circ$ là góc tù.`,
-          [{ expr: "90-40", expect: "50" }, { expr: "120-90", expect: "30" }],
-        )],
-        [
-          luyen(R`Góc bẹt bằng bao nhiêu độ?`, R`Góc bẹt bằng $180^\circ$.`, [{ expr: "90+90", expect: "180" }], "Hai góc vuông kề nhau trên một đường thẳng tạo thành góc bẹt."),
-          luyen(R`Góc $180^\circ$ là góc gì?`, R`Đó là góc bẹt.`, [{ expr: "180-90", expect: "90" }], "Số đo $180$ lớn hơn góc vuông đúng $90$ độ và đúng bằng góc bẹt."),
-          luyen(R`Dùng thước đo góc, một góc vuông là bao nhiêu độ?`, R`Góc vuông là $90^\circ$.`, [{ expr: "180/2", expect: "90" }], "Góc vuông là nửa góc bẹt. Thước đo góc ghi vạch $90$ tại góc này."),
-        ],
-        { figure: "angle" },
-      ),
-      bai(
-        "vuong-song",
-        "Hai đường thẳng vuông góc và song song",
-        R`Hai đường thẳng vuông góc cắt nhau tạo góc $90^\circ$. Hai đường thẳng song song không cắt nhau. Hình bình hành có hai cặp cạnh đối song song và bằng nhau. Bài này tính chu vi từ các cạnh đối, không tính diện tích.`,
-        [vd(
-          R`Hình bình hành có hai cạnh kề dài $6$ xentimét và $4$ xentimét. Chu vi bằng bao nhiêu?`,
-          [
-            buoc(R`Cạnh đối của cạnh $6$ cũng dài $6$, cạnh đối của cạnh $4$ cũng dài $4$.`, "Hình bình hành có các cặp cạnh đối bằng nhau và song song."),
-            buoc(R`Chu vi bằng $(6+4)\times 2=20$ xentimét.`, "Đi một vòng qua hai cặp cạnh. Không dùng công thức diện tích."),
+          "drills": [
+            {
+              "prompt": "Phân số $\\frac{1}{3}$ có bằng $\\frac{2}{6}$ không?",
+              "answer": "Có, hai phân số bằng nhau.",
+              "checks": [
+                {
+                  "expr": "Rational(1,3)-Rational(2,6)",
+                  "expect": "0"
+                }
+              ],
+              "why": "Nhân tử và mẫu của phân số thứ nhất với $2$ được phân số thứ hai."
+            },
+            {
+              "prompt": "Rút gọn $\\frac{4}{10}$.",
+              "answer": "Phân số tối giản là $\\frac{2}{5}$.",
+              "checks": [
+                {
+                  "expr": "Rational(4,10)",
+                  "expect": "Rational(2,5)"
+                }
+              ],
+              "why": "Chia tử và mẫu cho ước chung $2$. Giá trị phân số không đổi.",
+              "ask": {
+                "kind": "reducedFraction",
+                "numerator": 2,
+                "denominator": 5
+              }
+            },
+            {
+              "prompt": "Hai phân số $\\frac{3}{5}$ và $\\frac{6}{10}$ có bằng nhau không?",
+              "answer": "Có.",
+              "checks": [
+                {
+                  "expr": "Rational(3,5)-Rational(6,10)",
+                  "expect": "0"
+                }
+              ],
+              "why": "Nhân tử và mẫu của $\\frac{3}{5}$ với $2$ được $\\frac{6}{10}$."
+            }
           ],
-          R`Chu vi bằng $20$ xentimét.`,
-          [{ expr: "(6+4)*2", expect: "20" }],
-        )],
-        [
-          luyen(R`Hai đường thẳng vuông góc tạo góc bao nhiêu độ?`, R`Góc đó bằng $90^\circ$.`, [{ expr: "180/2", expect: "90" }], "Góc vuông là nửa góc bẹt. Êke dùng để vẽ góc này."),
-          luyen(R`Hình bình hành cạnh $5$ và $3$ có chu vi bằng bao nhiêu?`, R`Chu vi bằng $16$.`, [{ expr: "(5+3)*2", expect: "16" }], "Hai cặp cạnh đối bằng nhau. Chu vi là hai lần tổng hai cạnh kề."),
-          luyen(R`Một đường thẳng vuông góc với cả hai đường song song. Tổng hai góc vuông đó bằng bao nhiêu độ?`, R`Tổng bằng $180^\circ$, vì mỗi góc là $90^\circ$.`, [{ expr: "90+90", expect: "180" }], "Đường vuông góc với một trong hai đường song song thì vuông góc với đường còn lại. Hai góc vuông cộng thành góc bẹt."),
-        ],
-      ),
-    ]),
-    chuong("thong-ke-4", "Trung bình cộng và biểu đồ cột", [
-      bai(
-        "trung-binh-4",
-        "Trung bình cộng",
-        R`Trung bình cộng của vài số là tổng các số đó chia cho số các số. Mỗi số được cộng một lần.`,
-        [vd(
-          R`Điểm bốn bài là $6, 7, 7, 8$. Trung bình cộng bằng bao nhiêu?`,
-          [
-            buoc(R`Tổng bằng $6+7+7+8=28$.`, "Hai bài điểm $7$ đều được cộng."),
-            buoc(R`Trung bình bằng $28:4=7$.`, "Chia tổng cho bốn bài, không chia cho số điểm khác nhau."),
+          "titleEn": "Equivalent fractions",
+          "figure": undefined,
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "so-sanh-phan-4",
+          "title": "So sánh và chia phân số",
+          "summary": "Hai phân số dương cùng mẫu thì phân số có tử lớn hơn là phân số lớn hơn. Chia cho một phân số khác $0$ là nhân với phân số đảo.",
+          "examples": [
+            {
+              "prompt": "So sánh $\\frac{3}{7}$ với $\\frac{5}{7}$, rồi tính $\\frac{3}{4}:\\frac{1}{2}$.",
+              "steps": [
+                {
+                  "claim": "Cùng mẫu $7$ và $3<5$, nên $\\frac{3}{7}<\\frac{5}{7}$.",
+                  "why": "Mẫu dương và bằng nhau thì chỉ so sánh tử."
+                },
+                {
+                  "claim": "Phép chia bằng $\\frac{3}{4}\\times\\frac{2}{1}=\\frac{3}{2}$.",
+                  "why": "Phân số đảo của $\\frac{1}{2}$ là $\\frac{2}{1}$. Nhân tử với tử và mẫu với mẫu."
+                }
+              ],
+              "ket": "Phân số $\\frac{3}{7}$ bé hơn $\\frac{5}{7}$, và thương bằng $\\frac{3}{2}$.",
+              "checks": [
+                {
+                  "expr": "Rational(5,7)-Rational(3,7)",
+                  "expect": "Rational(2,7)"
+                },
+                {
+                  "expr": "Rational(3,4)/Rational(1,2)",
+                  "expect": "Rational(3,2)"
+                }
+              ]
+            }
           ],
-          R`Trung bình cộng bằng $7$.`,
-          [{ expr: "Rational(6+7+7+8,4)", expect: "7" }],
-        )],
-        [
-          luyen(R`Trung bình cộng của $4, 6, 8$ bằng bao nhiêu?`, R`Trung bình bằng $6$.`, [{ expr: "Rational(4+6+8,3)", expect: "6" }], "Tổng ba số là $18$. Chia cho ba số được $6$."),
-          luyen(R`Ba số có tổng $15$. Trung bình cộng bằng bao nhiêu?`, R`Trung bình bằng $5$.`, [{ expr: "Rational(15,3)", expect: "5" }], "Chia tổng cho số các số. Ở đây có đúng ba số."),
-          luyen(R`Trung bình cộng của $2$ và $8$ bằng bao nhiêu?`, R`Trung bình bằng $5$.`, [{ expr: "Rational(2+8,2)", expect: "5" }], "Tổng hai số là $10$. Chia cho $2$ được $5$."),
-        ],
-      ),
-      bai(
-        "bieu-do-cot-4",
-        "Biểu đồ cột",
-        R`Trên biểu đồ cột, chiều cao mỗi cột là số liệu của nhóm đó. Cột cao nhất là nhóm có số liệu lớn nhất.`,
-        [vd(
-          R`Ba cột cao $2$, $5$ và $3$. Cột nào cao nhất, và tổng ba cột bằng bao nhiêu?`,
-          [
-            buoc(R`Cột cao nhất có độ cao $5$.`, "So sánh ba số liệu đọc trên biểu đồ."),
-            buoc(R`Tổng bằng $2+5+3=10$.`, "Cộng đủ ba cột khi cần cả nhóm số liệu."),
+          "drills": [
+            {
+              "prompt": "So sánh $\\frac{1}{2}$ và $\\frac{1}{3}$.",
+              "answer": "Phân số $\\frac{1}{2}$ lớn hơn.",
+              "checks": [
+                {
+                  "expr": "Rational(1,2)-Rational(1,3)",
+                  "expect": "Rational(1,6)"
+                }
+              ],
+              "why": "Quy đồng mẫu $6$ được $\\frac{3}{6}$ và $\\frac{2}{6}$. Tử lớn hơn thì phân số lớn hơn."
+            },
+            {
+              "prompt": "Tính $\\frac{2}{3}:\\frac{4}{5}$.",
+              "answer": "Thương bằng $\\frac{5}{6}$.",
+              "checks": [
+                {
+                  "expr": "Rational(2,3)/Rational(4,5)",
+                  "expect": "Rational(5,6)"
+                }
+              ],
+              "why": "Nhân $\\frac{2}{3}$ với phân số đảo $\\frac{5}{4}$, rồi rút gọn."
+            },
+            {
+              "prompt": "Tính $\\frac{2}{8}+\\frac{1}{8}$.",
+              "answer": "Tổng bằng $\\frac{3}{8}$.",
+              "checks": [
+                {
+                  "expr": "Rational(2,8)+Rational(1,8)",
+                  "expect": "Rational(3,8)"
+                }
+              ],
+              "why": "Cùng mẫu thì cộng tử và giữ mẫu. Đây là phép cộng, không phải phép nhân."
+            }
           ],
-          R`Cột cao nhất là cột $5$ và tổng bằng $10$.`,
-          [{ expr: "Max(2,5,3)", expect: "5" }, { expr: "2+5+3", expect: "10" }],
-        )],
-        [
-          luyen(R`Biểu đồ có các cột $4, 4, 1$. Có một cột cao nhất duy nhất không?`, R`Không. Hai cột cùng cao $4$.`, [{ expr: "Max(4,4,1)", expect: "4" }], "Giá trị lớn nhất xuất hiện hai lần, nên không có một cột cao nhất duy nhất."),
-          luyen(R`Cột $8$ cao hơn cột $3$ bao nhiêu đơn vị?`, R`Cao hơn $5$ đơn vị.`, [{ expr: "8-3", expect: "5" }], "Hiệu hai độ cao là phần cột này nhô hơn cột kia."),
-          luyen(R`Ba cột $1, 2, 3$ có tổng bằng bao nhiêu?`, R`Tổng bằng $6$.`, [{ expr: "1+2+3", expect: "6" }], "Cộng các số đọc được trên biểu đồ cột."),
-        ],
-        { figure: "bar" },
-      ),
-    ]),
-  ],
+          "titleEn": "Comparing and dividing fractions",
+          "figure": undefined,
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        }
+      ],
+      "titleEn": "Fractions"
+    },
+    {
+      "id": "goc-duong",
+      "title": "Góc và hai đường thẳng",
+      "lessons": [
+        {
+          "id": "goc-4",
+          "title": "Góc nhọn, góc tù, góc bẹt và đo góc",
+          "summary": "Góc nhọn nhỏ hơn $90^\\circ$. Góc vuông bằng $90^\\circ$. Góc tù lớn hơn $90^\\circ$ và nhỏ hơn $180^\\circ$. Góc bẹt bằng $180^\\circ$. Đơn vị đo góc là độ.",
+          "examples": [
+            {
+              "prompt": "Góc $40^\\circ$ và góc $120^\\circ$ là góc gì?",
+              "steps": [
+                {
+                  "claim": "Góc $40^\\circ$ nhỏ hơn $90^\\circ$, nên là góc nhọn.",
+                  "why": "So sánh số đo với góc vuông."
+                },
+                {
+                  "claim": "Góc $120^\\circ$ lớn hơn $90^\\circ$ và nhỏ hơn $180^\\circ$, nên là góc tù.",
+                  "why": "Góc chưa tới góc bẹt thì chưa thành một góc bẹt."
+                }
+              ],
+              "ket": "Góc $40^\\circ$ là góc nhọn và góc $120^\\circ$ là góc tù.",
+              "checks": [
+                {
+                  "expr": "90-40",
+                  "expect": "50"
+                },
+                {
+                  "expr": "120-90",
+                  "expect": "30"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Góc bẹt bằng bao nhiêu độ?",
+              "answer": "Góc bẹt bằng $180^\\circ$.",
+              "checks": [
+                {
+                  "expr": "90+90",
+                  "expect": "180"
+                }
+              ],
+              "why": "Hai góc vuông kề nhau trên một đường thẳng tạo thành góc bẹt."
+            },
+            {
+              "prompt": "Góc $180^\\circ$ là góc gì?",
+              "answer": "Đó là góc bẹt.",
+              "checks": [
+                {
+                  "expr": "180-90",
+                  "expect": "90"
+                }
+              ],
+              "why": "Số đo $180$ lớn hơn góc vuông đúng $90$ độ và đúng bằng góc bẹt."
+            },
+            {
+              "prompt": "Dùng thước đo góc, một góc vuông là bao nhiêu độ?",
+              "answer": "Góc vuông là $90^\\circ$.",
+              "checks": [
+                {
+                  "expr": "180/2",
+                  "expect": "90"
+                }
+              ],
+              "why": "Góc vuông là nửa góc bẹt. Thước đo góc ghi vạch $90$ tại góc này."
+            }
+          ],
+          "titleEn": "Acute, obtuse and straight angles; measuring angles",
+          "figure": "angle",
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "vuong-song",
+          "title": "Hai đường thẳng vuông góc và song song",
+          "summary": "Hai đường thẳng vuông góc cắt nhau tạo góc $90^\\circ$. Hai đường thẳng song song không cắt nhau. Hình bình hành có hai cặp cạnh đối song song và bằng nhau. Bài này tính chu vi từ các cạnh đối, không tính diện tích.",
+          "examples": [
+            {
+              "prompt": "Hình bình hành có hai cạnh kề dài $6$ xentimét và $4$ xentimét. Chu vi bằng bao nhiêu?",
+              "steps": [
+                {
+                  "claim": "Cạnh đối của cạnh $6$ cũng dài $6$, cạnh đối của cạnh $4$ cũng dài $4$.",
+                  "why": "Hình bình hành có các cặp cạnh đối bằng nhau và song song."
+                },
+                {
+                  "claim": "Chu vi bằng $(6+4)\\times 2=20$ xentimét.",
+                  "why": "Đi một vòng qua hai cặp cạnh. Không dùng công thức diện tích."
+                }
+              ],
+              "ket": "Chu vi bằng $20$ xentimét.",
+              "checks": [
+                {
+                  "expr": "(6+4)*2",
+                  "expect": "20"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Hai đường thẳng vuông góc tạo góc bao nhiêu độ?",
+              "answer": "Góc đó bằng $90^\\circ$.",
+              "checks": [
+                {
+                  "expr": "180/2",
+                  "expect": "90"
+                }
+              ],
+              "why": "Góc vuông là nửa góc bẹt. Êke dùng để vẽ góc này."
+            },
+            {
+              "prompt": "Hình bình hành cạnh $5$ và $3$ có chu vi bằng bao nhiêu?",
+              "answer": "Chu vi bằng $16$.",
+              "checks": [
+                {
+                  "expr": "(5+3)*2",
+                  "expect": "16"
+                }
+              ],
+              "why": "Hai cặp cạnh đối bằng nhau. Chu vi là hai lần tổng hai cạnh kề."
+            },
+            {
+              "prompt": "Một đường thẳng vuông góc với cả hai đường song song. Tổng hai góc vuông đó bằng bao nhiêu độ?",
+              "answer": "Tổng bằng $180^\\circ$, vì mỗi góc là $90^\\circ$.",
+              "checks": [
+                {
+                  "expr": "90+90",
+                  "expect": "180"
+                }
+              ],
+              "why": "Đường vuông góc với một trong hai đường song song thì vuông góc với đường còn lại. Hai góc vuông cộng thành góc bẹt."
+            }
+          ],
+          "titleEn": "Perpendicular and parallel lines",
+          "figure": "parallel-lines",
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        }
+      ],
+      "titleEn": "Angles and pairs of lines"
+    },
+    {
+      "id": "thong-ke-4",
+      "title": "Trung bình cộng và biểu đồ cột",
+      "lessons": [
+        {
+          "id": "trung-binh-4",
+          "title": "Trung bình cộng",
+          "summary": "Trung bình cộng của vài số là tổng các số đó chia cho số các số. Mỗi số được cộng một lần.",
+          "examples": [
+            {
+              "prompt": "Điểm bốn bài là $6, 7, 7, 8$. Trung bình cộng bằng bao nhiêu?",
+              "steps": [
+                {
+                  "claim": "Tổng bằng $6+7+7+8=28$.",
+                  "why": "Hai bài điểm $7$ đều được cộng."
+                },
+                {
+                  "claim": "Trung bình bằng $28:4=7$.",
+                  "why": "Chia tổng cho bốn bài, không chia cho số điểm khác nhau."
+                }
+              ],
+              "ket": "Trung bình cộng bằng $7$.",
+              "checks": [
+                {
+                  "expr": "Rational(6+7+7+8,4)",
+                  "expect": "7"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Trung bình cộng của $4, 6, 8$ bằng bao nhiêu?",
+              "answer": "Trung bình bằng $6$.",
+              "checks": [
+                {
+                  "expr": "Rational(4+6+8,3)",
+                  "expect": "6"
+                }
+              ],
+              "why": "Tổng ba số là $18$. Chia cho ba số được $6$."
+            },
+            {
+              "prompt": "Ba số có tổng $15$. Trung bình cộng bằng bao nhiêu?",
+              "answer": "Trung bình bằng $5$.",
+              "checks": [
+                {
+                  "expr": "Rational(15,3)",
+                  "expect": "5"
+                }
+              ],
+              "why": "Chia tổng cho số các số. Ở đây có đúng ba số."
+            },
+            {
+              "prompt": "Trung bình cộng của $2$ và $8$ bằng bao nhiêu?",
+              "answer": "Trung bình bằng $5$.",
+              "checks": [
+                {
+                  "expr": "Rational(2+8,2)",
+                  "expect": "5"
+                }
+              ],
+              "why": "Tổng hai số là $10$. Chia cho $2$ được $5$."
+            }
+          ],
+          "titleEn": "Finding the average",
+          "figure": "bar",
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "bieu-do-cot-4",
+          "title": "Biểu đồ cột",
+          "summary": "Trên biểu đồ cột, chiều cao mỗi cột là số liệu của nhóm đó. Cột cao nhất là nhóm có số liệu lớn nhất.",
+          "examples": [
+            {
+              "prompt": "Ba cột cao $2$, $5$ và $3$. Cột nào cao nhất, và tổng ba cột bằng bao nhiêu?",
+              "steps": [
+                {
+                  "claim": "Cột cao nhất có độ cao $5$.",
+                  "why": "So sánh ba số liệu đọc trên biểu đồ."
+                },
+                {
+                  "claim": "Tổng bằng $2+5+3=10$.",
+                  "why": "Cộng đủ ba cột khi cần cả nhóm số liệu."
+                }
+              ],
+              "ket": "Cột cao nhất là cột $5$ và tổng bằng $10$.",
+              "checks": [
+                {
+                  "expr": "Max(2,5,3)",
+                  "expect": "5"
+                },
+                {
+                  "expr": "2+5+3",
+                  "expect": "10"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Biểu đồ có các cột $4, 4, 1$. Có một cột cao nhất duy nhất không?",
+              "answer": "Không. Hai cột cùng cao $4$.",
+              "checks": [
+                {
+                  "expr": "Max(4,4,1)",
+                  "expect": "4"
+                }
+              ],
+              "why": "Giá trị lớn nhất xuất hiện hai lần, nên không có một cột cao nhất duy nhất."
+            },
+            {
+              "prompt": "Cột $8$ cao hơn cột $3$ bao nhiêu đơn vị?",
+              "answer": "Cao hơn $5$ đơn vị.",
+              "checks": [
+                {
+                  "expr": "8-3",
+                  "expect": "5"
+                }
+              ],
+              "why": "Hiệu hai độ cao là phần cột này nhô hơn cột kia."
+            },
+            {
+              "prompt": "Ba cột $1, 2, 3$ có tổng bằng bao nhiêu?",
+              "answer": "Tổng bằng $6$.",
+              "checks": [
+                {
+                  "expr": "1+2+3",
+                  "expect": "6"
+                }
+              ],
+              "why": "Cộng các số đọc được trên biểu đồ cột."
+            }
+          ],
+          "titleEn": "Bar charts",
+          "figure": "bar",
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "hoc-may-4",
+          "title": "Tìm tâm của một nhóm",
+          "titleEn": "Finding a cluster centre",
+          "summary": "Trong K-means, mỗi nhóm có một tâm. Trên trục số, tâm mới là trung bình cộng các vị trí trong nhóm.",
+          "dataNote": "Thử trên mô phỏng với bộ số riêng. Tiến một vòng và theo dõi tâm nào di chuyển.",
+          "examples": [
+            {
+              "prompt": "Một nhóm có ba điểm ở 2, 4, 9. Tâm mới ở số nào?",
+              "steps": [
+                {
+                  "claim": "Tổng vị trí là 2 + 4 + 9 = 15.",
+                  "why": "Cộng cả ba vị trí trong cùng nhóm."
+                },
+                {
+                  "claim": "Ta tính được (2+4+9) ÷ 3 = 5.",
+                  "why": "Chia tổng cho đúng số điểm đã cộng."
+                }
+              ],
+              "ket": "Kết quả là 5.",
+              "checks": [
+                {
+                  "expr": "(2+4+9)/3",
+                  "expect": "5"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Một nhóm có ba điểm ở 1, 3, 5. Tâm mới ở số nào?",
+              "answer": "Kết quả là 3.",
+              "why": "Chia tổng cho đúng số điểm đã cộng. Ta tính được (1+3+5) ÷ 3 = 3.",
+              "checks": [
+                {
+                  "expr": "(1+3+5)/3",
+                  "expect": "3"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Cộng cả ba vị trí trong cùng nhóm."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 3
+              }
+            },
+            {
+              "prompt": "Một nhóm có ba điểm ở 4, 7, 13. Tâm mới ở số nào?",
+              "answer": "Kết quả là 8.",
+              "why": "Chia tổng cho đúng số điểm đã cộng. Ta tính được (4+7+13) ÷ 3 = 8.",
+              "checks": [
+                {
+                  "expr": "(4+7+13)/3",
+                  "expect": "8"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Cộng cả ba vị trí trong cùng nhóm."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 8
+              }
+            },
+            {
+              "prompt": "Một nhóm có ba điểm ở 6, 6, 15. Tâm mới ở số nào?",
+              "answer": "Kết quả là 9.",
+              "why": "Chia tổng cho đúng số điểm đã cộng. Ta tính được (6+6+15) ÷ 3 = 9.",
+              "checks": [
+                {
+                  "expr": "(6+6+15)/3",
+                  "expect": "9"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Cộng cả ba vị trí trong cùng nhóm."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 9
+              }
+            }
+          ]
+        },
+        {
+          "id": "hoc-may-tiep-4",
+          "title": "Tâm cụm dịch đi đâu?",
+          "titleEn": "Updating a cluster centre",
+          "summary": "Biết trung bình và số điểm, ta tìm lại tổng cũ. Khi thêm một điểm vào cụm, cả tổng và số điểm đều thay đổi.",
+          "dataNote": "Thử trên mô phỏng với bộ số riêng. So sánh hai vòng đầu và tìm tâm dịch chuyển nhiều hơn.",
+          "examples": [
+            {
+              "prompt": "Ba điểm trên trục số có trung bình 4. Thêm điểm 12 vào nhóm. Tâm mới ở số nào?",
+              "steps": [
+                {
+                  "claim": "Tổng cũ bằng 3 × 4 = 12. Tổng mới bằng 24.",
+                  "why": "Nhân trung bình cũ với 3 để lấy tổng cũ."
+                },
+                {
+                  "claim": "Ta tính được (3 × 4+12) ÷ 4 = 6.",
+                  "why": "Chia tổng mới cho 4 vì bốn điểm có vai trò ngang nhau."
+                }
+              ],
+              "ket": "Kết quả là 6.",
+              "checks": [
+                {
+                  "expr": "(3*4+12)/4",
+                  "expect": "6"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Ba điểm trên trục số có trung bình 6. Thêm điểm 6 vào nhóm. Tâm mới ở số nào?",
+              "answer": "Kết quả là 6.",
+              "why": "Chia tổng mới cho 4 vì bốn điểm có vai trò ngang nhau. Ta tính được (3 × 6+6) ÷ 4 = 6.",
+              "checks": [
+                {
+                  "expr": "(3*6+6)/4",
+                  "expect": "6"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Nhân trung bình cũ với 3 để lấy tổng cũ."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 6
+              }
+            },
+            {
+              "prompt": "Ba điểm trên trục số có trung bình 8. Thêm điểm 4 vào nhóm. Tâm mới ở số nào?",
+              "answer": "Kết quả là 7.",
+              "why": "Chia tổng mới cho 4 vì bốn điểm có vai trò ngang nhau. Ta tính được (3 × 8+4) ÷ 4 = 7.",
+              "checks": [
+                {
+                  "expr": "(3*8+4)/4",
+                  "expect": "7"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Nhân trung bình cũ với 3 để lấy tổng cũ."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 7
+              }
+            },
+            {
+              "prompt": "Ba điểm trên trục số có trung bình 13. Thêm điểm 1 vào nhóm. Tâm mới ở số nào?",
+              "answer": "Kết quả là 10.",
+              "why": "Chia tổng mới cho 4 vì bốn điểm có vai trò ngang nhau. Ta tính được (3 × 13+1) ÷ 4 = 10.",
+              "checks": [
+                {
+                  "expr": "(3*13+1)/4",
+                  "expect": "10"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Nhân trung bình cũ với 3 để lấy tổng cũ."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 10
+              }
+            }
+          ]
+        }
+      ],
+      "titleEn": "Averages and bar charts"
+    },
+    {
+      "id": "kinh-te-4",
+      "title": "Toán và kinh tế trong đời sống",
+      "titleEn": "Everyday maths and economics",
+      "lessons": [
+        {
+          "id": "chia-quy",
+          "title": "Chia quỹ lớp theo phân số",
+          "titleEn": "Dividing a class fund",
+          "summary": "Muốn dành một phần quỹ cho sách, chia quỹ thành các phần bằng nhau theo mẫu số rồi lấy số phần bằng tử số.",
+          "dataNote": "Số liệu giả định.",
+          "examples": [
+            {
+              "prompt": "Quỹ có 120 nghìn đồng. Chia đều thành 4 phần và dành 3 phần mua sách. Tiền sách là bao nhiêu nghìn đồng?",
+              "steps": [
+                {
+                  "claim": "Mỗi phần có 30 nghìn đồng.",
+                  "why": "Mẫu số cho biết số phần bằng nhau của cả quỹ. Tử số đếm số phần được chọn."
+                },
+                {
+                  "claim": "Ta tính được $120\\div 4\\times 3=90$.",
+                  "why": "Tìm giá trị một phần rồi nhân với số phần dành cho sách."
+                }
+              ],
+              "ket": "Kết quả là 90 nghìn đồng.",
+              "checks": [
+                {
+                  "expr": "120/4*3",
+                  "expect": "90"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Quỹ có 60 nghìn đồng. Chia đều thành 3 phần và dành 1 phần mua sách. Tiền sách là bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 20 nghìn đồng.",
+              "why": "Tìm giá trị một phần rồi nhân với số phần dành cho sách. Ta tính được $60\\div 3\\times 1=20$.",
+              "checks": [
+                {
+                  "expr": "60/3*1",
+                  "expect": "20"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Tìm giá trị một phần rồi nhân với số phần dành cho sách."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 20
+              }
+            },
+            {
+              "prompt": "Quỹ có 150 nghìn đồng. Chia đều thành 5 phần và dành 2 phần mua sách. Tiền sách là bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 60 nghìn đồng.",
+              "why": "Tìm giá trị một phần rồi nhân với số phần dành cho sách. Ta tính được $150\\div 5\\times 2=60$.",
+              "checks": [
+                {
+                  "expr": "150/5*2",
+                  "expect": "60"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Tìm giá trị một phần rồi nhân với số phần dành cho sách."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 60
+              }
+            },
+            {
+              "prompt": "Quỹ có 280 nghìn đồng. Chia đều thành 8 phần và dành 5 phần mua sách. Tiền sách là bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 175 nghìn đồng.",
+              "why": "Tìm giá trị một phần rồi nhân với số phần dành cho sách. Ta tính được $280\\div 8\\times 5=175$.",
+              "checks": [
+                {
+                  "expr": "280/8*5",
+                  "expect": "175"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Tìm giá trị một phần rồi nhân với số phần dành cho sách."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 175
+              }
+            }
+          ]
+        },
+        {
+          "id": "doanh-thu-quay",
+          "title": "Doanh thu quầy sách",
+          "titleEn": "Bookstall revenue",
+          "summary": "Doanh thu là số tiền thu được từ bán hàng trước khi trừ chi phí.",
+          "dataNote": "Số liệu giả định.",
+          "examples": [
+            {
+              "prompt": "Quầy bán 12 cuốn sách cùng giá 15 nghìn đồng mỗi cuốn. Doanh thu là bao nhiêu nghìn đồng?",
+              "steps": [
+                {
+                  "claim": "Giá mỗi cuốn là 15 nghìn đồng.",
+                  "why": "Khi giá không đổi, mỗi cuốn bán thêm làm doanh thu tăng đúng bằng giá một cuốn."
+                },
+                {
+                  "claim": "Ta tính được $12\\times 15=180$.",
+                  "why": "Nhân số cuốn đã bán với giá một cuốn."
+                }
+              ],
+              "ket": "Kết quả là 180 nghìn đồng.",
+              "checks": [
+                {
+                  "expr": "12*15",
+                  "expect": "180"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Quầy bán 10 cuốn sách cùng giá 18 nghìn đồng mỗi cuốn. Doanh thu là bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 180 nghìn đồng.",
+              "why": "Nhân số cuốn đã bán với giá một cuốn. Ta tính được $10\\times 18=180$.",
+              "checks": [
+                {
+                  "expr": "10*18",
+                  "expect": "180"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Nhân số cuốn đã bán với giá một cuốn."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 180
+              }
+            },
+            {
+              "prompt": "Quầy bán 25 cuốn sách cùng giá 16 nghìn đồng mỗi cuốn. Doanh thu là bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 400 nghìn đồng.",
+              "why": "Nhân số cuốn đã bán với giá một cuốn. Ta tính được $25\\times 16=400$.",
+              "checks": [
+                {
+                  "expr": "25*16",
+                  "expect": "400"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Nhân số cuốn đã bán với giá một cuốn."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 400
+              }
+            },
+            {
+              "prompt": "Quầy bán 36 cuốn sách cùng giá 24 nghìn đồng mỗi cuốn. Doanh thu là bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 864 nghìn đồng.",
+              "why": "Nhân số cuốn đã bán với giá một cuốn. Ta tính được $36\\times 24=864$.",
+              "checks": [
+                {
+                  "expr": "36*24",
+                  "expect": "864"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Nhân số cuốn đã bán với giá một cuốn."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 864
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
 };

@@ -2,7 +2,7 @@
  * Một nguồn cho điều hướng: thanh trên cùng hiện các nhóm, hàng dưới hiện các trang trong nhóm đang mở,
  * và Mục lục bên phải liệt kê đủ mọi trang theo nhóm.
  */
-export type NavPage = {
+type NavPage = {
   href: string;
   id: string;
   label: string;
@@ -13,7 +13,7 @@ export type NavPage = {
   also?: string[];
 };
 
-export type NavGroup = {
+type NavGroup = {
   id: "learn" | "practice" | "tools" | "premium" | "more";
   label: string;
   en: string;
@@ -31,11 +31,11 @@ export const NAV_GROUPS: NavGroup[] = [
     pages: [
       { href: "/", id: "home", label: "Chuyên đề", en: "Topics", also: ["/t/"] },
       { href: "/kien-thuc", id: "grades", label: "Lớp 1–12", en: "Grades 1–12", nested: true },
+      { href: "/dai-hoc", id: "university", label: "Đại học", en: "University" },
       { href: "/so-cong-thuc", id: "formula", label: "Công thức", en: "Formulas" },
       { href: "/phuong-phap", id: "methods", label: "Phương pháp giải", en: "Methods", nested: true },
       { href: "/tai-lieu", id: "packs", label: "Tài liệu ôn tập", en: "Study notes", nested: true },
       { href: "/khoa-hoc", id: "science", label: "Khoa học", en: "Science", nested: true },
-      { href: "/dai-hoc", id: "university", label: "Đại học", en: "University", nested: true },
       { href: "/nghien-cuu", id: "research", label: "Nghiên cứu", en: "Research" },
     ],
   },
@@ -81,7 +81,8 @@ export const NAV_GROUPS: NavGroup[] = [
     en: "More",
     top: false,
     pages: [
-      { href: "/gioi-thieu", id: "refer", label: "Giới thiệu", en: "Refer" },
+      { href: "/gioi-thieu", id: "about", label: "Giới thiệu", en: "About" },
+      { href: "/gioi-thieu-ban-be", id: "refer", label: "Giới thiệu bạn bè", en: "Refer a friend" },
       { href: "/phu-huynh", id: "parent", label: "Phụ huynh", en: "Parents", also: ["/bao-cao"] },
       { href: "/chinh-sach", id: "policy", label: "Chính sách", en: "Policy" },
     ],

@@ -61,12 +61,12 @@ export function cost(x: number): number {
   return 2 * x * x - 8 * x + 11;
 }
 
-export function wrapDeg(deg: number): number {
+function wrapDeg(deg: number): number {
   const a = deg % 360;
   return a < 0 ? a + 360 : a;
 }
 
-export function degToRad(deg: number): number {
+function degToRad(deg: number): number {
   return (deg * Math.PI) / 180;
 }
 
@@ -88,11 +88,11 @@ const COS: Record<number, string> = {
   180: "−1", 210: "−√3/2", 225: "−√2/2", 270: "0", 300: "1/2", 330: "√3/2", 360: "1",
 };
 
-export function exactSin(deg: number): string | null {
+function exactSin(deg: number): string | null {
   return SIN[wrapDeg(Math.round(deg))] ?? null;
 }
 
-export function exactCos(deg: number): string | null {
+function exactCos(deg: number): string | null {
   return COS[wrapDeg(Math.round(deg))] ?? null;
 }
 
@@ -246,7 +246,7 @@ export function diceCondition(face: number): { remain: number; both: number } {
   return { remain, both };
 }
 
-export const BAYES_POP = 10000;
+const BAYES_POP = 10000;
 
 /**
  * Counts for a test on a town of `pop` people.
@@ -509,6 +509,54 @@ export function tetraVerts(edge: number): [number, number, number][] {
     [a / 2, (a * Math.sqrt(3)) / 2, 0],
     [a / 2, (a * Math.sqrt(3)) / 6, (a * Math.sqrt(6)) / 3],
   ];
+}
+
+/** Chữ nhật vuông có cạnh a, chiều cao h. */
+export function prismVolume(a: number, h: number): number {
+  return (a * a * h) / 2;
+}
+
+export function prismSurface(a: number, h: number): number {
+  const baseArea = a * a / 2;
+  const basePerimeter = 3 * a;
+  return basePerimeter * h + 2 * baseArea;
+}
+
+/** Vuông trụ bán kính a, chiều cao h. */
+export function cylinderVolume(a: number, h: number): number {
+  return Math.PI * a * a * h;
+}
+
+export function cylinderSurface(a: number, h: number): number {
+  return 2 * Math.PI * a * a + 2 * Math.PI * a * h;
+}
+
+/** Lõi hình bán kính a, chiều cao h. */
+export function coneVolume(a: number, h: number): number {
+  return (Math.PI * a * a * h) / 3;
+}
+
+export function coneSurface(a: number, h: number): number {
+  const slant = Math.sqrt(a * a + h * h);
+  return Math.PI * a * a + Math.PI * a * slant;
+}
+
+/** Hình cầu bán kính a. */
+export function sphereVolume(a: number): number {
+  return (4 * Math.PI * a * a * a) / 3;
+}
+
+export function sphereSurface(a: number): number {
+  return 4 * Math.PI * a * a;
+}
+
+/** Hình chóp đều cạnh a. */
+export function tetrahedronVolume(a: number): number {
+  return (a * a * a * Math.sqrt(2)) / 12;
+}
+
+export function tetrahedronSurface(a: number): number {
+  return a * a * Math.sqrt(3);
 }
 
 /** P(n, k) = n! / (n−k)!. Order counts. */

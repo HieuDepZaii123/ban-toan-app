@@ -12,7 +12,7 @@ import { renderCatalog } from "./sync-free-llm.ts";
 
 const data = JSON.parse(readFileSync(new URL("../vendor/awesome-free-llm-apis/data.json", import.meta.url), "utf8"));
 assert.equal(
-  readFileSync(new URL("../server/chat/freeCatalog.ts", import.meta.url), "utf8"),
+  readFileSync(new URL("../server/chat/freeCatalog.ts", import.meta.url), "utf8").replace(/\r\n/g, "\n"),
   renderCatalog(data),
   "freeCatalog.ts is stale: run npm run free-llm:sync",
 );
@@ -42,6 +42,17 @@ assert.deepEqual(freeCandidates(keys).map((c) => [c.id, c.model]), [
 assert.deepEqual(liveCandidates(keys).map((c) => c.id), ["groq", "openrouter"]);
 assert.deepEqual(liveCandidates({ ...keys, OPENAI_API_KEY: "sk_x" }).map((c) => c.id), ["primary", "groq", "openrouter"], "paid key first");
 
+const logs: string[] = [];
+const logError = console.error;
+try {
+  console.error = (...args) => { logs.push(args.join(" ")); };
+  await assert.rejects(completeLive("system", [{ role: "user", content: "private-input" }], keys, async () => {
+    throw Object.assign(new Error("private-input and provider details"), { statusCode: 503 });
+  }));
+} finally {
+  console.error = logError;
+}
+assert.ok(logs.length && logs.every(line => line.includes("503") && !line.includes("private-input") && !line.includes("provider details")));
 const tried: string[] = [];
 const reply = await completeLive("rules", [{ role: "user", content: "1+1?" }], keys, async ({ model }) => {
   const id = (model as { provider: string }).provider;

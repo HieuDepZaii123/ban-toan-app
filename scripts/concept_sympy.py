@@ -531,4 +531,57 @@ put("prob-c-case:exact", all(sp.binomial(i, 1) / 2**i == atleast(i) for i in ran
 put("prob-c-case:all", all(sp.Rational(1, 2**i) == atleast(i) for i in range(2, 5)))
 put("prob-c-case:n", all(sp.Rational(1, i) == atleast(i) for i in range(2, 5)))
 
+# Thống kê mô tả
+data = [7, 1, 5, 3, 9, 11]
+srt = sorted(data)
+med = sp.Rational(srt[2] + srt[3], 2)
+put("tk-trung-vi:sau", med == 6)
+put("tk-trung-vi:hai-so-giua", med == sp.Rational(5 + 7, 2) and srt[2:4] == [5, 7])
+put("tk-trung-vi:chua-xep", med == sp.Rational(data[2] + data[3], 2))
+put("tk-trung-vi:mot-so", med == 5)
+small = [1, 2, 9]
+put("tk-trung-vi:trung-binh", sp.Integer(sorted(small)[1]) == sp.Rational(sum(small), len(small)))
+put("tk-trung-vi:khoang", med == max(data) - min(data))
+
+four = [4, 8, 6, 10]
+mean4 = sp.Rational(sum(four), len(four))
+put("tk-trung-binh:tinh", mean4 == sp.Rational(4 + 8 + 6 + 10, 4) and mean4 == 7)
+put("tk-trung-binh:dung", mean4 == 7)
+put("tk-trung-binh:sai-6", mean4 == 6)
+put("tk-trung-binh:chia-lon-nhat", sp.Rational(sum(four), max(four)) == mean4)
+put("tk-trung-binh:la-phan-tu", mean4 in four)
+put("tk-trung-binh:tong", mean4 == 28)
+
+three = [2, 4, 6]
+mean3 = sp.Rational(sum(three), 3)
+sq = [(v - mean3) ** 2 for v in three]
+var3 = sum(sq) / 3
+put("tk-phuong-sai:tinh", mean3 == 4 and sq == [4, 0, 4])
+put("tk-phuong-sai:kq", var3 == sp.Rational(8, 3))
+put("tk-phuong-sai:bon", var3 == 4)
+put("tk-phuong-sai:chia-hai", sum(sq) / 2 == var3)
+put("tk-phuong-sai:can", sp.sqrt(var3) == var3)
+put("tk-phuong-sai:tong-8", var3 == 8)
+
+# Quartiles as in the textbook: medians of the lower and upper halves (the middle value left out when n is odd).
+def median_of(xs):
+    s = sorted(xs)
+    k = len(s)
+    return sp.Rational(s[(k - 1) // 2] + s[k // 2], 2)
+
+def quartiles(xs):
+    s = sorted(xs)
+    half = len(s) // 2
+    return median_of(s[:half]), median_of(s), median_of(s[len(s) - half:])
+
+q1, q2, q3 = quartiles(list(range(1, 9)))
+iqr = q3 - q1
+put("tk-c-quartile:q1", q1 == sp.Rational(5, 2))
+put("tk-c-quartile:iqr", iqr == 4)
+put("tk-c-quartile:fence", q3 + sp.Rational(3, 2) * iqr == sp.Rational(25, 2))
+put("tk-c-quartile:q1-two", q1 == 2)
+put("tk-c-quartile:range", iqr == 8 - 1)
+put("tk-c-quartile:q3", q3 == 6)
+put("tk-c-quartile:q2", q2 == 4)
+
 print(json.dumps(out, sort_keys=True))

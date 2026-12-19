@@ -1,47 +1,49 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { cards, QUESTION_TOTAL, streamName, streams } from "../content/cards.ts";
 import { A } from "../lib/route.tsx";
-import { courses } from "../content/university/courses.ts";
+import { useRoute } from "../lib/useRoute.ts";
 import { sciences } from "../science/catalog.ts";
 import { countRight, useSlice } from "../lib/store.ts";
-import { fold, t } from "../lib/text.ts";
+import { toggleBookmark } from "../lib/store.ts";
+import { matchesTerms, searchTerms, t } from "../lib/text.ts";
 import { SiteHeader } from "../ui/SiteHeader.tsx";
 import { SiteFooter } from "../ui/SiteFooter.tsx";
 import { useLang } from "../ui/useLang.ts";
+import { RecallList } from "../study/Recall.tsx";
 import { Motion } from "../motion/Motion.tsx";
 import { Room } from "./Room.tsx";
 import { DeskTools, Welcome } from "./Welcome.tsx";
+import { WhyDifferent } from "./WhyDifferent.tsx";
 
 export function HomeDesk() {
   const lang = useLang();
-  const [query, setQuery] = useState("");
-  const searchRef = useRef<HTMLInputElement>(null);
-  const folded = fold(query.trim());
+  const { search, go } = useRoute();
+  const urlQuery = new URLSearchParams(search).get("q") ?? "";
+  const [query, setQuery] = useState(urlQuery);
+  // Back/forward changes ?q=: React's documented "adjust state when a prop changes" pattern.
+  const [syncedUrl, setSyncedUrl] = useState(urlQuery);
+  if (syncedUrl !== urlQuery) {
+    setSyncedUrl(urlQuery);
+    setQuery(urlQuery);
+  }
+  const terms = useMemo(() => searchTerms(query), [query]);
 
   useEffect(() => {
     document.title = "Bàn Toán";
   }, []);
 
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey) return;
-      const target = event.target;
-      if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) return;
-      event.preventDefault();
-      searchRef.current?.focus();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  const updateQuery = (value: string) => {
+    setQuery(value);
+    go(value ? `/?q=${encodeURIComponent(value)}` : "/", "replace");
+  };
 
   const visible = useMemo(
     () =>
       cards.filter((topic) => {
-        if (!folded) return true;
-        const hay = fold(`${topic.title} ${topic.titleEn} ${topic.blurb} ${topic.blurbEn} ${streamName(topic.stream, "vi")} ${streamName(topic.stream, "en")}`);
-        return hay.includes(folded);
+        const hay = `${topic.title} ${topic.titleEn} ${topic.blurb} ${topic.blurbEn} ${streamName(topic.stream, "vi")} ${streamName(topic.stream, "en")}`;
+        return matchesTerms(hay, terms);
       }),
-    [folded],
+    [terms],
   );
 
   return (
@@ -49,26 +51,37 @@ export function HomeDesk() {
       <a className="skip" href="#content">{t(lang, "Vào nội dung", "Skip to content")}</a>
       <SiteHeader />
       <main id="content">
-        <Welcome />
-        <section className={`home-start${folded ? " is-searching" : ""}`} aria-label={t(lang, "Bắt đầu", "Start")}>
-          {folded ? null : <Continue />}
-          <div className="home-find">
-            <form className="search home-search" role="search" onSubmit={(event) => event.preventDefault()}>
-              <input
-                id="search"
-                ref={searchRef}
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder={t(lang, "Tìm tờ, ví dụ đạo hàm", "Find a sheet, for example derivative")}
-                aria-label={t(lang, "Tìm chuyên đề", "Search topics")}
-                autoComplete="off"
-              />
-            </form>
-            <ProgressLine />
-          </div>
-        </section>
+        <Welcome
+          searching={terms.length > 0}
+          start={
+            <section className={`home-start${terms.length > 0 ? " is-searching" : ""}`} aria-label={t(lang, "Bắt đầu", "Start")}>
+              {terms.length > 0 ? null : <Continue />}
+              <div className="home-find">
+                <form className="search home-search" role="search" onSubmit={(event) => event.preventDefault()}>
+                  <input
+                    id="search"
+                    value={query}
+                    onChange={(event) => updateQuery(event.target.value)}
+                    placeholder={t(lang, "Tìm tờ, ví dụ đạo hàm", "Find a sheet, for example derivative")}
+                    aria-label={t(lang, "Tìm chuyên đề", "Search topics")}
+                    autoComplete="off"
+                  />
+                </form>
+                <ProgressLine />
+              </div>
+            </section>
+          }
+        />
+        {!terms.length && <RecallList />}
+        <div id="chuyen-de" className="topic-anchor" />
         {visible.length === 0 ? (
-          <p className="empty">{t(lang, `Không thấy tờ nào với “${query.trim()}”.`, `No sheet matches “${query.trim()}”.`)}</p>
+          <p className="empty">
+            {t(lang, `Không thấy tờ nào với “${query.trim()}”.`, `No sheet matches “${query.trim()}”.`)}
+            {" "}
+            <button type="button" className="text-btn" onClick={() => updateQuery("")}>
+              {t(lang, "Xóa tìm kiếm", "Clear search")}
+            </button>
+          </p>
         ) : (
           streams.map((stream) => {
             const rows = visible.filter((topic) => topic.stream === stream.id);
@@ -85,41 +98,23 @@ export function HomeDesk() {
             );
           })
         )}
-        {folded ? null : (
-          <section className="stream" aria-labelledby="university-home">
-            <h2 id="university-home">{t(lang, "Đại học", "University")}</h2>
-            <p className="lecture-note">
-              {t(lang, "Bốn môn toán đại học cùng khuôn với các chuyên đề: kiến thức, chứng minh, hình hoạt hình và thẻ đoán trước.", "Four university maths courses in the same format as the topics: knowledge, proofs, animated figures and guess-first cards.")}
-            </p>
-            <div className="science-list">
-              {courses.filter((course) => course.ready).map((course) => (
-                <A key={course.id} className="study-card" href={`/dai-hoc/${course.id}`}>
-                  <span>
-                    <strong>{t(lang, course.title, course.titleEn)}</strong>
-                    <small className="lecture-note">{t(lang, course.blurb, course.blurbEn)}</small>
-                  </span>
-                </A>
-              ))}
-            </div>
-            <p><A href="/dai-hoc">{t(lang, "Xem tất cả các môn đại học", "See all university courses")}</A></p>
-          </section>
-        )}
         <section className="stream" aria-labelledby="science-home">
           <h2 id="science-home">{t(lang, "Khoa học", "Science")}</h2>
           <p className="lecture-note">
-            {t(lang, "Năm mảng này nằm ngoài mười bốn chuyên đề Toán. Mỗi mảng có video.", "These five areas sit outside the fourteen maths topics. Each one has a video.")}
+            {t(lang, "Năm mảng này nằm ngoài mười lăm chuyên đề Toán. Mỗi mảng có video.", "These five areas sit outside the fifteen maths topics. Each one has a video.")}
           </p>
           <div className="science-list">
             {sciences.map((item) => (
               <A key={item.id} className="study-card" href={`/khoa-hoc/${item.id}`}>
                 <span>
-                  <strong>{item.title}</strong>
-                  <small className="lecture-note">{item.blurb}</small>
+                  <strong>{t(lang, item.title, item.titleEn)}</strong>
+                  <small className="lecture-note">{t(lang, item.blurb, item.blurbEn)}</small>
                 </span>
               </A>
             ))}
           </div>
         </section>
+        <WhyDifferent />
         <DeskCorner />
       </main>
       <SiteFooter />
@@ -161,11 +156,12 @@ function DeskCorner() {
 function ProgressLine() {
   const lang = useLang();
   const done = Math.min(useSlice((data) => countRight(data.right)), QUESTION_TOTAL);
+  const streaks = useSlice((data) => data.streaks);
   return (
     <p className="progress-line">
-      {done === 0
+      {done === 0 && streaks === 0
         ? t(lang, "Chưa ghi câu nào trên máy này.", "No answers saved on this device yet.")
-        : t(lang, `Đúng ${done}/${QUESTION_TOTAL} câu, lưu trên máy này.`, `${done}/${QUESTION_TOTAL} correct, saved on this device.`)}
+        : t(lang, `${done}/${QUESTION_TOTAL} câu đúng, ${streaks} ngày liên tiếp.`, `${done}/${QUESTION_TOTAL} correct, ${streaks}-day streak.`)}
     </p>
   );
 }
@@ -217,6 +213,7 @@ function Continue() {
       <span>{lastId ? t(lang, "Tờ đang mở", "Open sheet") : t(lang, "Bắt đầu", "Start")}</span>
       <strong>{lang === "en" ? topic.titleEn : topic.title}</strong>
       <em>{line}</em>
+      <b className="continue-go" aria-hidden="true">{lastId ? t(lang, "Học tiếp", "Continue") : t(lang, "Bắt đầu học", "Start")} →</b>
     </A>
   );
 }
@@ -226,21 +223,28 @@ function TopicRow({ id }: { id: string }) {
   const topic = cards.find((item) => item.id === id);
   const done = useSlice((data) => countRight(data.right, id));
   const last = useSlice((data) => data.lastId === id);
+  const bookmarked = useSlice((data) => Boolean(data.bookmarks[id]));
   if (!topic) return null;
   const ready = topic.status === "ready";
+  const bookmarkLabel = t(lang, "Lưu chuyên đề", "Bookmark topic") + " · " + (lang === "en" ? topic.titleEn : topic.title);
   return (
-    <A className={`topic${last ? " is-last" : ""}${ready ? "" : " is-stub"}`} href={`/t/${topic.id}`} data-topic={topic.id}>
+    <A className={`topic${last ? " is-last" : ""}${ready ? "" : " is-stub"}${bookmarked ? " is-bookmarked" : ""}`} href={`/t/${topic.id}`} data-topic={topic.id}>
       <span className="num">{topic.n}</span>
       <Motion id={topic.id} variant="card" />
       <span className="topic-copy">
         <strong>{lang === "en" ? topic.titleEn : topic.title}</strong>
         <small>
-          {t(lang, "Lớp", "Grade")} {topic.grade}
+          {topic.grade === "university" ? t(lang, "Đại học", "University") : `${t(lang, "Lớp", "Grade")} ${topic.grade}`}
           {" · "}
           {streamName(topic.stream, lang)}
         </small>
       </span>
       <span className="topic-meta">{ready ? `${Math.min(done, topic.questions)}/${topic.questions}` : t(lang, "Đang soạn", "In draft")}</span>
+      <button type="button" className="topic-bookmark-btn" aria-label={bookmarkLabel} title={bookmarked ? t(lang, "Bỏ lưu", "Unbookmark") : bookmarkLabel} aria-pressed={bookmarked} onClick={(event) => { event.preventDefault(); toggleBookmark(id); }}>
+        <svg aria-hidden="true" width="16" height="18" viewBox="0 0 16 18" fill={bookmarked ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
+          <path d="M3 2h10v14l-5-3-5 3z" />
+        </svg>
+      </button>
     </A>
   );
 }
