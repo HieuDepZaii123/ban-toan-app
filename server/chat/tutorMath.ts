@@ -65,10 +65,10 @@ export function tutorMath(messages: Turn[], language: unknown, mode: TutorMode, 
   const previous = messages.at(-2);
   const prior = previous?.role === "assistant" ? previous.content : "";
   if (mode === "solve" || (mode === "hint" && (!activity || activity === "guide" || activity === "ask"))) {
-    const applied = appliedProblem(problem) ?? schoolMath(problem) ?? (arithmetic(problem, en) ? undefined : wordMath(problem));
+    const applied = appliedProblem(problem) ?? (arithmetic(problem, en) ? undefined : schoolMath(problem) ?? wordMath(problem));
     if (applied) {
       const fallback = mode === "solve" ? applied.full : next ? applied.cue : applied.hint;
-      return { note: "\nLocal word problem reference for this turn only. Respect the selected mode.\n" + fallback, fallback };
+      return { note: "\nLocal word problem reference for this turn only. Respect the selected mode." + verifiedNote(problem) + "\n" + fallback, fallback };
     }
     const attempt = /^([+−-]?\d{1,13}(?:[.,]\d{1,6})?)\s*(km|m|cm|l|lít|ml|hộp|viên|đồng|vnd|usd|boxes|tiles)?$/iu;
     const guess = attempt.exec(last.trim());
