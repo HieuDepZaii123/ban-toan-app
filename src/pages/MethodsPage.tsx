@@ -1,3 +1,4 @@
+import "./methodSigns.css";
 import { useEffect, useState } from "react";
 import { methodById, methodsData, type PracticeItem } from "../methods/catalog.ts";
 import { guideEn, methodEn, type MethodPracticeEn } from "../methods/methods-en.ts";
@@ -23,7 +24,7 @@ export function MethodsPage({ path }: { path: string }) {
       <PageFrame
         kicker={t(lang, "Phương pháp giải", "Solving methods")}
         title={t(lang, "Không thấy cách này", "This method is missing")}
-        lead={t(lang, "Bốn cách đang có nằm ở trang chọn.", "The four methods are on the chooser.")}
+        lead={t(lang, "Xem danh sách các phương pháp hiện có.", "Browse the available methods.")}
       >
         <A href="/phuong-phap">{t(lang, "Về trang chọn cách", "Back to the chooser")}</A>
       </PageFrame>
@@ -97,6 +98,7 @@ function MethodView({ method }: { method: NonNullable<ReturnType<typeof methodBy
           <article key={example.id} className="tool-card">
             <h2>{t(lang, `Ví dụ ${index + 1}. ${example.title}`, `Example ${index + 1}. ${translated?.title ?? example.title}`)}</h2>
             <p><MathText text={translated?.prompt ?? example.prompt} /></p>
+            <SignTable example={example.id} />
             <ol className="method-steps">
               {(translated?.steps ?? example.steps).map((step) => <li key={step}><MathText text={step} /></li>)}
             </ol>
@@ -150,5 +152,57 @@ function PracticeView({ item, en }: { item: PracticeItem; en?: MethodPracticeEn 
         </>
       ) : null}
     </article>
+  );
+}
+
+const charts: Record<string, { cuts: string[]; rows: string[][] }> = {
+  "ghep-truc-1": {
+    cuts: ["−1", "0", "1"],
+    rows: [
+      ["u = x²", "↘", "1", "↘", "0", "↗", "1", "↗"],
+      ["f′(u)", "+", "0", "−", "−", "−", "0", "+"],
+      ["u′", "−", "−", "−", "0", "+", "+", "+"],
+      ["F′", "−", "0", "+", "0", "−", "0", "+"],
+    ],
+  },
+  "cuc-tri-ham-hop-1": {
+    cuts: ["−2", "0", "2"],
+    rows: [
+      ["4x", "−", "−", "−", "0", "+", "+", "+"],
+      ["x² − 4", "+", "0", "−", "−", "−", "0", "+"],
+      ["F′", "−", "0", "+", "0", "−", "0", "+"],
+      ["F", "↘", "0", "↗", "16", "↘", "0", "↗"],
+    ],
+  },
+  "cuc-tri-ham-hop-2": {
+    cuts: ["−1", "0", "1"],
+    rows: [
+      ["6x", "−", "−", "−", "0", "+", "+", "+"],
+      ["(x² − 1)²", "+", "0", "+", "+", "+", "0", "+"],
+      ["F′", "−", "0", "−", "0", "+", "0", "+"],
+      ["F", "↘", "0", "↘", "−1", "↗", "0", "↗"],
+    ],
+  },
+};
+
+function SignTable({ example }: { example: string }) {
+  const lang = useLang();
+  const chart = charts[example];
+  if (!chart) return null;
+  const [a,b,c] = chart.cuts;
+  const columns = ["(−∞, "+a+")",a,"("+a+", "+b+")",b,"("+b+", "+c+")",c,"("+c+", +∞)"];
+  return (
+    <div className="method-signs">
+      <table>
+        <caption>{t(lang, "Bảng dấu trên trục x", "Sign chart along the x-axis")}</caption>
+        <thead><tr><th scope="col">x</th>{columns.map((x,i) => <th scope="col" key={i}>{x}</th>)}</tr></thead>
+        <tbody>{chart.rows.map(([label,...cells]) => (
+          <tr key={label} className={label === "F′" ? "sign-result" : undefined}>
+            <th scope="row">{label}</th>
+            {cells.map((cell,i) => <td key={i}>{cell}</td>)}
+          </tr>
+        ))}</tbody>
+      </table>
+    </div>
   );
 }

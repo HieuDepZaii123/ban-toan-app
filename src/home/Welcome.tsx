@@ -1,5 +1,6 @@
 import { type ReactNode, useState } from "react";
 import { QUESTION_TOTAL } from "../content/cards.ts";
+import { simulationHref } from "../simulations/catalog.ts";
 import { A } from "../lib/route.tsx";
 import { countRight, useSlice } from "../lib/store.ts";
 import { t } from "../lib/text.ts";
@@ -86,6 +87,7 @@ const PILLARS: {
     bodyEn: "Move a slider and the graph and the numbers change right away. Solutions go step by step and say why at every step.",
     links: [
       { href: "#chuyen-de", vi: "Chuyên đề", en: "Topics" },
+      { href: simulationHref("quadratic"), vi: "Mô phỏng", en: "Simulations" },
       { href: "/kien-thuc", vi: "Lớp 1–12", en: "Grades 1–12" },
       { href: "/thi-thu", vi: "Thi thử 2025", en: "2025 mock exam" },
       { href: "/bao-cao-ca-nhan", vi: "Báo cáo", en: "Report" },

@@ -25,11 +25,13 @@ export function QuickSearch() {
   const { go } = useRoute();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const [found, setFound] = useState<{ key: string; rows: SearchResult[] }>({ key: "", rows: [] });
   const [active, setActive] = useState(0);
-  const results = found.rows;
-  // "Đang tìm" khi lần tìm xong gần nhất chưa khớp ô nhập.
-  const loading = query.trim() !== "" && found.key !== `${lang}|${query}`;
+  const [found, setFound] = useState<{ key: string; rows: SearchResult[] }>({ key: "", rows: [] });
+  const trimmed = query.trim();
+  const foundKey = `${lang}:${trimmed}`;
+  // Results and the loading flag are derived from the response that matches the current query.
+  const results = found.key === foundKey ? found.rows : [];
+  const loading = open && trimmed !== "" && found.key !== foundKey;
   const opener = useRef<HTMLButtonElement>(null);
   const input = useRef<HTMLInputElement>(null);
 
@@ -69,24 +71,25 @@ export function QuickSearch() {
   }, [open, close]);
 
   useEffect(() => {
-    if (!open || !query.trim()) return;
+    if (!open || !trimmed) return;
     let live = true;
     const timer = window.setTimeout(() => {
-      void searchSite(query, lang, 8)
+      void searchSite(trimmed, lang, 8)
         .then((rows) => {
           if (!live) return;
-          setFound({ key: `${lang}|${query}`, rows });
+          setFound({ key: foundKey, rows });
           setActive(0);
         })
         .catch(() => {
-          if (live) setFound({ key: `${lang}|${query}`, rows: [] });
+          if (!live) return;
+          setFound({ key: foundKey, rows: [] });
         });
     }, 80);
     return () => {
       live = false;
       window.clearTimeout(timer);
     };
-  }, [open, query, lang]);
+  }, [open, trimmed, lang, foundKey]);
 
   const onInputKey = (event: ReactKeyboardEvent<HTMLInputElement>) => {
     if (event.key === "ArrowDown") {
@@ -109,13 +112,15 @@ export function QuickSearch() {
         ref={opener}
         type="button"
         className="head-btn quick-search-trigger"
+        title={t(lang, "Tìm kiếm", "Search")}
         aria-label={t(lang, "Tìm kiếm (nhấn / hoặc Ctrl+K)", "Search (press / or Ctrl+K)")}
         aria-expanded={open}
         aria-keyshortcuts="/ Control+K Meta+K"
         onClick={show}
       >
-        <span aria-hidden="true">⌕</span>
-        {t(lang, "Tìm", "Search")}
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M5 2.5 20 14l-7 .8 3.4 6-2.8 1.6-3.4-6L5 21z" />
+        </svg>
         <kbd>/</kbd>
       </button>
       {open

@@ -4,10 +4,10 @@
  */
 import { execFileSync } from "node:child_process";
 import { collectGradeChecks, gradeBooks, lessonsOf } from "../src/content/grades/index.ts";
+import { EXPLAIN } from "../src/content/grades/explain.ts";
 import { GRADES, loadGradeBook } from "../src/content/grades/load.ts";
 import { findLesson } from "../src/content/grades/lessons.ts";
 import { cards } from "../src/content/cards.ts";
-import { EXPLAIN } from "../src/content/grades/explain.ts";
 import { MARK } from "./testkit.ts";
 
 const fails: string[] = [];
@@ -31,6 +31,17 @@ function checkProse(where: string, text: string): void {
 }
 
 assert(gradeBooks.length === 12, "đủ 12 lớp");
+
+// Check the authored explanations before deepen() can supply a generic fallback.
+const lessonIds = gradeBooks.flatMap((book) => lessonsOf(book).map(({ lesson }) => lesson.id));
+const uniqueIds = new Set(lessonIds);
+assert(uniqueIds.size === lessonIds.length, "mã bài trùng giữa các lớp");
+for (const id of lessonIds) {
+  const entry = EXPLAIN[id];
+  assert(!!entry?.why.trim() && !!entry.pit.trim(), `bài ${id} thiếu giải thích riêng`);
+}
+for (const id of Object.keys(EXPLAIN)) assert(uniqueIds.has(id), `mục giải thích thừa: ${id}`);
+
 // Pages load one grade through load.ts: same grades, same content as the aggregate the tests check, cached once.
 assert(GRADES.join() === gradeBooks.map((book) => book.grade).join(), "load.ts có đủ 12 lớp, đúng thứ tự");
 for (const book of gradeBooks) {
@@ -133,14 +144,8 @@ for (const book of gradeBooks) {
   }
 }
 
-// Mỗi bài có đúng một mục giải thích viết riêng, và không có mục thừa.
-const lessonIds = gradeBooks.flatMap((book) => book.chapters.flatMap((chapter) => chapter.lessons.map((lesson) => lesson.id)));
-assert(new Set(lessonIds).size === lessonIds.length, "mã bài trùng giữa các lớp");
-for (const id of lessonIds) assert(id in EXPLAIN, `bài ${id} chưa có Vì sao đúng / Lỗi hay gặp viết riêng`);
-for (const id of Object.keys(EXPLAIN)) assert(lessonIds.includes(id), `mục giải thích thừa: ${id}`);
-
 for (const card of cards) {
-  if (card.grade === "university") continue; // Đại học: không thuộc chương trình lớp 10–12.
+  if (card.grade === "university") continue;
   assert(linked.has(card.id), `chuyên đề ${card.id} chưa được nối từ lớp 10–12`);
 }
 

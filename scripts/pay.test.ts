@@ -6,6 +6,7 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { payEnv, type PayEnv } from "../server/pay/env.ts";
+import { licenseHash, storeFor } from "../server/pay/store.ts";
 import { handlePremium } from "../server/pay/handlers.ts";
 import { CREATE_FIELDS, CREATE_RESPONSE_FIELDS, IPN_FIELDS, hmacSha256, rawSignature, signFields } from "../server/pay/sign.ts";
 import { buildVietQr, crc16CcittFalse, decodeVietQr, verifyVietQr } from "../server/pay/vietqr.ts";
@@ -128,17 +129,21 @@ const env: PayEnv = withTestStore(payEnv({
   PREMIUM_DB_PATH: join(dir, "pay.sqlite"),
 }, () => clock, fakeFetch));
 
+// Emulate one browser with a separate HttpOnly receipt per order.
+const cookies: string[] = [];
 async function post(path: string, body: unknown, headers: Record<string, string> = {}): Promise<{ status: number; json: Record<string, unknown> }> {
   const res = await handlePremium(new Request(`http://pay.local${path}`, {
     method: "POST",
-    headers: { "content-type": "application/json", ...headers },
+    headers: { "content-type": "application/json", cookie: cookies.join("; "), ...headers },
     body: JSON.stringify(body),
   }), env);
+  const cookie = res.headers.get("set-cookie");
+  if (cookie) cookies.push(cookie.split(";")[0]!);
   return { status: res.status, json: await res.json() as Record<string, unknown> };
 }
 
-async function get(path: string): Promise<{ status: number; json: Record<string, unknown> }> {
-  const res = await handlePremium(new Request(`http://pay.local${path}`), env);
+async function get(path: string, headers: Record<string, string> = {}): Promise<{ status: number; json: Record<string, unknown> }> {
+  const res = await handlePremium(new Request(`http://pay.local${path}`, { headers: { cookie: cookies.join("; "), ...headers } }), env);
   return { status: res.status, json: await res.json() as Record<string, unknown> };
 }
 
@@ -167,6 +172,12 @@ assert(plans.json.lockContent === false, "content lock defaults off");
 assert(plans.json.sample === false, "sample price label stays off unless PREMIUM_SAMPLE=1");
 assert((plans.json.plans as { amount: number }[])[0]?.amount === 49000, "month price is server config");
 
+const newOrder = { email: "reader@example.invalid", method: "bank", plan: "month" };
+const createPath = "/api/premium/create";
+assert((await post(createPath, newOrder, { origin: "https://other.example" })).status === 403, "check origin without fetch metadata");
+assert((await post(createPath, newOrder, { origin: "null" })).status === 403, "reject opaque browser origins");
+assert((await post(createPath, newOrder, { "sec-fetch-site": "cross-site" })).status === 403, "refuse cross-site creation");
+assert((await post(createPath, newOrder, { "content-type": "text/plain" })).status === 415, "checkout requires JSON");
 const tampered = await post("/api/premium/create", { email: "hieu@example.com", plan: "month", method: "bank", amount: 1000 });
 assert(tampered.status === 200, "bank order created");
 assert(tampered.json.amount === 49000, "client amount was ignored");
@@ -182,6 +193,23 @@ assert(wallet.status === 200, `wallet create ${wallet.status} ${JSON.stringify(w
 assert(wallet.json.payUrl === "https://test-payment.momo.vn/pay/demo", "payUrl");
 assert(wallet.json.amount === 49000, "wallet amount");
 const orderId = String(wallet.json.orderId);
+
+const store = env.store ?? storeFor(env);
+const reserved = await store.getOrder(orderId, clock);
+assert(!!reserved?.licenseHash && !reserved.licenseKey, "order reserves a verifier without storing a plaintext key");
+assert((await store.getByLicense(reserved?.licenseHash ?? "")) === null, "pending verifier cannot authorize Premium");
+assert(!("email" in wallet.json) && wallet.json.licenseKey === null, "create omits email and key");
+assert(cookies.length === 2 && cookies[0] !== cookies[1], "orders have independent receipts");
+const lookup = `/api/premium/status?orderId=${orderId}`;
+assert((await get(lookup, { origin: "http://pay.local" })).status === 200, "a same-origin browser can view its order");
+assert((await get(lookup, { origin: "https://other.example" })).status === 403, "a different origin cannot read an order");
+const byId = await get(lookup, { cookie: "" });
+assert(byId.status === 403 && !("transferCode" in byId.json), "an order number cannot open a payment");
+assert((await get(lookup, { cookie: cookies[0]! })).status === 403, "another order's cookie is insufficient");
+assert((await get(lookup, { cookie: cookies[1]!.split("=")[0] + "=" + cookies[0]!.split("=")[1] })).status === 403, "receipt is bound to this order");
+assert((await get(lookup, { cookie: cookies[1] + "; " + cookies[1] })).status === 403, "ambiguous receipts are not accepted");
+assert((await get(lookup, { "sec-fetch-site": "cross-site" })).status === 403, "cross-site reads are denied");
+assert((await get(lookup + "&orderId=" + orderId)).status === 403, "ambiguous order ID is not accepted");
 
 const badSign = signedIpn(orderId, 49000);
 const sig = String(badSign.signature);
@@ -205,7 +233,20 @@ assert(otherTrans.json.applied === false, "second transId does not grant again")
 const after = await get(`/api/premium/status?orderId=${orderId}`);
 assert(after.json.status === "paid" && typeof after.json.licenseKey === "string", "one license");
 const license = String(after.json.licenseKey);
-const active = await get(`/api/premium/status?license=${encodeURIComponent(license)}`);
+const persisted = await store.getOrder(orderId, clock);
+assert(!persisted?.licenseKey && persisted?.licenseHash === licenseHash(license), "new paid orders retain only the verifier");
+const withheld = await get(lookup, { cookie: "" });
+assert(withheld.status === 403 && !("licenseKey" in withheld.json) && !("email" in withheld.json), "no paid data by URL");
+assert(!("email" in after.json), "authorized status also omits email");
+const active = await get("/api/premium/status", { authorization: "Bearer " + license });
+assert(!("email" in active.json) && !("licenseKey" in active.json), "licence check returns no personal data or key");
+assert((await get("/api/premium/status?license=obsolete")).status === 400, "reject the old query parameter");
+assert((await get(lookup, { authorization: "Bearer " + license })).status === 400, "do not combine credentials");
+const savedClock = clock;
+clock += 48 * 60 * 60 * 1000;
+assert((await get(lookup)).status === 403, "receipt lifetime is also enforced on the server");
+assert((await get("/api/premium/status", { authorization: "Bearer " + license })).json.active === true, "receipt expiry leaves the purchased term intact");
+clock = savedClock;
 assert(active.json.active === true, "license is active");
 
 const code = String(tampered.json.transferCode);
@@ -244,15 +285,18 @@ assert(ret.headers.get("location") === "http://pay.local/nang-cap?orderId=BTDEMO
   const id = String(order.json.orderId);
   const paid = await post("/api/premium/confirm", { orderId: id }, { authorization: "Bearer admin-secret" });
   assert(paid.status === 200, "refund setup: paid");
-  const view = await handlePremium(new Request(`http://pay.local/api/premium/status?orderId=${id}`), env);
-  const key = String(((await view.json()) as Record<string, unknown>).licenseKey ?? "");
-  const before = await handlePremium(new Request(`http://pay.local/api/premium/status?license=${key}`), env);
-  assert(((await before.json()) as Record<string, unknown>).active === true, "licence active before refund");
+  const view = await get(`/api/premium/status?orderId=${id}`);
+  const key = String(view.json.licenseKey ?? "");
+  const auth = { authorization: "Bearer " + key };
+  const before = await get("/api/premium/status", auth);
+  assert(before.json.active === true, "licence active before refund");
   assert((await post("/api/premium/refund", { orderId: id })).status === 401, "refund needs admin");
   const done = await post("/api/premium/refund", { orderId: id }, { authorization: "Bearer admin-secret" });
   assert(done.status === 200, `refund ${done.status}`);
-  const after = await handlePremium(new Request(`http://pay.local/api/premium/status?license=${key}`), env);
-  assert(((await after.json()) as Record<string, unknown>).active === false, "licence inactive after refund");
+  const after = await get("/api/premium/status", auth);
+  assert(after.json.active === false, "licence inactive after refund");
+  const refunded = await get(`/api/premium/status?orderId=${id}`);
+  assert(refunded.json.status === "refunded" && refunded.json.licenseKey === null, "do not release a refunded key");
   assert((await post("/api/premium/refund", { orderId: id }, { authorization: "Bearer admin-secret" })).status === 404, "refund is not repeated");
 }
 
@@ -263,10 +307,13 @@ assert(prod.live && !prod.momoReady, "live deploy without MoMo secret is not MoM
 assert(prod.adminToken === "" && prod.webhookSecret === "", "placeholder or short secrets are refused when live");
 const forged = await handlePremium(new Request("http://pay.local/api/premium/ipn", { method: "POST", body: "{}" }), prod);
 assert(forged.status === 503, `ipn refused without a real MoMo secret ${forged.status}`);
-const walletProd = await handlePremium(new Request("http://pay.local/api/premium/create", { method: "POST", body: JSON.stringify({ email: "a@b.vn", plan: "month", method: "wallet" }) }), prod);
+const walletProd = await handlePremium(new Request("http://pay.local/api/premium/create", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: "a@b.vn", plan: "month", method: "wallet" }) }), prod);
 assert(walletProd.status === 503, "wallet order refused without MoMo");
-const bankProd = await handlePremium(new Request("http://pay.local/api/premium/create", { method: "POST", body: JSON.stringify({ email: "a@b.vn", plan: "month", method: "bank" }) }), prod);
+const bankProd = await handlePremium(new Request("http://pay.local/api/premium/create", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: "a@b.vn", plan: "month", method: "bank" }) }), prod);
 assert(bankProd.status === 200, `bank transfer still works without MoMo ${bankProd.status}`);
+const receipt = bankProd.headers.get("set-cookie") ?? "";
+assert(receipt.startsWith("__Host-") && ["; Secure", "; HttpOnly", "; SameSite=Lax", "; Path=/;", "; Max-Age=172800"].every(flag => receipt.includes(flag)), "live receipt is secure, host-only, time limited and HttpOnly");
+assert(!receipt.includes("Domain=") && bankProd.headers.get("cache-control") === "no-store", "the browser must not cache purchases");
 const dev = payEnv({ ADMIN_TOKEN: "doi-token-admin" });
 assert(!dev.live && dev.momoReady && dev.adminToken === "", "sandbox works locally, placeholders never do");
 assert(dev.samplePrices === false, "PREMIUM_SAMPLE defaults off");
