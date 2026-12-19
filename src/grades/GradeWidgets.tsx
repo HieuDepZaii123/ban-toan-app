@@ -4,6 +4,7 @@ import type { Lang } from "../lib/math.ts";
 import { t } from "../lib/text.ts";
 
 export function GradeWidgetView({ kind, lang = "vi" }: { kind: GradeWidget; lang?: Lang }) {
+  if (kind === "quadratic-general") return <GeneralQuadratic lang={lang} />;
   if (kind === "fraction") return <FractionBar lang={lang} />;
   if (kind === "line") return <NumberLine lang={lang} />;
   if (kind === "linear") return <LinearSlider lang={lang} />;
@@ -198,7 +199,7 @@ function QuadraticSlider({ lang }: { lang: Lang }) {
         {t(lang, "Hệ số a", "Coefficient a")}
         <input type="range" min={-2} max={2} step={1} value={a} aria-valuemin={-2} aria-valuemax={2} aria-valuenow={a} onChange={(event) => setA(Number(event.target.value))} />
       </label>
-      <p>{t(lang, `Tại x bằng 2, y bằng ${a * 4}. Đỉnh vẫn ở gốc tọa độ.`, `At x = 2, y = ${a * 4}. The vertex stays at the origin.`)}</p>
+      <p>{a === 0 ? t(lang, "Đồ thị là trục hoành, không có đỉnh parabol.", "The graph is the x-axis and has no parabola vertex.") : t(lang, `Tại x bằng 2, y bằng ${a * 4}. Đỉnh vẫn ở gốc tọa độ.`, `At x = 2, y = ${a * 4}. The vertex stays at the origin.`)}</p>
     </div>
   );
 }
@@ -217,4 +218,39 @@ function Graph({ points, label }: { points: { x: number; y: number }[]; label: s
       <polyline points={xy} className="grade-stroke" fill="none" />
     </svg>
   );
+}
+
+// Slider coefficients are integers. Keep non-integral coordinates and roots exact.
+function ratio(numerator: number, denominator: number): string {
+  const value = numerator / denominator;
+  if (Number.isInteger(value)) return String(value);
+  const sign = denominator < 0 ? -1 : 1;
+  return `${sign * numerator}/${Math.abs(denominator)}`;
+}
+
+function GeneralQuadratic({ lang }: { lang: Lang }) {
+  const [coefficients, setCoefficients] = useState({ a: 1, b: -3, c: 2 });
+  const { a, b, c } = coefficients;
+  const delta = b * b - 4 * a * c;
+  const points = Array.from({ length: 81 }, (_, i) => {
+    const x = -2 + i / 20;
+    return { x, y: a * x * x + b * x + c };
+  });
+  return <div className="grade-widget">
+    <Graph points={points} label={`y = ${a}x² + ${b}x + ${c}`} />
+    {(["a", "b", "c"] as const).map(key => <label key={key}>{t(lang, "Hệ số", "Coefficient")} {key}
+      <input type="range" min={-5} max={5} step={1} value={coefficients[key]}
+        onChange={event => setCoefficients(previous => ({ ...previous, [key]: Number(event.target.value) }))} />
+    </label>)}
+    {a === 0 ? (
+      <p>{t(lang, "Không phải phương trình bậc hai.", "This is not a quadratic equation.")} {b !== 0
+        ? `x = ${ratio(-c, b)}`
+        : c === 0 ? t(lang, "Vô số nghiệm.", "Infinitely many solutions.") : t(lang, "Vô nghiệm.", "No solution.")}</p>
+    ) : <>
+      <p>Delta = {delta}. {delta < 0 ? t(lang, "Vô nghiệm thực.", "No real roots.") : delta === 0
+        ? t(lang, "Nghiệm kép.", "One repeated root.") : t(lang, "Hai nghiệm thực phân biệt.", "Two distinct real roots.")}</p>
+      {delta >= 0 && <p>Viète: {t(lang, "tổng hai nghiệm", "sum of roots")} = {ratio(-b, a)}; {t(lang, "tích hai nghiệm", "product of roots")} = {ratio(c, a)}.</p>}
+      <p>{t(lang, "Đỉnh", "Vertex")} ({ratio(-b, 2 * a)}; {ratio(-delta, 4 * a)}).</p>
+    </>}
+  </div>;
 }

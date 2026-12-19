@@ -135,7 +135,7 @@ export function CryptoPay({
     let live = true;
     const pull = () => {
       void fetch("/api/premium/crypto", {
-        method: "POST",
+        method: "POST", cache: "no-store", credentials: "same-origin", redirect: "error",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ orderId, txHash: crypto.txHash }),
       }).then(async (res) => {
@@ -165,7 +165,7 @@ export function CryptoPay({
     setBusy(true);
     try {
       const res = await fetch("/api/premium/crypto", {
-        method: "POST",
+        method: "POST", cache: "no-store", credentials: "same-origin", redirect: "error",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ orderId, chain: id }),
       });
@@ -187,7 +187,7 @@ export function CryptoPay({
     setBusy(true);
     try {
       const res = await fetch("/api/premium/crypto", {
-        method: "POST",
+        method: "POST", cache: "no-store", credentials: "same-origin", redirect: "error",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ orderId, txHash: tx.trim() }),
       });

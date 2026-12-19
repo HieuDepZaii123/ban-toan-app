@@ -1,10 +1,10 @@
 export const SITE_TITLE = "Bàn Toán — Toán lớp 1–12, chuyên đề và lời giải";
 export const SITE_DESCRIPTION = "Không học thuộc công thức toán học, hãy hiểu nó. Toán lớp 1–12 với bài học có ví dụ, hình tương tác, bài luyện và lời giải từng bước.";
 
-export const PRODUCTION_SITE_URL = "https://ban-toan.app";
+export const PRODUCTION_SITE_URL = "https://ban-toan.vercel.app";
 
 export function resolveSeoSiteUrl(env: NodeJS.ProcessEnv = process.env): URL {
-  // Production must not inherit the former Vercel alias from stale environment settings.
+  // Production must not inherit the unconnected custom domain from stale environment settings.
   const configured = env.VERCEL_ENV === "production"
     ? PRODUCTION_SITE_URL
     : env.SEO_SITE_URL?.trim() || PRODUCTION_SITE_URL;

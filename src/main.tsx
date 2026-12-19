@@ -14,10 +14,12 @@ createRoot(root).render(
 
 if (import.meta.env.PROD) {
   window.addEventListener("load", () => {
+    const retryWhenOnline = () => window.addEventListener("online", start, { once: true });
     const start = () => {
       void import("virtual:pwa-register").then(({ registerSW }) => {
-        registerSW({ immediate: true });
-      });
+        // The registration itself can fail even when the module was cached.
+        registerSW({ immediate: true, onRegisterError: retryWhenOnline });
+      }).catch(retryWhenOnline);
     };
     const host = window as Window & {
       requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;

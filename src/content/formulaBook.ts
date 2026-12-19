@@ -1,6 +1,6 @@
 import { matchesTerms, searchTerms } from "../lib/text.ts";
 
-type FormulaItem = { name: string; tex: string };
+type FormulaItem = { name: string; nameEn?: string; tex: string; note?: string; noteEn?: string };
 export type FormulaGroup = { title: string; items: FormulaItem[] };
 
 import { formulaGroups } from "./formulaBook.generated.ts";
@@ -10,7 +10,9 @@ export function searchFormulas(query: string): FormulaGroup[] {
   const terms = searchTerms(query);
   if (terms.length === 0) return formulaGroups;
   return formulaGroups.flatMap((group) => {
-    const items = group.items.filter((item) => matchesTerms(`${group.title} ${item.name} ${item.tex}`, terms));
+    const items = group.items.filter((item) =>
+      matchesTerms([group.title, item.name, item.nameEn, item.note, item.noteEn, item.tex].join(" "), terms),
+    );
     return items.length ? [{ title: group.title, items }] : [];
   });
 }

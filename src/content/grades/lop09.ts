@@ -309,6 +309,182 @@ export const lop09: GradeBook = {
           "pitfalls": undefined,
           "dataNote": undefined,
           "widget": "quadratic"
+        },
+        {
+          "id": "hoc-may-9",
+          "title": "Bình phương sai số",
+          "titleEn": "Squared error",
+          "summary": "Bình phương phần dư khiến hai sai số trái dấu không triệt tiêu nhau. Sai lệch gấp đôi tạo mức phạt gấp bốn.",
+          "dataNote": "Thử trên mô phỏng với bộ số riêng. Tìm độ dốc cho sai số bình phương trung bình nhỏ nhất trên thanh trượt.",
+          "examples": [
+            {
+              "prompt": "Với giá trị thật 5 và dự đoán 8, bình phương sai số bằng bao nhiêu?",
+              "steps": [
+                {
+                  "claim": "Phần dư là 5 − 8 = −3.",
+                  "why": "Tính hiệu giữa giá trị thật và dự đoán."
+                },
+                {
+                  "claim": "Ta tính được (5-8)² = 9.",
+                  "why": "Bình phương toàn bộ hiệu vừa tính."
+                }
+              ],
+              "ket": "Kết quả là 9.",
+              "checks": [
+                {
+                  "expr": "(5-8)**2",
+                  "expect": "9"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Với giá trị thật 7 và dự đoán 5, bình phương sai số bằng bao nhiêu?",
+              "answer": "Kết quả là 4.",
+              "why": "Bình phương toàn bộ hiệu vừa tính. Ta tính được (7-5)² = 4.",
+              "checks": [
+                {
+                  "expr": "(7-5)**2",
+                  "expect": "4"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Tính hiệu giữa giá trị thật và dự đoán."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 4
+              }
+            },
+            {
+              "prompt": "Với giá trị thật 2 và dự đoán 10, bình phương sai số bằng bao nhiêu?",
+              "answer": "Kết quả là 64.",
+              "why": "Bình phương toàn bộ hiệu vừa tính. Ta tính được (2-10)² = 64.",
+              "checks": [
+                {
+                  "expr": "(2-10)**2",
+                  "expect": "64"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Tính hiệu giữa giá trị thật và dự đoán."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 64
+              }
+            },
+            {
+              "prompt": "Với giá trị thật -3 và dự đoán 6, bình phương sai số bằng bao nhiêu?",
+              "answer": "Kết quả là 81.",
+              "why": "Bình phương toàn bộ hiệu vừa tính. Ta tính được (-3-6)² = 81.",
+              "checks": [
+                {
+                  "expr": "(-3-6)**2",
+                  "expect": "81"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Tính hiệu giữa giá trị thật và dự đoán."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 81
+              }
+            }
+          ]
+        },
+        {
+          "id": "hoc-may-tiep-9",
+          "title": "Hai sai số có triệt tiêu nhau?",
+          "titleEn": "Do opposite errors cancel?",
+          "summary": "MSE là trung bình các bình phương phần dư. Bình phương khiến hai sai số trái dấu không thể bù trừ nhau.",
+          "dataNote": "Thử trên mô phỏng với bộ số riêng. Thay đổi độ dốc và quan sát MSE khi đường thẳng đi qua giữa các điểm.",
+          "examples": [
+            {
+              "prompt": "Hai phần dư là -3 và 3. Tính MSE của hai dự đoán.",
+              "steps": [
+                {
+                  "claim": "Hai bình phương đều bằng 9 dù phần dư có tổng bằng 0.",
+                  "why": "Bình phương từng số trước khi cộng."
+                },
+                {
+                  "claim": "Ta tính được ((-3)²+(3)²) ÷ 2 = 9.",
+                  "why": "Có hai dự đoán nên chia tổng bình phương cho 2."
+                }
+              ],
+              "ket": "Kết quả là 9.",
+              "checks": [
+                {
+                  "expr": "((-3)**2+(3)**2)/2",
+                  "expect": "9"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Hai phần dư là 0 và 4. Tính MSE của hai dự đoán.",
+              "answer": "Kết quả là 8.",
+              "why": "Có hai dự đoán nên chia tổng bình phương cho 2. Ta tính được ((0)²+(4)²) ÷ 2 = 8.",
+              "checks": [
+                {
+                  "expr": "((0)**2+(4)**2)/2",
+                  "expect": "8"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Bình phương từng số trước khi cộng."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 8
+              }
+            },
+            {
+              "prompt": "Hai phần dư là -1 và 5. Tính MSE của hai dự đoán.",
+              "answer": "Kết quả là 13.",
+              "why": "Có hai dự đoán nên chia tổng bình phương cho 2. Ta tính được ((-1)²+(5)²) ÷ 2 = 13.",
+              "checks": [
+                {
+                  "expr": "((-1)**2+(5)**2)/2",
+                  "expect": "13"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Bình phương từng số trước khi cộng."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 13
+              }
+            },
+            {
+              "prompt": "Hai phần dư là -6 và -2. Tính MSE của hai dự đoán.",
+              "answer": "Kết quả là 20.",
+              "why": "Có hai dự đoán nên chia tổng bình phương cho 2. Ta tính được ((-6)²+(-2)²) ÷ 2 = 20.",
+              "checks": [
+                {
+                  "expr": "((-6)**2+(-2)**2)/2",
+                  "expect": "20"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Bình phương từng số trước khi cộng."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 20
+              }
+            }
+          ]
         }
       ],
       "titleEn": "The function $y=ax^2$"
@@ -545,7 +721,7 @@ export const lop09: GradeBook = {
           "whyTrue": undefined,
           "pitfalls": undefined,
           "dataNote": undefined,
-          "widget": "quadratic"
+          "widget": "quadratic-general"
         },
         {
           "id": "viete",
@@ -618,7 +794,7 @@ export const lop09: GradeBook = {
           "whyTrue": undefined,
           "pitfalls": undefined,
           "dataNote": undefined,
-          "widget": "quadratic"
+          "widget": "quadratic-general"
         }
       ],
       "titleEn": "Quadratic equations"
@@ -1428,6 +1604,189 @@ export const lop09: GradeBook = {
         }
       ],
       "titleEn": "Relative frequency"
+    },
+    {
+      "id": "kinh-te-9",
+      "title": "Toán và kinh tế trong đời sống",
+      "titleEn": "Everyday maths and economics",
+      "lessons": [
+        {
+          "id": "hoa-von",
+          "title": "Điểm hòa vốn của gian hàng",
+          "titleEn": "A stall’s break-even point",
+          "summary": "Hòa vốn khi doanh thu bằng tổng chi phí. Giả sử làm bao nhiêu bán hết bấy nhiêu, giá bán và chi phí mỗi sản phẩm không đổi.",
+          "dataNote": "Số liệu giả định.",
+          "examples": [
+            {
+              "prompt": "Tiền thuê quầy là 120 nghìn đồng. Mỗi túi bán 20 nghìn đồng và tốn 12 nghìn đồng để làm. Không có chi phí khác. Bán bao nhiêu túi thì hòa vốn?",
+              "steps": [
+                {
+                  "claim": "Gọi x là số túi, ta có $20x=120+12x$.",
+                  "why": "Mỗi sản phẩm bán ra giúp bù một phần chi phí cố định bằng giá bán trừ chi phí biến đổi của sản phẩm đó."
+                },
+                {
+                  "claim": "Ta tính được $120\\div (20-12)=15$.",
+                  "why": "Chia tiền thuê cho phần mỗi túi đóng góp sau khi trừ chi phí làm túi."
+                }
+              ],
+              "ket": "Kết quả là 15 túi.",
+              "checks": [
+                {
+                  "expr": "120/(20-12)",
+                  "expect": "15"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Tiền thuê quầy là 90 nghìn đồng. Mỗi túi bán 15 nghìn đồng và tốn 10 nghìn đồng để làm. Không có chi phí khác. Bán bao nhiêu túi thì hòa vốn?",
+              "answer": "Kết quả là 18 túi.",
+              "why": "Chia tiền thuê cho phần mỗi túi đóng góp sau khi trừ chi phí làm túi. Ta tính được $90\\div (15-10)=18$.",
+              "checks": [
+                {
+                  "expr": "90/(15-10)",
+                  "expect": "18"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Chia tiền thuê cho phần mỗi túi đóng góp sau khi trừ chi phí làm túi."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 18
+              }
+            },
+            {
+              "prompt": "Tiền thuê quầy là 240 nghìn đồng. Mỗi túi bán 32 nghìn đồng và tốn 20 nghìn đồng để làm. Không có chi phí khác. Bán bao nhiêu túi thì hòa vốn?",
+              "answer": "Kết quả là 20 túi.",
+              "why": "Chia tiền thuê cho phần mỗi túi đóng góp sau khi trừ chi phí làm túi. Ta tính được $240\\div (32-20)=20$.",
+              "checks": [
+                {
+                  "expr": "240/(32-20)",
+                  "expect": "20"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Chia tiền thuê cho phần mỗi túi đóng góp sau khi trừ chi phí làm túi."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 20
+              }
+            },
+            {
+              "prompt": "Tiền thuê quầy là 375 nghìn đồng. Mỗi túi bán 40 nghìn đồng và tốn 25 nghìn đồng để làm. Không có chi phí khác. Bán bao nhiêu túi thì hòa vốn?",
+              "answer": "Kết quả là 25 túi.",
+              "why": "Chia tiền thuê cho phần mỗi túi đóng góp sau khi trừ chi phí làm túi. Ta tính được $375\\div (40-25)=25$.",
+              "checks": [
+                {
+                  "expr": "375/(40-25)",
+                  "expect": "25"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Chia tiền thuê cho phần mỗi túi đóng góp sau khi trừ chi phí làm túi."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 25
+              }
+            }
+          ]
+        },
+        {
+          "id": "he-gia-ve",
+          "title": "Hệ phương trình giá vé",
+          "titleEn": "Ticket prices and simultaneous equations",
+          "summary": "Hai loại vé có giá cố định. Dùng số vé và tổng tiền để tìm số vé từng loại.",
+          "dataNote": "Số liệu giả định.",
+          "examples": [
+            {
+              "prompt": "Thu 160 nghìn đồng từ 10 vé. Vé thường giá 10 nghìn đồng, vé đặc biệt giá 20 nghìn đồng. Đã bán bao nhiêu vé đặc biệt?",
+              "steps": [
+                {
+                  "claim": "Gọi x là số vé đặc biệt và y là số vé thường. Ta có $x+y=10$ và $20x+10y=160$.",
+                  "why": "Nếu tạm tính tất cả theo giá thấp, mỗi vé giá cao làm tổng tiền tăng đúng bằng chênh lệch hai giá."
+                },
+                {
+                  "claim": "Ta tính được $(160-10\\times 10)\\div (20-10)=6$.",
+                  "why": "Trừ tiền giả định nếu toàn vé thường rồi chia cho chênh lệch giá vé."
+                }
+              ],
+              "ket": "Kết quả là 6 vé đặc biệt.",
+              "checks": [
+                {
+                  "expr": "(160-10*10)/(20-10)",
+                  "expect": "6"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Thu 90 nghìn đồng từ 6 vé. Vé thường giá 10 nghìn đồng, vé đặc biệt giá 20 nghìn đồng. Đã bán bao nhiêu vé đặc biệt?",
+              "answer": "Kết quả là 3 vé đặc biệt.",
+              "why": "Trừ tiền giả định nếu toàn vé thường rồi chia cho chênh lệch giá vé. Ta tính được $(90-6\\times 10)\\div (20-10)=3$.",
+              "checks": [
+                {
+                  "expr": "(90-6*10)/(20-10)",
+                  "expect": "3"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Trừ tiền giả định nếu toàn vé thường rồi chia cho chênh lệch giá vé."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 3
+              }
+            },
+            {
+              "prompt": "Thu 225 nghìn đồng từ 12 vé. Vé thường giá 15 nghìn đồng, vé đặc biệt giá 30 nghìn đồng. Đã bán bao nhiêu vé đặc biệt?",
+              "answer": "Kết quả là 3 vé đặc biệt.",
+              "why": "Trừ tiền giả định nếu toàn vé thường rồi chia cho chênh lệch giá vé. Ta tính được $(225-12\\times 15)\\div (30-15)=3$.",
+              "checks": [
+                {
+                  "expr": "(225-12*15)/(30-15)",
+                  "expect": "3"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Trừ tiền giả định nếu toàn vé thường rồi chia cho chênh lệch giá vé."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 3
+              }
+            },
+            {
+              "prompt": "Thu 560 nghìn đồng từ 25 vé. Vé thường giá 20 nghìn đồng, vé đặc biệt giá 35 nghìn đồng. Đã bán bao nhiêu vé đặc biệt?",
+              "answer": "Kết quả là 4 vé đặc biệt.",
+              "why": "Trừ tiền giả định nếu toàn vé thường rồi chia cho chênh lệch giá vé. Ta tính được $(560-25\\times 20)\\div (35-20)=4$.",
+              "checks": [
+                {
+                  "expr": "(560-25*20)/(35-20)",
+                  "expect": "4"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Trừ tiền giả định nếu toàn vé thường rồi chia cho chênh lệch giá vé."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 4
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 };

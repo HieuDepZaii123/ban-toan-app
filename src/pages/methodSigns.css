@@ -1,0 +1,7 @@
+.method-signs { overflow-x: auto; margin-block: 1rem; max-width: 100%; }
+.method-signs table { width: 100%; border-collapse: collapse; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.method-signs caption { text-align: left; font-weight: 600; padding-bottom: .5rem; }
+.method-signs :is(th,td) { text-align: center; padding: .45rem .35rem; border: 1px solid var(--line); }
+.method-signs th:first-child { position: sticky; left: 0; background: var(--sheet); }
+.method-signs tr > :nth-child(odd):not(:first-child) { background: var(--plot-grid); }
+.method-signs .sign-result { color: var(--accent); background: var(--accent-soft); font-weight: 700; }

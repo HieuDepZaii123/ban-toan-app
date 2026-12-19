@@ -1,6 +1,5 @@
 import katex from "katex";
 import { useMemo } from "react";
-import "katex/dist/katex.min.css";
 
 function escapeHtml(value: string): string {
   return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");

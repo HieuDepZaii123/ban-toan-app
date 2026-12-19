@@ -763,6 +763,94 @@ pub(super) static LOP12: Node = Object(&[
                     ("dataNote", Undefined),
                     ("widget", Undefined),
                 ]),
+                Object(&[
+                    ("id", Text("hoc-may-12")),
+                    ("title", Text("Một bước giảm theo đạo hàm")),
+                    ("titleEn", Text("One gradient descent step")),
+                    ("summary", Text("Xét hàm mất mát L(w) = (w − c)². Với tốc độ học 1/4, cập nhật bằng cách trừ một phần tư đạo hàm tại w.")),
+                    ("dataNote", Text("Thử trên mô phỏng với bộ số riêng. Đổi tốc độ học và tìm bước có lỗi xác thực thấp nhất trong ví dụ mô phỏng.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Ban đầu w = 10 và c = 2. Sau một bước, w mới bằng bao nhiêu?")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Đạo hàm bằng 2 × (10 − 2) = 16.")),
+                                    ("why", Text("Tính đạo hàm tại điểm hiện tại bằng 2(w − c).")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Ta tính được 10-2 × (10-2) ÷ 4 = 6.")),
+                                    ("why", Text("Trừ một phần tư đạo hàm để đi về phía cực tiểu.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Kết quả là 6.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("10-2*(10-2)/4")),
+                                    ("expect", Text("6")),
+                                ]),
+                            ])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Ban đầu w = 6 và c = 0. Sau một bước, w mới bằng bao nhiêu?")),
+                            ("answer", Text("Kết quả là 3.")),
+                            ("why", Text("Trừ một phần tư đạo hàm để đi về phía cực tiểu. Ta tính được 6-2 × (6-0) ÷ 4 = 3.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("6-2*(6-0)/4")),
+                                    ("expect", Text("3")),
+                                ]),
+                            ])),
+                            ("stars", Int(1)),
+                            ("hints", List(&[
+                                Text("Tính đạo hàm tại điểm hiện tại bằng 2(w − c)."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(3)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Ban đầu w = 2 và c = 8. Sau một bước, w mới bằng bao nhiêu?")),
+                            ("answer", Text("Kết quả là 5.")),
+                            ("why", Text("Trừ một phần tư đạo hàm để đi về phía cực tiểu. Ta tính được 2-2 × (2-8) ÷ 4 = 5.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("2-2*(2-8)/4")),
+                                    ("expect", Text("5")),
+                                ]),
+                            ])),
+                            ("stars", Int(2)),
+                            ("hints", List(&[
+                                Text("Tính đạo hàm tại điểm hiện tại bằng 2(w − c)."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(5)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Ban đầu w = -6 và c = 4. Sau một bước, w mới bằng bao nhiêu?")),
+                            ("answer", Text("Kết quả là -1.")),
+                            ("why", Text("Trừ một phần tư đạo hàm để đi về phía cực tiểu. Ta tính được -6-2 × (-6-4) ÷ 4 = -1.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("-6-2*(-6-4)/4")),
+                                    ("expect", Text("-1")),
+                                ]),
+                            ])),
+                            ("stars", Int(3)),
+                            ("hints", List(&[
+                                Text("Tính đạo hàm tại điểm hiện tại bằng 2(w − c)."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(-1)),
+                            ])),
+                        ]),
+                    ])),
+                ]),
             ])),
             ("titleEn", Text("Statistics for grouped data")),
         ]),
@@ -773,25 +861,25 @@ pub(super) static LOP12: Node = Object(&[
                 Object(&[
                     ("id", Text("z-test")),
                     ("title", Text("Kiểm định z")),
-                    ("summary", Text("Kiểm định $z$ so sánh trung bình mẫu với một giá trị giả định $\\mu_0$ khi đã biết độ lệch chuẩn tổng thể $\\sigma$, hoặc khi mẫu lớn. Thống kê là $z=\\frac{\\bar x-\\mu_0}{\\sigma/\\sqrt n}$. Với mức ý nghĩa $\\alpha=5\\%$ hai phía, ngưỡng là $1,96$.")),
+                    ("summary", Text("Với mẫu ngẫu nhiên độc lập và độ lệch chuẩn tổng thể $\\sigma>0$ đã biết, dùng $z=\\frac{\\bar x-\\mu_0}{\\sigma/\\sqrt n}$ để kiểm định $H_0$ cho rằng $\\mu=\\mu_0$. Khi tổng thể có phân phối chuẩn, kiểm định hai phía ở mức $\\alpha=5\\%$ có ngưỡng xấp xỉ $\\pm 1{,}96$.")),
                     ("examples", List(&[
                         Object(&[
-                            ("prompt", Text("Mẫu $n=36$ có trung bình $\\bar x=7,5$. Giả thuyết $H_0$: $\\mu_0=8$ và $\\sigma=1$. Kiểm định ở mức $5\\%$.")),
+                            ("prompt", Text("Lấy mẫu ngẫu nhiên gồm $36$ quan sát độc lập từ tổng thể chuẩn có $\\sigma=1$. Biết $\\bar x=7{,}5$, hãy kiểm định $H_0$ cho rằng $\\mu=8$ so với $H_1$ cho rằng $\\mu\\ne 8$ ở mức $5\\%$.")),
                             ("steps", List(&[
                                 Object(&[
                                     ("claim", Text("Sai số chuẩn bằng $\\sigma/\\sqrt n=1/6$.")),
                                     ("why", Text("Sai số chuẩn đo độ dao động của trung bình mẫu, nhỏ hơn độ lệch chuẩn của từng quan sát.")),
                                 ]),
                                 Object(&[
-                                    ("claim", Text("Thống kê $z=(7,5-8)/(1/6)=-3$.")),
-                                    ("why", Text("Tử là khoảng cách từ trung bình mẫu tới giá trị giả định, mẫu là sai số chuẩn.")),
+                                    ("claim", Text("Thống kê $z=(7{,}5-8)/(1/6)=-3$.")),
+                                    ("why", Text("Tử số là độ lệch có dấu giữa trung bình mẫu và giá trị giả định. Mẫu số là sai số chuẩn.")),
                                 ]),
                                 Object(&[
                                     ("claim", Text("Vì $|z|=3>1,96$ nên bác bỏ $H_0$ ở mức $5\\%$.")),
-                                    ("why", Text("Ngưỡng hai phía $1,96$ ứng với $5%$. Giá trị tuyệt đối vượt ngưỡng thì kết luận có khác biệt.")),
+                                    ("why", Text("Chia mức ý nghĩa $5\\%$ đều cho hai đuôi, mỗi đuôi $2{,}5\\%$. Giá trị $|z|$ vượt ngưỡng xấp xỉ $1{,}96$.")),
                                 ]),
                             ])),
-                            ("ket", Text("Trung bình khác $8$ ở mức ý nghĩa $5\\%$.")),
+                            ("ket", Text("Ở mức ý nghĩa $5\\%$, có đủ bằng chứng để kết luận trung bình tổng thể khác $8$.")),
                             ("checks", List(&[Object(&[("expr", Text("(Rational(15,2)-8)/(1/sqrt(36))")), ("expect", Text("-3"))])])),
                         ]),
                     ])),
@@ -809,7 +897,7 @@ pub(super) static LOP12: Node = Object(&[
                             ("why", Text("Chia độ lệch chuẩn cho căn bậc hai của cỡ mẫu, tức chia $10$ cho $10$.")),
                         ]),
                         Object(&[
-                            ("prompt", Text("Mẫu $n=64$ có $\\bar x=48$, $\\mu_0=50$ và $\\sigma=8$. Tính $z$ và cho biết có bác bỏ $H_0$ ở mức $5\\%$ không.")),
+                            ("prompt", Text("Mẫu $n=64$ có $\\bar x=48$, $\\mu_0=50$ và $\\sigma=8$. Tính $z$ và cho biết có bác bỏ $H_0$ trong kiểm định hai phía ở mức $5\\%$ không.")),
                             ("answer", Text("Ta có $z=-2$ nên bác bỏ $H_0$ vì $|z|>1,96$.")),
                             ("checks", List(&[
                                 Object(&[("expr", Text("(48-50)/(8/sqrt(64))")), ("expect", Text("-2"))]),
@@ -822,8 +910,8 @@ pub(super) static LOP12: Node = Object(&[
                     ("titleEn", Text("The z-test")),
                     ("figure", Undefined),
                     ("topicId", Text("thong-ke")),
-                    ("whyTrue", Text("Trung bình mẫu dao động quanh trung bình tổng thể theo phân phối chuẩn khi mẫu lớn. Chia khoảng lệch cho sai số chuẩn thì được một đại lượng so sánh được với ngưỡng chuẩn.")),
-                    ("pitfalls", Text("Dùng kiểm định $z$ khi chưa biết $\\sigma$ và mẫu nhỏ, hoặc quên nhân đôi mức ý nghĩa khi kiểm định hai phía. Trường hợp đó phải dùng kiểm định $t$.")),
+                    ("whyTrue", Text("Khi $H_0$ đúng và tổng thể chuẩn, thống kê $z$ có phân phối chuẩn tắc. Với tổng thể không chuẩn có phương sai hữu hạn, có thể dùng xấp xỉ chuẩn nếu mẫu độc lập, cùng phân phối và đủ lớn.")),
+                    ("pitfalls", Text("Kiểm định hai phía dành $\\alpha/2$ cho mỗi đuôi. Nếu chưa biết $\\sigma$ và lấy mẫu ngẫu nhiên độc lập từ tổng thể chuẩn, dùng kiểm định $t$ với $n-1$ bậc tự do khi $n>1$ và độ lệch chuẩn mẫu dương.")),
                     ("dataNote", Undefined),
                     ("widget", Undefined),
                 ]),
@@ -1115,6 +1203,94 @@ pub(super) static LOP12: Node = Object(&[
                     ("pitfalls", Undefined),
                     ("dataNote", Undefined),
                     ("widget", Undefined),
+                ]),
+                Object(&[
+                    ("id", Text("hoc-may-tiep-12")),
+                    ("title", Text("Một từ khóa có đủ để kết luận?")),
+                    ("titleEn", Text("Is one keyword enough?")),
+                    ("summary", Text("Bộ lọc thư dùng xác suất có điều kiện. Khi biết thư có từ khóa, ta chỉ xét những thư chứa từ đó, kể cả thư thường.")),
+                    ("dataNote", Text("Thử trên mô phỏng với bộ số riêng. Đặt tỉ lệ thư rác ở 20% rồi so với ví dụ. Giảm xuống 1% và giải thích sự thay đổi.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Có 20 thư rác và 80 thư thường. Đúng 80% thư rác và 10% thư thường có từ khóa. Chọn đều một thư trong nhóm có từ khóa. Xác suất là thư rác bằng bao nhiêu phần trăm? Nhập số.")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Có 16 thư rác và 8 thư thường chứa từ khóa. Trong 24 thư này, 16/24 là thư rác.")),
+                                    ("why", Text("Đếm số thư có từ khóa riêng trong mỗi nhóm.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Ta tính được 100 × 8 × 20 ÷ (8 × 20+80) = 200/3.")),
+                                    ("why", Text("Chia số thư rác khớp cho tổng số thư khớp dương. Nhân cả tử và mẫu với 10 để bỏ số thập phân.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Kết quả là 200/3 %.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("100*8*20/(8*20+80)")),
+                                    ("expect", Text("200/3")),
+                                ]),
+                            ])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Có 10 thư rác và 80 thư thường. Đúng 80% thư rác và 10% thư thường có từ khóa. Chọn đều một thư trong nhóm có từ khóa. Xác suất là thư rác bằng bao nhiêu phần trăm? Nhập số.")),
+                            ("answer", Text("Kết quả là 50 %.")),
+                            ("why", Text("Chia số thư rác khớp cho tổng số thư khớp dương. Nhân cả tử và mẫu với 10 để bỏ số thập phân. Ta tính được 100 × 8 × 10 ÷ (8 × 10+80) = 50.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("100*8*10/(8*10+80)")),
+                                    ("expect", Text("50")),
+                                ]),
+                            ])),
+                            ("stars", Int(1)),
+                            ("hints", List(&[
+                                Text("Đếm số thư có từ khóa riêng trong mỗi nhóm."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(50)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Có 15 thư rác và 40 thư thường. Đúng 80% thư rác và 10% thư thường có từ khóa. Chọn đều một thư trong nhóm có từ khóa. Xác suất là thư rác bằng bao nhiêu phần trăm? Nhập số.")),
+                            ("answer", Text("Kết quả là 75 %.")),
+                            ("why", Text("Chia số thư rác khớp cho tổng số thư khớp dương. Nhân cả tử và mẫu với 10 để bỏ số thập phân. Ta tính được 100 × 8 × 15 ÷ (8 × 15+40) = 75.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("100*8*15/(8*15+40)")),
+                                    ("expect", Text("75")),
+                                ]),
+                            ])),
+                            ("stars", Int(2)),
+                            ("hints", List(&[
+                                Text("Đếm số thư có từ khóa riêng trong mỗi nhóm."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(75)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Có 5 thư rác và 160 thư thường. Đúng 80% thư rác và 10% thư thường có từ khóa. Chọn đều một thư trong nhóm có từ khóa. Xác suất là thư rác bằng bao nhiêu phần trăm? Nhập số.")),
+                            ("answer", Text("Kết quả là 20 %.")),
+                            ("why", Text("Chia số thư rác khớp cho tổng số thư khớp dương. Nhân cả tử và mẫu với 10 để bỏ số thập phân. Ta tính được 100 × 8 × 5 ÷ (8 × 5+160) = 20.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("100*8*5/(8*5+160)")),
+                                    ("expect", Text("20")),
+                                ]),
+                            ])),
+                            ("stars", Int(3)),
+                            ("hints", List(&[
+                                Text("Đếm số thư có từ khóa riêng trong mỗi nhóm."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(20)),
+                            ])),
+                        ]),
+                    ])),
                 ]),
             ])),
             ("titleEn", Text("Probability")),

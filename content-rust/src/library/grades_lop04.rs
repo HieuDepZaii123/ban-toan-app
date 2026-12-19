@@ -421,8 +421,367 @@ pub(super) static LOP04: Node = Object(&[
                     ("dataNote", Undefined),
                     ("widget", Undefined),
                 ]),
+                Object(&[
+                    ("id", Text("hoc-may-4")),
+                    ("title", Text("Tìm tâm của một nhóm")),
+                    ("titleEn", Text("Finding a cluster centre")),
+                    ("summary", Text("Trong K-means, mỗi nhóm có một tâm. Trên trục số, tâm mới là trung bình cộng các vị trí trong nhóm.")),
+                    ("dataNote", Text("Thử trên mô phỏng với bộ số riêng. Tiến một vòng và theo dõi tâm nào di chuyển.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Một nhóm có ba điểm ở 2, 4, 9. Tâm mới ở số nào?")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Tổng vị trí là 2 + 4 + 9 = 15.")),
+                                    ("why", Text("Cộng cả ba vị trí trong cùng nhóm.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Ta tính được (2+4+9) ÷ 3 = 5.")),
+                                    ("why", Text("Chia tổng cho đúng số điểm đã cộng.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Kết quả là 5.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("(2+4+9)/3")),
+                                    ("expect", Text("5")),
+                                ]),
+                            ])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Một nhóm có ba điểm ở 1, 3, 5. Tâm mới ở số nào?")),
+                            ("answer", Text("Kết quả là 3.")),
+                            ("why", Text("Chia tổng cho đúng số điểm đã cộng. Ta tính được (1+3+5) ÷ 3 = 3.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("(1+3+5)/3")),
+                                    ("expect", Text("3")),
+                                ]),
+                            ])),
+                            ("stars", Int(1)),
+                            ("hints", List(&[
+                                Text("Cộng cả ba vị trí trong cùng nhóm."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(3)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Một nhóm có ba điểm ở 4, 7, 13. Tâm mới ở số nào?")),
+                            ("answer", Text("Kết quả là 8.")),
+                            ("why", Text("Chia tổng cho đúng số điểm đã cộng. Ta tính được (4+7+13) ÷ 3 = 8.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("(4+7+13)/3")),
+                                    ("expect", Text("8")),
+                                ]),
+                            ])),
+                            ("stars", Int(2)),
+                            ("hints", List(&[
+                                Text("Cộng cả ba vị trí trong cùng nhóm."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(8)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Một nhóm có ba điểm ở 6, 6, 15. Tâm mới ở số nào?")),
+                            ("answer", Text("Kết quả là 9.")),
+                            ("why", Text("Chia tổng cho đúng số điểm đã cộng. Ta tính được (6+6+15) ÷ 3 = 9.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("(6+6+15)/3")),
+                                    ("expect", Text("9")),
+                                ]),
+                            ])),
+                            ("stars", Int(3)),
+                            ("hints", List(&[
+                                Text("Cộng cả ba vị trí trong cùng nhóm."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(9)),
+                            ])),
+                        ]),
+                    ])),
+                ]),
+                Object(&[
+                    ("id", Text("hoc-may-tiep-4")),
+                    ("title", Text("Tâm cụm dịch đi đâu?")),
+                    ("titleEn", Text("Updating a cluster centre")),
+                    ("summary", Text("Biết trung bình và số điểm, ta tìm lại tổng cũ. Khi thêm một điểm vào cụm, cả tổng và số điểm đều thay đổi.")),
+                    ("dataNote", Text("Thử trên mô phỏng với bộ số riêng. So sánh hai vòng đầu và tìm tâm dịch chuyển nhiều hơn.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Ba điểm trên trục số có trung bình 4. Thêm điểm 12 vào nhóm. Tâm mới ở số nào?")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Tổng cũ bằng 3 × 4 = 12. Tổng mới bằng 24.")),
+                                    ("why", Text("Nhân trung bình cũ với 3 để lấy tổng cũ.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Ta tính được (3 × 4+12) ÷ 4 = 6.")),
+                                    ("why", Text("Chia tổng mới cho 4 vì bốn điểm có vai trò ngang nhau.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Kết quả là 6.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("(3*4+12)/4")),
+                                    ("expect", Text("6")),
+                                ]),
+                            ])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Ba điểm trên trục số có trung bình 6. Thêm điểm 6 vào nhóm. Tâm mới ở số nào?")),
+                            ("answer", Text("Kết quả là 6.")),
+                            ("why", Text("Chia tổng mới cho 4 vì bốn điểm có vai trò ngang nhau. Ta tính được (3 × 6+6) ÷ 4 = 6.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("(3*6+6)/4")),
+                                    ("expect", Text("6")),
+                                ]),
+                            ])),
+                            ("stars", Int(1)),
+                            ("hints", List(&[
+                                Text("Nhân trung bình cũ với 3 để lấy tổng cũ."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(6)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Ba điểm trên trục số có trung bình 8. Thêm điểm 4 vào nhóm. Tâm mới ở số nào?")),
+                            ("answer", Text("Kết quả là 7.")),
+                            ("why", Text("Chia tổng mới cho 4 vì bốn điểm có vai trò ngang nhau. Ta tính được (3 × 8+4) ÷ 4 = 7.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("(3*8+4)/4")),
+                                    ("expect", Text("7")),
+                                ]),
+                            ])),
+                            ("stars", Int(2)),
+                            ("hints", List(&[
+                                Text("Nhân trung bình cũ với 3 để lấy tổng cũ."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(7)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Ba điểm trên trục số có trung bình 13. Thêm điểm 1 vào nhóm. Tâm mới ở số nào?")),
+                            ("answer", Text("Kết quả là 10.")),
+                            ("why", Text("Chia tổng mới cho 4 vì bốn điểm có vai trò ngang nhau. Ta tính được (3 × 13+1) ÷ 4 = 10.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("(3*13+1)/4")),
+                                    ("expect", Text("10")),
+                                ]),
+                            ])),
+                            ("stars", Int(3)),
+                            ("hints", List(&[
+                                Text("Nhân trung bình cũ với 3 để lấy tổng cũ."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(10)),
+                            ])),
+                        ]),
+                    ])),
+                ]),
             ])),
             ("titleEn", Text("Averages and bar charts")),
+        ]),
+        Object(&[
+            ("id", Text("kinh-te-4")),
+            ("title", Text("Toán và kinh tế trong đời sống")),
+            ("titleEn", Text("Everyday maths and economics")),
+            ("lessons", List(&[
+                Object(&[
+                    ("id", Text("chia-quy")),
+                    ("title", Text("Chia quỹ lớp theo phân số")),
+                    ("titleEn", Text("Dividing a class fund")),
+                    ("summary", Text("Muốn dành một phần quỹ cho sách, chia quỹ thành các phần bằng nhau theo mẫu số rồi lấy số phần bằng tử số.")),
+                    ("dataNote", Text("Số liệu giả định.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Quỹ có 120 nghìn đồng. Chia đều thành 4 phần và dành 3 phần mua sách. Tiền sách là bao nhiêu nghìn đồng?")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Mỗi phần có 30 nghìn đồng.")),
+                                    ("why", Text("Mẫu số cho biết số phần bằng nhau của cả quỹ. Tử số đếm số phần được chọn.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Ta tính được $120\\div 4\\times 3=90$.")),
+                                    ("why", Text("Tìm giá trị một phần rồi nhân với số phần dành cho sách.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Kết quả là 90 nghìn đồng.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("120/4*3")),
+                                    ("expect", Text("90")),
+                                ]),
+                            ])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Quỹ có 60 nghìn đồng. Chia đều thành 3 phần và dành 1 phần mua sách. Tiền sách là bao nhiêu nghìn đồng?")),
+                            ("answer", Text("Kết quả là 20 nghìn đồng.")),
+                            ("why", Text("Tìm giá trị một phần rồi nhân với số phần dành cho sách. Ta tính được $60\\div 3\\times 1=20$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("60/3*1")),
+                                    ("expect", Text("20")),
+                                ]),
+                            ])),
+                            ("stars", Int(1)),
+                            ("hints", List(&[
+                                Text("Tìm giá trị một phần rồi nhân với số phần dành cho sách."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(20)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Quỹ có 150 nghìn đồng. Chia đều thành 5 phần và dành 2 phần mua sách. Tiền sách là bao nhiêu nghìn đồng?")),
+                            ("answer", Text("Kết quả là 60 nghìn đồng.")),
+                            ("why", Text("Tìm giá trị một phần rồi nhân với số phần dành cho sách. Ta tính được $150\\div 5\\times 2=60$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("150/5*2")),
+                                    ("expect", Text("60")),
+                                ]),
+                            ])),
+                            ("stars", Int(2)),
+                            ("hints", List(&[
+                                Text("Tìm giá trị một phần rồi nhân với số phần dành cho sách."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(60)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Quỹ có 280 nghìn đồng. Chia đều thành 8 phần và dành 5 phần mua sách. Tiền sách là bao nhiêu nghìn đồng?")),
+                            ("answer", Text("Kết quả là 175 nghìn đồng.")),
+                            ("why", Text("Tìm giá trị một phần rồi nhân với số phần dành cho sách. Ta tính được $280\\div 8\\times 5=175$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("280/8*5")),
+                                    ("expect", Text("175")),
+                                ]),
+                            ])),
+                            ("stars", Int(3)),
+                            ("hints", List(&[
+                                Text("Tìm giá trị một phần rồi nhân với số phần dành cho sách."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(175)),
+                            ])),
+                        ]),
+                    ])),
+                ]),
+                Object(&[
+                    ("id", Text("doanh-thu-quay")),
+                    ("title", Text("Doanh thu quầy sách")),
+                    ("titleEn", Text("Bookstall revenue")),
+                    ("summary", Text("Doanh thu là số tiền thu được từ bán hàng trước khi trừ chi phí.")),
+                    ("dataNote", Text("Số liệu giả định.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Quầy bán 12 cuốn sách cùng giá 15 nghìn đồng mỗi cuốn. Doanh thu là bao nhiêu nghìn đồng?")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Giá mỗi cuốn là 15 nghìn đồng.")),
+                                    ("why", Text("Khi giá không đổi, mỗi cuốn bán thêm làm doanh thu tăng đúng bằng giá một cuốn.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Ta tính được $12\\times 15=180$.")),
+                                    ("why", Text("Nhân số cuốn đã bán với giá một cuốn.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Kết quả là 180 nghìn đồng.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("12*15")),
+                                    ("expect", Text("180")),
+                                ]),
+                            ])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Quầy bán 10 cuốn sách cùng giá 18 nghìn đồng mỗi cuốn. Doanh thu là bao nhiêu nghìn đồng?")),
+                            ("answer", Text("Kết quả là 180 nghìn đồng.")),
+                            ("why", Text("Nhân số cuốn đã bán với giá một cuốn. Ta tính được $10\\times 18=180$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("10*18")),
+                                    ("expect", Text("180")),
+                                ]),
+                            ])),
+                            ("stars", Int(1)),
+                            ("hints", List(&[
+                                Text("Nhân số cuốn đã bán với giá một cuốn."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(180)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Quầy bán 25 cuốn sách cùng giá 16 nghìn đồng mỗi cuốn. Doanh thu là bao nhiêu nghìn đồng?")),
+                            ("answer", Text("Kết quả là 400 nghìn đồng.")),
+                            ("why", Text("Nhân số cuốn đã bán với giá một cuốn. Ta tính được $25\\times 16=400$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("25*16")),
+                                    ("expect", Text("400")),
+                                ]),
+                            ])),
+                            ("stars", Int(2)),
+                            ("hints", List(&[
+                                Text("Nhân số cuốn đã bán với giá một cuốn."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(400)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Quầy bán 36 cuốn sách cùng giá 24 nghìn đồng mỗi cuốn. Doanh thu là bao nhiêu nghìn đồng?")),
+                            ("answer", Text("Kết quả là 864 nghìn đồng.")),
+                            ("why", Text("Nhân số cuốn đã bán với giá một cuốn. Ta tính được $36\\times 24=864$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("36*24")),
+                                    ("expect", Text("864")),
+                                ]),
+                            ])),
+                            ("stars", Int(3)),
+                            ("hints", List(&[
+                                Text("Nhân số cuốn đã bán với giá một cuốn."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(864)),
+                            ])),
+                        ]),
+                    ])),
+                ]),
+            ])),
         ]),
     ])),
 ]);

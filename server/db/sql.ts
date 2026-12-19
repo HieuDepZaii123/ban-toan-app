@@ -77,7 +77,7 @@ export function pgClient(connectionString: string, options: PgOptions = {}): Sql
         oid === INT8 ? (value: string) => Number(value) : pg.types.getTypeParser(oid, format)) as typeof pg.types.getTypeParser,
     },
   });
-  pool.on("error", (error) => console.error("[db] idle client error", error));
+  pool.on("error", () => console.error("[db] idle client error"));
   const run = async <T>(target: pg.Pool | pg.PoolClient, text: string, params?: readonly unknown[]): Promise<SqlResult<T>> => {
     const result = await target.query(text, params as unknown[] | undefined);
     return { rows: result.rows as T[], rowCount: result.rowCount ?? 0 };

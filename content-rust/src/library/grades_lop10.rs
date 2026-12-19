@@ -696,6 +696,94 @@ pub(super) static LOP10: Node = Object(&[
                     ("dataNote", Undefined),
                     ("widget", Undefined),
                 ]),
+                Object(&[
+                    ("id", Text("hoc-may-tiep-10")),
+                    ("title", Text("Trọng số chú ý và trung bình")),
+                    ("titleEn", Text("Attention as a weighted mean")),
+                    ("summary", Text("Một đầu chú ý kết hợp các vectơ giá trị theo từng tọa độ. Ta xét một tọa độ theo trọng số không âm có tổng bằng 1. Trọng số càng lớn thì cùng một thay đổi của giá trị càng ảnh hưởng đến đầu ra.")),
+                    ("dataNote", Text("Thử trên mô phỏng với bộ số riêng. Đặt q bằng 0. Kiểm tra xem trung bình của 2, 4 và 9 có bằng đầu ra không.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Hai giá trị 4 và 12 có trọng số lần lượt 1/4 và 3/4. Tính đầu ra.")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Bốn phần gồm 4, 12, 12 và 12.")),
+                                    ("why", Text("Hãy coi giá trị thứ hai xuất hiện ba lần và giá trị đầu xuất hiện một lần.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Ta tính được (4+3 × 12) ÷ 4 = 10.")),
+                                    ("why", Text("Giá trị thứ hai đóng góp ba phần, giá trị đầu đóng góp một phần.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Kết quả là 10.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("(4+3*12)/4")),
+                                    ("expect", Text("10")),
+                                ]),
+                            ])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Hai giá trị 0 và 8 có trọng số lần lượt 1/4 và 3/4. Tính đầu ra.")),
+                            ("answer", Text("Kết quả là 6.")),
+                            ("why", Text("Giá trị thứ hai đóng góp ba phần, giá trị đầu đóng góp một phần. Ta tính được (0+3 × 8) ÷ 4 = 6.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("(0+3*8)/4")),
+                                    ("expect", Text("6")),
+                                ]),
+                            ])),
+                            ("stars", Int(1)),
+                            ("hints", List(&[
+                                Text("Hãy coi giá trị thứ hai xuất hiện ba lần và giá trị đầu xuất hiện một lần."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(6)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Hai giá trị 16 và 4 có trọng số lần lượt 1/4 và 3/4. Tính đầu ra.")),
+                            ("answer", Text("Kết quả là 7.")),
+                            ("why", Text("Giá trị thứ hai đóng góp ba phần, giá trị đầu đóng góp một phần. Ta tính được (16+3 × 4) ÷ 4 = 7.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("(16+3*4)/4")),
+                                    ("expect", Text("7")),
+                                ]),
+                            ])),
+                            ("stars", Int(2)),
+                            ("hints", List(&[
+                                Text("Hãy coi giá trị thứ hai xuất hiện ba lần và giá trị đầu xuất hiện một lần."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(7)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Hai giá trị -4 và 8 có trọng số lần lượt 1/4 và 3/4. Tính đầu ra.")),
+                            ("answer", Text("Kết quả là 5.")),
+                            ("why", Text("Giá trị thứ hai đóng góp ba phần, giá trị đầu đóng góp một phần. Ta tính được (-4+3 × 8) ÷ 4 = 5.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("(-4+3*8)/4")),
+                                    ("expect", Text("5")),
+                                ]),
+                            ])),
+                            ("stars", Int(3)),
+                            ("hints", List(&[
+                                Text("Hãy coi giá trị thứ hai xuất hiện ba lần và giá trị đầu xuất hiện một lần."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(5)),
+                            ])),
+                        ]),
+                    ])),
+                ]),
             ])),
             ("titleEn", Text("Vectors")),
         ]),
@@ -1332,6 +1420,94 @@ pub(super) static LOP10: Node = Object(&[
                     ("pitfalls", Undefined),
                     ("dataNote", Undefined),
                     ("widget", Undefined),
+                ]),
+                Object(&[
+                    ("id", Text("hoc-may-10")),
+                    ("title", Text("Độ hỗn tạp Gini")),
+                    ("titleEn", Text("Gini impurity")),
+                    ("summary", Text("Với hai nhãn có tỉ lệ p và 1 − p, Gini bằng 2p(1 − p). Đây là xác suất hai lần rút độc lập có hoàn lại cho nhãn khác nhau.")),
+                    ("dataNote", Text("Thử trên mô phỏng với bộ số riêng. Tìm một lá chỉ có nhãn A và đọc Gini của lá đó.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Lá có 10 mẫu gồm 3 mẫu A và các mẫu còn lại là B. Tính 100 lần chỉ số Gini.")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Hai tỉ lệ là 3/10 và 7/10.")),
+                                    ("why", Text("Đếm số mẫu B bằng cách lấy 10 trừ số mẫu A.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Ta tính được 100 × 2 × (3/10) × (7/10) = 42.")),
+                                    ("why", Text("Hai thứ tự AB và BA có xác suất bằng nhau nên cần nhân đôi.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Kết quả là 42.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("2*3*(10-3)")),
+                                    ("expect", Text("42")),
+                                ]),
+                            ])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Lá có 10 mẫu gồm 1 mẫu A và các mẫu còn lại là B. Tính 100 lần chỉ số Gini.")),
+                            ("answer", Text("Kết quả là 18.")),
+                            ("why", Text("Hai thứ tự AB và BA có xác suất bằng nhau nên cần nhân đôi. Ta tính được 100 × 2 × (1/10) × (9/10) = 18.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("2*1*(10-1)")),
+                                    ("expect", Text("18")),
+                                ]),
+                            ])),
+                            ("stars", Int(1)),
+                            ("hints", List(&[
+                                Text("Đếm số mẫu B bằng cách lấy 10 trừ số mẫu A."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(18)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Lá có 10 mẫu gồm 5 mẫu A và các mẫu còn lại là B. Tính 100 lần chỉ số Gini.")),
+                            ("answer", Text("Kết quả là 50.")),
+                            ("why", Text("Hai thứ tự AB và BA có xác suất bằng nhau nên cần nhân đôi. Ta tính được 100 × 2 × (5/10) × (5/10) = 50.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("2*5*(10-5)")),
+                                    ("expect", Text("50")),
+                                ]),
+                            ])),
+                            ("stars", Int(2)),
+                            ("hints", List(&[
+                                Text("Đếm số mẫu B bằng cách lấy 10 trừ số mẫu A."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(50)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Lá có 10 mẫu gồm 8 mẫu A và các mẫu còn lại là B. Tính 100 lần chỉ số Gini.")),
+                            ("answer", Text("Kết quả là 32.")),
+                            ("why", Text("Hai thứ tự AB và BA có xác suất bằng nhau nên cần nhân đôi. Ta tính được 100 × 2 × (8/10) × (2/10) = 32.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("2*8*(10-8)")),
+                                    ("expect", Text("32")),
+                                ]),
+                            ])),
+                            ("stars", Int(3)),
+                            ("hints", List(&[
+                                Text("Đếm số mẫu B bằng cách lấy 10 trừ số mẫu A."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(32)),
+                            ])),
+                        ]),
+                    ])),
                 ]),
             ])),
             ("titleEn", Text("Statistics")),

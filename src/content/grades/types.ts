@@ -29,7 +29,7 @@ type AskChoice = { kind: "choice"; options: string[]; correct: number };
 export type AskReducedFraction = { kind: "reducedFraction"; numerator: number; denominator: number };
 export type GradeAsk = AskNumber | AskChoice | AskReducedFraction;
 
-export type GradeWidget = "fraction" | "line" | "linear" | "quadratic" | "area" | "circle" | "unit-circle";
+export type GradeWidget = "fraction" | "line" | "linear" | "quadratic" | "quadratic-general" | "area" | "circle" | "unit-circle";
 
 export type GradeDrill = {
   prompt: string;

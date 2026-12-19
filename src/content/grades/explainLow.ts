@@ -321,5 +321,101 @@ export const EXPLAIN_LOW: Record<string, Explain> = {
   "xs-thuc-nghiem": {
     "why": "Mỗi lần thử ghi lại việc đó có xảy ra hay không. Tỉ lệ số lần xảy ra cho biết việc đó thường xảy ra đến đâu.",
     "pit": "Coi xác suất thực nghiệm từ vài lần thử là giá trị cố định. Thử thêm thì con số này có thể thay đổi."
+  },
+  "doi-the": {
+    "why": "Số thẻ đã dùng và số thẻ còn lại gộp thành số thẻ lúc đầu.",
+    "pit": "Thẻ đã đổi quà không thể dùng thêm lần nữa."
+  },
+  "tiet-kiem": {
+    "why": "Tiền đã có cộng với phần còn thiếu vừa bằng giá sách.",
+    "pit": "Phần còn thiếu khác với toàn bộ giá sách."
+  },
+  "tien-thua": {
+    "why": "Tiền mua hàng và tiền thừa cộng lại bằng số tiền đã đưa.",
+    "pit": "Chỉ trừ giá một món sẽ làm tiền thừa nhiều hơn thực tế."
+  },
+  "chia-quy": {
+    "why": "Mẫu số cho biết số phần bằng nhau của cả quỹ. Tử số đếm số phần được chọn.",
+    "pit": "Mỗi phần phải có cùng giá trị. Mẫu số phải lớn hơn không trong bài này."
+  },
+  "giam-gia": {
+    "why": "Giá gốc gồm phần được giảm và phần phải trả. Hai phần cộng lại bằng 100% giá gốc.",
+    "pit": "Đọc kỹ đề hỏi số tiền giảm hay số tiền phải trả."
+  },
+  "don-gia": {
+    "why": "Nhân đơn giá với khối lượng ban đầu sẽ thu lại giá gói.",
+    "pit": "Gói có giá thấp hơn vẫn có thể đắt hơn tính trên mỗi ki-lô-gam."
+  },
+  "gom-the": {
+    "why": "Hai nhóm thẻ riêng biệt gộp lại có số thẻ bằng tổng của hai nhóm.",
+    "pit": "Chỉ đếm mỗi thẻ một lần khi gộp."
+  },
+  "gio-hang": {
+    "why": "Tổng tiền gồm giá của cả hai món khi không có phụ phí hay giảm giá.",
+    "pit": "Đọc kỹ giá từng món và dùng cùng đơn vị tiền."
+  },
+  "chia-deu": {
+    "why": "Cộng các phần bằng nhau sẽ thu lại toàn bộ tiền vật liệu.",
+    "pit": "Chia cho số người cùng góp, kể cả người đã ứng tiền."
+  },
+  "doanh-thu-quay": {
+    "why": "Khi giá không đổi, mỗi cuốn bán thêm làm doanh thu tăng đúng bằng giá một cuốn.",
+    "pit": "Chỉ tính số cuốn đã bán, không tính hàng còn trên kệ."
+  },
+  "ti-le-chi": {
+    "why": "Chia khoản chi cho tổng quỹ dương rồi nhân với 100 để biểu diễn theo phần trăm.",
+    "pit": "Mẫu số là quỹ ban đầu, không phải số tiền còn lại."
+  },
+  "so-du-quy": {
+    "why": "Một khoản chi làm số dư giảm đúng bằng số tiền đã chi.",
+    "pit": "Thay đổi âm cho biết quỹ giảm, chưa đủ để kết luận số dư cuối kỳ âm."
+  },
+  "hoc-may-1": {
+    "why": "Bớt số thẻ ghi 0 khỏi cả nhóm. Mỗi thẻ còn lại đều ghi số 1.",
+    "pit": "Đừng cộng các số 0 để đếm thẻ ghi 0. Hãy chạm vào từng thẻ."
+  },
+  "hoc-may-2": {
+    "why": "Đếm các thẻ từ 1 đến mốc trước. Lấy tổng số thẻ trừ số thẻ bên trái.",
+    "pit": "Thẻ đúng bằng mốc vẫn nằm bên trái."
+  },
+  "hoc-may-3": {
+    "why": "Trừ vị trí nhỏ khỏi vị trí lớn cho từng nhà. So sánh hai khoảng cách rồi chọn số nhỏ hơn.",
+    "pit": "Nhà có số nhỏ hơn chưa chắc gần hơn."
+  },
+  "hoc-may-4": {
+    "why": "Cộng cả ba vị trí trong cùng nhóm. Chia tổng cho đúng số điểm đã cộng.",
+    "pit": "Đừng lấy trung bình của riêng hai điểm ngoài cùng."
+  },
+  "hoc-may-5": {
+    "why": "Lấy số lần đúng chia cho tổng số lần thử. Nhân tỉ số với 100 để đổi sang phần trăm.",
+    "pit": "Đừng chỉ đếm những lần máy đoán đúng nhãn dương."
+  },
+  "hoc-may-6": {
+    "why": "Viết nhiệt độ thật trước dấu trừ. Trừ số âm tương đương cộng số đối của nó.",
+    "pit": "Lấy khoảng cách sẽ làm mất dấu của phần dư."
+  },
+  "hoc-may-tiep-1": {
+    "why": "Ghép mỗi phiếu vàng với đúng một phiếu xanh. Mỗi đôi bỏ đi một phiếu mỗi bên nên số hơn kém vẫn giữ nguyên.",
+    "pit": "Số phiếu chênh lệch có thể nhỏ hơn số phiếu xanh."
+  },
+  "hoc-may-tiep-2": {
+    "why": "Đếm số ô của một hàng rồi cộng lại cho đủ số hàng. Phép nhân viết gọn phép cộng các nhóm bằng nhau.",
+    "pit": "Đếm cả ô tối vì chúng cũng là một phần của ảnh."
+  },
+  "hoc-may-tiep-3": {
+    "why": "Từ số hình đã chọn, bớt đi số hình chó. Hai nhóm không trùng nhau và gộp lại vừa đủ số hình đã chọn.",
+    "pit": "Một hình ở xa hơn không được bỏ thêm phiếu dù trông rất giống."
+  },
+  "hoc-may-tiep-4": {
+    "why": "Nhân trung bình cũ với 3 để lấy tổng cũ. Chia tổng mới cho 4 vì bốn điểm có vai trò ngang nhau.",
+    "pit": "Lấy trung bình của tâm cũ và điểm mới sẽ cho riêng điểm mới quá nhiều trọng lượng."
+  },
+  "hoc-may-tiep-5": {
+    "why": "Lấy số lần dự đoán trừ số lần đúng để tìm số lần sai. Chia số sai cho tổng số lần rồi nhân 100.",
+    "pit": "Mẫu số phải gồm cả những lần đúng."
+  },
+  "hoc-may-tiep-6": {
+    "why": "Viết số bên phải trước dấu trừ. Dấu âm cho biết bên trái có nhiều ô sáng hơn. Hai tổng bằng nhau cho kết quả 0.",
+    "pit": "Kết quả 0 vẫn có thể đi cùng một cột giữa rất sáng."
   }
 };

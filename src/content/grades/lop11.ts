@@ -463,6 +463,94 @@ export const lop11: GradeBook = {
           "pitfalls": undefined,
           "dataNote": undefined,
           "widget": undefined
+        },
+        {
+          "id": "hoc-may-11",
+          "title": "Dãy phần dư trong boosting",
+          "titleEn": "Residual sequences in boosting",
+          "summary": "Giả sử mỗi cây bù đúng một nửa phần dư hiện tại. Phần dư tạo thành cấp số nhân có công bội 1/2.",
+          "dataNote": "Thử trên mô phỏng với bộ số riêng. So sánh hai tốc độ học trong mô phỏng với cùng số cây.",
+          "examples": [
+            {
+              "prompt": "Phần dư ban đầu là 24. Sau 3 cây, phần dư còn bao nhiêu?",
+              "steps": [
+                {
+                  "claim": "Sau cây đầu tiên, phần dư còn 12.",
+                  "why": "Lấy phần dư ban đầu làm số hạng ở bước 0."
+                },
+                {
+                  "claim": "Ta tính được 24 ÷ (2^3) = 3.",
+                  "why": "Mỗi cây chia đôi phần dư nên sau n cây ta chia cho 2 mũ n."
+                }
+              ],
+              "ket": "Kết quả là 3.",
+              "checks": [
+                {
+                  "expr": "24/2**3",
+                  "expect": "3"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Phần dư ban đầu là 12. Sau 1 cây, phần dư còn bao nhiêu?",
+              "answer": "Kết quả là 6.",
+              "why": "Mỗi cây chia đôi phần dư nên sau n cây ta chia cho 2 mũ n. Ta tính được 12 ÷ (2^1) = 6.",
+              "checks": [
+                {
+                  "expr": "12/2**1",
+                  "expect": "6"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Lấy phần dư ban đầu làm số hạng ở bước 0."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 6
+              }
+            },
+            {
+              "prompt": "Phần dư ban đầu là 40. Sau 3 cây, phần dư còn bao nhiêu?",
+              "answer": "Kết quả là 5.",
+              "why": "Mỗi cây chia đôi phần dư nên sau n cây ta chia cho 2 mũ n. Ta tính được 40 ÷ (2^3) = 5.",
+              "checks": [
+                {
+                  "expr": "40/2**3",
+                  "expect": "5"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Lấy phần dư ban đầu làm số hạng ở bước 0."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 5
+              }
+            },
+            {
+              "prompt": "Phần dư ban đầu là 96. Sau 5 cây, phần dư còn bao nhiêu?",
+              "answer": "Kết quả là 3.",
+              "why": "Mỗi cây chia đôi phần dư nên sau n cây ta chia cho 2 mũ n. Ta tính được 96 ÷ (2^5) = 3.",
+              "checks": [
+                {
+                  "expr": "96/2**5",
+                  "expect": "3"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Lấy phần dư ban đầu làm số hạng ở bước 0."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 3
+              }
+            }
+          ]
         }
       ],
       "titleEn": "Sequences"
@@ -911,6 +999,94 @@ export const lop11: GradeBook = {
           "pitfalls": undefined,
           "dataNote": undefined,
           "widget": undefined
+        },
+        {
+          "id": "hoc-may-tiep-11",
+          "title": "Từ logarit đến trọng số Softmax",
+          "titleEn": "From logarithms to softmax weights",
+          "summary": "Với nhiệt độ 1, Softmax lấy hàm mũ cơ số e của từng điểm rồi chia cho tổng các giá trị mũ. Cộng cùng một hằng số vào mọi điểm không làm đổi tỉ lệ.",
+          "dataNote": "Thử trên mô phỏng với bộ số riêng. Giữ q dương rồi tăng nhiệt độ. Theo dõi trọng số lớn nhất.",
+          "examples": [
+            {
+              "prompt": "Hai điểm là ln(3) và ln(1). Ở nhiệt độ 1, trọng số thứ nhất bằng bao nhiêu phần trăm? Nhập số.",
+              "steps": [
+                {
+                  "claim": "Hai giá trị mũ là 3 và 1, tổng bằng 4.",
+                  "why": "Với số dương a, exp(ln(a)) = a."
+                },
+                {
+                  "claim": "Ta tính được 100 × 3 ÷ (3+1) = 75.",
+                  "why": "Chia giá trị mũ thứ nhất cho tổng cả hai rồi nhân 100."
+                }
+              ],
+              "ket": "Kết quả là 75 %.",
+              "checks": [
+                {
+                  "expr": "100*3/(3+1)",
+                  "expect": "75"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Hai điểm là ln(1) và ln(1). Ở nhiệt độ 1, trọng số thứ nhất bằng bao nhiêu phần trăm? Nhập số.",
+              "answer": "Kết quả là 50 %.",
+              "why": "Chia giá trị mũ thứ nhất cho tổng cả hai rồi nhân 100. Ta tính được 100 × 1 ÷ (1+1) = 50.",
+              "checks": [
+                {
+                  "expr": "100*1/(1+1)",
+                  "expect": "50"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Với số dương a, exp(ln(a)) = a."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 50
+              }
+            },
+            {
+              "prompt": "Hai điểm là ln(2) và ln(8). Ở nhiệt độ 1, trọng số thứ nhất bằng bao nhiêu phần trăm? Nhập số.",
+              "answer": "Kết quả là 20 %.",
+              "why": "Chia giá trị mũ thứ nhất cho tổng cả hai rồi nhân 100. Ta tính được 100 × 2 ÷ (2+8) = 20.",
+              "checks": [
+                {
+                  "expr": "100*2/(2+8)",
+                  "expect": "20"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Với số dương a, exp(ln(a)) = a."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 20
+              }
+            },
+            {
+              "prompt": "Hai điểm là ln(7) và ln(13). Ở nhiệt độ 1, trọng số thứ nhất bằng bao nhiêu phần trăm? Nhập số.",
+              "answer": "Kết quả là 35 %.",
+              "why": "Chia giá trị mũ thứ nhất cho tổng cả hai rồi nhân 100. Ta tính được 100 × 7 ÷ (7+13) = 35.",
+              "checks": [
+                {
+                  "expr": "100*7/(7+13)",
+                  "expect": "35"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Với số dương a, exp(ln(a)) = a."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 35
+              }
+            }
+          ]
         }
       ],
       "titleEn": "Exponential and logarithmic functions"
@@ -1815,7 +1991,7 @@ export const lop11: GradeBook = {
               "why": "Có hoàn lại và độc lập nên nhân hai xác suất. Không liệt kê lại toàn bộ không gian mẫu."
             },
             {
-              "prompt": "Nếu $P(A)=\\frac{1}{4}$ và $A$ độc lập với chính một biến cố xác suất $\\frac{1}{2}$, tích bằng bao nhiêu?",
+              "prompt": "Nếu $P(A)=\\frac{1}{4}$ và $A$ độc lập với một biến cố có xác suất $\\frac{1}{2}$, xác suất để cả hai cùng xảy ra bằng bao nhiêu?",
               "answer": "Tích bằng $\\frac{1}{8}$.",
               "checks": [
                 {

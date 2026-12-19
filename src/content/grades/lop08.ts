@@ -124,7 +124,7 @@ export const lop08: GradeBook = {
                   "expect": "27"
                 }
               ],
-              "why": "Bình phương của hiệu đổi dấu các số hạng bậc lẻ. Kết quả trùng $3^3$."
+              "why": "Khi chuyển từ lập phương của tổng sang lập phương của hiệu, các hạng tử chứa lũy thừa lẻ của số thứ hai đổi dấu. Kết quả bằng $3^3$."
             },
             {
               "prompt": "Tính $3^3+1^3$ bằng $(3+1)(9-3+1)$.",
@@ -135,7 +135,7 @@ export const lop08: GradeBook = {
                   "expect": "28"
                 }
               ],
-              "why": "Tổng hai lập phương bằng tổng nhân với hiệu của hai bình phương và tích."
+              "why": "Tổng hai lập phương bằng tổng hai số nhân với phần còn lại sau khi lấy tổng hai bình phương trừ tích hai số."
             },
             {
               "prompt": "Tính $6^3-3^3$.",
@@ -378,7 +378,7 @@ export const lop08: GradeBook = {
         {
           "id": "ham-bac-nhat",
           "title": "Hàm số bậc nhất",
-          "summary": "Đồ thị của hàm số $y=ax+b$ với $a\\neq 0$ là một đường thẳng. Hệ số $a$ là hệ số góc: khi $x$ tăng $1$ thì $y$ tăng thêm $a$.",
+          "summary": "Đồ thị của hàm số $y=ax+b$ với $a\\neq 0$ là đường thẳng. Hệ số góc là $a$. Khi $x$ tăng $1$ đơn vị, độ biến thiên của $y$ bằng $a$.",
           "examples": [
             {
               "prompt": "Cho $y=2x+1$. Tính $y$ khi $x=3$, và độ tăng của $y$ khi $x$ tăng thêm $1$.",
@@ -443,6 +443,182 @@ export const lop08: GradeBook = {
           "pitfalls": undefined,
           "dataNote": undefined,
           "widget": undefined
+        },
+        {
+          "id": "hoc-may-8",
+          "title": "Dự đoán bằng đường thẳng",
+          "titleEn": "Predicting with a line",
+          "summary": "Mô hình tuyến tính dự đoán theo quy tắc y = wx + b. Tăng x một đơn vị làm dự đoán thay đổi w đơn vị.",
+          "dataNote": "Thử trên mô phỏng với bộ số riêng. Đổi độ dốc rồi quan sát giao điểm với trục tung.",
+          "examples": [
+            {
+              "prompt": "Với w = 2 và b = 3, giá trị dự đoán tại x = 4 là bao nhiêu?",
+              "steps": [
+                {
+                  "claim": "Phần phụ thuộc vào x là 2 × 4 = 8.",
+                  "why": "Thay đầu vào bằng 4 rồi nhân với hệ số góc."
+                },
+                {
+                  "claim": "Ta tính được 2 × 4+(3) = 11.",
+                  "why": "Cộng hệ số tự do sau phép nhân."
+                }
+              ],
+              "ket": "Kết quả là 11.",
+              "checks": [
+                {
+                  "expr": "2*4+(3)",
+                  "expect": "11"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Với w = 3 và b = 1, giá trị dự đoán tại x = 4 là bao nhiêu?",
+              "answer": "Kết quả là 13.",
+              "why": "Cộng hệ số tự do sau phép nhân. Ta tính được 3 × 4+(1) = 13.",
+              "checks": [
+                {
+                  "expr": "3*4+(1)",
+                  "expect": "13"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Thay đầu vào bằng 4 rồi nhân với hệ số góc."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 13
+              }
+            },
+            {
+              "prompt": "Với w = 5 và b = -7, giá trị dự đoán tại x = 4 là bao nhiêu?",
+              "answer": "Kết quả là 13.",
+              "why": "Cộng hệ số tự do sau phép nhân. Ta tính được 5 × 4+(-7) = 13.",
+              "checks": [
+                {
+                  "expr": "5*4+(-7)",
+                  "expect": "13"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Thay đầu vào bằng 4 rồi nhân với hệ số góc."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 13
+              }
+            },
+            {
+              "prompt": "Với w = -2 và b = 12, giá trị dự đoán tại x = 4 là bao nhiêu?",
+              "answer": "Kết quả là 4.",
+              "why": "Cộng hệ số tự do sau phép nhân. Ta tính được -2 × 4+(12) = 4.",
+              "checks": [
+                {
+                  "expr": "-2*4+(12)",
+                  "expect": "4"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Thay đầu vào bằng 4 rồi nhân với hệ số góc."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "hoc-may-tiep-8",
+          "title": "Khi nào nơ-ron bật?",
+          "titleEn": "When does a neuron activate?",
+          "summary": "Hàm ReLU giữ nguyên số dương và đưa các giá trị còn lại về 0. Với đầu vào x − 1, đồ thị nằm ngang bên trái mốc 1 rồi đi lên.",
+          "dataNote": "Thử trên mô phỏng với bộ số riêng. Theo dõi riêng nhánh x − 1 khi kéo x qua 1. So sánh với tổng hai nhánh.",
+          "examples": [
+            {
+              "prompt": "Tính ReLU(x − 1) khi x = -2.",
+              "steps": [
+                {
+                  "claim": "Đầu vào của ReLU là −2 − 1 = −3.",
+                  "why": "Trừ 1 trước, sau đó so sánh với 0."
+                },
+                {
+                  "claim": "Ta tính được max(0, -2 − 1) = 0.",
+                  "why": "Chọn số lớn hơn giữa 0 và hiệu vừa tính, hoặc 0 khi hai số bằng nhau."
+                }
+              ],
+              "ket": "Kết quả là 0.",
+              "checks": [
+                {
+                  "expr": "Max(0,-2-1)",
+                  "expect": "0"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Tính ReLU(x − 1) khi x = 3.",
+              "answer": "Kết quả là 2.",
+              "why": "Chọn số lớn hơn giữa 0 và hiệu vừa tính, hoặc 0 khi hai số bằng nhau. Ta tính được max(0, 3 − 1) = 2.",
+              "checks": [
+                {
+                  "expr": "Max(0,3-1)",
+                  "expect": "2"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Trừ 1 trước, sau đó so sánh với 0."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 2
+              }
+            },
+            {
+              "prompt": "Tính ReLU(x − 1) khi x = 1.",
+              "answer": "Kết quả là 0.",
+              "why": "Chọn số lớn hơn giữa 0 và hiệu vừa tính, hoặc 0 khi hai số bằng nhau. Ta tính được max(0, 1 − 1) = 0.",
+              "checks": [
+                {
+                  "expr": "Max(0,1-1)",
+                  "expect": "0"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Trừ 1 trước, sau đó so sánh với 0."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 0
+              }
+            },
+            {
+              "prompt": "Tính ReLU(x − 1) khi x = 9.",
+              "answer": "Kết quả là 8.",
+              "why": "Chọn số lớn hơn giữa 0 và hiệu vừa tính, hoặc 0 khi hai số bằng nhau. Ta tính được max(0, 9 − 1) = 8.",
+              "checks": [
+                {
+                  "expr": "Max(0,9-1)",
+                  "expect": "8"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Trừ 1 trước, sau đó so sánh với 0."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 8
+              }
+            }
+          ]
         }
       ],
       "titleEn": "Linear equations and linear functions"
@@ -501,7 +677,7 @@ export const lop08: GradeBook = {
               "why": "Chia độ dài đoạn nhỏ cho đoạn lớn rồi rút gọn. Ước chung của $4$ và $10$ là $2$."
             },
             {
-              "prompt": "Trong tam giác $ABC$, đường thẳng song song với $BC$ cắt $AB$ và $AC$. Đường này chia mỗi cạnh kể từ đỉnh $A$ theo tỉ số $\\frac{1}{2}$, và $BC=18$. Đoạn nằm giữa hai giao điểm dài bao nhiêu?",
+              "prompt": "Trong tam giác $ABC$, một đường thẳng song song với $BC$ cắt $AB$ và $AC$. Trên mỗi cạnh, đoạn từ $A$ đến giao điểm dài bằng $\\frac{1}{2}$ độ dài cả cạnh. Biết $BC=18$, tính độ dài đoạn nối hai giao điểm.",
               "answer": "Đoạn đó dài $9$.",
               "checks": [
                 {
@@ -509,7 +685,7 @@ export const lop08: GradeBook = {
                   "expect": "9"
                 }
               ],
-              "why": "Định lí Thales cần điều kiện đường thẳng song song với cạnh thứ ba. Khi ấy đoạn chắn bằng nửa cạnh $BC$."
+              "why": "Đường thẳng song song với cạnh thứ ba nên ta áp dụng định lí Thales. Theo giả thiết, tỉ số đồng dạng là một phần hai nên đoạn chắn dài bằng nửa cạnh $BC$."
             }
           ],
           "titleEn": "Similarity ratio",
@@ -805,6 +981,189 @@ export const lop08: GradeBook = {
         }
       ],
       "titleEn": "Quadrilaterals and regular pyramids"
+    },
+    {
+      "id": "kinh-te-8",
+      "title": "Toán và kinh tế trong đời sống",
+      "titleEn": "Everyday maths and economics",
+      "lessons": [
+        {
+          "id": "chi-phi-in",
+          "title": "Lập phương trình chi phí",
+          "titleEn": "Writing a cost equation",
+          "summary": "Một đơn in có phí thiết kế cố định và tiền in theo số tờ. Gọi x là số tờ, x là số nguyên không âm.",
+          "dataNote": "Số liệu giả định.",
+          "examples": [
+            {
+              "prompt": "Tổng tiền là 90 nghìn đồng, gồm phí thiết kế 30 nghìn đồng và 3 nghìn đồng mỗi tờ. Đã in bao nhiêu tờ?",
+              "steps": [
+                {
+                  "claim": "Gọi x là số tờ, ta có $30+3x=90$.",
+                  "why": "Trừ phí cố định khỏi tổng tiền sẽ còn chi phí in. Chia phần này cho đơn giá dương để tìm số tờ."
+                },
+                {
+                  "claim": "Ta tính được $(90-30)\\div 3=20$.",
+                  "why": "Trừ phí thiết kế rồi chia cho giá in mỗi tờ."
+                }
+              ],
+              "ket": "Kết quả là 20 tờ.",
+              "checks": [
+                {
+                  "expr": "(90-30)/3",
+                  "expect": "20"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Tổng tiền là 60 nghìn đồng, gồm phí thiết kế 20 nghìn đồng và 2 nghìn đồng mỗi tờ. Đã in bao nhiêu tờ?",
+              "answer": "Kết quả là 20 tờ.",
+              "why": "Trừ phí thiết kế rồi chia cho giá in mỗi tờ. Ta tính được $(60-20)\\div 2=20$.",
+              "checks": [
+                {
+                  "expr": "(60-20)/2",
+                  "expect": "20"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Trừ phí thiết kế rồi chia cho giá in mỗi tờ."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 20
+              }
+            },
+            {
+              "prompt": "Tổng tiền là 145 nghìn đồng, gồm phí thiết kế 25 nghìn đồng và 4 nghìn đồng mỗi tờ. Đã in bao nhiêu tờ?",
+              "answer": "Kết quả là 30 tờ.",
+              "why": "Trừ phí thiết kế rồi chia cho giá in mỗi tờ. Ta tính được $(145-25)\\div 4=30$.",
+              "checks": [
+                {
+                  "expr": "(145-25)/4",
+                  "expect": "30"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Trừ phí thiết kế rồi chia cho giá in mỗi tờ."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 30
+              }
+            },
+            {
+              "prompt": "Tổng tiền là 255 nghìn đồng, gồm phí thiết kế 45 nghìn đồng và 6 nghìn đồng mỗi tờ. Đã in bao nhiêu tờ?",
+              "answer": "Kết quả là 35 tờ.",
+              "why": "Trừ phí thiết kế rồi chia cho giá in mỗi tờ. Ta tính được $(255-45)\\div 6=35$.",
+              "checks": [
+                {
+                  "expr": "(255-45)/6",
+                  "expect": "35"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Trừ phí thiết kế rồi chia cho giá in mỗi tờ."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 35
+              }
+            }
+          ]
+        },
+        {
+          "id": "so-sanh-goi",
+          "title": "So sánh hai gói thuê xe",
+          "titleEn": "Comparing bike rentals",
+          "summary": "Mỗi gói có phí ban đầu và tiền thuê theo giờ. Tìm thời gian hai gói có cùng tổng chi phí bằng cách lập phương trình.",
+          "dataNote": "Số liệu giả định.",
+          "examples": [
+            {
+              "prompt": "Gói A thu trước 40 nghìn đồng và gói B thu trước 10 nghìn đồng. Mỗi giờ B thu 15 nghìn đồng còn A thu 10 nghìn đồng. Sau mấy giờ hai gói có giá bằng nhau?",
+              "steps": [
+                {
+                  "claim": "Gọi x là số giờ, ta có $40+10x=10+15x$.",
+                  "why": "Khoản chênh lệch phí ban đầu được bù dần bằng phần tiết kiệm mỗi giờ."
+                },
+                {
+                  "claim": "Ta tính được $(40-10)\\div (15-10)=6$.",
+                  "why": "Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ."
+                }
+              ],
+              "ket": "Kết quả là 6 giờ.",
+              "checks": [
+                {
+                  "expr": "(40-10)/(15-10)",
+                  "expect": "6"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Gói A thu trước 30 nghìn đồng và gói B thu trước 10 nghìn đồng. Mỗi giờ B thu 12 nghìn đồng còn A thu 7 nghìn đồng. Sau mấy giờ hai gói có giá bằng nhau?",
+              "answer": "Kết quả là 4 giờ.",
+              "why": "Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ. Ta tính được $(30-10)\\div (12-7)=4$.",
+              "checks": [
+                {
+                  "expr": "(30-10)/(12-7)",
+                  "expect": "4"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 4
+              }
+            },
+            {
+              "prompt": "Gói A thu trước 55 nghìn đồng và gói B thu trước 15 nghìn đồng. Mỗi giờ B thu 18 nghìn đồng còn A thu 10 nghìn đồng. Sau mấy giờ hai gói có giá bằng nhau?",
+              "answer": "Kết quả là 5 giờ.",
+              "why": "Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ. Ta tính được $(55-15)\\div (18-10)=5$.",
+              "checks": [
+                {
+                  "expr": "(55-15)/(18-10)",
+                  "expect": "5"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 5
+              }
+            },
+            {
+              "prompt": "Gói A thu trước 78 nghìn đồng và gói B thu trước 18 nghìn đồng. Mỗi giờ B thu 25 nghìn đồng còn A thu 19 nghìn đồng. Sau mấy giờ hai gói có giá bằng nhau?",
+              "answer": "Kết quả là 10 giờ.",
+              "why": "Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ. Ta tính được $(78-18)\\div (25-19)=10$.",
+              "checks": [
+                {
+                  "expr": "(78-18)/(25-19)",
+                  "expect": "10"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 10
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 };

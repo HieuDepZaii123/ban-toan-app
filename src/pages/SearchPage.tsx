@@ -17,50 +17,50 @@ export function SearchPage() {
   const { search, go } = useRoute();
   const urlQuery = new URLSearchParams(search).get("q") ?? "";
   const [query, setQuery] = useState(urlQuery);
-  const [results, setResults] = useState<SearchResult[]>([]);
-  const [loading, setLoading] = useState(false);
+  // Back/forward changes ?q=: React's documented "adjust state when a prop changes" pattern.
+  const [syncedUrl, setSyncedUrl] = useState(urlQuery);
+  if (syncedUrl !== urlQuery) {
+    setSyncedUrl(urlQuery);
+    setQuery(urlQuery);
+  }
+  const [found, setFound] = useState<{ key: string; rows: SearchResult[] }>({ key: "", rows: [] });
+  const trimmed = query.trim();
+  const foundKey = `${lang}:${trimmed}`;
+  // Results and the loading flag are derived from the response that matches the current query.
+  const results = found.key === foundKey ? found.rows : [];
+  const loading = trimmed !== "" && found.key !== foundKey;
 
   useEffect(() => {
     document.title = t(lang, "Tìm kiếm · Bàn Toán", "Search · Bàn Toán");
   }, [lang]);
 
   useEffect(() => {
-    setQuery(urlQuery);
-  }, [urlQuery]);
-
-  useEffect(() => {
-    if (!query.trim()) {
-      setResults([]);
-      setLoading(false);
-      return;
-    }
+    if (!trimmed) return;
     let live = true;
-    setLoading(true);
     const timer = window.setTimeout(() => {
-      void searchSite(query, lang, 60)
+      void searchSite(trimmed, lang, 60)
         .then((rows) => {
-          if (!live) return;
-          setResults(rows);
-          setLoading(false);
+          if (live) setFound({ key: foundKey, rows });
         })
         .catch(() => {
-          if (!live) return;
-          setResults([]);
-          setLoading(false);
+          if (live) setFound({ key: foundKey, rows: [] });
         });
     }, 100);
     return () => {
       live = false;
       window.clearTimeout(timer);
     };
-  }, [query, lang]);
+  }, [trimmed, lang, foundKey]);
 
   const groups = useMemo(
     () =>
       SEARCH_GROUPS
-        .map((group) => ({ ...group, rows: results.filter((item) => item.kind === group.kind) }))
+        .map((group) => ({
+          ...group,
+          rows: (found.key === foundKey ? found.rows : []).filter((item) => item.kind === group.kind),
+        }))
         .filter((group) => group.rows.length > 0),
-    [results],
+    [found, foundKey],
   );
 
   const update = (value: string) => {
@@ -110,7 +110,7 @@ export function SearchPage() {
 
       {query.trim() && !loading ? (
         <p className="search-count" aria-live="polite">
-          {t(lang, `${results.length} kết quả cho “${query.trim()}”.`, `${results.length} results for “${query.trim()}”.`)}
+          {t(lang, `${results.length} kết quả cho “${trimmed}”.`, `${results.length} ${results.length === 1 ? "result" : "results"} for “${trimmed}”.`)}
         </p>
       ) : null}
 

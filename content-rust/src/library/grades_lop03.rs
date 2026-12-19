@@ -262,6 +262,182 @@ pub(super) static LOP03: Node = Object(&[
                     ("dataNote", Undefined),
                     ("widget", Undefined),
                 ]),
+                Object(&[
+                    ("id", Text("hoc-may-3")),
+                    ("title", Text("Láng giềng nào gần hơn?")),
+                    ("titleEn", Text("Which neighbour is closer?")),
+                    ("summary", Text("Trên con đường thẳng, hai nhà gần nhau khi số đo khoảng cách nhỏ. Máy có thể mượn nhãn của nhà gần nhất.")),
+                    ("dataNote", Text("Thử trên mô phỏng với bộ số riêng. Chọn một láng giềng rồi tăng lên ba. Màu dự đoán có đổi không?")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Hai nhà ở mét thứ 2 và 20. Từ mét thứ 8, nhà gần nhất cách bao nhiêu mét?")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Hai khoảng cách là 6 m và 12 m.")),
+                                    ("why", Text("Trừ vị trí nhỏ khỏi vị trí lớn cho từng nhà.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Ta tính được (8-2) = 6.")),
+                                    ("why", Text("So sánh hai khoảng cách rồi chọn số nhỏ hơn.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Kết quả là 6 mét.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("(8-2+20-8-Abs((8-2)-(20-8)))/2")),
+                                    ("expect", Text("6")),
+                                ]),
+                            ])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Hai nhà ở mét thứ 2 và 20. Từ mét thứ 5, nhà gần nhất cách bao nhiêu mét?")),
+                            ("answer", Text("Kết quả là 3 mét.")),
+                            ("why", Text("So sánh hai khoảng cách rồi chọn số nhỏ hơn. Ta tính được (5-2) = 3.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("(5-2+20-5-Abs((5-2)-(20-5)))/2")),
+                                    ("expect", Text("3")),
+                                ]),
+                            ])),
+                            ("stars", Int(1)),
+                            ("hints", List(&[
+                                Text("Trừ vị trí nhỏ khỏi vị trí lớn cho từng nhà."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(3)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Hai nhà ở mét thứ 2 và 20. Từ mét thứ 14, nhà gần nhất cách bao nhiêu mét?")),
+                            ("answer", Text("Kết quả là 6 mét.")),
+                            ("why", Text("So sánh hai khoảng cách rồi chọn số nhỏ hơn. Ta tính được (20-14) = 6.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("(14-2+20-14-Abs((14-2)-(20-14)))/2")),
+                                    ("expect", Text("6")),
+                                ]),
+                            ])),
+                            ("stars", Int(2)),
+                            ("hints", List(&[
+                                Text("Trừ vị trí nhỏ khỏi vị trí lớn cho từng nhà."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(6)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Hai nhà ở mét thứ 2 và 20. Từ mét thứ 19, nhà gần nhất cách bao nhiêu mét?")),
+                            ("answer", Text("Kết quả là 1 mét.")),
+                            ("why", Text("So sánh hai khoảng cách rồi chọn số nhỏ hơn. Ta tính được (20-19) = 1.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("(19-2+20-19-Abs((19-2)-(20-19)))/2")),
+                                    ("expect", Text("1")),
+                                ]),
+                            ])),
+                            ("stars", Int(3)),
+                            ("hints", List(&[
+                                Text("Trừ vị trí nhỏ khỏi vị trí lớn cho từng nhà."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(1)),
+                            ])),
+                        ]),
+                    ])),
+                ]),
+                Object(&[
+                    ("id", Text("hoc-may-tiep-3")),
+                    ("title", Text("Bao nhiêu bạn cùng chọn mèo?")),
+                    ("titleEn", Text("How many neighbours vote for cats?")),
+                    ("summary", Text("KNN nhìn vào những hình gần nhất. Trong bài này mỗi hình bỏ một phiếu cho mèo hoặc chó.")),
+                    ("dataNote", Text("Thử trên mô phỏng với bộ số riêng. Tăng k từ 1 lên 3 rồi xem nhãn dự đoán có đổi không.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Trong 7 hình gần nhất có 2 hình chó. Có bao nhiêu phiếu cho mèo?")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Trong bảy hình, bỏ ra hai hình chó.")),
+                                    ("why", Text("Từ số hình đã chọn, bớt đi số hình chó.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Ta tính được 7-2 = 5.")),
+                                    ("why", Text("Hai nhóm không trùng nhau và gộp lại vừa đủ số hình đã chọn.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Kết quả là 5 phiếu.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("7-2")),
+                                    ("expect", Text("5")),
+                                ]),
+                            ])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Trong 3 hình gần nhất có 1 hình chó. Có bao nhiêu phiếu cho mèo?")),
+                            ("answer", Text("Kết quả là 2 phiếu.")),
+                            ("why", Text("Hai nhóm không trùng nhau và gộp lại vừa đủ số hình đã chọn. Ta tính được 3-1 = 2.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("3-1")),
+                                    ("expect", Text("2")),
+                                ]),
+                            ])),
+                            ("stars", Int(1)),
+                            ("hints", List(&[
+                                Text("Từ số hình đã chọn, bớt đi số hình chó."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(2)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Trong 7 hình gần nhất có 4 hình chó. Có bao nhiêu phiếu cho mèo?")),
+                            ("answer", Text("Kết quả là 3 phiếu.")),
+                            ("why", Text("Hai nhóm không trùng nhau và gộp lại vừa đủ số hình đã chọn. Ta tính được 7-4 = 3.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("7-4")),
+                                    ("expect", Text("3")),
+                                ]),
+                            ])),
+                            ("stars", Int(2)),
+                            ("hints", List(&[
+                                Text("Từ số hình đã chọn, bớt đi số hình chó."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(3)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Trong 9 hình gần nhất có 3 hình chó. Có bao nhiêu phiếu cho mèo?")),
+                            ("answer", Text("Kết quả là 6 phiếu.")),
+                            ("why", Text("Hai nhóm không trùng nhau và gộp lại vừa đủ số hình đã chọn. Ta tính được 9-3 = 6.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("9-3")),
+                                    ("expect", Text("6")),
+                                ]),
+                            ])),
+                            ("stars", Int(3)),
+                            ("hints", List(&[
+                                Text("Từ số hình đã chọn, bớt đi số hình chó."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(6)),
+                            ])),
+                        ]),
+                    ])),
+                ]),
             ])),
             ("titleEn", Text("Comparing numbers")),
         ]),
@@ -958,6 +1134,189 @@ pub(super) static LOP03: Node = Object(&[
                 ]),
             ])),
             ("titleEn", Text("Further mathematics")),
+        ]),
+        Object(&[
+            ("id", Text("kinh-te-3")),
+            ("title", Text("Toán và kinh tế trong đời sống")),
+            ("titleEn", Text("Everyday maths and economics")),
+            ("lessons", List(&[
+                Object(&[
+                    ("id", Text("tien-thua")),
+                    ("title", Text("Tính tiền trả lại")),
+                    ("titleEn", Text("Checking change")),
+                    ("summary", Text("Khi mua nhiều món cùng giá, tính tiền cả nhóm trước rồi tìm tiền thừa.")),
+                    ("dataNote", Text("Số liệu giả định.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Đưa 50 nghìn đồng mua 3 quyển vở, mỗi quyển 8 nghìn đồng. Được trả lại bao nhiêu nghìn đồng?")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Tiền vở là 3 × 8 = 24 nghìn đồng.")),
+                                    ("why", Text("Tiền mua hàng và tiền thừa cộng lại bằng số tiền đã đưa.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Ta tính được $50-3\\times 8=26$.")),
+                                    ("why", Text("Nhân số vở với đơn giá rồi trừ tổng đó khỏi số tiền đã đưa.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Kết quả là 26 nghìn đồng.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("50-3*8")),
+                                    ("expect", Text("26")),
+                                ]),
+                            ])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Đưa 20 nghìn đồng mua 2 quyển vở, mỗi quyển 6 nghìn đồng. Được trả lại bao nhiêu nghìn đồng?")),
+                            ("answer", Text("Kết quả là 8 nghìn đồng.")),
+                            ("why", Text("Nhân số vở với đơn giá rồi trừ tổng đó khỏi số tiền đã đưa. Ta tính được $20-2\\times 6=8$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("20-2*6")),
+                                    ("expect", Text("8")),
+                                ]),
+                            ])),
+                            ("stars", Int(1)),
+                            ("hints", List(&[
+                                Text("Nhân số vở với đơn giá rồi trừ tổng đó khỏi số tiền đã đưa."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(8)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Đưa 50 nghìn đồng mua 4 quyển vở, mỗi quyển 9 nghìn đồng. Được trả lại bao nhiêu nghìn đồng?")),
+                            ("answer", Text("Kết quả là 14 nghìn đồng.")),
+                            ("why", Text("Nhân số vở với đơn giá rồi trừ tổng đó khỏi số tiền đã đưa. Ta tính được $50-4\\times 9=14$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("50-4*9")),
+                                    ("expect", Text("14")),
+                                ]),
+                            ])),
+                            ("stars", Int(2)),
+                            ("hints", List(&[
+                                Text("Nhân số vở với đơn giá rồi trừ tổng đó khỏi số tiền đã đưa."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(14)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Đưa 100 nghìn đồng mua 7 quyển vở, mỗi quyển 8 nghìn đồng. Được trả lại bao nhiêu nghìn đồng?")),
+                            ("answer", Text("Kết quả là 44 nghìn đồng.")),
+                            ("why", Text("Nhân số vở với đơn giá rồi trừ tổng đó khỏi số tiền đã đưa. Ta tính được $100-7\\times 8=44$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("100-7*8")),
+                                    ("expect", Text("44")),
+                                ]),
+                            ])),
+                            ("stars", Int(3)),
+                            ("hints", List(&[
+                                Text("Nhân số vở với đơn giá rồi trừ tổng đó khỏi số tiền đã đưa."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(44)),
+                            ])),
+                        ]),
+                    ])),
+                ]),
+                Object(&[
+                    ("id", Text("chia-deu")),
+                    ("title", Text("Chia đều tiền vật liệu")),
+                    ("titleEn", Text("Sharing material costs")),
+                    ("summary", Text("Khi góp đều, mỗi bạn trả một phần bằng nhau của tổng chi phí.")),
+                    ("dataNote", Text("Số liệu giả định.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Vật liệu hết 36 nghìn đồng. Có 4 bạn góp đều. Mỗi bạn góp bao nhiêu nghìn đồng?")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Có 4 phần góp bằng nhau.")),
+                                    ("why", Text("Cộng các phần bằng nhau sẽ thu lại toàn bộ tiền vật liệu.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Ta tính được $36\\div 4=9$.")),
+                                    ("why", Text("Chia tổng số tiền cho số bạn cùng góp.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Kết quả là 9 nghìn đồng.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("36/4")),
+                                    ("expect", Text("9")),
+                                ]),
+                            ])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Vật liệu hết 20 nghìn đồng. Có 5 bạn góp đều. Mỗi bạn góp bao nhiêu nghìn đồng?")),
+                            ("answer", Text("Kết quả là 4 nghìn đồng.")),
+                            ("why", Text("Chia tổng số tiền cho số bạn cùng góp. Ta tính được $20\\div 5=4$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("20/5")),
+                                    ("expect", Text("4")),
+                                ]),
+                            ])),
+                            ("stars", Int(1)),
+                            ("hints", List(&[
+                                Text("Chia tổng số tiền cho số bạn cùng góp."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(4)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Vật liệu hết 42 nghìn đồng. Có 7 bạn góp đều. Mỗi bạn góp bao nhiêu nghìn đồng?")),
+                            ("answer", Text("Kết quả là 6 nghìn đồng.")),
+                            ("why", Text("Chia tổng số tiền cho số bạn cùng góp. Ta tính được $42\\div 7=6$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("42/7")),
+                                    ("expect", Text("6")),
+                                ]),
+                            ])),
+                            ("stars", Int(2)),
+                            ("hints", List(&[
+                                Text("Chia tổng số tiền cho số bạn cùng góp."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(6)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Vật liệu hết 72 nghìn đồng. Có 8 bạn góp đều. Mỗi bạn góp bao nhiêu nghìn đồng?")),
+                            ("answer", Text("Kết quả là 9 nghìn đồng.")),
+                            ("why", Text("Chia tổng số tiền cho số bạn cùng góp. Ta tính được $72\\div 8=9$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("72/8")),
+                                    ("expect", Text("9")),
+                                ]),
+                            ])),
+                            ("stars", Int(3)),
+                            ("hints", List(&[
+                                Text("Chia tổng số tiền cho số bạn cùng góp."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(9)),
+                            ])),
+                        ]),
+                    ])),
+                ]),
+            ])),
         ]),
     ])),
 ]);

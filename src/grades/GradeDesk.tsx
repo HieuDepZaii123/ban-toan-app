@@ -13,11 +13,15 @@ import { useRoute } from "../lib/useRoute.ts";
 import { MathText } from "../ui/MathText.tsx";
 import { PageFrame } from "../ui/PageFrame.tsx";
 import { useLang } from "../ui/useLang.ts";
+import { Recall } from "../study/Recall.tsx";
 import { lessonSolids } from "./lessonSolids.ts";
 import { GradeFigure } from "./GradeFigure.tsx";
 import { GradeWidgetView } from "./GradeWidgets.tsx";
 import { doneCount, markDone, readDone } from "./progress.ts";
+import { gradeSimulation, titleFor } from "../simulations/catalog.ts";
+import "../simulations/links.css";
 
+const SimulationDesk = lazy(() => import("../simulations/SimulationDesk.tsx"));
 const LessonSolid = lazy(() => import("../workshop/SolidBench.tsx").then(module => ({ default: module.LessonSolid })));
 
 /**
@@ -45,8 +49,10 @@ function setPageTitle(title: string): void {
 
 export function GradeDesk() {
   const lang = useLang();
-  const { path } = useRoute();
+  const { path, search } = useRoute();
   const parsed = parseGradePath(routePath(path));
+  const sim = parsed.grade && parsed.lesson && new URLSearchParams(search).get("tab") === "mo-phong"
+    ? gradeSimulation(parsed.grade, parsed.lesson) : undefined;
   const books = useGradeBooks(parsed.grade ? (hasGrade(parsed.grade) ? [parsed.grade] : []) : GRADES);
   const enDict = useGradeEn(parsed.grade !== undefined && hasGrade(parsed.grade) ? parsed.grade : null, lang);
   const rawBook = parsed.grade ? books?.[0] : undefined;
@@ -58,8 +64,12 @@ export function GradeDesk() {
   const lesson = found?.lesson; // stable reference; `found` itself is a new object every render
   useEffect(() => {
     const gradeWord = lang === "en" ? "Grade" : "Lớp";
+    if (sim && lesson) {
+      setPageTitle(`${titleFor(sim, lang)} · ${gradeWord} ${parsed.grade}`);
+      return;
+    }
     setPageTitle(lesson ? `${plainMath(tr(lang, lesson))} · ${gradeWord} ${parsed.grade}` : book ? `${gradeWord} ${book.grade}` : (lang === "en" ? "Grades 1–12" : "Kiến thức lớp 1–12"));
-  }, [lesson, book, parsed.grade, lang]);
+  }, [lesson, book, parsed.grade, lang, sim]);
 
   if (!books) return <p className="lecture-note">{t(lang, "Đang mở sách…", "Opening the book…")}</p>;
   if (lang === "en" && parsed.grade !== undefined && hasGrade(parsed.grade) && !enDict) {
@@ -81,7 +91,14 @@ export function GradeDesk() {
       </PageFrame>
     );
   }
-  return <LessonView book={book} chapterTitle={tr(lang, found.chapter)} lesson={found.lesson} />;
+  if (sim) return (
+    <PageFrame kicker={t(lang, `Lớp ${book.grade}`, `Grade ${book.grade}`)} title={<MathText text={tr(lang, found.lesson)}/>}>
+      <Suspense fallback={<p>{t(lang, "Đang mở mô phỏng…", "Opening simulation…")}</p>}>
+        <SimulationDesk id={sim} lesson={`/kien-thuc/${book.grade}/${found.lesson.id}`}/>
+      </Suspense>
+    </PageFrame>
+  );
+  return <LessonView key={found.lesson.id} book={book} chapterTitle={tr(lang, found.chapter)} lesson={found.lesson} />;
 }
 
 function useDone(): string[] {
@@ -181,9 +198,39 @@ function GradeIndex({ book }: { book: GradeBook }) {
   );
 }
 
+const ModelLab = lazy(() => import("../science/ModelLab.tsx").then(({ ModelLab }) => ({ default: ModelLab })));
+const gradeLabs = {
+  "hoc-may-tiep-1": "forest",
+  "hoc-may-tiep-2": "cnn",
+  "hoc-may-tiep-3": "knn",
+  "hoc-may-tiep-4": "means",
+  "hoc-may-tiep-5": "matrix",
+  "hoc-may-tiep-6": "cnn",
+  "hoc-may-tiep-7": "rag",
+  "hoc-may-tiep-8": "neural",
+  "hoc-may-tiep-9": "linear",
+  "hoc-may-tiep-10": "attention",
+  "hoc-may-tiep-11": "attention",
+  "hoc-may-tiep-12": "bayes",
+  "hoc-may-1": "forest",
+  "hoc-may-2": "tree",
+  "hoc-may-3": "knn",
+  "hoc-may-4": "means",
+  "hoc-may-5": "matrix",
+  "hoc-may-6": "linear",
+  "hoc-may-7": "rag",
+  "hoc-may-8": "linear",
+  "hoc-may-9": "linear",
+  "hoc-may-10": "tree",
+  "hoc-may-11": "boost",
+  "hoc-may-12": "tune",
+} as const;
+
 function LessonView({ book, chapterTitle, lesson }: { book: GradeBook; chapterTitle: string; lesson: GradeBook["chapters"][number]["lessons"][number] }) {
   const lang = useLang();
+  const lab = gradeLabs[lesson.id as keyof typeof gradeLabs];
   const solid = lessonSolids[`${book.grade}/${lesson.id}`];
+  const sim = gradeSimulation(book.grade, lesson.id);
   const topic = lesson.topicId ? cards.find((card) => card.id === lesson.topicId) : undefined;
   const [correct, setCorrect] = useState<boolean[]>(() => lesson.drills.map(() => false));
   useEffect(() => {
@@ -192,10 +239,16 @@ function LessonView({ book, chapterTitle, lesson }: { book: GradeBook; chapterTi
   return (
     <PageFrame kicker={<MathText text={`${t(lang, `Lớp ${book.grade}`, `Grade ${book.grade}`)} · ${chapterTitle}`} />} title={<MathText text={tr(lang, lesson)} />}>
       <p><A href={`/kien-thuc/${book.grade}`}>{t(lang, `Về các bài lớp ${book.grade}`, `Back to grade ${book.grade} lessons`)}</A>{lang === "vi" ? <>{" · "}<a href={`/en/kien-thuc/${book.grade}/${lesson.id}`} lang="en">English edition</a></> : null}</p>
+      <Recall key={book.grade + "/" + lesson.id} path={`/kien-thuc/${book.grade}/${lesson.id}`}
+        title={lesson.title} titleEn={lesson.titleEn} answer={lesson.summary} trap={lesson.pitfalls}
+        example={lesson.examples[0]?.prompt} solution={lesson.examples[0]?.ket} />
       <article className="tool-card">
         <h2>{t(lang, "Tóm tắt", "Summary")}</h2>
         {lesson.dataNote ? <p className="lecture-note">{lesson.dataNote}</p> : null}
         <p><MathText text={lesson.summary} /></p>
+        {sim && <A className="sim-link" href={`/kien-thuc/${book.grade}/${lesson.id}?tab=mo-phong`}>
+          {t(lang, "Mô phỏng", "Simulate")} · {titleFor(sim, lang)} <span aria-hidden="true">→</span>
+        </A>}
         {lesson.whyTrue ? (
           <>
             <h3>{t(lang, "Vì sao đúng", "Why it works")}</h3>
@@ -214,6 +267,7 @@ function LessonView({ book, chapterTitle, lesson }: { book: GradeBook; chapterTi
         {lesson.widget ? <GradeWidgetView kind={lesson.widget} lang={lang} /> : null}
         {topic ? <p><A href={`/t/${topic.id}`}>{t(lang, `Mở chuyên đề ${topic.title}`, `Open the topic: ${topic.titleEn}`)}</A></p> : null}
       </article>
+      {lab && <Suspense fallback={null}><ModelLab key={lesson.id} lab={lab} lang={lang} /></Suspense>}
       {lesson.examples.map((example, index) => (
         <ExampleBlock key={example.prompt} example={example} index={index} />
       ))}

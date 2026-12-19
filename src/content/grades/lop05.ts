@@ -21,11 +21,11 @@ export const lop05: GradeBook = {
               "steps": [
                 {
                   "claim": "Đổi $2{,}5=\\frac{5}{2}$ và $1{,}2=\\frac{6}{5}$.",
-                  "why": "Một chữ số thập phân là mẫu $10$, và các phân số này đã rút gọn."
+                  "why": "Số có một chữ số sau dấu phẩy có thể viết thành phân số mẫu $10$. Các phân số ở đây đã được rút gọn."
                 },
                 {
                   "claim": "Tích bằng $\\frac{5}{2}\\times\\frac{6}{5}=3$.",
-                  "why": "Rút gọn $5$ và $2$ với $6$. Kết quả là số nguyên $3$."
+                  "why": "Khử hai thừa số $5$ ở tử và mẫu, rồi chia cả $2$ và $6$ cho 2. Kết quả là $3$."
                 }
               ],
               "ket": "Tích bằng $3$.",
@@ -142,7 +142,7 @@ export const lop05: GradeBook = {
                   "expect": "Rational(4,100)"
                 }
               ],
-              "why": "Số đã làm tròn lên lớn hơn số ban đầu. Hiệu là bốn phần trăm."
+              "why": "Số sau khi làm tròn lớn hơn số ban đầu đúng 0,04 đơn vị."
             }
           ],
           "titleEn": "Rounding decimals",
@@ -305,6 +305,182 @@ export const lop05: GradeBook = {
           "pitfalls": undefined,
           "dataNote": undefined,
           "widget": undefined
+        },
+        {
+          "id": "hoc-may-5",
+          "title": "Tỉ lệ dự đoán đúng",
+          "titleEn": "Prediction accuracy",
+          "summary": "Độ chính xác tổng thể là phần trăm dự đoán đúng trong tất cả các lần thử. Cả hai loại nhãn đều được tính.",
+          "dataNote": "Thử trên mô phỏng với bộ số riêng. Đổi ngưỡng và cộng hai ô đúng TP và TN.",
+          "examples": [
+            {
+              "prompt": "Trong 20 lần thử, số lần đúng là 16. Tính độ chính xác theo phần trăm.",
+              "steps": [
+                {
+                  "claim": "Tỉ số đúng là 16/20.",
+                  "why": "Lấy số lần đúng chia cho tổng số lần thử."
+                },
+                {
+                  "claim": "Ta tính được 16 × 100 ÷ 20 = 80.",
+                  "why": "Nhân tỉ số với 100 để đổi sang phần trăm."
+                }
+              ],
+              "ket": "Kết quả là 80 %.",
+              "checks": [
+                {
+                  "expr": "16*100/20",
+                  "expect": "80"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Trong 10 lần thử, số lần đúng là 7. Tính độ chính xác theo phần trăm.",
+              "answer": "Kết quả là 70 %.",
+              "why": "Nhân tỉ số với 100 để đổi sang phần trăm. Ta tính được 7 × 100 ÷ 10 = 70.",
+              "checks": [
+                {
+                  "expr": "7*100/10",
+                  "expect": "70"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Lấy số lần đúng chia cho tổng số lần thử."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 70
+              }
+            },
+            {
+              "prompt": "Trong 25 lần thử, số lần đúng là 23. Tính độ chính xác theo phần trăm.",
+              "answer": "Kết quả là 92 %.",
+              "why": "Nhân tỉ số với 100 để đổi sang phần trăm. Ta tính được 23 × 100 ÷ 25 = 92.",
+              "checks": [
+                {
+                  "expr": "23*100/25",
+                  "expect": "92"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Lấy số lần đúng chia cho tổng số lần thử."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 92
+              }
+            },
+            {
+              "prompt": "Trong 50 lần thử, số lần đúng là 41. Tính độ chính xác theo phần trăm.",
+              "answer": "Kết quả là 82 %.",
+              "why": "Nhân tỉ số với 100 để đổi sang phần trăm. Ta tính được 41 × 100 ÷ 50 = 82.",
+              "checks": [
+                {
+                  "expr": "41*100/50",
+                  "expect": "82"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Lấy số lần đúng chia cho tổng số lần thử."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 82
+              }
+            }
+          ]
+        },
+        {
+          "id": "hoc-may-tiep-5",
+          "title": "Máy đoán sai bao nhiêu phần trăm?",
+          "titleEn": "What percentage is wrong?",
+          "summary": "Mỗi dự đoán được chấm đúng hoặc sai. Hai tỉ lệ cộng lại bằng 100% khi có ít nhất một dự đoán.",
+          "dataNote": "Thử trên mô phỏng với bộ số riêng. Đổi ngưỡng và cộng hai ô báo nhầm và bỏ sót.",
+          "examples": [
+            {
+              "prompt": "Máy đoán đúng 17 lần trong 20 lần. Tỉ lệ sai là bao nhiêu phần trăm? Nhập số.",
+              "steps": [
+                {
+                  "claim": "Có 20 − 17 = 3 lần sai.",
+                  "why": "Lấy số lần dự đoán trừ số lần đúng để tìm số lần sai."
+                },
+                {
+                  "claim": "Ta tính được (20-17) × 100 ÷ 20 = 15.",
+                  "why": "Chia số sai cho tổng số lần rồi nhân 100."
+                }
+              ],
+              "ket": "Kết quả là 15 %.",
+              "checks": [
+                {
+                  "expr": "(20-17)*100/20",
+                  "expect": "15"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Máy đoán đúng 10 lần trong 10 lần. Tỉ lệ sai là bao nhiêu phần trăm? Nhập số.",
+              "answer": "Kết quả là 0 %.",
+              "why": "Chia số sai cho tổng số lần rồi nhân 100. Ta tính được (10-10) × 100 ÷ 10 = 0.",
+              "checks": [
+                {
+                  "expr": "(10-10)*100/10",
+                  "expect": "0"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Lấy số lần dự đoán trừ số lần đúng để tìm số lần sai."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 0
+              }
+            },
+            {
+              "prompt": "Máy đoán đúng 21 lần trong 25 lần. Tỉ lệ sai là bao nhiêu phần trăm? Nhập số.",
+              "answer": "Kết quả là 16 %.",
+              "why": "Chia số sai cho tổng số lần rồi nhân 100. Ta tính được (25-21) × 100 ÷ 25 = 16.",
+              "checks": [
+                {
+                  "expr": "(25-21)*100/25",
+                  "expect": "16"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Lấy số lần dự đoán trừ số lần đúng để tìm số lần sai."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 16
+              }
+            },
+            {
+              "prompt": "Máy đoán đúng 60 lần trong 80 lần. Tỉ lệ sai là bao nhiêu phần trăm? Nhập số.",
+              "answer": "Kết quả là 25 %.",
+              "why": "Chia số sai cho tổng số lần rồi nhân 100. Ta tính được (80-60) × 100 ÷ 80 = 25.",
+              "checks": [
+                {
+                  "expr": "(80-60)*100/80",
+                  "expect": "25"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Lấy số lần dự đoán trừ số lần đúng để tìm số lần sai."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 25
+              }
+            }
+          ]
         }
       ],
       "titleEn": "Percentages"
@@ -575,7 +751,7 @@ export const lop05: GradeBook = {
                   "expect": "8"
                 }
               ],
-              "why": "Lập phương của $2$ là $8$. Cạnh nhân ba lần với chính nó."
+              "why": "Lập phương của $2$ là $8$. Để tính thể tích hình lập phương, lấy tích của ba thừa số đều bằng độ dài cạnh."
             },
             {
               "prompt": "Hình lập phương cạnh $5$ có diện tích một mặt bằng bao nhiêu?",
@@ -618,7 +794,7 @@ export const lop05: GradeBook = {
         {
           "id": "ti-so-5",
           "title": "Tỉ số",
-          "summary": "Tỉ số của $a$ và $b$, với $b\\neq 0$, viết $a:b$. Tỉ số $a:b$ bằng tỉ số $c:d$ khi $a\\times d=b\\times c$.",
+          "summary": "Tỉ số của $a$ và $b$, với $b\\neq 0$, viết là $a:b$. Hai tỉ số $a:b$ và $c:d$ bằng nhau khi và chỉ khi $a\\times d=b\\times c$, với điều kiện cả hai số chia đều khác không.",
           "examples": [
             {
               "prompt": "Tỉ số $2:3$ có bằng tỉ số $4:6$ không?",
@@ -1114,6 +1290,189 @@ export const lop05: GradeBook = {
         }
       ],
       "titleEn": "Pie charts"
+    },
+    {
+      "id": "kinh-te-5",
+      "title": "Toán và kinh tế trong đời sống",
+      "titleEn": "Everyday maths and economics",
+      "lessons": [
+        {
+          "id": "giam-gia",
+          "title": "Giá sau khi giảm",
+          "titleEn": "Sale prices",
+          "summary": "Giảm 20% nghĩa là bớt 20 trên mỗi 100 đồng giá gốc. Người mua trả 80% giá gốc.",
+          "dataNote": "Số liệu giả định.",
+          "examples": [
+            {
+              "prompt": "Ba lô giá 150 nghìn đồng, giảm 20%. Phải trả bao nhiêu nghìn đồng?",
+              "steps": [
+                {
+                  "claim": "Phải trả 100% − 20% = 80% giá gốc.",
+                  "why": "Giá gốc gồm phần được giảm và phần phải trả. Hai phần cộng lại bằng 100% giá gốc."
+                },
+                {
+                  "claim": "Ta tính được $150\\times (100-20)\\div 100=120$.",
+                  "why": "Tìm phần trăm còn phải trả rồi nhân với giá gốc."
+                }
+              ],
+              "ket": "Kết quả là 120 nghìn đồng.",
+              "checks": [
+                {
+                  "expr": "150*(100-20)/100",
+                  "expect": "120"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Ba lô giá 80 nghìn đồng, giảm 10%. Phải trả bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 72 nghìn đồng.",
+              "why": "Tìm phần trăm còn phải trả rồi nhân với giá gốc. Ta tính được $80\\times (100-10)\\div 100=72$.",
+              "checks": [
+                {
+                  "expr": "80*(100-10)/100",
+                  "expect": "72"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Tìm phần trăm còn phải trả rồi nhân với giá gốc."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 72
+              }
+            },
+            {
+              "prompt": "Ba lô giá 120 nghìn đồng, giảm 25%. Phải trả bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 90 nghìn đồng.",
+              "why": "Tìm phần trăm còn phải trả rồi nhân với giá gốc. Ta tính được $120\\times (100-25)\\div 100=90$.",
+              "checks": [
+                {
+                  "expr": "120*(100-25)/100",
+                  "expect": "90"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Tìm phần trăm còn phải trả rồi nhân với giá gốc."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 90
+              }
+            },
+            {
+              "prompt": "Ba lô giá 350 nghìn đồng, giảm 16%. Phải trả bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 294 nghìn đồng.",
+              "why": "Tìm phần trăm còn phải trả rồi nhân với giá gốc. Ta tính được $350\\times (100-16)\\div 100=294$.",
+              "checks": [
+                {
+                  "expr": "350*(100-16)/100",
+                  "expect": "294"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Tìm phần trăm còn phải trả rồi nhân với giá gốc."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 294
+              }
+            }
+          ]
+        },
+        {
+          "id": "ti-le-chi",
+          "title": "Tỉ lệ chi tiêu",
+          "titleEn": "Spending shares",
+          "summary": "Tỉ lệ chi cho một mục cho biết mục đó chiếm bao nhiêu phần trăm tổng quỹ ban đầu.",
+          "dataNote": "Số liệu giả định.",
+          "examples": [
+            {
+              "prompt": "Chi 30 nghìn đồng mua giấy từ quỹ 120 nghìn đồng. Tiền giấy chiếm bao nhiêu phần trăm quỹ ban đầu?",
+              "steps": [
+                {
+                  "claim": "Tiền giấy bằng một phần tư quỹ.",
+                  "why": "Chia khoản chi cho tổng quỹ dương rồi nhân với 100 để biểu diễn theo phần trăm."
+                },
+                {
+                  "claim": "Ta tính được $30\\div 120\\times 100=25$.",
+                  "why": "Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100."
+                }
+              ],
+              "ket": "Kết quả là 25 phần trăm.",
+              "checks": [
+                {
+                  "expr": "30/120*100",
+                  "expect": "25"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Chi 20 nghìn đồng mua giấy từ quỹ 100 nghìn đồng. Tiền giấy chiếm bao nhiêu phần trăm quỹ ban đầu?",
+              "answer": "Kết quả là 20 phần trăm.",
+              "why": "Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100. Ta tính được $20\\div 100\\times 100=20$.",
+              "checks": [
+                {
+                  "expr": "20/100*100",
+                  "expect": "20"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 20
+              }
+            },
+            {
+              "prompt": "Chi 45 nghìn đồng mua giấy từ quỹ 150 nghìn đồng. Tiền giấy chiếm bao nhiêu phần trăm quỹ ban đầu?",
+              "answer": "Kết quả là 30 phần trăm.",
+              "why": "Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100. Ta tính được $45\\div 150\\times 100=30$.",
+              "checks": [
+                {
+                  "expr": "45/150*100",
+                  "expect": "30"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 30
+              }
+            },
+            {
+              "prompt": "Chi 72 nghìn đồng mua giấy từ quỹ 160 nghìn đồng. Tiền giấy chiếm bao nhiêu phần trăm quỹ ban đầu?",
+              "answer": "Kết quả là 45 phần trăm.",
+              "why": "Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100. Ta tính được $72\\div 160\\times 100=45$.",
+              "checks": [
+                {
+                  "expr": "72/160*100",
+                  "expect": "45"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 45
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 };

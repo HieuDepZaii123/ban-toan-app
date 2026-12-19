@@ -465,4 +465,76 @@ pub(super) static EXPLAIN_HIGH: Node = Object(&[
         ("why", Text("Nếu hai tổng thể cùng phương sai thì $s_1^2/s_2^2$ xấp xỉ $1$. Bình phương của một thống kê $t$ cũng chính là một thống kê $F$ có tử và mẫu mỗi bên một bậc tự do.")),
         ("pit", Text("Đặt phương sai nhỏ ở tử rồi so với bảng một phía, hoặc coi $F$ lớn là bằng chứng hai trung bình khác nhau. $F$ so sánh phương sai, không so sánh trung bình.")),
     ])),
+    ("nang-suat-in", Object(&[
+        ("why", Text("Tổng số giờ máy cần cho đơn hàng không đổi. Hai máy chạy một giờ làm được bằng một máy chạy hai giờ.")),
+        ("pit", Text("Nếu máy phải chờ nhau hoặc mất thời gian chuẩn bị, quy tắc này có thể không còn đúng.")),
+    ])),
+    ("chi-phi-in", Object(&[
+        ("why", Text("Trừ phí cố định khỏi tổng tiền sẽ còn chi phí in. Chia phần này cho đơn giá dương để tìm số tờ.")),
+        ("pit", Text("Phí thiết kế chỉ tính một lần. Nếu kết quả không nguyên thì không có số tờ phù hợp chính xác.")),
+    ])),
+    ("hoa-von", Object(&[
+        ("why", Text("Mỗi sản phẩm bán ra giúp bù một phần chi phí cố định bằng giá bán trừ chi phí biến đổi của sản phẩm đó.")),
+        ("pit", Text("Khi chi phí cố định dương, giá bán phải cao hơn chi phí biến đổi mỗi món mới có thể hòa vốn. Nếu thương không nguyên, làm tròn lên chỉ cho mức bán tối thiểu để không lỗ.")),
+    ])),
+    ("gia-ti-le", Object(&[
+        ("why", Text("Chia tổng tiền cho số sản phẩm dương luôn cho cùng một đơn giá.")),
+        ("pit", Text("Nếu cửa hàng giảm giá theo số lượng thì cần kiểm tra lại đơn giá.")),
+    ])),
+    ("so-sanh-goi", Object(&[
+        ("why", Text("Khoản chênh lệch phí ban đầu được bù dần bằng phần tiết kiệm mỗi giờ.")),
+        ("pit", Text("Chỉ xét thời gian thuê dương. Nếu đơn giá giờ bằng nhau thì không chia cho hiệu hai đơn giá.")),
+    ])),
+    ("he-gia-ve", Object(&[
+        ("why", Text("Nếu tạm tính tất cả theo giá thấp, mỗi vé giá cao làm tổng tiền tăng đúng bằng chênh lệch hai giá.")),
+        ("pit", Text("Hai giá phải khác nhau. Số vé mỗi loại phải là số nguyên không âm và tổng bằng số vé đã bán.")),
+    ])),
+    ("hoc-may-7", Object(&[
+        ("why", Text("Chỉ đếm tài liệu liên quan trong kết quả. Chia cho số tài liệu liên quan trong toàn kho rồi nhân 100.")),
+        ("pit", Text("Chia cho 10 sẽ cho độ chính xác truy xuất, một chỉ số khác.")),
+    ])),
+    ("hoc-may-8", Object(&[
+        ("why", Text("Thay đầu vào bằng 4 rồi nhân với hệ số góc. Cộng hệ số tự do sau phép nhân.")),
+        ("pit", Text("Không nhân cả hệ số tự do với đầu vào.")),
+    ])),
+    ("hoc-may-9", Object(&[
+        ("why", Text("Tính hiệu giữa giá trị thật và dự đoán. Bình phương toàn bộ hiệu vừa tính.")),
+        ("pit", Text("Bình phương của hiệu khác hiệu hai bình phương nói chung.")),
+    ])),
+    ("hoc-may-10", Object(&[
+        ("why", Text("Đếm số mẫu B bằng cách lấy 10 trừ số mẫu A. Hai thứ tự AB và BA có xác suất bằng nhau nên cần nhân đôi.")),
+        ("pit", Text("Khi so sánh phép chia, cần tính trọng số theo kích thước lá.")),
+    ])),
+    ("hoc-may-11", Object(&[
+        ("why", Text("Lấy phần dư ban đầu làm số hạng ở bước 0. Mỗi cây chia đôi phần dư nên sau n cây ta chia cho 2 mũ n.")),
+        ("pit", Text("Hệ số giảm cố định chỉ đúng theo giả thiết của bài.")),
+    ])),
+    ("hoc-may-12", Object(&[
+        ("why", Text("Tính đạo hàm tại điểm hiện tại bằng 2(w − c). Trừ một phần tư đạo hàm để đi về phía cực tiểu.")),
+        ("pit", Text("Đạo hàm âm làm w tăng. Giảm lỗi huấn luyện chưa đảm bảo giảm lỗi xác thực.")),
+    ])),
+    ("hoc-may-tiep-7", Object(&[
+        ("why", Text("Khoanh nhóm đã lấy rồi đếm tài liệu đúng trong nhóm. Lấy số đúng chia số đã lấy rồi nhân 100. Ở đây số đã lấy luôn dương.")),
+        ("pit", Text("Nếu chưa lấy tài liệu nào, phép chia này không xác định.")),
+    ])),
+    ("hoc-may-tiep-8", Object(&[
+        ("why", Text("Trừ 1 trước, sau đó so sánh với 0. Chọn số lớn hơn giữa 0 và hiệu vừa tính, hoặc 0 khi hai số bằng nhau.")),
+        ("pit", Text("Đừng đổi số âm thành số đối của nó. Đó là thao tác lấy giá trị tuyệt đối.")),
+    ])),
+    ("hoc-may-tiep-9", Object(&[
+        ("why", Text("Bình phương từng số trước khi cộng. Có hai dự đoán nên chia tổng bình phương cho 2.")),
+        ("pit", Text("Bình phương của trung bình có thể bằng 0 dù cả hai dự đoán đều sai.")),
+    ])),
+    ("hoc-may-tiep-10", Object(&[
+        ("why", Text("Hãy coi giá trị thứ hai xuất hiện ba lần và giá trị đầu xuất hiện một lần. Giá trị thứ hai đóng góp ba phần, giá trị đầu đóng góp một phần.")),
+        ("pit", Text("Đầu ra phải nằm giữa hai giá trị, kể cả hai đầu mút.")),
+    ])),
+    ("hoc-may-tiep-11", Object(&[
+        ("why", Text("Với số dương a, exp(ln(a)) = a. Chia giá trị mũ thứ nhất cho tổng cả hai rồi nhân 100.")),
+        ("pit", Text("Không chia trực tiếp hai logarit. Cả hai có thể bằng 0 mà Softmax vẫn xác định.")),
+    ])),
+    ("hoc-may-tiep-12", Object(&[
+        ("why", Text("Đếm số thư có từ khóa riêng trong mỗi nhóm. Chia số thư rác khớp cho tổng số thư khớp dương. Nhân cả tử và mẫu với 10 để bỏ số thập phân.")),
+        ("pit", Text("80% là xác suất thấy từ khóa khi biết thư rác. Đảo điều kiện có thể thay đổi kết quả.")),
+    ])),
 ]);

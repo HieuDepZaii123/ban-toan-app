@@ -337,6 +337,94 @@ pub(super) static LOP11: Node = Object(&[
                     ("dataNote", Undefined),
                     ("widget", Undefined),
                 ]),
+                Object(&[
+                    ("id", Text("hoc-may-11")),
+                    ("title", Text("Dãy phần dư trong boosting")),
+                    ("titleEn", Text("Residual sequences in boosting")),
+                    ("summary", Text("Giả sử mỗi cây bù đúng một nửa phần dư hiện tại. Phần dư tạo thành cấp số nhân có công bội 1/2.")),
+                    ("dataNote", Text("Thử trên mô phỏng với bộ số riêng. So sánh hai tốc độ học trong mô phỏng với cùng số cây.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Phần dư ban đầu là 24. Sau 3 cây, phần dư còn bao nhiêu?")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Sau cây đầu tiên, phần dư còn 12.")),
+                                    ("why", Text("Lấy phần dư ban đầu làm số hạng ở bước 0.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Ta tính được 24 ÷ (2^3) = 3.")),
+                                    ("why", Text("Mỗi cây chia đôi phần dư nên sau n cây ta chia cho 2 mũ n.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Kết quả là 3.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("24/2**3")),
+                                    ("expect", Text("3")),
+                                ]),
+                            ])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Phần dư ban đầu là 12. Sau 1 cây, phần dư còn bao nhiêu?")),
+                            ("answer", Text("Kết quả là 6.")),
+                            ("why", Text("Mỗi cây chia đôi phần dư nên sau n cây ta chia cho 2 mũ n. Ta tính được 12 ÷ (2^1) = 6.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("12/2**1")),
+                                    ("expect", Text("6")),
+                                ]),
+                            ])),
+                            ("stars", Int(1)),
+                            ("hints", List(&[
+                                Text("Lấy phần dư ban đầu làm số hạng ở bước 0."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(6)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Phần dư ban đầu là 40. Sau 3 cây, phần dư còn bao nhiêu?")),
+                            ("answer", Text("Kết quả là 5.")),
+                            ("why", Text("Mỗi cây chia đôi phần dư nên sau n cây ta chia cho 2 mũ n. Ta tính được 40 ÷ (2^3) = 5.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("40/2**3")),
+                                    ("expect", Text("5")),
+                                ]),
+                            ])),
+                            ("stars", Int(2)),
+                            ("hints", List(&[
+                                Text("Lấy phần dư ban đầu làm số hạng ở bước 0."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(5)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Phần dư ban đầu là 96. Sau 5 cây, phần dư còn bao nhiêu?")),
+                            ("answer", Text("Kết quả là 3.")),
+                            ("why", Text("Mỗi cây chia đôi phần dư nên sau n cây ta chia cho 2 mũ n. Ta tính được 96 ÷ (2^5) = 3.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("96/2**5")),
+                                    ("expect", Text("3")),
+                                ]),
+                            ])),
+                            ("stars", Int(3)),
+                            ("hints", List(&[
+                                Text("Lấy phần dư ban đầu làm số hạng ở bước 0."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(3)),
+                            ])),
+                        ]),
+                    ])),
+                ]),
             ])),
             ("titleEn", Text("Sequences")),
         ]),
@@ -664,6 +752,94 @@ pub(super) static LOP11: Node = Object(&[
                     ("pitfalls", Undefined),
                     ("dataNote", Undefined),
                     ("widget", Undefined),
+                ]),
+                Object(&[
+                    ("id", Text("hoc-may-tiep-11")),
+                    ("title", Text("Từ logarit đến trọng số Softmax")),
+                    ("titleEn", Text("From logarithms to softmax weights")),
+                    ("summary", Text("Với nhiệt độ 1, Softmax lấy hàm mũ cơ số e của từng điểm rồi chia cho tổng các giá trị mũ. Cộng cùng một hằng số vào mọi điểm không làm đổi tỉ lệ.")),
+                    ("dataNote", Text("Thử trên mô phỏng với bộ số riêng. Giữ q dương rồi tăng nhiệt độ. Theo dõi trọng số lớn nhất.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Hai điểm là ln(3) và ln(1). Ở nhiệt độ 1, trọng số thứ nhất bằng bao nhiêu phần trăm? Nhập số.")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Hai giá trị mũ là 3 và 1, tổng bằng 4.")),
+                                    ("why", Text("Với số dương a, exp(ln(a)) = a.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Ta tính được 100 × 3 ÷ (3+1) = 75.")),
+                                    ("why", Text("Chia giá trị mũ thứ nhất cho tổng cả hai rồi nhân 100.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Kết quả là 75 %.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("100*3/(3+1)")),
+                                    ("expect", Text("75")),
+                                ]),
+                            ])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Hai điểm là ln(1) và ln(1). Ở nhiệt độ 1, trọng số thứ nhất bằng bao nhiêu phần trăm? Nhập số.")),
+                            ("answer", Text("Kết quả là 50 %.")),
+                            ("why", Text("Chia giá trị mũ thứ nhất cho tổng cả hai rồi nhân 100. Ta tính được 100 × 1 ÷ (1+1) = 50.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("100*1/(1+1)")),
+                                    ("expect", Text("50")),
+                                ]),
+                            ])),
+                            ("stars", Int(1)),
+                            ("hints", List(&[
+                                Text("Với số dương a, exp(ln(a)) = a."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(50)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Hai điểm là ln(2) và ln(8). Ở nhiệt độ 1, trọng số thứ nhất bằng bao nhiêu phần trăm? Nhập số.")),
+                            ("answer", Text("Kết quả là 20 %.")),
+                            ("why", Text("Chia giá trị mũ thứ nhất cho tổng cả hai rồi nhân 100. Ta tính được 100 × 2 ÷ (2+8) = 20.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("100*2/(2+8)")),
+                                    ("expect", Text("20")),
+                                ]),
+                            ])),
+                            ("stars", Int(2)),
+                            ("hints", List(&[
+                                Text("Với số dương a, exp(ln(a)) = a."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(20)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Hai điểm là ln(7) và ln(13). Ở nhiệt độ 1, trọng số thứ nhất bằng bao nhiêu phần trăm? Nhập số.")),
+                            ("answer", Text("Kết quả là 35 %.")),
+                            ("why", Text("Chia giá trị mũ thứ nhất cho tổng cả hai rồi nhân 100. Ta tính được 100 × 7 ÷ (7+13) = 35.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("100*7/(7+13)")),
+                                    ("expect", Text("35")),
+                                ]),
+                            ])),
+                            ("stars", Int(3)),
+                            ("hints", List(&[
+                                Text("Với số dương a, exp(ln(a)) = a."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(35)),
+                            ])),
+                        ]),
+                    ])),
                 ]),
             ])),
             ("titleEn", Text("Exponential and logarithmic functions")),
