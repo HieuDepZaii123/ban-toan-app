@@ -1,7 +1,7 @@
 export type Pt = { x: number; y: number };
 
 export function midpoint(a: Pt, b: Pt): Pt {
-  return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+  return { x: a.x / 2 + b.x / 2, y: a.y / 2 + b.y / 2 };
 }
 
 /** Chân đường vuông góc từ C xuống đường thẳng AB. */
@@ -36,17 +36,93 @@ export function intersectLines(a: Pt, b: Pt, c: Pt, d: Pt): Pt | null {
 export function lineCircle(a: Pt, b: Pt, o: Pt, r: Pt): Pt[] {
   const ux = b.x - a.x;
   const uy = b.y - a.y;
-  const den = ux * ux + uy * uy;
-  if (den < 1e-9) return [];
+  // Use the signed distance from the center, not a discriminant with
+  // two large nearly equal terms. Keep P first in the direction A → B.
+  const len = Math.hypot(ux, uy);
   const radius = Math.hypot(r.x - o.x, r.y - o.y);
-  const fx = a.x - o.x;
-  const fy = a.y - o.y;
-  const q = 2 * (fx * ux + fy * uy);
-  const c = fx * fx + fy * fy - radius * radius;
-  const disc = q * q - 4 * den * c;
-  if (disc < 0) return [];
-  const root = Math.sqrt(disc);
-  return [(-q - root) / (2 * den), (-q + root) / (2 * den)].map((s) => ({ x: a.x + s * ux, y: a.y + s * uy }));
+  if (![len, radius].every(x => Number.isFinite(x) && x >= 1e-8)) return [];
+  const nx = -uy / len, ny = ux / len;
+  const distance = (a.x - o.x) * nx + (a.y - o.y) * ny;
+  const height = Math.abs(distance);
+  const tol = 16 * Number.EPSILON * Math.max(height, radius);
+  if (!Number.isFinite(distance) || height > radius + tol) return [];
+  const h = { x: o.x + nx * distance, y: o.y + ny * distance };
+  if (Math.abs(radius - height) <= tol) return [h];
+  const offset = radius * Math.sqrt(((radius - height) / radius) * (1 + height / radius));
+  return [-offset, offset].map(t => ({ x: h.x + t * ny, y: h.y - t * nx }));
+}
+
+/** Chân đường cực H và hai tiếp điểm T, U từ P nằm ngoài (O, OR). */
+export function contactPoints(o: Pt, r: Pt, p: Pt) {
+  const dx = p.x - o.x, dy = p.y - o.y;
+  const radius = Math.hypot(r.x - o.x, r.y - o.y), d = Math.hypot(dx, dy);
+  if (!(radius >= 1e-8 && d - radius > 1e-9 * d)) return null;
+  const H = inversePoint(o, r, p);
+  if (!H) return null;
+  const offset = (radius / d) * Math.sqrt(((d - radius) / d) * (1 + radius / d));
+  return {
+    T: { x: H.x + dy * offset, y: H.y - dx * offset },
+    U: { x: H.x - dy * offset, y: H.y + dx * offset },
+    H,
+  };
+}
+
+/** Ảnh của P qua phép nghịch đảo tâm O, bán kính OR. */
+export function inversePoint(o: Pt, r: Pt, p: Pt) {
+  const dx = p.x - o.x, dy = p.y - o.y;
+  const radius = Math.hypot(r.x - o.x, r.y - o.y), d = Math.hypot(dx, dy);
+  if (![radius, d].every(x => Number.isFinite(x) && x >= 1e-8)) return null;
+  const length = radius * (radius / d);
+  const x = o.x + (dx / d) * length, y = o.y + (dy / d) * length;
+  if (!Number.isFinite(x) || !Number.isFinite(y) || (x === o.x && y === o.y)) return null;
+  return { x, y };
+}
+
+/** Work relative to A so translating the diagram preserves small distances. */
+export function triangleCenters(a: Pt, b: Pt, c: Pt) {
+  // Normalize the triangle before evaluating products of three coordinates.
+  const scale = Math.max(Math.abs(b.x - a.x), Math.abs(b.y - a.y), Math.abs(c.x - a.x), Math.abs(c.y - a.y));
+  if (!(scale > 0 && Number.isFinite(scale))) return null;
+  const x = (b.x - a.x) / scale, y = (b.y - a.y) / scale;
+  const u = (c.x - a.x) / scale, v = (c.y - a.y) / scale;
+  const det = x * v - y * u;
+  const ab = Math.hypot(x, y), ac = Math.hypot(u, v), bc = Math.hypot(x - u, y - v);
+  if (Math.min(ab, ac, bc) * scale < 1e-8 || Math.abs(det) <= 1e-9 * Math.max(ab * ac, ab * bc, ac * bc)) return null;
+  const ox = ((x*x + y*y) * v - (u*u + v*v) * y) / (2 * det);
+  const oy = ((u*u + v*v) * x - (x*x + y*y) * u) / (2 * det);
+  const map = (vx: number, vy: number) => ({ x: a.x + scale * vx, y: a.y + scale * vy });
+  const O = map(ox, oy);
+  const G = map((x + u) / 3, (y + v) / 3);
+  const H = map(x + u - 2 * ox, y + v - 2 * oy);
+  if (![O, G, H].every(p => Number.isFinite(p.x) && Number.isFinite(p.y))) return null;
+  return { O, G, H, N: midpoint(O, H) };
+}
+
+export function ninePoints(a: Pt, b: Pt, c: Pt, h: Pt) {
+  return [midpoint(b, c), midpoint(c, a), midpoint(a, b),
+    midpoint(a, h), midpoint(b, h), midpoint(c, h),
+    foot(b, c, a), foot(c, a, b), foot(a, b, c)];
+}
+
+/** Giao điểm của hai đường tròn (A, AB) và (C, CD). */
+export function circleCircle(a: Pt, b: Pt, c: Pt, d: Pt): Pt[] {
+  const ux = c.x - a.x;
+  const uy = c.y - a.y;
+  const dist = Math.hypot(ux, uy);
+  const r1 = Math.hypot(b.x - a.x, b.y - a.y);
+  const r2 = Math.hypot(d.x - c.x, d.y - c.y);
+  if (![dist, r1, r2].every(v => Number.isFinite(v) && v >= 1e-8)) return [];
+  const sum = r1 + r2, diff = Math.abs(r1 - r2);
+  const tol = 8 * Number.EPSILON * Math.max(dist, sum);
+  if (dist > sum + tol || dist < diff - tol) return [];
+  const along = (dist + (r1 - r2) * sum / dist) / 2;
+  const hx = a.x + along * (ux / dist);
+  const hy = a.y + along * (uy / dist);
+  if (Math.abs(dist - sum) <= tol || Math.abs(dist - diff) <= tol) return [{ x: hx, y: hy }];
+  // Heron's factored formula avoids subtracting almost equal squares.
+  const h = Math.sqrt((sum - dist) * (sum + dist) * (dist - diff) * (dist + diff)) / (2 * dist);
+  const dx = h * (uy / dist), dy = h * (ux / dist);
+  return [{ x: hx + dx, y: hy - dy }, { x: hx - dx, y: hy + dy }];
 }
 
 /** Điểm P để đường qua P vuông góc AB, dùng dựng trung trực. */

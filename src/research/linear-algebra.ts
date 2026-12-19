@@ -16,6 +16,7 @@ export const linearAlgebraStudies: Study[] = [
     block: R`Cần $k$ hữu hạn; ở đây xét $k>0$ để diện tích không đổi dấu.`,
     blockEn: R`Need finite $k$; here consider $k>0$ so area sign does not flip.`,
     preset: { k: 1 },
+    controls: ["k"],
     guesses: [
       { id: "linear", vi: R`Diện tích nhân với $k$.`, en: R`Area scales by $k$.` },
       { id: "square", vi: R`Diện tích nhân với $k^2$.`, en: R`Area scales by $k^2$.` },
@@ -54,6 +55,7 @@ export const linearAlgebraStudies: Study[] = [
     block: R`Ma trận tam giác trên có giá trị riêng trên đường chéo.`,
     blockEn: R`An upper triangular matrix has eigenvalues on its diagonal.`,
     preset: { t: 0 },
+    controls: ["t"],
     guesses: [
       { id: "t", vi: R`Tổng giá trị riêng bằng $4+t$.`, en: R`Eigenvalue sum is $4+t$.` },
       { id: "trace", vi: R`Tổng giá trị riêng bằng vết $4$, không phụ thuộc $t$.`, en: R`Eigenvalue sum equals trace $4$, independent of $t$.` },

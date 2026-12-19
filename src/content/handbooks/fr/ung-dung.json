@@ -1,0 +1,781 @@
+{
+  "slug": "ung-dung",
+  "title": "Mathématiques appliquées",
+  "titleEn": "Applied maths",
+  "summary": "Vie quotidienne, science, données, apprentissage automatique et finance",
+  "summaryEn": "Everyday maths, science, data, machine learning and finance.",
+  "subtitle": "Des chiffres à la décision",
+  "overview": "Chaque leçon part d'une situation supposée ; garder les unités, les repères de temps et le périmètre du modèle ; les chiffres financiers ne servent qu'à illustrer les calculs",
+  "accent": "426126",
+  "topics": [
+    {
+      "id": "doi-song",
+      "label": "Mathématiques dans la vie quotidienne",
+      "labelEn": "Maths in everyday life"
+    },
+    {
+      "id": "chuyen",
+      "label": "Mathématiques spécialisées",
+      "labelEn": "Problem solving"
+    },
+    {
+      "id": "vat-ly",
+      "label": "Physique mathématique",
+      "labelEn": "Maths in physics"
+    },
+    {
+      "id": "hoa",
+      "label": "Chimie numérique",
+      "labelEn": "Chemistry calculations"
+    },
+    {
+      "id": "python",
+      "label": "Programmation mathématique",
+      "labelEn": "Maths programming"
+    },
+    {
+      "id": "du-lieu",
+      "label": "Applications des données",
+      "labelEn": "Data in practice"
+    },
+    {
+      "id": "may-hoc",
+      "label": "Apprentissage automatique",
+      "labelEn": "Machine learning"
+    },
+    {
+      "id": "tai-chinh",
+      "label": "Finance",
+      "labelEn": "Finance"
+    },
+    {
+      "id": "dinh-gia",
+      "label": "Flux de trésorerie et valorisation",
+      "labelEn": "Cash flow and valuation"
+    },
+    {
+      "id": "cau-truc-von",
+      "label": "Structure des capitaux",
+      "labelEn": "Capital structure"
+    },
+    {
+      "id": "ke-toan",
+      "label": "Comptabilité",
+      "labelEn": "Accounting"
+    }
+  ],
+  "pages": [
+    {
+      "topic": "doi-song",
+      "title": "Deux changements de pourcentage",
+      "keywords": "pourcentage remise hausse prix d'origine point de pourcentage facteur",
+      "lead": "Une chemise perd $20\\%$ puis gagne $20\\%$. Pourquoi le prix final reste-t-il inférieur au prix de départ ?",
+      "entries": [
+        {
+          "title": "Combiner hausses et baisses",
+          "tex": "A_2=A_0(1+p)(1+q)",
+          "meaning": "Chaque variation part d'un nouveau prix d'origine ; $p,q$ sont les taux signés écrits en décimal",
+          "condition": "Dans un modèle de prix non négatif : $A_0>0$, $p,q\\ge-1$ ; les variations se succèdent, sans frais fixes",
+          "kind": "proof",
+          "why": "Après la première fois : $A_1=A_0+pA_0=A_0(1+p)$ ; après la seconde : $A_2=A_1(1+q)$. Si $q=-p$, le produit des deux facteurs vaut $1-p^2$",
+          "example": "Une chemise à $500\\,000$ ₫ perd $20\\%$ pour $400\\,000$ ₫ ; une hausse de $20\\%$ sur ce prix donne $480\\,000$ ₫, soit $4\\%$ sous le prix initial"
+        },
+        {
+          "title": "Le taux nécessaire pour revenir au prix d'origine",
+          "tex": "r=\\frac{d}{1-d}",
+          "meaning": "Après une baisse de taux $d$, la hausse qui ramène au prix d'origine se calcule sur la base abaissée",
+          "condition": "$0\\le d<1$ et prix d'origine positif ; si la baisse vaut $100\\%$, multiplier le prix $0$ par un facteur fini reste $0$",
+          "kind": "proof",
+          "why": "Résoudre $(1-d)(1+r)=1$ en divisant par $1-d>0$ : $1+r=1/(1-d)$, puis retrancher $1$",
+          "example": "Après $20\\%$ de baisse, il faut $0{,}2/0{,}8=0{,}25$, soit $25\\%$ de hausse ; vérification : $400\\,000\\cdot1{,}25=500\\,000$ ₫"
+        }
+      ],
+      "check": {
+        "question": "Le prix affiché perd $10\\%$ puis $15\\%$ : quelle baisse unique équivaut à ces deux baisses ?",
+        "hint": "Calculer la part restante après les deux baisses, puis retrancher de $1$",
+        "solution": "Le facteur restant vaut $0{,}90\\cdot0{,}85=0{,}765$ ; la baisse totale est $1-0{,}765=0{,}235$, soit $23{,}5\\%$. Par exemple $200\\,000$ ₫ devient $153\\,000$ ₫"
+      }
+    },
+    {
+      "topic": "doi-song",
+      "title": "Mesurer une hauteur sans grimper",
+      "keywords": "relevé pente tangente triangles semblables ombre hauteur",
+      "lead": "Le même arbre se mesure à l'angle d'élévation ou à l'ombre : deux mesures, deux types d'indices",
+      "figure": "height",
+      "entries": [
+        {
+          "title": "Utiliser l'angle d'élévation",
+          "tex": "H=h+d\\tan\\alpha",
+          "meaning": "$h$ est la hauteur de l'œil, $d$ la distance horizontale jusqu'au pied de l'objet ; l'angle d'élévation $\\alpha$ se mesure depuis l'horizontale des yeux",
+          "condition": "Sol horizontal, objet vertical, deux pieds à la même altitude, $d>0$, $0<\\alpha<90^\\circ$ ; même unité pour $h,d$",
+          "kind": "model",
+          "why": "Dans le triangle rectangle, le opposé vaut $H-h$ et l'adjacent $d$ ; $\\tan\\alpha=(H-h)/d$ donne la formule. Si les deux pieds sont à des altitudes différentes, calculer d'abord le dénivelé",
+          "example": "Œil à $1{,}6$ m, tronc à $12$ m, angle $45^\\circ$ : l'arbre mesure $1{,}6+12=13{,}6$ m"
+        },
+        {
+          "title": "Utiliser le rapport des ombres",
+          "tex": "H=h_0\\frac{L}{L_0}",
+          "meaning": "$h_0$ est la hauteur du piquet de référence, $L_0$ son ombre, $L$ l'ombre de l'objet à mesurer",
+          "condition": "Piquet et objets verticaux sur sol horizontal, mesurés au même instant, rayons parallèles, $L_0>0$",
+          "kind": "proof",
+          "why": "Les deux triangles rectangles formés par hauteur et ombre ont le même angle solaire donc sont semblables ; pour des ombres de longueur positive, $H/L=h_0/L_0$",
+          "example": "Piquet de $1{,}7$ m à l'ombre de $2$ m ; l'ombre de l'arbre vaut $16$ m au même instant, donc l'arbre mesure $1{,}7\\cdot16/2=13{,}6$ m"
+        }
+      ],
+      "check": {
+        "question": "Si seule l'ombre de l'arbre est mesurée entre $15{,}8$ et $16{,}2$ m et que les mesures du piquet sont exactes, dans quel intervalle la hauteur se situe-t-elle ?",
+        "hint": "Le facteur passant de l'ombre à la hauteur vaut $1{,}7/2$",
+        "solution": "Le facteur $0{,}85$ étant positif, l'ordre des bornes se conserve : la hauteur va de $0{,}85\\cdot15{,}8=13{,}43$ m à $0{,}85\\cdot16{,}2=13{,}77$ m ; cet intervalle ne reflète que l'erreur de mesure de l'ombre"
+      }
+    },
+    {
+      "topic": "chuyen",
+      "title": "Compter de deux façons et le principe des tiroirs",
+      "keywords": "exercice difficile Dirichlet tiroirs poignée de main dénombrement",
+      "lead": "Même sans savoir ce que chacun a fait, le total des apparitions suffit parfois à en tirer une conclusion certaine",
+      "entries": [
+        {
+          "title": "Le principe des tiroirs",
+          "tex": "\\max_i n_i\\ge\\left\\lceil\\frac Nk\\right\\rceil",
+          "meaning": "Répartir $N$ objets dans $k$ boîtes : au moins une boîte contient au moins la moyenne arrondie par excès",
+          "condition": "$N\\ge0,k\\ge1$ entiers ; chaque objet appartient à une seule boîte, $n_i$ étant le nombre d'objets de la boîte $i$ ; $\\lceil x\\rceil$ désigne le plus petit entier supérieur ou égal à $x$",
+          "kind": "proof",
+          "why": "Si tous les $n_i<N/k$, la somme serait inférieure à $N$, ce qui contredit $\\sum_i n_i=N$ ; un $n_i\\ge N/k$ existe et, $n_i$ entier, l'arrondi par excès s'applique",
+          "example": "Sur $25$ personnes, au moins $\\lceil25/12\\rceil=3$ sont nées dans le même mois ; aucune hypothèse de distribution uniforme n'est nécessaire"
+        },
+        {
+          "title": "Compter les poignées de main",
+          "tex": "\\sum_{i=1}^n d_i=2m",
+          "meaning": "$m$ est le nombre total de poignées et $d_i$ le nombre de participations de la personne $i$ ; la somme des participations est toujours paire",
+          "condition": "Chaque poignée implique exactement deux personnes du groupe ; si une même poignée se répète, chaque occurrence se compte de la même façon",
+          "kind": "proof",
+          "why": "Compter les paires (personne, poignée à laquelle elle participe) : par personne on obtient $\\sum d_i$, par poignée $2m$ puisque chaque poignée a deux bouts",
+          "example": "Si $8$ personnes font chacune exactement $3$ poignées, le total vaut $8\\cdot3/2=12$"
+        }
+      ],
+      "check": {
+        "question": "Peut-on avoir $7$ personnes se serrant la main exactement $3$ fois chacune dans le même groupe ?",
+        "hint": "Regarder la parité de la somme des participations",
+        "solution": "La somme devrait être $7\\cdot3=21$, nombre impair ; or chaque poignée ajoute exactement deux participations, donc la somme doit être paire. Contradiction : une telle situation est impossible"
+      }
+    },
+    {
+      "topic": "vat-ly",
+      "title": "Vitesse, vitesse orientée et accélération",
+      "keywords": "s vt mouvement rectiligne uniforme chute libre vitesse accélération constante",
+      "lead": "Une voiture peut revenir à son point de départ après plusieurs kilomètres ; décrire le mouvement exige de distinguer direction et grandeur",
+      "figure": "motion",
+      "entries": [
+        {
+          "title": "Le trajet à vitesse constante",
+          "tex": "s=vt,\\qquad v_{\\rm tb}=\\frac{s_{\\rm total}}{\\Delta t}",
+          "meaning": "$v$ est la vitesse sans variation ; la vitesse moyenne vaut distance totale divisée par temps total, pauses comprises si l'on prend l'ensemble du trajet",
+          "condition": "$\\Delta t>0$, vitesse et distance non négatives ; convertir km/h en m/s en divisant par $3{,}6$",
+          "kind": "definition",
+          "why": "À vitesse constante, chaque unité de temps avance de $v$ unités de longueur ; en $t$ unités de temps, la distance vaut $vt$. La vitesse moyenne correspond au mouvement uniforme de même distance et même durée",
+          "example": "Une voiture roule à $18$ km/h pendant $20$ s : $18\\cdot1000/3600=5$ m/s, d'où une distance de $100$ m"
+        },
+        {
+          "title": "Mouvement rectiligne à accélération constante",
+          "tex": "v(t)=v_0+at,\\qquad x(t)=x_0+v_0t+\\frac12at^2",
+          "meaning": "Ici $v(t)$ est la vitesse signée selon l'axe choisi ; $a$ indique de combien la vitesse augmente ou diminue chaque seconde",
+          "condition": "Origine des temps en $t=0$, accélération $a$ constante selon l'axe ; utiliser m, s, m/s et m/s² de façon cohérente",
+          "kind": "model",
+          "why": "De $v'=a$, l'intégrale avec $v(0)=v_0$ donne $v_0+at$ ; une seconde intégrale, car $x'=v$, plus $x_0$ donne l'équation de position",
+          "example": "Un habitacle part du repos, accélère à $1{,}5$ m/s² pendant $4$ s : vitesse finale $6$ m/s, déplacement $1{,}5\\cdot4^2/2=12$ m"
+        }
+      ],
+      "check": {
+        "question": "Une voiture roule à $12$ m/s puis freine uniformément à $a=-3$ m/s² jusqu'à l'arrêt : calculer le temps et la distance de cette phase",
+        "hint": "Résoudre $v(t)=0$, puis reporter l'instant d'arrêt dans la formule de déplacement",
+        "solution": "$12-3t=0$ donne $t=4$ s ; la vitesse reste non négative jusqu'à l'arrêt, donc la distance vaut le déplacement $12\\cdot4-3\\cdot4^2/2=24$ m ; ne pas prolonger le modèle de freinage au-delà de l'arrêt"
+      }
+    },
+    {
+      "topic": "vat-ly",
+      "title": "Vérifier une équation du mouvement",
+      "keywords": "équation différentielle mouvement frottement linéaire oscillation harmonique ressort",
+      "lead": "Pour vérifier une solution de mouvement : dériver, substituer dans l'équation, puis contrôler la condition initiale",
+      "entries": [
+        {
+          "title": "Chute avec frottement linéaire",
+          "tex": "v(t)=\\frac{mg}{b}\\left(1-e^{-bt/m}\\right)",
+          "meaning": "Prendre le bas pour le sens positif ; la vitesse tend vers $mg/b$, où la résistance équilibre le poids",
+          "condition": "Le modèle $mv'=mg-bv$ avec $m,b,g>0$ constants, $v(0)=0$, $t\\ge0$ ; la résistance est supposée proportionnelle à la vitesse",
+          "kind": "model",
+          "why": "Poser $w=v-mg/b$ donne $w'=-(b/m)w$ ; donc $(e^{bt/m}w)'=0$ et $w(0)=-mg/b$ fournit la formule. On obtient $v'=ge^{-bt/m}$, ce qui est bien $g-bv/m$",
+          "example": "Avec $m=2$ kg, $b=1$ kg/s et $g=10$ m/s² : vitesse limite $20$ m/s ; en $t=2$ s, la vitesse atteint $20(1-e^{-1})\\approx12{,}64$ m/s"
+        },
+        {
+          "title": "Oscillation harmonique",
+          "tex": "x(t)=A\\cos(\\omega t),\\qquad \\omega=\\sqrt{k/m},\\qquad T=\\frac{2\\pi}{\\omega}",
+          "meaning": "$k$ est la raideur du ressort, $m$ la masse ; à raideur fixe, plus la masse est grande, plus la période est longue",
+          "condition": "Modèle $mx''+kx=0$, déplacement mesuré depuis l'équilibre, $m,k>0$, sans frottement, $x(0)=A\\ne0$, $x'(0)=0$",
+          "kind": "model",
+          "why": "La seconde dérivée donne $x''=-\\omega^2x$ ; l'équation tient quand $m\\omega^2=k$. Position et vitesse initiales correspondent, et l'unicité du problème linéaire donne la solution ci-dessus ; la phase augmente de $2\\pi$ au bout de $T$",
+          "example": "$m=1$ kg et $k=4$ N/m donnent $\\omega=2$ rad/s et $T=\\pi$ s ; avec $A=0{,}1$ m, l'objet repasse à l'équilibre en $t=\\pi/4$ s"
+        }
+      ],
+      "check": {
+        "question": "Dans le modèle de chute ci-dessus, quand la vitesse vaut-elle la moitié de la vitesse limite ? Utiliser $m=2$ kg et $b=1$ kg/s",
+        "hint": "Diviser les deux membres par $mg/b$, puis prendre le logarithme",
+        "solution": "$1-e^{-bt/m}=1/2$ équivaut à $e^{-bt/m}=1/2$ ; donc $t=(m/b)\\ln2=2\\ln2\\approx1{,}386$ s, ce qui donne bien $v=10$ m/s"
+      }
+    },
+    {
+      "topic": "hoa",
+      "title": "Concentration et échelle de pH",
+      "keywords": "chimie numérique mol litre activité ion logarithme",
+      "lead": "L'échelle de pH comprime une plage très large en quelques unités : un écart d'une unité de pH multiplie le rapport des activités par dix",
+      "entries": [
+        {
+          "title": "Concentration en quantité de matière",
+          "tex": "c=\\frac nV",
+          "meaning": "$n$ est la quantité de matière en moles, $V$ le volume de la solution ; en litres, $c$ s'exprime en mol/L",
+          "condition": "$V>0$ ; utiliser le volume final de la solution ; comparer deux états avec $c_1V_1=c_2V_2$ seulement si la quantité de matière est conservée",
+          "kind": "definition",
+          "why": "Par définition, $c$ est la quantité de matière par unité de volume ; multiplier par $V$ donne $n=cV$ ; si $n$ est invariant, les deux produits valent $n$",
+          "example": "Un tableau indique $0{,}04$ mol dans $250$ mL de solution ; comme $250$ mL vaut $0{,}25$ L, la concentration vaut $0{,}04/0{,}25=0{,}16$ mol/L"
+        },
+        {
+          "title": "pH et activité",
+          "tex": "\\mathrm{pH}=-\\log_{10} a_{\\mathrm H^+},\\qquad a_{\\mathrm H^+}=10^{-\\mathrm{pH}}",
+          "meaning": "L'activité $a_{\\mathrm H^+}$ est sans dimension ; quand elle se multiplie par $10$, le pH diminue de $1$ unité",
+          "condition": "$a_{\\mathrm H^+}>0$ ; seule la solution diluée proche de l'idéal permet d'approcher l'activité par la concentration de l'ion divisée par la concentration standard $1$ mol/L",
+          "kind": "definition",
+          "why": "La première formule définit le pH par l'activité ; la puissance de base $10$ inverse le logarithme ; la différence des deux pH vaut $\\mathrm{pH}_2-\\mathrm{pH}_1=-\\log_{10}(a_2/a_1)$",
+          "example": "Deux activités supposées $10^{-3}$ et $10^{-5}$ correspondent aux pH $3$ et $5$ ; à pH $3$, l'activité est $100$ fois celle de pH $5$"
+        }
+      ],
+      "check": {
+        "question": "Deux échantillons ont pH $4{,}5$ et $6$ : l'activité de l'ion hydrogène du premier est combien de fois celle du second ?",
+        "hint": "Utiliser le rapport de deux puissances de $10$ et relever le signe moins des exposants",
+        "solution": "$a_1/a_2=10^{-4{,}5}/10^{-6}=10^{1{,}5}=10\\sqrt{10}\\approx31{,}62$ ; l'échantillon au pH plus bas a la plus forte activité"
+      }
+    },
+    {
+      "topic": "python",
+      "title": "Que calcule une boucle ?",
+      "keywords": "programmation Python for range somme cumulée Horner",
+      "lead": "Pour faire confiance à une boucle, montrer ce qui reste vrai après chaque tour, puis prouver que cela tient jusqu'au bout",
+      "entries": [
+        {
+          "title": "Sommer des entiers",
+          "tex": "s_k=s_{k-1}+k,\\qquad s_0=0,\\qquad s_k=\\frac{k(k+1)}2",
+          "meaning": "$s_k$ est la valeur de l'accumulateur après $k$ tours ; en Python, range(1, n+1) va de $1$ à $n$ et exclut la borne $n+1$",
+          "condition": "$n$ entier positif ou nul ; initialiser la somme à $0$ avant la boucle et ajouter chaque indice exactement une fois",
+          "kind": "proof",
+          "why": "Avant le premier tour, la formule donne $0$ ; si $s_{k-1}=(k-1)k/2$, ajouter $k$ donne $k(k+1)/2$ ; par récurrence, l'état final vaut la somme cherchée",
+          "example": "Avec $n=4$, l'accumulateur vaut $0,1,3,6,10$ ; la formule donne $4\\cdot5/2=10$. Si $n=0$, la boucle est vide et le résultat reste juste"
+        },
+        {
+          "title": "Évaluer un polynôme par la règle de Horner",
+          "tex": "b_n=a_n,\\qquad b_k=a_k+xb_{k+1},\\qquad P(x)=b_0",
+          "meaning": "Pour $P(x)=\\sum_{k=0}^n a_kx^k$, une multiplication et une addition par étape suffisent, au lieu de calculer chaque puissance",
+          "condition": "Descendre de $k=n-1$ à $0$ ; si un terme manque, garder le coefficient $0$ à sa place",
+          "kind": "proof",
+          "why": "Après l'étape $k$ : $b_k=a_k+a_{k+1}x+\\cdots+a_nx^{n-k}$ ; l'égalité vaut pour $k=n$ ; multiplier l'expression d'étape $k+1$ par $x$ puis ajouter $a_k$ donne l'étape suivante ; en $k=0$ on obtient $P(x)$",
+          "example": "Pour $P(x)=2x^3-3x+5$ en $x=2$ : avec les coefficients $2,0,-3,5$ on obtient successivement $2,4,5,15$ ; vérification : $16-6+5=15$"
+        }
+      ],
+      "check": {
+        "question": "Calculer $P(-1)$ pour $P(x)=3x^3-2x^2+4$ avec Horner. Pourquoi un $0$ est-il nécessaire ?",
+        "hint": "Lister les coefficients par degré décroissant, y compris le degré un",
+        "solution": "Les coefficients sont $3,-2,0,4$ ; on part de $3$, on multiplie par $-1$ puis on ajoute le coefficient suivant : $-5,5,-1$. Sans le $0$, le degré du polynôme changerait ; par substitution directe : $-3-2+4=-1$"
+      }
+    },
+    {
+      "topic": "python",
+      "title": "Bissection et maîtrise de l'erreur",
+      "keywords": "résolution approchée bissection algorithme numérique racine carrée",
+      "lead": "Un algorithme de recherche digne de confiance doit avoir une raison de s'arrêter ; la longueur de l'intervalle contenant une solution fournit une borne d'erreur calculable",
+      "entries": [
+        {
+          "title": "Garder la moitié de l'intervalle",
+          "tex": "m=\\frac{a+b}{2},\\qquad L_n=\\frac{b_0-a_0}{2^n}",
+          "meaning": "$L_n$ est la longueur après $n$ réductions ; on écarte la moitié mais on garde au moins une solution",
+          "condition": "$f$ continue sur $[a_0,b_0]$ avec des valeurs de signes contraires ; si le point test vaut exactement $0$, renvoyer la solution tout de suite",
+          "kind": "proof",
+          "why": "Regarder le signe en $m$ ; signe contraire à $f(a)$ : garder $[a,m]$ sinon garder $[m,b]$ ; le théorème des valeurs intermédiaires garantit une solution dans la moitié gardée ; chaque étape multiplie la longueur par $1/2$, d'où $L_n$ par récurrence",
+          "example": "Sur $[1,2]$ avec $f(x)=x^2-2$ : $f(1{,}5)=0{,}25>0$, puis $f(1{,}25)=-0{,}4375<0$ ; après deux tours il reste $[1{,}25,1{,}5]$, de longueur $1/4$"
+        },
+        {
+          "title": "L'erreur du point médian",
+          "tex": "|m_n-x_*|\\le\\frac{b_0-a_0}{2^{n+1}}",
+          "meaning": "$m_n$ est le milieu de l'intervalle restant après $n$ réductions, $x_*$ une solution dans cet intervalle",
+          "condition": "Calculer en arithmétique exacte ; avec des flottants, attention à l'erreur d'arrondi si le milieu coïncide avec une borne",
+          "kind": "proof",
+          "why": "La distance maximale du milieu à un point de l'intervalle vaut la moitié de la longueur ; substituer $L_n$ ci-dessus ; pour une erreur maximale $\\varepsilon>0$, choisir $n$ tel que $2^{n+1}\\ge(b_0-a_0)/\\varepsilon$",
+          "example": "Au terme de deux tours de l'exemple, le milieu $1{,}375$ est à moins de $1/8$ de $\\sqrt2$ ; avec $n=9$, la borne vaut $1/1024<0{,}001$"
+        }
+      ],
+      "check": {
+        "question": "Depuis un intervalle de longueur $8$, combien de réductions au minimum pour que la borne du milieu ne dépasse pas $0{,}01$ ?",
+        "hint": "Résoudre $8/2^{n+1}\\le0{,}01$ en $n$ entier",
+        "solution": "Il faut $2^{n+1}\\ge800$ ; comme $2^9=512<800\\le1024=2^{10}$, le minimum est $9$ ; l'erreur vaut alors au plus $8/1024=0{,}0078125$"
+      }
+    },
+    {
+      "topic": "du-lieu",
+      "title": "Regrouper des données sans perdre les pondérations",
+      "keywords": "moyenne pondérée moyenne arithmétique écart-type description groupes",
+      "lead": "Deux classes ont des effectifs différents. La moyenne des deux moyennes représente-t-elle tous les élèves ?",
+      "entries": [
+        {
+          "title": "Moyenne combinée",
+          "tex": "\\bar x=\\frac{\\sum_j n_j\\bar x_j}{\\sum_j n_j}",
+          "meaning": "Chaque groupe contribue au nombre d'observations, sans qu'on lui donne une voix par groupe",
+          "condition": "Les groupes sont disjoints, de même grandeur et unité ; $n_j>0$ est le nombre d'observations réellement utilisées pour $\\bar x_j$",
+          "kind": "proof",
+          "why": "La somme du groupe $j$ vaut $n_j\\bar x_j$ ; additionner les sommes puis diviser par le total des observations ; si tous les $n_j$ sont égaux, les poids se simplifient et la moyenne des moyennes convient",
+          "example": "$20$ élèves à $8$ et $30$ à $6$ : moyenne globale $(20\\cdot8+30\\cdot6)/50=6{,}8$ ; traiter les deux classes également donne $7$, soit $0{,}2$ point de trop"
+        },
+        {
+          "title": "Écart-type descriptif",
+          "tex": "s_n=\\sqrt{\\frac1n\\sum_i(x_i-\\bar x)^2}=\\sqrt{\\frac1n\\sum_i x_i^2-\\bar x^2}",
+          "meaning": "L'écart-type partage l'unité des données ; deux séries de même moyenne peuvent avoir des dispersions différentes",
+          "condition": "Des valeurs finies avec $n\\ge1$ ; le dénominateur $n$ décrit la série donnée ; pour estimer sans biais la variance d'un échantillon i.i.d., utiliser $n-1$ si $n>1$ et la variance est finie",
+          "kind": "proof",
+          "why": "Développer le carré puis utiliser $\\sum_i x_i=n\\bar x$ ; les deux termes restants donnent $-2n\\bar x^2+n\\bar x^2=-n\\bar x^2$ ; diviser par $n$ puis extraire la racine ; avec des flottants proches, la forme centrée évite de soustraire deux grands nombres presque égaux",
+          "example": "Données $2,4,6$ : moyenne $4$ et $s_n=\\sqrt{(4+0+4)/3}=\\sqrt{8/3}\\approx1{,}63$ ; la série $4,4,4$ a la même moyenne mais $s_n=0$"
+        }
+      ],
+      "check": {
+        "question": "Entrepôt A : $10$ colis à $12$ min en moyenne ; entrepôt B : $40$ colis à $7$ min. Quelle est la moyenne générale ?",
+        "hint": "Calculer le total de minutes de chaque entrepôt",
+        "solution": "Le total vaut $10\\cdot12+40\\cdot7=400$ min pour $50$ colis ; la moyenne est $8$ min par colis, plus proche de $7$ car l'entrepôt B a plus de colis"
+      }
+    },
+    {
+      "topic": "du-lieu",
+      "title": "Lire deux variables sur un plan",
+      "keywords": "Oxy corrélation coefficient r causalité centrage-réduction valeur aberrante",
+      "lead": "Un nuage de points sur $Oxy$ montre la forme du lien ; le coefficient de Pearson ne résume que la part linéaire",
+      "figure": "scatter",
+      "entries": [
+        {
+          "title": "Standardiser chaque variable",
+          "tex": "z_i=\\frac{x_i-\\bar x}{s_n}",
+          "meaning": "Les positifs sont au-dessus de la moyenne, les négatifs en dessous ; une unité de la nouvelle échelle vaut un écart-type descriptif",
+          "condition": "$s_n>0$ calculé avec le dénominateur $n$ ; ne pas standardiser ainsi si toutes les valeurs sont égales",
+          "kind": "proof",
+          "why": "La somme des écarts valant $0$, la moyenne des $z_i$ vaut $0$ ; la moyenne des carrés vaut $\\sum(x_i-\\bar x)^2/(ns_n^2)=1$ ; donc l'écart-type descriptif de la série standardisée vaut $1$",
+          "example": "La série $2,4,6$ donne $\\bar x=4$ et $s_n=\\sqrt{8/3}$ ; le $6$ a $z=2/\\sqrt{8/3}=\\sqrt{3/2}\\approx1{,}225$"
+        },
+        {
+          "title": "Coefficient de corrélation linéaire de Pearson",
+          "tex": "r=\\frac{\\sum_i u_iv_i}{\\sqrt{\\sum_i u_i^2}\\sqrt{\\sum_i v_i^2}}",
+          "meaning": "Poser $u_i=x_i-\\bar x$ et $v_i=y_i-\\bar y$ ; $r$ est le cosinus entre les deux vecteurs centrés ; la corrélation ne prouve pas la causalité",
+          "condition": "Les observations sont appariées correctement et les deux variables ont une dispersion positive ; tracer les points avant toute interprétation",
+          "kind": "proof",
+          "why": "La moyenne des produits des deux séries centrées, les facteurs $n$ se simplifiant, donne la formule ; Cauchy–Schwarz donne $-1\\le r\\le1$ ; l'égalité a lieu quand les deux vecteurs d'écarts sont proportionnels",
+          "example": "Les points $(-1,1),(0,0),(1,1)$ sont sur $y=x^2$ ; les écarts extérieurs de $y$ sont égaux mais ceux de $x$ ont des signes contraires, donc la somme des produits vaut $0$ : $r=0$ alors que $x$ détermine $y$ dans ces données"
+        }
+      ],
+      "check": {
+        "question": "Calculer $r$ pour $(1,5),(2,3),(3,1)$ ; que se passe-t-il si toutes les ordonnées valent $3$ ?",
+        "hint": "Retirer la moyenne de chaque axe puis comparer les deux vecteurs",
+        "solution": "$u=(-1,0,1)$ et $v=(2,0,-2)=-2u$, donc $r=-1$ ; si toutes les ordonnées valent $3$, $v=0$, le dénominateur vaut $0$ et $r$ n'est pas défini"
+      }
+    },
+    {
+      "topic": "may-hoc",
+      "title": "Prédiction et mesure de l'erreur",
+      "keywords": "apprentissage automatique régression linéaire temps de livraison fonction de coût MSE regression",
+      "lead": "Pour chaque livraison, on connaît distance et temps réel ; comparer deux règles de prédiction exige de mesurer l'erreur de la même façon",
+      "entries": [
+        {
+          "title": "Régression linéaire à une variable",
+          "tex": "\\widehat y_i=b+wx_i",
+          "meaning": "$b$ est la prédiction en $x=0$ ; $w$ est la variation de la prédiction quand $x$ augmente d'une unité",
+          "condition": "Supposer une relation linéaire adaptée dans la zone observée ; les prédictions loin des données demandent une vérification supplémentaire ; les coefficients ne disent rien à eux seuls d'un effet causal",
+          "kind": "model",
+          "why": "Choisir un modèle à variation constante $w$ par unité de $x$ : de $0$ à $x$ la hausse vaut $wx$, plus la valeur de base $b$ ; avec plusieurs variables, chaque ligne donne un produit scalaire auquel on ajoute le biais",
+          "example": "La règle $\\widehat y=5+3x$ utilise $x$ en km et $\\widehat y$ en minutes ; une commande de $4$ km prédit $17$ min ; ici $w=3$ min/km et $b=5$ min"
+        },
+        {
+          "title": "Perte quadratique moyenne",
+          "tex": "L=\\frac1n\\sum_{i=1}^{n}(\\widehat y_i-y_i)^2",
+          "meaning": "Le carré empêche les erreurs de signes contraires de s'annuler ; la racine de $L$ ramène l'unité à celle de la sortie",
+          "condition": "$n>0$ paires prédiction-observation de même unité ; comparer les modèles sur le même jeu d'évaluation, séparé des données servant à ajuster les coefficients",
+          "kind": "definition",
+          "why": "Poser $e_i=\\widehat y_i-y_i$, attribuer le coût $e_i^2$ à chaque prédiction puis moyenner ; c'est un choix de critère ; une erreur double coûte quatre fois plus cher",
+          "example": "En $x=1,2,3$ km : prédictions $8,11,14$ min, réalités $9,10,14$ min ; les erreurs $-1,1,0$ ont moyenne $0$ mais $L=2/3$ min²"
+        }
+      ],
+      "check": {
+        "question": "Un autre modèle prédit $9,10,16$ min pour les trois commandes ; lequel est le meilleur selon $L$ ?",
+        "hint": "Une seule erreur du nouveau modèle diffère de $0$ ; ne pas oublier de l'élever au carré",
+        "solution": "Les nouvelles erreurs sont $0,0,2$, donc $L=4/3$ min², plus que $2/3$ min² ; la première règle est meilleure sur ces trois commandes ; les données ne suffisent pas à conclure pour toutes les livraisons suivantes"
+      }
+    },
+    {
+      "topic": "may-hoc",
+      "title": "Une étape d'apprentissage d'un modèle",
+      "keywords": "descente de gradient pas d'apprentissage dérivée fonction de coût",
+      "lead": "La dérivée indique seulement la direction descendante locale ; un pas trop long peut encore augmenter l'erreur",
+      "figure": "descent",
+      "entries": [
+        {
+          "title": "Dérivée de la perte quadratique",
+          "tex": "L'(w)=\\frac2n\\sum_i(wx_i+b-y_i)x_i",
+          "meaning": "Chaque erreur influence la pente selon le poids $x_i$ ; un point avec $x_i=0$ ne contribue pas à la dérivée en $w$",
+          "condition": "$L(w)=\\sum_i(wx_i+b-y_i)^2/n$, $n>0$ ; tenir $b$ et les observations fixes lors de la dérivée en $w$",
+          "kind": "proof",
+          "why": "Appliquer la règle de la chaîne à chaque carré ; la dérivée de $wx_i+b-y_i$ en $w$ vaut $x_i$ ; sommer puis diviser par $n$ donne la formule",
+          "example": "Un point $x=2,y=7$ avec $b=1$ donne $L(w)=(2w-6)^2$ ; en $w=1$, la perte vaut $16$ et $L'(1)=2(-4)2=-16$"
+        },
+        {
+          "title": "Mise à jour vers le bas",
+          "tex": "w_{\\rm new}=w-\\eta L'(w)",
+          "meaning": "$\\eta$ contrôle la longueur du pas ; avec plusieurs coefficients, remplacer la dérivée par le gradient de la fonction de coût",
+          "condition": "$\\eta>0$ ; une dérivée existante et différente de $0$ garantit la décroissance pour un pas assez petit ; un pas fixe quelconque n'a aucune garantie générale",
+          "kind": "argument",
+          "why": "Avec $g=L'(w)$, le développement au premier ordre donne $L(w-\\eta g)=L(w)-\\eta g^2+o(\\eta)$ quand $\\eta\\to0^+$ ; si $g\\ne0$, le terme négatif domine le reste pour $\\eta$ assez petit",
+          "example": "Dans l'exemple, $\\eta=1/8$ donne $w_{\\rm new}=1-(-16)/8=3$ : prédiction $7$, perte $0$ ; avec $\\eta=1/2$, le nouveau coefficient vaut $9$ et la perte monte à $144$"
+        }
+      ],
+      "check": {
+        "question": "Pour $L(w)=(w-3)^2$ et $w\\ne3$, trouver tous les $\\eta>0$ qui font décroître la perte en une étape",
+        "hint": "Écrire $w_{\\rm new}-3$ en fonction de $w-3$ puis élever au carré",
+        "solution": "$L'(w)=2(w-3)$, donc $w_{\\rm new}-3=(1-2\\eta)(w-3)$ ; la perte décroît ssi $|1-2\\eta|<1$, c.-à-d. $0<\\eta<1$ ; le pas $\\eta=1/2$ atteint directement le point optimal"
+      }
+    },
+    {
+      "topic": "may-hoc",
+      "title": "Des scores aux probabilités de classe",
+      "keywords": "sigmoid logistic softmax entropie croisée classification",
+      "lead": "Le modèle peut donner des scores négatifs ou supérieurs à un ; une normalisation les ramène à des poids positifs sommant à un",
+      "entries": [
+        {
+          "title": "Sigmoid et softmax",
+          "tex": "\\sigma(z)=\\frac1{1+e^{-z}},\\qquad p_i=\\frac{e^{z_i}}{\\sum_j e^{z_j}}",
+          "meaning": "Sigmoid pour une sortie binaire ; softmax divise les poids par la somme sur les classes disjointes ; ce sont des probabilités du modèle, à confronter aux données",
+          "condition": "Scores $z_j$ finis, nombre de classes fini ; sur machine, retrancher la même valeur maximale à tous les scores avant l'exponentielle pour éviter le débordement",
+          "kind": "proof",
+          "why": "Chaque $e^{z_i}>0$ et la somme des numérateurs est exactement le dénominateur, donc $\\sum_i p_i=1$ ; retrancher un même $c$ revient à multiplier numérateur et dénominateur par $e^{-c}$, sans changer le résultat ; pour deux scores $(0,z)$, la probabilité de la seconde classe vaut $e^z/(1+e^z)=\\sigma(z)$",
+          "example": "Deux scores $(0,\\ln3)$ donnent les poids $1,3$, soit les probabilités $1/4,3/4$ ; décaler les deux scores de $10$ ne change rien"
+        },
+        {
+          "title": "Entropie croisée de l'étiquette",
+          "tex": "H(y,p)=-\\sum_i y_i\\ln p_i,\\qquad H=-\\ln p_c\\ \\ (y_c=1)",
+          "meaning": "Quand l'étiquette réelle appartient à la seule classe $c$, la perte mesure la surprise du modèle sur cette classe ; une prédiction sûre mais fausse est fortement pénalisée",
+          "condition": "$y_i\\ge0$, $\\sum_i y_i=1$ ; exiger $p_i>0$ sur chaque classe à $y_i>0$ ; logarithme naturel, un terme de poids $0$ vaut $0$",
+          "kind": "definition",
+          "why": "L'entropie croisée est la moyenne pondérée des $-\\ln p_i$ par les $y_i$ ; si $y_c=1$, tous les autres poids valent $0$ ; pour des observations indépendantes, le logarithme négatif du produit des probabilités réelles devient la somme de ces pertes",
+          "example": "Si la seconde classe est l'étiquette réelle : prédiction $3/4$ donne $H=\\ln(4/3)\\approx0{,}288$ ; prédiction $1/4$ donne $H=\\ln4\\approx1{,}386$"
+        }
+      ],
+      "check": {
+        "question": "Avec les scores $(\\ln2,\\ln2,0)$ et l'étiquette réelle en troisième classe, calculer les probabilités des classes et l'entropie croisée",
+        "hint": "Exponentielle de chaque score puis division par la somme",
+        "solution": "Les poids sont $2,2,1$, somme $5$ ; probabilités $(2/5,2/5,1/5)$ ; entropie croisée $-\\ln(1/5)=\\ln5\\approx1{,}609$"
+      }
+    },
+    {
+      "topic": "tai-chinh",
+      "title": "Intérêt simple et intérêt composé",
+      "keywords": "finance taux d'intérêt croissance solde facteur composé intérêt composé",
+      "lead": "Deux méthodes partent du même capital et du même taux ; l'écart apparaît à la seconde période, quand les intérêts se calculent sur deux bases différentes",
+      "figure": "compound",
+      "entries": [
+        {
+          "title": "Intérêt simple",
+          "tex": "A_n=P(1+nr)",
+          "meaning": "Les intérêts de chaque période se calculent sur le capital $P$, donc le solde augmente de $Pr$ à chaque fois",
+          "condition": "Exemple simulé avec $P>0$, $r\\ge0$ le taux par période, $n$ périodes entier non négatif, aucun versement ni retrait, taxes et frais ignorés",
+          "kind": "model",
+          "why": "Ajouter $Pr$ par période, $n$ fois : $P+nPr$ ; factoriser $P$",
+          "example": "Capital de $10$ millions de ₫, intérêt simple $8\\%$ par an pendant $5$ ans : solde $10(1+5\\cdot0{,}08)=14$ millions de ₫"
+        },
+        {
+          "title": "Intérêt composé",
+          "tex": "A_n=P(1+r)^n",
+          "meaning": "Chaque période calcule les intérêts sur le solde d'ouverture ; les intérêts capitalisés produisent eux-mêmes des intérêts",
+          "condition": "Taux fixe par période de capitalisation, $1+r>0$, $n$ périodes entier non négatif ; intérêts ajoutés au capital en fin de période, aucun autre flux",
+          "kind": "proof",
+          "why": "$A_0=P$ et $A_{k+1}=A_k+rA_k=(1+r)A_k$ ; répéter $n$ fois donne la formule ; après deux périodes, l'écart avec l'intérêt simple vaut $P[(1+r)^2-(1+2r)]=Pr^2$",
+          "example": "Mêmes hypothèses : $10(1{,}08)^5=14{,}693280768$ millions de ₫, soit environ $14{,}69$ millions ; écart d'environ $0{,}6933$ million avec l'intérêt simple"
+        }
+      ],
+      "check": {
+        "question": "Capital de $20$ millions de ₫, taux $5\\%$ par période pendant deux périodes : quel est l'écart de solde entre composé et simple ?",
+        "hint": "Utiliser directement l'écart $Pr^2$ après deux périodes",
+        "solution": "Le composé donne $20(1{,}05)^2=22{,}05$ millions de ₫, le simple $22$ millions ; l'écart de $0{,}05$ million, soit $50\\,000$ ₫, vaut aussi $20\\,000\\,000\\cdot0{,}05^2$"
+      }
+    },
+    {
+      "topic": "tai-chinh",
+      "title": "Versements égaux et pouvoir d'achat",
+      "keywords": "annuité fin de période inflation taux réel flux régulier",
+      "lead": "Un versement en début de période et un versement en fin de période n'ont pas la même durée d'intérêt ; la date fixe l'exposant",
+      "entries": [
+        {
+          "title": "Valeur en fin de période de versements égaux",
+          "tex": "A_n=C\\frac{(1+r)^n-1}{r}",
+          "meaning": "Verser $C$ en fin de période : juste après le $n$-ième versement on a $A_n$ ; le dernier versement n'a pas encore produit d'intérêt",
+          "condition": "Pas de capital au départ ; $n$ entier positif ; taux par période constant $r>-1$, $r\\ne0$ ; si $r=0$ alors $A_n=nC$ ; taxes et frais ignorés",
+          "kind": "proof",
+          "why": "À la date finale, les versements valent $C(1+r)^{n-1},\\ldots,C(1+r),C$ ; somme géométrique de raison $1+r$ ; en début de période, chacun gagne une période de plus et le total se multiplie par $1+r$",
+          "example": "Verser $1$ million de ₫ chaque fin d'année à $r=10\\%$ : après trois versements, $1{,}21+1{,}10+1=3{,}31$ millions de ₫"
+        },
+        {
+          "title": "Le changement du pouvoir d'achat",
+          "tex": "1+r_{\\rm real}=\\frac{1+r}{1+i}",
+          "meaning": "$r$ est le taux nominal, $i$ la hausse des prix d'un panier choisi sur la même période",
+          "condition": "$1+i>0$, $1+r>0$, même monnaie et même période ; c'est une comparaison de pouvoir d'achat dans un modèle, pas une prévision de prix futurs",
+          "kind": "proof",
+          "why": "Le nombre de paniers achetés vaut argent divisé par le prix d'un panier ; l'argent multiplie par $1+r$ et le prix par $1+i$, donc le nombre se multiplie par le quotient ; d'où $r_{\\rm real}=(r-i)/(1+i)$",
+          "example": "Si le solde monte de $8\\%$ et les prix de $5\\%$, le pouvoir d'achat augmente de $1{,}08/1{,}05-1=1/35\\approx2{,}86\\%$ ; soustraire directement donne $3\\%$, ce qui n'est qu'une approximation"
+        }
+      ],
+      "check": {
+        "question": "Verser $2$ millions de ₫ en début de chaque année pendant trois ans avec $r=10\\%$ par an : quel est le solde juste après la troisième année ?",
+        "hint": "Comparer avec les versements de fin de période ; chaque versement de début de période gagne un intérêt de plus",
+        "solution": "Le total vaut $2(1{,}1^3+1{,}1^2+1{,}1)=7{,}282$ millions de ₫ ; on peut aussi calculer $2\\cdot3{,}31\\cdot1{,}1=7{,}282$ millions de ₫"
+      }
+    },
+    {
+      "topic": "dinh-gia",
+      "title": "Ramener les flux de trésorerie au même instant",
+      "keywords": "valeur actuelle valeur actualisée nette NPV PV DCF actualisation finance",
+      "lead": "Un dollar d'aujourd'hui et un dollar de demain relèvent de deux dates ; le modèle d'actualisation les ramène à une même date avant d'additionner",
+      "entries": [
+        {
+          "title": "Valeur actuelle d'une somme",
+          "tex": "PV=\\frac{C_t}{(1+r)^t}",
+          "meaning": "$C_t$ est le flux en fin de période $t$ ; $PV$ est la somme de période $0$ équivalente au taux supposé $r$",
+          "condition": "$r>-1$ fixe par période, $t$ entier non négatif ; même unité de période ; flux et taux doivent traiter l'inflation de la même façon",
+          "kind": "proof",
+          "why": "La somme $PV$ multipliée $t$ fois par $1+r$ devient $PV(1+r)^t$ ; l'égaler à $C_t$ puis diviser par le facteur positif donne la formule ; pour $t=0$, la somme est conservée",
+          "example": "Recevoir $121$ millions de ₫ dans deux ans avec un taux d'actualisation supposé de $10\\%$ par an : valeur actuelle $121/(1{,}1)^2=100$ millions de ₫"
+        },
+        {
+          "title": "Valeur actualisée nette",
+          "tex": "NPV=C_0+\\sum_{t=1}^n\\frac{C_t}{(1+r)^t}",
+          "meaning": "Les entrées sont positives, les sorties négatives ; le résultat est l'excédent ou le déficit par rapport au taux supposé, mesuré à la date initiale",
+          "condition": "Mêmes unités, hypothèse de fin de période, moins $C_0$ ; utiliser un taux adapté à l'échéance et au risque ; changer l'hypothèse peut inverser le signe du résultat",
+          "kind": "model",
+          "why": "Actualiser chaque flux vers la date $0$ puis sommer avec les signes ; le décaissement initial ne reçoit aucun facteur supplémentaire",
+          "example": "Dépenser $100$ millions aujourd'hui, recevoir $55$ en fin de première année et $60{,}5$ en fin de seconde ; avec $r=10\\%$, $NPV=-100+50+50=0$ millions de ₫ ; le total nominal reçu reste supérieur au capital investi"
+        }
+      ],
+      "check": {
+        "question": "Garder les flux ci-dessus mais prendre $r=0$ : recalculer et expliquer pourquoi le résultat diffère",
+        "hint": "Pour $r=0$, tous les facteurs d'actualisation valent $1$",
+        "solution": "$NPV=-100+55+60{,}5=15{,}5$ millions de ₫ ; le modèle traite un dollar futur comme un dollar présent, donc les deux encaissements valent plus que dans l'exemple précédent"
+      }
+    },
+    {
+      "topic": "dinh-gia",
+      "title": "Flux durables et croissance constante",
+      "keywords": "perpétuité Gordon dividende valeur terminale terminal value",
+      "lead": "Une somme infinie peut rester finie si le taux d'actualisation est suffisamment grand face à la croissance des flux",
+      "entries": [
+        {
+          "title": "Flux égaux à perpétuité",
+          "tex": "PV=\\frac Cr",
+          "meaning": "Un montant $C>0$ répété en fin de chaque période depuis la période un a une valeur actuelle finie si $r>0$",
+          "condition": "Montant et taux constants, à perpétuité ; ne pas appliquer directement à une série finie ni si $r\\le0$",
+          "kind": "proof",
+          "why": "La valeur actuelle vaut $C/(1+r)+C/(1+r)^2+\\cdots$ ; la raison $1/(1+r)$ est entre $0$ et $1$ ; diviser le premier terme par $1-1/(1+r)$ donne $C/r$",
+          "example": "Un flux de $6$ millions de ₫ chaque fin d'année à $r=8\\%$ a une valeur actuelle de $6/0{,}08=75$ millions de ₫"
+        },
+        {
+          "title": "Modèle de croissance de Gordon",
+          "tex": "V_0=\\frac{D_1}{r-g}",
+          "meaning": "$D_1$ est le prochain dividende, $g$ la croissance par période ; plus le dénominateur est petit, plus le résultat est sensible aux hypothèses",
+          "condition": "$D_1>0$, $-1<g<r$, croissance et actualisation constamment fixes ; c'est un modèle supposé, pas une garantie de prix de marché",
+          "kind": "proof",
+          "why": "Le montant de période $t$ vaut $D_1(1+g)^{t-1}$ ; actualisé, la série a pour premier terme $D_1/(1+r)$ et raison $(1+g)/(1+r)<1$ ; la somme vaut $D_1/(r-g)$ ; si $g\\ge r$, la somme positive ne converge pas",
+          "example": "Supposons $D_1=3$ unités monétaires, $r=10\\%$ et $g=4\\%$ : alors $V_0=50$ ; en gardant $r$ mais en passant $g$ à $5\\%$, la valeur monte à $60$ unités"
+        }
+      ],
+      "check": {
+        "question": "Un dividende de $2$ unités vient d'être payé à la date $0$, avec $g=5\\%$ et $r=12\\%$ : calculer la valeur des flux restants juste après le paiement",
+        "hint": "Calculer d'abord le prochain montant ; le versement vient d'être payé et n'appartient plus aux flux futurs",
+        "solution": "$D_1=2(1{,}05)=2{,}1$ ; comme $0{,}05<0{,}12$, la raison est inférieure à $1$ ; la valeur restante vaut $2{,}1/(0{,}12-0{,}05)=30$ unités monétaires"
+      }
+    },
+    {
+      "topic": "cau-truc-von",
+      "title": "Levier et coût du capital",
+      "keywords": "Modigliani Miller MM WACC capitaux propres dette emprunt sans impôt",
+      "lead": "Si l'on change seulement la répartition d'un même flux entre créanciers et actionnaires, le total change-t-il ?",
+      "entries": [
+        {
+          "title": "Modigliani–Miller I sans impôt",
+          "tex": "V_L=D+E=V_U",
+          "meaning": "$D,E$ sont les valeurs de marché de la dette et des capitaux propres ; $V_L,V_U$ sont les valeurs de deux entreprises aux mêmes actifs et flux d'exploitation, l'une endettée, l'autre non",
+          "condition": "Marché parfait, sans impôt, sans coûts de transaction ni de faillite, politique d'investissement fixe ; flux reproduisables, transactions dans les deux sens, aucune opportunité d'arbitrage certaine",
+          "kind": "model",
+          "why": "Détenir toute la dette et les capitaux propres de l'entreprise endettée donne, à chaque état, exactement le flux des actifs ; idem pour l'entreprise sans dette ; si les prix diffèrent, acheter le paquet bon marché et vendre le paquet cher simultanément capterait l'écart malgré l'annulation des obligations futures ; le modèle exclut cette possibilité",
+          "example": "Avec des actifs valant $100$ unités et une dette de marché de $40$, il reste $60$ unités de capitaux propres ; la structure de dette change seulement la répartition des droits sur les flux"
+        },
+        {
+          "title": "Modigliani–Miller II et coût moyen du capital",
+          "tex": "r_E=r_A+\\frac DE(r_A-r_D)",
+          "meaning": "$r_A$ est le rendement attendu des actifs, $r_D$ celui de la dette, $r_E$ celui des capitaux propres ; si $r_A>r_D$, le levier élève $r_E$ au-dessus de $r_A$",
+          "condition": "Garder le modèle sans impôt ci-dessus, $E>0$ ; mêmes périodes pour les taux et pondérations par valeurs de marché ; ne pas supposer un coût de dette fixe quel que soit l'emprunt",
+          "kind": "proof",
+          "why": "Le rendement attendu du portefeuille dette et capitaux propres égale celui des actifs ; donc $WACC=(D r_D+E r_E)/(D+E)=r_A$ ; multiplier par $D+E$ puis isoler $r_E$ donne le résultat",
+          "example": "Avec $D=40,E=60,r_A=10\\%,r_D=4\\%$ : $r_E=10\\%+(40/60)(10\\%-4\\%)=14\\%$ ; vérification $0{,}4\\cdot4\\%+0{,}6\\cdot14\\%=10\\%$"
+        }
+      ],
+      "check": {
+        "question": "Dans le même modèle, si $D=E>0$, $r_D=5\\%$ et $r_A=9\\%$, calculer $r_E$ et vérifier le WACC",
+        "hint": "Le rapport $D/E=1$ alors que chaque poids de marché vaut $1/2$",
+        "solution": "$r_E=9\\%+(9\\%-5\\%)=13\\%$ ; vérification $(5\\%+13\\%)/2=9\\%$ ; avec des impôts ou des coûts de faillite, l'argument des flux équivalents doit être revu"
+      }
+    },
+    {
+      "topic": "ke-toan",
+      "title": "Actifs, bénéfice et trésorerie",
+      "keywords": "équation comptable bilan revenus coûts flux de trésorerie",
+      "lead": "Une vente rentable n'incarise pas une hausse immédiate de la trésorerie ; trois lignes du registre permettent de le vérifier par les chiffres",
+      "entries": [
+        {
+          "title": "L'équation comptable",
+          "tex": "A=L+E",
+          "meaning": "$A$ est l'actif, $L$ le passif, $E$ les capitaux propres inscrits à la même date",
+          "condition": "Même unité comptable, même date, même monnaie ; distinguer valeurs comptables et valeurs de marché",
+          "kind": "definition",
+          "why": "Les capitaux propres sont l'actif restant après déduction du passif, soit $E=A-L$ ; le transfert de membre donne l'égalité ci-dessus ; toute écriture complète doit maintenir l'équilibre",
+          "example": "Un magasin a $80$ millions de ₫ d'actifs, $30$ de dettes, $50$ de capitaux propres ; emprunter encore $10$ en cash porte les actifs à $90$, le passif à $40$, les capitaux propres restant à $50$ millions"
+        },
+        {
+          "title": "Bénéfice et variation de trésorerie",
+          "tex": "P=R-C,\\qquad \\Delta M=I-O",
+          "meaning": "$R,C$ sont les revenus et coûts constatés ; $I,O$ les encaissements et décaissements réels ; les deux écarts peuvent différer",
+          "condition": "Exemple simple sur une période, hors taxes et autres opérations ; hypothèse : marchandise livrée et revenu éligible constaté même si l'acheteur n'a pas encore payé",
+          "kind": "model",
+          "why": "Le bénéfice déduit les coûts constatés des revenus ; pour la trésorerie, solde final = solde initial + encaissements − décaissements, soit une variation de $I-O$ ; achats et ventes à crédit séparent les dates de constatation et de paiement",
+          "example": "Vente à crédit d'un lot à $12$ millions de ₫, coût de $8$ millions déjà payé le mois précédent ; ce mois-ci le bénéfice est de $4$ millions, la trésorerie ne bouge pas ; créance +$12$, stock −$8$, actif net +$4$ millions"
+        }
+      ],
+      "check": {
+        "question": "Le mois suivant, encaisser les $12$ millions dus : pour la seule opération d'encaissement, que deviennent bénéfice, trésorerie et actif total ?",
+        "hint": "Suivre simultanément la trésorerie et la créance",
+        "solution": "La trésorerie augmente de $12$ millions et la créance diminue de $12$ millions, donc l'actif total est inchangé ; le revenu a été constaté le mois précédent, donc cet encaissement modifie le bénéfice de $0$ ₫"
+      }
+    },
+    {
+      "topic": "ke-toan",
+      "title": "Quel volume vendre pour atteindre l'équilibre",
+      "keywords": "seuil de rentabilité marge sur coût variable coûts fixes coûts variables chiffre d'affaires break even",
+      "lead": "Une papeterie vend des cahiers ; chaque exemplaire vendu contribue à couvrir les coûts fixes avant d'apporter un bénéfice",
+      "figure": "breakEven",
+      "entries": [
+        {
+          "title": "Le bénéfice selon les quantités",
+          "tex": "P(q)=(p-v)q-F",
+          "meaning": "$p$ est le prix de vente, $v$ le coût variable d'une unité, $F$ le total des coûts fixes de la période ; $p-v$ est la marge par unité",
+          "condition": "Modèle à un produit, $q$ entier non négatif, $F\\ge0$ ; prix et coût variable constants dans la zone étudiée ; ventes ne dépassant pas la capacité",
+          "kind": "model",
+          "why": "Le chiffre d'affaires vaut $pq$, le coût total $F+vq$ ; retrancher donne $P(q)$ ; chaque exemplaire supplémentaire change le bénéfice de $p-v$",
+          "example": "En milliers de ₫ : $p=50$, $v=30$, $F=3\\,000$ ; vendre $120$ exemplaires donne $P=20\\cdot120-3\\,000=-600$, soit une perte de $600\\,000$ ₫"
+        },
+        {
+          "title": "Le seuil sans perte",
+          "tex": "q_*=\\frac{F}{p-v},\\qquad q_{\\min}=\\lceil q_*\\rceil",
+          "meaning": "$q_*$ est le croisement des courbes revenu et coût dans le modèle continu ; $q_{\\min}$ est le plus petit entier suffisant pour ne pas perdre",
+          "condition": "$p>v$ ; si $p\\le v$ et $F>0$, même en vendant on ne couvre jamais les coûts fixes ; vérifier que le seuil reste dans la capacité réelle",
+          "kind": "proof",
+          "why": "Résoudre $P(q)\\ge0$ en divisant par $p-v>0$ : $q\\ge F/(p-v)$ ; arrondir car $q$ est entier ; si $q_*$ n'est pas entier, $q_{\\min}$ donne déjà un bénéfice positif",
+          "example": "Avec les données ci-dessus, le seuil est de $150$ exemplaires ; $149$ donnent encore une perte de $20\\,000$ ₫, $150$ l'équilibre, $151$ un bénéfice de $20\\,000$ ₫"
+        }
+      ],
+      "check": {
+        "question": "Si les coûts fixes montent à $3\\,010$ milliers de ₫ et que les autres paramètres restent, combien d'exemplaires au minimum vendre pour ne pas perdre ?",
+        "hint": "Calculer le seuil continu puis tester les deux entiers voisins",
+        "solution": "$q_*=3\\,010/20=150{,}5$ ; il faut au moins $151$ exemplaires si l'offre suit ; à $150$, perte de $10$ milliers de ₫ ; à $151$, bénéfice de $10$ milliers ; aucun nombre entier ne donne un bénéfice exactement égal à $0$"
+      }
+    }
+  ],
+  "refs": [
+    {
+      "name": "OpenStax · Algebra and Trigonometry 2e",
+      "url": "https://openstax.org/details/books/algebra-and-trigonometry-2e",
+      "first": 1,
+      "last": 3
+    },
+    {
+      "name": "OpenStax · University Physics, Volume 1",
+      "url": "https://openstax.org/details/books/university-physics-volume-1",
+      "first": 4,
+      "last": 5
+    },
+    {
+      "name": "IUPAC Gold Book · pH",
+      "url": "https://goldbook.iupac.org/terms/view/P04524",
+      "first": 6,
+      "last": 6
+    },
+    {
+      "name": "MIT · Single Variable Calculus",
+      "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
+      "first": 7,
+      "last": 8
+    },
+    {
+      "name": "MIT · Linear Algebra",
+      "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/",
+      "first": 9,
+      "last": 11
+    },
+    {
+      "name": "Google · Gradient descent",
+      "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent",
+      "first": 11,
+      "last": 12
+    },
+    {
+      "name": "Google · Multi-class classification",
+      "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/multi-class",
+      "first": 13,
+      "last": 13
+    },
+    {
+      "name": "Google · Log loss",
+      "url": "https://developers.google.com/machine-learning/crash-course/logistic-regression/loss-regularization",
+      "first": 13,
+      "last": 13
+    },
+    {
+      "name": "OpenStax · Time Value of Money",
+      "url": "https://openstax.org/books/principles-finance/pages/7-2-time-value-of-money-tvm-basics",
+      "first": 14,
+      "last": 16
+    },
+    {
+      "name": "OpenStax · Perpetuities",
+      "url": "https://openstax.org/books/principles-finance-2e/pages/8-1-perpetuities",
+      "first": 17,
+      "last": 17
+    },
+    {
+      "name": "OpenStax · Dividend Discount Models",
+      "url": "https://openstax.org/books/principles-finance-2e/pages/11-2-dividend-discount-models-ddms",
+      "first": 17,
+      "last": 17
+    },
+    {
+      "name": "A. Damodaran, NYU · Capital Structure",
+      "url": "https://pages.stern.nyu.edu/~adamodar/pdfiles/acf3E/book/ch7.pdf",
+      "first": 18,
+      "last": 18
+    },
+    {
+      "name": "OpenStax · The Balance Sheet",
+      "url": "https://openstax.org/books/principles-finance-2e/pages/5-2-the-balance-sheet",
+      "first": 19,
+      "last": 19
+    },
+    {
+      "name": "OpenStax · Break-Even Point",
+      "url": "https://openstax.org/books/principles-managerial-accounting/pages/3-2-calculate-a-break-even-point-in-units-and-dollars",
+      "first": 20,
+      "last": 20
+    }
+  ]
+}

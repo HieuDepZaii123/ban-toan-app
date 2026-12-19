@@ -1,423 +1,2756 @@
+// Generated from content-rust/src/library. Run npm run content:generate.
 import type { GradeBook } from "./types.ts";
-import { bai, buoc, chuong, luyen, vd } from "./types.ts";
-
-const R = String.raw;
 
 export const lop03: GradeBook = {
-  grade: 3,
-  band: "tieu-hoc",
-  title: "Số đến 100 000, nhân, một phần mấy, đo lường và hình tròn.",
-  titleEn: "Numbers to 100 000, multiplication, unit fractions, measurement and circles.",
-  chapters: [
-    chuong("so-100000", "Các số đến 100 000", [
-      bai(
-        "doc-100000",
-        "Đọc và viết số đến 100 000",
-        R`Số $100\,000$ là mười chục nghìn. Số có nhiều chữ số gồm hàng chục nghìn, nghìn, trăm, chục và đơn vị.`,
-        [vd(
-          R`Viết số gồm $4$ chục nghìn, $5$ nghìn, $3$ chục và $2$ đơn vị.`,
-          [
-            buoc(R`Bốn chục nghìn là $40\,000$, năm nghìn là $5\,000$.`, "Mỗi hàng có giá trị riêng. Hàng trăm không có chữ số thì viết $0$."),
-            buoc(R`Cộng $40\,000+5\,000+30+2=45\,032$.`, "Ghép các hàng được số nằm trong phạm vi $100\\,000$."),
+  "grade": 3,
+  "band": "tieu-hoc",
+  "title": "Số đến 100 000, nhân, một phần mấy, đo lường và hình tròn.",
+  "titleEn": "Numbers to 100 000, multiplication, unit fractions, measurement and circles.",
+  "chapters": [
+    {
+      "id": "so-100000",
+      "title": "Các số đến 100 000",
+      "lessons": [
+        {
+          "id": "doc-100000",
+          "title": "Đọc và viết số đến 100 000",
+          "summary": "Số $100\\,000$ là mười chục nghìn. Số có nhiều chữ số gồm hàng chục nghìn, nghìn, trăm, chục và đơn vị.",
+          "examples": [
+            {
+              "prompt": "Viết số gồm $4$ chục nghìn, $5$ nghìn, $3$ chục và $2$ đơn vị.",
+              "steps": [
+                {
+                  "claim": "Bốn chục nghìn là $40\\,000$, năm nghìn là $5\\,000$.",
+                  "why": "Mỗi hàng có giá trị riêng. Hàng trăm không có chữ số thì viết $0$."
+                },
+                {
+                  "claim": "Cộng $40\\,000+5\\,000+30+2=45\\,032$.",
+                  "why": "Ghép các hàng được số nằm trong phạm vi $100\\,000$."
+                }
+              ],
+              "ket": "Số cần viết là $45\\,032$.",
+              "checks": [
+                {
+                  "expr": "4*10000+5*1000+30+2",
+                  "expect": "45032"
+                }
+              ]
+            }
           ],
-          R`Số cần viết là $45\,032$.`,
-          [{ expr: "4*10000+5*1000+30+2", expect: "45032" }],
-        )],
-        [
-          luyen(R`Ba chục nghìn bằng bao nhiêu?`, R`Ba chục nghìn bằng $30\,000$.`, [{ expr: "3*10000", expect: "30000" }], "Mỗi chục nghìn là $10\\,000$. Ba lần số đó là $30\\,000$."),
-          luyen(R`Tính $60\,000+4\,000$.`, R`Tổng bằng $64\,000$.`, [{ expr: "60000+4000", expect: "64000" }], "Sáu chục nghìn thêm bốn nghìn. Các hàng còn lại là $0$."),
-          luyen(R`Số $100\,000$ hơn $99\,999$ bao nhiêu đơn vị?`, R`Hơn $1$ đơn vị.`, [{ expr: "100000-99999", expect: "1" }], "Số đứng ngay sau $99\\,999$ trong phạm vi đã học là $100\\,000$."),
-        ],
-        { titleEn: "Reading and writing numbers to 100 000", figure: "segment" },
-      ),
-      bai(
-        "lam-tron-3",
-        "Làm tròn số",
-        R`Làm tròn đến một hàng: nhìn chữ số ngay bên phải hàng đó. Từ $5$ trở lên thì tăng chữ số của hàng làm tròn. Nhỏ hơn $5$ thì giữ nguyên. Thay các chữ số bên phải hàng làm tròn bằng $0$.`,
-        [vd(
-          R`Làm tròn $46$ và $23$ đến hàng chục.`,
-          [
-            buoc(R`Số $46$ có chữ số đơn vị $6$, nên làm tròn thành $50$.`, "Chữ số bên phải hàng chục từ $5$ trở lên thì tăng hàng chục."),
-            buoc(R`Số $23$ có chữ số đơn vị $3$, nên làm tròn thành $20$.`, "Chữ số nhỏ hơn $5$ thì giữ nguyên hàng chục và các hàng bên phải thành $0$."),
+          "drills": [
+            {
+              "prompt": "Ba chục nghìn bằng bao nhiêu?",
+              "answer": "Ba chục nghìn bằng $30\\,000$.",
+              "checks": [
+                {
+                  "expr": "3*10000",
+                  "expect": "30000"
+                }
+              ],
+              "why": "Mỗi chục nghìn là $10\\,000$. Ba lần số đó là $30\\,000$."
+            },
+            {
+              "prompt": "Tính $60\\,000+4\\,000$.",
+              "answer": "Tổng bằng $64\\,000$.",
+              "checks": [
+                {
+                  "expr": "60000+4000",
+                  "expect": "64000"
+                }
+              ],
+              "why": "Sáu chục nghìn thêm bốn nghìn. Các hàng còn lại là $0$."
+            },
+            {
+              "prompt": "Số $100\\,000$ hơn $99\\,999$ bao nhiêu đơn vị?",
+              "answer": "Hơn $1$ đơn vị.",
+              "checks": [
+                {
+                  "expr": "100000-99999",
+                  "expect": "1"
+                }
+              ],
+              "why": "Số đứng ngay sau $99\\,999$ trong phạm vi đã học là $100\\,000$."
+            }
           ],
-          R`Hai số làm tròn thành $50$ và $20$.`,
-          [{ expr: "round(46,-1)", expect: "50" }, { expr: "round(23,-1)", expect: "20" }],
-        )],
-        [
-          luyen(R`Làm tròn $860$ đến hàng trăm.`, R`Kết quả là $900$.`, [{ expr: "round(860,-2)", expect: "900" }], "Chữ số hàng chục là $6$, nên tăng hàng trăm từ $8$ lên $9$."),
-          luyen(R`Làm tròn $820$ đến hàng trăm.`, R`Kết quả là $800$.`, [{ expr: "round(820,-2)", expect: "800" }], "Chữ số hàng chục là $2$, nhỏ hơn $5$, nên giữ hàng trăm."),
-          luyen(R`Làm tròn $74$ đến hàng chục.`, R`Kết quả là $70$.`, [{ expr: "round(74,-1)", expect: "70" }], "Chữ số đơn vị là $4$, nên số tròn chục gần nhất theo quy tắc này là $70$."),
-          luyen(R`Làm tròn $46720$ đến hàng nghìn và hàng chục nghìn.`, R`Lần lượt được $47000$ và $50000$.`, [{expr:"round(46720,-3)",expect:"47000"},{expr:"round(46720,-4)",expect:"50000"}], "Hàng trăm là bảy nên tăng hàng nghìn. Hàng nghìn là sáu nên tăng hàng chục nghìn."),
-        ],
-        { titleEn: "Rounding numbers" },
-      ),
-      bai(
-        "so-la-ma",
-        "Số La Mã",
-        R`Một số La Mã dùng $I$ cho $1$, $V$ cho $5$ và $X$ cho $10$. Chữ đứng sau thì cộng. Chữ nhỏ đứng trước chữ lớn thì trừ.`,
-        [vd(
-          R`Số La Mã $XII$ và $IV$ bằng những số nào?`,
-          [
-            buoc(R`Số $XII$ là $10+1+1=12$.`, "Chữ $X$ đứng trước hai chữ $I$. Các chữ sau được cộng thêm."),
-            buoc(R`Số $IV$ là $5-1=4$.`, "Chữ $I$ đứng trước chữ $V$ lớn hơn, nên lấy $5$ trừ $1$."),
+          "titleEn": "Reading and writing numbers to 100 000",
+          "figure": "segment",
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "lam-tron-3",
+          "title": "Làm tròn số",
+          "summary": "Làm tròn đến một hàng: nhìn chữ số ngay bên phải hàng đó. Từ $5$ trở lên thì tăng chữ số của hàng làm tròn. Nhỏ hơn $5$ thì giữ nguyên. Thay các chữ số bên phải hàng làm tròn bằng $0$.",
+          "examples": [
+            {
+              "prompt": "Làm tròn $46$ và $23$ đến hàng chục.",
+              "steps": [
+                {
+                  "claim": "Số $46$ có chữ số đơn vị $6$, nên làm tròn thành $50$.",
+                  "why": "Chữ số bên phải hàng chục từ $5$ trở lên thì tăng hàng chục."
+                },
+                {
+                  "claim": "Số $23$ có chữ số đơn vị $3$, nên làm tròn thành $20$.",
+                  "why": "Chữ số nhỏ hơn $5$ thì giữ nguyên hàng chục và các hàng bên phải thành $0$."
+                }
+              ],
+              "ket": "Hai số làm tròn thành $50$ và $20$.",
+              "checks": [
+                {
+                  "expr": "round(46,-1)",
+                  "expect": "50"
+                },
+                {
+                  "expr": "round(23,-1)",
+                  "expect": "20"
+                }
+              ]
+            }
           ],
-          R`Số $XII$ bằng $12$ và số $IV$ bằng $4$.`,
-          [{ expr: "10+1+1", expect: "12" }, { expr: "5-1", expect: "4" }],
-        )],
-        [
-          luyen(R`Số La Mã $VI$ bằng bao nhiêu?`, R`Bằng $6$.`, [{ expr: "5+1", expect: "6" }], "Chữ $I$ đứng sau $V$ nên được cộng. Năm thêm một là sáu."),
-          luyen(R`Số La Mã $IX$ bằng bao nhiêu?`, R`Bằng $9$.`, [{ expr: "10-1", expect: "9" }], "Chữ $I$ đứng trước $X$ nên lấy mười trừ một."),
-          luyen(R`Số La Mã $XV$ bằng bao nhiêu?`, R`Bằng $15$.`, [{ expr: "10+5", expect: "15" }], "Chữ $V$ đứng sau $X$ nên cộng $10$ với $5$."),
-        ],
-        { titleEn: "Roman numerals" },
-      ),
-      bai("cong-tru-100000","Cộng và trừ trong phạm vi 100 000",
-        "Đặt các chữ số cùng hàng thẳng cột. Tính từ hàng đơn vị sang trái, nhớ khi cộng và đổi một đơn vị hàng cao hơn khi trừ cần mượn.",
-        [vd("Tính $26845+15736$.",
-          [buoc("Cộng hàng đơn vị: $5+6=11$, viết một nhớ một.", "Mười đơn vị đổi thành một chục."),
-           buoc("Cộng hàng chục: $4+3+1=8$. Cộng hàng trăm: $8+7=15$, viết năm nhớ một.", "Mười trăm đổi thành một nghìn."),
-           buoc("Cộng hàng nghìn: $6+5+1=12$, viết hai nhớ một. Cộng hàng chục nghìn: $2+1+1=4$.", "Ghép các chữ số kết quả theo đúng thứ tự hàng.")],
-          "Tổng bằng $42581$.", [{expr:"26845+15736",expect:"42581"}])],
-        [{...luyen("Tính $23500+12400$.", "Tổng bằng $35900$.", [{expr:"23500+12400",expect:"35900"}], "Cộng từng hàng từ phải sang trái."),stars:1},
-         {...luyen("Tính $42000-17500$.", "Hiệu bằng $24500$.", [{expr:"42000-17500",expect:"24500"}], "Đổi đơn vị ở hàng cao hơn khi chữ số hàng đang trừ không đủ."),stars:2},
-         {...luyen("Kho có $25000$ quyển vở, nhận thêm $12000$ quyển rồi xuất $8500$ quyển. Kho còn bao nhiêu quyển?", "Kho còn $28500$ quyển.", [{expr:"25000+12000-8500",expect:"28500"}], "Tính số vở sau khi nhận thêm rồi trừ số vở đã xuất."),stars:3}],
-        {titleEn:"Addition and subtraction to 100 000"}),
-    ], "Numbers to 100 000"),
-    chuong("so-sanh", "So sánh hai số", [
-      bai("so-lon-hon", "So sánh số lớn và số bé",
-        "So sánh các chữ số từ hàng cao nhất. Hai số có các chữ số giống nhau thì bằng nhau.",
-        [vd("Trong hai số $25$ và $30$, số nào bé hơn?",
-          [buoc("So sánh hàng chục: hai bé hơn ba.", "Hai số có cùng số chữ số nên so sánh từ hàng chục trước."),
-           buoc("Số $25$ bé hơn số $30$.", "Hàng chục đã khác nhau nên không cần so sánh hàng đơn vị.")],
-          "Số bé hơn là $25$.", [{expr:"Min(25,30)",expect:"25"}])],
-        [luyen("Trong hai số $45$ và $38$, số nào lớn hơn?", "Số lớn hơn là $45$.", [{expr:"Max(45,38)",expect:"45"}], "Hàng chục của số bốn mươi lăm lớn hơn hàng chục của số ba mươi tám."),
-         luyen("Trong hai số $67$ và $76$, số nào bé hơn?", "Số bé hơn là $67$.", [{expr:"Min(67,76)",expect:"67"}], "So sánh hàng chục trước vì hai số có cùng số chữ số."),
-         luyen("Trong hai số $123$ và $132$, số nào lớn hơn?", "Số lớn hơn là $132$.", [{expr:"Max(123,132)",expect:"132"}], "Hàng trăm bằng nhau nên tiếp tục so sánh chữ số hàng chục.")],
-        {titleEn:"Comparing numbers",figure:"inequality"}),
-      bai("so-sanh-hieu", "Tìm phần chênh lệch", "Khi tìm phần còn lại hoặc phần chênh lệch, lấy số ban đầu hoặc số lớn trừ số đã bớt hoặc số bé. Kiểm tra bằng phép cộng.",
-        [vd("Tính kết quả của phép tính $80-35$.",
-          [buoc("Đổi một chục của $80$ thành mười đơn vị, còn bảy chục.", "Cần đổi một chục vì không thể lấy năm đơn vị từ không đơn vị."),
-           buoc("Trừ hàng đơn vị được $10-5=5$, hàng chục được $7-3=4$.", "Ghép bốn chục và năm đơn vị được $45$. Kiểm tra bằng phép cộng $45+35=80$.")],
-          "Kết quả bằng $45$.", [{expr:"80-35",expect:"45"}])],
-        [luyen("Tính kết quả của phép tính $92-41$.", "Kết quả bằng $51$.", [{expr:"92-41",expect:"51"}], "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."),
-         luyen("Tính kết quả của phép tính $125-100$.", "Kết quả bằng $25$.", [{expr:"125-100",expect:"25"}], "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."),
-         luyen("Tính kết quả của phép tính $300-120$.", "Kết quả bằng $180$.", [{expr:"300-120",expect:"180"}], "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả.")],
-        {titleEn:"Finding differences"}),
-    ], "Comparing numbers"),
-    chuong("nhan-chia", "Nhân và chia", [
-      bai(
-        "nhan-hai-chu",
-        "Nhân số có hai chữ số",
-        R`Nhân số có hai chữ số với số có một chữ số: nhân hàng đơn vị trước, có nhớ thì cộng vào hàng chục. Dấu nhân là $\times$.`,
-        [vd(
-          R`Tính $23\times 4$.`,
-          [
-            buoc(R`Hàng đơn vị: $3\times 4=12$, viết $2$ nhớ $1$.`, "Tích hàng đơn vị lớn hơn $9$ thì tách thành một chục nhớ và chữ số đơn vị."),
-            buoc(R`Hàng chục: $2\times 4+1=9$. Tích bằng $92$.`, "Nhớ được cộng vào tích của hàng chục. Kết quả là $92$."),
+          "drills": [
+            {
+              "prompt": "Làm tròn $860$ đến hàng trăm.",
+              "answer": "Kết quả là $900$.",
+              "checks": [
+                {
+                  "expr": "round(860,-2)",
+                  "expect": "900"
+                }
+              ],
+              "why": "Chữ số hàng chục là $6$, nên tăng hàng trăm từ $8$ lên $9$."
+            },
+            {
+              "prompt": "Làm tròn $820$ đến hàng trăm.",
+              "answer": "Kết quả là $800$.",
+              "checks": [
+                {
+                  "expr": "round(820,-2)",
+                  "expect": "800"
+                }
+              ],
+              "why": "Chữ số hàng chục là $2$, nhỏ hơn $5$, nên giữ hàng trăm."
+            },
+            {
+              "prompt": "Làm tròn $74$ đến hàng chục.",
+              "answer": "Kết quả là $70$.",
+              "checks": [
+                {
+                  "expr": "round(74,-1)",
+                  "expect": "70"
+                }
+              ],
+              "why": "Chữ số đơn vị là $4$, nên số tròn chục gần nhất theo quy tắc này là $70$."
+            },
+            {
+              "prompt": "Làm tròn $46720$ đến hàng nghìn và hàng chục nghìn.",
+              "answer": "Lần lượt được $47000$ và $50000$.",
+              "checks": [
+                {
+                  "expr": "round(46720,-3)",
+                  "expect": "47000"
+                },
+                {
+                  "expr": "round(46720,-4)",
+                  "expect": "50000"
+                }
+              ],
+              "why": "Hàng trăm là bảy nên tăng hàng nghìn. Hàng nghìn là sáu nên tăng hàng chục nghìn."
+            }
           ],
-          R`Tích bằng $92$.`,
-          [{ expr: "23*4", expect: "92" }],
-        )],
-        [
-          luyen(R`Tính $12\times 3$.`, R`Tích bằng $36$.`, [{ expr: "12*3", expect: "36" }], "Ba lần $12$ là $36$. Hàng đơn vị $2\\times 3$ chưa cần nhớ."),
-          luyen(R`Tính $15\times 4$.`, R`Tích bằng $60$.`, [{ expr: "15*4", expect: "60" }], "Bốn lần $15$ bằng $60$. Có thể tính $10\\times 4$ rồi cộng $5\\times 4$."),
-          luyen(R`Tính $25\times 4$.`, R`Tích bằng $100$.`, [{ expr: "25*4", expect: "100" }], "Bốn lần $25$ bằng một trăm."),
-        ],
-        { titleEn: "Multiplying two-digit numbers", figure: "multiplication-model" },
-      ),
-      bai(
-        "chia-du",
-        "Chia hết và phép chia có dư",
-        R`Phép chia viết bằng dấu hai chấm. Khi chia không hết, số bị chia bằng thương nhân số chia, rồi cộng số dư. Số dư nhỏ hơn số chia.`,
-        [vd(
-          R`Tính $17:5$. Tìm thương và số dư.`,
-          [
-            buoc(R`Ta có $5\times 3=15$ và $5\times 4=20$ lớn hơn $17$.`, "Thương là số nguyên lớn nhất sao cho tích chưa vượt số bị chia."),
-            buoc(R`Vậy thương bằng $3$ và số dư bằng $17-15=2$.`, "Số dư phải nhỏ hơn số chia $5$. Kiểm tra lại: $5\\times 3+2=17$."),
+          "titleEn": "Rounding numbers",
+          "figure": undefined,
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "so-la-ma",
+          "title": "Số La Mã",
+          "summary": "Một số La Mã dùng $I$ cho $1$, $V$ cho $5$ và $X$ cho $10$. Chữ đứng sau thì cộng. Chữ nhỏ đứng trước chữ lớn thì trừ.",
+          "examples": [
+            {
+              "prompt": "Số La Mã $XII$ và $IV$ bằng những số nào?",
+              "steps": [
+                {
+                  "claim": "Số $XII$ là $10+1+1=12$.",
+                  "why": "Chữ $X$ đứng trước hai chữ $I$. Các chữ sau được cộng thêm."
+                },
+                {
+                  "claim": "Số $IV$ là $5-1=4$.",
+                  "why": "Chữ $I$ đứng trước chữ $V$ lớn hơn, nên lấy $5$ trừ $1$."
+                }
+              ],
+              "ket": "Số $XII$ bằng $12$ và số $IV$ bằng $4$.",
+              "checks": [
+                {
+                  "expr": "10+1+1",
+                  "expect": "12"
+                },
+                {
+                  "expr": "5-1",
+                  "expect": "4"
+                }
+              ]
+            }
           ],
-          R`Thương bằng $3$ và số dư bằng $2$.`,
-          [{ expr: "5*3+2", expect: "17" }],
-        )],
-        [
-          luyen(R`Tính $20:6$. Thương và số dư bằng bao nhiêu?`, R`Thương bằng $3$ và dư $2$.`, [{ expr: "6*3+2", expect: "20" }], "Sáu nhân $3$ bằng $18$, còn dư $2$. Số dư nhỏ hơn số chia."),
-          luyen(R`Tính $25:4$. Số dư bằng bao nhiêu?`, R`Thương bằng $6$ và số dư bằng $1$.`, [{ expr: "25-4*6", expect: "1" }], "Bốn nhân $6$ bằng $24$. Hiệu $25-24$ là số dư."),
-          luyen(R`Tính $18:5$.`, R`Thương bằng $3$ và dư $3$, vì $5\times 3+3=18$.`, [{ expr: "5*3+3", expect: "18" }], "Số bị chia bằng thương nhân số chia, rồi cộng số dư."),
-        ],
-        { titleEn: "Exact division and division with remainders" },
-      ),
-      bai("bieu-thuc-3","Tính giá trị biểu thức","Thực hiện phép nhân và chia trước phép cộng và trừ. Nếu có dấu ngoặc thì tính trong ngoặc trước.",[vd("Tính $24+6\\times 3$.",[buoc("Tính tích $6\\times 3=18$.","Xác định các đại lượng và mối liên hệ giữa chúng trong đề bài."),buoc("Cộng $24+18=42$.","Dùng quy tắc vừa học để tính đại lượng cần tìm.")],"Kết quả bằng $42$.",[{expr:"24+6*3",expect:"42"}])],[{...luyen("Tính $12+4\\times 5$.","Giỏ còn $32$ quả cam.",[{expr:"12+4*5",expect:"32"}],"Nhân bốn với năm trước rồi cộng thêm mười hai."),stars:1},{...luyen("Tính $(12+4)\\times 5$.","Kết quả bằng $80$.",[{expr:"(12+4)*5",expect:"80"}],"Tính tổng trong ngoặc trước rồi nhân với năm."),stars:2},{...luyen("Có ba hộp, mỗi hộp tám bút và thêm năm bút rời. Có tất cả bao nhiêu bút?","Kết quả bằng $29$.",[{expr:"3*8+5",expect:"29"}],"Nhân số hộp với số bút mỗi hộp rồi cộng số bút rời."),stars:3}],{titleEn:"Evaluating expressions",figure:"count",whyTrue:"Thực hiện phép nhân và chia trước phép cộng và trừ. Nếu có dấu ngoặc thì tính trong ngoặc trước.",pitfalls:"Cần đọc kỹ yêu cầu và kiểm tra đơn vị trước khi trả lời."}),
-      bai("nhan-chia-100000","Nhân và chia số có nhiều chữ số cho số có một chữ số",
-        "Khi nhân, tính từ hàng đơn vị sang trái và nhớ nếu cần. Khi chia, tính từ hàng cao nhất sang phải, hạ lần lượt từng chữ số.",
-        [vd("Tính $12345\\times 3$.",
-          [buoc("Nhân hàng đơn vị: $5\\times3=15$, viết năm nhớ một. Nhân hàng chục: $4\\times3+1=13$, viết ba nhớ một.", "Mỗi mười đơn vị đổi thành một đơn vị ở hàng bên trái."),
-           buoc("Nhân hàng trăm: $3\\times3+1=10$, viết không nhớ một. Nhân hàng nghìn: $2\\times3+1=7$, hàng chục nghìn: $1\\times3=3$.", "Ghép các chữ số từ trái sang phải để đọc kết quả.")],
-          "Tích bằng $37035$.", [{expr:"12345*3",expect:"37035"}]),
-         vd("Tính $86424:4$.",
-          [buoc("Lấy tám chia bốn được hai. Hạ sáu, chia bốn được một, dư hai.", "Bắt đầu chia từ hàng chục nghìn."),
-           buoc("Hạ bốn được hai mươi tư, chia bốn được sáu. Hạ hai, chia bốn được không, dư hai. Hạ bốn được hai mươi tư, chia bốn được sáu.", "Viết cả chữ số không ở thương để giữ đúng giá trị hàng.")],
-          "Thương bằng $21606$.", [{expr:"86424/4",expect:"21606"}])],
-        [{...luyen("Tính $12034\\times2$.", "Tích bằng $24068$.", [{expr:"12034*2",expect:"24068"}], "Nhân lần lượt từng chữ số với hai, bắt đầu từ hàng đơn vị."),stars:1},
-         {...luyen("Tính $72515:5$.", "Thương bằng $14503$.", [{expr:"72515/5",expect:"14503"}], "Chia từ trái sang phải và giữ chữ số không ở hàng chục của thương."),stars:2},
-         {...luyen("Ba kho mỗi kho có $12450$ kilôgam gạo. Chia đều toàn bộ gạo cho năm điểm nhận. Mỗi điểm nhận bao nhiêu kilôgam?", "Mỗi điểm nhận $7470$ kilôgam.", [{expr:"3*12450/5",expect:"7470"}], "Tính tổng khối lượng ba kho rồi chia đều cho năm điểm nhận."),stars:3}],
-        {titleEn:"Multiplication and division to 100 000"}),
-    ], "Multiplication and division"),
-    chuong("mot-phan", "Một phần mấy", [
-      bai(
-        "phan-nho",
-        "Một phần hai, một phần ba và một phần tư",
-        R`Một phần hai của một số là số đó chia cho $2$. Một phần ba là chia cho $3$. Một phần tư là chia cho $4$.`,
-        [vd(
-          R`Một phần hai của $8$ quả táo là bao nhiêu quả?`,
-          [
-            buoc(R`Một phần hai nghĩa là chia thành $2$ phần bằng nhau.`, "Chia đều nhóm táo thành hai phần."),
-            buoc(R`Mỗi phần có $8:2=4$ quả.`, "Hai phần bằng nhau cộng lại đủ $8$ quả."),
+          "drills": [
+            {
+              "prompt": "Số La Mã $VI$ bằng bao nhiêu?",
+              "answer": "Bằng $6$.",
+              "checks": [
+                {
+                  "expr": "5+1",
+                  "expect": "6"
+                }
+              ],
+              "why": "Chữ $I$ đứng sau $V$ nên được cộng. Năm thêm một là sáu."
+            },
+            {
+              "prompt": "Số La Mã $IX$ bằng bao nhiêu?",
+              "answer": "Bằng $9$.",
+              "checks": [
+                {
+                  "expr": "10-1",
+                  "expect": "9"
+                }
+              ],
+              "why": "Chữ $I$ đứng trước $X$ nên lấy mười trừ một."
+            },
+            {
+              "prompt": "Số La Mã $XV$ bằng bao nhiêu?",
+              "answer": "Bằng $15$.",
+              "checks": [
+                {
+                  "expr": "10+5",
+                  "expect": "15"
+                }
+              ],
+              "why": "Chữ $V$ đứng sau $X$ nên cộng $10$ với $5$."
+            }
           ],
-          R`Một phần hai của $8$ quả là $4$ quả.`,
-          [{ expr: "8/2", expect: "4" }],
-        )],
-        [
-          luyen(R`Một phần ba của $12$ bằng bao nhiêu?`, R`Kết quả bằng $4$.`, [{ expr: "12/3", expect: "4" }], "Chia $12$ thành ba phần bằng nhau. Mỗi phần là $4$."),
-          luyen(R`Một phần tư của $20$ bằng bao nhiêu?`, R`Kết quả bằng $5$.`, [{ expr: "20/4", expect: "5" }], "Chia $20$ cho $4$. Mỗi phần là $5$."),
-          luyen(R`Một phần hai của $10$ bằng bao nhiêu?`, R`Kết quả bằng $5$.`, [{ expr: "10/2", expect: "5" }], "Chia $10$ thành hai phần bằng nhau. Mỗi phần là $5$."),
-          luyen(R`Một phần năm của $30$ bằng bao nhiêu?`, R`Kết quả bằng $6$.`, [{ expr: "30/5", expect: "6" }], "Chia $30$ cho $5$. Mỗi phần là $6$."),
-        ],
-        { titleEn: "One half, one third and one quarter" },
-      ),
-      bai(
-        "phan-lon",
-        "Từ một phần năm đến một phần chín",
-        R`Một phần năm của một số là số đó chia cho $5$. Cứ tiếp tục như vậy đến một phần chín, là chia cho $9$.`,
-        [vd(
-          R`Một phần năm của $20$ và một phần chín của $18$ bằng bao nhiêu?`,
-          [
-            buoc(R`Một phần năm của $20$ là $20:5=4$.`, "Chia $20$ thành năm phần bằng nhau."),
-            buoc(R`Một phần chín của $18$ là $18:9=2$.`, "Chia $18$ thành chín phần bằng nhau. Mỗi phần là $2$."),
+          "titleEn": "Roman numerals",
+          "figure": undefined,
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "cong-tru-100000",
+          "title": "Cộng và trừ trong phạm vi 100 000",
+          "summary": "Đặt các chữ số cùng hàng thẳng cột. Tính từ hàng đơn vị sang trái, nhớ khi cộng và đổi một đơn vị hàng cao hơn khi trừ cần mượn.",
+          "examples": [
+            {
+              "prompt": "Tính $26845+15736$.",
+              "steps": [
+                {
+                  "claim": "Cộng hàng đơn vị: $5+6=11$, viết một nhớ một.",
+                  "why": "Mười đơn vị đổi thành một chục."
+                },
+                {
+                  "claim": "Cộng hàng chục: $4+3+1=8$. Cộng hàng trăm: $8+7=15$, viết năm nhớ một.",
+                  "why": "Mười trăm đổi thành một nghìn."
+                },
+                {
+                  "claim": "Cộng hàng nghìn: $6+5+1=12$, viết hai nhớ một. Cộng hàng chục nghìn: $2+1+1=4$.",
+                  "why": "Ghép các chữ số kết quả theo đúng thứ tự hàng."
+                }
+              ],
+              "ket": "Tổng bằng $42581$.",
+              "checks": [
+                {
+                  "expr": "26845+15736",
+                  "expect": "42581"
+                }
+              ]
+            }
           ],
-          R`Hai kết quả lần lượt bằng $4$ và $2$.`,
-          [{ expr: "20/5", expect: "4" }, { expr: "18/9", expect: "2" }],
-        )],
-        [
-          luyen(R`Một phần sáu của $24$ bằng bao nhiêu?`, R`Kết quả bằng $4$.`, [{ expr: "24/6", expect: "4" }], "Chia $24$ cho $6$. Mỗi phần là $4$."),
-          luyen(R`Một phần tám của $16$ bằng bao nhiêu?`, R`Kết quả bằng $2$.`, [{ expr: "16/8", expect: "2" }], "Chia $16$ cho $8$. Mỗi phần là $2$."),
-          luyen(R`Một phần bảy của $21$ bằng bao nhiêu?`, R`Kết quả bằng $3$.`, [{ expr: "21/7", expect: "3" }], "Chia $21$ cho $7$. Mỗi phần là $3$."),
-        ],
-        { titleEn: "From one fifth to one ninth" },
-      ),
-    ], "Unit fractions"),
-    chuong("do", "Đơn vị đo và chu vi", [
-      bai(
-        "don-vi-do",
-        "Đơn vị đo độ dài",
-        R`Một đềximét bằng $10$ xentimét. Một mét bằng $10$ đềximét, tức $100$ xentimét. Đổi đơn vị lớn ra đơn vị nhỏ thì nhân.`,
-        [vd(
-          R`Đổi $3$ mét ra xentimét và đổi $4$ đềximét ra xentimét.`,
-          [
-            buoc(R`Ba mét bằng $3\times 100=300$ xentimét.`, "Mỗi mét có một trăm xentimét."),
-            buoc(R`Bốn đềximét bằng $4\times 10=40$ xentimét.`, "Mỗi đềximét có mười xentimét."),
+          "drills": [
+            {
+              "prompt": "Tính $23500+12400$.",
+              "answer": "Tổng bằng $35900$.",
+              "checks": [
+                {
+                  "expr": "23500+12400",
+                  "expect": "35900"
+                }
+              ],
+              "why": "Cộng từng hàng từ phải sang trái.",
+              "stars": 1
+            },
+            {
+              "prompt": "Tính $42000-17500$.",
+              "answer": "Hiệu bằng $24500$.",
+              "checks": [
+                {
+                  "expr": "42000-17500",
+                  "expect": "24500"
+                }
+              ],
+              "why": "Đổi đơn vị ở hàng cao hơn khi chữ số hàng đang trừ không đủ.",
+              "stars": 2
+            },
+            {
+              "prompt": "Kho có $25000$ quyển vở, nhận thêm $12000$ quyển rồi xuất $8500$ quyển. Kho còn bao nhiêu quyển?",
+              "answer": "Kho còn $28500$ quyển.",
+              "checks": [
+                {
+                  "expr": "25000+12000-8500",
+                  "expect": "28500"
+                }
+              ],
+              "why": "Tính số vở sau khi nhận thêm rồi trừ số vở đã xuất.",
+              "stars": 3
+            }
           ],
-          R`Ba mét bằng $300$ xentimét và bốn đềximét bằng $40$ xentimét.`,
-          [{ expr: "3*100", expect: "300" }, { expr: "4*10", expect: "40" }],
-        )],
-        [
-          luyen(R`Đổi $2$ mét ra xentimét.`, R`Bằng $200$ xentimét.`, [{ expr: "2*100", expect: "200" }], "Nhân số mét với $100$ vì mỗi mét có một trăm xentimét."),
-          luyen(R`Đổi $500$ xentimét ra mét bằng $500:100$.`, R`Bằng $5$ mét.`, [{ expr: "500/100", expect: "5" }], "Một mét có $100$ xentimét. Chia số xentimét cho $100$."),
-          luyen(R`Đoạn $1$ mét nối với đoạn $20$ xentimét. Cả đoạn dài bao nhiêu xentimét?`, R`Dài $120$ xentimét.`, [{ expr: "100+20", expect: "120" }], "Đổi mét ra xentimét trước khi cộng."),
-        ],
-        { titleEn: "Units of length", figure: "segment" },
-      ),
-      bai(
-        "chu-vi-3",
-        "Chu vi hình chữ nhật",
-        R`Hình chữ nhật dài $a$ và rộng $b$ có chu vi $(a+b)\times 2$. Chu vi là độ dài đi hết một vòng quanh hình.`,
-        [vd(
-          R`Hình chữ nhật dài $5$ xentimét và rộng $3$ xentimét. Chu vi bằng bao nhiêu?`,
-          [
-            buoc(R`Một chiều dài và một chiều rộng cộng được $5+3=8$.`, "Đi nửa vòng qua một cạnh dài và một cạnh ngắn."),
-            buoc(R`Chu vi bằng $8\times 2=16$ xentimét.`, "Hình có hai cặp cạnh như vậy, nên nhân đôi."),
+          "titleEn": "Addition and subtraction to 100 000",
+          "figure": undefined,
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        }
+      ],
+      "titleEn": "Numbers to 100 000"
+    },
+    {
+      "id": "so-sanh",
+      "title": "So sánh hai số",
+      "lessons": [
+        {
+          "id": "so-lon-hon",
+          "title": "So sánh hai số có hai chữ số",
+          "summary": "So sánh hàng chục trước. Nếu hàng chục bằng nhau, so sánh hàng đơn vị.",
+          "examples": [
+            {
+              "prompt": "So sánh $25$ và $30$.",
+              "steps": [
+                {
+                  "claim": "Số $25$ có hai chục, số $30$ có ba chục.",
+                  "why": "Chữ số bên trái cho biết số chục của mỗi số."
+                },
+                {
+                  "claim": "Vì hai chục ít hơn ba chục nên $25<30$.",
+                  "why": "Mọi số có hai chục đều nhỏ hơn số có ba chục."
+                }
+              ],
+              "ket": "Kết quả là $25<30$.",
+              "checks": [
+                {
+                  "expr": "25-30",
+                  "expect": "-5"
+                }
+              ]
+            }
           ],
-          R`Chu vi bằng $16$ xentimét.`,
-          [{ expr: "(5+3)*2", expect: "16" }],
-        )],
-        [
-          luyen(R`Hình vuông cạnh $4$ xentimét có chu vi bằng bao nhiêu?`, R`Chu vi bằng $16$ xentimét.`, [{ expr: "4*4", expect: "16" }], "Hình vuông có bốn cạnh bằng nhau. Chu vi bằng bốn lần một cạnh."),
-          luyen(R`Hình chữ nhật dài $9$ xentimét và rộng $2$ xentimét có diện tích bằng bao nhiêu?`, R`Diện tích bằng $18$ xentimét vuông.`, [{ expr: "9*2", expect: "18" }], "Diện tích là số ô vuông phủ kín hình, tính bằng dài nhân rộng."),
-          luyen(R`Hình chữ nhật dài $6$ và rộng $1$ có chu vi bằng bao nhiêu?`, R`Chu vi bằng $14$.`, [{ expr: "(6+1)*2", expect: "14" }], "Cộng dài với rộng được $7$, rồi nhân $2$."),
-        ],
-        { titleEn: "Perimeter of a rectangle", figure: "rect" },
-      ),
-      bai("dien-tich-3","Diện tích hình chữ nhật và hình vuông","Diện tích cho biết phần mặt hình chiếm chỗ. Hình chữ nhật có diện tích bằng chiều dài nhân chiều rộng khi cùng đơn vị đo.",[vd("Hình chữ nhật dài sáu xentimét, rộng bốn xentimét. Tính diện tích.",[buoc("Mỗi hàng có sáu ô vuông cạnh một xentimét.","Xác định các đại lượng và mối liên hệ giữa chúng trong đề bài."),buoc("Có bốn hàng nên tính $6\\times4=24$.","Dùng quy tắc vừa học để tính đại lượng cần tìm.")],"Diện tích bằng $24$ xentimét vuông.",[{expr:"6*4",expect:"24"}])],[{...luyen("Hình vuông cạnh năm xentimét có diện tích bao nhiêu xentimét vuông?","Kết quả bằng $25$.",[{expr:"5*5",expect:"25"}],"Hình vuông có chiều dài và chiều rộng đều bằng năm xentimét."),stars:1},{...luyen("Hình chữ nhật dài tám xentimét, rộng ba xentimét có diện tích bao nhiêu xentimét vuông?","Kết quả bằng $24$.",[{expr:"8*3",expect:"24"}],"Nhân chiều dài với chiều rộng để đếm số ô vuông."),stars:2},{...luyen("Hai hình vuông cạnh ba xentimét không chồng lên nhau. Tổng diện tích bằng bao nhiêu xentimét vuông?","Kết quả bằng $18$.",[{expr:"2*3*3",expect:"18"}],"Tính diện tích một hình vuông rồi nhân đôi kết quả."),stars:3}],{titleEn:"Area of rectangles and squares",figure:"area-model",whyTrue:"Diện tích cho biết phần mặt hình chiếm chỗ. Hình chữ nhật có diện tích bằng chiều dài nhân chiều rộng khi cùng đơn vị đo.",pitfalls:"Cần đọc kỹ yêu cầu và kiểm tra đơn vị trước khi trả lời."}),
-      bai("thoi-gian-3","Đọc giờ và tính thời gian","Một giờ có sáu mươi phút. Có thể đếm số phút từ thời điểm bắt đầu đến thời điểm kết thúc.",[vd("Buổi đọc sách bắt đầu lúc tám giờ mười phút và kết thúc lúc tám giờ bốn mươi phút. Buổi đọc kéo dài bao nhiêu phút?",[buoc("Hai thời điểm cùng nằm trong giờ thứ tám.","Xác định các đại lượng và mối liên hệ giữa chúng trong đề bài."),buoc("Lấy số phút cuối trừ số phút đầu: $40-10=30$.","Dùng quy tắc vừa học để tính đại lượng cần tìm.")],"Buổi đọc kéo dài $30$ phút.",[{expr:"40-10",expect:"30"}])],[{...luyen("Hai giờ bằng bao nhiêu phút?","Kết quả bằng $120$.",[{expr:"2*60",expect:"120"}],"Mỗi giờ có sáu mươi phút nên nhân hai với sáu mươi."),stars:1},{...luyen("Từ chín giờ mười lăm đến chín giờ bốn mươi lăm là bao nhiêu phút?","Kết quả bằng $30$.",[{expr:"45-15",expect:"30"}],"Hai thời điểm cùng giờ nên lấy số phút sau trừ số phút trước."),stars:2},{...luyen("Một tiết học kéo dài ba mươi lăm phút và nghỉ mười phút. Tổng thời gian bằng bao nhiêu phút?","Kết quả bằng $45$.",[{expr:"35+10",expect:"45"}],"Cộng thời gian học với thời gian nghỉ để tìm tổng số phút."),stars:3}],{titleEn:"Reading clocks and elapsed time",figure:"clock",whyTrue:"Một giờ có sáu mươi phút. Có thể đếm số phút từ thời điểm bắt đầu đến thời điểm kết thúc.",pitfalls:"Cần đọc kỹ yêu cầu và kiểm tra đơn vị trước khi trả lời."}),
-    ], "Units of measurement and perimeter"),
-    chuong("dai-luong-3","Khối lượng và dung tích",[
-      bai("khoi-luong-3","Gam và kilôgam","Một kilôgam bằng một nghìn gam. Đổi về cùng đơn vị trước khi cộng hoặc trừ.",[vd("Một túi gạo nặng hai kilôgam và một túi nặng năm trăm gam. Cả hai nặng bao nhiêu gam?",[buoc("Đổi hai kilôgam thành $2000$ gam.","Xác định thông tin cần dùng từ đề bài."),buoc("Cộng $2000+500=2500$ gam.","Dùng kết quả bước trước để trả lời câu hỏi.")],"Đáp số: 2500 gam.",[{expr:"2000+500",expect:"2500"}])],[{...luyen("Ba kilôgam bằng bao nhiêu gam?","Đáp số: 3000 gam.",[{expr:"3*1000",expect:"3000"}],"Mỗi kilôgam bằng một nghìn gam."),stars:1},{...luyen("Một túi nặng tám trăm gam, lấy ra hai trăm gam. Còn bao nhiêu gam?","Đáp số: 600 gam.",[{expr:"800-200",expect:"600"}],"Lấy khối lượng ban đầu trừ khối lượng đã lấy."),stars:2},{...luyen("Hai túi mỗi túi nặng năm trăm gam. Tổng khối lượng bằng bao nhiêu kilôgam?","Đáp số: 1 kilôgam.",[{expr:"2*500/1000",expect:"1"}],"Hai túi nặng một nghìn gam, bằng một kilôgam."),stars:3}],{titleEn:"Grams and kilograms",figure:"count"}),
-      bai("dung-tich-3","Lít và mililít","Một lít bằng một nghìn mililít. Đổi về cùng đơn vị trước khi tính.",[vd("Một bình có một lít nước, rót ra hai trăm mililít. Còn bao nhiêu mililít?",[buoc("Đổi một lít thành $1000$ mililít.","Một lít gồm một nghìn mililít."),buoc("Tính $1000-200=800$ mililít.","Lấy lượng nước ban đầu trừ lượng đã rót.")],"Còn $800$ mililít.",[{expr:"1000-200",expect:"800"}])],[luyen("Hai lít bằng bao nhiêu mililít?","Bằng $2000$ mililít.",[{expr:"2*1000",expect:"2000"}],"Mỗi lít bằng một nghìn mililít."),luyen("Hai cốc chứa lần lượt hai trăm và ba trăm mililít. Tổng là bao nhiêu mililít?","Bằng $500$ mililít.",[{expr:"200+300",expect:"500"}],"Cộng hai lượng nước cùng đơn vị."),luyen("Có một lít nước chia đều vào bốn cốc. Mỗi cốc có bao nhiêu mililít?","Mỗi cốc có $250$ mililít.",[{expr:"1000/4",expect:"250"}],"Đổi một lít thành một nghìn mililít rồi chia đều cho bốn.")],{titleEn:"Litres and millilitres"}),
-    ], "Mass and capacity"),
-    chuong("hinh-3", "Trung điểm, hình tròn và bảng số liệu", [
-      bai(
-        "trung-diem",
-        "Trung điểm của đoạn thẳng",
-        R`Trung điểm chia đoạn thẳng thành hai đoạn bằng nhau. Nếu cả đoạn dài $d$ thì mỗi đoạn nhỏ dài $d:2$.`,
-        [vd(
-          R`Đoạn $AB$ dài $8$ xentimét. Trung điểm $M$ cách $A$ bao nhiêu xentimét?`,
-          [
-            buoc(R`Trung điểm nằm chính giữa $A$ và $B$.`, "Hai đoạn $AM$ và $MB$ bằng nhau."),
-            buoc(R`Độ dài $AM$ bằng $8:2=4$ xentimét.`, "Chia độ dài cả đoạn cho $2$."),
+          "drills": [
+            {
+              "prompt": "So sánh $45$ và $38$.",
+              "answer": "Kết quả là $45>38$.",
+              "checks": [
+                {
+                  "expr": "45-38",
+                  "expect": "7"
+                }
+              ],
+              "why": "Hai số có hàng chục khác nhau nên chỉ cần so sánh hàng chục."
+            },
+            {
+              "prompt": "So sánh $67$ và $67$.",
+              "answer": "Kết quả là $67=67$.",
+              "checks": [
+                {
+                  "expr": "67-67",
+                  "expect": "0"
+                }
+              ],
+              "why": "Cả hàng chục và hàng đơn vị đều giống nhau."
+            },
+            {
+              "prompt": "So sánh $43$ và $48$.",
+              "answer": "Kết quả là $43<48$.",
+              "checks": [
+                {
+                  "expr": "43-48",
+                  "expect": "-5"
+                }
+              ],
+              "why": "Hai số cùng hàng chục nên so sánh tiếp hàng đơn vị."
+            }
           ],
-          R`Điểm $M$ cách $A$ đúng $4$ xentimét.`,
-          [{ expr: "8/2", expect: "4" }],
-        )],
-        [
-          luyen(R`Đoạn dài $12$ xentimét. Trung điểm chia mỗi phần dài bao nhiêu?`, R`Mỗi phần dài $6$ xentimét.`, [{ expr: "12/2", expect: "6" }], "Hai phần bằng nhau. Chia độ dài cả đoạn cho $2$."),
-          luyen(R`Mỗi đoạn từ đầu mút đến trung điểm dài $5$ xentimét. Cả đoạn dài bao nhiêu?`, R`Cả đoạn dài $10$ xentimét.`, [{ expr: "5*2", expect: "10" }], "Hai phần bằng nhau cộng lại thành cả đoạn."),
-          luyen(R`Đoạn $10$ xentimét, trung điểm $M$. Đoạn còn lại sau $AM$ dài bao nhiêu?`, R`Dài $5$ xentimét.`, [{ expr: "10-5", expect: "5" }], "Đoạn còn lại bằng nửa kia, cũng là cả đoạn trừ một nửa."),
-        ],
-        { titleEn: "The midpoint of a line segment", figure: "segment" },
-      ),
-      bai(
-        "hinh-tron-3",
-        "Hình tròn: tâm và bán kính",
-        R`Hình tròn có một tâm. Bán kính là đoạn từ tâm đến một điểm trên đường cong. Đường kính đi qua tâm và dài gấp đôi bán kính.`,
-        [vd(
-          R`Hình tròn có bán kính $5$ xentimét. Đường kính dài bao nhiêu?`,
-          [
-            buoc(R`Đường kính gồm hai bán kính nối tiếp.`, "Đường kính đi qua tâm và chạm đường cong ở hai đầu."),
-            buoc(R`Đường kính bằng $5\times 2=10$ xentimét.`, "Gấp đôi bán kính. Không dùng số $3{,}14$ ở bài nhận biết này."),
+          "titleEn": "Comparing two-digit numbers",
+          "figure": undefined,
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "kien-tra-dang-nhap",
+          "title": "Điền dấu so sánh",
+          "summary": "Dùng dấu $>$, $<$ hoặc $=$ để viết kết quả so sánh.",
+          "examples": [
+            {
+              "prompt": "Điền dấu thích hợp giữa $5$ và $3$.",
+              "steps": [
+                {
+                  "claim": "Lấy $5-3=2$.",
+                  "why": "Hiệu cho biết số đứng trước nhiều hơn bao nhiêu đơn vị."
+                },
+                {
+                  "claim": "Chọn dấu lớn hơn.",
+                  "why": "Số đứng trước nhiều hơn số đứng sau hai đơn vị."
+                }
+              ],
+              "ket": "Kết quả là $5>3$.",
+              "checks": [
+                {
+                  "expr": "5-3",
+                  "expect": "2"
+                }
+              ]
+            }
           ],
-          R`Đường kính dài $10$ xentimét.`,
-          [{ expr: "5*2", expect: "10" }],
-        )],
-        [
-          luyen(R`Đường kính $14$ xentimét. Bán kính bằng bao nhiêu?`, R`Bán kính bằng $7$ xentimét.`, [{ expr: "14/2", expect: "7" }], "Bán kính là một nửa đường kính."),
-          luyen(R`Bán kính $6$ xentimét. Đường kính bằng bao nhiêu?`, R`Đường kính bằng $12$ xentimét.`, [{ expr: "6*2", expect: "12" }], "Đường kính gấp đôi bán kính."),
-          luyen(R`Đường kính dài $8$ xentimét. Bán kính của hình tròn đó bằng bao nhiêu?`, R`Bán kính bằng $4$ xentimét.`, [{ expr: "8/2", expect: "4" }], "Bán kính là nửa đường kính. Phép $8:2$ cho độ dài bán kính."),
-        ],
-        { titleEn: "Circles: centre and radius", figure: "circle" },
-      ),
-      bai(
-        "bang-so-lieu",
-        "Bảng số liệu",
-        R`Bảng số liệu xếp số theo hàng và cột. Muốn tìm tổng số lượng của các nhóm không trùng nhau và cùng đơn vị thì cộng các số tương ứng. Ô lớn nhất là số lớn nhất trong bảng.`,
-        [vd(
-          R`Ba lớp có $20$, $25$ và $30$ bạn. Cả ba lớp có bao nhiêu bạn, và lớp nào đông nhất?`,
-          [
-            buoc(R`Tổng bằng $20+25+30=75$ bạn.`, "Cộng đủ ba ô của bảng. Không bỏ một lớp nào."),
-            buoc(R`Số lớn nhất là $30$, nên lớp thứ ba đông nhất.`, "So sánh ba số trong cùng một cột số bạn."),
+          "drills": [
+            {
+              "prompt": "Điền dấu giữa $8$ và $2$.",
+              "answer": "Kết quả là $8>2$.",
+              "checks": [
+                {
+                  "expr": "8-2",
+                  "expect": "6"
+                }
+              ],
+              "why": "Số đứng trước lớn hơn nên dùng dấu lớn hơn."
+            },
+            {
+              "prompt": "Điền dấu giữa $4$ và $4$.",
+              "answer": "Kết quả là $4=4$.",
+              "checks": [
+                {
+                  "expr": "4-4",
+                  "expect": "0"
+                }
+              ],
+              "why": "Hai số bằng nhau nên dùng dấu bằng."
+            },
+            {
+              "prompt": "Điền dấu giữa $3$ và $7$.",
+              "answer": "Kết quả là $3<7$.",
+              "checks": [
+                {
+                  "expr": "3-7",
+                  "expect": "-4"
+                }
+              ],
+              "why": "Số đứng trước nhỏ hơn nên dùng dấu nhỏ hơn."
+            }
           ],
-          R`Cả ba lớp có $75$ bạn và lớp đông nhất có $30$ bạn.`,
-          [{ expr: "20+25+30", expect: "75" }, { expr: "Max(20,25,30)", expect: "30" }],
-        )],
-        [
-          luyen(R`Bảng ghi $4$, $7$ và $9$. Tổng bằng bao nhiêu?`, R`Tổng bằng $20$.`, [{ expr: "4+7+9", expect: "20" }], "Cộng lần lượt các ô của bảng."),
-          luyen(R`Trong các số $12$, $8$ và $15$, số lớn nhất là số nào?`, R`Số lớn nhất là $15$.`, [{ expr: "Max(12,8,15)", expect: "15" }], "Ô có số lớn nhất là ô nổi bật của bảng khi hỏi giá trị cao nhất."),
-          luyen(R`Ô $14$ hơn ô $9$ bao nhiêu?`, R`Hơn $5$.`, [{ expr: "14-9", expect: "5" }], "Hiệu hai ô trong cùng bảng cho phần chênh lệch."),
-        ],
-        { titleEn: "Data tables", figure: "bar" },
-      ),
-      bai("goc-vuong-3","Góc vuông và góc không vuông","Dùng ê ke để nhận biết góc vuông: đặt đỉnh góc vuông của ê ke trùng đỉnh góc cần kiểm tra, rồi so hai cạnh.",[vd("Một hình chữ nhật có bao nhiêu góc vuông?",[buoc("Dùng ê ke kiểm tra từng góc của hình chữ nhật.","Xác định thông tin cần dùng từ đề bài."),buoc("Cả bốn góc đều trùng với góc vuông của ê ke: $4\\times 1=4$ góc vuông.","Dùng kết quả bước trước để trả lời câu hỏi.")],"Đáp số: 4 góc vuông.",[{expr:"4*1",expect:"4"}])],[{...luyen("Một hình vuông có bao nhiêu góc vuông?","Đáp số: 4 góc vuông.",[{expr:"4*1",expect:"4"}],"Cả bốn góc của hình vuông đều là góc vuông: bốn lần một bằng bốn."),stars:1},{...luyen("Hai hình chữ nhật rời nhau có tất cả bao nhiêu góc vuông?","Đáp số: 8 góc vuông.",[{expr:"2*4",expect:"8"}],"Mỗi hình có bốn góc vuông."),stars:2},{...luyen("Một hình có ba góc, trong đó chỉ một góc vuông. Có bao nhiêu góc không vuông?","Đáp số: 2 góc.",[{expr:"3-1",expect:"2"}],"Lấy tổng số góc trừ số góc vuông."),stars:3}],{titleEn:"Right and non-right angles",figure:"angle"}),
-    ], "Midpoints, circles and data tables"),
-    chuong("kha-nang", "Khả năng xảy ra", [
-      bai(
-        "chan-chan",
-        "Chắc chắn, có thể và không thể",
-        R`Một việc chắc chắn xảy ra nếu lần nào cũng xảy ra. Một việc không thể xảy ra nếu không có cách nào xảy ra. Chẳng hạn, trong túi chỉ có bi đỏ thì không thể rút được bi xanh.`,
-        [vd(
-          R`Túi chỉ có $5$ viên bi đỏ. Rút một viên. Việc được bi đỏ thuộc loại nào? Việc được bi xanh thuộc loại nào?`,
-          [
-            buoc(R`Cả $5$ viên đều đỏ, nên được bi đỏ là việc chắc chắn.`, "Mọi kết quả đều là bi đỏ. Không còn kết quả khác."),
-            buoc(R`Không có bi xanh, nên được bi xanh là việc không thể.`, "Không có kết quả thuận nào thì việc không xảy ra."),
+          "titleEn": "Choosing a comparison sign",
+          "figure": undefined,
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "hoc-may-3",
+          "title": "Láng giềng nào gần hơn?",
+          "titleEn": "Which neighbour is closer?",
+          "summary": "Trên con đường thẳng, hai nhà gần nhau khi số đo khoảng cách nhỏ. Máy có thể mượn nhãn của nhà gần nhất.",
+          "dataNote": "Thử trên mô phỏng với bộ số riêng. Chọn một láng giềng rồi tăng lên ba. Màu dự đoán có đổi không?",
+          "examples": [
+            {
+              "prompt": "Hai nhà ở mét thứ 2 và 20. Từ mét thứ 8, nhà gần nhất cách bao nhiêu mét?",
+              "steps": [
+                {
+                  "claim": "Hai khoảng cách là 6 m và 12 m.",
+                  "why": "Trừ vị trí nhỏ khỏi vị trí lớn cho từng nhà."
+                },
+                {
+                  "claim": "Ta tính được (8-2) = 6.",
+                  "why": "So sánh hai khoảng cách rồi chọn số nhỏ hơn."
+                }
+              ],
+              "ket": "Kết quả là 6 mét.",
+              "checks": [
+                {
+                  "expr": "(8-2+20-8-Abs((8-2)-(20-8)))/2",
+                  "expect": "6"
+                }
+              ]
+            }
           ],
-          R`Được bi đỏ là chắc chắn. Được bi xanh là không thể.`,
-          [{ expr: "5/5", expect: "1" }, { expr: "0/5", expect: "0" }],
-        )],
-        [
-          luyen(R`Số liệu giả định. Túi có $3$ bi đỏ và $2$ bi xanh. Rút một bi đỏ là việc gì?`, R`Đó là việc có thể xảy ra.`, [{ expr: "Rational(3,5)", expect: "3/5" }], "Có bi đỏ nên việc xảy ra được, nhưng không phải viên nào cũng đỏ nên chưa chắc chắn."),
-          luyen(R`Gieo một xúc xắc cân đối. Ra một số từ $1$ đến $6$ là việc gì?`, R`Đó là việc chắc chắn.`, [{ expr: "6/6", expect: "1" }], "Cả sáu mặt đều là một số từ $1$ đến $6$. Mọi kết quả đều thuận."),
-          luyen(R`Túi chỉ có bi đỏ. Rút được bi xanh là việc gì?`, R`Đó là việc không thể xảy ra.`, [{ expr: "0/4", expect: "0" }], "Không có bi xanh nên không có kết quả thuận."),
-        ],
-        { titleEn: "Certain, possible and impossible" },
-      ),
-      bai(
-        "so-kha-nang",
-        "So sánh hai khả năng",
-        R`Khi các viên bi cùng kích thước được trộn đều trong túi, màu có nhiều viên hơn sẽ dễ được rút hơn.`,
-        [vd(
-          R`Túi có $4$ bi đỏ và $1$ bi xanh. Việc nào dễ xảy ra hơn khi rút một viên?`,
-          [
-            buoc(R`Bi đỏ nhiều hơn bi xanh: $4>1$.`, "So sánh số viên của mỗi màu trong cùng một túi."),
-            buoc(R`Vậy rút được bi đỏ dễ hơn rút được bi xanh.`, "Nhiều kết quả thuận hơn thì khả năng xảy ra lớn hơn."),
+          "drills": [
+            {
+              "prompt": "Hai nhà ở mét thứ 2 và 20. Từ mét thứ 5, nhà gần nhất cách bao nhiêu mét?",
+              "answer": "Kết quả là 3 mét.",
+              "why": "So sánh hai khoảng cách rồi chọn số nhỏ hơn. Ta tính được (5-2) = 3.",
+              "checks": [
+                {
+                  "expr": "(5-2+20-5-Abs((5-2)-(20-5)))/2",
+                  "expect": "3"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Trừ vị trí nhỏ khỏi vị trí lớn cho từng nhà."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 3
+              }
+            },
+            {
+              "prompt": "Hai nhà ở mét thứ 2 và 20. Từ mét thứ 14, nhà gần nhất cách bao nhiêu mét?",
+              "answer": "Kết quả là 6 mét.",
+              "why": "So sánh hai khoảng cách rồi chọn số nhỏ hơn. Ta tính được (20-14) = 6.",
+              "checks": [
+                {
+                  "expr": "(14-2+20-14-Abs((14-2)-(20-14)))/2",
+                  "expect": "6"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Trừ vị trí nhỏ khỏi vị trí lớn cho từng nhà."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 6
+              }
+            },
+            {
+              "prompt": "Hai nhà ở mét thứ 2 và 20. Từ mét thứ 19, nhà gần nhất cách bao nhiêu mét?",
+              "answer": "Kết quả là 1 mét.",
+              "why": "So sánh hai khoảng cách rồi chọn số nhỏ hơn. Ta tính được (20-19) = 1.",
+              "checks": [
+                {
+                  "expr": "(19-2+20-19-Abs((19-2)-(20-19)))/2",
+                  "expect": "1"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Trừ vị trí nhỏ khỏi vị trí lớn cho từng nhà."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "hoc-may-tiep-3",
+          "title": "Bao nhiêu bạn cùng chọn mèo?",
+          "titleEn": "How many neighbours vote for cats?",
+          "summary": "KNN nhìn vào những hình gần nhất. Trong bài này mỗi hình bỏ một phiếu cho mèo hoặc chó.",
+          "dataNote": "Thử trên mô phỏng với bộ số riêng. Tăng k từ 1 lên 3 rồi xem nhãn dự đoán có đổi không.",
+          "examples": [
+            {
+              "prompt": "Trong 7 hình gần nhất có 2 hình chó. Có bao nhiêu phiếu cho mèo?",
+              "steps": [
+                {
+                  "claim": "Trong bảy hình, bỏ ra hai hình chó.",
+                  "why": "Từ số hình đã chọn, bớt đi số hình chó."
+                },
+                {
+                  "claim": "Ta tính được 7-2 = 5.",
+                  "why": "Hai nhóm không trùng nhau và gộp lại vừa đủ số hình đã chọn."
+                }
+              ],
+              "ket": "Kết quả là 5 phiếu.",
+              "checks": [
+                {
+                  "expr": "7-2",
+                  "expect": "5"
+                }
+              ]
+            }
           ],
-          R`Rút được bi đỏ dễ xảy ra hơn.`,
-          [{ expr: "4-1", expect: "3" }],
-        )],
-        [
-          luyen(R`Số liệu giả định. Túi có $2$ bi đỏ và $6$ bi xanh. Màu nào dễ được rút hơn?`, R`Bi xanh dễ được rút hơn.`, [{ expr: "6-2", expect: "4" }], "Sáu lớn hơn hai, nên bi xanh có nhiều kết quả thuận hơn."),
-          luyen(R`Túi có $3$ bi đỏ và $3$ bi xanh. Hai việc rút đỏ và rút xanh có cùng khả năng không?`, R`Có, hai việc cùng khả năng.`, [{ expr: "3-3", expect: "0" }], "Hai màu có cùng số viên thì không màu nào dễ hơn."),
-          luyen(R`Túi có $1$ bi đỏ và $8$ bi xanh. Hiệu số bi xanh trừ bi đỏ bằng bao nhiêu?`, R`Hiệu bằng $7$, nên bi xanh dễ được rút hơn.`, [{ expr: "8-1", expect: "7" }], "Có tám viên bi xanh và một viên bi đỏ. Bi xanh nhiều hơn nên dễ được rút hơn nếu các viên bi có cùng kích thước và được trộn đều."),
-        ],
-        { titleEn: "Comparing two likelihoods" },
-      ),
-    ], "Likelihood"),
-    chuong("da-dang", "Ôn tập phép tính", [
-      bai("buoc-dao-ham", "Cộng các số có ba chữ số", "Cộng các số để tìm tổng. Có thể cộng theo từng hàng rồi kiểm tra kết quả.",
-        [vd("Tính $125+234$ bằng cách cộng theo từng hàng.",
-          [buoc("Cộng hàng đơn vị: $5+4=9$.", "Đọc kỹ đề bài để xác định hai số cần thực hiện phép tính."),
-           buoc("Cộng hàng chục được $2+3=5$, hàng trăm được $1+2=3$.", "Áp dụng phép tính đã học và kiểm tra lại kết quả vừa tìm được.")],
-          "Kết quả bằng $359$.", [{expr:"125+234",expect:"359"}])],
-        [luyen("Tính kết quả của phép tính $213+145$.", "Kết quả bằng $358$.", [{expr:"213+145",expect:"358"}], "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."),
-         luyen("Tính kết quả của phép tính $320+150$.", "Kết quả bằng $470$.", [{expr:"320+150",expect:"470"}], "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."),
-         luyen("Tính kết quả của phép tính $405+218$.", "Kết quả bằng $623$.", [{expr:"405+218",expect:"623"}], "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả.")],
-        {titleEn:"Adding three-digit numbers"}),
-      bai("on-tru-ba-chu", "Trừ các số có ba chữ số", "Trừ số bé khỏi số lớn để tìm hiệu. Có thể kiểm tra bằng phép cộng.",
-        [vd("Tính kết quả của phép tính $456-123$.",
-          [buoc("Xác định hai số là $456$ và $123$.", "Đọc kỹ đề bài để xác định hai số cần thực hiện phép tính."),
-           buoc("Thực hiện phép tính $456-123=333$.", "Áp dụng phép tính đã học và kiểm tra lại kết quả vừa tìm được.")],
-          "Kết quả bằng $333$.", [{expr:"456-123",expect:"333"}])],
-        [luyen("Tính kết quả của phép tính $678-245$.", "Kết quả bằng $433$.", [{expr:"678-245",expect:"433"}], "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."),
-         luyen("Tính kết quả của phép tính $900-350$.", "Kết quả bằng $550$.", [{expr:"900-350",expect:"550"}], "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."),
-         luyen("Tính kết quả của phép tính $712-208$.", "Kết quả bằng $504$.", [{expr:"712-208",expect:"504"}], "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả.")],
-        {titleEn:"Subtracting three-digit numbers"}),
-    ], "Arithmetic review"),
-    chuong("logic", "Giải toán thực hành", [
-      bai("kien-tra-dang-nhap", "Tìm tổng hai nhóm", "Cộng các số để tìm tổng. Có thể cộng theo từng hàng rồi kiểm tra kết quả.",
-        [vd("Lan có $24$ nhãn vở, Mai có $15$ nhãn vở. Hai bạn có tất cả bao nhiêu nhãn vở?",
-          [buoc("Xác định hai số là $24$ và $15$.", "Đọc kỹ đề bài để xác định hai số cần thực hiện phép tính."),
-           buoc("Thực hiện phép tính $24+15=39$.", "Áp dụng phép tính đã học và kiểm tra lại kết quả vừa tìm được.")],
-          "Hai bạn có tất cả $39$ nhãn vở.", [{expr:"24+15",expect:"39"}])],
-        [luyen("Tính kết quả của phép tính $32+18$.", "Kết quả bằng $50$.", [{expr:"32+18",expect:"50"}], "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."),
-         luyen("Tính kết quả của phép tính $45+27$.", "Kết quả bằng $72$.", [{expr:"45+27",expect:"72"}], "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."),
-         luyen("Tính kết quả của phép tính $56+34$.", "Kết quả bằng $90$.", [{expr:"56+34",expect:"90"}], "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả.")],
-        {titleEn:"Finding the total of two groups"}),
-      bai("tim-phan-con-lai", "Tìm số lượng còn lại", "Trừ số bé khỏi số lớn để tìm hiệu. Có thể kiểm tra bằng phép cộng.",
-        [vd("Một giỏ có $48$ quả cam, đã bán $16$ quả. Hỏi còn bao nhiêu quả cam?",
-          [buoc("Xác định hai số là $48$ và $16$.", "Đọc kỹ đề bài để xác định hai số cần thực hiện phép tính."),
-           buoc("Thực hiện phép tính $48-16=32$.", "Áp dụng phép tính đã học và kiểm tra lại kết quả vừa tìm được.")],
-          "Kết quả bằng $32$.", [{expr:"48-16",expect:"32"}])],
-        [luyen("Tính kết quả của phép tính $75-23$.", "Kết quả bằng $52$.", [{expr:"75-23",expect:"52"}], "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."),
-         luyen("Tính kết quả của phép tính $86-39$.", "Kết quả bằng $47$.", [{expr:"86-39",expect:"47"}], "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."),
-         luyen("Tính kết quả của phép tính $100-45$.", "Kết quả bằng $55$.", [{expr:"100-45",expect:"55"}], "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả.")],
-        {titleEn:"Finding the remaining quantity"}),
-      bai("tien-viet-3","Tiền Việt Nam","Khi mua hàng, cộng giá các món để tìm số tiền phải trả. Lấy số tiền đưa trừ số tiền phải trả để tìm tiền thừa.",[vd("Một quyển vở giá sáu nghìn đồng, một bút giá bốn nghìn đồng. Đưa hai mươi nghìn đồng thì nhận lại bao nhiêu đồng?",[buoc("Tổng tiền mua là $6000+4000=10000$ đồng.","Xác định các đại lượng và mối liên hệ giữa chúng trong đề bài."),buoc("Tiền thừa bằng $20000-10000=10000$ đồng.","Dùng quy tắc vừa học để tính đại lượng cần tìm.")],"Nhận lại $10000$ đồng.",[{expr:"20000-(6000+4000)",expect:"10000"}])],[{...luyen("Hai bút giá ba nghìn đồng mỗi chiếc. Phải trả bao nhiêu đồng?","Kết quả bằng $6000$.",[{expr:"2*3000",expect:"6000"}],"Nhân giá một chiếc bút với số chiếc cần mua."),stars:1},{...luyen("Mua vở giá bảy nghìn đồng và đưa mười nghìn đồng. Nhận lại bao nhiêu đồng?","Kết quả bằng $3000$.",[{expr:"10000-7000",expect:"3000"}],"Lấy số tiền đưa trừ giá quyển vở để tìm tiền thừa."),stars:2},{...luyen("Mua ba vở giá năm nghìn đồng mỗi quyển và một bút giá hai nghìn đồng. Phải trả bao nhiêu đồng?","Kết quả bằng $17000$.",[{expr:"3*5000+2000",expect:"17000"}],"Tính tiền ba quyển vở trước rồi cộng giá chiếc bút."),stars:3}],{titleEn:"Vietnamese money",figure:"count",whyTrue:"Khi mua hàng, cộng giá các món để tìm số tiền phải trả. Lấy số tiền đưa trừ số tiền phải trả để tìm tiền thừa.",pitfalls:"Cần đọc kỹ yêu cầu và kiểm tra đơn vị trước khi trả lời."}),
-      bai("hai-buoc-3","Bài toán giải bằng hai bước tính","Đọc đề, tìm đại lượng trung gian cần biết trước, sau đó dùng kết quả ấy để trả lời câu hỏi.",[vd("Thư viện có một trăm hai mươi quyển sách, nhận thêm ba mươi quyển rồi cho mượn bốn mươi quyển. Còn bao nhiêu quyển?",[buoc("Sau khi nhận thêm có $120+30=150$ quyển.","Xác định thông tin cần dùng từ đề bài."),buoc("Sau khi cho mượn còn $150-40=110$ quyển.","Dùng kết quả bước trước để trả lời câu hỏi.")],"Đáp số: 110 quyển sách.",[{expr:"120+30-40",expect:"110"}])],[{...luyen("Ba hộp có tám bút mỗi hộp, thêm hai bút rời. Có bao nhiêu bút?","Đáp số: 26 bút.",[{expr:"3*8+2",expect:"26"}],"Tìm số bút trong các hộp rồi cộng số bút rời."),stars:1},{...luyen("Có bốn mươi quả cam, bán mười sáu quả rồi chia đều số còn lại vào bốn túi. Mỗi túi có bao nhiêu quả?","Đáp số: 6 quả.",[{expr:"(40-16)/4",expect:"6"}],"Tìm số cam còn lại rồi chia đều vào bốn túi."),stars:2},{...luyen("Hai lớp mỗi lớp có ba mươi hai bạn. Có sáu bạn nghỉ. Bao nhiêu bạn đi học?","Đáp số: 58 bạn.",[{expr:"2*32-6",expect:"58"}],"Tìm tổng số bạn hai lớp rồi trừ số bạn nghỉ."),stars:3}],{titleEn:"Two-step word problems",figure:"word-problem"}),
-    ], "Practical arithmetic"),
-    chuong("thong-ke", "Đọc và tính với số liệu", [
-      bai("trung-vi-phat-so", "Tính tổng hai ô số liệu", "Cộng các số để tìm tổng. Có thể cộng theo từng hàng rồi kiểm tra kết quả.",
-        [vd("Bảng số liệu ghi tổ Một có $12$ cây, tổ Hai có $16$ cây. Hai tổ trồng tất cả bao nhiêu cây?",
-          [buoc("Xác định hai số là $12$ và $16$.", "Đọc kỹ đề bài để xác định hai số cần thực hiện phép tính."),
-           buoc("Thực hiện phép tính $12+16=28$.", "Áp dụng phép tính đã học và kiểm tra lại kết quả vừa tìm được.")],
-          "Hai tổ trồng tất cả $28$ cây.", [{expr:"12+16",expect:"28"}])],
-        [luyen("Tính kết quả của phép tính $21+14$.", "Kết quả bằng $35$.", [{expr:"21+14",expect:"35"}], "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."),
-         luyen("Tính kết quả của phép tính $35+25$.", "Kết quả bằng $60$.", [{expr:"35+25",expect:"60"}], "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."),
-         luyen("Tính kết quả của phép tính $42+18$.", "Kết quả bằng $60$.", [{expr:"42+18",expect:"60"}], "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả.")],
-        {titleEn:"Adding two data values"}),
-      bai("chenh-lech-so-lieu", "Tìm chênh lệch số liệu", "Trừ số bé khỏi số lớn để tìm hiệu. Có thể kiểm tra bằng phép cộng.",
-        [vd("Tính kết quả của phép tính $36-24$.",
-          [buoc("Xác định hai số là $36$ và $24$.", "Đọc kỹ đề bài để xác định hai số cần thực hiện phép tính."),
-           buoc("Thực hiện phép tính $36-24=12$.", "Áp dụng phép tính đã học và kiểm tra lại kết quả vừa tìm được.")],
-          "Kết quả bằng $12$.", [{expr:"36-24",expect:"12"}])],
-        [luyen("Tính kết quả của phép tính $45-30$.", "Kết quả bằng $15$.", [{expr:"45-30",expect:"15"}], "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."),
-         luyen("Tính kết quả của phép tính $58-32$.", "Kết quả bằng $26$.", [{expr:"58-32",expect:"26"}], "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."),
-         luyen("Tính kết quả của phép tính $70-42$.", "Kết quả bằng $28$.", [{expr:"70-42",expect:"28"}], "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả.")],
-        {titleEn:"Comparing data values"}),
-    ], "Reading and calculating with data"),
-  ],
+          "drills": [
+            {
+              "prompt": "Trong 3 hình gần nhất có 1 hình chó. Có bao nhiêu phiếu cho mèo?",
+              "answer": "Kết quả là 2 phiếu.",
+              "why": "Hai nhóm không trùng nhau và gộp lại vừa đủ số hình đã chọn. Ta tính được 3-1 = 2.",
+              "checks": [
+                {
+                  "expr": "3-1",
+                  "expect": "2"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Từ số hình đã chọn, bớt đi số hình chó."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 2
+              }
+            },
+            {
+              "prompt": "Trong 7 hình gần nhất có 4 hình chó. Có bao nhiêu phiếu cho mèo?",
+              "answer": "Kết quả là 3 phiếu.",
+              "why": "Hai nhóm không trùng nhau và gộp lại vừa đủ số hình đã chọn. Ta tính được 7-4 = 3.",
+              "checks": [
+                {
+                  "expr": "7-4",
+                  "expect": "3"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Từ số hình đã chọn, bớt đi số hình chó."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 3
+              }
+            },
+            {
+              "prompt": "Trong 9 hình gần nhất có 3 hình chó. Có bao nhiêu phiếu cho mèo?",
+              "answer": "Kết quả là 6 phiếu.",
+              "why": "Hai nhóm không trùng nhau và gộp lại vừa đủ số hình đã chọn. Ta tính được 9-3 = 6.",
+              "checks": [
+                {
+                  "expr": "9-3",
+                  "expect": "6"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Từ số hình đã chọn, bớt đi số hình chó."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 6
+              }
+            }
+          ]
+        }
+      ],
+      "titleEn": "Comparing numbers"
+    },
+    {
+      "id": "nhan-chia",
+      "title": "Nhân và chia",
+      "lessons": [
+        {
+          "id": "nhan-hai-chu",
+          "title": "Nhân số có hai chữ số",
+          "summary": "Nhân số có hai chữ số với số có một chữ số: nhân hàng đơn vị trước, có nhớ thì cộng vào hàng chục. Dấu nhân là $\\times$.",
+          "examples": [
+            {
+              "prompt": "Tính $23\\times 4$.",
+              "steps": [
+                {
+                  "claim": "Hàng đơn vị: $3\\times 4=12$, viết $2$ nhớ $1$.",
+                  "why": "Tích hàng đơn vị lớn hơn $9$ thì tách thành một chục nhớ và chữ số đơn vị."
+                },
+                {
+                  "claim": "Hàng chục: $2\\times 4+1=9$. Tích bằng $92$.",
+                  "why": "Nhớ được cộng vào tích của hàng chục. Kết quả là $92$."
+                }
+              ],
+              "ket": "Tích bằng $92$.",
+              "checks": [
+                {
+                  "expr": "23*4",
+                  "expect": "92"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Tính $12\\times 3$.",
+              "answer": "Tích bằng $36$.",
+              "checks": [
+                {
+                  "expr": "12*3",
+                  "expect": "36"
+                }
+              ],
+              "why": "Ba lần $12$ là $36$. Hàng đơn vị $2\\times 3$ chưa cần nhớ."
+            },
+            {
+              "prompt": "Tính $15\\times 4$.",
+              "answer": "Tích bằng $60$.",
+              "checks": [
+                {
+                  "expr": "15*4",
+                  "expect": "60"
+                }
+              ],
+              "why": "Bốn lần $15$ bằng $60$. Có thể tính $10\\times 4$ rồi cộng $5\\times 4$."
+            },
+            {
+              "prompt": "Tính $25\\times 4$.",
+              "answer": "Tích bằng $100$.",
+              "checks": [
+                {
+                  "expr": "25*4",
+                  "expect": "100"
+                }
+              ],
+              "why": "Bốn lần $25$ bằng một trăm."
+            }
+          ],
+          "titleEn": "Multiplying two-digit numbers",
+          "figure": "multiplication-model",
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "chia-du",
+          "title": "Chia hết và phép chia có dư",
+          "summary": "Phép chia viết bằng dấu hai chấm. Khi chia không hết, số bị chia bằng thương nhân số chia, rồi cộng số dư. Số dư nhỏ hơn số chia.",
+          "examples": [
+            {
+              "prompt": "Tính $17:5$. Tìm thương và số dư.",
+              "steps": [
+                {
+                  "claim": "Ta có $5\\times 3=15$ và $5\\times 4=20$ lớn hơn $17$.",
+                  "why": "Thương là số nguyên lớn nhất sao cho tích chưa vượt số bị chia."
+                },
+                {
+                  "claim": "Vậy thương bằng $3$ và số dư bằng $17-15=2$.",
+                  "why": "Số dư phải nhỏ hơn số chia $5$. Kiểm tra lại: $5\\times 3+2=17$."
+                }
+              ],
+              "ket": "Thương bằng $3$ và số dư bằng $2$.",
+              "checks": [
+                {
+                  "expr": "5*3+2",
+                  "expect": "17"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Tính $20:6$. Thương và số dư bằng bao nhiêu?",
+              "answer": "Thương bằng $3$ và dư $2$.",
+              "checks": [
+                {
+                  "expr": "6*3+2",
+                  "expect": "20"
+                }
+              ],
+              "why": "Sáu nhân $3$ bằng $18$, còn dư $2$. Số dư nhỏ hơn số chia."
+            },
+            {
+              "prompt": "Tính $25:4$. Số dư bằng bao nhiêu?",
+              "answer": "Thương bằng $6$ và số dư bằng $1$.",
+              "checks": [
+                {
+                  "expr": "25-4*6",
+                  "expect": "1"
+                }
+              ],
+              "why": "Bốn nhân $6$ bằng $24$. Hiệu $25-24$ là số dư."
+            },
+            {
+              "prompt": "Tính $18:5$.",
+              "answer": "Thương bằng $3$ và dư $3$, vì $5\\times 3+3=18$.",
+              "checks": [
+                {
+                  "expr": "5*3+3",
+                  "expect": "18"
+                }
+              ],
+              "why": "Số bị chia bằng thương nhân số chia, rồi cộng số dư."
+            }
+          ],
+          "titleEn": "Exact division and division with remainders",
+          "figure": undefined,
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "bieu-thuc-3",
+          "title": "Tính giá trị biểu thức",
+          "summary": "Thực hiện phép nhân và chia trước phép cộng và trừ. Nếu có dấu ngoặc thì tính trong ngoặc trước.",
+          "examples": [
+            {
+              "prompt": "Tính $24+6\\times 3$.",
+              "steps": [
+                {
+                  "claim": "Tính tích $6\\times 3=18$.",
+                  "why": "Xác định các đại lượng và mối liên hệ giữa chúng trong đề bài."
+                },
+                {
+                  "claim": "Cộng $24+18=42$.",
+                  "why": "Dùng quy tắc vừa học để tính đại lượng cần tìm."
+                }
+              ],
+              "ket": "Kết quả bằng $42$.",
+              "checks": [
+                {
+                  "expr": "24+6*3",
+                  "expect": "42"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Tính $12+4\\times 5$.",
+              "answer": "Giỏ còn $32$ quả cam.",
+              "checks": [
+                {
+                  "expr": "12+4*5",
+                  "expect": "32"
+                }
+              ],
+              "why": "Nhân bốn với năm trước rồi cộng thêm mười hai.",
+              "stars": 1
+            },
+            {
+              "prompt": "Tính $(12+4)\\times 5$.",
+              "answer": "Kết quả bằng $80$.",
+              "checks": [
+                {
+                  "expr": "(12+4)*5",
+                  "expect": "80"
+                }
+              ],
+              "why": "Tính tổng trong ngoặc trước rồi nhân với năm.",
+              "stars": 2
+            },
+            {
+              "prompt": "Có ba hộp, mỗi hộp tám bút và thêm năm bút rời. Có tất cả bao nhiêu bút?",
+              "answer": "Kết quả bằng $29$.",
+              "checks": [
+                {
+                  "expr": "3*8+5",
+                  "expect": "29"
+                }
+              ],
+              "why": "Nhân số hộp với số bút mỗi hộp rồi cộng số bút rời.",
+              "stars": 3
+            }
+          ],
+          "titleEn": "Evaluating expressions",
+          "figure": "count",
+          "topicId": undefined,
+          "whyTrue": "Thực hiện phép nhân và chia trước phép cộng và trừ. Nếu có dấu ngoặc thì tính trong ngoặc trước.",
+          "pitfalls": "Cần đọc kỹ yêu cầu và kiểm tra đơn vị trước khi trả lời.",
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "nhan-chia-100000",
+          "title": "Nhân và chia số có nhiều chữ số cho số có một chữ số",
+          "summary": "Khi nhân, tính từ hàng đơn vị sang trái và nhớ nếu cần. Khi chia, tính từ hàng cao nhất sang phải, hạ lần lượt từng chữ số.",
+          "examples": [
+            {
+              "prompt": "Tính $12345\\times 3$.",
+              "steps": [
+                {
+                  "claim": "Nhân hàng đơn vị: $5\\times3=15$, viết năm nhớ một. Nhân hàng chục: $4\\times3+1=13$, viết ba nhớ một.",
+                  "why": "Mỗi mười đơn vị đổi thành một đơn vị ở hàng bên trái."
+                },
+                {
+                  "claim": "Nhân hàng trăm: $3\\times3+1=10$, viết không nhớ một. Nhân hàng nghìn: $2\\times3+1=7$, hàng chục nghìn: $1\\times3=3$.",
+                  "why": "Ghép các chữ số từ trái sang phải để đọc kết quả."
+                }
+              ],
+              "ket": "Tích bằng $37035$.",
+              "checks": [
+                {
+                  "expr": "12345*3",
+                  "expect": "37035"
+                }
+              ]
+            },
+            {
+              "prompt": "Tính $86424:4$.",
+              "steps": [
+                {
+                  "claim": "Lấy tám chia bốn được hai. Hạ sáu, chia bốn được một, dư hai.",
+                  "why": "Bắt đầu chia từ hàng chục nghìn."
+                },
+                {
+                  "claim": "Hạ bốn được hai mươi tư, chia bốn được sáu. Hạ hai, chia bốn được không, dư hai. Hạ bốn được hai mươi tư, chia bốn được sáu.",
+                  "why": "Viết cả chữ số không ở thương để giữ đúng giá trị hàng."
+                }
+              ],
+              "ket": "Thương bằng $21606$.",
+              "checks": [
+                {
+                  "expr": "86424/4",
+                  "expect": "21606"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Tính $12034\\times2$.",
+              "answer": "Tích bằng $24068$.",
+              "checks": [
+                {
+                  "expr": "12034*2",
+                  "expect": "24068"
+                }
+              ],
+              "why": "Nhân lần lượt từng chữ số với hai, bắt đầu từ hàng đơn vị.",
+              "stars": 1
+            },
+            {
+              "prompt": "Tính $72515:5$.",
+              "answer": "Thương bằng $14503$.",
+              "checks": [
+                {
+                  "expr": "72515/5",
+                  "expect": "14503"
+                }
+              ],
+              "why": "Chia từ trái sang phải và giữ chữ số không ở hàng chục của thương.",
+              "stars": 2
+            },
+            {
+              "prompt": "Ba kho mỗi kho có $12450$ kilôgam gạo. Chia đều toàn bộ gạo cho năm điểm nhận. Mỗi điểm nhận bao nhiêu kilôgam?",
+              "answer": "Mỗi điểm nhận $7470$ kilôgam.",
+              "checks": [
+                {
+                  "expr": "3*12450/5",
+                  "expect": "7470"
+                }
+              ],
+              "why": "Tính tổng khối lượng ba kho rồi chia đều cho năm điểm nhận.",
+              "stars": 3
+            }
+          ],
+          "titleEn": "Multiplication and division to 100 000",
+          "figure": undefined,
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        }
+      ],
+      "titleEn": "Multiplication and division"
+    },
+    {
+      "id": "mot-phan",
+      "title": "Một phần mấy",
+      "lessons": [
+        {
+          "id": "phan-nho",
+          "title": "Một phần hai, một phần ba và một phần tư",
+          "summary": "Một phần hai của một số là số đó chia cho $2$. Một phần ba là chia cho $3$. Một phần tư là chia cho $4$.",
+          "examples": [
+            {
+              "prompt": "Một phần hai của $8$ quả táo là bao nhiêu quả?",
+              "steps": [
+                {
+                  "claim": "Một phần hai nghĩa là chia thành $2$ phần bằng nhau.",
+                  "why": "Chia đều nhóm táo thành hai phần."
+                },
+                {
+                  "claim": "Mỗi phần có $8:2=4$ quả.",
+                  "why": "Hai phần bằng nhau cộng lại đủ $8$ quả."
+                }
+              ],
+              "ket": "Một phần hai của $8$ quả là $4$ quả.",
+              "checks": [
+                {
+                  "expr": "8/2",
+                  "expect": "4"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Một phần ba của $12$ bằng bao nhiêu?",
+              "answer": "Kết quả bằng $4$.",
+              "checks": [
+                {
+                  "expr": "12/3",
+                  "expect": "4"
+                }
+              ],
+              "why": "Chia $12$ thành ba phần bằng nhau. Mỗi phần là $4$."
+            },
+            {
+              "prompt": "Một phần tư của $20$ bằng bao nhiêu?",
+              "answer": "Kết quả bằng $5$.",
+              "checks": [
+                {
+                  "expr": "20/4",
+                  "expect": "5"
+                }
+              ],
+              "why": "Chia $20$ cho $4$. Mỗi phần là $5$."
+            },
+            {
+              "prompt": "Một phần hai của $10$ bằng bao nhiêu?",
+              "answer": "Kết quả bằng $5$.",
+              "checks": [
+                {
+                  "expr": "10/2",
+                  "expect": "5"
+                }
+              ],
+              "why": "Chia $10$ thành hai phần bằng nhau. Mỗi phần là $5$."
+            },
+            {
+              "prompt": "Một phần năm của $30$ bằng bao nhiêu?",
+              "answer": "Kết quả bằng $6$.",
+              "checks": [
+                {
+                  "expr": "30/5",
+                  "expect": "6"
+                }
+              ],
+              "why": "Chia $30$ cho $5$. Mỗi phần là $6$."
+            }
+          ],
+          "titleEn": "One half, one third and one quarter",
+          "figure": undefined,
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "phan-lon",
+          "title": "Từ một phần năm đến một phần chín",
+          "summary": "Một phần năm của một số là số đó chia cho $5$. Cứ tiếp tục như vậy đến một phần chín, là chia cho $9$.",
+          "examples": [
+            {
+              "prompt": "Một phần năm của $20$ và một phần chín của $18$ bằng bao nhiêu?",
+              "steps": [
+                {
+                  "claim": "Một phần năm của $20$ là $20:5=4$.",
+                  "why": "Chia $20$ thành năm phần bằng nhau."
+                },
+                {
+                  "claim": "Một phần chín của $18$ là $18:9=2$.",
+                  "why": "Chia $18$ thành chín phần bằng nhau. Mỗi phần là $2$."
+                }
+              ],
+              "ket": "Hai kết quả lần lượt bằng $4$ và $2$.",
+              "checks": [
+                {
+                  "expr": "20/5",
+                  "expect": "4"
+                },
+                {
+                  "expr": "18/9",
+                  "expect": "2"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Một phần sáu của $24$ bằng bao nhiêu?",
+              "answer": "Kết quả bằng $4$.",
+              "checks": [
+                {
+                  "expr": "24/6",
+                  "expect": "4"
+                }
+              ],
+              "why": "Chia $24$ cho $6$. Mỗi phần là $4$."
+            },
+            {
+              "prompt": "Một phần tám của $16$ bằng bao nhiêu?",
+              "answer": "Kết quả bằng $2$.",
+              "checks": [
+                {
+                  "expr": "16/8",
+                  "expect": "2"
+                }
+              ],
+              "why": "Chia $16$ cho $8$. Mỗi phần là $2$."
+            },
+            {
+              "prompt": "Một phần bảy của $21$ bằng bao nhiêu?",
+              "answer": "Kết quả bằng $3$.",
+              "checks": [
+                {
+                  "expr": "21/7",
+                  "expect": "3"
+                }
+              ],
+              "why": "Chia $21$ cho $7$. Mỗi phần là $3$."
+            }
+          ],
+          "titleEn": "From one fifth to one ninth",
+          "figure": undefined,
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        }
+      ],
+      "titleEn": "Unit fractions"
+    },
+    {
+      "id": "do",
+      "title": "Đơn vị đo và chu vi",
+      "lessons": [
+        {
+          "id": "don-vi-do",
+          "title": "Đơn vị đo độ dài",
+          "summary": "Một đềximét bằng $10$ xentimét. Một mét bằng $10$ đềximét, tức $100$ xentimét. Đổi đơn vị lớn ra đơn vị nhỏ thì nhân.",
+          "examples": [
+            {
+              "prompt": "Đổi $3$ mét ra xentimét và đổi $4$ đềximét ra xentimét.",
+              "steps": [
+                {
+                  "claim": "Ba mét bằng $3\\times 100=300$ xentimét.",
+                  "why": "Mỗi mét có một trăm xentimét."
+                },
+                {
+                  "claim": "Bốn đềximét bằng $4\\times 10=40$ xentimét.",
+                  "why": "Mỗi đềximét có mười xentimét."
+                }
+              ],
+              "ket": "Ba mét bằng $300$ xentimét và bốn đềximét bằng $40$ xentimét.",
+              "checks": [
+                {
+                  "expr": "3*100",
+                  "expect": "300"
+                },
+                {
+                  "expr": "4*10",
+                  "expect": "40"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Đổi $2$ mét ra xentimét.",
+              "answer": "Bằng $200$ xentimét.",
+              "checks": [
+                {
+                  "expr": "2*100",
+                  "expect": "200"
+                }
+              ],
+              "why": "Nhân số mét với $100$ vì mỗi mét có một trăm xentimét."
+            },
+            {
+              "prompt": "Đổi $500$ xentimét ra mét bằng $500:100$.",
+              "answer": "Bằng $5$ mét.",
+              "checks": [
+                {
+                  "expr": "500/100",
+                  "expect": "5"
+                }
+              ],
+              "why": "Một mét có $100$ xentimét. Chia số xentimét cho $100$."
+            },
+            {
+              "prompt": "Đoạn $1$ mét nối với đoạn $20$ xentimét. Cả đoạn dài bao nhiêu xentimét?",
+              "answer": "Dài $120$ xentimét.",
+              "checks": [
+                {
+                  "expr": "100+20",
+                  "expect": "120"
+                }
+              ],
+              "why": "Đổi mét ra xentimét trước khi cộng."
+            }
+          ],
+          "titleEn": "Units of length",
+          "figure": "segment",
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "chu-vi-3",
+          "title": "Chu vi hình chữ nhật",
+          "summary": "Hình chữ nhật dài $a$ và rộng $b$ có chu vi $(a+b)\\times 2$. Chu vi là độ dài đi hết một vòng quanh hình.",
+          "examples": [
+            {
+              "prompt": "Hình chữ nhật dài $5$ xentimét và rộng $3$ xentimét. Chu vi bằng bao nhiêu?",
+              "steps": [
+                {
+                  "claim": "Một chiều dài và một chiều rộng cộng được $5+3=8$.",
+                  "why": "Đi nửa vòng qua một cạnh dài và một cạnh ngắn."
+                },
+                {
+                  "claim": "Chu vi bằng $8\\times 2=16$ xentimét.",
+                  "why": "Hình có hai cặp cạnh như vậy, nên nhân đôi."
+                }
+              ],
+              "ket": "Chu vi bằng $16$ xentimét.",
+              "checks": [
+                {
+                  "expr": "(5+3)*2",
+                  "expect": "16"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Hình vuông cạnh $4$ xentimét có chu vi bằng bao nhiêu?",
+              "answer": "Chu vi bằng $16$ xentimét.",
+              "checks": [
+                {
+                  "expr": "4*4",
+                  "expect": "16"
+                }
+              ],
+              "why": "Hình vuông có bốn cạnh bằng nhau. Chu vi bằng bốn lần một cạnh."
+            },
+            {
+              "prompt": "Hình chữ nhật dài $9$ xentimét và rộng $2$ xentimét có diện tích bằng bao nhiêu?",
+              "answer": "Diện tích bằng $18$ xentimét vuông.",
+              "checks": [
+                {
+                  "expr": "9*2",
+                  "expect": "18"
+                }
+              ],
+              "why": "Diện tích là số ô vuông phủ kín hình, tính bằng dài nhân rộng."
+            },
+            {
+              "prompt": "Hình chữ nhật dài $6$ và rộng $1$ có chu vi bằng bao nhiêu?",
+              "answer": "Chu vi bằng $14$.",
+              "checks": [
+                {
+                  "expr": "(6+1)*2",
+                  "expect": "14"
+                }
+              ],
+              "why": "Cộng dài với rộng được $7$, rồi nhân $2$."
+            }
+          ],
+          "titleEn": "Perimeter of a rectangle",
+          "figure": "rect",
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "dien-tich-3",
+          "title": "Diện tích hình chữ nhật và hình vuông",
+          "summary": "Diện tích cho biết phần mặt hình chiếm chỗ. Hình chữ nhật có diện tích bằng chiều dài nhân chiều rộng khi cùng đơn vị đo.",
+          "examples": [
+            {
+              "prompt": "Hình chữ nhật dài sáu xentimét, rộng bốn xentimét. Tính diện tích.",
+              "steps": [
+                {
+                  "claim": "Mỗi hàng có sáu ô vuông cạnh một xentimét.",
+                  "why": "Xác định các đại lượng và mối liên hệ giữa chúng trong đề bài."
+                },
+                {
+                  "claim": "Có bốn hàng nên tính $6\\times4=24$.",
+                  "why": "Dùng quy tắc vừa học để tính đại lượng cần tìm."
+                }
+              ],
+              "ket": "Diện tích bằng $24$ xentimét vuông.",
+              "checks": [
+                {
+                  "expr": "6*4",
+                  "expect": "24"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Hình vuông cạnh năm xentimét có diện tích bao nhiêu xentimét vuông?",
+              "answer": "Kết quả bằng $25$.",
+              "checks": [
+                {
+                  "expr": "5*5",
+                  "expect": "25"
+                }
+              ],
+              "why": "Hình vuông có chiều dài và chiều rộng đều bằng năm xentimét.",
+              "stars": 1
+            },
+            {
+              "prompt": "Hình chữ nhật dài tám xentimét, rộng ba xentimét có diện tích bao nhiêu xentimét vuông?",
+              "answer": "Kết quả bằng $24$.",
+              "checks": [
+                {
+                  "expr": "8*3",
+                  "expect": "24"
+                }
+              ],
+              "why": "Nhân chiều dài với chiều rộng để đếm số ô vuông.",
+              "stars": 2
+            },
+            {
+              "prompt": "Hai hình vuông cạnh ba xentimét không chồng lên nhau. Tổng diện tích bằng bao nhiêu xentimét vuông?",
+              "answer": "Kết quả bằng $18$.",
+              "checks": [
+                {
+                  "expr": "2*3*3",
+                  "expect": "18"
+                }
+              ],
+              "why": "Tính diện tích một hình vuông rồi nhân đôi kết quả.",
+              "stars": 3
+            }
+          ],
+          "titleEn": "Area of rectangles and squares",
+          "figure": "area-model",
+          "topicId": undefined,
+          "whyTrue": "Diện tích cho biết phần mặt hình chiếm chỗ. Hình chữ nhật có diện tích bằng chiều dài nhân chiều rộng khi cùng đơn vị đo.",
+          "pitfalls": "Cần đọc kỹ yêu cầu và kiểm tra đơn vị trước khi trả lời.",
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "thoi-gian-3",
+          "title": "Đọc giờ và tính thời gian",
+          "summary": "Một giờ có sáu mươi phút. Có thể đếm số phút từ thời điểm bắt đầu đến thời điểm kết thúc.",
+          "examples": [
+            {
+              "prompt": "Buổi đọc sách bắt đầu lúc tám giờ mười phút và kết thúc lúc tám giờ bốn mươi phút. Buổi đọc kéo dài bao nhiêu phút?",
+              "steps": [
+                {
+                  "claim": "Hai thời điểm cùng nằm trong giờ thứ tám.",
+                  "why": "Xác định các đại lượng và mối liên hệ giữa chúng trong đề bài."
+                },
+                {
+                  "claim": "Lấy số phút cuối trừ số phút đầu: $40-10=30$.",
+                  "why": "Dùng quy tắc vừa học để tính đại lượng cần tìm."
+                }
+              ],
+              "ket": "Buổi đọc kéo dài $30$ phút.",
+              "checks": [
+                {
+                  "expr": "40-10",
+                  "expect": "30"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Hai giờ bằng bao nhiêu phút?",
+              "answer": "Kết quả bằng $120$.",
+              "checks": [
+                {
+                  "expr": "2*60",
+                  "expect": "120"
+                }
+              ],
+              "why": "Mỗi giờ có sáu mươi phút nên nhân hai với sáu mươi.",
+              "stars": 1
+            },
+            {
+              "prompt": "Từ chín giờ mười lăm đến chín giờ bốn mươi lăm là bao nhiêu phút?",
+              "answer": "Kết quả bằng $30$.",
+              "checks": [
+                {
+                  "expr": "45-15",
+                  "expect": "30"
+                }
+              ],
+              "why": "Hai thời điểm cùng giờ nên lấy số phút sau trừ số phút trước.",
+              "stars": 2
+            },
+            {
+              "prompt": "Một tiết học kéo dài ba mươi lăm phút và nghỉ mười phút. Tổng thời gian bằng bao nhiêu phút?",
+              "answer": "Kết quả bằng $45$.",
+              "checks": [
+                {
+                  "expr": "35+10",
+                  "expect": "45"
+                }
+              ],
+              "why": "Cộng thời gian học với thời gian nghỉ để tìm tổng số phút.",
+              "stars": 3
+            }
+          ],
+          "titleEn": "Reading clocks and elapsed time",
+          "figure": "clock",
+          "topicId": undefined,
+          "whyTrue": "Một giờ có sáu mươi phút. Có thể đếm số phút từ thời điểm bắt đầu đến thời điểm kết thúc.",
+          "pitfalls": "Cần đọc kỹ yêu cầu và kiểm tra đơn vị trước khi trả lời.",
+          "dataNote": undefined,
+          "widget": undefined
+        }
+      ],
+      "titleEn": "Units of measurement and perimeter"
+    },
+    {
+      "id": "dai-luong-3",
+      "title": "Khối lượng và dung tích",
+      "lessons": [
+        {
+          "id": "khoi-luong-3",
+          "title": "Gam và kilôgam",
+          "summary": "Một kilôgam bằng một nghìn gam. Đổi về cùng đơn vị trước khi cộng hoặc trừ.",
+          "examples": [
+            {
+              "prompt": "Một túi gạo nặng hai kilôgam và một túi nặng năm trăm gam. Cả hai nặng bao nhiêu gam?",
+              "steps": [
+                {
+                  "claim": "Đổi hai kilôgam thành $2000$ gam.",
+                  "why": "Xác định thông tin cần dùng từ đề bài."
+                },
+                {
+                  "claim": "Cộng $2000+500=2500$ gam.",
+                  "why": "Dùng kết quả bước trước để trả lời câu hỏi."
+                }
+              ],
+              "ket": "Đáp số: 2500 gam.",
+              "checks": [
+                {
+                  "expr": "2000+500",
+                  "expect": "2500"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Ba kilôgam bằng bao nhiêu gam?",
+              "answer": "Đáp số: 3000 gam.",
+              "checks": [
+                {
+                  "expr": "3*1000",
+                  "expect": "3000"
+                }
+              ],
+              "why": "Mỗi kilôgam bằng một nghìn gam.",
+              "stars": 1
+            },
+            {
+              "prompt": "Một túi nặng tám trăm gam, lấy ra hai trăm gam. Còn bao nhiêu gam?",
+              "answer": "Đáp số: 600 gam.",
+              "checks": [
+                {
+                  "expr": "800-200",
+                  "expect": "600"
+                }
+              ],
+              "why": "Lấy khối lượng ban đầu trừ khối lượng đã lấy.",
+              "stars": 2
+            },
+            {
+              "prompt": "Hai túi mỗi túi nặng năm trăm gam. Tổng khối lượng bằng bao nhiêu kilôgam?",
+              "answer": "Đáp số: 1 kilôgam.",
+              "checks": [
+                {
+                  "expr": "2*500/1000",
+                  "expect": "1"
+                }
+              ],
+              "why": "Hai túi nặng một nghìn gam, bằng một kilôgam.",
+              "stars": 3
+            }
+          ],
+          "titleEn": "Grams and kilograms",
+          "figure": "count",
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "dung-tich-3",
+          "title": "Lít và mililít",
+          "summary": "Một lít bằng một nghìn mililít. Đổi về cùng đơn vị trước khi tính.",
+          "examples": [
+            {
+              "prompt": "Một bình có một lít nước, rót ra hai trăm mililít. Còn bao nhiêu mililít?",
+              "steps": [
+                {
+                  "claim": "Đổi một lít thành $1000$ mililít.",
+                  "why": "Một lít gồm một nghìn mililít."
+                },
+                {
+                  "claim": "Tính $1000-200=800$ mililít.",
+                  "why": "Lấy lượng nước ban đầu trừ lượng đã rót."
+                }
+              ],
+              "ket": "Còn $800$ mililít.",
+              "checks": [
+                {
+                  "expr": "1000-200",
+                  "expect": "800"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Hai lít bằng bao nhiêu mililít?",
+              "answer": "Bằng $2000$ mililít.",
+              "checks": [
+                {
+                  "expr": "2*1000",
+                  "expect": "2000"
+                }
+              ],
+              "why": "Mỗi lít bằng một nghìn mililít."
+            },
+            {
+              "prompt": "Hai cốc chứa lần lượt hai trăm và ba trăm mililít. Tổng là bao nhiêu mililít?",
+              "answer": "Bằng $500$ mililít.",
+              "checks": [
+                {
+                  "expr": "200+300",
+                  "expect": "500"
+                }
+              ],
+              "why": "Cộng hai lượng nước cùng đơn vị."
+            },
+            {
+              "prompt": "Có một lít nước chia đều vào bốn cốc. Mỗi cốc có bao nhiêu mililít?",
+              "answer": "Mỗi cốc có $250$ mililít.",
+              "checks": [
+                {
+                  "expr": "1000/4",
+                  "expect": "250"
+                }
+              ],
+              "why": "Đổi một lít thành một nghìn mililít rồi chia đều cho bốn."
+            }
+          ],
+          "titleEn": "Litres and millilitres",
+          "figure": undefined,
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        }
+      ],
+      "titleEn": "Mass and capacity"
+    },
+    {
+      "id": "hinh-3",
+      "title": "Trung điểm, hình tròn và bảng số liệu",
+      "lessons": [
+        {
+          "id": "trung-diem",
+          "title": "Trung điểm của đoạn thẳng",
+          "summary": "Trung điểm chia đoạn thẳng thành hai đoạn bằng nhau. Nếu cả đoạn dài $d$ thì mỗi đoạn nhỏ dài $d:2$.",
+          "examples": [
+            {
+              "prompt": "Đoạn $AB$ dài $8$ xentimét. Trung điểm $M$ cách $A$ bao nhiêu xentimét?",
+              "steps": [
+                {
+                  "claim": "Trung điểm nằm chính giữa $A$ và $B$.",
+                  "why": "Hai đoạn $AM$ và $MB$ bằng nhau."
+                },
+                {
+                  "claim": "Độ dài $AM$ bằng $8:2=4$ xentimét.",
+                  "why": "Chia độ dài cả đoạn cho $2$."
+                }
+              ],
+              "ket": "Điểm $M$ cách $A$ đúng $4$ xentimét.",
+              "checks": [
+                {
+                  "expr": "8/2",
+                  "expect": "4"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Đoạn dài $12$ xentimét. Trung điểm chia mỗi phần dài bao nhiêu?",
+              "answer": "Mỗi phần dài $6$ xentimét.",
+              "checks": [
+                {
+                  "expr": "12/2",
+                  "expect": "6"
+                }
+              ],
+              "why": "Hai phần bằng nhau. Chia độ dài cả đoạn cho $2$."
+            },
+            {
+              "prompt": "Mỗi đoạn từ đầu mút đến trung điểm dài $5$ xentimét. Cả đoạn dài bao nhiêu?",
+              "answer": "Cả đoạn dài $10$ xentimét.",
+              "checks": [
+                {
+                  "expr": "5*2",
+                  "expect": "10"
+                }
+              ],
+              "why": "Hai phần bằng nhau cộng lại thành cả đoạn."
+            },
+            {
+              "prompt": "Đoạn $10$ xentimét, trung điểm $M$. Đoạn còn lại sau $AM$ dài bao nhiêu?",
+              "answer": "Dài $5$ xentimét.",
+              "checks": [
+                {
+                  "expr": "10-5",
+                  "expect": "5"
+                }
+              ],
+              "why": "Đoạn còn lại bằng nửa kia, cũng là cả đoạn trừ một nửa."
+            }
+          ],
+          "titleEn": "The midpoint of a line segment",
+          "figure": "segment",
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "hinh-tron-3",
+          "title": "Hình tròn: tâm và bán kính",
+          "summary": "Hình tròn có một tâm. Bán kính là đoạn từ tâm đến một điểm trên đường cong. Đường kính đi qua tâm và dài gấp đôi bán kính.",
+          "examples": [
+            {
+              "prompt": "Hình tròn có bán kính $5$ xentimét. Đường kính dài bao nhiêu?",
+              "steps": [
+                {
+                  "claim": "Đường kính gồm hai bán kính nối tiếp.",
+                  "why": "Đường kính đi qua tâm và chạm đường cong ở hai đầu."
+                },
+                {
+                  "claim": "Đường kính bằng $5\\times 2=10$ xentimét.",
+                  "why": "Gấp đôi bán kính. Không dùng số $3{,}14$ ở bài nhận biết này."
+                }
+              ],
+              "ket": "Đường kính dài $10$ xentimét.",
+              "checks": [
+                {
+                  "expr": "5*2",
+                  "expect": "10"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Đường kính $14$ xentimét. Bán kính bằng bao nhiêu?",
+              "answer": "Bán kính bằng $7$ xentimét.",
+              "checks": [
+                {
+                  "expr": "14/2",
+                  "expect": "7"
+                }
+              ],
+              "why": "Bán kính là một nửa đường kính."
+            },
+            {
+              "prompt": "Bán kính $6$ xentimét. Đường kính bằng bao nhiêu?",
+              "answer": "Đường kính bằng $12$ xentimét.",
+              "checks": [
+                {
+                  "expr": "6*2",
+                  "expect": "12"
+                }
+              ],
+              "why": "Đường kính gấp đôi bán kính."
+            },
+            {
+              "prompt": "Đường kính dài $8$ xentimét. Bán kính của hình tròn đó bằng bao nhiêu?",
+              "answer": "Bán kính bằng $4$ xentimét.",
+              "checks": [
+                {
+                  "expr": "8/2",
+                  "expect": "4"
+                }
+              ],
+              "why": "Bán kính là nửa đường kính. Phép $8:2$ cho độ dài bán kính."
+            }
+          ],
+          "titleEn": "Circles: centre and radius",
+          "figure": "circle",
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "bang-so-lieu",
+          "title": "Bảng số liệu",
+          "summary": "Bảng số liệu xếp số theo hàng và cột. Muốn tìm tổng số lượng của các nhóm không trùng nhau và cùng đơn vị thì cộng các số tương ứng. Ô lớn nhất là số lớn nhất trong bảng.",
+          "examples": [
+            {
+              "prompt": "Ba lớp có $20$, $25$ và $30$ bạn. Cả ba lớp có bao nhiêu bạn, và lớp nào đông nhất?",
+              "steps": [
+                {
+                  "claim": "Tổng bằng $20+25+30=75$ bạn.",
+                  "why": "Cộng đủ ba ô của bảng. Không bỏ một lớp nào."
+                },
+                {
+                  "claim": "Số lớn nhất là $30$, nên lớp thứ ba đông nhất.",
+                  "why": "So sánh ba số trong cùng một cột số bạn."
+                }
+              ],
+              "ket": "Cả ba lớp có $75$ bạn và lớp đông nhất có $30$ bạn.",
+              "checks": [
+                {
+                  "expr": "20+25+30",
+                  "expect": "75"
+                },
+                {
+                  "expr": "Max(20,25,30)",
+                  "expect": "30"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Bảng ghi $4$, $7$ và $9$. Tổng bằng bao nhiêu?",
+              "answer": "Tổng bằng $20$.",
+              "checks": [
+                {
+                  "expr": "4+7+9",
+                  "expect": "20"
+                }
+              ],
+              "why": "Cộng lần lượt các ô của bảng."
+            },
+            {
+              "prompt": "Trong các số $12$, $8$ và $15$, số lớn nhất là số nào?",
+              "answer": "Số lớn nhất là $15$.",
+              "checks": [
+                {
+                  "expr": "Max(12,8,15)",
+                  "expect": "15"
+                }
+              ],
+              "why": "Ô có số lớn nhất là ô nổi bật của bảng khi hỏi giá trị cao nhất."
+            },
+            {
+              "prompt": "Ô $14$ hơn ô $9$ bao nhiêu?",
+              "answer": "Hơn $5$.",
+              "checks": [
+                {
+                  "expr": "14-9",
+                  "expect": "5"
+                }
+              ],
+              "why": "Hiệu hai ô trong cùng bảng cho phần chênh lệch."
+            }
+          ],
+          "titleEn": "Data tables",
+          "figure": "bar",
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "goc-vuong-3",
+          "title": "Góc vuông và góc không vuông",
+          "summary": "Dùng ê ke để nhận biết góc vuông: đặt đỉnh góc vuông của ê ke trùng đỉnh góc cần kiểm tra, rồi so hai cạnh.",
+          "examples": [
+            {
+              "prompt": "Một hình chữ nhật có bao nhiêu góc vuông?",
+              "steps": [
+                {
+                  "claim": "Dùng ê ke kiểm tra từng góc của hình chữ nhật.",
+                  "why": "Xác định thông tin cần dùng từ đề bài."
+                },
+                {
+                  "claim": "Cả bốn góc đều trùng với góc vuông của ê ke: $4\\times 1=4$ góc vuông.",
+                  "why": "Dùng kết quả bước trước để trả lời câu hỏi."
+                }
+              ],
+              "ket": "Đáp số: 4 góc vuông.",
+              "checks": [
+                {
+                  "expr": "4*1",
+                  "expect": "4"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Một hình vuông có bao nhiêu góc vuông?",
+              "answer": "Đáp số: 4 góc vuông.",
+              "checks": [
+                {
+                  "expr": "4*1",
+                  "expect": "4"
+                }
+              ],
+              "why": "Cả bốn góc của hình vuông đều là góc vuông: bốn lần một bằng bốn.",
+              "stars": 1
+            },
+            {
+              "prompt": "Hai hình chữ nhật rời nhau có tất cả bao nhiêu góc vuông?",
+              "answer": "Đáp số: 8 góc vuông.",
+              "checks": [
+                {
+                  "expr": "2*4",
+                  "expect": "8"
+                }
+              ],
+              "why": "Mỗi hình có bốn góc vuông.",
+              "stars": 2
+            },
+            {
+              "prompt": "Một hình có ba góc, trong đó chỉ một góc vuông. Có bao nhiêu góc không vuông?",
+              "answer": "Đáp số: 2 góc.",
+              "checks": [
+                {
+                  "expr": "3-1",
+                  "expect": "2"
+                }
+              ],
+              "why": "Lấy tổng số góc trừ số góc vuông.",
+              "stars": 3
+            }
+          ],
+          "titleEn": "Right and non-right angles",
+          "figure": "angle",
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        }
+      ],
+      "titleEn": "Midpoints, circles and data tables"
+    },
+    {
+      "id": "kha-nang",
+      "title": "Khả năng xảy ra",
+      "lessons": [
+        {
+          "id": "chan-chan",
+          "title": "Chắc chắn, có thể và không thể",
+          "summary": "Một việc chắc chắn xảy ra nếu lần nào cũng xảy ra. Một việc không thể xảy ra nếu không có cách nào xảy ra. Chẳng hạn, trong túi chỉ có bi đỏ thì không thể rút được bi xanh.",
+          "examples": [
+            {
+              "prompt": "Túi chỉ có $5$ viên bi đỏ. Rút một viên. Việc được bi đỏ thuộc loại nào? Việc được bi xanh thuộc loại nào?",
+              "steps": [
+                {
+                  "claim": "Cả $5$ viên đều đỏ, nên được bi đỏ là việc chắc chắn.",
+                  "why": "Mọi kết quả đều là bi đỏ. Không còn kết quả khác."
+                },
+                {
+                  "claim": "Không có bi xanh, nên được bi xanh là việc không thể.",
+                  "why": "Không có kết quả thuận nào thì việc không xảy ra."
+                }
+              ],
+              "ket": "Được bi đỏ là chắc chắn. Được bi xanh là không thể.",
+              "checks": [
+                {
+                  "expr": "5/5",
+                  "expect": "1"
+                },
+                {
+                  "expr": "0/5",
+                  "expect": "0"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Số liệu giả định. Túi có $3$ bi đỏ và $2$ bi xanh. Rút một bi đỏ là việc gì?",
+              "answer": "Đó là việc có thể xảy ra.",
+              "checks": [
+                {
+                  "expr": "Rational(3,5)",
+                  "expect": "3/5"
+                }
+              ],
+              "why": "Có bi đỏ nên việc xảy ra được, nhưng không phải viên nào cũng đỏ nên chưa chắc chắn."
+            },
+            {
+              "prompt": "Gieo một xúc xắc cân đối. Ra một số từ $1$ đến $6$ là việc gì?",
+              "answer": "Đó là việc chắc chắn.",
+              "checks": [
+                {
+                  "expr": "6/6",
+                  "expect": "1"
+                }
+              ],
+              "why": "Cả sáu mặt đều là một số từ $1$ đến $6$. Mọi kết quả đều thuận."
+            },
+            {
+              "prompt": "Túi chỉ có bi đỏ. Rút được bi xanh là việc gì?",
+              "answer": "Đó là việc không thể xảy ra.",
+              "checks": [
+                {
+                  "expr": "0/4",
+                  "expect": "0"
+                }
+              ],
+              "why": "Không có bi xanh nên không có kết quả thuận."
+            }
+          ],
+          "titleEn": "Certain, possible and impossible",
+          "figure": undefined,
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "so-kha-nang",
+          "title": "So sánh hai khả năng",
+          "summary": "Khi các viên bi cùng kích thước được trộn đều trong túi, màu có nhiều viên hơn sẽ dễ được rút hơn.",
+          "examples": [
+            {
+              "prompt": "Túi có $4$ bi đỏ và $1$ bi xanh. Việc nào dễ xảy ra hơn khi rút một viên?",
+              "steps": [
+                {
+                  "claim": "Bi đỏ nhiều hơn bi xanh: $4>1$.",
+                  "why": "So sánh số viên của mỗi màu trong cùng một túi."
+                },
+                {
+                  "claim": "Vậy rút được bi đỏ dễ hơn rút được bi xanh.",
+                  "why": "Nhiều kết quả thuận hơn thì khả năng xảy ra lớn hơn."
+                }
+              ],
+              "ket": "Rút được bi đỏ dễ xảy ra hơn.",
+              "checks": [
+                {
+                  "expr": "4-1",
+                  "expect": "3"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Số liệu giả định. Túi có $2$ bi đỏ và $6$ bi xanh. Màu nào dễ được rút hơn?",
+              "answer": "Bi xanh dễ được rút hơn.",
+              "checks": [
+                {
+                  "expr": "6-2",
+                  "expect": "4"
+                }
+              ],
+              "why": "Sáu lớn hơn hai, nên bi xanh có nhiều kết quả thuận hơn."
+            },
+            {
+              "prompt": "Túi có $3$ bi đỏ và $3$ bi xanh. Hai việc rút đỏ và rút xanh có cùng khả năng không?",
+              "answer": "Có, hai việc cùng khả năng.",
+              "checks": [
+                {
+                  "expr": "3-3",
+                  "expect": "0"
+                }
+              ],
+              "why": "Hai màu có cùng số viên thì không màu nào dễ hơn."
+            },
+            {
+              "prompt": "Túi có $1$ bi đỏ và $8$ bi xanh. Hiệu số bi xanh trừ bi đỏ bằng bao nhiêu?",
+              "answer": "Hiệu bằng $7$, nên bi xanh dễ được rút hơn.",
+              "checks": [
+                {
+                  "expr": "8-1",
+                  "expect": "7"
+                }
+              ],
+              "why": "Hiệu dương cho biết số bi của màu đứng trước dấu trừ nhiều hơn số bi của màu đứng sau."
+            }
+          ],
+          "titleEn": "Comparing two likelihoods",
+          "figure": undefined,
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        }
+      ],
+      "titleEn": "Likelihood"
+    },
+    {
+      "id": "da-dang",
+      "title": "Ôn tập phép tính",
+      "lessons": [
+        {
+          "id": "buoc-dao-ham",
+          "title": "Cộng các số có ba chữ số",
+          "summary": "Cộng các số để tìm tổng. Có thể cộng theo từng hàng rồi kiểm tra kết quả.",
+          "examples": [
+            {
+              "prompt": "Tính $125+234$ bằng cách cộng theo từng hàng.",
+              "steps": [
+                {
+                  "claim": "Cộng hàng đơn vị: $5+4=9$.",
+                  "why": "Đọc kỹ đề bài để xác định hai số cần thực hiện phép tính."
+                },
+                {
+                  "claim": "Cộng hàng chục được $2+3=5$, hàng trăm được $1+2=3$.",
+                  "why": "Áp dụng phép tính đã học và kiểm tra lại kết quả vừa tìm được."
+                }
+              ],
+              "ket": "Kết quả bằng $359$.",
+              "checks": [
+                {
+                  "expr": "125+234",
+                  "expect": "359"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Tính kết quả của phép tính $213+145$.",
+              "answer": "Kết quả bằng $358$.",
+              "checks": [
+                {
+                  "expr": "213+145",
+                  "expect": "358"
+                }
+              ],
+              "why": "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."
+            },
+            {
+              "prompt": "Tính kết quả của phép tính $320+150$.",
+              "answer": "Kết quả bằng $470$.",
+              "checks": [
+                {
+                  "expr": "320+150",
+                  "expect": "470"
+                }
+              ],
+              "why": "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."
+            },
+            {
+              "prompt": "Tính kết quả của phép tính $405+218$.",
+              "answer": "Kết quả bằng $623$.",
+              "checks": [
+                {
+                  "expr": "405+218",
+                  "expect": "623"
+                }
+              ],
+              "why": "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."
+            }
+          ],
+          "titleEn": "Adding three-digit numbers",
+          "figure": undefined,
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "on-tru-ba-chu",
+          "title": "Trừ các số có ba chữ số",
+          "summary": "Trừ số bé khỏi số lớn để tìm hiệu. Có thể kiểm tra bằng phép cộng.",
+          "examples": [
+            {
+              "prompt": "Tính kết quả của phép tính $456-123$.",
+              "steps": [
+                {
+                  "claim": "Xác định hai số là $456$ và $123$.",
+                  "why": "Đọc kỹ đề bài để xác định hai số cần thực hiện phép tính."
+                },
+                {
+                  "claim": "Thực hiện phép tính $456-123=333$.",
+                  "why": "Áp dụng phép tính đã học và kiểm tra lại kết quả vừa tìm được."
+                }
+              ],
+              "ket": "Kết quả bằng $333$.",
+              "checks": [
+                {
+                  "expr": "456-123",
+                  "expect": "333"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Tính kết quả của phép tính $678-245$.",
+              "answer": "Kết quả bằng $433$.",
+              "checks": [
+                {
+                  "expr": "678-245",
+                  "expect": "433"
+                }
+              ],
+              "why": "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."
+            },
+            {
+              "prompt": "Tính kết quả của phép tính $900-350$.",
+              "answer": "Kết quả bằng $550$.",
+              "checks": [
+                {
+                  "expr": "900-350",
+                  "expect": "550"
+                }
+              ],
+              "why": "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."
+            },
+            {
+              "prompt": "Tính kết quả của phép tính $712-208$.",
+              "answer": "Kết quả bằng $504$.",
+              "checks": [
+                {
+                  "expr": "712-208",
+                  "expect": "504"
+                }
+              ],
+              "why": "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."
+            }
+          ],
+          "titleEn": "Subtracting three-digit numbers",
+          "figure": undefined,
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        }
+      ],
+      "titleEn": "Arithmetic review"
+    },
+    {
+      "id": "logic",
+      "title": "Giải toán thực hành",
+      "lessons": [
+        {
+          "id": "so-sanh-hieu",
+          "title": "Tìm phần chênh lệch",
+          "summary": "Khi tìm phần còn lại hoặc phần chênh lệch, lấy số ban đầu hoặc số lớn trừ số đã bớt hoặc số bé. Kiểm tra bằng phép cộng.",
+          "examples": [
+            {
+              "prompt": "Tính kết quả của phép tính $80-35$.",
+              "steps": [
+                {
+                  "claim": "Đổi một chục của $80$ thành mười đơn vị, còn bảy chục.",
+                  "why": "Cần đổi một chục vì không thể lấy năm đơn vị từ không đơn vị."
+                },
+                {
+                  "claim": "Trừ hàng đơn vị được $10-5=5$, hàng chục được $7-3=4$.",
+                  "why": "Ghép bốn chục và năm đơn vị được $45$. Kiểm tra bằng phép cộng $45+35=80$."
+                }
+              ],
+              "ket": "Kết quả bằng $45$.",
+              "checks": [
+                {
+                  "expr": "80-35",
+                  "expect": "45"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Tính kết quả của phép tính $92-41$.",
+              "answer": "Kết quả bằng $51$.",
+              "checks": [
+                {
+                  "expr": "92-41",
+                  "expect": "51"
+                }
+              ],
+              "why": "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."
+            },
+            {
+              "prompt": "Tính kết quả của phép tính $125-100$.",
+              "answer": "Kết quả bằng $25$.",
+              "checks": [
+                {
+                  "expr": "125-100",
+                  "expect": "25"
+                }
+              ],
+              "why": "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."
+            },
+            {
+              "prompt": "Tính kết quả của phép tính $300-120$.",
+              "answer": "Kết quả bằng $180$.",
+              "checks": [
+                {
+                  "expr": "300-120",
+                  "expect": "180"
+                }
+              ],
+              "why": "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."
+            }
+          ],
+          "titleEn": "Finding differences",
+          "figure": undefined,
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "tim-phan-con-lai",
+          "title": "Tìm số lượng còn lại",
+          "summary": "Trừ số bé khỏi số lớn để tìm hiệu. Có thể kiểm tra bằng phép cộng.",
+          "examples": [
+            {
+              "prompt": "Một giỏ có $48$ quả cam, đã bán $16$ quả. Hỏi còn bao nhiêu quả cam?",
+              "steps": [
+                {
+                  "claim": "Xác định hai số là $48$ và $16$.",
+                  "why": "Đọc kỹ đề bài để xác định hai số cần thực hiện phép tính."
+                },
+                {
+                  "claim": "Thực hiện phép tính $48-16=32$.",
+                  "why": "Áp dụng phép tính đã học và kiểm tra lại kết quả vừa tìm được."
+                }
+              ],
+              "ket": "Kết quả bằng $32$.",
+              "checks": [
+                {
+                  "expr": "48-16",
+                  "expect": "32"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Tính kết quả của phép tính $75-23$.",
+              "answer": "Kết quả bằng $52$.",
+              "checks": [
+                {
+                  "expr": "75-23",
+                  "expect": "52"
+                }
+              ],
+              "why": "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."
+            },
+            {
+              "prompt": "Tính kết quả của phép tính $86-39$.",
+              "answer": "Kết quả bằng $47$.",
+              "checks": [
+                {
+                  "expr": "86-39",
+                  "expect": "47"
+                }
+              ],
+              "why": "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."
+            },
+            {
+              "prompt": "Tính kết quả của phép tính $100-45$.",
+              "answer": "Kết quả bằng $55$.",
+              "checks": [
+                {
+                  "expr": "100-45",
+                  "expect": "55"
+                }
+              ],
+              "why": "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."
+            }
+          ],
+          "titleEn": "Finding the remaining quantity",
+          "figure": undefined,
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "tien-viet-3",
+          "title": "Tiền Việt Nam",
+          "summary": "Khi mua hàng, cộng giá các món để tìm số tiền phải trả. Lấy số tiền đưa trừ số tiền phải trả để tìm tiền thừa.",
+          "examples": [
+            {
+              "prompt": "Một quyển vở giá sáu nghìn đồng, một bút giá bốn nghìn đồng. Đưa hai mươi nghìn đồng thì nhận lại bao nhiêu đồng?",
+              "steps": [
+                {
+                  "claim": "Tổng tiền mua là $6000+4000=10000$ đồng.",
+                  "why": "Xác định các đại lượng và mối liên hệ giữa chúng trong đề bài."
+                },
+                {
+                  "claim": "Tiền thừa bằng $20000-10000=10000$ đồng.",
+                  "why": "Dùng quy tắc vừa học để tính đại lượng cần tìm."
+                }
+              ],
+              "ket": "Nhận lại $10000$ đồng.",
+              "checks": [
+                {
+                  "expr": "20000-(6000+4000)",
+                  "expect": "10000"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Hai bút giá ba nghìn đồng mỗi chiếc. Phải trả bao nhiêu đồng?",
+              "answer": "Kết quả bằng $6000$.",
+              "checks": [
+                {
+                  "expr": "2*3000",
+                  "expect": "6000"
+                }
+              ],
+              "why": "Nhân giá một chiếc bút với số chiếc cần mua.",
+              "stars": 1
+            },
+            {
+              "prompt": "Mua vở giá bảy nghìn đồng và đưa mười nghìn đồng. Nhận lại bao nhiêu đồng?",
+              "answer": "Kết quả bằng $3000$.",
+              "checks": [
+                {
+                  "expr": "10000-7000",
+                  "expect": "3000"
+                }
+              ],
+              "why": "Lấy số tiền đưa trừ giá quyển vở để tìm tiền thừa.",
+              "stars": 2
+            },
+            {
+              "prompt": "Mua ba vở giá năm nghìn đồng mỗi quyển và một bút giá hai nghìn đồng. Phải trả bao nhiêu đồng?",
+              "answer": "Kết quả bằng $17000$.",
+              "checks": [
+                {
+                  "expr": "3*5000+2000",
+                  "expect": "17000"
+                }
+              ],
+              "why": "Tính tiền ba quyển vở trước rồi cộng giá chiếc bút.",
+              "stars": 3
+            }
+          ],
+          "titleEn": "Vietnamese money",
+          "figure": "count",
+          "topicId": undefined,
+          "whyTrue": "Khi mua hàng, cộng giá các món để tìm số tiền phải trả. Lấy số tiền đưa trừ số tiền phải trả để tìm tiền thừa.",
+          "pitfalls": "Cần đọc kỹ yêu cầu và kiểm tra đơn vị trước khi trả lời.",
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "hai-buoc-3",
+          "title": "Bài toán giải bằng hai bước tính",
+          "summary": "Đọc đề, tìm đại lượng trung gian cần biết trước, sau đó dùng kết quả ấy để trả lời câu hỏi.",
+          "examples": [
+            {
+              "prompt": "Thư viện có một trăm hai mươi quyển sách, nhận thêm ba mươi quyển rồi cho mượn bốn mươi quyển. Còn bao nhiêu quyển?",
+              "steps": [
+                {
+                  "claim": "Sau khi nhận thêm có $120+30=150$ quyển.",
+                  "why": "Xác định thông tin cần dùng từ đề bài."
+                },
+                {
+                  "claim": "Sau khi cho mượn còn $150-40=110$ quyển.",
+                  "why": "Dùng kết quả bước trước để trả lời câu hỏi."
+                }
+              ],
+              "ket": "Đáp số: 110 quyển sách.",
+              "checks": [
+                {
+                  "expr": "120+30-40",
+                  "expect": "110"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Ba hộp có tám bút mỗi hộp, thêm hai bút rời. Có bao nhiêu bút?",
+              "answer": "Đáp số: 26 bút.",
+              "checks": [
+                {
+                  "expr": "3*8+2",
+                  "expect": "26"
+                }
+              ],
+              "why": "Tìm số bút trong các hộp rồi cộng số bút rời.",
+              "stars": 1
+            },
+            {
+              "prompt": "Có bốn mươi quả cam, bán mười sáu quả rồi chia đều số còn lại vào bốn túi. Mỗi túi có bao nhiêu quả?",
+              "answer": "Đáp số: 6 quả.",
+              "checks": [
+                {
+                  "expr": "(40-16)/4",
+                  "expect": "6"
+                }
+              ],
+              "why": "Tìm số cam còn lại rồi chia đều vào bốn túi.",
+              "stars": 2
+            },
+            {
+              "prompt": "Hai lớp mỗi lớp có ba mươi hai bạn. Có sáu bạn nghỉ. Bao nhiêu bạn đi học?",
+              "answer": "Đáp số: 58 bạn.",
+              "checks": [
+                {
+                  "expr": "2*32-6",
+                  "expect": "58"
+                }
+              ],
+              "why": "Tìm tổng số bạn hai lớp rồi trừ số bạn nghỉ.",
+              "stars": 3
+            }
+          ],
+          "titleEn": "Two-step word problems",
+          "figure": undefined,
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        }
+      ],
+      "titleEn": "Practical arithmetic"
+    },
+    {
+      "id": "thong-ke",
+      "title": "Đọc và tính với số liệu",
+      "lessons": [
+        {
+          "id": "trung-vi-phat-so",
+          "title": "Tính tổng hai ô số liệu",
+          "summary": "Cộng các số để tìm tổng. Có thể cộng theo từng hàng rồi kiểm tra kết quả.",
+          "examples": [
+            {
+              "prompt": "Bảng số liệu ghi tổ Một có $12$ cây, tổ Hai có $16$ cây. Hai tổ trồng tất cả bao nhiêu cây?",
+              "steps": [
+                {
+                  "claim": "Xác định hai số là $12$ và $16$.",
+                  "why": "Đọc kỹ đề bài để xác định hai số cần thực hiện phép tính."
+                },
+                {
+                  "claim": "Thực hiện phép tính $12+16=28$.",
+                  "why": "Áp dụng phép tính đã học và kiểm tra lại kết quả vừa tìm được."
+                }
+              ],
+              "ket": "Hai tổ trồng tất cả $28$ cây.",
+              "checks": [
+                {
+                  "expr": "12+16",
+                  "expect": "28"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Tính kết quả của phép tính $21+14$.",
+              "answer": "Kết quả bằng $35$.",
+              "checks": [
+                {
+                  "expr": "21+14",
+                  "expect": "35"
+                }
+              ],
+              "why": "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."
+            },
+            {
+              "prompt": "Tính kết quả của phép tính $35+25$.",
+              "answer": "Kết quả bằng $60$.",
+              "checks": [
+                {
+                  "expr": "35+25",
+                  "expect": "60"
+                }
+              ],
+              "why": "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."
+            },
+            {
+              "prompt": "Tính kết quả của phép tính $42+18$.",
+              "answer": "Kết quả bằng $60$.",
+              "checks": [
+                {
+                  "expr": "42+18",
+                  "expect": "60"
+                }
+              ],
+              "why": "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."
+            }
+          ],
+          "titleEn": "Adding two data values",
+          "figure": undefined,
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "chenh-lech-so-lieu",
+          "title": "Tìm chênh lệch số liệu",
+          "summary": "Trừ số bé khỏi số lớn để tìm hiệu. Có thể kiểm tra bằng phép cộng.",
+          "examples": [
+            {
+              "prompt": "Tính kết quả của phép tính $36-24$.",
+              "steps": [
+                {
+                  "claim": "Xác định hai số là $36$ và $24$.",
+                  "why": "Đọc kỹ đề bài để xác định hai số cần thực hiện phép tính."
+                },
+                {
+                  "claim": "Thực hiện phép tính $36-24=12$.",
+                  "why": "Áp dụng phép tính đã học và kiểm tra lại kết quả vừa tìm được."
+                }
+              ],
+              "ket": "Kết quả bằng $12$.",
+              "checks": [
+                {
+                  "expr": "36-24",
+                  "expect": "12"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Tính kết quả của phép tính $45-30$.",
+              "answer": "Kết quả bằng $15$.",
+              "checks": [
+                {
+                  "expr": "45-30",
+                  "expect": "15"
+                }
+              ],
+              "why": "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."
+            },
+            {
+              "prompt": "Tính kết quả của phép tính $58-32$.",
+              "answer": "Kết quả bằng $26$.",
+              "checks": [
+                {
+                  "expr": "58-32",
+                  "expect": "26"
+                }
+              ],
+              "why": "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."
+            },
+            {
+              "prompt": "Tính kết quả của phép tính $70-42$.",
+              "answer": "Kết quả bằng $28$.",
+              "checks": [
+                {
+                  "expr": "70-42",
+                  "expect": "28"
+                }
+              ],
+              "why": "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."
+            }
+          ],
+          "titleEn": "Comparing data values",
+          "figure": undefined,
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        }
+      ],
+      "titleEn": "Reading and calculating with data"
+    },
+    {
+      "id": "kinh-te-3",
+      "title": "Toán và kinh tế trong đời sống",
+      "titleEn": "Everyday maths and economics",
+      "lessons": [
+        {
+          "id": "tien-thua",
+          "title": "Tính tiền trả lại",
+          "titleEn": "Checking change",
+          "summary": "Khi mua nhiều món cùng giá, tính tiền cả nhóm trước rồi tìm tiền thừa.",
+          "dataNote": "Số liệu giả định.",
+          "examples": [
+            {
+              "prompt": "Đưa 50 nghìn đồng mua 3 quyển vở, mỗi quyển 8 nghìn đồng. Được trả lại bao nhiêu nghìn đồng?",
+              "steps": [
+                {
+                  "claim": "Tiền vở là 3 × 8 = 24 nghìn đồng.",
+                  "why": "Tiền mua hàng và tiền thừa cộng lại bằng số tiền đã đưa."
+                },
+                {
+                  "claim": "Ta tính được $50-3\\times 8=26$.",
+                  "why": "Nhân số vở với đơn giá rồi trừ tổng đó khỏi số tiền đã đưa."
+                }
+              ],
+              "ket": "Kết quả là 26 nghìn đồng.",
+              "checks": [
+                {
+                  "expr": "50-3*8",
+                  "expect": "26"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Đưa 20 nghìn đồng mua 2 quyển vở, mỗi quyển 6 nghìn đồng. Được trả lại bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 8 nghìn đồng.",
+              "why": "Nhân số vở với đơn giá rồi trừ tổng đó khỏi số tiền đã đưa. Ta tính được $20-2\\times 6=8$.",
+              "checks": [
+                {
+                  "expr": "20-2*6",
+                  "expect": "8"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Nhân số vở với đơn giá rồi trừ tổng đó khỏi số tiền đã đưa."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 8
+              }
+            },
+            {
+              "prompt": "Đưa 50 nghìn đồng mua 4 quyển vở, mỗi quyển 9 nghìn đồng. Được trả lại bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 14 nghìn đồng.",
+              "why": "Nhân số vở với đơn giá rồi trừ tổng đó khỏi số tiền đã đưa. Ta tính được $50-4\\times 9=14$.",
+              "checks": [
+                {
+                  "expr": "50-4*9",
+                  "expect": "14"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Nhân số vở với đơn giá rồi trừ tổng đó khỏi số tiền đã đưa."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 14
+              }
+            },
+            {
+              "prompt": "Đưa 100 nghìn đồng mua 7 quyển vở, mỗi quyển 8 nghìn đồng. Được trả lại bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 44 nghìn đồng.",
+              "why": "Nhân số vở với đơn giá rồi trừ tổng đó khỏi số tiền đã đưa. Ta tính được $100-7\\times 8=44$.",
+              "checks": [
+                {
+                  "expr": "100-7*8",
+                  "expect": "44"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Nhân số vở với đơn giá rồi trừ tổng đó khỏi số tiền đã đưa."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 44
+              }
+            }
+          ]
+        },
+        {
+          "id": "chia-deu",
+          "title": "Chia đều tiền vật liệu",
+          "titleEn": "Sharing material costs",
+          "summary": "Khi góp đều, mỗi bạn trả một phần bằng nhau của tổng chi phí.",
+          "dataNote": "Số liệu giả định.",
+          "examples": [
+            {
+              "prompt": "Vật liệu hết 36 nghìn đồng. Có 4 bạn góp đều. Mỗi bạn góp bao nhiêu nghìn đồng?",
+              "steps": [
+                {
+                  "claim": "Có 4 phần góp bằng nhau.",
+                  "why": "Cộng các phần bằng nhau sẽ thu lại toàn bộ tiền vật liệu."
+                },
+                {
+                  "claim": "Ta tính được $36\\div 4=9$.",
+                  "why": "Chia tổng số tiền cho số bạn cùng góp."
+                }
+              ],
+              "ket": "Kết quả là 9 nghìn đồng.",
+              "checks": [
+                {
+                  "expr": "36/4",
+                  "expect": "9"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Vật liệu hết 20 nghìn đồng. Có 5 bạn góp đều. Mỗi bạn góp bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 4 nghìn đồng.",
+              "why": "Chia tổng số tiền cho số bạn cùng góp. Ta tính được $20\\div 5=4$.",
+              "checks": [
+                {
+                  "expr": "20/5",
+                  "expect": "4"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Chia tổng số tiền cho số bạn cùng góp."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 4
+              }
+            },
+            {
+              "prompt": "Vật liệu hết 42 nghìn đồng. Có 7 bạn góp đều. Mỗi bạn góp bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 6 nghìn đồng.",
+              "why": "Chia tổng số tiền cho số bạn cùng góp. Ta tính được $42\\div 7=6$.",
+              "checks": [
+                {
+                  "expr": "42/7",
+                  "expect": "6"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Chia tổng số tiền cho số bạn cùng góp."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 6
+              }
+            },
+            {
+              "prompt": "Vật liệu hết 72 nghìn đồng. Có 8 bạn góp đều. Mỗi bạn góp bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 9 nghìn đồng.",
+              "why": "Chia tổng số tiền cho số bạn cùng góp. Ta tính được $72\\div 8=9$.",
+              "checks": [
+                {
+                  "expr": "72/8",
+                  "expect": "9"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Chia tổng số tiền cho số bạn cùng góp."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 9
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
 };

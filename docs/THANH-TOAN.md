@@ -11,9 +11,15 @@ Có bốn cách trả:
 
 ## Vì sao email và mã kích hoạt
 
-Chưa có tài khoản mật khẩu. Email chỉ để ghi đơn. Sau khi tiền khớp, server tạo mã `bt_…` (24 byte ngẫu nhiên), lưu **SHA-256**, và trả mã một lần cho người giữ `orderId`. Máy học lưu mã trong `localStorage` khóa `ban-toan-license`. Kiểm tra quyền gửi mã lên `/api/premium/status?license=`. Không có mật khẩu để lộ, và mã không nằm trong kho toán `ban-toan`.
+Email được lưu để đối chiếu đơn khi cần hỗ trợ. Ứng dụng không tự gửi mã qua email.
 
-File SQLite vẫn chứa mã thô để trang trạng thái trả lại cho người vừa trả. Ai đọc được file đó đọc được mã. Khi chuyển Postgres/KV, hạn chế quyền đọc bảng `orders`.
+Mỗi đơn mới có mã công khai riêng và một cookie ngẫu nhiên 32 byte, HttpOnly, SameSite=Lax, có Secure và tiền tố `__Host-` khi chạy HTTPS hoặc production. Trình duyệt cần giữ cookie và mở lại trên đúng host trong vòng 48 giờ kể từ khi tạo đơn. Máy chủ kiểm tra cả thời hạn lẫn bằng chứng sở hữu. Đường dẫn chuyển về từ ví chỉ chứa mã đơn, không cấp quyền xem đơn. Giao diện kiểm tra cookie trước khi mở hướng dẫn thanh toán. Khi tạo đơn hoặc cập nhật giao dịch, trình duyệt gửi JSON từ cùng nguồn với ứng dụng. Máy chủ kiểm tra tiêu đề Origin và Sec-Fetch-Site khi có.
+
+Với đơn mới, máy chủ tính mã `bt_…` bằng HMAC-SHA-256 trên nhãn phiên bản và mã đơn, dùng 32 byte bí mật của cookie làm khóa và lấy 24 byte đầu. Chỉ SHA-256 của mã được giữ trong cột `license_hash`. Đơn chờ chưa có quyền Premium. Chỉ sau khi thanh toán thành công trình duyệt sở hữu mới nhận mã. Giấy phép đã kích hoạt vẫn dùng được sau khi cookie hết hạn, theo thời hạn gói. Trình duyệt lưu mã trong `localStorage` để dùng lại. Khi kiểm tra, gửi `Authorization: Bearer <mã>` tới `GET /api/premium/status` qua HTTPS. Không đưa mã vào URL.
+
+Đơn cũ không có cookie không thể mở chỉ bằng mã đơn. Mã Premium cũ đã lưu và còn hạn vẫn kiểm được. Bản cập nhật không chuyển đổi hay xóa dữ liệu cũ. Cần đối chiếu thủ công các đơn dở dang trước khi đổi phiên bản và hỗ trợ người đã thanh toán nếu mất cookie hoặc đổi trình duyệt. Cập nhật API và giao diện cùng đợt, làm mới bản ngoại tuyến và giữ cùng tên miền khi MoMo đưa người mua trở lại.
+
+Đơn trước bản cập nhật có thể còn mã thô trong SQLite hoặc PostgreSQL. Hạn chế quyền đọc `orders` và bảo vệ cả bản sao lưu. Không dùng đường dẫn đơn làm bằng chứng sở hữu.
 
 ## Kiến trúc
 
@@ -29,7 +35,7 @@ api/premium/*.ts            hàm Vercel, mỗi đường một file
 | `POST /api/premium/create` | Tạo đơn. Bỏ qua mọi số tiền client gửi |
 | `POST /api/premium/ipn` | IPN MoMo. Sai chữ ký thì 401. `resultCode` khác 0 thì không cấp quyền. Số tiền lệch thì 400. Đơn đã trả thì `applied: false` |
 | `GET /api/premium/return` | Trình duyệt MoMo quay về. Chỉ chuyển sang `/nang-cap?orderId=`, không cấp quyền |
-| `GET /api/premium/status` | Theo `orderId` hoặc `license` |
+| `GET /api/premium/status` | Xem đơn bằng `orderId` và cookie của đơn, hoặc kiểm tra mã bằng `Authorization: Bearer <mã>` |
 | `POST /api/premium/bank` | Webhook biến động số dư. Khớp nội dung CK và số tiền, idempotent theo mã giao dịch |
 | `POST /api/premium/confirm` | Duyệt tay mọi cách trả, kể cả crypto. Header `Authorization: Bearer ADMIN_TOKEN` |
 | `POST /api/premium/refund` | Admin ghi nhận đã hoàn tiền: đơn thành `refunded`, mã Premium ngừng chạy, hoa hồng chưa chi bị hủy. Header `Authorization: Bearer ADMIN_TOKEN` |
@@ -49,7 +55,7 @@ Chữ ký IPN:
 
 VietQR: tag `38` chứa GUID `A000000727`, BIN, số tài khoản và dịch vụ `QRIBFTTA`. Tag `63` là CRC-16/CCITT-FALSE trên cả chuỗi kể cả `6304`. Giá trị kiểm của thuật toán với `123456789` là `29B1`.
 
-Premium mở: đề thi thử chuẩn THPT 2025 không giới hạn ở `/thi-thu` (đề đầu tiên miễn phí), bảng điểm theo phần và chủ đề, trợ lý 40 câu mỗi ngày tính theo mã, ba chế độ Premium của trợ lý (lời giải đầy đủ, kiểm tra bài làm, ảnh đề bài; xem `docs/TRO-LY.md`), kế hoạch ôn lỗi sai ở `/on-loi-sai`, tài liệu ôn tập 14 chuyên đề ở `/tai-lieu`, và nhập mã trên máy khác ở `/nang-cap`. Trình duyệt kiểm mã qua `/api/premium/status?license=` mỗi lần mở trang (`src/premium/license.ts`) và nhớ kết quả tới hết hạn để dùng khi mất mạng. Kế hoạch ôn lỗi sai (`src/thpt/review.ts`, khóa `ban-toan-review-v1`): khi nộp một đề, câu trắc nghiệm và trả lời ngắn làm sai vào kế hoạch, quay lại sau 1, 3, 7, 14 ngày; sai thì về hộp đầu, đúng ở hộp cuối thì rời kế hoạch. Câu sai được ghi cho mọi người, ôn thì cần Premium. Tài liệu ôn tập (`src/premium/studyPack.ts`, trang `src/pages/StudyPackPage.tsx`): mỗi tờ một bộ, ghép từ nội dung đã kiểm của chính tờ đó (ý chính, bài giảng viết, bẫy, ba ví dụ có lời giải, đề tự luyện kèm đáp án và gợi ý), nên không có số liệu mới cần đối chiếu. Phần «Ý chính» đọc miễn phí; toàn bộ tài liệu và tệp PDF, Word (bộ xuất của `src/docs/`) cần Premium. Video bài giảng: ô «Cơ bản» xem miễn phí, ô «Chuẩn thi» cần Premium (`src/topic/LectureVideos.tsx`); hiện chưa ô nào có video thật, xem `docs/TRO-LY.md`. Chính sách và điều kiện hoàn tiền ở `/chinh-sach` (`REFUND_DAYS` trong `src/premium/terms.ts`, email liên hệ qua `VITE_SUPPORT_EMAIL`).
+Premium mở: đề thi thử chuẩn THPT 2025 không giới hạn ở `/thi-thu` (đề đầu tiên miễn phí), bảng điểm theo phần và chủ đề, trợ lý 40 câu mỗi ngày tính theo mã, ba chế độ Premium của trợ lý (lời giải đầy đủ, kiểm tra bài làm, ảnh đề bài; xem `docs/TRO-LY.md`), kế hoạch ôn lỗi sai ở `/on-loi-sai`, tài liệu ôn tập 14 chuyên đề ở `/tai-lieu`, và nhập mã trên máy khác ở `/nang-cap`. Trình duyệt kiểm mã bằng tiêu đề Authorization qua `/api/premium/status` mỗi lần mở trang (`src/premium/license.ts`) và nhớ kết quả tới hết hạn để dùng khi mất mạng. Kế hoạch ôn lỗi sai (`src/thpt/review.ts`, khóa `ban-toan-review-v1`): khi nộp một đề, câu trắc nghiệm và trả lời ngắn làm sai vào kế hoạch, quay lại sau 1, 3, 7, 14 ngày; sai thì về hộp đầu, đúng ở hộp cuối thì rời kế hoạch. Câu sai được ghi cho mọi người, ôn thì cần Premium. Tài liệu ôn tập (`src/premium/studyPack.ts`, trang `src/pages/StudyPackPage.tsx`): mỗi tờ một bộ, ghép từ nội dung đã kiểm của chính tờ đó (ý chính, bài giảng viết, bẫy, ba ví dụ có lời giải, đề tự luyện kèm đáp án và gợi ý), nên không có số liệu mới cần đối chiếu. Phần «Ý chính» đọc miễn phí; toàn bộ tài liệu và tệp PDF, Word (bộ xuất của `src/docs/`) cần Premium. Video bài giảng: ô «Cơ bản» xem miễn phí, ô «Chuẩn thi» cần Premium (`src/topic/LectureVideos.tsx`); hiện chưa ô nào có video thật, xem `docs/TRO-LY.md`. Chính sách và điều kiện hoàn tiền ở `/chinh-sach` (`REFUND_DAYS` trong `src/premium/terms.ts`, email liên hệ qua `VITE_SUPPORT_EMAIL`).
 
 Khi chạy production (`VERCEL_ENV=production`, `NODE_ENV=production` hoặc `PAY_LIVE=1`), server không nhận IPN MoMo và không tạo đơn ví/QR nếu chỉ có khóa sandbox, và bỏ qua `ADMIN_TOKEN` / `BANK_WEBHOOK_SECRET` mẫu hoặc ngắn hơn 16 ký tự. Chuyển khoản đã xác nhận (webhook, IPN, admin) đến sau khi đơn hết 15 phút vẫn được cấp quyền; crypto giữ hạn chặt vì tỷ giá đã khóa.
 
@@ -145,7 +151,7 @@ curl -s -X POST http://127.0.0.1:43123/api/premium/crypto \
   -d '{"watch":true}'
 ```
 
-Dán mã bằng tay: `{"orderId":"BT...","txHash":"..."}`. Đổi mạng khi chưa có mã: `{"orderId":"BT...","chain":"sol-usdc"}`. Duyệt tay vẫn là `POST /api/premium/confirm` với `ADMIN_TOKEN`.
+Dán mã giao dịch bằng `{"orderId":"BT...","txHash":"..."}`. Đổi mạng trước khi có mã bằng `{"orderId":"BT...","chain":"sol-usdc"}`. Cả hai cần cookie của chính đơn và `Content-Type: application/json`. Duyệt tay vẫn là `POST /api/premium/confirm` với `ADMIN_TOKEN`.
 
 Ví nhận trong `.env.example` là địa chỉ **MẪU**. Trang hiện dòng cảnh báo. Đừng gửi tài sản thật vào đó. Đổi `CRYPTO_TRON_ADDRESS`, `CRYPTO_BSC_ADDRESS`, `CRYPTO_SOL_ADDRESS` thành ví bạn giữ khóa, trên máy deploy, không commit. Khóa riêng không có chỗ nào trong server: app chỉ cần địa chỉ để so sánh giao dịch người khác đã ký.
 

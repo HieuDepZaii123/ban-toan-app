@@ -5,7 +5,7 @@
 import assert from "node:assert/strict";
 import { searchFormulas } from "../src/content/formulaBook.ts";
 import { matchesTerms, searchTerms } from "../src/lib/text.ts";
-import { searchSite } from "../src/lib/search.ts";
+import { SEARCH_SUGGESTIONS, searchSite } from "../src/lib/search.ts";
 
 assert.deepEqual(searchTerms("Đạo hàm, Viète / Bayes"), ["dao", "ham", "viete", "bayes"]);
 assert.equal(matchesTerms("Đạo hàm và tích phân", ["dao", "tich"]), true);
@@ -16,6 +16,20 @@ assert.equal(viete.length, 1);
 assert.equal(viete[0]!.title, "Đại số");
 assert.equal(viete[0]!.items.some((item) => item.name === "Viète"), true);
 assert.equal(searchFormulas("bat thuc").some((group) => group.items.some((item) => item.name === "Bất đẳng thức")), true);
+for (const [query, name] of [["lang tru", "Khối đa diện"], ["regular tetrahedron", "Khối đa diện"], ["khối nón", "Khối tròn xoay"], ["cylinder", "Khối tròn xoay"]] as const) {
+  assert.ok(searchFormulas(query).some((group) => group.items.some((item) => item.name === name)), query);
+  assert.ok((await searchSite(query, "vi")).some((item) => item.kind === "formula" && item.title === name), query);
+}
+
+for (const lang of ["vi", "en"] as const) {
+  for (const suggestion of SEARCH_SUGGESTIONS) {
+    const results = await searchSite(suggestion[lang], lang, 8);
+    assert.ok(results.length > 0, `Empty suggestion: ${suggestion[lang]}`);
+  }
+  for (const query of ["Cauchy", "Cauchy–Schwarz", "AM-GM", "Cô-si", "bất đẳng thức Cauchy", "Cauchy inequality"]) {
+    assert.equal((await searchSite(query, lang, 1))[0]?.href, "/t/ineq", `${lang}: ${query}`);
+  }
+}
 
 const derivative = await searchSite("dao ham", "vi", 10);
 assert.equal(derivative[0]?.id, "topic:derivative");

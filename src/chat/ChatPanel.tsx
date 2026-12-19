@@ -20,7 +20,7 @@ type ChatState = {
   reply?: string;
   text?: string;
   message?: string;
-  mode?: "live" | "demo";
+  mode?: "live" | "demo" | "math";
   remaining?: number;
   limit?: number;
   premium?: boolean;
@@ -36,8 +36,8 @@ const MOCK_KEY = "bt-ask-mock";
 const DEV_TOOLS = import.meta.env.DEV;
 const LOCAL_LIMIT = 8;
 
-const QUICK = ["Đạo hàm của x mũ 2", "Đỉnh của parabol?", "giới hạn dạng 0/0"];
-const QUICK_EN = ["Derivative of x squared", "Vertex of a parabola?", "A 0/0 limit"];
+const QUICK = ["Phân số là gì?", "Giải 2x + 3 = 11", "Đạo hàm là gì?"];
+const QUICK_EN = ["What is a fraction?", "Solve 2x + 3 = 11", "What is a derivative?"];
 
 function sheetId(path: string): string {
   if (!path.startsWith("/t/")) return "";
@@ -90,7 +90,7 @@ export function ChatPanel({ onClose }: { onClose: () => void }) {
   const lang = useLang();
   const { path } = useRoute();
   const studying = topicById(sheetId(routePath(path)));
-  const quick = studying ? TOPIC_QUICK[studying.id] : (lang === "en" ? QUICK_EN : QUICK);
+  const examples = studying && lang === "vi" ? TOPIC_QUICK[studying.id] : (lang === "en" ? QUICK_EN : QUICK);
   const [turns, setTurns] = useState<Turn[]>(loadHistory);
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
@@ -108,6 +108,18 @@ export function ChatPanel({ onClose }: { onClose: () => void }) {
   const [localLeft, setLocalLeft] = useState(() => Math.max(0, LOCAL_LIMIT - usedToday()));
   const [tutorMode, setTutorMode] = useState<TutorMode>("hint");
   const [activity, setActivity] = useState("ask");
+  const activities = [
+    ["ask", "Trả lời câu hỏi", "Questions and answers"],
+    ["guide", "Cùng giải từng bước", "Guide me step by step"],
+    ["practice", "Luyện bài tương tự", "Guided practice"],
+    ["lesson", "Giảng bài", "Teach a lesson"],
+    ["assess", "Đánh giá khả năng", "Assess understanding"],
+    ["plan", "Lộ trình phù hợp", "Personal study plan"],
+  ] as const;
+  const selected = activities.find(a => a[0] === activity)!;
+  const quick = activity === "guide" ? ["3x − 7 = 8", "x² − 5x + 6 = 0", "2/3 + 1/4"]
+    : activity === "ask" ? examples
+    : (lang === "vi" ? ["Phân số", "Phương trình bậc hai", "Xác suất"] : ["Fractions", "Quadratic equations", "Probability"]);
   const [grade, setGrade] = useState("");
   const [goal, setGoal] = useState("foundation");
   const [minutes, setMinutes] = useState(30);
@@ -156,6 +168,7 @@ export function ChatPanel({ onClose }: { onClose: () => void }) {
     }
     if (next !== "hint" && !isPremium) return premiumOnly();
     setTutorMode(next);
+    if (next !== "hint") setActivity("ask");
     setNote("");
   }
 
@@ -202,7 +215,7 @@ export function ChatPanel({ onClose }: { onClose: () => void }) {
         if (small) setShots((current) => new Map(current).set(asked, small));
       });
     }
-    setDraft("");
+    if (text === undefined) setDraft("");
     if (attached) setPhoto(null);
     setBusy(true);
     setNote("");
@@ -233,6 +246,7 @@ export function ChatPanel({ onClose }: { onClose: () => void }) {
             topic: studying?.id ?? "",
             device: deviceId(),
             mode: sentMode,
+            language: lang,
             activity,
             learner: { grade: grade ? Number(grade) : undefined, goal, minutes },
             parent: parentModeOn(),
@@ -244,11 +258,13 @@ export function ChatPanel({ onClose }: { onClose: () => void }) {
         reply = body.reply || "";
         if (!reply) setNote(body.message || t(lang, "Trợ lý chưa trả lời được.", "The tutor did not answer."));
       }
+      if (!reply && text === undefined) setDraft(current => current || typed);
       if (reply) {
         const answer: Turn = { role: "assistant", content: reply };
         setTurns((current) => [...current, answer].slice(-12));
       }
     } catch {
+      if (text === undefined) setDraft(current => current || typed);
       setNote(t(lang, "Không nối được trợ lý. Thử lại.", "The tutor did not connect. Try again."));
     } finally {
       setLocalLeft(Math.max(0, LOCAL_LIMIT - usedToday()));
@@ -297,13 +313,10 @@ export function ChatPanel({ onClose }: { onClose: () => void }) {
       </p>
       {studying ? <p className="chat-context">{t(lang, `Đang học: ${studying.title}`, `Studying: ${studying.title}`)}</p> : null}
       <details className="chat-learning">
-        <summary>{t(lang, "Gia sư cá nhân · chọn cách học", "Personal tutor · choose how to learn")}</summary>
+        <summary>{activity === "ask" ? t(lang, "Gia sư cá nhân · chọn cách học", "Personal tutor · choose how to learn") : t(lang, selected[1], selected[2])}</summary>
         <label>{t(lang, "Cách học", "Learning activity")}
-          <select value={activity} disabled={busy} onChange={(event) => setActivity(event.target.value)}>
-            <option value="ask">{t(lang, "Trả lời câu hỏi", "Questions and answers")}</option>
-            <option value="assess">{t(lang, "Đánh giá khả năng", "Assess understanding")}</option>
-            <option value="lesson">{t(lang, "Giảng bài", "Teach a lesson")}</option>
-            <option value="plan">{t(lang, "Lộ trình phù hợp", "Personal study plan")}</option>
+          <select value={activity} disabled={busy} onChange={(event) => { setActivity(event.target.value); pickMode("hint"); }}>
+            {activities.map(([key, vi, en]) => <option key={key} value={key}>{t(lang, vi, en)}</option>)}
           </select>
         </label>
         <label>{t(lang, "Lớp", "Grade")}
@@ -328,19 +341,20 @@ export function ChatPanel({ onClose }: { onClose: () => void }) {
       </details>
       <div className="chat-log" ref={scroller} aria-live="polite">
         {turns.length === 0 ? (
-          <p className="chat-note">{t(lang, "Đưa bài toán, mình nêu tư duy giải rồi gợi ý từng bước. Câu hỏi được gửi tới nhà cung cấp AI bên ngoài, nên đừng ghi tên, địa chỉ hay số điện thoại. ", "Send a maths problem and I will show the solution thinking, then hint the steps. Questions go to an outside AI provider, so do not include names, addresses or phone numbers. ")}<A href="/chinh-sach">{t(lang, "Chính sách", "Policy")}</A></p>
+          <p className="chat-note">{t(lang, "Bạn có thể hỏi một khái niệm, nhập đề để nhận gợi ý hoặc chọn cách học ở trên. Câu hỏi được gửi tới nhà cung cấp AI bên ngoài, nên đừng ghi tên, địa chỉ hay số điện thoại. ", "Ask about a concept, enter a problem for hints or choose a learning activity above. Questions go to an outside AI provider, so do not include names, addresses or phone numbers. ")}<A href="/chinh-sach">{t(lang, "Chính sách", "Policy")}</A></p>
         ) : null}
         {turns.map((turn, index) => (
           <article key={`${turn.role}-${index}`} className={`chat-turn is-${turn.role}`}>
             <b>{turn.role === "user" ? t(lang, "Bạn", "You") : t(lang, "Trợ lý", "Tutor")}</b>
             {shots.get(turn) ? <img className="chat-shot" src={shots.get(turn)} alt={t(lang, "Ảnh đề bài đã gửi", "Photo you sent")} /> : null}
             <Bubble role={turn.role} content={turn.content} />
-            {turn.role === "assistant" ? (
+            {turn.role === "assistant" && index === turns.length - 1 ? (
               <FollowUps content={turn.content} fallbackId={studying?.id} busy={busy} onAsk={(item) => void send(item)} />
             ) : null}
           </article>
         ))}
         {busy ? <p className="chat-typing">{t(lang, "Đang soạn…", "Typing…")}</p> : null}
+        {meta.mode === "math" ? <p className="chat-note">{t(lang, "AI chưa sẵn sàng. Bàn Toán đang dùng bài mẫu và phép tính có sẵn.", "AI unavailable. Using built-in lessons and calculations.")}</p> : null}
         {meta.mode === "demo" ? <p className="chat-note">{t(lang, "Đang dùng câu trả lời mẫu; chưa đánh giá hay cá nhân hóa bằng AI.", "Sample replies only; AI assessment and personalization are not active.")}</p> : null}
         {note ? <p className="chat-note" role="status">{note}</p> : null}
         {premiumAsk ? (
@@ -352,7 +366,7 @@ export function ChatPanel({ onClose }: { onClose: () => void }) {
       </div>
       <div className="quick-row">
         {quick.map((item) => (
-          <button key={item} type="button" className="text-btn" disabled={busy} onClick={() => void send(item)}>{item}</button>
+          <button key={item} type="button" className="text-btn" disabled={busy || !!draft.trim() || !!photo} onClick={() => { setDraft(item); box.current?.focus(); }}>{item}</button>
         ))}
       </div>
       <div className="chat-modes" role="radiogroup" aria-label={t(lang, "Kiểu trả lời", "Answer style")}>
@@ -453,7 +467,10 @@ export function ChatPanel({ onClose }: { onClose: () => void }) {
           maxLength={1500}
           placeholder={tutorMode === "check"
             ? t(lang, "Dán đề bài rồi bài làm của bạn, mỗi bước một dòng", "Paste the problem, then your working, one step per line")
-            : t(lang, "Viết công thức trong $...$ nếu cần", "Put a formula inside $...$ if you need one")}
+            : tutorMode === "solve" ? t(lang, "Nhập đề bài và điều kiện để nhận lời giải", "Enter the problem and its conditions")
+            : activity === "guide" ? t(lang, "Nhập đề hoặc bước bạn vừa làm", "Enter a problem or your latest step")
+            : activity !== "ask" ? t(lang, "Chủ đề muốn học hoặc câu trả lời của bạn", "Topic to study or your attempt")
+            : t(lang, "Hỏi vì sao hoặc nhập một bài toán…", "Ask why or enter a maths problem…")}
           onChange={(event) => setDraft(event.target.value)}
           onPaste={(event) => {
             const pasted = imageIn(event.clipboardData.items);
@@ -559,9 +576,9 @@ function FollowUps({ content, fallbackId, busy, onAsk }: { content: string; fall
   const topic = topicById(found?.[1] ?? fallbackId ?? "");
   return (
     <div className="quick-row">
-      <button type="button" className="text-btn" disabled={busy} onClick={() => onAsk(t(lang, "Thử lại với số 5", "Try the number 5"))}>{t(lang, "Thử số 5", "Try 5")}</button>
+      <button type="button" className="text-btn" disabled={busy} onClick={() => onAsk(t(lang, "Gợi ý tiếp", "Next hint"))}>{t(lang, "Gợi ý tiếp", "Next hint")}</button>
       {topic ? <A className="text-btn" href={`/t/${topic.id}`}>{t(lang, "Mở tờ", "Open sheet")}</A> : null}
-      <button type="button" className="text-btn" disabled={busy} onClick={() => onAsk(t(lang, "Giải thích bước 2 bằng một số cụ thể", "Explain step 2 with one number"))}>{t(lang, "Giải thích bước 2", "Explain step 2")}</button>
+      <button type="button" className="text-btn" disabled={busy} onClick={() => onAsk(t(lang, "Giải thích cách khác", "Explain another way"))}>{t(lang, "Cách khác", "Another way")}</button>
     </div>
   );
 }

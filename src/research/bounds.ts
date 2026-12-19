@@ -1,5 +1,11 @@
 import type { Range } from "../content/params.ts";
 import {
+  caInit,
+  caRange,
+  laInit,
+  laRange,
+  paInit,
+  paRange,
   analyticInit,
   analyticRange,
   chanceInit,
@@ -48,4 +54,7 @@ export const lessonBounds: Record<string, { init: Record<string, number>; range:
   combo: { init: comboInit, range: comboRange },
   probability: { init: chanceInit, range: chanceRange },
   "thong-ke": { init: statsInit, range: statsRange },
+  "linear-algebra": { init: laInit, range: laRange },
+  "calculus-advanced": { init: caInit, range: caRange },
+  "probability-advanced": { init: paInit, range: paRange },
 };

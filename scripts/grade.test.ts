@@ -137,13 +137,16 @@ for (const card of cards) {
   assert(linked.has(card.id), `chuyên đề ${card.id} chưa được nối từ lớp 10–12`);
 }
 
-// Preserve legacy lesson links and keep advanced algebra out of grade 3.
-const grade3 = gradeBooks.find(book => book.grade === 3)!;
-const grade3Ids = lessonsOf(grade3).map(({lesson}) => lesson.id);
+// Keep saved links working and avoid reintroducing advanced material in grade 3.
+const grade3 = lessonsOf(gradeBooks.find((book) => book.grade === 3)!);
 for (const id of ["so-lon-hon", "buoc-dao-ham", "kien-tra-dang-nhap", "trung-vi-phat-so"]) {
-  assert(grade3Ids.includes(id), `lớp 3 mất ID ${id}`);
+  assert(grade3.some(({ lesson }) => lesson.id === id), `lớp 3 mất ID ${id}`);
 }
-assert(!/phương sai|đạo hàm|hàm số/.test(grade3.chapters.flatMap(ch => ch.lessons).map(l => [l.title,l.summary,...l.examples.map(e=>e.prompt),...l.drills.map(d=>d.prompt)].join(" ")).join(" ")), "lớp 3 còn nội dung đại số nâng cao");
+for (const { lesson } of grade3) {
+  const { title, summary, examples, drills, whyTrue, pitfalls } = lesson;
+  assert(!/phương sai|đạo hàm|hàm số/i.test(JSON.stringify({ title, summary, examples, drills, whyTrue, pitfalls })), lesson.id);
+}
+
 const allBlob = JSON.stringify(gradeBooks);
 assert(!allBlob.includes("BPT"), "còn viết tắt BPT");
 assert(!allBlob.includes("góc nhọn phụ"), "còn cụm góc nhọn phụ");

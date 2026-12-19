@@ -1,0 +1,531 @@
+{
+  "slug": "dai-hoc",
+  "title": "Mathématiques universitaires",
+  "titleEn": "University maths",
+  "summary": "Algèbre linéaire, séries et analyse à plusieurs variables.",
+  "summaryEn": "Linear algebra, series and multivariable calculus.",
+  "subtitle": "Des matrices à l'optimisation",
+  "overview": "Pourquoi un système sans solution exacte donne-t-il une bonne prédiction ? Quand une approximation a-t-il une erreur suffisamment petite ? Suivez les hypothèses avant de calculer.",
+  "accent": "604982",
+  "topics": [
+    {
+      "id": "linear-algebra",
+      "label": "Algèbre linéaire",
+      "labelEn": "Linear algebra"
+    },
+    {
+      "id": "calculus-advanced",
+      "label": "Analyse avancée",
+      "labelEn": "Advanced calculus"
+    }
+  ],
+  "pages": [
+    {
+      "topic": "linear-algebra",
+      "title": "Une matrice est une transformation",
+      "keywords": "algèbre linéaire matrice transposée produit matrice linear algebra matrix",
+      "lead": "Chaque colonne d'une matrice indique où va un vecteur de base : d'où la lecture du produit de droite à gauche.",
+      "entries": [
+        {
+          "title": "Image d'un vecteur",
+          "tex": "Ax=x_1a_1+\\cdots+x_na_n",
+          "meaning": "Avec $A=[a_1\\ \\cdots\\ a_n]$, les coefficients de $x$ disent combien de fois prendre chaque colonne.",
+          "condition": "$A$ réelle de $m$ lignes et $n$ colonnes, $x$ un vecteur colonne à $n$ composantes ; le résultat en a $m$.",
+          "kind": "definition",
+          "why": "De $x=\\sum_j x_j e_j$, la linéarité donne $Ax=\\sum_j x_j A e_j$ ; par définition de la matrice dans la base choisie, $Ae_j=a_j$.",
+          "example": "Avec $A=\\begin{pmatrix}1&2\\\\0&3\\end{pmatrix}$ et $x=(4,-1)^T$, on obtient $Ax=4(1,0)^T-(2,3)^T=(2,-3)^T$."
+        },
+        {
+          "title": "Composition de deux transformations",
+          "tex": "(AB)_{ij}=\\sum_{k=1}^{n}A_{ik}B_{kj},\\qquad (AB)^T=B^TA^T",
+          "meaning": "$AB$ effectue $B$ puis $A$. La lettre $T$ note la transposée, qui échange lignes et colonnes.",
+          "condition": "$A$ de taille $m\\times n$, $B$ de taille $n\\times p$ ; le produit $BA$ peut même ne pas être défini.",
+          "kind": "proof",
+          "why": "La colonne $j$ du produit vaut $A(Be_j)$, une combinaison des colonnes de $A$ selon la colonne $j$ de $B$. Lire la ligne $i$ donne la somme ; échanger $i,j$ fournit $\\sum_k B_{ki}A_{jk}$, exactement l'élément $(i,j)$ de $B^TA^T$.",
+          "example": "Avec l'$A$ ci-dessus et $B=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$ : multiplier à droite permute les colonnes, $AB=\\begin{pmatrix}2&1\\\\3&0\\end{pmatrix}$ ; à gauche, les lignes, $BA=\\begin{pmatrix}0&3\\\\1&2\\end{pmatrix}$."
+        }
+      ],
+      "check": {
+        "question": "Si $A$ est de taille $2\\times3$, $B$ de taille $3\\times4$ et $x$ a quatre composantes, déterminer les tailles de $AB$ et $A(Bx)$, puis étudier $BA$.",
+        "hint": "À chaque produit, vérifier que les deux tailles intermédiaires concordent.",
+        "solution": "$AB$ est de taille $2\\times4$. $Bx$ a trois composantes, donc $A(Bx)$ en a deux. Pour $BA$, les $4$ colonnes de $B$ ne valent pas les $2$ lignes de $A$ : le produit n'est pas défini."
+      }
+    },
+    {
+      "topic": "linear-algebra",
+      "title": "Gauss et le rang du système",
+      "keywords": "matrice échelonnée inconnues libres compatible unique",
+      "lead": "L'élimination a pour but de faire apparaître les contraintes réellement distinctes entre les inconnues.",
+      "entries": [
+        {
+          "title": "L'élimination préserve l'ensemble des solutions",
+          "tex": "R_i\\leftarrow R_i-\\frac{a_{ij}}{a_{kj}}R_k",
+          "meaning": "On annule l'élément de la ligne $i$ à la colonne $j$ avec le pivot de la ligne $k$. $R_i$ inclut le second membre.",
+          "condition": "$i\\ne k$, $a_{kj}\\ne0$. Si le pivot vaut $0$, on permute avec une ligne dont le coefficient est différent de $0$ ; s'il n'y en a plus, on permute les colonnes.",
+          "kind": "proof",
+          "why": "La nouvelle équation est une combinaison des deux anciennes : toute solution ancienne reste solution. En ajoutant le bon multiple de la ligne $k$ on retrouve la ligne d'origine : aucune solution n'est ajoutée.",
+          "example": "De $x+y=5$ et $2x-y=1$, ligne 2 moins deux fois ligne 1 donne $-3y=-9$, d'où $y=3,x=2$ ; en remplaçant on retrouve $5$ et $1$."
+        },
+        {
+          "title": "Critère du rang pour un système linéaire",
+          "tex": "\\exists x:\\ Ax=b\\iff \\operatorname{rank} A=\\operatorname{rank}[A\\mid b]",
+          "meaning": "Le rang est le plus grand nombre de colonnes indépendantes, aussi le nombre de pivots après élimination. Si le système est compatible, le nombre d'inconnues libres vaut $n-\\operatorname{rank}A$.",
+          "condition": "$A$ réelle de taille $m\\times n$, $b$ à $m$ composantes ; la colonne augmentée est tout le second membre.",
+          "kind": "proof",
+          "why": "Le système a une solution exacte quand $b$ est une combinaison des colonnes de $A$ ; ajouter une telle colonne ne change pas le rang. Si $b$ est hors de l'espace des colonnes, le rang augmente de un. En cas de compatibilité, chaque colonne-pivot définit une inconnue à partir des libères ; si le rang vaut $n$, la solution est unique.",
+          "example": "Le système $x+y=2$, $2x+2y=4$ a deux rangs valant $1<2$. Les solutions sont $(2-t,t)$ avec $t\\in\\mathbb R$. Changer le second membre en $5$ donne la ligne finale $0=1$."
+        }
+      ],
+      "check": {
+        "question": "Combien de paramètres libres le système $x+y+z=2$, $x-y+z=0$ a-t-il ? Écrire toutes les solutions.",
+        "hint": "Soustraire les deux équations puis choisir une inconnue libre.",
+        "solution": "La différence donne $2y=2$, donc $y=1$ et $x+z=1$ : deux pivots, une inconnue libre. Avec $z=t$, $(x,y,z)=(1-t,1,t)$ ; pour tout $t$ on retrouve $2$ et $0$."
+      }
+    },
+    {
+      "topic": "linear-algebra",
+      "title": "Bases et dimension",
+      "keywords": "combinaison linéaire engendre espace partiel indépendant noyau rang",
+      "lead": "Un ensemble qui engendre peut encore être redondant : la condition d'indépendance rend uniques les coordonnées de chaque élément.",
+      "entries": [
+        {
+          "title": "Coordonnées dans une base",
+          "tex": "v=\\sum_{i=1}^n c_i v_i,\\qquad [v]_{\\mathcal B}=(c_1,\\ldots,c_n)^T",
+          "meaning": "Une base $\\mathcal B=(v_1,\\ldots,v_n)$ engendre l'espace tout en étant libre.",
+          "condition": "On considère un espace vectoriel réel de dimension finie : l'indépendance signifie que $\\sum c_i v_i=0$ impose tous les $c_i=0$.",
+          "kind": "proof",
+          "why": "Le fait d'engendrer garantit au moins une représentation ; en retranchant deux représentations, $\\sum (c_i-d_i)v_i=0$, d'où $c_i=d_i$ pour tout $i$ : les coordonnées sont uniques.",
+          "example": "Pour la base $((1,1),(1,-1))$, $(5,1)=3(1,1)+2(1,-1)$ ; le déterminant $-2\\ne0$ du système de coefficients donne les coordonnées $(3,2)^T$ dans la nouvelle base."
+        },
+        {
+          "title": "Théorème du rang et de la nullité",
+          "tex": "\\dim\\ker A+\\operatorname{rank} A=n",
+          "meaning": "Le noyau réunit les directions envoyées à $0$ ; le rang mesure la dimension de l'image qui subsiste.",
+          "condition": "$A:\\mathbb R^n\\to\\mathbb R^m$ linéaire, $n$ étant la dimension du domaine.",
+          "kind": "proof",
+          "why": "Étendre une base de $k$ vecteurs de $\\ker A$ à une base du domaine avec $n-k$ vecteurs de plus. Les images de ces vecteurs engendrent l'image de $A$ ; si une combinaison d'images vaut $0$, la combinaison d'origine est dans le noyau, et l'indépendance de la base étendue force les coefficients ajoutés à $0$. Donc le rang vaut $n-k$.",
+          "example": "$A(x,y,z)=(x+y,z)$ a un noyau de dimension $1$, $(t,-t,0)$ ; tout $(u,v)$ est l'image de $(u,0,v)$, donc le rang vaut $2$, et $1+2=3$."
+        }
+      ],
+      "check": {
+        "question": "Les vecteurs $(1,2)$ et $(2,4)$ forment-ils une base de $\\mathbb R^2$ ? Quel est le noyau de la matrice qui les a pour colonnes ?",
+        "hint": "Trouver une combinaison égale à $0$ dont les coefficients ne sont pas tous égaux à $0$.",
+        "solution": "Le second vecteur vaut deux fois le premier : le couple est dépendant, donc n'est pas une base. La condition $x+2y=0$ donne le noyau $(-2t,t)$, de dimension $1$, cohérent avec le rang $1$."
+      }
+    },
+    {
+      "topic": "linear-algebra",
+      "title": "Déterminant et inversibilité",
+      "keywords": "déterminant triangulaire échanges produit matrice inverse invertible",
+      "lead": "Le déterminant mesure le coefficient de variation du volume orienté ; $0$ signale qu'au moins une dimension s'est écrasée.",
+      "entries": [
+        {
+          "title": "Déterminant d'un produit",
+          "tex": "\\det(AB)=\\det A\\det B",
+          "meaning": "Pour deux transformations successives, les coefficients de volume se multiplient ; le signe négatif note l'inversion d'orientation.",
+          "condition": "$A,B$ carrées réelles de même ordre ; aucune règle analogue n'existe pour le déterminant d'une somme.",
+          "kind": "theorem",
+          "why": "Pour $A$ fixe, $B\\mapsto\\det(AB)$ est linéaire par colonne et change de signe lorsque deux colonnes s'échangent ; par unicité de la forme multilinéaire alternée, la valeur aux bases vaut $\\det(AI)\\det B=\\det A\\det B$.",
+          "example": "Si $A$ étire un axe par $3$ et $B$ échange deux axes : $\\det A=3$, $\\det B=-1$ et $\\det(AB)=-3$."
+        },
+        {
+          "title": "Quand l'inverse existe-t-il ?",
+          "tex": "\\exists B:\\ AB=BA=I\\iff\\det A\\ne0",
+          "meaning": "Alors $Ax=b$ a pour toute $b$ la solution unique $A^{-1}b$ ; une matrice proche de la dégénérescence peut rester sensible aux erreurs.",
+          "condition": "$A$ carrée ; pour une matrice rectangulaire, on étudie le rang et l'espace des solutions plutôt que d'utiliser cette formule.",
+          "kind": "proof",
+          "why": "Si $A$ est inversible, $\\det A\\det(A^{-1})=\\det I=1$. Réciproquement, $\\det A\\ne0$ impose l'indépendance des colonnes (une colonne combinaison des autres donnerait $0$) ; $n$ colonnes indépendantes dans $\\mathbb R^n$ forment une base, donc la transformation est inversible.",
+          "example": "La matrice triangulaire supérieure $\\begin{pmatrix}2&1&4\\\\0&-1&3\\\\0&0&5\\end{pmatrix}$ a pour déterminant $2(-1)5=-10$ ; dans le développement, seul le produit diagonal n'est pas annulé par des facteurs $0$."
+        }
+      ],
+      "check": {
+        "question": "Soit $\\det A=-2$ et $\\det B=3$ avec $A,B$ carrées de même ordre. Calculer $\\det(A^{-1}B)$ et $\\det(BA)$.",
+        "hint": "Prendre le déterminant des deux membres de $AA^{-1}=I$.",
+        "solution": "$\\det(A^{-1})=-1/2$ d'où $\\det(A^{-1}B)=-3/2$ ; par ailleurs $\\det(BA)=3(-2)=-6$. Les produits $AB$ et $BA$ ont le même déterminant même s'ils diffèrent."
+      }
+    },
+    {
+      "topic": "linear-algebra",
+      "title": "Valeurs propres et diagonalisation",
+      "keywords": "eigenvalue eigenvector valeur propre polynôme caractéristique puissance de matrice",
+      "lead": "Certaines directions ne sont multipliées que par un scalaire ; dans la base formée de ces directions, la répétition de la transformation devient simple.",
+      "figure": "eigen",
+      "entries": [
+        {
+          "title": "Condition d'existence d'un vecteur propre",
+          "tex": "Av=\\lambda v,\\quad v\\ne0\\quad\\Longleftrightarrow\\quad (A-\\lambda I)v=0,\\ v\\ne0",
+          "meaning": "$\\lambda$ est une valeur propre si un tel vecteur existe, ce qui équivaut à $\\det(A-\\lambda I)=0$.",
+          "condition": "$A$ carrée ; préciser si l'on travaille sur $\\mathbb R$ ou $\\mathbb C$. Une matrice réelle peut avoir des valeurs propres non réelles.",
+          "kind": "proof",
+          "why": "En passant $\\lambda v$ à gauche, on obtient un système homogène ; il admet une solution différente de $0$ ssi la matrice est dégénérée, soit de déterminant $0$. On résout ensuite le système après avoir trouvé $\\lambda$ pour en extraire le vecteur propre.",
+          "example": "Pour $A=\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}$, $(2-\\lambda)^2-1=0$ ; les valeurs $3,1$ correspondent à $(1,1)^T$ et $(1,-1)^T$, qui donnent directement $(3,3)^T$ et $(1,-1)^T$."
+        },
+        {
+          "title": "Puissance par diagonalisation",
+          "tex": "A=PDP^{-1},\\qquad A^k=PD^kP^{-1}",
+          "meaning": "On élève chaque coefficient diagonal de $D$ puis on revient à la base d'origine.",
+          "condition": "Pour une matrice d'ordre $n$, il faut $n$ vecteurs propres indépendants en colonnes de $P$ ; $D$ range les valeurs propres dans cet ordre ; $k$ est un entier positif.",
+          "kind": "proof",
+          "why": "Les équations par colonne $Av_i=\\lambda_i v_i$ donnent $AP=PD$ ; multiplier à droite par $P^{-1}$ fournit la formule initiale. Dans un produit de $k$ copies, chaque $P^{-1}P$ adjacent se réduit à $I$.",
+          "example": "Pour la matrice ci-dessus, $A^3(1,1)^T=27(1,1)^T$ et $A^3(1,-1)^T=(1,-1)^T$ ; deux vecteurs indépendants fixent entièrement la transformation $A^3$."
+        }
+      ],
+      "check": {
+        "question": "Pour le $A$ ci-dessus, calculer $A^3(1,0)^T$ sans multiplier trois matrices.",
+        "hint": "Écrire $(1,0)$ comme la moitié de la somme des deux vecteurs propres.",
+        "solution": "$(1,0)^T=[(1,1)^T+(1,-1)^T]/2$ ; après trois applications, $[(27,27)^T+(1,-1)^T]/2=(14,13)^T$. Vérification directe : les images sont $(2,1)^T,(5,4)^T,(14,13)^T$."
+      }
+    },
+    {
+      "topic": "linear-algebra",
+      "title": "Orthogonalité et Gram–Schmidt",
+      "keywords": "normalisation orthonormé projection base QR produit scalaire",
+      "lead": "Si les directions de base sont orthogonales et de longueur un, chaque coordonnée se lit par un produit scalaire.",
+      "entries": [
+        {
+          "title": "Projection sur un sous-espace",
+          "tex": "\\widehat x=\\sum_{i=1}^k(q_i^Tx)q_i=QQ^Tx",
+          "meaning": "Les colonnes $q_i$ de $Q$ sont orthonormées ; $\\widehat x$ est le point de l'espace engendré par ces colonnes le plus proche de $x$.",
+          "condition": "Vecteurs réels, $Q^TQ=I_k$ ; $QQ^T$ n'est pas forcément la matrice identité quand il y a moins de colonnes que de lignes.",
+          "kind": "proof",
+          "why": "Comme $Q^T(x-QQ^Tx)=0$, le reste est orthogonal à chaque colonne ; pour tout $y$ de l'espace des colonnes, Pythagore donne $\\|x-y\\|^2=\\|x-\\widehat x\\|^2+\\|\\widehat x-y\\|^2$, minimal en $y=\\widehat x$.",
+          "example": "Pour $q_1=(1,0,0)^T$, $q_2=(0,1,0)^T$ et $x=(2,-1,4)^T$, la projection vaut $(2,-1,0)^T$ ; la distance restante vaut $4$."
+        },
+        {
+          "title": "Gram–Schmidt orthogonalisation",
+          "tex": "v_j=a_j-\\sum_{i<j}(q_i^Ta_j)q_i,\\qquad q_j=\\frac{v_j}{\\|v_j\\|}",
+          "meaning": "Chaque étape retranche la part déjà dans l'ancien espace puis normalise la direction restante.",
+          "condition": "Les $a_j$ doivent être libres pour que $v_j\\ne0$ toujours ; si le reste vaut $0$, la colonne est dépendante et l'on ne peut pas diviser par la norme.",
+          "kind": "proof",
+          "why": "La somme retranchée est la projection de $a_j$ sur les directions précédentes : $v_j$ lui est orthogonal. La normalisation ne change pas le sens. Comme $a_j$ est la somme de l'ancienne part et de $v_j$, l'espace engendré reste le même à chaque étape.",
+          "example": "Pour $a_1=(1,1)^T$ et $a_2=(1,0)^T$ : $q_1=(1,1)^T/\\sqrt2$, $v_2=(1/2,-1/2)^T$, $q_2=(1,-1)^T/\\sqrt2$."
+        }
+      ],
+      "check": {
+        "question": "Dans l'exemple ci-dessus, remplacer $a_2$ par $(3,3)^T$. Pourquoi ne peut-on pas construire $q_2$ ?",
+        "hint": "Calculer la projection de $a_2$ sur la direction $q_1$.",
+        "solution": "Comme $a_2=3a_1$, la projection vaut $a_2$ elle-même ; plus précisément $q_1^Ta_2=3\\sqrt2$ et $3\\sqrt2 q_1=(3,3)^T$. Donc $v_2=0$ : aucune nouvelle direction à normaliser."
+      }
+    },
+    {
+      "topic": "linear-algebra",
+      "title": "Système sans solution exacte",
+      "keywords": "moindres carrés OLS régression équations normales least squares",
+      "lead": "Si $b$ est hors de l'espace des colonnes de $A$, on cherche le $Ax$ le plus proche de $b$ au lieu de forcer un système incompatible.",
+      "entries": [
+        {
+          "title": "Équations normales",
+          "tex": "\\min_x\\|Ax-b\\|^2\\quad\\Longleftrightarrow\\quad A^T(Ax-b)=0",
+          "meaning": "La solution optimale rend le reste orthogonal à chaque colonne de $A$ ; les moindres carrés utilisent la norme euclidienne.",
+          "condition": "$A$ réelle de taille $m\\times n$, $b\\in\\mathbb R^m$ ; la condition normale reste valable même si les colonnes sont dépendantes.",
+          "kind": "proof",
+          "why": "Posez $r=Ax-b$ ; dans la direction $h$, $\\|r+tAh\\|^2=\\|r\\|^2+2t h^TA^Tr+t^2\\|Ah\\|^2$. Au minimum, le coefficient de $t$ doit valoir $0$ pour tout $h$, donc $A^Tr=0$ ; réciproquement, tout changement n'ajoute alors qu'une quantité non négative.",
+          "example": "Pour ajuster une constante à $1,2,6$, prendre $A=(1,1,1)^T$ ; l'équation normale $3x=9$ donne $x=3$ et le reste $(2,1,-3)^T$ a pour somme $0$."
+        },
+        {
+          "title": "Solution quand le rang des colonnes est atteint",
+          "tex": "\\widehat x=(A^TA)^{-1}A^Tb",
+          "meaning": "C'est la formule théorique des meilleurs coefficients ; pour des données sensibles aux erreurs, on résout par une décomposition QR.",
+          "condition": "Les colonnes de $A$ sont indépendantes ; pour un ajustement à coefficients bornés, ajouter d'abord à $A$ une colonne entière de $1$.",
+          "kind": "proof",
+          "why": "Pour tout $z\\ne0$, le rang complet des colonnes de $A$ donne $z^TA^TAz=\\|Az\\|^2>0$ : $A^TA$ est donc inversible. Résoudre les équations normales fournit la formule et l'unicité.",
+          "example": "Ajuster $y=c+mx$ à $(0,1),(1,2),(2,2)$ : les deux équations sont $3c+3m=5$ et $3c+5m=6$, d'où $m=1/2,c=7/6$ ; les résidus prédit moins réel valent $1/6,-1/3,1/6$."
+        }
+      ],
+      "check": {
+        "question": "Si toutes les abscisses des données valent $2$, peut-on déterminer $c$ et $m$ de façon unique ?",
+        "hint": "Comparer la seconde colonne avec la colonne entière de $1$.",
+        "solution": "La seconde colonne vaut deux fois la première : $A^TA$ est dégénéré. Seule la combinaison $c+2m$, donnée par la moyenne des ordonnées, est déterminée ; remplacer $m$ par $m+t$ et $c$ par $c-2t$ laisse toutes les prédictions inchangées."
+      }
+    },
+    {
+      "topic": "calculus-advanced",
+      "title": "Séries convergentes et contre-exemple harmonique",
+      "keywords": "somme partielle condition nécessaire comparaison série p harmonic series",
+      "lead": "Même si les termes diminuent, la somme peut rester sans borne : tout dépend de la vitesse de décroissance.",
+      "entries": [
+        {
+          "title": "Condition nécessaire de convergence",
+          "tex": "S_n=\\sum_{k=1}^n a_k\\longrightarrow S\\in\\mathbb R\\quad\\Rightarrow\\quad a_n\\to0",
+          "meaning": "Si les termes ne tendent pas vers $0$, on conclut immédiatement à la divergence ; la réciproque est fausse.",
+          "condition": "On considère une série réelle infinie dans l'ordre donné ; $S_n$ désigne la $n$-ème somme partielle.",
+          "kind": "proof",
+          "why": "Pour $n\\ge2$, $a_n=S_n-S_{n-1}$ ; si deux sommes partielles tendent vers $S$, leur différence tend vers $S-S=0$.",
+          "example": "La série harmonique $\\sum 1/n$ a des termes tendant vers $0$ ; mais le bloc de $n=2^k+1$ à $2^{k+1}$ contient $2^k$ termes d'au moins $2^{-(k+1)}$ chacun ; chaque bloc ajoute au moins $1/2$, donc la somme n'est pas bornée."
+        },
+        {
+          "title": "Série de puissances",
+          "tex": "\\sum_{n=1}^{\\infty}\\frac1{n^p}<+\\infty\\iff p>1",
+          "meaning": "$1/n$ est la frontière de cette famille de puissances ; un exposant à peine supérieur à $1$ change déjà la conclusion.",
+          "condition": "$p$ réel ; si $p\\le0$, les termes ne tendent pas vers $0$. Pour $p>0$, $x^{-p}$ est positive et décroissante sur $[1,+\\infty)$.",
+          "kind": "proof",
+          "why": "Pour $p>0$, comparer les aires des rectangles sur chaque unité donne $\\int_1^{N+1}x^{-p}dx\\le S_N\\le1+\\int_1^N x^{-p}dx$. Si $p\\ne1$, l'antidérivée est $x^{1-p}/(1-p)$, de limite finie à l'infini ssi $p>1$ ; pour $p=1$, l'intégrale vaut $\\ln N$ et diverge. Les sommes partielles croissent : être bornées au-dessus suffit.",
+          "example": "$\\sum 1/n^2$ converge et $\\sum 1/\\sqrt n$ diverge ; dans les deux cas les termes tendent vers $0$."
+        }
+      ],
+      "check": {
+        "question": "Étudier la convergence de $\\sum_{n=1}^{\\infty}1/(n^2+n)$ puis trouver la somme.",
+        "hint": "Comparer avec $1/n^2$ puis décomposer en différence de deux fractions.",
+        "solution": "Comme $0<1/(n^2+n)\\le1/n^2$, la série converge ; en décomposant $1/n-1/(n+1)$, la somme partielle vaut $1-1/(N+1)$, dont la limite vaut $1$."
+      }
+    },
+    {
+      "topic": "calculus-advanced",
+      "title": "Critère du rapport et séries de puissances",
+      "keywords": "convergence absolue d'Alembert rayon de convergence série alternée",
+      "lead": "Le critère du rapport révèle une géométrique cachée dans la queue de la série ; si le rapport vaut $1$, il faut un autre argument.",
+      "entries": [
+        {
+          "title": "Critère du rapport",
+          "tex": "L=\\lim_{n\\to\\infty}\\left|\\frac{a_{n+1}}{a_n}\\right|",
+          "meaning": "Pour $L<1$, convergence absolue ; pour $L>1$ (y compris $+\\infty$), divergence ; $L=1$ ne permet aucune conclusion.",
+          "condition": "À partir d'un certain rang, les termes sont différents de $0$ et la limite supérieure existe, éventuellement infinie.",
+          "kind": "proof",
+          "why": "Si $L<1$, prendre $q$ entre $L$ et $1$ ; pour $N$ assez grand, $|a_{N+k}|\\le|a_N|q^k$ et la somme des valeurs absolues est dominée par une géométrique convergente. Si $L>1$, à partir d'un rang la grandeur des termes croît au moins par un facteur fixe supérieur à $1$ : elle ne tend pas vers $0$.",
+          "example": "Pour $a_n=3^n/n!$, le rapport vaut $3/(n+1)\\to0$ : la série converge. $1/n$ et $1/n^2$ donnent tous deux $L=1$ mais des conclusions différentes."
+        },
+        {
+          "title": "Rayon de convergence à partir des coefficients",
+          "tex": "\\sum_{n=0}^{\\infty}c_n(x-a)^n,\\qquad R=\\frac1{\\lim |c_{n+1}/c_n|}",
+          "meaning": "Convergence absolue si $|x-a|<R$, divergence si $|x-a|>R$ ; les deux extrémités s'étudient à part.",
+          "condition": "À partir d'un certain rang, les $c_n$ sont différents de $0$ et la limite des rapports de coefficients est finie et positive ; au centre $x=a$, il ne reste que $c_0$.",
+          "kind": "proof",
+          "why": "Si $x\\ne a$, le rapport des grandeurs de deux termes consécutifs tend vers $|x-a|/R$ : on applique le critère démontré plus haut. Aux bornes, la limite vaut $1$.",
+          "example": "$\\sum_{n=1}^\\infty x^n/n^2$ a $R=1$ ; en $x=1$ et $x=-1$, la série $p=2$ assure la convergence absolue."
+        }
+      ],
+      "check": {
+        "question": "Trouver le domaine réel de convergence de $\\sum_{n=0}^{\\infty}(x-2)^n/3^n$.",
+        "hint": "C'est aussi une géométrique : vérifier directement les extrémités.",
+        "solution": "Le rapport $(x-2)/3$ doit être de valeur absolue plus petite que $1$ : le domaine est $(-1,5)$. En $-1$ les termes alternent en $\\pm1$, en $5$ ils valent toujours $1$ ; aucun ne tend vers $0$."
+      }
+    },
+    {
+      "topic": "calculus-advanced",
+      "title": "Taylor et précision d'une approximation",
+      "keywords": "Maclaurin reste de Lagrange erreur Taylor",
+      "lead": "Une polynôme peut s'accorder à une fonction et à plusieurs dérivées au centre ; l'utiliser ailleurs impose de maîtriser ce qui manque.",
+      "figure": "taylor",
+      "entries": [
+        {
+          "title": "Polynôme de Taylor d'ordre $n$",
+          "tex": "T_n(x)=\\sum_{k=0}^{n}\\frac{f^{(k)}(a)}{k!}(x-a)^k",
+          "meaning": "Le coefficient $1/k!$ compense les $k$ dérivations ; pour $a=0$, on obtient le polynôme de Maclaurin.",
+          "condition": "$n$ entier positif ou nul, $f$ admet des dérivées d'ordre $n$ en $a$, avec $f^{(0)}=f$ ; le polynôme réel peut être de degré inférieur à $n$.",
+          "kind": "proof",
+          "why": "Écrire $P(x)=\\sum b_k(x-a)^k$ jusqu'au degré $n$ ; après $j$ dérivations en $a$, seul le terme d'ordre $j$ subsiste, $P^{(j)}(a)=j!b_j$ ; égaler à $f^{(j)}(a)$ impose unique $b_j=f^{(j)}(a)/j!$.",
+          "example": "Pour $f(x)=e^x$, toutes les dérivées en $0$ valent $1$ ; donc $T_2(x)=1+x+x^2/2$ et $T_2(0{,}1)=1{,}105$."
+        },
+        {
+          "title": "Borne sur l'erreur de Taylor",
+          "tex": "|f(x)-T_n(x)|\\le\\frac{M|x-a|^{n+1}}{(n+1)!}",
+          "meaning": "La borne permet de choisir l'ordre avant d'utiliser la valeur approchée ; s'accorder à plusieurs dérivées au centre ne garantit pas l'égalité de la série ailleurs.",
+          "condition": "$f$ est $n+1$ fois dérivable sur le segment reliant $a,x$ et $|f^{(n+1)}(t)|\\le M$ y est vérifiée.",
+          "kind": "theorem",
+          "why": "Par le théorème de Taylor avec le reste de Lagrange, si $x\\ne a$ l'erreur vaut $f^{(n+1)}(\\xi)(x-a)^{n+1}/(n+1)!$ pour un $\\xi$ entre $a$ et $x$ ; prendre la valeur absolue et utiliser la borne $M$. Au centre, l'erreur vaut $0$.",
+          "example": "Pour $e^{0{,}1}$, prendre $M=2$ car $e^{0{,}1}<2$ ; avec $T_2$, l'erreur vaut au plus $2(0{,}1)^3/6=\\frac{1}{3000}$."
+        }
+      ],
+      "check": {
+        "question": "Utiliser $T_1$ de $\\cos x$ en $0$ pour borner l'erreur du remplacement de $\\cos(0{,}2)$ par $1$.",
+        "hint": "La dérivée seconde est $-\\cos x$, de grandeur au plus $1$ ; mesurer l'angle en radians.",
+        "solution": "Comme $\\cos0=1$ et $-\\sin0=0$, $T_1(x)=1$ ; avec $M=1$, $|\\cos(0{,}2)-1|\\le(0{,}2)^2/2=0{,}02$. C'est une borne d'erreur, pas l'erreur exacte."
+      }
+    },
+    {
+      "topic": "calculus-advanced",
+      "title": "Dérivées partielles et différentielle",
+      "keywords": "fonction de plusieurs variables différentiable plan tangent erreur linéaire",
+      "lead": "Fixer une variable donne la pente le long d'un un axe ; décrire tous les petits déplacements à la fois exige une condition plus forte.",
+      "entries": [
+        {
+          "title": "Dérivées partielles",
+          "tex": "f_x(a,b)=\\lim_{h\\to0}\\frac{f(a+h,b)-f(a,b)}h",
+          "meaning": "La dérivée partielle en $x$ mesure la vitesse de variation dans la coupe $y=b$ ; en échangeant les variables on obtient $f_y$.",
+          "condition": "Le point $(a,b)$ est à l'intérieur du domaine ouvert et la limite correspondante est finie ; l'existence des deux dérivées partielles en un point ne suffit pas à conclure à la différentiabilité.",
+          "kind": "definition",
+          "why": "Restrindre la fonction à la droite $y=b$ puis utiliser la définition de la dérivée en une variable. Pour montrer la limite de ce test, poser $f=xy/(x^2+y^2)$ hors de l'origine et $f(0,0)=0$ : sur les deux axes la fonction vaut $0$, mais sur $y=x\\ne0$ elle vaut $1/2$, donc elle n'est pas continue en l'origine.",
+          "example": "Pour $f=x^2y+3y$ : $f_x=2xy$, $f_y=x^2+3$ ; en $(2,1)$ les deux vitesses valent $4$ et $7$."
+        },
+        {
+          "title": "Approximation linéaire",
+          "tex": "\\Delta f=f_x(a,b)h+f_y(a,b)k+o(\\sqrt{h^2+k^2})",
+          "meaning": "$\\Delta f=f(a+h,b+k)-f(a,b)$ ; le symbole $o(r)$ désigne un reste qui, divisé par $r$, tend vers $0$ quand $r\\to0$.",
+          "condition": "La différentiabilité en $(a,b)$ est nécessaire ; la continuité des dérivées partielles autour du point est une condition suffisante.",
+          "kind": "proof",
+          "why": "Si les dérivées partielles sont continues, on sépare le déplacement en pas horizontal puis vertical ; le théorème des valeurs intermédiaires écrit les deux incrémentes comme $h$ et $k$ fois les dérivées partielles en des points intermédiaires. Vers le centre, les coefficients tendent vers $f_x,f_y$ ; comme $|h|,|k|\\le\\sqrt{h^2+k^2}$, le reste possède la propriété annoncée.",
+          "example": "Pour la fonction ci-dessus, $f(2,1)=7$ ; en $(2{,}01,0{,}98)$ l'approximation vaut $7+4(0{,}01)-7(0{,}02)=6{,}90$, la valeur exacte étant $6{,}899298$."
+        }
+      ],
+      "check": {
+        "question": "Approcher $\\sqrt{3{,}06^2+3{,}92^2}$ en $(3,4)$ à l'aide de la différentielle.",
+        "hint": "Pour $f=\\sqrt{x^2+y^2}$, les dérivées partielles en $(3,4)$ valent $3/5$ et $4/5$.",
+        "solution": "Avec $h=0{,}06$ et $k=-0{,}08$, $f\\approx5+(3/5)0{,}06-(4/5)0{,}08=4{,}972$ : c'est l'approximation d'ordre un. En élevant l'expression d'origine au carré, on obtient $24{,}73$."
+      }
+    },
+    {
+      "topic": "calculus-advanced",
+      "title": "Gradient et direction de plus forte augmentation",
+      "keywords": "dérivée directionnelle niveau chaîne plusieurs variables gradient",
+      "lead": "En un point d'une carte de niveaux, quelle direction donne la plus forte montée pour un pas très petit ?",
+      "figure": "gradient",
+      "entries": [
+        {
+          "title": "Dérivée selon une direction unité",
+          "tex": "D_u f(P)=\\nabla f(P)\\cdot u,\\qquad \\nabla f=(f_x,f_y)",
+          "meaning": "Le gradient rassemble les deux pentes en un vecteur ; le produit scalaire sélectionne la composante de variation selon $u$.",
+          "condition": "$f$ différentiable en $P$, $\\|u\\|=1$ pour mesurer par unité de longueur ; tout vecteur directeur différent de $0$ doit d'abord être normalisé.",
+          "kind": "proof",
+          "why": "Dans le développement de la différentielle, prendre le déplacement $tu$ ; diviser $f(P+tu)-f(P)$ par $t\\ne0$ puis passer à la limite : le reste $o(|t|)/t$ tend vers $0$ et il reste $\\nabla f(P)\\cdot u$.",
+          "example": "Pour $f(x,y)=x^2+2y^2$, le gradient en $(1,1)$ vaut $(2,4)$ ; le long de $u=(3,4)/5$, la dérivée vaut $(6+16)/5=22/5$."
+        },
+        {
+          "title": "Direction de plus forte pente",
+          "tex": "\\max_{\\|u\\|=1}D_u f(P)=\\|\\nabla f(P)\\|",
+          "meaning": "Si le gradient est différent de $0$, il est orthogonal à la courbe de niveau lisse passant par le point et indique, au premier ordre, la direction de plus forte augmentation.",
+          "condition": "$f$ différentiable ; si $\\nabla f(P)=0$, toutes les dérivées directionnelles valent $0$ et le point n'est pas encore classé.",
+          "kind": "proof",
+          "why": "Par l'inégalité de Cauchy–Schwarz, $\\nabla f\\cdot u\\le\\|\\nabla f\\|$ ; si le gradient est différent de $0$, $u=\\nabla f/\\|\\nabla f\\|$ atteint l'égalité. Sur la courbe de niveau $\\gamma(t)$, la dérivée de $f(\\gamma(t))$ vaut $0$, d'où $\\nabla f\\cdot\\gamma'=0$.",
+          "example": "Au point de l'exemple, la direction de plus forte augmentation est $(1,2)/\\sqrt5$ ; la valeur maximale $2\\sqrt5$ dépasse un peu $22/5$."
+        }
+      ],
+      "check": {
+        "question": "Trouver une direction unité le long de la courbe de niveau de $f(x,y)=x^2+2y^2$ en $(1,1)$.",
+        "hint": "Choisir un vecteur orthogonal à $(2,4)$ puis diviser par sa longueur.",
+        "solution": "Prendre $u=(2,-1)/\\sqrt5$ : longueur $1$ et $\\nabla f\\cdot u=(4-4)/\\sqrt5=0$ ; l'opposé convient aussi. Une dérivée égale à $0$ le long de la tangente ne décrit que la variation du premier ordre."
+      }
+    },
+    {
+      "topic": "calculus-advanced",
+      "title": "Points stationnaires et matrice de Hessian",
+      "keywords": "extrêmes de plusieurs variables dérivées secondes selle discriminant",
+      "lead": "Quand le gradient vaut $0$, la courbure près du point indique s'il s'agit d'un creux, d'un sommet ou d'une selle.",
+      "entries": [
+        {
+          "title": "Condition nécessaire à l'intérieur du domaine",
+          "tex": "\\nabla f(P)=0",
+          "meaning": "Un extréum libre et lisse à l'intérieur du domaine doit avoir une pente égale à $0$ dans toutes les directions.",
+          "condition": "$P$ à l'intérieur du domaine ouvert et $f$ différentiable ; en présence de contraintes ou de frontières, il faut aussi examiner les directions permises.",
+          "kind": "proof",
+          "why": "Restriquer à chaque droite passant par $P$ : si $P$ est un extréum, chaque coupe à une variable l'est aussi au paramètre $0$ ; par le théorème de Fermat, toutes les dérivées directionnelles valent $0$, en particulier les deux dérivées partielles valent aussi $0$.",
+          "example": "Pour $f=x^2+xy+y^2-3x-3y$, résoudre $2x+y=3$ et $x+2y=3$ donne l'unique point stationnaire $(1,1)$."
+        },
+        {
+          "title": "Test aux dérivées secondes",
+          "tex": "D=f_{xx}f_{yy}-f_{xy}^2",
+          "meaning": "$D>0$ donne un minimum si $f_{xx}>0$, un maximum si $f_{xx}<0$ ; $D<0$ donne un point de selle ; $D=0$ ne permet pas de conclure.",
+          "condition": "Au point stationnaire (intérieur), les dérivées partielles d'ordre deux de $f$ sont continues au voisinage ; $D$ est le déterminant de la matrice de Hessian.",
+          "kind": "theorem",
+          "why": "Le terme principal du développement de Taylor d'ordre deux vaut la moitié de $Ah^2+2Bhk+Ck^2$ avec $A=f_{xx},B=f_{xy},C=f_{yy}$ ; si $A\\ne0$, écrire $A(h+Bk/A)^2+(D/A)k^2$. Pour $D>0$ la forme est définie de signe et domine le reste d'ordre supérieur ; pour $D<0$ elle prend les deux signes, même si $A=0$, car alors $B\\ne0$.",
+          "example": "En $(1,1)$ de l'exemple : $D=2\\cdot2-1=3>0$ et $f_{xx}=2$ ; c'est un minimum, $f(1,1)=-3$."
+        }
+      ],
+      "check": {
+        "question": "Classifier l'origine de $f=x^4+y^4$ et $g=x^4-y^4$. Pourquoi le seul calcul de $D$ ne suffit-il pas ?",
+        "hint": "Comparer directement les signes avec la valeur à l'origine sur les deux axes.",
+        "solution": "Les deux ont gradient et Hessian valant $0$ en l'origine, donc $D=0$ ; mais $f>0$ hors de l'origine, qui est donc un minimum strict. Pour $g$, la fonction est positive sur l'axe des abscisses et négative sur l'axe des ordonnées hors de l'origine : c'est une selle."
+      }
+    },
+    {
+      "topic": "calculus-advanced",
+      "title": "Lagrange et les contraintes",
+      "keywords": "multiplieurs de Lagrange extrêmes sous contrainte cercle optimisation",
+      "lead": "Si l'on ne peut avancer que sur une courbe, il faut annuler la variation le long de celle-ci ; le gradient total peut rester différent de $0$.",
+      "entries": [
+        {
+          "title": "Équation des multiplicateurs de Lagrange",
+          "tex": "\\nabla f(P)=\\lambda\\nabla g(P),\\qquad g(P)=c",
+          "meaning": "Sous une contrainte régulière, l'extréum a pour gradient un vecteur parallèle à la normale de la courbe de contrainte, ou égal à $0$.",
+          "condition": "$f,g$ continuellement dérivables autour de $P$, $\\nabla g(P)\\ne0$, $P$ intérieur à la courbe de niveau lisse ; traiter à part les points singuliers et les extrémités.",
+          "kind": "theorem",
+          "why": "Par le théorème de la fonction implicite, près d'un point régulier la courbe de niveau se paramétrise avec une tangente différente de $0$ ; le long d'elle, la dérivée de $g$ vaut $0$ et celle de $f$ vaut aussi $0$ en l'extréum. Dans le plan, les deux gradients sont orthogonaux à la tangente, d'où la relation annoncée.",
+          "example": "Optimiser $f=x+y$ sur $x^2+y^2=1$ : $(1,1)=2\\lambda(x,y)$ donne $x=y=\\pm1/\\sqrt2$ de même signe, avec les valeurs $\\pm\\sqrt2$ ; le cercle étant compact et sans autre candidat, ce sont des extrêmes globaux."
+        },
+        {
+          "title": "Extremes d'une fonction linéaire sur un cercle",
+          "tex": "\\max_{x^2+y^2=R^2}(ax+by)=R\\sqrt{a^2+b^2}",
+          "meaning": "Le maximum est atteint dans la direction de $(a,b)$ quand ce vecteur est différent de $0$ ; le point opposé donne le minimum.",
+          "condition": "$R>0$, $a,b$ réels ; si $a=b=0$, tous les points donnent la même valeur $0$.",
+          "kind": "proof",
+          "why": "Cauchy–Schwarz borne $ax+by$ par $\\|(a,b)\\|\\|(x,y)\\|$ ; si $(a,b)\\ne0$, $(x,y)=R(a,b)/\\sqrt{a^2+b^2}$ atteint la borne. Changer le signe des deux coordonnées donne la borne inférieure.",
+          "example": "Sur le cercle de rayon $10$ centré en $O$, $3x+4y$ vaut $50$ au point $(6,8)$ et $-50$ en $(-6,-8)$."
+        }
+      ],
+      "check": {
+        "question": "Trouver le maximum et le minimum de $xy$ sur $x^2+y^2=2$.",
+        "hint": "Résoudre le système de Lagrange ou utiliser $2|xy|\\le x^2+y^2$.",
+        "solution": "De $(|x|-|y|)^2\\ge0$ on tire $|xy|\\le1$ ; l'égalité a lieu pour $|x|=|y|=1$. Les deux points de même signe donnent $1$, les deux points de signe contraire $-1$ ; tous vérifient la contrainte."
+      }
+    },
+    {
+      "topic": "calculus-advanced",
+      "title": "Intégrales doubles et coordonnées polaires",
+      "keywords": "Fubini Jacobien échange des ordres triangle disque intégrale multiple",
+      "lead": "Écrire les bornes d'une intégrale, c'est décrire comment balayer le domaine ; le changement de coordonnées modifie aussi l'aire d'une petite cellule.",
+      "figure": "polar",
+      "entries": [
+        {
+          "title": "Intégrer tranche par tranche",
+          "tex": "\\iint_D f\\,dA=\\int_a^b\\left[\\int_{g(x)}^{h(x)} f(x,y)\\,dy\\right]dx",
+          "meaning": "Fixer $x$ et aller du bord inférieur $g(x)$ au bord supérieur $h(x)$, puis sommer selon $x$.",
+          "condition": "$D=\\{(x,y):a\\le x\\le b,\\ g(x)\\le y\\le h(x)\\}$ ; des bords continus et $f$ continue sur le fermé borné sont une condition suffisante.",
+          "kind": "theorem",
+          "why": "Étendre $f$ par $0$ hors de $D$ dans un rectangle englobant : la fonction obtenue est intégrable absolument ; le théorème de Fubini permet les intégrales itérées, la part hors des deux bords contribuant $0$. Après échange, le domaine se redécrire par tranches horizontales.",
+          "example": "Pour $0\\le y\\le x\\le1$ : $\\iint_D x\\,dA=\\int_0^1 x^2\\,dx=1/3$ ; après échange, $\\int_0^1\\int_y^1 x\\,dx\\,dy=1/3$."
+        },
+        {
+          "title": "Élément d'aire en coordonnées polaires",
+          "tex": "x=r\\cos\\theta,\\quad y=r\\sin\\theta,\\quad dA=r\\,dr\\,d\\theta",
+          "meaning": "La cellule éloignée du centre s'étale davantage à angle égal ; omettre $r$ fausse le poids des anneaux.",
+          "condition": "$r\\ge0$, angles en radians ; la zone paramétrique recouvre exactement une fois la zone visée, à part les bords et les ensembles d'aire égale à $0$ comme l'origine.",
+          "kind": "theorem",
+          "why": "Par le théorème de changement de variables, le coefficient d'aire est la valeur absolue du déterminant de Jacobien ; les deux colonnes $(\\cos\\theta,\\sin\\theta)$ et $(-r\\sin\\theta,r\\cos\\theta)$ donnent $r(\\cos^2\\theta+\\sin^2\\theta)=r$. On peut exclure l'origine à part lors de l'application du théorème.",
+          "example": "L'aire du disque de rayon $R$ vaut $\\int_0^{2\\pi}\\int_0^R r\\,dr\\,d\\theta=\\pi R^2$."
+        }
+      ],
+      "check": {
+        "question": "Calculer $\\iint_D(x^2+y^2)\\,dA$ sur le disque unité centré en $O$.",
+        "hint": "Sous l'intégrale, la fonction devient $r^2$, à multiplier encore par l'élément d'aire.",
+        "solution": "L'intégrale vaut $\\int_0^{2\\pi}\\int_0^1 r^3\\,dr\\,d\\theta=2\\pi/4=\\pi/2$ ; divisé par l'aire $\\pi$, la moyenne vaut $1/2$, bien entre $0$ et $1$."
+      }
+    }
+  ],
+  "refs": [
+    {
+      "name": "MIT OpenCourseWare · Linear Algebra",
+      "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/",
+      "first": 1,
+      "last": 7
+    },
+    {
+      "name": "MIT · Projection Matrices and Least Squares",
+      "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/least-squares-determinants-and-eigenvalues/projection-matrices-and-least-squares/",
+      "first": 6,
+      "last": 7
+    },
+    {
+      "name": "MIT · Series Comparison",
+      "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-5-exploring-the-infinite/part-b-taylor-series/session-95-series-comparison/",
+      "first": 8,
+      "last": 9
+    },
+    {
+      "name": "OpenStax · Calculus, Volume 2",
+      "url": "https://openstax.org/details/books/calculus-volume-2",
+      "first": 8,
+      "last": 10
+    },
+    {
+      "name": "MIT OpenCourseWare · Multivariable Calculus",
+      "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/",
+      "first": 11,
+      "last": 15
+    },
+    {
+      "name": "OpenStax · Calculus, Volume 3",
+      "url": "https://openstax.org/details/books/calculus-volume-3",
+      "first": 11,
+      "last": 15
+    }
+  ]
+}

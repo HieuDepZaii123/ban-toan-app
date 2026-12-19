@@ -1,13 +1,17 @@
-import { useEffect } from "react";
+import { Fragment, useEffect } from "react";
 import { A } from "../lib/route.tsx";
 import { t } from "../lib/text.ts";
 import { PageFrame } from "../ui/PageFrame.tsx";
 import { useLang } from "../ui/useLang.ts";
-import { ABOUT_FAQ } from "./aboutFaq.ts";
+import { ABOUT_DIFFERENCES } from "../content/about/aboutDifferences.ts";
+import { ABOUT_FAQ } from "../content/about/aboutFaq.ts";
+import { ABOUT_STORY } from "../content/about/aboutStory.ts";
 
 /** Trang giới thiệu Bàn Toán. Không bịa đội ngũ, số liệu hay giải thưởng. */
 export function AboutPage() {
   const lang = useLang();
+  const story = ABOUT_STORY[lang];
+  const differences = ABOUT_DIFFERENCES[lang];
   useEffect(() => {
     document.title = t(lang, "Giới thiệu Bàn Toán · Bàn Toán", "About Bàn Toán · Bàn Toán");
   }, [lang]);
@@ -16,54 +20,41 @@ export function AboutPage() {
     <PageFrame
       kicker={t(lang, "Giới thiệu", "About")}
       title={t(lang, "Về Bàn Toán", "About Bàn Toán")}
-      lead={t(
-        lang,
-        "Bàn Toán là nền tảng học toán lớp 1–12 kiểu bàn học sống: đọc bài, kéo hình, làm bài tập và xem lời giải từng bước trong cùng một trang.",
-        "Bàn Toán is a grade 1–12 maths learning space: read, move figures, practise and see step-by-step solutions on one page.",
-      )}
+      lead={story.lead}
     >
       <div className="about-reveal">
+      <section className="policy stream why-story" aria-labelledby="about-story">
+        <h2 id="about-story">{story.title}</h2>
+        {story.chapters.map((chapter) => (
+          <Fragment key={chapter.title}>
+            <h3>{chapter.title}</h3>
+            {chapter.paragraphs.map((text) => <p key={text}>{text}</p>)}
+          </Fragment>
+        ))}
+        <p><strong>{story.closing}</strong></p>
+      </section>
+
       <section className="policy" aria-labelledby="about-what">
         <h2 id="about-what">{t(lang, "Bàn Toán là gì", "What Bàn Toán is")}</h2>
         <p>
           {t(
             lang,
-            "Bàn Toán là nền tảng học toán lớp 1–12 kiểu bàn học sống: đọc bài, kéo hình tương tác, làm bài tập và xem lời giải từng bước — tất cả nằm trên cùng một trang. Không cần nhảy giữa nhiều ứng dụng hoặc nguồn bên ngoài.",
-            "Bàn Toán is a grade 1–12 maths learning space where every lesson, interactive figure and step-by-step solution lives on one page. No more jumping between tabs, apps or sources.",
-          )}
-        </p>
-        <p>
-          {t(
-            lang,
-            "Nền tảng ưu tiên hiểu cách làm chép đáp. Khi cần, hệ thống kiểm tra điều kiện (chia cho 0, căn, logarit, bình phương hai vế, đơn vị, trường hợp biên), ghi rõ giả thiết và nêu lỗi thường gặp để người học tự sửa sai đúng bước, giữ lại tư duy học tập của mình.",
-            "It favours understanding the method over copying answers. When relevant, it checks conditions (division by zero, roots, logarithms, squaring, units, edge cases), states assumptions and points out common mistakes so learners can fix each step and keep their learning flow.",
-          )}
-        </p>
-        <p>
-          {t(
-            lang,
-            "Nội dung được tổ chức theo lớp và chuyên đề, có ví dụ giải mẫu, công thức, phương pháp và các công cụ: luyện tập, chấm bài, sổ công thức, xưởng hình. Tất cả nằm trên cùng một trang — học tập tập trung, không mất thời gian chuyển trang.",
-            "Content organised by grade and topic, with examples, formulas, methods and tools: practice, marking, a formula book and a geometry workshop. All on one page — focused learning, no tab-switching loss.",
+            "Bàn Toán sắp xếp bài học theo lớp và chuyên đề. Bạn có thể tra Sổ công thức, dựng hình trong Xưởng Hình và đối chiếu từng bước giải để tìm ra chỗ mình cần sửa.",
+            "Bàn Toán organises lessons by grade and topic. Look up a formula in the Formula Book, draw a figure in the Geometry Workshop and check your working step by step to see where you went wrong.",
           )}
         </p>
       </section>
 
-      <section className="policy" aria-labelledby="about-story">
-        <h2 id="about-story">{t(lang, "Câu chuyện Bàn Toán", "The Bàn Toán story")}</h2>
-        <p>
-          {t(
-            lang,
-            "Hình dung một bạn lớp 8 mở bài parabol. Thay vì đọc lời giải có sẵn, bạn kéo đỉnh của đường cong, xem đỉnh dịch thế nào khi đổi hệ số, rồi tự viết bước đầu tiên. Mình không chốt đáp số ngay: mình hỏi bạn đang vướng chỗ nào, nêu hướng đi rồi để bạn tự đi. Khi bạn nhầm dấu, mình sửa đúng bước đó và để phần còn lại cho bạn. Đọc, thử, sửa trong cùng một trang — đó là bàn học mà Bàn Toán muốn dựng.",
-            "Picture a grade 8 student opening a parabola lesson. Instead of reading a ready-made answer, they drag the vertex, see how it moves when the coefficient changes, then write the first step themselves. The tutor does not lock the answer: it asks where they are stuck, sets out the approach and leaves the rest to them. When a sign slips, only that step is corrected. Reading, trying and fixing on one page — that is the study desk Bàn Toán wants to build.",
-          )}
-        </p>
-        <p>
-          {t(
-            lang,
-            "Đây là một ví dụ minh họa cách học, không phải lời kể về một học sinh hay một con số thực tế.",
-            "This is an illustration of how learning works, not an account of a real student or a real statistic.",
-          )}
-        </p>
+      <section className="policy" aria-labelledby="about-differences">
+        <h2 id="about-differences">{differences.title}</h2>
+        <p>{differences.lead}</p>
+        {differences.items.map((item) => (
+          <div key={item.title}>
+            <h3>{item.title}</h3>
+            <p><strong>{t(lang, "Khi học theo cách tách rời:", "With a fragmented approach:")}</strong> {item.common}</p>
+            <p><strong>{t(lang, "Bàn Toán hướng tới:", "Bàn Toán aims to:")}</strong> {item.banToan}</p>
+          </div>
+        ))}
       </section>
 
       <section className="policy" aria-labelledby="about-benefits">
@@ -73,7 +64,7 @@ export function AboutPage() {
           <li>{t(lang, "Hiểu cách làm: lời giải từng bước, có giả thiết và điều kiện, không chỉ đáp số.", "Understand the method: step-by-step solutions with assumptions and conditions, not just answers.")}</li>
           <li>{t(lang, "Tự sửa lỗi: trợ lý chỉ bước sai đầu tiên rồi để bạn tiếp tục.", "Fix your own mistakes: the tutor flags the first wrong step and lets you carry on.")}</li>
           <li>{t(lang, "Học theo nhịp của mình: chọn lớp hoặc chuyên đề, ôn tập hoặc kiểm tra lỗi sai.", "Learn at your own pace: pick a grade or topic, review, or check mistakes.")}</li>
-          <li>{t(lang, "Tiến độ tự lưu trên máy: không cần tài khoản, dữ liệu an toàn riêng tư.", "Progress saved on your device: no account needed, data stays private.")}</li>
+          <li>{t(lang, "Không cần tài khoản để bắt đầu; tiến độ lưu trên thiết bị. Xem Chính sách để biết dữ liệu nào chỉ ở trên máy và dữ liệu nào được gửi đi.", "No account is needed to start; progress is saved on your device. See the Policy for what stays on the device and what may be sent elsewhere.")}</li>
         </ul>
       </section>
 
@@ -99,6 +90,13 @@ export function AboutPage() {
 
       <section className="policy" aria-labelledby="about-how">
         <h2 id="about-how">{t(lang, "Cách học trên Bàn Toán", "How learning works")}</h2>
+        <p>
+          {t(
+            lang,
+            "Ví dụ, khi học về parabol, hãy thử đoán xem đỉnh sẽ dịch chuyển thế nào khi đổi một hệ số. Điều chỉnh hệ số để kiểm tra dự đoán, rồi giải thích điều vừa thấy bằng công thức.",
+            "For example, try predicting how the vertex of a parabola will move when you change a coefficient. Adjust the coefficient to check your prediction, then use the formula to explain what you saw.",
+          )}
+        </p>
         <ol>
           <li>{t(lang, "Chọn lớp hoặc chuyên đề phù hợp với mục tiêu ôn tập hoặc học mới.", "Pick a grade or topic that matches review goals or new material.")}</li>
           <li>{t(lang, "Đọc ví dụ, làm theo các bước và kéo thao tác hình khi bài có mô phỏng.", "Read examples, follow the steps and move figures when a simulation is available.")}</li>

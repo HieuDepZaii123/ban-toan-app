@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState } from "react";
 
 /**
  * Hook for AI math tutor chat.
@@ -12,14 +12,7 @@ export function useChat() {
   >([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [demoMode, setDemoMode] = useState(false);
-
-  // Check if we have any AI keys configured
-  useEffect(() => {
-    // In a real app, this would check the actual environment variables
-    // For now, we'll just set demo mode
-    setDemoMode(true); // Default to demo mode for development
-  }, []);
+  const [demoMode, setDemoMode] = useState(true);
 
   const sendMessage = async (content: string) => {
     setLoading(true);
