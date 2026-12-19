@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from "react";
-import "katex/dist/katex.min.css";
 import { streamName, topicById, topics } from "../content/catalog.ts";
 import { loadTopic, type TopicPack } from "../content/loadTopic.ts";
 import { renderDoc } from "../docs/render.ts";

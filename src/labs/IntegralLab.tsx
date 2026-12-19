@@ -21,7 +21,6 @@ export function IntegralLab() {
   const calm = useCalm();
   const { values, patch, playing, stop, choose, togglePlayback } = useLessonState("integral", integralInit, integralRange);
   const hit = useRef<Hit | null>(null);
-  const dragging = useRef(false);
   const scene = values.scene ?? 0;
   const upper = values.upper ?? 2;
   const strips = values.strips ?? 8;
@@ -64,10 +63,9 @@ export function IntegralLab() {
     if (!g) return;
     const p = point(event);
     if ((p.x - g.hx) ** 2 + (p.y - g.hy) ** 2 > 48 ** 2) return;
-    dragging.current = true;
-    event.currentTarget.setPointerCapture(event.pointerId);
     stop();
     apply(p.x);
+    return true;
   };
 
   const apply = (px: number) => {
@@ -94,7 +92,7 @@ export function IntegralLab() {
           { id: 2, vi: "Quay", en: "Revolve" },
         ]}
       />
-      <DragGraph draw={draw} label={live} dragging={dragging} onPointerDown={onDown}
+      <DragGraph draw={draw} label={live} onStart={onDown}
         onDrag={(event) => { apply(point(event).x); }} />
       <Live text={live} />
       {scene === 0 ? (

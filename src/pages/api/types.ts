@@ -1,8 +1,2 @@
-export type ApiRequest = {
-  body: { question?: unknown; mode?: unknown };
-  query: Record<string, string | undefined>;
-};
-export type ApiResponse = {
-  status(code: number): ApiResponse;
-  json(body: unknown): unknown;
-};
+export type ApiResponse = { status(code: number): { json(data: unknown): void } };
+export type QueryRequest = { query: Record<string, string | undefined> };

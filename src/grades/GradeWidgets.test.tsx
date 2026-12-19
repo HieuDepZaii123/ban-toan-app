@@ -17,7 +17,6 @@ import { lop07 } from "../content/grades/lop07.ts";
 import { lop12 } from "../content/grades/lop12.ts";
 import { GradeFigure } from "./GradeFigure.tsx";
 
-// Vitest stubs CSS imports; read the real stylesheet for regression assertions.
 const styles = readFileSync("src/styles.css", "utf8");
 
 function lesson(book: typeof lop01 | typeof lop02 | typeof lop03 | typeof lop04 | typeof lop05 | typeof lop06 | typeof lop07 | typeof lop08 | typeof lop09 | typeof lop10 | typeof lop11 | typeof lop12, id: string) {
@@ -56,7 +55,7 @@ test("interactive linear demonstration renders and responds to coefficients", ()
 
 test("grade 9 quadratic lessons are wired to the quadratic demonstration", () => {
   for (const id of ["y-ax2", "doi-xung", "delta", "viete"]) {
-    expect(lesson(lop09, id).widget, id).toBe("quadratic");
+    expect(lesson(lop09, id).widget, id).toBe(["delta", "viete"].includes(id) ? "quadratic-general" : "quadratic");
   }
 });
 
@@ -168,6 +167,7 @@ test("the square-area diagram uses square dimensions for the (a+b)^2 identity", 
   expect(outer?.getAttribute("width")).toBe(outer?.getAttribute("height"));
 });
 
+
 test.each([
   ["symmetry", 11, 68, 3.5],
   ["parabola", 14, 66, 3],
@@ -200,19 +200,32 @@ test.each(["symmetry", "parabola", "motion-graph", "proportion", "sine-curve"] a
       const { container } = render(<GradeFigure kind={kind} />);
       const curves = container.querySelectorAll("polyline.grade-ink, path.grade-ink");
       expect(curves).toHaveLength(kind === "proportion" ? 2 : 1);
+      // jsdom does not compute SVG fill reliably. Check which elements the CSS actually targets.
+      const accentRules = Array.from(style.sheet!.cssRules).filter(
+        (rule): rule is CSSStyleRule => rule instanceof CSSStyleRule
+          && rule.style.getPropertyValue("fill") === "var(--accent)",
+      );
+      const hasAccentFill = (element: Element) => accentRules.some((rule) => element.matches(rule.selectorText));
       for (const curve of curves) {
         expect(curve).toHaveAttribute("fill", "none");
-        // jsdom does not reliably compute SVG fill; inspect the loaded CSS rule.
-        const rule = Array.from(style.sheet!.cssRules).find(
-          (rule) => rule instanceof CSSStyleRule && curve.matches(rule.selectorText)
-            && rule.selectorText === '.grade-ink[fill="none"]',
-        ) as CSSStyleRule | undefined;
-        expect(rule?.style.getPropertyValue("fill")).toBe("none");
+        expect(hasAccentFill(curve)).toBe(false);
       }
-      const label = container.querySelector("text.grade-ink")!;
-      expect(getComputedStyle(label).fill).not.toBe("none");
+      expect(hasAccentFill(container.querySelector("text.grade-ink")!)).toBe(true);
     } finally {
       style.remove();
     }
   },
 );
+
+test("general quadratic handles Delta, Viete and degenerate coefficients", () => {
+  render(<GradeWidgetView kind="quadratic-general" />);
+  expect(screen.getByText(/Delta = 1/)).toBeInTheDocument();
+  expect(screen.getByText(/tổng hai nghiệm = 3; tích hai nghiệm = 2/)).toBeInTheDocument();
+  fireEvent.change(screen.getByRole("slider", { name: "Hệ số b" }), { target: { value: "0" } });
+  expect(screen.getByText(/Vô nghiệm thực/)).toBeInTheDocument();
+  expect(screen.queryByText(/Viète:/)).not.toBeInTheDocument();
+  fireEvent.change(screen.getByRole("slider", { name: "Hệ số c" }), { target: { value: "0" } });
+  expect(screen.getByText(/Nghiệm kép/)).toBeInTheDocument();
+  fireEvent.change(screen.getByRole("slider", { name: "Hệ số a" }), { target: { value: "0" } });
+  expect(screen.getByText(/Vô số nghiệm/)).toBeInTheDocument();
+});

@@ -1,6 +1,7 @@
 import { Component, lazy, Suspense, useEffect, type ReactNode } from "react";
 import { ChatEntry } from "./chat/ChatEntry.tsx";
 import { HomeDesk } from "./home/HomeDesk.tsx";
+import { canReloadPage, clearChunkRetryOnNavigation, isChunkError, shouldRetryChunk } from "./lib/chunkReload.ts";
 import { captureReferral } from "./lib/referral.ts";
 import { routePath } from "./lib/langPath.ts";
 import { A, RouteProvider } from "./lib/route.tsx";
@@ -34,6 +35,7 @@ const AboutPage = lazy(() => import("./pages/AboutPage.tsx").then((mod) => ({ de
 const ResearchIdeasPage = lazy(() => import("./pages/ResearchIdeasPage.tsx").then((mod) => ({ default: mod.ResearchIdeasPage })));
 const SearchPage = lazy(() => import("./pages/SearchPage.tsx").then((mod) => ({ default: mod.SearchPage })));
 const DocPage = lazy(() => import("./pages/DocPage.tsx").then((mod) => ({ default: mod.DocPage })));
+const UniversityPage = lazy(() => import("./pages/UniversityPage.tsx").then((mod) => ({ default: mod.UniversityPage })));
 const MethodsPage = lazy(() => import("./pages/MethodsPage.tsx").then((mod) => ({ default: mod.MethodsPage })));
 const ThptPracticePage = lazy(() => import("./pages/ThptPracticePage.tsx").then((mod) => ({ default: mod.ThptPracticePage })));
 const CheckPage = lazy(() => import("./pages/CheckPage.tsx").then((mod) => ({ default: mod.CheckPage })));
@@ -43,15 +45,9 @@ const GradePracticePage = lazy(() => import("./pages/GradePracticePage.tsx").the
 const CalcPage = lazy(() => import("./pages/CalcPage.tsx").then((mod) => ({ default: mod.CalcPage })));
 const ProgressReportPage = lazy(() => import("./pages/ProgressReportPage.tsx").then((mod) => ({ default: mod.ProgressReportPage })));
 
-const CHUNK_RELOAD = "ban-toan-chunk-reload";
-
 export default function App() {
   useScrollDirection();
-  useEffect(() => {
-    captureReferral();
-    const id = window.setTimeout(() => sessionStorage.removeItem(CHUNK_RELOAD), 4000);
-    return () => window.clearTimeout(id);
-  }, []);
+  useEffect(() => { captureReferral(); }, []);
   return (
     <RouteProvider>
       <Atmosphere />
@@ -106,6 +102,8 @@ function topicId(path: string): string {
 
 function Shell() {
   const { path } = useRoute();
+  // A nested lazy view can fail after the shell mounts. Only reset on a different page.
+  useEffect(clearChunkRetryOnNavigation, [path]);
   const route = routePath(path);
   if (route.startsWith("/t/")) return <TopicDesk id={topicId(route)} />;
   if (route === "/nang-cap") return <Upgrade />;
@@ -135,6 +133,7 @@ function Shell() {
   if (route === "/luyen-thpt") return <ThptPracticePage />;
   if (route === "/en/luyen-thpt") return <ThptPracticePage />;
   if (route === "/khoa-hoc" || route.startsWith("/khoa-hoc/")) return <ScienceDesk path={route} />;
+  if (route === "/dai-hoc") return <UniversityPage />;
   if (route === "/kien-thuc" || route.startsWith("/kien-thuc/")) return <GradeDesk />;
   if (route === "/" || route === "") return <HomeDesk />;
   return <NotFound />;
@@ -162,7 +161,8 @@ function Broken() {
   return (
     <main className="desk" id="content">
       <h1>{t(lang, "Bàn gặp lỗi", "The desk hit an error")}</h1>
-      <p>{t(lang, "Tờ này chưa mở được. Về bàn rồi thử lại.", "This sheet did not open. Go back to the desk and try again.")}</p>
+      <p>{t(lang, "Chưa mở được trang này. Kiểm tra kết nối rồi tải lại hoặc quay về bàn.", "This page could not open. Check your connection and reload, or return to the desk.")}</p>
+      <button type="button" className="text-btn" onClick={() => window.location.reload()}>{t(lang, "Tải lại", "Reload")}</button>{" "}
       <A href="/">{t(lang, "Về bàn", "Back to the desk")}</A>
     </main>
   );
@@ -187,23 +187,31 @@ function ThemeBridge() {
   return null;
 }
 
-function chunkFailed(error: unknown): boolean {
-  const text = error instanceof Error ? `${error.name} ${error.message}` : String(error);
-  return /dynamically imported module|Importing a module script failed|ChunkLoadError/i.test(text);
-}
-
 class Boundary extends Component<{ children: ReactNode }, { message: string | null }> {
   state = { message: null as string | null };
+  private retry?: AbortController;
 
   static getDerivedStateFromError(error: unknown) {
     return { message: error instanceof Error ? error.message : "Lỗi" };
   }
 
   componentDidCatch(error: unknown) {
-    if (!chunkFailed(error)) return;
-    if (sessionStorage.getItem(CHUNK_RELOAD) === "1") return;
-    sessionStorage.setItem(CHUNK_RELOAD, "1");
-    window.location.reload();
+    if (!isChunkError(error)) return;
+    if (!shouldRetryChunk(error)) {
+      window.dispatchEvent(new Event("bt-reader"));
+      return;
+    }
+    const request = new AbortController();
+    this.retry = request;
+    void canReloadPage(request.signal).then((available) => {
+      if (request.signal.aborted) return;
+      if (available) window.location.reload();
+      else window.dispatchEvent(new Event("bt-reader"));
+    });
+  }
+
+  componentWillUnmount() {
+    this.retry?.abort();
   }
 
   render() {

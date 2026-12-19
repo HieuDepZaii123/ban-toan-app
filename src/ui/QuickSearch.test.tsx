@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, expect, test } from "vitest";
 import { setLang } from "../lib/store.ts";
@@ -23,6 +23,18 @@ test("opens with / and finds a topic from any page", async () => {
   await user.keyboard("{Enter}");
   await waitFor(() => expect(window.location.pathname).toBe("/t/derivative"));
 }, 30_000);
+
+test("clearing the query removes the previous keyboard target immediately", async () => {
+  renderAt("/", <QuickSearch />);
+  fireEvent.click(screen.getByRole("button", { name: /Search \(press/ }));
+  const input = screen.getByRole("textbox", { name: "Search" });
+  fireEvent.change(input, { target: { value: "derivative" } });
+  await screen.findByText("Topics", {}, { timeout: 10_000 });
+  fireEvent.change(input, { target: { value: "" } });
+  fireEvent.keyDown(input, { key: "Enter" });
+  expect(screen.getByRole("dialog")).toBeVisible();
+  expect(window.location.pathname).toBe("/");
+}, 15_000);
 
 test("Escape closes the quick search panel", async () => {
   const user = userEvent.setup();

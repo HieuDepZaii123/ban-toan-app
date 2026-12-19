@@ -37,6 +37,16 @@ export const thongKeKnowledge: TopicKnowledge = {
       ],
     },
     {
+      title: "Trung bình cộng và trung bình nhân",
+      items: [
+        { kind: "cong-thuc", title: "Trung bình cộng (Arithmetic mean)", text: R`Với $n\ge1$ số thực, $A=\frac{x_1+\cdots+x_n}{n}$. Thay mỗi số bằng $A$ thì tổng giữ nguyên. Đọc $2$ trang hôm qua và $8$ trang hôm nay tương đương đọc đều $5$ trang mỗi ngày.` },
+        { kind: "cong-thuc", title: "Trung bình nhân (Geometric mean)", text: R`Với $n\ge1$ số không âm, $G=\sqrt[n]{x_1\cdots x_n}$. Thay mỗi số bằng $G$ thì tích giữ nguyên. Hình chữ nhật có hai cạnh $2$ và $8$ có cùng diện tích với hình vuông cạnh $\sqrt{2\cdot8}=4$.` },
+        { kind: "cach-lam", title: "Tăng trưởng qua các kỳ", text: R`Với các kỳ dài bằng nhau, đổi mỗi tỷ lệ $r_i$ viết ở dạng thập phân thành hệ số $1+r_i\ge0$. Lấy trung bình nhân của các hệ số rồi trừ $1$ để tìm tốc độ tăng đều cho cùng kết quả cuối kỳ.` },
+        { kind: "vi-du", text: R`Lượt xem tăng $25\%$ rồi giảm $20\%$, từ $100$ lên $125$ rồi về $100$. Trung bình cộng của hai tỷ lệ là $2{,}5\%$, nhưng tốc độ tăng đều tương đương là $\sqrt{1{,}25\cdot0{,}8}-1=0\%$ mỗi kỳ.` },
+        { kind: "luu-y", text: R`Với cùng một dãy số không âm, $A\ge G$ (AM-GM). Dấu bằng xảy ra khi và chỉ khi mọi số bằng nhau. Chỉ cần một số bằng $0$ thì $G=0$.` },
+      ],
+    },
+    {
       title: "Tứ phân vị và biểu đồ hộp",
       items: [
         { kind: "cach-lam", title: "Tìm tứ phân vị", text: R`Sắp xếp mẫu tăng dần và tìm trung vị, đó là $Q_2$. Nửa dưới gồm các số đứng trước $Q_2$ và nửa trên gồm các số đứng sau $Q_2$; khi $n$ lẻ thì bỏ số đứng giữa ra khỏi cả hai nửa. Trung vị của nửa dưới là $Q_1$, của nửa trên là $Q_3$.` },
@@ -77,6 +87,19 @@ export const thongKeKnowledge: TopicKnowledge = {
         { kind: "luu-y", text: R`Hai mẫu có cùng số trung bình vẫn có thể rất khác nhau. Mẫu $5, 5, 5, 5$ và mẫu $1, 3, 7, 9$ cùng có số trung bình $5$, nhưng mẫu đầu có độ lệch chuẩn $0$ còn mẫu sau có độ lệch chuẩn $\sqrt{10}$.` },
       ],
     },
+    {
+      title: "Phân tích phương sai (ANOVA)",
+      items: [
+        { kind: "dinh-nghia", title: "ANOVA là gì", text: R`Phân tích phương sai, viết tắt ANOVA, là phép kiểm định so sánh số trung bình của ba nhóm trở lên. Ý tưởng là so phần biến thiên do khác nhóm tạo ra với phần biến thiên còn lại ngay trong từng nhóm: nếu phần do khác nhóm lớn hơn hẳn thì các nhóm khó có cùng số trung bình.` },
+        { kind: "cong-thuc", title: "Phân rã tổng bình phương", text: R`Với $k$ nhóm, tổng cỡ mẫu $n$ và số trung bình chung $\bar x$, tổng bình phương toàn bộ tách thành $SST=SSG+SSE$. Trong đó $SSG=\sum_{i=1}^{k} n_i(\bar x_i-\bar x)^2$ đo khác biệt giữa các nhóm, còn $SSE=\sum_{i=1}^{k}\sum_{j=1}^{n_i}(x_{ij}-\bar x_i)^2$ đo biến thiên bên trong các nhóm.` },
+        { kind: "cong-thuc", title: "Thống kê F", text: R`Bậc tự do giữa các nhóm là $k-1$ và bên trong nhóm là $n-k$. Đặt $MSG=\frac{SSG}{k-1}$ và $MSE=\frac{SSE}{n-k}$, khi đó $F=\frac{MSG}{MSE}$. Nếu các nhóm có cùng số trung bình thì $F$ thường gần $1$; $F$ càng lớn càng cho thấy ít nhất một nhóm lệch khỏi số trung bình chung.` },
+        { kind: "cach-lam", title: "Điều kiện áp dụng", text: R`ANOVA một yếu tố cần các quan sát độc lập, mỗi quan sát thuộc đúng một nhóm, dữ liệu mỗi nhóm xấp xỉ phân phối chuẩn và phương sai các nhóm xấp xỉ bằng nhau. Cỡ mẫu các nhóm nên tương đương; nếu phương sai lệch mạnh hoặc dữ liệu lệch nặng thì nên dùng phép kiểm phi tham số thay thế.` },
+        { kind: "vi-du", title: "Ví dụ ba nhóm", text: R`Ba nhóm mỗi nhóm $4$ quan sát: A là $2, 4, 6, 4$ có trung bình $4$; B là $5, 7, 9, 7$ có trung bình $7$; C là $8, 10, 12, 10$ có trung bình $10$. Trung bình chung là $7$, $SSG=4(9+0+9)=72$, $SSE=8+8+8=24$ nên $F=\frac{36}{24/9}=13{,}5$.` },
+        { kind: "luu-y", title: "Đọc kết quả F", text: R`Với $k=3$ nhóm và $n=12$ quan sát, bậc tự do là $2$ và $9$; giá trị tới hạn ở mức $5\%$ xấp xỉ $4{,}26$. Vì $13{,}5>4{,}26$ nên bác bỏ giả thuyết các nhóm có cùng số trung bình. Kết luận chỉ nói có ít nhất một nhóm khác, muốn biết nhóm nào thì cần kiểm định hậu định như Tukey.` },
+        { kind: "luu-y", title: "Vì sao không chạy nhiều phép kiểm t", text: R`Chạy nhiều phép kiểm $t$ cho từng cặp nhóm làm tăng mạnh xác suất báo sai ít nhất một lần. ANOVA giữ mức ý nghĩa chung cho cả bộ so sánh, nên chỉ dùng kiểm định từng cặp sau khi ANOVA cho kết quả có ý nghĩa và có hiệu chỉnh phù hợp.` },
+        { kind: "dinh-nghia", title: "Một yếu tố và hai yếu tố", text: R`ANOVA một yếu tố xét ảnh hưởng của một biến phân nhóm, ví dụ phương pháp dạy. ANOVA hai yếu tố xét đồng thời hai biến và cả tương tác giữa chúng, ví dụ phương pháp dạy và giới tính; cách tính vẫn dựa trên phân rã tổng bình phương nhưng có thêm số hạng tương tác.` },
+      ],
+    },
   ],
   canNho: [
     R`Số trung bình bằng tổng chia cho cỡ mẫu; với bảng tần số thì nhân mỗi giá trị với tần số của nó trước khi cộng.`,
@@ -86,6 +109,7 @@ export const thongKeKnowledge: TopicKnowledge = {
     R`Phương sai là trung bình bình phương độ lệch, chia cho $n$; độ lệch chuẩn là căn bậc hai của phương sai.`,
     R`Cộng một số vào cả mẫu không đổi độ lệch chuẩn; nhân cả mẫu với $c$ thì độ lệch chuẩn nhân với $|c|$.`,
     R`Mẫu ghép nhóm dùng trung điểm của mỗi nhóm làm giá trị đại diện, và các số đặc trưng chỉ là ước lượng.`,
+    R`ANOVA so sánh số trung bình của ba nhóm trở lên bằng tỉ số $F=\frac{MSG}{MSE}$, cần các quan sát độc lập, phân phối chuẩn gần đúng và phương sai các nhóm xấp xỉ bằng nhau.`,
   ],
   lienQuan: [
     { id: "probability", vi: R`Số trung bình của mẫu ghép nhóm là trung bình có trọng số, cùng ý tưởng với kỳ vọng của một biến ngẫu nhiên.` },
@@ -104,5 +128,9 @@ export const thongKeKnowledge: TopicKnowledge = {
     { expr: "Rational(20*7 + 30*8, 50)", expect: "Rational(38, 5)" },
     { expr: "sqrt(Rational((1-5)**2 + (3-5)**2 + (7-5)**2 + (9-5)**2, 4))", expect: "sqrt(10)" },
     { expr: "Rational(4 + 2 + 2 + 1 + 1, 1)", expect: "10" },
+    { expr: "Rational(2+4+6+4+5+7+9+7+8+10+12+10, 12)", expect: "7" },
+    { expr: "4*((4-7)**2 + (7-7)**2 + (10-7)**2)", expect: "72" },
+    { expr: "((2-4)**2 + (4-4)**2 + (6-4)**2 + (4-4)**2) + ((5-7)**2 + (7-7)**2 + (9-7)**2 + (7-7)**2) + ((8-10)**2 + (10-10)**2 + (12-10)**2 + (10-10)**2)", expect: "24" },
+    { expr: "Rational(72, 2) / Rational(24, 9)", expect: "Rational(27, 2)" },
   ],
 };

@@ -21,7 +21,6 @@ export function ProbabilityLab() {
   const calm = useCalm();
   const { values, ref, patch, playing, stop, choose, togglePlayback } = useLessonState("probability", chanceInit, chanceRange);
   const hit = useRef<Hit>(null);
-  const dragging = useRef(false);
   const scene = values.scene ?? 0;
   const face = values.face ?? 6;
   const prev = values.prev ?? 1;
@@ -88,10 +87,9 @@ export function ProbabilityLab() {
   const onDown = (event: PointerEvent<HTMLDivElement>) => {
     const g = hit.current;
     if (!g) return;
-    dragging.current = true;
-    event.currentTarget.setPointerCapture(event.pointerId);
     stop();
     apply(point(event));
+    return true;
   };
 
   const apply = (pxy: { x: number; y: number }) => {
@@ -117,7 +115,7 @@ export function ProbabilityLab() {
           { id: 2, vi: "Nhị thức", en: "Binomial" },
         ]}
       />
-      <DragGraph draw={draw} label={live} dragging={dragging} onPointerDown={onDown}
+      <DragGraph draw={draw} label={live} onStart={onDown}
         onDrag={(event) => { apply(point(event)); }} />
       <Live text={live} />
       {scene === 0 ? (

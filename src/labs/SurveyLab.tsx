@@ -21,7 +21,6 @@ export function SurveyLab() {
   const calm = useCalm();
   const { values, patch, playing, stop, choose, togglePlayback } = useLessonState("survey", surveyInit, surveyRange);
   const hit = useRef<Hit>({ hx: 0, hy: 0, to: () => 0 });
-  const dragging = useRef(false);
   const scene = values.scene ?? 0;
   const x = values.x ?? 0;
   const rx = values.rx ?? 3;
@@ -74,10 +73,9 @@ export function SurveyLab() {
     const g = hit.current;
     const p = point(event);
     if ((p.x - g.hx) ** 2 + (p.y - g.hy) ** 2 > 48 ** 2) return;
-    dragging.current = true;
-    event.currentTarget.setPointerCapture(event.pointerId);
     stop();
     apply(p.x);
+    return true;
   };
 
   const apply = (clientX: number) => {
@@ -102,7 +100,7 @@ export function SurveyLab() {
           { id: 2, vi: "y = x³", en: "y = x³" },
         ]}
       />
-      <DragGraph draw={draw} label={live} dragging={dragging} onPointerDown={onDown}
+      <DragGraph draw={draw} label={live} onStart={onDown}
         onDrag={(event) => { apply(point(event).x); }} />
       <Live text={live} />
       {scene === 0 ? (

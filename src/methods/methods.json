@@ -1,8 +1,8 @@
 {
   "title": "Phương pháp giải",
   "titleEn": "Solving methods",
-  "lead": "Bốn cách thường gặp ở THPT. Nhận dạng trước, rồi mới tính. Mỗi ví dụ có đủ bước và một phép kiểm.",
-  "leadEn": "Four high-school methods. Recognize the shape first, then compute. Each example has every step and a check.",
+  "lead": "Chọn cách giải theo dấu hiệu của đề. Xem ví dụ từng bước, kiểm tra điều kiện rồi thử sức với bài luyện.",
+  "leadEn": "Choose a method from the clues in the problem. Follow worked examples, check the conditions and try the exercises.",
   "guide": [
     {
       "when": "Có $\\sqrt{a^2-x^2}$, $\\sqrt{a^2+x^2}$ hoặc $\\sqrt{x^2-a^2}$, và không thấy sẵn đạo hàm của phần trong căn.",
@@ -27,6 +27,36 @@
       "methodId": "tung-phan",
       "topicHref": "/t/derivative",
       "topicLabel": "Đạo hàm"
+    },
+    {
+      "when": "Đề cho các vectơ chung gốc $M$ với hệ số cố định.",
+      "topicLabel": "Vectơ",
+      "methodId": "tam-ti-cu",
+      "topicHref": "/t/vector"
+    },
+    {
+      "when": "Hình có góc vuông, trục đối xứng hoặc trung điểm nổi bật.",
+      "topicLabel": "Hình học tọa độ",
+      "methodId": "gan-he-truc",
+      "topicHref": "/t/analytic"
+    },
+    {
+      "when": "Đề cho bảng dấu hoặc đồ thị $f'$ thay vì công thức $f$.",
+      "topicLabel": "Đạo hàm",
+      "methodId": "ghep-truc",
+      "topicHref": "/t/derivative"
+    },
+    {
+      "when": "Đề yêu cầu đếm cực trị của $f(g(x))$ hoặc phân loại từng điểm dừng.",
+      "topicLabel": "Khảo sát hàm số",
+      "methodId": "cuc-tri-ham-hop",
+      "topicHref": "/t/survey"
+    },
+    {
+      "when": "Hai điểm cố định nằm cùng phía một đường thẳng, điểm nối di động trên đường đó.",
+      "topicLabel": "Hình học tọa độ",
+      "methodId": "phan-xa",
+      "topicHref": "/t/analytic"
     }
   ],
   "methods": [
@@ -384,6 +414,487 @@
         { "where": "tp-2", "lhs": "integrate(x*cos(x),(x,0,pi/2))", "rhs": "pi/2-1" },
         { "where": "tp-p1", "lhs": "integrate(x*exp(2*x),(x,0,1))", "rhs": "(exp(2)+1)/4" },
         { "where": "tp-p2", "lhs": "integrate(log(x+1),(x,0,1))", "rhs": "2*log(2)-1" }
+      ]
+    },
+    {
+      "blurb": "Gom tổng vectơ hoặc tổng bình phương khoảng cách về một điểm cố định.",
+      "spot": [
+        "Đề cho các vectơ chung gốc $M$ với hệ số cố định.",
+        "Cần tìm quỹ tích hoặc giá trị nhỏ nhất của $aMA^2+bMB^2$."
+      ],
+      "thinking": [
+        "Tính tổng trọng số $S=a+b$. Nếu $S\\ne0$, chọn $G$ sao cho $a\\overrightarrow{GA}+b\\overrightarrow{GB}=\\vec 0$.",
+        "Viết $\\overrightarrow{MA}=\\overrightarrow{MG}+\\overrightarrow{GA}$ và làm tương tự với $B$. Khi bình phương rồi cộng có trọng số, các tích chéo triệt tiêu."
+      ],
+      "care": [
+        "Với $S=0$, giữ dạng vectơ và rút gọn trực tiếp. Không chia cho $S$.",
+        "Với $S>0$, chọn điểm khả thi gần $G$ nhất để tìm cực tiểu. Với $S<0$, phải đảo chiều so sánh."
+      ],
+      "mistakes": [
+        "Không dùng trung điểm khi hai trọng số khác nhau.",
+        "Nếu $M$ bị ràng buộc, phải kiểm tra $G$ có thuộc miền cho phép hay không."
+      ],
+      "formulas": [
+        "$\\overrightarrow{OG}=\\dfrac{a\\overrightarrow{OA}+b\\overrightarrow{OB}}{S}$",
+        "$aMA^2+bMB^2=S\\,MG^2+\\dfrac{ab}{S}AB^2$"
+      ],
+      "id": "tam-ti-cu",
+      "title": "Tâm tỉ cự",
+      "titleEn": "Weighted barycentres",
+      "examples": [
+        {
+          "id": "tam-ti-cu-1",
+          "prompt": "Cho $A(0,2), B(6,2)$. Tìm giá trị nhỏ nhất của $2MA^2+MB^2$ khi $M$ thuộc $Ox$.",
+          "steps": [
+            "$S=3$, $G((2\\cdot0+6)/3,2)=G(2,2)$.",
+            "Tổng bằng $3MG^2+24$. Với $M(x,0)$, ta có $MG^2=(x-2)^2+4\\ge4$."
+          ],
+          "title": "Tối ưu trên đường thẳng",
+          "result": "Giá trị nhỏ nhất là $36$ tại $M(2,0)$."
+        },
+        {
+          "id": "tam-ti-cu-2",
+          "prompt": "Cho $A(-2,0), B(2,0)$. Tìm các điểm $M$ sao cho $MA^2+MB^2=26$.",
+          "steps": [
+            "Hai trọng số bằng nhau nên $G=O$.",
+            "Ta có $2MO^2+8=26\\iff MO^2=9$. Mọi điểm cách $O$ đúng 3 đều thỏa mãn."
+          ],
+          "title": "Quỹ tích trong mặt phẳng",
+          "result": "Đường tròn tâm $O$, bán kính $3$."
+        }
+      ],
+      "practice": [
+        {
+          "id": "tam-ti-cu-3",
+          "prompt": "Với $A(1,0), B(9,0)$, tìm $G$ sao cho $3\\overrightarrow{GA}+\\overrightarrow{GB}=\\vec 0$.",
+          "steps": [
+            "Tổng trọng số là $4$, tung độ bằng $0$.",
+            "$x_G=(3\\cdot1+9)/4=3$."
+          ],
+          "answer": "$G(3,0)$."
+        },
+        {
+          "id": "tam-ti-cu-4",
+          "prompt": "Với $A\\ne B$, có điểm $G$ nào thỏa $\\overrightarrow{GA}-\\overrightarrow{GB}=\\vec 0$ không?",
+          "steps": [
+            "Tổng trọng số bằng $0$.",
+            "Hiệu luôn là $\\overrightarrow{BA}\\ne\\vec 0$."
+          ],
+          "answer": "Không có điểm nào."
+        }
+      ],
+      "links": [
+        {
+          "href": "/t/vector",
+          "label": "Vectơ"
+        }
+      ],
+      "verify": [
+        {
+          "where": "tam-ti-cu-1",
+          "lhs": "2*(x**2+4)+(x-6)**2+4",
+          "rhs": "3*(x-2)**2+36"
+        },
+        {
+          "where": "tam-ti-cu-2",
+          "lhs": "(x+2)**2+(x-2)**2+2*t**2-26",
+          "rhs": "2*(x**2+t**2-9)"
+        },
+        {
+          "where": "tam-ti-cu-3",
+          "lhs": "3*(1-3)+(9-3)",
+          "rhs": "0"
+        },
+        {
+          "where": "tam-ti-cu-4",
+          "lhs": "(x-t)-(1-t)",
+          "rhs": "x-1"
+        }
+      ]
+    },
+    {
+      "blurb": "Đặt gốc và trục để biến quan hệ hình học thành những phương trình ít ẩn.",
+      "spot": [
+        "Hình có góc vuông, trục đối xứng hoặc trung điểm nổi bật.",
+        "Đề hỏi khoảng cách, vuông góc hoặc vị trí một điểm trên cạnh."
+      ],
+      "thinking": [
+        "Đặt gốc tại đỉnh vuông hoặc trung điểm. Chọn trục ngang dọc theo một cạnh hoặc đáy.",
+        "Ghi tọa độ, chuyển giả thiết thành phương trình rồi diễn giải nghiệm trở lại trên hình."
+      ],
+      "care": [
+        "Hai trục vuông góc và cùng đơn vị dài khi dùng công thức khoảng cách dưới đây.",
+        "Điểm trên đoạn phải thỏa giới hạn của đoạn. Giữ cả hai dấu khi lấy căn nếu chưa chọn nửa mặt phẳng."
+      ],
+      "mistakes": [
+        "Không tự đặt hai cạnh xiên làm hai trục vuông góc.",
+        "Không gán tung độ bằng độ dài nếu điểm nằm dưới trục ngang."
+      ],
+      "formulas": [
+        "$AB^2=(x_B-x_A)^2+(y_B-y_A)^2$",
+        "$\\vec u\\cdot\\vec v=u_xv_x+u_yv_y$"
+      ],
+      "id": "gan-he-truc",
+      "title": "Gắn hệ trục tọa độ Oxy",
+      "titleEn": "Choosing coordinate axes",
+      "examples": [
+        {
+          "id": "gan-he-truc-1",
+          "prompt": "Tam giác $ABC$ vuông tại $A$, $AB=6, AC=8$. Tính $AM$ với $M$ là trung điểm $BC$.",
+          "steps": [
+            "Chọn $A(0,0), B(6,0), C(0,8)$ nhờ góc vuông tại $A$.",
+            "$M(3,4)$, $AM=\\sqrt{3^2+4^2}=5$."
+          ],
+          "title": "Trung tuyến ứng với cạnh huyền",
+          "result": "$AM=5=BC/2$."
+        },
+        {
+          "id": "gan-he-truc-2",
+          "prompt": "Cho $AB=10$, $CA=CB=13$. Tính chiều cao từ $C$ xuống $AB$.",
+          "steps": [
+            "Lấy trung điểm $AB$ làm gốc, chọn $A(-5,0), B(5,0), C(x,y)$ với $y>0$.",
+            "Trừ hai phương trình khoảng cách được $20x=0$. Khi đó $y^2=169-25=144$."
+          ],
+          "title": "Điểm cách đều hai đầu đáy",
+          "result": "Chiều cao bằng $12$."
+        }
+      ],
+      "practice": [
+        {
+          "id": "gan-he-truc-3",
+          "prompt": "Hình chữ nhật có hai cạnh $5$ và $12$. Tính đường chéo.",
+          "steps": [
+            "Chọn hai đỉnh đối diện $(0,0)$ và $(5,12)$.",
+            "$d^2=25+144=169$, $d>0$."
+          ],
+          "answer": "$d=13$."
+        },
+        {
+          "id": "gan-he-truc-4",
+          "prompt": "Cho $A(0,0), B(8,0), C(2,4)$. Tìm $M$ trên đoạn $AB$ sao cho $MA=MC$.",
+          "steps": [
+            "$M(x,0)$, $0\\le x\\le8$.",
+            "$x^2=(x-2)^2+16\\iff4x=20$."
+          ],
+          "answer": "$M(5,0)$."
+        }
+      ],
+      "links": [
+        {
+          "href": "/t/analytic",
+          "label": "Hình học tọa độ"
+        }
+      ],
+      "verify": [
+        {
+          "where": "gan-he-truc-1",
+          "lhs": "sqrt(3**2+4**2)",
+          "rhs": "5"
+        },
+        {
+          "where": "gan-he-truc-2",
+          "lhs": "sqrt(13**2-5**2)",
+          "rhs": "12"
+        },
+        {
+          "where": "gan-he-truc-3",
+          "lhs": "sqrt(25+144)",
+          "rhs": "13"
+        },
+        {
+          "where": "gan-he-truc-4",
+          "lhs": "x**2-(x-2)**2-16",
+          "rhs": "4*(x-5)"
+        }
+      ]
+    },
+    {
+      "blurb": "Ghép trục x với hàng giá trị u=g(x) để đọc dấu f′(u) theo đúng chiều.",
+      "spot": [
+        "Đề cho bảng dấu hoặc đồ thị $f'$ thay vì công thức $f$.",
+        "Hàm trong đổi chiều nên một mốc trên trục $u$ có thể ứng với nhiều giá trị $x$."
+      ],
+      "thinking": [
+        "Chia trục $x$ thành các nhánh đơn điệu của $g$. Ghi chiều chạy của $u$ trên từng nhánh.",
+        "Giải $g(x)=a$ với từng mốc $a$ của bảng dấu ngoài. Sắp các nghiệm cùng mốc của $g$ theo thứ tự tăng của $x$, rồi nhân hai hàng dấu."
+      ],
+      "care": [
+        "Chỉ giữ $x$ thuộc miền của $g$ với $g(x)$ thuộc miền của $f$.",
+        "Quy tắc dây chuyền cần $g$ khả vi tại $x$ và $f$ khả vi tại $g(x)$. Xét riêng các điểm còn lại."
+      ],
+      "mistakes": [
+        "Trên nhánh giảm, đọc bảng dấu ngoài từ phải sang trái rồi vẫn phải nhân với dấu âm của $g'$.",
+        "Không nhân đôi một mốc ở nơi hai nhánh gặp nhau."
+      ],
+      "formulas": [
+        "$F(x)=f(g(x))$",
+        "$F'(x)=f'(g(x))\\,g'(x)$"
+      ],
+      "id": "ghep-truc",
+      "title": "Ghép trục tọa độ cho hàm hợp",
+      "titleEn": "Aligned axes for composite functions",
+      "examples": [
+        {
+          "id": "ghep-truc-1",
+          "prompt": "Cho $f'(u)=u-1$ trên $\\mathbb R$. Tìm khoảng đồng biến của $F(x)=f(x^2)$.",
+          "steps": [
+            "Khi $x$ đi từ $-\\infty$ đến $0$ rồi đến $+\\infty$, $u=x^2$ giảm về $0$ rồi tăng. Mốc $u=1$ cho $x=\\pm1$.",
+            "Qua các mốc $-1,0,1$, dấu của $x^2-1$ lần lượt là $+,-,-,+$. Nhân với dấu của $2x$ được $-,+,-,+$."
+          ],
+          "title": "Hai nhánh qua cùng một mốc",
+          "result": "Đồng biến trên từng khoảng $(-1,0)$ và $(1,+\\infty)$."
+        },
+        {
+          "id": "ghep-truc-2",
+          "prompt": "Biết $f'(u)>0$ khi $u<2$ và $f'(u)<0$ khi $u>2$, $f$ khả vi trên $\\mathbb R$. Xét $F(x)=f(5-3x)$.",
+          "steps": [
+            "$5-3x=2\\iff x=1$. Khi $x<1$ thì $u>2$, nên $f'(u)<0$.",
+            "$F'=-3f'(5-3x)$ dương bên trái và âm bên phải $1$."
+          ],
+          "title": "Đọc ngược trục ngoài",
+          "result": "Cực đại tại $x=1$, giá trị $f(2)$."
+        }
+      ],
+      "practice": [
+        {
+          "id": "ghep-truc-3",
+          "prompt": "Cho $f'(u)=u-4$. Tìm các nghiệm của $[f(x^2+5)]'=0$ trên $\\mathbb R$.",
+          "steps": [
+            "Mốc $4$ nằm ngoài miền giá trị $[5,+\\infty)$ của hàm trong.",
+            "$2x(x^2+1)=0\\iff x=0$."
+          ],
+          "answer": "$x=0$."
+        },
+        {
+          "id": "ghep-truc-4",
+          "prompt": "Cho $f'(u)=u$. Trên khoảng nào $F(x)=f(2-x)$ nghịch biến?",
+          "steps": [
+            "Hàm trong giảm và đi qua $0$ khi $x=2$.",
+            "$F'(x)=-(2-x)<0\\iff x<2$."
+          ],
+          "answer": "$(-\\infty,2)$."
+        }
+      ],
+      "links": [
+        {
+          "href": "/t/derivative",
+          "label": "Đạo hàm"
+        }
+      ],
+      "verify": [
+        {
+          "where": "ghep-truc-1",
+          "lhs": "diff(x**4/2-x**2,x)",
+          "rhs": "2*x*(x**2-1)"
+        },
+        {
+          "where": "ghep-truc-2",
+          "lhs": "5-3*x-2",
+          "rhs": "-3*(x-1)"
+        },
+        {
+          "where": "ghep-truc-3",
+          "lhs": "diff((x**2+5)**2/2-4*(x**2+5),x)",
+          "rhs": "2*x*(x**2+1)"
+        },
+        {
+          "where": "ghep-truc-4",
+          "lhs": "diff((2-x)**2/2,x)",
+          "rhs": "x-2"
+        }
+      ]
+    },
+    {
+      "blurb": "Tìm các điểm có thể là cực trị rồi kiểm tra sự đổi dấu hoặc so sánh giá trị lân cận.",
+      "spot": [
+        "Đề yêu cầu đếm cực trị của $f(g(x))$ hoặc phân loại từng điểm dừng.",
+        "Có nghiệm bội, hai nhân tử cùng triệt tiêu hoặc hàm có góc nhọn."
+      ],
+      "thinking": [
+        "Liệt kê nghiệm của $g'=0$ và $f'(g(x))=0$. Bổ sung các điểm trong miền xác định mà đạo hàm không tồn tại.",
+        "Gộp nghiệm trùng. Nếu hàm liên tục tại mốc, xét dấu đạo hàm ở hai phía để phân loại."
+      ],
+      "care": [
+        "Ở đây xét cực trị trong miền trong. Khi tìm giá trị lớn nhất, nhỏ nhất trên đoạn, so sánh cả hai đầu mút.",
+        "Nếu dấu đạo hàm không ổn định gần mốc, dùng định nghĩa thay vì suy đoán từ vài giá trị."
+      ],
+      "mistakes": [
+        "Đạo hàm bằng 0 chưa đủ để kết luận có cực trị.",
+        "Phân biệt hoành độ cực trị với giá trị cực trị. Hai điểm khác nhau có thể cùng giá trị."
+      ],
+      "formulas": [
+        "$F'=f'(g(x))g'(x)$",
+        "$+\\to-:\\ \\max_{\\rm loc}$",
+        "$-\\to+:\\ \\min_{\\rm loc}$"
+      ],
+      "id": "cuc-tri-ham-hop",
+      "title": "Cực trị hàm hợp",
+      "titleEn": "Extrema of composite functions",
+      "examples": [
+        {
+          "id": "cuc-tri-ham-hop-1",
+          "prompt": "Tìm cực trị của $F(x)=(x^2-4)^2$ trên $\\mathbb R$.",
+          "steps": [
+            "$F'(x)=4x(x-2)(x+2)$. Các mốc là $-2,0,2$.",
+            "Từ trái sang phải dấu là $-,+,-,+$. Thế từng hoành độ vào $F$."
+          ],
+          "title": "Hai điểm cùng đạt đáy",
+          "result": "Cực tiểu tại $x=\\pm2$ với giá trị $0$. Cực đại địa phương tại $0$ với giá trị $16$."
+        },
+        {
+          "id": "cuc-tri-ham-hop-2",
+          "prompt": "Đếm điểm cực trị của $F(x)=(x^2-1)^3$ trên $\\mathbb R$.",
+          "steps": [
+            "$F'(x)=6x(x^2-1)^2$. Các nghiệm là $-1,0,1$.",
+            "Bình phương không đổi dấu qua $\\pm1$. Chỉ tại $0$ đạo hàm chuyển từ âm sang dương."
+          ],
+          "title": "Điểm dừng không đổi chiều",
+          "result": "Một điểm cực tiểu tại $x=0$, giá trị $-1$."
+        }
+      ],
+      "practice": [
+        {
+          "id": "cuc-tri-ham-hop-3",
+          "prompt": "Tìm cực trị của $F(x)=\\sqrt{(x-3)^2}$ trên $\\mathbb R$.",
+          "steps": [
+            "$F(x)=\\lvert x-3\\rvert\\ge0$.",
+            "Tại $3$ hàm không khả vi nhưng đạt $0$. Hàm giảm trước $3$ rồi tăng."
+          ],
+          "answer": "Cực tiểu duy nhất tại $x=3$, giá trị $0$."
+        },
+        {
+          "id": "cuc-tri-ham-hop-4",
+          "prompt": "Tìm giá trị lớn nhất và nhỏ nhất của $(x^2-1)^2$ trên $[0,2]$.",
+          "steps": [
+            "Đạo hàm $4x(x^2-1)$ chỉ bằng $0$ tại $1$ trong khoảng mở.",
+            "$F(0)=1,\\ F(1)=0,\\ F(2)=9$."
+          ],
+          "answer": "Nhỏ nhất $0$ tại $1$, lớn nhất $9$ tại $2$."
+        }
+      ],
+      "links": [
+        {
+          "href": "/t/survey",
+          "label": "Khảo sát hàm số"
+        }
+      ],
+      "verify": [
+        {
+          "where": "cuc-tri-ham-hop-1",
+          "lhs": "diff((x**2-4)**2,x)",
+          "rhs": "4*x*(x-2)*(x+2)"
+        },
+        {
+          "where": "cuc-tri-ham-hop-2",
+          "lhs": "diff((x**2-1)**3,x)",
+          "rhs": "6*x*(x**2-1)**2"
+        },
+        {
+          "where": "cuc-tri-ham-hop-3",
+          "lhs": "sqrt((x-3)**2)**2",
+          "rhs": "(x-3)**2"
+        },
+        {
+          "where": "cuc-tri-ham-hop-4",
+          "lhs": "diff((x**2-1)**2,x)",
+          "rhs": "4*x*(x**2-1)"
+        }
+      ]
+    },
+    {
+      "blurb": "Biến đường gấp khúc qua một đường thẳng thành đoạn thẳng bằng cách lấy điểm đối xứng.",
+      "spot": [
+        "Hai điểm cố định nằm cùng phía một đường thẳng, điểm nối di động trên đường đó.",
+        "Cần tối thiểu hóa tổng hai độ dài với cùng hệ số."
+      ],
+      "thinking": [
+        "Phản xạ $A$ qua đường thẳng $d$ thành $A'$. Với $M$ trên $d$ ta có $MA=MA'$.",
+        "Nối $A'B$. Nếu đoạn này cắt miền cho phép, giao điểm cho dấu bằng trong bất đẳng thức tam giác."
+      ],
+      "care": [
+        "Nếu $A,B$ ở hai phía thì dùng ngay đoạn $AB$ khi giao điểm hợp lệ.",
+        "Nếu chỉ được chọn trên đoạn, kiểm tra giao điểm có nằm trên đoạn đó hay không."
+      ],
+      "mistakes": [
+        "Chỉ thẳng hàng chưa đủ. $M$ cần nằm giữa hai đầu đường đi đã biến đổi.",
+        "Không áp dụng trực tiếp cho $2MA+MB$ vì hai độ dài có trọng số khác nhau."
+      ],
+      "formulas": [
+        "$MA+MB=MA'+MB\\ge A'B$",
+        "$(a,b)\\xrightarrow{Ox}(a,-b)$"
+      ],
+      "id": "phan-xa",
+      "title": "Phản xạ tìm đường đi ngắn nhất",
+      "titleEn": "Shortest paths by reflection",
+      "examples": [
+        {
+          "id": "phan-xa-1",
+          "prompt": "Cho $A(0,2),B(6,4)$. Tìm $M$ trên $Ox$ để $MA+MB$ nhỏ nhất.",
+          "steps": [
+            "Phản xạ $A$ thành $A'(0,-2)$. Đường thẳng $A'B$ có phương trình $y=x-2$.",
+            "Cho $y=0$ được $x=2$. Vì $0<2<6$, giao điểm nằm trên đoạn $A'B$."
+          ],
+          "title": "Đi qua trục ngang",
+          "result": "$M(2,0)$, $MA+MB=6\\sqrt2$."
+        },
+        {
+          "id": "phan-xa-2",
+          "prompt": "Cho $A(1,-3),B(5,3)$. Tìm tổng $MA+MB$ nhỏ nhất khi $M$ trên $Ox$.",
+          "steps": [
+            "Đoạn $AB$ đã cắt $Ox$ tại trung điểm $M(3,0)$.",
+            "$MA+MB\\ge AB=\\sqrt{4^2+6^2}$."
+          ],
+          "title": "Hai phía khác nhau",
+          "result": "Giá trị nhỏ nhất là $2\\sqrt{13}$ tại $M(3,0)$."
+        }
+      ],
+      "practice": [
+        {
+          "id": "phan-xa-3",
+          "prompt": "Cho $A(2,0), B(2,6)$. Tìm điểm trên $Oy$ tối thiểu hóa tổng khoảng cách đến $A,B$.",
+          "steps": [
+            "Phản xạ qua $Oy$ được $A'(-2,0)$.",
+            "Đoạn $A'B$ cắt trục tại trung điểm $(0,3)$."
+          ],
+          "answer": "$M(0,3)$, $MA+MB=2\\sqrt{13}$."
+        },
+        {
+          "id": "phan-xa-4",
+          "prompt": "Cho $A(0,1),B(4,1)$ và $M(x,0)$ với $0\\le x\\le1$. Tìm tổng khoảng cách nhỏ nhất.",
+          "steps": [
+            "Giao điểm sau phản xạ có $x=2$ nên bị loại. Đặt $h(t)=t/\\sqrt{1+t^2}$, có $h'(t)=(1+t^2)^{-3/2}>0$.",
+            "Đạo hàm của tổng là $h(x)-h(4-x)<0$ vì $x<4-x$ trên đoạn đã cho."
+          ],
+          "answer": "Giá trị nhỏ nhất là $\\sqrt2+\\sqrt{10}$ tại $M(1,0)$."
+        }
+      ],
+      "links": [
+        {
+          "href": "/t/analytic",
+          "label": "Hình học tọa độ"
+        }
+      ],
+      "verify": [
+        {
+          "where": "phan-xa-1",
+          "lhs": "sqrt(2**2+2**2)+sqrt(4**2+4**2)",
+          "rhs": "6*sqrt(2)"
+        },
+        {
+          "where": "phan-xa-2",
+          "lhs": "sqrt(4**2+6**2)",
+          "rhs": "2*sqrt(13)"
+        },
+        {
+          "where": "phan-xa-3",
+          "lhs": "sqrt(4**2+6**2)",
+          "rhs": "2*sqrt(13)"
+        },
+        {
+          "where": "phan-xa-4",
+          "lhs": "diff(t/sqrt(1+t**2),t)",
+          "rhs": "1/(1+t**2)**Rational(3,2)"
+        }
       ]
     }
   ]

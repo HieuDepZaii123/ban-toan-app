@@ -1,0 +1,688 @@
+{
+  "slug": "hinh-hoc",
+  "title": "Géométrie",
+  "titleEn": "Geometry",
+  "summary": "Vecteurs, coordonnées, triangles, cercles et solides.",
+  "summaryEn": "Vectors, coordinates, triangles, circles and solids.",
+  "subtitle": "D'une direction au volume",
+  "overview": "Indiquez la base, la hauteur ou la normale sur la figure. Puis vérifiez longueur, aire et volume avec leurs bonnes unités.",
+  "accent": "8C412A",
+  "topics": [
+    {
+      "id": "vector",
+      "label": "Vecteurs et matrices",
+      "labelEn": "Vectors and matrices"
+    },
+    {
+      "id": "analytic",
+      "label": "Géométrie analytique",
+      "labelEn": "Coordinate geometry"
+    },
+    {
+      "id": "triangle",
+      "label": "Figures planes et de l'espace",
+      "labelEn": "Plane and solid figures"
+    }
+  ],
+  "pages": [
+    {
+      "topic": "vector",
+      "title": "Extrémités et longueur",
+      "keywords": "vecteur coordonnées Oxy Oxyz distance règle des trois points Pythagore",
+      "lead": "Le chemin de $A$ par $B$ jusqu'à $C$ peut être plus long qu'une droite. En revanche le vecteur translation final ne dépend que des deux extrémités.",
+      "figure": "vector",
+      "entries": [
+        {
+          "title": "Règle des trois points",
+          "tex": "\\overrightarrow{AB}+\\overrightarrow{BC}=\\overrightarrow{AC}",
+          "meaning": "Deux déplacements consécutifs s'ajoutent composante par composante. Inverser les extrémités d'un pas change le signe du vecteur.",
+          "condition": "Tous les points sont dans le même repère. La formule reste valable si deux points coïncident.",
+          "kind": "proof",
+          "why": "Écrire en vecteurs position $\\overrightarrow{AB}=B-A$ et $\\overrightarrow{BC}=C-B$. En additionnant, $B$ s'annule et il reste $C-A$. En particulier $\\overrightarrow{BA}=-\\overrightarrow{AB}$.",
+          "example": "$A=(1,1)$, $B=(4,1)$, $C=(4,5)$. La somme $(3,0)+(0,4)=(3,4)$ est exactement $\\overrightarrow{AC}$."
+        },
+        {
+          "title": "Longueur d'un vecteur dans l'espace",
+          "tex": "\\|u\\|=\\sqrt{x^2+y^2+z^2},\\qquad u=(x,y,z)",
+          "meaning": "La longueur est positive. Dans le plan $Oxy$, on ignore la composante $z$.",
+          "condition": "Repère orthonormé : axes perpendiculaires et unités de mesure identiques.",
+          "kind": "proof",
+          "why": "Projeter $u$ sur $Oxy$ : par Pythagore, le carré de la projection vaut $x^2+y^2$. Une seconde application avec la hauteur $|z|$ donne la longueur ; on prend la racine positive car la longueur est positive.",
+          "example": "Pour les trois points ci-dessus, $AC=\\sqrt{3^2+4^2}=5$ alors que le trajet $AB+BC=7$. Le vecteur $(3,4,12)$ a pour longueur $13$."
+        }
+      ],
+      "check": {
+        "question": "Soit $A=(-1,2,3)$ et $B=(1,-1,9)$. Trouver $\\overrightarrow{BA}$ et $AB$.",
+        "hint": "Soustraire les coordonnées du départ de celles de l'arrivée, puis calculer la longueur.",
+        "solution": "$\\overrightarrow{BA}=A-B=(-2,3,-6)$, longueur $\\sqrt{4+9+36}=7$. L'opposé $(2,-3,6)$ a encore pour longueur $7$."
+      }
+    },
+    {
+      "topic": "vector",
+      "title": "Milieu et barycentre",
+      "keywords": "médiane coordonnées rapport de division 2 1 barycentre",
+      "lead": "La moyenne des coordonnées a un sens géométrique clair : deux points donnent le milieu, trois sommets le barycentre.",
+      "entries": [
+        {
+          "title": "Rationner un segment",
+          "tex": "M=(1-t)A+tB,\\qquad 0\\le t\\le1",
+          "meaning": "$t$ est la fraction du segment parcourue de $A$ vers $B$. Le milieu correspond à $t=1/2$.",
+          "condition": "Utiliser les vecteurs position des points $A,B$. Pour déterminer $t$ à partir de $M$, il faut $A\\ne B$.",
+          "kind": "proof",
+          "why": "De $\\overrightarrow{AM}=t\\overrightarrow{AB}$ on tire $M-A=t(B-A)$, d'où la formule. Pour $0<t<1$, le rapport des longueurs vaut $AM/MB=t/(1-t)$.",
+          "example": "Pour $A=(1,2)$ et $B=(7,5)$, le point au tiers du chemin vaut $(1,2)+(6,3)/3=(3,3)$ et le milieu $(4,7/2)$."
+        },
+        {
+          "title": "Barycentre du triangle",
+          "tex": "G=\\frac{A+B+C}{3}",
+          "meaning": "Le barycentre divise chaque médiane dans le rapport $2:1$ depuis le sommet.",
+          "condition": "$A,B,C$ sont les trois sommets d'un triangle non dégénéré ; on calcule composante par composante.",
+          "kind": "proof",
+          "why": "Poser $M=(B+C)/2$. Comme $G=A+\\tfrac23(M-A)$, le point $G$ appartient à la médiane $AM$ et $AG=2GM$. En permutant les sommets, les deux autres médiances passent aussi par $G$.",
+          "example": "Avec $A=(0,0)$, $B=(6,0)$, $C=(0,3)$ : $G=(2,1)$ et $M=(3,3/2)$. Comme $A$ est à l'origine, bien $G=\\tfrac23 M$."
+        }
+      ],
+      "check": {
+        "question": "Sachant $G=(2,3)$, $A=(1,1)$ et $B=(5,2)$, trouver le sommet $C$.",
+        "hint": "Isoler le vecteur position $C$ dans l'égalité $3G=A+B+C$.",
+        "solution": "$C=3G-A-B=(6,9)-(1,1)-(5,2)=(0,6)$. Vérification : moyenne des abscisses $2$, moyenne des ordonnées $3$."
+      }
+    },
+    {
+      "topic": "vector",
+      "title": "Angle et projection orthogonale",
+      "keywords": "scalar product produit scalaire cosinus orthogonal projection",
+      "lead": "Quelle part d'un vecteur va dans le même sens que l'autre ? La projection répond avec une amplitude et un signe.",
+      "figure": "projection",
+      "entries": [
+        {
+          "title": "Produit scalaire et angle",
+          "tex": "u\\cdot v=\\sum_i u_iv_i=\\|u\\|\\,\\|v\\|\\cos\\theta",
+          "meaning": "Le signe du produit scalaire distingue deux vecteurs différents de $0$ dont l'angle est inférieur, égal ou supérieur à $90^\\circ$.",
+          "condition": "Repère orthonormé. Le produit des coordonnées se calcule toujours, mais l'angle $\\theta\\in[0,\\pi]$ n'est défini que si $u,v$ sont tous deux différents de $0$.",
+          "kind": "proof",
+          "why": "Développer $\\|u-v\\|^2=\\|u\\|^2+\\|v\\|^2-2\\sum_i u_iv_i$ en coordonnées. D'autre part, la loi des cosinus donne la même longueur avec le dernier terme $-2\\|u\\|\\|v\\|\\cos\\theta$. On compare les deux expressions. Pour deux vecteurs colinéaires, on vérifie directement par le signe.",
+          "example": "$u=(1,2,-1)$ et $v=(2,-1,0)$ donnent $2-2+0=0$. Les deux étant différents de $0$, les vecteurs sont orthogonaux."
+        },
+        {
+          "title": "Vecteur projeté",
+          "tex": "\\operatorname{proj}_v u=\\frac{u\\cdot v}{v\\cdot v}v",
+          "meaning": "Séparer $u$ en une composante selon $v$ et un reste perpendiculaire à $v$.",
+          "condition": "$v\\ne0$. Le coefficient peut être négatif, mais la longueur projetée reste positive.",
+          "kind": "proof",
+          "why": "Écrire la projection $tv$. La condition de reste orthogonal donne $(u-tv)\\cdot v=0$, d'où $t=(u\\cdot v)/(v\\cdot v)$ car $v\\cdot v>0$. Par Pythagore, c'est aussi le point de la droite le plus proche de $u$.",
+          "example": "Pour $u=(3,1)$ et $v=(1,1)$, $t=4/2=2$. La projection vaut $(2,2)$ et le reste $(1,-1)$ est orthogonal à $v$."
+        }
+      ],
+      "check": {
+        "question": "Projeter $u=(-2,3)$ sur la droite d'origine de vecteur directeur $v=(2,0)$. Changer $v$ en $-v$ modifie-t-il la projection ?",
+        "hint": "Calculer le coefficient $t$ puis multiplier par le vecteur directeur.",
+        "solution": "$t=-4/4=-1$ donc la projection vaut $(-2,0)$. Remplacer $v$ par $-v$ fait passer $t$ à $1$ : le vecteur obtenu ne change pas. Le reste $(0,3)$ est orthogonal à l'axe des abscisses."
+      }
+    },
+    {
+      "topic": "vector",
+      "title": "Déterminant et aire orientée",
+      "keywords": "déterminant colinéaire aire d'un triangle determinant",
+      "lead": "Deux vecteurs construisent un parallélogramme. Faire glisser l'un le long de l'autre ne change ni la base ni la hauteur.",
+      "figure": "det",
+      "entries": [
+        {
+          "title": "Déterminant de deux vecteurs",
+          "tex": "D=\\det(u,v)=ad-bc,\\qquad u=(a,b),\\ v=(c,d)",
+          "meaning": "$|D|$ est l'aire du parallélogramme. Quand $D\\ne0$, le signe de $D$ note le sens de la rotation courte de $u$ vers $v$ dans le repère $Oxy$ direct.",
+          "condition": "Repère orthonormé. Si $u\\ne0$, $D=0$ équivaut à ce que $v$ soit un multiple de $u$.",
+          "kind": "proof",
+          "why": "Pour $u\\ne0$, le vecteur unité orthogonal à gauche vaut $n=(-b,a)/\\|u\\|$ ; la hauteur signée vaut $v\\cdot n=(ad-bc)/\\|u\\|$ et multipliée par la base donne $D$. Pour $u=0$, aire et déterminant valent $0$.",
+          "example": "Pour $u=(3,1)$ et $v=(1,2)$, $D=6-1=5$. Interchanger les deux vecteurs fait $D$ passer à $-5$ mais l'aire reste $5$."
+        },
+        {
+          "title": "Aire d'un triangle en coordonnées",
+          "tex": "S_{ABC}=\\tfrac12|\\det(B-A,C-A)|",
+          "meaning": "Une aire égale à $0$ donne un test de colinéarité sans division par la différence des abscisses.",
+          "condition": "$A,B,C$ sont dans un repère orthonormé du plan. Trois points distincts sont colinéaires si et seulement si le déterminant vaut $0$.",
+          "kind": "proof",
+          "why": "Le parallélogramme formé par $\\overrightarrow{AB},\\overrightarrow{AC}$ est coupé en deux triangles égaux par la diagonale reliant les extrémités. Le cas dégénéré a une aire $0$.",
+          "example": "$A=(1,1)$, $B=(4,2)$, $C=(2,3)$. Avec les deux vecteurs ci-dessus, $S_{ABC}=5/2$ unités carrées."
+        }
+      ],
+      "check": {
+        "question": "Trouver $m$ tel que $A=(2,1)$, $B=(2,4)$, $C=(m,7)$ soient alignés.",
+        "hint": "Calculer le déterminant même si $\\Delta x=0$.",
+        "solution": "$\\overrightarrow{AB}=(0,3)$ et $\\overrightarrow{AC}=(m-2,6)$. Le déterminant $-3(m-2)=0$ donne $m=2$ : les trois points sont alors sur $x=2$."
+      }
+    },
+    {
+      "topic": "vector",
+      "title": "Système à deux inconnues et matrice inverse",
+      "keywords": "Cramer système linéaire matrice carrée d'ordre 2 dégénéré",
+      "lead": "Chaque équation linéaire à deux inconnées avec au moins un coefficient différent de $0$ représente une droite. Le déterminant dit si les deux droites ont une unique intersection.",
+      "entries": [
+        {
+          "title": "Règle de Cramer pour deux inconnées",
+          "tex": "x=\\frac{ed-bf}{D},\\qquad y=\\frac{af-ec}{D},\\qquad D=ad-bc",
+          "meaning": "Résoudre $ax+by=e$, $cx+dy=f$ en éliminant successivement chaque inconnue.",
+          "condition": "$D\\ne0$. Si $D=0$, on opère sur les lignes pour distinguer absence de solution et infinité de solutions.",
+          "kind": "proof",
+          "why": "Multiplier la première équation par $d$ puis retrancher la seconde multipliée par $b$ : $Dx=ed-bf$. De même, la seconde multipliée par $a$ moins la première multipliée par $c$ donne $Dy=af-ec$. Remettant ces valeurs dans le système, on retrouve $e,f$.",
+          "example": "Le système $2x+y=5$, $x-y=1$ a $D=-3$, $x=(-5-1)/(-3)=2$, $y=(2-5)/(-3)=1$. Vérification : $5$ et $1$."
+        },
+        {
+          "title": "Matrice inverse d'ordre 2",
+          "tex": "\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}^{-1}=\\frac1{ad-bc}\\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}",
+          "meaning": "L'inverse annule une transformation linéaire et se réutilise pour de nombreux membres de droite.",
+          "condition": "$D=ad-bc\\ne0$. Si $D=0$, les images des deux vecteurs de base sont sur une même droite passant par l'origine : le retour n'est pas unique.",
+          "kind": "proof",
+          "why": "Multiplier la matrice d'origine par la matrice des cofacteurs, dans les deux ordres. Les termes diagonaux valent $ad-bc$, les autres $0$ ; divisant par $D$ on obtient la matrice identité.",
+          "example": "L'inverse de la matrice du système ci-dessus est $\\tfrac13\\begin{pmatrix}1&1\\\\1&-2\\end{pmatrix}$. Multipliée par la colonne $(5,1)^T$, elle donne $(2,1)^T$."
+        }
+      ],
+      "check": {
+        "question": "Étudier $x+2y=3$ et $2x+4y=m$. Quand le système a-t-il des solutions ? Combien ?",
+        "hint": "Soustraire deux fois la première ligne de la seconde.",
+        "solution": "Il reste $0=m-6$. Si $m\\ne6$, aucune solution. Si $m=6$, toutes les paires $(3-2t,t)$ avec $t$ réel conviennent : une infinité de solutions. Le déterminant vaut toujours $0$."
+      }
+    },
+    {
+      "topic": "analytic",
+      "title": "Deux écritures d'une droite",
+      "keywords": "droite équation générale paramètres normale vecteur directeur",
+      "lead": "Pour tracer une droite, on donne soit la direction à suivre, soit la direction interdite. Les deux écritures sont équivalentes.",
+      "entries": [
+        {
+          "title": "Forme paramétrique",
+          "tex": "(x,y)=(x_0,y_0)+t(u,v),\\qquad t\\in\\mathbb R",
+          "meaning": "Le point de départ $P_0=(x_0,y_0)$ et $d=(u,v)$ fixant la direction.",
+          "condition": "$d\\ne(0,0)$. Une composante peut valoir $0$ : on garde alors la forme paramétrique pour éviter de diviser par $0$.",
+          "kind": "definition",
+          "why": "Le point $P$ est sur la droite passant par $P_0$ de direction $d$ si et seulement si $P-P_0$ est un multiple de $d$. Faire varier $t$ sur tout $\\mathbb R$ parcourt les deux côtés.",
+          "example": "Vers $(2,-1)$ de direction $(0,3)$ : $x=2$ et $y=-1+3t$. C'est la droite verticale $x=2$."
+        },
+        {
+          "title": "Forme générale",
+          "tex": "a(x-x_0)+b(y-y_0)=0",
+          "meaning": "Le vecteur normal $n=(a,b)$ perpendiculaire à la droite est la normale ; en développant, $ax+by+c=0$.",
+          "condition": "$(a,b)\\ne(0,0)$, $c=-ax_0-by_0$.",
+          "kind": "proof",
+          "why": "La condition $n\\cdot(P-P_0)=0$ donne l'équation ci-dessus. Comme $(-b,a)$ est orthogonal à $n$ et différent de $0$, toute solution s'écrit $P_0+t(-b,a)$.",
+          "example": "Par $(1,2)$ avec la normale $(3,-1)$ : $3(x-1)-(y-2)=0$, soit $3x-y-1=0$. Un vecteur directeur possible est $(1,3)$."
+        }
+      ],
+      "check": {
+        "question": "Écrire l'équation de la droite passant par $A=(1,4)$ et $B=(5,2)$.",
+        "hint": "Prendre le vecteur directeur $B-A$ puis choisir un vecteur de produit scalaire égal à $0$ avec lui.",
+        "solution": "$B-A=(4,-2)$ est orthogonal à $(1,2)$. Donc $(x-1)+2(y-4)=0$, soit $x+2y-9=0$ ; $A$ et $B$ le vérifient tous deux."
+      }
+    },
+    {
+      "topic": "analytic",
+      "title": "Pied de la perpendiculaire et distance",
+      "keywords": "distance point droite symétrie projection Oxy Oxyz",
+      "lead": "Une même équation de droite peut se multiplier ; la distance géométrique, elle, ne change pas.",
+      "figure": "foot",
+      "entries": [
+        {
+          "title": "Distance d'un point à une droite",
+          "tex": "d(P,\\ell)=\\frac{|ax_0+by_0+c|}{\\sqrt{a^2+b^2}}",
+          "meaning": "Le numérateur est l'écart non normalisé selon la normale ; diviser par la longueur de la normale ramène à une unité de longueur.",
+          "condition": "$P=(x_0,y_0)$, $\\ell: ax+by+c=0$, $n=(a,b)\\ne0$ dans un repère orthonormé.",
+          "kind": "proof",
+          "why": "Prendre un point $Q$ quelconque sur $\\ell$ : la distance vaut le module de la projection de $P-Q$ sur $n$. Comme $n\\cdot Q=-c$, le produit $n\\cdot(P-Q)$ vaut $n\\cdot P+c$. On divise la valeur absolue par $\\|n\\|$.",
+          "example": "Pour $P=(3,1)$, la distance à $x+y-2=0$ vaut $|3+1-2|/\\sqrt2=\\sqrt2$."
+        },
+        {
+          "title": "Pied de la perpendiculaire et point symétrique",
+          "tex": "H=P-\\frac{n\\cdot P+c}{n\\cdot n}n,\\qquad P'=2H-P",
+          "meaning": "$H$ est le point de la droite le plus proche de $P$ ; $P'$ est de l'autre côté, à la même distance que $P$.",
+          "condition": "$n\\ne0$. La même formule s'applique au plan de l'espace $n\\cdot X+c=0$.",
+          "kind": "proof",
+          "why": "Écrire $H=P-tn$ : le segment projeté suit la normale. Substituer dans $n\\cdot H+c=0$ donne $t=(n\\cdot P+c)/(n\\cdot n)$. Comme $H$ est le milieu de $PP'$, on a $P'=2H-P$.",
+          "example": "Pour le point et la droite ci-dessus, $t=2/2=1$, $H=(2,0)$ et $P'=(1,-1)$ ; le milieu de $P,P'$ est bien $H$."
+        }
+      ],
+      "check": {
+        "question": "Trouver le pied de la perpendiculaire et le point symétrique de $(4,-2)$ par rapport à $x=1$.",
+        "hint": "La perpendiculaire étant verticale, la normale est horizontale : seule l'abscisse change.",
+        "solution": "Avec $n=(1,0),c=-1$, $t=3$. Pied $H=(1,-2)$, point symétrique $P'=(-2,-2)$ ; les deux points sont à distance $3$ de la droite."
+      }
+    },
+    {
+      "topic": "analytic",
+      "title": "Cercle et tangente",
+      "keywords": "cercle centre rayon complet du carré corde",
+      "lead": "L'équation du cercle dit que tous les points du cercle sont à la même distance d'un centre fixe.",
+      "entries": [
+        {
+          "title": "Du développement au centre et au rayon",
+          "tex": "x^2+y^2+Dx+Ey+F=0,\\qquad R^2=\\frac{D^2+E^2}{4}-F",
+          "meaning": "Le centre vaut $I=(-D/2,-E/2)$. Le signe de $R^2$ indique si l'ensemble est un vrai cercle.",
+          "condition": "Les deux carrés ont des coefficients égaux ramenés à $1$ et il n'y a pas de terme $xy$. Un cercle non dégénéré exige $R^2>0$.",
+          "kind": "proof",
+          "why": "Compléter les deux carrés donne $(x+D/2)^2+(y+E/2)^2=R^2$ ; le membre de gauche est le carré de la distance à $I$. Pour $R^2=0$ il ne reste que le centre, pour $R^2<0$ aucun point réel.",
+          "example": "$x^2+y^2-4x+2y-4=0$ devient $(x-2)^2+(y+1)^2=9$, donc $I=(2,-1)$ et $R=3$."
+        },
+        {
+          "title": "Tangente en un point du cercle",
+          "tex": "(P-I)\\cdot(X-P)=0",
+          "meaning": "Le rayon passant par le point de contact est normal à la tangente. $X$ désigne un point variable de la droite cherchée.",
+          "condition": "$P$ doit appartenir au cercle de centre $I$ et de rayon $R>0$.",
+          "kind": "proof",
+          "why": "Tout $X\\ne P$ sur la droite passant par $P$ et perpendiculaire à $IP$ vérifie $IX^2=IP^2+PX^2>R^2$ : la droite ne coupe le cercle qu'en $P$. Sinon le pied de $I$ n'est pas $P$ et le symétrique de $P$ fournit une seconde intersection.",
+          "example": "Pour $I=(2,-1)$ et $P=(5,-1)$, la normale vaut $(3,0)$ et la tangente $x=5$."
+        }
+      ],
+      "check": {
+        "question": "Trouver la tangente à $x^2+y^2=25$ en $P=(3,4)$.",
+        "hint": "Vérifier que $P$ est sur le cercle puis utiliser la normale $P-I$.",
+        "solution": "Comme $3^2+4^2=25$, $P$ est sur le cercle. La normale $(3,4)$ donne $3(x-3)+4(y-4)=0$, soit $3x+4y=25$ ; la distance de l'origine à cette droite vaut $25/5=5$."
+      }
+    },
+    {
+      "topic": "analytic",
+      "title": "Plan dans l'espace",
+      "keywords": "normale produit vectoriel distance point plan",
+      "lead": "Dans l'espace, une direction et un point donnent une droite ; une normale et un point donnent le plan tout entier.",
+      "entries": [
+        {
+          "title": "Équation d'un plan et distance",
+          "tex": "\\Pi: ax+by+cz+d=0,\\qquad d(P,\\Pi)=\\frac{|n\\cdot P+d|}{\\|n\\|}",
+          "meaning": "Ici $n=(a,b,c)$ donne la direction perpendiculaire au plan et $d$ est le terme libre de l'équation.",
+          "condition": "$n\\ne0$, repère $Oxyz$ orthonormé, $\\|n\\|=\\sqrt{a^2+b^2+c^2}$.",
+          "kind": "proof",
+          "why": "Pour un point $Q$ du plan, tout $X$ du plan vérifie $n\\cdot(X-Q)=0$, d'où $d=-n\\cdot Q$. Le module de la projection de $P-Q$ sur la normale unité vaut $|n\\cdot P+d|/\\|n\\|$.",
+          "example": "Pour $P=(1,2,3)$, la distance au plan $2x-y+2z-3=0$ vaut $|2-2+6-3|/3=1$."
+        },
+        {
+          "title": "Normale à partir de deux vecteurs",
+          "tex": "u\\times v=(u_2v_3-u_3v_2,\\ u_3v_1-u_1v_3,\\ u_1v_2-u_2v_1)",
+          "meaning": "Le produit vectoriel permet d'obtenir le plan passant par $A,B,C$ à partir de $u=B-A$ et $v=C-A$.",
+          "condition": "Repère orthonormé direct. Pour une normale non nulle, les deux vecteurs doivent être linéairement indépendants pour obtenir une normale différente de $0$.",
+          "kind": "proof",
+          "why": "En substituant chaque coordonnée dans $(u\\times v)\\cdot u$ et $(u\\times v)\\cdot v$, trois produits s'annulent dans chaque somme. Si toutes les composantes du produit vectoriel valent $0$, tous les mineurs d'ordre 2 valent aussi $0$ : les deux vecteurs sont dépendants.",
+          "example": "$u=(1,0,1)$ et $v=(0,1,1)$ donnent $u\\times v=(-1,-1,1)$ ; le plan passant par l'origine est $-x-y+z=0$."
+        }
+      ],
+      "check": {
+        "question": "Trouver le plan passant par $A=(1,0,0)$, $B=(0,1,0)$, $C=(0,0,1)$ et la distance de $O$ à ce plan.",
+        "hint": "Calculer $(B-A)\\times(C-A)$ puis substituer un point pour déterminer le terme libre.",
+        "solution": "$(-1,1,0)\\times(-1,0,1)=(1,1,1)$. En substituant $A$ : $x+y+z=1$, que les deux autres points vérifient aussi. La distance de $O$ vaut $1/\\sqrt3=\\sqrt3/3$."
+      }
+    },
+    {
+      "topic": "analytic",
+      "title": "Droite et plan",
+      "keywords": "intersection parallèle perpendiculaire angle droite-plan",
+      "lead": "Plutôt que de résoudre trois inconnues, on avance le long de la droite avec un paramètre et l'on regarde quand on atteint le plan.",
+      "entries": [
+        {
+          "title": "Paramètre de l'intersection",
+          "tex": "X=P+tu,\\qquad t=-\\frac{n\\cdot P+d}{n\\cdot u}",
+          "meaning": "Le produit $n\\cdot u$ mesure la variation de l'équation du plan par unité de paramètre.",
+          "condition": "$u\\ne0$, plan $n\\cdot X+d=0$ avec $n\\ne0$. On ne divise que si $n\\cdot u\\ne0$.",
+          "kind": "proof",
+          "why": "Substituer $X=P+tu$ donne $n\\cdot P+d+t(n\\cdot u)=0$. Si le coefficient de $t$ vaut $0$, la droite est contenue dans le plan quand la constante vaut $0$ aussi ; sinon il n'y a pas d'intersection.",
+          "example": "La droite $X=(1,0,0)+t(1,1,2)$ atteint $z=6$ quand $2t=6$, donc $t=3$ et le point est $(4,3,6)$."
+        },
+        {
+          "title": "Angle entre une droite et un plan",
+          "tex": "\\sin\\alpha=\\frac{|n\\cdot u|}{\\|n\\|\\,\\|u\\|}",
+          "meaning": "$\\alpha$ mesure l'inclinaison par rapport au plan ; une droite parallèle ou contenue a pour angle $0$.",
+          "condition": "$0\\le\\alpha\\le\\pi/2$, $u,n$ différents de $0$. La valeur absolue rend le résultat indépendant du sens choisi.",
+          "kind": "proof",
+          "why": "La composante de $u$ perpendiculaire au plan a pour longueur $|u\\cdot n|/\\|n\\|$ ; dans le triangle de décomposition, c'est le côté opposé à $\\alpha$. Divisé par $\\|u\\|$, on obtient le sin. Les cas parallèle et perpendiculaire donnent directement $0$ et $1$.",
+          "example": "Pour $u=(1,1,\\sqrt2)$ et le plan $Oxy$ avec $n=(0,0,1)$ : $\\sin\\alpha=\\sqrt2/2$ et $\\alpha=45^\\circ$."
+        }
+      ],
+      "check": {
+        "question": "Où la droite $X=(2,1,4)+t(1,-1,0)$ coupe-t-elle le plan $x+y=5$ ?",
+        "hint": "Calculer $n\\cdot u$ avant de chercher $t$.",
+        "solution": "$n=(1,1,0)$ donne $n\\cdot u=0$. Sur la droite, $x+y=(2+t)+(1-t)=3$ pour tout $t$. Comme $3\\ne5$, la droite est parallèle et ne coupe pas le plan."
+      }
+    },
+    {
+      "topic": "analytic",
+      "title": "Sphère et cercle de section",
+      "keywords": "sphère équation section plan tangent",
+      "lead": "Quand le plan s'éloigne du centre, le rayon du cercle d'intersection suit un triangle rectangle.",
+      "figure": "spherecut",
+      "entries": [
+        {
+          "title": "Équation de la sphère",
+          "tex": "(x-a)^2+(y-b)^2+(z-c)^2=R^2",
+          "meaning": "Tous les points de la sphère sont à distance $R$ du centre $I=(a,b,c)$. Remplacer l'égalité par $\\le$ donne la boule.",
+          "condition": "$R>0$, repère orthonormé. Pour $R=0$ il ne reste qu'un point.",
+          "kind": "definition",
+          "why": "Le point $P=(x,y,z)$ est sur la sphère si $IP=R$. Les deux membres étant positifs, élever au carré est équivalent ; on insère la formule de la distance dans l'espace.",
+          "example": "$(x-1)^2+(y+2)^2+z^2=25$ a pour centre $(1,-2,0)$ et rayon $5$ ; le point $(4,2,0)$ est sur la sphère car $3^2+4^2=25$."
+        },
+        {
+          "title": "Rayon du cercle d'intersection",
+          "tex": "r=\\sqrt{R^2-d^2},\\qquad d=d(I,\\Pi)",
+          "meaning": "Le centre du cercle coupé est le pied $H$ de la perpendiculaire de $I$ sur le plan $\\Pi$.",
+          "condition": "Pour $d<R$ c'est un cercle ; pour $d=R$ un seul point de contact ; pour $d>R$ aucune intersection.",
+          "kind": "proof",
+          "why": "Pour $P$ dans le plan, la décomposition orthogonale donne $IP^2=IH^2+HP^2$. La condition $IP=R$ équivaut à $HP^2=R^2-d^2$. Pour $d=0$, le rayon vaut $R$.",
+          "example": "Le plan $z=3$ coupe la sphère ci-dessus selon un cercle de centre $(1,-2,3)$ et de rayon $\\sqrt{25-9}=4$."
+        }
+      ],
+      "check": {
+        "question": "La sphère de centre $O$ et de rayon $13$ est coupée par $z=5$. Calculer l'aire du disque délimité par l'intersection.",
+        "hint": "Calculer le carré du rayon ; il n'est pas besoin de simplifier la racine.",
+        "solution": "La distance de $O$ au plan vaut $5<13$. On a $r^2=169-25=144$ : le disque a pour rayon $12$ et pour aire $144\\pi$ unités carrées."
+      }
+    },
+    {
+      "topic": "triangle",
+      "title": "Médiane et bissectrice",
+      "keywords": "lignes remarquables Apollonius triangle bissectrice intérieure",
+      "lead": "D'une même origine, la médiane partage le côté opposé en deux et la bissectrice le partage dans le rapport des deux côtés adjacents.",
+      "entries": [
+        {
+          "title": "Longueur de la médiane",
+          "tex": "m_a^2=\\frac{2b^2+2c^2-a^2}{4}",
+          "meaning": "Poser $a=BC,b=CA,c=AB$. Noter $m_a$ la longueur de $A$ au milieu $M$ de $BC$.",
+          "condition": "Triangle euclidien non dégénéré : trois longueurs positives satisfaisant l'inégalité triangulaire stricte.",
+          "kind": "proof",
+          "why": "Prendre $M$ comme origine. Écrire $A=u$, $B=v$, $C=-v$ avec $\\|v\\|=a/2$. En sommant $\\|u-v\\|^2$ et $\\|u+v\\|^2$, on obtient $b^2+c^2=2m_a^2+a^2/2$ ; on résout en $m_a^2$.",
+          "example": "Pour $a=6$ et $b=c=5$ : $m_a^2=(50+50-36)/4=16$, donc $m_a=4$."
+        },
+        {
+          "title": "Théorème de la bissectrice intérieure",
+          "tex": "\\frac{BD}{DC}=\\frac{AB}{AC}=\\frac cb",
+          "meaning": "Le point $D$ est l'intersection de la bissectrice intérieure de l'angle $A$ avec le côté $BC$ ; il est plus proche de l'extrémité du côté adjacent le plus court.",
+          "condition": "$D$ entre $B,C$ avec $\\angle BAD=\\angle DAC$ ; triangle non dégénéré.",
+          "kind": "proof",
+          "why": "Les triangles $ABD$ et $ACD$ ont la même hauteur depuis $A$ : le rapport de leurs aires vaut $BD/DC$. Avec la base commune $AD$, les hauteurs depuis $B,C$ valent $AB\\sin(A/2)$ et $AC\\sin(A/2)$ ; le quotient est $AB/AC$.",
+          "example": "Pour $AB=6$, $AC=9$, $BC=10$ : $BD/DC=2/3$. Avec $BD+DC=10$, on obtient $BD=4$ et $DC=6$."
+        }
+      ],
+      "check": {
+        "question": "Quand la bissectrice intérieure de $A$ est-elle aussi une médiane ? Démontrer dans les deux sens.",
+        "hint": "La médiane exige $BD/DC=1$.",
+        "solution": "Si les deux lignes coïncident, $BD=DC$ d'où $AB/AC=1$ et $AB=AC$. Réciproquement, si $AB=AC$, le théorème de la bissectrice donne $BD=DC$ : la bissectrice est aussi une médiane."
+      }
+    },
+    {
+      "topic": "triangle",
+      "title": "Du rectangle à la loi des cosinus",
+      "keywords": "Pythagore loi des cosinus triangle obtus côté inclus",
+      "lead": "À l'angle droit, la projection d'un côté sur l'autre vaut $0$. Remettre la partie projetée donne la formule pour un triangle quelconque.",
+      "figure": "coslaw",
+      "entries": [
+        {
+          "title": "Théorème de Pythagore",
+          "tex": "c^2=a^2+b^2",
+          "meaning": "Les deux côtés de l'angle droit sont $a,b$ ; le plus long côté, opposé à l'angle droit, est $c$.",
+          "condition": "Triangle rectangle dans la géométrie euclidienne : ne pas substituer un autre côté à l'hypoténuse.",
+          "kind": "proof",
+          "why": "Assembler quatre triangles rectangles identiques aux quatre coins d'un carré de côté $a+b$, de sorte que chaque côté soit découpé en $a$ et $b$. Les angles aigus étant complémentaires, les quatre hypoténuses forment un carré de côté $c$ au centre. Comparer les aires : $(a+b)^2=4ab/2+c^2$.",
+          "example": "Deux côtés de l'angle droit $6$ cm et $8$ cm donnent $c=\\sqrt{36+64}=10$ cm."
+        },
+        {
+          "title": "Loi des cosinus",
+          "tex": "c^2=a^2+b^2-2ab\\cos C",
+          "meaning": "$C$ est l'angle compris entre $a$ et $b$. Si $C$ est obtus, $\\cos C<0$ et donc $c^2>a^2+b^2$.",
+          "condition": "Triangle non dégénéré, $0<C<\\pi$. L'angle $C$ est opposé au côté $c$.",
+          "kind": "proof",
+          "why": "Poser $C=(0,0)$, $B=(a,0)$, $A=(b\\cos C,b\\sin C)$. Alors $AB^2=(a-b\\cos C)^2+b^2\\sin^2 C$, qui se simplifie par $\\cos^2 C+\\sin^2 C=1$.",
+          "example": "Pour $a=3,b=4,C=120^\\circ$ : $c^2=9+16-24(-1/2)=37$. Le côté $c=\\sqrt{37}$ est bien plus grand que $5$, comme prévu."
+        }
+      ],
+      "check": {
+        "question": "Dans un triangle de côtés $5,7,8$, l'angle opposé au côté $8$ est-il aigu, droit ou obtus ?",
+        "hint": "Isoler le cosinus de l'angle étudié dans la loi des cosinus.",
+        "solution": "$\\cos C=(5^2+7^2-8^2)/(2\\cdot5\\cdot7)=1/7>0$ : l'angle $C$ est aigu. C'est l'angle opposé au plus grand côté, donc le triangle est entier aigu."
+      }
+    },
+    {
+      "topic": "triangle",
+      "title": "Aires et théorème des sinus",
+      "keywords": "triangle formule du sinus rayon du cercle circonscrit hauteur diamètre",
+      "lead": "Une hauteur se calcule avec deux triangles rectangles : c'est ainsi que l'on relie les côtés aux sinus des angles opposés.",
+      "entries": [
+        {
+          "title": "Aire à partir de deux côtés et de l'angle compris",
+          "tex": "S=\\frac12ah_a=\\frac12ab\\sin C",
+          "meaning": "$h_a$ est la distance de $A$ à la droite portant $BC=a$. Le côté $CA=b$ forme avec $CB$ l'angle $C$.",
+          "condition": "Triangle non dégénéré, $0<C<\\pi$. Pour un angle obtus, le pied de la hauteur peut tomber hors du côté.",
+          "kind": "proof",
+          "why": "Assembler deux triangles de même base et de même hauteur forme un parallélogramme : $S=ah_a/2$. Projeter $CA$ sur la direction perpendiculaire à $BC$ donne $h_a=b\\sin C$ ; pour un angle obtus on utilise $\\sin(\\pi-C)=\\sin C$.",
+          "example": "Deux côtés de $6$ et $8$ cm encadrant $30^\\circ$ donnent $S=6\\cdot8\\cdot(1/2)/2=12$ cm²."
+        },
+        {
+          "title": "Théorème des sinus étendu",
+          "tex": "\\frac a{\\sin A}=\\frac b{\\sin B}=\\frac c{\\sin C}=2R",
+          "meaning": "Tous les rapports valent le diamètre du cercle circonscrit. Une paire côté-angle opposé suffit à trouver $R$.",
+          "condition": "$a,b,c$ sont opposés à $A,B,C$. Quand on déduit un angle d'un sinus, on examine aussi l'angle supplémentaire s'il reste possible.",
+          "kind": "theorem",
+          "why": "Par le théorème de l'angle inscrit, l'arc $BC$ non contenant $A$ mesure $2A$. En coupant la corde en deux depuis le centre : $a=2R\\sin A$ si $A$ est aigu, $2R\\sin(\\pi-A)$ si $A$ est obtus ; pour un angle droit, la corde est un diamètre. Même chose pour les deux autres côtés.",
+          "example": "Pour $a=5$ cm et $A=30^\\circ$ : $2R=5/(1/2)=10$ cm, donc $R=5$ cm."
+        }
+      ],
+      "check": {
+        "question": "Avec $A=30^\\circ$, $a=5$ et $b=5\\sqrt3$, combien de valeurs possibles pour $B$ ?",
+        "hint": "Utiliser le théorème des sinus puis vérifier $A+B<180^\\circ$.",
+        "solution": "$\\sin B=b\\sin A/a=\\sqrt3/2$. On peut choisir $B=60^\\circ$ ou $120^\\circ$ ; l'une comme l'autre donne $C=90^\\circ$ ou $30^\\circ$, tous positifs. Il y a donc deux possibilités."
+      }
+    },
+    {
+      "topic": "triangle",
+      "title": "Trois côtés et rayon du cercle inscrit",
+      "keywords": "Heron demi-périmètre cercle inscrit triangle",
+      "lead": "Quand les trois côtés sont connus mais pas les angles, on élimine le cosinus de la formule d'aire.",
+      "entries": [
+        {
+          "title": "Formule de Héron",
+          "tex": "S=\\sqrt{p(p-a)(p-b)(p-c)},\\qquad p=\\frac{a+b+c}{2}",
+          "meaning": "Le demi-périmètre $p$ rassemble quatre facteurs symétriques. Si un côté s'approche de la somme des deux autres, l'aire tend vers $0$ quand les autres côtés sont fixes.",
+          "condition": "$a,b,c>0$ vérifient les trois inégalités triangulaires strictes ; d'où $p-a,p-b,p-c>0$.",
+          "kind": "proof",
+          "why": "De $2S=ab\\sin C$ et $2ab\\cos C=a^2+b^2-c^2$ on tire $16S^2=4a^2b^2-(a^2+b^2-c^2)^2$. Deux factorisations en différence de carrés donnent $(a+b+c)(a+b-c)(a+c-b)(b+c-a)$ ; on divise par $16$ et l'on prend la racine positive.",
+          "example": "Le triangle de côtés $13,14,15$ a $p=21$ et une aire de $\\sqrt{21\\cdot8\\cdot7\\cdot6}=84$."
+        },
+        {
+          "title": "Aire via le rayon du cercle inscrit",
+          "tex": "S=pr,\\qquad r=\\frac Sp",
+          "meaning": "$r$ est la distance commune du centre du cercle inscrit aux trois droites portant les côtés.",
+          "condition": "Triangle non dégénéré avec $p>0$ ; bien distinguer le rayon inscrit $r$ du rayon circonscrit $R$.",
+          "kind": "proof",
+          "why": "Relier le centre inscrit aux trois sommets. Les trois petits triangles ont pour bases $a,b,c$ et la même hauteur $r$ ; la somme des aires vaut $S=(a+b+c)r/2=pr$.",
+          "example": "Pour le triangle de côtés $13,14,15$ cm ci-dessus, $r=84/21=4$ cm : on divise des cm² par des cm."
+        }
+      ],
+      "check": {
+        "question": "Trouver les rayons inscrit et circonscrit du triangle de côtés $3,4,5$ cm.",
+        "hint": "Utiliser l'aire du triangle rectangle ; le diamètre circonscrit vaut l'hypoténuse.",
+        "solution": "Comme $3^2+4^2=5^2$, l'aire vaut $6$ cm² et le demi-périmètre $6$ cm ; d'où $r=1$ cm. L'angle opposé au côté $5$ étant droit, $R=5/2$ cm."
+      }
+    },
+    {
+      "topic": "triangle",
+      "title": "Angles inscrits et quadrilatères cycliques",
+      "keywords": "cercle arc angle au centre théorème de Thalès angles opposés",
+      "lead": "Une même corde se voit de plusieurs positions : selon l'arc du sommet, les deux angles sont égaux ou supplémentaires.",
+      "entries": [
+        {
+          "title": "Angle inscrit soutenant un arc",
+          "tex": "\\angle BAC=\\frac12\\,m(\\widehat{BC})",
+          "meaning": "$m(\\widehat{BC})$ est la mesure de l'arc de $B$ à $C$ ne contenant pas $A$. Tous les points $A$ de l'arc opposé voient la corde sous le même angle.",
+          "condition": "$A,B,C$ distincts sur le cercle de centre $O$. Angle et arc se mesurent dans la même unité.",
+          "kind": "proof",
+          "why": "Tirer le diamètre $AD$. Si $B\\ne D$, l'angle extérieur du triangle isoscèle $AOB$ donne $\\angle BOD=2\\angle BAD$, d'où la mesure de l'arc $BD$ sans $A$. De même pour $C$. Si $AD$ tombe entre les deux rayons on additionne les identités, sinon on soustrait ; si un point coïncide avec $D$, l'autre identité suffit.",
+          "example": "Si $BC$ est un diamètre, l'arc soutenu mesure $180^\\circ$ ; tout autre point $A$ du cercle donne $\\angle BAC=90^\\circ$."
+        },
+        {
+          "title": "Angles opposés d'un quadrilatère inscrit",
+          "tex": "\\angle BAD+\\angle BCD=180^\\circ",
+          "meaning": "Une fois un angle connu, l'angle du sommet opposé se détermine sans mesurer le rayon.",
+          "condition": "$A,B,C,D$ distincts et dans cet ordre sur le cercle, formant un quadrilatère convexe.",
+          "kind": "proof",
+          "why": "Les deux angles opposés soutennent deux arcs $BD$ différents ; réunis, ils font le cercle entier ($360^\\circ$). Chaque angle reçoit la moitié de la mesure de son arc : la somme vaut $180^\\circ$.",
+          "example": "Si $\\angle BAD=72^\\circ$ alors $\\angle BCD=108^\\circ$ ; l'autre paire d'angles opposés est aussi supplémentaire."
+        }
+      ],
+      "check": {
+        "question": "Un parallélogramme non dégénéré a ses quatre sommets sur un cercle. Quelle propriété doit-il avoir ?",
+        "hint": "Les angles opposés d'un parallélogramme sont égaux grâce aux deux paires de côtés parallèles.",
+        "solution": "Les angles opposés sont égaux et leur somme vaut $180^\\circ$ : chacun vaut $90^\\circ$. Idem pour l'autre paire. Ce parallélogramme est un rectangle, donc éventuellement un carré."
+      }
+    },
+    {
+      "topic": "triangle",
+      "title": "Polygones réguliers et cercle",
+      "keywords": "somme des angles d'un polygone polygone régulaire aire du cercle périmètre apothème",
+      "lead": "Partager un polygone régulier en triangles isoscèles explique pourquoi l'aire du cercle porte le facteur $\\pi$.",
+      "entries": [
+        {
+          "title": "Aire d'un polygone régulier",
+          "tex": "S_n=\\frac12 P_n h_n=\\frac n2 R^2\\sin\\frac{2\\pi}{n}",
+          "meaning": "$P_n$ est le périmètre, $h_n$ la distance du centre à un côté, $R$ le rayon circonscrit.",
+          "condition": "Polygone régulier convexe à $n$ côtés, $n\\ge3$ ; la formule de l'angle au centre s'exprime en radians.",
+          "kind": "proof",
+          "why": "Relier le centre aux sommets donne $n$ triangles de même hauteur $h_n$ ; la somme des aires vaut $P_n h_n/2$. Chaque triangle a deux côtés $R$ encadrant $2\\pi/n$, donc son aire vaut aussi $R^2\\sin(2\\pi/n)/2$.",
+          "example": "Un hexagone régulier de rayon circonscrit $2$ cm a $S_6=6\\cdot4\\sin(\\pi/3)/2=6\\sqrt3$ cm²."
+        },
+        {
+          "title": "Périmètre du cercle et aire du disque",
+          "tex": "P=2\\pi R,\\qquad S=\\pi R^2",
+          "meaning": "Doubler le rayon double le périmètre et quadruple l'aire.",
+          "condition": "Un cercle euclidien a $R>0$ ; $\\pi$ est le rapport du périmètre au diamètre.",
+          "kind": "argument",
+          "why": "Par définition le périmètre vaut $\\pi$ fois le diamètre. Le polygone régulier inscrit a pour aire $S_n=P_n R\\cos(\\pi/n)/2$. Quand $n$ croît, $P_n$ tend vers le périmètre du cercle (définition de la longueur d'arc) et la distance au côté tend vers $R$ ; l'écart d'aires reste dans l'anneau entre les cercles de rayons $R\\cos(\\pi/n)$ et $R$, qui se rétrécit vers $0$.",
+          "example": "Pour $R=3$ m : périmètre $6\\pi$ m et aire $9\\pi$ m². Pour un rayon de $6$ m : $12\\pi$ m et $36\\pi$ m²."
+        }
+      ],
+      "check": {
+        "question": "Un carré est inscrit dans un cercle de rayon $4$ cm. Quelle est l'aire de la partie du disque située hors du carré ?",
+        "hint": "La diagonale du carré est égale au diamètre.",
+        "solution": "La diagonale vaut $8$ cm, donc le côté vaut $8/\\sqrt2=4\\sqrt2$ cm et l'aire du carré $32$ cm². Il reste $16\\pi-32$ cm², soit environ $18{,}27$ cm²."
+      }
+    },
+    {
+      "topic": "triangle",
+      "title": "Base, hauteur et le facteur un tiers",
+      "keywords": "volume prisme pyramide cône polyèdre Cavalieri",
+      "lead": "Pourquoi un pyramide n'occupe-t-elle qu'un tiers du prisme de même base et de même hauteur ?",
+      "figure": "pyramid",
+      "entries": [
+        {
+          "title": "Prisme et cylindre",
+          "tex": "V=Sh,\\qquad V_1=\\pi r^2h",
+          "meaning": "$S$ est l'aire de la base et $h$ la distance perpendiculaire entre les deux bases. Pour une base circulaire de rayon $r$, remplacer $S=\\pi r^2$ pour obtenir $V_1$.",
+          "condition": "Les deux bases sont dans des plans parallèles ; on utilise la hauteur perpendiculaire même si les faces latérales sont inclinées.",
+          "kind": "theorem",
+          "why": "Toute section parallèle à la base est une translation de la base, de même aire $S$. Par le principe de Cavalieri ou la méthode des sections : $V=\\int_0^h S\\,dz=Sh$.",
+          "example": "Un prisme à base triangulaire de côté $6$ cm, hauteur du triangle $4$ cm et hauteur $10$ cm : volume $(6\\cdot4/2)\\cdot10=120$ cm³."
+        },
+        {
+          "title": "Pyramide et cône",
+          "tex": "V=\\frac13Sh,\\qquad V_2=\\frac13\\pi r^2h",
+          "meaning": "Le coefficient $1/3$ est la moyenne du carré des rapports de longueur le long des sections. $V_2$ s'applique au cône de rayon $r$.",
+          "condition": "Base d'aire $S>0$, hauteur perpendiculaire $h>0$ ; les génératrices ou faces latérales convergent vers un sommet.",
+          "kind": "proof",
+          "why": "À la distance $z$ du sommet le long de la hauteur, la section est homothétique du rapport $z/h$ : aire $S(z/h)^2$. Intégrer de $0$ à $h$ donne $V=(S/h^2)[z^3/3]_0^h=Sh/3$.",
+          "example": "Une pyramide de même base et de même hauteur que le prisme ci-dessus a un volume de $40$ cm³. Un cône de rayon $3$ cm et de hauteur $4$ cm vaut $12\\pi$ cm³."
+        }
+      ],
+      "check": {
+        "question": "Couper une pyramide par un plan parallèle à la base à mi-hauteur. Quelle fraction du volume la petite pyramide du sommet occupe-t-elle ?",
+        "hint": "Toutes les dimensions linéaires de la petite pyramide, hauteur comprise, sont divisées par deux.",
+        "solution": "L'aire de la petite base vaut $1/4$ de l'ancienne et la hauteur $1/2$ : le rapport de volumes est $(1/4)(1/2)=1/8$. La partie restante occupe $7/8$."
+      }
+    },
+    {
+      "topic": "triangle",
+      "title": "Droites perpendiculaires et tétraèdre régulier",
+      "keywords": "espace perpendiculaire plan tétraèdre régulier volume hauteur",
+      "lead": "Pour mesurer la hauteur d'un solide, il faut trouver le bon pied de la perpendiculaire sur la base ; l'arête latérale n'est une hauteur que dans un cas particulier.",
+      "entries": [
+        {
+          "title": "Vérifier une droite perpendiculaire à un plan",
+          "tex": "w\\cdot u=w\\cdot v=0\\ \\Rightarrow\\ w\\perp\\Pi",
+          "meaning": "Deux directions indépendantes dans le plan suffisent à déterminer la direction normale.",
+          "condition": "$w\\ne0$, $u,v$ deux vecteurs directeurs indépendants du plan $\\Pi$ ; deux directions parallèles ne suffisent pas.",
+          "kind": "proof",
+          "why": "Toute direction de $\\Pi$ s'écrit $\\alpha u+\\beta v$. Le produit scalaire avec $w$ vaut $\\alpha(w\\cdot u)+\\beta(w\\cdot v)=0$ : donc $w$ est perpendiculaire à toutes les directions du plan.",
+          "example": "$w=(1,1,1)$ est orthogonal à $u=(1,-1,0)$ et $v=(1,0,-1)$ : c'est une normale du plan engendré par $u,v$."
+        },
+        {
+          "title": "Hauteur et volume du tétraèdre régulier",
+          "tex": "h=a\\sqrt{\\frac23},\\qquad V=\\frac{a^3\\sqrt2}{12}",
+          "meaning": "Le côté $a$ fixe à la fois l'aire de la base triangulaire et la hauteur admissible.",
+          "condition": "Les six arêtes sont égales, $a>0$ ; le sommet est hors du plan des trois autres points.",
+          "kind": "proof",
+          "why": "Projeter le sommet sur la base donne $H$. Par Pythagore, $H$ est à égale distance des trois sommets : c'est le centre du cercle circonscrit. La médiane de la base vaut $a\\sqrt3/2$ et $H$ en est à $2/3$, soit $a/\\sqrt3$ ; d'où $h^2=a^2-a^2/3$. Substituer $S=a^2\\sqrt3/4$ dans $V=Sh/3$.",
+          "example": "Une arête de $6$ cm donne $h=2\\sqrt6$ cm et $V=18\\sqrt2$ cm³."
+        }
+      ],
+      "check": {
+        "question": "Si l'on augmente l'arête d'un tétraèdre régulier de $50\\%$, de quel facteur le volume est-il multiplié ?",
+        "hint": "En comparant deux volumes, le facteur $\\sqrt2/12$ reste identique.",
+        "solution": "La nouvelle arête vaut $3a/2$. Le rapport des volumes est $(3/2)^3=27/8=3{,}375$, soit une augmentation de $237{,}5\\%$ par rapport au volume initial."
+      }
+    },
+    {
+      "topic": "triangle",
+      "title": "Volume et aires de la sphère",
+      "keywords": "solide de révolution sphère Archimède sections",
+      "lead": "La coupe horizontale d'une boule est un disque ; son rayon décroît de l'équateur vers les deux pôles.",
+      "entries": [
+        {
+          "title": "Volume de la boule",
+          "tex": "V=\\frac43\\pi R^3",
+          "meaning": "La boule occupe les deux tiers du volume du cylindre de même rayon et de hauteur égale au diamètre.",
+          "condition": "$R>0$. On place le centre à l'origine et l'axe $Oz$ passe par les deux pôles.",
+          "kind": "proof",
+          "why": "À la hauteur $z$, la section a pour aire $\\pi(R^2-z^2)$. En additionnant les tranches : $\\pi\\int_{-R}^R(R^2-z^2)\\,dz=2\\pi[R^2z-z^3/3]_0^R=4\\pi R^3/3$.",
+          "example": "Un rayon de $3$ cm donne $V=36\\pi$ cm³ ; le cylindre circonscrit a pour volume $V=54\\pi$ cm³, d'où le rapport $2/3$."
+        },
+        {
+          "title": "Aire de la sphère",
+          "tex": "S=4\\pi R^2",
+          "meaning": "L'aire de la sphère vaut quatre disques de rayon $R$ : c'est l'aire de la surface extérieure.",
+          "condition": "$R>0$. Utiliser le théorème de l'aire de surface de révolution d'une courbe lisse paramétrée.",
+          "kind": "theorem",
+          "why": "Faire tourner le demi-cercle $x=R\\cos t$, $y=R\\sin t$ ($0\\le t\\le\\pi$) autour de $Ox$. L'élément d'arc vaut $ds=\\sqrt{x'^2+y'^2}\\,dt=R\\,dt$ ; la formule de l'aire de révolution donne $S=\\int 2\\pi y\\,ds=2\\pi R^2\\int_0^\\pi\\sin t\\,dt=4\\pi R^2$.",
+          "example": "Pour un rayon de $3$ cm, l'aire vaut $36\\pi$ cm² : même nombre que dans l'exemple de volume, mais unité différente."
+        }
+      ],
+      "check": {
+        "question": "La boule a un volume de $288\\pi$ cm³. Trouver son rayon et son aire de surface.",
+        "hint": "Isoler $R^3$ puis choisir le rayon positif.",
+        "solution": "De $4\\pi R^3/3=288\\pi$ on tire $R^3=216$, donc $R=6$ cm. L'aire vaut $4\\pi\\cdot6^2=144\\pi$ cm²."
+      }
+    }
+  ],
+  "refs": [
+    {
+      "name": "OpenStax · Calculus, Volume 3",
+      "url": "https://openstax.org/details/books/calculus-volume-3",
+      "first": 1,
+      "last": 11
+    },
+    {
+      "name": "D. E. Joyce · Euclid’s Elements",
+      "url": "https://mathcs.clarku.edu/~djoyce/java/elements/elements.html",
+      "first": 12,
+      "last": 19
+    },
+    {
+      "name": "MathWorld · Heron’s Formula",
+      "url": "https://mathworld.wolfram.com/HeronsFormula.html",
+      "first": 15,
+      "last": 15
+    },
+    {
+      "name": "MathWorld · Regular Tetrahedron",
+      "url": "https://mathworld.wolfram.com/RegularTetrahedron.html",
+      "first": 19,
+      "last": 19
+    },
+    {
+      "name": "MathWorld · Surface of Revolution",
+      "url": "https://mathworld.wolfram.com/SurfaceofRevolution.html",
+      "first": 18,
+      "last": 20
+    }
+  ]
+}

@@ -1,0 +1,781 @@
+{
+  "slug": "ung-dung",
+  "title": "Toán ứng dụng",
+  "titleEn": "Applied maths",
+  "summary": "Đời sống, khoa học, dữ liệu, học máy và tài chính.",
+  "summaryEn": "Everyday maths, science, data, machine learning and finance.",
+  "subtitle": "Từ số liệu đến quyết định",
+  "overview": "Mỗi bài bắt đầu bằng một tình huống giả định. Giữ đúng đơn vị, mốc thời gian và phạm vi mô hình. Các số liệu tài chính chỉ để minh họa phép tính.",
+  "accent": "426126",
+  "topics": [
+    {
+      "id": "doi-song",
+      "label": "Toán trong đời sống",
+      "labelEn": "Maths in everyday life"
+    },
+    {
+      "id": "chuyen",
+      "label": "Toán chuyên",
+      "labelEn": "Problem solving"
+    },
+    {
+      "id": "vat-ly",
+      "label": "Vật lý toán",
+      "labelEn": "Maths in physics"
+    },
+    {
+      "id": "hoa",
+      "label": "Hóa tính toán",
+      "labelEn": "Chemistry calculations"
+    },
+    {
+      "id": "python",
+      "label": "Lập trình toán",
+      "labelEn": "Maths programming"
+    },
+    {
+      "id": "du-lieu",
+      "label": "Ứng dụng dữ liệu",
+      "labelEn": "Data in practice"
+    },
+    {
+      "id": "may-hoc",
+      "label": "Học máy",
+      "labelEn": "Machine learning"
+    },
+    {
+      "id": "tai-chinh",
+      "label": "Tài chính",
+      "labelEn": "Finance"
+    },
+    {
+      "id": "dinh-gia",
+      "label": "Dòng tiền và định giá",
+      "labelEn": "Cash flow and valuation"
+    },
+    {
+      "id": "cau-truc-von",
+      "label": "Cấu trúc vốn",
+      "labelEn": "Capital structure"
+    },
+    {
+      "id": "ke-toan",
+      "label": "Kế toán",
+      "labelEn": "Accounting"
+    }
+  ],
+  "pages": [
+    {
+      "topic": "doi-song",
+      "title": "Hai lần thay đổi phần trăm",
+      "keywords": "phần trăm giảm giá tăng giá giá gốc điểm phần trăm hệ số",
+      "lead": "Một chiếc áo giảm $20\\%$ rồi tăng $20\\%$. Vì sao giá cuối vẫn thấp hơn giá cũ?",
+      "entries": [
+        {
+          "title": "Ghép các mức tăng và giảm",
+          "tex": "A_2=A_0(1+p)(1+q)",
+          "meaning": "Mỗi lần thay đổi dùng một giá trị gốc mới. $p,q$ là tỉ lệ có dấu viết dưới dạng thập phân.",
+          "condition": "$A_0>0$, $p,q\\ge-1$ trong mô hình giá không âm. Các thay đổi diễn ra lần lượt, không có phí cố định.",
+          "kind": "proof",
+          "why": "Sau lần đầu $A_1=A_0+pA_0=A_0(1+p)$. Sau lần hai $A_2=A_1(1+q)$. Nếu $q=-p$, tích hai hệ số bằng $1-p^2$.",
+          "example": "Áo $500\\,000$ đồng giảm $20\\%$ còn $400\\,000$ đồng. Tăng lại $20\\%$ trên giá mới thành $480\\,000$ đồng, thấp hơn ban đầu $4\\%$."
+        },
+        {
+          "title": "Tỉ lệ cần để trở lại giá cũ",
+          "tex": "r=\\frac{d}{1-d}",
+          "meaning": "Sau khi giảm theo tỉ lệ $d$, mức tăng để trở về giá cũ được tính trên cơ sở thấp hơn.",
+          "condition": "$0\\le d<1$, giá ban đầu dương. Nếu giảm hết $100\\%$ thì nhân giá $0$ với hệ số hữu hạn vẫn cho $0$.",
+          "kind": "proof",
+          "why": "Giải $(1-d)(1+r)=1$ bằng cách chia cho $1-d>0$. Ta được $1+r=1/(1-d)$, trừ $1$ cho công thức.",
+          "example": "Sau khi giảm $20\\%$, cần tăng $0{,}2/0{,}8=0{,}25$, tức $25\\%$. Kiểm lại $400\\,000\\cdot1{,}25=500\\,000$ đồng."
+        }
+      ],
+      "check": {
+        "question": "Giá niêm yết giảm $10\\%$ rồi giảm tiếp $15\\%$. Mức giảm tương đương một lần là bao nhiêu?",
+        "hint": "Tính phần giá còn lại sau cả hai lần rồi trừ khỏi $1$.",
+        "solution": "Hệ số còn lại là $0{,}90\\cdot0{,}85=0{,}765$. Mức giảm chung $1-0{,}765=0{,}235$, tức $23{,}5\\%$. Ví dụ $200\\,000$ đồng còn $153\\,000$ đồng."
+      }
+    },
+    {
+      "topic": "doi-song",
+      "title": "Đo chiều cao mà không cần leo",
+      "keywords": "đo đạc độ dốc tang tam giác đồng dạng bóng nắng chiều cao",
+      "lead": "Cùng một cây có thể đo bằng góc ngẩng hoặc bằng bóng nắng. Hai phép đo dựa trên hai loại dữ kiện khác nhau.",
+      "figure": "height",
+      "entries": [
+        {
+          "title": "Dùng góc ngẩng",
+          "tex": "H=h+d\\tan\\alpha",
+          "meaning": "$h$ là độ cao của mắt, $d$ là khoảng cách theo phương ngang tới chân vật. Góc ngẩng $\\alpha$ tính từ đường ngang qua mắt.",
+          "condition": "Mặt đất ngang, vật thẳng đứng, hai chân cùng cao độ, $d>0$, $0<\\alpha<90^\\circ$. Dùng cùng đơn vị cho $h,d$.",
+          "kind": "model",
+          "why": "Tam giác vuông có cạnh đối là $H-h$, cạnh kề là $d$. Từ $\\tan\\alpha=(H-h)/d$ suy ra công thức. Nếu nền ở hai điểm lệch cao độ, cần tính phần chênh trước.",
+          "example": "Mắt cao $1{,}6$ m, cách gốc cây $12$ m, góc ngẩng $45^\\circ$. Chiều cao cây là $1{,}6+12=13{,}6$ m."
+        },
+        {
+          "title": "Dùng tỉ số bóng",
+          "tex": "H=h_0\\frac{L}{L_0}",
+          "meaning": "$h_0$ là chiều cao cọc chuẩn, $L_0$ là bóng của cọc, $L$ là bóng của vật cần đo.",
+          "condition": "Cọc và vật đều thẳng đứng trên nền ngang, đo cùng thời điểm, tia nắng coi như song song và $L_0>0$.",
+          "kind": "proof",
+          "why": "Hai tam giác vuông tạo bởi chiều cao và bóng có cùng góc của tia nắng nên đồng dạng. Do đó $H/L=h_0/L_0$ khi các bóng có độ dài dương.",
+          "example": "Một cọc cao $1{,}7$ m có bóng dài $2$ m. Cùng lúc bóng cây dài $16$ m thì cây cao $1{,}7\\cdot16/2=13{,}6$ m."
+        }
+      ],
+      "check": {
+        "question": "Nếu chỉ đo được bóng cây trong khoảng từ $15{,}8$ đến $16{,}2$ m, các số đo của cọc coi như chính xác, chiều cao nằm trong khoảng nào?",
+        "hint": "Hệ số chuyển từ chiều dài bóng sang chiều cao là $1{,}7/2$.",
+        "solution": "Hệ số $0{,}85$ dương nên giữ thứ tự hai cận. Chiều cao từ $0{,}85\\cdot15{,}8=13{,}43$ m đến $0{,}85\\cdot16{,}2=13{,}77$ m. Khoảng này chỉ phản ánh sai số đo bóng cây."
+      }
+    },
+    {
+      "topic": "chuyen",
+      "title": "Đếm theo hai cách và nguyên lý ngăn kéo",
+      "keywords": "đề chuyên Dirichlet pigeonhole bắt tay đếm đôi",
+      "lead": "Khi không biết từng người đã làm gì, đôi khi tổng số lần xuất hiện vẫn đủ để rút ra kết luận chắc chắn.",
+      "entries": [
+        {
+          "title": "Nguyên lý ngăn kéo",
+          "tex": "\\max_i n_i\\ge\\left\\lceil\\frac Nk\\right\\rceil",
+          "meaning": "Chia $N$ vật vào $k$ hộp, ít nhất một hộp chứa không dưới trung bình làm tròn lên.",
+          "condition": "$N\\ge0,k\\ge1$ nguyên. Mỗi vật thuộc đúng một hộp, $n_i$ là số vật trong hộp $i$. Ký hiệu $\\lceil x\\rceil$ là số nguyên nhỏ nhất không dưới $x$.",
+          "kind": "proof",
+          "why": "Nếu tất cả $n_i<N/k$ thì tổng nhỏ hơn $N$, mâu thuẫn với $\\sum_i n_i=N$. Có một $n_i\\ge N/k$ và $n_i$ nguyên nên được phép làm tròn lên.",
+          "example": "Trong $25$ người, ít nhất $\\lceil25/12\\rceil=3$ người có cùng tháng sinh. Không cần giả định tháng sinh phân bố đều."
+        },
+        {
+          "title": "Đếm lượt bắt tay",
+          "tex": "\\sum_{i=1}^n d_i=2m",
+          "meaning": "$m$ là tổng số lần bắt tay và $d_i$ là số lượt người thứ $i$ tham gia. Tổng số lượt tham gia luôn chẵn.",
+          "condition": "Mỗi lần liên quan đúng hai người trong nhóm. Nếu một cặp bắt tay nhiều lần thì phải đếm nhất quán từng lần.",
+          "kind": "proof",
+          "why": "Đếm các cặp gồm một người và một lần bắt tay mà người đó tham gia. Đếm theo người cho $\\sum d_i$. Đếm theo lần bắt tay cho $2m$ vì mỗi lần có hai đầu.",
+          "example": "Nếu $8$ người mỗi người bắt tay đúng $3$ lần, tổng số lần bắt tay bằng $8\\cdot3/2=12$."
+        }
+      ],
+      "check": {
+        "question": "Liệu có thể có $7$ người, mỗi người bắt tay đúng $3$ lần trong cùng nhóm không?",
+        "hint": "Xét tính chẵn lẻ của tổng lượt tham gia.",
+        "solution": "Tổng số lượt phải là $7\\cdot3=21$, một số lẻ. Mỗi lần bắt tay đóng góp đúng hai lượt, nên tổng phải chẵn. Dữ kiện mâu thuẫn, không thể có tình huống như vậy."
+      }
+    },
+    {
+      "topic": "vat-ly",
+      "title": "Tốc độ, vận tốc và gia tốc",
+      "keywords": "s vt chuyển động thẳng đều rơi tự do vận tốc gia tốc không đổi",
+      "lead": "Một xe có thể trở về điểm xuất phát sau khi chạy nhiều kilômét. Muốn diễn tả đủ chuyển động, cần phân biệt hướng và độ lớn.",
+      "figure": "motion",
+      "entries": [
+        {
+          "title": "Đường đi khi tốc độ không đổi",
+          "tex": "s=vt,\\qquad v_{\\rm tb}=\\frac{s_{\\rm total}}{\\Delta t}",
+          "meaning": "$v$ là tốc độ không đổi, còn tốc độ trung bình bằng tổng quãng đường chia tổng thời gian, kể cả thời gian nghỉ nếu tính cả chuyến.",
+          "condition": "$\\Delta t>0$, tốc độ và quãng đường không âm. Đổi km/h sang m/s bằng cách chia cho $3{,}6$.",
+          "kind": "definition",
+          "why": "Ở tốc độ không đổi, cứ một đơn vị thời gian đi được $v$ đơn vị độ dài. Trong $t$ đơn vị thời gian quãng đường là $vt$. Tốc độ trung bình là tốc độ đều có cùng quãng đường và cùng thời gian.",
+          "example": "Xe đi $18$ km/h trong $20$ giây. Đổi $18\\cdot1000/3600=5$ m/s, suy ra quãng đường $100$ m."
+        },
+        {
+          "title": "Chuyển động thẳng có gia tốc không đổi",
+          "tex": "v(t)=v_0+at,\\qquad x(t)=x_0+v_0t+\\frac12at^2",
+          "meaning": "Ở đây $v(t)$ là vận tốc có dấu theo trục đã chọn. $a$ cho biết mỗi giây vận tốc tăng hoặc giảm bao nhiêu.",
+          "condition": "Chọn gốc thời gian tại $t=0$, gia tốc $a$ không đổi theo trục. Dùng m, s, m/s và m/s² đồng bộ.",
+          "kind": "model",
+          "why": "Từ $v'=a$, lấy tích phân và dùng $v(0)=v_0$ được $v_0+at$. Tích phân lần nữa vì $x'=v$, cộng $x_0$ cho phương trình vị trí.",
+          "example": "Một cabin bắt đầu từ nghỉ, tăng tốc $1{,}5$ m/s² trong $4$ giây. Vận tốc cuối $6$ m/s, độ dời $1{,}5\\cdot4^2/2=12$ m."
+        }
+      ],
+      "check": {
+        "question": "Xe đang chạy $12$ m/s rồi giảm tốc đều với $a=-3$ m/s² cho tới khi dừng. Tính thời gian và quãng đường trong giai đoạn này.",
+        "hint": "Giải $v(t)=0$ rồi thay thời điểm dừng vào công thức độ dời.",
+        "solution": "$12-3t=0$ cho $t=4$ giây. Vận tốc không âm đến khi dừng nên quãng đường bằng độ dời $12\\cdot4-3\\cdot4^2/2=24$ m. Không kéo dài mô hình giảm tốc qua thời điểm dừng."
+      }
+    },
+    {
+      "topic": "vat-ly",
+      "title": "Kiểm tra một phương trình chuyển động",
+      "keywords": "phương trình vi phân chuyển động lực cản tuyến tính dao động điều hòa lò xo",
+      "lead": "Muốn kiểm tra một nghiệm chuyển động, hãy lấy đạo hàm, thay lại vào phương trình rồi kiểm tra điều kiện ban đầu.",
+      "entries": [
+        {
+          "title": "Rơi với lực cản tuyến tính",
+          "tex": "v(t)=\\frac{mg}{b}\\left(1-e^{-bt/m}\\right)",
+          "meaning": "Chọn chiều dương hướng xuống. Vận tốc tiến tới $mg/b$ vì khi đó lực cản cân bằng trọng lực.",
+          "condition": "Mô hình $mv'=mg-bv$, $m,b,g>0$ không đổi, $v(0)=0$, $t\\ge0$. Lực cản được giả sử tỉ lệ với vận tốc.",
+          "kind": "model",
+          "why": "Đặt $w=v-mg/b$, ta có $w'=-(b/m)w$. Khi đó $(e^{bt/m}w)'=0$. Dùng $w(0)=-mg/b$ cho công thức. Đạo hàm thu được $v'=ge^{-bt/m}$, đúng bằng $g-bv/m$.",
+          "example": "Với $m=2$ kg, $b=1$ kg/s, lấy $g=10$ m/s² để minh họa. Vận tốc giới hạn $20$ m/s, tại $t=2$ s đạt $20(1-e^{-1})\\approx12{,}64$ m/s."
+        },
+        {
+          "title": "Dao động điều hòa",
+          "tex": "x(t)=A\\cos(\\omega t),\\qquad \\omega=\\sqrt{k/m},\\qquad T=\\frac{2\\pi}{\\omega}",
+          "meaning": "$k$ là độ cứng lò xo, $m$ là khối lượng. Tăng khối lượng làm chu kỳ dài hơn khi độ cứng giữ nguyên.",
+          "condition": "Mô hình $mx''+kx=0$, đo li độ từ cân bằng, $m,k>0$, không ma sát, $x(0)=A\\ne0$, $x'(0)=0$.",
+          "kind": "model",
+          "why": "Đạo hàm hai lần cho $x''=-\\omega^2x$, nên phương trình đúng khi $m\\omega^2=k$. Giá trị và vận tốc đầu đều khớp. Tính duy nhất của bài toán tuyến tính cho nghiệm đã nêu. Pha tăng $2\\pi$ sau thời gian $T$.",
+          "example": "$m=1$ kg, $k=4$ N/m cho $\\omega=2$ rad/s, nên $T=\\pi$ giây. Nếu $A=0{,}1$ m thì lúc $t=\\pi/4$ giây, vật ở vị trí cân bằng."
+        }
+      ],
+      "check": {
+        "question": "Với mô hình rơi ở trên, khi nào vận tốc bằng nửa vận tốc giới hạn? Dùng $m=2$ kg, $b=1$ kg/s.",
+        "hint": "Chia cả hai vế cho $mg/b$ rồi lấy logarit.",
+        "solution": "$1-e^{-bt/m}=1/2$ tương đương $e^{-bt/m}=1/2$. Vậy $t=(m/b)\\ln2=2\\ln2\\approx1{,}386$ giây. Thay lại cho $v=10$ m/s."
+      }
+    },
+    {
+      "topic": "hoa",
+      "title": "Nồng độ và thang pH",
+      "keywords": "hóa tính toán mol lít hoạt độ ion logarit",
+      "lead": "Thang pH nén một dải rất rộng vào vài đơn vị. Chỉ cần đổi một đơn vị pH, tỉ số hoạt độ đã thay đổi mười lần.",
+      "entries": [
+        {
+          "title": "Nồng độ lượng chất",
+          "tex": "c=\\frac nV",
+          "meaning": "$n$ là lượng chất tính bằng mol, $V$ là thể tích dung dịch. Nếu dùng lít, $c$ có đơn vị mol/L.",
+          "condition": "$V>0$. Dùng thể tích dung dịch cuối cùng. Khi so hai trạng thái, chỉ đặt $c_1V_1=c_2V_2$ nếu lượng chất xét được bảo toàn.",
+          "kind": "definition",
+          "why": "Theo định nghĩa, $c$ là lượng chất trên một đơn vị thể tích. Nhân lại cho $V$ được $n=cV$. Nếu $n$ không đổi ở hai trạng thái thì hai tích cùng bằng $n$.",
+          "example": "Bảng số liệu ghi $0{,}04$ mol chất trong $250$ mL dung dịch. Vì $250$ mL bằng $0{,}25$ L, nồng độ là $0{,}04/0{,}25=0{,}16$ mol/L."
+        },
+        {
+          "title": "pH và hoạt độ",
+          "tex": "\\mathrm{pH}=-\\log_{10} a_{\\mathrm H^+},\\qquad a_{\\mathrm H^+}=10^{-\\mathrm{pH}}",
+          "meaning": "Hoạt độ $a_{\\mathrm H^+}$ là đại lượng không thứ nguyên. Khi hoạt độ tăng gấp $10$ thì pH giảm $1$ đơn vị.",
+          "condition": "$a_{\\mathrm H^+}>0$. Chỉ trong mô hình loãng gần lý tưởng mới xấp xỉ hoạt độ bằng nồng độ ion chia cho nồng độ chuẩn $1$ mol/L.",
+          "kind": "definition",
+          "why": "Công thức đầu là định nghĩa pH theo hoạt độ. Dùng phép mũ cơ số $10$ để đảo logarit. Lấy hiệu hai pH được $\\mathrm{pH}_2-\\mathrm{pH}_1=-\\log_{10}(a_2/a_1)$.",
+          "example": "Hai giá trị hoạt độ giả định $10^{-3}$ và $10^{-5}$ tương ứng pH $3$ và $5$. Ở pH $3$, hoạt độ lớn gấp $100$ lần ở pH $5$."
+        }
+      ],
+      "check": {
+        "question": "Hai mẫu có pH $4{,}5$ và $6$. Hoạt độ ion hiđro ở mẫu thứ nhất gấp bao nhiêu lần mẫu thứ hai?",
+        "hint": "Dùng tỉ số hai lũy thừa của $10$, để ý dấu trừ trong số mũ.",
+        "solution": "$a_1/a_2=10^{-4{,}5}/10^{-6}=10^{1{,}5}=10\\sqrt{10}\\approx31{,}62$. Mẫu có pH thấp hơn cho hoạt độ lớn hơn."
+      }
+    },
+    {
+      "topic": "python",
+      "title": "Một vòng lặp đang tính gì?",
+      "keywords": "lập trình toán Python for range tổng tích lũy Horner",
+      "lead": "Muốn tin một vòng lặp tính đúng, hãy chỉ ra điều gì luôn đúng sau mỗi lượt, rồi chứng minh nó được giữ đến cuối.",
+      "entries": [
+        {
+          "title": "Cộng dồn các số nguyên",
+          "tex": "s_k=s_{k-1}+k,\\qquad s_0=0,\\qquad s_k=\\frac{k(k+1)}2",
+          "meaning": "$s_k$ là giá trị bộ cộng sau $k$ lượt. Trong Python, range(1, n+1) lấy từ $1$ tới $n$ và bỏ cận phải $n+1$.",
+          "condition": "$n$ nguyên không âm. Khởi tạo tổng bằng $0$ trước vòng lặp và cộng mỗi chỉ số đúng một lần.",
+          "kind": "proof",
+          "why": "Trước lượt đầu công thức cho $0$. Nếu $s_{k-1}=(k-1)k/2$, cộng $k$ được $k(k+1)/2$. Bằng quy nạp, kết quả sau lượt cuối là tổng cần tính.",
+          "example": "Với $n=4$, bộ cộng đi qua $0,1,3,6,10$. Công thức cho $4\\cdot5/2=10$. Nếu $n=0$, vòng lặp rỗng và kết quả vẫn đúng."
+        },
+        {
+          "title": "Tính đa thức bằng sơ đồ Horner",
+          "tex": "b_n=a_n,\\qquad b_k=a_k+xb_{k+1},\\qquad P(x)=b_0",
+          "meaning": "Với $P(x)=\\sum_{k=0}^n a_kx^k$, ta chỉ cần một phép nhân và một phép cộng mỗi bước thay vì tính từng lũy thừa.",
+          "condition": "Đi từ $k=n-1$ về $0$. Nếu một hạng tử vắng mặt, giữ hệ số bằng $0$ đúng vị trí.",
+          "kind": "proof",
+          "why": "Sau bước $k$, $b_k=a_k+a_{k+1}x+\\cdots+a_nx^{n-k}$. Đẳng thức đúng ở $k=n$. Nhân biểu thức ở $k+1$ với $x$ rồi cộng $a_k$ cho bước kế. Tại $k=0$ được $P(x)$.",
+          "example": "$P(x)=2x^3-3x+5$ tại $x=2$. Dùng các hệ số $2,0,-3,5$ lần lượt được $2,4,5,15$. Kiểm lại $16-6+5=15$."
+        }
+      ],
+      "check": {
+        "question": "Tính $P(-1)$ với $P(x)=3x^3-2x^2+4$ bằng Horner. Tại sao cần một số $0$?",
+        "hint": "Liệt kê hệ số theo bậc giảm dần, kể cả bậc một.",
+        "solution": "Các hệ số là $3,-2,0,4$. Bắt đầu bằng $3$, nhân $-1$ rồi cộng hệ số kế tiếp, lần lượt được $-5,5,-1$. Nếu bỏ $0$, ta vô tình đổi bậc của đa thức. Thay trực tiếp được $-3-2+4=-1$."
+      }
+    },
+    {
+      "topic": "python",
+      "title": "Chia đôi và kiểm soát sai số",
+      "keywords": "giải gần đúng bisection thuật toán số căn bậc hai",
+      "lead": "Một thuật toán tìm nghiệm đáng tin cần có lý do để dừng. Độ dài đoạn chứa nghiệm cho ta một cận sai số tính được.",
+      "entries": [
+        {
+          "title": "Giữ lại một nửa đoạn",
+          "tex": "m=\\frac{a+b}{2},\\qquad L_n=\\frac{b_0-a_0}{2^n}",
+          "meaning": "$L_n$ là độ dài đoạn sau $n$ lần thu hẹp. Mỗi lần loại một nửa nhưng giữ ít nhất một nghiệm.",
+          "condition": "$f$ liên tục trên $[a_0,b_0]$, hai giá trị đầu trái dấu. Nếu điểm kiểm tra cho đúng $0$, trả nghiệm ngay.",
+          "kind": "proof",
+          "why": "Xét dấu tại $m$. Nếu trái dấu với $f(a)$ thì giữ $[a,m]$, nếu cùng dấu thì giữ $[m,b]$. Định lý giá trị trung gian bảo đảm nghiệm ở nửa giữ lại. Mỗi bước nhân độ dài với $1/2$, quy nạp cho $L_n$.",
+          "example": "Với $f(x)=x^2-2$ trên $[1,2]$, $f(1{,}5)=0{,}25>0$, rồi $f(1{,}25)=-0{,}4375<0$. Sau hai lần còn $[1{,}25,1{,}5]$, dài $1/4$."
+        },
+        {
+          "title": "Sai số của trung điểm",
+          "tex": "|m_n-x_*|\\le\\frac{b_0-a_0}{2^{n+1}}",
+          "meaning": "$m_n$ là trung điểm của đoạn còn lại sau $n$ lần thu hẹp, $x_*$ là một nghiệm trong đoạn đó.",
+          "condition": "Tính theo số học chính xác. Khi dùng số máy, chú ý lỗi làm tròn nếu trung điểm trùng đầu mút.",
+          "kind": "proof",
+          "why": "Khoảng cách lớn nhất từ trung điểm tới một điểm thuộc đoạn bằng nửa độ dài. Thay $L_n$ ở trên. Muốn sai số tối đa $\\varepsilon>0$, chọn $n$ sao cho $2^{n+1}\\ge(b_0-a_0)/\\varepsilon$.",
+          "example": "Sau hai lần ở ví dụ trên, trung điểm $1{,}375$ cách $\\sqrt2$ không quá $1/8$. Với $n=9$, cận còn $1/1024<0{,}001$."
+        }
+      ],
+      "check": {
+        "question": "Từ đoạn dài $8$, cần ít nhất bao nhiêu lần thu hẹp để cận sai số của trung điểm không vượt $0{,}01$?",
+        "hint": "Giải $8/2^{n+1}\\le0{,}01$ theo số nguyên $n$.",
+        "solution": "Cần $2^{n+1}\\ge800$. Vì $2^9=512<800\\le1024=2^{10}$, số lần tối thiểu theo cận này là $9$. Sai số khi ấy không quá $8/1024=0{,}0078125$."
+      }
+    },
+    {
+      "topic": "du-lieu",
+      "title": "Gộp dữ liệu mà không mất trọng số",
+      "keywords": "trung bình có trọng số trung bình cộng độ lệch chuẩn mô tả nhóm",
+      "lead": "Hai lớp có sĩ số khác nhau. Trung bình của hai điểm trung bình lớp có đại diện cho toàn bộ học sinh không?",
+      "entries": [
+        {
+          "title": "Trung bình gộp",
+          "tex": "\\bar x=\\frac{\\sum_j n_j\\bar x_j}{\\sum_j n_j}",
+          "meaning": "Mỗi nhóm đóng góp theo số quan sát, không mặc định mỗi nhóm một phiếu.",
+          "condition": "Các nhóm rời nhau, cùng đại lượng và đơn vị. $n_j>0$ là số quan sát thực sự được dùng để tính $\\bar x_j$.",
+          "kind": "proof",
+          "why": "Tổng dữ liệu nhóm $j$ bằng $n_j\\bar x_j$. Cộng các tổng rồi chia cho số quan sát toàn bộ. Nếu mọi $n_j$ bằng nhau, các trọng số rút gọn và có thể lấy trung bình các trung bình.",
+          "example": "Lớp $20$ bạn trung bình $8$, lớp $30$ bạn trung bình $6$. Toàn bộ có trung bình $(20\\cdot8+30\\cdot6)/50=6{,}8$. Lấy đều hai lớp cho $7$ nên cao hơn $0{,}2$ điểm."
+        },
+        {
+          "title": "Độ lệch chuẩn mô tả",
+          "tex": "s_n=\\sqrt{\\frac1n\\sum_i(x_i-\\bar x)^2}=\\sqrt{\\frac1n\\sum_i x_i^2-\\bar x^2}",
+          "meaning": "Độ lệch chuẩn có cùng đơn vị với dữ liệu. Hai bộ số cùng trung bình vẫn có thể phân tán khác nhau.",
+          "condition": "$n\\ge1$ giá trị hữu hạn. Mẫu số $n$ mô tả bộ số đang có. Ước lượng phương sai tổng thể không chệch từ mẫu độc lập cùng phân phối dùng $n-1$ khi $n>1$ và phương sai hữu hạn.",
+          "kind": "proof",
+          "why": "Khai triển bình phương rồi dùng $\\sum_i x_i=n\\bar x$. Hai hạng sau trong tổng cho $-2n\\bar x^2+n\\bar x^2=-n\\bar x^2$. Chia $n$ và lấy căn. Khi tính số gần nhau trên máy, dạng lấy độ lệch trước có thể tránh trừ hai số lớn gần bằng nhau.",
+          "example": "Dữ liệu $2,4,6$ có trung bình $4$ và $s_n=\\sqrt{(4+0+4)/3}=\\sqrt{8/3}\\approx1{,}63$. Bộ $4,4,4$ có cùng trung bình nhưng $s_n=0$."
+        }
+      ],
+      "check": {
+        "question": "Kho A có $10$ đơn mất trung bình $12$ phút, kho B có $40$ đơn mất trung bình $7$ phút. Trung bình chung là bao nhiêu?",
+        "hint": "Tính tổng số phút của từng kho.",
+        "solution": "Tổng thời gian là $10\\cdot12+40\\cdot7=400$ phút cho $50$ đơn. Trung bình bằng $8$ phút/đơn. Giá trị này gần $7$ hơn vì kho B có nhiều đơn hơn."
+      }
+    },
+    {
+      "topic": "du-lieu",
+      "title": "Đọc hai biến trên mặt phẳng",
+      "keywords": "Oxy tương quan Pearson hệ số r không nhân quả độ lệch chuẩn hóa ngoại lệ",
+      "lead": "Một đám điểm trên hệ trục $Oxy$ cho thấy cả hình dạng quan hệ. Hệ số Pearson chỉ tóm tắt phần tuyến tính.",
+      "figure": "scatter",
+      "entries": [
+        {
+          "title": "Chuẩn hóa từng biến",
+          "tex": "z_i=\\frac{x_i-\\bar x}{s_n}",
+          "meaning": "Số dương ở trên trung bình, số âm ở dưới. Một đơn vị trên thang mới bằng một độ lệch chuẩn mô tả.",
+          "condition": "$s_n>0$ được tính với mẫu số $n$. Không chuẩn hóa bằng cách này khi mọi giá trị trùng nhau.",
+          "kind": "proof",
+          "why": "Vì tổng các độ lệch bằng $0$, trung bình của $z_i$ bằng $0$. Trung bình các bình phương bằng $\\sum(x_i-\\bar x)^2/(ns_n^2)=1$. Do đó độ lệch chuẩn mô tả của dãy đã chuẩn hóa bằng $1$.",
+          "example": "Dãy $2,4,6$ cho $\\bar x=4$ và $s_n=\\sqrt{8/3}$. Số $6$ có $z=2/\\sqrt{8/3}=\\sqrt{3/2}\\approx1{,}225$."
+        },
+        {
+          "title": "Hệ số tương quan tuyến tính Pearson",
+          "tex": "r=\\frac{\\sum_i u_iv_i}{\\sqrt{\\sum_i u_i^2}\\sqrt{\\sum_i v_i^2}}",
+          "meaning": "Đặt $u_i=x_i-\\bar x$, $v_i=y_i-\\bar y$. $r$ là cosin giữa hai vectơ đã trừ trung bình. Tương quan không tự chứng minh quan hệ nhân quả.",
+          "condition": "Các quan sát ghép đúng cặp và cả hai biến đều có độ phân tán dương. Vẽ các điểm trước khi diễn giải.",
+          "kind": "proof",
+          "why": "Lấy trung bình các tích của hai dãy đã chuẩn hóa, các hệ số $n$ rút gọn cho công thức. Cauchy–Schwarz cho $-1\\le r\\le1$. Dấu bằng về độ lớn khi hai vectơ độ lệch tỉ lệ với nhau.",
+          "example": "Các điểm $(-1,1),(0,0),(1,1)$ nằm trên $y=x^2$. Hai độ lệch ngoài của $y$ bằng nhau nhưng của $x$ trái dấu, nên tổng tích bằng $0$. Ta có $r=0$ dù biết $x$ xác định được $y$ trong bộ số này."
+        }
+      ],
+      "check": {
+        "question": "Tính $r$ cho các điểm $(1,5),(2,3),(3,1)$. Nếu thay mọi tung độ bằng $3$ thì sao?",
+        "hint": "Trừ trung bình từng trục rồi so sánh hai vectơ.",
+        "solution": "$u=(-1,0,1)$, $v=(2,0,-2)=-2u$. Do đó $r=-1$. Khi mọi tung độ bằng $3$, $v=0$ nên mẫu số bằng $0$ và $r$ không xác định."
+      }
+    },
+    {
+      "topic": "may-hoc",
+      "title": "Dự đoán và đo sai số",
+      "keywords": "học máy hồi quy tuyến tính thời gian giao hàng hàm mất mát MSE regression",
+      "lead": "Với mỗi đơn hàng ta biết quãng đường và thời gian thực tế. Muốn so hai quy tắc dự đoán, cần đo sai số theo cùng một cách.",
+      "entries": [
+        {
+          "title": "Hồi quy tuyến tính một biến",
+          "tex": "\\widehat y_i=b+wx_i",
+          "meaning": "$b$ là mức dự đoán khi $x=0$, còn $w$ là mức thay đổi dự đoán khi $x$ tăng một đơn vị.",
+          "condition": "Giả sử quan hệ tuyến tính phù hợp trong miền quan sát. Dự đoán ở xa dữ liệu cần kiểm chứng thêm. Hệ số không tự cho biết tác động nhân quả.",
+          "kind": "model",
+          "why": "Chọn mô hình có mức thay đổi trên mỗi đơn vị $x$ là hằng số $w$. Từ $0$ đến $x$ phần tăng là $wx$, cộng giá trị gốc $b$. Với nhiều biến, mỗi hàng dữ liệu cho một tích vô hướng rồi cộng hệ số chặn.",
+          "example": "Quy tắc $\\widehat y=5+3x$ dùng $x$ tính bằng km và $\\widehat y$ bằng phút. Đơn $4$ km dự đoán $17$ phút. Ở đây $w=3$ phút/km, $b=5$ phút."
+        },
+        {
+          "title": "Mất mát bình phương trung bình",
+          "tex": "L=\\frac1n\\sum_{i=1}^{n}(\\widehat y_i-y_i)^2",
+          "meaning": "Bình phương ngăn sai số trái dấu triệt tiêu. Căn của $L$ đưa đơn vị về cùng thang với đầu ra.",
+          "condition": "$n>0$ cặp dự đoán và quan sát cùng đơn vị. So mô hình trên cùng bộ đánh giá, tách khỏi dữ liệu dùng để điều chỉnh hệ số.",
+          "kind": "definition",
+          "why": "Đặt sai số $e_i=\\widehat y_i-y_i$, gán chi phí $e_i^2$ cho từng dự đoán rồi lấy trung bình. Đây là một lựa chọn tiêu chí. Sai số gấp đôi cho mức phạt gấp bốn.",
+          "example": "Ở $x=1,2,3$ km, dự đoán $8,11,14$ phút, thực tế $9,10,14$ phút. Sai số $-1,1,0$ có trung bình $0$ nhưng $L=2/3$ phút²."
+        }
+      ],
+      "check": {
+        "question": "Một mô hình khác dự đoán $9,10,16$ phút cho ba đơn trên. Mô hình nào tốt hơn theo $L$?",
+        "hint": "Chỉ một sai số của mô hình mới khác $0$, nhưng nhớ bình phương nó.",
+        "solution": "Sai số mới $0,0,2$ nên $L=4/3$ phút², lớn hơn $2/3$ phút². Quy tắc đầu tốt hơn theo tiêu chí này trên ba đơn. Chưa đủ dữ liệu để kết luận cho mọi chuyến sau."
+      }
+    },
+    {
+      "topic": "may-hoc",
+      "title": "Một bước học của mô hình",
+      "keywords": "gradient descent giảm gradient learning rate đạo hàm hàm mất mát",
+      "lead": "Đạo hàm chỉ cho hướng đi xuống tại chỗ. Một bước quá dài vẫn có thể làm sai số tăng.",
+      "figure": "descent",
+      "entries": [
+        {
+          "title": "Đạo hàm của mất mát bình phương",
+          "tex": "L'(w)=\\frac2n\\sum_i(wx_i+b-y_i)x_i",
+          "meaning": "Mỗi sai số ảnh hưởng đến độ dốc theo trọng số $x_i$. Điểm có $x_i=0$ không đóng góp vào đạo hàm theo $w$.",
+          "condition": "$L(w)=\\sum_i(wx_i+b-y_i)^2/n$, $n>0$, giữ cố định $b$ và các quan sát khi đạo hàm theo $w$.",
+          "kind": "proof",
+          "why": "Áp dụng quy tắc dây chuyền cho từng bình phương. Đạo hàm của $wx_i+b-y_i$ theo $w$ bằng $x_i$. Cộng rồi chia $n$ cho công thức.",
+          "example": "Một điểm $x=2,y=7$ và $b=1$ cho $L(w)=(2w-6)^2$. Tại $w=1$, mất mát bằng $16$ và $L'(1)=2(-4)2=-16$."
+        },
+        {
+          "title": "Cập nhật theo hướng giảm",
+          "tex": "w_{\\rm new}=w-\\eta L'(w)",
+          "meaning": "$\\eta$ điều khiển độ dài bước. Khi có nhiều hệ số, thay đạo hàm bằng gradient của hàm mất mát.",
+          "condition": "$\\eta>0$. Đạo hàm tồn tại và khác $0$ bảo đảm giảm với bước đủ nhỏ. Bước cố định bất kỳ không có bảo đảm chung.",
+          "kind": "argument",
+          "why": "Với $g=L'(w)$, khai triển bậc nhất cho $L(w-\\eta g)=L(w)-\\eta g^2+o(\\eta)$ khi $\\eta\\to0^+$. Nếu $g\\ne0$, hạng âm lấn át phần dư với $\\eta$ đủ nhỏ.",
+          "example": "Ở ví dụ trên, $\\eta=1/8$ cho $w_{\\rm new}=1-(-16)/8=3$. Dự đoán $7$, mất mát bằng $0$. Với $\\eta=1/2$, hệ số mới là $9$ và mất mát tăng lên $144$."
+        }
+      ],
+      "check": {
+        "question": "Với $L(w)=(w-3)^2$ và $w\\ne3$, tìm mọi $\\eta>0$ làm mất mát giảm sau một bước.",
+        "hint": "Viết $w_{\\rm new}-3$ theo $w-3$ rồi bình phương.",
+        "solution": "$L'(w)=2(w-3)$ nên $w_{\\rm new}-3=(1-2\\eta)(w-3)$. Mất mát giảm đúng khi $|1-2\\eta|<1$, tức $0<\\eta<1$. Bước $\\eta=1/2$ tới thẳng điểm tối ưu."
+      }
+    },
+    {
+      "topic": "may-hoc",
+      "title": "Từ điểm số đến xác suất lớp",
+      "keywords": "sigmoid logistic softmax entropy chéo cross entropy phân loại",
+      "lead": "Mô hình có thể cho các điểm âm hoặc lớn hơn một. Một phép chuẩn hóa đưa chúng về các trọng số dương cộng thành một.",
+      "entries": [
+        {
+          "title": "Sigmoid và softmax",
+          "tex": "\\sigma(z)=\\frac1{1+e^{-z}},\\qquad p_i=\\frac{e^{z_i}}{\\sum_j e^{z_j}}",
+          "meaning": "Sigmoid dùng cho một đầu ra nhị phân. Softmax chia tổng trọng số cho các lớp loại trừ nhau. Các số này là xác suất theo mô hình, cần kiểm tra độ phù hợp với dữ liệu.",
+          "condition": "Điểm $z_j$ hữu hạn, số lớp hữu hạn. Khi tính trên máy, trừ cùng giá trị lớn nhất khỏi mọi điểm trước khi lấy mũ để hạn chế tràn số.",
+          "kind": "proof",
+          "why": "Mỗi $e^{z_i}>0$ và cộng các tử được đúng mẫu nên $\\sum_i p_i=1$. Trừ cùng $c$ nhân cả tử và mẫu với $e^{-c}$ nên giữ kết quả. Với hai điểm $(0,z)$, xác suất lớp thứ hai là $e^z/(1+e^z)=\\sigma(z)$.",
+          "example": "Hai điểm $(0,\\ln3)$ cho các trọng số $1,3$, tức xác suất $1/4,3/4$. Dịch cả hai điểm lên $10$ vẫn cho đúng cặp này."
+        },
+        {
+          "title": "Entropy chéo của nhãn lớp",
+          "tex": "H(y,p)=-\\sum_i y_i\\ln p_i,\\qquad H=-\\ln p_c\\ \\ (y_c=1)",
+          "meaning": "Với nhãn thật chỉ thuộc lớp $c$, mất mát đo mức mô hình gây bất ngờ ở chính lớp đó. Dự đoán tự tin nhưng sai bị phạt mạnh.",
+          "condition": "$y_i\\ge0$, $\\sum_i y_i=1$. Dùng $p_i>0$ trên mọi lớp có $y_i>0$. Lấy logarit tự nhiên, hạng có trọng số $0$ tính bằng $0$.",
+          "kind": "definition",
+          "why": "Định nghĩa entropy chéo là trung bình có trọng số $y_i$ của $-\\ln p_i$. Khi $y_c=1$ các trọng số khác đều $0$. Với nhiều quan sát độc lập theo mô hình, âm logarit của tích các xác suất nhãn thật chuyển thành tổng các mất mát này.",
+          "example": "Nếu lớp thứ hai là nhãn thật, dự đoán $3/4$ cho $H=\\ln(4/3)\\approx0{,}288$. Dự đoán $1/4$ cho $H=\\ln4\\approx1{,}386$."
+        }
+      ],
+      "check": {
+        "question": "Với điểm $(\\ln2,\\ln2,0)$ và nhãn thật là lớp thứ ba, tính xác suất các lớp và entropy chéo.",
+        "hint": "Lấy mũ từng điểm rồi chia cho tổng.",
+        "solution": "Các trọng số là $2,2,1$, tổng $5$. Xác suất $(2/5,2/5,1/5)$. Entropy chéo bằng $-\\ln(1/5)=\\ln5\\approx1{,}609$."
+      }
+    },
+    {
+      "topic": "tai-chinh",
+      "title": "Lãi đơn và lãi kép",
+      "keywords": "tài chính lãi suất tăng trưởng số dư hệ số ghép lãi compound interest",
+      "lead": "Hai cách tính cùng bắt đầu với một số vốn và một lãi suất. Khác biệt xuất hiện từ kỳ thứ hai, khi tính lãi trên hai cơ sở khác nhau.",
+      "figure": "compound",
+      "entries": [
+        {
+          "title": "Lãi đơn",
+          "tex": "A_n=P(1+nr)",
+          "meaning": "Lãi mỗi kỳ tính trên vốn gốc $P$, nên số dư tăng cùng một lượng $Pr$.",
+          "condition": "Ví dụ mô phỏng với $P>0$, $r\\ge0$ là lãi suất theo kỳ, $n$ kỳ nguyên không âm, không nộp hay rút thêm, bỏ qua thuế và phí.",
+          "kind": "model",
+          "why": "Mỗi kỳ thêm $Pr$, cộng $n$ lần thu được $P+nPr$. Đặt $P$ ra ngoài làm nhân tử chung.",
+          "example": "Vốn $10$ triệu đồng, lãi đơn $8\\%$ mỗi năm trong $5$ năm. Số dư là $10(1+5\\cdot0{,}08)=14$ triệu đồng."
+        },
+        {
+          "title": "Lãi kép",
+          "tex": "A_n=P(1+r)^n",
+          "meaning": "Mỗi kỳ tính lãi trên số dư đầu kỳ. Phần lãi đã nhập gốc tiếp tục sinh lãi.",
+          "condition": "Lãi suất theo một kỳ ghép lãi cố định, $1+r>0$, $n$ kỳ nguyên không âm. Giả sử lãi nhập vốn cuối kỳ, không có dòng tiền khác.",
+          "kind": "proof",
+          "why": "$A_0=P$ và $A_{k+1}=A_k+rA_k=(1+r)A_k$. Lặp $n$ bước cho công thức. Sau hai kỳ, phần chênh so với lãi đơn là $P[(1+r)^2-(1+2r)]=Pr^2$.",
+          "example": "Với cùng giả định, $10(1{,}08)^5=14{,}693280768$ triệu đồng, xấp xỉ $14{,}69$ triệu. Chênh lệch khoảng $0{,}6933$ triệu so với lãi đơn."
+        }
+      ],
+      "check": {
+        "question": "Vốn $20$ triệu, lãi $5\\%$ mỗi kỳ trong hai kỳ. Chênh lệch số dư giữa lãi kép và lãi đơn là bao nhiêu?",
+        "hint": "Dùng trực tiếp phần chênh $Pr^2$ sau hai kỳ.",
+        "solution": "Lãi kép cho $20(1{,}05)^2=22{,}05$ triệu đồng, lãi đơn cho $22$ triệu. Chênh $0{,}05$ triệu tức $50\\,000$ đồng, cũng bằng $20\\,000\\,000\\cdot0{,}05^2$."
+      }
+    },
+    {
+      "topic": "tai-chinh",
+      "title": "Góp đều và sức mua",
+      "keywords": "niên kim cuối kỳ lạm phát lãi suất thực dòng tiền đều",
+      "lead": "Khoản góp ở kỳ đầu và khoản góp ở kỳ cuối không có cùng thời gian sinh lãi. Mốc thời gian quyết định số mũ.",
+      "entries": [
+        {
+          "title": "Giá trị cuối kỳ của khoản góp đều",
+          "tex": "A_n=C\\frac{(1+r)^n-1}{r}",
+          "meaning": "Góp $C$ vào cuối mỗi kỳ, ngay sau lần góp thứ $n$ ta có $A_n$. Lần góp cuối chưa sinh lãi.",
+          "condition": "Ban đầu chưa có vốn. $n$ nguyên dương, lãi suất mỗi kỳ $r>-1$ cố định, $r\\ne0$. Nếu $r=0$ thì $A_n=nC$. Bỏ qua thuế, phí.",
+          "kind": "proof",
+          "why": "Tại mốc cuối, các khoản lần lượt có giá trị $C(1+r)^{n-1},\\ldots,C(1+r),C$. Cộng cấp số nhân với công bội $1+r$. Nếu góp đầu mỗi kỳ, tất cả hưởng thêm một kỳ và tổng nhân thêm $1+r$.",
+          "example": "Góp $1$ triệu đồng cuối mỗi năm, $r=10\\%$ mỗi năm. Sau ba lần góp có $1{,}21+1{,}10+1=3{,}31$ triệu đồng."
+        },
+        {
+          "title": "Mức thay đổi sức mua",
+          "tex": "1+r_{\\rm real}=\\frac{1+r}{1+i}",
+          "meaning": "$r$ là mức tăng danh nghĩa, $i$ là mức tăng giá của giỏ hàng đã chọn trong cùng khoảng thời gian.",
+          "condition": "$1+i>0$, $1+r>0$, cùng đơn vị tiền và cùng kỳ. Đây là so sánh sức mua trong một mô hình, không dự báo giá tương lai.",
+          "kind": "proof",
+          "why": "Số giỏ mua được bằng số tiền chia giá một giỏ. Tiền tăng theo hệ số $1+r$ còn giá tăng theo $1+i$, nên số giỏ tăng theo thương. Suy ra $r_{\\rm real}=(r-i)/(1+i)$.",
+          "example": "Khi số dư tăng $8\\%$ và giá tăng $5\\%$, sức mua tăng $1{,}08/1{,}05-1=1/35\\approx2{,}86\\%$. Phép trừ trực tiếp cho $3\\%$ chỉ là xấp xỉ."
+        }
+      ],
+      "check": {
+        "question": "Góp $2$ triệu đồng vào đầu mỗi năm trong ba năm với $r=10\\%$ mỗi năm. Số dư ngay cuối năm thứ ba là bao nhiêu?",
+        "hint": "So sánh với khoản góp cuối kỳ. Mỗi khoản đầu kỳ có thêm một lần ghép lãi.",
+        "solution": "Tổng là $2(1{,}1^3+1{,}1^2+1{,}1)=7{,}282$ triệu đồng. Cũng có thể tính $2\\cdot3{,}31\\cdot1{,}1=7{,}282$ triệu đồng."
+      }
+    },
+    {
+      "topic": "dinh-gia",
+      "title": "Đưa dòng tiền về cùng thời điểm",
+      "keywords": "hiện giá giá trị hiện tại ròng NPV PV DCF chiết khấu tài chính",
+      "lead": "Một đồng hôm nay và một đồng sau này thuộc hai mốc thời gian. Mô hình chiết khấu quy đổi chúng về cùng mốc trước khi cộng.",
+      "entries": [
+        {
+          "title": "Hiện giá một khoản tiền",
+          "tex": "PV=\\frac{C_t}{(1+r)^t}",
+          "meaning": "$C_t$ là dòng tiền ở cuối kỳ $t$. $PV$ là số tiền ở kỳ $0$ có giá trị tương đương theo mức sinh lời giả định $r$.",
+          "condition": "$r>-1$ cố định theo kỳ, $t$ nguyên không âm. Đơn vị kỳ phải khớp. Dòng tiền và lãi suất phải cùng cách xử lý lạm phát.",
+          "kind": "proof",
+          "why": "Số tiền $PV$ sau $t$ lần nhân với $1+r$ trở thành $PV(1+r)^t$. Đặt bằng $C_t$ rồi chia cho hệ số dương. Khi $t=0$, khoản tiền giữ nguyên.",
+          "example": "Nhận $121$ triệu đồng sau hai năm, với mức chiết khấu giả định $10\\%$/năm. Hiện giá $121/(1{,}1)^2=100$ triệu đồng."
+        },
+        {
+          "title": "Giá trị hiện tại ròng",
+          "tex": "NPV=C_0+\\sum_{t=1}^n\\frac{C_t}{(1+r)^t}",
+          "meaning": "Dòng tiền vào ghi dương, dòng tiền ra ghi âm. Kết quả là phần giá trị vượt hoặc thiếu so với mức chiết khấu giả định, tính ở thời điểm đầu.",
+          "condition": "Các dòng tiền cùng đơn vị, giả định cuối kỳ trừ $C_0$. Dùng mức chiết khấu phù hợp kỳ hạn và rủi ro. Thay đổi giả định có thể đổi dấu kết quả.",
+          "kind": "model",
+          "why": "Chiết khấu từng dòng riêng về mốc $0$ rồi cộng các giá trị tương đương theo dấu. Khoản ban đầu không nhân hay chia thêm hệ số.",
+          "example": "Chi $100$ triệu hôm nay, thu $55$ triệu cuối năm đầu và $60{,}5$ triệu cuối năm sau. Với $r=10\\%$, $NPV=-100+50+50=0$ triệu đồng. Tổng tiền thu danh nghĩa vẫn lớn hơn vốn bỏ ra."
+        }
+      ],
+      "check": {
+        "question": "Giữ nguyên dòng tiền trên nhưng lấy $r=0$. Tính lại và giải thích vì sao kết quả khác.",
+        "hint": "Khi $r=0$ mọi hệ số chiết khấu đều bằng $1$.",
+        "solution": "$NPV=-100+55+60{,}5=15{,}5$ triệu đồng. Lúc này mô hình coi một đồng tương lai bằng một đồng hiện tại nên hai khoản thu có hiện giá cao hơn ví dụ trước."
+      }
+    },
+    {
+      "topic": "dinh-gia",
+      "title": "Dòng tiền kéo dài và tăng trưởng đều",
+      "keywords": "niên kim vĩnh cửu Gordon cổ tức giá trị cuối kỳ terminal value",
+      "lead": "Một tổng kéo dài vô hạn vẫn có thể hữu hạn nếu tốc độ chiết khấu đủ lớn so với tốc độ tăng của dòng tiền.",
+      "entries": [
+        {
+          "title": "Dòng tiền đều vĩnh cửu",
+          "tex": "PV=\\frac Cr",
+          "meaning": "Một khoản $C>0$ lặp lại vào cuối mỗi kỳ kể từ kỳ thứ nhất có giá trị hiện tại hữu hạn nếu $r>0$.",
+          "condition": "Giả định số tiền và mức chiết khấu mỗi kỳ không đổi, kéo dài vô hạn. Không dùng trực tiếp cho chuỗi hữu hạn hoặc khi $r\\le0$.",
+          "kind": "proof",
+          "why": "Hiện giá là $C/(1+r)+C/(1+r)^2+\\cdots$. Công bội $1/(1+r)$ nằm giữa $0$ và $1$. Chia số hạng đầu cho $1-1/(1+r)$ được $C/r$.",
+          "example": "Một dòng tiền giả định $6$ triệu đồng cuối mỗi năm với $r=8\\%$ có hiện giá $6/0{,}08=75$ triệu đồng."
+        },
+        {
+          "title": "Mô hình tăng trưởng Gordon",
+          "tex": "V_0=\\frac{D_1}{r-g}",
+          "meaning": "$D_1$ là khoản chi trả kỳ tới, $g$ là tốc độ tăng mỗi kỳ. Mẫu càng nhỏ, kết quả càng nhạy với giả định.",
+          "condition": "$D_1>0$, $-1<g<r$, mức tăng và chiết khấu không đổi mãi mãi. Đây là mô hình giả định, không bảo đảm giá giao dịch.",
+          "kind": "proof",
+          "why": "Khoản kỳ $t$ là $D_1(1+g)^{t-1}$. Chiết khấu về hôm nay cho chuỗi có số hạng đầu $D_1/(1+r)$ và công bội $(1+g)/(1+r)<1$. Tổng bằng $D_1/(r-g)$. Nếu $g\\ge r$ trong mô hình này, tổng dương không hội tụ.",
+          "example": "Giả sử $D_1=3$ đơn vị tiền, $r=10\\%$ và $g=4\\%$. Khi đó $V_0=50$. Nếu giữ $r$ nhưng đổi $g$ thành $5\\%$, giá trị tăng lên $60$ đơn vị tiền."
+        }
+      ],
+      "check": {
+        "question": "Khoản vừa trả ở mốc $0$ bằng $2$ đơn vị tiền, $g=5\\%$ và $r=12\\%$. Tính giá trị các khoản còn lại ngay sau lúc trả.",
+        "hint": "Tính khoản kỳ tới trước. Khoản vừa trả không thuộc dòng tương lai.",
+        "solution": "$D_1=2(1{,}05)=2{,}1$. Vì $0{,}05<0{,}12$, công bội nhỏ hơn $1$. Giá trị còn lại là $2{,}1/(0{,}12-0{,}05)=30$ đơn vị tiền."
+      }
+    },
+    {
+      "topic": "cau-truc-von",
+      "title": "Đòn bẩy và chi phí vốn",
+      "keywords": "Modigliani Miller MM WACC vốn chủ sở hữu nợ vay không thuế",
+      "lead": "Nếu chỉ đổi cách chia cùng một dòng tiền giữa chủ nợ và chủ sở hữu, tổng giá trị có thay đổi không?",
+      "entries": [
+        {
+          "title": "Modigliani–Miller I trong mô hình không thuế",
+          "tex": "V_L=D+E=V_U",
+          "meaning": "$D,E$ là giá trị thị trường của nợ và vốn chủ. $V_L,V_U$ là giá trị hai doanh nghiệp có cùng tài sản và dòng tiền hoạt động, một có vay và một không vay.",
+          "condition": "Thị trường hoàn hảo, không thuế, không chi phí giao dịch hay phá sản, chính sách đầu tư cố định. Có thể tái tạo các dòng tiền, giao dịch cả hai chiều và không có cơ hội chênh lệch giá chắc chắn.",
+          "kind": "model",
+          "why": "Nắm toàn bộ nợ và vốn chủ của doanh nghiệp có vay cho dòng tiền tổng đúng bằng tài sản tạo ra ở mỗi trạng thái. Nắm toàn bộ doanh nghiệp không vay cũng vậy. Nếu giá khác nhau, mua gói rẻ và bán gói đắt đồng thời sẽ thu chênh lệch dù nghĩa vụ tương lai triệt tiêu. Mô hình loại trừ khả năng này.",
+          "example": "Với tài sản trị giá $100$ đơn vị và nợ thị trường $40$, vốn chủ còn $60$ đơn vị. Cấu trúc nợ thay đổi cách chia quyền nhận dòng tiền."
+        },
+        {
+          "title": "Modigliani–Miller II và chi phí vốn bình quân",
+          "tex": "r_E=r_A+\\frac DE(r_A-r_D)",
+          "meaning": "$r_A$ là suất sinh lời kỳ vọng của tài sản, $r_D$ của nợ, $r_E$ của vốn chủ. Khi $r_A>r_D$, dùng đòn bẩy làm $r_E$ cao hơn $r_A$.",
+          "condition": "Giữ mô hình không thuế trên, $E>0$. Các tỉ suất tính cùng kỳ và dùng trọng số giá trị thị trường. Không mặc định chi phí nợ cố định ở mọi mức vay.",
+          "kind": "proof",
+          "why": "Lợi suất kỳ vọng của danh mục nợ và vốn chủ bằng lợi suất tài sản. Do đó chi phí vốn bình quân $WACC=(D r_D+E r_E)/(D+E)=r_A$. Nhân với $D+E$ và cô lập $r_E$ cho kết quả.",
+          "example": "$D=40,E=60,r_A=10\\%,r_D=4\\%$ cho $r_E=10\\%+(40/60)(10\\%-4\\%)=14\\%$. Kiểm tra $0{,}4\\cdot4\\%+0{,}6\\cdot14\\%=10\\%$."
+        }
+      ],
+      "check": {
+        "question": "Trong cùng mô hình, nếu $D=E>0$, $r_D=5\\%$ và $r_A=9\\%$, tính $r_E$ và kiểm tra WACC.",
+        "hint": "Tỉ số $D/E=1$ trong khi từng trọng số thị trường bằng $1/2$.",
+        "solution": "$r_E=9\\%+(9\\%-5\\%)=13\\%$. Kiểm tra $(5\\%+13\\%)/2=9\\%$. Nếu cho thêm thuế hay chi phí phá sản, lập luận dòng tiền tương đương phải xét lại."
+      }
+    },
+    {
+      "topic": "ke-toan",
+      "title": "Tài sản, lợi nhuận và tiền mặt",
+      "keywords": "phương trình kế toán bảng cân đối doanh thu chi phí dòng tiền",
+      "lead": "Bán hàng có lãi không đảm bảo tiền mặt tăng ngay. Ba dòng trong sổ cho phép kiểm tra điều đó bằng số.",
+      "entries": [
+        {
+          "title": "Phương trình kế toán",
+          "tex": "A=L+E",
+          "meaning": "$A$ là tài sản, $L$ là nợ phải trả, $E$ là vốn chủ sở hữu theo sổ sách tại cùng một thời điểm.",
+          "condition": "Cùng một đơn vị kế toán, cùng thời điểm và cùng đơn vị tiền. Phân biệt số ghi sổ với giá trị thị trường.",
+          "kind": "definition",
+          "why": "Vốn chủ là phần tài sản còn lại sau khi trừ nghĩa vụ nợ, tức $E=A-L$. Chuyển vế được đẳng thức trên. Một nghiệp vụ được ghi đầy đủ phải duy trì cân bằng.",
+          "example": "Cửa hàng có $80$ triệu đồng tài sản và nợ $30$ triệu, vốn chủ $50$ triệu. Vay thêm $10$ triệu nhận bằng tiền, tài sản thành $90$, nợ $40$, vốn chủ vẫn $50$ triệu."
+        },
+        {
+          "title": "Lợi nhuận và thay đổi tiền mặt",
+          "tex": "P=R-C,\\qquad \\Delta M=I-O",
+          "meaning": "$R,C$ là doanh thu và chi phí đã ghi nhận. $I,O$ là tiền thực thu và thực chi. Hai hiệu có thể khác nhau.",
+          "condition": "Ví dụ đơn giản trong một kỳ, bỏ qua thuế và nghiệp vụ khác. Hàng đã giao và doanh thu đủ điều kiện ghi nhận theo giả định, dù người mua chưa thanh toán.",
+          "kind": "model",
+          "why": "Lợi nhuận trừ chi phí đã ghi nhận khỏi doanh thu. Với tiền mặt, số cuối kỳ bằng đầu kỳ cộng thu trừ chi, nên thay đổi là $I-O$. Mua chịu hoặc bán chịu khiến hai mốc ghi nhận và thanh toán tách nhau.",
+          "example": "Bán chịu lô hàng giá $12$ triệu, giá vốn $8$ triệu đã trả kỳ trước. Kỳ này lãi $4$ triệu, tiền mặt chưa đổi. Khoản phải thu tăng $12$, hàng tồn giảm $8$, tài sản ròng tăng $4$ triệu."
+        }
+      ],
+      "check": {
+        "question": "Tháng sau thu đủ $12$ triệu tiền hàng nói trên. Riêng nghiệp vụ thu tiền làm lợi nhuận, tiền mặt và tổng tài sản thay đổi ra sao?",
+        "hint": "Theo dõi đồng thời tiền mặt và khoản phải thu.",
+        "solution": "Tiền mặt tăng $12$ triệu và phải thu giảm $12$ triệu, nên tổng tài sản không đổi. Khoản bán đã ghi doanh thu từ tháng trước, do đó lần thu tiền này làm lợi nhuận thay đổi $0$ đồng."
+      }
+    },
+    {
+      "topic": "ke-toan",
+      "title": "Cần bán bao nhiêu để hòa vốn?",
+      "keywords": "điểm hòa vốn lãi góp chi phí cố định biến phí doanh thu break even",
+      "lead": "Cửa hàng bán sổ tay. Mỗi cuốn bán được đóng góp một phần để bù chi phí cố định trước khi tạo ra lợi nhuận.",
+      "figure": "breakEven",
+      "entries": [
+        {
+          "title": "Lợi nhuận theo số lượng",
+          "tex": "P(q)=(p-v)q-F",
+          "meaning": "$p$ là giá bán, $v$ là biến phí một sản phẩm, $F$ là tổng chi phí cố định trong kỳ. Hiệu $p-v$ là lãi góp đơn vị.",
+          "condition": "Mô hình một sản phẩm, $q$ nguyên không âm, $F\\ge0$. Giá và biến phí đơn vị giữ nguyên trong phạm vi xét, số bán không vượt năng lực cung ứng.",
+          "kind": "model",
+          "why": "Doanh thu là $pq$. Tổng chi phí gồm $F+vq$. Lấy doanh thu trừ chi phí được $P(q)$, nên mỗi cuốn bán thêm làm lợi nhuận thay đổi $p-v$.",
+          "example": "Tính bằng nghìn đồng, $p=50$, $v=30$, $F=3\\,000$. Bán $120$ cuốn cho $P=20\\cdot120-3\\,000=-600$, tức lỗ $600\\,000$ đồng."
+        },
+        {
+          "title": "Ngưỡng bán không lỗ",
+          "tex": "q_*=\\frac{F}{p-v},\\qquad q_{\\min}=\\lceil q_*\\rceil",
+          "meaning": "$q_*$ là giao điểm của doanh thu và chi phí trong mô hình liên tục. $q_{\\min}$ là số nguyên nhỏ nhất đủ để không lỗ.",
+          "condition": "$p>v$. Nếu $p\\le v$ và $F>0$ thì bán thêm cũng không thể bù hết chi phí cố định. Kiểm tra ngưỡng có nằm trong năng lực thực tế.",
+          "kind": "proof",
+          "why": "Giải $P(q)\\ge0$ bằng cách chia cho $p-v>0$, được $q\\ge F/(p-v)$. Làm tròn lên vì $q$ là số nguyên. Nếu $q_*$ không nguyên, tại $q_{\\min}$ đã có lãi dương.",
+          "example": "Với số liệu trên, ngưỡng là $150$ cuốn. Bán $149$ cuốn còn lỗ $20\\,000$ đồng, $150$ cuốn hòa vốn và $151$ cuốn lãi $20\\,000$ đồng."
+        }
+      ],
+      "check": {
+        "question": "Nếu chi phí cố định tăng lên $3\\,010$ nghìn đồng và các thông số khác giữ nguyên, cần bán ít nhất bao nhiêu cuốn để không lỗ?",
+        "hint": "Tính ngưỡng liên tục rồi kiểm tra hai số nguyên sát nó.",
+        "solution": "$q_*=3\\,010/20=150{,}5$. Cần ít nhất $151$ cuốn nếu cung ứng đủ. Tại $150$ cuốn lỗ $10$ nghìn, còn $151$ cuốn lãi $10$ nghìn. Không có số cuốn nguyên nào cho lợi nhuận đúng bằng $0$."
+      }
+    }
+  ],
+  "refs": [
+    {
+      "name": "OpenStax · Algebra and Trigonometry 2e",
+      "url": "https://openstax.org/details/books/algebra-and-trigonometry-2e",
+      "first": 1,
+      "last": 3
+    },
+    {
+      "name": "OpenStax · University Physics, Volume 1",
+      "url": "https://openstax.org/details/books/university-physics-volume-1",
+      "first": 4,
+      "last": 5
+    },
+    {
+      "name": "IUPAC Gold Book · pH",
+      "url": "https://goldbook.iupac.org/terms/view/P04524",
+      "first": 6,
+      "last": 6
+    },
+    {
+      "name": "MIT · Single Variable Calculus",
+      "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
+      "first": 7,
+      "last": 8
+    },
+    {
+      "name": "MIT · Linear Algebra",
+      "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/",
+      "first": 9,
+      "last": 11
+    },
+    {
+      "name": "Google · Gradient descent",
+      "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent",
+      "first": 11,
+      "last": 12
+    },
+    {
+      "name": "Google · Multi-class classification",
+      "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/multi-class",
+      "first": 13,
+      "last": 13
+    },
+    {
+      "name": "Google · Log loss",
+      "url": "https://developers.google.com/machine-learning/crash-course/logistic-regression/loss-regularization",
+      "first": 13,
+      "last": 13
+    },
+    {
+      "name": "OpenStax · Time Value of Money",
+      "url": "https://openstax.org/books/principles-finance/pages/7-2-time-value-of-money-tvm-basics",
+      "first": 14,
+      "last": 16
+    },
+    {
+      "name": "OpenStax · Perpetuities",
+      "url": "https://openstax.org/books/principles-finance-2e/pages/8-1-perpetuities",
+      "first": 17,
+      "last": 17
+    },
+    {
+      "name": "OpenStax · Dividend Discount Models",
+      "url": "https://openstax.org/books/principles-finance-2e/pages/11-2-dividend-discount-models-ddms",
+      "first": 17,
+      "last": 17
+    },
+    {
+      "name": "A. Damodaran, NYU · Capital Structure",
+      "url": "https://pages.stern.nyu.edu/~adamodar/pdfiles/acf3E/book/ch7.pdf",
+      "first": 18,
+      "last": 18
+    },
+    {
+      "name": "OpenStax · The Balance Sheet",
+      "url": "https://openstax.org/books/principles-finance-2e/pages/5-2-the-balance-sheet",
+      "first": 19,
+      "last": 19
+    },
+    {
+      "name": "OpenStax · Break-Even Point",
+      "url": "https://openstax.org/books/principles-managerial-accounting/pages/3-2-calculate-a-break-even-point-in-units-and-dollars",
+      "first": 20,
+      "last": 20
+    }
+  ]
+}

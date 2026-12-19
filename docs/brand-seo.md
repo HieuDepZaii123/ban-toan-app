@@ -17,8 +17,8 @@ CI dùng tên miền kiểm thử `.example`, không phải địa chỉ triển
 
 ## Tên miền Google lập chỉ mục
 
-Tên miền chính đã chốt là **https://ban-toan.app**. Build mặc định và Vercel production dùng tên miền này cho canonical, Open Graph, structured data và sitemap. Production bỏ qua giá trị SEO_SITE_URL cũ để không tiếp tục xuất alias Vercel. Build kiểm thử/local có thể ghi đè SEO_SITE_URL; CI dùng https://seo-test.example.
+Build mặc định và Vercel production dùng **https://ban-toan.vercel.app** cho canonical, Open Graph, dữ liệu có cấu trúc và sitemap. Production dùng hằng số PRODUCTION_SITE_URL trong scripts/seo-meta.ts. Bản kiểm thử và bản cục bộ có thể ghi đè bằng SEO_SITE_URL. CI dùng https://seo-test.example.
 
-Khi triển khai, cần gắn ban-toan.app với dự án Vercel, kiểm tra DNS/TLS, đặt SEO_SITE_URL=https://ban-toan.app cho nhất quán và redeploy sau khi PR được duyệt. Khi tên miền chính phục vụ tốt, chuyển hướng 301/308 các tên miền phụ về đó (giữ nguyên đường dẫn), rồi gửi https://ban-toan.app/sitemap.xml trong Google Search Console. PR chưa thay DNS, cấu hình domain/redirect của Vercel hoặc Search Console.
+Trước khi chuyển sang ban-toan.app, hãy gắn tên miền với dự án Vercel và kiểm tra DNS/TLS. Sau đó cập nhật PRODUCTION_SITE_URL, .env.example và kiểm thử SEO cùng lúc. Sau khi triển khai, kiểm tra chuyển hướng và gửi sitemap mới trong Google Search Console.
 
 Trang tìm kiếm vẫn `noindex,follow` và không nằm trong sitemap; robots cho phép crawler đọc chỉ thị noindex đó. Nội dung tiếng Anh có URL riêng, liên kết hreflang hai chiều và cùng favicon với tiếng Việt. Việc sửa metadata không bảo đảm Google lập chỉ mục hoặc thứ hạng cụ thể.

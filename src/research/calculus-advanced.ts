@@ -16,6 +16,7 @@ export const calculusAdvancedStudies: Study[] = [
     block: R`Điều kiện hội tụ là $|r|<1$.`,
     blockEn: R`Convergence requires $|r|<1$.`,
     preset: { r: 0.5 },
+    controls: ["r"],
     guesses: [
       { id: "inv", vi: R`$S(r)=\dfrac{1}{1-r}$.`, en: R`$S(r)=\dfrac{1}{1-r}$.` },
       { id: "lin", vi: R`$S(r)=1+r$.`, en: R`$S(r)=1+r$.` },
@@ -58,6 +59,7 @@ export const calculusAdvancedStudies: Study[] = [
     block: R`Khi đạo hàm theo $y$, coi $x$ là hằng.`,
     blockEn: R`When differentiating in $y$, treat $x$ as constant.`,
     preset: { a: 1 },
+    controls: ["a"],
     guesses: [
       { id: "twoa", vi: R`$\dfrac{\partial f}{\partial y}(1,1)=2a$.`, en: R`$\dfrac{\partial f}{\partial y}(1,1)=2a$.` },
       { id: "a", vi: R`$\dfrac{\partial f}{\partial y}(1,1)=a$.`, en: R`$\dfrac{\partial f}{\partial y}(1,1)=a$.` },

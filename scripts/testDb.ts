@@ -5,6 +5,9 @@
  *   postgres máy chủ Postgres ở TEST_DATABASE_URL, qua driver `pg` như production;
  *            mỗi client test có schema riêng nên chạy song song hay chạy lại đều sạch
  */
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { randomBytes } from "node:crypto";
 import { PGlite, type Transaction } from "@electric-sql/pglite";
 import pg from "pg";
@@ -82,6 +85,10 @@ export function testClient(): SqlClient {
 /** Gắn kho Postgres vào env test khi PAY_TEST_STORE là pglite hoặc postgres. */
 export function withTestStore<T extends PayEnv>(env: T): T {
   if (TEST_STORE !== "sqlite") env.store = pgStore(testClient());
+  else {
+    env.databaseUrl = "";
+    if (env.dbPath === "data/premium.sqlite") env.dbPath = join(mkdtempSync(join(tmpdir(), "bt-test-")), "orders.sqlite");
+  }
   return env;
 }
 

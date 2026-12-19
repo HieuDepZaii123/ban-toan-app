@@ -1,14 +1,14 @@
 import { useChat } from "./useChat";
 import { useLang } from "./useLang";
-import { t } from "../lib/text.ts";
+import { t } from "./text";
 
 export function ChatPanel() {
   const lang = useLang();
   const { messages, loading, error, sendMessage, clearChat, demoMode } = useChat();
 
-  const handleSend = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSend = async (e: React.FormEvent) => {
     e.preventDefault();
-    const input = e.currentTarget.elements.namedItem("message") as HTMLInputElement;
+    const input = e.target.elements.message as HTMLInputElement;
     const content = input.value.trim();
     if (!content) return;
 

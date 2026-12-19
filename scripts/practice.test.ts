@@ -1,5 +1,5 @@
 ﻿/**
- * Đề luyện chung và luyện nhanh lớp 1–9: id ổn định, đáp số sympy.
+ * Đề luyện chung và luyện nhanh lớp 1–12: id ổn định, đáp số sympy.
  * Run with: tsx scripts/practice.test.ts
  */
 import assert from "node:assert/strict";
@@ -10,6 +10,7 @@ import { sharedDrill } from "../src/content/sharedDrill.ts";
 import { gradePractice, handPractice, questionsForGrade } from "../src/grades/practiceBank.ts";
 import { dangOf, gradeDangs } from "../src/grades/dangTable.ts";
 import { templateKeyOf } from "../src/grades/practiceGen.ts";
+import { originalPracticeId } from "../src/grades/practiceId.ts";
 import { displayOrder } from "../src/lib/prng.ts";
 import { answerGrade, emptyGradeBag, gradeIndex, gradePickKey, parseGradeBag, rememberGrade } from "../src/grades/practiceStore.ts";
 import { resolveDrillIndex } from "../src/lib/drillPlace.ts";
@@ -59,8 +60,35 @@ const restoredTemplates = {
 const keys = new Set(Object.keys(restoredTemplates));
 const legacy = gradePractice.filter((q) => !keys.has(templateKeyOf(q.id)));
 assert.equal(legacy.length, 1398);
-// Snapshot from #80 at 271a4db: order, text and choice indices must all survive saved answers.
-const snapshot = JSON.stringify(legacy.map((q) => [q.id.replace(/^quick-/, ""), q.prompt, q.choices, q.answer])) + "\n";
+// The current IDs separate grade practice from THPT. All generated upper-grade rows
+// must still resolve to the same templates, categories and display order as the original IDs.
+for (const grade of [10, 11, 12]) {
+  const questions = questionsForGrade(grade);
+  const ids = questions.map((q) => q.id);
+  const generated = questions.filter((q) => q.id.startsWith("quick-"));
+  assert.equal(generated.length, 150);
+  for (const q of generated) {
+    const original = q.id.slice("quick-".length);
+    assert.equal(originalPracticeId(q.id), original);
+    assert.ok(original.startsWith(`l${grade}-`), q.id);
+    assert.ok(templateKeyOf(q.id), q.id);
+    assert.equal(templateKeyOf(q.id), templateKeyOf(original));
+    assert.ok(dangOf(grade, q.id), q.id);
+    assert.equal(dangOf(grade, q.id), dangOf(grade, original));
+
+    const oldKey = gradePickKey(grade, original);
+    const newKey = gradePickKey(grade, q.id);
+    const previous = (q.answer + 1) % 4;
+    // Existing answers in the new namespace must win, regardless of insertion order.
+    for (const picks of [{ [oldKey]: previous }, { [oldKey]: previous, [newKey]: q.answer }, { [newKey]: q.answer, [oldKey]: previous }]) {
+      const saved = parseGradeBag(JSON.stringify({ at: { [grade]: original }, picks }));
+      assert.equal(ids[gradeIndex(ids, saved, grade)], q.id);
+      assert.equal(saved.picks[newKey], picks[newKey] ?? previous);
+    }
+  }
+}
+// Keep #80's checksum intact: only undo the storage prefix when comparing to 271a4db.
+const snapshot = JSON.stringify(legacy.map((q) => [originalPracticeId(q.id), q.prompt, q.choices, q.answer])) + "\n";
 assert.equal(createHash("sha256").update(snapshot).digest("hex"), "1f36d988beff565d0e645417e61b4f60d5b281238f781f3f480666532e9e3291");
 const du = legacy.find((q) => q.id === "l3-du-1");
 assert.ok(du);

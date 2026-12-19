@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { t } from "../lib/text.ts";
 import { OPEN_MUSIC_EVENT } from "../ui/events.ts";
 import { useLang } from "../ui/useLang.ts";
@@ -28,8 +28,6 @@ export function StudyPlayer() {
   const [playing, setPlaying] = useState(false);
   const [broken, setBroken] = useState(false);
   const video = useRef<HTMLVideoElement>(null);
-  const playingRef = useRef(false);
-  const controls = useRef({ shuffle: seed.shuffle, repeat: seed.repeat, categoryId: seed.categoryId, trackId: seed.trackId, hidden: book.ids });
 
   const category = categoryById(categoryId);
   const playlist = visibleTracks(category, book.ids);
@@ -40,53 +38,43 @@ export function StudyPlayer() {
     writeHidden(book);
   }, [book, category.id, seed.trackId, track?.id, volume, shuffle, repeat]);
 
-  useEffect(() => {
-    playingRef.current = playing;
-    controls.current = { shuffle, repeat, categoryId: category.id, trackId: track?.id ?? "", hidden: book.ids };
-  }, [book.ids, category.id, playing, repeat, shuffle, track?.id, volume]);
-
-  function stop() {
-    setPlaying(false);
-    video.current?.pause();
-  }
-
-  function play() {
-    const el = video.current;
-    if (!el) return;
+  function selectTrack(id: string) {
+    if (!id) setPlaying(false);
     setBroken(false);
-    void el.play().catch(() => setPlaying(false));
+    setTrackId(id);
   }
 
-  // Chỉ đọc ref và setter ổn định, nên bản tạo lúc mount vẫn đúng khi gọi từ onStateChange.
-  const advance = useRef((delta: 1 | -1, auto: boolean) => {
-    const live = controls.current;
-    const list = visibleTracks(categoryById(live.categoryId), live.hidden);
-    const pick = pickNext(list.map((item) => item.id), live.trackId, delta, { shuffle: live.shuffle, repeat: live.repeat, auto });
-    if (pick.stop) return stop();
+  function advance(delta: 1 | -1, auto: boolean) {
+    const pick = pickNext(playlist.map((item) => item.id), track?.id ?? "", delta, { shuffle, repeat, auto });
+    if (pick.stop) return setPlaying(false);
+    // Browsers can dispatch pause just before ended. Natural completion still advances.
+    if (auto) setPlaying(true);
     if (pick.restart) {
-      // Cùng một bài: đổi id không tải lại tệp, nên tua về đầu.
       const el = video.current;
-      if (el) el.currentTime = 0;
-      if (auto || playingRef.current) play();
+      if (!el) return;
+      el.currentTime = 0;
+      if (playing) void el.play().catch(() => { if (video.current === el) setPlaying(false); });
       return;
     }
-    setTrackId(pick.id);
-  });
+    selectTrack(pick.id);
+  }
 
-  // A new track: the <video> src changes; keep playing if music was on.
-  useEffect(() => {
-    if (!track) {
-      // Danh sách trống (đổi sang thể loại đã xóa hết, hoặc vừa xóa bài cuối): dừng hẳn bài cũ.
-      stop();
-      return;
-    }
-    setBroken(false);
-    if (playingRef.current) play();
-  }, [track?.id]);
-
-  useEffect(() => {
+  // A track change replaces the element. Apply even zero volume before the first play().
+  const currentTrackId = track?.id;
+  useLayoutEffect(() => {
     if (video.current) video.current.volume = Math.max(0, Math.min(1, volume / 100));
-  }, [volume]);
+  }, [currentTrackId, volume]);
+
+  useLayoutEffect(() => {
+    const el = video.current;
+    if (!el || !currentTrackId || !playing) return;
+    let live = true;
+    void el.play().catch(() => { if (live) setPlaying(false); });
+    return () => {
+      live = false;
+      el.pause();
+    };
+  }, [currentTrackId, playing]);
 
   useEffect(() => {
     const show = () => setOpen(true);
@@ -105,13 +93,12 @@ export function StudyPlayer() {
 
   function removeTrack(id: string) {
     setBook(hideTrack(book, category.id, id));
-    if (track?.id === id) setTrackId(afterDelete(playlist.map((item) => item.id), id, id).nextId);
+    if (track?.id === id) selectTrack(afterDelete(playlist.map((item) => item.id), id, id).nextId);
   }
 
-  function toggle() {
-    if (playing) return stop();
-    playingRef.current = true;
-    play();
+  function playbackFailed() {
+    setBroken(true);
+    setPlaying(false);
   }
 
   // While nothing plays and the list is closed, only a small ♪ button shows, so it never covers the lesson.
@@ -126,15 +113,16 @@ export function StudyPlayer() {
           ref={video}
           preload="none"
           playsInline
-          onPlay={() => { playingRef.current = true; setPlaying(true); setBroken(false); }}
-          onPause={() => { playingRef.current = false; setPlaying(false); }}
-          onEnded={() => advance.current(1, true)}
-          onError={() => { if (track) { setBroken(true); setPlaying(false); playingRef.current = false; } }}
+          onPause={({ currentTarget }) => {
+            if (currentTarget === video.current && currentTarget.paused && !currentTarget.ended) setPlaying(false);
+          }}
+          onEnded={() => advance(1, true)}
+          onError={(event) => { if (track && event.target === event.currentTarget) playbackFailed(); }}
           aria-label={track ? t(lang, track.title, track.titleEn) : undefined}
         >
           {track?.webm ? <source src={track.webm} type="video/webm" /> : null}
           {/* With <source> children the video element never fires "error"; the last source does when all fail. */}
-          {track ? <source src={track.src} type="video/mp4" onError={() => { setBroken(true); setPlaying(false); playingRef.current = false; }} /> : null}
+          {track ? <source src={track.src} type="video/mp4" onError={playbackFailed} /> : null}
         </video>
         {track ? <small className="study-credit">{track.credit}</small> : null}
       </div>
@@ -150,8 +138,7 @@ export function StudyPlayer() {
               const next = categoryById(event.target.value);
               const first = visibleTracks(next, book.ids)[0];
               setCategoryId(next.id);
-              setTrackId(first?.id ?? "");
-              setBroken(false);
+              selectTrack(first?.id ?? "");
             }}>
               {STUDY_CATEGORIES.map((item) => <option key={item.id} value={item.id}>{t(lang, item.title, item.titleEn)}</option>)}
             </select>
@@ -159,7 +146,7 @@ export function StudyPlayer() {
           <ul className="study-queue">
             {playlist.map((item) => (
               <li key={item.id} aria-current={item.id === track?.id ? "true" : undefined}>
-                <button type="button" className="study-pick" onClick={() => setTrackId(item.id)}>{t(lang, item.title, item.titleEn)}</button>
+                <button type="button" className="study-pick" onClick={() => selectTrack(item.id)}>{t(lang, item.title, item.titleEn)}</button>
                 <button
                   type="button"
                   className="text-btn"
@@ -199,7 +186,7 @@ export function StudyPlayer() {
         </div>
       ) : null}
       <div className="study-bar">
-        {mini ? null : <button type="button" className="study-icon" aria-label={t(lang, "Bài trước", "Previous track")} onClick={() => advance.current(-1, false)}>‹</button>}
+        {mini ? null : <button type="button" className="study-icon" aria-label={t(lang, "Bài trước", "Previous track")} onClick={() => advance(-1, false)}>‹</button>}
         <button
           type="button"
           id="nhac-phat"
@@ -208,12 +195,12 @@ export function StudyPlayer() {
           aria-label={playing ? t(lang, "Tạm dừng nhạc", "Pause music") : mini ? t(lang, "Phát nhạc học", "Play study music") : t(lang, "Phát nhạc", "Play music")}
           title={mini ? t(lang, "Nhạc học", "Study music") : undefined}
           disabled={!track}
-          onClick={toggle}
+          onClick={() => { setBroken(false); setPlaying(!playing); }}
         >
           <span aria-hidden="true">{playing ? "❚❚" : mini ? "♪" : "▶"}</span>
         </button>
         {mini ? null : <>
-        <button type="button" className="study-icon" aria-label={t(lang, "Bài sau", "Next track")} onClick={() => advance.current(1, false)}>›</button>
+        <button type="button" className="study-icon" aria-label={t(lang, "Bài sau", "Next track")} onClick={() => advance(1, false)}>›</button>
         <span className={`study-now${broken ? " is-broken" : ""}`} role={broken ? "status" : undefined}>
           {broken ? t(lang, FALLBACK_MESSAGE, FALLBACK_MESSAGE_EN) : track ? t(lang, track.title, track.titleEn) : t(lang, "Danh sách trống", "Playlist empty")}
         </span>

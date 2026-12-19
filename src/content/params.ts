@@ -173,3 +173,15 @@ export const statsRange: Range = {
   k: [-5, 5, 1],
   c: [0.5, 3, 0.5],
 };
+
+/** Đại số tuyến tính: hệ số k của ma trận co giãn, phần tử t của ma trận tam giác. */
+export const laInit = { k: 1, t: 0 };
+export const laRange: Range = { k: [0.5, 3, 0.5], t: [-3, 3, 1] };
+
+/** Giải tích nâng cao: công bội r của chuỗi hình học, hệ số a của f(x, y). */
+export const caInit = { r: 0.5, a: 1 };
+export const caRange: Range = { r: [-0.9, 0.9, 0.05], a: [-3, 3, 0.5] };
+
+/** Xác suất nâng cao: xác suất thành công p. */
+export const paInit = { p: 0.5 };
+export const paRange: Range = { p: [0, 1, 0.05] };

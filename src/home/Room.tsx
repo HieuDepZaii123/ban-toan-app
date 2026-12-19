@@ -363,19 +363,21 @@ function StudyTimer() {
     return () => { if (id) window.clearInterval(id); };
   }, [running, sessionSaved]);
 
-  useEffect(() => {
-    if (!running && seconds > 0 && !sessionSaved) {
+  // Pausing after some study records the day once; done in the click handler, not an effect.
+  const toggle = () => {
+    if (running && seconds > 0 && !sessionSaved) {
       recordStudyDay();
       setSessionSaved(true);
     }
-  }, [running, seconds, sessionSaved]);
+    setRunning(!running);
+  };
 
   const minutes = Math.floor(seconds / 60);
   const secs = seconds % 60;
 
   return (
     <details className="study-timer" open={running}>
-      <summary onClick={() => setRunning((value) => !value)}>
+      <summary onClick={toggle}>
         <span className="timer-icon">{running ? "⏸" : "▶"}</span>
         <span className="timer-label">{t(lang, "Đồng hồ học tập", "Study timer")}</span>
         <span className="timer-time">{pad(minutes)}:{pad(secs)}</span>
