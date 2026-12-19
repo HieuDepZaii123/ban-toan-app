@@ -347,6 +347,19 @@ addPage({
   ])}</article>`,
 });
 
+for (const en of [false, true]) {
+  const path = en ? "/en/phan-tich-dinh-luong" : "/phan-tich-dinh-luong";
+  const title = en ? "Quantitative analysis" : "Phân tích định lượng";
+  const lead = en
+    ? "Practise reading charts and calculating means, medians, ranges, differences, shares and percentage changes."
+    : "Luyện đọc biểu đồ, tính trung bình, trung vị, khoảng biến thiên, chênh lệch, tỉ trọng và phần trăm thay đổi với dữ liệu thực hành.";
+  addPage({
+    path, interactive: true, title: title + " · Bàn Toán", description: lead,
+    body: `<article>${breadcrumb(path, title, en)}<h1>${title}</h1>${paragraph(lead)}</article>`,
+    structuredData: [learningResource(title, path, lead, "Practice", en ? "en" : "vi"), breadcrumbData(path, title)],
+  });
+}
+
 // Trang SPA tĩnh: metadata riêng cho mỗi route, không index trang tìm kiếm.
 const spaPages: Array<{ path: string; title: string; description: string; noindex?: boolean }> = [
   { path: "/nang-cap", title: "Nâng cấp Premium · Bàn Toán", description: "Gói Premium mở toàn bộ tài liệu, tệp tải về và tính năng học tập trên Bàn Toán." },
@@ -357,7 +370,6 @@ const spaPages: Array<{ path: string; title: string; description: string; noinde
   { path: "/bao-cao", title: "Báo cáo học tập · Bàn Toán", description: "Xem báo cáo chi tiết về kết quả học tập, thời gian và điểm số từng chuyên đề." },
   { path: "/on-loi-sai", title: "Góp ý và báo lỗi · Bàn Toán", description: "Gửi phản hồi, báo lỗi hoặc đề xuất cải thiện cho Bàn Toán." },
   { path: "/so-cong-thuc", title: "Sổ công thức Toán · Bàn Toán", description: "Tổng hợp công thức Toán lớp 1–12: đại số, hình học, xác suất, thống kê, hàm số và dữ liệu." },
-  { path: "/phan-tich-dinh-luong", title: "Phân tích định lượng · Bàn Toán", description: "Luyện đọc biểu đồ, tính trung bình, trung vị, khoảng biến thiên, tỉ trọng và phần trăm thay đổi với dữ liệu thực hành." },
   { path: "/danh-gia", title: "Đánh giá kiến thức · Bàn Toán", description: "Làm bài đánh giá ngắn để kiểm tra kiến thức và nhận lộ trình học tập phù hợp." },
   { path: "/xuong-hinh", title: "Xưởng hình · Bàn Toán", description: "Dựng hình phẳng và hình không gian, kéo thả các đỉnh, kiểm tra tính chất và xem chứng minh hình học từng bước." },
   { path: "/luyen", title: "Luyện tập Toán · Bàn Toán", description: "Bài tập thể hình theo từng chuyên đề, tự động chấm điểm và giải thích lỗi." },

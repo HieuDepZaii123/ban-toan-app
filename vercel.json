@@ -29,6 +29,8 @@
     { "source": "/on-loi-sai", "destination": "/index.html" },
     { "source": "/so-cong-thuc", "destination": "/index.html" },
     { "source": "/danh-gia", "destination": "/index.html" },
+    { "source": "/phan-tich-dinh-luong", "destination": "/phan-tich-dinh-luong/index.html" },
+    { "source": "/en/phan-tich-dinh-luong", "destination": "/en/phan-tich-dinh-luong/index.html" },
     { "source": "/xuong-hinh", "destination": "/index.html" },
     { "source": "/luyen", "destination": "/index.html" },
     { "source": "/so-loi", "destination": "/index.html" },

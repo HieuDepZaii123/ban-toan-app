@@ -49,6 +49,16 @@ assert.ok(locations.every((url) => new URL(url).origin === site.origin));
 const indexed = new Set(locations);
 assert.equal(indexed.size, locations.length, "Duplicate sitemap URLs");
 
+// Both language URLs must work without first navigating through the app.
+for (const lang of ["en", "vi"]) {
+  const path = (lang === "en" ? "/en" : "") + "/phan-tich-dinh-luong";
+  assert.ok(indexed.has(new URL(path, site).href), path);
+  const page = doc(path.slice(1) + "/index.html");
+  assert.equal(page.documentElement.lang, lang, path);
+  assert.ok(page.querySelector('#root') && page.querySelector('script[type="module"][src]'), path);
+  assert.equal(page.querySelector("h1")?.textContent, lang === "en" ? "Quantitative analysis" : "Phân tích định lượng");
+}
+
 // A missing escape in TeX can leave "5" visible while the percent sign is commented out.
 const zTest = doc("en/kien-thuc/12/z-test/index.html");
 const levels = [...zTest.querySelectorAll("math")].filter(el => el.querySelector("annotation")?.textContent?.includes("5\\%"));
