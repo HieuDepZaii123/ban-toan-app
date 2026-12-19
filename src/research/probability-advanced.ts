@@ -39,7 +39,10 @@ export const probabilityAdvancedStudies: Study[] = [
     plotY: "ex",
     measure: (params) => {
       const p = num(params, "p");
-      return { p, ex: p };
+      if (!(p >= 0 && p <= 1)) return null;
+      // Kỳ vọng tính từ bảng phân phối: cộng giá trị nhân xác suất.
+      const table: [number, number][] = [[0, 1 - p], [1, p]];
+      return { p, ex: table.reduce((sum, [value, chance]) => sum + value * chance, 0) };
     },
     formula: (p) => p,
     tol: 1e-9,
