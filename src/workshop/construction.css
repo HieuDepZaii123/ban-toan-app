@@ -1,0 +1,78 @@
+.construction { border: 1px solid var(--line); background: var(--sheet); border-radius: 14px; padding: 0 16px; margin: 14px 0; }
+.construction summary { padding: 13px 0; color: var(--accent); font-weight: 700; cursor: pointer; }
+.construction-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 20px; margin: 16px 0; }
+.construction-body svg { display: block; width: 100%; background: var(--plot-bg); border-radius: 10px; margin: 12px 0; }
+.construction-body h3, .construction-body p, .construction-body li { margin: 0 0 10px; }
+.construction-body ol { padding-left: 1.4em; }
+.construction-body li::marker, .construction-body h3 { color: var(--accent); font-weight: 700; }
+.construction-picks { display: flex; flex-wrap: wrap; gap: 10px; }
+.construction-picks select { padding: 6px; min-height: 44px; color: var(--ink); background: var(--sheet); border: 1px solid var(--line); border-radius: 8px; }
+@media (max-width: 760px) { .construction-body { grid-template-columns: minmax(0, 1fr); gap: 6px; } }
+.shape-groups { display: grid; gap: 6px; }
+.shape-groups strong { min-width: 130px; color: var(--muted); font-size: .9rem; }
+.construction .shape-picker { display: none; width: 100%; min-height: 44px; background: var(--sheet); color: var(--ink); font: inherit; border: 1px solid var(--line); border-radius: 10px; padding: 6px; }
+@media (max-width: 760px) { .construction .shape-picker { display: block; } .shape-groups { display: none; } }
+
+.construction .polygonSlider, .construction .keepLinks, .figureTools {
+  display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 12px 0;
+}
+.construction .polygonSlider { background: var(--plot-bg); border-radius: 10px; padding: 6px 14px; }
+.polygonSlider strong { color: var(--accent); display: inline-block; min-width: 2ch; }
+.construction .polygonSlider input { flex: 1; min-width: 72px; min-height: 36px; }
+.construction input { accent-color: var(--accent); }
+.construction .keepLinks input { width: 20px; height: 20px; }
+.construction .polygonMetrics { border-inline-start: 3px solid var(--accent); padding: 8px 14px; font-variant-numeric: tabular-nums; }
+.construction :focus-visible, .figureTools :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.construction-body > *, .shape-groups > * { min-width: 0; overflow-wrap: anywhere; }
+.freeFigure { padding-block: 0 8px; }
+.freeFigure select {
+  display: block; width: 100%; max-width: 100%; min-height: 44px;
+  margin-block: 4px 10px; padding: 6px; border: 1px solid var(--muted);
+  background: var(--plot-bg); color: var(--ink); font: inherit; border-radius: 8px;
+}
+.freeFigure .construction-picks { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 6px; }
+.freeFigure .construction-picks label { font-size: .88rem; }
+.freeFigure .manyPoints { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.freeFigure .theoremExample {
+  display: flex; flex-wrap: wrap; align-items: end; gap: 10px;
+  background: var(--plot-bg); border-inline-start: 3px solid var(--accent);
+  padding: 12px 14px; border-radius: 8px; margin-block: 14px;
+}
+.freeFigure .theoremExample label { flex: 1 1 250px; min-width: 0; font-weight: 600; }
+.freeFigure .theoremExample select { margin-bottom: 0; background: var(--sheet); font-weight: 400; }
+.freeFigure .theoremExample button { min-height: 44px; }
+.freeFigure .pointOrder button { min-width: 44px; padding-inline: 11px; }
+.freeFigure .proofTrace { display:grid; gap:4px; font-variant-numeric:tabular-nums; margin-block:8px; }
+.freeFigure .proofResult {
+  padding: 10px 14px; background: var(--plot-bg); font-weight:600; border-radius: 8px;
+}
+.freeFigure .proved { background: var(--accent-soft); color: var(--accent); }
+.freeFigure .different { background: var(--clay-soft); color: var(--clay); }
+.freeFigure .syntheticProof {
+  padding: 10px 14px; margin-bottom: 12px; border-radius: 8px;
+  background: var(--accent-soft); border-inline-start: 3px solid var(--accent);
+}
+.freeFigure .syntheticProof strong { display: block; margin-bottom: 6px; color: var(--accent); }
+.freeFigure .discoveryPanel {
+  border-top: 1px solid var(--line); padding-top: 12px; margin-top: 8px;
+}
+.freeFigure .discoveryPanel h3 { color: var(--accent); margin: 0 0 8px; }
+.freeFigure .discoveryGroup { margin-bottom: 8px; }
+.freeFigure .discoveryGroup strong { display: block; font-size: .88rem; color: var(--muted); margin-bottom: 4px; }
+.freeFigure .provedChip { border-color: var(--accent); color: var(--accent); }
+.freeFigure .observedChip { border-color: var(--clay); color: var(--clay); }
+@media (max-width: 460px) {
+  .freeFigure .construction-picks { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .freeFigure button { border-radius: 10px; padding-block: 6px; }
+}
+
+.freeFigure .nineLegend { display: grid; gap: 4px; font-size: .92rem; }
+.freeFigure .nineLegend span { display: flex; align-items: baseline; gap: 8px; }
+.freeFigure .nineLegend span::before {
+  content: ""; width: .6em; height: .6em; flex: none; background: currentColor; border-radius: 50%;
+}
+.freeFigure .nineLegend span:first-child::before { background: var(--accent); }
+.freeFigure .nineLegend span:nth-child(2)::before { background: var(--clay); }
+.freeFigure .discoveryPanel button { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.freeFigure .syntheticProof li:last-child { margin-bottom: 0; }
+.freeFigure .construction-body > section { min-width: 0; }

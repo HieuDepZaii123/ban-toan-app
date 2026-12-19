@@ -16,8 +16,9 @@ export async function exportDoc(kind: "pdf" | "docx", source: string, basename: 
     const { docToDocx } = await import("./docx.ts");
     downloadBytes(docToDocx(source), filename, "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
   } else {
-    const { buildPdf } = await import("./pdf.ts");
-    const [regular, bold, italic] = await Promise.all([fontBytes(regularUrl), fontBytes(boldUrl), fontBytes(italicUrl)]);
+    const [{ buildPdf }, regular, bold, italic] = await Promise.all([
+      import("./pdf.ts"), fontBytes(regularUrl), fontBytes(boldUrl), fontBytes(italicUrl),
+    ]);
     downloadBytes(await buildPdf(source, { regular, bold, italic }), filename, "application/pdf");
   }
   return filename;

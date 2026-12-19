@@ -1,3 +1,4 @@
+import { EXPLAIN } from "./explain.ts";
 import type { GradeBook, GradeDrill, GradeLesson, GradeWidget } from "./types.ts";
 
 const WIDGET: Record<string, GradeWidget> = {
@@ -108,8 +109,8 @@ export function deepen(book: GradeBook): GradeBook {
         });
         return {
           ...lesson,
-          whyTrue: lesson.whyTrue ?? whyTrue(lesson),
-          pitfalls: lesson.pitfalls ?? pitfall(lesson),
+          whyTrue: lesson.whyTrue ?? EXPLAIN[lesson.id]?.why ?? whyTrue(lesson),
+          pitfalls: lesson.pitfalls ?? EXPLAIN[lesson.id]?.pit ?? pitfall(lesson),
           dataNote: assumed(chapter.title, lesson),
           widget: lesson.widget ?? WIDGET[lesson.id],
           drills,

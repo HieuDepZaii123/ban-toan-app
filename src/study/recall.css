@@ -1,0 +1,59 @@
+.recall, .recall-actions, .recall-box header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .65rem;
+}
+.recall, .recall-list {
+  margin: 1rem 0;
+  padding: .85rem;
+  border-inline-start: 3px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 6%, var(--sheet));
+  color: var(--ink);
+}
+.recall-list summary { cursor: pointer; font-weight: 600; }
+.recall-list li { margin-block: .5rem; overflow-wrap: anywhere; }
+.recall small { color: var(--muted); }
+.recall-box {
+  margin: auto;
+  padding: clamp(1rem,4vw,2rem);
+  width: min(36rem,94vw);
+  max-height: 88dvh;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  color: var(--ink);
+  background: var(--sheet);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+}
+.recall-box::backdrop { background: rgb(12 19 23 / 65%); }
+.recall-box header { justify-content: space-between; }
+.recall-box h3 { font-size: 1rem; margin: 1.3rem 0 .5rem; color: var(--accent); }
+.recall-box p { margin: .6rem 0; overflow-x: auto; }
+.recall-box textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  resize: vertical;
+  padding: .6rem;
+  margin: .4rem 0 1rem;
+  font: inherit;
+  font-size: 1rem;
+  background: var(--bg);
+  color: inherit;
+  border: 1px solid var(--muted);
+  border-radius: .5rem;
+}
+.recall button {
+  min-height: 44px;
+  padding: .55rem .8rem;
+  border-radius: .6rem;
+  font: inherit;
+  font-weight: 600;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  background: var(--sheet);
+  cursor: pointer;
+}
+.recall > button, .recall button:hover { background: var(--accent); color: var(--on-accent); }

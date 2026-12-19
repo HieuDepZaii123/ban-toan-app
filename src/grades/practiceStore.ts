@@ -1,6 +1,7 @@
 import { resolveDrillIndex } from "../lib/drillPlace.ts";
+import { quickId } from "./practiceId.ts";
 
-/** Tiến độ luyện lớp 1–9, tách khỏi đề THPT `ban-toan-shared-drill`. */
+/** Tiến độ luyện lớp 1–12, tách khỏi đề THPT `ban-toan-shared-drill`. */
 export const GRADE_PRACTICE_KEY = "ban-toan-lop-practice-v1";
 
 export type GradePracticeBag = {
@@ -25,13 +26,17 @@ export function parseGradeBag(raw: string | null): GradePracticeBag {
     const picks: Record<string, number> = {};
     if (row.picks && typeof row.picks === "object") {
       for (const [key, value] of Object.entries(row.picks)) {
-        if (typeof value === "number" && value >= 0 && value <= 3) picks[key] = value;
+        if (typeof value === "number" && value >= 0 && value <= 3) {
+          picks[key] = value;
+          const migrated = key.replace(/^(10|11|12):(.+)$/, (_, grade: string, id: string) => `${grade}:${quickId(id)}`);
+          if (!Object.hasOwn(row.picks, migrated)) picks[migrated] = value;
+        }
       }
     }
     const at: Record<string, string> = {};
     if (row.at && typeof row.at === "object") {
       for (const [key, value] of Object.entries(row.at)) {
-        if (typeof value === "string") at[key] = value;
+        if (typeof value === "string") at[key] = ["10", "11", "12"].includes(key) ? quickId(value) : value;
       }
     }
     return { picks, at };
