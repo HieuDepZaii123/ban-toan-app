@@ -14,7 +14,7 @@ export const lop12: GradeBook = {
         {
           "id": "cuc-tri",
           "title": "Tính đơn điệu và cực trị",
-          "summary": "Nếu $f$ có đạo hàm tại một điểm cực trị thì $f'(x)=0$ tại điểm đó. Đây là điều kiện cần. Điều kiện đủ là $f'$ đổi dấu khi đi qua điểm đó. Nếu $f'$ không đổi dấu thì điểm dừng không phải cực trị.",
+          "summary": "Nếu $f$ khả vi tại một điểm cực trị nằm trong khoảng xét thì $f'(x)=0$ tại đó. Đây là điều kiện cần. Nếu hàm khả vi trong lân cận và $f'$ đổi dấu khi qua điểm này thì có cực trị. Nếu $f'$ cùng dương hoặc cùng âm ở hai phía thì không có cực trị tại đó.",
           "examples": [
             {
               "prompt": "Xét $f(x)=-x^2+4x$. Tìm điểm cực trị và loại điểm dừng của $g(x)=x^3$.",
@@ -24,7 +24,7 @@ export const lop12: GradeBook = {
                   "why": "Hàm đa thức có đạo hàm mọi nơi. Điểm cực trị, nếu có, phải làm đạo hàm bằng $0$."
                 },
                 {
-                  "claim": "Đạo hàm $f'(1)$ bằng $2>0$ và $f'(3)$ bằng $-2<0$, nên $f'$ đổi từ dương sang âm. Điểm $x=2$ là điểm cực đại.",
+                  "claim": "Ta có $f'(1)$ bằng $2>0$ và $f'(3)$ bằng $-2<0$. Vì $f'$ là hàm bậc nhất có nghiệm 2 nên đạo hàm đổi từ dương sang âm tại đó. Hàm số đạt cực đại tại $x=2$.",
                   "why": "Đổi dấu của đạo hàm là điều kiện đủ. Với $g(x)=x^3$, $g'(0)=0$ nhưng $g'$ không đổi dấu, nên $x=0$ không phải cực trị."
                 }
               ],
@@ -99,7 +99,7 @@ export const lop12: GradeBook = {
         {
           "id": "gtln",
           "title": "Giá trị lớn nhất và giá trị nhỏ nhất trên một đoạn",
-          "summary": "Hàm liên tục trên đoạn $[a;b]$ đạt giá trị lớn nhất và giá trị nhỏ nhất. Nếu đạo hàm chỉ bằng $0$ tại những điểm trong đoạn, so sánh giá trị tại các điểm đó và tại hai đầu mút.",
+          "summary": "Hàm liên tục trên đoạn $[a;b]$ đạt giá trị lớn nhất và nhỏ nhất. Hãy so sánh giá trị ở hai đầu mút và tại các điểm bên trong mà đạo hàm bằng $0$ hoặc không tồn tại.",
           "examples": [
             {
               "prompt": "Tìm giá trị lớn nhất và giá trị nhỏ nhất của $f(x)=-x^2+4x$ trên $[0;3]$.",
@@ -187,7 +187,7 @@ export const lop12: GradeBook = {
                 },
                 {
                   "claim": "Khi $x\\to 1^+$, tử tiến tới $3$ và mẫu $x^2-1=(x-1)(x+1)$ tiến tới $0$ vì $x-1\\to 0^+$ còn $x+1\\to 2>0$. Vậy $\\lim_{x\\to 1^+}\\frac{2x^2+1}{x^2-1}=+\\infty$. Khi $x\\to 1^-$, mẫu tiến tới $0^-$, nên giới hạn bên trái bằng $-\\infty$.",
-                  "why": "Tử hữu hạn khác $0$ và mẫu tiến tới $0$ theo một phía thì thương ra vô cực về phía dấu của mẫu."
+                  "why": "Nếu tử tiến tới một số hữu hạn lớn hơn $0$ và mẫu tiến tới $0$ từ một phía, thương tiến tới vô cực cùng dấu với mẫu."
                 },
                 {
                   "claim": "Khi $x\\to -1^-$, nhân tử $x+1\\to 0^-$ và $x-1\\to -2$, mẫu tiến tới $0^+$, tử tiến tới $3$, nên giới hạn bên trái bằng $+\\infty$. Khi $x\\to -1^+$, mẫu tiến tới $0^-$, nên giới hạn bên phải bằng $-\\infty$.",
@@ -556,7 +556,7 @@ export const lop12: GradeBook = {
         {
           "id": "the-tich-tp",
           "title": "Ứng dụng tích phân: thể tích",
-          "summary": "Khối tròn xoay sinh bởi hình phẳng $0\\le y\\le f(x)$, $a\\le x\\le b$, khi quay quanh trục hoành, có thể tích $\\pi\\int_a^b \\bigl(f(x)\\bigr)^2\\,\\mathrm{d}x$ nếu $f$ liên tục.",
+          "summary": "Khi quay miền $0\\le y\\le f(x)$, $a\\le x\\le b$ quanh trục hoành, thể tích khối tròn xoay là $\\pi\\int_a^b \\bigl(f(x)\\bigr)^2\\,\\mathrm{d}x$ nếu $f$ liên tục và không âm trên đoạn đang xét.",
           "examples": [
             {
               "prompt": "Hình $0\\le y\\le x$ trên $[0;1]$ quay quanh trục hoành. Tính thể tích khối tròn xoay.",
@@ -741,7 +741,7 @@ export const lop12: GradeBook = {
               "why": "Điểm thuộc mặt phẳng khi và chỉ khi thỏa phương trình."
             },
             {
-              "prompt": "Pháp tuyến của $2x-y+z+1=0$ có tọa độ nào? Vectơ $(1;2;0)$ có nằm trong mặt phẳng theo hướng vuông góc với pháp tuyến đó không?",
+              "prompt": "Nêu tọa độ một vectơ pháp tuyến của mặt phẳng $2x-y+z+1=0$. Vectơ $(1;2;0)$ có vuông góc với pháp tuyến đó và do đó có phương song song với mặt phẳng không?",
               "answer": "Một pháp tuyến là $(2;-1;1)$, và vectơ $(1;2;0)$ vuông góc với pháp tuyến này.",
               "checks": [
                 {
@@ -1073,6 +1073,94 @@ export const lop12: GradeBook = {
           "pitfalls": undefined,
           "dataNote": undefined,
           "widget": undefined
+        },
+        {
+          "id": "hoc-may-12",
+          "title": "Một bước giảm theo đạo hàm",
+          "titleEn": "One gradient descent step",
+          "summary": "Xét hàm mất mát L(w) = (w − c)². Với tốc độ học 1/4, cập nhật bằng cách trừ một phần tư đạo hàm tại w.",
+          "dataNote": "Thử trên mô phỏng với bộ số riêng. Đổi tốc độ học và tìm bước có lỗi xác thực thấp nhất trong ví dụ mô phỏng.",
+          "examples": [
+            {
+              "prompt": "Ban đầu w = 10 và c = 2. Sau một bước, w mới bằng bao nhiêu?",
+              "steps": [
+                {
+                  "claim": "Đạo hàm bằng 2 × (10 − 2) = 16.",
+                  "why": "Tính đạo hàm tại điểm hiện tại bằng 2(w − c)."
+                },
+                {
+                  "claim": "Ta tính được 10-2 × (10-2) ÷ 4 = 6.",
+                  "why": "Trừ một phần tư đạo hàm để đi về phía cực tiểu."
+                }
+              ],
+              "ket": "Kết quả là 6.",
+              "checks": [
+                {
+                  "expr": "10-2*(10-2)/4",
+                  "expect": "6"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Ban đầu w = 6 và c = 0. Sau một bước, w mới bằng bao nhiêu?",
+              "answer": "Kết quả là 3.",
+              "why": "Trừ một phần tư đạo hàm để đi về phía cực tiểu. Ta tính được 6-2 × (6-0) ÷ 4 = 3.",
+              "checks": [
+                {
+                  "expr": "6-2*(6-0)/4",
+                  "expect": "3"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Tính đạo hàm tại điểm hiện tại bằng 2(w − c)."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 3
+              }
+            },
+            {
+              "prompt": "Ban đầu w = 2 và c = 8. Sau một bước, w mới bằng bao nhiêu?",
+              "answer": "Kết quả là 5.",
+              "why": "Trừ một phần tư đạo hàm để đi về phía cực tiểu. Ta tính được 2-2 × (2-8) ÷ 4 = 5.",
+              "checks": [
+                {
+                  "expr": "2-2*(2-8)/4",
+                  "expect": "5"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Tính đạo hàm tại điểm hiện tại bằng 2(w − c)."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 5
+              }
+            },
+            {
+              "prompt": "Ban đầu w = -6 và c = 4. Sau một bước, w mới bằng bao nhiêu?",
+              "answer": "Kết quả là -1.",
+              "why": "Trừ một phần tư đạo hàm để đi về phía cực tiểu. Ta tính được -6-2 × (-6-4) ÷ 4 = -1.",
+              "checks": [
+                {
+                  "expr": "-6-2*(-6-4)/4",
+                  "expect": "-1"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Tính đạo hàm tại điểm hiện tại bằng 2(w − c)."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": -1
+              }
+            }
+          ]
         }
       ],
       "titleEn": "Statistics for grouped data"
@@ -1099,7 +1187,7 @@ export const lop12: GradeBook = {
                 },
                 {
                   "claim": "Vì $|z|=3>1,96$ nên bác bỏ $H_0$ ở mức $5\\%$.",
-                  "why": "Ngưỡng hai phía $1,96$ ứng với $5%$. Giá trị tuyệt đối vượt ngưỡng thì kết luận có khác biệt."
+                  "why": "Ngưỡng hai phía $1,96$ ứng với $5\\%$. Giá trị tuyệt đối vượt ngưỡng thì kết luận có khác biệt."
                 }
               ],
               "ket": "Trung bình khác $8$ ở mức ý nghĩa $5\\%$.",
@@ -1340,7 +1428,7 @@ export const lop12: GradeBook = {
           "summary": "Nếu $P(B)>0$ thì $P(A\\mid B)=\\frac{P(A\\cap B)}{P(B)}$. Mẫu là xác suất của điều kiện, không phải xác suất của toàn bộ không gian mẫu.",
           "examples": [
             {
-              "prompt": "Gieo hai xúc xắc phân biệt. Biết tổng bằng $8$, tính xác suất có một mặt bằng $6$.",
+              "prompt": "Gieo độc lập hai xúc xắc cân đối, phân biệt được. Biết tổng bằng $8$, tính xác suất có một mặt bằng $6$.",
               "steps": [
                 {
                   "claim": "Các kết quả tổng $8$ là $(2;6)$, $(3;5)$, $(4;4)$, $(5;3)$ và $(6;2)$, có $5$ kết quả.",
@@ -1373,7 +1461,7 @@ export const lop12: GradeBook = {
               "why": "Chia xác suất giao cho xác suất của điều kiện, và mẫu khác $0$."
             },
             {
-              "prompt": "Trong các kết quả tổng $8$ là $(3;5)$, $(4;4)$ và $(5;3)$, mỗi kết quả có tổng bằng bao nhiêu?",
+              "prompt": "Trong các cặp có tổng $8$, xét ba cặp $(3;5)$, $(4;4)$ và $(5;3)$. Kiểm tra tổng của mỗi cặp.",
               "answer": "Mỗi kết quả có tổng bằng $8$, và đây là ba kết quả không có mặt $6$.",
               "checks": [
                 {
@@ -1530,7 +1618,7 @@ export const lop12: GradeBook = {
               "why": "Tích này là tử của công thức Bayes trước khi chia cho $P(A)$."
             },
             {
-              "prompt": "Nếu $P(A\\mid B)=P(A)$ và $P(B)>0$, công thức Bayes cho $P(B\\mid A)$ bằng gì?",
+              "prompt": "Nếu $P(A\\mid B)=P(A)$, $P(B)>0$ và xác suất của A cũng dương, công thức Bayes cho $P(B\\mid A)$ bằng bao nhiêu?",
               "answer": "Kết quả bằng $P(B)$.",
               "checks": [
                 {
@@ -1538,7 +1626,7 @@ export const lop12: GradeBook = {
                   "expect": "Rational(2,5)"
                 }
               ],
-              "why": "Khi xác suất có điều kiện trùng xác suất không điều kiện, Bayes trả lại đúng $P(B)$."
+              "why": "Khi cả hai biến cố đều có xác suất dương và biết B không làm thay đổi xác suất của A, công thức Bayes cho kết quả $P(B)$."
             }
           ],
           "titleEn": "Bayes' formula",
@@ -1548,6 +1636,94 @@ export const lop12: GradeBook = {
           "pitfalls": undefined,
           "dataNote": undefined,
           "widget": undefined
+        },
+        {
+          "id": "hoc-may-tiep-12",
+          "title": "Một từ khóa có đủ để kết luận?",
+          "titleEn": "Is one keyword enough?",
+          "summary": "Bộ lọc thư dùng xác suất có điều kiện. Khi biết thư có từ khóa, ta chỉ xét những thư chứa từ đó, kể cả thư thường.",
+          "dataNote": "Thử trên mô phỏng với bộ số riêng. Đặt tỉ lệ thư rác ở 20% rồi so với ví dụ. Giảm xuống 1% và giải thích sự thay đổi.",
+          "examples": [
+            {
+              "prompt": "Có 20 thư rác và 80 thư thường. Đúng 80% thư rác và 10% thư thường có từ khóa. Chọn đều một thư trong nhóm có từ khóa. Xác suất là thư rác bằng bao nhiêu phần trăm? Nhập số.",
+              "steps": [
+                {
+                  "claim": "Có 16 thư rác và 8 thư thường chứa từ khóa. Trong 24 thư này, 16/24 là thư rác.",
+                  "why": "Đếm số thư có từ khóa riêng trong mỗi nhóm."
+                },
+                {
+                  "claim": "Ta tính được 100 × 8 × 20 ÷ (8 × 20+80) = 200/3.",
+                  "why": "Chia số thư rác khớp cho tổng số thư khớp dương. Nhân cả tử và mẫu với 10 để bỏ số thập phân."
+                }
+              ],
+              "ket": "Kết quả là 200/3 %.",
+              "checks": [
+                {
+                  "expr": "100*8*20/(8*20+80)",
+                  "expect": "200/3"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Có 10 thư rác và 80 thư thường. Đúng 80% thư rác và 10% thư thường có từ khóa. Chọn đều một thư trong nhóm có từ khóa. Xác suất là thư rác bằng bao nhiêu phần trăm? Nhập số.",
+              "answer": "Kết quả là 50 %.",
+              "why": "Chia số thư rác khớp cho tổng số thư khớp dương. Nhân cả tử và mẫu với 10 để bỏ số thập phân. Ta tính được 100 × 8 × 10 ÷ (8 × 10+80) = 50.",
+              "checks": [
+                {
+                  "expr": "100*8*10/(8*10+80)",
+                  "expect": "50"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Đếm số thư có từ khóa riêng trong mỗi nhóm."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 50
+              }
+            },
+            {
+              "prompt": "Có 15 thư rác và 40 thư thường. Đúng 80% thư rác và 10% thư thường có từ khóa. Chọn đều một thư trong nhóm có từ khóa. Xác suất là thư rác bằng bao nhiêu phần trăm? Nhập số.",
+              "answer": "Kết quả là 75 %.",
+              "why": "Chia số thư rác khớp cho tổng số thư khớp dương. Nhân cả tử và mẫu với 10 để bỏ số thập phân. Ta tính được 100 × 8 × 15 ÷ (8 × 15+40) = 75.",
+              "checks": [
+                {
+                  "expr": "100*8*15/(8*15+40)",
+                  "expect": "75"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Đếm số thư có từ khóa riêng trong mỗi nhóm."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 75
+              }
+            },
+            {
+              "prompt": "Có 5 thư rác và 160 thư thường. Đúng 80% thư rác và 10% thư thường có từ khóa. Chọn đều một thư trong nhóm có từ khóa. Xác suất là thư rác bằng bao nhiêu phần trăm? Nhập số.",
+              "answer": "Kết quả là 20 %.",
+              "why": "Chia số thư rác khớp cho tổng số thư khớp dương. Nhân cả tử và mẫu với 10 để bỏ số thập phân. Ta tính được 100 × 8 × 5 ÷ (8 × 5+160) = 20.",
+              "checks": [
+                {
+                  "expr": "100*8*5/(8*5+160)",
+                  "expect": "20"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Đếm số thư có từ khóa riêng trong mỗi nhóm."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 20
+              }
+            }
+          ]
         }
       ],
       "titleEn": "Probability"

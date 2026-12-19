@@ -83,7 +83,7 @@ export const lop06: GradeBook = {
         {
           "id": "luy-thua",
           "title": "Lũy thừa với số mũ tự nhiên",
-          "summary": "Với số mũ nguyên dương, $a^n$ là tích của $n$ thừa số bằng $a$. Riêng $a^1=a$. Số mũ cho biết số lần nhân, không phải số đem nhân thêm vào $a$.",
+          "summary": "Với số mũ nguyên dương, $a^n$ là tích của $n$ thừa số bằng $a$. Đặc biệt, $a^1=a$. Số mũ cho biết có bao nhiêu thừa số $a$ trong tích.",
           "examples": [
             {
               "prompt": "Tính $2^5$.",
@@ -159,14 +159,14 @@ export const lop06: GradeBook = {
         {
           "id": "ucln",
           "title": "Ước chung lớn nhất và bội chung nhỏ nhất",
-          "summary": "Ước chung lớn nhất của hai số nguyên dương là số nguyên dương lớn nhất chia hết cả hai. Bội chung nhỏ nhất là số nguyên dương nhỏ nhất mà cả hai cùng chia hết.",
+          "summary": "Ước chung lớn nhất của hai số nguyên dương là số nguyên dương lớn nhất mà cả hai số cùng chia hết cho nó. Bội chung nhỏ nhất là số nguyên dương nhỏ nhất chia hết cho cả hai số.",
           "examples": [
             {
               "prompt": "Tìm ước chung lớn nhất và bội chung nhỏ nhất của $12$ và $18$.",
               "steps": [
                 {
                   "claim": "Ước chung lớn nhất bằng $6$.",
-                  "why": "Số $6$ chia hết $12$ và $18$, và không có ước chung nào lớn hơn."
+                  "why": "Số $6$ là ước của cả $12$ và $18$. Không có ước chung nào lớn hơn."
                 },
                 {
                   "claim": "Bội chung nhỏ nhất bằng $36$.",
@@ -196,7 +196,7 @@ export const lop06: GradeBook = {
                   "expect": "4"
                 }
               ],
-              "why": "Số $4$ chia hết cả $8$ và $12$, và không có ước chung dương nào lớn hơn."
+              "why": "Số $4$ là ước của cả $8$ và $12$. Không có ước chung dương nào lớn hơn."
             },
             {
               "prompt": "Tìm bội chung nhỏ nhất của $4$ và $6$.",
@@ -360,7 +360,7 @@ export const lop06: GradeBook = {
                   "expect": "-12"
                 }
               ],
-              "why": "Hai thừa số khác dấu, nên tích âm và bằng $6\\cdot 2$."
+              "why": "Hai thừa số trái dấu nên tích âm. Giá trị tuyệt đối của tích bằng $6\\cdot 2$, vì vậy tích bằng −12."
             },
             {
               "prompt": "Tính $(-8)-(-3)$.",
@@ -450,6 +450,182 @@ export const lop06: GradeBook = {
           "pitfalls": undefined,
           "dataNote": undefined,
           "widget": undefined
+        },
+        {
+          "id": "hoc-may-6",
+          "title": "Sai số có dấu",
+          "titleEn": "Signed residuals",
+          "summary": "Phần dư bằng giá trị thật trừ dự đoán. Dấu của nó cho biết máy dự đoán cao hay thấp.",
+          "dataNote": "Thử trên mô phỏng với bộ số riêng. Thay đổi độ dốc và tìm một điểm nằm dưới đường dự đoán.",
+          "examples": [
+            {
+              "prompt": "Nhiệt độ thật là -2 °C, dự báo là -5 °C. Phần dư bằng bao nhiêu độ C?",
+              "steps": [
+                {
+                  "claim": "Phép trừ cần tính là −2 − (−5).",
+                  "why": "Viết nhiệt độ thật trước dấu trừ."
+                },
+                {
+                  "claim": "Ta tính được -2-(-5) = 3.",
+                  "why": "Trừ số âm tương đương cộng số đối của nó."
+                }
+              ],
+              "ket": "Kết quả là 3 °C.",
+              "checks": [
+                {
+                  "expr": "-2-(-5)",
+                  "expect": "3"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Nhiệt độ thật là 6 °C, dự báo là 8 °C. Phần dư bằng bao nhiêu độ C?",
+              "answer": "Kết quả là -2 °C.",
+              "why": "Trừ một số là cộng với số đối của nó. Ta tính được 6-(8) = -2.",
+              "checks": [
+                {
+                  "expr": "6-(8)",
+                  "expect": "-2"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Viết nhiệt độ thật trước dấu trừ."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": -2
+              }
+            },
+            {
+              "prompt": "Nhiệt độ thật là -3 °C, dự báo là 4 °C. Phần dư bằng bao nhiêu độ C?",
+              "answer": "Kết quả là -7 °C.",
+              "why": "Trừ một số là cộng với số đối của nó. Ta tính được -3-(4) = -7.",
+              "checks": [
+                {
+                  "expr": "-3-(4)",
+                  "expect": "-7"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Viết nhiệt độ thật trước dấu trừ."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": -7
+              }
+            },
+            {
+              "prompt": "Nhiệt độ thật là -9 °C, dự báo là -2 °C. Phần dư bằng bao nhiêu độ C?",
+              "answer": "Kết quả là -7 °C.",
+              "why": "Trừ số âm tương đương cộng số đối của nó. Ta tính được -9-(-2) = -7.",
+              "checks": [
+                {
+                  "expr": "-9-(-2)",
+                  "expect": "-7"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Viết nhiệt độ thật trước dấu trừ."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": -7
+              }
+            }
+          ]
+        },
+        {
+          "id": "hoc-may-tiep-6",
+          "title": "Tìm biên ảnh bằng phép trừ",
+          "titleEn": "Detecting edges by subtraction",
+          "summary": "Trong ảnh nhị phân, ô sáng mang giá trị 1, ô tối mang giá trị 0. Bộ lọc lấy tổng cột phải trừ tổng cột trái của khung 3 × 3.",
+          "dataNote": "Thử trên mô phỏng với bộ số riêng. Tìm vị trí cho kết quả lớn nhất rồi kiểm tra hai cột ngoài.",
+          "examples": [
+            {
+              "prompt": "Cột trái có 3 ô sáng, cột phải có 1 ô sáng. Đáp ứng của bộ lọc bằng bao nhiêu?",
+              "steps": [
+                {
+                  "claim": "Tổng phải là 1 và tổng trái là 3.",
+                  "why": "Viết số bên phải trước dấu trừ."
+                },
+                {
+                  "claim": "Ta tính được 1-3 = -2.",
+                  "why": "Dấu âm cho biết bên trái có nhiều ô sáng hơn. Hai tổng bằng nhau cho kết quả 0."
+                }
+              ],
+              "ket": "Kết quả là -2.",
+              "checks": [
+                {
+                  "expr": "1-3",
+                  "expect": "-2"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Cột trái có 0 ô sáng, cột phải có 3 ô sáng. Đáp ứng của bộ lọc bằng bao nhiêu?",
+              "answer": "Kết quả là 3.",
+              "why": "Dấu âm cho biết bên trái có nhiều ô sáng hơn. Hai tổng bằng nhau cho kết quả 0. Ta tính được 3-0 = 3.",
+              "checks": [
+                {
+                  "expr": "3-0",
+                  "expect": "3"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Viết số bên phải trước dấu trừ."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 3
+              }
+            },
+            {
+              "prompt": "Cột trái có 2 ô sáng, cột phải có 2 ô sáng. Đáp ứng của bộ lọc bằng bao nhiêu?",
+              "answer": "Kết quả là 0.",
+              "why": "Dấu âm cho biết bên trái có nhiều ô sáng hơn. Hai tổng bằng nhau cho kết quả 0. Ta tính được 2-2 = 0.",
+              "checks": [
+                {
+                  "expr": "2-2",
+                  "expect": "0"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Viết số bên phải trước dấu trừ."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 0
+              }
+            },
+            {
+              "prompt": "Cột trái có 3 ô sáng, cột phải có 0 ô sáng. Đáp ứng của bộ lọc bằng bao nhiêu?",
+              "answer": "Kết quả là -3.",
+              "why": "Dấu âm cho biết bên trái có nhiều ô sáng hơn. Hai tổng bằng nhau cho kết quả 0. Ta tính được 0-3 = -3.",
+              "checks": [
+                {
+                  "expr": "0-3",
+                  "expect": "-3"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Viết số bên phải trước dấu trừ."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": -3
+              }
+            }
+          ]
         }
       ],
       "titleEn": "Integers"
@@ -505,7 +681,7 @@ export const lop06: GradeBook = {
                   "expect": "Rational(-1,2)"
                 }
               ],
-              "why": "Một phân số âm nhân một phân số dương cho tích âm. Rút gọn còn một nửa."
+              "why": "Một phân số âm nhân với một phân số dương cho tích âm. Rút gọn được âm một phần hai."
             },
             {
               "prompt": "Số đối của $-\\frac{5}{6}$ bằng bao nhiêu?",
@@ -613,7 +789,7 @@ export const lop06: GradeBook = {
               "steps": [
                 {
                   "claim": "Đổi $-1{,}5=-\\frac{3}{2}$ và $2{,}5=\\frac{5}{2}$.",
-                  "why": "Một chữ số thập phân là phân số mẫu $2$ hoặc mẫu $10$ sau khi rút gọn."
+                  "why": "Trong ví dụ này, cả hai số đều viết được dưới dạng phân số mẫu $2$ bằng cách rút gọn phân số mẫu $10$ cho 5."
                 },
                 {
                   "claim": "Tổng bằng $\\frac{2}{2}=1$.",
@@ -932,7 +1108,7 @@ export const lop06: GradeBook = {
               "why": "Hai góc kề bù có tổng số đo $180^\\circ$. Góc còn lại bằng $180^\\circ$ trừ góc đã biết."
             },
             {
-              "prompt": "Một góc $90^\\circ$ được chia thành hai góc $40^\\circ$ và một góc còn lại. Góc còn lại bằng bao nhiêu độ?",
+              "prompt": "Chia góc $90^\\circ$ thành hai góc, trong đó một góc bằng $40^\\circ$. Góc còn lại bằng bao nhiêu độ?",
               "answer": "Góc còn lại bằng $50^\\circ$.",
               "checks": [
                 {
@@ -972,7 +1148,7 @@ export const lop06: GradeBook = {
               "steps": [
                 {
                   "claim": "Chu vi bằng $4\\cdot 5=20$.",
-                  "why": "Hình đều nên bốn cạnh cùng độ dài. Chu vi là tổng bốn cạnh."
+                  "why": "Hình vuông có bốn cạnh bằng nhau. Chu vi là tổng độ dài bốn cạnh."
                 },
                 {
                   "claim": "Hình vuông có $4$ trục đối xứng.",
@@ -1255,7 +1431,7 @@ export const lop06: GradeBook = {
           "summary": "Số liệu giả định. Biểu đồ cột dùng độ cao để biểu diễn số lần. Cột cao nhất là giá trị gặp nhiều nhất. Tổng độ cao các cột bằng cỡ mẫu khi mỗi đơn vị là một lần.",
           "examples": [
             {
-              "prompt": "Số liệu giả định. Ba cột cao $2$, $6$ và $4$. Giá trị nào gặp nhiều nhất, và cỡ mẫu bằng bao nhiêu?",
+              "prompt": "Số liệu giả định. Ba cột có tần số lần lượt là $2$, $6$ và $4$. Cột nào biểu diễn giá trị xuất hiện nhiều nhất? Cỡ mẫu bằng bao nhiêu?",
               "steps": [
                 {
                   "claim": "Cột cao nhất là cột $6$.",
@@ -1393,6 +1569,189 @@ export const lop06: GradeBook = {
         }
       ],
       "titleEn": "Statistics and experimental probability"
+    },
+    {
+      "id": "kinh-te-6",
+      "title": "Toán và kinh tế trong đời sống",
+      "titleEn": "Everyday maths and economics",
+      "lessons": [
+        {
+          "id": "don-gia",
+          "title": "So sánh giá theo khối lượng",
+          "titleEn": "Comparing unit prices",
+          "summary": "Để so hai gói cùng chất lượng, quy giá về cùng một khối lượng. Giá mỗi ki-lô-gam bằng giá gói chia cho số ki-lô-gam dương.",
+          "dataNote": "Số liệu giả định.",
+          "examples": [
+            {
+              "prompt": "Gói A giá 48 nghìn đồng nặng 2 kg. Gói B giá 63 nghìn đồng nặng 3 kg. Mỗi kg của A đắt hơn B bao nhiêu nghìn đồng?",
+              "steps": [
+                {
+                  "claim": "Đơn giá A và B lần lượt là 24 và 21 nghìn đồng mỗi kg.",
+                  "why": "Nhân đơn giá với khối lượng ban đầu sẽ thu lại giá gói."
+                },
+                {
+                  "claim": "Ta tính được $48\\div 2-63\\div 3=3$.",
+                  "why": "Chia giá từng gói cho khối lượng rồi lấy đơn giá A trừ đơn giá B."
+                }
+              ],
+              "ket": "Kết quả là 3 nghìn đồng mỗi kg.",
+              "checks": [
+                {
+                  "expr": "48/2-63/3",
+                  "expect": "3"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Gói A giá 30 nghìn đồng nặng 2 kg. Gói B giá 42 nghìn đồng nặng 3 kg. Mỗi kg của A đắt hơn B bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 1 nghìn đồng mỗi kg.",
+              "why": "Chia giá từng gói cho khối lượng rồi lấy đơn giá A trừ đơn giá B. Ta tính được $30\\div 2-42\\div 3=1$.",
+              "checks": [
+                {
+                  "expr": "30/2-42/3",
+                  "expect": "1"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Chia giá từng gói cho khối lượng rồi lấy đơn giá A trừ đơn giá B."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 1
+              }
+            },
+            {
+              "prompt": "Gói A giá 84 nghìn đồng nặng 3 kg. Gói B giá 125 nghìn đồng nặng 5 kg. Mỗi kg của A đắt hơn B bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 3 nghìn đồng mỗi kg.",
+              "why": "Chia giá từng gói cho khối lượng rồi lấy đơn giá A trừ đơn giá B. Ta tính được $84\\div 3-125\\div 5=3$.",
+              "checks": [
+                {
+                  "expr": "84/3-125/5",
+                  "expect": "3"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Chia giá từng gói cho khối lượng rồi lấy đơn giá A trừ đơn giá B."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 3
+              }
+            },
+            {
+              "prompt": "Gói A giá 135 nghìn đồng nặng 6 kg. Gói B giá 78 nghìn đồng nặng 4 kg. Mỗi kg của A đắt hơn B bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 3 nghìn đồng mỗi kg.",
+              "why": "Chia giá từng gói cho khối lượng rồi lấy đơn giá A trừ đơn giá B. Ta tính được $135\\div 6-78\\div 4=3$.",
+              "checks": [
+                {
+                  "expr": "135/6-78/4",
+                  "expect": "3"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Chia giá từng gói cho khối lượng rồi lấy đơn giá A trừ đơn giá B."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 3
+              }
+            }
+          ]
+        },
+        {
+          "id": "so-du-quy",
+          "title": "Số nguyên và thay đổi số dư",
+          "titleEn": "Integers and balance changes",
+          "summary": "Ghi thu là số dương và chi là số âm. Thay đổi ròng bằng tổng có dấu của các khoản này.",
+          "dataNote": "Số liệu giả định.",
+          "examples": [
+            {
+              "prompt": "Trong ngày quỹ thu 35 nghìn đồng và chi 50 nghìn đồng. Mức thay đổi có dấu là bao nhiêu nghìn đồng?",
+              "steps": [
+                {
+                  "claim": "Khoản chi được ghi là −50 nghìn đồng.",
+                  "why": "Một khoản chi làm số dư giảm đúng bằng số tiền đã chi."
+                },
+                {
+                  "claim": "Ta tính được $35-50=-15$.",
+                  "why": "Lấy tổng thu trừ tổng chi trong ngày."
+                }
+              ],
+              "ket": "Kết quả là -15 nghìn đồng.",
+              "checks": [
+                {
+                  "expr": "35-50",
+                  "expect": "-15"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Trong ngày quỹ thu 80 nghìn đồng và chi 30 nghìn đồng. Mức thay đổi có dấu là bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 50 nghìn đồng.",
+              "why": "Lấy tổng thu trừ tổng chi trong ngày. Ta tính được $80-30=50$.",
+              "checks": [
+                {
+                  "expr": "80-30",
+                  "expect": "50"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Lấy tổng thu trừ tổng chi trong ngày."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 50
+              }
+            },
+            {
+              "prompt": "Trong ngày quỹ thu 45 nghìn đồng và chi 45 nghìn đồng. Mức thay đổi có dấu là bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 0 nghìn đồng.",
+              "why": "Lấy tổng thu trừ tổng chi trong ngày. Ta tính được $45-45=0$.",
+              "checks": [
+                {
+                  "expr": "45-45",
+                  "expect": "0"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Lấy tổng thu trừ tổng chi trong ngày."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 0
+              }
+            },
+            {
+              "prompt": "Trong ngày quỹ thu 67 nghìn đồng và chi 105 nghìn đồng. Mức thay đổi có dấu là bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là -38 nghìn đồng.",
+              "why": "Lấy tổng thu trừ tổng chi trong ngày. Ta tính được $67-105=-38$.",
+              "checks": [
+                {
+                  "expr": "67-105",
+                  "expect": "-38"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Lấy tổng thu trừ tổng chi trong ngày."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": -38
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 };

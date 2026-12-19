@@ -1,0 +1,1740 @@
+{
+  "pages": [
+    {
+      "section": "I · TỔ HỢP",
+      "title": "Đếm và chọn",
+      "lead": "Đếm đúng phụ thuộc vào hai câu hỏi. Đổi thứ tự có tạo kết quả mới không? Một phần tử có thể xuất hiện lần nữa không?",
+      "body": [
+        {
+          "kind": "entry",
+          "text": "Cộng các phương án, nhân các bước",
+          "number": 1
+        },
+        {
+          "kind": "p",
+          "text": "Nếu hai tập hữu hạn $A,B$ rời nhau thì $|A\\cup B|=|A|+|B|$. Nếu bước đầu có $m$ cách và sau mỗi cách đều còn $r$ lựa chọn thì có $mr$ kết quả phân biệt theo chuỗi bước."
+        },
+        {
+          "kind": "why",
+          "text": "Mỗi phần tử của hợp được đếm đúng một lần. Với hai bước, tách theo lựa chọn đầu, ta được $m$ tập rời, mỗi tập có $r$ phần tử. Nếu số cách sau phụ thuộc vào bước đầu, đáp án là $\\sum_{i=1}^m r_i$."
+        },
+        {
+          "kind": "ex",
+          "text": "Có 3 áo và 2 quần, chọn đúng một món có $3+2=5$ cách. Chọn một bộ có $3\\cdot2=6$ cách nếu phối tự do."
+        },
+        {
+          "kind": "entry",
+          "text": "Hoán vị, chỉnh hợp và tổ hợp",
+          "number": 2
+        },
+        {
+          "kind": "p",
+          "text": "Với $n,k$ nguyên, $0\\le k\\le n$, dùng $n$ vật khác nhau, không lặp,"
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle P_n=n!,\\qquad A_n^k=\\frac{n!}{(n-k)!},\\qquad C_n^k=\\binom nk=\\frac{n!}{k!(n-k)!}.$"
+        },
+        {
+          "kind": "why",
+          "text": "Điền $k$ vị trí lần lượt có $n,n-1,\\ldots,n-k+1$ lựa chọn. Nhân lại được $A_n^k$. Khi $k=n$ ta xếp hết các vật. Nếu bỏ thứ tự, mỗi nhóm xuất hiện $k!$ lần nên phải chia cho $k!$. Chọn rỗng có một cách, phù hợp với $0!=1$."
+        },
+        {
+          "kind": "ex",
+          "text": "Từ 5 người, chọn trưởng và phó có $5\\cdot4=20$ cách. Chọn 2 đại biểu ngang vai có $20/2=10$ cách. Nếu được lặp và có thứ tự, $k$ vị trí cho $n^k$ chuỗi."
+        },
+        {
+          "kind": "entry",
+          "text": "Đối xứng, Pascal và nhị thức Newton",
+          "number": 3
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle \\binom nk=\\binom n{n-k},\\quad \\binom nk=\\binom{n-1}{k-1}+\\binom{n-1}k,\\quad (a+b)^n=\\sum_{k=0}^n\\binom nk a^{n-k}b^k .$"
+        },
+        {
+          "kind": "why",
+          "text": "Chọn $k$ người tương đương chỉ ra $n-k$ người còn lại. Với $1\\le k<n$, tách theo việc có chọn một người cố định hay không để được Pascal. Trong tích $n$ ngoặc, mỗi số hạng có $k$ chữ $b$ đến từ việc chọn $k$ ngoặc lấy $b$. Các ngoặc kia cho $a$."
+        },
+        {
+          "kind": "ex",
+          "text": "Hệ số của $x^2$ trong $(1+x)^4$ là $\\binom42=6$. Đặt $a=b=1$ được $\\sum_k\\binom nk=2^n$, cũng là số tập con."
+        },
+        {
+          "kind": "tip",
+          "text": "Liên hệ. Trong phân phối nhị thức, $\\binom nk$ đếm các vị trí thành công. Phần xác suất của từng chuỗi sẽ đến từ quy tắc nhân ở trang 4."
+        }
+      ]
+    },
+    {
+      "section": "II · BIẾN CỐ",
+      "title": "Xác suất và phép hợp",
+      "lead": "Tập kết quả là $\\Omega$. Một biến cố $A$ là tập các kết quả ta quan tâm. Xác suất gán cho tập đó một con số.",
+      "body": [
+        {
+          "kind": "entry",
+          "text": "Ba tiên đề và biến cố đối",
+          "number": 4
+        },
+        {
+          "kind": "defn",
+          "text": "$P(A)\\ge0,\\ P(\\Omega)=1$. Với dãy hữu hạn hoặc đếm được các biến cố đôi một rời nhau, $P(\\bigcup_i A_i)=\\sum_iP(A_i)$. Từ đây suy ra"
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle P(\\varnothing)=0,\\qquad P(A^c)=1-P(A),\\qquad 0\\le P(A)\\le1 .$"
+        },
+        {
+          "kind": "why",
+          "text": "Viết $\\Omega=\\Omega\\cup\\varnothing$ rồi trừ $P(\\Omega)$. Tiếp theo, $A,A^c$ rời nhau và phủ hết $\\Omega$, nên tổng hai xác suất bằng 1. Mỗi số đều không âm."
+        },
+        {
+          "kind": "ex",
+          "text": "Nếu xác suất một xe đến muộn là $0{,}12$, xác suất xe không muộn là $0{,}88$."
+        },
+        {
+          "kind": "entry",
+          "text": "Khi nào được lấy số thuận lợi chia cho tổng số?",
+          "number": 5
+        },
+        {
+          "kind": "formula",
+          "text": "Với không gian mẫu hữu hạn, khác rỗng và các kết quả đồng khả năng, $\\displaystyle P(A)=\\frac{|A|}{|\\Omega|}$."
+        },
+        {
+          "kind": "why",
+          "text": "Gọi xác suất mỗi kết quả là $c$. Do $|\\Omega|c=1$, mỗi kết quả đóng góp $1/|\\Omega|$. Cộng trên $A$ cho công thức. Nếu trọng số khác nhau, phải cộng từng xác suất riêng."
+        },
+        {
+          "kind": "ex",
+          "text": "Hai xúc xắc công bằng, độc lập cho 36 cặp có thứ tự. Tổng bằng 7 có 6 cặp, còn tổng bằng 2 chỉ có 1. Danh sách 11 giá trị tổng không đồng khả năng."
+        },
+        {
+          "kind": "entry",
+          "text": "Cộng xác suất và trừ phần giao",
+          "number": 6
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle P(A\\cup B)=P(A)+P(B)-P(A\\cap B).$"
+        },
+        {
+          "kind": "why",
+          "text": "Tách hợp thành ba mảnh rời $A\\setminus B,\\ A\\cap B,\\ B\\setminus A$. Cộng $P(A)+P(B)$ đếm mảnh giữa hai lần, nên trừ nó một lần. Nếu xung khắc, mảnh giữa rỗng."
+        },
+        {
+          "kind": "ex",
+          "text": "Gieo một xúc xắc công bằng. Đặt $A=\\{2,4,6\\}$, $B=\\{5,6\\}$. Xác suất ra số chẵn hoặc số lớn hơn 4 là $(3+2-1)/6=2/3$."
+        },
+        {
+          "kind": "tip",
+          "text": "Mẹo kiểm tra. Kết quả của phép hợp luôn nằm giữa $\\max(P(A),P(B))$ và $\\min(1,P(A)+P(B))$. Cận dưới do hợp chứa từng tập, cận trên do phần giao có xác suất không âm."
+        }
+      ]
+    },
+    {
+      "section": "II · BIẾN CỐ",
+      "title": "Điều kiện và độc lập",
+      "lead": "Biết ít nhất một con xúc xắc ra 6, xác suất cả hai cùng ra 6 bằng bao nhiêu?",
+      "body": [
+        {
+          "kind": "figure"
+        },
+        {
+          "kind": "p",
+          "text": "Trục ngang ghi kết quả con thứ nhất, trục dọc ghi con thứ hai. Hai con công bằng và độc lập."
+        },
+        {
+          "kind": "p",
+          "text": "Hàng trên và cột phải có $6+6-1=11$ cặp phù hợp điều kiện. Chấm cam là cặp duy nhất có cả hai mặt 6. Nếu biết đích danh con thứ nhất ra 6, chỉ còn 6 cặp."
+        },
+        {
+          "kind": "entry",
+          "text": "Xác suất có điều kiện",
+          "number": 7
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle P(A\\mid B)=\\frac{P(A\\cap B)}{P(B)},\\qquad P(B)>0 .$"
+        },
+        {
+          "kind": "defn",
+          "text": "Ta chỉ giữ phần nằm trong $B$, rồi chia tất cả trọng số còn lại cho cùng một số để tổng trở lại 1. Số chia bắt buộc là $P(B)$. Tính cộng trên các tập rời vẫn giữ nguyên vì giao với $B$ bảo toàn tính rời nhau."
+        },
+        {
+          "kind": "ex",
+          "text": "Với $A$ là cả hai ra 6, $B$ là ít nhất một mặt 6, ta có $(1/36)/(11/36)=1/11$."
+        },
+        {
+          "kind": "entry",
+          "text": "Quy tắc nhân và quy tắc dây chuyền",
+          "number": 8
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle P(A\\cap B)=P(A)P(B\\mid A),\\quad P(A\\cap B\\cap C)=P(A)P(B\\mid A)P(C\\mid A\\cap B).$"
+        },
+        {
+          "kind": "why",
+          "text": "Nhân định nghĩa với mẫu số rồi áp dụng lần nữa cho $A\\cap B$. Mọi biến cố dùng làm điều kiện phải có xác suất dương."
+        },
+        {
+          "kind": "ex",
+          "text": "Hộp có 3 bi đỏ, 2 bi xanh. Rút đều hai lần không hoàn lại, xác suất cả hai đỏ là $(3/5)(2/4)=3/10$."
+        },
+        {
+          "kind": "entry",
+          "text": "Độc lập khác xung khắc ở đâu?",
+          "number": 9
+        },
+        {
+          "kind": "defn",
+          "text": "Độc lập nghĩa là $P(A\\cap B)=P(A)P(B)$. Nếu $P(B)>0$, chia hai vế cho $P(B)$ cho thấy điều này tương đương $P(A\\mid B)=P(A)$. Hai biến cố xung khắc cùng có xác suất dương không thể độc lập vì giao rỗng."
+        },
+        {
+          "kind": "ex",
+          "text": "Với hai xúc xắc trên, hai biến cố mỗi con ra 6 độc lập, nên xác suất cả hai là $1/36$."
+        },
+        {
+          "kind": "tip",
+          "text": "Với nhiều biến cố, độc lập đồng thời đòi hỏi quy tắc tích cho mọi nhóm con có ít nhất hai biến cố. Chỉ xét từng cặp chưa đủ."
+        }
+      ]
+    },
+    {
+      "section": "II · BIẾN CỐ",
+      "title": "Từ nguyên nhân đến kết quả và ngược lại",
+      "lead": "Hai dây chuyền cùng sản xuất một linh kiện. Biết tỷ lệ lỗi của từng dây chuyền, ta có thể tính cả tỷ lệ lỗi chung lẫn nguồn gốc của một linh kiện lỗi.",
+      "body": [
+        {
+          "kind": "entry",
+          "text": "Xác suất toàn phần",
+          "number": 10
+        },
+        {
+          "kind": "p",
+          "text": "Giả sử $B_1,\\ldots,B_k$ chia $\\Omega$ thành các phần đôi một rời nhau, $P(B_i)>0$."
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle P(A)=\\sum_{i=1}^kP(B_i)P(A\\mid B_i).$"
+        },
+        {
+          "kind": "why",
+          "text": "Mỗi kết quả thuộc $A$ đi qua đúng một nhánh $B_i$. Do đó $A$ là hợp rời các $A\\cap B_i$. Cộng xác suất rồi áp dụng quy tắc nhân. Tỷ lệ chung là trung bình có trọng số của các tỷ lệ trong từng nhánh."
+        },
+        {
+          "kind": "ex",
+          "text": "Dây chuyền I sản xuất $80\\%$ sản lượng, tỷ lệ lỗi $1\\%$. Dây chuyền II sản xuất phần còn lại, tỷ lệ lỗi $4\\%$. Chọn ngẫu nhiên đều một sản phẩm. Gọi $L$ là biến cố sản phẩm bị lỗi."
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle P(L)=0{,}8\\cdot0{,}01+0{,}2\\cdot0{,}04=0{,}016.$"
+        },
+        {
+          "kind": "table",
+          "rows": [
+            [
+              "Minh họa trên 1 000 sản phẩm",
+              "Lỗi",
+              "Đạt",
+              "Tổng"
+            ],
+            [
+              "I",
+              "8",
+              "792",
+              "800"
+            ],
+            [
+              "II",
+              "8",
+              "192",
+              "200"
+            ],
+            [
+              "Tổng",
+              "16",
+              "984",
+              "1 000"
+            ]
+          ]
+        },
+        {
+          "kind": "entry",
+          "text": "Bayes và vai trò của tỷ lệ nền",
+          "number": 11
+        },
+        {
+          "kind": "p",
+          "text": "Nếu $P(A)>0$, xác suất của nguồn $B_j$ sau khi biết $A$ là"
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle P(B_j\\mid A)= \\frac{P(B_j)P(A\\mid B_j)}{\\sum_i P(B_i)P(A\\mid B_i)} .$"
+        },
+        {
+          "kind": "why",
+          "text": "Tính $P(A\\cap B_j)$ theo hai hướng. Một hướng là $P(A)P(B_j\\mid A)$, hướng kia là $P(B_j)P(A\\mid B_j)$. Chia cho $P(A)$ và thay công thức toàn phần."
+        },
+        {
+          "kind": "ex",
+          "text": "Trong cột lỗi, dây chuyền II chiếm $8/16=50\\%$. Cũng có thể tính $0{,}2\\cdot0{,}04/0{,}016=1/2$. Tỷ lệ lỗi của II gấp bốn lần I, nhưng sản lượng của II chỉ bằng một phần tư I. Hai yếu tố vừa đủ bù nhau."
+        },
+        {
+          "kind": "tip",
+          "text": "Đọc đúng mẫu số. $P(L\\mid \\mathrm{II})=8/200$ lấy cả hàng II làm gốc. $P(\\mathrm{II}\\mid L)=8/16$ lấy cả cột lỗi làm gốc. Hai câu có cùng tử số và khác hẳn ý nghĩa."
+        }
+      ]
+    },
+    {
+      "section": "III · BIẾN NGẪU NHIÊN",
+      "title": "Từ phân phối đến kỳ vọng",
+      "lead": "Một biến ngẫu nhiên $X$ gán một số cho mỗi kết quả. Phân phối cho biết xác suất được phân bổ trên các giá trị ấy như thế nào.",
+      "body": [
+        {
+          "kind": "entry",
+          "text": "Hàm khối, mật độ và hàm phân phối tích lũy",
+          "number": 12
+        },
+        {
+          "kind": "defn",
+          "text": "Đặt $F_X(t)=P(X\\le t)$. Với biến rời rạc, $p(x)=P(X=x)$. Với biến có mật độ $f$, xác suất trên một khoảng bằng diện tích dưới đồ thị mật độ."
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle F_X(t)=\\sum_{x\\le t}p(x)$ hoặc $\\displaystyle  F_X(t)=\\int_{-\\infty}^t f(x)\\,dx,\\qquad P(a<X\\le b)=F_X(b)-F_X(a).$"
+        },
+        {
+          "kind": "why",
+          "text": "Với $a<b$, tách $\\{X\\le b\\}$ thành $\\{X\\le a\\}$ và $\\{a<X\\le b\\}$. Tổng các khối hoặc tích phân trên toàn trục bằng 1 vì phủ mọi kết quả. Nếu có mật độ, tích phân trên một điểm bằng 0."
+        },
+        {
+          "kind": "ex",
+          "text": "Nếu $f(x)=2x$ trên $[0,1]$ và bằng 0 ngoài khoảng, $F_X(t)=t^2$ khi $0\\le t\\le1$. Vậy $P(X>1/2)=3/4$. Mật độ có thể lớn hơn 1."
+        },
+        {
+          "kind": "entry",
+          "text": "Kỳ vọng và hàm của biến ngẫu nhiên",
+          "number": 13
+        },
+        {
+          "kind": "p",
+          "text": "Với $\\mathbb E|g(X)|<\\infty$, trung bình theo xác suất là"
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle \\mathbb E[g(X)]=\\sum_x g(x)p(x)$ hoặc $\\displaystyle  \\mathbb E[g(X)]=\\int_{\\mathbb R}g(x)f(x)\\,dx.$"
+        },
+        {
+          "kind": "idea",
+          "text": "Với hàm nhận hữu hạn giá trị, gom các kết quả cho cùng giá trị, rồi nhân từng giá trị với xác suất của nhóm. Xấp xỉ phần dương và âm bằng các hàm bậc thang tăng dần về từng phần, dùng định lý hội tụ đơn điệu để được công thức tổng quát. Chọn $g(x)=x$ cho $\\mu=\\mathbb E X$."
+        },
+        {
+          "kind": "ex",
+          "text": "Với mật độ trên, $\\mathbb E X=\\int_0^1 2x^2\\,dx=2/3$. Với xúc xắc đều, $\\mathbb E X=21/6=3{,}5$, dù không có mặt 3,5."
+        },
+        {
+          "kind": "entry",
+          "text": "Tuyến tính và biến chỉ báo",
+          "number": 14
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle \\mathbb E(aX+bY+c)=a\\mathbb E X+b\\mathbb E Y+c,\\qquad \\mathbb E\\mathbf 1_A=P(A).$"
+        },
+        {
+          "kind": "why",
+          "text": "Tách tổng hoặc tích phân trên cùng không gian xác suất, đưa hằng số ra ngoài. Biến $\\mathbf 1_A$ bằng 1 trên $A$, bằng 0 ở phần còn lại, nên kỳ vọng bằng $P(A)$. Chỉ cần kỳ vọng hữu hạn."
+        },
+        {
+          "kind": "ex",
+          "text": "Nếu 10 kiện hàng đều có xác suất trễ $0{,}1$, số kiện trễ kỳ vọng là $10\\cdot0{,}1=1$, kể cả khi chúng đi cùng xe."
+        },
+        {
+          "kind": "tip",
+          "text": "Điểm khác biệt. Kỳ vọng của tổng luôn tách được khi các kỳ vọng hữu hạn. Để tách kỳ vọng của tích, cần điều kiện khác, chẳng hạn độc lập."
+        }
+      ]
+    },
+    {
+      "section": "III · BIẾN NGẪU NHIÊN",
+      "title": "Phương sai và hiệp phương sai",
+      "lead": "Giả sử các mômen bậc hai hữu hạn. Độ lệch có dấu thường tự triệt tiêu. Bình phương giữ lại độ lớn, còn tích của hai độ lệch giữ lại hướng biến thiên chung.",
+      "body": [
+        {
+          "kind": "entry",
+          "text": "Phương sai, độ lệch chuẩn và đổi đơn vị",
+          "number": 15
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle \\operatorname{Var}(X)=\\mathbb E[(X-\\mu)^2]=\\mathbb E X^2-\\mu^2,\\quad \\sigma_X=\\sqrt{\\operatorname{Var}(X)},\\quad \\operatorname{Var}(aX+b)=a^2\\operatorname{Var}(X).$"
+        },
+        {
+          "kind": "why",
+          "text": "Khai triển rồi lấy kỳ vọng được $\\mathbb E X^2-2\\mu\\mathbb E X+\\mu^2=\\mathbb E X^2-\\mu^2$. Trừ trung bình mới khỏi $aX+b$ chỉ còn $a(X-\\mu)$. Bình phương tạo $a^2$, lấy căn cho $\\sigma_{aX+b}=|a|\\sigma_X$."
+        },
+        {
+          "kind": "ex",
+          "text": "Với $f(x)=2x$ trên $[0,1]$, $\\mathbb E X^2=1/2$, nên $\\operatorname{Var}(X)=1/2-4/9=1/18$. Độ lệch chuẩn có cùng đơn vị với $X$."
+        },
+        {
+          "kind": "entry",
+          "text": "Hiệp phương sai và phương sai của tổng",
+          "number": 16
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle \\operatorname{Cov}(X,Y)=\\mathbb E[(X-\\mathbb E X)(Y-\\mathbb E Y)]=\\mathbb E(XY)-\\mathbb E X\\,\\mathbb E Y ,$"
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle \\operatorname{Var}(aX+bY)=a^2\\operatorname{Var}(X)+b^2\\operatorname{Var}(Y)+2ab\\operatorname{Cov}(X,Y).$"
+        },
+        {
+          "kind": "why",
+          "text": "Khai triển tích trong định nghĩa để được dòng đầu. Gọi $U=X-\\mathbb E X,\\ V=Y-\\mathbb E Y$. Lấy kỳ vọng của $(aU+bV)^2$ cho dòng sau. Nếu độc lập, phân phối chung tách thành tích, nên $\\mathbb E(XY)=\\mathbb E X\\,\\mathbb E Y$."
+        },
+        {
+          "kind": "ex",
+          "text": "Khi $Y=X$, phương sai của $X+Y$ là $4\\sigma_X^2$. Với bản sao độc lập cùng phân phối, nó chỉ bằng $2\\sigma_X^2$. Với $Y=-X$ thì bằng 0."
+        },
+        {
+          "kind": "entry",
+          "text": "Kỳ vọng và phương sai toàn phần",
+          "number": 17
+        },
+        {
+          "kind": "p",
+          "text": "Gọi $G$ là nhãn nhóm hữu hạn, $m_G=\\mathbb E(X\\mid G)$. Mỗi kỳ vọng theo nhóm được tính với trọng số là xác suất của nhóm."
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle \\mathbb E X=\\mathbb E m_G,\\qquad \\operatorname{Var}(X)=\\mathbb E[\\operatorname{Var}(X\\mid G)]+\\operatorname{Var}(m_G).$"
+        },
+        {
+          "kind": "why",
+          "text": "Gom tổng hoặc tích phân theo từng nhóm cho đẳng thức đầu. Viết $X-\\mu=(X-m_G)+(m_G-\\mu)$. Trong từng nhóm, $\\mathbb E(X-m_G\\mid G)=0$, nên tích chéo có kỳ vọng 0. Hai bình phương còn lại cho đúng hai số hạng."
+        },
+        {
+          "kind": "ex",
+          "text": "Hai nhóm có xác suất bằng nhau, trung bình 4 và 10, phương sai đều là 2. Trung bình chung là 7, phương sai chung bằng $2+(9+9)/2=11$."
+        },
+        {
+          "kind": "tip",
+          "text": "Cầu nối đến ANOVA. Tổng biến thiên gồm phần bên trong nhóm và phần giữa các trung bình nhóm. Ở trang 20, phép tách này xuất hiện lại dưới dạng tổng hữu hạn."
+        }
+      ]
+    },
+    {
+      "section": "IV · THỐNG KÊ MÔ TẢ",
+      "title": "Trung tâm và tăng trưởng",
+      "lead": "Một con số đại diện có thể bảo toàn tổng, bảo toàn tích hoặc giảm ảnh hưởng của giá trị cực đoan. Mỗi mục tiêu dẫn đến một cách chọn khác nhau.",
+      "body": [
+        {
+          "kind": "entry",
+          "text": "Tần số, tần suất và trung bình cộng",
+          "number": 18
+        },
+        {
+          "kind": "p",
+          "text": "Với $n\\ge1$, gọi $n_j$ là số lần giá trị phân biệt $a_j$ xuất hiện và $f_j=n_j/n$."
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle \\sum_j n_j=n,\\qquad \\sum_j f_j=1,\\qquad \\bar x=\\frac1n\\sum_i x_i=\\sum_j f_ja_j.$"
+        },
+        {
+          "kind": "why",
+          "text": "Mỗi quan sát thuộc đúng một nhóm. Gom các số giống nhau cho $\\sum_i x_i=\\sum_j n_ja_j$. Nếu thay mọi số bằng một số $c$ mà vẫn giữ tổng, $nc=\\sum_i x_i$ buộc $c=\\bar x$."
+        },
+        {
+          "kind": "ex",
+          "text": "Với $2,4,4,6$, tần suất của 4 là $1/2$, trung bình là $(2+2\\cdot4+6)/4=4$."
+        },
+        {
+          "kind": "entry",
+          "text": "Trung vị và mốt",
+          "number": 19
+        },
+        {
+          "kind": "defn",
+          "text": "Sắp tăng dần thành $x_{(1)},\\ldots,x_{(n)}$. Nếu $n=2m+1$, trung vị là $x_{(m+1)}$. Nếu $n=2m$, thường lấy $(x_{(m)}+x_{(m+1)})/2$. Mốt là giá trị có tần số lớn nhất, có thể có nhiều giá trị đồng hạng."
+        },
+        {
+          "kind": "why",
+          "text": "Ghép số nhỏ nhất với số lớn nhất rồi đi dần vào giữa. Với cặp $u\\le v$, $|u-c|+|v-c|\\ge v-u$, bằng khi $c\\in[u,v]$. Trung vị nằm trong mọi khoảng ấy và trùng số lẻ còn lại nếu có. Nó tối thiểu hóa tổng sai lệch tuyệt đối. Chọn mốt để đoán đúng nhiều quan sát nhất vì số lần đoán đúng chính là tần số."
+        },
+        {
+          "kind": "ex",
+          "text": "Với $2,4,4,90$, trung vị và mốt đều là 4, trong khi trung bình lên tới 25."
+        },
+        {
+          "kind": "entry",
+          "text": "Trung bình nhân, tăng trưởng kép và AM–GM",
+          "number": 20
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle G=\\left(\\prod_{i=1}^n x_i\\right)^{1/n}\\le \\bar x\\quad(x_i\\ge0),\\qquad r_*=\\left[\\prod_i(1+r_i)\\right]^{1/n}-1 .$"
+        },
+        {
+          "kind": "why",
+          "text": "Bảo toàn tích đòi hỏi $G^n=\\prod_i x_i$. Với các kỳ dài bằng nhau và hệ số không âm, đặt $x_i=1+r_i$. Để chứng minh bất đẳng thức khi $x_i>0$, dùng $\\ln u\\le u-1$ vì $u-1-\\ln u$ nhỏ nhất tại 1. Cộng với $u=x_i/\\bar x$ được $n\\ln(G/\\bar x)\\le0$. Nếu có số 0 thì $G=0$. Dấu bằng đúng khi mọi số bằng nhau."
+        },
+        {
+          "kind": "ex",
+          "text": "Tăng $25\\%$ rồi giảm $20\\%$ cho $1{,}25\\cdot0{,}8=1$. Tốc độ kép bằng 0 dù trung bình cộng hai tỷ lệ là $2{,}5\\%$."
+        },
+        {
+          "kind": "tip",
+          "text": "Kiểm tra đơn vị. Trung bình cộng tác động lên lượng được cộng dồn. Khi tính tăng trưởng, hãy lấy trung bình nhân của các hệ số rồi trừ 1."
+        }
+      ]
+    },
+    {
+      "section": "IV · THỐNG KÊ MÔ TẢ",
+      "title": "Độ phân tán và ngoại lệ",
+      "lead": "Dùng dãy đã sắp thứ tự $1,2,3,4,5,6,7,20$. Một điểm ở xa tác động rất khác lên khoảng biến thiên, hộp tứ phân vị và phương sai.",
+      "body": [
+        {
+          "kind": "entry",
+          "text": "Khoảng biến thiên, tứ phân vị và biểu đồ hộp",
+          "number": 21
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle R=x_{\\max}-x_{\\min},\\qquad IQR=Q_3-Q_1,\\qquad L=Q_1-1{,}5IQR,\\quad U=Q_3+1{,}5IQR.$"
+        },
+        {
+          "kind": "defn",
+          "text": "$R$ là độ dài đoạn ngắn nhất chứa toàn bộ dữ liệu. $Q_2$ là trung vị. Lấy trung vị hai nửa làm $Q_1,Q_3$, bỏ số giữa khi $n$ lẻ, với $n\\ge2$. $IQR$ là độ rộng phần giữa. Hệ số $1{,}5$ là quy ước đánh dấu điểm cần xem xét."
+        },
+        {
+          "kind": "ex",
+          "text": "$R=19,\\ (Q_1,Q_2,Q_3)=(2{,}5,4{,}5,6{,}5)$, $IQR=4$, hai ngưỡng là $-3{,}5$ và $12{,}5$."
+        },
+        {
+          "kind": "figure"
+        },
+        {
+          "kind": "p",
+          "text": "Râu phải dừng ở 7, giá trị lớn nhất còn trong ngưỡng. Điểm 20 cần được tìm hiểu trước khi cân nhắc loại bỏ."
+        },
+        {
+          "kind": "entry",
+          "text": "Phương sai mô tả và độ lệch chuẩn",
+          "number": 22
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle v_n=\\frac1n\\sum_i(x_i-\\bar x)^2=\\frac1n\\sum_i x_i^2-\\bar x^2,\\qquad d_n=\\sqrt{v_n}.$"
+        },
+        {
+          "kind": "why",
+          "text": "Khai triển bình phương rồi dùng $\\sum_i x_i=n\\bar x$. Với $2,4,4,6$, ta có $v_n=(4+0+0+4)/4=2$, $d_n=\\sqrt2$. Đổi $x_i$ thành $ax_i+b$ nhân $d_n$ với $|a|$ vì mỗi sai lệch được nhân với $a$."
+        },
+        {
+          "kind": "entry",
+          "text": "Vì sao trung bình là tâm của phương sai?",
+          "number": 23
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle \\sum_i(x_i-c)^2=\\sum_i(x_i-\\bar x)^2+n(\\bar x-c)^2.$"
+        },
+        {
+          "kind": "why",
+          "text": "Viết $x_i-c=(x_i-\\bar x)+(\\bar x-c)$. Sau khi bình phương và cộng, tích chéo mất vì $\\sum_i(x_i-\\bar x)=0$. Vế phải nhỏ nhất duy nhất khi $c=\\bar x$."
+        },
+        {
+          "kind": "ex",
+          "text": "Với $2,4,4,6$, chuyển tâm từ 4 sang 5 làm tổng bình phương tăng từ 8 lên $8+4(4-5)^2=12$."
+        },
+        {
+          "kind": "entry",
+          "text": "Độ lệch của phân phối thực nghiệm",
+          "number": 24
+        },
+        {
+          "kind": "p",
+          "text": "Với $d_n>0$, đặt $g_1=\\frac1n\\sum_i[(x_i-\\bar x)/d_n]^3$. Lũy thừa lẻ giữ dấu và nhấn mạnh điểm xa. Chuẩn hóa làm hệ số không đổi khi đổi đơn vị theo hệ số dương. Mẫu đối xứng có $g_1=0$ vì các cặp đối nhau triệt tiêu. Chiều ngược lại không luôn đúng. Với $1,1,4$, các sai lệch là $-1,-1,2$, nên $g_1=1/\\sqrt2>0$, cho thấy phía phải có điểm xa nổi bật."
+        },
+        {
+          "kind": "tip",
+          "text": "Các phần mềm có thể dùng cách nội suy tứ phân vị khác nhau. Khi so sánh hai mẫu, hãy dùng cùng một quy ước."
+        }
+      ]
+    },
+    {
+      "section": "IV · THỐNG KÊ MÔ TẢ",
+      "title": "Khi chỉ còn bảng ghép nhóm",
+      "lead": "Từ bảng khoảng, ta biết số quan sát trong từng lớp nhưng đã mất vị trí chính xác của mỗi quan sát. Hãy phân biệt một phép tính đúng trên bảng với ước lượng cho dữ liệu gốc.",
+      "body": [
+        {
+          "kind": "table",
+          "rows": [
+            [
+              "Thời gian (phút)",
+              "Trung điểm $c_j$",
+              "Tần số $n_j$",
+              "Tích lũy"
+            ],
+            [
+              "$[0,10)$",
+              "5",
+              "2",
+              "2"
+            ],
+            [
+              "$[10,20)$",
+              "15",
+              "5",
+              "7"
+            ],
+            [
+              "$[20,30)$",
+              "25",
+              "3",
+              "10"
+            ]
+          ]
+        },
+        {
+          "kind": "entry",
+          "text": "Trung bình và phương sai theo trung điểm",
+          "number": 25
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle c_j=\\frac{a_j+b_j}{2},\\qquad \\tilde x=\\frac{\\sum_j n_jc_j}{n},\\qquad \\tilde v=\\frac{\\sum_j n_jc_j^2}{n}-\\tilde x^2 .$"
+        },
+        {
+          "kind": "idea",
+          "text": "Thay từng quan sát trong $[a_j,b_j)$ bằng $c_j$. Ta thu được $n_j$ bản sao của $c_j$. Áp dụng công thức tần số và phương sai mô tả cho dãy thay thế. Trung điểm làm nhỏ nhất khoảng cách lớn nhất tới hai đầu lớp vì cách đều hai đầu."
+        },
+        {
+          "kind": "ex",
+          "text": "$\\tilde x=(2\\cdot5+5\\cdot15+3\\cdot25)/10=16$ phút. Trung bình bình phương là $305$ phút bình phương, nên $\\tilde v=305-256=49$ phút bình phương, độ lệch chuẩn ước tính là 7 phút."
+        },
+        {
+          "kind": "entry",
+          "text": "Nội suy phân vị từ tần số tích lũy",
+          "number": 26
+        },
+        {
+          "kind": "p",
+          "text": "Với $0<p<1$, chọn lớp đầu tiên có tần số tích lũy đạt ít nhất $pn$. Gọi $L,h,m,C$ lần lượt là cận dưới, chiều rộng, tần số lớp và số quan sát trước lớp đó."
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle \\widetilde Q_p=L+h\\frac{pn-C}{m},\\qquad m>0.$"
+        },
+        {
+          "kind": "idea",
+          "text": "Giả sử khối lượng xác suất trải đều trong lớp. Đi được phần $t$ của chiều rộng thì tích lũy thêm $mt$ quan sát theo mô hình. Giải $C+mt=pn$ rồi thay vào $L+ht$. Công thức này dùng phân vị của mô hình liên tục ghép lớp."
+        },
+        {
+          "kind": "ex",
+          "text": "Trung vị ở lớp thứ hai, $\\widetilde Q_{0{,}5}=10+10(5-2)/5=16$ phút. Tương tự, $\\widetilde Q_{0{,}25}=11$ và $\\widetilde Q_{0{,}75}=20+10(7{,}5-7)/3\\approx21{,}67$ phút."
+        },
+        {
+          "kind": "tip",
+          "text": "Mức sai lệch. Nếu mọi lớp rộng 10 phút, mỗi phép thay bằng trung điểm sai nhiều nhất 5 phút. Bất đẳng thức tam giác cho $|\\tilde x-\\bar x|\\le5$ phút. Không thể từ đó kết luận phương sai gốc bằng 49."
+        }
+      ]
+    },
+    {
+      "section": "V · PHÂN PHỐI",
+      "title": "Đếm số lần thành công",
+      "lead": "Gọi thành công là kết quả cần đếm. Đó có thể là một sản phẩm lỗi. Điều quan trọng là xác định rõ biến cố trước khi chọn mô hình.",
+      "body": [
+        {
+          "kind": "entry",
+          "text": "Bernoulli và nhị thức",
+          "number": 27
+        },
+        {
+          "kind": "p",
+          "text": "Với $I\\in\\{0,1\\}$, $P(I=1)=p$, ta có $\\mathbb E I=p,\\ \\operatorname{Var}(I)=p(1-p)$ vì $I^2=I$. Với $n$ phép thử độc lập cùng xác suất $p$, đặt $X=\\sum_i I_i$."
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle P(X=k)=\\binom nk p^k(1-p)^{n-k},\\quad \\mathbb E X=np,\\qquad \\operatorname{Var}(X)=np(1-p).$"
+        },
+        {
+          "kind": "why",
+          "text": "Mỗi chuỗi cố định có $k$ thành công có xác suất $p^k(1-p)^{n-k}$. Có $\\binom nk$ chuỗi rời nhau. Cộng kỳ vọng và cộng phương sai vì các hiệp phương sai bằng 0. Với $p=0$ hoặc $1$, $X$ bằng hẳn 0 hoặc $n$."
+        },
+        {
+          "kind": "ex",
+          "text": "Tung 4 đồng xu công bằng độc lập, xác suất đúng 2 ngửa bằng $6/16=3/8$. Kỳ vọng là 2 và phương sai là 1."
+        },
+        {
+          "kind": "entry",
+          "text": "Ít nhất một lần và tỷ lệ mẫu",
+          "number": 28
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle P(X\\ge1)=1-(1-p)^n,\\qquad \\hat p=X/n,\\qquad \\mathbb E\\hat p=p,\\quad \\operatorname{Var}(\\hat p)=p(1-p)/n.$"
+        },
+        {
+          "kind": "why",
+          "text": "Không thành công lần nào có xác suất $(1-p)^n$. Lấy phần bù. Với $n>0$, chia $X$ cho $n$ làm kỳ vọng chia $n$, phương sai chia $n^2$."
+        },
+        {
+          "kind": "ex",
+          "text": "Bốn lần tung trên cho xác suất ít nhất một ngửa $15/16$ và độ lệch chuẩn của tỷ lệ ngửa bằng $1/4$."
+        },
+        {
+          "kind": "entry",
+          "text": "Siêu bội khi lấy mẫu không hoàn lại",
+          "number": 29
+        },
+        {
+          "kind": "p",
+          "text": "Tổng thể $M$ vật có $K$ vật đạt. Rút đều một tập $n$ vật, $0\\le n\\le M$, đếm số đạt $X$."
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle P(X=k)=\\frac{\\binom Kk\\binom{M-K}{n-k}}{\\binom Mn}, \\qquad \\mathbb E X=\\frac{nK}{M}\\quad(M>0).$"
+        },
+        {
+          "kind": "why",
+          "text": "Chọn $k$ vật đạt và $n-k$ vật còn lại. Chia cho số mẫu đồng khả năng. Số cách bằng 0 nếu chọn quá số có sẵn hoặc số chọn âm. Mỗi lượt rút có xác suất biên $K/M$ nhờ đối xứng. Cộng kỳ vọng các biến chỉ báo, dù các lượt phụ thuộc."
+        },
+        {
+          "kind": "ex",
+          "text": "Chọn 2 trong 5 bi gồm 3 đỏ, xác suất đúng một đỏ là $\\binom31\\binom21/\\binom52=3/5$."
+        },
+        {
+          "kind": "tip",
+          "text": "Chọn mô hình. Cố định số lượt, độc lập và cùng $p$ dẫn tới nhị thức. Rút đều không hoàn lại từ tổng thể hữu hạn có thành phần cố định dẫn tới siêu bội."
+        }
+      ]
+    },
+    {
+      "section": "V · PHÂN PHỐI",
+      "title": "Thời gian chờ và số sự kiện",
+      "lead": "Cần phân biệt số lượt đến lần thành công đầu, số sự kiện trong một khoảng và thời gian đến sự kiện tiếp theo.",
+      "body": [
+        {
+          "kind": "entry",
+          "text": "Hình học khi đếm cả lượt thành công",
+          "number": 30
+        },
+        {
+          "kind": "p",
+          "text": "Gọi $T$ là số lượt đến thành công đầu tiên của các thử nghiệm Bernoulli độc lập, cùng $0<p<1$. Đặt $q=1-p$."
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle P(T=k)=q^{k-1}p\\quad(k\\ge1),\\qquad P(T>m)=q^m,\\quad \\mathbb E T=1/p.$"
+        },
+        {
+          "kind": "why",
+          "text": "Phải trượt $k-1$ lần rồi trúng. Chờ quá $m$ lượt nghĩa là trượt cả $m$ lượt. Vì $T=\\sum_{m\\ge0}\\mathbf 1_{\\{T>m\\}}$, lấy kỳ vọng từng số hạng không âm cho $\\sum_{m\\ge0}q^m=1/(1-q)$."
+        },
+        {
+          "kind": "ex",
+          "text": "Gieo đến khi ra mặt 6 mất trung bình 6 lượt. Xác suất cần hơn 6 lượt là $(5/6)^6\\approx0{,}335$. Nếu $p=1$, $T=1$ chắc chắn."
+        },
+        {
+          "kind": "entry",
+          "text": "Poisson khi đếm sự kiện",
+          "number": 31
+        },
+        {
+          "kind": "p",
+          "text": "Với số sự kiện trung bình $\\lambda>0$ trong một khoảng và $k=0,1,\\ldots$,"
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle P(X=k)=e^{-\\lambda}\\frac{\\lambda^k}{k!},\\qquad \\mathbb E X=\\operatorname{Var}(X)=\\lambda.$"
+        },
+        {
+          "kind": "idea",
+          "text": "Xét mô hình giới hạn của $n$ cơ hội độc lập có $p=\\lambda/n$. Với $k$ cố định,"
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle \\binom nk(\\lambda/n)^k(1-\\lambda/n)^{n-k} =\\frac{\\lambda^k}{k!}\\left[\\prod_{j=0}^{k-1}(1-j/n)\\right](1-\\lambda/n)^{n-k} \\longrightarrow \\frac{\\lambda^k}{k!}e^{-\\lambda}.$"
+        },
+        {
+          "kind": "p",
+          "text": "Chuỗi mũ cho tổng xác suất bằng 1. Từ $kP(X=k)=\\lambda P(X=k-1)$, cộng theo $k\\ge1$ cho $\\mathbb E X=\\lambda$. Nhân thêm $k-1$ rồi cộng cho $\\mathbb E[X(X-1)]=\\lambda^2$, suy ra phương sai bằng $\\lambda$."
+        },
+        {
+          "kind": "ex",
+          "text": "Nếu số cuộc gọi mỗi giờ có phân phối Poisson trung bình 2, xác suất không có cuộc gọi trong một giờ là $e^{-2}\\approx0{,}1353$."
+        },
+        {
+          "kind": "entry",
+          "text": "Phân phối mũ khi chờ liên tục",
+          "number": 32
+        },
+        {
+          "kind": "p",
+          "text": "Trong quá trình Poisson đều với tốc độ $r>0$, số sự kiện trong thời gian $t\\ge0$ có trung bình $rt$. Thời gian chờ đầu tiên $W$ thỏa"
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle P(W>t)=e^{-rt},\\quad f_W(t)=re^{-rt}\\ (t>0),\\quad \\mathbb E W=1/r .$"
+        },
+        {
+          "kind": "why",
+          "text": "Chờ quá $t$ tức có 0 sự kiện. Lấy đạo hàm của $1-e^{-rt}$ cho mật độ. Tích phân từng phần của $\\int_0^\\infty tre^{-rt}\\,dt$ cho $1/r$."
+        },
+        {
+          "kind": "tip",
+          "text": "Với tốc độ 2 cuộc mỗi giờ, trung bình chờ nửa giờ. Biết riêng tốc độ trung bình chưa đủ để suy ra giả định Poisson."
+        }
+      ]
+    },
+    {
+      "section": "V · PHÂN PHỐI",
+      "title": "Đường cong chuẩn",
+      "lead": "Với $X\\sim\\mathcal N(\\mu,\\sigma^2)$, số $\\mu$ đặt vị trí tâm, còn $\\sigma>0$ quyết định độ rộng. Diện tích dưới đường cong mới là xác suất.",
+      "body": [
+        {
+          "kind": "entry",
+          "text": "Hệ số chuẩn hóa đến từ đâu?",
+          "number": 33
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle f_X(x)=\\frac{1}{\\sigma\\sqrt{2\\pi}} \\exp\\!\\left(-\\frac{(x-\\mu)^2}{2\\sigma^2}\\right),\\qquad x\\in\\mathbb R.$"
+        },
+        {
+          "kind": "defn",
+          "text": "Dạng hàm mũ trên xác định họ phân phối chuẩn. Để tìm hằng số, đặt $I=\\int_{\\mathbb R}e^{-u^2/2}\\,du$. Bình phương tích phân rồi đổi sang tọa độ cực trên mặt phẳng cho"
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle I^2=\\int_0^{2\\pi}\\int_0^\\infty e^{-r^2/2}r\\,dr\\,d\\theta=2\\pi.$"
+        },
+        {
+          "kind": "p",
+          "text": "Vì $I>0$, $I=\\sqrt{2\\pi}$. Đặt $u=(x-\\mu)/\\sigma$ cho $dx=\\sigma\\,du$, vì thế cần chia thêm cho $\\sigma$. Mật độ chuẩn tắc $\\phi$ đối xứng nên kỳ vọng 0. Do $\\phi'=-u\\phi$, tích phân từng phần cho $\\int u^2\\phi(u)\\,du=1$ trên toàn trục. Suy ra $X=\\mu+\\sigma Z$ có đúng kỳ vọng $\\mu$ và phương sai $\\sigma^2$ khi $Z$ chuẩn tắc."
+        },
+        {
+          "kind": "entry",
+          "text": "Điểm chuẩn hóa và xác suất theo khoảng",
+          "number": 34
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle Z=\\frac{X-\\mu}{\\sigma}\\sim\\mathcal N(0,1),\\qquad P(a<X\\le b)=\\Phi\\!\\left(\\frac{b-\\mu}{\\sigma}\\right)-\\Phi\\!\\left(\\frac{a-\\mu}{\\sigma}\\right).$"
+        },
+        {
+          "kind": "why",
+          "text": "Trừ tâm, chia cho số dương $\\sigma$ giữ chiều bất đẳng thức. Phép đổi biến trên cho mật độ $\\phi$. Lấy hiệu hai giá trị hàm tích lũy $\\Phi$."
+        },
+        {
+          "kind": "figure"
+        },
+        {
+          "kind": "ex",
+          "text": "Đối xứng cho $P(|Z|\\le c)=2\\Phi(c)-1$ với $c\\ge0$. Tính tích phân số tại $c=1,2,3$ được xấp xỉ $68{,}27\\%$, $95{,}45\\%$, $99{,}73\\%$. Nếu $X\\sim\\mathcal N(70,10^2)$, điểm 90 cách tâm 2 độ lệch chuẩn, nên $P(X>90)\\approx0{,}0228$."
+        },
+        {
+          "kind": "tip",
+          "text": "Mọi biến có phương sai hữu hạn dương đều có thể chuẩn hóa về trung bình 0 và phương sai 1. Chỉ riêng thao tác đó không tạo ra phân phối chuẩn."
+        }
+      ]
+    },
+    {
+      "section": "VI · LẤY MẪU",
+      "title": "Sai số chuẩn và câu hỏi về mẫu số",
+      "lead": "Giả sử $X_1,\\ldots,X_n$ độc lập, cùng kỳ vọng $\\mu$ và phương sai hữu hạn $\\sigma^2$. Đặt $\\overline X=\\sum_i X_i/n$.",
+      "body": [
+        {
+          "kind": "entry",
+          "text": "Độ lệch chuẩn của trung bình mẫu",
+          "number": 35
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle \\mathbb E\\overline X=\\mu,\\qquad \\operatorname{Var}(\\overline X)=\\frac{\\sigma^2}{n},\\qquad \\operatorname{SE}(\\overline X)=\\frac{\\sigma}{\\sqrt n}.$"
+        },
+        {
+          "kind": "why",
+          "text": "Tính tuyến tính cho $\\mathbb E\\overline X=n\\mu/n$. Do độc lập nên $\\operatorname{Var}(\\sum_i X_i)=n\\sigma^2$. Chia biến cho $n$ thì phương sai chia cho $n^2$. Lấy căn được sai số chuẩn, tức độ dao động của trung bình qua các lần lấy mẫu."
+        },
+        {
+          "kind": "ex",
+          "text": "Nếu độ lệch chuẩn từng phép đo là 12 mm, trung bình 36 phép đo độc lập có sai số chuẩn 2 mm. Muốn còn 1 mm phải tăng lên 144 phép đo."
+        },
+        {
+          "kind": "entry",
+          "text": "Vì sao ước lượng phương sai lại chia cho $n-1$?",
+          "number": 36
+        },
+        {
+          "kind": "p",
+          "text": "Với $n\\ge2$, đặt $S^2=\\sum_i(X_i-\\overline X)^2/(n-1)$. Ta sẽ chứng minh $\\mathbb E S^2=\\sigma^2$."
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle \\sum_i(X_i-\\overline X)^2=\\sum_i(X_i-\\mu)^2-n(\\overline X-\\mu)^2 .$"
+        },
+        {
+          "kind": "why",
+          "text": "Đây là đẳng thức trang 9 với $c=\\mu$. Lấy kỳ vọng cho từng vế,"
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle \\mathbb E\\!\\left[\\sum_i(X_i-\\overline X)^2\\right] =n\\sigma^2-n\\frac{\\sigma^2}{n}=(n-1)\\sigma^2.$"
+        },
+        {
+          "kind": "p",
+          "text": "Dùng tâm do mẫu tự chọn đã làm tổng bình phương giảm trung bình một lượng $\\sigma^2$. Chia cho $n-1$ bù đúng mức giảm đó. Tương đương, $n$ sai lệch có tổng 0 nên chỉ $n-1$ sai lệch được chọn tự do."
+        },
+        {
+          "kind": "ex",
+          "text": "Với $2,4,4,6$, tổng bình phương là 8. Mô tả bốn số cho $v_4=2$, ước lượng không chệch phương sai tổng thể cho $s^2=8/3$. Nếu biết sẵn $\\mu$, chia $\\sum_i(X_i-\\mu)^2$ cho $n$ cũng không chệch."
+        },
+        {
+          "kind": "entry",
+          "text": "Khi quan sát phụ thuộc",
+          "number": 37
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle \\operatorname{Var}(\\overline X)=\\frac{\\sum_i\\operatorname{Var}(X_i)+2\\sum_{i<j}\\operatorname{Cov}(X_i,X_j)}{n^2}.$"
+        },
+        {
+          "kind": "why",
+          "text": "Khai triển bình phương tổng các sai lệch. Mỗi cặp chỉ số khác nhau xuất hiện hai lần. Nếu mọi $X_i$ là bản sao y hệt của $X_1$, tổng tử bằng $n^2\\sigma^2$, do đó phương sai vẫn là $\\sigma^2$."
+        },
+        {
+          "kind": "tip",
+          "text": "Hai lưu ý. Thường dùng $s/\\sqrt n$ để ước lượng sai số chuẩn. Việc $S^2$ không chệch cho $\\sigma^2$ không kéo theo $S$ không chệch cho $\\sigma$, vì căn bậc hai là hàm phi tuyến."
+        }
+      ]
+    },
+    {
+      "section": "VI · LẤY MẪU",
+      "title": "Trung bình ổn định và dao động ra sao?",
+      "lead": "Luật số lớn nói về khoảng cách tới tâm. Định lý giới hạn trung tâm mô tả hình dạng của phần dao động sau khi phóng đại đúng mức.",
+      "body": [
+        {
+          "kind": "entry",
+          "text": "Bất đẳng thức Markov và Chebyshev",
+          "number": 38
+        },
+        {
+          "kind": "p",
+          "text": "Với $Y\\ge0$ có kỳ vọng hữu hạn, $X$ có phương sai hữu hạn và $a>0$,"
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle P(Y\\ge a)\\le\\frac{\\mathbb E Y}{a},\\qquad P(|X-\\mu|\\ge a)\\le\\frac{\\sigma^2}{a^2}.$"
+        },
+        {
+          "kind": "why",
+          "text": "Vì $Y\\ge a\\mathbf 1_{\\{Y\\ge a\\}}$, lấy kỳ vọng rồi chia cho $a$ được Markov. Áp dụng cho $Y=(X-\\mu)^2$ với ngưỡng $a^2$ được Chebyshev."
+        },
+        {
+          "kind": "ex",
+          "text": "Với $\\sigma>0$, xác suất lệch tâm ít nhất $3\\sigma$ không quá $1/9$. Đây là cận trên áp dụng cả khi chưa biết dạng phân phối."
+        },
+        {
+          "kind": "entry",
+          "text": "Luật yếu số lớn trong trường hợp phương sai hữu hạn",
+          "number": 39
+        },
+        {
+          "kind": "p",
+          "text": "Với mẫu iid, $\\mathbb E X_i=\\mu$, $\\operatorname{Var}(X_i)=\\sigma^2<\\infty$, mọi $\\varepsilon>0$ cố định,"
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle P(|\\overline X-\\mu|\\ge\\varepsilon)\\le\\frac{\\sigma^2}{n\\varepsilon^2}\\longrightarrow0 .$"
+        },
+        {
+          "kind": "why",
+          "text": "Áp dụng Chebyshev cho $\\overline X$ có phương sai $\\sigma^2/n$. Vế phải tiến về 0. Đây là hội tụ theo xác suất."
+        },
+        {
+          "kind": "ex",
+          "text": "Với tỷ lệ ngửa của 1 000 lượt tung độc lập đồng xu đều, xác suất lệch $0{,}5$ ít nhất $0{,}1$ không quá $0{,}25/(1\\,000\\cdot0{,}1^2)=0{,}025$."
+        },
+        {
+          "kind": "entry",
+          "text": "Định lý giới hạn trung tâm cho mẫu iid",
+          "number": 40
+        },
+        {
+          "kind": "p",
+          "text": "Thêm điều kiện $\\sigma>0$. Khi $n\\to\\infty$,"
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle Z_n=\\frac{\\sqrt n(\\overline X-\\mu)}{\\sigma}\\Rightarrow\\mathcal N(0,1).$"
+        },
+        {
+          "kind": "why",
+          "text": "Dùng định lý liên tục Lévy cho hàm đặc trưng. Đặt $Y=(X_1-\\mu)/\\sigma$, $\\varphi(t)=\\mathbb E e^{itY}$, $i^2=-1$. Vì $\\mathbb E Y^2=1$, có thể lấy đạo hàm hai lần dưới dấu kỳ vọng nhờ định lý hội tụ bị chặn với hàm trội khả tích. Ta có $\\varphi(0)=1,\\ \\varphi'(0)=0,\\ \\varphi''(0)=-1$. Taylor và độc lập cho"
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle \\mathbb E e^{it Z_n}=\\varphi(t/\\sqrt n)^n =\\left(1-\\frac{t^2}{2n}+o(1/n)\\right)^n\\to e^{-t^2/2}.$"
+        },
+        {
+          "kind": "p",
+          "text": "Đây là hàm đặc trưng chuẩn tắc. Thật vậy, tích phân từng phần với $\\phi'=-x\\phi$ cho hàm đặc trưng chuẩn $\\psi'(t)=-t\\psi(t),\\ \\psi(0)=1$. Áp dụng Lévy cho kết luận."
+        },
+        {
+          "kind": "tip",
+          "text": "Chẳng hạn với $\\sigma=10,\\ n=100$, sai số chuẩn bằng 1. Nếu xấp xỉ chuẩn tốt, khoảng $\\mu\\pm1{,}96$ chứa trung bình mẫu với xác suất gần 95%. Không có ngưỡng $n$ chung cho mọi tổng thể."
+        }
+      ]
+    },
+    {
+      "section": "VII · HAI BIẾN",
+      "title": "Tương quan và đường hồi quy",
+      "lead": "Cho $n\\ge2$ cặp $(x_i,y_i)$ trên hệ trục $Oxy$. Đặt $u_i=x_i-\\bar x,\\ v_i=y_i-\\bar y$ và $S_{xx}=\\sum u_i^2,\\ S_{yy}=\\sum v_i^2,\\ S_{xy}=\\sum u_iv_i$.",
+      "body": [
+        {
+          "kind": "entry",
+          "text": "Hiệp phương sai mẫu và hệ số Pearson",
+          "number": 41
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle s_{xy}=\\frac{S_{xy}}{n-1},\\qquad r=\\frac{s_{xy}}{s_xs_y}=\\frac{S_{xy}}{\\sqrt{S_{xx}S_{yy}}},\\quad S_{xx}S_{yy}>0 .$"
+        },
+        {
+          "kind": "why",
+          "text": "Với các cặp iid có mômen bậc hai hữu hạn, áp dụng kết quả trang 14 cho $X+Y,X,Y$ rồi lấy hiệu và chia 2 chứng minh $s_{xy}$ không chệch cho $\\operatorname{Cov}(X,Y)$. Khi chia cho hai độ lệch chuẩn, hệ số $n-1$ triệt tiêu. Bất đẳng thức $S_{xy}^2\\le S_{xx}S_{yy}$ theo Cauchy–Schwarz cho $-1\\le r\\le1$."
+        },
+        {
+          "kind": "ex",
+          "text": "Với ba điểm $(-1,1),(0,0),(1,1)$, các tích sai lệch triệt tiêu cho $r=0$, dù $y=x^2$ chính xác. Nếu một cột hằng, $r$ không xác định."
+        },
+        {
+          "kind": "entry",
+          "text": "Bình phương tối thiểu có hệ số chặn",
+          "number": 42
+        },
+        {
+          "kind": "p",
+          "text": "Với $S_{xx}>0$, tìm đường $\\hat y=b_0+b_1x$ làm nhỏ nhất $\\sum_i(y_i-b_0-b_1x_i)^2$."
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle b_1=\\frac{S_{xy}}{S_{xx}},\\qquad b_0=\\bar y-b_1\\bar x.$"
+        },
+        {
+          "kind": "why",
+          "text": "Cố định $b_1$, tâm tốt nhất cho các $y_i-b_1x_i$ là trung bình của chúng. Thay $b_0$ vào, tổng bình phương còn $S_{yy}-2b_1S_{xy}+b_1^2S_{xx}$. Hoàn thành bình phương cho cực tiểu tại $b_1=S_{xy}/S_{xx}$."
+        },
+        {
+          "kind": "ex",
+          "text": "Với $(1,2),(2,3),(3,7)$, ta có $\\bar x=2,\\bar y=4,\\ S_{xx}=2,\\ S_{xy}=5$. Đường khớp là $\\hat y=-1+2{,}5x$. Khi $x$ tăng một đơn vị, dự đoán tăng $2{,}5$ đơn vị."
+        },
+        {
+          "kind": "entry",
+          "text": "Tỷ lệ biến thiên được giải thích",
+          "number": 43
+        },
+        {
+          "kind": "p",
+          "text": "Khi $S_{yy}>0$, đặt $R^2=1-\\sum_i(y_i-\\hat y_i)^2/S_{yy}$."
+        },
+        {
+          "kind": "why",
+          "text": "Thay hệ số tối ưu vào biểu thức bậc hai, phần dư bằng $S_{yy}-S_{xy}^2/S_{xx}$. Suy ra $R^2=S_{xy}^2/(S_{xx}S_{yy})=r^2$ trong hồi quy đơn có hệ số chặn."
+        },
+        {
+          "kind": "ex",
+          "text": "Ba điểm trên có $S_{yy}=14$, nên $R^2=25/28\\approx0{,}893$."
+        },
+        {
+          "kind": "tip",
+          "text": "Giới hạn. $r$ đo liên hệ tuyến tính. $R^2$ ở đây mô tả độ khớp trên mẫu. Cả hai đều chưa chứng minh quan hệ nhân quả hay khả năng dự báo trên dữ liệu mới."
+        }
+      ]
+    },
+    {
+      "section": "VIII · SUY LUẬN",
+      "title": "Ba phân phối dùng trong kiểm định",
+      "lead": "Giả sử $Z,Z_1,\\ldots,Z_m$ độc lập, chuẩn tắc. Bậc tự do là số tọa độ độc lập đóng góp vào một tổng bình phương sau khi đã xử lý các ràng buộc.",
+      "body": [
+        {
+          "kind": "entry",
+          "text": "Chi bình phương và phép đổi trục",
+          "number": 44
+        },
+        {
+          "kind": "defn",
+          "text": "$U=\\sum_{j=1}^m Z_j^2\\sim\\chi^2_m$, nên $\\mathbb E U=m$ vì mỗi $\\mathbb E Z_j^2=1$."
+        },
+        {
+          "kind": "p",
+          "text": "Với $Z$ chuẩn tắc, tích phân từng phần dùng $\\phi'(z)=-z\\phi(z)$ cho $\\mathbb E Z^4=3\\mathbb E Z^2=3$. Do đó $\\operatorname{Var}(Z^2)=3-1=2$ và $\\operatorname{Var}(U)=2m$ do độc lập."
+        },
+        {
+          "kind": "idea",
+          "text": "Mật độ chung của vectơ chuẩn tắc là $(2\\pi)^{-m/2}\\exp(-\\|z\\|^2/2)$. Đổi sang hệ trục trực chuẩn giữ nguyên độ dài và trị tuyệt đối của định thức bằng 1. Mật độ mới vẫn tách thành tích $m$ mật độ chuẩn tắc. Vì vậy tổng bình phương trên các nhóm trục rời nhau độc lập."
+        },
+        {
+          "kind": "ex",
+          "text": "Với hai tọa độ, $U_1=(Z_1+Z_2)/\\sqrt2,\\ U_2=(Z_1-Z_2)/\\sqrt2$ độc lập chuẩn tắc. Trục thứ nhất đo mức chung, trục thứ hai đo chênh lệch."
+        },
+        {
+          "kind": "entry",
+          "text": "Từ mẫu chuẩn đến phân phối Student",
+          "number": 45
+        },
+        {
+          "kind": "p",
+          "text": "Cho $n\\ge2$ quan sát iid chuẩn $\\mathcal N(\\mu,\\sigma^2)$, $\\sigma>0$."
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle Z_*=\\frac{\\sqrt n(\\overline X-\\mu)}{\\sigma}\\sim\\mathcal N(0,1),\\qquad U=\\frac{(n-1)S^2}{\\sigma^2}\\sim\\chi^2_{n-1},\\qquad T=\\frac{\\overline X-\\mu}{S/\\sqrt n}\\sim t_{n-1}.$"
+        },
+        {
+          "kind": "why",
+          "text": "Chuẩn hóa từng quan sát. Chọn trục đầu là $(1,\\ldots,1)/\\sqrt n$, tọa độ tương ứng chính là $Z_*$. Theo đẳng thức trang 14, tổng bình phương còn lại bằng $U$. Từ phép đổi trục, $Z_*,U$ độc lập. Theo định nghĩa Student, $Z_*/\\sqrt{U/(n-1)}$ có luật $t_{n-1}$. Rút gọn cho $T$."
+        },
+        {
+          "kind": "ex",
+          "text": "Nếu $n=10,\\bar x=12,\\mu=10,s=4$, thì $t_{\\rm obs}=2\\sqrt{10}/4\\approx1{,}58$ với 9 bậc tự do."
+        },
+        {
+          "kind": "entry",
+          "text": "Phân phối F",
+          "number": 46
+        },
+        {
+          "kind": "defn",
+          "text": "Với $U\\sim\\chi^2_a,\\ V\\sim\\chi^2_b$ độc lập, $a,b>0$, ta có"
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle \\frac{U/a}{V/b}\\sim F_{a,b}.$"
+        },
+        {
+          "kind": "p",
+          "text": "Chia mỗi tổng cho bậc tự do để cả hai có kỳ vọng 1. Tỷ số vẫn ngẫu nhiên. Bình phương $Z/\\sqrt{V/b}$ với $Z$ độc lập chuẩn tắc cho ngay $t_b^2\\sim F_{1,b}$ vì $Z^2\\sim\\chi^2_1$."
+        },
+        {
+          "kind": "tip",
+          "text": "Ở trang 21, hai nhóm trục sẽ đo chênh lệch giữa các trung bình và dao động nội bộ. Tách trục giải thích đồng thời cả bậc tự do và tính độc lập."
+        }
+      ]
+    },
+    {
+      "section": "VIII · SUY LUẬN",
+      "title": "Khoảng tin cậy đến từ đâu?",
+      "lead": "Chọn $0<\\alpha<1$. Ký hiệu $z_q$ và $t_{\\nu,q}$ là các phân vị mức $q$ của chuẩn tắc và Student. Chẳng hạn $\\Phi(z_{0{,}975})=0{,}975$.",
+      "body": [
+        {
+          "kind": "entry",
+          "text": "Trung bình khi biết độ lệch chuẩn tổng thể",
+          "number": 47
+        },
+        {
+          "kind": "p",
+          "text": "Với mẫu iid chuẩn và $\\sigma>0$ đã biết, đặt $c=z_{1-\\alpha/2}$."
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle I=\\left[\\overline X-c\\frac{\\sigma}{\\sqrt n},\\ \\overline X+c\\frac{\\sigma}{\\sqrt n}\\right].$"
+        },
+        {
+          "kind": "why",
+          "text": "Đối xứng và định nghĩa phân vị cho $P(-c\\le Z_*\\le c)=1-\\alpha$. Thay $Z_*=(\\overline X-\\mu)/(\\sigma/\\sqrt n)$, nhân với sai số chuẩn dương rồi cô lập $\\mu$ cho $P(\\mu\\in I)=1-\\alpha$."
+        },
+        {
+          "kind": "ex",
+          "text": "Với $\\bar x=52,\\sigma=10,n=100$, khoảng $95\\%$ xấp xỉ $52\\pm1{,}96$, tức $[50{,}04\\,;\\,53{,}96]$. Với mẫu ngoài mô hình chuẩn, dùng giới hạn trung tâm chỉ cho xấp xỉ khi phù hợp."
+        },
+        {
+          "kind": "entry",
+          "text": "Trung bình khi chưa biết phương sai",
+          "number": 48
+        },
+        {
+          "kind": "p",
+          "text": "Với mẫu iid chuẩn, $n\\ge2,\\ \\sigma>0$, khoảng hai phía có dạng"
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle \\overline X\\ \\pm\\ t_{n-1,1-\\alpha/2}\\frac{S}{\\sqrt n}.$"
+        },
+        {
+          "kind": "why",
+          "text": "Dùng $T$ ở trang 17 thay $Z_*$. Ta có $P(-c\\le T\\le c)=1-\\alpha$ với phân vị Student tương ứng. Cô lập $\\mu$ như trên vì $S>0$ gần như chắc chắn trong mô hình này."
+        },
+        {
+          "kind": "ex",
+          "text": "Nếu $\\bar x=52,s=10,n=25$, phân vị $t_{24,0{,}975}\\approx2{,}064$. Khoảng $95\\%$ là $52\\pm4{,}128$, xấp xỉ $[47{,}87\\,;\\,56{,}13]$."
+        },
+        {
+          "kind": "entry",
+          "text": "Tỷ lệ và khoảng Wilson",
+          "number": 49
+        },
+        {
+          "kind": "p",
+          "text": "Với mẫu Bernoulli iid và $0<p<1$, đặt $c=z_{1-\\alpha/2}$. Đảo bất đẳng thức xấp xỉ chuẩn cho tỷ lệ cho khoảng"
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle \\frac{\\hat p+c^2/(2n)\\ \\pm\\ c\\sqrt{\\hat p(1-\\hat p)/n+c^2/(4n^2)}}{1+c^2/n}.$"
+        },
+        {
+          "kind": "why",
+          "text": "Khởi đầu với $|\\hat p-p|\\le c\\sqrt{p(1-p)/n}$. Bình phương hai vế không âm, chuyển vế được $(n+c^2)p^2-(2n\\hat p+c^2)p+n\\hat p^2\\le0$. Giải bất phương trình bậc hai cho hai đầu mút."
+        },
+        {
+          "kind": "ex",
+          "text": "$8/10$ thành công cho khoảng Wilson $95\\%$ xấp xỉ $[0{,}490\\,;\\,0{,}943]$. Độ bao phủ thực tế có thể khác mức danh nghĩa vì số thành công rời rạc."
+        },
+        {
+          "kind": "tip",
+          "text": "Cách đọc. Với quy trình chính xác 95%, qua nhiều lần lấy mẫu theo mô hình, khoảng 95% các khoảng sẽ chứa tham số cố định. Sau khi đo, hai đầu khoảng đã cố định."
+        }
+      ]
+    },
+    {
+      "section": "VIII · SUY LUẬN",
+      "title": "Kiểm định giả thuyết",
+      "lead": "Chọn giả thuyết gốc $H_0$, đối thuyết $H_1$, hướng kiểm định và mức ý nghĩa trước khi nhìn kết quả. Phân phối dưới $H_0$ cho biết điều gì được coi là cực đoan.",
+      "body": [
+        {
+          "kind": "entry",
+          "text": "Giá trị p và quy tắc ra quyết định",
+          "number": 50
+        },
+        {
+          "kind": "p",
+          "text": "Với thống kê lớn là bất lợi cho $H_0$, đặt $p=P_{H_0}(T\\ge t_{\\rm obs})$. Nếu kiểm định hai phía với phân phối đối xứng quanh 0, thống kê liên tục, hàm tích lũy $F_0$,"
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle p=P_{H_0}(|T|\\ge |t_{\\rm obs}|)=2[1-F_0(|t_{\\rm obs}|)].$"
+        },
+        {
+          "kind": "why",
+          "text": "Hai đuôi có cùng diện tích nhờ đối xứng. Ở kiểm định một phía với $F_0$ liên tục tăng nghiêm ngặt trên miền giá trị, $p\\le\\alpha$ tương đương $T\\ge F_0^{-1}(1-\\alpha)$, xác suất đúng $\\alpha$ dưới $H_0$. Hai phía chia ngưỡng cho hai đuôi."
+        },
+        {
+          "kind": "ex",
+          "text": "Với thống kê chuẩn tắc và $z_{\\rm obs}=2$, hai phía cho $p\\approx0{,}0455$, đuôi phải cho $p\\approx0{,}0228$. Giá trị p không cho xác suất $H_0$ đúng."
+        },
+        {
+          "kind": "entry",
+          "text": "Hai loại sai lầm và lực kiểm định",
+          "number": 51
+        },
+        {
+          "kind": "formula",
+          "text": "Gọi $D$ là biến cố bác bỏ $H_0$. Khi đó $\\alpha_* = P_{H_0}(D)$ là xác suất sai lầm loại I. Với $\\theta\\in H_1$, $\\beta(\\theta)=P_\\theta(D^c)$ và lực kiểm định bằng $1-\\beta(\\theta)$."
+        },
+        {
+          "kind": "defn",
+          "text": "Loại I là bác bỏ khi $H_0$ đúng. Loại II là không bác bỏ khi một giá trị trong $H_1$ đúng. Tại giá trị đó, hai quyết định bù nhau nên lực bằng $1-\\beta$. Với giả thuyết gốc gồm nhiều giá trị, mức kiểm định khống chế xác suất loại I cho mọi giá trị ấy."
+        },
+        {
+          "kind": "ex",
+          "text": "Nếu ở một mức chênh lệch cụ thể, kiểm định bỏ sót $20\\%$ số lần thì lực tại đó là $80\\%$."
+        },
+        {
+          "kind": "entry",
+          "text": "Kiểm định trung bình và mẫu ghép cặp",
+          "number": 52
+        },
+        {
+          "kind": "p",
+          "text": "Với mẫu chuẩn iid như trang 17, kiểm định $H_0:\\mu=\\mu_0$ dùng"
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle t=\\frac{\\bar x-\\mu_0}{s/\\sqrt n},\\quad s>0 .$"
+        },
+        {
+          "kind": "why",
+          "text": "Thay $\\mu=\\mu_0$ trong phân phối Student. Với dữ liệu trước và sau trên cùng đối tượng, dùng $D_i=Y_i-X_i$ và kiểm định trung bình của dãy hiệu nếu các hiệu iid chuẩn. Phương sai của hiệu có số hạng $-2\\operatorname{Cov}(X_i,Y_i)$."
+        },
+        {
+          "kind": "ex",
+          "text": "Với 9 cặp, hiệu trung bình là 2, độ lệch chuẩn hiệu là 3, kiểm định hiệu trung bình bằng 0 cho $t=2$ với 8 bậc tự do."
+        },
+        {
+          "kind": "tip",
+          "text": "Không bác bỏ có thể do dữ liệu thiếu chính xác. Muốn kết luận hai phương pháp tương đương, cần xác định trước biên tương đương và dùng kiểm định phù hợp."
+        }
+      ]
+    },
+    {
+      "section": "IX · ANOVA MỘT YẾU TỐ",
+      "title": "Từ tổng bình phương đến bậc tự do",
+      "lead": "Có $k\\ge2$ nhóm không rỗng, nhóm $i$ có $n_i$ quan sát $x_{ij}$. Đặt $N=\\sum_i n_i>k$. Mục tiêu là kiểm tra $H_0:\\mu_1=\\cdots=\\mu_k$.",
+      "body": [
+        {
+          "kind": "entry",
+          "text": "Ba tổng bình phương",
+          "number": 53
+        },
+        {
+          "kind": "p",
+          "text": "Trung bình nhóm là $\\bar x_i=\\sum_j x_{ij}/n_i$. Trung bình chung là $\\bar x=\\sum_i n_i\\bar x_i/N$ vì mỗi nhóm đóng góp tổng $n_i\\bar x_i$. Đặt"
+        },
+        {
+          "kind": "formula",
+          "text": "$SST$ đo biến thiên toàn bộ, $SSG$ đo phần giữa các nhóm, $SSE$ đo phần trong nhóm. $\\displaystyle \\underbrace{\\sum_{i,j}(x_{ij}-\\bar x)^2}_{SST} =\\underbrace{\\sum_i n_i(\\bar x_i-\\bar x)^2}_{SSG} +\\underbrace{\\sum_{i,j}(x_{ij}-\\bar x_i)^2}_{SSE}.$"
+        },
+        {
+          "kind": "why",
+          "text": "Áp dụng đẳng thức trang 9 cho từng nhóm với $c=\\bar x$. Mỗi tích chéo chứa $\\sum_j(x_{ij}-\\bar x_i)=0$. Độ lệch $\\bar x_i-\\bar x$ xuất hiện $n_i$ lần, giải thích trọng số $n_i$. Sau đó cộng các nhóm. Chưa cần giả định chuẩn."
+        },
+        {
+          "kind": "ex",
+          "text": "Nếu trung bình nhóm là 4, trung bình chung là 7, quan sát 6 có độ lệch $6-7=(6-4)+(4-7)=2-3$. Bình phương không tách riêng ở từng điểm. Tích chéo chỉ biến mất sau khi cộng."
+        },
+        {
+          "kind": "entry",
+          "text": "Vì sao có $k-1$ và $N-k$?",
+          "number": 54
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle df_G=k-1,\\quad df_E=\\sum_i(n_i-1)=N-k,\\quad df_T=N-1.$"
+        },
+        {
+          "kind": "why",
+          "text": "Giữa nhóm có $k$ sai lệch bị ràng buộc bởi $\\sum_i n_i(\\bar x_i-\\bar x)=0$. Trong mỗi nhóm, biết $n_i-1$ sai lệch thì sai lệch cuối cùng đã xác định. Trên toàn mẫu có một ràng buộc về tổng. Do đó $df_T=df_G+df_E$."
+        },
+        {
+          "kind": "entry",
+          "text": "Hai bình phương trung bình",
+          "number": 55
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle MSG=\\frac{SSG}{k-1},\\quad MSE=\\frac{SSE}{N-k},\\quad F=\\frac{MSG}{MSE}\\quad(MSE>0).$"
+        },
+        {
+          "kind": "why",
+          "text": "Giả sử độc lập, kỳ vọng $\\mu_i$ trong mỗi nhóm và phương sai chung $\\sigma^2$. Từ trang 14, $\\mathbb E SSE=(N-k)\\sigma^2$. Đặt $\\mu_*=\\sum n_i\\mu_i/N$. Tách $SSG=\\sum n_i(\\overline X_i-\\mu_*)^2-N(\\overline X-\\mu_*)^2$. Lấy kỳ vọng, dùng $\\operatorname{Var}(\\overline X_i)=\\sigma^2/n_i,\\ \\operatorname{Var}(\\overline X)=\\sigma^2/N$, được"
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle \\mathbb E MSG=\\sigma^2+\\frac{\\sum_i n_i(\\mu_i-\\mu_*)^2}{k-1},\\qquad \\mathbb E MSE=\\sigma^2.$"
+        },
+        {
+          "kind": "tip",
+          "text": "Khi $H_0$ đúng, cả hai ước lượng cùng phương sai. Điều này không cho phép chia hai kỳ vọng để kết luận $\\mathbb E F=1$. Khi trung bình khác nhau, tử số có thêm phần chênh lệch."
+        }
+      ]
+    },
+    {
+      "section": "IX · ANOVA MỘT YẾU TỐ",
+      "title": "Kiểm định F qua ba nhóm",
+      "lead": "Giữ bộ dữ liệu ba nhóm trong Bàn Toán. Để đọc giá trị p, giả sử các sai số độc lập, chuẩn, trung bình 0 và có cùng phương sai dương.",
+      "body": [
+        {
+          "kind": "table",
+          "rows": [
+            [
+              "Nhóm",
+              "Dữ liệu",
+              "Trung bình",
+              "Đóng góp $SSG$",
+              "Đóng góp $SSE$"
+            ],
+            [
+              "A",
+              "$2,4,6,4$",
+              "4",
+              "36",
+              "8"
+            ],
+            [
+              "B",
+              "$5,7,9,7$",
+              "7",
+              "0",
+              "8"
+            ],
+            [
+              "C",
+              "$8,10,12,10$",
+              "10",
+              "36",
+              "8"
+            ],
+            [
+              "Chung",
+              "12 quan sát",
+              "7",
+              "72",
+              "24"
+            ]
+          ]
+        },
+        {
+          "kind": "entry",
+          "text": "Vì sao $F$ có phân phối tham chiếu này?",
+          "number": 56
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle H_0\\ \\Longrightarrow\\quad SSG/\\sigma^2\\sim\\chi^2_{k-1},\\qquad SSE/\\sigma^2\\sim\\chi^2_{N-k},\\qquad F\\sim F_{k-1,N-k}.$"
+        },
+        {
+          "kind": "why",
+          "text": "Chuẩn hóa $N$ quan sát bằng trung bình chung của tổng thể dưới $H_0$ và $\\sigma$. Trong từng nhóm, đổi trục như trang 17. Các trục nội bộ cho $SSE/\\sigma^2$. Còn $k$ tọa độ $z_i=\\sqrt{n_i}(\\overline X_i-\\mu)/\\sigma$. Chiếu lên trục đơn vị có thành phần $\\sqrt{n_i/N}$ cho $\\sqrt N(\\overline X-\\mu)/\\sigma$. Trừ bình phương tọa độ này khỏi $\\sum_i z_i^2$ còn $SSG/\\sigma^2$. Hai khối trục rời nhau nên độc lập. Chia từng tổng cho bậc tự do rồi lấy tỷ số, $\\sigma^2$ triệt tiêu."
+        },
+        {
+          "kind": "entry",
+          "text": "Tính F, giá trị p và cỡ hiệu ứng",
+          "number": 57
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle SST=96,\\quad MSG=72/2=36,\\quad MSE=24/9=8/3,\\quad F=13{,}5.$"
+        },
+        {
+          "kind": "p",
+          "text": "Với $F_{2,b}$, viết $U\\sim\\chi^2_2,\\ V\\sim\\chi^2_b$ độc lập. Đổi sang tọa độ cực như trang 13 cho $P(U\\ge u)=e^{-u/2}$ với $u\\ge0$. Với $f\\ge0$ và $b$ nguyên dương, lấy kỳ vọng theo $V$ cho"
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle P(F_{2,b}\\ge f)=\\mathbb E e^{-fV/b}=(1+2f/b)^{-b/2},\\quad f\\ge0 .$"
+        },
+        {
+          "kind": "p",
+          "text": "Thật vậy, mỗi bình phương chuẩn tắc trong $V$ đóng góp $\\mathbb E e^{-tZ^2}=(1+2t)^{-1/2}$ theo tích phân Gauss. Do đó $p=4^{-9/2}=1/512\\approx0{,}001953$. Bác bỏ $H_0$ ở mức $5\\%$. Có bằng chứng ít nhất một cặp trung bình khác nhau. Để xác định cặp, cần so sánh có hiệu chỉnh, chẳng hạn Tukey."
+        },
+        {
+          "kind": "p",
+          "text": "Tỷ phần biến thiên giữa nhóm trong mẫu là $\\eta^2=SSG/SST=72/96=0{,}75$. Khi $SST>0$, nó nằm trong $[0,1]$ do $SST=SSG+SSE$. Đây là mô tả mẫu, chưa cho thấy nhân quả."
+        },
+        {
+          "kind": "idea",
+          "text": "Độc lập quyết định lượng thông tin. Nếu sao chép từng dòng, số học sinh vẫn là 12. Phép tính sai khi coi 24 dòng là độc lập sẽ tăng bậc tự do trong nhóm từ 9 lên 21 và đẩy $F$ từ $13{,}5$ lên $31{,}5$. Dữ liệu lặp không tạo thêm bằng chứng."
+        },
+        {
+          "kind": "idea",
+          "text": "Tính chuẩn áp dụng cho sai số trong từng nhóm. Khi chuẩn hóa rồi đổi sang các trục vuông góc, ta vẫn có các tọa độ chuẩn độc lập. Đây là bước cho phép dùng phân phối F chính xác trong mô hình cổ điển. Dữ liệu gộp có thể có nhiều đỉnh."
+        },
+        {
+          "kind": "idea",
+          "text": "Phương sai chung là thừa số triệt tiêu trong tỷ số. Nếu nhóm ít người lại biến động mạnh, trung bình của nhóm đó dễ lệch xa do ngẫu nhiên, trong khi các nhóm đông người chi phối phương sai gộp. Cỡ mẫu bằng nhau có thể giảm ảnh hưởng này nhưng không bảo đảm phân phối F chính xác."
+        },
+        {
+          "kind": "tip",
+          "text": "Nếu phương sai khác nhau, cân nhắc ANOVA Welch. Nếu cùng người được đo nhiều lần, phải mô hình hóa sự phụ thuộc. Bảng số riêng lẻ không xác nhận được thiết kế lấy mẫu."
+        }
+      ]
+    },
+    {
+      "section": "X · ƯỚC LƯỢNG",
+      "title": "Từ dữ liệu đến dự đoán",
+      "lead": "Một tỷ lệ quan sát được có thể xuất hiện từ bài toán tối ưu. Cùng phép tính ấy giải thích vì sao dự đoán sai với độ tự tin cao bị phạt mạnh.",
+      "body": [
+        {
+          "kind": "entry",
+          "text": "Hàm hợp lý và ước lượng hợp lý cực đại",
+          "number": 58
+        },
+        {
+          "kind": "p",
+          "text": "Cho $y_1,\\ldots,y_n$ là kết quả Bernoulli độc lập, cùng xác suất $p$, $n\\ge1$, $k=\\sum_i y_i$. Giữ dữ liệu cố định và thay đổi tham số $p$."
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle L(p)=p^k(1-p)^{n-k},\\qquad \\ell(p)=\\ln L(p)=k\\ln p+(n-k)\\ln(1-p).$"
+        },
+        {
+          "kind": "why",
+          "text": "Nhân xác suất các quan sát cho $L$. Nếu chỉ quan sát tổng $k$, có thêm hệ số $\\binom nk$ không phụ thuộc $p$. Logarit tăng nghiêm ngặt nên không đổi điểm cực đại. Với $0<k<n$ và $0<p<1$,"
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle \\ell'(p)=\\frac{k-np}{p(1-p)} .$"
+        },
+        {
+          "kind": "p",
+          "text": "Đạo hàm đổi từ dương sang âm tại $\\hat p=k/n$. Với $k=0$ hoặc $n$, xét trực tiếp $L$ trên $[0,1]$ cho cực đại ở 0 hoặc 1."
+        },
+        {
+          "kind": "ex",
+          "text": "Quan sát 8 thành công trên 10 lượt cho $\\hat p=0{,}8$. Đây là ước lượng điểm, còn trang 18 mô tả độ bất định quanh tỷ lệ."
+        },
+        {
+          "kind": "entry",
+          "text": "Entropy chéo nhị phân",
+          "number": 59
+        },
+        {
+          "kind": "p",
+          "text": "Cho mô hình dự đoán xác suất $q_i\\in(0,1)$ của kết quả 1. Khi các nhãn độc lập có điều kiện theo đầu vào và tham số, mất mát trung bình là"
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle \\mathcal L=-\\frac1n\\sum_i[y_i\\ln q_i+(1-y_i)\\ln(1-q_i)] .$"
+        },
+        {
+          "kind": "why",
+          "text": "Xác suất của nhãn quan sát là $q_i^{y_i}(1-q_i)^{1-y_i}$. Nhân các xác suất rồi lấy âm logarit và chia cho $n$. Do đó giảm mất mát tương đương tăng hợp lý."
+        },
+        {
+          "kind": "ex",
+          "text": "Nếu $y=1$, dự đoán $0{,}9$ chịu mất mát $-\\ln0{,}9\\approx0{,}105$. Dự đoán $0{,}01$ chịu mất mát $-\\ln0{,}01\\approx4{,}605$."
+        },
+        {
+          "kind": "entry",
+          "text": "Phân loại theo Bayes",
+          "number": 60
+        },
+        {
+          "kind": "p",
+          "text": "Với nhãn hữu hạn $c$, quan sát rời rạc $x$ có xác suất dương, chọn"
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle \\hat c\\in\\arg\\max_c P(c\\mid x)=\\arg\\max_c P(x\\mid c)P(c)$"
+        },
+        {
+          "kind": "p",
+          "text": "trên các lớp có xác suất dương. Mẫu số $P(x)$ chung nên bỏ được. Khi mọi lỗi có giá như nhau, chọn lớp có xác suất hậu nghiệm lớn nhất làm nhỏ nhất xác suất sai $1-P(c\\mid x)$."
+        },
+        {
+          "kind": "tip",
+          "text": "Trong ví dụ dây chuyền trang 5, nếu chỉ biết sản phẩm bị lỗi thì hai nguồn đồng hạng. Muốn chọn tốt hơn cần thêm thông tin."
+        }
+      ]
+    },
+    {
+      "section": "XI · SO SÁNH",
+      "title": "Hai trung bình độc lập",
+      "lead": "Giả sử hai mẫu chuẩn độc lập, mỗi mẫu có $n_i\\ge2$ quan sát iid và phương sai $\\sigma_i^2>0$. Cần kiểm định $H_0:\\mu_1-\\mu_2=\\Delta_0$.",
+      "body": [
+        {
+          "kind": "entry",
+          "text": "Sai số chuẩn của hiệu trung bình",
+          "number": 61
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle D=\\overline X_1-\\overline X_2,\\qquad \\mathbb E D=\\mu_1-\\mu_2,\\quad \\operatorname{Var}(D)=\\frac{\\sigma_1^2}{n_1}+\\frac{\\sigma_2^2}{n_2}.$"
+        },
+        {
+          "kind": "why",
+          "text": "Hệ số $-1$ khi bình phương cho $+1$. Do hai mẫu độc lập, số hạng hiệp phương sai bằng 0. Thế phương sai của từng trung bình từ trang 14."
+        },
+        {
+          "kind": "ex",
+          "text": "Nếu $\\sigma_1=3,n_1=9,\\sigma_2=4,n_2=16$, sai số chuẩn của hiệu là $\\sqrt{1+1}=\\sqrt2$."
+        },
+        {
+          "kind": "entry",
+          "text": "Kiểm định t gộp khi có cùng phương sai",
+          "number": 62
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle S_p^2=\\frac{(n_1-1)S_1^2+(n_2-1)S_2^2}{n_1+n_2-2},\\qquad T_p=\\frac{D-\\Delta_0}{S_p\\sqrt{1/n_1+1/n_2}}.$"
+        },
+        {
+          "kind": "why",
+          "text": "Nếu phương sai chung là $\\sigma^2$, mỗi tổng bình phương nội bộ chia cho $\\sigma^2$ có luật $\\chi^2_{n_i-1}$, độc lập với hai trung bình. Cộng các tổng được $\\chi^2_{n_1+n_2-2}$. Dưới $H_0$, tử chia cho sai số chuẩn thật là chuẩn tắc. Định nghĩa Student cho $T_p\\sim t_{n_1+n_2-2}$."
+        },
+        {
+          "kind": "ex",
+          "text": "Với hai nhóm A và B ở trang 21, $\\Delta_0=0$, ta có $s_p^2=16/6,\\ t_p=-3/\\sqrt{4/3}\\approx-2{,}598$ với 6 bậc tự do. Nếu chỉ xét hai nhóm này với chênh lệch giả định bằng 0, ANOVA cho $F=t_p^2=6{,}75$ vì $SSG=(\\bar x_1-\\bar x_2)^2/(1/n_1+1/n_2)$."
+        },
+        {
+          "kind": "entry",
+          "text": "Kiểm định Welch khi không gộp phương sai",
+          "number": 63
+        },
+        {
+          "kind": "p",
+          "text": "Đặt $a_i=s_i^2/n_i$. Với $a_1+a_2>0$, dùng thống kê và bậc tự do xấp xỉ"
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle t_W=\\frac{\\bar x_1-\\bar x_2-\\Delta_0}{\\sqrt{a_1+a_2}},\\qquad \\nu=\\frac{(a_1+a_2)^2}{a_1^2/(n_1-1)+a_2^2/(n_2-1)} .$"
+        },
+        {
+          "kind": "idea",
+          "text": "Đặt $b_i=\\sigma_i^2/n_i$. Tổng $S_1^2/n_1+S_2^2/n_2$ có kỳ vọng $B=b_1+b_2$ và phương sai $2\\sum_i b_i^2/(n_i-1)$ vì $\\operatorname{Var}(\\chi^2_d)=2d$. Khớp với phương sai $2B^2/\\nu$ của $B\\chi^2_\\nu/\\nu$, rồi thay $b_i$ bằng $a_i$. Đây là xấp xỉ theo hai mômen."
+        },
+        {
+          "kind": "tip",
+          "text": "Nếu $a_1=a_2=1,\\ n_1=9,\\ n_2=16$, công thức cho $\\nu=480/23\\approx20{,}87$. Với phép đo ghép cặp, hãy xét hiệu trong từng cặp như trang 19."
+        }
+      ]
+    },
+    {
+      "section": "XI · SO SÁNH",
+      "title": "Hai biến phân loại có độc lập không?",
+      "lead": "Một quan sát được xếp vào đúng một ô của bảng gồm $r$ hàng và $c$ cột. Các quan sát độc lập, cùng phân phối. Giả thuyết gốc là hai biến phân loại độc lập.",
+      "body": [
+        {
+          "kind": "entry",
+          "text": "Tần số kỳ vọng dưới giả thuyết độc lập",
+          "number": 64
+        },
+        {
+          "kind": "p",
+          "text": "Gọi $O_{ij}$ là số đếm quan sát, $R_i,C_j$ là tổng hàng và tổng cột, $n>0$ là tổng chung. Các tổng biên đều dương."
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle E_{ij}=n\\frac{R_i}{n}\\frac{C_j}{n}=\\frac{R_i C_j}{n}.$"
+        },
+        {
+          "kind": "why",
+          "text": "Nếu xác suất hàng là $p_i$, xác suất cột là $q_j$, độc lập cho xác suất ô $p_iq_j$. Tổng $n$ biến chỉ báo ô có kỳ vọng $np_iq_j$. Thay hai xác suất bằng tần suất biên được số đếm kỳ vọng ước tính."
+        },
+        {
+          "kind": "table",
+          "rows": [
+            [
+              "Ví dụ",
+              "Chọn A",
+              "Chọn B",
+              "Tổng"
+            ],
+            [
+              "Khu vực I",
+              "30",
+              "20",
+              "50"
+            ],
+            [
+              "Khu vực II",
+              "10",
+              "40",
+              "50"
+            ],
+            [
+              "Tổng",
+              "40",
+              "60",
+              "100"
+            ]
+          ]
+        },
+        {
+          "kind": "ex",
+          "text": "Mỗi hàng có số kỳ vọng $50\\cdot40/100=20$ và $50\\cdot60/100=30$."
+        },
+        {
+          "kind": "entry",
+          "text": "Thống kê Pearson và bậc tự do",
+          "number": 65
+        },
+        {
+          "kind": "formula",
+          "text": "$\\displaystyle X^2=\\sum_{i,j}\\frac{(O_{ij}-E_{ij})^2}{E_{ij}}, \\qquad df=(r-1)(c-1).$"
+        },
+        {
+          "kind": "idea",
+          "text": "Bình phương tránh triệt tiêu. Chia cho kỳ vọng khiến cùng sai lệch tuyệt đối có trọng lượng cao hơn ở ô hiếm. Khi đã cố định các tổng biên, chọn khối $(r-1)\\times(c-1)$ thì hàng và cột cuối được xác định bằng phép trừ."
+        },
+        {
+          "kind": "p",
+          "text": "Vì sao xấp xỉ chi bình phương? Với bảng kích thước cố định và mọi xác suất ô dương, đặt $a_i=\\sqrt{p_i}, b_j=\\sqrt{q_j}$. Theo giới hạn trung tâm đa biến, ma trận sai lệch $Z_{ij}=(O_{ij}-np_iq_j)/\\sqrt{np_iq_j}$ có giới hạn chuẩn với hiệp phương sai bằng phép chiếu vuông góc khỏi hướng $ab^\\top$, do các chỉ báo ô khác nhau loại trừ nhau. Khai triển tích hai tần suất biên đến bậc nhất cho ma trận phần dư chuẩn hóa $(I-aa^\\top)Z(I-bb^\\top)$ cộng phần tiến về 0 theo xác suất. Phép chiếu này giữ $(r-1)(c-1)$ tọa độ chuẩn tắc độc lập. Tổng bình phương do đó hội tụ về $\\chi^2_{df}$."
+        },
+        {
+          "kind": "ex",
+          "text": "$X^2=2(100/20+100/30)=50/3\\approx16{,}67$, với một bậc tự do. Lớn hơn mốc $3{,}841$ ở mức $5\\%$, nên có bằng chứng về liên hệ."
+        },
+        {
+          "kind": "tip",
+          "text": "Với bảng thưa, xấp xỉ có thể kém. Cân nhắc kiểm định chính xác Fisher cho bảng $2\\times2$ phù hợp. Bảng này cho biết mức liên hệ, chưa chỉ ra nguyên nhân."
+        }
+      ]
+    },
+    {
+      "section": "XII · TỰ KIỂM",
+      "title": "Năm câu hỏi để kiểm tra cách hiểu",
+      "lead": "Thử tự chọn công thức trước khi đọc lời giải. Mỗi câu thay đổi một chi tiết nhỏ có thể làm đổi mẫu số hoặc đổi cả mô hình.",
+      "body": [
+        {
+          "kind": "entry",
+          "text": "Biết một con ra 6, tại sao có hai đáp án?",
+          "number": 66
+        },
+        {
+          "kind": "p",
+          "text": "Nếu biết con thứ nhất ra 6, xác suất cả hai ra 6 là $1/6$. Nếu chỉ biết ít nhất một con ra 6, đáp án là $1/11$. Với hai xúc xắc đều độc lập, hai điều kiện giữ lại 6 và 11 cặp tương ứng. Nếu thông tin đến qua một người chọn cách tiết lộ, cần biết quy tắc tiết lộ."
+        },
+        {
+          "kind": "entry",
+          "text": "Độc lập từng cặp có đủ để nhân ba xác suất?",
+          "number": 67
+        },
+        {
+          "kind": "p",
+          "text": "Tung hai xu đều độc lập. Gọi $A,B$ là biến cố từng xu ngửa, $C$ là hai xu cùng mặt. Mỗi biến cố có xác suất $1/2$, mỗi giao đôi có xác suất $1/4$. Nhưng $P(A\\cap B\\cap C)=1/4\\ne1/8$. Đây là phản ví dụ cho suy luận từ độc lập đôi một sang độc lập đồng thời."
+        },
+        {
+          "kind": "entry",
+          "text": "Một mẫu, hai phương sai, nên giữ số nào?",
+          "number": 68
+        },
+        {
+          "kind": "p",
+          "text": "Với $2,4,4,6$, mô tả bốn số thì giữ $8/4=2$. Nếu đây là mẫu iid và cần ước lượng không chệch phương sai tổng thể thì giữ $8/3$. Khác biệt đến từ mục tiêu, không đến từ dữ liệu."
+        },
+        {
+          "kind": "entry",
+          "text": "Nếu nhân mọi quan sát ANOVA với 10 thì sao?",
+          "number": 69
+        },
+        {
+          "kind": "p",
+          "text": "Mỗi sai lệch nhân 10, cả $SSG$ và $SSE$ nhân 100. Bậc tự do không đổi. Khi $MSE>0$, tỷ số F, giá trị p và $\\eta^2$ đều giữ nguyên. Kết luận không phụ thuộc việc đo cùng đại lượng bằng cm hay mm."
+        },
+        {
+          "kind": "entry",
+          "text": "Nếu chỉ nhân đôi độ lệch trong mỗi nhóm?",
+          "number": 70
+        },
+        {
+          "kind": "p",
+          "text": "Thay $x_{ij}$ bằng $\\bar x_i+2(x_{ij}-\\bar x_i)$. Trung bình nhóm giữ nguyên, $SSG=72$, $SSE=4\\cdot24=96$. Vậy $F=13{,}5/4=3{,}375$, $p=(1+2F/9)^{-9/2}\\approx0{,}0806$. Ở mức $5\\%$, chưa đủ bằng chứng bác bỏ $H_0$. Cùng khoảng cách giữa các tâm vẫn có thể cho kết luận khác."
+        }
+      ]
+    }
+  ],
+  "refs": [
+    [
+      "https://www.statlect.com/asymptotic-theory/central-limit-theorem",
+      "StatLect · Định lý giới hạn trung tâm"
+    ],
+    [
+      "https://www.statlect.com/probability-distributions/normal-distribution-quadratic-forms",
+      "StatLect · Dạng toàn phương của biến chuẩn"
+    ],
+    [
+      "https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm",
+      "NIST · Khoảng Wilson"
+    ],
+    [
+      "https://www.itl.nist.gov/div898/handbook/eda/section3/eda353.htm",
+      "NIST · Kiểm định hai trung bình"
+    ],
+    [
+      "https://www.itl.nist.gov/div898/handbook/prc/section4/prc433.htm",
+      "NIST · Bảng ANOVA"
+    ],
+    [
+      "https://www.itl.nist.gov/div898/handbook/prc/section4/prc45.htm",
+      "NIST · Bảng chéo"
+    ]
+  ]
+}

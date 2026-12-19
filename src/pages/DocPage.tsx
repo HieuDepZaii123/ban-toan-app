@@ -1,8 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import "katex/dist/katex.min.css";
-import regularUrl from "../docs/fonts/Sans-Regular.ttf";
-import boldUrl from "../docs/fonts/Sans-Bold.ttf";
-import italicUrl from "../docs/fonts/Sans-Italic.ttf";
+import { exportDoc } from "../docs/exportFile.ts";
 import { downloadBytes } from "../docs/download.ts";
 import { clearDocDraft, readDocDraft, writeDocDraft } from "../docs/draft.ts";
 import { docSamples } from "../docs/samples.ts";
@@ -64,26 +61,14 @@ export function DocPage() {
     apply(changed.next, changed.cursor);
   }
 
-  async function fontBytes(url: string): Promise<Uint8Array> {
-    const response = await fetch(url);
-    if (!response.ok) throw new Error("font");
-    return new Uint8Array(await response.arrayBuffer());
-  }
-
   async function exportFile(kind: "pdf" | "txt" | "docx") {
-    const filename = kind === "pdf" ? "ban-toan.pdf" : kind === "txt" ? "ban-toan.txt" : "ban-toan.docx";
+    const filename = `ban-toan.${kind}`;
     try {
       if (kind === "txt") {
         const { docToTxt } = await import("../docs/plain.ts");
         downloadBytes(docToTxt(text), filename, "text/plain;charset=utf-8");
-      } else if (kind === "docx") {
-        const { docToDocx } = await import("../docs/docx.ts");
-        downloadBytes(docToDocx(text), filename, "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
       } else {
-        const { buildPdf } = await import("../docs/pdf.ts");
-        const [regular, bold, italic] = await Promise.all([fontBytes(regularUrl), fontBytes(boldUrl), fontBytes(italicUrl)]);
-        const bytes = await buildPdf(text, { regular, bold, italic });
-        downloadBytes(bytes, filename, "application/pdf");
+        await exportDoc(kind, text, "ban-toan");
       }
       setNote(t(lang, `Đã tải ${filename}. Đây là tệp tải thẳng, không phải hộp thoại in.`, `Downloaded ${filename}. This is a file download, not the print dialog.`));
     } catch {

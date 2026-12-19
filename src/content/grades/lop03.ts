@@ -370,6 +370,182 @@ export const lop03: GradeBook = {
           "pitfalls": undefined,
           "dataNote": undefined,
           "widget": undefined
+        },
+        {
+          "id": "hoc-may-3",
+          "title": "Láng giềng nào gần hơn?",
+          "titleEn": "Which neighbour is closer?",
+          "summary": "Trên con đường thẳng, hai nhà gần nhau khi số đo khoảng cách nhỏ. Máy có thể mượn nhãn của nhà gần nhất.",
+          "dataNote": "Thử trên mô phỏng với bộ số riêng. Chọn một láng giềng rồi tăng lên ba. Màu dự đoán có đổi không?",
+          "examples": [
+            {
+              "prompt": "Hai nhà ở mét thứ 2 và 20. Từ mét thứ 8, nhà gần nhất cách bao nhiêu mét?",
+              "steps": [
+                {
+                  "claim": "Hai khoảng cách là 6 m và 12 m.",
+                  "why": "Trừ vị trí nhỏ khỏi vị trí lớn cho từng nhà."
+                },
+                {
+                  "claim": "Ta tính được (8-2) = 6.",
+                  "why": "So sánh hai khoảng cách rồi chọn số nhỏ hơn."
+                }
+              ],
+              "ket": "Kết quả là 6 mét.",
+              "checks": [
+                {
+                  "expr": "(8-2+20-8-Abs((8-2)-(20-8)))/2",
+                  "expect": "6"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Hai nhà ở mét thứ 2 và 20. Từ mét thứ 5, nhà gần nhất cách bao nhiêu mét?",
+              "answer": "Kết quả là 3 mét.",
+              "why": "So sánh hai khoảng cách rồi chọn số nhỏ hơn. Ta tính được (5-2) = 3.",
+              "checks": [
+                {
+                  "expr": "(5-2+20-5-Abs((5-2)-(20-5)))/2",
+                  "expect": "3"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Trừ vị trí nhỏ khỏi vị trí lớn cho từng nhà."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 3
+              }
+            },
+            {
+              "prompt": "Hai nhà ở mét thứ 2 và 20. Từ mét thứ 14, nhà gần nhất cách bao nhiêu mét?",
+              "answer": "Kết quả là 6 mét.",
+              "why": "So sánh hai khoảng cách rồi chọn số nhỏ hơn. Ta tính được (20-14) = 6.",
+              "checks": [
+                {
+                  "expr": "(14-2+20-14-Abs((14-2)-(20-14)))/2",
+                  "expect": "6"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Trừ vị trí nhỏ khỏi vị trí lớn cho từng nhà."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 6
+              }
+            },
+            {
+              "prompt": "Hai nhà ở mét thứ 2 và 20. Từ mét thứ 19, nhà gần nhất cách bao nhiêu mét?",
+              "answer": "Kết quả là 1 mét.",
+              "why": "So sánh hai khoảng cách rồi chọn số nhỏ hơn. Ta tính được (20-19) = 1.",
+              "checks": [
+                {
+                  "expr": "(19-2+20-19-Abs((19-2)-(20-19)))/2",
+                  "expect": "1"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Trừ vị trí nhỏ khỏi vị trí lớn cho từng nhà."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "hoc-may-tiep-3",
+          "title": "Bao nhiêu bạn cùng chọn mèo?",
+          "titleEn": "How many neighbours vote for cats?",
+          "summary": "KNN nhìn vào những hình gần nhất. Trong bài này mỗi hình bỏ một phiếu cho mèo hoặc chó.",
+          "dataNote": "Thử trên mô phỏng với bộ số riêng. Tăng k từ 1 lên 3 rồi xem nhãn dự đoán có đổi không.",
+          "examples": [
+            {
+              "prompt": "Trong 7 hình gần nhất có 2 hình chó. Có bao nhiêu phiếu cho mèo?",
+              "steps": [
+                {
+                  "claim": "Trong bảy hình, bỏ ra hai hình chó.",
+                  "why": "Từ số hình đã chọn, bớt đi số hình chó."
+                },
+                {
+                  "claim": "Ta tính được 7-2 = 5.",
+                  "why": "Hai nhóm không trùng nhau và gộp lại vừa đủ số hình đã chọn."
+                }
+              ],
+              "ket": "Kết quả là 5 phiếu.",
+              "checks": [
+                {
+                  "expr": "7-2",
+                  "expect": "5"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Trong 3 hình gần nhất có 1 hình chó. Có bao nhiêu phiếu cho mèo?",
+              "answer": "Kết quả là 2 phiếu.",
+              "why": "Hai nhóm không trùng nhau và gộp lại vừa đủ số hình đã chọn. Ta tính được 3-1 = 2.",
+              "checks": [
+                {
+                  "expr": "3-1",
+                  "expect": "2"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Từ số hình đã chọn, bớt đi số hình chó."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 2
+              }
+            },
+            {
+              "prompt": "Trong 7 hình gần nhất có 4 hình chó. Có bao nhiêu phiếu cho mèo?",
+              "answer": "Kết quả là 3 phiếu.",
+              "why": "Hai nhóm không trùng nhau và gộp lại vừa đủ số hình đã chọn. Ta tính được 7-4 = 3.",
+              "checks": [
+                {
+                  "expr": "7-4",
+                  "expect": "3"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Từ số hình đã chọn, bớt đi số hình chó."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 3
+              }
+            },
+            {
+              "prompt": "Trong 9 hình gần nhất có 3 hình chó. Có bao nhiêu phiếu cho mèo?",
+              "answer": "Kết quả là 6 phiếu.",
+              "why": "Hai nhóm không trùng nhau và gộp lại vừa đủ số hình đã chọn. Ta tính được 9-3 = 6.",
+              "checks": [
+                {
+                  "expr": "9-3",
+                  "expect": "6"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Từ số hình đã chọn, bớt đi số hình chó."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 6
+              }
+            }
+          ]
         }
       ],
       "titleEn": "Comparing numbers"
@@ -1181,7 +1357,7 @@ export const lop03: GradeBook = {
                   "expect": "7"
                 }
               ],
-              "why": "Hiệu dương cho biết màu đứng trước trong phép trừ ít hơn màu đứng sau."
+              "why": "Hiệu dương cho biết số bi của màu đứng trước dấu trừ nhiều hơn số bi của màu đứng sau."
             }
           ],
           "titleEn": "Comparing two likelihoods",
@@ -1355,6 +1531,189 @@ export const lop03: GradeBook = {
         }
       ],
       "titleEn": "Further mathematics"
+    },
+    {
+      "id": "kinh-te-3",
+      "title": "Toán và kinh tế trong đời sống",
+      "titleEn": "Everyday maths and economics",
+      "lessons": [
+        {
+          "id": "tien-thua",
+          "title": "Tính tiền trả lại",
+          "titleEn": "Checking change",
+          "summary": "Khi mua nhiều món cùng giá, tính tiền cả nhóm trước rồi tìm tiền thừa.",
+          "dataNote": "Số liệu giả định.",
+          "examples": [
+            {
+              "prompt": "Đưa 50 nghìn đồng mua 3 quyển vở, mỗi quyển 8 nghìn đồng. Được trả lại bao nhiêu nghìn đồng?",
+              "steps": [
+                {
+                  "claim": "Tiền vở là 3 × 8 = 24 nghìn đồng.",
+                  "why": "Tiền mua hàng và tiền thừa cộng lại bằng số tiền đã đưa."
+                },
+                {
+                  "claim": "Ta tính được $50-3\\times 8=26$.",
+                  "why": "Nhân số vở với đơn giá rồi trừ tổng đó khỏi số tiền đã đưa."
+                }
+              ],
+              "ket": "Kết quả là 26 nghìn đồng.",
+              "checks": [
+                {
+                  "expr": "50-3*8",
+                  "expect": "26"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Đưa 20 nghìn đồng mua 2 quyển vở, mỗi quyển 6 nghìn đồng. Được trả lại bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 8 nghìn đồng.",
+              "why": "Nhân số vở với đơn giá rồi trừ tổng đó khỏi số tiền đã đưa. Ta tính được $20-2\\times 6=8$.",
+              "checks": [
+                {
+                  "expr": "20-2*6",
+                  "expect": "8"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Nhân số vở với đơn giá rồi trừ tổng đó khỏi số tiền đã đưa."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 8
+              }
+            },
+            {
+              "prompt": "Đưa 50 nghìn đồng mua 4 quyển vở, mỗi quyển 9 nghìn đồng. Được trả lại bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 14 nghìn đồng.",
+              "why": "Nhân số vở với đơn giá rồi trừ tổng đó khỏi số tiền đã đưa. Ta tính được $50-4\\times 9=14$.",
+              "checks": [
+                {
+                  "expr": "50-4*9",
+                  "expect": "14"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Nhân số vở với đơn giá rồi trừ tổng đó khỏi số tiền đã đưa."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 14
+              }
+            },
+            {
+              "prompt": "Đưa 100 nghìn đồng mua 7 quyển vở, mỗi quyển 8 nghìn đồng. Được trả lại bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 44 nghìn đồng.",
+              "why": "Nhân số vở với đơn giá rồi trừ tổng đó khỏi số tiền đã đưa. Ta tính được $100-7\\times 8=44$.",
+              "checks": [
+                {
+                  "expr": "100-7*8",
+                  "expect": "44"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Nhân số vở với đơn giá rồi trừ tổng đó khỏi số tiền đã đưa."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 44
+              }
+            }
+          ]
+        },
+        {
+          "id": "chia-deu",
+          "title": "Chia đều tiền vật liệu",
+          "titleEn": "Sharing material costs",
+          "summary": "Khi góp đều, mỗi bạn trả một phần bằng nhau của tổng chi phí.",
+          "dataNote": "Số liệu giả định.",
+          "examples": [
+            {
+              "prompt": "Vật liệu hết 36 nghìn đồng. Có 4 bạn góp đều. Mỗi bạn góp bao nhiêu nghìn đồng?",
+              "steps": [
+                {
+                  "claim": "Có 4 phần góp bằng nhau.",
+                  "why": "Cộng các phần bằng nhau sẽ thu lại toàn bộ tiền vật liệu."
+                },
+                {
+                  "claim": "Ta tính được $36\\div 4=9$.",
+                  "why": "Chia tổng số tiền cho số bạn cùng góp."
+                }
+              ],
+              "ket": "Kết quả là 9 nghìn đồng.",
+              "checks": [
+                {
+                  "expr": "36/4",
+                  "expect": "9"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Vật liệu hết 20 nghìn đồng. Có 5 bạn góp đều. Mỗi bạn góp bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 4 nghìn đồng.",
+              "why": "Chia tổng số tiền cho số bạn cùng góp. Ta tính được $20\\div 5=4$.",
+              "checks": [
+                {
+                  "expr": "20/5",
+                  "expect": "4"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Chia tổng số tiền cho số bạn cùng góp."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 4
+              }
+            },
+            {
+              "prompt": "Vật liệu hết 42 nghìn đồng. Có 7 bạn góp đều. Mỗi bạn góp bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 6 nghìn đồng.",
+              "why": "Chia tổng số tiền cho số bạn cùng góp. Ta tính được $42\\div 7=6$.",
+              "checks": [
+                {
+                  "expr": "42/7",
+                  "expect": "6"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Chia tổng số tiền cho số bạn cùng góp."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 6
+              }
+            },
+            {
+              "prompt": "Vật liệu hết 72 nghìn đồng. Có 8 bạn góp đều. Mỗi bạn góp bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 9 nghìn đồng.",
+              "why": "Chia tổng số tiền cho số bạn cùng góp. Ta tính được $72\\div 8=9$.",
+              "checks": [
+                {
+                  "expr": "72/8",
+                  "expect": "9"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Chia tổng số tiền cho số bạn cùng góp."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 9
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 };

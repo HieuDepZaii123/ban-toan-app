@@ -32,7 +32,6 @@ export function ComboLab() {
   const calm = useCalm();
   const { values, ref, patch, playing, stop, choose, togglePlayback } = useLessonState("combo", comboInit, comboRange);
   const hit = useRef<Hit>(null);
-  const drag = useRef(false);
   const scene = values.scene ?? 0;
   const n = Math.round(values.n ?? 5);
   const k = Math.min(Math.round(values.k ?? 2), n);
@@ -81,10 +80,9 @@ export function ComboLab() {
     if (!g) return;
     const at = pointOf(event);
     if (!nearestHandle(g.handles, at.x, at.y, scene === 2 ? 48 : 1000)) return;
-    drag.current = true;
-    event.currentTarget.setPointerCapture(event.pointerId);
     stop();
     apply(at);
+    return true;
   };
 
   return (
@@ -102,7 +100,7 @@ export function ComboLab() {
           { id: 2, vi: "Điểm số", en: "Scores" },
         ]}
       />
-      <DragGraph draw={draw} label={live} dragging={drag} onPointerDown={onDown}
+      <DragGraph draw={draw} label={live} onStart={onDown}
         onDrag={(event) => { apply(pointOf(event)); }} />
       <Live text={live} />
       {scene === 0 ? (

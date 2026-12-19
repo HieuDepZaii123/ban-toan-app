@@ -1,0 +1,35 @@
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import { expect, test } from "vitest";
+import { setLang } from "../lib/store.ts";
+import { ScienceStudy } from "./ScienceStudy.tsx";
+
+const examples = [
+  ["tai-chinh", 0, "Premium 2%", "2% premium"],
+  ["tai-chinh", 1, "188 đơn vị tiền", "188 monetary units"],
+  ["tai-chinh", 2, "1,8 điểm phần trăm", "1.8 percentage points"],
+  ["ke-toan", 0, "55 triệu đồng", "55 million VND"],
+  ["ke-toan", 1, "Có Phải trả người bán 7", "credit Accounts Payable 7"],
+  ["thong-ke", 0, "z = −1,5", "z = −1.5"],
+  ["thong-ke", 2, "Chưa bác bỏ H₀", "Fail to reject H₀"],
+] as const;
+
+for (const lang of ["vi", "en"] as const) {
+  const vi = lang === "vi";
+  for (const [id, level, vn, en] of examples) {
+    test(`${lang} ${id} level ${level} shows a hint before the worked answer`, () => {
+      setLang(lang);
+      render(<ScienceStudy id={id} />);
+      expect(screen.getByRole("heading", {name: /Giá so với|Price versus|ghi sổ kép|double entry|z-score/i})).toBeVisible();
+      const tabs = screen.getAllByRole("tab");
+      fireEvent.click(tabs[level]!);
+      const block = screen.getByRole("group", {name: vi ? "Bài luyện 2" : "Practice 2"});
+      const click = (name: string) => fireEvent.click(within(block).getByRole("button", {name}));
+      click(vi ? "Gợi ý" : "Hint");
+      expect(block).not.toHaveTextContent(vi ? vn : en);
+      click(vi ? "Lời giải" : "Solution");
+      expect(block).toHaveTextContent(vi ? vn : en);
+      click(vi ? "Ẩn lời giải" : "Hide solution");
+      expect(block).not.toHaveTextContent(vi ? vn : en);
+    });
+  }
+}

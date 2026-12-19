@@ -600,9 +600,368 @@ export const lop04: GradeBook = {
           "pitfalls": undefined,
           "dataNote": undefined,
           "widget": undefined
+        },
+        {
+          "id": "hoc-may-4",
+          "title": "Tìm tâm của một nhóm",
+          "titleEn": "Finding a cluster centre",
+          "summary": "Trong K-means, mỗi nhóm có một tâm. Trên trục số, tâm mới là trung bình cộng các vị trí trong nhóm.",
+          "dataNote": "Thử trên mô phỏng với bộ số riêng. Tiến một vòng và theo dõi tâm nào di chuyển.",
+          "examples": [
+            {
+              "prompt": "Một nhóm có ba điểm ở 2, 4, 9. Tâm mới ở số nào?",
+              "steps": [
+                {
+                  "claim": "Tổng vị trí là 2 + 4 + 9 = 15.",
+                  "why": "Cộng cả ba vị trí trong cùng nhóm."
+                },
+                {
+                  "claim": "Ta tính được (2+4+9) ÷ 3 = 5.",
+                  "why": "Chia tổng cho đúng số điểm đã cộng."
+                }
+              ],
+              "ket": "Kết quả là 5.",
+              "checks": [
+                {
+                  "expr": "(2+4+9)/3",
+                  "expect": "5"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Một nhóm có ba điểm ở 1, 3, 5. Tâm mới ở số nào?",
+              "answer": "Kết quả là 3.",
+              "why": "Chia tổng cho đúng số điểm đã cộng. Ta tính được (1+3+5) ÷ 3 = 3.",
+              "checks": [
+                {
+                  "expr": "(1+3+5)/3",
+                  "expect": "3"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Cộng cả ba vị trí trong cùng nhóm."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 3
+              }
+            },
+            {
+              "prompt": "Một nhóm có ba điểm ở 4, 7, 13. Tâm mới ở số nào?",
+              "answer": "Kết quả là 8.",
+              "why": "Chia tổng cho đúng số điểm đã cộng. Ta tính được (4+7+13) ÷ 3 = 8.",
+              "checks": [
+                {
+                  "expr": "(4+7+13)/3",
+                  "expect": "8"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Cộng cả ba vị trí trong cùng nhóm."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 8
+              }
+            },
+            {
+              "prompt": "Một nhóm có ba điểm ở 6, 6, 15. Tâm mới ở số nào?",
+              "answer": "Kết quả là 9.",
+              "why": "Chia tổng cho đúng số điểm đã cộng. Ta tính được (6+6+15) ÷ 3 = 9.",
+              "checks": [
+                {
+                  "expr": "(6+6+15)/3",
+                  "expect": "9"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Cộng cả ba vị trí trong cùng nhóm."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 9
+              }
+            }
+          ]
+        },
+        {
+          "id": "hoc-may-tiep-4",
+          "title": "Tâm cụm dịch đi đâu?",
+          "titleEn": "Updating a cluster centre",
+          "summary": "Biết trung bình và số điểm, ta tìm lại tổng cũ. Khi thêm một điểm vào cụm, cả tổng và số điểm đều thay đổi.",
+          "dataNote": "Thử trên mô phỏng với bộ số riêng. So sánh hai vòng đầu và tìm tâm dịch chuyển nhiều hơn.",
+          "examples": [
+            {
+              "prompt": "Ba điểm trên trục số có trung bình 4. Thêm điểm 12 vào nhóm. Tâm mới ở số nào?",
+              "steps": [
+                {
+                  "claim": "Tổng cũ bằng 3 × 4 = 12. Tổng mới bằng 24.",
+                  "why": "Nhân trung bình cũ với 3 để lấy tổng cũ."
+                },
+                {
+                  "claim": "Ta tính được (3 × 4+12) ÷ 4 = 6.",
+                  "why": "Chia tổng mới cho 4 vì bốn điểm có vai trò ngang nhau."
+                }
+              ],
+              "ket": "Kết quả là 6.",
+              "checks": [
+                {
+                  "expr": "(3*4+12)/4",
+                  "expect": "6"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Ba điểm trên trục số có trung bình 6. Thêm điểm 6 vào nhóm. Tâm mới ở số nào?",
+              "answer": "Kết quả là 6.",
+              "why": "Chia tổng mới cho 4 vì bốn điểm có vai trò ngang nhau. Ta tính được (3 × 6+6) ÷ 4 = 6.",
+              "checks": [
+                {
+                  "expr": "(3*6+6)/4",
+                  "expect": "6"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Nhân trung bình cũ với 3 để lấy tổng cũ."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 6
+              }
+            },
+            {
+              "prompt": "Ba điểm trên trục số có trung bình 8. Thêm điểm 4 vào nhóm. Tâm mới ở số nào?",
+              "answer": "Kết quả là 7.",
+              "why": "Chia tổng mới cho 4 vì bốn điểm có vai trò ngang nhau. Ta tính được (3 × 8+4) ÷ 4 = 7.",
+              "checks": [
+                {
+                  "expr": "(3*8+4)/4",
+                  "expect": "7"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Nhân trung bình cũ với 3 để lấy tổng cũ."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 7
+              }
+            },
+            {
+              "prompt": "Ba điểm trên trục số có trung bình 13. Thêm điểm 1 vào nhóm. Tâm mới ở số nào?",
+              "answer": "Kết quả là 10.",
+              "why": "Chia tổng mới cho 4 vì bốn điểm có vai trò ngang nhau. Ta tính được (3 × 13+1) ÷ 4 = 10.",
+              "checks": [
+                {
+                  "expr": "(3*13+1)/4",
+                  "expect": "10"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Nhân trung bình cũ với 3 để lấy tổng cũ."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 10
+              }
+            }
+          ]
         }
       ],
       "titleEn": "Averages and bar charts"
+    },
+    {
+      "id": "kinh-te-4",
+      "title": "Toán và kinh tế trong đời sống",
+      "titleEn": "Everyday maths and economics",
+      "lessons": [
+        {
+          "id": "chia-quy",
+          "title": "Chia quỹ lớp theo phân số",
+          "titleEn": "Dividing a class fund",
+          "summary": "Muốn dành một phần quỹ cho sách, chia quỹ thành các phần bằng nhau theo mẫu số rồi lấy số phần bằng tử số.",
+          "dataNote": "Số liệu giả định.",
+          "examples": [
+            {
+              "prompt": "Quỹ có 120 nghìn đồng. Chia đều thành 4 phần và dành 3 phần mua sách. Tiền sách là bao nhiêu nghìn đồng?",
+              "steps": [
+                {
+                  "claim": "Mỗi phần có 30 nghìn đồng.",
+                  "why": "Mẫu số cho biết số phần bằng nhau của cả quỹ. Tử số đếm số phần được chọn."
+                },
+                {
+                  "claim": "Ta tính được $120\\div 4\\times 3=90$.",
+                  "why": "Tìm giá trị một phần rồi nhân với số phần dành cho sách."
+                }
+              ],
+              "ket": "Kết quả là 90 nghìn đồng.",
+              "checks": [
+                {
+                  "expr": "120/4*3",
+                  "expect": "90"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Quỹ có 60 nghìn đồng. Chia đều thành 3 phần và dành 1 phần mua sách. Tiền sách là bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 20 nghìn đồng.",
+              "why": "Tìm giá trị một phần rồi nhân với số phần dành cho sách. Ta tính được $60\\div 3\\times 1=20$.",
+              "checks": [
+                {
+                  "expr": "60/3*1",
+                  "expect": "20"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Tìm giá trị một phần rồi nhân với số phần dành cho sách."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 20
+              }
+            },
+            {
+              "prompt": "Quỹ có 150 nghìn đồng. Chia đều thành 5 phần và dành 2 phần mua sách. Tiền sách là bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 60 nghìn đồng.",
+              "why": "Tìm giá trị một phần rồi nhân với số phần dành cho sách. Ta tính được $150\\div 5\\times 2=60$.",
+              "checks": [
+                {
+                  "expr": "150/5*2",
+                  "expect": "60"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Tìm giá trị một phần rồi nhân với số phần dành cho sách."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 60
+              }
+            },
+            {
+              "prompt": "Quỹ có 280 nghìn đồng. Chia đều thành 8 phần và dành 5 phần mua sách. Tiền sách là bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 175 nghìn đồng.",
+              "why": "Tìm giá trị một phần rồi nhân với số phần dành cho sách. Ta tính được $280\\div 8\\times 5=175$.",
+              "checks": [
+                {
+                  "expr": "280/8*5",
+                  "expect": "175"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Tìm giá trị một phần rồi nhân với số phần dành cho sách."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 175
+              }
+            }
+          ]
+        },
+        {
+          "id": "doanh-thu-quay",
+          "title": "Doanh thu quầy sách",
+          "titleEn": "Bookstall revenue",
+          "summary": "Doanh thu là số tiền thu được từ bán hàng trước khi trừ chi phí.",
+          "dataNote": "Số liệu giả định.",
+          "examples": [
+            {
+              "prompt": "Quầy bán 12 cuốn sách cùng giá 15 nghìn đồng mỗi cuốn. Doanh thu là bao nhiêu nghìn đồng?",
+              "steps": [
+                {
+                  "claim": "Giá mỗi cuốn là 15 nghìn đồng.",
+                  "why": "Khi giá không đổi, mỗi cuốn bán thêm làm doanh thu tăng đúng bằng giá một cuốn."
+                },
+                {
+                  "claim": "Ta tính được $12\\times 15=180$.",
+                  "why": "Nhân số cuốn đã bán với giá một cuốn."
+                }
+              ],
+              "ket": "Kết quả là 180 nghìn đồng.",
+              "checks": [
+                {
+                  "expr": "12*15",
+                  "expect": "180"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Quầy bán 10 cuốn sách cùng giá 18 nghìn đồng mỗi cuốn. Doanh thu là bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 180 nghìn đồng.",
+              "why": "Nhân số cuốn đã bán với giá một cuốn. Ta tính được $10\\times 18=180$.",
+              "checks": [
+                {
+                  "expr": "10*18",
+                  "expect": "180"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Nhân số cuốn đã bán với giá một cuốn."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 180
+              }
+            },
+            {
+              "prompt": "Quầy bán 25 cuốn sách cùng giá 16 nghìn đồng mỗi cuốn. Doanh thu là bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 400 nghìn đồng.",
+              "why": "Nhân số cuốn đã bán với giá một cuốn. Ta tính được $25\\times 16=400$.",
+              "checks": [
+                {
+                  "expr": "25*16",
+                  "expect": "400"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Nhân số cuốn đã bán với giá một cuốn."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 400
+              }
+            },
+            {
+              "prompt": "Quầy bán 36 cuốn sách cùng giá 24 nghìn đồng mỗi cuốn. Doanh thu là bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 864 nghìn đồng.",
+              "why": "Nhân số cuốn đã bán với giá một cuốn. Ta tính được $36\\times 24=864$.",
+              "checks": [
+                {
+                  "expr": "36*24",
+                  "expect": "864"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Nhân số cuốn đã bán với giá một cuốn."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 864
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 };

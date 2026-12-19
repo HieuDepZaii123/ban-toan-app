@@ -170,6 +170,94 @@ export const lop02: GradeBook = {
           "pitfalls": undefined,
           "dataNote": undefined,
           "widget": undefined
+        },
+        {
+          "id": "hoc-may-2",
+          "title": "Chia thẻ theo một mốc",
+          "titleEn": "Splitting cards at a cutoff",
+          "summary": "Một cây quyết định đặt câu hỏi để chia nhóm. Thẻ có số không lớn hơn mốc đi về bên trái.",
+          "dataNote": "Thử trên mô phỏng với bộ số riêng. Dịch vạch chia một bước rồi xem thẻ nào đổi bên.",
+          "examples": [
+            {
+              "prompt": "Các thẻ mang số từ 1 đến 8, mỗi số một thẻ. Với mốc 3, có mấy thẻ đi sang phải?",
+              "steps": [
+                {
+                  "claim": "Bên trái có 3 thẻ.",
+                  "why": "Đếm các thẻ từ 1 đến mốc trước."
+                },
+                {
+                  "claim": "Ta tính được 8-3 = 5.",
+                  "why": "Lấy tổng số thẻ trừ số thẻ bên trái."
+                }
+              ],
+              "ket": "Kết quả là 5 thẻ.",
+              "checks": [
+                {
+                  "expr": "8-3",
+                  "expect": "5"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Các thẻ mang số từ 1 đến 8, mỗi số một thẻ. Với mốc 2, có mấy thẻ đi sang phải?",
+              "answer": "Kết quả là 6 thẻ.",
+              "why": "Lấy tổng số thẻ trừ số thẻ bên trái. Ta tính được 8-2 = 6.",
+              "checks": [
+                {
+                  "expr": "8-2",
+                  "expect": "6"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Đếm các thẻ từ 1 đến mốc trước."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 6
+              }
+            },
+            {
+              "prompt": "Các thẻ mang số từ 1 đến 8, mỗi số một thẻ. Với mốc 6, có mấy thẻ đi sang phải?",
+              "answer": "Kết quả là 2 thẻ.",
+              "why": "Lấy tổng số thẻ trừ số thẻ bên trái. Ta tính được 8-6 = 2.",
+              "checks": [
+                {
+                  "expr": "8-6",
+                  "expect": "2"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Đếm các thẻ từ 1 đến mốc trước."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 2
+              }
+            },
+            {
+              "prompt": "Các thẻ mang số từ 1 đến 8, mỗi số một thẻ. Với mốc 7, có mấy thẻ đi sang phải?",
+              "answer": "Kết quả là 1 thẻ.",
+              "why": "Lấy tổng số thẻ trừ số thẻ bên trái. Ta tính được 8-7 = 1.",
+              "checks": [
+                {
+                  "expr": "8-7",
+                  "expect": "1"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Đếm các thẻ từ 1 đến mốc trước."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 1
+              }
+            }
+          ]
         }
       ],
       "titleEn": "Addition and subtraction within 100"
@@ -315,6 +403,94 @@ export const lop02: GradeBook = {
           "pitfalls": undefined,
           "dataNote": undefined,
           "widget": undefined
+        },
+        {
+          "id": "hoc-may-tiep-2",
+          "title": "Khung ảnh có bao nhiêu ô?",
+          "titleEn": "Counting pixels in a window",
+          "summary": "Máy đọc ảnh bằng cách nhìn từng vùng nhỏ. Khung chữ nhật có các hàng dài bằng nhau.",
+          "dataNote": "Thử trên mô phỏng với bộ số riêng. Dịch khung một bước. Số ô trong khung có đổi không?",
+          "examples": [
+            {
+              "prompt": "Khung có 3 hàng, mỗi hàng 3 ô. Máy nhìn thấy mấy ô trong một lần?",
+              "steps": [
+                {
+                  "claim": "Ba hàng cho 3 + 3 + 3 ô.",
+                  "why": "Đếm số ô của một hàng rồi cộng lại cho đủ số hàng."
+                },
+                {
+                  "claim": "Ta tính được 3 × 3 = 9.",
+                  "why": "Phép nhân viết gọn phép cộng các nhóm bằng nhau."
+                }
+              ],
+              "ket": "Kết quả là 9 ô.",
+              "checks": [
+                {
+                  "expr": "3*3",
+                  "expect": "9"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Khung có 2 hàng, mỗi hàng 4 ô. Máy nhìn thấy mấy ô trong một lần?",
+              "answer": "Kết quả là 8 ô.",
+              "why": "Phép nhân viết gọn phép cộng các nhóm bằng nhau. Ta tính được 2 × 4 = 8.",
+              "checks": [
+                {
+                  "expr": "2*4",
+                  "expect": "8"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Đếm số ô của một hàng rồi cộng lại cho đủ số hàng."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 8
+              }
+            },
+            {
+              "prompt": "Khung có 5 hàng, mỗi hàng 3 ô. Máy nhìn thấy mấy ô trong một lần?",
+              "answer": "Kết quả là 15 ô.",
+              "why": "Phép nhân viết gọn phép cộng các nhóm bằng nhau. Ta tính được 5 × 3 = 15.",
+              "checks": [
+                {
+                  "expr": "5*3",
+                  "expect": "15"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Đếm số ô của một hàng rồi cộng lại cho đủ số hàng."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 15
+              }
+            },
+            {
+              "prompt": "Khung có 4 hàng, mỗi hàng 5 ô. Máy nhìn thấy mấy ô trong một lần?",
+              "answer": "Kết quả là 20 ô.",
+              "why": "Phép nhân viết gọn phép cộng các nhóm bằng nhau. Ta tính được 4 × 5 = 20.",
+              "checks": [
+                {
+                  "expr": "4*5",
+                  "expect": "20"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Đếm số ô của một hàng rồi cộng lại cho đủ số hàng."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 20
+              }
+            }
+          ]
         }
       ],
       "titleEn": "Multiplication and division tables"
@@ -612,6 +788,189 @@ export const lop02: GradeBook = {
         }
       ],
       "titleEn": "Length of a broken line"
+    },
+    {
+      "id": "kinh-te-2",
+      "title": "Toán và kinh tế trong đời sống",
+      "titleEn": "Everyday maths and economics",
+      "lessons": [
+        {
+          "id": "tiet-kiem",
+          "title": "Tiết kiệm để mua sách",
+          "titleEn": "Saving for a book",
+          "summary": "Đặt mục tiêu rồi tính xem còn thiếu bao nhiêu. Các số tiền trong bài đều tính bằng nghìn đồng.",
+          "dataNote": "Số liệu giả định.",
+          "examples": [
+            {
+              "prompt": "Sách giá 35 nghìn đồng. Mai đã dành được 12 nghìn đồng. Mai cần thêm bao nhiêu nghìn đồng?",
+              "steps": [
+                {
+                  "claim": "Mai đã có 12 nghìn đồng.",
+                  "why": "Tiền đã có cộng với phần còn thiếu vừa bằng giá sách."
+                },
+                {
+                  "claim": "Ta tính được $35-12=23$.",
+                  "why": "Lấy giá sách trừ số tiền đã có."
+                }
+              ],
+              "ket": "Kết quả là 23 nghìn đồng.",
+              "checks": [
+                {
+                  "expr": "35-12",
+                  "expect": "23"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Sách giá 28 nghìn đồng. Mai đã dành được 15 nghìn đồng. Mai cần thêm bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 13 nghìn đồng.",
+              "why": "Lấy giá sách trừ số tiền đã có. Ta tính được $28-15=13$.",
+              "checks": [
+                {
+                  "expr": "28-15",
+                  "expect": "13"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Lấy giá sách trừ số tiền đã có."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 13
+              }
+            },
+            {
+              "prompt": "Sách giá 50 nghìn đồng. Mai đã dành được 26 nghìn đồng. Mai cần thêm bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 24 nghìn đồng.",
+              "why": "Lấy giá sách trừ số tiền đã có. Ta tính được $50-26=24$.",
+              "checks": [
+                {
+                  "expr": "50-26",
+                  "expect": "24"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Lấy giá sách trừ số tiền đã có."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 24
+              }
+            },
+            {
+              "prompt": "Sách giá 82 nghìn đồng. Mai đã dành được 47 nghìn đồng. Mai cần thêm bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 35 nghìn đồng.",
+              "why": "Lấy giá sách trừ số tiền đã có. Ta tính được $82-47=35$.",
+              "checks": [
+                {
+                  "expr": "82-47",
+                  "expect": "35"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Lấy giá sách trừ số tiền đã có."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 35
+              }
+            }
+          ]
+        },
+        {
+          "id": "gio-hang",
+          "title": "Giỏ hàng hai món",
+          "titleEn": "A two-item basket",
+          "summary": "Trước khi mua hàng, cộng giá từng món để biết cần mang bao nhiêu tiền.",
+          "dataNote": "Số liệu giả định.",
+          "examples": [
+            {
+              "prompt": "Một hộp bút giá 24 nghìn đồng và một quyển sổ giá 18 nghìn đồng. Mua cả hai hết bao nhiêu nghìn đồng?",
+              "steps": [
+                {
+                  "claim": "Cả hai giá đều tính bằng nghìn đồng.",
+                  "why": "Tổng tiền gồm giá của cả hai món khi không có phụ phí hay giảm giá."
+                },
+                {
+                  "claim": "Ta tính được $24+18=42$.",
+                  "why": "Cộng giá hộp bút với giá quyển sổ."
+                }
+              ],
+              "ket": "Kết quả là 42 nghìn đồng.",
+              "checks": [
+                {
+                  "expr": "24+18",
+                  "expect": "42"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Một hộp bút giá 12 nghìn đồng và một quyển sổ giá 15 nghìn đồng. Mua cả hai hết bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 27 nghìn đồng.",
+              "why": "Cộng giá hộp bút với giá quyển sổ. Ta tính được $12+15=27$.",
+              "checks": [
+                {
+                  "expr": "12+15",
+                  "expect": "27"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Cộng giá hộp bút với giá quyển sổ."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 27
+              }
+            },
+            {
+              "prompt": "Một hộp bút giá 35 nghìn đồng và một quyển sổ giá 27 nghìn đồng. Mua cả hai hết bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 62 nghìn đồng.",
+              "why": "Cộng giá hộp bút với giá quyển sổ. Ta tính được $35+27=62$.",
+              "checks": [
+                {
+                  "expr": "35+27",
+                  "expect": "62"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Cộng giá hộp bút với giá quyển sổ."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 62
+              }
+            },
+            {
+              "prompt": "Một hộp bút giá 46 nghìn đồng và một quyển sổ giá 49 nghìn đồng. Mua cả hai hết bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 95 nghìn đồng.",
+              "why": "Cộng giá hộp bút với giá quyển sổ. Ta tính được $46+49=95$.",
+              "checks": [
+                {
+                  "expr": "46+49",
+                  "expect": "95"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Cộng giá hộp bút với giá quyển sổ."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 95
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 };

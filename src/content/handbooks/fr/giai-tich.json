@@ -1,0 +1,846 @@
+{
+  "slug": "giai-tich",
+  "title": "Trigonométrie et analyse",
+  "titleEn": "Trigonometry and calculus",
+  "summary": "Angles de rotation, limites, dérivées, étude de fonction et intégrales.",
+  "summaryEn": "Angles, limits, derivatives, curve sketching and integrals.",
+  "subtitle": "Du rotation angle à la somme accumulée",
+  "overview": "À partir d'un ratio sur le cercle, on obtient la pente du graphe, on prédit le sens de variation, puis on additionne de très petites variations.",
+  "accent": "245C8F",
+  "topics": [
+    {
+      "id": "trig",
+      "label": "Trigonométrie",
+      "labelEn": "Trigonometry"
+    },
+    {
+      "id": "limit",
+      "label": "Limites",
+      "labelEn": "Limits"
+    },
+    {
+      "id": "derivative",
+      "label": "Dérivées",
+      "labelEn": "Derivatives"
+    },
+    {
+      "id": "survey",
+      "label": "Étude de fonction",
+      "labelEn": "Curve sketching"
+    },
+    {
+      "id": "integral",
+      "label": "Intégrales",
+      "labelEn": "Integrals"
+    }
+  ],
+  "pages": [
+    {
+      "topic": "trig",
+      "title": "Angle de rotation et arc de cercle",
+      "keywords": "radian degré longueur d'arc aire de secteur",
+      "lead": "À angle de rotation égal, le point le plus loin du centre parcourt plus de distance. L'unité radian sépare l'angle du rayon.",
+      "entries": [
+        {
+          "title": "Du degré au radian",
+          "tex": "\\theta=\\frac{\\pi}{180}\\alpha,\\qquad s=r\\theta",
+          "meaning": "$\\alpha$ est la mesure en degrés et $\\theta$ la mesure en radians d'un même angle. $s$ est la longueur d'arc parcourue.",
+          "condition": "$r>0$. Pour un arc orienté, $s=r\\theta$ est signé. La longueur du trajet dans un sens vaut $r|\\theta|$.",
+          "kind": "definition",
+          "why": "Un radian intercepte un arc de longueur exactement le rayon. Le cercle entier mesure $2\\pi r$, donc un tour vaut $2\\pi$ radians et $360^\\circ$. La même proportion des deux mesures donne la formule de conversion.",
+          "example": "Pour $r=6$ cm, l'angle $60^\\circ=\\pi/3$ rad intercepte un arc de $6\\pi/3=2\\pi$ cm."
+        },
+        {
+          "title": "Aire d'un secteur",
+          "tex": "S=\\frac12r^2\\theta=\\frac12rs",
+          "meaning": "L'aire est proportionnelle à l'angle au centre et au carré du rayon.",
+          "condition": "$\\theta$ en radians avec $0\\le\\theta\\le2\\pi$, $s$ la longueur d'arc correspondante, $r>0$.",
+          "kind": "proof",
+          "why": "Des secteurs de même angle sur un même disque ont la même aire. En partageant le disque en secteurs égaux et en utilisant l'additivité et la continuité de l'aire, on obtient la proportion $\\theta/(2\\pi)$ de l'aire $\\pi r^2$. Remplacer $r\\theta=s$ donne la seconde forme.",
+          "example": "Le secteur de l'exemple ci-dessus occupe $1/6$ du disque, aire $36\\pi/6=6\\pi$ cm²."
+        }
+      ],
+      "check": {
+        "question": "Un arc de $5\\pi$ cm sur un cercle de rayon $10$ cm. Calculer l'angle au centre en degrés et l'aire du secteur correspondant.",
+        "hint": "Diviser la longueur d'arc par le rayon pour trouver l'angle en radians.",
+        "solution": "$\\theta=5\\pi/10=\\pi/2$, donc l'angle vaut $90^\\circ$. L'aire vaut $10\\cdot5\\pi/2=25\\pi$ cm², exactement le quart du disque."
+      }
+    },
+    {
+      "topic": "trig",
+      "title": "Lire la trigonométrie sur le cercle",
+      "keywords": "sin cos tan cot Pythagore cercle unité angles particuliers",
+      "lead": "Dans le repère $Oxy$, un point tourne sur le cercle de rayon $1$. Ses projections sur les deux axes donnent les deux fonctions trigonométriques.",
+      "figure": "circle",
+      "entries": [
+        {
+          "title": "Relation fondamentale",
+          "tex": "P=(\\cos x,\\sin x),\\qquad \\cos^2x+\\sin^2x=1",
+          "meaning": "L'abscisse est le cosinus, l'ordonnée le sinus. Chaque coordonnée reste dans $[-1,1]$.",
+          "condition": "$x$ est l'angle orienté depuis le rayon $Ox$ positif, le sens positif étant contraire aux aiguilles d'une montre.",
+          "kind": "proof",
+          "why": "Par le théorème de Pythagore, le cercle de centre $O$ et de rayon $1$ a pour équation $X^2+Y^2=1$. On y substitue les coordonnées de $P$.",
+          "example": "L'angle $\\pi/4$ est dans le premier quadrant où les deux coordonnées sont égales. Comme $2X^2=1$ et $X>0$, on a $\\sin(\\pi/4)=\\cos(\\pi/4)=\\sqrt2/2$."
+        },
+        {
+          "title": "Tangente et pente",
+          "tex": "\\tan x=\\frac{\\sin x}{\\cos x},\\qquad 1+\\tan^2x=\\frac1{\\cos^2x}",
+          "meaning": "La tangente est la pente de la droite $OP$. Pour une droite verticale, ce rapport n'est pas défini.",
+          "condition": "$\\cos x\\ne0$, soit $x\\ne\\pi/2+k\\pi$ avec $k\\in\\mathbb Z$. De même $\\cot x=\\cos x/\\sin x$ exige $\\sin x\\ne0$.",
+          "kind": "proof",
+          "why": "De $O$ à $P$, la variation d'ordonnée divisée par la variation d'abscisse vaut $\\sin x/\\cos x$. En divisant la relation fondamentale par $\\cos^2x$ on obtient la seconde identité.",
+          "example": "En $3\\pi/4$, l'abscisse est négative, l'ordonnée positive de même valeur absolue, donc $\\tan(3\\pi/4)=-1$."
+        }
+      ],
+      "check": {
+        "question": "Sachant $\\sin x=3/5$ et $\\pi/2<x<\\pi$, calculer $\\cos x$ et $\\tan x$.",
+        "hint": "Utiliser le quadrant pour choisir le signe après la racine.",
+        "solution": "$\\cos^2x=1-9/25=16/25$. Dans le deuxième quadrant $\\cos x<0$, donc $\\cos x=-4/5$ et $\\tan x=-3/4$. Vérification : $1+9/16=25/16$."
+      }
+    },
+    {
+      "topic": "trig",
+      "title": "Deux rotations et formules d'addition",
+      "keywords": "sin cos addition d'angles rotation différence d'angles symétrie",
+      "lead": "Tourner un vecteur successivement de deux angles revient à le tourner une fois de la somme des deux angles.",
+      "entries": [
+        {
+          "title": "Sin de la somme et de la différence",
+          "tex": "\\sin(a\\pm b)=\\sin a\\cos b\\pm\\cos a\\sin b",
+          "meaning": "La nouvelle ordonnée combine les apports des deux anciennes coordonnées.",
+          "condition": "Deux angles réels $a,b$ mêmes unités. Utiliser un repère rectangle dont les deux axes ont la même échelle.",
+          "kind": "proof",
+          "why": "La rotation d'angle $a$ envoie les deux vecteurs unités sur $(\\cos a,\\sin a)$ et $(-\\sin a,\\cos a)$. Le point d'angle $b$ a pour coordonnées $(\\cos b,\\sin b)$. La combinaison des deux nouveaux vecteurs avec exactement ces coefficients donne l'ordonnée $\\sin(a+b)$. Remplacer $b$ par $-b$ donne la différence.",
+          "example": "$\\sin75^\\circ=\\sin(45^\\circ+30^\\circ)=(\\sqrt6+\\sqrt2)/4$."
+        },
+        {
+          "title": "Cosinus de la somme et de la différence",
+          "tex": "\\cos(a\\pm b)=\\cos a\\cos b\\mp\\sin a\\sin b",
+          "meaning": "Avec la même rotation, on lit l'abscisse au lieu de l'ordonnée. Le signe moins vient du sens du second vecteur unité.",
+          "condition": "Pour tout angle réel. Un signe plus dans la parenthèse donne un signe moins à droite.",
+          "kind": "proof",
+          "why": "L'abscisse de la combinaison ci-dessus vaut $\\cos a\\cos b-\\sin a\\sin b$. La réflexion par $Ox$ conserve l'abscisse et change le signe de l'ordonnée, donc $\\cos(-b)=\\cos b$ et $\\sin(-b)=-\\sin b$. En substituant, on obtient la formule de différence.",
+          "example": "$\\cos15^\\circ=\\cos(45^\\circ-30^\\circ)=(\\sqrt6+\\sqrt2)/4$, cohérent avec $\\sin75^\\circ$ car les deux angles sont complémentaires."
+        }
+      ],
+      "check": {
+        "question": "Calculer exactement $\\cos105^\\circ$ et vérifier le signe sur le cercle unité.",
+        "hint": "Séparer $105^\\circ=60^\\circ+45^\\circ$.",
+        "solution": "$\\cos105^\\circ=\\tfrac12\\cdot\\tfrac{\\sqrt2}2-\\tfrac{\\sqrt3}2\\cdot\\tfrac{\\sqrt2}2=(\\sqrt2-\\sqrt6)/4<0$. L'angle est au deuxième quadrant, donc l'abscisse est négative comme prévu."
+      }
+    },
+    {
+      "topic": "trig",
+      "title": "Angles doubles, réduction et produit en somme",
+      "keywords": "double carré sin cos produit en somme",
+      "lead": "À lire dans un sens, la même formule double l'angle ; à l'envers, elle réduit le degré avant l'intégrale.",
+      "entries": [
+        {
+          "title": "Formules de l'angle double et de réduction",
+          "tex": "\\sin 2x=2\\sin x\\cos x,\\qquad \\cos 2x=2\\cos^2x-1",
+          "meaning": "La réduction donne $\\cos^2x=(1+\\cos2x)/2$ et $\\sin^2x=(1-\\cos2x)/2$.",
+          "condition": "$x$ réel. Quand on extrait la racine des formules de réduction, on choisit le signe selon l'angle.",
+          "kind": "proof",
+          "why": "En posant $a=b=x$ dans la formule d'addition, on obtient $\\cos2x=\\cos^2x-\\sin^2x$. Substituer $\\sin^2x=1-\\cos^2x$ ou $\\cos^2x=1-\\sin^2x$ puis résoudre pour chaque carré.",
+          "example": "$\\sin^2(15^\\circ)=(1-\\cos30^\\circ)/2=(2-\\sqrt3)/4$. Comme $15^\\circ$ est au premier quadrant, on choisit la racine positive si l'on veut $\\sin15^\\circ$."
+        },
+        {
+          "title": "Produit en somme",
+          "tex": "2\\sin a\\cos b=\\sin(a+b)+\\sin(a-b)",
+          "meaning": "Un produit se sépare en deux oscillations dont les angles sont la somme et la différence.",
+          "condition": "Pour tout couple d'angles $a,b$ mêmes unités. L'ordre compte car le sinus est impair : $a-b$ n'est pas $b-a$.",
+          "kind": "proof",
+          "why": "Sommons les développements de $\\sin(a+b)$ et $\\sin(a-b)$. Les termes $\\cos a\\sin b$ ont des signes opposés, il reste deux fois $\\sin a\\cos b$.",
+          "example": "$2\\sin(3x)\\cos x=\\sin(4x)+\\sin(2x)$. Le produit initial s'intègre alors terme à terme."
+        }
+      ],
+      "check": {
+        "question": "Calculer $\\sin^2(75^\\circ)$ et comparer avec $\\sin^2(15^\\circ)$.",
+        "hint": "Utiliser $\\cos150^\\circ=-\\cos30^\\circ$.",
+        "solution": "$\\sin^2(75^\\circ)=(1-\\cos150^\\circ)/2=(2+\\sqrt3)/4$. En ajoutant $(2-\\sqrt3)/4$ on obtient $1$, conforme à deux angles complémentaires."
+      }
+    },
+    {
+      "topic": "trig",
+      "title": "Trouver toutes les solutions par périodicité",
+      "keywords": "équation trigonométrique solution générale périodicité sin cos tan",
+      "lead": "Une même abscisse correspond à deux points sur le cercle. Une même direction de droite se reproduit après un demi-tour.",
+      "entries": [
+        {
+          "title": "Équations en sin et cosinus",
+          "tex": "\\cos x=\\cos a\\iff x=2k\\pi\\pm a",
+          "meaning": "Pour le sinus, les deux familles de $\\sin x=\\sin a$ sont $x=a+2k\\pi$ et $x=\\pi-a+2k\\pi$.",
+          "condition": "$x,a$ en radians, $k\\in\\mathbb Z$. Le membre de droite, de forme constante, doit appartenir à $[-1,1]$. Les deux familles peuvent coïncider aux bornes.",
+          "kind": "proof",
+          "why": "Sur le cercle unité, une même abscisse donne deux angles symétriques par $Ox$, une même ordonnée deux angles symétriques par $Oy$. Un tour complet ajoute $2\\pi$ sans changer les deux coordonnées.",
+          "example": "$\\cos x=1/2$ donne $x=2k\\pi\\pm\\pi/3$. Sur $[0,2\\pi)$ on obtient $\\pi/3$ et $5\\pi/3$."
+        },
+        {
+          "title": "Équations en tangente",
+          "tex": "\\tan x=\\tan a\\iff x=a+k\\pi",
+          "meaning": "Deux directions opposées d'une même droite ont la même pente.",
+          "condition": "$\\cos x\\cos a\\ne0$, $k\\in\\mathbb Z$, angles en radians.",
+          "kind": "proof",
+          "why": "En croisant : $\\sin x\\cos a-\\cos x\\sin a=0$, soit $\\sin(x-a)=0$. Sur le cercle, l'ordonnée vaut $0$ exactement aux angles $k\\pi$. Toutes les solutions trouvées ont un cosinus différent de $0$ car $\\cos a\\ne0$.",
+          "example": "$\\tan(2x)=1$ donne $2x=\\pi/4+k\\pi$, donc $x=\\pi/8+k\\pi/2$. On divise aussi la période par $2$."
+        }
+      ],
+      "check": {
+        "question": "Résoudre $2\\sin x\\cos x=\\sin x$ sur $[0,2\\pi)$.",
+        "hint": "Factoriser par $\\sin x$. Ne pas perdre la solution $0$ en divisant.",
+        "solution": "$\\sin x(2\\cos x-1)=0$. La première branche donne $0,\\pi$, la seconde $\\pi/3,5\\pi/3$. Les quatre vérifient l'équation ; le bord $2\\pi$ est exclu."
+      }
+    },
+    {
+      "topic": "limit",
+      "title": "Limite proche",
+      "keywords": "epsilon N limite suite inverse convergence ratio polynôme",
+      "lead": "Pour montrer qu'une suite tend vers $0$, trouver l'indice à partir duquel tous les termes entrent dans l'erreur choisie.",
+      "entries": [
+        {
+          "title": "Critère ε-N d'une limite de suite",
+          "tex": "u_n\\to L\\iff\\forall\\varepsilon>0,\\ \\exists N,\\ \\forall n\\ge N:\\ |u_n-L|<\\varepsilon",
+          "meaning": "La précision est fixée d'avance par celui qui contrôle. Le rang $N$ peut en dépendre.",
+          "condition": "$n,N$ entiers positifs, $L$ réel fini.",
+          "kind": "definition",
+          "why": "C'est la définition de la convergence. Appliquée à $u_n=1/n$ avec $N=\\lfloor1/\\varepsilon\\rfloor+1$. De $n\\ge N>1/\\varepsilon$ on tire $0<1/n<\\varepsilon$, donc $1/n\\to0$.",
+          "example": "Pour l'erreur $0{,}01$, choisir $N=101$. En $n=100$ l'erreur vaut exactement le seuil : l'inégalité stricte n'est pas encore satisfaite."
+        },
+        {
+          "title": "Ratio de deux expressions de degré 1",
+          "tex": "\\lim_{n\\to\\infty}\\frac{an+b}{cn+d}=\\frac ac",
+          "meaning": "Les coefficients du plus haut degré décident du rapport à long terme.",
+          "condition": "$a,b,c,d$ fixes, $c\\ne0$. Le dénominateur diffère de $0$ à partir d'un rang assez grand.",
+          "kind": "proof",
+          "why": "Diviser numérateur et dénominateur par $n>0$ : $(a+b/n)/(c+d/n)$. Les termes en $1/n$ tendent vers $0$. La règle du quotient s'applique car la limite du dénominateur vaut $c\\ne0$.",
+          "example": "$\\dfrac{3n-2}{2n+5}\\to\\dfrac32$. L'écart avec $3/2$ vaut $-19/(4n+10)$, donc la suite reste sous $3/2$ pour tout $n>0$."
+        }
+      ],
+      "check": {
+        "question": "Trouver le plus petit entier positif $N$ tel que $|5/n|<0{,}02$ pour tout $n\\ge N$.",
+        "hint": "Résoudre l'inégalité en $n$ et veiller au signe.",
+        "solution": "Comme $n>0$, la condition équivaut à $n>250$, donc $N=251$. En $250$ l'erreur vaut $0{,}02$ : aucun rang plus petit ne convient."
+      }
+    },
+    {
+      "topic": "limit",
+      "title": "Points omis et forme 0 sur 0",
+      "keywords": "limite fonction indéterminée 0 sur 0 simplification",
+      "lead": "La limite ne regarde que les points assez proches. Une expression peut être omise au point considéré alors que les deux expressions ont la même limite.",
+      "figure": "hole",
+      "entries": [
+        {
+          "title": "Supprimer un facteur commun",
+          "tex": "\\lim_{x\\to a}\\frac{x^2-a^2}{x-a}=2a",
+          "meaning": "Le $0/0$ obtenu par substitution directe signifie seulement que la substitution ne conclut pas.",
+          "condition": "$a$ réel. Pendant la simplification, on garde $x\\ne a$.",
+          "kind": "proof",
+          "why": "Pour $x\\ne a$, le numérateur vaut $(x-a)(x+a)$. Après division, l'expression vaut $x+a$ ; la distance à $2a$ est exactement $|x-a|$ et tend vers $0$.",
+          "example": "Pour $a=3$, la droite $y=x+3$ privé du point $(3,6)$ avec la fraction d'origine. La limite reste $6$."
+        },
+        {
+          "title": "Supprimer la racine par le conjugué",
+          "tex": "\\lim_{x\\to a}\\frac{\\sqrt x-\\sqrt a}{x-a}=\\frac1{2\\sqrt a}",
+          "meaning": "Le rapport des variations de la racine décroît quand le point de départ augmente.",
+          "condition": "$a>0$, $x\\ge0$, $x\\ne a$. Pour $a=0$ on ne regarde que la droite et il n'y a pas de limite finie.",
+          "kind": "proof",
+          "why": "Multiplier numérateur et dénominateur par $\\sqrt x+\\sqrt a>0$ : après annulation de $x-a$, il reste $1/(\\sqrt x+\\sqrt a)$. On utilise la continuité de la racine et $2\\sqrt a\\ne0$.",
+          "example": "Pour $a=4$ la limite vaut $1/4$. Pour $a=0$ l'expression vaut $1/\\sqrt x$ avec $x>0$ et diverge vers $+\\infty$ quand $x\\to0^+$."
+        }
+      ],
+      "check": {
+        "question": "Calculer $\\lim_{x\\to0}\\dfrac{\\sqrt{9+x}-3}{x}$.",
+        "hint": "Multiplier par le conjugué puis simplifier avec $x\\ne0$.",
+        "solution": "Pour $x$ proche de $0$ et différent de $0$, l'expression vaut $1/(\\sqrt{9+x}+3)$. Le dénominateur tend vers $6$, la limite est donc $1/6$."
+      }
+    },
+    {
+      "topic": "limit",
+      "title": "Deux limites trigonométriques fondamentales",
+      "keywords": "théorème de l'encadrement sin x sur x cos radian infinitésimal",
+      "lead": "Plus l'angle est petit, plus la longueur d'arc et l'ordonnée du point sur le cercle unité se rapprochent en proportion.",
+      "entries": [
+        {
+          "title": "Limite du sinus sur l'angle",
+          "tex": "\\lim_{x\\to0}\\frac{\\sin x}{x}=1",
+          "meaning": "Près de $0$, $\\sin x$ s'approche de $x$ avec une erreur petite par rapport à $|x|$.",
+          "condition": "$x$ mesuré en radians. Dans le quotient, $x\\ne0$.",
+          "kind": "proof",
+          "why": "Pour $0<x<\\pi/2$, comparer les aires du triangle inscrit, du secteur et du triangle délimité par la tangente en $(1,0)$ donne $\\sin x/2\\le x/2\\le\\tan x/2$, d'où $\\cos x\\le\\sin x/x\\le1$. Le théorème de l'encadrement fournit la limite de droite. Le quotient est pair, celle de gauche vaut aussi $1$.",
+          "example": "$\\sin(5x)/x=5\\sin(5x)/(5x)\\to5$. Si $x$ est mesuré en degrés, $\\sin(x^\\circ)/x\\to\\pi/180$."
+        },
+        {
+          "title": "Écart du cosinus par rapport à 1",
+          "tex": "\\lim_{x\\to0}\\frac{1-\\cos x}{x^2}=\\frac12",
+          "meaning": "$1-\\cos x$ est de l'ordre du carré de l'angle : divisé seul par $x$, sa limite vaut $0$.",
+          "condition": "Angle en radians, $x\\ne0$ dans le voisinage étudié.",
+          "kind": "proof",
+          "why": "Écrire $1-\\cos x=2\\sin^2(x/2)$ pour obtenir $\\tfrac12[\\sin(x/2)/(x/2)]^2$, puis appliquer la limite démontrée ci-dessus.",
+          "example": "$(1-\\cos3x)/x^2=9(1-\\cos3x)/(3x)^2\\to9/2$."
+        }
+      ],
+      "check": {
+        "question": "Calculer $\\lim_{x\\to0}\\dfrac{1-\\cos(2x)}{x\\sin(3x)}$.",
+        "hint": "Diviser numérateur et dénominateur par $x^2$.",
+        "solution": "Après division, le numérateur tend vers $2^2/2=2$. Le dénominateur tend vers $3$ car $\\sin(3x)/x\\to3$. Il diffère de $0$ pour $x$ proche de $0$ et différent de $0$, donc la limite vaut $2/3$."
+      }
+    },
+    {
+      "topic": "limit",
+      "title": "Limites exponentielles et logarithmiques",
+      "keywords": "nombre e Euler croissance continue intérêts composés ln limite",
+      "lead": "Pourquoi un produit répété d'un coefficient tendant vers $1$ peut-il donner autre chose que $1$ ?",
+      "entries": [
+        {
+          "title": "Logarithme près de 1",
+          "tex": "\\lim_{u\\to0}\\frac{\\ln(1+u)}u=1",
+          "meaning": "Pour de petites variations, le changement en échelle logarithmique approche l'ampleur du changement relatif.",
+          "condition": "$u>-1$ et $u\\ne0$. Utiliser la définition $\\ln x=\\int_1^x dt/t$ sur $x>0$.",
+          "kind": "proof",
+          "why": "Poser $t=1+su$ donne $\\ln(1+u)/u=\\int_0^1(1+su)^{-1}\\,ds$. L'intégrale reste entre les valeurs extrêmes de $1$ et $1/(1+u)$, quel que soit le signe de $u$ ; toutes deux tendent vers $1$.",
+          "example": "Pour $u=0{,}01$, $\\ln(1{,}01)\\approx0{,}00995$. Les deux valeurs sont proches mais ne coïncident qu'au premier ordre."
+        },
+        {
+          "title": "Limite de la puissance continue",
+          "tex": "\\lim_{x\\to+\\infty}\\left(1+\\frac{a}{x}\\right)^x=e^a",
+          "meaning": "La hausse de chaque étape décroît en raison inverse du nombre d'étapes : l'effet cumulé reste fini.",
+          "condition": "$a\\in\\mathbb R$ fixe. Le base est positive pour $x$ assez grand. $e$ est le nombre positif dont le logarithme naturel vaut $1$.",
+          "kind": "proof",
+          "why": "Pour $a\\ne0$, le logarithme de l'expression vaut $a\\ln(1+a/x)/(a/x)\\to a$ ; la fonction exponentielle continue donne $e^a$. Pour $a=0$, l'expression vaut toujours $1$.",
+          "example": "$(1+1/n)^n\\to e\\approx2{,}71828$. En $n=2$ la valeur n'est encore que $2{,}25$."
+        }
+      ],
+      "check": {
+        "question": "Calculer $\\lim_{n\\to\\infty}(1-2/n)^{3n}$ avec $n>2$.",
+        "hint": "Faire sortir l'exposant $3$ puis utiliser $a=-2$.",
+        "solution": "$(1-2/n)^n$ a une base positive et tend vers $e^{-2}$. Le cube vaut $e^{-6}$, positif et inférieur à $1$."
+      }
+    },
+    {
+      "topic": "limit",
+      "title": "Continuité et existence de solutions",
+      "keywords": "limite unilatérale Bolzano valeur intermédiaire bissection",
+      "lead": "Les deux extrémités ont des signes opposés. Qu'est-ce qui empêche le graphe de sauter l'axe sans le toucher ?",
+      "entries": [
+        {
+          "title": "Raccorder deux branches continues",
+          "tex": "\\lim_{x\\to a^-}f(x)=f(a)=\\lim_{x\\to a^+}f(x)",
+          "meaning": "La fonction est continue en un point intérieur si les deux branches s'y raccordent exactement à la valeur donnée.",
+          "condition": "$f$ est définie sur un voisinage de $a$. Aux bornes du domaine, on utilise la limite venant de l'intérieur du domaine.",
+          "kind": "definition",
+          "why": "Par définition, la continuité signifie $f(x)\\to f(a)$ quand $x\\to a$. La limite bilatérale existe si les deux limites unilatérales existent et sont égales. On peut choisir un rayon de voisinage plus petit que les deux rayons unilatéraux.",
+          "example": "Avec $f(x)=x^2$ pour $x<1$ et $f(x)=2x+m$ pour $x\\ge1$, il faut $1=2+m$. Pour $m=-1$, limites et $f(1)$ valent $1$."
+        },
+        {
+          "title": "Une solution entre les deux bornes",
+          "tex": "f(a)f(b)<0\\quad\\Longrightarrow\\quad\\exists c\\in(a,b): f(c)=0",
+          "meaning": "C'est un cas particulier du théorème des valeurs intermédiaires : au moins une solution est garantie.",
+          "condition": "$a<b$ et $f$ continue sur $[a,b]$. Pour déduire l'unicité, vérifier en plus la stricte monotonie.",
+          "kind": "proof",
+          "why": "Bissection. Si le milieu est solution, on s'arrête ; sinon on garde la moitié de signes opposés. En répétant sur des intervalles emboîtés de longueur tendant vers $0$, les deux séquences de bornes tendent vers le même $c$. La continuité impose que $f(c)$ ne soit ni positif ni négatif : il vaut $0$.",
+          "example": "$f(x)=x^3+x-1$ a $f(0)=-1$ et $f(1)=1$. Continue et strictement croissante, elle admet donc exactement une solution dans $(0,1)$."
+        }
+      ],
+      "check": {
+        "question": "Pourquoi $f(x)=1/x$ change de signe entre $-1$ et $1$ sans avoir de solution entre les deux ?",
+        "hint": "Vérifier tout l'interval avant d'appliquer le théorème.",
+        "solution": "Non définie en $0$, la fonction n'est pas continue sur $[-1,1]$. Si $1/x=0$ pour $x\\ne0$, multiplier par $x$ donne $1=0$, absurdité."
+      }
+    },
+    {
+      "topic": "derivative",
+      "title": "De la sécante à la tangente",
+      "keywords": "derivative définition différence quotient pente vitesse instantanée tangente",
+      "lead": "Sur le graphe $y=f(x)$, fixer un point et rapprocher le second. Que devient la pente de la droite qui les relie ?",
+      "figure": "secant",
+      "entries": [
+        {
+          "title": "Dérivée en un point",
+          "tex": "f'(a)=\\lim_{h\\to0}\\frac{f(a+h)-f(a)}{h}",
+          "meaning": "La dérivée est la vitesse de variation instantanée de la sortie par unité d'entrée.",
+          "condition": "$f$ définie autour de $a$, $h\\ne0$ dans le quotient. La limite bilatérale doit exister et être finie.",
+          "kind": "definition",
+          "why": "La pente de la sécante est le quotient de la variation d'ordonnée par la variation d'abscisse. Si les deux sens de rapprochement donnent la même pente finie, cette limite est la dérivée.",
+          "example": "Pour $f(x)=x^2$, le quotient vaut $(2ah+h^2)/h=2a+h\\to2a$. En $a=2$, la pente vaut $4$."
+        },
+        {
+          "title": "Équation de la tangente",
+          "tex": "y=f(a)+f'(a)(x-a)",
+          "meaning": "Cette droite est la meilleure approximation linéaire près de $a$ : l'erreur divisée par $|x-a|$ tend vers $0$.",
+          "condition": "$f$ dérivable en $a$. La tangente verticale, où la dérivée n'est pas finie, se traite à part.",
+          "kind": "proof",
+          "why": "Toute droite non verticale passant par le point s'écrit $y=f(a)+m(x-a)$. Diviser l'écart $f(x)-y$ par $x-a$ puis passer à la limite donne $f'(a)-m$. Seul $m=f'(a)$ rend cette limite égale à $0$.",
+          "example": "Pour $f(x)=x^2$ en $2$, la tangente est $y=4x-4$. Elle donne $2{,}01^2\\approx4{,}04$ alors que la valeur exacte est $4{,}0401$."
+        }
+      ],
+      "check": {
+        "question": "La fonction $f(x)=|x|$ est-elle continue et dérivable en $0$ ?",
+        "hint": "Comparer $|h|/h$ pour $h>0$ et $h<0$.",
+        "solution": "Comme $|x|\\to0=f(0)$, la fonction est continue en $0$. Le quotient vaut $1$ pour $h>0$ et $-1$ pour $h<0$ : les deux limites diffèrent, donc la dérivée n'existe pas."
+      }
+    },
+    {
+      "topic": "derivative",
+      "title": "Puissances et linéarité",
+      "keywords": "dérivée polynôme binôme de Newton coefficients degré",
+      "lead": "Le coefficient $n$ de la dérivée de $x^n$ vient des termes contenant exactement un facteur $h$.",
+      "entries": [
+        {
+          "title": "Dérivée des puissances entières positives",
+          "tex": "(x^n)'=nx^{n-1}",
+          "meaning": "Quand $x$ varie très peu, $x^n$ varie à une vitesse qui dépend du degré et de la position.",
+          "condition": "$n$ entier positif. Pour $n=1$ la dérivée vaut $1$ partout, y compris en $0$. La dérivée d'une constante est $0$.",
+          "kind": "proof",
+          "why": "Pour $n\\ge2$, développer $(x+h)^n$, retrancher $x^n$ puis diviser par $h\\ne0$ laisse $nx^{n-1}$ et des termes contenant au moins une puissance positive de $h$, qui tendent vers $0$. Pour $n=1$, le quotient vaut $1$.",
+          "example": "$(x^4)'=4x^3$. En $x=-2$ on obtient $-32$, cohérent avec le fait que $x^4$ décroît quand $x$ passe de $-2$ à $0$."
+        },
+        {
+          "title": "Somme et coefficients",
+          "tex": "(\\alpha f+\\beta g)'=\\alpha f'+\\beta g'",
+          "meaning": "La dérivée d'une somme se calcule en suivant la contribution de chaque fonction.",
+          "condition": "$\\alpha,\\beta$ constantes. $f$ et $g$ dérivables en ce point.",
+          "kind": "proof",
+          "why": "Séparer la différence de $\\alpha f+\\beta g$ en $\\alpha$ fois la différence de $f$ plus $\\beta$ fois celle de $g$ ; diviser par le même $h$ et utiliser la linéarité de la limite finie.",
+          "example": "$y=3x^4-5x^2+7$ donne $y'=12x^3-10x$. La constante $7$ décale le graphe vers le haut sans changer la pente."
+        }
+      ],
+      "check": {
+        "question": "Trouver la tangente de $f(x)=x^3-2x+1$ en $x=-1$.",
+        "hint": "Calculer séparément $f(-1)$ et $f'(-1)$ puis utiliser le point et la pente.",
+        "solution": "$f(-1)=-1+2+1=2$ et $f'(x)=3x^2-2$ donne $f'(-1)=1$. Donc $y=2+(x+1)=x+3$ ; en $x=-1$ la droite vaut bien $2$."
+      }
+    },
+    {
+      "topic": "derivative",
+      "title": "Produit, réciproque et quotient",
+      "keywords": "règles de dérivation multiplication division fonction rationnelle product quotient",
+      "lead": "Quand la longueur et la largeur varient toutes deux, l'aire reçoit une hausse des deux côtés.",
+      "entries": [
+        {
+          "title": "Règle du produit",
+          "tex": "(uv)'=u'v+uv'",
+          "meaning": "Dans chaque terme, on garde un facteur à sa valeur initiale et on prend la vitesse de variation de l'autre.",
+          "condition": "$u,v$ dérivables en ce point, donc continues en ce point.",
+          "kind": "proof",
+          "why": "Poser $\\Delta u=u(x+h)-u(x)$ et de même pour $v$ : $\\Delta(uv)=v\\Delta u+u\\Delta v+\\Delta u\\Delta v$. Divisant par $h$, le dernier terme tend vers $u'(x)\\cdot0=0$ car $\\Delta v\\to0$.",
+          "example": "Avec $u=x^2,v=x+1$ on obtient $2x(x+1)+x^2=3x^2+2x$. Développer le produit avant de dériver donne le même résultat."
+        },
+        {
+          "title": "Règle du quotient",
+          "tex": "\\left(\\frac uv\\right)'=\\frac{u'v-uv'}{v^2}",
+          "meaning": "Si le dénominateur croît pendant que le numérateur reste fixe, le quotient décroît. Le signe moins traduit l'influence du dénominateur.",
+          "condition": "$u,v$ dérivables et $v(x)\\ne0$. Par continuité, $v$ diffère aussi de $0$ assez près de $x$.",
+          "kind": "proof",
+          "why": "La différence $1/v(x+h)-1/v(x)$ vaut $-\\Delta v/[v(x+h)v(x)]$. Diviser par $h$ puis passer à la limite donne $(1/v)'=-v'/v^2$. Appliquer la règle du produit à $u(1/v)$ puis réduire au même dénominateur.",
+          "example": "Pour $y=(x+1)/(x-1)$, $y'=[(x-1)-(x+1)]/(x-1)^2=-2/(x-1)^2$ quand $x\\ne1$."
+        }
+      ],
+      "check": {
+        "question": "Calculer la dérivée de $y=(x^2-1)/(x-1)$ et préciser le domaine.",
+        "hint": "Factoriser le numérateur ou appliquer la règle du quotient ; garder la condition initiale.",
+        "solution": "Le domaine est $x\\ne1$. Après simplification $y=x+1$, donc $y'=1$ sur ce domaine. En $1$ la fonction d'origine n'est pas définie : pas de dérivée en ce point."
+      }
+    },
+    {
+      "topic": "derivative",
+      "title": "Fonctions composées et fonctions trigonométriques",
+      "keywords": "règle de la chaîne chain rule sin cos tan fonction interne",
+      "lead": "Changer la variable d'entrée peut accélérer le graphe plusieurs fois. Ce coefficient doit apparaître dans la dérivée.",
+      "entries": [
+        {
+          "title": "Règle de la chaîne",
+          "tex": "(f\\circ g)'(x)=f'(g(x))\\,g'(x)",
+          "meaning": "La vitesse de $x$ à $g(x)$ multiplie la vitesse de $g(x)$ jusqu'à la sortie finale.",
+          "condition": "$g$ dérivable en $x$, $f$ dérivable en $u=g(x)$, et la composée est définie autour de $x$.",
+          "kind": "proof",
+          "why": "Écrire $f(u+k)-f(u)=[f'(u)+r(k)]k$ avec $r(k)\\to0$ et $r(0)=0$. Substituer $k=g(x+h)-g(x)\\to0$, diviser par $h$ puis passer à la limite. La méthode reste valable si $k=0$ à quelques étapes.",
+          "example": "$[(3x^2+1)^4]'=4(3x^2+1)^3\\cdot6x$. En $x=0$ la vitesse de la variable interne vaut $0$ : toute la dérivée vaut $0$."
+        },
+        {
+          "title": "Dérivées du sinus et du cosinus",
+          "tex": "(\\sin x)'=\\cos x,\\qquad(\\cos x)'=-\\sin x",
+          "meaning": "La pente de chaque coordonnée sur le cercle donne l'autre coordonnée avec le signe correspondant au sens de rotation.",
+          "condition": "$x$ mesuré en radians. En degrés, la règle de la chaîne impose un facteur $\\pi/180$.",
+          "kind": "proof",
+          "why": "Développer $\\sin(x+h)$, retrancher $\\sin x$ puis diviser par $h$. Les deux quotients fondamentaux $(\\cos h-1)/h\\to0$ et $\\sin h/h\\to1$ laissent $\\cos x$. Avec $\\cos x=\\sin(x+\\pi/2)$ on obtient la seconde dérivée.",
+          "example": "$[\\cos(3x)]'=-3\\sin(3x)$. La règle du quotient sur $\\tan x=\\sin x/\\cos x$ donne $(\\tan x)'=1/\\cos^2x$ si $\\cos x\\ne0$."
+        }
+      ],
+      "check": {
+        "question": "Trouver la dérivée de $y=\\sin^2(2x)$ en $x=\\pi/8$.",
+        "hint": "De l'extérieur vers l'intérieur : carré, sin, puis multiplication par $2$.",
+        "solution": "$y'=2\\sin(2x)\\cos(2x)\\cdot2=2\\sin(4x)$. En $x=\\pi/8$ : $2\\sin(\\pi/2)=2$."
+      }
+    },
+    {
+      "topic": "derivative",
+      "title": "Fonctions exponentielles et logarithmiques",
+      "keywords": "dérivée ln log base a nombre e exposant réel",
+      "lead": "Le logarithme transforme une variation en rapport puis en différence ; l'inverse donne la dérivée de l'exponentielle.",
+      "entries": [
+        {
+          "title": "Dérivée du logarithme",
+          "tex": "(\\ln x)'=\\frac1x,\\qquad(\\log_a x)'=\\frac1{x\\ln a}",
+          "meaning": "Pour une base supérieure à $1$, une même hausse absolue produit un changement de logarithme plus petit à partir d'une valeur initiale plus grande.",
+          "condition": "$x>0$, $a>0$, $a\\ne1$. Sur chaque intervalle évitant $0$, $(\\ln|x|)'=1/x$.",
+          "kind": "proof",
+          "why": "Pour $h$ assez petit, le quotient de $\\ln x$ vaut $\\ln(1+h/x)/h$. Avec $u=h/x$ il devient $[\\ln(1+u)/u]/x\\to1/x$. Le changement de base puis la dérivée donnent la seconde formule.",
+          "example": "$[\\ln(x^2+1)]'=2x/(x^2+1)$ pour tout $x$. En $x=1$ la pente vaut $1$."
+        },
+        {
+          "title": "Dérivée de l'exponentielle",
+          "tex": "(e^x)'=e^x,\\qquad(a^x)'=a^x\\ln a",
+          "meaning": "La vitesse de variation est proportionnelle à la valeur courante. La base qui rend le coefficient égal à $1$ est $e$.",
+          "condition": "$a>0$ constante. Pour $a=1$ le membre de droite vaut $0$, comme la dérivée d'une constante.",
+          "kind": "theorem",
+          "why": "Par le théorème de la dérivée de la fonction réciproque, $(\\ln t)'=1/t\\ne0$ pour $t>0$ : la dérivée de la réciproque en $x$ vaut $1/(1/e^x)=e^x$. Écrire $a^x=e^{x\\ln a}$ puis appliquer la règle de la chaîne.",
+          "example": "$(2^{3x})'=3(\\ln2)2^{3x}$. Pour un exposant réel fixe $r$, écrire $x^r=e^{r\\ln x}$ donne $(x^r)'=rx^{r-1}$ sur $x>0$."
+        }
+      ],
+      "check": {
+        "question": "Calculer la dérivée de $y=x^x$ sur $x>0$ et trouver où elle vaut $0$.",
+        "hint": "Réécrire $x^x=e^{x\\ln x}$ car base et exposant varient tous deux.",
+        "solution": "$y'=e^{x\\ln x}(\\ln x+1)=x^x(\\ln x+1)$. Le facteur $x^x$ étant positif, $y'=0$ exactement quand $\\ln x=-1$, soit $x=1/e$."
+      }
+    },
+    {
+      "topic": "survey",
+      "title": "Du signe de la dérivée à la variation",
+      "keywords": "étude de fonction théorème des valeurs intermédiaires Lagrange Rolle monotone extrêmes",
+      "lead": "Une dérivée positive en chaque point permet de comparer deux valeurs éloignées grâce au théorème des valeurs intermédiaires.",
+      "figure": "cubic",
+      "entries": [
+        {
+          "title": "Théorème des valeurs intermédiaires",
+          "tex": "f(b)-f(a)=f'(c)(b-a),\\qquad a<c<b",
+          "meaning": "Au moins une tangente est parallèle à la sécante reliant les deux extrémités.",
+          "condition": "$a<b$, $f$ continue sur $[a,b]$ et dérivable sur $(a,b)$.",
+          "kind": "theorem",
+          "why": "Poser $m=[f(b)-f(a)]/(b-a)$ et $g(x)=f(x)-m(x-a)$. $g$ a des valeurs égales aux bornes et vérifie le théorème de Rolle : il existe $c$ avec $g'(c)=0$, soit $f'(c)=m$.",
+          "example": "Sur $[1,5]$ avec $f(x)=x^2$, la pente de la sécante vaut $(25-1)/4=6$. Résoudre $2c=6$ donne $c=3$ dans l'intervalle."
+        },
+        {
+          "title": "Critères de variation",
+          "tex": "x_1<x_2,\\quad f'>0\\Rightarrow f(x_1)<f(x_2)",
+          "meaning": "Si $f'>0$ sur l'intervalle, la fonction est strictement croissante. Si $f'<0$ sur tout l'intervalle, $x_1<x_2$ donne $f(x_1)>f(x_2)$ : strictement décroissante.",
+          "condition": "$f$ dérivable sur l'intervalle. Pour inclure une borne, il faut y être continue.",
+          "kind": "proof",
+          "why": "Choisir $x_1<x_2$ dans l'intervalle. Par le théorème ci-dessus, $f(x_2)-f(x_1)=f'(c)(x_2-x_1)$. Le second facteur étant positif, le signe de la différence est exactement celui de $f'(c)$.",
+          "example": "$f(x)=x^3-3x$ a $f'=3(x-1)(x+1)$ : croissante sur $(-\\infty,-1)$ et $(1,+\\infty)$, décroissante sur $(-1,1)$."
+        }
+      ],
+      "check": {
+        "question": "Si $f'(0)=0$, la fonction cesse-t-elle forcément d'augmenter en passant par $0$ ?",
+        "hint": "Comparer deux valeurs quelconques de $x^3$.",
+        "solution": "Non. Pour $f(x)=x^3$, $f'(0)=0$. Si $a<b$ alors $b^3-a^3=(b-a)(a^2+ab+b^2)>0$, le second facteur n'étant égal à $0$ que pour $a=b=0$. La fonction reste strictement croissante."
+      }
+    },
+    {
+      "topic": "survey",
+      "title": "Points stationnaires, extrêmes et bornes",
+      "keywords": "Fermat maximum minimum valeurs extrêmes table de variation",
+      "lead": "Résoudre la dérivée ne dresse qu'une liste de candidats : le signe de part et d'autre et le domaine fixent le rôle de chaque point.",
+      "entries": [
+        {
+          "title": "Condition nécessaire à un extremum intérieur",
+          "tex": "f'(c)=0",
+          "meaning": "Au sommet ou au creux régulier, la tangente est horizontale. L'inverse peut être faux.",
+          "condition": "$c$ intérieur au domaine et $f$ dérivable en $c$. Un extrémité ou un coin n'a pas besoin d'avoir une dérivée égale à $0$.",
+          "kind": "proof",
+          "why": "Au maximum, pour $h$ assez petit, $f(c+h)-f(c)\\le0$. Divisé par $h>0$ le quotient est négatif ou nul, par $h<0$ il est positif ou nul ; les deux limites étant égales, elles valent $0$. Le minimum est analogue avec les signes inversés.",
+          "example": "La dérivée de $x^3-3x$ passe de positif à négatif en $-1$ et inversement en $1$ : maximum $2$, minimum $-2$. $x^3$ a un point stationnaire en $0$ mais aucun extremum."
+        },
+        {
+          "title": "Comparer les valeurs sur un intervalle fermé",
+          "tex": "E=\\{a,b\\}\\cup\\{x\\in(a,b):f'(x)=0\\}\\cup D",
+          "meaning": "Appeler $D$ l'ensemble des points de $(a,b)$ sans dérivée. Si $E$ est fini, comparer les valeurs de $f$ sur $E$ donne le maximum et le minimum sur tout l'intervalle.",
+          "condition": "$f$ continue sur l'intervalle fermé fini $[a,b]$ avec $a<b$. Ne pas appliquer telle quelle cette procédure à un intervalle ouvert.",
+          "kind": "theorem",
+          "why": "Le théorème de l'existence des extrêmes garantit que les deux valeurs sont atteintes. Un point atteint est une borne ou un point intérieur ; s'il est intérieur et dérivable, la condition nécessaire démontrée impose une dérivée égale à $0$.",
+          "example": "Sur $[-2,2]$ avec $f(x)=|x-1|$, on examine $-2,1,2$. Les valeurs sont $3,0,1$ : maximum $3$, minimum $0$."
+        }
+      ],
+      "check": {
+        "question": "Trouver le maximum et le minimum de $x^3-3x$ sur $[0,3]$.",
+        "hint": "Ne garder que les points stationnaires dans l'intervalle, puis ajouter les deux bornes.",
+        "solution": "$f'=3(x^2-1)$ ne s'annule qu'en $1$ dans l'intervalle. Les trois valeurs sont $f(0)=0$, $f(1)=-2$, $f(3)=18$ : maximum $18$ en $3$, minimum $-2$ en $1$."
+      }
+    },
+    {
+      "topic": "survey",
+      "title": "Asymptotes et points sautés",
+      "keywords": "asymptotes verticale horizontale oblique rationnelle degré un sur degré un",
+      "lead": "Le zéro du dénominateur est le point à examiner. Pour savoir si le graphe part à l'infini ou s'il manque seulement un point, regardez la limite.",
+      "entries": [
+        {
+          "title": "Rationnelle de degré un sur degré un",
+          "tex": "\\frac{ax+b}{cx+d}=\\frac ac+\\frac{bc-ad}{c(cx+d)}",
+          "meaning": "Quand $ad-bc\\ne0$, le graphe a une asymptote horizontale $y=a/c$ et une asymptote verticale $x=-d/c$.",
+          "condition": "$c\\ne0$, $cx+d\\ne0$. Si $ad-bc=0$, l'expression vaut une constante sur le domaine et est omise en $-d/c$.",
+          "kind": "proof",
+          "why": "Soustraire $a/c$ puis réduire au même dénominateur comme ci-dessus : le reste tend vers $0$ quand $|x|\\to\\infty$. Si le numérateur du reste diffère de $0$, son module croît sans limite quand le dénominateur tend vers $0$.",
+          "example": "$(2x+1)/(x-3)=2+7/(x-3)$ : les deux asymptotes sont $y=2$ et $x=3$. En revanche $(2x-6)/(x-3)$ ne fait que manquer du point $(3,2)$."
+        },
+        {
+          "title": "Trouver l'asymptote oblique",
+          "tex": "m=\\lim_{x\\to+\\infty}\\frac{f(x)}x,\\qquad b=\\lim_{x\\to+\\infty}[f(x)-mx]",
+          "meaning": "Si l'écart vertical tend vers $0$, la droite $y=mx+b$ décrit le comportement.",
+          "condition": "Deux limites finies et $m\\ne0$. Calculer à part du côté de $-\\infty$ si nécessaire. Pour $m=0$ on traite l'asymptote horizontale.",
+          "kind": "definition",
+          "why": "Si $f(x)=mx+b+r(x)$ avec $r(x)\\to0$, diviser par $x$ donne la limite $m$, puis retrancher $mx$ donne la limite $b$. Inversement, la seconde limite signifie exactement $f(x)-(mx+b)\\to0$.",
+          "example": "$(x^2+1)/(x-1)=x+1+2/(x-1)$ : $y=x+1$ est l'asymptote oblique des deux côtés de l'infini."
+        }
+      ],
+      "check": {
+        "question": "Trouver les asymptotes de $f(x)=(3x-6)/(2x-4)$.",
+        "hint": "Comparer les zéros du numérateur et du dénominateur avant de conclure sur l'asymptote verticale.",
+        "solution": "Pour $x\\ne2$ la fonction vaut $3/2$. La limite en $2$ est finie : pas d'asymptote verticale. Pour $x\\to\\pm\\infty$, $f(x)-3/2=0$ : par définition de la limite, $y=3/2$ est asymptote horizontale."
+      }
+    },
+    {
+      "topic": "survey",
+      "title": "Compter les intersections avec un paramètre",
+      "keywords": "cubique quartique double racine discussion nombre de solutions distinctes",
+      "lead": "Faire glisser la droite horizontale $y=m$ sur le graphe. Le nombre d'intersections change quand elle passe par un extremum.",
+      "entries": [
+        {
+          "title": "Fonction cubique à deux points de retour",
+          "tex": "x^3-3x=m,\\qquad f(-1)=2,\\quad f(1)=-2",
+          "meaning": "Pour $-2<m<2$, trois racines réelles distinctes ; pour $|m|=2$, deux ; pour $|m|>2$, une seule.",
+          "condition": "$m$ réel. On compte les solutions distinctes ; un point de contact ne compte qu'une fois.",
+          "kind": "proof",
+          "why": "Comme $f'(x)=3(x^2-1)$, les trois branches continues montent de $-\\infty$ à $2$, descendent de $2$ à $-2$, puis remontent vers $+\\infty$. Sur chaque branche monotone, chaque niveau du sens est atteint une seule fois. L'extrémité commune ne compte qu'une fois.",
+          "example": "Pour $m=2$, $x^3-3x-2=(x-2)(x+1)^2$. Les deux intersections correspondent à $x=-1$ et $x=2$."
+        },
+        {
+          "title": "Changement de variable dans un quartique",
+          "tex": "ax^4+bx^2+c=m\\iff at^2+bt+c-m=0,\\quad t=x^2",
+          "meaning": "Chaque solution $t>0$ correspond à deux solutions $x$ opposées. La valeur $t=0$ ne donne qu'une seule valeur de $x$.",
+          "condition": "$a\\ne0$. Pour des $x$ réels on ne garde que les solutions $t\\ge0$. Une double solution de l'équation en $t$ ne compte qu'une fois lorsqu'on compte les valeurs.",
+          "kind": "proof",
+          "why": "L'image de $x\\mapsto x^2$ est $[0,+\\infty)$. Le réciproque de $t>0$ est $\\{-\\sqrt t,\\sqrt t\\}$, celui de $0$ est $\\{0\\}$, celui de $t<0$ est vide.",
+          "example": "$x^4-5x^2+4=0$ donne $(t-1)(t-4)=0$, donc $x=\\pm1,\\pm2$ ; toutes vérifient l'équation."
+        }
+      ],
+      "check": {
+        "question": "Nombre de solutions distinctes de $(x^2-1)^2=m$ pour $m=0,1,4$.",
+        "hint": "Résoudre $x^2=1\\pm\\sqrt m$ et regrouper les valeurs identiques.",
+        "solution": "Pour $m=0$, $x^2=1$ : $2$ solutions. Pour $m=1$, $x^2=0$ ou $2$ : $3$ solutions. Pour $m=4$, seul $x^2=3$ convient : $2$ solutions."
+      }
+    },
+    {
+      "topic": "integral",
+      "title": "Primitive et constante C",
+      "keywords": "table des primitives exposant négatif logarithme intégrale indéterminée",
+      "lead": "Pourquoi la primitive de $1/x$ demande-t-elle à la fois la valeur absolue et une constante ?",
+      "entries": [
+        {
+          "title": "Famille de primitives sur un intervalle",
+          "tex": "F'=f\\quad\\Longrightarrow\\quad\\int f(x)\\,dx=F(x)+C",
+          "meaning": "La dérivée perd l'information sur la hauteur initiale. $C$ représente tous les choix possibles de cette hauteur.",
+          "condition": "$F$ est une primitive de $f$ sur un intervalle. Sur des intervalles disjoints, on peut choisir des constantes différentes.",
+          "kind": "proof",
+          "why": "Si $G'=f$ alors $(G-F)'=0$. Le théorème des valeurs intermédiaires appliqué à $G-F$ montre qu'elle est constante entre deux points quelconques. Inversement, toute $F+C$ a pour dérivée $f$.",
+          "example": "Sachant $F'(x)=2x$ et $F(1)=5$, de $F(x)=x^2+C$ on tire $C=4$, donc $F(x)=x^2+4$."
+        },
+        {
+          "title": "Puissances et exception de l'exposant moins un",
+          "tex": "\\int x^r\\,dx=\\frac{x^{r+1}}{r+1}+C,\\quad \\int\\frac{dx}{x}=\\ln|x|+C",
+          "meaning": "On augmente l'exposant d'un, puis on divise pour compenser le coefficient créé par la dérivation. Pour $r=-1$, cette règle demanderait de diviser par $0$.",
+          "condition": "Pour $r$ réel, la première formule s'applique sur $x>0$ avec $r\\ne-1$. Pour $r$ entier non négatif, elle vaut sur tout $\\mathbb R$. La formule suivante s'applique sur chaque intervalle excluant $0$.",
+          "kind": "proof",
+          "why": "La dérivée de $x^{r+1}/(r+1)$ vaut $x^r$. Pour $x>0$, $(\\ln x)'=1/x$. Pour $x<0$, $[\\ln(-x)]'=(-1)/(-x)=1/x$.",
+          "example": "Sur $x>0$, $\\int(3x^2+2/x)\\,dx=x^3+2\\ln x+C$. On vérifie en dérivant chaque terme."
+        }
+      ],
+      "check": {
+        "question": "Trouver la primitive de $1/x$ sur $(-\\infty,0)$ avec $F(-1)=3$.",
+        "hint": "Écrire $|x|=-x$ sur le domaine donné.",
+        "solution": "$F(x)=\\ln(-x)+C$. Comme $\\ln1=0$, on obtient $C=3$. On vérifie $F'(x)=1/x$ et $F(-1)=3$. Cette condition ne détermine pas la constante du côté positif."
+      }
+    },
+    {
+      "topic": "integral",
+      "title": "Somme de Riemann et théorème fondamental",
+      "keywords": "aires signées Newton-Leibniz intégrale définie cumul",
+      "lead": "L'intégrale mesure un cumul. Pourquoi une seule primitive évaluée aux deux bornes donne-t-elle ce cumul ?",
+      "figure": "riemann",
+      "entries": [
+        {
+          "title": "Somme des tranches",
+          "tex": "\\int_a^b f(x)\\,dx=\\lim_{n\\to\\infty}\\sum_{i=1}^n f(a+i\\Delta x)\\Delta x",
+          "meaning": "Chaque tranche a pour largeur $\\Delta x=(b-a)/n$. La hauteur à droite porte le signe de la fonction.",
+          "condition": "$a<b$ et $f$ continue sur $[a,b]$ sont des conditions suffisantes. $n$ est le nombre de sous-intervalles égaux.",
+          "kind": "definition",
+          "why": "L'intégrale de Riemann est la limite commune des sommes quand la plus grande largeur des sous-intervalles tend vers $0$. La continuité sur un compact étant uniforme, l'écart entre somme supérieure et inférieure tend vers $0$ : le choix à droite donne donc la même limite.",
+          "example": "Sur $[0,1]$ avec $f(x)=x^2$, la somme de droite vaut $\\sum_{i=1}^n i^2/n^3=(n+1)(2n+1)/(6n^2)\\to1/3$."
+        },
+        {
+          "title": "Formule de Newton–Leibniz",
+          "tex": "\\int_a^b f(x)\\,dx=F(b)-F(a)",
+          "meaning": "Une primitive enregistre la valeur cumulée jusqu'à chaque repère. La différence des deux repères annule la partie antérieure à l'intervalle.",
+          "condition": "$f$ continue sur $[a,b]$. $F$ continue sur l'intervalle et $F'=f$ à l'intérieur.",
+          "kind": "proof",
+          "why": "Poser $G(x)=\\int_a^x f(t)\\,dt$. Le quotient de différence de $G$ vaut la moyenne de $f$ entre $x$ et $x+h$. Par continuité cette moyenne tend vers $f(x)$. Donc $G'=F'$ et $G-F$ est constante ; avec $G(a)=0$ on conclut.",
+          "example": "$\\int_0^1 x^2\\,dx=[x^3/3]_0^1=1/3$, cohérent avec la limite de la somme des rectangles."
+        }
+      ],
+      "check": {
+        "question": "Soit $G(x)=\\int_1^{x^2}(1+t^2)\\,dt$. Calculer $G'(2)$.",
+        "hint": "Combiner la dérivée d'une fonction intégrale et la règle de la chaîne.",
+        "solution": "La borne supérieure est $u=x^2$, donc $G'(x)=(1+u^2)u'=2x(1+x^4)$ d'où $G'(2)=4(1+16)=68$. La borne inférieure fixe n'apporte rien à la dérivée."
+      }
+    },
+    {
+      "topic": "integral",
+      "title": "Changement de variable et de bornes",
+      "keywords": "intégrale substitution composée changement de variable trigonométrique",
+      "lead": "Le changement de variable inverse la règle de la chaîne. Un petit facteur comme $2x$ décide si l'on peut substituer directement.",
+      "entries": [
+        {
+          "title": "Changer la variable",
+          "tex": "\\int f(g(x))g'(x)\\,dx=F(g(x))+C",
+          "meaning": "Le signe qui révèle une substitution : la fonction interne accompagne sa propre dérivée. L'écart n'est qu'une constante différente de $0$.",
+          "condition": "$g$ dérivable sur l'intervalle, $F'=f$ sur un intervalle contenant toutes les valeurs de $g$.",
+          "kind": "proof",
+          "why": "Par la règle de la chaîne, $[F(g(x))]'=F'(g(x))g'(x)$. Remplacer $F'=f$ puis utiliser la définition d'une primitive.",
+          "example": "$\\int x\\cos(x^2)\\,dx=\\tfrac12\\sin(x^2)+C$. La dérivée du membre de droite vaut $\\tfrac12\\cos(x^2)\\cdot2x$."
+        },
+        {
+          "title": "Changer les deux bornes",
+          "tex": "\\int_a^b f(g(x))g'(x)\\,dx=\\int_{g(a)}^{g(b)} f(u)\\,du",
+          "meaning": "Les nouvelles bornes valent la nouvelle variable aux deux anciennes extrémités. Inverser les bornes change le signe de l'intégrale.",
+          "condition": "$g$ dérivable sur $[a,b]$ avec dérivée continue, $f$ continue sur un intervalle contenant l'image de $g$. La formule n'exige pas que $g$ soit injective.",
+          "kind": "proof",
+          "why": "Par la formule de Newton–Leibniz, les deux membres valent $F(g(b))-F(g(a))$. Si $g(a)=g(b)$ la différence vaut $0$, alors même que l'intégrande diffère de $0$ en de nombreux points.",
+          "example": "Avec $u=1+x^2$, $\\int_0^1 2x/(1+x^2)\\,dx=\\int_1^2 du/u=\\ln2$."
+        }
+      ],
+      "check": {
+        "question": "Calculer $\\int_0^{\\pi/2}\\sin x\\cos^2x\\,dx$ en posant $u=\\cos x$.",
+        "hint": "Garder ensemble le signe de $du=-\\sin x\\,dx$ et les deux nouvelles bornes.",
+        "solution": "En $0$, $u=1$ ; en $\\pi/2$, $u=0$. L'intégrale vaut $-\\int_1^0u^2\\,du=\\int_0^1 u^2\\,du=1/3$. Le résultat positif est cohérent avec le signe de l'intégrande."
+      }
+    },
+    {
+      "topic": "integral",
+      "title": "Intégration par parties",
+      "keywords": "intégration par parties primitive x e puissance logarithme récurrence",
+      "lead": "Il existe des produits difficiles à intégrer directement mais dont un facteur se simplifie par dérivation.",
+      "entries": [
+        {
+          "title": "Inverser la règle du produit",
+          "tex": "\\int_a^b u\\,dv=[uv]_a^b-\\int_a^b v\\,du",
+          "meaning": "On transfère la dérivée de $v$ vers $u$ et garde le produit aux bornes. Ici $dv=v'(x)\\,dx$ et $du=u'(x)\\,dx$.",
+          "condition": "$u,v$ dérivables sur l'intervalle avec dérivée continue. Pour une primitive, utiliser $uv-\\int v\\,du$ : une seule constante finale suffit.",
+          "kind": "proof",
+          "why": "De $(uv)'=u'v+uv'$, intégrer sur $[a,b]$. Le membre de gauche vaut $u(b)v(b)-u(a)v(a)$ ; on passe l'intégrale contenant $u'v$ à droite.",
+          "example": "$\\int_0^1 xe^x\\,dx=[xe^x]_0^1-\\int_0^1 e^x\\,dx=e-(e-1)=1$. On choisit $u=x$ car $u'=1$."
+        },
+        {
+          "title": "Primitive du logarithme",
+          "tex": "\\int\\ln x\\,dx=x\\ln x-x+C",
+          "meaning": "Le facteur manquant dans le produit est $1$. La dérivée du logarithme et la primitive de $1$ s'annulent.",
+          "condition": "$x>0$. Si la borne inférieure vaut $0$, il faut traiter la limite à part.",
+          "kind": "proof",
+          "why": "Choisir $u=\\ln x$ et $dv=dx$ : alors $v=x$ et $v\\,du=x\\,dx/x=dx$. La formule par parties donne le résultat. Vérification : $(x\\ln x-x)'=\\ln x+1-1$.",
+          "example": "$\\int_1^e\\ln x\\,dx=[x\\ln x-x]_1^e=0-(-1)=1$."
+        }
+      ],
+      "check": {
+        "question": "Calculer $\\int_0^1 x^2e^x\\,dx$.",
+        "hint": "Poser $u=x^2$ puis réutiliser le résultat $\\int_0^1 xe^x\\,dx$ ci-dessus.",
+        "solution": "Le produit aux bornes vaut $[x^2e^x]_0^1=e$. Il reste $2\\int_0^1 xe^x\\,dx=2$. Résultat : $e-2\\approx0{,}7183$."
+      }
+    },
+    {
+      "topic": "integral",
+      "title": "Aires, déplacement et distance",
+      "keywords": "valeur absolue intersection changement de signe vitesse aires signées",
+      "lead": "Le mesurage signé peut valoir $0$ même après un trajet très long.",
+      "figure": "area",
+      "entries": [
+        {
+          "title": "Aire entre deux graphes",
+          "tex": "S=\\int_a^b |f(x)-g(x)|\\,dx",
+          "meaning": "La hauteur de chaque bande verticale est la distance entre les deux ordonnées. La partie sous l'axe des abscisses apporte aussi une aire positive.",
+          "condition": "$a<b$, les deux fonctions continues sur l'intervalle. Sans valeur absolue, il faut déterminer l'ordre sur chaque intervalle.",
+          "kind": "argument",
+          "why": "Pour chaque $x$, la grande moins la petite vaut $\\max(f,g)-\\min(f,g)=|f-g|$. Multiplier cette hauteur par la largeur de la tranche, sommer, puis faire tendre la plus grande largeur vers $0$.",
+          "example": "Sur $[0,1]$ entre $y=x$ et $y=x^2$, la droite est au-dessus. L'aire vaut $\\int_0^1(x-x^2)\\,dx=1/2-1/3=1/6$ unités carrées."
+        },
+        {
+          "title": "Déplacement et distance parcourue",
+          "tex": "\\Delta s=\\int_a^b v(t)\\,dt,\\qquad D=\\int_a^b |v(t)|\\,dt",
+          "meaning": "Le déplacement note le résultat net selon l'axe choisi ; la distance parcourue ajoute l'aller et le retour.",
+          "condition": "Mouvement rectiligne, position $s(t)$ dérivée continue $v(t)$. Si $t$ est en secondes et $v$ en m/s, les deux intégrales sont en mètres.",
+          "kind": "argument",
+          "why": "Comme $s'=v$, la première intégrale vaut $s(b)-s(a)$. Sur chaque intervalle de sens unique, la distance vaut la valeur absolue du déplacement ; la somme donne l'intégrale de la vitesse $|v|$, formule de la longueur du trajet.",
+          "example": "Sur $[0,2]$ secondes, $v(t)=t-1$ m/s. Les deux triangles ont une aire de $1/2$. Déplacement $0$ m, distance parcourue $1$ m."
+        }
+      ],
+      "check": {
+        "question": "Calculer l'aire entre $y=x$ et $y=x^2$ sur $[0,2]$.",
+        "hint": "Les deux courbes s'échangent en $x=1$ : séparer l'intégrale en ce point.",
+        "solution": "Sur $[0,1]$ on obtient $1/6$. Sur $[1,2]$, $\\int_1^2(x^2-x)\\,dx=[x^3/3-x^2/2]_1^2=5/6$. Total : $1$ unité carrée."
+      }
+    },
+    {
+      "topic": "integral",
+      "title": "Volumes par sections",
+      "keywords": "solide de révolution disque anneau de Cavalieri sections",
+      "lead": "Quand on fait tourner un domaine autour d'un axe, on mesure la distance à l'axe avant de l'élever au carré.",
+      "entries": [
+        {
+          "title": "Méthode des sections",
+          "tex": "V=\\int_a^b A(x)\\,dx",
+          "meaning": "$A(x)$ est l'aire de la section perpendiculaire à l'axe $Ox$ en $x$. L'aire multipliée par l'épaisseur donne le volume.",
+          "condition": "Des sections mesurables, une aire variant continûment sur l'intervalle, et une unité de longueur cohérente.",
+          "kind": "argument",
+          "why": "Par le principe de l'intégration par tranches, une tranche fine s'approche d'un solide de base $A(x_i)$ et d'épaisseur $\\Delta x_i$. La limite de $\\sum A(x_i)\\Delta x_i$ est l'intégrale de l'aire le long de l'axe.",
+          "example": "Une forme de longueur $3$ cm ayant en $x$ cm depuis la pointe une section carrée de côté $x$ cm : volume $\\int_0^3 x^2\\,dx=9$ cm³."
+        },
+        {
+          "title": "Disques et anneaux",
+          "tex": "V=\\pi\\int_a^b\\bigl(R(x)^2-r(x)^2\\bigr)\\,dx",
+          "meaning": "Chaque section est un grand disque moins un petit. Si le domaine touche l'axe à chaque tranche, $r=0$.",
+          "condition": "Révolution autour de $Ox$, sections en anneau ou disque, $0\\le r(x)\\le R(x)$. Les deux rayons sont des distances à l'axe.",
+          "kind": "proof",
+          "why": "L'aire de la section vaut $\\pi R^2-\\pi r^2$, à insérer dans la méthode des sections. Le carré s'appliquant avant la soustraction, $\\pi(R-r)^2$ donne souvent un résultat faux.",
+          "example": "Faire tourner $0\\le y\\le x$ avec $0\\le x\\le2$ autour de $Ox$ donne $V=\\pi\\int_0^2 x^2\\,dx=8\\pi/3$, identique au volume d'un cône de rayon $2$ et de hauteur $2$."
+        }
+      ],
+      "check": {
+        "question": "Faire tourner le domaine entre $y=2$ et $y=x$ sur $[0,1]$ autour de $Ox$ : calculer le volume.",
+        "hint": "À chaque tranche, le rayon extérieur vaut $2$ et le rayon intérieur $x$.",
+        "solution": "$V=\\pi\\int_0^1(4-x^2)\\,dx=\\pi(4-1/3)=11\\pi/3$ unités cubes, inférieur au cylindre plein $4\\pi$ : c'est exactement le cylindre moins le cône évidé."
+      }
+    }
+  ],
+  "refs": [
+    {
+      "name": "OpenStax · Algebra and Trigonometry 2e",
+      "url": "https://openstax.org/details/books/algebra-and-trigonometry-2e",
+      "first": 1,
+      "last": 5
+    },
+    {
+      "name": "MIT OpenCourseWare · Single Variable Calculus",
+      "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
+      "first": 6,
+      "last": 25
+    },
+    {
+      "name": "OpenStax · Calculus, Volume 1",
+      "url": "https://openstax.org/details/books/calculus-volume-1",
+      "first": 6,
+      "last": 25
+    },
+    {
+      "name": "OpenStax · Calculus, Volume 2",
+      "url": "https://openstax.org/details/books/calculus-volume-2",
+      "first": 20,
+      "last": 25
+    }
+  ]
+}

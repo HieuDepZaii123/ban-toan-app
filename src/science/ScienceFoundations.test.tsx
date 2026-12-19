@@ -1,0 +1,83 @@
+import { fireEvent, screen } from "@testing-library/react";
+import { expect, test } from "vitest";
+import { setLang } from "../lib/store.ts";
+import { renderAt } from "../test/render.tsx";
+import { ScienceDesk } from "./ScienceDesk.tsx";
+import { ScienceStudy } from "./ScienceStudy.tsx";
+
+test("lists physics and chemistry as general science subjects", () => {
+  setLang("vi");
+  renderAt("/khoa-hoc", <ScienceDesk path="/khoa-hoc" />);
+
+  expect(screen.getByRole("heading", { name: "Các mảng bên cạnh Toán." })).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: /Vật lý/ })).toHaveAttribute("href", "/khoa-hoc/vat-ly");
+  expect(screen.getByRole("link", { name: /Kinh tế học/ })).toHaveAttribute("href", "/khoa-hoc/kinh-te");
+  expect(screen.getByRole("link", { name: /Sinh học/ })).toHaveAttribute("href", "/khoa-hoc/sinh-hoc");
+  expect(screen.getByRole("link", { name: /Hóa học/ })).toHaveAttribute("href", "/khoa-hoc/hoa");
+});
+
+test("shows physics foundations before the existing practice levels", () => {
+  setLang("vi");
+  renderAt("/khoa-hoc/vat-ly", <ScienceStudy id="vat-ly" />);
+
+  expect(screen.getByRole("heading", { name: "Kiến thức đại cương về Vật lý" })).toBeInTheDocument();
+  expect(screen.getByText(/Âm thanh là sóng cơ nên cần môi trường truyền/)).toBeInTheDocument();
+  expect(screen.getByRole("tab", { name: "Cơ bản" })).toBeInTheDocument();
+  expect(screen.getByText(/Rơi tự do gần đất/)).toBeInTheDocument();
+});
+
+test("shows chemistry foundations and safety guidance in English", () => {
+  setLang("en");
+  renderAt("/en/khoa-hoc/hoa", <ScienceStudy id="hoa" />);
+
+  expect(screen.getByRole("heading", { name: "Chemistry foundations" })).toBeInTheDocument();
+  expect(screen.getByText(/total mass is conserved for a closed system/)).toBeInTheDocument();
+  expect(screen.getByText(/Never taste chemicals or mix unknown substances/)).toBeInTheDocument();
+  expect(screen.getByRole("tab", { name: "Foundations" })).toBeInTheDocument();
+});
+
+test("does not add a physics or chemistry overview to other science areas", () => {
+  setLang("vi");
+  renderAt("/khoa-hoc/python", <ScienceStudy id="python" />);
+  expect(screen.queryByRole("heading", { name: "Kiến thức đại cương về Vật lý" })).not.toBeInTheDocument();
+  expect(screen.queryByRole("heading", { name: "Kiến thức đại cương về Hóa học" })).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole("tab", { name: "Nâng cao" }));
+  expect(screen.getByText(/Tổng Riemann/)).toBeInTheDocument();
+});
+
+test.each(["vi", "en"] as const)("biology practice in %s resets solutions between levels", (lang) => {
+  const vi = lang === "vi";
+  setLang(lang);
+  renderAt(vi ? "/khoa-hoc/sinh-hoc" : "/en/khoa-hoc/sinh-hoc", <ScienceStudy id="sinh-hoc" />);
+  expect(screen.getByRole("heading", { name: vi ? "Kiến thức đại cương về Sinh học" : "Biology foundations" })).toBeInTheDocument();
+  expect(screen.getByText(vi ? /khép khí khổng/ : /pores called stomata/)).toBeInTheDocument();
+  const tabs = vi ? ["Cơ bản", "Chuẩn thi", "Nâng cao"] : ["Foundations", "Exam practice", "Advanced"];
+  const answers = ["45 µm", "25%", vi ? "Khoảng 300 cây" : "About 300 plants"];
+  tabs.forEach((name, i) => {
+    fireEvent.click(screen.getByRole("tab", { name }));
+    expect(screen.queryByText(vi ? "Đáp số:" : "Answer:")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: vi ? "Gợi ý" : "Hint" }));
+    expect(screen.queryByText(vi ? "Đáp số:" : "Answer:")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: vi ? "Lời giải" : "Solution" }));
+    expect(screen.getByText(vi ? "Đáp số:" : "Answer:").parentElement).toHaveTextContent(answers[i]!);
+  });
+});
+
+test.each(["vi", "en"] as const)("economics practice in %s resets solutions between levels", (lang) => {
+  const vi = lang === "vi";
+  setLang(lang);
+  renderAt(vi ? "/khoa-hoc/kinh-te" : "/en/khoa-hoc/kinh-te", <ScienceStudy id="kinh-te" />);
+  expect(screen.getByRole("heading", { name: vi ? "Kiến thức đại cương về Kinh tế học" : "Economics foundations" })).toBeInTheDocument();
+  expect(screen.getByText(vi ? /phương án tốt nhất/ : /best alternative forgone/)).toBeInTheDocument();
+  const tabs = vi ? ["Cơ bản", "Chuẩn thi", "Nâng cao"] : ["Foundations", "Exam practice", "Advanced"];
+  const answers = vi ? ["8 bánh ngọt", "20 nghìn đồng/ổ, 40 ổ/ngày", "Giảm 4%"]
+    : ["8 cakes", "20 thousand VND per loaf, 40 loaves per day", "Down 4%"];
+  tabs.forEach((name, i) => {
+    fireEvent.click(screen.getByRole("tab", { name }));
+    expect(screen.queryByText(vi ? "Đáp số:" : "Answer:")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: vi ? "Gợi ý" : "Hint" }));
+    expect(screen.queryByText(vi ? "Đáp số:" : "Answer:")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: vi ? "Lời giải" : "Solution" }));
+    expect(screen.getByText(vi ? "Đáp số:" : "Answer:").parentElement).toHaveTextContent(answers[i]!);
+  });
+});

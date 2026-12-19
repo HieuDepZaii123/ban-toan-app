@@ -62,7 +62,7 @@ export const lop07: GradeBook = {
                   "expect": "Rational(-1,2)"
                 }
               ],
-              "why": "Hai thừa số khác dấu nên tích âm. Rút gọn $3$ và $2$ được $\\frac{1}{2}$."
+              "why": "Hai thừa số trái dấu nên tích âm. Sau khi rút gọn các thừa số $3$ và $2$, giá trị tuyệt đối của tích là $\\frac{1}{2}$. Nhớ đặt dấu trừ trước phân số."
             },
             {
               "prompt": "Tính $\\frac{7}{2}+\\left(-\\frac{1}{2}\\right)$.",
@@ -236,7 +236,7 @@ export const lop07: GradeBook = {
         {
           "id": "dai-luong-ti-le",
           "title": "Đại lượng tỉ lệ thuận và tỉ lệ nghịch",
-          "summary": "Hai đại lượng tỉ lệ thuận khi thương của chúng không đổi. Hai đại lượng tỉ lệ nghịch khi tích của chúng không đổi. Biết một cặp giá trị thì tìm được cặp còn lại.",
+          "summary": "Hai đại lượng dương tỉ lệ thuận khi thương của chúng không đổi, tỉ lệ nghịch khi tích của chúng không đổi. Dùng một cặp giá trị để tìm hằng số tỉ lệ. Khi biết một giá trị của cặp mới, ta tính được giá trị kia.",
           "examples": [
             {
               "prompt": "Một xe đi đều $60$ kilômét trong $2$ giờ. Hỏi trong $3$ giờ xe đi bao nhiêu kilômét? Sáu người làm xong một việc trong $4$ ngày. Tám người làm việc đó trong bao nhiêu ngày, nếu năng suất mỗi người như nhau?",
@@ -305,6 +305,182 @@ export const lop07: GradeBook = {
           "pitfalls": undefined,
           "dataNote": undefined,
           "widget": undefined
+        },
+        {
+          "id": "hoc-may-7",
+          "title": "Tìm đủ tài liệu liên quan",
+          "titleEn": "Retrieval recall",
+          "summary": "RAG tìm tài liệu trước khi tạo câu trả lời. Độ bao phủ đo phần tài liệu liên quan đã tìm được.",
+          "dataNote": "Thử trên mô phỏng với bộ số riêng. Tăng số tài liệu lấy ra. Khi nào độ bao phủ giữ nguyên?",
+          "examples": [
+            {
+              "prompt": "Kho có 8 tài liệu liên quan. Máy trả 10 tài liệu, trong đó 6 tài liệu liên quan. Độ bao phủ là bao nhiêu phần trăm?",
+              "steps": [
+                {
+                  "claim": "Có 6 trong 8 tài liệu liên quan được tìm thấy.",
+                  "why": "Chỉ đếm tài liệu liên quan trong kết quả."
+                },
+                {
+                  "claim": "Ta tính được 6 × 100 ÷ 8 = 75.",
+                  "why": "Chia cho số tài liệu liên quan trong toàn kho rồi nhân 100."
+                }
+              ],
+              "ket": "Kết quả là 75 %.",
+              "checks": [
+                {
+                  "expr": "6*100/8",
+                  "expect": "75"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Kho có 4 tài liệu liên quan. Máy trả 10 tài liệu, trong đó 2 tài liệu liên quan. Độ bao phủ là bao nhiêu phần trăm?",
+              "answer": "Kết quả là 50 %.",
+              "why": "Chia cho số tài liệu liên quan trong toàn kho rồi nhân 100. Ta tính được 2 × 100 ÷ 4 = 50.",
+              "checks": [
+                {
+                  "expr": "2*100/4",
+                  "expect": "50"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Chỉ đếm tài liệu liên quan trong kết quả."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 50
+              }
+            },
+            {
+              "prompt": "Kho có 20 tài liệu liên quan. Máy trả 10 tài liệu, trong đó 7 tài liệu liên quan. Độ bao phủ là bao nhiêu phần trăm?",
+              "answer": "Kết quả là 35 %.",
+              "why": "Chia cho số tài liệu liên quan trong toàn kho rồi nhân 100. Ta tính được 7 × 100 ÷ 20 = 35.",
+              "checks": [
+                {
+                  "expr": "7*100/20",
+                  "expect": "35"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Chỉ đếm tài liệu liên quan trong kết quả."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 35
+              }
+            },
+            {
+              "prompt": "Kho có 25 tài liệu liên quan. Máy trả 10 tài liệu, trong đó 9 tài liệu liên quan. Độ bao phủ là bao nhiêu phần trăm?",
+              "answer": "Kết quả là 36 %.",
+              "why": "Chia cho số tài liệu liên quan trong toàn kho rồi nhân 100. Ta tính được 9 × 100 ÷ 25 = 36.",
+              "checks": [
+                {
+                  "expr": "9*100/25",
+                  "expect": "36"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Chỉ đếm tài liệu liên quan trong kết quả."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 36
+              }
+            }
+          ]
+        },
+        {
+          "id": "hoc-may-tiep-7",
+          "title": "Tìm đúng trong những gì đã lấy",
+          "titleEn": "Precision of retrieved results",
+          "summary": "Precision đo phần tài liệu hữu ích trong nhóm đã lấy. Recall đo phần tìm được trong toàn bộ tài liệu liên quan.",
+          "dataNote": "Thử trên mô phỏng với bộ số riêng. Tăng số tài liệu lấy đến khi gặp một tài liệu không liên quan. So sánh hai tỉ lệ.",
+          "examples": [
+            {
+              "prompt": "Máy lấy 5 tài liệu, trong đó 4 tài liệu liên quan. Precision bằng bao nhiêu phần trăm? Nhập số.",
+              "steps": [
+                {
+                  "claim": "Trong 5 tài liệu đã lấy có 4 tài liệu đúng.",
+                  "why": "Khoanh nhóm đã lấy rồi đếm tài liệu đúng trong nhóm."
+                },
+                {
+                  "claim": "Ta tính được 100 × 4 ÷ 5 = 80.",
+                  "why": "Lấy số đúng chia số đã lấy rồi nhân 100. Ở đây số đã lấy luôn dương."
+                }
+              ],
+              "ket": "Kết quả là 80 %.",
+              "checks": [
+                {
+                  "expr": "100*4/5",
+                  "expect": "80"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Máy lấy 4 tài liệu, trong đó 1 tài liệu liên quan. Precision bằng bao nhiêu phần trăm? Nhập số.",
+              "answer": "Kết quả là 25 %.",
+              "why": "Lấy số đúng chia số đã lấy rồi nhân 100. Ở đây số đã lấy luôn dương. Ta tính được 100 × 1 ÷ 4 = 25.",
+              "checks": [
+                {
+                  "expr": "100*1/4",
+                  "expect": "25"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Khoanh nhóm đã lấy rồi đếm tài liệu đúng trong nhóm."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 25
+              }
+            },
+            {
+              "prompt": "Máy lấy 8 tài liệu, trong đó 6 tài liệu liên quan. Precision bằng bao nhiêu phần trăm? Nhập số.",
+              "answer": "Kết quả là 75 %.",
+              "why": "Lấy số đúng chia số đã lấy rồi nhân 100. Ở đây số đã lấy luôn dương. Ta tính được 100 × 6 ÷ 8 = 75.",
+              "checks": [
+                {
+                  "expr": "100*6/8",
+                  "expect": "75"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Khoanh nhóm đã lấy rồi đếm tài liệu đúng trong nhóm."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 75
+              }
+            },
+            {
+              "prompt": "Máy lấy 20 tài liệu, trong đó 13 tài liệu liên quan. Precision bằng bao nhiêu phần trăm? Nhập số.",
+              "answer": "Kết quả là 65 %.",
+              "why": "Lấy số đúng chia số đã lấy rồi nhân 100. Ở đây số đã lấy luôn dương. Ta tính được 100 × 13 ÷ 20 = 65.",
+              "checks": [
+                {
+                  "expr": "100*13/20",
+                  "expect": "65"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Khoanh nhóm đã lấy rồi đếm tài liệu đúng trong nhóm."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 65
+              }
+            }
+          ]
         }
       ],
       "titleEn": "Proportions and proportional quantities"
@@ -744,7 +920,7 @@ export const lop07: GradeBook = {
         {
           "id": "quat-tron",
           "title": "Biểu đồ quạt tròn",
-          "summary": "Một biểu đồ quạt tròn lấy cả hình tròn, tức $360^\\circ$, để biểu diễn cả nhóm được khảo sát. Góc ở tâm của một quạt bằng số phần của nhóm đó nhân với $360^\\circ$.",
+          "summary": "Một biểu đồ quạt tròn dùng cả hình tròn, tức $360^\\circ$, để biểu diễn toàn bộ nhóm khảo sát. Góc ở tâm của mỗi hình quạt bằng tỉ phần của nhóm tương ứng nhân với $360^\\circ$.",
           "examples": [
             {
               "prompt": "Một lớp $40$ bạn có $10$ bạn chọn môn A. Quạt của môn A có số đo bao nhiêu độ?",
@@ -1034,6 +1210,189 @@ export const lop07: GradeBook = {
         }
       ],
       "titleEn": "3D solids in practice"
+    },
+    {
+      "id": "kinh-te-7",
+      "title": "Toán và kinh tế trong đời sống",
+      "titleEn": "Everyday maths and economics",
+      "lessons": [
+        {
+          "id": "nang-suat-in",
+          "title": "Năng suất và thời gian sản xuất",
+          "titleEn": "Productivity and production time",
+          "summary": "Với cùng một đơn hàng, số máy và thời gian tỉ lệ nghịch nếu các máy chạy đều, nhanh như nhau và chia việc được đều.",
+          "dataNote": "Số liệu giả định.",
+          "examples": [
+            {
+              "prompt": "Có 3 máy in xong một đơn hàng trong 8 giờ. Dùng 4 máy cùng năng suất, chia đều việc và không có thời gian chờ thì cần mấy giờ?",
+              "steps": [
+                {
+                  "claim": "Đơn hàng cần 3 × 8 = 24 giờ máy.",
+                  "why": "Tổng số giờ máy cần cho đơn hàng không đổi. Hai máy chạy một giờ làm được bằng một máy chạy hai giờ."
+                },
+                {
+                  "claim": "Ta tính được $3\\times 8\\div 4=6$.",
+                  "why": "Nhân số máy ban đầu với số giờ rồi chia cho số máy mới."
+                }
+              ],
+              "ket": "Kết quả là 6 giờ.",
+              "checks": [
+                {
+                  "expr": "3*8/4",
+                  "expect": "6"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Có 2 máy in xong một đơn hàng trong 6 giờ. Dùng 3 máy cùng năng suất, chia đều việc và không có thời gian chờ thì cần mấy giờ?",
+              "answer": "Kết quả là 4 giờ.",
+              "why": "Nhân số máy ban đầu với số giờ rồi chia cho số máy mới. Ta tính được $2\\times 6\\div 3=4$.",
+              "checks": [
+                {
+                  "expr": "2*6/3",
+                  "expect": "4"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Nhân số máy ban đầu với số giờ rồi chia cho số máy mới."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 4
+              }
+            },
+            {
+              "prompt": "Có 5 máy in xong một đơn hàng trong 6 giờ. Dùng 2 máy cùng năng suất, chia đều việc và không có thời gian chờ thì cần mấy giờ?",
+              "answer": "Kết quả là 15 giờ.",
+              "why": "Nhân số máy ban đầu với số giờ rồi chia cho số máy mới. Ta tính được $5\\times 6\\div 2=15$.",
+              "checks": [
+                {
+                  "expr": "5*6/2",
+                  "expect": "15"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Nhân số máy ban đầu với số giờ rồi chia cho số máy mới."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 15
+              }
+            },
+            {
+              "prompt": "Có 6 máy in xong một đơn hàng trong 14 giờ. Dùng 7 máy cùng năng suất, chia đều việc và không có thời gian chờ thì cần mấy giờ?",
+              "answer": "Kết quả là 12 giờ.",
+              "why": "Nhân số máy ban đầu với số giờ rồi chia cho số máy mới. Ta tính được $6\\times 14\\div 7=12$.",
+              "checks": [
+                {
+                  "expr": "6*14/7",
+                  "expect": "12"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Nhân số máy ban đầu với số giờ rồi chia cho số máy mới."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 12
+              }
+            }
+          ]
+        },
+        {
+          "id": "gia-ti-le",
+          "title": "Đơn hàng và tỉ lệ thuận",
+          "titleEn": "Orders and direct proportion",
+          "summary": "Nếu đơn giá không đổi và không có phụ phí thì tổng tiền tỉ lệ thuận với số sản phẩm.",
+          "dataNote": "Số liệu giả định.",
+          "examples": [
+            {
+              "prompt": "Một đơn giá 180 nghìn đồng cho 3 áo. Cùng đơn giá, mua 5 áo hết bao nhiêu nghìn đồng?",
+              "steps": [
+                {
+                  "claim": "Giá mỗi áo là 180 ÷ 3 = 60 nghìn đồng.",
+                  "why": "Chia tổng tiền cho số sản phẩm dương luôn cho cùng một đơn giá."
+                },
+                {
+                  "claim": "Ta tính được $180\\div 3\\times 5=300$.",
+                  "why": "Tìm giá một áo rồi nhân với số áo mới."
+                }
+              ],
+              "ket": "Kết quả là 300 nghìn đồng.",
+              "checks": [
+                {
+                  "expr": "180/3*5",
+                  "expect": "300"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Một đơn giá 120 nghìn đồng cho 4 áo. Cùng đơn giá, mua 6 áo hết bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 180 nghìn đồng.",
+              "why": "Tìm giá một áo rồi nhân với số áo mới. Ta tính được $120\\div 4\\times 6=180$.",
+              "checks": [
+                {
+                  "expr": "120/4*6",
+                  "expect": "180"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Tìm giá một áo rồi nhân với số áo mới."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 180
+              }
+            },
+            {
+              "prompt": "Một đơn giá 315 nghìn đồng cho 7 áo. Cùng đơn giá, mua 9 áo hết bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 405 nghìn đồng.",
+              "why": "Tìm giá một áo rồi nhân với số áo mới. Ta tính được $315\\div 7\\times 9=405$.",
+              "checks": [
+                {
+                  "expr": "315/7*9",
+                  "expect": "405"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Tìm giá một áo rồi nhân với số áo mới."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 405
+              }
+            },
+            {
+              "prompt": "Một đơn giá 450 nghìn đồng cho 12 áo. Cùng đơn giá, mua 8 áo hết bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 300 nghìn đồng.",
+              "why": "Tìm giá một áo rồi nhân với số áo mới. Ta tính được $450\\div 12\\times 8=300$.",
+              "checks": [
+                {
+                  "expr": "450/12*8",
+                  "expect": "300"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Tìm giá một áo rồi nhân với số áo mới."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 300
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 };

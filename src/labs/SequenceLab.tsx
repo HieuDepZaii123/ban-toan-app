@@ -24,7 +24,6 @@ export function SequenceLab() {
   const { values, patch, playing, stop, choose, togglePlayback } = useLessonState("sequence", seqInit, seqRange);
   const hit = useRef<Hit>(NONE);
   const which = useRef<1 | 2>(1);
-  const dragging = useRef(false);
   const scene = values.scene ?? 0;
   const u1 = values.u1 ?? 3;
   const d = values.d ?? 4;
@@ -85,10 +84,9 @@ export function SequenceLab() {
     const d2 = (p.x - g.hx2) ** 2 + (p.y - g.hy2) ** 2;
     if (d1 > 48 ** 2 && d2 > 48 ** 2) return;
     which.current = d2 < d1 ? 2 : 1;
-    dragging.current = true;
-    event.currentTarget.setPointerCapture(event.pointerId);
     stop();
     apply(p.x, p.y);
+    return true;
   };
 
   const apply = (px: number, py: number) => {
@@ -115,7 +113,7 @@ export function SequenceLab() {
           { id: 2, vi: "Tiết kiệm", en: "Savings" },
         ]}
       />
-      <DragGraph draw={draw} label={live} dragging={dragging} onPointerDown={onDown}
+      <DragGraph draw={draw} label={live} onStart={onDown}
         onDrag={(event) => { const p = point(event);
           apply(p.x, p.y); }} />
       <Live text={live} />

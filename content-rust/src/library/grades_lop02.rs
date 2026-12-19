@@ -120,6 +120,94 @@ pub(super) static LOP02: Node = Object(&[
                     ("dataNote", Undefined),
                     ("widget", Undefined),
                 ]),
+                Object(&[
+                    ("id", Text("hoc-may-2")),
+                    ("title", Text("Chia thẻ theo một mốc")),
+                    ("titleEn", Text("Splitting cards at a cutoff")),
+                    ("summary", Text("Một cây quyết định đặt câu hỏi để chia nhóm. Thẻ có số không lớn hơn mốc đi về bên trái.")),
+                    ("dataNote", Text("Thử trên mô phỏng với bộ số riêng. Dịch vạch chia một bước rồi xem thẻ nào đổi bên.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Các thẻ mang số từ 1 đến 8, mỗi số một thẻ. Với mốc 3, có mấy thẻ đi sang phải?")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Bên trái có 3 thẻ.")),
+                                    ("why", Text("Đếm các thẻ từ 1 đến mốc trước.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Ta tính được 8-3 = 5.")),
+                                    ("why", Text("Lấy tổng số thẻ trừ số thẻ bên trái.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Kết quả là 5 thẻ.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("8-3")),
+                                    ("expect", Text("5")),
+                                ]),
+                            ])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Các thẻ mang số từ 1 đến 8, mỗi số một thẻ. Với mốc 2, có mấy thẻ đi sang phải?")),
+                            ("answer", Text("Kết quả là 6 thẻ.")),
+                            ("why", Text("Lấy tổng số thẻ trừ số thẻ bên trái. Ta tính được 8-2 = 6.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("8-2")),
+                                    ("expect", Text("6")),
+                                ]),
+                            ])),
+                            ("stars", Int(1)),
+                            ("hints", List(&[
+                                Text("Đếm các thẻ từ 1 đến mốc trước."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(6)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Các thẻ mang số từ 1 đến 8, mỗi số một thẻ. Với mốc 6, có mấy thẻ đi sang phải?")),
+                            ("answer", Text("Kết quả là 2 thẻ.")),
+                            ("why", Text("Lấy tổng số thẻ trừ số thẻ bên trái. Ta tính được 8-6 = 2.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("8-6")),
+                                    ("expect", Text("2")),
+                                ]),
+                            ])),
+                            ("stars", Int(2)),
+                            ("hints", List(&[
+                                Text("Đếm các thẻ từ 1 đến mốc trước."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(2)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Các thẻ mang số từ 1 đến 8, mỗi số một thẻ. Với mốc 7, có mấy thẻ đi sang phải?")),
+                            ("answer", Text("Kết quả là 1 thẻ.")),
+                            ("why", Text("Lấy tổng số thẻ trừ số thẻ bên trái. Ta tính được 8-7 = 1.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("8-7")),
+                                    ("expect", Text("1")),
+                                ]),
+                            ])),
+                            ("stars", Int(3)),
+                            ("hints", List(&[
+                                Text("Đếm các thẻ từ 1 đến mốc trước."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(1)),
+                            ])),
+                        ]),
+                    ])),
+                ]),
             ])),
             ("titleEn", Text("Addition and subtraction within 100")),
         ]),
@@ -224,6 +312,94 @@ pub(super) static LOP02: Node = Object(&[
                     ("pitfalls", Undefined),
                     ("dataNote", Undefined),
                     ("widget", Undefined),
+                ]),
+                Object(&[
+                    ("id", Text("hoc-may-tiep-2")),
+                    ("title", Text("Khung ảnh có bao nhiêu ô?")),
+                    ("titleEn", Text("Counting pixels in a window")),
+                    ("summary", Text("Máy đọc ảnh bằng cách nhìn từng vùng nhỏ. Khung chữ nhật có các hàng dài bằng nhau.")),
+                    ("dataNote", Text("Thử trên mô phỏng với bộ số riêng. Dịch khung một bước. Số ô trong khung có đổi không?")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Khung có 3 hàng, mỗi hàng 3 ô. Máy nhìn thấy mấy ô trong một lần?")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Ba hàng cho 3 + 3 + 3 ô.")),
+                                    ("why", Text("Đếm số ô của một hàng rồi cộng lại cho đủ số hàng.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Ta tính được 3 × 3 = 9.")),
+                                    ("why", Text("Phép nhân viết gọn phép cộng các nhóm bằng nhau.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Kết quả là 9 ô.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("3*3")),
+                                    ("expect", Text("9")),
+                                ]),
+                            ])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Khung có 2 hàng, mỗi hàng 4 ô. Máy nhìn thấy mấy ô trong một lần?")),
+                            ("answer", Text("Kết quả là 8 ô.")),
+                            ("why", Text("Phép nhân viết gọn phép cộng các nhóm bằng nhau. Ta tính được 2 × 4 = 8.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("2*4")),
+                                    ("expect", Text("8")),
+                                ]),
+                            ])),
+                            ("stars", Int(1)),
+                            ("hints", List(&[
+                                Text("Đếm số ô của một hàng rồi cộng lại cho đủ số hàng."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(8)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Khung có 5 hàng, mỗi hàng 3 ô. Máy nhìn thấy mấy ô trong một lần?")),
+                            ("answer", Text("Kết quả là 15 ô.")),
+                            ("why", Text("Phép nhân viết gọn phép cộng các nhóm bằng nhau. Ta tính được 5 × 3 = 15.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("5*3")),
+                                    ("expect", Text("15")),
+                                ]),
+                            ])),
+                            ("stars", Int(2)),
+                            ("hints", List(&[
+                                Text("Đếm số ô của một hàng rồi cộng lại cho đủ số hàng."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(15)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Khung có 4 hàng, mỗi hàng 5 ô. Máy nhìn thấy mấy ô trong một lần?")),
+                            ("answer", Text("Kết quả là 20 ô.")),
+                            ("why", Text("Phép nhân viết gọn phép cộng các nhóm bằng nhau. Ta tính được 4 × 5 = 20.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("4*5")),
+                                    ("expect", Text("20")),
+                                ]),
+                            ])),
+                            ("stars", Int(3)),
+                            ("hints", List(&[
+                                Text("Đếm số ô của một hàng rồi cộng lại cho đủ số hàng."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(20)),
+                            ])),
+                        ]),
+                    ])),
                 ]),
             ])),
             ("titleEn", Text("Multiplication and division tables")),
@@ -434,6 +610,189 @@ pub(super) static LOP02: Node = Object(&[
                 ]),
             ])),
             ("titleEn", Text("Length of a broken line")),
+        ]),
+        Object(&[
+            ("id", Text("kinh-te-2")),
+            ("title", Text("Toán và kinh tế trong đời sống")),
+            ("titleEn", Text("Everyday maths and economics")),
+            ("lessons", List(&[
+                Object(&[
+                    ("id", Text("tiet-kiem")),
+                    ("title", Text("Tiết kiệm để mua sách")),
+                    ("titleEn", Text("Saving for a book")),
+                    ("summary", Text("Đặt mục tiêu rồi tính xem còn thiếu bao nhiêu. Các số tiền trong bài đều tính bằng nghìn đồng.")),
+                    ("dataNote", Text("Số liệu giả định.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Sách giá 35 nghìn đồng. Mai đã dành được 12 nghìn đồng. Mai cần thêm bao nhiêu nghìn đồng?")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Mai đã có 12 nghìn đồng.")),
+                                    ("why", Text("Tiền đã có cộng với phần còn thiếu vừa bằng giá sách.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Ta tính được $35-12=23$.")),
+                                    ("why", Text("Lấy giá sách trừ số tiền đã có.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Kết quả là 23 nghìn đồng.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("35-12")),
+                                    ("expect", Text("23")),
+                                ]),
+                            ])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Sách giá 28 nghìn đồng. Mai đã dành được 15 nghìn đồng. Mai cần thêm bao nhiêu nghìn đồng?")),
+                            ("answer", Text("Kết quả là 13 nghìn đồng.")),
+                            ("why", Text("Lấy giá sách trừ số tiền đã có. Ta tính được $28-15=13$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("28-15")),
+                                    ("expect", Text("13")),
+                                ]),
+                            ])),
+                            ("stars", Int(1)),
+                            ("hints", List(&[
+                                Text("Lấy giá sách trừ số tiền đã có."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(13)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Sách giá 50 nghìn đồng. Mai đã dành được 26 nghìn đồng. Mai cần thêm bao nhiêu nghìn đồng?")),
+                            ("answer", Text("Kết quả là 24 nghìn đồng.")),
+                            ("why", Text("Lấy giá sách trừ số tiền đã có. Ta tính được $50-26=24$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("50-26")),
+                                    ("expect", Text("24")),
+                                ]),
+                            ])),
+                            ("stars", Int(2)),
+                            ("hints", List(&[
+                                Text("Lấy giá sách trừ số tiền đã có."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(24)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Sách giá 82 nghìn đồng. Mai đã dành được 47 nghìn đồng. Mai cần thêm bao nhiêu nghìn đồng?")),
+                            ("answer", Text("Kết quả là 35 nghìn đồng.")),
+                            ("why", Text("Lấy giá sách trừ số tiền đã có. Ta tính được $82-47=35$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("82-47")),
+                                    ("expect", Text("35")),
+                                ]),
+                            ])),
+                            ("stars", Int(3)),
+                            ("hints", List(&[
+                                Text("Lấy giá sách trừ số tiền đã có."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(35)),
+                            ])),
+                        ]),
+                    ])),
+                ]),
+                Object(&[
+                    ("id", Text("gio-hang")),
+                    ("title", Text("Giỏ hàng hai món")),
+                    ("titleEn", Text("A two-item basket")),
+                    ("summary", Text("Trước khi mua hàng, cộng giá từng món để biết cần mang bao nhiêu tiền.")),
+                    ("dataNote", Text("Số liệu giả định.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Một hộp bút giá 24 nghìn đồng và một quyển sổ giá 18 nghìn đồng. Mua cả hai hết bao nhiêu nghìn đồng?")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Cả hai giá đều tính bằng nghìn đồng.")),
+                                    ("why", Text("Tổng tiền gồm giá của cả hai món khi không có phụ phí hay giảm giá.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Ta tính được $24+18=42$.")),
+                                    ("why", Text("Cộng giá hộp bút với giá quyển sổ.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Kết quả là 42 nghìn đồng.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("24+18")),
+                                    ("expect", Text("42")),
+                                ]),
+                            ])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Một hộp bút giá 12 nghìn đồng và một quyển sổ giá 15 nghìn đồng. Mua cả hai hết bao nhiêu nghìn đồng?")),
+                            ("answer", Text("Kết quả là 27 nghìn đồng.")),
+                            ("why", Text("Cộng giá hộp bút với giá quyển sổ. Ta tính được $12+15=27$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("12+15")),
+                                    ("expect", Text("27")),
+                                ]),
+                            ])),
+                            ("stars", Int(1)),
+                            ("hints", List(&[
+                                Text("Cộng giá hộp bút với giá quyển sổ."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(27)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Một hộp bút giá 35 nghìn đồng và một quyển sổ giá 27 nghìn đồng. Mua cả hai hết bao nhiêu nghìn đồng?")),
+                            ("answer", Text("Kết quả là 62 nghìn đồng.")),
+                            ("why", Text("Cộng giá hộp bút với giá quyển sổ. Ta tính được $35+27=62$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("35+27")),
+                                    ("expect", Text("62")),
+                                ]),
+                            ])),
+                            ("stars", Int(2)),
+                            ("hints", List(&[
+                                Text("Cộng giá hộp bút với giá quyển sổ."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(62)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Một hộp bút giá 46 nghìn đồng và một quyển sổ giá 49 nghìn đồng. Mua cả hai hết bao nhiêu nghìn đồng?")),
+                            ("answer", Text("Kết quả là 95 nghìn đồng.")),
+                            ("why", Text("Cộng giá hộp bút với giá quyển sổ. Ta tính được $46+49=95$.")),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text("46+49")),
+                                    ("expect", Text("95")),
+                                ]),
+                            ])),
+                            ("stars", Int(3)),
+                            ("hints", List(&[
+                                Text("Cộng giá hộp bút với giá quyển sổ."),
+                            ])),
+                            ("ask", Object(&[
+                                ("kind", Text("number")),
+                                ("value", Int(95)),
+                            ])),
+                        ]),
+                    ])),
+                ]),
+            ])),
         ]),
     ])),
 ]);
