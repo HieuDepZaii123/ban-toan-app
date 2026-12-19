@@ -1,9 +1,10 @@
-/** Số liệu khối trong xưởng. Slider nào hiện thì phải vào công thức và hình. */
+/** Solid kinds (shapes) supported in the geometry workshop. */
+export type SolidKind = "tru" | "non" | "cau" | "lang" | "chop" | "tu" | "hop" | "lap" | "prism";
 
-export type SolidKind = "tru" | "non" | "cau" | "lang" | "chop" | "tu" | "hop" | "lap";
-
+/** Parameters for all solid shapes: a, b, h (base length, width/other base, height). */
 export type SolidParams = { a: number; b: number; h: number };
 
+/** Labels for each solid kind (Vietnamese/English). */
 export const SOLID_LABEL: Record<SolidKind, string> = {
   tru: "Trụ",
   non: "Nón",
@@ -13,8 +14,13 @@ export const SOLID_LABEL: Record<SolidKind, string> = {
   tu: "Tứ diện",
   hop: "Hộp",
   lap: "Lập phương",
+  prism: "Hình cơ cấu",
 };
 
+/**
+ * Tính thể tích khối (cm³).
+ * Mỗi hình có công thức riêng tùy hình cơ sở và chiều cao.
+ */
 export function solidVolume(kind: SolidKind, p: SolidParams): number {
   if (kind === "tru") return Math.PI * p.a * p.a * p.b;
   if (kind === "non") return (Math.PI * p.a * p.a * p.b) / 3;
@@ -23,10 +29,14 @@ export function solidVolume(kind: SolidKind, p: SolidParams): number {
   if (kind === "chop") return (p.a * p.a * p.b) / 3;
   if (kind === "tu") return (p.a ** 3 * Math.SQRT2) / 12;
   if (kind === "lap") return p.a * p.a * p.a;
+  if (kind === "prism") return p.a * p.b * p.h;
   return p.a * p.b * p.h;
 }
 
-/** Diện tích bề mặt của khối sól. */
+/**
+ * Diện tích bề mặt của khối sól (cm²).
+ * Mỗi hình có công thức tính theo các cạnh a, b, h khác nhau.
+ */
 export function solidSurface(kind: SolidKind, p: SolidParams): number {
   if (kind === "tru") return 2 * Math.PI * p.a * p.a + 2 * Math.PI * p.a * p.b;
   if (kind === "non") {
@@ -35,8 +45,8 @@ export function solidSurface(kind: SolidKind, p: SolidParams): number {
   }
   if (kind === "cau") return 4 * Math.PI * p.a * p.a;
   if (kind === "lang") {
-    const perimeter = p.a + p.b + Math.hypot(p.a, p.b);
-    return p.a * p.b + p.h * perimeter;
+    const hyp = Math.sqrt(p.a * p.a + p.b * p.b);
+    return p.a * p.b + (p.a + p.b + hyp) * p.h;
   }
   if (kind === "chop") {
     const faceSlant = Math.sqrt(p.b * p.b + (p.a / 2) * (p.a / 2));
@@ -56,15 +66,18 @@ export function solidFormula(kind: SolidKind, p: SolidParams): string {
   const a = trim(p.a);
   const b = trim(p.b);
   const h = trim(p.h);
-  const v = trim(solidVolume(kind, p));
+  const volume = solidVolume(kind, p);
+  const v = trim(volume);
+  const relation = +volume.toFixed(4) === volume ? "=" : "\\approx ";
   if (kind === "tru") return `Trụ: ${tex(`V=\\pi\\cdot ${a}^{2}\\cdot ${b}\\approx ${v}`)}. Thanh $b$ là chiều cao.`;
   if (kind === "non") return `Nón: ${tex(`V=\\dfrac{1}{3}\\pi\\cdot ${a}^{2}\\cdot ${b}\\approx ${v}`)}. Không lấy diện tích đáy.`;
   if (kind === "cau") return `Cầu: ${tex(`V=\\dfrac{4}{3}\\pi\\cdot ${a}^{3}\\approx ${v}`)}. Chỉ có bán kính $a$.`;
-  if (kind === "lang") return `Lăng trụ tam giác: đáy ${tex(`\\dfrac{1}{2}\\cdot ${a}\\cdot ${b}`)}, cao ${tex(h)}. Thể tích ${tex(`V=${v}`)}.`;
-  if (kind === "chop") return `Chóp: diện tích đáy ${tex(`S=${trim(p.a * p.a)}`)}, thể tích ${tex(`V=${v}`)}. Không lấy $S$ làm $V$.`;
+  if (kind === "lang") return `Lăng trụ tam giác: đáy ${tex(`\\dfrac{1}{2}\\cdot ${a}\\cdot ${b}`)}, cao ${tex(h)}. Thể tích ${tex(`V${relation}${v}`)}.`;
+  if (kind === "chop") return `Chóp: diện tích đáy ${tex(`S=${trim(p.a * p.a)}`)}, thể tích ${tex(`V${relation}${v}`)}. Không lấy $S$ làm $V$.`;
   if (kind === "tu") return `Tứ diện đều: sáu cạnh cùng ${tex(`a=${a}`)}. ${tex(`V=\\dfrac{a^{3}\\sqrt{2}}{12}\\approx ${v}`)}.`;
-  if (kind === "lap") return `Lập phương: ${tex(`V=${a}^{3}=${v}`)}. Đường chéo không gian ${tex(`d=${a}\\sqrt{3}`)}.`;
-  return `Hộp: ${tex(`V=${a}\\cdot ${b}\\cdot ${h}=${v}`)}.`;
+  if (kind === "lap") return `Lập phương: ${tex(`V=${a}^{3}${relation}${v}`)}. Đường chéo không gian ${tex(`d=${a}\\sqrt{3}`)}.`;
+  if (kind === "prism") return `Hình cơ cấu chữ nhật: ${tex(`V=${a}\\cdot ${b}\\cdot ${h}${relation}${v}`)}.`;
+  return `Hộp: ${tex(`V=${a}\\cdot ${b}\\cdot ${h}${relation}${v}`)}.`;
 }
 
 export function usesB(kind: SolidKind): boolean {
@@ -72,11 +85,11 @@ export function usesB(kind: SolidKind): boolean {
 }
 
 export function usesH(kind: SolidKind): boolean {
-  return kind === "lang" || kind === "hop";
+  return kind === "lang" || kind === "hop" || kind === "prism";
 }
 
 function trim(n: number): string {
-  const rounded = Math.round(n * 100) / 100;
+  const rounded = +n.toFixed(4);
   return String(rounded).replace(".", "{,}");
 }
 
@@ -89,6 +102,7 @@ export function solidMesh(kind: SolidKind, p: SolidParams): { verts: Pt3[]; edge
   if (kind === "chop") return pyramidMesh(p.a, p.b);
   if (kind === "lang") return prismMesh(p.a, p.b, p.h);
   if (kind === "lap") return boxMesh(p.a, p.a, p.a);
+  if (kind === "prism") return boxMesh(p.a, p.b, p.h);
   return boxMesh(p.a, p.b, p.h);
 }
 

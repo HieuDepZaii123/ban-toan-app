@@ -1,0 +1,688 @@
+{
+  "slug": "hinh-hoc",
+  "title": "Hình học",
+  "titleEn": "Geometry",
+  "summary": "Vectơ, tọa độ, tam giác, đường tròn và khối không gian.",
+  "summaryEn": "Vectors, coordinates, triangles, circles and solids.",
+  "subtitle": "Từ một hướng đi đến thể tích",
+  "overview": "Thử chỉ ra đáy, đường cao hoặc pháp tuyến trên hình. Sau đó kiểm tra độ dài, diện tích và thể tích bằng đúng đơn vị của chúng.",
+  "accent": "8C412A",
+  "topics": [
+    {
+      "id": "vector",
+      "label": "Vectơ và ma trận",
+      "labelEn": "Vectors and matrices"
+    },
+    {
+      "id": "analytic",
+      "label": "Hình giải tích",
+      "labelEn": "Coordinate geometry"
+    },
+    {
+      "id": "triangle",
+      "label": "Hình phẳng và không gian",
+      "labelEn": "Plane and solid figures"
+    }
+  ],
+  "pages": [
+    {
+      "topic": "vector",
+      "title": "Điểm đầu, điểm cuối và độ dài",
+      "keywords": "vectơ tọa độ Oxy Oxyz khoảng cách quy tắc ba điểm Pythagore",
+      "lead": "Đi từ $A$ qua $B$ đến $C$ có thể dài hơn đường thẳng. Còn vectơ dịch chuyển cuối cùng chỉ phụ thuộc hai đầu.",
+      "figure": "vector",
+      "entries": [
+        {
+          "title": "Quy tắc ba điểm",
+          "tex": "\\overrightarrow{AB}+\\overrightarrow{BC}=\\overrightarrow{AC}",
+          "meaning": "Hai bước liên tiếp cộng theo từng tọa độ. Đổi thứ tự đầu cuối của một bước sẽ đổi dấu vectơ ấy.",
+          "condition": "Các điểm cùng nằm trong một hệ tọa độ. Công thức vẫn đúng khi hai điểm trùng nhau.",
+          "kind": "proof",
+          "why": "Viết $\\overrightarrow{AB}=B-A$, $\\overrightarrow{BC}=C-B$ theo vectơ vị trí. Cộng lại, $B$ triệt tiêu và còn $C-A$. Đặc biệt, $\\overrightarrow{BA}=-\\overrightarrow{AB}$.",
+          "example": "$A=(1,1)$, $B=(4,1)$, $C=(4,5)$. Tổng $(3,0)+(0,4)=(3,4)$ đúng bằng $\\overrightarrow{AC}$."
+        },
+        {
+          "title": "Độ dài vectơ trong không gian",
+          "tex": "\\|u\\|=\\sqrt{x^2+y^2+z^2},\\qquad u=(x,y,z)",
+          "meaning": "Độ dài là số không âm. Khi ở mặt phẳng $Oxy$, bỏ thành phần $z$.",
+          "condition": "Hệ trục trực chuẩn, tức các trục vuông góc với đơn vị đo bằng nhau.",
+          "kind": "proof",
+          "why": "Chiếu $u$ lên $Oxy$, theo Pythagore phần chiếu có bình phương độ dài $x^2+y^2$. Áp dụng Pythagore lần nữa với chiều cao $|z|$. Lấy căn chính vì độ dài không âm.",
+          "example": "Với ba điểm trên, độ dài $AC=\\sqrt{3^2+4^2}=5$ còn tổng đường $AB+BC=7$. Vectơ $(3,4,12)$ có độ dài $13$."
+        }
+      ],
+      "check": {
+        "question": "Cho $A=(-1,2,3)$ và $B=(1,-1,9)$. Tìm $\\overrightarrow{BA}$ và $AB$.",
+        "hint": "Lấy tọa độ điểm cuối trừ tọa độ điểm đầu, rồi tính độ dài.",
+        "solution": "$\\overrightarrow{BA}=A-B=(-2,3,-6)$. Độ dài $\\sqrt{4+9+36}=7$. Đảo hướng vectơ cho $(2,-3,6)$ nhưng độ dài vẫn là $7$."
+      }
+    },
+    {
+      "topic": "vector",
+      "title": "Trung điểm và trọng tâm",
+      "keywords": "trung tuyến tọa độ chia đoạn tỉ số 2 1 barycenter",
+      "lead": "Lấy trung bình các tọa độ có một ý nghĩa hình học rõ ràng. Với hai điểm ta được trung điểm, với ba đỉnh ta được trọng tâm.",
+      "entries": [
+        {
+          "title": "Chia một đoạn theo tỉ lệ",
+          "tex": "M=(1-t)A+tB,\\qquad 0\\le t\\le1",
+          "meaning": "$t$ là phần đoạn đã đi từ $A$ về $B$. Trung điểm ứng với $t=1/2$.",
+          "condition": "Dùng vectơ vị trí của hai điểm $A,B$. Muốn xác định duy nhất $t$ từ $M$, cần $A\\ne B$.",
+          "kind": "proof",
+          "why": "Từ $\\overrightarrow{AM}=t\\overrightarrow{AB}$ suy ra $M-A=t(B-A)$. Thu gọn được công thức. Với $0<t<1$, tỉ số độ dài $AM/MB=t/(1-t)$.",
+          "example": "Nếu $A=(1,2)$, $B=(7,5)$ thì điểm một phần ba đường đi là $(1,2)+(6,3)/3=(3,3)$. Trung điểm là $(4,7/2)$."
+        },
+        {
+          "title": "Trọng tâm tam giác",
+          "tex": "G=\\frac{A+B+C}{3}",
+          "meaning": "Trọng tâm chia mỗi trung tuyến theo tỉ lệ $2:1$ tính từ đỉnh.",
+          "condition": "$A,B,C$ là ba đỉnh của tam giác không suy biến, các phép tính theo từng tọa độ.",
+          "kind": "proof",
+          "why": "Gọi $M=(B+C)/2$. Ta viết $G=A+\\tfrac23(M-A)$. Vậy $G$ thuộc trung tuyến $AM$ và $AG=2GM$. Hoán vị các đỉnh cho thấy hai trung tuyến khác cũng qua $G$.",
+          "example": "Với $A=(0,0)$, $B=(6,0)$, $C=(0,3)$, ta có $G=(2,1)$ và $M=(3,3/2)$. Đúng là $G=\\tfrac23 M$ vì $A$ ở gốc."
+        }
+      ],
+      "check": {
+        "question": "Biết $G=(2,3)$, $A=(1,1)$ và $B=(5,2)$. Tìm đỉnh $C$.",
+        "hint": "Cô lập vectơ vị trí $C$ trong đẳng thức $3G=A+B+C$.",
+        "solution": "$C=3G-A-B=(6,9)-(1,1)-(5,2)=(0,6)$. Kiểm tra trung bình ba hoành độ bằng $2$, ba tung độ bằng $3$."
+      }
+    },
+    {
+      "topic": "vector",
+      "title": "Góc và hình chiếu vuông góc",
+      "keywords": "tích vô hướng dot product cosin trực giao projection",
+      "lead": "Một vectơ có bao nhiêu phần cùng hướng với vectơ kia? Hình chiếu cho một câu trả lời có cả độ lớn lẫn dấu.",
+      "figure": "projection",
+      "entries": [
+        {
+          "title": "Tích vô hướng và góc",
+          "tex": "u\\cdot v=\\sum_i u_iv_i=\\|u\\|\\,\\|v\\|\\cos\\theta",
+          "meaning": "Dấu của tích phân biệt góc nhỏ hơn, bằng hoặc lớn hơn $90^\\circ$ giữa hai vectơ khác $0$.",
+          "condition": "Hệ trực chuẩn. Tích tọa độ luôn tính được, còn góc $\\theta\\in[0,\\pi]$ chỉ xác định khi $u,v$ đều khác $0$.",
+          "kind": "proof",
+          "why": "Khai triển tọa độ cho $\\|u-v\\|^2=\\|u\\|^2+\\|v\\|^2-2\\sum_i u_iv_i$. Mặt khác, định lý cosin cho cùng độ dài với số hạng cuối $-2\\|u\\|\\|v\\|\\cos\\theta$. So sánh hai biểu thức. Khi hai vectơ cùng phương, kiểm tra trực tiếp theo dấu.",
+          "example": "$u=(1,2,-1)$, $v=(2,-1,0)$ có tích $2-2+0=0$. Vì cả hai khác $0$, chúng vuông góc."
+        },
+        {
+          "title": "Vectơ hình chiếu",
+          "tex": "\\operatorname{proj}_v u=\\frac{u\\cdot v}{v\\cdot v}v",
+          "meaning": "Tách $u$ thành một thành phần dọc theo $v$ và phần còn lại vuông góc với $v$.",
+          "condition": "$v\\ne0$. Hệ số có thể âm, còn độ dài hình chiếu luôn không âm.",
+          "kind": "proof",
+          "why": "Viết hình chiếu là $tv$. Điều kiện phần dư vuông góc cho $(u-tv)\\cdot v=0$. Giải được $t=(u\\cdot v)/(v\\cdot v)$ do $v\\cdot v>0$. Theo Pythagore, đây cũng là điểm trên đường thẳng gần $u$ nhất.",
+          "example": "Với $u=(3,1)$ và $v=(1,1)$, $t=4/2=2$. Hình chiếu là $(2,2)$, phần dư $(1,-1)$ vuông góc với $v$."
+        }
+      ],
+      "check": {
+        "question": "Chiếu $u=(-2,3)$ lên đường thẳng qua gốc có vectơ chỉ phương $v=(2,0)$. Đổi $v$ thành $-v$ có làm đổi hình chiếu không?",
+        "hint": "Tính hệ số $t$ rồi nhân lại với vectơ chỉ phương.",
+        "solution": "$t=-4/4=-1$ nên hình chiếu bằng $(-2,0)$. Đổi $v$ thành $-v$ thì $t$ đổi thành $1$, vectơ kết quả giữ nguyên. Phần dư $(0,3)$ vuông góc trục hoành."
+      }
+    },
+    {
+      "topic": "vector",
+      "title": "Định thức và diện tích có hướng",
+      "keywords": "ma trận cấp hai định thức cùng phương thẳng hàng diện tích tam giác determinant",
+      "lead": "Hai vectơ dựng thành một hình bình hành. Nếu kéo một vectơ trượt dọc theo vectơ kia, đáy và chiều cao không đổi.",
+      "figure": "det",
+      "entries": [
+        {
+          "title": "Định thức hai vectơ",
+          "tex": "D=\\det(u,v)=ad-bc,\\qquad u=(a,b),\\ v=(c,d)",
+          "meaning": "$|D|$ là diện tích hình bình hành. Dấu của $D$ ghi chiều quay ngắn từ $u$ đến $v$ trong hệ $Oxy$ định hướng chuẩn khi $D\\ne0$.",
+          "condition": "Hệ trục trực chuẩn. Nếu $u\\ne0$, $D=0$ tương đương $v$ là bội của $u$.",
+          "kind": "proof",
+          "why": "Khi $u\\ne0$, vectơ đơn vị vuông góc bên trái là $n=(-b,a)/\\|u\\|$. Chiều cao có dấu là $v\\cdot n=(ad-bc)/\\|u\\|$. Nhân với độ dài đáy được $D$. Khi $u=0$, diện tích và định thức cùng bằng $0$.",
+          "example": "$u=(3,1)$, $v=(1,2)$ cho $D=6-1=5$. Hoán đổi hai vectơ làm $D$ thành $-5$ nhưng diện tích vẫn là $5$."
+        },
+        {
+          "title": "Diện tích tam giác theo tọa độ",
+          "tex": "S_{ABC}=\\tfrac12|\\det(B-A,C-A)|",
+          "meaning": "Diện tích bằng $0$ là cách kiểm tra thẳng hàng không cần chia cho hiệu hai hoành độ.",
+          "condition": "$A,B,C$ cùng thuộc mặt phẳng tọa độ trực chuẩn. Ba điểm phân biệt thẳng hàng khi và chỉ khi định thức bằng $0$.",
+          "kind": "proof",
+          "why": "Hai vectơ $\\overrightarrow{AB},\\overrightarrow{AC}$ dựng nên hình bình hành. Đường chéo nối hai đầu mút chia nó thành hai tam giác bằng nhau. Trường hợp suy biến có diện tích $0$.",
+          "example": "$A=(1,1)$, $B=(4,2)$, $C=(2,3)$. Từ hai vectơ ở trên, $S_{ABC}=5/2$ đơn vị diện tích."
+        }
+      ],
+      "check": {
+        "question": "Tìm $m$ để $A=(2,1)$, $B=(2,4)$, $C=(m,7)$ thẳng hàng.",
+        "hint": "Tính định thức ngay cả khi $\\Delta x=0$.",
+        "solution": "$\\overrightarrow{AB}=(0,3)$, $\\overrightarrow{AC}=(m-2,6)$. Định thức $-3(m-2)=0$ cho $m=2$. Lúc đó cả ba điểm cùng nằm trên $x=2$."
+      }
+    },
+    {
+      "topic": "vector",
+      "title": "Hệ hai ẩn và ma trận nghịch đảo",
+      "keywords": "Cramer giải hệ tuyến tính ma trận vuông cấp hai suy biến",
+      "lead": "Mỗi phương trình bậc nhất hai ẩn với ít nhất một hệ số khác $0$ biểu diễn một đường thẳng. Định thức cho biết hai đường có một giao điểm duy nhất hay không.",
+      "entries": [
+        {
+          "title": "Quy tắc Cramer cho hai ẩn",
+          "tex": "x=\\frac{ed-bf}{D},\\qquad y=\\frac{af-ec}{D},\\qquad D=ad-bc",
+          "meaning": "Giải hệ $ax+by=e$, $cx+dy=f$ bằng cách triệt tiêu lần lượt từng ẩn.",
+          "condition": "$D\\ne0$. Khi $D=0$, khử hàng để phân biệt vô nghiệm và vô số nghiệm.",
+          "kind": "proof",
+          "why": "Nhân phương trình đầu với $d$ rồi trừ phương trình sau nhân $b$ cho $Dx=ed-bf$. Tương tự, lấy phương trình sau nhân $a$ trừ phương trình đầu nhân $c$ cho $Dy=af-ec$. Thay lại hai giá trị vào hệ thu được $e,f$.",
+          "example": "Hệ $2x+y=5$, $x-y=1$ có $D=-3$, $x=(-5-1)/(-3)=2$, $y=(2-5)/(-3)=1$. Thử lại được $5$ và $1$."
+        },
+        {
+          "title": "Nghịch đảo ma trận cấp hai",
+          "tex": "\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}^{-1}=\\frac1{ad-bc}\\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}",
+          "meaning": "Nghịch đảo hoàn tác một phép biến đổi tuyến tính, dùng lại được cho nhiều vế phải.",
+          "condition": "$D=ad-bc\\ne0$. Khi $D=0$ ảnh của hai vectơ cơ sở cùng nằm trong một đường qua gốc nên không thể hoàn tác duy nhất.",
+          "kind": "proof",
+          "why": "Nhân ma trận ban đầu với ma trận ở tử, theo cả hai thứ tự. Hai phần tử chéo bằng $ad-bc$, hai phần tử ngoài đường chéo bằng $0$. Chia cho $D$ thu được ma trận đơn vị.",
+          "example": "Ma trận của hệ trên có nghịch đảo $\\tfrac13\\begin{pmatrix}1&1\\\\1&-2\\end{pmatrix}$. Nhân với cột $(5,1)^T$ cho $(2,1)^T$."
+        }
+      ],
+      "check": {
+        "question": "Xét $x+2y=3$ và $2x+4y=m$. Khi nào hệ có nghiệm? Có bao nhiêu nghiệm?",
+        "hint": "Lấy hàng thứ hai trừ hai lần hàng đầu.",
+        "solution": "Phương trình còn lại là $0=m-6$. Nếu $m\\ne6$ hệ vô nghiệm. Nếu $m=6$, mọi cặp $(3-2t,t)$ với $t$ thực đều thỏa, nên có vô số nghiệm. Định thức luôn bằng $0$."
+      }
+    },
+    {
+      "topic": "analytic",
+      "title": "Hai cách viết đường thẳng",
+      "keywords": "Oxy phương trình tổng quát tham số pháp tuyến chỉ phương đường thẳng",
+      "lead": "Để vẽ một đường thẳng, ta có thể chỉ hướng đi hoặc chỉ hướng bị cấm. Hai cách cho hai phương trình tương đương.",
+      "entries": [
+        {
+          "title": "Dạng tham số",
+          "tex": "(x,y)=(x_0,y_0)+t(u,v),\\qquad t\\in\\mathbb R",
+          "meaning": "Điểm $P_0=(x_0,y_0)$ là điểm xuất phát và $d=(u,v)$ xác định hướng của đường thẳng.",
+          "condition": "$d\\ne(0,0)$. Một thành phần có thể bằng $0$. Khi đó giữ dạng tham số để tránh chia cho $0$.",
+          "kind": "definition",
+          "why": "$P$ nằm trên đường qua $P_0$ theo hướng $d$ đúng khi $P-P_0$ là bội của $d$. Cho $t$ chạy qua cả trục số để thu mọi điểm về hai phía.",
+          "example": "Qua $(2,-1)$ theo hướng $(0,3)$ được $x=2$, $y=-1+3t$. Đây là đường thẳng đứng $x=2$."
+        },
+        {
+          "title": "Dạng tổng quát",
+          "tex": "a(x-x_0)+b(y-y_0)=0",
+          "meaning": "Vectơ $n=(a,b)$ vuông góc đường thẳng nên được gọi là pháp tuyến. Khai triển cho $ax+by+c=0$.",
+          "condition": "$(a,b)\\ne(0,0)$, $c=-ax_0-by_0$.",
+          "kind": "proof",
+          "why": "Điều kiện $n\\cdot(P-P_0)=0$ cho phương trình trên. Vì $(-b,a)$ vuông góc $n$ và khác $0$, mọi nghiệm đều có dạng $P_0+t(-b,a)$.",
+          "example": "Qua $(1,2)$, pháp tuyến $(3,-1)$, ta được $3(x-1)-(y-2)=0$, tức $3x-y-1=0$. Vectơ chỉ phương có thể chọn $(1,3)$."
+        }
+      ],
+      "check": {
+        "question": "Viết phương trình đường thẳng qua $A=(1,4)$ và $B=(5,2)$.",
+        "hint": "Lấy vectơ chỉ phương $B-A$ rồi chọn một vectơ có tích vô hướng bằng $0$ với nó.",
+        "solution": "$B-A=(4,-2)$ vuông góc với $(1,2)$. Vậy $(x-1)+2(y-4)=0$, tức $x+2y-9=0$. Cả $A$ lẫn $B$ đều thỏa."
+      }
+    },
+    {
+      "topic": "analytic",
+      "title": "Chân đường vuông góc và khoảng cách",
+      "keywords": "khoảng cách điểm đường thẳng đối xứng hình chiếu Oxy Oxyz",
+      "lead": "Cùng một phương trình đường thẳng có thể nhân lên nhiều lần. Khoảng cách hình học phải giữ nguyên.",
+      "figure": "foot",
+      "entries": [
+        {
+          "title": "Khoảng cách từ điểm đến đường thẳng",
+          "tex": "d(P,\\ell)=\\frac{|ax_0+by_0+c|}{\\sqrt{a^2+b^2}}",
+          "meaning": "Tử là độ lệch theo pháp tuyến chưa chuẩn hóa. Chia cho độ dài pháp tuyến đưa kết quả về đơn vị độ dài.",
+          "condition": "$P=(x_0,y_0)$, $\\ell: ax+by+c=0$, $n=(a,b)\\ne0$ trong hệ trực chuẩn.",
+          "kind": "proof",
+          "why": "Lấy $Q$ bất kỳ trên $\\ell$. Khoảng cách bằng độ lớn hình chiếu của $P-Q$ lên hướng $n$. Vì $n\\cdot Q=-c$, tích $n\\cdot(P-Q)$ bằng $n\\cdot P+c$. Chia trị tuyệt đối cho $\\|n\\|$.",
+          "example": "$P=(3,1)$ cách $x+y-2=0$ một đoạn $|3+1-2|/\\sqrt2=\\sqrt2$."
+        },
+        {
+          "title": "Chân chiếu và điểm đối xứng",
+          "tex": "H=P-\\frac{n\\cdot P+c}{n\\cdot n}n,\\qquad P'=2H-P",
+          "meaning": "$H$ là điểm gần $P$ nhất trên đường, còn $P'$ ở phía kia và cách đường đúng bằng $P$.",
+          "condition": "$n\\ne0$. Công thức cũng dùng cho mặt phẳng $n\\cdot X+c=0$ trong không gian.",
+          "kind": "proof",
+          "why": "Viết $H=P-tn$ để đoạn chiếu theo pháp tuyến. Thay vào $n\\cdot H+c=0$ cho $t=(n\\cdot P+c)/(n\\cdot n)$. Vì $H$ là trung điểm của $PP'$, suy ra $P'=2H-P$.",
+          "example": "Với điểm và đường bên trên, $t=2/2=1$, $H=(2,0)$ và $P'=(1,-1)$. Trung điểm của $P,P'$ đúng là $H$."
+        }
+      ],
+      "check": {
+        "question": "Tìm hình chiếu vuông góc và điểm đối xứng của $(4,-2)$ qua đường $x=1$.",
+        "hint": "Chỉ hoành độ thay đổi vì đường chiếu thẳng đứng có pháp tuyến nằm ngang.",
+        "solution": "Chọn $n=(1,0),c=-1$ nên $t=3$. Chân chiếu $H=(1,-2)$, điểm đối xứng $P'=(-2,-2)$. Hai điểm ban đầu và đối xứng cùng cách đường $3$ đơn vị."
+      }
+    },
+    {
+      "topic": "analytic",
+      "title": "Đường tròn và tiếp tuyến",
+      "keywords": "Oxy tâm bán kính hoàn thành bình phương dây cung",
+      "lead": "Phương trình đường tròn nói rằng mọi điểm trên nó đều cách một tâm cố định cùng một khoảng.",
+      "entries": [
+        {
+          "title": "Từ dạng khai triển về tâm và bán kính",
+          "tex": "x^2+y^2+Dx+Ey+F=0,\\qquad R^2=\\frac{D^2+E^2}{4}-F",
+          "meaning": "Tâm là $I=(-D/2,-E/2)$. Dấu của $R^2$ cho biết tập điểm có phải một đường tròn thực sự hay không.",
+          "condition": "Hai bình phương có hệ số bằng nhau đã chuẩn hóa về $1$ và không có hạng $xy$. Đường tròn không suy biến cần $R^2>0$.",
+          "kind": "proof",
+          "why": "Hoàn thành hai bình phương cho $(x+D/2)^2+(y+E/2)^2=R^2$. Vế trái là bình phương khoảng cách đến $I$. Nếu $R^2=0$ chỉ còn tâm, nếu $R^2<0$ không có điểm thực.",
+          "example": "$x^2+y^2-4x+2y-4=0$ trở thành $(x-2)^2+(y+1)^2=9$. Vậy $I=(2,-1)$, $R=3$."
+        },
+        {
+          "title": "Tiếp tuyến tại một điểm của đường tròn",
+          "tex": "(P-I)\\cdot(X-P)=0",
+          "meaning": "Bán kính qua tiếp điểm là pháp tuyến của tiếp tuyến. $X$ là điểm chạy trên đường thẳng cần tìm.",
+          "condition": "$P$ phải nằm trên đường tròn tâm $I$ bán kính $R>0$.",
+          "kind": "proof",
+          "why": "Với đường qua $P$ vuông góc $IP$, mọi $X\\ne P$ trên đường ấy thỏa $IX^2=IP^2+PX^2>R^2$. Đường chỉ gặp đường tròn ở $P$. Ngược lại nếu đường không vuông góc, chân chiếu của $I$ khác $P$ nên đối xứng $P$ qua chân đó cho giao điểm thứ hai.",
+          "example": "Với $I=(2,-1)$ và $P=(5,-1)$, vectơ pháp tuyến là $(3,0)$. Tiếp tuyến có phương trình $x=5$."
+        }
+      ],
+      "check": {
+        "question": "Tìm tiếp tuyến của $x^2+y^2=25$ tại $P=(3,4)$.",
+        "hint": "Kiểm tra $P$ thuộc đường tròn rồi dùng pháp tuyến $P-I$.",
+        "solution": "$3^2+4^2=25$ nên $P$ thuộc đường tròn. Pháp tuyến $(3,4)$ cho $3(x-3)+4(y-4)=0$, tức $3x+4y=25$. Khoảng cách từ gốc đến đường bằng $25/5=5$."
+      }
+    },
+    {
+      "topic": "analytic",
+      "title": "Mặt phẳng trong không gian",
+      "keywords": "Oxyz pháp tuyến tích có hướng cross product khoảng cách điểm mặt phẳng",
+      "lead": "Trong không gian, một hướng qua một điểm cho đường thẳng. Một pháp tuyến qua một điểm lại xác định cả mặt phẳng.",
+      "entries": [
+        {
+          "title": "Phương trình mặt phẳng và khoảng cách",
+          "tex": "\\Pi: ax+by+cz+d=0,\\qquad d(P,\\Pi)=\\frac{|n\\cdot P+d|}{\\|n\\|}",
+          "meaning": "Ở đây $n=(a,b,c)$ chỉ hướng vuông góc mặt phẳng, $d$ trong phương trình là hệ số tự do.",
+          "condition": "$n\\ne0$, hệ trục $Oxyz$ trực chuẩn, $\\|n\\|=\\sqrt{a^2+b^2+c^2}$.",
+          "kind": "proof",
+          "why": "Với một điểm $Q$ trên mặt phẳng, mọi điểm $X$ trên đó thỏa $n\\cdot(X-Q)=0$. Khai triển cho $d=-n\\cdot Q$. Hình chiếu của $P-Q$ lên pháp tuyến đơn vị có độ lớn $|n\\cdot P+d|/\\|n\\|$.",
+          "example": "$P=(1,2,3)$ cách mặt phẳng $2x-y+2z-3=0$ một đoạn $|2-2+6-3|/3=1$."
+        },
+        {
+          "title": "Pháp tuyến từ hai vectơ",
+          "tex": "u\\times v=(u_2v_3-u_3v_2,\\ u_3v_1-u_1v_3,\\ u_1v_2-u_2v_1)",
+          "meaning": "Tích có hướng giúp tìm phương trình mặt phẳng qua ba điểm $A,B,C$ từ $u=B-A$ và $v=C-A$.",
+          "condition": "Hệ trục trực chuẩn thuận. Hai vectơ phải độc lập tuyến tính để thu pháp tuyến khác $0$.",
+          "kind": "proof",
+          "why": "Thay từng tọa độ vào $(u\\times v)\\cdot u$ và $(u\\times v)\\cdot v$ cho ba cặp tích triệt tiêu trong mỗi tổng. Nếu mọi thành phần tích có hướng bằng $0$, các định thức con cấp hai đều bằng $0$, nên hai vectơ phụ thuộc tuyến tính.",
+          "example": "$u=(1,0,1)$, $v=(0,1,1)$ có $u\\times v=(-1,-1,1)$. Mặt phẳng qua gốc chứa chúng là $-x-y+z=0$."
+        }
+      ],
+      "check": {
+        "question": "Tìm mặt phẳng qua $A=(1,0,0)$, $B=(0,1,0)$, $C=(0,0,1)$ và khoảng cách từ $O$ đến đó.",
+        "hint": "Tính $(B-A)\\times(C-A)$ rồi thay một điểm để xác định hệ số tự do.",
+        "solution": "$(-1,1,0)\\times(-1,0,1)=(1,1,1)$. Thay $A$ được $x+y+z=1$. Hai điểm còn lại cũng thỏa. Khoảng cách từ $O$ là $1/\\sqrt3=\\sqrt3/3$."
+      }
+    },
+    {
+      "topic": "analytic",
+      "title": "Đường thẳng gặp mặt phẳng",
+      "keywords": "Oxyz giao điểm song song vuông góc góc giữa đường và mặt",
+      "lead": "Thay vì giải đồng thời ba ẩn, ta đi dọc đường thẳng bằng một tham số và kiểm tra khi nào đến mặt phẳng.",
+      "entries": [
+        {
+          "title": "Tham số giao điểm",
+          "tex": "X=P+tu,\\qquad t=-\\frac{n\\cdot P+d}{n\\cdot u}",
+          "meaning": "Tích $n\\cdot u$ đo mức thay đổi của biểu thức mặt phẳng sau mỗi đơn vị tham số.",
+          "condition": "$u\\ne0$, mặt phẳng $n\\cdot X+d=0$ có $n\\ne0$. Chỉ chia khi $n\\cdot u\\ne0$.",
+          "kind": "proof",
+          "why": "Thay $X=P+tu$ vào phương trình được $n\\cdot P+d+t(n\\cdot u)=0$. Nếu hệ số của $t$ bằng $0$ thì cả đường nằm trong mặt phẳng khi hằng số cũng bằng $0$, còn lại không có giao điểm.",
+          "example": "Đường $X=(1,0,0)+t(1,1,2)$ gặp $z=6$ khi $2t=6$. Vậy $t=3$ và giao điểm là $(4,3,6)$."
+        },
+        {
+          "title": "Góc giữa đường thẳng và mặt phẳng",
+          "tex": "\\sin\\alpha=\\frac{|n\\cdot u|}{\\|n\\|\\,\\|u\\|}",
+          "meaning": "$\\alpha$ đo độ nghiêng so với mặt phẳng. Đường song song hoặc nằm trong mặt phẳng có góc $0$.",
+          "condition": "$0\\le\\alpha\\le\\pi/2$, $u,n$ khác $0$. Trị tuyệt đối làm kết quả độc lập với hướng chọn.",
+          "kind": "proof",
+          "why": "Thành phần của $u$ vuông góc với mặt phẳng dài $|u\\cdot n|/\\|n\\|$. Nó là cạnh đối của góc $\\alpha$ trong tam giác phân tích vectơ. Chia cho $\\|u\\|$ được sin. Trường hợp song song và vuông góc cho trực tiếp $0$ và $1$.",
+          "example": "Với $u=(1,1,\\sqrt2)$ và mặt phẳng $Oxy$, $n=(0,0,1)$ nên $\\sin\\alpha=\\sqrt2/2$ và $\\alpha=45^\\circ$."
+        }
+      ],
+      "check": {
+        "question": "Đường $X=(2,1,4)+t(1,-1,0)$ gặp mặt phẳng $x+y=5$ ở đâu?",
+        "hint": "Tính $n\\cdot u$ trước khi tìm $t$.",
+        "solution": "$n=(1,1,0)$ cho $n\\cdot u=0$. Trên đường, $x+y=(2+t)+(1-t)=3$ với mọi $t$. Do $3\\ne5$ đường song song và không gặp mặt phẳng."
+      }
+    },
+    {
+      "topic": "analytic",
+      "title": "Mặt cầu và thiết diện tròn",
+      "keywords": "Oxyz phương trình mặt cầu thiết diện cắt mặt phẳng tiếp xúc",
+      "lead": "Khi mặt phẳng dịch dần ra xa tâm, bán kính đường tròn giao tuyến thay đổi theo một tam giác vuông.",
+      "figure": "spherecut",
+      "entries": [
+        {
+          "title": "Phương trình mặt cầu",
+          "tex": "(x-a)^2+(y-b)^2+(z-c)^2=R^2",
+          "meaning": "Các điểm trên mặt cầu cùng cách $I=(a,b,c)$ một khoảng $R$. Thay dấu bằng bởi $\\le$ sẽ lấy cả khối cầu.",
+          "condition": "$R>0$, hệ trục trực chuẩn. $R=0$ chỉ cho một điểm.",
+          "kind": "definition",
+          "why": "Điểm $P=(x,y,z)$ nằm trên mặt cầu khi $IP=R$. Hai vế không âm nên bình phương là tương đương. Thay công thức khoảng cách trong không gian.",
+          "example": "$(x-1)^2+(y+2)^2+z^2=25$ có tâm $(1,-2,0)$ và bán kính $5$. Điểm $(4,2,0)$ nằm trên mặt cầu vì $3^2+4^2=25$."
+        },
+        {
+          "title": "Bán kính đường tròn giao tuyến",
+          "tex": "r=\\sqrt{R^2-d^2},\\qquad d=d(I,\\Pi)",
+          "meaning": "Tâm đường tròn cắt là chân chiếu $H$ của $I$ lên mặt phẳng $\\Pi$.",
+          "condition": "$d<R$ cho đường tròn. $d=R$ chỉ một tiếp điểm, $d>R$ không có giao điểm.",
+          "kind": "proof",
+          "why": "Với $P$ trên mặt phẳng, $IP^2=IH^2+HP^2$ theo phân tích vuông góc. Điều kiện $IP=R$ tương đương $HP^2=R^2-d^2$. Khi $d=0$, đường tròn có bán kính $R$.",
+          "example": "Mặt phẳng $z=3$ cắt mặt cầu trên theo đường tròn tâm $(1,-2,3)$ và bán kính $\\sqrt{25-9}=4$."
+        }
+      ],
+      "check": {
+        "question": "Mặt cầu tâm $O$ bán kính $13$ cắt mặt phẳng $z=5$. Tính diện tích đĩa tròn giới hạn bởi giao tuyến.",
+        "hint": "Tính bán kính bình phương, không cần làm tròn căn.",
+        "solution": "Khoảng cách từ $O$ đến mặt phẳng bằng $5<13$. Ta có $r^2=169-25=144$. Đĩa tròn có bán kính $12$ và diện tích $144\\pi$ đơn vị diện tích."
+      }
+    },
+    {
+      "topic": "triangle",
+      "title": "Trung tuyến và phân giác",
+      "keywords": "đường đặc biệt Apollonius tam giác đường phân giác trong",
+      "lead": "Cùng xuất phát từ một đỉnh, đường trung tuyến chia đều cạnh đối diện, còn đường phân giác chia theo tỉ lệ hai cạnh kề.",
+      "entries": [
+        {
+          "title": "Độ dài trung tuyến",
+          "tex": "m_a^2=\\frac{2b^2+2c^2-a^2}{4}",
+          "meaning": "Gọi $a=BC,b=CA,c=AB$. Độ dài từ $A$ tới trung điểm $M$ của $BC$ là $m_a$.",
+          "condition": "Tam giác Euclid không suy biến, ba cạnh dương thỏa bất đẳng thức tam giác nghiêm ngặt.",
+          "kind": "proof",
+          "why": "Lấy $M$ làm gốc. Viết $A=u$, $B=v$, $C=-v$ với $\\|v\\|=a/2$. Cộng $\\|u-v\\|^2$ và $\\|u+v\\|^2$ được $b^2+c^2=2m_a^2+a^2/2$. Giải theo $m_a^2$.",
+          "example": "Với $a=6$, $b=c=5$, ta có $m_a^2=(50+50-36)/4=16$ nên $m_a=4$."
+        },
+        {
+          "title": "Định lý phân giác trong",
+          "tex": "\\frac{BD}{DC}=\\frac{AB}{AC}=\\frac cb",
+          "meaning": "Điểm $D$ là giao của phân giác trong góc $A$ với cạnh $BC$. Nó gần đầu mút ứng với cạnh kề ngắn hơn.",
+          "condition": "$D$ nằm giữa $B,C$ và $\\angle BAD=\\angle DAC$. Tam giác không suy biến.",
+          "kind": "proof",
+          "why": "Hai tam giác $ABD$ và $ACD$ có chung chiều cao từ $A$, nên tỉ số diện tích bằng $BD/DC$. Dùng chung đáy $AD$, hai chiều cao từ $B,C$ bằng $AB\\sin(A/2)$ và $AC\\sin(A/2)$. Chia cho nhau được $AB/AC$.",
+          "example": "$AB=6$, $AC=9$, $BC=10$ cho $BD/DC=2/3$. Kết hợp $BD+DC=10$ được $BD=4$, $DC=6$."
+        }
+      ],
+      "check": {
+        "question": "Khi nào phân giác trong từ $A$ cũng là trung tuyến? Chứng minh cả hai chiều.",
+        "hint": "Trung tuyến đòi hỏi $BD/DC=1$.",
+        "solution": "Nếu hai đường trùng nhau thì $BD=DC$, suy ra $AB/AC=1$ và $AB=AC$. Ngược lại, nếu $AB=AC$, định lý phân giác cho $BD=DC$, nên phân giác cũng là trung tuyến."
+      }
+    },
+    {
+      "topic": "triangle",
+      "title": "Từ góc vuông đến định lý cosin",
+      "keywords": "Pythagore Pitago cosine rule tam giác tù nhọn cạnh góc xen giữa",
+      "lead": "Tại góc vuông, hình chiếu của một cạnh lên cạnh kia bằng $0$. Đặt lại phần hình chiếu sẽ cho công thức của tam giác bất kỳ.",
+      "figure": "coslaw",
+      "entries": [
+        {
+          "title": "Định lý Pythagore",
+          "tex": "c^2=a^2+b^2",
+          "meaning": "Hai cạnh góc vuông là $a,b$. Cạnh $c$ đối diện góc vuông và dài nhất.",
+          "condition": "Tam giác vuông trong hình học Euclid. Không thay cạnh bất kỳ vào vị trí của cạnh huyền.",
+          "kind": "proof",
+          "why": "Ghép bốn tam giác vuông bằng nhau vào bốn góc hình vuông cạnh $a+b$ sao cho hai đoạn trên mỗi cạnh dài $a$ và $b$. Bốn cạnh huyền tạo hình vuông cạnh $c$ ở giữa vì hai góc nhọn phụ nhau. So diện tích, $(a+b)^2=4ab/2+c^2$.",
+          "example": "Hai cạnh vuông dài $6$ cm và $8$ cm cho $c=\\sqrt{36+64}=10$ cm."
+        },
+        {
+          "title": "Định lý cosin",
+          "tex": "c^2=a^2+b^2-2ab\\cos C",
+          "meaning": "$C$ là góc xen giữa hai cạnh $a$ và $b$. Với $C$ tù, $\\cos C<0$ nên $c^2>a^2+b^2$.",
+          "condition": "Tam giác không suy biến, $0<C<\\pi$. Góc $C$ đối diện $c$.",
+          "kind": "proof",
+          "why": "Đặt $C=(0,0)$, $B=(a,0)$, $A=(b\\cos C,b\\sin C)$. Khi đó $AB^2=(a-b\\cos C)^2+b^2\\sin^2 C$. Thu gọn bằng $\\cos^2 C+\\sin^2 C=1$.",
+          "example": "Với $a=3,b=4,C=120^\\circ$, $c^2=9+16-24(-1/2)=37$. Cạnh $c=\\sqrt{37}$ lớn hơn $5$ như dự kiến."
+        }
+      ],
+      "check": {
+        "question": "Tam giác cạnh $5,7,8$ có góc đối diện cạnh $8$ nhọn, vuông hay tù?",
+        "hint": "Giải công thức cosin theo cosin của góc cần xét.",
+        "solution": "$\\cos C=(5^2+7^2-8^2)/(2\\cdot5\\cdot7)=1/7>0$. Góc $C$ nhọn. Đó là góc lớn nhất vì đối diện cạnh dài nhất nên tam giác nhọn."
+      }
+    },
+    {
+      "topic": "triangle",
+      "title": "Diện tích và định lý sin",
+      "keywords": "tam giác công thức sin bán kính ngoại tiếp chiều cao đường kính",
+      "lead": "Một đường cao có thể được tính từ hai tam giác vuông. Đó là cách nhận ra mối liên hệ giữa các cạnh và sin của các góc đối diện.",
+      "entries": [
+        {
+          "title": "Diện tích từ hai cạnh và góc xen giữa",
+          "tex": "S=\\frac12ah_a=\\frac12ab\\sin C",
+          "meaning": "$h_a$ là khoảng cách từ $A$ tới đường chứa cạnh $BC=a$. Cạnh $CA=b$ tạo với $CB$ góc $C$.",
+          "condition": "Tam giác không suy biến, $0<C<\\pi$. Với góc tù, chân đường cao có thể nằm ngoài cạnh.",
+          "kind": "proof",
+          "why": "Ghép hai tam giác bằng nhau thành hình bình hành cùng đáy và chiều cao cho $S=ah_a/2$. Chiếu cạnh $CA$ lên phương vuông góc $BC$ cho $h_a=b\\sin C$. Với góc tù dùng $\\sin(\\pi-C)=\\sin C$.",
+          "example": "Hai cạnh $6$ và $8$ cm kẹp góc $30^\\circ$ cho $S=6\\cdot8\\cdot(1/2)/2=12$ cm²."
+        },
+        {
+          "title": "Định lý sin mở rộng",
+          "tex": "\\frac a{\\sin A}=\\frac b{\\sin B}=\\frac c{\\sin C}=2R",
+          "meaning": "Các tỉ số cùng bằng đường kính đường tròn ngoại tiếp. Biết một cặp cạnh và góc đối diện giúp tìm bán kính $R$.",
+          "condition": "$a,b,c$ đối diện $A,B,C$ tương ứng. Khi tìm góc từ sin phải xét cả góc bù nếu còn phù hợp.",
+          "kind": "theorem",
+          "why": "Theo định lý góc nội tiếp, dây $BC$ chắn cung có số đo $2A$ ở phía không chứa $A$. Chia đôi dây bằng đường từ tâm, ta được $a=2R\\sin A$ nếu $A$ nhọn, hoặc $2R\\sin(\\pi-A)$ nếu $A$ tù. Với góc vuông, dây là đường kính. Lặp lại với hai cạnh kia.",
+          "example": "Nếu $a=5$ cm và $A=30^\\circ$, $2R=5/(1/2)=10$ cm nên $R=5$ cm."
+        }
+      ],
+      "check": {
+        "question": "Cho $A=30^\\circ$, $a=5$ và $b=5\\sqrt3$. Có bao nhiêu giá trị khả dĩ của $B$?",
+        "hint": "Dùng định lý sin rồi kiểm tra $A+B<180^\\circ$.",
+        "solution": "$\\sin B=b\\sin A/a=\\sqrt3/2$. Có thể chọn $B=60^\\circ$ hoặc $120^\\circ$. Hai giá trị cho $C=90^\\circ$ hoặc $30^\\circ$, đều dương. Vậy có hai khả năng."
+      }
+    },
+    {
+      "topic": "triangle",
+      "title": "Ba cạnh và bán kính nội tiếp",
+      "keywords": "Heron Hê rông nửa chu vi đường tròn nội tiếp tam giác",
+      "lead": "Khi biết ba cạnh mà chưa biết góc, có thể loại cosin khỏi công thức diện tích.",
+      "entries": [
+        {
+          "title": "Công thức Heron",
+          "tex": "S=\\sqrt{p(p-a)(p-b)(p-c)},\\qquad p=\\frac{a+b+c}{2}",
+          "meaning": "Nửa chu vi $p$ gom bốn thừa số đối xứng. Khi một cạnh gần bằng tổng hai cạnh kia, diện tích tiến về $0$ nếu các cạnh còn lại cố định.",
+          "condition": "$a,b,c>0$ thỏa ba bất đẳng thức tam giác nghiêm ngặt. Điều này cho $p-a,p-b,p-c>0$.",
+          "kind": "proof",
+          "why": "Từ $2S=ab\\sin C$ và $2ab\\cos C=a^2+b^2-c^2$, suy ra $16S^2=4a^2b^2-(a^2+b^2-c^2)^2$. Tách hiệu hai bình phương hai lần được $(a+b+c)(a+b-c)(a+c-b)(b+c-a)$. Chia $16$ và lấy căn dương.",
+          "example": "Tam giác $13,14,15$ có $p=21$. Diện tích là $\\sqrt{21\\cdot8\\cdot7\\cdot6}=84$."
+        },
+        {
+          "title": "Diện tích qua bán kính nội tiếp",
+          "tex": "S=pr,\\qquad r=\\frac Sp",
+          "meaning": "$r$ là khoảng cách chung từ tâm nội tiếp đến ba đường chứa cạnh.",
+          "condition": "Tam giác không suy biến và $p>0$. Phân biệt $r$ nội tiếp với $R$ ngoại tiếp.",
+          "kind": "proof",
+          "why": "Nối tâm nội tiếp với ba đỉnh. Ba tam giác nhỏ có các đáy $a,b,c$ và chung chiều cao $r$. Cộng diện tích cho $S=(a+b+c)r/2=pr$.",
+          "example": "Tam giác cạnh $13,14,15$ cm ở trên có $r=84/21=4$ cm. Đơn vị là cm vì lấy cm² chia cho cm."
+        }
+      ],
+      "check": {
+        "question": "Tìm cả hai bán kính nội tiếp và ngoại tiếp của tam giác cạnh $3,4,5$ cm.",
+        "hint": "Dùng diện tích tam giác vuông. Đường kính ngoại tiếp bằng cạnh huyền.",
+        "solution": "Vì $3^2+4^2=5^2$, diện tích bằng $6$ cm² và nửa chu vi bằng $6$ cm. Suy ra $r=1$ cm, còn $R=5/2$ cm do góc đối diện cạnh $5$ là góc vuông."
+      }
+    },
+    {
+      "topic": "triangle",
+      "title": "Góc nội tiếp và tứ giác nội tiếp",
+      "keywords": "đường tròn cung chắn góc ở tâm định lý Thales góc đối",
+      "lead": "Một dây cung có thể được nhìn từ nhiều vị trí. Vị trí của đỉnh góc trên hai cung quyết định hai góc bằng nhau hay bù nhau.",
+      "entries": [
+        {
+          "title": "Góc nội tiếp chắn một cung",
+          "tex": "\\angle BAC=\\frac12\\,m(\\widehat{BC})",
+          "meaning": "$m(\\widehat{BC})$ là số đo cung từ $B$ đến $C$ không chứa $A$. Mọi điểm $A$ trên cùng cung đối diện đều nhìn dây dưới cùng một góc.",
+          "condition": "$A,B,C$ phân biệt trên đường tròn tâm $O$. Dùng cùng đơn vị đo cho góc và cung.",
+          "kind": "proof",
+          "why": "Kẻ đường kính $AD$. Với $B\\ne D$, tam giác cân $AOB$ cho góc ngoài $\\angle BOD=2\\angle BAD$, do đó cung $BD$ không chứa $A$ có số đo ấy. Làm tương tự với $C$. Cộng hai đẳng thức nếu $AD$ nằm giữa hai tia, lấy hiệu nếu ở ngoài. Nếu một điểm là $D$, chỉ cần đẳng thức còn lại.",
+          "example": "Khi $BC$ là đường kính, cung chắn có số đo $180^\\circ$. Mọi điểm $A$ còn lại trên đường tròn cho $\\angle BAC=90^\\circ$."
+        },
+        {
+          "title": "Hai góc đối của tứ giác nội tiếp",
+          "tex": "\\angle BAD+\\angle BCD=180^\\circ",
+          "meaning": "Một khi biết một góc, ta xác định được góc ở đỉnh đối diện mà không cần đo bán kính.",
+          "condition": "$A,B,C,D$ phân biệt nằm theo thứ tự trên đường tròn và tạo tứ giác lồi.",
+          "kind": "proof",
+          "why": "Hai góc đối chắn hai cung $BD$ khác nhau. Hai cung đó ghép thành cả đường tròn $360^\\circ$. Mỗi góc nhận một nửa số đo cung tương ứng, nên tổng bằng $180^\\circ$.",
+          "example": "Nếu $\\angle BAD=72^\\circ$ thì $\\angle BCD=108^\\circ$. Hai góc đối còn lại cũng bù nhau."
+        }
+      ],
+      "check": {
+        "question": "Một hình bình hành không suy biến có bốn đỉnh cùng nằm trên đường tròn. Hình đó phải có tính chất đặc biệt nào?",
+        "hint": "Góc đối của hình bình hành bằng nhau do hai cặp cạnh song song.",
+        "solution": "Hai góc đối vừa bằng nhau vừa có tổng $180^\\circ$, nên mỗi góc bằng $90^\\circ$. Cặp còn lại cũng vậy. Hình bình hành này là hình chữ nhật, có thể là hình vuông."
+      }
+    },
+    {
+      "topic": "triangle",
+      "title": "Đa giác đều và hình tròn",
+      "keywords": "tổng góc đa giác đều diện tích hình tròn chu vi apothem",
+      "lead": "Chia một đa giác đều thành các tam giác cân giúp giải thích vì sao diện tích hình tròn có hệ số $\\pi$.",
+      "entries": [
+        {
+          "title": "Diện tích đa giác đều",
+          "tex": "S_n=\\frac12 P_n h_n=\\frac n2 R^2\\sin\\frac{2\\pi}{n}",
+          "meaning": "$P_n$ là chu vi, $h_n$ là khoảng cách từ tâm tới cạnh, $R$ là bán kính ngoại tiếp.",
+          "condition": "Đa giác đều lồi $n$ cạnh với $n\\ge3$. Dùng radian trong công thức góc ở tâm.",
+          "kind": "proof",
+          "why": "Nối tâm với các đỉnh, được $n$ tam giác cùng chiều cao $h_n$. Tổng diện tích là $P_n h_n/2$. Mỗi tam giác có hai cạnh $R$ kẹp góc $2\\pi/n$, nên diện tích cũng bằng $R^2\\sin(2\\pi/n)/2$.",
+          "example": "Lục giác đều bán kính ngoại tiếp $2$ cm có $S_6=6\\cdot4\\sin(\\pi/3)/2=6\\sqrt3$ cm²."
+        },
+        {
+          "title": "Chu vi đường tròn và diện tích đĩa",
+          "tex": "P=2\\pi R,\\qquad S=\\pi R^2",
+          "meaning": "Gấp đôi bán kính thì chu vi gấp đôi, diện tích gấp bốn.",
+          "condition": "Đường tròn Euclid có $R>0$. $\\pi$ là tỉ số giữa chu vi và đường kính.",
+          "kind": "argument",
+          "why": "Chu vi bằng $\\pi$ lần đường kính theo định nghĩa. Đa giác đều nội tiếp có diện tích $S_n=P_n R\\cos(\\pi/n)/2$. Khi tăng $n$, chu vi $P_n$ tiến tới chu vi đường tròn theo định nghĩa độ dài cung, còn khoảng cách tới cạnh tiến tới $R$. Phần chênh diện tích nằm trong vành giữa hai đường tròn bán kính $R\\cos(\\pi/n)$ và $R$, thu hẹp về $0$.",
+          "example": "Với $R=3$ m, chu vi là $6\\pi$ m và diện tích là $9\\pi$ m². Bán kính $6$ m cho $12\\pi$ m và $36\\pi$ m²."
+        }
+      ],
+      "check": {
+        "question": "Một hình vuông nội tiếp đường tròn bán kính $4$ cm. Phần đĩa nằm ngoài hình vuông có diện tích bao nhiêu?",
+        "hint": "Đường chéo hình vuông bằng đường kính.",
+        "solution": "Đường chéo bằng $8$ cm nên cạnh bằng $8/\\sqrt2=4\\sqrt2$ cm. Diện tích hình vuông bằng $32$ cm². Phần còn lại là $16\\pi-32$ cm², xấp xỉ $18{,}27$ cm²."
+      }
+    },
+    {
+      "topic": "triangle",
+      "title": "Đáy, chiều cao và hệ số một phần ba",
+      "keywords": "thể tích lăng trụ trụ chóp nón khối đa diện Cavalieri",
+      "lead": "Vì sao khối chóp chỉ chiếm một phần ba thể tích lăng trụ có cùng đáy và cùng chiều cao?",
+      "figure": "pyramid",
+      "entries": [
+        {
+          "title": "Khối lăng trụ và khối trụ",
+          "tex": "V=Sh,\\qquad V_1=\\pi r^2h",
+          "meaning": "$S$ là diện tích đáy và $h$ là khoảng cách vuông góc giữa hai mặt đáy. Với trụ đáy tròn bán kính $r$, thay $S=\\pi r^2$ để tính $V_1$.",
+          "condition": "Hai đáy nằm trên hai mặt phẳng song song. Dùng chiều cao vuông góc cả khi cạnh bên nghiêng.",
+          "kind": "theorem",
+          "why": "Mọi lát cắt song song đáy đều là bản tịnh tiến của đáy, có diện tích $S$. Theo nguyên lý Cavalieri hoặc công thức lát cắt, $V=\\int_0^h S\\,dz=Sh$.",
+          "example": "Lăng trụ đáy tam giác có đáy nhỏ $6$ cm, đường cao trong tam giác $4$ cm, chiều cao khối $10$ cm. Thể tích là $(6\\cdot4/2)\\cdot10=120$ cm³."
+        },
+        {
+          "title": "Khối chóp và khối nón",
+          "tex": "V=\\frac13Sh,\\qquad V_2=\\frac13\\pi r^2h",
+          "meaning": "Hệ số $1/3$ là giá trị trung bình của bình phương tỉ lệ chiều dài trên các lát cắt. $V_2$ dùng cho nón đáy tròn bán kính $r$.",
+          "condition": "Đáy diện tích $S>0$ và chiều cao vuông góc $h>0$. Các đường sinh hoặc cạnh bên hội tụ tại một đỉnh.",
+          "kind": "proof",
+          "why": "Ở khoảng cách $z$ từ đỉnh theo phương cao, thiết diện song song đáy đồng dạng với đáy theo tỉ số $z/h$. Diện tích là $S(z/h)^2$. Tích phân từ $0$ tới $h$ cho $V=(S/h^2)[z^3/3]_0^h=Sh/3$.",
+          "example": "Khối chóp có cùng đáy và chiều cao với lăng trụ trên có thể tích $40$ cm³. Nón bán kính $3$ cm, cao $4$ cm có thể tích $12\\pi$ cm³."
+        }
+      ],
+      "check": {
+        "question": "Cắt một khối chóp bởi mặt phẳng song song đáy ở nửa chiều cao. Phần chóp nhỏ gần đỉnh chiếm bao nhiêu thể tích?",
+        "hint": "Chiều cao và mọi kích thước dài của chóp nhỏ đều giảm một nửa.",
+        "solution": "Diện tích đáy nhỏ bằng $1/4$ diện tích đáy cũ. Chiều cao bằng $1/2$ nên tỉ lệ thể tích là $(1/4)(1/2)=1/8$. Phần còn lại chiếm $7/8$."
+      }
+    },
+    {
+      "topic": "triangle",
+      "title": "Đường vuông góc và tứ diện đều",
+      "keywords": "không gian vuông góc mặt phẳng tứ diện đều thể tích đường cao",
+      "lead": "Muốn đo chiều cao khối, hãy tìm đúng chân đường vuông góc trên đáy. Cạnh bên chỉ là chiều cao trong trường hợp đặc biệt.",
+      "entries": [
+        {
+          "title": "Kiểm tra đường vuông góc mặt phẳng",
+          "tex": "w\\cdot u=w\\cdot v=0\\ \\Rightarrow\\ w\\perp\\Pi",
+          "meaning": "Hai hướng độc lập trong mặt phẳng đủ để xác định phương pháp tuyến.",
+          "condition": "$w\\ne0$, $u,v$ là hai vectơ chỉ phương độc lập của mặt phẳng $\\Pi$. Hai hướng song song không đủ.",
+          "kind": "proof",
+          "why": "Mọi hướng trong $\\Pi$ là $\\alpha u+\\beta v$. Tích vô hướng với $w$ bằng $\\alpha(w\\cdot u)+\\beta(w\\cdot v)=0$. Vì vậy $w$ vuông góc mọi hướng của mặt phẳng.",
+          "example": "$w=(1,1,1)$ vuông góc $u=(1,-1,0)$ và $v=(1,0,-1)$ nên là một pháp tuyến của mặt phẳng do $u,v$ sinh."
+        },
+        {
+          "title": "Chiều cao và thể tích tứ diện đều",
+          "tex": "h=a\\sqrt{\\frac23},\\qquad V=\\frac{a^3\\sqrt2}{12}",
+          "meaning": "Cạnh $a$ vừa quyết định diện tích đáy tam giác đều, vừa giới hạn chiều cao.",
+          "condition": "Cả sáu cạnh bằng nhau và $a>0$. Đỉnh nằm ngoài mặt phẳng của ba điểm còn lại.",
+          "kind": "proof",
+          "why": "Chiếu đỉnh lên đáy được $H$. Theo Pythagore, $H$ cách đều ba đỉnh đáy nên là tâm ngoại tiếp. Trung tuyến đáy dài $a\\sqrt3/2$ và $H$ cách mỗi đỉnh $2/3$ trung tuyến, tức $a/\\sqrt3$. Vậy $h^2=a^2-a^2/3$. Thay $S=a^2\\sqrt3/4$ vào $V=Sh/3$.",
+          "example": "Tứ diện đều cạnh $6$ cm có $h=2\\sqrt6$ cm và $V=18\\sqrt2$ cm³."
+        }
+      ],
+      "check": {
+        "question": "Nếu tăng cạnh tứ diện đều thêm $50\\%$ thì thể tích gấp bao nhiêu lần?",
+        "hint": "Giữ nguyên thừa số $\\sqrt2/12$ khi so sánh hai thể tích.",
+        "solution": "Cạnh mới bằng $3a/2$. Tỉ số thể tích là $(3/2)^3=27/8=3{,}375$. Đây là mức tăng $237{,}5\\%$ so với thể tích ban đầu."
+      }
+    },
+    {
+      "topic": "triangle",
+      "title": "Thể tích và diện tích mặt cầu",
+      "keywords": "khối tròn xoay hình cầu Archimedes lát cắt",
+      "lead": "Một lát ngang của khối cầu là đĩa tròn. Bán kính của nó giảm dần từ xích đạo tới hai cực.",
+      "entries": [
+        {
+          "title": "Thể tích khối cầu",
+          "tex": "V=\\frac43\\pi R^3",
+          "meaning": "Khối cầu chiếm hai phần ba thể tích khối trụ cùng bán kính và cao bằng đường kính.",
+          "condition": "$R>0$. Đặt tâm tại gốc, trục $Oz$ đi qua hai cực.",
+          "kind": "proof",
+          "why": "Ở độ cao $z$, thiết diện có diện tích $\\pi(R^2-z^2)$. Cộng theo lát cho $\\pi\\int_{-R}^R(R^2-z^2)\\,dz=2\\pi[R^2z-z^3/3]_0^R=4\\pi R^3/3$.",
+          "example": "Bán kính $3$ cm cho $V=36\\pi$ cm³. Khối trụ ngoại tiếp có $V=54\\pi$ cm³, nên tỉ số bằng $2/3$."
+        },
+        {
+          "title": "Diện tích mặt cầu",
+          "tex": "S=4\\pi R^2",
+          "meaning": "Mặt cầu có diện tích bằng bốn đĩa tròn bán kính $R$. Đây là diện tích lớp biên bên ngoài.",
+          "condition": "$R>0$. Dùng định lý diện tích mặt tròn xoay của đường cong trơn theo tham số.",
+          "kind": "theorem",
+          "why": "Quay nửa đường tròn $x=R\\cos t$, $y=R\\sin t$, $0\\le t\\le\\pi$ quanh $Ox$. Độ dài cung vi phân là $ds=\\sqrt{x'^2+y'^2}\\,dt=R\\,dt$. Công thức mặt tròn xoay cho $S=\\int 2\\pi y\\,ds=2\\pi R^2\\int_0^\\pi\\sin t\\,dt=4\\pi R^2$.",
+          "example": "Với bán kính $3$ cm, diện tích bằng $36\\pi$ cm². Số đo trùng với ví dụ thể tích nhưng đơn vị khác nhau."
+        }
+      ],
+      "check": {
+        "question": "Một khối cầu có thể tích $288\\pi$ cm³. Tìm bán kính và diện tích mặt cầu.",
+        "hint": "Cô lập $R^3$ rồi chọn bán kính dương.",
+        "solution": "Từ $4\\pi R^3/3=288\\pi$ suy ra $R^3=216$, nên $R=6$ cm. Diện tích $4\\pi\\cdot6^2=144\\pi$ cm²."
+      }
+    }
+  ],
+  "refs": [
+    {
+      "name": "OpenStax · Calculus, Volume 3",
+      "url": "https://openstax.org/details/books/calculus-volume-3",
+      "first": 1,
+      "last": 11
+    },
+    {
+      "name": "D. E. Joyce · Euclid’s Elements",
+      "url": "https://mathcs.clarku.edu/~djoyce/java/elements/elements.html",
+      "first": 12,
+      "last": 19
+    },
+    {
+      "name": "MathWorld · Heron’s Formula",
+      "url": "https://mathworld.wolfram.com/HeronsFormula.html",
+      "first": 15,
+      "last": 15
+    },
+    {
+      "name": "MathWorld · Regular Tetrahedron",
+      "url": "https://mathworld.wolfram.com/RegularTetrahedron.html",
+      "first": 19,
+      "last": 19
+    },
+    {
+      "name": "MathWorld · Surface of Revolution",
+      "url": "https://mathworld.wolfram.com/SurfaceofRevolution.html",
+      "first": 18,
+      "last": 20
+    }
+  ]
+}

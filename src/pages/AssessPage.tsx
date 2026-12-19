@@ -52,8 +52,8 @@ export function AssessPage() {
   return (
     <PageFrame
       kicker={t(lang, "Đánh giá năng lực", "Self-assessment")}
-      title={t(lang, "Ba bộ tự chấm", "Three self-marked sets")}
-      lead={t(lang, "Tư duy, tổng hợp, đội tuyển. Lời giải mở sau khi chấm.", "Reasoning, mixed, and olympiad sets. Solutions open after marking.")}
+      title={t(lang, "Năm bộ tự chấm", "Five self-marked sets")}
+      lead={t(lang, "Tư duy, tổng hợp, đội tuyển, ĐGNL và ĐGTD. Lời giải mở sau khi chấm.", "Reasoning, mixed, olympiad, ĐGNL and ĐGTD sets. Solutions open after marking.")}
     >
       <div className="read-switch" role="tablist" aria-label={t(lang, "Bộ đánh giá", "Assessment set")}>
         {assessBanks.map((item) => {

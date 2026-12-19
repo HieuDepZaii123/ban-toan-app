@@ -1,0 +1,531 @@
+{
+  "slug": "dai-hoc",
+  "title": "Toán đại học",
+  "titleEn": "University maths",
+  "summary": "Đại số tuyến tính, chuỗi và giải tích nhiều biến.",
+  "summaryEn": "Linear algebra, series and multivariable calculus.",
+  "subtitle": "Từ ma trận đến bài toán tối ưu",
+  "overview": "Vì sao một hệ phương trình không có nghiệm đúng vẫn cho một dự đoán tốt? Khi nào một xấp xỉ có sai số đủ nhỏ? Theo dõi các giả thiết trước khi tính.",
+  "accent": "604982",
+  "topics": [
+    {
+      "id": "linear-algebra",
+      "label": "Đại số tuyến tính",
+      "labelEn": "Linear algebra"
+    },
+    {
+      "id": "calculus-advanced",
+      "label": "Giải tích nâng cao",
+      "labelEn": "Advanced calculus"
+    }
+  ],
+  "pages": [
+    {
+      "topic": "linear-algebra",
+      "title": "Ma trận là một phép biến đổi",
+      "keywords": "đại số tuyến tính nhân ma trận chuyển vị tích linear algebra matrix",
+      "lead": "Mỗi cột của ma trận cho biết một vectơ cơ sở đi đâu. Điều này giải thích vì sao tích ma trận đọc từ phải sang trái.",
+      "entries": [
+        {
+          "title": "Ảnh của một vectơ",
+          "tex": "Ax=x_1a_1+\\cdots+x_na_n",
+          "meaning": "Với $A=[a_1\\ \\cdots\\ a_n]$, các hệ số của $x$ cho biết cần lấy bao nhiêu lần từng cột.",
+          "condition": "$A$ có $m$ hàng và $n$ cột thực. $x$ là vectơ cột gồm $n$ thành phần. Kết quả có $m$ thành phần.",
+          "kind": "definition",
+          "why": "Vì $x=\\sum_j x_j e_j$, tính tuyến tính cho $Ax=\\sum_j x_j A e_j$. Theo định nghĩa ma trận của một ánh xạ trong cơ sở đã chọn, $Ae_j=a_j$.",
+          "example": "Với $A=\\begin{pmatrix}1&2\\\\0&3\\end{pmatrix}$, $x=(4,-1)^T$, ta được $Ax=4(1,0)^T-(2,3)^T=(2,-3)^T$."
+        },
+        {
+          "title": "Hợp hai phép biến đổi",
+          "tex": "(AB)_{ij}=\\sum_{k=1}^{n}A_{ik}B_{kj},\\qquad (AB)^T=B^TA^T",
+          "meaning": "$AB$ thực hiện $B$ trước rồi $A$. Ký hiệu $T$ là chuyển vị, tức đổi vai trò hàng và cột.",
+          "condition": "$A$ cỡ $m\\times n$, $B$ cỡ $n\\times p$. Tích $BA$ thậm chí có thể không xác định.",
+          "kind": "proof",
+          "why": "Cột $j$ của tích là $A(Be_j)$, tức tổ hợp các cột $A$ theo cột $j$ của $B$. Đọc hàng $i$ cho công thức tổng. Đổi $i,j$ trong công thức được $\\sum_k B_{ki}A_{jk}$, đúng bằng phần tử $(i,j)$ của $B^TA^T$.",
+          "example": "Lấy $A$ ở trên, $B=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$. Nhân phải hoán đổi cột cho $AB=\\begin{pmatrix}2&1\\\\3&0\\end{pmatrix}$, nhân trái hoán đổi hàng cho $BA=\\begin{pmatrix}0&3\\\\1&2\\end{pmatrix}$."
+        }
+      ],
+      "check": {
+        "question": "$A$ cỡ $2\\times3$, $B$ cỡ $3\\times4$, $x$ có bốn thành phần. Xác định cỡ của $AB$, $A(Bx)$ và xét $BA$.",
+        "hint": "Kiểm tra hai kích thước ở giữa khi nhân từng cặp.",
+        "solution": "$AB$ cỡ $2\\times4$. $Bx$ có ba thành phần nên $A(Bx)$ có hai thành phần. Với $BA$, số cột của $B$ bằng $4$ khác số hàng của $A$ bằng $2$, nên tích này không xác định."
+      }
+    },
+    {
+      "topic": "linear-algebra",
+      "title": "Khử Gauss và hạng của hệ",
+      "keywords": "ma trận bậc thang số ẩn tự do tương thích vô nghiệm duy nhất",
+      "lead": "Mục tiêu của phép khử là làm lộ các ràng buộc thực sự khác nhau giữa các ẩn.",
+      "entries": [
+        {
+          "title": "Phép khử bảo toàn tập nghiệm",
+          "tex": "R_i\\leftarrow R_i-\\frac{a_{ij}}{a_{kj}}R_k",
+          "meaning": "Khử phần tử hàng $i$ ở cột $j$ nhờ phần tử trụ hàng $k$. $R_i$ gồm cả vế phải của phương trình.",
+          "condition": "$i\\ne k$, $a_{kj}\\ne0$. Nếu vị trí trụ bằng $0$, đổi với hàng có phần tử khác $0$ hoặc chuyển cột khi không còn trụ.",
+          "kind": "proof",
+          "why": "Phương trình mới là tổ hợp của hai phương trình cũ, nên mọi nghiệm cũ vẫn thỏa. Cộng lại đúng bội của hàng $k$ khôi phục hàng ban đầu, nên cũng không thêm nghiệm.",
+          "example": "Từ $x+y=5$ và $2x-y=1$, lấy hàng hai trừ hai lần hàng một cho $-3y=-9$. Suy ra $y=3,x=2$. Thay lại được $5$ và $1$."
+        },
+        {
+          "title": "Tiêu chuẩn hạng cho hệ tuyến tính",
+          "tex": "\\exists x:\\ Ax=b\\iff \\operatorname{rank} A=\\operatorname{rank}[A\\mid b]",
+          "meaning": "Hạng là số cột độc lập tối đa, cũng là số trụ sau khử. Nếu hệ tương thích, số ẩn tự do bằng $n-\\operatorname{rank}A$.",
+          "condition": "$A$ thực cỡ $m\\times n$, $b$ có $m$ thành phần. Cột bổ sung là toàn bộ vế phải.",
+          "kind": "proof",
+          "why": "Hệ có nghiệm đúng khi $b$ là tổ hợp các cột của $A$. Thêm một cột như thế giữ nguyên hạng. Nếu $b$ nằm ngoài không gian cột, hạng tăng một. Khi tương thích, mỗi cột trụ xác định một ẩn theo các ẩn tự do, cho nghiệm duy nhất nếu hạng bằng $n$.",
+          "example": "Hệ $x+y=2$, $2x+2y=4$ có hai hạng cùng bằng $1<2$. Các nghiệm là $(2-t,t)$ với $t\\in\\mathbb R$. Đổi vế phải thứ hai thành $5$ khiến hàng cuối thành $0=1$."
+        }
+      ],
+      "check": {
+        "question": "Hệ $x+y+z=2$, $x-y+z=0$ có bao nhiêu tham số tự do? Viết tất cả nghiệm.",
+        "hint": "Trừ hai phương trình rồi chọn một biến tự do.",
+        "solution": "Hiệu cho $2y=2$ nên $y=1$ và $x+z=1$. Có hai trụ, một biến tự do. Đặt $z=t$ cho $(x,y,z)=(1-t,1,t)$. Thay vào được $2$ và $0$ với mọi $t$."
+      }
+    },
+    {
+      "topic": "linear-algebra",
+      "title": "Cơ sở và số chiều",
+      "keywords": "tổ hợp tuyến tính span không gian con độc lập tuyến tính kernel rank nullity hạt nhân",
+      "lead": "Một bộ vectơ sinh mọi phần tử có thể vẫn thừa. Điều kiện độc lập giúp mỗi phần tử chỉ có một bộ tọa độ.",
+      "entries": [
+        {
+          "title": "Tọa độ trong một cơ sở",
+          "tex": "v=\\sum_{i=1}^n c_i v_i,\\qquad [v]_{\\mathcal B}=(c_1,\\ldots,c_n)^T",
+          "meaning": "Một cơ sở $\\mathcal B=(v_1,\\ldots,v_n)$ vừa sinh không gian vừa độc lập tuyến tính.",
+          "condition": "Xét không gian vectơ thực hữu hạn chiều. Tính độc lập nghĩa là $\\sum c_i v_i=0$ chỉ có nghiệm mọi $c_i=0$.",
+          "kind": "proof",
+          "why": "Tính sinh bảo đảm ít nhất một cách biểu diễn. Trừ hai cách biểu diễn ta được $\\sum (c_i-d_i)v_i=0$. Tính độc lập buộc $c_i=d_i$ cho mọi $i$, nên tọa độ duy nhất.",
+          "example": "Với cơ sở $((1,1),(1,-1))$, ta có $(5,1)=3(1,1)+2(1,-1)$. Tọa độ là $(3,2)^T$ trong cơ sở mới, vì hệ hai hệ số có định thức $-2\\ne0$."
+        },
+        {
+          "title": "Định lý hạng và số chiều hạt nhân",
+          "tex": "\\dim\\ker A+\\operatorname{rank} A=n",
+          "meaning": "Hạt nhân gồm các hướng bị đưa về $0$. Hạng đo số chiều của ảnh còn giữ lại.",
+          "condition": "$A:\\mathbb R^n\\to\\mathbb R^m$ tuyến tính, $n$ là số chiều miền đầu vào.",
+          "kind": "proof",
+          "why": "Mở rộng một cơ sở $k$ vectơ của $\\ker A$ thành cơ sở miền bằng $n-k$ vectơ nữa. Ảnh của các vectơ thêm vào sinh ảnh của $A$. Nếu tổ hợp ảnh bằng $0$, tổ hợp gốc thuộc hạt nhân. Tính độc lập của cơ sở mở rộng buộc các hệ số thêm đều bằng $0$. Do đó hạng bằng $n-k$.",
+          "example": "$A(x,y,z)=(x+y,z)$ có hạt nhân $(t,-t,0)$ một chiều. Mọi $(u,v)$ đều là ảnh của $(u,0,v)$, nên hạng $2$ và $1+2=3$."
+        }
+      ],
+      "check": {
+        "question": "Hai vectơ $(1,2)$ và $(2,4)$ có là cơ sở của $\\mathbb R^2$ không? Hạt nhân của ma trận nhận chúng làm cột là gì?",
+        "hint": "Tìm một tổ hợp bằng $0$ có hệ số không đồng thời bằng $0$.",
+        "solution": "Vectơ thứ hai bằng hai lần vectơ thứ nhất nên bộ phụ thuộc, không là cơ sở. Điều kiện $x+2y=0$ cho hạt nhân gồm $(-2t,t)$, có số chiều $1$, phù hợp hạng $1$."
+      }
+    },
+    {
+      "topic": "linear-algebra",
+      "title": "Định thức và khả nghịch",
+      "keywords": "định thức tam giác đổi hàng tích ma trận nghịch đảo determinant invertible",
+      "lead": "Định thức đo hệ số thay đổi thể tích có hướng. Kết quả bằng $0$ báo hiệu có ít nhất một chiều bị ép mất.",
+      "entries": [
+        {
+          "title": "Định thức của tích",
+          "tex": "\\det(AB)=\\det A\\det B",
+          "meaning": "Hệ số thay đổi thể tích nhân với nhau khi thực hiện liên tiếp hai biến đổi. Dấu âm ghi nhận đảo hướng.",
+          "condition": "$A,B$ là ma trận vuông thực cùng cấp. Không có quy tắc cộng tương tự cho định thức của tổng.",
+          "kind": "theorem",
+          "why": "Với $A$ cố định, hàm $B\\mapsto\\det(AB)$ tuyến tính theo từng cột và đổi dấu khi đổi chỗ hai cột. Theo tính duy nhất của dạng đa tuyến tính luân phiên theo giá trị tại cơ sở chuẩn, hàm bằng $\\det(AI)\\det B=\\det A\\det B$.",
+          "example": "Nếu $A$ phóng to một trục gấp $3$ còn $B$ hoán đổi hai trục thì $\\det A=3$, $\\det B=-1$ và $\\det(AB)=-3$."
+        },
+        {
+          "title": "Khi nào có nghịch đảo?",
+          "tex": "\\exists B:\\ AB=BA=I\\iff\\det A\\ne0",
+          "meaning": "Khi đó $Ax=b$ có đúng một nghiệm $A^{-1}b$ cho mọi $b$. Ma trận gần suy biến có thể vẫn nhạy với sai số.",
+          "condition": "$A$ vuông. Với ma trận chữ nhật cần xét hạng và không gian nghiệm thay vì dùng công thức này.",
+          "kind": "proof",
+          "why": "Nếu $A$ khả nghịch, $\\det A\\det(A^{-1})=\\det I=1$. Ngược lại, $\\det A\\ne0$ buộc các cột độc lập vì một cột là tổ hợp các cột khác sẽ cho định thức bằng $0$. Đủ $n$ cột độc lập trong $\\mathbb R^n$ tạo cơ sở, nên ánh xạ có nghịch đảo.",
+          "example": "Ma trận tam giác trên $\\begin{pmatrix}2&1&4\\\\0&-1&3\\\\0&0&5\\end{pmatrix}$ có định thức $2(-1)5=-10$. Trong khai triển định thức, chỉ tích đường chéo không bị triệt bởi số $0$."
+        }
+      ],
+      "check": {
+        "question": "Cho $\\det A=-2$, $\\det B=3$ với $A,B$ vuông cùng cấp. Tính $\\det(A^{-1}B)$ và $\\det(BA)$.",
+        "hint": "Lấy định thức hai vế của $AA^{-1}=I$.",
+        "solution": "$\\det(A^{-1})=-1/2$, suy ra $\\det(A^{-1}B)=-3/2$. Mặt khác $\\det(BA)=3(-2)=-6$. Hai tích $AB$ và $BA$ có cùng định thức dù có thể là hai ma trận khác nhau."
+      }
+    },
+    {
+      "topic": "linear-algebra",
+      "title": "Trị riêng và chéo hóa",
+      "keywords": "eigenvalue eigenvector vectơ riêng đa thức đặc trưng lũy thừa ma trận",
+      "lead": "Một số hướng đặc biệt được biến đổi chỉ bằng phép nhân với một số. Trong cơ sở gồm các hướng ấy, lặp phép biến đổi trở nên đơn giản.",
+      "figure": "eigen",
+      "entries": [
+        {
+          "title": "Điều kiện có vectơ riêng",
+          "tex": "Av=\\lambda v,\\quad v\\ne0\\quad\\Longleftrightarrow\\quad (A-\\lambda I)v=0,\\ v\\ne0",
+          "meaning": "$\\lambda$ là trị riêng khi có vectơ như vậy, tương đương $\\det(A-\\lambda I)=0$.",
+          "condition": "$A$ vuông. Xác định rõ làm việc trên $\\mathbb R$ hay $\\mathbb C$. Có ma trận thực chỉ có trị riêng phức không thực.",
+          "kind": "proof",
+          "why": "Chuyển $\\lambda v$ sang trái để được hệ thuần nhất. Hệ có nghiệm khác $0$ đúng khi ma trận hệ số suy biến, tức định thức bằng $0$. Giải hệ sau khi tìm $\\lambda$ để lấy vectơ riêng.",
+          "example": "$A=\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}$ cho $(2-\\lambda)^2-1=0$. Các trị riêng $3,1$ ứng với $(1,1)^T$ và $(1,-1)^T$ vì nhân trực tiếp cho $(3,3)^T$ và $(1,-1)^T$."
+        },
+        {
+          "title": "Lũy thừa nhờ chéo hóa",
+          "tex": "A=PDP^{-1},\\qquad A^k=PD^kP^{-1}",
+          "meaning": "Lấy lũy thừa từng phần tử trên đường chéo của $D$ rồi đổi về cơ sở cũ.",
+          "condition": "Ma trận cấp $n$ cần có $n$ vectơ riêng độc lập làm cột của $P$. $D$ chứa trị riêng theo đúng thứ tự. $k$ nguyên dương.",
+          "kind": "proof",
+          "why": "Đẳng thức từng cột $Av_i=\\lambda_i v_i$ cho $AP=PD$. Nhân phải với $P^{-1}$ được công thức đầu. Trong tích $k$ bản sao, mọi cặp $P^{-1}P$ kề nhau rút thành $I$.",
+          "example": "Ma trận trên có $A^3(1,1)^T=27(1,1)^T$ và $A^3(1,-1)^T=(1,-1)^T$. Hai vectơ độc lập nên xác định hoàn toàn phép biến đổi $A^3$."
+        }
+      ],
+      "check": {
+        "question": "Với $A$ ở trên, tính $A^3(1,0)^T$ mà không nhân ba ma trận.",
+        "hint": "Viết $(1,0)$ thành nửa tổng hai vectơ riêng.",
+        "solution": "$(1,0)^T=[(1,1)^T+(1,-1)^T]/2$. Sau ba lần biến đổi nhận $[(27,27)^T+(1,-1)^T]/2=(14,13)^T$. Kiểm tra trực tiếp, ba ảnh lần lượt là $(2,1)^T,(5,4)^T,(14,13)^T$."
+      }
+    },
+    {
+      "topic": "linear-algebra",
+      "title": "Trực giao và Gram–Schmidt",
+      "keywords": "chuẩn hóa trực chuẩn hình chiếu cơ sở QR dot product",
+      "lead": "Nếu các hướng cơ sở vuông góc và mỗi hướng dài một đơn vị, ta có thể đọc từng tọa độ bằng một tích vô hướng.",
+      "entries": [
+        {
+          "title": "Hình chiếu lên không gian con",
+          "tex": "\\widehat x=\\sum_{i=1}^k(q_i^Tx)q_i=QQ^Tx",
+          "meaning": "$Q$ có các cột $q_i$ trực chuẩn. $\\widehat x$ là điểm gần $x$ nhất trong không gian do các cột này sinh ra.",
+          "condition": "Các vectơ thực, $Q^TQ=I_k$. Không nhất thiết $QQ^T$ là ma trận đơn vị khi số cột nhỏ hơn số hàng.",
+          "kind": "proof",
+          "why": "$Q^T(x-QQ^Tx)=0$ nên phần dư vuông góc mọi cột. Với mọi $y$ trong không gian cột, Pythagore cho $\\|x-y\\|^2=\\|x-\\widehat x\\|^2+\\|\\widehat x-y\\|^2$, nhỏ nhất khi $y=\\widehat x$.",
+          "example": "Với $q_1=(1,0,0)^T$, $q_2=(0,1,0)^T$ và $x=(2,-1,4)^T$, hình chiếu là $(2,-1,0)^T$. Khoảng cách còn lại bằng $4$."
+        },
+        {
+          "title": "Trực chuẩn hóa Gram–Schmidt",
+          "tex": "v_j=a_j-\\sum_{i<j}(q_i^Ta_j)q_i,\\qquad q_j=\\frac{v_j}{\\|v_j\\|}",
+          "meaning": "Mỗi bước bỏ phần đã nằm trong không gian cũ rồi chuẩn hóa hướng còn lại.",
+          "condition": "Các $a_j$ độc lập tuyến tính để luôn có $v_j\\ne0$. Nếu phần dư bằng $0$, cột đó phụ thuộc và không thể chia cho chuẩn.",
+          "kind": "proof",
+          "why": "Tổng bị trừ là hình chiếu của $a_j$ lên các hướng trước, nên $v_j$ vuông góc với chúng. Chuẩn hóa không đổi hướng. Vì $a_j$ là tổng của phần cũ và $v_j$, không gian sinh sau mỗi bước giữ nguyên.",
+          "example": "Với $a_1=(1,1)^T$, $a_2=(1,0)^T$, ta có $q_1=(1,1)^T/\\sqrt2$, $v_2=(1/2,-1/2)^T$, $q_2=(1,-1)^T/\\sqrt2$."
+        }
+      ],
+      "check": {
+        "question": "Thay $a_2$ bằng $(3,3)^T$ ở ví dụ trên. Vì sao không thể tạo $q_2$?",
+        "hint": "Tính hình chiếu của $a_2$ lên hướng $q_1$.",
+        "solution": "Vì $a_2=3a_1$, hình chiếu bằng chính $a_2$. Cụ thể $q_1^Ta_2=3\\sqrt2$ và $3\\sqrt2 q_1=(3,3)^T$. Suy ra $v_2=0$, nên không có hướng mới để chuẩn hóa."
+      }
+    },
+    {
+      "topic": "linear-algebra",
+      "title": "Khi hệ không có nghiệm đúng",
+      "keywords": "bình phương tối thiểu OLS hồi quy chuẩn tắc least squares",
+      "lead": "Nếu $b$ nằm ngoài không gian cột của $A$, ta tìm $Ax$ gần $b$ nhất thay vì ép một hệ vô nghiệm phải có nghiệm.",
+      "entries": [
+        {
+          "title": "Phương trình chuẩn",
+          "tex": "\\min_x\\|Ax-b\\|^2\\quad\\Longleftrightarrow\\quad A^T(Ax-b)=0",
+          "meaning": "Nghiệm tối ưu làm phần dư vuông góc với mọi cột của $A$. Bình phương dùng chuẩn Euclid.",
+          "condition": "$A$ thực cỡ $m\\times n$, $b\\in\\mathbb R^m$. Điều kiện chuẩn tắc đúng cả khi các cột phụ thuộc.",
+          "kind": "proof",
+          "why": "Đặt $r=Ax-b$. Theo hướng $h$, $\\|r+tAh\\|^2=\\|r\\|^2+2t h^TA^Tr+t^2\\|Ah\\|^2$. Tại cực tiểu, hệ số bậc nhất phải bằng $0$ với mọi $h$, nên $A^Tr=0$. Ngược lại, khi đó mọi thay đổi chỉ cộng số không âm.",
+          "example": "Để khớp một hằng số với $1,2,6$, chọn $A=(1,1,1)^T$. Phương trình chuẩn $3x=9$ cho $x=3$, phần dư $(2,1,-3)^T$ có tổng bằng $0$."
+        },
+        {
+          "title": "Nghiệm khi đủ hạng cột",
+          "tex": "\\widehat x=(A^TA)^{-1}A^Tb",
+          "meaning": "Đây là công thức lý thuyết cho hệ số khớp tốt nhất. Khi tính số với dữ liệu nhạy sai số, có thể giải bằng phân tích QR.",
+          "condition": "Các cột $A$ độc lập. Muốn khớp hệ số chặn, thêm cột toàn số $1$ vào $A$ trước khi áp dụng.",
+          "kind": "proof",
+          "why": "Với mọi $z\\ne0$, $z^TA^TAz=\\|Az\\|^2>0$ do $A$ đủ hạng cột. Vậy $A^TA$ khả nghịch. Giải phương trình chuẩn cho công thức và tính duy nhất.",
+          "example": "Khớp $y=c+mx$ qua $(0,1),(1,2),(2,2)$. Hai phương trình là $3c+3m=5$, $3c+5m=6$. Suy ra $m=1/2,c=7/6$. Các phần dư dự đoán trừ thực tế là $1/6,-1/3,1/6$."
+        }
+      ],
+      "check": {
+        "question": "Nếu mọi hoành độ của bộ dữ liệu đều bằng $2$, ta có tìm duy nhất cả $c$ lẫn $m$ hay không?",
+        "hint": "So sánh cột thứ hai với cột toàn số $1$.",
+        "solution": "Cột thứ hai gấp hai lần cột đầu, nên $A^TA$ suy biến. Chỉ tổ hợp $c+2m$ được xác định bằng trung bình các tung độ. Thay $m$ bằng $m+t$ và $c$ bằng $c-2t$ giữ nguyên mọi dự đoán."
+      }
+    },
+    {
+      "topic": "calculus-advanced",
+      "title": "Chuỗi hội tụ và phản ví dụ điều hòa",
+      "keywords": "tổng riêng điều kiện cần so sánh chuỗi p harmonic series",
+      "lead": "Số hạng nhỏ dần vẫn có thể cộng thành một tổng không bị chặn. Mấu chốt là tốc độ nhỏ đi.",
+      "entries": [
+        {
+          "title": "Điều kiện cần để chuỗi hội tụ",
+          "tex": "S_n=\\sum_{k=1}^n a_k\\longrightarrow S\\in\\mathbb R\\quad\\Rightarrow\\quad a_n\\to0",
+          "meaning": "Nếu số hạng không tiến về $0$, có thể kết luận phân kỳ ngay. Chiều đảo sai.",
+          "condition": "Xét chuỗi số thực vô hạn theo đúng thứ tự đã cho. $S_n$ gọi là tổng riêng thứ $n$.",
+          "kind": "proof",
+          "why": "Với $n\\ge2$, $a_n=S_n-S_{n-1}$. Khi hai tổng riêng cùng tiến về $S$, hiệu tiến về $S-S=0$.",
+          "example": "Chuỗi điều hòa $\\sum 1/n$ có số hạng về $0$. Nhưng khối từ $n=2^k+1$ đến $2^{k+1}$ có $2^k$ số hạng, mỗi số ít nhất $2^{-(k+1)}$. Mỗi khối góp ít nhất $1/2$ nên tổng không bị chặn."
+        },
+        {
+          "title": "Chuỗi p",
+          "tex": "\\sum_{n=1}^{\\infty}\\frac1{n^p}<+\\infty\\iff p>1",
+          "meaning": "$1/n$ là ranh giới trong họ lũy thừa này. Một số mũ chỉ nhỉnh hơn $1$ cũng thay đổi kết luận.",
+          "condition": "$p$ thực. Nếu $p\\le0$, số hạng không về $0$. Với $p>0$, hàm $x^{-p}$ dương và giảm trên $[1,+\\infty)$.",
+          "kind": "proof",
+          "why": "Với $p>0$, so diện tích hình chữ nhật trên từng đoạn đơn vị cho $\\int_1^{N+1}x^{-p}dx\\le S_N\\le1+\\int_1^N x^{-p}dx$. Khi $p\\ne1$, nguyên hàm là $x^{1-p}/(1-p)$, có giới hạn hữu hạn ở vô cực đúng khi $p>1$. Với $p=1$ tích phân là $\\ln N$ tăng vô hạn. Dãy tổng riêng tăng, nên bị chặn trên là đủ để hội tụ.",
+          "example": "$\\sum 1/n^2$ hội tụ và $\\sum 1/\\sqrt n$ phân kỳ. Trong cả hai trường hợp số hạng đều tiến về $0$."
+        }
+      ],
+      "check": {
+        "question": "Xét hội tụ của $\\sum_{n=1}^{\\infty}1/(n^2+n)$ rồi tìm tổng.",
+        "hint": "So sánh với $1/n^2$ và thử tách thành hiệu hai phân số.",
+        "solution": "Vì $0<1/(n^2+n)\\le1/n^2$, chuỗi hội tụ. Tách $1/n-1/(n+1)$, tổng riêng bằng $1-1/(N+1)$. Lấy giới hạn được $1$."
+      }
+    },
+    {
+      "topic": "calculus-advanced",
+      "title": "Tiêu chuẩn tỉ số và chuỗi lũy thừa",
+      "keywords": "hội tụ tuyệt đối d'Alembert bán kính hội tụ chuỗi đan dấu",
+      "lead": "Phép thử tỉ số giúp nhìn thấy một cấp số nhân ẩn trong phần đuôi của chuỗi. Khi tỉ số về $1$, phải tìm lập luận khác.",
+      "entries": [
+        {
+          "title": "Tiêu chuẩn tỉ số",
+          "tex": "L=\\lim_{n\\to\\infty}\\left|\\frac{a_{n+1}}{a_n}\\right|",
+          "meaning": "Khi $L<1$, chuỗi hội tụ tuyệt đối. Khi $L>1$, kể cả $+\\infty$, chuỗi phân kỳ. $L=1$ chưa kết luận được.",
+          "condition": "Các số hạng khác $0$ từ một lúc nào đó và giới hạn trên tồn tại, có thể vô hạn.",
+          "kind": "proof",
+          "why": "Nếu $L<1$, lấy $q$ giữa $L$ và $1$. Từ một $N$ đủ lớn, $|a_{N+k}|\\le|a_N|q^k$, nên tổng trị tuyệt đối bị chặn bởi chuỗi hình học hội tụ. Nếu $L>1$, từ một chỉ số trở đi, độ lớn số hạng tăng ít nhất theo một hệ số cố định lớn hơn $1$, nên không về $0$.",
+          "example": "Với $a_n=3^n/n!$, tỉ số là $3/(n+1)\\to0$ nên chuỗi hội tụ. Cả $1/n$ và $1/n^2$ đều cho $L=1$ nhưng có kết luận khác nhau."
+        },
+        {
+          "title": "Bán kính hội tụ từ hệ số",
+          "tex": "\\sum_{n=0}^{\\infty}c_n(x-a)^n,\\qquad R=\\frac1{\\lim |c_{n+1}/c_n|}",
+          "meaning": "Chuỗi hội tụ tuyệt đối nếu $|x-a|<R$, phân kỳ nếu $|x-a|>R$. Hai đầu mút cần xét riêng.",
+          "condition": "Dùng công thức này khi các $c_n$ khác $0$ từ một chỉ số và giới hạn tỉ số hệ số hữu hạn, dương. Tại tâm $x=a$ chỉ còn $c_0$.",
+          "kind": "proof",
+          "why": "Khi $x\\ne a$, tỉ số độ lớn hai số hạng liên tiếp có giới hạn $|x-a|/R$. Áp dụng tiêu chuẩn vừa chứng minh. Ở biên, giới hạn bằng $1$.",
+          "example": "$\\sum_{n=1}^\\infty x^n/n^2$ có $R=1$. Tại $x=1$ và $x=-1$ đều hội tụ tuyệt đối nhờ chuỗi $p=2$."
+        }
+      ],
+      "check": {
+        "question": "Tìm miền hội tụ thực của $\\sum_{n=0}^{\\infty}(x-2)^n/3^n$.",
+        "hint": "Đây cũng là một chuỗi hình học. Kiểm tra trực tiếp hai đầu mút.",
+        "solution": "Công bội $(x-2)/3$ cần có trị tuyệt đối nhỏ hơn $1$. Miền là $(-1,5)$. Tại $-1$ số hạng luân phiên $\\pm1$, tại $5$ luôn là $1$. Cả hai đều không về $0$."
+      }
+    },
+    {
+      "topic": "calculus-advanced",
+      "title": "Taylor và độ chính xác của xấp xỉ",
+      "keywords": "Maclaurin đa thức phần dư Lagrange sai số Taylor",
+      "lead": "Một đa thức có thể khớp giá trị và nhiều đạo hàm tại tâm. Muốn dùng nó ở điểm khác, cần kiểm soát phần còn thiếu.",
+      "figure": "taylor",
+      "entries": [
+        {
+          "title": "Đa thức Taylor bậc n",
+          "tex": "T_n(x)=\\sum_{k=0}^{n}\\frac{f^{(k)}(a)}{k!}(x-a)^k",
+          "meaning": "Hệ số $1/k!$ bù cho việc lấy đạo hàm $k$ lần. Với $a=0$ ta có đa thức Maclaurin.",
+          "condition": "$n$ nguyên không âm, $f$ có các đạo hàm đến bậc $n$ tại $a$, $f^{(0)}=f$. Đa thức thực tế có thể có bậc thấp hơn $n$.",
+          "kind": "proof",
+          "why": "Viết $P(x)=\\sum b_k(x-a)^k$ đến bậc $n$. Sau $j$ lần đạo hàm tại $a$, chỉ hạng bậc $j$ còn lại, cho $P^{(j)}(a)=j!b_j$. Muốn các giá trị này bằng $f^{(j)}(a)$ phải chọn duy nhất $b_j=f^{(j)}(a)/j!$.",
+          "example": "Với $f(x)=e^x$, mọi đạo hàm tại $0$ bằng $1$. Do đó $T_2(x)=1+x+x^2/2$ và $T_2(0{,}1)=1{,}105$."
+        },
+        {
+          "title": "Chặn sai số Taylor",
+          "tex": "|f(x)-T_n(x)|\\le\\frac{M|x-a|^{n+1}}{(n+1)!}",
+          "meaning": "Cận trên giúp chọn bậc trước khi dùng số gần đúng. Khớp nhiều đạo hàm tại tâm chưa tự bảo đảm chuỗi Taylor bằng hàm ở điểm khác.",
+          "condition": "$f$ có đạo hàm liên tục tới cấp $n+1$ trên đoạn nối $a,x$ và $|f^{(n+1)}(t)|\\le M$ ở đó.",
+          "kind": "theorem",
+          "why": "Theo định lý Taylor với phần dư Lagrange, khi $x\\ne a$, sai số bằng $f^{(n+1)}(\\xi)(x-a)^{n+1}/(n+1)!$ tại một $\\xi$ giữa $a$ và $x$. Lấy trị tuyệt đối và dùng cận $M$. Tại tâm sai số bằng $0$.",
+          "example": "Với $e^{0{,}1}$, chọn $M=2$ vì $e^{0{,}1}<2$. Dùng $T_2$ cho sai số không quá $2(0{,}1)^3/6=\\frac{1}{3000}$."
+        }
+      ],
+      "check": {
+        "question": "Dùng $T_1$ của $\\cos x$ tại $0$ để chặn sai số khi thay $\\cos(0{,}2)$ bằng $1$.",
+        "hint": "Đạo hàm bậc hai là $-\\cos x$ có độ lớn không quá $1$. Đo góc theo radian.",
+        "solution": "Vì $\\cos0=1$ và $-\\sin0=0$, ta có $T_1(x)=1$. Chọn $M=1$ được $|\\cos(0{,}2)-1|\\le(0{,}2)^2/2=0{,}02$. Đây là cận sai số, không phải sai số đúng."
+      }
+    },
+    {
+      "topic": "calculus-advanced",
+      "title": "Đạo hàm riêng và vi phân",
+      "keywords": "hàm nhiều biến khả vi mặt phẳng tiếp xúc sai số tuyến tính",
+      "lead": "Giữ một biến cố định cho ta độ dốc theo một trục. Để mô tả mọi dịch chuyển nhỏ đồng thời, cần điều kiện mạnh hơn.",
+      "entries": [
+        {
+          "title": "Đạo hàm riêng",
+          "tex": "f_x(a,b)=\\lim_{h\\to0}\\frac{f(a+h,b)-f(a,b)}h",
+          "meaning": "Đạo hàm riêng theo $x$ đo tốc độ thay đổi trong lát cắt $y=b$. Đổi vai hai biến ta được $f_y$.",
+          "condition": "Điểm $(a,b)$ nằm trong miền mở và giới hạn tương ứng hữu hạn. Hai đạo hàm riêng tồn tại tại một điểm chưa đủ để kết luận khả vi.",
+          "kind": "definition",
+          "why": "Hạn chế hàm lên đường thẳng $y=b$, rồi dùng định nghĩa đạo hàm một biến. Để thấy giới hạn của phép thử này, đặt $f=xy/(x^2+y^2)$ ngoài gốc và $f(0,0)=0$. Trên cả hai trục hàm bằng $0$, nhưng trên đường $y=x\\ne0$ hàm bằng $1/2$ nên không liên tục tại gốc.",
+          "example": "Với $f=x^2y+3y$, ta có $f_x=2xy$, $f_y=x^2+3$. Tại $(2,1)$ hai tốc độ bằng $4$ và $7$."
+        },
+        {
+          "title": "Xấp xỉ tuyến tính",
+          "tex": "\\Delta f=f_x(a,b)h+f_y(a,b)k+o(\\sqrt{h^2+k^2})",
+          "meaning": "$\\Delta f=f(a+h,b+k)-f(a,b)$. Ký hiệu $o(r)$ chỉ phần dư chia cho $r$ tiến về $0$ khi $r\\to0$.",
+          "condition": "Đòi hỏi khả vi tại $(a,b)$. Hai đạo hàm riêng liên tục quanh điểm là điều kiện đủ.",
+          "kind": "proof",
+          "why": "Khi các đạo hàm riêng liên tục, tách dịch chuyển thành bước ngang rồi bước dọc. Định lý giá trị trung bình viết hai số gia thành $h$ và $k$ nhân đạo hàm riêng ở các điểm trung gian. Khi về tâm, các hệ số tiến tới $f_x,f_y$. Vì $|h|,|k|\\le\\sqrt{h^2+k^2}$, phần dư có tính chất đã nêu.",
+          "example": "Với hàm trên, $f(2,1)=7$. Tại $(2{,}01,0{,}98)$, xấp xỉ $7+4(0{,}01)-7(0{,}02)=6{,}90$. Giá trị đúng $6{,}899298$."
+        }
+      ],
+      "check": {
+        "question": "Xấp xỉ $\\sqrt{3{,}06^2+3{,}92^2}$ tại điểm $(3,4)$ bằng vi phân.",
+        "hint": "Với $f=\\sqrt{x^2+y^2}$, tại $(3,4)$ hai đạo hàm riêng là $3/5$ và $4/5$.",
+        "solution": "$h=0{,}06$, $k=-0{,}08$ nên $f\\approx5+(3/5)0{,}06-(4/5)0{,}08=4{,}972$. Đây là giá trị xấp xỉ bậc nhất. Bình phương biểu thức gốc bằng $24{,}73$."
+      }
+    },
+    {
+      "topic": "calculus-advanced",
+      "title": "Gradient và hướng tăng nhanh nhất",
+      "keywords": "đạo hàm theo hướng đường mức chain rule đa biến gradient",
+      "lead": "Tại một điểm trên bản đồ độ cao, hướng nào cho mức tăng lớn nhất sau cùng một bước rất nhỏ?",
+      "figure": "gradient",
+      "entries": [
+        {
+          "title": "Đạo hàm theo hướng đơn vị",
+          "tex": "D_u f(P)=\\nabla f(P)\\cdot u,\\qquad \\nabla f=(f_x,f_y)",
+          "meaning": "Gradient gom hai độ dốc theo trục thành một vectơ. Tích vô hướng chọn thành phần biến thiên theo hướng $u$.",
+          "condition": "$f$ khả vi tại $P$, $\\|u\\|=1$ để đo trên một đơn vị độ dài. Với vectơ chỉ phương khác $0$ cần chuẩn hóa trước.",
+          "kind": "proof",
+          "why": "Trong khai triển vi phân, đặt độ dời bằng $tu$. Chia $f(P+tu)-f(P)$ cho $t\\ne0$ rồi lấy giới hạn. Phần dư $o(|t|)/t$ tiến về $0$, còn $\\nabla f(P)\\cdot u$.",
+          "example": "$f(x,y)=x^2+2y^2$ tại $(1,1)$ có gradient $(2,4)$. Theo $u=(3,4)/5$, đạo hàm bằng $(6+16)/5=22/5$."
+        },
+        {
+          "title": "Hướng tăng dốc nhất",
+          "tex": "\\max_{\\|u\\|=1}D_u f(P)=\\|\\nabla f(P)\\|",
+          "meaning": "Nếu gradient khác $0$, nó vuông góc với đường mức trơn đi qua điểm và chỉ hướng tăng nhanh nhất theo xấp xỉ bậc nhất.",
+          "condition": "$f$ khả vi. Khi $\\nabla f(P)=0$, mọi đạo hàm theo hướng đều bằng $0$, chưa thể phân loại điểm.",
+          "kind": "proof",
+          "why": "Bất đẳng thức Cauchy–Schwarz cho $\\nabla f\\cdot u\\le\\|\\nabla f\\|$. Khi gradient khác $0$, chọn $u=\\nabla f/\\|\\nabla f\\|$ đạt dấu bằng. Trên đường mức $\\gamma(t)$, đạo hàm $f(\\gamma(t))$ bằng $0$ nên $\\nabla f\\cdot\\gamma'=0$.",
+          "example": "Tại điểm của ví dụ trên, hướng tăng nhanh nhất là $(1,2)/\\sqrt5$. Giá trị lớn nhất $2\\sqrt5$ lớn hơn $22/5$ một chút."
+        }
+      ],
+      "check": {
+        "question": "Tìm một hướng đơn vị dọc theo đường mức của $f(x,y)=x^2+2y^2$ tại $(1,1)$.",
+        "hint": "Tìm một vectơ vuông góc $(2,4)$ rồi chia cho độ dài.",
+        "solution": "Chọn $u=(2,-1)/\\sqrt5$. Độ dài bằng $1$ và $\\nabla f\\cdot u=(4-4)/\\sqrt5=0$. Hướng đối cũng đúng. Đạo hàm bằng $0$ theo hướng tiếp tuyến chỉ mô tả biến thiên bậc nhất."
+      }
+    },
+    {
+      "topic": "calculus-advanced",
+      "title": "Điểm dừng và ma trận Hessian",
+      "keywords": "cực trị hai biến đạo hàm cấp hai yên ngựa biệt thức",
+      "lead": "Khi gradient bằng $0$, độ cong gần điểm thường cho biết đang ở đáy, đỉnh hay yên ngựa.",
+      "entries": [
+        {
+          "title": "Điều kiện cần ở miền trong",
+          "tex": "\\nabla f(P)=0",
+          "meaning": "Một cực trị tự do, trơn và nằm trong miền phải có độ dốc bằng $0$ theo mọi hướng.",
+          "condition": "$f$ khả vi tại $P$ nằm trong miền mở. Với ràng buộc hoặc biên, còn phải xét hướng đi được phép.",
+          "kind": "proof",
+          "why": "Hạn chế hàm lên từng đường thẳng qua $P$. Nếu $P$ là cực trị thì mỗi lát một biến cũng có cực trị ở tham số $0$. Định lý Fermat cho mọi đạo hàm theo hướng bằng $0$, đặc biệt hai đạo hàm riêng bằng $0$.",
+          "example": "Với $f=x^2+xy+y^2-3x-3y$, giải $2x+y=3$, $x+2y=3$ được điểm dừng duy nhất $(1,1)$."
+        },
+        {
+          "title": "Phép thử đạo hàm cấp hai",
+          "tex": "D=f_{xx}f_{yy}-f_{xy}^2",
+          "meaning": "$D>0$ cho cực tiểu nếu $f_{xx}>0$, cực đại nếu $f_{xx}<0$. $D<0$ cho điểm yên ngựa. $D=0$ chưa đủ để kết luận.",
+          "condition": "Xét tại điểm dừng trong miền, $f$ có đạo hàm riêng cấp hai liên tục trong lân cận. $D$ là định thức ma trận Hessian.",
+          "kind": "theorem",
+          "why": "Khai triển Taylor bậc hai, phần chính là một nửa dạng $Ah^2+2Bhk+Ck^2$ với $A=f_{xx},B=f_{xy},C=f_{yy}$. Khi $A\\ne0$, viết thành $A(h+Bk/A)^2+(D/A)k^2$. Với $D>0$ dạng xác định dấu và lấn át phần dư bậc cao. Với $D<0$ có cả hai dấu, kể cả khi $A=0$ vì lúc đó $B\\ne0$.",
+          "example": "Tại $(1,1)$ ở ví dụ trên, $D=2\\cdot2-1=3>0$ và $f_{xx}=2$. Đây là cực tiểu với $f(1,1)=-3$."
+        }
+      ],
+      "check": {
+        "question": "Phân loại gốc của $f=x^4+y^4$ và $g=x^4-y^4$. Tại sao chỉ tính $D$ là chưa đủ?",
+        "hint": "So sánh dấu trực tiếp với giá trị tại gốc trên hai trục.",
+        "solution": "Cả hai có gradient và Hessian bằng $0$ ở gốc, nên $D=0$. Nhưng $f>0$ ngoài gốc, do đó gốc là cực tiểu nghiêm ngặt. Với $g$ dấu dương trên trục hoành và âm trên trục tung ngoài gốc, nên gốc là yên ngựa."
+      }
+    },
+    {
+      "topic": "calculus-advanced",
+      "title": "Lagrange và ràng buộc",
+      "keywords": "nhân tử Lagrange cực trị có điều kiện đường tròn tối ưu",
+      "lead": "Khi chỉ được đi trên một đường, ta cần triệt tiêu biến thiên dọc theo đường ấy. Gradient toàn phần vẫn có thể khác $0$.",
+      "entries": [
+        {
+          "title": "Phương trình nhân tử Lagrange",
+          "tex": "\\nabla f(P)=\\lambda\\nabla g(P),\\qquad g(P)=c",
+          "meaning": "Tại cực trị có ràng buộc chính quy, gradient mục tiêu song song với pháp tuyến của đường ràng buộc hoặc bằng $0$.",
+          "condition": "$f,g$ khả vi liên tục quanh $P$, $\\nabla g(P)\\ne0$, $P$ là điểm trong của đường mức trơn. Kiểm tra riêng điểm kỳ dị và đầu mút nếu có.",
+          "kind": "theorem",
+          "why": "Theo định lý hàm ẩn, gần điểm chính quy ta tham số hóa được đường mức với tiếp tuyến khác $0$. Dọc đường ấy, đạo hàm của $g$ bằng $0$, còn đạo hàm của $f$ cũng bằng $0$ tại cực trị. Trong mặt phẳng, hai gradient cùng vuông góc với tiếp tuyến nên có quan hệ trên.",
+          "example": "Tối ưu $f=x+y$ trên $x^2+y^2=1$. Ta có $(1,1)=2\\lambda(x,y)$ nên $x=y=\\pm1/\\sqrt2$ cùng dấu. Hai giá trị là $\\pm\\sqrt2$, đạt cực trị toàn cục vì đường tròn compact và không có ứng viên khác."
+        },
+        {
+          "title": "Cực trị của hàm tuyến tính trên đường tròn",
+          "tex": "\\max_{x^2+y^2=R^2}(ax+by)=R\\sqrt{a^2+b^2}",
+          "meaning": "Điểm đạt lớn nhất nằm trên hướng của $(a,b)$ khi vectơ này khác $0$. Điểm đối diện cho giá trị nhỏ nhất.",
+          "condition": "$R>0$, $a,b$ thực. Nếu $a=b=0$ mọi điểm cho cùng giá trị $0$.",
+          "kind": "proof",
+          "why": "Cauchy–Schwarz chặn $ax+by$ bởi $\\|(a,b)\\|\\|(x,y)\\|$. Khi $(a,b)\\ne0$, chọn $(x,y)=R(a,b)/\\sqrt{a^2+b^2}$ đạt đúng cận. Đổi dấu cả hai tọa độ cho cận dưới.",
+          "example": "Với $3x+4y$ trên đường tròn bán kính $10$ tâm $O$, điểm $(6,8)$ cho giá trị lớn nhất $50$. Tại $(-6,-8)$ giá trị bằng $-50$."
+        }
+      ],
+      "check": {
+        "question": "Tìm giá trị lớn nhất và nhỏ nhất của $xy$ trên $x^2+y^2=2$.",
+        "hint": "Có thể giải hệ Lagrange hoặc dùng $2|xy|\\le x^2+y^2$.",
+        "solution": "Từ $(|x|-|y|)^2\\ge0$, suy ra $|xy|\\le1$. Đẳng thức khi $|x|=|y|=1$. Hai điểm cùng dấu đạt $1$, hai điểm trái dấu đạt $-1$. Tất cả đều thỏa ràng buộc."
+      }
+    },
+    {
+      "topic": "calculus-advanced",
+      "title": "Tích phân kép và tọa độ cực",
+      "keywords": "Fubini Jacobian đổi thứ tự miền tam giác đĩa tròn tích phân bội",
+      "lead": "Viết cận tích phân là mô tả cách quét miền. Đổi tọa độ còn làm thay đổi diện tích của một ô nhỏ.",
+      "figure": "polar",
+      "entries": [
+        {
+          "title": "Tính theo từng lát đứng",
+          "tex": "\\iint_D f\\,dA=\\int_a^b\\left[\\int_{g(x)}^{h(x)} f(x,y)\\,dy\\right]dx",
+          "meaning": "Cố định $x$ và đi từ biên dưới $g(x)$ tới biên trên $h(x)$. Sau đó cộng theo $x$.",
+          "condition": "$D=\\{(x,y):a\\le x\\le b,\\ g(x)\\le y\\le h(x)\\}$. Các hàm biên liên tục và $f$ liên tục trên miền đóng, bị chặn là điều kiện đủ.",
+          "kind": "theorem",
+          "why": "Mở rộng $f$ bằng $0$ trong hình chữ nhật bao quanh, ở phần ngoài $D$. Hàm thu được khả tích tuyệt đối. Định lý Fubini cho phép lấy tích phân lặp, phần ngoài hai biên đóng góp $0$. Đổi thứ tự phải mô tả lại miền bằng lát ngang.",
+          "example": "Với $0\\le y\\le x\\le1$, $\\iint_D x\\,dA=\\int_0^1 x^2\\,dx=1/3$. Đổi thứ tự cho $\\int_0^1\\int_y^1 x\\,dx\\,dy=1/3$."
+        },
+        {
+          "title": "Phần tử diện tích trong tọa độ cực",
+          "tex": "x=r\\cos\\theta,\\quad y=r\\sin\\theta,\\quad dA=r\\,dr\\,d\\theta",
+          "meaning": "Ô ở xa tâm trải rộng hơn ô gần tâm có cùng bước góc. Bỏ $r$ sẽ làm sai trọng số của các vành.",
+          "condition": "$r\\ge0$, góc đo bằng radian. Chọn miền tham số phủ miền cần tính đúng một lần, trừ biên và các tập diện tích bằng $0$ như gốc tọa độ.",
+          "kind": "theorem",
+          "why": "Theo định lý đổi biến, hệ số diện tích là trị tuyệt đối định thức Jacobi. Hai cột là $(\\cos\\theta,\\sin\\theta)$ và $(-r\\sin\\theta,r\\cos\\theta)$, cho định thức $r(\\cos^2\\theta+\\sin^2\\theta)=r$. Có thể bỏ riêng gốc khi áp dụng định lý.",
+          "example": "Diện tích đĩa bán kính $R$ bằng $\\int_0^{2\\pi}\\int_0^R r\\,dr\\,d\\theta=\\pi R^2$."
+        }
+      ],
+      "check": {
+        "question": "Tính $\\iint_D(x^2+y^2)\\,dA$ trên đĩa đơn vị tâm $O$.",
+        "hint": "Hàm dưới dấu tích phân trở thành $r^2$, rồi còn nhân hệ số diện tích.",
+        "solution": "Tích phân bằng $\\int_0^{2\\pi}\\int_0^1 r^3\\,dr\\,d\\theta=2\\pi/4=\\pi/2$. Chia cho diện tích $\\pi$ được giá trị trung bình $1/2$, nằm trong khoảng từ $0$ đến $1$."
+      }
+    }
+  ],
+  "refs": [
+    {
+      "name": "MIT OpenCourseWare · Linear Algebra",
+      "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/",
+      "first": 1,
+      "last": 7
+    },
+    {
+      "name": "MIT · Projection Matrices and Least Squares",
+      "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/least-squares-determinants-and-eigenvalues/projection-matrices-and-least-squares/",
+      "first": 6,
+      "last": 7
+    },
+    {
+      "name": "MIT · Series Comparison",
+      "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-5-exploring-the-infinite/part-b-taylor-series/session-95-series-comparison/",
+      "first": 8,
+      "last": 9
+    },
+    {
+      "name": "OpenStax · Calculus, Volume 2",
+      "url": "https://openstax.org/details/books/calculus-volume-2",
+      "first": 8,
+      "last": 10
+    },
+    {
+      "name": "MIT OpenCourseWare · Multivariable Calculus",
+      "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/",
+      "first": 11,
+      "last": 15
+    },
+    {
+      "name": "OpenStax · Calculus, Volume 3",
+      "url": "https://openstax.org/details/books/calculus-volume-3",
+      "first": 11,
+      "last": 15
+    }
+  ]
+}

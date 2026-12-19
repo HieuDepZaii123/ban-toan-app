@@ -36,6 +36,7 @@ const LABEL: Record<FigureKind, string> = {
   sphere: "Cầu tròn",
   cylinder: "Hình trụ",
   cone: "Một hình nón",
+  "trapezoid": "Hình thang",
 };
 
 const LABEL_EN: Record<FigureKind, string> = {
@@ -74,6 +75,7 @@ const LABEL_EN: Record<FigureKind, string> = {
   sphere: "A sphere",
   cylinder: "A cylinder",
   cone: "A cone",
+  "trapezoid": "A trapezoid",
 };
 
 type Lang = "vi" | "en";
@@ -120,6 +122,7 @@ export function GradeFigure({ kind, lang = "vi" }: { kind: FigureKind; lang?: La
       {kind === "sphere" ? <Sphere /> : null}
       {kind === "cylinder" ? <Cylinder /> : null}
       {kind === "cone" ? <Cone /> : null}
+      {kind === "trapezoid" ? <Trapezoid /> : null}
     </svg>
   );
 }
@@ -582,6 +585,21 @@ function Cone() {
       <path d="M48 66 A32 11 0 0 0 112 66" className="grade-stroke" fill="none" />
       <path d="M112 66 A32 11 0 0 0 48 66" className="grade-stroke" fill="none" strokeDasharray="4 3" />
       <line x1="80" y1="12" x2="80" y2="66" className="grade-stroke" strokeDasharray="4 3" />
+    </>
+  );
+}
+
+function Trapezoid() {
+  return (
+    <>
+      {/* Lower base (longer) */}
+      <line x1="20" y1="70" x2="140" y2="70" className="grade-stroke" />
+      {/* Upper base (shorter) */}
+      <line x1="50" y1="40" x2="110" y2="40" className="grade-stroke" />
+      {/* Left leg */}
+      <line x1="20" y1="70" x2="50" y2="40" className="grade-stroke" />
+      {/* Right leg */}
+      <line x1="140" y1="70" x2="110" y2="40" className="grade-stroke" />
     </>
   );
 }

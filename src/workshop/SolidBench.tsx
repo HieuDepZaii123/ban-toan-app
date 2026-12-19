@@ -1,3 +1,4 @@
+import { dimension } from "./dimensions.ts";
 import type { LessonModel } from "../grades/lessonSolids.ts";
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { t } from "../lib/text.ts";
@@ -15,6 +16,46 @@ import {
   type SolidKind,
   type SolidParams,
 } from "./solids.ts";
+
+
+// Map SolidKind to accessibility description
+const SOLID_DESCRIPTIONS: Record<SolidKind, { vi: string; en: string }> = {
+  tru: {
+    vi: "Hình trụ - một khối có hai đáy tròn vuông góc và bề mặt tác tròn.",
+    en: "Cylinder - a solid with two circular bases perpendicular to the lateral surface.",
+  },
+  non: {
+    vi: "Hình nón - một khối có đáy tròn và đỉnh cao tại trung tâm.",
+    en: "Cone - a solid with a circular base and a vertex at the top center.",
+  },
+  cau: {
+    vi: "Hình cầu - khối hoàn toàn tròn đều, mọi điểm trên bề mặt cách tâm cùng một khoảng.",
+    en: "Sphere - a perfectly round solid where all surface points are equidistant from the center.",
+  },
+  lang: {
+    vi: "Lăng trụ tam giác - khối có đáy tam giác và mặt tác chữ nhật.",
+    en: "Triangular prism - a solid with a triangular base and rectangular lateral faces.",
+  },
+  chop: {
+    vi: "Hình chóp - khối có đáy vuông và đỉnh cao tại trung tâm.",
+    en: "Pyramid - a solid with a square base and a vertex at the top center.",
+  },
+  tu: {
+    vi: "Tứ diện đều - khối có 4 mặt tam giác đều.",
+    en: "Regular tetrahedron - a solid with 4 equilateral triangular faces.",
+  },
+  hop: {
+    vi: "Hộp chữ nhật - khối có 6 mặt vuông chữ nhật.",
+    en: "Rectangular box - a solid with 6 rectangular faces.",
+  },
+  prism: { vi: "Hình hộp chữ nhật.", en: "Rectangular prism." },
+  lap: {
+    vi: "Lập phương (cube) - khối có 6 mặt vuông bằng nhau.",
+    en: "Cube - a solid with 6 equal square faces.",
+  },
+};
+
+const MAX_UNDO_STEPS = 20;
 
 const KINDS: SolidKind[] = ["tru", "non", "cau", "lang", "chop", "tu", "hop", "lap"];
 
@@ -96,23 +137,7 @@ function Icon({ kind }: { kind: SolidKind }) {
   );
 }
 
-function Stage({
-  view,
-  yaw,
-  pitch,
-  zoom,
-  labels,
-  axes,
-  onRotate,
-}: {
-  view: View;
-  yaw: number;
-  pitch: number;
-  zoom: number;
-  labels: boolean;
-  axes: boolean;
-  onRotate: (dyaw: number, dpitch: number) => void;
-}) {
+function Stage({ view, yaw, pitch, zoom, labels, axes, onRotate }: { view: View; yaw: number; pitch: number; zoom: number; labels: boolean; axes: boolean; onRotate: (dyaw: number, dpitch: number) => void }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const drag = useRef<{ x: number; y: number } | null>(null);
 
@@ -121,7 +146,7 @@ function Stage({
     if (!node) return;
     const paint = () => {
       const rect = node.getBoundingClientRect();
-      const width = Math.max(280, rect.width);
+      const width = rect.width || 280;
       const height = 320;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       node.width = Math.round(width * dpr);
@@ -137,12 +162,22 @@ function Stage({
       ctx.fillRect(0, 0, width, height);
       const mesh = solidMesh(view.kind, view.params);
       const cx = width / 2;
-      const cy = height / 2 + 10;
-      const pts = mesh.verts.map((v) => project(v[0] - view.params.a / 2, v[1] - 1.5, v[2] - view.params.a / 2, yaw, pitch, zoom, cx, cy));
+      const cy = height / 2;
+      // Use one scale for all axes and fit the bounding sphere at every rotation.
+      const center = [0, 1, 2].map(i => {
+        const values = mesh.verts.map(v => v[i]!);
+        return (Math.min(...values) + Math.max(...values)) / 2;
+      });
+      const local = mesh.verts.map(v =>
+        [v[0] - center[0]!, v[1] - center[1]!, v[2] - center[2]!] as const);
+      const radius = Math.max(...local.map(v => Math.hypot(...v)));
+      const fit = zoom * Math.max(1, Math.min(width, height) - 54) / (52 * radius);
+      const pts = local.map(v => project(...v, yaw, pitch, fit, cx, cy));
       if (axes) {
-        const origin = project(0, 0, 0, yaw, pitch, zoom, cx, cy);
+        const axisZoom = Math.max(0.1, Math.min(1, (Math.min(width, height) - 30) / 208));
+        const origin = project(0, 0, 0, yaw, pitch, axisZoom, cx, cy);
         const axis = (x: number, y: number, z: number, name: string) => {
-          const tip = project(x, y, z, yaw, pitch, zoom, cx, cy);
+          const tip = project(x, y, z, yaw, pitch, axisZoom, cx, cy);
           ctx.strokeStyle = ink;
           ctx.globalAlpha = 0.45;
           ctx.beginPath();
@@ -173,6 +208,7 @@ function Stage({
         ctx.fillStyle = ink;
         ctx.font = "12px sans-serif";
         pts.forEach((point, index) => {
+          if (pts.length > 16 && index % Math.ceil(pts.length / 12) !== 0) return;
           ctx.fillText(String(index + 1), point.x + 8, point.y - 8 - (index % 2) * 10);
         });
       }
@@ -211,6 +247,9 @@ function Bench({ title, view, setView, lessonStart }: { title: string; view: Vie
   const [labels, setLabels] = useState(true);
   const [axes, setAxes] = useState(true);
   const [spin, setSpin] = useState(false);
+  const [showSteps, setShowSteps] = useState(false);
+  const [undoStack, setUndoStack] = useState<View[]>([]);
+  const [redoStack, setRedoStack] = useState<View[]>([]);
 
   useEffect(() => {
     if (!spin) return;
@@ -227,13 +266,75 @@ function Bench({ title, view, setView, lessonStart }: { title: string; view: Vie
   }, [spin]);
 
   const lang = useLang();
-  const surface = solidSurface(view.kind, view.params).toLocaleString(lang, { maximumFractionDigits: 2, useGrouping: false }).replace(",", "{,}");
-  const setKind = (kind: SolidKind) => setView({ ...view, kind });
-  const setParam = (key: "a" | "b" | "h", value: number) => setView({ ...view, params: { ...view.params, [key]: value } });
+  const area = solidSurface(view.kind, view.params);
+  const roundedArea = Number(area.toFixed(2));
+  const surface = roundedArea.toLocaleString(lang, { maximumFractionDigits: 2, useGrouping: false }).replace(",", "{,}");
+  const surfaceRelation = area === roundedArea ? "=" : "\\approx ";
+
+  function editView(next: View) {
+    setUndoStack(history => [...history, view].slice(-MAX_UNDO_STEPS));
+    setRedoStack([]);
+    setView(next);
+  }
+  function handleUndo() {
+    const previous = undoStack.at(-1);
+    if (!previous) return;
+    setRedoStack(history => [...history, view]);
+    setUndoStack(history => history.slice(0, -1));
+    setView(previous);
+  }
+  function handleRedo() {
+    const next = redoStack.at(-1);
+    if (!next) return;
+    setUndoStack(history => [...history, view]);
+    setRedoStack(history => history.slice(0, -1));
+    setView(next);
+  }
+  const setKind = (kind: SolidKind) => { if (kind !== view.kind) editView({ ...view, kind }); };
+  const setParam = (key: keyof SolidParams, value: number) => editView({ ...view, params: { ...view.params, [key]: value } });
+
+  function stepsText() {
+    const v = +solidVolume(view.kind, view.params).toFixed(4);
+    const s = +solidSurface(view.kind, view.params).toFixed(4);
+    const a = view.params.a;
+    const b = view.params.b;
+    const h = view.params.h;
+
+    if (view.kind === "tru") {
+      return `Thể tích trụ: V = π · r² · h = π · ${a}² · ${b} ≈ ${v} cm³. Diện tích bề mặt: S = 2πr² (đáy) + 2πrh (mặt bên) = 2π${a}² + 2π${a}·${b} ≈ ${s} cm².`;
+    }
+    if (view.kind === "non") {
+      const slant = +Math.hypot(a, b).toFixed(4);
+      return `Thể tích nón: V = (1/3)πr²h = (1/3)π${a}²·${b} ≈ ${v} cm³. Diện tích bề mặt: S = πr² (đáy) + πrℓ (mặt bên) = π${a}² + π${a}·${slant} ≈ ${s} cm².`;
+    }
+    if (view.kind === "cau") {
+      return `Thể tích cầu: V = (4/3)πr³ = (4/3)π${a}³ ≈ ${v} cm³. Diện tích bề mặt: S = 4πr² = 4π${a}² ≈ ${s} cm².`;
+    }
+    if (view.kind === "lang") {
+      const hyp = +Math.hypot(a, b).toFixed(4);
+      return `Diện tích đáy = ½ × ${a} × ${b} = ${a*b/2} cm². V = ${a*b/2} × ${h} = ${v} cm³. Hai đáy tam giác và ba mặt bên chữ nhật cho S = 2 × ${a*b/2} + (${a} + ${b} + ${hyp}) × ${h} ≈ ${s} cm².`;
+    }
+    if (view.kind === "chop") {
+      const faceSlant = +Math.hypot(b, a / 2).toFixed(4);
+      return `Hình chóp: Diện tích đáy = ${a}². Thể tích V = (1/3)×${a}²×${b} ≈ ${v} cm³. Diện tích bề mặt: đáy ${a}² + 4×(½×${a}×${faceSlant}) ≈ ${s} cm².`;
+    }
+    if (view.kind === "tu") {
+      return `Tứ diện đều: Bốn mặt, mỗi mặt là tam giác đều. Cạnh ${a}. Thể tích V = (a³√2)/12 ≈ ${v} cm³. Diện tích bề mặt = √3·${a}² ≈ ${s} cm².`;
+    }
+    if (view.kind === "lap") {
+      return `Lập phương (cube): V = ${a}³ = ${v} cm³. Diện tích bề mặt = 6×${a}² = ${s} cm². Đường chéo không gian d = ${a}√3.`;
+    }
+    if (view.kind === "prism" || view.kind === "hop") {
+      return `Hình hộp chữ nhật: V = ${a}×${b}×${h} = ${v} cm³. Diện tích bề mặt = 2(${a}×${b} + ${a}×${h} + ${b}×${h}) = ${s} cm².`;
+    }
+    return "";
+  }
 
   return (
     <section className="solid-bench" aria-label={title}>
       <h2>{title}</h2>
+      {/* Hiện mô tả dễ cận cho người看不见 */}
+      <p className="sr-only">{t(lang, SOLID_DESCRIPTIONS[view.kind].vi, SOLID_DESCRIPTIONS[view.kind].en)}</p>
       {!lessonStart && <div className="solid-kinds" role="toolbar" aria-label="Dạng khối">
         {KINDS.map((kind) => (
           <button key={kind} type="button" className="solid-kind" aria-pressed={view.kind === kind} onClick={() => setKind(kind)}>
@@ -242,15 +343,18 @@ function Bench({ title, view, setView, lessonStart }: { title: string; view: Vie
           </button>
         ))}
       </div>}
-      <div className="read-switch">
-        <button type="button" onClick={() => setZoom((value) => Math.min(2.2, value + 0.2))}>{t(lang, "Phóng to", "Zoom in")}</button>
-        <button type="button" onClick={() => setZoom((value) => Math.max(0.6, value - 0.2))}>{t(lang, "Thu nhỏ", "Zoom out")}</button>
-        <button type="button" onClick={() => setYaw((value) => value - Math.PI / 12)}>{t(lang, "Xoay trái", "Rotate left")}</button>
-        <button type="button" onClick={() => setYaw((value) => value + Math.PI / 12)}>{t(lang, "Xoay phải", "Rotate right")}</button>
-        <button type="button" aria-pressed={spin} onClick={() => setSpin((value) => !value)}>{spin ? t(lang, "Dừng xoay", "Stop spin") : t(lang, "Tự xoay", "Spin")}</button>
-        <button type="button" onClick={() => { setView({ kind: view.kind, params: { ...(lessonStart ?? START) } }); setYaw(0.7); setPitch(0.45); setZoom(1); setSpin(false); }}>{t(lang, "Đặt lại", "Reset")}</button>
-        <button type="button" aria-pressed={labels} onClick={() => setLabels((value) => !value)}>{t(lang, "Nhãn điểm", "Labels")}</button>
-        <button type="button" aria-pressed={axes} onClick={() => setAxes((value) => !value)}>{t(lang, "Trục", "Axes")}</button>
+      <div className="read-switch" role="navigation" aria-label={t(lang, "Công cụ điều khiển", "Control toolbar")}>
+        <button type="button" onClick={() => setZoom((value) => Math.min(4, value + 0.2))} aria-label={t(lang, "Phóng to", "Zoom in")}>{t(lang, "Phóng to", "Zoom in")}</button>
+        <button type="button" onClick={() => setZoom((value) => Math.max(0.2, value - 0.2))} aria-label={t(lang, "Thu nhỏ", "Zoom out")}>{t(lang, "Thu nhỏ", "Zoom out")}</button>
+        <button type="button" onClick={() => setZoom(1)}>{t(lang, "Vừa khung", "Fit to view")}</button>
+        <button type="button" onClick={() => setYaw((value) => value - Math.PI / 12)} aria-label={t(lang, "Xoay trái", "Rotate left")}>{t(lang, "Xoay trái", "Rotate left")}</button>
+        <button type="button" onClick={() => setYaw((value) => value + Math.PI / 12)} aria-label={t(lang, "Xoay phải", "Rotate right")}>{t(lang, "Xoay phải", "Rotate right")}</button>
+        <button type="button" aria-pressed={spin} onClick={() => setSpin((value) => !value)} aria-label={spin ? t(lang, "Dừng xoay", "Stop spin") : t(lang, "Tự xoay", "Spin")}>{spin ? t(lang, "Dừng xoay", "Stop spin") : t(lang, "Tự xoay", "Spin")}</button>
+        <button type="button" aria-pressed={labels} onClick={() => setLabels((value) => !value)} aria-label={t(lang, "Nhãn điểm", "Labels")}>{t(lang, "Nhãn điểm", "Labels")}</button>
+        <button type="button" aria-pressed={axes} onClick={() => setAxes((value) => !value)} aria-label={t(lang, "Trục", "Axes")}>{t(lang, "Trục", "Axes")}</button>
+        <button type="button" aria-pressed={showSteps} onClick={() => setShowSteps((value) => !value)} aria-label={showSteps ? t(lang, "Ẩn bước giải", "Hide steps") : t(lang, "Hiện bước giải", "Show steps")}>{showSteps ? t(lang, "Ẩn bước giải", "Hide steps") : t(lang, "Hiện bước giải", "Show steps")}</button>
+        <button type="button" disabled={!undoStack.length} onClick={handleUndo}>{t(lang, "Hoàn tác", "Undo")}</button>
+        <button type="button" disabled={!redoStack.length} onClick={handleRedo}>{t(lang, "Làm lại", "Redo")}</button>
       </div>
       <Stage
         view={view}
@@ -267,23 +371,24 @@ function Bench({ title, view, setView, lessonStart }: { title: string; view: Vie
       />
       <p className="lecture-note">{t(lang, "Kéo trên hình để xoay. Thanh trượt đổi đúng số trong công thức.", "Drag the figure to rotate. The sliders change the numbers in the formula.")}</p>
       <label className="solid-slider">a
-        <input type="range" min={1} max={8} step={0.5} value={view.params.a} aria-label="Thanh a" onChange={(event) => setParam("a", Number(event.target.value))} />
+        <input type="range" {...dimension} value={view.params.a} aria-label="Thanh a" onChange={(event) => setParam("a", Number(event.target.value))} />
         <span>{view.params.a}</span>
       </label>
       {usesB(view.kind) ? (
         <label className="solid-slider">b
-          <input type="range" min={1} max={8} step={0.5} value={view.params.b} aria-label="Thanh b" onChange={(event) => setParam("b", Number(event.target.value))} />
+          <input type="range" {...dimension} value={view.params.b} aria-label="Thanh b" onChange={(event) => setParam("b", Number(event.target.value))} />
           <span>{view.params.b}</span>
         </label>
       ) : null}
       {usesH(view.kind) ? (
         <label className="solid-slider">h
-          <input type="range" min={1} max={8} step={0.5} value={view.params.h} aria-label="Thanh h" onChange={(event) => setParam("h", Number(event.target.value))} />
+          <input type="range" {...dimension} value={view.params.h} aria-label="Thanh h" onChange={(event) => setParam("h", Number(event.target.value))} />
           <span>{view.params.h}</span>
         </label>
       ) : null}
       <p><MathText text={lessonStart && (view.kind === "hop" || view.kind === "lap") ? `$V=${view.kind === "lap" ? view.params.a + "^3" : [view.params.a, view.params.b, view.params.h].join("\\times ")}=${solidVolume(view.kind, view.params)}\\,\\mathrm{cm}^3$` : solidFormula(view.kind, view.params)} /></p>
-      <p>{t(lang, "Diện tích toàn phần", "Total surface area")}: <MathText text={`$S=${surface}\\,\\mathrm{cm}^2$`} /></p>
+      <p>{t(lang, "Diện tích toàn phần", "Total surface area")}: <MathText text={`$S${surfaceRelation}${surface}\\,\\mathrm{cm}^2$`} /></p>
+      {showSteps && <p className="lecture-note steps-text">{stepsText()}</p>}
     </section>
   );
 }
@@ -311,8 +416,8 @@ export function SolidBench() {
         <button type="button" aria-pressed={compare} onClick={() => setCompare((value) => !value)}>{compare ? t(lang, "Ẩn so sánh", "Hide compare") : t(lang, "So sánh cạnh nhau", "Compare side by side")}</button>
       </div>
       <div className={compare ? "solid-compare" : ""}>
-        <Bench title={compare ? "Hình A" : "Khối đang xem"} view={main} setView={setMain} />
-        {compare ? <Bench title="Hình B" view={other} setView={setOther} /> : null}
+        <Bench title={compare ? t(lang, "Hình A", "Solid A") : t(lang, "Khối đang xem", "Current solid")} view={main} setView={setMain} />
+        {compare ? <Bench title={t(lang, "Hình B", "Solid B")} view={other} setView={setOther} /> : null}
       </div>
       <GeoQuiz onShow={(item) => setMain({ kind: item.kind, params: { ...item.params } })} />
     </div>

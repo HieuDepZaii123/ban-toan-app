@@ -80,5 +80,18 @@
 "Hai tiếp tuyến song song thì cùng hệ số góc, vuông góc thì tích hệ số góc bằng $-1$.": "Two parallel tangents have the same slope coefficient; perpendicular tangents have a product of slope coefficients equal to $-1$.",
 "Đạo hàm là một giới hạn dạng $\\frac{0}{0}$, nên mọi kĩ thuật khử dạng vô định đều dùng ở đây.": "Derivative is a limit form $\\frac{0}{0}$, so all techniques for removing indeterminate forms are used here.",
 "Bảng biến thiên từ dấu của $f'$ là bước chính của khảo sát và vẽ đồ thị hàm số.": "Variation table from sign of $f'$ is the main step in analyzing and plotting function graphs.",
-"Tích phân là phép toán ngược của đạo hàm: nguyên hàm của $f$ là hàm có đạo hàm bằng $f$.": "Integration is the inverse operation of differentiation: antiderivative of $f$ is a function whose derivative equals $f$."
+"Tích phân là phép toán ngược của đạo hàm: nguyên hàm của $f$ là hàm có đạo hàm bằng $f$.": "Integration is the inverse operation of differentiation: antiderivative of $f$ is a function whose derivative equals $f$.",
+"Gradient descent và học máy": "Gradient descent and machine learning",
+"Hàm mất mát": "Loss function",
+"Bước giảm gradient": "Gradient descent step",
+"Gradient và đường mức": "Gradient and level curves",
+"Kiểm tra một bước cập nhật": "Checking one update",
+"Lan truyền ngược là quy tắc chuỗi": "Backpropagation is the chain rule",
+"Hai bước giảm gradient": "Two gradient descent steps",
+"Học máy chọn tham số để hàm mất mát nhỏ nhất, ví dụ trung bình bình phương sai số $L(w)=\\frac1n\\sum(y_i-\\hat y_i)^2$. Đạo hàm của $L$ cho biết tăng hay giảm một tham số thì sai số thay đổi bao nhiêu.": "Machine learning chooses parameters so that a loss function is smallest, for example mean squared error $L(w)=\\frac1n\\sum(y_i-\\hat y_i)^2$. The derivative of $L$ says how much the error changes when a parameter rises or falls.",
+"$w_{t+1}=w_t-\\eta\\nabla L(w_t)$ với $\\eta>0$ là tốc độ học. Dấu trừ để đi ngược gradient; $\\eta$ quá lớn làm dao động và phân kỳ, còn quá nhỏ làm hội tụ rất chậm.": "$w_{t+1}=w_t-\\eta\\nabla L(w_t)$ with $\\eta>0$ the learning rate. The minus sign moves against the gradient; too large an $\\eta$ oscillates and diverges, while too small a value converges very slowly.",
+"Gradient chỉ hướng tăng nhanh nhất, nên nó vuông góc với đường mức của hàm. Vì thế bước giảm gradient đi thẳng xuống dốc, và tại điểm dừng gradient bằng vectơ không.": "The gradient points in the direction of fastest increase, so it is perpendicular to the level curve of the function. A gradient descent step therefore goes straight downhill, and at a stationary point the gradient is the zero vector.",
+"Chọn $L(w)=w^2$ có $L'(w)=2w$; với $w_0=3$ và $\\eta=0{,}1$ thì $w_1=3-0{,}1\\cdot6=2{,}4$. Lặp lại thì $w$ tiến về $0$, là điểm mất mát nhỏ nhất của hàm này.": "For $L(w)=w^2$ we have $L'(w)=2w$; with $w_0=3$ and $\\eta=0.1$, $w_1=3-0.1\\cdot6=2.4$. Repeating pushes $w$ towards $0$, the smallest-loss point of this function.",
+"Mạng nơron nhiều lớp dùng quy tắc chuỗi để tính đạo hàm của mất mát theo từng trọng số, từ lớp cuối về lớp đầu. Không có phép tính mới nào ngoài đạo hàm hàm hợp, nhưng số phép tính tăng theo số lớp.": "Multi-layer neural networks use the chain rule to compute the derivative of the loss with respect to every weight, from the last layer back to the first. No new operation appears beyond the derivative of a composition, but the number of computations grows with the number of layers.",
+"Với $L(x)=x^2+2x$ có $L'(x)=2x+2$ và điểm cực tiểu $x=-1$. Bắt đầu $x_0=2$ với $\\eta=0{,}1$: $x_1=2-0{,}1\\cdot6=1{,}4$, rồi $x_2=1{,}4-0{,}1\\cdot4{,}8=0{,}92$, nên dãy tiến dần về $-1$.": "For $L(x)=x^2+2x$ we have $L'(x)=2x+2$ and the minimum at $x=-1$. Starting at $x_0=2$ with $\\eta=0.1$: $x_1=2-0.1\\cdot6=1.4$, then $x_2=1.4-0.1\\cdot4.8=0.92$, so the sequence moves towards $-1$."
 }
