@@ -133,7 +133,7 @@ function Shell() {
   if (route === "/luyen-thpt") return <ThptPracticePage />;
   if (route === "/en/luyen-thpt") return <ThptPracticePage />;
   if (route === "/khoa-hoc" || route.startsWith("/khoa-hoc/")) return <ScienceDesk path={route} />;
-  if (route === "/dai-hoc") return <UniversityPage />;
+  if (route === "/dai-hoc" || route.startsWith("/dai-hoc/")) return <UniversityPage path={route} />;
   if (route === "/kien-thuc" || route.startsWith("/kien-thuc/")) return <GradeDesk />;
   if (route === "/" || route === "") return <HomeDesk />;
   return <NotFound />;

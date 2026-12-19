@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { topicById } from "../content/catalog.ts";
 import { localizeKnowledge } from "../content/i18n/en.ts";
 import { useKnowledgeEn } from "../content/i18n/useEn.ts";
-import { hasKnowledge, loadKnowledge } from "../content/knowledge/index.ts";
+import { hasKnowledge, loadKnowledge, UNIVERSITY_IDS } from "../content/knowledge/index.ts";
 import type { KnowKind, TopicKnowledge } from "../content/knowledge/types.ts";
 import { A } from "../lib/route.tsx";
 import { t } from "../lib/text.ts";
@@ -31,9 +31,16 @@ const KIND_LABEL_EN: Record<KnowKind, string> = {
   "vi-du": "Example",
 };
 
+/** Tên phần suy luận theo loại mục: định lí thì chứng minh, công thức thì suy ra, còn lại là giải thích. */
+const WHY_LABEL: Partial<Record<KnowKind, string>> = {
+  "dinh-ly": "Chứng minh từng bước",
+  "cong-thuc": "Công thức này từ đâu ra",
+};
+
 /** Kiến thức tổng quát và chi tiết của một chuyên đề, đặt giữa bài giảng ngắn và phần Dạng bài. */
 export function KnowledgeRead({ topicId }: { topicId: string }) {
-  const lang = useLang();
+  const uiLang = useLang();
+  const lang = UNIVERSITY_IDS.includes(topicId) ? "vi" : uiLang;
   const enDict = useKnowledgeEn(topicId, lang);
   const [loaded, setLoaded] = useState<{ id: string; data: TopicKnowledge | null } | null>(null);
 
@@ -79,14 +86,46 @@ export function KnowledgeRead({ topicId }: { topicId: string }) {
         </div>
       )}
       <div className="kn-general">
+        {lang === "vi" && pack.tuDau?.length ? (
+          <div className="kn-start">
+            <h3>Bắt đầu từ con số không</h3>
+            {pack.tuDau.map((line) => <p key={line}><MathText text={line} /></p>)}
+          </div>
+        ) : null}
         <p><b>{t(lang, "Là gì.", "What it is.")}</b> <MathText text={pack.tongQuat.la} /></p>
         <p><b>{t(lang, "Dùng để làm gì.", "What it is for.")}</b> <MathText text={pack.tongQuat.dungDe} /></p>
         <p><b>{t(lang, "Nối với đâu.", "Where it connects.")}</b> <MathText text={pack.tongQuat.lienHe} /></p>
+        {lang === "vi" && pack.kyHieu?.length ? (
+          <details className="kn-symbols">
+            <summary>Cách đọc các ký hiệu trong chuyên đề</summary>
+            <dl>
+              {pack.kyHieu.map((row) => (
+                <div key={row.kh}>
+                  <dt><MathText text={row.kh} /></dt>
+                  <dd><MathText text={row.doc} /></dd>
+                </div>
+              ))}
+            </dl>
+          </details>
+        ) : null}
         {pack.canBiet.length > 0 ? (
           <>
             <p className="lecture-note">{t(lang, "Nên biết trước:", "Prerequisites:")}</p>
             <ul className="kn-list">
-              {pack.canBiet.map((line) => <li key={line}><MathText text={line} /></li>)}
+              {lang === "vi" && pack.kyHieu?.length ? (
+          <details className="kn-symbols">
+            <summary>Cách đọc các ký hiệu trong chuyên đề</summary>
+            <dl>
+              {pack.kyHieu.map((row) => (
+                <div key={row.kh}>
+                  <dt><MathText text={row.kh} /></dt>
+                  <dd><MathText text={row.doc} /></dd>
+                </div>
+              ))}
+            </dl>
+          </details>
+        ) : null}
+        {pack.canBiet.map((line) => <li key={line}><MathText text={line} /></li>)}
             </ul>
           </>
         ) : null}
@@ -106,6 +145,23 @@ export function KnowledgeRead({ topicId }: { topicId: string }) {
                 {item.title ? <b> <MathText text={item.title} />.</b> : null}{" "}
                 <MathText text={item.text} />
               </p>
+              {lang === "vi" && item.de ? <p className="kn-plain"><b>Nói dễ hiểu.</b> <MathText text={item.de} /></p> : null}
+              {lang === "vi" && item.suy && item.suy.length > 0 ? (
+                <details className="kn-why">
+                  <summary>{WHY_LABEL[item.kind] ?? "Vì sao đúng"}</summary>
+                  <ol>
+                    {item.suy.map((step) => <li key={step}><MathText text={step} /></li>)}
+                  </ol>
+                </details>
+              ) : null}
+              {lang === "vi" && item.suyKhac?.map((other) => (
+                <details key={other.cach} className="kn-why kn-alt">
+                  <summary><span>Cách khác:</span> <MathText text={other.cach} /></summary>
+                  <ol>
+                    {other.buoc.map((step) => <li key={step}><MathText text={step} /></li>)}
+                  </ol>
+                </details>
+              ))}
             </div>
           ))}
         </details>
