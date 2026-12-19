@@ -1,4 +1,4 @@
-import { Suspense, useState, type ComponentType } from "react";
+import { lazy, Suspense, useState, type ComponentType } from "react";
 import { lessonBounds } from "../research/bounds.ts";
 import { STUDY_ROWS, studyDone } from "../research/done.ts";
 import { studiesFor } from "../research/index.ts";
@@ -11,6 +11,8 @@ import { Slider } from "../ui/Slider.tsx";
 import { useLang } from "../ui/useLang.ts";
 import { useRoute } from "../lib/useRoute.ts";
 import { StudyPlot } from "./StudyPlot.tsx";
+
+const ResearchDiagram = lazy(() => import("../simulations/ResearchDiagram.tsx"));
 
 const EMPTY: StudyLog = { choice: "", hypothesis: "", rows: [], conclusion: "", revealed: false };
 
@@ -176,9 +178,11 @@ function StudyDesk({ topicId, study, Lab }: { topicId: string; study: Study; Lab
         <section className="study-step" aria-labelledby="study-e">
           <h3 id="study-e">{t(lang, "3. Thí nghiệm", "3. Experiment")}</h3>
           <p className="note"><MathText text={lang === "en" ? study.hintEn : study.hint} /></p>
-          {Lab && applied === stamp ? (
+          {applied === stamp ? (
             <Suspense fallback={<div className="graph-wrap skeleton" aria-hidden="true" />}>
-              <Lab key={study.id} />
+              {Lab ? <Lab key={study.id} /> : (
+                <ResearchDiagram studyId={study.id} values={{ ...study.preset, ...params }} />
+              )}
             </Suspense>
           ) : (
             <div className="graph-wrap skeleton" aria-hidden="true" />

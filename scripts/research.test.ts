@@ -93,6 +93,18 @@ for (const study of allStudies) {
   }
 }
 
+const geometric = allStudies.find((study) => study.id === "ca-r-geom")!;
+for (const r of [-0.9, 0.9]) {
+  const row = geometric.measure({ r });
+  assert(row !== null && Math.abs(row.sum! - 1 / (1 - r)) < 1e-6, "geometric sum at slider endpoint");
+}
+for (const r of [-1, 1]) assert(geometric.measure({ r }) === null, "geometric sum requires |r| < 1");
+const bernoulli = allStudies.find((study) => study.id === "pa-r-bernoulli")!;
+for (const p of [-0.1, 1.1]) assert(bernoulli.measure({ p }) === null, "invalid Bernoulli probability");
+for (const [id, key] of [["thong-ke-r-shift", "k"], ["thong-ke-r-scale", "s"]] as const) {
+  assert(allStudies.find((study) => study.id === id)?.controls?.includes(key) === true, `${id} needs slider ${key}`);
+}
+
 const cone = allStudies.find((study) => study.id === "shp-r-cone");
 if (cone) {
   const volume = (h: number) => cone.formula(h, cone.preset);

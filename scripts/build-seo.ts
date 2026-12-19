@@ -1,13 +1,21 @@
+import { UNI_TOPICS } from "../src/content/university.ts";
 import katex from "katex";
 import { methodEn } from "../src/methods/methods-en.ts";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { topics, streams, streamName } from "../src/content/catalog.ts";
 import { GRADES, loadGradeBook } from "../src/content/grades/load.ts";
+import { localizeGradeBook, localizeKnowledge, type EnDict } from "../src/content/i18n/en.ts";
+import { loadKnowledge } from "../src/content/knowledge/index.ts";
 import { methodsData } from "../src/methods/catalog.ts";
 import { sciences } from "../src/science/catalog.ts";
 import { renderSeoHead, resolveSeoSiteUrl, SITE_DESCRIPTION, SITE_TITLE } from "./seo-meta.ts";
-import { ABOUT_FAQ } from "../src/pages/aboutFaq.ts";
+import { staticPolicy } from "./build/scriptPolicy.ts";
+import { ABOUT_FAQ } from "../src/content/about/aboutFaq.ts";
+import { ABOUT_DIFFERENCES } from "../src/content/about/aboutDifferences.ts";
+import { ABOUT_STORY } from "../src/content/about/aboutStory.ts";
+import { STORY_PREVIEW } from "../src/home/storyPreview.ts";
+import { englishHref, isEnglishPath, routePath } from "../src/lib/langPath.ts";
 
 type SeoPage = {
   path: string;
@@ -16,6 +24,7 @@ type SeoPage = {
   body: string;
   structuredData?: Record<string, unknown>[];
   noindex?: boolean;
+  interactive?: boolean;
 };
 
 const dist = resolve("dist");
@@ -48,7 +57,10 @@ function description(value: string): string {
   return `${cut}…`;
 }
 
+const pagePaths = new Set<string>();
 function addPage(page: SeoPage): void {
+  if (pagePaths.has(page.path)) throw new Error(`Duplicate SEO route: ${page.path}`);
+  pagePaths.add(page.path);
   pages.push({
     ...page,
     description: description(page.description),
@@ -64,7 +76,7 @@ function list(items: string[]): string {
   return `<ul>${items.map((item) => `<li>${escapeHtml(plainText(item))}</li>`).join("")}</ul>`;
 }
 
-function breadcrumb(path: string, label: string): string {
+function breadcrumb(path: string, label: string, english = false): string {
   const parentPath = path.startsWith("/t/")
     ? "/"
     : path.includes("/")
@@ -73,7 +85,7 @@ function breadcrumb(path: string, label: string): string {
   const parent = parentPath && parentPath !== "/"
     ? `<a href="${escapeHtml(parentPath)}">Bàn Toán</a> / `
     : `<a href="/">Bàn Toán</a> / `;
-  return `<nav aria-label="Điều hướng">${parent}<span>${escapeHtml(label)}</span></nav>`;
+  return `<nav aria-label="${english ? "Navigation" : "Điều hướng"}">${parent}<span>${escapeHtml(label)}</span></nav>`;
 }
 
 function pageHtml(page: SeoPage, template: string): string {
@@ -88,20 +100,24 @@ function pageHtml(page: SeoPage, template: string): string {
   const structuredData = page.structuredData?.map((item) =>
     `<script type="application/ld+json">${JSON.stringify(item).replace(/</g, "\\u003c")}</script>`,
   ).join("\n    ") ?? "";
+  if (page.interactive) {
+    const fallback = `<div id="root"><main id="content" class="lesson-preview">${page.body}</main></div>`;
+    return template.replace(/<div id="root">[\s\S]*?<\/div>/, () => fallback).replace(/<!-- SEO_HEAD_START -->[\s\S]*?<!-- SEO_HEAD_END -->/, `${head}\n    ${structuredData}`);
+  }
   const body = `<main id="content" class="seo-content">${page.body}</main>`;
   return template
     .replace(/<!-- SEO_HEAD_START -->[\s\S]*?<!-- SEO_HEAD_END -->/, `${head}\n    ${structuredData}`)
     .replace(/<div id="root">[\s\S]*?<\/div>/, `<div id="root">${body}</div>`);
 }
 
-function learningResource(name: string, path: string, text: string, type: string): Record<string, unknown> {
+function learningResource(name: string, path: string, text: string, type: string, language = "vi"): Record<string, unknown> {
   return {
     "@context": "https://schema.org",
     "@type": "LearningResource",
     name,
     description: description(text),
     learningResourceType: type,
-    inLanguage: "vi",
+    inLanguage: language,
     ...(siteUrl ? { url: new URL(path, siteUrl).href } : {}),
     provider: {
       "@type": "Organization",
@@ -113,7 +129,8 @@ function learningResource(name: string, path: string, text: string, type: string
 
 function breadcrumbData(path: string, label: string): Record<string, unknown> {
   const url = siteUrl ? new URL(path, siteUrl).href : path;
-  const homeUrl = siteUrl?.href ?? "/";
+  const homePath = englishHref(path, "/");
+  const homeUrl = siteUrl ? new URL(homePath, siteUrl).href : homePath;
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -130,15 +147,16 @@ function linkList(items: Array<{ href: string; label: string }>): string {
 
 /** FAQPage phải khớp câu chữ người đọc thấy, nên dùng chung ABOUT_FAQ với trang Giới thiệu. */
 function faqData(path: string): Record<string, unknown> {
+  const english = isEnglishPath(path);
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    inLanguage: "vi",
+    inLanguage: english ? "en" : "vi",
     ...(siteUrl ? { url: new URL(path, siteUrl).href } : {}),
     mainEntity: ABOUT_FAQ.map((item) => ({
       "@type": "Question",
-      name: plainText(item.q),
-      acceptedAnswer: { "@type": "Answer", text: plainText(item.a) },
+      name: plainText(english ? item.qEn : item.q),
+      acceptedAnswer: { "@type": "Answer", text: plainText(english ? item.aEn : item.a) },
     })),
   };
 }
@@ -155,13 +173,36 @@ function howToData(name: string, steps: string[], text: string): Record<string, 
   };
 }
 
+function storyPreview(lang: "vi" | "en"): string {
+  const story = STORY_PREVIEW[lang];
+  const href = escapeHtml(story.href);
+  return `<section><h2>${escapeHtml(story.title)}</h2>${paragraph(story.text)}<p><strong>${escapeHtml(story.motto)}</strong></p><p><a href="${href}">${escapeHtml(story.link)}</a></p></section>`;
+}
+
+function aboutStory(lang: "vi" | "en"): string {
+  const story = ABOUT_STORY[lang];
+  const chapters = story.chapters.map((chapter) =>
+    `<h3>${escapeHtml(chapter.title)}</h3>${chapter.paragraphs.map(paragraph).join("")}`,
+  ).join("");
+  return `<section aria-labelledby="about-story"><h2 id="about-story">${escapeHtml(story.title)}</h2>${chapters}<p><strong>${escapeHtml(story.closing)}</strong></p></section>`;
+}
+
+function aboutDifferences(lang: "vi" | "en"): string {
+  const differences = ABOUT_DIFFERENCES[lang];
+  const commonLabel = lang === "vi" ? "Khi học theo cách tách rời:" : "With a fragmented approach:";
+  const banToanLabel = lang === "vi" ? "Bàn Toán hướng tới:" : "Bàn Toán aims to:";
+  return `<section aria-labelledby="about-differences"><h2 id="about-differences">${escapeHtml(differences.title)}</h2>${paragraph(differences.lead)}${differences.items.map((item) =>
+    `<div><h3>${escapeHtml(item.title)}</h3><p><strong>${commonLabel}</strong> ${escapeHtml(item.common)}</p><p><strong>${banToanLabel}</strong> ${escapeHtml(item.banToan)}</p></div>`,
+  ).join("")}</section>`;
+}
+
 const homeTitle = SITE_TITLE;
 const homeDescription = SITE_DESCRIPTION;
 addPage({
   path: "/",
   title: homeTitle,
   description: homeDescription,
-  body: `<article><h1>Học toán lớp 1–12 cùng Bàn Toán</h1>${paragraph(homeDescription)}<h2>Kiến thức theo lớp</h2>${linkList(GRADES.map((grade) => ({ href: `/kien-thuc/${grade}`, label: `Toán lớp ${grade}` })))}<h2>Chuyên đề THPT</h2>${linkList(topics.filter((topic) => topic.status === "ready").map((topic) => ({ href: `/t/${topic.id}`, label: topic.title })))}</article>`,
+  body: `<article><h1>Học toán lớp 1–12 cùng Bàn Toán</h1>${paragraph(homeDescription)}<h2>Kiến thức theo lớp</h2>${linkList(GRADES.map((grade) => ({ href: `/kien-thuc/${grade}`, label: `Toán lớp ${grade}` })))}<h2>Chuyên đề THPT</h2>${linkList(topics.filter((topic) => topic.status === "ready").map((topic) => ({ href: `/t/${topic.id}`, label: topic.title })))}${storyPreview("vi")}</article>`,
   structuredData: [{
     "@context": "https://schema.org",
     "@type": "EducationalOrganization",
@@ -244,23 +285,34 @@ for (const grade of GRADES) {
   }
 }
 
-addPage({
-  path: "/khoa-hoc",
-  title: "Toán ứng dụng trong khoa học · Bàn Toán",
-  description: "Khám phá cách dùng toán trong lập trình, dữ liệu, vật lý, hóa học và thống kê.",
-  body: `<article>${breadcrumb("/khoa-hoc", "Toán ứng dụng")}<h1>Toán ứng dụng trong khoa học</h1>${paragraph("Các bài học kết nối toán học với lập trình, dữ liệu, vật lý, hóa học, thống kê và tài chính.")}${linkList(sciences.map((science) => ({ href: `/khoa-hoc/${science.id}`, label: science.title })))}</article>`,
-  structuredData: [learningResource("Toán ứng dụng trong khoa học", "/khoa-hoc", "Toán học ứng dụng trong lập trình, dữ liệu, vật lý, hóa học và thống kê.", "Course"), breadcrumbData("/khoa-hoc", "Toán ứng dụng")],
-});
-
-for (const science of sciences) {
-  const path = `/khoa-hoc/${science.id}`;
+for (const lang of ["vi", "en"] as const) {
+  const english = lang === "en";
+  const root = english ? "/en/khoa-hoc" : "/khoa-hoc";
+  const heading = english ? "Applied mathematics in science" : "Toán ứng dụng trong khoa học";
+  const intro = english
+    ? "Explore maths in programming, data analysis, physics, chemistry, biology, statistics, finance and accounting."
+    : "Khám phá cách dùng toán trong lập trình, dữ liệu, vật lý, hóa học, sinh học, thống kê, tài chính và kế toán.";
   addPage({
-    path,
-    title: `${science.title} · Bàn Toán`,
-    description: science.blurb,
-    body: `<article>${breadcrumb(path, science.title)}<h1>${escapeHtml(science.title)}</h1>${paragraph(science.blurb)}<p><a href="/khoa-hoc">Xem các chủ đề toán ứng dụng</a></p></article>`,
-    structuredData: [learningResource(science.title, path, science.blurb, "Study guide"), breadcrumbData(path, science.title)],
+    path: root,
+    interactive: true,
+    title: `${heading} · Bàn Toán`,
+    description: intro,
+    body: `<article>${breadcrumb(root, heading, english)}<h1>${heading}</h1>${paragraph(intro)}${linkList(sciences.map((science) => ({ href: `${root}/${science.id}`, label: english ? science.titleEn : science.title })))}</article>`,
+    structuredData: [learningResource(heading, root, intro, "Course", lang), breadcrumbData(root, heading)],
   });
+  for (const science of sciences) {
+    const path = `${root}/${science.id}`;
+    const title = english ? science.titleEn : science.title;
+    const blurb = english ? science.blurbEn : science.blurb;
+    addPage({
+      path,
+      interactive: true,
+      title: `${title} · Bàn Toán`,
+      description: blurb,
+      body: `<article>${breadcrumb(path, title, english)}<h1>${escapeHtml(title)}</h1>${paragraph(blurb)}<p><a href="${root}">${english ? "All science topics" : "Xem các chủ đề toán ứng dụng"}</a></p></article>`,
+      structuredData: [learningResource(title, path, blurb, "Study guide", lang), breadcrumbData(path, title)],
+    });
+  }
 }
 
 addPage({
@@ -297,7 +349,6 @@ addPage({
 
 // Trang SPA tĩnh: metadata riêng cho mỗi route, không index trang tìm kiếm.
 const spaPages: Array<{ path: string; title: string; description: string; noindex?: boolean }> = [
-  { path: "/dai-hoc", title: "Toán đại học · Bàn Toán", description: "Đại số tuyến tính, giải tích và phân phối chuẩn: ý chính, bài tự giải và lời giải từng bước." },
   { path: "/nang-cap", title: "Nâng cấp Premium · Bàn Toán", description: "Gói Premium mở toàn bộ tài liệu, tệp tải về và tính năng học tập trên Bàn Toán." },
   { path: "/chinh-sach", title: "Chính sách · Bàn Toán", description: "Chính sách bảo mật, hoàn tiền và yêu cầu dữ liệu cá nhân của Bàn Toán." },
   { path: "/thi-thu", title: "Thi thử Toán · Bàn Toán", description: "Làm bài thi thử Toán theo lớp, tự chấm điểm và xem lời giải từng bước." },
@@ -307,7 +358,7 @@ const spaPages: Array<{ path: string; title: string; description: string; noinde
   { path: "/on-loi-sai", title: "Góp ý và báo lỗi · Bàn Toán", description: "Gửi phản hồi, báo lỗi hoặc đề xuất cải thiện cho Bàn Toán." },
   { path: "/so-cong-thuc", title: "Sổ công thức Toán · Bàn Toán", description: "Tổng hợp công thức Toán lớp 1–12: đại số, hình học, xác suất, thống kê, hàm số và dữ liệu." },
   { path: "/danh-gia", title: "Đánh giá kiến thức · Bàn Toán", description: "Làm bài đánh giá ngắn để kiểm tra kiến thức và nhận lộ trình học tập phù hợp." },
-  { path: "/xuong-hinh", title: "Xử lý hình ảnh Toán · Bàn Toán", description: "Chụp ảnh bài toán để Bàn Toán nhận dạng, giải và hướng dẫn từng bước." },
+  { path: "/xuong-hinh", title: "Xưởng hình · Bàn Toán", description: "Dựng hình phẳng và hình không gian, kéo thả các đỉnh, kiểm tra tính chất và xem chứng minh hình học từng bước." },
   { path: "/luyen", title: "Luyện tập Toán · Bàn Toán", description: "Bài tập thể hình theo từng chuyên đề, tự động chấm điểm và giải thích lỗi." },
   { path: "/so-loi", title: "Tổ chức sai lầm · Bàn Toán", description: "Xem và phân loại các lỗi hay gặp khi học Toán, với cách khắc phục từng loại." },
   { path: "/gioi-thieu-ban-be", title: "Giới thiệu bạn bè · Bàn Toán", description: "Chia sẻ link giới thiệu Bàn Toán; hoa hồng ghi khi bạn bè trả Premium và được duyệt chi.", noindex: true },
@@ -328,19 +379,31 @@ for (const page of spaPages) {
 }
 
 // Trang Giới thiệu: phần FAQ hiển thị trên giao diện, kèm FAQPage khớp đúng câu chữ.
-const aboutPath = "/gioi-thieu";
-const aboutLead = "Bàn Toán là nền tảng học toán lớp 1–12 kiểu bàn học sống: đọc bài, kéo hình, làm bài tập và xem lời giải từng bước trong cùng một trang.";
+const aboutPath = STORY_PREVIEW.vi.href;
 addPage({
   path: aboutPath,
   title: "Giới thiệu Bàn Toán · Bàn Toán",
-  description: aboutLead,
-  body: `<article>${breadcrumb(aboutPath, "Giới thiệu")}<h1>Giới thiệu Bàn Toán</h1>${paragraph(aboutLead)}<section><h2>Câu hỏi thường gặp</h2>${ABOUT_FAQ.map((item) => `<h3>${escapeHtml(plainText(item.q))}</h3>${paragraph(item.a)}`).join("")}</section><p>${linkList([
+  description: ABOUT_STORY.vi.lead,
+  body: `<article>${breadcrumb(aboutPath, "Giới thiệu")}<h1>Giới thiệu Bàn Toán</h1>${paragraph(ABOUT_STORY.vi.lead)}${aboutStory("vi")}${aboutDifferences("vi")}<section><h2>Câu hỏi thường gặp</h2>${ABOUT_FAQ.map((item) => `<h3>${escapeHtml(plainText(item.q))}</h3>${paragraph(item.a)}`).join("")}</section>${linkList([
     { href: "/kien-thuc", label: "Kiến thức lớp 1–12" },
     { href: "/phuong-phap", label: "Phương pháp giải" },
     { href: "/so-cong-thuc", label: "Sổ công thức" },
     { href: "/chinh-sach", label: "Chính sách" },
-  ])}</p></article>`,
+  ])}</article>`,
   structuredData: [faqData(aboutPath), breadcrumbData(aboutPath, "Giới thiệu")],
+});
+
+const englishAbout = STORY_PREVIEW.en.href;
+addPage({
+  path: englishAbout,
+  title: "About Bàn Toán · Bàn Toán",
+  description: ABOUT_STORY.en.lead,
+  body: `<article>${breadcrumb(englishAbout, "About", true)}<h1>About Bàn Toán</h1>${paragraph(ABOUT_STORY.en.lead)}${aboutStory("en")}${aboutDifferences("en")}<section><h2>Frequently asked questions</h2>${ABOUT_FAQ.map((item) => `<h3>${escapeHtml(item.qEn)}</h3>${paragraph(item.aEn)}`).join("")}</section>${linkList([
+    { href: "/en/kien-thuc", label: "Mathematics by grade" },
+    { href: "/en/phuong-phap", label: "Solving methods" },
+    { href: aboutPath, label: "Tiếng Việt" },
+  ])}</article>`,
+  structuredData: [faqData(englishAbout), breadcrumbData(englishAbout, "About")],
 });
 
 // Trang tài liệu từng chuyên đề: /tai-lieu/:id
@@ -404,21 +467,138 @@ for (const m of methodsData.methods) {
   });
 }
 
+/** English editions sit beside the Vietnamese content, one JSON file per grade or topic. */
+async function readEn(kind: "grades" | "knowledge", id: string): Promise<EnDict> {
+  const file = new URL(`../src/content/i18n/${kind}/${id}.json`, import.meta.url);
+  return JSON.parse(await readFile(file, "utf8")) as EnDict;
+}
+
+function enParagraph(value: string): string {
+  return `<p>${englishMath(value)}</p>`;
+}
+
+function enList(lines: string[], ordered = false): string {
+  if (lines.length === 0) return "";
+  const tag = ordered ? "ol" : "ul";
+  return `<${tag}>${lines.map((line) => `<li>${englishMath(line)}</li>`).join("")}</${tag}>`;
+}
+
+for (const en of [false, true]) {
+  const path = en ? "/en/dai-hoc" : "/dai-hoc";
+  const title = en ? "University maths" : "Toán đại học";
+  const lead = en ? "Explore linear algebra, calculus and probability with worked exercises."
+    : "Tìm hiểu đại số tuyến tính, giải tích và xác suất qua bài tập có lời giải.";
+  const sections = UNI_TOPICS.map(topic => {
+    const label = en ? topic.titleEn : topic.title;
+    const href = (en ? "/en/t/" : "/t/") + topic.id;
+    return `<section><h2><a href="${href}">${escapeHtml(label)}</a></h2>`
+      + enList(en ? topic.linesEn : topic.lines) + enParagraph(en ? topic.drillEn : topic.drill)
+      + `<details><summary>${en ? "Show solution" : "Xem lời giải"}</summary>`
+      + enList(en ? topic.stepsEn : topic.steps, true) + enParagraph(en ? topic.answerEn : topic.answer)
+      + "</details></section>";
+  });
+  addPage({ path, title: title + " · Bàn Toán", description: lead,
+    body: `<h1>${title}</h1>${paragraph(lead)}${sections.join("")}`,
+    structuredData: [learningResource(title, path, lead, "Study guide", en ? "en" : "vi")] });
+}
+
+const englishRoot = "/en";
+const englishGradeIndex = "/en/kien-thuc";
+addPage({
+  path: englishRoot,
+  title: "Bàn Toán — Math grades 1–12, topics and step-by-step solutions",
+  description: "Learn mathematics by understanding it. Lessons for grades 1–12 with worked examples, interactive figures, practice and step-by-step solutions.",
+  body: `<article><h1>Learn math with Bàn Toán</h1>${enParagraph("Bàn Toán is a living desk for mathematics from grade 1 to grade 12: read a lesson, move the figures, practise, and read step-by-step solutions on the same page.")}<h2>Mathematics by grade</h2>${linkList(GRADES.map((grade) => ({ href: `${englishGradeIndex}/${grade}`, label: `Grade ${grade}` })))}<h2>Upper-secondary topics</h2>${linkList(topics.filter((topic) => topic.status === "ready").map((topic) => ({ href: `/en/t/${topic.id}`, label: topic.titleEn })))}<h2>Applications</h2><p><a href="/en/khoa-hoc">Applied mathematics in science</a></p><h2>Solving methods</h2><p><a href="${englishMethods}">Solving methods in English</a></p>${storyPreview("en")}</article>`,
+  structuredData: [{
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    name: "Bàn Toán",
+    description: "Mathematics lessons for grades 1–12 with worked examples, interactive figures and practice.",
+    ...(siteUrl ? { url: new URL("/en", siteUrl).href, logo: new URL("/icon-512.png", siteUrl).href } : {}),
+  }],
+});
+
+addPage({
+  path: englishGradeIndex,
+  title: "Mathematics grades 1–12 · Bàn Toán",
+  description: "Choose a grade from 1 to 12 to study mathematics with worked examples, interactive figures and practice.",
+  body: `<article>${breadcrumb(englishGradeIndex, "Grades 1–12", true)}<h1>Mathematics grades 1–12</h1>${enParagraph("Choose a grade to see the lessons, worked examples and practice for the 2018 curriculum.")}<h2>Choose a grade</h2>${linkList(GRADES.map((grade) => ({ href: `${englishGradeIndex}/${grade}`, label: `Grade ${grade}` })))}</article>`,
+  structuredData: [learningResource("Mathematics grades 1–12", englishGradeIndex, "Mathematics lessons from grade 1 to grade 12.", "Course", "en")],
+});
+
+for (const grade of GRADES) {
+  const book = await loadGradeBook(grade);
+  if (!book) throw new Error(`Could not load grade book ${grade}.`);
+  const enBook = localizeGradeBook(book, await readEn("grades", `grade-${grade}`));
+  const gradePath = `${englishGradeIndex}/${grade}`;
+  const lessons = enBook.chapters.flatMap((chapter) => chapter.lessons.map((lesson) => ({ chapter, lesson })));
+  addPage({
+    path: gradePath,
+    title: `Grade ${grade} math: lessons and examples · Bàn Toán`,
+    description: `${enBook.title} ${lessons.length} mathematics lessons for grade ${grade}, with summaries, examples and practice.`,
+    body: `<article>${breadcrumb(gradePath, `Grade ${grade}`, true)}<h1>Grade ${grade} mathematics</h1>${enParagraph(enBook.title)}<h2>Lessons</h2>${linkList(lessons.map(({ lesson }) => ({ href: `${gradePath}/${lesson.id}`, label: lesson.title })))}</article>`,
+    structuredData: [learningResource(`Grade ${grade} mathematics`, gradePath, enBook.title, "Course", "en"), breadcrumbData(gradePath, `Grade ${grade}`)],
+  });
+  for (const { chapter, lesson } of lessons) {
+    const path = `${gradePath}/${lesson.id}`;
+    const title = `${plainText(lesson.title)} — Grade ${grade} math · Bàn Toán`;
+    const details = [
+      `<article>${breadcrumb(path, lesson.title, true)}<h1>${escapeHtml(plainText(lesson.title))}</h1><p><strong>${escapeHtml(plainText(chapter.title))}</strong></p>`,
+      enParagraph(lesson.summary),
+      lesson.whyTrue ? `<h2>Why it works</h2>${enParagraph(lesson.whyTrue)}` : "",
+      lesson.pitfalls ? `<h2>Common mistake</h2>${enParagraph(lesson.pitfalls)}` : "",
+      lesson.examples.map((example, index) => `<section><h2>Example ${index + 1}</h2>${enParagraph(example.prompt)}${enList(example.steps.map((step) => `${step.claim} — ${step.why}`))}${enParagraph(example.ket)}</section>`).join(""),
+      `<p><a href="${gradePath}">All grade ${grade} mathematics lessons</a></p></article>`,
+    ].join("");
+    addPage({
+      path,
+      title,
+      description: `${lesson.summary} ${lesson.whyTrue ?? ""}`,
+      body: details,
+      interactive: true,
+      structuredData: [learningResource(title, path, lesson.summary, "Lesson", "en"), breadcrumbData(path, lesson.title)],
+    });
+  }
+}
+
+for (const topic of topics) {
+  if (topic.status !== "ready") continue;
+  const pack = await loadKnowledge(topic.id);
+  if (!pack) continue;
+  const enPack = localizeKnowledge(pack, await readEn("knowledge", topic.id));
+  const path = `/en/t/${topic.id}`;
+  const sections = enPack.sections.map((section) =>
+    `<section><h2>${englishMath(section.title)}</h2>${section.items.map((item) => `${item.title ? `<h3>${englishMath(item.title)}</h3>` : ""}${enParagraph(item.text)}`).join("")}</section>`,
+  ).join("");
+  addPage({
+    path,
+    interactive: true,
+    title: `${topic.titleEn} — Mathematics topic · Bàn Toán`,
+    description: topic.blurbEn,
+    body: `<article>${breadcrumb(path, topic.titleEn, true)}<h1>${escapeHtml(topic.titleEn)}</h1>${enParagraph(topic.blurbEn)}<section><h2>Overview</h2><h3>What it is</h3>${enParagraph(enPack.tongQuat.la)}<h3>What it is for</h3>${enParagraph(enPack.tongQuat.dungDe)}<h3>Where it connects</h3>${enParagraph(enPack.tongQuat.lienHe)}</section>${enPack.canBiet.length ? `<section><h2>Prerequisites</h2>${enList(enPack.canBiet)}</section>` : ""}${sections}<section><h2>Remember</h2>${enList(enPack.canNho, true)}</section>${enPack.lienQuan.length ? `<section><h2>Related topics</h2><ul>${enPack.lienQuan.map((item) => { const related = topics.find((candidate) => candidate.id === item.id); return `<li><a href="/en/t/${item.id}">${escapeHtml(related?.titleEn ?? item.id)}</a>: ${englishMath(item.vi)}</li>`; }).join("")}</ul></section>` : ""}<p><a href="${englishGradeIndex}">Mathematics by grade</a></p></article>`,
+    structuredData: [learningResource(topic.titleEn, path, topic.blurbEn, "Study guide", "en"), breadcrumbData(path, topic.titleEn)],
+  });
+}
+
 const template = await readFile(join(dist, "index.html"), "utf8");
 for (const page of pages) {
   const file = page.path === "/"
     ? join(dist, "index.html")
     : join(dist, page.path.slice(1), "index.html");
   if (page.path !== "/") await mkdir(dirname(file), { recursive: true });
-  const english = page.path.startsWith("/en/");
-  const paired = english || pages.some(p => p.path === "/en" + page.path);
+  const english = isEnglishPath(page.path);
+  const vi = routePath(page.path);
+  const en = englishHref("/en", vi);
+  const paired = pages.some((candidate) => candidate.path === vi) && pages.some((candidate) => candidate.path === en);
   let html = pageHtml(page, template);
   if (paired) {
-    const vi = english ? page.path.slice(3) : page.path;
-    const en = "/en" + vi;
+    // Keep the interactive About page on direct visits, including its language switch.
+    if (english && page.path !== englishAbout && !page.interactive) {
+      const head = staticPolicy + renderSeoHead({ ...page, siteUrl });
+      html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${head}<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png"><style>body{max-width:48rem;margin:auto;padding:1.2rem;font:1.1rem/1.65 system-ui;color:#172e35}math{font-size:1.1em}li{margin:.4em 0}summary{cursor:pointer}a{color:#075d74}</style></head><body><nav><a href="${vi}" lang="vi">Tiếng Việt</a></nav><main>${page.body}</main></body></html>`;
+    }
     if (english) {
-      const head = renderSeoHead({ ...page, siteUrl });
-      html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${head}<style>body{max-width:48rem;margin:auto;padding:1.2rem;font:1.1rem/1.65 system-ui;color:#172e35}math{font-size:1.1em}li{margin:.4em 0}summary{cursor:pointer}a{color:#075d74}</style></head><body><nav><a href="${vi}" lang="vi">Tiếng Việt</a></nav><main>${page.body}</main></body></html>`
+      html = html.replace('<html lang="vi">', '<html lang="en">')
         .replace('content="vi_VN"', 'content="en_US"')
         .replace(/<meta property="og:locale:alternate"[^>]*>/, '<meta property="og:locale:alternate" content="vi_VN" />');
     }
@@ -433,31 +613,24 @@ for (const page of pages) {
 }
 
 const notFound = `<!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Không có trang này · Bàn Toán</title><meta name="description" content="Đường dẫn không tồn tại hoặc đã thay đổi."></head>
+<html lang="vi"><head><meta charset="utf-8">${staticPolicy}<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Không có trang này · Bàn Toán</title><meta name="description" content="Đường dẫn không tồn tại hoặc đã thay đổi."></head>
 <body><main><p>404</p><h1>Không có trang này</h1><p>Đường dẫn có thể đã đổi hoặc gõ nhầm.</p><a href="/">Về trang chủ Bàn Toán</a></main></body></html>`;
 await writeFile(join(dist, "404.html"), notFound, "utf8");
 
 const robotsPath = join(dist, "robots.txt");
-const robots = (await readFile(robotsPath, "utf8")).replace(
-  /^Sitemap:.*(?:\r?\n)?/gim,
-  siteUrl ? `Sitemap: ${new URL("/sitemap.xml", siteUrl).href}\n` : "",
-);
-await writeFile(robotsPath, robots, "utf8");
+const robots = (await readFile(robotsPath, "utf8")).replace(/^Sitemap:.*$/gim, "").trimEnd();
+await writeFile(robotsPath, `${robots}\nSitemap: ${new URL("/sitemap.xml", siteUrl).href}\n`, "utf8");
 
-if (siteUrl) {
-  const entries = pages.filter((page) => !page.noindex);
-  const urlXml = (page: SeoPage): string => {
-    const loc = escapeHtml(new URL(page.path, siteUrl).href);
-    const isHome = page.path === "/";
-    const isTopicOrLesson = page.path.startsWith("/t/") || page.path.startsWith("/kien-thuc/") || page.path.startsWith("/phuong-phap/") || page.path.startsWith("/tai-lieu/") || page.path.startsWith("/luyen-lop/");
-    const priority = isHome ? "1.0" : isTopicOrLesson ? "0.8" : "0.6";
-    const changefreq = isHome || isTopicOrLesson ? "weekly" : "monthly";
-    return `  <url><loc>${loc}</loc><changefreq>${changefreq}</changefreq><priority>${priority}</priority></url>`;
-  };
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.map(urlXml).join("\n")}\n</urlset>\n`;
-  await writeFile(join(dist, "sitemap.xml"), xml, "utf8");
-} else {
-  console.warn("SEO_SITE_URL is unset; canonical URLs and sitemap.xml were omitted.");
-}
-
-console.log(`Generated ${pages.length} route HTML files${siteUrl ? " and sitemap.xml" : ""}.`);
+const entries = pages.filter((page) => !page.noindex);
+const urlXml = (page: SeoPage): string => {
+  const loc = escapeHtml(new URL(page.path, siteUrl).href);
+  const path = routePath(page.path);
+  const isHome = path === "/";
+  const isTopicOrLesson = path.startsWith("/khoa-hoc/") || path.startsWith("/t/") || path.startsWith("/kien-thuc/") || path.startsWith("/phuong-phap/") || path.startsWith("/tai-lieu/") || path.startsWith("/luyen-lop/");
+  const priority = isHome ? "1.0" : isTopicOrLesson ? "0.8" : "0.6";
+  const changefreq = isHome || isTopicOrLesson ? "weekly" : "monthly";
+  return `  <url><loc>${loc}</loc><changefreq>${changefreq}</changefreq><priority>${priority}</priority></url>`;
+};
+const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.map(urlXml).join("\n")}\n</urlset>\n`;
+await writeFile(join(dist, "sitemap.xml"), xml, "utf8");
+console.log(`Generated ${pages.length} route HTML files and ${entries.length} sitemap URLs.`);

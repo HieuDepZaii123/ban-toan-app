@@ -81,6 +81,18 @@ export const quadraticKnowledge: TopicKnowledge = {
         { kind: "luu-y", text: R`Biệt thức âm không có nghĩa là hàm số không xác định, mà chỉ là đồ thị không cắt trục hoành. Hàm vẫn nhận mọi giá trị $x$ và vẫn có đỉnh.` },
       ],
     },
+    {
+      title: "Đa thức và hằng đẳng thức đáng nhớ",
+      items: [
+        { kind: "dinh-nghia", title: "Đa thức một biến", text: R`Đa thức một biến $x$ là tổng của hữu hạn hạng tử dạng $a_kx^k$, trong đó $a_k$ là số thực và $k$ là số tự nhiên. Hai đa thức bằng nhau khi mọi hệ số tương ứng bằng nhau, nên so sánh hệ số là một cách giải bài có tham số.` },
+        { kind: "dinh-nghia", title: "Bậc và nghiệm", text: R`Bậc của đa thức là số mũ lớn nhất của biến mà hệ số của nó khác $0$. Số $x_0$ là nghiệm khi thay vào đa thức ta được $0$, và một đa thức bậc $n$ có không quá $n$ nghiệm thực, nên tìm đủ $n$ nghiệm thì hết.` },
+        { kind: "cong-thuc", title: "Bình phương và hiệu hai bình phương", text: R`$(a+b)^2=a^2+2ab+b^2$ và $(a-b)^2=a^2-2ab+b^2$, còn $a^2-b^2=(a-b)(a+b)$. Hai công thức đầu dùng để khai triển hoặc đưa về bình phương, công thức thứ ba dùng để phân tích thành nhân tử và trục căn thức ở mẫu.` },
+        { kind: "cong-thuc", title: "Lập phương, tổng và hiệu hai lập phương", text: R`$(a+b)^3=a^3+3a^2b+3ab^2+b^3$ và $a^3+b^3=(a+b)(a^2-ab+b^2)$. Với dấu trừ thì $(a-b)^3=a^3-3a^2b+3ab^2-b^3$ và $a^3-b^3=(a-b)(a^2+ab+b^2)$, trong đó dấu của hạng tử $ab$ bên trong ngoặc ngược với dấu bên ngoài.` },
+        { kind: "cach-lam", title: "Phân tích thành nhân tử", text: R`Thứ tự nên thử: đặt nhân tử chung, nhận dạng hằng đẳng thức, nhóm hạng tử, rồi tách một hạng tử thành hai. Với tam thức $x^2-Sx+P$, nếu nhẩm được hai số có tổng $S$ và tích $P$ thì viết ngay $(x-u)(x-v)$, và mỗi nhân tử cho một nghiệm.` },
+        { kind: "luu-y", title: "Lỗi hay gặp", text: R`Bình phương của một tổng không bằng tổng hai bình phương: $(a+b)^2\neq a^2+b^2$ trừ khi $ab=0$. Tương tự, $\sqrt{a^2+b^2}\neq a+b$ với $a,b>0$, nên đừng rút gọn căn của một tổng theo từng số hạng.` },
+        { kind: "vi-du", title: "Tính nhanh bằng hằng đẳng thức", text: R`Có $101^2=(100+1)^2=10201$ và $99\cdot 101=(100-1)(100+1)=9999$. Với $x^3-8=(x-2)(x^2+2x+4)$, thay $x=3$ được $27-8=19$, đúng bằng $1\cdot(9+6+4)=19$.` },
+      ],
+    },
   ],
   canNho: [
     R`Hàm bậc hai có $a\neq 0$; $a>0$ thì parabol mở lên, $a<0$ thì mở xuống.`,
@@ -91,6 +103,8 @@ export const quadraticKnowledge: TopicKnowledge = {
     R`Luôn dương với mọi $x$: $a>0$ và $\Delta<0$.`,
     R`Giá trị lớn nhất hoặc nhỏ nhất trên đoạn: so đầu mút với đỉnh khi đỉnh nằm trong đoạn.`,
     R`Bài có tham số: xét riêng $a=0$, và thay lại để kiểm $\Delta\ge 0$.`,
+    R`Ba hằng đẳng thức đầu: $(a\pm b)^2=a^2\pm 2ab+b^2$ và $a^2-b^2=(a-b)(a+b)$.`,
+    R`Đa thức bậc $n$ có không quá $n$ nghiệm thực; phân tích thành nhân tử là cách đọc nghiệm nhanh nhất.`,
   ],
   lienQuan: [
     { id: "derivative", vi: R`Đỉnh của parabol là nơi $y'=0$, nên đạo hàm cho cách tìm cực trị cho mọi hàm, không chỉ hàm bậc hai.` },
@@ -98,6 +112,12 @@ export const quadraticKnowledge: TopicKnowledge = {
     { id: "analytic", vi: R`Parabol cũng là một đường conic; giao điểm và tiếp xúc với đường thẳng giải bằng đúng điều kiện về $\Delta$.` },
   ],
   checks: [
+    { expr: "(100+1)**2", expect: "10201" },
+    { expr: "99*101", expect: "9999" },
+    { expr: "expand((x-2)*(x**2+2*x+4))", expect: "x**3-8" },
+    { expr: "(3-2)*(3**2+2*3+4)", expect: "19" },
+    { expr: "expand((a-b)*(a**2+a*b+b**2))", expect: "a**3-b**3" },
+    { expr: "expand((a+b)**3)", expect: "a**3+3*a**2*b+3*a*b**2+b**3" },
     { expr: "-8/(2*(-2))", expect: "2" },
     { expr: "-2*2**2+8*2-3", expect: "5" },
     { expr: "-2*3**2+8*3-3", expect: "3" },

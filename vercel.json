@@ -1,7 +1,23 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "no-referrer" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Permissions-Policy", "value": "camera=(self), geolocation=(), microphone=(), usb=()" },
+        { "key": "Content-Security-Policy", "value": "base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src-attr 'none'; worker-src 'self'" }
+      ]
+    }
+  ],
   "rewrites": [
+    { "source": "/dai-hoc", "destination": "/dai-hoc/index.html" },
+    { "source": "/en/dai-hoc", "destination": "/en/dai-hoc/index.html" },
+    { "source": "/en/khoa-hoc", "destination": "/en/khoa-hoc/index.html" },
+    { "source": "/en/khoa-hoc/:id", "destination": "/en/khoa-hoc/:id/index.html" },
     { "source": "/nang-cap", "destination": "/index.html" },
     { "source": "/chinh-sach", "destination": "/index.html" },
     { "source": "/tai-lieu", "destination": "/index.html" },
@@ -16,7 +32,8 @@
     { "source": "/xuong-hinh", "destination": "/index.html" },
     { "source": "/luyen", "destination": "/index.html" },
     { "source": "/so-loi", "destination": "/index.html" },
-    { "source": "/gioi-thieu", "destination": "/index.html" },
+    { "source": "/gioi-thieu", "destination": "/gioi-thieu/index.html" },
+    { "source": "/en/gioi-thieu", "destination": "/en/gioi-thieu/index.html" },
     { "source": "/gioi-thieu-ban-be", "destination": "/index.html" },
     { "source": "/nghien-cuu", "destination": "/index.html" },
     { "source": "/soan-tai-lieu", "destination": "/index.html" },

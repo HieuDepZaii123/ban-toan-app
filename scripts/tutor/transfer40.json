@@ -1,0 +1,242 @@
+[
+  {
+    "level": 1,
+    "topic": "Đổi số",
+    "q": "Đổi 1,8 kg sang g",
+    "key": "1800 g"
+  },
+  {
+    "level": 1,
+    "topic": "Đổi lời",
+    "q": "1,8 kg bằng bao nhiêu gam?",
+    "key": "1800 g"
+  },
+  {
+    "level": 1,
+    "topic": "Đổi số",
+    "q": "Tính diện tích hình chữ nhật dài 17 cm, rộng 8 cm.",
+    "key": "136 cm²"
+  },
+  {
+    "level": 1,
+    "topic": "Đổi lời",
+    "q": "Tấm thẻ chữ nhật 17 cm × 8 cm có diện tích bao nhiêu cm²?",
+    "key": "136 cm²"
+  },
+  {
+    "level": 1,
+    "topic": "Đổi số",
+    "q": "Tính trung bình cộng của 4; 6; 14.",
+    "key": "8"
+  },
+  {
+    "level": 1,
+    "topic": "Đổi lời",
+    "q": "Tìm trung bình cộng của 4; 6; 14.",
+    "key": "8"
+  },
+  {
+    "level": 1,
+    "topic": "Đổi số",
+    "q": "Tính 9% của 6300",
+    "key": "567"
+  },
+  {
+    "level": 1,
+    "topic": "Đổi lời",
+    "q": "9% của 6300 bằng mấy?",
+    "key": "567"
+  },
+  {
+    "level": 1,
+    "topic": "Đổi số",
+    "q": "Tính (25 − 4) × 6",
+    "key": "126"
+  },
+  {
+    "level": 1,
+    "topic": "Đổi lời",
+    "q": "Hãy tính (25 − 4) × 6.",
+    "key": "126"
+  },
+  {
+    "level": 2,
+    "topic": "Đổi số",
+    "q": "Tìm trung vị của 19; 4; 10; 5.",
+    "key": "7,5"
+  },
+  {
+    "level": 2,
+    "topic": "Đổi lời",
+    "q": "Tính trung vị của 19; 4; 10; 5.",
+    "key": "7,5"
+  },
+  {
+    "level": 2,
+    "topic": "Đổi số",
+    "q": "Một xe đi với vận tốc 72 km/h trong 25 phút. Tính quãng đường.",
+    "key": "30 km"
+  },
+  {
+    "level": 2,
+    "topic": "Đổi lời",
+    "q": "Đi xe 25 phút với tốc độ 72 km/h thì đi được mấy km?",
+    "key": "30 km"
+  },
+  {
+    "level": 2,
+    "topic": "Đổi số",
+    "q": "Đổi 36 km/h sang m/s",
+    "key": "10 m/s"
+  },
+  {
+    "level": 2,
+    "topic": "Đổi lời",
+    "q": "Đổi 36 km/h ra m/s.",
+    "key": "10 m/s"
+  },
+  {
+    "level": 2,
+    "topic": "Đổi số",
+    "q": "Tính chu vi hình vuông cạnh 23 cm.",
+    "key": "92 cm"
+  },
+  {
+    "level": 2,
+    "topic": "Đổi lời",
+    "q": "Dây quấn một vòng quanh hình vuông cạnh 23 cm dài bao nhiêu cm?",
+    "key": "92 cm"
+  },
+  {
+    "level": 2,
+    "topic": "Đổi số",
+    "q": "Cần đóng 103 quả vào hộp, mỗi hộp chứa tối đa 9 quả. Cần ít nhất bao nhiêu hộp?",
+    "key": "12 hộp"
+  },
+  {
+    "level": 2,
+    "topic": "Đổi lời",
+    "q": "103 quả cam, mỗi hộp đựng 9 quả, cần tối thiểu mấy hộp?",
+    "key": "12 hộp"
+  },
+  {
+    "level": 3,
+    "topic": "Đổi số",
+    "q": "Tính phương sai tổng thể của 1; 5; 9.",
+    "key": "32/3"
+  },
+  {
+    "level": 3,
+    "topic": "Đổi lời",
+    "q": "Tìm phương sai tổng thể của 1; 5; 9.",
+    "key": "32/3"
+  },
+  {
+    "level": 3,
+    "topic": "Đổi số",
+    "q": "Gà và thỏ có tổng cộng 28 con và 76 chân. Có bao nhiêu thỏ?",
+    "key": "10 con"
+  },
+  {
+    "level": 3,
+    "topic": "Đổi lời",
+    "q": "Đếm được 76 chân của 28 con gồm gà và thỏ. Tìm số thỏ.",
+    "key": "10 con"
+  },
+  {
+    "level": 3,
+    "topic": "Đổi số",
+    "q": "Hộp có 8 bi đỏ và 4 bi xanh. Rút ngẫu nhiên 2 bi không hoàn lại. Tính xác suất khác màu.",
+    "key": "16/33"
+  },
+  {
+    "level": 3,
+    "topic": "Đổi lời",
+    "q": "Chọn đều một cặp bi từ 8 bi đỏ, 4 bi xanh. Tính xác suất có đủ hai màu.",
+    "key": "16/33"
+  },
+  {
+    "level": 3,
+    "topic": "Đổi số",
+    "q": "Giá gốc 500000 đồng, giảm liên tiếp 10% và 5%. Tính giá cuối.",
+    "key": "427500 đồng"
+  },
+  {
+    "level": 3,
+    "topic": "Đổi lời",
+    "q": "Một món đồ giá 500000 đồng giảm 10%, sau đó giảm thêm 5%. Còn bao nhiêu đồng?",
+    "key": "427500 đồng"
+  },
+  {
+    "level": 3,
+    "topic": "Đổi số",
+    "q": "Hai vòi riêng rẽ đầy bể sau 10 giờ và 15 giờ. Cùng mở từ bể rỗng, lưu lượng không đổi. Bao lâu đầy bể?",
+    "key": "6 giờ"
+  },
+  {
+    "level": 3,
+    "topic": "Đổi lời",
+    "q": "Hai vòi mỗi giờ cấp lần lượt 1/10 và 1/15 bể. Cùng mở bao lâu đầy bể trống?",
+    "key": "6 giờ"
+  },
+  {
+    "level": 4,
+    "topic": "Đổi số",
+    "q": "Tìm giá trị nhỏ nhất của 2x² − 8x + 19 trên tập số thực.",
+    "key": "11"
+  },
+  {
+    "level": 4,
+    "topic": "Đổi lời",
+    "q": "Tìm giá trị nhỏ nhất của 2x^2-8x+19 trên tập số thực.",
+    "key": "11"
+  },
+  {
+    "level": 4,
+    "topic": "Đổi số",
+    "q": "Tìm số nghiệm nguyên của bất phương trình x² − 4x − 5 < 0.",
+    "key": "5"
+  },
+  {
+    "level": 4,
+    "topic": "Đổi lời",
+    "q": "Tìm số nghiệm nguyên của bất phương trình x^2-4x-5<0.",
+    "key": "5"
+  },
+  {
+    "level": 4,
+    "topic": "Đổi số",
+    "q": "Gói 5 vé giá 11 nghìn đồng, gói 8 vé giá 16 nghìn đồng. Mua ít nhất 21 vé với chi phí nhỏ nhất bao nhiêu nghìn đồng?",
+    "key": "43 nghìn đồng"
+  },
+  {
+    "level": 4,
+    "topic": "Đổi lời",
+    "q": "Muốn mua ít nhất 21 vé, có hai loại gói 5 vé giá 11 nghìn và 8 vé giá 16 nghìn. Tìm chi phí thấp nhất theo nghìn đồng.",
+    "key": "43 nghìn đồng"
+  },
+  {
+    "level": 4,
+    "topic": "Đổi số",
+    "q": "Tìm số nguyên dương nhỏ nhất chia 3 dư 2, chia 4 dư 1 và chia 5 dư 2.",
+    "key": "17"
+  },
+  {
+    "level": 4,
+    "topic": "Đổi lời",
+    "q": "Số dương bé nhất đồng dư 2 modulo 3, 1 modulo 4 và 2 modulo 5 là bao nhiêu?",
+    "key": "17"
+  },
+  {
+    "level": 4,
+    "topic": "Đổi số",
+    "q": "Gieo hai xúc xắc cân đối độc lập. Biết ít nhất một mặt 5, tính xác suất tổng bằng 10.",
+    "key": "1/11"
+  },
+  {
+    "level": 4,
+    "topic": "Đổi lời",
+    "q": "Tung hai xúc xắc công bằng độc lập, ít nhất một con ra 5. Xác suất tổng 10 là bao nhiêu?",
+    "key": "1/11"
+  }
+]

@@ -9,6 +9,7 @@ import { matchesTerms, searchTerms, t } from "../lib/text.ts";
 import { SiteHeader } from "../ui/SiteHeader.tsx";
 import { SiteFooter } from "../ui/SiteFooter.tsx";
 import { useLang } from "../ui/useLang.ts";
+import { RecallList } from "../study/Recall.tsx";
 import { Motion } from "../motion/Motion.tsx";
 import { Room } from "./Room.tsx";
 import { DeskTools, Welcome } from "./Welcome.tsx";
@@ -19,15 +20,17 @@ export function HomeDesk() {
   const { search, go } = useRoute();
   const urlQuery = new URLSearchParams(search).get("q") ?? "";
   const [query, setQuery] = useState(urlQuery);
+  // Back/forward changes ?q=: React's documented "adjust state when a prop changes" pattern.
+  const [syncedUrl, setSyncedUrl] = useState(urlQuery);
+  if (syncedUrl !== urlQuery) {
+    setSyncedUrl(urlQuery);
+    setQuery(urlQuery);
+  }
   const terms = useMemo(() => searchTerms(query), [query]);
 
   useEffect(() => {
     document.title = "Bàn Toán";
   }, []);
-
-  useEffect(() => {
-    setQuery(urlQuery);
-  }, [urlQuery]);
 
   const updateQuery = (value: string) => {
     setQuery(value);
@@ -69,6 +72,7 @@ export function HomeDesk() {
             </section>
           }
         />
+        {!terms.length && <RecallList />}
         <div id="chuyen-de" className="topic-anchor" />
         {visible.length === 0 ? (
           <p className="empty">
@@ -222,10 +226,10 @@ function TopicRow({ id }: { id: string }) {
   const bookmarked = useSlice((data) => Boolean(data.bookmarks[id]));
   if (!topic) return null;
   const ready = topic.status === "ready";
+  const bookmarkLabel = t(lang, "Lưu chuyên đề", "Bookmark topic") + " · " + (lang === "en" ? topic.titleEn : topic.title);
   return (
     <A className={`topic${last ? " is-last" : ""}${ready ? "" : " is-stub"}${bookmarked ? " is-bookmarked" : ""}`} href={`/t/${topic.id}`} data-topic={topic.id}>
       <span className="num">{topic.n}</span>
-      {bookmarked ? (<span className="topic-bookmark" aria-label={t(lang, "Đã lưu", "Bookmarked")}>★</span>) : null}
       <Motion id={topic.id} variant="card" />
       <span className="topic-copy">
         <strong>{lang === "en" ? topic.titleEn : topic.title}</strong>
@@ -236,8 +240,10 @@ function TopicRow({ id }: { id: string }) {
         </small>
       </span>
       <span className="topic-meta">{ready ? `${Math.min(done, topic.questions)}/${topic.questions}` : t(lang, "Đang soạn", "In draft")}</span>
-      <button type="button" className="topic-bookmark-btn" aria-pressed={bookmarked} onClick={(event) => { event.preventDefault(); toggleBookmark(id); }}>
-        {bookmarked ? t(lang, "Bỏ lưu", "Unbookmark") : t(lang, "Lưu", "Bookmark")}
+      <button type="button" className="topic-bookmark-btn" aria-label={bookmarkLabel} title={bookmarked ? t(lang, "Bỏ lưu", "Unbookmark") : bookmarkLabel} aria-pressed={bookmarked} onClick={(event) => { event.preventDefault(); toggleBookmark(id); }}>
+        <svg aria-hidden="true" width="16" height="18" viewBox="0 0 16 18" fill={bookmarked ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
+          <path d="M3 2h10v14l-5-3-5 3z" />
+        </svg>
       </button>
     </A>
   );

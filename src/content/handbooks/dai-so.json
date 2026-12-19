@@ -1,0 +1,679 @@
+{
+  "slug": "dai-so",
+  "title": "Đại số",
+  "titleEn": "Algebra",
+  "summary": "Đa thức, bất đẳng thức, mũ, logarit và dãy số.",
+  "summaryEn": "Polynomials, inequalities, powers, logs and sequences.",
+  "subtitle": "Từ hình vuông đến dãy vô hạn",
+  "overview": "Điều kiện nào cho phép rút gọn? Khi nào dấu bằng thực sự đạt được? Hãy thử thay lại kết quả trong biểu thức ban đầu.",
+  "accent": "0E6960",
+  "topics": [
+    {
+      "id": "quadratic",
+      "label": "Hàm số bậc hai",
+      "labelEn": "Quadratic functions"
+    },
+    {
+      "id": "ineq",
+      "label": "Bất đẳng thức",
+      "labelEn": "Inequalities"
+    },
+    {
+      "id": "exp",
+      "label": "Mũ và logarit",
+      "labelEn": "Exponents and logarithms"
+    },
+    {
+      "id": "sequence",
+      "label": "Dãy số",
+      "labelEn": "Sequences"
+    }
+  ],
+  "pages": [
+    {
+      "topic": "quadratic",
+      "title": "Tách một bình phương",
+      "keywords": "đa thức hằng đẳng thức hiệu bình phương khai triển phân tích nhân tử",
+      "lead": "Một hình vuông cạnh $a+b$ có thêm hai hình chữ nhật. Đó là chỗ hệ số $2$ xuất hiện.",
+      "figure": "square",
+      "entries": [
+        {
+          "title": "Bình phương của tổng và hiệu",
+          "tex": "(a\\pm b)^2=a^2\\pm2ab+b^2",
+          "meaning": "Hạng tử giữa đo phần tương tác giữa hai số. Nó có thể làm kết quả tăng hoặc giảm.",
+          "condition": "$a,b$ thực. Hình ghép diện tích minh họa trường hợp $a,b>0$.",
+          "kind": "proof",
+          "why": "Nhân $(a+b)(a+b)$. Chọn $a$ ở cả hai ngoặc cho $a^2$, chọn $b$ cả hai lần cho $b^2$. Hai cách chọn khác nhau còn lại đều cho $ab$. Thay $b$ bằng $-b$ cho công thức hiệu.",
+          "example": "$98^2=(100-2)^2=10\\,000-400+4=9\\,604$."
+        },
+        {
+          "title": "Hiệu hai bình phương",
+          "tex": "a^2-b^2=(a-b)(a+b)",
+          "meaning": "Một hiệu khó tính có thể trở thành tích với một thừa số rất nhỏ.",
+          "condition": "Mọi $a,b$ thực. Nếu chia hai vế cho $a-b$ phải giữ điều kiện $a\\ne b$.",
+          "kind": "proof",
+          "why": "Phân phối phép nhân cho $a^2+ab-ba-b^2$. Hai tích bằng nhau và mang dấu trái nhau nên triệt tiêu.",
+          "example": "$103^2-97^2=(103-97)(103+97)=6\\cdot200=1\\,200$."
+        }
+      ],
+      "check": {
+        "question": "Rút gọn $P(x)=\\dfrac{x^2-9}{x-3}$. Có thể dùng kết quả để tính $P(3)$ không?",
+        "hint": "Ghi điều kiện của phân thức ban đầu trước khi tách tử.",
+        "solution": "Với $x\\ne3$, tử bằng $(x-3)(x+3)$ nên $P(x)=x+3$. Tại $3$, mẫu ban đầu bằng $0$. Giá trị $6$ thuộc biểu thức kéo dài, còn $P(3)$ không xác định."
+      }
+    },
+    {
+      "topic": "quadratic",
+      "title": "Lập phương và nhân tử",
+      "keywords": "bậc ba nhị thức nghiệm đa thức định lý phần dư",
+      "lead": "Từ hai đến ba thừa số, số cách chọn một chữ $b$ tăng từ hai lên ba.",
+      "entries": [
+        {
+          "title": "Khai triển lập phương",
+          "tex": "(a\\pm b)^3=a^3\\pm3a^2b+3ab^2\\pm b^3",
+          "meaning": "Các hệ số $1,3,3,1$ đếm số cách lấy lần lượt $0,1,2,3$ chữ $b$.",
+          "condition": "$a,b$ thực. Khi khai triển hiệu, chỉ các lũy thừa bậc lẻ của $b$ đổi dấu.",
+          "kind": "proof",
+          "why": "Nhân $a^2+2ab+b^2$ với $a+b$. Gom $a^2b+2a^2b$ rồi $2ab^2+ab^2$. Thay $b$ bằng $-b$ để có trường hợp còn lại.",
+          "example": "$21^3=20^3+3\\cdot20^2+3\\cdot20+1=9\\,261$."
+        },
+        {
+          "title": "Tổng và hiệu hai lập phương",
+          "tex": "a^3\\pm b^3=(a\\pm b)(a^2\\mp ab+b^2)",
+          "meaning": "Dấu của tích $ab$ trong ngoặc thứ hai quyết định việc khử các số hạng giữa.",
+          "condition": "Mọi số thực. Trong công thức dấu trên đi với dấu trên, dấu dưới đi với dấu dưới.",
+          "kind": "proof",
+          "why": "Nhân $(a-b)(a^2+ab+b^2)$. Hai hạng $a^2b$ triệt tiêu, hai hạng $ab^2$ cũng vậy. Thay $b$ bởi $-b$ cho công thức tổng.",
+          "example": "$x^3+8=(x+2)(x^2-2x+4)$. Vì $x^2-2x+4=(x-1)^2+3>0$, nghiệm thực duy nhất là $-2$."
+        }
+      ],
+      "check": {
+        "question": "Tính nhanh $\\dfrac{11^3-1}{11-1}$ rồi giải thích vì sao có thể rút gọn.",
+        "hint": "Dùng công thức hiệu với $b=1$.",
+        "solution": "Mẫu $11-1=10$ khác $0$. Sau khi khử nhân tử chung, giá trị là $11^2+11+1=133$. Kiểm lại $133\\cdot10=1\\,330$."
+      }
+    },
+    {
+      "topic": "quadratic",
+      "title": "Đỉnh và nghiệm của parabol",
+      "keywords": "delta biệt thức công thức nghiệm hoàn thành bình phương quadratic vertex",
+      "lead": "Một phép biến đổi duy nhất cho biết cả điểm quay đầu lẫn số giao điểm với trục hoành.",
+      "figure": "parabola",
+      "entries": [
+        {
+          "title": "Hoàn thành bình phương",
+          "tex": "f(x)=a\\left(x+\\frac{b}{2a}\\right)^2-\\frac{\\Delta}{4a}",
+          "meaning": "Đỉnh có hoành độ $h=-b/(2a)$ và tung độ $k=-\\Delta/(4a)$. Trục đối xứng là $x=h$.",
+          "condition": "$f(x)=ax^2+bx+c$ với hệ số thực, $a\\ne0$, $\\Delta=b^2-4ac$.",
+          "kind": "proof",
+          "why": "Tách $a$ khỏi hai hạng đầu rồi thêm và bớt $b^2/(4a^2)$ trong ngoặc. Phần còn lại là $c-b^2/(4a)$. Hai điểm $h\\pm t$ có cùng tung độ $at^2+k$, nhỏ nhất tại $t=0$ nếu $a>0$, lớn nhất nếu $a<0$.",
+          "example": "$x^2-4x+3=(x-2)^2-1$ có đỉnh $(2,-1)$."
+        },
+        {
+          "title": "Biệt thức và công thức nghiệm",
+          "tex": "x=\\frac{-b\\pm\\sqrt{\\Delta}}{2a}",
+          "meaning": "Dấu của $\\Delta$ cho biết parabol cắt, tiếp xúc hay không gặp trục hoành.",
+          "condition": "Trên $\\mathbb R$, cần $a\\ne0$ và $\\Delta\\ge0$ để dùng căn. Nếu $a=0$, xét phương trình $bx+c=0$ riêng.",
+          "kind": "proof",
+          "why": "Nhân $f(x)=0$ với $4a\\ne0$ và chuyển vế được $(2ax+b)^2=\\Delta$. Vế trái không âm. Khi $\\Delta=0$ có nghiệm kép, khi $\\Delta>0$ lấy đủ hai dấu của căn. Khi $\\Delta<0$ không có nghiệm thực.",
+          "example": "Với $x^2-4x+3=0$, $\\Delta=4$ nên $x=(4\\pm2)/2$, được $1$ và $3$. Cả hai cách $2$ một đơn vị."
+        }
+      ],
+      "check": {
+        "question": "Với $y=-2x^2+8x-8$, tìm đỉnh và số giao điểm với $Ox$.",
+        "hint": "Tách $-2$ rồi nhận dạng bình phương.",
+        "solution": "$y=-2(x-2)^2\\le0$. Đỉnh là $(2,0)$ và đây là giao điểm duy nhất với $Ox$. Phương trình có nghiệm kép $2$ vì $\\Delta=64-64=0$."
+      }
+    },
+    {
+      "topic": "quadratic",
+      "title": "Đọc hai nghiệm qua hệ số",
+      "keywords": "Viète Viete Viet tổng tích nghiệm biểu thức đối xứng tham số",
+      "lead": "Nếu chỉ cần tổng bình phương hai nghiệm, giải riêng từng nghiệm đôi khi là đường vòng.",
+      "entries": [
+        {
+          "title": "Hệ thức Viète",
+          "tex": "S=x_1+x_2=-\\frac ba,\\qquad P=x_1x_2=\\frac ca",
+          "meaning": "Tổng cho vị trí trung điểm hai nghiệm, tích giúp nhận ra hai nghiệm trái dấu.",
+          "condition": "$a\\ne0$. Với nghiệm thực của $ax^2+bx+c=0$, cần $\\Delta\\ge0$. Nghiệm kép được tính hai lần.",
+          "kind": "proof",
+          "why": "Vì $a(x-x_1)(x-x_2)=ax^2-a(x_1+x_2)x+ax_1x_2$, so hệ số với tam thức ban đầu cho $-aS=b$ và $aP=c$. Ngược lại hai số có tổng $S$ và tích $P$ là nghiệm của $x^2-Sx+P=0$.",
+          "example": "$2x^2-7x+3=0$ có $\\Delta=25$, $S=7/2$, $P=3/2$. Hai nghiệm $3$ và $1/2$ khớp cả hai điều kiện."
+        },
+        {
+          "title": "Tổng bình phương và khoảng cách",
+          "tex": "x_1^2+x_2^2=S^2-2P,\\qquad |x_1-x_2|=\\sqrt{S^2-4P}",
+          "meaning": "Hai nghiệm có thể có tổng cố định nhưng cách nhau ngày càng xa khi tích giảm.",
+          "condition": "$x_1,x_2$ thực. Khi suy ra nghiệm từ $S,P$, cần $S^2\\ge4P$.",
+          "kind": "proof",
+          "why": "Khai triển $S^2$ và bớt $2x_1x_2$ cho đẳng thức đầu. Bớt thêm $2x_1x_2$ cho $(x_1-x_2)^2$. Căn bậc hai chính cho khoảng cách không âm.",
+          "example": "Với $S=7/2$, $P=3/2$, tổng bình phương là $49/4-3=37/4$ và khoảng cách là $5/2$."
+        }
+      ],
+      "check": {
+        "question": "Tìm $m$ để phương trình $x^2-6x+m=0$ có hai nghiệm thực cách nhau $4$.",
+        "hint": "Viết bình phương khoảng cách theo $m$.",
+        "solution": "$36-4m=16$ cho $m=5$. Khi đó $\\Delta=16>0$. Thay $1$ và $5$ vào phương trình đều được $0$, khoảng cách đúng bằng $4$."
+      }
+    },
+    {
+      "topic": "quadratic",
+      "title": "Xét dấu và tìm cực trị trên đoạn",
+      "keywords": "tam thức bất phương trình hàng rào tối ưu cực đại cực tiểu",
+      "lead": "Một biểu thức có thể luôn âm trong miền bài toán dù parabol của nó có phần nằm trên trục hoành.",
+      "entries": [
+        {
+          "title": "Dấu tam thức bậc hai",
+          "tex": "f(x)=a(x-x_1)(x-x_2)",
+          "meaning": "Giữa hai nghiệm phân biệt, $f$ trái dấu với $a$. Bên ngoài, $f$ cùng dấu với $a$.",
+          "condition": "$a\\ne0$, $x_1<x_2$ là hai nghiệm thực. Ở nghiệm thì $f=0$.",
+          "kind": "proof",
+          "why": "Xét dấu từng thừa số. Giữa hai nghiệm có đúng một thừa số âm. Ngoài khoảng đó cả hai cùng dấu. Khi nghiệm kép, chỉ có một điểm bằng $0$. Khi $\\Delta<0$, từ $4af(x)=(2ax+b)^2-\\Delta>0$ suy ra $f$ luôn cùng dấu với $a$.",
+          "example": "$-x^2+5x-6\\ge0$ tương đương $-(x-2)(x-3)\\ge0$, nên $x\\in[2,3]$."
+        },
+        {
+          "title": "Cực trị với điều kiện biên",
+          "tex": "f(x)=a(x-h)^2+k,\\qquad x\\in[L,U]",
+          "meaning": "Trên đoạn đóng, chỉ cần so sánh hai đầu mút và đỉnh nếu đỉnh nằm trong đoạn.",
+          "condition": "$a\\ne0$, $L\\le U$. Với khoảng mở, một cận có thể không đạt được.",
+          "kind": "proof",
+          "why": "Giá trị $(x-h)^2$ nhỏ nhất tại điểm gần $h$ nhất và lớn nhất tại đầu mút xa $h$ nhất. Nhân với $a<0$ đảo chiều so sánh. Danh sách ứng viên không thay đổi.",
+          "example": "Dùng $40$ m rào ba cạnh sát tường. Với chiều rộng $x$ và chiều dài $40-2x$, diện tích là $200-2(x-10)^2$ m². Trên $0<x<20$, tối đa $200$ m² khi rộng $10$ m."
+        }
+      ],
+      "check": {
+        "question": "Vẫn với $40$ m rào, nếu chiều rộng chỉ được từ $4$ đến $8$ m thì diện tích lớn nhất bằng bao nhiêu?",
+        "hint": "Xét khoảng cách từ $10$ đến đoạn $[4,8]$.",
+        "solution": "Điểm gần $10$ nhất là $8$. Khi đó chiều dài bằng $24$ m, diện tích $8\\cdot24=192$ m². Đầu kia chỉ cho $4\\cdot32=128$ m²."
+      }
+    },
+    {
+      "topic": "ineq",
+      "title": "Đổi dấu và khoảng cách",
+      "keywords": "bất phương trình trị tuyệt đối bất đẳng thức tam giác giá trị tuyệt đối",
+      "lead": "Nhân cả hai vế với một số có thể đảo thứ tự. Chính dấu của hiệu hai vế quyết định điều này.",
+      "entries": [
+        {
+          "title": "Nhân bất đẳng thức",
+          "tex": "a\\le b,\\ c<0\\quad\\Longrightarrow\\quad ac\\ge bc",
+          "meaning": "Nhân với số âm phản chiếu trục số qua gốc rồi thay đổi tỉ lệ.",
+          "condition": "Với số thực $c>0$ giữ chiều. Với $c=0$ hai tích cùng bằng $0$ và ta mất thông tin.",
+          "kind": "proof",
+          "why": "Vì $b-a\\ge0$, nhân với $-c>0$ cho $(-c)(b-a)\\ge0$. Thu gọn được $ac-bc\\ge0$. Khi chia, xét dấu nghịch đảo và loại mẫu bằng $0$.",
+          "example": "$-3x+4<10$ cho $-3x<6$, suy ra $x>-2$. Thử $x=0$ được $4<10$."
+        },
+        {
+          "title": "Bất đẳng thức tam giác trên trục số",
+          "tex": "|u+v|\\le |u|+|v|",
+          "meaning": "Độ dài đường đi qua một điểm trung gian luôn đủ để nối hai đầu.",
+          "condition": "$u,v$ thực. Dấu bằng xảy ra đúng khi $uv\\ge0$, gồm cả trường hợp một số bằng $0$.",
+          "kind": "proof",
+          "why": "Hai vế không âm. Lấy bình phương vế phải trừ bình phương vế trái được $2(|uv|-uv)\\ge0$. Hiệu này bằng $0$ đúng khi $uv=|uv|$.",
+          "example": "Từ $1$ đi thêm $5$ rồi lùi $3$ đến $3$. Độ dời có độ lớn $|5-3|=2$, tổng quãng đường bằng $8$."
+        }
+      ],
+      "check": {
+        "question": "Giải $|2-3x|\\le4$ trên $\\mathbb R$.",
+        "hint": "Khoảng cách đến $0$ không quá $4$ nghĩa là nằm giữa $-4$ và $4$.",
+        "solution": "$-4\\le2-3x\\le4$ cho $-6\\le-3x\\le2$. Chia cho $-3$ và sắp lại được $-2/3\\le x\\le2$. Hai đầu mút đều cho giá trị tuyệt đối bằng $4$."
+      }
+    },
+    {
+      "topic": "ineq",
+      "title": "Khi nào hai số cân bằng?",
+      "keywords": "AM GM Cauchy trung bình cộng trung bình nhân cực trị đẳng thức",
+      "lead": "Cùng một chu vi, tại sao hình chữ nhật càng gần hình vuông lại càng có diện tích lớn?",
+      "figure": "amgm",
+      "entries": [
+        {
+          "title": "Trung bình cộng và trung bình nhân",
+          "tex": "\\frac{a+b}{2}\\ge\\sqrt{ab}",
+          "meaning": "Khoảng cách giữa hai trung bình đo mức chênh lệch của hai số.",
+          "condition": "$a,b\\ge0$. Đẳng thức khi và chỉ khi $a=b$.",
+          "kind": "proof",
+          "why": "Hiệu hai vế bằng $\\tfrac12(\\sqrt a-\\sqrt b)^2$. Bình phương này không âm và chỉ bằng $0$ nếu hai căn bằng nhau.",
+          "example": "Với $4,9$, trung bình cộng bằng $6{,}5$, trung bình nhân bằng $6$. Chênh lệch bằng $(3-2)^2/2=0{,}5$."
+        },
+        {
+          "title": "Tích lớn nhất khi biết tổng",
+          "tex": "ab\\le\\frac{S^2}{4},\\qquad a+b=S",
+          "meaning": "Khi chuyển một phần tổng từ số lớn sang số bé để hai số bằng nhau, tích đạt mức cao nhất.",
+          "condition": "$a,b\\ge0$, $S$ cố định. Phải kiểm tra $a=b=S/2$ có thỏa ràng buộc khác hay không.",
+          "kind": "proof",
+          "why": "Từ $(a+b)^2-4ab=(a-b)^2$ suy ra $ab=S^2/4-(a-b)^2/4$. Nếu hai số không bằng nhau, phần mất đi đúng bằng một phần tư bình phương hiệu.",
+          "example": "Hình chữ nhật chu vi $28$ cm có $a+b=14$ cm. Diện tích tối đa $49$ cm² khi hai cạnh cùng dài $7$ cm."
+        }
+      ],
+      "check": {
+        "question": "Tìm giá trị nhỏ nhất của $x+16/x$ với $x>0$. Nếu thêm $x\\ge8$ thì sao?",
+        "hint": "Tích hai số hạng là $16$. Ở miền hẹp hơn, thử trừ đi giá trị tại $8$.",
+        "solution": "Trung bình cộng cho $x+16/x\\ge8$, đạt ở $x=4$. Với $x\\ge8$, ta có $x+16/x-10=(x-8)(x-2)/x\\ge0$. Mức nhỏ nhất mới là $10$ tại $x=8$."
+      }
+    },
+    {
+      "topic": "ineq",
+      "title": "Chặn một tổng các tích",
+      "keywords": "Cauchy Schwarz Bunyakovsky Bunhiacopxki Titu Engel phân thức",
+      "lead": "Khi nào một biểu thức có thể đạt đúng cận trên vừa tìm được? Hãy giữ lại bình phương đã bỏ qua trong phép chứng minh.",
+      "entries": [
+        {
+          "title": "Cauchy–Schwarz trong hai chiều",
+          "tex": "(ax+by)^2\\le(a^2+b^2)(x^2+y^2)",
+          "meaning": "Khi độ dài hai vectơ cố định, độ lớn tích vô hướng đạt tối đa khi chúng cùng phương.",
+          "condition": "$a,b,x,y$ thực. Điều kiện đẳng thức $ay=bx$ vẫn đúng nếu một vectơ bằng $0$.",
+          "kind": "proof",
+          "why": "Khai triển hiệu vế phải trừ vế trái. Hai hạng $a^2x^2,b^2y^2$ mất đi, phần dư $a^2y^2-2abxy+b^2x^2=(ay-bx)^2\\ge0$.",
+          "example": "Với $x^2+y^2=1$, $3x+4y\\le5$. Tại $(3/5,4/5)$ tổng bằng $5$, nên cận trên đạt được."
+        },
+        {
+          "title": "Dạng phân thức của Cauchy–Schwarz",
+          "tex": "\\frac{x^2}{a}+\\frac{y^2}{b}\\ge\\frac{(x+y)^2}{a+b}",
+          "meaning": "Gộp hai mẫu dương giúp chặn dưới tổng các tỉ số có tử là bình phương.",
+          "condition": "$a,b>0$, $x,y$ thực. Đẳng thức đúng khi $x/a=y/b$.",
+          "kind": "proof",
+          "why": "Áp dụng bất đẳng thức trên cho $(x/\\sqrt a,y/\\sqrt b)$ và $(\\sqrt a,\\sqrt b)$. Tích vô hướng là $x+y$. Chia hai vế cho $a+b>0$. Điều kiện đẳng thức rút về $bx=ay$.",
+          "example": "Với $a=2,b=3,x=4,y=6$, hai vế cùng bằng $20$ vì hai tỉ số đều bằng $2$."
+        }
+      ],
+      "check": {
+        "question": "Biết $x+y=12$. Tìm giá trị nhỏ nhất của $x^2/2+y^2/4$.",
+        "hint": "Mẫu gộp bằng $6$. Tìm cặp số cùng đạt dấu bằng và có đúng tổng.",
+        "solution": "Cận dưới là $12^2/(2+4)=24$. Điều kiện $x/2=y/4$ cho $y=2x$. Kết hợp tổng được $x=4,y=8$ và $16/2+64/4=24$."
+      }
+    },
+    {
+      "topic": "ineq",
+      "title": "Chọn đúng trung bình",
+      "keywords": "trung bình điều hòa toàn phương RMS hiệu suất vận tốc",
+      "lead": "Tốc độ trung bình thay đổi tùy việc cố định quãng đường hay thời gian của từng chặng.",
+      "entries": [
+        {
+          "title": "Trung bình điều hòa",
+          "tex": "H=\\frac{2}{1/a+1/b}=\\frac{2ab}{a+b}",
+          "meaning": "Hai chặng đường dài bằng nhau khiến tốc độ chậm chiếm nhiều thời gian hơn.",
+          "condition": "Hai vận tốc có độ lớn $a,b>0$ cùng đơn vị, mỗi chặng dài $d>0$, không kể thời gian nghỉ.",
+          "kind": "argument",
+          "why": "Tổng thời gian là $d/a+d/b$. Chia tổng quãng đường $2d$ cho thời gian này thu được $H$. Nếu thời gian hai chặng bằng nhau thì cùng lập luận cho $(a+b)/2$.",
+          "example": "Đi và về cùng tuyến với $30$ và $60$ km/h cho $H=40$ km/h. Nếu đi mỗi tốc độ đúng một giờ thì trung bình là $45$ km/h."
+        },
+        {
+          "title": "Chuỗi bốn trung bình",
+          "tex": "H\\le\\sqrt{ab}\\le\\frac{a+b}{2}\\le\\sqrt{\\frac{a^2+b^2}{2}}",
+          "meaning": "Trung bình toàn phương ở cuối nhạy hơn với giá trị lớn vì bình phương trước khi cộng.",
+          "condition": "$a,b>0$. Tất cả bằng nhau đúng khi $a=b$.",
+          "kind": "proof",
+          "why": "Đặt $A=(a+b)/2$, $G=\\sqrt{ab}$. Ta có $A\\ge G>0$ và $H=G^2/A\\le G$. Bình phương trung bình toàn phương trừ $A^2$ bằng $(a-b)^2/4\\ge0$.",
+          "example": "Với $a=1,b=4$, bốn số lần lượt là $8/5,2,5/2,\\sqrt{17/2}$."
+        }
+      ],
+      "check": {
+        "question": "Xe đi $12$ km đầu ở $24$ km/h và $12$ km sau ở $48$ km/h. Nếu nghỉ thêm $15$ phút, tốc độ trung bình toàn chuyến là bao nhiêu?",
+        "hint": "Đổi thời gian nghỉ sang giờ rồi cộng với cả hai thời gian di chuyển.",
+        "solution": "Thời gian chạy là $12/24+12/48=3/4$ giờ. Cộng $1/4$ giờ nghỉ được $1$ giờ. Tổng đường $24$ km nên trung bình toàn chuyến là $24$ km/h. Nếu chỉ tính lúc chạy thì được $32$ km/h."
+      }
+    },
+    {
+      "topic": "exp",
+      "title": "Căn bậc hai và dấu",
+      "keywords": "căn thức căn chính tích thương khai căn giá trị tuyệt đối",
+      "lead": "Căn bậc hai chính luôn chọn giá trị không âm. Quy ước này quyết định dấu của kết quả sau khi rút gọn.",
+      "entries": [
+        {
+          "title": "Căn của một bình phương",
+          "tex": "\\sqrt{x^2}=|x|",
+          "meaning": "Bình phương làm mất dấu của số ban đầu. Lấy căn trả về khoảng cách từ số ấy đến $0$.",
+          "condition": "$x\\in\\mathbb R$. Viết kết quả là $x$ chỉ khi $x\\ge0$.",
+          "kind": "definition",
+          "why": "Theo định nghĩa, $\\sqrt{x^2}$ là số không âm duy nhất có bình phương bằng $x^2$. Số $|x|$ thỏa cả hai điều kiện.",
+          "example": "Khi $x=1$, $\\sqrt{(x-4)^2}=|1-4|=3$. Trên toàn miền $x<4$, kết quả bằng $4-x$."
+        },
+        {
+          "title": "Căn của tích và thương",
+          "tex": "\\sqrt{ab}=\\sqrt a\\sqrt b,\\qquad \\sqrt{\\frac ab}=\\frac{\\sqrt a}{\\sqrt b}",
+          "meaning": "Đưa một thừa số chính phương ra ngoài căn giúp nhìn thấy các căn đồng dạng.",
+          "condition": "Với tích, cần $a,b\\ge0$. Với thương, cần $a\\ge0,b>0$.",
+          "kind": "proof",
+          "why": "Hai vế phải đều không âm. Bình phương chúng cho lần lượt $ab$ và $a/b$. Tính duy nhất của căn chính cho hai đẳng thức. Lập luận này không áp dụng cho tổng vì xuất hiện tích chéo.",
+          "example": "$\\sqrt{50}=\\sqrt{25\\cdot2}=5\\sqrt2$ và $\\sqrt{18/25}=3\\sqrt2/5$. Trong khi đó $\\sqrt{9+16}=5\\ne3+4$."
+        }
+      ],
+      "check": {
+        "question": "Giải $\\sqrt{(2x-1)^2}=5$ trên tập số thực.",
+        "hint": "Viết căn bằng trị tuyệt đối rồi xét cả hai dấu.",
+        "solution": "$|2x-1|=5$ nên $2x-1=5$ hoặc $2x-1=-5$. Hai nghiệm là $3$ và $-2$. Cả hai đều đưa biểu thức dưới căn về $25$."
+      }
+    },
+    {
+      "topic": "exp",
+      "title": "Liên hợp và nghiệm ngoại lai",
+      "keywords": "trục căn thức khử căn bình phương phương trình vô tỉ",
+      "lead": "Cùng khử căn, phép nhân với $1$ bảo toàn giá trị còn phép bình phương cần kiểm tra dấu.",
+      "entries": [
+        {
+          "title": "Trục căn thức ở mẫu",
+          "tex": "\\frac1{\\sqrt a-\\sqrt b}=\\frac{\\sqrt a+\\sqrt b}{a-b}",
+          "meaning": "Liên hợp biến một hiệu có căn thành hiệu hai số ban đầu.",
+          "condition": "$a,b\\ge0$ và $a\\ne b$. Khi đó $\\sqrt a+\\sqrt b>0$.",
+          "kind": "proof",
+          "why": "Nhân cả tử và mẫu với $\\sqrt a+\\sqrt b$. Mẫu trở thành $(\\sqrt a)^2-(\\sqrt b)^2=a-b$. Giá trị không đổi vì ta đã nhân với $1$.",
+          "example": "$\\dfrac1{\\sqrt2-\\sqrt3}=-(\\sqrt2+\\sqrt3)$. Dấu âm phù hợp với mẫu ban đầu âm."
+        },
+        {
+          "title": "Bình phương có điều kiện",
+          "tex": "\\sqrt{u}=v\\quad\\Longleftrightarrow\\quad v\\ge0,\\ u=v^2",
+          "meaning": "Điều kiện trên vế phải loại đúng các nghiệm sinh thêm do bình phương.",
+          "condition": "$u,v$ là các biểu thức thực xác định. Điều kiện $u=v^2$ tự bảo đảm $u\\ge0$.",
+          "kind": "proof",
+          "why": "Chiều thuận lấy dấu của căn và bình phương. Chiều ngược có $\\sqrt u=\\sqrt{v^2}=|v|=v$ nhờ $v\\ge0$.",
+          "example": "$\\sqrt{x+2}=x$ cho $x\\ge0$ và $(x-2)(x+1)=0$. Chỉ $x=2$ thỏa vì $\\sqrt4=2$. Thay $-1$ cho $1\\ne-1$."
+        }
+      ],
+      "check": {
+        "question": "Giải $\\sqrt{2x+3}=x$ và kiểm tra từng nghiệm sau khi bình phương.",
+        "hint": "Viết $x\\ge0$ trước khi giải phương trình bậc hai.",
+        "solution": "$x^2-2x-3=(x-3)(x+1)=0$ cho $3$ hoặc $-1$. Thay $3$ được $\\sqrt9=3$. Thay $-1$ được $\\sqrt1=1\\ne-1$. Vậy chỉ nhận $3$."
+      }
+    },
+    {
+      "topic": "exp",
+      "title": "Từ căn bậc n đến số mũ thực",
+      "keywords": "lũy thừa mũ hữu tỉ số mũ âm mũ không cơ số",
+      "lead": "Dấu của cơ số và tính chẵn lẻ của chỉ số căn cần được xét trước khi gộp các lũy thừa.",
+      "entries": [
+        {
+          "title": "Số mũ hữu tỉ",
+          "tex": "a^{m/n}=\\sqrt[n]{a^m},\\qquad a^{-r}=\\frac1{a^r}",
+          "meaning": "Mũ $1/n$ đảo thao tác nâng lên lũy thừa $n$ trên các số dương.",
+          "condition": "$a>0$, $m\\in\\mathbb Z$, $n$ nguyên dương, $r$ thực. Riêng căn bậc lẻ của số âm vẫn có nghĩa trong $\\mathbb R$.",
+          "kind": "definition",
+          "why": "Chọn số dương duy nhất $u$ thỏa $u^n=a^m$. Nếu nhân cả tử và mẫu số mũ với số nguyên $k>0$ thì $u^{nk}=a^{mk}$ nên giá trị không đổi. Quy ước mũ âm giữ $a^ra^{-r}=a^0=1$.",
+          "example": "$8^{2/3}=(\\sqrt[3]8)^2=4$, còn $8^{-2/3}=1/4$. Phép lấy căn riêng $\\sqrt[3]{-8}=-2$ cũng hợp lệ."
+        },
+        {
+          "title": "Nhân và lồng lũy thừa",
+          "tex": "a^r a^s=a^{r+s},\\qquad (a^r)^s=a^{rs}",
+          "meaning": "Nhân hai lũy thừa cùng cơ số cộng số mũ. Nâng cả lũy thừa lên lũy thừa mới nhân các số mũ.",
+          "condition": "$a>0$, $r,s\\in\\mathbb R$. Tránh áp dụng tùy ý cho cơ số âm.",
+          "kind": "proof",
+          "why": "Với số mũ hữu tỉ, quy đồng mẫu rồi nâng hai vế lên cùng lũy thừa nguyên dương để kiểm tra. Với số mũ thực, dùng $a^t=e^{t\\ln a}$ và quy tắc cộng của hàm mũ. Khi đó $\\ln(a^r)=r\\ln a$ cho công thức thứ hai.",
+          "example": "$9^{1/2}9^{-3/2}=9^{-1}=1/9$. Trong khi đó $(9^{1/2})^{-3/2}=9^{-3/4}$."
+        }
+      ],
+      "check": {
+        "question": "Rút gọn $\\sqrt[4]{x^4}$ và $\\sqrt[3]{x^3}$ khi $x=-5$. Vì sao hai kết quả khác nhau?",
+        "hint": "Xét căn bậc chẵn chính và tính một-một của hàm lập phương.",
+        "solution": "Căn bậc bốn chính của $625$ là $5=|x|$. Vì $(-5)^3=-125$ nên căn bậc ba của $-125$ là $-5=x$. Căn bậc lẻ giữ được dấu."
+      }
+    },
+    {
+      "topic": "exp",
+      "title": "Vì sao logarit biến tích thành tổng?",
+      "keywords": "logarit cơ số đổi cơ số log ln logarithm",
+      "lead": "Logarit trả lời câu hỏi cần dùng số mũ nào. Quy tắc của logarit vì thế đi theo quy tắc của lũy thừa.",
+      "entries": [
+        {
+          "title": "Tích, thương và lũy thừa",
+          "tex": "\\log_a(xy)=\\log_a x+\\log_a y,\\quad \\log_a(x^r)=r\\log_a x",
+          "meaning": "Logarit biến việc nhân nhiều hệ số tăng trưởng thành cộng các mức tăng theo thang logarit.",
+          "condition": "$a>0$, $a\\ne1$, $x,y>0$, $r\\in\\mathbb R$.",
+          "kind": "proof",
+          "why": "Đặt $x=a^u,y=a^v$. Khi đó $xy=a^{u+v}$ và $x^r=a^{ur}$. Lấy $\\log_a$ cho hai công thức. Tương tự $x/y=a^{u-v}$ cho quy tắc hiệu.",
+          "example": "$\\log_2(8/4)=3-2=1$. Nhưng $\\log_2(8+4)=\\log_2 12\\ne3+2$."
+        },
+        {
+          "title": "Đổi cơ số",
+          "tex": "\\log_a x=\\frac{\\log_c x}{\\log_c a}",
+          "meaning": "Đổi cơ số là đổi đơn vị trên cùng một thang đo.",
+          "condition": "$x>0$, $a,c>0$, $a,c\\ne1$. Mẫu khác $0$ vì $a\\ne1$.",
+          "kind": "proof",
+          "why": "Đặt $t=\\log_a x$ nên $a^t=x$. Lấy $\\log_c$ hai vế được $t\\log_c a=\\log_c x$. Chia cho $\\log_c a$.",
+          "example": "$\\log_4 8=\\log_2 8/\\log_2 4=3/2$. Thử lại $4^{3/2}=8$."
+        }
+      ],
+      "check": {
+        "question": "Tính $\\log_3 5\\cdot\\log_5 9$ không dùng số gần đúng.",
+        "hint": "Đưa cả hai thừa số về cơ số $3$.",
+        "solution": "$\\log_5 9=\\log_3 9/\\log_3 5$. Vì $\\log_3 5\\ne0$, tích bằng $\\log_3 9=2$."
+      }
+    },
+    {
+      "topic": "exp",
+      "title": "Phương trình và bất phương trình mũ",
+      "keywords": "đơn điệu hàm ngược logarit cơ số nhỏ hơn một đổi chiều",
+      "lead": "Đưa hai vế về cùng cơ số giúp so sánh số mũ. Cơ số cho biết phải đọc thứ tự theo chiều nào.",
+      "figure": "exponential",
+      "entries": [
+        {
+          "title": "Thứ tự của lũy thừa",
+          "tex": "a^u<a^v\\iff\\begin{cases}u<v & (a>1)\\\\u>v &(0<a<1)\\end{cases}",
+          "meaning": "Hệ số tăng lớn hơn $1$ làm giá trị tăng theo thời gian, hệ số giữa $0$ và $1$ làm giá trị giảm.",
+          "condition": "$u,v$ thực. Với $a=1$ mọi lũy thừa đều bằng $1$.",
+          "kind": "proof",
+          "why": "Xét tỉ số $a^v/a^u=e^{(v-u)\\ln a}$. Tỉ số này lớn hơn $1$ đúng khi $(v-u)\\ln a>0$. Dấu của $\\ln a$ đổi khi $a$ qua $1$.",
+          "example": "$(1/2)^{2x-1}<1/8=(1/2)^3$ cho $2x-1>3$, tức $x>2$."
+        },
+        {
+          "title": "Khử logarit đúng miền",
+          "tex": "\\log_a u=\\log_a v\\iff u=v>0",
+          "meaning": "Mỗi giá trị logarit ứng với đúng một đối số dương. Với bất đẳng thức, hàm ngược giữ tính tăng hoặc giảm của hàm mũ.",
+          "condition": "$a>0,a\\ne1$. Với tổng nhiều logarit, từng đối số ban đầu phải dương.",
+          "kind": "proof",
+          "why": "Đặt hai logarit cùng bằng $t$. Từ định nghĩa, $u=a^t=v>0$. Ngược lại cùng một đối số dương cho cùng giá trị. Với $0<a<1$, hàm mũ giảm nên logarit cũng đảo thứ tự.",
+          "example": "$\\log_2(x-1)+\\log_2(x+1)=3$ cần $x>1$. Tích hai đối số bằng $8$ cho $x^2=9$. Chỉ nhận $x=3$, vì $\\log_2 2+\\log_2 4=3$."
+        }
+      ],
+      "check": {
+        "question": "Giải $\\log_{1/3}(x-2)\\ge-1$.",
+        "hint": "Xét $x-2>0$ rồi so với $(1/3)^{-1}$.",
+        "solution": "Cơ số nhỏ hơn $1$ nên $0<x-2\\le3$. Suy ra $2<x\\le5$. Ở $5$ ta được $\\log_{1/3}3=-1$, còn $2$ bị loại."
+      }
+    },
+    {
+      "topic": "exp",
+      "title": "Tăng gấp đôi và giảm còn một nửa",
+      "keywords": "chu kỳ bán rã lãi kép tăng trưởng phân rã thời gian",
+      "lead": "Cùng một tỉ lệ thay đổi qua mỗi kỳ dẫn đến cùng một phép nhân, dù lượng ban đầu khác nhau.",
+      "entries": [
+        {
+          "title": "Thời gian đạt một ngưỡng",
+          "tex": "A_n=A_0q^n,\\qquad n_*=\\frac{\\ln(B/A_0)}{\\ln q}",
+          "meaning": "Mốc $n_*$ là thời gian thực tại đó mô hình mũ đạt $B$. Với số kỳ nguyên, cần xét kỳ đầu tiên đạt hoặc vượt mốc theo đúng hướng.",
+          "condition": "$A_0,B>0$, hệ số $q>0$, $q\\ne1$ cố định. Mốc tương lai đòi hỏi $n_*\\ge0$.",
+          "kind": "model",
+          "why": "Từ $A_{n+1}=qA_n$ lặp $n$ lần được $A_n=A_0q^n$. Mở rộng sang thời gian thực bằng hàm mũ, giải $q^{n_*}=B/A_0$ bằng logarit.",
+          "example": "Một chỉ số tăng $10\\%$ mỗi kỳ. Mốc gấp đôi là $\\ln2/\\ln(1{,}1)\\approx7{,}27$ kỳ. Vì $1{,}1^7<2<1{,}1^8$, kỳ nguyên đầu tiên là kỳ $8$."
+        },
+        {
+          "title": "Chu kỳ bán rã",
+          "tex": "A(t)=A_0e^{-kt},\\qquad T=\\frac{\\ln2}{k}",
+          "meaning": "Sau mỗi khoảng $T$, lượng còn lại giảm một nửa so với lúc bắt đầu khoảng đó.",
+          "condition": "$A_0>0$, $k>0$ cố định, $t\\ge0$. Đơn vị của $k$ là nghịch đảo đơn vị thời gian.",
+          "kind": "proof",
+          "why": "Tỉ số $A(t+T)/A(t)=e^{-kT}$ không phụ thuộc $t$. Đặt tỉ số bằng $1/2$, lấy $\\ln$ cho $-kT=-\\ln2$.",
+          "example": "Một tín hiệu có biên độ ban đầu $80$ đơn vị và cứ $3$ giây giảm một nửa. Sau $9$ giây biên độ là $80/2^3=10$ đơn vị."
+        }
+      ],
+      "check": {
+        "question": "Một đại lượng còn $81\\%$ sau hai kỳ, hệ số mỗi kỳ cố định và dương. Sau bốn kỳ còn bao nhiêu phần trăm?",
+        "hint": "Từ hai kỳ suy ra $q^2$ rồi tính $q^4$.",
+        "solution": "$q=\\sqrt{0{,}81}=0{,}9$. Sau bốn kỳ hệ số là $0{,}9^4=0{,}6561$, tức còn $65{,}61\\%$ lượng ban đầu."
+      }
+    },
+    {
+      "topic": "sequence",
+      "title": "Cấp số cộng và phép ghép cặp",
+      "keywords": "dãy số công sai arithmetic progression số hạng tổng",
+      "lead": "Dãy ghế sau nhiều hơn dãy trước hai chỗ. Để tính tổng số ghế, hãy ghép hàng đầu với hàng cuối.",
+      "figure": "stairs",
+      "entries": [
+        {
+          "title": "Số hạng thứ n của cấp số cộng",
+          "tex": "u_n=u_1+(n-1)d",
+          "meaning": "Công sai $d$ là mức thay đổi tuyệt đối giữa hai số hạng kề nhau.",
+          "condition": "$n$ nguyên dương, đánh số từ $1$, $u_{k+1}-u_k=d$ cố định.",
+          "kind": "proof",
+          "why": "Cộng $n-1$ đẳng thức $u_{k+1}-u_k=d$ từ $k=1$ đến $n-1$. Các số hạng giữa triệt tiêu, còn $u_n-u_1=(n-1)d$. Với $n=1$ không có bước tăng.",
+          "example": "Hàng đầu $12$ ghế, mỗi hàng sau thêm $2$ ghế. Hàng thứ $10$ có $12+9\\cdot2=30$ ghế."
+        },
+        {
+          "title": "Tổng cấp số cộng",
+          "tex": "S_n=\\frac{n(u_1+u_n)}2",
+          "meaning": "Trung bình của dãy bằng trung bình của hai đầu, kể cả khi số hàng lẻ.",
+          "condition": "$n\\ge1$ nguyên, $S_n=u_1+\\cdots+u_n$ và các số hạng tạo cấp số cộng.",
+          "kind": "proof",
+          "why": "Viết $S_n$ theo chiều xuôi rồi chiều ngược. Cộng theo cột, mỗi cột có $u_k+u_{n+1-k}=2u_1+(n-1)d=u_1+u_n$. Có $n$ cột và tổng là $2S_n$.",
+          "example": "Mười hàng ghế trên có tổng $10(12+30)/2=210$ ghế."
+        }
+      ],
+      "check": {
+        "question": "Một dãy có $u_4=17,u_9=37$, công sai cố định. Tính $S_{10}$.",
+        "hint": "Từ vị trí thứ $4$ đến thứ $9$ có năm lần cộng.",
+        "solution": "$d=(37-17)/5=4$, nên $u_1=17-3\\cdot4=5$, $u_{10}=41$. Do đó $S_{10}=10(5+41)/2=230$."
+      }
+    },
+    {
+      "topic": "sequence",
+      "title": "Cấp số nhân và phép dịch tổng",
+      "keywords": "dãy số công bội geometric progression số hạng tổng hữu hạn",
+      "lead": "Khi mỗi hàng gấp đôi hàng trước, nhân tổng với hai khiến gần như mọi số hạng trùng nhau.",
+      "entries": [
+        {
+          "title": "Số hạng thứ n của cấp số nhân",
+          "tex": "u_n=u_1q^{n-1}\\quad(n\\ge2)",
+          "meaning": "Công bội $q$ cho biết mỗi bước nhân với số nào. $q<0$ có thể làm dãy đổi dấu luân phiên.",
+          "condition": "$n$ nguyên dương, $u_{k+1}=qu_k$. Số hạng đầu là $u_1$. Không cần chia cho một số hạng có thể bằng $0$.",
+          "kind": "proof",
+          "why": "Từ $u_2=u_1q$, nếu $u_k=u_1q^{k-1}$ thì $u_{k+1}=qu_k=u_1q^k$. Quy nạp cho mọi $n\\ge2$, kể cả $q=0$.",
+          "example": "$3,-6,12,-24,\\ldots$ có $q=-2$. Số thứ năm là $3(-2)^4=48$."
+        },
+        {
+          "title": "Tổng cấp số nhân hữu hạn",
+          "tex": "S_n=u_1\\frac{1-q^n}{1-q}\\quad(q\\ne1)",
+          "meaning": "Công thức tính cả tổng chỉ từ số hạng đầu, công bội và số lượng số hạng.",
+          "condition": "$n\\ge1$ nguyên. Khi $q=1$, dùng $S_n=nu_1$. Tổng hữu hạn cho phép $|q|\\ge1$.",
+          "kind": "proof",
+          "why": "Viết $S_n=u_1+\\cdots+u_n$. Nhân với $q$ cho $qS_n=u_2+\\cdots+u_{n+1}$. Lấy hiệu được $(1-q)S_n=u_1-u_{n+1}=u_1(1-q^n)$.",
+          "example": "$3-6+12-24+48=3(1-(-2)^5)/(1+2)=33$."
+        }
+      ],
+      "check": {
+        "question": "Tính $1+2+4+\\cdots+2^{10}$. Vì sao số mũ trong công thức tổng là $11$?",
+        "hint": "Đếm các số mũ từ $0$ đến $10$, gồm hai đầu.",
+        "solution": "Có $11$ số hạng. Hiệu giữa hai lần tổng và tổng ban đầu là $2^{11}-1$. Tổng bằng $2\\,047$, khác với số hạng cuối $1\\,024$."
+      }
+    },
+    {
+      "topic": "sequence",
+      "title": "Cộng vô hạn và phần còn thiếu",
+      "keywords": "chuỗi hình học hội tụ tổng vô hạn sai số số thập phân tuần hoàn",
+      "lead": "Sau một số hữu hạn bước, ta có thể biết chính xác phần còn lại của một tổng vô hạn.",
+      "entries": [
+        {
+          "title": "Tổng vô hạn của cấp số nhân",
+          "tex": "S=\\sum_{j=0}^{\\infty}u_1q^j=\\frac{u_1}{1-q}",
+          "meaning": "Một dãy tổng riêng có thể tiến đến một số hữu hạn dù ta tiếp tục cộng mãi.",
+          "condition": "$|q|<1$. Nếu $u_1\\ne0$ và $|q|\\ge1$, số hạng không tiến về $0$ nên chuỗi phân kỳ. Nếu $u_1=0$ tổng luôn bằng $0$.",
+          "kind": "proof",
+          "why": "Từ $S_n=u_1(1-q^n)/(1-q)$, dùng $q^n\\to0$ khi $|q|<1$. Ngược lại, nếu $S_n$ hội tụ thì $u_n=S_n-S_{n-1}\\to0$, cho điều kiện cần ở trên.",
+          "example": "$0{,}272727\\ldots$ là tổng có $u_1=27/100$, $q=1/100$. Giá trị đúng bằng $27/99=3/11$."
+        },
+        {
+          "title": "Phần dư sau n số hạng",
+          "tex": "R_n=S-S_n=\\frac{u_1q^n}{1-q}",
+          "meaning": "Dấu của phần dư cho biết tổng riêng đang thấp hơn hay cao hơn giới hạn.",
+          "condition": "$|q|<1$, $n\\ge1$ nguyên. Dùng $|R_n|$ nếu chỉ quan tâm độ lớn sai số.",
+          "kind": "proof",
+          "why": "Trừ hai công thức tổng hoặc bắt đầu một cấp số nhân mới từ số hạng $u_{n+1}=u_1q^n$ với cùng công bội.",
+          "example": "Với $1-1/2+1/4-\\cdots$, $S=2/3$. Sau ba số hạng, $S_3=3/4$ và $R_3=-1/12$, tức tổng riêng lớn hơn giới hạn."
+        }
+      ],
+      "check": {
+        "question": "Cộng từ $1/2$ trong chuỗi $1/2+1/4+1/8+\\cdots$. Ít nhất bao nhiêu số hạng để sai số nhỏ hơn $1/100$?",
+        "hint": "So sánh $2^n$ với $100$.",
+        "solution": "Phần dư là $2^{-n}$. Cần $2^n>100$. Vì $2^6=64$ và $2^7=128$, số nhỏ nhất là $7$."
+      }
+    },
+    {
+      "topic": "sequence",
+      "title": "Truy hồi và điểm cố định",
+      "keywords": "dãy số truy hồi tuyến tính điểm bất động giới hạn lặp ổn định",
+      "lead": "Thay vì theo dõi giá trị tuyệt đối sau mỗi bước, hãy theo dõi khoảng cách đến một giá trị không đổi qua phép lặp.",
+      "entries": [
+        {
+          "title": "Đưa truy hồi về cấp số nhân",
+          "tex": "u_{n+1}=qu_n+b,\\qquad L=\\frac b{1-q}",
+          "meaning": "$L$ là điểm cố định, tức nếu dãy ở $L$ thì bước sau vẫn ở đó.",
+          "condition": "$q,b$ thực không đổi, $q\\ne1$. Nếu $q=1$ thì dãy là cấp số cộng công sai $b$.",
+          "kind": "proof",
+          "why": "Giải $L=qL+b$ rồi trừ đẳng thức này khỏi truy hồi. Ta được $u_{n+1}-L=q(u_n-L)$. Như vậy dãy hiệu có công bội $q$.",
+          "example": "Với $u_{n+1}=0{,}8u_n+6$, giá trị cân bằng là $30$. Nếu $u_1=10$ thì $u_2=14$, chênh lệch giảm từ $20$ còn $16$."
+        },
+        {
+          "title": "Sai lệch qua nhiều bước",
+          "tex": "u_n=L+(u_1-L)q^{n-1}\\quad(n\\ge2)",
+          "meaning": "Nếu $|q|<1$, dãy tiến về $L$. Với $-1<q<0$ và $u_1\\ne L$, dãy nhảy qua lại quanh $L$.",
+          "condition": "Cùng giả thiết trên. Nếu $u_1=L$ dãy luôn cố định, ngay cả khi $|q|>1$.",
+          "kind": "proof",
+          "why": "Áp dụng công thức số hạng cấp số nhân cho $v_n=u_n-L$. Khi $|q|<1$, $|v_n|=|u_1-L|\\,|q|^{n-1}\\to0$. Với $|q|>1$ và $v_1\\ne0$, độ lệch tăng vô hạn.",
+          "example": "Vẫn với $q=0{,}8$, $u_1=10$, ta có $u_4=30-20(0{,}8)^3=19{,}76$."
+        }
+      ],
+      "check": {
+        "question": "Cho $u_1=6$, $u_{n+1}=4-u_n/2$. Tìm giới hạn và tính $u_3$.",
+        "hint": "Giải $L=4-L/2$. Kiểm tra dấu và độ lớn của công bội.",
+        "solution": "$L=8/3$ và $q=-1/2$ có $|q|<1$ nên dãy tiến về $8/3$. Tính trực tiếp $u_2=1$, $u_3=7/2$. Công thức cho $8/3+(6-8/3)/4=7/2$."
+      }
+    },
+    {
+      "topic": "sequence",
+      "title": "Tổng rút gọn và quy nạp",
+      "keywords": "telescoping khử liên tiếp tổng bình phương chứng minh quy nạp",
+      "lead": "Nếu số hạng là hiệu của hai giá trị liên tiếp, mọi thứ ở giữa sẽ tự khử.",
+      "entries": [
+        {
+          "title": "Tổng các hiệu liên tiếp",
+          "tex": "\\sum_{k=1}^{n}(v_k-v_{k+1})=v_1-v_{n+1}",
+          "meaning": "Chỉ hai đầu của dãy còn lại. Thứ tự lấy hiệu quyết định dấu kết quả.",
+          "condition": "$n\\ge1$ nguyên, $v_1,\\ldots,v_{n+1}$ đều xác định.",
+          "kind": "proof",
+          "why": "Viết hai tổng $\\sum_{k=1}^n v_k$ và $\\sum_{k=1}^n v_{k+1}$. Mỗi $v_j$ với $2\\le j\\le n$ xuất hiện một lần ở mỗi tổng nên mất đi khi trừ.",
+          "example": "Vì $1/[k(k+1)]=1/k-1/(k+1)$, tổng từ $k=1$ đến $10$ bằng $1-1/11=10/11$."
+        },
+        {
+          "title": "Tổng bình phương các số tự nhiên đầu tiên",
+          "tex": "\\sum_{k=1}^{n}k^2=\\frac{n(n+1)(2n+1)}6",
+          "meaning": "Công thức đưa một tổng dài về ba thừa số. Nó cũng là chìa khóa cho tổng Riemann của hàm $x^2$.",
+          "condition": "$n\\ge1$ nguyên. Muốn dùng quy nạp, phải có cả bước đầu lẫn bước chuyển.",
+          "kind": "proof",
+          "why": "Đặt $F(n)=n(n+1)(2n+1)/6$. Có $F(1)=1$. Khai triển $F(n+1)-F(n)=(n+1)[(n+2)(2n+3)-n(2n+1)]/6=(n+1)^2$. Do đó công thức đúng ở $n$ sẽ đúng ở $n+1$.",
+          "example": "$1^2+\\cdots+5^2=5\\cdot6\\cdot11/6=55$."
+        }
+      ],
+      "check": {
+        "question": "Tính $\\sum_{k=1}^{20}\\dfrac{2}{k(k+2)}$.",
+        "hint": "Tách thành $1/k-1/(k+2)$. Lần này còn hai số ở mỗi đầu.",
+        "solution": "Các số hạng từ $1/3$ đến $1/20$ triệt tiêu. Còn $1+1/2-1/21-1/22=325/231$. Kiểm lại bằng mẫu chung $462$ được $(693-22-21)/462=650/462$."
+      }
+    }
+  ],
+  "refs": [
+    {
+      "name": "OpenStax · Algebra and Trigonometry 2e",
+      "url": "https://openstax.org/details/books/algebra-and-trigonometry-2e",
+      "first": 1,
+      "last": 20
+    },
+    {
+      "name": "MathWorld · Cauchy’s Inequality",
+      "url": "https://mathworld.wolfram.com/CauchysInequality.html",
+      "first": 6,
+      "last": 9
+    },
+    {
+      "name": "MIT OpenCourseWare · Single Variable Calculus",
+      "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
+      "first": 16,
+      "last": 20
+    }
+  ]
+}

@@ -1,0 +1,679 @@
+{
+  "slug": "dai-so",
+  "title": "Algèbre",
+  "titleEn": "Algebra",
+  "summary": "Polynômes, inégalités, puissances, logarithmes et suites.",
+  "summaryEn": "Polynomials, inequalities, powers, logs and sequences.",
+  "subtitle": "Du carré à la suite infinie",
+  "overview": "Quelles conditions permettent de réduire ? Quand l'égalité est-elle vraiment atteinte ? Essayez de réintroduire le résultat dans l'expression initiale.",
+  "accent": "0E6960",
+  "topics": [
+    {
+      "id": "quadratic",
+      "label": "Fonction quadratique",
+      "labelEn": "Quadratic functions"
+    },
+    {
+      "id": "ineq",
+      "label": "Inégalités",
+      "labelEn": "Inequalities"
+    },
+    {
+      "id": "exp",
+      "label": "Exponentielles et logarithmes",
+      "labelEn": "Exponents and logarithms"
+    },
+    {
+      "id": "sequence",
+      "label": "Suites",
+      "labelEn": "Sequences"
+    }
+  ],
+  "pages": [
+    {
+      "topic": "quadratic",
+      "title": "Factoriser un carré",
+      "keywords": "polynôme identité différence de carrés développement factorisation",
+      "lead": "Un carré de côté $a+b$ contient deux rectangles. C'est là que le coefficient $2$ apparaît.",
+      "figure": "square",
+      "entries": [
+        {
+          "title": "Carré d'une somme et d'une différence",
+          "tex": "(a\\pm b)^2=a^2\\pm2ab+b^2",
+          "meaning": "Le terme du milieu mesure l'interaction des deux nombres. Il peut augmenter ou diminuer le résultat.",
+          "condition": "$a,b$ réels. La figure d'aire illustre le cas $a,b>0$.",
+          "kind": "proof",
+          "why": "Multiplions $(a+b)(a+b)$. Prendre $a$ dans les deux parenthèses donne $a^2$, prendre $b$ deux fois donne $b^2$. Les deux choix différents donnent tous $ab$. Remplacer $b$ par $-b$ donne la formule de la différence.",
+          "example": "$98^2=(100-2)^2=10\\,000-400+4=9\\,604$."
+        },
+        {
+          "title": "Différence de deux carrés",
+          "tex": "a^2-b^2=(a-b)(a+b)",
+          "meaning": "Une différence pénible devient un produit avec un facteur très petit.",
+          "condition": "Tout $a,b$ réel. Si l'on divise les deux membres par $a-b$, la condition $a\\ne b$ doit être conservée.",
+          "kind": "proof",
+          "why": "La distribution donne $a^2+ab-ba-b^2$. Les deux termes $ab$ et $ba$ sont égaux et de signes contraires, donc ils s'annulent.",
+          "example": "$103^2-97^2=(103-97)(103+97)=6\\cdot200=1\\,200$."
+        }
+      ],
+      "check": {
+        "question": "Réduire $P(x)=\\dfrac{x^2-9}{x-3}$. Peut-on utiliser ce résultat pour calculer $P(3)$ ?",
+        "hint": "Notez d'abord la condition du quotient initial avant de décomposer le numérateur.",
+        "solution": "Pour $x\\ne3$, le numérateur vaut $(x-3)(x+3)$, donc $P(x)=x+3$. En $3$, le dénominateur initial vaut $0$. La valeur $6$ appartient à l'expression prolongée, tandis que $P(3)$ n'est pas défini."
+      }
+    },
+    {
+      "topic": "quadratic",
+      "title": "Cubes et factorisation",
+      "keywords": "degré trois binôme racine polynôme théorème du reste",
+      "lead": "De deux à trois facteurs, le nombre de choix d'un $b$ passe de deux à trois.",
+      "entries": [
+        {
+          "title": "Développement d'un cube",
+          "tex": "(a\\pm b)^3=a^3\\pm3a^2b+3ab^2\\pm b^3",
+          "meaning": "Les coefficients $1,3,3,1$ comptent les façons de prendre respectivement $0,1,2,3$ lettres $b$.",
+          "condition": "$a,b$ réels. Dans le développement de la différence, seules les puissances impaires de $b$ changent de signe.",
+          "kind": "proof",
+          "why": "Multiplions $a^2+2ab+b^2$ par $a+b$. Regroupons $a^2b+2a^2b$ puis $2ab^2+ab^2$. Remplacer $b$ par $-b$ donne l'autre formule.",
+          "example": "$21^3=20^3+3\\cdot20^2+3\\cdot20+1=9\\,261$."
+        },
+        {
+          "title": "Somme et différence de deux cubes",
+          "tex": "a^3\\pm b^3=(a\\pm b)(a^2\\mp ab+b^2)",
+          "meaning": "Le signe du produit $ab$ dans la seconde parenthèse décide de l'annulation des termes du milieu.",
+          "condition": "Tout réel. Dans la formule, le signe supérieur va avec le signe supérieur, l'inférieur avec l'inférieur.",
+          "kind": "proof",
+          "why": "Multiplions $(a-b)(a^2+ab+b^2)$. Les deux termes $a^2b$ s'annulent, de même les deux $ab^2$. Remplacer $b$ par $-b$ donne la formule de la somme.",
+          "example": "$x^3+8=(x+2)(x^2-2x+4)$. Comme $x^2-2x+4=(x-1)^2+3>0$, la seule racine réelle est $-2$."
+        }
+      ],
+      "check": {
+        "question": "Calculer vite $\\dfrac{11^3-1}{11-1}$ puis expliquer pourquoi la réduction est possible.",
+        "hint": "Utiliser la formule de la différence avec $b=1$.",
+        "solution": "Le dénominateur $11-1=10$ diffère de $0$. Après réduction du facteur commun, la valeur vaut $11^2+11+1=133$. Vérification : $133\\cdot10=1\\,330$."
+      }
+    },
+    {
+      "topic": "quadratic",
+      "title": "Sommet et racines de la parabole",
+      "keywords": "discriminant formule des racines complétage du carré quadratique sommet",
+      "lead": "Une seule transformation donne à la fois le sommet et le nombre de coupures avec l'axe des abscisses.",
+      "figure": "parabola",
+      "entries": [
+        {
+          "title": "Complétion du carré",
+          "tex": "f(x)=a\\left(x+\\frac{b}{2a}\\right)^2-\\frac{\\Delta}{4a}",
+          "meaning": "Le sommet a pour abscisse $h=-b/(2a)$ et ordonnée $k=-\\Delta/(4a)$. L'axe de symétrie est $x=h$.",
+          "condition": "$f(x)=ax^2+bx+c$ à coefficients réels, $a\\ne0$, $\\Delta=b^2-4ac$.",
+          "kind": "proof",
+          "why": "Factorisons $a$ sur les deux premiers termes puis ajoutons et retranchons $b^2/(4a^2)$ dans la parenthèse. Il reste $c-b^2/(4a)$. Les points $h\\pm t$ ont la même ordonnée $at^2+k$, minimale en $t=0$ si $a>0$, maximale si $a<0$.",
+          "example": "$x^2-4x+3=(x-2)^2-1$ a pour sommet $(2,-1)$."
+        },
+        {
+          "title": "Discriminant et formule des racines",
+          "tex": "x=\\frac{-b\\pm\\sqrt{\\Delta}}{2a}",
+          "meaning": "Le signe de $\\Delta$ indique si la parabole coupe, touche ou ne rencontre pas l'axe des abscisses.",
+          "condition": "Sur $\\mathbb R$, il faut $a\\ne0$ et $\\Delta\\ge0$ pour utiliser la racine. Si $a=0$, traiter à part l'équation $bx+c=0$.",
+          "kind": "proof",
+          "why": "En multipliant $f(x)=0$ par $4a\\ne0$ et en transposant, on obtient $(2ax+b)^2=\\Delta$. Le membre de gauche est positif. Pour $\\Delta=0$ il y a racine double, pour $\\Delta>0$ on prend les deux signes de la racine, pour $\\Delta<0$ il n'y a pas de racine réelle.",
+          "example": "Avec $x^2-4x+3=0$, $\\Delta=4$ donc $x=(4\\pm2)/2$, soit $1$ et $3$. Les deux sont à distance $1$ de $2$."
+        }
+      ],
+      "check": {
+        "question": "Avec $y=-2x^2+8x-8$, trouver le sommet et le nombre de points d'intersection avec $Ox$.",
+        "hint": "Extraire $-2$ puis reconnaître un carré.",
+        "solution": "$y=-2(x-2)^2\\le0$. Le sommet est $(2,0)$ et c'est le seul point commun avec $Ox$. L'équation a la racine double $2$ car $\\Delta=64-64=0$."
+      }
+    },
+    {
+      "topic": "quadratic",
+      "title": "Lire les deux racines dans les coefficients",
+      "keywords": "Viète somme produit racines expression symétrique paramètre",
+      "lead": "S'il ne faut que la somme des carrés des deux racines, résoudre chacune séparément est parfois un détour.",
+      "entries": [
+        {
+          "title": "Relations de Viète",
+          "tex": "S=x_1+x_2=-\\frac ba,\\qquad P=x_1x_2=\\frac ca",
+          "meaning": "La somme donne la position du milieu des deux racines, le produit fait reconnaître deux racines de signes contraires.",
+          "condition": "$a\\ne0$. Pour les racines réelles de $ax^2+bx+c=0$, il faut $\\Delta\\ge0$. La racine double est comptée deux fois.",
+          "kind": "proof",
+          "why": "Comme $a(x-x_1)(x-x_2)=ax^2-a(x_1+x_2)x+ax_1x_2$, la comparaison des coefficients avec le trinôme initial donne $-aS=b$ et $aP=c$. Inversement, deux nombres de somme $S$ et de produit $P$ sont racines de $x^2-Sx+P=0$.",
+          "example": "$2x^2-7x+3=0$ a $\\Delta=25$, $S=7/2$, $P=3/2$. Les racines $3$ et $1/2$ vérifient les deux conditions."
+        },
+        {
+          "title": "Somme des carrés et distance",
+          "tex": "x_1^2+x_2^2=S^2-2P,\\qquad |x_1-x_2|=\\sqrt{S^2-4P}",
+          "meaning": "Deux racines peuvent avoir une somme fixe mais s'éloigner de plus en plus quand le produit diminue.",
+          "condition": "$x_1,x_2$ réels. Pour déduire les racines de $S,P$, il faut $S^2\\ge4P$.",
+          "kind": "proof",
+          "why": "Développons $S^2$ et retranchons $2x_1x_2$ pour la première identité. Retrancher encore $2x_1x_2$ donne $(x_1-x_2)^2$. La racine carrée donne la distance positive.",
+          "example": "Avec $S=7/2$ et $P=3/2$, la somme des carrés vaut $49/4-3=37/4$ et la distance $5/2$."
+        }
+      ],
+      "check": {
+        "question": "Trouver $m$ tel que $x^2-6x+m=0$ ait deux racines réelles distantes de $4$.",
+        "hint": "Écrire le carré de la distance en fonction de $m$.",
+        "solution": "$36-4m=16$ donne $m=5$. Alors $\\Delta=16>0$. En substituant $1$ et $5$ on obtient $0$ dans les deux cas, la distance vaut bien $4$."
+      }
+    },
+    {
+      "topic": "quadratic",
+      "title": "Signes et extrêmes sur un segment",
+      "keywords": "trinôme inégalité contrainte optimisation maximum minimum",
+      "lead": "Une expression peut être toujours négative sur le domaine du problème même si sa parabole dépasse l'axe des abscisses.",
+      "entries": [
+        {
+          "title": "Signe d'un trinôme du second degré",
+          "tex": "f(x)=a(x-x_1)(x-x_2)",
+          "meaning": "Entre deux racines distinctes, $f$ est de signe contraire à $a$. À l'extérieur, $f$ a le même signe que $a$.",
+          "condition": "$a\\ne0$, $x_1<x_2$ deux racines réelles. En une racine, $f=0$.",
+          "kind": "proof",
+          "why": "On examine le signe de chaque facteur. Entre les deux racines, un seul facteur est négatif. Hors de cet intervalre, les deux ont le même signe. Pour une racine double, un seul point vaut $0$. Si $\\Delta<0$, de $4af(x)=(2ax+b)^2-\\Delta>0$ on déduit que $f$ garde le signe de $a$.",
+          "example": "$-x^2+5x-6\\ge0$ équivaut à $-(x-2)(x-3)\\ge0$, donc $x\\in[2,3]$."
+        },
+        {
+          "title": "Extrêmes avec contrainte aux bornes",
+          "tex": "f(x)=a(x-h)^2+k,\\qquad x\\in[L,U]",
+          "meaning": "Sur un segment fermé, il suffit de comparer les deux bornes et le sommet si celui-ci est dans le segment.",
+          "condition": "$a\\ne0$, $L\\le U$. Sur un intervalle ouvert, une borne peut ne pas être atteinte.",
+          "kind": "proof",
+          "why": "$(x-h)^2$ est minimal au point le plus proche de $h$ et maximal à la borne la plus éloignée de $h$. Multiplier par $a<0$ inverse la comparaison. La liste des candidats ne change pas.",
+          "example": "Clore trois côtés contre un mur avec $40$ m de clôture. Largeur $x$ et longueur $40-2x$, l'aire vaut $200-2(x-10)^2$ m². Sur $0<x<20$, le maximum $200$ m² est atteint pour une largeur de $10$ m."
+        }
+      ],
+      "check": {
+        "question": "Avec les mêmes $40$ m de clôture, si la largeur doit rester entre $4$ et $8$ m, quelle est l'aire maximale ?",
+        "hint": "Regarder la distance de $10$ au segment $[4,8]$.",
+        "solution": "Le point le plus proche de $10$ est $8$. Alors la longueur vaut $24$ m et l'aire $8\\cdot24=192$ m². L'autre extrémité ne donne que $4\\cdot32=128$ m²."
+      }
+    },
+    {
+      "topic": "ineq",
+      "title": "Changer de signe et distance",
+      "keywords": "inégalité valeur absolue inégalité triangulaire",
+      "lead": "Multiplier les deux membres par un nombre peut inverser l'ordre. C'est le signe de la différence des deux membres qui décide.",
+      "entries": [
+        {
+          "title": "Multiplication d'une inégalité",
+          "tex": "a\\le b,\\ c<0\\quad\\Longrightarrow\\quad ac\\ge bc",
+          "meaning": "Multiplier par un nombre négatif réfléchit l'axe des réels par l'origine et inverse les rapports.",
+          "condition": "Pour un réel $c>0$, le sens est conservé. Pour $c=0$, les deux produits valent $0$ et l'information est perdue.",
+          "kind": "proof",
+          "why": "Comme $b-a\\ge0$, multiplier par $-c>0$ donne $(-c)(b-a)\\ge0$. On simplifie en $ac-bc\\ge0$. À la division, on regarde le signe de l'inverse et on exclut le dénominateur égal à $0$.",
+          "example": "De $-3x+4<10$ on déduit $-3x<6$, donc $x>-2$. Avec $x=0$ on obtient $4<10$."
+        },
+        {
+          "title": "Inégalité triangulaire sur la droite",
+          "tex": "|u+v|\\le |u|+|v|",
+          "meaning": "La longueur d'un trajet passant par un point intermédiaire suffit toujours à relier les deux extrémités.",
+          "condition": "$u,v$ réels. L'égalité a lieu exactement quand $uv\\ge0$, y compris si l'un vaut $0$.",
+          "kind": "proof",
+          "why": "Les deux membres sont positifs. Le carré du membre de droite moins le carré du membre de gauche vaut $2(|uv|-uv)\\ge0$. Cette différence vaut $0$ exactement quand $uv=|uv|$.",
+          "example": "De $1$, avancer de $5$ puis reculer de $3$ mène à $3$. Le déplacement vaut $|5-3|=2$, la distance totale $8$."
+        }
+      ],
+      "check": {
+        "question": "Résoudre $|2-3x|\\le4$ sur $\\mathbb R$.",
+        "hint": "Une distance à $0$ au plus $4$ signifie rester entre $-4$ et $4$.",
+        "solution": "De $-4\\le2-3x\\le4$ on obtient $-6\\le-3x\\le2$. En divisant par $-3$ et en réordonnant : $-2/3\\le x\\le2$. Les deux bornes donnent une valeur absolue $4$."
+      }
+    },
+    {
+      "topic": "ineq",
+      "title": "Quand deux nombres sont-ils égaux ?",
+      "keywords": "AM GM Cauchy moyenne arithmétique moyenne géométrique extremum identité",
+      "lead": "À périmètre égal, pourquoi un rectangle plus proche du carré a-t-il une aire plus grande ?",
+      "figure": "amgm",
+      "entries": [
+        {
+          "title": "Moyenne arithmétique et moyenne géométrique",
+          "tex": "\\frac{a+b}{2}\\ge\\sqrt{ab}",
+          "meaning": "La distance entre les deux moyennes mesure l'écart des deux nombres.",
+          "condition": "$a,b\\ge0$. L'égalité a lieu si et seulement si $a=b$.",
+          "kind": "proof",
+          "why": "La différence des deux membres vaut $\\tfrac12(\\sqrt a-\\sqrt b)^2$. Ce carré est positif et vaut $0$ seulement si les deux radicaux sont égaux.",
+          "example": "Pour $4,9$, la moyenne arithmétique vaut $6{,}5$ et la moyenne géométrique $6$. L'écart vaut $(3-2)^2/2=0{,}5$."
+        },
+        {
+          "title": "Produit maximal pour une somme donnée",
+          "tex": "ab\\le\\frac{S^2}{4},\\qquad a+b=S",
+          "meaning": "Quand on transfère une partie de la somme du plus grand au plus petit pour les égaliser, le produit devient maximal.",
+          "condition": "$a,b\\ge0$, $S$ fixé. Vérifier que $a=b=S/2$ respecte les autres contraintes.",
+          "kind": "proof",
+          "why": "De $(a+b)^2-4ab=(a-b)^2$ on tire $ab=S^2/4-(a-b)^2/4$. Si les deux nombres diffèrent, la perte vaut exactement le quart du carré de la différence.",
+          "example": "Un rectangle de périmètre $28$ cm a $a+b=14$ cm. L'aire maximale $49$ cm² est atteinte quand les deux côtés valent $7$ cm."
+        }
+      ],
+      "check": {
+        "question": "Trouver le minimum de $x+16/x$ pour $x>0$. Et si l'on ajoute $x\\ge8$ ?",
+        "hint": "Le produit des deux termes vaut $16$. Sur un domaine plus étroit, essayez de soustraire la valeur en $8$.",
+        "solution": "La moyenne arithmétique donne $x+16/x\\ge8$, atteint en $x=4$. Pour $x\\ge8$, on a $x+16/x-10=(x-8)(x-2)/x\\ge0$. Le nouveau minimum est $10$ en $x=8$."
+      }
+    },
+    {
+      "topic": "ineq",
+      "title": "Borner une somme de produits",
+      "keywords": "Cauchy Schwarz Bouniakowsky Titu Engel quotient",
+      "lead": "Quand une expression peut-elle atteindre exactement la borne supérieure trouvée ? Gardez le carré négligé dans la démonstration.",
+      "entries": [
+        {
+          "title": "Cauchy-Schwarz en dimension deux",
+          "tex": "(ax+by)^2\\le(a^2+b^2)(x^2+y^2)",
+          "meaning": "Si les longueurs des deux vecteurs sont fixées, le produit scalaire est maximal quand ils sont colinéaires.",
+          "condition": "$a,b,x,y$ réels. La condition d'égalité $ay=bx$ reste valable si un vecteur vaut $0$.",
+          "kind": "proof",
+          "why": "Développons la différence membre de droite moins membre de gauche. Les termes $a^2x^2,b^2y^2$ disparaissent, il reste $a^2y^2-2abxy+b^2x^2=(ay-bx)^2\\ge0$.",
+          "example": "Avec $x^2+y^2=1$, $3x+4y\\le5$. En $(3/5,4/5)$ la somme vaut $5$, la borne est donc atteinte."
+        },
+        {
+          "title": "Forme quotient de Cauchy-Schwarz",
+          "tex": "\\frac{x^2}{a}+\\frac{y^2}{b}\\ge\\frac{(x+y)^2}{a+b}",
+          "meaning": "Regrouper deux dénominateurs positifs donne une borne inférieure à la somme de quotients dont les numérateurs sont des carrés.",
+          "condition": "$a,b>0$, $x,y$ réels. L'égalité a lieu quand $x/a=y/b$.",
+          "kind": "proof",
+          "why": "Appliquons l'inégalité précédente à $(x/\\sqrt a,y/\\sqrt b)$ et $(\\sqrt a,\\sqrt b)$. Le produit scalaire vaut $x+y$. Divisons les deux membres par $a+b>0$. La condition d'égalité se réduit à $bx=ay$.",
+          "example": "Avec $a=2,b=3,x=4,y=6$, les deux membres valent $20$ car les deux quotients valent $2$."
+        }
+      ],
+      "check": {
+        "question": "Sachant $x+y=12$, trouver le minimum de $x^2/2+y^2/4$.",
+        "hint": "Le dénominateur regroupé vaut $6$. Cherchez le couple atteignant l'égalité et ayant la bonne somme.",
+        "solution": "La borne inférieure est $12^2/(2+4)=24$. La condition $x/2=y/4$ donne $y=2x$. Avec la somme : $x=4,y=8$ et $16/2+64/4=24$."
+      }
+    },
+    {
+      "topic": "ineq",
+      "title": "Choisir la bonne moyenne",
+      "keywords": "moyenne harmonique moyenne quadratique RMS rendement vitesse",
+      "lead": "La vitesse moyenne change selon que l'on fixe la distance ou le temps de chaque tronçon.",
+      "entries": [
+        {
+          "title": "Moyenne harmonique",
+          "tex": "H=\\frac{2}{1/a+1/b}=\\frac{2ab}{a+b}",
+          "meaning": "Deux tronçons de même distance donnent plus de temps au train lent.",
+          "condition": "Deux vitesses $a,b>0$ de même unité, chaque tronçon de longueur $d>0$, sans temps de repos.",
+          "kind": "argument",
+          "why": "Le temps total vaut $d/a+d/b$. Diviser la distance totale $2d$ par ce temps donne $H$. Si les deux temps sont égaux, le même raisonnement donne $(a+b)/2$.",
+          "example": "Aller-retour à $30$ et $60$ km/h donne $H=40$ km/h. Si l'on roule exactement une heure à chaque vitesse, la moyenne vaut $45$ km/h."
+        },
+        {
+          "title": "La chaîne des quatre moyennes",
+          "tex": "H\\le\\sqrt{ab}\\le\\frac{a+b}{2}\\le\\sqrt{\\frac{a^2+b^2}{2}}",
+          "meaning": "La moyenne quadratique, en fin de chaîne, est plus sensible aux grandes valeurs car elle met au carré avant d'additionner.",
+          "condition": "$a,b>0$. Toutes sont égales si et seulement si $a=b$.",
+          "kind": "proof",
+          "why": "Posons $A=(a+b)/2$ et $G=\\sqrt{ab}$. On a $A\\ge G>0$ et $H=G^2/A\\le G$. Le carré de la moyenne quadratique moins $A^2$ vaut $(a-b)^2/4\\ge0$.",
+          "example": "Avec $a=1,b=4$, les quatre valeurs sont respectivement $8/5,2,5/2,\\sqrt{17/2}$."
+        }
+      ],
+      "check": {
+        "question": "$12$ km à $24$ km/h puis $12$ km à $48$ km/h. Avec $15$ minutes de repos en plus, quelle est la vitesse moyenne du trajet ?",
+        "hint": "Convertir le repos en heures puis l'ajouter aux deux temps de roulage.",
+        "solution": "Le temps de roulage vaut $12/24+12/48=3/4$ heure. Ajouter $1/4$ heure de repos donne $1$ heure. Distance totale $24$ km, donc la moyenne du trajet est $24$ km/h. En ne comptant que le temps de roulage, on obtient $32$ km/h."
+      }
+    },
+    {
+      "topic": "exp",
+      "title": "Racine carrée et signe",
+      "keywords": "radical racine principale produit quotient valeur absolue",
+      "lead": "La racine principale choisit toujours la valeur positive. Cette convention décide du signe du résultat après réduction.",
+      "entries": [
+        {
+          "title": "Racine d'un carré",
+          "tex": "\\sqrt{x^2}=|x|",
+          "meaning": "Élever au carré efface le signe du nombre de départ. La racine ramène la distance de ce nombre à $0$.",
+          "condition": "$x\\in\\mathbb R$. On écrit le résultat $x$ que si $x\\ge0$.",
+          "kind": "definition",
+          "why": "Par définition, $\\sqrt{x^2}$ est le seul positif dont le carré vaut $x^2$. Le nombre $|x|$ vérifie les deux conditions.",
+          "example": "Pour $x=1$, $\\sqrt{(x-4)^2}=|1-4|=3$. Sur tout le domaine $x<4$, le résultat vaut $4-x$."
+        },
+        {
+          "title": "Racine d'un produit et d'un quotient",
+          "tex": "\\sqrt{ab}=\\sqrt a\\sqrt b,\\qquad \\sqrt{\\frac ab}=\\frac{\\sqrt a}{\\sqrt b}",
+          "meaning": "Sortir un facteur carré du radical fait apparaître des racines de même nature.",
+          "condition": "Pour le produit, il faut $a,b\\ge0$. Pour le quotient, $a\\ge0,b>0$.",
+          "kind": "proof",
+          "why": "Les deux membres de droite sont positifs. Leurs carrés donnent respectivement $ab$ et $a/b$. L'unicité de la racine principale donne les deux identités. Ce raisonnement ne vaut pas pour une somme, car un terme croisé apparaît.",
+          "example": "$\\sqrt{50}=\\sqrt{25\\cdot2}=5\\sqrt2$ et $\\sqrt{18/25}=3\\sqrt2/5$. En revanche $\\sqrt{9+16}=5\\ne3+4$."
+        }
+      ],
+      "check": {
+        "question": "Résoudre $\\sqrt{(2x-1)^2}=5$ sur $\\mathbb R$.",
+        "hint": "Écrire la racine en valeur absolue puis traiter les deux signes.",
+        "solution": "$|2x-1|=5$ donc $2x-1=5$ ou $2x-1=-5$. Les racines sont $3$ et $-2$. Toutes deux ramènent l'expression sous radical à $25$."
+      }
+    },
+    {
+      "topic": "exp",
+      "title": "Conjugaison et racines étrangères",
+      "keywords": "dénominateur irrationalisation racine carrée équation irrationnelle",
+      "lead": "Même objectif d'éradiquer le radical : multiplier par $1$ conserve la valeur, le carré exige de vérifier le signe.",
+      "entries": [
+        {
+          "title": "Rationaliser le dénominateur",
+          "tex": "\\frac1{\\sqrt a-\\sqrt b}=\\frac{\\sqrt a+\\sqrt b}{a-b}",
+          "meaning": "Le conjugué transforme une différence irrationnelle en différence des deux nombres de départ.",
+          "condition": "$a,b\\ge0$ et $a\\ne b$. Alors $\\sqrt a+\\sqrt b>0$.",
+          "kind": "proof",
+          "why": "Multiplions numérateur et dénominateur par $\\sqrt a+\\sqrt b$. Le dénominateur devient $(\\sqrt a)^2-(\\sqrt b)^2=a-b$. La valeur ne change pas car on a multiplié par $1$.",
+          "example": "$\\dfrac1{\\sqrt2-\\sqrt3}=-(\\sqrt2+\\sqrt3)$. Le signe moins convient au dénominateur initial négatif."
+        },
+        {
+          "title": "Élévation au carré avec condition",
+          "tex": "\\sqrt{u}=v\\quad\\Longleftrightarrow\\quad v\\ge0,\\ u=v^2",
+          "meaning": "La condition sur le membre de droite écarte exactement les racines parasites créées par le carré.",
+          "condition": "$u,v$ sont des expressions réelles définies. La condition $u=v^2$ garantit d'elle-même $u\\ge0$.",
+          "kind": "proof",
+          "why": "Dans le sens direct, on fixe le signe puis on élève au carré. Dans l'autre sens, $v\\ge0$ donne $\\sqrt u=\\sqrt{v^2}=|v|=v$.",
+          "example": "$\\sqrt{x+2}=x$ impose $x\\ge0$ et $(x-2)(x+1)=0$. Seul $x=2$ convient car $\\sqrt4=2$. Avec $-1$ on obtient $1\\ne-1$."
+        }
+      ],
+      "check": {
+        "question": "Résoudre $\\sqrt{2x+3}=x$ et vérifier chaque racine après élévation au carré.",
+        "hint": "Noter $x\\ge0$ avant de résoudre l'équation du second degré.",
+        "solution": "$x^2-2x-3=(x-3)(x+1)=0$ donne $3$ ou $-1$. En $3$ : $\\sqrt9=3$. En $-1$ : $\\sqrt1=1\\ne-1$. On ne retient donc que $3$."
+      }
+    },
+    {
+      "topic": "exp",
+      "title": "De la racine n-ième à l'exposant réel",
+      "keywords": "puissance exposant rationnel exposant négatif exposant sans base",
+      "lead": "Avant de regrouper des puissances, il faut examiner le signe de la base et la parité de l'indice du radical.",
+      "entries": [
+        {
+          "title": "Exposant rationnel",
+          "tex": "a^{m/n}=\\sqrt[n]{a^m},\\qquad a^{-r}=\\frac1{a^r}",
+          "meaning": "L'exposant $1/n$ inverse l'opération d'élever un nombre positif à la puissance $n$.",
+          "condition": "$a>0$, $m\\in\\mathbb Z$, $n$ entier positif, $r$ réel. La racine impaire d'un négatif reste définie dans $\\mathbb R$.",
+          "kind": "definition",
+          "why": "Prenons l'unique positif $u$ tel que $u^n=a^m$. Multiplier numérateur et dénominateur de l'exposant par un entier $k>0$ donne $u^{nk}=a^{mk}$, la valeur ne change pas. La convention des exposants négatifs garde $a^ra^{-r}=a^0=1$.",
+          "example": "$8^{2/3}=(\\sqrt[3]8)^2=4$ et $8^{-2/3}=1/4$. La racine seule $\\sqrt[3]{-8}=-2$ reste valide."
+        },
+        {
+          "title": "Produire et composer des puissances",
+          "tex": "a^r a^s=a^{r+s},\\qquad (a^r)^s=a^{rs}",
+          "meaning": "Multiplier deux puissances de même base additionne les exposants. Élever une puissance à une puissance multiplie les exposants.",
+          "condition": "$a>0$, $r,s\\in\\mathbb R$. Ne pas appliquer arbitrairement à une base négative.",
+          "kind": "proof",
+          "why": "Pour un exposant rationnel, on réduit au même dénominateur puis on élève les deux membres à la même puissance entière positive. Pour un exposant réel, on utilise $a^t=e^{t\\ln a}$ et la règle de somme de l'exponentielle ; alors $\\ln(a^r)=r\\ln a$ donne la seconde formule.",
+          "example": "$9^{1/2}9^{-3/2}=9^{-1}=1/9$. En revanche $(9^{1/2})^{-3/2}=9^{-3/4}$."
+        }
+      ],
+      "check": {
+        "question": "Réduire $\\sqrt[4]{x^4}$ et $\\sqrt[3]{x^3}$ pour $x=-5$. Pourquoi les deux résultats diffèrent-ils ?",
+        "hint": "Examiner la racine paire principale et le fait que la fonction cube est bijective.",
+        "solution": "La racine quatrième principale de $625$ vaut $5=|x|$. Comme $(-5)^3=-125$, la racine cubique de $-125$ vaut $-5=x$. La racine impaire conserve le signe."
+      }
+    },
+    {
+      "topic": "exp",
+      "title": "Pourquoi le logarithme transforme un produit en somme ?",
+      "keywords": "logarithme base changement de base log ln logarithm",
+      "lead": "Le logarithme répond à la question de savoir quelle puissance prendre. Ses règles suivent donc celles des puissances.",
+      "entries": [
+        {
+          "title": "Produit, quotient et puissance",
+          "tex": "\\log_a(xy)=\\log_a x+\\log_a y,\\quad \\log_a(x^r)=r\\log_a x",
+          "meaning": "Le logarithme change la multiplication de plusieurs taux de croissance en addition des accroissements sur une échelle logarithmique.",
+          "condition": "$a>0$, $a\\ne1$, $x,y>0$, $r\\in\\mathbb R$.",
+          "kind": "proof",
+          "why": "Posons $x=a^u,y=a^v$. Alors $xy=a^{u+v}$ et $x^r=a^{ur}$. En appliquant $\\log_a$ on obtient les deux formules. De même $x/y=a^{u-v}$ donne la règle de la différence.",
+          "example": "$\\log_2(8/4)=3-2=1$. Mais $\\log_2(8+4)=\\log_2 12\\ne3+2$."
+        },
+        {
+          "title": "Changement de base",
+          "tex": "\\log_a x=\\frac{\\log_c x}{\\log_c a}",
+          "meaning": "Changer de base, c'est changer d'unité sur la même échelle.",
+          "condition": "$x>0$, $a,c>0$, $a,c\\ne1$. Le dénominateur diffère de $0$ car $a\\ne1$.",
+          "kind": "proof",
+          "why": "Posons $t=\\log_a x$, donc $a^t=x$. En prenant $\\log_c$ des deux membres : $t\\log_c a=\\log_c x$. On divise par $\\log_c a$.",
+          "example": "$\\log_4 8=\\log_2 8/\\log_2 4=3/2$. Vérification : $4^{3/2}=8$."
+        }
+      ],
+      "check": {
+        "question": "Calculer $\\log_3 5\\cdot\\log_5 9$ sans valeur approchée.",
+        "hint": "Ramener les deux facteurs à la base $3$.",
+        "solution": "$\\log_5 9=\\log_3 9/\\log_3 5$. Comme $\\log_3 5\\ne0$, le produit vaut $\\log_3 9=2$."
+      }
+    },
+    {
+      "topic": "exp",
+      "title": "Équations et inégalités exponentielles",
+      "keywords": "monotonie fonction réciproque base inférieure à un renversement",
+      "lead": "Ramener les deux membres à la même base permet de comparer les exposants. La base indique dans quel sens lire l'ordre.",
+      "figure": "exponential",
+      "entries": [
+        {
+          "title": "Ordre des puissances",
+          "tex": "a^u<a^v\\iff\\begin{cases}u<v & (a>1)\\\\u>v &(0<a<1)\\end{cases}",
+          "meaning": "Un facteur supérieur à $1$ fait croître la valeur dans le temps, un facteur entre $0$ et $1$ la fait décroître.",
+          "condition": "$u,v$ réels. Pour $a=1$, toutes les puissances valent $1$.",
+          "kind": "proof",
+          "why": "Examions le rapport $a^v/a^u=e^{(v-u)\\ln a}$. Il dépasse $1$ exactement quand $(v-u)\\ln a>0$. Le signe de $\\ln a$ change quand $a$ passe par $1$.",
+          "example": "$(1/2)^{2x-1}<1/8=(1/2)^3$ donne $2x-1>3$, soit $x>2$."
+        },
+        {
+          "title": "Supprimer le logarithme en respectant le domaine",
+          "tex": "\\log_a u=\\log_a v\\iff u=v>0",
+          "meaning": "Chaque valeur du logarithme correspond à exactement un argument positif. Dans une inégalité, la réciproque garde le sens de monotonicité de l'exponentielle.",
+          "condition": "$a>0,a\\ne1$. Pour une somme de logarithmes, chaque argument initial doit être positif.",
+          "kind": "proof",
+          "why": "Prenons les deux logarithmes égaux à $t$. Par définition $u=a^t=v>0$. Inversement, un même argument positif donne la même valeur. Si $0<a<1$, l'exponentielle décroît, donc l'ordre s'inverse aussi.",
+          "example": "$\\log_2(x-1)+\\log_2(x+1)=3$ impose $x>1$. Le produit des arguments vaut $8$, donc $x^2=9$. On ne retient que $x=3$, car $\\log_2 2+\\log_2 4=3$."
+        }
+      ],
+      "check": {
+        "question": "Résoudre $\\log_{1/3}(x-2)\\ge-1$.",
+        "hint": "Vérifier $x-2>0$ puis comparer à $(1/3)^{-1}$.",
+        "solution": "La base vaut moins que $1$, donc $0<x-2\\le3$, soit $2<x\\le5$. En $5$ on obtient $\\log_{1/3}3=-1$, tandis que $2$ est écarté."
+      }
+    },
+    {
+      "topic": "exp",
+      "title": "Doublement et demi-vie",
+      "keywords": "période demi-vie intérêts composés croissance décroissance temps",
+      "lead": "Un même taux de variation par période mène à la même multiplication, quelle que soit la quantité initiale.",
+      "entries": [
+        {
+          "title": "Temps d'atteindre un seuil",
+          "tex": "A_n=A_0q^n,\\qquad n_*=\\frac{\\ln(B/A_0)}{\\ln q}",
+          "meaning": "$n_*$ est le temps continu où le modèle exponentiel atteint $B$. Pour des périodes entières, il faut considérer la première période qui atteint ou dépasse le seuil dans le bon sens.",
+          "condition": "$A_0,B>0$, facteur $q>0$ fixé, $q\\ne1$. Un seuil futur exige $n_*\\ge0$.",
+          "kind": "model",
+          "why": "De $A_{n+1}=qA_n$, en répétant $n$ fois on obtient $A_n=A_0q^n$. En prolongeant par l'exponentielle dans le temps continu, on résout $q^{n_*}=B/A_0$ par le logarithme.",
+          "example": "Un indice augmente de $10\\%$ par période. Le seuil du double vaut $\\ln2/\\ln(1{,}1)\\approx7{,}27$ périodes. Comme $1{,}1^7<2<1{,}1^8$, la première période entière est la $8$."
+        },
+        {
+          "title": "Demi-vie",
+          "tex": "A(t)=A_0e^{-kt},\\qquad T=\\frac{\\ln2}{k}",
+          "meaning": "Après chaque intervalle $T$, la quantité restante est la moitié de celle du début de l'intervalle.",
+          "condition": "$A_0>0$, $k>0$ fixé, $t\\ge0$. L'unité de $k$ est l'inverse de l'unité de temps.",
+          "kind": "proof",
+          "why": "Le rapport $A(t+T)/A(t)=e^{-kT}$ ne dépend pas de $t$. En l'égaleant à $1/2$ et en prenant $\\ln$ : $-kT=-\\ln2$.",
+          "example": "Un signal d'amplitude initiale $80$ unités décroît de moitié toutes les $3$ secondes. Après $9$ secondes, l'amplitude vaut $80/2^3=10$ unités."
+        }
+      ],
+      "check": {
+        "question": "Une quantité conserve $81\\%$ après deux périodes, le facteur étant fixe et positif. Quel pourcentage reste après quatre périodes ?",
+        "hint": "Des deux périodes, déduire $q^2$ puis calculer $q^4$.",
+        "solution": "$q=\\sqrt{0{,}81}=0{,}9$. Après quatre périodes, le facteur vaut $0{,}9^4=0{,}6561$, soit $65{,}61\\%$ de la quantité initiale."
+      }
+    },
+    {
+      "topic": "sequence",
+      "title": "Suite arithmétique et appariement",
+      "keywords": "suite raison progression arithmétique terme somme",
+      "lead": "Chaque rang a deux places de plus que le précédent. Pour le total, appariez le premier rang avec le dernier.",
+      "figure": "stairs",
+      "entries": [
+        {
+          "title": "Nième terme d'une suite arithmétique",
+          "tex": "u_n=u_1+(n-1)d",
+          "meaning": "La raison $d$ est la variation constante entre deux termes consécutifs.",
+          "condition": "$n$ entier positif, indexé à partir de $1$, $u_{k+1}-u_k=d$ fixe.",
+          "kind": "proof",
+          "why": "Sommons les $n-1$ identités $u_{k+1}-u_k=d$ de $k=1$ à $n-1$. Les termes intermédiaires s'annulent, il reste $u_n-u_1=(n-1)d$. Pour $n=1$ il n'y a pas d'incrément.",
+          "example": "Le premier rang a $12$ places, chaque suivante en ajoute $2$. Le $10$ième rang a $12+9\\cdot2=30$ places."
+        },
+        {
+          "title": "Somme d'une suite arithmétique",
+          "tex": "S_n=\\frac{n(u_1+u_n)}2",
+          "meaning": "La moyenne de la suite vaut la moyenne des deux extrémités, même pour un nombre impair de rangs.",
+          "condition": "$n\\ge1$ entier, $S_n=u_1+\\cdots+u_n$ et les termes forment une suite arithmétique.",
+          "kind": "proof",
+          "why": "Écrivons $S_n$ dans l'ordre puis dans l'ordre inverse. En additionnant colonne par colonne : $u_k+u_{n+1-k}=2u_1+(n-1)d=u_1+u_n$. Il y a $n$ colonnes et la somme vaut $2S_n$.",
+          "example": "Les dix rangs ci-dessus totalisent $10(12+30)/2=210$ places."
+        }
+      ],
+      "check": {
+        "question": "Une suite a $u_4=17,u_9=37$ avec raison fixe. Calculer $S_{10}$.",
+        "hint": "De la position $4$ à la position $9$, il y a cinq incrémentations.",
+        "solution": "$d=(37-17)/5=4$, donc $u_1=17-3\\cdot4=5$ et $u_{10}=41$. Ainsi $S_{10}=10(5+41)/2=230$."
+      }
+    },
+    {
+      "topic": "sequence",
+      "title": "Suite géométrique et décalage de la somme",
+      "keywords": "suite raison commune progression géométrique terme somme finie",
+      "lead": "Quand chaque rang vaut le double du précédent, multiplier la somme par deux aligne presque tous les termes.",
+      "entries": [
+        {
+          "title": "Nième terme d'une suite géométrique",
+          "tex": "u_n=u_1q^{n-1}\\quad(n\\ge2)",
+          "meaning": "La raison $q$ indique par quel nombre on multiplie à chaque étape. $q<0$ peut alterner les signes.",
+          "condition": "$n$ entier positif, $u_{k+1}=qu_k$. Le premier terme est $u_1$. Inutile de diviser par un terme qui peut valoir $0$.",
+          "kind": "proof",
+          "why": "De $u_2=u_1q$, si $u_k=u_1q^{k-1}$ alors $u_{k+1}=qu_k=u_1q^k$. Récurrence pour tout $n\\ge2$, y compris $q=0$.",
+          "example": "$3,-6,12,-24,\\ldots$ a $q=-2$. Le cinquième terme vaut $3(-2)^4=48$."
+        },
+        {
+          "title": "Somme d'une suite géométrique finie",
+          "tex": "S_n=u_1\\frac{1-q^n}{1-q}\\quad(q\\ne1)",
+          "meaning": "Une formule donne la somme à partir du premier terme, de la raison et du nombre de termes.",
+          "condition": "$n\\ge1$ entier. Pour $q=1$, utiliser $S_n=nu_1$. La somme finie autorise $|q|\\ge1$.",
+          "kind": "proof",
+          "why": "Écrivons $S_n=u_1+\\cdots+u_n$. Multiplions par $q$ : $qS_n=u_2+\\cdots+u_{n+1}$. La différence donne $(1-q)S_n=u_1-u_{n+1}=u_1(1-q^n)$.",
+          "example": "$3-6+12-24+48=3(1-(-2)^5)/(1+2)=33$."
+        }
+      ],
+      "check": {
+        "question": "Calculer $1+2+4+\\cdots+2^{10}$. Pourquoi l'exposant de la formule de somme vaut-il $11$ ?",
+        "hint": "Compter les exposants de $0$ à $10$, bornes comprises.",
+        "solution": "Il y a $11$ termes. La différence des deux cumuls vaut $2^{11}-1$. La somme vaut $2\\,047$, différente du dernier terme $1\\,024$."
+      }
+    },
+    {
+      "topic": "sequence",
+      "title": "Somme infinie et reste",
+      "keywords": "série géométrique convergence somme infinie erreur décimale périodique",
+      "lead": "Après un nombre fini d'étapes, on peut connaître exactement le reste d'une somme infinie.",
+      "entries": [
+        {
+          "title": "Somme infinie d'une suite géométrique",
+          "tex": "S=\\sum_{j=0}^{\\infty}u_1q^j=\\frac{u_1}{1-q}",
+          "meaning": "Une suite de sommes partielles peut tendre vers un nombre fini alors qu'on continue d'additionner.",
+          "condition": "$|q|<1$. Si $u_1\\ne0$ et $|q|\\ge1$, les termes ne tendent pas vers $0$ donc la série diverge. Si $u_1=0$, la somme vaut toujours $0$.",
+          "kind": "proof",
+          "why": "De $S_n=u_1(1-q^n)/(1-q)$, on utilise $q^n\\to0$ pour $|q|<1$. Inversement, si $S_n$ converge alors $u_n=S_n-S_{n-1}\\to0$, ce qui donne la condition nécessaire ci-dessus.",
+          "example": "$0{,}272727\\ldots$ est la somme avec $u_1=27/100$ et $q=1/100$. La valeur exacte est $27/99=3/11$."
+        },
+        {
+          "title": "Reste après n termes",
+          "tex": "R_n=S-S_n=\\frac{u_1q^n}{1-q}",
+          "meaning": "Le signe du reste indique si la somme partielle est sous ou au-dessus de la limite.",
+          "condition": "$|q|<1$, $n\\ge1$ entier. Utiliser $|R_n|$ si seule l'ampleur de l'erreur compte.",
+          "kind": "proof",
+          "why": "Soustraire les deux formules de somme, ou démarrer une nouvelle suite géométrique au terme $u_{n+1}=u_1q^n$ avec la même raison.",
+          "example": "Pour $1-1/2+1/4-\\cdots$, $S=2/3$. Après trois termes, $S_3=3/4$ et $R_3=-1/12$, la somme partielle dépasse donc la limite."
+        }
+      ],
+      "check": {
+        "question": "À partir de combien de termes de $1/2$ dans la série $1/2+1/4+1/8+\\cdots$ l'erreur devient-elle inférieure à $1/100$ ?",
+        "hint": "Comparer $2^n$ à $100$.",
+        "solution": "Le reste vaut $2^{-n}$. Il faut $2^n>100$. Comme $2^6=64$ et $2^7=128$, le plus petit entier est $7$."
+      }
+    },
+    {
+      "topic": "sequence",
+      "title": "Suite récurrente et point fixe",
+      "keywords": "suite récurrente linéaire point fixe limite convergence",
+      "lead": "Plutôt que la valeur absolue à chaque étape, suivez la distance à la valeur invariante de l'itération.",
+      "entries": [
+        {
+          "title": "Ramener la récurrence à une suite géométrique",
+          "tex": "u_{n+1}=qu_n+b,\\qquad L=\\frac b{1-q}",
+          "meaning": "$L$ est un point fixe : si la suite vaut $L$, elle y reste à l'étape suivante.",
+          "condition": "$q,b$ réels fixes, $q\\ne1$. Si $q=1$, la suite est arithmétique de raison $b$.",
+          "kind": "proof",
+          "why": "Résolvons $L=qL+b$ puis retranchons cette identité de la récurrence : $u_{n+1}-L=q(u_n-L)$. La suite des écarts a donc raison $q$.",
+          "example": "Avec $u_{n+1}=0{,}8u_n+6$, la valeur d'équilibre vaut $30$. Si $u_1=10$ alors $u_2=14$, l'écart passe de $20$ à $16$."
+        },
+        {
+          "title": "L'écart après plusieurs étapes",
+          "tex": "u_n=L+(u_1-L)q^{n-1}\\quad(n\\ge2)",
+          "meaning": "Si $|q|<1$, la suite tend vers $L$. Avec $-1<q<0$ et $u_1\\ne L$, elle oscille autour de $L$.",
+          "condition": "Mêmes hypothèses. Si $u_1=L$, la suite reste fixe même pour $|q|>1$.",
+          "kind": "proof",
+          "why": "Appliquons la formule des termes d'une suite géométrique à $v_n=u_n-L$. Pour $|q|<1$, $|v_n|=|u_1-L|\\,|q|^{n-1}\\to0$. Pour $|q|>1$ et $v_1\\ne0$, l'écart croît sans limite.",
+          "example": "Avec $q=0{,}8$ et $u_1=10$, on a $u_4=30-20(0{,}8)^3=19{,}76$."
+        }
+      ],
+      "check": {
+        "question": "Donner $u_1=6$, $u_{n+1}=4-u_n/2$. Trouver la limite et calculer $u_3$.",
+        "hint": "Résoudre $L=4-L/2$. Vérifier le signe et l'ampleur de la raison.",
+        "solution": "$L=8/3$ et $q=-1/2$ avec $|q|<1$, donc la suite tend vers $8/3$. Calcul direct : $u_2=1$, $u_3=7/2$. La formule donne $8/3+(6-8/3)/4=7/2$."
+      }
+    },
+    {
+      "topic": "sequence",
+      "title": "Somme télescopique et récurrence",
+      "keywords": "télescopage annulation successive somme des carrés démonstration récurrence",
+      "lead": "Si chaque terme est la différence de deux valeurs consécutives, tout ce qui est au milieu s'annule tout seul.",
+      "entries": [
+        {
+          "title": "Somme de différences consécutives",
+          "tex": "\\sum_{k=1}^{n}(v_k-v_{k+1})=v_1-v_{n+1}",
+          "meaning": "Seules les deux extrémités subsistent. L'ordre des différences décide du signe du résultat.",
+          "condition": "$n\\ge1$ entier, $v_1,\\ldots,v_{n+1}$ toutes définies.",
+          "kind": "proof",
+          "why": "Écrivons les deux sommes $\\sum_{k=1}^n v_k$ et $\\sum_{k=1}^n v_{k+1}$. Chaque $v_j$ avec $2\\le j\\le n$ apparaît une fois dans chacune, donc disparaît à la soustraction.",
+          "example": "Comme $1/[k(k+1)]=1/k-1/(k+1)$, la somme de $k=1$ à $10$ vaut $1-1/11=10/11$."
+        },
+        {
+          "title": "Somme des carrés des premiers naturels",
+          "tex": "\\sum_{k=1}^{n}k^2=\\frac{n(n+1)(2n+1)}6",
+          "meaning": "La formule ramène une longue somme à trois facteurs. Elle est aussi la clé de la somme de Riemann de $x^2$.",
+          "condition": "$n\\ge1$ entier. Pour la récurrence, il faut le cas de départ et la transition.",
+          "kind": "proof",
+          "why": "Posons $F(n)=n(n+1)(2n+1)/6$. On a $F(1)=1$. En développant, $F(n+1)-F(n)=(n+1)[(n+2)(2n+3)-n(2n+1)]/6=(n+1)^2$. Donc si la formule vaut en $n$, elle vaut en $n+1$.",
+          "example": "$1^2+\\cdots+5^2=5\\cdot6\\cdot11/6=55$."
+        }
+      ],
+      "check": {
+        "question": "Calculer $\\sum_{k=1}^{20}\\dfrac{2}{k(k+2)}$.",
+        "hint": "Décomposer en $1/k-1/(k+2)$. Cette fois il reste deux valeurs à chaque extrémité.",
+        "solution": "Les termes de $1/3$ à $1/20$ s'annulent. Il reste $1+1/2-1/21-1/22=325/231$. Vérification au dénominateur commun $462$ : $(693-22-21)/462=650/462$."
+      }
+    }
+  ],
+  "refs": [
+    {
+      "name": "OpenStax · Algebra and Trigonometry 2e",
+      "url": "https://openstax.org/details/books/algebra-and-trigonometry-2e",
+      "first": 1,
+      "last": 20
+    },
+    {
+      "name": "MathWorld · Cauchy’s Inequality",
+      "url": "https://mathworld.wolfram.com/CauchysInequality.html",
+      "first": 6,
+      "last": 9
+    },
+    {
+      "name": "MIT OpenCourseWare · Single Variable Calculus",
+      "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
+      "first": 16,
+      "last": 20
+    }
+  ]
+}

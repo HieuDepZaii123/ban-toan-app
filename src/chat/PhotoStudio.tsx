@@ -106,76 +106,123 @@ export function PhotoStudio({ start, onDone, onClose }: {
   );
 }
 
-function CameraStage({ onShot, onLibrary, onClose }: {
+type CameraProps = {
   onShot: (canvas: HTMLCanvasElement) => void;
   onLibrary: () => void;
   onClose: () => void;
+};
+type Facing = "environment" | "user";
+
+function CameraStage(props: CameraProps) {
+  const [facing, setFacing] = useState<Facing>("environment");
+  const [attempt, setAttempt] = useState(0);
+  const [active, setActive] = useState(() => !document.hidden);
+
+  useEffect(() => {
+    const visibility = () => setActive(!document.hidden);
+    const hide = () => setActive(false);
+    document.addEventListener("visibilitychange", visibility);
+    window.addEventListener("pagehide", hide);
+    window.addEventListener("pageshow", visibility);
+    return () => {
+      document.removeEventListener("visibilitychange", visibility);
+      window.removeEventListener("pagehide", hide);
+      window.removeEventListener("pageshow", visibility);
+    };
+  }, []);
+
+  // Each request owns its viewfinder and any error. Keep only the chosen lens across visits.
+  if (!active) return null;
+  return <CameraSession
+    key={`${facing}:${attempt}`}
+    {...props}
+    facing={facing}
+    onSwitch={() => setFacing(facing === "environment" ? "user" : "environment")}
+    onRetry={() => setAttempt((n) => n + 1)}
+  />;
+}
+
+function CameraSession({ onShot, onLibrary, onClose, facing, onSwitch, onRetry }: CameraProps & {
+  facing: Facing;
+  onSwitch: () => void;
+  onRetry: () => void;
 }) {
   const lang = useLang();
   const video = useRef<HTMLVideoElement>(null);
   const shutter = useRef<HTMLButtonElement>(null);
-  const [facing, setFacing] = useState<"environment" | "user">("environment");
   const [ready, setReady] = useState(false);
-  const [failed, setFailed] = useState<"" | "denied" | "none">("");
+  const [failure, setFailure] = useState<"denied" | "none" | "">("");
+  const supported = typeof navigator !== "undefined" && !!navigator.mediaDevices?.getUserMedia;
+  const failed = supported ? failure : "none";
   const [cameras, setCameras] = useState(0);
   const [track, setTrack] = useState<MediaStreamTrack | null>(null);
   const [torch, setTorch] = useState(false);
   const [flash, setFlash] = useState(false);
+  const shotTimer = useRef<number | null>(null);
+  const torchPending = useRef(false);
   const view = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ width: 0, height: 0 });
   const frame = useFit(view, size.width, size.height, 0);
 
   useEffect(() => {
+    const videoEl = video.current;
+    if (failed || !videoEl) return;
+    const devices = navigator.mediaDevices;
     let live = true;
     let media: MediaStream | null = null;
-    navigator.mediaDevices
-      .getUserMedia({ video: { facingMode: { ideal: facing }, width: { ideal: 2560 }, height: { ideal: 1440 } }, audio: false })
-      .then((stream) => {
-        if (!live) return stream.getTracks().forEach((item) => item.stop());
-        media = stream;
-        const el = video.current;
-        if (el) {
-          el.srcObject = stream;
-          void el.play().catch(() => { /* muted inline video may autoplay; a refusal just leaves the first frame */ });
-        }
-        setTrack(stream.getVideoTracks()[0] ?? null);
-        void navigator.mediaDevices.enumerateDevices()
-          .then((list) => { if (live) setCameras(list.filter((item) => item.kind === "videoinput").length); })
-          .catch(() => {});
-      })
-      .catch((error: unknown) => {
-        if (!live) return;
-        const name = error instanceof DOMException ? error.name : "";
-        setFailed(name === "NotAllowedError" || name === "SecurityError" ? "denied" : "none");
-      });
+    const ended = () => { if (live) setFailure("none"); };
+    void Promise.resolve().then(async () => {
+      if (!live) return;
+      const stream = await devices.getUserMedia({ video: { facingMode: { ideal: facing }, width: { ideal: 2560 }, height: { ideal: 1440 } }, audio: false });
+      if (!live) return stream.getTracks().forEach((item) => item.stop());
+      media = stream;
+      const lens = stream.getVideoTracks()[0];
+      if (!lens || lens.readyState === "ended") return ended();
+      lens.addEventListener?.("ended", ended);
+      videoEl.srcObject = stream;
+      setTrack(lens);
+      void Promise.resolve().then(() => devices.enumerateDevices())
+        .then((list) => { if (live) setCameras(list.filter((item) => item.kind === "videoinput").length); })
+        .catch(() => {});
+      await videoEl.play();
+    }).catch((error: unknown) => {
+      if (!live) return;
+      const name = error instanceof DOMException ? error.name : "";
+      setFailure(!media && (name === "NotAllowedError" || name === "SecurityError") ? "denied" : "none");
+    });
     return () => {
       live = false;
+      if (shotTimer.current !== null) window.clearTimeout(shotTimer.current);
+      media?.getVideoTracks()[0]?.removeEventListener?.("ended", ended);
+      if (videoEl.srcObject === media) videoEl.srcObject = null;
       media?.getTracks().forEach((item) => item.stop());
-      setReady(false);
-      setTrack(null);
-      setTorch(false);
     };
-  }, [facing]);
+  }, [facing, failed]);
 
   useEffect(() => { if (ready) shutter.current?.focus(); }, [ready]);
 
   const canTorch = (track?.getCapabilities?.() as { torch?: boolean } | undefined)?.torch === true;
 
   function toggleTorch(): void {
-    if (!track) return;
+    if (!track || torchPending.current || !canTorch) return;
+    torchPending.current = true;
     const next = !torch;
-    track.applyConstraints({ advanced: [{ torch: next } as MediaTrackConstraintSet] })
+    void Promise.resolve().then(() => track.applyConstraints({ advanced: [{ torch: next } as MediaTrackConstraintSet] }))
       .then(() => setTorch(next))
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => { torchPending.current = false; });
   }
 
   function shoot(): void {
     const el = video.current;
-    if (!el || !el.videoWidth) return;
+    if (!ready || shotTimer.current !== null || !el || !el.videoWidth) return;
     const canvas = toCanvas(el, el.videoWidth, el.videoHeight);
     if (!canvas) return;
     setFlash(true);
-    window.setTimeout(() => onShot(canvas), 120);
+    shotTimer.current = window.setTimeout(() => {
+      shotTimer.current = null;
+      onShot(canvas);
+    }, 120);
   }
 
   if (failed) {
@@ -188,6 +235,7 @@ function CameraStage({ onShot, onLibrary, onClose }: {
         </p>
         <div className="studio-row">
           <button type="button" className="studio-btn" onClick={onClose}>{t(lang, "Đóng", "Close")}</button>
+          {supported ? <button type="button" className="studio-btn" onClick={onRetry}>{t(lang, "Thử lại", "Retry")}</button> : null}
           <button type="button" className="studio-btn is-primary" onClick={onLibrary}>{t(lang, "Chọn ảnh có sẵn", "Choose a saved picture")}</button>
         </div>
       </div>
@@ -210,6 +258,7 @@ function CameraStage({ onShot, onLibrary, onClose }: {
           ref={video}
           muted
           playsInline
+          onError={() => setFailure("none")}
           className={facing === "user" ? "is-mirror" : undefined}
           onLoadedData={(event) => {
             setSize({ width: event.currentTarget.videoWidth, height: event.currentTarget.videoHeight });
@@ -237,12 +286,12 @@ function CameraStage({ onShot, onLibrary, onClose }: {
           ref={shutter}
           type="button"
           className="studio-shutter"
-          disabled={!ready}
+          disabled={!ready || flash}
           onClick={shoot}
           aria-label={t(lang, "Chụp", "Take photo")}
         />
         {cameras > 1 ? (
-          <button type="button" className="studio-btn" onClick={() => setFacing((side) => (side === "environment" ? "user" : "environment"))}>
+          <button type="button" className="studio-btn" disabled={flash} onClick={onSwitch}>
             {t(lang, "Đổi camera", "Switch")}
           </button>
         ) : <span className="studio-spacer" />}

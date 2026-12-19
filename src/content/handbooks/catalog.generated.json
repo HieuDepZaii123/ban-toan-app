@@ -1,0 +1,892 @@
+[
+  {
+    "slug": "dai-so",
+    "title": "Đại số",
+    "titleEn": "Algebra",
+    "summary": "Đa thức, bất đẳng thức, mũ, logarit và dãy số.",
+    "summaryEn": "Polynomials, inequalities, powers, logs and sequences.",
+    "topics": [
+      {
+        "id": "quadratic",
+        "label": "Hàm số bậc hai",
+        "labelEn": "Quadratic functions"
+      },
+      {
+        "id": "ineq",
+        "label": "Bất đẳng thức",
+        "labelEn": "Inequalities"
+      },
+      {
+        "id": "exp",
+        "label": "Mũ và logarit",
+        "labelEn": "Exponents and logarithms"
+      },
+      {
+        "id": "sequence",
+        "label": "Dãy số",
+        "labelEn": "Sequences"
+      }
+    ],
+    "accent": "0E6960",
+    "count": 40,
+    "pages": [
+      {
+        "n": 2,
+        "topic": "quadratic",
+        "title": "Tách một bình phương",
+        "keywords": "đa thức hằng đẳng thức hiệu bình phương khai triển phân tích nhân tử",
+        "entries": "Bình phương của tổng và hiệu · Hiệu hai bình phương"
+      },
+      {
+        "n": 3,
+        "topic": "quadratic",
+        "title": "Lập phương và nhân tử",
+        "keywords": "bậc ba nhị thức nghiệm đa thức định lý phần dư",
+        "entries": "Khai triển lập phương · Tổng và hiệu hai lập phương"
+      },
+      {
+        "n": 4,
+        "topic": "quadratic",
+        "title": "Đỉnh và nghiệm của parabol",
+        "keywords": "delta biệt thức công thức nghiệm hoàn thành bình phương quadratic vertex",
+        "entries": "Hoàn thành bình phương · Biệt thức và công thức nghiệm"
+      },
+      {
+        "n": 5,
+        "topic": "quadratic",
+        "title": "Đọc hai nghiệm qua hệ số",
+        "keywords": "Viète Viete Viet tổng tích nghiệm biểu thức đối xứng tham số",
+        "entries": "Hệ thức Viète · Tổng bình phương và khoảng cách"
+      },
+      {
+        "n": 6,
+        "topic": "quadratic",
+        "title": "Xét dấu và tìm cực trị trên đoạn",
+        "keywords": "tam thức bất phương trình hàng rào tối ưu cực đại cực tiểu",
+        "entries": "Dấu tam thức bậc hai · Cực trị với điều kiện biên"
+      },
+      {
+        "n": 7,
+        "topic": "ineq",
+        "title": "Đổi dấu và khoảng cách",
+        "keywords": "bất phương trình trị tuyệt đối bất đẳng thức tam giác giá trị tuyệt đối",
+        "entries": "Nhân bất đẳng thức · Bất đẳng thức tam giác trên trục số"
+      },
+      {
+        "n": 8,
+        "topic": "ineq",
+        "title": "Khi nào hai số cân bằng?",
+        "keywords": "AM GM Cauchy trung bình cộng trung bình nhân cực trị đẳng thức",
+        "entries": "Trung bình cộng và trung bình nhân · Tích lớn nhất khi biết tổng"
+      },
+      {
+        "n": 9,
+        "topic": "ineq",
+        "title": "Chặn một tổng các tích",
+        "keywords": "Cauchy Schwarz Bunyakovsky Bunhiacopxki Titu Engel phân thức",
+        "entries": "Cauchy–Schwarz trong hai chiều · Dạng phân thức của Cauchy–Schwarz"
+      },
+      {
+        "n": 10,
+        "topic": "ineq",
+        "title": "Chọn đúng trung bình",
+        "keywords": "trung bình điều hòa toàn phương RMS hiệu suất vận tốc",
+        "entries": "Trung bình điều hòa · Chuỗi bốn trung bình"
+      },
+      {
+        "n": 11,
+        "topic": "exp",
+        "title": "Căn bậc hai và dấu",
+        "keywords": "căn thức căn chính tích thương khai căn giá trị tuyệt đối",
+        "entries": "Căn của một bình phương · Căn của tích và thương"
+      },
+      {
+        "n": 12,
+        "topic": "exp",
+        "title": "Liên hợp và nghiệm ngoại lai",
+        "keywords": "trục căn thức khử căn bình phương phương trình vô tỉ",
+        "entries": "Trục căn thức ở mẫu · Bình phương có điều kiện"
+      },
+      {
+        "n": 13,
+        "topic": "exp",
+        "title": "Từ căn bậc n đến số mũ thực",
+        "keywords": "lũy thừa mũ hữu tỉ số mũ âm mũ không cơ số",
+        "entries": "Số mũ hữu tỉ · Nhân và lồng lũy thừa"
+      },
+      {
+        "n": 14,
+        "topic": "exp",
+        "title": "Vì sao logarit biến tích thành tổng?",
+        "keywords": "logarit cơ số đổi cơ số log ln logarithm",
+        "entries": "Tích, thương và lũy thừa · Đổi cơ số"
+      },
+      {
+        "n": 15,
+        "topic": "exp",
+        "title": "Phương trình và bất phương trình mũ",
+        "keywords": "đơn điệu hàm ngược logarit cơ số nhỏ hơn một đổi chiều",
+        "entries": "Thứ tự của lũy thừa · Khử logarit đúng miền"
+      },
+      {
+        "n": 16,
+        "topic": "exp",
+        "title": "Tăng gấp đôi và giảm còn một nửa",
+        "keywords": "chu kỳ bán rã lãi kép tăng trưởng phân rã thời gian",
+        "entries": "Thời gian đạt một ngưỡng · Chu kỳ bán rã"
+      },
+      {
+        "n": 17,
+        "topic": "sequence",
+        "title": "Cấp số cộng và phép ghép cặp",
+        "keywords": "dãy số công sai arithmetic progression số hạng tổng",
+        "entries": "Số hạng thứ n của cấp số cộng · Tổng cấp số cộng"
+      },
+      {
+        "n": 18,
+        "topic": "sequence",
+        "title": "Cấp số nhân và phép dịch tổng",
+        "keywords": "dãy số công bội geometric progression số hạng tổng hữu hạn",
+        "entries": "Số hạng thứ n của cấp số nhân · Tổng cấp số nhân hữu hạn"
+      },
+      {
+        "n": 19,
+        "topic": "sequence",
+        "title": "Cộng vô hạn và phần còn thiếu",
+        "keywords": "chuỗi hình học hội tụ tổng vô hạn sai số số thập phân tuần hoàn",
+        "entries": "Tổng vô hạn của cấp số nhân · Phần dư sau n số hạng"
+      },
+      {
+        "n": 20,
+        "topic": "sequence",
+        "title": "Truy hồi và điểm cố định",
+        "keywords": "dãy số truy hồi tuyến tính điểm bất động giới hạn lặp ổn định",
+        "entries": "Đưa truy hồi về cấp số nhân · Sai lệch qua nhiều bước"
+      },
+      {
+        "n": 21,
+        "topic": "sequence",
+        "title": "Tổng rút gọn và quy nạp",
+        "keywords": "telescoping khử liên tiếp tổng bình phương chứng minh quy nạp",
+        "entries": "Tổng các hiệu liên tiếp · Tổng bình phương các số tự nhiên đầu tiên"
+      }
+    ]
+  },
+  {
+    "slug": "giai-tich",
+    "title": "Lượng giác và giải tích",
+    "titleEn": "Trigonometry and calculus",
+    "summary": "Góc quay, giới hạn, đạo hàm, khảo sát và tích phân.",
+    "summaryEn": "Angles, limits, derivatives, curve sketching and integrals.",
+    "topics": [
+      {
+        "id": "trig",
+        "label": "Lượng giác",
+        "labelEn": "Trigonometry"
+      },
+      {
+        "id": "limit",
+        "label": "Giới hạn",
+        "labelEn": "Limits"
+      },
+      {
+        "id": "derivative",
+        "label": "Đạo hàm",
+        "labelEn": "Derivatives"
+      },
+      {
+        "id": "survey",
+        "label": "Khảo sát hàm số",
+        "labelEn": "Curve sketching"
+      },
+      {
+        "id": "integral",
+        "label": "Tích phân",
+        "labelEn": "Integrals"
+      }
+    ],
+    "accent": "245C8F",
+    "count": 50,
+    "pages": [
+      {
+        "n": 2,
+        "topic": "trig",
+        "title": "Góc quay và cung tròn",
+        "keywords": "radian độ độ dài cung diện tích quạt tròn",
+        "entries": "Từ độ sang radian · Diện tích hình quạt"
+      },
+      {
+        "n": 3,
+        "topic": "trig",
+        "title": "Đọc đường tròn lượng giác",
+        "keywords": "sin cos tan cot Pythagore đường tròn đơn vị góc đặc biệt",
+        "entries": "Hệ thức cơ bản · Tang và hệ số góc"
+      },
+      {
+        "n": 4,
+        "topic": "trig",
+        "title": "Quay hai lần và công thức cộng",
+        "keywords": "sin cos góc cộng trừ rotation hiệu góc đối xứng",
+        "entries": "Sin của tổng và hiệu · Cosin của tổng và hiệu"
+      },
+      {
+        "n": 5,
+        "topic": "trig",
+        "title": "Góc đôi, hạ bậc và đổi tích",
+        "keywords": "nhân đôi bình phương sin cos biến đổi tích thành tổng",
+        "entries": "Công thức góc đôi và hạ bậc · Đổi tích thành tổng"
+      },
+      {
+        "n": 6,
+        "topic": "trig",
+        "title": "Tìm đủ nghiệm theo chu kỳ",
+        "keywords": "phương trình lượng giác nghiệm tổng quát tuần hoàn sin cos tan",
+        "entries": "Phương trình sin và cosin · Phương trình tang"
+      },
+      {
+        "n": 7,
+        "topic": "limit",
+        "title": "Đủ gần nghĩa là gì?",
+        "keywords": "epsilon N giới hạn dãy số nghịch đảo hội tụ tỉ số đa thức",
+        "entries": "Tiêu chuẩn sai số của giới hạn dãy · Tỉ số hai biểu thức bậc nhất"
+      },
+      {
+        "n": 8,
+        "topic": "limit",
+        "title": "Điểm bị khuyết và dạng 0 trên 0",
+        "keywords": "liên hợp giới hạn hàm số rút gọn vô định khử nhân tử",
+        "entries": "Khử một nhân tử chung · Khử căn bằng liên hợp"
+      },
+      {
+        "n": 9,
+        "topic": "limit",
+        "title": "Hai giới hạn lượng giác nền tảng",
+        "keywords": "định lý kẹp sin x trên x cos radian vô cùng bé",
+        "entries": "Giới hạn sin trên góc · Độ lệch của cosin so với một"
+      },
+      {
+        "n": 10,
+        "topic": "limit",
+        "title": "Giới hạn mũ và logarit",
+        "keywords": "số e Euler tăng trưởng liên tục lãi kép ln tương đương",
+        "entries": "Logarit gần một · Giới hạn mũ liên tục"
+      },
+      {
+        "n": 11,
+        "topic": "limit",
+        "title": "Liên tục và sự tồn tại nghiệm",
+        "keywords": "giới hạn một phía Bolzano giá trị trung gian chia đôi bisection",
+        "entries": "Nối hai nhánh liên tục · Nghiệm nằm giữa hai đầu đoạn"
+      },
+      {
+        "n": 12,
+        "topic": "derivative",
+        "title": "Từ cát tuyến đến tiếp tuyến",
+        "keywords": "đạo hàm định nghĩa số gia vi phân hệ số góc tốc độ tức thời tangent",
+        "entries": "Đạo hàm tại một điểm · Phương trình tiếp tuyến"
+      },
+      {
+        "n": 13,
+        "topic": "derivative",
+        "title": "Lũy thừa và tính tuyến tính",
+        "keywords": "đạo hàm đa thức nhị thức Newton hệ số bậc",
+        "entries": "Đạo hàm của lũy thừa nguyên dương · Tách tổng và hệ số"
+      },
+      {
+        "n": 14,
+        "topic": "derivative",
+        "title": "Tích, nghịch đảo và thương",
+        "keywords": "quy tắc đạo hàm nhân chia hàm hữu tỉ product quotient",
+        "entries": "Quy tắc tích · Quy tắc thương"
+      },
+      {
+        "n": 15,
+        "topic": "derivative",
+        "title": "Hàm hợp và các hàm lượng giác",
+        "keywords": "quy tắc dây chuyền chain rule sin cos tan hàm trong",
+        "entries": "Quy tắc dây chuyền · Đạo hàm sin và cosin"
+      },
+      {
+        "n": 16,
+        "topic": "derivative",
+        "title": "Hàm mũ và logarit",
+        "keywords": "đạo hàm ln log cơ số a số e số mũ thực",
+        "entries": "Đạo hàm của logarit · Đạo hàm của hàm mũ"
+      },
+      {
+        "n": 17,
+        "topic": "survey",
+        "title": "Từ dấu đạo hàm đến chiều biến thiên",
+        "keywords": "khảo sát hàm số định lý giá trị trung bình Lagrange Rolle đơn điệu cực trị",
+        "entries": "Định lý giá trị trung bình · Tiêu chuẩn tăng và giảm"
+      },
+      {
+        "n": 18,
+        "topic": "survey",
+        "title": "Điểm dừng, cực trị và biên",
+        "keywords": "Fermat cực đại cực tiểu giá trị lớn nhất nhỏ nhất bảng biến thiên",
+        "entries": "Điều kiện cần tại cực trị trong · So sánh giá trị trên đoạn đóng"
+      },
+      {
+        "n": 19,
+        "topic": "survey",
+        "title": "Tiệm cận và lỗ khuyết",
+        "keywords": "tiệm cận đứng ngang xiên phân thức hữu tỉ bậc nhất trên bậc nhất",
+        "entries": "Phân thức bậc nhất trên bậc nhất · Tìm tiệm cận xiên"
+      },
+      {
+        "n": 20,
+        "topic": "survey",
+        "title": "Đếm giao điểm theo tham số",
+        "keywords": "bậc ba bậc bốn trùng phương biện luận số nghiệm phân biệt",
+        "entries": "Hàm bậc ba có hai điểm quay đầu · Đổi biến trong hàm trùng phương"
+      },
+      {
+        "n": 21,
+        "topic": "integral",
+        "title": "Nguyên hàm và hằng số C",
+        "keywords": "bảng nguyên hàm x mũ âm logarit tích phân bất định",
+        "entries": "Họ nguyên hàm trên một khoảng · Lũy thừa và ngoại lệ số mũ âm một"
+      },
+      {
+        "n": 22,
+        "topic": "integral",
+        "title": "Tổng Riemann và định lý cơ bản",
+        "keywords": "diện tích có dấu Newton Leibniz tích phân xác định cộng dồn",
+        "entries": "Tổng của các lát nhỏ · Công thức Newton–Leibniz"
+      },
+      {
+        "n": 23,
+        "topic": "integral",
+        "title": "Đổi biến và đổi cận",
+        "keywords": "tích phân phép thế hàm hợp substitution đổi biến lượng giác",
+        "entries": "Đặt biến phụ · Đổi cả hai cận"
+      },
+      {
+        "n": 24,
+        "topic": "integral",
+        "title": "Tích phân từng phần",
+        "keywords": "từng phần nguyên hàm x e mũ x logarit tích phân lặp",
+        "entries": "Đảo quy tắc đạo hàm tích · Nguyên hàm của logarit"
+      },
+      {
+        "n": 25,
+        "topic": "integral",
+        "title": "Diện tích, độ dời và quãng đường",
+        "keywords": "giá trị tuyệt đối giao điểm đổi dấu vận tốc signed area",
+        "entries": "Diện tích giữa hai đồ thị · Độ dời và quãng đường"
+      },
+      {
+        "n": 26,
+        "topic": "integral",
+        "title": "Thể tích qua lát cắt",
+        "keywords": "khối tròn xoay đĩa vành khăn Cavalieri mặt cắt",
+        "entries": "Phương pháp lát cắt · Đĩa tròn và vành khăn"
+      }
+    ]
+  },
+  {
+    "slug": "hinh-hoc",
+    "title": "Hình học",
+    "titleEn": "Geometry",
+    "summary": "Vectơ, tọa độ, tam giác, đường tròn và khối không gian.",
+    "summaryEn": "Vectors, coordinates, triangles, circles and solids.",
+    "topics": [
+      {
+        "id": "vector",
+        "label": "Vectơ và ma trận",
+        "labelEn": "Vectors and matrices"
+      },
+      {
+        "id": "analytic",
+        "label": "Hình giải tích",
+        "labelEn": "Coordinate geometry"
+      },
+      {
+        "id": "triangle",
+        "label": "Hình phẳng và không gian",
+        "labelEn": "Plane and solid figures"
+      }
+    ],
+    "accent": "8C412A",
+    "count": 40,
+    "pages": [
+      {
+        "n": 2,
+        "topic": "vector",
+        "title": "Điểm đầu, điểm cuối và độ dài",
+        "keywords": "vectơ tọa độ Oxy Oxyz khoảng cách quy tắc ba điểm Pythagore",
+        "entries": "Quy tắc ba điểm · Độ dài vectơ trong không gian"
+      },
+      {
+        "n": 3,
+        "topic": "vector",
+        "title": "Trung điểm và trọng tâm",
+        "keywords": "trung tuyến tọa độ chia đoạn tỉ số 2 1 barycenter",
+        "entries": "Chia một đoạn theo tỉ lệ · Trọng tâm tam giác"
+      },
+      {
+        "n": 4,
+        "topic": "vector",
+        "title": "Góc và hình chiếu vuông góc",
+        "keywords": "tích vô hướng dot product cosin trực giao projection",
+        "entries": "Tích vô hướng và góc · Vectơ hình chiếu"
+      },
+      {
+        "n": 5,
+        "topic": "vector",
+        "title": "Định thức và diện tích có hướng",
+        "keywords": "ma trận cấp hai định thức cùng phương thẳng hàng diện tích tam giác determinant",
+        "entries": "Định thức hai vectơ · Diện tích tam giác theo tọa độ"
+      },
+      {
+        "n": 6,
+        "topic": "vector",
+        "title": "Hệ hai ẩn và ma trận nghịch đảo",
+        "keywords": "Cramer giải hệ tuyến tính ma trận vuông cấp hai suy biến",
+        "entries": "Quy tắc Cramer cho hai ẩn · Nghịch đảo ma trận cấp hai"
+      },
+      {
+        "n": 7,
+        "topic": "analytic",
+        "title": "Hai cách viết đường thẳng",
+        "keywords": "Oxy phương trình tổng quát tham số pháp tuyến chỉ phương đường thẳng",
+        "entries": "Dạng tham số · Dạng tổng quát"
+      },
+      {
+        "n": 8,
+        "topic": "analytic",
+        "title": "Chân đường vuông góc và khoảng cách",
+        "keywords": "khoảng cách điểm đường thẳng đối xứng hình chiếu Oxy Oxyz",
+        "entries": "Khoảng cách từ điểm đến đường thẳng · Chân chiếu và điểm đối xứng"
+      },
+      {
+        "n": 9,
+        "topic": "analytic",
+        "title": "Đường tròn và tiếp tuyến",
+        "keywords": "Oxy tâm bán kính hoàn thành bình phương dây cung",
+        "entries": "Từ dạng khai triển về tâm và bán kính · Tiếp tuyến tại một điểm của đường tròn"
+      },
+      {
+        "n": 10,
+        "topic": "analytic",
+        "title": "Mặt phẳng trong không gian",
+        "keywords": "Oxyz pháp tuyến tích có hướng cross product khoảng cách điểm mặt phẳng",
+        "entries": "Phương trình mặt phẳng và khoảng cách · Pháp tuyến từ hai vectơ"
+      },
+      {
+        "n": 11,
+        "topic": "analytic",
+        "title": "Đường thẳng gặp mặt phẳng",
+        "keywords": "Oxyz giao điểm song song vuông góc góc giữa đường và mặt",
+        "entries": "Tham số giao điểm · Góc giữa đường thẳng và mặt phẳng"
+      },
+      {
+        "n": 12,
+        "topic": "analytic",
+        "title": "Mặt cầu và thiết diện tròn",
+        "keywords": "Oxyz phương trình mặt cầu thiết diện cắt mặt phẳng tiếp xúc",
+        "entries": "Phương trình mặt cầu · Bán kính đường tròn giao tuyến"
+      },
+      {
+        "n": 13,
+        "topic": "triangle",
+        "title": "Trung tuyến và phân giác",
+        "keywords": "đường đặc biệt Apollonius tam giác đường phân giác trong",
+        "entries": "Độ dài trung tuyến · Định lý phân giác trong"
+      },
+      {
+        "n": 14,
+        "topic": "triangle",
+        "title": "Từ góc vuông đến định lý cosin",
+        "keywords": "Pythagore Pitago cosine rule tam giác tù nhọn cạnh góc xen giữa",
+        "entries": "Định lý Pythagore · Định lý cosin"
+      },
+      {
+        "n": 15,
+        "topic": "triangle",
+        "title": "Diện tích và định lý sin",
+        "keywords": "tam giác công thức sin bán kính ngoại tiếp chiều cao đường kính",
+        "entries": "Diện tích từ hai cạnh và góc xen giữa · Định lý sin mở rộng"
+      },
+      {
+        "n": 16,
+        "topic": "triangle",
+        "title": "Ba cạnh và bán kính nội tiếp",
+        "keywords": "Heron Hê rông nửa chu vi đường tròn nội tiếp tam giác",
+        "entries": "Công thức Heron · Diện tích qua bán kính nội tiếp"
+      },
+      {
+        "n": 17,
+        "topic": "triangle",
+        "title": "Góc nội tiếp và tứ giác nội tiếp",
+        "keywords": "đường tròn cung chắn góc ở tâm định lý Thales góc đối",
+        "entries": "Góc nội tiếp chắn một cung · Hai góc đối của tứ giác nội tiếp"
+      },
+      {
+        "n": 18,
+        "topic": "triangle",
+        "title": "Đa giác đều và hình tròn",
+        "keywords": "tổng góc đa giác đều diện tích hình tròn chu vi apothem",
+        "entries": "Diện tích đa giác đều · Chu vi đường tròn và diện tích đĩa"
+      },
+      {
+        "n": 19,
+        "topic": "triangle",
+        "title": "Đáy, chiều cao và hệ số một phần ba",
+        "keywords": "thể tích lăng trụ trụ chóp nón khối đa diện Cavalieri",
+        "entries": "Khối lăng trụ và khối trụ · Khối chóp và khối nón"
+      },
+      {
+        "n": 20,
+        "topic": "triangle",
+        "title": "Đường vuông góc và tứ diện đều",
+        "keywords": "không gian vuông góc mặt phẳng tứ diện đều thể tích đường cao",
+        "entries": "Kiểm tra đường vuông góc mặt phẳng · Chiều cao và thể tích tứ diện đều"
+      },
+      {
+        "n": 21,
+        "topic": "triangle",
+        "title": "Thể tích và diện tích mặt cầu",
+        "keywords": "khối tròn xoay hình cầu Archimedes lát cắt",
+        "entries": "Thể tích khối cầu · Diện tích mặt cầu"
+      }
+    ]
+  },
+  {
+    "slug": "dai-hoc",
+    "title": "Toán đại học",
+    "titleEn": "University maths",
+    "summary": "Đại số tuyến tính, chuỗi và giải tích nhiều biến.",
+    "summaryEn": "Linear algebra, series and multivariable calculus.",
+    "topics": [
+      {
+        "id": "linear-algebra",
+        "label": "Đại số tuyến tính",
+        "labelEn": "Linear algebra"
+      },
+      {
+        "id": "calculus-advanced",
+        "label": "Giải tích nâng cao",
+        "labelEn": "Advanced calculus"
+      }
+    ],
+    "accent": "604982",
+    "count": 30,
+    "pages": [
+      {
+        "n": 2,
+        "topic": "linear-algebra",
+        "title": "Ma trận là một phép biến đổi",
+        "keywords": "đại số tuyến tính nhân ma trận chuyển vị tích linear algebra matrix",
+        "entries": "Ảnh của một vectơ · Hợp hai phép biến đổi"
+      },
+      {
+        "n": 3,
+        "topic": "linear-algebra",
+        "title": "Khử Gauss và hạng của hệ",
+        "keywords": "ma trận bậc thang số ẩn tự do tương thích vô nghiệm duy nhất",
+        "entries": "Phép khử bảo toàn tập nghiệm · Tiêu chuẩn hạng cho hệ tuyến tính"
+      },
+      {
+        "n": 4,
+        "topic": "linear-algebra",
+        "title": "Cơ sở và số chiều",
+        "keywords": "tổ hợp tuyến tính span không gian con độc lập tuyến tính kernel rank nullity hạt nhân",
+        "entries": "Tọa độ trong một cơ sở · Định lý hạng và số chiều hạt nhân"
+      },
+      {
+        "n": 5,
+        "topic": "linear-algebra",
+        "title": "Định thức và khả nghịch",
+        "keywords": "định thức tam giác đổi hàng tích ma trận nghịch đảo determinant invertible",
+        "entries": "Định thức của tích · Khi nào có nghịch đảo?"
+      },
+      {
+        "n": 6,
+        "topic": "linear-algebra",
+        "title": "Trị riêng và chéo hóa",
+        "keywords": "eigenvalue eigenvector vectơ riêng đa thức đặc trưng lũy thừa ma trận",
+        "entries": "Điều kiện có vectơ riêng · Lũy thừa nhờ chéo hóa"
+      },
+      {
+        "n": 7,
+        "topic": "linear-algebra",
+        "title": "Trực giao và Gram–Schmidt",
+        "keywords": "chuẩn hóa trực chuẩn hình chiếu cơ sở QR dot product",
+        "entries": "Hình chiếu lên không gian con · Trực chuẩn hóa Gram–Schmidt"
+      },
+      {
+        "n": 8,
+        "topic": "linear-algebra",
+        "title": "Khi hệ không có nghiệm đúng",
+        "keywords": "bình phương tối thiểu OLS hồi quy chuẩn tắc least squares",
+        "entries": "Phương trình chuẩn · Nghiệm khi đủ hạng cột"
+      },
+      {
+        "n": 9,
+        "topic": "calculus-advanced",
+        "title": "Chuỗi hội tụ và phản ví dụ điều hòa",
+        "keywords": "tổng riêng điều kiện cần so sánh chuỗi p harmonic series",
+        "entries": "Điều kiện cần để chuỗi hội tụ · Chuỗi p"
+      },
+      {
+        "n": 10,
+        "topic": "calculus-advanced",
+        "title": "Tiêu chuẩn tỉ số và chuỗi lũy thừa",
+        "keywords": "hội tụ tuyệt đối d'Alembert bán kính hội tụ chuỗi đan dấu",
+        "entries": "Tiêu chuẩn tỉ số · Bán kính hội tụ từ hệ số"
+      },
+      {
+        "n": 11,
+        "topic": "calculus-advanced",
+        "title": "Taylor và độ chính xác của xấp xỉ",
+        "keywords": "Maclaurin đa thức phần dư Lagrange sai số Taylor",
+        "entries": "Đa thức Taylor bậc n · Chặn sai số Taylor"
+      },
+      {
+        "n": 12,
+        "topic": "calculus-advanced",
+        "title": "Đạo hàm riêng và vi phân",
+        "keywords": "hàm nhiều biến khả vi mặt phẳng tiếp xúc sai số tuyến tính",
+        "entries": "Đạo hàm riêng · Xấp xỉ tuyến tính"
+      },
+      {
+        "n": 13,
+        "topic": "calculus-advanced",
+        "title": "Gradient và hướng tăng nhanh nhất",
+        "keywords": "đạo hàm theo hướng đường mức chain rule đa biến gradient",
+        "entries": "Đạo hàm theo hướng đơn vị · Hướng tăng dốc nhất"
+      },
+      {
+        "n": 14,
+        "topic": "calculus-advanced",
+        "title": "Điểm dừng và ma trận Hessian",
+        "keywords": "cực trị hai biến đạo hàm cấp hai yên ngựa biệt thức",
+        "entries": "Điều kiện cần ở miền trong · Phép thử đạo hàm cấp hai"
+      },
+      {
+        "n": 15,
+        "topic": "calculus-advanced",
+        "title": "Lagrange và ràng buộc",
+        "keywords": "nhân tử Lagrange cực trị có điều kiện đường tròn tối ưu",
+        "entries": "Phương trình nhân tử Lagrange · Cực trị của hàm tuyến tính trên đường tròn"
+      },
+      {
+        "n": 16,
+        "topic": "calculus-advanced",
+        "title": "Tích phân kép và tọa độ cực",
+        "keywords": "Fubini Jacobian đổi thứ tự miền tam giác đĩa tròn tích phân bội",
+        "entries": "Tính theo từng lát đứng · Phần tử diện tích trong tọa độ cực"
+      }
+    ]
+  },
+  {
+    "slug": "ung-dung",
+    "title": "Toán ứng dụng",
+    "titleEn": "Applied maths",
+    "summary": "Đời sống, khoa học, dữ liệu, học máy và tài chính.",
+    "summaryEn": "Everyday maths, science, data, machine learning and finance.",
+    "topics": [
+      {
+        "id": "doi-song",
+        "label": "Toán trong đời sống",
+        "labelEn": "Maths in everyday life"
+      },
+      {
+        "id": "chuyen",
+        "label": "Toán chuyên",
+        "labelEn": "Problem solving"
+      },
+      {
+        "id": "vat-ly",
+        "label": "Vật lý toán",
+        "labelEn": "Maths in physics"
+      },
+      {
+        "id": "hoa",
+        "label": "Hóa tính toán",
+        "labelEn": "Chemistry calculations"
+      },
+      {
+        "id": "python",
+        "label": "Lập trình toán",
+        "labelEn": "Maths programming"
+      },
+      {
+        "id": "du-lieu",
+        "label": "Ứng dụng dữ liệu",
+        "labelEn": "Data in practice"
+      },
+      {
+        "id": "may-hoc",
+        "label": "Học máy",
+        "labelEn": "Machine learning"
+      },
+      {
+        "id": "tai-chinh",
+        "label": "Tài chính",
+        "labelEn": "Finance"
+      },
+      {
+        "id": "dinh-gia",
+        "label": "Dòng tiền và định giá",
+        "labelEn": "Cash flow and valuation"
+      },
+      {
+        "id": "cau-truc-von",
+        "label": "Cấu trúc vốn",
+        "labelEn": "Capital structure"
+      },
+      {
+        "id": "ke-toan",
+        "label": "Kế toán",
+        "labelEn": "Accounting"
+      }
+    ],
+    "accent": "426126",
+    "count": 40,
+    "pages": [
+      {
+        "n": 2,
+        "topic": "doi-song",
+        "title": "Hai lần thay đổi phần trăm",
+        "keywords": "phần trăm giảm giá tăng giá giá gốc điểm phần trăm hệ số",
+        "entries": "Ghép các mức tăng và giảm · Tỉ lệ cần để trở lại giá cũ"
+      },
+      {
+        "n": 3,
+        "topic": "doi-song",
+        "title": "Đo chiều cao mà không cần leo",
+        "keywords": "đo đạc độ dốc tang tam giác đồng dạng bóng nắng chiều cao",
+        "entries": "Dùng góc ngẩng · Dùng tỉ số bóng"
+      },
+      {
+        "n": 4,
+        "topic": "chuyen",
+        "title": "Đếm theo hai cách và nguyên lý ngăn kéo",
+        "keywords": "đề chuyên Dirichlet pigeonhole bắt tay đếm đôi",
+        "entries": "Nguyên lý ngăn kéo · Đếm lượt bắt tay"
+      },
+      {
+        "n": 5,
+        "topic": "vat-ly",
+        "title": "Tốc độ, vận tốc và gia tốc",
+        "keywords": "s vt chuyển động thẳng đều rơi tự do vận tốc gia tốc không đổi",
+        "entries": "Đường đi khi tốc độ không đổi · Chuyển động thẳng có gia tốc không đổi"
+      },
+      {
+        "n": 6,
+        "topic": "vat-ly",
+        "title": "Kiểm tra một phương trình chuyển động",
+        "keywords": "phương trình vi phân chuyển động lực cản tuyến tính dao động điều hòa lò xo",
+        "entries": "Rơi với lực cản tuyến tính · Dao động điều hòa"
+      },
+      {
+        "n": 7,
+        "topic": "hoa",
+        "title": "Nồng độ và thang pH",
+        "keywords": "hóa tính toán mol lít hoạt độ ion logarit",
+        "entries": "Nồng độ lượng chất · pH và hoạt độ"
+      },
+      {
+        "n": 8,
+        "topic": "python",
+        "title": "Một vòng lặp đang tính gì?",
+        "keywords": "lập trình toán Python for range tổng tích lũy Horner",
+        "entries": "Cộng dồn các số nguyên · Tính đa thức bằng sơ đồ Horner"
+      },
+      {
+        "n": 9,
+        "topic": "python",
+        "title": "Chia đôi và kiểm soát sai số",
+        "keywords": "giải gần đúng bisection thuật toán số căn bậc hai",
+        "entries": "Giữ lại một nửa đoạn · Sai số của trung điểm"
+      },
+      {
+        "n": 10,
+        "topic": "du-lieu",
+        "title": "Gộp dữ liệu mà không mất trọng số",
+        "keywords": "trung bình có trọng số trung bình cộng độ lệch chuẩn mô tả nhóm",
+        "entries": "Trung bình gộp · Độ lệch chuẩn mô tả"
+      },
+      {
+        "n": 11,
+        "topic": "du-lieu",
+        "title": "Đọc hai biến trên mặt phẳng",
+        "keywords": "Oxy tương quan Pearson hệ số r không nhân quả độ lệch chuẩn hóa ngoại lệ",
+        "entries": "Chuẩn hóa từng biến · Hệ số tương quan tuyến tính Pearson"
+      },
+      {
+        "n": 12,
+        "topic": "may-hoc",
+        "title": "Dự đoán và đo sai số",
+        "keywords": "học máy hồi quy tuyến tính thời gian giao hàng hàm mất mát MSE regression",
+        "entries": "Hồi quy tuyến tính một biến · Mất mát bình phương trung bình"
+      },
+      {
+        "n": 13,
+        "topic": "may-hoc",
+        "title": "Một bước học của mô hình",
+        "keywords": "gradient descent giảm gradient learning rate đạo hàm hàm mất mát",
+        "entries": "Đạo hàm của mất mát bình phương · Cập nhật theo hướng giảm"
+      },
+      {
+        "n": 14,
+        "topic": "may-hoc",
+        "title": "Từ điểm số đến xác suất lớp",
+        "keywords": "sigmoid logistic softmax entropy chéo cross entropy phân loại",
+        "entries": "Sigmoid và softmax · Entropy chéo của nhãn lớp"
+      },
+      {
+        "n": 15,
+        "topic": "tai-chinh",
+        "title": "Lãi đơn và lãi kép",
+        "keywords": "tài chính lãi suất tăng trưởng số dư hệ số ghép lãi compound interest",
+        "entries": "Lãi đơn · Lãi kép"
+      },
+      {
+        "n": 16,
+        "topic": "tai-chinh",
+        "title": "Góp đều và sức mua",
+        "keywords": "niên kim cuối kỳ lạm phát lãi suất thực dòng tiền đều",
+        "entries": "Giá trị cuối kỳ của khoản góp đều · Mức thay đổi sức mua"
+      },
+      {
+        "n": 17,
+        "topic": "dinh-gia",
+        "title": "Đưa dòng tiền về cùng thời điểm",
+        "keywords": "hiện giá giá trị hiện tại ròng NPV PV DCF chiết khấu tài chính",
+        "entries": "Hiện giá một khoản tiền · Giá trị hiện tại ròng"
+      },
+      {
+        "n": 18,
+        "topic": "dinh-gia",
+        "title": "Dòng tiền kéo dài và tăng trưởng đều",
+        "keywords": "niên kim vĩnh cửu Gordon cổ tức giá trị cuối kỳ terminal value",
+        "entries": "Dòng tiền đều vĩnh cửu · Mô hình tăng trưởng Gordon"
+      },
+      {
+        "n": 19,
+        "topic": "cau-truc-von",
+        "title": "Đòn bẩy và chi phí vốn",
+        "keywords": "Modigliani Miller MM WACC vốn chủ sở hữu nợ vay không thuế",
+        "entries": "Modigliani–Miller I trong mô hình không thuế · Modigliani–Miller II và chi phí vốn bình quân"
+      },
+      {
+        "n": 20,
+        "topic": "ke-toan",
+        "title": "Tài sản, lợi nhuận và tiền mặt",
+        "keywords": "phương trình kế toán bảng cân đối doanh thu chi phí dòng tiền",
+        "entries": "Phương trình kế toán · Lợi nhuận và thay đổi tiền mặt"
+      },
+      {
+        "n": 21,
+        "topic": "ke-toan",
+        "title": "Cần bán bao nhiêu để hòa vốn?",
+        "keywords": "điểm hòa vốn lãi góp chi phí cố định biến phí doanh thu break even",
+        "entries": "Lợi nhuận theo số lượng · Ngưỡng bán không lỗ"
+      }
+    ]
+  }
+]

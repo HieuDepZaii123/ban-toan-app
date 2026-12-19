@@ -1,4 +1,5 @@
 import { useEffect, useState, type AnchorHTMLAttributes, type ReactNode } from "react";
+import { englishHref, routePath } from "./langPath.ts";
 import { RouteContext } from "./routeContext.ts";
 import { useRoute } from "./useRoute.ts";
 
@@ -16,7 +17,8 @@ export function RouteProvider({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("popstate", onPop);
   }, []);
 
-  const go = (href: string, mode: "push" | "replace" = "push") => {
+  const go = (rawHref: string, mode: "push" | "replace" = "push") => {
+    const href = englishHref(loc.path, rawHref);
     const url = new URL(href, window.location.origin);
     let path = url.pathname;
     if (path.length > 1 && path.endsWith("/")) path = path.slice(0, -1);
@@ -28,7 +30,18 @@ export function RouteProvider({ children }: { children: ReactNode }) {
     if (mode === "push") window.scrollTo(0, 0);
   };
 
-  return <RouteContext.Provider value={{ path: loc.path, search: loc.search, go }}>{children}</RouteContext.Provider>;
+  // Unlike normal links, changing edition must be able to leave /en.
+  // Keep the query, fragment and history entry for the same document.
+  const replaceEdition = (lang: "vi" | "en") => {
+    const base = routePath(loc.path);
+    const url = new URL(window.location.href);
+    url.pathname = lang === "en" ? englishHref("/en", base) : base;
+    if (url.pathname === window.location.pathname) return;
+    window.history.replaceState(window.history.state, "", url);
+    setLoc(current());
+  };
+
+  return <RouteContext.Provider value={{ ...loc, go, replaceEdition }}>{children}</RouteContext.Provider>;
 }
 
 export function A({
@@ -44,10 +57,11 @@ export function A({
   className?: string;
   children: ReactNode;
 } & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href" | "className" | "children">) {
-  const { go } = useRoute();
+  const { path, go } = useRoute();
+  const target = englishHref(path, href);
   return (
     <a
-      href={href}
+      href={target}
       className={className}
       {...rest}
       onClick={(event) => {

@@ -13,6 +13,9 @@ uploads
 dist-ssr
 *.local
 .env
+.env.*
+!.env.example
+!.env.*.example
 data/
 
 # Editor directories and files
@@ -26,3 +29,6 @@ data/
 *.sln
 *.sw?
 
+
+dist-check
+.vercel

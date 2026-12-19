@@ -41,7 +41,7 @@ assert abs(float(p) - 0.6827) < 5e-5
 assert round(float(p) * 100) == 68
 print("university sympy ok")
 `;
-execFileSync("python3", ["-c", proof], { stdio: ["ignore", "inherit", "inherit"] });
+execFileSync(process.platform === "win32" ? "python" : "python3", ["-c", proof], { stdio: ["ignore", "inherit", "inherit"] });
 
 if (fails.length > 0) {
   console.error(fails.join("\n"));

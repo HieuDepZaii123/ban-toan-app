@@ -17,9 +17,12 @@ function supabase(): Promise<SupabaseClient> {
 
 /** Ghi tiến độ luyện nếu bảng anon cho phép. Lỗi mạng hay lỗi tải SDK không chặn bài. */
 export function mirrorDrill(picks: Record<string, number>, index: number): void {
+  const id = deviceId();
+  // With no per-browser ID there is no private row to update.
+  if (!id) return;
   supabase()
     .then((db) => db.from("ban_toan_drill").upsert({
-      device_id: deviceId() || "local",
+      device_id: id,
       picks,
       at: index,
       updated_at: new Date().toISOString(),

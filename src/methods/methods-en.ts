@@ -1,5 +1,5 @@
 /**
- * English text for the four solving-method pages.
+ * English text for the solving-method pages.
  * Kept apart from methods.json so the Vietnamese source stays the single place
  * for the maths; every string here is a translation of the matching entry,
  * with LaTeX kept unchanged. Missing keys fall back to Vietnamese at render time.
@@ -38,6 +38,26 @@ export const methodsEn = {
     "tung-phan": {
       when: R`A polynomial multiplied by $e^{kx}$, $\sin$, $\cos$ or $\ln$. Needs the boundary term $[uv]$.`,
       topicLabel: "Derivatives",
+    },
+    "tam-ti-cu": {
+      "when": "Vectors with a common origin $M$ have fixed coefficients.",
+      "topicLabel": "Vectors"
+    },
+    "gan-he-truc": {
+      "when": "Look for a right angle, a symmetry axis or a midpoint.",
+      "topicLabel": "Coordinate geometry"
+    },
+    "ghep-truc": {
+      "when": "A sign chart or graph of $f'$ replaces an explicit formula for $f$.",
+      "topicLabel": "Derivatives"
+    },
+    "cuc-tri-ham-hop": {
+      "when": "Count extrema of $f(g(x))$ or classify its stationary points.",
+      "topicLabel": "Function analysis"
+    },
+    "phan-xa": {
+      "when": "Two fixed points lie on the same side of a line and the meeting point moves along it.",
+      "topicLabel": "Coordinate geometry"
     },
   } as Record<string, { when: string; topicLabel: string }>,
 
@@ -338,6 +358,327 @@ export const methodsEn = {
         "/t/derivative": "Derivatives",
         "/phuong-phap/doi-bien": "Change of variable when the derivative is present",
       },
+    },
+    "tam-ti-cu": {
+      "blurb": "Reduce a vector sum or a weighted sum of squared distances to one fixed point.",
+      "spot": [
+        "Vectors with a common origin $M$ have fixed coefficients.",
+        "Find a locus or minimise $aMA^2+bMB^2$."
+      ],
+      "thinking": [
+        "Compute $S=a+b$. If $S\\ne0$, choose $G$ so that $a\\overrightarrow{GA}+b\\overrightarrow{GB}=\\vec 0$.",
+        "Write $\\overrightarrow{MA}=\\overrightarrow{MG}+\\overrightarrow{GA}$ and do the same for $B$. In the weighted sum of squares the cross terms cancel."
+      ],
+      "care": [
+        "If $S=0$, simplify the vectors directly. Never divide by $S$.",
+        "For $S>0$, minimise by taking the feasible point closest to $G$. For $S<0$, reverse the comparison."
+      ],
+      "mistakes": [
+        "Unequal weights generally do not give the midpoint.",
+        "Check that $G$ is feasible when $M$ is constrained."
+      ],
+      "formulas": [
+        "$\\overrightarrow{OG}=\\dfrac{a\\overrightarrow{OA}+b\\overrightarrow{OB}}{S}$",
+        "$aMA^2+bMB^2=S\\,MG^2+\\dfrac{ab}{S}AB^2$"
+      ],
+      "examples": {
+        "tam-ti-cu-1": {
+          "prompt": "Given $A(0,2), B(6,2)$, minimise $2MA^2+MB^2$ for $M$ on the horizontal axis.",
+          "steps": [
+            "$S=3$, $G((2\\cdot0+6)/3,2)=G(2,2)$.",
+            "The sum is $3MG^2+24$. For $M(x,0)$, we have $MG^2=(x-2)^2+4\\ge4$."
+          ],
+          "title": "Optimisation on a line",
+          "result": "The minimum is $36$ at $M(2,0)$."
+        },
+        "tam-ti-cu-2": {
+          "prompt": "Given $A(-2,0), B(2,0)$, find the locus $MA^2+MB^2=26$.",
+          "steps": [
+            "Equal weights give $G=O$.",
+            "Now $2MO^2+8=26\\iff MO^2=9$. Every point at distance 3 from $O$ works."
+          ],
+          "title": "A planar locus",
+          "result": "The circle centred at $O$ with radius $3$."
+        }
+      },
+      "practice": {
+        "tam-ti-cu-3": {
+          "prompt": "For $A(1,0), B(9,0)$, find $G$ such that $3\\overrightarrow{GA}+\\overrightarrow{GB}=\\vec 0$.",
+          "steps": [
+            "The total weight is $4$ and the ordinate is $0$.",
+            "$x_G=(3\\cdot1+9)/4=3$."
+          ],
+          "answer": "$G(3,0)$."
+        },
+        "tam-ti-cu-4": {
+          "prompt": "For $A\\ne B$, can $\\overrightarrow{GA}-\\overrightarrow{GB}=\\vec 0$ hold?",
+          "steps": [
+            "The weights sum to $0$.",
+            "The difference is always $\\overrightarrow{BA}\\ne\\vec 0$."
+          ],
+          "answer": "No such point exists."
+        }
+      },
+      "links": {
+        "/t/vector": "Vectors"
+      }
+    },
+    "gan-he-truc": {
+      "blurb": "Choose an origin and axes that minimise the number of unknown coordinates.",
+      "spot": [
+        "Look for a right angle, a symmetry axis or a midpoint.",
+        "Find a distance, prove perpendicularity or locate a point on a side."
+      ],
+      "thinking": [
+        "Put the origin at a right angle or midpoint. Align the horizontal axis with a side or base.",
+        "Assign coordinates, translate the givens into equations and interpret the solutions geometrically."
+      ],
+      "care": [
+        "The distance formula below requires perpendicular axes with equal units.",
+        "Check segment bounds. Keep both square-root signs unless a half-plane is fixed."
+      ],
+      "mistakes": [
+        "Do not treat oblique sides as perpendicular axes.",
+        "Below the horizontal axis the ordinate is negative."
+      ],
+      "formulas": [
+        "$AB^2=(x_B-x_A)^2+(y_B-y_A)^2$",
+        "$\\vec u\\cdot\\vec v=u_xv_x+u_yv_y$"
+      ],
+      "examples": {
+        "gan-he-truc-1": {
+          "prompt": "Triangle $ABC$ is right-angled at $A$ with $AB=6, AC=8$. Find $AM$ for the midpoint $M$ of $BC$.",
+          "steps": [
+            "The right angle allows $A(0,0), B(6,0), C(0,8)$.",
+            "$M(3,4)$, $AM=\\sqrt{3^2+4^2}=5$."
+          ],
+          "title": "Median to the hypotenuse",
+          "result": "$AM=5=BC/2$."
+        },
+        "gan-he-truc-2": {
+          "prompt": "Given $AB=10$ and $CA=CB=13$, find the altitude from $C$ to $AB$.",
+          "steps": [
+            "Use the midpoint as origin and set $A(-5,0), B(5,0), C(x,y)$ with $y>0$.",
+            "Subtracting the distance equations gives $20x=0$. Thus $y^2=169-25=144$."
+          ],
+          "title": "Equidistant from two endpoints",
+          "result": "The altitude is $12$."
+        }
+      },
+      "practice": {
+        "gan-he-truc-3": {
+          "prompt": "Find the diagonal of a rectangle with sides $5$ and $12$.",
+          "steps": [
+            "Choose opposite vertices $(0,0)$ and $(5,12)$.",
+            "$d^2=25+144=169$, $d>0$."
+          ],
+          "answer": "$d=13$."
+        },
+        "gan-he-truc-4": {
+          "prompt": "Given $A(0,0), B(8,0), C(2,4)$, find $M$ on segment $AB$ such that $MA=MC$.",
+          "steps": [
+            "$M(x,0)$, $0\\le x\\le8$.",
+            "$x^2=(x-2)^2+16\\iff4x=20$."
+          ],
+          "answer": "$M(5,0)$."
+        }
+      },
+      "links": {
+        "/t/analytic": "Coordinate geometry"
+      }
+    },
+    "ghep-truc": {
+      "blurb": "Align the x axis with the values u=g(x) to read the signs of f′(u) in the right direction.",
+      "spot": [
+        "A sign chart or graph of $f'$ replaces an explicit formula for $f$.",
+        "The inner function turns, so a single $u$ level may correspond to several values of $x$."
+      ],
+      "thinking": [
+        "Split the domain into monotone branches of $g$. Mark the direction of $u$ on each branch.",
+        "Solve $g(x)=a$ for each outer breakpoint. Sort the solutions and inner breakpoints by increasing $x$, then multiply the two sign rows."
+      ],
+      "care": [
+        "Keep only inputs in the domain of $g$ whose images lie in the domain of $f$.",
+        "The chain rule needs differentiability of $g$ at $x$ and of $f$ at $g(x)$. Examine other points separately."
+      ],
+      "mistakes": [
+        "On a decreasing branch read the outer signs backwards and still multiply by the negative sign of $g'$.",
+        "Count a shared endpoint only once."
+      ],
+      "formulas": [
+        "$F(x)=f(g(x))$",
+        "$F'(x)=f'(g(x))\\,g'(x)$"
+      ],
+      "examples": {
+        "ghep-truc-1": {
+          "prompt": "Let $f'(u)=u-1$ on $\\mathbb R$. Where is $F(x)=f(x^2)$ increasing?",
+          "steps": [
+            "As $x$ goes from $-\\infty$ to $0$ and on to $+\\infty$, $u=x^2$ falls to $0$ then rises. The level $u=1$ gives $x=\\pm1$.",
+            "Across $-1,0,1$ the signs of $x^2-1$ are $+,-,-,+$. Multiplying by the signs of $2x$ gives $-,+,-,+$."
+          ],
+          "title": "Two branches crossing the same level",
+          "result": "Increasing on each of $(-1,0)$ and $(1,+\\infty)$."
+        },
+        "ghep-truc-2": {
+          "prompt": "Let $f$ be differentiable on $\\mathbb R$ with $f'(u)>0$ for $u<2$ and $f'(u)<0$ for $u>2$. Study $F(x)=f(5-3x)$.",
+          "steps": [
+            "$5-3x=2\\iff x=1$. For $x<1$ we have $u>2$, hence $f'(u)<0$.",
+            "$F'=-3f'(5-3x)$ is positive to the left of $1$ and negative to the right."
+          ],
+          "title": "Reading the outer axis backwards",
+          "result": "A local maximum at $x=1$ with value $f(2)$."
+        }
+      },
+      "practice": {
+        "ghep-truc-3": {
+          "prompt": "Given $f'(u)=u-4$, solve $[f(x^2+5)]'=0$ on $\\mathbb R$.",
+          "steps": [
+            "The level $4$ is outside the inner range $[5,+\\infty)$.",
+            "$2x(x^2+1)=0\\iff x=0$."
+          ],
+          "answer": "$x=0$."
+        },
+        "ghep-truc-4": {
+          "prompt": "Let $f'(u)=u$. On which interval is $F(x)=f(2-x)$ decreasing?",
+          "steps": [
+            "The inner function decreases through zero at $x=2$.",
+            "$F'(x)=-(2-x)<0\\iff x<2$."
+          ],
+          "answer": "$(-\\infty,2)$."
+        }
+      },
+      "links": {
+        "/t/derivative": "Derivatives"
+      }
+    },
+    "cuc-tri-ham-hop": {
+      "blurb": "Find candidates, then test sign changes or compare nearby values.",
+      "spot": [
+        "Count extrema of $f(g(x))$ or classify its stationary points.",
+        "Look for repeated roots, shared zeros or corners."
+      ],
+      "thinking": [
+        "List the zeros of $g'$ and $f'(g(x))$. Add points in the domain where the derivative does not exist.",
+        "Merge duplicate points. At a continuous point, inspect the signs of the derivative on either side."
+      ],
+      "care": [
+        "Here we count interior extrema. For absolute extrema on a closed interval also compare both endpoints.",
+        "If the derivative oscillates near a candidate, use the definition instead of a few samples."
+      ],
+      "mistakes": [
+        "A zero derivative alone does not establish an extremum.",
+        "Distinguish the location from the value. Two extrema can have the same value."
+      ],
+      "formulas": [
+        "$F'=f'(g(x))g'(x)$",
+        "$+\\to-:\\ \\max_{\\rm loc}$",
+        "$-\\to+:\\ \\min_{\\rm loc}$"
+      ],
+      "examples": {
+        "cuc-tri-ham-hop-1": {
+          "prompt": "Find the extrema of $F(x)=(x^2-4)^2$ on $\\mathbb R$.",
+          "steps": [
+            "$F'(x)=4x(x-2)(x+2)$. The breakpoints are $-2,0,2$.",
+            "The signs from left to right are $-,+,-,+$. Substitute each location into $F$."
+          ],
+          "title": "Two points at the same minimum",
+          "result": "Minima at $x=\\pm2$ with value $0$. A local maximum at $0$ with value $16$."
+        },
+        "cuc-tri-ham-hop-2": {
+          "prompt": "Count the local extrema of $F(x)=(x^2-1)^3$ on $\\mathbb R$.",
+          "steps": [
+            "$F'(x)=6x(x^2-1)^2$. Its zeros are $-1,0,1$.",
+            "The square does not change sign across $\\pm1$. Only at $0$ does the derivative switch from negative to positive."
+          ],
+          "title": "Stationary without turning",
+          "result": "One minimum at $x=0$ with value $-1$."
+        }
+      },
+      "practice": {
+        "cuc-tri-ham-hop-3": {
+          "prompt": "Find the extrema of $F(x)=\\sqrt{(x-3)^2}$ on $\\mathbb R$.",
+          "steps": [
+            "$F(x)=\\lvert x-3\\rvert\\ge0$.",
+            "At $3$ the derivative does not exist but the function reaches zero. It decreases before $3$ and increases afterwards."
+          ],
+          "answer": "The only extremum is a minimum at $x=3$ with value $0$."
+        },
+        "cuc-tri-ham-hop-4": {
+          "prompt": "Find the absolute maximum and minimum of $(x^2-1)^2$ on $[0,2]$.",
+          "steps": [
+            "The derivative $4x(x^2-1)$ vanishes only at $1$ in the open interval.",
+            "$F(0)=1,\\ F(1)=0,\\ F(2)=9$."
+          ],
+          "answer": "Minimum $0$ at $1$, maximum $9$ at $2$."
+        }
+      },
+      "links": {
+        "/t/survey": "Function analysis"
+      }
+    },
+    "phan-xa": {
+      "blurb": "Reflect one endpoint to straighten a broken path through a line.",
+      "spot": [
+        "Two fixed points lie on the same side of a line and the meeting point moves along it.",
+        "Minimise a sum of two distances with equal weights."
+      ],
+      "thinking": [
+        "Reflect $A$ across $d$ to obtain $A'$. Every $M$ on $d$ satisfies $MA=MA'$.",
+        "Join $A'$ to $B$. If this segment meets the feasible set, the intersection gives equality in the triangle inequality."
+      ],
+      "care": [
+        "For opposite sides use the segment $AB$ directly if its intersection is feasible.",
+        "For a restricted segment check whether the crossing belongs to it."
+      ],
+      "mistakes": [
+        "Collinearity alone is insufficient. The meeting point must lie between the transformed endpoints.",
+        "The argument does not directly minimise $2MA+MB$ because the weights differ."
+      ],
+      "formulas": [
+        "$MA+MB=MA'+MB\\ge A'B$",
+        "$(a,b)\\xrightarrow{Ox}(a,-b)$"
+      ],
+      "examples": {
+        "phan-xa-1": {
+          "prompt": "For $A(0,2),B(6,4)$, find $M$ on the horizontal axis minimising $MA+MB$.",
+          "steps": [
+            "Reflect $A$ to $A'(0,-2)$. The line $A'B$ has equation $y=x-2$.",
+            "Setting $y=0$ gives $x=2$. Since $0<2<6$, the intersection lies on the segment."
+          ],
+          "title": "Crossing the horizontal axis",
+          "result": "$M(2,0)$, $MA+MB=6\\sqrt2$."
+        },
+        "phan-xa-2": {
+          "prompt": "For $A(1,-3),B(5,3)$ minimise $MA+MB$ on the horizontal axis.",
+          "steps": [
+            "The segment $AB$ already crosses the horizontal axis at its midpoint $M(3,0)$.",
+            "$MA+MB\\ge AB=\\sqrt{4^2+6^2}$."
+          ],
+          "title": "Opposite sides",
+          "result": "The minimum is $2\\sqrt{13}$ at $M(3,0)$."
+        }
+      },
+      "practice": {
+        "phan-xa-3": {
+          "prompt": "For $A(2,0),B(2,6)$ find the point on the vertical axis minimising the sum of distances.",
+          "steps": [
+            "Reflection across the vertical axis gives $A'(-2,0)$.",
+            "The segment $A'B$ crosses the axis at its midpoint $(0,3)$."
+          ],
+          "answer": "$M(0,3)$, $MA+MB=2\\sqrt{13}$."
+        },
+        "phan-xa-4": {
+          "prompt": "For $A(0,1),B(4,1)$ and $M(x,0)$ with $0\\le x\\le1$, minimise the sum of distances.",
+          "steps": [
+            "The reflected crossing at $x=2$ is excluded. Set $h(t)=t/\\sqrt{1+t^2}$ with $h'(t)=(1+t^2)^{-3/2}>0$.",
+            "The derivative of the sum is $h(x)-h(4-x)<0$ since $x<4-x$ throughout the interval."
+          ],
+          "answer": "The minimum is $\\sqrt2+\\sqrt{10}$ at $M(1,0)$."
+        }
+      },
+      "links": {
+        "/t/analytic": "Coordinate geometry"
+      }
     },
   } as Record<string, MethodEn>,
 };

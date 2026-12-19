@@ -108,15 +108,33 @@ export const advanced: Record<string, { lines: string[]; drill: string; answer: 
     answer: "$1$",
     steps: ["$E[X]=0\\cdot0{,}5+2\\cdot0{,}5$.", "Kết quả $1$."],
   },
+  linearalgebra: {
+    lines: ["Hệ phương trình Ax=b có nghiệm khi rank(A) = rank M.", "Định thức không bằng 0 nghĩa là ma trận khả nghịch."],
+    drill: "Xác định xem hệ $\\begin{cases} x+y=2 \\\\ x-y=0 \\end{cases}$ có nghiệm không.",
+    answer: "Có nghiệm duy nhất $x=y=1$.",
+    steps: ["Ma trận $A=\\begin{pmatrix}1&1\\\\1&-1\\\\end{pmatrix}$, định thức $-2\\neq0$, nên khả nghịch.", "Giải hệ được $x=y=1$.", "Hệ có nghiệm duy nhất."],
+  },
+  calculusadvanced: {
+    lines: ["Tích phân bất định có hằng số C trên mỗi khoảng liên thông.", "Quy tắc thay thế: $\\int f(g(x))g'(x)dx = \\int f(u)du$ với $u=g(x)$."],
+    drill: "Tính $\\int 2x\\cos(x^2)dx$.",
+    answer: "$\\sin(x^2) + C$.",
+    steps: ["Thay $u=x^2$, $du=2x\\,dx$.", "$\\int \\cos u\\,du=\\sin u+C=\\sin(x^2)+C$.", "Kết quả."],
+  },
+  probabilityadvanced: {
+    lines: ["Phân phối chuẩn: hàm mật độ $f(x)=\\dfrac{1}{\\sqrt{2\\pi\\sigma^2}}e^{-\\dfrac{(x-\\mu)^2}{2\\sigma^2}}$.", "Quy tắc 68–95–99,7 cho phân phối chuẩn."],
+    drill: "Xác suất biến ngẫu nhiên $X\\sim N(0,1)$ nằm trong $[-1;1]$ là bao nhiêu?",
+    answer: "Khoảng $68\\%$.",
+    steps: ["Khoảng $68\\%$ giá trị nằm trong một độ lệch chuẩn quanh trung bình.", "Với $\\mu=0$, $\\sigma=1$, đoạn $[-1;1]$ là $\\pm1$ độ lệch chuẩn.", "Kết quả khoảng $68\\%$."],
+  },
 };
 
 /** Môn Đại học - Chứa nội dung đầu vào năm nhất Đại học Toán, thích hợp cho sinh viên hoặc học sinh nâng cao. */
 export const university: Record<string, { lines: string[]; drill: string; answer: string; steps: string[] }> = {
   linearalgebra: {
-    lines: ["Hệ $Ax=b$ có nghiệm duy nhất khi $\\det(A)\\neq0$; nếu $\\det(A)=0$ cần kiểm tra hạng.", "Giá trị riêng thỏa $A v=\\lambda v$, với $v\\neq0$ là phương vector tương ứng."],
-    drill: "Tính định thức của $\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}$ và các giá trị riêng tương ứng.",
-    answer: "$\det = -2$, hai giá trị riêng $\\lambda_1 \\approx 5.37, \\lambda_2 \\approx -0.37$",
-    steps: ["Định thức $ad-bc = 1\\cdot4-2\\cdot3 = -2$.", "Giá trị riêng thỏa phương trình $\\det(A-\\lambda I)=0$.", "Solve $\\lambda^2 + \\lambda - 2 = 0$ để được $\\lambda = \\frac{-1\\pm\\sqrt{1+8}}{2}$."],
+    lines: ["Với ma trận vuông $A$, hệ $Ax=b$ có nghiệm duy nhất khi và chỉ khi $\\det(A)\\ne 0$.", "Với $v\\ne 0$, nếu $Av=\\lambda v$ thì $v$ là vectơ riêng ứng với giá trị riêng $\\lambda$."],
+    drill: "Tính định thức và các giá trị riêng của $A=\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}$.",
+    answer: "$\\det A=-2$. Hai giá trị riêng là $\\dfrac{5+\\sqrt{33}}{2}\\approx 5{,}37$ và $\\dfrac{5-\\sqrt{33}}{2}\\approx -0{,}37$.",
+    steps: ["Định thức bằng $1\\cdot 4-2\\cdot 3=-2$.", "Ta có $\\det(A-\\lambda I)=(1-\\lambda)(4-\\lambda)-6=\\lambda^2-5\\lambda-2$.", "Giải $\\lambda^2-5\\lambda-2=0$ được $\\lambda=\\dfrac{5\\pm\\sqrt{33}}{2}$. Tổng hai nghiệm bằng $5$, tích bằng $-2$, đúng bằng vết và định thức của $A$."],
   },
   calculusadvanced: {
     lines: ["Tích phân bất định có hằng số C trên mỗi khoảng liên thông.", "Quy tắc thay thế: $\\int f(g(x))g'(x)dx = \\int f(u)du$ với $u=g(x)$.", "Chuỗi hình học $\\sum_{n=0}^\\infty r^n$ hội tụ khi $|r|<1$ với tổng $\\frac{1}{1-r}$."],
