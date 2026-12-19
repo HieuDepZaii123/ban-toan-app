@@ -13,7 +13,7 @@ import { SiteHeader } from "../ui/SiteHeader.tsx";
 import { SiteFooter } from "../ui/SiteFooter.tsx";
 import { useLang } from "../ui/useLang.ts";
 import { Recall } from "../study/Recall.tsx";
-import { TopicHandbookLinks } from "../pages/TopicalHandbooks.tsx";
+import { TopicHandbookLinks } from "../pages/handbooks/TopicalHandbooks.tsx";
 import { captionFor } from "../motion/captions.ts";
 import { Motion } from "../motion/Motion.tsx";
 import { Notebook } from "./Notebook.tsx";

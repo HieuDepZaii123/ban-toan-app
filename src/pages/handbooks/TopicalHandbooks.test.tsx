@@ -1,10 +1,10 @@
 import katex from "katex";
 import { expect, test } from "vitest";
-import { handbooks, topicalHandbookMatches, topicalHandbooksFor } from "../content/handbookIndex.ts";
-import { loaders } from "../content/handbooks/load.ts";
-import { makeIndex } from "../content/handbooks/types.ts";
-import { renderAt } from "../test/render.tsx";
-import { FormulaPage } from "./FormulaPage.tsx";
+import { handbooks, topicalHandbookMatches, topicalHandbooksFor } from "../../content/handbookIndex.ts";
+import { loaders } from "../../content/handbooks/load.ts";
+import { makeIndex } from "../../content/handbooks/types.ts";
+import { renderAt } from "../../test/render.tsx";
+import { FormulaPage } from "../FormulaPage.tsx";
 
 test("the five handbook indexes cover all authored lessons", () => {
   expect(handbooks.map((book) => book.pages.length)).toEqual([20, 25, 20, 15, 20]);

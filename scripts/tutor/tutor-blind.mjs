@@ -1,5 +1,5 @@
-import {gradePractice} from "../src/grades/practiceBank.ts";
-import {tutorMath} from "../server/chat/tutorMath.ts";
+import {gradePractice} from "../../src/grades/practiceBank.ts";
+import {tutorMath} from "../../server/chat/tutorMath.ts";
 import {writeFileSync} from "node:fs";
 const rows=gradePractice.map(({id,grade,prompt,choices,answer})=>{
  const reply=tutorMath([{role:"user",content:prompt}],"vi","solve","ask").fallback;

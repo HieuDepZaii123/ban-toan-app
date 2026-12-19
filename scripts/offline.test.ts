@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { gunzipSync } from "node:zlib";
-import { offlineReader } from "./offlineReader.ts";
-import { routeGroup } from "./offlineShell.ts";
-import { checkDocument, protectScripts, staticPolicy } from "./scriptPolicy.ts";
+import { offlineReader } from "./build/offlineReader.ts";
+import { routeGroup } from "./build/offlineShell.ts";
+import { checkDocument, protectScripts, staticPolicy } from "./build/scriptPolicy.ts";
 import { separateTables } from "./vendorData.ts";
 import { topics } from "../src/content/catalog.ts";
 

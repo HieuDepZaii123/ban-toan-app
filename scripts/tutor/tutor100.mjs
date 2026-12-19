@@ -1,5 +1,5 @@
 import {readFileSync,writeFileSync} from 'node:fs';
-import {tutorMath} from '../server/chat/tutorMath.ts';
+import {tutorMath} from '../../server/chat/tutorMath.ts';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 const extra=process.argv.includes("--transfer");

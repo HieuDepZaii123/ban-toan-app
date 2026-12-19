@@ -8,8 +8,8 @@ import { useLang } from "../ui/useLang.ts";
 
 import { handbookMatches } from "../content/statisticsIndex.ts";
 import { topicalHandbookMatches } from "../content/handbookIndex.ts";
-import { HandbookIntro, HandbookLinks, StatisticsHandbook } from "./StatisticsHandbook.tsx";
-import { TopicalHandbook, TopicalHandbookShelf } from "./TopicalHandbooks.tsx";
+import { HandbookIntro, HandbookLinks, StatisticsHandbook } from "./handbooks/StatisticsHandbook.tsx";
+import { TopicalHandbook, TopicalHandbookShelf } from "./handbooks/TopicalHandbooks.tsx";
 
 const formulaCount = formulaGroups.reduce((sum, group) => sum + group.items.length, 0);
 

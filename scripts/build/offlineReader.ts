@@ -1,10 +1,10 @@
 import { readFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import katex from "katex";
-import { topics } from "../src/content/catalog.ts";
-import { gradeBooks, lessonsOf } from "../src/content/grades/index.ts";
-import { localizeGradeBook, type EnDict } from "../src/content/i18n/en.ts";
-import { formulaGroups } from "../src/content/formulaBook.ts";
+import { topics } from "../../src/content/catalog.ts";
+import { gradeBooks, lessonsOf } from "../../src/content/grades/index.ts";
+import { localizeGradeBook, type EnDict } from "../../src/content/i18n/en.ts";
+import { formulaGroups } from "../../src/content/formulaBook.ts";
 
 const escape = (s: string) => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 const math = (tex: string) => katex.renderToString(tex, { output: "mathml", throwOnError: true });
@@ -30,7 +30,7 @@ export function offlineReader() {
     for (const book of gradeBooks) {
       const title = (en ? "Grade " : "Lớp ") + book.grade;
       const local = en ? localizeGradeBook(book, JSON.parse(readFileSync(
-        new URL(`../src/content/i18n/grades/grade-${book.grade}.json`, import.meta.url), "utf8",
+        new URL(`../../src/content/i18n/grades/grade-${book.grade}.json`, import.meta.url), "utf8",
       )) as EnDict) : book;
       const path = prefix + "/kien-thuc/" + book.grade;
       add(path, title, lessonsOf(local).map(({ lesson }) =>
