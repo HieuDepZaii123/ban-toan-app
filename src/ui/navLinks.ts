@@ -2,7 +2,7 @@
  * Một nguồn cho điều hướng: thanh trên cùng hiện các nhóm, hàng dưới hiện các trang trong nhóm đang mở,
  * và Mục lục bên phải liệt kê đủ mọi trang theo nhóm.
  */
-export type NavPage = {
+type NavPage = {
   href: string;
   id: string;
   label: string;
@@ -41,7 +41,7 @@ export const NAV_GROUPS: NavGroup[] = [
     en: "Practice",
     top: true,
     pages: [
-      { href: "/luyen-lop", id: "lop", label: "Luyện theo lớp", en: "Practice by grade", nested: true, also: ["/luyen-thpt"] },
+      { href: "/luyen-lop", id: "lop", label: "Luyện theo lớp", en: "Practice by grade", nested: true },
       { href: "/luyen", id: "drill", label: "Đề tổng hợp", en: "Mixed drill" },
       { href: "/thi-thu", id: "exam2025", label: "Thi thử THPT", en: "THPT mock exam" },
       { href: "/danh-gia", id: "assess", label: "Đánh giá năng lực", en: "Assessment" },
@@ -78,8 +78,13 @@ export const NAV_GROUPS: NavGroup[] = [
     en: "More",
     top: false,
     pages: [
-      { href: "/gioi-thieu", id: "refer", label: "Giới thiệu", en: "Refer" },
+      { href: "/dai-hoc", id: "university", label: "Đại học", en: "University" },
+      { href: "/luyen-thpt", id: "thpt", label: "THPT 10–12", en: "Grades 10–12" },
+      { href: "/on-loi-sai", id: "review", label: "Ôn lỗi sai", en: "Mistake review" },
+      { href: "/cham-bai", id: "check", label: "Chấm bài", en: "Mark my working" },
       { href: "/nang-cap", id: "premium", label: "Premium", en: "Premium" },
+      { href: "/gioi-thieu", id: "about", label: "Giới thiệu", en: "About" },
+      { href: "/gioi-thieu-ban-be", id: "refer", label: "Giới thiệu bạn bè", en: "Refer a friend" },
       { href: "/phu-huynh", id: "parents", label: "Phụ huynh và thầy cô", en: "Parents and teachers" },
       { href: "/du-lieu", id: "data", label: "Dữ liệu của tôi", en: "My data" },
       { href: "/chinh-sach", id: "policy", label: "Chính sách", en: "Policy" },

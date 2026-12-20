@@ -191,7 +191,7 @@ if (!(await waitForServer(BASE, 800))) {
 }
 
 const { chromium } = loadPlaywright();
-const browser = await chromium.launch();
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
 const list = routes();
 let pages = 0;
 try {

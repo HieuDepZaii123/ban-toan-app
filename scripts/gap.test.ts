@@ -35,6 +35,9 @@ const hit = foot({ x: 0, y: 0 }, { x: 4, y: 0 }, { x: 2, y: 3 });
 assert.equal(hit.x, 2);
 assert.equal(hit.y, 0);
 
+const practiceAreas = Object.keys(scienceMore).map(id => ({ id: id as keyof typeof scienceMore }));
+assert.equal(practiceAreas.length, 9);
+assert.deepEqual(Object.keys(scienceMore).sort(), Object.keys(scienceWorked).sort());
 for (const area of sciences) {
   const lesson = scienceLessons[area.id];
   for (const layer of [lesson.basic, lesson.exam, lesson.adv]) {
@@ -43,7 +46,7 @@ for (const area of sciences) {
     assert.ok(layer.drill.answer.length > 0, area.id);
   }
 }
-for (const area of sciences) {
+for (const area of practiceAreas) {
   for (const key of ["basic", "exam", "adv"] as const) {
     const more = scienceMore[area.id][key];
     assert.ok(more.bits.length >= 3, `${area.id}/${key} cần thêm ít nhất ba ý`);
@@ -58,7 +61,7 @@ for (const area of sciences) {
     }
   }
 }
-for (const area of sciences) {
+for (const area of practiceAreas) {
   for (const key of ["basic", "exam", "adv"] as const) {
     const item = scienceWorked[area.id][key];
     assert.ok(item.steps.length >= 2 && item.pitfall.length > 20, `${area.id}/${key}: ví dụ có lời giải thiếu bước hoặc lỗi hay gặp`);

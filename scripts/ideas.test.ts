@@ -7,15 +7,18 @@ import katex from "katex";
 import { studyBriefs } from "../src/research/briefs.ts";
 import { researchIdeas } from "../src/research/ideas.ts";
 import { MENU_LINKS } from "../src/ui/navLinks.ts";
+import { BARE, MARK } from "./testkit.ts";
 
-const MARK = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
-const BARE = /\b(khong|duoc|dinh|nghiem|phuong trinh|ham so)\b/i;
-const ROUTES = new Set(["/du-lieu", "/phu-huynh", 
+const ROUTES = new Set([
+  "/du-lieu",
   "/",
   "/kien-thuc",
+  "/dai-hoc",
   "/soan-tai-lieu",
   "/chinh-sach",
   "/thi-thu",
+  "/cham-bai",
+  "/phu-huynh",
   "/on-loi-sai",
   "/tai-lieu",
   "/xuong-hinh",
@@ -32,6 +35,7 @@ const ROUTES = new Set(["/du-lieu", "/phu-huynh",
   "/tu-duy",
   "/khoa-hoc",
   "/gioi-thieu",
+  "/gioi-thieu-ban-be",
   "/nang-cap",
 ]);
 const STUDY_IDS = new Set<string>(studyBriefs.map((item) => item.id));

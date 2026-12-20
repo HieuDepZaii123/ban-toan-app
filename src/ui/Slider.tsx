@@ -32,6 +32,7 @@ export function Slider({
       </div>
       <input
         id={id}
+        aria-label={label}
         type="range"
         min={min}
         max={max}

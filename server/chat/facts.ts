@@ -14,6 +14,7 @@ function gcd(a: number, b: number): number {
 }
 
 function frac(n: number, d = 1): Frac {
+  if (!Number.isSafeInteger(n) || !Number.isSafeInteger(d) || !d) throw new RangeError("Unsafe rational");
   if (d < 0) [n, d] = [-n, -d];
   const g = gcd(n, d);
   return { n: n / g, d: d / g };
@@ -44,7 +45,7 @@ function parseNumber(raw: string): Frac | null {
 
 /** Coefficients [c, b, a] of one side, or null when the side is not a polynomial of degree ≤ 2 in x. */
 function parseSide(side: string): Frac[] | null {
-  if (!side) return null;
+  if (!side || /[+-]$|[+-]{2}|(^|[^\d])\*|\*(?!x)/.test(side)) return null;
   const coeffs = [frac(0), frac(0), frac(0)];
   const terms = side.replace(/-/g, "+-").split("+").filter((part) => part !== "");
   for (const term of terms) {
@@ -67,31 +68,40 @@ function normalize(text: string): string {
     .replace(/²/g, "^2")
     .replace(/\^\{(\d)\}/g, "^$1")
     .replace(/(\d),(\d)/g, "$1.$2")
+    .replace(/\\(?:d?frac)\{(\d+)\}\{(\d+)\}/g, "$1/$2")
     .replace(/X/g, "x");
 }
 
-export type Equation = { a: Frac; b: Frac; c: Frac };
+type Equation = { a: Frac; b: Frac; c: Frac };
 
-/** The first linear or quadratic equation in x found in the text. */
+/** Accept a complete problem only. Partial matches like the x=1 in sin x=1 are misleading. */
 export function findEquation(text: string): Equation | null {
-  const flat = normalize(text).replace(/\s+/g, "");
-  for (const match of flat.matchAll(/[-+*/^.\dx]+=[-+*/^.\dx]+/g)) {
-    const [left, right] = match[0].split("=");
-    if (!left?.includes("x") && !right?.includes("x")) continue;
-    const l = parseSide(left ?? "");
-    const r = parseSide(right ?? "");
-    if (!l || !r) continue;
-    const [c, b, a] = [0, 1, 2].map((i) => add(l[i]!, neg(r[i]!)));
-    if (isZero(a!) && isZero(b!)) continue;
+  const raw = normalize(text).trim()
+    .replace(/^(?:(?:hãy\s+)?giải(?:\s+(?:phương trình|pt))?|tìm\s+x|solve(?:\s+(?:the\s+)?equation)?|phương trình)\s*:?\s*/iu, "")
+    .replace(/\s*(?:nhé|please)?[.?!]?$/iu, "");
+  if (raw.length > 160 || /\d\s+\d|\d{7}/.test(raw)) return null;
+  const flat = raw.replace(/\s+/g, "");
+  if (!/^[-+*/^.\dx]+=[-+*/^.\dx]+$/.test(flat) || !flat.includes("x")) return null;
+  try {
+    const [left, right] = flat.split("=");
+    const l = parseSide(left!);
+    const r = parseSide(right!);
+    if (!l || !r) return null;
+    const [c, b, a] = [0, 1, 2].map(i => add(l[i]!, neg(r[i]!)));
+    if (isZero(a!) && isZero(b!)) return null;
+    if ([a!, b!, c!].some(x => Math.abs(x.n) > 10000 || x.d > 100)) return null;
     return { a: a!, b: b!, c: c! };
+  } catch (error) {
+    if (error instanceof RangeError) return null;
+    throw error;
   }
-  return null;
 }
 
 /** √(p/q) with q a perfect square after scaling: returns k·√m over den, all integers, m square-free. */
 function sqrtParts(x: Frac): { k: number; m: number; den: number } {
   // √(n/d) = √(n·d) / d
   let m = x.n * x.d;
+  if (!Number.isSafeInteger(m) || m > 1e10) throw new RangeError("Radicand too large");
   let k = 1;
   for (let f = 2; f * f <= m; f += 1) {
     while (m % (f * f) === 0) {
@@ -117,11 +127,12 @@ function equationTex({ a, b, c }: Equation): string {
   return `${parts.join(" ") || "0"} = 0`;
 }
 
-export function equationFacts(eq: Equation): string {
+export function equationFacts(eq: Equation, en = false): string {
   const { a, b, c } = eq;
-  const lines = [`Phương trình đưa về dạng $${equationTex(eq)}$.`];
+  const lines = [`${en ? "Collect terms over the reals" : "Trên tập số thực, chuyển vế và thu gọn"} $${equationTex(eq)}$.`];
   if (isZero(a)) {
-    lines.push(`Phương trình bậc nhất: $x = ${tex(mul(neg(c), frac(b.d, b.n)))}$.`);
+    lines.push(`${en ? "Move the constant and divide both sides by" : "Chuyển hằng số sang vế phải rồi chia hai vế cho"} $${tex(b)}\\ne 0$.`);
+    lines.push(`${en ? "Linear equation" : "Phương trình bậc nhất"}: $x = ${tex(mul(neg(c), frac(b.d, b.n)))}$.`);
     return lines.join("\n");
   }
   lines.push(`$a = ${tex(a)}$, $b = ${tex(b)}$, $c = ${tex(c)}$.`);
@@ -130,10 +141,11 @@ export function equationFacts(eq: Equation): string {
   const half = mul(b, frac(1, 2));
   if (half.d === 1) lines.push(`$b' = ${tex(half)}$, $\\Delta' = b'^2 - ac = ${tex(add(mul(half, half), neg(mul(a, c))))}$.`);
   const twoA = mul(frac(2), a);
+  if (delta.n >= 0) lines.push(`${en ? "Apply" : "Áp dụng"} $x=\\frac{-b\\pm\\sqrt{\\Delta}}{2a}$.`);
   if (delta.n < 0) {
-    lines.push("$\\Delta < 0$: phương trình vô nghiệm (trong tập số thực).");
+    lines.push(en ? "$\\Delta < 0$: no real roots." : "$\\Delta < 0$: phương trình vô nghiệm (trong tập số thực).");
   } else if (delta.n === 0) {
-    lines.push(`$\\Delta = 0$: nghiệm kép $x = ${tex(mul(neg(b), frac(twoA.d, twoA.n)))}$.`);
+    lines.push(`$\\Delta = 0$: ${en ? "double root" : "nghiệm kép"} $x = ${tex(mul(neg(b), frac(twoA.d, twoA.n)))}$.`);
   } else {
     const { k, m, den } = sqrtParts(delta);
     if (m === 1) {
@@ -141,7 +153,7 @@ export function equationFacts(eq: Equation): string {
       const x1 = mul(add(neg(b), neg(root)), frac(twoA.d, twoA.n));
       const x2 = mul(add(neg(b), root), frac(twoA.d, twoA.n));
       const [lo, hi] = x1.n / x1.d <= x2.n / x2.d ? [x1, x2] : [x2, x1];
-      lines.push(`$\\Delta > 0$, $\\sqrt{\\Delta} = ${tex(root)}$: hai nghiệm $x_1 = ${tex(lo)}$, $x_2 = ${tex(hi)}$.`);
+      lines.push(`$\\Delta > 0$, $\\sqrt{\\Delta} = ${tex(root)}$: ${en ? "two roots" : "hai nghiệm"} $x_1 = ${tex(lo)}$, $x_2 = ${tex(hi)}$.`);
     } else {
       // x = (-b ± √Δ) / 2a with √Δ = (k/den)√m, rewritten as (P ± Q√m) / R in integers.
       const L = (b.d * den) / gcd(b.d, den);
@@ -154,16 +166,25 @@ export function equationFacts(eq: Equation): string {
       Q = Math.abs(Q);
       const top = `${P === 0 ? "" : P} \\pm ${Q === 1 ? "" : Q}\\sqrt{${m}}`.trim();
       const shown = R === 1 ? top : `\\frac{${top}}{${R}}`;
-      lines.push(`$\\Delta > 0$, $\\sqrt{\\Delta}$ không nguyên: hai nghiệm $x = ${shown}$.`);
+      lines.push(`$\\Delta > 0$, $\\sqrt{\\Delta}$ ${en ? "is irrational" : "vô tỉ"}: ${en ? "two roots" : "hai nghiệm"} $x = ${shown}$.`);
     }
   }
-  if (delta.n >= 0) lines.push(`Vi-ét: $x_1 + x_2 = ${tex(mul(neg(b), frac(a.d, a.n)))}$, $x_1 x_2 = ${tex(mul(c, frac(a.d, a.n)))}$.`);
+  if (delta.n >= 0) lines.push(`${en ? "Vieta" : "Vi-ét"}: $x_1 + x_2 = ${tex(mul(neg(b), frac(a.d, a.n)))}$, $x_1 x_2 = ${tex(mul(c, frac(a.d, a.n)))}$.`);
   return lines.join("\n");
 }
 
-/** Block appended to the instructions, or "" when no equation was found. */
-export function verifiedNote(text: string): string {
+export function checkedEquation(text: string, en = false) {
   const eq = findEquation(text);
-  if (!eq) return "";
-  return `\n\nSố liệu đã kiểm / Verified numbers (server tính chính xác). Mọi con số bạn nêu phải khớp các số này; không tự tính ra số khác. Vẫn gợi ý từng bước, không chốt đáp án nếu học sinh chưa hỏi:\n${equationFacts(eq)}`;
+  if (!eq) return null;
+  try {
+    return { facts: equationFacts(eq, en), quadratic: !isZero(eq.a), standard: equationTex(eq) };
+  } catch (error) {
+    if (error instanceof RangeError) return null;
+    throw error;
+  }
+}
+
+export function verifiedNote(text: string): string {
+  const result = checkedEquation(text);
+  return result ? "\nVerified numbers for this equation over the reals. Use as a private check, following the selected answer style. Do not reveal solutions in hint mode.\n" + result.facts : "";
 }

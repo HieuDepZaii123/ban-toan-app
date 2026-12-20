@@ -22,6 +22,7 @@ export const g2En: Record<string, LessonEn> = {
       [R`Work out $36+8$.`, R`The sum is $44$.`, R`The ones $6+8$ make $14$, write $4$ carry $1$. The tens become $4$.`],
       [R`Work out $50+18$.`, R`The sum is $68$.`, R`The ones $0+8$ give $8$. The tens $5+1$ make $6$, so the sum is $68$.`],
       [R`Work out $19+21$.`, R`The sum is $40$.`, R`The ones $9+1$ make $10$, so carry $1$ to the tens and get $40$.`],
+      ["Work out $47+35$.", "The sum is $82$.", "The ones $7+5$ make $12$. Write $2$ and carry $1$. The tens $4+3+1$ make $8$."],
     ],
   },
   "tru-nho": {
@@ -42,6 +43,7 @@ export const g2En: Record<string, LessonEn> = {
       [R`Work out $30-7$.`, R`The difference is $23$.`, R`Borrow one ten from $30$. Ten ones take away $7$ leaves $3$, and two tens are left.`],
       [R`Work out $51-16$.`, R`The difference is $35$.`, R`The ones borrow one ten. After taking away both places, the difference is $35$.`],
       [R`Work out $40-25$.`, R`The difference is $15$.`, R`The number $40$ has no ones to start with, so borrow one ten before taking away $5$.`],
+      ["Work out $63-27$.", "The difference is $36$.", "Borrow one ten to get $13-7=6$. The tens $5-2$ give $3$. The difference is $36$."],
     ],
   },
   "bang-nhan": {

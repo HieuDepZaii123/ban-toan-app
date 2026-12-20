@@ -7,14 +7,15 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { cards } from "../src/content/cards.ts";
 import { allDang, collectChecks } from "../src/content/dang/index.ts";
+import { DANG_IDS, loadDang } from "../src/content/dang/load.ts";
 import type { TopicDang } from "../src/content/dang/types.ts";
+import { MARK } from "./testkit.ts";
 
 const fails: string[] = [];
 function assert(cond: boolean, message: string): void {
   if (!cond) fails.push(message);
 }
 
-const MARK = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
 const BAD = /dễ thấy|hiển nhiên|\bem\b|\\dfrac/i;
 
 function sentences(text: string): string[] {
@@ -60,7 +61,7 @@ function walk(topic: TopicDang): void {
 
 const RICH = new Set([
   "derivative", "survey", "integral", "exp", "analytic", "probability", "trig", "sequence", "limit",
-  "vector", "triangle", "quadratic", "combo", "ineq",
+  "vector", "triangle", "quadratic", "combo", "ineq", "thong-ke",
 ]);
 const RICH_KINDS = ["thuc-te", "tu-ra-de", "mo", "phan-bien", "doc", "uoc-luong"] as const;
 
@@ -233,7 +234,11 @@ function controlChars(value: unknown, where: string): void {
 
 assert(hasControl(String.fromCharCode(11)), "bộ dò ký tự điều khiển");
 assert(!hasControl("ok"), "bộ dò ký tự điều khiển");
-assert(allDang.length === 14, "đủ 14 chủ đề");
+assert(allDang.length === 18, "đủ 18 chủ đề");
+// The page loads one topic through load.ts: every topic must load, and load the same object the tests check.
+assert(DANG_IDS.length === allDang.length && allDang.every((topic) => DANG_IDS.includes(topic.id)), "load.ts có đủ các chủ đề của index.ts");
+for (const topic of allDang) assert((await loadDang(topic.id)) === topic, `${topic.id}: load.ts trả đúng dạng bài`);
+assert((await loadDang("khong-co")) === null, "id lạ trả null");
 const ids = new Set(allDang.map((topic) => topic.id));
 for (const card of cards) assert(ids.has(card.id), `thiếu ${card.id}`);
 
@@ -256,4 +261,4 @@ execFileSync("python3", ["scripts/dang_sympy.py"], {
   input: JSON.stringify(checks),
   stdio: ["pipe", "inherit", "inherit"],
 });
-console.log(`dang ok: 14 chủ đề, ${checks.length} phép kiểm`);
+console.log(`dang ok: ${allDang.length} chủ đề, ${checks.length} phép kiểm`);

@@ -1,17 +1,18 @@
+import { useRoute } from "../lib/useRoute.ts";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { cards, QUESTION_TOTAL, streamName, streams } from "../content/cards.ts";
 import { A } from "../lib/route.tsx";
 import { sciences } from "../science/catalog.ts";
-import { countRight, useSlice } from "../lib/store.ts";
+import { countRight, toggleBookmark, useSlice } from "../lib/store.ts";
 import { streak } from "../lib/studyTime.ts";
-import { fold, t } from "../lib/text.ts";
+import { fold, matchesTerms, searchTerms, t } from "../lib/text.ts";
 import { parseGrade, usePref, writePref, type Grade } from "../ui/prefs.ts";
 import { SiteHeader } from "../ui/SiteHeader.tsx";
 import { SiteFooter } from "../ui/SiteFooter.tsx";
 import { useLang } from "../ui/useLang.ts";
 import { Motion } from "../motion/Motion.tsx";
 import { Room } from "./Room.tsx";
-import { DeskTools } from "./Welcome.tsx";
+import { DeskTools, Welcome } from "./Welcome.tsx";
 
 /**
  * Trang chủ. Lần đầu hỏi "Bạn học lớp mấy?"; sau đó mở đúng bài của lớp đó.
@@ -62,6 +63,10 @@ export function HomeDesk() {
             {more}
           </details>
         ) : more}
+        <details className="home-more" id="vi-sao">
+          <summary>{t(lang, "Khám phá Bàn Toán", "Explore Bàn Toán")}</summary>
+          <Welcome />
+        </details>
         <DeskCorner />
       </main>
       <SiteFooter />
@@ -139,9 +144,8 @@ function useNextLesson(grade: number): NextLesson | null {
   useEffect(() => {
     let live = true;
     const run = () => {
-      void Promise.all([import("../content/grades/index.ts"), import("../grades/progress.ts"), import("../content/grades/titlesEn.ts")]).then(([books, progress, names]) => {
+      void Promise.all([import("../content/grades/load.ts").then(({ loadGradeBook }) => loadGradeBook(grade)), import("../grades/progress.ts"), import("../content/grades/lessons.ts")]).then(([book, progress, books]) => {
         if (!live) return;
-        const book = books.bookByGrade(grade);
         if (!book) return;
         const lessons = books.lessonsOf(book).map((item) => item.lesson);
         const done = progress.readDone();
@@ -151,7 +155,7 @@ function useNextLesson(grade: number): NextLesson | null {
           grade,
           href: `/kien-thuc/${grade}/${next.id}`,
           title: next.title,
-          titleEn: names.titlesEn[`${grade}/${next.id}`] ?? next.title,
+          titleEn: next.titleEn ?? next.title,
           done: progress.doneCount(grade, lessons.map((lesson) => lesson.id), done),
           total: lessons.length,
         });
@@ -242,7 +246,14 @@ function AdultHero({ onChange }: { onChange: () => void }) {
 
 function Topics({ grade }: { grade: Grade }) {
   const lang = useLang();
-  const [query, setQuery] = useState("");
+  const { search } = useRoute();
+  const urlQuery = new URLSearchParams(search).get("q") ?? "";
+  const [query, setQuery] = useState(urlQuery);
+  const [previousUrlQuery, setPreviousUrlQuery] = useState(urlQuery);
+  if (urlQuery !== previousUrlQuery) {
+    setPreviousUrlQuery(urlQuery);
+    setQuery(urlQuery);
+  }
   const searchRef = useRef<HTMLInputElement>(null);
   const folded = fold(query.trim());
 
@@ -264,7 +275,7 @@ function Topics({ grade }: { grade: Grade }) {
       cards.filter((topic) => {
         if (!folded) return true;
         const hay = fold(`${topic.title} ${topic.titleEn} ${topic.blurb} ${topic.blurbEn} ${streamName(topic.stream, "vi")} ${streamName(topic.stream, "en")}`);
-        return hay.includes(folded);
+        return matchesTerms(hay, searchTerms(folded));
       }),
     [folded],
   );
@@ -278,6 +289,7 @@ function Topics({ grade }: { grade: Grade }) {
       <section className={`home-start${folded ? " is-searching" : ""}`} aria-label={t(lang, "Chuyên đề", "Topics")}>
         {folded ? null : <Continue />}
         <div className="home-find">
+          <A href={"/tim-kiem?q=" + encodeURIComponent(query)}>{t(lang, "Tìm trên toàn bộ Bàn Toán", "Search all of Bàn Toán")}</A>
           <form className="search home-search" role="search" onSubmit={(event) => event.preventDefault()}>
             <input
               id="search"
@@ -450,25 +462,28 @@ function TopicRow({ id }: { id: string }) {
   const topic = cards.find((item) => item.id === id);
   const done = useSlice((data) => countRight(data.right, id));
   const last = useSlice((data) => data.lastId === id);
+  const bookmarked = useSlice((data) => Boolean(data.bookmarks[id]));
   if (!topic) return null;
   const ready = topic.status === "ready";
+  const bookmarkLabel = t(lang, "Lưu chuyên đề", "Bookmark topic") + " · " + (lang === "en" ? topic.titleEn : topic.title);
   return (
-    <A className={`topic${last ? " is-last" : ""}${ready ? "" : " is-stub"}`} href={`/t/${topic.id}`} data-topic={topic.id}>
+    <A className={`topic${last ? " is-last" : ""}${ready ? "" : " is-stub"}${bookmarked ? " is-bookmarked" : ""}`} href={`/t/${topic.id}`} data-topic={topic.id}>
       <span className="num">{topic.n}</span>
       <Motion id={topic.id} variant="card" />
       <span className="topic-copy">
         <strong>{lang === "en" ? topic.titleEn : topic.title}</strong>
         <small>
-          {t(lang, "Lớp", "Grade")} {topic.grade}
+          {topic.grade === "university" ? t(lang, "Đại học", "University") : `${t(lang, "Lớp", "Grade")} ${topic.grade}`}
           {" · "}
           {streamName(topic.stream, lang)}
         </small>
       </span>
-      <span className="topic-meta">
-        {ready
-          ? <><span className="sr">{t(lang, "Đã đúng ", "Correct ")}</span>{`${Math.min(done, topic.questions)}/${topic.questions}`}<span className="sr">{t(lang, " câu", " questions")}</span></>
-          : t(lang, "Đang soạn", "In draft")}
-      </span>
+      <span className="topic-meta">{ready ? `${Math.min(done, topic.questions)}/${topic.questions}` : t(lang, "Đang soạn", "In draft")}</span>
+      <button type="button" className="topic-bookmark-btn" aria-label={bookmarkLabel} title={bookmarked ? t(lang, "Bỏ lưu", "Unbookmark") : bookmarkLabel} aria-pressed={bookmarked} onClick={(event) => { event.preventDefault(); toggleBookmark(id); }}>
+        <svg aria-hidden="true" width="16" height="18" viewBox="0 0 16 18" fill={bookmarked ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
+          <path d="M3 2h10v14l-5-3-5 3z" />
+        </svg>
+      </button>
     </A>
   );
 }

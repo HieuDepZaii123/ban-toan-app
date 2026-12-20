@@ -75,6 +75,13 @@ assert(replyLanguage("Hello") === "en" && replyLanguage("Xin chào") === "vi", "
 const helloEn = demoReply("Hello");
 assert(/solution thinking/i.test(helloEn), "english greeting");
 assert(TUTOR_INSTRUCTIONS.includes("mermaid") && TUTOR_INSTRUCTIONS.includes("Phép chia này đang đùa anh đấy"), "prompt tone");
+assert(/Oxy/.test(TUTOR_INSTRUCTIONS) && /Pearson/.test(TUTOR_INSTRUCTIONS) && /11 trên 36/.test(TUTOR_INSTRUCTIONS), "Bàn Toán approach rules in the prompt");
+assert(/Giới thiệu Bàn Toán/.test(TUTOR_INSTRUCTIONS) && /Không bịa đội ngũ/.test(TUTOR_INSTRUCTIONS), "grounded product intro in the prompt");
+assert(/minh họa/.test(TUTOR_INSTRUCTIONS) && /illustration, not a real account/.test(TUTOR_INSTRUCTIONS), "story is labelled as an illustration");
+const introVi = demoReply("Bàn Toán là gì");
+const introEn = demoReply("What is Bàn Toán?");
+assert(/lớp 1–12/.test(introVi) && / parabol/.test(introVi) && /minh họa/.test(introVi), "Vietnamese product intro demo");
+assert(/grades 1–12/.test(introEn) && /parabola/.test(introEn) && /illustration/.test(introEn), "English product intro demo");
 const dirty = `<svg onload="alert(1)"><script>alert(1)</script><circle /></svg>`;
 const clean = sanitizeSvg(dirty);
 assert(!/script|onload/i.test(clean) && clean.includes("<circle"), "svg sanitized");
@@ -124,6 +131,21 @@ await post(tight, { ...ask("tích phân"), device: "rotating-0001" }, "203.0.113
 await post(tight, { ...ask("tích phân"), device: "rotating-0002" }, "203.0.113.10");
 const rotated = await post(tight, { ...ask("tích phân"), device: "rotating-0003" }, "203.0.113.10");
 assert(rotated.status === 429, "rotating device ids still hit the per-network cap");
+
+// A burst of parallel requests must not slip past the daily cap before any of them is counted.
+let burstCalls = 0;
+const burst = env({
+  mode: "live",
+  windowLimit: 100,
+  freeDaily: 3,
+  complete: async () => {
+    burstCalls += 1;
+    await new Promise((done) => setTimeout(done, 5));
+    return "Một gợi ý.";
+  },
+});
+const burstCodes = (await Promise.all(Array.from({ length: 12 }, () => post(burst, { ...ask("tích phân"), device: "burst-device-01" }, "203.0.113.11")))).map((res) => res.status);
+assert(burstCalls === 3 && burstCodes.filter((code) => code === 200).length === 3, `parallel burst stays within the cap: ${burstCalls} model calls, ${burstCodes.join(",")}`);
 
 const broken = env({
   mode: "live",

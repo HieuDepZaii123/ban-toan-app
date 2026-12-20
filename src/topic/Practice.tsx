@@ -4,6 +4,7 @@ import type { Vary } from "../content/vary/types.ts";
 import { mulberry32 } from "../lib/prng.ts";
 import { useRoute } from "../lib/useRoute.ts";
 import { answeredNow, countRight, ensureAttempt, getData, questionKey, recordAnswer, resetAttempt, useSlice } from "../lib/store.ts";
+import { soundCorrect, soundWrong } from "../lib/sound.ts";
 import { t } from "../lib/text.ts";
 import { openChat } from "../ui/events.ts";
 import { MathText } from "../ui/MathText.tsx";
@@ -53,14 +54,19 @@ export function Practice({ topicId, questions, vary }: { topicId: string; questi
     if (answeredNow(getData(), key)) return false;
     acted.current = true;
     if (!firstMiss) {
-      if (display === shown.answer) recordAnswer(topicId, question.id, display, true);
-      else {
+      if (display === shown.answer) {
+        recordAnswer(topicId, question.id, display, true);
+        soundCorrect();
+      } else {
+        soundWrong();
         setMiss({ at: turn, choice: display });
         setHintFor(question.id);
       }
       return true;
     }
     if (display === firstMiss.choice) return true;
+    if (display === shown.answer) soundCorrect();
+    else soundWrong();
     setMiss({ ...firstMiss, second: display });
     recordAnswer(topicId, question.id, firstMiss.choice, false);
     return true;
@@ -137,7 +143,7 @@ export function Practice({ topicId, questions, vary }: { topicId: string; questi
     <section className="practice" aria-labelledby="practice-title">
       <p className="kicker">
         {shown.kind === "concept" ? <span className="theory-tag">{t(lang, "Lý thuyết", "Concept")}</span> : null}
-        {shown.kind === "dss" ? <span className="theory-tag">{t(lang, "Đúng/Sai/Chưa đủ", "True/False/Not enough")}</span> : null}
+        {shown.kind === "dss" ? <span className="theory-tag">{t(lang, "Đúng/Sai/Chưa đủ/Không liên quan", "True/False/Not enough/Unrelated")}</span> : null}
         {t(lang, `Câu ${index + 1} / ${ordered.length} · Điểm ${Math.min(saved, ordered.length)}/${ordered.length}`, `Question ${index + 1} / ${ordered.length} · Score ${Math.min(saved, ordered.length)}/${ordered.length}`)}
       </p>
       <h2 id="practice-title" ref={heading} tabIndex={-1}><MathText text={prompt} /></h2>

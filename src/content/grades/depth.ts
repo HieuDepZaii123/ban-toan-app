@@ -1,3 +1,5 @@
+import { titlesEn } from "./titlesEn.ts";
+import { EXPLAIN } from "./explain.ts";
 import type { GradeBook, GradeDrill, GradeLesson, GradeWidget } from "./types.ts";
 import { noteFor } from "./notes/index.ts";
 import { kidSummaries } from "./notes/kidVoice.ts";
@@ -88,8 +90,10 @@ function starsAt(index: number, count: number, hard: boolean): number {
 export function deepen(book: GradeBook): GradeBook {
   return {
     ...book,
+    titleEn: titlesEn[String(book.grade)] ?? book.titleEn,
     chapters: book.chapters.map((chapter) => ({
       ...chapter,
+      titleEn: titlesEn[`${book.grade}/c/${chapter.id}`] ?? chapter.titleEn,
       lessons: chapter.lessons.map((lesson) => {
         const hard = /vận dụng cao|nâng cao|cực trị|tham số/i.test(lesson.title);
         const drills = lesson.drills.map((drill, index, all) => {
@@ -102,12 +106,13 @@ export function deepen(book: GradeBook): GradeBook {
         const written = noteFor(book.grade, lesson.id);
         return {
           ...lesson,
+          titleEn: titlesEn[`${book.grade}/${lesson.id}`] ?? lesson.titleEn,
           summary: kidSummaries[`${book.grade}/${lesson.id}`] ?? lesson.summary,
           examples: lesson.examples.length < 2 && secondOf(book.grade, lesson.id)
             ? [...lesson.examples, secondOf(book.grade, lesson.id)!]
             : lesson.examples,
-          whyTrue: lesson.whyTrue ?? written?.why,
-          pitfalls: lesson.pitfalls ?? written?.pit,
+          whyTrue: lesson.whyTrue ?? written?.why ?? EXPLAIN[lesson.id]?.why ?? whyTrue(lesson),
+          pitfalls: lesson.pitfalls ?? written?.pit ?? EXPLAIN[lesson.id]?.pit ?? pitfall(lesson),
           dataNote: assumed(lesson),
           widget: lesson.widget ?? WIDGET[lesson.id],
           drills,
@@ -115,4 +120,33 @@ export function deepen(book: GradeBook): GradeBook {
       }),
     })),
   };
+}
+
+function whyTrue(lesson: GradeLesson): string {
+  const reason = lesson.examples[0]?.steps.map((step) => step.why).sort((a, b) => b.length - a.length)[0]
+    ?? "Quy tắc trong tóm tắt khớp dữ kiện của bài.";
+  return reason.startsWith("$") ? `Vì ${reason}` : reason;
+}
+
+function pitfall(lesson: GradeLesson): string {
+  const blob = `${lesson.title} ${lesson.summary}`.toLowerCase();
+  if (blob.includes("giới hạn") || blob.includes("tiệm cận")) {
+    return "Rút gọn trước khi thế số. Nếu hai phía khác nhau thì dừng.";
+  }
+  if (blob.includes("đạo hàm") || blob.includes("cực trị") || blob.includes("khảo sát")) {
+    return "Đạo hàm đúng số mũ, rồi xét dấu hai bên điểm đạo hàm bằng không.";
+  }
+  if (blob.includes("xác suất") || blob.includes("biến cố")) {
+    return "Liệt kê lại không gian mẫu trước khi cộng hai xác suất.";
+  }
+  if (blob.includes("phân số") || blob.includes("một phần")) {
+    return "Đưa về cùng một cách chia, rồi mới cộng hoặc so sánh.";
+  }
+  if (blob.includes("trừ")) {
+    return "Trừ từng hàng. Hàng không đủ thì mượn, rồi kiểm bằng phép cộng.";
+  }
+  if (blob.includes("cộng") || blob.includes("nhân") || blob.includes("chia")) {
+    return "Tính từng hàng, rồi kiểm lại bằng phép ngược.";
+  }
+  return "Giữ đủ điều kiện của bài, rồi kiểm bằng phép tính ngược.";
 }

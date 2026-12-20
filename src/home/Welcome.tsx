@@ -1,11 +1,136 @@
 import { useState } from "react";
 import { QUESTION_TOTAL } from "../content/cards.ts";
+import { simulationHref } from "../simulations/catalog.ts";
+import { A } from "../lib/route.tsx";
 import { countRight, useSlice } from "../lib/store.ts";
 import { t } from "../lib/text.ts";
 import { useLang } from "../ui/useLang.ts";
 
 const CURVE_KEY = "bt-curve";
 const NOTE_KEY = "bt-notes-pad";
+
+/** Lối tắt theo chủ đề trong phần Khám phá. */
+export function Welcome() {
+  const lang = useLang();
+  return (
+    <section className="hero-welcome">
+      <p className="kicker">{t(lang, "Toán lớp 1–12", "Maths, grades 1–12")}</p>
+
+      <>
+      {/* Counts are the app's real numbers (15 topics, 432 grade lessons, 30 studies). */}
+      <div className="pillars">
+        {PILLARS.map((pillar) => (
+          <article key={pillar.id} className="pillar" aria-labelledby={`pillar-${pillar.id}`}>
+            <PillarMark id={pillar.id} />
+            <h2 id={`pillar-${pillar.id}`}>{t(lang, pillar.vi, pillar.en)}</h2>
+            <p className="pillar-gist">
+              <span className="no">{t(lang, pillar.noVi, pillar.noEn)}</span>{" "}
+              <span className="yes">{t(lang, pillar.yesVi, pillar.yesEn)}</span>
+            </p>
+            <p className="pillar-body">{t(lang, pillar.bodyVi, pillar.bodyEn)}</p>
+            <p className="pillar-links">
+              {pillar.links.map((link) => (
+                link.href.startsWith("#")
+                  ? <a key={link.href} href={link.href}>{t(lang, link.vi, link.en)}</a>
+                  : <A key={link.href} href={link.href}>{t(lang, link.vi, link.en)}</A>
+              ))}
+            </p>
+          </article>
+        ))}
+      </div>
+      <p className="lead home-premium">
+        {t(
+          lang,
+          "Bài học và luyện tập miễn phí. Đề thi thử đầu tiên cũng miễn phí. Gói Premium mở thêm: làm đề không giới hạn, tự nhắc ôn câu sai và trợ lý có lời giải đầy đủ.",
+          "Lessons and practice are free. The first mock exam is free too. Premium adds unlimited papers, reminders to review what you missed and full solutions from the tutor.",
+        )}{" "}
+        <A href="/nang-cap">{t(lang, "Xem Premium", "See Premium")}</A>
+      </p>
+      </>
+    </section>
+  );
+}
+
+type PillarId = "hoc" | "nghien-cuu" | "sang-tao";
+
+const PILLARS: {
+  id: PillarId;
+  vi: string; en: string;
+  /** "Không …," then "hãy …": the habit to drop, then what to do instead. */
+  noVi: string; noEn: string;
+  yesVi: string; yesEn: string;
+  bodyVi: string; bodyEn: string;
+  links: { href: string; vi: string; en: string }[];
+}[] = [
+  {
+    id: "hoc",
+    vi: "Học", en: "Learn",
+    noVi: "Không chép công thức,", noEn: "Don't copy the formula.",
+    yesVi: "hãy nhìn nó chuyển động.", yesEn: "Watch it move.",
+    bodyVi: "Kéo thanh trượt, đồ thị và con số đổi theo ngay. Lời giải đi từng bước, bước nào cũng nói rõ vì sao.",
+    bodyEn: "Move a slider and the graph and the numbers change right away. Solutions go step by step and say why at every step.",
+    links: [
+      { href: "#chuyen-de", vi: "Chuyên đề", en: "Topics" },
+      { href: simulationHref("quadratic"), vi: "Mô phỏng", en: "Simulations" },
+      { href: "/kien-thuc", vi: "Lớp 1–12", en: "Grades 1–12" },
+      { href: "/thi-thu", vi: "Thi thử 2025", en: "2025 mock exam" },
+      { href: "/bao-cao-ca-nhan", vi: "Báo cáo", en: "Report" },
+    ],
+  },
+  {
+    id: "nghien-cuu",
+    vi: "Nghiên cứu", en: "Investigate",
+    noVi: "Không làm theo bài mẫu,", noEn: "Don't follow the example.",
+    yesVi: "hãy tự đặt câu hỏi.", yesEn: "Ask your own question.",
+    bodyVi: "Đoán trước kết quả, đo vài con số, nhìn đồ thị rồi tự rút ra kết luận. Cuối bài, so kết luận của mình với lời chứng minh.",
+    bodyEn: "Guess first, measure a few numbers, look at the graph and draw your own conclusion. Then check it against the proof.",
+    links: [
+      { href: "/nghien-cuu", vi: "Nghiên cứu", en: "Research" },
+      { href: "/khoa-hoc", vi: "Khoa học", en: "Science" },
+    ],
+  },
+  {
+    id: "sang-tao",
+    vi: "Dựng hình và soạn đề", en: "Build and write",
+    noVi: "Không chỉ giải đề có sẵn,", noEn: "Don't just solve set problems.",
+    yesVi: "hãy tự ra đề.", yesEn: "Make your own.",
+    bodyVi: "Vẽ hình, xoay tám loại hình khối. Tự soạn đề và phiếu học có công thức, rồi lưu ra PDF hoặc Word để in.",
+    bodyEn: "Draw figures and turn eight kinds of solid. Write tests and worksheets with formulas, then save them as PDF or Word to print.",
+    links: [
+      { href: "/xuong-hinh", vi: "Xưởng hình", en: "Workshop" },
+      { href: "/soan-tai-lieu", vi: "Soạn tài liệu", en: "Documents" },
+    ],
+  },
+];
+
+/** A small drawing for each pillar: a parabola with its tangent, measured points with a fitted line, a cube. */
+function PillarMark({ id }: { id: PillarId }) {
+  return (
+    <svg className="pillar-mark" viewBox="0 0 72 44" aria-hidden="true">
+      {id === "hoc" ? (
+        <>
+          <path d="M8 6 Q36 64 64 6" />
+          <path className="soft" d="M22 40 L62 10" />
+          <circle cx="46" cy="22" r="3" />
+        </>
+      ) : null}
+      {id === "nghien-cuu" ? (
+        <>
+          <path className="soft" d="M6 38 L66 8" />
+          {[[12, 33], [20, 31], [27, 25], [35, 24], [43, 18], [51, 16], [60, 10]].map(([x, y]) => (
+            <circle key={x} cx={x} cy={y} r="2.6" />
+          ))}
+        </>
+      ) : null}
+      {id === "sang-tao" ? (
+        <>
+          <path d="M18 14 H46 V40 H18 Z M18 14 L30 4 H58 L46 14 M58 4 V30 L46 40" />
+          <path className="soft" d="M18 40 L30 30 H58 M30 30 V4" />
+        </>
+      ) : null}
+    </svg>
+  );
+}
 
 /** Các tiện ích nhỏ của góc bàn: đường tiến độ, tiếp tuyến, sổ tay. */
 export function DeskTools() {

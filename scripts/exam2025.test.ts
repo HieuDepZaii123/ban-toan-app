@@ -36,6 +36,7 @@ for (let seed = 1; seed <= 300; seed += 1) {
       for (const tex of text.match(/\$[^$]+\$/g) ?? []) katex.renderToString(tex.slice(1, -1), { throwOnError: true, strict: "error" });
     }
     assert.ok(!/Chưa đủ|not enough/i.test(q.contextVi + q.contextEn), `${q.id} keeps the in-app instruction`);
+    assert.ok(!/Chưa đủ|not enough|Không liên quan|unrelated/i.test(q.contextVi + q.contextEn), `${q.id} keeps the in-app instruction`);
     for (const s of q.statements) assert.ok(s.vi && s.en && s.whyVi && s.whyEn, `${q.id} statement incomplete`);
     for (const s of q.statements) {
       for (const text of [q.contextVi, s.vi, s.whyVi]) {

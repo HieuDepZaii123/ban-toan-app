@@ -1,5 +1,5 @@
 /** Ví dụ có lời giải từng bước và lỗi hay gặp cho mỗi mức của mỗi mảng Khoa học. Đáp số được tính lại trong scripts/gap.test.ts. */
-import type { ScienceId } from "./catalog.ts";
+import type { WorkedScienceId } from "./catalog.ts";
 import type { LayerKey } from "./more.ts";
 
 export type WorkedStep = { claim: string; why: string };
@@ -9,7 +9,7 @@ const R = String.raw;
 const s = (claim: string, why: string): WorkedStep => ({ claim, why });
 const digitsOne = (n: number): number => n.toString(2).split("").filter((c) => c === "1").length;
 
-export const scienceWorked: Record<ScienceId, Record<LayerKey, ScienceWorked>> = {
+export const scienceWorked: Record<WorkedScienceId, Record<LayerKey, ScienceWorked>> = {
   python: {
     basic: {
       q: R`Tính tổng các số lẻ nhỏ hơn $10$ bằng vòng lặp for i in range(1, 10, 2).`,

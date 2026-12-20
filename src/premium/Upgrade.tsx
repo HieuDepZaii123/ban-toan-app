@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { topics } from "../content/catalog.ts";
 import { chainChoices, type CryptoChainId } from "./cryptoChoices.ts";
 import { ChainPicker, CryptoPay, type CryptoCheck, type CryptoView } from "./CryptoPay.tsx";
 import { checkoutRef } from "../lib/referral.ts";
@@ -7,20 +8,23 @@ import { useRoute } from "../lib/useRoute.ts";
 import { t } from "../lib/text.ts";
 import { useLang } from "../ui/useLang.ts";
 import { activateLicense, LICENSE_KEY, usePremium } from "./license.ts";
+import { expiredOrderNote } from "./orderNote.ts";
+import { yearSavings } from "./savings.ts";
 import { REFUND_DAYS, SUPPORT_EMAIL } from "./terms.ts";
 
 type PlanId = "month" | "year";
 type PayMethod = "wallet" | "qr" | "bank" | "crypto";
 
 type Plans = {
-  sample: boolean;
-  /** Máy chủ có kênh nhận tiền thật. Chưa có thì trang không bán gì. */
   selling?: boolean;
-  /** Chế độ thử của nhà phát triển: xem luồng thanh toán với tài khoản mẫu. */
   demo?: boolean;
+  sample: boolean;
   lockContent: boolean;
   plans: { id: PlanId; amount: number; days: number }[];
+  bank?: { sample: boolean };
   crypto?: { chains: { id: string; sample: boolean }[] };
+  /** Methods and networks that can take real money; older servers send nothing, meaning all open. */
+  open?: { wallet: boolean; qr: boolean; bank: boolean; crypto: Record<string, boolean> };
 };
 
 type BankView = {
@@ -40,10 +44,11 @@ type OrderView = {
   plan: PlanId;
   method: PayMethod;
   amount: number;
-  status: "pending" | "paid" | "expired";
+  status: "pending" | "paid" | "expired" | "refunded";
   transferCode: string;
   expiresAt: number;
   licenseKey: string | null;
+  keyHidden?: boolean;
   premiumUntil: number | null;
   payUrl?: string;
   deeplink?: string;
@@ -74,20 +79,16 @@ export function Upgrade() {
   const lang = useLang();
   const { search, go } = useRoute();
   const orderId = new URLSearchParams(search).get("orderId") ?? "";
+  const [buyer, setBuyer] = useState<"" | "adult" | "teen" | "child">("");
   const [plans, setPlans] = useState<Plans | null>(null);
   const [loadError, setLoadError] = useState(false);
   const [email, setEmail] = useState("");
   const [agreed, setAgreed] = useState(false);
-  const [buyer, setBuyer] = useState<"" | "adult" | "teen" | "child">("");
   const [plan, setPlan] = useState<PlanId>("month");
   const [method, setMethod] = useState<PayMethod>("wallet");
   const [chain, setChain] = useState<CryptoChainId>("tron-usdt");
-  const [order, setOrder] = useState<OrderView | null>(null);
   const [busy, setBusy] = useState(false);
   const [formError, setFormError] = useState("");
-  const [copied, setCopied] = useState("");
-  const [tick, setTick] = useState(0);
-
   useEffect(() => {
     document.title = lang === "en" ? "Upgrade · Bàn Toán" : "Nâng cấp · Bàn Toán";
   }, [lang]);
@@ -100,7 +101,16 @@ export function Upgrade() {
         setLoadError(true);
         return;
       }
-      setPlans(await res.json() as Plans);
+      const loaded = await res.json() as Plans;
+      setPlans(loaded);
+      if (loaded.open) {
+        const first = (["wallet", "qr", "bank", "crypto"] as const).find((id) => id === "crypto"
+          ? Object.values(loaded.open?.crypto ?? {}).some(Boolean)
+          : loaded.open?.[id]);
+        if (first) setMethod(first);
+        const chainOpen = Object.entries(loaded.open.crypto).find(([, ok]) => ok)?.[0];
+        if (chainOpen) setChain(chainOpen as CryptoChainId);
+      }
     }).catch(() => {
       if (live) setLoadError(true);
     });
@@ -109,40 +119,13 @@ export function Upgrade() {
     };
   }, []);
 
-  useEffect(() => {
-    if (!orderId) return;
-    let live = true;
-    const pull = () => {
-      void fetch(`/api/premium/status?orderId=${encodeURIComponent(orderId)}`).then(async (res) => {
-        if (!live || !res.ok) return;
-        const next = await res.json() as OrderView;
-        setOrder(next);
-        if (next.licenseKey) {
-          localStorage.setItem(LICENSE_KEY, next.licenseKey);
-          window.dispatchEvent(new Event("ban-toan-premium"));
-        }
-      }).catch(() => undefined);
-    };
-    pull();
-    const timer = window.setInterval(pull, 3000);
-    return () => {
-      live = false;
-      window.clearInterval(timer);
-    };
-  }, [orderId]);
-
-  useEffect(() => {
-    if (!order || order.status !== "pending") return;
-    const timer = window.setInterval(() => setTick((value) => value + 1), 1000);
-    return () => window.clearInterval(timer);
-  }, [order]);
-
   async function submit(): Promise<void> {
+    if (!canPay || (buyer !== "adult" && buyer !== "teen") || (method === "crypto" && buyer !== "adult")) return;
     setFormError("");
     setBusy(true);
     try {
       const res = await fetch("/api/premium/create", {
-        method: "POST",
+        method: "POST", cache: "no-store", credentials: "same-origin", redirect: "error",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ buyer, email, plan, method, chain: method === "crypto" ? chain : undefined, ...checkoutRef() }),
       });
@@ -151,7 +134,8 @@ export function Upgrade() {
         setFormError(body.message || t(lang, "Chưa tạo được đơn.", "The order was not created."));
         return;
       }
-      setOrder(body);
+      // Check the browser can send its receipt before showing any payment links.
+      // A blocked cookie must be visible before the buyer sends money.
       go(`/nang-cap?orderId=${encodeURIComponent(body.orderId)}`);
     } catch {
       setFormError(t(lang, "Không nối được máy chủ thanh toán.", "The payment server did not answer."));
@@ -160,20 +144,13 @@ export function Upgrade() {
     }
   }
 
-  async function copy(label: string, value: string): Promise<void> {
-    try {
-      await navigator.clipboard.writeText(value);
-      setCopied(label);
-    } catch {
-      setCopied("");
-    }
-  }
-
+  const open = plans?.open;
+  const methodOpen = (id: PayMethod): boolean => !open || (id === "crypto" ? Object.values(open.crypto).some(Boolean) : open[id]);
+  const chainOpen = (id: string): boolean => !open || open.crypto[id] === true;
+  const nothingOpen = !!open && !(["wallet", "qr", "bank", "crypto"] as const).some(methodOpen);
+  const canPay = methodOpen(method) && (method !== "crypto" || chainOpen(chain));
   const month = plans?.plans.find((item) => item.id === "month");
   const year = plans?.plans.find((item) => item.id === "year");
-  const waiting = order?.status === "pending";
-  const closed = !orderId && plans !== null && !plans.selling && !plans.demo;
-
   return (
     <div className="desk">
       <a className="skip" href="#content">{t(lang, "Vào nội dung", "Skip to content")}</a>
@@ -184,22 +161,26 @@ export function Upgrade() {
       <main id="content" className="pay">
         <p className="kicker">Premium</p>
         <h1>{t(lang, "Nâng cấp Premium", "Upgrade to Premium")}</h1>
-        {closed ? <Closed /> : null}
+        <ComparePlans />
         <PremiumBenefits />
-        {/* Chưa mở bán thì chưa nêu giá: giá và cách trả tiền chỉ hiện khi thật sự mua được. */}
-        {closed ? null : (
-          <p className="pay-note">
-            {t(
+        <p className="pay-note">
+          {month && year
+            ? t(
               lang,
-              `${vnd(month?.amount ?? 49000)} cho 30 ngày, ${vnd(year?.amount ?? 399000)} cho 365 ngày (khoảng ${vnd(Math.round((year?.amount ?? 399000) / 12000) * 1000)} mỗi tháng). Mua một lần, không tự gia hạn. Mọi bài học, bài luyện và trợ lý 8 câu mỗi ngày vẫn miễn phí.`,
-              `${vnd(month?.amount ?? 49000)} for 30 days, ${vnd(year?.amount ?? 399000)} for 365 days (about ${vnd(Math.round((year?.amount ?? 399000) / 12000) * 1000)} a month). Bought once, never renews automatically. All lessons, practice and 8 tutor questions a day stay free.`,
-            )}
-            {" "}
-            <A href="/chinh-sach">{t(lang, `Hoàn tiền trong ${REFUND_DAYS} ngày`, `Refund within ${REFUND_DAYS} days`)}</A>
-            {" · "}
-            <A href="/gioi-thieu">{t(lang, "Giới thiệu bạn bè", "Refer a friend")}</A>
-          </p>
-        )}
+              `${vnd(month.amount)} cho ${month.days} ngày, ${vnd(year.amount)} cho ${year.days} ngày. `,
+              `${vnd(month.amount)} for ${month.days} days, ${vnd(year.amount)} for ${year.days} days. `,
+            )
+            : null}
+          {t(
+            lang,
+            "Không tự gia hạn. Trả bằng MoMo, VietQR, chuyển khoản hoặc USDT/USDC. Mọi bài học, luyện tập và trợ lý 8 câu mỗi ngày vẫn miễn phí.",
+            "Never renews automatically. Pay with MoMo, VietQR, bank transfer or USDT/USDC. All lessons, practice and 8 tutor questions a day stay free.",
+          )}
+          {" "}
+          <A href="/chinh-sach">{t(lang, `Hoàn tiền trong ${REFUND_DAYS} ngày`, `Refund within ${REFUND_DAYS} days`)}</A>
+          {" · "}
+          <A href="/gioi-thieu-ban-be">{t(lang, "Giới thiệu bạn bè", "Refer a friend")}</A>
+        </p>
         <LicenseBox />
         <RecoverBox />
         {SUPPORT_EMAIL ? (
@@ -208,8 +189,9 @@ export function Upgrade() {
             <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
           </p>
         ) : null}
+        {!orderId && <p className="pay-note">{t(lang, "Mở lại đơn bằng trình duyệt này trong 48 giờ và giữ cookie cho tới khi đã chép mã. Mã Premium dùng được suốt thời hạn gói.", "Keep cookies enabled and reopen your order in this browser within 48 hours to copy the key. The key lasts for the full plan term.")}</p>}
         {loadError ? <p className="empty">{t(lang, "Không tải được bảng giá.", "The price list did not load.")}</p> : null}
-        {!orderId ? (closed ? null : (
+        {!orderId && plans?.selling === false && !plans.demo ? <Closed /> : !orderId ? (
           <form
             className="pay"
             onSubmit={(event) => {
@@ -217,14 +199,9 @@ export function Upgrade() {
               void submit();
             }}
           >
-            {plans?.demo ? (
-              <p className="pay-warn" role="note">
-                {t(lang, "Chế độ thử của nhà phát triển: tài khoản nhận tiền là tài khoản mẫu, không có giao dịch thật.", "Developer demo mode: the receiving accounts are samples and no real payment is taken.")}
-              </p>
-            ) : null}
             <div className="pay-grid two" role="radiogroup" aria-label={t(lang, "Gói", "Plan")}>
-              <PlanCard id="month" title={t(lang, "Một tháng", "One month")} days={month?.days ?? 30} amount={month?.amount ?? 49000} on={plan === "month"} onPick={() => setPlan("month")} />
-              <PlanCard id="year" title={t(lang, "Một năm", "One year")} days={year?.days ?? 365} amount={year?.amount ?? 399000} on={plan === "year"} onPick={() => setPlan("year")} />
+              <PlanCard id="month" title={t(lang, "Một tháng", "One month")} days={month?.days ?? 30} amount={month?.amount} sample={plans?.sample === true} on={plan === "month"} onPick={() => setPlan("month")} />
+              <PlanCard id="year" title={t(lang, "Một năm", "One year")} days={year?.days ?? 365} amount={year?.amount} sample={plans?.sample === true} savings={month && year ? yearSavings(month.amount, year.amount) : null} on={plan === "year"} onPick={() => setPlan("year")} />
             </div>
             <label className="pay-row">
               <span>{t(lang, "Email", "Email")}</span>
@@ -263,72 +240,85 @@ export function Upgrade() {
               <span>
                 {t(lang, "Tôi đã đọc ", "I have read the ")}
                 <A href="/chinh-sach">{t(lang, "chính sách và điều kiện hoàn tiền", "policy and refund terms")}</A>
-                .
               </span>
             </label>
             <div className="pay-grid methods" role="radiogroup" aria-label={t(lang, "Cách thanh toán", "Payment method")}>
               <MethodCard
                 id="wallet"
                 on={method === "wallet"}
+                closed={!methodOpen("wallet")}
                 title={t(lang, "Ví MoMo", "MoMo wallet")}
-                body={t(lang, "Mở app MoMo hoặc trang thanh toán. Quyền Premium bật tự động khi MoMo xác nhận.", "Open the MoMo app or the payment page. Premium turns on when MoMo confirms.")}
+                body={t(lang, "Mở app MoMo hoặc trang thanh toán. Xác nhận tự động khi MoMo báo IPN.", "Open the MoMo app or the payment page. Access turns on when MoMo sends the IPN.")}
                 onPick={() => setMethod("wallet")}
               />
               <MethodCard
                 id="qr"
                 on={method === "qr"}
+                closed={!methodOpen("qr")}
                 title={t(lang, "Quét QR", "Scan a QR")}
-                body={t(lang, "Quét mã QR MoMo bằng app MoMo, hoặc mã VietQR bằng app ngân hàng.", "Scan the MoMo QR with the MoMo app, or the VietQR with a banking app.")}
+                body={plans?.bank?.sample
+                  ? t(lang, "Mã QR MoMo ngay trên trang, kèm VietQR chuyển khoản vào tài khoản mẫu.", "A MoMo QR on this page, plus a VietQR for the sample bank account.")
+                  : t(lang, "Mã QR MoMo ngay trên trang, kèm VietQR chuyển khoản.", "A MoMo QR on this page, plus a VietQR transfer.")}
                 onPick={() => setMethod("qr")}
               />
               <MethodCard
                 id="bank"
                 on={method === "bank"}
+                closed={!methodOpen("bank")}
                 title={t(lang, "Chuyển khoản ngân hàng", "Bank transfer")}
                 body={t(lang, "Số tài khoản, số tiền và nội dung chuyển khoản riêng của đơn. Đơn chờ 15 phút.", "Account number, amount, and a transfer note unique to this order. The order waits 15 minutes.")}
                 onPick={() => setMethod("bank")}
               />
-              {plans?.crypto && buyer === "adult" ? (
-                <MethodCard
-                  id="crypto"
-                  on={method === "crypto"}
-                  title={t(lang, "Tiền mã hóa (từ 18 tuổi, ngoài Việt Nam)", "Crypto (18+, outside Vietnam)")}
-                  body={t(lang, "Dành cho người mua từ 18 tuổi ở nước ngoài: USDT hoặc USDC chuyển thẳng vào ví của đơn vị vận hành. Ở Việt Nam hãy dùng MoMo hoặc chuyển khoản. Gửi nhầm mạng hoặc sai số tiền thì không lấy lại được. Đơn chờ 15 phút.", "For buyers aged 18 or older outside Vietnam: USDT or USDC sent straight to the operator's wallet. In Vietnam, use MoMo or a bank transfer. A transfer on the wrong network or for the wrong amount cannot be recovered. The order waits 15 minutes.")}
-                  onPick={() => setMethod("crypto")}
-                />
-              ) : null}
+              {plans?.crypto && buyer === "adult" && <MethodCard
+                id="crypto"
+                on={method === "crypto"}
+                closed={!methodOpen("crypto")}
+                title={t(lang, "Tiền mã hóa (ngoài Việt Nam)", "Crypto (outside Vietnam)")}
+                body={t(lang, "Dành cho người mua ở nước ngoài: USDT hoặc USDC chuyển thẳng vào ví của Bàn Toán. Ở Việt Nam hãy dùng MoMo hoặc chuyển khoản. Đơn chờ 15 phút.", "For buyers outside Vietnam: USDT or USDC sent straight to the Bàn Toán wallet. In Vietnam, use MoMo or a bank transfer. The order waits 15 minutes.")}
+                onPick={() => setMethod("crypto")}
+              />}
             </div>
             {method === "crypto" ? (
               <>
                 <ChainPicker
                   name="crypto-chain"
                   value={chain}
-                  choices={chainChoices(lang, plans?.crypto?.chains.map((item) => item.id) ?? ["tron-usdt", "bsc-usdt", "bsc-usdc", "sol-usdc"])}
+                  choices={chainChoices(lang, (plans?.crypto?.chains.map((item) => item.id) ?? ["tron-usdt", "bsc-usdt", "bsc-usdc", "sol-usdc"]).filter(chainOpen))}
                   onPick={(id) => setChain(id as CryptoChainId)}
                 />
-                {plans?.crypto?.chains.find((item) => item.id === chain)?.sample ? (
+                {!chainOpen(chain) ? (
+                  <p className="pay-warn">{t(lang, "Mạng này chưa nhận thanh toán. Chọn mạng khác.", "This network is not taking payments yet. Pick another one.")}</p>
+                ) : plans?.crypto?.chains.find((item) => item.id === chain)?.sample ? (
                   <p className="pay-warn">{t(lang, "Ví nhận của mạng này đang là địa chỉ MẪU.", "The receiving wallet for this network is still a SAMPLE address.")}</p>
                 ) : null}
               </>
             ) : null}
+            {nothingOpen ? (
+              <p className="pay-warn" role="status">{t(lang, "Thanh toán đang được thiết lập và chưa nhận đơn. Bạn vẫn dùng miễn phí mọi bài học, luyện tập và trợ lý 8 câu mỗi ngày.", "Payments are being set up and are not taking orders yet. All lessons, practice and 8 tutor questions a day stay free.")}</p>
+            ) : null}
             {formError ? <p className="pay-warn" role="alert">{formError}</p> : null}
-            <button className="pay-btn" type="submit" disabled={busy || !plans || !agreed || (buyer !== "adult" && buyer !== "teen")}>
+            <button className="pay-btn" type="submit" disabled={busy || !plans || !agreed || !canPay || (buyer !== "adult" && buyer !== "teen")}>
               {busy ? t(lang, "Đang tạo đơn…", "Creating the order…") : t(lang, "Tạo đơn thanh toán", "Create the payment")}
             </button>
           </form>
-        )) : (
-          order ? (
-            <OrderPanel order={order} waiting={waiting} copied={copied} remain={left(order.expiresAt)} beat={tick} onCopy={copy} onReplace={setOrder} />
-          ) : (
-            <p className="loading">{t(lang, "Đang mở đơn…", "Opening the order…")}</p>
-          )
+        ) : (
+          <CheckoutStatus key={orderId} orderId={orderId} />
         )}
       </main>
     </div>
   );
 }
 
-function PlanCard({ id, title, days, amount, on, onPick }: { id: PlanId; title: string; days: number; amount: number | undefined; on: boolean; onPick: () => void }) {
+function PlanCard({ id, title, days, amount, sample, savings, on, onPick }: {
+  id: PlanId;
+  title: string;
+  days: number;
+  amount: number | undefined;
+  sample: boolean;
+  savings?: { saved: number; percent: number } | null;
+  on: boolean;
+  onPick: () => void;
+}) {
   const lang = useLang();
   return (
     <label className={`pay-card${on ? " is-on" : ""}`}>
@@ -337,20 +327,112 @@ function PlanCard({ id, title, days, amount, on, onPick }: { id: PlanId; title: 
         <b>{title}</b>
       </span>
       <span className="pay-price">{amount === undefined ? "…" : vnd(amount)}</span>
-      <small>{t(lang, `${days} ngày · mua một lần`, `${days} days · one-off purchase`)}</small>
+      <small>{sample ? t(lang, `${days} ngày · giá mẫu`, `${days} days · sample price`) : t(lang, `${days} ngày`, `${days} days`)}</small>
+      {savings ? <small>{t(lang, `Tiết kiệm ${vnd(savings.saved)} so với 12 tháng lẻ (${savings.percent}%).`, `Save ${vnd(savings.saved)} against 12 separate months (${savings.percent}%).`)}</small> : null}
     </label>
   );
 }
 
-function MethodCard({ id, title, body, on, onPick }: { id: PayMethod; title: string; body: string; on: boolean; onPick: () => void }) {
+function MethodCard({ id, title, body, on, closed = false, onPick }: { id: PayMethod; title: string; body: string; on: boolean; closed?: boolean; onPick: () => void }) {
+  const lang = useLang();
   return (
-    <label className={`pay-card${on ? " is-on" : ""}`}>
+    <label className={`pay-card${on && !closed ? " is-on" : ""}${closed ? " is-closed" : ""}`}>
       <span className="pay-row">
-        <input type="radio" name="method" value={id} checked={on} onChange={onPick} />
+        <input type="radio" name="method" value={id} checked={on && !closed} disabled={closed} onChange={onPick} />
         <b>{title}</b>
       </span>
-      <small>{body}</small>
+      <small>{closed ? t(lang, "Chưa mở: đang thiết lập tài khoản nhận tiền.", "Not open yet: the receiving account is being set up.") : body}</small>
     </label>
+  );
+}
+
+function CheckoutStatus({ orderId }: { orderId: string }) {
+  const lang = useLang();
+  const [order, setOrder] = useState<OrderView | null>(null);
+  const [orderError, setOrderError] = useState<"access" | "network" | null>(null);
+  const [copied, setCopied] = useState("");
+  const [tick, setTick] = useState(0);
+
+  useEffect(() => {
+    let live = true;
+    let timer: number | undefined;
+    const pull = async () => {
+      try {
+        const res = await fetch(`/api/premium/status?orderId=${encodeURIComponent(orderId)}`, {
+          cache: "no-store", credentials: "same-origin", redirect: "error",
+        });
+        if (!live) return;
+        if ([400, 401, 403, 404].includes(res.status)) {
+          setOrder(null);
+          setOrderError("access");
+          return;
+        }
+        if (!res.ok) throw new Error("status");
+        const next = await res.json() as OrderView;
+        if (!live) return;
+        if (next.orderId !== orderId) {
+          setOrder(null);
+          setOrderError("access");
+          return;
+        }
+        setOrder(next);
+        setOrderError(null);
+        if (next.status === "paid" && next.licenseKey) {
+          try {
+            localStorage.setItem(LICENSE_KEY, next.licenseKey);
+            window.dispatchEvent(new Event("ban-toan-premium"));
+          } catch {
+            // Keep the returned key visible so the buyer can copy it.
+          }
+        }
+        if (next.status !== "pending") return;
+      } catch {
+        if (!live) return;
+        setOrderError("network");
+      }
+      timer = window.setTimeout(() => void pull(), 3000);
+    };
+    void pull();
+    return () => {
+      live = false;
+      window.clearTimeout(timer);
+    };
+  }, [orderId]);
+
+  useEffect(() => {
+    if (!order || order.status !== "pending") return;
+    const timer = window.setInterval(() => setTick((value) => value + 1), 1000);
+    return () => window.clearInterval(timer);
+  }, [order]);
+
+  async function copy(label: string, value: string): Promise<void> {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopied(label);
+    } catch {
+      setCopied("");
+    }
+  }
+
+  const waiting = order?.status === "pending";
+
+  return (
+    orderError === "access" ? (
+      <section className="pay-card">
+        <p role="alert">{t(lang,
+          "Không mở được đơn. Hãy bật cookie và dùng đúng trình duyệt đã tạo đơn trong vòng 48 giờ. Nếu đã trả tiền, đừng thanh toán lại. Hãy dùng mã đã lưu hoặc liên hệ hỗ trợ.",
+          "This order could not be opened. Allow cookies and use the original browser within 48 hours. If you already paid, do not pay again. Use your saved key or contact support.",
+        )}</p>
+        <A href="/chinh-sach">{t(lang, "Liên hệ hỗ trợ", "Contact support")}</A>
+        <A href="/nang-cap">{t(lang, "Về trang Premium", "Back to Premium")}</A>
+      </section>
+    ) : orderError === "network" ? (
+      <p role="status">{t(lang, "Đang kết nối lại để kiểm tra đơn. Đừng thanh toán lần nữa.", "Reconnecting to check the order. Please do not pay again.")}</p>
+    ) : order?.orderId === orderId ? (
+      <OrderPanel order={order} waiting={waiting} copied={copied} remain={left(order.expiresAt)} beat={tick} onCopy={copy} onReplace={setOrder} />
+    ) : (
+      <p className="loading">{t(lang, "Đang mở đơn…", "Opening the order…")}</p>
+    )
   );
 }
 
@@ -372,6 +454,9 @@ function OrderPanel({
   onReplace: (order: OrderView) => void;
 }) {
   const lang = useLang();
+  if (order.status === "refunded") {
+    return <p role="status">{t(lang, "Đơn đã hoàn tiền. Mã của đơn này đã ngừng hoạt động.", "Refunded. This key is no longer active.")}</p>;
+  }
   return (
     <section className="pay" aria-live="polite">
       <p className="status" role="status" data-beat={beat}>
@@ -381,33 +466,42 @@ function OrderPanel({
             ? t(lang, "Đơn đã hết hạn sau 15 phút.", "The order expired after 15 minutes.")
             : t(lang, `Đang chờ thanh toán · còn ${remain}`, `Waiting for payment · ${remain} left`)}
       </p>
-      <p className="pay-note">{t(lang, `Số tiền: ${vnd(order.amount)}. Mã đơn: ${order.orderId}. Hãy giữ mã đơn và email đã nhập: sau này cần hai thứ đó để khôi phục mã Premium.`, `Amount: ${vnd(order.amount)}. Order: ${order.orderId}. Keep the order id and the email you entered: both are needed later to recover the Premium key.`)}</p>
-      {order.licenseKey ? (
+      <p className="pay-note">{t(lang, `Số tiền ${vnd(order.amount)} do server tính. Mã đơn ${order.orderId}.`, `Amount ${vnd(order.amount)} was set by the server. Order ${order.orderId}.`)}</p>
+      {order.status === "paid" && order.keyHidden && <p role="status">{t(lang, "Dùng mục khôi phục bên trên trong trình duyệt đã thanh toán.", "Use recovery above in the browser you paid with.")}</p>}
+      {order.status === "paid" && order.licenseKey ? (
         <p className="pay-card">
           <b>{t(lang, "Mã kích hoạt", "License key")}</b>
           <code>{order.licenseKey}</code>
           <small>{t(lang, "Chép mã này lại. Trên máy khác, nhập mã ở ô «Đã có mã Premium?» trên trang này.", "Copy this key. On another device, enter it in the “Already have a key?” box on this page.")}</small>
         </p>
       ) : null}
-      {order.method === "wallet" ? <WalletBlock order={order} /> : null}
-      {order.method === "crypto" && order.crypto ? (
-        <CryptoPay
-          orderId={order.orderId}
-          status={order.status}
-          crypto={order.crypto}
-          check={order.cryptoCheck}
-          remain={remain}
-          copied={copied}
-          onCopy={onCopy}
-          onUpdated={(next) => onReplace(next as OrderView)}
-        />
-      ) : null}
-      {order.method === "qr" || order.method === "bank" ? <QrBlock order={order} /> : null}
-      {order.bank && (order.method === "bank" || order.method === "qr") ? (
-        <BankBlock order={order} bank={order.bank} copied={copied} onCopy={onCopy} />
-      ) : null}
+      {order.status === "pending" && (
+        <>
+          {order.method === "wallet" ? <WalletBlock order={order} /> : null}
+          {order.method === "crypto" && order.crypto ? (
+            <CryptoPay
+              orderId={order.orderId}
+              status={order.status}
+              crypto={order.crypto}
+              check={order.cryptoCheck}
+              remain={remain}
+              copied={copied}
+              onCopy={onCopy}
+              onUpdated={(next) => { if (next.orderId === order.orderId) onReplace(next as OrderView); }}
+            />
+          ) : null}
+          {order.method === "qr" || order.method === "bank" ? <QrBlock order={order} /> : null}
+          {order.bank && (order.method === "bank" || order.method === "qr") ? (
+            <BankBlock order={order} bank={order.bank} copied={copied} onCopy={onCopy} />
+          ) : null}
+        </>
+      )}
       {waiting ? <p className="pay-note">{t(lang, "Trang tự cập nhật khi đơn được xác nhận.", "This page updates itself when the order is confirmed.")}</p> : null}
-      <A href="/nang-cap">{t(lang, "Tạo đơn khác", "Create another order")}</A>
+      {order.status === "expired" ? (
+        <p className="pay-note">{expiredOrderNote(order.method).text}</p>
+      ) : (
+        <A href="/nang-cap">{t(lang, "Tạo đơn khác", "Create another order")}</A>
+      )}
     </section>
   );
 }
@@ -434,13 +528,15 @@ function QrBlock({ order }: { order: OrderView }) {
       {order.momoQrDataUrl ? (
         <p>
           <img className="pay-qr" src={order.momoQrDataUrl} alt={t(lang, "Mã QR MoMo", "MoMo QR code")} />
-          <small>{t(lang, "Quét bằng app MoMo. Quyền Premium bật khi MoMo xác nhận.", "Scan with the MoMo app. Premium turns on when MoMo confirms.")}</small>
+          <small>{t(lang, "Quét bằng app MoMo. MoMo xác nhận qua IPN.", "Scan with the MoMo app. MoMo confirms through the IPN.")}</small>
         </p>
       ) : null}
       {order.bank?.qrDataUrl ? (
         <p>
           <img className="pay-qr" src={order.bank.qrDataUrl} alt={t(lang, "Mã VietQR chuyển khoản", "VietQR transfer code")} />
-          <small>{t(lang, "Quét bằng app ngân hàng để chuyển khoản đúng số tiền và nội dung của đơn.", "Scan with a banking app to transfer the exact amount with this order's note.")}</small>
+          <small>{order.bank.sample
+            ? t(lang, "VietQR mẫu, quét bằng app ngân hàng. Tiền vào tài khoản cấu hình trên server.", "Sample VietQR, scanned with a banking app. Money goes to the account configured on the server.")
+            : t(lang, "Quét bằng app ngân hàng. Tiền vào tài khoản đã cấu hình.", "Scan with a banking app. Money goes to the configured account.")}</small>
         </p>
       ) : null}
     </section>
@@ -480,29 +576,69 @@ function BankBlock({
           </button>
         </div>
       ))}
-      <small>{t(lang, "Nội dung chuyển khoản phải đúng từng ký tự. Quyền Premium bật sau khi hệ thống đối chiếu được khoản tiền; nếu sau 24 giờ chưa thấy, hãy liên hệ kèm mã đơn.", "The transfer note must match exactly. Premium turns on once the transfer is matched; if nothing happens within 24 hours, contact us with the order id.")}</small>
+      <small>{t(lang, "Nội dung chuyển khoản phải đúng từng ký tự. Webhook đối soát hoặc admin mới kích hoạt đơn.", "The transfer note must match exactly. A reconciliation webhook or an admin activates the order.")}</small>
+    </section>
+  );
+}
+
+function ComparePlans() {
+  const lang = useLang();
+  const rows = [
+    [t(lang, "Bài học, luyện tập, máy tính", "Lessons, practice, calculator"), t(lang, "Mở", "Open"), t(lang, "Mở", "Open")],
+    [t(lang, "Trợ lý", "Tutor"), t(lang, "Gợi ý, 8 câu mỗi ngày", "Hints, 8 questions a day"), t(lang, "Lời giải đầy đủ, kiểm tra bài làm, ảnh đề, 40 câu mỗi ngày", "Full solutions, checking work, photos, 40 questions a day")],
+    [t(lang, "Thi thử THPT 2025", "2025 mock exam"), t(lang, "Đề đầu, đủ 90 phút. Bảng điểm từng phần, chủ đề mất điểm và lời giải xem được ngay", "The first paper, full 90 minutes. The score table, topics and solutions stay visible"), t(lang, "Làm thêm đề, không giới hạn. Bảng điểm mỗi đề vẫn xem như đề miễn phí", "Further papers, without a cap. Each paper's score table stays visible, as on the free paper")],
+    [t(lang, "Ôn lỗi sai", "Mistake review"), t(lang, "Câu sai được ghi lại. Lịch ôn thì khóa", "Missed questions are recorded. The review schedule is locked"), t(lang, "Ôn theo lịch 1, 3, 7 và 14 ngày", "Review on days 1, 3, 7 and 14")],
+    [t(lang, "Tiến bộ thi thử", "Mock-exam progress"), t(lang, "Bảng điểm các đề đã làm", "Score table for papers sat"), t(lang, "Biểu đồ điểm tổng qua 10 đề gần nhất", "Total-score trend across the 10 latest papers")],
+    [t(lang, "Tài liệu ôn tập", "Study notes"), t(lang, "Phần «Ý chính»", "The “Main idea” section"), t(lang, "Đủ bộ, tải PDF và Word", "The full set, PDF and Word downloads")],
+  ] as const;
+  return (
+    <section className="pay-compare" aria-labelledby="compare-title">
+      <h2 id="compare-title">{t(lang, "Miễn phí và Premium", "Free and Premium")}</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>{t(lang, "Việc", "What")}</th>
+            <th>{t(lang, "Miễn phí", "Free")}</th>
+            <th>Premium</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(([what, free, paid]) => (
+            <tr key={what}>
+              <th scope="row">{what}</th>
+              <td data-label={t(lang, "Miễn phí", "Free")}>{free}</td>
+              <td data-label="Premium">{paid}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </section>
   );
 }
 
 function PremiumBenefits() {
+  const packCount = topics.filter((topic) => topic.status === "ready").length;
   const lang = useLang();
   return (
     <section className="pay-benefits" aria-labelledby="benefits-title">
       <h2 id="benefits-title">{t(lang, "Premium gồm", "Premium includes")}</h2>
       <ul>
         <li>
-          <b>{t(lang, "Đề thi thử theo cấu trúc thi tốt nghiệp THPT hiện hành", "Mock exams in the current THPT exam format")}</b>
+          <b>{t(lang, "Đề thi thử chuẩn THPT 2025", "2025 THPT mock exams")}</b>
           {t(lang,
-            " (áp dụng từ kỳ thi 2025): ba phần gồm 12 câu trắc nghiệm, 4 câu Đúng/Sai và 6 câu trả lời ngắn, 90 phút, chấm trên thang 10, xem lại từng câu kèm lời giải. Mỗi đề rút mới từ ngân hàng câu của Bàn Toán, làm bao nhiêu đề cũng được. Đây là đề luyện, không phải đề của Bộ.",
-            " (in force since the 2025 exam): three parts with 12 multiple choice, 4 true/false and 6 short answer questions, 90 minutes, scored out of 10, with every question reviewable with its solution. Each paper is drawn fresh from Bàn Toán's own bank, as many as you like. These are practice papers, not Ministry papers.")}
+            ": ba phần như đề thật (12 câu trắc nghiệm, 4 câu Đúng/Sai, 6 câu trả lời ngắn), 90 phút, chấm theo thang điểm của Bộ, xem lại từng câu kèm lời giải. Mỗi đề rút mới từ ngân hàng, làm bao nhiêu đề cũng được.",
+            ": the three parts of the real paper (12 multiple choice, 4 true/false, 6 short answer), 90 minutes, scored on the Ministry's scale, with every question reviewable with its solution. Each paper is drawn fresh from the bank, as many as you like.")}
         </li>
         <li>
-          <b>{t(lang, "Bảng điểm theo phần và chủ đề", "Scores by part and topic")}</b>
-          {t(lang, ": sau mỗi đề biết mình mất điểm ở phần nào, chủ đề nào, và ôn ngay câu sai.", ": after each paper, see which part and topic cost points, then redo the missed questions.")}
+          <b>{t(lang, "Bảng điểm của đề đã làm", "Scores for papers you sat")}</b>
+          {t(lang, ": đề miễn phí cũng xem điểm từng phần và chủ đề mất điểm. Premium là làm thêm đề, rồi ôn câu sai theo lịch.", ": the free paper also shows the score of each part and the topics that cost points. Premium is further papers, then reviewing missed questions on a schedule.")}
         </li>
         <li>
-          <b>{t(lang, "Tài liệu ôn tập 14 chuyên đề", "Study notes for 14 topics")}</b>
+          <b>{t(lang, "Biểu đồ tiến bộ thi thử", "Mock-exam progress chart")}</b>
+          {t(lang, ": theo dõi điểm tổng qua 10 đề gần nhất để biết kết quả đang tăng hay giảm.", ": track total scores across your 10 latest papers to see whether your results are improving.")}
+        </li>
+        <li>
+          <b>{t(lang, `Tài liệu ôn tập ${packCount} chuyên đề`, `Study notes for ${packCount} topics`)}</b>
           {t(lang, ": bài giảng viết, lỗi hay gặp, ví dụ giải từng bước và đề tự luyện có đáp án, đọc trên trang hoặc tải PDF, Word để in.", ": written lecture notes, common mistakes, examples solved step by step and a self-test with answers, to read here or download as PDF or Word.")}
           {" "}<A href="/tai-lieu">{t(lang, "Xem tài liệu", "See the notes")}</A>
         </li>
@@ -516,12 +652,46 @@ function PremiumBenefits() {
           {t(lang, ": sau khi tự thử, xin trợ lý giải trọn từng bước, có đáp số và bước thử lại. Bản miễn phí chỉ gợi ý.", ": after trying, ask the tutor for every step with the final answer and a check. The free tutor gives hints only.")}
         </li>
         <li>
-          <b>{t(lang, "Kiểm tra bài làm", "Check my work")}</b>
-          {t(lang, ": dán bài giải của bạn, trợ lý chỉ ra đúng bước sai đầu tiên, vì sao sai và cách sửa.", ": paste your solution and the tutor points to the first wrong step, why it is wrong and how to fix it.")}
+          <b>{t(lang, "Kiểm tra bài làm, 40 lượt chấm mỗi ngày", "Check my work, 40 markings a day")}</b>
+          {t(lang,
+            ": ghi các bước tự làm, Bàn Toán chỉ ra bước sai đầu tiên, vì sao sai và cách sửa. Bản miễn phí có 3 lượt chấm mỗi tuần để thử trước.",
+            ": write your own steps and Bàn Toán points to the first wrong one, why it is wrong and how to fix it. The free version has 3 markings a week to try first.")}
+          {" "}<A href="/cham-bai">{t(lang, "Thử chấm", "Try it")}</A>
         </li>
         <li>
           <b>{t(lang, "Chụp ảnh đề bài", "Photo of a problem")}</b>
           {t(lang, ": chụp đề trong sách hay đề thi, trợ lý đọc ảnh rồi giúp bạn giải.", ": photograph a problem from a book or paper and the tutor reads it and helps.")}
+        </li>
+        <li>
+          <b>{t(lang, "Không quảng cáo", "No ads")}</b>
+          {t(lang, ": trải nghiệm học tập không bị gián đoạn bởi quảng cáo.", ": ad-free learning experience.")}
+        </li>
+        <li>
+          <b>{t(lang, "Cập nhật nội dung mới đầu", "Early access to new content")}</b>
+          {t(lang, ": các bài học, đề thi và tính năng mới được cập trước khi công khai.", ": new lessons, papers and features released before public launch.")}
+        </li>
+        <li>
+          <b>{t(lang, "Hỗ trợ ưu tiên từ kỹ sư", "Priority engineer support")}</b>
+          {t(lang, ": liên hệ trực tiếp với team phát triển khi gặp vấn đề kỹ thuật.", ": direct line to the dev team for technical issues.")}
+        </li>
+        <li>
+          <b>{t(lang, "Lưu lịch học tập cá nhân", "Personal study tracker")}</b>
+          {t(lang, ": theo dõi tiến độ, lưu bài đã làm và đề xuất lộ trình ôn tập cá nhân.", ": track progress, save completed papers, personalised review recommendations.")}
+        </li>
+        <li>
+          <b>{t(lang, "In và xuất PDF chất lượng", "High-quality PDF export")}</b>
+          {t(lang, ": in ra bài làm, đề thi và lời giải với định dạng PDF in ưu.", ": print your work, papers and solutions as print-ready PDF.")}
+        </li>
+        <li>
+          <b>{t(lang, "Trợ lý 24/7 qua tin nhắn", "24/7 tutor via messaging")}</b>
+          {t(lang, ": gửi câu hỏi bất cứ khi nào, nhận lời giải ngay cả ngoài giờ học.", ": ask anytime, get solutions even outside class hours.")}
+        </li>
+        <li>
+          <b>{t(lang, "Chế độ phụ huynh và báo cáo tuần", "Parent mode and a weekly report")}</b>
+          {t(lang,
+            ": khóa lời giải đến khi con tự làm, và báo cáo điểm thi thử con gửi cho bố mẹ bằng link. Miễn phí cho mọi người.",
+            ": solutions stay locked until your child has tried, and a mock-score report your child sends by link. Free for everyone.")}
+          {" "}<A href="/phu-huynh">{t(lang, "Dành cho phụ huynh", "For parents")}</A>
         </li>
         <li>
           <b>{t(lang, "Trợ lý toán 40 câu mỗi ngày", "40 tutor questions a day")}</b>
@@ -536,7 +706,6 @@ function PremiumBenefits() {
   );
 }
 
-/** Khi máy chủ chưa có kênh nhận tiền thật, trang không bày một quầy thanh toán giả. */
 function Closed() {
   const lang = useLang();
   return (
@@ -563,6 +732,7 @@ function RecoverBox() {
   return (
     <details className="pay-recover">
       <summary>{t(lang, "Quên mã Premium?", "Lost your Premium key?")}</summary>
+      <p className="pay-note">{t(lang, "Dùng đúng trình duyệt đã tạo đơn trong vòng 48 giờ. Giữ cookie để xác nhận đơn hàng.", "Use the original browser within 48 hours of the order. Keep its cookie to confirm ownership.")}</p>
       <form
         className="pay-row license-box"
         onSubmit={(event) => {
@@ -570,7 +740,7 @@ function RecoverBox() {
           setBusy(true);
           setNote("");
           void fetch("/api/premium/recover", {
-            method: "POST",
+            method: "POST", cache: "no-store", credentials: "same-origin", redirect: "error",
             headers: { "content-type": "application/json" },
             body: JSON.stringify({ orderId: orderId.trim(), email: email.trim() }),
           }).then(async (res) => {
@@ -614,7 +784,7 @@ function LicenseBox() {
         <b>{t(lang, "Premium đang bật trên máy này", "Premium is on for this device")}</b>
         <span>{t(lang, `đến ${new Date(premium.until).toLocaleDateString("vi-VN")}.`, `until ${new Date(premium.until).toLocaleDateString("en-GB")}.`)}</span>
         {" "}
-        <A href="/thi-thu">{t(lang, "Làm đề thi thử THPT", "Take a THPT mock exam")}</A>
+        <A href="/thi-thu">{t(lang, "Làm đề thi thử 2025", "Take a 2025 mock exam")}</A>
       </p>
     );
   }

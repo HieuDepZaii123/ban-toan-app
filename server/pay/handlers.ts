@@ -1,5 +1,6 @@
 import { randomBytes } from "node:crypto";
 import QRCode from "qrcode";
+import { ownedOrder, reserveReceipt, sameSiteRequest } from "./orderReceipt.ts";
 import {
   CHAINS,
   chainSample,
@@ -13,6 +14,7 @@ import {
   receiveAddress,
   verifyCrypto,
   chainSpec,
+  type CryptoChainId,
   type CryptoQuote,
 } from "./crypto.ts";
 import { commissionOf, normalizeCode, sameReferrer, secretHash } from "./affiliate.ts";
@@ -23,11 +25,28 @@ import { buildVietQr, emvName } from "./vietqr.ts";
 import { publicApiPath } from "../http/foldedRoutes.ts";
 
 const ORDER_TTL_MS = 15 * 60 * 1000;
+
+type OpenMethods = { wallet: boolean; qr: boolean; bank: boolean; crypto: Record<CryptoChainId, boolean> };
+
+/**
+ * Which ways to pay can take real money. On a live deploy a method whose destination is still a
+ * placeholder (public MoMo sandbox key, sample bank account, sample wallet) is closed, so no buyer
+ * can send money that nobody receives. Locally and in previews everything stays open for testing.
+ */
+export function openMethods(env: PayEnv): OpenMethods {
+  const crypto = Object.fromEntries(CRYPTO_CHAIN_IDS.map((id) => [id, !env.live || !chainSample(env, id)])) as Record<CryptoChainId, boolean>;
+  return { wallet: env.momoReady, qr: env.momoReady, bank: !env.live || !env.sampleBank, crypto };
+}
+
+/** The sample bank account is never shown to a buyer on a live deploy, not even beside a MoMo QR. */
+function showBank(env: PayEnv): boolean {
+  return !env.live || !env.sampleBank;
+}
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 /** Mã Premium chỉ trả theo mã đơn trong một giờ sau khi thanh toán. Sau đó phải khôi phục bằng mã đơn và email. */
 const KEY_WINDOW_MS = 60 * 60 * 1000;
 
-export type Json = Record<string, unknown>;
+type Json = Record<string, unknown>;
 
 export function json(status: number, body: Json, extra?: Record<string, string>): Response {
   const headers = new Headers(extra);
@@ -75,7 +94,6 @@ function publicOrder(env: PayEnv, order: OrderRow, extras: Json = {}): Json {
   const fresh = paid && order.paidAt !== null && env.now() - order.paidAt <= KEY_WINDOW_MS;
   return {
     orderId: order.orderId,
-    email: order.email,
     plan: order.plan,
     method: order.method,
     amount: order.amount,
@@ -85,8 +103,8 @@ function publicOrder(env: PayEnv, order: OrderRow, extras: Json = {}): Json {
     paidAt: order.paidAt,
     licenseKey: fresh ? order.licenseKey : null,
     keyHidden: paid && !fresh,
-    premiumUntil: paid && order.paidAt ? order.paidAt + termMs(order.plan) : null,
-    samplePrices: true,
+    premiumUntil: paid && order.paidAt !== null ? order.paidAt + termMs(order.plan) : null,
+    samplePrices: env.samplePrices,
     sampleBank: env.sampleBank,
     ...extras,
   };
@@ -101,7 +119,7 @@ export async function handlePremium(request: Request, env: PayEnv): Promise<Resp
   if (path === "/api/premium/create" && request.method === "POST") return create(request, env, store);
   if (path === "/api/premium/ipn" && request.method === "POST") return ipn(request, env, store);
   if (path === "/api/premium/return" && request.method === "GET") return bounce(url, env);
-  if (path === "/api/premium/status" && request.method === "GET") return status(url, env, store);
+  if (path === "/api/premium/status" && request.method === "GET") return status(request, url, env, store);
   if (path === "/api/premium/bank" && request.method === "POST") return bankHook(request, env, store);
   if (path === "/api/premium/confirm" && request.method === "POST") return confirm(request, env, store);
   if (path === "/api/premium/refund" && request.method === "POST") return refund(request, env, store);
@@ -114,7 +132,7 @@ export async function handlePremium(request: Request, env: PayEnv): Promise<Resp
 
 function plans(env: PayEnv): Response {
   return json(200, {
-    sample: !isSelling(env),
+    sample: env.samplePrices,
     selling: isSelling(env),
     demo: env.demo && !isSelling(env),
     currency: "VND",
@@ -123,6 +141,7 @@ function plans(env: PayEnv): Response {
       { id: "month", amount: priceOf(env, "month"), days: 30 },
       { id: "year", amount: priceOf(env, "year"), days: 365 },
     ],
+    open: openMethods(env),
     bank: {
       sample: env.sampleBank,
       bin: env.bankBin,
@@ -143,7 +162,13 @@ function plans(env: PayEnv): Response {
   });
 }
 
+function isJson(request: Request): boolean {
+  return request.headers.get("content-type")?.split(";")[0]?.trim().toLowerCase() === "application/json";
+}
+
 async function create(request: Request, env: PayEnv, store: PayStore): Promise<Response> {
+  if (!sameSiteRequest(request)) return json(403, { error: "origin" });
+  if (!isJson(request)) return json(415, { error: "json" });
   const body = await readJson(request);
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
   const plan = planOf(body.plan);
@@ -164,11 +189,21 @@ async function create(request: Request, env: PayEnv, store: PayStore): Promise<R
   if (method === "crypto" && !env.cryptoEnabled) {
     return json(403, { error: "crypto_off", message: "Bàn Toán không nhận tiền mã hóa. / Crypto payments are not accepted." });
   }
+  const open = openMethods(env);
+  if (method === "bank" && !open.bank) {
+    return json(503, { error: "bank_not_configured", message: "Chuyển khoản chưa mở: chưa có tài khoản nhận tiền thật. Bank transfer is not open yet." });
+  }
+  if (method === "crypto" && isCryptoChain(body.chain) && !open.crypto[body.chain]) {
+    return json(503, { error: "crypto_not_configured", message: "Mạng này chưa có ví nhận thật. This network has no live receiving wallet yet." });
+  }
   const amount = priceOf(env, plan);
   const now = env.now();
   const referred = await acceptedRef(store, body, email, env.affiliateRateBps);
+  const orderId = `BT${idPart(16)}`;
+  const receipt = reserveReceipt(request, env, orderId);
+  const created = (body: Json) => json(200, body, { "set-cookie": receipt.cookie });
   const order: OrderRow = {
-    orderId: `BT${idPart(8)}`,
+    orderId,
     requestId: `RQ${idPart(8)}`,
     email,
     plan,
@@ -181,7 +216,7 @@ async function create(request: Request, env: PayEnv, store: PayStore): Promise<R
     paidAt: null,
     momoTransId: null,
     licenseKey: null,
-    licenseHash: null,
+    licenseHash: receipt.hash,
     payUrl: "",
     deeplink: "",
     qrCodeUrl: "",
@@ -208,9 +243,8 @@ async function create(request: Request, env: PayEnv, store: PayStore): Promise<R
         order.cryptoRate = quote.rate;
         order.cryptoSuffix = quote.suffix;
         order.cryptoSource = quote.rateSource;
-      } catch (error) {
-        const message = error instanceof Error ? error.message : "quote";
-        return json(400, { error: "quote", message });
+      } catch {
+        return quoteUnavailable();
       }
       try {
         await store.insertOrder(order);
@@ -219,11 +253,11 @@ async function create(request: Request, env: PayEnv, store: PayStore): Promise<R
         if (!(error instanceof CryptoAmountTaken) || attempt >= 2) throw error;
       }
     }
-    return json(200, await enrich(env, order));
+    return created(await enrich(env, order));
   }
   await store.insertOrder(order);
   // Bank transfer works on its own; only ask MoMo for a session when MoMo is really set up.
-  if (!env.momoReady) return json(200, await enrich(env, order));
+  if (!env.momoReady) return created(await enrich(env, order));
   try {
     const session = await createMomoPayment(env, {
       orderId: order.orderId,
@@ -241,9 +275,9 @@ async function create(request: Request, env: PayEnv, store: PayStore): Promise<R
     void error;
     const message = "MoMo chưa nhận đơn. Thử lại sau hoặc chọn chuyển khoản. / MoMo did not accept the order. Try again later or pay by bank transfer.";
     if (method === "wallet") return json(502, { error: "momo", message, orderId: order.orderId, amount });
-    return json(200, { ...(await enrich(env, order)), momoError: message });
+    return created({ ...(await enrich(env, order)), momoError: message });
   }
-  return json(200, await enrich(env, order));
+  return created(await enrich(env, order));
 }
 
 async function enrich(env: PayEnv, order: OrderRow, cryptoCheck?: Json): Promise<Json> {
@@ -268,7 +302,7 @@ async function enrich(env: PayEnv, order: OrderRow, cryptoCheck?: Json): Promise
   const image = await qrImage(payload);
   const momoQrPayload = order.qrCodeUrl || (order.method === "qr" ? order.payUrl : "");
   const momoQrDataUrl = momoQrPayload ? await qrImage(momoQrPayload) : "";
-  return { ...base, momoQrDataUrl, bank: bankView(env, order, payload, image) };
+  return showBank(env) ? { ...base, momoQrDataUrl, bank: bankView(env, order, payload, image) } : { ...base, momoQrDataUrl };
 }
 
 async function ipn(request: Request, env: PayEnv, store: PayStore): Promise<Response> {
@@ -302,17 +336,20 @@ function bounce(url: URL, env: PayEnv): Response {
   return new Response(null, { status: 302, headers: { location: next.toString(), "cache-control": "no-store" } });
 }
 
-async function status(url: URL, env: PayEnv, store: PayStore): Promise<Response> {
-  const license = url.searchParams.get("license");
-  if (license) {
+async function status(request: Request, url: URL, env: PayEnv, store: PayStore): Promise<Response> {
+  if (url.searchParams.has("license")) return json(400, { error: "use_authorization_header" });
+  const auth = request.headers.get("authorization");
+  if (auth !== null) {
+    const license = auth.match(/^Bearer (bt_[A-Za-z0-9_-]{16,128})$/i)?.[1];
+    if (!license || url.searchParams.has("orderId")) return json(400, { error: "credentials" });
     const order = await store.getByLicense(licenseHash(license));
-    if (!order || !order.paidAt) return json(200, { active: false });
+    if (!order || order.status !== "paid" || order.paidAt === null) return json(200, { active: false });
     const until = order.paidAt + termMs(order.plan);
-    return json(200, { active: env.now() < until, premiumUntil: until, plan: order.plan, email: order.email });
+    return json(200, { active: env.now() < until, premiumUntil: until, plan: order.plan });
   }
-  const orderId = url.searchParams.get("orderId") ?? "";
-  const order = orderId ? await store.getOrder(orderId, env.now()) : null;
-  if (!order) return json(404, { error: "not_found" });
+  const ids = url.searchParams.getAll("orderId");
+  const order = ids.length === 1 ? await ownedOrder(request, env, store, ids[0]!) : null;
+  if (!order) return json(403, { error: "order_access" });
   return json(200, await enrich(env, order));
 }
 
@@ -355,9 +392,10 @@ async function cryptoPayload(env: PayEnv, order: OrderRow): Promise<Json | null>
 async function cryptoRoute(request: Request, env: PayEnv, store: PayStore): Promise<Response> {
   const body = await readJson(request);
   if (body.watch === true) return watchCrypto(request, env, store);
+  if (!isJson(request)) return json(415, { error: "json" });
   const orderId = typeof body.orderId === "string" ? body.orderId : "";
-  const order = orderId ? await store.getOrder(orderId, env.now()) : null;
-  if (!order) return json(404, { error: "not_found" });
+  const order = await ownedOrder(request, env, store, orderId);
+  if (!order) return json(403, { error: "order_access" });
   if (order.method !== "crypto") return json(400, { error: "method" });
   if (typeof body.chain === "string" && (typeof body.txHash !== "string" || body.txHash.trim() === "")) {
     return rebindCrypto(env, store, order, body.chain);
@@ -365,19 +403,22 @@ async function cryptoRoute(request: Request, env: PayEnv, store: PayStore): Prom
   const txRaw = typeof body.txHash === "string" && body.txHash.trim() ? body.txHash : order.cryptoTx ?? "";
   if (!txRaw) return json(400, { error: "tx" });
   const result = await settleCrypto(env, store, order, txRaw);
-  return cryptoResult(env, store, order, result);
+  return cryptoResult(request, env, store, order, result);
+}
+
+function quoteUnavailable(): Response {
+  return json(400, { error: "quote", message: "Chưa lấy được báo giá. Vui lòng thử lại. / Quote unavailable. Please try again." });
 }
 
 async function rebindCrypto(env: PayEnv, store: PayStore, order: OrderRow, chainRaw: string): Promise<Response> {
   if (!isCryptoChain(chainRaw)) return json(400, { error: "chain" });
   if (order.status !== "pending") return json(409, { error: order.status });
   if (order.cryptoTx) return json(409, { error: "tx" });
-    let quote: CryptoQuote;
-    try {
-      quote = await quoteCrypto(env, chainRaw, order.amount, (units) => store.cryptoTaken(chainRaw, CHAINS[chainRaw].asset, units, order.orderId));
-  } catch (error) {
-    const message = error instanceof Error ? error.message : "quote";
-    return json(400, { error: "quote", message });
+  let quote: CryptoQuote;
+  try {
+    quote = await quoteCrypto(env, chainRaw, order.amount, (units) => store.cryptoTaken(chainRaw, CHAINS[chainRaw].asset, units, order.orderId));
+  } catch {
+    return quoteUnavailable();
   }
   const saved = await store.setCryptoQuote(order.orderId, {
     chain: quote.chain,
@@ -441,7 +482,7 @@ async function settleCrypto(env: PayEnv, store: PayStore, order: OrderRow, txRaw
   return { applied: marked.applied };
 }
 
-async function cryptoResult(env: PayEnv, store: PayStore, order: OrderRow, result: Settle): Promise<Response> {
+async function cryptoResult(request: Request, env: PayEnv, store: PayStore, order: OrderRow, result: Settle): Promise<Response> {
   if (result.error === "expired") return json(409, { error: "expired" });
   if (result.error === "reuse") return json(409, { error: "reuse" });
   if (result.error === "not_found") return json(404, { error: "not_found" });
@@ -449,7 +490,8 @@ async function cryptoResult(env: PayEnv, store: PayStore, order: OrderRow, resul
   if (result.error === "mismatch" || result.error === "failed" || result.error === "tx" || result.error === "amount" || result.error === "chain") {
     return json(400, { error: result.error, field: result.field });
   }
-  const fresh = await store.getOrder(order.orderId, env.now()) ?? order;
+  const fresh = await ownedOrder(request, env, store, order.orderId);
+  if (!fresh) return json(403, { error: "order_access" });
   return json(200, await enrich(env, fresh, result));
 }
 
@@ -496,8 +538,8 @@ async function recover(request: Request, env: PayEnv, store: PayStore): Promise<
   const body = await readJson(request);
   const orderId = typeof body.orderId === "string" ? body.orderId.trim() : "";
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
-  const order = orderId && email ? await store.getOrder(orderId, env.now()) : null;
-  if (!order || order.status !== "paid" || !order.licenseKey || !order.paidAt || !safeText(email, order.email)) {
+  const order = orderId && email ? await ownedOrder(request, env, store, orderId) : null;
+  if (!order || order.status !== "paid" || !order.licenseKey || order.paidAt === null || !safeText(email, order.email)) {
     return json(404, { error: "not_found" });
   }
   return json(200, { licenseKey: order.licenseKey, premiumUntil: order.paidAt + termMs(order.plan), plan: order.plan });

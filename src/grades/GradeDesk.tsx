@@ -1,11 +1,15 @@
 import { matchesGradeAnswer } from "./gradeAnswer.ts";
 import { gradeTitle } from "../content/grades/titlesEn.ts";
 import { lessonInEnglish } from "../content/grades/en/index.ts";
-import { plainMath } from "../lib/plainMath.ts";
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { cards } from "../content/cards.ts";
-import { gradeBooks, lessonAt, lessonsOf } from "../content/grades/index.ts";
+import { findLesson, lessonsOf } from "../content/grades/lessons.ts";
+import { GRADES, hasGrade, loadGradeBook } from "../content/grades/load.ts";
 import type { GradeAsk, GradeBook, GradeDrill, GradeExample } from "../content/grades/types.ts";
+import { localizeGradeBook } from "../content/i18n/en.ts";
+import { useGradeEn } from "../content/i18n/useEn.ts";
+import { plainMath } from "../lib/plainMath.ts";
+import { routePath } from "../lib/langPath.ts";
 import { A } from "../lib/route.tsx";
 import type { Lang } from "../lib/math.ts";
 import { t } from "../lib/text.ts";
@@ -14,6 +18,8 @@ import { MathText } from "../ui/MathText.tsx";
 import { PageFrame } from "../ui/PageFrame.tsx";
 import { Speak } from "../ui/Speak.tsx";
 import { useLang } from "../ui/useLang.ts";
+import { Recall } from "../study/Recall.tsx";
+import { lessonSolids } from "./lessonSolids.ts";
 import { GradeFigure } from "./GradeFigure.tsx";
 import { DangView } from "./GradeDang.tsx";
 import { ThinkView } from "./GradeThink.tsx";
@@ -24,20 +30,64 @@ import { allSpaceFigures as spaceFigures } from "../content/grades/spaceAll.ts";
 import { pictures } from "../content/grades/pictures.ts";
 import { GradeWidgetView } from "./GradeWidgets.tsx";
 import { doneCount, markDone, readDone } from "./progress.ts";
+import { gradeSimulation, titleFor } from "../simulations/catalog.ts";
+import "../simulations/links.css";
+
+const SimulationDesk = lazy(() => import("../simulations/SimulationDesk.tsx"));
+const LessonSolid = lazy(() => import("../workshop/SolidBench.tsx").then(module => ({ default: module.LessonSolid })));
+
+/**
+ * The books a screen needs, loaded on demand: the grade list needs all twelve (titles and lesson counts),
+ * a grade or a lesson needs only its own book. Null while loading.
+ */
+function useGradeBooks(grades: readonly number[]): GradeBook[] | null {
+  const key = grades.join(",");
+  const [loaded, setLoaded] = useState<{ key: string; books: GradeBook[] } | null>(null);
+  useEffect(() => {
+    let live = true;
+    const wanted = key ? key.split(",").map(Number) : [];
+    Promise.all(wanted.map(loadGradeBook)).then(
+      (books) => { if (live) setLoaded({ key, books: books.filter((book): book is GradeBook => book !== null) }); },
+      () => { if (live) setLoaded({ key, books: [] }); },
+    );
+    return () => { live = false; };
+  }, [key]);
+  return loaded?.key === key ? loaded.books : null;
+}
+
+function setPageTitle(title: string): void {
+  document.title = title;
+}
 
 export function GradeDesk() {
   const lang = useLang();
-  const { path } = useRoute();
-  const parsed = parseGradePath(path);
+  const { path, search } = useRoute();
+  const parsed = parseGradePath(routePath(path));
+  const sim = parsed.grade && parsed.lesson && new URLSearchParams(search).get("tab") === "mo-phong"
+    ? gradeSimulation(parsed.grade, parsed.lesson) : undefined;
+  const books = useGradeBooks(parsed.grade ? (hasGrade(parsed.grade) ? [parsed.grade] : []) : GRADES);
+  const enDict = useGradeEn(parsed.grade !== undefined && hasGrade(parsed.grade) ? parsed.grade : null, lang);
+  const rawBook = parsed.grade ? books?.[0] : undefined;
+  const book = useMemo(
+    () => (rawBook && enDict ? localizeGradeBook(rawBook, enDict) : rawBook),
+    [rawBook, enDict],
+  );
+  const found = book && parsed.lesson ? findLesson(book, parsed.lesson) : undefined;
+  const lesson = found?.lesson; // stable reference; `found` itself is a new object every render
   useEffect(() => {
-    const book = parsed.grade ? gradeBooks.find((item) => item.grade === parsed.grade) : undefined;
-    const found = parsed.grade && parsed.lesson ? lessonAt(parsed.grade, parsed.lesson) : undefined;
     const gradeWord = lang === "en" ? "Grade" : "Lớp";
-    document.title = found ? `${plainMath(gradeTitle(lang, `${parsed.grade}/${found.lesson.id}`, found.lesson.title))} · ${gradeWord} ${parsed.grade}` : book ? `${gradeWord} ${book.grade}` : (lang === "en" ? "Grades 1–12" : "Kiến thức lớp 1–12");
-  }, [parsed.grade, parsed.lesson, lang]);
+    if (sim && lesson) {
+      setPageTitle(`${titleFor(sim, lang)} · ${gradeWord} ${parsed.grade}`);
+      return;
+    }
+    setPageTitle(lesson ? `${plainMath(tr(lang, lesson))} · ${gradeWord} ${parsed.grade}` : book ? `${gradeWord} ${book.grade}` : (lang === "en" ? "Grades 1–12" : "Kiến thức lớp 1–12"));
+  }, [lesson, book, parsed.grade, lang, sim]);
 
-  if (!parsed.grade) return <GradeHome />;
-  const book = gradeBooks.find((item) => item.grade === parsed.grade);
+  if (!books) return <p className="lecture-note">{t(lang, "Đang mở sách…", "Opening the book…")}</p>;
+  if (lang === "en" && parsed.grade !== undefined && hasGrade(parsed.grade) && !enDict) {
+    return <p className="lecture-note">{t(lang, "Đang mở sách…", "Opening the book…")}</p>;
+  }
+  if (!parsed.grade) return <GradeHome books={books} />;
   if (!book) {
     return (
       <PageFrame kicker={t(lang, "Chương trình 2018", "2018 curriculum")} title={t(lang, "Không thấy lớp này", "This grade is missing")} lead={t(lang, "Chọn lớp để xem danh sách bài học của lớp đó.", "Choose a grade from 1 to 12.")}>
@@ -49,7 +99,6 @@ export function GradeDesk() {
   if (parsed.lesson === "dang") return <DangView book={book} />;
   if (parsed.lesson === "tu-duy") return <ThinkView book={book} />;
   if (parsed.lesson === "lo-trinh") return <Suspense fallback={<p className="loading">…</p>}><PathView book={book} /></Suspense>;
-  const found = lessonAt(book.grade, parsed.lesson);
   if (!found) {
     return (
       <PageFrame kicker={t(lang, `Lớp ${book.grade}`, `Grade ${book.grade}`)} title={t(lang, "Không thấy bài này", "This lesson is missing")} lead={t(lang, "Bài không nằm trong danh sách của lớp.", "This lesson is not in the grade list.")}>
@@ -57,7 +106,14 @@ export function GradeDesk() {
       </PageFrame>
     );
   }
-  return <LessonView book={book} chapterId={found.chapter.id} chapterTitle={found.chapter.title} lesson={found.lesson} />;
+  if (sim) return (
+    <PageFrame kicker={t(lang, `Lớp ${book.grade}`, `Grade ${book.grade}`)} title={<MathText text={tr(lang, found.lesson)}/>}>
+      <Suspense fallback={<p>{t(lang, "Đang mở mô phỏng…", "Opening simulation…")}</p>}>
+        <SimulationDesk id={sim} lesson={`/kien-thuc/${book.grade}/${found.lesson.id}`}/>
+      </Suspense>
+    </PageFrame>
+  );
+  return <LessonView key={found.lesson.id} book={book} chapterId={found.chapter.id} chapterTitle={tr(lang, found.chapter)} lesson={found.lesson} />;
 }
 
 function useDone(): string[] {
@@ -87,7 +143,7 @@ function ProgressBar({ done, total, label }: { done: number; total: number; labe
   );
 }
 
-function GradeHome() {
+function GradeHome({ books }: { books: GradeBook[] }) {
   const lang = useLang();
   const done = useDone();
   const bands = [
@@ -101,12 +157,12 @@ function GradeHome() {
       title={t(lang, "Kiến thức lớp 1–12", "Grades 1–12")}
       lead={t(lang, "Bài học theo chương trình giáo dục phổ thông 2018, từ lớp 1 đến lớp 12. Mỗi bài có tóm tắt, lời giải thích vì sao quy tắc đúng, lỗi hay gặp, ví dụ giải từng bước và bài tự luyện có chấm.", "Primary grades 1–5, lower secondary 6–9, upper secondary 10–12. Each lesson has a worked example and practice.")}
     >
-      <p><A href="/luyen-lop">{t(lang, "Luyện nhanh lớp 1–9", "Quick practice, grades 1–9")}</A>{" · "}<A href="/luyen-thpt">{t(lang, "Luyện THPT lớp 10–12", "Upper-secondary practice, 10–12")}</A></p>
+      <p><A href="/luyen-lop">{t(lang, "Luyện nhanh lớp 1–9", "Quick practice, grades 1–9")}</A>{" · "}<A href="/luyen-thpt">{t(lang, "Luyện THPT lớp 10–12", "Upper-secondary practice, 10–12")}</A>{lang === "vi" ? <>{" · "}<a href="/en/kien-thuc" lang="en">English edition</a></> : null}</p>
       {bands.map((band) => (
         <section key={band.id} className="stream">
           <h2>{band.title}</h2>
           <div className="grade-grid">
-            {gradeBooks.filter((book) => book.band === band.id).map((book) => {
+            {books.filter((book) => book.band === band.id).map((book) => {
               const ids = lessonsOf(book).map((item) => item.lesson.id);
               const count = doneCount(book.grade, ids, done);
               return (
@@ -174,11 +230,42 @@ function topicNote(lang: Lang, topicId: string): string {
   return t(lang, `Có hình kéo và câu luyện trong chuyên đề ${topic.title}`, `Interactive figure and practice in the topic ${topic.titleEn}`);
 }
 
+const ModelLab = lazy(() => import("../science/ModelLab.tsx").then(({ ModelLab }) => ({ default: ModelLab })));
+const gradeLabs = {
+  "hoc-may-tiep-1": "forest",
+  "hoc-may-tiep-2": "cnn",
+  "hoc-may-tiep-3": "knn",
+  "hoc-may-tiep-4": "means",
+  "hoc-may-tiep-5": "matrix",
+  "hoc-may-tiep-6": "cnn",
+  "hoc-may-tiep-7": "rag",
+  "hoc-may-tiep-8": "neural",
+  "hoc-may-tiep-9": "linear",
+  "hoc-may-tiep-10": "attention",
+  "hoc-may-tiep-11": "attention",
+  "hoc-may-tiep-12": "bayes",
+  "hoc-may-1": "forest",
+  "hoc-may-2": "tree",
+  "hoc-may-3": "knn",
+  "hoc-may-4": "means",
+  "hoc-may-5": "matrix",
+  "hoc-may-6": "linear",
+  "hoc-may-7": "rag",
+  "hoc-may-8": "linear",
+  "hoc-may-9": "linear",
+  "hoc-may-10": "tree",
+  "hoc-may-11": "boost",
+  "hoc-may-12": "tune",
+} as const;
+
 function LessonView({ book, chapterId, chapterTitle, lesson: source }: { book: GradeBook; chapterId: string; chapterTitle: string; lesson: GradeBook["chapters"][number]["lessons"][number] }) {
   const lang = useLang();
-  const english = lang === "en" ? lessonInEnglish(book.grade, source) : undefined;
+  const english = lang === "en" ? lessonInEnglish(book.grade, source) ?? source : undefined;
   const lesson = english ?? source;
   const speech = english ? "en" : "vi";
+  const lab = gradeLabs[lesson.id as keyof typeof gradeLabs];
+  const solid = lessonSolids[`${book.grade}/${lesson.id}`];
+  const sim = gradeSimulation(book.grade, lesson.id);
   const topic = lesson.topicId ? cards.find((card) => card.id === lesson.topicId) : undefined;
   const [correct, setCorrect] = useState<boolean[]>(() => lesson.drills.map(() => false));
   useEffect(() => {
@@ -191,13 +278,18 @@ function LessonView({ book, chapterId, chapterTitle, lesson: source }: { book: G
   return (
     <PageFrame kicker={`${t(lang, "Lớp", "Grade")} ${book.grade} · ${gradeTitle(lang, `${book.grade}/c/${chapterId}`, chapterTitle)}`} title={gradeTitle(lang, `${book.grade}/${lesson.id}`, lesson.title)}>
       <p><A href={`/kien-thuc/${book.grade}`}>{t(lang, `Về các bài lớp ${book.grade}`, `Back to grade ${book.grade} lessons`)}</A></p>
-      {lang === "en" && !english ? <p className="lecture-note vi-only-note">The lesson title is translated; the lesson text itself is in Vietnamese.</p> : null}
+      <Recall key={book.grade + "/" + lesson.id} path={`/kien-thuc/${book.grade}/${lesson.id}`}
+        title={lesson.title} titleEn={lesson.titleEn} answer={lesson.summary} trap={lesson.pitfalls}
+        example={lesson.examples[0]?.prompt} solution={lesson.examples[0]?.ket} />
       <div lang={english ? "en" : "vi"} className="lesson-body">
         <article className="tool-card">
           <h2>{t(lang, "Tóm tắt", "Summary")}</h2>
           <Speak speech={speech} text={[lesson.summary, lesson.whyTrue, lesson.pitfalls].filter(Boolean).join(". ")} />
           {lesson.dataNote ? <p className="lecture-note">{lesson.dataNote}</p> : null}
           <p><MathText text={lesson.summary} /></p>
+        {sim && <A className="sim-link" href={`/kien-thuc/${book.grade}/${lesson.id}?tab=mo-phong`}>
+          {t(lang, "Mô phỏng", "Simulate")} · {titleFor(sim, lang)} <span aria-hidden="true">→</span>
+        </A>}
           {lesson.whyTrue ? (
             <>
               <h3>{t(lang, "Vì sao đúng", "Why it is true")}</h3>
@@ -212,9 +304,13 @@ function LessonView({ book, chapterId, chapterTitle, lesson: source }: { book: G
           ) : null}
           {pictures[`${book.grade}/${lesson.id}`] ? <LessonPicture spec={pictures[`${book.grade}/${lesson.id}`]!} english={Boolean(english)} /> : lesson.figure ? <GradeFigure kind={lesson.figure} /> : null}
           {spaceFigures[`${book.grade}/${lesson.id}`] ? <SpaceFigure spec={spaceFigures[`${book.grade}/${lesson.id}`]!} english={Boolean(english)} /> : null}
+        {solid ? (
+          <Suspense fallback={null}><LessonSolid key={lesson.id} model={solid} /></Suspense>
+        ) : lesson.figure ? <GradeFigure kind={lesson.figure} lang={lang} /> : null}
           {lesson.widget ? <GradeWidgetView kind={lesson.widget} /> : null}
-          {topic ? <p><A href={`/t/${topic.id}`}>{t(lang, `Mở chuyên đề ${topic.title}`, `Open the topic ${topic.titleEn}`)}</A></p> : null}
+          {topic ? <p>{topicNote(lang, topic.id)} <A href={`/t/${topic.id}`}>{t(lang, `Mở chuyên đề ${topic.title}`, `Open the topic ${topic.titleEn}`)}</A></p> : null}
         </article>
+      {lab && <Suspense fallback={null}><ModelLab key={lesson.id} lab={lab} lang={lang} /></Suspense>}
         {lesson.examples.map((example, index) => (
           <ExampleBlock key={example.prompt} example={example} index={index} lang={lang} speech={speech} />
         ))}
@@ -370,6 +466,11 @@ function AskForm({ ask, index, lang, correct, onCorrect, onNote }: { ask: GradeA
       <button type="submit" className="text-btn" disabled={correct}>{t(lang, "Kiểm tra", "Check")}</button>
     </form>
   );
+}
+
+/** The English title when the language is English and one exists, else the Vietnamese one. */
+function tr(lang: "vi" | "en", item: { title: string; titleEn?: string }): string {
+  return lang === "en" && item.titleEn ? item.titleEn : item.title;
 }
 
 function parseGradePath(path: string): { grade?: number; lesson?: string } {

@@ -2,6 +2,22 @@
 import type { Picture } from "../pictures.ts";
 
 export const pictureTextEn: Record<string, string> = {
+  "Bốn thẻ số không và một thẻ số một.": "Four zero cards and one one card.",
+  "Ba phiếu xanh và hai phiếu vàng.": "Three blue votes and two yellow votes.",
+  "Sáu thẻ chia thành bốn thẻ còn lại và hai thẻ đã đổi.": "Six tickets split into four kept and two spent.",
+  "Lan có ba thẻ và An có hai thẻ.": "Lan has three tickets and An has two.",
+  "Tám thẻ chia thành ba thẻ đầu và năm thẻ sau.": "Eight cards split into the first three and the last five.",
+  "Ba hàng, mỗi hàng có ba ô.": "Three rows with three cells each.",
+  "Mười hai nghìn đã có và hai mươi ba nghìn còn thiếu.": "Twelve thousand saved and twenty-three thousand to go.",
+  "Hộp bút giá hai mươi tư nghìn, sổ giá mười tám nghìn.": "The pencil case costs twenty-four thousand and the notebook eighteen thousand.",
+  "Cột ba mươi cao hơn cột hai mươi lăm.": "The bar for thirty is taller than the bar for twenty-five.",
+  "Nhóm thứ nhất có năm chấm, nhóm thứ hai có ba chấm.": "Five dots in the first group and three in the second.",
+  "Hai quãng đường dài sáu mét và mười hai mét.": "Two distances of six and twelve metres.",
+  "Hai phiếu cho chó và năm phiếu cho mèo.": "Two votes for dogs and five votes for cats.",
+  "Bình phương của hai và âm hai đều bằng bốn.": "Two and negative two both square to four.",
+  "Ba cột cao lần lượt hai, bốn và sáu đơn vị.": "Bars of heights two, four and six.",
+  "Hai mươi tư nghìn đã trả và hai mươi sáu nghìn tiền thừa.": "Twenty-four thousand spent and twenty-six thousand in change.",
+  "Bốn phần bằng nhau, mỗi phần chín nghìn.": "Four equal shares of nine thousand each.",
   "Năm quả bóng cam và ba quả bóng xanh: gộp lại được tám quả.": "Five orange balls and three blue balls: together they make eight.",
   "Chín cái bánh, gạch đi bốn cái, còn năm cái.": "Nine cakes, four crossed out, five left.",
   "Lan": "Lan",

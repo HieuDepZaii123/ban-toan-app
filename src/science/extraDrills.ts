@@ -1,5 +1,5 @@
 /** Bài luyện thêm cho năm mảng đầu của Khoa học; đáp số tính lại trong scripts/gap.test.ts. */
-import type { CoreScienceId } from "./catalog.ts";
+import type { PracticeScienceId } from "./catalog.ts";
 import type { CheckedDrill } from "./more.ts";
 
 type Layers = { basic: CheckedDrill[]; exam: CheckedDrill[]; adv: CheckedDrill[] };
@@ -14,7 +14,7 @@ const primes = (limit: number): number => {
   return count;
 };
 
-export const extraDrills: Record<CoreScienceId, Layers> = {
+export const extraDrills: Record<PracticeScienceId, Layers> = {
   python: {
     basic: [
       { q: "`len([3, 1, 4, 1, 5])` bằng bao nhiêu?", answer: "5", steps: ["`len` đếm số phần tử.", "Danh sách có năm số."], num: 5, calc: () => [3, 1, 4, 1, 5].length },

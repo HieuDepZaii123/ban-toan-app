@@ -124,17 +124,21 @@ function envFor(name: string, rateUrl = ""): PayEnv {
 
 const env = envFor("main");
 
+// Emulate one browser with a separate HttpOnly receipt per order.
+const cookies: string[] = [];
 async function post(target: PayEnv, path: string, body: unknown, headers: Record<string, string> = {}): Promise<{ status: number; json: Record<string, unknown> }> {
   const res = await handlePremium(new Request(`http://pay.local${path}`, {
     method: "POST",
-    headers: { "content-type": "application/json", ...headers },
+    headers: { "content-type": "application/json", cookie: cookies.join("; "), ...headers },
     body: JSON.stringify(body),
   }), target);
+  const cookie = res.headers.get("set-cookie");
+  if (cookie) cookies.push(cookie.split(";")[0]!);
   return { status: res.status, json: await res.json() as Record<string, unknown> };
 }
 
-async function get(path: string): Promise<{ status: number; json: Record<string, unknown> }> {
-  const res = await handlePremium(new Request(`http://pay.local${path}`), env);
+async function get(path: string, headers: Record<string, string> = {}): Promise<{ status: number; json: Record<string, unknown> }> {
+  const res = await handlePremium(new Request(`http://pay.local${path}`, { headers: { cookie: cookies.join("; "), ...headers } }), env);
   return { status: res.status, json: await res.json() as Record<string, unknown> };
 }
 
@@ -210,6 +214,12 @@ world.evmReceipt = {
   }],
 };
 world.block = 20;
+const noReceipt = await post(env, "/api/premium/crypto", { orderId, txHash: tx }, { cookie: "" });
+assert(noReceipt.status === 403 && !("licenseKey" in noReceipt.json), "a transaction needs an order receipt");
+const noRebind = await post(env, "/api/premium/crypto", { orderId, chain: "sol-usdc" }, { cookie: "" });
+assert(noRebind.status === 403, "a chain change needs an order receipt");
+assert((await post(env, "/api/premium/crypto", { orderId, txHash: tx }, { "sec-fetch-site": "cross-site" })).status === 403, "cross-site requests cannot change orders");
+assert((await post(env, "/api/premium/crypto", { orderId, txHash: tx }, { "content-type": "text/plain" })).status === 415, "browser updates require JSON");
 const waiting = await post(env, "/api/premium/crypto", { orderId, txHash: tx });
 assert(waiting.status === 200, `low conf ${waiting.status}`);
 const waitingCheck = waiting.json.cryptoCheck as { error?: string; have?: number; need?: number };
@@ -223,6 +233,8 @@ assert(watched.json.applied === 1, `watch applied ${JSON.stringify(watched.json)
 const paid = await get(`/api/premium/status?orderId=${orderId}`);
 assert(paid.json.status === "paid" && String(paid.json.licenseKey).startsWith("bt_"), "crypto license");
 const license = String(paid.json.licenseKey);
+const privateResult = await post(env, "/api/premium/crypto", { orderId, txHash: tx }, { cookie: "" });
+assert(privateResult.status === 403 && !("licenseKey" in privateResult.json), "a settled payment remains private");
 const replay = await post(env, "/api/premium/crypto", { orderId, txHash: tx });
 assert(replay.status === 200 && (replay.json.cryptoCheck as { applied?: boolean }).applied === false, "same tx is idempotent");
 assert((await get(`/api/premium/status?orderId=${orderId}`)).json.licenseKey === license, "license unchanged");

@@ -182,6 +182,7 @@ export const g1En: Record<string, LessonEn> = {
       [R`Work out $21+46$.`, R`The sum is $67$.`, R`The ones $1+6$ and the tens $2+4$ need no carrying.`],
       [R`Work out $50+30$.`, R`The sum is $80$.`, R`Two whole tens numbers are added by their tens. Five tens and three more tens make eight tens.`],
       [R`Work out $14+5$.`, R`The sum is $19$.`, R`Only the ones change. The sum $4+5$ is $9$, not yet $10$.`],
+      ["Work out $35+42$.", "The sum is $77$.", "Neither the ones $5+2$ nor the tens $3+4$ need carrying."],
     ],
   },
   "tru-khong-nho": {
@@ -202,6 +203,7 @@ export const g1En: Record<string, LessonEn> = {
       [R`Work out $68-35$.`, R`The difference is $33$.`, R`The ones $8-5$ and the tens $6-3$ can both be taken away without borrowing.`],
       [R`Work out $90-40$.`, R`The difference is $50$.`, R`Take the tens away from each other. Nine tens take away four tens leaves five tens.`],
       [R`Work out $29-6$.`, R`The difference is $23$.`, R`Only the ones change. The difference $9-6$ is $3$, and the tens stay the same.`],
+      ["Work out $75-23$.", "The difference is $52$.", "Subtract the ones $5-3$ and the tens $7-2$ without borrowing."],
     ],
   },
   "hinh-quen": {

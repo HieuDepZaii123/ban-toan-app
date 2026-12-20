@@ -162,6 +162,7 @@ export const g3En: Record<string, LessonEn> = {
       [R`What is one third of $12$?`, R`The answer is $4$.`, R`Split $12$ into three equal parts. Each part is $4$.`],
       [R`What is one quarter of $20$?`, R`The answer is $5$.`, R`Divide $20$ by $4$. Each part is $5$.`],
       [R`What is one half of $10$?`, R`The answer is $5$.`, R`Split $10$ into two equal parts. Each part is $5$.`],
+      ["What is one fifth of $30$?", "The answer is $6$.", "Divide $30$ by $5$. Each share is $6$."],
     ],
   },
   "phan-lon": {

@@ -16,6 +16,8 @@ OPENAI_API_KEY=
 AI_MODEL=openai/gpt-5.4-mini
 ```
 
+Tham số sinh: nhà miễn phí chạy `temperature` 0.3 và `top_p` 0.9 để giữ phép tính ổn định. Đổi bằng `TUTOR_TEMPERATURE` (0–2) và `TUTOR_TOP_P` (0–1). Đường trả phí (AI Gateway/OpenAI) giữ mặc định của nhà cung cấp trừ khi hai biến này được điền, vì model suy luận có thể từ chối `temperature` khác mặc định.
+
 ### Nhà cung cấp miễn phí
 
 Danh sách lấy từ [mnfst/awesome-free-llm-apis](https://github.com/mnfst/awesome-free-llm-apis) (CC0), chép nguyên `data.json` vào `vendor/awesome-free-llm-apis/`. Trợ lý chỉ dùng những nhà có gói miễn phí lâu dài, cần khóa thật và nói API kiểu OpenAI:
@@ -70,3 +72,22 @@ Khi có video thật, thay bằng id YouTube đúng 11 ký tự, ví dụ `dQw4w
 - Khung trợ lý hiện thông báo dữ liệu trước câu hỏi đầu tiên và chỉ gửi đi sau khi người học bấm đồng ý (khóa `bt-chat-ok`). Có nút Xóa lịch sử.
 - Khi máy chủ chưa có khóa AI, phản hồi có `mode: "demo"` và khung trợ lý ghi rõ đó là bài mẫu soạn sẵn.
 - Các lượt `assistant` do máy khách gửi lại chỉ là ngữ cảnh: chỉ dẫn hệ thống nhắc mô hình không coi chúng là chỉ dẫn.
+
+
+## Chấm bài làm (`/cham-bai`, `/api/chat?do=check`)
+Chấm bài chạy trong cùng hàm serverless với trợ lý (`api/chat.ts`), vì gói Hobby của Vercel chỉ cho 12 hàm mỗi lần deploy và `api/` đã đủ 12. Đừng thêm tệp mới vào `api/`; test `scripts/check.test.ts` báo lỗi nếu vượt.
+
+Học sinh ghi đề và các bước tự làm, mỗi dòng một bước (tối đa 20). Server gọi model với `CHECK_INSTRUCTIONS` (`server/chat/check.ts`), nhận về JSON `verdict` / `step` / `why` / `hint` / `fix`, và kiểm từng trường trước khi trả. Chấm lỗi không trừ lượt.
+
+- Lượt: miễn phí 3 lượt mỗi 7 ngày cho mỗi máy (`CHECK_FREE_WEEKLY`), Premium 40 lượt mỗi ngày (`CHECK_PREMIUM_DAILY`). Đếm trong cùng bảng `chat_hits` (khóa `chk:` và `chkn:`); lượt được giữ 8 ngày.
+- Không có khóa AI: `src/check/arith.ts` kiểm phép tính và hằng đẳng thức. Gặp phương trình hay hàm số thì trả `unclear`, không đoán.
+
+## Chế độ phụ huynh và báo cáo tuần (`/phu-huynh`, `/bao-cao`)
+
+Cài đặt trên máy, khóa bằng mã PIN 4–8 số (băm SHA-256 kèm salt, `src/parent/parentMode.ts`). Khi bật, trình duyệt gửi `parent: true`:
+
+- `/api/chat` chặn `mode: "solve"` (trả 403 `parent`) kể cả với Premium, và thêm `PARENT_NOTE` vào lời dặn trợ lý.
+- Chấm bài bỏ trường `fix` (bước sửa) trước khi trả, không phụ thuộc model.
+- Đề thi thử chỉ hiện lời giải ở câu học sinh đã làm.
+
+Báo cáo tuần (`src/parent/report.ts`) dựng trên máy từ lịch sử thi thử và các lượt chấm, mã hóa vào phần `#r=` của link nên server không nhận được. Đây không phải khóa chống gian lận: xóa dữ liệu trình duyệt sẽ tắt chế độ phụ huynh, và báo cáo ghi rõ chế độ có bật suốt tuần hay không.

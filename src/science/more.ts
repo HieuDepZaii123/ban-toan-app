@@ -1,4 +1,4 @@
-import type { CoreScienceId, ScienceId } from "./catalog.ts";
+import type { PracticeScienceId, WorkedScienceId } from "./catalog.ts";
 import type { ScienceDrill } from "./lessons.ts";
 import { extraMore } from "./extra.ts";
 import { extraDrills } from "./extraDrills.ts";
@@ -8,7 +8,7 @@ export type CheckedDrill = ScienceDrill & { num?: number; calc?: () => number };
 export type MoreLayer = { bits: string[]; code?: string; drills: CheckedDrill[] };
 export type LayerKey = "basic" | "exam" | "adv";
 
-const coreMore: Record<CoreScienceId, Record<LayerKey, MoreLayer>> = {
+const coreMore: Record<PracticeScienceId, Record<LayerKey, MoreLayer>> = {
   python: {
     basic: {
       bits: [
@@ -367,10 +367,10 @@ const LAYER_KEYS: LayerKey[] = ["basic", "exam", "adv"];
 
 /** Năm mảng đầu nhận thêm bài luyện từ extraDrills.ts; bốn mảng mới nằm trọn trong extra.ts. */
 const grown = Object.fromEntries(
-  (Object.keys(coreMore) as CoreScienceId[]).map((id) => [
+  (Object.keys(coreMore) as PracticeScienceId[]).map((id) => [
     id,
     Object.fromEntries(LAYER_KEYS.map((key) => [key, { ...coreMore[id][key], drills: [...coreMore[id][key].drills, ...extraDrills[id][key]] }])),
   ]),
-) as Record<CoreScienceId, Record<LayerKey, MoreLayer>>;
+) as Record<PracticeScienceId, Record<LayerKey, MoreLayer>>;
 
-export const scienceMore: Record<ScienceId, Record<LayerKey, MoreLayer>> = { ...grown, ...extraMore };
+export const scienceMore: Record<WorkedScienceId, Record<LayerKey, MoreLayer>> = { ...grown, ...extraMore };

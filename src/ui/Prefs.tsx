@@ -1,3 +1,5 @@
+import { useRoute } from "../lib/useRoute.ts";
+import { isEnglishPath } from "../lib/langPath.ts";
 import { useEffect, useId, useRef, useState } from "react";
 import { A } from "../lib/route.tsx";
 import { setLang, setTheme, useSlice } from "../lib/store.ts";
@@ -5,14 +7,18 @@ import { t } from "../lib/text.ts";
 import { openChat, openMenu, openMusic } from "./events.ts";
 import { usePref, writePref } from "./prefs.ts";
 import { effectiveTheme, readThemeMode, writeThemeMode, type ThemeMode } from "./themeMode.ts";
+import { useLang } from "./useLang.ts";
 
-/**
- * Góc phải thanh đầu trang: Hỏi toán, đổi ngôn ngữ, Tùy chọn và Mục lục.
- * Tùy chọn gồm giao diện, cỡ chữ, chữ dễ đọc, tương phản, hiệu ứng, phím tắt, ngôn ngữ và âm thanh.
- */
+/** Nút Tùy chọn (giao diện, tiếng mưa, ngôn ngữ) và nút Mục lục ở góc phải thanh đầu trang. */
 export function Prefs() {
   const theme = useSlice((data) => data.theme);
-  const lang = useSlice((data) => data.lang);
+  const lang = useLang();
+  const { path, replaceEdition } = useRoute();
+  function changeLang(next: "vi" | "en") {
+    if (next === lang) return;
+    setLang(next);
+    if (isEnglishPath(path) || path === "/gioi-thieu" || path === "/khoa-hoc" || path.startsWith("/khoa-hoc/")) replaceEdition(next);
+  }
   const [open, setOpen] = useState(false);
   const [mode, setMode] = useState<ThemeMode>(() => readThemeMode(theme));
   const [rain, setRain] = useState(() => {
@@ -69,7 +75,7 @@ export function Prefs() {
         className="head-btn lang-btn"
         lang={lang === "en" ? "vi" : "en"}
         aria-label={lang === "en" ? "Chuyển sang tiếng Việt" : "Switch to English"}
-        onClick={() => setLang(lang === "en" ? "vi" : "en")}
+        onClick={() => changeLang(lang === "en" ? "vi" : "en")}
       >
         {lang === "en" ? "VI" : "EN"}
       </button>
@@ -138,8 +144,8 @@ export function Prefs() {
           <div className="prefs-row">
             <span>{t(lang, "Ngôn ngữ", "Language")}</span>
             <div className="seg" role="group" aria-label={t(lang, "Ngôn ngữ", "Language")}>
-              <button type="button" aria-pressed={lang === "vi"} onClick={() => setLang("vi")}>Tiếng Việt</button>
-              <button type="button" aria-pressed={lang === "en"} onClick={() => setLang("en")}>English</button>
+              <button type="button" aria-pressed={lang === "vi"} onClick={() => changeLang("vi")}>Tiếng Việt</button>
+              <button type="button" aria-pressed={lang === "en"} onClick={() => changeLang("en")}>English</button>
             </div>
           </div>
           <label className="prefs-row">

@@ -2,7 +2,7 @@
 
 const BLOCK = /```(mermaid|svg|text)\s*\n([\s\S]*?)```/gi;
 
-export type DiagramBlock =
+type DiagramBlock =
   | { kind: "prose"; text: string }
   | { kind: "mermaid" | "svg" | "ascii"; text: string };
 
@@ -36,7 +36,7 @@ const KEEP = new Set([
 const SKIP = new Set(["script", "foreignobject", "iframe", "object", "embed", "animate", "animatemotion", "animatetransform", "set", "image", "use", "a", "form", "input", "button", "textarea", "video", "audio", "math"]);
 const ATTRS = new Set([
   "x", "y", "x1", "y1", "x2", "y2", "cx", "cy", "r", "rx", "ry", "dx", "dy", "width", "height", "d", "points",
-  "viewbox", "preserveaspectratio", "xmlns", "fill", "fill-opacity", "fill-rule", "stroke", "stroke-width",
+  "viewbox", "preserveaspectratio", "fill", "fill-opacity", "fill-rule", "stroke", "stroke-width",
   "stroke-dasharray", "stroke-linecap", "stroke-linejoin", "stroke-opacity", "opacity", "transform",
   "font-size", "font-family", "font-weight", "font-style", "text-anchor", "dominant-baseline", "alignment-baseline",
   "id", "class", "style", "marker-start", "marker-mid", "marker-end", "refx", "refy", "markerwidth", "markerheight",
@@ -46,10 +46,17 @@ const ATTRS = new Set([
 const TAG = /<(\/?)([a-zA-Z][\w:-]*)((?:\s+[^\s=>/"']+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>"']+))?)*)\s*(\/?)>/y;
 const ATTR = /([^\s=>/"']+)(?:\s*=\s*("[^"]*"|'[^']*'|[^\s>"']+))?/g;
 
+function entity(code: number): string {
+  const ok = Number.isInteger(code) && code <= 0x10ffff && code >= 0 &&
+    (code >= 32 || code === 9 || code === 10 || code === 13) &&
+    !(code >= 0xd800 && code <= 0xdfff);
+  return ok ? String.fromCodePoint(code) : "\uFFFD";
+}
+
 function decode(value: string): string {
   return value
-    .replace(/&#x([0-9a-f]+);?/gi, (_, hex: string) => String.fromCodePoint(parseInt(hex, 16)))
-    .replace(/&#(\d+);?/g, (_, dec: string) => String.fromCodePoint(Number(dec)))
+    .replace(/&#x([0-9a-f]+);?/gi, (_, hex: string) => entity(parseInt(hex, 16)))
+    .replace(/&#(\d+);?/g, (_, dec: string) => entity(Number(dec)))
     .replace(/&(colon|lpar|rpar|tab|newline);/gi, (_, n: string) => ({ colon: ":", lpar: "(", rpar: ")", tab: "\t", newline: "\n" })[n.toLowerCase()] ?? "")
     .replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
 }
@@ -65,6 +72,11 @@ function unsafeCss(css: string): boolean {
   return false;
 }
 
+// Standalone SVG images use case-sensitive XML names.
+const xmlName = new Map(
+  ["viewBox", "preserveAspectRatio", "refX", "refY", "markerWidth", "markerHeight", "markerUnits",
+    "gradientUnits", "gradientTransform", "clipPathUnits"].map(name => [name.toLowerCase(), name]),
+);
 function cleanAttrs(raw: string): string {
   let out = "";
   for (const m of raw.matchAll(ATTR)) {
@@ -73,15 +85,16 @@ function cleanAttrs(raw: string): string {
     let value = m[2] ?? "";
     if (/^["']/.test(value)) value = value.slice(1, -1);
     value = decode(value);
-    const flat = value.replace(/[\s\u0000-\u001f]/g, "").toLowerCase();
+    const flat = value.replace(/[\s\p{Cc}]/gu, "").toLowerCase();
     if (/javascript:|vbscript:|data:/.test(flat)) continue;
     if (unsafeCss(value)) continue;
-    out += ` ${name === "viewbox" ? "viewBox" : name === "preserveaspectratio" ? "preserveAspectRatio" : name}="${escapeAttr(value)}"`;
+    out += ` ${xmlName.get(name) ?? name}="${escapeAttr(value)}"`;
   }
   return out;
 }
 
 export function sanitizeSvg(raw: string): string {
+  if (raw.length > 512_000) return "";
   const start = raw.search(/<svg\b/i);
   const end = raw.toLowerCase().lastIndexOf("</svg>");
   if (start < 0 || end < start) return "";
@@ -129,7 +142,7 @@ export function sanitizeSvg(raw: string): string {
   if (name0(out) !== "svg") return "";
   // A <style> body is text: drop it entirely if the CSS is unsafe.
   out = out.replace(/<style[^>]*>([\s\S]*?)<\/style>/g, (block, css: string) => (unsafeCss(decode(css)) ? "" : block));
-  return out;
+  return out.replace(/^<svg\b/, '<svg xmlns="http://www.w3.org/2000/svg"');
 }
 
 function name0(svg: string): string {

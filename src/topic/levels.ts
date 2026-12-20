@@ -84,4 +84,68 @@ export const advanced: Record<string, { lines: string[]; drill: string; answer: 
     answer: "$7/8$",
     steps: ["Cả ba sấp có xác suất $1/8$.", "$1-1/8=7/8$."],
   },
+  "thong-ke": {
+    lines: ["Cộng cùng số vào mọi điểm thì trung bình dịch chuyển nhưng phương sai không đổi.", "Hệ số Pearson $r$ đo mức độ liên hệ tuyến tính, không chứng minh nhân quả."],
+    drill: "Dãy $2,4,4,6,8$. Tính phương sai quần thể.",
+    answer: "$\\dfrac{104}{25}=4{,}16$",
+    steps: ["Trung bình $\\bar x=(2+4+4+6+8)/5=4{,}8$.", "Tổng bình phương độ lệch là $20{,}8$.", "Chia cho $n=5$ được $4{,}16=104/25$."],
+  },
+  "linear-algebra": {
+    lines: ["Hệ $Ax=b$ có nghiệm duy nhất khi $\\det(A)\\neq0$; nếu $\\det(A)=0$ cần kiểm tra hạng.", "Giá trị riêng thỏa $A v=\\lambda v$, với $v\\neq0$."],
+    drill: "Tính định thức của $\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}$.",
+    answer: "$-2$",
+    steps: ["Áp dụng $ad-bc$.", "$1\\cdot4-2\\cdot3=4-6=-2$."],
+  },
+  "calculus-advanced": {
+    lines: ["Chuỗi hình học $\\sum r^n$ hội tụ khi $|r|<1$.", "Đạo hàm riêng lấy theo một biến, coi biến còn lại là hằng."],
+    drill: "Cho $f(x,y)=x^2y$. Tính $\\partial f/\\partial x$ tại $(2,3)$.",
+    answer: "$12$",
+    steps: ["$\\partial f/\\partial x=2xy$.", "Thay $(2,3)$: $2\\cdot2\\cdot3=12$."],
+  },
+  "probability-advanced": {
+    lines: ["$E[X]=\\sum xP(X=x)$, $\\operatorname{Var}(X)=E[X^2]-(E[X])^2$.", "CLT: trung bình mẫu lớn xấp xỉ chuẩn khi phương sai hữu hạn."],
+    drill: "Cho $P(X=0)=0{,}5$, $P(X=2)=0{,}5$. Tính $E[X]$.",
+    answer: "$1$",
+    steps: ["$E[X]=0\\cdot0{,}5+2\\cdot0{,}5$.", "Kết quả $1$."],
+  },
+  linearalgebra: {
+    lines: ["Hệ phương trình Ax=b có nghiệm khi rank(A) = rank M.", "Định thức không bằng 0 nghĩa là ma trận khả nghịch."],
+    drill: "Xác định xem hệ $\\begin{cases} x+y=2 \\\\ x-y=0 \\end{cases}$ có nghiệm không.",
+    answer: "Có nghiệm duy nhất $x=y=1$.",
+    steps: ["Ma trận $A=\\begin{pmatrix}1&1\\\\1&-1\\\\end{pmatrix}$, định thức $-2\\neq0$, nên khả nghịch.", "Giải hệ được $x=y=1$.", "Hệ có nghiệm duy nhất."],
+  },
+  calculusadvanced: {
+    lines: ["Tích phân bất định có hằng số C trên mỗi khoảng liên thông.", "Quy tắc thay thế: $\\int f(g(x))g'(x)dx = \\int f(u)du$ với $u=g(x)$."],
+    drill: "Tính $\\int 2x\\cos(x^2)dx$.",
+    answer: "$\\sin(x^2) + C$.",
+    steps: ["Thay $u=x^2$, $du=2x\\,dx$.", "$\\int \\cos u\\,du=\\sin u+C=\\sin(x^2)+C$.", "Kết quả."],
+  },
+  probabilityadvanced: {
+    lines: ["Phân phối chuẩn: hàm mật độ $f(x)=\\dfrac{1}{\\sqrt{2\\pi\\sigma^2}}e^{-\\dfrac{(x-\\mu)^2}{2\\sigma^2}}$.", "Quy tắc 68–95–99,7 cho phân phối chuẩn."],
+    drill: "Xác suất biến ngẫu nhiên $X\\sim N(0,1)$ nằm trong $[-1;1]$ là bao nhiêu?",
+    answer: "Khoảng $68\\%$.",
+    steps: ["Khoảng $68\\%$ giá trị nằm trong một độ lệch chuẩn quanh trung bình.", "Với $\\mu=0$, $\\sigma=1$, đoạn $[-1;1]$ là $\\pm1$ độ lệch chuẩn.", "Kết quả khoảng $68\\%$."],
+  },
+};
+
+/** Môn Đại học - Chứa nội dung đầu vào năm nhất Đại học Toán, thích hợp cho sinh viên hoặc học sinh nâng cao. */
+export const university: Record<string, { lines: string[]; drill: string; answer: string; steps: string[] }> = {
+  linearalgebra: {
+    lines: ["Với ma trận vuông $A$, hệ $Ax=b$ có nghiệm duy nhất khi và chỉ khi $\\det(A)\\ne 0$.", "Với $v\\ne 0$, nếu $Av=\\lambda v$ thì $v$ là vectơ riêng ứng với giá trị riêng $\\lambda$."],
+    drill: "Tính định thức và các giá trị riêng của $A=\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}$.",
+    answer: "$\\det A=-2$. Hai giá trị riêng là $\\dfrac{5+\\sqrt{33}}{2}\\approx 5{,}37$ và $\\dfrac{5-\\sqrt{33}}{2}\\approx -0{,}37$.",
+    steps: ["Định thức bằng $1\\cdot 4-2\\cdot 3=-2$.", "Ta có $\\det(A-\\lambda I)=(1-\\lambda)(4-\\lambda)-6=\\lambda^2-5\\lambda-2$.", "Giải $\\lambda^2-5\\lambda-2=0$ được $\\lambda=\\dfrac{5\\pm\\sqrt{33}}{2}$. Tổng hai nghiệm bằng $5$, tích bằng $-2$, đúng bằng vết và định thức của $A$."],
+  },
+  calculusadvanced: {
+    lines: ["Tích phân bất định có hằng số C trên mỗi khoảng liên thông.", "Quy tắc thay thế: $\\int f(g(x))g'(x)dx = \\int f(u)du$ với $u=g(x)$.", "Chuỗi hình học $\\sum_{n=0}^\\infty r^n$ hội tụ khi $|r|<1$ với tổng $\\frac{1}{1-r}$."],
+    drill: "Tính $\\int_0^1 e^x dx$ hoặc $\\sum_{n=0}^\\infty (\\frac{1}{2})^n$.",
+    answer: "$\\int_0^1 e^x dx = e-1$ hoặc $\\sum_{n=0}^\\infty (\\frac{1}{2})^n = 2$",
+    steps: ["Dùng fundamental theorem of calculus.", "Thay $u=x$, $du=dx$.", "Dùng công thức tổng vô cực $|r|<1$: $S=\\frac{a}{1-r}$."],
+  },
+  probabilityadvanced: {
+    lines: ["Phân phối chuẩn: hàm mật độ $f(x)=\\dfrac{1}{\\sqrt{2\\pi\\sigma^2}}e^{-\\dfrac{(x-\\mu)^2}{2\\sigma^2}}$.", "Quy tắc 68–95–99,7: khoảng $\\pm1\\sigma$ chứa ~68\\%, $\\pm2\\sigma$ ~95\\%, $\\pm3\\sigma$ ~99,7\\%.", "CLT: trung bình mẫu $\\bar X$ tiến tới chuẩn khi $n\\to\\infty$ dù phân phối gốc không chuẩn."],
+    drill: "Cho $X\\sim N(5,4)$. Tính $P(X\\in [3;7])$.",
+    answer: "$P(X\\in [3;7]) = P(\\frac{3-5}{2}\\le Z\\le \\frac{7-5}{2}) = P(-1\\le Z\\le 1) \\approx 68\\%$",
+    steps: [" Chuẩn hóa: $Z = \\frac{X-\\mu}{\\sigma} = \\frac{X-5}{2}$.", "Đoạn $[3;7]$ tương ứng với $Z\\in [-1;1]$.", "Theo quy tắc 68–95–99,7, xác suất khoảng $68\\%$."],
+  },
 };

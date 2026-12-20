@@ -79,3 +79,17 @@ export function readVars(store: CalcStore): Record<string, number> {
 export function writeVars(vars: Record<string, number>, store: CalcStore): void {
   try { store.setItem(CALC_VARS_KEY, JSON.stringify(vars)); } catch { /* máy đầy */ }
 }
+
+export const slots = ["M", "B", "C", "D"] as const;
+export type Slot = typeof slots[number];
+export type Registers = Partial<Record<Slot, number>>;
+export const registerKey = "ban-toan-calc-registers";
+
+export function readRegisters(store: CalcStore): Registers {
+  const result: Registers = {};
+  try {
+    const data = JSON.parse(store.getItem(registerKey) || "{}");
+    for (const key of slots) if (Number.isFinite(data?.[key])) result[key] = data[key];
+  } catch { /* no stored values */ }
+  return result;
+}

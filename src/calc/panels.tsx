@@ -1,5 +1,5 @@
 import { useMemo, useState, type ReactNode } from "react";
-import { compile, evaluate, type CalcMode, type CalcVars } from "./evaluate.ts";
+import { compile, evaluate, type CalcMode, type CalcVars } from "./advanced.ts";
 import { niceTex, numberTex } from "./exact.ts";
 import { convertBase, divisorCount, divisors, FACTOR_LIMIT, factorize, factorTex } from "./number.ts";
 import { derivativeAt, findRoot, integrate, solveCubic, solveQuadratic, solveSystem } from "./solve.ts";

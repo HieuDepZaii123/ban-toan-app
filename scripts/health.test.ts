@@ -1,3 +1,4 @@
+import { createQuota } from "../server/chat/limit.ts";
 /**
  * /api/health và bảng header bảo mật: không lộ bí mật, và vercel.json khớp server/http/headers.ts.
  * Run with: tsx scripts/health.test.ts
@@ -61,7 +62,7 @@ const untouched = {
   mode: "demo",
   complete: async () => { throw new Error("health must not call the model"); },
   premium: async () => false,
-  quota: { used: async () => 0, add: async () => undefined },
+  quota: createQuota(),
   freeDaily: 8,
   premiumDaily: 40,
   windowLimit: 10,

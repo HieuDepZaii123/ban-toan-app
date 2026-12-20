@@ -38,6 +38,11 @@ export const THINK_CHAPTER: Record<number, string[]> = {
 
 /** Nút của từng phương pháp: [lớp, chương] và mạch nếu khác mạch của chương. */
 export const METHOD_NODE: Record<string, { grade: number; chapter: string; strand?: Strand }> = {
+  "tam-ti-cu": { grade: 10, chapter: "vecto" },
+  "gan-he-truc": { grade: 10, chapter: "toa-do" },
+  "ghep-truc": { grade: 12, chapter: "do-thi-ham" },
+  "cuc-tri-ham-hop": { grade: 12, chapter: "khao-sat" },
+  "phan-xa": { grade: 10, chapter: "toa-do" },
   "tach-so-lop-1": { grade: 1, chapter: "cong-tru" },
   "dat-tinh-co-nho": { grade: 2, chapter: "cong-tru" },
   "gap-giam-so-lan": { grade: 3, chapter: "nhan-chia" },

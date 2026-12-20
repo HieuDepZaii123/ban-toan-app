@@ -232,7 +232,71 @@ export const guides = {
       "lam": "Count the favourable outcomes among those that remain, then take the ratio. For repeated independent trials use $C_n^kp^k(1-p)^{n-k}$.",
       "ket": "A probability lies between $0$ and $1$. For \\\"at least one\\\", the complement is usually quicker."
     },
-    "trap": "Biết hai xúc xắc có ít nhất một mặt $6$ thì chỉ còn $11$ cặp, không phải $36$. Xét nghiệm dương thì mẫu số là mọi lần cho kết quả dương, kể cả dương nhầm.",
-    "trapEn": "Knowing two dice show at least one $6$ leaves $11$ pairs, not $36$. For a positive test, the denominator is every positive result, false positives included."
+    "trap": "Dương: mẫu là số lần dương. Xúc xắc: $11$ cặp, không $12$, không $36$.",
+    "trapEn": "A positive call: the sample is the positive calls. Dice: $11$ pairs, not $12$, not $36$."
+  },
+  "thong-ke": {
+    "soon": "Số trung bình, trung vị, tứ phân vị, phương sai, độ lệch chuẩn và mẫu số liệu ghép nhóm.",
+    "soonEn": "Mean, median, quartiles, variance, standard deviation and grouped data.",
+    "think": {
+      "nhin": "Đề hỏi dữ liệu tụ quanh đâu, hay trải rộng bao nhiêu? Có giá trị nào rất xa các giá trị khác không?",
+      "lam": "Sắp xếp trước. $\\bar x=\\frac{\\sum x_i}{n}$, trung vị là số đứng giữa, $s^2=\\frac{\\sum (x_i-\\bar x)^2}{n}$, $s=\\sqrt{s^2}$.",
+      "ket": "Có giá trị bất thường thì dùng trung vị và $\\Delta_Q$; không có thì dùng $\\bar x$ và $s$."
+    },
+    "thinkEn": {
+      "nhin": "Is the question about where the data gather, or how widely they spread? Is any value far from the rest?",
+      "lam": "Sort first. $\\bar x=\\frac{\\sum x_i}{n}$, the median is the middle value, $s^2=\\frac{\\sum (x_i-\\bar x)^2}{n}$, $s=\\sqrt{s^2}$.",
+      "ket": "With outliers, use the median and $\\Delta_Q$; without them, use $\\bar x$ and $s$."
+    },
+    "trap": "Tương quan không bằng nhân lý. Một điểm lệch có thể đoán tổng thể.",
+    "trapEn": "Correlation does not imply causation. One outlier may skew the whole dataset."
+  },
+  "linear-algebra": {
+    "soon": "Ma trận, định thức, không gian vectơ và nghiệm của hệ tuyến tính.",
+    "soonEn": "Matrices, determinants, vector spaces and solutions of linear systems.",
+    "think": {
+      "nhin": "Ma trận $A$, vectơ $x,b$, hoặc hệ $Ax=b$.",
+      "lam": "Biến đổi sơ cấp, tính $\\det(A)$, tìm hạng, kiểm tra độc lập tuyến tính.",
+      "ket": "Nghiệm duy nhất/vô số/vô nghiệm, hoặc cơ sở và chiều."
+    },
+    "thinkEn": {
+      "nhin": "A matrix $A$, vectors $x,b$, or a system $Ax=b$.",
+      "lam": "Use row operations, compute $\\det(A)$, find rank, test linear independence.",
+      "ket": "Unique/infinitely many/no solution, or a basis and dimension."
+    },
+    "trap": "$\\det(A)=0$ không có nghĩa hệ vô nghiệm; có thể vô số nghiệm. Hạng là số dòng độc lập, không phải số dòng khác 0 sau khi nhìn lướt.",
+    "trapEn": "$\\det(A)=0$ does not mean no solution; it may have infinitely many. Rank is the number of independent rows, not just nonzero-looking rows."
+  },
+  "calculus-advanced": {
+    "soon": "Chuỗi, đạo hàm riêng, tích phân bội và đổi thứ tự lấy giới hạn.",
+    "soonEn": "Series, partial derivatives, multiple integrals and swapping limits.",
+    "think": {
+      "nhin": "Chuỗi $\\sum a_n$, hàm nhiều biến $f(x,y)$, hoặc tích phân bội.",
+      "lam": "Dùng tiêu chuẩn hội tụ, tính $\\partial f/\\partial x$, đổi biến hoặc lặp tích phân.",
+      "ket": "Hội tụ/phân kỳ, giá trị đạo hàm riêng, hoặc giá trị tích phân."
+    },
+    "thinkEn": {
+      "nhin": "A series $\\sum a_n$, a multivariable function $f(x,y)$, or a multiple integral.",
+      "lam": "Use convergence tests, compute $\\partial f/\\partial x$, change variables or iterate integrals.",
+      "ket": "Convergence/divergence, a partial derivative value, or an integral value."
+    },
+    "trap": "$a_n\\to 0$ chưa đủ để chuỗi hội tụ. Với hàm nhiều biến, tồn tại đạo hàm riêng chưa suy ra khả vi.",
+    "trapEn": "$a_n\\to 0$ is not enough for convergence. For multivariable functions, partial derivatives existing does not imply differentiability."
+  },
+  "probability-advanced": {
+    "soon": "Biến ngẫu nhiên, phân phối, kỳ vọng, phương sai và định lý giới hạn.",
+    "soonEn": "Random variables, distributions, expectation, variance and limit theorems.",
+    "think": {
+      "nhin": "Biến ngẫu nhiên rời rạc/liên tục, hàm khối/mật độ, hoặc kích thước mẫu $n$.",
+      "lam": "Kiểm tra tổng/xác suất bằng 1, tính $E[X]$, $\\operatorname{Var}(X)$, chuẩn hóa khi dùng CLT.",
+      "ket": "Xác suất, kỳ vọng, phương sai, hoặc xấp xỉ chuẩn."
+    },
+    "thinkEn": {
+      "nhin": "A discrete/continuous random variable, a PMF/PDF, or sample size $n$.",
+      "lam": "Check probabilities sum/integrate to 1, compute $E[X]$, $\\operatorname{Var}(X)$, standardize for CLT.",
+      "ket": "A probability, expectation, variance, or a normal approximation."
+    },
+    "trap": "Kỳ vọng không phải là giá trị \"có thể xảy ra nhất\". Với biến liên tục, $P(X=a)=0$ nhưng sự kiện vẫn có thể nằm trong khoảng.",
+    "trapEn": "Expectation is not the \"most likely\" value. For continuous variables, $P(X=a)=0$ while values in an interval still occur."
   }
 } satisfies Record<CardId, Guide>;

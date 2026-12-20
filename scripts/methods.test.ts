@@ -4,11 +4,12 @@
  */
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
+import { methodEn, guideEn } from "../src/methods/methods-en.ts";
 import katex from "katex";
 import { cards } from "../src/content/cards.ts";
 import { methodsData } from "../src/methods/catalog.ts";
+import { MARK } from "./testkit.ts";
 
-const MARK = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
 const IDS = new Set<string>(cards.map((card) => card.id));
 const methodIds = new Set(methodsData.methods.map((item) => item.id));
 
@@ -18,6 +19,21 @@ for (let grade = 1; grade <= 12; grade += 1) {
 }
 assert.equal(methodIds.size, methodsData.methods.length);
 assert.ok(methodsData.guide.length >= methodsData.methods.length);
+assert.ok(methodsData.methods.length >= 44);
+assert.equal(methodIds.size, methodsData.methods.length);
+for (const id of ["luong-giac", "an-phu", "doi-bien", "tung-phan", "tam-ti-cu", "gan-he-truc", "ghep-truc", "cuc-tri-ham-hop", "phan-xa"]) {
+  assert.ok(methodIds.has(id), id);
+  assert.ok(methodsData.guide.some(row => row.methodId === id), id);
+  assert.ok(guideEn(id), id);
+  const en = methodEn(id);
+  assert.ok(en, id);
+  const method = methodsData.methods.find(m => m.id === id)!;
+  for (const example of method.examples) assert.ok(en.examples[example.id], example.id);
+  for (const item of method.practice) assert.ok(en.practice[item.id], item.id);
+  for (const tex of JSON.stringify(en).replaceAll("\\\\", "\\").match(/\$[^$]+\$/g) ?? []) {
+    katex.renderToString(tex.slice(1,-1), { throwOnError: true });
+  }
+}
 
 for (const row of methodsData.guide) {
   assert.ok(methodIds.has(row.methodId), row.methodId);

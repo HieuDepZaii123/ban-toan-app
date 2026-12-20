@@ -1,8 +1,9 @@
+import { pointerPoint as pointOf } from "./pointer.ts";
+import { DragGraph } from "./DragGraph.tsx";
 import { useRef, type PointerEvent } from "react";
 import { analyticInit, analyticRange } from "../content/params.ts";
 import { fmt, showExact, snap } from "../lib/format.ts";
 import { circlePlace, lineFoot2, planeFoot } from "../lib/math.ts";
-import { writeParams } from "../lib/store.ts";
 import { t } from "../lib/text.ts";
 import { Live } from "../ui/Live.tsx";
 import { Readout } from "../ui/Readout.tsx";
@@ -26,7 +27,6 @@ import {
   type Map2,
   type PlotColors,
 } from "./draw.ts";
-import { Graph } from "./Graph.tsx";
 import { useLessonState } from "./lessonState.ts";
 import { SceneBar } from "./SceneBar.tsx";
 
@@ -35,9 +35,8 @@ type Hit = { map: Map2 | null; handles: { id: string; x: number; y: number }[] }
 export function AnalyticLab() {
   const lang = useLang();
   const calm = useCalm();
-  const { values, ref, patch, play, halt, playing } = useLessonState("analytic", analyticInit, analyticRange);
+  const { values, patch, playing, stop, choose, togglePlayback } = useLessonState("analytic", analyticInit, analyticRange);
   const hit = useRef<Hit>(null);
-  const drag = useRef(false);
   const scene = values.scene ?? 0;
   const a = values.a ?? 1;
   const b = values.b ?? 1;
@@ -59,11 +58,6 @@ export function AnalyticLab() {
   const place = circlePlace(cx, cy, radius);
   const guest = circlePlace(6, 0, radius);
 
-  const stop = () => {
-    halt();
-    writeParams("analytic", ref.current);
-  };
-
   useClock(playing && scene === 0 && !calm, 2400, false, (u) => patch({ px: snap(1 + 2 * u, 0.5, -2, 6) }, true), stop);
   useClock(playing && scene === 1 && !calm, 2400, false, (u) => patch({ qz: snap(4 + (1 - 4) * u, 0.5, -2, 8) }, true), stop);
   useClock(
@@ -74,22 +68,11 @@ export function AnalyticLab() {
     stop,
   );
 
-  const toggle = () => {
-    if (calm) return;
-    if (playing) {
-      stop();
-      return;
-    }
-    play();
+  const toggle = () => togglePlayback(calm, () => {
     if (scene === 0) patch({ px: 1, py: 1 }, true);
     if (scene === 1) patch({ qz: 4 }, true);
     if (scene === 2) patch({ cx: 3, cy: 4 }, true);
-  };
-
-  const choose = (next: number) => {
-    stop();
-    patch({ scene: next });
-  };
+  });
 
   const placeWord = (kind: "in" | "on" | "out", english: boolean) => {
     if (kind === "on") return english ? "On" : "Trên";
@@ -122,11 +105,6 @@ export function AnalyticLab() {
     else hit.current = drawCircle(ctx, width, height, radius, cx, cy, place, guest, colors, lang === "en");
   };
 
-  const pointOf = (event: PointerEvent<HTMLDivElement>) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    return { x: event.clientX - rect.left, y: event.clientY - rect.top };
-  };
-
   const apply = (pxy: { x: number; y: number }) => {
     const map = hit.current?.map;
     if (!map || scene === 1) {
@@ -157,11 +135,10 @@ export function AnalyticLab() {
     if (!g) return;
     const at = pointOf(event);
     if (!nearestHandle(g.handles, at.x, at.y, scene === 1 ? 36 : 1000)) return;
-    drag.current = true;
     originDrag.current = { x: at.x, y: at.y, qx, qy };
-    event.currentTarget.setPointerCapture(event.pointerId);
     stop();
     if (scene !== 1) apply(at);
+    return true;
   };
 
   return (
@@ -179,22 +156,8 @@ export function AnalyticLab() {
           { id: 2, vi: "Đường tròn", en: "Circle" },
         ]}
       />
-      <div
-        className="graph-wrap"
-        onPointerDown={onDown}
-        onPointerMove={(event) => {
-          if (!drag.current) return;
-          apply(pointOf(event));
-        }}
-        onPointerUp={() => {
-          drag.current = false;
-        }}
-        onPointerCancel={() => {
-          drag.current = false;
-        }}
-      >
-        <Graph draw={draw} label={live} />
-      </div>
+      <DragGraph draw={draw} label={live} onStart={onDown}
+        onDrag={(event) => { apply(pointOf(event)); }} />
       <Live text={live} />
       {scene === 0 ? (
         <Readout>

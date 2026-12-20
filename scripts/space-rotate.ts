@@ -34,7 +34,7 @@ if (!(await waitForServer(BASE, 800))) {
 const fails: string[] = [];
 const fail = (where: string, what: string) => fails.push(`${where}: ${what}`);
 const { chromium } = loadPlaywright();
-const browser = await chromium.launch();
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
 try {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   const errors: string[] = [];

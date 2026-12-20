@@ -13,6 +13,10 @@ OUT = "src/science/traces.json"
 MAX_STEPS = 60
 
 SNIPPETS = [
+    {"code": "def total(n):\n    s = 0\n    for i in range(1, n + 1):\n        s += i\n    return s\n\nprint(total(8))", "setup": "", "after": "", "note": "Chạy ví dụ mặc định trong bàn lập trình."},
+    {"code": "from math import sqrt\n\ndef rounded(x):\n    return 0.0 if x == 0 else round(x, 8)\n\na, b, c = 1, -2, -3\nif a == 0:\n    if b == 0:\n        print(\"R\" if c == 0 else [])\n    else:\n        print(rounded(-c / b))\nelse:\n    d = b*b - 4*a*c\n    if d < 0:\n        print([])\n    elif d == 0:\n        print(rounded(-b / (2*a)))\n    else:\n        x1 = (-b - sqrt(d)) / (2*a)\n        x2 = (-b + sqrt(d)) / (2*a)\n        print(rounded(x1), rounded(x2))", "setup": "", "after": "", "note": "Chạy ví dụ mặc định trong bàn lập trình."},
+    {"code": "n = 8\ns = 0\nfor i in range(1, n + 1):\n    x = i / n\n    s += x*x / n\nprint(f\"{s:.8f}\")", "setup": "", "after": "", "note": "Chạy ví dụ mặc định trong bàn lập trình."},
+
     {
         "code": "s = 0\nfor i in range(1, 11):\n    s = s + i\n# s = 55",
         "setup": "",

@@ -35,7 +35,7 @@ if (!(await waitForServer(BASE, 800))) {
 const fails: string[] = [];
 const fail = (where: string, what: string) => fails.push(`${where}: ${what}`);
 const { chromium } = loadPlaywright();
-const browser = await chromium.launch();
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
 const truthOf = (grade: number, lessonId: string): boolean[] => {
   const book = gradeBooks.find((x) => x.grade === grade)!;
   for (const chapter of book.chapters) for (const lesson of chapter.lessons) if (lesson.id === lessonId) for (const drill of lesson.drills) if (drill.ask?.kind === "truefalse") return drill.ask.truth;

@@ -5,20 +5,20 @@
 import { randomUUID } from "node:crypto";
 import type { IncomingMessage, ServerResponse } from "node:http";
 
-export type FetchHandler = (request: Request) => Promise<Response>;
+type FetchHandler = (request: Request) => Promise<Response>;
 
-export type BridgeOptions = {
+type BridgeOptions = {
   /** Tên ngắn trong log, ví dụ "pay" hoặc "chat". */
   name: string;
   /** Số byte tối đa của thân request; vượt quá thì trả 413. */
   maxBytes: number;
   /** Ghi log lỗi; mặc định console.error. */
-  log?: (line: string, error?: unknown) => void;
+  log?: (line: string) => void;
 };
 
 type WithBody = IncomingMessage & { body?: unknown };
 
-export class BodyTooLarge extends Error {
+class BodyTooLarge extends Error {
   readonly limit: number;
   constructor(limit: number) {
     super(`body over ${limit} bytes`);
@@ -41,7 +41,7 @@ function headerPairs(headers: IncomingMessage["headers"]): [string, string][] {
 }
 
 /** Đọc thân request, dừng sớm khi quá `maxBytes`. Vercel có thể đã đọc sẵn vào `req.body`. */
-export async function readBody(req: IncomingMessage, maxBytes: number): Promise<Buffer<ArrayBufferLike>> {
+async function readBody(req: IncomingMessage, maxBytes: number): Promise<Buffer<ArrayBufferLike>> {
   const declared = Number(headerValue(req.headers["content-length"]));
   if (Number.isFinite(declared) && declared > maxBytes) throw new BodyTooLarge(maxBytes);
   const chunks: Buffer<ArrayBufferLike>[] = [];
@@ -63,7 +63,7 @@ export async function readBody(req: IncomingMessage, maxBytes: number): Promise<
   return raw;
 }
 
-export async function toRequest(req: IncomingMessage, maxBytes: number): Promise<Request> {
+async function toRequest(req: IncomingMessage, maxBytes: number): Promise<Request> {
   const host = headerValue(req.headers["x-forwarded-host"]) || headerValue(req.headers.host) || "127.0.0.1:43123";
   const proto = headerValue(req.headers["x-forwarded-proto"]) || "http";
   const url = new URL(req.url || "/", `${proto}://${host}`);
@@ -86,10 +86,17 @@ function sendJson(res: ServerResponse, status: number, body: Record<string, unkn
 
 /** Biến một handler Fetch thành handler Node (Vercel, Vite). Lỗi không lộ chi tiết ra ngoài. */
 export function nodeHandler(handle: FetchHandler, options: BridgeOptions) {
-  const log = options.log ?? ((line: string, error?: unknown) => console.error(line, error ?? ""));
+  const log = options.log ?? ((line: string) => console.error(line));
   return async function bridge(req: IncomingMessage, res: ServerResponse): Promise<void> {
-    const id = headerValue(req.headers["x-request-id"]).slice(0, 64) || randomUUID();
-    const where = `[${options.name}] ${req.method ?? "GET"} ${(req.url ?? "/").split("?")[0]} ${id}`;
+    const incoming = headerValue(req.headers["x-request-id"]);
+    const id = /^[a-zA-Z0-9-]{1,64}$/.test(incoming) ? incoming : randomUUID();
+    const method = ["GET", "POST", "HEAD", "OPTIONS"].includes(req.method ?? "") ? req.method : "OTHER";
+    // The path, query, request body and provider exceptions may contain private input.
+    const where = `[${options.name}] ${method} ${id}`;
+    res.setHeader("x-content-type-options", "nosniff");
+    res.setHeader("referrer-policy", "no-referrer");
+    res.setHeader("x-frame-options", "DENY");
+    res.setHeader("cache-control", "no-store");
     let request: Request;
     try {
       request = await toRequest(req, options.maxBytes);
@@ -99,20 +106,21 @@ export function nodeHandler(handle: FetchHandler, options: BridgeOptions) {
         sendJson(res, 413, { error: "too_large", message: "Dữ liệu gửi lên quá lớn." }, id);
         return;
       }
-      log(`${where} read failed`, error);
+      log(`${where} read failed`);
       sendJson(res, 400, { error: "body", message: "Không đọc được dữ liệu gửi lên." }, id);
       return;
     }
     let response: Response;
     try {
       response = await handle(request);
-    } catch (error) {
-      log(`${where} failed`, error);
+    } catch {
+      log(`${where} failed`);
       sendJson(res, 500, { error: "server", message: "Máy chủ gặp lỗi. Hãy thử lại sau." }, id);
       return;
     }
     res.statusCode = response.status;
     response.headers.forEach((value, key) => res.setHeader(key, value));
+    res.setHeader("cache-control", "no-store");
     res.setHeader("x-request-id", id);
     res.end(Buffer.from(await response.arrayBuffer()));
   };

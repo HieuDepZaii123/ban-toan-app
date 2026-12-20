@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { assessBanks, gradeNumber, shownLetter, type AssessQuestion } from "../content/assessBank.ts";
 import { displayOrder } from "../lib/prng.ts";
 import { t } from "../lib/text.ts";
@@ -28,6 +28,9 @@ function load(): Saved {
 
 export function AssessPage() {
   const lang = useLang();
+  useEffect(() => {
+    document.title = t(lang, "Đánh giá · Bàn Toán", "Assess · Bàn Toán");
+  }, [lang]);
   const [state, setState] = useState<Saved>(load);
   const bank = assessBanks.find((item) => item.id === state.bank) ?? assessBanks[0]!;
   const index = clamp(state.pos[bank.id] ?? 0, bank.questions.length);
@@ -50,8 +53,8 @@ export function AssessPage() {
   return (
     <PageFrame
       kicker={t(lang, "Đánh giá năng lực", "Self-assessment")}
-      title={t(lang, "Ba bộ tự chấm", "Three self-marked sets")}
-      lead={t(lang, "Ba bộ câu hỏi để tự đánh giá: tư duy toán, vận dụng vào vật lý, hóa và đời sống, và mức đội tuyển học sinh giỏi. Lời giải hiện ra sau khi bạn trả lời. Điểm ở đây chỉ để tự ước lượng, không phải điểm chuẩn hóa.", "Reasoning, mixed, and olympiad sets. Solutions open after marking.")}
+      title={t(lang, "Năm bộ tự chấm", "Five self-marked sets")}
+      lead={t(lang, "Tư duy, tổng hợp, đội tuyển, ĐGNL và ĐGTD. Lời giải mở sau khi chấm.", "Reasoning, mixed, olympiad, ĐGNL and ĐGTD sets. Solutions open after marking.")}
     >
       <div className="read-switch" role="tablist" aria-label={t(lang, "Bộ đánh giá", "Assessment set")}>
         {assessBanks.map((item) => {

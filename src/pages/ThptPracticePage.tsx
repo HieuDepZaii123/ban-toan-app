@@ -1,8 +1,15 @@
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { freshSeed } from "../lib/prng.ts";
 import { A } from "../lib/route.tsx";
+
+/** Read the clock outside render so exam creation stays a pure event handler. */
+function clockNow(): number {
+  return Date.now();
+}
 import { t } from "../lib/text.ts";
+import { decimalComma } from "../lib/format.ts";
 import type { Lang } from "../lib/math.ts";
+import { thptTopicName } from "../thpt/exam2025.ts";
 import { THPT_GRADES, inScope, thptBank, thptById, thptTopics, topicById, type ThptQuestion } from "../thpt/bank.ts";
 import {
   EXAM_MINUTES,
@@ -42,18 +49,21 @@ function saveBag(bag: ThptBag) {
 }
 
 const topicName = (lang: Lang, id: string) => {
-  const topic = topicById(id);
-  return topic ? (lang === "en" ? topic.en : topic.vi) : id;
+  const name = thptTopicName(id);
+  return lang === "en" ? name.en : name.vi;
 };
 const percent = (item: Tally) => (item.done ? `${Math.round((item.right / item.done) * 100)}%` : "–");
 const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 const score10 = (lang: Lang, right: number, total: number) => {
   const value = scoreOf10(right, total);
-  return lang === "en" ? String(value) : String(value).replace(".", ",");
+  return decimalComma(value, lang);
 };
 
 export function ThptPracticePage() {
   const lang = useLang();
+  useEffect(() => {
+    document.title = t(lang, "THPT 10–12 · Bàn Toán", "Grades 10–12 · Bàn Toán");
+  }, [lang]);
   const [bag, setBag] = useState(loadBag);
   const [view, setView] = useState<View>(() => (loadBag().active ? { kind: "exam" } : { kind: "home" }));
   const update = (next: ThptBag) => {
@@ -108,7 +118,7 @@ function Home({ bag, update, setView }: { bag: ThptBag; update: (bag: ThptBag) =
   const begin = () => {
     const ids = pickExam(scope, size, freshSeed());
     if (!ids.length) return;
-    update(startExam(bag, ids, minutes, bag.grades, Date.now()));
+    update(startExam(bag, ids, minutes, bag.grades, clockNow()));
     setView({ kind: "exam" });
   };
 
@@ -325,12 +335,16 @@ function ExamRun({ bag, update, onDone, onExit }: { bag: ThptBag; update: (bag: 
     update(finishExam(bag, (id) => thptById.get(id)?.answer, Date.now()));
     onDone();
   };
+  const submitRef = useRef(submit);
+  useEffect(() => {
+    submitRef.current = submit;
+  });
   useEffect(() => {
     const id = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(id);
   }, []);
   useEffect(() => {
-    if (left === 0) submit();
+    if (left === 0) submitRef.current();
   }, [left]);
 
   const question = thptById.get(active.ids[index] ?? "");

@@ -5,12 +5,13 @@ import { t } from "../lib/text.ts";
 import { MathText } from "../ui/MathText.tsx";
 import { useLang } from "../ui/useLang.ts";
 
-const CODE: Record<Verdict, 0 | 1 | 2> = { dung: 0, sai: 1, thieu: 2 };
+const CODE: Record<Verdict, 0 | 1 | 2 | 3> = { dung: 0, sai: 1, thieu: 2, khong: 3 };
 
 const LABELS = [
   ["Đúng", "True"],
   ["Sai", "False"],
   ["Chưa đủ", "Not enough"],
+  ["Không liên quan", "Unrelated"],
 ] as const;
 
 function asPicks(picks: readonly (number | null)[]): [number, number, number, number] | null {
@@ -58,7 +59,7 @@ export function DssForm({ topicId, question }: { topicId: string; question: Ques
               aria-labelledby={`dss-stmt-${question.id}-${index}`}
               className="dss-options"
               onKeyDown={(event) => {
-                if (event.key < "1" || event.key > "3") return;
+                if (event.key < "1" || event.key > "4") return;
                 event.preventDefault();
                 choose(index, Number(event.key) - 1);
               }}

@@ -13,7 +13,12 @@ import { triangleDang } from "./triangle.ts";
 import { trigDang } from "./trig.ts";
 import type { Check, TopicDang } from "./types.ts";
 import { vectorDang } from "./vector.ts";
+import { thongKeDang } from "./thong-ke.ts";
+import { linearAlgebraDang } from "./linear-algebra.ts";
+import { calculusAdvancedDang } from "./calculus-advanced.ts";
+import { probabilityAdvancedDang } from "./probability-advanced.ts";
 
+/** All topics at once, for tests and tools. Pages load one topic through load.ts. */
 export const allDang: TopicDang[] = [
   derivativeDang,
   surveyDang,
@@ -29,13 +34,11 @@ export const allDang: TopicDang[] = [
   triangleDang,
   quadraticDang,
   ineqDang,
+  thongKeDang,
+  linearAlgebraDang,
+  calculusAdvancedDang,
+  probabilityAdvancedDang,
 ];
-
-const byId = new Map(allDang.map((topic) => [topic.id, topic]));
-
-export function dangFor(id: string): TopicDang | undefined {
-  return byId.get(id);
-}
 
 function take(found: Check[], item: { check?: Check; checks?: Check[] }): void {
   if (item.check) found.push(item.check);

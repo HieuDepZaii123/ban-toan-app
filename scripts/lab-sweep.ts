@@ -69,7 +69,7 @@ if (!(await waitForServer(BASE, 800))) {
 }
 
 const { chromium } = loadPlaywright();
-const browser = await chromium.launch();
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
 let states = 0;
 try {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, locale: "vi-VN" });

@@ -1,19 +1,23 @@
 import { Component, lazy, Suspense, useEffect, type ReactNode } from "react";
 import { ChatEntry } from "./chat/ChatEntry.tsx";
 import { HomeDesk } from "./home/HomeDesk.tsx";
+import { canReloadPage, clearChunkRetryOnNavigation, isChunkError, shouldRetryChunk } from "./lib/chunkReload.ts";
 import { captureReferral } from "./lib/referral.ts";
+import { routePath } from "./lib/langPath.ts";
 import { A, RouteProvider } from "./lib/route.tsx";
 import { PageFrame } from "./ui/PageFrame.tsx";
 import { useRoute } from "./lib/useRoute.ts";
 import { setLang, setTheme, useSlice } from "./lib/store.ts";
 import { t } from "./lib/text.ts";
 import { StudyPlayer } from "./study/StudyPlayer.tsx";
+import { useScrollDirection } from "./ui/scrollDirection.ts";
 import { Atmosphere } from "./ui/Atmosphere.tsx";
 import { Dock } from "./ui/Dock.tsx";
 import { StudyClock } from "./ui/StudyClock.tsx";
 import { applyPrefs } from "./ui/prefs.ts";
 import { RightMenu } from "./ui/RightMenu.tsx";
 import { effectiveTheme, hasThemeMode, readThemeMode, writeThemeMode } from "./ui/themeMode.ts";
+import { SiteHeader } from "./ui/SiteHeader.tsx";
 import { useLang } from "./ui/useLang.ts";
 
 const TopicDesk = lazy(() => import("./topic/TopicDesk.tsx").then((mod) => ({ default: mod.TopicDesk })));
@@ -30,20 +34,25 @@ const WorkshopPage = lazy(() => import("./pages/WorkshopPage.tsx").then((mod) =>
 const DrillPage = lazy(() => import("./pages/DrillPage.tsx").then((mod) => ({ default: mod.DrillPage })));
 const MissPage = lazy(() => import("./pages/MissPage.tsx").then((mod) => ({ default: mod.MissPage })));
 const ReferPage = lazy(() => import("./pages/ReferPage.tsx").then((mod) => ({ default: mod.ReferPage })));
+const AboutPage = lazy(() => import("./pages/AboutPage.tsx").then((mod) => ({ default: mod.AboutPage })));
 const ResearchIdeasPage = lazy(() => import("./pages/ResearchIdeasPage.tsx").then((mod) => ({ default: mod.ResearchIdeasPage })));
 const DataPage = lazy(() => import("./pages/DataPage.tsx").then((mod) => ({ default: mod.DataPage })));
-const ParentPage = lazy(() => import("./pages/ParentPage.tsx").then((mod) => ({ default: mod.ParentPage })));
+const SearchPage = lazy(() => import("./pages/SearchPage.tsx").then((mod) => ({ default: mod.SearchPage })));
 const DocPage = lazy(() => import("./pages/DocPage.tsx").then((mod) => ({ default: mod.DocPage })));
+const UniversityPage = lazy(() => import("./pages/UniversityPage.tsx").then((mod) => ({ default: mod.UniversityPage })));
 const MethodsPage = lazy(() => import("./pages/MethodsPage.tsx").then((mod) => ({ default: mod.MethodsPage })));
 const ThptPracticePage = lazy(() => import("./pages/ThptPracticePage.tsx").then((mod) => ({ default: mod.ThptPracticePage })));
+const CheckPage = lazy(() => import("./pages/CheckPage.tsx").then((mod) => ({ default: mod.CheckPage })));
+const ParentPage = lazy(() => import("./pages/ParentPage.tsx").then((mod) => ({ default: mod.ParentPage })));
+const ReportPage = lazy(() => import("./pages/ReportPage.tsx").then((mod) => ({ default: mod.ReportPage })));
 const GradePracticePage = lazy(() => import("./pages/GradePracticePage.tsx").then((mod) => ({ default: mod.GradePracticePage })));
 const LabsHub = lazy(() => import("./pages/LabsHub.tsx").then((mod) => ({ default: mod.LabsHub })));
 const ThinkHub = lazy(() => import("./pages/ThinkHub.tsx").then((mod) => ({ default: mod.ThinkHub })));
 const CalcPage = lazy(() => import("./pages/CalcPage.tsx").then((mod) => ({ default: mod.CalcPage })));
-
-const CHUNK_RELOAD = "ban-toan-chunk-reload";
+const ProgressReportPage = lazy(() => import("./pages/ProgressReportPage.tsx").then((mod) => ({ default: mod.ProgressReportPage })));
 
 export default function App() {
+  useScrollDirection();
   useEffect(() => {
     captureReferral();
     applyPrefs();
@@ -56,8 +65,6 @@ export default function App() {
     } catch {
       /* giữ tiếng Việt */
     }
-    const id = window.setTimeout(() => sessionStorage.removeItem(CHUNK_RELOAD), 4000);
-    return () => window.clearTimeout(id);
   }, []);
   return (
     <RouteProvider>
@@ -75,12 +82,33 @@ export default function App() {
 
 function Guarded() {
   const { path } = useRoute();
+  const lang = useLang();
   return (
     <Boundary key={path}>
-      <Suspense fallback={<p className="loading">Đang mở tờ…</p>}>
+      <Suspense fallback={<PageLoading label={t(lang, "Đang mở trang…", "Opening this page…")} />}>
         <Shell />
       </Suspense>
     </Boundary>
+  );
+}
+
+/**
+ * While a page's code loads: the usual header and a grey outline of a page, instead of a blank screen
+ * with one line of text (which read as broken on a slow connection).
+ */
+function PageLoading({ label }: { label: string }) {
+  return (
+    <div className="desk">
+      <SiteHeader />
+      <main className="page-skel" role="status" aria-live="polite" aria-busy="true">
+        <span className="sr">{label}</span>
+        <i className="skel skel-kicker" aria-hidden="true" />
+        <i className="skel skel-title" aria-hidden="true" />
+        <i className="skel skel-line" aria-hidden="true" />
+        <i className="skel skel-line is-short" aria-hidden="true" />
+        <i className="skel skel-card" aria-hidden="true" />
+      </main>
+    </div>
   );
 }
 
@@ -94,31 +122,43 @@ function topicId(path: string): string {
 
 function Shell() {
   const { path } = useRoute();
-  if (path.startsWith("/t/")) return <TopicDesk id={topicId(path)} />;
-  if (path === "/nang-cap") return <Upgrade />;
-  if (path === "/chinh-sach") return <PolicyPage />;
-  if (path === "/thi-thu") return <ExamPage />;
-  if (path === "/on-loi-sai") return <ReviewPage />;
-  if (path === "/tai-lieu" || path.startsWith("/tai-lieu/")) return <StudyPackPage path={path} />;
-  if (path === "/so-cong-thuc") return <FormulaPage />;
-  if (path === "/danh-gia") return <AssessPage />;
-  if (path === "/xuong-hinh") return <WorkshopPage />;
-  if (path === "/luyen") return <DrillPage />;
-  if (path === "/so-loi") return <MissPage />;
-  if (path === "/gioi-thieu") return <ReferPage />;
-  if (path === "/nghien-cuu") return <ResearchIdeasPage />;
-  if (path === "/du-lieu") return <DataPage />;
-  if (path === "/phu-huynh") return <ParentPage />;
-  if (path === "/soan-tai-lieu") return <DocPage />;
-  if (path === "/may-tinh") return <CalcPage />;
-  if (path === "/thi-nghiem") return <LabsHub />;
-  if (path === "/tu-duy") return <ThinkHub />;
-  if (path === "/phuong-phap" || path.startsWith("/phuong-phap/")) return <MethodsPage path={path} />;
-  if (path === "/luyen-lop" || path.startsWith("/luyen-lop/")) return <GradePracticePage path={path} />;
-  if (path === "/luyen-thpt") return <ThptPracticePage />;
-  if (path === "/khoa-hoc" || path.startsWith("/khoa-hoc/")) return <ScienceDesk path={path} />;
-  if (path === "/kien-thuc" || path.startsWith("/kien-thuc/")) return <GradeDesk />;
-  if (path === "/" || path === "") return <HomeDesk />;
+  // A nested lazy view can fail after the shell mounts. Only reset on a different page.
+  useEffect(clearChunkRetryOnNavigation, [path]);
+  const route = routePath(path);
+  if (route.startsWith("/t/")) return <TopicDesk id={topicId(route)} />;
+  if (route === "/nang-cap") return <Upgrade />;
+  if (route === "/chinh-sach") return <PolicyPage />;
+  if (route === "/thi-thu") return <ExamPage />;
+  if (route === "/cham-bai") return <CheckPage />;
+  if (route === "/thi-nghiem") return <LabsHub />;
+  if (route === "/tu-duy") return <ThinkHub />;
+  if (route === "/du-lieu") return <DataPage />;
+  if (route === "/phu-huynh") return <ParentPage />;
+  if (route === "/bao-cao") return <ReportPage />;
+  if (route === "/on-loi-sai") return <ReviewPage />;
+  if (route === "/tai-lieu" || route.startsWith("/tai-lieu/")) return <StudyPackPage path={route} />;
+  if (route === "/so-cong-thuc") return <FormulaPage />;
+  if (route === "/danh-gia") return <AssessPage />;
+  if (route === "/xuong-hinh") return <WorkshopPage />;
+  if (route === "/luyen") return <DrillPage />;
+  if (route === "/en/luyen") return <DrillPage />;
+  if (route === "/so-loi") return <MissPage />;
+  if (route === "/gioi-thieu") return <AboutPage />;
+  if (route === "/gioi-thieu-ban-be") return <ReferPage />;
+  if (route === "/nghien-cuu") return <ResearchIdeasPage />;
+  if (route === "/tim-kiem") return <SearchPage />;
+  if (route === "/soan-tai-lieu") return <DocPage />;
+  if (route === "/may-tinh") return <CalcPage />;
+  if (route === "/bao-cao-ca-nhan") return <ProgressReportPage />;
+  if (route === "/phuong-phap" || route.startsWith("/phuong-phap/")) return <MethodsPage path={route} />;
+  if (route === "/luyen-lop" || route.startsWith("/luyen-lop/")) return <GradePracticePage path={route} />;
+  if (route === "/en/luyen-lop" || route.startsWith("/en/luyen-lop/")) return <GradePracticePage path={route} />;
+  if (route === "/luyen-thpt") return <ThptPracticePage />;
+  if (route === "/en/luyen-thpt") return <ThptPracticePage />;
+  if (route === "/khoa-hoc" || route.startsWith("/khoa-hoc/")) return <ScienceDesk path={route} />;
+  if (route === "/dai-hoc") return <UniversityPage />;
+  if (route === "/kien-thuc" || route.startsWith("/kien-thuc/")) return <GradeDesk />;
+  if (route === "/" || route === "") return <HomeDesk />;
   return <NotFound />;
 }
 
@@ -144,7 +184,8 @@ function Broken() {
   return (
     <main className="desk" id="content">
       <h1>{t(lang, "Bàn gặp lỗi", "The desk hit an error")}</h1>
-      <p>{t(lang, "Tờ này chưa mở được. Về bàn rồi thử lại.", "This sheet did not open. Go back to the desk and try again.")}</p>
+      <p>{t(lang, "Chưa mở được trang này. Kiểm tra kết nối rồi tải lại hoặc quay về bàn.", "This page could not open. Check your connection and reload, or return to the desk.")}</p>
+      <button type="button" className="text-btn" onClick={() => window.location.reload()}>{t(lang, "Tải lại", "Reload")}</button>{" "}
       <A href="/">{t(lang, "Về bàn", "Back to the desk")}</A>
     </main>
   );
@@ -152,7 +193,7 @@ function Broken() {
 
 function ThemeBridge() {
   const theme = useSlice((data) => data.theme);
-  const lang = useSlice((data) => data.lang);
+  const lang = useLang();
   useEffect(() => {
     const apply = () => {
       const mode = readThemeMode(theme);
@@ -177,23 +218,31 @@ function ThemeBridge() {
   return null;
 }
 
-function chunkFailed(error: unknown): boolean {
-  const text = error instanceof Error ? `${error.name} ${error.message}` : String(error);
-  return /dynamically imported module|Importing a module script failed|ChunkLoadError/i.test(text);
-}
-
 class Boundary extends Component<{ children: ReactNode }, { message: string | null }> {
   state = { message: null as string | null };
+  private retry?: AbortController;
 
   static getDerivedStateFromError(error: unknown) {
     return { message: error instanceof Error ? error.message : "Lỗi" };
   }
 
   componentDidCatch(error: unknown) {
-    if (!chunkFailed(error)) return;
-    if (sessionStorage.getItem(CHUNK_RELOAD) === "1") return;
-    sessionStorage.setItem(CHUNK_RELOAD, "1");
-    window.location.reload();
+    if (!isChunkError(error)) return;
+    if (!shouldRetryChunk(error)) {
+      window.dispatchEvent(new Event("bt-reader"));
+      return;
+    }
+    const request = new AbortController();
+    this.retry = request;
+    void canReloadPage(request.signal).then((available) => {
+      if (request.signal.aborted) return;
+      if (available) window.location.reload();
+      else window.dispatchEvent(new Event("bt-reader"));
+    });
+  }
+
+  componentWillUnmount() {
+    this.retry?.abort();
   }
 
   render() {

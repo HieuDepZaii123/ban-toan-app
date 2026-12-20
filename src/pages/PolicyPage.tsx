@@ -1,5 +1,6 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { A } from "../lib/route.tsx";
+import { clearDeviceData } from "../lib/privacy.ts";
 import { t } from "../lib/text.ts";
 import { PageFrame } from "../ui/PageFrame.tsx";
 import { useLang } from "../ui/useLang.ts";
@@ -10,6 +11,7 @@ const AI_PROVIDERS = "Groq, Google Gemini, OpenRouter, Mistral AI, NVIDIA, Z.ai"
 
 export function PolicyPage() {
   const lang = useLang();
+  const [clearError, setClearError] = useState(false);
   useEffect(() => {
     document.title = t(lang, "Chính sách · Bàn Toán", "Policy · Bàn Toán");
   }, [lang]);
@@ -27,6 +29,13 @@ export function PolicyPage() {
         "Bàn Toán is for students in grades 1–12. This page says which data stays on your device, which leaves it, and how buying and refunding Premium works.",
       )}
     >
+      <p>
+        {t(
+          lang,
+          "Bàn Toán là nền tảng học toán lớp 1–12 kiểu “bàn học sống”: bài đọc, hình tương tác, bài luyện và lời giải từng bước nằm cùng một trang để học sinh tự đọc, thử và sửa. Chính sách này giải thích cách dữ liệu được xử lý, quyền riêng tư và các điều khoản sử dụng liên quan.",
+          "Bàn Toán is a grade 1–12 maths platform shaped like a “living study desk”: reading, interactive figures, practice and step-by-step solutions on one page so students can read, try and fix their work. This policy explains how data is handled, privacy and the terms of use.",
+        )}
+      </p>
       <section className="policy" aria-labelledby="p-data">
         <h2 id="p-data">{t(lang, "1. Dữ liệu ở lại trên máy", "1. Data that stays on your device")}</h2>
         <p>{t(lang,
@@ -37,21 +46,67 @@ export function PolicyPage() {
           "On a shared device, clear the site data when you finish if you do not want others to see your notes or Premium key.")}</p>
       </section>
 
+      <section className="policy" aria-labelledby="p-protect">
+        <h2 id="p-protect">{t(lang, "2. Bảo vệ thông tin trên thiết bị", "2. Protecting information on your device")}</h2>
+        <p>{t(lang,
+          "Dữ liệu trong bộ nhớ trình duyệt không được Bàn Toán mã hóa riêng. Nếu dùng máy chung, hãy dùng hồ sơ trình duyệt riêng, khóa màn hình khi rời máy và không lưu thông tin nhạy cảm trong ghi chú hay cuộc trò chuyện.",
+          "Bàn Toán does not separately encrypt data in browser storage. On a shared computer, use your own browser profile, lock the screen when you step away, and avoid putting sensitive information in notes or chats.")}</p>
+        <p>{t(lang,
+          "Bạn có thể xóa dữ liệu Bàn Toán đang lưu trên trình duyệt này. Thao tác sẽ xóa tiến độ, ghi chú, lịch sử trò chuyện, mã Premium và tùy chọn đã lưu trên thiết bị; không thể khôi phục từ trình duyệt sau khi xóa.",
+          "You can clear Bàn Toán data saved in this browser. This removes progress, notes, chat history, the Premium key and saved preferences from this device; the browser cannot restore them afterward.")}</p>
+        <p>{t(lang,
+          "Nút này chỉ xóa localStorage và sessionStorage của trang trên thiết bị hiện tại. Nó không xóa bản sao bài luyện đã đồng bộ lên máy chủ, hồ sơ thanh toán, cookie khôi phục đơn hàng hoặc nội dung đã gửi tới nhà cung cấp AI. Hãy liên hệ Bàn Toán để hỏi về dữ liệu ở máy chủ; dữ liệu nhà cung cấp AI tuân theo chính sách riêng của họ.",
+          "This button only clears this site's localStorage and sessionStorage on this device. It does not delete drill backups synced to the server, payment records, order-recovery cookies or content already sent to an AI provider. Contact Bàn Toán about server-held data; AI-provider data is governed by their own policies.")}</p>
+        <button
+          type="button"
+          className="text-btn"
+          onClick={() => {
+            if (!window.confirm(t(
+              lang,
+              "Xóa tiến độ, ghi chú, lịch sử trò chuyện, mã Premium và tùy chọn đang lưu trên thiết bị này? Không thể hoàn tác.",
+              "Clear saved progress, notes, chat history, Premium key and preferences from this device? This cannot be undone.",
+            ))) return;
+            try {
+              clearDeviceData();
+            } catch {
+              setClearError(true);
+              return;
+            }
+            window.location.reload();
+          }}
+        >
+          {t(lang, "Xóa dữ liệu trên thiết bị này", "Clear data on this device")}
+        </button>
+        {clearError ? (
+          <p role="alert">{t(
+            lang,
+            "Không thể xóa hết dữ liệu trong trình duyệt. Hãy vào cài đặt trình duyệt và xóa dữ liệu của trang Bàn Toán.",
+            "The browser could not clear all data. Open its settings and clear data for the Bàn Toán site.",
+          )}</p>
+        ) : null}
+      </section>
+
       <section className="policy" aria-labelledby="p-out">
-        <h2 id="p-out">{t(lang, "2. Dữ liệu rời khỏi máy", "2. Data that leaves your device")}</h2>
+        <h2 id="p-out">{t(lang, "3. Dữ liệu rời khỏi máy", "3. Data that leaves your device")}</h2>
         <ul>
           <li>{t(lang,
             `Trợ lý toán: câu hỏi, ảnh đề bài nếu bạn gửi, và vài lượt trò chuyện gần nhất được gửi tới máy chủ Bàn Toán rồi chuyển cho một nhà cung cấp AI (${AI_PROVIDERS}). Gói miễn phí của các nhà cung cấp này có thể dùng nội dung để cải thiện mô hình. Đừng gửi họ tên, địa chỉ, số điện thoại hay ảnh có thông tin cá nhân. Khung trợ lý hiện thông báo này trước câu hỏi đầu tiên và chỉ gửi đi sau khi bạn bấm đồng ý; lịch sử trò chuyện xóa được bằng nút Xóa lịch sử. Tin nhắn có dấu hiệu nguy hiểm cho trẻ (tự hại, bị xâm hại, bị bắt nạt) được máy chủ Bàn Toán trả lời ngay bằng một lời nhắn cố định có Tổng đài 111, và không chuyển cho nhà cung cấp AI.`,
             `Maths tutor: your question, a photo of the problem if you send one, and the last few turns go to the Bàn Toán server and then to one AI provider (${AI_PROVIDERS}). These providers' free tiers may use content to improve their models. Do not send names, addresses, phone numbers or photos with personal details. The tutor panel shows this notice before your first question and sends nothing until you agree; chat history can be removed with the Clear history button. A message that signals danger to a child (self-harm, abuse, bullying) is answered at once by the Bàn Toán server with a fixed message that names the 111 child helpline, and is not passed to an AI provider.`)}</li>
           <li>{t(lang,
-            "Giới hạn lượt hỏi: máy chủ đếm lượt theo một mã ngẫu nhiên của trình duyệt (hoặc mã Premium đã băm) và địa chỉ mạng, giữ tối đa hai ngày rồi xóa.",
-            "Question limits: the server counts questions by a random browser id (or a hashed Premium key) and network address, kept for at most two days and then deleted.")}</li>
+            "Chấm bài làm (/cham-bai): đề và các bước con ghi được gửi tới máy chủ Bàn Toán rồi tới một nhà cung cấp AI như trên. Kết quả chấm chỉ lưu trên máy này.",
+            "Marking (/cham-bai): the problem and the steps you write go to the Bàn Toán server and then to one AI provider, as above. The marking result is stored only on this device.")}</li>
+          <li>{t(lang,
+            "Giới hạn lượt hỏi và lượt chấm: máy chủ đếm lượt theo một mã ngẫu nhiên của trình duyệt (hoặc mã Premium đã băm) và địa chỉ mạng, giữ tối đa tám ngày rồi xóa.",
+            "Question and marking limits: the server counts uses by a random browser id (or a hashed Premium key) and network address, kept for at most eight days and then deleted.")}</li>
+          <li>{t(lang,
+            "Báo cáo tuần cho phụ huynh: báo cáo nằm trong phần sau dấu # của đường link, trình duyệt không gửi phần này lên máy chủ. Ai có link đều đọc được.",
+            "Weekly parent report: the report sits in the part of the link after #, which browsers never send to the server. Anyone with the link can read it.")}</li>
           <li>{t(lang,
             "Luyện chung (/luyen): mặc định không gửi gì. Nếu bạn bật Sao lưu ẩn danh ở trang Dữ liệu của tôi, các đáp án bạn chọn được ghi lên dịch vụ cơ sở dữ liệu Supabase (bên xử lý dữ liệu thay cho Bàn Toán) kèm một mã thiết bị ngẫu nhiên, không kèm tên hay email. Tắt đi thì máy thôi gửi; muốn xóa bản đã gửi, hãy liên hệ kèm mã thiết bị.",
             "Shared drill (/luyen): nothing is sent by default. If you turn on Anonymous backup on the My data page, the answers you pick are written to the Supabase database service (a processor acting for Bàn Toán) with a random device id, with no name or email. Turn it off and the device stops sending; to delete what was already sent, contact us with the device id.")}</li>
           <li>{t(lang,
-            "Mua Premium: email, gói, số tiền, mã đơn và mã giao dịch được lưu để cấp và tra cứu quyền. Thanh toán do MoMo, ngân hàng của bạn, hoặc mạng blockchain (USDT/USDC, cho người mua ngoài Việt Nam) xử lý theo điều khoản của họ.",
-            "Buying Premium: email, plan, amount, order id and transaction id are stored to issue and look up the licence. Payments are processed by MoMo, your bank, or the blockchain network (USDT/USDC, for buyers outside Vietnam) under their own terms.")}</li>
+            "Khi mua Premium, máy chủ lưu email, gói, số tiền, mã đơn và mã giao dịch. Trình duyệt giữ một cookie riêng cho từng đơn trong 48 giờ để bạn lấy mã sau khi thanh toán. Hãy chép mã trước khi xóa dữ liệu trang. Máy chủ kiểm tra mã khi bạn dùng quyền Premium. MoMo, ngân hàng hoặc mạng blockchain (USDT/USDC cho người mua ngoài Việt Nam) xử lý thanh toán theo điều khoản của họ.",
+            "When you buy Premium, the server stores your email, plan, amount, order ID and transaction ID. A separate browser cookie for each order lets you retrieve the key for 48 hours after creating the order. Copy the key before clearing site data. The server checks your key when you use Premium. MoMo, your bank or a blockchain network (USDT/USDC for buyers outside Vietnam) processes payment under its own terms.")}</li>
           <li>{t(lang,
             "Nhạc học: chỉ phát tệp được lưu trên chính máy chủ Bàn Toán, không tải dịch vụ video bên ngoài.",
             "Study music: only files hosted on the Bàn Toán server are played; no outside video service is loaded.")}</li>
@@ -59,7 +114,7 @@ export function PolicyPage() {
       </section>
 
       <section className="policy" aria-labelledby="p-kids">
-        <h2 id="p-kids">{t(lang, "3. Học sinh dưới 16 tuổi", "3. Students under 16")}</h2>
+        <h2 id="p-kids">{t(lang, "4. Học sinh dưới 16 tuổi", "4. Students under 16")}</h2>
         <p>{t(lang,
           "Học sinh dưới 16 tuổi không tự mua Premium được: trang Nâng cấp hỏi ai đang mua và máy chủ từ chối đơn của người dưới 16 tuổi, nên cha mẹ hoặc người giám hộ mua giúp. Từ 16 đến dưới 18 tuổi cần cha mẹ hoặc người giám hộ đồng ý. Chương trình giới thiệu chỉ dành cho người từ 18 tuổi. Trước khi dùng trợ lý, học sinh dưới 16 tuổi nên hỏi cha mẹ.",
           "Students under 16 cannot buy Premium themselves: the Upgrade page asks who is buying and the server refuses orders from buyers under 16, so a parent or guardian buys for them. Buyers aged 16 or 17 need a parent or guardian's consent. The referral programme is for adults aged 18 or older only. Students under 16 should ask a parent before using the tutor.")}</p>
@@ -72,7 +127,7 @@ export function PolicyPage() {
       </section>
 
       <section className="policy" aria-labelledby="p-buy">
-        <h2 id="p-buy">{t(lang, "4. Premium và hoàn tiền", "4. Premium and refunds")}</h2>
+        <h2 id="p-buy">{t(lang, "5. Premium và hoàn tiền", "5. Premium and refunds")}</h2>
         <p>{t(lang,
           "Premium mua một lần theo kỳ 30 hoặc 365 ngày, không tự gia hạn. Quyền gắn với mã Premium, nhập được trên máy khác ở trang Nâng cấp.",
           "Premium is bought once for 30 or 365 days and never renews automatically. It is tied to the Premium key, which can be entered on another device on the Upgrade page.")}</p>
@@ -152,7 +207,7 @@ export function PolicyPage() {
       </section>
 
       <section className="policy" aria-labelledby="p-use">
-        <h2 id="p-use">{t(lang, "5. Điều khoản dùng", "5. Terms of use")}</h2>
+        <h2 id="p-use">{t(lang, "6. Điều khoản dùng", "6. Terms of use")}</h2>
         <ul>
           <li>{t(lang,
             "Nội dung và lời giải được kiểm bằng máy nhưng vẫn có thể sai. Nếu thấy sai, hãy báo để sửa. Bàn Toán là công cụ học, không thay thế thầy cô hay đề chính thức. Đề thi thử là đề luyện do Bàn Toán soạn theo cấu trúc đề thi tốt nghiệp THPT hiện hành, không phải đề của Bộ Giáo dục và Đào tạo.",
@@ -167,7 +222,7 @@ export function PolicyPage() {
       </section>
 
       <section className="policy" aria-labelledby="p-contact">
-        <h2 id="p-contact">{t(lang, "6. Liên hệ", "6. Contact")}</h2>
+        <h2 id="p-contact">{t(lang, "7. Liên hệ", "7. Contact")}</h2>
         <p>{t(lang, "Hỏi đáp, hoàn tiền, xem hoặc xóa dữ liệu: ", "Questions, refunds, seeing or deleting data: ")}{contact}.</p>
         <p><A href="/nang-cap">{t(lang, "Về trang Nâng cấp", "Back to Upgrade")}</A></p>
       </section>

@@ -24,6 +24,8 @@ export type PayEnv = {
   /** Kho dựng sẵn (test). Bỏ trống thì handler tự chọn theo databaseUrl / dbPath. */
   store?: PayStore;
   sampleBank: boolean;
+  /** PREMIUM_SAMPLE=1: bảng giá đang là bản mẫu, được phép ghi «giá mẫu». */
+  samplePrices: boolean;
   lockContent: boolean;
   cryptoVndPerUsd: number;
   cryptoRateUrl: string;
@@ -52,7 +54,7 @@ export type PayEnv = {
 };
 
 /** Public sandbox keys published by MoMo for test-payment.momo.vn. Not a live merchant secret. */
-export const MOMO_SANDBOX = {
+const MOMO_SANDBOX = {
   partnerCode: "MOMO",
   accessKey: "F8BBA842ECF85",
   secretKey: "K951B6PE1waDMi640xX08PD3vg6EkVlz",
@@ -72,7 +74,7 @@ function secret(value: string | undefined, live: boolean): string {
   return text;
 }
 
-export function isLive(source: NodeJS.ProcessEnv): boolean {
+function isLive(source: NodeJS.ProcessEnv): boolean {
   if (source.PAY_LIVE === "0") return false;
   return source.PAY_LIVE === "1" || source.VERCEL_ENV === "production" || source.NODE_ENV === "production";
 }
@@ -115,6 +117,7 @@ export function payEnv(source: NodeJS.ProcessEnv = process.env, now: () => numbe
     dbPath: source.PREMIUM_DB_PATH?.trim() || "data/premium.sqlite",
     databaseUrl: source.DATABASE_URL?.trim() || source.POSTGRES_URL?.trim() || "",
     sampleBank: bankAccountNo === SAMPLE_ACCOUNT || bankAccountName === "NGUOI DUNG MAU",
+    samplePrices: source.PREMIUM_SAMPLE === "1",
     lockContent: source.PREMIUM_LOCK === "1" || source.VITE_PREMIUM_LOCK === "1",
     cryptoVndPerUsd: bounded(source.CRYPTO_VND_PER_USD, 25_000, 1000, 1_000_000),
     cryptoRateUrl: source.CRYPTO_RATE_URL === undefined

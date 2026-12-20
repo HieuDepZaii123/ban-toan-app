@@ -7,32 +7,38 @@
     "node": ">=22.13"
   },
   "scripts": {
+    "content:generate": "cargo run --locked --manifest-path content-rust/Cargo.toml -- --write",
+    "content:check": "cargo run --locked --manifest-path content-rust/Cargo.toml",
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && tsx scripts/build-seo.ts && tsx scripts/security-build.ts && tsx scripts/science-routes.test.ts",
     "typecheck": "tsc -b",
     "lint": "oxlint",
-    "test": "npm run test:server && npm run test:content",
-    "test:server": "tsx scripts/pay.test.ts && tsx scripts/crypto.test.ts && tsx scripts/chat.test.ts && tsx scripts/chat-format.test.ts && tsx scripts/facts.test.ts && tsx scripts/tutor-modes.test.ts && tsx scripts/affiliate.test.ts && tsx scripts/free-llm.test.ts && tsx scripts/bridge.test.ts && tsx scripts/health.test.ts && tsx scripts/db.test.ts && tsx scripts/pg-ssl.test.ts && tsx scripts/pgSuites.ts",
+    "test": "npm run test:server && npm run test:content && tsx scripts/offline.test.ts && npm run test:ui",
+    "test:ui": "vitest run",
+    "test:server": "tsx scripts/pay.test.ts && tsx scripts/pay-open.test.ts && tsx scripts/crypto.test.ts && tsx scripts/chat.test.ts && tsx scripts/check.test.ts && tsx scripts/chat-format.test.ts && tsx scripts/facts.test.ts && tsx scripts/tutor-modes.test.ts && tsx scripts/affiliate.test.ts && tsx scripts/free-llm.test.ts && tsx scripts/bridge.test.ts && tsx scripts/db.test.ts && tsx scripts/pg-ssl.test.ts && tsx scripts/pgSuites.ts && tsx scripts/api-types.test.ts && tsx scripts/health.test.ts",
     "test:postgres": "tsx scripts/pgSuites.ts",
-    "test:content": "tsx scripts/check-math.ts && tsx scripts/mathstyle.test.ts && tsx scripts/text.test.ts && tsx scripts/golden.ts && tsx scripts/store.test.ts && tsx scripts/vary.test.ts && tsx scripts/concept.test.ts && tsx scripts/dss.test.ts && tsx scripts/research.test.ts && tsx scripts/lectures.test.ts && tsx scripts/port.test.ts && tsx scripts/gap.test.ts && tsx scripts/dang.test.ts && tsx scripts/grade.test.ts && tsx scripts/en.test.ts && tsx scripts/gradeDang.test.ts && tsx scripts/challenges.test.ts && tsx scripts/labtools.test.ts && tsx scripts/think.test.ts && tsx scripts/spine.test.ts && tsx scripts/space.test.ts && tsx scripts/ia.test.ts && tsx scripts/quality.test.ts && tsx scripts/panel.test.ts && tsx scripts/study.test.ts && tsx scripts/ideas.test.ts && tsx scripts/docs.test.ts && tsx scripts/docs-export.test.ts && tsx scripts/calc.test.ts && tsx scripts/methods.test.ts && tsx scripts/practice.test.ts && tsx scripts/thpt.test.ts && tsx scripts/exam2025.test.ts && tsx scripts/workshop.test.ts && tsx scripts/supabase.test.ts && tsx scripts/review.test.ts && tsx scripts/study-pack.test.ts && tsx scripts/parent.test.ts && tsx scripts/speak.test.ts",
+    "test:content": "tsx scripts/check-math.ts && tsx scripts/text.test.ts && tsx scripts/golden.ts && tsx scripts/store.test.ts && tsx scripts/vary.test.ts && tsx scripts/pack.test.ts && tsx scripts/concept.test.ts && tsx scripts/dss.test.ts && tsx scripts/research.test.ts && tsx scripts/lectures.test.ts && tsx scripts/programming.test.ts && tsx scripts/port.test.ts && tsx scripts/gap.test.ts && tsx scripts/dang.test.ts && tsx scripts/grade.test.ts && tsx scripts/study.test.ts && tsx scripts/ideas.test.ts && tsx scripts/docs.test.ts && tsx scripts/docs-export.test.ts && tsx scripts/calc.test.ts && tsx scripts/calc-advanced.test.ts && tsx scripts/algo.test.ts && tsx scripts/algo-edge.test.ts && tsx scripts/methods.test.ts && tsx scripts/practice.test.ts && tsx scripts/thpt.test.ts && tsx scripts/exam2025.test.ts && tsx scripts/workshop.test.ts && tsx scripts/supabase.test.ts && tsx scripts/review.test.ts && tsx scripts/study-pack.test.ts && tsx scripts/premium-funnel.test.ts && tsx scripts/knowledge.test.ts && tsx scripts/search.test.ts && tsx scripts/university.test.ts && tsx scripts/mathstyle.test.ts --check-new && tsx scripts/en.test.ts && tsx scripts/gradeDang.test.ts && tsx scripts/challenges.test.ts && tsx scripts/labtools.test.ts && tsx scripts/think.test.ts && tsx scripts/spine.test.ts && tsx scripts/space.test.ts && tsx scripts/ia.test.ts && tsx scripts/quality.test.ts && tsx scripts/panel.test.ts && tsx scripts/parent.test.ts && tsx scripts/speak.test.ts",
     "check": "npm run lint && npm test && npm run build",
     "preview": "vite preview",
     "free-llm:sync": "tsx scripts/sync-free-llm.ts",
     "db:migrate": "tsx scripts/db.ts migrate",
     "db:status": "tsx scripts/db.ts status",
     "db:copy-sqlite": "tsx scripts/db.ts copy-sqlite",
+    "icons:build": "tsx scripts/build-icons.ts",
+    "test:seo": "tsx scripts/seo.test.ts",
     "test:math": "tsx scripts/mathstyle.test.ts",
     "fix:math": "tsx scripts/fix-math.ts",
-    "test:ui": "tsx scripts/ui-audit.ts && tsx scripts/space-rotate.ts && tsx scripts/true-false.ts",
     "test:labs": "tsx scripts/lab-sweep.ts && tsx scripts/lab-cheat.ts",
     "test:ui:full": "tsx scripts/ui-audit.ts --full",
-    "traces": "python3 scripts/make_traces.py"
+    "traces": "python3 scripts/make_traces.py",
+    "test:browser": "tsx scripts/ui-audit.ts && tsx scripts/space-rotate.ts && tsx scripts/true-false.ts"
   },
   "dependencies": {
     "@ai-sdk/openai": "^4.0.104",
     "@pdf-lib/fontkit": "^1.1.1",
     "@supabase/supabase-js": "^2.119.0",
     "ai": "^7.0.156",
+    "elkjs": "0.12.1",
     "katex": "^0.19.0",
     "mermaid": "^12.3.0",
     "pdf-lib": "^1.17.1",
@@ -43,22 +49,32 @@
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.5.15",
+    "@resvg/resvg-js": "^2.6.2",
+    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.10",
+    "@types/jsdom": "^30.0.0",
+    "@types/json-schema": "^7.0.15",
     "@types/node": "^24.13.3",
     "@types/pg": "^8.23.1",
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",
     "@vitejs/plugin-react": "^6.1.1",
+    "jsdom": "^31.0.1",
     "oxlint": "^1.81.0",
     "pdfjs-dist": "^6.5.438",
-    "playwright": "1.63.0",
     "tsx": "^4.23.15",
     "typescript": "~6.0.2",
-    "vite": "^8.3.0",
-    "vite-plugin-pwa": "^2.0.0"
+    "vite": "~8.3.7",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.0",
+    "playwright": "1.63.0"
   },
   "overrides": {
-    "glob": "15.0.0",
-    "minimatch": "11.0.10"
+    "workbox-build": {
+      "glob": "15.0.5"
+    },
+    "semver@^6": "^6.3.2"
   }
 }

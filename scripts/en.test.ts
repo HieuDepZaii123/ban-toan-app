@@ -34,21 +34,34 @@ function pair(where: string, vi: string | undefined, en: string | undefined): vo
   if (!/[.?!:]["”]?$/.test(en.trim()) && !/\$$/.test(en.trim())) fail(where, `chưa kết câu: ${en}`);
 }
 
+import { loadGradeEn } from "../src/content/i18n/load.ts";
+import { localizeGradeBook } from "../src/content/i18n/en.ts";
+
 let lessons = 0;
 let total = 0;
 const seen = new Set<string>();
 for (const book of gradeBooks) {
+  const dict = await loadGradeEn(book.grade);
+  if (!dict) throw new Error("Missing generated English edition");
+  const localized = localizeGradeBook(book, dict);
   for (const chapter of book.chapters) {
     for (const lesson of chapter.lessons) {
       total += 1;
       const key = `${book.grade}/${lesson.id}`;
       const raw = lessonsEn[key];
-      if (!raw) continue;
+      const fallback = localized.chapters.flatMap(c => c.lessons).find(l => l.id === lesson.id)!;
+      if (!raw) {
+        for (const text of [fallback.titleEn, fallback.summary, ...fallback.drills.map(d => d.prompt)]) {
+          if (!text || VI_LETTERS.test(text.replace(/\$[^$]+\$/g, ""))) fail(key, "missing generated English translation: " + text);
+        }
+        lessons++;
+        continue;
+      }
       seen.add(key);
       lessons += 1;
       if (raw.ex.length !== lesson.examples.length) { fail(key, `có ${raw.ex.length} ví dụ, bản gốc có ${lesson.examples.length}`); continue; }
       if (raw.dr.length !== lesson.drills.length) { fail(key, `có ${raw.dr.length} bài luyện, bản gốc có ${lesson.drills.length}`); continue; }
-      const en = lessonInEnglish(book.grade, lesson)!;
+      const en = lessonInEnglish(book.grade, fallback)!;
       pair(`${key} tóm tắt`, lesson.summary, en.summary);
       pair(`${key} vì sao`, lesson.whyTrue, en.whyTrue);
       pair(`${key} lỗi`, lesson.pitfalls, en.pitfalls);

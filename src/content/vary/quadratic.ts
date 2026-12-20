@@ -30,6 +30,7 @@ export function quadraticVary(questions: readonly Question[]): Vary[] {
       { a: 1, h: 2, m: 3 }, { a: 1, h: 1, m: 5 }, { a: 1, h: 3, m: 1 }, { a: 2, h: 2, m: 1 },
       { a: 2, h: 3, m: 5 }, { a: 1, h: 4, m: 2 }, { a: 2, h: 1, m: 5 }, { a: 1, h: 2, m: 1 },
     ]), (params) => costStem(q("quad-cost"), params)),
+    ...["quad-axis", "quad-transform", "quad-factor", "quad-compare", "quad-ddelta", "quad-read", "quad-optim"].map((id) => fixedVary(q(id))),
   ];
 }
 

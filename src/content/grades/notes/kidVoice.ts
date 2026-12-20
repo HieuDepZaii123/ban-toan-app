@@ -5,6 +5,22 @@
 const R = String.raw;
 
 export const kidSummaries: Record<string, string> = {
+  "1/hoc-may-1": "Mỗi cây chọn một số. Đếm thẻ của mỗi số rồi xem bên nào nhiều hơn.",
+  "1/hoc-may-tiep-1": "Ghép từng phiếu xanh với một phiếu vàng. Bên còn phiếu là bên có nhiều phiếu hơn.",
+  "1/doi-the": "Đổi quà xong, con bớt số thẻ đã dùng để biết còn bao nhiêu.",
+  "1/gom-the": "Góp thẻ của hai bạn lại với nhau. Đếm tất cả để biết hai bạn có bao nhiêu thẻ.",
+  "2/hoc-may-2": "Chọn một mốc rồi chia các thẻ số sang hai bên. Đếm số thẻ ở mỗi bên.",
+  "2/hoc-may-tiep-2": "Máy nhìn một phần nhỏ của bức ảnh. Đếm số hàng rồi nhân với số ô của mỗi hàng.",
+  "2/tiet-kiem": "So sánh số tiền đã dành dụm với giá sách. Lấy giá sách trừ đi số tiền đã có.",
+  "2/gio-hang": "Tính tiền từng món rồi cộng lại để biết cần trả bao nhiêu.",
+  "3/so-lon-hon": "Con so sánh hàng chục trước. Nếu bằng nhau, con so sánh tiếp hàng đơn vị.",
+  "3/kien-tra-dang-nhap": "Đầu nhọn của dấu so sánh chỉ về số nhỏ hơn. Hai số bằng nhau thì viết dấu bằng.",
+  "3/hoc-may-3": "Từ chỗ con đứng, hãy đếm xem đi tới mỗi nhà hết bao nhiêu mét. Nhà nào ít bước hơn thì gần hơn.",
+  "3/hoc-may-tiep-3": "Các hình ở gần cùng bỏ phiếu. Đếm số phiếu của mỗi loại rồi so sánh.",
+  "3/buoc-dao-ham": "Thử lấy hai số đối nhau rồi bình phương từng số. Hai kết quả có bằng nhau không?",
+  "3/trung-vi-phat-so": "Tìm số trung bình của cả nhóm. Xem từng số cách số trung bình bao xa.",
+  "3/tien-thua": "Cộng giá của các món. Lấy số tiền đưa người bán trừ đi số tiền mua hàng.",
+  "3/chia-deu": "Chia đều tổng số tiền cho số bạn. Mỗi bạn góp đúng một phần.",
   // Lớp 1
   "1/dem-10": R`Đếm là chỉ vào từng đồ vật và đọc một số, mỗi vật đọc đúng một lần. Các số $1$, $2$, $3$ cho tới $10$ đi liền nhau. Số đứng sau luôn nhiều hơn số đứng trước đúng $1$, giống như thêm một viên bi vào túi.`,
   "1/so-0": R`Số $0$ dùng khi không có gì cả. Đĩa có $3$ quả táo, ăn hết cả $3$ quả thì trên đĩa còn $0$ quả. Thêm $0$ hay bớt $0$ thì số không thay đổi.`,

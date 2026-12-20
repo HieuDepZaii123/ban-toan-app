@@ -1,3 +1,4 @@
+import { ParentModePanel } from "./ParentModePanel.tsx";
 import { useEffect, useState } from "react";
 import { cards } from "../content/cards.ts";
 import { checkPin, clearParent, readParent, setPin, validPin, writeParent } from "../lib/parent.ts";
@@ -81,6 +82,7 @@ export function ParentPage() {
     >
       <p role="status" className="status no-print">{note}</p>
 
+      <ParentModePanel />
       <section className="tool-card data-card no-print" aria-labelledby="parent-how">
         <h2 id="parent-how">{t(lang, "Bắt đầu trong năm bước", "Five steps to start")}</h2>
         <ol>

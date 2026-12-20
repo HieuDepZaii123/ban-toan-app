@@ -23,7 +23,7 @@ if (!(await ready())) {
   }
 }
 const fails: string[] = [];
-const browser = await chromium.launch();
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
 
 for (const [topic, spec] of Object.entries(allLabSpecs)) {
   const context = await browser.newContext();
@@ -66,8 +66,14 @@ for (const [topic, spec] of Object.entries(allLabSpecs)) {
     await fresh.keyboard.press("ArrowRight");
     // Thanh trượt đang ở mút phải thì ArrowRight không đổi gì: đi ngược lại.
     if ((await slider.inputValue()) === before) await fresh.keyboard.press("ArrowLeft");
-    const undo = fresh.getByRole("button", { name: /Hoàn tác|Undo/ }).first();
-    if (await undo.isDisabled()) fails.push(`${topic}: nút Hoàn tác còn bị khóa ngay sau khi kéo thanh trượt`);
+    const undo = fresh.locator(".lab-tools").getByRole("button", { name: /^(Hoàn tác|Undo)$/ });
+    if ((await slider.inputValue()) === before) fails.push(`${topic}: thanh trượt không thay đổi`);
+    if (await undo.isDisabled()) {
+      fails.push(`${topic}: nút Hoàn tác còn bị khóa ngay sau khi kéo thanh trượt`);
+    } else {
+      await undo.click();
+      if ((await slider.inputValue()) !== before) fails.push(`${topic}: Hoàn tác không khôi phục giá trị ban đầu`);
+    }
   }
   await context.close();
 }

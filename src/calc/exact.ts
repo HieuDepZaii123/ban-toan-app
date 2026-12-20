@@ -1,5 +1,5 @@
 /** Dạng gọn nhận dạng gần đúng từ kết quả số: phân số, căn, bội của π. Dùng cho phím đổi S⇔D. */
-import { gcd } from "./evaluate.ts";
+import { gcd } from "./advanced.ts";
 
 export type Fraction = { n: number; d: number };
 
