@@ -1,3 +1,4 @@
+import { chapterPractice } from "./chapterPractice.ts";
 import { EXPLAIN } from "./explain.ts";
 import type { GradeBook, GradeDrill, GradeLesson, GradeWidget } from "./types.ts";
 
@@ -25,6 +26,35 @@ function numberOf(text: string): number | null {
   return null;
 }
 
+function pitfall(lesson: GradeLesson): string {
+  const blob = `${lesson.title} ${lesson.summary}`.toLowerCase();
+  if (blob.includes("giới hạn") || blob.includes("tiệm cận")) {
+    return "Rút gọn trước khi thế số. Nếu hai phía khác nhau thì dừng.";
+  }
+  if (blob.includes("đạo hàm") || blob.includes("cực trị") || blob.includes("khảo sát")) {
+    return "Đạo hàm đúng số mũ, rồi xét dấu hai bên điểm đạo hàm bằng không.";
+  }
+  if (blob.includes("xác suất") || blob.includes("biến cố")) {
+    return "Liệt kê lại không gian mẫu trước khi cộng hai xác suất.";
+  }
+  if (blob.includes("phân số") || blob.includes("một phần")) {
+    return "Đưa về cùng một cách chia, rồi mới cộng hoặc so sánh.";
+  }
+  if (blob.includes("trừ")) {
+    return "Trừ từng hàng. Hàng không đủ thì mượn, rồi kiểm bằng phép cộng.";
+  }
+  if (blob.includes("cộng") || blob.includes("nhân") || blob.includes("chia")) {
+    return "Tính từng hàng, rồi kiểm lại bằng phép ngược.";
+  }
+  return "Giữ đủ điều kiện của bài, rồi kiểm bằng phép tính ngược.";
+}
+
+function whyTrue(lesson: GradeLesson): string {
+  const reason = lesson.examples[0]?.steps.map((step) => step.why).sort((a, b) => b.length - a.length)[0]
+    ?? "Quy tắc trong tóm tắt khớp dữ kiện của bài.";
+  return reason.startsWith("$") ? `Vì ${reason}` : reason;
+}
+
 function assumed(chapterTitle: string, lesson: GradeLesson): string | undefined {
   const blob = `${chapterTitle} ${lesson.title} ${lesson.summary}`.toLowerCase();
   if (/thống kê|xác suất|tần số|biểu đồ|trung bình|mẫu/.test(blob)) return "Số liệu giả định.";
@@ -32,11 +62,8 @@ function assumed(chapterTitle: string, lesson: GradeLesson): string | undefined 
 }
 
 /** How a number may appear in Vietnamese answer text: 15, -2, 0,25, 1/4. */
-function spellings(value: number, expect: string, includeExpectedForm: boolean = true): string[] {
-  const out = new Set<string>();
-  if (includeExpectedForm) {
-    out.add(expect.replace(/^Rational\((-?\d+),(-?\d+)\)$/, "$1/$2"));
-  }
+function spellings(value: number, expect: string): string[] {
+  const out = new Set<string>([expect.replace(/^Rational\((-?\d+),(-?\d+)\)$/, "$1/$2")]);
   if (Number.isFinite(value)) {
     out.add(String(value));
     out.add(String(Math.round(value * 1000) / 1000).replace(".", ","));
@@ -58,11 +85,7 @@ function numberAsk(drill: GradeDrill): number | null {
   if (value === null) return null;
   if (YES_NO.test(drill.prompt) || SEVERAL.test(drill.answer)) return null;
   const answer = drill.answer.replace(/\\,|\s/g, "");
-  // For "reduce fraction" exercises (prompt contains "Rút gọn" or "reduce"),
-  // don't include the expected fraction form as an allowed spelling,
-  // so students must enter the simplified form.
-  const isReduceExercise = drill.prompt.toLowerCase().includes("rút gọn") || drill.prompt.toLowerCase().includes("reduce");
-  const said = spellings(value, expect, !isReduceExercise).some((text) => {
+  const said = spellings(value, expect).some((text) => {
     const at = answer.indexOf(text);
     if (at < 0) return false;
     const before = answer[at - 1] ?? "";
@@ -77,8 +100,9 @@ export function deepen(book: GradeBook): GradeBook {
     ...book,
     chapters: book.chapters.map((chapter) => ({
       ...chapter,
-      lessons: chapter.lessons.map((lesson) => {
-        const drills = lesson.drills.map((drill, index, all) => {
+      lessons: chapter.lessons.map((lesson, position) => {
+        const extra = position === 0 ? chapterPractice(book.grade, chapter.id) : [];
+        const drills = [...lesson.drills, ...extra].map((drill, index, all) => {
           const starred = index === all.length - 1 && (drill.stars ?? 0) < 2 ? { ...drill, stars: 2 } : drill;
           if (starred.ask) return starred;
           const value = numberAsk(starred);
@@ -87,8 +111,8 @@ export function deepen(book: GradeBook): GradeBook {
         });
         return {
           ...lesson,
-          whyTrue: lesson.whyTrue ?? EXPLAIN[lesson.id]?.why,
-          pitfalls: lesson.pitfalls ?? EXPLAIN[lesson.id]?.pit,
+          whyTrue: lesson.whyTrue ?? EXPLAIN[lesson.id]?.why ?? whyTrue(lesson),
+          pitfalls: lesson.pitfalls ?? EXPLAIN[lesson.id]?.pit ?? pitfall(lesson),
           dataNote: assumed(chapter.title, lesson),
           widget: lesson.widget ?? WIDGET[lesson.id],
           drills,

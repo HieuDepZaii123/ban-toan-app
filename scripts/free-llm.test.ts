@@ -12,7 +12,7 @@ import { renderCatalog } from "./sync-free-llm.ts";
 
 const data = JSON.parse(readFileSync(new URL("../vendor/awesome-free-llm-apis/data.json", import.meta.url), "utf8"));
 assert.equal(
-  readFileSync(new URL("../server/chat/freeCatalog.ts", import.meta.url), "utf8"),
+  readFileSync(new URL("../server/chat/freeCatalog.ts", import.meta.url), "utf8").replace(/\r\n/g, "\n"),
   renderCatalog(data),
   "freeCatalog.ts is stale: run npm run free-llm:sync",
 );

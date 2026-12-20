@@ -1498,7 +1498,7 @@ pub(super) static LOP11: Node = Object(&[
                             ("why", Text("Có hoàn lại và độc lập nên nhân hai xác suất. Không liệt kê lại toàn bộ không gian mẫu.")),
                         ]),
                         Object(&[
-                            ("prompt", Text("Nếu $P(A)=\\frac{1}{4}$ và $A$ độc lập với một biến cố có xác suất $\\frac{1}{2}$, xác suất để cả hai cùng xảy ra bằng bao nhiêu?")),
+                            ("prompt", Text("Nếu $P(A)=\\frac{1}{4}$ và $A$ độc lập với chính một biến cố xác suất $\\frac{1}{2}$, tích bằng bao nhiêu?")),
                             ("answer", Text("Tích bằng $\\frac{1}{8}$.")),
                             ("checks", List(&[Object(&[("expr", Text("Rational(1,4)*Rational(1,2)")), ("expect", Text("Rational(1,8)"))])])),
                             ("why", Text("Quy tắc nhân của hai biến cố độc lập là tích hai xác suất.")),

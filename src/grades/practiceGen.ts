@@ -1,9 +1,10 @@
 /**
- * Thêm 100 câu luyện cho mỗi lớp 1–12, sinh từ mẫu với hạt giống cố định.
+ * Sinh câu luyện cho lớp 1–12 từ mẫu với hạt giống cố định.
  * Cùng mã nguồn thì luôn ra cùng câu, cùng id, cùng thứ tự lựa chọn.
  * Đáp số tính bằng TypeScript; `check` là biểu thức sympy tính lại độc lập.
  */
 import type { GradeQuestion } from "./practiceBank.ts";
+import { originalPracticeId } from "./practiceId.ts";
 
 const PER_TEMPLATE = 10;
 
@@ -221,27 +222,16 @@ const grade1: Template[] = [
     return made(`Tính $${10 * a}+${10 * b}$.`, nums(s, [a + b, s + 10, s - 10], m, 0),
       [`$${10 * a}$ là $${a}$ chục, $${10 * b}$ là $${b}$ chục.`, `$${a}$ chục cộng $${b}$ chục được $${a + b}$ chục.`, `$${a + b}$ chục là $${s}$.`], `${10 * a}+${10 * b}`, String(s));
   } },
+  // Thêm mẫu ở cuối để giữ nguyên seed và thứ tự nhận câu của các mẫu cũ.
   { key: "tong3", make: (r) => {
     const a = r.int(1, 5), b = r.int(1, 5), c = r.int(1, 5), s = a + b + c;
     return made(`Tính $${a}+${b}+${c}$.`, nums(s, [s - 1, s + 1, s + 5], m, 0),
-      [`Cộng hai số đầu: $${a}+${b}=${a + b}$.`, `Cộng ba số: $${a}+${b}+${c}=${s}$.`, `Kiểm tra: $${a}+${c}=${a + c}$, cộng với $${b}$ vẫn ra $${s}$.`], `${a}+${b}+${c}`, String(s));
+      [`Cộng hai số đầu: $${a}+${b}=${a + b}$.`, `Cộng thêm số thứ ba: $${a + b}+${c}=${s}$.`, `Thử lại theo thứ tự khác: $${a}+${c}=${a + c}$, rồi $${a + c}+${b}=${s}$.`], `${a}+${b}+${c}`, String(s));
   } },
   { key: "tien", make: (r) => {
-    const a = r.int(10, 99), b = r.int(1, 9), s = a + b;
-    const wrong = [s - b, s + 1, s - 1];
-    return made(`Tính tiền: $${a}$ + $${b}$.`, nums(s, wrong, m, 0),
-      [`Tổng là $${s}$.`, `Kiểm tra: $${s} - ${b} = ${a}$`, `Hoán vị: $${a} + ${b} = ${s}$`], `${a}+${b}`, String(s));
-  } },
-  { key: "thoi", make: (r) => {
-    const start = r.int(6, 9), hours = r.int(1, 12 - start), end = start + hours;
-    return {
-      ...made(`Lan lên xe lúc $${start}$ giờ sáng. Sau $${hours}$ giờ, xe đến nơi. Khi đó là mấy giờ?`,
-        nums(end, [start, end - 1, end + 1], m, 1),
-        ["Bắt đầu đếm từ giờ lên xe.", `Đếm thêm $${hours}$ giờ.`, `Xe đến nơi lúc $${start}+${hours}=${end}$ giờ.`],
-        `${start}+${hours}`, String(end)),
-      en: { prompt: `Lan gets on a bus at $${start}$ in the morning. The trip takes $${hours}$ hour${hours === 1 ? "" : "s"}. What time does she arrive?`,
-        steps: ["Start at the departure time.", `Count forward by $${hours}$ hour${hours === 1 ? "" : "s"}.`, `Adding the travel time gives $${start}+${hours}=${end}$, so the bus arrives at $${end}$ o'clock.`] },
-    };
+    const a = r.int(10, 90), b = r.int(1, 9), s = a + b;
+    return made(`Có $${a}$ nghìn đồng, được thêm $${b}$ nghìn đồng. Hỏi có tất cả bao nhiêu tiền?`, nums(s, [a, s + 1, s - 1], unit("nghìn đồng"), 0),
+      [`Được thêm tiền nên dùng phép cộng: $${a}+${b}=${s}$.`, `Vậy có tất cả $${s}$ nghìn đồng.`, `Thử lại: $${s}-${b}=${a}$, đúng bằng số tiền ban đầu.`], `${a}+${b}`, String(s));
   } },
 ];
 
@@ -261,12 +251,6 @@ const grade2: Template[] = [
     return made(`Tính $${a}-${b}$.`, nums(d, [naive, d + 10, d - 1], m, 0),
       [`Đơn vị $${u1}$ không trừ được $${u2}$, mượn $1$ chục: $${10 + u1}-${u2}=${10 + u1 - u2}$.`, `Chục: $${t1}-1-${t2}=${t1 - 1 - t2}$.`, `Hiệu là $${d}$. Thử lại: $${d}+${b}=${a}$.`], `${a}-${b}`, String(d));
   } },
-  { key: "trunho2", make: (r) => {
-    const a = r.int(100, 999), b = r.int(10, a - 1), d = a - b;
-    const naive = a - 1;
-    return made(`Tính $${a}-${b}$.`, nums(d, [naive, d + 1, d - 1], m, 0),
-      ["Đặt tính sao cho các chữ số cùng hàng thẳng cột.", `Trừ lần lượt từ phải sang trái được $${d}$.`, `Kiểm tra: $${d}+${b}=${a}$.`], `${a}-${b}`, String(d));
-  } },
   { key: "bang", make: (r) => {
     const k = r.pick([2, 5]), n = r.int(2, 10), p = k * n;
     return made(`Tính $${k}\\times ${n}$.`, nums(p, [k + n, p + k, p - k], m, 0),
@@ -276,13 +260,6 @@ const grade2: Template[] = [
     const k = r.pick([2, 5]), q = r.int(2, 10), a = k * q;
     return made(`Tính $${a}\\div ${k}$.`, nums(q, [a - k, q + 1, q - 1], m, 1),
       [`Tìm số nhân với $${k}$ được $${a}$.`, `Bảng nhân $${k}$: $${k}\\times ${q}=${a}$.`, `Vậy $${a}\\div ${k}=${q}$.`], `${a}/${k}`, String(q));
-  } },
-  { key: "phan", make: (r) => {
-    const bags = r.int(2, 5), each = r.int(2, 9), total = bags * each;
-    return made(`Chia đều $${total}$ quả cam vào $${bags}$ túi. Một túi có bao nhiêu quả cam?`,
-      nums(each, [total, bags, each + 1], m, 1),
-      ["Các túi có số cam như nhau.", `Lấy $${total}$ chia cho $${bags}$ được $${each}$.`, `Kiểm tra: $${bags}\\times ${each}=${total}$.`],
-      `${total}/${bags}`, String(each));
   } },
   { key: "nhom", make: (r) => {
     const [box, thing] = r.pick([["hộp", "cái bút"], ["đĩa", "quả cam"], ["bó", "bông hoa"], ["túi", "viên bi"], ["hàng", "bạn"]] as const);
@@ -317,17 +294,18 @@ const grade2: Template[] = [
     return made(`Số thích hợp điền vào ô trống: $\\square+${a}=${b}$.`, nums(v, [a + b, v + 10, v - 1], m, 0),
       [`Số cần tìm cộng với $${a}$ được $${b}$.`, `Lấy tổng trừ đi số đã biết: $${b}-${a}=${v}$.`, `Thử lại: $${v}+${a}=${b}$.`], `${b}-${a}`, String(v));
   } },
-  { key: "tien-le", make: (r) => {
-    const paid = r.pick([20, 50, 100]), notebook = r.int(5, 12), pen = r.int(2, 7);
-    const cost = notebook + pen, change = paid - cost;
-    return {
-      ...made(`Mai mua vở giá $${notebook}$ nghìn đồng và bút giá $${pen}$ nghìn đồng. Mai đưa $${paid}$ nghìn đồng. Mai nhận lại bao nhiêu nghìn đồng?`,
-        nums(change, [paid - notebook, paid - pen, cost], m, 0),
-        [`Hai món có giá $${notebook}+${pen}=${cost}$ nghìn đồng.`, "Lấy số tiền đưa trừ đi tổng giá.", `Mai nhận lại $${paid}-${cost}=${change}$ nghìn đồng.`],
-        `${paid}-(${notebook}+${pen})`, String(change)),
-      en: { prompt: `Mai buys a notebook for $${notebook}$ thousand dong and a pen for $${pen}$ thousand dong. She pays with $${paid}$ thousand dong. How many thousand dong does she get back?`,
-        steps: [`Together the items cost $${notebook}+${pen}=${cost}$ thousand dong.`, "Subtract the cost from the amount paid.", `Mai gets back $${paid}-${cost}=${change}$ thousand dong.`] },
-    };
+  // Thêm mẫu ở cuối để giữ nguyên seed và thứ tự nhận câu của các mẫu cũ.
+  { key: "trunho2", make: (r) => {
+    const h = r.int(1, 9), t1 = r.int(2, 9), t2 = r.int(1, t1 - 1);
+    const u1 = r.int(0, 8), u2 = r.int(u1 + 1, 9);
+    const a = 100 * h + 10 * t1 + u1, b = 10 * t2 + u2, d = a - b;
+    return made(`Tính $${a}-${b}$.`, nums(d, [d + 10, d - 10, d + 1], m, 0),
+      [`Hàng đơn vị không đủ trừ nên mượn một chục: $${u1 + 10}-${u2}=${u1 + 10 - u2}$.`, `Hàng chục: $${t1}-1-${t2}=${t1 - 1 - t2}$. Hàng trăm vẫn là $${h}$.`, `Hiệu là $${d}$. Thử lại: $${d}+${b}=${a}$.`], `${a}-${b}`, String(d));
+  } },
+  { key: "phan", make: (r) => {
+    const k = r.pick([2, 5]), q = r.int(2, 10), total = k * q;
+    return made(`Có $${total}$ viên bi. Một phần ${word[k]} số viên bi là bao nhiêu viên?`, nums(q, [total, q + 1, q - 1], unit("viên bi"), 1),
+      [`Chia $${total}$ viên bi thành $${k}$ phần bằng nhau.`, `Mỗi phần có $${total}\\div ${k}=${q}$ viên bi.`, `Thử lại: $${q}\\times ${k}=${total}$.`], `${total}/${k}`, String(q));
   } },
 ];
 
@@ -344,18 +322,6 @@ const grade3: Template[] = [
     const d = r.int(2, 9), q = r.int(11, 199), a = d * q;
     return made(`Tính $${a}\\div ${d}$.`, nums(q, [q + 1, q - 1, q + 10], m, 1),
       [`Tìm số nhân với $${d}$ được $${a}$.`, `Thử $${d}\\times ${q}=${a}$, đúng.`, `Thương là $${q}$.`], `${a}/${d}`, String(q));
-  } },
-  { key: "chia3", make: (r) => {
-    const d = r.pick([2, 3, 4, 5, 6, 7, 8, 9]), q = r.int(13, 99), a = d * q;
-    return made(`Tính $${a}\\div ${d}$.`, nums(q, [q + 1, q - 1, q + d], m, 1),
-      [`Tìm số nhân với $${d}$ được $${a}$.`, `Thử $${d}\\times ${q}=${a}$, đúng.`, `Thương là $${q}$.`], `${a}/${d}`, String(q));
-  } },
-  { key: "do", make: (r) => {
-    const a = r.int(1, 50), b = r.int(1, 50), c = r.int(1, 50), s = Math.max(a, b, c) - Math.min(a, b, c);
-    return made(`Ba sợi dây dài $${a}$ cm, $${b}$ cm và $${c}$ cm. Dây dài nhất hơn dây ngắn nhất bao nhiêu cm?`,
-      nums(s, [s + 1, s - 1, s + 5], unit("cm"), 0),
-      [`Dây dài nhất dài $${Math.max(a,b,c)}$ cm.`, `Dây ngắn nhất dài $${Math.min(a,b,c)}$ cm.`, `Hiệu là $${Math.max(a,b,c)}-${Math.min(a,b,c)}=${s}$ cm.`],
-      `Max(${a},${b},${c})-Min(${a},${b},${c})`, String(s));
   } },
   { key: "du", make: (r) => {
     const d = r.int(3, 9), q = r.int(3, 20), rem = r.int(1, d - 1), a = d * q + rem;
@@ -398,17 +364,16 @@ const grade3: Template[] = [
     return made(`Tính $${a}+${b}\\times ${c}$.`, nums(v, [(a + b) * c, a * b + c, v + 1], m, 0),
       ["Nhân chia trước, cộng trừ sau.", `$${b}\\times ${c}=${b * c}$.`, `$${a}+${b * c}=${v}$. Làm từ trái sang phải thì ra $${(a + b) * c}$, sai.`], `${a}+${b}*${c}`, String(v));
   } },
-  { key: "lat-san", make: (r) => {
-    const length = r.int(5, 12), width = r.int(2, length - 1);
-    const area = length * width, laid = r.int(1, area - 1), remaining = area - laid;
-    return {
-      ...made(`Sân hình chữ nhật dài $${length}$ m, rộng $${width}$ m. Mỗi viên gạch phủ kín 1 m². Đã lát $${laid}$ viên. Cần thêm bao nhiêu viên để lát kín sân?`,
-        nums(remaining, [area, laid, area + laid], m, 1),
-        [`Diện tích sân là $${length}\\times ${width}=${area}$ m².`, `Mỗi viên phủ 1 m² nên cả sân cần $${area}$ viên.`, `Cần thêm $${area}-${laid}=${remaining}$ viên.`],
-        `${length}*${width}-${laid}`, String(remaining)),
-      en: { prompt: `A rectangular patio is $${length}$ m long and $${width}$ m wide. Each tile covers exactly 1 m². The builder has laid $${laid}$ tiles. How many more tiles will cover the patio?`,
-        steps: [`The patio covers $${length}\\times ${width}=${area}$ m².`, `One tile covers 1 m², so the whole patio needs $${area}$ tiles.`, `The builder needs $${area}-${laid}=${remaining}$ more tiles.`] },
-    };
+  // Thêm mẫu ở cuối để giữ nguyên seed và thứ tự nhận câu của các mẫu cũ.
+  { key: "chia3", make: (r) => {
+    const d = r.int(2, 9), q = r.int(Math.ceil(100 / d), 99), a = d * q;
+    return made(`Tính $${a}\\div ${d}$.`, nums(q, [q + 1, q - 1, q + d], m, 1),
+      [`Tìm số nhân với $${d}$ được $${a}$.`, `Thử $${d}\\times ${q}=${a}$, đúng.`, `Thương là $${q}$.`], `${a}/${d}`, String(q));
+  } },
+  { key: "do", make: (r) => {
+    const a = r.int(1, 50), b = r.int(1, 50), c = r.int(1, 50), s = Math.max(a, b, c);
+    return made(`Ba đoạn thẳng dài $${a}$ cm, $${b}$ cm và $${c}$ cm. Độ dài lớn nhất là bao nhiêu?`, nums(s, [a, b, c, s + 1, s - 1], unit("cm"), 1),
+      [`Cả ba độ dài đều tính bằng cm nên so sánh trực tiếp $${a}$, $${b}$ và $${c}$.`, `Số lớn nhất trong ba số là $${s}$.`, `Vậy độ dài lớn nhất là $${s}$ cm.`], `Max(${a},${b},${c})`, String(s));
   } },
 ];
 
@@ -1252,12 +1217,12 @@ function build(grade: number, taken: Set<string>): GradeQuestion[] {
 }
 
 /** Câu sinh cho các lớp `grades`; bỏ qua đề trùng với câu viết tay `existing` cùng lớp.
- * Lớp 1–9 có 10 mẫu (100 câu), lớp 10–12 có 15 mẫu (150 câu). */
+ * Lớp 1–3 có 12 mẫu, lớp 4–9 có 10 mẫu, lớp 10–12 có 15 mẫu. */
 export function generatePractice(existing: readonly GradeQuestion[], grades: readonly number[]): GradeQuestion[] {
   return grades.flatMap((grade) => build(grade, new Set(existing.filter((item) => item.grade === grade).map((item) => item.prompt))));
 }
 
-/** Mẫu sinh ra câu `id`, ví dụ `l10-dinh-3` → `dinh`. */
+/** Cả `l10-dinh-3` và `quick-l10-dinh-3` đều thuộc mẫu `dinh`. */
 export function templateKeyOf(id: string): string {
-  return /^(?:quick-)?l\d+-(.+)-\d+$/.exec(id)?.[1] ?? "";
+  return /^l\d+-(.+)-\d+$/.exec(originalPracticeId(id))?.[1] ?? "";
 }

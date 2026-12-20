@@ -36,5 +36,8 @@ export const distributionsKnowledge: TopicKnowledge = {
         { kind: "cong-thuc", title: "Sai số chuẩn của trung bình mẫu", text: "Trung bình của N giá trị độc lập có độ lệch chuẩn bằng √Var(X)/√N, nên tăng lượt lặp làm trung bình mẫu ổn định hơn." }
       ]
     }
-  ]
+  ],
+  canNho: ["Nhị thức đếm số lần thành công trong số phép thử cố định.", "Với phân phối liên tục, xác suất trên một khoảng là diện tích dưới đường mật độ."],
+  lienQuan: [{id:"probability-advanced",vi:"Kỳ vọng và phương sai mô tả vị trí và độ phân tán."}],
+  checks: [{expr:"12*(1/2)*(1-1/2)",expect:"3"}]
 };

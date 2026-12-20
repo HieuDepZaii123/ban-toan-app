@@ -203,7 +203,12 @@ export const lop04: GradeBook = {
                   "expect": "Rational(2,5)"
                 }
               ],
-              "why": "Chia tử và mẫu cho ước chung $2$. Giá trị phân số không đổi."
+              "why": "Chia tử và mẫu cho ước chung $2$. Giá trị phân số không đổi.",
+              "ask": {
+                "kind": "reducedFraction",
+                "numerator": 2,
+                "denominator": 5
+              }
             },
             {
               "prompt": "Hai phân số $\\frac{3}{5}$ và $\\frac{6}{10}$ có bằng nhau không?",

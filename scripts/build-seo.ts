@@ -101,7 +101,8 @@ function pageHtml(page: SeoPage, template: string): string {
     `<script type="application/ld+json">${JSON.stringify(item).replace(/</g, "\\u003c")}</script>`,
   ).join("\n    ") ?? "";
   if (page.interactive) {
-    return template.replace(/<!-- SEO_HEAD_START -->[\s\S]*?<!-- SEO_HEAD_END -->/, `${head}\n    ${structuredData}`);
+    const fallback = `<div id="root"><main id="content" class="lesson-preview">${page.body}</main></div>`;
+    return template.replace(/<div id="root">[\s\S]*?<\/div>/, () => fallback).replace(/<!-- SEO_HEAD_START -->[\s\S]*?<!-- SEO_HEAD_END -->/, `${head}\n    ${structuredData}`);
   }
   const body = `<main id="content" class="seo-content">${page.body}</main>`;
   return template
@@ -507,7 +508,7 @@ addPage({
   path: englishRoot,
   title: "Bàn Toán — Math grades 1–12, topics and step-by-step solutions",
   description: "Learn mathematics by understanding it. Lessons for grades 1–12 with worked examples, interactive figures, practice and step-by-step solutions.",
-  body: `<article><h1>Learn math with Bàn Toán</h1>${enParagraph("Bàn Toán is a living desk for mathematics from grade 1 to grade 12: read a lesson, move the figures, practise, and read step-by-step solutions on the same page.")}<h2>Mathematics by grade</h2>${linkList(GRADES.map((grade) => ({ href: `${englishGradeIndex}/${grade}`, label: `Grade ${grade}` })))}<h2>Upper-secondary topics</h2>${linkList(topics.filter((topic) => topic.status === "ready").map((topic) => ({ href: `/en/t/${topic.id}`, label: topic.titleEn })))}<h2>Solving methods</h2><p><a href="${englishMethods}">Solving methods in English</a></p>${storyPreview("en")}</article>`,
+  body: `<article><h1>Learn math with Bàn Toán</h1>${enParagraph("Bàn Toán is a living desk for mathematics from grade 1 to grade 12: read a lesson, move the figures, practise, and read step-by-step solutions on the same page.")}<h2>Mathematics by grade</h2>${linkList(GRADES.map((grade) => ({ href: `${englishGradeIndex}/${grade}`, label: `Grade ${grade}` })))}<h2>Upper-secondary topics</h2>${linkList(topics.filter((topic) => topic.status === "ready").map((topic) => ({ href: `/en/t/${topic.id}`, label: topic.titleEn })))}<h2>Applications</h2><p><a href="/en/khoa-hoc">Applied mathematics in science</a></p><h2>Solving methods</h2><p><a href="${englishMethods}">Solving methods in English</a></p>${storyPreview("en")}</article>`,
   structuredData: [{
     "@context": "https://schema.org",
     "@type": "EducationalOrganization",
@@ -554,6 +555,7 @@ for (const grade of GRADES) {
       title,
       description: `${lesson.summary} ${lesson.whyTrue ?? ""}`,
       body: details,
+      interactive: true,
       structuredData: [learningResource(title, path, lesson.summary, "Lesson", "en"), breadcrumbData(path, lesson.title)],
     });
   }
@@ -570,6 +572,7 @@ for (const topic of topics) {
   ).join("");
   addPage({
     path,
+    interactive: true,
     title: `${topic.titleEn} — Mathematics topic · Bàn Toán`,
     description: topic.blurbEn,
     body: `<article>${breadcrumb(path, topic.titleEn, true)}<h1>${escapeHtml(topic.titleEn)}</h1>${enParagraph(topic.blurbEn)}<section><h2>Overview</h2><h3>What it is</h3>${enParagraph(enPack.tongQuat.la)}<h3>What it is for</h3>${enParagraph(enPack.tongQuat.dungDe)}<h3>Where it connects</h3>${enParagraph(enPack.tongQuat.lienHe)}</section>${enPack.canBiet.length ? `<section><h2>Prerequisites</h2>${enList(enPack.canBiet)}</section>` : ""}${sections}<section><h2>Remember</h2>${enList(enPack.canNho, true)}</section>${enPack.lienQuan.length ? `<section><h2>Related topics</h2><ul>${enPack.lienQuan.map((item) => { const related = topics.find((candidate) => candidate.id === item.id); return `<li><a href="/en/t/${item.id}">${escapeHtml(related?.titleEn ?? item.id)}</a>: ${englishMath(item.vi)}</li>`; }).join("")}</ul></section>` : ""}<p><a href="${englishGradeIndex}">Mathematics by grade</a></p></article>`,
@@ -592,7 +595,7 @@ for (const page of pages) {
     // Keep the interactive About page on direct visits, including its language switch.
     if (english && page.path !== englishAbout && !page.interactive) {
       const head = staticPolicy + renderSeoHead({ ...page, siteUrl });
-      html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${head}<style>body{max-width:48rem;margin:auto;padding:1.2rem;font:1.1rem/1.65 system-ui;color:#172e35}math{font-size:1.1em}li{margin:.4em 0}summary{cursor:pointer}a{color:#075d74}</style></head><body><nav><a href="${vi}" lang="vi">Tiếng Việt</a></nav><main>${page.body}</main></body></html>`;
+      html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${head}<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png"><style>body{max-width:48rem;margin:auto;padding:1.2rem;font:1.1rem/1.65 system-ui;color:#172e35}math{font-size:1.1em}li{margin:.4em 0}summary{cursor:pointer}a{color:#075d74}</style></head><body><nav><a href="${vi}" lang="vi">Tiếng Việt</a></nav><main>${page.body}</main></body></html>`;
     }
     if (english) {
       html = html.replace('<html lang="vi">', '<html lang="en">')
@@ -623,7 +626,7 @@ const urlXml = (page: SeoPage): string => {
   const loc = escapeHtml(new URL(page.path, siteUrl).href);
   const path = routePath(page.path);
   const isHome = path === "/";
-  const isTopicOrLesson = path.startsWith("/t/") || path.startsWith("/kien-thuc/") || path.startsWith("/phuong-phap/") || path.startsWith("/tai-lieu/") || path.startsWith("/luyen-lop/");
+  const isTopicOrLesson = path.startsWith("/khoa-hoc/") || path.startsWith("/t/") || path.startsWith("/kien-thuc/") || path.startsWith("/phuong-phap/") || path.startsWith("/tai-lieu/") || path.startsWith("/luyen-lop/");
   const priority = isHome ? "1.0" : isTopicOrLesson ? "0.8" : "0.6";
   const changefreq = isHome || isTopicOrLesson ? "weekly" : "monthly";
   return `  <url><loc>${loc}</loc><changefreq>${changefreq}</changefreq><priority>${priority}</priority></url>`;

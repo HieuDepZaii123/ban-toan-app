@@ -209,6 +209,11 @@ pub(super) static LOP09: Node = Object(&[
                             ("answer", Text("Cho giá trị lớn nhất, và giá trị đó bằng $0$.")),
                             ("checks", List(&[Object(&[("expr", Text("(-3)*0**2")), ("expect", Text("0"))])])),
                             ("why", Text("Hệ số âm làm parabol quay bề lõm xuống. Đỉnh là điểm cao nhất.")),
+                            ("ask", Object(&[
+                                ("kind", Text("choice")),
+                                ("options", List(&[Text("Giá trị lớn nhất."), Text("Giá trị nhỏ nhất.")])),
+                                ("correct", Int(0)),
+                            ])),
                         ]),
                     ])),
                     ("titleEn", Text("Symmetry of the graph of $y=ax^2$")),

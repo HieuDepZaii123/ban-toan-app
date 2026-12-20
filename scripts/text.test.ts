@@ -26,6 +26,7 @@ function textProblems(text: string): string[] {
       const code = char.codePointAt(0) ?? 0;
       return code < 32 || code === 127;
     });
+    if (/(^|[^\\])(?:\\\\)*%/.test(math)) out.push("unescaped percent sign inside $…$");
     if (hasControl) out.push("control character inside $…$ (lost backslash?)");
   }
   if (text.includes("$$")) out.push('doubled "$$"');

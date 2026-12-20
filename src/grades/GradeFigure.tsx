@@ -1,6 +1,6 @@
 import type { FigureKind } from "../content/grades/types.ts";
 
-const LABEL: Record<FigureKind, string> = {
+const LABEL: Record<FigureKind, string> & Record<string, string> = {
   count: "Năm chấm tròn xếp thành một nhóm",
   segment: "Một đoạn thẳng có hai đầu mút",
   angle: "Một góc tạo bởi hai tia",
@@ -50,7 +50,7 @@ const LABEL: Record<FigureKind, string> = {
   "statistics": "Thống kê",
 };
 
-const LABEL_EN: Record<FigureKind, string> = {
+const LABEL_EN: Record<FigureKind, string> & Record<string, string> = {
   count: "Five dots grouped together",
   segment: "A line segment with two endpoints",
   angle: "An angle formed by two rays",

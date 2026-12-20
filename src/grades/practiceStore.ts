@@ -1,6 +1,7 @@
 import { resolveDrillIndex } from "../lib/drillPlace.ts";
+import { quickId } from "./practiceId.ts";
 
-/** Tiến độ luyện lớp 1–9, tách khỏi đề THPT `ban-toan-shared-drill`. */
+/** Tiến độ luyện lớp 1–12, tách khỏi đề THPT `ban-toan-shared-drill`. */
 export const GRADE_PRACTICE_KEY = "ban-toan-lop-practice-v1";
 
 export type GradePracticeBag = {
@@ -16,9 +17,6 @@ export function gradePickKey(grade: number, id: string): string {
   return `${grade}:${id}`;
 }
 
-function quickId(id: string): string {
-  return /^l(?:10|11|12)-.+-\d+$/.test(id) ? `quick-${id}` : id;
-}
 
 export function parseGradeBag(raw: string | null): GradePracticeBag {
   if (!raw) return emptyGradeBag();

@@ -435,7 +435,7 @@
 "Hai lần rút có hoàn lại được xem là độc lập, xác suất mỗi lần được bi đỏ là $\\frac{3}{5}$. Xác suất cả hai lần đều đỏ bằng bao nhiêu?": "Two draws with replacement are considered independent; the probability of drawing a red ball each time is $\\frac{3}{5}$. What is the probability that both draws are red?",
 "Xác suất bằng $\\frac{9}{25}$.": "The probability equals $\\frac{9}{25}$.",
 "Có hoàn lại và độc lập nên nhân hai xác suất. Không liệt kê lại toàn bộ không gian mẫu.": "Since there is replacement and independence, multiply the two probabilities. Do not list the entire sample space again.",
-"Nếu $P(A)=\\frac{1}{4}$ và $A$ độc lập với một biến cố có xác suất $\\frac{1}{2}$, xác suất để cả hai cùng xảy ra bằng bao nhiêu?": "If $P(A)=\\frac{1}{4}$ and $A$ is independent of another event with probability $\\frac{1}{2}$, what is the probability that both occur?",
+"Nếu $P(A)=\\frac{1}{4}$ và $A$ độc lập với chính một biến cố xác suất $\\frac{1}{2}$, tích bằng bao nhiêu?": "If $P(A)=\\frac{1}{4}$ and $A$ are independent with respect to the same event having probability $\\frac{1}{2}$, what is the product?",
 "Tích bằng $\\frac{1}{8}$.": "The product equals $\\frac{1}{8}$.",
 "Quy tắc nhân của hai biến cố độc lập là tích hai xác suất.": "The multiplication rule for two independent events is the product of their probabilities.",
 "Xác suất giao $\\frac{1}{10}$ và $P(B)=\\frac{1}{5}$. Nếu độc lập thì $P(A)$ bằng bao nhiêu?": "The probability of the intersection of $\\frac{1}{10}$ and $P(B)=\\frac{1}{5}$. If they are independent, what is $P(A)$?",

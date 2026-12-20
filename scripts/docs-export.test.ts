@@ -3,6 +3,8 @@
  * Run with: tsx scripts/docs-export.test.ts
  */
 import assert from "node:assert/strict";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { getDocument, GlobalWorkerOptions } from "pdfjs-dist/legacy/build/pdf.mjs";
 
@@ -86,16 +88,14 @@ const opened = await PDFDocument.load(pdfCopy);
 assert.ok(opened.getPageCount() >= 2, `pages ${opened.getPageCount()}`);
 assert.equal((await PDFDocument.load(emptyCopy)).getPageCount(), 1);
 
-const artifacts = process.env.DOCS_EXPORT_ARTIFACTS_DIR;
-if (artifacts) {
-  mkdirSync(artifacts, { recursive: true });
-  writeFileSync(`${artifacts}/soan-vi-du.txt`, txt);
-  writeFileSync(`${artifacts}/soan-vi-du.docx`, docx);
-  writeFileSync(`${artifacts}/soan-vi-du.pdf`, pdfCopy);
-  writeFileSync(`${artifacts}/soan-trong.txt`, docToTxt(""));
-  writeFileSync(`${artifacts}/soan-trong.docx`, docToDocx(""));
-  writeFileSync(`${artifacts}/soan-trong.pdf`, emptyCopy);
-}
+const artifacts = process.env.TEST_ARTIFACT_DIR ?? process.env.DOCS_EXPORT_ARTIFACTS_DIR ?? join(tmpdir(), "ban-toan-docs-artifacts");
+mkdirSync(artifacts, { recursive: true });
+writeFileSync(`${artifacts}/soan-vi-du.txt`, txt);
+writeFileSync(`${artifacts}/soan-vi-du.docx`, docx);
+writeFileSync(`${artifacts}/soan-vi-du.pdf`, pdfCopy);
+writeFileSync(`${artifacts}/soan-trong.txt`, docToTxt(""));
+writeFileSync(`${artifacts}/soan-trong.docx`, docToDocx(""));
+writeFileSync(`${artifacts}/soan-trong.pdf`, emptyCopy);
 
 const task = getDocument({ data: new Uint8Array(pdfCopy) });
 const parsed = await task.promise;

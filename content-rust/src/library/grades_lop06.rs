@@ -62,7 +62,7 @@ pub(super) static LOP06: Node = Object(&[
                 Object(&[
                     ("id", Text("luy-thua")),
                     ("title", Text("Lũy thừa với số mũ tự nhiên")),
-                    ("summary", Text("Với số mũ nguyên dương, $a^n$ là tích của $n$ thừa số bằng $a$. Đặc biệt, $a^1=a$. Số mũ cho biết có bao nhiêu thừa số $a$ trong tích.")),
+                    ("summary", Text("Với số mũ nguyên dương, $a^n$ là tích của $n$ thừa số bằng $a$. Riêng $a^1=a$. Số mũ cho biết số lần nhân, không phải số đem nhân thêm vào $a$.")),
                     ("examples", List(&[
                         Object(&[
                             ("prompt", Text("Tính $2^5$.")),
@@ -115,14 +115,14 @@ pub(super) static LOP06: Node = Object(&[
                 Object(&[
                     ("id", Text("ucln")),
                     ("title", Text("Ước chung lớn nhất và bội chung nhỏ nhất")),
-                    ("summary", Text("Ước chung lớn nhất của hai số nguyên dương là số nguyên dương lớn nhất mà cả hai số cùng chia hết cho nó. Bội chung nhỏ nhất là số nguyên dương nhỏ nhất chia hết cho cả hai số.")),
+                    ("summary", Text("Ước chung lớn nhất của hai số nguyên dương là số nguyên dương lớn nhất chia hết cả hai. Bội chung nhỏ nhất là số nguyên dương nhỏ nhất mà cả hai cùng chia hết.")),
                     ("examples", List(&[
                         Object(&[
                             ("prompt", Text("Tìm ước chung lớn nhất và bội chung nhỏ nhất của $12$ và $18$.")),
                             ("steps", List(&[
                                 Object(&[
                                     ("claim", Text("Ước chung lớn nhất bằng $6$.")),
-                                    ("why", Text("Số $6$ là ước của cả $12$ và $18$. Không có ước chung nào lớn hơn.")),
+                                    ("why", Text("Số $6$ chia hết $12$ và $18$, và không có ước chung nào lớn hơn.")),
                                 ]),
                                 Object(&[
                                     ("claim", Text("Bội chung nhỏ nhất bằng $36$.")),
@@ -141,7 +141,7 @@ pub(super) static LOP06: Node = Object(&[
                             ("prompt", Text("Tìm ước chung lớn nhất của $8$ và $12$.")),
                             ("answer", Text("Ước chung lớn nhất bằng $4$.")),
                             ("checks", List(&[Object(&[("expr", Text("gcd(8,12)")), ("expect", Text("4"))])])),
-                            ("why", Text("Số $4$ là ước của cả $8$ và $12$. Không có ước chung dương nào lớn hơn.")),
+                            ("why", Text("Số $4$ chia hết cả $8$ và $12$, và không có ước chung dương nào lớn hơn.")),
                         ]),
                         Object(&[
                             ("prompt", Text("Tìm bội chung nhỏ nhất của $4$ và $6$.")),
@@ -258,7 +258,7 @@ pub(super) static LOP06: Node = Object(&[
                             ("prompt", Text("Tính $(-6)\\cdot 2$.")),
                             ("answer", Text("Tích bằng $-12$.")),
                             ("checks", List(&[Object(&[("expr", Text("(-6)*2")), ("expect", Text("-12"))])])),
-                            ("why", Text("Hai thừa số trái dấu nên tích âm. Giá trị tuyệt đối của tích bằng $6\\cdot 2$, vì vậy tích bằng −12.")),
+                            ("why", Text("Hai thừa số khác dấu, nên tích âm và bằng $6\\cdot 2$.")),
                         ]),
                         Object(&[
                             ("prompt", Text("Tính $(-8)-(-3)$.")),
@@ -356,7 +356,7 @@ pub(super) static LOP06: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Nhiệt độ thật là 6 °C, dự báo là 8 °C. Phần dư bằng bao nhiêu độ C?")),
                             ("answer", Text("Kết quả là -2 °C.")),
-                            ("why", Text("Trừ một số là cộng với số đối của nó. Ta tính được 6-(8) = -2.")),
+                            ("why", Text("Trừ số âm tương đương cộng số đối của nó. Ta tính được 6-(8) = -2.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("6-(8)")),
@@ -375,7 +375,7 @@ pub(super) static LOP06: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Nhiệt độ thật là -3 °C, dự báo là 4 °C. Phần dư bằng bao nhiêu độ C?")),
                             ("answer", Text("Kết quả là -7 °C.")),
-                            ("why", Text("Trừ một số là cộng với số đối của nó. Ta tính được -3-(4) = -7.")),
+                            ("why", Text("Trừ số âm tương đương cộng số đối của nó. Ta tính được -3-(4) = -7.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("-3-(4)")),
@@ -539,7 +539,7 @@ pub(super) static LOP06: Node = Object(&[
                             ("prompt", Text("Tính $\\left(-\\frac{3}{4}\\right)\\cdot\\frac{2}{3}$.")),
                             ("answer", Text("Tích bằng $-\\frac{1}{2}$.")),
                             ("checks", List(&[Object(&[("expr", Text("Rational(-3,4)*Rational(2,3)")), ("expect", Text("Rational(-1,2)"))])])),
-                            ("why", Text("Một phân số âm nhân với một phân số dương cho tích âm. Rút gọn được âm một phần hai.")),
+                            ("why", Text("Một phân số âm nhân một phân số dương cho tích âm. Rút gọn còn một nửa.")),
                         ]),
                         Object(&[
                             ("prompt", Text("Số đối của $-\\frac{5}{6}$ bằng bao nhiêu?")),
@@ -622,7 +622,7 @@ pub(super) static LOP06: Node = Object(&[
                             ("steps", List(&[
                                 Object(&[
                                     ("claim", Text("Đổi $-1{,}5=-\\frac{3}{2}$ và $2{,}5=\\frac{5}{2}$.")),
-                                    ("why", Text("Trong ví dụ này, cả hai số đều viết được dưới dạng phân số mẫu $2$ bằng cách rút gọn phân số mẫu $10$ cho 5.")),
+                                    ("why", Text("Một chữ số thập phân là phân số mẫu $2$ hoặc mẫu $10$ sau khi rút gọn.")),
                                 ]),
                                 Object(&[
                                     ("claim", Text("Tổng bằng $\\frac{2}{2}=1$.")),
@@ -848,7 +848,7 @@ pub(super) static LOP06: Node = Object(&[
                             ("why", Text("Hai góc kề bù có tổng số đo $180^\\circ$. Góc còn lại bằng $180^\\circ$ trừ góc đã biết.")),
                         ]),
                         Object(&[
-                            ("prompt", Text("Chia góc $90^\\circ$ thành hai góc, trong đó một góc bằng $40^\\circ$. Góc còn lại bằng bao nhiêu độ?")),
+                            ("prompt", Text("Một góc $90^\\circ$ được chia thành hai góc $40^\\circ$ và một góc còn lại. Góc còn lại bằng bao nhiêu độ?")),
                             ("answer", Text("Góc còn lại bằng $50^\\circ$.")),
                             ("checks", List(&[Object(&[("expr", Text("90-40")), ("expect", Text("50"))])])),
                             ("why", Text("Tổng hai góc thành phần bằng số đo góc ban đầu. Trừ góc $40^\\circ$ khỏi góc vuông.")),
@@ -878,7 +878,7 @@ pub(super) static LOP06: Node = Object(&[
                             ("steps", List(&[
                                 Object(&[
                                     ("claim", Text("Chu vi bằng $4\\cdot 5=20$.")),
-                                    ("why", Text("Hình vuông có bốn cạnh bằng nhau. Chu vi là tổng độ dài bốn cạnh.")),
+                                    ("why", Text("Hình đều nên bốn cạnh cùng độ dài. Chu vi là tổng bốn cạnh.")),
                                 ]),
                                 Object(&[
                                     ("claim", Text("Hình vuông có $4$ trục đối xứng.")),
@@ -1077,7 +1077,7 @@ pub(super) static LOP06: Node = Object(&[
                     ("summary", Text("Số liệu giả định. Biểu đồ cột dùng độ cao để biểu diễn số lần. Cột cao nhất là giá trị gặp nhiều nhất. Tổng độ cao các cột bằng cỡ mẫu khi mỗi đơn vị là một lần.")),
                     ("examples", List(&[
                         Object(&[
-                            ("prompt", Text("Số liệu giả định. Ba cột có tần số lần lượt là $2$, $6$ và $4$. Cột nào biểu diễn giá trị xuất hiện nhiều nhất? Cỡ mẫu bằng bao nhiêu?")),
+                            ("prompt", Text("Số liệu giả định. Ba cột cao $2$, $6$ và $4$. Giá trị nào gặp nhiều nhất, và cỡ mẫu bằng bao nhiêu?")),
                             ("steps", List(&[
                                 Object(&[("claim", Text("Cột cao nhất là cột $6$.")), ("why", Text("So sánh ba độ cao. Số $6$ lớn hơn $2$ và $4$."))]),
                                 Object(&[("claim", Text("Cỡ mẫu bằng $2+6+4=12$.")), ("why", Text("Cộng các lần được biểu diễn. Không bỏ một cột."))]),

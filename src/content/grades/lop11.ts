@@ -1991,7 +1991,7 @@ export const lop11: GradeBook = {
               "why": "Có hoàn lại và độc lập nên nhân hai xác suất. Không liệt kê lại toàn bộ không gian mẫu."
             },
             {
-              "prompt": "Nếu $P(A)=\\frac{1}{4}$ và $A$ độc lập với một biến cố có xác suất $\\frac{1}{2}$, xác suất để cả hai cùng xảy ra bằng bao nhiêu?",
+              "prompt": "Nếu $P(A)=\\frac{1}{4}$ và $A$ độc lập với chính một biến cố xác suất $\\frac{1}{2}$, tích bằng bao nhiêu?",
               "answer": "Tích bằng $\\frac{1}{8}$.",
               "checks": [
                 {

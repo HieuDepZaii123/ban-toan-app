@@ -66,7 +66,7 @@ export function methodSolve(input:string,adapt=true){
  const {index,confidence}=method(s,adapt)
  const square=s.includes("bình phương")
  // prioritize "bình phương tích vô hướng" over plain "tích vô hướng" by checking the combined phrase first
- const target=s.includes("bình phương tích vô hướng")?3:s.includes("tích vô hướng")?3-square:s.includes("∫ từ")?0:s.includes("với các giá trị")?2:s.includes("quãng đường trong")?7:s.includes("p(a∣b)")?8:s.includes("qua a,b,c,d")?9:undefined
+ const target=s.includes("bình phương tích vô hướng")?3:s.includes("tích vô hướng")?3:s.includes("∫ từ")?0:s.includes("với các giá trị")?2:s.includes("quãng đường trong")?7:s.includes("p(a∣b)")?8:s.includes("qua a,b,c,d")?9:undefined
  if(target===undefined&&adapt&&confidence<.8)return
  const ans=(why:string,v:number|string)=>why+"\nĐáp số: "+v
  let m:RegExpExecArray|null
@@ -153,9 +153,9 @@ export function methodSolve(input:string,adapt=true){
      const [,a=0,n=0,c=0,d=0]=m.map(Number)
      if(!a||n<=a||!c||!d)return
      if(/xác suất đối|một trừ/.test(s)){
-      const probAdB = new R(a*d, a*d+(n-a)*c);
-      const probNotAdB = new R(1,1).div(probAdB).n > 0 ? new R(1,1).sub(probAdB) : new R(0);
-      return ans("Xác suất đối P(Aᶜ∣B) = 1 − P(A∣B).","Theo Bayes, P(A∣B) = " + fmt(probAdB) + ", nên P(Aᶜ∣B) = 1 − " + fmt(probAdB) + " = " + fmt(probNotAdB) + ". Lấy 1 trừ xác suất này.",fmt(probNotAdB))
+      const den=a*d+(n-a)*c
+      return ans("P(Aᶜ|B) = 1 − P(A|B).",fmt((n-a)*c,den))
+     }
      return ans("Theo xác suất toàn phần, P(B)="+fmt(a*d+(n-a)*c,n*c*d)+". Chia P(A∩B)="+fmt(a,n*c)+" cho P(B).",fmt(a*d,a*d+(n-a)*c))
    }
    break

@@ -145,6 +145,7 @@ pub(super) static LOP04: Node = Object(&[
                             ("answer", Text("Phân số tối giản là $\\frac{2}{5}$.")),
                             ("checks", List(&[Object(&[("expr", Text("Rational(4,10)")), ("expect", Text("Rational(2,5)"))])])),
                             ("why", Text("Chia tử và mẫu cho ước chung $2$. Giá trị phân số không đổi.")),
+                            ("ask", Object(&[("kind", Text("reducedFraction")), ("numerator", Int(2)), ("denominator", Int(5))])),
                         ]),
                         Object(&[
                             ("prompt", Text("Hai phân số $\\frac{3}{5}$ và $\\frac{6}{10}$ có bằng nhau không?")),

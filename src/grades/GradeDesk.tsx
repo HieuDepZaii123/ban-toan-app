@@ -1,3 +1,4 @@
+import { matchesGradeAnswer } from "./gradeAnswer.ts";
 import { Everyday } from "../content/i18n/Everyday.tsx";
 import { useReading } from "../content/i18n/useReading.ts";
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
@@ -359,7 +360,7 @@ function AskForm({ ask, index, correct, onCorrect, onNote }: { ask: GradeAsk; in
   const [text, setText] = useState("");
   const [choice, setChoice] = useState(-1);
   function check() {
-    const ok = ask.kind === "number" ? near(text, ask.value, ask.tolerance ?? 0.001) : choice === ask.correct;
+    const ok = ask.kind === "choice" ? choice === ask.correct : matchesGradeAnswer(text, ask);
     onNote(ok ? t(ui, "Đúng.", "Correct.") : t(ui, "Chưa đúng. Hãy xem gợi ý rồi thử lại.", "Not yet. Read a hint and try again."));
     if (ok) onCorrect();
   }
@@ -381,7 +382,7 @@ function AskForm({ ask, index, correct, onCorrect, onNote }: { ask: GradeAsk; in
     <form className="grade-ask" onSubmit={(event) => { event.preventDefault(); check(); }}>
       <label>
         {t(ui, `Nhập đáp số cho bài ${index + 1}`, `Enter the answer to exercise ${index + 1}`)}
-        <input inputMode="decimal" aria-label={t(ui, `Đáp số bài ${index + 1}`, `Answer to exercise ${index + 1}`)} value={text} onChange={(event) => setText(event.target.value)} />
+        <input inputMode={ask.kind === "reducedFraction" ? "text" : "decimal"} aria-label={t(ui, `Đáp số bài ${index + 1}`, `Answer to exercise ${index + 1}`)} value={text} onChange={(event) => setText(event.target.value)} />
       </label>
       <button type="submit" className="text-btn" disabled={correct}>{t(ui, "Kiểm tra", "Check")}</button>
     </form>
@@ -398,13 +399,7 @@ function plainMath(text: string): string {
   return text.replace(/\$([^$]*)\$/g, "$1").replace(/\\circ/g, "°").replace(/\^°/g, "°");
 }
 
-function near(raw: string, value: number, tolerance: number): boolean {
-  const text = raw.trim().replace(",", ".");
-  if (!text) return false; // blank/space → always wrong (only explicit "0" is correct)
-  const slash = text.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
-  const got = slash ? Number(slash[1]) / Number(slash[2]) : Number(text);
-  return Number.isFinite(got) && Math.abs(got - value) <= tolerance;
-}
+
 
 function parseGradePath(path: string): { grade?: number; lesson?: string } {
   if (path === "/kien-thuc") return {};

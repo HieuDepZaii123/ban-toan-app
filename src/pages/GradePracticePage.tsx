@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { dangOf, gradeDangs } from "../grades/dangTable.ts";
 import { questionsForGrade, type GradeQuestion } from "../grades/practiceBank.ts";
+import { originalPracticeId } from "../grades/practiceId.ts";
 import {
   GRADE_PRACTICE_KEY,
   answerGrade,
@@ -181,7 +182,7 @@ function GradeRun({ grade }: { grade: number }) {
 function QuestionCard({ question, picked, dang, onChoose, footer }: { question: GradeQuestion; picked: number | undefined; dang?: string; onChoose: (choice: number) => void; footer?: ReactNode }) {
   const lang = useLang();
   // Older saved exercises used the unprefixed ID to shuffle their answer choices.
-  const shuffleId = question.id.replace(/^quick-(l(?:10|11|12)-.+-\d+)$/, "$1");
+  const shuffleId = originalPracticeId(question.id);
   const text = lang === "en" && question.en ? question.en : question;
   return (
     <article className="tool-card">

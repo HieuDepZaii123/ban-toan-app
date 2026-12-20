@@ -21,7 +21,6 @@ export function LimitLab() {
   const calm = useCalm();
   const { values, patch, playing, stop, choose, togglePlayback } = useLessonState("limit", limitInit, limitRange);
   const hit = useRef<Hit | null>(null);
-  const dragging = useRef(false);
   const scene = values.scene ?? 0;
   const h = values.h ?? 1;
   const assigned = values.assigned ?? 5;
@@ -80,10 +79,9 @@ export function LimitLab() {
     if (!g) return;
     const p = point(event);
     if ((p.x - g.hx) ** 2 + (p.y - g.hy) ** 2 > 48 ** 2) return;
-    dragging.current = true;
-    event.currentTarget.setPointerCapture(event.pointerId);
     stop();
     apply(p.x, p.y);
+    return true;
   };
 
   const apply = (px: number, py: number) => {
@@ -110,7 +108,7 @@ export function LimitLab() {
           { id: 2, vi: "Nguội", en: "Cooling" },
         ]}
       />
-      <DragGraph draw={draw} label={live} dragging={dragging} onPointerDown={onDown}
+      <DragGraph draw={draw} label={live} onStart={onDown}
         onDrag={(event) => { const p = point(event);
           apply(p.x, p.y); }} />
       <Live text={live} />

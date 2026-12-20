@@ -64,7 +64,7 @@ export default defineConfig({
     VitePWA({
       registerType: "autoUpdate",
       injectRegister: null,
-      includeAssets: ["favicon.svg", "icon-192.png", "icon-512.png"],
+      includeAssets: ["favicon.svg", "icon-180.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png"],
       manifest: {
         name: "Bàn Toán",
         short_name: "Bàn Toán",
@@ -78,12 +78,12 @@ export default defineConfig({
         icons: [
           { src: "icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
           { src: "icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
-          { src: "icon-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+          { src: "icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
         ],
       },
       workbox: {
         globPatterns: ["**/*.{js,css,html,svg,png,webmanifest,woff2}"],
-        globIgnores: ["**/404.html", "**/elk-worker.min-*.js", "**/tesseract-core-*.js"],
+        globIgnores: ["**/404.html", "**/elk-worker.min-*.js"],
         // Use the actual dependency graph. A generated name such as es-*.js can be pdf-lib.
         manifestTransforms: [async (entries) => ({
           manifest: entries.filter(({ url }) => !onDemandFiles.has(url)),

@@ -1,16 +1,23 @@
-import type { ComponentProps, PointerEventHandler, RefObject } from "react";
+import { useRef, type ComponentProps, type PointerEvent, type PointerEventHandler } from "react";
 import { Graph } from "./Graph.tsx";
 
 /** Shared drag lifecycle; each lab retains its own hit testing and math. */
-export function DragGraph({ dragging, onPointerDown, onDrag, ...graph }: ComponentProps<typeof Graph> & {
-  dragging: RefObject<boolean>;
-  onPointerDown: PointerEventHandler<HTMLDivElement>;
+export function DragGraph({ onStart, onDrag, ...graph }: ComponentProps<typeof Graph> & {
+  onStart: (event: PointerEvent<HTMLDivElement>) => boolean | undefined;
   onDrag: PointerEventHandler<HTMLDivElement>;
 }) {
-  const stop = () => { const ref = dragging; ref.current = false; };
-  return <div className="graph-wrap" onPointerDown={onPointerDown}
-    onPointerMove={event => { if (dragging.current) onDrag(event); }}
-    onPointerUp={stop} onPointerCancel={stop}>
+  const pointer = useRef<number | null>(null);
+  const start: PointerEventHandler<HTMLDivElement> = (event) => {
+    if (pointer.current !== null || !onStart(event)) return;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    pointer.current = event.pointerId;
+  };
+  const stop: PointerEventHandler<HTMLDivElement> = (event) => {
+    if (event.pointerId === pointer.current) pointer.current = null;
+  };
+  return <div className="graph-wrap" onPointerDown={start}
+    onPointerMove={event => { if (pointer.current === event.pointerId) onDrag(event); }}
+    onPointerUp={stop} onPointerCancel={stop} onLostPointerCapture={stop}>
     <Graph {...graph} />
   </div>;
 }

@@ -291,7 +291,15 @@ export const lop09: GradeBook = {
                   "expect": "0"
                 }
               ],
-              "why": "Hệ số âm làm parabol quay bề lõm xuống. Đỉnh là điểm cao nhất."
+              "why": "Hệ số âm làm parabol quay bề lõm xuống. Đỉnh là điểm cao nhất.",
+              "ask": {
+                "kind": "choice",
+                "options": [
+                  "Giá trị lớn nhất.",
+                  "Giá trị nhỏ nhất."
+                ],
+                "correct": 0
+              }
             }
           ],
           "titleEn": "Symmetry of the graph of $y=ax^2$",

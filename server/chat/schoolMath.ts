@@ -1007,7 +1007,7 @@ export function schoolMath(raw: string): Reply | undefined {
     if (extNoInt) {
       const poly = polyParse(extNoInt[2]!.replace(/²/g, "^2"));
       if (poly && pDeg(poly) === 2) {
-        const [, b, a] = [poly[0]!, poly[1]!, poly[2]!];
+        const [b, a] = [poly[1]!, poly[2]!];
         const xv = b.neg().div(new R(2).mul(a));
         const val = pEval(poly, xv);
         if ((extNoInt[1] === "nhỏ nhất") === (a.sign() > 0)) return outR("Giá trị lớn nhất (hoặc nhỏ nhất) của hàm bậc hai đạt tại đỉnh x = −b/(2a).", "x = " + fmt(xv) + "; y = " + fmt(val) + ".", val);

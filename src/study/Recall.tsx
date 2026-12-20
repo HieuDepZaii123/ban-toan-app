@@ -3,7 +3,7 @@ import { A } from "../lib/route.tsx";
 import { MathText } from "../ui/MathText.tsx";
 import { useLang } from "../ui/useLang.ts";
 import "./recall.css";
-import { MixedPractice } from "./LearningMethods.tsx";
+
 
 type Page = { path: string; title: string; titleEn?: string };
 type Entry = Page & { due: number; note: string };
@@ -79,7 +79,7 @@ export function Recall({ path, title, titleEn, answer, trap, example, solution }
       <header><strong id="recall-heading"><MathText text={en && titleEn || title}/></strong>
         <button type="button" onClick={() => modal.current?.close()}>{en ? "Close" : "Đóng"}</button>
       </header>
-      <h3>{en ? "1. Active recall" : "1. Tự nhớ lại · Active Recall"}</h3>
+      <h3>{en ? "1. Recall from memory" : "1. Tự nhớ lại"}</h3>
       <p>{en ? "What is the main rule? When can you use it? Explain it to a friend in your own words." : "Quy tắc chính là gì? Khi nào dùng được? Hãy nói lại như đang giảng cho một người bạn."}</p>
       {example && solution ? <p><MathText text={example}/></p> :
         <p>{en ? "Make up a small example and justify your first step." : "Tự đặt một ví dụ đơn giản và giải thích vì sao em chọn bước đầu tiên."}</p>}
@@ -90,8 +90,7 @@ export function Recall({ path, title, titleEn, answer, trap, example, solution }
         {show ? (en ? "Hide and retry" : "Che lại và thử tiếp") : en ? "Check against the lesson" : "Đối chiếu với bài học"}
       </button>
       {show && <>
-        <h3>{en ? "2. Feynman technique" : "2. Giảng lại · Feynman Technique"}</h3>
-        <p>{en ? "Compare your explanation with the lesson. Find the first step you cannot explain, check it, then hide the answer and teach it again using a simple example." : "So sánh lời giảng của em với bài học. Tìm bước đầu tiên em chưa giải thích được, xem lại rồi che đáp án và giảng lại bằng một ví dụ đơn giản."}</p>
+        <h3>{en ? "2. Find the first difference" : "2. Tìm chỗ lệch đầu tiên"}</h3>
         <p><MathText text={answer}/></p>
         {example && solution && <p><b>{en ? "Example result · " : "Kết quả ví dụ · "}</b><MathText text={solution}/></p>}
         {trap && <p><b>{en ? "Watch out · " : "Dễ nhầm · "}</b><MathText text={trap}/></p>}
@@ -100,13 +99,8 @@ export function Recall({ path, title, titleEn, answer, trap, example, solution }
           <textarea rows={2} maxLength={400} value={note} onChange={e => setNote(e.target.value)}
             placeholder={en ? "I missed … Next time I will …" : "Mình đã quên … Lần sau mình sẽ …"}/>
         </label>
-        <h3>{en ? "3. Interleaving" : "3. Luyện xen kẽ · Interleaving"}</h3>
+        <h3>{en ? "3. Space out your practice" : "3. Ôn cách quãng"}</h3>
         <p>{en ? "Try a problem from another lesson, then return to this one. Which clue tells you which method to use?" : "Làm xen một bài khác rồi quay lại bài này. Dấu hiệu nào giúp em chọn đúng cách giải cho mỗi bài?"}</p>
-        <details>
-          <summary>{en ? "Try three geometry problems" : "Thử ba câu hình học"}</summary>
-          <MixedPractice />
-        </details>
-        <h3>{en ? "4. Spaced repetition" : "4. Ôn cách quãng · Spaced Repetition"}</h3>
         <p>{en ? "Choose a review date. Your note and schedule stay in this browser. Find the plan on the home page." : "Chọn ngày ôn theo mức tự tin. Ghi chú và lịch chỉ lưu trên trình duyệt này. Xem lịch ở trang chủ."}</p>
         <div className="recall-actions">
           <button type="button" onClick={() => schedule(1)}>{en ? "Forgot · Tomorrow" : "Chưa nhớ · Mai ôn"}</button>

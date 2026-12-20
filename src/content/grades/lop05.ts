@@ -21,11 +21,11 @@ export const lop05: GradeBook = {
               "steps": [
                 {
                   "claim": "Đổi $2{,}5=\\frac{5}{2}$ và $1{,}2=\\frac{6}{5}$.",
-                  "why": "Số có một chữ số sau dấu phẩy có thể viết thành phân số mẫu $10$. Các phân số ở đây đã được rút gọn."
+                  "why": "Một chữ số thập phân là mẫu $10$, và các phân số này đã rút gọn."
                 },
                 {
                   "claim": "Tích bằng $\\frac{5}{2}\\times\\frac{6}{5}=3$.",
-                  "why": "Khử hai thừa số $5$ ở tử và mẫu, rồi chia cả $2$ và $6$ cho 2. Kết quả là $3$."
+                  "why": "Rút gọn $5$ và $2$ với $6$. Kết quả là số nguyên $3$."
                 }
               ],
               "ket": "Tích bằng $3$.",
@@ -142,7 +142,7 @@ export const lop05: GradeBook = {
                   "expect": "Rational(4,100)"
                 }
               ],
-              "why": "Số sau khi làm tròn lớn hơn số ban đầu đúng 0,04 đơn vị."
+              "why": "Số đã làm tròn lên lớn hơn số ban đầu. Hiệu là bốn phần trăm."
             }
           ],
           "titleEn": "Rounding decimals",
@@ -751,7 +751,7 @@ export const lop05: GradeBook = {
                   "expect": "8"
                 }
               ],
-              "why": "Lập phương của $2$ là $8$. Để tính thể tích hình lập phương, lấy tích của ba thừa số đều bằng độ dài cạnh."
+              "why": "Lập phương của $2$ là $8$. Cạnh nhân ba lần với chính nó."
             },
             {
               "prompt": "Hình lập phương cạnh $5$ có diện tích một mặt bằng bao nhiêu?",
@@ -794,7 +794,7 @@ export const lop05: GradeBook = {
         {
           "id": "ti-so-5",
           "title": "Tỉ số",
-          "summary": "Tỉ số của $a$ và $b$, với $b\\neq 0$, viết là $a:b$. Hai tỉ số $a:b$ và $c:d$ bằng nhau khi và chỉ khi $a\\times d=b\\times c$, với điều kiện cả hai số chia đều khác không.",
+          "summary": "Tỉ số của $a$ và $b$, với $b\\neq 0$, viết $a:b$. Tỉ số $a:b$ bằng tỉ số $c:d$ khi $a\\times d=b\\times c$.",
           "examples": [
             {
               "prompt": "Tỉ số $2:3$ có bằng tỉ số $4:6$ không?",

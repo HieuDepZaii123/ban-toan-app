@@ -1,3 +1,4 @@
+import { uiText as t, useInterfaceLanguage } from "../ui/interfaceLanguage.ts";
 import { Everyday } from "../content/i18n/Everyday.tsx";
 import { useReading } from "../content/i18n/useReading.ts";
 import { useEffect, useMemo, useState } from "react";
@@ -7,7 +8,7 @@ import { useKnowledgeEn } from "../content/i18n/useEn.ts";
 import { hasKnowledge, loadKnowledge } from "../content/knowledge/index.ts";
 import type { KnowKind, TopicKnowledge } from "../content/knowledge/types.ts";
 import { A } from "../lib/route.tsx";
-import { uiText as t, useInterfaceLanguage } from "../ui/interfaceLanguage.ts";
+
 import { simulationHref, titleFor, topicSimulations } from "../simulations/catalog.ts";
 import type { CardId } from "../content/cards.ts";
 import { MathText } from "../ui/MathText.tsx";
@@ -75,11 +76,11 @@ export function KnowledgeRead({ topicId }: { topicId: string }) {
       {lang === "vi" ? <p className="lecture-note"><a href={`/en/t/${topicId}`} lang="en">English edition</a></p> : null}
       {["combo", "probability", "thong-ke", "probability-advanced"].includes(topicId) && (
         <div className="kn-related">
-          <A href="/so-cong-thuc?xstk=1">{t(ui, "Sổ tay Xác suất và thống kê · 70 mục", "Probability and statistics handbook (Vietnamese)")}</A>
+          <A href="/so-cong-thuc?xstk=1">{t(lang, "Sổ tay Xác suất và thống kê · 70 mục", "Probability and statistics handbook (Vietnamese)")}</A>
           {topicId === "thong-ke" && <>
-            <A href="/so-cong-thuc?xstk=14">{t(ui, "Vì sao chia cho n − 1?", "Why divide by n − 1? (Vietnamese)")}</A>
-            <A href="/so-cong-thuc?xstk=20">{t(ui, "ANOVA và bậc tự do", "ANOVA and degrees of freedom (Vietnamese)")}</A>
-            <A href="/so-cong-thuc?xstk=21">{t(ui, "Kiểm định F và các giả định", "F-test assumptions (Vietnamese)")}</A>
+            <A href="/so-cong-thuc?xstk=14">{t(lang, "Vì sao chia cho n − 1?", "Why divide by n − 1? (Vietnamese)")}</A>
+            <A href="/so-cong-thuc?xstk=20">{t(lang, "ANOVA và bậc tự do", "ANOVA and degrees of freedom (Vietnamese)")}</A>
+            <A href="/so-cong-thuc?xstk=21">{t(lang, "Kiểm định F và các giả định", "F-test assumptions (Vietnamese)")}</A>
           </>}
         </div>
       )}
@@ -101,7 +102,7 @@ export function KnowledgeRead({ topicId }: { topicId: string }) {
           <summary>{section.title}</summary>
           {sim && topicSimulations[sim][2] === index && (
             <A className="sim-link" href={simulationHref(sim)}>
-              {t(ui, "Mô phỏng", "Simulate")} · {titleFor(sim, lang)} <span aria-hidden="true">→</span>
+              {t(lang, "Mô phỏng", "Simulate")} · {titleFor(sim, lang)} <span aria-hidden="true">→</span>
             </A>
           )}
           {section.items.map((item, at) => (

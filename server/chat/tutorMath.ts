@@ -1,5 +1,5 @@
-﻿import { wordMath } from "./wordMath.ts";
-import { schoolMath, ratEval } from "./schoolMath.ts";
+import { wordMath } from "./wordMath.ts";
+import { schoolMath } from "./schoolMath.ts";
 import { appliedProblem } from "./applied.ts";
 import { studyCard } from "./studyCards.ts";
 import { checkedEquation, findEquation, verifiedNote } from "./facts.ts";
@@ -24,21 +24,12 @@ function simplified(n: bigint, d: bigint) {
   return d === a ? String(n / a) : `\\frac{${n / a}}{${d / a}}`;
 }
 
-// Only a complete numeric expression. Never interpret ranges, dates or arbitrary code.
+// Only a complete binary expression. Never interpret ranges, dates or arbitrary code.
 export function arithmetic(text: string, en: boolean) {
   const input = text.trim().replace(/^(?:tính|calculate|what is)\s*:?\s*/iu, "")
     .replace(/[?]$/, "").trim().replace(/^\$(.*)\$$/, "$1").replaceAll("−", "-");
   const match = /^([+-]?\d{1,15}(?:[.,/]\d{1,15})?)\s*([+*×·÷:-]|%\s*(?:của|of))\s*([+-]?\d{1,15}(?:[.,/]\d{1,15})?)$/iu.exec(input);
-  if (!match) {
-    if (input.length > 180 || !/^[0-9.()+*/ -]+$/.test(input) || !/[+*/-]/.test(input)
-        || /\d\s+\d|\d\s*\(|\)\s*\d|\.\s|\d\.\d*\.|\.\.|^\d{1,4}([-/])(?:0?[1-9]|1[0-2])\1\d{1,4}$/.test(input)) return null;
-    const normalized = input.replace(/(^|[ (*/+-])\.(?=\d)/g,(_,prefix:string)=>prefix+"0.");
-    const value = ratEval(normalized);
-    if (!value || !value.d) return null;
-    const answer = simplified(value.n,value.d);
-    const hint = en ? "Evaluate parentheses first, then multiplication and division before addition and subtraction." : "Tính trong ngoặc trước, rồi nhân chia trước cộng trừ.";
-    return {answer,hint,full:hint+"\n$"+input+"="+answer+"$.\n"+(en?"Answer":"Đáp số")+": $"+answer+"$.",note:"\nVerified numbers: "+answer};
-  }
+  if (!match) return null;
   const [a,b] = number(match[1]!);
   const [c,d] = number(match[3]!);
   const op = match[2]![0];
@@ -74,11 +65,12 @@ export function tutorMath(messages: Turn[], language: unknown, mode: TutorMode, 
   const previous = messages.at(-2);
   const prior = previous?.role === "assistant" ? previous.content : "";
   if (mode === "solve" || (mode === "hint" && (!activity || activity === "guide" || activity === "ask"))) {
-    const applied = appliedProblem(problem) ?? (arithmetic(problem, en) ? undefined : schoolMath(problem) ?? wordMath(problem));
+    // Let the exact equation handler supply verified roots and mode-specific hints.
+    const applied = checkedEquation(problem, en) || arithmetic(problem, en) ? undefined :
+      appliedProblem(problem) ?? schoolMath(problem) ?? wordMath(problem);
     if (applied) {
       const fallback = mode === "solve" ? applied.full : next ? applied.cue : applied.hint;
-      const verified = verifiedNote(problem);
-      return { note: "\nLocal word problem reference for this turn only. Respect the selected mode.\n" + fallback + (verified ? "\n" + verified : ""), fallback };
+      return { note: "\nLocal word problem reference for this turn only. Respect the selected mode.\n" + fallback, fallback };
     }
     const attempt = /^([+−-]?\d{1,13}(?:[.,]\d{1,6})?)\s*(km|m|cm|l|lít|ml|hộp|viên|đồng|vnd|usd|boxes|tiles)?$/iu;
     const guess = attempt.exec(last.trim());

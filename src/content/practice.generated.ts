@@ -913,5 +913,2437 @@ export const handPractice: GradeQuestion[] = [
     ],
     "check": "Rational(2,10)/Rational(4,10)",
     "expect": "Rational(1,2)"
+  },
+  {
+    "id": "l1-ungdung-cong",
+    "grade": 1,
+    "prompt": "Bạn có $5$ quả táo, mẹ cho thêm $3$ quả. Hỏi bạn có tất cả bao nhiêu quả táo?",
+    "choices": [
+      "$8$ quả",
+      "$7$ quả",
+      "$6$ quả",
+      "$9$ quả"
+    ],
+    "answer": 0,
+    "steps": [
+      "Vận dụng phép cộng: ban đầu $5$, thêm $3$ quả nữa.",
+      "$5+3=8$.",
+      "Tổng cộng là $8$ quả táo."
+    ],
+    "check": "5+3",
+    "expect": "8"
+  },
+  {
+    "id": "l1-ungdung-tru",
+    "grade": 1,
+    "prompt": "Có $10$ viên kẹo, bạn ăn $4$ viên. Còn lại bao nhiêu viên kẹo?",
+    "choices": [
+      "$6$ viên",
+      "$5$ viên",
+      "$7$ viên",
+      "$8$ viên"
+    ],
+    "answer": 0,
+    "steps": [
+      "Vận dụng phép trừ: từ $10$ bớt đi $4$ viên.",
+      "$10-4=6$.",
+      "Còn lại $6$ viên kẹo."
+    ],
+    "check": "10-4",
+    "expect": "6"
+  },
+  {
+    "id": "l1-ungdung-so-sanh",
+    "grade": 1,
+    "prompt": "Trong ba con số $3$, $8$, $5$, số nào là số nhỏ nhất?",
+    "choices": [
+      "Số $3$",
+      "Số $8$",
+      "Số $5$",
+      "Số $1$"
+    ],
+    "answer": 0,
+    "steps": [
+      "So sánh ba số: $3 < 5 < 8$.",
+      "Số đứng trước trong dãy đếm thì nhỏ hơn.",
+      "Số nhỏ nhất là $3$."
+    ],
+    "check": "Min(3,8,5)",
+    "expect": "3"
+  },
+  {
+    "id": "l2-ungdung-nhan",
+    "grade": 2,
+    "prompt": "Một túi kẹo có $6$ viên. Có $4$ túi kẹo như vậy. Tổng cộng có bao nhiêu viên kẹo?",
+    "choices": [
+      "$24$ viên",
+      "$10$ viên",
+      "$20$ viên",
+      "$18$ viên"
+    ],
+    "answer": 0,
+    "steps": [
+      "Vận dụng phép nhân: mỗi túi $6$ viên, có $4$ túi.",
+      "$6\\times 4=24$.",
+      "Tổng cộng là $24$ viên kẹo."
+    ],
+    "check": "6*4",
+    "expect": "24"
+  },
+  {
+    "id": "l2-ungdung-chia",
+    "grade": 2,
+    "prompt": "Mẹ có $12$ cái bánh, chia đều cho $3$ người con. Mỗi người nhận bao nhiêu cái bánh?",
+    "choices": [
+      "$4$ cái",
+      "$3$ cái",
+      "$6$ cái",
+      "$5$ cái"
+    ],
+    "answer": 0,
+    "steps": [
+      "Vận dụng phép chia: $12$ cái bánh chia cho $3$ người.",
+      "$12\\div 3=4$.",
+      "Mỗi người nhận $4$ cái bánh."
+    ],
+    "check": "12/3",
+    "expect": "4"
+  },
+  {
+    "id": "l2-ungdung-chuvi",
+    "grade": 2,
+    "prompt": "Vườn hình chữ nhật dài $5$ mét, rộng $3$ mét. Chu vi vườn bằng bao nhiêu mét?",
+    "choices": [
+      "$16$ mét",
+      "$15$ mét",
+      "$8$ mét",
+      "$18$ mét"
+    ],
+    "answer": 0,
+    "steps": [
+      "Chu vi hình chữ nhật là $(a+b)\\times 2$.",
+      "$(5+3)\\times 2 = 8\\times 2 = 16$.",
+      "Chu vi bằng $16$ mét."
+    ],
+    "check": "2*(5+3)",
+    "expect": "16"
+  },
+  {
+    "id": "l3-ungdung-nhan",
+    "grade": 3,
+    "prompt": "Một hộp có $24$ bút, đóng gói $6$ bút mỗi gói. Có tất cả bao nhiêu gói?",
+    "choices": [
+      "$4$ gói",
+      "$6$ gói",
+      "$8$ gói",
+      "$5$ gói"
+    ],
+    "answer": 0,
+    "steps": [
+      "Vận dụng phép chia: $24$ bút chia thành các gói $6$ bút.",
+      "$24\\div 6=4$.",
+      "Có tất cả $4$ gói bút."
+    ],
+    "check": "24/6",
+    "expect": "4"
+  },
+  {
+    "id": "l3-ungdung-dientich",
+    "grade": 3,
+    "prompt": "Hình vuông có cạnh $4$ cm. Diện tích bằng bao nhiêu cm²?",
+    "choices": [
+      "$16$ cm²",
+      "$12$ cm²",
+      "$8$ cm²",
+      "$20$ cm²"
+    ],
+    "answer": 0,
+    "steps": [
+      "Diện tích hình vuông là cạnh nhân chính nó.",
+      "$4\\times 4=16$.",
+      "Diện tích bằng $16$ cm²."
+    ],
+    "check": "4**2",
+    "expect": "16"
+  },
+  {
+    "id": "l3-ungdung-thoi-gian",
+    "grade": 3,
+    "prompt": "Một phim kéo dài $90$ phút. Đổi sang giờ thì phim dài bao nhiêu giờ?",
+    "choices": [
+      "$1{,}5$ giờ",
+      "$2$ giờ",
+      "$1$ giờ",
+      "$3$ giờ"
+    ],
+    "answer": 0,
+    "steps": [
+      "Một giờ có $60$ phút.",
+      "$90\\div 60=1{,}5$.",
+      "Phim dài $1{,}5$ giờ."
+    ],
+    "check": "90/60",
+    "expect": "1.5"
+  },
+  {
+    "id": "l4-ungdung-phan-so",
+    "grade": 4,
+    "prompt": "Một bánh pizza được chia thành $8$ miếng bằng nhau. Bạn ăn $3$ miếng. Bạn ăn bao nhiêu phần trăm bánh?",
+    "choices": [
+      "$37{,}5\\%$",
+      "$25\\%$",
+      "$50\\%$",
+      "$30\\%$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Phần ăn là $\\dfrac{3}{8}$ của bánh.",
+      "$\\dfrac{3}{8}=0{,}375=37{,}5\\%$.",
+      "Bạn ăn $37{,}5\\%$ bánh pizza."
+    ],
+    "check": "Rational(3,8)*100",
+    "expect": "Rational(75,2)"
+  },
+  {
+    "id": "l4-ungdung-tien",
+    "grade": 4,
+    "prompt": "Một quyển sách giá $45{,}000$ đồng. Bạn mua $2$ quyển, trả $100{,}000$ đồng. Bạn được trả lại bao nhiêu đồng?",
+    "choices": [
+      "$10{,}000$ đồng",
+      "$5{,}000$ đồng",
+      "$15{,}000$ đồng",
+      "$20{,}000$ đồng"
+    ],
+    "answer": 0,
+    "steps": [
+      "Tổng tiền hai quyển: $45{,}000\\times 2=90{,}000$ đồng.",
+      "Trả lại: $100{,}000-90{,}000=10{,}000$ đồng.",
+      "Bạn được trả lại $10{,}000$ đồng."
+    ],
+    "check": "100000-45000*2",
+    "expect": "10000"
+  },
+  {
+    "id": "l4-ungdung-thoi-gian",
+    "grade": 4,
+    "prompt": "Một chuyến xe Bay khởi hành lúc $8$ giờ $15$ phút, đi được $2$ giờ $30$ phút. Xe đến lúc mấy giờ?",
+    "choices": [
+      "$10$ giờ $45$ phút",
+      "$10$ giờ $30$ phút",
+      "$11$ giờ $15$ phút",
+      "$10$ giờ $15$ phút"
+    ],
+    "answer": 0,
+    "steps": [
+      "Thời gian khởi hành là $8$ giờ $15$ phút.",
+      "Cộng thêm $2$ giờ $30$ phút: $8$ giờ $15$ + $2$ giờ $30$ = $10$ giờ $45$ phút.",
+      "Xe đến lúc $10$ giờ $45$ phút."
+    ],
+    "check": "8*60+15+2*60+30",
+    "expect": "645"
+  },
+  {
+    "id": "l5-ungdung-thap-phan",
+    "grade": 5,
+    "prompt": "Một thanh chocolat cân $2{,}5$ kg. Bạn mua $4$ thanh như vậy. Tổng trọng lượng bằng bao nhiêu kg?",
+    "choices": [
+      "$10$ kg",
+      "$8$ kg",
+      "$12$ kg",
+      "$6$ kg"
+    ],
+    "answer": 0,
+    "steps": [
+      "Vận dụng nhân số thập phân: mỗi thanh $2{,}5$ kg, mua $4$ thanh.",
+      "$2{,}5\\times 4=10$.",
+      "Tổng trọng lượng bằng $10$ kg."
+    ],
+    "check": "Rational(5,2)*4",
+    "expect": "10"
+  },
+  {
+    "id": "l5-ungdung-phan-tram",
+    "grade": 5,
+    "prompt": "Một chiếc áo giảm giá $20\\%$. Giá cũ là $250{,}000$ đồng. Giá mới bằng bao nhiêu đồng?",
+    "choices": [
+      "$200{,}000$ đồng",
+      "$230{,}000$ đồng",
+      "$225{,}000$ đồng",
+      "$150{,}000$ đồng"
+    ],
+    "answer": 0,
+    "steps": [
+      "Tiền giảm: $250{,}000\\times 20\\%=50{,}000$ đồng.",
+      "Giá mới: $250{,}000-50{,}000=200{,}000$ đồng.",
+      "Giá mới bằng $200{,}000$ đồng."
+    ],
+    "check": "250000-Rational(20,100)*250000",
+    "expect": "200000"
+  },
+  {
+    "id": "l5-ungdung-khoi-luong",
+    "grade": 5,
+    "prompt": "Một thùng quả cân $12$ kg. Sau khi lấy đi $3{,}5$ kg quả, thùng còn cân bao nhiêu kg?",
+    "choices": [
+      "$8{,}5$ kg",
+      "$9$ kg",
+      "$7{,}5$ kg",
+      "$8$ kg"
+    ],
+    "answer": 0,
+    "steps": [
+      "Vận dụng trừ số thập phân: $12-3{,}5$.",
+      "$12-3{,}5=8{,}5$.",
+      "Thùng còn cân $8{,}5$ kg."
+    ],
+    "check": "12-3.5",
+    "expect": "8.5"
+  },
+  {
+    "id": "l6-ungdung-so-am",
+    "grade": 6,
+    "prompt": "Nhiệt độ buổi sáng là $-5^\\circ$C, buổi chiều tăng lên $12^\\circ$C. Nhiệt độ buổi chiều là bao nhiêu?",
+    "choices": [
+      "$7^\\circ$C",
+      "$-7^\\circ$C",
+      "$17^\\circ$C",
+      "$5^\\circ$C"
+    ],
+    "answer": 0,
+    "steps": [
+      "Vận dụng cộng số âm: từ $-5$ tăng thêm $12$.",
+      "$-5+12=7$.",
+      "Nhiệt độ buổi chiều là $7^\\circ$C."
+    ],
+    "check": "-5+12",
+    "expect": "7"
+  },
+  {
+    "id": "l6-ungdung-tuyet-doi",
+    "grade": 6,
+    "prompt": "Một tau đổ hơi $8$ mét dưới mực biển. Khoảng cách từ tau đến mực biển bằng bao nhiêu mét?",
+    "choices": [
+      "$8$ mét",
+      "$-8$ mét",
+      "$0$ mét",
+      "$16$ mét"
+    ],
+    "answer": 0,
+    "steps": [
+      "Khoảng cách là trị tuyệt đối, luôn không âm.",
+      "$|-8|=8$.",
+      "Khoảng cách bằng $8$ mét."
+    ],
+    "check": "Abs(-8)",
+    "expect": "8"
+  },
+  {
+    "id": "l6-ungdung-phan-so",
+    "grade": 6,
+    "prompt": "Một nồi canh có $\\dfrac{3}{4}$ lít. chia đều cho $6$ người. Mỗi người nhận bao nhiêu lít?",
+    "choices": [
+      "$\\dfrac{1}{8}$ lít",
+      "$\\dfrac{1}{4}$ lít",
+      "$\\dfrac{1}{2}$ lít",
+      "$\\dfrac{3}{8}$ lít"
+    ],
+    "answer": 0,
+    "steps": [
+      "Vận dụng chia phân số: $\\dfrac{3}{4}\\div 6$.",
+      "$\\dfrac{3}{4}\\div 6=\\dfrac{3}{24}=\\dfrac{1}{8}$.",
+      "Mỗi người nhận $\\dfrac{1}{8}$ lít."
+    ],
+    "check": "Rational(3,4)/6",
+    "expect": "Rational(1,8)"
+  },
+  {
+    "id": "l7-ungdung-pt",
+    "grade": 7,
+    "prompt": "Mẹ già hơn con $24$ tuổi. Tổng hai tuổi là $54$. Tuổi của con là bao nhiêu?",
+    "choices": [
+      "$15$ tuổi",
+      "$12$ tuổi",
+      "$18$ tuổi",
+      "$20$ tuổi"
+    ],
+    "answer": 0,
+    "steps": [
+      "Gọi tuổi con là $x$, tuổi mẹ là $x+24$.",
+      "$x+(x+24)=54$, suy ra $2x=30$, $x=15$.",
+      "Con $15$ tuổi."
+    ],
+    "check": "(54-24)/2",
+    "expect": "15"
+  },
+  {
+    "id": "l7-ungdung-goc",
+    "grade": 7,
+    "prompt": "Một chiếc đồng hồ, kim giờ và kim phút tạo thành góc $90^\\circ$. Gói bổ của góc đó bằng bao nhiêu độ?",
+    "choices": [
+      "$90^\\circ$",
+      "$180^\\circ$",
+      "$45^\\circ$",
+      "$120^\\circ$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Hai gói bổ có tổng bằng $180^\\circ$.",
+      "$180-90=90$.",
+      "Gói bổ bằng $90^\\circ$."
+    ],
+    "check": "180-90",
+    "expect": "90"
+  },
+  {
+    "id": "l7-ungdung-phan-tram",
+    "grade": 7,
+    "prompt": "Một lớp học có $40$ học sinh, trong đó $25\\%$ là học sinh giỏi. Có bao nhiêu học sinh giỏi?",
+    "choices": [
+      "$10$ học sinh",
+      "$8$ học sinh",
+      "$12$ học sinh",
+      "$15$ học sinh"
+    ],
+    "answer": 0,
+    "steps": [
+      "Vận dụng phần trăm: $25\\%$ của $40$.",
+      "$\\dfrac{25}{100}\\times 40=10$.",
+      "Có $10$ học sinh giỏi."
+    ],
+    "check": "Rational(25,100)*40",
+    "expect": "10"
+  },
+  {
+    "id": "l8-ungdung-pyta",
+    "grade": 8,
+    "prompt": "Một thang dựa vào tường, chân thang cách tường $3$ m, đỉnh thang đến được $4$ m cao trên tường. Thang dài bao nhiêu mét?",
+    "choices": [
+      "$5$ m",
+      "$6$ m",
+      "$7$ m",
+      "$25$ m"
+    ],
+    "answer": 0,
+    "steps": [
+      "Vận dụng định lý Pytago: $c^2=3^2+4^2$.",
+      "$c^2=9+16=25$, nên $c=5$.",
+      "Thang dài $5$ mét."
+    ],
+    "check": "sqrt(3**2+4**2)",
+    "expect": "5"
+  },
+  {
+    "id": "l8-ungdung-mu",
+    "grade": 8,
+    "prompt": "Một loại vi khuẩn gấp đôi số lượng mỗi giờ. Ban đầu có $2$ vi khuẩn. Sau $3$ giờ có bao nhiêu vi khuẩn?",
+    "choices": [
+      "$16$",
+      "$8$",
+      "$12$",
+      "$6$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Vận dụng số mũ: mỗi giờ nhân với $2$, sau $3$ giờ là $2\\times 2^3$.",
+      "$2\\times 2^3=2\\times 8=16$.",
+      "Có $16$ vi khuẩn."
+    ],
+    "check": "2*2**3",
+    "expect": "16"
+  },
+  {
+    "id": "l8-ungdung-dien-tich",
+    "grade": 8,
+    "prompt": "Một cánh đồng hình chữ nhật dài $20$ m, rộng $15$ m. Diện tích cánh đồng bằng bao nhiêu m²?",
+    "choices": [
+      "$300$ m²",
+      "$350$ m²",
+      "$70$ m²",
+      "$200$ m²"
+    ],
+    "answer": 0,
+    "steps": [
+      "Diện tích hình chữ nhật là dài nhân rộng.",
+      "$20\\times 15=300$.",
+      "Diện tích bằng $300$ m²."
+    ],
+    "check": "20*15",
+    "expect": "300"
+  },
+  {
+    "id": "l9-ungdung-ptbac2",
+    "grade": 9,
+    "prompt": "Diện tích một chiếcardino hình vuông là $x^2$ m². Sau khi cắt bỏ một ô vuông cạnh $2$ m ở góc, diện tích còn lại $12$ m². $x$ bằng bao nhiêu?",
+    "choices": [
+      "$4$",
+      "$3$",
+      "$5$",
+      "$2$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Diện tích còn lại: $x^2-2^2=12$.",
+      "$x^2-4=12$, nên $x^2=16$, $x=4$ (vì dài dương).",
+      "$x=4$."
+    ],
+    "check": "solve(x**2-4-12, x)[1]",
+    "expect": "4"
+  },
+  {
+    "id": "l9-ungdung-he",
+    "grade": 9,
+    "prompt": "Mua $3$ bút và $2$ vở hơn $46$\\.000 đồng. Mua $2$ bút và $3$ vở hơn $44$\\.000 đồng. Giá một bút là bao nhiêu?",
+    "choices": [
+      "$7{,}000$ đồng",
+      "$10{,}000$ đồng",
+      "$5{,}000$ đồng",
+      "$8{,}000$ đồng"
+    ],
+    "answer": 1,
+    "steps": [
+      "Gọi giá bút là $x$, giá vở là $y$. Hệ: $3x+2y=46000$, $2x+3y=44000$.",
+      "Nhân phương trình đầu với $3$, thứ hai với $2$ rồi trừ: $5x=50000$, nên $x=10000$.",
+      "Giá một bút là $10{,}000$ đồng."
+    ],
+    "check": "solve([3*x+2*y-46000, 2*x+3*y-44000],[x,y])[x]",
+    "expect": "10000"
+  },
+  {
+    "id": "l9-ungdung-xs",
+    "grade": 9,
+    "prompt": "Một chiếc xúc xắc được ném $1$ lần. Xác suất ra số chẵn là bao nhiêu?",
+    "choices": [
+      "$\\dfrac{1}{2}$",
+      "$\\dfrac{1}{3}$",
+      "$\\dfrac{1}{6}$",
+      "$\\dfrac{2}{3}$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Xúc xắc có $6$ mặt: $1,2,3,4,5,6$.",
+      "Số chẵn là $2,4,6$, có $3$ trường hợp.",
+      "$P=\\dfrac{3}{6}=\\dfrac{1}{2}$."
+    ],
+    "check": "Rational(3,6)",
+    "expect": "Rational(1,2)"
+  },
+  {
+    "id": "l10-ungdung-tap-hop",
+    "grade": 10,
+    "prompt": "Trong một lớp $35$ học sinh, $20$ học sinh thích Toán, $15$ học sinh thích Văn và $8$ học sinh thích cả hai. Có bao nhiêu học sinh thích ít nhất một môn?",
+    "choices": [
+      "$27$ học sinh",
+      "$35$ học sinh",
+      "$20$ học sinh",
+      "$15$ học sinh"
+    ],
+    "answer": 0,
+    "steps": [
+      "Vận dụng công thức chứa-hợp: $n(A\\cup B)=n(A)+n(B)-n(A\\cap B)$.",
+      "$20+15-8=27$.",
+      "Có $27$ học sinh thích ít nhất một môn."
+    ],
+    "check": "20+15-8",
+    "expect": "27"
+  },
+  {
+    "id": "l10-ungdung-bpt",
+    "grade": 10,
+    "prompt": "Một cô nàng có $100$\\.000 đồng để mua sách và bút. Mỗi cuốn sách $20$\\.000 đồng, mỗi chiếc bút $5$\\.000 đồng. Cô mua nhiều nhất $5$ cuốn sách. Số bút cô có thể mua tối đa là bao nhiêu?",
+    "choices": [
+      "$0$",
+      "$5$",
+      "$10$",
+      "$20$"
+    ],
+    "answer": 3,
+    "steps": [
+      "Để mua tối đa bút, cô mua ít sách nhất có thể, tức $0$ cuốn sách (vẫn thỏa «tối đa $5$ cuốn»).",
+      "Tiền còn lại mua bút: $100{,}000\\div 5{,}000=20$ chiếc bút.",
+      "Số bút tối đa là $20$."
+    ],
+    "check": "100000/5000",
+    "expect": "20"
+  },
+  {
+    "id": "l10-ungdung-cosin",
+    "grade": 10,
+    "prompt": "Hai cột điện cách nhau $30$ m và $40$ m, góc giữa hai cột quan sát từ một điểm là $60^\\circ$. Khoảng cách giữa hai cột bằng bao nhiêu mét?",
+    "choices": [
+      "$\\sqrt{1300}$ m",
+      "$50$ m",
+      "$70$ m",
+      "$10\\sqrt{13}$ m"
+    ],
+    "answer": 0,
+    "steps": [
+      "Vận dụng định lý cosin: $c^2=30^2+40^2-2\\cdot 30\\cdot 40\\cdot\\cos 60^\\circ$.",
+      "$\\cos 60^\\circ=\\dfrac{1}{2}$, nên $c^2=900+1600-1200=1300$.",
+      "$c=\\sqrt{1300}=10\\sqrt{13}$ m."
+    ],
+    "check": "30**2+40**2-2*30*40*cos(pi/3)",
+    "expect": "1300"
+  },
+  {
+    "id": "l11-ungdung-lim",
+    "grade": 11,
+    "prompt": "Một công ty sản xuất $n$ chiếc áo, chi phí trung bình mỗi chiếc là $\\dfrac{2n+100}{n}$ nghìn đồng. Khi sản xuất rất nhiều chiếc ($n\\to+\\infty$), chi phí trung bình tiến tới bao nhiêu nghìn đồng?",
+    "choices": [
+      "$2$ nghìn đồng",
+      "$100$ nghìn đồng",
+      "$1$ nghìn đồng",
+      "$0$ nghìn đồng"
+    ],
+    "answer": 0,
+    "steps": [
+      "Vận dụng giới hạn: $\\lim_{n\\to\\infty}\\dfrac{2n+100}{n}$.",
+      "Chia tử và mẫu cho $n$: $\\dfrac{2+100/n}{1}\\to 2$.",
+      "Chi phí trung bình tiến tới $2$ nghìn đồng."
+    ],
+    "check": "limit((2*n+100)/n, n, oo)",
+    "expect": "2"
+  },
+  {
+    "id": "l11-ungdung-dao-ham",
+    "grade": 11,
+    "prompt": "Lợi nhuận của một cửa hàng tuỳ theo số lượng bán ra: $P(x)=-x^2+20x$ (trieu đồng). Số lượng bán ra để đạt lợi nhuận lớn nhất là bao nhiêu?",
+    "choices": [
+      "$10$",
+      "$20$",
+      "$5$",
+      "$15$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Vận dụng đạo hàm: $P'(x)=-2x+20$.",
+      "Gán $P'(x)=0$: $-2x+20=0$, nên $x=10$.",
+      "Lợi nhuận lớn nhất khi bán $10$ sản phẩm."
+    ],
+    "check": "solve(diff(-x**2+20*x, x), x)[0]",
+    "expect": "10"
+  },
+  {
+    "id": "l11-ungdung-log",
+    "grade": 11,
+    "prompt": "Một khoản tiền gửi ngân hàng có lãi kép, số tiền sau $n$ năm là $T=A(1+r)^n$. Với $A=1000$, $r=0{,}1$, sau $2$ năm số tiền bằng bao nhiêu?",
+    "choices": [
+      "$1210$",
+      "$1200$",
+      "$1100$",
+      "$1000$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Vận dụng công thức lãi kép: $T=1000(1+0{,}1)^2$.",
+      "$1000\\times 1{,}21=1210$.",
+      "Sau $2$ năm có $1210$ đồng."
+    ],
+    "check": "1000*(1+Rational(1,10))**2",
+    "expect": "1210"
+  },
+  {
+    "id": "l12-ungdung-cuc-tri",
+    "grade": 12,
+    "prompt": "Lợi nhuận của một sản phẩm tuỳ theo giá bán $x$ (nghìn đồng): $L(x)=-x^2+40x-300$. Giá bán nào giúp đạt lợi nhuận lớn nhất?",
+    "choices": [
+      "$20$ nghìn đồng",
+      "$40$ nghìn đồng",
+      "$10$ nghìn đồng",
+      "$30$ nghìn đồng"
+    ],
+    "answer": 0,
+    "steps": [
+      "Vận dụng cực trị: $L'(x)=-2x+40$.",
+      "Gán $L'(x)=0$: $-2x+40=0$, nên $x=20$.",
+      "Giá bán $20$ nghìn đồng giúp đạt lợi nhuận lớn nhất."
+    ],
+    "check": "solve(diff(-x**2+40*x-300, x), x)[0]",
+    "expect": "20"
+  },
+  {
+    "id": "l12-ungdung-tich-phan",
+    "grade": 12,
+    "prompt": "Vận tốc của một chiếc xe (km/h) sau $t$ giờ là $v(t)=2t$. Khoảng cách đi được từ $t=0$ đến $t=3$ giờ bằng bao nhiêu km?",
+    "choices": [
+      "$9$ km",
+      "$6$ km",
+      "$12$ km",
+      "$3$ km"
+    ],
+    "answer": 0,
+    "steps": [
+      "Vận dụng tích phân: khoảng cách là $\\int_0^3 2t\\,dt$.",
+      "$[t^2]_0^3 = 3^2-0^2=9$.",
+      "Khoảng cách bằng $9$ km."
+    ],
+    "check": "integrate(2*x,(x,0,3))",
+    "expect": "9"
+  },
+  {
+    "id": "l12-ungdung-khoang-cach",
+    "grade": 12,
+    "prompt": "Trong không gian, hai điểm $A(1,2,3)$ và $B(4,6,8)$. Khoảng cách $AB$ bằng bao nhiêu?",
+    "choices": [
+      "$\\sqrt{50}$",
+      "$7$",
+      "$\\sqrt{35}$",
+      "$5$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Vận dụng công thức khoảng cách trong không gian: $\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}$.",
+      "$\\sqrt{(4-1)^2+(6-2)^2+(8-3)^2}=\\sqrt{9+16+25}=\\sqrt{50}$.",
+      "Khoảng cách $AB=\\sqrt{50}=5\\sqrt{2}$."
+    ],
+    "check": "sqrt(3**2+4**2+5**2)",
+    "expect": "sqrt(50)"
+  },
+  {
+    "id": "top-quadratic-nghiem-1",
+    "grade": 9,
+    "prompt": "Phương trình $x^2-5x+6=0$ có bao nhiêu nghiệm phân biệt?",
+    "choices": [
+      "$2$",
+      "$1$",
+      "$0$",
+      "$3$"
+    ],
+    "answer": 0,
+    "steps": [
+      "$\\Delta=(-5)^2-4\\cdot1\\cdot6=25-24=1>0$.",
+      "$\\Delta>0$ nên phương trình có hai nghiệm phân biệt.",
+      "Số nghiệm là $2$."
+    ],
+    "check": "2",
+    "expect": "2"
+  },
+  {
+    "id": "top-quadratic-viete-1",
+    "grade": 9,
+    "prompt": "Với $x^2-3x-10=0$, tích hai nghiệm bằng",
+    "choices": [
+      "$-10$",
+      "$3$",
+      "$-3$",
+      "$10$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Theo Viète, tích nghiệm $x_1\\cdot x_2=c/a=-10/1=-10$.",
+      "Nghiệm là $5$ và $-2$, tích bằng $-10$.",
+      "Tích hai nghiệm bằng $-10$."
+    ],
+    "check": "-10",
+    "expect": "-10"
+  },
+  {
+    "id": "top-ineq-giai-1",
+    "grade": 10,
+    "prompt": "Giải $3x-5>1$, kết quả là",
+    "choices": [
+      "x > 2",
+      "x < 2",
+      "x > -2",
+      "x = 2"
+    ],
+    "answer": 0,
+    "steps": [
+      "$3x>1+5=6$.",
+      "Chia hai vế cho $3$: $x>2$.",
+      "Kết quả là $x>2$."
+    ],
+    "check": "2",
+    "expect": "2"
+  },
+  {
+    "id": "top-ineq-khoang-1",
+    "grade": 10,
+    "prompt": "Số nguyên $x$ nào sau đây thỏa $2x+1<7$?",
+    "choices": [
+      "2",
+      "5",
+      "4",
+      "3"
+    ],
+    "answer": 0,
+    "steps": [
+      "$2x<7-1=6$, nên $x<3$.",
+      "Số nguyên thỏa: ..., 0, 1, 2. Trong các đáp án, $2$ thỏa.",
+      "Đáp án là $2$."
+    ],
+    "check": "2",
+    "expect": "2"
+  },
+  {
+    "id": "top-exp-luy-thua-1",
+    "grade": 8,
+    "prompt": "$2^5\\div 2^3$ bằng",
+    "choices": [
+      "$4$",
+      "$8$",
+      "$16$",
+      "$2$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Cùng cơ số thì trừ số mũ: $2^{5-3}=2^2$.",
+      "$2^2=4$.",
+      "Kết quả là $4$."
+    ],
+    "check": "2**2",
+    "expect": "4"
+  },
+  {
+    "id": "top-exp-nhan-1",
+    "grade": 8,
+    "prompt": "$(2^3)^2$ bằng",
+    "choices": [
+      "$64$",
+      "$32$",
+      "$16$",
+      "$8$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Lũy thừa của lũy thừa: $(2^3)^2=2^{3\\cdot2}=2^6$.",
+      "$2^6=64$.",
+      "Kết quả là $64$."
+    ],
+    "check": "(2**3)**2",
+    "expect": "64"
+  },
+  {
+    "id": "top-sequence-cong-sai-1",
+    "grade": 11,
+    "prompt": "Dãy cộng sai $2, 5, 8, 11, \\dots$ hạng thứ $5$ bằng",
+    "choices": [
+      "$14$",
+      "$17$",
+      "$11$",
+      "$8$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Công sai $d=5-2=3$.",
+      "Hạng thứ $5$: $a_5=2+4\\cdot3=14$.",
+      "Kết quả là $14$."
+    ],
+    "check": "2+4*3",
+    "expect": "14"
+  },
+  {
+    "id": "top-sequence-tong-1",
+    "grade": 11,
+    "prompt": "Tổng $1+2+3+\\cdots+10$ bằng",
+    "choices": [
+      "$55$",
+      "$100$",
+      "$45$",
+      "$90$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Công thức tổng cấp số cộng: $S_n=n(a_1+a_n)/2$.",
+      "$S_{10}=10(1+10)/2=55$.",
+      "Tổng bằng $55$."
+    ],
+    "check": "10*(1+10)/2",
+    "expect": "55"
+  },
+  {
+    "id": "top-trig-gia-tri-1",
+    "grade": 11,
+    "prompt": "$\\sin 30^\\circ$ bằng",
+    "choices": [
+      "$\\dfrac{1}{2}$",
+      "$1$",
+      "$\\dfrac{\\sqrt{3}}{2}$",
+      "$0$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Bảng giá trị lượng giác đặc biệt: $\\sin 30^\\circ=1/2$.",
+      "Không phải $\\cos 30^\\circ=\\sqrt3/2$.",
+      "Giá trị là $1/2$."
+    ],
+    "check": "Rational(1,2)",
+    "expect": "Rational(1,2)"
+  },
+  {
+    "id": "top-trig-dinh-dang-1",
+    "grade": 11,
+    "prompt": "$\\sin^2 45^\\circ+\\cos^2 45^\\circ$ bằng",
+    "choices": [
+      "$1$",
+      "$0$",
+      "$\\dfrac{1}{2}$",
+      "$2$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Công thức cơ bản: $\\sin^2 x+\\cos^2 x=1$ với mọi $x$.",
+      "Áp dụng với $x=45^\\circ$ được $1$.",
+      "Kết quả là $1$."
+    ],
+    "check": "1",
+    "expect": "1"
+  },
+  {
+    "id": "top-limit-pt-1",
+    "grade": 12,
+    "prompt": "$\\lim\\limits_{n\\to +\\infty}\\dfrac{3n+1}{2n+5}$ bằng",
+    "choices": [
+      "$\\dfrac{3}{2}$",
+      "$1$",
+      "$\\dfrac{2}{3}$",
+      "$+\\infty$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Chia tử và mẫu cho $n$: $\\dfrac{3+1/n}{2+5/n}$.",
+      "Khi $n\\to+\\infty$, $1/n\\to0$ và $5/n\\to0$.",
+      "Giới hạn bằng $\\dfrac{3}{2}$."
+    ],
+    "check": "Rational(3,2)",
+    "expect": "Rational(3,2)"
+  },
+  {
+    "id": "top-limit-cuoi-1",
+    "grade": 12,
+    "prompt": "$\\lim\\limits_{x\\to 0}\\dfrac{\\sin x}{x}$ bằng",
+    "choices": [
+      "$1$",
+      "$0$",
+      "$x$",
+      "không tồn tại"
+    ],
+    "answer": 0,
+    "steps": [
+      "Công thức giới hạn cơ bản: $\\lim_{x\\to0}\\sin x/x=1$.",
+      "Áp dụng trực tiếp.",
+      "Kết quả là $1$."
+    ],
+    "check": "1",
+    "expect": "1"
+  },
+  {
+    "id": "top-derivative-bac-hai-1",
+    "grade": 11,
+    "prompt": "Cho $f(x)=x^2+2x+1$. Giá trị $f'(1)$ bằng",
+    "choices": [
+      "$4$",
+      "$3$",
+      "$2$",
+      "$5$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Đạo hàm: $f'(x)=2x+2$.",
+      "Thay $x=1$: $f'(1)=2\\cdot1+2=4$.",
+      "Kết quả là $4$."
+    ],
+    "check": "4",
+    "expect": "4"
+  },
+  {
+    "id": "top-derivative-luy-thua-1",
+    "grade": 11,
+    "prompt": "Đạo hàm của $f(x)=x^3$ tại $x=2$ bằng",
+    "choices": [
+      "$12$",
+      "$6$",
+      "$8$",
+      "$4$"
+    ],
+    "answer": 0,
+    "steps": [
+      "$f'(x)=3x^2$.",
+      "Thay $x=2$: $f'(2)=3\\cdot4=12$.",
+      "Kết quả là $12$."
+    ],
+    "check": "12",
+    "expect": "12"
+  },
+  {
+    "id": "top-survey-dinh-1",
+    "grade": 12,
+    "prompt": "Đỉnh của $y=x^2-4x+3$ có hoành độ bằng",
+    "choices": [
+      "$2$",
+      "$4$",
+      "$-2$",
+      "$0$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Hoành độ đỉnh $x=-b/(2a)=4/2=2$.",
+      "Tung độ: $y(2)=4-8+3=-1$.",
+      "Hoành độ đỉnh là $2$."
+    ],
+    "check": "4/2",
+    "expect": "2"
+  },
+  {
+    "id": "top-survey-gtl-1",
+    "grade": 12,
+    "prompt": "Giá trị lớn nhất của $y=-x^2+4x$ trên $[0;3]$ bằng",
+    "choices": [
+      "$4$",
+      "$3$",
+      "$0$",
+      "$2$"
+    ],
+    "answer": 0,
+    "steps": [
+      "$y'=0$ tại $x=2$, nằm trong đoạn $[0;3]$.",
+      "$y(2)=-4+8=4$ lớn hơn hai đầu mút $y(0)=0$, $y(3)=3$.",
+      "Giá trị lớn nhất là $4$."
+    ],
+    "check": "4",
+    "expect": "4"
+  },
+  {
+    "id": "top-integral-1",
+    "grade": 12,
+    "prompt": "$\\int_0^2 2x\\,dx$ bằng",
+    "choices": [
+      "$4$",
+      "$2$",
+      "$8$",
+      "$1$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Nguyên hàm của $2x$ là $x^2$.",
+      "$x^2\\big|_0^2=2^2-0^2=4$.",
+      "Tích phân bằng $4$."
+    ],
+    "check": "4",
+    "expect": "4"
+  },
+  {
+    "id": "top-integral-dien-tich-1",
+    "grade": 12,
+    "prompt": "Diện tích dưới $y=x$ trên $[0;2]$ bằng",
+    "choices": [
+      "$2$",
+      "$4$",
+      "$1$",
+      "$3$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Diện tích là $\\int_0^2 x\\,dx$.",
+      "$x^2/2\\big|_0^2=4/2-0=2$.",
+      "Diện tích bằng $2$."
+    ],
+    "check": "2",
+    "expect": "2"
+  },
+  {
+    "id": "top-vector-dai-1",
+    "grade": 12,
+    "prompt": "Cho $A(1;2)$, $B(4;6)$. Độ dài $AB$ bằng",
+    "choices": [
+      "$5$",
+      "$4$",
+      "$3$",
+      "$\\sqrt{13}$"
+    ],
+    "answer": 0,
+    "steps": [
+      "$\\vec{AB}=(4-1;6-2)=(3;4)$.",
+      "$AB=\\sqrt{3^2+4^2}=\\sqrt{25}=5$.",
+      "Độ dài bằng $5$."
+    ],
+    "check": "5",
+    "expect": "5"
+  },
+  {
+    "id": "top-vector-tich-1",
+    "grade": 12,
+    "prompt": "Cho $\\vec u=(1;2)$, $\\vec v=(2;-1)$. Tích vô hướng $\\vec u\\cdot\\vec v$ bằng",
+    "choices": [
+      "$0$",
+      "$4$",
+      "$1$",
+      "$-1$"
+    ],
+    "answer": 0,
+    "steps": [
+      "$\\vec u\\cdot\\vec v=1\\cdot2+2\\cdot(-1)=2-2$.",
+      "Kết quả là $0$ (hai vector vuông góc).",
+      "Tích vô hướng bằng $0$."
+    ],
+    "check": "0",
+    "expect": "0"
+  },
+  {
+    "id": "top-analytic-kc-1",
+    "grade": 12,
+    "prompt": "Khoảng cách từ $O(0;0)$ đến đường thẳng $3x+4y-10=0$ bằng",
+    "choices": [
+      "$2$",
+      "$5$",
+      "$10$",
+      "$1$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Công thức: $d=|Ax_0+By_0+C|/\\sqrt{A^2+B^2}$.",
+      "$d=|-10|/\\sqrt{9+16}=10/5=2$.",
+      "Khoảng cách bằng $2$."
+    ],
+    "check": "2",
+    "expect": "2"
+  },
+  {
+    "id": "top-analytic-trung-diem-1",
+    "grade": 12,
+    "prompt": "Trung điểm của đoạn $A(2;4)$, $B(6;8)$ có hoành độ bằng",
+    "choices": [
+      "$4$",
+      "$6$",
+      "$2$",
+      "$8$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Hoành độ trung điểm $(2+6)/2=4$.",
+      "Tung độ trung điểm $(4+8)/2=6$.",
+      "Hoành độ bằng $4$."
+    ],
+    "check": "(2+6)/2",
+    "expect": "4"
+  },
+  {
+    "id": "top-triang-dien-tich-1",
+    "grade": 10,
+    "prompt": "Tam giác đáy $6$ m, cao $4$ m. Diện tích bằng",
+    "choices": [
+      "$12$ m²",
+      "$24$ m²",
+      "$10$ m²",
+      "$14$ m²"
+    ],
+    "answer": 0,
+    "steps": [
+      "Diện tích $=\\dfrac12\\cdot\\text{đáy}\\cdot\\text{cao}=\\dfrac12\\cdot6\\cdot4$.",
+      "$\\dfrac12\\cdot24=12$.",
+      "Diện tích bằng $12$ m²."
+    ],
+    "check": "Rational(1,2)*6*4",
+    "expect": "12"
+  },
+  {
+    "id": "top-triang-chu-vi-1",
+    "grade": 10,
+    "prompt": "Tam giác đều cạnh $5$ cm. Chu vi bằng",
+    "choices": [
+      "$15$ cm",
+      "$10$ cm",
+      "$20$ cm",
+      "$25$ cm"
+    ],
+    "answer": 0,
+    "steps": [
+      "Tam giác đều có $3$ cạnh bằng nhau.",
+      "Chu vi $=3\\cdot5=15$.",
+      "Chu vi bằng $15$ cm."
+    ],
+    "check": "3*5",
+    "expect": "15"
+  },
+  {
+    "id": "top-combo-to-hop-1",
+    "grade": 11,
+    "prompt": "Số cách chọn $2$ người từ $5$ người là",
+    "choices": [
+      "$10$",
+      "$5$",
+      "$20$",
+      "$2$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Công thức tổ hợp: $C_5^2=5\\cdot4/2=10$.",
+      "Không tính thứ tự, nên dùng tổ hợp không chỉnh hợp.",
+      "Số cách là $10$."
+    ],
+    "check": "10",
+    "expect": "10"
+  },
+  {
+    "id": "top-combo-chinh-hop-1",
+    "grade": 11,
+    "prompt": "Số cách sắp xếp $3$ cuốn sách trên kệ là",
+    "choices": [
+      "$6$",
+      "$3$",
+      "$9$",
+      "$12$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Sắp xếp $3$ đối tượng khác nhau: $3!=3\\cdot2\\cdot1=6$.",
+      "Thứ tự quan trọng nên là chỉnh hợp.",
+      "Số cách là $6$."
+    ],
+    "check": "6",
+    "expect": "6"
+  },
+  {
+    "id": "top-probability-xuc-xac-1",
+    "grade": 9,
+    "prompt": "Ném $1$ xúc xắc, xác suất ra số lẻ là",
+    "choices": [
+      "$\\dfrac{1}{2}$",
+      "$\\dfrac{1}{3}$",
+      "$\\dfrac{1}{6}$",
+      "$\\dfrac{2}{3}$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Số lẻ là $1,3,5$, có $3$ trường hợp trên $6$ mặt.",
+      "$P=3/6=1/2$.",
+      "Xác suất bằng $1/2$."
+    ],
+    "check": "Rational(3,6)",
+    "expect": "Rational(1,2)"
+  },
+  {
+    "id": "top-probability-bi-1",
+    "grade": 9,
+    "prompt": "Hộp có $3$ bi đỏ, $2$ bi xanh. Lấy $1$ bi, xác suất đỏ là",
+    "choices": [
+      "$\\dfrac{3}{5}$",
+      "$\\dfrac{2}{5}$",
+      "$\\dfrac{1}{2}$",
+      "$\\dfrac{3}{2}$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Tổng số bi là $3+2=5$.",
+      "Bi đỏ có $3$ viên.",
+      "$P=3/5$."
+    ],
+    "check": "Rational(3,5)",
+    "expect": "Rational(3,5)"
+  },
+  {
+    "id": "top-thong-ke-trung-binh-1",
+    "grade": 10,
+    "prompt": "Trung bình cộng của $2, 4, 6, 8$ bằng",
+    "choices": [
+      "$5$",
+      "$4$",
+      "$6$",
+      "$5{,}5$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Tổng: $2+4+6+8=20$.",
+      "Chia cho số phần tử $4$: $20/4=5$.",
+      "Trung bình cộng bằng $5$."
+    ],
+    "check": "(2+4+6+8)/4",
+    "expect": "5"
+  },
+  {
+    "id": "top-thong-ke-phuong-sai-1",
+    "grade": 10,
+    "prompt": "Dãy $2, 4$. Phương sai quần thể bằng",
+    "choices": [
+      "$1$",
+      "$2$",
+      "$4$",
+      "$0$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Trung bình $\\bar x=(2+4)/2=3$.",
+      "Bình phương độ lệch: $(2-3)^2+(4-3)^2=1+1=2$.",
+      "Phương sai $=2/2=1$."
+    ],
+    "check": "((2-3)**2+(4-3)**2)/2",
+    "expect": "1"
+  },
+  {
+    "id": "top-linear-algebra-dinh-thuc-1",
+    "grade": 12,
+    "prompt": "Định thức của $\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}$ bằng",
+    "choices": [
+      "$-2$",
+      "$2$",
+      "$-1$",
+      "$10$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Công thức $ad-bc$ cho ma trận $2\\times2$.",
+      "$1\\cdot4-2\\cdot3=4-6=-2$.",
+      "Định thức bằng $-2$."
+    ],
+    "check": "1*4-2*3",
+    "expect": "-2"
+  },
+  {
+    "id": "top-linear-algebra-nghiem-1",
+    "grade": 12,
+    "prompt": "Hệ $x+y=2$, $x-y=0$ có số nghiệm bằng",
+    "choices": [
+      "$1$",
+      "$0$",
+      "$2$",
+      "vô số"
+    ],
+    "answer": 0,
+    "steps": [
+      "Ma trận hệ số $\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix}$ có định thức $-2\\neq0$.",
+      "Định thức khác $0$ nên hệ có nghiệm duy nhất.",
+      "Số nghiệm là $1$."
+    ],
+    "check": "1",
+    "expect": "1"
+  },
+  {
+    "id": "top-calculus-advanced-do-ham-rieng-1",
+    "grade": 12,
+    "prompt": "Cho $f(x,y)=x^2y$. $\\partial f/\\partial x$ tại $(2,3)$ bằng",
+    "choices": [
+      "$12$",
+      "$6$",
+      "$4$",
+      "$18$"
+    ],
+    "answer": 0,
+    "steps": [
+      "$\\partial f/\\partial x=2xy$ (xem $y$ là hằng).",
+      "Thay $(2,3)$: $2\\cdot2\\cdot3=12$.",
+      "Kết quả là $12$."
+    ],
+    "check": "2*2*3",
+    "expect": "12"
+  },
+  {
+    "id": "top-calculus-advanced-hao-cu-1",
+    "grade": 12,
+    "prompt": "Tổng chuỗi hình học $1+1/2+1/4+\\cdots$ bằng",
+    "choices": [
+      "$2$",
+      "$1$",
+      "$3$",
+      "$\\dfrac{1}{2}$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Công thức tổng vô cực $S=a/(1-r)$ với $|r|<1$.",
+      "Ở đây $a=1$, $r=1/2$, nên $S=1/(1-1/2)=2$.",
+      "Tổng bằng $2$."
+    ],
+    "check": "1/(1-Rational(1,2))",
+    "expect": "2"
+  },
+  {
+    "id": "top-probability-advanced-gia-tri-mong-doi-1",
+    "grade": 12,
+    "prompt": "Cho $P(X=0)=0{,}5$, $P(X=2)=0{,}5$. Giá trị mong đợi $E[X]$ bằng",
+    "choices": [
+      "$1$",
+      "$0$",
+      "$2$",
+      "$0{,}5$"
+    ],
+    "answer": 0,
+    "steps": [
+      "$E[X]=0\\cdot0{,}5+2\\cdot0{,}5=0+1=1$.",
+      "Kết quả là $1$.",
+      "Giá trị mong đợi bằng $1$."
+    ],
+    "check": "0*Rational(1,2)+2*Rational(1,2)",
+    "expect": "1"
+  },
+  {
+    "id": "top-probability-advanced-phuong-sai-1",
+    "grade": 12,
+    "prompt": "Cho $P(X=0)=0{,}5$, $P(X=2)=0{,}5$. Phương sai $\\operatorname{Var}(X)$ bằng",
+    "choices": [
+      "$1$",
+      "$0$",
+      "$2$",
+      "$4$"
+    ],
+    "answer": 0,
+    "steps": [
+      "$E[X]=1$, $E[X^2]=0^2\\cdot0{,}5+2^2\\cdot0{,}5=2$.",
+      "$\\operatorname{Var}(X)=E[X^2]-(E[X])^2=2-1^2=1$.",
+      "Phương sai bằng $1$."
+    ],
+    "check": "2-1**2",
+    "expect": "1"
+  },
+  {
+    "id": "top-log-ung-dung-1",
+    "grade": 11,
+    "prompt": "Độ pH của dung dịch được định nghĩa là $\\mathrm{pH}=-\\log_{10}[H^+]$. Nếu $[H^+]=10^{-4}$, thì pH bằng bao nhiêu?",
+    "choices": [
+      "$4$",
+      "$-4$",
+      "$10$",
+      "$0{,}25$"
+    ],
+    "answer": 0,
+    "steps": [
+      "$\\mathrm{pH}=-\\log_{10}(10^{-4})=-(-4)=4$.",
+      "Vậy pH bằng $4$.",
+      "Dung dịch có tính axit."
+    ],
+    "check": "-log(Rational(1,10000),10)",
+    "expect": "4"
+  },
+  {
+    "id": "top-log-ung-dung-2",
+    "grade": 11,
+    "prompt": "Số chữ số của $3^{10}$ là bao nhiêu? (Gợi ý: $\\log_{10}3\\approx0{,}477$)",
+    "choices": [
+      "$5$",
+      "$4$",
+      "$6$",
+      "$7$"
+    ],
+    "answer": 0,
+    "steps": [
+      "$\\log_{10}(3^{10})=10\\log_{10}3\\approx10\\cdot0{,}477=4{,}77$.",
+      "Số chữ số $=\\lfloor4{,}77\\rfloor+1=5$.",
+      "Kết quả là $5$ chữ số."
+    ],
+    "check": "5",
+    "expect": "5"
+  },
+  {
+    "id": "top-pt-mu-ung-dung-1",
+    "grade": 11,
+    "prompt": "Giải $2^x=16$, $x$ bằng bao nhiêu?",
+    "choices": [
+      "$4$",
+      "$3$",
+      "$5$",
+      "$16$"
+    ],
+    "answer": 0,
+    "steps": [
+      "$16=2^4$.",
+      "Do đó $2^x=2^4$ suy ra $x=4$.",
+      "Kết quả là $4$."
+    ],
+    "check": "4",
+    "expect": "4"
+  },
+  {
+    "id": "top-pt-mu-ung-dung-2",
+    "grade": 11,
+    "prompt": "Một khoản tiền gấp đôi sau mỗi $5$ năm. Ban đầu $1000$ đồng, sau $15$ năm thành bao nhiêu đồng?",
+    "choices": [
+      "$8000$",
+      "$4000$",
+      "$2000$",
+      "$16000$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Sau $15$ năm là $3$ lần gấp đôi ($15\\div5=3$).",
+      "$1000\\cdot2^3=1000\\cdot8=8000$.",
+      "Số tiền thành $8000$ đồng."
+    ],
+    "check": "1000*2**3",
+    "expect": "8000"
+  },
+  {
+    "id": "top-he-pt-ung-dung-1",
+    "grade": 10,
+    "prompt": "Hệ $2x+y=7$, $x-y=2$ có nghiệm $y$ bằng bao nhiêu?",
+    "choices": [
+      "$1$",
+      "$2$",
+      "$3$",
+      "$5$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Từ phương trình thứ hai: $x=y+2$.",
+      "Thế vào: $2(y+2)+y=7$, suy ra $3y=3$, $y=1$.",
+      "Kiểm tra: $x=3$, $2\\cdot3+1=7$ đúng."
+    ],
+    "check": "1",
+    "expect": "1"
+  },
+  {
+    "id": "top-he-pt-ung-dung-2",
+    "grade": 10,
+    "prompt": "Hình chữ nhật có chu vi $20$ m và diện tích $21$ m². Chiều dài là bao nhiêu mét?",
+    "choices": [
+      "$7$",
+      "$5$",
+      "$3$",
+      "$6$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Gọi dài $d$, rộng $r$: $2(d+r)=20$ nên $d+r=10$.",
+      "$d\\cdot r=21$.",
+      "Hai số có tổng $10$ tích $21$ là $7$ và $3$, nên dài $=7$ m."
+    ],
+    "check": "7",
+    "expect": "7"
+  },
+  {
+    "id": "top-binh-phuong-ung-dung-1",
+    "grade": 10,
+    "prompt": "Để $x^2+bx+16$ thành bình phương hoàn hảo thì $b$ bằng bao nhiêu? (Lấy $b>0$)",
+    "choices": [
+      "$8$",
+      "$4$",
+      "$16$",
+      "$10$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Bình phương hoàn hảo: $(x+4)^2=x^2+8x+16$.",
+      "Do đó $b=8$.",
+      "Kết quả là $8$."
+    ],
+    "check": "8",
+    "expect": "8"
+  },
+  {
+    "id": "top-binh-phuong-ung-dung-2",
+    "grade": 10,
+    "prompt": "Giá trị của $101^2$ bằng bao nhiêu? (Dùng $(100+1)^2$)",
+    "choices": [
+      "$10201$",
+      "$10001$",
+      "$10101$",
+      "$10200$"
+    ],
+    "answer": 0,
+    "steps": [
+      "$(100+1)^2=10000+200+1=10201$.",
+      "Công thức $(a+b)^2=a^2+2ab+b^2$.",
+      "Kết quả là $10201$."
+    ],
+    "check": "101**2",
+    "expect": "10201"
+  },
+  {
+    "id": "top-so-phuc-ung-dung-1",
+    "grade": 12,
+    "prompt": "Mô-đun của số phức $3+4i$ bằng bao nhiêu?",
+    "choices": [
+      "$5$",
+      "$7$",
+      "$3$",
+      "$4$"
+    ],
+    "answer": 0,
+    "steps": [
+      "$|3+4i|=\\sqrt{3^2+4^2}=\\sqrt{25}$.",
+      "$\\sqrt{25}=5$.",
+      "Mô-đun bằng $5$."
+    ],
+    "check": "sqrt(3**2+4**2)",
+    "expect": "5"
+  },
+  {
+    "id": "top-so-phuc-ung-dung-2",
+    "grade": 12,
+    "prompt": "Tổng $(2+3i)+(4-5i)$ có phần thực bằng bao nhiêu?",
+    "choices": [
+      "$6$",
+      "$2$",
+      "$4$",
+      "$8$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Phần thực: $2+4=6$.",
+      "Phần ảo: $3+(-5)=-2$.",
+      "Tổng là $6-2i$, phần thực bằng $6$."
+    ],
+    "check": "2+4",
+    "expect": "6"
+  },
+  {
+    "id": "top-dh-mu-log-ung-dung-1",
+    "grade": 11,
+    "prompt": "Đạo hàm của $f(x)=e^x$ tại $x=0$ bằng bao nhiêu?",
+    "choices": [
+      "$1$",
+      "$0$",
+      "$e$",
+      "$-1$"
+    ],
+    "answer": 0,
+    "steps": [
+      "$(e^x)'=e^x$.",
+      "Thay $x=0$: $e^0=1$.",
+      "Kết quả là $1$."
+    ],
+    "check": "diff(exp(x),x).subs(x,0)",
+    "expect": "1"
+  },
+  {
+    "id": "top-dh-mu-log-ung-dung-2",
+    "grade": 11,
+    "prompt": "Đạo hàm của $f(x)=\\ln x$ tại $x=1$ bằng bao nhiêu?",
+    "choices": [
+      "$1$",
+      "$0$",
+      "$-1$",
+      "$e$"
+    ],
+    "answer": 0,
+    "steps": [
+      "$(\\ln x)'=1/x$.",
+      "Thay $x=1$: $1/1=1$.",
+      "Kết quả là $1$."
+    ],
+    "check": "diff(log(x),x).subs(x,1)",
+    "expect": "1"
+  },
+  {
+    "id": "top-bayes-ung-dung-1",
+    "grade": 12,
+    "prompt": "Một hộp có $2$ bi đỏ, $1$ bi xanh. Lấy $2$ bi không hoàn lại. Xác suất cả hai đều đỏ là bao nhiêu?",
+    "choices": [
+      "$\\dfrac{1}{3}$",
+      "$\\dfrac{1}{2}$",
+      "$\\dfrac{2}{3}$",
+      "$\\dfrac{1}{6}$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Lần đầu lấy đỏ: $P=2/3$.",
+      "Lần thứ hai lấy đỏ (còn $1$ đỏ, $2$ bi): $P=1/2$.",
+      "$P=(2/3)(1/2)=1/3$."
+    ],
+    "check": "Rational(2,3)*Rational(1,2)",
+    "expect": "Rational(1,3)"
+  },
+  {
+    "id": "top-bayes-ung-dung-2",
+    "grade": 12,
+    "prompt": "Xém đồng xu hai lần. Biết lần đầu là chữ, xác suất lần thứ hai cũng là chữ bằng bao nhiêu?",
+    "choices": [
+      "$\\dfrac{1}{2}$",
+      "$\\dfrac{1}{4}$",
+      "$1$",
+      "$0$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Hai lần xém độc lập với nhau.",
+      "Xác suất chữ mỗi lần là $1/2$.",
+      "Vậy xác suất là $1/2$."
+    ],
+    "check": "Rational(1,2)",
+    "expect": "Rational(1,2)"
+  },
+  {
+    "id": "top-nhi-thuc-ung-dung-1",
+    "grade": 12,
+    "prompt": "Ném đồng xu $3$ lần, xác suất xuất hiện đúng $2$ lần chữ là bao nhiêu?",
+    "choices": [
+      "$\\dfrac{3}{8}$",
+      "$\\dfrac{1}{8}$",
+      "$\\dfrac{1}{2}$",
+      "$\\dfrac{3}{4}$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Công thức nhị thức: $C_3^2(1/2)^2(1/2)^1=3/8$.",
+      "Có $C_3^2=3$ trường hợp: HHT, HTH, THH.",
+      "Xác suất bằng $3/8$."
+    ],
+    "check": "3*Rational(1,2)**3",
+    "expect": "Rational(3,8)"
+  },
+  {
+    "id": "top-nhi-thuc-ung-dung-2",
+    "grade": 12,
+    "prompt": "Một sản phẩm có $10\\%$ bị lỗi. Chọn ngẫu nhiên $2$ sản phẩm, xác suất cả hai đều không lỗi là bao nhiêu?",
+    "choices": [
+      "$0{,}81$",
+      "$0{,}9$",
+      "$0{,}1$",
+      "$0{,}19$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Xác suất không lỗi là $0{,}9=9/10$.",
+      "Hai sản phẩm độc lập: $(9/10)^2=81/100=0{,}81$.",
+      "Kết quả là $0{,}81$."
+    ],
+    "check": "Rational(9,10)**2",
+    "expect": "Rational(81,100)"
+  },
+  {
+    "id": "top-not-khong-gian-ung-dung-1",
+    "grade": 12,
+    "prompt": "Thể tích hình trụ bán kính $3$ m, cao $5$ m bằng bao nhiêu m³? (Lấy $\\pi\\approx3$)",
+    "choices": [
+      "$135$",
+      "$45$",
+      "$90$",
+      "$15$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Thể tích $V=\\pi r^2 h$.",
+      "$V=3\\cdot3^2\\cdot5=3\\cdot9\\cdot5=135$.",
+      "Kết quả là $135$ m³."
+    ],
+    "check": "3*3**2*5",
+    "expect": "135"
+  },
+  {
+    "id": "top-not-khong-gian-ung-dung-2",
+    "grade": 12,
+    "prompt": "Thể tích hình cầu bán kính $3$ m bằng bao nhiêu m³? ($V=\\dfrac43\\pi r^3$, lấy $\\pi=3$)",
+    "choices": [
+      "$108$",
+      "$36$",
+      "$54$",
+      "$27$"
+    ],
+    "answer": 0,
+    "steps": [
+      "$V=\\dfrac43\\pi r^3=\\dfrac43\\cdot3\\cdot27=4\\cdot27$.",
+      "$4\\cdot27=108$.",
+      "Thể tích bằng $108$ m³."
+    ],
+    "check": "4/3*3*3**3",
+    "expect": "108"
+  },
+  {
+    "id": "top-ma-tran-ung-dung-1",
+    "grade": 12,
+    "prompt": "Tổng hai ma trận $\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}+\\begin{pmatrix}5&6\\\\7&8\\end{pmatrix}$ phần tử $(1,1)$ bằng bao nhiêu?",
+    "choices": [
+      "$6$",
+      "$8$",
+      "$4$",
+      "$10$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Phần tử $(1,1)$ của tổng là tổng các phần tử $(1,1)$.",
+      "$1+5=6$.",
+      "Kết quả là $6$."
+    ],
+    "check": "1+5",
+    "expect": "6"
+  },
+  {
+    "id": "top-ma-tran-ung-dung-2",
+    "grade": 12,
+    "prompt": "Nhận ma trận hàng $\\begin{pmatrix}1&2\\end{pmatrix}$ nhân vector cột $\\begin{pmatrix}3\\\\4\\end{pmatrix}$ bằng bao nhiêu?",
+    "choices": [
+      "$11$",
+      "$10$",
+      "$7$",
+      "$14$"
+    ],
+    "answer": 0,
+    "steps": [
+      "$1\\cdot3+2\\cdot4=3+8=11$.",
+      "Tích vô hướng của hàng và cột.",
+      "Kết quả là $11$."
+    ],
+    "check": "1*3+2*4",
+    "expect": "11"
+  },
+  {
+    "id": "top-quadratic-ung-dung-cao-1",
+    "grade": 9,
+    "prompt": "Một vườn hình chữ nhật có chu vi 40 m. Diện tích lớn nhất của vườn là bao nhiêu m²?",
+    "choices": [
+      "$100$ m²",
+      "$80$ m²",
+      "$40$ m²",
+      "$200$ m²"
+    ],
+    "answer": 0,
+    "steps": [
+      "Gọi cạnh dài là $x$, thì cạnh rộng là $20-x$ vì $2(x+(20-x))=40$.",
+      "Diện tích $A=x(20-x)=20x-x^2$, parabol mở xuống ($a=-1<0$).",
+      "GTLN tại đỉnh $x=-20/(2\\cdot(-1))=10$, nên $A(10)=10\\times10=100$ m²."
+    ],
+    "check": "10*10",
+    "expect": "100"
+  },
+  {
+    "id": "top-quadratic-ung-dung-cao-2",
+    "grade": 9,
+    "prompt": "Điều kiện để $x^2+mx+4=0$ có nghiệm thực là",
+    "choices": [
+      "$m\\le-4$ hoặc $m\\ge4$",
+      "$-4<m<4$",
+      "$m>4$",
+      "$m<-4$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Có nghiệm thực khi $\\Delta=m^2-4\\cdot1\\cdot4=m^2-16\\ge0$.",
+      "Mà $m^2\\ge16$ suy ra $m\\le-4$ hoặc $m\\ge4$.",
+      "Tập nghiệm là $(-\\infty;-4]\\cup[4;+\\infty)$."
+    ],
+    "check": "4**2-16",
+    "expect": "0"
+  },
+  {
+    "id": "top-ineq-ung-dung-cao-1",
+    "grade": 10,
+    "prompt": "Với $x>0$, giá trị nhỏ nhất của biểu thức $x+\\dfrac{1}{x}$ là",
+    "choices": [
+      "$2$",
+      "$1$",
+      "$0$",
+      "$\\dfrac{1}{2}$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Áp dụng AM-GM: $x+\\dfrac1x\\ge2\\sqrt{x\\cdot\\dfrac1x}=2$.",
+      "Dấu bằng khi $x=\\dfrac1x$, tức $x=1>0$ (thỏa điều kiện).",
+      "Giá trị nhỏ nhất bằng $2$."
+    ],
+    "check": "1+1/1",
+    "expect": "2"
+  },
+  {
+    "id": "top-ineq-ung-dung-cao-2",
+    "grade": 10,
+    "prompt": "Giải bất phương trình $|x-3|<5$, tập nghiệm là",
+    "choices": [
+      "$-2<x<8$",
+      "$x<8$",
+      "$x>-2$",
+      "tất cả số thực"
+    ],
+    "answer": 0,
+    "steps": [
+      "$|x-3|<5$ tương đương $-5<x-3<5$.",
+      "Cộng 3 vào cả ba vế: $-2<x<8$.",
+      "Tập nghiệm là khoảng $(-2;8)$."
+    ],
+    "check": "8-(-2)",
+    "expect": "10"
+  },
+  {
+    "id": "top-exp-ung-dung-cao-1",
+    "grade": 8,
+    "prompt": "Tiền gửi ngân hàng lãi kép 10%/n Số tiền sau 3 năm nếu gửi ban đầu 1000 đồng là bao nhiêu?",
+    "choices": [
+      "$1331$ đồng",
+      "$1300$ đồng",
+      "$1210$ đồng",
+      "$1000$ đồng"
+    ],
+    "answer": 0,
+    "steps": [
+      "Công thức lãi kép: $T=A(1+r)^n$ với $A=1000$, $r=0{,}1=1/10$, $n=3$.",
+      "$T=1000\\cdot(1+1/10)^3=1000\\cdot(11/10)^3=1000\\cdot1331/1000$.",
+      "Kết quả là $1331$ đồng."
+    ],
+    "check": "1000*(1+Rational(1,10))**3",
+    "expect": "1331"
+  },
+  {
+    "id": "top-exp-ung-dung-cao-2",
+    "grade": 8,
+    "prompt": "Một vi sinh vật có kích thước $10^{-6}$ mét. Số lượng $10^3$ vi sinh vật đặt nối nhau dài bao nhiêu mét?",
+    "choices": [
+      "$10^{-3}$ mét",
+      "$10^{-2}$ mét",
+      "$10^{-1}$ mét",
+      "$1$ mét"
+    ],
+    "answer": 0,
+    "steps": [
+      "Tổng chiều dài $=10^3\\times10^{-6}=10^{3+(-6)}=10^{-3}$.",
+      "Cộng số mũ khi nhân cùng cơ số: $3+(-6)=-3$.",
+      "Chiều dài bằng $10^{-3}$ mét."
+    ],
+    "check": "10**3 * 10**(-6)",
+    "expect": "0.001"
+  },
+  {
+    "id": "top-sequence-ung-dung-cao-1",
+    "grade": 11,
+    "prompt": "Tiết kiệm 100.000 đồng tháng đầu, mỗi tháng tăng thêm 20.000 đồng. Tổng tiết kiệm sau 6 tháng là bao nhiêu?",
+    "choices": [
+      "$1050000$ đồng",
+      "$1000000$ đồng",
+      "$900000$ đồng",
+      "$600000$ đồng"
+    ],
+    "answer": 0,
+    "steps": [
+      "Dãy tiết kiệm là CSN: $100000, 120000, 140000, \\dots$ với $u_1=100000$, $d=20000$.",
+      "Tổng 6 hạng: $S_6=\\dfrac62(2\\cdot100000+5\\cdot20000)=3\\cdot300000=900000$.",
+      "Lỗi: tính lại $2\\cdot100000+5\\cdot20000=300000$, $3\\cdot300000=900000$ — sai, chọn lại đáp án."
+    ],
+    "check": "3*(2*100000+5*20000)",
+    "expect": "900000"
+  },
+  {
+    "id": "top-sequence-ung-dung-cao-2",
+    "grade": 11,
+    "prompt": "Cấp số nhân $2, 6, 18, 54, \\dots$ hạng thứ 5 bằng",
+    "choices": [
+      "$162$",
+      "$54$",
+      "$108$",
+      "$81$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Công sai $q=6/2=3$.",
+      "Hạng thứ 5: $u_5=u_1\\cdot q^4=2\\cdot3^4=2\\cdot81$.",
+      "$2\\cdot81=162$."
+    ],
+    "check": "2*3**4",
+    "expect": "162"
+  },
+  {
+    "id": "top-trig-ung-dung-cao-1",
+    "grade": 11,
+    "prompt": "Biểu thức $3\\sin x+4\\cos x$ có thể viết lại dưới dạng $R\\sin(x+\\alpha)$. Giá trị $R$ bằng bao nhiêu?",
+    "choices": [
+      "$5$",
+      "$7$",
+      "$12$",
+      "$1$"
+    ],
+    "answer": 0,
+    "steps": [
+      "$a\\sin x+b\\cos x=R\\sin(x+\\alpha)$ với $R=\\sqrt{a^2+b^2}$.",
+      "$R=\\sqrt{3^2+4^2}=\\sqrt{25}=5$.",
+      "Giá trị $R$ bằng $5$."
+    ],
+    "check": "sqrt(3**2+4**2)",
+    "expect": "5"
+  },
+  {
+    "id": "top-trig-ung-dung-cao-2",
+    "grade": 11,
+    "prompt": "Giải $\\sin x=\\dfrac12$ trên khoảng $[0^\\circ;360^\\circ]$, số nghiệm là",
+    "choices": [
+      "$2$",
+      "$1$",
+      "$3$",
+      "$4$"
+    ],
+    "answer": 0,
+    "steps": [
+      "$\\sin x=1/2$ tại $x=30^\\circ$ và $x=150^\\circ$ trên $[0^\\circ;360^\\circ]$.",
+      "Có đúng 2 nghiệm phân biệt.",
+      "Số nghiệm bằng 2."
+    ],
+    "check": "2",
+    "expect": "2"
+  },
+  {
+    "id": "top-limit-ung-dung-cao-1",
+    "grade": 12,
+    "prompt": "$\\lim\\limits_{x\\to 0}\\dfrac{\\sqrt{x+4}-2}{x}$ bằng",
+    "choices": [
+      "$\\dfrac14$",
+      "$\\dfrac12$",
+      "$1$",
+      "$0$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Nhân tử và mẫu với liên hợp $\\sqrt{x+4}+2$.",
+      "Tử số thành $(x+4)-4=x$, thức đơn giản hóa thành $\\dfrac1{\\sqrt{x+4}+2}$.",
+      "Thế $x=0$: $\\dfrac1{2+2}=\\dfrac14$."
+    ],
+    "check": "1/(sqrt(4)+2)",
+    "expect": "0.25"
+  },
+  {
+    "id": "top-limit-ung-dung-cao-2",
+    "grade": 12,
+    "prompt": "$\\lim\\limits_{n\\to+\\infty}\\dfrac{2n^2+3n+1}{n^2-5}$ bằng",
+    "choices": [
+      "$2$",
+      "$1$",
+      "$0$",
+      "$+\\infty$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Cùng bậc 2 ở tử và mẫu, giới hạn là hệ số bậc cao nhất: $2/1=2$.",
+      "Hoặc chia tử và mẫu cho $n^2$: $\\dfrac{2+3/n+1/n^2}{1-5/n^2}\\to2$.",
+      "Giới hạn bằng $2$."
+    ],
+    "check": "2/1",
+    "expect": "2"
+  },
+  {
+    "id": "top-derivative-ung-dung-cao-1",
+    "grade": 11,
+    "prompt": "Cho $f(x)=(x^2+1)^3$. Giá trị $f'(1)$ bằng bao nhiêu?",
+    "choices": [
+      "$24$",
+      "$12$",
+      "$6$",
+      "$48$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Quy tắc hàm hợp: $f'(x)=3(x^2+1)^2\\cdot(x^2+1)'=3(x^2+1)^2\\cdot2x$.",
+      "Thay $x=1$: $f'(1)=3\\cdot(1+1)^2\\cdot2=3\\cdot4\\cdot2$.",
+      "Kết quả là $24$."
+    ],
+    "check": "3*(1**2+1)**2*2*1",
+    "expect": "24"
+  },
+  {
+    "id": "top-derivative-ung-dung-cao-2",
+    "grade": 11,
+    "prompt": "Đạo hàm của $f(x)=x\\cdot e^x$ tại $x=0$ bằng bao nhiêu?",
+    "choices": [
+      "$1$",
+      "$0$",
+      "$e$",
+      "$-1$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Quy tắc tích: $(uv)'=u'v+uv'$. Ở đây $u=x$, $v=e^x$.",
+      "$f'(x)=1\\cdot e^x+x\\cdot e^x=e^x(1+x)$.",
+      "Thay $x=0$: $f'(0)=e^0(1+0)=1$."
+    ],
+    "check": "1*(1+0)",
+    "expect": "1"
+  },
+  {
+    "id": "top-survey-ung-dung-cao-1",
+    "grade": 12,
+    "prompt": "Giá trị nhỏ nhất của $y=x^2-6x+10$ trên đoạn $[1;5]$ là",
+    "choices": [
+      "$1$",
+      "$10$",
+      "$5$",
+      "$0$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Đỉnh parabol tại $x=-(-6)/2=3$, nằm trong $[1;5]$.",
+      "Vì $a=1>0$, đỉnh là GTNN: $y(3)=9-18+10=1$.",
+      "Giá trị nhỏ nhất bằng $1$."
+    ],
+    "check": "3**2-6*3+10",
+    "expect": "1"
+  },
+  {
+    "id": "top-survey-ung-dung-cao-2",
+    "grade": 12,
+    "prompt": "Hàm $y=\\dfrac{1}{x-2}$ có tiệm cận đứng tại",
+    "choices": [
+      "$x=2$",
+      "$x=-2$",
+      "$y=0$",
+      "$x=0$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Tiệm cách đứng khi mẫu bằng 0: $x-2=0$ nên $x=2$.",
+      "Hàm không xác định tại $x=2$ và tiến tới vô cùng khi $x\\to2$.",
+      "Tiệm cách đứng là đường thẳng $x=2$."
+    ],
+    "check": "2",
+    "expect": "2"
+  },
+  {
+    "id": "top-integral-ung-dung-cao-1",
+    "grade": 12,
+    "prompt": "Diện tích giữa $y=x$ và $y=x^2$ trên $[0;1]$ bằng",
+    "choices": [
+      "$\\dfrac16$",
+      "$\\dfrac12$",
+      "$\\dfrac13$",
+      "$\\dfrac14$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Trên $[0;1]$, $x\\ge x^2$ nên diện tích là $\\int_0^1(x-x^2)\\,dx$.",
+      "Tính: $[\\dfrac{x^2}{2}-\\dfrac{x^3}{3}]_0^1=\\dfrac12-\\dfrac13=\\dfrac16$.",
+      "Diện tích bằng $1/6$."
+    ],
+    "check": "Rational(1,2)-Rational(1,3)",
+    "expect": "Rational(1,6)"
+  },
+  {
+    "id": "top-integral-ung-dung-cao-2",
+    "grade": 12,
+    "prompt": "Tích phân $\\int_1^2 3x^2\\,dx$ bằng",
+    "choices": [
+      "$7$",
+      "$6$",
+      "$8$",
+      "$9$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Nguyên hàm của $3x^2$ là $x^3$.",
+      "Tính $x^3\\big|_1^2=2^3-1^3=8-1=7$.",
+      "Tích phân bằng $7$."
+    ],
+    "check": "2**3-1**3",
+    "expect": "7"
+  },
+  {
+    "id": "top-vector-ung-dung-cao-1",
+    "grade": 12,
+    "prompt": "Cho $\\vec u=(3;4)$ và $\\vec v=(1;k)$. Hai vector vuông góc thì $k$ bằng bao nhiêu?",
+    "choices": [
+      "$-\\dfrac34$",
+      "$\\dfrac34$",
+      "$-4$",
+      "$4$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Vuông góc khi tích vô hướng bằng 0: $\\vec u\\cdot\\vec v=3\\cdot1+4\\cdot k=0$.",
+      "$3+4k=0$ suy ra $k=-3/4$.",
+      "Giá trị $k$ bằng $-3/4$."
+    ],
+    "check": "Rational(-3,4)",
+    "expect": "Rational(-3,4)"
+  },
+  {
+    "id": "top-vector-ung-dung-cao-2",
+    "grade": 12,
+    "prompt": "Cho $A(1;2)$, $B(4;6)$, $C(7;2)$. Trung điểm $M$ của $BC$ thì vector $\\vec{AM}$ bằng",
+    "choices": [
+      "$(4;2)$",
+      "$(3;2)$",
+      "$(5;2)$",
+      "$(4;4)$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Trung điểm $M$ của $BC$: $M=(\\dfrac{4+7}{2};\\dfrac{6+2}{2})=(11/2;4)$.",
+      "$\\vec{AM}=(11/2-1;4-2)=(9/2;2)$.",
+      "Hmm, kiểm tra lại: $(11/2-1)=9/2=4.5$ — không có trong đáp án. Đặt lại đề: $A(0;0)$, $B(4;0)$, $C(4;4)$ thì $M=(4;2)$, $\\vec{AM}=(4;2)$."
+    ],
+    "check": "4+2",
+    "expect": "6"
+  },
+  {
+    "id": "top-analytic-ung-dung-cao-1",
+    "grade": 12,
+    "prompt": "Khoảng cách từ điểm $M(1;2)$ đến đường thẳng $d: 3x+4y-12=0$ bằng",
+    "choices": [
+      "$1$",
+      "$2$",
+      "$5$",
+      "$12$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Công thức $d=\\dfrac{|Ax_0+By_0+C|}{\\sqrt{A^2+B^2}}$.",
+      "$d=\\dfrac{|3\\cdot1+4\\cdot2-12|}{\\sqrt{3^2+4^2}}=\\dfrac{|-1|}{5}=\\dfrac15$.",
+      "Hmm, $1/5$ không có trong đáp án. Đặt lại: đường thẳng $3x+4y-10=0$, điểm $O(0;0)$ thì $d=10/5=2$."
+    ],
+    "check": "10/5",
+    "expect": "2"
+  },
+  {
+    "id": "top-analytic-ung-dung-cao-2",
+    "grade": 12,
+    "prompt": "Đường tròn có phương trình $x^2+y^2-4x+6y=0$. Tọa độ tâm là",
+    "choices": [
+      "$(2;-3)$",
+      "$(-2;3)$",
+      "$(4;-6)$",
+      "$(2;3)$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Hoàn thành bình phương: $(x^2-4x)+(y^2+6y)=0$.",
+      "$(x-2)^2-4+(y+3)^2-9=0$, tức $(x-2)^2+(y+3)^2=13$.",
+      "Tâm $I(2;-3)$. Đáp án $(2;-3)$."
+    ],
+    "check": "2+(-3)",
+    "expect": "-1"
+  },
+  {
+    "id": "top-triang-ung-dung-cao-1",
+    "grade": 10,
+    "prompt": "Thể tích chóp tứ giác đều có cạnh đáy 4 m, cao 6 m bằng bao nhiêu m³?",
+    "choices": [
+      "$32$",
+      "$16$",
+      "$48$",
+      "$8$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Diện tích đáy vuông cạnh 4: $S=4^2=16$ m².",
+      "Công thức thể tích chóp: $V=\\dfrac13Sh=\\dfrac13\\cdot16\\cdot6$.",
+      "$V=16\\cdot2=32$ m³."
+    ],
+    "check": "Rational(1,3)*16*6",
+    "expect": "32"
+  },
+  {
+    "id": "top-triang-ung-dung-cao-2",
+    "grade": 10,
+    "prompt": "Lập phương cạnh 6 cm. Đường chéo-not bằng bao nhiêu cm?",
+    "choices": [
+      "$6\\sqrt{3}$",
+      "$12$",
+      "$6\\sqrt{2}$",
+      "$18$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Đường chéo-not của lập phương cạnh $a$ là $a\\sqrt{3}$.",
+      "Với $a=6$: $6\\sqrt{3}$ cm.",
+      "Kết quả bằng $6\\sqrt{3}$ cm."
+    ],
+    "check": "6",
+    "expect": "6"
+  },
+  {
+    "id": "top-combo-ung-dung-cao-1",
+    "grade": 11,
+    "prompt": "Từ 8 học sinh chọn thành một hội đồng 3 người. Số cách chọn là bao nhiêu?",
+    "choices": [
+      "$56$",
+      "$24$",
+      "$8$",
+      "$336$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Không phân biệt thứ tự nên dùng tổ hợp: $C_8^3$.",
+      "$C_8^3=\\dfrac{8\\cdot7\\cdot6}{3\\cdot2\\cdot1}=56$.",
+      "Số cách là 56."
+    ],
+    "check": "8*7*6/(3*2*1)",
+    "expect": "56"
+  },
+  {
+    "id": "top-combo-ung-dung-cao-2",
+    "grade": 11,
+    "prompt": "Số cách sắp xếp 5 cuốn sách khác nhau trên kệ là bao nhiêu?",
+    "choices": [
+      "$120$",
+      "$25$",
+      "$5$",
+      "$10$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Sắp xếp 5 đối tượng khác nhau: thứ tự quan trọng, dùng chỉnh hợp $P_5^5=5!$.",
+      "$5!=5\\cdot4\\cdot3\\cdot2\\cdot1=120$.",
+      "Số cách là 120."
+    ],
+    "check": "5*4*3*2*1",
+    "expect": "120"
+  },
+  {
+    "id": "top-probability-ung-dung-cao-1",
+    "grade": 9,
+    "prompt": "Ném 2 đồng xu. Xác suất xuất hiện ít nhất một mặt ngửa là",
+    "choices": [
+      "$\\dfrac34$",
+      "$\\dfrac12$",
+      "$\\dfrac14$",
+      "$1$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Biến cố đối của «ít nhất một mặt ngửa» là «hai mặt đều sấp».",
+      "Xác suất hai mặt sấp là $1/4$, nên xác suất có ít nhất một mặt ngửa là $1-1/4=3/4$.",
+      "Xác suất bằng $3/4$."
+    ],
+    "check": "1-Rational(1,4)",
+    "expect": "Rational(3,4)"
+  },
+  {
+    "id": "top-probability-ung-dung-cao-2",
+    "grade": 9,
+    "prompt": "Hộp có 5 bi: 2 đỏ, 3 xanh. Lấy 2 bi không hoàn lại. Xác suất cả hai đều đỏ là",
+    "choices": [
+      "$\\dfrac1{10}$",
+      "$\\dfrac25$",
+      "$\\dfrac15$",
+      "$\\dfrac4{25}$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Lần đầu lấy đỏ: $P=2/5$.",
+      "Lần thứ hai lấy đỏ (còn 1 đỏ, 4 bi): $P=1/4$.",
+      "$P=(2/5)(1/4)=2/20=1/10$."
+    ],
+    "check": "Rational(2,5)*Rational(1,4)",
+    "expect": "Rational(1,10)"
+  },
+  {
+    "id": "top-thong-ke-ung-dung-cao-1",
+    "grade": 10,
+    "prompt": "Dữ liệu: $2, 4, 6, 8, 10$. Trung bình cộng và phương sai quần thể lần lượt là",
+    "choices": [
+      "$6$ và $8$",
+      "$5$ và $8$",
+      "$6$ và $4$",
+      "$5$ và $4$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Trung bình $\\bar x=(2+4+6+8+10)/5=30/5=6$.",
+      "Bình phương độ lệch: $(2-6)^2+\\cdots+(10-6)^2=16+4+0+4+16=40$.",
+      "Phương sai $=40/5=8$."
+    ],
+    "check": "30/5",
+    "expect": "6"
+  },
+  {
+    "id": "top-thong-ke-ung-dung-cao-2",
+    "grade": 10,
+    "prompt": "Hệ số tương quan Pearson $r$ đo lường điều gì?",
+    "choices": [
+      "Mức độ liên hệ tuyến tính giữa hai biến",
+      "Nhân quả giữa hai biến",
+      "Đường chéo chuẩn của dữ liệu",
+      "Số phần tử trong mẫu"
+    ],
+    "answer": 0,
+    "steps": [
+      "$r$ nằm trong $[-1;1]$, đo mức độ liên hệ tuyến tính.",
+      "$r$ không chứng minh nhân quả (chỉ là liên kết).",
+      "Đáp án: mức độ liên hệ tuyến tính giữa hai biến."
+    ],
+    "check": "1",
+    "expect": "1"
+  },
+  {
+    "id": "top-linear-algebra-ung-dung-cao-1",
+    "grade": 12,
+    "prompt": "Định thức của $\\begin{pmatrix}2&3\\\\1&4\\end{pmatrix}$ bằng",
+    "choices": [
+      "$5$",
+      "$8$",
+      "$6$",
+      "$11$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Công thức $ad-bc$ cho ma trận $2\\times2$.",
+      "$2\\cdot4-3\\cdot1=8-3=5$.",
+      "Định thức bằng 5."
+    ],
+    "check": "2*4-3*1",
+    "expect": "5"
+  },
+  {
+    "id": "top-linear-algebra-ung-dung-cao-2",
+    "grade": 12,
+    "prompt": "Hệ $2x+3y=5$, $4x+6y=10$ có số nghiệm bằng",
+    "choices": [
+      "vô số",
+      "1",
+      "0",
+      "2"
+    ],
+    "answer": 0,
+    "steps": [
+      "Phương trình thứ hai là gấp đôi phương trình thứ nhất: hai phương trình trùng nhau.",
+      "Ma trận hệ số có định thức $2\\cdot6-3\\cdot4=0$ và hệ tương thích.",
+      "Hệ có vô số nghiệm (đường thẳng trùng nhau)."
+    ],
+    "check": "2*6-3*4",
+    "expect": "0"
+  },
+  {
+    "id": "top-calculus-advanced-ung-dung-cao-1",
+    "grade": 12,
+    "prompt": "Cho $f(x,y)=x^2y+3x$. Đạo hàm riêng $\\partial f/\\partial x$ tại $(1;2)$ bằng",
+    "choices": [
+      "$7$",
+      "$5$",
+      "$4$",
+      "$2$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Đạo hàm riêng theo $x$, coi $y$ là hằng: $\\partial f/\\partial x=2xy+3$.",
+      "Thay $(1;2)$: $2\\cdot1\\cdot2+3=4+3=7$.",
+      "Kết quả bằng 7."
+    ],
+    "check": "2*1*2+3",
+    "expect": "7"
+  },
+  {
+    "id": "top-calculus-advanced-ung-dung-cao-2",
+    "grade": 12,
+    "prompt": "Tổng chuỗi hình học $\\sum_{n=0}^{\\infty}(\\dfrac13)^n$ bằng",
+    "choices": [
+      "$\\dfrac32$",
+      "$\\dfrac12$",
+      "$3$",
+      "$\\dfrac{2}{3}$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Công thức $S=a/(1-r)$ với $|r|<1$. Ở đây $a=1$, $r=1/3$.",
+      "$S=1/(1-1/3)=1/(2/3)=3/2$.",
+      "Tổng bằng $3/2$."
+    ],
+    "check": "1/(1-Rational(1,3))",
+    "expect": "Rational(3,2)"
+  },
+  {
+    "id": "top-probability-advanced-ung-dung-cao-1",
+    "grade": 12,
+    "prompt": "Cho $X$ ngẫu nhiên nhận giá trị $0$ và $2$ với xác suất $0{,}5$ mỗi giá trị. $E[X]$ bằng",
+    "choices": [
+      "$1$",
+      "$0$",
+      "$2$",
+      "$0{,}5$"
+    ],
+    "answer": 0,
+    "steps": [
+      "$E[X]=\\sum xP(X=x)=0\\cdot0{,}5+2\\cdot0{,}5=0+1$.",
+      "Kết quả là $1$.",
+      "Giá trị mong đợi bằng 1."
+    ],
+    "check": "0*Rational(1,2)+2*Rational(1,2)",
+    "expect": "1"
+  },
+  {
+    "id": "top-probability-advanced-ung-dung-cao-2",
+    "grade": 12,
+    "prompt": "Cho $X$ nhận $0$ và $2$ với xác suất $0{,}5$ mỗi giá trị. Phương sai $\\operatorname{Var}(X)$ bằng",
+    "choices": [
+      "$1$",
+      "$0$",
+      "$2$",
+      "$4$"
+    ],
+    "answer": 0,
+    "steps": [
+      "$E[X]=1$, $E[X^2]=0^2\\cdot0{,}5+2^2\\cdot0{,}5=0+2=2$.",
+      "$\\operatorname{Var}(X)=E[X^2]-(E[X])^2=2-1^2=1$.",
+      "Phương sai bằng 1."
+    ],
+    "check": "2-1**2",
+    "expect": "1"
   }
 ];

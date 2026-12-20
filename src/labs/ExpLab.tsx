@@ -24,7 +24,6 @@ export function ExpLab() {
   const { values, patch, playing, stop, choose, togglePlayback } = useLessonState("exp", expInit, expRange);
   const hit = useRef<Hit>(NONE);
   const which = useRef<1 | 2>(1);
-  const dragging = useRef(false);
   const scene = values.scene ?? 0;
   const base = values.base ?? 2;
   const x = values.x ?? 2;
@@ -81,10 +80,9 @@ export function ExpLab() {
     const d2 = (p.x - g.hx2) ** 2 + (p.y - g.hy2) ** 2;
     if (d1 > 48 ** 2 && d2 > 48 ** 2) return;
     which.current = d2 < d1 ? 2 : 1;
-    dragging.current = true;
-    event.currentTarget.setPointerCapture(event.pointerId);
     stop();
     apply(p.x);
+    return true;
   };
 
   const apply = (px: number) => {
@@ -110,7 +108,7 @@ export function ExpLab() {
           { id: 2, vi: "Phân rã", en: "Decay" },
         ]}
       />
-      <DragGraph draw={draw} label={live} dragging={dragging} onPointerDown={onDown}
+      <DragGraph draw={draw} label={live} onStart={onDown}
         onDrag={(event) => { apply(point(event).x); }} />
       <Live text={live} />
       {scene === 0 ? (

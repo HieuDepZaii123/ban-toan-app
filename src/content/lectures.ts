@@ -87,6 +87,10 @@ export const lectures: Record<CardId, [LectureVideo, LectureVideo]> = {
     { slot: "calculus-advanced-basic", youtubeId: "", title: "Chuỗi và hội tụ", level: "basic" },
     { slot: "calculus-advanced-exam", youtubeId: "", title: "Đạo hàm riêng và tích phân bội", level: "exam" },
   ],
+  distributions: [
+    { slot: "distributions-basic", youtubeId: "", title: "Nhị thức và Poisson", level: "basic" },
+    { slot: "distributions-exam", youtubeId: "", title: "Phân phối liên tục", level: "exam" },
+  ],
   "probability-advanced": [
     { slot: "probability-advanced-basic", youtubeId: "", title: "Biến ngẫu nhiên, kỳ vọng và phương sai", level: "basic" },
     { slot: "probability-advanced-exam", youtubeId: "", title: "Phân phối chuẩn và định lý giới hạn trung tâm", level: "exam" },

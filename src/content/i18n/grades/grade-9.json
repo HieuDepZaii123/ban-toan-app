@@ -42,6 +42,8 @@
 "Bình phương toàn bộ hiệu vừa tính. Ta tính được (-3-6)² = 81.": "Square the entire difference. We get (-3-6)² = 81.",
 "Tính hiệu giữa giá trị thật và dự đoán. Bình phương toàn bộ hiệu vừa tính.": "Subtract the prediction from the observation. Square the entire difference.",
 "Bình phương của hiệu khác hiệu hai bình phương nói chung.": "A squared difference generally differs from a difference of squares.",
+"Giá trị lớn nhất.": "A maximum.",
+"Giá trị nhỏ nhất.": "A minimum.",
 "Với $b\\ge 0$, $\\sqrt{a^2 b}=|a|\\sqrt{b}$. Căn số học không âm, nên thừa số đưa ra ngoài căn là trị tuyệt đối của $a$, không phải chính $a$ khi $a$ âm.": "With $b\\ge 0$, $\\sqrt{a^2 b}=|a|\\sqrt{b}$. Since the principal square root is non-negative, the factor taken outside the radical is the absolute value of $a$, not exactly $a$ when $a$ is negative.",
 "Rút gọn $\\sqrt{12}$.": "Simplify $\\sqrt{12}$.",
 "Viết $12=2^2\\cdot 3$.": "Write $12=2^2\\cdot 3$.",

@@ -26,5 +26,5 @@
     "noFallthroughCasesInSwitch": true
   },
   "include": ["src"],
-  "exclude": ["src/pages/api/chat"]
+  "exclude": ["src/ui/ChatPanel.tsx"]
 }
