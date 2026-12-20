@@ -15,6 +15,8 @@ async function ready() {
 if (!(await ready())) {
   if (process.env.BASE_URL || process.env.BASE) throw new Error(`Unavailable server: ${BASE}`);
   server = spawn("npx", ["vite", "preview", "--port", "43993", "--strictPort"], { stdio: "ignore", detached: true });
+  // Let Node reach the exit handler even while our detached preview is running.
+  server.unref();
   process.on("exit", () => { if (server?.pid) { try { process.kill(-server.pid); } catch { /* already stopped */ } } });
   const deadline = Date.now() + 30000;
   while (!(await ready())) {
