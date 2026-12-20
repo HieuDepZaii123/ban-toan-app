@@ -71,7 +71,7 @@ export function ResearchIdeasPage() {
           <select id="project-topic" style={{maxWidth:"100%"}} value={selected} onChange={e => filter(grade, e.target.value)}>
             <option value="">{t(lang, "Tất cả", "All")}</option>
             {chapters.map((c,i) => <option key={c.id} value={"c-"+c.id}>{i+1}. {lang === "en" ? c.titleEn : c.title}</option>)}
-            {topics.map(({card}) => <option key={card.id} value={card.id}>{t(lang, card.title, card.titleEn)}</option>)}
+            {topics.filter(({card}, i) => topics.findIndex(item => item.card.id === card.id) === i).map(({card}) => <option key={card.id} value={card.id}>{t(lang, card.title, card.titleEn)}</option>)}
           </select>
           {!grade && <small>{t(lang,"Chọn lớp 1–12 để xem dự án theo từng chương sách.","Select a grade from 1 to 12 for projects from each chapter.")}</small>}
         </div>

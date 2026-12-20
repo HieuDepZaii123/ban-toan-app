@@ -30,7 +30,7 @@ const rows: [string,string,string,string,string,number][] = [
 ];
 
 export const questions: Question[] = rows.map(([model, vi, en, rule, calculation, result], i) => {
-  const answer = ([2,0,3,1] as const)[i % 4]!;
+  const answer = 0;
   const choices: Question["choices"] = [String(result - 1), String(result + 1), String(result * 2 + 1), String(result + 2)];
   choices[answer] = String(result);
   return {

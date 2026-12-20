@@ -36,7 +36,7 @@ test("chapter links and grade changes show only matching projects", async () => 
   fireEvent.change(container.querySelector("#project-topic")!, {target:{value:"probability"}});
   expect(visible()).toHaveLength(2);
   fireEvent.change(container.querySelector("#project-grade")!, {target:{value:"university"}});
-  expect(visible()).toHaveLength(3);
+  expect(visible()).toHaveLength(topics.filter(card => card.grade === "university").length);
 });
 
 for (const lang of ["vi", "en"] as const) {

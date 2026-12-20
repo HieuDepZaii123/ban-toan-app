@@ -14,7 +14,7 @@ function combination(n: number, k: number): number {
 export const probabilityAdvancedStudies: Study[] = [
   {
     id: "pa-r-bernoulli",
-    topic: "probability-advanced",
+    topic: "distributions",
     title: "Kỳ vọng Bernoulli",
     titleEn: "Bernoulli expectation",
     question: R`Cho $X\sim \operatorname{Bernoulli}(p)$, tức $P(X=1)=p$, $P(X=0)=1-p$. Kỳ vọng $E[X]$ là gì?`,

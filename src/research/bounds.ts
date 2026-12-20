@@ -56,5 +56,6 @@ export const lessonBounds: Record<string, { init: Record<string, number>; range:
   "thong-ke": { init: statsInit, range: statsRange },
   "linear-algebra": { init: laInit, range: laRange },
   "calculus-advanced": { init: caInit, range: caRange },
+  distributions: { init: paInit, range: paRange },
   "probability-advanced": { init: paInit, range: paRange },
 };

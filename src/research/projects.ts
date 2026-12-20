@@ -421,6 +421,21 @@ export const projects: { study: string; vi: Copy; en: Copy }[] = [
     }
   },
   {
+    study: "pa-r-bernoulli",
+    vi: {
+      title: "Trung bình của biến chỉ báo",
+      question: "Vì sao trung bình của kết quả 0 và 1 chính là tần suất thành công?",
+      steps: ["Thử p bằng 0, 0,5 và 1.", "Ghi số lần thành công trong 20 lần thử.", "So sánh trung bình mẫu với kỳ vọng p."],
+      output: "Bảng kết quả và giải thích chênh lệch."
+    },
+    en: {
+      title: "Mean of an indicator",
+      question: "Why does the mean of zeroes and ones equal the success rate?",
+      steps: ["Try p equal to 0, 0.5 and 1.", "Record successes in 20 trials.", "Compare the sample mean with the expectation p."],
+      output: "A table and an explanation of the differences."
+    }
+  },
+  {
     study: "pa-r-binomial",
     vi: {
       title: "Độ biến động số lần thành công",

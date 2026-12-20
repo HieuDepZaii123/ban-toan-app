@@ -34,7 +34,7 @@ export const studyBriefs = [
   { id: "la-r-eigen", topic: "linear-algebra", title: "Vết và tổng giá trị riêng", titleEn: "Trace and eigenvalue sum" },
   { id: "ca-r-geom", topic: "calculus-advanced", title: "Tổng chuỗi hình học", titleEn: "Geometric series sum" },
   { id: "ca-r-partial", topic: "calculus-advanced", title: "Đạo hàm riêng của hàm bậc hai", titleEn: "Partial derivative of a quadratic" },
-  { id: "pa-r-bernoulli", topic: "probability-advanced", title: "Kỳ vọng Bernoulli", titleEn: "Bernoulli expectation" },
+  { id: "pa-r-bernoulli", topic: "distributions", title: "Kỳ vọng Bernoulli", titleEn: "Bernoulli expectation" },
   { id: "pa-r-binomial", topic: "probability-advanced", title: "Phương sai nhị thức", titleEn: "Binomial variance" },
 ] as const;
 
