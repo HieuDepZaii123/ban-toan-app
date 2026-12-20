@@ -1,3 +1,4 @@
+import "./tutorLayout.css";
 ﻿import { localReply } from "./localTutor.ts";
 import { useEffect, useRef, useState } from "react";
 import { routePath } from "../lib/langPath.ts";
@@ -19,6 +20,7 @@ import { TOPIC_QUICK, topicById } from "./tutorCopy.ts";
 type Turn = { role: "user" | "assistant"; content: string };
 type TutorMode = "hint" | "solve" | "check";
 type ChatState = {
+  transcription?: string;
   reply?: string;
   text?: string;
   message?: string;
@@ -89,13 +91,19 @@ function loadHistory(): Turn[] {
   }
 }
 
-export function ChatPanel({ onClose }: { onClose: () => void }) {
+export function ChatPanel({ onClose, question }: { onClose: () => void; question?: {text:string} | undefined }) {
   const lang = useLang();
   const { path } = useRoute();
   const studying = topicById(sheetId(routePath(path)));
   const examples = studying && lang === "vi" ? TOPIC_QUICK[studying.id] : (lang === "en" ? QUICK_EN : QUICK);
   const [turns, setTurns] = useState<Turn[]>(loadHistory);
   const [draft, setDraft] = useState("");
+  const [review,setReview]=useState<{image:string;checked:string|null}|null>(null);
+  const reviewing=!!review;
+  const pending=!!review && (review.checked!==draft || !draft.trim() || draft.length>1500);
+  useEffect(()=>{
+    if (question) setDraft(old=>old.includes(question.text) ? old : [old,question.text].filter(Boolean).join("\n"));
+  },[question]);
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState("");
   const [premiumAsk, setPremiumAsk] = useState(false);
@@ -140,6 +148,7 @@ export function ChatPanel({ onClose }: { onClose: () => void }) {
   /** The device's own camera app, for browsers without a live camera view. */
   const snap = useRef<HTMLInputElement>(null);
   const box = useRef<HTMLTextAreaElement>(null);
+  useEffect(()=>{if(reviewing)box.current?.focus()},[reviewing]);
   const scroller = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -179,6 +188,7 @@ export function ChatPanel({ onClose }: { onClose: () => void }) {
 
   /** Open a chosen, pasted or dropped picture in the studio for cropping. */
   function openPhoto(file: Blob | undefined | null): void {
+    if(review)return;
     if (busy) return;
     if (!file) return;
     if (!offline && !isPremium) return premiumOnly();
@@ -188,6 +198,7 @@ export function ChatPanel({ onClose }: { onClose: () => void }) {
   }
 
   function openCamera(): void {
+    if(review)return;
     if (!offline && !isPremium) return premiumOnly();
     setNote("");
     if (canUseCamera()) setStudio({ kind: "camera" });
@@ -205,7 +216,7 @@ export function ChatPanel({ onClose }: { onClose: () => void }) {
     const typed = (text ?? draft).trim();
     const attached = text === undefined ? photo : null;
     const content = typed || (attached ? t(lang, "Đề bài trong ảnh.", "The problem is in the photo.") : "");
-    if (!content || busy) return;
+    if (!content || busy || pending || (review && text!==undefined)) return;
     const localMode = !offline && (mock || url.trim() !== "");
     if (localMode && usedToday() >= LOCAL_LIMIT) {
       setNote(t(lang, `Hết ${LOCAL_LIMIT} tin mẫu hôm nay. Mai tiếp, hoặc bỏ chế độ mẫu để dùng máy chủ.`, `The ${LOCAL_LIMIT} sample messages for today are used.`));
@@ -270,11 +281,16 @@ export function ChatPanel({ onClose }: { onClose: () => void }) {
         });
         const body = await res.json() as ChatState;
         setMeta(body);
+        if(attached && body.transcription){
+          setNote(body.reply??"");setReview({image:attached,checked:null});
+          setDraft(old=>[body.transcription,old].filter(Boolean).join("\n"));
+        }
         reply = body.reply || "";
         if (!reply) setNote(body.message || t(lang, "Trợ lý chưa trả lời được.", "The tutor did not answer."));
       }
       if (!reply && text === undefined) setDraft(current => current || typed);
       if (reply) {
+        if(review)setReview(null);
         const answer: Turn = { role: "assistant", content: reply };
         setTurns((current) => [...current, answer].slice(-12));
       }
@@ -301,6 +317,7 @@ export function ChatPanel({ onClose }: { onClose: () => void }) {
     <section
       className={`chat-panel${dragging ? " is-dropping" : ""}`}
       role="dialog"
+      data-review={review ? "true" : undefined}
       aria-label={t(lang, "Trợ lý toán", "Math tutor")}
       onDragOver={(event) => {
         if (!Array.from(event.dataTransfer.types).includes("Files")) return;
@@ -318,9 +335,10 @@ export function ChatPanel({ onClose }: { onClose: () => void }) {
       }}
     >
       <header className="chat-head">
-        <b>{t(lang, "Hỏi toán", "Ask maths")}</b>
+        <h2>{review?t(lang,"Đối chiếu đề","Review problem"):t(lang, "Hỏi toán", "Ask maths")}</h2>
         <button type="button" className="text-btn" onClick={onClose}>{t(lang, "Đóng", "Close")}</button>
       </header>
+      {!review && <>
       {offline ? <p className="chat-quota">{t(lang, "Gia sư trên máy · Văn bản và ảnh in · Không gửi câu hỏi ra ngoài", "On-device tutor · Text and printed images · Questions stay here")}</p> : <p className="chat-quota">
         {quota}{" "}
         {mock || url.trim() ? <span>{t(lang, `Mẫu trên máy: còn ${localLeft}/${LOCAL_LIMIT}.`, `On this device: ${localLeft}/${LOCAL_LIMIT} left.`)} </span> : null}
@@ -353,6 +371,13 @@ export function ChatPanel({ onClose }: { onClose: () => void }) {
           </select>
         </label>
         <p>{t(lang, "Nhập chủ đề hoặc bài làm rồi gửi. Đánh giá dựa trên bài bạn đã làm, chỉ mang tính định hướng. Các lựa chọn áp dụng khi dùng AI của ứng dụng và giữ đến khi đóng khung chat.", "Enter a topic or your working, then send. Assessment uses your attempts and is provisional. These choices apply to the app's AI and last until this panel closes.")}</p>
+      {offline && <details>
+        <summary>{t(lang,"AI sinh lời giải trên máy","On-device generation")}</summary>
+        <label><input type="checkbox" disabled={busy} checked={generate} onChange={e=>setGenerate(e.target.checked)}/>
+          {t(lang,"Thử khi bộ giải chưa có đáp án. Có thể chậm và sai.","Try on unsolved questions. May be slow or incorrect.")}</label>
+        <p>{t(lang,"Máy chủ phát triển dùng Qwen mặc định. Bản dựng cần chọn tệp GGUF tin cậy.","Development uses Qwen by default. Select a trusted GGUF file for built releases.")}</p>
+        <input type="file" accept=".gguf" disabled={busy} aria-label="GGUF" onChange={e=>setModelFile(e.target.files?.[0]??null)}/>
+      </details>}
       </details>
       <div className="chat-log" ref={scroller} aria-live="polite">
         {turns.length === 0 ? (
@@ -379,20 +404,23 @@ export function ChatPanel({ onClose }: { onClose: () => void }) {
           </p>
         ) : null}
       </div>
+      <details className="tutor-samples">
+        <summary>{t(lang,"Bài mẫu và câu hỏi nhanh","Examples and quick questions")}</summary>
       <div className="quick-row">
         {quick.map((item) => (
-          <button key={item} type="button" className="text-btn" disabled={busy || !!draft.trim() || !!photo} onClick={() => { setDraft(item); box.current?.focus(); }}>{item}</button>
+          <button key={item} type="button" className="text-btn" disabled={busy || !!draft.trim() || !!photo} onClick={(event) => { event.currentTarget.closest("details")?.removeAttribute("open"); setDraft(item); box.current?.focus(); }}>{item}</button>
         ))}
       </div>
         {(activity === "ask" || activity === "guide") && <label>
           {t(lang, "Bài thực tế · chọn rồi sửa số liệu", "Word problems · pick and edit the numbers")}
           <select value="" disabled={busy || !!draft.trim() || !!photo}
-            onChange={event => { setDraft(event.currentTarget.value); box.current?.focus(); }}>
+            onChange={event => { event.currentTarget.closest("details")?.removeAttribute("open"); setDraft(event.currentTarget.value); box.current?.focus(); }}>
             <option value="">{t(lang, "Chọn dạng bài", "Choose a problem")}</option>
             {Object.values(appliedExamples).map(example =>
               <option key={example.en[0]} value={example[lang][1]}>{example[lang][0]}</option>)}
           </select>
         </label>}
+      </details>
       <div className="chat-modes" role="radiogroup" aria-label={t(lang, "Kiểu trả lời", "Answer style")}>
         {([
           ["hint", t(lang, "Gợi ý", "Hints")],
@@ -403,6 +431,16 @@ export function ChatPanel({ onClose }: { onClose: () => void }) {
             key={id}
             type="button"
             role="radio"
+            tabIndex={id===tutorMode?0:-1}
+            onKeyDown={e=>{
+              const delta=["ArrowRight","ArrowDown"].includes(e.key)?1:["ArrowLeft","ArrowUp"].includes(e.key)?-1:0;
+              if(!delta && e.key!=="Home" && e.key!=="End")return;
+              e.preventDefault();
+              const buttons=Array.from(e.currentTarget.parentElement!.querySelectorAll("button"));
+              const index=e.key==="Home"?0:e.key==="End"?buttons.length-1:(buttons.indexOf(e.currentTarget)+delta+buttons.length)%buttons.length;
+              buttons[index]?.focus();
+              buttons[index]?.click();
+            }}
             aria-checked={tutorMode === id}
             className={`chat-mode${tutorMode === id ? " is-on" : ""}`}
             disabled={busy}
@@ -415,6 +453,7 @@ export function ChatPanel({ onClose }: { onClose: () => void }) {
           </button>
         ))}
       </div>
+      </>}
       {photo ? (
         <div className="chat-photo">
           <img src={photo} alt={t(lang, "Ảnh đề bài sẽ gửi", "Photo to send")} />
@@ -439,6 +478,7 @@ export function ChatPanel({ onClose }: { onClose: () => void }) {
               void import("./readPrint.ts").then(m => m.readPrint(url)).then(({text:value,uncertain}) => {
                 if (!value) throw Error("blank");
                 setDraft(old => [old,value].filter(Boolean).join("\n"));
+                setReview({image:url,checked:null});
                 setNote(uncertain ? t(lang,"Ảnh khó đọc. Hãy đối chiếu từng số và dấu với ảnh gốc.","Low confidence. Compare each digit and sign to the original.") : t(lang,"Kiểm tra số, dấu và số mũ trước khi gửi.","Review digits, signs and exponents before sending."));
               }).catch(() => setNote(t(lang,"Chưa đọc được. Hãy thử ảnh in rõ hơn.","Try a clearer printed image."))).finally(() => setBusy(false));
             } else setPhoto(url);
@@ -467,14 +507,7 @@ export function ChatPanel({ onClose }: { onClose: () => void }) {
           event.target.value = "";
         }}
       />
-      {offline && <details>
-        <summary>{t(lang,"AI sinh lời giải trên máy","On-device generation")}</summary>
-        <label><input type="checkbox" disabled={busy} checked={generate} onChange={e=>setGenerate(e.target.checked)}/>
-          {t(lang,"Thử khi bộ giải chưa có đáp án. Có thể chậm và sai.","Try on unsolved questions. May be slow or incorrect.")}</label>
-        <p>{t(lang,"Máy chủ phát triển dùng Qwen mặc định. Bản dựng cần chọn tệp GGUF tin cậy.","Development uses Qwen by default. Select a trusted GGUF file for built releases.")}</p>
-        <input type="file" accept=".gguf" disabled={busy} aria-label="GGUF" onChange={e=>setModelFile(e.target.files?.[0]??null)}/>
-      </details>}
-      <div className="chat-photo-row">
+      {!review && <div className="chat-photo-row">
         <button
           type="button"
           className="text-btn chat-photo-btn"
@@ -495,13 +528,22 @@ export function ChatPanel({ onClose }: { onClose: () => void }) {
         </button>
         {offline || isPremium ? null : <span className="chat-lock">Premium</span>}
         <small className="chat-photo-hint">{t(lang, "hoặc dán (Ctrl+V), kéo ảnh vào đây", "or paste (Ctrl+V) or drop a picture here")}</small>
-      </div>
+      </div>}
+      {photo && !offline && tutorMode==="solve" && <small>{t(lang,"Đọc ảnh và gửi đề đã xác nhận dùng hai lượt hỏi.","Reading the photo and sending the checked text use two requests.")}</small>}
+      {review && <div className="chat-photo-review">
+        <strong>{t(lang,"Ảnh gốc","Original image")}</strong>
+        {note && <p role="status">{note}</p>}
+        <img src={review.image} alt={t(lang,"Ảnh đề gốc","Original problem")} style={{width:"100%",maxHeight:"25vh",objectFit:"contain"}} />
+        <p role="status" id="review-signs">{t(lang,"So sánh = và ≠, < và ≤, dấu âm, số mũ, ⊥ và ∥. Sửa đề bên dưới nếu cần.","Compare = and ≠, < and ≤, minus signs, powers, ⊥ and ∥. Edit the text below if needed.")}</p>
+        {draft.length>1500 && <p role="alert">{t(lang,"Rút gọn còn 1.500 ký tự.","Shorten to 1,500 characters.")}</p>}
+      </div>}
       <form className="chat-form" onSubmit={(event) => { event.preventDefault(); void send(); }}>
-        <label className="sr" htmlFor="chat-q">{t(lang, "Câu hỏi toán", "Math question")}</label>
+        <label className={review?"review-title":"sr"} htmlFor="chat-q">{t(lang, "Câu hỏi toán", "Math question")}</label>
         <textarea
           id="chat-q"
+          aria-describedby={review?"review-signs":undefined}
           ref={box}
-          rows={2}
+          rows={review?4:2}
           value={draft}
           maxLength={1500}
           placeholder={tutorMode === "check"
@@ -510,7 +552,7 @@ export function ChatPanel({ onClose }: { onClose: () => void }) {
             : activity === "guide" ? t(lang, "Nhập đề hoặc bước bạn vừa làm", "Enter a problem or your latest step")
             : activity !== "ask" ? t(lang, "Chủ đề muốn học hoặc câu trả lời của bạn", "Topic to study or your attempt")
             : t(lang, "Hỏi vì sao hoặc nhập một bài toán…", "Ask why or enter a maths problem…")}
-          onChange={(event) => setDraft(event.target.value)}
+          onChange={(event) => {setDraft(event.target.value);if(review)setReview({...review,checked:null})}}
           onPaste={(event) => {
             const pasted = imageIn(event.clipboardData.items);
             if (!pasted) return;
@@ -524,7 +566,15 @@ export function ChatPanel({ onClose }: { onClose: () => void }) {
             }
           }}
         />
-        <button className="pay-btn" type="submit" disabled={busy || (draft.trim() === "" && !photo)}>{t(lang, "Gửi", "Send")}</button>
+        {review && <>
+        <label className="chat-check">
+          <input type="checkbox" disabled={busy||!draft.trim()||draft.length>1500} checked={!pending}
+            onChange={e=>setReview({...review,checked:e.target.checked?draft:null})}/>
+          {t(lang,"Tôi đã đối chiếu đề và ký hiệu với ảnh","I checked the problem and symbols against the image")}
+        </label>
+        </>}
+        <button className="pay-btn" type="submit" disabled={busy || pending || (draft.trim() === "" && !photo)}>{review?t(lang,"Gửi đề đã kiểm tra","Send reviewed text"):t(lang, "Gửi", "Send")}</button>
+        {review && <button type="button" disabled={busy} className="text-btn" onClick={()=>{setReview(null);setDraft("");setNote("")}}>{t(lang,"Hủy bản đọc","Discard transcription")}</button>}
       </form>
       {draft.includes("$") ? (
         <p className="chat-preview" aria-label={t(lang, "Xem công thức", "Formula preview")}><MathText text={draft} /></p>

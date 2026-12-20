@@ -17,6 +17,7 @@ describe("ChatPanel", () => {
     const user = userEvent.setup();
     const server = fakeServer({});
     renderAt("/", <ChatPanel onClose={() => undefined} />);
+    await user.click(screen.getByText("Examples and quick questions"));
     await user.selectOptions(screen.getByLabelText(/Word problems/), "Packing");
     expect(question()).toHaveValue("Pack 125 fruits into boxes holding at most 12 fruits each. What is the minimum number of boxes?");
     expect(server.sent("POST /api/chat")).toHaveLength(0);
@@ -27,6 +28,7 @@ describe("ChatPanel", () => {
     renderAt("/", <ChatPanel onClose={() => undefined} />);
     await user.click(screen.getByText("Personal tutor · choose how to learn"));
     await user.selectOptions(screen.getByLabelText("Learning activity"), "guide");
+    await user.click(screen.getByText("Examples and quick questions"));
     await user.click(screen.getByRole("button", { name: "3x − 7 = 8" }));
     expect(question()).toHaveValue("3x − 7 = 8");
     expect(server.sent("POST /api/chat")).toHaveLength(0);

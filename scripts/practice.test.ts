@@ -29,8 +29,14 @@ for (const item of sharedDrill.slice(26)) {
 
 const HAND = ["l1-cong", "l1-tru", "l1-qua", "l1-lon"];
 assert.deepEqual(handPractice.slice(0, 4).map((item) => item.id), HAND);
-const handCounts = [7, 7, 7, 7, 7, 7, 7, 11, 15, 23, 29, 49];
-assert.equal(handPractice.length, 176);
+const handCounts = [9, 9, 9, 9, 9, 9, 9, 13, 17, 25, 31, 51];
+assert.equal(handPractice.length, 200);
+for (let grade = 1; grade <= 12; grade++) {
+  const apps = questionsForGrade(grade).filter(q => q.id.startsWith(`l${grade}-vd-`));
+  assert.equal(apps.length, 2);
+  assert.equal(checkMarked(apps), 2);
+  for (const q of apps) assert.ok(dangOf(grade, q.id), q.id);
+}
 assert.deepEqual(gradePractice.slice(0, handPractice.length), handPractice);
 assert.equal(gradePractice.length, handPractice.length + 9 * 100 + 3 * 150 + 60);
 for (let grade = 1; grade <= 9; grade += 1) {

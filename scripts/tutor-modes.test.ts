@@ -74,7 +74,8 @@ const photo = await post(paid, { ...PREMIUM, image: JPEG });
 assert.equal(photo.status, 200);
 assert.equal(calls.at(-1)?.image?.mediaType, "image/jpeg");
 assert.equal(calls.at(-1)?.image?.data[0], 0xff, "JPEG bytes decoded");
-assert.ok(calls.at(-1)?.instructions.includes("attached a photo"));
+assert.ok(calls.at(-1)?.instructions.includes("Đọc ảnh đề bài trước"));
+assert.ok(calls.at(-1)?.instructions.includes("Nếu ảnh mờ, hỏi lại"));
 
 // Bad images are refused, even for Premium.
 for (const bad of ["data:image/gif;base64,R0lGOD", "data:text/html;base64,PGgxPg==", "https://example.com/a.jpg", `data:image/png;base64,${"A".repeat(2_000_001)}`, 42]) {

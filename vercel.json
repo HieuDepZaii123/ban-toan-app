@@ -1,5 +1,11 @@
 {
-  "buildCommand": "npm run build",
+  "buildCommand": "node scripts/prepare-sympy.mjs && npm run build",
+  "functions": {
+    "api/chat.ts": {
+      "maxDuration": 60,
+      "includeFiles": "{node_modules/pyodide/**,server/chat/sympy_check.py,server/chat/sympyWorker.mjs}"
+    }
+  },
   "outputDirectory": "dist",
   "headers": [
     {

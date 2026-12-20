@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { useLang } from "../ui/useLang.ts";
+import { StudyButton, polygonStudy, diskStudy } from "./FigureStudy.tsx";
 import type { Pt } from "./plane.ts";
 import { composite, extend, perpendicular, distance, type Triangle } from "./composite.ts";
 import { download } from "./downloadDrawing.ts";
@@ -453,6 +454,10 @@ export function Composite() {
   return (
     <section className="geometryStudio compositeStudio">
       <h2>{t("Dựng hình phức hợp nhiều thành phần", "Multi-layer construction")}</h2>
+      {figure && <>
+        <StudyButton data={polygonStudy("△ABC",[tri.a,tri.b,tri.c].map(p=>({x:p.x/UNIT,y:-p.y/UNIT})),vi)}/>
+        <StudyButton data={diskStudy(t("Ngoại tiếp","Circumcircle"),figure.circumradius/UNIT)}/>
+      </>}
       <p>
         {t(
           "Chọn các lớp muốn xem. Kéo đỉnh hoặc dùng phím mũi tên để thay đổi tam giác.",

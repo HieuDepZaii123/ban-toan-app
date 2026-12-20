@@ -4,6 +4,7 @@ import hosting from "./vercel.json" with { type: "json" };
 import { defineConfig, type Plugin } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 import { payApi } from "./server/pay/vitePlugin.ts";
+import { boardLean } from "./server/boardLean.ts";
 import { optionalAssets } from "./scripts/build/offlineAssets.ts";
 import { vendorData } from "./scripts/vendorData.ts";
 import { offlineShell } from "./scripts/build/offlineShell.ts";
@@ -61,6 +62,7 @@ export default defineConfig({
     seoBase(),
     react(),
     payApi(),
+    boardLean(),
     VitePWA({
       registerType: "autoUpdate",
       injectRegister: null,

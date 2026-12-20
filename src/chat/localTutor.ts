@@ -30,12 +30,14 @@ export function localReply(...args: Parameters<typeof tutorMath>) {
   const checked=(reply:string)=>suspectSteps(reply,text).length
     ? (en?"I cannot verify this yet. The calculations conflict.":"Mình chưa kiểm chứng được bài này vì các phép tính mâu thuẫn.")
     : reply;
+  const math = tutorMath(...args);
+  if (math?.verified) return math.fallback;
   const topic=classify(text);
   if(!en && args[2]==="solve"){
     const verified=examTools(text)??sequence(text,topic)??methodSolve(text);
     if(verified)return checked(verified);
   }
-  const exact = tutorMath(...args)?.fallback;
+  const exact = math?.fallback;
   if (exact) return checked(exact);
   const tip = tips[topic]?.[en ? 1 : 0];
   const clarify = en ? "I cannot verify this yet. Please provide the expression and what to find." : "Mình chưa kiểm chứng được bài này. Hãy ghi rõ biểu thức và đại lượng cần tìm.";

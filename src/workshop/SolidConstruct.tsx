@@ -1,4 +1,6 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
+import { BoardContext } from "./TriangleBridge.tsx";
+import { StudyButton, type Study } from "./FigureStudy.tsx";
 import { t } from "../lib/text.ts";
 import { MathText } from "../ui/MathText.tsx";
 import { useLang } from "../ui/useLang.ts";
@@ -37,6 +39,7 @@ function volume(mixed: number) {
 }
 
 export function SolidConstruct() {
+  const {triangle} = useContext(BoardContext);
   const lang = useLang();
   const [mode, setMode] = useState<Mode>("mp");
   const [picked, setPicked] = useState<number[]>([]);
@@ -46,6 +49,7 @@ export function SolidConstruct() {
   const [points, add] = useState(SAMPLES);
   const [inputs, edit] = useState(["3", "2", "1"]);
   const [query, check] = useState<number[]>([]);
+  const [practice,setPractice]=useState<Study|null>(null);
   const at = (indices: number[], place: number) => points[indices[place]!];
   const f = query.length === 4 ? fourPoints(at(query, 0)!, at(query, 1)!, at(query, 2)!, at(query, 3)!) : null;
   const [A, B, C, D] = query.map(pointName) as [string, string, string, string];
@@ -95,7 +99,10 @@ export function SolidConstruct() {
               );
 
   function choose(index: number) {
+    setPractice(null);
     const next = [...picked, index];
+    const given=next.map((i,j)=>"ABCDEF"[j]+vector(points[i]!)).join(" ")+
+      (mode==="giao"?" · AB ∩ (CDE)":mode==="tuyến"?" · (ABC), (DEF)":" · P = (ABC)");
     if (next.length < (mode === "tuyến" ? 6 : mode === "giao" ? 5 : need)) {
       setPicked(next);
       check([]);
@@ -120,6 +127,9 @@ export function SolidConstruct() {
         );
       else {
         setPlanes((current) => [...current, plane]);
+        const {normal:n,point:p}=plane;
+        setPractice({title:t(lang,"Mặt phẳng","Plane"),given,
+          tasks:[["d(O, P)",Math.abs(n.x*p.x+n.y*p.y+n.z*p.z)/Math.hypot(n.x,n.y,n.z),"d = |n · OP₀| / ‖n‖"]]});
         setMessage(t(lang, "Đã dựng mặt phẳng.", "Plane constructed."));
       }
     } else if (mode === "tuyến") {
@@ -135,6 +145,10 @@ export function SolidConstruct() {
         setMessage(t(lang, "Cần hai bộ ba điểm không thẳng hàng.", "Each triple must be non-collinear."));
       else {
         const hit = planeIntersection(a, b);
+        const u=a.normal,v=b.normal;
+        const cos=Math.abs(u.x*v.x+u.y*v.y+u.z*v.z)/(Math.hypot(u.x,u.y,u.z)*Math.hypot(v.x,v.y,v.z));
+        setPractice({title:t(lang,"Góc hai mặt phẳng","Angle between planes"),given,
+          tasks:[["φ (°)",Math.acos(Math.min(1,cos))*180/Math.PI,"cos φ = |n₁ · n₂| / (‖n₁‖ ‖n₂‖)"]]});
         if (!hit)
           setMessage(
             inPlane(a, b.point)
@@ -164,7 +178,9 @@ export function SolidConstruct() {
       else {
         const dir = { x: b.x - a.x, y: b.y - a.y, z: b.z - a.z };
         const hit = linePlane(a, dir, plane);
-        if (a === b)
+        if(hit) setPractice({title:t(lang,"Giao điểm đường và mặt","Line–plane intersection"),given,
+          tasks:[["x",hit.x,"X = A + t(B−A), n · (X−C) = 0"],["y",hit.y,"X = A + t(B−A), n · (X−C) = 0"],["z",hit.z,"X = A + t(B−A), n · (X−C) = 0"]]});
+        if (!dir.x && !dir.y && !dir.z)
           setMessage(
             t(lang, "Chọn hai điểm phân biệt cho đường thẳng.", "Choose two distinct points for the line."),
           );
@@ -187,6 +203,34 @@ export function SolidConstruct() {
   return (
     <section className="solid-construct geometryStudio">
       <h2>{t(lang, "Dựng hình không gian", "Solid construction")}</h2>
+      <StudyButton data={practice}/>
+      {query.length>=4 && <StudyButton data={solid?.issue===null || f ? {
+        title:query.length===5?t(lang,"Chóp S.ABCD","Pyramid S.ABCD"):t(lang,"Tứ diện ABCD","Tetrahedron ABCD"),
+        given:query.map((i,j)=>"ABCDS"[j]+vector(points[i]!)).join(" "),
+        tasks:[["V",solid?.issue===null?(solid.first+solid.second)/6:Math.abs(f!.mixed)/6,
+          solid?.issue===null?"V = (|det(AB, AC, AS)| + |det(AC, AD, AS)|) / 6":"V = |det(AB, AC, AD)| / 6"]]
+      }:null}/>}
+      {triangle && <section className="triangleLesson">
+        <h3>{t(lang,"Đáy từ bảng vẽ","Base from the board")} · △{triangle.name}</h3>
+        <p>{t(lang,"Đặt đáy trên z = 0, đỉnh trên đỉnh đầu tiên của đáy, cao 3 ô.","Base on z = 0, apex 3 units above its first vertex.")} V = S × 3 / 3 ≈ {triangle.area.toFixed(3)}</p>
+        <button type="button" onClick={()=>{
+          if(triangle.points.some(p=>[p.x,p.y].some(v=>!Number.isInteger(v)||Math.abs(v)>1000))){
+            setPractice({title:"△"+triangle.name,given:triangle.points.map(p=>p.name+"("+p.x+", "+p.y+", 0)").join(" ")+" · S(0,0,3)",
+              tasks:[["V",triangle.area,"V = S × 3 / 3"]]});
+            check([]); setPicked([]);
+            setMessage(t(lang,"Dùng bài thể tích gần đúng. Kiểm chứng chính xác cần tọa độ nguyên từ −1000 đến 1000.","Approximate volume exercise. Exact checks need integer coordinates from −1000 to 1000."));
+            return;
+          }
+          setPractice(null);
+          const next = [...points];
+          const indices = [...triangle.points.map(({x,y})=>({x,y,z:0})),{x:0,y:0,z:3}].map(p=>{
+            const index = next.findIndex(q=>q.x===p.x && q.y===p.y && q.z===p.z);
+            return index>=0 ? index : next.push(p)-1;
+          });
+          add(next); setMode("check"); setPicked([]); check(indices);
+          setMessage(triangle.name+" → "+indices.slice(0,3).map(pointName).join("")+" · "+t(lang,"Đỉnh ","Apex ")+pointName(indices[3]!));
+        }}>{t(lang,"Dựng tứ diện từ tam giác","Build tetrahedron from triangle")}</button>
+      </section>}
       <details className="vertexPanel">
         <summary>{t(lang, "Thêm điểm theo tọa độ", "Add a point by coordinates")}</summary>
         <p>
@@ -238,6 +282,7 @@ export function SolidConstruct() {
             aria-pressed={mode === item}
             onClick={() => {
               setMode(item);
+              setPractice(null);
               check([]);
               setPicked([]);
               setMessage("");

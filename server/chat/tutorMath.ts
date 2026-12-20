@@ -1,4 +1,8 @@
+import { verifiedEquation, type Certificate } from "./verifiedEquation.ts";
 import { wordMath } from "./wordMath.ts";
+import { trigSigns } from "./trigSigns.ts";
+import { polyTutor } from "../../src/chat/polyTutor.ts";
+import { autoGeo, geometryRequest } from "../../src/workshop/autoGeo.ts";
 import { schoolMath } from "./schoolMath.ts";
 import { appliedProblem } from "./applied.ts";
 import { studyCard } from "./studyCards.ts";
@@ -65,6 +69,31 @@ export function tutorMath(messages: Turn[], language: unknown, mode: TutorMode, 
   const previous = messages.at(-2);
   const prior = previous?.role === "assistant" ? previous.content : "";
   if (mode === "solve" || (mode === "hint" && (!activity || activity === "guide" || activity === "ask"))) {
+    let certificate: Certificate | undefined;
+    const exact = verifiedEquation(problem, language === "en", mode === "hint", next, data => { certificate = data; });
+    if (exact) return { fallback: exact, note: "", verified: true, certificate };
+    const polynomial = polyTutor(problem, en, mode);
+    if (polynomial) return { fallback: polynomial, note: "\nPolynomial reference for this mode only. " + polynomial };
+    const signs = trigSigns(problem, en, mode === "hint", next);
+    if (signs) return { fallback: signs, note: "\nUnit circle reference for this mode only. " + signs };
+    if (geometryRequest(problem)) {
+      const proof = autoGeo(problem);
+      if (proof.proved) {
+        const fallback = mode === "solve" ? proof.steps.map((s,i)=>`${i+1}. ${s}`).join("\n")
+          : next ? proof.steps[1]!
+          : proof.refs.includes(79) ? "Hãy tìm hai điểm phân biệt cùng thuộc cả hai mặt phẳng."
+          : proof.refs.includes(60) ? "Hãy viết ba tỉ số chia cạnh theo cùng một chiều quanh tam giác rồi xét tích của chúng."
+          : proof.refs.includes(63) ? "Lấy tâm ngoại tiếp làm gốc. Hãy so sánh vectơ vị trí của trực tâm và trọng tâm."
+          : proof.refs.includes(80)||proof.refs.includes(81) ? "Tìm các hướng song song với mặt phẳng, rồi kiểm tra một điểm có nằm ngoài mặt phẳng đó không."
+          : proof.refs.includes(82) ? "Hãy tìm hai đường cắt nhau trong mặt phẳng và kiểm tra hai tích vô hướng."
+          : proof.refs.includes(43) ? "Hãy tìm hai góc vuông cùng chắn một đoạn thẳng. Trung điểm đoạn đó có tính chất gì?"
+          : proof.refs.includes(46) ? "Hãy nối tâm với hai tiếp điểm rồi so sánh hai tam giác vuông."
+          : proof.refs.includes(32) ? "Hãy tìm hai đường cao của tam giác và xác định giao điểm của chúng."
+          : "Hãy chọn một gốc tọa độ và viết các giả thiết bằng vectơ vị trí. " +
+            (problem.match(/⊥|vuông góc/i) ? "Thử đưa điều kiện vuông góc về tích vô hướng bằng 0." : "Thử biểu diễn các điểm dựng theo các điểm gốc.");
+        return {note:"\nLocal geometry reference for the selected mode only.\n"+fallback,fallback};
+      }
+    }
     const applied = checkedEquation(problem, en) ? undefined :
       appliedProblem(problem) ?? (arithmetic(problem, en) ? undefined : schoolMath(problem) ?? wordMath(problem));
     if (applied) {

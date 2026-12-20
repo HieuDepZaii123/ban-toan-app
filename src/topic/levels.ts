@@ -1,5 +1,9 @@
 /** Lớp Sáng tạo, thêm bên cạnh Cơ bản và Chuẩn thi đã có trên tờ. */
-export const advanced: Record<string, { lines: string[]; drill: string; answer: string; steps: string[] }> = {
+export type Drill = { lines: string[]; drill: string; answer: string; steps: string[] } & (
+  | { drill2: string; answer2: string; steps2: string[] }
+  | { drill2?: never; answer2?: never; steps2?: never }
+);
+export const advanced: Record<string, Drill> = {
   quadratic: {
     lines: ["Tìm $m$ để có hai nghiệm thỏa điều kiện: cần $\\Delta>0$ rồi dùng Viète.", "GTLN–GTNN trên đoạn: so sánh hai đầu mút và đỉnh nếu đỉnh nằm trong đoạn."],
     drill: "GTNN của $y=x^2-4x+1$.",
@@ -65,12 +69,18 @@ export const advanced: Record<string, { lines: string[]; drill: string; answer: 
     drill: "Khoảng cách từ $O$ đến $3x+4y-10=0$.",
     answer: "$2$",
     steps: ["$|-10|/\\sqrt{9+16}=10/5=2$."],
+    drill2: "Trung điểm của đoạn nối $(1;2)$ và $(5;6)$.",
+    answer2: "$(3;4)$",
+    steps2: ["Trung điểm $\\left(\\frac{1+5}{2};\\frac{2+6}{2}\\right)$.", "$=\\left(\\frac{6}{2};\\frac{8}{2}\\right)=(3;4)$."],
   },
   triangle: {
     lines: ["Chóp $V=\\dfrac13 Sh$, lăng trụ $V=Sh$.", "Đường chéo lập phương cạnh $a$ là $a\\sqrt{3}$."],
     drill: "Chóp tứ giác đều, cạnh đáy 2, cao 3. Tính $V$.",
     answer: "$4$",
     steps: ["Diện tích đáy $4$.", "$V=\\dfrac13\\cdot 4\\cdot 3=4$."],
+    drill2: "Đường chéo của lập phương cạnh $2$.",
+    answer2: "$2\\sqrt{3}$",
+    steps2: ["Công thức đường chéo lập phương là $a\\sqrt{3}$.", "Thay $a=2$ được $2\\sqrt{3}$."],
   },
   combo: {
     lines: ["Có thứ tự thì chỉnh hợp, không thứ tự thì tổ hợp.", "Hệ số trong nhị thức lấy đúng số mũ cần tìm."],
@@ -107,6 +117,9 @@ export const advanced: Record<string, { lines: string[]; drill: string; answer: 
     drill: "Tung đồng xu cân đối 12 lần độc lập. Số mặt ngửa có phương sai bằng bao nhiêu?",
     answer: "$3$",
     steps: ["Mỗi lần tung có xác suất ngửa $p=1/2$.", "Số lần ngửa có phân phối nhị thức với $n=12$.", "Phương sai bằng $12(1/2)(1/2)=3$."],
+    drill2: "Tung đồng xu cân đối 10 lần. Kỳ vọng số mặt ngửa bằng bao nhiêu?",
+    answer2: "$5$",
+    steps2: ["Kỳ vọng nhị thức là $n\\cdot p = 10\\cdot\\frac12$.", "Kết quả $5$."],
   },
   "probability-advanced": {
     lines: ["$E[X]=\\sum xP(X=x)$, $\\operatorname{Var}(X)=E[X^2]-(E[X])^2$.", "CLT: trung bình mẫu lớn xấp xỉ chuẩn khi phương sai hữu hạn."],
@@ -135,5 +148,177 @@ export const university: Record<string, { lines: string[]; drill: string; answer
     drill: "Cho $X\\sim N(5,4)$. Tính $P(X\\in [3;7])$.",
     answer: "$P(X\\in [3;7]) = P(\\frac{3-5}{2}\\le Z\\le \\frac{7-5}{2}) = P(-1\\le Z\\le 1) \\approx 68\\%$",
     steps: [" Chuẩn hóa: $Z = \\frac{X-\\mu}{\\sigma} = \\frac{X-5}{2}$.", "Đoạn $[3;7]$ tương ứng với $Z\\in [-1;1]$.", "Theo quy tắc 68–95–99,7, xác suất khoảng $68\\%$."],
+  },
+};
+
+/** Cơ sở - Kiến thức chuyên đề cho lớp 1 đến 8, cùng định dạng { lines, drill, answer, steps } plus `grade`. */
+export const coSo: Record<string, { grade: number; lines: string[]; drill: string; answer: string; steps: string[] }> = {
+  "l1-cong": {
+    grade: 1,
+    lines: ["Cộng là gộp hai nhóm lại với nhau.", "Số nào đứng sau trên dãy đếm thì lớn hơn."],
+    drill: "Tính $4+3$.",
+    answer: "$7$",
+    steps: ["Gộp nhóm $4$ với nhóm $3$.", "Đếm tiếp: $5, 6, 7$.", "Tổng là $7$."],
+  },
+  "l1-tru": {
+    grade: 1,
+    lines: ["Trừ là bớt đi một nhóm từ nhóm có sẵn.", "Kiểm tra bằng phép cộng ngược lại."],
+    drill: "Tính $9-2$.",
+    answer: "$7$",
+    steps: ["Từ $9$ bớt đi $2$.", "Đếm lùi: $8$, rồi $7$.", "Lấy $7+2$ lại được $9$, đúng."],
+  },
+  "l1-so-sanh": {
+    grade: 1,
+    lines: ["Trên dãy đếm, số đứng sau thì lớn hơn.", "Giới hạn là số nhỏ nhất hoặc lớn nhất trong tập."],
+    drill: "Số nào lớn hơn, $2$ hay $9$?",
+    answer: "$9$",
+    steps: ["Trên dãy đếm, $9$ đứng sau $2$.", "Số đứng sau thì lớn hơn.", "Vậy $9$ lớn hơn $2$."],
+  },
+  "l2-cong": {
+    grade: 2,
+    lines: ["Cộng hai số hai chữ số: cộng hàng đơn vị, rồi hàng chục.", "Nếu hàng đơn vị đủ 10 thì nhớ 1 cho hàng chục."],
+    drill: "Tính $23+14$.",
+    answer: "$37$",
+    steps: ["Hàng đơn vị: $3+4=7$.", "Hàng chục: $2+1=3$.", "Tổng là $37$."],
+  },
+  "l2-tru": {
+    grade: 2,
+    lines: ["Trừ hai số hai chữ số: trừ hàng đơn vị, rồi hàng chục.", "Nếu không đủ trừ thì mượn 1 từ hàng chục."],
+    drill: "Tính $40-16$.",
+    answer: "$24$",
+    steps: ["$40$ bớt $10$ còn $30$.", "Bớt thêm $6$ còn $24$.", "Hiệu là $24$."],
+  },
+  "l2-nhan": {
+    grade: 2,
+    lines: ["Nhân là cộng có quy luật, nhóm có bằng nhau.", "Bảng nhân giúp tính nhanh mà không cần đếm từng cái."],
+    drill: "Tính $3\\times 4$.",
+    answer: "$12$",
+    steps: ["$3$ nhóm, mỗi nhóm $4$ quả.", "$4+4+4=12$.", "Tích là $12$."],
+  },
+  "l3-chia": {
+    grade: 3,
+    lines: ["Chia là chia một nhóm thành các phần bằng nhau.", "Kiểm tra bằng nhân ngược lại."],
+    drill: "Tính $12\\div 3$.",
+    answer: "$4$",
+    steps: ["Chia $12$ thành $3$ phần bằng nhau.", "Mỗi phần có $4$.", "$4\\times 3=12$, đúng."],
+  },
+  "l3-dien-tich": {
+    grade: 3,
+    lines: ["Diện tích hình vuông = cạnh $\\times$ cạnh.", "Đơn vị diện tích cm², m² tuỳ kích thước."],
+    drill: "Hình vuông cạnh $5$ cm có diện tích bao nhiêu?",
+    answer: "$25$ cm²",
+    steps: ["Diện tích $= 5\\times 5$.", "$5\\times 5=25$.", "Đơn vị là cm², nên $25$ cm²."],
+  },
+  "l3-thoi-gian": {
+    grade: 3,
+    lines: ["$1$ giờ $= 60$ phút, $1$ phút $= 60$ giây.", "Đổi giờ sang phút bằng cách nhân $60$."],
+    drill: "$2$ giờ bằng bao nhiêu phút?",
+    answer: "$120$ phút",
+    steps: ["$1$ giờ $= 60$ phút.", "$2\\times 60=120$.", "Vậy $2$ giờ $= 120$ phút."],
+  },
+  "l4-phan-tram": {
+    grade: 4,
+    lines: ["$p\\% = p/100$.", "Tăng $p\\%$ rồi giảm $p\\%$ không quay về giá trị ban đầu nói chung."],
+    drill: "Tính $20\\%$ của $50$.",
+    answer: "$10$",
+    steps: ["$20\\% = 20/100 = 0{,}2$.", "$0{,}2\\times 50=10$.", "Kết quả $10$."],
+  },
+  "l4-tien": {
+    grade: 4,
+    lines: ["Tiền trả lại = số tiền đưa − giá tiền.", "Luôn kiểm tra lại bằng cách cộng tiền trả lại với giá tiền."],
+    drill: "Đưa $100$ k, mua bánh $37$ k. Trả lại bao nhiêu?",
+    answer: "$63$ k",
+    steps: ["$100-37$.", "$100-30=70$, $70-7=63$.", "Trả lại $63$ k; $63+37=100$, đúng."],
+  },
+  "l4-thoi-gian-di": {
+    grade: 4,
+    lines: ["Thời gian đi lại = giờ đến − giờ đi.", "Nếu qua ngày thì cộng $24$ giờ."],
+    drill: "Đi lúc 7:30, đến lúc 8:15. Đi bao lâu?",
+    answer: "$45$ phút",
+    steps: ["Từ 7:30 đến 8:00 là $30$ phút.", "Từ 8:00 đến 8:15 là $15$ phút.", "$30+15=45$ phút."],
+  },
+  "l5-thap-phan": {
+    grade: 5,
+    lines: ["Số thập phân cách phần nguyên và phần thập phân bằng dấu phẩy.", "So sánh từ hàng đơn vị, rồi hàng phần mười, phần trăm."],
+    drill: "Số nào lớn hơn, $3{,}7$ hay $3{,}68$?",
+    answer: "$3{,}7$",
+    steps: ["Hàng đơn vị đều bằng $3$.", "Hàng phần mười: $7 > 6$.", "Vậy $3{,}7 > 3{,}68$."],
+  },
+  "l5-giam-gia": {
+    grade: 5,
+    lines: ["Giảm giá $p\\%$ thì giá mới = giá cũ $\\times (1-p/100)$.", "Tiền tiết kiệm = giá cũ $\\times p/100$."],
+    drill: "Áo $200$ k giảm $20\\%$. Mua bằng bao nhiêu?",
+    answer: "$160$ k",
+    steps: ["Tiền giảm $= 200\\times 20/100 = 40$ k.", "Giá mới $= 200-40=160$ k.", "Kết quả $160$ k."],
+  },
+  "l5-can": {
+    grade: 5,
+    lines: ["$1$ kg $= 1000$ g.", "Đổi kg sang g bằng cách nhân $1000$."],
+    drill: "Hộp bánh nặng $0{,}8$ kg. Bằng bao nhiêu gam?",
+    answer: "$800$ g",
+    steps: ["$0{,}8\\times 1000=800$.", "Đơn vị gam.", "Kết quả $800$ g."],
+  },
+  "l6-so-am": {
+    grade: 6,
+    lines: ["Số âm là số nhỏ hơn $0$, viết dấu $-$ trước.", "Cộng số âm tương đương như trừ số dương cùng giá trị."],
+    drill: "Tính $-5+3$.",
+    answer: "$-2$",
+    steps: ["Bắt đầu tại $-5$ trên trục số.", "Di chuyển sang phải $3$ đơn vị.", "Đích lại tại $-2$."],
+  },
+  "l6-tri-tuyet-doi": {
+    grade: 6,
+    lines: ["Trị tuyệt đối $|x|$ là khoảng cách từ $x$ đến gốc $0$.", "$|x|\\ge 0$ với mọi số thực $x$."],
+    drill: "Tính $|-7|$.",
+    answer: "$7$",
+    steps: ["$-7$ cách gốc $7$ đơn vị.", "Trị tuyệt đối không âm.", "$|-7|=7$."],
+  },
+  "l6-chia-ps": {
+    grade: 6,
+    lines: ["Chia cho một phân số bằng nhân với phân số nghịch đảo.", "Phân số nghịch đảo của $a/b$ là $b/a$."],
+    drill: "Tính $\\frac12\\div\\frac14$.",
+    answer: "$2$",
+    steps: ["Nghịch đảo của $\\frac14$ là $\\frac41=4$.", "$\\frac12\\times 4=2$.", "Kết quả $2$."],
+  },
+  "l7-pt-tuoi": {
+    grade: 7,
+    lines: ["Hiệu tuổi của hai người không đổi theo thời gian.", "Đặt tuổi người nhỏ là $x$, người lớn là $x+k$."],
+    drill: "Anh lớn em 6 tuổi. Tổng hai tuổi 20. Em bao nhiêu tuổi?",
+    answer: "$7$ tuổi",
+    steps: ["Tuổi em $= x$, tuổi anh $= x+6$.", "$x+(x+6)=20$, tức $2x=14$.", "$x=7$, em 7 tuổi."],
+  },
+  "l7-goc-bo": {
+    grade: 7,
+    lines: ["Hai góc bổ cộngกัน bằng $180^\\circ$.", "Nếu một góc biết, góc bổ là $180^\\circ$ trừ góc đó."],
+    drill: "Góc bổ của góc $37^\\circ$ là bao nhiêu?",
+    answer: "$143^\\circ$",
+    steps: ["$180-37$.", "$180-30=150$, $150-7=143$.", "Góc bổ là $143^\\circ$."],
+  },
+  "l7-pt-hs": {
+    grade: 7,
+    lines: ["Phần trăm học sinh = số học sinh trong nhóm $\\div$ tổng học sinh $\\times 100\\%$.", "Tổng tất cả các phần trăm bằng $100\\%$."],
+    drill: "Lớp có 40 học sinh, 10 người yêu toán. Bao nhiêu phần trăm?",
+    answer: "$25\\%$",
+    steps: ["$10\\div 40 = 0{,}25$.", "$0{,}25\\times 100\\% = 25\\%$.", "Kết quả $25\\%$."],
+  },
+  "l8-pytago": {
+    grade: 8,
+    lines: ["Tam giác vuông cạnh góc vuông $a,b$, huyền $c$: $a^2+b^2=c^2$.", "Chỉ áp dụng cho tam giác vuông."],
+    drill: "Tam giác vuông cạnh góc vuông $3$ và $4$. Huyền bằng bao nhiêu?",
+    answer: "$5$",
+    steps: ["$3^2+4^2=9+16=25$.", "$c^2=25$, nên $c=\\sqrt{25}=5$.", "Huyền bằng $5$."],
+  },
+  "l8-so-mu": {
+    grade: 8,
+    lines: ["$a^m\\div a^n = a^{m-n}$ với $a\\ne 0$.", "$(a^m)^n = a^{mn}$."],
+    drill: "Tính $2^5\\div 2^3$.",
+    answer: "$4$",
+    steps: ["$2^5\\div 2^3 = 2^{5-3}=2^2$.", "$2^2=4$.", "Kết quả $4$."],
+  },
+  "l8-dien-tich": {
+    grade: 8,
+    lines: ["Diện tích hình chữ nhật = dài $\\times$ rộng.", "Đơn vị diện tích tuỳ đơn vị độ dài (m², cm², …)."],
+    drill: "Cánh đồng dài $40$ m, rộng $25$ m. Diện tích bao nhiêu?",
+    answer: "$1000$ m²",
+    steps: ["$40\\times 25$.", "$4\\times 25=100$, thêm một số 0 được $1000$.", "Diện tích $1000$ m²."],
   },
 };

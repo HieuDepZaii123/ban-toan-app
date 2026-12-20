@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { slice, solid } from "./polyhedron.ts";
+import { StudyButton, polygonStudy } from "./FigureStudy.tsx";
 import { useLang } from "../ui/useLang.ts";
 import "./studio.css";
 import { cubeOffset, edges, net, section, type Point } from "./cubeGeometry.ts";
@@ -20,6 +22,21 @@ export function CubeLab() {
   const zTerm =
     slope === 0 ? "" : (slope < 0 ? " − " : " + ") + (Math.abs(slope) === 1 ? "" : Math.abs(slope)) + "z";
   const cut = section(slope, d);
+  const [pin, setPin] = useState<{ k: number; position: number } | null>(null);
+  const fmt = new Intl.NumberFormat(vi ? "vi" : "en", { maximumFractionDigits: 5 });
+  function measures(k: number, position: number) {
+    const result = slice(solid(0, 1, 1), [1, 1, k], cubeOffset(k, position));
+    const volume = Math.max(0, Math.min(1, result.volume));
+    return [
+      fmt.format(k) + " · " + position + "%",
+      result.lengths.length ? fmt.format(result.lengths.reduce((a, b) => a + b, 0)) : "—",
+      fmt.format(result.area),
+      fmt.format(volume * 100) + "%",
+      fmt.format((1 - volume) * 100) + "%",
+    ];
+  }
+  const current = measures(slope, offset);
+  const saved = pin && measures(pin.k, pin.position);
   const shape = [
     l("Không giao", "No intersection"),
     l("Một đỉnh", "One vertex"),
@@ -89,6 +106,8 @@ export function CubeLab() {
   return (
     <section className="geometryStudio">
       <h2>{l("Khám phá hình lập phương", "Explore a cube")}</h2>
+      {fold ? <StudyButton data={{title:l("Khai triển lập phương","Cube net"),given:"a = 1",tasks:[["S",6,"S = 6a²"]]}}/> :
+        <StudyButton data={polygonStudy(l("Thiết diện lập phương","Cube section"),cut.map(({u,v})=>({x:u,y:v})),vi)}/>}
       <div className="read-switch">
         <button type="button" aria-pressed={!fold} onClick={() => setFold(false)}>
           {l("Thiết diện", "Cross-section")}
@@ -202,6 +221,49 @@ export function CubeLab() {
                   </small>
                 )}
               </p>
+              <table className="cubeMeasures">
+                <caption>{l("Số đo gần đúng · cạnh khối bằng 1", "Approximate measures · unit cube")}</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">{l("Đại lượng", "Measure")}</th>
+                    <th scope="col">{l("Hiện tại", "Current")}</th>
+                    {saved && <th scope="col">{l("Đã ghim", "Pinned")}</th>}
+                  </tr>
+                </thead>
+                <tbody>
+                  {[
+                    l("k · Vị trí", "k · Position"),
+                    l("Chu vi", "Perimeter"),
+                    l("Diện tích", "Area"),
+                    "V (x + y + kz ≤ d)",
+                    "V (x + y + kz ≥ d)",
+                  ].map((label, i) => (
+                    <tr key={i}>
+                      <th scope="row">{label}</th>
+                      <td>{current[i]}</td>
+                      {saved && <td>{saved[i]}</td>}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <div className="read-switch">
+                <button type="button" onClick={() => setPin({ k: slope, position: offset })}>
+                  {pin ? l("Ghim lại", "Update pin") : l("Ghim để so sánh", "Pin to compare")}
+                </button>
+                {pin && (
+                  <>
+                    <button type="button" onClick={() => {
+                      setSlope(pin.k);
+                      setOffset(pin.position);
+                    }}>
+                      {l("Xem lại mặt cắt", "Restore slice")}
+                    </button>
+                    <button type="button" onClick={() => setPin(null)}>
+                      {l("Bỏ ghim", "Unpin")}
+                    </button>
+                  </>
+                )}
+              </div>
               {cut.length < 3 && (
                 <p>
                   {l(

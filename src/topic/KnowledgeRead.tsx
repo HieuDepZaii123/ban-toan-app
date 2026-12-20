@@ -34,6 +34,40 @@ const KIND_LABEL_EN: Record<KnowKind, string> = {
   "vi-du": "Example",
 };
 
+/** Thứ tự phụ thuộc kiến thức theo math-foundations.txt mục 15. */
+const KNOWLEDGE_STAGE: Record<string, { stage: number; label: string }> = {
+  quadratic: { stage: 2, label: "Đại số và hàm số" },
+  ineq: { stage: 2, label: "Đại số và hàm số" },
+  exp: { stage: 2, label: "Đại số và hàm số" },
+  sequence: { stage: 2, label: "Đại số và hàm số" },
+  combo: { stage: 2, label: "Đại số và hàm số" },
+  trig: { stage: 3, label: "Hình học / Lượng giác" },
+  vector: { stage: 3, label: "Hình học / Lượng giác" },
+  analytic: { stage: 3, label: "Hình học / Lượng giác" },
+  triangle: { stage: 3, label: "Hình học / Lượng giác" },
+  limit: { stage: 4, label: "Giải tích và đại số tuyến tính" },
+  derivative: { stage: 4, label: "Giải tích và đại số tuyến tính" },
+  survey: { stage: 4, label: "Giải tích và đại số tuyến tính" },
+  integral: { stage: 4, label: "Giải tích và đại số tuyến tính" },
+  "linear-algebra": { stage: 4, label: "Giải tích và đại số tuyến tính" },
+  "calculus-advanced": { stage: 4, label: "Giải tích và đại số tuyến tính" },
+  probability: { stage: 5, label: "Xác suất / Thống kê chuyên sâu" },
+  "thong-ke": { stage: 5, label: "Xác suất / Thống kê chuyên sâu" },
+  distributions: { stage: 5, label: "Xác suất / Thống kê chuyên sâu" },
+  "probability-advanced": { stage: 5, label: "Xác suất / Thống kê chuyên sâu" },
+  linearalgebra: { stage: 4, label: "Giải tích và đại số tuyến tính" },
+  calculusadvanced: { stage: 4, label: "Giải tích và đại số tuyến tính" },
+  probabilityadvanced: { stage: 5, label: "Xác suất / Thống kê chuyên sâu" },
+};
+
+const STAGE_ORDER: { stage: number; label: string }[] = [
+  { stage: 1, label: "Logic và số học" },
+  { stage: 2, label: "Đại số và hàm số" },
+  { stage: 3, label: "Hình học / Lượng giác" },
+  { stage: 4, label: "Giải tích và đại số tuyến tính" },
+  { stage: 5, label: "Xác suất / Thống kê chuyên sâu" },
+];
+
 /** Kiến thức tổng quát và chi tiết của một chuyên đề, đặt giữa bài giảng ngắn và phần Dạng bài. */
 export function KnowledgeRead({ topicId }: { topicId: string }) {
   const lang = useLang();
@@ -74,6 +108,33 @@ export function KnowledgeRead({ topicId }: { topicId: string }) {
       <h2 id="knowledge-title">{t(ui, "Kiến thức tổng quát và chi tiết", "Overview and details")}</h2>
       <Everyday id={topicId} reading={reading} />
       {lang === "vi" ? <p className="lecture-note"><a href={`/en/t/${topicId}`} lang="en">English edition</a></p> : null}
+      <div className="kn-path">
+        <h3>{t(ui, "Đường dẫn kiến thức", "Knowledge path")}</h3>
+        <p className="lecture-note">{t(ui, "Theo thứ tự phụ thuộc trong math-foundations.txt mục 15.", "Dependency order per math-foundations.txt §15.")}</p>
+        <ol className="kn-stage-list">
+          {STAGE_ORDER.map((stage) => {
+            const at = stage.stage;
+            const current = KNOWLEDGE_STAGE[topicId]?.stage === at;
+            const members = Object.entries(KNOWLEDGE_STAGE)
+              .filter(([, info]) => info.stage === at)
+              .map(([id]) => [id, topicById(id)] as [string, ReturnType<typeof topicById>]);
+            return (
+              <li key={at} className={current ? "kn-stage current" : "kn-stage"}>
+                <span className={`kn-stage-badge ${current ? "is-current" : ""}`}>{at}</span>
+                <b>{stage.label}</b>{current ? ` ${t(ui, "(bạn đang ở đây)", "(you are here)")}` : ""}
+                {members.length > 0 && !current ? (
+                  <span className="kn-stage-topics">
+                    {members.map(([id], i) => {
+                      const topic = topicById(id);
+                      return (i > 0 ? ", " : "") + (topic?.title ?? topic?.titleEn ?? id);
+                    }).join("")}
+                  </span>
+                ) : null}
+              </li>
+            );
+          })}
+        </ol>
+      </div>
       {["combo", "probability", "thong-ke", "probability-advanced"].includes(topicId) && (
         <div className="kn-related">
           <A href="/so-cong-thuc?xstk=1">{t(lang, "Sổ tay Xác suất và thống kê · 70 mục", "Probability and statistics handbook (Vietnamese)")}</A>

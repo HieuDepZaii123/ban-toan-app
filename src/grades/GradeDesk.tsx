@@ -1,4 +1,5 @@
 import { matchesGradeAnswer } from "./gradeAnswer.ts";
+import { applicationFor } from "../content/grades/applications.ts";
 import { Everyday } from "../content/i18n/Everyday.tsx";
 import { useReading } from "../content/i18n/useReading.ts";
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
@@ -242,6 +243,8 @@ function LessonView({ book, chapterTitle, lesson, reading }: { reading: ReturnTy
   const sim = gradeSimulation(book.grade, lesson.id);
   const topic = lesson.topicId ? cards.find((card) => card.id === lesson.topicId) : undefined;
   const [correct, setCorrect] = useState<boolean[]>(() => lesson.drills.map(() => false));
+  const [applied, setApplied] = useState(false);
+  const application = ui === "vi" ? applicationFor(book.grade, lesson.id) : undefined;
   useEffect(() => {
     if (correct.length === lesson.drills.length && correct.every(Boolean)) markDone(book.grade, lesson.id);
   }, [book.grade, correct, lesson.drills.length, lesson.id]);
@@ -294,6 +297,11 @@ function LessonView({ book, chapterTitle, lesson, reading }: { reading: ReturnTy
           />
         ))}
       </article>
+      {application && <article className="tool-card" id="van-dung">
+        <h2>Bài tập vận dụng</h2>
+        <p className="lecture-note">Nhập kết quả bằng số, không kèm đơn vị. Bài này không tính vào điểm tự luyện.</p>
+        <DrillBlock drill={application} index={lesson.drills.length} correct={applied} onCorrect={() => setApplied(true)} />
+      </article>}
     </PageFrame>
   );
 }

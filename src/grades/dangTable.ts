@@ -128,7 +128,7 @@ export function gradeDangs(grade: number): readonly GradeDang[] {
 export function questionKey(id: string): string {
   const generated = templateKeyOf(id);
   if (generated) return generated;
-  return /^l\d+-(.+)$/.exec(id)?.[1] ?? "";
+  return /^l\d+-(?:vd-)?(.+)$/.exec(id)?.[1] ?? "";
 }
 
 export function dangOf(grade: number, questionId: string): GradeDang | undefined {

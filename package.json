@@ -7,6 +7,9 @@
     "node": ">=22.13"
   },
   "scripts": {
+    "check:lean": "tsx scripts/check-lean.ts",
+    "setup:mathlib": "node scripts/mathlib.mjs setup",
+    "check:mathlib": "node scripts/mathlib.mjs check",
     "content:generate": "cargo run --locked --manifest-path content-rust/Cargo.toml -- --write",
     "content:check": "cargo run --locked --manifest-path content-rust/Cargo.toml",
     "dev": "vite",
@@ -40,6 +43,7 @@
     "mermaid": "^12.3.0",
     "pdf-lib": "^1.17.1",
     "pg": "^8.23.1",
+    "pyodide": "0.29.3",
     "qrcode": "^1.5.4",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",

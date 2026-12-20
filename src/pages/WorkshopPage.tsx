@@ -1,10 +1,12 @@
-import { Activity, lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { t } from "../lib/text.ts";
 import { PageFrame } from "../ui/PageFrame.tsx";
 import { useRoute } from "../lib/useRoute.ts";
 import { useLang } from "../ui/useLang.ts";
 import "../workshop/navigation.css";
 import "../workshop/studio.css";
+import { BoardContext, TriangleLesson, type Triangle } from "../workshop/TriangleBridge.tsx";
+import { StudyDesk, StudySurface } from "../workshop/FigureStudy.tsx";
 
 const PlaneShop = lazy(() => import("../workshop/PlaneShop.tsx").then(m => ({ default: m.PlaneShop })));
 const SolidBench = lazy(() => import("../workshop/SolidBench.tsx").then(m => ({ default: m.SolidBench })));
@@ -20,6 +22,7 @@ const SolidConstruct = lazy(() => import("../workshop/SolidConstruct.tsx").then(
 const areas = [
   {
     id: "dung-hinh",
+    icon: "M12 2v2m-3 3a3 3 0 1 0 6 0 3 3 0 1 0-6 0Zm1 2L4 22M14 9l6 13M4 13q8 8 16 0",
     label: ["Dựng hình", "Construct"],
     tools: [
       { label: ["Mặt phẳng 2D", "Plane"], id: "mat-phang", View: PlaneShop },
@@ -29,6 +32,7 @@ const areas = [
   },
   {
     id: "khoi",
+    icon: "M12 2 3 7v10l9 5 9-5V7ZM3 7l9 5 9-5M12 12v10",
     label: ["Khảo sát khối", "Solids"],
     tools: [
       {
@@ -45,11 +49,13 @@ const areas = [
   },
   {
     id: "dinh-ly",
+    icon: "M3 4q5-1 9 2 4-3 9-2v15q-5-1-9 2-4-3-9-2ZM12 6v15M6 9l3 1M6 13l3 1",
     label: ["Định lý", "Theorems"],
     tools: [{ label: ["Định lý", "Theorems"], id: "dinh-ly", View: Theorems }],
   },
   {
     id: "bai-tap",
+    icon: "M4 8V4h12v4M4 8v13h13v-3M9 16l1-4L20 2l3 3L13 15ZM17 5l3 3",
     label: ["Bài tập", "Practice"],
     tools: [
       { label: ["Đường tròn ngoại tiếp", "Circumcircle"], id: "ngoai-tiep", View: CircleTask },
@@ -65,15 +71,14 @@ export function WorkshopPage() {
   }, [lang]);
   const { path, search, go } = useRoute();
   const params = new URLSearchParams(search);
-  const area = Math.max(0, areas.findIndex(item => item.id === params.get("khu")));
   const id = params.get("cong-cu");
   const requested = id === "non" ? "tron-xoay" : id;
+  const match = areas.findIndex(item => item.tools.some(tool => tool.id === requested));
+  const area = match >= 0 ? match : Math.max(0, areas.findIndex(item => item.id === params.get("khu")));
   const active = Math.max(0, areas[area]!.tools.findIndex(tool => tool.id === requested));
-  const [choices, setChoices] = useState(() => areas.map((_, i) => i === area ? active : 0));
   const [visited, setVisited] = useState(() => new Set([areas[area]!.tools[active]!.id]));
   function select(i: number, j: number) {
     const item = areas[i]!, tool = item.tools[j]!;
-    setChoices(old => old.map((choice, index) => index === i ? j : index === area ? active : choice));
     setVisited(old => new Set([...old, areas[area]!.tools[active]!.id, tool.id]));
     const query = new URLSearchParams(search);
     if (area !== i || active !== j) query.delete("hinh");
@@ -82,67 +87,58 @@ export function WorkshopPage() {
     go(path + "?" + query.toString(), "replace");
   }
   const current = areas[area]!;
+  const [triangle,publish] = useState<Triangle>(null);
   const label = ([vi, en]: readonly [string, string]) => t(lang, vi, en);
   return (
     <PageFrame
-      kicker={t(lang, "Xưởng hình", "Workshop")}
-      title={t(lang, "Dựng hình và khám phá", "Construct and explore")}
-      lead={t(
-        lang,
-        "Chọn Dựng hình để bắt đầu từ điểm và đường, hoặc Khảo sát khối để đo, cắt và khai triển.",
-        "Choose Construct to start with points and lines, or Solids to measure, slice and unfold.",
-      )}
+      kicker={null}
+      title={t(lang, "Xưởng hình", "Workshop")}
     >
       <div className="workshopNav">
-        <div
-          className="read-switch"
-          role="group"
-          aria-label={t(lang, "Khu vực", "Workshop area")}
-        >
-          {areas.map((item, i) => (
+        <div className="read-switch workshopTools" role="group" aria-label={t(lang, "Công cụ Xưởng hình", "Workshop tools")}>
+          {areas.map((item, i) => item.tools.map((tool, j) => (
             <button
               type="button"
-              key={item.label[1]}
-              aria-pressed={area === i}
-              onClick={() => select(i, area === i ? active : choices[i]!)}
+              key={tool.id}
+              aria-pressed={area === i && active === j}
+              onClick={() => select(i, j)}
             >
-              {label(item.label)}
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                <path d={item.icon} />
+              </svg>
+              {label(tool.label)}
             </button>
-          ))}
+          )))}
         </div>
-        {current.tools.length > 1 && (
-          <div
-            className="read-switch workshopTools"
-            role="group"
-            aria-label={label(current.label)}
-          >
-            {current.tools.map((tool, i) => (
-              <button
-                type="button"
-                key={tool.label[1]}
-                aria-pressed={active === i}
-                onClick={() => select(area, i)}
-              >
-                {label(tool.label)}
-              </button>
-            ))}
-          </div>
-        )}
+        <select
+          aria-label={t(lang, "Chọn công cụ", "Choose tool")}
+          value={current.tools[active]!.id}
+          onChange={event => {
+            const id = event.currentTarget.value;
+            const i = areas.findIndex(item => item.tools.some(tool => tool.id === id));
+            if (i >= 0) select(i, areas[i]!.tools.findIndex(tool => tool.id === id));
+          }}
+        >
+          {areas.map(item => item.tools.map(tool => (
+            <option key={tool.id} value={tool.id}>{label(tool.label)}</option>
+          )))}
+        </select>
       </div>
+      <StudyDesk>
+      <BoardContext.Provider value={{triangle,publish}}>
       {areas.map((item, i) =>
         item.tools.map(({ View, id }, j) => (area === i && active === j) || visited.has(id) ? (
-          <Activity
-            key={id}
-            mode={area === i && active === j ? "visible" : "hidden"}
-          >
-            <div>
+          <StudySurface key={id} id={id} visible={area === i && active === j}>
+              {(item.id === "dinh-ly" || item.id === "bai-tap") && <TriangleLesson />}
               <Suspense fallback={<p role="status">{t(lang, "Đang mở công cụ…", "Opening tool…")}</p>}>
                 <View />
               </Suspense>
-            </div>
-          </Activity>
+          </StudySurface>
         ) : null),
       )}
+      </BoardContext.Provider>
+      </StudyDesk>
     </PageFrame>
   );
 }

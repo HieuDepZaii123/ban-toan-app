@@ -1,5 +1,6 @@
 ﻿import { useState } from "react";
 import { useLang } from "../ui/useLang.ts";
+import { StudyButton } from "./FigureStudy.tsx";
 export function Pythagoras() {
   const vi = useLang() === "vi",
     t = (a: string, b: string) => (vi ? a : b);
@@ -12,6 +13,7 @@ export function Pythagoras() {
       <h2>
         {t("Pythagoras bằng cách ghép hình", "Pythagoras by rearrangement")}
       </h2>
+      <StudyButton data={{title:"Pythagoras",given:"a = "+a+" · b = "+b+" · γ = 90°",tasks:[["c",Math.hypot(a,b),"c = √(a²+b²)"]]}}/>
       <div className="studioGrid">
         <div>
           <svg

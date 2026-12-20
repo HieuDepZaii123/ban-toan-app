@@ -1,4 +1,6 @@
 import { dimension } from "./dimensions.ts";
+import { StudyButton } from "./FigureStudy.tsx";
+import { solidStudy } from "./solidStudy.ts";
 import { SolidGuide, MoreSolids } from "./SolidGuide.tsx";
 import { ParameterPractice } from "./ParameterPractice.tsx";
 import type { LessonModel } from "../grades/lessonSolids.ts";
@@ -335,6 +337,7 @@ function Bench({ title, view, setView, lessonStart }: { title: string; view: Vie
   return (
     <section className="solid-bench" aria-label={title}>
       <h2>{title}</h2>
+      <StudyButton data={solidStudy(view.kind,view.params,lang==="vi")}/>
       {/* Hiện mô tả dễ cận cho người看不见 */}
       <p className="sr-only">{t(lang, SOLID_DESCRIPTIONS[view.kind].vi, SOLID_DESCRIPTIONS[view.kind].en)}</p>
       {!lessonStart && <div className="solid-kinds" role="toolbar" aria-label="Dạng khối">
