@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, test } from "vitest";
 import { RouteProvider } from "../lib/route.tsx";
-import { MethodsPage } from "../pages/MethodsPage.tsx";
+import { MethodsPage } from "../pages/learn/MethodsPage.tsx";
 
 for (const en of [false, true]) {
   test("mixed practice on " + (en ? "English" : "Vietnamese") + " methods page", () => {

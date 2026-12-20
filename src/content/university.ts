@@ -1,7 +1,7 @@
 /**
  * Cấp Đại học: bài khởi động cho mỗi chủ đề có `grade: "university"` trong cards.ts (cùng id).
  * Trang /dai-hoc là mục lục: tên và mô tả lấy từ thẻ chủ đề, rồi ý chính, một bài tự giải và lời giải.
- * Số liệu kiểm trong scripts/university.test.ts.
+ * Số liệu kiểm trong tests/content/university.test.ts.
  */
 export type UniTopic = {
   id: string;

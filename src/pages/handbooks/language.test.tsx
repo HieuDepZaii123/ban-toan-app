@@ -1,7 +1,7 @@
 import { fireEvent, waitFor } from "@testing-library/react";
 import { expect, test } from "vitest";
 import { renderAt } from "../../test/render.tsx";
-import { FormulaPage } from "../FormulaPage.tsx";
+import { FormulaPage } from "../learn/FormulaPage.tsx";
 import { figures } from "./figureModels.tsx";
 import { figureText } from "./figureText.ts";
 import { translatedBook, translations } from "./language.ts";

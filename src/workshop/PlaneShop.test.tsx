@@ -108,7 +108,7 @@ test("preserves a keyboard construction across tabs and restores solid edits", a
   vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
   setLang("en");
   vi.stubGlobal("ResizeObserver", class { observe() {} disconnect() {} });
-  const { WorkshopPage } = await import("../pages/WorkshopPage.tsx");
+  const { WorkshopPage } = await import("../pages/tools/WorkshopPage.tsx");
   render(<RouteProvider><WorkshopPage /></RouteProvider>);
   fireEvent.click(await screen.findByText("Construct with the keyboard", {}, {timeout:3000}));
   const button = (name: string) => screen.getByRole("button", { name });
@@ -152,7 +152,7 @@ test("keeps a measured triangle across tabs and recomputes after rescaling and d
   onTestFinished(() => { vi.unstubAllGlobals(); });
   vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
   setLang("en");
-  const { WorkshopPage } = await import("../pages/WorkshopPage.tsx");
+  const { WorkshopPage } = await import("../pages/tools/WorkshopPage.tsx");
   const { container } = render(<RouteProvider><WorkshopPage /></RouteProvider>);
   await screen.findByText("Construct with the keyboard", {}, {timeout:3000});
   const canvas = container.querySelector(".plane-canvas")!;
@@ -204,7 +204,7 @@ test("opens a workshop tool by URL and keeps other query parameters", async () =
   history.replaceState(null, "", "/xuong-hinh?khu=khoi&cong-cu=lap-phuong&view=wide");
   try {
     setLang("en");
-    const { WorkshopPage } = await import("../pages/WorkshopPage.tsx");
+    const { WorkshopPage } = await import("../pages/tools/WorkshopPage.tsx");
     const {container} = render(<RouteProvider><WorkshopPage /></RouteProvider>);
     expect(await screen.findByText("Explore a cube", {}, {timeout: 3000})).toBeVisible();
     expect(container.querySelector(".plane-canvas")).toBeNull();

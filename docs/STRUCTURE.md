@@ -1,41 +1,54 @@
-# Cấu trúc thư mục Bàn Toán
+# Cấu trúc Bàn Toán
 
-Chạy các lệnh npm từ thư mục gốc chứa `package.json`.
+Bắt đầu ở [README](../README.md) để chạy ứng dụng. Chạy các lệnh bên dưới tại thư mục chứa [package.json](../package.json).
 
-## Mã nguồn ứng dụng (`src/`)
+## Tìm mã theo công việc
 
-- `src/pages/`: các trang React theo route. Trang chủ nằm trong `src/home/`.
-- `src/pages/handbooks/`: giao diện sổ tay, hình minh họa, CSS và kiểm thử. Nội dung chuyên đề nằm trong `src/content/handbooks/`.
-- `src/content/about/`: câu chuyện, điểm khác biệt và câu hỏi thường gặp dùng chung cho trang Giới thiệu và bản HTML do `scripts/build-seo.ts` tạo.
-- `src/content/`: nội dung toán, dữ liệu theo lớp (`grades/`), kho kiến thức (`knowledge/`), dạng bài (`dang/`), đề biến đổi (`vary/`), phương pháp.
-- `src/lib/`: tiện ích dùng chung, router, tìm kiếm, lưu trữ, định dạng.
-- `src/ui/`: component hiển thị dùng lại, header/nav, CSS không tách component.
-- `src/topic/`, `src/grades/`, `src/science/`, `src/methods/`: logic và component theo khu vực.
-- `src/labs/`, `src/motion/`, `src/study/`, `src/workshop/`, `src/docs/`, `src/research/`, `src/thpt/`, `src/calc/`: tính năng lớn tách khỏi `pages/`.
-- `src/parent/`, `src/premium/`, `src/chat/`, `src/check/`: state/logic/component hỗ trợ; page chính đặt trong `src/pages/`.
-- `src/test/`: test harness và fixture (`src/test/fixtures/`).
+| Muốn sửa | Bắt đầu tại |
+| --- | --- |
+| Điều hướng và cách tải trang | [App.tsx](../src/App.tsx) và [bộ định tuyến](../src/lib/route.tsx) |
+| Trang chủ, bài học, bài theo lớp | [home](../src/home/), [topic](../src/topic/), [grades](../src/grades/) |
+| Thẻ chuyên đề và ngân hàng câu hỏi | [cards.ts](../src/content/cards.ts), [loadTopic.ts](../src/content/loadTopic.ts), [nội dung theo lớp](../src/content/grades/), [đề THPT](../src/thpt/) |
+| Thí nghiệm và bài tập vận dụng | [Mô phỏng](../src/simulations/), [hình kéo](../src/labs/), [ảnh động](../src/motion/) |
+| Thành phần giao diện, tìm kiếm và lưu tiến độ | [ui](../src/ui/) và [lib](../src/lib/) |
+| Trợ lý và thanh toán | [chat](../src/chat/), [premium](../src/premium/), [server/chat](../server/chat/), [server/pay](../server/pay/) |
+| Xưởng hình, khoa học, soạn tài liệu | [workshop](../src/workshop/), [science](../src/science/), [docs trong ứng dụng](../src/docs/) |
 
-## Backend và triển khai
+## Các trang React
 
-- `server/`: handler Fetch `Request -> Response`, DB, chat, thanh toán.
-- `api/`: wrapper Vercel gọi code trong `server/`.
-- `public/`: file tĩnh phục vụ nguyên trạng, không sửa file generated.
-- `scripts/`: build, sync generated file, kiểm tra số học/nội dung, test script.
-- `scripts/build/`: các hàm hỗ trợ Vite, chế độ ngoại tuyến và chính sách bảo mật script. Các lệnh build và test chạy từ `scripts/`.
-- `scripts/tutor/`: bộ đánh giá gia sư và dữ liệu câu hỏi. Ví dụ: `node --import tsx scripts/tutor/tutor100-edges.mjs`.
-- `content-rust/`: nguồn Rust và công cụ tạo nội dung. Đối chiếu bằng `npm run content:check`.
-- `docs/`: tài liệu vận hành và cấu trúc.
-- `vendor/`: dữ liệu bên thứ ba kèm nguồn/license.
-- `.github/`: CI. `.claude/`: skills/editor config của repo, không phải app code.
+Đặt trang mới trong nhóm phù hợp của [src/pages](../src/pages/), cùng với CSS riêng và kiểm thử component. Khai báo trang trong [App.tsx](../src/App.tsx). Tên thư mục chỉ giúp tìm mã nguồn. URL do bộ định tuyến quyết định.
 
-## Không coi là source cần sửa tay
+| Nhóm | Nội dung |
+| --- | --- |
+| [learn](../src/pages/learn/) | Sổ công thức, phương pháp, tư duy, nghiên cứu và đại học |
+| [handbooks](../src/pages/handbooks/) | Giao diện và minh họa sổ tay. Dữ liệu nằm ở [content/handbooks](../src/content/handbooks/) |
+| [practice](../src/pages/practice/) | Luyện theo lớp, luyện THPT, thi thử, chấm bài và ôn lỗi |
+| [tools](../src/pages/tools/) | Máy tính, xưởng hình, phòng thí nghiệm và soạn tài liệu |
+| [progress](../src/pages/progress/) | Báo cáo và chế độ phụ huynh |
+| [general](../src/pages/general/) | Tìm kiếm, giới thiệu và chính sách |
 
-`node_modules/`, `dist/`, log, cache, và file generated như `server/chat/freeCatalog.ts`. Khi `server/chat/freeCatalog.ts` stale, chạy `npm run free-llm:sync`, không sửa tay.
+## Công cụ và kiểm thử
 
-## Quy tắc đặt file mới
+| Thư mục | Mục đích | Lệnh tiêu biểu |
+| --- | --- | --- |
+| [scripts/build](../scripts/build/) | Vite, SEO, biểu tượng, ngoại tuyến và bảo mật | `npm run build` |
+| [scripts/db](../scripts/db/) | Quản lý SQLite và Postgres | `npm run db:status` |
+| [scripts/generate](../scripts/generate/) | Tạo chỉ mục sổ tay, danh mục trợ lý và nhạc học tập | `npm run free-llm:sync` |
+| [scripts/tutor](../scripts/tutor/) | Huấn luyện và đánh giá gia sư | `node --import tsx scripts/tutor/tutor100-edges.mjs` |
+| [tests/server](../tests/server/) | API, thanh toán, dữ liệu và trợ lý | `npm run test:server` |
+| [tests/content](../tests/content/), [tests/math](../tests/math/), [tests/app](../tests/app/) | Ngân hàng bài, đối chiếu SymPy và hành vi ứng dụng | `npm run test:content` |
+| [tests/build](../tests/build/) | Ngoại tuyến, đường dẫn khoa học và SEO | `npm test` kiểm tra ngoại tuyến. Chạy `npm run build` trước `npm run test:seo` |
+| [tests/tutor](../tests/tutor/) | Kiểm tra gia sư trên thiết bị | `node --import tsx tests/tutor/test-local.mjs` |
+| [tests/shared](../tests/shared/) | Hàm đối chiếu và ngân hàng dùng chung cho các bộ kiểm thử độc lập | Dùng qua các bộ kiểm thử trên |
 
-- Page React mới → `src/pages/<TenPage>.tsx`, route nối trong `src/App.tsx`.
-- Component dùng lại → `src/ui/` hoặc feature folder tương ứng, không đặt rời ở `src/`.
-- Utility dùng chung → `src/lib/`; fixture test → `src/test/fixtures/`.
-- Test component cạnh source `*.test.tsx`; test logic/build trong `scripts/*.test.ts`.
-- Không di chuyển `src/`, `server/`, `api/`, `public/`, `scripts/` sang thư mục gốc khác nếu không cập nhật `tsconfig*.json`, `vite.config.ts`, package scripts và Vercel config.
+Các tệp cũ ở gốc đã được giữ nguyên trong [scripts/legacy](../scripts/legacy/). Hai tệp `run.js` và `run.cjs` ghi trực tiếp vào dữ liệu lớp 3. Chúng không nằm trong quy trình build hoặc kiểm thử.
+
+Vitest chạy các tệp `*.test.ts` và `*.test.tsx` cạnh mã trong [src](../src/) bằng `npm run test:ui`. Công cụ dựng giao diện và dữ liệu mẫu nằm ở [src/test](../src/test/). Khi thêm bộ kiểm thử độc lập trong [tests](../tests/), nối lệnh chạy vào [package.json](../package.json).
+
+## Triển khai và dữ liệu
+
+- [api](../api/) chứa các hàm Vercel gọi [server](../server/). Kiểm tra [vercel.json](../vercel.json) khi sửa đường dẫn API. [public](../public/) chứa tài nguyên tĩnh.
+- [CI](../.github/workflows/ci.yml) dùng [scripts/requirements.txt](../scripts/requirements.txt) để cài SymPy. Các tệp cấu hình TypeScript, Vite và Vitest nằm ở gốc repo.
+- [content-rust](../content-rust/) tạo dữ liệu nội dung. Dùng `npm run content:check` để đối chiếu. Tạo lại `server/chat/freeCatalog.ts` từ [vendor](../vendor/) bằng `npm run free-llm:sync`.
+- [Tài liệu vận hành](./) gồm [thanh toán](THANH-TOAN.md), [trợ lý](TRO-LY.md), [tiêu chí suy luận](TIEU-CHI-SUY-LUAN.md) và [báo cáo đánh giá](danh-gia/vong-1.md).
+- Không đưa `node_modules/`, `dist/`, log, cache hoặc tệp chứa khóa riêng vào Git.

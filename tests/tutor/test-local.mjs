@@ -1,0 +1,13 @@
+﻿import {classify,localReply} from '../../src/chat/localTutor.ts';
+import assert from 'node:assert/strict';
+let calls=0;
+globalThis.fetch=async()=>{calls++;throw Error('network')};
+const tests=['chia hai phân số','đạo hàm hàm hợp','tung xúc xắc','tìm nghiệm kép','tính lãi kép hàng tháng','tìm vận tốc xe','diện tích hình tròn','tìm nguyên hàm','how to simplify a fraction','derivative of a product','probability of winning','solve a quadratic','compound interest annually','average speed of a car','area of a circle','evaluate the integral'];
+const ask=content=>localReply([{role:'user',content}],'vi','solve','ask');
+console.log(tests.filter((x,i)=>classify(x)===i%8).length,'/',tests.length);
+for (const x of tests) assert.ok(ask(x));
+assert.equal(classify('xin chào'),-1);
+assert.match(ask('25% của 80'),/20/);
+assert.match(ask('mình muốn hiểu lãi kép hàng tháng'),/nhập gốc/);
+assert.equal(calls,0);
+console.log('OK');

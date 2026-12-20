@@ -3,7 +3,7 @@
  *
  * Thêm bài: chép tệp video (.mp4, H.264 + AAC) mà bạn có quyền phát vào public/study-media/,
  * rồi thêm một dòng vào đúng thể loại bên dưới, ghi rõ nguồn và giấy phép ở `credit`.
- * Các bài "on-nau", "mua", "song", "pad-*" do scripts/make-study-media.py tự tổng hợp, không có bản quyền bên thứ ba.
+ * Các bài "on-nau", "mua", "song", "pad-*" do scripts/generate/make-study-media.py tự tổng hợp, không có bản quyền bên thứ ba.
  */
 
 export type StudyTrack = {

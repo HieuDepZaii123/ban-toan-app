@@ -1,6 +1,6 @@
 /**
  * Thuật toán thật cho phần «Suy từ số 0». Mọi hàm ở đây là hàm thuần (không đụng DOM), được
- * scripts/algo.test.ts đối chiếu với công thức. Hình trong trang chạy đúng các hàm này, không có số nào
+ * tests/math/algo.test.ts đối chiếu với công thức. Hình trong trang chạy đúng các hàm này, không có số nào
  * được gõ sẵn: đổi tham số là kết quả tính lại.
  */
 

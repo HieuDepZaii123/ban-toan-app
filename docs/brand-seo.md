@@ -17,7 +17,7 @@ CI dùng tên miền kiểm thử `.example`, không phải địa chỉ triển
 
 ## Tên miền Google lập chỉ mục
 
-Build mặc định và Vercel production dùng **https://ban-toan.vercel.app** cho canonical, Open Graph, dữ liệu có cấu trúc và sitemap. Production dùng hằng số PRODUCTION_SITE_URL trong scripts/seo-meta.ts. Bản kiểm thử và bản cục bộ có thể ghi đè bằng SEO_SITE_URL. CI dùng https://seo-test.example.
+Build mặc định và Vercel production dùng **https://ban-toan.vercel.app** cho canonical, Open Graph, dữ liệu có cấu trúc và sitemap. Production dùng hằng số PRODUCTION_SITE_URL trong scripts/build/seo-meta.ts. Bản kiểm thử và bản cục bộ có thể ghi đè bằng SEO_SITE_URL. CI dùng https://seo-test.example.
 
 Trước khi chuyển sang ban-toan.app, hãy gắn tên miền với dự án Vercel và kiểm tra DNS/TLS. Sau đó cập nhật PRODUCTION_SITE_URL, .env.example và kiểm thử SEO cùng lúc. Sau khi triển khai, kiểm tra chuyển hướng và gửi sitemap mới trong Google Search Console.
 

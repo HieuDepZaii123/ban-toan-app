@@ -1,5 +1,7 @@
 # Bàn Toán
 
+[Chạy ứng dụng](#chạy) · [Cấu trúc repo](docs/STRUCTURE.md) · [Mã giao diện](src/) · [Máy chủ](server/) · [Kiểm thử](tests/)
+
 **Không học thuộc công thức toán học, hãy hiểu nó.**
 
 Bàn Toán là bàn làm việc cho toán từ lớp 1 đến lớp 12. Học sinh kéo tham số, nhìn đồ thị đổi, rồi làm câu có gợi ý và lời giải.
@@ -67,7 +69,7 @@ npm run dev
 Mở http://127.0.0.1:43123
 
 ```bash
-npm test               # cả ba bộ dưới đây
+npm test               # server, nội dung, ngoại tuyến và component React
 npm run test:server    # API trên SQLite và Postgres (PGlite): thanh toán, trợ lý, cầu nối HTTP; không cần Python
 npm run test:content   # đối chiếu số trong lời giải với hàm tính và SymPy, kiểm KaTeX và văn phong
 npm run test:ui        # component React (Vitest + Testing Library)
@@ -75,7 +77,7 @@ npm run typecheck
 npm run lint
 npm run build
 npm run preview        # http://127.0.0.1:43991, có cả API
-npm run check          # lint + test + build, giống CI
+npm run check          # lint, test và build
 ```
 
 Cần Node 22.13 trở lên (xem `.nvmrc`), vì kho đơn hàng dùng `node:sqlite`. `test:content` gọi Python 3 với SymPy: `pip install -r scripts/requirements.txt`.
@@ -118,20 +120,22 @@ Xem [sơ đồ thư mục và quy tắc đặt tệp](docs/STRUCTURE.md).
 | Thư mục | Nội dung |
 |---|---|
 | `src/content/` | Nội dung các tờ: thẻ, bài giảng, câu hỏi, biến thể (`vary/`), kiến thức (`knowledge/`), dạng bài (`dang/`), bài theo lớp (`grades/`) |
-| `src/labs/`, `src/motion/` | Hình kéo (canvas) và ảnh động của từng tờ |
-| `src/topic/`, `src/home/`, `src/pages/` | Trang tờ, trang chủ, các trang còn lại |
+| [src/labs/](src/labs/), [src/motion/](src/motion/), [src/simulations/](src/simulations/) | Hình kéo, ảnh động, mô phỏng và bài tập |
+| [src/topic/](src/topic/), [src/home/](src/home/), [src/pages/](src/pages/) | Trang chuyên đề, trang chủ và các trang chia theo chức năng |
 | `src/thpt/`, `src/grades/` | Ngân hàng câu THPT, đề thi thử 2025, ôn lỗi sai, luyện theo lớp |
 | `src/premium/`, `src/chat/`, `src/docs/` | Premium và giấy phép, trợ lý, xuất PDF/Word |
 | `src/workshop/`, `src/science/`, `src/research/`, `src/study/` | Xưởng hình, Khoa học, Nghiên cứu, nhạc học bài |
 | `src/lib/` | Kho dữ liệu, PRNG, định dạng số, toán dùng chung (`math.ts`) |
 | `server/` | API: `pay/` (thanh toán), `chat/` (trợ lý), `db/` (SQLite/Postgres), `http/` (cầu nối) |
 | `api/` | Hàm Vercel, mỗi tệp gọi một handler trong `server/` |
-| `scripts/` | Bộ test, oracle SymPy (`*_sympy.py`), công cụ cơ sở dữ liệu. Các helper test dùng chung nằm ở `testkit.ts` |
+| [scripts/](scripts/) | Công cụ build, cơ sở dữ liệu, sinh dữ liệu và đánh giá gia sư |
+| [tests/](tests/) | Kiểm thử độc lập cho API, nội dung, toán, ứng dụng, bản build và trình duyệt. Vitest chạy cạnh mã trong [src/](src/) |
+| [docs/](docs/) | Tài liệu vận hành và [báo cáo đánh giá](docs/danh-gia/) |
 
 ## Thêm một tờ
 
 1. Thêm thẻ trong `src/content/cards.ts` và phần Nhìn / Làm / Kết trong `src/content/guides.ts`. `catalog.ts` ghép hai tệp đó cho tờ đang mở.
-2. Viết `src/content/<id>.ts` xuất `lesson` và `questions`, rồi nối vào `src/content/loadTopic.ts`. `scripts/banks.ts` chỉ để `npm test` đối chiếu toàn bộ tờ, trang không import tệp đó. Đặt `status: "ready"` và `questions` bằng số câu.
+2. Viết `src/content/<id>.ts` xuất `lesson` và `questions`, rồi nối vào `src/content/loadTopic.ts`. `tests/shared/banks.ts` chỉ để `npm test` đối chiếu toàn bộ tờ, trang không import tệp đó. Đặt `status: "ready"` và `questions` bằng số câu.
 3. Hình kéo là một component trong `src/labs/`, vẽ bằng canvas, và được `lazy()` trong `src/topic/TopicDesk.tsx`. Số liệu dùng chung nằm ở `src/lib/math.ts` để phần Làm và phần hình không lệch nhau.
 4. Câu hỏi dùng `$...$` cho KaTeX. Chữ thường tiếng Việt có dấu, và chữ có dấu không nằm trong `$...$`. Mỗi câu có bốn lựa chọn, một đáp án, một gợi ý, ba bước. Số sai phải là nhầm lẫn thật (đổi dấu, quên cộng mắt, lấy t = 1 thay vì đỉnh).
 5. Ảnh động nằm ở `src/motion/clips/<id>.ts` và được `loadClip` gọi khi cần. Số trong hình lấy từ `src/motion/facts.ts`, và phải khớp với `src/lib/math.ts`.
@@ -142,8 +146,8 @@ Xem [sơ đồ thư mục và quy tắc đặt tệp](docs/STRUCTURE.md).
    - liên kết sang tờ khác;
    - các phép kiểm SymPy cho mọi số trong ví dụ.
 
-   Tiêu đề không có công thức. Khi đang soạn dở, chạy riêng `npx tsx scripts/knowledge.test.ts <id>`.
-7. `npm test` phải vẫn xanh. Nếu thêm hàm mới vào `src/lib/math.ts` thì thêm một khẳng định vào `scripts/check-math.ts`.
+   Tiêu đề không có công thức. Khi đang soạn dở, chạy riêng `npx tsx tests/content/knowledge.test.ts <id>`.
+7. `npm test` phải vẫn xanh. Nếu thêm hàm mới vào `src/lib/math.ts` thì thêm một khẳng định vào `tests/math/check-math.ts`.
 
 ## Gói
 

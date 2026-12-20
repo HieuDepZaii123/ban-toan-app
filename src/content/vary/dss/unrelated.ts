@@ -5,7 +5,7 @@ import { add, always, div, eq, exp, gt, ln, mul, never, num, sub, type Claim } f
  * makes them true or false. Some are true on their own and some are false; either way the answer is
  * Không liên quan, which is the skill: telling what the given data bears on from what it does not.
  *
- * `claim` uses numbers only (no `par`/`wr`), which scripts/dss.test.ts checks: that is what makes
+ * `claim` uses numbers only (no `par`/`wr`), which tests/content/dss.test.ts checks: that is what makes
  * "uses none of the problem's data" machine-checkable. `avoid` lists the item-id prefixes of topics the
  * statement belongs to (or sits too close to), so a draw never offers one from the question's own area.
  */

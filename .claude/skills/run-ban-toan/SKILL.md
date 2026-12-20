@@ -51,4 +51,4 @@ curl -s -X POST http://127.0.0.1:43123/api/chat -H 'content-type: application/js
 - **Lazy routes:** pages are lazy chunks compiled on first visit, so the first load of a route can take several seconds. Wait for an element, not a timer.
 - **Lesson content is Vietnamese-only by design:** in English mode, headings, kickers, tab titles and UI labels are English, while lesson summaries and exercises stay Vietnamese.
 - **Running alongside the test suite:** `npm run check` while a dev server and browser are busy can make the `ExamPage.test.tsx` UI test hit its 5s timeout. Rerun it when the machine is idle before treating it as a failure.
-- **Vercel deploys** count serverless functions in `api/`: keep it at 12 files or fewer (`scripts/check.test.ts` enforces this). Local dev doesn't show this limit.
+- **Vercel deploys** count serverless functions in `api/`: keep it at 12 files or fewer (`tests/server/check.test.ts` enforces this). Local dev doesn't show this limit.

@@ -68,7 +68,7 @@ Khi có video thật, thay bằng id YouTube đúng 11 ký tự, ví dụ `dQw4w
 
 
 ## Chấm bài làm (`/cham-bai`, `/api/chat?do=check`)
-Chấm bài chạy trong cùng hàm serverless với trợ lý (`api/chat.ts`), vì gói Hobby của Vercel chỉ cho 12 hàm mỗi lần deploy và `api/` đã đủ 12. Đừng thêm tệp mới vào `api/`; test `scripts/check.test.ts` báo lỗi nếu vượt.
+Chấm bài chạy trong cùng hàm serverless với trợ lý (`api/chat.ts`), vì gói Hobby của Vercel chỉ cho 12 hàm mỗi lần deploy và `api/` đã đủ 12. Đừng thêm tệp mới vào `api/`; test `tests/server/check.test.ts` báo lỗi nếu vượt.
 
 Học sinh ghi đề và các bước tự làm, mỗi dòng một bước (tối đa 20). Server gọi model với `CHECK_INSTRUCTIONS` (`server/chat/check.ts`), nhận về JSON `verdict` / `step` / `why` / `hint` / `fix`, và kiểm từng trường trước khi trả. Chấm lỗi không trừ lượt.
 

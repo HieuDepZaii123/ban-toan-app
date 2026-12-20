@@ -5,9 +5,9 @@ import { defineConfig, type Plugin } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 import { payApi } from "./server/pay/vitePlugin.ts";
 import { optionalAssets } from "./scripts/build/offlineAssets.ts";
-import { vendorData } from "./scripts/vendorData.ts";
+import { vendorData } from "./scripts/build/vendorData.ts";
 import { offlineShell } from "./scripts/build/offlineShell.ts";
-import { renderSeoHead, resolveSeoSiteUrl, SITE_DESCRIPTION, SITE_TITLE } from "./scripts/seo-meta.ts";
+import { renderSeoHead, resolveSeoSiteUrl, SITE_DESCRIPTION, SITE_TITLE } from "./scripts/build/seo-meta.ts";
 
 function seoBase(): Plugin {
   const siteUrl = resolveSeoSiteUrl();

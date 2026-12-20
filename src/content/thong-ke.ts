@@ -5,7 +5,7 @@ const R = String.raw;
 /**
  * Thống kê mô tả theo chương trình GDPT 2018 (lớp 10–12): số đặc trưng đo xu thế trung tâm và độ phân tán,
  * mẫu số liệu ghép nhóm. Phương sai chia cho $n$ như sách giáo khoa. Mỗi câu có đáp án đúng đứng đầu;
- * ứng dụng tự xáo. Số liệu đổi mỗi lần làm (vary/thong-ke.ts), scripts/oracle.ts tính lại đáp án.
+ * ứng dụng tự xáo. Số liệu đổi mỗi lần làm (vary/thong-ke.ts), tests/shared/oracle.ts tính lại đáp án.
  */
 export const thongKeLesson: Lesson = {
   basic: [

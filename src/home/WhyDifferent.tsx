@@ -35,7 +35,7 @@ const REASONS: { id: string; noVi: string; noEn: string; yesVi: string; yesEn: s
     bodyEn: "Each try has new numbers and the right answer moves, so you cannot just remember it. The wrong choices are common mistakes. True / False / Not enough / Unrelated questions train you to check whether you have enough information, and whether a statement uses the problem's data at all.",
   },
   {
-    // scripts/*: SymPy oracles run in CI on every change
+    // tests/math/*: SymPy oracles run in CI on every change
     id: "kiem-chung",
     noVi: "Không đoán mò,", noEn: "Don't guess.",
     yesVi: "hãy học trên số đã được máy kiểm.", yesEn: "Learn from numbers a computer has checked.",
@@ -138,7 +138,7 @@ const BENEFITS: { id: string; vi: string; en: string; aimVi: string; aimEn: stri
         howVi: "Gõ đề có công thức toán ngay trên trang, xuất ra PDF hoặc Word để in.",
         howEn: "Type problems with formulas on the page and export to PDF or Word to print.",
       },
-      // src/content/vary/*, scripts/*
+      // src/content/vary/*, tests/math/*
       {
         vi: "Đề không trùng, đáp án tin được.", en: "Fresh exercises you can trust.",
         howVi: "Mỗi lần tạo là một bộ số mới nên học sinh khó chép nhau; đáp án đã được máy kiểm lại.",

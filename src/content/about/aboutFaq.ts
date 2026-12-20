@@ -1,7 +1,7 @@
 /**
  * Câu hỏi thường gặp cho trang Giới thiệu. Nội dung lấy đúng những gì trang
  * Giới thiệu và Chính sách đang nêu, không thêm số liệu hay hứa hẹn mới.
- * Dùng chung cho giao diện (AboutPage) và dữ liệu có cấu trúc (scripts/build-seo.ts).
+ * Dùng chung cho giao diện (AboutPage) và dữ liệu có cấu trúc (scripts/build/build-seo.ts).
  */
 export type AboutFaqItem = { q: string; a: string; qEn: string; aEn: string };
 
