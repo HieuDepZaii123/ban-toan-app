@@ -9,7 +9,7 @@ type Chunk = {
 // Only defer dynamic entry points. A dependency also used by a lesson must stay offline.
 function onDemand(chunk: Chunk | undefined): boolean {
   const id = chunk?.facadeModuleId?.replaceAll("\\", "/") ?? "";
-  return /\/node_modules\/(?:mermaid|pdf-lib)\/|\/src\/docs\/pdf\.ts$/.test(id);
+  return /\/node_modules\/(?:mermaid|pdf-lib)\/|\/src\/docs\/pdf\.ts$|\/src\/simulations\/space\/scene\.ts$/.test(id);
 }
 
 export function optionalAssets(chunks: Chunk[]): Set<string> {

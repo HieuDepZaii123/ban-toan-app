@@ -144,9 +144,9 @@ export function TopicDesk({ id }: { id: string }) {
       return;
     }
     const title = tab === "mo-phong" && isCardId(topic.id)
-      ? titleFor(topic.id, lang) : lang === "en" ? topic.titleEn : topic.title;
+      ? titleFor(topic.id, lang, search) : lang === "en" ? topic.titleEn : topic.title;
     document.title = `${title} · Bàn Toán`;
-  }, [topic, lang, tab]);
+  }, [topic, lang, tab, search]);
 
   const ready = pack?.id === topic?.id ? pack : null;
   const lesson = ready?.lesson ?? null;

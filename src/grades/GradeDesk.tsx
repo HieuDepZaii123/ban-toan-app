@@ -77,11 +77,11 @@ export function GradeDesk() {
   useEffect(() => {
     const gradeWord = lang === "en" ? "Grade" : "Lớp";
     if (sim && lesson) {
-      setPageTitle(`${titleFor(sim, lang)} · ${gradeWord} ${parsed.grade}`);
+      setPageTitle(`${titleFor(sim, lang, search)} · ${gradeWord} ${parsed.grade}`);
       return;
     }
     setPageTitle(lesson ? `${plainMath(tr(lang, lesson))} · ${gradeWord} ${parsed.grade}` : book ? `${gradeWord} ${book.grade}` : (lang === "en" ? "Grades 1–12" : "Kiến thức lớp 1–12"));
-  }, [lesson, book, parsed.grade, lang, sim]);
+  }, [lesson, book, parsed.grade, lang, sim, search]);
 
   if (!books) return <p className="lecture-note">{t(lang, "Đang mở sách…", "Opening the book…")}</p>;
   if (lang === "en" && parsed.grade !== undefined && hasGrade(parsed.grade) && !enDict) {

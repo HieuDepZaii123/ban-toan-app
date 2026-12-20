@@ -18,6 +18,7 @@ import { methodsData } from "../src/methods/catalog.ts";
 import { spawn, type ChildProcess } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
+import { simulations, simulationHref } from "../src/simulations/catalog.ts";
 import { cards } from "../src/content/cards.ts";
 import { gradeBooks } from "../src/content/grades/index.ts";
 import { sciences } from "../src/science/catalog.ts";
@@ -54,6 +55,9 @@ function routes(): { path: string; shapes: Shape[] }[] {
   for (const card of cards) {
     out.push({ path: `/t/${card.id}`, shapes: [PHONE, DESKTOP] });
     for (const tab of ["lam", "so", "nc", "tn"]) out.push({ path: `/t/${card.id}?tab=${tab}`, shapes: [PHONE] });
+  }
+  if (FULL) {
+    for (const { id } of simulations) out.push({ path: simulationHref(id) + "&view=3d", shapes: [PHONE] });
   }
   for (const method of methodsData.methods) out.push({ path: `/phuong-phap/${method.id}`, shapes: [PHONE] });
   for (const area of sciences) out.push({ path: `/khoa-hoc/${area.id}`, shapes: [PHONE] });
@@ -215,6 +219,11 @@ try {
       try {
         await page.goto(BASE + route.path, { waitUntil: "load", timeout: 30_000 });
         await page.waitForSelector("#content, main", { timeout: 15_000 });
+        if (route.path.endsWith("&view=3d")) {
+          await page.waitForSelector(".space-canvas > canvas, .space-canvas > svg path", { timeout: 12000 });
+          const exercises = await page.locator(".space-task").count();
+          if (exercises !== 2) findings.push({ rule: "thiếu bài tập vận dụng", where, detail: String(exercises) });
+        }
         await page.waitForTimeout(350);
         // Mở các phần ẩn sau nút để đo cả lời giải: hiện bước, gợi ý, lời giải, đáp án.
         await page.evaluate(() => {
