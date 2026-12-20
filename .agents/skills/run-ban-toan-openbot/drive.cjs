@@ -2,11 +2,11 @@
 /**
  * Drive the running Bàn Toán dev server in headless Chromium and screenshot each page.
  *
- *   node .claude/skills/run-ban-toan/drive.cjs [--lang vi|en] [--out DIR] [--base URL] PATH...
+ *   node .agents/skills/run-ban-toan/drive.cjs [--lang vi|en] [--out DIR] [--base URL] PATH...
  *   (screenshots default to $TMPDIR/ban-toan-shots, outside the repo)
  *
  * Example:
- *   node .claude/skills/run-ban-toan/drive.cjs --lang en /kien-thuc/9 /cham-bai
+ *   node .agents/skills/run-ban-toan/drive.cjs --lang en /kien-thuc/9 /cham-bai
  *
  * For each path it prints one JSON line: { path, title, h1, kicker, errors, shot }.
  * `errors` collects page errors and console errors seen while that page loaded.

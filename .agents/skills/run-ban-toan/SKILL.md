@@ -9,21 +9,31 @@ Verified cold in a Linux container (Node 22, the pre-installed Chromium + Playwr
 
 ## 1. Install and start the dev server
 
-```bash
-npm ci --no-audit --no-fund          # once per checkout or after package.json changes
-lsof -ti:43123 -sTCP:LISTEN | xargs -r kill   # free the port from an earlier run
-npm run dev > /tmp/ban-toan-dev.log 2>&1 &
-timeout 60 bash -c 'until curl -sf http://127.0.0.1:43123/ >/dev/null; do sleep 1; done'
+Run from the repo root. On Windows PowerShell use the following commands.
+
+```powershell
+npm.cmd ci --no-audit --no-fund
+npx.cmd playwright install chromium --only-shell
+npm.cmd run dev
 ```
+
+On Bash use the following commands.
+
+```bash
+npm ci --no-audit --no-fund
+npx playwright install chromium --only-shell
+npm run dev
+```
+
+Wait for Vite to print its local URL. Run the Node command below in a second terminal from the repo root. Stop your own server with Ctrl+C.
 
 - The port is fixed: `vite.config.ts` sets `127.0.0.1:43123` with `strictPort`, so a second server fails instead of moving ports. In a git worktree next to another running copy, start this one with `npx vite --port <free port>` and pass `--base http://127.0.0.1:<port>` to the driver.
 - The same Vite process serves the API (`server/pay/vitePlugin.ts`): `/api/chat` (tutor, and marking at `/api/chat?do=check`) and `/api/premium/*`.
-- Stop with the same `lsof … | xargs -r kill`. Don't use a broad `pkill -f`.
 
 ## 2. Drive the UI
 
-```bash
-node .claude/skills/run-ban-toan/drive.cjs --lang en /kien-thuc/9/rut-gon-can /cham-bai /thi-thu
+```sh
+node .agents/skills/run-ban-toan/drive.cjs --lang en /kien-thuc/9/rut-gon-can /cham-bai /thi-thu
 ```
 
 It switches the site language through the UI, opens each path, waits for the `<h1>`, takes a full-page screenshot (420×900, default folder `$TMPDIR/ban-toan-shots`, override with `--out`), and prints one JSON line per page: `path`, `title` (browser tab), `h1`, `kicker`, `errors` (page and console errors), `shot`. It exits 1 if a page has no `<h1>` or logged an error. **Open the screenshots and look at them.**
