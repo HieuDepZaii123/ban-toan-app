@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { optionalAssets } from "../../scripts/offlineAssets.ts";
+import { optionalAssets } from "../../scripts/build/offlineAssets.ts";
 
 function chunk(fileName: string, imports: string[] = [], dynamicImports: string[] = [], facadeModuleId = fileName) {
   return { fileName, isEntry: fileName === "main", imports, dynamicImports, facadeModuleId };

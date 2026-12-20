@@ -1,8 +1,8 @@
-import { pages, refs } from "../content/statisticsHandbook.json";
-import { A } from "../lib/route.tsx";
-import { index } from "../content/statisticsIndex.ts";
-import { MathText } from "../ui/MathText.tsx";
-import { PageFrame } from "../ui/PageFrame.tsx";
+import { pages, refs } from "../../content/statisticsHandbook.json";
+import { A } from "../../lib/route.tsx";
+import { index } from "../../content/statisticsIndex.ts";
+import { MathText } from "../../ui/MathText.tsx";
+import { PageFrame } from "../../ui/PageFrame.tsx";
 import "./statisticsHandbook.css";
 
 const pdf = "/so-tay-xac-suat-thong-ke.pdf";

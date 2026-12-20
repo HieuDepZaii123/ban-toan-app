@@ -62,7 +62,7 @@ export const lop07: GradeBook = {
                   "expect": "Rational(-1,2)"
                 }
               ],
-              "why": "Hai thừa số khác dấu nên tích âm. Rút gọn $3$ và $2$ được $\\frac{1}{2}$."
+              "why": "Hai thừa số trái dấu nên tích âm. Sau khi rút gọn các thừa số $3$ và $2$, giá trị tuyệt đối của tích là $\\frac{1}{2}$. Nhớ đặt dấu trừ trước phân số."
             },
             {
               "prompt": "Tính $\\frac{7}{2}+\\left(-\\frac{1}{2}\\right)$.",
@@ -236,7 +236,7 @@ export const lop07: GradeBook = {
         {
           "id": "dai-luong-ti-le",
           "title": "Đại lượng tỉ lệ thuận và tỉ lệ nghịch",
-          "summary": "Hai đại lượng tỉ lệ thuận khi thương của chúng không đổi. Hai đại lượng tỉ lệ nghịch khi tích của chúng không đổi. Biết một cặp giá trị thì tìm được cặp còn lại.",
+          "summary": "Hai đại lượng dương tỉ lệ thuận khi thương của chúng không đổi, tỉ lệ nghịch khi tích của chúng không đổi. Dùng một cặp giá trị để tìm hằng số tỉ lệ. Khi biết một giá trị của cặp mới, ta tính được giá trị kia.",
           "examples": [
             {
               "prompt": "Một xe đi đều $60$ kilômét trong $2$ giờ. Hỏi trong $3$ giờ xe đi bao nhiêu kilômét? Sáu người làm xong một việc trong $4$ ngày. Tám người làm việc đó trong bao nhiêu ngày, nếu năng suất mỗi người như nhau?",
@@ -920,7 +920,7 @@ export const lop07: GradeBook = {
         {
           "id": "quat-tron",
           "title": "Biểu đồ quạt tròn",
-          "summary": "Một biểu đồ quạt tròn lấy cả hình tròn, tức $360^\\circ$, để biểu diễn cả nhóm được khảo sát. Góc ở tâm của một quạt bằng số phần của nhóm đó nhân với $360^\\circ$.",
+          "summary": "Một biểu đồ quạt tròn dùng cả hình tròn, tức $360^\\circ$, để biểu diễn toàn bộ nhóm khảo sát. Góc ở tâm của mỗi hình quạt bằng tỉ phần của nhóm tương ứng nhân với $360^\\circ$.",
           "examples": [
             {
               "prompt": "Một lớp $40$ bạn có $10$ bạn chọn môn A. Quạt của môn A có số đo bao nhiêu độ?",

@@ -113,6 +113,8 @@ Service worker đăng ký sau khi trang đã hiện, chỉ ở bản production.
 
 ## Cấu trúc thư mục
 
+Xem [sơ đồ thư mục và quy tắc đặt tệp](docs/STRUCTURE.md).
+
 | Thư mục | Nội dung |
 |---|---|
 | `src/content/` | Nội dung các tờ: thẻ, bài giảng, câu hỏi, biến thể (`vary/`), kiến thức (`knowledge/`), dạng bài (`dang/`), bài theo lớp (`grades/`) |

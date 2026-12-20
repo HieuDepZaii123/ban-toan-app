@@ -1,8 +1,8 @@
 // Independent blind evaluation: the existing K-12 practice bank, never authored for the tutor.
-// Usage: tsx scripts/tutor-school-eval.mjs [out.json] [--grade=1,2,...] [--show]
-import { gradePractice } from "../src/grades/practiceBank.ts";
-import { tutorMath } from "../server/chat/tutorMath.ts";
-import { ratEval } from "../server/chat/schoolMath.ts";
+// Usage: tsx scripts/tutor/tutor-school-eval.mjs [out.json] [--grade=1,2,...] [--show]
+import { gradePractice } from "../../src/grades/practiceBank.ts";
+import { tutorMath } from "../../server/chat/tutorMath.ts";
+import { ratEval } from "../../server/chat/schoolMath.ts";
 import { writeFileSync } from "node:fs";
 
 /** Turn the bank's typeset prompt into the plain text a learner would type. */

@@ -10,10 +10,10 @@ import { loadKnowledge } from "../src/content/knowledge/index.ts";
 import { methodsData } from "../src/methods/catalog.ts";
 import { sciences } from "../src/science/catalog.ts";
 import { renderSeoHead, resolveSeoSiteUrl, SITE_DESCRIPTION, SITE_TITLE } from "./seo-meta.ts";
-import { staticPolicy } from "./scriptPolicy.ts";
-import { ABOUT_FAQ } from "../src/pages/aboutFaq.ts";
-import { ABOUT_DIFFERENCES } from "../src/pages/aboutDifferences.ts";
-import { ABOUT_STORY } from "../src/pages/aboutStory.ts";
+import { staticPolicy } from "./build/scriptPolicy.ts";
+import { ABOUT_FAQ } from "../src/content/about/aboutFaq.ts";
+import { ABOUT_DIFFERENCES } from "../src/content/about/aboutDifferences.ts";
+import { ABOUT_STORY } from "../src/content/about/aboutStory.ts";
 import { STORY_PREVIEW } from "../src/home/storyPreview.ts";
 import { englishHref, isEnglishPath, routePath } from "../src/lib/langPath.ts";
 

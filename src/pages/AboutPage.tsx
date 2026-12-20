@@ -3,9 +3,9 @@ import { A } from "../lib/route.tsx";
 import { t } from "../lib/text.ts";
 import { PageFrame } from "../ui/PageFrame.tsx";
 import { useLang } from "../ui/useLang.ts";
-import { ABOUT_DIFFERENCES } from "./aboutDifferences.ts";
-import { ABOUT_FAQ } from "./aboutFaq.ts";
-import { ABOUT_STORY } from "./aboutStory.ts";
+import { ABOUT_DIFFERENCES } from "../content/about/aboutDifferences.ts";
+import { ABOUT_FAQ } from "../content/about/aboutFaq.ts";
+import { ABOUT_STORY } from "../content/about/aboutStory.ts";
 
 /** Trang giới thiệu Bàn Toán. Không bịa đội ngũ, số liệu hay giải thưởng. */
 export function AboutPage() {

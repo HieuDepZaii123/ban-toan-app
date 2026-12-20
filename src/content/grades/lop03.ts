@@ -1357,7 +1357,7 @@ export const lop03: GradeBook = {
                   "expect": "7"
                 }
               ],
-              "why": "Hiệu dương cho biết màu đứng trước trong phép trừ ít hơn màu đứng sau."
+              "why": "Hiệu dương cho biết số bi của màu đứng trước dấu trừ nhiều hơn số bi của màu đứng sau."
             }
           ],
           "titleEn": "Comparing two likelihoods",

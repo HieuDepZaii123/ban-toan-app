@@ -1,8 +1,8 @@
 import katex from "katex";
 import { expect, test } from "vitest";
-import { pages } from "../content/statisticsHandbook.json";
-import { renderAt } from "../test/render.tsx";
-import { FormulaPage } from "./FormulaPage.tsx";
+import { pages } from "../../content/statisticsHandbook.json";
+import { renderAt } from "../../test/render.tsx";
+import { FormulaPage } from "../FormulaPage.tsx";
 
 test("the handbook preserves PDF numbering and has valid formulas", () => {
   expect(pages).toHaveLength(24);
