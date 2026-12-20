@@ -1,5 +1,7 @@
 /** Short titles for the notebook. The proofs stay in the research chunk. */
 export const studyBriefs = [
+  { id: "pa-r-variance", topic: "distributions", title: "Phương sai Bernoulli", titleEn: "Bernoulli variance" },
+  { id: "pa-r-at-least-one", topic: "probability-advanced", title: "Ít nhất một lần thành công", titleEn: "At least one success" },
   { id: "quad-r-locus", topic: "quadratic", title: "Quỹ tích đỉnh", titleEn: "Vertex locus" },
   { id: "quad-r-slopes", topic: "quadratic", title: "Tổng hệ số góc tiếp tuyến", titleEn: "Sum of tangent slopes" },
   { id: "ineq-r-amgm", topic: "ineq", title: "Dấu bằng AM–GM", titleEn: "AM–GM equality" },
