@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, expect, test, vi } from "vitest";
 import { setLang } from "../lib/store.ts";
 import { STUDY_PREFS_KEY } from "./logic.ts";
+import { openMusic } from "../ui/events.ts";
 import { StudyPlayer } from "./StudyPlayer.tsx";
 
 const click = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
@@ -110,4 +111,24 @@ test("an error or an empty genre cancels playback until the user restarts", () =
   click("Undo");
   expect(starts).toHaveLength(2);
   expect(player().volume).toBe(0.4);
+});
+
+test("keeps the page clear when idle and stops playback from the music bar", () => {
+  localStorage.removeItem("bt-study-open");
+  const view = render(<StudyPlayer />);
+  const bar = screen.getByRole("region", { name: "Study music" });
+  expect(bar).toHaveClass("is-idle");
+  expect(document.documentElement.dataset.music).toBe("off");
+  act(() => openMusic());
+  expect(bar).not.toHaveClass("is-idle");
+  click("Play music");
+  click("Close music");
+  expect(document.documentElement.dataset.music).toBe("on");
+  expect(screen.getByRole("button", { name: "Pause music" })).toBeInTheDocument();
+  click("Stop music and hide the bar");
+  expect(HTMLMediaElement.prototype.pause).toHaveBeenCalled();
+  expect(bar).toHaveClass("is-idle");
+  expect(document.documentElement.dataset.music).toBe("off");
+  view.unmount();
+  expect(document.documentElement.dataset.music).toBeUndefined();
 });

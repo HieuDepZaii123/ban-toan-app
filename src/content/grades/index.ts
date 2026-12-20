@@ -1,15 +1,16 @@
-import { lop01 } from "./lop01.ts";
-import { lop02 } from "./lop02.ts";
-import { lop03 } from "./lop03.ts";
-import { lop04 } from "./lop04.ts";
-import { lop05 } from "./lop05.ts";
-import { lop06 } from "./lop06.ts";
-import { lop07 } from "./lop07.ts";
-import { lop08 } from "./lop08.ts";
-import { lop09 } from "./lop09.ts";
-import { lop10 } from "./lop10.ts";
-import { lop11 } from "./lop11.ts";
-import { lop12 } from "./lop12.ts";
+import { findLesson } from "./lessons.ts";
+import { lop01 } from "./lop01.extended.ts";
+import { lop02 } from "./lop02.extended.ts";
+import { lop03 } from "./lop03.extended.ts";
+import { lop04 } from "./lop04.extended.ts";
+import { lop05 } from "./lop05.extended.ts";
+import { lop06 } from "./lop06.extended.ts";
+import { lop07 } from "./lop07.extended.ts";
+import { lop08 } from "./lop08.extended.ts";
+import { lop09 } from "./lop09.extended.ts";
+import { lop10 } from "./lop10.extended.ts";
+import { lop11 } from "./lop11.extended.ts";
+import { lop12 } from "./lop12.extended.ts";
 import { deepen } from "./depth.ts";
 import type { GradeBook, GradeCheck } from "./types.ts";
 
@@ -36,4 +37,13 @@ export function collectGradeChecks(): { where: string; expr: string; expect: str
     }
   }
   return rows;
+}
+
+export function bookByGrade(grade: number): GradeBook | undefined {
+  return gradeBooks.find((book) => book.grade === grade);
+}
+
+export function lessonAt(grade: number, lessonId: string) {
+  const book = bookByGrade(grade);
+  return book ? findLesson(book, lessonId) : undefined;
 }

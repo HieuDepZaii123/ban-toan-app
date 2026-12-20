@@ -9,7 +9,7 @@ import { execFileSync } from "node:child_process";
 import { sharedDrill } from "../src/content/sharedDrill.ts";
 import { gradePractice, handPractice, questionsForGrade } from "../src/grades/practiceBank.ts";
 import { dangOf, gradeDangs } from "../src/grades/dangTable.ts";
-import { templateKeyOf } from "../src/grades/practiceGen.ts";
+import { advancedTemplateKeys, templateKeyOf, thptTopics } from "../src/grades/practiceGen.ts";
 import { originalPracticeId } from "../src/grades/practiceId.ts";
 import { displayOrder } from "../src/lib/prng.ts";
 import { answerGrade, emptyGradeBag, gradeIndex, gradePickKey, parseGradeBag, rememberGrade } from "../src/grades/practiceStore.ts";
@@ -31,7 +31,8 @@ const HAND = ["l1-cong", "l1-tru", "l1-qua", "l1-lon"];
 assert.deepEqual(handPractice.slice(0, 4).map((item) => item.id), HAND);
 assert.equal(handPractice.length, 48);
 assert.deepEqual(gradePractice.slice(0, 48), handPractice);
-assert.equal(gradePractice.length, 48 + 9 * 100 + 3 * 150 + 60);
+const upperCount = (grade: number) => thptTopics.filter(t => t.grade === grade).reduce((n, t) => n + t.keys.length * 10, 0);
+assert.equal(gradePractice.length, 48 + 9 * 100 + [10, 11, 12].reduce((n, g) => n + upperCount(g), 0) + 60);
 for (let grade = 1; grade <= 9; grade += 1) {
   const rows = questionsForGrade(grade);
   assert.equal(handPractice.filter((item) => item.grade === grade).length, 4, `lớp ${grade} câu viết tay`);
@@ -42,7 +43,8 @@ for (let grade = 1; grade <= 9; grade += 1) {
 for (let grade = 10; grade <= 12; grade += 1) {
   const rows = questionsForGrade(grade);
   assert.equal(handPractice.filter((item) => item.grade === grade).length, 4, `lớp ${grade} câu viết tay`);
-  assert.equal(rows.length, 154, `lớp ${grade} cần 4 câu viết tay và 150 câu sinh`);
+  assert.ok(upperCount(grade) >= 150);
+  assert.equal(rows.length, 4 + upperCount(grade), `lớp ${grade} cần 4 câu viết tay và 150 câu sinh`);
   assert.ok(rows.every((item) => item.grade === grade), `lớp ${grade} lẫn lớp khác`);
   checkShape(rows, `lớp ${grade}`);
 }
@@ -58,7 +60,7 @@ const restoredTemplates = {
   do: [3, "d3-do"],
 } as const;
 const keys = new Set(Object.keys(restoredTemplates));
-const legacy = gradePractice.filter((q) => !keys.has(templateKeyOf(q.id)));
+const legacy = gradePractice.filter((q) => !keys.has(templateKeyOf(q.id)) && !advancedTemplateKeys.has(templateKeyOf(q.id)));
 assert.equal(legacy.length, 1398);
 // The current IDs separate grade practice from THPT. All generated upper-grade rows
 // must still resolve to the same templates, categories and display order as the original IDs.
@@ -66,7 +68,7 @@ for (const grade of [10, 11, 12]) {
   const questions = questionsForGrade(grade);
   const ids = questions.map((q) => q.id);
   const generated = questions.filter((q) => q.id.startsWith("quick-"));
-  assert.equal(generated.length, 150);
+  assert.equal(generated.length, upperCount(grade));
   for (const q of generated) {
     const original = q.id.slice("quick-".length);
     assert.equal(originalPracticeId(q.id), original);

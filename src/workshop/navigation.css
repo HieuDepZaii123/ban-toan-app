@@ -46,7 +46,7 @@ body:has(.workshopNav) main :is(button, input, select, summary):focus-visible {
 }
 @media (max-width: 740px) {
   body:has(.workshopNav) .chat-fab:not(:focus-visible):not([aria-expanded="true"]),
-  body:has(.workshopNav) .study-player:not(.is-open):not(:focus-within) {
+  body:has(.workshopNav) .study-player:not(.is-open):not(.is-idle) {
     position: static;
     display: flex;
     margin: 8px auto;
@@ -54,7 +54,11 @@ body:has(.workshopNav) main :is(button, input, select, summary):focus-visible {
     opacity: 1;
     pointer-events: auto;
   }
-  body:has(.workshopNav) .study-player:not(.is-open) { width: fit-content; max-width: 96%; }
+  body:has(.workshopNav) .study-player:not(.is-open):not(.is-idle) {
+    width: fit-content;
+    max-width: 96%;
+    margin-bottom: calc(8px + var(--dock-h) + env(safe-area-inset-bottom));
+  }
 }
 @media (max-width: 460px) {
   body:has(.workshopNav) .workshop :is(input, select) { max-width: 100%; }

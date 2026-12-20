@@ -4,13 +4,13 @@ const R = String.raw;
 
 export const surveyLesson: Lesson = {
   basic: [
-    { k: "mo", vi: R`Chiều đi theo dấu $y'$. Với $y=x^3-3x$, $y'=3(x^2-1)$ dương khi $|x|>1$.`, en: R`Direction follows the sign of $y'$. For $y=x^3-3x$, $y'=3(x^2-1)$ is positive when $|x|>1$.` },
+    { k: "mo", vi: R`Khảo sát hàm số là tìm hiểu hàm tăng ở đâu, giảm ở đâu và đạt cực trị ở đâu. Công cụ chính là dấu của đạo hàm: $y'>0$ trên một khoảng thì hàm đồng biến trên khoảng đó, $y'<0$ thì nghịch biến. Với $y=x^3-3x$, đạo hàm $y'=3(x^2-1)$ dương khi $|x|>1$ và âm khi $|x|<1$, nên hàm tăng, rồi giảm, rồi lại tăng.`, en: R`Studying a function means finding where it rises, where it falls and where it peaks. The main tool is the sign of the derivative: $y'>0$ on an interval means increasing there, $y'<0$ means decreasing. For $y=x^3-3x$, $y'=3(x^2-1)$ is positive when $|x|>1$ and negative when $|x|<1$, so the function rises, falls, then rises again.` },
     { k: "dinh", vi: R`$y'>0$: đồng biến. $y'=0$ và $y'$ đổi dấu: cực trị. $y''$ đổi dấu: điểm uốn.`, en: R`$y'>0$: increasing. $y'=0$ and $y'$ changes sign: an extremum. $y''$ changes sign: an inflection point.` },
     { k: "vd", vi: R`$y=x^3-3x$, $y'=3(x-1)(x+1)$. $y'=0$ tại $x=\pm 1$. $y(-1)=2$, $y(1)=-2$.`, en: R`$y=x^3-3x$, $y'=3(x-1)(x+1)$. $y'=0$ at $x=\pm 1$. $y(-1)=2$, $y(1)=-2$.` },
   ],
   exam: [
     { k: "dinh", vi: R`Cực trị cần $y'$ đổi dấu. Trên $\mathbb{R}$, đa thức bậc ba không có giá trị lớn nhất.`, en: R`An extremum needs $y'$ to change sign. On $\mathbb{R}$ a cubic has no greatest value.` },
-    { k: "vd", vi: R`$y=x^3-3x=x(x-\sqrt3)(x+\sqrt3)$. Ba nghiệm $0,\pm\sqrt3$. Cực trị ở $\pm 1$, không phải ở nghiệm.`, en: R`$y=x^3-3x=x(x-\sqrt3)(x+\sqrt3)$. Three roots $0,\pm\sqrt3$. Extrema at $\pm 1$, not at the roots.` },
+    { k: "vd", vi: R`$y=x^3-3x=x(x-\sqrt3)(x+\sqrt3)$. Ba nghiệm $0;\ \pm\sqrt3$. Cực trị ở $\pm 1$, không phải ở nghiệm.`, en: R`$y=x^3-3x=x(x-\sqrt3)(x+\sqrt3)$. Three roots $0,\pm\sqrt3$. Extrema at $\pm 1$, not at the roots.` },
     { k: "loi", vi: R`$y=x^3$ có $y'(0)=0$, nhưng $y(-1)=-1$ và $y(1)=1$: hàm vẫn tăng, không có cực trị.`, en: R`$y=x^3$ has $y'(0)=0$, but $y(-1)=-1$ and $y(1)=1$: it still increases, so there is no extremum.` },
     { k: "kiem", vi: R`$\dfrac{x^2}{x-1}$: mẫu bằng $0$ tại $x=1$, đó là tiệm cận đứng.`, en: R`$\dfrac{x^2}{x-1}$: the denominator is $0$ at $x=1$, a vertical asymptote.` },
   ],
@@ -111,8 +111,8 @@ export const surveyQuestions: Question[] = [
     id: "surv-flat",
     prompt: R`Hàm $y = x^3$ có cực trị tại $x = 0$ không?`,
     promptEn: R`Does $y = x^3$ have an extremum at $x = 0$?`,
-    choices: ["Không có cực trị", "Cực tiểu, y = 0", "Cực đại, y = 0", "Cực tiểu, y = −2"],
-    choicesEn: ["No extremum", "A minimum, y = 0", "A maximum, y = 0", "A minimum, y = −2"],
+    choices: ["Không có cực trị", "Cực tiểu, $y = 0$", "Cực đại, $y = 0$", "Cực tiểu, $y = -2$"],
+    choicesEn: ["No extremum", "A minimum, $y = 0$", "A maximum, $y = 0$", "A minimum, $y = -2$"],
     answer: 0,
     hint: "Sau khi có y′ = 0, hãy xét y′ có đổi dấu hay không.",
     hintEn: "y′ = 0 is not enough. Check whether y′ changes sign.",
@@ -132,19 +132,19 @@ export const surveyQuestions: Question[] = [
     prompt: R`Điểm $(1; 2)$ có thuộc đồ thị $y = \dfrac{x^2}{x-1}$ không?`,
     promptEn: R`Does the point $(1; 2)$ lie on the graph of $y = \dfrac{x^2}{x-1}$?`,
     choices: [
-      "Không, vì x = 1 không thuộc tập xác định",
+      "Không, vì $x = 1$ không thuộc tập xác định",
       "Có, vì đó là giao của hai tiệm cận",
-      "Có, y(1) = 2",
-      "Có, y(1) = 0",
+      "Có, $y(1) = 2$",
+      "Có, $y(1) = 0$",
     ],
     choicesEn: [
-      "No, because x = 1 is not in the domain",
+      "No, because $x = 1$ is not in the domain",
       "Yes, because the asymptotes cross there",
-      "Yes, y(1) = 2",
-      "Yes, y(1) = 0",
+      "Yes, $y(1) = 2$",
+      "Yes, $y(1) = 0$",
     ],
     answer: 0,
-    hint: "Xét mẫu tại x = 1 trước khi thế số vào tử.",
+    hint: "Xét mẫu tại $x = 1$ trước khi thế số vào tử.",
     hintEn: "Look at the denominator at x = 1 before substituting into the numerator.",
     steps: [
       R`Mẫu $x - 1$ bằng $0$ khi $x = 1$, nên hàm không xác định tại đó.`,

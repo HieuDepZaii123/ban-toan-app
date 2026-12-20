@@ -1,3 +1,4 @@
+import { spaceTitles } from "./space/titles.ts";
 import { cards, type CardId } from "../content/cards.ts";
 import type { Lang } from "../lib/math.ts";
 
@@ -74,8 +75,9 @@ export function simulationHref(id: SimulationId): string {
   return `${simulationFor(id)!.lesson}?tab=mo-phong`;
 }
 
-export function titleFor(id: SimulationId, lang: Lang): string {
-  return simulationFor(id)!.title[lang === "vi" ? 0 : 1];
+export function titleFor(id: SimulationId, lang: Lang, search = ""): string {
+  const space = new URLSearchParams(search).get("view") === "3d";
+  return (space ? spaceTitles[id] : simulationFor(id)!.title)[lang === "vi" ? 0 : 1];
 }
 
 // A grade lesson may use one specific experiment without importing the full topic.

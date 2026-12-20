@@ -18,10 +18,10 @@ async function call(env: ReturnType<typeof payEnv>, path: string, body?: unknown
   return { status: res.status, json: (await res.json()) as Record<string, unknown> };
 }
 
-const order = (method: string, chain?: string) => ({ email: "hoc.sinh@example.vn", plan: "month", method, ...(chain ? { chain } : {}) });
+const order = (method: string, chain?: string) => ({ buyer: "adult", email: "hoc.sinh@example.vn", plan: "month", method, ...(chain ? { chain } : {}) });
 
 // 1. Live, nothing configured (today's production): every way to pay is closed, and refused.
-const bare = withTestStore(payEnv({ VERCEL_ENV: "production", CRYPTO_RATE_URL: "" }, () => clock, noFetch));
+const bare = withTestStore(payEnv({ PAY_CRYPTO: "1", VERCEL_ENV: "production", CRYPTO_RATE_URL: "" }, () => clock, noFetch));
 const bareOpen = openMethods(bare);
 assert.deepEqual(bareOpen, { wallet: false, qr: false, bank: false, crypto: { "tron-usdt": false, "bsc-usdt": false, "bsc-usdc": false, "sol-usdc": false } });
 assert.deepEqual((await call(bare, "/api/premium/plans")).json.open, bareOpen, "the page is told what is closed");
@@ -34,7 +34,7 @@ for (const chain of ["tron-usdt", "bsc-usdt", "bsc-usdc", "sol-usdc"]) {
 for (const method of ["wallet", "qr"]) assert.equal((await call(bare, "/api/premium/create", order(method))).status, 503, method);
 
 // 2. Live with a real bank account and one real wallet: exactly those open.
-const bank = withTestStore(payEnv({
+const bank = withTestStore(payEnv({ PAY_CRYPTO: "1",
   VERCEL_ENV: "production",
   BANK_BIN: "970436",
   BANK_ACCOUNT_NO: "1234567890",
@@ -53,7 +53,7 @@ assert.equal((await call(bank, "/api/premium/create", order("crypto", "tron-usdt
 assert.equal((await call(bank, "/api/premium/create", order("crypto", "sol-usdc"))).json.error, "crypto_not_configured", "sample Solana wallet still refused");
 
 // 3. Local / preview (not live): everything open, so the flow can be tried with sample values.
-const local = withTestStore(payEnv({ PAY_LIVE: "0", CRYPTO_RATE_URL: "" }, () => clock, noFetch));
+const local = withTestStore(payEnv({ PAY_CRYPTO: "1", PAY_LIVE: "0", CRYPTO_RATE_URL: "" }, () => clock, noFetch));
 const localOpen = openMethods(local);
 assert.ok(localOpen.wallet && localOpen.qr && localOpen.bank && Object.values(localOpen.crypto).every(Boolean));
 assert.equal((await call(local, "/api/premium/create", order("bank"))).status, 200);

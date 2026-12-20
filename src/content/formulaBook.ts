@@ -1,6 +1,6 @@
 import { matchesTerms, searchTerms } from "../lib/text.ts";
 
-type FormulaItem = { name: string; nameEn?: string; tex: string; note?: string; noteEn?: string };
+export type FormulaItem = { name: string; nameEn?: string; tex: string; note?: string; noteEn?: string };
 export type FormulaGroup = { title: string; items: FormulaItem[] };
 
 import { formulaGroups } from "./formulaBook.generated.ts";

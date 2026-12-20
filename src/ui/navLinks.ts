@@ -13,8 +13,8 @@ type NavPage = {
   also?: string[];
 };
 
-type NavGroup = {
-  id: "learn" | "practice" | "tools" | "premium" | "more";
+export type NavGroup = {
+  id: "learn" | "practice" | "explore" | "tools" | "more";
   label: string;
   en: string;
   /** Nhóm có tab trên thanh đầu trang; nhóm "Khác" chỉ nằm trong Mục lục. */
@@ -29,14 +29,10 @@ export const NAV_GROUPS: NavGroup[] = [
     en: "Learn",
     top: true,
     pages: [
-      { href: "/", id: "home", label: "Chuyên đề", en: "Topics", also: ["/t/"] },
-      { href: "/kien-thuc", id: "grades", label: "Lớp 1–12", en: "Grades 1–12", nested: true },
-      { href: "/dai-hoc", id: "university", label: "Đại học", en: "University" },
-      { href: "/so-cong-thuc", id: "formula", label: "Công thức", en: "Formulas" },
+      { href: "/", id: "home", label: "Trang chủ", en: "Home", also: ["/t/"] },
+      { href: "/kien-thuc", id: "grades", label: "Bài học lớp 1–12", en: "Lessons, grades 1–12", nested: true },
       { href: "/phuong-phap", id: "methods", label: "Phương pháp giải", en: "Methods", nested: true },
-      { href: "/tai-lieu", id: "packs", label: "Tài liệu ôn tập", en: "Study notes", nested: true },
-      { href: "/khoa-hoc", id: "science", label: "Khoa học", en: "Science", nested: true },
-      { href: "/nghien-cuu", id: "research", label: "Nghiên cứu", en: "Research" },
+      { href: "/so-cong-thuc", id: "formula", label: "Sổ công thức", en: "Formulas" },
     ],
   },
   {
@@ -45,14 +41,23 @@ export const NAV_GROUPS: NavGroup[] = [
     en: "Practice",
     top: true,
     pages: [
-      { href: "/luyen", id: "drill", label: "Đề luyện", en: "Mixed drill" },
-      { href: "/luyen-lop", id: "lop", label: "Lớp 1–9", en: "Grades 1–9", nested: true },
-      { href: "/luyen-thpt", id: "thpt", label: "THPT 10–12", en: "Grades 10–12" },
-      { href: "/thi-thu", id: "exam2025", label: "Thi thử 2025", en: "2025 mock exam" },
-      { href: "/on-loi-sai", id: "review", label: "Ôn lỗi sai", en: "Mistake review" },
-      { href: "/cham-bai", id: "check", label: "Chấm bài", en: "Mark my working" },
-      { href: "/so-loi", id: "miss", label: "Sổ lỗi", en: "Miss book" },
-      { href: "/danh-gia", id: "assess", label: "Đánh giá", en: "Assess" },
+      { href: "/luyen-lop", id: "lop", label: "Luyện theo lớp", en: "Practice by grade", nested: true },
+      { href: "/luyen", id: "drill", label: "Đề tổng hợp", en: "Mixed drill" },
+      { href: "/thi-thu", id: "exam2025", label: "Thi thử THPT", en: "THPT mock exam" },
+      { href: "/danh-gia", id: "assess", label: "Đánh giá năng lực", en: "Assessment" },
+      { href: "/so-loi", id: "miss", label: "Sổ câu sai và lịch ôn", en: "Missed questions and review", also: ["/on-loi-sai"] },
+    ],
+  },
+  {
+    id: "explore",
+    label: "Khám phá",
+    en: "Explore",
+    top: true,
+    pages: [
+      { href: "/thi-nghiem", id: "labs", label: "Thí nghiệm", en: "Labs" },
+      { href: "/tu-duy", id: "think", label: "Tư duy và sáng tạo", en: "Thinking and creating" },
+      { href: "/khoa-hoc", id: "science", label: "Khoa học", en: "Science", nested: true },
+      { href: "/nghien-cuu", id: "research", label: "Nghiên cứu", en: "Research" },
     ],
   },
   {
@@ -64,15 +69,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: "/soan-tai-lieu", id: "soan", label: "Soạn tài liệu", en: "Documents" },
       { href: "/xuong-hinh", id: "workshop", label: "Xưởng hình", en: "Workshop" },
       { href: "/may-tinh", id: "calc", label: "Máy tính", en: "Calculator" },
-    ],
-  },
-  {
-    id: "premium",
-    label: "Premium",
-    en: "Premium",
-    top: true,
-    pages: [
-      { href: "/nang-cap", id: "premium", label: "Premium", en: "Premium" },
+      { href: "/tai-lieu", id: "packs", label: "Tài liệu ôn tập", en: "Study notes", nested: true },
     ],
   },
   {
@@ -81,9 +78,15 @@ export const NAV_GROUPS: NavGroup[] = [
     en: "More",
     top: false,
     pages: [
+      { href: "/dai-hoc", id: "university", label: "Đại học", en: "University" },
+      { href: "/luyen-thpt", id: "thpt", label: "THPT 10–12", en: "Grades 10–12" },
+      { href: "/on-loi-sai", id: "review", label: "Ôn lỗi sai", en: "Mistake review" },
+      { href: "/cham-bai", id: "check", label: "Chấm bài", en: "Mark my working" },
+      { href: "/nang-cap", id: "premium", label: "Premium", en: "Premium" },
       { href: "/gioi-thieu", id: "about", label: "Giới thiệu", en: "About" },
       { href: "/gioi-thieu-ban-be", id: "refer", label: "Giới thiệu bạn bè", en: "Refer a friend" },
-      { href: "/phu-huynh", id: "parent", label: "Phụ huynh", en: "Parents", also: ["/bao-cao"] },
+      { href: "/phu-huynh", id: "parents", label: "Phụ huynh và thầy cô", en: "Parents and teachers" },
+      { href: "/du-lieu", id: "data", label: "Dữ liệu của tôi", en: "My data" },
       { href: "/chinh-sach", id: "policy", label: "Chính sách", en: "Policy" },
     ],
   },
@@ -110,4 +113,14 @@ export function locate(path: string): { group: NavGroup; page: NavPage } | null 
 /** Mã trang đang mở ("" nếu không có). */
 export function menuArea(path: string): string {
   return locate(path)?.page.id ?? "";
+}
+
+/**
+ * Nơi "Luyện tập" đưa tới, theo lớp người học đã chọn: lớp 1–9 vào bài luyện của lớp mình,
+ * lớp 10–12 và người lớn vào luyện THPT, chưa chọn lớp thì vào trang chọn lớp để luyện.
+ */
+export function practiceHome(grade: number | "adult" | null): string {
+  if (grade === null) return "/luyen-lop";
+  if (typeof grade === "number" && grade <= 9) return `/luyen-lop/${grade}`;
+  return "/luyen-thpt";
 }

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { isSharedCorrect, sharedDrill } from "../content/sharedDrill.ts";
 import { DRILL_AT, DRILL_ID, resolveDrillIndex } from "../lib/drillPlace.ts";
 import { loadMisses, loadPicks, savePicks, withPick, writeMisses } from "../lib/missBook.ts";
-import { mirrorDrill } from "../lib/supabase.ts";
+import { mirrorDrill } from "../lib/drillSync.ts";
 import { t } from "../lib/text.ts";
 import { MathText } from "../ui/MathText.tsx";
 import { PageFrame } from "../ui/PageFrame.tsx";
@@ -62,7 +62,7 @@ export function DrillPage() {
     <PageFrame
       kicker={t(lang, "Luyện tập", "Practice")}
       title={t(lang, `Đề ${sharedDrill.length} câu`, `${sharedDrill.length} questions`)}
-      lead={t(lang, "Câu THPT có lời giải nhiều bước. Câu sai tự vào Sổ lỗi.", "Upper-secondary questions with multi-step solutions. Misses go to the miss book.")}
+      lead={t(lang, "Ngân hàng câu hỏi lớp 10–12 chia theo lớp và chủ đề. Chọn đáp án là thấy ngay đúng hay sai, kèm lời giải từng bước. Câu làm sai được ghi vào Sổ câu sai để ôn lại sau.", "Upper-secondary questions with multi-step solutions. Misses go to the miss book.")}
     >
       <PracticeBar
         total={sharedDrill.length}

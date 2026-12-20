@@ -5,7 +5,10 @@ import { setLang } from "../lib/store.ts";
 import { fakeServer, renderAt } from "../test/render.tsx";
 import { ChatPanel } from "./ChatPanel.tsx";
 
-beforeEach(() => setLang("en"));
+beforeEach(() => {
+  setLang("en");
+  localStorage.setItem("bt-chat-ok", "1");
+});
 
 function question() {
   return screen.getByRole("textbox", { name: "Math question" });
@@ -95,7 +98,7 @@ describe("ChatPanel", () => {
     await user.type(question(), "Hello?");
     await user.click(screen.getByRole("button", { name: "Send" }));
 
-    expect(await screen.findByRole("status")).toHaveTextContent("The tutor did not connect. Try again.");
+    expect(await screen.findByRole("status")).toHaveTextContent(/The tutor did not connect\..*Send to try again\./);
     expect(question()).toHaveValue("Hello?");
     expect(screen.queryByText("Typing…")).not.toBeInTheDocument();
   });

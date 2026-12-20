@@ -59,11 +59,12 @@ describe("Upgrade", () => {
     await user.type(screen.getByRole("textbox", { name: "Email for the Premium license" }), "hs@example.com");
     expect(pay).toBeDisabled();
 
+    await user.click(screen.getByRole("radio", { name: /I am 18 or older/ }));
     await user.click(screen.getByRole("checkbox", { name: /I have read the policy/ }));
     await user.click(pay);
 
     expect(await screen.findByText(/Waiting for payment/)).toBeInTheDocument();
-    expect(server.sent("POST /api/premium/create")[0]).toMatchObject({ email: "hs@example.com", plan: "year", method: "wallet" });
+    expect(server.sent("POST /api/premium/create")[0]).toMatchObject({ buyer: "adult", email: "hs@example.com", plan: "year", method: "wallet" });
     expect(server.fetch.mock.calls.find(([url]) => url === "/api/premium/create")?.[1])
       .toMatchObject({ credentials: "same-origin", cache: "no-store", redirect: "error" });
     expect(window.location.search).toBe("?orderId=ord_1");
@@ -148,6 +149,7 @@ describe("Upgrade", () => {
     renderAt("/nang-cap", <Upgrade />);
 
     expect(await screen.findByRole("status")).toHaveTextContent("Payments are being set up");
+    await user.click(screen.getByRole("radio", { name: /I am 18 or older/ }));
     await user.click(screen.getByRole("checkbox", { name: /I have read the policy/ }));
     expect(screen.getByRole("button", { name: "Create the payment" })).toBeDisabled();
     expect(screen.getByRole("radio", { name: /MoMo wallet/ })).toBeDisabled();
@@ -163,6 +165,7 @@ describe("Upgrade", () => {
 
     await screen.findByText(/399\.000 đ for 365 days/);
     await user.type(screen.getByRole("textbox", { name: "Email for the Premium license" }), "hs@example.com");
+    await user.click(screen.getByRole("radio", { name: /I am 18 or older/ }));
     await user.click(screen.getByRole("checkbox", { name: /I have read the policy/ }));
     await user.click(screen.getByRole("button", { name: "Create the payment" }));
 

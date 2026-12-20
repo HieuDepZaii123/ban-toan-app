@@ -44,7 +44,7 @@ export function offlineReader() {
   }
   // Do not parse hundreds of unused MathML expressions on every normal navigation.
   const packed = gzipSync(sheets.join(""), { level: 9 }).toString("base64");
-  return `<aside id="bt-reader" hidden>
+  const html = `<aside id="bt-reader" hidden>
     <style>
       body.bt-reading{background:#faf8f2;color:#183832;margin:0}
       body.bt-reading #root,body.bt-reading #asset-notice{display:none}
@@ -55,7 +55,9 @@ export function offlineReader() {
     </style>
     <strong>Bàn Toán</strong><p id="read-note" role="status"></p><select id="read-list" hidden></select><button id="read-again" type="button"></button>
     <article></article>
-    <script>
+    <script src="/offline-reader.js"></script>
+  </aside>`;
+  const script = `
     (function(){
       const reader = document.getElementById("bt-reader");
       const list = document.getElementById("read-list");
@@ -111,6 +113,6 @@ export function offlineReader() {
       });
       if (document.documentElement.hasAttribute("data-reader")) show();
     })();
-    </script>
-  </aside>`;
+  `;
+  return { html, script };
 }

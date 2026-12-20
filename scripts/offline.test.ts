@@ -39,7 +39,10 @@ assert.equal(parser?.data, 'export default ["first",\n"last"];');
 assert.equal(separateTables("const a = [other];", "fonts"), null);
 
 const reader = offlineReader();
-const packed = /atob\("([A-Za-z0-9+/=]+)"\)/.exec(reader)?.[1];
+assert.match(reader.html, /<script src="\/offline-reader\.js"><\/script>/);
+assert.doesNotMatch(reader.html, /<script>/);
+checkDocument("offline.html", protectScripts('<meta charset="UTF-8" />' + reader.html));
+const packed = /atob\("([A-Za-z0-9+/=]+)"\)/.exec(reader.script)?.[1];
 assert.ok(packed);
 const html = gunzipSync(Buffer.from(packed, "base64")).toString("utf8");
 const pages = new Map<string, string>();

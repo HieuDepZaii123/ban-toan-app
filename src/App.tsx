@@ -7,14 +7,17 @@ import { routePath } from "./lib/langPath.ts";
 import { A, RouteProvider } from "./lib/route.tsx";
 import { PageFrame } from "./ui/PageFrame.tsx";
 import { useRoute } from "./lib/useRoute.ts";
-import { setTheme, useSlice } from "./lib/store.ts";
+import { setLang, setTheme, useSlice } from "./lib/store.ts";
 import { t } from "./lib/text.ts";
 import { StudyPlayer } from "./study/StudyPlayer.tsx";
 import { useScrollDirection } from "./ui/scrollDirection.ts";
 import { Atmosphere } from "./ui/Atmosphere.tsx";
+import { Dock } from "./ui/Dock.tsx";
+import { StudyClock } from "./ui/StudyClock.tsx";
+import { applyPrefs } from "./ui/prefs.ts";
 import { RightMenu } from "./ui/RightMenu.tsx";
+import { effectiveTheme, hasThemeMode, readThemeMode, writeThemeMode } from "./ui/themeMode.ts";
 import { SiteHeader } from "./ui/SiteHeader.tsx";
-import { effectiveTheme, readThemeMode } from "./ui/themeMode.ts";
 import { useLang } from "./ui/useLang.ts";
 
 const TopicDesk = lazy(() => import("./topic/TopicDesk.tsx").then((mod) => ({ default: mod.TopicDesk })));
@@ -33,6 +36,7 @@ const MissPage = lazy(() => import("./pages/MissPage.tsx").then((mod) => ({ defa
 const ReferPage = lazy(() => import("./pages/ReferPage.tsx").then((mod) => ({ default: mod.ReferPage })));
 const AboutPage = lazy(() => import("./pages/AboutPage.tsx").then((mod) => ({ default: mod.AboutPage })));
 const ResearchIdeasPage = lazy(() => import("./pages/ResearchIdeasPage.tsx").then((mod) => ({ default: mod.ResearchIdeasPage })));
+const DataPage = lazy(() => import("./pages/DataPage.tsx").then((mod) => ({ default: mod.DataPage })));
 const SearchPage = lazy(() => import("./pages/SearchPage.tsx").then((mod) => ({ default: mod.SearchPage })));
 const DocPage = lazy(() => import("./pages/DocPage.tsx").then((mod) => ({ default: mod.DocPage })));
 const UniversityPage = lazy(() => import("./pages/UniversityPage.tsx").then((mod) => ({ default: mod.UniversityPage })));
@@ -42,20 +46,36 @@ const CheckPage = lazy(() => import("./pages/CheckPage.tsx").then((mod) => ({ de
 const ParentPage = lazy(() => import("./pages/ParentPage.tsx").then((mod) => ({ default: mod.ParentPage })));
 const ReportPage = lazy(() => import("./pages/ReportPage.tsx").then((mod) => ({ default: mod.ReportPage })));
 const GradePracticePage = lazy(() => import("./pages/GradePracticePage.tsx").then((mod) => ({ default: mod.GradePracticePage })));
+const LabsHub = lazy(() => import("./pages/LabsHub.tsx").then((mod) => ({ default: mod.LabsHub })));
+const ThinkHub = lazy(() => import("./pages/ThinkHub.tsx").then((mod) => ({ default: mod.ThinkHub })));
 const CalcPage = lazy(() => import("./pages/CalcPage.tsx").then((mod) => ({ default: mod.CalcPage })));
 const ProgressReportPage = lazy(() => import("./pages/ProgressReportPage.tsx").then((mod) => ({ default: mod.ProgressReportPage })));
 
 export default function App() {
   useScrollDirection();
-  useEffect(() => { captureReferral(); }, []);
+  useEffect(() => {
+    captureReferral();
+    applyPrefs();
+    try {
+      // index.html ghi "en" ở lần mở đầu tiên trên trình duyệt không đặt tiếng Việt.
+      if (localStorage.getItem("bt-lang-auto") === "en") {
+        localStorage.setItem("bt-lang-auto", "done");
+        setLang("en");
+      }
+    } catch {
+      /* giữ tiếng Việt */
+    }
+  }, []);
   return (
     <RouteProvider>
       <Atmosphere />
       <ThemeBridge />
       <Guarded />
+      <Dock />
       <StudyPlayer />
       <ChatEntry />
       <RightMenu />
+      <StudyClock />
     </RouteProvider>
   );
 }
@@ -110,6 +130,9 @@ function Shell() {
   if (route === "/chinh-sach") return <PolicyPage />;
   if (route === "/thi-thu") return <ExamPage />;
   if (route === "/cham-bai") return <CheckPage />;
+  if (route === "/thi-nghiem") return <LabsHub />;
+  if (route === "/tu-duy") return <ThinkHub />;
+  if (route === "/du-lieu") return <DataPage />;
   if (route === "/phu-huynh") return <ParentPage />;
   if (route === "/bao-cao") return <ReportPage />;
   if (route === "/on-loi-sai") return <ReviewPage />;
@@ -173,7 +196,10 @@ function ThemeBridge() {
   const lang = useLang();
   useEffect(() => {
     const apply = () => {
-      const next = effectiveTheme(readThemeMode(theme));
+      const mode = readThemeMode(theme);
+      // Ghi chế độ một lần, để "theo máy" không bị hiểu thành "luôn đêm" sau khi máy chuyển tối.
+      if (!hasThemeMode()) writeThemeMode(mode);
+      const next = effectiveTheme(mode);
       document.documentElement.dataset.theme = next;
       document.documentElement.lang = lang === "en" ? "en" : "vi";
       document.querySelector('meta[name="theme-color"]')?.setAttribute("content", next === "night" ? "#1c1612" : "#e7e0d2");
@@ -182,7 +208,12 @@ function ThemeBridge() {
     };
     apply();
     const id = window.setInterval(apply, 60_000);
-    return () => window.clearInterval(id);
+    const dark = typeof window.matchMedia === "function" ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+    dark?.addEventListener?.("change", apply);
+    return () => {
+      window.clearInterval(id);
+      dark?.removeEventListener?.("change", apply);
+    };
   }, [theme, lang]);
   return null;
 }

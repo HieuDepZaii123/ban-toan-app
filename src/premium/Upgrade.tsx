@@ -10,12 +10,14 @@ import { useLang } from "../ui/useLang.ts";
 import { activateLicense, LICENSE_KEY, usePremium } from "./license.ts";
 import { expiredOrderNote } from "./orderNote.ts";
 import { yearSavings } from "./savings.ts";
-import { REFUND_DAYS } from "./terms.ts";
+import { REFUND_DAYS, SUPPORT_EMAIL } from "./terms.ts";
 
 type PlanId = "month" | "year";
 type PayMethod = "wallet" | "qr" | "bank" | "crypto";
 
 type Plans = {
+  selling?: boolean;
+  demo?: boolean;
   sample: boolean;
   lockContent: boolean;
   plans: { id: PlanId; amount: number; days: number }[];
@@ -46,6 +48,7 @@ type OrderView = {
   transferCode: string;
   expiresAt: number;
   licenseKey: string | null;
+  keyHidden?: boolean;
   premiumUntil: number | null;
   payUrl?: string;
   deeplink?: string;
@@ -76,6 +79,7 @@ export function Upgrade() {
   const lang = useLang();
   const { search, go } = useRoute();
   const orderId = new URLSearchParams(search).get("orderId") ?? "";
+  const [buyer, setBuyer] = useState<"" | "adult" | "teen" | "child">("");
   const [plans, setPlans] = useState<Plans | null>(null);
   const [loadError, setLoadError] = useState(false);
   const [email, setEmail] = useState("");
@@ -116,13 +120,14 @@ export function Upgrade() {
   }, []);
 
   async function submit(): Promise<void> {
+    if (!canPay || (buyer !== "adult" && buyer !== "teen") || (method === "crypto" && buyer !== "adult")) return;
     setFormError("");
     setBusy(true);
     try {
       const res = await fetch("/api/premium/create", {
         method: "POST", cache: "no-store", credentials: "same-origin", redirect: "error",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ email, plan, method, chain: method === "crypto" ? chain : undefined, ...checkoutRef() }),
+        body: JSON.stringify({ buyer, email, plan, method, chain: method === "crypto" ? chain : undefined, ...checkoutRef() }),
       });
       const body = await res.json() as OrderView & { message?: string };
       if (!res.ok || !body.orderId) {
@@ -177,9 +182,16 @@ export function Upgrade() {
           <A href="/gioi-thieu-ban-be">{t(lang, "Giới thiệu bạn bè", "Refer a friend")}</A>
         </p>
         <LicenseBox />
+        <RecoverBox />
+        {SUPPORT_EMAIL ? (
+          <p className="pay-note">
+            {t(lang, "Hỗ trợ, hoàn tiền, xem hoặc xóa dữ liệu đơn hàng: ", "Support, refunds, seeing or deleting order data: ")}
+            <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
+          </p>
+        ) : null}
         {!orderId && <p className="pay-note">{t(lang, "Mở lại đơn bằng trình duyệt này trong 48 giờ và giữ cookie cho tới khi đã chép mã. Mã Premium dùng được suốt thời hạn gói.", "Keep cookies enabled and reopen your order in this browser within 48 hours to copy the key. The key lasts for the full plan term.")}</p>}
         {loadError ? <p className="empty">{t(lang, "Không tải được bảng giá.", "The price list did not load.")}</p> : null}
-        {!orderId ? (
+        {!orderId && plans?.selling === false && !plans.demo ? <Closed /> : !orderId ? (
           <form
             className="pay"
             onSubmit={(event) => {
@@ -202,12 +214,32 @@ export function Upgrade() {
                 aria-label={t(lang, "Email nhận quyền Premium", "Email for the Premium license")}
               />
             </label>
+            <p className="pay-note">{t(lang, "Email chỉ dùng để tra cứu đơn và khôi phục mã Premium.", "The email is only used to look up the order and recover the Premium key.")}</p>
+            <fieldset className="pay-buyer">
+              <legend>{t(lang, "Ai đang mua?", "Who is buying?")}</legend>
+              <label>
+                <input type="radio" name="buyer" required checked={buyer === "adult"} onChange={() => setBuyer("adult")} />
+                <span>{t(lang, "Tôi từ 18 tuổi trở lên (mua cho mình hoặc cho con)", "I am 18 or older (buying for myself or for my child)")}</span>
+              </label>
+              <label>
+                <input type="radio" name="buyer" checked={buyer === "teen"} onChange={() => { setBuyer("teen"); if (method === "crypto") setMethod("wallet"); }} />
+                <span>{t(lang, "Tôi từ 16 đến dưới 18 tuổi, cha mẹ hoặc người giám hộ đã đồng ý", "I am 16 or 17 and a parent or guardian has agreed")}</span>
+              </label>
+              <label>
+                <input type="radio" name="buyer" checked={buyer === "child"} onChange={() => { setBuyer("child"); if (method === "crypto") setMethod("wallet"); }} />
+                <span>{t(lang, "Tôi dưới 16 tuổi", "I am under 16")}</span>
+              </label>
+              {buyer === "child" ? (
+                <p className="pay-warn" role="status">
+                  {t(lang, "Bạn chưa tự mua được. Hãy đưa máy cho cha mẹ hoặc người giám hộ để họ mua giúp, hoặc gửi họ địa chỉ trang này. Mọi bài học và bài luyện vẫn miễn phí.", "You cannot buy this yourself yet. Hand the device to a parent or guardian so they can buy it, or send them this page. All lessons and practice stay free.")}
+                </p>
+              ) : null}
+            </fieldset>
             <label className="pay-consent">
               <input type="checkbox" required checked={agreed} onChange={(event) => setAgreed(event.target.checked)} />
               <span>
                 {t(lang, "Tôi đã đọc ", "I have read the ")}
                 <A href="/chinh-sach">{t(lang, "chính sách và điều kiện hoàn tiền", "policy and refund terms")}</A>
-                {t(lang, ". Nếu tôi dưới 16 tuổi, cha mẹ hoặc người giám hộ đã đồng ý.", ". If I am under 16, a parent or guardian has agreed.")}
               </span>
             </label>
             <div className="pay-grid methods" role="radiogroup" aria-label={t(lang, "Cách thanh toán", "Payment method")}>
@@ -237,14 +269,14 @@ export function Upgrade() {
                 body={t(lang, "Số tài khoản, số tiền và nội dung chuyển khoản riêng của đơn. Đơn chờ 15 phút.", "Account number, amount, and a transfer note unique to this order. The order waits 15 minutes.")}
                 onPick={() => setMethod("bank")}
               />
-              <MethodCard
+              {plans?.crypto && buyer === "adult" && <MethodCard
                 id="crypto"
                 on={method === "crypto"}
                 closed={!methodOpen("crypto")}
                 title={t(lang, "Tiền mã hóa (ngoài Việt Nam)", "Crypto (outside Vietnam)")}
                 body={t(lang, "Dành cho người mua ở nước ngoài: USDT hoặc USDC chuyển thẳng vào ví của Bàn Toán. Ở Việt Nam hãy dùng MoMo hoặc chuyển khoản. Đơn chờ 15 phút.", "For buyers outside Vietnam: USDT or USDC sent straight to the Bàn Toán wallet. In Vietnam, use MoMo or a bank transfer. The order waits 15 minutes.")}
                 onPick={() => setMethod("crypto")}
-              />
+              />}
             </div>
             {method === "crypto" ? (
               <>
@@ -265,7 +297,7 @@ export function Upgrade() {
               <p className="pay-warn" role="status">{t(lang, "Thanh toán đang được thiết lập và chưa nhận đơn. Bạn vẫn dùng miễn phí mọi bài học, luyện tập và trợ lý 8 câu mỗi ngày.", "Payments are being set up and are not taking orders yet. All lessons, practice and 8 tutor questions a day stay free.")}</p>
             ) : null}
             {formError ? <p className="pay-warn" role="alert">{formError}</p> : null}
-            <button className="pay-btn" type="submit" disabled={busy || !plans || !agreed || !canPay}>
+            <button className="pay-btn" type="submit" disabled={busy || !plans || !agreed || !canPay || (buyer !== "adult" && buyer !== "teen")}>
               {busy ? t(lang, "Đang tạo đơn…", "Creating the order…") : t(lang, "Tạo đơn thanh toán", "Create the payment")}
             </button>
           </form>
@@ -435,6 +467,7 @@ function OrderPanel({
             : t(lang, `Đang chờ thanh toán · còn ${remain}`, `Waiting for payment · ${remain} left`)}
       </p>
       <p className="pay-note">{t(lang, `Số tiền ${vnd(order.amount)} do server tính. Mã đơn ${order.orderId}.`, `Amount ${vnd(order.amount)} was set by the server. Order ${order.orderId}.`)}</p>
+      {order.status === "paid" && order.keyHidden && <p role="status">{t(lang, "Dùng mục khôi phục bên trên trong trình duyệt đã thanh toán.", "Use recovery above in the browser you paid with.")}</p>}
       {order.status === "paid" && order.licenseKey ? (
         <p className="pay-card">
           <b>{t(lang, "Mã kích hoạt", "License key")}</b>
@@ -670,6 +703,72 @@ function PremiumBenefits() {
         </li>
       </ul>
     </section>
+  );
+}
+
+function Closed() {
+  const lang = useLang();
+  return (
+    <section className="pay-card pay-closed" role="note" aria-label={t(lang, "Premium chưa mở bán", "Premium is not on sale yet")}>
+      <b>{t(lang, "Premium chưa mở bán", "Premium is not on sale yet")}</b>
+      <span>
+        {t(lang, "Bàn Toán chưa nhận thanh toán. Hiện giờ mọi bài học, bài luyện, đề thi thử và trợ lý (8 câu mỗi ngày) đều dùng miễn phí. Khi mở bán, giá và cách trả tiền sẽ hiện ở trang này.", "Bàn Toán is not taking payments yet. For now every lesson, practice set, mock exam and the tutor (8 questions a day) is free. When sales open, the price and the ways to pay will appear on this page.")}
+      </span>
+      <A href="/thi-thu">{t(lang, "Làm đề thi thử THPT", "Take a THPT mock exam")}</A>
+    </section>
+  );
+}
+
+/** Quên mã Premium: khôi phục bằng mã đơn và email đã mua. */
+function RecoverBox() {
+  const lang = useLang();
+  const premium = usePremium();
+  const [orderId, setOrderId] = useState("");
+  const [email, setEmail] = useState("");
+  const [note, setNote] = useState("");
+  const [key, setKey] = useState("");
+  const [busy, setBusy] = useState(false);
+  if (premium.kind === "active") return null;
+  return (
+    <details className="pay-recover">
+      <summary>{t(lang, "Quên mã Premium?", "Lost your Premium key?")}</summary>
+      <p className="pay-note">{t(lang, "Dùng đúng trình duyệt đã tạo đơn trong vòng 48 giờ. Giữ cookie để xác nhận đơn hàng.", "Use the original browser within 48 hours of the order. Keep its cookie to confirm ownership.")}</p>
+      <form
+        className="pay-row license-box"
+        onSubmit={(event) => {
+          event.preventDefault();
+          setBusy(true);
+          setNote("");
+          void fetch("/api/premium/recover", {
+            method: "POST", cache: "no-store", credentials: "same-origin", redirect: "error",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ orderId: orderId.trim(), email: email.trim() }),
+          }).then(async (res) => {
+            const body = await res.json() as { licenseKey?: string };
+            if (!res.ok || !body.licenseKey) {
+              setNote(t(lang, "Không thấy đơn đã thanh toán nào khớp cả mã đơn lẫn email này.", "No paid order matches both this order id and this email."));
+              return;
+            }
+            setKey(body.licenseKey);
+            await activateLicense(body.licenseKey);
+          }).catch(() => {
+            setNote(t(lang, "Chưa nối được máy chủ. Thử lại khi có mạng.", "The server did not answer. Try again when you are online."));
+          }).finally(() => setBusy(false));
+        }}
+      >
+        <label>
+          <span>{t(lang, "Mã đơn (bắt đầu bằng BT)", "Order id (starts with BT)")}</span>
+          <input value={orderId} onChange={(event) => setOrderId(event.target.value)} autoComplete="off" spellCheck={false} required />
+        </label>
+        <label>
+          <span>{t(lang, "Email đã nhập khi mua", "Email used for the purchase")}</span>
+          <input type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" required />
+        </label>
+        <button type="submit" className="text-btn" disabled={busy}>{t(lang, "Khôi phục mã", "Recover the key")}</button>
+        {note ? <p className="chat-note" role="status">{note}</p> : null}
+        {key ? <p className="chat-note" role="status">{t(lang, "Mã của bạn: ", "Your key: ")}<code>{key}</code></p> : null}
+      </form>
+    </details>
   );
 }
 

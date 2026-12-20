@@ -51,7 +51,7 @@ export function GeoQuiz({ onShow }: { onShow: (item: GeoItem) => void }) {
   return (
     <section className="tool-card" aria-label="Luyện đề hình">
       <p className="kicker">{t(lang, "Luyện đề hình", "Geometry set")}</p>
-      <p className="lecture-note">{t(lang, `Bài ${index + 1}/${GEO_QUIZ.length} · Điểm ${score}/${GEO_QUIZ.length}. Hình phía trên lấy đúng kích thước của đề.`, `Item ${index + 1}/${GEO_QUIZ.length} · Score ${score}/${GEO_QUIZ.length}. The figure above uses this item's sizes.`)}</p>
+      <p className="lecture-note">{t(lang, `Bài ${index + 1}/${GEO_QUIZ.length}. Điểm ${score}/${GEO_QUIZ.length}. Hình phía trên lấy đúng kích thước của đề.`, `Item ${index + 1}/${GEO_QUIZ.length}. Score ${score}/${GEO_QUIZ.length}. The figure above uses this item's sizes.`)}</p>
       <h2><MathText text={item.prompt} /></h2>
       {item.choices ? (
         <div className="choices" role="group" aria-label="Các lựa chọn">

@@ -1,4 +1,4 @@
-export const sciences = [
+const core = [
   {
     id: "python",
     title: "Toán trong lập trình",
@@ -99,8 +99,46 @@ export const sciences = [
   },
 ] as const;
 
+const more = [
+  {
+    id: "sinh",
+    titleEn: "Computational biology",
+    blurbEn: "Model inheritance and estimate the doubling time of a population.",
+    title: "Di truyền và quần thể",
+    blurb: "Lai Aa × Aa cho trội : lặn = 3 : 1; quần thể tăng gấp đôi sau 70/r năm.",
+  },
+  {
+    id: "thuat-toan",
+    titleEn: "Algorithms and complexity",
+    blurbEn: "Write numbers in binary and count the steps of a binary search.",
+    title: "Thuật toán và độ phức tạp",
+    blurb: "Số 13 là 1101 nhị phân; tìm nhị phân 1000 số chỉ cần 10 lần chia đôi.",
+  },
+  {
+    id: "song-quang",
+    titleEn: "Waves and optics",
+    blurbEn: "Connect frequency to wavelength and locate the image formed by a lens.",
+    title: "Sóng và quang học",
+    blurb: "v = λf; thấu kính f = 10 cm, vật cách 30 cm cho ảnh cách 15 cm.",
+  },
+  {
+    id: "nhiet-khi",
+    titleEn: "Heat and gases",
+    blurbEn: "Calculate heat transfer and changes in volume at constant temperature.",
+    title: "Nhiệt và chất khí",
+    blurb: "Q = mcΔt; nén đẳng nhiệt gấp đôi áp suất thì thể tích giảm một nửa.",
+  },
+] as const;
+
+export const sciences = [...core, ...more] as const;
+export type CoreScienceId = (typeof core)[number]["id"];
+export type ExtraScienceId = (typeof more)[number]["id"];
+
 export type ScienceId = (typeof sciences)[number]["id"];
 
 export function scienceById(id: string): (typeof sciences)[number] | undefined {
   return sciences.find((item) => item.id === id);
 }
+
+export type PracticeScienceId = "python" | "du-lieu" | "chuyen" | "vat-ly" | "hoa";
+export type WorkedScienceId = PracticeScienceId | ExtraScienceId;

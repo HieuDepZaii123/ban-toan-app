@@ -20,7 +20,7 @@ export const SAMPLE_YOUTUBE_ID = "M7lc1UVf-VE";
 
 export const lectures: Record<CardId, [LectureVideo, LectureVideo]> = {
   quadratic: [
-    { slot: "quadratic-basic", youtubeId: SAMPLE_YOUTUBE_ID, title: "Parabol là gì: miệng lên và miệng xuống", level: "basic" },
+    { slot: "quadratic-basic", youtubeId: SAMPLE_YOUTUBE_ID, title: "Parabol là gì: bề lõm hướng lên và hướng xuống", level: "basic" },
     { slot: "quadratic-exam", youtubeId: "", title: "Đỉnh và delta của hàm bậc hai", level: "exam" },
   ],
   ineq: [
@@ -96,8 +96,8 @@ export const lectures: Record<CardId, [LectureVideo, LectureVideo]> = {
 /** Bài giảng các mảng Khoa học — cùng kiểu id với Toán. */
 export const scienceLectures: Record<ScienceId, [LectureVideo, LectureVideo]> = {
   python: [
-    { slot: "python-basic", youtubeId: SAMPLE_YOUTUBE_ID, title: "Python cơ bản, vòng lặp và biểu diễn số", level: "basic" },
-    { slot: "python-exam", youtubeId: "", title: "Phân nhánh, tìm kiếm và đếm bằng Python", level: "exam" },
+    { slot: "python-basic", youtubeId: SAMPLE_YOUTUBE_ID, title: "Biến, vòng lặp và một hàm tính toán", level: "basic" },
+    { slot: "python-exam", youtubeId: "", title: "Thuật toán Euclid và kiểm tra số nguyên tố", level: "exam" },
   ],
   "du-lieu": [
     { slot: "du-lieu-basic", youtubeId: "", title: "Trung bình và trung vị trên một dãy điểm", level: "basic" },
@@ -106,6 +106,22 @@ export const scienceLectures: Record<ScienceId, [LectureVideo, LectureVideo]> = 
   chuyen: [
     { slot: "chuyen-basic", youtubeId: "", title: "Cách đọc một đề trường chuyên", level: "basic" },
     { slot: "chuyen-exam", youtubeId: "", title: "Một bài số học và một bài hình", level: "exam" },
+  ],
+  sinh: [
+    { slot: "sinh-basic", youtubeId: "", title: "Lai Aa × Aa và tỉ lệ ba trội một lặn", level: "basic" },
+    { slot: "sinh-exam", youtubeId: "", title: "Hardy–Weinberg và đếm nuclêôtit", level: "exam" },
+  ],
+  "thuat-toan": [
+    { slot: "thuat-toan-basic", youtubeId: "", title: "Hệ nhị phân và vòng lặp while", level: "basic" },
+    { slot: "thuat-toan-exam", youtubeId: "", title: "Tìm kiếm nhị phân và độ phức tạp", level: "exam" },
+  ],
+  "song-quang": [
+    { slot: "song-quang-basic", youtubeId: "", title: "Sóng, bước sóng và tần số", level: "basic" },
+    { slot: "song-quang-exam", youtubeId: "", title: "Khúc xạ và thấu kính hội tụ", level: "exam" },
+  ],
+  "nhiet-khi": [
+    { slot: "nhiet-khi-basic", youtubeId: "", title: "Nhiệt lượng và nhiệt dung riêng", level: "basic" },
+    { slot: "nhiet-khi-exam", youtubeId: "", title: "Ba quá trình đẳng của chất khí", level: "exam" },
   ],
   "vat-ly": [
     { slot: "vat-ly-basic", youtubeId: "", title: "Rơi tự do và vận tốc theo thời gian", level: "basic" },

@@ -3,10 +3,18 @@
  * Chạy: tsx scripts/grade.test.ts
  */
 import { execFileSync } from "node:child_process";
-import { collectGradeChecks, gradeBooks, lessonsOf } from "../src/content/grades/index.ts";
+import { matchesGradeAnswer } from "../src/grades/gradeAnswer.ts";
+import { lessonInEnglish } from "../src/content/grades/en/index.ts";
+import { collectGradeChecks, gradeBooks, lessonAt, lessonsOf } from "../src/content/grades/index.ts";
 import { GRADES, loadGradeBook } from "../src/content/grades/load.ts";
 import { findLesson } from "../src/content/grades/lessons.ts";
 import { cards } from "../src/content/cards.ts";
+import { noteKeys } from "../src/content/grades/notes/index.ts";
+import { kidSummaries } from "../src/content/grades/notes/kidVoice.ts";
+import { pictures } from "../src/content/grades/pictures.ts";
+import { titlesEn } from "../src/content/grades/titlesEn.ts";
+import { secondExamples } from "../src/content/grades/notes/secondExamples.ts";
+import { secondKids } from "../src/content/grades/notes/secondKids.ts";
 import { MARK } from "./testkit.ts";
 
 const fails: string[] = [];
@@ -33,6 +41,11 @@ assert(gradeBooks.length === 12, "đủ 12 lớp");
 // Pages load one grade through load.ts: same grades, same content as the aggregate the tests check, cached once.
 assert(GRADES.join() === gradeBooks.map((book) => book.grade).join(), "load.ts có đủ 12 lớp, đúng thứ tự");
 for (const book of gradeBooks) {
+  const generated = await import("../src/content/grades/lop" + String(book.grade).padStart(2, "0") + ".ts");
+  const reference = generated["lop" + String(book.grade).padStart(2, "0")];
+  for (const { lesson } of lessonsOf(reference)) {
+    assert(!!findLesson(book, lesson.id), "Missing generated lesson " + book.grade + "/" + lesson.id);
+  }
   const lazy = await loadGradeBook(book.grade);
   assert(JSON.stringify(lazy) === JSON.stringify(book), `lớp ${book.grade}: load.ts cho cùng nội dung`);
   assert(lazy === (await loadGradeBook(book.grade)), `lớp ${book.grade}: tải lần hai dùng lại cùng sách`);
@@ -43,13 +56,37 @@ assert((await loadGradeBook(13)) === null, "lớp lạ trả null");
 const grades = gradeBooks.map((book) => book.grade).sort((a, b) => a - b);
 assert(grades.join(",") === "1,2,3,4,5,6,7,8,9,10,11,12", "thiếu một lớp");
 
+const zero = lessonAt(1, "so-0")?.lesson.drills.find((d) => d.prompt.includes("6-6"))?.ask;
+assert(zero?.kind === "number" && matchesGradeAnswer("0", zero)
+  && !matchesGradeAnswer("", zero) && !matchesGradeAnswer("  ", zero), "Phân biệt đáp số 0 và ô trống");
+
+for (const [lessonId, original, reduced, decimal] of [
+  ["phan-bang", "4/10", "2/5", "0.4"], ["quy-dong", "6/8", "3/4", "0.75"],
+] as const) {
+  const lesson = lessonAt(4, lessonId)!.lesson;
+  const index = lesson.drills.findIndex((d) => d.prompt.startsWith("Rút gọn"));
+  for (const version of [lesson, lessonInEnglish(4, lesson)]) {
+    const ask = version?.drills[index]?.ask;
+    assert(ask?.kind === "reducedFraction" && matchesGradeAnswer(reduced, ask)
+      && [original, decimal, "1/0", ""].every((value) => !matchesGradeAnswer(value, ask)),
+    `Chỉ nhận dạng tối giản của ${original}`);
+  }
+}
+
+const vertexLesson = lessonAt(9, "doi-xung")!.lesson;
+const vertexIndex = vertexLesson.drills.findIndex((d) => d.prompt.includes("-3x^2"));
+const viVertex = vertexLesson.drills[vertexIndex]?.ask;
+const enVertex = lessonInEnglish(9, vertexLesson)?.drills[vertexIndex]?.ask;
+assert(viVertex?.kind === "choice" && viVertex.options[viVertex.correct] === "Giá trị lớn nhất."
+  && enVertex?.kind === "choice" && enVertex.options[enVertex.correct] === "A maximum.", "Chấm loại cực trị ở cả hai ngôn ngữ");
+
 const topicIds = new Set<string>(cards.map((card) => card.id));
 const linked = new Set<string>();
 
 for (const book of gradeBooks) {
   assert(book.chapters.length >= 1, `lớp ${book.grade} thiếu chương`);
   for (const chapter of book.chapters) {
-    assert(chapter.lessons.length >= 2 && chapter.lessons.length <= 4, `lớp ${book.grade} chương ${chapter.title} cần 2 đến 4 bài`);
+    assert(chapter.lessons.length >= 2 && chapter.lessons.length <= 9, `lớp ${book.grade} chương ${chapter.title} cần 2 đến 9 bài`);
   }
   if (book.grade >= 10) {
     const blob = JSON.stringify(book);
@@ -89,6 +126,9 @@ for (const book of gradeBooks) {
     if (lesson.whyTrue) checkProse(`L${book.grade} vì sao`, lesson.whyTrue);
     if (lesson.pitfalls) checkProse(`L${book.grade} lỗi`, lesson.pitfalls);
     assert(lesson.drills.some((drill) => (drill.stars ?? 0) >= 2), `${lesson.id} thiếu bài nâng cao`);
+    assert(lesson.drills.some((drill) => (drill.stars ?? 0) === 1), `${lesson.id} thiếu bài mức 1 sao`);
+    assert(lesson.drills.every((drill, i, all) => i === 0 || (drill.stars ?? 0) >= (all[i - 1]?.stars ?? 0) - 1), `${lesson.id} thang sao không tăng dần`);
+    for (const drill of lesson.drills) for (const check of drill.checks) assert(!/^-?\(?\d+\)?$/.test(check.expr.replace(/\s/g, "")), `${lesson.id} check chỉ là một số, không kiểm gì`);
     checkProse(`L${book.grade} ${lesson.title}`, lesson.title);
     checkProse(`L${book.grade} tóm tắt`, lesson.summary);
     if (lesson.topicId) {
@@ -131,6 +171,27 @@ for (const book of gradeBooks) {
     }
   }
 }
+
+const lessonKeys = new Set(gradeBooks.flatMap((book) => lessonsOf(book).map((item) => `${book.grade}/${item.lesson.id}`)));
+for (const key of noteKeys()) assert(lessonKeys.has(key), `lời giải thích ${key} không ứng với bài nào`);
+for (const book of gradeBooks) {
+  assert(titlesEn[String(book.grade)] !== undefined, `lớp ${book.grade} thiếu mô tả tiếng Anh`);
+  for (const chapter of book.chapters) {
+    assert(chapter.titleEn !== undefined || titlesEn[`${book.grade}/c/${chapter.id}`] !== undefined, `chương ${book.grade}/${chapter.id} thiếu tên tiếng Anh`);
+    for (const lesson of chapter.lessons) assert(lesson.titleEn !== undefined || titlesEn[`${book.grade}/${lesson.id}`] !== undefined, `bài ${book.grade}/${lesson.id} thiếu tên tiếng Anh`);
+  }
+}
+for (const key of Object.keys(secondExamples)) assert(lessonKeys.has(key), `ví dụ thứ hai ${key} không ứng với bài nào`);
+for (const key of Object.keys(secondKids)) assert(lessonKeys.has(key) && Number(key.split("/")[0]) <= 5, `ví dụ thứ hai tiểu học ${key} không ứng với bài lớp 1–5 nào`);
+for (const key of Object.keys(secondExamples)) assert(Number(key.split("/")[0]) >= 6, `ví dụ thứ hai ${key} của tiểu học phải nằm trong secondKids.ts`);
+for (const key of Object.keys(pictures)) assert(lessonKeys.has(key), `hình minh họa ${key} không ứng với bài nào`);
+for (const key of Object.keys(kidSummaries)) assert(pictures[key] !== undefined, `bài ${key} chưa có hình minh họa riêng`);
+for (const key of Object.keys(kidSummaries)) assert(lessonKeys.has(key), `tóm tắt cho trẻ ${key} không ứng với bài nào`);
+for (const book of gradeBooks.filter((item) => item.grade <= 3)) {
+  for (const { lesson } of lessonsOf(book)) assert(kidSummaries[`${book.grade}/${lesson.id}`] !== undefined, `lớp ${book.grade} bài ${lesson.id} chưa có tóm tắt cho trẻ`);
+}
+const whys = gradeBooks.flatMap((book) => lessonsOf(book).map((item) => item.lesson.whyTrue ?? ""));
+assert(new Set(whys).size === whys.length, "có hai bài dùng chung một câu vì sao đúng");
 
 for (const card of cards) {
   if (card.grade === "university") continue;
@@ -197,7 +258,7 @@ if (fails.length) {
 }
 
 const checks = collectGradeChecks();
-execFileSync("python3", ["scripts/dang_sympy.py"], {
+execFileSync(process.platform === "win32" ? "python" : "python3", ["scripts/dang_sympy.py"], {
   input: JSON.stringify(checks),
   stdio: ["pipe", "inherit", "inherit"],
 });

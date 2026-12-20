@@ -62,8 +62,34 @@ function Chooser() {
           })}
         </ul>
       </section>
+      <section className="tool-card">
+        <h2>{t(lang, "Dạng bài theo lớp", "Problem types by grade")}</h2>
+        <p className="lecture-note">{t(lang, "Mỗi lớp có từ mười dạng bài, mỗi dạng kèm cách nhận ra, các bước giải và ví dụ.", "Each grade has ten problem types, each with how to spot it, the steps and a worked example.")}</p>
+        <p>
+          {Array.from({ length: 12 }, (_, i) => i + 1).map((grade) => (
+            <span key={grade}><A href={`/kien-thuc/${grade}/dang`}>{t(lang, `Lớp ${grade}`, `Grade ${grade}`)}</A>{grade < 12 ? " · " : ""}</span>
+          ))}
+        </p>
+        <h2>{t(lang, "Tư duy và sáng tạo theo lớp", "Thinking and creating by grade")}</h2>
+        <p className="lecture-note">{t(lang, "Mỗi lớp có từ năm bài để nghĩ kỹ: đố mẹo, tìm lỗi sai, phản ví dụ, tự ra đề.", "Each grade has five or more problems to think hard about: puzzles, spotting errors, counterexamples, posing your own.")}</p>
+        <p>
+          {Array.from({ length: 12 }, (_, i) => i + 1).map((grade) => (
+            <span key={grade}><A href={`/kien-thuc/${grade}/tu-duy`}>{t(lang, `Lớp ${grade}`, `Grade ${grade}`)}</A>{grade < 12 ? " · " : ""}</span>
+          ))}
+        </p>
+      </section>
+      <h2>{t(lang, "Phương pháp theo lớp 1–12", "Methods for grades 1 to 12")}</h2>
       <div className="study-list">
-        {methodsData.methods.map((item) => (
+        {methodsData.methods.filter((item) => item.grade !== undefined).sort((a, b) => (a.grade ?? 0) - (b.grade ?? 0)).map((item) => (
+          <A key={item.id} className="tool-card" href={`/phuong-phap/${item.id}`}>
+            <strong>{t(lang, `Lớp ${item.grade}. ${item.title}`, `Grade ${item.grade}. ${item.titleEn}`)}</strong>
+            <span>{t(lang, item.blurb, item.titleEn)}</span>
+          </A>
+        ))}
+      </div>
+      <h2>{t(lang, "Phương pháp nâng cao", "Advanced methods")}</h2>
+      <div className="study-list">
+        {methodsData.methods.filter((item) => item.grade === undefined).map((item) => (
           <A key={item.id} className="tool-card" href={`/phuong-phap/${item.id}`}>
             <strong>{t(lang, item.title, item.titleEn)}</strong>
             <span>{t(lang, item.blurb, methodEn(item.id)?.blurb ?? item.blurb)}</span>
@@ -79,7 +105,7 @@ function MethodView({ method }: { method: NonNullable<ReturnType<typeof methodBy
   const en = lang === "en" ? methodEn(method.id) : undefined;
   return (
     <PageFrame
-      kicker={t(lang, "Phương pháp giải", "Solving methods")}
+      kicker={method.grade ? t(lang, `Phương pháp giải · Lớp ${method.grade}`, `Solving methods · Grade ${method.grade}`) : t(lang, "Phương pháp giải", "Solving methods")}
       title={t(lang, method.title, method.titleEn)}
       lead={en?.blurb ?? method.blurb}
     >

@@ -4,9 +4,9 @@ const R = String.raw;
 
 export const quadraticLesson: Lesson = {
   basic: [
-    { k: "mo", vi: R`Hàm số bậc hai có dạng $y=ax^2+bx+c$ với $a\neq 0$; đồ thị của nó là một parabol.`, en: R`A quadratic function has the form $y=ax^2+bx+c$ with $a\neq 0$; its graph is a parabola.` },
-    { k: "dinh", vi: R`Đỉnh có hoành độ $x=-\frac{b}{2a}$, và trục đối xứng là đường thẳng $x=-\frac{b}{2a}$.`, en: R`The vertex has x-coordinate $x=-\frac{b}{2a}$, and the axis of symmetry is the line $x=-\frac{b}{2a}$.` },
-    { k: "vd", vi: R`Với $y=x^2-2x-3$, đỉnh là $(1;-4)$ và hai nghiệm là $x=-1$, $x=3$.`, en: R`For $y=x^2-2x-3$, the vertex is $(1,-4)$ and the roots are $x=-1$, $x=3$.` },
+    { k: "mo", vi: R`Hàm số bậc hai $y=ax^2+bx+c$ với $a\neq 0$ có đồ thị là một đường cong gọi là parabol. Hệ số $a$ quyết định hình dáng: khi $a>0$ parabol mở lên như cái chén, điểm thấp nhất là đỉnh, nên hàm có giá trị nhỏ nhất tại đỉnh; khi $a<0$ parabol úp xuống, đỉnh là điểm cao nhất. Đỉnh nằm trên đường thẳng $x=-\dfrac{b}{2a}$, và parabol đối xứng qua đường thẳng này.`, en: R`A quadratic function $y=ax^2+bx+c$ with $a\neq 0$ graphs as a curve called a parabola. The coefficient $a$ sets its shape: for $a>0$ it opens upward like a bowl and its lowest point, the vertex, gives the minimum; for $a<0$ it opens downward and the vertex is the highest point. The vertex lies on the line $x=-\dfrac{b}{2a}$, and the parabola is symmetric about that line.` },
+    { k: "dinh", vi: R`Đỉnh $\left(-\dfrac{b}{2a};\,-\dfrac{\Delta}{4a}\right)$, với $\Delta=b^2-4ac$.`, en: R`Vertex $\left(-\dfrac{b}{2a};\,-\dfrac{\Delta}{4a}\right)$, where $\Delta=b^2-4ac$.` },
+    { k: "vd", vi: R`Chuồng $40$ m, một cạnh tựa tường: $S=x(40-2x)=-2x^2+40x$. Đỉnh tại $x=-\dfrac{40}{2\cdot(-2)}=10$, và $S(10)=200$.`, en: R`A $40$ m pen with one side against a wall: $S=x(40-2x)=-2x^2+40x$. $S'=0$ at $x=10$, and $S(10)=200$.` },
   ],
   exam: [
     { k: "dinh", vi: R`Biệt thức $\Delta=b^2-4ac$ cho số giao điểm với trục $Ox$: $\Delta>0$ có hai điểm, $\Delta=0$ tiếp xúc đúng một điểm, $\Delta<0$ không giao điểm.`, en: R`The discriminant $\Delta=b^2-4ac$ gives the number of intersections with the $x$-axis: $\Delta>0$ two points, $\Delta=0$ one tangent point, $\Delta<0$ none.` },

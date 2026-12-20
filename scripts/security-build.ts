@@ -33,11 +33,12 @@ for (const entry of files) {
   count++;
   checkPublicText(path, source);
   if (entry.name.endsWith(".html")) {
+    if (entry.name === "offline.html" && /<script>/i.test(source)) throw new Error("Inline script blocked by hosting CSP");
     checkDocument(path, source);
     pages++;
   }
 }
-for (const required of ["index.html", "offline.html", "404.html", "sw.js"]) {
+for (const required of ["index.html", "offline.html", "offline-reader.js", "offline-preload.js", "404.html", "sw.js"]) {
   if (!statSync(join("dist", required), { throwIfNoEntry: false })?.isFile()) throw new Error("Missing " + required);
 }
 console.log(`Security build check OK: ${pages} HTML documents, ${count} text assets in total.`);

@@ -1,3 +1,4 @@
+import { gradeAdditionsEn } from "./gradeAdditions.ts";
 import type { EnDict } from "./en.ts";
 
 /**
@@ -44,7 +45,7 @@ const knowledgeLoaders: Record<string, () => Promise<{ default: EnDict }>> = {
 
 export function loadGradeEn(grade: number): Promise<EnDict | null> {
   const load = gradeLoaders[grade];
-  return load ? load().then((module) => module.default) : Promise.resolve(null);
+  return load ? load().then((module) => ({ ...gradeAdditionsEn, ...module.default })) : Promise.resolve(null);
 }
 
 export function loadKnowledgeEn(topicId: string): Promise<EnDict | null> {

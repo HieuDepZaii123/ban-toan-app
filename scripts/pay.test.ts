@@ -113,7 +113,7 @@ async function fakeFetch(_url: string | URL | Request, init?: RequestInit): Prom
   });
 }
 
-const env: PayEnv = withTestStore(payEnv({
+const env: PayEnv = withTestStore(payEnv({ PAY_CRYPTO: "1",
   MOMO_PARTNER_CODE: "MOMO",
   MOMO_ACCESS_KEY: ACCESS,
   MOMO_SECRET_KEY: SECRET,
@@ -172,13 +172,13 @@ assert(plans.json.lockContent === false, "content lock defaults off");
 assert(plans.json.sample === false, "sample price label stays off unless PREMIUM_SAMPLE=1");
 assert((plans.json.plans as { amount: number }[])[0]?.amount === 49000, "month price is server config");
 
-const newOrder = { email: "reader@example.invalid", method: "bank", plan: "month" };
+const newOrder = { buyer: "adult", email: "reader@example.invalid", method: "bank", plan: "month" };
 const createPath = "/api/premium/create";
 assert((await post(createPath, newOrder, { origin: "https://other.example" })).status === 403, "check origin without fetch metadata");
 assert((await post(createPath, newOrder, { origin: "null" })).status === 403, "reject opaque browser origins");
 assert((await post(createPath, newOrder, { "sec-fetch-site": "cross-site" })).status === 403, "refuse cross-site creation");
 assert((await post(createPath, newOrder, { "content-type": "text/plain" })).status === 415, "checkout requires JSON");
-const tampered = await post("/api/premium/create", { email: "hieu@example.com", plan: "month", method: "bank", amount: 1000 });
+const tampered = await post("/api/premium/create", { buyer: "adult", email: "hieu@example.com", plan: "month", method: "bank", amount: 1000 });
 assert(tampered.status === 200, "bank order created");
 assert(tampered.json.amount === 49000, "client amount was ignored");
 assert(tampered.json.samplePrices === false, "a configured order is not marked as sample prices");
@@ -188,7 +188,7 @@ assert(bankQr?.qrDataUrl?.startsWith("data:image/png;base64,") === true, "VietQR
 assert(bankQr?.accountNo === "0000000000", "sample account");
 assert(bankQr?.sample === true, "sample bank flag");
 
-const wallet = await post("/api/premium/create", { email: "hieu@example.com", plan: "month", method: "wallet" });
+const wallet = await post("/api/premium/create", { buyer: "adult", email: "hieu@example.com", plan: "month", method: "wallet" });
 assert(wallet.status === 200, `wallet create ${wallet.status} ${JSON.stringify(wallet.json)}`);
 assert(wallet.json.payUrl === "https://test-payment.momo.vn/pay/demo", "payUrl");
 assert(wallet.json.amount === 49000, "wallet amount");
@@ -260,7 +260,7 @@ const replay = await post("/api/premium/bank", { description: code, amount: 4900
 assert(replay.status === 200 && replay.json.applied === false, "bank replay does not grant twice");
 
 const anchor = clock;
-const fresh = await post("/api/premium/create", { email: "hieu@example.com", plan: "year", method: "bank" });
+const fresh = await post("/api/premium/create", { buyer: "adult", email: "hieu@example.com", plan: "year", method: "bank" });
 const freshId = String(fresh.json.orderId);
 clock = anchor + 16 * 60 * 1000;
 const late = await post("/api/premium/confirm", { orderId: freshId }, { authorization: "Bearer admin-secret" });
@@ -269,7 +269,7 @@ const noAdmin = await post("/api/premium/confirm", { orderId: freshId });
 assert(noAdmin.status === 401, "admin token required");
 
 clock = anchor + 1000;
-const manual = await post("/api/premium/create", { email: "hieu@example.com", plan: "month", method: "bank" });
+const manual = await post("/api/premium/create", { buyer: "adult", email: "hieu@example.com", plan: "month", method: "bank" });
 const allowed = await post("/api/premium/confirm", { orderId: manual.json.orderId }, { authorization: "Bearer admin-secret" });
 assert(allowed.status === 200 && allowed.json.applied === true, "admin confirm");
 const allowedAgain = await post("/api/premium/confirm", { orderId: manual.json.orderId }, { authorization: "Bearer admin-secret" });
@@ -281,7 +281,7 @@ assert(ret.headers.get("location") === "http://pay.local/nang-cap?orderId=BTDEMO
 
 // Refund: the licence stops working and the order reads as refunded.
 {
-  const order = await post("/api/premium/create", { email: "refund@example.com", plan: "month", method: "bank" });
+  const order = await post("/api/premium/create", { buyer: "adult", email: "refund@example.com", plan: "month", method: "bank" });
   const id = String(order.json.orderId);
   const paid = await post("/api/premium/confirm", { orderId: id }, { authorization: "Bearer admin-secret" });
   assert(paid.status === 200, "refund setup: paid");
@@ -302,23 +302,71 @@ assert(ret.headers.get("location") === "http://pay.local/nang-cap?orderId=BTDEMO
 
 // A production deploy must never fall back to MoMo's public sandbox secret or the .env.example placeholders.
 // A real receiving account; with the sample account a live deploy refuses bank orders (scripts/pay-open.test.ts).
-const prod = withTestStore(payEnv({ VERCEL_ENV: "production", ADMIN_TOKEN: "doi-token-admin", BANK_WEBHOOK_SECRET: "short", BANK_ACCOUNT_NO: "1234567890", BANK_ACCOUNT_NAME: "NGUYEN VAN A" }, () => clock));
+const prod = withTestStore(payEnv({ PAY_CRYPTO: "1", VERCEL_ENV: "production", ADMIN_TOKEN: "doi-token-admin", BANK_WEBHOOK_SECRET: "short", BANK_ACCOUNT_NO: "1234567890", BANK_ACCOUNT_NAME: "NGUYEN VAN A" }, () => clock));
 assert(prod.live && !prod.momoReady, "live deploy without MoMo secret is not MoMo-ready");
 assert(prod.adminToken === "" && prod.webhookSecret === "", "placeholder or short secrets are refused when live");
 const forged = await handlePremium(new Request("http://pay.local/api/premium/ipn", { method: "POST", body: "{}" }), prod);
 assert(forged.status === 503, `ipn refused without a real MoMo secret ${forged.status}`);
-const walletProd = await handlePremium(new Request("http://pay.local/api/premium/create", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: "a@b.vn", plan: "month", method: "wallet" }) }), prod);
+const walletProd = await handlePremium(new Request("http://pay.local/api/premium/create", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ buyer: "adult", email: "a@b.vn", plan: "month", method: "wallet" }) }), prod);
 assert(walletProd.status === 503, "wallet order refused without MoMo");
-const bankProd = await handlePremium(new Request("http://pay.local/api/premium/create", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: "a@b.vn", plan: "month", method: "bank" }) }), prod);
+const bankProd = await handlePremium(new Request("http://pay.local/api/premium/create", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ buyer: "adult", email: "a@b.vn", plan: "month", method: "bank" }) }), prod);
 assert(bankProd.status === 200, `bank transfer still works without MoMo ${bankProd.status}`);
 const receipt = bankProd.headers.get("set-cookie") ?? "";
 assert(receipt.startsWith("__Host-") && ["; Secure", "; HttpOnly", "; SameSite=Lax", "; Path=/;", "; Max-Age=172800"].every(flag => receipt.includes(flag)), "live receipt is secure, host-only, time limited and HttpOnly");
 assert(!receipt.includes("Domain=") && bankProd.headers.get("cache-control") === "no-store", "the browser must not cache purchases");
-const dev = payEnv({ ADMIN_TOKEN: "doi-token-admin" });
+const dev = payEnv({ PAY_CRYPTO: "1", ADMIN_TOKEN: "doi-token-admin" });
 assert(!dev.live && dev.momoReady && dev.adminToken === "", "sandbox works locally, placeholders never do");
 assert(dev.samplePrices === false, "PREMIUM_SAMPLE defaults off");
 assert(payEnv({ PREMIUM_SAMPLE: "1" }).samplePrices === true, "PREMIUM_SAMPLE=1 marks demo prices");
 assert(payEnv({ PREMIUM_SAMPLE: "0" }).samplePrices === false, "PREMIUM_SAMPLE=0 stays off");
+
+// Người mua dưới 16 tuổi hoặc không khai thì không tạo được đơn; 16–17 tuổi có cha mẹ đồng ý thì được.
+for (const buyer of ["", "child"]) {
+  const body: Record<string, unknown> = { email: "tre@example.com", plan: "month", method: "bank" };
+  if (buyer) body.buyer = buyer;
+  const refused = await post("/api/premium/create", body);
+  assert(refused.status === 403 && refused.json.error === "buyer", `buyer "${buyer}" is refused`);
+}
+{
+  const body = { buyer: "teen", email: "teen@example.com", plan: "month", method: "bank" };
+  assert((await post("/api/premium/create", body)).status === 200, "a 16-17 year old with consent may buy");
+}
+
+// Tiền mã hóa tắt mặc định, và máy chủ chưa có tài khoản thật thì báo là chưa bán.
+{
+  const plain = withTestStore(payEnv({ PREMIUM_DB_PATH: join(dir, "plain.sqlite") }, () => clock, fakeFetch));
+  const listed = await (await handlePremium(new Request("http://pay.local/api/premium/plans"), plain)).json() as Record<string, unknown>;
+  assert(!("crypto" in listed), "crypto is not offered unless PAY_CRYPTO=1");
+  assert(listed.selling === false && listed.demo === false, "not selling without real accounts");
+  const coin = await handlePremium(new Request("http://pay.local/api/premium/create", {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ buyer: "adult", email: "a@b.vn", plan: "month", method: "crypto", chain: "bsc-usdt" }),
+  }), plain);
+  assert(coin.status === 403, "a crypto order is refused when crypto is off");
+}
+
+// Mã Premium chỉ hiện theo mã đơn trong một giờ; sau đó khôi phục bằng mã đơn và email đã mua.
+{
+  const body = { buyer: "adult", email: "khoi@example.com", plan: "month", method: "wallet" };
+  const made = await post("/api/premium/create", body);
+  const madeId = String(made.json.orderId);
+  await post("/api/premium/ipn", signedIpn(madeId, 49000, 0, "9777"));
+  const fresh = await get(`/api/premium/status?orderId=${madeId}`);
+  const key = String(fresh.json.licenseKey);
+  assert(/^bt_/.test(key), "the key shows right after payment");
+  clock += 2 * 60 * 60 * 1000;
+  const later = await get(`/api/premium/status?orderId=${madeId}`);
+  assert(later.json.licenseKey === null && later.json.keyHidden === true, "the key is hidden from the order id after an hour");
+  assert((await post("/api/premium/recover", { orderId: madeId, email: "ai-do@example.com" })).status === 404, "recover needs the buyer's email");
+  const noReceipt = await post("/api/premium/recover", { orderId: madeId, email: "khoi@example.com" }, { cookie: "" });
+  assert(noReceipt.status === 404 && !noReceipt.json.licenseKey, "recovery still requires the original browser receipt");
+  const back = await post("/api/premium/recover", { orderId: madeId, email: "Khoi@Example.com" });
+  assert(back.status === 200 && back.json.licenseKey === key, "recover returns the key for order id and email");
+  const folded = await post("/api/premium/status?route=recover", { orderId: madeId, email: "Khoi@Example.com" });
+  assert(folded.status === 200 && folded.json.licenseKey === key, "recover folded onto the status function still returns the key");
+  assert((await post("/api/premium/status", { orderId: madeId, email: "Khoi@Example.com" })).status === 404, "status does not recover without the folded route");
+  assert((await get(`/api/premium/status?route=recover&orderId=${madeId}`)).status === 404, "the recover rewrite is not a status lookup");
+}
 
 if (fails.length > 0) {
   console.error(fails.join("\n"));

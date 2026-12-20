@@ -99,7 +99,7 @@ function staticDocs(): SearchDoc[] {
           href: `/t/${topic.id}`,
           weight: 3,
         },
-        [topic.title, topic.titleEn],
+        [topic.title, topic.titleEn, TOPIC_KEYWORDS[topic.id] ?? ""],
         [
           topic.blurb,
           topic.blurbEn,

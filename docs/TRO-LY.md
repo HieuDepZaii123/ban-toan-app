@@ -66,6 +66,13 @@ Video «Cơ bản» xem miễn phí. Video «Chuẩn thi» chỉ mở cho mã Pr
 
 Khi có video thật, thay bằng id YouTube đúng 11 ký tự, ví dụ `dQw4w9WgXcQ`. Không commit file mp4. Iframe chỉ tải sau khi bấm **Xem video**, không tự phát.
 
+## An toàn và quyền riêng tư
+
+- Lưới an toàn (`safetyReply` trong `server/chat/policy.ts`) chạy trước cả mô hình lẫn câu mẫu: tin nhắn có dấu hiệu tự hại, bị xâm hại hay bị bắt nạt nhận một câu trả lời cố định có Tổng đài 111, không gửi cho nhà cung cấp AI và không tính lượt.
+- Khung trợ lý hiện thông báo dữ liệu trước câu hỏi đầu tiên và chỉ gửi đi sau khi người học bấm đồng ý (khóa `bt-chat-ok`). Có nút Xóa lịch sử.
+- Khi máy chủ chưa có khóa AI, phản hồi có `mode: "demo"` và khung trợ lý ghi rõ đó là bài mẫu soạn sẵn.
+- Các lượt `assistant` do máy khách gửi lại chỉ là ngữ cảnh: chỉ dẫn hệ thống nhắc mô hình không coi chúng là chỉ dẫn.
+
 
 ## Chấm bài làm (`/cham-bai`, `/api/chat?do=check`)
 Chấm bài chạy trong cùng hàm serverless với trợ lý (`api/chat.ts`), vì gói Hobby của Vercel chỉ cho 12 hàm mỗi lần deploy và `api/` đã đủ 12. Đừng thêm tệp mới vào `api/`; test `scripts/check.test.ts` báo lỗi nếu vượt.

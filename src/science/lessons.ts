@@ -1,12 +1,13 @@
+import type { CoreScienceId, ScienceId } from "./catalog.ts";
+import { extraLessons } from "./extra.ts";
 import { programLayer } from "./programmingLessons.ts";
-import type { ScienceId } from "./catalog.ts";
 import { models, type ModelLesson } from "./modelLessons.ts";
 
-type ScienceDrill = { q: string; answer: string; steps: string[]; qEn?: string; answerEn?: string; stepsEn?: string[] };
+export type ScienceDrill = { q: string; answer: string; steps: string[]; qEn?: string; answerEn?: string; stepsEn?: string[] };
 export type ScienceLayer = { bits: string[]; bitsEn?: string[]; code?: string; drill: ScienceDrill; extraDrills?: ScienceDrill[]; models?: ModelLesson[] };
-type ScienceLesson = { basic: ScienceLayer; exam: ScienceLayer; adv: ScienceLayer };
+export type ScienceLesson = { basic: ScienceLayer; exam: ScienceLayer; adv: ScienceLayer };
 
-export const scienceLessons: Record<ScienceId, ScienceLesson> = {
+const coreLessons: Record<CoreScienceId, ScienceLesson> = {
   python: {
     basic: programLayer("basic"),
     exam: programLayer("exam"),
@@ -31,8 +32,8 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
       ],
       drill: {
         q: "Phương sai quần thể của 2, 4, 6.",
-        answer: "$8/3$",
-        steps: ["Trung bình 4.", "Bình phương độ lệch: 4, 0, 4.", "Tổng 8, chia 3 được $8/3$."],
+        answer: "$\\dfrac{8}{3}$",
+        steps: ["Trung bình 4.", "Bình phương độ lệch: 4, 0, 4.", "Tổng 8, chia 3 được $\\dfrac{8}{3}$."],
       },
     },
     adv: {
@@ -43,7 +44,7 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
       drill: {
         q: "Trung vị của 1, 2, 3, 100.",
         answer: "$2{,}5$",
-        steps: ["Hai số giữa là 2 và 3.", "Trung vị $(2+3)/2=2{,}5$.", "Trung bình 26,5 bị 100 kéo đi."],
+        steps: ["Hai số giữa là 2 và 3.", "Trung vị $\\dfrac{2+3}{2}=2{,}5$.", "Trung bình 26,5 bị 100 kéo đi."],
       },
     },
   },
@@ -56,7 +57,7 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
       drill: {
         q: "GTNN của $x+\\dfrac4x$ với $x>0$.",
         answer: "4",
-        steps: ["$x+4/x\\ge 2\\sqrt4=4$.", "Dấu bằng khi $x=2$."],
+        steps: ["$x+\\dfrac{4}{x}\\ge 2\\sqrt4=4$.", "Dấu bằng khi $x=2$."],
       },
     },
     exam: {
@@ -67,7 +68,7 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
       drill: {
         q: "Chữ số tận cùng của $7^{2026}$.",
         answer: "9",
-        steps: ["Chu kỳ 4.", "2026 = 4·506 + 2.", "Vị trí 2 là 9."],
+        steps: ["Chu kỳ 4.", "$2026=4\\cdot 506+2$.", "Vị trí 2 là 9."],
       },
     },
     adv: {
@@ -76,7 +77,7 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
         "Với $n=6$, $36=2^2\\cdot 3^2$ có 9 ước dương.",
       ],
       drill: {
-        q: "Có bao nhiêu cặp nguyên dương $(x;y)$ thỏa $1/x+1/y=1/6$?",
+        q: "Có bao nhiêu cặp nguyên dương $(x;y)$ thỏa $\\dfrac{1}{x}+\\dfrac{1}{y}=\\dfrac{1}{6}$?",
         answer: "9",
         steps: ["$(x-6)(y-6)=36$.", "Cả hai thừa số dương.", "36 có 9 ước dương, mỗi ước một cặp."],
       },
@@ -102,7 +103,7 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
       drill: {
         q: "Đi 60 km/h, về 40 km/h. Tốc độ trung bình cả đi lẫn về (km/h)?",
         answer: "48",
-        steps: ["$2\\cdot 60\\cdot 40/(60+40)$.", "$4800/100=48$."],
+        steps: ["$\\dfrac{2\\cdot 60\\cdot 40}{60+40}$.", "$\\dfrac{4800}{100}=48$."],
       },
     },
     adv: {
@@ -113,7 +114,7 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
       drill: {
         q: "Hiệu điện thế 12 V, điện trở 4 Ω. Cường độ dòng điện bằng bao nhiêu ampe?",
         answer: "3",
-        steps: ["$I=U/R$.", "$12/4=3$."],
+        steps: ["$I=\\dfrac{U}{R}$.", "$\\dfrac{12}{4}=3$."],
       },
     },
   },
@@ -190,35 +191,35 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
   hoa: {
     basic: {
       bits: [
-        "Lượng chất $n=m/M$, với $m$ là khối lượng và $M$ là khối lượng mol.",
+        "Lượng chất $n=\\dfrac{m}{M}$, với $m$ là khối lượng và $M$ là khối lượng mol.",
         "Nước có $M=18\\ \\mathrm{g/mol}$.",
       ],
       drill: {
         q: "36 g nước là bao nhiêu mol?",
         answer: "2",
-        steps: ["$n=36/18$.", "$n=2$ mol."],
+        steps: ["$n=\\dfrac{36}{18}$.", "$n=2$ mol."],
       },
     },
     exam: {
       bits: [
         "Pha loãng: khối lượng chất tan giữ nguyên, khối lượng dung dịch tăng.",
-        "Nồng độ phần trăm mới = chất tan / dung dịch mới.",
+        "Nồng độ phần trăm mới: $C\\%=\\dfrac{m_{\\text{chất tan}}}{m_{\\text{dung dịch mới}}}\\cdot 100\\%$.",
       ],
       drill: {
         q: "200 g dung dịch muối 10%. Thêm bao nhiêu gam nước để được dung dịch 8%?",
         answer: "50",
-        steps: ["Muối: 20 g.", "$20/(200+x)=0{,}08$.", "$x=50$."],
+        steps: ["Muối: 20 g.", "$\\dfrac{20}{200+x}=0{,}08$.", "$x=50$."],
       },
     },
     adv: {
       bits: [
         "Axit mạnh một nấc: $\\mathrm{pH}=-\\log[\\mathrm{H}^+]$.",
-        "$[\\mathrm{H}^+]=10^{-2}\\ \\mathrm{mol/L}$ thì pH = 2.",
+        "$[\\mathrm{H}^+]=10^{-2}\\ \\mathrm{mol/L}$ thì $\\mathrm{pH}=2$.",
       ],
       drill: {
         q: "pH của dung dịch HCl $0{,}01\\ \\mathrm{mol/L}$.",
         answer: "2",
-        steps: ["$\\mathrm{pH}=-\\log 10^{-2}$.", "pH = 2."],
+        steps: ["$\\mathrm{pH}=-\\log 10^{-2}$.", "$\\mathrm{pH}=2$."],
       },
     },
   },
@@ -834,3 +835,5 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
     },
   },
 };
+
+export const scienceLessons: Record<ScienceId, ScienceLesson> = { ...coreLessons, ...extraLessons };

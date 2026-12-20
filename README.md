@@ -4,7 +4,7 @@
 
 Bàn Toán là bàn làm việc cho toán từ lớp 1 đến lớp 12. Học sinh kéo tham số, nhìn đồ thị đổi, rồi làm câu có gợi ý và lời giải.
 
-Giao diện tiếng Việt, có thể chuyển EN. Có hai giao diện Giấy và Đêm. Trên trang chủ có đèn bàn, đồng hồ Hà Nội cùng Tokyo, London và New York, và cửa sổ đổi cảnh Sáng / Trưa / Chiều / Đêm theo giờ trên máy (chọn tay được). App chạy được khi mất mạng sau lần mở đầu (PWA).
+Giao diện tiếng Việt, có thể chuyển EN. Giấy / đêm. Trang chủ hỏi lớp của người học rồi mở bài của lớp đó; trong Góc bàn có đèn bàn, đồng hồ Hà Nội cùng Tokyo, London và New York, và cửa sổ đổi Sáng / Trưa / Chiều / Đêm theo giờ trên máy (chọn tay được). Cảnh ngoài cửa là SVG, tải khi cảnh đó được mở. Tiến độ, ghi chú và tham số nằm trong `localStorage` (khóa `ban-toan`); đèn và cảnh cửa sổ nằm ở `ban-toan-room`. Mỗi lần mở tab Làm, thứ tự câu trong tờ được xáo. Câu luyện rút số mới từ một hạt giống; câu lý thuyết rút một bộ mệnh đề mới; câu Đúng/Sai/Chưa đủ rút bốn mệnh đề, trong đó có một mệnh đề Chưa đủ. Hạt giống và vị trí đáp án đúng được giữ trong `ban-toan` cho đến khi trả lời hoặc bấm Đề mới, và vị trí đúng không trùng lần trước.
 
 ## Có gì trong app
 
@@ -71,6 +71,8 @@ npm test               # cả ba bộ dưới đây
 npm run test:server    # API trên SQLite và Postgres (PGlite): thanh toán, trợ lý, cầu nối HTTP; không cần Python
 npm run test:content   # đối chiếu số trong lời giải với hàm tính và SymPy, kiểm KaTeX và văn phong
 npm run test:ui        # component React (Vitest + Testing Library)
+npm run test:browser   # Playwright trên bản build, gồm xoay hình và câu đúng/sai
+npm run test:math      # kiểm tra chặt cách viết công thức trong toàn bộ kho
 npm run typecheck
 npm run lint
 npm run build
@@ -105,10 +107,27 @@ CI (`.github/workflows/ci.yml`) chạy trên mỗi pull request và mỗi lần 
 
 ## Triển khai
 
-Bản chính chạy trên **Vercel**. `vercel.json` build bằng `npm run build`, phục vụ thư mục `dist/`, và đưa mọi đường không phải `/api/` về `index.html`. Các hàm trong `api/` chạy cùng dự án. Khi deploy cần `DATABASE_URL`, vì SQLite không giữ được dữ liệu trên serverless.
+Bàn Toán gồm một trang tĩnh (`dist/`) và các hàm trong `api/` (`/api/chat`, `/api/premium/*`). Nơi triển khai được dự tính là **Vercel**. Gói Hobby chỉ nhận tối đa 12 hàm serverless, nên `GET /api/health` và `POST /api/premium/recover` không có tệp riêng: `vercel.json` rewrite chúng vào `/api/chat` và `/api/premium/status` (vẫn giữ đúng đường công khai). `vercel.json` cũng đặt lệnh build, đưa mọi đường không phải `/api/` về `index.html`, gửi header bảo mật (CSP, `nosniff`, `frame-ancestors`…) và cache dài cho tệp có mã băm trong `/assets/`.
 
+- Đặt biến môi trường theo `.env.example`. Thiếu khóa AI thì trợ lý trả lời bằng bài mẫu và giao diện ghi rõ điều đó. Thiếu tài khoản nhận tiền thật thì trang Nâng cấp ghi "Premium chưa mở bán".
+- Production nên có `DATABASE_URL` (Postgres): không có thì đơn hàng nằm trong SQLite của từng instance và bộ đếm lượt hỏi không dùng chung. `GET /api/health` báo cảnh báo này.
+- `VITE_SUPPORT_EMAIL` là địa chỉ liên hệ hiện ở trang Chính sách và trang Nâng cấp. Hãy đặt trước khi mở cho người dùng.
 Chỉ cần phần trang, không cần API? `dist/` là một trang tĩnh: mọi đường phải trả về `index.html`. Bản build đã copy `dist/404.html` từ `index.html` để GitHub Pages không trả 404 khi vào thẳng một trang. Base path đang là `/`, nên trang nên nằm ở domain gốc, trừ khi sửa `base` trong `vite.config.ts`.
 
+Máy chủ tĩnh thuần (ví dụ GitHub Pages) chỉ chạy được phần học và luyện: trợ lý, thanh toán và `/api/health` cần các hàm trong `api/`. Bản build có `dist/404.html` chép từ `index.html` để vào thẳng một đường con không bị 404; base path là `/`.
+
+Service worker đăng ký sau khi trang đã hiện, chỉ ở bản production. Lần mở đầu cần mạng. Những lần sau các trang đã mở vẫn dùng được khi mất mạng; trợ lý, thanh toán và các thư viện nặng chỉ tải khi cần (sơ đồ, xuất PDF) thì cần mạng ở lần dùng đầu.
+
+## Đóng góp, bảo mật, giấy phép
+
+- Cách chạy, quy ước và sơ đồ thư mục: `CONTRIBUTING.md`.
+- Báo lỗ hổng: `SECURITY.md`.
+- Các vòng đánh giá bằng 100 vai mô phỏng: `docs/danh-gia/`.
+- Kho mã chưa có tệp `LICENSE`, nghĩa là chưa cấp quyền dùng lại mã nguồn; tác giả giữ mọi quyền cho đến khi thêm giấy phép.
+
+## In English
+
+Bàn Toán is a maths study desk for Vietnamese grades 1–12: lessons with draggable figures, step-by-step examples, practice with hints and worked solutions, a formula book with conditions, mock exams in the current THPT format, and an optional AI tutor. The interface is Vietnamese with an English switch; the 14 topic sheets are bilingual, while grade lessons and method notes are in Vietnamese. There are no accounts: progress stays in the browser, and the "My data" page handles backup, per-person profiles and deletion. Run it with `npm install && npm run dev`; `npm run check` runs lint, all tests and the build. See `CONTRIBUTING.md` (Vietnamese) for the layout and conventions.
 Service worker đăng ký sau khi trang đã hiện, chỉ ở bản production.
 
 ## Cấu trúc thư mục
@@ -148,3 +167,9 @@ Xem [sơ đồ thư mục và quy tắc đặt tệp](docs/STRUCTURE.md).
 ## Gói
 
 React 19, TypeScript, Vite. Lần mở trang chủ tải khoảng 105 KB (gzip). Thư viện nặng chỉ tải ở trang cần chúng: KaTeX ở trang có công thức, Mermaid khi trợ lý vẽ sơ đồ, pdf-lib khi xuất PDF, SDK Supabase khi đề luyện ghi tiến độ lần đầu. Nội dung cũng tải theo phần đang mở: trang một tờ chỉ tải bài, dạng bài và kiến thức của tờ đó, trang một lớp chỉ tải sách của lớp đó. Đồ thị là canvas, không có thư viện biểu đồ. Không Tailwind. Font Be Vietnam Pro tự host, chỉ hai độ đậm.
+
+### Kiểm tra nội dung sau khi ghép sách
+
+Dữ liệu từ Rust giữ trong các tệp lop01.ts đến lop12.ts. Mỗi tệp lopNN.extended.ts bổ sung bài theo mã trước khi trang lớp tải sách. Chạy kiểm tra nội dung sau khi sinh lại dữ liệu.
+
+Lệnh `npm run test:content` kiểm tra từng lỗi trình bày mới. Tệp `scripts/mathstyle-baseline.json` ghi các lỗi đã tái hiện trên main tại `218a9ea` và vẫn còn trong dữ liệu. Chạy `npm run test:math -- --list` để xem cả lỗi cũ. Khi sửa lỗi cũ, xóa mục tương ứng khỏi tệp này.

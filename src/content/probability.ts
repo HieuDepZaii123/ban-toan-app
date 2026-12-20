@@ -4,7 +4,7 @@ const R = String.raw;
 
 export const probabilityLesson: Lesson = {
   basic: [
-    { k: "mo", vi: R`Xác suất là số trường hợp thuận chia cho số trường hợp còn sau điều kiện đã biết.`, en: R`Probability is the favorable cases divided by the cases that remain after what is already known.` },
+    { k: "mo", vi: R`Khi mọi kết quả có khả năng như nhau, xác suất của một biến cố bằng số kết quả thuận lợi chia cho tổng số kết quả có thể. Nếu đã biết thêm một điều gì đó, những kết quả trái với điều đó bị loại đi, và ta chỉ đếm trong phần còn lại. Đó là xác suất có điều kiện.`, en: R`When all outcomes are equally likely, the probability of an event is the number of favourable outcomes divided by the number of possible outcomes. If something more is known, outcomes that contradict it are removed and we count only among those left. That is conditional probability.` },
     { k: "dinh", vi: R`$P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}$ khi $P(B)\neq 0$. Mẫu số là $B$, không phải không gian cũ.`, en: R`$P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}$ when $P(B)\neq 0$. The denominator is $B$, not the original space.` },
     { k: "vd", vi: R`Ba đồng xu, ít nhất một mặt ngửa: $1-\left(\dfrac12\right)^3=\dfrac78$.`, en: R`Three coins, at least one head: $1-\left(\dfrac12\right)^3=\dfrac78$.` },
   ],
@@ -104,11 +104,11 @@ export const probabilityQuestions: Question[] = [
     choices: [R`$\dfrac{3}{8}$`, R`$\dfrac{1}{2}$`, R`$\dfrac{1}{8}$`, R`$\dfrac{2}{3}$`],
     choicesEn: [R`$\dfrac{3}{8}$`, R`$\dfrac{1}{2}$`, R`$\dfrac{1}{8}$`, R`$\dfrac{2}{3}$`],
     answer: 0,
-    hint: R`Có $C(3,2)$ dãy, mỗi dãy xác suất $\dfrac18$.`,
+    hint: R`Có $C_3^2$ dãy, mỗi dãy xác suất $\dfrac18$.`,
     hintEn: "There are C(3, 2) sequences. Each sequence has probability 1/8.",
     steps: [
       R`Mỗi lần xác suất $\dfrac{1}{2}$, nên một dãy cụ thể có xác suất $\dfrac{1}{8}$.`,
-      R`Đúng hai ngửa: NNS, NSN, SNN, tức $C(3,2) = 3$ dãy.`,
+      R`Đúng hai ngửa: NNS, NSN, SNN, tức $C_3^2 = 3$ dãy.`,
       R`$\dfrac{3}{8}$. $\dfrac{1}{8}$ là chỉ một dãy. $\dfrac{1}{2}$ là xác suất một lần tung. $\dfrac{2}{3}$ là đếm “2 ngửa trong 3 lần” thành một phân số, không đếm các dãy.`,
     ],
     stepsEn: [

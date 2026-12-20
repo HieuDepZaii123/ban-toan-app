@@ -1,3 +1,5 @@
+import { lessonInEnglish } from "../src/content/grades/en/index.ts";
+import { gradeAdditionsEn } from "../src/content/i18n/gradeAdditions.ts";
 import { UNI_TOPICS } from "../src/content/university.ts";
 import katex from "katex";
 import { methodEn } from "../src/methods/methods-en.ts";
@@ -430,12 +432,13 @@ for (const grade of GRADES) {
   });
 }
 
+const translatedMethods = methodsData.methods.filter(m => methodEn(m.id));
 const englishMethods = "/en/phuong-phap";
 addPage({
   path: englishMethods,
   title: methodsData.titleEn + " · Bàn Toán",
   description: methodsData.leadEn,
-  body: `<h1>${escapeHtml(methodsData.titleEn)}</h1>${paragraph(methodsData.leadEn)}${linkList(methodsData.methods.map(m => ({href: englishMethods + "/" + m.id, label: m.titleEn})))}`,
+  body: `<h1>${escapeHtml(methodsData.titleEn)}</h1>${paragraph(methodsData.leadEn)}${linkList(translatedMethods.map(m => ({href: englishMethods + "/" + m.id, label: m.titleEn})))}`,
 });
 
 function englishMath(value: string): string {
@@ -448,7 +451,7 @@ function englishList(lines: string[]): string {
   return "<ol>" + lines.map(line => `<li>${englishMath(line)}</li>`).join("") + "</ol>";
 }
 
-for (const m of methodsData.methods) {
+for (const m of translatedMethods) {
   const en = methodEn(m.id);
   if (!en) throw new Error("Missing English method " + m.id);
   const sections = [
@@ -529,7 +532,10 @@ addPage({
 for (const grade of GRADES) {
   const book = await loadGradeBook(grade);
   if (!book) throw new Error(`Could not load grade book ${grade}.`);
-  const enBook = localizeGradeBook(book, await readEn("grades", `grade-${grade}`));
+  const enBook = localizeGradeBook(book, { ...gradeAdditionsEn, ...await readEn("grades", "grade-" + grade) });
+  for (const chapter of enBook.chapters) {
+    chapter.lessons = chapter.lessons.map(lesson => lessonInEnglish(grade, lesson) ?? lesson);
+  }
   const gradePath = `${englishGradeIndex}/${grade}`;
   const lessons = enBook.chapters.flatMap((chapter) => chapter.lessons.map((lesson) => ({ chapter, lesson })));
   addPage({

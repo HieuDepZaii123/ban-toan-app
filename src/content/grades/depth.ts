@@ -1,5 +1,12 @@
+import { titlesEn } from "./titlesEn.ts";
 import { EXPLAIN } from "./explain.ts";
 import type { GradeBook, GradeDrill, GradeLesson, GradeWidget } from "./types.ts";
+import { noteFor } from "./notes/index.ts";
+import { kidSummaries } from "./notes/kidVoice.ts";
+import { secondExamples } from "./notes/secondExamples.ts";
+import { secondKids } from "./notes/secondKids.ts";
+
+const secondOf = (grade: number, id: string) => (grade <= 5 ? secondKids : secondExamples)[`${grade}/${id}`];
 
 const WIDGET: Record<string, GradeWidget> = {
   "phan-nho": "fraction",
@@ -25,52 +32,32 @@ function numberOf(text: string): number | null {
   return null;
 }
 
-function pitfall(lesson: GradeLesson): string {
+/** Chỉ bài thống kê và xác suất mới dùng số liệu đặt ra; xét theo chính bài, không theo tên chương. */
+const DATA_LESSON = /thống kê|xác suất|tần số|biểu đồ|số trung bình|trung vị|phương sai|mẫu ghép|bảng số liệu|dữ liệu|biến cố|khả năng/;
+
+function assumed(lesson: GradeLesson): string | undefined {
   const blob = `${lesson.title} ${lesson.summary}`.toLowerCase();
-  if (blob.includes("giới hạn") || blob.includes("tiệm cận")) {
-    return "Rút gọn trước khi thế số. Nếu hai phía khác nhau thì dừng.";
-  }
-  if (blob.includes("đạo hàm") || blob.includes("cực trị") || blob.includes("khảo sát")) {
-    return "Đạo hàm đúng số mũ, rồi xét dấu hai bên điểm đạo hàm bằng không.";
-  }
-  if (blob.includes("xác suất") || blob.includes("biến cố")) {
-    return "Liệt kê lại không gian mẫu trước khi cộng hai xác suất.";
-  }
-  if (blob.includes("phân số") || blob.includes("một phần")) {
-    return "Đưa về cùng một cách chia, rồi mới cộng hoặc so sánh.";
-  }
-  if (blob.includes("trừ")) {
-    return "Trừ từng hàng. Hàng không đủ thì mượn, rồi kiểm bằng phép cộng.";
-  }
-  if (blob.includes("cộng") || blob.includes("nhân") || blob.includes("chia")) {
-    return "Tính từng hàng, rồi kiểm lại bằng phép ngược.";
-  }
-  return "Giữ đủ điều kiện của bài, rồi kiểm bằng phép tính ngược.";
-}
-
-function whyTrue(lesson: GradeLesson): string {
-  const reason = lesson.examples[0]?.steps.map((step) => step.why).sort((a, b) => b.length - a.length)[0]
-    ?? "Quy tắc trong tóm tắt khớp dữ kiện của bài.";
-  return reason.startsWith("$") ? `Vì ${reason}` : reason;
-}
-
-function assumed(chapterTitle: string, lesson: GradeLesson): string | undefined {
-  const blob = `${chapterTitle} ${lesson.title} ${lesson.summary}`.toLowerCase();
-  if (/thống kê|xác suất|tần số|biểu đồ|trung bình|mẫu/.test(blob)) return "Số liệu giả định.";
+  if (DATA_LESSON.test(blob) || /trung bình cộng/i.test(lesson.title)) return "Số liệu giả định.";
   return lesson.dataNote;
 }
 
 /** How a number may appear in Vietnamese answer text: 15, -2, 0,25, 1/4. */
 function spellings(value: number, expect: string): string[] {
   const out = new Set<string>([expect.replace(/^Rational\((-?\d+),(-?\d+)\)$/, "$1/$2")]);
+  const frac = expect.match(/^Rational\((-?\d+),(-?\d+)\)$/) ?? expect.match(/^(-?\d+)\/(-?\d+)$/);
+  if (frac && Number(frac[2]) > 1) {
+    const top = Number(frac[1]);
+    out.add(`${top < 0 ? "-" : ""}\\frac{${Math.abs(top)}}{${frac[2]}}`);
+  }
   if (Number.isFinite(value)) {
     out.add(String(value));
+    out.add(String(Math.round(value * 1000) / 1000).replace(".", "{,}"));
     out.add(String(Math.round(value * 1000) / 1000).replace(".", ","));
   }
   return [...out];
 }
 
-const YES_NO = /^kiểm tra|có thuộc|có phải|có là|đúng không|hay không|có\s.*\skhông\s*\?|có cắt|có song song|có vuông góc/i;
+const YES_NO = /^kiểm tra|có thuộc|có phải|có là|đúng không|hay không|có\s.*\skhông\s*\?|có cắt|có song song|có vuông góc|đúng hay sai|chẵn hay lẻ|phương trình nào|nào lớn hơn|nào nhỏ hơn/i;
 const SEVERAL = /\bhoặc\b|;|\bvà\s*\$?x\s*=|x_1|x_2/i;
 
 /**
@@ -94,28 +81,72 @@ function numberAsk(drill: GradeDrill): number | null {
   return said ? value : null;
 }
 
+/** Thang độ khó 1–3 sao: câu đầu bám ví dụ, câu giữa đổi dạng, câu cuối vận dụng; bài nâng cao dịch lên một bậc. */
+function starsAt(index: number, count: number, hard: boolean): number {
+  const base = (count <= 3 ? [1, 1, 2][index] : [1, 1, 2, 3][Math.min(index, 3)]) ?? 2;
+  return Math.min(3, base + (hard && index > 0 ? 1 : 0));
+}
+
 export function deepen(book: GradeBook): GradeBook {
   return {
     ...book,
+    titleEn: titlesEn[String(book.grade)] ?? book.titleEn,
     chapters: book.chapters.map((chapter) => ({
       ...chapter,
+      titleEn: titlesEn[`${book.grade}/c/${chapter.id}`] ?? chapter.titleEn,
       lessons: chapter.lessons.map((lesson) => {
+        const hard = /vận dụng cao|nâng cao|cực trị|tham số/i.test(lesson.title);
         const drills = lesson.drills.map((drill, index, all) => {
-          const starred = index === all.length - 1 && (drill.stars ?? 0) < 2 ? { ...drill, stars: 2 } : drill;
+          const starred = drill.stars ? drill : { ...drill, stars: starsAt(index, all.length, hard) };
           if (starred.ask) return starred;
           const value = numberAsk(starred);
           if (value === null) return starred;
           return { ...starred, ask: { kind: "number" as const, value, tolerance: 0.001 } };
         });
+        const written = noteFor(book.grade, lesson.id);
         return {
           ...lesson,
-          whyTrue: lesson.whyTrue ?? EXPLAIN[lesson.id]?.why ?? whyTrue(lesson),
-          pitfalls: lesson.pitfalls ?? EXPLAIN[lesson.id]?.pit ?? pitfall(lesson),
-          dataNote: assumed(chapter.title, lesson),
+          titleEn: titlesEn[`${book.grade}/${lesson.id}`] ?? lesson.titleEn,
+          summary: kidSummaries[`${book.grade}/${lesson.id}`] ?? lesson.summary,
+          examples: lesson.examples.length < 2 && secondOf(book.grade, lesson.id)
+            ? [...lesson.examples, secondOf(book.grade, lesson.id)!]
+            : lesson.examples,
+          whyTrue: lesson.whyTrue ?? written?.why ?? EXPLAIN[lesson.id]?.why ?? whyTrue(lesson),
+          pitfalls: lesson.pitfalls ?? written?.pit ?? EXPLAIN[lesson.id]?.pit ?? pitfall(lesson),
+          dataNote: assumed(lesson),
           widget: lesson.widget ?? WIDGET[lesson.id],
           drills,
         };
       }),
     })),
   };
+}
+
+function whyTrue(lesson: GradeLesson): string {
+  const reason = lesson.examples[0]?.steps.map((step) => step.why).sort((a, b) => b.length - a.length)[0]
+    ?? "Quy tắc trong tóm tắt khớp dữ kiện của bài.";
+  return reason.startsWith("$") ? `Vì ${reason}` : reason;
+}
+
+function pitfall(lesson: GradeLesson): string {
+  const blob = `${lesson.title} ${lesson.summary}`.toLowerCase();
+  if (blob.includes("giới hạn") || blob.includes("tiệm cận")) {
+    return "Rút gọn trước khi thế số. Nếu hai phía khác nhau thì dừng.";
+  }
+  if (blob.includes("đạo hàm") || blob.includes("cực trị") || blob.includes("khảo sát")) {
+    return "Đạo hàm đúng số mũ, rồi xét dấu hai bên điểm đạo hàm bằng không.";
+  }
+  if (blob.includes("xác suất") || blob.includes("biến cố")) {
+    return "Liệt kê lại không gian mẫu trước khi cộng hai xác suất.";
+  }
+  if (blob.includes("phân số") || blob.includes("một phần")) {
+    return "Đưa về cùng một cách chia, rồi mới cộng hoặc so sánh.";
+  }
+  if (blob.includes("trừ")) {
+    return "Trừ từng hàng. Hàng không đủ thì mượn, rồi kiểm bằng phép cộng.";
+  }
+  if (blob.includes("cộng") || blob.includes("nhân") || blob.includes("chia")) {
+    return "Tính từng hàng, rồi kiểm lại bằng phép ngược.";
+  }
+  return "Giữ đủ điều kiện của bài, rồi kiểm bằng phép tính ngược.";
 }

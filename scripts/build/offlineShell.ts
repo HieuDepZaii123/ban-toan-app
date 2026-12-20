@@ -78,7 +78,7 @@ export function offlineShell(): Plugin {
         groups.set("fonts", new Set(fonts));
         const paths = [...names, ...fonts];
         const map = Object.fromEntries([...groups].map(([key, files]) => [key, [...files].map((f) => paths.indexOf(f))]));
-        const preload = `<script>
+        const preload = `
           (function(){
             const files = ${JSON.stringify(paths)}, groups = ${JSON.stringify(map)};
             const [,page,part] = location.pathname.replace(/^\\/en(?=\\/|$)/, "").split("/");
@@ -95,11 +95,15 @@ export function offlineShell(): Plugin {
               document.head.append(link);
             }
           })();
-        </script>`;
+        `;
+        // The deployment also sends script-src 'self'. Inline hashes in a meta tag cannot relax it.
+        const reader = offlineReader();
+        this.emitFile({ type: "asset", fileName: "offline-reader.js", source: reader.script });
+        this.emitFile({ type: "asset", fileName: "offline-preload.js", source: preload });
         const source = html
           .replace("<head>", '<head><meta name="offline-shell" content="1">')
-          .replace("</head>", () => preload + "</head>")
-          .replace("</body>", () => offlineReader() + "</body>");
+          .replace("</head>", '<script src="/offline-preload.js"></script></head>')
+          .replace("</body>", () => reader.html + "</body>");
         entry.source = protectScripts(html);
         this.emitFile({ type: "asset", fileName: "offline.html", source: protectScripts(source) });
       },

@@ -5,11 +5,14 @@ import { RegressionLab } from "./RegressionLab.tsx";
 import { FinanceGlossary } from "./FinanceGlossary.tsx";
 import { FinanceFormulas } from "./FinanceFormulas.tsx";
 import { useState } from "react";
-import type { ScienceId } from "./catalog.ts";
-import { scienceLessons, type ScienceLayer } from "./lessons.ts";
+import type { ScienceId, WorkedScienceId } from "./catalog.ts";
+import { scienceLessons, type ScienceDrill, type ScienceLayer } from "./lessons.ts";
+import { scienceMore } from "./more.ts";
+import { scienceWorked, type ScienceWorked } from "./worked.ts";
 import { MathText } from "../ui/MathText.tsx";
-import { t } from "../lib/text.ts";
+import { CodeTrace } from "./CodeTrace.tsx";
 import { useLang } from "../ui/useLang.ts";
+import { t } from "../lib/text.ts";
 import { FinanceLab } from "./FinanceLab.tsx";
 import { scienceFoundations } from "./scienceFoundations.ts";
 
@@ -22,9 +25,22 @@ const LAYERS = [
 export function ScienceStudy({ id }: { id: ScienceId }) {
   const lang = useLang();
   const lesson = scienceLessons[id];
+  const [showMore, setShowMore] = useState(false);
   const foundation = id === "vat-ly" || id === "hoa" || id === "sinh-hoc" || id === "kinh-te" || id === "tai-chinh" || id === "ke-toan" || id === "thong-ke" ? scienceFoundations[id][lang] : null;
   const [layer, setLayer] = useState<(typeof LAYERS)[number][0]>("basic");
-  if (id === "python") return <ProgrammingDesk lang={lang} levels={LAYERS} />;
+  const extra = (key: ScienceId): key is WorkedScienceId => Object.hasOwn(scienceMore, key);
+  const more = extra(id) ? scienceMore[id][layer] : null;
+  const worked = extra(id) ? scienceWorked[id][layer] : null;
+  if (id === "python") return <>
+    <ProgrammingDesk lang={lang} levels={LAYERS} />
+    <details onToggle={event => setShowMore(event.currentTarget.open)}>
+      <summary>{t(lang, "Bài luyện bổ sung", "Extra practice")}</summary>
+      {showMore && LAYERS.map(([key, vi, en]) => <details key={key}>
+        <summary>{t(lang, vi, en)}</summary>
+        <PythonPractice level={key} />
+      </details>)}
+    </details>
+  </>;
   return (
     <section className="sang-tao" aria-label={t(lang, "Bài luyện", "Practice")}>
       {foundation ? (
@@ -48,6 +64,12 @@ export function ScienceStudy({ id }: { id: ScienceId }) {
       {["tai-chinh", "dinh-gia", "ke-toan", "cau-truc-von"].includes(id) && <FinanceGlossary />}
       {["tai-chinh", "dinh-gia", "ke-toan", "cau-truc-von"].includes(id) && <FinanceFormulas />}
       <LayerBody key={id + layer} layer={lesson[layer]} lang={lang} />
+      {more && worked && <section key={id + layer + "-practice"} lang="vi">
+        {more.bits.map(bit => <p key={bit}><MathText text={bit} /></p>)}
+        {more.code && <CodeTrace code={more.code} lang={lang} />}
+        <WorkedBox worked={worked} />
+        {more.drills.map((drill, index) => <DrillBox key={drill.q} drill={drill} label={t(lang, "Bài luyện ", "Practice ") + (index + 1)} />)}
+      </section>}
       {id === "ke-toan" && layer === "adv" && <NotebookLab lang={lang} />}
       {id === "tai-chinh" ? <><FinanceLab /><RegressionLab /></> : null}
     </section>
@@ -110,4 +132,56 @@ function LayerBody({ layer, lang }: { layer: ScienceLayer; lang: "vi" | "en" }) 
       ))}
     </>
   );
+}
+
+function WorkedBox({ worked }: { worked: ScienceWorked }) {
+  const lang = useLang();
+  return (
+    <div className="science-drill science-worked">
+      <p><b>{lang === "en" ? "Worked example." : "Ví dụ có lời giải."}</b> <MathText text={worked.q} /></p>
+      <ol className="steps">
+        {worked.steps.map((step) => (
+          <li key={step.claim}>
+            <MathText text={step.claim} />
+            <br /><small><MathText text={step.why} /></small>
+          </li>
+        ))}
+      </ol>
+      <p><b>{lang === "en" ? "Answer:" : "Đáp số:"}</b> <MathText text={worked.answer} /></p>
+      <p><b>{lang === "en" ? "Common mistake:" : "Lỗi hay gặp:"}</b> <MathText text={worked.pitfall} /></p>
+    </div>
+  );
+}
+
+function DrillBox({ drill, label }: { drill: ScienceDrill; label: string }) {
+  const [open, setOpen] = useState(0);
+  return (
+    <div className="science-drill">
+      <p><b>{label}</b> <MathText text={drill.q} /></p>
+      <div className="read-switch">
+        <button type="button" aria-expanded={open > 0} onClick={() => setOpen(open > 0 ? 0 : 1)}>Gợi ý</button>
+        <button type="button" onClick={() => setOpen(drill.steps.length)}>Lời giải</button>
+      </div>
+      {open > 0 ? (
+        <ol className="steps">
+          {drill.steps.slice(0, open).map((step) => <li key={step}><MathText text={step} /></li>)}
+        </ol>
+      ) : null}
+      {open > 0 && open < drill.steps.length ? (
+        <button type="button" className="text-btn" onClick={() => setOpen(open + 1)}>Bước tiếp</button>
+      ) : null}
+      {open >= drill.steps.length ? <p><b>Đáp số:</b> <MathText text={drill.answer} /></p> : null}
+    </div>
+  );
+}
+
+function PythonPractice({ level }: { level: keyof typeof scienceMore.python }) {
+  const more = scienceMore.python[level];
+  const lang = useLang();
+  return <section lang="vi">
+    {more.bits.map(bit => <p key={bit}><MathText text={bit} /></p>)}
+    {more.code && <CodeTrace code={more.code} lang={lang} />}
+    <WorkedBox worked={scienceWorked.python[level]} />
+    {more.drills.map((drill, i) => <DrillBox key={drill.q} drill={drill} label={"Bài luyện " + (i + 1)} />)}
+  </section>;
 }

@@ -10,6 +10,7 @@ import { MENU_LINKS } from "../src/ui/navLinks.ts";
 import { BARE, MARK } from "./testkit.ts";
 
 const ROUTES = new Set([
+  "/du-lieu",
   "/",
   "/kien-thuc",
   "/dai-hoc",
@@ -30,6 +31,8 @@ const ROUTES = new Set([
   "/so-cong-thuc",
   "/may-tinh",
   "/nghien-cuu",
+  "/thi-nghiem",
+  "/tu-duy",
   "/khoa-hoc",
   "/gioi-thieu",
   "/gioi-thieu-ban-be",

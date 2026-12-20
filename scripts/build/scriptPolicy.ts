@@ -36,6 +36,7 @@ export function checkDocument(path: string, doc: string) {
       continue;
     }
     if (attrs) {
+      if (/^src="\/(?:boot|offline-reader|offline-preload)\.js"$/.test(attrs) && sources.includes("'self'") && !match[2]) continue;
       if (!sources.includes("'self'") || !/^type="module" (?:crossorigin )?src="\/assets\/[A-Za-z0-9_.-]+\.js"$/.test(attrs)) {
         throw new Error(`Unexpected script URL or attributes in ${path}`);
       }
