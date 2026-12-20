@@ -6,7 +6,7 @@ import { useLang } from "../ui/useLang.ts";
 import { simulations, titleFor, type SimulationId } from "./catalog.ts";
 import { experiments } from "./experiments.ts";
 import { Dot } from "./Marks.tsx";
-import { bounds, context, normalize, settings, type Frame, type Handle, type Values } from "./model.ts";
+import { bounds, context, normalize, settings, type Experiment as Spec, type Frame, type Handle, type Values } from "./model.ts";
 import { clay, teal } from "./plot.ts";
 import "./simulations.css";
 
@@ -53,11 +53,10 @@ function Readings({ frame, pinned }: { frame: Frame; pinned?: Frame }) {
   </dl>;
 }
 
-function ExperimentSession({ id }: { id: SimulationId }) {
+export function ExperimentSession({ id, title, spec }: { id: string; title: string; spec: Spec }) {
   const lang = useLang();
   const l = lang === "vi" ? 0 : 1;
   const uid = useId();
-  const spec = experiments[id];
   const key = `sim:${id}`;
   const [values, setValues] = useState(() => {
     const { initial, ranges } = settings(spec);
@@ -110,7 +109,7 @@ function ExperimentSession({ id }: { id: SimulationId }) {
   const feedback = frame.reached ? t("Đã đạt mục tiêu", "Goal met") : t("Thử thách", "Challenge");
   return <section className="sim-experiment" aria-labelledby={uid} data-experiment={id}>
     <header className="sim-heading">
-      <h2 id={uid}>{titleFor(id, lang)}</h2>
+      <h2 id={uid}>{title}</h2>
       <p>{spec.question[l]}</p>
     </header>
     <div className="sim-grid">
@@ -188,7 +187,7 @@ function ExperimentSession({ id }: { id: SimulationId }) {
 }
 
 export function Experiment({ id }: { id: SimulationId }) {
-  return <div className="sim-shell"><ExperimentSession key={id} id={id}/></div>;
+  return <div className="sim-shell"><ExperimentSession key={id} id={id} spec={experiments[id]} title={titleFor(id, useLang())}/></div>;
 }
 
 export function SimulationShelf({ id, onSelect, back }: {
