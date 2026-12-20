@@ -266,7 +266,7 @@
 "Hai màu có cùng số viên thì không màu nào dễ hơn.": "If two colors have the same number of marbles, neither is easier to draw.",
 "Túi có $1$ bi đỏ và $8$ bi xanh. Hiệu số bi xanh trừ bi đỏ bằng bao nhiêu?": "The bag contains $1$ red marbles and $8$ green marbles. What is the difference between the number of green marbles and red marbles?",
 "Hiệu bằng $7$, nên bi xanh dễ được rút hơn.": "The difference is $7$, so green marbles are easier to draw.",
-"Hiệu dương cho biết màu đứng trước trong phép trừ ít hơn màu đứng sau.": "A positive sign indicates that the digit preceding the minus is smaller than the digit following it.",
+"Hiệu dương cho biết số bi của màu đứng trước dấu trừ nhiều hơn số bi của màu đứng sau.": "A positive difference means there are more marbles of the first colour than of the second.",
 "Tính tiền trả lại": "Checking change",
 "Khi mua nhiều món cùng giá, tính tiền cả nhóm trước rồi tìm tiền thừa.": "For items at the same price, find the total cost before working out the change.",
 "Số liệu giả định.": "Illustrative figures.",

@@ -1,7 +1,7 @@
 /** Short titles for the notebook. The proofs stay in the research chunk. */
 export const studyBriefs = [
   { id: "pa-r-variance", topic: "distributions", title: "Phương sai Bernoulli", titleEn: "Bernoulli variance" },
-  { id: "pa-r-at-least-one", topic: "probability-advanced", title: "Ít nhất một lần thành công", titleEn: "At least one success" },
+  { id: "pa-r-at-least-one", topic: "distributions", title: "Ít nhất một lần thành công", titleEn: "At least one success" },
   { id: "quad-r-locus", topic: "quadratic", title: "Quỹ tích đỉnh", titleEn: "Vertex locus" },
   { id: "quad-r-slopes", topic: "quadratic", title: "Tổng hệ số góc tiếp tuyến", titleEn: "Sum of tangent slopes" },
   { id: "ineq-r-amgm", topic: "ineq", title: "Dấu bằng AM–GM", titleEn: "AM–GM equality" },
@@ -36,7 +36,7 @@ export const studyBriefs = [
   { id: "la-r-eigen", topic: "linear-algebra", title: "Vết và tổng giá trị riêng", titleEn: "Trace and eigenvalue sum" },
   { id: "ca-r-geom", topic: "calculus-advanced", title: "Tổng chuỗi hình học", titleEn: "Geometric series sum" },
   { id: "ca-r-partial", topic: "calculus-advanced", title: "Đạo hàm riêng của hàm bậc hai", titleEn: "Partial derivative of a quadratic" },
-  { id: "pa-r-bernoulli", topic: "distributions", title: "Kỳ vọng Bernoulli", titleEn: "Bernoulli expectation" },
+  { id: "pa-r-bernoulli", topic: "probability-advanced", title: "Kỳ vọng Bernoulli", titleEn: "Bernoulli expectation" },
   { id: "pa-r-binomial", topic: "probability-advanced", title: "Phương sai nhị thức", titleEn: "Binomial variance" },
 ] as const;
 

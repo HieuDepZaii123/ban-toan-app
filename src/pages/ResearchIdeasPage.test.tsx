@@ -36,7 +36,14 @@ test("chapter links and grade changes show only matching projects", async () => 
   fireEvent.change(container.querySelector("#project-topic")!, {target:{value:"probability"}});
   expect(visible()).toHaveLength(2);
   fireEvent.change(container.querySelector("#project-grade")!, {target:{value:"university"}});
-  expect(visible()).toHaveLength(topics.filter(card => card.grade === "university").length);
+  const universityProjects = projects.filter(project => {
+    const topic = studyBriefs.find(s => s.id === project.study)?.topic;
+    return topics.some(card => card.grade === "university" && card.id === topic);
+  });
+  expect(visible()).toHaveLength(universityProjects.length);
+  for (const project of universityProjects) {
+    expect(Array.from(visible()).some(article => article.textContent?.includes(project.vi.title))).toBe(true);
+  }
 });
 
 for (const lang of ["vi", "en"] as const) {

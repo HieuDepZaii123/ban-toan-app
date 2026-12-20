@@ -59,6 +59,15 @@ Tiến độ, ghi chú, tham số, hạt giống câu hỏi và bài nghiên c�
 
 ## Chạy
 
+Trong Windows PowerShell, dùng `npm.cmd` và `npx.cmd` nếu máy chặn tệp `.ps1`. Để dùng nguyên các lệnh npm và npx bên dưới, đặt bí danh chỉ trong cửa sổ hiện tại.
+
+```powershell
+Set-Alias -Name npm -Value npm.cmd -Scope Local
+Set-Alias -Name npx -Value npx.cmd -Scope Local
+npm -v
+npx -v
+```
+
 ```bash
 npm install
 npm run dev

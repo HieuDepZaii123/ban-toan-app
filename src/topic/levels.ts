@@ -102,6 +102,12 @@ export const advanced: Record<string, { lines: string[]; drill: string; answer: 
     answer: "$12$",
     steps: ["$\\partial f/\\partial x=2xy$.", "Thay $(2,3)$: $2\\cdot2\\cdot3=12$."],
   },
+  distributions: {
+    lines: ["Biến nhị thức đếm số lần thành công trong n phép thử độc lập có cùng xác suất p.", "Kỳ vọng bằng $np$ và phương sai bằng $np(1-p)$."],
+    drill: "Tung đồng xu cân đối 12 lần độc lập. Số mặt ngửa có phương sai bằng bao nhiêu?",
+    answer: "$3$",
+    steps: ["Mỗi lần tung có xác suất ngửa $p=1/2$.", "Số lần ngửa có phân phối nhị thức với $n=12$.", "Phương sai bằng $12(1/2)(1/2)=3$."],
+  },
   "probability-advanced": {
     lines: ["$E[X]=\\sum xP(X=x)$, $\\operatorname{Var}(X)=E[X^2]-(E[X])^2$.", "CLT: trung bình mẫu lớn xấp xỉ chuẩn khi phương sai hữu hạn."],
     drill: "Cho $P(X=0)=0{,}5$, $P(X=2)=0{,}5$. Tính $E[X]$.",

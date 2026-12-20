@@ -436,6 +436,29 @@ export const projects: { study: string; vi: Copy; en: Copy }[] = [
     }
   },
   {
+    study: "pa-r-variance",
+    vi: {
+      title: "Hai đồng xu có cùng phương sai",
+      question: "Hai đồng xu có xác suất ra mặt ngửa khác nhau thì khi nào hai biến chỉ báo mặt ngửa có cùng phương sai?",
+      steps: [
+        "Gọi hai xác suất là p và q trong đoạn [0,1], với p khác q.",
+        "Tính phương sai của mỗi biến nhận giá trị 1 khi ngửa và 0 khi sấp.",
+        "Phân tích hiệu hai phương sai thành nhân tử và kiểm tra hai đầu mút."
+      ],
+      output: "Điều kiện cần và đủ kèm một cặp xác suất minh họa."
+    },
+    en: {
+      title: "Two coins with equal variance",
+      question: "When do two coins with different probabilities of heads have equal variances for their heads indicators?",
+      steps: [
+        "Let p and q be distinct probabilities in [0,1].",
+        "Find the variance of each indicator, scoring heads as 1 and tails as 0.",
+        "Factor the difference of the variances and check the endpoints."
+      ],
+      output: "A necessary and sufficient condition and one example pair."
+    }
+  },
+  {
     study: "pa-r-binomial",
     vi: {
       title: "Độ biến động số lần thành công",

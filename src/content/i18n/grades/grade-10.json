@@ -43,9 +43,7 @@
 "Hai thứ tự AB và BA có xác suất bằng nhau nên cần nhân đôi. Ta tính được 100 × 2 × (8/10) × (2/10) = 32.": "Both orders AB and BA are equally likely, giving a factor of two. We get 100 × 2 × (8/10) × (2/10) = 32.",
 "Đếm số mẫu B bằng cách lấy 10 trừ số mẫu A. Hai thứ tự AB và BA có xác suất bằng nhau nên cần nhân đôi.": "Subtract the A count from 10 to count B. Both orders AB and BA are equally likely, giving a factor of two.",
 "Khi so sánh phép chia, cần tính trọng số theo kích thước lá.": "Weight child impurities by leaf size when comparing splits.",
-"Sau khi đã chọn trưởng nhóm, những bạn nào còn có thể làm phó nhóm?": "Once the leader is chosen, who can still be the deputy?",
-"Với mỗi cách chọn trưởng nhóm, có bao nhiêu cách hoàn tất cặp trưởng và phó?": "For each choice of leader, how many ways can you complete the pair?",
-"Mệnh đề là câu khẳng định hoặc đúng hoặc sai, không thể vừa đúng vừa sai. Phủ định của một mệnh đề đúng là mệnh đề sai, và ngược lại.": "A proposition is an affirmative statement that is either true or false; it cannot be both.",
+"Mệnh đề là câu khẳng định hoặc đúng hoặc sai, không thể vừa đúng vừa sai. Phủ định của một mệnh đề đúng là mệnh đề sai, và ngược lại.": "A proposition is a statement that is either true or false, never both. Negating a true proposition makes it false, and negating a false one makes it true.",
 "Xét mệnh đề $P$: \"$6$ là số chẵn\". Nêu tính đúng sai của $P$ và của phủ định $P$.": "Consider the proposition $P$: \"$6$ is an even number\". Determine the truth value of $P$ and its negation $P$.",
 "Mệnh đề $P$ đúng vì $6$ chia cho $2$ dư $0$.": "Proposition $P$ is true because $6$ divided by $2$ leaves a remainder of $0$.",
 "Số chẵn là số nguyên chia hết cho $2$. Phép chia này cho số dư bằng không.": "An even number is an integer divisible by $2$. This division yields a remainder of zero.",
@@ -194,7 +192,7 @@
 "Trong một tam giác, $\\frac{a}{\\sin A}=\\frac{b}{\\sin B}=\\frac{c}{\\sin C}=2R$. Mỗi cạnh đứng với sin của góc đối diện cạnh đó.": "In a triangle, $\\frac{a}{\\sin A}=\\frac{b}{\\sin B}=\\frac{c}{\\sin C}=2R$. Each side stands opposite the sine of the angle facing that side.",
 "Cạnh đối diện góc $30^\\circ$ bằng $6$. Đường kính đường tròn ngoại tiếp bằng bao nhiêu?": "The side opposite angle $30^\\circ$ is equal to $6$. What is the diameter of the circumcircle?",
 "Định lí sin cho $\\frac{6}{\\sin 30^\\circ}=2R$.": "The sine theorem applies to $\\frac{6}{\\sin 30^\\circ}=2R$.",
-"Cạnh và góc đối diện lập thành một tỉ số bằng đường kính đường tròn ngoại tiếp.": "The side and the opposite angle form a ratio equal to the diameter of the circumcircle.",
+"Trong một tam giác, độ dài một cạnh chia cho sin của góc đối diện bằng đường kính đường tròn ngoại tiếp.": "In a triangle, dividing the length of a side by the sine of the opposite angle gives the diameter of the circumcircle.",
 "Vì $\\sin 30^\\circ=\\frac{1}{2}$, ta có $2R=12$.": "Since $\\sin 30^\\circ=\\frac{1}{2}$, we have $2R=12$.",
 "Chia cho $\\frac{1}{2}$ là nhân với $2$. Đường kính chính là $2R$.": "Dividing by $\\frac{1}{2}$ is equivalent to multiplying by $2$. The diameter is exactly $2R$.",
 "Đường kính bằng $12$.": "The diameter equals $12$.",
@@ -412,7 +410,7 @@
 "Sai số tuyệt đối là trị tuyệt đối của hiệu giữa số gần đúng và số đúng.": "The absolute error is the absolute value of the difference between the approximate number and the exact number.",
 "Số đúng $20$, số gần đúng $19$. Sai số tuyệt đối bằng bao nhiêu?": "The exact number $20$, the approximate number $19$. What is the absolute error?",
 "Sai số tuyệt đối bằng $1$.": "The absolute error equals $1$.",
-"Trị tuyệt đối của hiệu không phụ thuộc thứ tự trừ khi đã đặt trong dấu trị tuyệt đối.": "The absolute value of a difference does not depend on the order of subtraction unless it is enclosed in absolute value signs.",
+"Đổi chỗ hai số trong phép trừ không làm thay đổi giá trị tuyệt đối của hiệu.": "Reversing the order of subtraction does not change the absolute value of the difference.",
 "Sai số tuyệt đối bằng $1$ và số đúng bằng $20$. Sai số tương đối bằng bao nhiêu?": "Absolute error equals $1$, and exact number equals $20$. Relative error equals how much?",
 "Sai số tương đối bằng $\\frac{1}{20}$.": "Relative error equals $\\frac{1}{20}$.",
 "Sai số tương đối là sai số tuyệt đối chia cho trị tuyệt đối của số đúng.": "Relative error is absolute error divided by the absolute value of the exact number.",
@@ -480,5 +478,7 @@
 "Sáu mặt đồng khả năng và đúng một mặt thuận lợi.": "Six faces are equally likely, and exactly one face is favorable.",
 "Xác suất không ra mặt $6$ bằng bao nhiêu?": "What is the probability of not rolling a $6$?",
 "Xác suất bằng $\\frac{5}{6}$.": "The probability is $\\frac{5}{6}$.",
-"Biến cố đối lấy phần còn lại của không gian mẫu.": "The complementary event takes the remaining part of the sample space."
+"Biến cố đối lấy phần còn lại của không gian mẫu.": "The complementary event takes the remaining part of the sample space.",
+"Sau khi đã chọn trưởng nhóm, những bạn nào còn có thể làm phó nhóm?": "Once the leader is chosen, who can still be the deputy?",
+"Với mỗi cách chọn trưởng nhóm, có bao nhiêu cách hoàn tất cặp trưởng và phó?": "For each choice of leader, how many ways can you complete the pair?"
 }

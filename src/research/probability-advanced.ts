@@ -40,7 +40,7 @@ export const probabilityAdvancedStudies: Study[] = [
     follow: "Khi nào phương sai bằng 0?", followEn: "When is the variance zero?",
   },
   {
-    id: "pa-r-at-least-one", topic: "probability-advanced",
+    id: "pa-r-at-least-one", topic: "distributions",
     title: "Ít nhất một lần thành công", titleEn: "At least one success",
     question: "Trong ba phép thử độc lập cùng xác suất thành công p, xác suất thành công ít nhất một lần là bao nhiêu?",
     questionEn: "In three independent trials with success probability p, what is the probability of at least one success?",
@@ -67,7 +67,7 @@ export const probabilityAdvancedStudies: Study[] = [
   },
   {
     id: "pa-r-bernoulli",
-    topic: "distributions",
+    topic: "probability-advanced",
     title: "Kỳ vọng Bernoulli",
     titleEn: "Bernoulli expectation",
     question: R`Cho $X\sim \operatorname{Bernoulli}(p)$, tức $P(X=1)=p$, $P(X=0)=1-p$. Kỳ vọng $E[X]$ là gì?`,

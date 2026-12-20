@@ -46,7 +46,7 @@ const tasks: Record<string, [string, string, string, string]> = {
   "7/ti-le": ["Sáu máy giống nhau làm xong việc trong 10 giờ. Nếu năng suất đều, 4 máy cần mấy giờ?", "6*10/4", "15", "Khối lượng việc cần 60 giờ máy."],
   "7/dai-so": ["Cước tính bằng nghìn đồng là 12x + 5 với x là số km. Đi 7 km hết mấy nghìn?", "12*7+5", "89", "Thay x bằng 7."],
   "7/tam-giac": ["Mái nhà tạo tam giác cân có góc đỉnh 104 độ. Mỗi góc đáy mấy độ?", "(180-104)/2", "38", "Hai góc đáy bằng nhau."],
-  "7/thong-ke": ["Số vé bán năm ngày là 8, 12, 9, 12, 10. Mốt bằng bao nhiêu?", "12", "12", "Chỉ 12 xuất hiện hai lần."],
+  "7/thong-ke": ["Số vé bán năm ngày là 8, 12, 9, 12, 10. Mốt bằng bao nhiêu?", "Tuple(8,12,9,12,10)[1]", "12", "Chỉ 12 xuất hiện hai lần."],
   "7/khoi-7": ["Lều lăng trụ đứng có đáy tam giác diện tích 6 m², chiều dài 4 m. Thể tích mấy m³?", "6*4", "24", "Nhân diện tích đáy với chiều dài lều."],
   "7/kinh-te-7": ["Giá vốn 80 nghìn, bán 100 nghìn. Lãi bao nhiêu phần trăm so với vốn?", "20*100/80", "25", "Chia lãi 20 nghìn cho vốn 80 nghìn rồi nhân 100."],
   "8/dang-thuc": ["Khung vuông cạnh ngoài 52 cm, lỗ vuông cạnh 48 cm. Diện tích khung mấy cm²?", "(52-48)*(52+48)", "400", "Dùng hiệu hai bình phương."],
@@ -72,7 +72,7 @@ const tasks: Record<string, [string, string, string, string]> = {
   "10/toa-do": ["Trạm ở (2,3), đường có phương trình 3x+4y−3=0. Khoảng cách ngắn nhất bằng bao nhiêu?", "abs(3*2+4*3-3)/5", "3", "Chia trị tuyệt đối khi thay tọa độ vào vế trái cho độ dài pháp tuyến."],
   "10/to-hop": ["Chọn 3 đại diện từ 5 nữ và 4 nam. Có mấy cách chọn đúng 2 nữ?", "binomial(5,2)*4", "40", "Chọn hai nữ không xét thứ tự rồi chọn một nam."],
   "10/hinh-khoi-10": ["Hộp chữ nhật kích thước 3, 4, 12 cm có đường chéo không gian dài mấy cm?", "sqrt(9+16+144)", "13", "Áp dụng Pythagore hai lần."],
-  "10/thong-ke": ["Thời gian chờ là 2, 3, 4, 7, 20 phút. Trung vị mấy phút?", "4", "4", "Giá trị thứ ba của dãy đã sắp xếp ít bị ảnh hưởng bởi lần chờ dài."],
+  "10/thong-ke": ["Thời gian chờ là 2, 3, 4, 7, 20 phút. Trung vị mấy phút?", "Tuple(2,3,4,7,20)[2]", "4", "Giá trị thứ ba của dãy đã sắp xếp ít bị ảnh hưởng bởi lần chờ dài."],
   "10/xs": ["Gieo hai xúc xắc công bằng độc lập. Có mấy kết quả có thứ tự cho tổng 8?", "6-2+1", "5", "Mặt đầu từ 2 đến 6, mặt sau được xác định duy nhất."],
   "11/luong-giac": ["Độ cao cabin là 12 + 10 sin(πt/6) mét. Sau lúc t=0, lần đầu đạt đỉnh ở giây thứ mấy?", "(pi/2)/(pi/6)", "3", "Sin lần đầu bằng 1 khi pha bằng π/2."],
   "11/day-so": ["Khán đài có 15 hàng, hàng đầu 20 ghế, mỗi hàng sau thêm 2 ghế. Tổng số ghế?", "15*(20+48)/2", "510", "Hàng cuối có 48 ghế, dùng tổng cấp số cộng."],
@@ -94,5 +94,7 @@ export function chapterPractice(grade: number, chapter: string): GradeDrill[] {
   const row = tasks[grade + "/" + chapter];
   if (!row) return [];
   const [prompt, expr, answer, why] = row;
-  return [{ prompt: "Vận dụng: " + prompt, answer, why, checks: [{expr, expect: answer}], stars: 2 }];
+  return [{ prompt: "Vận dụng: " + prompt, answer: "Đáp số là " + answer + ".", why: why.length < 24 ? "Cách tính như sau. " + why : why, checks: grade === 7 && chapter === "thong-ke"
+    ? [8, 12, 9, 10].map(v => ({ expr: "Tuple(8,12,9,12,10).count(" + v + ")", expect: String(v === Number(answer) ? 2 : 1) }))
+    : [{expr, expect: answer}], stars: 2 }];
 }

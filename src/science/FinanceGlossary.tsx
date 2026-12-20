@@ -131,7 +131,7 @@ export function FinanceGlossary() {
           placeholder={vi ? "Ví dụ: lai kep, tax shield, WACC" : "Try compound interest, tax shield, WACC"}
           style={{display:"block", width:"100%", boxSizing:"border-box", padding:"0.65rem", font:"inherit"}} />
       </label>
-      <p aria-live="polite">{count ? count + (vi ? " thuật ngữ" : " terms") :
+      <p aria-live="polite">{count ? count + (vi ? " thuật ngữ" : count === 1 ? " term" : " terms") :
         (vi ? "Không tìm thấy. Thử nhập tên ngắn hơn." : "No matches. Try a shorter name.")}</p>
       {matches.map(({title, items}) => items.length > 0 && (
         <div key={title[0]}>

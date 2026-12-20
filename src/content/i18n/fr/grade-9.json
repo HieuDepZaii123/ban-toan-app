@@ -419,5 +419,7 @@
  "Gọi x là số vé đặc biệt và y là số vé thường. Ta có $x+y=10$ và $20x+10y=160$.": "Appelons x le nombre de billets spéciaux et y le nombre de billets ordinaires. On obtient $x+y=10$ et $20x+10y=160$.",
  "Trừ tiền giả định nếu toàn vé thường rồi chia cho chênh lệch giá vé. Ta tính được $(90-6\\times 10)\\div (20-10)=3$.": "Calcule ce que la vente aurait rapporté si tous les billets avaient été au tarif ordinaire. Soustrais cette somme de la recette réelle, puis divise par la différence entre les deux tarifs. Tu obtiens $(90-6\\times 10)\\div (20-10)=3$.",
  "Trừ tiền giả định nếu toàn vé thường rồi chia cho chênh lệch giá vé. Ta tính được $(225-12\\times 15)\\div (30-15)=3$.": "Calcule ce que la vente aurait rapporté si tous les billets avaient été au tarif ordinaire. Soustrais cette somme de la recette réelle, puis divise par la différence entre les deux tarifs. Tu obtiens $(225-12\\times 15)\\div (30-15)=3$.",
- "Trừ tiền giả định nếu toàn vé thường rồi chia cho chênh lệch giá vé. Ta tính được $(560-25\\times 20)\\div (35-20)=4$.": "Calcule ce que la vente aurait rapporté si tous les billets avaient été au tarif ordinaire. Soustrais cette somme de la recette réelle, puis divise par la différence entre les deux tarifs. Tu obtiens $(560-25\\times 20)\\div (35-20)=4$."
+ "Trừ tiền giả định nếu toàn vé thường rồi chia cho chênh lệch giá vé. Ta tính được $(560-25\\times 20)\\div (35-20)=4$.": "Calcule ce que la vente aurait rapporté si tous les billets avaient été au tarif ordinaire. Soustrais cette somme de la recette réelle, puis divise par la différence entre les deux tarifs. Tu obtiens $(560-25\\times 20)\\div (35-20)=4$.",
+ "Giá trị lớn nhất.": "Un maximum.",
+ "Giá trị nhỏ nhất.": "Un minimum."
 }
