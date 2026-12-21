@@ -1,3 +1,5 @@
+import { ConceptPractice } from "../ui/ConceptPractice.tsx";
+import formulas from "../content/applications/formulas.ts";
 import { useState } from "react";
 import { MathText } from "../ui/MathText.tsx";
 import { useLang } from "../ui/useLang.ts";
@@ -50,6 +52,7 @@ export function FinanceFormulas() {
                 <p style={{ margin: "0.25rem 0" }}><strong>{vi ? "Cách đọc cho đúng" : "How to read it"}.</strong> {item.read[vi ? 0 : 1]}</p>
                 <p style={{ margin: "0.25rem 0" }}><strong>{vi ? "Ví dụ" : "Example"}.</strong> {item.example[vi ? 0 : 1]}</p>
               </div>
+              <ConceptPractice name={item.name[vi ? 0 : 1]} exercise={formulas[item.name[0]]} />
             </article>
           ))}
         </section>

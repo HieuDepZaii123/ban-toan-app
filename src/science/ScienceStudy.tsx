@@ -1,3 +1,5 @@
+import { ConceptPractice } from "../ui/ConceptPractice.tsx";
+import foundations from "../content/applications/foundations.ts";
 import { uiText } from "../ui/interfaceLanguage.ts";
 import { Everyday } from "../content/i18n/Everyday.tsx";
 import { useReading } from "../content/i18n/useReading.ts";
@@ -28,7 +30,8 @@ const LAYERS = [
 export function ScienceStudy({ id }: { id: ScienceId }) {
   const lang = useLang();
   const lesson = scienceLessons[id];
-  const foundation = id === "vat-ly" || id === "hoa" || id === "sinh-hoc" || id === "kinh-te" || id === "tai-chinh" || id === "ke-toan" || id === "thong-ke" ? scienceFoundations[id][lang] : null;
+  const editions = id === "vat-ly" || id === "hoa" || id === "sinh-hoc" || id === "kinh-te" || id === "tai-chinh" || id === "ke-toan" || id === "thong-ke" ? scienceFoundations[id] : null;
+  const foundation = editions?.[lang];
   const [layer, setLayer] = useState<(typeof LAYERS)[number][0]>("basic");
   const reading = useReading("science");
   const intro = <Everyday id={id} reading={reading} />;
@@ -36,13 +39,16 @@ export function ScienceStudy({ id }: { id: ScienceId }) {
   return (
     <section className="sang-tao" aria-label={uiText(reading.language, "Bài luyện", "Practice")}>
       {intro}
-      {foundation ? (
+      {editions && foundation ? (
         <section className="policy" aria-labelledby={`science-foundations-${id}`}>
           <h2 id={`science-foundations-${id}`}>{reading.translate(foundation.title)}</h2>
           <p>{reading.translate(foundation.introduction)}</p>
           <ul>
-            {foundation.concepts.map((concept) => (
-              <li key={concept.title}><strong>{reading.translate(concept.title)}:</strong> {reading.translate(concept.description)}</li>
+            {foundation.concepts.map((concept, index) => (
+              <li key={concept.title}>
+                <strong>{reading.translate(concept.title)}:</strong> {reading.translate(concept.description)}
+                <ConceptPractice name={reading.translate(concept.title)} exercise={foundations[id]?.[editions.vi.concepts[index]!.title]} />
+              </li>
             ))}
           </ul>
         </section>

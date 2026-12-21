@@ -34,6 +34,7 @@ const knowledgeLoaders: Record<string, () => Promise<{ default: EnDict }>> = {
   triangle: () => import("./knowledge/triangle.json"),
   combo: () => import("./knowledge/combo.json"),
   probability: () => import("./knowledge/probability.json"),
+  distributions: () => import("./knowledge/distributions.json"),
   "thong-ke": () => import("./knowledge/thong-ke.json"),
   "linear-algebra": () => import("./knowledge-university/linear-algebra.json"),
   "calculus-advanced": () => import("./knowledge-university/calculus-advanced.json"),

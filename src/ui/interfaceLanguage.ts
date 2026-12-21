@@ -43,6 +43,7 @@ const labels: Record<string, [string, string]> = {
   "Skip to content": ["Aller au contenu", "本文へ"], "Science · Bàn Toán": ["Sciences · Bàn Toán", "科学 · Bàn Toán"],
   "← Science areas": ["← Domaines scientifiques", "← 科学の分野"], "Back to Science": ["Retour aux sciences", "科学に戻る"],
   "This area is not on the desk.": ["Ce domaine est introuvable.", "この分野は見つかりません。"],
+  "Apply it": ["Mise en pratique", "応用問題"], "Choose an answer.": ["Choisis une réponse.", "答えを選んでください。"],
   "Try the algorithm": ["Essayer l’algorithme", "アルゴリズムを試す"], Reset: ["Réinitialiser", "リセット"],
   "Back to example": ["Revenir à l’exemple", "例に戻る"], "Try it": ["Essayer", "試してみよう"],
   Simulation: ["Simulation", "シミュレーション"], Step: ["Étape", "手順"], First: ["Début", "最初"], Last: ["Fin", "最後"],

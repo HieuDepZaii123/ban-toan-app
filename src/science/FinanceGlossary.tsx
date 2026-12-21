@@ -1,3 +1,5 @@
+import { ConceptPractice } from "../ui/ConceptPractice.tsx";
+import glossary from "../content/applications/glossary.ts";
 import { useState } from "react";
 import { useLang } from "../ui/useLang.ts";
 
@@ -141,7 +143,9 @@ export function FinanceGlossary() {
             {items.map(([vn, en, meaning, translation]) => (
               <div key={vn} style={{marginBottom:"1rem"}}>
                 <dt><strong>{vi ? vn : en}</strong> · {vi ? en : vn}</dt>
-                <dd style={{margin:"0.25rem 0"}}>{vi ? meaning : translation}</dd>
+                <dd style={{margin:"0.25rem 0"}}>{vi ? meaning : translation}
+                  <ConceptPractice name={vi ? vn : en} exercise={glossary[vn]} />
+                </dd>
               </div>
             ))}
           </dl>
