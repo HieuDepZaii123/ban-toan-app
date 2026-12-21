@@ -37,6 +37,9 @@ test("case deep link opens the case; checkpoints, hints, solutions and sections 
 
   const opened = screen.getByRole("button", { name: "One payment, several expense periods" });
   expect(opened).toHaveAttribute("aria-expanded", "true");
+  expect(opened.querySelector(".fieldwork-caret")).toHaveTextContent("▾");
+  expect(container.querySelector(".fieldwork-code summary")).toHaveTextContent("tra-truoc.py · printed output: 6 18");
+  expect(container.textContent).not.toContain("Â");
   expect(screen.getByText("Key idea")).toBeVisible();
   expect(screen.getByText("Rule")).toBeVisible();
   expect(screen.getByText("Worked example")).toBeVisible();
@@ -71,7 +74,11 @@ test("case deep link opens the case; checkpoints, hints, solutions and sections 
   fireEvent.click(screen.getByRole("button", { name: "Reconcile receivables" }));
   expect(location.pathname + location.search).toBe("/en/khoa-hoc/ke-toan?case=doi-chieu-no");
   expect(screen.getByRole("button", { name: "Reconcile receivables" })).toHaveAttribute("aria-expanded", "true");
+  expect(screen.getByRole("button", { name: "Reconcile receivables" }).querySelector(".fieldwork-caret"))
+    .toHaveTextContent("▾");
   expect(screen.getByRole("button", { name: "One payment, several expense periods" })).toHaveAttribute("aria-expanded", "false");
+  expect(screen.getByRole("button", { name: "One payment, several expense periods" }).querySelector(".fieldwork-caret"))
+    .toHaveTextContent("▸");
   expect(screen.getByText(/A credit invoice increases receivables/)).toBeVisible();
 
   fireEvent.click(projectButton);

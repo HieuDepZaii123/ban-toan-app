@@ -5,7 +5,9 @@ import {join, resolve} from "node:path";
 import {timingSafeEqual} from "node:crypto";
 import type {Plugin} from "vite";
 import {boardSource} from "../src/workshop/boardCertificate.ts";
-import {BoardError, type BoardRequest, type BoardResult} from "../src/workshop/boardRequest.ts";
+import {BoardError, prepareBoard, type BoardRequest, type BoardResult} from "../src/workshop/boardRequest.ts";
+import {proofKey} from "./boardProofKey.ts";
+import {checkedProofs} from "./boardProofs.generated.ts";
 export {boardSource};
 export type {BoardRequest, BoardResult};
 
@@ -117,14 +119,35 @@ export function leanHandler(options: LeanHandlerOptions = {}) {
   };
 }
 
+// Accept a goal without a live Lean worker only when its exact generated
+// certificate was already verified by scripts/check-board-catalog.ts.
+function catalogMatch(data: BoardRequest, scope: BoardResult["scope"], source: string): BoardResult | null {
+  if (scope !== "construction") return null;
+  const {kind, links} = prepareBoard(data);
+  if (links.length !== 1) return null;
+  return checkedProofs.has(proofKey(links[0]!.shape, kind, source))
+    ? {scope, verified: true} : null;
+}
+
 // Fixed server-side address only. The browser cannot choose the upstream,
 // provide code, control authentication, or force network redirects.
 export function hostedVerifier(url?: string, token?: string) {
   return async (data: BoardRequest): Promise<BoardResult> => {
-    const {scope} = boardSource(data);
+    const {scope, source} = boardSource(data);
+    const fromCatalog = () => catalogMatch(data, scope, source);
     if (!url) {
-      if (process.env.VERCEL && !process.env.LEAN_BIN_DIR) throw new LeanUnavailable();
-      return verifyBoard(data);
+      if (process.env.VERCEL && !process.env.LEAN_BIN_DIR) {
+        const known = fromCatalog();
+        if (known) return known;
+        throw new LeanUnavailable();
+      }
+      try {
+        return await verifyBoard(data);
+      } catch (error) {
+        const known = fromCatalog();
+        if (known) return known;
+        throw error;
+      }
     }
     try {
       const target = new URL(url);
@@ -140,7 +163,11 @@ export function hostedVerifier(url?: string, token?: string) {
       const result = await response.json() as Partial<BoardResult>;
       if (result?.scope !== scope || typeof result.verified !== "boolean") throw new LeanUnavailable();
       return {scope,verified:result.verified};
-    } catch {throw new LeanUnavailable()}
+    } catch {
+      const known = fromCatalog();
+      if (known) return known;
+      throw new LeanUnavailable();
+    }
   };
 }
 

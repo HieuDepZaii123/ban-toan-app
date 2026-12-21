@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {createServer} from "vite";
-import {boardLean,boardSource} from "../server/boardLean.ts";
+import {boardLean,boardSource,hostedVerifier,LeanUnavailable} from "../server/boardLean.ts";
 import {derive} from "../src/workshop/linkedFigures.ts";
 const a={x:1,y:2},b={x:7,y:4};
 const pts:Record<string,{x:number;y:number}>={A:a,B:b,...derive("square",[a,b])!};
@@ -35,3 +35,23 @@ try{
     assert.deepEqual(actual,{scope,verified});
   }
 }finally{await vite.close()}
+
+// A serverless build has no Lean worker. It may confirm only goals already
+// recorded in the generated catalog from an earlier Lean verification.
+const savedVercel = process.env.VERCEL;
+const savedBin = process.env.LEAN_BIN_DIR;
+process.env.VERCEL = "1";
+delete process.env.LEAN_BIN_DIR;
+try {
+  const verify = hostedVerifier();
+  assert.deepEqual(await verify(sample), {scope:"construction",verified:true},
+    "catalog accepts a proof already checked with Lean");
+  await assert.rejects(() => verify({kind:"equal",path:path("ABAC"),links}),
+    LeanUnavailable, "catalog rejects a goal that was never checked");
+  await assert.rejects(() => verify({kind:"perpendicular",path:path("ABCD"),links:[],inputs:path("AB")}),
+    LeanUnavailable, "catalog does not replace a new coordinate snapshot");
+} finally {
+  if (savedVercel === undefined) delete process.env.VERCEL; else process.env.VERCEL = savedVercel;
+  if (savedBin === undefined) delete process.env.LEAN_BIN_DIR; else process.env.LEAN_BIN_DIR = savedBin;
+}
+console.log("board catalog fallback ok");

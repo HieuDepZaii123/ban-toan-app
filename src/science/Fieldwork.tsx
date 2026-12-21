@@ -162,7 +162,7 @@ function CaseView({
           aria-controls={bodyId}
           onClick={onToggle}
         >
-          <span className="fieldwork-caret" aria-hidden="true">{open ? "â–¾" : "â–¸"}</span>
+          <span className="fieldwork-caret" aria-hidden="true">{open ? "▾" : "▸"}</span>
           <MathText text={pick(entry.title, lang)} />
         </button>
       </h4>
@@ -179,7 +179,7 @@ function CaseView({
           <CheckpointBox item={item.practice} label={t(ui, "Tự kiểm tra", "Checkpoint")} lang={lang} />
           {item.code && (
             <details className="fieldwork-code">
-              <summary>{item.code.filename} Â· {t(ui, "kết quả in ra", "printed output")}: <code>{item.code.expected}</code></summary>
+              <summary>{item.code.filename} · {t(ui, "kết quả in ra", "printed output")}: <code>{item.code.expected}</code></summary>
               <pre className="code-block">{item.code.body}</pre>
             </details>
           )}
