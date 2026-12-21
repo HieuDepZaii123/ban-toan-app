@@ -151,8 +151,7 @@
  {
   "ids": [
    "lech-chuan",
-   "phuong-sai",
-   "trung-vi-phat-so"
+   "phuong-sai"
   ],
   "fr": [
    "Deux équipes ont la même moyenne. Les scores sont-ils aussi proches les uns des autres ? Pour chaque score, regarde de combien il s’écarte de la moyenne. Multiplie cet écart par lui-même. La moyenne de ces produits est la variance. Sa racine carrée, c’est l’écart-type. Il se mesure en points, comme les scores."
@@ -1375,13 +1374,158 @@
  },
  {
   "ids": [
-   "buoc-dao-ham"
+   "on-cong-ba-chu",
+   "cong-tru-100000"
   ],
   "fr": [
-   "Sur une droite graduée, 2 et −2 sont à la même distance de zéro, de chaque côté. Ce sont des nombres opposés. Remplace 2 par (−2) dans le calcul 2 × 2. Tu obtiens (−2) × (−2). Les deux calculs donnent 4."
+   "Pose les nombres en alignant les unités. En additionnant 8 et 7 unités, tu obtiens 15 unités. Écris 5 et reporte une dizaine dans la colonne voisine."
   ],
   "ja": [
-   "0から みぎに 2つ すすむと 2、ひだりに 2つ すすむと −2 だよ。2 × 2 の ふたつの 2を、どちらも (−2) に かえてみよう。(−2) × (−2) も、こたえは 4 だよ。"
+   "一のくらいを そろえて たそう。8 と 7 で 15 になるね。5 を かいて、十のくらいに 1 を くりあげよう。"
+  ]
+ },
+ {
+  "ids": [
+   "on-tru-ba-chu"
+  ],
+  "fr": [
+   "Pour enlever 8 de 32, échange une des trois dizaines contre dix unités. Il reste deux dizaines et douze unités. Enlève 8 unités et tu obtiens 24."
+  ],
+  "ja": [
+   "32 から 8 を ひこう。10 の まとまりを ひとつ ばらすと、10 が 2つと 1 が 12こ。12こから 8こ ひくと、のこりは 24 だよ。"
+  ]
+ },
+ {
+  "ids": [
+   "bieu-thuc-3"
+  ],
+  "fr": [
+   "Tu as 2 billes et 3 sacs de 4 billes. Dans 2 + 3 × 4, calcule d’abord les 12 billes des sacs, puis ajoute les 2 autres."
+  ],
+  "ja": [
+   "ビー玉が 2こと、4こずつ はいった ふくろが 3つ。2 + 3 × 4 は、まず ふくろの 中の 12こを もとめて、あとから 2こを たすよ。"
+  ]
+ },
+ {
+  "ids": [
+   "nhan-chia-100000"
+  ],
+  "fr": [
+   "Pour partager 1 224 cartes entre 4 équipes, donne 300 cartes à chacune, puis partage les 24 qui restent. Chaque équipe reçoit 306 cartes."
+  ],
+  "ja": [
+   "1,224まいの カードを 4チームに わけよう。まず 300まいずつ、のこりの 24まいは 6まいずつ。あわせて 306まいずつだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "dien-tich-3"
+  ],
+  "fr": [
+   "Trace un rectangle de 6 carreaux sur 4. Les quatre rangées de six carreaux donnent une aire de 24 carreaux."
+  ],
+  "ja": [
+   "よこ 6マス、たて 4マスの 長方形を かこう。6マスの れつが 4つ あるから、面積は 24マスだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "thoi-gian-3"
+  ],
+  "fr": [
+   "De 9 h 45 à 10 h, il y a 15 minutes. Pour arriver à 10 h 15, ajoute encore 15 minutes. En tout, 30 minutes ont passé."
+  ],
+  "ja": [
+   "9時45分から 10時まで 15分。10時15分までは さらに 15分。あわせて 30分 たったね。"
+  ]
+ },
+ {
+  "ids": [
+   "khoi-luong-3"
+  ],
+  "fr": [
+   "Deux sachets de 500 grammes pèsent 1 000 grammes ensemble. C’est un kilogramme."
+  ],
+  "ja": [
+   "500グラムの ふくろが 2つで 1,000グラム。これは 1キログラムだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "dung-tich-3"
+  ],
+  "fr": [
+   "Un litre fait 1 000 millilitres. En versant la même quantité dans quatre verres, tu obtiens 250 millilitres par verre."
+  ],
+  "ja": [
+   "1リットルは 1,000ミリリットル。4つの コップに おなじ りょうずつ わけると、ひとつに 250ミリリットル はいるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "goc-vuong-3"
+  ],
+  "fr": [
+   "Un coin de ta feuille rectangulaire est un angle droit. Pose ce coin sur un autre angle et vérifie si les deux côtés se superposent."
+  ],
+  "ja": [
+   "長方形の 紙の かどは 直角だよ。ほかの 角に かさねて、両方の 辺が ぴったり あうか しらべよう。"
+  ]
+ },
+ {
+  "ids": [
+   "so-sanh-hieu",
+   "chenh-lech-so-lieu"
+  ],
+  "fr": [
+   "Une classe a lu 36 livres et une autre 24. Associe les livres un à un. Les 12 livres sans partenaire donnent la différence."
+  ],
+  "ja": [
+   "ある クラスは 36さつ、もう ひとつの クラスは 24さつ よんだよ。1さつずつ ペアにすると、のこった 12さつが ちがいだね。"
+  ]
+ },
+ {
+  "ids": [
+   "tim-phan-con-lai"
+  ],
+  "fr": [
+   "Tu vends 16 des 48 oranges du panier. Il en reste 32. Vérifie en ajoutant les 16 oranges vendues."
+  ],
+  "ja": [
+   "かごの オレンジ 48この うち 16こを うったよ。のこりは 32こ。うった 16こを たして、もとの 数に なるか たしかめよう。"
+  ]
+ },
+ {
+  "ids": [
+   "tien-viet-3"
+  ],
+  "fr": [
+   "Tu donnes 20 000 dongs pour un cahier à 6 000 et un stylo à 4 000. Les deux coûtent 10 000 dongs. On te rend donc 10 000 dongs."
+  ],
+  "ja": [
+   "6,000ドンの ノートと 4,000ドンの ペンで、あわせて 10,000ドン。20,000ドン はらうと、おつりは 10,000ドンだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "hai-buoc-3"
+  ],
+  "fr": [
+   "La bibliothèque reçoit 30 livres en plus des 120 qu’elle possède. Elle en a maintenant 150. Après 40 prêts, il en reste 110."
+  ],
+  "ja": [
+   "図書館の 本が 120さつから 30さつ ふえて 150さつに なったよ。そこから 40さつ かしだすと、のこりは 110さつだね。"
+  ]
+ },
+ {
+  "ids": [
+   "tong-hai-o-3"
+  ],
+  "fr": [
+   "Dans un tableau, lis les titres avant de choisir deux cases. Si une équipe plante 12 arbres et une autre 16, elles en plantent 28 en tout."
+  ],
+  "ja": [
+   "表の 見出しを よんで、つかう 2つの 数を えらぼう。1組が 木を 12本、2組が 16本 うえたら、あわせて 28本だよ。"
   ]
  },
  {

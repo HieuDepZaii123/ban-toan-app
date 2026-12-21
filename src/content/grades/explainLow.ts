@@ -90,13 +90,13 @@ export const EXPLAIN_LOW: Record<string, Explain> = {
     "why": "Miệng rộng của dấu so sánh quay về số lớn hơn. Hai số có cùng giá trị được nối bằng dấu bằng.",
     "pit": "Đọc lại từ trái sang phải sau khi điền dấu. Khi đổi chỗ hai số khác nhau, phải đổi chiều dấu."
   },
-  "buoc-dao-ham": {
-    "why": "Tính giá trị hàm tại số đối bằng cách thay mọi lần xuất hiện của biến bằng số đối trong ngoặc. Với bình phương, hai thừa số cùng đổi dấu nên tích giữ nguyên.",
-    "pit": "Chỉ số hạng bậc chẵn giữ nguyên khi thay số đối vào một đa thức. Cần đổi dấu cả số hạng bậc lẻ."
+  "on-cong-ba-chu": {
+    "why": "Khi cộng theo cột, ta cộng các chữ số cùng hàng. Cứ mười đơn vị ở một hàng thì đổi thành một đơn vị của hàng kế bên trái.",
+    "pit": "Viết thẳng hàng trăm, chục và đơn vị. Nếu một hàng có tổng từ mười trở lên, nhớ cộng phần đã đổi vào hàng kế tiếp."
   },
-  "trung-vi-phat-so": {
-    "why": "Trung bình cộng là tổng chia cho số giá trị. Phương sai của cả bộ số là trung bình cộng của các bình phương độ lệch so với trung bình đó.",
-    "pit": "Bình phương từng độ lệch trước khi cộng. Nếu cộng các độ lệch trước thì tổng luôn bằng không."
+  "tong-hai-o-3": {
+    "why": "Hai ô ghi số cây của hai tổ khác nhau. Cộng số cây trong hai ô sẽ cho biết cả hai tổ trồng được bao nhiêu cây.",
+    "pit": "Đọc tên tổ và đơn vị trước khi chọn hai ô. Tránh cộng thêm ô tổng vì ô đó đã tính cả hai tổ."
   },
   "doc-100000": {
     "why": "Mỗi hàng lớn gấp mười hàng bên phải nó. Đọc theo nhóm từ trái sang phải cho biết giá trị của từng chữ số.",
@@ -417,5 +417,61 @@ export const EXPLAIN_LOW: Record<string, Explain> = {
   "hoc-may-tiep-6": {
     "why": "Viết số bên phải trước dấu trừ. Dấu âm cho biết bên trái có nhiều ô sáng hơn. Hai tổng bằng nhau cho kết quả 0.",
     "pit": "Kết quả 0 vẫn có thể đi cùng một cột giữa rất sáng."
+  },
+  "cong-tru-100000": {
+    "why": "Mỗi hàng bên trái có giá trị gấp mười lần hàng bên phải. Vì thế mười đơn vị có thể đổi thành một chục khi cộng hoặc trừ.",
+    "pit": "Đặt thẳng các hàng rồi tính từ phải sang trái. Sau khi mượn một chục, nhớ bớt một ở hàng chục."
+  },
+  "bieu-thuc-3": {
+    "why": "Trong phép tính $24+6\\times 3$, tích cho biết số đồ vật trong ba nhóm bằng nhau. Tính số đó trước rồi mới cộng thêm $24$.",
+    "pit": "Tìm dấu ngoặc trước. Nếu không có dấu ngoặc, làm nhân và chia trước cộng và trừ."
+  },
+  "nhan-chia-100000": {
+    "why": "Có thể tách số theo từng hàng rồi nhân từng phần với cùng một số. Cộng các phần lại cho đúng kết quả của phép nhân.",
+    "pit": "Khi chia, sau khi thương đã có chữ số đầu tiên, nếu hạ một chữ số mà vẫn chưa đủ chia thì viết $0$ vào thương rồi mới hạ tiếp."
+  },
+  "dien-tich-3": {
+    "why": "Mỗi hàng ô vuông có số ô bằng số đo chiều dài. Số hàng bằng số đo chiều rộng nên nhân hai số đo sẽ đếm đủ các ô.",
+    "pit": "Đổi hai cạnh về cùng đơn vị trước khi tính. Diện tích đo bằng đơn vị vuông, còn chu vi đo bằng đơn vị độ dài."
+  },
+  "thoi-gian-3": {
+    "why": "Chia khoảng thời gian thành hai đoạn ở mốc giờ tròn rồi cộng số phút của từng đoạn sẽ cho thời gian đã trôi qua.",
+    "pit": "Một giờ có sáu mươi phút. Khi qua giờ mới, đếm đến mốc giờ tròn rồi đếm tiếp."
+  },
+  "khoi-luong-3": {
+    "why": "Một kilôgam bằng một nghìn gam. Đổi từng túi sang gam giúp ta cộng các khối lượng theo cùng một đơn vị.",
+    "pit": "Đọc kĩ đơn vị trên từng túi. Hai kilôgam là hai nghìn gam trước khi cộng thêm số gam của túi kia."
+  },
+  "dung-tich-3": {
+    "why": "Một lít bằng một nghìn mililít. Lấy số mililít ban đầu trừ số đã rót ra sẽ được lượng nước còn lại.",
+    "pit": "Cần đổi lít sang mililít trước khi trừ và ghi đúng đơn vị mà đề bài hỏi."
+  },
+  "goc-vuong-3": {
+    "why": "Đặt đỉnh góc vuông của ê ke vào đỉnh góc cần kiểm tra. Nếu hai cạnh tương ứng trùng nhau thì góc đó là góc vuông.",
+    "pit": "Xoay ê ke để một cạnh trùng trước rồi kiểm tra cạnh kia. Góc vuông vẫn giữ nguyên khi xoay hình."
+  },
+  "on-tru-ba-chu": {
+    "why": "Trừ theo từng hàng cho biết còn bao nhiêu trăm, chục và đơn vị. Cộng hiệu với số trừ sẽ được số ban đầu.",
+    "pit": "Nếu hàng đơn vị không đủ để trừ, đổi một chục thành mười đơn vị rồi giảm hàng chục đi một."
+  },
+  "so-sanh-hieu": {
+    "why": "Bỏ đi phần bằng nhau của hai nhóm thì phần dư ở nhóm lớn chính là phần chênh lệch.",
+    "pit": "Xác định số lớn và số bé. Lấy số lớn trừ số bé rồi thử lại bằng phép cộng."
+  },
+  "tim-phan-con-lai": {
+    "why": "Số quả ban đầu gồm số đã bán và số còn trong giỏ. Bớt số đã bán sẽ được số còn lại.",
+    "pit": "Đọc xem đề hỏi số ban đầu hay số còn lại. Cộng số còn lại với số đã bán để tự kiểm tra."
+  },
+  "tien-viet-3": {
+    "why": "Tiền đưa bằng tổng tiền mua hàng cộng tiền trả lại. Vì vậy cần tính tiền của tất cả các món trước khi tìm tiền thừa.",
+    "pit": "Kiểm tra xem đã tính đủ từng món chưa. Ghi các giá tiền cùng đơn vị đồng trước khi cộng."
+  },
+  "hai-buoc-3": {
+    "why": "Sau mỗi lần thêm hoặc bớt, số sách trong thư viện thay đổi. Kết quả của bước đầu là số sách để dùng ở bước sau.",
+    "pit": "Ghi rõ số sách sau khi nhận thêm rồi mới trừ số cho mượn. Đọc lại câu hỏi trước khi ghi đáp số."
+  },
+  "chenh-lech-so-lieu": {
+    "why": "Hiệu của hai số liệu cho biết nhóm lớn hơn có thêm bao nhiêu so với nhóm bé hơn.",
+    "pit": "Đối chiếu đúng hàng và cột trong bảng. Khi hỏi chênh lệch, lấy số lớn trừ số bé."
   }
 };

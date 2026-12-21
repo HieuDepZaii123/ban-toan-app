@@ -1,9 +1,10 @@
 import { UNI_TOPICS } from "../src/content/university.ts";
 import katex from "katex";
 import { methodEn } from "../src/methods/methods-en.ts";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { topics, streams, streamName } from "../src/content/catalog.ts";
+import { grade3Bookmarks } from "../src/content/grades/lessons.ts";
 import { GRADES, loadGradeBook } from "../src/content/grades/load.ts";
 import { localizeGradeBook, localizeKnowledge, type EnDict } from "../src/content/i18n/en.ts";
 import { loadKnowledge } from "../src/content/knowledge/index.ts";
@@ -610,6 +611,16 @@ for (const page of pages) {
     }
   }
   await writeFile(file, html, "utf8");
+}
+
+// Static hosts need a file for bookmarked routes before the client router can take over.
+// Reuse the new page's canonical URL and leave the aliases out of the sitemap.
+for (const prefix of ["kien-thuc/3", "en/kien-thuc/3"]) {
+  for (const [legacy, current] of grade3Bookmarks) {
+    const folder = join(dist, prefix, legacy);
+    await mkdir(folder, { recursive: true });
+    await copyFile(join(dist, prefix, current, "index.html"), join(folder, "index.html"));
+  }
 }
 
 const notFound = `<!doctype html>
