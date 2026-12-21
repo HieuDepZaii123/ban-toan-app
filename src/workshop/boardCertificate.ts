@@ -3,7 +3,7 @@ import type {FigureLink} from "./linkedFigures.ts";
 import {integers} from "./quadrilateral.ts";
 import {BoardError, prepareBoard, type BoardRequest, type LeanScope} from "./boardRequest.ts";
 import {
-  add, det, dist, dot, eq, geometry, isNonzeroNum, isZero, mul, norm, pair, simplify, sub, turn, type XY,
+  add, det, dist, dot, geometry, isNonzeroNum, isZero, mul, norm, pair, simplify, sub, turn, type XY,
 } from "./leanGeometry.ts";
 
 export type Certificate = {scope: LeanScope; source: string; variables: Record<string,string>};
@@ -20,6 +20,7 @@ class Construction {
   readonly parameters: string[] = [];
   readonly definitions: string[] = [];
   readonly hypotheses = new Set<string>();
+  readonly nonzero = new Set<string>();
   readonly points = new Map<string, XY>();
   readonly labels: Record<string,string> = {};
   private readonly lengths = new Map<string, string>();
@@ -35,12 +36,16 @@ class Construction {
     this.definitions.push(name + " = " + s);
     return name;
   }
+  fresh(): XY { return [this.variable(), this.variable()]; }
+  pointEq(p: XY, q: XY) {
+    for (const i of [0, 1] as const) this.assume(p[i] + " = " + q[i]);
+  }
   save(p: XY): XY { return pair(i => this.bind(p[i])); }
   need(p: string) {
     const s = simplify(p);
     if (isNonzeroNum(s)) return;
     if (isZero(s)) throw new BoardError("degenerate");
-    this.hypotheses.add(s + " ≠ " + ZERO);
+    this.nonzero.add(s + " ≠ " + ZERO);
   }
   assume(p: string) {
     const at = p.indexOf(" = ");
@@ -165,14 +170,20 @@ class Construction {
       }
       case "perp": case "mirror": {
         needU();
-        const w = sub(c,a);
-        this.need(det(u,w));
-        const t = this.bind("(" + dot(w,u) + " / " + norm(u) + ")");
-        const h = add(a, mul(t,u));
-        const needH = want("H") || (shape === "mirror" && want("Q"));
-        const hs = needH ? this.save(h) : h;
-        if (want("H")) emit("H", hs);
-        if (shape === "mirror" && want("Q")) emitSave("Q", sub(mul("2",hs), c));
+        this.need(det(u, sub(c,a)));
+        const wantH = want("H"), wantQ = shape === "mirror" && want("Q");
+        if (!wantH && !wantQ) return;
+        // H is the foot: on AB and CH perpendicular to AB. These linear
+        // conditions avoid dividing by |AB|^2 in every later goal.
+        const h = this.fresh();
+        this.assume(det(u, sub(h,a)) + " = " + ZERO);
+        this.assume(dot(sub(c,h), u) + " = " + ZERO);
+        if (wantH) emit("H", h);
+        if (wantQ) {
+          const q = this.fresh();
+          this.pointEq(add(q, c), mul("2", h));
+          emit("Q", q);
+        }
         return;
       }
       case "mediatrix": {
@@ -187,43 +198,64 @@ class Construction {
       case "intersect": {
         needU();
         const v = sub(d,c);
-        const den = det(u,v);
-        this.need(den);
-        const t = this.bind("(" + det(sub(c,a),v) + " / " + den + ")");
-        emitSave("P", add(a, mul(t,u)));
+        this.need(det(u,v));
+        if (!want("P")) return;
+        const p = this.fresh();
+        this.assume(det(u, sub(p,a)) + " = " + ZERO);
+        this.assume(det(v, sub(p,c)) + " = " + ZERO);
+        emit("P", p);
         return;
       }
       case "centers": {
         needU();
         const v = sub(c,a);
-        const detv = det(u,v);
-        this.need(detv);
-        this.need("2 * " + detv);
-        const nU = norm(u), nV = norm(v);
-        const denom = "(2 * " + detv + ")";
-        const rel: XY = [
-          "((" + nU + " * " + v[1] + " - " + nV + " * " + u[1] + ") / " + denom + ")",
-          "((" + nV + " * " + u[0] + " - " + nU + " * " + v[0] + ") / " + denom + ")",
-        ];
+        this.need(det(u,v));
+        this.need(norm(v));
         const sum = add(add(a,b),c);
         const needO = want("O") || want("H") || want("N");
-        const os = needO ? this.save(add(a, rel)) : add(a, rel);
-        if (want("O")) emit("O", os);
-        if (want("G")) emitSave("G", pair(i => simplify("(" + sum[i] + " / 3)")));
-        if (want("H")) emitSave("H", sub(sum, mul("2",os)));
-        if (want("N")) emitSave("N", pair(i => simplify("((" + sum[i] + " - " + os[i] + ") / 2)")));
+        let o: XY | undefined;
+        if (needO) {
+          o = this.fresh();
+          // 2 O·(B-A) = |B|^2 - |A|^2, likewise for C. Linear in O.
+          this.assume(dot(mul("2", o), u) + " = " + norm(b) + " - " + norm(a));
+          this.assume(dot(mul("2", o), v) + " = " + norm(c) + " - " + norm(a));
+          if (want("O")) emit("O", o);
+        }
+        if (want("G")) {
+          const g = this.fresh();
+          this.pointEq(mul("3", g), sum);
+          emit("G", g);
+        }
+        if (want("H")) {
+          const h = this.fresh();
+          this.pointEq(add(h, mul("2", o!)), sum);
+          emit("H", h);
+        }
+        if (want("N")) {
+          const n = this.fresh();
+          this.pointEq(add(mul("2", n), o!), sum);
+          emit("N", n);
+        }
         return;
       }
-      case "invert": case "tangents": {
+      case "invert": {
+        needU();
+        const v = sub(c,a);
+        this.need(norm(v));
+        if (!want("Q")) return;
+        const q = this.fresh();
+        // Q on ray AC with AQ·AC = AB^2: no square root or division.
+        this.assume(det(v, sub(q,a)) + " = " + ZERO);
+        this.assume(dot(sub(q,a), v) + " = " + norm(u));
+        emit("Q", q);
+        return;
+      }
+      case "tangents": {
         needU();
         const v = sub(c,a);
         const nV = norm(v);
         this.need(nV);
         const q = this.bind("(" + norm(u) + " / " + nV + ")");
-        if (shape === "invert") {
-          emitSave("Q", add(a, mul(q,v)));
-          return;
-        }
         const r = this.variable();
         this.assume(r + "^2 = " + q + " * (1 - " + q + ")");
         this.need(r);
@@ -236,53 +268,55 @@ class Construction {
         return;
       }
       case "bisect": {
-        // Anchors are [B, A, C]: D is the foot from A on BC. Length variables
-        // are shared per side, so the directed ratio BD/DC = AB/AC holds on
-        // either sign branch and Ceva's product telescopes to 1.
+        // Anchors are [B, A, C]: D is on BC with BD/DC = AB/AC. Shared side
+        // length variables make the directed ratios telescope in Ceva, and
+        // the linear equation (AB+AC) D = AC B + AB C avoids all division.
         const la = this.sideLength(anchors[0]!, anchors[1]!, a, b);
         const lb = this.sideLength(anchors[1]!, anchors[2]!, b, c);
         needU();
         this.need(norm(sub(b,c)));
         this.need(det(u, sub(c,a)));
         this.need("(" + la + " + " + lb + ")");
-        emitSave("D", pair(i => simplify("((" + lb + " * " + a[i] + " + " + la + " * " + c[i] + ") / (" + la + " + " + lb + "))")));
+        if (!want("D")) return;
+        const dp = this.fresh();
+        this.pointEq(mul("(" + la + " + " + lb + ")", dp), add(mul(lb, a), mul(la, c)));
+        // Redundant ratio equation (BD/DC = AB/AC) in polynomial form. It is
+        // implied by the equation above, and lets `grind` finish Ceva's
+        // product without expanding high-degree rational expressions.
+        const axis = sub(c, a);
+        this.assume(dot(sub(dp, a), axis) + " * " + lb + " = " + dot(sub(c, dp), axis) + " * " + la);
+        emit("D", dp);
         return;
       }
       case "lineCircle": {
         needU();
-        const nU = norm(u);
         const R = sub(d,c);
         const R2 = norm(R);
         this.need(R2);
-        const tp = this.bind("(" + dot(sub(c,a),u) + " / " + nU + ")");
-        const F = add(a, mul(tp,u));
-        const needF = want("P") || want("Q");
-        const fs = needF ? this.save(F) : F;
-        const k = this.variable();
-        this.assume(k + "^2 * " + nU + " = " + R2 + " - " + norm(sub(c, fs)));
-        if (want("P") && want("Q")) this.need(k);
-        if (want("P")) emitSave("P", sub(fs, mul(k,u)));
-        if (want("Q")) emitSave("Q", add(fs, mul(k,u)));
+        const meet = (p: XY) => {
+          this.assume(det(u, sub(p,a)) + " = " + ZERO);
+          this.assume(dist(p,c) + " = " + R2);
+        };
+        let p: XY | undefined, q: XY | undefined;
+        if (want("P")) { p = this.fresh(); meet(p); emit("P", p); }
+        if (want("Q")) { q = this.fresh(); meet(q); emit("Q", q); }
+        if (want("P") && want("Q")) this.need(dist(p!, q!));
         return;
       }
       case "circleCircle": {
         needU();
         const v = sub(c,a);
-        const D2 = norm(v);
         const r1 = norm(u), r2 = norm(sub(d,c));
-        this.need(norm(sub(d,c)));
-        this.need(D2);
-        this.need("2 * " + D2);
-        const h = this.bind("((" + D2 + " + " + r1 + " - " + r2 + ") / (2 * " + D2 + "))");
-        const F = add(a, mul(h,v));
-        const needF = want("P") || want("Q");
-        const fs = needF ? this.save(F) : F;
-        const k = this.variable();
-        this.assume(k + "^2 * " + D2 + " = " + r1 + " - " + h + "^2 * " + D2);
-        if (want("P") && want("Q")) this.need(k);
-        const off = mul(k, turn(v));
-        if (want("P")) emitSave("P", add(fs, off));
-        if (want("Q")) emitSave("Q", sub(fs, off));
+        this.need(r2);
+        this.need(norm(v));
+        const meet = (p: XY) => {
+          this.assume(dist(p,a) + " = " + r1);
+          this.assume(dist(p,c) + " = " + r2);
+        };
+        let p: XY | undefined, q: XY | undefined;
+        if (want("P")) { p = this.fresh(); meet(p); emit("P", p); }
+        if (want("Q")) { q = this.fresh(); meet(q); emit("Q", q); }
+        if (want("P") && want("Q")) this.need(dist(p!, q!));
         return;
       }
       case "equilateral": {
@@ -321,7 +355,7 @@ class Construction {
           const next = vs.get((i+1)%n);
           if (i && next) this.assume(dist(p,next) + " = " + norm(u));
           const opposite = vs.get(i+n/2);
-          if (opposite) this.assume(...eq(add(p,opposite), mul("2",o)));
+          if (opposite) this.pointEq(add(p, opposite), mul("2", o));
         }
         return;
       }
@@ -329,13 +363,13 @@ class Construction {
     needU();
     const table = offsets[shape as Shape];
     if (!table) throw new BoardError("incomplete");
-    const lin = (i: number, j: number, p: XY): XY => {
+    const lin = (i: number, j: number): XY => {
       const sc = (n: number, q: XY): XY => n === 0 ? [ZERO, ZERO] : n === 1 ? q : n === -1 ? pair(k => simplify("(-" + q[k] + ")")) : mul(String(n), q);
       return add(sc(i,u), sc(j,tu));
     };
     for (const [key,[i,j,k]] of Object.entries(table)) {
       if (!want(key)) continue;
-      const v = lin(i,j,u);
+      const v = lin(i,j);
       emitSave(key, add(a, pair(idx => simplify("(" + v[idx] + " / " + k + ")"))));
     }
   }
@@ -374,7 +408,9 @@ export function boardSource(request: BoardRequest): Certificate {
   // their defining equations instead of `let` bindings. The equations are
   // equivalent to the definitions (field division is total), and `grind`
   // handles them far faster than reducing a large let-chain with `dsimp`.
-  const hypotheses = [...new Set([...model.definitions, ...model.hypotheses, ...domain])];
+  const useModel = process.env.BOARD_NO_MODEL ? [] : model.nonzero;
+  const useDomain = process.env.BOARD_NO_DOMAIN ? [] : domain;
+  const hypotheses = [...new Set([...model.definitions, ...model.hypotheses, ...useModel, ...useDomain])];
   const assumptions = hypotheses.map(s => s + " →\n  ").join("");
   const names = hypotheses.map((_,i) => "h" + i);
   const intro = names.length ? "intro " + names.join(" ") + "\n  " : "";

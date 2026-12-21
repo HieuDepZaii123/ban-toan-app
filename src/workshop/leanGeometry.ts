@@ -46,8 +46,8 @@ function lex(src: string): Tok[] {
 
 class Parser {
   private i = 0;
-  constructor(private readonly ts: Tok[]) {}
-  private peek(): Tok | undefined { return this.ts[this.i]; }
+  private readonly ts: Tok[];
+  constructor(ts: Tok[]) { this.ts = ts; }
   private sym(s: string) {
     const t = this.ts[this.i];
     if (!t || t.k !== "sym" || t.v !== s) throw new Error("Expected " + s);
@@ -225,11 +225,11 @@ function show(n: N, ty: Ty): string {
 export function simplify(src: string, ty: Ty = "R"): string {
   return show(new Parser(lex(src)).parse(), ty);
 }
-export function isZero(src: string, ty: Ty = "R"): boolean {
+export function isZero(src: string, _ty: Ty = "R"): boolean {
   const n = new Parser(lex(src)).parse();
   return n.t === "num" && n.v === 0n;
 }
-export function isNonzeroNum(src: string, ty: Ty = "R"): boolean {
+export function isNonzeroNum(src: string, _ty: Ty = "R"): boolean {
   const n = new Parser(lex(src)).parse();
   return n.t === "num" && n.v !== 0n;
 }
