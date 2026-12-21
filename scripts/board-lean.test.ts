@@ -8,7 +8,13 @@ const path=(s:string)=>[...s].map(name=>({name,...pts[name]!}));
 const links=[{shape:"square",anchors:["A","B"],outputs:{C:"C",D:"D",O:"O"}}];
 const sample={kind:"perpendicular",path:path("ABBC"),links};
 assert.throws(()=>boardSource({...sample,path:[{name:"x; sorry",...a},...path("BBC")]}));
-const vite=await createServer({configFile:false,plugins:[boardLean()],server:{host:"127.0.0.1",port:17371,open:false}});
+const vite = await createServer({
+  configFile: false,
+  plugins: [boardLean()],
+  // This server tests only the API. The application entry needs the separate PWA plugin.
+  optimizeDeps: { noDiscovery: true },
+  server: { host: "127.0.0.1", port: 17371, open: false },
+});
 try{
   await vite.listen();
   const origin=vimOrigin();

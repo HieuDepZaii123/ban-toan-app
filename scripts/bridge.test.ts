@@ -3,9 +3,11 @@
  * Run with: tsx scripts/bridge.test.ts
  */
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import type { AddressInfo } from "node:net";
 import { Readable } from "node:stream";
+import chatEndpoint from "../api/chat.ts";
 import { CHAT_MAX_BYTES } from "../server/chat/nodeAdapter.ts";
 import { nodeHandler } from "../server/http/bridge.ts";
 import { PAY_MAX_BYTES } from "../server/pay/nodeAdapter.ts";
@@ -104,5 +106,32 @@ assert.equal(routeFor("/api/chat")?.prefix, "/api/chat");
 assert.equal(routeFor("/api/premium/create")?.prefix, "/api/premium");
 assert.equal(routeFor("/api/chatty"), null);
 assert.equal(routeFor("/luyen-thpt"), null);
+
+/* Vercel dùng chung một hàm nhưng từng đường dẫn vẫn phải giữ bộ kiểm tra riêng. */
+const config: { rewrites: { source: string; destination: string }[] } =
+  JSON.parse(readFileSync(new URL("../vercel.json", import.meta.url), "utf8"));
+const board = config.rewrites.find(({ source }) => source === "/api/board-lean");
+assert.ok(board);
+assert.equal(board.destination, "/api/chat?do=board-lean");
+const api = createServer(chatEndpoint);
+await new Promise<void>((resolve) => api.listen(0, "127.0.0.1", resolve));
+try {
+  const origin = `http://127.0.0.1:${(api.address() as AddressInfo).port}`;
+  const post = (path: string, body = "{}", from = origin) => fetch(origin + path, {
+    method: "POST", headers: { origin: from, "content-type": "application/json" }, body,
+  });
+  for (const [path, error] of [
+    [board.source, "invalid"], [board.destination, "invalid"],
+    ["/api/chat", "message"], ["/api/chat?do=check", "problem"],
+  ] as const) {
+    const response = await post(path);
+    assert.equal(response.status, 400, path);
+    assert.equal((await response.json() as { error: string }).error, error, path);
+  }
+  assert.equal((await post(board.destination, "{}", "https://example.org")).status, 403);
+  assert.equal((await post(board.destination, "x".repeat(64 * 1024 + 1))).status, 413);
+} finally {
+  await new Promise<void>((resolve) => api.close(() => resolve()));
+}
 
 console.log("bridge ok");

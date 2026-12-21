@@ -1,4 +1,4 @@
-import {hostedVerifier, leanHandler} from "../server/boardLean.ts";
+import { hostedVerifier, leanHandler } from "./boardLean.ts";
 
 // In a serverless build keep the Lean installation on a protected worker.
 // Neither the worker URL nor its bearer token is sent to the client.

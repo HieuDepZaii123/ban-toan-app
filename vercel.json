@@ -1,9 +1,6 @@
 {
   "buildCommand": "node scripts/prepare-sympy.mjs && npm run build",
   "functions": {
-    "api/board-lean.ts": {
-      "maxDuration": 30
-    },
     "api/chat.ts": {
       "maxDuration": 60,
       "includeFiles": "{node_modules/pyodide/**,server/chat/sympy_check.py,server/chat/sympyWorker.mjs}"
@@ -23,6 +20,7 @@
     }
   ],
   "rewrites": [
+    { "source": "/api/board-lean", "destination": "/api/chat?do=board-lean" },
     { "source": "/dai-hoc", "destination": "/dai-hoc/index.html" },
     { "source": "/en/dai-hoc", "destination": "/en/dai-hoc/index.html" },
     { "source": "/en/khoa-hoc", "destination": "/en/khoa-hoc/index.html" },
