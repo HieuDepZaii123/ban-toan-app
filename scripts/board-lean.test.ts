@@ -44,12 +44,29 @@ process.env.VERCEL = "1";
 delete process.env.LEAN_BIN_DIR;
 try {
   const verify = hostedVerifier();
-  assert.deepEqual(await verify(sample), {scope:"construction",verified:true},
+  const catalog = {scope:"construction",verified:true,via:"catalog"};
+  assert.deepEqual(await verify(sample), catalog,
     "catalog accepts a proof already checked with Lean");
+  const diagonal = {kind:"midpoint",path:path("ACO"),links};
+  await assert.rejects(() => verify(diagonal), {issue:"incomplete"});
+  assert.deepEqual(await verify({...diagonal, inputs:path("B")}), catalog);
+  await assert.rejects(() => verify({...diagonal, inputs:[{name:"B", x:8, y:4}]}),
+    {issue:"inconsistent"}, "check the coordinates before looking up a proof");
   await assert.rejects(() => verify({kind:"equal",path:path("ABAC"),links}),
     LeanUnavailable, "catalog rejects a goal that was never checked");
   await assert.rejects(() => verify({kind:"perpendicular",path:path("ABCD"),links:[],inputs:path("AB")}),
     LeanUnavailable, "catalog does not replace a new coordinate snapshot");
+  const savedFetch = globalThis.fetch;
+  try {
+    const remote = hostedVerifier("https://lean.example.invalid", "test-only");
+    globalThis.fetch = async () => Response.json({scope:"construction", verified:false});
+    assert.deepEqual(await remote(sample), {scope:"construction",verified:false},
+      "a live rejection takes precedence over the catalog");
+    globalThis.fetch = async () => new Response(null, {status:503});
+    assert.deepEqual(await remote(sample), catalog);
+  } finally {
+    globalThis.fetch = savedFetch;
+  }
 } finally {
   if (savedVercel === undefined) delete process.env.VERCEL; else process.env.VERCEL = savedVercel;
   if (savedBin === undefined) delete process.env.LEAN_BIN_DIR; else process.env.LEAN_BIN_DIR = savedBin;

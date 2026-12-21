@@ -20,7 +20,9 @@ export const isLeanKind = (kind: string): kind is LeanKind =>
 type Link = {shape: string; anchors: string[]; outputs: Record<string, string>; sides?: number};
 export type BoardRequest = {kind: string; path: Named[]; links: Link[]; inputs?: Named[]};
 export type LeanScope = "construction" | "snapshot";
-export type BoardResult = {scope: LeanScope; verified: boolean};
+export type BoardResult =
+  | {scope: LeanScope; verified: boolean; via?: never}
+  | {scope: "construction"; verified: true; via: "catalog"};
 export type BoardIssue = "invalid" | "incomplete" | "degenerate" | "inconsistent" | "complex" | "unsupported";
 
 export class BoardError extends Error {

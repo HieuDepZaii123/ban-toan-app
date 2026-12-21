@@ -3,6 +3,9 @@ import {fireEvent, render, screen} from "@testing-library/react";
 import {setLang} from "../lib/store.ts";
 import {BoardProof} from "./FreeFigure.tsx";
 import {FigureProof} from "./FigureProof.tsx";
+import {LeanFigureCheck} from "./LeanFigureCheck.tsx";
+import {makeBoardRequest, prepareBoard} from "./boardRequest.ts";
+import {checkBoardLean} from "./leanCheck.ts";
 import type {Named, FigureLink} from "./linkedFigures.ts";
 
 afterEach(() => {
@@ -39,6 +42,57 @@ test("verifies a midpoint from construction with the local Lean endpoint", async
   expect(body.kind).toBe("midpoint");
   expect(body.path).toEqual(points);
   expect(body.links).toEqual([{shape: "mid", anchors: ["A", "B"], outputs: {M: "M"}}]);
+});
+
+test("the rectangle diagonal sends its missing anchor and distinguishes an earlier Lean proof", async () => {
+  setLang("vi");
+  const fetch = mockLean({scope: "construction", verified: true, via: "catalog"});
+  const corners = [
+    {name: "A", x: 78, y: 270}, {name: "B", x: 335, y: 270},
+    {name: "C", x: 335, y: 115.8}, {name: "D", x: 78, y: 115.8},
+    {name: "O", x: 206.5, y: 192.9},
+  ];
+  const rectangle = {shape: "rectangle" as const, anchors: ["A","B"], outputs: {C:"C",D:"D",O:"O"}};
+  render(<BoardProof board={{
+    points: [...corners, {name:"Z", x:21, y:44}, {name:"N", x:49.5, y:157}],
+    links: [{...rectangle, sides:4}, {shape:"mid", anchors:["A","Z"], outputs:{M:"N"}, sides:2}],
+    selected: ["A","C","O"],
+  }}/>);
+  fireEvent.click(screen.getByText("Suy luận từ phép dựng trên bảng"));
+  fireEvent.change(await screen.findByLabelText("Quan hệ cần xét"), {target: {value: "midpoint"}});
+  fireEvent.click(screen.getByRole("button", {name: "Kiểm chứng bằng Lean 4"}));
+  const [, init] = fetch.mock.calls[0] as unknown as [string, RequestInit];
+  const request = JSON.parse(String(init.body));
+  expect(request.inputs).toEqual([corners[1]]);
+  expect(request.links).toEqual([rectangle]);
+  expect(prepareBoard(request).kind).toBe("midpoint");
+  expect(await screen.findByText(/Lean 4 đã kiểm chứng trước đó/)).toBeTruthy();
+});
+
+test("never reuse a result for a changed drawing or label a snapshot as a catalog proof", async () => {
+  setLang("en");
+  mockLean({scope: "snapshot", verified: true});
+  const {rerender} = render(<LeanFigureCheck kind="midpoint" path={points} links={[]}/>);
+  fireEvent.click(screen.getByRole("button", {name:"Verify with Lean 4"}));
+  expect(await screen.findByText(/exact numerical check/)).toBeTruthy();
+  rerender(<LeanFigureCheck kind="midpoint" path={points.map(p=>({...p, y:2}))} links={[]}/>);
+  expect(screen.queryByText(/exact numerical check/)).toBeNull();
+
+  const snapshot = makeBoardRequest("midpoint", points, []);
+  for (const scope of ["snapshot","construction"]) {
+    mockLean({scope, verified:true, via:"catalog"});
+    expect(await checkBoardLean(snapshot)).toEqual({status:"unavailable"});
+  }
+  mockLean({scope:"construction", verified:false, via:"catalog"});
+  expect(await checkBoardLean(makeBoardRequest("midpoint", points, links))).toEqual({status:"unavailable"});
+});
+
+test("distinguishes invalid data, server load and missing verification", async () => {
+  const request = makeBoardRequest("midpoint", points, links);
+  for (const [code, status] of [[400,"invalid"], [429,"busy"], [503,"unavailable"]] as const) {
+    vi.stubGlobal("fetch", vi.fn(async () => ({ok:false, status:code})));
+    expect(await checkBoardLean(request)).toEqual({status});
+  }
 });
 
 test("verifies polygon segments only at the current coordinates", async () => {
@@ -79,7 +133,7 @@ test("reports rejection and an unavailable endpoint without claiming a proof", a
   fireEvent.click(screen.getByRole("button", {name: "Verify with Lean 4"}));
   expect(
     await screen.findByText(
-      "Lean 4 is unavailable. Verification runs only on the local development server.",
+      "No Lean 4 result is available for this figure. Try again later.",
     ),
   ).toBeTruthy();
 });

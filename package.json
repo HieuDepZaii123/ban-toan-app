@@ -8,7 +8,8 @@
   },
   "scripts": {
     "check:lean": "tsx scripts/check-lean.ts",
-    "check:board-lean": "tsx scripts/board-lean.test.ts",
+    "check:board-lean": "tsx scripts/board-lean.test.ts && tsx scripts/check-board-catalog.ts",
+    "build:board-catalog": "tsx scripts/check-board-catalog.ts --write",
     "serve:lean": "tsx scripts/serve-lean.ts",
     "setup:mathlib": "node scripts/mathlib.mjs setup",
     "check:mathlib": "node scripts/mathlib.mjs check",

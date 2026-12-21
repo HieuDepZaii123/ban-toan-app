@@ -126,7 +126,7 @@ function catalogMatch(data: BoardRequest, scope: BoardResult["scope"], source: s
   const {kind, links} = prepareBoard(data);
   if (links.length !== 1) return null;
   return checkedProofs.has(proofKey(links[0]!.shape, kind, source))
-    ? {scope, verified: true} : null;
+    ? {scope, verified: true, via: "catalog"} : null;
 }
 
 // Fixed server-side address only. The browser cannot choose the upstream,
@@ -161,7 +161,8 @@ export function hostedVerifier(url?: string, token?: string) {
       });
       if (!response.ok || !response.headers.get("content-type")?.startsWith("application/json")) throw new LeanUnavailable();
       const result = await response.json() as Partial<BoardResult>;
-      if (result?.scope !== scope || typeof result.verified !== "boolean") throw new LeanUnavailable();
+      if (result?.scope !== scope || typeof result.verified !== "boolean" || result.via !== undefined)
+        throw new LeanUnavailable();
       return {scope,verified:result.verified};
     } catch {
       const known = fromCatalog();
