@@ -1,0 +1,84 @@
+import { fireEvent, screen, within } from "@testing-library/react";
+import { expect, test, vi } from "vitest";
+import { renderAt } from "../test/render.tsx";
+import { GradeDesk } from "./GradeDesk.tsx";
+import { doneCount, markDone, readDone } from "./progress.ts";
+
+const key = "ban-toan-grade-done";
+
+async function practice() {
+  const title = await screen.findByRole("heading", { name: "Tự luyện" }, { timeout: 10000 });
+  return within(title.closest("article")!);
+}
+
+test("a lesson with only written work needs explicit review for each answer", async () => {
+  localStorage.setItem(key, JSON.stringify(["1/dem-10"]));
+  renderAt("/kien-thuc/1/so-sanh", <GradeDesk />);
+  const drills = await practice();
+  expect(drills.queryByText(/Chấm đúng/)).toBeNull();
+  expect(drills.queryByText("Tôi đã đối chiếu lời giải")).toBeNull();
+  for (const reveal of drills.getAllByText("Xem đáp án")) {
+    fireEvent.click(reveal);
+    expect(readDone()).toEqual(["1/dem-10"]);
+    fireEvent.click(drills.getByText("Tôi đã đối chiếu lời giải"));
+  }
+  expect(drills.getByText("3/3")).toBeVisible();
+  expect(readDone()).toEqual(["1/dem-10", "1/so-sanh"]);
+  fireEvent.click(screen.getByText("Về các bài lớp 1"));
+  const resume = await screen.findByRole("link", { name: /Học tiếp/ });
+  expect(resume).toHaveAttribute("href", "/kien-thuc/1/hoc-may-1");
+  expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "2");
+});
+
+test("revealing a graded answer earns no credit, and retries preserve the last correct value", async () => {
+  renderAt("/kien-thuc/1/dem-10", <GradeDesk />);
+  const drills = await practice();
+  fireEvent.click(drills.getAllByText("Xem đáp án")[0]!);
+  expect(drills.queryByText("Tôi đã đối chiếu lời giải")).toBeNull();
+  const inputs = drills.getAllByRole("textbox");
+  const buttons = drills.getAllByText("Kiểm tra");
+  fireEvent.change(inputs[0]!, { target: { value: "9" } });
+  fireEvent.click(buttons[0]!);
+  expect(drills.getByText(/Chưa đúng/)).toBeVisible();
+  for (const [i, answer] of ["8", "5", "4", "2"].entries()) {
+    expect(readDone()).toEqual([]);
+    fireEvent.change(inputs[i]!, { target: { value: answer } });
+    expect(drills.queryByText(/Chưa đúng/)).toBeNull();
+    fireEvent.click(buttons[i]!);
+    expect(inputs[i]).toHaveAttribute("readonly");
+    expect(buttons[i]).toBeDisabled();
+  }
+  expect(drills.getByText("4/4")).toBeVisible();
+  expect(readDone()).toEqual(["1/dem-10"]);
+  expect(screen.getByRole("link", { name: /Bài tiếp theo/ })).toHaveAttribute("href", "/kien-thuc/1/so-sanh");
+});
+
+test("an old link opens a replacement without assigning the old score to it", async () => {
+  localStorage.setItem(key, JSON.stringify(["3/buoc-dao-ham", "3/trung-vi-phat-so"]));
+  renderAt("/kien-thuc/3/buoc-dao-ham", <GradeDesk />);
+  await practice();
+  expect(screen.getByText("English edition")).toHaveAttribute("href", "/en/kien-thuc/3/on-cong-ba-chu");
+  expect(doneCount(3, ["on-cong-ba-chu", "tong-hai-o-3"], readDone())).toBe(0);
+  expect(markDone(3, "on-cong-ba-chu")).toBe(true);
+  expect(readDone()).toEqual(["3/buoc-dao-ham", "3/trung-vi-phat-so", "3/on-cong-ba-chu"]);
+});
+
+test("the English next lesson stays in the English edition", async () => {
+  renderAt("/en/kien-thuc/1/dem-10", <GradeDesk />);
+  const next = await screen.findByRole("link", { name: /Next lesson/ }, { timeout: 10000 });
+  expect(next).toHaveAttribute("href", "/en/kien-thuc/1/so-sanh");
+  fireEvent.click(next);
+  expect(await screen.findByRole("link", { name: /Previous lesson/ })).toHaveAttribute("href", "/en/kien-thuc/1/dem-10");
+});
+
+test("unreadable and full storage keep this session's completions and preserve previous data", () => {
+  localStorage.setItem(key, "{");
+  expect(markDone(1, "so-sanh")).toBe(false);
+  expect(localStorage.getItem(key)).toBe("{");
+  localStorage.setItem(key, JSON.stringify(["2/old"]));
+  vi.spyOn(Storage.prototype, "setItem").mockImplementationOnce(() => { throw new DOMException("Full", "QuotaExceededError"); });
+  expect(markDone(1, "dem-10")).toBe(false);
+  expect(readDone()).toEqual(["2/old", "1/so-sanh", "1/dem-10"]);
+  expect(markDone(1, "dem-10")).toBe(true);
+  expect(JSON.parse(localStorage.getItem(key)!)).toEqual(["2/old", "1/so-sanh", "1/dem-10"]);
+});
