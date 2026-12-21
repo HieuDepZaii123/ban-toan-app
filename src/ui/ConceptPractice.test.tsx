@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { expect, test } from "vitest";
 import { setLang } from "../lib/store.ts";
 import { renderAt } from "../test/render.tsx";
@@ -67,14 +67,17 @@ test("science choices are scoped to their own concepts", () => {
   expect(second.getByRole("status")).toBeEmptyDOMElement();
 });
 
-test("finance lookup keeps the exercise with the term after filtering", () => {
+test("finance lookup keeps the exercise with the term after filtering", async () => {
   setLang("vi");
   const { container } = render(<><FinanceGlossary /><FinanceFormulas /></>);
   const names = Array.from(container.querySelectorAll("dt strong"), t => t.textContent);
   expect(names.sort()).toEqual(Object.keys(glossary).sort());
-  expect(container.querySelectorAll("dd .concept-toggle")).toHaveLength(names.length);
-  expect(container.querySelectorAll("article .concept-toggle")).toHaveLength(Object.keys(formulas).length);
+  expect(container.querySelectorAll(".concept-toggle")).toHaveLength(0);
   fireEvent.click(screen.getByText("Tra cứu thuật ngữ tài chính"));
+  await waitFor(() => expect(container.querySelectorAll("dd .concept-toggle")).toHaveLength(names.length));
+  expect(container.querySelectorAll("article .concept-toggle")).toHaveLength(0);
+  fireEvent.click(screen.getByText("Sổ công thức tài chính và kế toán"));
+  await waitFor(() => expect(container.querySelectorAll("article .concept-toggle")).toHaveLength(Object.keys(formulas).length));
   fireEvent.change(screen.getByRole("searchbox"), { target: { value: "Vốn gốc" } });
   fireEvent.click(screen.getByRole("button", { name: "Bài tập vận dụng · Vốn gốc" }));
   const practice = within(screen.getByRole("form"));
