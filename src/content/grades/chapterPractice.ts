@@ -15,7 +15,7 @@ const tasks: Record<string, [string, string, string, string]> = {
   "3/so-sanh": ["Hai đội nhặt 345 và 398 chai. Đội nhiều hơn nhặt hơn bao nhiêu chai?", "398-345", "53", "So sánh rồi lấy hiệu."],
   "3/nhan-chia": ["Chia đều 96 bút vào 8 hộp. Ba hộp có mấy bút?", "96/8*3", "36", "Mỗi hộp có 12 bút."],
   "3/mot-phan": ["Tặng một phần tư trong 32 nhãn vở. Còn mấy nhãn?", "32-32/4", "24", "Đã tặng 8 nhãn."],
-  "3/do": ["Bình 2 lít đã rót 750 ml. Còn mấy ml?", "2000-750", "1250", "Hai lít là 2000 ml."],
+  "3/do": ["Đoạn dây dài 2 m. Cắt đi 750 mm thì còn bao nhiêu milimét?", "2000-750", "1250", "Đổi hai mét thành 2000 mm rồi trừ phần dây đã cắt."],
   "3/hinh-3": ["Rào vườn chữ nhật dài 9 m, rộng 6 m, chừa cổng 2 m. Cần mấy mét rào?", "2*(9+6)-2", "28", "Trừ chiều rộng cổng khỏi chu vi."],
   "3/kha-nang": ["Túi chỉ có 3 bi đỏ và 2 bi xanh. Lấy không nhìn, không trả lại, ít nhất mấy viên để chắc chắn có bi đỏ?", "2+1", "3", "Có thể lấy cả hai bi xanh trước."],
   "3/dai-luong-3": ["Có 2 kg bột, lấy ra 750 g. Còn bao nhiêu gam bột?", "2*1000-750", "1250", "Đổi hai kilôgam thành hai nghìn gam rồi trừ số bột đã lấy."],

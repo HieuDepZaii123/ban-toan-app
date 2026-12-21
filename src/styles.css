@@ -779,7 +779,7 @@ html[data-lamp="on"] body::before {
 .grade-nav { display: flex; flex-wrap: wrap; gap: 12px; margin-block: 20px; }
 .grade-nav > a { flex: 1 1 220px; min-width: 0; }
 .grade-nav > a:last-child { text-align: right; }
-.grade-nav span, .grade-continue > span { font-size: .9rem; font-weight: 600; }
+.grade-nav > a > span, .grade-continue > span { font-size: .9rem; font-weight: 600; }
 .grade-tally { display: flex; flex-wrap: wrap; gap: 6px 20px; }
 .grade-tally strong { color: var(--accent); font-variant-numeric: tabular-nums; }
 .grade-complete { border-left: 3px solid var(--accent); padding: 10px 14px; background: var(--accent-soft); }

@@ -82,3 +82,20 @@ test("unreadable and full storage keep this session's completions and preserve p
   expect(markDone(1, "dem-10")).toBe(true);
   expect(JSON.parse(localStorage.getItem(key)!)).toEqual(["2/old", "1/so-sanh", "1/dem-10"]);
 });
+
+test("mixed practice requires both self-review and a correct answer, even if storage is full", async () => {
+  renderAt("/kien-thuc/2/so-sanh-tram", <GradeDesk />);
+  const drills = await practice();
+  for (const reveal of drills.getAllByText("Xem đáp án")) fireEvent.click(reveal);
+  for (const button of drills.getAllByText("Tôi đã đối chiếu lời giải")) fireEvent.click(button);
+  expect(drills.getByText("2/2")).toBeVisible();
+  expect(drills.getByText("0/1")).toBeVisible();
+  expect(readDone()).toEqual([]);
+  fireEvent.change(drills.getByRole("textbox"), { target: { value: "708" } });
+  vi.spyOn(Storage.prototype, "setItem").mockImplementationOnce(() => { throw new DOMException("Full", "QuotaExceededError"); });
+  fireEvent.click(drills.getByText("Kiểm tra"));
+  expect(drills.getByText(/chỉ giữ tiến độ/)).toBeVisible();
+  expect(readDone()).toEqual(["2/so-sanh-tram"]);
+  expect(localStorage.getItem(key)).toBeNull();
+  expect(markDone(2, "so-sanh-tram")).toBe(true);
+});

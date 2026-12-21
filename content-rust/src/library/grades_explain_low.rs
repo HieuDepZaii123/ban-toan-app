@@ -102,7 +102,7 @@ pub(super) static EXPLAIN_LOW: Node = Object(&[
         ("pit", Text("Bỏ quên chữ số $0$ ở giữa, như viết ba mươi nghìn không trăm linh năm thành $3005$.")),
     ])),
     ("lam-tron-3", Object(&[
-        ("why", Text("Làm tròn chọn số tròn gần nhất. Chữ số từ $5$ trở lên nghĩa là số đã đi quá nửa đường tới số tròn kế tiếp.")),
+        ("why", Text("Làm tròn đến số tròn gần nhất. Nếu chữ số ngay bên phải từ $5$ trở lên, ta đã đến hoặc qua điểm giữa nên làm tròn lên.")),
         ("pit", Text("Nhìn chữ số của chính hàng làm tròn thay vì chữ số ngay bên phải nó.")),
     ])),
     ("so-la-ma", Object(&[
@@ -119,19 +119,19 @@ pub(super) static EXPLAIN_LOW: Node = Object(&[
     ])),
     ("phan-nho", Object(&[
         ("why", Text("Chia một số thành các phần bằng nhau rồi lấy một phần. Số phần bằng nhau chính là số chia.")),
-        ("pit", Text("Nhân thay vì chia, như tính một phần ba của $12$ là $36$. Một phần của một số luôn nhỏ hơn số đó.")),
+        ("pit", Text("Đừng nhân với ba để tìm một phần ba. Chia $12$ thành ba phần bằng nhau, mỗi phần có $4$ đơn vị.")),
     ])),
     ("phan-lon", Object(&[
         ("why", Text("Càng chia thành nhiều phần bằng nhau thì mỗi phần càng nhỏ. Một phần chín của một số là số đó chia cho chín.")),
-        ("pit", Text("Cho rằng một phần chín lớn hơn một phần năm vì chín lớn hơn năm. Mẫu càng lớn thì mỗi phần càng nhỏ.")),
+        ("pit", Text("Khi chia cùng một chiếc bánh thành các phần bằng nhau, chia chín phần thì mỗi phần nhỏ hơn khi chia năm phần.")),
     ])),
     ("don-vi-do", Object(&[
-        ("why", Text("Mỗi đơn vị lớn chứa đúng mười đơn vị liền sau nó. Đổi sang đơn vị nhỏ hơn thì cần nhiều đơn vị hơn, nên nhân.")),
+        ("why", Text("Một mét bằng mười đềximét. Mỗi đềximét lại bằng mười xentimét nên một mét bằng một trăm xentimét.")),
         ("pit", Text("Cộng hai số đo khác đơn vị mà không đổi trước, như cộng mét với xentimét.")),
     ])),
     ("chu-vi-3", Object(&[
         ("why", Text("Đi hết một vòng quanh hình chữ nhật là đi qua hai cạnh dài và hai cạnh ngắn. Nửa vòng gồm một dài một rộng.")),
-        ("pit", Text("Nhân dài với rộng, là công thức diện tích. Chu vi là cộng các cạnh: $(a+b)\\times 2$.")),
+        ("pit", Text("Nhân chiều dài với chiều rộng sẽ ra diện tích. Để tính chu vi, cộng độ dài bốn cạnh theo công thức $(a+b)\\times 2$.")),
     ])),
     ("trung-diem", Object(&[
         ("why", Text("Trung điểm cắt đoạn thẳng thành hai đoạn bằng nhau. Hai đoạn bằng nhau ghép lại đủ cả đoạn, nên mỗi đoạn bằng một nửa.")),
@@ -147,7 +147,7 @@ pub(super) static EXPLAIN_LOW: Node = Object(&[
     ])),
     ("chan-chan", Object(&[
         ("why", Text("Một việc chắc chắn khi không còn kết quả nào ngược lại, và không thể khi không có kết quả nào thuận.")),
-        ("pit", Text("Gọi một việc là chắc chắn chỉ vì nó hay xảy ra. Chỉ cần còn một kết quả không thuận thì đó là có thể.")),
+        ("pit", Text("Một việc hay xảy ra vẫn có thể không xảy ra. Chỉ cần có một trường hợp ngoại lệ thì sự việc ấy chưa chắc chắn.")),
     ])),
     ("so-kha-nang", Object(&[
         ("why", Text("Khi mỗi viên đều có cơ hội được rút như nhau, việc có nhiều viên thuận hơn thì có nhiều cách xảy ra hơn.")),
