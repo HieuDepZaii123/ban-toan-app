@@ -23,7 +23,7 @@ try{
     ["parallel","ABCD","snapshot",true],
     ["perpendicular","ABCD","snapshot",false]
   ] as const){
-    const r=await post({kind,path:path(order),links:scope==="construction"?links:[]});
+    const r=await post({kind,path:path(order),links:scope==="construction"?links:[],inputs:path("AB")});
     const actual=await r.json();
     console.log(kind,order,actual);
     assert.deepEqual(actual,{scope,verified});

@@ -71,5 +71,22 @@
  "Ma trận $\\begin{pmatrix}2&1\\\\5&3\\end{pmatrix}$ có định thức $2\\cdot3-1\\cdot5=1$, nên nó khả nghịch.": "行列 $\\begin{pmatrix}2&1\\\\5&3\\end{pmatrix}$ の行列式は $2\\cdot3-1\\cdot5=1$ なので、逆行列が存在します。",
  "Có đúng $n$ vectơ trong không gian $n$ chiều chưa bảo đảm chúng là cơ sở. Cần kiểm tra độc lập tuyến tính hoặc kiểm tra định thức ma trận tạo bởi các vectơ cột.": "ベクトルがちょうど $n$ 本あっても、$n$ 次元空間の基底になるとは限りません。線形独立かどうかを調べましょう。各ベクトルを列に並べた行列の行列式がゼロでないことを確かめても判定できます。",
  "Số $\\lambda$ là giá trị riêng của ma trận vuông $A$ nếu tồn tại vectơ $v\\neq0$ sao cho $Av=\\lambda v$. Vectơ $v$ khi đó gọi là vectơ riêng ứng với $\\lambda$.": "数 $\\lambda$ が正方行列 $A$ の固有値であるとは、ゼロでないベクトル $v\\neq0$ があり、$Av=\\lambda v$ が成り立つことです。この $v$ を $\\lambda$ に対応する固有ベクトルといいます。",
- "Viết $A-\\lambda I$, tính định thức, giải phương trình đặc trưng để được $\\lambda$, rồi giải $(A-\\lambda I)v=0$ để tìm vectơ riêng tương ứng.": "$A-\\lambda I$ を書き、行列式を計算します。固有方程式を解いて $\\lambda$ を求め、次に $(A-\\lambda I)v=0$ を解いて零ベクトル以外の解を取り出します。これが対応する固有ベクトルです。"
+ "Viết $A-\\lambda I$, tính định thức, giải phương trình đặc trưng để được $\\lambda$, rồi giải $(A-\\lambda I)v=0$ để tìm vectơ riêng tương ứng.": "$A-\\lambda I$ を書き、行列式を計算します。固有方程式を解いて $\\lambda$ を求め、次に $(A-\\lambda I)v=0$ を解いて零ベクトル以外の解を取り出します。これが対応する固有ベクトルです。",
+ "Toán của học máy": "機械学習の数学",
+ "Dữ liệu là ma trận": "データを行列で表す",
+ "Lớp tuyến tính": "線形層",
+ "Tích vô hướng và độ tương đồng": "内積と類似度",
+ "Hồi quy bình phương nhỏ nhất": "最小二乗法による回帰",
+ "Giảm chiều bằng SVD": "特異値分解による次元削減",
+ "Chuẩn hoá và số điều kiện": "スケーリングと条件数",
+ "Một bước dự đoán": "予測の計算例",
+ "Xếp mỗi mẫu thành một hàng của ma trận $X\\in\\mathbb R^{n\\times d}$. Có $n$ mẫu và $d$ đặc trưng. Với một cột trọng số $w\\in\\mathbb R^d$, tích $Xw$ có một giá trị cho mỗi mẫu.": "各標本を $X\\in\\mathbb R^{n\\times d}$ の1行に並べる。標本数は $n$、特徴量の数は $d$。重みの列ベクトル $w\\in\\mathbb R^d$ に対し、積 $Xw$ は各標本につき一つの値をもつ。",
+ "Với một đầu ra và độ lệch vô hướng $b$, dự đoán là $\\hat y=Xw+b\\mathbf1_n$, trong đó $\\mathbf1_n$ gồm toàn số 1. Khi giữ các đặc trưng khác cố định, tăng đặc trưng thứ j thêm một đơn vị làm dự đoán thay đổi một lượng $w_j$.": "出力が一つでバイアスがスカラー $b$ のとき、予測値は $\\hat y=Xw+b\\mathbf1_n$。ここで $\\mathbf1_n$ は全成分が1のベクトル。他の特徴量を固定して第j特徴量を1増やすと、予測値は $w_j$ だけ変化する。",
+ "Tích vô hướng $u\\cdot v=\\sum_i u_iv_i$ phụ thuộc cả hướng lẫn độ dài. Với hai vectơ khác 0, độ tương đồng cosin là $\\frac{u\\cdot v}{\\|u\\|\\|v\\|}$. Nhân một vectơ với số dương giữ nguyên cosin, nhưng thường đổi tích vô hướng.": "内積 $u\\cdot v=\\sum_i u_iv_i$ は向きと長さの両方に依存する。零でない二つのベクトルのコサイン類似度は $\\frac{u\\cdot v}{\\|u\\|\\|v\\|}$。一方を正の定数倍しても余弦は変わらないが、内積は一般に変化する。",
+ "Gộp hệ số tự do vào ma trận thiết kế bằng một cột toàn số 1 nếu cần. Cực tiểu hóa $\\|Xw-y\\|_2^2$ dẫn đến $X^T(Xw-y)=0$. Nếu các cột độc lập tuyến tính thì nghiệm duy nhất là $w=(X^TX)^{-1}X^Ty$. Khi phụ thuộc tuyến tính, giả nghịch đảo cho nghiệm có chuẩn nhỏ nhất.": "切片が必要なら計画行列に全成分が1の列を加える。$\\|Xw-y\\|_2^2$ を最小化すると $X^T(Xw-y)=0$ を得る。列が一次独立なら解は $w=(X^TX)^{-1}X^Ty$ で一意。従属なら疑似逆行列で最小ノルムの解が得られる。",
+ "Phân rã $X=U\\Sigma V^T$. Giữ $k$ giá trị kỳ dị lớn nhất cùng các vectơ kỳ dị tương ứng cho một xấp xỉ tốt nhất có hạng không quá $k$ theo chuẩn Frobenius. Khi dùng SVD cho phân tích thành phần chính, trước hết trừ trung bình từng cột.": "$X=U\\Sigma V^T$ と分解する。大きい順に $k$ 個の特異値と対応する特異ベクトルを残すと、階数が高々 $k$ の行列の中でフロベニウスノルムに関して最良の近似の一つになる。主成分分析では先に各列の平均を引く。",
+ "Chênh lệch lớn về thang đo có thể làm bài toán nhạy với nhiễu. Chuẩn hóa có thể giúp, song các cột gần phụ thuộc vẫn gây khó khăn. Hãy tách dữ liệu trước, ước lượng tham số chuẩn hóa trên tập huấn luyện rồi dùng lại chúng cho tập kiểm tra.": "特徴量の尺度の差が大きいとノイズに敏感になることがある。尺度をそろえても、列がほぼ一次従属なら問題は残る。先にデータを分割し、訓練データから求めた変換のパラメータをテストデータにも使う。",
+ "Với $X=\\begin{pmatrix}1&2\\\\1&3\\end{pmatrix}$ và $w=(4,5)^T$, ta có $Xw=(14,19)^T$. Xét riêng ba điểm $(1,1),(2,2),(3,2)$. Đường thẳng bình phương nhỏ nhất là $\\hat y=\\frac23+\\frac12x$. Các sai lệch dự đoán trừ quan sát là $(1,-2,1)/6$. Tổng sai lệch và tổng sai lệch nhân với hoành độ đều bằng 0.": "$X=\\begin{pmatrix}1&2\\\\1&3\\end{pmatrix}$、$w=(4,5)^T$ なら $Xw=(14,19)^T$。別の例として3点 $(1,1),(2,2),(3,2)$ に直線を当てはめる。最小二乗直線は $\\hat y=\\frac23+\\frac12x$。予測値から観測値を引くと $(1,-2,1)/6$ となり、この差の和もxをかけた差の和も0になる。",
+ "Dự đoán trên n mẫu với hệ số tự do chung có dạng $\\hat y=Xw+b\\mathbf1_n$. Kiểm tra số hàng của X bằng số phần tử của vectơ đích.": "n個の標本に共通の切片を使うと予測値は $\\hat y=Xw+b\\mathbf1_n$。Xの行数と目的変数のベクトルの長さをそろえる。",
+ "Khi $X^TX$ khả nghịch, nghiệm bình phương nhỏ nhất là $w=(X^TX)^{-1}X^Ty$. Nếu không, có thể dùng giả nghịch đảo của X.": "$X^TX$ が正則なら最小二乗解は $w=(X^TX)^{-1}X^Ty$。そうでなければXの疑似逆行列が使える。"
 }

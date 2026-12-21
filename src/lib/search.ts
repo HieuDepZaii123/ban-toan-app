@@ -3,6 +3,9 @@ import { formulaGroups } from "../content/formulaBook.ts";
 import { GRADES, loadGradeBook } from "../content/grades/load.ts";
 import { methodsData } from "../methods/catalog.ts";
 import { sciences } from "../science/catalog.ts";
+import { entries as fieldworkEntries } from "../science/fieldwork/entries.ts";
+import { projectIndex } from "../science/fieldwork/projectIndex.ts";
+import { studySkills } from "../science/fieldwork/studySkills.ts";
 import { programHref, programTopics } from "../science/programmingIndex.ts";
 import { NAV_GROUPS } from "../ui/navLinks.ts";
 import { simulations, simulationHref } from "../simulations/catalog.ts";
@@ -151,6 +154,98 @@ function staticDocs(): SearchDoc[] {
         [science.title, science.titleEn, science.blurb, science.blurbEn],
       ),
     );
+  }
+
+  const scienceById = new Map(sciences.map((item) => [item.id, item]));
+
+  for (const entry of fieldworkEntries) {
+    const topic = scienceById.get(entry.topic);
+    docs.push(doc({
+      id: `science:case:${entry.id}`,
+      kind: "science",
+      title: entry.title[0],
+      titleEn: entry.title[1],
+      detail: `Tình huống thực tế · ${topic?.title ?? entry.topic}`,
+      detailEn: `Case study · ${topic?.titleEn ?? entry.topic}`,
+      href: `/khoa-hoc/${entry.topic}?case=${entry.id}`,
+      weight: 1.7,
+    }, [entry.title[0], entry.title[1]], [
+      entry.title[0], entry.title[1], entry.keywords,
+      topic?.title ?? "", topic?.titleEn ?? "",
+      "tình huống thực tế chuyên sâu case study checkpoint",
+    ]));
+  }
+
+  for (const item of projectIndex) {
+    const topic = scienceById.get(item.topic);
+    docs.push(doc({
+      id: `science:project:${item.topic}`,
+      kind: "science",
+      title: item.title[0],
+      titleEn: item.title[1],
+      detail: `Dự án thực hành · ${topic?.title ?? item.topic}`,
+      detailEn: `Applied project · ${topic?.titleEn ?? item.topic}`,
+      href: `/khoa-hoc/${item.topic}?du-an=1`,
+      weight: 1.75,
+    }, [item.title[0], item.title[1]], [
+      item.title[0], item.title[1], item.tags,
+      topic?.title ?? "", topic?.titleEn ?? "",
+      "dự án thực hành project dữ liệu csv",
+    ]));
+  }
+
+  for (const method of studySkills.methods) {
+    docs.push(doc({
+      id: `science:study:${method.id}`,
+      kind: "science",
+      title: method.title[0],
+      titleEn: method.title[1],
+      detail: "Kỹ năng học hiệu quả",
+      detailEn: "Effective study skills",
+      href: "/khoa-hoc?phan=ky-nang",
+      weight: 1.5,
+    }, [method.title[0], method.title[1]], [
+      method.title[0], method.title[1], method.why[0], method.why[1],
+      ...method.how.flat(), method.evidence[0], method.evidence[1],
+      "kỹ năng học phương pháp học hiệu quả study skills learning how to learn",
+    ]));
+  }
+
+  for (const block of [studySkills.session, studySkills.week]) {
+    const id = block === studySkills.session ? "session" : "week";
+    docs.push(doc({
+      id: `science:study:${id}`,
+      kind: "science",
+      title: block.title[0],
+      titleEn: block.title[1],
+      detail: id === "session" ? "Mẫu buổi tự học" : "Lịch tự học bảy ngày",
+      detailEn: id === "session" ? "Study session template" : "Seven-day study plan",
+      href: "/khoa-hoc?phan=ky-nang",
+      weight: 1.45,
+    }, [block.title[0], block.title[1]], [
+      block.title[0], block.title[1], block.intro[0], block.intro[1],
+      ...block.steps.flat(), "kỹ năng học lịch học mẫu buổi học study plan schedule",
+    ]));
+  }
+
+  for (const [track, tips] of Object.entries(studySkills.tracks)) {
+    const topic = sciences.find((item) => item.id === track);
+    const titleVi = `Kỹ năng học: ${topic?.title ?? track}`;
+    const titleEn = `Study skills: ${topic?.titleEn ?? track}`;
+    docs.push(doc({
+      id: `science:study:track:${track}`,
+      kind: "science",
+      title: titleVi,
+      titleEn,
+      detail: "Mẹo học riêng theo mảng",
+      detailEn: "Study tips for this area",
+      href: `/khoa-hoc/${track}?phan=ky-nang`,
+      weight: 1.5,
+    }, [titleVi, titleEn], [
+      titleVi, titleEn, topic?.title ?? "", topic?.titleEn ?? "",
+      tips.do[0], tips.do[1], tips.avoid[0], tips.avoid[1], tips.check[0], tips.check[1],
+      "kỹ năng học mẹo học study skills tips",
+    ]));
   }
 
   for (const topic of programTopics) {

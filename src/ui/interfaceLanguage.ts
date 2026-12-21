@@ -36,9 +36,9 @@ export function useInterfaceLanguage(): InterfaceLanguage {
 
 const labels: Record<string, [string, string]> = {
   "Areas alongside maths.": ["Les sciences et les maths", "数学とつながる分野"],
-  "From programming, data, physics, chemistry and biology to statistics, finance, accounting, everyday life and machine learning. Each area offers three levels of study.": [
-    "Explore la programmation, les données, la physique, la chimie, la biologie, les statistiques, la finance, la comptabilité, la vie quotidienne ou l’apprentissage automatique. Chaque domaine propose trois niveaux.",
-    "プログラミング、データ、物理、化学、生物、統計、金融、会計、日々の暮らし、機械学習を取り上げます。どの分野も三つのレベルから選べます。",
+  "From programming, data, physics, chemistry and biology to statistics, finance, accounting, everyday life and machine learning. Each area offers three levels of study, case studies, an applied project and study skills.": [
+    "Explore la programmation, les données, la physique, la chimie, la biologie, les statistiques, la finance, la comptabilité, la vie quotidienne ou l’apprentissage automatique. Chaque domaine propose trois niveaux d’étude, des études de cas, un projet appliqué et des méthodes d’apprentissage.",
+    "プログラミング、データ、物理、化学、生物、統計、金融、会計、日々の暮らし、機械学習を取り上げます。どの分野も三つのレベルに加えて、ケーススタディ、実践プロジェクト、学習のしかたを学べます。",
   ],
   "Skip to content": ["Aller au contenu", "本文へ"], "Science · Bàn Toán": ["Sciences · Bàn Toán", "科学 · Bàn Toán"],
   "← Science areas": ["← Domaines scientifiques", "← 科学の分野"], "Back to Science": ["Retour aux sciences", "科学に戻る"],
@@ -106,6 +106,34 @@ const labels: Record<string, [string, string]> = {
   Clear: ["Effacer", "クリア"], "Popular searches": ["Recherches fréquentes", "よく検索される語句"],
   "Searching…": ["Recherche en cours…", "検索中…"], "All results": ["Tous les résultats", "すべての検索結果"],
   "↑↓ to choose · Enter to open · Esc to close": ["↑↓ choisir · Entrée ouvrir · Échap fermer", "↑↓ 選択 · Enter 開く · Esc 閉じる"],
+  References: ["Références", "参考文献"], Source: ["Source", "出典"],
+  "Not yet. Try again or open the hint.": ["Pas encore. Réessaie ou ouvre l’indice.", "まだです。もう一度試すか、ヒントを開こう。"],
+  "Show hint": ["Afficher l’indice", "ヒントを見る"], "Hide hint": ["Masquer l’indice", "ヒントを閉じる"],
+  "Show solution": ["Voir la solution", "解答を見る"],
+  "Key idea": ["Idée clé", "ポイント"], Rule: ["Règle", "ルール"], "Worked example": ["Exemple guidé", "例題"],
+  "Common trap": ["Piège fréquent", "よくあるまちがい"], Checkpoint: ["Point de contrôle", "確認問題"],
+  "printed output": ["sortie imprimée", "出力結果"], "Applied project": ["Projet appliqué", "実践プロジェクト"],
+  "Download CSV data": ["Télécharger les données CSV", "CSVデータをダウンロード"],
+  "Project data table": ["Tableau de données du projet", "プロジェクトのデータ表"],
+  "Project data": ["Données du projet", "プロジェクトのデータ"],
+  "Raw CSV to copy": ["CSV brut à copier", "コピー用の元CSV"], Tasks: ["Étapes", "作業手順"],
+  Deliverable: ["Livrable", "提出物"], Extension: ["Pour aller plus loin", "発展"],
+  "Python cross-check": ["Vérification en Python", "Pythonで答え合わせ"],
+  "The code assumes `rows` holds the CSV rows read with csv.DictReader. Its printed output matches the two checkpoint answers.": [
+    "Le code suppose que `rows` contient les lignes du CSV lues avec csv.DictReader. La sortie imprimée correspond aux deux réponses des points de contrôle.",
+    "コードは、`rows` に csv.DictReader で読み込んだ CSV の行が入っていることを前提にしています。出力結果は二つの確認問題の答えと一致します。",
+  ],
+  "Tips for this area": ["Conseils pour ce domaine", "この分野のコツ"], Do: ["À faire", "やること"],
+  Avoid: ["À éviter", "避けること"], "Self-check": ["Auto-vérification", "自己チェック"],
+  "Case studies: real-world decisions": ["Études de cas : décisions réelles", "ケーススタディ：現実の判断"],
+  "Each case gives the key idea, rule, worked example, common trap and a checkpoint. Open a case by its title.": [
+    "Chaque cas donne l’idée clé, la règle, un exemple guidé, un piège fréquent et un point de contrôle. Ouvre un cas par son titre.",
+    "各ケースには、ポイント、ルール、例題、よくあるまちがい、確認問題があります。タイトルを押して開きましょう。",
+  ],
+  "Evidence-based methods, a session template and a 7-day plan": [
+    "Méthodes fondées sur la recherche, modèle de séance et plan sur 7 jours",
+    "裏づけのある学習法、1回分の進め方、7日間プラン",
+  ],
 };
 export function uiText(lang: InterfaceLanguage, vi: string, en: string) {
   if (lang === "vi") return vi;

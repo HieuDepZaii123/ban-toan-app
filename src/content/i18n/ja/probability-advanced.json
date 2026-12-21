@@ -68,5 +68,20 @@
  "Đưa giá trị về biến chuẩn hóa $Z$, xác định khoảng tương ứng trên phân phối chuẩn tắc, rồi dùng bảng hoặc phần mềm. Luôn kiểm tra lại hướng bất đẳng thức.": "値を標準化して $Z$ に変換し、標準正規分布のどの区間に当たるかを調べます。表やソフトウェアで確率を求め、不等号の向きも確認しましょう。",
  "Với $X\\sim N(10,4)$ và $x=14$, ta có $\\sigma=2$ nên $Z=(14-10)/2=2$. Giá trị này nằm hai độ lệch chuẩn phía trên trung bình.": "$X\\sim N(10,4)$で$x=14$のとき、標準偏差は$\\sigma=2$なので、$Z=(14-10)/2=2$です。この値は平均よりも標準偏差の2倍だけ大きいことがわかります。",
  "Tính trung bình và độ lệch chuẩn của trung bình mẫu, chuẩn hóa biến quan tâm, rồi dùng phân phối chuẩn tắc. Luôn nêu rõ đây là xấp xỉ khi mẫu hữu hạn.": "標本平均の期待値と標準偏差を求め、標本平均を標準化して標準正規分布を使います。有限の標本にこの定理を使うときは、近似であることを明記します。",
- "Chuẩn hóa phân phối chuẩn bằng $Z=\\frac{X-\\mu}{\\sigma}$ khi $\\sigma>0$.": "正規分布の標準化には $Z=\\frac{X-\\mu}{\\sigma}$ を使います。ただし $\\sigma>0$ とします。"
+ "Chuẩn hóa phân phối chuẩn bằng $Z=\\frac{X-\\mu}{\\sigma}$ khi $\\sigma>0$.": "正規分布の標準化には $Z=\\frac{X-\\mu}{\\sigma}$ を使います。ただし $\\sigma>0$ とします。",
+ "Học máy và xác suất": "機械学習と確率",
+ "Hợp lý cực đại": "最尤法",
+ "Entropy chéo": "交差エントロピー",
+ "Bayes cho bộ phân loại": "分類におけるベイズの定理",
+ "Đánh giá mô hình": "モデルの評価",
+ "So với đường cơ sở": "基準との比較",
+ "Cái giá của một dự đoán sai đầy tự tin": "自信過剰な誤りの損失",
+ "Với các quan sát độc lập cùng mô hình, $L(\\theta)=\\prod_i p_\\theta(x_i)$. Ở đây p là hàm khối xác suất cho dữ liệu rời rạc hoặc mật độ cho dữ liệu liên tục. Khi các thừa số dương, logarit biến tích thành tổng và bảo toàn thứ tự.": "同じモデルから得た独立な観測では $L(\\theta)=\\prod_i p_\\theta(x_i)$。pは離散型では確率質量関数、連続型では確率密度。各因子が正なら対数を取ると積が和になり、大小関係も保たれる。",
+ "Dùng logarit tự nhiên. Với nhãn chỉ báo y và xác suất dự đoán p, entropy chéo là $H=-\\sum_i y_i\\ln p_i$. Khi chỉ có một lớp đúng c, $H=-\\ln p_c$ nếu $p_c>0$. Khi xác suất lớp đúng tiến về 0, mất mát tăng không bị chặn.": "自然対数を使う。指示変数yと予測確率pの交差エントロピーは $H=-\\sum_i y_i\\ln p_i$。正解クラスがcだけなら $H=-\\ln p_c$ となる。ただし $p_c>0$。正解クラスの確率が0に近づくと損失は限りなく大きくなる。",
+ "Với dữ liệu rời rạc và $P(x)>0$, công thức Bayes cho $P(C\\mid x)=P(x\\mid C)P(C)/P(x)$ khi $P(C)>0$. Nếu mọi lỗi phân loại có cùng chi phí, chọn một lớp có xác suất hậu nghiệm lớn nhất sẽ giảm thiểu xác suất sai tại x.": "離散データで $P(x)>0$ のとき、ベイズの定理より $P(C\\mid x)=P(x\\mid C)P(C)/P(x)$。ただし $P(C)>0$。全ての誤分類のコストが等しければ、事後確率が最大のクラスを選ぶとxでの誤りの確率が最小になる。",
+ "Ước lượng tham số trên tập huấn luyện, chọn mô hình bằng tập xác thực hoặc kiểm định chéo. Giữ riêng tập kiểm tra để đánh giá cuối cùng. Chênh lệch lớn giữa hai kết quả có thể do học quá khớp hoặc do phân phối dữ liệu thay đổi.": "訓練データでパラメータを推定し、検証データまたは交差検証でモデルを選ぶ。テストデータは最終評価まで分けておく。訓練時との大きな差は過学習や分布の変化を示すことがある。",
+ "Nếu lớp chiếm đa số lúc huấn luyện cũng chiếm $80\\%$ tập kiểm tra thì luôn chọn lớp đó đạt $80\\%$. Mô hình đạt $85\\%$ chỉ hơn mốc này $5$ điểm phần trăm. Cần xem riêng tỉ lệ phát hiện lớp thiểu số.": "訓練時の多数派クラスがテストデータの $80\\%$ を占めるなら、常にそのクラスを選ぶと正解率は $80\\%$。正解率 $85\\%$ のモデルは $5$ ポイント上回る。少数派クラスをどれだけ検出できるかも調べよう。",
+ "Xác suất dự đoán cho lớp đúng là 0,9 thì $-\\ln(0{,}9)\\approx0{,}105$. Nếu giảm xuống 0,1 thì $-\\ln(0{,}1)\\approx2{,}303$. Tỉ số hai mức mất mát xấp xỉ 21,85.": "正解クラスの確率が0.9なら $-\\ln(0.9)\\approx0.105$。0.1なら $-\\ln(0.1)\\approx2.303$。後者の損失は前者の約21.85倍となる。",
+ "Giữ dữ liệu quan sát cố định và thay đổi tham số để cực đại hóa hàm hợp lý. Với hàm hợp lý dương, lấy logarit không làm đổi tập điểm cực đại toàn cục.": "観測値を固定し、パラメータを変えて尤度を最大化する。尤度が正なら対数を取っても大域的な最大点の集合は変わらない。",
+ "Khi có một lớp đúng và xác suất dự đoán cho lớp đó là $p>0$, mất mát entropy chéo dùng logarit tự nhiên bằng $-\\ln p$.": "正解クラスが一つでその予測確率が $p>0$ なら、自然対数を使った交差エントロピーは $-\\ln p$ となる。"
 }

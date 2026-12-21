@@ -1,3 +1,4 @@
+import { ChapterInsight } from "./ChapterInsight.tsx";
 import { matchesGradeAnswer } from "./gradeAnswer.ts";
 import { applicationFor } from "../content/grades/applications.ts";
 import { Everyday } from "../content/i18n/Everyday.tsx";
@@ -104,7 +105,7 @@ export function GradeDesk() {
       </Suspense>
     </PageFrame>
   );
-  return <LessonView reading={reading} key={found.lesson.id} book={book} chapterTitle={tr(lang, found.chapter)} lesson={found.lesson} />;
+  return <LessonView reading={reading} key={found.lesson.id} book={book} chapterId={found.chapter.id} chapterTitle={tr(lang, found.chapter)} lesson={found.lesson} />;
 }
 
 function useDone(): string[] {
@@ -187,6 +188,7 @@ function GradeIndex({ book }: { book: GradeBook }) {
         <section key={chapter.id} className="stream">
           <h2><MathText text={tr(lang, chapter)} /></h2>
           <p><A href={`/nghien-cuu?lop=${book.grade}&muc=c-${chapter.id}`}>{t(ui, "Dự án nghiên cứu của chương", "Chapter research project")}</A></p>
+          <ChapterInsight book={book} chapterId={chapter.id} />
           <div className="study-list">
             {chapter.lessons.map((lesson) => {
               const ready = done.includes(`${book.grade}/${lesson.id}`);
@@ -235,7 +237,7 @@ const gradeLabs = {
   "hoc-may-12": "tune",
 } as const;
 
-function LessonView({ book, chapterTitle, lesson, reading }: { reading: ReturnType<typeof useReading>; book: GradeBook; chapterTitle: string; lesson: GradeBook["chapters"][number]["lessons"][number] }) {
+function LessonView({ book, chapterId, chapterTitle, lesson, reading }: { chapterId: string; reading: ReturnType<typeof useReading>; book: GradeBook; chapterTitle: string; lesson: GradeBook["chapters"][number]["lessons"][number] }) {
   const lang = useLang();
   const ui = useInterfaceLanguage();
   const lab = gradeLabs[lesson.id as keyof typeof gradeLabs];
@@ -284,6 +286,7 @@ function LessonView({ book, chapterTitle, lesson, reading }: { reading: ReturnTy
       {lesson.examples.map((example, index) => (
         <ExampleBlock key={example.prompt} example={example} index={index} />
       ))}
+      <ChapterInsight book={book} chapterId={chapterId} lessonId={lesson.id} comparing={reading.comparing} />
       <article className="tool-card">
         <h2>{t(ui, "Tự luyện", "Practice")}</h2>
         <p className="lecture-note">{t(ui, "Điểm", "Score")} {correct.filter(Boolean).length}/{lesson.drills.length}</p>
