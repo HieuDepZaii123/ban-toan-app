@@ -1,4 +1,3 @@
-import { num } from "./num.ts";
 import type { Study } from "./types.ts";
 
 const R = String.raw;
@@ -8,9 +7,12 @@ function mean(values: readonly number[]): number {
   return values.reduce((sum, value) => sum + value, 0) / values.length;
 }
 
-function variance(values: readonly number[]): number {
+/** The figure and notebook always transform the original five values, never a previous trial. */
+export function transformedSample(scale: number, shift: number) {
+  const values = BASE.map((x) => scale * x + shift);
   const center = mean(values);
-  return values.reduce((sum, value) => sum + (value - center) * (value - center), 0) / values.length;
+  const variance = mean(values.map((x) => (x - center) ** 2));
+  return { values, mean: center, variance, sd: Math.sqrt(variance) };
 }
 
 /** Hai phép kiểm cho thống kê mô tả: tịnh tiến không đổi phương sai, đổi thang đo làm phương sai đổi bình phương. */
@@ -24,8 +26,8 @@ export const statsStudies: Study[] = [
     questionEn: R`Add the same number $k$ to every point in $1,2,3,4,5$. How do the arithmetic mean and population variance change?`,
     hint: R`Kéo $k$. Ghi $k$, trung bình và phương sai. Độ lệch từng điểm tới trung bình không đổi.`,
     hintEn: R`Drag $k$. Record $k$, the mean, and variance. Each point's deviation from the mean is unchanged.`,
-    block: R`Cần số điểm $n>0$; ở đây cố định $n=5$.`,
-    blockEn: R`The number of points must satisfy $n>0$; here $n=5$ is fixed.`,
+    block: R`Chọn số $k$ hữu hạn.`,
+    blockEn: R`Choose a finite shift $k$.`,
     preset: { k: 0 },
     controls: ["k"],
     guesses: [
@@ -41,10 +43,10 @@ export const statsStudies: Study[] = [
     ],
     plotX: "k",
     plotY: "mean",
-    measure: (params) => {
-      const k = num(params, "k");
-      const values = BASE.map((value) => k + value);
-      return { k, mean: mean(values), variance: variance(values) };
+    measure: ({ k }) => {
+      if (k === undefined || !Number.isFinite(k)) return null;
+      const { mean, variance } = transformedSample(1, k);
+      return { k, mean, variance };
     },
     formula: (k) => k + 3,
     tol: 1e-9,
@@ -81,11 +83,10 @@ export const statsStudies: Study[] = [
     ],
     plotX: "s",
     plotY: "variance",
-    measure: (params) => {
-      const s = num(params, "s");
-      const values = BASE.map((value) => s * value);
-      const spread = variance(values);
-      return { s, mean: mean(values), variance: spread, sd: Math.sqrt(spread) };
+    measure: ({ s }) => {
+      if (s === undefined || !Number.isFinite(s)) return null;
+      const { mean, variance, sd } = transformedSample(s, 0);
+      return { s, mean, variance, sd };
     },
     formula: (s) => 2 * s * s,
     tol: 1e-9,
