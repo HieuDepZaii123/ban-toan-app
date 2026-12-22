@@ -104,6 +104,9 @@ assert.deepEqual(added.sort(), ["GROQ_API_KEY", "VITE_X"]);
 /* Định tuyến middleware. */
 assert.equal(routeFor("/api/chat")?.prefix, "/api/chat");
 assert.equal(routeFor("/api/premium/create")?.prefix, "/api/premium");
+assert.equal(routeFor("/api/health")?.prefix, "/api/health");
+assert.equal(routeFor("/api/health/extra"), null);
+assert.equal(routeFor("/api/healthz"), null);
 assert.equal(routeFor("/api/chatty"), null);
 assert.equal(routeFor("/luyen-thpt"), null);
 
@@ -113,6 +116,9 @@ const config: { rewrites: { source: string; destination: string }[] } =
 const board = config.rewrites.find(({ source }) => source === "/api/board-lean");
 assert.ok(board);
 assert.equal(board.destination, "/api/chat?do=board-lean");
+const health = config.rewrites.find(({ source }) => source === "/api/health");
+assert.ok(health);
+assert.equal(health.destination, "/api/chat?do=health");
 const api = createServer(chatEndpoint);
 await new Promise<void>((resolve) => api.listen(0, "127.0.0.1", resolve));
 try {

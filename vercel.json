@@ -20,6 +20,7 @@
     }
   ],
   "rewrites": [
+    { "source": "/api/health", "destination": "/api/chat?do=health" },
     { "source": "/api/board-lean", "destination": "/api/chat?do=board-lean" },
     { "source": "/dai-hoc", "destination": "/dai-hoc/index.html" },
     { "source": "/en/dai-hoc", "destination": "/en/dai-hoc/index.html" },
