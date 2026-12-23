@@ -53,7 +53,7 @@ test("shows playback controls, scrubs progress, and respects reduced motion", ()
     const { container } = render(<ApplicationFigure lesson="12/dien-tich" />);
     const controls = container.querySelector<HTMLElement>(".sketch-controls")!;
     const button = controls.querySelector("button")!;
-    const slider = controls.querySelector("input[type='range']")!;
+    const slider = controls.querySelector<HTMLInputElement>("input[type='range']")!;
 
     expect(controls.hidden).toBe(false);
     expect(button.textContent?.trim()).toBe("Phát lại");
