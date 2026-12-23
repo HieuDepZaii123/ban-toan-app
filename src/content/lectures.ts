@@ -151,6 +151,18 @@ export const scienceLectures: Record<ScienceId, [LectureVideo, LectureVideo]> = 
     { slot: "ke-toan-basic", youtubeId: "", title: "Tài sản, nợ và vốn chủ sở hữu", level: "basic" },
     { slot: "ke-toan-exam", youtubeId: "", title: "Doanh thu, lợi nhuận và dòng tiền", level: "exam" },
   ],
+  "dinh-luong": [
+    { slot: "dinh-luong-basic", youtubeId: "", title: "Biến động theo điểm phần trăm", level: "basic" },
+    { slot: "dinh-luong-exam", youtubeId: "", title: "So sánh các kịch bản rủi ro", level: "exam" },
+  ],
+  "thuat-toan": [
+    { slot: "thuat-toan-basic", youtubeId: "", title: "Chi phí của một vòng lặp", level: "basic" },
+    { slot: "thuat-toan-exam", youtubeId: "", title: "Tìm kiếm nhị phân trên dãy đã sắp", level: "exam" },
+  ],
+  "lap-trinh-web": [
+    { slot: "lap-trinh-web-basic", youtubeId: "", title: "Từ tệp HTML đến trang web", level: "basic" },
+    { slot: "lap-trinh-web-exam", youtubeId: "", title: "Đo thời gian chờ và kiểm tra phản hồi", level: "exam" },
+  ],
   "may-hoc": [
     { slot: "may-hoc-basic", youtubeId: "", title: "Dữ liệu, ma trận và một mô hình dự đoán", level: "basic" },
     { slot: "may-hoc-exam", youtubeId: "", title: "Gradient descent và entropy chéo", level: "exam" },

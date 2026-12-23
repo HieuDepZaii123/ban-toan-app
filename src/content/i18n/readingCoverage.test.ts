@@ -13,7 +13,11 @@ for (const directory of [
   import.meta.glob<EnDict>("./knowledge/*.json", { eager: true, import: "default" }),
   import.meta.glob<EnDict>("./knowledge-university/*.json", { eager: true, import: "default" }),
 ]) {
-  for (const [path, data] of Object.entries(directory)) books.set(path.slice(path.lastIndexOf("/") + 1), data);
+  for (const [path, data] of Object.entries(directory)) {
+    const name = path.slice(path.lastIndexOf("/") + 1);
+    // Legacy university dictionaries share filenames with the longer current editions.
+    books.set(name, { ...data, ...books.get(name) });
+  }
 }
 const translations = import.meta.glob<EnDict>(["./fr/*.json", "./ja/*.json"], { eager: true, import: "default" });
 

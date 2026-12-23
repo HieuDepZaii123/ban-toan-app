@@ -547,9 +547,9 @@ function Verdict({
       {status==="observed" && result.snapshot===false && <p>{t("Chỉ khớp trong sai số. Tọa độ đã lưu không thỏa đẳng thức chính xác.","Within tolerance only. Stored coordinates fail exact equality.")}</p>}
       {base && base.status!=="different" && base.snapshot!==false && links.length>0 &&
         ["parallel","perpendicular","circle","cyclic","midpoint","collinear","equal","half"].includes(kind) &&
-        <DeepSearch key={signature} kind={kind} links={links} path={path}
+        <DeepSearch key={"search:"+signature} kind={kind} links={links} path={path}
           depth={base.auxiliary?3:1} accept={plan=>remember({signature,plan})}/>}
-      {base?.auxiliary?.radius && <DiameterPractice key={signature} plan={base.auxiliary} vi={lang===0}/>}
+      {base?.auxiliary?.radius && <DiameterPractice key={"diameter:"+signature} plan={base.auxiliary} vi={lang===0}/>}
       {result.auxiliary && <details className="tool-card">
         <summary>{t("Xem đường phụ và chứng minh","Show auxiliary construction and proof")}</summary>
         {result.auxiliary.strategy && <p><strong>{t("Vì sao dựng thêm?","Why this construction?")}</strong>{" "}{lang===0?result.auxiliary.strategy.vi:result.auxiliary.strategy.en}</p>}
@@ -669,7 +669,7 @@ function Verdict({
           </li>
         )}
       </ol>
-      {isLeanKind(kind) && <LeanFigureCheck key={signature} kind={kind} path={path} links={links}/>}
+      {isLeanKind(kind) && <LeanFigureCheck kind={kind} path={path} links={links} points={allPoints}/>}
       {(["midpoint","equal","half","parallel","perpendicular","collinear","cyclic"] as Relation[]).includes(kind) &&
         path.length===arity(kind) && path.every(p=>p.name) &&
         new Set(path.map(p=>p.name)).size===path.length && (

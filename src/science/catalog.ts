@@ -8,10 +8,10 @@ export const sciences = [
   },
   {
     id: "du-lieu",
-    title: "Ứng dụng dữ liệu",
-    titleEn: "Data in practice",
-    blurb: "Dãy 2, 3, 4, 5, 20: trung vị 4, trung bình 6,8.",
-    blurbEn: "The list 2, 3, 4, 5, 20: median 4, mean 6.8.",
+    title: "Phân tích dữ liệu",
+    titleEn: "Data analysis",
+    blurb: "Từ trung vị và phương sai đến làm sạch dữ liệu, nối bảng SQL, tính tỉ lệ gộp và đọc phần dư hồi quy.",
+    blurbEn: "From medians and variance to cleaning data, SQL joins, pooled rates and regression residuals.",
   },
   {
     id: "chuyen",
@@ -96,6 +96,27 @@ export const sciences = [
     titleEn: "Maths in machine learning",
     blurb: "Cơ bản học hồi quy, K-means, KNN và ma trận nhầm lẫn. Chuẩn thi có Ridge, SVM, Naive Bayes, cây quyết định, Random Forest, Gradient Boosting và mạng nơ-ron. Nâng cao có CNN, PCA, Transformer, fine-tuning và RAG.",
     blurbEn: "Foundations covers regression, K-means, KNN and confusion matrices. Exam practice covers ridge, SVM, Naive Bayes, decision trees, random forests, gradient boosting and neural networks. Advanced explores CNN, PCA, Transformers, fine-tuning and RAG.",
+  },
+  {
+    id: "dinh-luong",
+    title: "Phân tích định lượng",
+    titleEn: "Quantitative analysis",
+    blurb: "Đo lợi suất, mức sụt giảm và rủi ro theo kịch bản. Kiểm tra mô hình bằng dữ liệu ngoài mẫu và tính cả chi phí.",
+    blurbEn: "Measure returns, drawdowns and scenario risk. Check models on unseen periods and include costs.",
+  },
+  {
+    id: "thuat-toan",
+    title: "Thuật toán và cấu trúc dữ liệu",
+    titleEn: "Algorithms and data structures",
+    blurb: "Chọn cách lưu dữ liệu, chứng minh thuật toán đúng, ước lượng thời gian và thử mã từ hai con trỏ đến quy hoạch động.",
+    blurbEn: "Choose data structures, justify correctness, estimate running time and try code from two pointers to dynamic programming.",
+  },
+  {
+    id: "lap-trinh-web",
+    title: "Lập trình web và thực hành phát triển phần mềm",
+    titleEn: "Web development and software practice",
+    blurb: "Từ HTML, CSS và JavaScript đến API Node.js. Tự làm bảng theo dõi đơn hàng, tìm lỗi, viết kiểm thử và rà thay đổi bằng Git.",
+    blurbEn: "From HTML, CSS and JavaScript to a Node.js API. Build an order dashboard, debug it, write tests and review changes with Git.",
   },
 ] as const;
 

@@ -309,7 +309,6 @@ export function load(raw: string | null): Data {
 }
 
 function readStorage(): string | null {
-  if (typeof localStorage === "undefined") return null;
   try {
     return localStorage.getItem(KEY);
   } catch {
@@ -335,6 +334,37 @@ function stable(value: unknown): string {
   if (Array.isArray(value)) return `[${value.map((item) => stable(item)).join(",")}]`;
   const obj = value as Record<string, unknown>;
   return `{${Object.keys(obj).sort().map((key) => `${JSON.stringify(key)}:${stable(obj[key])}`).join(",")}}`;
+}
+
+/** On import, reject malformed fields instead of quietly loading a blank desk.
+ * Earlier version-1 snapshots may omit newer fields and their timestamps. */
+export function isStudySnapshot(raw: string): boolean {
+  try {
+    const source: unknown = JSON.parse(raw);
+    if (!isRecord(source) || source.v !== 1) return false;
+    const parsed = load(raw);
+    return Object.entries(source).every(([name, value]) => {
+      if (name === "attempts" && isRecord(value)) {
+        // A fresh draw stores done:false, equivalent to an omitted flag on load.
+        for (const attempt of Object.values(value)) {
+          if (isRecord(attempt) && attempt.done === false) delete attempt.done;
+        }
+      }
+      if (name === "at") {
+        return isRecord(value) && Object.entries(value).every(([key, stamp]) =>
+          owns(parsed.at, key) && stable(parsed.at[key as keyof Stamps]) === stable(stamp));
+      }
+      return owns(parsed, name) && stable(parsed[name as keyof Data]) === stable(value);
+    });
+  } catch {
+    return false;
+  }
+}
+
+/** Include edits waiting for the 200 ms timer, without forcing a storage write. */
+export function studySnapshotForBackup(raw: string | null): string | null {
+  if (valuesEqual(data, baseData)) return raw;
+  return JSON.stringify(raw === baseline ? data : mergeData(baseData, data, load(raw)));
 }
 
 function owns(obj: object, key: string): boolean {
@@ -521,7 +551,6 @@ function absorb(raw: string | null): void {
 }
 
 function saveNow(): void {
-  if (typeof localStorage === "undefined") return;
   let current: string | null;
   try {
     current = localStorage.getItem(KEY);
@@ -571,6 +600,20 @@ export function useSlice<T>(select: (value: Data) => T): T {
 export function applyStorageEvent(key: string | null, value: string | null): void {
   if (key !== KEY) return;
   absorb(value);
+}
+
+/**
+ * After a full backup restore, discard pending in-memory edits and load the restored snapshot.
+ * Without this, the pagehide flush could merge old memory data over the restored localStorage.
+ */
+export function reloadStoreFromDisk(): void {
+  if (typeof window !== "undefined") window.clearTimeout(timer);
+  timer = 0;
+  const raw = readStorage();
+  data = load(raw);
+  baseData = structuredClone(data);
+  baseline = raw;
+  notify();
 }
 
 /** Test hook. Replaces the in-memory desk without writing storage. */

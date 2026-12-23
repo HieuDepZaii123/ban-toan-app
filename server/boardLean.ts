@@ -1,124 +1,185 @@
 import {execFile} from "node:child_process";
-import {promisify} from "node:util";
 import {existsSync} from "node:fs";
-import {mkdtemp,writeFile,unlink,rmdir} from "node:fs/promises";
-import {tmpdir} from "node:os";
-import {join,resolve,delimiter} from "node:path";
+import type {IncomingMessage, ServerResponse} from "node:http";
+import {join, resolve} from "node:path";
+import {timingSafeEqual} from "node:crypto";
 import type {Plugin} from "vite";
-import {offsets,type Shape} from "../src/workshop/construction.ts";
-import {integers} from "../src/workshop/quadrilateral.ts";
+import {boardSource} from "../src/workshop/boardCertificate.ts";
+import {BoardError, prepareBoard, type BoardRequest, type BoardResult} from "../src/workshop/boardRequest.ts";
+import {proofKey} from "./boardProofKey.ts";
+import {checkedProofs} from "./boardProofs.generated.ts";
+export {boardSource};
+export type {BoardRequest, BoardResult};
 
-type XY=[string,string];
-type Link={shape:string;anchors:string[];outputs:Record<string,string>};
-type Request={kind:string;path:{name:string;x:number;y:number}[];links:Link[]};
-const pair=(fn:(i:0|1)=>string):XY=>[fn(0),fn(1)];
-const sub=(a:XY,b:XY)=>pair(i=>"("+a[i]+" - "+b[i]+")");
-const dot=(a:XY,b:XY)=>"("+a[0]+"*"+b[0]+" + "+a[1]+"*"+b[1]+")";
-const det=(a:XY,b:XY)=>"("+a[0]+"*"+b[1]+" - "+a[1]+"*"+b[0]+")";
-function equation(kind:string,coords:XY[]){
-  const [a,b,c]=coords as [XY,XY,XY], d=coords[3];
-  const u=sub(b,a),v=sub(c,a),w=d?sub(d,c):v;
-  switch(kind){
-    case "parallel":return det(u,w)+" = 0";
-    case "collinear":return det(u,v)+" = 0";
-    case "perpendicular":return dot(u,w)+" = 0";
-    case "midpoint":return u[0]+" = 2*"+v[0]+" ∧ "+u[1]+" = 2*"+v[1];
-    case "equal":case "half":case "circle":return (kind==="half"?"4*":"")+dot(u,u)+" = "+dot(w,w);
-    case "cyclic":{
-      const z=sub(coords[3]!,a);
-      return dot(u,u)+"*"+det(v,z)+" - "+dot(v,v)+"*"+det(u,z)+" + "+dot(z,z)+"*"+det(u,v)+" = 0";
-    }
-    default:throw Error("unsupported");
-  }
-}
-const id=(n:unknown)=>typeof n==="string"&&/^[A-Za-z][A-Za-z0-9′']{0,12}$/.test(n);
-// Labels are lookup keys only. Lean receives generated variables and numeric constants.
-export function boardSource({kind,path,links}:Request){
-  if(!Array.isArray(path)||!Array.isArray(links)||links.length>20||
-    path.length!==(["collinear","midpoint","circle"].includes(kind)?3:4)||
-    path.some(p=>!id(p.name)||![p.x,p.y].every(z=>Number.isFinite(z)&&Math.abs(z)<=1e50&&(z===0||Math.abs(z)>=1e-50))))throw Error("invalid");
-  const defs=new Map<string,[Link,string]>();
-  for(const link of links){
-    if(!Array.isArray(link.anchors)||link.anchors.length>5||!link.anchors.every(id)||typeof link.shape!=="string")throw Error("invalid");
-    for(const [key,n] of Object.entries(link.outputs)){
-      if(!id(n)||defs.has(n))throw Error("invalid");
-      defs.set(n,[link,key]);
-    }
-  }
-  const inputs=new Map<string,XY>();
-  let remaining=40;
-  function get(n:string,depth=0):XY{
-    if(!n||depth>6||--remaining<0)throw Error("snapshot");
-    const def=defs.get(n);
-    if(!def){
-      if(!inputs.has(n))inputs.set(n,["x"+inputs.size,"y"+inputs.size]);
-      return inputs.get(n)!;
-    }
-    const [{shape,anchors},key]=def;
-    const [a,b,c]=anchors.map(p=>get(p,depth+1));
-    if(!a||!b)throw Error("snapshot");
-    const mid=(p:XY,q:XY)=>pair(i=>"(("+p[i]+" + "+q[i]+") / 2)");
-    if((shape==="mid"||shape==="midline")&&key==="M")return mid(a,b);
-    if(shape==="midline"&&key==="N"&&c)return mid(a,c);
-    if(shape==="halfTurn"&&key==="Q")return pair(i=>"(2*"+a[i]+" - "+b[i]+")");
-    if(shape==="parallel"&&key==="O"&&c)return mid(a,c);
-    if(shape==="parallel"&&key==="D"&&c)return pair(i=>"("+a[i]+" + "+c[i]+" - "+b[i]+")");
-    if(shape==="parallelLine"&&key==="D"&&c)return pair(i=>"("+c[i]+" + "+b[i]+" - "+a[i]+")");
-    const table=Object.hasOwn(offsets,shape)?offsets[shape as Shape]:undefined;
-    const row=table?.[key];
-    if(!row)throw Error("snapshot");
-    const [u,v,d]=row,delta=sub(b,a);
-    const result=pair(i=>"("+a[i]+" + ("+u+"*"+delta[i]+(i?" - ":" + ")+v+"*"+delta[i?0:1]+") / "+d+")");
-    if(result.some(s=>s.length>900))throw Error("snapshot");
-    return result;
-  }
-  let coords:XY[]|undefined;
-  if(path.some(p=>defs.has(p.name))){
-    try{coords=path.map(p=>get(p.name))}catch{coords=undefined}
-  }
-  if(coords&&inputs.size){
-    const goal=equation(kind,coords);
-    if(goal.length<=6000)return {scope:"construction",source:"import Mathlib.Data.Real.Basic\nimport Mathlib.Tactic.Ring.Basic\nexample ("+[...inputs.values()].flat().join(" ")+" : ℝ) : "+goal+" := by\n  "+(kind==="midpoint"?"constructor <;> ":"")+"ring1\n"};
-  }
-  const nums=integers(path.flatMap(p=>[p.x,p.y]));
-  const goal=equation(kind,path.map((_,j)=>pair(i=>"("+nums[2*j+i]+" : Int)")));
-  return {scope:"snapshot",source:"example : "+goal+" := by decide +kernel\n"};
+export class LeanUnavailable extends Error {}
+const maxBytes = 64 * 1024;
+const localHosts = /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i;
+const localAddresses = new Set(["127.0.0.1","::1","::ffff:127.0.0.1"]);
+
+function executable() {
+  const file = process.platform === "win32" ? "lean.exe" : "lean";
+  const local = resolve("../lean-4.24.0-windows/bin",file);
+  if (process.env.LEAN_BIN_DIR) return join(process.env.LEAN_BIN_DIR,file);
+  return existsSync(local) ? local : file;
 }
 
-export async function verifyBoard(data:Request){
-  const {scope,source}=boardSource(data);
-  const cwd=resolve("lean"),local=resolve("../lean-4.24.0-windows/bin");
-  const bin=process.env.LEAN_BIN_DIR||(existsSync(join(local,"lake.exe"))?local:"");
-  const env={...process.env};
-  if(bin)env.PATH=bin+delimiter+process.env.PATH;
-  const dir=await mkdtemp(join(tmpdir(),"bt-board-"));
-  const file=join(dir,"Goal.lean");
-  try{
-    await writeFile(file,source);
-    const tool=scope==="construction"?"lake":"lean";
-    const exe=bin?join(bin,tool+(process.platform==="win32"?".exe":"")):tool;
-    await promisify(execFile)(exe,[...(tool==="lake"?["env","lean"]:[]),file],{cwd,env,timeout:90000,windowsHide:true,maxBuffer:65536});
-    return {scope,verified:true};
-  }catch{return {scope,verified:false}}
-  finally{await unlink(file).catch(()=>{});await rmdir(dir).catch(()=>{})}
+// Do not expose a source-code endpoint. Only run code from boardSource.
+// Core Lean suffices, so there is no per-request Lake build or package download.
+export async function verifyBoard(data: BoardRequest): Promise<BoardResult> {
+  const {scope,source} = boardSource(data);
+  return new Promise((accept,reject) => {
+    const proc = execFile(executable(),["-j1","-M640","-DwarningAsError=true","--stdin"],
+      {timeout: 18000,windowsHide:true,maxBuffer:2*1024*1024,encoding:"utf8"},
+      (error,out,err) => {
+        const transcript = out + "\n" + err;
+        if (error) {
+          if (error.code !== 1 || error.killed || error.signal ||
+              /heartbeats|stack overflow|out of memory|unknown module|failed to load|maximum number of ring steps/i.test(transcript))
+            reject(new LeanUnavailable("Lean unavailable or resource limit reached"));
+          else if (/\berror:/.test(transcript)) accept({scope,verified:false});
+          else reject(new LeanUnavailable("Incomplete Lean output"));
+          return;
+        }
+        if (!/^'boardGoal' (?:depends on axioms:|does not depend on any axioms)/m.test(transcript) ||
+            /\bsorryAx\b|\berror:/.test(transcript)) {
+          reject(new LeanUnavailable("Missing proof or unexpected Lean output"));
+          return;
+        }
+        accept({scope,verified:true});
+      });
+    proc.stdin?.on("error",() => reject(new LeanUnavailable("Cannot send certificate")));
+    proc.stdin?.end(source,"utf8");
+  });
 }
-export function boardLean():Plugin{
-  let busy=false;
-  return {name:"local-board-lean",apply:"serve",configureServer(server){
-    server.middlewares.use("/api/board-lean",async(req,res)=>{
-      const host=req.headers.host??"";
-      if(req.method!=="POST"||!["127.0.0.1","::1","::ffff:127.0.0.1"].includes(req.socket.remoteAddress??"")||
-        !/^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(host)||req.headers.origin!=="http://"+host||
-        req.headers["content-type"]!=="application/json"){res.writeHead(403).end();return}
-      if(busy){res.writeHead(429).end();return}
-      busy=true;
-      try{
-        let raw="";
-        req.setEncoding("utf8");
-        for await(const chunk of req){raw+=chunk;if(raw.length>12000){res.writeHead(413).end();return}}
-        const result=await verifyBoard(JSON.parse(raw));
-        res.writeHead(200,{"Content-Type":"application/json","Cache-Control":"no-store"}).end(JSON.stringify(result));
-      }catch{res.writeHead(400).end()}finally{busy=false}
-    });
-  }};
+
+class PayloadTooLarge extends Error {}
+async function readBoard(req: IncomingMessage & {body?: unknown}) {
+  if (Number(req.headers["content-length"]) > maxBytes) throw new PayloadTooLarge();
+  let source: string;
+  if (req.body !== undefined) {
+    source = typeof req.body === "string" ? req.body :
+      Buffer.isBuffer(req.body) ? req.body.toString("utf8") : JSON.stringify(req.body);
+  } else {
+    const chunks: Buffer[] = [];
+    let size = 0;
+    for await (const chunk of req) {
+      const buf = Buffer.from(chunk);
+      size += buf.length;
+      if (size > maxBytes) throw new PayloadTooLarge();
+      chunks.push(buf);
+    }
+    source = Buffer.concat(chunks).toString("utf8");
+  }
+  if (Buffer.byteLength(source)>maxBytes) throw new PayloadTooLarge();
+  return JSON.parse(source) as BoardRequest;
+}
+
+function authorized(header: string | undefined, secret: string) {
+  if (!header || !secret) return false;
+  const actual = Buffer.from(header), expected = Buffer.from("Bearer " + secret);
+  return actual.length === expected.length && timingSafeEqual(actual,expected);
+}
+
+type LeanHandlerOptions = {
+  loopbackOnly?: boolean;
+  serviceToken?: string;
+  verify?: (data: BoardRequest) => Promise<BoardResult>;
+};
+export function leanHandler(options: LeanHandlerOptions = {}) {
+  let busy = false;
+  const verify = options.verify ?? verifyBoard;
+  return async function handle(req: IncomingMessage,res: ServerResponse) {
+    const send = (status: number,body?: unknown) => {
+      res.writeHead(status,{"Content-Type":"application/json","Cache-Control":"no-store",
+        "X-Content-Type-Options":"nosniff"}).end(body === undefined ? undefined : JSON.stringify(body));
+    };
+    const host = req.headers.host ?? "";
+    const origin = req.headers.origin;
+    const hostOk = !options.loopbackOnly || (localHosts.test(host) && localAddresses.has(req.socket.remoteAddress ?? ""));
+    const originOk = options.serviceToken !== undefined
+      ? authorized(req.headers.authorization, options.serviceToken)
+      : !!host && (origin === "http://" + host || origin === "https://" + host);
+    const type = String(req.headers["content-type"]??"").split(";")[0]!.trim().toLowerCase();
+    if (req.method !== "POST" || !hostOk || !originOk || type !== "application/json") {
+      send(403); return;
+    }
+    if (busy) {send(429); return}
+    busy = true;
+    try {
+      const data = await readBoard(req);
+      const result = await verify(data);
+      send(200,result);
+    } catch(error) {
+      if (error instanceof LeanUnavailable) send(503,{error:"unavailable"});
+      else if (error instanceof PayloadTooLarge) send(413);
+      else if (error instanceof BoardError) send(400,{error:error.issue});
+      else if (error instanceof SyntaxError) send(400);
+      else send(503,{error:"unavailable"});
+    } finally {busy = false}
+  };
+}
+
+// Accept a goal without a live Lean worker only when its exact generated
+// certificate was already verified by scripts/check-board-catalog.ts.
+function catalogMatch(data: BoardRequest, scope: BoardResult["scope"], source: string): BoardResult | null {
+  if (scope !== "construction") return null;
+  const {kind, links} = prepareBoard(data);
+  if (links.length !== 1) return null;
+  return checkedProofs.has(proofKey(links[0]!.shape, kind, source))
+    ? {scope, verified: true, via: "catalog"} : null;
+}
+
+// Fixed server-side address only. The browser cannot choose the upstream,
+// provide code, control authentication, or force network redirects.
+export function hostedVerifier(url?: string, token?: string) {
+  return async (data: BoardRequest): Promise<BoardResult> => {
+    const {scope, source} = boardSource(data);
+    const fromCatalog = () => catalogMatch(data, scope, source);
+    if (!url) {
+      if (process.env.VERCEL && !process.env.LEAN_BIN_DIR) {
+        const known = fromCatalog();
+        if (known) return known;
+        throw new LeanUnavailable();
+      }
+      try {
+        return await verifyBoard(data);
+      } catch (error) {
+        const known = fromCatalog();
+        if (known) return known;
+        throw error;
+      }
+    }
+    try {
+      const target = new URL(url);
+      if (!token || target.username || target.password ||
+          (target.protocol !== "https:" && !(target.protocol === "http:" && localHosts.test(target.host))))
+        throw new LeanUnavailable();
+      const response = await fetch(target,{
+        method:"POST",redirect:"error",signal:AbortSignal.timeout(21000),
+        headers:{"Content-Type":"application/json",Authorization:"Bearer " + token},
+        body:JSON.stringify(data),
+      });
+      if (!response.ok || !response.headers.get("content-type")?.startsWith("application/json")) throw new LeanUnavailable();
+      const result = await response.json() as Partial<BoardResult>;
+      if (result?.scope !== scope || typeof result.verified !== "boolean" || result.via !== undefined)
+        throw new LeanUnavailable();
+      return {scope,verified:result.verified};
+    } catch {
+      const known = fromCatalog();
+      if (known) return known;
+      throw new LeanUnavailable();
+    }
+  };
+}
+
+export function boardLean(): Plugin {
+  return {
+    name:"local-board-lean",apply:"serve",
+    configureServer(server) {
+      server.middlewares.use("/api/board-lean",leanHandler({loopbackOnly:true}));
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use("/api/board-lean",leanHandler({loopbackOnly:true}));
+    },
+  };
 }
