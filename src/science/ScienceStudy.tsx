@@ -18,6 +18,7 @@ import { t } from "../lib/text.ts";
 import { useLang } from "../ui/useLang.ts";
 import { FinanceLab } from "./FinanceLab.tsx";
 import { scienceFoundations } from "./scienceFoundations.ts";
+import { EconomicsMathLab } from "./EconomicsMathLab.tsx";
 import { ScienceFieldwork } from "./Fieldwork.tsx";
 
 const LAYERS = [
@@ -48,6 +49,7 @@ export function ScienceStudy({ id }: { id: ScienceId }) {
           </ul>
         </section>
       ) : null}
+      {id === "kinh-te" && <EconomicsMathLab lang={lang} />}
       {id === "vat-ly" && <PhysicsConceptsLab lang={lang} />}
       {id === "vat-ly" && <PricePhysicsBridge lang={lang} />}
       <div className="read-switch" role="tablist" aria-label={uiText(reading.language, "Mức bài", "Lesson level")}>

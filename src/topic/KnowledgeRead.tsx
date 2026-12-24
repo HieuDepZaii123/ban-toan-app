@@ -6,6 +6,7 @@ import { topicById } from "../content/catalog.ts";
 import { localizeKnowledge } from "../content/i18n/en.ts";
 import { useKnowledgeEn } from "../content/i18n/useEn.ts";
 import { hasKnowledge, loadKnowledge } from "../content/knowledge/index.ts";
+import { KNOWLEDGE_STORIES } from "../content/knowledge/stories.ts";
 import type { KnowKind, TopicKnowledge } from "../content/knowledge/types.ts";
 import { A } from "../lib/route.tsx";
 
@@ -107,6 +108,14 @@ export function KnowledgeRead({ topicId }: { topicId: string }) {
     <section className="knowledge" aria-labelledby="knowledge-title">
       <h2 id="knowledge-title">{t(ui, "Kiến thức tổng quát và chi tiết", "Overview and details")}</h2>
       <Everyday id={topicId} reading={reading} />
+      {KNOWLEDGE_STORIES[topicId] ? (
+        <div className="kn-story">
+          <h3>{t(ui, "Câu chuyện kiến thức", "The story of this topic")}</h3>
+          {KNOWLEDGE_STORIES[topicId][lang].map((paragraph) => (
+            <p key={paragraph}><MathText text={paragraph} /></p>
+          ))}
+        </div>
+      ) : null}
       {lang === "vi" ? <p className="lecture-note"><a href={`/en/t/${topicId}`} lang="en">English edition</a></p> : null}
       <div className="kn-path">
         <h3>{t(ui, "Đường dẫn kiến thức", "Knowledge path")}</h3>

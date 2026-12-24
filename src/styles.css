@@ -974,6 +974,25 @@ html[data-lamp="on"] body::before {
 .exam-review .exam-q.is-wrong h4 { color: var(--clay); }
 .knowledge { margin: 20px 0; display: grid; gap: 10px; }
 .knowledge h2, .knowledge h3 { margin: 0; }
+.kn-story { border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 12px; padding: 12px 16px; background: var(--accent-soft); display: grid; gap: 8px; overflow-wrap: anywhere; }
+.kn-story p { margin: 0; }
+.econ-lab { display: grid; gap: 10px; }
+.econ-lab > details { border: 1px solid var(--line); border-radius: 12px; padding: 10px 16px; background: var(--sheet); }
+.econ-slider { display: grid; gap: 4px; margin: 8px 0; font-variant-numeric: tabular-nums; }
+.econ-slider input { width: 100%; accent-color: var(--accent); }
+.econ-figure { margin: 10px 0; display: grid; gap: 4px; }
+.econ-figure figcaption { font-size: 0.92rem; color: var(--muted); overflow-wrap: anywhere; }
+.econ-svg { display: block; max-width: 100%; height: auto; background: var(--sheet); border-radius: 10px; }
+.econ-lab > details { min-width: 0; }
+.econ-lab > details > summary { cursor: pointer; padding: 6px 0; color: var(--accent); }
+.econ-lab summary small { display: block; color: var(--muted); font-size: .94rem; margin-top: 3px; }
+.econ-story { border-left: 3px solid var(--accent); padding-left: 1em; margin: 16px 0; line-height: 1.7; }
+.econ-story p { margin: 0 0 .8em; }
+.econ-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.econ-actions button { padding: 8px 12px; border: 1px solid var(--line); background: var(--accent-soft); color: var(--ink); border-radius: 10px; min-height: 44px; text-align: left; white-space: normal; cursor: pointer; }
+.econ-actions button:last-child { background: var(--sheet); }
+.econ-actions button:hover { border-color: var(--accent); }
+.econ-figure, .econ-slider, .econ-slider input { min-width: 0; }
 .kn-general { display: grid; gap: 6px; }
 .kn-general p, .kn-item p { margin: 0; }
 .kn-list { margin: 0; padding-left: 1.25rem; display: grid; gap: 4px; }
