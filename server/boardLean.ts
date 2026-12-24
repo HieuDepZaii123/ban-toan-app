@@ -8,6 +8,7 @@ import {boardSource} from "../src/workshop/boardCertificate.ts";
 import {BoardError, prepareBoard, type BoardRequest, type BoardResult} from "../src/workshop/boardRequest.ts";
 import {proofKey} from "./boardProofKey.ts";
 import {checkedProofs} from "./boardProofs.generated.ts";
+import {leanRuntimeEnv} from "./leanRuntime.ts";
 export {boardSource};
 export type {BoardRequest, BoardResult};
 
@@ -137,9 +138,11 @@ export function hostedVerifier(url?: string, token?: string) {
     const fromCatalog = () => catalogMatch(data, scope, source);
     if (!url) {
       if (process.env.VERCEL && !process.env.LEAN_BIN_DIR) {
-        const known = fromCatalog();
-        if (known) return known;
-        throw new LeanUnavailable();
+        if (!(await leanRuntimeEnv())) {
+          const known = fromCatalog();
+          if (known) return known;
+          throw new LeanUnavailable();
+        }
       }
       try {
         return await verifyBoard(data);
