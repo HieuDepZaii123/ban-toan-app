@@ -138,7 +138,7 @@ function numberLine(text: string): Described {
   return { ok: true, spec: { kind: "numberline", from, to, marks, interval: iv && iv.b > iv.a ? iv : null } };
 }
 
-function chart(text: string, raw: string, kind: "bar" | "pie"): Described {
+function chart(raw: string, kind: "bar" | "pie"): Described {
   const body = raw.split(/[:：]/).slice(1).join(":");
   const items = body.split(/[;,](?!\d)/).map((part) => {
     const m = new RegExp(`^\\s*(.*?)\\s+(${NUM})\\s*%?\\s*$`).exec(part);
@@ -154,8 +154,8 @@ export function describeFigure(input: string): Described {
   const raw = input.replace(/\s+/g, " ").trim().slice(0, 240);
   const text = raw.toLowerCase();
   if (!raw) return { ok: false, message: HELP };
-  if (/biểu\s*đồ\s*cột/.test(text)) return chart(text, raw, "bar");
-  if (/biểu\s*đồ\s*tròn|biểu\s*đồ\s*quạt/.test(text)) return chart(text, raw, "pie");
+  if (/biểu\s*đồ\s*cột/.test(text)) return chart(raw, "bar");
+  if (/biểu\s*đồ\s*tròn|biểu\s*đồ\s*quạt/.test(text)) return chart(raw, "pie");
   if (/đồ\s*thị|\by\s*=/.test(text)) return graph(text, raw);
   if (/trục\s*số/.test(text)) return numberLine(text);
   if (/tam\s*giác/.test(text)) return triangle(text, raw);

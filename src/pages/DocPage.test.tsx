@@ -1,7 +1,8 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, screen } from "@testing-library/react";
 import { beforeEach, expect, test } from "vitest";
 import { setLang } from "../lib/store.ts";
 import { DocPage } from "./DocPage.tsx";
+import { renderAt } from "../test/render.tsx";
 
 beforeEach(() => {
   localStorage.clear();
@@ -9,7 +10,7 @@ beforeEach(() => {
 });
 
 test("a teacher describes a figure, previews it and inserts it into the draft", () => {
-  const { container } = render(<DocPage />);
+  const { container } = renderAt("/soan-tai-lieu", <DocPage />);
   fireEvent.click(screen.getByRole("button", { name: "Chèn hình" }));
   const description = screen.getByLabelText("Mô tả hình");
   fireEvent.change(description, { target: { value: "tam giác ABC vuông tại A, AB = 3, AC = 4" } });
@@ -22,9 +23,9 @@ test("a teacher describes a figure, previews it and inserts it into the draft", 
 });
 
 test("a description the engine cannot read explains what it can draw", () => {
-  render(<DocPage />);
+  const { container } = renderAt("/soan-tai-lieu", <DocPage />);
   fireEvent.click(screen.getByRole("button", { name: "Chèn hình" }));
   fireEvent.change(screen.getByLabelText("Mô tả hình"), { target: { value: "con mèo" } });
-  expect(screen.getByRole("status")).toHaveTextContent("Bàn Toán vẽ được tam giác");
+  expect(container.querySelector(".doc-figure-panel .doc-figure-error")).toHaveTextContent("Bàn Toán vẽ được tam giác");
   expect(screen.getByRole("button", { name: "Chèn vào bản soạn" })).toBeDisabled();
 });
