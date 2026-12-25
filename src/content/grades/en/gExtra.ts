@@ -22,6 +22,7 @@ export const g9ExtraEn: Record<string, LessonEn> = {
       [R`Deposit $50$ million dong at $8\%$ a year, compounded. How many million dong after $2$ years?`, R`There are $58.32$ million dong.`, R`Multiply by $1.08$ twice: $50\cdot 1.1664=58.32$.`],
       [R`A town's population grows $2\%$ a year and is now $10000$. How many people after $2$ years?`, R`There are $10404$ people.`, R`Multiply by $1.02$ twice, and $1.02^2=1.0404$.`],
       [R`Deposit $100$ million dong at compound rate $r$ a year; after $2$ years it is $121$ million dong. Find $r$.`, R`The rate is $10\%$ a year.`, R`Solving $(1+r)^2=1.21$ gives $1+r=1.1$ because $1+r>0$, so $r=0.1$.`],
+      [R`The price of an item rises by $20\%$ and then falls by $20\%$. Compared with the original price, by what percent is the final price lower?`, R`The final price is $4\%$ lower than the original price.`, R`The final price is $1.2\cdot0.8=0.96$ of the original, that is $4\%$ lower. The two percentages do not cancel because they apply to different prices.`],
     ],
   },
   "dong-nuoc": {
@@ -43,6 +44,7 @@ export const g9ExtraEn: Record<string, LessonEn> = {
       [R`A boat goes $20$ km downstream in $1$ hour and $20$ km upstream in $2$ hours. Find the boat's own speed.`, R`The own speed is $15$ km/h.`, R`We have $x+y=20$ and $x-y=10$, so $2x=30$ and $x=15$.`],
       [R`For the boat in the previous exercise, find the speed of the current.`, R`The speed of the current is $5$ km/h.`, R`The speed of the current is $y=20-15=5$ km/h.`],
       [R`A boat has own speed $18$ km/h. It goes downstream along a stretch of river in $2$ hours and back in $3$ hours. Find the speed of the current.`, R`The speed of the current is $3.6$ km/h.`, R`Both directions cover the same distance, so $2(18+y)=3(18-y)$, giving $5y=18$ and $y=3.6$.`],
+      [R`A boat goes downstream from $A$ to $B$ in $2$ hours and upstream from $B$ to $A$ in $3$ hours. The current speed is $4$ km/h. Find the length of the river stretch $AB$.`, R`The stretch $AB$ is $48$ km long.`, R`Let the boat's own speed be $v$. Then $2(v+4)=3(v-4)$, so $v=20$. The distance is $2\cdot(20+4)=48$ km.`],
     ],
   },
 };

@@ -22,6 +22,7 @@ export const g7En: Record<string, LessonEn> = {
       [R`Compute $\frac{5}{6}-\frac{1}{6}$.`, R`The difference is $\frac{2}{3}$.`, R`With the same denominator, subtract the numerators. The difference $\frac{4}{6}$ simplifies to $\frac{2}{3}$.`],
       [R`Compute $\left(-\frac{3}{4}\right)\cdot\frac{2}{3}$.`, R`The product is $-\frac{1}{2}$.`, R`The factors have different signs, so the product is negative. Cancelling $3$ and $2$ gives $\frac{1}{2}$.`],
       [R`Compute $\frac{7}{2}+\left(-\frac{1}{2}\right)$.`, R`The sum is $3$.`, R`Same denominator: adding the numerators $7+(-1)$ gives $6$. The fraction $\frac{6}{2}$ equals $3$.`],
+      [R`Nam computes $\frac{1}{2}+\frac{1}{3}=\frac{2}{5}$. Where is the mistake?`, R`We must use a common denominator: $\frac{1}{2}+\frac{1}{3}=\frac{3}{6}+\frac{2}{6}=\frac{5}{6}$.`, R`Fractions with different denominators must be brought to a common denominator before adding, so the correct sum is $\frac{5}{6}$. We must not add numerators and denominators separately.`, [], [R`We must multiply the two fractions, giving $\frac{1}{6}$.`, R`We must use a common denominator: $\frac{1}{2}+\frac{1}{3}=\frac{3}{6}+\frac{2}{6}=\frac{5}{6}$.`, R`There is no mistake, because $\frac{2}{5}$ is the correct result.`]],
     ],
   },
   "so-thuc": {
@@ -42,6 +43,7 @@ export const g7En: Record<string, LessonEn> = {
       [R`Compute $\sqrt{36}$.`, R`The principal square root is $6$.`, R`The square of $6$ is $36$ and $6$ is non-negative, so it is the principal root.`],
       [R`Compute $\sqrt{9}+\sqrt{4}$.`, R`The sum is $5$.`, R`The root of each perfect square is an integer. Adding $3$ and $2$ gives $5$.`],
       [R`Is the number $-\sqrt{4}$ the principal square root of $4$?`, R`No. The principal root is $2$, while $-\sqrt{4}$ equals $-2$.`, R`The principal square root is taken to be non-negative. A negative number whose square is $4$ is not the principal root.`],
+      [R`Find the number $x\ge 0$ such that $\sqrt{x}+3=7$.`, R`The number is $x=16$.`, R`Moving $3$ to the right side gives $\sqrt{x}=4$. If the arithmetic square root is $4$, then $x=4^2=16$.`],
     ],
   },
   "ti-le-thuc": {
@@ -62,6 +64,7 @@ export const g7En: Record<string, LessonEn> = {
       [R`Given $\frac{4}{5}=\frac{y}{20}$, find $y$.`, R`The value of $y$ is $16$.`, R`Cross-multiplying gives $5y=80$. The coefficient of $y$ is not $0$, so we can divide.`],
       [R`If $ab=24$ and $a=6$, find $b$.`, R`The value of $b$ is $4$.`, R`From the product of two factors, divide by the factor other than $0$ to find the other one.`],
       [R`Given $\frac{3}{x}=\frac{1}{4}$ with $x\neq 0$, find $x$.`, R`The value of $x$ is $12$.`, R`Cross-multiplying gives $x=12$. Check: both sides of the proportion equal $\frac{1}{4}$.`],
+      [R`Find $x$ if $\frac{x+1}{4}=\frac{9}{6}$.`, R`The value of $x$ is $5$.`, R`Cross-multiplying gives $6(x+1)=4\cdot9=36$, so $x+1=6$ and $x=5$.`],
     ],
   },
   "dai-luong-ti-le": {
@@ -82,6 +85,7 @@ export const g7En: Record<string, LessonEn> = {
       [R`A tap fills $15$ litres in $5$ minutes at a steady rate. How many litres does it fill in $8$ minutes?`, R`The tap fills $24$ litres.`, R`The amount of water is directly proportional to time. The rate $3$ litres per minute times $8$ minutes.`],
       [R`Four machines finish a batch in $6$ hours. How many hours do three machines of the same rate need?`, R`Three machines need $8$ hours.`, R`The number of machines is inversely proportional to the number of hours. The product $4\cdot 6$ stays the same, then divide by $3$.`],
       [R`The value $y$ is directly proportional to $x$, and $y=12$ when $x=3$. Find $y$ when $x=5$.`, R`The value of $y$ is $20$.`, R`The quotient of $y$ by $x$ is $4$ and stays the same. Multiplying $4$ by $5$ gives $20$.`],
+      [R`Three workers finish a job in $10$ days. After $2$ days, $3$ more workers of the same pace join in. In how many days does the whole group finish the rest of the job?`, R`The whole group finishes the rest in $4$ days.`, R`The whole job needs $3\cdot10=30$ worker-days and $3\cdot2=6$ are done, so $24$ remain. With $6$ workers this takes $24:6=4$ days.`],
     ],
   },
   "gia-tri-bt": {
@@ -102,6 +106,7 @@ export const g7En: Record<string, LessonEn> = {
       [R`Compute $x^2-1$ when $x=5$.`, R`The value is $24$.`, R`Substitute the same value wherever $x$ appears. Square $5$, then subtract $1$.`],
       [R`Add the monomials $3x+5x$.`, R`The sum is $8x$.`, R`Two monomials with the same variable and the same exponent add their coefficients. The variable $x$ stays as it is.`],
       [R`Compute $a+b$ when $a=2$ and $b=-7$.`, R`The sum is $-5$.`, R`Two different letters take two different values. Adding $2$ and $-7$ gives $-5$.`],
+      [R`Evaluate $2x^2-3xy+y^2$ when $x=2$ and $y=-1$.`, R`The value is $15$.`, R`Substituting gives $2\cdot4-3\cdot2\cdot(-1)+1=8+6+1=15$. Watch the sign of $y$ when multiplying.`],
     ],
   },
   "da-thuc": {
@@ -143,6 +148,7 @@ export const g7En: Record<string, LessonEn> = {
       [R`How many degrees is each angle of an equilateral triangle?`, R`Each angle is $60^\circ$.`, R`The three angles are equal and add up to $180^\circ$. Share it equally among the three angles.`],
       [R`A right triangle has an acute angle of $35^\circ$. How many degrees is the other acute angle?`, R`The other angle is $55^\circ$.`, R`The two acute angles of a right triangle add up to $90^\circ$. The right angle already takes $90^\circ$ of the $180^\circ$ total.`],
       [R`A triangle has angles $40^\circ$, $60^\circ$ and $80^\circ$. What is the sum of the three angles?`, R`The sum is $180^\circ$.`, R`Add all three measures. The result agrees with the angle-sum theorem.`],
+      [R`In triangle $ABC$, angle $A$ is twice angle $B$ and angle $C$ is three times angle $B$. Find angle $B$.`, R`Angle $B$ equals $30^\circ$.`, R`Let angle $B$ be $x$. Then $2x+x+3x=180^\circ$, so $6x=180^\circ$ and $x=30^\circ$.`],
     ],
   },
   "bang-nhau": {
@@ -163,6 +169,7 @@ export const g7En: Record<string, LessonEn> = {
       [R`A triangle is congruent to the triangle with sides $5$, $6$ and $7$. What is its perimeter?`, R`The perimeter is $18$.`, R`Congruent triangles have equal corresponding sides, so the perimeter is the sum of exactly the three given sides.`],
       [R`A triangle has sides $3$, $4$ and $5$. What is its perimeter?`, R`The perimeter is $12$.`, R`The perimeter is the sum of the three sides. This triple also works for side-side-side when the other triangle has the same three sides.`],
       [R`Two triangles have sides $7$, $8$, $9$ and $7$, $8$, $9$. By which case are they congruent, and what is the perimeter of each?`, R`They are congruent by side-side-side. The perimeter is $24$.`, R`Three pairs of equal corresponding sides call for side-side-side. The perimeter is the sum of the three sides.`],
+      [R`Triangle $ABC$ equals triangle $DEF$ with $A\leftrightarrow D$, $B\leftrightarrow E$, $C\leftrightarrow F$. Given $AB=5$, $BC=7$ and the perimeter of triangle $DEF$ is $20$, find $DF$.`, R`The length $DF$ equals $8$.`, R`The triangles are equal, so their perimeters are equal and $AC=20-5-7=8$. Side $DF$ corresponds to $AC$, so $DF=8$.`],
     ],
   },
   "can-deu": {
@@ -183,6 +190,7 @@ export const g7En: Record<string, LessonEn> = {
       [R`What is the perimeter of an equilateral triangle with side $6$?`, R`The perimeter is $18$.`, R`The three sides of an equilateral triangle are equal. Multiply the length of one side by $3$.`],
       [R`An isosceles triangle has two base angles of $50^\circ$ each. How many degrees is the apex angle?`, R`The apex angle is $80^\circ$.`, R`The two base angles are equal. What is left of the $180^\circ$ total is the apex angle.`],
       [R`How many degrees is the exterior angle adjacent and supplementary to an interior angle of $50^\circ$?`, R`The supplementary angle is $130^\circ$.`, R`Adjacent supplementary angles add up to $180^\circ$. Knowing one, the other is what remains up to $180^\circ$.`],
+      [R`In an isosceles triangle each base angle is twice the apex angle. Find the apex angle.`, R`The apex angle equals $36^\circ$.`, R`Let the apex angle be $x$. Each base angle is $2x$, so $x+2x+2x=180^\circ$. Hence $5x=180^\circ$ and $x=36^\circ$.`],
     ],
   },
   "doan-thang": {
@@ -203,6 +211,7 @@ export const g7En: Record<string, LessonEn> = {
       [R`From $26^\circ\mathrm{C}$ down to $23^\circ\mathrm{C}$, how many degrees does the temperature fall?`, R`The temperature falls by $3$ degrees.`, R`The earlier point minus the later one is the fall. The corresponding segment goes down.`],
       [R`A segment on the graph joins the point $4$ to the point $9$. What is the increase?`, R`The increase is $5$.`, R`Read from left to right in time. The later point is larger than the earlier one, so the segment goes up.`],
       [R`For the three points $2, 5, 5$, does the second segment go up, go down or stay level?`, R`The second segment is level.`, R`Two equal points have difference $0$. The segment is horizontal.`],
+      [R`Revenue over four consecutive months is $12;\ 15;\ 11;\ 18$ (million dong). Between two consecutive months, what is the largest change in million dong?`, R`The largest change is $7$ million dong.`, R`The changes are $15-12=3$, $11-15=-4$ and $18-11=7$. The largest absolute value is $7$, on the last segment going up.`],
     ],
   },
   "quat-tron": {
@@ -223,6 +232,7 @@ export const g7En: Record<string, LessonEn> = {
       [R`How many degrees is half a circle?`, R`Half is $180^\circ$.`, R`Half of $360^\circ$ is a straight angle. This sector takes half the chart.`],
       [R`A group makes up $\frac{1}{5}$ of the students. How many degrees is its sector?`, R`The sector is $72^\circ$.`, R`Multiply the group's share by $360^\circ$. One fifth of $360$ is $72$.`],
       [R`Three sectors are $90^\circ$, $120^\circ$ and the rest. How many degrees is the rest?`, R`The rest is $150^\circ$.`, R`The sectors of a complete chart add up to $360^\circ$. Subtract the two known sectors.`],
+      [R`In a pie chart, a sector with central angle $108^\circ$ stands for $27$ students. How many students are in the whole surveyed group?`, R`The whole group has $90$ students.`, R`The $108^\circ$ sector is $\frac{108}{360}=\frac{3}{10}$ of the group. So the group has $27:\frac{3}{10}=90$ students.`],
     ],
   },
   "xs-bien-co": {
@@ -243,6 +253,7 @@ export const g7En: Record<string, LessonEn> = {
       [R`A fair die has $6$ faces. What is the probability of rolling a $6$?`, R`The probability is $\frac{1}{6}$.`, R`One favourable face out of six equally likely faces.`],
       [R`A bag has $3$ red and $2$ blue marbles. What is the probability of drawing blue?`, R`The probability is $\frac{2}{5}$.`, R`Two blue marbles out of five. This is the remaining event compared with drawing red.`],
       [R`The probability of red is $\frac{3}{5}$ and of blue is $\frac{2}{5}$. What is the sum of the two probabilities?`, R`The sum is $1$.`, R`These two events cannot happen together and between them cover every marble in the bag.`],
+      [R`A box has $4$ red balls, $5$ blue balls and $x$ yellow balls. The probability of drawing a yellow ball at random is $\frac{1}{4}$. Find $x$.`, R`The box has $x=3$ yellow balls.`, R`The probability is $\frac{x}{9+x}=\frac{1}{4}$, so $4x=9+x$ and $x=3$. Check: $\frac{3}{12}=\frac{1}{4}$.`],
     ],
   },
   "doi-dinh": {
@@ -263,6 +274,7 @@ export const g7En: Record<string, LessonEn> = {
       [R`How many degrees is the angle supplementary to a $70^\circ$ angle?`, R`That angle is $110^\circ$.`, R`Supplementary angles add up to $180^\circ$, so the required angle is $180^\circ-70^\circ$.`],
       [R`Two vertical angles add up to $80^\circ$. How many degrees is each?`, R`Each angle is $40^\circ$.`, R`Vertical angles are equal, so each is half the sum.`],
       [R`An angle bisector splits a $120^\circ$ angle into two angles. How many degrees is each?`, R`Each angle is $60^\circ$.`, R`An angle bisector splits the angle into two equal angles, each half of it.`],
+      [R`Two supplementary adjacent angles are such that one is $4$ times the other. How many degrees is the smaller angle?`, R`The smaller angle equals $36^\circ$.`, R`Let the smaller angle be $x$. Then $x+4x=180^\circ$, so $5x=180^\circ$ and $x=36^\circ$.`],
     ],
   },
   "song-song-7": {
@@ -283,6 +295,7 @@ export const g7En: Record<string, LessonEn> = {
       [R`Two parallel lines are crossed by a line. One angle is $48^\circ$. How many degrees is its co-interior angle?`, R`That angle is $132^\circ$.`, R`Co-interior angles between two parallel lines add up to $180^\circ$.`],
       [R`A line crosses two lines, making two alternate angles both equal to $70^\circ$. Are the two lines parallel?`, R`Yes, the two lines are parallel.`, R`A pair of equal alternate angles is a test for parallel lines.`],
       [R`Line $a$ is parallel to $b$ and $c$ is perpendicular to $a$. How many degrees is the angle between $c$ and $b$?`, R`That angle is $90^\circ$.`, R`The angle corresponding to the right angle at $a$ is also a right angle, so $c$ is perpendicular to $b$.`],
+      [R`Line $a$ is parallel to $b$ and is cut by a transversal. Two co-interior angles measure $(2x+10)^\circ$ and $(x+20)^\circ$. Find $x$.`, R`The value of $x$ is $50$.`, R`Co-interior angles are supplementary, so $(2x+10)+(x+20)=180$, that is $3x=150$ and $x=50$. The angles are $110^\circ$ and $70^\circ$.`],
     ],
   },
   "hop-7": {
@@ -303,6 +316,7 @@ export const g7En: Record<string, LessonEn> = {
       [R`What is the volume of a cube with edge $3$?`, R`The volume is $27$.`, R`The volume of a cube is edge times edge times edge.`],
       [R`What is the lateral area of a cube with edge $3$?`, R`The lateral area is $36$.`, R`The four side faces are squares with side $3$, each of area $9$.`],
       [R`A cuboid water tank is $2$ metres long, $1$ metre wide and $1.5$ metres high. How many cubic metres of water does it hold?`, R`It holds $3$ cubic metres.`, R`The volume is $2\cdot 1\cdot 1.5=3$ cubic metres.`],
+      [R`A cuboid has a square base of side $x$, height $5$ and volume $80$. Find $x$.`, R`The base side is $x=4$.`, R`The volume is $x^2\cdot5=80$, so $x^2=16$. Since $x>0$, we get $x=4$.`],
     ],
   },
   "lang-tru-7": {
@@ -323,6 +337,7 @@ export const g7En: Record<string, LessonEn> = {
       [R`A right prism has base area $12$ and height $5$. What is its volume?`, R`The volume is $60$.`, R`The volume of a right prism is the base area times the height.`],
       [R`A right triangular prism has an equilateral base with side $4$ and height $6$. What is its lateral area?`, R`The lateral area is $72$.`, R`The base perimeter is $12$; times the height $6$ gives $72$.`],
       [R`A right prism has a trapezium base with parallel sides $3$ and $5$ and trapezium height $2$, and prism height $7$. What is its volume?`, R`The volume is $56$.`, R`The trapezium base has area $\frac{(3+5)\cdot 2}{2}=8$; times $7$ gives $56$.`],
+      [R`A right prism has a right triangle as base with legs $6$ and $8$, and its volume is $240$. Find the height of the prism.`, R`The height equals $10$.`, R`The base area is $\frac{1}{2}\cdot6\cdot8=24$. Volume is base area times height, so the height is $240:24=10$.`],
     ],
   },
 };
