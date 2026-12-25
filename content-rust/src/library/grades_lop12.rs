@@ -1497,7 +1497,7 @@ pub(super) static LOP12: Node = Object(&[
                     ("summary", Text(r####"Kiểm định $F$ so sánh hai phương sai qua tỉ số $F=\frac{s_1^2}{s_2^2}$, với phương sai lớn hơn đặt ở tử. Bậc tự do là $df_1=n_1-1$ và $df_2=n_2-1$. Trong phân tích phương sai, $F$ so sánh phương sai giữa các nhóm với phương sai trong nhóm."####)),
                     ("examples", List(&[
                         Object(&[
-                            ("prompt", Text(r####"Hai mẫu có $n_1=10$, $s_1^2=9$ và $n_2=13$, $s_2^2=3$. Kiểm định hai phương sai bằng nhau ở mức $5\%$."####)),
+                            ("prompt", Text(r####"Hai mẫu có $n_1=10$, $s_1^2=9$ và $n_2=13$, $s_2^2=3$. Kiểm định $H_0:\sigma_1^2=\sigma_2^2$ với $H_1:\sigma_1^2>\sigma_2^2$ ở mức $5\%$."####)),
                             ("steps", List(&[
                                 Object(&[
                                     ("claim", Text(r####"Tỉ số $F=9/3=3$."####)),
@@ -1508,11 +1508,11 @@ pub(super) static LOP12: Node = Object(&[
                                     ("why", Text(r####"Mỗi bậc tự do bằng cỡ mẫu tương ứng trừ một. Cần cả hai để tra bảng $F$."####)),
                                 ]),
                                 Object(&[
-                                    ("claim", Text(r####"Giá trị tới hạn $F_{0,05;\,9;\,12}=2,80$. Vì $3>2,80$ nên bác bỏ $H_0$."####)),
+                                    ("claim", Text(r####"Với kiểm định một phía, giá trị tới hạn là $F_{0,05;\,9;\,12}=2,80$. Vì $3>2,80$ nên bác bỏ $H_0$."####)),
                                     ("why", Text(r####"Thống kê vượt ngưỡng tới hạn thì kết luận hai phương sai khác nhau có ý nghĩa."####)),
                                 ]),
                             ])),
-                            ("ket", Text(r####"Hai phương sai khác nhau ở mức ý nghĩa $5\%$."####)),
+                            ("ket", Text(r####"Phương sai thứ nhất lớn hơn phương sai thứ hai ở mức ý nghĩa $5\%$."####)),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text(r####"Rational(9,3)"####)),

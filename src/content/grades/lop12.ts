@@ -1498,7 +1498,7 @@ export const lop12: GradeBook = {
           "summary": "Kiểm định $F$ so sánh hai phương sai qua tỉ số $F=\\frac{s_1^2}{s_2^2}$, với phương sai lớn hơn đặt ở tử. Bậc tự do là $df_1=n_1-1$ và $df_2=n_2-1$. Trong phân tích phương sai, $F$ so sánh phương sai giữa các nhóm với phương sai trong nhóm.",
           "examples": [
             {
-              "prompt": "Hai mẫu có $n_1=10$, $s_1^2=9$ và $n_2=13$, $s_2^2=3$. Kiểm định hai phương sai bằng nhau ở mức $5\\%$.",
+              "prompt": "Hai mẫu có $n_1=10$, $s_1^2=9$ và $n_2=13$, $s_2^2=3$. Kiểm định $H_0:\\sigma_1^2=\\sigma_2^2$ với $H_1:\\sigma_1^2>\\sigma_2^2$ ở mức $5\\%$.",
               "steps": [
                 {
                   "claim": "Tỉ số $F=9/3=3$.",
@@ -1509,11 +1509,11 @@ export const lop12: GradeBook = {
                   "why": "Mỗi bậc tự do bằng cỡ mẫu tương ứng trừ một. Cần cả hai để tra bảng $F$."
                 },
                 {
-                  "claim": "Giá trị tới hạn $F_{0,05;\\,9;\\,12}=2,80$. Vì $3>2,80$ nên bác bỏ $H_0$.",
+                  "claim": "Với kiểm định một phía, giá trị tới hạn là $F_{0,05;\\,9;\\,12}=2,80$. Vì $3>2,80$ nên bác bỏ $H_0$.",
                   "why": "Thống kê vượt ngưỡng tới hạn thì kết luận hai phương sai khác nhau có ý nghĩa."
                 }
               ],
-              "ket": "Hai phương sai khác nhau ở mức ý nghĩa $5\\%$.",
+              "ket": "Phương sai thứ nhất lớn hơn phương sai thứ hai ở mức ý nghĩa $5\\%$.",
               "checks": [
                 {
                   "expr": "Rational(9,3)",

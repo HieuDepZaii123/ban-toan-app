@@ -1939,7 +1939,7 @@ export const lop10: GradeBook = {
         {
           "id": "sai-so",
           "title": "Số gần đúng và sai số",
-          "summary": "Nếu $a$ là số gần đúng của số đúng $x$ thì sai số tuyệt đối là $|a-x|$. Sai số tương đối là sai số tuyệt đối chia cho trị tuyệt đối của số đúng khi số đúng khác $0$.",
+          "summary": "Nếu $a$ là số gần đúng của số đúng $x$ thì sai số tuyệt đối là $|a-x|$. Sai số tương đối là sai số tuyệt đối chia cho trị tuyệt đối của số gần đúng khi số gần đúng khác $0$.",
           "examples": [
             {
               "prompt": "Lấy $3{,}14$ làm số gần đúng của $\\pi$. Sai số tuyệt đối bằng bao nhiêu?",
@@ -1994,7 +1994,7 @@ export const lop10: GradeBook = {
                   "expect": "Rational(1,20)"
                 }
               ],
-              "why": "Sai số tương đối là sai số tuyệt đối chia cho trị tuyệt đối của số đúng."
+              "why": "Sai số tương đối là sai số tuyệt đối chia cho trị tuyệt đối của số gần đúng."
             },
             {
               "prompt": "Đo chiều dài một sân được $12{,}5$ m với sai số tuyệt đối không vượt quá $0{,}05$ m. Sai số tương đối tối đa là bao nhiêu phần trăm?",

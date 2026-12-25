@@ -400,6 +400,19 @@ function DrillBlock({ drill, index, lang, speech, correct, onCorrect }: { drill:
   );
 }
 
+/** Thứ tự hiển thị cố định theo hạt giống, để đáp án đúng không luôn nằm ở vị trí đầu. */
+function shownOrder(count: number, seed: string): number[] {
+  let h = 2166136261;
+  for (const ch of seed) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
+  const order = Array.from({ length: count }, (_, i) => i);
+  for (let i = count - 1; i > 0; i--) {
+    h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0;
+    const j = h % (i + 1);
+    [order[i], order[j]] = [order[j]!, order[i]!];
+  }
+  return order;
+}
+
 function AskForm({ ask, index, lang, correct, onCorrect, onNote }: { ask: GradeAsk; index: number; lang: Lang; correct: boolean; onCorrect: () => void; onNote: (text: string) => void }) {
   const [text, setText] = useState("");
   const [choice, setChoice] = useState(-1);
@@ -446,12 +459,12 @@ function AskForm({ ask, index, lang, correct, onCorrect, onNote }: { ask: GradeA
     return (
       <fieldset className="grade-ask">
         <legend>{t(lang, `Chọn một kết luận cho bài ${index + 1}`, `Choose one conclusion for exercise ${index + 1}`)}</legend>
-        {ask.options.map((option, optionIndex) => (
+        {shownOrder(ask.options.length, `${index}|${ask.correct}|${ask.options.length}|${ask.options.map((o) => o.length).join(",")}`).map((optionIndex) => { const option = ask.options[optionIndex] ?? ""; return (
           <label key={option}>
             <input type="radio" name={`ask-${index}`} checked={choice === optionIndex} onChange={() => setChoice(optionIndex)} />
             <MathText text={option} />
           </label>
-        ))}
+        ); })}
         <button type="button" className="text-btn" onClick={check} disabled={correct}>{t(lang, "Kiểm tra", "Check")}</button>
       </fieldset>
     );

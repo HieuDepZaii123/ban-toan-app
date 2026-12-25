@@ -171,7 +171,7 @@ export const g12En: Record<string, LessonEn> = {
       [R`Compute $\pi\int_0^1 1\,\mathrm{d}x$.`, R`The volume is $\pi$.`, R`This is a cylinder of radius $1$ and height $1$. The integral confirms the cylinder formula.`],
       [R`Compute $\int_0^1 x^2\,\mathrm{d}x$ before multiplying by $\pi$.`, R`The integral is $\frac{1}{3}$.`, R`Multiply by $\pi$ after the integral is done. This order avoids mistakes with the coefficient.`],
       [R`If the boundary function is $2$ on $[0,1]$, what is the volume of the solid?`, R`The volume is $4\pi$.`, R`The squared radius is $4$. The integral of the constant $4$ over an interval of length $1$ is $4$.`],
-      [R`The region bounded by $y=x$, the $Ox$ axis and $x=2$ is rotated about $Ox$. The volume equals how many times $\pi$?`, R`The volume equals $\frac{8\pi}{3}$.`, R`We have $V=\pi\int_0^2x^2\,dx=\pi\cdot\frac{8}{3}$.`],
+      [R`The region bounded by $y=x$, the $Ox$ axis and $x=2$ is rotated about $Ox$. The volume equals how many times $\pi$?`, R`The volume equals $\frac{8}{3}$ times $\pi$.`, R`We have $V=\pi\int_0^2x^2\,dx=\pi\cdot\frac{8}{3}$.`],
     ],
   },
   "vecto-kg": {

@@ -1938,7 +1938,7 @@ pub(super) static LOP10: Node = Object(&[
                 Object(&[
                     ("id", Text(r####"sai-so"####)),
                     ("title", Text(r####"Số gần đúng và sai số"####)),
-                    ("summary", Text(r####"Nếu $a$ là số gần đúng của số đúng $x$ thì sai số tuyệt đối là $|a-x|$. Sai số tương đối là sai số tuyệt đối chia cho trị tuyệt đối của số đúng khi số đúng khác $0$."####)),
+                    ("summary", Text(r####"Nếu $a$ là số gần đúng của số đúng $x$ thì sai số tuyệt đối là $|a-x|$. Sai số tương đối là sai số tuyệt đối chia cho trị tuyệt đối của số gần đúng khi số gần đúng khác $0$."####)),
                     ("examples", List(&[
                         Object(&[
                             ("prompt", Text(r####"Lấy $3{,}14$ làm số gần đúng của $\pi$. Sai số tuyệt đối bằng bao nhiêu?"####)),
@@ -1993,7 +1993,7 @@ pub(super) static LOP10: Node = Object(&[
                                     ("expect", Text(r####"Rational(1,20)"####)),
                                 ]),
                             ])),
-                            ("why", Text(r####"Sai số tương đối là sai số tuyệt đối chia cho trị tuyệt đối của số đúng."####)),
+                            ("why", Text(r####"Sai số tương đối là sai số tuyệt đối chia cho trị tuyệt đối của số gần đúng."####)),
                         ]),
                         Object(&[
                             ("prompt", Text(r####"Đo chiều dài một sân được $12{,}5$ m với sai số tuyệt đối không vượt quá $0{,}05$ m. Sai số tương đối tối đa là bao nhiêu phần trăm?"####)),
