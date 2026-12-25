@@ -74,6 +74,26 @@ export const lop11: GradeBook = {
                 }
               ],
               "why": "Thêm một vòng $2\\pi$ không đổi tung độ trên đường tròn đơn vị."
+            },
+            {
+              "prompt": "Cho $\\sin x=\\frac35$ và $\\frac{\\pi}{2}<x<\\pi$. Giá trị của $\\cos x$ là bao nhiêu?",
+              "answer": "Côsin bằng $-\\frac45$.",
+              "checks": [
+                {
+                  "expr": "-sqrt(1-Rational(3,5)**2)",
+                  "expect": "Rational(-4,5)"
+                }
+              ],
+              "why": "Từ $\\sin^2x+\\cos^2x=1$ suy ra $\\cos^2x=\\frac{16}{25}$; góc thuộc góc phần tư thứ hai nên côsin mang dấu âm.",
+              "ask": {
+                "kind": "choice",
+                "options": [
+                  "$-\\frac45$",
+                  "$\\frac45$",
+                  "$-\\frac35$"
+                ],
+                "correct": 0
+              }
             }
           ],
           "titleEn": "Trigonometric angles",
@@ -143,6 +163,17 @@ export const lop11: GradeBook = {
                 }
               ],
               "why": "Tổng hai góc là góc vuông. Công thức cộng phải ra sin của góc vuông."
+            },
+            {
+              "prompt": "Cho $a$, $b$ là hai góc nhọn với $\\sin a=\\frac45$ và $\\cos b=\\frac{5}{13}$. Tính $\\sin(a+b)$.",
+              "answer": "Giá trị bằng $\\frac{56}{65}$.",
+              "checks": [
+                {
+                  "expr": "Rational(4,5)*Rational(5,13)+sqrt(1-Rational(4,5)**2)*sqrt(1-Rational(5,13)**2)",
+                  "expect": "Rational(56,65)"
+                }
+              ],
+              "why": "Hai góc nhọn nên $\\cos a=\\frac35$ và $\\sin b=\\frac{12}{13}$, do đó $\\sin(a+b)=\\frac45\\cdot\\frac{5}{13}+\\frac35\\cdot\\frac{12}{13}=\\frac{56}{65}$."
             }
           ],
           "titleEn": "Addition, double-angle and sum-to-product formulas",
@@ -216,6 +247,32 @@ export const lop11: GradeBook = {
                 }
               ],
               "why": "Phương trình $\\sin x=2$ vô nghiệm trên số thực, nên $2$ không thuộc tập giá trị."
+            },
+            {
+              "prompt": "Cho hàm số $y=2\\cos 3x-1$. Xét tính đúng sai của từng ý.",
+              "answer": "Ý a đúng, ý b đúng, ý c sai, ý d sai.",
+              "checks": [
+                {
+                  "expr": "2*cos(3*(2*pi/3))-1",
+                  "expect": "1"
+                }
+              ],
+              "why": "Vì $-1\\le\\cos 3x\\le1$ nên $y\\in[-3;\\ 1]$, chu kỳ là $\\frac{2\\pi}{3}$, hàm số là hàm chẵn và giá trị lớn nhất chỉ bằng $1$ chứ không bằng $2$.",
+              "ask": {
+                "kind": "truefalse",
+                "statements": [
+                  "Tập giá trị của hàm số là $[-3;\\ 1]$.",
+                  "Hàm số tuần hoàn với chu kỳ $\\frac{2\\pi}{3}$.",
+                  "Hàm số là hàm lẻ.",
+                  "Giá trị lớn nhất của hàm số bằng $2$."
+                ],
+                "truth": [
+                  true,
+                  true,
+                  false,
+                  false
+                ]
+              }
             }
           ],
           "titleEn": "Trigonometric functions and their graphs",
@@ -301,6 +358,17 @@ export const lop11: GradeBook = {
                 }
               ],
               "why": "Tang có chu kỳ $\\pi$. Cộng thêm $k\\pi$ vào một nghiệm cho toàn bộ nghiệm tổng quát."
+            },
+            {
+              "prompt": "Giải $\\sin 2x=\\frac{\\sqrt3}{2}$. Tính tổng các nghiệm thuộc đoạn $[0;\\ \\pi]$.",
+              "answer": "Tổng các nghiệm bằng $\\frac{\\pi}{2}$.",
+              "checks": [
+                {
+                  "expr": "asin(sqrt(3)/2)/2+(pi-asin(sqrt(3)/2))/2",
+                  "expect": "pi/2"
+                }
+              ],
+              "why": "Ta có $2x=\\frac{\\pi}{3}+k2\\pi$ hoặc $2x=\\frac{2\\pi}{3}+k2\\pi$ nên $x=\\frac{\\pi}{6}+k\\pi$ hoặc $x=\\frac{\\pi}{3}+k\\pi$; trong $[0;\\ \\pi]$ chỉ còn $\\frac{\\pi}{6}$ và $\\frac{\\pi}{3}$."
             }
           ],
           "titleEn": "Trigonometric equations",
@@ -381,6 +449,17 @@ export const lop11: GradeBook = {
                 }
               ],
               "why": "Đây là tổng hữu hạn của cấp số nhân, công bội bằng $2$."
+            },
+            {
+              "prompt": "Cấp số cộng $(u_n)$ có $u_1+u_5=14$ và $u_2\\cdot u_4=45$, công sai $d>0$. Tìm $u_1$.",
+              "answer": "Số hạng đầu bằng $3$.",
+              "checks": [
+                {
+                  "expr": "7-2*sqrt(49-45)",
+                  "expect": "3"
+                }
+              ],
+              "why": "Vì $u_1+u_5=2u_3$ nên $u_3=7$; khi đó $u_2u_4=(7-d)(7+d)=49-d^2=45$ cho $d=2$ và $u_1=7-2d=3$."
             }
           ],
           "titleEn": "Finite arithmetic and geometric sequences",
@@ -454,6 +533,17 @@ export const lop11: GradeBook = {
                 }
               ],
               "why": "Cận dưới $0$ đạt tại số hạng đầu, nên bất đẳng thức bên trái không chặt."
+            },
+            {
+              "prompt": "Dãy $u_n=\\frac{an+1}{n+2}$ với $a$ nguyên. Tìm giá trị nhỏ nhất của $a$ để dãy là dãy tăng.",
+              "answer": "Giá trị nhỏ nhất là $a=1$.",
+              "checks": [
+                {
+                  "expr": "floor(Rational(1,2))+1",
+                  "expect": "1"
+                }
+              ],
+              "why": "Tính được $u_{n+1}-u_n=\\frac{2a-1}{(n+2)(n+3)}$ nên dãy tăng khi $2a-1>0$, tức $a>\\frac12$; số nguyên nhỏ nhất là $1$."
             }
           ],
           "titleEn": "Increasing, decreasing and bounded sequences",
@@ -622,6 +712,17 @@ export const lop11: GradeBook = {
                 }
               ],
               "why": "Điều kiện để tổng vô hạn hữu hạn là trị tuyệt đối của công bội nhỏ hơn $1$. Với công bội $2$, điều kiện này sai."
+            },
+            {
+              "prompt": "Tính $\\lim\\left(\\sqrt{n^2+3n}-n\\right)$.",
+              "answer": "Giới hạn bằng $\\frac32$.",
+              "checks": [
+                {
+                  "expr": "limit(sqrt(n**2+3*n)-n, n, oo)",
+                  "expect": "Rational(3,2)"
+                }
+              ],
+              "why": "Nhân liên hợp được $\\frac{3n}{\\sqrt{n^2+3n}+n}=\\frac{3}{\\sqrt{1+\\frac3n}+1}$, và biểu thức này tiến tới $\\frac32$."
             }
           ],
           "titleEn": "Limits of sequences",
@@ -695,6 +796,17 @@ export const lop11: GradeBook = {
                 }
               ],
               "why": "Tách thành $2+\\frac{500}{x}$. Phần phân số tiến tới $0$ khi $x$ ra dương vô cực."
+            },
+            {
+              "prompt": "Tìm $a$ để $\\lim_{x\\to2}\\frac{x^2+ax-6}{x-2}$ là một số hữu hạn, rồi tính giới hạn đó.",
+              "answer": "Có $a=1$ và giới hạn bằng $5$.",
+              "checks": [
+                {
+                  "expr": "limit((x**2+((6-4)/2)*x-6)/(x-2), x, 2)",
+                  "expect": "5"
+                }
+              ],
+              "why": "Tử phải triệt tiêu tại $x=2$ nên $4+2a-6=0$ và $a=1$; khi đó $x^2+x-6=(x-2)(x+3)$ và giới hạn bằng $2+3=5$."
             }
           ],
           "titleEn": "One-sided limits and limits at infinity",
@@ -764,6 +876,17 @@ export const lop11: GradeBook = {
                 }
               ],
               "why": "Hằng số không đổi khi $x$ tiến tới $0$, nên giới hạn bằng chính hằng số đó."
+            },
+            {
+              "prompt": "Hàm số $f(x)=\\frac{x^2-x-6}{x-3}$ khi $x\\ne3$ và $f(3)=2m+1$. Tìm $m$ để $f$ liên tục tại $x=3$.",
+              "answer": "Giá trị cần tìm là $m=2$.",
+              "checks": [
+                {
+                  "expr": "Max(*solve(2*m+1-limit((x**2-x-6)/(x-3), x, 3), m))",
+                  "expect": "2"
+                }
+              ],
+              "why": "Với $x\\ne3$ ta có $f(x)=x+2$ nên giới hạn tại $3$ bằng $5$; liên tục khi $2m+1=5$, tức $m=2$."
             }
           ],
           "titleEn": "Continuous functions",
@@ -844,6 +967,26 @@ export const lop11: GradeBook = {
                 }
               ],
               "why": "Lũy thừa $\\frac{1}{2}$ là căn bậc hai số học, lấy giá trị không âm."
+            },
+            {
+              "prompt": "Cho $a=\\log_23$. Biểu diễn $\\log_{12}18$ theo $a$.",
+              "answer": "Ta có $\\log_{12}18=\\frac{1+2a}{2+a}$.",
+              "checks": [
+                {
+                  "expr": "floor(10**6*log(18)/log(12))",
+                  "expect": "floor(10**6*(1+2*log(3,2))/(2+log(3,2)))"
+                }
+              ],
+              "why": "Đổi sang cơ số $2$: $\\log_218=1+2\\log_23=1+2a$ và $\\log_212=2+\\log_23=2+a$, nên thương là $\\frac{1+2a}{2+a}$.",
+              "ask": {
+                "kind": "choice",
+                "options": [
+                  "$\\frac{1+2a}{2+a}$",
+                  "$\\frac{2+a}{1+2a}$",
+                  "$\\frac{1+a}{2+a}$"
+                ],
+                "correct": 0
+              }
             }
           ],
           "titleEn": "Working with powers and logarithms",
@@ -917,6 +1060,26 @@ export const lop11: GradeBook = {
                 }
               ],
               "why": "Hai thừa số $10$ cho một trăm. Điểm $(2;100)$ thuộc đồ thị hàm mũ cơ số $10$."
+            },
+            {
+              "prompt": "Hàm số $y=\\log_3(x^2-2x+m)$ có tập xác định là $\\mathbb{R}$ khi và chỉ khi $m$ thỏa điều kiện nào?",
+              "answer": "Điều kiện là $m>1$.",
+              "checks": [
+                {
+                  "expr": "Max(*solve(2**2-4*m, m))",
+                  "expect": "1"
+                }
+              ],
+              "why": "Cần $x^2-2x+m>0$ với mọi $x$, tức $\\Delta'=1-m<0$; với $m=1$ biểu thức bằng $(x-1)^2$ vẫn bằng $0$ tại $x=1$ nên phải loại.",
+              "ask": {
+                "kind": "choice",
+                "options": [
+                  "$m>1$",
+                  "$m\\ge1$",
+                  "$m<1$"
+                ],
+                "correct": 0
+              }
             }
           ],
           "titleEn": "Exponential and logarithmic functions",
@@ -990,6 +1153,17 @@ export const lop11: GradeBook = {
                 }
               ],
               "why": "Mọi cơ số dương khác $1$ mũ $0$ bằng $1$, và đây là nghiệm duy nhất."
+            },
+            {
+              "prompt": "Giải phương trình $\\log_2(x-1)+\\log_2(x+1)=3$.",
+              "answer": "Nghiệm là $x=3$.",
+              "checks": [
+                {
+                  "expr": "Max(*solve(x**2-1-2**3, x))",
+                  "expect": "3"
+                }
+              ],
+              "why": "Điều kiện $x>1$; gộp logarit được $x^2-1=8$ nên $x=3$ hoặc $x=-3$, và $x=-3$ không thỏa điều kiện."
             }
           ],
           "titleEn": "Exponential and logarithmic equations and inequalities",
@@ -1154,6 +1328,17 @@ export const lop11: GradeBook = {
                 }
               ],
               "why": "Tỉ số gia của hàm đồng nhất bằng $1$ với mọi số gia khác $0$."
+            },
+            {
+              "prompt": "Dùng định nghĩa, tính đạo hàm của $f(x)=\\frac1x$ tại $x=2$.",
+              "answer": "Đạo hàm bằng $-\\frac14$.",
+              "checks": [
+                {
+                  "expr": "limit((1/(2+h)-1/2)/h, h, 0)",
+                  "expect": "Rational(-1,4)"
+                }
+              ],
+              "why": "Ta có $\\frac{f(2+h)-f(2)}{h}=\\frac{\\frac{1}{2+h}-\\frac12}{h}=\\frac{-1}{2(2+h)}$, và khi $h\\to0$ giá trị này tiến tới $-\\frac14$."
             }
           ],
           "titleEn": "Definition of the derivative",
@@ -1223,6 +1408,17 @@ export const lop11: GradeBook = {
                 }
               ],
               "why": "Hàm hợp có thừa số $2x$ từ đạo hàm hàm trong. Thừa số này bằng $0$ tại $x=0$."
+            },
+            {
+              "prompt": "Cho $f(x)=\\frac{ax+1}{x-1}$. Tìm $a$ để $f'(2)=-4$.",
+              "answer": "Giá trị cần tìm là $a=3$.",
+              "checks": [
+                {
+                  "expr": "Max(*solve(diff((a*x+1)/(x-1), x).subs(x, 2)+4, a))",
+                  "expect": "3"
+                }
+              ],
+              "why": "Đạo hàm của thương cho $f'(x)=\\frac{a(x-1)-(ax+1)}{(x-1)^2}=\\frac{-a-1}{(x-1)^2}$, nên $f'(2)=-a-1=-4$ và $a=3$."
             }
           ],
           "titleEn": "Derivatives of products, quotients and composite functions",
@@ -1296,6 +1492,17 @@ export const lop11: GradeBook = {
                 }
               ],
               "why": "Đối số $e$ dương. Đạo hàm là nghịch đảo của đối số đó."
+            },
+            {
+              "prompt": "Tính đạo hàm của $y=\\ln(\\sin x)$ tại $x=\\frac{\\pi}{6}$.",
+              "answer": "Đạo hàm bằng $\\sqrt3$.",
+              "checks": [
+                {
+                  "expr": "diff(log(sin(x)), x).subs(x, pi/6)",
+                  "expect": "sqrt(3)"
+                }
+              ],
+              "why": "Đạo hàm hàm hợp cho $y'=\\frac{\\cos x}{\\sin x}=\\cot x$, và $\\cot\\frac{\\pi}{6}=\\sqrt3$."
             }
           ],
           "titleEn": "Derivatives of trigonometric, exponential and logarithmic functions",
@@ -1365,6 +1572,17 @@ export const lop11: GradeBook = {
                 }
               ],
               "why": "Tiếp tuyến và đồ thị cắt nhau tại tiếp điểm, nên cùng một tung độ tại hoành độ đó."
+            },
+            {
+              "prompt": "Cho $y=x^3-3x^2+2$. Tính hệ số góc của tiếp tuyến tại điểm có $y''=0$.",
+              "answer": "Hệ số góc bằng $-3$.",
+              "checks": [
+                {
+                  "expr": "diff(x**3-3*x**2+2, x).subs(x, Max(*solve(diff(x**3-3*x**2+2, x, 2), x)))",
+                  "expect": "-3"
+                }
+              ],
+              "why": "Ta có $y''=6x-6=0$ tại $x=1$, và $y'=3x^2-6x$ cho $y'(1)=-3$."
             }
           ],
           "titleEn": "Second derivatives and tangent lines",
@@ -1728,6 +1946,17 @@ export const lop11: GradeBook = {
                 }
               ],
               "why": "Mỗi nhóm đóng góp tích của giá trị đại diện với tần số."
+            },
+            {
+              "prompt": "Mẫu ghép nhóm có các nhóm $[0;\\ 10)$, $[10;\\ 20)$, $[20;\\ 30)$ với tần số $3$, $x$, $5$. Biết số trung bình là $17$, tìm $x$.",
+              "answer": "Giá trị cần tìm là $x=2$.",
+              "checks": [
+                {
+                  "expr": "Max(*solve((5*3+15*x+25*5)/(3+x+5)-17, x))",
+                  "expect": "2"
+                }
+              ],
+              "why": "Giá trị đại diện là $5$, $15$, $25$ nên trung bình là $\\frac{15+15x+125}{8+x}=17$, suy ra $140+15x=136+17x$ và $x=2$."
             }
           ],
           "titleEn": "Mean and median of grouped data",
@@ -1797,6 +2026,17 @@ export const lop11: GradeBook = {
                 }
               ],
               "why": "Khi hai nhóm cùng tần số lớn nhất, không có một nhóm chứa mốt duy nhất."
+            },
+            {
+              "prompt": "Mẫu ghép nhóm gồm các nhóm $[0;\\ 10)$, $[10;\\ 20)$, $[20;\\ 30)$ với tần số $4$, $8$, $8$. Tính tứ phân vị thứ nhất.",
+              "answer": "Tứ phân vị thứ nhất bằng $11{,}25$.",
+              "checks": [
+                {
+                  "expr": "10+(Rational(20,4)-4)/8*10",
+                  "expect": "Rational(45,4)"
+                }
+              ],
+              "why": "Cỡ mẫu là $20$ nên $\\frac{20}{4}=5$ nằm trong nhóm $[10;\\ 20)$, và $Q_1=10+\\frac{5-4}{8}\\cdot10=11{,}25$."
             }
           ],
           "titleEn": "Quartiles and mode of grouped data",
@@ -1873,6 +2113,17 @@ export const lop11: GradeBook = {
                 }
               ],
               "why": "Đảo công thức hợp để tìm giao. Kết quả không âm và không vượt quá mỗi xác suất thành phần."
+            },
+            {
+              "prompt": "Gieo một con xúc xắc cân đối. Gọi $A$ là biến cố số chấm chẵn và $B$ là biến cố số chấm chia hết cho $3$. Tính $P(A\\cup B)$.",
+              "answer": "Xác suất bằng $\\frac23$.",
+              "checks": [
+                {
+                  "expr": "Rational(3,6)+Rational(2,6)-Rational(1,6)",
+                  "expect": "Rational(2,3)"
+                }
+              ],
+              "why": "Ta có $P(A)=\\frac36$, $P(B)=\\frac26$ và $A\\cap B=\\{6\\}$ nên $P(A\\cap B)=\\frac16$, do đó $P(A\\cup B)=\\frac36+\\frac26-\\frac16=\\frac23$."
             }
           ],
           "titleEn": "Union and intersection of events",
@@ -1942,6 +2193,17 @@ export const lop11: GradeBook = {
                 }
               ],
               "why": "Một biến cố và biến cố đối của nó xung khắc và có hợp là toàn bộ không gian mẫu."
+            },
+            {
+              "prompt": "Một hộp có $5$ bi đỏ, $3$ bi xanh và $2$ bi vàng. Lấy ngẫu nhiên $2$ bi cùng lúc. Tính xác suất có ít nhất một bi đỏ.",
+              "answer": "Xác suất bằng $\\frac79$.",
+              "checks": [
+                {
+                  "expr": "1-binomial(5,2)/binomial(10,2)",
+                  "expect": "Rational(7,9)"
+                }
+              ],
+              "why": "Biến cố đối là không có bi đỏ, tức chọn $2$ bi trong $5$ bi còn lại, có xác suất $\\frac{\\binom52}{\\binom{10}{2}}=\\frac{10}{45}=\\frac29$, nên đáp số là $1-\\frac29=\\frac79$."
             }
           ],
           "titleEn": "The addition rule for probability",
@@ -2011,6 +2273,17 @@ export const lop11: GradeBook = {
                 }
               ],
               "why": "Từ tích đã biết, chia cho xác suất khác $0$ để tìm thừa số còn lại."
+            },
+            {
+              "prompt": "Hai xạ thủ bắn độc lập, xác suất trúng đích lần lượt là $0{,}8$ và $0{,}7$. Tính xác suất để có đúng một xạ thủ bắn trúng.",
+              "answer": "Xác suất bằng $0{,}38$.",
+              "checks": [
+                {
+                  "expr": "Rational(8,10)*Rational(3,10)+Rational(2,10)*Rational(7,10)",
+                  "expect": "Rational(19,50)"
+                }
+              ],
+              "why": "Có hai trường hợp xung khắc: người thứ nhất trúng và người thứ hai trượt, hoặc ngược lại, nên xác suất là $0{,}8\\cdot0{,}3+0{,}2\\cdot0{,}7=0{,}38$."
             }
           ],
           "titleEn": "Independent events and the multiplication rule",

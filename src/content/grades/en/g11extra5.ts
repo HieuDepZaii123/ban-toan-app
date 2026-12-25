@@ -23,6 +23,7 @@ export const g11Extra5En: Record<string, LessonEn> = {
       [R`Same pyramid as in the first example. Is $MN$ parallel to the base plane $(ABCD)$?`, R`Yes, because $MN\parallel AB$ and $AB$ lies in $(ABCD)$.`, R`Since $MN$ is not in $(ABCD)$ and is parallel to the line $AB$ of the base plane.`, [], ["Yes, because $MN\\parallel AB$ and $AB\\subset(ABCD)$.", "No, because $MN$ meets $(ABCD)$."]],
       [R`The pyramid $S.ABCD$ has a parallelogram base with $AD=6$. Let $M$ and $Q$ be the midpoints of $SA$ and $SD$. Find $MQ$.`, R`The segment $MQ$ is $3$ long.`, R`Since $MQ$ is a midline of triangle $SAD$, it equals half of $AD$.`],
       [R`The prism $ABC.A'B'C'$ has $BC=8$. Let $M$ and $N$ be the midpoints of $A'B'$ and $A'C'$. Find $MN$. Is $MN$ parallel to the plane $(ABC)$?`, R`The segment $MN$ is $4$ long and $MN$ is parallel to $(ABC)$.`, R`Since $MN$ is a midline of triangle $A'B'C'$, we have $MN\parallel B'C'\parallel BC$, while $BC\subset(ABC)$ and $MN\not\subset(ABC)$.`],
+      [R`The tetrahedron $ABCD$ has $BD=12$. Let $M$, $N$ be the midpoints of $AB$, $AD$, and let $P$, $Q$ lie on $CB$, $CD$ with $\frac{CP}{CB}=\frac{CQ}{CD}=\frac13$. Find $MN-PQ$ and decide whether $MN$ is parallel to $PQ$.`, R`The difference is $2$ and $MN\parallel PQ$.`, R`We have $MN=\frac12BD=6$ and $PQ=\frac13BD=4$, so the difference is $2$; both segments are parallel to $BD$, hence parallel to each other.`, []],
     ],
   },
   "vuong-goc": {
@@ -44,6 +45,7 @@ export const g11Extra5En: Record<string, LessonEn> = {
       [R`Let $AH$ be perpendicular to a plane, $AH=5$ and $HB=12$. Find $AB$.`, R`The length $AB$ is $13$.`, R`Triangle $AHB$ is right at the foot of the perpendicular. The oblique segment is the hypotenuse.`],
       [R`If $AH=9$ and $AB=15$, with $AH$ perpendicular to the plane, how long is the projection $HB$?`, R`The projection $HB$ is $12$ long.`, R`From the right triangle at $H$, the square of the projection equals the difference of the other two squares.`],
       [R`The pyramid $S.ABCD$ has a rectangular base and $SA\perp(ABCD)$. Is $BC$ perpendicular to $SB$?`, R`Yes, because $BC\perp(SAB)$.`, R`The line $BC$ is perpendicular to $AB$ and $SA$ so it is perpendicular to $(SAB)$, and $SB$ lies in that plane.`, [], ["Yes, because $BC\\perp(SAB)$.", "No, the conditions are not enough.", "Only when the base is a square."]],
+      [R`The pyramid $S.ABCD$ has a square base with center $O$ and $SA\perp(ABCD)$. Decide whether each statement is true or false.`, R`Statement a is true, statement b is true, statement c is false, statement d is false.`, R`The diagonals are perpendicular and $BD\perp SA$, so $BD\perp(SAC)$; $CD\perp AD$ and $CD\perp SA$ give $CD\perp(SAD)$; but $BC\perp(SAB)$ gives $BC\perp SB$ rather than $SC$, and $SO$ is not perpendicular to the base because only $SA$ is.`, [], [R`The line $BD$ is perpendicular to $(SAC)$.`, R`The line $CD$ is perpendicular to $(SAD)$.`, R`The line $BC$ is perpendicular to $SC$.`, R`The line $SO$ is perpendicular to $(ABCD)$.`]],
     ],
   },
   "the-tich-11": {
@@ -64,6 +66,7 @@ export const g11Extra5En: Record<string, LessonEn> = {
       [R`A prism has a triangular base of area $10$ and height $4$. What is the volume?`, R`The volume is $40$.`, R`The base is a polygon. A prism does not divide by three.`],
       [R`A pyramid has the same base of area $10$ and the same height $4$. What is the volume?`, R`The volume is $\frac{40}{3}$.`, R`A pyramid with a polygonal base takes one third of the product of base and height.`],
       [R`A pyramid has a square base with side $6$ and height $5$. What is the volume?`, R`The volume is $60$.`, R`The base area is $36$. One third of $36\cdot 5$ is $60$.`],
+      [R`The prism $ABC.A'B'C'$ has an equilateral base of side $3$, $AA'=2$, and the projection of $A'$ onto $(ABC)$ is the centroid of triangle $ABC$. Find the volume.`, R`The volume is $\frac{9\sqrt3}{4}$.`, R`The distance from the centroid to vertex $A$ is $\frac{3}{\sqrt3}=\sqrt3$, so the height is $\sqrt{4-3}=1$; the base area is $\frac{9\sqrt3}{4}$, so the volume is $\frac{9\sqrt3}{4}\cdot1$.`, []],
     ],
   },
   "vi-tri-tuong-doi-kg": {
@@ -84,6 +87,7 @@ export const g11Extra5En: Record<string, LessonEn> = {
       [R`In the box $ABCD.A'B'C'D'$, what is the position of the lines $AA'$ and $BC$?`, R`The lines are skew.`, R`The lines $AA'$ and $BC$ are not coplanar: the triple product of $\overrightarrow{AB}$, $\overrightarrow{AA'}$, $\overrightarrow{BC}$ is not $0$.`, [], ["Parallel.", "Intersecting.", "Skew."]],
       [R`In a tetrahedron, how many pairs of edges are skew?`, R`There are $3$ pairs (the pairs of opposite edges).`, R`There are $15$ pairs of edges in all, and each vertex has $3$ edges, giving $3$ intersecting pairs per vertex, so there are $12$ intersecting pairs; the remaining $15-12=3$ pairs are skew.`],
       [R`Two distinct planes have a common point. What is their intersection?`, R`A line through that common point.`, R`Two distinct planes that already have a common point are not parallel, so they meet along a line through that point.`, [], ["A line through that point.", "Only that point.", "The empty set."]],
+      [R`Let $ABCD$ be a tetrahedron, and let $M$, $N$ be the midpoints of $AB$ and $AC$. Decide whether each statement is true or false.`, R`Statement a is true, statement b is true, statement c is false, statement d is false.`, R`Opposite edges of a tetrahedron are not coplanar, so they are skew, and $MN\parallel BC$ because $MN$ is a midline of triangle $ABC$; but $MN$ lies in $(ABC)$ while $CD$ meets this plane only at $C\notin MN$, so $MN$ and $CD$ are skew, and $BC$, $AD$ are also opposite edges, hence skew.`, [], [R`The lines $AB$ and $CD$ are skew.`, R`The line $MN$ is parallel to $BC$.`, R`The lines $MN$ and $CD$ intersect.`, R`The lines $BC$ and $AD$ intersect.`]],
     ],
   },
   "giao-tuyen": {
@@ -104,6 +108,7 @@ export const g11Extra5En: Record<string, LessonEn> = {
       [R`The parallelogram base $ABCD$ has $AC=10$ and $BD=6$. Let $O$ be the intersection of the diagonals. Find $AO$ and $BO$ and then give $AO+BO$.`, R`The sum $AO+BO$ is $8$.`, R`The diagonals of a parallelogram meet at the midpoint of each: $AO=5$ and $BO=3$.`],
       [R`The pyramid $S.ABCD$ has a parallelogram base. The line of intersection of $(SAB)$ and $(SCD)$ is parallel to which line?`, R`It is parallel to $AB$.`, R`The plane $(SAB)$ contains $AB$, $(SCD)$ contains $CD$ and $AB\parallel CD$, so the line of intersection through $S$ is parallel to $AB$.`, [], ["Parallel to $AB$.", "Parallel to $SA$.", "Parallel to $AC$."]],
       [R`The base is a trapezoid $AB\parallel CD$ with $AB=8$, $CD=2$. The lines $AD$ and $BC$ meet at $I$ and $IB=12$. Find $IC$.`, R`The length $IC$ is $3$.`, R`We have $\frac{IC}{IB}=\frac{CD}{AB}=\frac28$, so $IC=12\cdot\frac14=3$.`],
+      [R`The pyramid $S.ABCD$ has a trapezoid base with $AB\parallel CD$, $AB=10$, $CD=5$. Let $O=AC\cap BD$ and suppose $AC=18$. Find the intersection line of $(SAC)$ and $(SBD)$, then compute $OC$.`, R`The intersection line is $SO$ and $OC=6$.`, R`The two planes share $S$ and $O$, so their intersection is $SO$; since $AB\parallel CD$ we have $\frac{OA}{OC}=\frac{AB}{CD}=2$, hence $OC=\frac{18}{3}=6$.`, []],
     ],
   },
   "thiet-dien": {
@@ -125,6 +130,7 @@ export const g11Extra5En: Record<string, LessonEn> = {
       [R`A regular tetrahedron with edge $6$ is cut by the plane through the midpoints of three edges from one vertex. Find the area of the cross-section.`, R`The area is $\frac{9\sqrt3}{4}$.`, R`The cross-section is an equilateral triangle with side $3$, so its area is $\frac{\sqrt3}{4}\cdot9=\frac{9\sqrt3}{4}$.`],
       [R`A pyramid has a base of area $27$. A plane parallel to the base cuts the lateral edge in ratio $\frac{SM}{SA}=\frac23$. Find the area of the cross-section.`, R`The area is $12$.`, R`The cross-section is similar to the base with ratio $\frac23$, so the area is multiplied by $\frac49$: $27\cdot\frac49=12$.`],
       [R`A cube with edge $4$ is cut by the plane through the midpoints of six edges as above. Find the area of the cross-section.`, R`The area is $12\sqrt3$.`, R`The side of the regular hexagon is $2\sqrt2$, so the area is $\frac{3\sqrt3}{2}\cdot8=12\sqrt3$.`],
+      [R`The cube $ABCD.A'B'C'D'$ has edge $2$. The plane $(AB'D')$ cuts the cube in a triangle. Find the area of that triangle.`, R`The area is $2\sqrt3$.`, R`The sides $AB'$, $AD'$ and $B'D'$ are all face diagonals, so each equals $2\sqrt2$; an equilateral triangle of side $2\sqrt2$ has area $\frac{\sqrt3}{4}\cdot8=2\sqrt3$.`, []],
     ],
   },
   "hinh-chop-deu": {
@@ -145,6 +151,7 @@ export const g11Extra5En: Record<string, LessonEn> = {
       [R`A regular quadrilateral pyramid has base edge $6$ and lateral edge $5$. Find the height.`, R`The height is $\sqrt7$.`, R`The square of half the base diagonal is $18$, so $SO=\sqrt{25-18}=\sqrt7$.`],
       [R`A regular quadrilateral pyramid has base edge $8$ and height $3$. Find the lateral area.`, R`The lateral area is $80$.`, R`The distance from the centre to a base edge is $4$, so the slant height is $\sqrt{9+16}=5$ and $S_{xq}=\frac12\cdot32\cdot5=80$.`],
       [R`A regular triangular prism has base edge $4$ and height $5$. Find the volume.`, R`The volume is $20\sqrt3$.`, R`The base area is $\frac{\sqrt3}{4}\cdot16=4\sqrt3$, so the volume is $4\sqrt3\cdot5=20\sqrt3$.`],
+      [R`A regular triangular pyramid has base edge $6$ and lateral edge $\sqrt{21}$. Find its volume.`, R`The volume is $9\sqrt3$.`, R`The distance from the base center to a base vertex is $\frac{6}{\sqrt3}=2\sqrt3$, so the height is $\sqrt{21-12}=3$; the base area $9\sqrt3$ gives volume $\frac13\cdot9\sqrt3\cdot3=9\sqrt3$.`, []],
     ],
   },
 };

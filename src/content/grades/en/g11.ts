@@ -22,6 +22,7 @@ export const g11En: Record<string, LessonEn> = {
       [R`Find $\sin\frac{\pi}{2}$.`, R`The sine is $1$.`, R`The ending side lies on the positive vertical axis of the unit circle, so the vertical coordinate is $1$.`],
       [R`Find $\cos\frac{7\pi}{6}$.`, R`The cosine is $-\frac{\sqrt{3}}{2}$.`, R`This angle is more than $\pi$ and less than $\frac{3\pi}{2}$, so it is in the third quadrant, where cosine is negative.`],
       [R`Do the angles $\frac{\pi}{3}$ and $\frac{7\pi}{3}$ have the same sine?`, R`Yes, because they differ by exactly $2\pi$.`, R`Adding a full turn of $2\pi$ does not change the vertical coordinate on the unit circle.`],
+      [R`Given $\sin x=\frac35$ and $\frac{\pi}{2}<x<\pi$, what is $\cos x$?`, R`The cosine is $-\frac45$.`, R`From $\sin^2x+\cos^2x=1$ we get $\cos^2x=\frac{16}{25}$; the angle lies in the second quadrant, so the cosine is negative.`, [], [R`$-\frac45$`, R`$\frac45$`, R`$-\frac35$`]],
     ],
   },
   "cong-thuc": {
@@ -42,6 +43,7 @@ export const g11En: Record<string, LessonEn> = {
       [R`Use $\cos 2a=2\cos^2 a-1$ to find $\cos\frac{\pi}{3}$ from $\cos\frac{\pi}{6}$.`, R`The cosine is $\frac{1}{2}$.`, R`Doubling the angle $\frac{\pi}{6}$ gives $\frac{\pi}{3}$. The double-angle formula gives exactly the cosine of the new angle.`],
       [R`Compute $\sin\frac{\pi}{3}+\sin\frac{\pi}{6}$ using sum to product, then compare the values.`, R`The sum is $\frac{\sqrt{3}+1}{2}$.`, R`Turning a sum into a product does not change the value. Adding the two sines directly gives the same number.`],
       [R`Compute $\sin\frac{\pi}{2}$ using the addition formula for $\frac{\pi}{6}$ and $\frac{\pi}{3}$.`, R`The sine is $1$.`, R`The two angles add up to a right angle. The addition formula must give the sine of a right angle.`],
+      [R`Let $a$ and $b$ be acute angles with $\sin a=\frac45$ and $\cos b=\frac{5}{13}$. Find $\sin(a+b)$.`, R`The value is $\frac{56}{65}$.`, R`Both angles are acute, so $\cos a=\frac35$ and $\sin b=\frac{12}{13}$, hence $\sin(a+b)=\frac45\cdot\frac{5}{13}+\frac35\cdot\frac{12}{13}=\frac{56}{65}$.`, []],
     ],
   },
   "do-thi-lg": {
@@ -62,6 +64,7 @@ export const g11En: Record<string, LessonEn> = {
       [R`What is the maximum of $y=3\cos x$?`, R`The maximum is $3$.`, R`Cosine reaches $1$, so the amplitude $3$ is the maximum.`],
       [R`What is the period of $y=\sin x$ in radians?`, R`The period is $2\pi$.`, R`After one turn of $2\pi$, sine returns to the same value.`],
       [R`Does the range of $y=\sin x$ contain the number $2$?`, R`No, because sine only takes values in $[-1,1]$.`, R`The equation $\sin x=2$ has no real solution, so $2$ is not in the range.`],
+      [R`Consider $y=2\cos 3x-1$. Decide whether each statement is true or false.`, R`Statement a is true, statement b is true, statement c is false, statement d is false.`, R`Since $-1\le\cos 3x\le1$ we get $y\in[-3;\ 1]$, the period is $\frac{2\pi}{3}$, the function is even, and its maximum is only $1$, not $2$.`, [], [R`The range of the function is $[-3;\ 1]$.`, R`The function is periodic with period $\frac{2\pi}{3}$.`, R`The function is odd.`, R`The maximum value of the function is $2$.`]],
     ],
   },
   "pt-lg": {
@@ -82,6 +85,7 @@ export const g11En: Record<string, LessonEn> = {
       [R`Solve $\sin x=\frac{\sqrt{2}}{2}$ with $\alpha=\frac{\pi}{4}$. Write the general solution.`, R`The two families are $x=\frac{\pi}{4}+k\cdot 2\pi$ and $x=\frac{3\pi}{4}+k\cdot 2\pi$.`, R`Same formulas $x=\alpha+k\cdot 2\pi$ and $x=\pi-\alpha+k\cdot 2\pi$. Sine does not change when adding $2\pi$ or when taking the supplement.`],
       [R`Solve $\cos x=\frac{1}{2}$ with $\alpha=\frac{\pi}{3}$.`, R`The general solution is $x=\pm\frac{\pi}{3}+k\cdot 2\pi$.`, R`Cosine is symmetric about the horizontal axis within one turn, so both $\alpha$ and $-\alpha$ are solutions, then add $k\cdot 2\pi$.`],
       [R`Solve $\tan x=1$ with $\alpha=\frac{\pi}{4}$.`, R`The general solution is $x=\frac{\pi}{4}+k\pi$.`, R`Tangent has period $\pi$. Adding $k\pi$ to one solution gives the whole general solution.`],
+      [R`Solve $\sin 2x=\frac{\sqrt3}{2}$. Find the sum of the solutions in $[0;\ \pi]$.`, R`The sum of the solutions is $\frac{\pi}{2}$.`, R`We have $2x=\frac{\pi}{3}+k2\pi$ or $2x=\frac{2\pi}{3}+k2\pi$, so $x=\frac{\pi}{6}+k\pi$ or $x=\frac{\pi}{3}+k\pi$; in $[0;\ \pi]$ only $\frac{\pi}{6}$ and $\frac{\pi}{3}$ remain.`, []],
     ],
   },
   "cap-so": {
@@ -102,6 +106,7 @@ export const g11En: Record<string, LessonEn> = {
       [R`A geometric sequence has $u_1=2$, $q=3$. Find $S_5$.`, R`The finite sum is $242$.`, R`The ratio is not $1$, so use the finite sum. Infinite sums are not considered here.`],
       [R`An arithmetic sequence has $u_1=2$, $d=3$. Find $u_5$.`, R`The fifth term is $14$.`, R`There are four steps from the first term to the fifth.`],
       [R`Compute $2+4+8+16$.`, R`The sum of the four terms is $30$.`, R`This is a finite geometric sum with ratio $2$.`],
+      [R`An arithmetic sequence $(u_n)$ has $u_1+u_5=14$ and $u_2\cdot u_4=45$, with common difference $d>0$. Find $u_1$.`, R`The first term is $3$.`, R`Since $u_1+u_5=2u_3$ we get $u_3=7$; then $u_2u_4=(7-d)(7+d)=49-d^2=45$ gives $d=2$ and $u_1=7-2d=3$.`, []],
     ],
   },
   "don-dieu": {
@@ -122,6 +127,7 @@ export const g11En: Record<string, LessonEn> = {
       [R`Is the sequence $u_n=2+\frac{1}{n}$ increasing or decreasing?`, R`It is decreasing.`, R`Each term minus the next one is positive, so the sequence goes down strictly.`],
       [R`Take the sequence $u_n=n$ and the bound $4$. Does the term $u_5$ go past the bound?`, R`Yes, $u_5=5$ is greater than $4$, so $4$ does not bound the sequence.`, R`Each term equals its index. A bound passed by some term is not an upper bound for the sequence.`],
       [R`What is the first term of $u_n=1-\frac{1}{n}$?`, R`The first term is $0$.`, R`The lower bound $0$ is reached at the first term, so the left-hand inequality is not strict.`],
+      [R`Consider $u_n=\frac{an+1}{n+2}$ with $a$ an integer. Find the smallest value of $a$ for which the sequence is increasing.`, R`The smallest value is $a=1$.`, R`We compute $u_{n+1}-u_n=\frac{2a-1}{(n+2)(n+3)}$, so the sequence increases when $2a-1>0$, that is $a>\frac12$; the smallest integer is $1$.`, []],
     ],
   },
   "gh-day": {
@@ -142,6 +148,7 @@ export const g11En: Record<string, LessonEn> = {
       [R`What is the infinite sum $3+\frac{3}{2}+\frac{3}{4}+\cdots$?`, R`The sum is $6$.`, R`The ratio one half has absolute value less than $1$, so use the limit of the partial sums.`],
       [R`What does the sequence $u_n=\frac{1}{n}$ approach?`, R`It approaches $0$.`, R`The numerator is fixed and the denominator goes to positive infinity, so the quotient goes to $0$.`],
       [R`Does the geometric sequence with $u_1=1$, $q=2$ have a finite infinite sum?`, R`No, because $|2|=2$ is not less than $1$.`, R`The condition for a finite infinite sum is that the absolute value of the ratio is less than $1$. With ratio $2$ this fails.`],
+      [R`Find $\lim\left(\sqrt{n^2+3n}-n\right)$.`, R`The limit is $\frac32$.`, R`Multiplying by the conjugate gives $\frac{3n}{\sqrt{n^2+3n}+n}=\frac{3}{\sqrt{1+\frac3n}+1}$, which tends to $\frac32$.`, []],
     ],
   },
   "gh-ham": {
@@ -162,6 +169,7 @@ export const g11En: Record<string, LessonEn> = {
       [R`Find the right-hand limit of $\frac{x-2}{|x-2|}$ at $2$.`, R`The right-hand limit is $1$.`, R`To the right of $2$ the expression inside the absolute value is positive, so the quotient is $1$.`],
       [R`Find the left-hand limit of $\frac{x-2}{|x-2|}$ at $2$.`, R`The left-hand limit is $-1$.`, R`On the left, the absolute value flips the sign of the difference, so the quotient is $-1$. The two one-sided limits differ.`],
       [R`Find $\lim_{x\to +\infty}\frac{2x+500}{x}$.`, R`The limit is $2$.`, R`Split it as $2+\frac{500}{x}$. The fraction goes to $0$ as $x$ goes to positive infinity.`],
+      [R`Find $a$ so that $\lim_{x\to2}\frac{x^2+ax-6}{x-2}$ is finite, then compute that limit.`, R`We get $a=1$ and the limit is $5$.`, R`The numerator must vanish at $x=2$, so $4+2a-6=0$ and $a=1$; then $x^2+x-6=(x-2)(x+3)$ and the limit equals $2+3=5$.`, []],
     ],
   },
   "lien-tuc": {
@@ -182,6 +190,7 @@ export const g11En: Record<string, LessonEn> = {
       [R`Compute $f(2)$ for $f(x)=x+1$, then compare it with the limit at $2$.`, R`The function value and the limit are both $3$, so the function is continuous at $2$.`, R`The limit of a linear polynomial equals its value at the point.`],
       [R`What is the limit of $\frac{x^2-1}{x-1}$ as $x$ approaches $1$?`, R`The limit is $2$.`, R`Cancel the factor $x-1$ when $x$ is not $1$. The function $x+1$ gives limit $2$.`],
       [R`Is the constant function $f(x)=4$ continuous at $0$?`, R`Yes, because the limit and the function value are both $4$.`, R`A constant does not change as $x$ approaches $0$, so the limit is that constant.`],
+      [R`Let $f(x)=\frac{x^2-x-6}{x-3}$ for $x\ne3$ and $f(3)=2m+1$. Find $m$ so that $f$ is continuous at $x=3$.`, R`The required value is $m=2$.`, R`For $x\ne3$ we have $f(x)=x+2$, so the limit at $3$ equals $5$; continuity needs $2m+1=5$, that is $m=2$.`, []],
     ],
   },
   "phep-tinh-log": {
@@ -202,6 +211,7 @@ export const g11En: Record<string, LessonEn> = {
       [R`Find $\log_2 32$.`, R`The logarithm is $5$.`, R`Since $32=2^5$, the definition of the logarithm returns exactly the exponent.`],
       [R`Compute $3^2\cdot 3^3$.`, R`The product is $3^5=243$.`, R`With the same base, add the exponents. Five factors of $3$ give $243$.`],
       [R`Compute $9^{\frac{1}{2}}$.`, R`The root is $3$.`, R`The power $\frac{1}{2}$ is the principal square root, which takes the non-negative value.`],
+      [R`Let $a=\log_23$. Express $\log_{12}18$ in terms of $a$.`, R`We have $\log_{12}18=\frac{1+2a}{2+a}$.`, R`Change to base $2$: $\log_218=1+2\log_23=1+2a$ and $\log_212=2+\log_23=2+a$, so the quotient is $\frac{1+2a}{2+a}$.`, [], [R`$\frac{1+2a}{2+a}$`, R`$\frac{2+a}{1+2a}$`, R`$\frac{1+a}{2+a}$`]],
     ],
   },
   "ham-mu": {
@@ -222,6 +232,7 @@ export const g11En: Record<string, LessonEn> = {
       [R`Compute $5^0$.`, R`The value is $1$.`, R`Any positive base to the power $0$ gives $1$, and the base here is not $0$.`],
       [R`What is the number $\log_2 \frac{1}{2}$?`, R`The logarithm is $-1$.`, R`Because $2^{-1}$ equals $\frac{1}{2}$. The argument is positive, so the logarithm is defined.`],
       [R`Compute $10^2$.`, R`The value is $100$.`, R`Two factors of $10$ give one hundred. The point $(2,100)$ lies on the graph of the base $10$ exponential.`],
+      [R`The function $y=\log_3(x^2-2x+m)$ has domain $\mathbb{R}$ exactly when $m$ satisfies which condition?`, R`The condition is $m>1$.`, R`We need $x^2-2x+m>0$ for all $x$, that is $\Delta'=1-m<0$; for $m=1$ the expression is $(x-1)^2$, which is still $0$ at $x=1$, so it must be excluded.`, [], [R`$m>1$`, R`$m\ge1$`, R`$m<1$`]],
     ],
   },
   "pt-log": {
@@ -242,6 +253,7 @@ export const g11En: Record<string, LessonEn> = {
       [R`Solve $2^x>4$.`, R`The solution set is $(2,+\infty)$.`, R`The base is greater than $1$, so the exponential increases. The strict inequality excludes $x=2$.`],
       [R`Solve $\log_3 x=2$.`, R`The solution is $x=9$.`, R`The argument $9$ is positive. Base $3$ to the power $2$ is $9$.`],
       [R`Solve $3^x=1$.`, R`The solution is $x=0$.`, R`Any positive base other than $1$ to the power $0$ gives $1$, and this is the only solution.`],
+      [R`Solve $\log_2(x-1)+\log_2(x+1)=3$.`, R`The solution is $x=3$.`, R`The condition is $x>1$; combining the logarithms gives $x^2-1=8$, so $x=3$ or $x=-3$, and $x=-3$ violates the condition.`, []],
     ],
   },
   "dinh-nghia-dh": {
@@ -262,6 +274,7 @@ export const g11En: Record<string, LessonEn> = {
       [R`What is the derivative of the constant $5$?`, R`The derivative is $0$.`, R`A constant has derivative $0$, because its difference quotient is zero whatever the change in the variable.`],
       [R`Using the definition, what is the derivative of $x^2$ at $x=1$?`, R`The derivative is $2$.`, R`Cancel $h$ in the difference quotient the same way, then let $h$ approach $0$.`],
       [R`What is the derivative of $x$ at every point?`, R`The derivative is $1$.`, R`The difference quotient of the identity function equals $1$ for every change other than $0$.`],
+      [R`Using the definition, find the derivative of $f(x)=\frac1x$ at $x=2$.`, R`The derivative is $-\frac14$.`, R`We have $\frac{f(2+h)-f(2)}{h}=\frac{\frac{1}{2+h}-\frac12}{h}=\frac{-1}{2(2+h)}$, and as $h\to0$ this tends to $-\frac14$.`, []],
     ],
   },
   "tich-thuong": {
@@ -282,6 +295,7 @@ export const g11En: Record<string, LessonEn> = {
       [R`What is the derivative of $x\cdot x$ at $x=2$?`, R`The derivative is $4$.`, R`The product rule gives $1\cdot x+x\cdot 1=2x$. At $2$ the value is $4$.`],
       [R`What is the derivative of $\frac{x}{x+1}$ at $x=1$?`, R`The derivative is $\frac{1}{4}$.`, R`Use the quotient rule. The denominator $x+1$ is not $0$ at $x=1$, so the derivative exists.`],
       [R`What is the derivative of $(x^2+1)^3$ at $x=0$?`, R`The derivative is $0$.`, R`The chain rule brings a factor $2x$ from the inner derivative. That factor is $0$ at $x=0$.`],
+      [R`Let $f(x)=\frac{ax+1}{x-1}$. Find $a$ such that $f'(2)=-4$.`, R`The required value is $a=3$.`, R`The quotient rule gives $f'(x)=\frac{a(x-1)-(ax+1)}{(x-1)^2}=\frac{-a-1}{(x-1)^2}$, so $f'(2)=-a-1=-4$ and $a=3$.`, []],
     ],
   },
   "dh-lg-mu": {
@@ -302,6 +316,7 @@ export const g11En: Record<string, LessonEn> = {
       [R`What is the derivative of $\cos x$ at $0$?`, R`The derivative is $0$.`, R`The derivative of cosine is minus sine. The sine of $0$ is $0$.`],
       [R`What is the derivative of $e^x$ at $0$?`, R`The derivative is $1$.`, R`The exponential with base $e$ is its own derivative. Its value at $0$ is $1$.`],
       [R`What is the derivative of $\ln x$ at $e$?`, R`The derivative is $\frac{1}{e}$.`, R`The argument $e$ is positive. The derivative is the reciprocal of that argument.`],
+      [R`Find the derivative of $y=\ln(\sin x)$ at $x=\frac{\pi}{6}$.`, R`The derivative is $\sqrt3$.`, R`The chain rule gives $y'=\frac{\cos x}{\sin x}=\cot x$, and $\cot\frac{\pi}{6}=\sqrt3$.`, []],
     ],
   },
   "cap-hai": {
@@ -322,6 +337,7 @@ export const g11En: Record<string, LessonEn> = {
       [R`What is the second derivative of $x^3-3x$ at $x=1$?`, R`The second derivative is $6$.`, R`The first derivative is $3x^2-3$. Differentiating $3x^2$ again gives $6x$, which is $6$ at $1$.`],
       [R`What is the slope of the tangent to $y=x^2$ at $x=1$?`, R`The slope is $2$.`, R`The slope of the tangent is the derivative at the point of contact.`],
       [R`Substitute $x=1$ into the tangent $y=2x-1$. What is the height?`, R`The height is $1$, the same as the graph at the point of contact.`, R`The tangent and the graph meet at the point of contact, so they share the height there.`],
+      [R`Let $y=x^3-3x^2+2$. Find the slope of the tangent at the point where $y''=0$.`, R`The slope is $-3$.`, R`We have $y''=6x-6=0$ at $x=1$, and $y'=3x^2-6x$ gives $y'(1)=-3$.`, []],
     ],
   },
   "song-song": {
@@ -404,6 +420,7 @@ export const g11En: Record<string, LessonEn> = {
       [R`With the same frequency table, what is the cumulative frequency after the first two groups?`, R`The cumulative frequency is $5$.`, R`Add the frequencies in turn. This mark is exactly half the sample size.`],
       [R`What is the sample size for frequencies $2, 3, 5$?`, R`The sample size is $10$.`, R`The sample size is the total frequency, used as the denominator of the mean.`],
       [R`How much does the representative value $25$, with frequency $5$, contribute to the numerator of the mean?`, R`It contributes $125$.`, R`Each group contributes the product of its representative value and its frequency.`],
+      [R`A grouped sample has the classes $[0;\ 10)$, $[10;\ 20)$, $[20;\ 30)$ with frequencies $3$, $x$, $5$. Given that the mean is $17$, find $x$.`, R`The required value is $x=2$.`, R`The class midpoints are $5$, $15$, $25$, so the mean is $\frac{15+15x+125}{8+x}=17$, which gives $140+15x=136+17x$ and $x=2$.`, []],
     ],
   },
   "tu-phan-vi-11": {
@@ -424,6 +441,7 @@ export const g11En: Record<string, LessonEn> = {
       [R`What is three quarters of a sample size of $10$?`, R`The mark is $7.5$.`, R`The third quartile uses the three-quarter mark of the sample size.`],
       [R`Does the cumulative frequency $2+3+5$ reach the mark $7.5$?`, R`Yes, because the total is $10$, more than $7.5$.`, R`The last cumulative frequency must equal the whole sample size.`],
       [R`Among the frequencies $4, 4, 1$, is there a single group with the highest frequency?`, R`No, two groups share the frequency $4$.`, R`When two groups share the highest frequency, there is no single modal group.`],
+      [R`A grouped sample has the classes $[0;\ 10)$, $[10;\ 20)$, $[20;\ 30)$ with frequencies $4$, $8$, $8$. Find the first quartile.`, R`The first quartile is $11.25$.`, R`The sample size is $20$, so $\frac{20}{4}=5$ falls in the class $[10;\ 20)$, and $Q_1=10+\frac{5-4}{8}\cdot10=11.25$.`, []],
     ],
   },
   "hop-giao": {
@@ -444,6 +462,7 @@ export const g11En: Record<string, LessonEn> = {
       [R`Two mutually exclusive events have $P(A)=0.3$ and $P(B)=0.4$. What is the probability of their union?`, R`The probability of the union is $0.7$.`, R`The intersection is empty, so nothing is subtracted. The addition rule for mutually exclusive events is just a sum.`],
       [R`Given $P(A)=0.2$ and $P(B)=0.5$ for two mutually exclusive events, what is the probability of their union?`, R`The probability of the union is $0.7$.`, R`The intersection has probability $0$ when the events are mutually exclusive, so the addition rule subtracts nothing.`],
       [R`Given $P(A\cup B)=0.6$, $P(A)=0.3$ and $P(B)=0.4$, find $P(A\cap B)$.`, R`The probability of the intersection is $0.1$.`, R`Rearrange the union formula to find the intersection. The result is non-negative and does not exceed either probability.`],
+      [R`Roll a fair die. Let $A$ be the event that the number is even and $B$ the event that it is divisible by $3$. Find $P(A\cup B)$.`, R`The probability is $\frac23$.`, R`We have $P(A)=\frac36$, $P(B)=\frac26$ and $A\cap B=\{6\}$ so $P(A\cap B)=\frac16$, hence $P(A\cup B)=\frac36+\frac26-\frac16=\frac23$.`, []],
     ],
   },
   "quy-tac-cong": {
@@ -464,6 +483,7 @@ export const g11En: Record<string, LessonEn> = {
       [R`Add $\frac{1}{5}$ and $\frac{2}{5}$ for two mutually exclusive events.`, R`The probability of the union is $\frac{3}{5}$.`, R`With the same denominator, add the numerators. Mutually exclusive events need no intersection subtracted.`],
       [R`If $P(A)=0.2$, $P(B)=0.5$ and $P(A\cap B)=0.1$, find $P(A\cup B)$.`, R`The probability of the union is $0.6$.`, R`The events are not mutually exclusive, so the intersection must be subtracted.`],
       [R`Find $P(A)+P(\overline A)$ when the two probabilities are $\frac{2}{5}$ and $\frac{3}{5}$.`, R`The sum is $1$.`, R`An event and its complement are mutually exclusive and together make up the whole sample space.`],
+      [R`A box holds $5$ red balls, $3$ blue balls and $2$ yellow balls. Draw $2$ balls at random at the same time. Find the probability of getting at least one red ball.`, R`The probability is $\frac79$.`, R`The complement is having no red ball, that is choosing $2$ of the other $5$ balls, with probability $\frac{\binom52}{\binom{10}{2}}=\frac{10}{45}=\frac29$, so the answer is $1-\frac29=\frac79$.`, []],
     ],
   },
   "doc-lap": {
@@ -484,6 +504,7 @@ export const g11En: Record<string, LessonEn> = {
       [R`Two draws with replacement are treated as independent, and each draw gives red with probability $\frac{3}{5}$. What is the probability that both draws are red?`, R`The probability is $\frac{9}{25}$.`, R`With replacement and independent, so multiply the two probabilities. No need to list the whole sample space again.`],
       [R`If $P(A)=\frac{1}{4}$ and $A$ is independent of an event with probability $\frac{1}{2}$, what is the product?`, R`The product is $\frac{1}{8}$.`, R`The product rule for two independent events multiplies the two probabilities.`],
       [R`The intersection has probability $\frac{1}{10}$ and $P(B)=\frac{1}{5}$. If the events are independent, what is $P(A)$?`, R`The probability $P(A)$ is $\frac{1}{2}$.`, R`From the known product, divide by the probability that is not $0$ to find the other factor.`],
+      [R`Two marksmen shoot independently, hitting the target with probabilities $0.8$ and $0.7$. Find the probability that exactly one marksman hits the target.`, R`The probability is $0.38$.`, R`There are two mutually exclusive cases: the first hits and the second misses, or the reverse, so the probability is $0.8\cdot0.3+0.2\cdot0.7=0.38$.`, []],
     ],
   },
 };

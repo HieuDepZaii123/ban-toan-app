@@ -102,6 +102,7 @@ export const g11Extra4En: Record<string, LessonEn> = {
       [R`The cube $ABCD.A'B'C'D'$ has edge $1$. Find the angle between $AB'$ and $CD'$ in degrees.`, R`The angle is $90$ degrees.`, R`We have $\overrightarrow{AB'}=(1;\ 0;\ 1)$ and $\overrightarrow{CD'}=(-1;\ 0;\ 1)$, whose dot product is $-1+1=0$.`],
       [R`In a regular tetrahedron $ABCD$, what is the angle between the opposite edges $AB$ and $CD$?`, R`It is $90^\circ$.`, R`With the coordinates of a regular tetrahedron, $\overrightarrow{AB}\cdot\overrightarrow{CD}=0$, so the opposite edges are perpendicular.`, [], ["$0^\\circ$", "$60^\\circ$", "$90^\\circ$"]],
       [R`A right box has a square base with side $1$ and $AA'=\sqrt2$. Find the angle between $BD'$ and $AA'$ in degrees.`, R`The angle is $45$ degrees.`, R`We have $\overrightarrow{BD'}=(-1;\ 1;\ \sqrt2)$ of length $2$ and $\overrightarrow{AA'}=(0;\ 0;\ \sqrt2)$, so $\cos\varphi=\frac{2}{2\sqrt2}=\frac{\sqrt2}{2}$.`],
+      [R`The regular tetrahedron $ABCD$ has edge $1$ and $M$ is the midpoint of $AB$. Find the cosine of the angle between the lines $CM$ and $AD$.`, R`The cosine is $\frac{\sqrt3}{6}$.`, R`Put $\overrightarrow{AB}=\vec u$, $\overrightarrow{AC}=\vec v$, $\overrightarrow{AD}=\vec w$, whose pairwise dot products are $\frac12$; then $\overrightarrow{CM}\cdot\overrightarrow{AD}=\left(\frac12\vec u-\vec v\right)\cdot\vec w=-\frac14$ and $CM=\frac{\sqrt3}{2}$, so the cosine is $\frac{\frac14}{\frac{\sqrt3}{2}}=\frac{\sqrt3}{6}$.`, []],
     ],
   },
   "goc-duong-mat-11": {
@@ -122,6 +123,7 @@ export const g11Extra4En: Record<string, LessonEn> = {
       [R`The pyramid $S.ABCD$ has a square base with side $1$, $SA\perp(ABCD)$ and $SA=\sqrt2$. Find the angle between $SC$ and $(ABCD)$ in degrees.`, R`The angle is $45$ degrees.`, R`The projection of $SC$ is $AC=\sqrt2$, so $\tan SCA=\frac{\sqrt2}{\sqrt2}=1$.`],
       [R`The pyramid $S.ABC$ has $SA\perp(ABC)$, $SA=2$ and $AB=2\sqrt3$. Find the angle between $SB$ and $(ABC)$ in degrees.`, R`The angle is $30$ degrees.`, R`We have $\tan SBA=\frac{2}{2\sqrt3}=\frac{1}{\sqrt3}$, so the angle is $30^\circ$.`],
       [R`The point $A$ is at distance $4$ from the plane $(P)$ and $AB=4\sqrt2$ with $B\in(P)$. Find the angle between $AB$ and $(P)$ in degrees.`, R`The angle is $45$ degrees.`, R`We have $\sin\varphi=\frac{4}{4\sqrt2}=\frac{\sqrt2}{2}$, so $\varphi=45^\circ$.`],
+      [R`The pyramid $S.ABCD$ has a rectangular base with $AB=3$, $AD=4$, $SA\perp(ABCD)$, and $SC$ makes an angle of $60^\circ$ with the base. Find $SA$.`, R`The length $SA$ is $5\sqrt3$.`, R`The projection of $SC$ onto the base is $AC=\sqrt{9+16}=5$ and the angle between $SC$ and the base is $\widehat{SCA}=60^\circ$, so $SA=AC\tan60^\circ=5\sqrt3$.`, []],
     ],
   },
   "goc-nhi-dien-11": {
@@ -142,6 +144,7 @@ export const g11Extra4En: Record<string, LessonEn> = {
       [R`The pyramid $S.ABCD$ has a square base with side $\sqrt3$, $SA\perp(ABCD)$ and $SA=1$. Find the angle between $(SBC)$ and $(ABCD)$ in degrees.`, R`The angle is $30$ degrees.`, R`We have $\tan SBA=\frac{SA}{AB}=\frac{1}{\sqrt3}$, so the angle is $30^\circ$.`],
       [R`Let $SA\perp(ABCD)$. Is the plane $(SAB)$ perpendicular to $(ABCD)$?`, R`Yes, because $(SAB)$ contains $SA$, which is perpendicular to $(ABCD)$.`, R`Two planes are perpendicular when one contains a line perpendicular to the other.`, [], ["Yes, because $(SAB)$ contains $SA$, which is perpendicular to $(ABCD)$.", "No, because the angle is not known.", "Only when the base is a square."]],
       [R`The point $A$ is at distance $2$ from the plane $(P)$ and at distance $4$ from the line of intersection of the two planes. Find the dihedral angle in degrees.`, R`The angle is $30$ degrees.`, R`We have $\sin\varphi=\frac{2}{4}=\frac12$, so $\varphi=30^\circ$.`],
+      [R`The regular triangular pyramid $S.ABC$ has base edge $6$ and each lateral face makes an angle of $60^\circ$ with the base. Find the height of the pyramid.`, R`The height is $3$.`, R`The distance from the base center to a base edge is $\frac{6}{2\sqrt3}=\sqrt3$, and it is the adjacent side of the $60^\circ$ dihedral angle, so the height is $\sqrt3\cdot\tan60^\circ=3$.`, []],
     ],
   },
   "kc-diem-duong": {
@@ -162,6 +165,7 @@ export const g11Extra4En: Record<string, LessonEn> = {
       [R`The triangle $SAB$ is right at $A$ with $SA=5$ and $AB=12$. Find the distance from $A$ to $SB$.`, R`The distance is $\frac{60}{13}$.`, R`We have $SB=13$, so $AH=\frac{5\cdot12}{13}=\frac{60}{13}$.`],
       [R`Find the distance from the origin $O$ to the line through $A(3;\ 0;\ 0)$ and $B(0;\ 4;\ 0)$.`, R`The distance is $\frac{12}{5}$.`, R`The triangle $OAB$ is right at $O$ with $AB=5$, so the distance is $\frac{3\cdot4}{5}$.`],
       [R`The triangle $ABC$ is equilateral with side $2$. Find the distance from $A$ to $BC$.`, R`The distance is $\sqrt3$.`, R`The altitude from $A$ is also the median, so it has length $\sqrt{4-1}=\sqrt3$.`],
+      [R`The cube $ABCD.A'B'C'D'$ has edge $2$. Find the distance from $A'$ to the line $BD$.`, R`The distance is $\sqrt6$.`, R`Triangle $A'BD$ is equilateral with side $2\sqrt2$, so the altitude from $A'$ to the midpoint $O$ of $BD$ has length $\sqrt{8-2}=\sqrt6$.`, []],
     ],
   },
   "kc-song-song-kg": {
@@ -182,6 +186,7 @@ export const g11Extra4En: Record<string, LessonEn> = {
       [R`The pyramid $S.ABCD$ has a square base with side $3$, $SA\perp(ABCD)$ and $SA=4$. Find the distance between $AB$ and $(SCD)$.`, R`The distance is $\frac{12}{5}$.`, R`The distance is $AH=\frac{SA\cdot AD}{SD}=\frac{4\cdot3}{5}=\frac{12}{5}$.`],
       [R`Find the distance between the parallel planes $x+y+z-6=0$ and $x+y+z+3=0$.`, R`The distance is $3\sqrt3$.`, R`Both planes have a normal of length $\sqrt3$, so the distance is $\frac{|3-(-6)|}{\sqrt3}=3\sqrt3$.`],
       [R`The right prism $ABC.A'B'C'$ has an equilateral base with side $4$. Find the distance between $AA'$ and the plane $(BCC'B')$.`, R`The distance is $2\sqrt3$.`, R`The distance equals the altitude from $A$ to $BC$ of the equilateral triangle with side $4$, that is $\sqrt{16-4}=2\sqrt3$.`],
+      [R`The cube $ABCD.A'B'C'D'$ has edge $3$. Find the distance between the parallel planes $(AB'D')$ and $(BC'D)$.`, R`The distance is $\sqrt3$.`, R`The diagonal $AC'$ has length $3\sqrt3$ and is perpendicular to both planes, which cut it into three equal parts, so the distance is $\frac{3\sqrt3}{3}=\sqrt3$.`, []],
     ],
   },
   "kc-cheo-nhau": {
@@ -202,6 +207,7 @@ export const g11Extra4En: Record<string, LessonEn> = {
       [R`The rectangular box $ABCD.A'B'C'D'$ has $AB=5$, $AD=12$. Find the distance between $CC'$ and $BD$.`, R`The distance is $\frac{60}{13}$.`, R`The distance equals $d(C;\ BD)$ with $BD=13$, so $d=\frac{5\cdot12}{13}=\frac{60}{13}$.`],
       [R`A cube with edge $2$. Find the distance between $AA'$ and $BD$.`, R`The distance is $\sqrt2$.`, R`The distance equals $d(A;\ BD)=\frac{2}{\sqrt2}=\sqrt2$.`],
       [R`The tetrahedron $OABC$ has $OA$, $OB$, $OC$ pairwise perpendicular, $OB=9$ and $OC=12$. Find the distance between $OA$ and $BC$.`, R`The distance is $\frac{36}{5}$.`, R`Since $OA\perp(OBC)$ the distance equals $d(O;\ BC)=\frac{9\cdot12}{15}=\frac{36}{5}$ with $BC=15$.`],
+      [R`The regular tetrahedron $ABCD$ has edge $4$. Find the distance between the skew lines $AB$ and $CD$.`, R`The distance is $2\sqrt2$.`, R`Let $M$, $N$ be the midpoints of $AB$, $CD$; then $MN$ is the common perpendicular and $MN^2=CM^2-CN^2=12-4=8$, so $MN=2\sqrt2$.`, []],
     ],
   },
   "thales-kg": {
@@ -222,6 +228,7 @@ export const g11Extra4En: Record<string, LessonEn> = {
       [R`Three parallel planes meet the line $d$ at $A$, $B$, $C$ with $AB=3$, $BC=5$ and meet $d'$ at $A'$, $B'$, $C'$ with $A'C'=24$. Find $A'B'$.`, R`The length $A'B'$ is $9$.`, R`We have $\frac{A'B'}{A'C'}=\frac{AB}{AC}=\frac38$, so $A'B'=24\cdot\frac38=9$.`],
       [R`In triangle $SAB$, $MN\parallel AB$ with $M\in SA$, $N\in SB$, $\frac{SM}{SA}=\frac25$ and $AB=10$. Find $MN$.`, R`The length $MN$ is $4$.`, R`We have $MN=\frac25\cdot10=4$.`],
       [R`In triangle $SAB$, $MN\parallel AB$ with $SM=4$, $MA=2$ and $MN=8$. Find $AB$.`, R`The length $AB$ is $12$.`, R`We have $SA=6$, so $AB=MN\cdot\frac{SA}{SM}=8\cdot\frac64=12$.`],
+      [R`A plane parallel to $(ABC)$ meets $SA$, $SB$, $SC$ at $A_1$, $B_1$, $C_1$ with $\frac{SA_1}{A_1A}=\frac23$. Triangle $ABC$ has perimeter $30$. Find the perimeter of triangle $A_1B_1C_1$.`, R`The perimeter is $12$.`, R`From $\frac{SA_1}{A_1A}=\frac23$ we get $\frac{SA_1}{SA}=\frac25$; triangle $A_1B_1C_1$ is similar to $ABC$ with ratio $\frac25$, so its perimeter is $30\cdot\frac25=12$.`, []],
     ],
   },
   "thiet-dien-ss": {
@@ -242,6 +249,7 @@ export const g11Extra4En: Record<string, LessonEn> = {
       [R`The base of a pyramid has area $20$ and the similarity ratio of a section parallel to the base is $\frac12$. Find the area of the section.`, R`The area is $5$.`, R`The area is $k^2\cdot20=\frac14\cdot20=5$.`],
       [R`The base of the pyramid $S.ABC$ has area $27$ and a section parallel to the base has area $12$. Find the ratio $\frac{SM}{SA}$.`, R`The ratio is $\frac23$.`, R`We have $k^2=\frac{12}{27}=\frac49$, so $k=\frac23$.`],
       [R`A pyramid has volume $54$. A plane parallel to the base cuts the lateral edge in ratio $\frac13$ from the apex. Find the volume of the small pyramid.`, R`The volume is $2$.`, R`The small volume is $k^3\cdot54=\frac{54}{27}=2$.`],
+      [R`A plane parallel to the base splits a pyramid into two parts; the small pyramid near the apex has volume $\frac17$ of the remaining part. Find the ratio $\frac{SM}{SA}$ on the cut lateral edge.`, R`The ratio is $\frac12$.`, R`The small pyramid is $\frac18$ of the original; volume scales with the cube of the similarity ratio, so the ratio is $\sqrt[3]{\frac18}=\frac12$.`, []],
     ],
   },
 };
