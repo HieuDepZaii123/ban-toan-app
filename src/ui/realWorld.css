@@ -1,0 +1,11 @@
+/* Ví dụ thực tế trong mỗi bài lớp 1 đến lớp 12. */
+.real-world { border-left: 4px solid var(--accent, #2f6f5e); }
+.real-world-field { margin: 0; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; color: var(--ink-soft); }
+.real-world details { margin-top: 8px; }
+.real-world summary { cursor: pointer; font-weight: 600; }
+.real-world-value { margin-bottom: 0; }
+.real-world-try { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; margin: 8px 0; }
+.real-world-try label { display: grid; gap: 4px; font-size: 0.9rem; }
+.real-world-try input { width: 10rem; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; font: inherit; background: var(--plot-bg); color: var(--ink); }
+.real-world-try [role="status"] { flex-basis: 100%; min-height: 1.2em; font-size: 0.9rem; }
+.real-world-ok { color: var(--accent, #2f6f5e); font-weight: 600; }
