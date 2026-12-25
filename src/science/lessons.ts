@@ -1,3 +1,6 @@
+import { appliedLayers } from "./fieldwork/appliedLayers.ts";
+import { markets } from "./markets.ts";
+import { statisticsPractice } from "./statisticsPractice.ts";
 import { programLayer } from "./programmingLessons.ts";
 import type { ScienceId } from "./catalog.ts";
 import { models, type ModelLesson } from "./modelLessons.ts";
@@ -7,6 +10,7 @@ export type ScienceLayer = { bits: string[]; bitsEn?: string[]; code?: string; d
 type ScienceLesson = { basic: ScienceLayer; exam: ScienceLayer; adv: ScienceLayer };
 
 export const scienceLessons: Record<ScienceId, ScienceLesson> = {
+  ...appliedLayers,
   python: {
     basic: programLayer("basic"),
     exam: programLayer("exam"),
@@ -18,7 +22,11 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
         "Trung bình cộng là tổng chia cho số phần tử.",
         "Trung vị là số đứng giữa sau khi xếp tăng. Dãy chẵn lấy trung bình hai số giữa.",
       ],
+      bitsEn: ["The arithmetic mean is the sum divided by the number of values.","The median is the middle value after sorting. For an even count, average the two middle values."],
       drill: {
+        qEn: "Find the mean and median of 2, 4, 4, 6, 9.",
+        answerEn: "Mean 5, median 4",
+        stepsEn: ["The five numbers sum to 25, so the mean is 5.","The middle value is 4."],
         q: "Dãy 2, 4, 4, 6, 9. Trung bình và trung vị?",
         answer: "Trung bình 5, trung vị 4",
         steps: ["Tổng 25, có 5 số, trung bình 5.", "Số giữa là 4."],
@@ -29,7 +37,11 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
         "Phương sai quần thể: $\\dfrac1n\\sum (x_i-\\bar x)^2$.",
         "Độ lệch chuẩn là căn của phương sai.",
       ],
+      bitsEn: ["For a nonempty population, variance is $\\dfrac1n\\sum (x_i-\\bar x)^2$.","The standard deviation is the nonnegative square root of the variance."],
       drill: {
+        qEn: "Find the population variance of 2, 4, 6.",
+        answerEn: "$8/3$",
+        stepsEn: ["The mean is 4.","Squared deviations are 4, 0, 4.","Divide the sum 8 by 3 to obtain $8/3$."],
         q: "Phương sai quần thể của 2, 4, 6.",
         answer: "$8/3$",
         steps: ["Trung bình 4.", "Bình phương độ lệch: 4, 0, 4.", "Tổng 8, chia 3 được $8/3$."],
@@ -40,7 +52,11 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
         "Một điểm lệch xa kéo trung bình, trung vị có thể đứng yên hơn.",
         "Đọc biểu đồ: nhìn đơn vị trục trước khi so sánh cột.",
       ],
+      bitsEn: ["An extreme observation can move the mean more than the median.","Check the units on the axes before comparing bars."],
       drill: {
+        qEn: "Find the median of 1, 2, 3, 100.",
+        answerEn: "$2.5$",
+        stepsEn: ["The middle values are 2 and 3.","The median is $(2+3)/2=2.5$.","The value 100 pulls the mean up to 26.5."],
         q: "Trung vị của 1, 2, 3, 100.",
         answer: "$2{,}5$",
         steps: ["Hai số giữa là 2 và 3.", "Trung vị $(2+3)/2=2{,}5$.", "Trung bình 26,5 bị 100 kéo đi."],
@@ -87,34 +103,79 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
       bits: [
         "Rơi tự do gần đất: $h=4{,}9t^2$ nếu bỏ sức cản, $h$ tính bằng mét, $t$ bằng giây.",
         "Chiều thời gian lấy nghiệm dương.",
+        "Quãng đường rơi tự do tỉ lệ với bình phương thời gian; vận tốc chạm đất $v=gt$ với $g\\approx9{,}8\\ \\mathrm{m/s^2}$.",
+      ],
+      bitsEn: [
+        "Free fall near the ground: $h=4{,}9t^2$ when air resistance is ignored, with $h$ in metres and $t$ in seconds.",
+        "Time is taken as the positive root.",
+        "Free-fall distance is proportional to the square of time; impact speed is $v=gt$ with $g\\approx9{,}8\\ \\mathrm{m/s^2}$.",
       ],
       drill: {
         q: "Từ 122,5 m, $h=4{,}9t^2$. Sau bao nhiêu giây chạm đất?",
+        qEn: "From 122.5 m, with $h=4{,}9t^2$, how many seconds until it hits the ground?",
         answer: "5",
         steps: ["$4{,}9t^2=122{,}5$.", "$t^2=25$.", "$t=5$."],
+        stepsEn: ["$4{,}9t^2=122{,}5$.", "$t^2=25$.", "$t=5$."],
       },
+      extraDrills: [{
+        q: "Vật rơi tự do từ độ cao 45 m, lấy $g=10\\ \\mathrm{m/s^2}$. Tính thời gian rơi và vận tốc chạm đất (bỏ sức cản).",
+        qEn: "An object falls freely from 45 m; take $g=10\\ \\mathrm{m/s^2}$. Find the falling time and impact speed, ignoring air resistance.",
+        steps: ["$h=\\tfrac12 gt^2$ nên $t=\\sqrt{2h/g}=\\sqrt9=3$ s.", "$v=gt=10\\cdot3=30$ m/s."],
+        stepsEn: ["$h=\\tfrac12 gt^2$, so $t=\\sqrt{2h/g}=\\sqrt9=3$ s.", "$v=gt=10\\cdot3=30$ m/s."],
+        answer: "3 s; 30 m/s", answerEn: "3 s; 30 m/s",
+      }],
     },
     exam: {
       bits: [
         "Đi một quãng với $v_1$, về cùng quãng với $v_2$: tốc độ trung bình là trung bình điều hòa $\\dfrac{2v_1v_2}{v_1+v_2}$.",
         "Không lấy trung bình cộng của hai vận tốc.",
+        "Công cơ học $A=Fs\\cos\\alpha$ với $\\alpha$ là góc giữa lực và độ dời; công suất $P=A/t$, đơn vị oát (W).",
+      ],
+      bitsEn: [
+        "Going one way at $v_1$ and returning over the same distance at $v_2$, the average speed is the harmonic mean $\\dfrac{2v_1v_2}{v_1+v_2}$.",
+        "Do not take the arithmetic mean of the two speeds.",
+        "Mechanical work is $A=Fs\\cos\\alpha$, where $\\alpha$ is the angle between force and displacement; power is $P=A/t$ in watts (W).",
       ],
       drill: {
         q: "Đi 60 km/h, về 40 km/h. Tốc độ trung bình cả đi lẫn về (km/h)?",
+        qEn: "Travel out at 60 km/h and back at 40 km/h. What is the average speed for the whole round trip (km/h)?",
         answer: "48",
         steps: ["$2\\cdot 60\\cdot 40/(60+40)$.", "$4800/100=48$."],
+        stepsEn: ["$2\\cdot 60\\cdot 40/(60+40)$.", "$4800/100=48$."],
       },
+      extraDrills: [{
+        q: "Lực kéo 50 N làm thùng đi đều 10 m theo phương của lực trong 20 s. Tính công của lực kéo và công suất.",
+        qEn: "A 50 N pulling force moves a crate 10 m along the force's direction in 20 s. Find the work done by the pull and the power.",
+        steps: ["$A=Fs=50\\cdot10=500$ J.", "$P=A/t=500/20=25$ W."],
+        stepsEn: ["$A=Fs=50\\cdot10=500$ J.", "$P=A/t=500/20=25$ W."],
+        answer: "500 J; 25 W", answerEn: "500 J; 25 W",
+      }],
     },
     adv: {
       bits: [
         "Định luật Ohm: $U=IR$. Công suất một chiều $P=UI=I^2R$.",
         "Đơn vị: vôn, ampe, ôm, oát.",
+        "Hai điện trở mắc nối tiếp: $R=R_1+R_2$; mắc song song: $\\dfrac1R=\\dfrac1{R_1}+\\dfrac1{R_2}$.",
+      ],
+      bitsEn: [
+        "Ohm's law: $U=IR$. DC power: $P=UI=I^2R$.",
+        "Units: volt, ampere, ohm, watt.",
+        "Two resistors in series: $R=R_1+R_2$; in parallel: $\\dfrac1R=\\dfrac1{R_1}+\\dfrac1{R_2}$.",
       ],
       drill: {
         q: "Hiệu điện thế 12 V, điện trở 4 Ω. Cường độ dòng điện bằng bao nhiêu ampe?",
+        qEn: "A voltage of 12 V is applied across a 4 Ω resistor. What is the current in amperes?",
         answer: "3",
         steps: ["$I=U/R$.", "$12/4=3$."],
+        stepsEn: ["$I=U/R$.", "$12/4=3$."],
       },
+      extraDrills: [{
+        q: "Hai điện trở $6\\ \\Omega$ và $3\\ \\Omega$ mắc song song vào hiệu điện thế 12 V. Tính điện trở tương đương và cường độ dòng điện trong mạch chính.",
+        qEn: "Resistors of $6\\ \\Omega$ and $3\\ \\Omega$ are connected in parallel across 12 V. Find the equivalent resistance and the total current.",
+        steps: ["$\\dfrac1R=\\dfrac16+\\dfrac13=\\dfrac12$ nên $R=2\\ \\Omega$.", "$I=U/R=12/2=6$ A."],
+        stepsEn: ["$\\dfrac1R=\\dfrac16+\\dfrac13=\\dfrac12$, so $R=2\\ \\Omega$.", "$I=U/R=12/2=6$ A."],
+        answer: "$2\\ \\Omega$; 6 A", answerEn: "$2\\ \\Omega$; 6 A",
+      }],
     },
   },
   "kinh-te": {
@@ -224,10 +285,16 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
   },
   "thong-ke": {
     basic: {
+      bitsEn: [
+        "The mean is the sum divided by the count. For an even count, average the two middle ordered values to find the median.",
+        "Correlation alone does not establish causation. Check who could enter the sample before generalizing.",
+        "Practice data are illustrative. For conditional probability, restrict the sample space to the given event of positive probability.",
+      ],
       bits: [
         "Trung bình cộng là tổng chia cho số phần tử.",
-        "Trung vị là số đứng giữa sau khi xếp tăng.",
-        "Bảng tương quan chỉ ra mối đi kèm nhưng không bằng nhân lý.",
+        "Xếp tăng rồi lấy giá trị giữa làm trung vị. Nếu số phần tử chẵn, lấy trung bình hai giá trị giữa.",
+        "Tương quan chưa chứng minh quan hệ nhân quả. Trước khi suy rộng, hãy xem ai có cơ hội được chọn.",
+        "Dữ liệu bài tập là giả định. Với xác suất có điều kiện, giới hạn không gian mẫu vào biến cố đã biết có xác suất dương.",
       ],
       extraDrills: [{
         q: "Một điểm số là 64, trung bình nhóm 70, độ lệch chuẩn 4. Tính và giải thích z.",
@@ -236,9 +303,12 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
         stepsEn: ["Subtract the mean from the score.", "Divide the deviation −6 by 4."],
         answer: "z = −1,5, thấp hơn trung bình 1,5 độ lệch chuẩn.",
         answerEn: "z = −1.5, or 1.5 standard deviations below the mean.",
-      }],
+      }, ...statisticsPractice.basic],
       drill: {
-        q: "Dãy 2, 4, 6: trung bình và phương sai?",
+        q: "Xem 2, 4, 6 là toàn bộ tổng thể. Tính trung bình và phương sai.",
+        qEn: "Find the mean and variance of the entire population 2, 4, 6.",
+        stepsEn: ["Divide 12 by 3 to obtain 4.", "Average the squared deviations 4, 0 and 4."],
+        answerEn: "Mean 4, variance $8/3$.",
         answer: "Trung bình 4, phương sai $8/3$",
         steps: ["Tổng 12, có 3 số, trung bình 4.", "Bình phương độ lệch: 4, 0, 4, tổng 8, chia 3 $8/3$."],
       },
@@ -246,9 +316,22 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
     exam: {
       bits: [
         "Phương sai quần thể: $\\dfrac1n\\sum (x_i-\\bar x)^2$.",
-        "Độ lệch chuẩn là căn của phương sai.",
+        "Độ lệch chuẩn là căn của phương sai. Khi ước lượng phương sai tổng thể từ mẫu độc lập cùng phân phối, dùng mẫu số n − 1 với n > 1.",
+        "Đặt giả thuyết gốc H₀ và đối thuyết H₁ trước khi xem kết quả. Xác định tham số, đơn vị và hướng cần kiểm tra.",
+        "Khoảng tin cậy đối xứng thường có dạng ước lượng ± hệ số tới hạn × sai số chuẩn. Sai số chuẩn đo độ biến thiên của ước lượng qua các mẫu.",
       ],
+      bitsEn: [
+        "For a nonempty population, variance is $\\dfrac1n\\sum (x_i-\\bar x)^2$.",
+        "The standard deviation is the nonnegative square root of the variance.",
+        "Population variance averages squared deviations. For an unbiased estimate from independent identically distributed observations, divide the squared deviation sum by n − 1 for n > 1.",
+        "Specify the null H₀ and alternative H₁ before seeing results. Identify the parameter, units and direction.",
+        "A symmetric confidence interval often uses estimate ± critical value × standard error. Standard error measures variation of the estimate across samples.",
+      ],
+      extraDrills: statisticsPractice.exam,
       drill: {
+        qEn: "Find the population variance of 2, 4, 6.",
+        answerEn: "$8/3$",
+        stepsEn: ["The mean is 4.","Squared deviations are 4, 0, 4.","Divide the sum 8 by 3 to obtain $8/3$."],
         q: "Phương sai quần thể của 2, 4, 6.",
         answer: "$8/3$",
         steps: ["Trung bình 4.", "Bình phương độ lệch: 4, 0, 4.", "Tổng 8, chia 3 được $8/3$."],
@@ -257,8 +340,15 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
     adv: {
       bits: [
         "Trung bình và phương sai bị một điểm lệch xa ảnh hưởng.",
-        "Bảng tương quan chỉ ra mối đi kèm nhưng không bằng nhân lý.",
+        "Tương quan tuyến tính không chứng minh quan hệ nhân quả.",
+        "Chọn mức ý nghĩa α trước. Giá trị p là xác suất, theo H₀ và mô hình đã chọn, thu được thống kê ít nhất cũng cực đoan như quan sát theo hướng kiểm định.",
+        "Bác bỏ H₀ nếu p ≤ α. Nếu p > α, chưa đủ bằng chứng bác bỏ H₀. Luôn báo cả độ lớn của chênh lệch.",
         "Hệ trục tọa độ Oxy dùng để biểu diễn mối quan hệ hai biến số.",
+      ],
+      bitsEn: [
+        "Outliers affect the mean and variance. Plot paired data on x and y axes. Linear correlation alone cannot establish causation.",
+        "Prespecify α. Under H₀ and the assumed model, the p-value is the probability of a statistic at least as extreme as observed in the tested direction or directions.",
+        "Reject H₀ if p ≤ α. Otherwise evidence is insufficient to reject it. Report effect size too.",
       ],
       extraDrills: [{
         q: "Kiểm định H₀ cho rằng alpha tài chính bằng 0. Chọn mức ý nghĩa 5% trước khi tính được p = 0,08. Kết luận gì?",
@@ -267,11 +357,13 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
         stepsEn: ["Convert the threshold to a decimal.", "0.08 > 0.05. The evidence is insufficient to reject the null."],
         answer: "Chưa bác bỏ H₀, chưa thể kết luận alpha bằng 0.",
         answerEn: "Fail to reject H₀. This does not establish that alpha is zero.",
-      }],
+      }, ...statisticsPractice.adv],
       drill: {
+        qEn: "Find Pearson’s r for (1, 2), (2, 4), (3, 6).",
+        stepsEn: ["The means are 2 and 4.", "The cross-product sum is 4 and the denominator is √(2 × 8) = 4."],
         q: "Dữ liệu $(1; 2), (2; 4), (3; 6)$: hệ số tương quan $r$ bằng bao nhiêu?",
         answer: "$1$",
-        steps: ["Trung bình $\\bar x = 2$, $\\bar y = 4$.", "Tích lệch tổng là $4$, căn lý là $4$, nên $r = 4/4 = 1$.", "Tương quan dương hoàn hẳn."],
+        steps: ["Trung bình $\\bar x = 2$, $\\bar y = 4$.", "Tổng tích các độ lệch là 4, mẫu số là √(2 × 8) = 4, nên r = 1.", "Tương quan tuyến tính dương hoàn hảo."],
       },
     },
   },
@@ -294,7 +386,7 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
         stepsEn: ["Use NAV as the denominator.", "(51 − 50)/50 = 0.02 > 0."],
         answer: "Premium 2%.",
         answerEn: "2% premium.",
-      }],
+      }, ...markets.basic.map(topic => topic.drill)],
       drill: {
         q: "Với các số liệu giả định trên, khoản chi bằng 2,4 triệu chiếm bao nhiêu phần trăm thu nhập 12 triệu?",
         answer: "$20\\%$",
@@ -322,7 +414,7 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
         stepsEn: ["The price is below par.", "The discount is 200 × 0.06 = 12. Subtract 12 from 200."],
         answer: "188 đơn vị tiền.",
         answerEn: "188 monetary units.",
-      }],
+      }, ...markets.exam.map(topic => topic.drill)],
       drill: {
         q: "Gửi giả định 50 triệu đồng với lãi kép 4% mỗi năm trong 2 năm, không nộp thêm hoặc rút tiền. Số dư là bao nhiêu?",
         answer: "54,08 triệu đồng",
@@ -337,11 +429,17 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
         "Nếu lạm phát mỗi năm là $i$, giá trị sức mua hiện tại của số dư tương lai $A$ sau $t$ năm được ước tính bằng $A/(1+i)^t$.",
         "Mô hình giả định lãi suất và lạm phát giữ nguyên; chưa tính thuế, phí, rủi ro hay thay đổi giá thực tế.",
         "So sánh sức mua là một phép tính theo giả định, không dự báo chắc chắn và không phải khuyến nghị đầu tư.",
+        "Ví dụ VN30 · Liệu chọn 10 mã điểm cao có tốt hơn chia đều vốn cho cả 30 mã? Sau đóng cửa 30/10/2026, dùng rổ HOSE khi đó và dữ liệu ngày SSI, đối chiếu DNSE. Cả hai nguồn cho cùng 10 mã theo thứ tự VPB, HDB, TCB, MCH, BSR, ACB, VJC, VCB, MSN, BID.",
+        "Chấm bốn tiêu chí theo thứ tự sau. Động lượng (35%) lấy giá đóng cửa 01/10 chia cho 04/05 rồi trừ 1. Rủi ro giảm (25%) lấy căn bậc hai của trung bình bình phương phần âm của 63 lợi suất ngày, tính ngày không giảm bằng 0. Độ đều (25%) là tỷ lệ phiên tăng trong 63 phiên. Thanh khoản (15%) dùng trung vị khối lượng 20 phiên thay cho giá trị khớp lệnh, nên có thể ưu ái cổ phiếu giá thấp.",
+        "Xếp từng tiêu chí từ 1 (kém nhất) đến 30 (tốt nhất), đồng hạng lấy hạng trung bình. Chỉ rủi ro giảm là càng thấp càng tốt. Quy đổi hạng h thành 100 × (h − 1)/29 rồi cộng theo trọng số. VPB có các hạng 28, 19, 26,5 và 25, đạt 82,5/100 nhưng giá từ mở cửa 02/11 đến đóng cửa 30/11 giảm từ 22,70 xuống 20,45, tức giảm 9,91%. Điểm xếp hạng không cho biết xác suất thắng.",
       ],
       bitsEn: [
         "If annual inflation is $i$, the estimated present purchasing power of a future balance $A$ after $t$ years is $A/(1+i)^t$.",
         "The model assumes the interest and inflation rates stay constant; it excludes taxes, fees, risk and actual price changes.",
         "A purchasing-power comparison is conditional arithmetic, not a certain forecast or an investment recommendation.",
+        "VN30 case study · Can the top ten beat all thirty with equal weights in each portfolio? After the close on 30 Oct 2026, use the HOSE constituents then in force and daily SSI data cross-checked against DNSE. Both feeds rank VPB, HDB, TCB, MCH, BSR, ACB, VJC, VCB, MSN and BID in that order.",
+        "Momentum (35%) divides the 1 Oct close by the 4 May close and subtracts one. Downside risk (25%) is the root mean square of 63 daily returns with nonnegative returns set to zero. Consistency (25%) is the fraction of those days with positive returns. Liquidity (15%) uses median share volume over 20 sessions in place of traded value, which may favor lower-priced shares.",
+        "Rank each factor from 1 (worst) to 30 (best), averaging ties. Only downside risk favors lower values. Convert rank h to 100 × (h − 1)/29 and take the weighted sum. VPB ranked 28, 19, 26.5 and 25 for a score of 82.5/100. Its price fell from 22.70 at the 2 Nov open to 20.45 at the 30 Nov close, a 9.91% loss. A rank score does not estimate win probability.",
       ],
       extraDrills: [{
         q: "Cùng một năm, danh mục lãi 12%, thị trường lãi 9%, lãi suất phi rủi ro 3%, β = 1,2. Tính alpha theo CAPM.",
@@ -350,6 +448,20 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
         stepsEn: ["Find the market risk premium first.", "The benchmark is 3% + 1.2 × (9% − 3%) = 10.2%. Subtract it from 12%."],
         answer: "Alpha dương 1,8 điểm phần trăm.",
         answerEn: "Positive alpha of 1.8 percentage points.",
+      }, ...markets.adv.map(topic => topic.drill), {
+        q: "VN30 tháng 11/2026. Mua đều vốn lúc mở cửa 02/11, bán hết lúc đóng cửa 30/11. Lợi suất gộp theo chuỗi giá điều chỉnh của nhóm 10 mã là −6,33444%, của cả 30 mã là −3,87629%. Giả sử mua tốn thêm 0,2%, bán bị trừ 0,3%, khớp đủ và không làm tròn lô. Nhóm nào giữ được nhiều vốn hơn sau phí?",
+        qEn: "VN30 in November 2026. Invest equal amounts at the 2 Nov open and sell at the 30 Nov close. Gross adjusted-price returns were −6.33444% for the top ten and −3.87629% for all thirty. Assume full fills, fractional shares, a 0.2% purchase surcharge and a 0.3% sale deduction. Which portfolio retains more capital?",
+        steps: ["Từ 1 đồng vốn, tính số tiền mua được sau phí mua.", "Với lợi suất gộp r viết dạng thập phân, lợi suất ròng là (1 + r) × 0,997 / 1,002 − 1.", "Nhóm 10 mã mất 6,80%, nhóm 30 mã mất 4,36%. Lấy hiệu trước khi làm tròn. Chuẩn chia đều khác chỉ số VN30 chính thức."],
+        stepsEn: ["Start with one unit of cash and deduct the purchase cost.", "For decimal gross return r, net return is (1 + r) × 0.997 / 1.002 − 1.", "The ten lose 6.80% and the thirty lose 4.36%. Subtract before rounding. The equal-weight benchmark differs from the official VN30 index."],
+        answer: "Rổ 30 mã giữ được nhiều vốn hơn khoảng 2,45 điểm phần trăm.",
+        answerEn: "The thirty retain about 2.45 percentage points more capital.",
+      }, {
+        q: "Chỉ 1 trong 10 mã tăng trong kỳ. Có thể kết luận chiến lược có xác suất thắng 10% hay bác bỏ lợi thế dài hạn không? Hãy đặt giả thuyết cho lần kiểm định tiếp theo.",
+        qEn: "Only one of the ten stocks rose. Does this imply a 10% strategy win probability or rule out a long-run edge? State hypotheses for a follow-up test.",
+        steps: ["Phân biệt một cổ phiếu tăng với cả danh mục vượt chuẩn.", "Các mã cùng chịu biến động thị trường. Ta mới có một kỳ của danh mục. Gọi d là lợi suất ròng tháng của nhóm 10 trừ lợi suất ròng của rổ 30 chia đều.", "Khóa quy tắc trước khi thử trên các tháng chưa dùng, dùng đúng rổ từng kỳ và giá có thể khớp. Lấy mẫu lại theo khối tháng liên tiếp để ước lượng cận dưới một phía 95% cho trung bình d khi có đủ dữ liệu."],
+        stepsEn: ["Distinguish a rising stock from a portfolio beating its benchmark.", "Stocks share market shocks. We observed one portfolio period. Let d be the monthly net return of the ten minus that of the equal-weight thirty.", "Freeze the rules before testing unseen months with historical constituents and executable prices. Once enough data are available, resample consecutive monthly blocks to estimate a one-sided 95% lower bound for mean d."],
+        answer: "Chưa đủ dữ liệu. H₀: E(d) ≤ 0. H₁: E(d) > 0. Chỉ bác bỏ H₀ ở mức 5% nếu cận dưới dương với phép kiểm định phù hợp.",
+        answerEn: "Insufficient data. H₀: E(d) ≤ 0. H₁: E(d) > 0. Reject H₀ at 5% only if the lower bound is positive under a valid test.",
       }],
       drill: {
         q: "Số dư giả định 121 triệu đồng sau 2 năm; lạm phát 10% mỗi năm. Sức mua quy về hiện tại gần bằng bao nhiêu?",

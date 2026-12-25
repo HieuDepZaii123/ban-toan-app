@@ -1,0 +1,11 @@
+/* Hình vẽ từ mô tả trong Soạn tài liệu. */
+.doc-figure { margin: 12px auto; text-align: center; }
+.doc-figure svg { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.doc-figure figcaption { font-size: 0.85rem; font-style: italic; color: var(--ink-soft); margin-top: 4px; }
+.doc-figure-error { padding: 8px 12px; border-left: 3px solid var(--clay); background: var(--clay-soft); border-radius: 6px; }
+.doc-figure-panel { display: grid; gap: 10px; margin: 12px 0; }
+.doc-figure-panel h2 { margin: 0; font-size: 1.1rem; }
+.doc-figure-input { display: grid; gap: 4px; }
+.doc-figure-input textarea { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--plot-bg); color: var(--ink); }
+.doc-figure-panel .chips button { font-size: 0.85rem; text-align: left; }
+.doc-figure-actions { display: flex; gap: 8px; margin: 0; }

@@ -1,4 +1,6 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
+import { courseById, courses } from "../content/university/courses.ts";
+import { KnowledgeRead } from "../topic/KnowledgeRead.tsx";
 import { cards } from "../content/cards.ts";
 import { UNI_TOPICS } from "../content/university.ts";
 import { simulationHref, titleFor } from "../simulations/catalog.ts";
@@ -9,11 +11,47 @@ import { DrillReveal } from "../topic/SangTao.tsx";
 import { PageFrame } from "../ui/PageFrame.tsx";
 import { useLang } from "../ui/useLang.ts";
 
+const SECTIONS: Record<string, React.LazyExoticComponent<() => React.JSX.Element>> = {
+  linalg: lazy(() => import("../topic/zero/sections/uni-linalg.tsx")),
+  calculus: lazy(() => import("../topic/zero/sections/uni-calculus.tsx")),
+  stats: lazy(() => import("../topic/zero/sections/uni-stats.tsx")),
+  discrete: lazy(() => import("../topic/zero/sections/uni-discrete.tsx")),
+};
+
 /** Chủ đề cấp Đại học, theo thứ tự trong cards.ts. */
 const UNIVERSITY = cards.filter((card) => card.grade === "university");
 
 /** Cấp Đại học: mục lục các chủ đề vượt chương trình lớp 1–12, mỗi thẻ dẫn vào chủ đề và có một bài khởi động. */
-export function UniversityPage() {
+export function UniversityPage({ path }: { path: string }) {
+  const lang = useLang();
+  const id = path.slice("/dai-hoc/".length);
+  const course = courseById(id);
+  useEffect(() => {
+    if (id) document.title = (course ? t(lang, course.title, course.titleEn) : t(lang, "Đại học", "University")) + " · Bàn Toán";
+  }, [course, id, lang]);
+  if (!id) return <UniversityIndex />;
+  if (!course?.ready) {
+    return (
+      <PageFrame kicker={t(lang, "Đại học", "University")} title={t(lang, "Môn này chưa mở", "This course is not open yet")}>
+        <A href="/dai-hoc">{t(lang, "Về danh sách môn", "Back to the courses")}</A>
+      </PageFrame>
+    );
+  }
+  const Figures = SECTIONS[course.id];
+  return (
+    <PageFrame kicker={t(lang, "Đại học", "University")} title={t(lang, course.title, course.titleEn)} lead={t(lang, course.blurb, course.blurbEn)}>
+      <p><A href="/dai-hoc">{t(lang, "Tất cả các môn", "All courses")}</A></p>
+      {Figures ? (
+        <Suspense fallback={<p className="lecture-note">{t(lang, "Đang mở các hình…", "Opening the figures…")}</p>}>
+          <Figures />
+        </Suspense>
+      ) : null}
+      <div lang="vi"><KnowledgeRead topicId={course.id} /></div>
+    </PageFrame>
+  );
+}
+
+function UniversityIndex() {
   const lang = useLang();
   useEffect(() => {
     document.title = t(lang, "Toán đại học · Bàn Toán", "University maths · Bàn Toán");
@@ -60,6 +98,15 @@ export function UniversityPage() {
             </article>
           );
         })}
+      </div>
+      <h2>{t(lang, "Bài đọc và mô phỏng", "Further reading and simulations (Vietnamese)")}</h2>
+      <div className="uni-grid">
+        {courses.filter((course) => course.ready).map((course) => (
+          <A key={course.id} className="uni-card" href={`/dai-hoc/${course.id}`}>
+            <b>{t(lang, course.title, course.titleEn)}</b>
+            <p className="lecture-note">{t(lang, course.blurb, course.blurbEn)}</p>
+          </A>
+        ))}
       </div>
     </PageFrame>
   );

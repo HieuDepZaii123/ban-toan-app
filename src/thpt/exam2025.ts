@@ -7,7 +7,7 @@
  * 90 phút. Mỗi đề rút từ một hạt giống, nên cùng hạt giống cho cùng đề.
  */
 import { mulberry32 } from "../lib/prng.ts";
-import { joinMath } from "../content/vary/stem.ts";
+import { HARD_KEYS, templateKeyOf } from "../grades/practiceGen.ts";
 import type { DssItem } from "../content/vary/dss/item.ts";
 import { analyticDssItems } from "../content/vary/dss/analytic.ts";
 import { comboDssItems } from "../content/vary/dss/combo.ts";
@@ -24,15 +24,25 @@ import { triangleDssItems } from "../content/vary/dss/triangle.ts";
 import { trigDssItems } from "../content/vary/dss/trig.ts";
 import { vectorDssItems } from "../content/vary/dss/vector.ts";
 import { thptBank, thptById, topicById, type ThptQuestion } from "./bank.ts";
+import { TF_FAMILIES } from "./tfFamilies.ts";
 
 export const EXAM_MINUTES_2025 = 90;
 
 /** Grade mix of the real paper: mostly grade 12, some grade 11, a little grade 10. */
-const MCQ_GRADES = [12, 12, 12, 12, 12, 12, 12, 11, 11, 11, 11, 10] as const;
-const SHORT_GRADES = [12, 12, 12, 11, 11, 10] as const;
+type Slot = { grade: number; hard?: true; graph?: true };
+
+/** Mẫu câu hỏi đọc đồ thị hoặc bảng biến thiên; đề thật có nhiều câu loại này nên mỗi đề dành sẵn các ô cho chúng. */
+const GRAPH_KEYS = new Set(["dothicucdai", "dothinghiem", "dothidongbien", "dothipttcd", "dothipttcn", "dothiptdbien", "dothib4cuctieu", "dothib4nghiem", "dothigiao", "dothigiaohd", "bbtcucdai", "bbtnghiem"]);
+const MCQ_SLOTS: readonly Slot[] = [
+  { grade: 12 }, { grade: 12 }, { grade: 12 }, { grade: 12, graph: true }, { grade: 12, graph: true },
+  { grade: 11 }, { grade: 11 }, { grade: 10 },
+  // The last four are the "application" questions: parameters, optimisation, solids, two-step problems.
+  { grade: 12, hard: true, graph: true }, { grade: 12, hard: true }, { grade: 12, hard: true }, { grade: 12, hard: true },
+];
+const SHORT_SLOTS: readonly Slot[] = [{ grade: 12, graph: true }, { grade: 12 }, { grade: 11 }, { grade: 11 }, { grade: 12, hard: true }, { grade: 12, hard: true }];
 
 /** Topic sheets that carry the true/false statements, with a readable topic name. */
-const TF_SOURCES: { topic: string; vi: string; en: string; items: readonly DssItem[] }[] = [
+export const TF_SOURCES: { topic: string; vi: string; en: string; items: readonly DssItem[] }[] = [
   { topic: "survey", vi: "Khảo sát hàm số", en: "Function analysis", items: surveyDssItems },
   { topic: "derivative", vi: "Đạo hàm", en: "Derivatives", items: derivativeDssItems },
   { topic: "integral", vi: "Tích phân", en: "Integrals", items: integralDssItems },
@@ -114,84 +124,62 @@ export function shortRight(question: ThptQuestion, typed: string | undefined): b
   return expected !== null && got !== null && Math.abs(got - expected) < 1e-9;
 }
 
-function pickByGrade(pool: readonly ThptQuestion[], grades: readonly number[], rng: () => number, used: Set<string>): string[] {
+function pickByGrade(pool: readonly ThptQuestion[], slots: readonly Slot[], rng: () => number, used: Set<string>, kinds: Set<string>): string[] {
   const out: string[] = [];
   const topics = new Set<string>();
-  for (const grade of grades) {
-    const options = shuffle(pool.filter((item) => item.grade === grade && !used.has(item.id)), rng);
+  for (const { grade, hard, graph } of slots) {
+    // One paper never carries two questions of the same kind (two "length of AB", two "cos x = 0").
+    const options = shuffle(pool.filter((item) => item.grade === grade && !used.has(item.id) && !kinds.has(templateKeyOf(item.id)) && (graph ? GRAPH_KEYS.has(templateKeyOf(item.id)) : !GRAPH_KEYS.has(templateKeyOf(item.id))) && (hard ? HARD_KEYS.has(templateKeyOf(item.id)) : !HARD_KEYS.has(templateKeyOf(item.id)))), rng);
     // Prefer a topic not used yet, so one paper covers the chapters instead of repeating one.
     const pick = options.find((item) => !topics.has(item.topic)) ?? options[0];
     if (!pick) continue;
     used.add(pick.id);
+    kinds.add(templateKeyOf(pick.id));
     topics.add(pick.topic);
     out.push(pick.id);
   }
   return out;
 }
 
-// The in-app instruction lists Đúng / Sai / Chưa đủ / Không liên quan; the exam is Đúng / Sai only, so it drops the sentence.
-const INSTRUCTION_VI = /[,.]?\s*mỗi mệnh đề (?:là )?Đúng, Sai,? (?:Chưa đủ,? )?hay (?:Chưa đủ|Không liên quan)\??\s*$/i;
-const INSTRUCTION_EN = /[,.]?\s*mark each statement true, false,? (?:not enough,? )?or (?:not enough|unrelated)\.?\s*$/i;
-
-const UNKNOWN = /chưa biết|chưa được xác định|chưa xác định|unknown|not fixed|not determined|is not given/i;
-
-/** Does any statement use this one-letter variable inside its formulas? */
-function uses(name: string, texts: readonly string[]): boolean {
-  const token = new RegExp(`(^|[^A-Za-z\\\\])${name}($|[^A-Za-z])`);
-  return texts.some((text) => [...text.matchAll(/\$([^$]*)\$/g)].some((m) => token.test(m[1] ?? "")));
+/** One-letter names used inside the formulas of a text. */
+export function mathLetters(text: string): Set<string> {
+  const out = new Set<string>();
+  for (const m of text.matchAll(/\$([^$]*)\$/g)) {
+    const body = (m[1] ?? "").replace(/\\[A-Za-z]+/g, " ");
+    for (const t of body.matchAll(/(^|[^A-Za-z])([A-Za-z])(?![A-Za-z])/g)) out.add(t[2] as string);
+  }
+  return out;
 }
 
-/**
- * The in-app items declare an unknown (k, t, m…) for their "not enough" statements. The exam keeps
- * only decided statements, so a sentence that only introduces an unknown nobody uses is dropped.
- */
-function dropUnusedUnknowns(context: string, free: readonly string[], statements: readonly string[]): string {
-  const sentences = context.split(/(?<=[.?])\s+/);
-  return sentences
-    .filter((sentence) => {
-      if (!UNKNOWN.test(sentence)) return true;
-      const named = free.filter((name) => new RegExp(`\\$[^$]*\\b${name}\\b[^$]*\\$`).test(sentence));
-      if (named.length === 0) return true;
-      // Keep it if it carries other given data besides the unknown, or a statement uses the unknown.
-      const standalone = /^(?:[^.,;]*?)(?:chưa biết|chưa được xác định|chưa xác định|is unknown|is not fixed|not determined)/i.test(sentence) && !/,|với|with/i.test(sentence.replace(/\$[^$]*\$/g, ""));
-      return !standalone || named.some((name) => uses(name, statements));
-    })
-    .join(" ");
-}
+/** Names every reader knows without a definition: the variable, a function, e, i, the set R. */
+const STANDARD_NAMES = new Set(["x", "y", "f", "g", "h", "e", "i", "R", "d"]);
 
-function tfQuestion(source: (typeof TF_SOURCES)[number], rng: () => number, index: number): TfQuestion {
-  const item = source.items[Math.floor(rng() * source.items.length)] ?? source.items[0];
-  if (!item) throw new Error(`${source.topic} has no true/false items`);
-  const params = item.rows[Math.floor(rng() * item.rows.length)] ?? item.rows[0];
-  if (!params) throw new Error(`${item.id} has no rows`);
-  // Only statements that are definitely true or false; "not enough" belongs to the in-app format, not the exam.
-  const decided = shuffle(item.facts.filter((fact) => fact.verdict !== "thieu"), rng).slice(0, 4);
-  if (decided.length < 4) throw new Error(`${item.id} has fewer than 4 decided statements`);
-  const statements = decided.map((fact) => ({
-    vi: joinMath(fact.vi),
-    en: joinMath(fact.en),
-    truth: fact.verdict === "dung",
-    whyVi: joinMath(fact.reasonVi(params)),
-    whyEn: joinMath(fact.reasonEn(params)),
-  })) as TfQuestion["statements"];
-  const free = item.free.map((axis) => axis.name);
-  return {
-    id: `${item.id}#${index}`,
-    topic: source.topic,
-    topicVi: source.vi,
-    topicEn: source.en,
-    contextVi: `${dropUnusedUnknowns(joinMath(item.context(params)).replace(INSTRUCTION_VI, ".").replace(/\.\.$/, "."), free, statements.map((s) => s.vi))} Mỗi ý sau đúng hay sai?`,
-    contextEn: `${dropUnusedUnknowns(joinMath(item.contextEn(params)).replace(INSTRUCTION_EN, ".").replace(/\.\.$/, "."), free, statements.map((s) => s.en))} Is each statement true or false?`,
-    statements,
-  };
+/** A statement may only use names the question defines; otherwise the learner cannot judge it. */
+export function declared(context: string, statement: string): boolean {
+  const known = mathLetters(context);
+  return [...mathLetters(statement)].every((name) => STANDARD_NAMES.has(name) || known.has(name));
 }
 
 export function buildPaper(seed: number): Paper {
   const rng = mulberry32(seed >>> 0);
   const used = new Set<string>();
-  const mcq = pickByGrade(thptBank, MCQ_GRADES, rng, used);
-  const short = pickByGrade(SHORT_POOL, SHORT_GRADES, rng, used);
-  const tf = shuffle(TF_SOURCES, rng).slice(0, 4).map((source, index) => tfQuestion(source, rng, index));
+  const kinds = new Set<string>();
+  const mcq = pickByGrade(thptBank, MCQ_SLOTS, rng, used, kinds);
+  const short = pickByGrade(SHORT_POOL, SHORT_SLOTS, rng, used, kinds);
+  // Part II is built from data-reading families (a function and its derivative, coordinates, a counting table, a sequence),
+  // so each statement needs a short calculation, instead of the bare statements of the in-app true/false sheets.
+  const tf: TfQuestion[] = (() => { const all = shuffle(TF_FAMILIES, rng); const graphFamily = all.find((family) => family.topic === "graph-reading"); return shuffle([graphFamily!, ...all.filter((family) => family !== graphFamily)].slice(0, 4), rng); })().map((family, index) => {
+    const made = family.make(rng);
+    return {
+      id: `${family.topic}#${index}`,
+      topic: family.topic,
+      topicVi: family.vi,
+      topicEn: family.en,
+      contextVi: `${made.contextVi} Mỗi ý sau đúng hay sai?`,
+      contextEn: `${made.contextEn} Is each statement true or false?`,
+      statements: made.statements,
+    };
+  });
   return { seed: seed >>> 0, mcq, tf, short };
 }
 
@@ -250,9 +238,8 @@ export function scorePaper(paper: Paper, answers: Answers, topicName: (id: strin
   return { mcq, tf, short, total: round2(mcq + tf + short), mcqRight, tfStatementsRight, shortRight: shortCount, losses };
 }
 
-export const TF_TOPIC_NAMES = new Map(TF_SOURCES.map((source) => [source.topic, { vi: source.vi, en: source.en }]));
+export const TF_TOPIC_NAMES = new Map([...TF_SOURCES.map((source) => [source.topic, { vi: source.vi, en: source.en }] as const), ...TF_FAMILIES.map((family) => [family.topic, { vi: family.vi, en: family.en }] as const)]);
 
-/** Display name of any topic a paper can draw from, in both languages; unknown ids show as themselves. */
 export function thptTopicName(id: string): { vi: string; en: string } {
   const topic = topicById(id);
   return topic ? { vi: topic.vi, en: topic.en } : TF_TOPIC_NAMES.get(id) ?? { vi: id, en: id };

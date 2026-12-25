@@ -17,6 +17,11 @@ const foundations = {
   motion: ["Cuộc đua đuổi bắt", "Catching a moving cyclist", "5/chuyen-dong"],
   pythagoras: ["Ba hình vuông và định lý Pythagore", "Three squares and Pythagoras", "8/pitago"],
   discriminant: ["Biệt thức Δ và giao điểm với trục hoành", "Discriminant and x-intercepts", "9/delta"],
+  growth: ["Gửi tiết kiệm: lãi đơn và lãi kép", "Savings: simple and compound interest", "11/ham-mu"],
+  secant: ["Từ vận tốc trung bình đến vận tốc tức thời", "From average speed to instant speed", "11/dinh-nghia-dh"],
+  coins: ["Tung đồng xu thật nhiều lần", "Flipping a coin many times", "11/doc-lap"],
+  riemann: ["Xếp hình chữ nhật để đo quãng đường", "Rectangles that add up to a distance", "12/nguyen-ham"],
+  bayes: ["Xét nghiệm dương tính có chắc là bệnh?", "Does a positive test mean you are ill?", "12/bayes"],
 } satisfies Record<string, [string, string, string]>;
 
 export type BasicId = keyof typeof foundations;
@@ -42,6 +47,7 @@ export const topicSimulations = {
   "linear-algebra": ["Ma trận biến đổi hình vuông", "Transform a square with a matrix", 1],
   "calculus-advanced": ["Gradient trên bản đồ đường mức", "Gradient on a contour map", 2],
   "probability-advanced": ["Phân phối của trung bình mẫu", "The distribution of sample means", 4],
+  distributions: ["Mô phỏng phân phối thường gặp", "Simulating common distributions", 2],
 } satisfies Record<CardId, [string, string, number]>;
 
 type Entry = { id: SimulationId; title: Label; lesson: string; subject: Label; group: Label };
@@ -53,7 +59,7 @@ export const simulations: Entry[] = [
     return {
       id, title: [vi, en], lesson: `/kien-thuc/${slug}`,
       subject: [`Lớp ${grade}`, `Grade ${grade}`],
-      group: grade < 6 ? ["Tiểu học", "Primary"] : ["THCS", "Lower secondary"],
+      group: grade < 6 ? ["Tiểu học", "Primary"] : grade < 10 ? ["THCS", "Lower secondary"] : ["THPT", "Upper secondary"],
     };
   }),
   ...cards.map((card): Entry => {

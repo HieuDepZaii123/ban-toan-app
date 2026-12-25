@@ -156,6 +156,7 @@ export function Upgrade() {
       <main id="content" className="pay">
         <p className="kicker">Premium</p>
         <h1>{t(lang, "Nâng cấp Premium", "Upgrade to Premium")}</h1>
+        <ExamHighlight />
         <ComparePlans />
         <PremiumBenefits />
         <p className="pay-note">
@@ -544,6 +545,32 @@ function BankBlock({
         </div>
       ))}
       <small>{t(lang, "Nội dung chuyển khoản phải đúng từng ký tự. Webhook đối soát hoặc admin mới kích hoạt đơn.", "The transfer note must match exactly. A reconciliation webhook or an admin activates the order.")}</small>
+    </section>
+  );
+}
+
+/** Phần ôn thi tốt nghiệp THPT, gom lên đầu trang Premium. Chỉ nêu những gì Premium đã có. */
+function ExamHighlight() {
+  const lang = useLang();
+  const items = [
+    [t(lang, "Thi thử theo cấu trúc đề tốt nghiệp", "Mock exams in the graduation-exam format"), t(lang, "Ba phần như đề từ năm 2025: 12 câu trắc nghiệm, 4 câu đúng sai, 6 câu trả lời ngắn, 90 phút. Làm bao nhiêu đề cũng được.", "The three parts used since 2025: 12 multiple choice, 4 true/false, 6 short answer, 90 minutes. As many papers as you like."), "/thi-thu"],
+    [t(lang, "Ôn lỗi sai theo lịch", "Scheduled mistake review"), t(lang, "Câu sai tự quay lại sau 1, 3, 7 và 14 ngày, kèm chủ đề mất điểm nhiều nhất.", "Missed questions come back after 1, 3, 7 and 14 days, with the topics that cost the most points."), "/on-loi-sai"],
+    [t(lang, "Biểu đồ tiến bộ", "Progress chart"), t(lang, "Điểm tổng qua 10 đề gần nhất cho biết bạn đang lên hay xuống.", "Total scores across your 10 latest papers show whether you are rising."), "/thi-thu"],
+    [t(lang, "Lời giải đầy đủ và chấm bài", "Full solutions and marking"), t(lang, "Sau khi tự thử, xem trọn từng bước. Chấm 40 lượt mỗi ngày, chỉ ra bước sai đầu tiên.", "After trying, see every step. 40 markings a day that point to the first wrong step."), "/cham-bai"],
+  ] as const;
+  return (
+    <section className="pay-exam" aria-labelledby="exam-title">
+      <p className="pay-exam-tag">{t(lang, "Nổi bật trong Premium", "Highlighted in Premium")}</p>
+      <h2 id="exam-title">{t(lang, "Ôn thi tốt nghiệp THPT", "Revise for the graduation exam")}</h2>
+      <ul>
+        {items.map(([title, body, href]) => (
+          <li key={title}>
+            <A href={href}><strong>{title}</strong></A>
+            <span>{body}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="pay-note">{t(lang, "Đề do Bàn Toán soạn theo cấu trúc đề thi của Bộ GD&ĐT, không phải đề chính thức của Bộ.", "Papers are written by Bàn Toán in the Ministry of Education's exam format. They are not official Ministry papers.")}</p>
     </section>
   );
 }

@@ -9,7 +9,13 @@ export function enText(dict: EnDict | null | undefined, value: string): string {
 }
 
 function titleOf(dict: EnDict | null | undefined, item: { title: string; titleEn?: string }): string {
-  return item.titleEn?.trim() || dict?.[item.title] || item.title;
+  const english = item.titleEn?.trim();
+  return english ? enText(dict, english) : enText(dict, item.title);
+}
+
+function localizedTitle(dict: EnDict, item: { title: string; titleEn?: string }) {
+  const title = titleOf(dict, item);
+  return item.titleEn ? { title, titleEn: title } : { title };
 }
 
 function example(dict: EnDict, item: GradeExample): GradeExample {
@@ -41,13 +47,13 @@ function drill(dict: EnDict, item: GradeDrill): GradeDrill {
 export function localizeGradeBook(book: GradeBook, dict: EnDict): GradeBook {
   return {
     ...book,
-    title: titleOf(dict, book),
+    ...localizedTitle(dict, book),
     chapters: book.chapters.map((chapter) => ({
       ...chapter,
-      title: titleOf(dict, chapter),
+      ...localizedTitle(dict, chapter),
       lessons: chapter.lessons.map((lesson) => ({
         ...lesson,
-        title: titleOf(dict, lesson),
+        ...localizedTitle(dict, lesson),
         summary: enText(dict, lesson.summary),
         ...(lesson.whyTrue ? { whyTrue: enText(dict, lesson.whyTrue) } : {}),
         ...(lesson.pitfalls ? { pitfalls: enText(dict, lesson.pitfalls) } : {}),

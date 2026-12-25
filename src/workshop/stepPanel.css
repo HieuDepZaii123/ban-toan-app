@@ -1,0 +1,8 @@
+.stepPanel { border-inline-start: 3px solid #0b9184; padding-inline-start: .8rem; margin-bottom: 1rem; }
+.stepPanel > select {width:100%}
+.stepPanel select {max-width:100%; min-height: 42px; border:1px solid currentColor; border-radius:8px; background:Canvas; color:CanvasText; font:inherit; padding:4px}
+.stepChoices {display:flex; flex-wrap:wrap; gap:.55rem; margin:.6rem 0}
+.stepChoices label {display:grid; gap:4px; flex:1 0 55px; font-size:.86rem}
+.stepPanel ol {padding-left:1.4rem; font-size:.9rem; line-height:1.6}
+.stepPanel li::marker {font-weight:bold}
+.stepPanel button:disabled {opacity:.5}

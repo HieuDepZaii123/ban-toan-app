@@ -83,7 +83,7 @@ export const lop03: GradeBook = {
         {
           "id": "lam-tron-3",
           "title": "Làm tròn số",
-          "summary": "Làm tròn đến một hàng: nhìn chữ số ngay bên phải hàng đó. Từ $5$ trở lên thì tăng chữ số của hàng làm tròn. Nhỏ hơn $5$ thì giữ nguyên. Thay các chữ số bên phải hàng làm tròn bằng $0$.",
+          "summary": "Muốn làm tròn đến một hàng, nhìn chữ số ngay bên phải hàng đó. Từ $5$ trở lên thì tăng chữ số của hàng làm tròn. Nhỏ hơn $5$ thì giữ nguyên. Thay các chữ số bên phải hàng làm tròn bằng $0$.",
           "examples": [
             {
               "prompt": "Làm tròn $46$ và $23$ đến hàng chục.",
@@ -145,19 +145,15 @@ export const lop03: GradeBook = {
               "why": "Chữ số đơn vị là $4$, nên số tròn chục gần nhất theo quy tắc này là $70$."
             },
             {
-              "prompt": "Làm tròn $46720$ đến hàng nghìn và hàng chục nghìn.",
-              "answer": "Lần lượt được $47000$ và $50000$.",
+              "prompt": "Làm tròn $46\\,720$ đến hàng nghìn.",
+              "answer": "Kết quả là $47\\,000$.",
               "checks": [
                 {
                   "expr": "round(46720,-3)",
                   "expect": "47000"
-                },
-                {
-                  "expr": "round(46720,-4)",
-                  "expect": "50000"
                 }
               ],
-              "why": "Hàng trăm là bảy nên tăng hàng nghìn. Hàng nghìn là sáu nên tăng hàng chục nghìn."
+              "why": "Hàng trăm là $7$ nên tăng hàng nghìn từ $6$ lên $7$ và thay ba chữ số bên phải bằng $0$."
             }
           ],
           "titleEn": "Rounding numbers",
@@ -306,7 +302,10 @@ export const lop03: GradeBook = {
                 }
               ],
               "why": "Tính số vở sau khi nhận thêm rồi trừ số vở đã xuất.",
-              "stars": 3
+              "stars": 3,
+              "hints": [
+                "Số vở đã xuất phải bớt khỏi số vở có sau khi nhận thêm."
+              ]
             }
           ],
           "titleEn": "Addition and subtraction to 100 000",
@@ -786,18 +785,18 @@ export const lop03: GradeBook = {
         {
           "id": "bieu-thuc-3",
           "title": "Tính giá trị biểu thức",
-          "summary": "Thực hiện phép nhân và chia trước phép cộng và trừ. Nếu có dấu ngoặc thì tính trong ngoặc trước.",
+          "summary": "Thực hiện phép nhân và chia trước phép cộng và trừ. Nếu có dấu ngoặc thì tính trong ngoặc trước. Các phép tính cùng mức ưu tiên được thực hiện từ trái sang phải.",
           "examples": [
             {
               "prompt": "Tính $24+6\\times 3$.",
               "steps": [
                 {
                   "claim": "Tính tích $6\\times 3=18$.",
-                  "why": "Xác định các đại lượng và mối liên hệ giữa chúng trong đề bài."
+                  "why": "Biểu thức không có dấu ngoặc nên ta nhân trước khi cộng."
                 },
                 {
                   "claim": "Cộng $24+18=42$.",
-                  "why": "Dùng quy tắc vừa học để tính đại lượng cần tìm."
+                  "why": "Thay tích vừa tính bằng $18$ thì chỉ còn phép cộng."
                 }
               ],
               "ket": "Kết quả bằng $42$.",
@@ -812,7 +811,7 @@ export const lop03: GradeBook = {
           "drills": [
             {
               "prompt": "Tính $12+4\\times 5$.",
-              "answer": "Giỏ còn $32$ quả cam.",
+              "answer": "Kết quả bằng $32$.",
               "checks": [
                 {
                   "expr": "12+4*5",
@@ -836,7 +835,7 @@ export const lop03: GradeBook = {
             },
             {
               "prompt": "Có ba hộp, mỗi hộp tám bút và thêm năm bút rời. Có tất cả bao nhiêu bút?",
-              "answer": "Kết quả bằng $29$.",
+              "answer": "Có tất cả $29$ bút.",
               "checks": [
                 {
                   "expr": "3*8+5",
@@ -844,14 +843,17 @@ export const lop03: GradeBook = {
                 }
               ],
               "why": "Nhân số hộp với số bút mỗi hộp rồi cộng số bút rời.",
-              "stars": 3
+              "stars": 3,
+              "hints": [
+                "Tính số bút trong ba hộp trước, chưa tính bút rời."
+              ]
             }
           ],
           "titleEn": "Evaluating expressions",
-          "figure": "count",
+          "figure": undefined,
           "topicId": undefined,
-          "whyTrue": "Thực hiện phép nhân và chia trước phép cộng và trừ. Nếu có dấu ngoặc thì tính trong ngoặc trước.",
-          "pitfalls": "Cần đọc kỹ yêu cầu và kiểm tra đơn vị trước khi trả lời.",
+          "whyTrue": undefined,
+          "pitfalls": undefined,
           "dataNote": undefined,
           "widget": undefined
         },
@@ -936,7 +938,10 @@ export const lop03: GradeBook = {
                 }
               ],
               "why": "Tính tổng khối lượng ba kho rồi chia đều cho năm điểm nhận.",
-              "stars": 3
+              "stars": 3,
+              "hints": [
+                "Gộp gạo của cả ba kho rồi mới chia thành năm phần bằng nhau."
+              ]
             }
           ],
           "titleEn": "Multiplication and division to 100 000",
@@ -1112,7 +1117,7 @@ export const lop03: GradeBook = {
     },
     {
       "id": "do",
-      "title": "Đơn vị đo và chu vi",
+      "title": "Đo độ dài, chu vi, diện tích và thời gian",
       "lessons": [
         {
           "id": "don-vi-do",
@@ -1259,18 +1264,18 @@ export const lop03: GradeBook = {
         {
           "id": "dien-tich-3",
           "title": "Diện tích hình chữ nhật và hình vuông",
-          "summary": "Diện tích cho biết phần mặt hình chiếm chỗ. Hình chữ nhật có diện tích bằng chiều dài nhân chiều rộng khi cùng đơn vị đo.",
+          "summary": "Mỗi ô vuông cạnh một xentimét có diện tích một xentimét vuông. Đo hai cạnh của hình chữ nhật cùng đơn vị rồi nhân chiều dài với chiều rộng. Với hình vuông, nhân độ dài một cạnh với chính nó.",
           "examples": [
             {
               "prompt": "Hình chữ nhật dài sáu xentimét, rộng bốn xentimét. Tính diện tích.",
               "steps": [
                 {
                   "claim": "Mỗi hàng có sáu ô vuông cạnh một xentimét.",
-                  "why": "Xác định các đại lượng và mối liên hệ giữa chúng trong đề bài."
+                  "why": "Mỗi ô chiếm một xentimét dọc theo cạnh dài sáu xentimét."
                 },
                 {
                   "claim": "Có bốn hàng nên tính $6\\times4=24$.",
-                  "why": "Dùng quy tắc vừa học để tính đại lượng cần tìm."
+                  "why": "Chiều rộng bốn xentimét vừa đủ cho bốn hàng ô vuông giống nhau."
                 }
               ],
               "ket": "Diện tích bằng $24$ xentimét vuông.",
@@ -1285,7 +1290,7 @@ export const lop03: GradeBook = {
           "drills": [
             {
               "prompt": "Hình vuông cạnh năm xentimét có diện tích bao nhiêu xentimét vuông?",
-              "answer": "Kết quả bằng $25$.",
+              "answer": "Diện tích bằng $25$ xentimét vuông.",
               "checks": [
                 {
                   "expr": "5*5",
@@ -1297,7 +1302,7 @@ export const lop03: GradeBook = {
             },
             {
               "prompt": "Hình chữ nhật dài tám xentimét, rộng ba xentimét có diện tích bao nhiêu xentimét vuông?",
-              "answer": "Kết quả bằng $24$.",
+              "answer": "Diện tích bằng $24$ xentimét vuông.",
               "checks": [
                 {
                   "expr": "8*3",
@@ -1309,7 +1314,7 @@ export const lop03: GradeBook = {
             },
             {
               "prompt": "Hai hình vuông cạnh ba xentimét không chồng lên nhau. Tổng diện tích bằng bao nhiêu xentimét vuông?",
-              "answer": "Kết quả bằng $18$.",
+              "answer": "Tổng diện tích bằng $18$ xentimét vuông.",
               "checks": [
                 {
                   "expr": "2*3*3",
@@ -1317,14 +1322,17 @@ export const lop03: GradeBook = {
                 }
               ],
               "why": "Tính diện tích một hình vuông rồi nhân đôi kết quả.",
-              "stars": 3
+              "stars": 3,
+              "hints": [
+                "Đếm số ô vuông trong một hình rồi tính cho cả hai hình."
+              ]
             }
           ],
           "titleEn": "Area of rectangles and squares",
-          "figure": "area-model",
+          "figure": "rect",
           "topicId": undefined,
-          "whyTrue": "Diện tích cho biết phần mặt hình chiếm chỗ. Hình chữ nhật có diện tích bằng chiều dài nhân chiều rộng khi cùng đơn vị đo.",
-          "pitfalls": "Cần đọc kỹ yêu cầu và kiểm tra đơn vị trước khi trả lời.",
+          "whyTrue": undefined,
+          "pitfalls": undefined,
           "dataNote": undefined,
           "widget": undefined
         },
@@ -1337,12 +1345,12 @@ export const lop03: GradeBook = {
               "prompt": "Buổi đọc sách bắt đầu lúc tám giờ mười phút và kết thúc lúc tám giờ bốn mươi phút. Buổi đọc kéo dài bao nhiêu phút?",
               "steps": [
                 {
-                  "claim": "Hai thời điểm cùng nằm trong giờ thứ tám.",
-                  "why": "Xác định các đại lượng và mối liên hệ giữa chúng trong đề bài."
+                  "claim": "Cả hai mốc đều tính từ tám giờ.",
+                  "why": "Cả hai mốc đều sau tám giờ và trước chín giờ."
                 },
                 {
-                  "claim": "Lấy số phút cuối trừ số phút đầu: $40-10=30$.",
-                  "why": "Dùng quy tắc vừa học để tính đại lượng cần tìm."
+                  "claim": "Thời gian đọc sách là $40-10=30$ phút.",
+                  "why": "Bỏ mười phút trước lúc bắt đầu ra khỏi bốn mươi phút kể từ tám giờ."
                 }
               ],
               "ket": "Buổi đọc kéo dài $30$ phút.",
@@ -1357,7 +1365,7 @@ export const lop03: GradeBook = {
           "drills": [
             {
               "prompt": "Hai giờ bằng bao nhiêu phút?",
-              "answer": "Kết quả bằng $120$.",
+              "answer": "Hai giờ bằng $120$ phút.",
               "checks": [
                 {
                   "expr": "2*60",
@@ -1368,20 +1376,20 @@ export const lop03: GradeBook = {
               "stars": 1
             },
             {
-              "prompt": "Từ chín giờ mười lăm đến chín giờ bốn mươi lăm là bao nhiêu phút?",
-              "answer": "Kết quả bằng $30$.",
+              "prompt": "Từ chín giờ bốn mươi lăm đến mười giờ mười lăm là bao nhiêu phút?",
+              "answer": "Khoảng thời gian này dài $30$ phút.",
               "checks": [
                 {
-                  "expr": "45-15",
+                  "expr": "60-45+15",
                   "expect": "30"
                 }
               ],
-              "why": "Hai thời điểm cùng giờ nên lấy số phút sau trừ số phút trước.",
+              "why": "Từ chín giờ bốn mươi lăm đến mười giờ là $15$ phút. Cộng thêm $15$ phút nữa được $30$ phút.",
               "stars": 2
             },
             {
               "prompt": "Một tiết học kéo dài ba mươi lăm phút và nghỉ mười phút. Tổng thời gian bằng bao nhiêu phút?",
-              "answer": "Kết quả bằng $45$.",
+              "answer": "Tổng thời gian bằng $45$ phút.",
               "checks": [
                 {
                   "expr": "35+10",
@@ -1389,19 +1397,22 @@ export const lop03: GradeBook = {
                 }
               ],
               "why": "Cộng thời gian học với thời gian nghỉ để tìm tổng số phút.",
-              "stars": 3
+              "stars": 3,
+              "hints": [
+                "Hai khoảng thời gian nối tiếp nhau và đều tính bằng phút."
+              ]
             }
           ],
           "titleEn": "Reading clocks and elapsed time",
           "figure": "clock",
           "topicId": undefined,
-          "whyTrue": "Một giờ có sáu mươi phút. Có thể đếm số phút từ thời điểm bắt đầu đến thời điểm kết thúc.",
-          "pitfalls": "Cần đọc kỹ yêu cầu và kiểm tra đơn vị trước khi trả lời.",
+          "whyTrue": undefined,
+          "pitfalls": undefined,
           "dataNote": undefined,
           "widget": undefined
         }
       ],
-      "titleEn": "Units of measurement and perimeter"
+      "titleEn": "Length, perimeter, area and time"
     },
     {
       "id": "dai-luong-3",
@@ -1417,14 +1428,14 @@ export const lop03: GradeBook = {
               "steps": [
                 {
                   "claim": "Đổi hai kilôgam thành $2000$ gam.",
-                  "why": "Xác định thông tin cần dùng từ đề bài."
+                  "why": "Mỗi kilôgam có một nghìn gam, nên hai kilôgam có hai nghìn gam."
                 },
                 {
                   "claim": "Cộng $2000+500=2500$ gam.",
-                  "why": "Dùng kết quả bước trước để trả lời câu hỏi."
+                  "why": "Cả hai túi đã được tính bằng gam nên có thể cộng trực tiếp."
                 }
               ],
-              "ket": "Đáp số: 2500 gam.",
+              "ket": "Hai túi nặng tất cả $2500$ gam.",
               "checks": [
                 {
                   "expr": "2000+500",
@@ -1436,7 +1447,7 @@ export const lop03: GradeBook = {
           "drills": [
             {
               "prompt": "Ba kilôgam bằng bao nhiêu gam?",
-              "answer": "Đáp số: 3000 gam.",
+              "answer": "Ba kilôgam bằng $3000$ gam.",
               "checks": [
                 {
                   "expr": "3*1000",
@@ -1448,7 +1459,7 @@ export const lop03: GradeBook = {
             },
             {
               "prompt": "Một túi nặng tám trăm gam, lấy ra hai trăm gam. Còn bao nhiêu gam?",
-              "answer": "Đáp số: 600 gam.",
+              "answer": "Trong túi còn $600$ gam.",
               "checks": [
                 {
                   "expr": "800-200",
@@ -1460,7 +1471,7 @@ export const lop03: GradeBook = {
             },
             {
               "prompt": "Hai túi mỗi túi nặng năm trăm gam. Tổng khối lượng bằng bao nhiêu kilôgam?",
-              "answer": "Đáp số: 1 kilôgam.",
+              "answer": "Hai túi nặng $1$ kilôgam.",
               "checks": [
                 {
                   "expr": "2*500/1000",
@@ -1468,11 +1479,14 @@ export const lop03: GradeBook = {
                 }
               ],
               "why": "Hai túi nặng một nghìn gam, bằng một kilôgam.",
-              "stars": 3
+              "stars": 3,
+              "hints": [
+                "Gộp hai túi rồi đổi từ gam sang kilôgam."
+              ]
             }
           ],
           "titleEn": "Grams and kilograms",
-          "figure": "count",
+          "figure": undefined,
           "topicId": undefined,
           "whyTrue": undefined,
           "pitfalls": undefined,
@@ -1537,7 +1551,10 @@ export const lop03: GradeBook = {
                   "expect": "250"
                 }
               ],
-              "why": "Đổi một lít thành một nghìn mililít rồi chia đều cho bốn."
+              "why": "Đổi một lít thành một nghìn mililít rồi chia đều cho bốn.",
+              "hints": [
+                "Một lít có bao nhiêu mililít? Chia lượng đó làm bốn phần bằng nhau."
+              ]
             }
           ],
           "titleEn": "Litres and millilitres",
@@ -1553,7 +1570,7 @@ export const lop03: GradeBook = {
     },
     {
       "id": "hinh-3",
-      "title": "Trung điểm, hình tròn và bảng số liệu",
+      "title": "Trung điểm, hình tròn, góc và bảng số liệu",
       "lessons": [
         {
           "id": "trung-diem",
@@ -1696,7 +1713,7 @@ export const lop03: GradeBook = {
         {
           "id": "bang-so-lieu",
           "title": "Bảng số liệu",
-          "summary": "Bảng số liệu xếp số theo hàng và cột. Muốn tìm tổng số lượng của các nhóm không trùng nhau và cùng đơn vị thì cộng các số tương ứng. Ô lớn nhất là số lớn nhất trong bảng.",
+          "summary": "Bảng số liệu xếp số theo hàng và cột. Muốn tìm tổng số lượng của các nhóm không trùng nhau và cùng đơn vị thì cộng các số tương ứng. Khi so sánh, chỉ xét các ô cùng loại và cùng đơn vị.",
           "examples": [
             {
               "prompt": "Ba lớp có $20$, $25$ và $30$ bạn. Cả ba lớp có bao nhiêu bạn, và lớp nào đông nhất?",
@@ -1776,14 +1793,14 @@ export const lop03: GradeBook = {
               "steps": [
                 {
                   "claim": "Dùng ê ke kiểm tra từng góc của hình chữ nhật.",
-                  "why": "Xác định thông tin cần dùng từ đề bài."
+                  "why": "Hai cạnh của ê ke phải lần lượt nằm dọc theo hai cạnh của góc cần kiểm tra."
                 },
                 {
-                  "claim": "Cả bốn góc đều trùng với góc vuông của ê ke: $4\\times 1=4$ góc vuông.",
-                  "why": "Dùng kết quả bước trước để trả lời câu hỏi."
+                  "claim": "Đếm được bốn góc vuông.",
+                  "why": "Ở cả bốn đỉnh, hai cạnh của hình đều khớp với hai cạnh góc vuông của ê ke."
                 }
               ],
-              "ket": "Đáp số: 4 góc vuông.",
+              "ket": "Hình chữ nhật có $4$ góc vuông.",
               "checks": [
                 {
                   "expr": "4*1",
@@ -1795,19 +1812,19 @@ export const lop03: GradeBook = {
           "drills": [
             {
               "prompt": "Một hình vuông có bao nhiêu góc vuông?",
-              "answer": "Đáp số: 4 góc vuông.",
+              "answer": "Hình vuông có $4$ góc vuông.",
               "checks": [
                 {
                   "expr": "4*1",
                   "expect": "4"
                 }
               ],
-              "why": "Cả bốn góc của hình vuông đều là góc vuông: bốn lần một bằng bốn.",
+              "why": "Mỗi góc của hình vuông đều khớp với góc vuông của ê ke.",
               "stars": 1
             },
             {
               "prompt": "Hai hình chữ nhật rời nhau có tất cả bao nhiêu góc vuông?",
-              "answer": "Đáp số: 8 góc vuông.",
+              "answer": "Hai hình có $8$ góc vuông.",
               "checks": [
                 {
                   "expr": "2*4",
@@ -1819,7 +1836,7 @@ export const lop03: GradeBook = {
             },
             {
               "prompt": "Một hình có ba góc, trong đó chỉ một góc vuông. Có bao nhiêu góc không vuông?",
-              "answer": "Đáp số: 2 góc.",
+              "answer": "Có $2$ góc không vuông.",
               "checks": [
                 {
                   "expr": "3-1",
@@ -1827,7 +1844,10 @@ export const lop03: GradeBook = {
                 }
               ],
               "why": "Lấy tổng số góc trừ số góc vuông.",
-              "stars": 3
+              "stars": 3,
+              "hints": [
+                "Bớt góc vuông khỏi tổng số góc của hình."
+              ]
             }
           ],
           "titleEn": "Right and non-right angles",
@@ -1839,7 +1859,7 @@ export const lop03: GradeBook = {
           "widget": undefined
         }
       ],
-      "titleEn": "Midpoints, circles and data tables"
+      "titleEn": "Midpoints, circles, angles and data tables"
     },
     {
       "id": "kha-nang",
@@ -1848,7 +1868,7 @@ export const lop03: GradeBook = {
         {
           "id": "chan-chan",
           "title": "Chắc chắn, có thể và không thể",
-          "summary": "Một việc chắc chắn xảy ra nếu lần nào cũng xảy ra. Một việc không thể xảy ra nếu không có cách nào xảy ra. Chẳng hạn, trong túi chỉ có bi đỏ thì không thể rút được bi xanh.",
+          "summary": "Khi rút một viên từ túi chỉ có bi đỏ, ta chắc chắn lấy được bi đỏ và không thể lấy được bi xanh. Nếu có cả hai màu, ta có thể lấy được bi xanh.",
           "examples": [
             {
               "prompt": "Túi chỉ có $5$ viên bi đỏ. Rút một viên. Việc được bi đỏ thuộc loại nào? Việc được bi xanh thuộc loại nào?",
@@ -1995,20 +2015,20 @@ export const lop03: GradeBook = {
       "title": "Ôn tập phép tính",
       "lessons": [
         {
-          "id": "buoc-dao-ham",
+          "id": "on-cong-ba-chu",
           "title": "Cộng các số có ba chữ số",
-          "summary": "Cộng các số để tìm tổng. Có thể cộng theo từng hàng rồi kiểm tra kết quả.",
+          "summary": "Đặt các chữ số cùng hàng thẳng cột. Cộng từ phải sang trái và nhớ sang hàng kế bên khi tổng ở một hàng từ mười trở lên.",
           "examples": [
             {
               "prompt": "Tính $125+234$ bằng cách cộng theo từng hàng.",
               "steps": [
                 {
-                  "claim": "Cộng hàng đơn vị: $5+4=9$.",
-                  "why": "Đọc kỹ đề bài để xác định hai số cần thực hiện phép tính."
+                  "claim": "Cộng hàng đơn vị được $5+4=9$.",
+                  "why": "Cả hai chữ số ở cột ngoài cùng bên phải đều đếm số đơn vị."
                 },
                 {
                   "claim": "Cộng hàng chục được $2+3=5$, hàng trăm được $1+2=3$.",
-                  "why": "Áp dụng phép tính đã học và kiểm tra lại kết quả vừa tìm được."
+                  "why": "Ghép ba trăm, năm chục và chín đơn vị lại được $359$."
                 }
               ],
               "ket": "Kết quả bằng $359$.",
@@ -2022,7 +2042,7 @@ export const lop03: GradeBook = {
           ],
           "drills": [
             {
-              "prompt": "Tính kết quả của phép tính $213+145$.",
+              "prompt": "Tính $213+145$.",
               "answer": "Kết quả bằng $358$.",
               "checks": [
                 {
@@ -2030,10 +2050,10 @@ export const lop03: GradeBook = {
                   "expect": "358"
                 }
               ],
-              "why": "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."
+              "why": "Cộng lần lượt được tám đơn vị, năm chục và ba trăm."
             },
             {
-              "prompt": "Tính kết quả của phép tính $320+150$.",
+              "prompt": "Tính $320+150$.",
               "answer": "Kết quả bằng $470$.",
               "checks": [
                 {
@@ -2041,10 +2061,10 @@ export const lop03: GradeBook = {
                   "expect": "470"
                 }
               ],
-              "why": "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."
+              "why": "Hai số cùng có hàng đơn vị là $0$. Cộng $32$ chục với $15$ chục được $47$ chục."
             },
             {
-              "prompt": "Tính kết quả của phép tính $405+218$.",
+              "prompt": "Tính $405+218$.",
               "answer": "Kết quả bằng $623$.",
               "checks": [
                 {
@@ -2052,7 +2072,10 @@ export const lop03: GradeBook = {
                   "expect": "623"
                 }
               ],
-              "why": "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."
+              "why": "Ở hàng đơn vị, $5+8=13$ nên viết $3$ và nhớ $1$ chục. Hàng chục được $0+1+1=2$.",
+              "hints": [
+                "Ở hàng đơn vị, cộng năm với tám rồi nhớ sang hàng chục."
+              ]
             }
           ],
           "titleEn": "Adding three-digit numbers",
@@ -2066,18 +2089,18 @@ export const lop03: GradeBook = {
         {
           "id": "on-tru-ba-chu",
           "title": "Trừ các số có ba chữ số",
-          "summary": "Trừ số bé khỏi số lớn để tìm hiệu. Có thể kiểm tra bằng phép cộng.",
+          "summary": "Đặt thẳng cột rồi trừ từng hàng từ phải sang trái. Nếu một hàng chưa đủ để trừ, đổi một đơn vị ở hàng kế bên trái lấy mười đơn vị ở hàng đó.",
           "examples": [
             {
-              "prompt": "Tính kết quả của phép tính $456-123$.",
+              "prompt": "Tính $456-123$.",
               "steps": [
                 {
-                  "claim": "Xác định hai số là $456$ và $123$.",
-                  "why": "Đọc kỹ đề bài để xác định hai số cần thực hiện phép tính."
+                  "claim": "Trừ hàng đơn vị được $6-3=3$, hàng chục được $5-2=3$.",
+                  "why": "Trong mỗi cột, chỉ trừ các chữ số cùng hàng."
                 },
                 {
-                  "claim": "Thực hiện phép tính $456-123=333$.",
-                  "why": "Áp dụng phép tính đã học và kiểm tra lại kết quả vừa tìm được."
+                  "claim": "Trừ hàng trăm được $4-1=3$.",
+                  "why": "Ba trăm, ba chục và ba đơn vị hợp thành $333$. Cộng lại $333+123=456$."
                 }
               ],
               "ket": "Kết quả bằng $333$.",
@@ -2091,7 +2114,7 @@ export const lop03: GradeBook = {
           ],
           "drills": [
             {
-              "prompt": "Tính kết quả của phép tính $678-245$.",
+              "prompt": "Tính $678-245$.",
               "answer": "Kết quả bằng $433$.",
               "checks": [
                 {
@@ -2099,10 +2122,10 @@ export const lop03: GradeBook = {
                   "expect": "433"
                 }
               ],
-              "why": "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."
+              "why": "Trừ từ phải sang trái được ba đơn vị, ba chục và bốn trăm."
             },
             {
-              "prompt": "Tính kết quả của phép tính $900-350$.",
+              "prompt": "Tính $900-350$.",
               "answer": "Kết quả bằng $550$.",
               "checks": [
                 {
@@ -2110,10 +2133,10 @@ export const lop03: GradeBook = {
                   "expect": "550"
                 }
               ],
-              "why": "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."
+              "why": "Đổi một trăm lấy mười chục. Trừ năm chục còn năm chục, trừ ba trăm còn năm trăm."
             },
             {
-              "prompt": "Tính kết quả của phép tính $712-208$.",
+              "prompt": "Tính $712-208$.",
               "answer": "Kết quả bằng $504$.",
               "checks": [
                 {
@@ -2121,7 +2144,10 @@ export const lop03: GradeBook = {
                   "expect": "504"
                 }
               ],
-              "why": "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."
+              "why": "Đổi một chục lấy mười đơn vị. Lấy $12-8=4$ ở hàng đơn vị, hàng chục còn $0$.",
+              "hints": [
+                "Hàng đơn vị chưa đủ để trừ. Hãy đổi một chục thành mười đơn vị."
+              ]
             }
           ],
           "titleEn": "Subtracting three-digit numbers",
@@ -2142,21 +2168,21 @@ export const lop03: GradeBook = {
         {
           "id": "so-sanh-hieu",
           "title": "Tìm phần chênh lệch",
-          "summary": "Khi tìm phần còn lại hoặc phần chênh lệch, lấy số ban đầu hoặc số lớn trừ số đã bớt hoặc số bé. Kiểm tra bằng phép cộng.",
+          "summary": "Muốn biết một nhóm nhiều hơn nhóm kia bao nhiêu, lấy số lớn trừ số bé.",
           "examples": [
             {
-              "prompt": "Tính kết quả của phép tính $80-35$.",
+              "prompt": "Lan có $80$ tem, Mai có $35$ tem. Lan nhiều hơn Mai bao nhiêu tem?",
               "steps": [
                 {
                   "claim": "Đổi một chục của $80$ thành mười đơn vị, còn bảy chục.",
-                  "why": "Cần đổi một chục vì không thể lấy năm đơn vị từ không đơn vị."
+                  "why": "Để trừ năm đơn vị, ta đổi một chục thành mười đơn vị."
                 },
                 {
                   "claim": "Trừ hàng đơn vị được $10-5=5$, hàng chục được $7-3=4$.",
-                  "why": "Ghép bốn chục và năm đơn vị được $45$. Kiểm tra bằng phép cộng $45+35=80$."
+                  "why": "Phần nhiều hơn cộng lại với số tem của Mai phải bằng số tem của Lan. Ta có $45+35=80$."
                 }
               ],
-              "ket": "Kết quả bằng $45$.",
+              "ket": "Lan nhiều hơn Mai $45$ tem.",
               "checks": [
                 {
                   "expr": "80-35",
@@ -2167,37 +2193,40 @@ export const lop03: GradeBook = {
           ],
           "drills": [
             {
-              "prompt": "Tính kết quả của phép tính $92-41$.",
-              "answer": "Kết quả bằng $51$.",
+              "prompt": "Hộp có $92$ viên bi đỏ và $41$ viên bi xanh. Số bi đỏ nhiều hơn số bi xanh bao nhiêu viên?",
+              "answer": "Bi đỏ nhiều hơn $51$ viên.",
               "checks": [
                 {
                   "expr": "92-41",
                   "expect": "51"
                 }
               ],
-              "why": "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."
+              "why": "Ghép mỗi viên bi xanh với một viên bi đỏ, còn lại $92-41=51$ viên bi đỏ."
             },
             {
-              "prompt": "Tính kết quả của phép tính $125-100$.",
-              "answer": "Kết quả bằng $25$.",
+              "prompt": "Có $125$ ghế cho $100$ khán giả, mỗi người ngồi một ghế. Thừa bao nhiêu ghế?",
+              "answer": "Thừa $25$ ghế.",
               "checks": [
                 {
                   "expr": "125-100",
                   "expect": "25"
                 }
               ],
-              "why": "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."
+              "why": "Một trăm ghế đã có người ngồi, còn $125-100=25$ ghế trống."
             },
             {
-              "prompt": "Tính kết quả của phép tính $300-120$.",
-              "answer": "Kết quả bằng $180$.",
+              "prompt": "Đội A được $300$ điểm, đội B được $120$ điểm. Đội B cần thêm bao nhiêu điểm để bằng đội A?",
+              "answer": "Đội B cần thêm $180$ điểm.",
               "checks": [
                 {
                   "expr": "300-120",
                   "expect": "180"
                 }
               ],
-              "why": "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."
+              "why": "Muốn biết đội thua cần thêm bao nhiêu điểm để hòa, tính $300-120=180$.",
+              "hints": [
+                "Đặt hai số điểm cạnh nhau rồi tìm phần còn thiếu của đội B."
+              ]
             }
           ],
           "titleEn": "Finding differences",
@@ -2211,21 +2240,21 @@ export const lop03: GradeBook = {
         {
           "id": "tim-phan-con-lai",
           "title": "Tìm số lượng còn lại",
-          "summary": "Trừ số bé khỏi số lớn để tìm hiệu. Có thể kiểm tra bằng phép cộng.",
+          "summary": "Muốn tìm số còn lại, lấy số ban đầu trừ đi số đã dùng hoặc đã bán.",
           "examples": [
             {
               "prompt": "Một giỏ có $48$ quả cam, đã bán $16$ quả. Hỏi còn bao nhiêu quả cam?",
               "steps": [
                 {
-                  "claim": "Xác định hai số là $48$ và $16$.",
-                  "why": "Đọc kỹ đề bài để xác định hai số cần thực hiện phép tính."
+                  "claim": "Ta cần bớt đi $16$ quả đã bán.",
+                  "why": "Giỏ có $48$ quả lúc đầu. Mỗi quả bán đi làm số cam trong giỏ giảm một quả."
                 },
                 {
-                  "claim": "Thực hiện phép tính $48-16=32$.",
-                  "why": "Áp dụng phép tính đã học và kiểm tra lại kết quả vừa tìm được."
+                  "claim": "Số cam còn lại là $48-16=32$ quả.",
+                  "why": "Gộp $32$ quả còn lại với $16$ quả đã bán thì vừa đủ $48$ quả ban đầu."
                 }
               ],
-              "ket": "Kết quả bằng $32$.",
+              "ket": "Giỏ còn $32$ quả cam.",
               "checks": [
                 {
                   "expr": "48-16",
@@ -2236,37 +2265,40 @@ export const lop03: GradeBook = {
           ],
           "drills": [
             {
-              "prompt": "Tính kết quả của phép tính $75-23$.",
-              "answer": "Kết quả bằng $52$.",
+              "prompt": "Lớp có $75$ chiếc bút và đã phát $23$ chiếc. Còn mấy chiếc bút?",
+              "answer": "Còn $52$ chiếc bút.",
               "checks": [
                 {
                   "expr": "75-23",
                   "expect": "52"
                 }
               ],
-              "why": "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."
+              "why": "Số bút đã phát và số bút còn lại gộp thành $75$ chiếc nên còn $75-23=52$ chiếc."
             },
             {
-              "prompt": "Tính kết quả của phép tính $86-39$.",
-              "answer": "Kết quả bằng $47$.",
+              "prompt": "Quầy có $86$ vé và đã bán $39$ vé. Còn lại bao nhiêu vé?",
+              "answer": "Còn $47$ vé.",
               "checks": [
                 {
                   "expr": "86-39",
                   "expect": "47"
                 }
               ],
-              "why": "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."
+              "why": "Lấy số vé ban đầu trừ số đã bán, được $86-39=47$ vé."
             },
             {
-              "prompt": "Tính kết quả của phép tính $100-45$.",
-              "answer": "Kết quả bằng $55$.",
+              "prompt": "Lan đọc được $45$ trang của cuốn sách dày $100$ trang. Lan còn bao nhiêu trang chưa đọc?",
+              "answer": "Lan còn $55$ trang chưa đọc.",
               "checks": [
                 {
                   "expr": "100-45",
                   "expect": "55"
                 }
               ],
-              "why": "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."
+              "why": "Số trang chưa đọc là $100-45=55$ trang. Cộng lại $55+45=100$.",
+              "hints": [
+                "Số trang đã đọc và số trang chưa đọc cộng lại bằng số trang của sách."
+              ]
             }
           ],
           "titleEn": "Finding the remaining quantity",
@@ -2287,11 +2319,11 @@ export const lop03: GradeBook = {
               "steps": [
                 {
                   "claim": "Tổng tiền mua là $6000+4000=10000$ đồng.",
-                  "why": "Xác định các đại lượng và mối liên hệ giữa chúng trong đề bài."
+                  "why": "Cần trả tiền cho cả quyển vở và chiếc bút nên cộng hai giá tiền."
                 },
                 {
                   "claim": "Tiền thừa bằng $20000-10000=10000$ đồng.",
-                  "why": "Dùng quy tắc vừa học để tính đại lượng cần tìm."
+                  "why": "Tiền mua hàng cộng với tiền trả lại phải bằng số tiền đã đưa."
                 }
               ],
               "ket": "Nhận lại $10000$ đồng.",
@@ -2306,7 +2338,7 @@ export const lop03: GradeBook = {
           "drills": [
             {
               "prompt": "Hai bút giá ba nghìn đồng mỗi chiếc. Phải trả bao nhiêu đồng?",
-              "answer": "Kết quả bằng $6000$.",
+              "answer": "Hai chiếc bút giá $6000$ đồng.",
               "checks": [
                 {
                   "expr": "2*3000",
@@ -2318,7 +2350,7 @@ export const lop03: GradeBook = {
             },
             {
               "prompt": "Mua vở giá bảy nghìn đồng và đưa mười nghìn đồng. Nhận lại bao nhiêu đồng?",
-              "answer": "Kết quả bằng $3000$.",
+              "answer": "Nhận lại $3000$ đồng.",
               "checks": [
                 {
                   "expr": "10000-7000",
@@ -2330,7 +2362,7 @@ export const lop03: GradeBook = {
             },
             {
               "prompt": "Mua ba vở giá năm nghìn đồng mỗi quyển và một bút giá hai nghìn đồng. Phải trả bao nhiêu đồng?",
-              "answer": "Kết quả bằng $17000$.",
+              "answer": "Phải trả $17000$ đồng.",
               "checks": [
                 {
                   "expr": "3*5000+2000",
@@ -2338,14 +2370,17 @@ export const lop03: GradeBook = {
                 }
               ],
               "why": "Tính tiền ba quyển vở trước rồi cộng giá chiếc bút.",
-              "stars": 3
+              "stars": 3,
+              "hints": [
+                "Tính giá ba quyển vở trước khi cộng tiền mua bút."
+              ]
             }
           ],
           "titleEn": "Vietnamese money",
-          "figure": "count",
+          "figure": undefined,
           "topicId": undefined,
-          "whyTrue": "Khi mua hàng, cộng giá các món để tìm số tiền phải trả. Lấy số tiền đưa trừ số tiền phải trả để tìm tiền thừa.",
-          "pitfalls": "Cần đọc kỹ yêu cầu và kiểm tra đơn vị trước khi trả lời.",
+          "whyTrue": undefined,
+          "pitfalls": undefined,
           "dataNote": undefined,
           "widget": undefined
         },
@@ -2359,14 +2394,14 @@ export const lop03: GradeBook = {
               "steps": [
                 {
                   "claim": "Sau khi nhận thêm có $120+30=150$ quyển.",
-                  "why": "Xác định thông tin cần dùng từ đề bài."
+                  "why": "Nhận sách làm số sách trong thư viện tăng lên."
                 },
                 {
                   "claim": "Sau khi cho mượn còn $150-40=110$ quyển.",
-                  "why": "Dùng kết quả bước trước để trả lời câu hỏi."
+                  "why": "Bốn mươi quyển được mượn từ số sách đã có sau khi nhận thêm."
                 }
               ],
-              "ket": "Đáp số: 110 quyển sách.",
+              "ket": "Thư viện còn $110$ quyển sách.",
               "checks": [
                 {
                   "expr": "120+30-40",
@@ -2378,7 +2413,7 @@ export const lop03: GradeBook = {
           "drills": [
             {
               "prompt": "Ba hộp có tám bút mỗi hộp, thêm hai bút rời. Có bao nhiêu bút?",
-              "answer": "Đáp số: 26 bút.",
+              "answer": "Có $26$ bút.",
               "checks": [
                 {
                   "expr": "3*8+2",
@@ -2390,7 +2425,7 @@ export const lop03: GradeBook = {
             },
             {
               "prompt": "Có bốn mươi quả cam, bán mười sáu quả rồi chia đều số còn lại vào bốn túi. Mỗi túi có bao nhiêu quả?",
-              "answer": "Đáp số: 6 quả.",
+              "answer": "Mỗi túi có $6$ quả.",
               "checks": [
                 {
                   "expr": "(40-16)/4",
@@ -2402,7 +2437,7 @@ export const lop03: GradeBook = {
             },
             {
               "prompt": "Hai lớp mỗi lớp có ba mươi hai bạn. Có sáu bạn nghỉ. Bao nhiêu bạn đi học?",
-              "answer": "Đáp số: 58 bạn.",
+              "answer": "Có $58$ bạn đi học.",
               "checks": [
                 {
                   "expr": "2*32-6",
@@ -2410,7 +2445,10 @@ export const lop03: GradeBook = {
                 }
               ],
               "why": "Tìm tổng số bạn hai lớp rồi trừ số bạn nghỉ.",
-              "stars": 3
+              "stars": 3,
+              "hints": [
+                "Tính số bạn của cả hai lớp nếu không có ai nghỉ."
+              ]
             }
           ],
           "titleEn": "Two-step word problems",
@@ -2429,20 +2467,20 @@ export const lop03: GradeBook = {
       "title": "Đọc và tính với số liệu",
       "lessons": [
         {
-          "id": "trung-vi-phat-so",
+          "id": "tong-hai-o-3",
           "title": "Tính tổng hai ô số liệu",
-          "summary": "Cộng các số để tìm tổng. Có thể cộng theo từng hàng rồi kiểm tra kết quả.",
+          "summary": "Đọc tên hàng và cột để chọn hai ô cần cộng. Kiểm tra hai nhóm có cùng đơn vị và không đếm trùng vật nào.",
           "examples": [
             {
-              "prompt": "Bảng số liệu ghi tổ Một có $12$ cây, tổ Hai có $16$ cây. Hai tổ trồng tất cả bao nhiêu cây?",
+              "prompt": "Bảng ghi tên tổ ở hàng trên và số cây đã trồng ở hàng dưới $\\begin{array}{c|c}1&2\\\\\\hline 12&16\\end{array}$. Hai tổ trồng được tất cả bao nhiêu cây?",
               "steps": [
                 {
-                  "claim": "Xác định hai số là $12$ và $16$.",
-                  "why": "Đọc kỹ đề bài để xác định hai số cần thực hiện phép tính."
+                  "claim": "Đọc dưới tên tổ Một được $12$ cây và dưới tên tổ Hai được $16$ cây.",
+                  "why": "Hàng đầu ghi tên tổ, hàng dưới ghi số cây mỗi tổ trồng được."
                 },
                 {
-                  "claim": "Thực hiện phép tính $12+16=28$.",
-                  "why": "Áp dụng phép tính đã học và kiểm tra lại kết quả vừa tìm được."
+                  "claim": "Cộng số cây hai tổ trồng được $12+16=28$.",
+                  "why": "Mỗi cây chỉ được tính cho một tổ, nên cộng hai số đếm đủ cây của hai tổ."
                 }
               ],
               "ket": "Hai tổ trồng tất cả $28$ cây.",
@@ -2456,37 +2494,40 @@ export const lop03: GradeBook = {
           ],
           "drills": [
             {
-              "prompt": "Tính kết quả của phép tính $21+14$.",
-              "answer": "Kết quả bằng $35$.",
+              "prompt": "Sổ mượn sách ghi thứ hai $21$ quyển, thứ ba $14$ quyển. Cả hai ngày cho mượn bao nhiêu quyển?",
+              "answer": "Cả hai ngày cho mượn $35$ quyển.",
               "checks": [
                 {
                   "expr": "21+14",
                   "expect": "35"
                 }
               ],
-              "why": "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."
+              "why": "Chọn hai ô của thứ hai và thứ ba rồi cộng $21+14=35$ quyển."
             },
             {
-              "prompt": "Tính kết quả của phép tính $35+25$.",
-              "answer": "Kết quả bằng $60$.",
+              "prompt": "Bảng thu gom ghi tổ Một $35$ chai, tổ Hai $18$ chai, tổ Ba $25$ chai. Tổ Một và tổ Ba góp tất cả bao nhiêu chai?",
+              "answer": "Hai tổ góp $60$ chai.",
               "checks": [
                 {
                   "expr": "35+25",
                   "expect": "60"
                 }
               ],
-              "why": "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."
+              "why": "Chỉ số chai của tổ Một và tổ Ba được hỏi nên cộng $35+25=60$ chai."
             },
             {
-              "prompt": "Tính kết quả của phép tính $42+18$.",
-              "answer": "Kết quả bằng $60$.",
+              "prompt": "Bảng ghi bút xanh $42$ chiếc, bút đỏ $18$ chiếc, tổng $60$ chiếc. Cộng riêng hai ô ghi số bút theo màu được mấy chiếc?",
+              "answer": "Hai màu có tất cả $60$ chiếc bút.",
               "checks": [
                 {
                   "expr": "42+18",
                   "expect": "60"
                 }
               ],
-              "why": "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."
+              "why": "Hai ô đầu cho $42+18=60$ chiếc. Cột tổng đã gộp cả hai ô nên chỉ dùng để kiểm tra.",
+              "hints": [
+                "Trong bảng đã có cột tổng. Hãy chọn hai ô chỉ ghi từng màu."
+              ]
             }
           ],
           "titleEn": "Adding two data values",
@@ -2500,21 +2541,21 @@ export const lop03: GradeBook = {
         {
           "id": "chenh-lech-so-lieu",
           "title": "Tìm chênh lệch số liệu",
-          "summary": "Trừ số bé khỏi số lớn để tìm hiệu. Có thể kiểm tra bằng phép cộng.",
+          "summary": "Đọc tên hàng và cột để chọn đúng hai ô cần so sánh. Lấy số lớn trừ số bé để tìm phần chênh lệch.",
           "examples": [
             {
-              "prompt": "Tính kết quả của phép tính $36-24$.",
+              "prompt": "Bảng ghi tên lớp ở hàng trên và số sách đã đọc ở hàng dưới $\\begin{array}{c|c}A&B\\\\\\hline 36&24\\end{array}$. Lớp A đọc nhiều hơn lớp B bao nhiêu quyển?",
               "steps": [
                 {
-                  "claim": "Xác định hai số là $36$ và $24$.",
-                  "why": "Đọc kỹ đề bài để xác định hai số cần thực hiện phép tính."
+                  "claim": "Đọc hàng số sách, lớp A có $36$ quyển, lớp B có $24$ quyển.",
+                  "why": "Hai số cùng đếm quyển sách nên có thể so sánh trực tiếp."
                 },
                 {
-                  "claim": "Thực hiện phép tính $36-24=12$.",
-                  "why": "Áp dụng phép tính đã học và kiểm tra lại kết quả vừa tìm được."
+                  "claim": "Lấy số sách lớp A trừ số sách lớp B được $36-24=12$.",
+                  "why": "Bỏ phần bằng nhau ở cả hai lớp, số sách còn lại là phần lớp A đọc nhiều hơn."
                 }
               ],
-              "ket": "Kết quả bằng $12$.",
+              "ket": "Lớp A đọc nhiều hơn lớp B $12$ quyển sách.",
               "checks": [
                 {
                   "expr": "36-24",
@@ -2525,37 +2566,40 @@ export const lop03: GradeBook = {
           ],
           "drills": [
             {
-              "prompt": "Tính kết quả của phép tính $45-30$.",
-              "answer": "Kết quả bằng $15$.",
+              "prompt": "Bảng trồng cây ghi tuần trước $30$ cây, tuần sau $45$ cây. Tuần sau trồng nhiều hơn mấy cây?",
+              "answer": "Tuần sau trồng nhiều hơn $15$ cây.",
               "checks": [
                 {
                   "expr": "45-30",
                   "expect": "15"
                 }
               ],
-              "why": "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."
+              "why": "Số cây trồng thêm ở tuần sau so với tuần trước là $45-30=15$ cây."
             },
             {
-              "prompt": "Tính kết quả của phép tính $58-32$.",
-              "answer": "Kết quả bằng $26$.",
+              "prompt": "Bảng bán vé ghi buổi sáng $58$ vé, buổi chiều $32$ vé. Buổi chiều bán ít hơn mấy vé?",
+              "answer": "Buổi chiều bán ít hơn $26$ vé.",
               "checks": [
                 {
                   "expr": "58-32",
                   "expect": "26"
                 }
               ],
-              "why": "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."
+              "why": "Chỉ so sánh hai ô sáng và chiều, ta có $58-32=26$ vé."
             },
             {
-              "prompt": "Tính kết quả của phép tính $70-42$.",
-              "answer": "Kết quả bằng $28$.",
+              "prompt": "Sổ ghi số bánh bán được thứ hai $70$ chiếc, thứ ba $55$ chiếc và thứ tư $42$ chiếc. Thứ hai bán nhiều hơn thứ tư bao nhiêu chiếc?",
+              "answer": "Thứ hai bán nhiều hơn $28$ chiếc bánh.",
               "checks": [
                 {
                   "expr": "70-42",
                   "expect": "28"
                 }
               ],
-              "why": "Thực hiện phép tính theo yêu cầu rồi kiểm tra lại kết quả."
+              "why": "Chọn hai ngày thứ hai và thứ tư. Lấy số lớn trừ số bé được $70-42=28$ chiếc.",
+              "hints": [
+                "Đề chỉ hỏi thứ hai và thứ tư. Bỏ qua ô ghi thứ ba."
+              ]
             }
           ],
           "titleEn": "Comparing data values",

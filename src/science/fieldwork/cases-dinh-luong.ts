@@ -1,0 +1,118 @@
+import type { CaseStudy } from "./types.ts";
+
+export const cases = {
+  "lai-ghep": {
+    principle: ["Dùng chuỗi giá trị dương đã xử lý phân phối, không có tiền nộp hoặc rút. Tỉ suất đơn kỳ $r_t=V_t/V_{t-1}-1$ so với giá trị đầu kỳ, nên mỗi lần thay đổi có một mẫu số mới.","Use a positive value series accounting for distributions, without external deposits or withdrawals. The simple return $r_t=V_t/V_{t-1}-1$ uses the period’s starting value, so the base changes each time."],
+    rule: ["Nhân các hệ số tăng trưởng để các giá trị trung gian triệt tiêu. $R=\\prod(1+r_t)-1=V_T/V_0-1$. Với T kỳ bằng nhau, tốc độ kép tương đương mỗi kỳ là $(1+R)^{1/T}-1$.","Multiplying growth factors cancels intermediate values. $R=\\prod(1+r_t)-1=V_T/V_0-1$. For T equal periods, the equivalent compound rate per period is $(1+R)^{1/T}-1$."],
+    example: ["Từ 100 lên 120 rồi về 96, hai tỉ suất là +20% và −20%. Trung bình cộng bằng 0% nhưng mức cuối thấp hơn đầu 4%. Để về 100 từ 96 cần tăng khoảng 4,17%.","From 100 to 120 to 96, returns are +20% and −20%. Their arithmetic mean is 0%, yet the end value is down 4%. Returning from 96 to 100 requires about 4.17%."],
+    trap: ["Nếu có tiền nộp thêm, tỉ số cuối/đầu có thể tăng dù tài sản không sinh lời. Phân tách dòng tiền trước.","A deposit can lift the ending ratio without an investment gain. Separate external flows first."],
+    practice: {
+      prompt: ["Một chỉ số tăng 25% rồi giảm 12%. Mức thay đổi lũy kế tính bằng phần trăm là bao nhiêu?","An index rises 25% then falls 12%. Find the cumulative percentage change."],
+      unit: ["%","%"],
+      value: 10,
+      hint: ["Thử xuất phát từ 100.","Try a starting value of 100."],
+      steps: [["Sau kỳ một đạt 125. Giảm 12% của 125 là giảm 15.","After period one the value is 125. A 12% fall from 125 is 15."],["Cuối kỳ còn 110, tức tăng 10% so với gốc.","The end value is 110, a 10% increase from the start."]],
+    },
+    sources: ["returns","tvm"],
+    code: {
+      filename: "lai-ghep.py",
+      body: "from fractions import Fraction as F\nfrom math import prod\nvalues = [100,120,96]\ngross = [F(b,a) for a,b in zip(values, values[1:])]\nassert prod(gross) == F(values[-1], values[0])\nprint(100*(prod(gross)-1))\n",
+      expected: "-4",
+    },
+  },
+  "sut-giam": {
+    principle: ["Hai chuỗi cùng giá trị đầu cuối có thể trải qua những mức giảm khác nhau. Ghi đỉnh cao nhất đã quan sát tới từng ngày, kể cả giá trị ban đầu. Ở đây báo độ sâu bằng số không âm.","Two series with the same start and finish can experience very different losses. Track the highest value seen by each date, including the initial value. Here depth is reported as a nonnegative number."],
+    rule: ["Với các giá trị dương và không có dòng tiền ngoài, $P_t=\\max_{0\\le j\\le t}V_j$, $D_t=1-V_t/P_t$. Mức sụt lớn nhất là $\\max_t D_t$. Chỉ cần giữ đỉnh và kỷ lục sụt giảm, thời gian O(n), bộ nhớ phụ O(1).","For positive values with no external flows, $P_t=\\max_{0\\le j\\le t}V_j$ and $D_t=1-V_t/P_t$. Maximum depth is $\\max_t D_t$. Keep just the running peak and worst drop, taking O(n) time and O(1) extra space."],
+    example: ["Dãy 100, 80, 120, 102, 125 có hai lần giảm 20% và 15%. Mức lớn nhất 20% xuất hiện trước đỉnh 120. Không thể ghép 125 với đáy 80 vì 125 đến sau.","In 100, 80, 120, 102, 125 the drops are 20% and 15%. The worst, 20%, precedes the 120 peak. Pairing 125 with the low of 80 would reverse time."],
+    trap: ["Giá trị theo tháng có thể bỏ sót đáy trong ngày. Kết quả mô tả đúng tần suất quan sát và giai đoạn đã chọn.","Monthly observations can miss intraday lows. The result describes the chosen frequency and period."],
+    practice: {
+      prompt: ["Dãy 80, 100, 95, 75, 105, 84 có mức sụt giảm lớn nhất bao nhiêu phần trăm?","For 80, 100, 95, 75, 105, 84, find maximum drawdown as a positive percentage."],
+      unit: ["%","%"],
+      value: 25,
+      hint: ["Ghi đỉnh đã biết ngay dưới từng điểm.","Write the running peak under each point."],
+      steps: [["Các đỉnh là 80, 100, 100, 100, 105, 105.","Running peaks are 80, 100, 100, 100, 105, 105."],["Các lần giảm dương là 5%, 25%, 20%. Lớn nhất từ 100 xuống 75.","The positive drops are 5%, 25%, 20%. The largest goes from 100 to 75."]],
+    },
+    sources: ["drawdown","returns"],
+    code: {
+      filename: "sut-giam.py",
+      body: "from fractions import Fraction as F\nvalues = [100,80,120,102,125]\nassert values and min(values) > 0\npeak, worst = values[0], 0\nfor v in values:\n    peak = max(peak, v)\n    worst = max(worst, 1-F(v, peak))\nprint(worst*100)\n",
+      expected: "20",
+    },
+  },
+  "kich-ban": {
+    principle: ["Một quầy chọn số phần chuẩn bị trước khi biết nhu cầu. Mỗi phần dư tạo chi phí bỏ đi, mỗi phần thiếu có chi phí cơ hội. Liệt kê các trạng thái rời nhau bao phủ mọi tình huống trong mô hình.","A stall picks its stock before observing demand. Leftovers incur waste cost and shortages have an opportunity cost. Enumerate mutually exclusive, exhaustive model states."],
+    rule: ["Cho lượng q và nhu cầu d không âm. Với chi phí dư h, thiếu p, tổn thất là $L=h\\max(q-d,0)+p\\max(d-q,0)$. Lấy tổng L nhân xác suất từng kịch bản, với xác suất không âm cộng thành 1.","For nonnegative quantity q and demand d, surplus cost h and shortage cost p, loss is $L=h\\max(q-d,0)+p\\max(d-q,0)$. Weight each L by its scenario probability, with nonnegative probabilities summing to 1."],
+    example: ["Nhu cầu 8 hoặc 12 với xác suất 0,75 và 0,25. Dư tốn 2, thiếu tốn 4 nghìn/phần. Chuẩn bị 8 có tổn thất kỳ vọng 0,25 × 16 = 4 nghìn. Chuẩn bị 12 có kỳ vọng 0,75 × 8 = 6 nghìn.","Demand is 8 or 12 with probabilities 0.75 and 0.25. Extra portions cost 2, missing portions 4 thousand each. Stocking 8 has expected loss 0.25 × 16 = 4 thousand. Stocking 12 gives 0.75 × 8 = 6 thousand."],
+    trap: ["Kỳ vọng thấp vẫn có thể đi cùng thiệt hại lớn ở tình huống hiếm. Báo cả tổn thất xấu nhất và thử đổi xác suất.","Low expected cost can coexist with large rare losses. Report the worst case and vary the assumed probabilities."],
+    practice: {
+      prompt: ["Vẫn hai kịch bản trên, nếu chuẩn bị 10 phần thì tổn thất kỳ vọng bao nhiêu nghìn?","Under the same scenarios, what is the expected loss in thousands for 10 portions?"],
+      unit: ["nghìn đồng","thousand VND"],
+      value: 5,
+      hint: ["Khi cần 8 thì dư 2. Khi cần 12 thì thiếu 2.","Demand 8 means 2 extra. Demand 12 means 2 missing."],
+      steps: [["Hai tổn thất là 2 × 2 = 4 và 2 × 4 = 8.","The two losses are 2 × 2 = 4 and 2 × 4 = 8."],["Kỳ vọng 0,75 × 4 + 0,25 × 8 = 5.","Expectation is 0.75 × 4 + 0.25 × 8 = 5."]],
+    },
+    sources: ["expected"],
+    code: {
+      filename: "kich-ban.py",
+      body: "from fractions import Fraction as F\nstates = [(8, F(3,4)), (12, F(1,4))]\nassert all(w>=0 for _,w in states) and sum(w for _,w in states)==1\nfor q in [8,12]:\n    cost = sum(w*(2*max(q-d,0) + 4*max(d-q,0)) for d,w in states)\n    print(q, cost)\n",
+      expected: "8 4\n12 6",
+    },
+  },
+  "hiep-phuong-sai": {
+    principle: ["Xét hai tỉ suất cùng kỳ có phương sai hữu hạn, độ lệch chuẩn dương a, b và tương quan ρ. Dùng trọng số đầu kỳ w và 1 − w trong khoảng 0 đến 1. Tỉ suất chung là tổ hợp tuyến tính của hai tỉ suất.","Take two same-period returns with finite variances, positive standard deviations a, b and correlation ρ. Use start-of-period weights w and 1 − w in [0, 1]. Their combined return is a linear combination."],
+    rule: ["Khai triển bình phương của độ lệch cho $s^2=w^2a^2+(1-w)^2b^2+2w(1-w)\\rho ab$. Hạng cuối xuất hiện vì hiệp phương sai bằng $\\rho ab$. Lấy căn không âm để về đơn vị ban đầu.","Expanding the squared deviation gives $s^2=w^2a^2+(1-w)^2b^2+2w(1-w)\\rho ab$. The last term uses covariance $\\rho ab$. Take the nonnegative square root to return to the original units."],
+    example: ["Chia đều, a = 6 và b = 8 điểm phần trăm, ρ = 0. Phương sai là 9 + 16 = 25, độ lệch chuẩn 5 điểm. Với ρ = 1, số hạng chéo là 24, độ lệch chuẩn tăng lên 7 điểm.","With equal weights, a = 6 and b = 8 percentage points and ρ = 0, variance is 9 + 16 = 25 and standard deviation is 5 points. With ρ = 1 the cross term is 24, bringing standard deviation to 7 points."],
+    trap: ["Tương quan bằng 0 không đảm bảo độc lập. Không trộn số liệu ngày với số liệu tháng hay điểm phần trăm với số thập phân.","Zero correlation does not guarantee independence. Keep daily and monthly inputs separate, and distinguish percentage points from decimal fractions."],
+    practice: {
+      prompt: ["Chia đều, a = 6, b = 8 điểm phần trăm, ρ = −1 trong mô hình. Độ lệch chuẩn chung bằng bao nhiêu điểm phần trăm?","Equal weights, a = 6, b = 8 percentage points and ρ = −1 in the model. Find the combined standard deviation in percentage points."],
+      unit: ["điểm phần trăm","percentage points"],
+      value: 1,
+      hint: ["Giữ dấu âm ở số hạng chéo.","Preserve the negative sign of the cross term."],
+      steps: [["Phương sai 9 + 16 − 24 = 1.","Variance is 9 + 16 − 24 = 1."],["Lấy căn dương được 1 điểm, đúng bằng |3 − 4|.","The positive root is 1 point, matching |3 − 4|."]],
+    },
+    sources: ["portfolio","spread"],
+    code: {
+      filename: "hiep-phuong-sai.py",
+      body: "from math import sqrt\nw, a, b = 0.5, 6, 8\nfor rho in (0,1):\n    var = (w*a)**2 + ((1-w)*b)**2 + 2*w*(1-w)*rho*a*b\n    print(sqrt(var))\n",
+      expected: "5.0\n7.0",
+    },
+  },
+  "hon-hop": {
+    principle: ["So hai cách xử lý n đơn trong cùng kỳ. Mỗi cách có chi phí cố định và chi phí biên không đổi trong một dải công suất. Quan tâm điểm hai chi phí bằng nhau và tính khả thi ở hai phía.","Compare two ways to process n orders per period. Each has a fixed charge and a constant marginal cost within a capacity range. Locate where costs coincide and check feasibility on either side."],
+    rule: ["Với $C_A=F_A+v_A n$ và $C_B=F_B+v_B n$, điểm cắt $n^*=(F_B-F_A)/(v_A-v_B)$ chỉ tồn tại duy nhất khi hai hệ số góc khác nhau. Nếu bằng nhau, so định phí. Với n nguyên, thử hai số nguyên kề điểm cắt.","For $C_A=F_A+v_A n$ and $C_B=F_B+v_B n$, a unique crossing $n^*=(F_B-F_A)/(v_A-v_B)$ requires unequal slopes. For equal slopes compare fixed charges. For integer n check adjacent integers."],
+    example: ["A tốn 50 + 5n và B tốn 170 + 2n nghìn đồng. Điểm cắt 40 đơn. Nếu biến phí B tăng lên 3, điểm cắt dời tới 60. Tại 50 đơn, lựa chọn rẻ hơn đổi từ B sang A.","A costs 50 + 5n and B costs 170 + 2n thousand VND. They tie at 40 orders. If B’s variable cost rises to 3, the crossing moves to 60. At 50 orders, the cheaper option flips from B to A."],
+    trap: ["Điểm cắt âm hoặc vượt công suất nằm ngoài miền quyết định. So sánh này giả định hai phương án cho chất lượng tương đương.","Negative or over-capacity crossings lie outside the feasible region. The comparison assumes equivalent service quality."],
+    practice: {
+      prompt: ["A tốn 40 + 7n, B tốn 145 + 3n. Với n nguyên không âm, từ bao nhiêu đơn trở đi B rẻ hơn hẳn?","A costs 40 + 7n and B costs 145 + 3n. For nonnegative integer n, what is the first order count where B is strictly cheaper?"],
+      unit: ["đơn","orders"],
+      value: 27,
+      hint: ["Cần bất đẳng thức nghiêm, không chỉ điểm hòa.","Use a strict inequality, not just equality."],
+      steps: [["145 + 3n < 40 + 7n cho n > 105/4 = 26,25.","145 + 3n < 40 + 7n gives n > 105/4 = 26.25."],["Tại 26, B tốn 223 và A 222. Tại 27, B tốn 226 và A 229. Chọn 27.","At 26 B costs 223 and A 222. At 27 B costs 226 and A 229. Choose 27."]],
+    },
+    sources: ["cost","constraint"],
+    code: {
+      filename: "hon-hop.py",
+      body: "from fractions import Fraction\nfor b in (2,3):\n    cross = Fraction(170-50,5-b)\n    print(cross, 50+5*50, 170+b*50)\n",
+      expected: "40 300 270\n60 300 320",
+    },
+  },
+  "ngoai-mau": {
+    principle: ["Khóa quy tắc dự báo trước đoạn kiểm tra. Tại mỗi mốc chỉ dùng thông tin đã có, ghi dự báo và chi phí rồi mới xem kết quả. So với phương án đơn giản trên cùng kỳ và tính cả phí vận hành.","Freeze the forecasting rule before the holdout. At each origin use only available information, record the forecast and costs, then reveal the outcome. Compare with a simple alternative on identical periods after operating fees."],
+    rule: ["Với chi phí sai số k trên mỗi đơn vị và phí f mỗi kỳ, tổn thất bình quân là $k\\,\\mathrm{MAE}+f$. Mô hình mới có lợi khi phần giảm chi phí sai số lớn hơn phần tăng phí. Điều này giả định chi phí sai số đối xứng, tuyến tính.","With cost k per unit of error and fee f per period, mean loss is $k\\,\\mathrm{MAE}+f$. The new model pays off when the error savings exceed the fee increase. This assumes symmetric, linear error costs."],
+    example: ["Nhu cầu 10, 14, 12. Dự báo cũ 8, 11, 13 có MAE 2. Mới 9, 12, 12 có MAE 1. Với k = 4 nghìn và phí tăng 5 nghìn/kỳ, cách cũ tốn 8, mới 9 nghìn nếu phí cũ bằng 0.","Demand 10, 14, 12. Old forecasts 8, 11, 13 give MAE 2. New forecasts 9, 12, 12 give MAE 1. With k = 4 thousand and an extra 5 thousand fee per period, old costs 8 and new 9 thousand when the old fee is zero."],
+    trap: ["Không loại các kỳ xấu vì biết trước kết quả. Thử nhiều cấu hình trên cùng tập cuối gây thiên lệch chọn mẫu. Kết quả lịch sử không đảm bảo kỳ tới.","Keep bad periods in the record. Trying many configurations on one holdout creates selection bias. Historical outcomes do not guarantee future results."],
+    practice: {
+      prompt: ["MAE giảm từ 4 xuống 2,5 đơn vị. Mỗi đơn vị sai tốn 6 nghìn. Phí tăng 4 nghìn mỗi kỳ. Tiết kiệm ròng bình quân mỗi kỳ là bao nhiêu?","MAE falls from 4 to 2.5 units. Each error unit costs 6 thousand. Fees rise by 4 thousand per period. What is the average net saving per period?"],
+      unit: ["nghìn đồng","thousand VND"],
+      value: 5,
+      hint: ["Tính giá trị của mức giảm MAE trước phí.","Value the decrease in MAE before fees."],
+      steps: [["Chi phí sai số giảm (4 − 2,5) × 6 = 9 nghìn.","Error cost falls by (4 − 2.5) × 6 = 9 thousand."],["Trừ phí tăng 4, còn tiết kiệm 5 nghìn mỗi kỳ.","Subtract the additional 4, leaving 5 thousand per period."]],
+    },
+    sources: ["forecast","backtest","times"],
+    code: {
+      filename: "ngoai-mau.py",
+      body: "from statistics import mean\nactual = [10,14,12]\nfor predictions, fee in [([8,11,13],0), ([9,12,12],5)]:\n    mae = mean(abs(a-b) for a,b in zip(actual,predictions,strict=True))\n    print(mae, 4*mae + fee)\n",
+      expected: "2 8\n1 9",
+    },
+  },
+} satisfies Record<string, CaseStudy>;

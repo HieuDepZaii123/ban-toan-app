@@ -1,0 +1,118 @@
+import type { CaseStudy } from "./types.ts";
+
+export const cases = {
+  "tra-truoc": {
+    principle: ["Ngày trả tiền và kỳ hưởng dịch vụ có thể khác nhau. Khi trả trước cho dịch vụ chưa dùng, ghi Nợ chi phí trả trước và Có tiền. Cuối kỳ, chuyển phần đã dùng từ tài sản sang chi phí.","Cash may leave before the service is consumed. At payment, debit a prepaid asset and credit cash. At period end, transfer the portion consumed from that asset to an expense."],
+    rule: ["Nếu quyền lợi phân bổ đều trong n tháng nguyên, n > 0, sau k tháng đã dùng (0 ≤ k ≤ n), chi phí lũy kế là $Ck/n$. Tài sản còn lại bằng C trừ khoản này.","For an evenly consumed benefit over n whole months, n > 0, cumulative expense after k months (0 ≤ k ≤ n) is $Ck/n$. Subtract it from C for the remaining asset."],
+    example: ["Ngày 1/10 trả 24 triệu đồng cho 12 tháng. Tới hết 31/12 đã dùng 3 tháng, ghi Nợ chi phí 6 triệu, Có chi phí trả trước 6 triệu. Tài sản còn 18 triệu. Lúc điều chỉnh không trả tiền lần nữa.","On 1 October, pay 24 million VND for 12 months. By 31 December, debit expense 6 million and credit prepayments 6 million for three months of use. The asset is 18 million. No cash changes hands on adjustment."],
+    trap: ["Nếu quyền lợi tập trung vào một mùa, cần lịch sử dụng phù hợp. Chia đều có thể làm lệch lợi nhuận từng kỳ.","A seasonal benefit may require a usage schedule. Equal allocation can distort period profit."],
+    practice: {
+      prompt: ["Trả 15 triệu cho 10 tháng kể từ 1/3. Đến hết tháng 6, tài sản trả trước còn bao nhiêu triệu?","Pay 15 million VND for 10 months from 1 March. What prepaid asset remains at the end of June in millions?"],
+      unit: ["triệu đồng","million VND"],
+      value: 9,
+      hint: ["Đếm cả tháng 3 và tháng 6.","Count both March and June."],
+      steps: [["Bốn tháng đã dùng hết 15 × 4/10 = 6 triệu.","Four months consume 15 × 4/10 = 6 million."],["Phần chưa dùng là 15 − 6 = 9 triệu. Kiểm tra 6 + 9 = 15.","The balance is 15 − 6 = 9 million. Check 6 + 9 = 15."]],
+    },
+    sources: ["accrual"],
+    code: {
+      filename: "tra-truoc.py",
+      body: "from fractions import Fraction\n\ndef prepaid(cost, months, used):\n    if not (months > 0 and 0 <= used <= months):\n        raise ValueError(\"months\")\n    spent = Fraction(cost * used, months)\n    return spent, cost - spent\n\nprint(*prepaid(24, 12, 3))\n",
+      expected: "6 18",
+    },
+  },
+  "doi-chieu-no": {
+    principle: ["Một hóa đơn bán chịu làm tăng khoản phải thu. Thu tiền, giảm giá đã ghi có cho khách hoặc xóa khoản phải thu làm số dư giảm. Đối chiếu từng mã hóa đơn trước khi cộng toàn sổ.","A credit invoice increases receivables. Collections, credit notes and write-offs decrease them. Reconcile each invoice ID before adding the ledger."],
+    rule: ["Với số dư gộp, cùng đơn vị và không có biến động khác, cuối kỳ = đầu kỳ + bán chịu − tiền thu nợ − điều chỉnh giảm. Tổng sổ chi tiết phải bằng số kiểm soát trên sổ cái.","For gross balances in the same units with no other changes, closing = opening + credit sales − collections − reductions. The subsidiary ledger should equal the control account."],
+    example: ["Đầu tháng 20 triệu, xuất hóa đơn 35, thu nợ 28, giảm giá 2. Cuối kỳ phải còn 25. Nếu danh sách khách chỉ có 10 và 12 triệu thì thiếu 3 triệu cần truy chứng từ.","Opening 20 million VND, invoices 35, receipts 28 and credits 2 give 25 at close. Customer balances of only 10 and 12 leave 3 million to trace to documents."],
+    trap: ["Tiền bán thu ngay không đi qua sổ phải thu trong mô hình này. Hai sai lệch ngược dấu có thể triệt tiêu dù tổng khớp.","Cash sales bypass receivables in this model. Opposite errors may cancel even when totals agree."],
+    practice: {
+      prompt: ["Đầu kỳ 18, bán chịu 42, hàng trả lại 3, cuối kỳ 27 triệu. Không có khoản khác. Khách đã trả bao nhiêu?","Opening 18, credit sales 42, returns 3 and closing 27 million. With no other events, how much did customers pay?"],
+      unit: ["triệu đồng","million VND"],
+      value: 30,
+      hint: ["Đưa khoản chưa biết sang một vế của phương trình số dư.","Isolate the unknown in the balance equation."],
+      steps: [["Sau khi trừ hàng trả lại, số phải thu trước thu tiền là 18 + 42 − 3 = 57.","The pre-collection amount net of returns is 18 + 42 − 3 = 57."],["Đã thu 57 − 27 = 30. Thế lại 18 + 42 − 30 − 3 = 27.","Collections equal 57 − 27 = 30. Substitute to get 18 + 42 − 30 − 3 = 27."]],
+    },
+    sources: ["accrual","cash"],
+    code: {
+      filename: "doi-chieu-no.py",
+      body: "opening, invoices, receipts, credits = 20, 35, 28, 2\nclosing = opening + invoices - receipts - credits\ncustomers = {\"A\": 10, \"B\": 12}\nprint(closing, closing - sum(customers.values()))\n",
+      expected: "25 3",
+    },
+  },
+  "gia-von": {
+    principle: ["Với các món có thể thay thế lẫn nhau, nhập trước xuất trước (FIFO) tính hàng bán theo các lớp giá cũ nhất. Bình quân cuối kỳ gộp giá trị và số lượng của tất cả hàng sẵn có.","For interchangeable goods, FIFO assigns the oldest costs first. A periodic weighted average pools the value and quantity of all available units."],
+    rule: ["Đơn giá bình quân bằng tổng giá gốc chia tổng số đơn vị dương. Khi không hao hụt, trước điều chỉnh giảm giá, giá vốn + tồn cuối = tồn đầu + nhập. Theo IAS 2 còn phải so giá gốc với giá trị thuần có thể thực hiện được và lấy mức thấp hơn.","Average unit cost is total cost divided by positive available units. With no losses, before write-downs, cost of sales + closing inventory = opening inventory + purchases. IAS 2 also measures inventory at the lower of cost and net realisable value."],
+    example: ["Có 10 món giá 20 và 20 món giá 26 nghìn đồng, bán 18 sau cả hai lô. FIFO cho giá vốn 200 + 208 = 408, tồn 312. Bình quân 720/30 = 24, giá vốn 432, tồn 288. Cả hai cộng lại đúng 720.","Buy 10 at 20 and 20 at 26 thousand VND, then sell 18. FIFO gives cost of sales 200 + 208 = 408 and stock 312. The average is 720/30 = 24, giving cost 432 and stock 288. Both reconcile to 720."],
+    trap: ["Lấy trung bình hai đơn giá chỉ đúng khi số lượng bằng nhau hoặc đơn giá trùng. Bình quân liên hoàn có thể khác bình quân cuối kỳ nếu có xuất xen giữa.","A simple mean of the two prices works only for equal quantities or identical prices. A moving average can differ if sales occur between purchases."],
+    practice: {
+      prompt: ["Nhập 12 món giá 15 và 8 món giá 25 nghìn đồng. Sau đó bán 14 món. Tồn cuối theo bình quân cuối kỳ, chưa giảm giá, là bao nhiêu?","Buy 12 at 15 and 8 at 25 thousand VND, then sell 14. What is the closing stock value at periodic average cost before any write-down?"],
+      unit: ["nghìn đồng","thousand VND"],
+      value: 114,
+      hint: ["Tính tổng giá gốc của 20 món trước.","Find the total cost of all 20 first."],
+      steps: [["Tổng 12 × 15 + 8 × 25 = 380, mỗi món bình quân 19.","Total 12 × 15 + 8 × 25 = 380, an average of 19 each."],["Sáu món còn lại trị giá 114. Giá vốn 266 cộng 114 khớp 380.","Six remain at 114. Cost of sales 266 plus 114 matches 380."]],
+    },
+    sources: ["stock"],
+    code: {
+      filename: "gia-von.py",
+      body: "from fractions import Fraction\nlayers = [(10, 20), (20, 26)]\nsold = 18\nunits = sum(q for q, p in layers)\ncost = sum(q*p for q, p in layers)\nassert 0 <= sold <= units and units > 0\nleft, fifo = sold, 0\nfor q, p in layers:\n    used = min(q, left)\n    left -= used\n    fifo += used * p\naverage = Fraction(cost*sold, units)\nprint(fifo, cost-fifo, average, cost-average)\n",
+      expected: "408 312 432 288",
+    },
+  },
+  "von-luu-dong": {
+    principle: ["So sánh hai bảng cân đối cùng phạm vi. Ký hiệu Δ là cuối trừ đầu. Bán chưa thu tiền làm tăng phải thu, mua hàng chưa bán làm tăng tồn kho, còn mua chịu làm tăng phải trả.","Compare balance sheets with the same scope. Δ means closing less opening. Uncollected sales increase receivables, unsold purchases increase inventory, and credit purchases increase payables."],
+    rule: ["Trong ví dụ chỉ có hoạt động kinh doanh, bỏ qua lãi vay và thuế, khấu hao là khoản phi tiền duy nhất. Tiền thuần = lợi nhuận hoạt động + khấu hao − Δphải thu − Δtồn kho + Δphải trả người bán.","In this operating-only case, ignore interest and tax and assume depreciation is the only non-cash charge. Net cash = operating profit + depreciation − Δreceivables − Δinventory + Δtrade payables."],
+    example: ["Lợi nhuận 32, khấu hao 5, phải thu tăng 9, tồn kho giảm 4, phải trả giảm 2 triệu. Tiền thuần là 32 + 5 − 9 − (−4) − 2 = 30 triệu. Giảm phải trả nghĩa là đã chi tiền trả nợ hàng.","Profit 32, depreciation 5, receivables up 9, inventory down 4 and payables down 2 million give 32 + 5 − 9 − (−4) − 2 = 30 million. Paying down trade credit consumes cash."],
+    trap: ["Chỉ đưa công nợ kinh doanh vào đây. Mua thiết bị bằng tiền là dòng đầu tư. Bài thực tế có thể cần thêm điều chỉnh phi tiền, thuế và phân loại khác.","Use operating balances only. Buying equipment for cash is investing. Actual statements can require other non-cash, tax and classification adjustments."],
+    practice: {
+      prompt: ["Cùng giả định, lợi nhuận 40, khấu hao 6, phải thu giảm 3, tồn kho tăng 12, phải trả tăng 4 triệu. Tính tiền thuần kinh doanh.","Under the same assumptions, profit is 40, depreciation 6, receivables fall 3, inventory rises 12 and payables rise 4 million. Find operating cash."],
+      unit: ["triệu đồng","million VND"],
+      value: 41,
+      hint: ["Ghi cả dấu của từng Δ trước khi trừ.","Write the sign of every Δ before subtracting."],
+      steps: [["Cộng lại khấu hao được 46. Giảm phải thu giải phóng 3.","Adding back depreciation gives 46. Lower receivables release 3."],["Tồn kho hút 12, phải trả tăng giữ lại 4. Kết quả 46 + 3 − 12 + 4 = 41.","Stock ties up 12 and higher payables retain 4. The result is 46 + 3 − 12 + 4 = 41."]],
+    },
+    sources: ["cash"],
+    code: {
+      filename: "von-luu-dong.py",
+      body: "def operating(profit, depreciation, delta_ar, delta_stock, delta_ap):\n    return profit + depreciation - delta_ar - delta_stock + delta_ap\n\nprint(operating(32, 5, 9, -4, -2))\n",
+      expected: "30",
+    },
+  },
+  "chenh-lech": {
+    principle: ["Một xưởng muốn biết chi phí vượt dự toán do mua đắt hay dùng nhiều. Lấy lượng định mức s cho đúng sản lượng thực tế, lượng thực dùng a và đơn giá tương ứng pₛ, pₐ. Giả sử lượng mua bằng lượng dùng.","A workshop needs to separate higher prices from excess usage. Let s be standard input allowed for actual output, a actual input and pₛ, pₐ their prices. Assume purchases equal usage."],
+    rule: ["Thêm rồi bớt $ap_s$ để có $ap_a-sp_s=a(p_a-p_s)+(a-s)p_s$. Vế phải tách tác động giá và lượng. Quy ước số dương là vượt chi phí chuẩn.","Add and subtract $ap_s$ to obtain $ap_a-sp_s=a(p_a-p_s)+(a-s)p_s$. The right side isolates price and usage. Positive denotes spending above standard."],
+    example: ["Định mức 50 kg giá 8 nghìn/kg, thực dùng 55 kg giá 7. Chênh giá −55 nghìn, chênh lượng +40 nghìn. Tổng −15 nghìn, đúng bằng 385 − 400.","Standard 50 kg at 8 thousand/kg, actual 55 kg at 7. Price variance −55 thousand and usage variance +40 thousand yield −15 thousand, matching 385 − 400."],
+    trap: ["Chi phí thấp có thể đi kèm chất lượng kém. So thêm tỉ lệ hàng hỏng trước khi kết luận về hiệu suất.","Low spending can coincide with poor quality. Check defect rates before judging efficiency."],
+    practice: {
+      prompt: ["Làm 40 sản phẩm, chuẩn 3 kg mỗi sản phẩm, giá chuẩn 5 nghìn/kg. Dùng 126 kg giá 6 nghìn/kg. Tổng vượt chuẩn bao nhiêu?","Make 40 items with a standard 3 kg each at 5 thousand/kg. Use 126 kg at 6 thousand/kg. How far above standard is the total?"],
+      unit: ["nghìn đồng","thousand VND"],
+      value: 156,
+      hint: ["So với lượng chuẩn cho 40 sản phẩm.","Use the allowance for 40 finished items."],
+      steps: [["Chuẩn 120 kg. Giá làm tăng 126 × (6 − 5) = 126.","The allowance is 120 kg. The price effect is 126 × (6 − 5) = 126."],["Lượng làm tăng (126 − 120) × 5 = 30. Tổng 156 bằng 756 − 600.","Usage adds (126 − 120) × 5 = 30. The total 156 equals 756 − 600."]],
+    },
+    sources: ["variance"],
+    code: {
+      filename: "chenh-lech.py",
+      body: "s, ps, a, pa = 50, 8, 55, 7\nprice = a * (pa - ps)\nusage = (a - s) * ps\nassert price + usage == a * pa - s * ps\nprint(price, usage, price + usage)\n",
+      expected: "-55 40 -15",
+    },
+  },
+  "gio-may": {
+    principle: ["Với một máy và định phí không đổi, tối đa hóa tổng số dư đảm phí, tức doanh thu trừ biến phí. So theo giờ máy khi hàng chia nhỏ được. Với lô nguyên, thử từng số lô A khả thi rồi lấp thời gian còn lại bằng B nếu B có đóng góp dương.","With one machine and fixed overhead, maximise total contribution, revenue less variable cost. Compare per hour for divisible output. For whole batches, enumerate feasible A counts and fill the remaining time with B if B contributes positively."],
+    rule: ["Với H giờ và mỗi lô A, B tốn h, k giờ dương, cố định a lô A thì $b=\\lfloor(H-ah)/k\\rfloor$ nếu không giới hạn cầu. Duyệt mọi a từ 0 đến $\\lfloor H/h\\rfloor$ nên không bỏ sót phương án tối ưu.","With H hours and positive hours h and k per A and B, fix a batches of A. Then $b=\\lfloor(H-ah)/k\\rfloor$ with unlimited demand. Enumerating a from 0 to $\\lfloor H/h\\rfloor$ covers an optimal plan."],
+    example: ["Có 6 giờ. A cần 4 giờ, góp 9 triệu. B cần 3 giờ, góp 6 triệu. A có suất cao hơn (2,25 so với 2) nhưng một A bỏ trống 2 giờ. Hai B cho 12 triệu, hơn 9 triệu.","There are 6 hours. A uses 4 and contributes 9 million. B uses 3 and contributes 6. A earns more per hour (2.25 versus 2), yet leaves 2 idle hours. Two B earn 12 million, beating 9."],
+    trap: ["Thêm giới hạn cầu, vật tư hay chi phí đổi máy sẽ thay đổi miền khả thi hoặc hàm mục tiêu. Số dư đảm phí chưa trừ định phí.","Demand caps, material limits or changeover costs alter feasibility or the objective. Contribution is measured before fixed costs."],
+    practice: {
+      prompt: ["Có 10 giờ, A cần 4 giờ góp 9, B cần 3 giờ góp 6 triệu. Bán hết các lô nguyên. Tổng số dư đảm phí lớn nhất là bao nhiêu?","With 10 hours, A takes 4 and contributes 9, B takes 3 and contributes 6 million. Sell every whole batch. Find maximum contribution."],
+      unit: ["triệu đồng","million VND"],
+      value: 21,
+      hint: ["Liệt kê 0, 1 và 2 lô A.","Enumerate 0, 1 and 2 A batches."],
+      steps: [["Số B lớn nhất tương ứng là 3, 2 và 0. Mức đóng góp là 18, 21 và 18.","Corresponding maximum B counts are 3, 2 and 0, for contributions 18, 21 and 18."],["Một A và hai B dùng đủ 4 + 6 = 10 giờ, góp 21.","One A plus two B fill 4 + 6 = 10 hours and contribute 21."]],
+    },
+    sources: ["constraint","cost"],
+    code: {
+      filename: "gio-may.py",
+      body: "hours = 6\nplans = []\nfor a in range(hours // 4 + 1):\n    b = (hours - 4*a) // 3\n    plans.append((9*a + 6*b, a, b))\nprint(*max(plans))\n",
+      expected: "12 0 2",
+    },
+  },
+} satisfies Record<string, CaseStudy>;

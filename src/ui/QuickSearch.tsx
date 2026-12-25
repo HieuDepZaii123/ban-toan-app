@@ -10,7 +10,7 @@ import {
   searchSite,
   type SearchResult,
 } from "../lib/search.ts";
-import { t } from "../lib/text.ts";
+import { uiText as t, useInterfaceLanguage } from "./interfaceLanguage.ts";
 import { useLang } from "./useLang.ts";
 
 function typing(target: EventTarget | null): boolean {
@@ -22,6 +22,7 @@ function typing(target: EventTarget | null): boolean {
 /** Tìm nhanh trên mọi trang: mở bằng nút Tìm, dấu / hoặc Ctrl/⌘+K. */
 export function QuickSearch() {
   const lang = useLang();
+  const ui = useInterfaceLanguage();
   const { go } = useRoute();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -112,14 +113,14 @@ export function QuickSearch() {
         ref={opener}
         type="button"
         className="head-btn quick-search-trigger"
-        title={t(lang, "Tìm kiếm", "Search")}
-        aria-label={t(lang, "Tìm kiếm (nhấn / hoặc Ctrl+K)", "Search (press / or Ctrl+K)")}
+        title={t(ui, "Tìm kiếm", "Search")}
+        aria-label={t(ui, "Tìm kiếm (nhấn / hoặc Ctrl+K)", "Search (press / or Ctrl+K)")}
         aria-expanded={open}
         aria-keyshortcuts="/ Control+K Meta+K"
         onClick={show}
       >
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M5 2.5 20 14l-7 .8 3.4 6-2.8 1.6-3.4-6L5 21z" />
+          <circle cx="10" cy="10" r="6.8" fill="none" stroke="currentColor" strokeWidth="2" /><path d="m15 15 6 6" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
         </svg>
         <kbd>/</kbd>
       </button>
@@ -127,7 +128,7 @@ export function QuickSearch() {
         ? createPortal(
             <div className="quick-search-layer">
               <div className="quick-search-backdrop" onPointerDown={close} aria-hidden="true" />
-              <div className="quick-search-panel" role="dialog" aria-modal="true" aria-label={t(lang, "Tìm kiếm", "Search")}>
+              <div className="quick-search-panel" role="dialog" aria-modal="true" aria-label={t(ui, "Tìm kiếm", "Search")}>
                 <form className="quick-search-field" role="search" onSubmit={(event) => event.preventDefault()}>
                   <span aria-hidden="true">⌕</span>
                   <input
@@ -135,20 +136,20 @@ export function QuickSearch() {
                     value={query}
                     onChange={(event) => setQuery(event.target.value)}
                     onKeyDown={onInputKey}
-                    placeholder={t(lang, "Tìm chủ đề, công thức, bài học…", "Find a topic, formula, lesson…")}
-                    aria-label={t(lang, "Tìm kiếm", "Search")}
+                    placeholder={t(ui, "Tìm chủ đề, công thức, bài học…", "Find a topic, formula, lesson…")}
+                    aria-label={t(ui, "Tìm kiếm", "Search")}
                     autoComplete="off"
                   />
                   {query ? (
                     <button type="button" className="quick-clear" onClick={() => { setQuery(""); input.current?.focus(); }}>
-                      {t(lang, "Xóa", "Clear")}
+                      {t(ui, "Xóa", "Clear")}
                     </button>
                   ) : null}
                 </form>
 
                 {!query.trim() ? (
                   <div className="quick-suggest">
-                    <p className="lecture-note">{t(lang, "Tìm phổ biến", "Popular searches")}</p>
+                    <p className="lecture-note">{t(ui, "Tìm phổ biến", "Popular searches")}</p>
                     <div className="quick-chips">
                       {SEARCH_SUGGESTIONS.map((item) => (
                         <button
@@ -164,7 +165,7 @@ export function QuickSearch() {
                   </div>
                 ) : null}
 
-                {query.trim() && loading ? <p className="loading">{t(lang, "Đang tìm…", "Searching…")}</p> : null}
+                {query.trim() && loading ? <p className="loading">{t(ui, "Đang tìm…", "Searching…")}</p> : null}
 
                 {query.trim() && !loading && results.length > 0 ? (
                   <ol className="quick-results">
@@ -186,13 +187,13 @@ export function QuickSearch() {
                 ) : null}
 
                 {query.trim() && !loading && results.length === 0 ? (
-                  <p className="empty">{t(lang, `Không thấy “${query.trim()}”.`, `No match for “${query.trim()}”.`)}</p>
+                  <p className="empty">{ui === "fr" ? `Aucun résultat pour « ${query.trim()} ».` : ui === "ja" ? `「${query.trim()}」に一致する結果はありません。` : t(ui, `Không thấy “${query.trim()}”.`, `No match for “${query.trim()}”.`)}</p>
                 ) : null}
 
                 <div className="quick-foot">
-                  <span>{t(lang, "↑↓ để chọn · Enter để mở · Esc để đóng", "↑↓ to choose · Enter to open · Esc to close")}</span>
+                  <span>{t(ui, "↑↓ để chọn · Enter để mở · Esc để đóng", "↑↓ to choose · Enter to open · Esc to close")}</span>
                   <A href={query.trim() ? `/tim-kiem?q=${encodeURIComponent(query.trim())}` : "/tim-kiem"} onClick={close}>
-                    {t(lang, "Xem mọi kết quả", "All results")}
+                    {t(ui, "Xem mọi kết quả", "All results")}
                   </A>
                 </div>
               </div>

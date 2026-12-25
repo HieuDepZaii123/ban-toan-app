@@ -90,11 +90,11 @@ export const EXPLAIN_LOW: Record<string, Explain> = {
     "why": "Miệng rộng của dấu so sánh quay về số lớn hơn. Hai số có cùng giá trị được nối bằng dấu bằng.",
     "pit": "Đọc lại từ trái sang phải sau khi điền dấu. Khi đổi chỗ hai số khác nhau, phải đổi chiều dấu."
   },
-  "buoc-dao-ham": {
+  "on-cong-ba-chu": {
     "why": "Khi cộng theo cột, ta cộng các chữ số cùng hàng. Cứ mười đơn vị ở một hàng thì đổi thành một đơn vị của hàng kế bên trái.",
     "pit": "Viết thẳng hàng trăm, chục và đơn vị. Nếu một hàng có tổng từ mười trở lên, nhớ cộng phần đã đổi vào hàng kế tiếp."
   },
-  "trung-vi-phat-so": {
+  "tong-hai-o-3": {
     "why": "Hai ô ghi số cây của hai tổ khác nhau. Cộng số cây trong hai ô sẽ cho biết cả hai tổ trồng được bao nhiêu cây.",
     "pit": "Đọc tên tổ và đơn vị trước khi chọn hai ô. Tránh cộng thêm ô tổng vì ô đó đã tính cả hai tổ."
   },
@@ -103,7 +103,7 @@ export const EXPLAIN_LOW: Record<string, Explain> = {
     "pit": "Bỏ quên chữ số $0$ ở giữa, như viết ba mươi nghìn không trăm linh năm thành $3005$."
   },
   "lam-tron-3": {
-    "why": "Làm tròn chọn số tròn gần nhất. Chữ số từ $5$ trở lên nghĩa là số đã đi quá nửa đường tới số tròn kế tiếp.",
+    "why": "Làm tròn đến số tròn gần nhất. Nếu chữ số ngay bên phải từ $5$ trở lên, ta đã đến hoặc qua điểm giữa nên làm tròn lên.",
     "pit": "Nhìn chữ số của chính hàng làm tròn thay vì chữ số ngay bên phải nó."
   },
   "so-la-ma": {
@@ -120,19 +120,19 @@ export const EXPLAIN_LOW: Record<string, Explain> = {
   },
   "phan-nho": {
     "why": "Chia một số thành các phần bằng nhau rồi lấy một phần. Số phần bằng nhau chính là số chia.",
-    "pit": "Nhân thay vì chia, như tính một phần ba của $12$ là $36$. Một phần của một số luôn nhỏ hơn số đó."
+    "pit": "Đừng nhân với ba để tìm một phần ba. Chia $12$ thành ba phần bằng nhau, mỗi phần có $4$ đơn vị."
   },
   "phan-lon": {
     "why": "Càng chia thành nhiều phần bằng nhau thì mỗi phần càng nhỏ. Một phần chín của một số là số đó chia cho chín.",
-    "pit": "Cho rằng một phần chín lớn hơn một phần năm vì chín lớn hơn năm. Mẫu càng lớn thì mỗi phần càng nhỏ."
+    "pit": "Khi chia cùng một chiếc bánh thành các phần bằng nhau, chia chín phần thì mỗi phần nhỏ hơn khi chia năm phần."
   },
   "don-vi-do": {
-    "why": "Mỗi đơn vị lớn chứa đúng mười đơn vị liền sau nó. Đổi sang đơn vị nhỏ hơn thì cần nhiều đơn vị hơn, nên nhân.",
+    "why": "Một mét bằng mười đềximét. Mỗi đềximét lại bằng mười xentimét nên một mét bằng một trăm xentimét.",
     "pit": "Cộng hai số đo khác đơn vị mà không đổi trước, như cộng mét với xentimét."
   },
   "chu-vi-3": {
     "why": "Đi hết một vòng quanh hình chữ nhật là đi qua hai cạnh dài và hai cạnh ngắn. Nửa vòng gồm một dài một rộng.",
-    "pit": "Nhân dài với rộng, là công thức diện tích. Chu vi là cộng các cạnh: $(a+b)\\times 2$."
+    "pit": "Nhân chiều dài với chiều rộng sẽ ra diện tích. Để tính chu vi, cộng độ dài bốn cạnh theo công thức $(a+b)\\times 2$."
   },
   "trung-diem": {
     "why": "Trung điểm cắt đoạn thẳng thành hai đoạn bằng nhau. Hai đoạn bằng nhau ghép lại đủ cả đoạn, nên mỗi đoạn bằng một nửa.",
@@ -148,7 +148,7 @@ export const EXPLAIN_LOW: Record<string, Explain> = {
   },
   "chan-chan": {
     "why": "Một việc chắc chắn khi không còn kết quả nào ngược lại, và không thể khi không có kết quả nào thuận.",
-    "pit": "Gọi một việc là chắc chắn chỉ vì nó hay xảy ra. Chỉ cần còn một kết quả không thuận thì đó là có thể."
+    "pit": "Một việc hay xảy ra vẫn có thể không xảy ra. Chỉ cần có một trường hợp ngoại lệ thì sự việc ấy chưa chắc chắn."
   },
   "so-kha-nang": {
     "why": "Khi mỗi viên đều có cơ hội được rút như nhau, việc có nhiều viên thuận hơn thì có nhiều cách xảy ra hơn.",
@@ -428,7 +428,7 @@ export const EXPLAIN_LOW: Record<string, Explain> = {
   },
   "nhan-chia-100000": {
     "why": "Có thể tách số theo từng hàng rồi nhân từng phần với cùng một số. Cộng các phần lại cho đúng kết quả của phép nhân.",
-    "pit": "Khi chia, nếu một lượt chia được không thì vẫn ghi chữ số không vào thương trước khi hạ chữ số tiếp theo."
+    "pit": "Khi chia, sau khi thương đã có chữ số đầu tiên, nếu hạ một chữ số mà vẫn chưa đủ chia thì viết $0$ vào thương rồi mới hạ tiếp."
   },
   "dien-tich-3": {
     "why": "Mỗi hàng ô vuông có số ô bằng số đo chiều dài. Số hàng bằng số đo chiều rộng nên nhân hai số đo sẽ đếm đủ các ô.",

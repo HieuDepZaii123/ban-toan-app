@@ -1,4 +1,8 @@
 import { dimension } from "./dimensions.ts";
+import { StudyButton } from "./FigureStudy.tsx";
+import { solidStudy } from "./solidStudy.ts";
+import { SolidGuide, MoreSolids } from "./SolidGuide.tsx";
+import { ParameterPractice } from "./ParameterPractice.tsx";
 import type { LessonModel } from "../grades/lessonSolids.ts";
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { t } from "../lib/text.ts";
@@ -333,6 +337,7 @@ function Bench({ title, view, setView, lessonStart }: { title: string; view: Vie
   return (
     <section className="solid-bench" aria-label={title}>
       <h2>{title}</h2>
+      <StudyButton data={solidStudy(view.kind,view.params,lang==="vi")}/>
       {/* Hiện mô tả dễ cận cho người看不见 */}
       <p className="sr-only">{t(lang, SOLID_DESCRIPTIONS[view.kind].vi, SOLID_DESCRIPTIONS[view.kind].en)}</p>
       {!lessonStart && <div className="solid-kinds" role="toolbar" aria-label="Dạng khối">
@@ -389,6 +394,7 @@ function Bench({ title, view, setView, lessonStart }: { title: string; view: Vie
       <p><MathText text={lessonStart && (view.kind === "hop" || view.kind === "lap") ? `$V=${view.kind === "lap" ? view.params.a + "^3" : [view.params.a, view.params.b, view.params.h].join("\\times ")}=${solidVolume(view.kind, view.params)}\\,\\mathrm{cm}^3$` : solidFormula(view.kind, view.params)} /></p>
       <p>{t(lang, "Diện tích toàn phần", "Total surface area")}: <MathText text={`$S${surfaceRelation}${surface}\\,\\mathrm{cm}^2$`} /></p>
       {showSteps && <p className="lecture-note steps-text">{stepsText()}</p>}
+      <SolidGuide kind={view.kind} params={view.params} />
     </section>
   );
 }
@@ -419,6 +425,8 @@ export function SolidBench() {
         <Bench title={compare ? t(lang, "Hình A", "Solid A") : t(lang, "Khối đang xem", "Current solid")} view={main} setView={setMain} />
         {compare ? <Bench title={t(lang, "Hình B", "Solid B")} view={other} setView={setOther} /> : null}
       </div>
+      <MoreSolids />
+      <ParameterPractice />
       <GeoQuiz onShow={(item) => setMain({ kind: item.kind, params: { ...item.params } })} />
     </div>
   );
