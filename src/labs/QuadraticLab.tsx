@@ -27,7 +27,6 @@ export function QuadraticLab() {
   const dragging = useRef(false);
   const scene = values.scene ?? 0;
 
-
   useClock(playing && scene === 0 && !calm, 8000, true, (u) => setMark(-5 + 10 * u));
   useClock(
     playing && scene === 1 && !calm,

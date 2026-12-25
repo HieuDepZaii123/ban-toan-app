@@ -1,10 +1,7 @@
 import { useEffect, useRef } from "react";
+import { DISPLAY_EVENT, prefersCalmMotion } from "../lib/displayPrefs.ts";
 
 type Dot = { x: number; y: number; r: number; p: number; s: number; v: number; o: number };
-
-function reduced(): boolean {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
 
 function nightNow(): boolean {
   return document.documentElement.dataset.theme === "night";
@@ -50,9 +47,9 @@ export function Atmosphere() {
       }));
     };
 
+    let calm = false;
     const draw = (time: number) => {
       const night = nightNow();
-      const calm = reduced();
       sx.clearRect(0, 0, skyCanvas.width, skyCanvas.height);
       rx.clearRect(0, 0, rainCanvas.width, rainCanvas.height);
       if (night) {
@@ -121,17 +118,25 @@ export function Atmosphere() {
     const start = () => {
       cancelAnimationFrame(raf);
       size();
-      if (reduced()) draw(0);
+      calm = prefersCalmMotion();
+      if (calm) draw(0);
       else raf = requestAnimationFrame(loop);
     };
+    const motionQuery = typeof window.matchMedia === "function"
+      ? window.matchMedia("(prefers-reduced-motion: reduce)")
+      : null;
 
     start();
     window.addEventListener("resize", start);
     window.addEventListener("ban-toan-theme", start);
+    window.addEventListener(DISPLAY_EVENT, start);
+    motionQuery?.addEventListener?.("change", start);
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", start);
       window.removeEventListener("ban-toan-theme", start);
+      window.removeEventListener(DISPLAY_EVENT, start);
+      motionQuery?.removeEventListener?.("change", start);
     };
   }, []);
 

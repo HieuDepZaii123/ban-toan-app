@@ -1,6 +1,7 @@
 import { comb } from "../lib/math.ts";
 import { Axes, Dot, LabelAt, Line } from "./Marks.tsx";
-import { dice, groupedSpread, sampleMeans } from "./math.ts";
+import { DEFAULT_PARAMS, DISTRIBUTIONS } from "../labs/simulation.ts";
+import { dice, distributionRun, groupedSpread, sampleMeans } from "./math.ts";
 import { choices, experiment, slider, type Point } from "./model.ts";
 import { chart, clay, ink, paper, series, soft, teal } from "./plot.ts";
 
@@ -157,4 +158,58 @@ const sampling = experiment({
   },
 });
 
-export const chance = { combo, probability, "thong-ke": spread, "probability-advanced": sampling };
+const distributions = experiment({
+  question: ["Mô phỏng các phân phối thường gặp cho thấy gì về kỳ vọng và phương sai?", "What does simulating common distributions reveal about expectation and variance?"],
+  goal: ["Chạy ít nhất 500 lượt và so sánh trung bình mẫu với kỳ vọng lý thuyết.", "Run at least 500 trials and compare the sample mean with the theoretical expectation."],
+  hint: ["Tăng số lượt lặp để tần suất tiến gần xác suất. Giữ hạt giống để lặp lại kết quả.", "Increase repeats to bring frequencies closer to probabilities. Keep the seed to reproduce results."],
+  controls: {
+    dist: choices("Phân phối", "Distribution", DISTRIBUTIONS.map(item => [item.vi, item.en] as [string, string])),
+    n: slider("Số phép thử n", "Trials n", DEFAULT_PARAMS.n, 1, 100),
+    p: slider("Xác suất p (%)", "Probability p (%)", 50, 0, 100, 5, "%"),
+    lambda: slider("λ", "λ", 4, 1, 20),
+    mu: slider("μ", "μ", 0, -10, 10),
+    sigma: slider("σ", "σ", 1, 1, 5),
+    a: slider("a", "a", 0, -10, 10),
+    b: slider("b", "b", 10, 0, 20),
+    rate: slider("Tỷ lệ rate", "Rate", 1, 1, 10),
+    repeats: slider("Số lượt lặp", "Repeats", 200, 50, 2000, 50),
+  },
+  random: true, sweep: "repeats",
+  examples: [{ label: ["500 lượt", "500 runs"], values: {} }],
+  frame: ({ get, t, seed, f, approx }) => {
+    const dist = get("dist") as 0 | 1 | 2 | 3 | 4;
+    const id = DISTRIBUTIONS[dist]!.id;
+    const overrides: Partial<typeof DEFAULT_PARAMS> = {
+      n: get("n"), p: get("p") / 100, lambda: get("lambda"),
+      mu: get("mu"), sigma: get("sigma"), a: get("a"), b: get("b"), rate: get("rate"),
+    };
+    const repeats = get("repeats");
+    const run = distributionRun(id, repeats, seed, overrides);
+    const lo = Math.min(...run.values), hi = Math.max(...run.values);
+    const bins = Math.min(20, Math.max(5, Math.ceil(Math.sqrt(repeats))));
+    const width = (hi - lo) / bins || 1;
+    const counts = Array<number>(bins).fill(0);
+    run.values.forEach(value => {
+      const index = Math.min(bins - 1, Math.floor((value - lo) / width));
+      counts[index]!++;
+    });
+    const top = Math.max(...counts);
+    const g = chart(lo - width, hi + width, 0, top * 1.1);
+    const bar = g.sx * width;
+    return {
+      art: <Axes g={g} xs={[lo, (lo + hi) / 2, hi]} ys={[0, top]} xLabel="x" yLabel={t("tần số", "frequency")}>
+        {counts.map((count, i) => <rect key={i} x={g.x(lo + i * width) - bar / 2} width={bar}
+          y={g.y(count)} height={g.sy * count} fill={teal} fillOpacity=".72"/>)}
+        <Line from={g.at(run.theory.mean, 0)} to={g.at(run.theory.mean, top * 1.05)} color={clay} width={2} dash="5 4"/>
+      </Axes>,
+      description: t(`Histogram của ${repeats} giá trị ngẫu nhiên. Đường đỏ là kỳ vọng lý thuyết.`, `Histogram of ${repeats} random values. The red line is the theoretical expectation.`),
+      equation: `E(X) = ${f(run.theory.mean)}   ·   Var(X) = ${f(run.theory.variance)}`,
+      metrics: [[t("TB mẫu", "Sample mean"), approx(run.mean, 3)], [t("Kỳ vọng", "Expectation"), f(run.theory.mean)],
+        [t("Phương sai mẫu", "Sample variance"), approx(run.variance, 3)], [t("Phương sai LT", "Theory variance"), f(run.theory.variance)]],
+      insight: t("Mỗi lượt dùng cùng trình sinh ngẫu nhiên có hạt giống, nên cùng hạt giống cho cùng kết quả. Khi số lượt tăng, tần suất tiến gần phân phối lý thuyết; phương sai mẫu tiến gần phương sai lý thuyết.", "Every run uses the same seeded generator, so the same seed reproduces results. As repeats grow, frequencies approach the theoretical distribution and the sample variance approaches the theoretical variance."),
+      reached: repeats >= 500,
+    };
+  },
+});
+
+export const chance = { combo, probability, "thong-ke": spread, "probability-advanced": sampling, distributions };

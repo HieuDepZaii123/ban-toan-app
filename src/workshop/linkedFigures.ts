@@ -24,6 +24,8 @@ export function freshName(used: Set<string>, preferred?: string) {
 
 export type Operation =
   | "mid"
+  | "mirror"
+  | "halfTurn"
   | "perp"
   | "parallelLine"
   | "intersect"
@@ -52,12 +54,19 @@ export function derive(shape: FigureLink["shape"], points: Pt[], sides = 0): Rec
   // for a right triangle. This does not establish a line through A and H.
   if (shape === "mid") return { M: midpoint(a, b) };
   if (Math.hypot(b.x - a.x, b.y - a.y) < 1e-8) return null;
-  if (shape === "bisect" || shape === "perp" || shape === "parallelLine") {
+  if (shape === "mirror" || shape === "bisect" || shape === "perp" || shape === "parallelLine") {
     if (!c) return null;
     const cross = (b.x-a.x)*(c.y-a.y) - (b.y-a.y)*(c.x-a.x);
     if (Math.abs(cross) <= 1e-9 * Math.hypot(b.x-a.x,b.y-a.y) * Math.hypot(c.x-a.x,c.y-a.y)) return null;
   }
   switch (shape) {
+    case "halfTurn":
+      return { Q: { x: a.x + (a.x - b.x), y: a.y + (a.y - b.y) } };
+    case "mirror": {
+      if (!c) return null;
+      const H = foot(a,b,c);
+      return { H, Q: { x: H.x + (H.x - c.x), y: H.y + (H.y - c.y) } };
+    }
     case "centers":
       return c ? triangleCenters(a, b, c) : null;
     case "tangents":

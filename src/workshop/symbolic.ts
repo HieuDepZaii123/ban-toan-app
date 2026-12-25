@@ -441,10 +441,24 @@ function evaluateLink(
       conditions: [ab + " ∦ " + C + D],
     };
   }
-  if (shape === "perp") {
-    const line = { x: mul(u.x, c.w), y: mul(u.y, c.w), w: sub(empty, dot(u, c)) };
+  if (shape === "halfTurn") {
     return {
-      points: { H: [cross(cross(a, b), line), A + " + (" + A + C + "·" + ab + ")/" + ab + "² × " + ab] },
+      points: { Q: [plus(a, vector(b, a)), `2${A} − ${B}`] },
+      constraints: [], conditions: [A + " ≠ " + B],
+    };
+  }
+  if (shape === "perp" || shape === "mirror") {
+    const line = { x: mul(u.x, c.w), y: mul(u.y, c.w), w: sub(empty, dot(u, c)) };
+    const h = cross(cross(a, b), line);
+    if (shape === "mirror") {
+      const projection = `proj_${ab}(${C})`;
+      return {
+        points: { H: [h, projection], Q: [plus(h, vector(c, h)), `2${projection} − ${C}`] },
+        constraints: [], conditions: [A + " ≠ " + B, `[${A}${B}${C}] ≠ 0`],
+      };
+    }
+    return {
+      points: { H: [h, A + " + (" + A + C + "·" + ab + ")/" + ab + "² × " + ab] },
       constraints: [],
       conditions: [A + " ≠ " + B],
     };
