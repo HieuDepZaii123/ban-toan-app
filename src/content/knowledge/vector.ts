@@ -5,7 +5,7 @@ const R = String.raw;
 export const vectorKnowledge: TopicKnowledge = {
   id: "vector",
   tongQuat: {
-    la: R`Vectơ là một đoạn thẳng có hướng: có điểm đầu, điểm cuối, độ dài và hướng. Trong hệ tọa độ, một vectơ được xác định bởi một bộ số, và các phép toán hình học như cộng, nhân với một số, tích vô hướng đều quy về phép tính trên các số đó. Ma trận là bảng số vuông dùng để ghi các phép biến đổi và hệ phương trình.`,
+    la: R`Vectơ có thể biểu diễn bằng một mũi tên có điểm đầu và điểm cuối. Trong hệ tọa độ, ta cộng vectơ, nhân với một số và tính tích vô hướng bằng các thành phần của vectơ. Ma trận là bảng số xếp theo hàng và cột, dùng để biểu diễn các phép biến đổi và hệ phương trình.`,
     dungDe: R`Mô tả lực, vận tốc, độ dời, và mọi đại lượng có hướng. Trong bài thi, chuyên đề cho bài chứng minh đẳng thức vectơ, bài tính độ dài và góc bằng tọa độ, bài về ba điểm thẳng hàng và hai đường vuông góc, và bài giải hệ hai ẩn bằng định thức.`,
     lienHe: R`Tích vô hướng chứa $\cos$ của góc giữa hai vectơ nên nối với Lượng giác. Phương trình đường thẳng và khoảng cách trong Hình giải tích đều xây trên vectơ pháp tuyến và chỉ phương. Định thức cấp hai cho diện tích hình bình hành ở chuyên đề Hình phẳng.`,
   },
@@ -23,7 +23,7 @@ export const vectorKnowledge: TopicKnowledge = {
         { kind: "cong-thuc", title: "Nhân vectơ với một số", text: R`Vectơ $k\vec{a}$ cùng hướng với $\vec{a}$ khi $k>0$, ngược hướng khi $k<0$, và có độ dài $|k|\cdot|\vec{a}|$. Nhân với $-1$ cho vectơ đối.` },
         { kind: "tinh-chat", title: "Cùng phương và thẳng hàng", text: R`Với $\vec{a}\neq\vec{0}$, vectơ $\vec{b}$ cùng phương với $\vec{a}$ khi và chỉ khi có số $k$ để $\vec{b}=k\vec{a}$. Ba điểm $A,B,C$ thẳng hàng khi và chỉ khi $\overrightarrow{AB}=k\overrightarrow{AC}$ với một số $k$ nào đó.` },
         { kind: "cong-thuc", title: "Trung điểm và trọng tâm", text: R`$I$ là trung điểm của $AB$ khi $\overrightarrow{IA}+\overrightarrow{IB}=\vec{0}$, và khi đó $\overrightarrow{MA}+\overrightarrow{MB}=2\overrightarrow{MI}$ với mọi điểm $M$. $G$ là trọng tâm tam giác $ABC$ khi $\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}=\vec{0}$, và $\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}=3\overrightarrow{MG}$.` },
-        { kind: "luu-y", text: R`Vectơ có hướng, nên không cộng độ dài như cộng số. Nói chung $|\vec{a}+\vec{b}|\le|\vec{a}|+|\vec{b}|$, và dấu bằng chỉ khi hai vectơ cùng hướng.` },
+        { kind: "luu-y", text: R`Độ dài của tổng hai vectơ thỏa mãn $|\vec{a}+\vec{b}|\le|\vec{a}|+|\vec{b}|$. Dấu bằng xảy ra khi và chỉ khi ít nhất một vectơ là vectơ không hoặc hai vectơ cùng hướng.` },
         { kind: "vi-du", text: R`Với $M$ là trung điểm của $BC$, ta có $\overrightarrow{AM}=\frac{1}{2}\left(\overrightarrow{AB}+\overrightarrow{AC}\right)$. Chứng minh: cộng $\overrightarrow{AB}=\overrightarrow{AM}+\overrightarrow{MB}$ và $\overrightarrow{AC}=\overrightarrow{AM}+\overrightarrow{MC}$, rồi dùng $\overrightarrow{MB}+\overrightarrow{MC}=\vec{0}$.` },
       ],
     },
@@ -45,7 +45,7 @@ export const vectorKnowledge: TopicKnowledge = {
       items: [
         { kind: "dinh-nghia", title: "Tích vô hướng", text: R`Tích vô hướng của hai vectơ khác $\vec{0}$ là $\vec{a}\cdot\vec{b}=|\vec{a}|\,|\vec{b}|\cos\varphi$ với $\varphi$ là góc giữa chúng, $0^\circ\le\varphi\le 180^\circ$. Kết quả là một số, không phải vectơ.` },
         { kind: "cong-thuc", title: "Theo tọa độ", text: R`$\vec{a}\cdot\vec{b}=a_1b_1+a_2b_2$ trong mặt phẳng, và thêm $a_3b_3$ trong không gian. Công thức này suy ra từ định nghĩa và quy tắc phân phối, không cần biết góc.` },
-        { kind: "cong-thuc", title: "Góc giữa hai vectơ", text: R`$\cos\varphi=\frac{\vec{a}\cdot\vec{b}}{|\vec{a}|\,|\vec{b}|}$. Tích vô hướng dương thì góc nhọn, âm thì góc tù, bằng $0$ thì góc vuông.` },
+        { kind: "cong-thuc", title: "Góc giữa hai vectơ", text: R`Với hai vectơ khác vectơ không, $\cos\varphi=\frac{\vec{a}\cdot\vec{b}}{|\vec{a}|\,|\vec{b}|}$. Nếu tích vô hướng dương thì góc nhỏ hơn 90°, nếu âm thì góc lớn hơn 90°, nếu bằng $0$ thì góc vuông.` },
         { kind: "tinh-chat", title: "Các tính chất", text: R`Hai vectơ vuông góc khi và chỉ khi $\vec{a}\cdot\vec{b}=0$. Có $\vec{a}\cdot\vec{a}=|\vec{a}|^2$, tích vô hướng giao hoán và phân phối đối với phép cộng. Luôn có $|\vec{a}\cdot\vec{b}|\le|\vec{a}|\,|\vec{b}|$.` },
         { kind: "cach-lam", title: "Tìm tham số để vuông góc", text: R`Cho tích vô hướng bằng $0$ rồi giải phương trình theo tham số. Với $\vec{a}=(m;3)$ và $\vec{b}=(2;-1)$ có $2m-3=0$, nên $m=\frac{3}{2}$.` },
         { kind: "luu-y", text: R`Tích vô hướng là một số, nên $(\vec{a}\cdot\vec{b})\vec{c}$ là một vectơ cùng phương với $\vec{c}$, còn $\vec{a}(\vec{b}\cdot\vec{c})$ cùng phương với $\vec{a}$. Hai vectơ này nói chung khác nhau, tích vô hướng không có tính kết hợp.` },

@@ -22,6 +22,7 @@ const loaders: Record<string, () => Promise<TopicDang>> = {
   "thong-ke": () => import("./thong-ke.ts").then((mod) => mod.thongKeDang),
   "linear-algebra": () => import("./linear-algebra.ts").then((mod) => mod.linearAlgebraDang),
   "calculus-advanced": () => import("./calculus-advanced.ts").then((mod) => mod.calculusAdvancedDang),
+  distributions: () => import("./distributions.ts").then(mod => mod.distributionsDang),
   "probability-advanced": () => import("./probability-advanced.ts").then((mod) => mod.probabilityAdvancedDang),
 };
 

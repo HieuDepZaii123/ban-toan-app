@@ -1,3 +1,9 @@
+import { uiText } from "../ui/interfaceLanguage.ts";
+import { Everyday } from "../content/i18n/Everyday.tsx";
+import { useReading } from "../content/i18n/useReading.ts";
+import { MarketLab } from "./MarketLab.tsx";
+import { PricePhysicsBridge, PricePhysicsLab } from "./PricePhysicsLab.tsx";
+import { PhysicsConceptsLab } from "./PhysicsConceptsLab.tsx";
 import { Exercise } from "./ScienceExercise.tsx";
 import { ProgrammingDesk } from "./ProgrammingDesk.tsx";
 import { ModelLab } from "./ModelLab.tsx";
@@ -12,6 +18,8 @@ import { t } from "../lib/text.ts";
 import { useLang } from "../ui/useLang.ts";
 import { FinanceLab } from "./FinanceLab.tsx";
 import { scienceFoundations } from "./scienceFoundations.ts";
+import { EconomicsMathLab } from "./EconomicsMathLab.tsx";
+import { ScienceFieldwork } from "./Fieldwork.tsx";
 
 const LAYERS = [
   ["basic", "Cơ bản", "Foundations"],
@@ -24,32 +32,41 @@ export function ScienceStudy({ id }: { id: ScienceId }) {
   const lesson = scienceLessons[id];
   const foundation = id === "vat-ly" || id === "hoa" || id === "sinh-hoc" || id === "kinh-te" || id === "tai-chinh" || id === "ke-toan" || id === "thong-ke" ? scienceFoundations[id][lang] : null;
   const [layer, setLayer] = useState<(typeof LAYERS)[number][0]>("basic");
-  if (id === "python") return <ProgrammingDesk lang={lang} levels={LAYERS} />;
+  const reading = useReading("science");
+  const intro = <Everyday id={id} reading={reading} />;
+  if (id === "python") return <>{intro}<ProgrammingDesk translate={reading.translate} lang={lang} levels={LAYERS} /><ScienceFieldwork id={id} /></>;
   return (
-    <section className="sang-tao" aria-label={t(lang, "Bài luyện", "Practice")}>
+    <section className="sang-tao" aria-label={uiText(reading.language, "Bài luyện", "Practice")}>
+      {intro}
       {foundation ? (
         <section className="policy" aria-labelledby={`science-foundations-${id}`}>
-          <h2 id={`science-foundations-${id}`}>{foundation.title}</h2>
-          <p>{foundation.introduction}</p>
+          <h2 id={`science-foundations-${id}`}>{reading.translate(foundation.title)}</h2>
+          <p>{reading.translate(foundation.introduction)}</p>
           <ul>
             {foundation.concepts.map((concept) => (
-              <li key={concept.title}><strong>{concept.title}:</strong> {concept.description}</li>
+              <li key={concept.title}><strong>{reading.translate(concept.title)}:</strong> {reading.translate(concept.description)}</li>
             ))}
           </ul>
         </section>
       ) : null}
-      <div className="read-switch" role="tablist" aria-label={t(lang, "Mức bài", "Lesson level")}>
+      {id === "kinh-te" && <EconomicsMathLab lang={lang} />}
+      {id === "vat-ly" && <PhysicsConceptsLab lang={lang} />}
+      {id === "vat-ly" && <PricePhysicsBridge lang={lang} />}
+      <div className="read-switch" role="tablist" aria-label={uiText(reading.language, "Mức bài", "Lesson level")}>
         {LAYERS.map(([key, label, labelEn]) => (
           <button key={key} type="button" role="tab" aria-selected={layer === key} onClick={() => setLayer(key)}>
-            {t(lang, label, labelEn)}
+            {uiText(reading.language, label, labelEn)}
           </button>
         ))}
       </div>
       {["tai-chinh", "dinh-gia", "ke-toan", "cau-truc-von"].includes(id) && <FinanceGlossary />}
       {["tai-chinh", "dinh-gia", "ke-toan", "cau-truc-von"].includes(id) && <FinanceFormulas />}
-      <LayerBody key={id + layer} layer={lesson[layer]} lang={lang} />
+      {id === "tai-chinh" && <MarketLab key={layer} level={layer} lang={lang} />}
+      {id === "tai-chinh" && <PricePhysicsLab lang={lang} />}
+      <LayerBody language={reading.language} key={id + layer} layer={translateLayer(lesson[layer], reading.translate)} lang={lang} />
       {id === "ke-toan" && layer === "adv" && <NotebookLab lang={lang} />}
       {id === "tai-chinh" ? <><FinanceLab /><RegressionLab /></> : null}
+      <ScienceFieldwork id={id} />
     </section>
   );
 }
@@ -84,14 +101,37 @@ function NotebookLab({ lang }: { lang: "vi" | "en" }) {
   </fieldset>;
 }
 
-function LayerBody({ layer, lang }: { layer: ScienceLayer; lang: "vi" | "en" }) {
+function translateLayer(layer: ScienceLayer, translate: (s: string) => string): ScienceLayer {
+  function drill(item: ScienceLayer["drill"]) {
+    return {
+      ...item,
+      qEn: translate(item.qEn ?? item.q),
+      answerEn: translate(item.answerEn ?? item.answer),
+      stepsEn: (item.stepsEn ?? item.steps).map(translate),
+    };
+  }
+  return {
+    ...layer,
+    drill: drill(layer.drill),
+    bitsEn: (layer.bitsEn ?? layer.bits).map(translate),
+    ...(layer.models ? { models: layer.models.map(model => ({
+      ...model,
+      titleEn: translate(model.titleEn),
+      bitsEn: model.bitsEn.map(translate),
+      drill: drill(model.drill),
+    })) } : {}),
+    ...(layer.extraDrills ? { extraDrills: layer.extraDrills.map(drill) } : {}),
+  };
+}
+
+function LayerBody({ layer, lang, language }: { language: ReturnType<typeof useReading>["language"]; layer: ScienceLayer; lang: "vi" | "en" }) {
   const bits = lang === "en" && layer.bitsEn ? layer.bitsEn : layer.bits;
   const drills = [layer.drill, ...(layer.extraDrills ?? [])];
   return (
     <>
       {layer.models && (
         <section className="policy">
-          <h2>{t(lang, "Chọn chủ đề học máy", "Explore machine learning")}</h2>
+          <h2>{uiText(language, "Chọn chủ đề học máy", "Explore machine learning")}</h2>
           {layer.models.map(model => (
             <details key={model.title}>
               <summary><strong>{t(lang, model.title, model.titleEn)}</strong></summary>
@@ -100,7 +140,7 @@ function LayerBody({ layer, lang }: { layer: ScienceLayer; lang: "vi" | "en" }) 
               <Exercise drill={model.drill} lang={lang} />
             </details>
           ))}
-          <h2>{t(lang, "Nền tảng toán học", "Mathematical foundations")}</h2>
+          <h2>{uiText(language, "Nền tảng toán học", "Mathematical foundations")}</h2>
         </section>
       )}
       {bits.map((bit) => <p key={bit}><MathText text={bit} /></p>)}

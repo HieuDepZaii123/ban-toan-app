@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { prefersCalmMotion } from "../lib/displayPrefs.ts";
 import { isRecord } from "../lib/isRecord.ts";
 import { decimalComma } from "../lib/format.ts";
 import { A } from "../lib/route.tsx";
@@ -281,7 +282,7 @@ function SittingView({ sitting, onChange, onFinish, onStart }: { sitting: Sittin
 
   useEffect(() => {
     if (!walked.current) return;
-    cards.current.get(cursor)?.scrollIntoView?.({ block: "center", behavior: "smooth" });
+    cards.current.get(cursor)?.scrollIntoView?.({ block: "center", behavior: prefersCalmMotion() ? "instant" : "smooth" });
   }, [cursor]);
 
   useEffect(() => {

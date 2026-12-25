@@ -13,7 +13,7 @@ pub(super) static LOP12: Node = Object(&[
                 Object(&[
                     ("id", Text("cuc-tri")),
                     ("title", Text("Tính đơn điệu và cực trị")),
-                    ("summary", Text("Nếu $f$ có đạo hàm tại một điểm cực trị thì $f'(x)=0$ tại điểm đó. Đây là điều kiện cần. Điều kiện đủ là $f'$ đổi dấu khi đi qua điểm đó. Nếu $f'$ không đổi dấu thì điểm dừng không phải cực trị.")),
+                    ("summary", Text("Nếu $f$ khả vi tại một điểm cực trị nằm trong khoảng xét thì $f'(x)=0$ tại đó. Đây là điều kiện cần. Nếu hàm khả vi trong lân cận và $f'$ đổi dấu khi qua điểm này thì có cực trị. Nếu $f'$ cùng dương hoặc cùng âm ở hai phía thì không có cực trị tại đó.")),
                     ("examples", List(&[
                         Object(&[
                             ("prompt", Text("Xét $f(x)=-x^2+4x$. Tìm điểm cực trị và loại điểm dừng của $g(x)=x^3$.")),
@@ -23,7 +23,7 @@ pub(super) static LOP12: Node = Object(&[
                                     ("why", Text("Hàm đa thức có đạo hàm mọi nơi. Điểm cực trị, nếu có, phải làm đạo hàm bằng $0$.")),
                                 ]),
                                 Object(&[
-                                    ("claim", Text("Đạo hàm $f'(1)$ bằng $2>0$ và $f'(3)$ bằng $-2<0$, nên $f'$ đổi từ dương sang âm. Điểm $x=2$ là điểm cực đại.")),
+                                    ("claim", Text("Ta có $f'(1)$ bằng $2>0$ và $f'(3)$ bằng $-2<0$. Vì $f'$ là hàm bậc nhất có nghiệm 2 nên đạo hàm đổi từ dương sang âm tại đó. Hàm số đạt cực đại tại $x=2$.")),
                                     ("why", Text("Đổi dấu của đạo hàm là điều kiện đủ. Với $g(x)=x^3$, $g'(0)=0$ nhưng $g'$ không đổi dấu, nên $x=0$ không phải cực trị.")),
                                 ]),
                             ])),
@@ -72,7 +72,7 @@ pub(super) static LOP12: Node = Object(&[
                 Object(&[
                     ("id", Text("gtln")),
                     ("title", Text("Giá trị lớn nhất và giá trị nhỏ nhất trên một đoạn")),
-                    ("summary", Text("Hàm liên tục trên đoạn $[a;b]$ đạt giá trị lớn nhất và giá trị nhỏ nhất. Nếu đạo hàm chỉ bằng $0$ tại những điểm trong đoạn, so sánh giá trị tại các điểm đó và tại hai đầu mút.")),
+                    ("summary", Text("Hàm liên tục trên đoạn $[a;b]$ đạt giá trị lớn nhất và nhỏ nhất. Hãy so sánh giá trị ở hai đầu mút và tại các điểm bên trong mà đạo hàm bằng $0$ hoặc không tồn tại.")),
                     ("examples", List(&[
                         Object(&[
                             ("prompt", Text("Tìm giá trị lớn nhất và giá trị nhỏ nhất của $f(x)=-x^2+4x$ trên $[0;3]$.")),
@@ -136,7 +136,7 @@ pub(super) static LOP12: Node = Object(&[
                                 ]),
                                 Object(&[
                                     ("claim", Text("Khi $x\\to 1^+$, tử tiến tới $3$ và mẫu $x^2-1=(x-1)(x+1)$ tiến tới $0$ vì $x-1\\to 0^+$ còn $x+1\\to 2>0$. Vậy $\\lim_{x\\to 1^+}\\frac{2x^2+1}{x^2-1}=+\\infty$. Khi $x\\to 1^-$, mẫu tiến tới $0^-$, nên giới hạn bên trái bằng $-\\infty$.")),
-                                    ("why", Text("Tử hữu hạn khác $0$ và mẫu tiến tới $0$ theo một phía thì thương ra vô cực về phía dấu của mẫu.")),
+                                    ("why", Text("Nếu tử tiến tới một số hữu hạn lớn hơn $0$ và mẫu tiến tới $0$ từ một phía, thương tiến tới vô cực cùng dấu với mẫu.")),
                                 ]),
                                 Object(&[
                                     ("claim", Text("Khi $x\\to -1^-$, nhân tử $x+1\\to 0^-$ và $x-1\\to -2$, mẫu tiến tới $0^+$, tử tiến tới $3$, nên giới hạn bên trái bằng $+\\infty$. Khi $x\\to -1^+$, mẫu tiến tới $0^-$, nên giới hạn bên phải bằng $-\\infty$.")),
@@ -393,7 +393,7 @@ pub(super) static LOP12: Node = Object(&[
                 Object(&[
                     ("id", Text("the-tich-tp")),
                     ("title", Text("Ứng dụng tích phân: thể tích")),
-                    ("summary", Text("Khối tròn xoay sinh bởi hình phẳng $0\\le y\\le f(x)$, $a\\le x\\le b$, khi quay quanh trục hoành, có thể tích $\\pi\\int_a^b \\bigl(f(x)\\bigr)^2\\,\\mathrm{d}x$ nếu $f$ liên tục.")),
+                    ("summary", Text("Khi quay miền $0\\le y\\le f(x)$, $a\\le x\\le b$ quanh trục hoành, thể tích khối tròn xoay là $\\pi\\int_a^b \\bigl(f(x)\\bigr)^2\\,\\mathrm{d}x$ nếu $f$ liên tục và không âm trên đoạn đang xét.")),
                     ("examples", List(&[
                         Object(&[
                             ("prompt", Text("Hình $0\\le y\\le x$ trên $[0;1]$ quay quanh trục hoành. Tính thể tích khối tròn xoay.")),
@@ -527,7 +527,7 @@ pub(super) static LOP12: Node = Object(&[
                             ("why", Text("Điểm thuộc mặt phẳng khi và chỉ khi thỏa phương trình.")),
                         ]),
                         Object(&[
-                            ("prompt", Text("Pháp tuyến của $2x-y+z+1=0$ có tọa độ nào? Vectơ $(1;2;0)$ có nằm trong mặt phẳng theo hướng vuông góc với pháp tuyến đó không?")),
+                            ("prompt", Text("Nêu tọa độ một vectơ pháp tuyến của mặt phẳng $2x-y+z+1=0$. Vectơ $(1;2;0)$ có vuông góc với pháp tuyến đó và do đó có phương song song với mặt phẳng không?")),
                             ("answer", Text("Một pháp tuyến là $(2;-1;1)$, và vectơ $(1;2;0)$ vuông góc với pháp tuyến này.")),
                             ("checks", List(&[Object(&[("expr", Text("2*1+(-1)*2+1*0")), ("expect", Text("0"))])])),
                             ("why", Text("Ba hệ số của $x, y, z$ là một pháp tuyến. Tích vô hướng bằng $0$ xác nhận một hướng nằm trong mặt phẳng.")),
@@ -861,25 +861,25 @@ pub(super) static LOP12: Node = Object(&[
                 Object(&[
                     ("id", Text("z-test")),
                     ("title", Text("Kiểm định z")),
-                    ("summary", Text("Với mẫu ngẫu nhiên độc lập và độ lệch chuẩn tổng thể $\\sigma>0$ đã biết, dùng $z=\\frac{\\bar x-\\mu_0}{\\sigma/\\sqrt n}$ để kiểm định $H_0$ cho rằng $\\mu=\\mu_0$. Khi tổng thể có phân phối chuẩn, kiểm định hai phía ở mức $\\alpha=5\\%$ có ngưỡng xấp xỉ $\\pm 1{,}96$.")),
+                    ("summary", Text("Kiểm định $z$ so sánh trung bình mẫu với một giá trị giả định $\\mu_0$ khi đã biết độ lệch chuẩn tổng thể $\\sigma$, hoặc khi mẫu lớn. Thống kê là $z=\\frac{\\bar x-\\mu_0}{\\sigma/\\sqrt n}$. Với mức ý nghĩa $\\alpha=5\\%$ hai phía, ngưỡng là $1,96$.")),
                     ("examples", List(&[
                         Object(&[
-                            ("prompt", Text("Lấy mẫu ngẫu nhiên gồm $36$ quan sát độc lập từ tổng thể chuẩn có $\\sigma=1$. Biết $\\bar x=7{,}5$, hãy kiểm định $H_0$ cho rằng $\\mu=8$ so với $H_1$ cho rằng $\\mu\\ne 8$ ở mức $5\\%$.")),
+                            ("prompt", Text("Mẫu $n=36$ có trung bình $\\bar x=7,5$. Giả thuyết $H_0$: $\\mu_0=8$ và $\\sigma=1$. Kiểm định ở mức $5\\%$.")),
                             ("steps", List(&[
                                 Object(&[
                                     ("claim", Text("Sai số chuẩn bằng $\\sigma/\\sqrt n=1/6$.")),
                                     ("why", Text("Sai số chuẩn đo độ dao động của trung bình mẫu, nhỏ hơn độ lệch chuẩn của từng quan sát.")),
                                 ]),
                                 Object(&[
-                                    ("claim", Text("Thống kê $z=(7{,}5-8)/(1/6)=-3$.")),
-                                    ("why", Text("Tử số là độ lệch có dấu giữa trung bình mẫu và giá trị giả định. Mẫu số là sai số chuẩn.")),
+                                    ("claim", Text("Thống kê $z=(7,5-8)/(1/6)=-3$.")),
+                                    ("why", Text("Tử là khoảng cách từ trung bình mẫu tới giá trị giả định, mẫu là sai số chuẩn.")),
                                 ]),
                                 Object(&[
                                     ("claim", Text("Vì $|z|=3>1,96$ nên bác bỏ $H_0$ ở mức $5\\%$.")),
-                                    ("why", Text("Chia mức ý nghĩa $5\\%$ đều cho hai đuôi, mỗi đuôi $2{,}5\\%$. Giá trị $|z|$ vượt ngưỡng xấp xỉ $1{,}96$.")),
+                                    ("why", Text("Ngưỡng hai phía $1,96$ ứng với $5\\%$. Giá trị tuyệt đối vượt ngưỡng thì kết luận có khác biệt.")),
                                 ]),
                             ])),
-                            ("ket", Text("Ở mức ý nghĩa $5\\%$, có đủ bằng chứng để kết luận trung bình tổng thể khác $8$.")),
+                            ("ket", Text("Trung bình khác $8$ ở mức ý nghĩa $5\\%$.")),
                             ("checks", List(&[Object(&[("expr", Text("(Rational(15,2)-8)/(1/sqrt(36))")), ("expect", Text("-3"))])])),
                         ]),
                     ])),
@@ -897,7 +897,7 @@ pub(super) static LOP12: Node = Object(&[
                             ("why", Text("Chia độ lệch chuẩn cho căn bậc hai của cỡ mẫu, tức chia $10$ cho $10$.")),
                         ]),
                         Object(&[
-                            ("prompt", Text("Mẫu $n=64$ có $\\bar x=48$, $\\mu_0=50$ và $\\sigma=8$. Tính $z$ và cho biết có bác bỏ $H_0$ trong kiểm định hai phía ở mức $5\\%$ không.")),
+                            ("prompt", Text("Mẫu $n=64$ có $\\bar x=48$, $\\mu_0=50$ và $\\sigma=8$. Tính $z$ và cho biết có bác bỏ $H_0$ ở mức $5\\%$ không.")),
                             ("answer", Text("Ta có $z=-2$ nên bác bỏ $H_0$ vì $|z|>1,96$.")),
                             ("checks", List(&[
                                 Object(&[("expr", Text("(48-50)/(8/sqrt(64))")), ("expect", Text("-2"))]),
@@ -910,8 +910,8 @@ pub(super) static LOP12: Node = Object(&[
                     ("titleEn", Text("The z-test")),
                     ("figure", Undefined),
                     ("topicId", Text("thong-ke")),
-                    ("whyTrue", Text("Khi $H_0$ đúng và tổng thể chuẩn, thống kê $z$ có phân phối chuẩn tắc. Với tổng thể không chuẩn có phương sai hữu hạn, có thể dùng xấp xỉ chuẩn nếu mẫu độc lập, cùng phân phối và đủ lớn.")),
-                    ("pitfalls", Text("Kiểm định hai phía dành $\\alpha/2$ cho mỗi đuôi. Nếu chưa biết $\\sigma$ và lấy mẫu ngẫu nhiên độc lập từ tổng thể chuẩn, dùng kiểm định $t$ với $n-1$ bậc tự do khi $n>1$ và độ lệch chuẩn mẫu dương.")),
+                    ("whyTrue", Text("Trung bình mẫu dao động quanh trung bình tổng thể theo phân phối chuẩn khi mẫu lớn. Chia khoảng lệch cho sai số chuẩn thì được một đại lượng so sánh được với ngưỡng chuẩn.")),
+                    ("pitfalls", Text("Dùng kiểm định $z$ khi chưa biết $\\sigma$ và mẫu nhỏ, hoặc quên nhân đôi mức ý nghĩa khi kiểm định hai phía. Trường hợp đó phải dùng kiểm định $t$.")),
                     ("dataNote", Undefined),
                     ("widget", Undefined),
                 ]),
@@ -1049,7 +1049,7 @@ pub(super) static LOP12: Node = Object(&[
                     ("summary", Text("Nếu $P(B)>0$ thì $P(A\\mid B)=\\frac{P(A\\cap B)}{P(B)}$. Mẫu là xác suất của điều kiện, không phải xác suất của toàn bộ không gian mẫu.")),
                     ("examples", List(&[
                         Object(&[
-                            ("prompt", Text("Gieo hai xúc xắc phân biệt. Biết tổng bằng $8$, tính xác suất có một mặt bằng $6$.")),
+                            ("prompt", Text("Gieo độc lập hai xúc xắc cân đối, phân biệt được. Biết tổng bằng $8$, tính xác suất có một mặt bằng $6$.")),
                             ("steps", List(&[
                                 Object(&[
                                     ("claim", Text("Các kết quả tổng $8$ là $(2;6)$, $(3;5)$, $(4;4)$, $(5;3)$ và $(6;2)$, có $5$ kết quả.")),
@@ -1072,7 +1072,7 @@ pub(super) static LOP12: Node = Object(&[
                             ("why", Text("Chia xác suất giao cho xác suất của điều kiện, và mẫu khác $0$.")),
                         ]),
                         Object(&[
-                            ("prompt", Text("Trong các kết quả tổng $8$ là $(3;5)$, $(4;4)$ và $(5;3)$, mỗi kết quả có tổng bằng bao nhiêu?")),
+                            ("prompt", Text("Trong các cặp có tổng $8$, xét ba cặp $(3;5)$, $(4;4)$ và $(5;3)$. Kiểm tra tổng của mỗi cặp.")),
                             ("answer", Text("Mỗi kết quả có tổng bằng $8$, và đây là ba kết quả không có mặt $6$.")),
                             ("checks", List(&[
                                 Object(&[("expr", Text("3+5")), ("expect", Text("8"))]),
@@ -1190,10 +1190,10 @@ pub(super) static LOP12: Node = Object(&[
                             ("why", Text("Tích này là tử của công thức Bayes trước khi chia cho $P(A)$.")),
                         ]),
                         Object(&[
-                            ("prompt", Text("Nếu $P(A\\mid B)=P(A)$ và $P(B)>0$, công thức Bayes cho $P(B\\mid A)$ bằng gì?")),
+                            ("prompt", Text("Nếu $P(A\\mid B)=P(A)$, $P(B)>0$ và xác suất của A cũng dương, công thức Bayes cho $P(B\\mid A)$ bằng bao nhiêu?")),
                             ("answer", Text("Kết quả bằng $P(B)$.")),
                             ("checks", List(&[Object(&[("expr", Text("(Rational(1,5)*Rational(2,5))/Rational(1,5)")), ("expect", Text("Rational(2,5)"))])])),
-                            ("why", Text("Khi xác suất có điều kiện trùng xác suất không điều kiện, Bayes trả lại đúng $P(B)$.")),
+                            ("why", Text("Khi cả hai biến cố đều có xác suất dương và biết B không làm thay đổi xác suất của A, công thức Bayes cho kết quả $P(B)$.")),
                         ]),
                     ])),
                     ("titleEn", Text("Bayes' formula")),

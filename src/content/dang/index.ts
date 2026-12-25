@@ -16,6 +16,7 @@ import { vectorDang } from "./vector.ts";
 import { thongKeDang } from "./thong-ke.ts";
 import { linearAlgebraDang } from "./linear-algebra.ts";
 import { calculusAdvancedDang } from "./calculus-advanced.ts";
+import { distributionsDang } from "./distributions.ts";
 import { probabilityAdvancedDang } from "./probability-advanced.ts";
 
 /** All topics at once, for tests and tools. Pages load one topic through load.ts. */
@@ -37,7 +38,7 @@ export const allDang: TopicDang[] = [
   thongKeDang,
   linearAlgebraDang,
   calculusAdvancedDang,
-  probabilityAdvancedDang,
+  probabilityAdvancedDang, distributionsDang,
 ];
 
 function take(found: Check[], item: { check?: Check; checks?: Check[] }): void {

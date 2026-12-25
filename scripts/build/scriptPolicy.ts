@@ -44,3 +44,4 @@ export function checkDocument(path: string, doc: string) {
     }
   }
 }
+

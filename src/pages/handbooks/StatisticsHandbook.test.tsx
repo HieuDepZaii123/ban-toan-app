@@ -1,3 +1,5 @@
+import { fireEvent } from "@testing-library/react";
+import { vi } from "vitest";
 import katex from "katex";
 import { expect, test } from "vitest";
 import { pages } from "../../content/statisticsHandbook.json";
@@ -33,4 +35,23 @@ test("ANOVA can be found and opened directly", () => {
 test("the five self-check solutions are initially hidden", () => {
   const { container } = renderAt("/so-cong-thuc?xstk=25", <FormulaPage />);
   expect(container.querySelectorAll("article details:not([open])")).toHaveLength(5);
+});
+
+test("conditional frequency uses only retained rolls", () => {
+  const view = renderAt("/so-cong-thuc?xstk=4", <FormulaPage />);
+  const random = vi.spyOn(Math, "random").mockReturnValue(0.9)
+    .mockReturnValueOnce(0).mockReturnValueOnce(0).mockReturnValueOnce(0);
+  try {
+    fireEvent.click(view.getByText("Gieo thêm 100 lượt"));
+    expect(view.container).toHaveTextContent("1/2 ≈ 50%");
+    fireEvent.click(view.getByText("Đặt lại"));
+    fireEvent.click(view.getByText("Gieo thêm 100 lượt"));
+    expect(view.container).toHaveTextContent("Đã gieo 100 lượt, giữ 0 lượt");
+  } finally { random.mockRestore(); }
+});
+
+test("changing the maximum preserves the middle pair", () => {
+  const view = renderAt("/so-cong-thuc?xstk=9", <FormulaPage />);
+  fireEvent.change(view.getByRole("slider"), {target:{value:"12"}});
+  expect(view.container).toHaveTextContent("8 = 5. Trung vị = (4 + 5) / 2 = 4,5. Điểm 12 không vượt");
 });

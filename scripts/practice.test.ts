@@ -29,20 +29,27 @@ for (const item of sharedDrill.slice(26)) {
 
 const HAND = ["l1-cong", "l1-tru", "l1-qua", "l1-lon"];
 assert.deepEqual(handPractice.slice(0, 4).map((item) => item.id), HAND);
-assert.equal(handPractice.length, 48);
-assert.deepEqual(gradePractice.slice(0, 48), handPractice);
-assert.equal(gradePractice.length, 48 + 9 * 100 + 3 * 150 + 60);
+const handCounts = [9, 9, 9, 9, 9, 9, 9, 13, 17, 25, 31, 51];
+assert.equal(handPractice.length, 200);
+for (let grade = 1; grade <= 12; grade++) {
+  const apps = questionsForGrade(grade).filter(q => q.id.startsWith(`l${grade}-vd-`));
+  assert.equal(apps.length, 2);
+  assert.equal(checkMarked(apps), 2);
+  for (const q of apps) assert.ok(dangOf(grade, q.id), q.id);
+}
+assert.deepEqual(gradePractice.slice(0, handPractice.length), handPractice);
+assert.equal(gradePractice.length, handPractice.length + 9 * 100 + 3 * 150 + 60);
 for (let grade = 1; grade <= 9; grade += 1) {
   const rows = questionsForGrade(grade);
-  assert.equal(handPractice.filter((item) => item.grade === grade).length, 4, `lớp ${grade} câu viết tay`);
-  assert.equal(rows.length, grade <= 3 ? 124 : 104, `lớp ${grade}: số câu không đúng`);
+  assert.equal(handPractice.filter((item) => item.grade === grade).length, handCounts[grade - 1], `lớp ${grade} câu viết tay`);
+  assert.equal(rows.length, handCounts[grade - 1]! + (grade <= 3 ? 120 : 100), `lớp ${grade}: số câu không đúng`);
   assert.ok(rows.every((item) => item.grade === grade), `lớp ${grade} lẫn lớp khác`);
   checkShape(rows, `lớp ${grade}`);
 }
 for (let grade = 10; grade <= 12; grade += 1) {
   const rows = questionsForGrade(grade);
-  assert.equal(handPractice.filter((item) => item.grade === grade).length, 4, `lớp ${grade} câu viết tay`);
-  assert.equal(rows.length, 154, `lớp ${grade} cần 4 câu viết tay và 150 câu sinh`);
+  assert.equal(handPractice.filter((item) => item.grade === grade).length, handCounts[grade - 1], `lớp ${grade} câu viết tay`);
+  assert.equal(rows.length, handCounts[grade - 1]! + 150, `lớp ${grade} cần 150 câu sinh`);
   assert.ok(rows.every((item) => item.grade === grade), `lớp ${grade} lẫn lớp khác`);
   checkShape(rows, `lớp ${grade}`);
 }
@@ -58,7 +65,8 @@ const restoredTemplates = {
   do: [3, "d3-do"],
 } as const;
 const keys = new Set(Object.keys(restoredTemplates));
-const legacy = gradePractice.filter((q) => !keys.has(templateKeyOf(q.id)));
+const additions = new Set(handPractice.slice(48));
+const legacy = gradePractice.filter((q) => !additions.has(q) && !keys.has(templateKeyOf(q.id)));
 assert.equal(legacy.length, 1398);
 // The current IDs separate grade practice from THPT. All generated upper-grade rows
 // must still resolve to the same templates, categories and display order as the original IDs.
@@ -186,6 +194,6 @@ const rows = [
   ...thpt,
   ...sympyRows(gradePractice),
 ];
-execFileSync("python3", ["scripts/practice_sympy.py"], { input: JSON.stringify(rows), stdio: ["pipe", "inherit", "inherit"] });
+execFileSync(process.platform === "win32" ? "python" : "python3", ["scripts/practice_sympy.py"], { input: JSON.stringify(rows), stdio: ["pipe", "inherit", "inherit"] });
 console.log("practice bank ok");
 

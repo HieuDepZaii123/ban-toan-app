@@ -42,7 +42,7 @@ export const analyticKnowledge: TopicKnowledge = {
     {
       title: "Hệ tọa độ trong không gian",
       items: [
-        { kind: "dinh-nghia", title: "Hệ trục tọa độ ba chiều", text: R`Gồm ba trục $Ox$, $Oy$, $Oz$ đôi một vuông góc tại gốc $O$. Điểm $M(x;y;z)$ ứng với vectơ $\overrightarrow{OM}=(x;y;z)$. Mọi công thức trong mặt phẳng đều có bản sao trong không gian với thêm thành phần $z$.` },
+        { kind: "dinh-nghia", title: "Hệ trục tọa độ ba chiều", text: R`Gồm ba trục $Ox$, $Oy$, $Oz$ đôi một vuông góc tại gốc $O$. Điểm $M(x;y;z)$ ứng với vectơ $\overrightarrow{OM}=(x;y;z)$. Với khoảng cách và trung điểm, ta mở rộng công thức trong mặt phẳng bằng cách thêm thành phần $z$.` },
         { kind: "cong-thuc", title: "Khoảng cách, trung điểm", text: R`$AB=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2+(z_B-z_A)^2}$. Trung điểm của $AB$ có tọa độ là trung bình cộng từng thành phần của $A$ và $B$.` },
         { kind: "cong-thuc", title: "Tích có hướng", text: R`Với $\vec{a}=(a_1;a_2;a_3)$ và $\vec{b}=(b_1;b_2;b_3)$ thì $[\vec{a},\vec{b}]=(a_2b_3-a_3b_2;\,a_3b_1-a_1b_3;\,a_1b_2-a_2b_1)$. Vectơ này vuông góc với cả $\vec{a}$ và $\vec{b}$, và độ dài của nó là diện tích hình bình hành dựng trên hai vectơ.` },
         { kind: "luu-y", text: R`Tích có hướng là một vectơ, còn tích vô hướng là một số. Đổi thứ tự hai vectơ thì tích có hướng đổi dấu: $[\vec{b},\vec{a}]=-[\vec{a},\vec{b}]$.` },
@@ -57,7 +57,7 @@ export const analyticKnowledge: TopicKnowledge = {
         { kind: "cach-lam", title: "Mặt phẳng qua ba điểm", text: R`Với ba điểm $A,B,C$ không thẳng hàng, lấy pháp tuyến là $[\overrightarrow{AB},\overrightarrow{AC}]$ rồi viết phương trình qua $A$. Cách này tránh phải giải hệ ba ẩn.` },
         { kind: "cong-thuc", title: "Khoảng cách từ điểm đến mặt phẳng", text: R`Khoảng cách từ $M(x_0;y_0;z_0)$ đến $Ax+By+Cz+D=0$ là $\frac{|Ax_0+By_0+Cz_0+D|}{\sqrt{A^2+B^2+C^2}}$.` },
         { kind: "cong-thuc", title: "Góc giữa hai mặt phẳng", text: R`$\cos\varphi=\frac{|\vec{n}_1\cdot\vec{n}_2|}{|\vec{n}_1|\,|\vec{n}_2|}$ với $\vec{n}_1,\vec{n}_2$ là hai pháp tuyến. Góc giữa hai mặt phẳng không vượt quá $90^\circ$.` },
-        { kind: "tinh-chat", title: "Song song và vuông góc", text: R`Hai mặt phẳng song song khi hai pháp tuyến cùng phương, và vuông góc khi $\vec{n}_1\cdot\vec{n}_2=0$. Hai mặt phẳng song song cách nhau một khoảng bằng khoảng cách từ một điểm của mặt này đến mặt kia.` },
+        { kind: "tinh-chat", title: "Song song và vuông góc", text: R`Hai mặt phẳng có pháp tuyến cùng phương thì song song hoặc trùng nhau. Chúng vuông góc khi $\vec{n}_1\cdot\vec{n}_2=0$. Khoảng cách giữa hai mặt phẳng song song bằng khoảng cách từ một điểm bất kỳ của mặt phẳng này đến mặt phẳng kia.` },
         { kind: "vi-du", text: R`Khoảng cách từ $A(1;2;3)$ đến $2x-y+2z-3=0$ là $\frac{|2-2+6-3|}{\sqrt{4+1+4}}=\frac{3}{3}=1$. Mặt phẳng qua $A(1;0;0)$, $B(0;1;0)$, $C(0;0;1)$ có pháp tuyến $[(-1;1;0),(-1;0;1)]=(1;1;1)$ nên là $x+y+z-1=0$.` },
         { kind: "vi-du", text: R`Hai mặt phẳng $x+y+z-1=0$ và $z=0$ có pháp tuyến $(1;1;1)$ và $(0;0;1)$, nên $\cos\varphi=\frac{1}{\sqrt{3}\cdot 1}=\frac{\sqrt{3}}{3}$.` },
       ],
@@ -98,7 +98,7 @@ export const analyticKnowledge: TopicKnowledge = {
     R`Mặt cầu $(x-a)^2+(y-b)^2+(z-c)^2=R^2$; mặt phẳng cắt mặt cầu theo đường tròn bán kính $\sqrt{R^2-d^2}$.`,
   ],
   lienQuan: [
-    { id: "vector", vi: R`Pháp tuyến, chỉ phương, tích vô hướng và tích có hướng đều là vectơ; mọi công thức ở đây dựa trên chúng.` },
+    { id: "vector", vi: R`Vectơ pháp tuyến và vectơ chỉ phương giúp xác định phương của hình. Tích vô hướng của hai vectơ là một số. Tích có hướng của hai vectơ trong không gian ba chiều là một vectơ.` },
     { id: "quadratic", vi: R`Điều kiện cắt, tiếp xúc hay không giao của đường thẳng với đường tròn là điều kiện về biệt thức của phương trình bậc hai.` },
     { id: "triangle", vi: R`Khoảng cách và góc tính bằng tọa độ cho cùng kết quả như tính bằng hình học trong chuyên đề Hình phẳng và không gian.` },
   ],

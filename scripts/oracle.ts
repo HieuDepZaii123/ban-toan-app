@@ -89,6 +89,18 @@ function addedFixed(): Record<string, Choice> {
 
 const FIXED: Record<string, Choice> = {
   ...addedFixed(),
+  "distributions-1": both("8"),
+  "distributions-2": both("3"),
+  "distributions-3": both("2"),
+  "distributions-4": both("3"),
+  "distributions-5": both("7"),
+  "distributions-6": both("6"),
+  "distributions-7": both("3"),
+  "distributions-8": both("4"),
+  "distributions-9": both("8"),
+  "distributions-10": both("4"),
+  "distributions-11": both("4"),
+  "distributions-12": both("25"),
   "quad-delta": {
     vi: "Parabol tiếp xúc trục Ox tại đúng một điểm",
     en: "The parabola touches the x-axis at exactly one point",

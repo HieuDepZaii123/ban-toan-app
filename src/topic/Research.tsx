@@ -1,5 +1,6 @@
 import { lazy, Suspense, useState, type ComponentType } from "react";
 import { lessonBounds } from "../research/bounds.ts";
+import { A } from "../lib/route.tsx";
 import { STUDY_ROWS, studyDone } from "../research/done.ts";
 import { studiesFor } from "../research/index.ts";
 import type { Study } from "../research/types.ts";
@@ -43,6 +44,7 @@ function StudyList({ topicId, studies }: { topicId: string; studies: Study[] }) 
   return (
     <section className="study" aria-labelledby="study-list-title">
       <h2 id="study-list-title">{t(lang, "Nghiên cứu", "Research")}</h2>
+      <p><A href={`/nghien-cuu?muc=${topicId}`}>{t(lang, "Dự án nghiên cứu chuyên đề", "Topic research projects")}</A></p>
       <p className="note">
         {t(
           lang,

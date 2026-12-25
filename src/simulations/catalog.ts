@@ -42,6 +42,7 @@ export const topicSimulations = {
   "linear-algebra": ["Ma trận biến đổi hình vuông", "Transform a square with a matrix", 1],
   "calculus-advanced": ["Gradient trên bản đồ đường mức", "Gradient on a contour map", 2],
   "probability-advanced": ["Phân phối của trung bình mẫu", "The distribution of sample means", 4],
+  distributions: ["Mô phỏng phân phối thường gặp", "Simulating common distributions", 2],
 } satisfies Record<CardId, [string, string, number]>;
 
 type Entry = { id: SimulationId; title: Label; lesson: string; subject: Label; group: Label };
