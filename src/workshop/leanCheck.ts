@@ -1,4 +1,4 @@
-import type {FigureLink, Named} from "./linkedFigures.ts";
+import type {BoardRequest, BoardResult, LeanScope} from "./boardRequest.ts";
 import type {Relation} from "./symbolic.ts";
 
 export const LEAN_KINDS = [
@@ -18,32 +18,27 @@ export function isLeanKind(kind: Relation): kind is LeanKind {
 }
 
 export type LeanResult =
-  | {status: "verified" | "rejected"; scope: "construction" | "snapshot"}
-  | {status: "unavailable"};
+  | {status: "verified" | "rejected"; scope: LeanScope}
+  | {status: "catalog" | "invalid" | "busy" | "unavailable"};
 
-// Send only labels, numeric coordinates and construction links to the local
-// server. The server builds the Lean source itself from fixed templates.
-export async function checkBoardLean(
-  kind: LeanKind,
-  path: Named[],
-  links: FigureLink[],
-): Promise<LeanResult> {
+// makeBoardRequest keeps just the points and links needed by the goal.
+export async function checkBoardLean(request: BoardRequest): Promise<LeanResult> {
   try {
     const res = await fetch("/api/board-lean", {
       method: "POST",
       headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({
-        kind,
-        path: path.map(({name, x, y}) => ({name, x, y})),
-        links: links.map(({shape, anchors, outputs}) => ({shape, anchors, outputs})),
-      }),
+      body: JSON.stringify(request),
     });
+    if (res.status === 400) return {status: "invalid"};
+    if (res.status === 429) return {status: "busy"};
     if (!res.ok) return {status: "unavailable"};
     const data: unknown = await res.json();
     if (!data || typeof data !== "object") return {status: "unavailable"};
-    const {scope, verified} = data as {scope?: unknown; verified?: unknown};
-    if ((scope !== "construction" && scope !== "snapshot") || typeof verified !== "boolean")
+    const {scope, verified, via} = data as Partial<BoardResult>;
+    if (scope !== (request.links.length ? "construction" : "snapshot") || typeof verified !== "boolean")
       return {status: "unavailable"};
+    if (via !== undefined)
+      return {status: via === "catalog" && scope === "construction" && verified ? "catalog" : "unavailable"};
     return {status: verified ? "verified" : "rejected", scope};
   } catch {
     return {status: "unavailable"};

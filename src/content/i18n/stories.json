@@ -1891,5 +1891,50 @@
    "おさらを 3まい かいて、どの おさらにも まるを ふたつずつ かこう。まるは ぜんぶで なんこ？",
    "6こだよ。2こと 2こと 2こだね。"
   ]
+ },
+ {
+  "ids": [
+   "dinh-luong"
+  ],
+  "fr": [
+   "Si le prix passe de 10 à 12, le gain de 2 se compare aux 10 de départ.",
+   "Quel pourcentage représentent ces 2 ?",
+   "2 sur 10, soit 20 %."
+  ],
+  "ja": [
+   "10 から 12 に増えたら、増えた 2 を最初の 10 と比べます。",
+   "何パーセント増えましたか。",
+   "10 分の 2 なので 20% です。"
+  ]
+ },
+ {
+  "ids": [
+   "thuat-toan"
+  ],
+  "fr": [
+   "Pour trouver une page, ouvre le livre au milieu. Le numéro indique quelle moitié garder.",
+   "Tu cherches la page 7 et tu vois la page 10. Vers où vas-tu ?",
+   "Vers le début du livre."
+  ],
+  "ja": [
+   "本の真ん中を開くと、探すページがどちらにあるか分かります。",
+   "7 ページを探しています。10 ページを開いたら、どちらへ進みますか。",
+   "前のページに戻ります。"
+  ]
+ },
+ {
+  "ids": [
+   "lap-trinh-web"
+  ],
+  "fr": [
+   "Un navigateur demande des fichiers à un serveur puis les assemble pour afficher la page.",
+   "Si une page contient trois images de 10 ko chacune, combien pèsent les images au total ?",
+   "30 ko, sans compter les autres fichiers."
+  ],
+  "ja": [
+   "ブラウザはサーバーからファイルを受け取り、ページを表示します。",
+   "10 kB の画像が 3 枚あります。画像だけの合計は何 kB ですか。",
+   "ほかのファイルを除いて 30 kB です。"
+  ]
  }
 ]

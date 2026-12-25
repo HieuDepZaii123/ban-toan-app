@@ -1,3 +1,4 @@
+import { ChapterInsight } from "./ChapterInsight.tsx";
 import { matchesGradeAnswer } from "./gradeAnswer.ts";
 import { applicationFor } from "../content/grades/applications.ts";
 import { Everyday } from "../content/i18n/Everyday.tsx";
@@ -19,6 +20,7 @@ import { useLang } from "../ui/useLang.ts";
 import { Recall } from "../study/Recall.tsx";
 import { lessonSolids } from "./lessonSolids.ts";
 import { GradeFigure } from "./GradeFigure.tsx";
+import { ApplicationFigure } from "./illustrations/ApplicationFigure.tsx";
 import { GradeWidgetView } from "./GradeWidgets.tsx";
 import { doneCount, markDone, readDone } from "./progress.ts";
 import { gradeSimulation, titleFor } from "../simulations/catalog.ts";
@@ -107,7 +109,7 @@ export function GradeDesk() {
       </Suspense>
     </PageFrame>
   );
-  return <LessonView reading={reading} key={found.lesson.id} book={book} chapterTitle={tr(lang, found.chapter)} lesson={found.lesson} />;
+  return <LessonView reading={reading} key={found.lesson.id} book={book} chapterId={found.chapter.id} chapterTitle={tr(lang, found.chapter)} lesson={found.lesson} />;
 }
 
 function useDone(): string[] {
@@ -200,6 +202,7 @@ function GradeIndex({ book }: { book: GradeBook }) {
         <section key={chapter.id} className="stream">
           <h2><MathText text={tr(lang, chapter)} /></h2>
           <p><A href={`/nghien-cuu?lop=${book.grade}&muc=c-${chapter.id}`}>{t(ui, "Dự án nghiên cứu của chương", "Chapter research project")}</A></p>
+          <ChapterInsight book={book} chapterId={chapter.id} />
           <div className="study-list">
             {chapter.lessons.map((lesson) => {
               const ready = done.includes(`${book.grade}/${lesson.id}`);
@@ -248,7 +251,7 @@ const gradeLabs = {
   "hoc-may-12": "tune",
 } as const;
 
-function LessonView({ book, chapterTitle, lesson, reading }: { reading: ReturnType<typeof useReading>; book: GradeBook; chapterTitle: string; lesson: GradeBook["chapters"][number]["lessons"][number] }) {
+function LessonView({ book, chapterId, chapterTitle, lesson, reading }: { chapterId: string; reading: ReturnType<typeof useReading>; book: GradeBook; chapterTitle: string; lesson: GradeBook["chapters"][number]["lessons"][number] }) {
   const lang = useLang();
   const ui = useInterfaceLanguage();
   const lab = gradeLabs[lesson.id as keyof typeof gradeLabs];
@@ -309,6 +312,7 @@ function LessonView({ book, chapterTitle, lesson, reading }: { reading: ReturnTy
       {lesson.examples.map((example, index) => (
         <ExampleBlock key={example.prompt} example={example} index={index} />
       ))}
+      <ChapterInsight book={book} chapterId={chapterId} lessonId={lesson.id} comparing={reading.comparing} />
       <article className="tool-card">
         <h2>{t(ui, "Tự luyện", "Practice")}</h2>
         <div className="grade-tally" aria-live="polite">
@@ -332,7 +336,8 @@ function LessonView({ book, chapterTitle, lesson, reading }: { reading: ReturnTy
       {application && <article className="tool-card" id="van-dung">
         <h2>Bài tập vận dụng</h2>
         <p className="lecture-note">Nhập kết quả bằng số, không kèm đơn vị. Bài này không tính vào điểm tự luyện.</p>
-        <DrillBlock drill={application} index={lesson.drills.length} correct={applied} onCorrect={() => setApplied(true)} />
+        <DrillBlock drill={application} index={lesson.drills.length} correct={applied} onCorrect={() => setApplied(true)}
+          illustration={book.grade + "/" + lesson.id} />
       </article>}
       <nav className="grade-nav" aria-label={t(ui, "Chuyển bài", "Lesson navigation")}>
         {previous && <A href={`/kien-thuc/${book.grade}/${previous.id}`}>
@@ -373,7 +378,7 @@ function ExampleBlock({ example, index }: { example: GradeExample; index: number
   );
 }
 
-function DrillBlock({ drill, index, correct, onCorrect }: { drill: GradeDrill; index: number; correct: boolean; onCorrect: () => void }) {
+function DrillBlock({ drill, index, correct, onCorrect, illustration }: { drill: GradeDrill; index: number; correct: boolean; onCorrect: () => void; illustration?: string }) {
   const ui = useInterfaceLanguage();
   const [open, setOpen] = useState(false);
   const [hints, setHints] = useState(0);
@@ -384,6 +389,7 @@ function DrillBlock({ drill, index, correct, onCorrect }: { drill: GradeDrill; i
         <b>{t(ui, `Bài ${index + 1}.`, `Exercise ${index + 1}.`)}</b> {drill.stars ? <span aria-label={t(ui, `Độ khó ${drill.stars} trên 3`, `Difficulty ${drill.stars} of 3`)}>{"★".repeat(drill.stars)} </span> : null}
         <MathText text={drill.prompt} />
       </p>
+      {illustration && <ApplicationFigure lesson={illustration} />}
       {drill.ask ? <AskForm ask={drill.ask} index={index} correct={correct} onCorrect={onCorrect} onNote={setNote} /> :
         <p className="lecture-note">{correct ? t(ui, "Đã tự đối chiếu", "Self-reviewed")
           : t(ui, "Thử giải rồi mở đáp án để tự đối chiếu.", "Try it first, then reveal the answer to check your work.")}</p>}

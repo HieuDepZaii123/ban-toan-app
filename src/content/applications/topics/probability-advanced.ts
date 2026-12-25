@@ -156,7 +156,7 @@ const bank: Applications = {
       vi: ["Tập kiểm tra gồm 150 ảnh mèo và 50 ảnh chó. Mô hình đoán đúng 164 ảnh. Độ chính xác cao hơn cách luôn đoán lớp đa số bao nhiêu điểm phần trăm?", "Tính số ảnh đúng khi luôn đoán mèo rồi so sánh hai tỉ lệ trên cùng tập kiểm tra.", "Luôn đoán mèo cho $150/200=75\\%$. Mô hình đạt $164/200=82\\%$, cao hơn $82-75=7$ điểm phần trăm."],
       en: ["A test set contains 150 cat photos and 50 dog photos. A model gets 164 correct. By how many percentage points does its accuracy exceed the majority-class baseline?", "Find the correct count for always predicting cat and compare both rates on the same test set.", "Always predicting cat gives $150/200=75\\%$. The model scores $164/200=82\\%$, a gain of $82-75=7$ percentage points."],
     },
-    "Sai số của dự đoán tự tin": {
+    "Cái giá của một dự đoán sai đầy tự tin": {
       answer: 4,
       vi: ["Với cùng một mẫu, xác suất gán cho lớp đúng giảm từ $1/2$ xuống $1/16$. Mất mát $-\\ln p$ mới gấp bao nhiêu lần mất mát cũ?", "Viết cả hai xác suất dưới dạng lũy thừa của 2 rồi lấy tỉ số hai mất mát.", "Mất mát cũ là $\\ln2$, còn mất mát mới là $\\ln16=4\\ln2$. Tỉ số là 4."],
       en: ["For the same example, the probability assigned to the correct class drops from $1/2$ to $1/16$. How many times as large is the new loss $-\\ln p$ as the old loss?", "Write both probabilities as powers of 2 and take the ratio of the losses.", "The old loss is $\\ln2$ and the new loss is $\\ln16=4\\ln2$. Their ratio is 4."],

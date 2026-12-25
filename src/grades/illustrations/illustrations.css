@@ -1,0 +1,64 @@
+.exercise-sketch {
+  width: min(100%, 510px);
+  margin: 14px auto 18px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fffcf4;
+  overflow: hidden;
+  break-inside: avoid;
+}
+.exercise-sketch > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: "Be Vietnam Pro", "Segoe UI", sans-serif;
+  background-image: radial-gradient(circle, #23665b18 .85px, transparent 1px);
+  background-size: 16px 16px;
+}
+.sketch-controls:not([hidden]) {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 2px 12px 2px 6px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-top: 1px solid var(--line);
+}
+.sketch-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  border-radius: 7px;
+  font: 600 .84rem/1.3 "Be Vietnam Pro", "Segoe UI", sans-serif;
+  padding: 6px;
+  min-height: 44px;
+  min-width: 8em;
+  color: inherit;
+  cursor: pointer;
+}
+.sketch-controls button[data-playing="true"] path:first-child,
+.sketch-controls button:not([data-playing="true"]) path:last-child { display: none; }
+.sketch-controls input[type="range"] {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  accent-color: var(--accent);
+  background: transparent;
+  cursor: pointer;
+}
+.sketch-controls :focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+#van-dung, #van-dung .grade-ask label { min-width: 0; }
+#van-dung .grade-ask label { display: grid; gap: 6px; }
+#van-dung .grade-ask { align-items: end; }
+@media print {
+  .sketch-controls:not([hidden]) { display: none; }
+}

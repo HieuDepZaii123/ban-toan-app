@@ -1,12 +1,16 @@
 import { useReading } from "../content/i18n/useReading.ts";
-import { useEffect } from "react";
+import { useContext, useEffect, useRef } from "react";
 import { A } from "../lib/route.tsx";
+import { RouteContext } from "../lib/routeContext.ts";
 import { uiText as t, useInterfaceLanguage } from "../ui/interfaceLanguage.ts";
+import { useLang } from "../ui/useLang.ts";
 import { LectureVideos } from "../topic/LectureVideos.tsx";
 import { SiteHeader } from "../ui/SiteHeader.tsx";
 import { SiteFooter } from "../ui/SiteFooter.tsx";
 import { scienceById, sciences, type ScienceId } from "./catalog.ts";
 import { ScienceStudy } from "./ScienceStudy.tsx";
+import { StudySkillsPanel } from "./Fieldwork.tsx";
+import { tracks, trackTitles } from "./fieldwork/index.ts";
 
 export function ScienceDesk({ path }: { path: string }) {
   const lang = useInterfaceLanguage();
@@ -46,6 +50,14 @@ export function ScienceDesk({ path }: { path: string }) {
 function ScienceHome() {
   const { translate } = useReading("science");
   const lang = useInterfaceLanguage();
+  const contentLang = useLang();
+  const route = useContext(RouteContext);
+  const skills = useRef<HTMLElement>(null);
+  const search = route?.search ?? (typeof window === "undefined" ? "" : window.location.search);
+  const skillsLinked = new URLSearchParams(search).get("phan") === "ky-nang";
+  useEffect(() => {
+    if (skillsLinked) skills.current?.scrollIntoView?.({ block: "start" });
+  }, [skillsLinked]);
   return (
     <>
       <p className="kicker">{t(lang, "Khoa học", "Science")}</p>
@@ -53,8 +65,8 @@ function ScienceHome() {
       <p className="lead">
         {t(
           lang,
-          "Từ lập trình, dữ liệu, vật lý, hóa học và sinh học đến thống kê, tài chính, kế toán, đời sống và học máy. Mỗi mảng có nội dung theo ba mức.",
-          "From programming, data, physics, chemistry and biology to statistics, finance, accounting, everyday life and machine learning. Each area offers three levels of study.",
+          "Từ lập trình, dữ liệu, vật lý, hóa học và sinh học đến thống kê, tài chính, kế toán, đời sống và học máy. Mỗi mảng có nội dung theo ba mức, tình huống thực tế, dự án thực hành và kỹ năng học.",
+          "From programming, data, physics, chemistry and biology to statistics, finance, accounting, everyday life and machine learning. Each area offers three levels of study, case studies, an applied project and study skills.",
         )}
       </p>
       <div className="science-list">
@@ -67,6 +79,16 @@ function ScienceHome() {
           </A>
         ))}
       </div>
+      <section className="fieldwork-block science-skills-home" id="ky-nang" ref={skills} aria-label={t(lang, "Kỹ năng học", "Study skills")}>
+        <StudySkillsPanel lang={contentLang} />
+        <nav className="fieldwork-track-links" aria-label={t(lang, "Mẹo học theo từng mảng", "Study tips by area")}>
+          {tracks.map((track) => (
+            <A key={track} href={`/khoa-hoc/${track}?phan=ky-nang`}>
+              {t(lang, trackTitles[track][0], trackTitles[track][1])}
+            </A>
+          ))}
+        </nav>
+      </section>
     </>
   );
 }

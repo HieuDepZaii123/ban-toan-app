@@ -20,6 +20,8 @@ import { t } from "../lib/text.ts";
 import { useLang } from "../ui/useLang.ts";
 import { FinanceLab } from "./FinanceLab.tsx";
 import { scienceFoundations } from "./scienceFoundations.ts";
+import { EconomicsMathLab } from "./EconomicsMathLab.tsx";
+import { ScienceFieldwork } from "./Fieldwork.tsx";
 
 const LAYERS = [
   ["basic", "Cơ bản", "Foundations"],
@@ -35,7 +37,7 @@ export function ScienceStudy({ id }: { id: ScienceId }) {
   const [layer, setLayer] = useState<(typeof LAYERS)[number][0]>("basic");
   const reading = useReading("science");
   const intro = <Everyday id={id} reading={reading} />;
-  if (id === "python") return <>{intro}<ProgrammingDesk translate={reading.translate} lang={lang} levels={LAYERS} /></>;
+  if (id === "python") return <>{intro}<ProgrammingDesk translate={reading.translate} lang={lang} levels={LAYERS} /><ScienceFieldwork id={id} /></>;
   return (
     <section className="sang-tao" aria-label={uiText(reading.language, "Bài luyện", "Practice")}>
       {intro}
@@ -53,6 +55,7 @@ export function ScienceStudy({ id }: { id: ScienceId }) {
           </ul>
         </section>
       ) : null}
+      {id === "kinh-te" && <EconomicsMathLab lang={lang} />}
       {id === "vat-ly" && <PhysicsConceptsLab lang={lang} />}
       {id === "vat-ly" && <PricePhysicsBridge lang={lang} />}
       <div className="read-switch" role="tablist" aria-label={uiText(reading.language, "Mức bài", "Lesson level")}>
@@ -69,6 +72,7 @@ export function ScienceStudy({ id }: { id: ScienceId }) {
       <LayerBody language={reading.language} key={id + layer} layer={translateLayer(lesson[layer], reading.translate)} lang={lang} />
       {id === "ke-toan" && layer === "adv" && <NotebookLab lang={lang} />}
       {id === "tai-chinh" ? <><FinanceLab /><RegressionLab /></> : null}
+      <ScienceFieldwork id={id} />
     </section>
   );
 }

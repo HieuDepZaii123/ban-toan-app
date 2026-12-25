@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { t } from "../lib/text.ts";
 import { MathText } from "../ui/MathText.tsx";
 import { useLang } from "../ui/useLang.ts";
@@ -31,19 +31,19 @@ export function GeoQuiz({ onShow }: { onShow: (item: GeoItem) => void }) {
   const [note, setNote] = useState("");
   const [draft, setDraft] = useState("");
   const lang = useLang();
-  const show = useRef(onShow);
-  useEffect(() => {
-    show.current = onShow;
-  });
   const item = GEO_QUIZ[index]!;
   const score = GEO_QUIZ.filter((row) => ok[row.id]).length;
 
   const shownIndex = useRef<number | null>(null);
-  useEffect(() => {
+  // Apply the exercise before the first interaction can change the solid.
+  useLayoutEffect(() => {
     if (shownIndex.current !== index) {
       shownIndex.current = index;
-      show.current(GEO_QUIZ[index]!);
+      onShow(item);
     }
+  }, [index, item, onShow]);
+
+  useEffect(() => {
     try { localStorage.setItem(KEY, JSON.stringify({ index, ok })); } catch { /* ignore */ }
   }, [index, ok]);
 
