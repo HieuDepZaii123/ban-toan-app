@@ -5,6 +5,8 @@ import { SolidGuide, MoreSolids } from "./SolidGuide.tsx";
 import { ParameterPractice } from "./ParameterPractice.tsx";
 import type { LessonModel } from "../grades/lessonSolids.ts";
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import type { ScreenPoint, createSolidScene } from "./solid3d.ts";
+import "./solid3d.css";
 import { t } from "../lib/text.ts";
 import { MathText } from "../ui/MathText.tsx";
 import { useLang } from "../ui/useLang.ts";
@@ -244,6 +246,93 @@ function Stage({ view, yaw, pitch, zoom, labels, axes, onRotate }: { view: View;
   );
 }
 
+/** Máy có vẽ được WebGL không. Không có thì bàn khối dùng bản khung dây như trước. */
+function webglReady(): boolean {
+  try {
+    const probe = document.createElement("canvas");
+    return Boolean(probe.getContext("webgl2") ?? probe.getContext("webgl"));
+  } catch {
+    return false;
+  }
+}
+
+function cssColor(name: string, fallback: string) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+}
+
+type StageProps = { view: View; yaw: number; pitch: number; zoom: number; labels: boolean; axes: boolean; onRotate: (dyaw: number, dpitch: number) => void };
+
+/** Khối có mặt, ánh sáng và chiều sâu, vẽ bằng three.js. Nạp three.js chỉ khi cần; lỗi thì quay về khung dây. */
+function ThreeStage({ view, yaw, pitch, zoom, labels, axes, onRotate, onFail }: StageProps & { onFail: () => void }) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const drag = useRef<{ x: number; y: number } | null>(null);
+  const scene = useRef<ReturnType<typeof createSolidScene> | null>(null);
+  const [ready, setReady] = useState(false);
+  const [marks, setMarks] = useState<ScreenPoint[]>([]);
+  const failed = useRef(onFail);
+  failed.current = onFail;
+
+  useEffect(() => {
+    let alive = true;
+    import("./solid3d.ts").then((module) => {
+      const node = canvas.current;
+      if (!alive || !node) return;
+      try {
+        scene.current = module.createSolidScene(node);
+        setReady(true);
+      } catch {
+        failed.current();
+      }
+    }, () => { if (alive) failed.current(); });
+    return () => {
+      alive = false;
+      scene.current?.dispose();
+      scene.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    const node = canvas.current;
+    if (!ready || !node) return;
+    const paint = () => {
+      const colors = { ink: cssColor("--ink", "#1c1915"), accent: cssColor("--accent", "#0e6b5e"), bg: cssColor("--plot-bg", "#fbf8f2") };
+      const next = scene.current?.draw(view, { yaw, pitch, zoom, axes }, colors, labels) ?? [];
+      setMarks(next);
+    };
+    paint();
+    const observer = new ResizeObserver(() => paint());
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [ready, view, yaw, pitch, zoom, labels, axes]);
+
+  return (
+    <div className="solid-3d">
+      <canvas
+        ref={canvas}
+        className="plane-canvas"
+        aria-label={SOLID_LABEL[view.kind]}
+        onPointerDown={(event) => {
+          drag.current = { x: event.clientX, y: event.clientY };
+          event.currentTarget.setPointerCapture(event.pointerId);
+        }}
+        onPointerMove={(event: ReactPointerEvent<HTMLCanvasElement>) => {
+          const current = drag.current;
+          if (!current) return;
+          onRotate((event.clientX - current.x) * 0.01, (event.clientY - current.y) * 0.01);
+          drag.current = { x: event.clientX, y: event.clientY };
+        }}
+        onPointerUp={() => { drag.current = null; }}
+        onPointerCancel={() => { drag.current = null; }}
+      />
+      <div className="solid-3d-marks" aria-hidden="true">
+        {marks.map((mark) => (
+          <span key={mark.text} style={{ left: mark.x, top: mark.y }} data-axis={/^[xyz]$/.test(mark.text) || undefined}>{mark.text}</span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function Bench({ title, view, setView, lessonStart }: { title: string; view: View; setView: (next: View) => void; lessonStart?: SolidParams }) {
   const [yaw, setYaw] = useState(0.7);
   const [pitch, setPitch] = useState(0.45);
@@ -252,6 +341,8 @@ function Bench({ title, view, setView, lessonStart }: { title: string; view: Vie
   const [axes, setAxes] = useState(true);
   const [spin, setSpin] = useState(false);
   const [showSteps, setShowSteps] = useState(false);
+  const [canSolid] = useState(webglReady);
+  const [solid, setSolid] = useState(canSolid);
   const [undoStack, setUndoStack] = useState<View[]>([]);
   const [redoStack, setRedoStack] = useState<View[]>([]);
 
@@ -357,23 +448,26 @@ function Bench({ title, view, setView, lessonStart }: { title: string; view: Vie
         <button type="button" aria-pressed={spin} onClick={() => setSpin((value) => !value)} aria-label={spin ? t(lang, "Dừng xoay", "Stop spin") : t(lang, "Tự xoay", "Spin")}>{spin ? t(lang, "Dừng xoay", "Stop spin") : t(lang, "Tự xoay", "Spin")}</button>
         <button type="button" aria-pressed={labels} onClick={() => setLabels((value) => !value)} aria-label={t(lang, "Nhãn điểm", "Labels")}>{t(lang, "Nhãn điểm", "Labels")}</button>
         <button type="button" aria-pressed={axes} onClick={() => setAxes((value) => !value)} aria-label={t(lang, "Trục", "Axes")}>{t(lang, "Trục", "Axes")}</button>
+        {canSolid ? (
+          <button type="button" aria-pressed={solid} onClick={() => setSolid((value) => !value)}>
+            {t(lang, "Khối 3D", "3D solid")}
+          </button>
+        ) : null}
         <button type="button" aria-pressed={showSteps} onClick={() => setShowSteps((value) => !value)} aria-label={showSteps ? t(lang, "Ẩn bước giải", "Hide steps") : t(lang, "Hiện bước giải", "Show steps")}>{showSteps ? t(lang, "Ẩn bước giải", "Hide steps") : t(lang, "Hiện bước giải", "Show steps")}</button>
         <button type="button" disabled={!undoStack.length} onClick={handleUndo}>{t(lang, "Hoàn tác", "Undo")}</button>
         <button type="button" disabled={!redoStack.length} onClick={handleRedo}>{t(lang, "Làm lại", "Redo")}</button>
       </div>
-      <Stage
-        view={view}
-        yaw={yaw}
-        pitch={pitch}
-        zoom={zoom}
-        labels={labels}
-        axes={axes}
-        onRotate={(dyaw, dpitch) => {
-          setSpin(false);
-          setYaw((value) => value + dyaw);
-          setPitch((value) => Math.max(-1.2, Math.min(1.2, value + dpitch)));
-        }}
-      />
+      {(() => {
+        const stage: StageProps = {
+          view, yaw, pitch, zoom, labels, axes,
+          onRotate: (dyaw, dpitch) => {
+            setSpin(false);
+            setYaw((value) => value + dyaw);
+            setPitch((value) => Math.max(-1.2, Math.min(1.2, value + dpitch)));
+          },
+        };
+        return solid ? <ThreeStage {...stage} onFail={() => setSolid(false)} /> : <Stage {...stage} />;
+      })()}
       <p className="lecture-note">{t(lang, "Kéo trên hình để xoay. Thanh trượt đổi đúng số trong công thức.", "Drag the figure to rotate. The sliders change the numbers in the formula.")}</p>
       <label className="solid-slider">a
         <input type="range" {...dimension} value={view.params.a} aria-label="Thanh a" onChange={(event) => setParam("a", Number(event.target.value))} />

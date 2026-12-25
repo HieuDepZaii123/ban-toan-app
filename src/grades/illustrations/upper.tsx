@@ -3,6 +3,7 @@ import { arrow, badge, blue, box, columns, dot, flow, gold, guide, ink, label, l
 import { grouped, plot, venn } from "./plots.tsx";
 import { cuboid, ramp, wheel } from "./solids.tsx";
 import { upper12 } from "./upper12.tsx";
+import { upper1011 } from "./upper1011.tsx";
 
 function choose(ordered: boolean) {
   return <>{repeat(8,i=><>{dot(40+40*i,36,16,mint,teal)}{label(40+40*i,36,i+1,teal,16)}</>)}
@@ -242,4 +243,5 @@ export const upper: Scenes = {
   "12/bayes": ["Hai máy có sản lượng ngang nhau, mỗi máy chiếm một nửa. Tỉ lệ lỗi tương ứng 3% và 1%.", ()=>branches("1/2","1/2","Lỗi 3%","Lỗi 1%","Máy 1","Máy 2")],
   "12/hoc-may-tiep-12": ["Trong 100 thư rác có 60 thư chứa từ khóa, trong 900 thư thường có 90 thư chứa từ khóa.", ()=>branches("100 thư","900 thư","60 có từ","90 có từ","Thư rác","Thư thường")],
   ...upper12,
+  ...upper1011,
 };
