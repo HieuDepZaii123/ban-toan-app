@@ -22,6 +22,7 @@ export const g1En: Record<string, LessonEn> = {
       [R`Which number comes right after $7$?`, R`The number after it is $8$.`, R`The number right after a number is that number plus $1$. After $7$ comes $8$.`],
       [R`Which number comes right before $6$?`, R`The number before it is $5$.`, R`The number right before a number is that number take away $1$. Before $6$ comes $5$.`],
       [R`Count to $3$, then count $1$ more. What number do you get?`, R`You get $4$.`, R`Counting one more is one step along the numbers. From $3$ to $4$.`],
+      [R`Count backwards from $9$: $9$, $8$, then which number?`, R`Then comes $7$.`, R`When you count backwards, each step takes away $1$. After $8$ comes $7$.`],
     ],
   },
   "so-sanh": {
@@ -42,6 +43,7 @@ export const g1En: Record<string, LessonEn> = {
       [R`Which is bigger, $2$ or $9$?`, R`The number $9$ is bigger than $2$.`, R`The number $9$ comes after $2$ when counting, so $9$ is bigger than $2$.`],
       [R`Are the number right after $3$ and the number right before $5$ the same number?`, R`Yes. Both ways give the number $4$.`, R`The number after $3$ is $3$ plus $1$. The number before $5$ is $5$ take away $1$. Both answers are $4$.`],
       [R`Which is smaller, $1$ or $10$?`, R`The number $1$ is smaller than $10$.`, R`The number $1$ comes before $10$. A number that comes earlier is smaller.`],
+      [R`Lan has $6$ sweets and Hoa has $9$ sweets. How many more sweets does Hoa have than Lan?`, R`Hoa has $3$ more sweets than Lan.`, R`Take the smaller number from the bigger one to see how many more: $9-6=3$.`],
     ],
   },
   "so-0": {
@@ -62,6 +64,7 @@ export const g1En: Record<string, LessonEn> = {
       [R`Work out $5+0$.`, R`The sum is $5$.`, R`Adding no apples means there are still $5$ apples.`],
       [R`Work out $4-0$.`, R`The difference is $4$.`, R`Taking no apples away leaves all $4$ apples.`],
       [R`Work out $6-6$.`, R`The difference is $0$.`, R`Taking all $6$ away leaves nothing, which is $0$.`],
+      [R`A basket has $0$ oranges. Put in $7$ more oranges. How many oranges are in the basket?`, R`The basket has $7$ oranges.`, R`The basket had none, so after adding $7$ oranges it has $0+7=7$.`],
     ],
   },
   "tach-gop": {
@@ -82,6 +85,7 @@ export const g1En: Record<string, LessonEn> = {
       [R`The number $5$ splits into $3$ and what?`, R`It splits into $3$ and $2$.`, R`Three and two together make five, so the other part is two.`],
       [R`What do $4$ and $4$ make together?`, R`They make $8$.`, R`Count on four steps from $4$ to reach $8$.`],
       [R`The number $10$ splits into $7$ and what?`, R`It splits into $7$ and $3$.`, R`Seven and three together make exactly ten.`],
+      [R`There are $3$ blue marbles, $2$ red marbles and $4$ yellow marbles. How many marbles are there when you put them together?`, R`There are $9$ marbles.`, R`Put the three groups together by adding: $3+2=5$, then $5+4=9$.`],
     ],
   },
   "cong-10": {
@@ -102,6 +106,7 @@ export const g1En: Record<string, LessonEn> = {
       [R`Work out $4+3$.`, R`The sum is $7$.`, R`Put the group of $4$ together with the group of $3$. Counting on from $4$ gives $7$.`],
       [R`Work out $6+4$.`, R`The sum is $10$.`, R`Putting $6$ and $4$ together still stays within $10$. The sum is exactly $10$.`],
       [R`There is $1$ fish, and $5$ more come. How many fish are there altogether?`, R`There are $6$ fish altogether.`, R`Adding puts both groups of fish together. One and five more make six.`],
+      [R`Work out $2+3+4$.`, R`The sum is $9$.`, R`Add the first two numbers: $2+3=5$. Then $5+4=9$.`],
     ],
   },
   "tru-10": {
@@ -122,6 +127,7 @@ export const g1En: Record<string, LessonEn> = {
       [R`Work out $9-2$.`, R`The difference is $7$.`, R`Taking $2$ away from $9$ leaves $7$. Adding $2$ back to $7$ gives $9$.`],
       [R`Work out $10-6$.`, R`The difference is $4$.`, R`From $10$ take away $6$ leaves $4$. This subtraction stays within $10$.`],
       [R`You have $5$ sweets and eat all $5$. How many are left?`, R`There are $0$ sweets left.`, R`Taking away the whole group leaves nothing. The difference is $0$.`],
+      [R`Work out $10-3-2$.`, R`The difference is $5$.`, R`Take away from left to right: $10-3=7$, then $7-2=5$.`],
     ],
   },
   chuc: {
@@ -142,6 +148,7 @@ export const g1En: Record<string, LessonEn> = {
       [R`How much is two tens?`, R`Two tens is $20$.`, R`Each ten is $10$ ones. Two tens is $2$ lots of $10$.`],
       [R`Work out $50+7$.`, R`The sum is $57$.`, R`Five tens and $7$ more ones. Putting the two places together gives $57$.`],
       [R`Work out $20+30$.`, R`The sum is $50$.`, R`Add the tens together. Two tens and three more tens make five tens.`],
+      [R`How many tens are in the number $40$?`, R`The number $40$ has $4$ tens.`, R`Each ten is $10$. Four tens make $40$, so $40$ has $4$ tens.`],
     ],
   },
   "so-sanh-chuc": {
@@ -162,6 +169,7 @@ export const g1En: Record<string, LessonEn> = {
       [R`Which is bigger, $25$ or $52$?`, R`The number $52$ is bigger than $25$.`, R`The number $52$ has $5$ tens and $25$ has $2$ tens. More tens means a bigger number.`],
       [R`Compare $61$ and $67$.`, R`The number $67$ is bigger than $61$.`, R`Both numbers have $6$ tens, so compare the ones. The number $7$ is bigger than $1$.`],
       [R`Which number is three tens and seven ones?`, R`That number is $37$.`, R`Three tens is $30$, and $7$ more ones makes $37$.`],
+      [R`How many more is $90$ than $70$?`, R`It is $20$ more.`, R`Take the smaller number from the bigger one: $90-70=20$. Nine tens is two tens more than seven tens.`],
     ],
   },
   "cong-khong-nho": {
@@ -224,6 +232,7 @@ export const g1En: Record<string, LessonEn> = {
       [R`How many sides do a triangle and a square have altogether?`, R`They have $7$ sides altogether.`, R`A triangle has three sides and a square has four. Add the two numbers of sides.`],
       [R`How many sides do three triangles have altogether?`, R`They have $9$ sides altogether.`, R`Each triangle has three sides. Three shapes means three lots of three.`],
       [R`How many sides do two rectangles have altogether?`, R`They have $8$ sides altogether.`, R`Each rectangle has four sides. Two shapes means adding four and four.`],
+      [R`There are $3$ triangles and $2$ circles. How many more triangles than circles are there?`, R`There is $1$ more triangle.`, R`Take the number of circles from the number of triangles: $3-2=1$.`],
     ],
   },
   "do-cm": {
@@ -244,6 +253,7 @@ export const g1En: Record<string, LessonEn> = {
       [R`A $7$ centimetre piece is joined to a $2$ centimetre piece. How long is the whole piece?`, R`The whole piece is $9$ centimetres long.`, R`Two pieces in the same unit, centimetres, add their lengths.`],
       [R`A ruler is $20$ centimetres long and a pen is $15$ centimetres long. How much longer is the ruler?`, R`The ruler is $5$ centimetres longer.`, R`The difference of the two measurements gives how much longer.`],
       [R`One hand span is $10$ centimetres. How long are two hand spans end to end?`, R`They are $20$ centimetres long.`, R`Two lots of the same length means adding the two measurements.`],
+      [R`A pencil is $12$ centimetres long. Cut off $5$ centimetres. How long is the pencil now?`, R`The pencil is $7$ centimetres long.`, R`Cutting off means taking away, so subtract: $12-5=7$.`],
     ],
   },
   "xem-gio": {
@@ -264,6 +274,7 @@ export const g1En: Record<string, LessonEn> = {
       [R`The hour hand points at $8$ and the minute hand at $12$. What time is it?`, R`It is $8$ o'clock.`, R`The minute hand at $12$ means an exact hour. The number the hour hand points at is the hour.`],
       [R`How many hours is it from $1$ o'clock to $4$ o'clock?`, R`It is $3$ hours.`, R`The difference between two exact hours on the clock face is the length of time.`],
       [R`It is now $9$ o'clock. What time is it $1$ hour later?`, R`It is $10$ o'clock.`, R`One more exact hour means moving on to the next number on the clock face.`],
+      [R`Nam gets to school at $7$ o'clock and goes home at $11$ o'clock. How many hours is Nam at school?`, R`Nam is at school for $4$ hours.`, R`Take the time he arrives from the time he leaves: $11-7=4$.`],
     ],
   },
   "xem-lich": {
@@ -284,6 +295,7 @@ export const g1En: Record<string, LessonEn> = {
       [R`How many days are in two weeks?`, R`Two weeks have $14$ days.`, R`Each week has seven days. Two weeks is two lots of seven days.`],
       [R`April, month $4$, has $30$ days. After $12$ days have passed, how many days are left?`, R`There are $18$ days left.`, R`Take the days that have passed away from the days in the month.`],
       [R`In one week, $3$ days have passed. How many days are left in the week?`, R`There are $4$ days left.`, R`A week has seven days. Seven take away the three days that have passed leaves four days.`],
+      [R`Monday is the $5$th. What date is Saturday of the same week?`, R`Saturday is the $10$th.`, R`From Monday to Saturday is $5$ days, so $5+5=10$.`],
     ],
   },
 };

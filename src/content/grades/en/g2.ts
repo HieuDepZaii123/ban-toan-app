@@ -64,6 +64,7 @@ export const g2En: Record<string, LessonEn> = {
       [R`Work out $2\times 6$.`, R`The product is $12$.`, R`Six lots of $2$ is $12$. This is in the $2$ times table.`],
       [R`Work out $5\times 5$.`, R`The product is $25$.`, R`Five lots of $5$ make $25$. The $5$ times table ends at fifty when multiplying by ten.`],
       [R`Work out $2\times 9$.`, R`The product is $18$.`, R`Nine lots of $2$ make $18$. Adding nine lots of $2$ gives the same answer.`],
+      [R`Each child has $5$ sweets. How many sweets do $6$ children have in all?`, R`They have $30$ sweets in all.`, R`Each child has $5$ and there are $6$ children, so $5\times 6=30$.`],
     ],
   },
   "bang-chia": {
@@ -84,6 +85,7 @@ export const g2En: Record<string, LessonEn> = {
       [R`Work out $18:2$.`, R`The quotient is $9$.`, R`Two times $9$ makes $18$, so it divides exactly and the quotient is $9$.`],
       [R`Work out $15:5$.`, R`The quotient is $3$.`, R`Five times $3$ makes $15$. This division is exact, with nothing left over.`],
       [R`Work out $16:2$.`, R`The quotient is $8$.`, R`Two times $8$ makes $16$. The quotient of this exact division is $8$.`],
+      [R`Which number times $5$ equals $30$?`, R`The number is $6$.`, R`To find it, divide $30$ by $5$ to get $6$. Check: $5\times 6=30$.`],
     ],
   },
   "chia-2-5": {
@@ -104,6 +106,7 @@ export const g2En: Record<string, LessonEn> = {
       [R`Work out $14:2$.`, R`The quotient is $7$.`, R`Two times $7$ makes $14$, so $14$ divided by $2$ is $7$.`],
       [R`Work out $45:5$.`, R`The quotient is $9$.`, R`Five times $9$ makes $45$, so $45$ divided by $5$ is $9$.`],
       [R`There are $20$ chopsticks put into pairs. How many pairs of chopsticks are there?`, R`There are $10$ pairs of chopsticks.`, R`Each pair has $2$ chopsticks, so divide $20$ by $2$ to get $10$.`],
+      [R`What is half of $16$?`, R`Half of $16$ is $8$.`, R`Taking half means dividing by $2$: $16:2=8$.`],
     ],
   },
   tram: {
@@ -124,6 +127,7 @@ export const g2En: Record<string, LessonEn> = {
       [R`How much is three hundreds?`, R`Three hundreds is $300$.`, R`Each hundred is $100$ ones. Three hundreds is $3$ lots of $100$.`],
       [R`Work out $400+50$.`, R`The sum is $450$.`, R`Four hundreds and five tens. The ones are still $0$.`],
       [R`Work out $1000-1$.`, R`The difference is $999$.`, R`The number just before $1000$ is $999$. Take one away from one thousand.`],
+      [R`How many hundreds, tens and ones are in the number $605$?`, R`The number $605$ has $6$ hundreds, $0$ tens and $5$ ones.`, R`The tens digit is $0$, so there are no tens. Put them together: $600+5=605$.`],
     ],
   },
   "so-sanh-tram": {
@@ -144,6 +148,7 @@ export const g2En: Record<string, LessonEn> = {
       [R`Which is bigger, $280$ or $802$?`, R`The number $802$ is bigger.`, R`The number $802$ has $8$ hundreds and $280$ has $2$ hundreds. More hundreds means a bigger number.`],
       [R`Compare $640$ and $604$.`, R`The number $640$ is bigger than $604$.`, R`Both have $6$ hundreds. The tens digit $4$ is bigger than the tens digit $0$.`],
       [R`Which number has $7$ hundreds and $8$ ones?`, R`That number is $708$.`, R`With no tens, the tens digit is $0$. Putting $700$ and $8$ together gives $708$.`],
+      [R`What number comes right after $399$?`, R`The next number is $400$.`, R`The next number is that number plus $1$. Adding $1$ to $399$ gives $400$.`],
     ],
   },
   "cong-tru-1000": {
@@ -164,6 +169,7 @@ export const g2En: Record<string, LessonEn> = {
       [R`Work out $245+132$.`, R`The sum is $377$.`, R`No place goes over $9$, so add place by place to get $377$.`],
       [R`Work out $562-238$.`, R`The difference is $324$.`, R`The ones borrow one ten: $12-8=4$. The tens become $5-3=2$, and the hundreds $5-2=3$.`],
       [R`A school has $416$ boys and $389$ girls. How many pupils are there altogether?`, R`The school has $805$ pupils.`, R`Ones $6+9=15$ carry $1$, tens $1+8+1=10$ carry $1$, hundreds $4+3+1=8$.`],
+      [R`Work out $300+450-200$.`, R`The result is $550$.`, R`Work from left to right: $300+450=750$, then $750-200=550$.`],
     ],
   },
   "gap-khuc": {
@@ -184,6 +190,7 @@ export const g2En: Record<string, LessonEn> = {
       [R`Two segments are $8$ centimetres and $7$ centimetres. How long are they altogether?`, R`They are $15$ centimetres long altogether.`, R`Both segments are in centimetres. Adding the lengths gives the length of the two-segment broken line.`],
       [R`A triangle has three sides of $3$, $4$ and $5$ centimetres. What is its perimeter?`, R`The perimeter is $12$ centimetres.`, R`The perimeter is the total length of the sides. All three sides are in the same unit, so they can be added.`],
       [R`A $20$ centimetre segment has $6$ centimetres taken off. How much is left?`, R`There are $14$ centimetres left.`, R`Taking part of a segment away means finding the difference of two lengths in the same unit.`],
+      [R`A broken line has three parts of $6$, $7$ and $9$ centimetres. How long is the whole broken line?`, R`The whole line is $22$ centimetres long.`, R`The length of a broken line is the sum of its parts: $6+7+9=22$.`],
     ],
   },
   "met-cm": {
@@ -204,6 +211,7 @@ export const g2En: Record<string, LessonEn> = {
       [R`Change $5$ metres to centimetres.`, R`It is $500$ centimetres.`, R`Multiply the number of metres by $100$. Five metres is five hundred centimetres.`],
       [R`Change $400$ centimetres to metres.`, R`It is $4$ metres.`, R`Divide the number of centimetres by $100$. Four hundred centimetres is four metres.`],
       [R`A $1$ metre piece is joined to a $20$ centimetre piece. How many centimetres long is the whole piece?`, R`The whole piece is $120$ centimetres long.`, R`Change metres to centimetres before adding. One metre is $100$ centimetres, and $20$ more makes $120$.`],
+      [R`A rope is $2$ metres long. Cut off $50$ centimetres. How many centimetres are left?`, R`There are $150$ centimetres left.`, R`Change $2$ metres to $200$ centimetres. Then $200-50=150$.`],
     ],
   },
   "kg-lit": {
@@ -224,6 +232,7 @@ export const g2En: Record<string, LessonEn> = {
       [R`A big can holds $10$ litres of water and a small can holds $4$ litres. How many more litres does the big can hold?`, R`It holds $6$ litres more.`, R`To find how much more, take the smaller number from the bigger: $10-4=6$ litres.`],
       [R`Each bottle holds $2$ litres of water. How many litres do five such bottles hold?`, R`They hold $10$ litres.`, R`Five equal bottles is five lots of $2$ litres, that is $10$ litres.`],
       [R`A bag of rice weighs $50$ kilograms and $18$ kilograms have been used. How many kilograms are left?`, R`There are $32$ kilograms left.`, R`Take $18$ from $50$, borrowing one ten for the ones, to get $32$.`],
+      [R`Nga buys $3$ kilograms of rice and $2$ kilograms of sugar, then uses $1$ kilogram of rice. How many kilograms of rice and sugar are left?`, R`There are $4$ kilograms left.`, R`Together that is $3+2=5$ kilograms. Using $1$ kilogram leaves $5-1=4$.`],
     ],
   },
   "gio-phut": {
@@ -244,6 +253,7 @@ export const g2En: Record<string, LessonEn> = {
       [R`How many minutes are in half an hour?`, R`Half an hour has $30$ minutes.`, R`One hour has $60$ minutes; halving it gives $30$ minutes.`],
       [R`Lan studies from $7$ o'clock to $10$ o'clock. For how many hours does Lan study?`, R`Lan studies for $3$ hours.`, R`Take the starting time from the finishing time: $10-7=3$ hours.`],
       [R`The minute hand points at $3$. How many minutes have passed since the hour?`, R`$15$ minutes have passed.`, R`The numbers on the clock face are $5$ minutes apart, so the number $3$ stands for $15$ minutes.`],
+      [R`One hour has $60$ minutes. How many minutes are in two hours?`, R`Two hours have $120$ minutes.`, R`Two hours are two times $60$ minutes: $60\times 2=120$.`],
     ],
   },
   "hinh-khoi": {
@@ -264,6 +274,7 @@ export const g2En: Record<string, LessonEn> = {
       [R`How many corners do two separate quadrilaterals have altogether?`, R`They have $8$ corners altogether.`, R`Each quadrilateral has $4$ corners; two shapes have $4+4=8$ corners.`],
       [R`There are $5$ cylinder-shaped milk cartons and $3$ sphere-shaped balls. How many solids are there altogether?`, R`There are $8$ solids altogether.`, R`Put the cylinders and the spheres together: $5+3=8$ solids.`],
       [R`A cylinder has $2$ circular ends. How many ends do four cylinders have altogether?`, R`They have $8$ ends altogether.`, R`Four solids with $2$ ends each is four lots of $2$, that is $8$.`],
+      [R`There are $4$ spheres and $6$ cylinders. How many more cylinders than spheres are there?`, R`There are $2$ more cylinders.`, R`Take the number of spheres from the number of cylinders: $6-4=2$.`],
     ],
   },
   "bieu-do-tranh": {
@@ -284,6 +295,7 @@ export const g2En: Record<string, LessonEn> = {
       [R`The cat row shows $3$ cats and the dog row shows $5$ dogs. How many animals are there altogether?`, R`There are $8$ animals altogether.`, R`Put the two rows together: $3+5=8$ animals.`],
       [R`The pen row shows $7$ pens and the ruler row shows $7$ rulers. Which row has more?`, R`The two rows are equal.`, R`Both rows have $7$ pictures, so the numbers are the same.`],
       [R`Three rows show $2$, $4$ and $6$ flowers. How many more flowers does the biggest row have than the smallest?`, R`It has $4$ more flowers.`, R`The biggest row has $6$ flowers and the smallest has $2$; the difference is $4$.`],
+      [R`The apple row shows $9$ apples and the orange row shows $4$ oranges. How many more oranges must be drawn so the rows are equal?`, R`Draw $5$ more oranges.`, R`Oranges are $9-4=5$ fewer than apples, so draw $5$ more oranges.`],
     ],
   },
 };

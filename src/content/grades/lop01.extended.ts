@@ -1,7 +1,7 @@
 import { lop01 as source } from "./lop01.ts";
 import { extendBook, lessonReader } from "./merge.ts";
 import { lop1BaiToan } from "./lopExtraPrimary.ts";
-import type { GradeBook } from "./types.ts";
+import type { GradeBook, GradeDrill } from "./types.ts";
 import { bai, buoc, chuong, luyen, vd } from "./types.ts";
 
 const R = String.raw;
@@ -82,8 +82,39 @@ const lop01Base: GradeBook = {
   ],
 };
 
+/** Bài luyện thứ tư của từng bài, thêm vào cuối danh sách bài luyện có sẵn. */
+const thuTu: Record<string, GradeDrill> = {
+  "dem-10": luyen(R`Đếm ngược từ $9$: $9$, $8$, rồi đến số nào?`, R`Rồi đến số $7$.`, [{ expr: "8-1", expect: "7" }], R`Đếm ngược thì mỗi bước bớt $1$. Sau $8$ là $7$.`),
+  "so-sanh": luyen(R`Lan có $6$ cái kẹo, Hoa có $9$ cái kẹo. Hoa có nhiều hơn Lan mấy cái?`, R`Hoa nhiều hơn Lan $3$ cái.`, [{ expr: "9-6", expect: "3" }], R`Lấy số lớn trừ số bé để biết hơn bao nhiêu: $9-6=3$.`),
+  "so-0": luyen(R`Trong rổ có $0$ quả cam, bỏ thêm $7$ quả vào. Rổ có mấy quả cam?`, R`Rổ có $7$ quả cam.`, [{ expr: "0+7", expect: "7" }], R`Rổ chưa có quả nào, thêm $7$ quả thì có $0+7=7$ quả.`),
+  "tach-gop": luyen(R`Có $3$ viên bi xanh, $2$ viên bi đỏ và $4$ viên bi vàng. Gộp lại được mấy viên bi?`, R`Được $9$ viên bi.`, [{ expr: "3+2+4", expect: "9" }], R`Gộp ba nhóm lại bằng phép cộng: $3+2=5$, rồi $5+4=9$.`),
+  "cong-10": luyen(R`Tính $2+3+4$.`, R`Tổng bằng $9$.`, [{ expr: "2+3+4", expect: "9" }], R`Cộng hai số đầu: $2+3=5$. Rồi $5+4=9$.`),
+  "tru-10": luyen(R`Tính $10-3-2$.`, R`Hiệu bằng $5$.`, [{ expr: "10-3-2", expect: "5" }], R`Trừ lần lượt từ trái sang phải: $10-3=7$, rồi $7-2=5$.`),
+  "chuc": luyen(R`Số $40$ gồm mấy chục?`, R`Số $40$ gồm $4$ chục.`, [{ expr: "40/10", expect: "4" }], R`Mỗi chục là $10$. Bốn chục là $40$ nên số $40$ có $4$ chục.`),
+  "so-sanh-chuc": luyen(R`Số $90$ hơn số $70$ bao nhiêu đơn vị?`, R`Hơn $20$ đơn vị.`, [{ expr: "90-70", expect: "20" }], R`Lấy số lớn trừ số bé: $90-70=20$. Chín chục hơn bảy chục hai chục.`),
+  "hinh-quen": luyen(R`Có $3$ hình tam giác và $2$ hình tròn. Hình tam giác nhiều hơn hình tròn mấy hình?`, R`Nhiều hơn $1$ hình.`, [{ expr: "3-2", expect: "1" }], R`Lấy số hình tam giác trừ số hình tròn: $3-2=1$.`),
+  "do-cm": luyen(R`Bút chì dài $12$ xentimét, cắt bớt đi $5$ xentimét. Bút còn dài bao nhiêu xentimét?`, R`Bút còn dài $7$ xentimét.`, [{ expr: "12-5", expect: "7" }], R`Cắt bớt là lấy đi, nên làm phép trừ: $12-5=7$.`),
+  "xem-gio": luyen(R`Nam đến trường lúc $7$ giờ đúng và về lúc $11$ giờ đúng. Nam ở trường mấy giờ?`, R`Nam ở trường $4$ giờ.`, [{ expr: "11-7", expect: "4" }], R`Lấy giờ về trừ giờ đến: $11-7=4$.`),
+  "xem-lich": luyen(R`Thứ Hai là ngày $5$. Thứ Bảy cùng tuần là ngày mấy?`, R`Thứ Bảy là ngày $10$.`, [{ expr: "5+5", expect: "10" }], R`Từ thứ Hai đến thứ Bảy qua $5$ ngày, nên $5+5=10$.`),
+  "toan-them": luyen(R`Lan có $8$ cái kẹo. Lan muốn có $10$ cái. Lan cần thêm mấy cái kẹo?`, R`Lan cần thêm $2$ cái kẹo.`, [{ expr: "10-8", expect: "2" }], R`Muốn biết cần thêm bao nhiêu, lấy $10$ trừ $8$ được $2$.`),
+  "toan-bot": luyen(R`Có $9$ cái kẹo. Mai ăn $2$ cái, Nam ăn $3$ cái. Còn mấy cái kẹo?`, R`Còn $4$ cái kẹo.`, [{ expr: "9-2-3", expect: "4" }], R`Hai bạn ăn đi thì bớt hai lần: $9-2=7$, rồi $7-3=4$.`),
+};
+
+function themBaiLuyen(book: GradeBook): GradeBook {
+  return {
+    ...book,
+    chapters: book.chapters.map((chapter) => ({
+      ...chapter,
+      lessons: chapter.lessons.map((lesson) => {
+        const extra = thuTu[lesson.id];
+        return extra && lesson.drills.length === 3 ? { ...lesson, drills: [...lesson.drills, extra] } : lesson;
+      }),
+    })),
+  };
+}
+
 /** Chương bài toán bổ sung nằm cuối sách của lớp. */
-export const lop01: GradeBook = extendBook(source, {
+export const lop01: GradeBook = themBaiLuyen(extendBook(source, {
   ...lop01Base,
   chapters: [...lop01Base.chapters, lop1BaiToan],
-});
+}));

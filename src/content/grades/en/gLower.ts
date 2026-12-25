@@ -22,6 +22,7 @@ export const g1ExtraEn: Record<string, LessonEn> = {
       [R`There are $7$ cars and $2$ more come. How many cars are there in all?`, R`There are $9$ cars.`, R`Adding more means we add: $7+2=9$.`],
       [R`Hoa has $6$ flowers and a friend gives her $4$ more. How many flowers does Hoa have in all?`, R`There are $10$ flowers.`, R`Adding more means we add: $6+4=10$.`],
       [R`Binh has $3$ blue marbles and $5$ red marbles, then gets $2$ yellow marbles. How many marbles does Binh have in all?`, R`There are $10$ marbles.`, R`Join all three groups: $3+5+2=10$.`],
+      [R`Lan has $8$ sweets. She wants to have $10$ sweets. How many more sweets does she need?`, R`She needs $2$ more sweets.`, R`To find how many more are needed, take $8$ from $10$ to get $2$.`],
     ],
   },
   "toan-bot": {
@@ -42,6 +43,7 @@ export const g1ExtraEn: Record<string, LessonEn> = {
       [R`There are $8$ eggs and $3$ are used up. How many eggs are left?`, R`There are $5$ eggs left.`, R`Used up means taken away, so $8-3=5$.`],
       [R`Tu has $7$ pens and gives $2$ to a friend. How many pens does Tu have left?`, R`Tu has $5$ pens left.`, R`Giving away means taking away, so $7-2=5$.`],
       [R`There are $10$ birds in a tree, $3$ fly away and then $2$ fly in. How many birds are in the tree?`, R`There are $9$ birds.`, R`Take away $3$ birds then add $2$ birds: $10-3+2=9$.`],
+      [R`There are $9$ sweets. Mai eats $2$ and Nam eats $3$. How many sweets are left?`, R`There are $4$ sweets left.`, R`Both children take some away, so subtract twice: $9-2=7$, then $7-3=4$.`],
     ],
   },
 };
@@ -65,6 +67,7 @@ export const g2ExtraEn: Record<string, LessonEn> = {
       [R`There are $18$ oranges and $11$ apples. How many more oranges are there than apples?`, R`There are $7$ more oranges than apples.`, R`Take the smaller number from the larger: $18-11=7$.`],
       [R`Nga has $20$ sweets, which is $8$ fewer than Ha. How many sweets does Ha have?`, R`Ha has $28$ sweets.`, R`Ha has $8$ more than Nga, so $20+8=28$.`],
       [R`A shop sold $34$ cakes in the morning and $9$ fewer in the afternoon. How many cakes did it sell all day?`, R`It sold $59$ cakes all day.`, R`The afternoon sales are $34-9=25$ cakes, and all day is $34+25=59$ cakes.`],
+      [R`Lan has $15$ labels. Mai has $6$ more than Lan. Ha has $4$ fewer than Mai. How many labels does Ha have?`, R`Ha has $17$ labels.`, R`Mai has $15+6=21$ labels. Ha has $4$ fewer, so $21-4=17$.`],
     ],
   },
   "chia-deu": {
@@ -85,6 +88,7 @@ export const g2ExtraEn: Record<string, LessonEn> = {
       [R`There are $20$ pens shared equally between $5$ children. How many pens does each child get?`, R`Each child gets $4$ pens.`, R`Sharing equally is division: $20:5=4$.`],
       [R`There are $18$ cakes put equally into $2$ boxes. How many cakes are in each box?`, R`Each box has $9$ cakes.`, R`Sharing equally is division: $18:2=9$.`],
       [R`There are $24$ sweets shared equally between $4$ children, then each child gets $3$ more from the teacher. How many sweets does each child have in all?`, R`Each child has $9$ sweets.`, R`Each child gets $24:4=6$ sweets, and with $3$ more that is $9$ sweets.`],
+      [R`There are $35$ mangoes packed into bags of $5$. How many bags are needed?`, R`$7$ bags are needed.`, R`Divide the $35$ mangoes into groups of $5$: $35:5=7$ groups.`],
     ],
   },
 };
@@ -108,6 +112,7 @@ export const g3ExtraEn: Record<string, LessonEn> = {
       [R`$3$ boxes hold $18$ pens. How many pens do $5$ such boxes hold?`, R`They hold $30$ pens.`, R`One box holds $18:3=6$ pens, and $5$ boxes hold $6\times5=30$ pens.`],
       [R`A car travels $200$ km in $4$ hours. How many kilometres does it travel in $6$ hours at the same rate?`, R`It travels $300$ km.`, R`Each hour it travels $200:4=50$ km, so $6$ hours is $50\times6=300$ km.`],
       [R`A worker earns $480$ thousand dong in $6$ days. How many thousand dong does the worker earn in $9$ such days?`, R`The worker earns $720$ thousand dong.`, R`Each day earns $480:6=80$ thousand dong, and $9$ days earn $80\times9=720$ thousand dong.`],
+      [R`$4$ notebooks cost $28$ thousand dong. How many thousand dong do $7$ such notebooks cost?`, R`They cost $49$ thousand dong.`, R`One notebook costs $28:4=7$ thousand dong. Seven notebooks cost $7\times 7=49$ thousand dong.`],
     ],
   },
   "hai-buoc": {
@@ -128,6 +133,7 @@ export const g3ExtraEn: Record<string, LessonEn> = {
       [R`A class has $32$ pupils, of whom $14$ are girls. Each boy plants $2$ trees. How many trees do the boys plant?`, R`The boys plant $36$ trees.`, R`There are $32-14=18$ boys, who plant $18\times2=36$ trees.`],
       [R`A rope is $50$ m long and $2$ pieces of $12$ m each are cut off. How many metres are left?`, R`$26$ m are left.`, R`Two pieces are $2\times12=24$ m, so $50-24=26$ m are left.`],
       [R`A shop sells $3$ bags of rice of $5$ kg each and $4$ bags of sugar of $2$ kg each. How many kilograms do the rice and sugar weigh together?`, R`They weigh $23$ kg.`, R`The rice weighs $3\times5=15$ kg and the sugar $4\times2=8$ kg, so the total is $15+8=23$ kg.`],
+      [R`Mum buys $3$ boxes of cakes with $8$ cakes in each box. The family eats $11$ cakes. How many cakes are left?`, R`There are $13$ cakes left.`, R`Mum buys $3\times 8=24$ cakes. After eating $11$ cakes, $24-11=13$ are left.`],
     ],
   },
 };

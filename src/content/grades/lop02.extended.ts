@@ -1,7 +1,7 @@
 import { lop02 as source } from "./lop02.ts";
 import { extendBook, lessonReader } from "./merge.ts";
 import { lop2BaiToan } from "./lopExtraPrimary.ts";
-import type { GradeBook } from "./types.ts";
+import type { GradeBook, GradeDrill } from "./types.ts";
 import { bai, buoc, chuong, luyen, vd } from "./types.ts";
 
 const R = String.raw;
@@ -175,8 +175,39 @@ const lop02Base: GradeBook = {
   ],
 };
 
+/** Bài luyện thứ tư của từng bài, thêm vào cuối danh sách bài luyện có sẵn. */
+const thuTu: Record<string, GradeDrill> = {
+  "bang-nhan": luyen(R`Mỗi bạn có $5$ cái kẹo. Có $6$ bạn như thế. Hỏi tất cả có bao nhiêu cái kẹo?`, R`Có tất cả $30$ cái kẹo.`, [{ expr: "5*6", expect: "30" }], R`Mỗi bạn có $5$ cái, $6$ bạn nên lấy $5\times 6=30$.`),
+  "bang-chia": luyen(R`Số nào nhân với $5$ bằng $30$?`, R`Số đó là $6$.`, [{ expr: "30/5", expect: "6" }], R`Muốn tìm số đó, lấy $30$ chia $5$ được $6$. Kiểm tra: $5\times 6=30$.`),
+  "chia-2-5": luyen(R`Một nửa của $16$ bằng bao nhiêu?`, R`Một nửa của $16$ là $8$.`, [{ expr: "16/2", expect: "8" }], R`Lấy một nửa là chia cho $2$: $16:2=8$.`),
+  "tram": luyen(R`Số $605$ gồm mấy trăm, mấy chục và mấy đơn vị?`, R`Số $605$ gồm $6$ trăm, $0$ chục và $5$ đơn vị.`, [{ expr: "6*100+0*10+5", expect: "605" }], R`Chữ số hàng chục là $0$ nên không có chục nào. Ghép lại: $600+5=605$.`),
+  "so-sanh-tram": luyen(R`Số liền sau của $399$ là số nào?`, R`Số liền sau là $400$.`, [{ expr: "399+1", expect: "400" }], R`Số liền sau là số đó cộng $1$. Thêm $1$ vào $399$ được $400$.`),
+  "cong-tru-1000": luyen(R`Tính $300+450-200$.`, R`Kết quả bằng $550$.`, [{ expr: "300+450-200", expect: "550" }], R`Làm từ trái sang phải: $300+450=750$, rồi $750-200=550$.`),
+  "gap-khuc": luyen(R`Đường gấp khúc có ba đoạn dài $6$, $7$ và $9$ xentimét. Cả đường gấp khúc dài bao nhiêu xentimét?`, R`Cả đường dài $22$ xentimét.`, [{ expr: "6+7+9", expect: "22" }], R`Độ dài đường gấp khúc là tổng các đoạn: $6+7+9=22$.`),
+  "met-cm": luyen(R`Sợi dây dài $2$ mét. Cắt đi $50$ xentimét. Còn lại bao nhiêu xentimét?`, R`Còn lại $150$ xentimét.`, [{ expr: "2*100-50", expect: "150" }], R`Đổi $2$ mét ra $200$ xentimét. Rồi $200-50=150$.`),
+  "kg-lit": luyen(R`Nga mua $3$ kilôgam gạo và $2$ kilôgam đường, rồi dùng hết $1$ kilôgam gạo. Nga còn bao nhiêu kilôgam gạo và đường?`, R`Nga còn $4$ kilôgam.`, [{ expr: "3+2-1", expect: "4" }], R`Gộp lại được $3+2=5$ kilôgam, dùng $1$ kilôgam nên còn $5-1=4$.`),
+  "gio-phut": luyen(R`Một giờ có $60$ phút. Hai giờ có bao nhiêu phút?`, R`Hai giờ có $120$ phút.`, [{ expr: "60*2", expect: "120" }], R`Hai giờ gồm hai lần $60$ phút: $60\times 2=120$.`),
+  "hinh-khoi": luyen(R`Có $4$ khối cầu và $6$ khối trụ. Khối trụ nhiều hơn khối cầu mấy khối?`, R`Nhiều hơn $2$ khối.`, [{ expr: "6-4", expect: "2" }], R`Lấy số khối trụ trừ số khối cầu: $6-4=2$.`),
+  "bieu-do-tranh": luyen(R`Hàng táo vẽ $9$ quả, hàng cam vẽ $4$ quả. Cần vẽ thêm mấy quả cam để hai hàng bằng nhau?`, R`Cần vẽ thêm $5$ quả cam.`, [{ expr: "9-4", expect: "5" }], R`Cam kém táo $9-4=5$ quả, nên cần vẽ thêm $5$ quả cam.`),
+  "nhieu-hon": luyen(R`Lan có $15$ nhãn vở, Mai có nhiều hơn Lan $6$ nhãn vở. Hà có ít hơn Mai $4$ nhãn vở. Hà có bao nhiêu nhãn vở?`, R`Hà có $17$ nhãn vở.`, [{ expr: "15+6-4", expect: "17" }], R`Mai có $15+6=21$ nhãn vở. Hà ít hơn Mai $4$ nên có $21-4=17$.`),
+  "chia-deu": luyen(R`Có $35$ quả xoài xếp vào các túi, mỗi túi $5$ quả. Cần bao nhiêu túi?`, R`Cần $7$ túi.`, [{ expr: "35/5", expect: "7" }], R`Chia $35$ quả thành các nhóm $5$ quả: $35:5=7$ nhóm.`),
+};
+
+function themBaiLuyen(book: GradeBook): GradeBook {
+  return {
+    ...book,
+    chapters: book.chapters.map((chapter) => ({
+      ...chapter,
+      lessons: chapter.lessons.map((lesson) => {
+        const extra = thuTu[lesson.id];
+        return extra && lesson.drills.length === 3 ? { ...lesson, drills: [...lesson.drills, extra] } : lesson;
+      }),
+    })),
+  };
+}
+
 /** Chương bài toán bổ sung nằm cuối sách của lớp. */
-export const lop02: GradeBook = extendBook(source, {
+export const lop02: GradeBook = themBaiLuyen(extendBook(source, {
   ...lop02Base,
   chapters: [...lop02Base.chapters, lop2BaiToan],
-});
+}));

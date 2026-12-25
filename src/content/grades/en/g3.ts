@@ -22,6 +22,7 @@ export const g3En: Record<string, LessonEn> = {
       [R`How much is three ten thousands?`, R`Three ten thousands is $30\,000$.`, R`Each ten thousand is $10\,000$. Three lots of that is $30\,000$.`],
       [R`Work out $60\,000+4\,000$.`, R`The sum is $64\,000$.`, R`Six ten thousands and four thousands more. The other places are $0$.`],
       [R`How many more than $99\,999$ is $100\,000$?`, R`It is $1$ more.`, R`The number right after $99\,999$, within the numbers learned, is $100\,000$.`],
+      [R`Which number is made of $4$ ten thousands, $2$ thousands and $5$ hundreds?`, R`The number is $42\,500$.`, R`Put the places together: $40\,000+2\,000+500=42\,500$.`],
     ],
   },
   "lam-tron-3": {
@@ -42,6 +43,7 @@ export const g3En: Record<string, LessonEn> = {
       [R`Round $860$ to the nearest hundred.`, R`The result is $900$.`, R`The tens digit is $6$, so the hundreds go up from $8$ to $9$.`],
       [R`Round $820$ to the nearest hundred.`, R`The result is $800$.`, R`The tens digit is $2$, less than $5$, so the hundreds stay the same.`],
       [R`Round $74$ to the nearest ten.`, R`The result is $70$.`, R`The ones digit is $4$, so by this rule the nearest round ten is $70$.`],
+      [R`Round $4\,560$ to the nearest thousand.`, R`The result is $5\,000$.`, R`The hundreds digit is $5$, and from $5$ up we round up, so $4\,560$ becomes $5\,000$.`],
     ],
   },
   "so-la-ma": {
@@ -62,6 +64,7 @@ export const g3En: Record<string, LessonEn> = {
       [R`What number is the Roman numeral $VI$?`, R`It is $6$.`, R`The letter $I$ comes after $V$, so it is added. Five and one more is six.`],
       [R`What number is the Roman numeral $IX$?`, R`It is $9$.`, R`The letter $I$ comes before $X$, so take one from ten.`],
       [R`What number is the Roman numeral $XV$?`, R`It is $15$.`, R`The letter $V$ comes after $X$, so add $10$ and $5$.`],
+      [R`What is the Roman numeral $XVIII$ equal to?`, R`It equals $18$.`, R`$X$ is $10$, $V$ is $5$ and three $I$s make $3$. Add: $10+5+3=18$.`],
     ],
   },
   "nhan-hai-chu": {
@@ -82,6 +85,7 @@ export const g3En: Record<string, LessonEn> = {
       [R`Work out $12\times 3$.`, R`The product is $36$.`, R`Three lots of $12$ is $36$. The ones $2\times 3$ need no carrying.`],
       [R`Work out $15\times 4$.`, R`The product is $60$.`, R`Four lots of $15$ make $60$. You can work out $10\times 4$ and then add $5\times 4$.`],
       [R`Work out $25\times 4$.`, R`The product is $100$.`, R`Four lots of $25$ make one hundred.`],
+      [R`Work out $23\times 4$.`, R`The product is $92$.`, R`Multiply each place: $20\times 4=80$ and $3\times 4=12$. Add: $80+12=92$.`],
     ],
   },
   "chia-du": {
@@ -102,6 +106,7 @@ export const g3En: Record<string, LessonEn> = {
       [R`Work out $20:6$. What are the quotient and the remainder?`, R`The quotient is $3$, remainder $2$.`, R`Six times $3$ is $18$, leaving $2$. The remainder is smaller than the divisor.`],
       [R`Work out $25:4$. What is the remainder?`, R`The quotient is $6$ and the remainder is $1$.`, R`Four times $6$ is $24$. The difference $25-24$ is the remainder.`],
       [R`Work out $18:5$.`, R`The quotient is $3$, remainder $3$, because $5\times 3+3=18$.`, R`The number divided equals the quotient times the divisor, plus the remainder.`],
+      [R`There are $29$ sweets put into bags of $6$. How many full bags are there and how many sweets are left over?`, R`There are $4$ full bags and $5$ sweets left over.`, R`Four bags use $6\times 4=24$ sweets. The leftover is $29-24=5$.`],
     ],
   },
   "bang-nhan-3-9": {
@@ -122,6 +127,7 @@ export const g3En: Record<string, LessonEn> = {
       [R`Work out $8\times 9$.`, R`The product is $72$.`, R`From $8\times 10=80$, take away one lot of $8$ to leave $72$.`],
       [R`Work out $7\times 7$.`, R`The product is $49$.`, R`From $7\times 5=35$, two more lots of $7$ make $14$ more, giving $49$.`],
       [R`A week has $7$ days. How many days are in $4$ weeks?`, R`Four weeks have $28$ days.`, R`Four lots of $7$ days is $28$ days.`],
+      [R`Each box has $9$ cakes. How many cakes are in $6$ boxes?`, R`There are $54$ cakes.`, R`Each box has $9$ and there are $6$ boxes, so $9\times 6=54$.`],
     ],
   },
   "chia-ba-chu": {
@@ -142,6 +148,7 @@ export const g3En: Record<string, LessonEn> = {
       [R`Work out $848:4$.`, R`The quotient is $212$.`, R`Divide place by place: $8:4=2$, $4:4=1$, $8:4=2$.`],
       [R`Work out $375:5$.`, R`The quotient is $75$.`, R`The hundreds digit $3$ is too small to divide by $5$, so take $37$ divided by $5$ to get $7$ remainder $2$, then $25$ divided by $5$ is $5$.`],
       [R`There are $126$ notebooks shared equally among $3$ classes. How many does each class get?`, R`Each class gets $42$ notebooks.`, R`Take $12$ divided by $3$ to get $4$, then $6$ divided by $3$ to get $2$; the quotient is $42$.`],
+      [R`Work out $936:3$.`, R`The quotient is $312$.`, R`Divide each place: $9:3=3$, $3:3=1$, $6:3=2$. That gives $312$.`],
     ],
   },
   "phan-nho": {
@@ -183,6 +190,7 @@ export const g3En: Record<string, LessonEn> = {
       [R`What is one sixth of $24$?`, R`The answer is $4$.`, R`Divide $24$ by $6$. Each part is $4$.`],
       [R`What is one eighth of $16$?`, R`The answer is $2$.`, R`Divide $16$ by $8$. Each part is $2$.`],
       [R`What is one seventh of $21$?`, R`The answer is $3$.`, R`Divide $21$ by $7$. Each part is $3$.`],
+      [R`What is one fifth of $35$?`, R`The result is $7$.`, R`Taking one fifth means dividing by $5$: $35:5=7$.`],
     ],
   },
   "don-vi-do": {
@@ -203,6 +211,7 @@ export const g3En: Record<string, LessonEn> = {
       [R`Change $2$ metres to centimetres.`, R`It is $200$ centimetres.`, R`Multiply the number of metres by $100$, because each metre has one hundred centimetres.`],
       [R`Change $500$ centimetres to metres as $500:100$.`, R`It is $5$ metres.`, R`One metre has $100$ centimetres. Divide the number of centimetres by $100$.`],
       [R`A $1$ metre piece is joined to a $20$ centimetre piece. How many centimetres long is the whole piece?`, R`It is $120$ centimetres long.`, R`Change metres to centimetres before adding.`],
+      [R`Change $3$ kilometres to metres.`, R`It equals $3\,000$ metres.`, R`One kilometre is $1\,000$ metres, so $3\times 1\,000=3\,000$.`],
     ],
   },
   "chu-vi-3": {
@@ -223,6 +232,7 @@ export const g3En: Record<string, LessonEn> = {
       [R`What is the perimeter of a square with sides of $4$ centimetres?`, R`The perimeter is $16$ centimetres.`, R`A square has four equal sides. The perimeter is four times one side.`],
       [R`What is the area of a rectangle $9$ long and $2$ wide?`, R`The area is $18$.`, R`Area is the number of squares covering the shape, found by length times width.`],
       [R`What is the perimeter of a rectangle $6$ long and $1$ wide?`, R`The perimeter is $14$.`, R`Adding the length and the width gives $7$, then multiply by $2$.`],
+      [R`A rectangle is $12$ centimetres long and $5$ centimetres wide. What is its perimeter in centimetres?`, R`The perimeter is $34$ centimetres.`, R`The perimeter is the length plus the width, times two: $(12+5)\times 2=34$.`],
     ],
   },
   "trung-diem": {
@@ -243,6 +253,7 @@ export const g3En: Record<string, LessonEn> = {
       [R`A segment is $12$ centimetres long. How long is each part made by the midpoint?`, R`Each part is $6$ centimetres long.`, R`The two parts are equal. Divide the length of the whole segment by $2$.`],
       [R`Each part from an end to the midpoint is $5$ centimetres. How long is the whole segment?`, R`The whole segment is $10$ centimetres long.`, R`The two equal parts together make the whole segment.`],
       [R`A segment is $10$ centimetres long with midpoint $M$. How long is the part left after $AM$?`, R`It is $5$ centimetres long.`, R`The part left is the other half, which is also the whole segment take away one half.`],
+      [R`$M$ is the midpoint of $AB$ and $AM=9$ centimetres. Point $N$ lies on $MB$ with $MN=4$ centimetres. How long is $NB$?`, R`$NB$ is $5$ centimetres long.`, R`Since $M$ is the midpoint, $MB=AM=9$. Then $NB=MB-MN=9-4=5$.`],
     ],
   },
   "hinh-tron-3": {
@@ -263,6 +274,7 @@ export const g3En: Record<string, LessonEn> = {
       [R`The diameter is $14$ centimetres. What is the radius?`, R`The radius is $7$ centimetres.`, R`The radius is half the diameter.`],
       [R`The radius is $6$ centimetres. What is the diameter?`, R`The diameter is $12$ centimetres.`, R`The diameter is twice the radius.`],
       [R`A diameter is $8$ centimetres long. What is the radius of that circle?`, R`The radius is $4$ centimetres.`, R`The radius is half the diameter. Working out $8:2$ gives the length of the radius.`],
+      [R`Two circles have radii of $3$ centimetres and $5$ centimetres. How many centimetres longer is the diameter of the bigger circle?`, R`It is $4$ centimetres longer.`, R`A diameter is twice the radius: $10$ and $6$. The difference is $10-6=4$.`],
     ],
   },
   "bang-so-lieu": {
@@ -283,6 +295,7 @@ export const g3En: Record<string, LessonEn> = {
       [R`A table shows $4$, $7$ and $9$. What is the total?`, R`The total is $20$.`, R`Add the cells of the table in turn.`],
       [R`Among the numbers $12$, $8$ and $15$, which is the biggest?`, R`The biggest number is $15$.`, R`The cell with the biggest number is the one that stands out when asked for the highest value.`],
       [R`How much more is the cell $14$ than the cell $9$?`, R`It is $5$ more.`, R`The difference between two cells in the same table shows the gap.`],
+      [R`Week one sells $15$ notebooks and week two sells $18$. Week three sells $7$ more than week two. How many notebooks are sold in the three weeks?`, R`They sell $58$ notebooks in the three weeks.`, R`Week three sells $18+7=25$ notebooks. In all: $15+18+25=58$.`],
     ],
   },
   "chan-chan": {
@@ -303,6 +316,7 @@ export const g3En: Record<string, LessonEn> = {
       [R`Assumed data. A bag has $3$ red marbles and $2$ blue marbles. What kind of event is drawing a red marble?`, R`It is possible.`, R`There are red marbles, so it can happen, but not every marble is red, so it is not certain.`],
       [R`Roll a fair die. What kind of event is getting a number from $1$ to $6$?`, R`It is certain.`, R`All six faces show a number from $1$ to $6$. Every result fits.`],
       [R`A bag has only red marbles. What kind of event is drawing a blue marble?`, R`It is impossible.`, R`There are no blue marbles, so no result fits.`],
+      [R`Assumed data. A box has $5$ cards numbered $1$ to $5$. Draw one card. What kind of event is drawing a card with a number less than $6$?`, R`It is a certain event.`, R`The biggest number on a card is $5$ and $6-5=1$ is more than $0$. Every card is less than $6$.`],
     ],
   },
   "so-kha-nang": {
@@ -323,6 +337,7 @@ export const g3En: Record<string, LessonEn> = {
       [R`Assumed data. A bag has $2$ red marbles and $6$ blue marbles. Which colour is more likely to be drawn?`, R`Blue is more likely to be drawn.`, R`Six is more than two, so blue has more favourable results.`],
       [R`A bag has $3$ red marbles and $3$ blue marbles. Are drawing red and drawing blue equally likely?`, R`Yes, they are equally likely.`, R`When two colours have the same number of marbles, neither is more likely.`],
       [R`A bag has $1$ red marble and $8$ blue marbles. What is the number of blue marbles take away the number of red marbles?`, R`The difference is $7$, so blue is more likely to be drawn.`, R`A positive difference shows the colour after the minus sign has fewer marbles than the colour before it.`],
+      [R`Assumed data. A bag has $4$ red, $4$ blue and $2$ yellow marbles. Which colour is least likely to be drawn?`, R`Yellow is the least likely.`, R`Yellow has $4-2=2$ fewer marbles than each other colour, so it is hardest to draw.`],
     ],
   },
   "dien-tich-3": {
@@ -343,6 +358,7 @@ export const g3En: Record<string, LessonEn> = {
       [R`What is the area in square centimetres of a square with sides of $4$ centimetres?`, R`The area is $16$ square centimetres.`, R`The square has $4$ rows of $4$ squares, which is $16$ squares.`],
       [R`A rectangle is $8$ centimetres long and $2$ centimetres wide. Find its area.`, R`The area is $16$ square centimetres.`, R`Multiply the length by the width: $8\times 2=16$.`],
       [R`A rectangle has area $24$ square centimetres and width $4$ centimetres. How many centimetres long is it?`, R`The length is $6$ centimetres.`, R`Area is length times width, so the length is $24:4=6$.`],
+      [R`A square has a perimeter of $20$ centimetres. What is its area in square centimetres?`, R`The area is $25$ square centimetres.`, R`The side of the square is $20:4=5$. The area is $5\times 5=25$.`],
     ],
   },
   "gam-ml": {
@@ -363,6 +379,7 @@ export const g3En: Record<string, LessonEn> = {
       [R`Change $3$ kilograms to grams.`, R`It is $3000$ grams.`, R`Each kilogram is $1000$ grams, so three kilograms is $3000$ grams.`],
       [R`A bottle holds $1000$ millilitres, and $250$ millilitres have been drunk. How many millilitres are left?`, R`There are $750$ millilitres left.`, R`Take the amount drunk from the amount at the start: $1000-250=750$.`],
       [R`Each cup holds $200$ millilitres. How many cups are needed to pour out $1$ litre of water?`, R`You need $5$ cups.`, R`One litre is $1000$ millilitres, and $1000:200=5$.`],
+      [R`A bag of sugar weighs $2$ kilograms $500$ grams. How many grams does it weigh?`, R`It weighs $2\,500$ grams.`, R`Change $2$ kilograms to $2\,000$ grams and add $500$ grams to get $2\,500$ grams.`],
     ],
   },
 };

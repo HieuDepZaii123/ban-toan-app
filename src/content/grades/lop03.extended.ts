@@ -1,7 +1,7 @@
 import { lop03 as source } from "./lop03.ts";
 import { extendBook, lessonReader } from "./merge.ts";
 import { lop3BaiToan } from "./lopExtraPrimary.ts";
-import type { GradeBook } from "./types.ts";
+import type { GradeBook, GradeDrill } from "./types.ts";
 import { bai, buoc, chuong, luyen, vd } from "./types.ts";
 
 const R = String.raw;
@@ -137,8 +137,44 @@ const lop03Base: GradeBook = {
   ],
 };
 
+/** Bài luyện thứ tư của từng bài, thêm vào cuối danh sách bài luyện có sẵn. */
+const thuTu: Record<string, GradeDrill> = {
+  "doc-100000": luyen(R`Số gồm $4$ chục nghìn, $2$ nghìn và $5$ trăm là số nào?`, R`Số đó là $42\,500$.`, [{ expr: "4*10000+2*1000+5*100", expect: "42500" }], R`Ghép các hàng lại: $40\,000+2\,000+500=42\,500$.`),
+  "lam-tron-3": luyen(R`Làm tròn $4\,560$ đến hàng nghìn.`, R`Kết quả là $5\,000$.`, [{ expr: "round(4560,-3)", expect: "5000" }], R`Số trăm là $5$, từ $5$ trở lên thì làm tròn lên, nên $4\,560$ thành $5\,000$.`),
+  "so-la-ma": luyen(R`Số La Mã $XVIII$ bằng bao nhiêu?`, R`Bằng $18$.`, [{ expr: "10+5+1+1+1", expect: "18" }], R`Chữ $X$ là $10$, chữ $V$ là $5$, ba chữ $I$ là $3$. Cộng lại: $10+5+3=18$.`),
+  "nhan-hai-chu": luyen(R`Tính $23\times 4$.`, R`Tích bằng $92$.`, [{ expr: "23*4", expect: "92" }], R`Nhân từng hàng: $20\times 4=80$ và $3\times 4=12$. Cộng lại $80+12=92$.`),
+  "chia-du": luyen(R`Có $29$ cái kẹo chia vào các túi, mỗi túi $6$ cái. Được mấy túi đầy và dư mấy cái?`, R`Được $4$ túi đầy và dư $5$ cái.`, [{ expr: "29-6*4", expect: "5" }], R`Bốn túi dùng $6\times 4=24$ cái. Số kẹo dư là $29-24=5$.`),
+  "bang-nhan-3-9": luyen(R`Mỗi hộp có $9$ cái bánh. Hỏi có $6$ hộp như thế thì có bao nhiêu cái bánh?`, R`Có $54$ cái bánh.`, [{ expr: "9*6", expect: "54" }], R`Mỗi hộp $9$ cái, có $6$ hộp nên lấy $9\times 6=54$.`),
+  "chia-ba-chu": luyen(R`Tính $936:3$.`, R`Thương bằng $312$.`, [{ expr: "936/3", expect: "312" }], R`Chia từng hàng: $9:3=3$, $3:3=1$, $6:3=2$. Được $312$.`),
+  "phan-lon": luyen(R`Một phần năm của $35$ bằng bao nhiêu?`, R`Kết quả bằng $7$.`, [{ expr: "35/5", expect: "7" }], R`Lấy một phần năm là chia cho $5$: $35:5=7$.`),
+  "don-vi-do": luyen(R`Đổi $3$ ki-lô-mét ra mét.`, R`Bằng $3\,000$ mét.`, [{ expr: "3*1000", expect: "3000" }], R`Một ki-lô-mét bằng $1\,000$ mét nên $3\times 1\,000=3\,000$.`),
+  "chu-vi-3": luyen(R`Hình chữ nhật dài $12$ xentimét và rộng $5$ xentimét. Chu vi bằng bao nhiêu xentimét?`, R`Chu vi bằng $34$ xentimét.`, [{ expr: "(12+5)*2", expect: "34" }], R`Chu vi bằng nửa chu vi nhân hai: $(12+5)\times 2=34$.`),
+  "trung-diem": luyen(R`Cho $M$ là trung điểm của $AB$ và $AM=9$ xentimét. Điểm $N$ nằm trên $MB$ sao cho $MN=4$ xentimét. Đoạn $NB$ dài bao nhiêu?`, R`Đoạn $NB$ dài $5$ xentimét.`, [{ expr: "9-4", expect: "5" }], R`Vì $M$ là trung điểm nên $MB=AM=9$. Rồi $NB=MB-MN=9-4=5$.`),
+  "hinh-tron-3": luyen(R`Hai hình tròn có bán kính $3$ xentimét và $5$ xentimét. Đường kính hình lớn hơn đường kính hình bé bao nhiêu xentimét?`, R`Hơn $4$ xentimét.`, [{ expr: "5*2-3*2", expect: "4" }], R`Đường kính gấp đôi bán kính: $10$ và $6$. Hiệu là $10-6=4$.`),
+  "bang-so-lieu": luyen(R`Tuần một bán $15$ quyển vở, tuần hai bán $18$ quyển. Tuần ba bán nhiều hơn tuần hai $7$ quyển. Cả ba tuần bán bao nhiêu quyển?`, R`Cả ba tuần bán $58$ quyển.`, [{ expr: "15+18+(18+7)", expect: "58" }], R`Tuần ba bán $18+7=25$ quyển. Cả ba tuần: $15+18+25=58$.`),
+  "chan-chan": luyen(R`Số liệu giả định. Hộp có $5$ thẻ ghi các số từ $1$ đến $5$. Rút một thẻ, thẻ đó ghi số bé hơn $6$ là việc gì?`, R`Đó là việc chắc chắn.`, [{ expr: "6-5", expect: "1" }], R`Số lớn nhất trên thẻ là $5$ và $6-5=1$ lớn hơn $0$. Thẻ nào cũng bé hơn $6$.`),
+  "so-kha-nang": luyen(R`Số liệu giả định. Túi có $4$ bi đỏ, $4$ bi xanh và $2$ bi vàng. Màu nào ít có khả năng được rút nhất?`, R`Bi vàng ít có khả năng nhất.`, [{ expr: "4-2", expect: "2" }], R`Bi vàng ít hơn mỗi màu kia $4-2=2$ viên, nên rút được bi vàng khó nhất.`),
+  "dien-tich-3": luyen(R`Hình vuông có chu vi $20$ xentimét. Diện tích hình vuông bằng bao nhiêu xentimét vuông?`, R`Diện tích bằng $25$ xentimét vuông.`, [{ expr: "(20/4)*(20/4)", expect: "25" }], R`Cạnh hình vuông là $20:4=5$. Diện tích là $5\times 5=25$.`),
+  "gam-ml": luyen(R`Bao đường nặng $2$ kilôgam $500$ gam. Bao đường nặng bao nhiêu gam?`, R`Nặng $2\,500$ gam.`, [{ expr: "2*1000+500", expect: "2500" }], R`Đổi $2$ kilôgam ra $2\,000$ gam rồi cộng $500$ gam được $2\,500$ gam.`),
+  "rut-ve-don-vi": luyen(R`Mua $4$ quyển vở hết $28$ nghìn đồng. Mua $7$ quyển vở như thế hết bao nhiêu nghìn đồng?`, R`Hết $49$ nghìn đồng.`, [{ expr: "28/4*7", expect: "49" }], R`Một quyển giá $28:4=7$ nghìn đồng. Bảy quyển giá $7\times 7=49$ nghìn đồng.`),
+  "hai-buoc": luyen(R`Mẹ mua $3$ hộp bánh, mỗi hộp $8$ cái. Cả nhà ăn hết $11$ cái. Còn lại bao nhiêu cái bánh?`, R`Còn lại $13$ cái bánh.`, [{ expr: "3*8-11", expect: "13" }], R`Mẹ mua $3\times 8=24$ cái. Ăn $11$ cái nên còn $24-11=13$ cái.`),
+};
+
+function themBaiLuyen(book: GradeBook): GradeBook {
+  return {
+    ...book,
+    chapters: book.chapters.map((chapter) => ({
+      ...chapter,
+      lessons: chapter.lessons.map((lesson) => {
+        const extra = thuTu[lesson.id];
+        return extra && lesson.drills.length === 3 ? { ...lesson, drills: [...lesson.drills, extra] } : lesson;
+      }),
+    })),
+  };
+}
+
 /** Chương bài toán bổ sung nằm cuối sách của lớp. */
-export const lop03: GradeBook = extendBook(source, {
+export const lop03: GradeBook = themBaiLuyen(extendBook(source, {
   ...lop03Base,
   chapters: [...lop03Base.chapters, lop3BaiToan],
-});
+}));
