@@ -32,6 +32,13 @@ function seoBase(): Plugin {
 let onDemandFiles = new Set<string>();
 
 export default defineConfig({
+  // Only expose the public pair supplied by the Vercel integration.
+  define: {
+    "import.meta.env.NEXT_PUBLIC_SUPABASE_URL": JSON.stringify(process.env.NEXT_PUBLIC_SUPABASE_URL || ""),
+    "import.meta.env.NEXT_PUBLIC_SUPABASE_KEY": JSON.stringify(
+      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "",
+    ),
+  },
   plugins: [
     {
       name: "local-tutor-weights",
@@ -66,7 +73,7 @@ export default defineConfig({
     VitePWA({
       registerType: "autoUpdate",
       injectRegister: null,
-      includeAssets: ["favicon.svg", "icon-180.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png"],
+      includeAssets: ["favicon.svg", "favicon.ico", "icon-180.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png"],
       manifest: {
         name: "Bàn Toán",
         short_name: "Bàn Toán",

@@ -1,17 +1,16 @@
-/**
- * Client Supabase chỉ được mang khóa anon.
- * Run with: tsx scripts/supabase.test.ts
- */
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { publicSupabase } from "../src/lib/publicSupabase.ts";
 
-const client = readFileSync("src/lib/supabase.ts", "utf8");
-const example = readFileSync(".env.example", "utf8");
-const blob = `${client}\n${example}`;
-
-assert.match(blob, /https:\/\/npohzccvejgonxvoaibc\.supabase\.co/);
-assert.match(blob, /VITE_SUPABASE_ANON_KEY/);
-assert.equal(/service_role|SERVICE_ROLE/i.test(blob), false);
-assert.equal(client.includes("eyJ"), true);
-
+const integration = { integrationUrl: "https://linked.example", integrationKey: "sb_publishable_test" };
+assert.deepEqual(publicSupabase(integration), { url: integration.integrationUrl, key: integration.integrationKey });
+assert.deepEqual(publicSupabase({ ...integration, url: "http://localhost:54321", key: "anon" }),
+  { url: "http://localhost:54321", key: "anon" });
+assert.equal(publicSupabase({}), null);
+assert.equal(publicSupabase({ ...integration, key: "anon" }), null);
+assert.equal(publicSupabase({ ...integration, url: "https://different.example" }), null);
+assert.equal(publicSupabase({ ...integration, integrationKey: "sb_secret_test" }), null);
+for (const file of ["src/lib/supabase.ts", "vite.config.ts", ".env.example"]) {
+  assert.doesNotMatch(readFileSync(file, "utf8"), /service_role|eyJ[a-z0-9_-]+\.|npohzccvejgonxvoaibc/i);
+}
 console.log("supabase client ok");

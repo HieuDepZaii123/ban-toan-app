@@ -34,6 +34,8 @@ Mở [http://127.0.0.1:43123](http://127.0.0.1:43123). Nếu PowerShell chặn `
 
 Có thể xem bài học mà chưa cần khóa API. Để cấu hình dịch vụ, sao chép [.env.example](.env.example) thành `.env` nếu chưa có tệp này. Giữ khóa bí mật ở máy chủ. Các biến `VITE_*` có thể xuất hiện trong mã gửi tới trình duyệt.
 
+Trên Vercel, để trống `VITE_SUPABASE_URL` và `VITE_SUPABASE_ANON_KEY` để dùng `NEXT_PUBLIC_SUPABASE_URL` và `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (hoặc `NEXT_PUBLIC_SUPABASE_ANON_KEY`) do tích hợp Supabase cung cấp. Khi thiếu cấu hình, bài luyện chỉ lưu trên thiết bị.
+
 ## Kiểm tra thay đổi
 
 Các bài kiểm tra nội dung cần Python 3 và SymPy. Cài trong môi trường Python của dự án bằng lệnh sau.

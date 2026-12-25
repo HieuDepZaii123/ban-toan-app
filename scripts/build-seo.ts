@@ -88,18 +88,37 @@ function breadcrumb(path: string, label: string, english = false): string {
   return `<nav aria-label="${english ? "Navigation" : "Điều hướng"}">${parent}<span>${escapeHtml(label)}</span></nav>`;
 }
 
-function pageHtml(page: SeoPage, template: string): string {
+const iconLinks = `<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png">`;
+const brandMark = '<img src="/favicon.svg" width="28" height="28" alt="" style="vertical-align:middle">';
+
+function pageHtml(page: SeoPage, template: string, viPath?: string): string {
   const head = renderSeoHead({
     title: page.title,
     description: page.description,
     path: page.path,
     siteUrl,
     noindex: page.noindex,
-    article: page.path.startsWith("/t/"),
+    article: page.path.startsWith("/t/") || page.path.startsWith("/en/t/"),
   });
   const structuredData = page.structuredData?.map((item) =>
     `<script type="application/ld+json">${JSON.stringify(item).replace(/</g, "\\u003c")}</script>`,
   ).join("\n    ") ?? "";
+  if (viPath) {
+    return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+${staticPolicy}${head}
+${structuredData}
+${iconLinks}
+<style>
+  body{max-width:48rem;margin:auto;padding:1.2rem;font:1.1rem/1.65 system-ui;color:#172e35}
+  math{font-size:1.1em}li{margin:.4em 0}summary{cursor:pointer}a{color:#075d74}
+  header{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+  header a:first-child{font-weight:600;text-decoration:none;color:#0e6b5e}
+</style></head><body>
+<header><a href="/en">${brandMark} Bàn Toán</a><a href="${escapeHtml(viPath)}" lang="vi">Tiếng Việt</a></header>
+<main>${page.body}</main></body></html>`;
+  }
   if (page.interactive) {
     const fallback = `<div id="root"><main id="content" class="lesson-preview">${page.body}</main></div>`;
     return template.replace(/<div id="root">[\s\S]*?<\/div>/, () => fallback).replace(/<!-- SEO_HEAD_START -->[\s\S]*?<!-- SEO_HEAD_END -->/, `${head}\n    ${structuredData}`);
@@ -590,13 +609,9 @@ for (const page of pages) {
   const vi = routePath(page.path);
   const en = englishHref("/en", vi);
   const paired = pages.some((candidate) => candidate.path === vi) && pages.some((candidate) => candidate.path === en);
-  let html = pageHtml(page, template);
+  const staticEnglish = paired && english && page.path !== englishAbout && !page.interactive;
+  let html = pageHtml(page, template, staticEnglish ? vi : undefined);
   if (paired) {
-    // Keep the interactive About page on direct visits, including its language switch.
-    if (english && page.path !== englishAbout && !page.interactive) {
-      const head = staticPolicy + renderSeoHead({ ...page, siteUrl });
-      html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${head}<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png"><style>body{max-width:48rem;margin:auto;padding:1.2rem;font:1.1rem/1.65 system-ui;color:#172e35}math{font-size:1.1em}li{margin:.4em 0}summary{cursor:pointer}a{color:#075d74}</style></head><body><nav><a href="${vi}" lang="vi">Tiếng Việt</a></nav><main>${page.body}</main></body></html>`;
-    }
     if (english) {
       html = html.replace('<html lang="vi">', '<html lang="en">')
         .replace('content="vi_VN"', 'content="en_US"')
@@ -613,8 +628,8 @@ for (const page of pages) {
 }
 
 const notFound = `<!doctype html>
-<html lang="vi"><head><meta charset="utf-8">${staticPolicy}<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Không có trang này · Bàn Toán</title><meta name="description" content="Đường dẫn không tồn tại hoặc đã thay đổi."></head>
-<body><main><p>404</p><h1>Không có trang này</h1><p>Đường dẫn có thể đã đổi hoặc gõ nhầm.</p><a href="/">Về trang chủ Bàn Toán</a></main></body></html>`;
+<html lang="vi"><head><meta charset="utf-8">${staticPolicy}${iconLinks}<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Không có trang này · Bàn Toán</title><meta name="description" content="Đường dẫn không tồn tại hoặc đã thay đổi."></head>
+<body><main><p>${brandMark} Bàn Toán · 404</p><h1>Không có trang này</h1><p>Đường dẫn có thể đã đổi hoặc gõ nhầm.</p><a href="/">Về trang chủ Bàn Toán</a></main></body></html>`;
 await writeFile(join(dist, "404.html"), notFound, "utf8");
 
 const robotsPath = join(dist, "robots.txt");

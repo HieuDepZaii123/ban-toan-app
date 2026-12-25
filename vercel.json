@@ -1,4 +1,5 @@
 {
+  "installCommand": "npm ci --include=dev",
   "buildCommand": "node scripts/prepare-sympy.mjs && node scripts/prepare-lean-bundle.mjs && npm run build",
   "functions": {
     "api/chat.ts": {
