@@ -1125,6 +1125,17 @@ pub(super) static LOP07: Node = Object(&[
                             ])),
                             ("why", Text(r####"Thể tích bằng diện tích đáy nhân chiều cao tương ứng."####)),
                         ]),
+                        Object(&[
+                            ("prompt", Text(r####"Hình hộp chữ nhật đáy $6$ và $4$, cao $5$ có thể tích bằng bao nhiêu?"####)),
+                            ("answer", Text(r####"Thể tích bằng $120$."####)),
+                            ("why", Text(r####"Nhân hai kích thước đáy với chiều cao. Ta tính được $6\cdot 4\cdot 5=120$."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"6*4*5"####)),
+                                    ("expect", Text(r####"120"####)),
+                                ]),
+                            ])),
+                        ]),
                     ])),
                     ("titleEn", Text(r####"Cuboids and cubes"####)),
                     ("figure", Text(r####"cube"####)),
@@ -1197,6 +1208,17 @@ pub(super) static LOP07: Node = Object(&[
                                 ]),
                             ])),
                             ("why", Text(r####"Chu vi đáy vuông bằng $4\cdot 3=12$, nhân chiều cao $7$ được $84$."####)),
+                        ]),
+                        Object(&[
+                            ("prompt", Text(r####"Lăng trụ đứng có đáy là tam giác vuông với hai cạnh góc vuông $3$ và $4$, chiều cao lăng trụ là $10$. Thể tích bằng bao nhiêu?"####)),
+                            ("answer", Text(r####"Thể tích bằng $60$."####)),
+                            ("why", Text(r####"Diện tích đáy là $3\cdot 4: 2=6$, rồi nhân với chiều cao $10$ được $60$."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"(3*4/2)*10"####)),
+                                    ("expect", Text(r####"60"####)),
+                                ]),
+                            ])),
                         ]),
                     ])),
                     ("titleEn", Text(r####"Right triangular and quadrilateral prisms"####)),
@@ -1301,6 +1323,17 @@ pub(super) static LOP07: Node = Object(&[
                                 ("value", Int(12)),
                             ])),
                         ]),
+                        Object(&[
+                            ("prompt", Text(r####"Có 4 máy in xong một đơn hàng trong 9 giờ. Dùng 6 máy cùng năng suất, chia đều việc và không có thời gian chờ thì cần mấy giờ?"####)),
+                            ("answer", Text(r####"Kết quả là 6 giờ."####)),
+                            ("why", Text(r####"Số máy nhân thời gian là không đổi nên $4\cdot 9=6\cdot t$, suy ra $t=6$."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"4*9/6"####)),
+                                    ("expect", Text(r####"6"####)),
+                                ]),
+                            ])),
+                        ]),
                     ])),
                 ]),
                 Object(&[
@@ -1387,6 +1420,17 @@ pub(super) static LOP07: Node = Object(&[
                             ("ask", Object(&[
                                 ("kind", Text(r####"number"####)),
                                 ("value", Int(300)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text(r####"Một đơn giá 252 nghìn đồng cho 9 áo. Cùng đơn giá, mua 5 áo hết bao nhiêu nghìn đồng?"####)),
+                            ("answer", Text(r####"Kết quả là 140 nghìn đồng."####)),
+                            ("why", Text(r####"Tìm giá một áo rồi nhân với số áo cần mua. Ta tính được $252: 9\cdot 5=140$."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"252/9*5"####)),
+                                    ("expect", Text(r####"140"####)),
+                                ]),
                             ])),
                         ]),
                     ])),

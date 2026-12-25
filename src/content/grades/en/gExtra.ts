@@ -70,6 +70,7 @@ export const g10ExtraEn: Record<string, LessonEn> = {
       [R`The number of items sold is $80-2x$, so revenue is $x(80-2x)$. Find $x$ that makes revenue largest.`, R`The price is $x=20$.`, R`The function $-2x^2+80x$ has vertex abscissa $-\frac{80}{2\cdot(-2)}=20$.`],
       [R`What is the largest value of the revenue $-2x^2+80x$?`, R`The largest revenue is $800$.`, R`Substitute $x=20$ into the function: $20\cdot 40=800$.`],
       [R`With cost $5$ per item and $80-2x$ items sold, find the price $x$ that makes profit $(x-5)(80-2x)$ largest.`, R`The price is $x=22.5$.`, R`Expanding $(x-5)(80-2x)=-2x^2+90x-400$ gives vertex abscissa $\frac{90}{4}=22.5$.`],
+      [R`The number of items sold is $60-2x$. Find the price $x$ that makes the revenue $x(60-2x)$ largest, then find that revenue.`, R`The price is $x=15$ and the largest revenue is $450$.`, R`The function $-2x^2+60x$ has vertex abscissa $-\frac{60}{2\cdot(-2)}=15$ and its value there is $15\cdot 30=450$.`],
     ],
   },
   "quy-dao-b2": {
@@ -90,6 +91,7 @@ export const g10ExtraEn: Record<string, LessonEn> = {
       [R`The path of an object is $y=-x^2+4x$. Find the greatest height.`, R`The greatest height is $4$.`, R`The vertex is at $x=2$ and $y(2)=-4+8=4$.`],
       [R`For the path $y=-x^2+4x$, how far from the origin does the object land?`, R`It lands $4$ from the origin.`, R`Solving $-x^2+4x=0$ gives $x=0$ or $x=4$.`],
       [R`The path of an object is $y=-0.05x^2+x$. Find the greatest height.`, R`The greatest height is $5$.`, R`The vertex is at $x=\frac{1}{0.1}=10$ and $y(10)=-5+10=5$.`],
+      [R`A projectile follows the path $y=-x^2+6x$. What is the maximum height?`, R`The maximum height is $9$.`, R`The vertex has abscissa $-\frac{6}{2\cdot(-1)}=3$ and $y(3)=-9+18=9$.`],
     ],
   },
 };
@@ -115,6 +117,7 @@ export const g11ExtraEn: Record<string, LessonEn> = {
       [R`A right prism $ABC.A'B'C'$ has a right isosceles base at $A$ with $AB=4$, and $A'B$ makes an angle $45^\circ$ with the base. Find the volume.`, R`The volume is $32$.`, R`The height is $AA'=AB=4$ and the base area is $\frac{1}{2}\cdot 4\cdot 4=8$, so $V=8\cdot 4=32$.`],
       [R`Pyramid $S.ABCD$ has a rectangular base with sides $3$ and $4$, $SA\perp(ABCD)$, and $SC$ makes an angle $45^\circ$ with the base. Find the volume.`, R`The volume is $20$.`, R`The diagonal $AC=5$ so $SA=5$, and $V=\frac{1}{3}\cdot 12\cdot 5=20$.`],
       [R`A regular triangular pyramid $S.ABC$ has base side $6$, and the lateral edge $SA$ makes an angle $60^\circ$ with the base. Find the volume.`, R`The volume is $18\sqrt{3}$.`, R`The foot of the height is the centre of the base, at distance $2\sqrt{3}$ from each vertex, so $h=2\sqrt{3}\cdot\tan60^\circ=6$ and $B=9\sqrt{3}$.`],
+      [R`The pyramid $S.ABC$ has base $ABC$ right-angled at $B$ with $AB=BC=3$, $SA\perp(ABC)$ and $SC$ makes an angle of $45^\circ$ with the base. Find the volume.`, R`The volume is $\frac{9\sqrt{2}}{2}$.`, R`The hypotenuse is $AC=3\sqrt{2}$, so $SA=3\sqrt{2}$ and $V=\frac{1}{3}\cdot\frac{9}{2}\cdot 3\sqrt{2}=\frac{9\sqrt{2}}{2}$.`],
     ],
   },
   "kc-diem-mp": {
@@ -136,6 +139,7 @@ export const g11ExtraEn: Record<string, LessonEn> = {
       [R`A pyramid has volume $24$ and base area $12$. Find its height.`, R`The height is $6$.`, R`From $V=\frac{1}{3}Bh$ we get $h=\frac{3V}{B}=\frac{72}{12}=6$.`],
       [R`Triangle $SAB$ is right-angled at $A$ with $SA=3$ and $AB=4$. Find the distance from $A$ to $SB$.`, R`The distance is $\frac{12}{5}$.`, R`The altitude to the hypotenuse is the product of the legs over the hypotenuse: $\frac{3\cdot 4}{5}=\frac{12}{5}$.`],
       [R`Pyramid $S.ABCD$ has a square base of side $3$, $SA\perp(ABCD)$ and $SA=6$. Find the distance from $A$ to the plane $(SCD)$.`, R`The distance is $\frac{6\sqrt{5}}{5}$.`, R`Since $CD\perp(SAD)$, the distance is the altitude of triangle $SAD$ right-angled at $A$: $\frac{6\cdot 3}{3\sqrt{5}}=\frac{6\sqrt{5}}{5}$.`],
+      [R`A pyramid has volume $18$ and base area $9$. What is the distance from the apex to the base plane?`, R`The distance is $6$.`, R`Use the formula $d=\frac{3V}{B}=\frac{54}{9}=6$.`],
     ],
   },
 };

@@ -1447,6 +1447,17 @@ export const lop09: GradeBook = {
                 }
               ],
               "why": "Chia diện tích cho $4\\pi$ được $r^2=25$, lấy căn không âm được $5$."
+            },
+            {
+              "prompt": "Hình cầu bán kính $3$ có thể tích bằng bao nhiêu?",
+              "answer": "Thể tích bằng $36\\pi$.",
+              "why": "Lấy bốn phần ba nhân $\\pi$ rồi nhân lập phương bán kính. Ta tính được $\\frac{4}{3}\\pi\\cdot 3^3=36\\pi$.",
+              "checks": [
+                {
+                  "expr": "4/3*pi*3**3",
+                  "expect": "36*pi"
+                }
+              ]
             }
           ],
           "titleEn": "Surface area of a sphere and lateral area of a cone",
@@ -1695,6 +1706,17 @@ export const lop09: GradeBook = {
                 "kind": "number",
                 "value": 25
               }
+            },
+            {
+              "prompt": "Tiền thuê quầy là 300 nghìn đồng. Mỗi chai bán 25 nghìn đồng và tốn 10 nghìn đồng để làm. Không có chi phí khác. Bán bao nhiêu chai thì hòa vốn?",
+              "answer": "Kết quả là 20 chai.",
+              "why": "Chia tiền thuê cho phần mỗi chai đóng góp sau khi trừ chi phí làm. Ta tính được $300: (25-10)=20$.",
+              "checks": [
+                {
+                  "expr": "300/(25-10)",
+                  "expect": "20"
+                }
+              ]
             }
           ]
         },
@@ -1783,6 +1805,17 @@ export const lop09: GradeBook = {
                 "kind": "number",
                 "value": 4
               }
+            },
+            {
+              "prompt": "Thu 340 nghìn đồng từ 14 vé. Vé thường giá 20 nghìn đồng, vé ưu tiên giá 30 nghìn đồng. Đã bán bao nhiêu vé ưu tiên?",
+              "answer": "Kết quả là 6 vé ưu tiên.",
+              "why": "Trừ tiền giả định nếu toàn vé thường rồi chia cho chênh lệch giá vé. Ta tính được $(340-14\\cdot 20): (30-20)=6$.",
+              "checks": [
+                {
+                  "expr": "(340-14*20)/(30-20)",
+                  "expect": "6"
+                }
+              ]
             }
           ]
         }

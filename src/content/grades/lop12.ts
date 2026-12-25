@@ -1015,6 +1015,17 @@ export const lop12: GradeBook = {
                 }
               ],
               "why": "Mẫu của công thức khoảng cách tới mặt phẳng là độ dài này."
+            },
+            {
+              "prompt": "Hai vectơ $(1;1;0)$ và $(1;0;0)$ có côsin góc bằng bao nhiêu?",
+              "answer": "Côsin bằng $\\frac{\\sqrt{2}}{2}$, nên góc bằng $45^\\circ$.",
+              "why": "Tích vô hướng bằng $1$ và hai độ dài là $\\sqrt{2}$ và $1$. Côsin bằng $\\frac{1}{\\sqrt{2}}$.",
+              "checks": [
+                {
+                  "expr": "1/(sqrt(2)*1)",
+                  "expect": "sqrt(2)/2"
+                }
+              ]
             }
           ],
           "titleEn": "Angles and distances with coordinates in space",
@@ -1367,6 +1378,17 @@ export const lop12: GradeBook = {
               ],
               "why": "Sai số chuẩn bằng $8/8=1$. Giá trị tuyệt đối $2$ vượt ngưỡng $1,96$ nên bác bỏ.",
               "stars": 2
+            },
+            {
+              "prompt": "Mẫu có $\\bar x=53$, $\\mu_0=50$, $\\sigma=5$ và $n=25$. Tính $z$.",
+              "answer": "Thống kê bằng $z=3$.",
+              "why": "Sai số chuẩn là $\\frac{5}{\\sqrt{25}}=1$, nên $z=\\frac{53-50}{1}=3$.",
+              "checks": [
+                {
+                  "expr": "(53-50)/(5/sqrt(25))",
+                  "expect": "3"
+                }
+              ]
             }
           ],
           "titleEn": "The z-test",
@@ -1449,6 +1471,17 @@ export const lop12: GradeBook = {
               ],
               "why": "So sánh trị tuyệt đối của thống kê với ngưỡng. Hiệu dương nghĩa là thống kê vượt ngưỡng.",
               "stars": 2
+            },
+            {
+              "prompt": "Mẫu $n=16$ có $\\bar x=12$, $\\mu_0=10$ và $s=4$. Tính $t$.",
+              "answer": "Thống kê bằng $t=2$.",
+              "why": "Sai số chuẩn là $\\frac{4}{\\sqrt{16}}=1$, nên $t=\\frac{12-10}{1}=2$.",
+              "checks": [
+                {
+                  "expr": "(12-10)/(4/sqrt(16))",
+                  "expect": "2"
+                }
+              ]
             }
           ],
           "titleEn": "The t-test",
@@ -1535,6 +1568,17 @@ export const lop12: GradeBook = {
               ],
               "why": "Tử lấy số nhóm trừ một, mẫu lấy tổng số quan sát trừ số nhóm. Tổng hai bậc tự do bằng $n-1$.",
               "stars": 2
+            },
+            {
+              "prompt": "Hai mẫu có $s_1^2=18$ và $s_2^2=6$. Tính $F$ với phương sai lớn hơn đặt ở tử.",
+              "answer": "Thống kê bằng $F=3$.",
+              "why": "Lấy phương sai lớn chia cho phương sai nhỏ. Ta tính được $F=\\frac{18}{6}=3$.",
+              "checks": [
+                {
+                  "expr": "18/6",
+                  "expect": "3"
+                }
+              ]
             }
           ],
           "titleEn": "The F-test",

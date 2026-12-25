@@ -292,6 +292,17 @@ export const lop03: GradeBook = {
                 }
               ],
               "why": "Hai số cùng hàng chục nên so sánh tiếp hàng đơn vị."
+            },
+            {
+              "prompt": "So sánh $59$ và $62$.",
+              "answer": "Kết quả là $59<62$.",
+              "why": "Hàng chục $5$ nhỏ hơn hàng chục $6$ nên $59$ nhỏ hơn $62$.",
+              "checks": [
+                {
+                  "expr": "59-62",
+                  "expect": "-3"
+                }
+              ]
             }
           ],
           "titleEn": "Comparing two-digit numbers",
@@ -361,6 +372,17 @@ export const lop03: GradeBook = {
                 }
               ],
               "why": "Số đứng trước nhỏ hơn nên dùng dấu nhỏ hơn."
+            },
+            {
+              "prompt": "Điền dấu giữa $15$ và $9$.",
+              "answer": "Kết quả là $15>9$.",
+              "why": "Số có hàng chục lớn hơn là số lớn hơn, nên $15$ lớn hơn $9$.",
+              "checks": [
+                {
+                  "expr": "15-9",
+                  "expect": "6"
+                }
+              ]
             }
           ],
           "titleEn": "Choosing a comparison sign",
@@ -1434,6 +1456,17 @@ export const lop03: GradeBook = {
                 }
               ],
               "why": "Nhân hai với số đối cho số đối của tích ban đầu."
+            },
+            {
+              "prompt": "Cho $m(x)=x^3-x$. Tính $m(-x)$.",
+              "answer": "Kết quả là $-x^3+x$.",
+              "why": "Thay $x$ bằng $-x$ rồi khai triển. Ta tính được $(-x)^3-(-x)=-x^3+x$.",
+              "checks": [
+                {
+                  "expr": "(-2)**3-(-2)",
+                  "expect": "-6"
+                }
+              ]
             }
           ],
           "titleEn": "Substituting the opposite input",
@@ -1519,6 +1552,17 @@ export const lop03: GradeBook = {
                 }
               ],
               "why": "Hai giá trị đều cách trung bình hai đơn vị."
+            },
+            {
+              "prompt": "Tính trung bình và phương sai của $1;3;5$.",
+              "answer": "Trung bình bằng $3$ và phương sai bằng $\\frac{8}{3}$.",
+              "why": "Độ lệch so với trung bình là $-2;0;2$, nên phương sai là $\\frac{4+0+4}{3}=\\frac{8}{3}$.",
+              "checks": [
+                {
+                  "expr": "((1-3)**2+(3-3)**2+(5-3)**2)/3",
+                  "expect": "8/3"
+                }
+              ]
             }
           ],
           "titleEn": "Mean and variance",
@@ -1622,6 +1666,17 @@ export const lop03: GradeBook = {
                 "kind": "number",
                 "value": 44
               }
+            },
+            {
+              "prompt": "Đưa 100 nghìn đồng mua 3 quyển vở giá 12 nghìn đồng mỗi quyển và 2 cái bút giá 7 nghìn đồng mỗi cái. Được trả lại bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 50 nghìn đồng.",
+              "why": "Tính tiền vở và tiền bút rồi trừ khỏi số tiền đưa. Ta tính được $100-3\\times 12-2\\times 7=50$.",
+              "checks": [
+                {
+                  "expr": "100-3*12-2*7",
+                  "expect": "50"
+                }
+              ]
             }
           ]
         },
@@ -1710,6 +1765,17 @@ export const lop03: GradeBook = {
                 "kind": "number",
                 "value": 9
               }
+            },
+            {
+              "prompt": "Vật liệu hết 84 nghìn đồng, nhà trường hỗ trợ 24 nghìn đồng. Có 6 bạn góp đều phần còn lại. Mỗi bạn góp bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 10 nghìn đồng.",
+              "why": "Trừ phần nhà trường hỗ trợ rồi chia đều cho số bạn. Ta tính được $(84-24): 6=10$.",
+              "checks": [
+                {
+                  "expr": "(84-24)/6",
+                  "expect": "10"
+                }
+              ]
             }
           ]
         }

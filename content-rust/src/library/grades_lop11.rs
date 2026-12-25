@@ -1797,6 +1797,17 @@ pub(super) static LOP11: Node = Object(&[
                             ])),
                             ("why", Text(r####"Tang bằng $1$ khi hai cạnh góc vuông của tam giác phẳng bằng nhau."####)),
                         ]),
+                        Object(&[
+                            ("prompt", Text(r####"Mặt phẳng $(P)$ song song với $(Q)$ và hai mặt phẳng cách nhau $6$. Điểm $A$ thuộc $(P)$ cách $(Q)$ bao nhiêu?"####)),
+                            ("answer", Text(r####"Khoảng cách bằng $6$."####)),
+                            ("why", Text(r####"Mọi điểm trên một mặt phẳng đều cách mặt phẳng song song kia cùng một khoảng."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"Abs(6)"####)),
+                                    ("expect", Text(r####"6"####)),
+                                ]),
+                            ])),
+                        ]),
                     ])),
                     ("titleEn", Text(r####"Dihedral angles and distances"####)),
                     ("figure", Text(r####"pyramid"####)),

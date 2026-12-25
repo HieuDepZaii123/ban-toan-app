@@ -1417,6 +1417,17 @@ pub(super) static LOP10: Node = Object(&[
                             ])),
                             ("why", Text(r####"Điểm thuộc elip khi vế trái của phương trình chính tắc bằng $1$."####)),
                         ]),
+                        Object(&[
+                            ("prompt", Text(r####"Elip $\frac{x^2}{25}+\frac{y^2}{9}=1$ có tiêu cự bằng bao nhiêu?"####)),
+                            ("answer", Text(r####"Tiêu cự bằng $8$."####)),
+                            ("why", Text(r####"Ta có $c^2=25-9=16$ nên $c=4$ và tiêu cự là $2c=8$."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"2*sqrt(25-9)"####)),
+                                    ("expect", Text(r####"8"####)),
+                                ]),
+                            ])),
+                        ]),
                     ])),
                     ("titleEn", Text(r####"Ellipses, hyperbolas and parabolas"####)),
                     ("figure", Undefined),
@@ -1817,6 +1828,17 @@ pub(super) static LOP10: Node = Object(&[
                             ])),
                             ("why", Text(r####"Diện tích xung quanh khối hộp bằng chu vi đáy nhân chiều cao, không cần biết riêng dài và rộng."####)),
                         ]),
+                        Object(&[
+                            ("prompt", Text(r####"Khối hộp chữ nhật có ba kích thước $2$, $3$ và $4$. Diện tích toàn phần bằng bao nhiêu?"####)),
+                            ("answer", Text(r####"Diện tích toàn phần bằng $52$."####)),
+                            ("why", Text(r####"Cộng diện tích ba cặp mặt đối diện rồi nhân đôi. Ta tính được $2(2\cdot 3+3\cdot 4+2\cdot 4)=52$."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"2*(2*3+3*4+2*4)"####)),
+                                    ("expect", Text(r####"52"####)),
+                                ]),
+                            ])),
+                        ]),
                     ])),
                     ("titleEn", Text(r####"Cuboids and cubes"####)),
                     ("figure", Text(r####"cube"####)),
@@ -1885,6 +1907,17 @@ pub(super) static LOP10: Node = Object(&[
                                 ]),
                             ])),
                             ("why", Text(r####"Từ hệ thức, số đỉnh bằng hai cộng số cạnh trừ số mặt, tức hai cộng mười hai trừ bảy."####)),
+                        ]),
+                        Object(&[
+                            ("prompt", Text(r####"Khối chóp tứ giác có bao nhiêu mặt?"####)),
+                            ("answer", Text(r####"Khối chóp tứ giác có $5$ mặt."####)),
+                            ("why", Text(r####"Có một mặt đáy tứ giác và bốn mặt bên tam giác, tổng cộng năm mặt."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"1+4"####)),
+                                    ("expect", Text(r####"5"####)),
+                                ]),
+                            ])),
                         ]),
                     ])),
                     ("titleEn", Text(r####"Polyhedra and their vertices, edges and faces"####)),

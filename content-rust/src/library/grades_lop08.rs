@@ -969,6 +969,17 @@ pub(super) static LOP08: Node = Object(&[
                             ])),
                             ("why", Text(r####"Chia diện tích xung quanh cho nửa chu vi đáy bằng $12$ để tìm trung đoạn."####)),
                         ]),
+                        Object(&[
+                            ("prompt", Text(r####"Hình chóp tam giác đều có chu vi đáy $18$ và trung đoạn $5$. Diện tích xung quanh bằng bao nhiêu?"####)),
+                            ("answer", Text(r####"Diện tích xung quanh bằng $45$."####)),
+                            ("why", Text(r####"Lấy nửa chu vi đáy nhân với trung đoạn. Ta tính được $18\cdot 5: 2=45$."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"18*5/2"####)),
+                                    ("expect", Text(r####"45"####)),
+                                ]),
+                            ])),
+                        ]),
                     ])),
                     ("titleEn", Text(r####"Lateral area of regular pyramids"####)),
                     ("figure", Text(r####"pyramid"####)),
@@ -1072,6 +1083,17 @@ pub(super) static LOP08: Node = Object(&[
                                 ("value", Int(35)),
                             ])),
                         ]),
+                        Object(&[
+                            ("prompt", Text(r####"Tổng tiền là 190 nghìn đồng, gồm phí thiết kế 30 nghìn đồng và 5 nghìn đồng mỗi tờ. Đã in bao nhiêu tờ?"####)),
+                            ("answer", Text(r####"Kết quả là 32 tờ."####)),
+                            ("why", Text(r####"Trừ phí thiết kế rồi chia cho giá mỗi tờ. Ta tính được $(190-30): 5=32$."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"(190-30)/5"####)),
+                                    ("expect", Text(r####"32"####)),
+                                ]),
+                            ])),
+                        ]),
                     ])),
                 ]),
                 Object(&[
@@ -1158,6 +1180,17 @@ pub(super) static LOP08: Node = Object(&[
                             ("ask", Object(&[
                                 ("kind", Text(r####"number"####)),
                                 ("value", Int(10)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text(r####"Gói A thu trước 40 nghìn đồng và gói B thu trước 16 nghìn đồng. Mỗi giờ B thu 14 nghìn đồng còn A thu 8 nghìn đồng. Sau mấy giờ hai gói có tổng chi phí bằng nhau?"####)),
+                            ("answer", Text(r####"Kết quả là 4 giờ."####)),
+                            ("why", Text(r####"Chia chênh lệch phí ban đầu cho chênh lệch giá mỗi giờ. Ta tính được $(40-16): (14-8)=4$."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"(40-16)/(14-8)"####)),
+                                    ("expect", Text(r####"4"####)),
+                                ]),
                             ])),
                         ]),
                     ])),

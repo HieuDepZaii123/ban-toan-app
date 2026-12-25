@@ -879,6 +879,17 @@ export const lop02: GradeBook = {
                 "kind": "number",
                 "value": 35
               }
+            },
+            {
+              "prompt": "Sách giá 64 nghìn đồng. Mai đã có 38 nghìn đồng và mẹ cho thêm 10 nghìn đồng. Mai còn cần thêm bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 16 nghìn đồng.",
+              "why": "Lấy giá sách trừ lần lượt số tiền Mai đã có và số tiền mẹ cho. Ta tính được $64-38-10=16$.",
+              "checks": [
+                {
+                  "expr": "64-38-10",
+                  "expect": "16"
+                }
+              ]
             }
           ]
         },
@@ -967,6 +978,17 @@ export const lop02: GradeBook = {
                 "kind": "number",
                 "value": 95
               }
+            },
+            {
+              "prompt": "Mua một hộp bút giá 24 nghìn đồng, một quyển sổ giá 18 nghìn đồng và một cục tẩy giá 5 nghìn đồng. Mua cả ba món hết bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 47 nghìn đồng.",
+              "why": "Cộng giá của cả ba món để biết tổng số tiền phải trả. Ta tính được $24+18+5=47$.",
+              "checks": [
+                {
+                  "expr": "24+18+5",
+                  "expect": "47"
+                }
+              ]
             }
           ]
         }

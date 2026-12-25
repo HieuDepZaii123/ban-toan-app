@@ -1155,6 +1155,17 @@ export const lop01: GradeBook = {
                 "kind": "number",
                 "value": 0
               }
+            },
+            {
+              "prompt": "Có 10 thẻ, đổi một nhãn dán hết 3 thẻ và một cái kẹp hết 4 thẻ. Còn mấy thẻ?",
+              "answer": "Kết quả là 3 thẻ.",
+              "why": "Bớt lần lượt số thẻ đã dùng cho từng món quà. Ta tính được $10-3-4=3$.",
+              "checks": [
+                {
+                  "expr": "10-3-4",
+                  "expect": "3"
+                }
+              ]
             }
           ]
         },
@@ -1243,6 +1254,17 @@ export const lop01: GradeBook = {
                 "kind": "number",
                 "value": 10
               }
+            },
+            {
+              "prompt": "Lan góp 3 thẻ, An góp 4 thẻ, Bình góp 2 thẻ. Cả ba bạn có mấy thẻ?",
+              "answer": "Kết quả là 9 thẻ.",
+              "why": "Cộng số thẻ của cả ba bạn lại với nhau. Ta tính được $3+4+2=9$.",
+              "checks": [
+                {
+                  "expr": "3+4+2",
+                  "expect": "9"
+                }
+              ]
             }
           ]
         }

@@ -1015,6 +1015,17 @@ pub(super) static LOP12: Node = Object(&[
                             ])),
                             ("why", Text(r####"Mẫu của công thức khoảng cách tới mặt phẳng là độ dài này."####)),
                         ]),
+                        Object(&[
+                            ("prompt", Text(r####"Hai vectơ $(1;1;0)$ và $(1;0;0)$ có côsin góc bằng bao nhiêu?"####)),
+                            ("answer", Text(r####"Côsin bằng $\frac{\sqrt{2}}{2}$, nên góc bằng $45^\circ$."####)),
+                            ("why", Text(r####"Tích vô hướng bằng $1$ và hai độ dài là $\sqrt{2}$ và $1$. Côsin bằng $\frac{1}{\sqrt{2}}$."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"1/(sqrt(2)*1)"####)),
+                                    ("expect", Text(r####"sqrt(2)/2"####)),
+                                ]),
+                            ])),
+                        ]),
                     ])),
                     ("titleEn", Text(r####"Angles and distances with coordinates in space"####)),
                     ("figure", Text(r####"pyramid"####)),
@@ -1367,6 +1378,17 @@ pub(super) static LOP12: Node = Object(&[
                             ("why", Text(r####"Sai số chuẩn bằng $8/8=1$. Giá trị tuyệt đối $2$ vượt ngưỡng $1,96$ nên bác bỏ."####)),
                             ("stars", Int(2)),
                         ]),
+                        Object(&[
+                            ("prompt", Text(r####"Mẫu có $\bar x=53$, $\mu_0=50$, $\sigma=5$ và $n=25$. Tính $z$."####)),
+                            ("answer", Text(r####"Thống kê bằng $z=3$."####)),
+                            ("why", Text(r####"Sai số chuẩn là $\frac{5}{\sqrt{25}}=1$, nên $z=\frac{53-50}{1}=3$."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"(53-50)/(5/sqrt(25))"####)),
+                                    ("expect", Text(r####"3"####)),
+                                ]),
+                            ])),
+                        ]),
                     ])),
                     ("titleEn", Text(r####"The z-test"####)),
                     ("figure", Undefined),
@@ -1448,6 +1470,17 @@ pub(super) static LOP12: Node = Object(&[
                             ])),
                             ("why", Text(r####"So sánh trị tuyệt đối của thống kê với ngưỡng. Hiệu dương nghĩa là thống kê vượt ngưỡng."####)),
                             ("stars", Int(2)),
+                        ]),
+                        Object(&[
+                            ("prompt", Text(r####"Mẫu $n=16$ có $\bar x=12$, $\mu_0=10$ và $s=4$. Tính $t$."####)),
+                            ("answer", Text(r####"Thống kê bằng $t=2$."####)),
+                            ("why", Text(r####"Sai số chuẩn là $\frac{4}{\sqrt{16}}=1$, nên $t=\frac{12-10}{1}=2$."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"(12-10)/(4/sqrt(16))"####)),
+                                    ("expect", Text(r####"2"####)),
+                                ]),
+                            ])),
                         ]),
                     ])),
                     ("titleEn", Text(r####"The t-test"####)),
@@ -1534,6 +1567,17 @@ pub(super) static LOP12: Node = Object(&[
                             ])),
                             ("why", Text(r####"Tử lấy số nhóm trừ một, mẫu lấy tổng số quan sát trừ số nhóm. Tổng hai bậc tự do bằng $n-1$."####)),
                             ("stars", Int(2)),
+                        ]),
+                        Object(&[
+                            ("prompt", Text(r####"Hai mẫu có $s_1^2=18$ và $s_2^2=6$. Tính $F$ với phương sai lớn hơn đặt ở tử."####)),
+                            ("answer", Text(r####"Thống kê bằng $F=3$."####)),
+                            ("why", Text(r####"Lấy phương sai lớn chia cho phương sai nhỏ. Ta tính được $F=\frac{18}{6}=3$."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"18/6"####)),
+                                    ("expect", Text(r####"3"####)),
+                                ]),
+                            ])),
                         ]),
                     ])),
                     ("titleEn", Text(r####"The F-test"####)),

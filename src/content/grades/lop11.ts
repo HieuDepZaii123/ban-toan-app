@@ -1797,6 +1797,17 @@ export const lop11: GradeBook = {
                 }
               ],
               "why": "Tang bằng $1$ khi hai cạnh góc vuông của tam giác phẳng bằng nhau."
+            },
+            {
+              "prompt": "Mặt phẳng $(P)$ song song với $(Q)$ và hai mặt phẳng cách nhau $6$. Điểm $A$ thuộc $(P)$ cách $(Q)$ bao nhiêu?",
+              "answer": "Khoảng cách bằng $6$.",
+              "why": "Mọi điểm trên một mặt phẳng đều cách mặt phẳng song song kia cùng một khoảng.",
+              "checks": [
+                {
+                  "expr": "Abs(6)",
+                  "expect": "6"
+                }
+              ]
             }
           ],
           "titleEn": "Dihedral angles and distances",

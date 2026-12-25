@@ -1417,6 +1417,17 @@ export const lop10: GradeBook = {
                 }
               ],
               "why": "Điểm thuộc elip khi vế trái của phương trình chính tắc bằng $1$."
+            },
+            {
+              "prompt": "Elip $\\frac{x^2}{25}+\\frac{y^2}{9}=1$ có tiêu cự bằng bao nhiêu?",
+              "answer": "Tiêu cự bằng $8$.",
+              "why": "Ta có $c^2=25-9=16$ nên $c=4$ và tiêu cự là $2c=8$.",
+              "checks": [
+                {
+                  "expr": "2*sqrt(25-9)",
+                  "expect": "8"
+                }
+              ]
             }
           ],
           "titleEn": "Ellipses, hyperbolas and parabolas",
@@ -1817,6 +1828,17 @@ export const lop10: GradeBook = {
                 }
               ],
               "why": "Diện tích xung quanh khối hộp bằng chu vi đáy nhân chiều cao, không cần biết riêng dài và rộng."
+            },
+            {
+              "prompt": "Khối hộp chữ nhật có ba kích thước $2$, $3$ và $4$. Diện tích toàn phần bằng bao nhiêu?",
+              "answer": "Diện tích toàn phần bằng $52$.",
+              "why": "Cộng diện tích ba cặp mặt đối diện rồi nhân đôi. Ta tính được $2(2\\cdot 3+3\\cdot 4+2\\cdot 4)=52$.",
+              "checks": [
+                {
+                  "expr": "2*(2*3+3*4+2*4)",
+                  "expect": "52"
+                }
+              ]
             }
           ],
           "titleEn": "Cuboids and cubes",
@@ -1886,6 +1908,17 @@ export const lop10: GradeBook = {
                 }
               ],
               "why": "Từ hệ thức, số đỉnh bằng hai cộng số cạnh trừ số mặt, tức hai cộng mười hai trừ bảy."
+            },
+            {
+              "prompt": "Khối chóp tứ giác có bao nhiêu mặt?",
+              "answer": "Khối chóp tứ giác có $5$ mặt.",
+              "why": "Có một mặt đáy tứ giác và bốn mặt bên tam giác, tổng cộng năm mặt.",
+              "checks": [
+                {
+                  "expr": "1+4",
+                  "expect": "5"
+                }
+              ]
             }
           ],
           "titleEn": "Polyhedra and their vertices, edges and faces",

@@ -292,6 +292,17 @@ pub(super) static LOP03: Node = Object(&[
                             ])),
                             ("why", Text(r####"Hai số cùng hàng chục nên so sánh tiếp hàng đơn vị."####)),
                         ]),
+                        Object(&[
+                            ("prompt", Text(r####"So sánh $59$ và $62$."####)),
+                            ("answer", Text(r####"Kết quả là $59<62$."####)),
+                            ("why", Text(r####"Hàng chục $5$ nhỏ hơn hàng chục $6$ nên $59$ nhỏ hơn $62$."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"59-62"####)),
+                                    ("expect", Text(r####"-3"####)),
+                                ]),
+                            ])),
+                        ]),
                     ])),
                     ("titleEn", Text(r####"Comparing two-digit numbers"####)),
                     ("figure", Undefined),
@@ -360,6 +371,17 @@ pub(super) static LOP03: Node = Object(&[
                                 ]),
                             ])),
                             ("why", Text(r####"Số đứng trước nhỏ hơn nên dùng dấu nhỏ hơn."####)),
+                        ]),
+                        Object(&[
+                            ("prompt", Text(r####"Điền dấu giữa $15$ và $9$."####)),
+                            ("answer", Text(r####"Kết quả là $15>9$."####)),
+                            ("why", Text(r####"Số có hàng chục lớn hơn là số lớn hơn, nên $15$ lớn hơn $9$."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"15-9"####)),
+                                    ("expect", Text(r####"6"####)),
+                                ]),
+                            ])),
                         ]),
                     ])),
                     ("titleEn", Text(r####"Choosing a comparison sign"####)),
@@ -1434,6 +1456,17 @@ pub(super) static LOP03: Node = Object(&[
                             ])),
                             ("why", Text(r####"Nhân hai với số đối cho số đối của tích ban đầu."####)),
                         ]),
+                        Object(&[
+                            ("prompt", Text(r####"Cho $m(x)=x^3-x$. Tính $m(-x)$."####)),
+                            ("answer", Text(r####"Kết quả là $-x^3+x$."####)),
+                            ("why", Text(r####"Thay $x$ bằng $-x$ rồi khai triển. Ta tính được $(-x)^3-(-x)=-x^3+x$."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"(-2)**3-(-2)"####)),
+                                    ("expect", Text(r####"-6"####)),
+                                ]),
+                            ])),
+                        ]),
                     ])),
                     ("titleEn", Text(r####"Substituting the opposite input"####)),
                     ("figure", Undefined),
@@ -1518,6 +1551,17 @@ pub(super) static LOP03: Node = Object(&[
                                 ]),
                             ])),
                             ("why", Text(r####"Hai giá trị đều cách trung bình hai đơn vị."####)),
+                        ]),
+                        Object(&[
+                            ("prompt", Text(r####"Tính trung bình và phương sai của $1;3;5$."####)),
+                            ("answer", Text(r####"Trung bình bằng $3$ và phương sai bằng $\frac{8}{3}$."####)),
+                            ("why", Text(r####"Độ lệch so với trung bình là $-2;0;2$, nên phương sai là $\frac{4+0+4}{3}=\frac{8}{3}$."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"((1-3)**2+(3-3)**2+(5-3)**2)/3"####)),
+                                    ("expect", Text(r####"8/3"####)),
+                                ]),
+                            ])),
                         ]),
                     ])),
                     ("titleEn", Text(r####"Mean and variance"####)),
@@ -1622,6 +1666,17 @@ pub(super) static LOP03: Node = Object(&[
                                 ("value", Int(44)),
                             ])),
                         ]),
+                        Object(&[
+                            ("prompt", Text(r####"Đưa 100 nghìn đồng mua 3 quyển vở giá 12 nghìn đồng mỗi quyển và 2 cái bút giá 7 nghìn đồng mỗi cái. Được trả lại bao nhiêu nghìn đồng?"####)),
+                            ("answer", Text(r####"Kết quả là 50 nghìn đồng."####)),
+                            ("why", Text(r####"Tính tiền vở và tiền bút rồi trừ khỏi số tiền đưa. Ta tính được $100-3\times 12-2\times 7=50$."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"100-3*12-2*7"####)),
+                                    ("expect", Text(r####"50"####)),
+                                ]),
+                            ])),
+                        ]),
                     ])),
                 ]),
                 Object(&[
@@ -1708,6 +1763,17 @@ pub(super) static LOP03: Node = Object(&[
                             ("ask", Object(&[
                                 ("kind", Text(r####"number"####)),
                                 ("value", Int(9)),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text(r####"Vật liệu hết 84 nghìn đồng, nhà trường hỗ trợ 24 nghìn đồng. Có 6 bạn góp đều phần còn lại. Mỗi bạn góp bao nhiêu nghìn đồng?"####)),
+                            ("answer", Text(r####"Kết quả là 10 nghìn đồng."####)),
+                            ("why", Text(r####"Trừ phần nhà trường hỗ trợ rồi chia đều cho số bạn. Ta tính được $(84-24): 6=10$."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"(84-24)/6"####)),
+                                    ("expect", Text(r####"10"####)),
+                                ]),
                             ])),
                         ]),
                     ])),

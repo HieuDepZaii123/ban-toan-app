@@ -969,6 +969,17 @@ export const lop08: GradeBook = {
                 }
               ],
               "why": "Chia diện tích xung quanh cho nửa chu vi đáy bằng $12$ để tìm trung đoạn."
+            },
+            {
+              "prompt": "Hình chóp tam giác đều có chu vi đáy $18$ và trung đoạn $5$. Diện tích xung quanh bằng bao nhiêu?",
+              "answer": "Diện tích xung quanh bằng $45$.",
+              "why": "Lấy nửa chu vi đáy nhân với trung đoạn. Ta tính được $18\\cdot 5: 2=45$.",
+              "checks": [
+                {
+                  "expr": "18*5/2",
+                  "expect": "45"
+                }
+              ]
             }
           ],
           "titleEn": "Lateral area of regular pyramids",
@@ -1072,6 +1083,17 @@ export const lop08: GradeBook = {
                 "kind": "number",
                 "value": 35
               }
+            },
+            {
+              "prompt": "Tổng tiền là 190 nghìn đồng, gồm phí thiết kế 30 nghìn đồng và 5 nghìn đồng mỗi tờ. Đã in bao nhiêu tờ?",
+              "answer": "Kết quả là 32 tờ.",
+              "why": "Trừ phí thiết kế rồi chia cho giá mỗi tờ. Ta tính được $(190-30): 5=32$.",
+              "checks": [
+                {
+                  "expr": "(190-30)/5",
+                  "expect": "32"
+                }
+              ]
             }
           ]
         },
@@ -1160,6 +1182,17 @@ export const lop08: GradeBook = {
                 "kind": "number",
                 "value": 10
               }
+            },
+            {
+              "prompt": "Gói A thu trước 40 nghìn đồng và gói B thu trước 16 nghìn đồng. Mỗi giờ B thu 14 nghìn đồng còn A thu 8 nghìn đồng. Sau mấy giờ hai gói có tổng chi phí bằng nhau?",
+              "answer": "Kết quả là 4 giờ.",
+              "why": "Chia chênh lệch phí ban đầu cho chênh lệch giá mỗi giờ. Ta tính được $(40-16): (14-8)=4$.",
+              "checks": [
+                {
+                  "expr": "(40-16)/(14-8)",
+                  "expect": "4"
+                }
+              ]
             }
           ]
         }

@@ -85,6 +85,7 @@ export const lop10UngDung: GradeChapter = chuong("ung-dung-b2", "Ứng dụng h�
       luyen(R`Số sản phẩm bán được là $80-2x$ nên doanh thu là $x(80-2x)$. Tìm $x$ để doanh thu lớn nhất.`, R`Giá $x=20$.`, [{ expr: "-80/(2*(-2))", expect: "20" }], R`Hàm $-2x^2+80x$ có hoành độ đỉnh $-\frac{80}{2\cdot(-2)}=20$.`),
       luyen(R`Giá trị lớn nhất của doanh thu $-2x^2+80x$ bằng bao nhiêu?`, R`Doanh thu lớn nhất bằng $800$.`, [{ expr: "20*(80-2*20)", expect: "800" }], R`Thay $x=20$ vào hàm số: $20\cdot 40=800$.`),
       luyen(R`Với chi phí $5$ cho mỗi sản phẩm và số sản phẩm bán được là $80-2x$, tìm giá $x$ để lợi nhuận $(x-5)(80-2x)$ lớn nhất.`, R`Giá $x=22{,}5$.`, [{ expr: "Rational(90,4)", expect: "Rational(45,2)" }], R`Khai triển $(x-5)(80-2x)=-2x^2+90x-400$ có hoành độ đỉnh $\frac{90}{4}=22{,}5$.`),
+      luyen(R`Số sản phẩm bán được là $60-2x$. Tìm giá $x$ để doanh thu $x(60-2x)$ lớn nhất, rồi tính doanh thu đó.`, R`Giá $x=15$, doanh thu lớn nhất bằng $450$.`, [{ expr: "-60/(2*(-2))", expect: "15" }, { expr: "15*(60-2*15)", expect: "450" }], R`Hàm $-2x^2+60x$ có hoành độ đỉnh $-\frac{60}{2\cdot(-2)}=15$ và giá trị tại đó là $15\cdot 30=450$.`),
     ],
     { topicId: "quadratic" }),
   bai("quy-dao-b2", "Quỹ đạo parabol",
@@ -111,6 +112,7 @@ export const lop10UngDung: GradeChapter = chuong("ung-dung-b2", "Ứng dụng h�
       luyen(R`Quỹ đạo của một vật là $y=-x^2+4x$. Tìm độ cao lớn nhất.`, R`Độ cao lớn nhất là $4$.`, [{ expr: "-(2**2)+4*2", expect: "4" }], R`Đỉnh ở $x=2$ và $y(2)=-4+8=4$.`),
       luyen(R`Với quỹ đạo $y=-x^2+4x$, vật chạm đất tại điểm cách gốc bao xa?`, R`Cách gốc $4$.`, [{ expr: "Max(*solve(-x**2+4*x, x))", expect: "4" }], R`Giải $-x^2+4x=0$ được $x=0$ hoặc $x=4$.`),
       luyen(R`Quỹ đạo của một vật là $y=-0{,}05x^2+x$. Tìm độ cao lớn nhất.`, R`Độ cao lớn nhất là $5$.`, [{ expr: "-Rational(5,100)*100+10", expect: "5" }], R`Đỉnh ở $x=\frac{1}{0{,}1}=10$ và $y(10)=-5+10=5$.`),
+      luyen(R`Vật ném theo quỹ đạo $y=-x^2+6x$. Độ cao lớn nhất bằng bao nhiêu?`, R`Độ cao lớn nhất bằng $9$.`, [{ expr: "-3**2+6*3", expect: "9" }], R`Đỉnh có hoành độ $-\frac{6}{2\cdot(-1)}=3$ và $y(3)=-9+18=9$.`),
     ],
     { topicId: "quadratic" }),
 ]);
@@ -142,6 +144,7 @@ export const lop11GocKhongGian: GradeChapter = chuong("goc-kc-11", "Góc, thể 
       luyen(R`Lăng trụ đứng $ABC.A'B'C'$ có đáy vuông cân tại $A$ với $AB=4$, và $A'B$ tạo với đáy góc $45^\circ$. Tính thể tích.`, R`Thể tích bằng $32$.`, [{ expr: "Rational(1,2)*4*4*4", expect: "32" }], R`Chiều cao $AA'=AB=4$ và diện tích đáy là $\frac{1}{2}\cdot 4\cdot 4=8$, nên $V=8\cdot 4=32$.`),
       luyen(R`Chóp $S.ABCD$ có đáy là hình chữ nhật với hai cạnh $3$ và $4$, $SA\perp(ABCD)$ và $SC$ tạo với đáy góc $45^\circ$. Tính thể tích.`, R`Thể tích bằng $20$.`, [{ expr: "Rational(1,3)*3*4*5", expect: "20" }], R`Đường chéo $AC=5$ nên $SA=5$, và $V=\frac{1}{3}\cdot 12\cdot 5=20$.`),
       luyen(R`Chóp tam giác đều $S.ABC$ có cạnh đáy $6$ và cạnh bên $SA$ tạo với đáy góc $60^\circ$. Tính thể tích.`, R`Thể tích bằng $18\sqrt{3}$.`, [{ expr: "Rational(1,3)*(sqrt(3)/4*36)*(2*sqrt(3)*sqrt(3))", expect: "18*sqrt(3)" }], R`Chân đường cao là tâm đáy, cách mỗi đỉnh $2\sqrt{3}$, nên $h=2\sqrt{3}\cdot\tan60^\circ=6$ và $B=9\sqrt{3}$.`),
+      luyen(R`Chóp $S.ABC$ có đáy $ABC$ vuông tại $B$ với $AB=BC=3$, $SA\perp(ABC)$ và $SC$ tạo với đáy góc $45^\circ$. Tính thể tích.`, R`Thể tích bằng $\frac{9\sqrt{2}}{2}$.`, [{ expr: "Rational(1,3)*Rational(9,2)*(3*sqrt(2))", expect: "9*sqrt(2)/2" }], R`Cạnh huyền $AC=3\sqrt{2}$ nên $SA=3\sqrt{2}$, và $V=\frac{1}{3}\cdot\frac{9}{2}\cdot 3\sqrt{2}=\frac{9\sqrt{2}}{2}$.`),
     ]),
   bai("kc-diem-mp", "Khoảng cách từ điểm đến mặt phẳng",
     R`Khoảng cách từ điểm $M$ đến mặt phẳng $(P)$ là độ dài đoạn vuông góc $MH$ với $H$ thuộc $(P)$. Với khối chóp, có thể tính khoảng cách từ đỉnh đến mặt đáy qua thể tích: $d=\frac{3V}{B}$.`,
@@ -168,5 +171,6 @@ export const lop11GocKhongGian: GradeChapter = chuong("goc-kc-11", "Góc, thể 
       luyen(R`Khối chóp có thể tích $24$ và diện tích đáy $12$. Tính chiều cao.`, R`Chiều cao bằng $6$.`, [{ expr: "3*24/12", expect: "6" }], R`Từ $V=\frac{1}{3}Bh$ có $h=\frac{3V}{B}=\frac{72}{12}=6$.`),
       luyen(R`Tam giác $SAB$ vuông tại $A$ với $SA=3$ và $AB=4$. Tính khoảng cách từ $A$ đến $SB$.`, R`Khoảng cách bằng $\frac{12}{5}$.`, [{ expr: "3*4/sqrt(3**2+4**2)", expect: "Rational(12,5)" }], R`Đường cao ứng với cạnh huyền bằng tích hai cạnh góc vuông chia cạnh huyền: $\frac{3\cdot 4}{5}=\frac{12}{5}$.`),
       luyen(R`Chóp $S.ABCD$ có đáy là hình vuông cạnh $3$, $SA\perp(ABCD)$ và $SA=6$. Tính khoảng cách từ $A$ đến mặt phẳng $(SCD)$.`, R`Khoảng cách bằng $\frac{6\sqrt{5}}{5}$.`, [{ expr: "6*3/sqrt(6**2+3**2)", expect: "6*sqrt(5)/5" }], R`Vì $CD\perp(SAD)$ nên khoảng cách là đường cao của tam giác $SAD$ vuông tại $A$: $\frac{6\cdot 3}{3\sqrt{5}}=\frac{6\sqrt{5}}{5}$.`),
+      luyen(R`Khối chóp có thể tích $18$ và diện tích đáy $9$. Khoảng cách từ đỉnh đến mặt đáy bằng bao nhiêu?`, R`Khoảng cách bằng $6$.`, [{ expr: "3*18/9", expect: "6" }], R`Dùng công thức $d=\frac{3V}{B}=\frac{54}{9}=6$.`),
     ]),
 ]);
