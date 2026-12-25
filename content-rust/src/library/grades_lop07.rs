@@ -45,7 +45,7 @@ pub(super) static LOP07: Node = Object(&[
                             ("prompt", Text("Tính $\\left(-\\frac{3}{4}\\right)\\cdot\\frac{2}{3}$.")),
                             ("answer", Text("Tích bằng $-\\frac{1}{2}$.")),
                             ("checks", List(&[Object(&[("expr", Text("Rational(-3,4)*Rational(2,3)")), ("expect", Text("Rational(-1,2)"))])])),
-                            ("why", Text("Hai thừa số khác dấu nên tích âm. Rút gọn $3$ và $2$ được $\\frac{1}{2}$.")),
+                            ("why", Text("Hai thừa số trái dấu nên tích âm. Sau khi rút gọn các thừa số $3$ và $2$, giá trị tuyệt đối của tích là $\\frac{1}{2}$. Nhớ đặt dấu trừ trước phân số.")),
                         ]),
                         Object(&[
                             ("prompt", Text("Tính $\\frac{7}{2}+\\left(-\\frac{1}{2}\\right)$.")),
@@ -173,7 +173,7 @@ pub(super) static LOP07: Node = Object(&[
                 Object(&[
                     ("id", Text("dai-luong-ti-le")),
                     ("title", Text("Đại lượng tỉ lệ thuận và tỉ lệ nghịch")),
-                    ("summary", Text("Hai đại lượng tỉ lệ thuận khi thương của chúng không đổi. Hai đại lượng tỉ lệ nghịch khi tích của chúng không đổi. Biết một cặp giá trị thì tìm được cặp còn lại.")),
+                    ("summary", Text("Hai đại lượng dương tỉ lệ thuận khi thương của chúng không đổi, tỉ lệ nghịch khi tích của chúng không đổi. Dùng một cặp giá trị để tìm hằng số tỉ lệ. Khi biết một giá trị của cặp mới, ta tính được giá trị kia.")),
                     ("examples", List(&[
                         Object(&[
                             ("prompt", Text("Một xe đi đều $60$ kilômét trong $2$ giờ. Hỏi trong $3$ giờ xe đi bao nhiêu kilômét? Sáu người làm xong một việc trong $4$ ngày. Tám người làm việc đó trong bao nhiêu ngày, nếu năng suất mỗi người như nhau?")),
@@ -713,7 +713,7 @@ pub(super) static LOP07: Node = Object(&[
                 Object(&[
                     ("id", Text("quat-tron")),
                     ("title", Text("Biểu đồ quạt tròn")),
-                    ("summary", Text("Một biểu đồ quạt tròn lấy cả hình tròn, tức $360^\\circ$, để biểu diễn cả nhóm được khảo sát. Góc ở tâm của một quạt bằng số phần của nhóm đó nhân với $360^\\circ$.")),
+                    ("summary", Text("Một biểu đồ quạt tròn dùng cả hình tròn, tức $360^\\circ$, để biểu diễn toàn bộ nhóm khảo sát. Góc ở tâm của mỗi hình quạt bằng tỉ phần của nhóm tương ứng nhân với $360^\\circ$.")),
                     ("examples", List(&[
                         Object(&[
                             ("prompt", Text("Một lớp $40$ bạn có $10$ bạn chọn môn A. Quạt của môn A có số đo bao nhiêu độ?")),

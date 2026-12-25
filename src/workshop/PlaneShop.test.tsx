@@ -119,7 +119,7 @@ test("preserves a keyboard construction across tabs and restores solid edits", a
   fireEvent.click(button("Move here"));
   expect(screen.getByText("A (96, 72)")).toBeVisible();
 
-  fireEvent.click(button("Solids"));
+  fireEvent.click(button("Dimensions and volume"));
   expect(await screen.findByRole("button",{name:"Undo"},{timeout:3000})).toBeDisabled();
   fireEvent.click(button("Prism"));
   const a = screen.getByLabelText("Thanh a");
@@ -139,11 +139,11 @@ test("preserves a keyboard construction across tabs and restores solid edits", a
   fireEvent.change(a, { target: { value: "4" } });
   expect(button("Redo")).toBeDisabled();
   fireEvent.click(button("Slice and unfold polyhedra"));
-  fireEvent.click(button("Construct"));
+  fireEvent.click(button("Plane"));
   expect(button("Plane")).toHaveAttribute("aria-pressed", "true");
-  fireEvent.click(button("Solids"));
+  fireEvent.click(button("Slice and unfold polyhedra"));
   expect(button("Slice and unfold polyhedra")).toHaveAttribute("aria-pressed", "true");
-  fireEvent.click(button("Construct"));
+  fireEvent.click(button("Plane"));
   expect(screen.getByText("A (96, 72)")).toBeVisible();
 });
 
@@ -166,8 +166,8 @@ test("keeps a measured triangle across tabs and recomputes after rescaling and d
   expect(result()).toHaveTextContent("Perimeter ≈ 12.00");
   expect(result()).toHaveTextContent("Area ≈ 6.00");
   expect(result()).toHaveTextContent("∠A ≈ 90.0°");
-  tool("Solids");
-  tool("Construct");
+  tool("Dimensions and volume");
+  tool("Plane");
   expect(result()).toBeVisible();
   fireEvent.click(screen.getByText("Grid and axes"));
   tool("Larger grid");
@@ -208,10 +208,18 @@ test("opens a workshop tool by URL and keeps other query parameters", async () =
     const {container} = render(<RouteProvider><WorkshopPage /></RouteProvider>);
     expect(await screen.findByText("Explore a cube", {}, {timeout: 3000})).toBeVisible();
     expect(container.querySelector(".plane-canvas")).toBeNull();
-    fireEvent.click(screen.getByRole("button",{name:"Practice"}));
+    const tools = screen.getByRole("group", { name: "Workshop tools" });
+    expect(tools.querySelectorAll("button")).toHaveLength(12);
+    expect(tools.querySelectorAll('[aria-pressed="true"]')).toHaveLength(1);
+    fireEvent.click(screen.getByRole("button",{name:"Theorems"}));
+    expect(new URLSearchParams(location.search).get("cong-cu")).toBe("dinh-ly");
+    fireEvent.click(screen.getByRole("button",{name:"Circumcircle"}));
     expect(new URLSearchParams(location.search).get("view")).toBe("wide");
     expect(new URLSearchParams(location.search).get("cong-cu")).toBe("ngoai-tiep");
-    fireEvent.click(screen.getByRole("button",{name:"Solids"}));
+    const picker = container.querySelector<HTMLSelectElement>(".workshopNav select")!;
+    expect(picker.options).toHaveLength(12);
+    expect(picker.value).toBe("ngoai-tiep");
+    fireEvent.change(picker, { target: { value: "lap-phuong" } });
     expect(screen.getByText("Explore a cube")).toBeVisible();
   } finally {
     history.replaceState(null, "", previous);

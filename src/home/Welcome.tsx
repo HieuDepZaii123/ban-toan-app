@@ -17,6 +17,8 @@ export function Welcome({ start, searching = false }: { start?: ReactNode; searc
   const lang = useLang();
   return (
     <section className="hero-welcome">
+      <div className="home-opening">
+      <div className="home-intro">
       <p className="kicker">{t(lang, "Toán lớp 1–12", "Maths, grades 1–12")}</p>
       <h1>
         <span className="no">{t(lang, "Không học thuộc công thức toán học,", "Don't memorise maths formulas.")}</span>{" "}
@@ -30,7 +32,9 @@ export function Welcome({ start, searching = false }: { start?: ReactNode; searc
         )}{" "}
         <a href="#vi-sao">{t(lang, "Cách Bàn Toán hoạt động", "How Bàn Toán works")}</a>
       </p>
+      </div>
       {start}
+      </div>
       {/* While searching, the results come straight after the search box. */}
       {searching ? null : <>
       {/* Counts are the app's real numbers (15 topics, 189 grade lessons, 30 studies). */}
@@ -54,6 +58,7 @@ export function Welcome({ start, searching = false }: { start?: ReactNode; searc
           </article>
         ))}
       </div>
+      <details className="home-plan"><summary>{t(lang,"Miễn phí và Premium","Free and Premium")}</summary>
       <p className="lead home-premium">
         {t(
           lang,
@@ -62,6 +67,7 @@ export function Welcome({ start, searching = false }: { start?: ReactNode; searc
         )}{" "}
         <A href="/nang-cap">{t(lang, "Xem Premium", "See Premium")}</A>
       </p>
+      </details>
       </>}
     </section>
   );
@@ -89,7 +95,7 @@ const PILLARS: {
       { href: "#chuyen-de", vi: "Chuyên đề", en: "Topics" },
       { href: simulationHref("quadratic"), vi: "Mô phỏng", en: "Simulations" },
       { href: "/kien-thuc", vi: "Lớp 1–12", en: "Grades 1–12" },
-      { href: "/thi-thu", vi: "Thi thử 2025", en: "2025 mock exam" },
+      { href: "/thi-thu", vi: "Thi thử", en: "Mock exam" },
       { href: "/bao-cao-ca-nhan", vi: "Báo cáo", en: "Report" },
     ],
   },

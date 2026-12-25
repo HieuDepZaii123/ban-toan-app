@@ -3,10 +3,10 @@ export const draftKey = (tool: Tool) => "bt.workshop.draft.v1." + tool;
 export function encode(values: number[]) {
   return values.join(",");
 }
-function decode(raw: string | null, count: number) {
+function decode(raw: string | null, count: number, steps:boolean) {
   if (!raw || raw.length > 640 || !/^[0-9.,]+$/.test(raw)) return null;
   const parts = raw.split(",");
-  if (parts.length !== count || parts.includes("")) return null;
+  if ((steps ? parts.length < count : parts.length !== count) || parts.includes("")) return null;
   const values = parts.map(Number);
   return values.every(Number.isFinite) ? values : null;
 }
@@ -16,12 +16,12 @@ function decode(raw: string | null, count: number) {
 export function initialFigure(tool: Tool, fallback: number[], valid: (values: number[]) => boolean) {
   const params = new URLSearchParams(window.location.search);
   if (params.get("cong-cu") === tool && params.has("hinh")) {
-    const shared = decode(params.get("hinh"), fallback.length);
+    const shared = decode(params.get("hinh"), fallback.length, tool === "phuc-hop");
     return shared && valid(shared) ? shared : fallback;
   }
   if (tool === "tron-xoay" && params.get("cong-cu") === "non") return [1, ...fallback.slice(1)];
   try {
-    const draft = decode(sessionStorage.getItem(draftKey(tool)), fallback.length);
+    const draft = decode(sessionStorage.getItem(draftKey(tool)), fallback.length, tool === "phuc-hop");
     if (draft && valid(draft)) return draft;
   } catch {
     /* A private tab may prohibit storage. */

@@ -20,11 +20,11 @@ pub(super) static LOP05: Node = Object(&[
                             ("steps", List(&[
                                 Object(&[
                                     ("claim", Text("Đổi $2{,}5=\\frac{5}{2}$ và $1{,}2=\\frac{6}{5}$.")),
-                                    ("why", Text("Một chữ số thập phân là mẫu $10$, và các phân số này đã rút gọn.")),
+                                    ("why", Text("Số có một chữ số sau dấu phẩy có thể viết thành phân số mẫu $10$. Các phân số ở đây đã được rút gọn.")),
                                 ]),
                                 Object(&[
                                     ("claim", Text("Tích bằng $\\frac{5}{2}\\times\\frac{6}{5}=3$.")),
-                                    ("why", Text("Rút gọn $5$ và $2$ với $6$. Kết quả là số nguyên $3$.")),
+                                    ("why", Text("Khử hai thừa số $5$ ở tử và mẫu, rồi chia cả $2$ và $6$ cho 2. Kết quả là $3$.")),
                                 ]),
                             ])),
                             ("ket", Text("Tích bằng $3$.")),
@@ -100,7 +100,7 @@ pub(super) static LOP05: Node = Object(&[
                             ("prompt", Text("Hiệu giữa $3{,}3$ và $3{,}26$ bằng bao nhiêu?")),
                             ("answer", Text("Hiệu bằng $0{,}04$.")),
                             ("checks", List(&[Object(&[("expr", Text("Rational(33,10)-Rational(326,100)")), ("expect", Text("Rational(4,100)"))])])),
-                            ("why", Text("Số đã làm tròn lên lớn hơn số ban đầu. Hiệu là bốn phần trăm.")),
+                            ("why", Text("Số sau khi làm tròn lớn hơn số ban đầu đúng 0,04 đơn vị.")),
                         ]),
                     ])),
                     ("titleEn", Text("Rounding decimals")),
@@ -594,7 +594,7 @@ pub(super) static LOP05: Node = Object(&[
                             ("prompt", Text("Hình lập phương cạnh $2$ có thể tích bằng bao nhiêu?")),
                             ("answer", Text("Thể tích bằng $8$.")),
                             ("checks", List(&[Object(&[("expr", Text("2**3")), ("expect", Text("8"))])])),
-                            ("why", Text("Lập phương của $2$ là $8$. Cạnh nhân ba lần với chính nó.")),
+                            ("why", Text("Lập phương của $2$ là $8$. Để tính thể tích hình lập phương, lấy tích của ba thừa số đều bằng độ dài cạnh.")),
                         ]),
                         Object(&[
                             ("prompt", Text("Hình lập phương cạnh $5$ có diện tích một mặt bằng bao nhiêu?")),
@@ -627,7 +627,7 @@ pub(super) static LOP05: Node = Object(&[
                 Object(&[
                     ("id", Text("ti-so-5")),
                     ("title", Text("Tỉ số")),
-                    ("summary", Text("Tỉ số của $a$ và $b$, với $b\\neq 0$, viết $a:b$. Tỉ số $a:b$ bằng tỉ số $c:d$ khi $a\\times d=b\\times c$.")),
+                    ("summary", Text("Tỉ số của $a$ và $b$, với $b\\neq 0$, viết là $a:b$. Hai tỉ số $a:b$ và $c:d$ bằng nhau khi và chỉ khi $a\\times d=b\\times c$, với điều kiện cả hai số chia đều khác không.")),
                     ("examples", List(&[
                         Object(&[
                             ("prompt", Text("Tỉ số $2:3$ có bằng tỉ số $4:6$ không?")),
