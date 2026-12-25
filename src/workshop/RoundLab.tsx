@@ -7,6 +7,7 @@ import { initialFigure } from "./figureDraft.ts";
 import { FigureAddress } from "./FigureAddress.tsx";
 import { dimension, validDimension } from "./dimensions.ts";
 import { coneOpening, roundValues } from "./roundValues.ts";
+import { StudyButton, diskStudy } from "./FigureStudy.tsx";
 
 function validRound(fields:unknown): fields is number[] {
   return Array.isArray(fields) && fields.length===6 &&
@@ -165,6 +166,9 @@ export function RoundLab() {
   const num = (x: number) => +x.toFixed(4);
   return (
     <section className="geometryStudio">
+      <StudyButton data={{title:labels[k]!,given:"r = "+r+(k===2?"":" · h = "+h),
+        tasks:[["V",V,["πr²h","πr²h/3","4πr³/3"][k]!],["S",S,["2πr(r+h)","πr(r+√(r²+h²))","4πr²"][k]!]]}}/>
+      <StudyButton data={diskStudy(t("Mặt cắt tròn","Circular section"),radius)}/>
       <div className="read-switch">
         {labels.map((s, i) => (
           <button

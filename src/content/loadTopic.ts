@@ -90,6 +90,11 @@ const loaders = {
     questions: [...sheet.calculusAdvancedQuestions, ...concept.calculusAdvancedConceptQuestions, ...dss.calculusAdvancedDssQuestions],
     vary: [...vary.calculusAdvancedVary(sheet.calculusAdvancedQuestions), ...concept.calculusAdvancedConceptVary, ...dss.calculusAdvancedDssVary],
   })),
+  distributions: async () => {
+    const { lesson, questions } = await import("./distributions.ts");
+    const { fixedVary } = await import("./vary/types.ts");
+    return { lesson, questions, vary: questions.map(fixedVary) };
+  },
   "probability-advanced": () => Promise.all([import("./probability-advanced.ts"), import("./vary/probability-advanced.ts"), import("./vary/concept/probability-advanced.ts"), import("./vary/dss/probability-advanced.ts")]).then(([sheet, vary, concept, dss]) => ({
     lesson: sheet.probabilityAdvancedLesson,
     questions: [...sheet.probabilityAdvancedQuestions, ...concept.probabilityAdvancedConceptQuestions, ...dss.probabilityAdvancedDssQuestions],

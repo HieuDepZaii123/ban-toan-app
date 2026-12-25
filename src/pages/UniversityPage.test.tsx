@@ -1,12 +1,16 @@
 import { fireEvent, waitFor } from "@testing-library/react";
 import { expect, test, vi } from "vitest";
 import { courses } from "../content/university/courses.ts";
+import { cards } from "../content/cards.ts";
+import { UNI_TOPICS } from "../content/university.ts";
 import { renderAt } from "../test/render.tsx";
 import { UniversityPage } from "./UniversityPage.tsx";
 
 test("the index keeps the original warm-ups and lists each new course", () => {
   const { container } = renderAt("/dai-hoc", <UniversityPage path="/dai-hoc" />);
-  expect(container.querySelectorAll(".uni-warm")).toHaveLength(3);
+  const warmUps = cards.filter((card) => card.grade === "university" && UNI_TOPICS.some((topic) => topic.id === card.id));
+  expect(warmUps.length).toBeGreaterThanOrEqual(3);
+  expect(container.querySelectorAll(".uni-warm")).toHaveLength(warmUps.length);
   for (const course of courses) {
     expect(container.querySelector(`a[href="/dai-hoc/${course.id}"]`)).toBeInTheDocument();
   }

@@ -8,10 +8,12 @@ import { derive, freshName, type Operation, isDerived, moveLinked, removeLinks, 
 import { angleAt, nearIndex, solveQuadratic, transformPoint, vertex, type Pt } from "./plane.ts";
 import { withoutPoint, withoutSeg, type SegRef } from "./select.ts";
 import "./planeShop.css";
+import { BoardStudy } from "./BoardStudy.tsx";
+import { TriangleLesson, useBoardTriangle } from "./TriangleBridge.tsx";
 
 const FreeFigure = lazy(() => import("./FreeFigure.tsx").then(m => ({default:m.FreeFigure})));
 
-type Tool = "chon" | "move" | "point" | "seg" | "mid" | "perp" | "circle" | "parallel" | "intersect" | "lineCircle" | "circleCircle" | "tangents" | "invert" | "centers" | "bisect" | "mediatrix" | "goc" | "triangle" | "transform" | "extreme" | "root";
+type Tool = "chon" | "move" | "point" | "seg" | "mid" | "mirror" | "halfTurn" | "perp" | "circle" | "parallel" | "intersect" | "lineCircle" | "circleCircle" | "tangents" | "invert" | "centers" | "bisect" | "mediatrix" | "goc" | "triangle" | "transform" | "extreme" | "root";
 type Named = Pt & { name: string };
 type Sel = { kind: "point" | "seg" | "circle"; index: number };
 
@@ -25,6 +27,8 @@ const TOOLS: { id: Tool; vi: string; en: string; hintVi: string; hintEn: string 
   { id: "parallel", vi: "Song song", en: "Parallel", hintVi: "Chọn hai điểm xác định đường, rồi chọn điểm cần dựng đường song song qua đó.", hintEn: "Pick two points defining a line, then pick the point through which to draw the parallel." },
   { id: "mid", vi: "Trung điểm", en: "Midpoint", hintVi: "Chọn hai điểm. Trung điểm sẽ hiện ra và đoạn nối sẽ được cắt đôi.", hintEn: "Pick two points. The midpoint appears and the segment is bisected." },
   { id: "bisect", vi: "Phân giác", en: "Angle bisector", hintVi: "Chọn ba điểm A, B, C. Phân giác sẽ dựng qua B và chia đôi góc ABC.", hintEn: "Pick three points A, B, C. The bisector is drawn through B, dividing angle ABC in two." },
+  { id: "mirror", vi: "Đối xứng trục", en: "Reflect across line", hintVi: "Chọn hai điểm xác định trục rồi chọn điểm ngoài trục.", hintEn: "Pick two points on the axis, then a point off the axis." },
+  { id: "halfTurn", vi: "Đối xứng tâm", en: "Reflect about point", hintVi: "Chọn tâm trước rồi chọn điểm cần lấy ảnh.", hintEn: "Pick the center first, then the point to reflect." },
   { id: "mediatrix", vi: "Trung trực", en: "Perpendicular bisector", hintVi: "Chọn hai điểm. Trung trực đi qua trung điểm và vuông góc với đoạn nối.", hintEn: "Pick two points. The perpendicular bisector crosses the midpoint at right angles." },
   { id: "intersect", vi: "Giao điểm", en: "Intersection", hintVi: "Chọn bốn điểm: hai điểm cho đường thẳng thứ nhất, hai điểm cho đường thẳng thứ hai.", hintEn: "Pick four points: two for the first line, two for the second line." },
   { id: "lineCircle", vi: "Giao đường–tròn", en: "Line–circle", hintVi: "Chọn hai điểm đường thẳng, tâm đường tròn, rồi một điểm trên đường tròn.", hintEn: "Pick two points on the line, the circle center, then a point on the circumference." },
@@ -50,7 +54,7 @@ const TOOL_GROUPS: { vi: string; en: string; tools: Tool[] }[] = [
   {
     vi: "Biến đổi và khám phá",
     en: "Transform and explore",
-    tools: ["tangents", "invert", "centers", "transform", "extreme", "root"],
+    tools: ["mirror", "halfTurn", "tangents", "invert", "centers", "transform", "extreme", "root"],
   },
 ];
 
@@ -82,12 +86,22 @@ function Measurement({ kind, a, b, c, scale }: { kind: "triangle" | "goc"; a: Na
 }
 
 export function PlaneShop() {
+  const [compact,setCompact] = useState(()=>window.matchMedia?.("(max-width: 899px)").matches ?? false);
+  useEffect(()=>{
+    const media = window.matchMedia?.("(max-width: 899px)");
+    if (!media) return;
+    const update = ()=>setCompact(media.matches);
+    update();
+    media.addEventListener?.("change",update);
+    return ()=>media.removeEventListener?.("change",update);
+  },[]);
   const lang = useLang();
   const canvas = useRef<HTMLCanvasElement>(null);
   const pointsRef = useRef<Named[]>([]);
   const [tool, setTool] = useState<Tool>("point");
   const [points, setPoints] = useState<Named[]>([]);
   const [segs, setSegs] = useState<SegRef[]>([]);
+  const [outlines, setOutlines] = useState<string[][]>([]);
   // Ordered anchors: a is the centre, b fixes the radius.
   const [circles, setCircles] = useState<SegRef[]>([]);
   const [pending, setPending] = useState<number[]>([]);
@@ -97,6 +111,7 @@ export function PlaneShop() {
   const [axes, setAxes] = useState(true);
   const [origin, setOrigin] = useState({ x: 0, y: 0 });
   const [scale, setScale] = useState(24);
+  useBoardTriangle(points, measurement?.kind === "triangle" ? measurement.ids : null, scale);
   const [transformKind, setTransformKind] = useState<"dich" | "xoay" | "tile">("dich");
   const [transformValue, setTransformValue] = useState(1);
   const [coeff, setCoeff] = useState({ a: 1, b: 0, c: 0 });
@@ -130,9 +145,10 @@ export function PlaneShop() {
       const center = list[a]!, rim = list[b]!;
       include(center, Math.hypot(center.x - rim.x, center.y - rim.y));
     }
-    const zoom = Math.min(1, Math.max(1, width - 60) / Math.max(1, right - left), 350 / Math.max(1, bottom - top));
+    const height = canvas.current?.getBoundingClientRect().height || 420;
+    const zoom = Math.min(1, Math.max(1, width - 60) / Math.max(1, right - left), Math.max(1,height-70) / Math.max(1, bottom - top));
     if (zoom > 0 && Number.isFinite(left + right + top + bottom)) {
-      setView({ x: width / 2 - zoom * (left + right) / 2, y: 210 - zoom * (top + bottom) / 2, zoom });
+      setView({ x: width / 2 - zoom * (left + right) / 2, y: height/2 - zoom * (top + bottom) / 2, zoom });
     }
   }
 
@@ -144,11 +160,10 @@ export function PlaneShop() {
     const paint = () => {
     const rect = node.getBoundingClientRect();
     const width = rect.width || 320;
-    const height = 420;
+    const height = rect.height || 420;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     node.width = Math.round(width * dpr);
     node.height = Math.round(height * dpr);
-    node.style.height = `${height}px`;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const ink = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim() || "#1c1914";
     const teal = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#0e6b5e";
@@ -321,6 +336,7 @@ export function PlaneShop() {
     const board = next ?? { points: [], segs: [], circles: [], links: [] };
     setSampleBoard(points.length === 0 ? next : null);
     pointsRef.current = board.points;
+    setOutlines([]);
     setPoints(board.points);
     setLinks(board.links);
     setSegs(board.segs);
@@ -396,6 +412,8 @@ export function PlaneShop() {
       if (!nextCircles.some(ref => ref.a === a && ref.b === b)) nextCircles.push({ a, b });
     }
     setCircles(nextCircles);
+    const boundary = Array.from(drawing.outline,key=>pointsRef.current[ids.get(key)!]!.name);
+    setOutlines(old=>[boundary,...old]);
     fitBoard(pointsRef.current, nextCircles);
     setMovingPoint(null);
     drag.current = null;
@@ -449,6 +467,7 @@ export function PlaneShop() {
       const nextPoints = points.filter((_, index) => index !== selected.index);
       pointsRef.current = nextPoints;
       setPoints(nextPoints);
+      setOutlines(old=>old.filter(names=>!names.includes(points[selected.index]!.name)));
       setSegs(withoutPoint(segs, selected.index));
       setCircles(withoutPoint(circles, selected.index));
     } else if (selected.kind === "circle") {
@@ -508,10 +527,24 @@ export function PlaneShop() {
         setPending([]);
         return;
       }
+    } else if (tool === "halfTurn" && pending[0] === index) {
+      setNote(t(lang, "Tâm đối xứng có ảnh là chính nó.", "The center is its own image."));
+      setPending([]);
+      return;
+    } else if (tool === "mirror" && pending.length === 2) {
+      const a = pointsRef.current[pending[0]!]!, b = pointsRef.current[pending[1]!]!;
+      const p = pointsRef.current[index]!;
+      if (Math.hypot(b.x-a.x,b.y-a.y) >= 1e-8 &&
+          (b.x-a.x)*(p.y-a.y) === (b.y-a.y)*(p.x-a.x)) {
+        link(pending[0]!,pending[1]!);
+        setNote(t(lang, `${p.name} nằm trên trục nên ảnh là chính nó.`, `${p.name} lies on the axis and is its own image.`));
+        setPending([]);
+        return;
+      }
     } else if (pending.includes(index)) return;
     const next = [...pending, index];
     const need = tool === "transform" ? 1 : tool === "intersect" || pairTool ? 4
-      : ["perp","parallel","bisect","goc","triangle","tangents","invert","centers"].includes(tool) ? 3 : 2;
+      : ["mirror","perp","parallel","bisect","goc","triangle","tangents","invert","centers"].includes(tool) ? 3 : 2;
     if (next.length < need) {
       setPending(next);
       return;
@@ -522,12 +555,29 @@ export function PlaneShop() {
       setCircles((current) => current.some(({ a, b }) => a === i && b === j) ? current : [...current, { a: i, b: j }]);
     }
     if (tool === "seg" && j !== undefined) link(i!, j);
-    if (tool === "mid" || tool === "perp" || tool === "parallel" || tool === "mediatrix" ||
+    if (tool === "mirror" || tool === "halfTurn" || tool === "mid" || tool === "perp" || tool === "parallel" || tool === "mediatrix" ||
         tool === "bisect" || tool === "intersect" || tool === "lineCircle" || tool === "circleCircle" ||
         tool === "centers" || tool === "tangents" || tool === "invert") {
       const ids = operation(tool === "parallel" ? "parallelLine" : tool, next);
       if (ids) {
         if (tool === "mid") { link(i!,ids.M!); link(ids.M!,j!); }
+        if (tool === "mirror" || tool === "halfTurn") {
+          const axis = tool === "mirror";
+          const source = axis ? k! : j!;
+          const center = axis ? ids.H! : i!;
+          const name = (index: number) => pointsRef.current[index]!.name;
+          const pair = name(source) + name(ids.Q!);
+          if (axis) {
+            link(i!,j!);
+            link(i!,center);
+          }
+          link(source,center);
+          link(center,ids.Q!);
+          fitBoard(pointsRef.current, circles);
+          setNote(axis
+            ? t(lang, `${name(i!)}${name(j!)} là trung trực của ${pair} tại ${name(center)}.`, `${name(i!)}${name(j!)} perpendicularly bisects ${pair} at ${name(center)}.`)
+            : t(lang, `${name(center)} là trung điểm của ${pair}.`, `${name(center)} is the midpoint of ${pair}.`));
+        }
         if (tool === "perp") link(k!,ids.H!);
         if (tool === "parallel") link(k!,ids.D!);
         if (tool === "bisect") link(j!,ids.D!);
@@ -588,6 +638,8 @@ export function PlaneShop() {
 
   const currentTool = TOOLS.find((item) => item.id === tool);
   const hint = tool === "circle" && pending.length ? t(lang, "Chọn một điểm khác mà đường tròn đi qua.", "Pick a different point on the circumference.")
+    : tool === "mirror" && pending.length === 2 ? t(lang, "Chọn điểm ngoài trục. Điểm trên trục có ảnh là chính nó.", "Pick a point off the axis. Points on the axis are fixed.")
+    : tool === "halfTurn" && pending.length === 1 ? t(lang, "Chọn điểm khác tâm.", "Pick a point other than the center.")
     : tool === "parallel" && pending.length === 2 ? t(lang, "Chọn điểm cần dựng đường song song qua đó.", "Pick the point to draw the parallel through.")
     : tool === "invert" && pending.length === 2 ? t(lang, "Chọn điểm khác tâm. Điểm trên đường tròn sẽ giữ nguyên.", "Pick any point except the center. Points on the circle stay fixed.")
     : tool === "tangents" && pending.length === 2 ? t(lang, "Chọn điểm nằm ngoài đường tròn.", "Pick a point outside the circle.")
@@ -607,6 +659,19 @@ export function PlaneShop() {
   }
   return (
     <div className="workshop planeWorkshop">
+      {compact && <div className="boardPicker">
+        <select aria-label={t(lang, "Dụng cụ vẽ", "Drawing tool")} value={tool}
+          onChange={e => chooseTool(e.target.value as Tool)}>
+          {TOOL_GROUPS.map(group => <optgroup key={group.en} label={t(lang,group.vi,group.en)}>
+            {group.tools.map(id => {
+              const item = TOOLS.find(candidate => candidate.id === id)!;
+              return <option key={id} value={id}>{t(lang,item.vi,item.en)}</option>;
+            })}
+          </optgroup>)}
+        </select>
+        <button type="button" disabled={!selected} onClick={removeSelected}>{t(lang,"Xóa","Delete")}</button>
+        <small aria-live="polite">{hint}</small>
+      </div>}
       <section className="planeWorkspace" aria-labelledby="plane-workspace-title">
         <h2 id="plane-workspace-title">{t(lang, "Dựng hình tự do", "Free construction")}</h2>
         <div className="planeToolGroups">
@@ -631,12 +696,12 @@ export function PlaneShop() {
             </div>
           ))}
         </div>
-        <p className="planeToolHint" aria-live="polite">
+        {!compact && <p className="planeToolHint" aria-live="polite">
           <strong>{currentTool ? t(lang, currentTool.vi, currentTool.en) : ""}.</strong> {hint}{" "}
           {selected
             ? t(lang, "Đang chọn một thành phần. Xóa chỉ xóa phần đó.", "One part is selected. Delete removes only that part.")
             : t(lang, "Chưa chọn thành phần.", "Nothing is selected.")}
-        </p>
+        </p>}
         {tool === "transform" && <div className="read-switch" role="toolbar" aria-label={t(lang, "Phép biến đổi", "Transformation")}>
           {(["dich", "xoay", "tile"] as const).map((kind) => (
             <button key={kind} type="button" aria-pressed={transformKind === kind} onClick={() => setTransformKind(kind)}>
@@ -686,6 +751,10 @@ export function PlaneShop() {
       </div>}
       {view.zoom < 1 && <small>{t(lang, "Tỉ lệ hiển thị", "View scale")} {+(100 * view.zoom).toFixed(2)}% · {t(lang, "Khoảng cách hai vạch lưới", "Grid line spacing")} {gridInterval} {t(lang, "ô", "units")}</small>}
       {measurement && <Measurement kind={measurement.kind} a={points[measurement.ids[0]]!} b={points[measurement.ids[1]]!} c={points[measurement.ids[2]]!} scale={scale} />}
+      <TriangleLesson />
+      <BoardStudy links={links} points={points} segments={segs} circles={circles} scale={scale} origin={origin}
+        outlines={measurement?.kind==="triangle" ? [measurement.ids.map(i=>points[i]!.name),...outlines] : outlines}
+        angle={measurement?.kind==="goc" ? angleAt(points[measurement.ids[0]]!,points[measurement.ids[1]]!,points[measurement.ids[2]]!) : undefined}/>
       {circle && <p role="status">{t(lang, "Tâm", "Centre")} {points[circle.a]!.name} · {t(lang, "qua", "through")} {points[circle.b]!.name} · r ≈ {(Math.hypot(points[circle.b]!.x - points[circle.a]!.x, points[circle.b]!.y - points[circle.a]!.y) / scale).toFixed(2)} {t(lang, "ô lưới", "grid units")}</p>}
       {note && <p role="status" className="note">{note}</p>}
       </section>

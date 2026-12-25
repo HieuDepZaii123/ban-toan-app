@@ -1004,7 +1004,7 @@ pub(super) static LOP03: Node = Object(&[
                             ("prompt", Text("Túi có $1$ bi đỏ và $8$ bi xanh. Hiệu số bi xanh trừ bi đỏ bằng bao nhiêu?")),
                             ("answer", Text("Hiệu bằng $7$, nên bi xanh dễ được rút hơn.")),
                             ("checks", List(&[Object(&[("expr", Text("8-1")), ("expect", Text("7"))])])),
-                            ("why", Text("Hiệu dương cho biết màu đứng trước trong phép trừ ít hơn màu đứng sau.")),
+                            ("why", Text("Hiệu dương cho biết số bi của màu đứng trước dấu trừ nhiều hơn số bi của màu đứng sau.")),
                         ]),
                     ])),
                     ("titleEn", Text("Comparing two likelihoods")),

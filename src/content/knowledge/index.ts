@@ -20,6 +20,7 @@ const loaders: Record<string, () => Promise<TopicKnowledge>> = {
   "linear-algebra": () => import("./linear-algebra.ts").then((mod) => mod.linearAlgebraKnowledge),
   "calculus-advanced": () => import("./calculus-advanced.ts").then((mod) => mod.calculusAdvancedKnowledge),
   "probability-advanced": () => import("./probability-advanced.ts").then((mod) => mod.probabilityAdvancedKnowledge),
+  distributions: () => import("./distributions.ts").then((mod) => mod.distributionsKnowledge),
 };
 
 /** Toán đại học: các môn đứng riêng, không thuộc 14 tờ THPT nên không có thẻ câu hỏi. */

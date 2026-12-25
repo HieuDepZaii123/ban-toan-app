@@ -33,3 +33,23 @@ for (const lang of ["vi", "en"] as const) {
     });
   }
 }
+for (const lang of ["vi", "en"] as const) {
+  test(lang + " VN30 case and two independent solutions", () => {
+    setLang(lang);
+    render(<ScienceStudy id="tai-chinh" />);
+    fireEvent.click(screen.getAllByRole("tab")[2]!);
+    const vi = lang === "vi";
+    expect(screen.getByText(/VPB, HDB, TCB/)).toBeVisible();
+    for (const n of [6, 7]) {
+      const block = screen.getByRole("group", { name: (vi ? "Bài luyện " : "Practice ") + n });
+      const click = (name: string) => fireEvent.click(within(block).getByRole("button", { name }));
+      const answer = n === 6 ? /2[,.]45/ : /E\(d\)/;
+      click(vi ? "Gợi ý" : "Hint");
+      expect(block).not.toHaveTextContent(answer);
+      click(vi ? "Lời giải" : "Solution");
+      expect(block).toHaveTextContent(answer);
+      click(vi ? "Ẩn lời giải" : "Hide solution");
+      expect(block).not.toHaveTextContent(answer);
+    }
+  });
+}

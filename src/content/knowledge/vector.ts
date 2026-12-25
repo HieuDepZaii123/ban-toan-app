@@ -5,8 +5,8 @@ const R = String.raw;
 export const vectorKnowledge: TopicKnowledge = {
   id: "vector",
   tongQuat: {
-    la: R`Vectơ là một đoạn thẳng có hướng: có điểm đầu, điểm cuối, độ dài và hướng. Trong hệ tọa độ, một vectơ được xác định bởi một bộ số, và các phép toán hình học như cộng, nhân với một số, tích vô hướng đều quy về phép tính trên các số đó. Ma trận là bảng số vuông dùng để ghi các phép biến đổi và hệ phương trình.`,
-    dungDe: R`Vectơ mô tả lực, vận tốc, độ dời và mọi đại lượng có hướng. Trong bài thi, chuyên đề này cho các bài chứng minh đẳng thức vectơ, tính độ dài và góc bằng tọa độ, chứng minh ba điểm thẳng hàng hay hai đường vuông góc, và giải hệ hai ẩn bằng định thức.`,
+    la: R`Vectơ có thể biểu diễn bằng một mũi tên có điểm đầu và điểm cuối. Trong hệ tọa độ, ta cộng vectơ, nhân với một số và tính tích vô hướng bằng các thành phần của vectơ. Ma trận là bảng số xếp theo hàng và cột, dùng để biểu diễn các phép biến đổi và hệ phương trình.`,
+    dungDe: R`Mô tả lực, vận tốc, độ dời, và mọi đại lượng có hướng. Trong bài thi, chuyên đề cho bài chứng minh đẳng thức vectơ, bài tính độ dài và góc bằng tọa độ, bài về ba điểm thẳng hàng và hai đường vuông góc, và bài giải hệ hai ẩn bằng định thức.`,
     lienHe: R`Tích vô hướng chứa $\cos$ của góc giữa hai vectơ nên nối với Lượng giác. Phương trình đường thẳng và khoảng cách trong Hình giải tích đều xây trên vectơ pháp tuyến và chỉ phương. Định thức cấp hai cho diện tích hình bình hành ở chuyên đề Hình phẳng.`,
   },
   tuDau: [
@@ -87,7 +87,7 @@ export const vectorKnowledge: TopicKnowledge = {
             R`Chèn điểm $G$ vào ba vectơ: $\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}=3\overrightarrow{MG}+\left(\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}\right)=3\overrightarrow{MG}$.`,
           ],
         },
-        { kind: "luu-y", text: R`Vectơ có hướng, nên không cộng độ dài như cộng số. Nói chung $|\vec{a}+\vec{b}|\le|\vec{a}|+|\vec{b}|$, và dấu bằng chỉ khi hai vectơ cùng hướng.` },
+        { kind: "luu-y", text: R`Độ dài của tổng hai vectơ thỏa mãn $|\vec{a}+\vec{b}|\le|\vec{a}|+|\vec{b}|$. Dấu bằng xảy ra khi và chỉ khi ít nhất một vectơ là vectơ không hoặc hai vectơ cùng hướng.` },
         { kind: "vi-du", text: R`Với $M$ là trung điểm của $BC$, ta có $\overrightarrow{AM}=\frac{1}{2}\left(\overrightarrow{AB}+\overrightarrow{AC}\right)$. Chứng minh: cộng $\overrightarrow{AB}=\overrightarrow{AM}+\overrightarrow{MB}$ và $\overrightarrow{AC}=\overrightarrow{AM}+\overrightarrow{MC}$, rồi dùng $\overrightarrow{MB}+\overrightarrow{MC}=\vec{0}$.` },
       ],
     },
@@ -158,7 +158,7 @@ export const vectorKnowledge: TopicKnowledge = {
         },
         {
           kind: "cong-thuc", title: "Góc giữa hai vectơ",
-          text: R`$\cos\varphi=\frac{\vec{a}\cdot\vec{b}}{|\vec{a}|\,|\vec{b}|}$. Tích vô hướng dương thì góc nhọn, âm thì góc tù, bằng $0$ thì góc vuông.`,
+          text: R`Với hai vectơ khác vectơ không, $\cos\varphi=\frac{\vec{a}\cdot\vec{b}}{|\vec{a}|\,|\vec{b}|}$. Nếu tích vô hướng dương thì góc nhỏ hơn 90°, nếu âm thì góc lớn hơn 90°, nếu bằng $0$ thì góc vuông.`,
           suy: [
             R`Chia hai vế của định nghĩa $\vec{a}\cdot\vec{b}=|\vec{a}|\,|\vec{b}|\cos\varphi$ cho tích hai độ dài, là số dương vì hai vectơ khác $\vec{0}$.`,
             R`Hai độ dài dương nên dấu của tích vô hướng là dấu của $\cos\varphi$. Với góc từ $0^\circ$ đến $180^\circ$: cosin dương khi góc nhọn, bằng $0$ khi góc vuông, âm khi góc tù.`,

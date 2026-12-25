@@ -1,5 +1,5 @@
 import { binom, det2, geomInfinite, geomPartial } from "../lib/math.ts";
-import { moments, rng } from "../labs/simulation.ts";
+import { DEFAULT_PARAMS, moments, rng, sample as drawSample, theory, type DistributionId } from "../labs/simulation.ts";
 import type { Point } from "./model.ts";
 
 export function commonTile(width: number, height: number) {
@@ -98,6 +98,14 @@ export function groupedSpread(tail: number) {
   const mean = frequencies.reduce((s, n, i) => s + n * (2 * i + 1), 0) / size;
   const variance = frequencies.reduce((s, n, i) => s + n * (2 * i + 1 - mean) ** 2, 0) / size;
   return { frequencies, size, mean, variance, deviation: Math.sqrt(variance) };
+}
+
+export function distributionRun(id: DistributionId, repeats: number, seed: number, overrides: Partial<typeof DEFAULT_PARAMS> = {}) {
+  const params = { ...DEFAULT_PARAMS, ...overrides };
+  const draw = rng(seed);
+  const values = Array.from({ length: repeats }, () => drawSample(id, params, draw));
+  const { mean, variance } = moments(values);
+  return { values, mean, variance, theory: theory(id, params) };
 }
 
 export function sampleMeans(n: number, p: number, repeats: number, seed: number) {

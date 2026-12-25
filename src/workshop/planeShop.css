@@ -2,6 +2,26 @@
   display: grid;
   gap: 12px;
 }
+.planeWorkshop .boardPicker { display:none; }
+.planeWorkshop .plane-canvas { height:420px; }
+@media (max-width:899px) {
+  .planeWorkshop .plane-canvas { height:clamp(260px,40svh,420px); }
+  .planeWorkshop .boardPicker {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    gap:6px;
+  }
+  .boardPicker small { grid-column:1/-1; }
+  .boardPicker :is(select,button) {
+    min-height:44px; min-width:0; padding:6px 10px;
+    background:var(--plot-bg); color:var(--ink); font:inherit;
+    border:1px solid var(--line); border-radius:9px;
+  }
+  .boardPicker button:disabled { opacity:.55; }
+  .planeWorkshop .planeWorkspace > :is(h2,.planeToolGroups,.planeToolHint) { display:none; }
+  .planeWorkshop .planeWorkspace:not(:has(input)) { display:none; }
+  .planeWorkshop .planeBoard { grid-row:2; }
+}
 
 .planeWorkshop h2 {
   margin: 0 0 8px;
@@ -164,3 +184,4 @@
     grid-template-columns: 1fr;
   }
 }
+

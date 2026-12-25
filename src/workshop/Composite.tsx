@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { useLang } from "../ui/useLang.ts";
+import { StudyButton, polygonStudy, diskStudy } from "./FigureStudy.tsx";
 import type { Pt } from "./plane.ts";
 import { composite, extend, perpendicular, distance, type Triangle } from "./composite.ts";
 import { download } from "./downloadDrawing.ts";
 import "./studio.css";
+import { StepPanel } from "./StepPanel.tsx";
+import { evaluateSteps, unpack, validSteps, baseNames } from "./buildSteps.ts";
 import { initialFigure } from "./figureDraft.ts";
 import { FigureAddress } from "./FigureAddress.tsx";
 
@@ -296,10 +299,12 @@ const layerGroups: {label:[string,string]; ids:LayerId[]}[] = [
 ];
 const defaultLayers = new Set<LayerId>(["sides","medians","altitudes","bisectors","circumcircle","euler","nine"]);
 const coordinates = (tri:Triangle)=>vertices.flatMap(id=>[tri[id].x,tri[id].y]);
+const offset=6+LAYERS.length;
 function restore() {
   const v = initialFigure("phuc-hop", [...coordinates(samples[0]!.tri),...LAYERS.map(l=>Number(defaultLayers.has(l.id)))],
-    values=>values.every((n,i)=>i<6 ? n>=24 && n<=bounds(i%2?"y":"x") : n===0 || n===1));
+    values=>!!unpack(values.slice(offset)) && values.slice(0,offset).every((n,i)=>i<6 ? n>=24 && n<=bounds(i%2?"y":"x") : n===0 || n===1));
   return {
+    steps:unpack(v.slice(offset))!,
     tri:Object.fromEntries(vertices.map((id,i)=>[id,{x:v[2*i]!,y:v[2*i+1]!}])) as Triangle,
     on:Object.fromEntries(LAYERS.map((l,i)=>[l.id,!!v[6+i]])) as Record<LayerId,boolean>
   };
@@ -313,6 +318,7 @@ export function Composite() {
   const [message, say] = useState("");
   const [expanded, expand] = useState(false);
   const [group, setGroup] = useState(0);
+  const [steps,setSteps]=useState(initial.steps);
   const [on, setOn] = useState(initial.on);
   const [drag, setDrag] = useState<Name | null>(null);
   const svg = useRef<SVGSVGElement>(null);
@@ -335,15 +341,18 @@ export function Composite() {
   function save(load: boolean) {
     try {
       if (load) {
-        const stored: { tri: Triangle; on: Record<LayerId, boolean> } = JSON.parse(localStorage.getItem(saveKey) ?? "null");
+        const stored: { steps?:unknown; tri: Triangle; on: Record<LayerId, boolean> } = JSON.parse(localStorage.getItem(saveKey) ?? "null");
         if (!vertices.every(name => (["x", "y"] as const).every(axis => {
           const v = stored.tri[name][axis];
           return Number.isFinite(v) && v >= 24 && v <= bounds(axis);
         })) || !LAYERS.every(({ id }) => typeof stored.on[id] === "boolean")) throw Error();
+        const rows=stored.steps??[];
+        if(!validSteps(rows)) throw Error();
+        setSteps(rows);
         setTri(stored.tri);
         setOn(stored.on);
         setDrag(null);
-      } else localStorage.setItem(saveKey, JSON.stringify({ tri, on }));
+      } else localStorage.setItem(saveKey, JSON.stringify({ tri, on, steps }));
       say(load ? t("Đã mở hình.", "Figure loaded.") : t("Đã lưu trên thiết bị.", "Saved locally."));
     } catch {
       say(t("Không thể lưu hoặc mở hình. Bản đang vẽ vẫn được giữ.", "Cannot save or open. Current figure preserved."));
@@ -397,6 +406,18 @@ export function Composite() {
   }
   // Reserve space around every point, including coincident centers. Labels move,
   // while leader lines continue to meet the exact mathematical coordinates.
+  const base=[tri.a,tri.b,tri.c,figure?.centroid,figure?.orthocenter,figure?.circumcenter,
+    figure?.incenter,figure?.nineCenter,figure?.gergonne];
+  const shapes=evaluateSteps(base,steps);
+  const used=new Set(steps.flatMap(row=>row.slice(1)));
+  base.forEach((p,i)=>{
+    const text=baseNames[i]!;
+    if(i>=3 && p && used.has(i) && !centers.some(c=>c.text===text))
+      centers.push({p,text,color:"#08786d"});
+  });
+  shapes.forEach((shape,i)=>{
+    if(shape?.point) centers.push({p:shape.point,text:"P"+(i+1),color:"#08786d"});
+  });
   const taken = [...vertices.map(id => tri[id]), ...centers.map(c => c.p)];
   function labelPosition(p:Pt, phase:number) {
     if (p.x < frame.left || p.y < frame.top ||
@@ -424,8 +445,8 @@ export function Composite() {
     return <g key={text} pointerEvents="none">
       <line x1={p.x} y1={p.y} x2={at.x} y2={at.y} stroke={color} strokeWidth="1.5" />
       <circle cx={p.x} cy={p.y} r="4" fill={color} />
-      <circle cx={at.x} cy={at.y} r={11*marker} fill="white" stroke={color} strokeWidth={1.5*marker} />
-      <text x={at.x} y={at.y + 5*marker} style={{fontSize:16*marker}} textAnchor="middle" fill="#162b39">{text}</text>
+      <circle cx={at.x} cy={at.y} r={(text.length>1?16:11)*marker} fill="white" stroke={color} strokeWidth={1.5*marker} />
+      <text x={at.x} y={at.y + 5*marker} style={{fontSize:(text.length>1?13:16)*marker}} textAnchor="middle" fill="#162b39">{text}</text>
     </g>;
   });
   const UNIT = 40;
@@ -453,6 +474,10 @@ export function Composite() {
   return (
     <section className="geometryStudio compositeStudio">
       <h2>{t("Dựng hình phức hợp nhiều thành phần", "Multi-layer construction")}</h2>
+      {figure && <>
+        <StudyButton data={polygonStudy("△ABC",[tri.a,tri.b,tri.c].map(p=>({x:p.x/UNIT,y:-p.y/UNIT})),vi)}/>
+        <StudyButton data={diskStudy(t("Ngoại tiếp","Circumcircle"),figure.circumradius/UNIT)}/>
+      </>}
       <p>
         {t(
           "Chọn các lớp muốn xem. Kéo đỉnh hoặc dùng phím mũi tên để thay đổi tam giác.",
@@ -623,6 +648,13 @@ export function Composite() {
                 <circle key={`touch-${i}`} cx={p.x} cy={p.y} r="3" fill="#ad3075" />
               ))}
 
+            <g stroke="#08786d" strokeWidth="2.6" fill="none" pointerEvents="none">
+              {shapes.map((shape,i)=>shape && <g key={i} data-step={i+1}>
+                {shape.lines?.map(([a,b],j)=><line key={j} x1={a.x} y1={a.y} x2={b.x} y2={b.y}
+                  strokeDasharray={steps[i]![0]===1?undefined:"7 4"}/>)}
+                {shape.center && <circle cx={shape.center.x} cy={shape.center.y} r={shape.radius}/>}
+              </g>)}
+            </g>
             {labels}
             {vertices.map((name,i) => {
               const p = tri[name];
@@ -705,7 +737,7 @@ export function Composite() {
             </div>
           </details>
           <div className="read-switch">
-            <button type="button" onClick={() => { setTri(samples[0]!.tri); setDrag(null); say(""); }}>
+            <button type="button" onClick={() => { setTri(samples[0]!.tri); setSteps([]); setDrag(null); say(""); }}>
               {t("Về hình mặc định", "Reset figure")}
             </button>
             <button type="button" onClick={() => save(false)}>{t("Lưu hình", "Save figure")}</button>
@@ -715,10 +747,11 @@ export function Composite() {
               {t("Tải ", "Download ") + format}
             </button>)}
           </div>
-          <FigureAddress tool="phuc-hop" values={[...coordinates(tri),...LAYERS.map(l=>Number(on[l.id]))]} />
+          <FigureAddress tool="phuc-hop" values={[...coordinates(tri),...LAYERS.map(l=>Number(on[l.id])),...steps.flat()]} />
           {message && <p role="status">{message}</p>}
         </div>
         <aside>
+          <StepPanel vi={vi} rows={steps} shapes={shapes} change={rows=>{setSteps(rows); say("");}}/>
           {figure ? (
             <>
               <table className="compositeValues">

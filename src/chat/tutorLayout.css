@@ -1,0 +1,46 @@
+.chat-panel[role=dialog] {
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scroll-padding-block:10px;
+  line-height:1.45;
+  gap:8px;
+}
+.chat-panel .chat-head h2 {margin:0;font:inherit;font-weight:750;font-size:1.15rem}
+.chat-panel :is(button,summary,select) {min-height:40px;max-width:100%}
+.chat-panel :focus-visible {outline:3px solid var(--accent);outline-offset:2px}
+.chat-panel :is(.chat-learning,.tutor-samples) {
+  margin:0;padding:0 8px;border:1px solid var(--line);border-radius:10px;
+}
+.chat-panel :is(.chat-learning,.tutor-samples) summary {
+  cursor:pointer;line-height:1.4;padding:9px 0;font-weight:600;font-size:.9rem;
+}
+.chat-panel details[open] {padding-bottom:8px;overflow-wrap:anywhere}
+.chat-panel details :is(input,select) {max-width:100%;min-width:0}
+.chat-panel .tutor-samples .quick-row {flex-wrap:wrap;overflow:visible;margin:6px 0}
+.chat-panel .tutor-samples .quick-row button {white-space:normal;text-align:left}
+.chat-panel .tutor-samples label {display:grid;gap:4px;font-size:.9rem}
+.chat-panel .chat-modes {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;overflow:visible;
+}
+.chat-panel .chat-modes .chat-mode {
+  padding:6px 3px;white-space:normal;overflow-wrap:anywhere;border-radius:9px;
+  line-height:1.3;min-height:44px;font-size:.86rem;
+}
+.chat-panel .chat-mode .chat-lock {display:block;opacity:1}
+.chat-panel .chat-mode.is-on {font-weight:750;text-decoration:underline;text-underline-offset:3px}
+.chat-panel .chat-log {padding:6px 3px;min-height:96px}
+.chat-panel .chat-form textarea {min-width:0;max-width:100%;font-size:1rem;line-height:1.45}
+.chat-panel .chat-photo-row {gap:6px;align-items:center}
+.chat-panel .chat-photo-row button {margin:0}
+.chat-panel[data-review] .chat-form {display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.chat-panel[data-review] textarea {width:100%;height:auto;min-height:6em}
+.chat-panel[data-review] .chat-check {display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.chat-panel[data-review] input[type=checkbox] {width:22px;height:22px;flex:none;accent-color:var(--accent)}
+.chat-panel .chat-photo-review {display:grid;gap:8px}
+.chat-panel .chat-photo-review p {margin:0;font-size:.92rem}
+.chat-panel .chat-photo-review img {background:var(--bg);border-radius:8px}
+.chat-panel #review-signs {border-inline-start:3px solid var(--accent);padding:5px 10px}
+.chat-panel .review-title {font-weight:700}
+@media(min-width:601px){
+  .chat-panel[role=dialog] {width:min(460px,94vw);max-height:min(780px,calc(100dvh - 90px))}
+}

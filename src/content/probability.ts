@@ -4,12 +4,12 @@ const R = String.raw;
 
 export const probabilityLesson: Lesson = {
   basic: [
-    { k: "mo", vi: R`Xác suất là số trường hợp thuận chia cho số trường hợp còn sau điều kiện đã biết.`, en: R`Probability is the favorable cases divided by the cases that remain after what is already known.` },
-    { k: "dinh", vi: R`$P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}$ khi $P(B)\neq 0$. Mẫu số là $B$, không phải không gian cũ.`, en: R`$P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}$ when $P(B)\neq 0$. The denominator is $B$, not the original space.` },
-    { k: "vd", vi: R`Ba đồng xu, ít nhất một mặt ngửa: $1-\left(\dfrac12\right)^3=\dfrac78$.`, en: R`Three coins, at least one head: $1-\left(\dfrac12\right)^3=\dfrac78$.` },
+    { k: "mo", vi: R`Trong không gian mẫu hữu hạn, khác rỗng với các kết quả đồng khả năng, $P(A)=|A|/|\Omega|$. Nếu đồng xu lệch có xác suất ngửa $0{,}8$, đếm hai mặt sẽ cho kết quả sai.`, en: R`In a finite, nonempty sample space with equally likely outcomes, $P(A)=|A|/|\Omega|$. Counting faces fails for a biased coin with head probability $0.8$.` },
+    { k: "dinh", vi: R`$P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}$ khi $P(B)>0$. Với các kết quả đồng khả năng trong không gian hữu hạn, chia cả $|A\cap B|/|\Omega|$ cho $|B|/|\Omega|$ ta được $|A\cap B|/|B|$.`, en: R`$P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}$ when $P(B)>0$. For finitely many equally likely outcomes, dividing $|A\cap B|/|\Omega|$ by $|B|/|\Omega|$ gives $|A\cap B|/|B|$.` },
+    { k: "vd", vi: R`Tung độc lập ba đồng xu cân đối. Lấy một trừ xác suất cả ba đều sấp, ta được xác suất có ít nhất một mặt ngửa: $1-\left(\dfrac12\right)^3=\dfrac78$.`, en: R`Toss three fair coins independently. Subtract the probability of three tails from one to get the probability of at least one head: $1-\left(\dfrac12\right)^3=\dfrac78$.` },
   ],
   exam: [
-    { k: "dinh", vi: R`Hai xúc xắc, biết có ít nhất một mặt $6$: còn $36-25=11$ cặp, không còn $36$.`, en: R`Two dice, given at least one $6$: $36-25=11$ pairs remain, not $36$.` },
+    { k: "dinh", vi: R`Gieo độc lập hai xúc xắc cân đối, biết có ít nhất một mặt $6$: còn $36-25=11$ cặp, không còn $36$.`, en: R`Roll two fair dice independently. Given at least one $6$: $36-25=11$ pairs remain, not $36$.` },
     { k: "vd", vi: R`Trong $11$ cặp đó chỉ có $(6;6)$. Xác suất cả hai đều $6$ là $\dfrac{1}{11}$.`, en: R`Among those $11$ pairs only $(6;6)$ works. The probability both are $6$ is $\dfrac{1}{11}$.` },
     { k: "loi", vi: R`Chia $1$ cặp cho $36$ ra $\dfrac{1}{36}$. Mẫu còn $11$ cặp, nên đúng là $\dfrac{1}{11}$.`, en: R`Dividing $1$ pair by $36$ gives $\dfrac{1}{36}$. Eleven pairs remain, so the probability is $\dfrac{1}{11}$.` },
     { k: "kiem", vi: R`$10\,000$ người, bệnh $1\%$, độ nhạy $99\%$, dương giả $5\%$: $\dfrac{99}{99+495}=\dfrac16$.`, en: R`$10\,000$ people, prevalence $1\%$, sensitivity $99\%$, false positives $5\%$: $\dfrac{99}{99+495}=\dfrac16$.` },
@@ -19,8 +19,8 @@ export const probabilityLesson: Lesson = {
 export const probabilityQuestions: Question[] = [
   {
     id: "prob-dice",
-    prompt: "Tung hai xúc xắc. Biết có ít nhất một mặt 6. Xác suất cả hai đều là 6 bằng bao nhiêu?",
-    promptEn: "Two dice are rolled. Given that at least one face is 6, what is the probability that both are 6?",
+    prompt: "Gieo độc lập hai xúc xắc cân đối. Biết có ít nhất một mặt 6. Xác suất cả hai đều là 6 bằng bao nhiêu?",
+    promptEn: "Two fair dice are rolled independently. Given that at least one face is 6, what is the probability that both are 6?",
     choices: [R`$\dfrac{1}{11}$`, R`$\dfrac{1}{6}$`, R`$\dfrac{1}{36}$`, R`$\dfrac{1}{2}$`],
     choicesEn: [R`$\dfrac{1}{11}$`, R`$\dfrac{1}{6}$`, R`$\dfrac{1}{36}$`, R`$\dfrac{1}{2}$`],
     answer: 0,
@@ -39,8 +39,8 @@ export const probabilityQuestions: Question[] = [
   },
   {
     id: "prob-count",
-    prompt: "Khi biết có ít nhất một mặt 6, còn lại bao nhiêu cặp?",
-    promptEn: "Given at least one face is 6, how many pairs remain?",
+    prompt: "Gieo hai xúc xắc sáu mặt đánh số từ 1 đến 6. Có bao nhiêu cặp có thứ tự chứa ít nhất một mặt 6?",
+    promptEn: "Roll two dice numbered 1 through 6. How many ordered pairs contain at least one 6?",
     choices: [R`$11$`, R`$12$`, R`$6$`, R`$36$`],
     choicesEn: [R`$11$`, R`$12$`, R`$6$`, R`$36$`],
     answer: 0,
@@ -59,8 +59,8 @@ export const probabilityQuestions: Question[] = [
   },
   {
     id: "prob-boys",
-    prompt: "Một nhà có hai con. Biết có ít nhất một bé trai. Xác suất cả hai là trai bằng bao nhiêu?",
-    promptEn: "A family has two children. Given that at least one is a boy, what is the probability that both are boys?",
+    prompt: "Chọn ngẫu nhiên một gia đình hai con. Giả sử mỗi con có xác suất là trai bằng 1/2, độc lập với con kia. Biết có ít nhất một bé trai. Xác suất cả hai là trai bằng bao nhiêu?",
+    promptEn: "Pick a two-child family at random. Assume each child independently has probability 1/2 of being a boy. Given that at least one is a boy, what is the probability that both are boys?",
     choices: [R`$\dfrac{1}{3}$`, R`$\dfrac{1}{2}$`, R`$\dfrac{1}{4}$`, R`$\dfrac{2}{3}$`],
     choicesEn: [R`$\dfrac{1}{3}$`, R`$\dfrac{1}{2}$`, R`$\dfrac{1}{4}$`, R`$\dfrac{2}{3}$`],
     answer: 0,
@@ -79,8 +79,8 @@ export const probabilityQuestions: Question[] = [
   },
   {
     id: "prob-bayes",
-    prompt: R`Trong $10000$ người có $1\%$ bệnh. Xét nghiệm phát hiện $99\%$ người bệnh và báo dương nhầm $5\%$ người khỏe. Biết kết quả dương, xác suất người đó bệnh là bao nhiêu?`,
-    promptEn: R`Of $10000$ people, $1\%$ are ill. A test detects $99\%$ of ill people and gives a false positive for $5\%$ of healthy people. Given a positive result, what is the probability the person is ill?`,
+    prompt: R`Trong $10000$ người có $1\%$ bệnh. Xét nghiệm phát hiện $99\%$ người bệnh và báo dương nhầm $5\%$ người khỏe. Chọn đều một người trong nhóm. Biết kết quả dương, xác suất người đó bệnh là bao nhiêu?`,
+    promptEn: R`Of $10000$ people, $1\%$ are ill. A test detects $99\%$ of ill people and gives a false positive for $5\%$ of healthy people. Pick one person uniformly at random. Given a positive result, what is the probability the person is ill?`,
     choices: [R`$\dfrac{1}{6}$`, R`$99\%$`, R`$1\%$`, R`$95\%$`],
     choicesEn: [R`$\dfrac{1}{6}$`, R`$99\%$`, R`$1\%$`, R`$95\%$`],
     answer: 0,
@@ -99,8 +99,8 @@ export const probabilityQuestions: Question[] = [
   },
   {
     id: "prob-binom",
-    prompt: "Tung một đồng xu cân đối 3 lần. Xác suất đúng hai mặt ngửa bằng bao nhiêu?",
-    promptEn: "A fair coin is tossed 3 times. What is the probability of exactly two heads?",
+    prompt: "Tung một đồng xu cân đối 3 lần độc lập. Xác suất đúng hai mặt ngửa bằng bao nhiêu?",
+    promptEn: "A fair coin is tossed independently 3 times. What is the probability of exactly two heads?",
     choices: [R`$\dfrac{3}{8}$`, R`$\dfrac{1}{2}$`, R`$\dfrac{1}{8}$`, R`$\dfrac{2}{3}$`],
     choicesEn: [R`$\dfrac{3}{8}$`, R`$\dfrac{1}{2}$`, R`$\dfrac{1}{8}$`, R`$\dfrac{2}{3}$`],
     answer: 0,
@@ -119,8 +119,8 @@ export const probabilityQuestions: Question[] = [
   },
   {
     id: "prob-least",
-    prompt: "Cùng ba lần tung đồng xu cân đối. Xác suất có ít nhất một mặt ngửa bằng bao nhiêu?",
-    promptEn: "The same three tosses of a fair coin. What is the probability of at least one head?",
+    prompt: "Tung độc lập một đồng xu cân đối ba lần. Xác suất có ít nhất một mặt ngửa bằng bao nhiêu?",
+    promptEn: "Toss a fair coin independently three times. What is the probability of at least one head?",
     choices: [R`$\dfrac{7}{8}$`, R`$\dfrac{1}{2}$`, R`$\dfrac{3}{8}$`, R`$\dfrac{1}{8}$`],
     choicesEn: [R`$\dfrac{7}{8}$`, R`$\dfrac{1}{2}$`, R`$\dfrac{3}{8}$`, R`$\dfrac{1}{8}$`],
     answer: 0,

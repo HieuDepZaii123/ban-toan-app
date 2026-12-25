@@ -137,7 +137,7 @@ export const analyticKnowledge: TopicKnowledge = {
       items: [
         {
           kind: "dinh-nghia", title: "Hệ trục tọa độ ba chiều",
-          text: R`Gồm ba trục $Ox$, $Oy$, $Oz$ đôi một vuông góc tại gốc $O$. Điểm $M(x;y;z)$ ứng với vectơ $\overrightarrow{OM}=(x;y;z)$. Mọi công thức trong mặt phẳng đều có bản sao trong không gian với thêm thành phần $z$.`,
+          text: R`Gồm ba trục $Ox$, $Oy$, $Oz$ đôi một vuông góc tại gốc $O$. Điểm $M(x;y;z)$ ứng với vectơ $\overrightarrow{OM}=(x;y;z)$. Với khoảng cách và trung điểm, ta mở rộng công thức trong mặt phẳng bằng cách thêm thành phần $z$.`,
           de: R`Để chỉ vị trí một bóng đèn trong phòng cần ba con số: cách bức tường bên bao xa, cách bức tường phía trước bao xa, và cao hơn sàn bao nhiêu. Ba trục $Ox$, $Oy$, $Oz$ là ba mép của góc phòng. Mọi thứ đã biết trong mặt phẳng được giữ nguyên, chỉ thêm con số thứ ba cho chiều cao.`,
         },
         {
@@ -191,7 +191,7 @@ export const analyticKnowledge: TopicKnowledge = {
         },
         {
           kind: "tinh-chat", title: "Song song và vuông góc",
-          text: R`Hai mặt phẳng song song khi hai pháp tuyến cùng phương, và vuông góc khi $\vec{n}_1\cdot\vec{n}_2=0$. Hai mặt phẳng song song cách nhau một khoảng bằng khoảng cách từ một điểm của mặt này đến mặt kia.`,
+          text: R`Hai mặt phẳng có pháp tuyến cùng phương thì song song hoặc trùng nhau. Chúng vuông góc khi $\vec{n}_1\cdot\vec{n}_2=0$. Khoảng cách giữa hai mặt phẳng song song bằng khoảng cách từ một điểm bất kỳ của mặt phẳng này đến mặt phẳng kia.`,
           suy: [
             R`Hai mặt phẳng song song thì cùng vuông góc với một hướng, nên hai pháp tuyến cùng phương. Ngược lại, hai pháp tuyến cùng phương thì hai mặt phẳng cùng hướng, nên song song hoặc trùng nhau.`,
             R`Hai mặt phẳng vuông góc khi góc giữa chúng là $90^\circ$, tức cosin bằng $0$, tức $\vec{n}_1\cdot\vec{n}_2=0$.`,
@@ -318,7 +318,7 @@ export const analyticKnowledge: TopicKnowledge = {
     R`Mặt cầu $(x-a)^2+(y-b)^2+(z-c)^2=R^2$; mặt phẳng cắt mặt cầu theo đường tròn bán kính $\sqrt{R^2-d^2}$.`,
   ],
   lienQuan: [
-    { id: "vector", vi: R`Pháp tuyến, chỉ phương, tích vô hướng và tích có hướng đều là vectơ; mọi công thức ở đây dựa trên chúng.` },
+    { id: "vector", vi: R`Vectơ pháp tuyến và vectơ chỉ phương giúp xác định phương của hình. Tích vô hướng của hai vectơ là một số. Tích có hướng của hai vectơ trong không gian ba chiều là một vectơ.` },
     { id: "quadratic", vi: R`Điều kiện cắt, tiếp xúc hay không giao của đường thẳng với đường tròn là điều kiện về biệt thức của phương trình bậc hai.` },
     { id: "triangle", vi: R`Khoảng cách và góc tính bằng tọa độ cho cùng kết quả như tính bằng hình học trong chuyên đề Hình phẳng và không gian.` },
   ],

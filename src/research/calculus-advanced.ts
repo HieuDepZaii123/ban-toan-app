@@ -31,9 +31,11 @@ export const calculusAdvancedStudies: Study[] = [
     plotY: "sum",
     measure: (params) => {
       const r = num(params, "r");
+      if (!(Math.abs(r) < 1)) return null;
+      // Cộng đủ nhiều số hạng để phần đuôi |r|^N/(1−|r|) nhỏ hơn dung sai, kể cả khi |r| = 0,9.
       let sum = 0;
       let term = 1;
-      for (let i = 0; i < 40; i += 1) {
+      for (let i = 0; i < 2000; i += 1) {
         sum += term;
         term *= r;
       }

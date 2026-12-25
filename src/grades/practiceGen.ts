@@ -9,7 +9,7 @@ import { originalPracticeId } from "./practiceId.ts";
 const PER_TEMPLATE = 10;
 
 type Steps = [string, string, string];
-type Made = { prompt: string; right: string; wrong: string[]; steps: Steps; check: string; expect: string };
+type Made = { en?: GradeQuestion["en"]; prompt: string; right: string; wrong: string[]; steps: Steps; check: string; expect: string };
 type Rand = {
   int: (lo: number, hi: number) => number;
   nz: (lo: number, hi: number) => number;
@@ -1203,6 +1203,7 @@ function build(grade: number, taken: Set<string>): GradeQuestion[] {
       out.push({
         id: `l${grade}-${template.key}-${seen.size}`,
         grade,
+        en: item.en,
         prompt: item.prompt,
         choices: choices as [string, string, string, string],
         answer,
