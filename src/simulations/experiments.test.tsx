@@ -12,6 +12,8 @@ import { bounds, context, normalize, settings, type Values } from "./model.ts";
 const solutions: Record<SimulationId, Values> = {
   fractions: { n: 2, d: 3, k: 4 }, motion: { speed: 16, time: 2 },
   pythagoras: { a: 3, b: 4 }, discriminant: { h: 2, k: 0 },
+  growth: { rate: 7, years: 11 }, secant: { a: 1.5, h: 0.1 }, coins: { chance: 50, flips: 1000 },
+  riemann: { kind: 1, n: 9 }, bayes: { prevalence: 1, specificity: 99.5 },
   add: { a: 4, b: 6 }, subtract: { a: 9, b: 4 }, multiply: { rows: 6, size: 1 },
   divide: { total: 23, groups: 5 }, mean: { shift: 3 }, discount: { off: 25, price: 200 },
   gcd: { w: 18, h: 12, k: 6 }, angles: { a: 45, b: 45 }, quadratic: { a: 5, b: 5 },
@@ -111,6 +113,18 @@ test("edge states use meaningful math even when controls depend on another input
   expect(frame("sequence", { q: -1, n: 12 }).metrics[1]?.[1]).toBe("Không có");
   expect(frame("sequence", { q: 1, n: 12 }).metrics[0]?.[1]).toBe("12");
   expect(frame("trig", { w: 3 }).metrics[1]?.[1]).toBe("2π/3");
+});
+
+test("concept experiments match their closed forms", () => {
+  const read = (id: SimulationId, values: Values) =>
+    experiments[id].frame(context("en", normalize(experiments[id], values))).metrics.map(pair => pair[1]);
+  expect(read("growth", { rate: 7, years: 10 })[2]).toBe("11");
+  expect(read("secant", { a: 1, h: 0.5 })).toEqual(["2.5", "2", "0.5"]);
+  expect(read("riemann", { kind: 1, n: 8 })[2]).toBe("-0.0104".replace("-", "−"));
+  expect(read("riemann", { kind: 1, n: 9 })[2]).toBe("−0.0082");
+  expect(read("bayes", { prevalence: 1, specificity: 99 }).slice(0, 2)).toEqual(["9", "10"]);
+  expect(read("bayes", { prevalence: 1, specificity: 99.5 }).slice(0, 2)).toEqual(["9", "5"]);
+  expect(read("coins", { chance: 50, flips: 1000 })).toEqual(read("coins", { chance: 50, flips: 1000 }));
 });
 
 test("grade experiments preserve fractions and distinguish boundaries", () => {
