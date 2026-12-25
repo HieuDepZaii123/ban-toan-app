@@ -105,6 +105,7 @@ export const g12Extra3En: Record<string, LessonEn> = {
       [R`For the same bag, find the probability that both balls are blue.`, R`The probability is $\frac{1}{10}$.`, R`The first is blue with probability $\frac{2}{5}$, then $1$ blue ball is left among $4$, so the probability is $\frac{1}{4}$.`],
       [R`For the same bag, find the probability that at least one ball is red.`, R`The probability is $\frac{9}{10}$.`, R`The complementary event is that both balls are blue, with probability $\frac{1}{10}$.`],
       [R`A box has $4$ red and $6$ yellow pieces. Two pieces are drawn without replacement. Find the probability that both are red.`, R`The probability is $\frac{2}{15}$.`, R`We have $\frac{4}{10}\cdot\frac{3}{9}=\frac{12}{90}=\frac{2}{15}$.`],
+      [R`A box has $3$ red and $2$ blue balls. Two balls are drawn in turn without replacement. Given that the first is blue, find the probability that the second is red.`, R`The probability equals $\frac{3}{4}$.`, R`After one blue ball is removed, $4$ balls remain, $3$ of them red, so the probability is $\frac{3}{4}$.`],
     ],
   },
   "cong-thuc-nhan": {

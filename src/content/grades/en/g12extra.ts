@@ -24,6 +24,7 @@ export const g12ExtraEn: Record<string, LessonEn> = {
       [R`There are $60$ m of fencing to fence three sides of a rectangular plot against a wall. Find the largest area.`, R`The largest area is $450$ square metres.`, R`The function $S(x)=x(60-2x)$ has stationary point $x=15$, and the two ends of the domain give area $0$.`],
       [R`A square sheet of metal with side $18$ dm is made into an open box as above. Find the largest volume.`, R`The largest volume is $432$ cubic dm.`, R`The stationary point is $x=3$ and $V(3)=3\cdot 12^2=432$.`],
       [R`A rectangle has perimeter $40$ cm. What is its largest possible area?`, R`The largest area is $100$ square cm, when both sides equal $10$ cm.`, R`With one side $x$ the other is $20-x$, and $S(x)=x(20-x)$ has stationary point $x=10$.`],
+      [R`Two positive numbers $x$ and $y$ have sum $12$. Find $x$ so that $x^2y$ is largest.`, R`We obtain $x=8$.`, R`With $y=12-x$ we get $f(x)=12x^2-x^3$ and $f'(x)=24x-3x^2=0$ gives $x=8$, where $f$ changes sign from positive to negative.`],
     ],
   },
   "tham-so-dd": {
@@ -46,6 +47,7 @@ export const g12ExtraEn: Record<string, LessonEn> = {
       [R`Find $m$ so that $y=x^3-6x^2+mx$ is increasing on $\mathbb{R}$.`, R`The condition is $m\ge 12$.`, R`The derivative $y'=3x^2-12x+m$ has $\Delta'=36-3m\le 0$, so $m\ge 12$.`],
       [R`Find $m$ so that $y=-x^3+3x^2+mx+1$ is decreasing on $\mathbb{R}$.`, R`The condition is $m\le -3$.`, R`The derivative $y'=-3x^2+6x+m$ has a negative leading coefficient and $\Delta'=9+3m\le 0$, so $m\le -3$.`],
       [R`How many integers $m$ in the interval $[0,20]$ make $y=x^3+6x^2+mx$ increasing on $\mathbb{R}$?`, R`There are $9$ integer values of $m$.`, R`The condition is $36-3m\le 0$, that is $m\ge 12$, and the integers from $12$ to $20$ are $9$ numbers.`],
+      [R`Find the largest integer $m$ so that $y=\frac{x+m}{x+1}$ is increasing on each interval of its domain.`, R`The largest value is $m=0$.`, R`We have $y'=\frac{1-m}{(x+1)^2}$ so we need $1-m>0$, that is $m<1$, and the largest integer is $0$.`],
     ],
   },
   "boi-cuc-tri": {

@@ -23,6 +23,7 @@ export const g12En: Record<string, LessonEn> = {
       [R`Where is the derivative of $x^3-3x$ equal to $0$?`, R`At $x=-1$ and $x=1$.`, R`The necessary condition for an extremum is a derivative equal to $0$. The sign change must still be checked before naming an extremum.`],
       [R`For $f(x)=-x^2+4x$, what do the signs of $f'(1)$ and $f'(3)$ tell you?`, R`The derivative $f'(1)$ is positive and $f'(3)$ is negative, so $x=2$ is a maximum.`, R`The derivative changes from positive to negative. That is the sufficient condition for a maximum.`],
       [R`Compute $f(1)$ for $f(x)=-x^2+4x$.`, R`The value is $3$.`, R`Substitute the point into the function. This is one value of the function, not the maximum value.`],
+      [R`At which $x$ does $y=x^3-3x^2$ have its minimum point?`, R`The minimum point is at $x=2$.`, R`The derivative $3x^2-6x=0$ gives $x=0$ or $x=2$, and the derivative changes sign from negative to positive at $x=2$, so that is the minimum point.`],
     ],
   },
   gtln: {
@@ -64,6 +65,7 @@ export const g12En: Record<string, LessonEn> = {
       [R`What is the horizontal asymptote of $y=\frac{3x+1}{x}$ as $x$ goes to positive infinity?`, R`The horizontal asymptote is $y=3$.`, R`Split it as $3+\frac{1}{x}$. The fraction goes to $0$.`],
       [R`Is the right-hand limit of $\frac{2x^2+1}{x^2-1}$ at $1$ equal to $+\infty$ or $-\infty$?`, R`The right-hand limit is $+\infty$, because the numerator tends to $3$ and the denominator to $0^+$.`, R`The positive sign of this one-sided limit is the sign of $+\infty$. The denominator $(x-1)(x+1)$ has the sign of $x-1$ when $x$ is near $1$.`],
       [R`What is the left-hand limit of the same function at $-1$, and what are the two vertical asymptotes?`, R`The left-hand limit is $+\infty$. The two vertical asymptotes are $x=-1$ and $x=1$.`, R`To the left of $-1$ the denominator tends to $0^+$. Both $x=-1$ and $x=1$ have infinite one-sided limits.`],
+      [R`The graph of $y=\frac{2x+1}{x-3}$ has the vertical asymptote $x=a$. Find $a$.`, R`We obtain $a=3$.`, R`The denominator is $0$ at $x=3$ while the numerator equals $7$, which is not $0$ there, so $x=3$ is a vertical asymptote.`],
     ],
   },
   bbt: {

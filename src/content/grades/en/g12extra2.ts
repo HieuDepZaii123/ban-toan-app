@@ -24,6 +24,7 @@ export const g12Extra2En: Record<string, LessonEn> = {
       [R`At what height does the graph of $y=x^3-3x+1$ meet the vertical axis?`, R`The height is $1$.`, R`Put $x=0$ in the formula to get $y=1$.`],
       [R`Find the horizontal asymptote of $y=\frac{3x+1}{x-2}$.`, R`The horizontal asymptote is $y=3$.`, R`The ratio of the coefficients of $x$ is $\frac{3}{1}=3$.`],
       [R`Is $y=\frac{x+2}{x-1}$ increasing or decreasing on each interval of its domain?`, R`It is decreasing on each interval of its domain.`, R`The derivative is $\frac{-3}{(x-1)^2}<0$ because $ad-bc=1\cdot(-1)-2\cdot1=-3$.`],
+      [R`The graph of $y=\frac{ax+1}{x-2}$ has the horizontal asymptote $y=3$. Find $a$.`, R`We obtain $a=3$.`, R`The horizontal asymptote of $y=\frac{ax+1}{x-2}$ is $y=a$ so $a=3$.`],
     ],
   },
   "tuong-giao": {
@@ -45,6 +46,7 @@ export const g12Extra2En: Record<string, LessonEn> = {
       [R`How many real roots does $x^3-3x^2=-2$ have?`, R`It has $3$ roots.`, R`The value $-2$ lies between the minimum $-4$ and the maximum $0$ of $y=x^3-3x^2$.`],
       [R`How many distinct real roots does $x^3-3x^2=0$ have?`, R`It has $2$ distinct roots.`, R`The value $0$ equals the maximum, so there is a double root $x=0$ and a simple root $x=3$.`],
       [R`How many real roots does $x^3-3x^2=1$ have?`, R`It has $1$ root.`, R`The value $1$ is greater than the maximum $0$, so the line $y=1$ meets the graph once.`],
+      [R`The line $y=m$ meets the graph of $y=x^3-3x$ at three distinct points. How many integers $m$ are there?`, R`There are $3$ integers: $-1$, $0$, $1$.`, R`The maximum is $2$ and the minimum is $-2$ so we need $-2<m<2$, and the integers in that interval are $-1$, $0$, $1$.`],
     ],
   },
   "tham-so-cuc-tri": {
@@ -86,6 +88,7 @@ export const g12Extra2En: Record<string, LessonEn> = {
       [R`What is the slope of the tangent to $y=x^2-4x$ at $x=3$?`, R`The slope is $2$.`, R`We have $y'=2x-4$, so $y'(3)=2$.`],
       [R`Write the tangent to $y=x^2$ at the point with x-coordinate $x=1$.`, R`The tangent is $y=2x-1$.`, R`The slope is $y'(1)=2$ and $y(1)=1$, so $y=2(x-1)+1=2x-1$.`],
       [R`How many tangents to the graph of $y=x^3$ are perpendicular to the line $y=-\frac{x}{3}$?`, R`There are $2$ tangents, because $3x^2=3$ has two roots.`, R`The slope must be $3$ because $3\cdot\left(-\frac{1}{3}\right)=-1$, so $3x^2=3$ gives the two x-coordinates $x=\pm1$.`],
+      [R`The tangent to $y=x^3$ at the point with abscissa $1$ meets the vertical axis at what ordinate?`, R`The ordinate equals $-2$.`, R`The tangent is $y=3(x-1)+1=3x-2$ so it meets the vertical axis at ordinate $-2$.`],
     ],
   },
   "tp-tuyet-doi": {

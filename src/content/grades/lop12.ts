@@ -86,6 +86,17 @@ export const lop12: GradeBook = {
                 }
               ],
               "why": "Thay hoành độ vào hàm. Đây là một giá trị của hàm, chưa phải tung độ cực đại."
+            },
+            {
+              "prompt": "Hàm số $y=x^3-3x^2$ đạt cực tiểu tại $x$ bằng bao nhiêu?",
+              "answer": "Hàm số đạt cực tiểu tại $x=2$.",
+              "checks": [
+                {
+                  "expr": "Max(*solve(3*x**2-6*x, x))",
+                  "expect": "2"
+                }
+              ],
+              "why": "Đạo hàm $3x^2-6x=0$ cho $x=0$ hoặc $x=2$, và đạo hàm đổi dấu từ âm sang dương tại $x=2$ nên đó là điểm cực tiểu."
             }
           ],
           "titleEn": "Monotonicity and extrema",
@@ -252,6 +263,17 @@ export const lop12: GradeBook = {
                 }
               ],
               "why": "Phía bên trái của $-1$, mẫu tiến tới $0^+$. Cả $x=-1$ và $x=1$ đều có giới hạn một bên vô cực."
+            },
+            {
+              "prompt": "Đồ thị $y=\\frac{2x+1}{x-3}$ có tiệm cận đứng $x=a$. Tìm $a$.",
+              "answer": "Giá trị cần tìm là $a=3$.",
+              "checks": [
+                {
+                  "expr": "solve(x-3, x)[0]",
+                  "expect": "3"
+                }
+              ],
+              "why": "Mẫu bằng $0$ tại $x=3$ còn tử bằng $7$ khác $0$ ở đó, nên $x=3$ là tiệm cận đứng."
             }
           ],
           "titleEn": "Asymptotes",

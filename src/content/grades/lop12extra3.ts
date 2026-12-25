@@ -129,6 +129,7 @@ export const lop12XsNC: GradeChapter = chuong("xs-nang-cao", "Xác suất nâng 
       luyen(R`Với túi trên, tính xác suất cả hai bi đều xanh.`, R`Xác suất bằng $\frac{1}{10}$.`, [{ expr: "Rational(2,5)*Rational(1,4)", expect: "Rational(1,10)" }], R`Lần đầu xanh có xác suất $\frac{2}{5}$, lần hai còn $1$ bi xanh trong $4$ bi nên xác suất là $\frac{1}{4}$.`),
       luyen(R`Với túi trên, tính xác suất có ít nhất một bi đỏ.`, R`Xác suất bằng $\frac{9}{10}$.`, [{ expr: "1-Rational(1,10)", expect: "Rational(9,10)" }], R`Biến cố đối là cả hai bi xanh, có xác suất $\frac{1}{10}$.`),
       luyen(R`Một hộp có $4$ viên đỏ và $6$ viên vàng. Lấy hai viên không hoàn lại. Tính xác suất cả hai đều đỏ.`, R`Xác suất bằng $\frac{2}{15}$.`, [{ expr: "Rational(4,10)*Rational(3,9)", expect: "Rational(2,15)" }], R`Ta có $\frac{4}{10}\cdot\frac{3}{9}=\frac{12}{90}=\frac{2}{15}$.`),
+      luyen(R`Hộp có $3$ bi đỏ và $2$ bi xanh. Lấy lần lượt hai bi không hoàn lại. Biết bi thứ nhất xanh, tính xác suất bi thứ hai đỏ.`, R`Xác suất bằng $\frac{3}{4}$.`, [{ expr: "3/(3+2-1)", expect: "3/4" }], R`Sau khi lấy một bi xanh còn $4$ bi trong đó có $3$ bi đỏ, nên xác suất là $\frac{3}{4}$.`),
     ],
     { topicId: "probability" }),
   bai("cong-thuc-nhan", "Công thức nhân xác suất",

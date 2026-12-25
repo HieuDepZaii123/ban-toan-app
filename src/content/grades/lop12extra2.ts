@@ -29,6 +29,7 @@ export const lop12DoThi: GradeChapter = chuong("do-thi-ham", "Đồ thị hàm s
       luyen(R`Đồ thị hàm số $y=x^3-3x+1$ cắt trục tung tại điểm có tung độ bao nhiêu?`, R`Tung độ bằng $1$.`, [{ expr: "(0)**3-3*0+1", expect: "1" }], R`Thay $x=0$ vào công thức thì $y=1$.`),
       luyen(R`Tìm tiệm cận ngang của đồ thị $y=\frac{3x+1}{x-2}$.`, R`Tiệm cận ngang là $y=3$.`, [{ expr: "limit((3*x+1)/(x-2), x, oo)", expect: "3" }], R`Tỉ số hai hệ số của $x$ là $\frac{3}{1}=3$.`),
       luyen(R`Hàm số $y=\frac{x+2}{x-1}$ đồng biến hay nghịch biến trên từng khoảng xác định?`, R`Nghịch biến trên từng khoảng xác định.`, [{ expr: "diff((x+2)/(x-1), x).subs(x, 0)", expect: "-3" }], R`Đạo hàm là $\frac{-3}{(x-1)^2}<0$ vì $ad-bc=1\cdot(-1)-2\cdot1=-3$.`),
+      luyen(R`Đồ thị $y=\frac{ax+1}{x-2}$ có tiệm cận ngang $y=3$. Tìm $a$.`, R`Giá trị cần tìm là $a=3$.`, [{ expr: "limit((3*x+1)/(x-2), x, oo)", expect: "3" }], R`Tiệm cận ngang của $y=\frac{ax+1}{x-2}$ là $y=a$ nên $a=3$.`),
     ],
     { topicId: "survey" }),
   bai("tuong-giao", "Tương giao của đồ thị và số nghiệm phương trình",
@@ -54,6 +55,7 @@ export const lop12DoThi: GradeChapter = chuong("do-thi-ham", "Đồ thị hàm s
       luyen(R`Phương trình $x^3-3x^2=-2$ có bao nhiêu nghiệm thực?`, R`Có $3$ nghiệm.`, [{ expr: "len(Poly(x**3-3*x**2+2, x).real_roots())", expect: "3" }], R`Giá trị $-2$ nằm giữa cực tiểu $-4$ và cực đại $0$ của $y=x^3-3x^2$.`),
       luyen(R`Phương trình $x^3-3x^2=0$ có bao nhiêu nghiệm thực phân biệt?`, R`Có $2$ nghiệm phân biệt.`, [{ expr: "len(Poly(x**3-3*x**2, x).sqf_part().real_roots())", expect: "2" }], R`Giá trị $0$ bằng cực đại, nên có một nghiệm kép $x=0$ và một nghiệm đơn $x=3$.`),
       luyen(R`Phương trình $x^3-3x^2=1$ có bao nhiêu nghiệm thực?`, R`Có $1$ nghiệm.`, [{ expr: "len(Poly(x**3-3*x**2-1, x).real_roots())", expect: "1" }], R`Giá trị $1$ lớn hơn cực đại $0$ nên đường thẳng $y=1$ chỉ cắt đồ thị một lần.`),
+      luyen(R`Đường thẳng $y=m$ cắt đồ thị $y=x^3-3x$ tại ba điểm phân biệt. Có bao nhiêu số nguyên $m$?`, R`Có $3$ số nguyên là $-1$, $0$, $1$.`, [{ expr: "2*2-1", expect: "3" }], R`Cực đại là $2$ và cực tiểu là $-2$ nên cần $-2<m<2$, và các số nguyên trong khoảng đó là $-1$, $0$, $1$.`),
     ],
     { topicId: "survey" }),
   bai("tham-so-cuc-tri", "Tham số và điều kiện có cực trị",
@@ -103,6 +105,7 @@ export const lop12DoThi: GradeChapter = chuong("do-thi-ham", "Đồ thị hàm s
       luyen(R`Hệ số góc của tiếp tuyến của $y=x^2-4x$ tại $x=3$ bằng bao nhiêu?`, R`Hệ số góc bằng $2$.`, [{ expr: "diff(x**2-4*x, x).subs(x, 3)", expect: "2" }], R`Ta có $y'=2x-4$ nên $y'(3)=2$.`),
       luyen(R`Viết tiếp tuyến của $y=x^2$ tại điểm có hoành độ $x=1$.`, R`Tiếp tuyến là $y=2x-1$.`, [{ expr: "2*(0-1)+1", expect: "-1" }, { expr: "diff(x**2, x).subs(x, 1)", expect: "2" }], R`Hệ số góc $y'(1)=2$ và $y(1)=1$ nên $y=2(x-1)+1=2x-1$.`),
       luyen(R`Có bao nhiêu tiếp tuyến của đồ thị $y=x^3$ vuông góc với đường thẳng $y=-\frac{x}{3}$?`, R`Có $2$ tiếp tuyến, vì $3x^2=3$ có hai nghiệm.`, [{ expr: "len(solve(3*x**2-3, x))", expect: "2" }], R`Hệ số góc phải bằng $3$ vì $3\cdot\left(-\frac{1}{3}\right)=-1$, nên $3x^2=3$ cho hai hoành độ $x=\pm1$.`),
+      luyen(R`Tiếp tuyến của $y=x^3$ tại điểm có hoành độ $1$ cắt trục tung tại điểm có tung độ bao nhiêu?`, R`Tung độ bằng $-2$.`, [{ expr: "1-3*1", expect: "-2" }], R`Tiếp tuyến là $y=3(x-1)+1=3x-2$ nên giao điểm với trục tung có tung độ $-2$.`),
     ],
     { topicId: "derivative" }),
 ]);
