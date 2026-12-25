@@ -1,0 +1,6 @@
+/* Ví dụ thực tế trong mỗi bài lớp 1 đến lớp 12. */
+.real-world { border-left: 4px solid var(--accent, #2f6f5e); }
+.real-world-field { margin: 0; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; color: var(--ink-soft); }
+.real-world details { margin-top: 8px; }
+.real-world summary { cursor: pointer; font-weight: 600; }
+.real-world-value { margin-bottom: 0; }
