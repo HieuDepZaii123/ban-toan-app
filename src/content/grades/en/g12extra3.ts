@@ -23,6 +23,7 @@ export const g12Extra3En: Record<string, LessonEn> = {
       [R`Three groups $[0;10)$, $[10;20)$, $[20;30)$ have frequencies $2;\ 6;\ 2$. Find $Q_2$.`, R`The median is $15$.`, R`The position is $5$, the group containing it is $[10;20)$ and $Q_2=10+\frac{5-2}{6}\cdot10=15$.`],
       [R`Three groups $[0;5)$, $[5;10)$, $[10;15)$ have frequencies $4;\ 4;\ 12$. What is the cumulative frequency before the group containing the median?`, R`It is $8$.`, R`The position $10$ is greater than $8$, so the group containing the median is $[10;15)$ and the cumulative frequency before it is $4+4=8$.`],
       [R`Three groups $[0;5)$, $[5;10)$, $[10;15)$ have frequencies $4;\ 4;\ 12$. Find $Q_2$.`, R`The median is $\frac{65}{6}$.`, R`We have $Q_2=10+\frac{10-8}{12}\cdot5=10+\frac{5}{6}=\frac{65}{6}$.`],
+      [R`Four groups $[0;\ 10)$, $[10;\ 20)$, $[20;\ 30)$, $[30;\ 40)$ have frequencies $5;\ 12;\ 8;\ 5$. Find the median $Q_2$.`, R`The median equals $\frac{55}{3}$.`, R`The sample size is $n=30$, so we need the cumulative frequency $15$. The group $[10;\ 20)$ contains the median because the cumulative frequency rises from $5$ to $17$, and $Q_2=10+\frac{15-5}{12}\cdot10=\frac{55}{3}$.`],
     ],
   },
   "phuong-sai-ngan": {
@@ -44,6 +45,7 @@ export const g12Extra3En: Record<string, LessonEn> = {
       [R`A sample has two representative values $2;\ 4$ with frequencies $1;\ 1$. Find the variance with the short formula.`, R`The variance is $1$.`, R`The mean is $3$ and the mean of the squares is $\frac{4+16}{2}=10$, so $s^2=10-9=1$.`],
       [R`Representative values $10;\ 20;\ 30$ have frequencies $1;\ 2;\ 1$. Find the variance.`, R`The variance is $50$.`, R`The mean is $20$ and the mean of the squares is $\frac{100+800+900}{4}=450$, so $s^2=450-400=50$.`],
       [R`Representative values $0;\ 10$ have frequencies $3;\ 1$. Find the variance.`, R`The variance is $\frac{75}{4}$.`, R`The mean is $\frac{5}{2}$ and the mean of the squares is $\frac{100}{4}=25$, so $s^2=25-\frac{25}{4}=\frac{75}{4}$.`],
+      [R`A grouped sample has $n=10$, $\sum f_ix_i=50$ and $\sum f_ix_i^2=290$. Find the standard deviation.`, R`The standard deviation equals $2$.`, R`The mean is $\bar x=5$ and the variance is $\frac{290}{10}-5^2=4$, so the standard deviation is $\sqrt4=2$.`],
     ],
   },
   "so-sanh-hai-mau": {
@@ -64,6 +66,7 @@ export const g12Extra3En: Record<string, LessonEn> = {
       [R`What is the variance of the sample with representative values $5;\ 15;\ 25$ and frequencies $1;\ 8;\ 1$?`, R`The variance is $20$.`, R`The mean is $15$ and the deviations of the two outer groups are both $10$, so $s^2=\frac{100+100}{10}=20$.`],
       [R`Sample $A$ has variance $20$ and sample $B$ has variance $80$, in the same unit. How many times larger is the variance of $B$ than that of $A$?`, R`It is $4$ times larger.`, R`We have $\frac{80}{20}=4$.`],
       [R`Class $X$ has variance $2$ and class $Y$ has variance $8$, in the same unit. How many times larger is the standard deviation of $Y$ than that of $X$?`, R`It is $2$ times larger.`, R`We have $\frac{\sqrt{8}}{\sqrt{2}}=\sqrt{4}=2$.`],
+      [R`Two branches $X$ and $Y$ have representative revenue values (million dong) $10;\ 20;\ 30$. The frequencies are $3;\ 4;\ 3$ for branch $X$ and $5;\ 0;\ 5$ for branch $Y$. Decide whether each statement is true or false.`, R`Statements a and c are true, statements b and d are false.`, R`Both branches have mean $20$. The variance of $X$ is $\frac{3\cdot100+3\cdot100}{10}=60$ and that of $Y$ is $\frac{5\cdot100+5\cdot100}{10}=100$, so $Y$ is more spread out, not more stable.`, [], [R`The two branches have the same mean $20$.`, R`The variance of branch $X$ equals $40$.`, R`The variance of branch $Y$ equals $100$.`, R`Branch $Y$ is more stable than branch $X$.`]],
     ],
   },
   "bien-doi-mau": {
@@ -84,6 +87,7 @@ export const g12Extra3En: Record<string, LessonEn> = {
       [R`A sample has mean $10$ and variance $4$. Add $5$ to every value. What is the new mean?`, R`The mean is $15$.`, R`The mean increases by exactly the number added to every value.`],
       [R`A sample has variance $4$. Multiply every value by $2$. What is the new variance?`, R`The variance is $16$.`, R`The variance is multiplied by $k^2=4$, so it is $4\cdot4=16$.`],
       [R`A sample has standard deviation $3$. Multiply every value by $\frac{1}{3}$. What is the new standard deviation?`, R`The standard deviation is $1$.`, R`The standard deviation is multiplied by $|k|=\frac{1}{3}$, so it is $3\cdot\frac{1}{3}=1$.`],
+      [R`The temperatures (degrees C) of a city over a month have standard deviation $5$. They are converted to degrees F by the formula $F=1.8C+32$. Find the new standard deviation.`, R`The standard deviation equals $9$.`, R`Adding $32$ to every value does not change the standard deviation, while multiplying by $1.8$ multiplies it by $1.8$, so the new standard deviation is $1.8\cdot5=9$.`],
     ],
   },
   "cay-xac-suat": {
@@ -126,6 +130,7 @@ export const g12Extra3En: Record<string, LessonEn> = {
       [R`Given $P(A)=\frac{1}{3}$ and $P(B\mid A)=\frac{3}{4}$, find $P(A\cap B)$.`, R`The probability is $\frac{1}{4}$.`, R`Multiply the two probabilities: $\frac{1}{3}\cdot\frac{3}{4}=\frac{1}{4}$.`],
       [R`A class has $10$ boys and $15$ girls. Two students are chosen in turn without replacement. Find the probability that both are girls.`, R`The probability is $\frac{7}{20}$.`, R`We have $\frac{15}{25}\cdot\frac{14}{24}=\frac{210}{600}=\frac{7}{20}$.`],
       [R`Given $P(A\cap B)=\frac{1}{6}$ and $P(A)=\frac{1}{2}$, find $P(B\mid A)$.`, R`The probability is $\frac{1}{3}$.`, R`Divide the probability of the intersection by $P(A)$: $\frac{1}{6}:\frac{1}{2}=\frac{1}{3}$.`],
+      [R`A box has $4$ red balls and $6$ blue balls. $3$ balls are drawn one after another without replacement. Find the probability that all three are blue.`, R`The probability equals $\frac{1}{6}$.`, R`By the multiplication rule for three draws, $P=\frac{6}{10}\cdot\frac{5}{9}\cdot\frac{4}{8}=\frac{120}{720}=\frac16$.`],
     ],
   },
   "doc-lap-12": {
@@ -146,6 +151,7 @@ export const g12Extra3En: Record<string, LessonEn> = {
       [R`Two independent events have $P(A)=\frac{1}{5}$ and $P(B)=\frac{1}{2}$. Find $P(A\cap B)$.`, R`The probability is $\frac{1}{10}$.`, R`For independent events the probability of the intersection is the product of the two probabilities.`],
       [R`Two independent events have $P(A)=\frac{1}{5}$ and $P(B)=\frac{1}{2}$. Find $P(A\cup B)$.`, R`The probability is $\frac{3}{5}$.`, R`For independent events $P(A\cap B)=\frac{1}{10}$, so $P(A\cup B)=\frac{1}{5}+\frac{1}{2}-\frac{1}{10}=\frac{3}{5}$.`],
       [R`Given $P(A)=\frac{1}{4}$, $P(B)=\frac{1}{3}$ and $P(A\cap B)=\frac{1}{10}$, what is the product $P(A)P(B)$, and are the events independent?`, R`The product is $\frac{1}{12}$, which differs from $\frac{1}{10}$, so they are not independent.`, R`The product $\frac{1}{12}$ differs from the probability of the intersection $\frac{1}{10}$, so the independence condition fails.`],
+      [R`Two marksmen shoot independently at the same target. The first hits with probability $0.7$ and the second with probability $0.8$. Decide whether each statement is true or false.`, R`Statements a, b and d are true, statement c is false.`, R`We have $0.7\cdot0.8=0.56$ and $0.3\cdot0.2=0.06$. The probability that exactly one hits is $0.7\cdot0.2+0.3\cdot0.8=0.38$, not $0.5$, and the probability that at least one hits is $1-0.06=0.94$.`, [], [R`The probability that both hit equals $0.56$.`, R`The probability that both miss equals $0.06$.`, R`The probability that exactly one hits equals $0.5$.`, R`The probability that at least one hits equals $0.94$.`]],
     ],
   },
   "bayes-cay": {
@@ -167,6 +173,7 @@ export const g12Extra3En: Record<string, LessonEn> = {
       [R`For the test above, find the probability that a random person tests positive.`, R`The probability is $\frac{27}{250}$.`, R`Add the two paths leading to a positive test: $\frac{9+99}{1000}=\frac{108}{1000}=\frac{27}{250}$.`],
       [R`Half of the people are ill. A test is positive for an ill person with probability $\frac{4}{5}$ and for a healthy person with probability $\frac{1}{5}$. Given a positive test, find the probability of being ill.`, R`The probability is $\frac{4}{5}$.`, R`The two paths are $\frac{2}{5}$ and $\frac{1}{10}$, so the probability is $\frac{\frac{2}{5}}{\frac{2}{5}+\frac{1}{10}}=\frac{4}{5}$.`],
       [R`Machine $1$ makes $\frac{3}{5}$ of the products with defect rate $\frac{1}{50}$ and machine $2$ makes $\frac{2}{5}$ with defect rate $\frac{1}{20}$. A product is defective; find the probability that machine $2$ made it.`, R`The probability is $\frac{5}{8}$.`, R`The path machine $2$ then defective is $\frac{1}{50}$ and machine $1$ then defective is $\frac{3}{250}$, so the probability is $\frac{5}{3+5}=\frac{5}{8}$.`],
+      [R`A disease has prevalence $\frac{1}{100}$. A test is positive for a sick person with probability $\frac{9}{10}$ and for a healthy person with probability $\frac{1}{10}$. A person takes the test twice independently and both results are positive. Find the probability that the person has the disease.`, R`The probability equals $\frac{9}{20}$.`, R`The sick branch is $\frac{1}{100}\cdot\left(\frac{9}{10}\right)^2=\frac{81}{10000}$ and the healthy branch is $\frac{99}{100}\cdot\left(\frac{1}{10}\right)^2=\frac{99}{10000}$. So the probability is $\frac{81}{81+99}=\frac{9}{20}$.`],
     ],
   },
 };

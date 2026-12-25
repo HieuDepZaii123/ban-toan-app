@@ -24,6 +24,7 @@ export const g12Extra12En: Record<string, LessonEn> = {
       [R`Let $A(0;\ 0;\ 0)$, $\vec{u_1}=(1;\ 0;\ 1)$ and $d_2:\ x=s;\ y=3;\ z=2-3s$. The line through $A$ perpendicular to $\vec{u_1}$ and meeting $d_2$ at $M$ corresponds to which value of $s$?`, R`We obtain $s=1$.`, R`The condition $\overrightarrow{AM}\cdot\vec{u_1}=s+(2-3s)=2-2s=0$ gives $s=1$.`],
       [R`A sphere with centre $I(1;\ 1;\ 2)$ passes through $A(0;\ 0;\ 0)$. Find $R^2$.`, R`We obtain $R^2=6$.`, R`We have $R^2=IA^2=1+1+4=6$.`],
       [R`Let $A(0;\ 0;\ 0)$, $B(2;\ 2;\ 0)$ and let $(S)$ be the sphere with centre $I(1;\ 1;\ 2)$ and $R^2=6$. Decide whether each statement is true or false.`, R`Statements a, b and c are true, statement d is false.`, R`We have $IA=IB=\sqrt6$ so $A$, $B$ lie on $(S)$, the point $C(0;\ 0;\ 2)$ has $IC^2=2\ne6$, and the plane $z=0$ is at distance $2$ from the centre so it cuts in a circle with $r^2=6-4=2$.`, [], [R`The sphere passes through $B$.`, R`The plane $z=0$ meets the sphere in a circle whose squared radius equals $2$.`, R`The sphere passes through $A$.`, R`The sphere passes through the point $C(0;\ 0;\ 2)$.`]],
+      [R`A sphere has centre $I(a;\ 0;\ 0)$ with $a>0$, is tangent to the plane $(Oyz)$ and passes through $A(1;\ 2;\ 2)$. Find the radius of the sphere.`, R`The radius equals $\frac{9}{2}$.`, R`The sphere is tangent to $(Oyz)$, so $R=a$. The point $A$ lies on the sphere, so $(1-a)^2+4+4=a^2$, which gives $9-2a=0$ and $a=\frac92$.`],
     ],
   },
   "vdc-cuc-tri-binh-phuong": {
@@ -46,6 +47,7 @@ export const g12Extra12En: Record<string, LessonEn> = {
       [R`Let $(P):\ z=1$, $A(0;\ 0;\ 0)$ and $B(2;\ 0;\ 0)$. Find the least value of $MA^2+MB^2$ for $M\in(P)$.`, R`The least value equals $4$.`, R`The midpoint $I(1;\ 0;\ 0)$ is at distance $1$ from $(P)$ and $AB^2=4$, so the least value is $2\cdot1+\frac42=4$.`],
       [R`Let $(P):\ z=0$ and the three points $A(3;\ 0;\ 3)$, $B(0;\ 3;\ 3)$, $C(0;\ 0;\ 3)$ with centroid $G(1;\ 1;\ 3)$. Find the least value of $MA^2+MB^2+MC^2$ for $M\in(P)$.`, R`The least value equals $39$.`, R`We have $GA^2=5$, $GB^2=5$, $GC^2=2$ and $G$ is at distance $3$ from $(P)$, so the least value is $3\cdot9+12=39$.`],
       [R`Given a plane $(P)$ and two points $A$, $B$, for which point $M$ is $MA^2+MB^2$ with $M\in(P)$ least?`, R`When $M$ is the projection of the midpoint of $AB$ onto $(P)$.`, R`Since $MA^2+MB^2=2MI^2+\frac{AB^2}{2}$ with $I$ the midpoint of $AB$, the sum is least when $MI$ is least.`, [], [R`The projection of the midpoint of $AB$ onto $(P)$.`, R`The intersection of $AB$ with $(P)$.`, R`The projection of $A$ onto $(P)$.`]],
+      [R`Given $A(0;\ 1;\ 2)$, $B(4;\ 1;\ 2)$ and the axis $Ox$, find the minimum value of $MA^2+MB^2$ as $M$ moves on the axis $Ox$.`, R`The minimum value equals $18$.`, R`With $I(2;\ 1;\ 2)$ the midpoint of $AB$ we have $MA^2+MB^2=2MI^2+\frac{AB^2}{2}$. When $M$ moves on $Ox$, the smallest $MI^2$ is $1+4=5$, so the minimum value is $2\cdot5+\frac{16}{2}=18$.`],
     ],
   },
 };

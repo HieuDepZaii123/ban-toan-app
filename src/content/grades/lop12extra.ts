@@ -88,6 +88,7 @@ export const lop12UngDung: GradeChapter = chuong("ung-dung-dh", "Bài toán th�
       luyen(R`Hàm số $f$ có $f'(x)=(x+1)(x-1)^2(x-2)^3$. Hàm số có bao nhiêu điểm cực trị?`, R`Có $2$ điểm cực trị.`, [{ expr: "Mod(1,2)+Mod(2,2)+Mod(3,2)", expect: "2" }], R`Các bội là $1$, $2$ và $3$, trong đó hai nghiệm bội lẻ là $-1$ và $2$.`),
       luyen(R`Hàm số $f$ có $f'(x)=x^2(x^2-4)$. Hàm số có bao nhiêu điểm cực trị?`, R`Có $2$ điểm cực trị.`, [{ expr: "Mod(2,2)+Mod(1,2)+Mod(1,2)", expect: "2" }, { expr: "expand(x**2*(x-2)*(x+2))", expect: "x**4-4*x**2" }], R`Phân tích $f'(x)=x^2(x-2)(x+2)$ thì nghiệm $0$ bội chẵn bị loại, còn $2$ và $-2$ có bội $1$.`),
       luyen(R`Hàm số $f$ có $f'(x)=x(x-1)(x-2)(x-3)^2$. Hàm số có bao nhiêu điểm cực trị?`, R`Có $3$ điểm cực trị.`, [{ expr: "1+1+1+Mod(2,2)", expect: "3" }], R`Ba nghiệm $0$, $1$, $2$ có bội $1$ nên đổi dấu, còn nghiệm $3$ có bội $2$ nên bị loại.`),
+      luyen(R`Hàm số $f$ có $f'(x)=(x-1)(x^2-2x+m)$. Có bao nhiêu số nguyên $m$ thuộc $[-3;\ 3]$ để hàm số có đúng một điểm cực trị?`, R`Có $3$ giá trị nguyên của $m$.`, [{ expr: "3-solve(1**2-2*1+x, x)[0]+1", expect: "3" }], R`Nếu $m<1$ thì $x^2-2x+m$ có hai nghiệm phân biệt khác $1$ nên $f$ có ba cực trị. Nếu $m\ge 1$ thì $f'$ chỉ đổi dấu tại $x=1$ (khi $m=1$ ta có $f'=(x-1)^3$), nên $m=1$, $m=2$ hoặc $m=3$.`),
     ],
     { topicId: "survey" }),
 ]);
@@ -177,6 +178,7 @@ export const lop12KyThuat: GradeChapter = chuong("ky-thuat-tp", "Kĩ thuật tí
       luyen(R`Một vật có vận tốc $v(t)=3t^2$ (m/s). Tính quãng đường vật đi được trong $2$ giây đầu.`, R`Vật đi được $8$ mét.`, [{ expr: "integrate(3*x**2,(x,0,2))", expect: "8" }], R`Nguyên hàm của $3t^2$ là $t^3$ nên quãng đường là $2^3-0^3=8$.`),
       luyen(R`Ô tô có vận tốc $v(t)=12-2t$ (m/s) kể từ lúc phanh. Tính quãng đường đi được đến khi dừng.`, R`Ô tô đi được $36$ mét.`, [{ expr: "integrate(12-2*x,(x,0,6))", expect: "36" }, { expr: "solve(12-2*x, x)[0]", expect: "6" }], R`Xe dừng khi $t=6$ và $\int_0^6(12-2t)\,dt=(12t-t^2)\Big|_0^6=36$.`),
       luyen(R`Một vật có vận tốc $v(t)=t^2-4t$ (m/s). Tính quãng đường vật đi được từ $t=0$ đến $t=4$.`, R`Vật đi được $\frac{32}{3}$ mét.`, [{ expr: "integrate(4*x-x**2,(x,0,4))", expect: "Rational(32,3)" }], R`Trên $[0;4]$ ta có $v(t)\le 0$ nên quãng đường là $\int_0^4(4t-t^2)\,dt=32-\frac{64}{3}=\frac{32}{3}$.`),
+      luyen(R`Một vật chuyển động thẳng với vận tốc $v(t)=t^2-6t+8$ (m/s). Tính quãng đường vật đi được trong $5$ giây đầu.`, R`Vật đi được $\frac{28}{3}$ mét.`, [{ expr: "integrate(x**2-6*x+8,(x,0,2))+integrate(-(x**2-6*x+8),(x,2,4))+integrate(x**2-6*x+8,(x,4,5))", expect: "28/3" }], R`Vận tốc đổi dấu tại $t=2$ và $t=4$ nên quãng đường là $\int_0^2 v\,dt-\int_2^4 v\,dt+\int_4^5 v\,dt=\frac{20}{3}+\frac43+\frac43=\frac{28}{3}$.`),
     ],
     { topicId: "integral" }),
 ]);

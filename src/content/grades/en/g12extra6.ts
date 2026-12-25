@@ -22,6 +22,7 @@ export const g12Extra6En: Record<string, LessonEn> = {
       [R`The line $d:\ x=1+t,\ y=-2t,\ z=3+t$. What is the ordinate of the point of $d$ whose abscissa is $4$?`, R`The ordinate is $-6$.`, R`From $1+t=4$ we get $t=3$, so $y=-2\cdot3=-6$.`],
       [R`The line $d:\ x=1+2t,\ y=3-t,\ z=-2+t$. Find $m$ so that $A(5;\ m;\ 0)$ lies on $d$.`, R`We obtain $m=1$.`, R`From $1+2t=5$ we get $t=2$, then $z=-2+2=0$ matches and $y=3-2=1$.`],
       [R`The line through $A(1;\ 2;\ 3)$ and $B(4;\ 2;\ 1)$ has parametric equation $z=3+ct$. Find $c$.`, R`The coefficient is $c=-2$.`, R`The direction vector $\overrightarrow{AB}=(3;\ 0;\ -2)$ gives $c=1-3=-2$.`],
+      [R`The line $d:\ \frac{x-1}{2}=\frac{y+1}{-1}=\frac{z-3}{3}$ meets the plane $(Oxy)$ at a point. What is its x-coordinate?`, R`The x-coordinate equals $-1$.`, R`The plane $(Oxy)$ has $z=0$, so $t=\frac{0-3}{3}=-1$ and therefore $x=1+2\cdot(-1)=-1$.`],
     ],
   },
   "doan-thang-oxyz": {
@@ -42,6 +43,7 @@ export const g12Extra6En: Record<string, LessonEn> = {
       [R`Let $A(0;\ 0;\ 0)$ and $B(6;\ 3;\ 9)$. The point $M$ on $AB$ has $AM=\frac13AB$. Find the third coordinate of $M$.`, R`The third coordinate is $3$.`, R`The point $M$ has $t=\frac13$, so $z=\frac13\cdot9=3$.`],
       [R`The point $M$ lies on segment $AB$, where $A$ has abscissa $2$ and $B$ has abscissa $10$, and $AM=\frac14AB$. Find the abscissa of $M$.`, R`The abscissa is $4$.`, R`The abscissa is $2+\frac14\cdot(10-2)=4$.`],
       [R`Does the segment $AB$ with $A(1;\ 1;\ 2)$ and $B(3;\ 1;\ 4)$ meet the plane $z=0$?`, R`No, because the intersection has $t=-1$, outside $[0;\ 1]$.`, R`The segment equations give $z=2+2t=0$, so $t=-1$, which is not in $[0;\ 1]$; the line $AB$ meets the plane but the segment does not.`, [], ["Yes, because the line $AB$ meets the plane.", "No, because the intersection has $t=-1$, outside the segment.", "Not enough information."]],
+      [R`The segment $AB$ with $A(1;\ 2;\ 3)$ and $B(3;\ -4;\ 1)$ meets the plane $(Oxz)$ at $M$. Find the ratio $\frac{MA}{MB}$.`, R`The ratio equals $\frac{1}{2}$.`, R`The point $M=A+t\overrightarrow{AB}$ has y-coordinate $2-6t=0$, so $t=\frac13$. Hence $MA=\frac13AB$ and $MB=\frac23AB$, which gives the ratio $\frac12$.`],
     ],
   },
   "pt-mp-dang": {
@@ -83,6 +85,7 @@ export const g12Extra6En: Record<string, LessonEn> = {
       [R`The plane through $A(1;\ 2;\ 3)$ parallel to $(P):\ 2x-y+2z-7=0$ has the form $2x-y+2z+d=0$. Find $d$.`, R`We obtain $d=-6$.`, R`Substituting $A$ gives $2-2+6+d=0$, so $d=-6$.`],
       [R`The line through $A(2;\ 0;\ 1)$ has direction vector $(1;\ 2;\ -1)$. What is the ordinate of the point with $t=2$?`, R`The ordinate is $4$.`, R`The equation has $y=0+2t$, so for $t=2$ we get $y=4$.`],
       [R`The line through the origin $O$ perpendicular to the plane $x+y+z-3=0$ has equations $x=t$, $y=t$, $z=t$. Find $t$ for the projection of $O$ onto the plane.`, R`The value is $t=1$.`, R`Substituting gives $3t-3=0$, so $t=1$ and the projection is $(1;\ 1;\ 1)$.`],
+      [R`Write the equation of the plane through $A(1;\ 0;\ 0)$ and $B(0;\ 2;\ 0)$ that is perpendicular to the plane $(P):\ x+y+z-3=0$.`, R`The equation is $2x+y-3z-2=0$.`, R`The required normal vector is $\left[\overrightarrow{AB},\overrightarrow{n_P}\right]=(2;\ 1;\ -3)$ with $\overrightarrow{AB}=(-1;\ 2;\ 0)$ and $\overrightarrow{n_P}=(1;\ 1;\ 1)$. Substituting the coordinates of $A$ into $2x+y-3z+d=0$ gives $d=-2$.`],
     ],
   },
 };

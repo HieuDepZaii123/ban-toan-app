@@ -70,6 +70,7 @@ export const g12Extra7En: Record<string, LessonEn> = {
       [R`With $d_1$, $d_2$ and $A(2;\ 1;\ 2)$ as in the first example, the line through $A$ meets $d_2$ at $Q(0;\ s;\ 1)$. Find $s$.`, R`We obtain $s=\frac12$.`, R`From $-1=2(s-1)$ we get $s-1=-\frac12$, so $s=\frac12$.`],
       [R`The common perpendicular of $d_1$ and $d_2$ in the second example meets $d_1$ at $P(t;\ 0;\ 0)$. Find $t$.`, R`We obtain $t=1$.`, R`From $s=0$ and $t=1+s$ we get $t=1$.`],
       [R`Find the distance between $d_1$ through $O$ with direction vector $(1;\ 0;\ 0)$ and $d_2$ through $B(1;\ 0;\ 1)$ with direction vector $(1;\ 1;\ 0)$.`, R`The distance is $1$.`, R`The cross product $(0;\ 0;\ 1)$ has length $1$ and its dot product with $\overrightarrow{OB}$ is $1$, so the distance is $\frac11=1$.`],
+      [R`Let $d_1:\ x=t;\ y=0;\ z=0$ and $d_2:\ x=1;\ y=-3+s;\ z=-1+s$. The common perpendicular of $d_1$ and $d_2$ meets $d_2$ at a point. What is its y-coordinate?`, R`The y-coordinate equals $-1$.`, R`Let $P(t;\ 0;\ 0)$ and $Q(1;\ -3+s;\ -1+s)$. The condition $\overrightarrow{PQ}\perp(1;\ 0;\ 0)$ gives $t=1$, and $\overrightarrow{PQ}\perp(0;\ 1;\ 1)$ gives $2s-4=0$, so $s=2$ and the y-coordinate of $Q$ is $-1$.`],
     ],
   },
   "dt-trong-mp": {

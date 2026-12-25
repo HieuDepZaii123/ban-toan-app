@@ -69,6 +69,7 @@ export const g12ExtraEn: Record<string, LessonEn> = {
       [R`A function $f$ has $f'(x)=(x+1)(x-1)^2(x-2)^3$. How many extrema does it have?`, R`It has $2$ extrema.`, R`The multiplicities are $1$, $2$ and $3$, and the two odd-multiplicity roots are $-1$ and $2$.`],
       [R`A function $f$ has $f'(x)=x^2(x^2-4)$. How many extrema does it have?`, R`It has $2$ extrema.`, R`Factoring gives $f'(x)=x^2(x-2)(x+2)$, so the root $0$ of even multiplicity is rejected, while $2$ and $-2$ have multiplicity $1$.`],
       [R`A function $f$ has $f'(x)=x(x-1)(x-2)(x-3)^2$. How many extrema does it have?`, R`It has $3$ extrema.`, R`The three roots $0$, $1$, $2$ have multiplicity $1$ so the sign changes, while the root $3$ has multiplicity $2$ and is rejected.`],
+      [R`The function $f$ has $f'(x)=(x-1)(x^2-2x+m)$. How many integers $m$ in $[-3;\ 3]$ make the function have exactly one extremum point?`, R`There are $3$ integer values of $m$.`, R`If $m<1$ then $x^2-2x+m$ has two distinct roots different from $1$, so $f$ has three extremum points. If $m\ge 1$ then $f'$ changes sign only at $x=1$ (for $m=1$ we have $f'=(x-1)^3$), so $m=1$, $m=2$ or $m=3$.`],
     ],
   },
   "doi-bien-tp": {
@@ -137,6 +138,7 @@ export const g12ExtraEn: Record<string, LessonEn> = {
       [R`An object has velocity $v(t)=3t^2$ (m/s). Find the distance it travels in the first $2$ seconds.`, R`It travels $8$ metres.`, R`An antiderivative of $3t^2$ is $t^3$, so the distance is $2^3-0^3=8$.`],
       [R`A car has velocity $v(t)=12-2t$ (m/s) from the moment it brakes. Find the distance it travels until it stops.`, R`The car travels $36$ metres.`, R`The car stops when $t=6$ and $\int_0^6(12-2t)\,dt=(12t-t^2)\Big|_0^6=36$.`],
       [R`An object has velocity $v(t)=t^2-4t$ (m/s). Find the distance it travels from $t=0$ to $t=4$.`, R`It travels $\frac{32}{3}$ metres.`, R`On $[0,4]$ we have $v(t)\le 0$, so the distance is $\int_0^4(4t-t^2)\,dt=32-\frac{64}{3}=\frac{32}{3}$.`],
+      [R`An object moves in a straight line with velocity $v(t)=t^2-6t+8$ (m/s). Find the distance it travels in the first $5$ seconds.`, R`The object travels $\frac{28}{3}$ metres.`, R`The velocity changes sign at $t=2$ and $t=4$, so the distance is $\int_0^2 v\,dt-\int_2^4 v\,dt+\int_4^5 v\,dt=\frac{20}{3}+\frac43+\frac43=\frac{28}{3}$.`],
     ],
   },
 };

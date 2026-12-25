@@ -22,6 +22,7 @@ export const g11Extra4En: Record<string, LessonEn> = {
       [R`For a box $ABCD.A'B'C'D'$, which vector equals $\overrightarrow{AB}+\overrightarrow{AD}+\overrightarrow{AA'}$?`, R`It equals $\overrightarrow{AC'}$.`, R`By the box rule, the sum of the three edges from $A$ is the diagonal $\overrightarrow{AC'}$.`, [], ["$\\overrightarrow{AC'}$", "$\\overrightarrow{AC}$", "$\\overrightarrow{AB'}$"]],
       [R`The rectangular box $ABCD.A'B'C'D'$ has $AB=3$, $AD=4$, $AA'=12$. Find $\left|\overrightarrow{AB}+\overrightarrow{AD}+\overrightarrow{AA'}\right|$.`, R`The length is $13$.`, R`The sum is $\overrightarrow{AC'}$, so the length is $\sqrt{9+16+144}=13$.`],
       [R`Let $AB=2$ and $AC=4$ be perpendicular at $A$, with $M$ the midpoint of $BC$. Find $AM$ using $\overrightarrow{AM}=\frac12\left(\overrightarrow{AB}+\overrightarrow{AC}\right)$.`, R`The length is $\sqrt5$.`, R`The sum vector has length $\sqrt{4+16}=2\sqrt5$ and half of it is $\sqrt5$.`],
+      [R`The rectangular box $ABCD.A'B'C'D'$ has $AB=2$, $AD=3$, $AA'=6$. Find $\left|\overrightarrow{AB}+\overrightarrow{AD}-\overrightarrow{AA'}\right|$.`, R`The length equals $7$.`, R`The three vectors are pairwise perpendicular, so the squared length is the sum of the squares of the components, even with a minus sign, that is $4+9+36=49$.`],
     ],
   },
   "phan-tich-vecto": {
@@ -42,6 +43,7 @@ export const g11Extra4En: Record<string, LessonEn> = {
       [R`Write $\overrightarrow{DB'}=x\vec a+y\vec b+z\vec c$. Find $x+y+z$.`, R`The sum is $1$.`, R`We have $\overrightarrow{DB'}=\vec a-\vec b+\vec c$, so $x+y+z=1-1+1=1$.`],
       [R`Let $N$ be the midpoint of $A'D'$. Write $\overrightarrow{AN}=x\vec a+y\vec b+z\vec c$. Find $y$.`, R`The coefficient is $y=\frac12$.`, R`We have $\overrightarrow{AN}=\overrightarrow{AA'}+\overrightarrow{A'N}=\vec c+\frac12\vec b$, so $y=\frac12$.`],
       [R`Let $\overrightarrow{AB}=(3;\ 0;\ 0)$, $\overrightarrow{AC}=(0;\ 3;\ 0)$ and $G$ be the centroid of triangle $ABC$. Find $AG$ using $\overrightarrow{AG}=\frac13\left(\overrightarrow{AB}+\overrightarrow{AC}\right)$.`, R`The length is $\sqrt2$.`, R`The vector $\overrightarrow{AG}=(1;\ 1;\ 0)$ has length $\sqrt2$.`],
+      [R`In the parallelepiped $ABCD.A'B'C'D'$ let $\overrightarrow{AB}=\vec a$, $\overrightarrow{AD}=\vec b$, $\overrightarrow{AA'}=\vec c$. The point $K$ lies on the edge $CC'$ with $CK=\frac13CC'$. Write $\overrightarrow{DK}=x\vec a+y\vec b+z\vec c$ and find $x+y+z$.`, R`The sum equals $\frac{4}{3}$.`, R`We have $\overrightarrow{DK}=\overrightarrow{DC}+\overrightarrow{CK}=\vec a+\frac13\vec c$, so $x=1$, $y=0$ and $z=\frac13$.`],
     ],
   },
   "tich-vo-huong-hinh": {
@@ -62,6 +64,7 @@ export const g11Extra4En: Record<string, LessonEn> = {
       [R`Let $|\vec a|=3$, $|\vec b|=4$ and the angle between the vectors be $60^\circ$. Find $\vec a\cdot\vec b$.`, R`The dot product is $6$.`, R`We have $3\cdot4\cdot\cos60^\circ=12\cdot\frac12=6$.`],
       [R`Let $\vec a\cdot\vec b=-6$, $|\vec a|=3$, $|\vec b|=4$. Find the angle between the vectors in degrees.`, R`The angle is $120$ degrees.`, R`We have $\cos\varphi=\frac{-6}{12}=-\frac12$, so $\varphi=120^\circ$.`],
       [R`Two perpendicular vectors have lengths $3$ and $4$. Find the length of their sum.`, R`The length is $5$.`, R`Since the dot product is $0$, $|\vec a+\vec b|^2=9+16=25$.`],
+      [R`The pyramid $S.ABC$ has $SA=SB=SC=2$ and $\widehat{ASB}=\widehat{BSC}=\widehat{CSA}=60^\circ$. Find $\left|\overrightarrow{SA}+\overrightarrow{SB}+\overrightarrow{SC}\right|$.`, R`The length equals $2\sqrt6$.`, R`Each dot product such as $\overrightarrow{SA}\cdot\overrightarrow{SB}$ equals $2\cdot2\cdot\cos 60^\circ=2$, so the squared length is $3\cdot4+2\cdot3\cdot2=24$.`],
     ],
   },
   "dong-phang-3-vecto": {
@@ -82,6 +85,7 @@ export const g11Extra4En: Record<string, LessonEn> = {
       [R`Let $\overrightarrow{AB}=(1;\ 0;\ 0)$, $\overrightarrow{AC}=(0;\ 1;\ 0)$, $\overrightarrow{AD}=(1;\ 2;\ m)$. Find $m$ so that the four points are coplanar.`, R`We obtain $m=0$.`, R`We need $\overrightarrow{AD}$ to lie in the plane of $\overrightarrow{AB}$, $\overrightarrow{AC}$, that is the third coordinate equals $0$.`],
       [R`Let $\vec c=2\vec a-\vec b$ with $\vec a$, $\vec b$ not parallel. Are $\vec a$, $\vec b$, $\vec c$ coplanar?`, R`Yes, because $\vec c$ can be written through $\vec a$ and $\vec b$.`, R`If one vector is a linear combination of the other two, all three lie in the same plane.`, [], ["Yes, because $\\vec c$ can be written through $\\vec a$ and $\\vec b$.", "No, because there are three different vectors."]],
       [R`Let $\vec a=(1;\ 1;\ 0)$, $\vec b=(0;\ 1;\ 1)$, $\vec c=(1;\ 2;\ k)$. Find $k$ so that the three vectors are coplanar.`, R`We obtain $k=1$.`, R`We need $\vec c=\vec a+\vec b=(1;\ 2;\ 1)$, so $k=1$.`],
+      [R`The vectors $\vec a=(1;\ 2;\ -1)$, $\vec b=(2;\ m;\ 1)$, $\vec c=(0;\ 1;\ 3)$ are coplanar. Find $m$.`, R`The required value is $m=5$.`, R`Three vectors are coplanar when $\vec a\cdot\left[\vec b,\vec c\right]=0$. We have $\left[\vec b,\vec c\right]=(3m-1;\ -6;\ 2)$, so $3m-1-12-2=0$, that is $m=5$.`],
     ],
   },
   "goc-hai-dt-cheo": {
