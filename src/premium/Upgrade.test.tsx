@@ -178,6 +178,18 @@ describe("Upgrade", () => {
     expect(screen.getByRole("button", { name: "Create the payment" })).toBeDisabled();
   });
 
+  test("puts graduation-exam revision first, inside Premium", async () => {
+    fakeServer({ "GET /api/premium/plans": () => plans() });
+    renderAt("/nang-cap", <Upgrade />);
+
+    const headings = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
+    expect(headings[0]).toBe("Revise for the graduation exam");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Upgrade to Premium");
+    expect(screen.getByRole("link", { name: "Mock exams in the graduation-exam format" })).toHaveAttribute("href", "/thi-thu");
+    expect(screen.getByText(/not official Ministry papers/)).toBeInTheDocument();
+    await screen.findByRole("button", { name: "Create the payment" });
+  });
+
   test("rejects a malformed license key without asking the server", async () => {
     const user = userEvent.setup();
     const server = fakeServer({ "GET /api/premium/plans": () => plans() });

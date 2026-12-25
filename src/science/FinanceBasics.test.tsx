@@ -1,6 +1,7 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, screen, within } from "@testing-library/react";
 import { expect, test } from "vitest";
 import { setLang } from "../lib/store.ts";
+import { renderAt } from "../test/render.tsx";
 import { ScienceStudy } from "./ScienceStudy.tsx";
 
 const examples = [
@@ -18,7 +19,7 @@ for (const lang of ["vi", "en"] as const) {
   for (const [id, level, vn, en] of examples) {
     test(`${lang} ${id} level ${level} shows a hint before the worked answer`, () => {
       setLang(lang);
-      render(<ScienceStudy id={id} />);
+      renderAt(`/khoa-hoc/${id}`, <ScienceStudy id={id} />);
       expect(screen.getByRole("heading", {name: /Giá so với|Price versus|ghi sổ kép|double entry|z-score/i})).toBeVisible();
       const tabs = screen.getAllByRole("tab");
       fireEvent.click(tabs[level]!);
@@ -36,7 +37,7 @@ for (const lang of ["vi", "en"] as const) {
 for (const lang of ["vi", "en"] as const) {
   test(lang + " VN30 case and two independent solutions", () => {
     setLang(lang);
-    render(<ScienceStudy id="tai-chinh" />);
+    renderAt("/khoa-hoc/tai-chinh", <ScienceStudy id="tai-chinh" />);
     fireEvent.click(screen.getAllByRole("tab")[2]!);
     const vi = lang === "vi";
     expect(screen.getByText(/VPB, HDB, TCB/)).toBeVisible();

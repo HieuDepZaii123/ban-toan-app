@@ -182,7 +182,7 @@ function StudyDesk({ topicId, study, Lab }: { topicId: string; study: Study; Lab
           <p className="note"><MathText text={lang === "en" ? study.hintEn : study.hint} /></p>
           {applied === stamp ? (
             <Suspense fallback={<div className="graph-wrap skeleton" aria-hidden="true" />}>
-              {Lab ? <Lab key={study.id} /> : (
+              {Lab && !study.controls ? <Lab key={study.id} /> : (
                 <ResearchDiagram studyId={study.id} values={{ ...study.preset, ...params }} />
               )}
             </Suspense>

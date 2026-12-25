@@ -1,4 +1,4 @@
-import { arrow, axis, badge, blue, box, columns, dot, flow, gold, guide, ink, label, line, mint, pair,
+import { arrow, axis, badge, blue, box, columns, dot, gold, guide, ink, label, line, mint, pair,
   paper, path, peach, picture, pie, portion, repeat, rust, sky, span, strip, teal, tiles, type Scenes } from "./drawing.tsx";
 import { cuboid, wheel } from "./solids.tsx";
 
@@ -191,9 +191,55 @@ export const primary: Scenes = {
   "3/so-kha-nang": ["Sáu thẻ đỏ và ba thẻ vàng cùng kích thước.", ()=><>
     {repeat(9,i=>box(22+36*i,40,28,66,i<6?"#df4536":gold,i<6?"#912c22":"#925527",5))}
     {label(125,137,"6 thẻ đỏ",rust)}{label(288,137,"3 thẻ vàng",ink,16)}</>],
-  "3/buoc-dao-ham": ["Số đối của 3 đi qua máy cộng thêm 10.", ()=>flow("Đối của 3","10 + x","?",["Đầu vào","Máy tính","Đầu ra"])],
-  "3/trung-vi-phat-so": ["Hai điểm 4 và 8 trên trục số, đánh dấu trung điểm bằng dấu hỏi.", ()=><>
-    {axis(3,9,[4,8])}{line(180,51,180,86,rust,2,true)}{label(180,33,"Trung bình ?",rust)}</>],
+  "3/cong-tru-100000": ["Sân có 25 460 ghế, phần đã bán 18 785 vé được tô màu, phần ghế trống chưa biết.", ()=>portion(18785,25460,"Sân có 25 460 ghế","Đã bán 18 785","Trống ?")],
+  "3/bieu-thuc-3": ["Bốn hộp, mỗi hộp 6 bút, đặt cạnh 9 bút lẻ.", ()=><>
+    {repeat(4,i=><>{box(22+52*i,40,44,64,mint,teal,7)}{label(44+52*i,72,"6",teal,20)}</>)}
+    {label(124,128,"4 hộp × 6 bút",teal,16)}{label(244,72,"+",ink,26)}
+    {repeat(9,i=><g transform={"rotate(-60 "+(272+(i%3)*24)+" "+(48+Math.floor(i/3)*26)+")"}>{picture("pencil",272+(i%3)*24,48+Math.floor(i/3)*26,30)}</g>)}
+    {label(296,128,"9 bút lẻ",rust,16)}{label(180,158,"Tất cả ? bút",ink,17)}</>],
+  "3/nhan-chia-100000": ["Kho 24 624 quyển sách chia đều thành sáu phần cho sáu trường.", ()=>strip(6,1,"24 624 quyển","Mỗi trường ? quyển")],
+  "3/dien-tich-3": ["Nhãn hình chữ nhật dài 7 cm, rộng 4 cm, kẻ thành các ô vuông cạnh 1 cm.", ()=><>
+    {repeat(28,i=>box(75+30*(i%7),36+26*Math.floor(i/7),30,26,i<7 ? gold : mint,teal))}
+    {label(180,20,"7 cm")}{label(52,88,"4 cm")}{label(180,158,"Diện tích ? cm²",rust,17)}</>],
+  "3/thoi-gian-3": ["Trục thời gian từ 7 giờ 45 đến 8 giờ 20, mốc 8 giờ chia quãng đường thành hai đoạn.", ()=><>
+    {line(40,92,320,92,ink,3)}{line(160,72,160,112,teal,2,true)}
+    {[40,160,320].map(x=><g key={x}>{dot(x,92,7,paper,ink)}</g>)}
+    {label(40,125,"7:45",blue)}{label(160,125,"8:00",teal)}{label(320,125,"8:20",rust)}
+    {path("M44 80 Q100 48 156 80","none",blue)}{path("M164 80 Q240 40 316 80","none",rust)}
+    {label(100,44,"? phút",blue,16)}{label(240,36,"? phút",rust,16)}{label(180,158,"Cả quãng ? phút",ink,17)}</>],
+  "3/khoi-luong-3": ["Túi gạo 2 kg, phần 650 g đã nấu được tô màu, phần còn lại chưa biết.", ()=>portion(650,2000,"Túi gạo 2 kg","Nấu 650 g","Còn ? g")],
+  "3/dung-tich-3": ["Bình 2 lít sữa rót đều sang năm chai giống nhau.", ()=><>
+    {path("M40 46 H96 V60 L108 76 V146 H28 V76 L40 60Z",sky,blue)}{path("M30 96 H106 V144 H30Z","#ffffff",blue,1.5)}
+    {label(68,120,"2 lít",blue,18)}{arrow(122,100,156,100)}
+    {repeat(5,i=><>{path("M"+(178+36*i)+" 62 h14 v12 l6 8 v60 h-26 v-60 l6 -8z",paper,teal)}
+      {label(185+36*i,118,"?",teal,18)}</>)}{label(256,160,"Mỗi chai ? ml",rust,17)}</>],
+  "3/goc-vuong-3": ["Ba tấm bìa hình chữ nhật rời nhau, góc vuông ở một tấm được đánh dấu.", ()=><>
+    {repeat(3,i=><>{box(28+112*i,42,80,58,i ? sky : mint,i ? blue : teal,1)}</>)}
+    {path("M28 54 H40 V42","none",rust,2.5)}{path("M96 42 V54 H108","none",rust,2.5)}
+    {path("M28 88 H40 V100","none",rust,2.5)}{path("M108 88 H96 V100","none",rust,2.5)}
+    {label(68,128,"4 góc vuông",rust,16)}{label(236,128,"? góc vuông",ink,16)}</>],
+  "3/on-cong-ba-chu": ["Kệ trên có 168 cuốn sách, kệ dưới có 257 cuốn.", ()=>pair(["Kệ trên","168 cuốn","book"],["Kệ dưới","257 cuốn","book"],"+")],
+  "3/on-tru-ba-chu": ["Cuộn 800 vé xe, phần 376 vé đã bán được tô màu, phần còn lại chưa biết.", ()=>portion(376,800,"Có 800 vé","Bán 376","Còn ?")],
+  "3/so-sanh-hieu": ["Hai thanh so sánh đường tới trường 850 m và đường tới chợ 620 m.", ()=><>
+    {label(56,52,"Trường",teal,16)}{box(96,38,234,28,mint,teal,4)}{label(213,52,"850 m",teal,17)}
+    {label(56,104,"Chợ",rust,16)}{box(96,90,170,28,peach,rust,4)}{label(181,104,"620 m",rust,17)}
+    {line(266,74,266,124,ink,1.5,true)}{span(266,330,140,"? m",ink)}</>],
+  "3/tim-phan-con-lai": ["Có 240 cây giống, phần 95 cây đã trồng được tô màu, phần chưa trồng chưa biết.", ()=>portion(95,240,"Có 240 cây","Đã trồng 95","Chưa trồng ?")],
+  "3/tien-viet-3": ["Một thước giá 6 000 đồng, một bút giá 5 000 đồng, trả bằng tờ 20 000 đồng.", ()=><>
+    {box(14,50,72,22,gold,"#925527",3)}{repeat(7,k=>line(22+k*9.5,50,22+k*9.5,k%2 ? 58 : 63,"#925527",1.6))}
+    {label(50,112,"Thước 6 000",teal,15)}
+    {picture("pencil",165,60,70)}{label(165,112,"Bút 5 000",teal,15)}
+    {box(236,34,110,56,gold,rust,6)}{label(291,62,"20 000",rust,20)}{label(291,112,"Đưa",rust,15)}
+    {label(180,152,"Nhận lại ? đồng",ink,17)}</>],
+  "3/hai-buoc-3": ["Sáu khay bánh, mỗi khay 8 chiếc. Một số bánh đã ăn được gạch đi.", ()=><>
+    {repeat(6,i=><>{box(16+56*i,36,50,62,mint,teal,7)}
+      {repeat(8,k=>dot(28+56*i+(k%2)*26,46+Math.floor(k/2)*14,5,gold,"#925527"))}</>)}
+    {label(180,122,"6 khay × 8 bánh, đã ăn 15",teal,16)}{label(180,152,"Còn ? chiếc",rust,17)}</>],
+  "3/tong-hai-o-3": ["Biểu đồ số cây của tổ A, B và C là 18, 23 và 27. Cần cộng cột A và cột C.", ()=>columns([18,23,27],["Tổ A","Tổ B","Tổ C"])],
+  "3/chenh-lech-so-lieu": ["Hai thanh thời gian chạy: An 48 giây, Minh 52 giây.", ()=><>
+    {label(40,52,"An",teal,16)}{box(70,38,192,28,mint,teal,4)}{label(166,52,"48 giây",teal,16)}
+    {label(40,104,"Minh",rust,16)}{box(70,90,208,28,peach,rust,4)}{label(174,104,"52 giây",rust,16)}
+    {line(262,32,262,124,ink,1.5,true)}{span(262,278,146,"? giây",ink)}</>],
   "3/tien-thua": ["Số tiền đưa 50 nghìn chia thành 37 nghìn tiền hàng và phần tiền thừa.", ()=>portion(37,50,"Trả 50 nghìn","Hàng 37 nghìn","Thừa ?")],
   "3/chia-deu": ["Khoản tiền 84 nghìn chia thành sáu phần bằng nhau, mỗi phần ứng với một bạn.", ()=>strip(6,1,"84 nghìn đồng","Mỗi bạn ? nghìn")],
 

@@ -1,0 +1,27 @@
+.rc-lead { max-width: 62ch; }
+.rc-list button { display: inline-flex; gap: 6px; align-items: center; }
+.rc-stars { color: var(--accent); letter-spacing: 1px; font-size: .85em; }
+.rc-task { margin: 10px 0; }
+.rc-body { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 760px) { .rc-body { grid-template-columns: 1fr; } }
+.rc-board { width: 100%; max-width: 560px; height: auto; display: block; background: var(--plot-bg, transparent); border: 1px solid var(--line); border-radius: 6px; touch-action: manipulation; }
+.rc-line { stroke: currentColor; stroke-width: 1.3; opacity: .7; }
+.rc-line.is-given { stroke-width: 2.2; opacity: 1; }
+.rc-circle { fill: none; stroke: var(--accent); stroke-width: 1.3; opacity: .75; }
+.rc-point { cursor: pointer; fill: currentColor; }
+.rc-point text { font-size: 12px; font-weight: 600; paint-order: stroke; stroke: var(--plot-bg, var(--paper, #fff)); stroke-width: 3px; }
+.rc-point.is-given text { font-size: 14px; }
+.rc-point .rc-hit { fill: transparent; }
+.rc-point:hover .rc-hit, .rc-point.is-picked .rc-hit { fill: var(--accent); fill-opacity: .2; }
+.rc-point.is-picked { fill: var(--accent); }
+.rc-help { min-height: 1.5em; margin: 8px 0; }
+.rc-form { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: end; margin-top: 10px; }
+.rc-form label { display: grid; gap: 2px; font-size: .9rem; }
+.rc-form select { min-height: 40px; min-width: 64px; }
+.rc-side ol { padding-left: 1.3em; margin: 6px 0; }
+.rc-side li.is-later { opacity: .4; }
+.rc-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.rc-tools .text-btn { min-height: 40px; }
+.rc-hint { border-left: 3px solid var(--accent); padding-left: 10px; }
+.rc-done { font-weight: 600; color: var(--accent); }
+.rc-check { font-size: .9rem; opacity: .8; }

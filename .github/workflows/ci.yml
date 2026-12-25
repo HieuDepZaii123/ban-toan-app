@@ -77,7 +77,10 @@ jobs:
       - run: pip install -r scripts/requirements.txt
       - run: npm ci
       - run: npm run lint
+      - name: Check generated lessons against Rust sources
+        run: npm run content:check
       - run: npm run test:content
+      - run: npm run test:offline
       - run: npm run test:ui
       - run: npm run build
 
