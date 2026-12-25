@@ -38,7 +38,7 @@ test("the chemistry lesson renders fractions with KaTeX and checks all three exa
   const { container } = renderAt("/khoa-hoc/hoa", <ScienceModels area="hoa" lang="vi" />);
   expect(container.querySelector(".model-formula .katex .mfrac")).not.toBeNull();
   expect(container.querySelector(".katex-error")).toBeNull();
-  const exam = within(screen.getByRole("region", { name: "Luyện theo cấu trúc đề" }));
+  const exam = within(screen.getAllByRole("region", { name: "Luyện theo cấu trúc đề" })[0]!);
   fireEvent.click(exam.getByRole("button", { name: /^B\. 25%/ }));
   expect(exam.getByText(/^Đúng\./)).toBeInTheDocument();
   const truths = [true, false, true, false];
