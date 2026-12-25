@@ -7,6 +7,7 @@ import { PhysicsConceptsLab } from "./PhysicsConceptsLab.tsx";
 import { Exercise } from "./ScienceExercise.tsx";
 import { ProgrammingDesk } from "./ProgrammingDesk.tsx";
 import { ModelLab } from "./ModelLab.tsx";
+import { ScienceModels } from "./ScienceModels.tsx";
 import { RegressionLab } from "./RegressionLab.tsx";
 import { FinanceGlossary } from "./FinanceGlossary.tsx";
 import { FinanceFormulas } from "./FinanceFormulas.tsx";
@@ -49,6 +50,7 @@ export function ScienceStudy({ id }: { id: ScienceId }) {
           </ul>
         </section>
       ) : null}
+      <ScienceModels area={id} lang={lang} />
       {id === "kinh-te" && <EconomicsMathLab lang={lang} />}
       {id === "vat-ly" && <PhysicsConceptsLab lang={lang} />}
       {id === "vat-ly" && <PricePhysicsBridge lang={lang} />}
