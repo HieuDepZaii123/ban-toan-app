@@ -1,5 +1,6 @@
 import { lop09 as source } from "./lop09.ts";
 import { extendBook, lessonReader } from "./merge.ts";
+import { withFourthDrill } from "./lop09.drills.ts";
 import type { GradeBook } from "./types.ts";
 import { bai, buoc, chuong, luyen, vd } from "./types.ts";
 import { lop9ThucTe } from "./lopExtra.ts";
@@ -265,7 +266,7 @@ const lop09Base: GradeBook = {
 };
 
 /** Chương bổ sung xen vào cạnh chương cùng mạch. */
-export const lop09: GradeBook = extendBook(source, {
+export const lop09: GradeBook = withFourthDrill(extendBook(source, {
   ...lop09Base,
   chapters: lop09Base.chapters.flatMap((chapter) => (chapter.id === "on-vao-10" ? [lop9ThucTe, chapter] : [chapter])),
-});
+}));

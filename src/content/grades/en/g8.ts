@@ -85,6 +85,7 @@ export const g8En: Record<string, LessonEn> = {
       [R`Find the value of the simplified fraction $x+1$ at $x=2$.`, R`The value is $3$.`, R`The point $x=2$ does not make the denominator $0$. The original fraction's value matches $2+1$.`],
       [R`Simplify $\frac{x^2-4}{x-2}$ with $x\neq 2$.`, R`The fraction equals $x+2$.`, R`The numerator has the factor $x-2$. After dividing, $x+2$ is left, provided the denominator is not $0$.`],
       [R`At $x=3$, what is the fraction $\frac{x^2-4}{x-2}$ equal to?`, R`The value is $5$.`, R`The denominator at $x=3$ is not $0$. Substituting into the simplified form $x+2$ also gives $5$.`],
+      [R`Ha simplifies $\frac{x+4}{x}=4$ by cancelling $x$ in the numerator and the denominator. Where is the mistake?`, R`Only a common factor of the whole numerator and denominator may be cancelled, and the $x$ in the numerator is a term, not a factor.`, R`At $x=5$ the fraction equals $\frac{9}{5}$, not $4$. Only common factors can be cancelled, never terms.`, [], [R`We must also cancel the number $4$, giving $\frac{1}{4}$.`, R`Only a common factor of the whole numerator and denominator may be cancelled, and the $x$ in the numerator is a term, not a factor.`, R`There is no mistake, because $x\neq0$ so we may cancel.`]],
     ],
   },
   "pt-bac-nhat": {
@@ -126,6 +127,7 @@ export const g8En: Record<string, LessonEn> = {
       [R`Let $y=-x+4$. Find $y$ when $x=1$.`, R`The height is $3$.`, R`Substitute the value into the given function. The slope is negative, so the line goes down.`],
       [R`Where does the graph of $y=3x-6$ meet the horizontal axis?`, R`It meets it where the first coordinate is $2$.`, R`The point on the horizontal axis has height $0$. Solve that linear equation.`],
       [R`Two points on the graph of $y=2x$ have first coordinates $1$ and $4$. What is the difference in height?`, R`The difference in height is $6$.`, R`The slope $2$ times the horizontal difference $3$ also gives the height difference $6$.`],
+      [R`The line $y=ax+3$ passes through the point $A(2,7)$. Find the slope $a$.`, R`The slope equals $a=2$.`, R`Substituting $x=2$ and $y=7$ gives $2a+3=7$, so $2a=4$ and $a=2$.`],
     ],
   },
   "lap-pt": {
@@ -146,6 +148,7 @@ export const g8En: Record<string, LessonEn> = {
       [R`Two numbers add up to $45$, and the first is twice the second. Find the second number.`, R`The second number is $15$.`, R`Let the second number be $x$; then $2x+x=45$, so $x=15$.`],
       [R`A car goes from $A$ to $B$ at $40$ kilometres per hour and returns at $60$ kilometres per hour, taking $5$ hours in total. How many kilometres long is the road $AB$?`, R`The road is $120$ kilometres long.`, R`Let the distance be $x$; then $\frac{x}{40}+\frac{x}{60}=5$, that is $\frac{5x}{120}=5$, so $x=120$.`],
       [R`A mother is $3$ times as old as her child. In $10$ years she will be $2$ times as old. How old is the child now?`, R`The child is $10$ years old now.`, R`Let the child's age be $x$; then $3x+10=2(x+10)$, which gives $x=10$.`],
+      [R`Two warehouses hold $120$ tonnes of rice in total. After moving $10$ tonnes from warehouse I to warehouse II, warehouse II holds twice as much as warehouse I. How many tonnes did warehouse I hold at first?`, R`Warehouse I held $50$ tonnes at first.`, R`Let warehouse I hold $x$ tonnes, so warehouse II holds $120-x$, and $120-x+10=2(x-10)$, which gives $x=50$. Check: $40$ and $80$.`],
     ],
   },
   "ti-so-dong-dang": {
@@ -166,6 +169,7 @@ export const g8En: Record<string, LessonEn> = {
       [R`The ratio of similarity is $3$. The original side is $5$. What is the corresponding side?`, R`The corresponding side is $15$.`, R`Multiply the ratio by the original side. The image side is three times as long.`],
       [R`What is the ratio of two segments of lengths $4$ and $10$?`, R`The ratio is $\frac{2}{5}$.`, R`Divide the shorter length by the longer one and simplify. The common factor of $4$ and $10$ is $2$.`],
       [R`In triangle $ABC$, a line parallel to $BC$ crosses $AB$ and $AC$. It divides each side, measured from vertex $A$, in the ratio $\frac{1}{2}$, and $BC=18$. How long is the segment between the two crossing points?`, R`That segment is $9$.`, R`Thales' theorem needs the line to be parallel to the third side. Then the segment cut off is half of side $BC$.`],
+      [R`Triangle $ABC$ is similar to triangle $DEF$ with $AB=6$, $DE=9$, $BC=x$ and $EF=15$. Find $x$.`, R`The length $BC$ equals $x=10$.`, R`Corresponding sides are proportional, so $\frac{x}{15}=\frac{6}{9}=\frac{2}{3}$. Hence $x=15\cdot\frac{2}{3}=10$.`],
     ],
   },
   pitago: {
@@ -186,6 +190,7 @@ export const g8En: Record<string, LessonEn> = {
       [R`The hypotenuse is $13$ and one leg is $5$. What is the other leg?`, R`The other leg is $12$.`, R`By Pythagoras' theorem, the square of the other leg is the difference of the two squares. Its non-negative root is $12$.`],
       [R`An isosceles right triangle has legs of length $1$. What is the hypotenuse?`, R`The hypotenuse is $\sqrt{2}$.`, R`The two legs are equal. The sum of the two squares is $2$, whose non-negative root is $\sqrt{2}$.`],
       [R`Check whether the lengths $6, 8, 10$ form a right triangle.`, R`Yes, because $6^2+8^2=10^2$.`, R`The converse of Pythagoras' theorem: if the square of one side equals the sum of the squares of the other two, the triangle has a right angle between those two sides.`],
+      [R`A right triangle has legs $x$ and $x+7$ and hypotenuse $13$. Find $x$.`, R`The value of $x$ is $5$.`, R`By Pythagoras, $x^2+(x+7)^2=169$, which simplifies to $x^2+7x-60=0$, that is $(x-5)(x+12)=0$. Since $x>0$, we get $x=5$.`],
     ],
   },
   "binh-hanh": {
@@ -206,6 +211,7 @@ export const g8En: Record<string, LessonEn> = {
       [R`A rhombus has diagonals $6$ and $8$. Its area is half the product of the diagonals. Find the area.`, R`The area is $24$.`, R`A rhombus is a special parallelogram. The diagonal formula takes half the product of the two diagonals.`],
       [R`What is the area of a rectangle of length $7$ and width $3$?`, R`The area is $21$.`, R`The area of a rectangle is length times width.`],
       [R`What is the perimeter of a square with side $5$?`, R`The perimeter is $20$.`, R`A square has four equal sides. Its perimeter is four times one side.`],
+      [R`A rhombus has area $96$ and one diagonal equal to $12$. Find the side length of the rhombus.`, R`The side of the rhombus equals $10$.`, R`The other diagonal is $2\cdot96:12=16$. The diagonals are perpendicular at their midpoint, so the side is $\sqrt{6^2+8^2}=10$.`],
     ],
   },
   "chop-deu": {
@@ -226,6 +232,7 @@ export const g8En: Record<string, LessonEn> = {
       [R`A regular pyramid has a square base of side $4$ and height $3$. What is its volume?`, R`The volume is $16$.`, R`The base area is $16$. One third of $16\cdot 3$ is $16$.`],
       [R`The base is an equilateral triangle of area $12$, and the pyramid's height is $5$. What is the volume?`, R`The volume is $20$.`, R`The base is a regular polygon. The volume is still one third of base area times height.`],
       [R`If a regular pyramid has volume $48$ and base area $36$, what is its height?`, R`The height is $4$.`, R`From the volume formula, multiply by $3$ and divide by the base area, which is not $0$, to find the height.`],
+      [R`A regular square pyramid has height equal to the base side $a$ and volume $72$. Find $a$.`, R`The base side is $a=6$.`, R`The volume is $\frac{1}{3}a^2\cdot a=\frac{a^3}{3}=72$, so $a^3=216$ and $a=6$.`],
     ],
   },
   thales: {
@@ -246,6 +253,7 @@ export const g8En: Record<string, LessonEn> = {
       [R`A line parallel to $BC$ crosses $AB$, $AC$ at $M$, $N$. Given $AM=3$, $AB=9$ and $AC=12$, find $AN$.`, R`The length $AN$ is $4$.`, R`We have $\frac{AM}{AB}=\frac{AN}{AC}$, so $AN=\frac{3}{9}\cdot 12=4$.`],
       [R`Given $AM=2$, $MB=4$, $AN=3$ and $NC=6$, is the line $MN$ parallel to $BC$?`, R`Yes, because the two ratios are equal.`, R`We have $\frac{2}{4}=\frac{3}{6}$, so by the converse of Thales' theorem $MN$ is parallel to $BC$.`],
       [R`A post $2$ metres tall casts a shadow $3$ metres long. At the same time a tree casts a shadow $12$ metres long. How tall is the tree?`, R`The tree is $8$ metres tall.`, R`Height and shadow are proportional: $\frac{2}{3}=\frac{h}{12}$, so $h=8$.`],
+      [R`In triangle $ABC$, line $MN$ is parallel to $BC$ with $M$ on $AB$ and $N$ on $AC$. Given $AM=x$, $MB=x+4$, $AN=3$ and $NC=5$, find $x$.`, R`The length $AM$ equals $x=6$.`, R`By Thales, $\frac{AM}{MB}=\frac{AN}{NC}$, so $\frac{x}{x+4}=\frac{3}{5}$. Hence $5x=3x+12$ and $x=6$.`],
     ],
   },
   "duong-trung-binh": {
@@ -266,6 +274,7 @@ export const g8En: Record<string, LessonEn> = {
       [R`How long is the midline corresponding to a base of length $14$?`, R`The midline is $7$ long.`, R`A midline is half as long as the side it is parallel to.`],
       [R`A midline is $6$ long. How long is the side parallel to it?`, R`That side is $12$ long.`, R`The third side is twice as long as the midline.`],
       [R`A triangle has sides $6$, $8$ and $10$. What is the perimeter of the triangle formed by its three midlines?`, R`The perimeter is $12$.`, R`Each midline is half of a side, so the perimeter is half that of the original triangle.`],
+      [R`In triangle $ABC$, $M$ and $N$ are the midpoints of $AB$ and $AC$. Given $MN=2x+1$ and $BC=5x-2$, find $x$.`, R`The value of $x$ is $4$.`, R`The midline $MN$ is half of $BC$, so $5x-2=2(2x+1)$, that is $x=4$. Then $MN=9$ and $BC=18$.`],
     ],
   },
   "phan-giac": {
@@ -286,6 +295,7 @@ export const g8En: Record<string, LessonEn> = {
       [R`A triangle has $AB=4$ and $AC=8$. The bisector of angle $A$ meets $BC$ at $D$ with $DB=3$. Find $DC$.`, R`The length $DC$ is $6$.`, R`We have $\frac{DB}{DC}=\frac{4}{8}$, so $DC$ is twice $DB$.`],
       [R`A triangle has $AB=5$, $AC=5$ and $BC=8$. The bisector of angle $A$ meets $BC$ at $D$. Find $DB$.`, R`The length $DB$ is $4$.`, R`The two adjacent sides are equal, so $D$ is the midpoint of $BC$.`],
       [R`A triangle has $AB=6$, $AC=12$ and $BC=15$. The bisector of angle $A$ meets $BC$ at $D$. Find $DC$.`, R`The length $DC$ is $10$.`, R`The ratio $DB:DC$ is $6:12$, that is $1:2$, so $DC$ is two thirds of $15$.`],
+      [R`In triangle $ABC$, the bisector $AD$ has $DB=x$, $DC=x+4$, $AB=9$ and $AC=15$. Find $x$.`, R`The length $DB$ equals $x=6$.`, R`The angle bisector property gives $\frac{DB}{DC}=\frac{AB}{AC}$, that is $\frac{x}{x+4}=\frac{9}{15}$. Hence $15x=9x+36$ and $x=6$.`],
     ],
   },
   "xs-ti-so": {
@@ -306,6 +316,7 @@ export const g8En: Record<string, LessonEn> = {
       [R`Roll a fair die. What is the probability of a face with more than $4$ dots?`, R`The probability is $\frac{1}{3}$.`, R`The faces greater than $4$ are $5$ and $6$, two favourable outcomes out of six.`],
       [R`A box holds $4$ cards numbered $1$, $2$, $3$, $4$. One card is drawn at random. What is the probability of a number greater than $1$?`, R`The probability is $\frac{3}{4}$.`, R`The numbers greater than $1$ are $2$, $3$ and $4$, three favourable outcomes out of four.`],
       [R`A class has $18$ boys and $22$ girls. One student is picked at random. What is the probability of picking a girl?`, R`The probability is $\frac{11}{20}$.`, R`There are $22$ favourable outcomes out of $40$ possible ones, which simplifies to $\frac{11}{20}$.`],
+      [R`An integer from $1$ to $30$ is chosen at random. What is the probability that it is divisible by $3$ or by $5$?`, R`The probability is $\frac{7}{15}$.`, R`There are $10$ multiples of $3$ and $6$ multiples of $5$, and $2$ numbers divisible by both are counted twice. That leaves $14$ favourable numbers, so the probability is $\frac{14}{30}=\frac{7}{15}$.`],
     ],
   },
   "xs-thuc-nghiem-8": {
@@ -326,6 +337,7 @@ export const g8En: Record<string, LessonEn> = {
       [R`A die is rolled $60$ times and shows $6$ dots $12$ times. What is the experimental probability of $6$ dots?`, R`The experimental probability is $\frac{1}{5}$.`, R`Divide $12$ by $60$ and simplify to $\frac{1}{5}$.`],
       [R`Of $500$ products inspected, $15$ are defective. What is the experimental probability of a defect as a percentage?`, R`It is $3\%$.`, R`We have $\frac{15}{500}=0.03$, that is $3\%$.`],
       [R`An event's experimental probability is $0.3$ after $200$ trials. How many times did the event happen?`, R`The event happened $60$ times.`, R`The number of times equals the experimental probability times the number of trials.`],
+      [R`A shooter fires $50$ shots and hits $42$. After $50$ more shots, the experimental probability of a hit over all $100$ shots is $0.9$. How many of the $50$ extra shots were hits?`, R`The shooter hit $48$ more times.`, R`Over all $100$ shots there are $0.9\cdot100=90$ hits. Since $42$ hits came in the first round, the second round had $90-42=48$ hits.`],
     ],
   },
 };
