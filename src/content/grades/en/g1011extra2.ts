@@ -145,6 +145,7 @@ export const g11Extra3En: Record<string, LessonEn> = {
       [R`The points $M$, $N$, $P$ are collinear with $MN:NP=2:5$ and the projection has $M'N'=4$. Find $N'P'$.`, R`The length is $10$.`, R`The ratio $M'N':N'P'=2:5$ gives $N'P'=4\cdot\frac{5}{2}=10$.`],
       [R`Does parallel projection always preserve the lengths of segments?`, R`No, it only preserves ratios on the same line or on parallel lines.`, R`For example two segments $MN=1$ and $NP=3$ can project to segments $2$ and $6$, so lengths change but the ratio stays $1:3$.`, [], ["Yes, it always preserves lengths.", "No, it only preserves ratios on the same line or on parallel lines."]],
       [R`The point $M$ is the midpoint of $AB$ and the projection has $A'B'=10$. Find $A'M'$.`, R`The length is $5$.`, R`Projection keeps midpoints, so $M'$ is the midpoint of $A'B'$ and $A'M'=\frac{10}{2}=5$.`],
+      [R`Triangle $ABC$ has the parallel projection $A'B'C'$. Let $M$ be the midpoint of $BC$ and $G$ the centroid of triangle $ABC$. Given the median $A'M'=9$, find $A'G'$.`, R`The length $A'G'$ is $6$.`, R`A parallel projection preserves midpoints and ratios on a line, so $G'$ is the centroid of $A'B'C'$ and $A'G'=\frac23A'M'=6$.`, []],
     ],
   },
   "hinh-hop-11": {
@@ -165,6 +166,7 @@ export const g11Extra3En: Record<string, LessonEn> = {
       [R`Find the diagonal of a rectangular box with dimensions $2$, $3$, $6$.`, R`The diagonal is $7$.`, R`We have $\sqrt{4+9+36}=\sqrt{49}=7$.`],
       [R`A rectangular box has a square base with side $3$ and diagonal $\sqrt{34}$. Find its height.`, R`The height is $4$.`, R`We need $9+9+c^2=34$, so $c^2=16$ and $c=4$.`],
       [R`Find the total surface area of a rectangular box with dimensions $2$, $3$, $4$.`, R`The total surface area is $52$.`, R`We have $2\cdot(6+12+8)=52$.`],
+      [R`The cuboid $ABCD.A'B'C'D'$ has $AB=2$, $AD=3$ and diagonal $AC'=7$. Find its volume.`, R`The volume is $36$.`, R`From $AC'^2=AB^2+AD^2+AA'^2$ we get $AA'^2=49-4-9=36$, so $AA'=6$, and the volume is $2\cdot3\cdot6=36$.`, []],
     ],
   },
 };

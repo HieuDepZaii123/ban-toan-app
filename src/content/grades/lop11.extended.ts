@@ -57,6 +57,7 @@ const lop11Base: GradeBook = {
         lesson("tb-nhom").drills[0]!,
         { ...lesson("tb-nhom").drills[1]!, prompt: "Cỡ mẫu của các tần số $2;\\ 3;\\ 5$ bằng bao nhiêu?" },
         lesson("tb-nhom").drills[2]!,
+        lesson("tb-nhom").drills[3]!,
       ] },
       { ...lesson("tu-phan-vi-11"), examples: [
         { ...lesson("tu-phan-vi-11").examples[0]!, prompt: "Cỡ mẫu $10$, các tần số $2;\\ 3;\\ 5$. Nhóm nào chứa mốt, và tần số tích lũy nào chạm mốc một phần tư?" },
@@ -64,6 +65,7 @@ const lop11Base: GradeBook = {
         lesson("tu-phan-vi-11").drills[0]!,
         lesson("tu-phan-vi-11").drills[1]!,
         { ...lesson("tu-phan-vi-11").drills[2]!, prompt: "Trong các tần số $4;\\ 4;\\ 1$, có một nhóm tần số lớn nhất duy nhất không?" },
+        lesson("tu-phan-vi-11").drills[3]!,
       ] },
     ]),
     chuong("xs-11", "Xác suất", [

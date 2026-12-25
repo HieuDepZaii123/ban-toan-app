@@ -177,6 +177,7 @@ export const lop11ChieuSongSong: GradeChapter = chuong("chieu-ss-11", "Phép chi
       luyen(R`Ba điểm $M$, $N$, $P$ thẳng hàng với $MN:NP=2:5$ và hình chiếu có $M'N'=4$. Tính $N'P'$.`, R`Độ dài bằng $10$.`, [{ expr: "4*5/2", expect: "10" }], R`Tỉ số $M'N':N'P'=2:5$ nên $N'P'=4\cdot\frac{5}{2}=10$.`),
       { ...luyen(R`Phép chiếu song song có luôn giữ nguyên độ dài các đoạn thẳng không?`, R`Không, chỉ giữ tỉ số trên cùng đường thẳng hoặc trên các đường song song.`, [{ expr: "Rational(2,1)*3", expect: "6" }], R`Ví dụ hai đoạn $MN=1$, $NP=3$ có thể chiếu thành hai đoạn $2$ và $6$, nên độ dài thay đổi nhưng tỉ số vẫn là $1:3$.`), ask: { kind: "choice", options: ["Có, luôn giữ nguyên độ dài.", "Không, chỉ giữ tỉ số trên cùng đường thẳng hoặc đường song song."], correct: 1 } },
       luyen(R`Điểm $M$ là trung điểm của $AB$ và hình chiếu có $A'B'=10$. Tính $A'M'$.`, R`Độ dài bằng $5$.`, [{ expr: "Rational(10,2)", expect: "5" }], R`Phép chiếu giữ trung điểm nên $M'$ là trung điểm của $A'B'$ và $A'M'=\frac{10}{2}=5$.`),
+      luyen(R`Tam giác $ABC$ có hình chiếu song song là tam giác $A'B'C'$. Gọi $M$ là trung điểm của $BC$ và $G$ là trọng tâm tam giác $ABC$. Biết trung tuyến $A'M'=9$, tính $A'G'$.`, R`Độ dài $A'G'$ bằng $6$.`, [{ expr: "Rational(2,3)*9", expect: "6" }], R`Phép chiếu song song bảo toàn trung điểm và tỉ số trên một đường thẳng, nên $G'$ là trọng tâm của $A'B'C'$ và $A'G'=\frac23A'M'=6$.`),
     ],
     { topicId: "triangle" }),
   bai("hinh-hop-11", "Hình hộp chữ nhật: đường chéo, thể tích, diện tích",
@@ -201,6 +202,7 @@ export const lop11ChieuSongSong: GradeChapter = chuong("chieu-ss-11", "Phép chi
       luyen(R`Tính đường chéo của hình hộp chữ nhật có ba kích thước $2$, $3$, $6$.`, R`Đường chéo bằng $7$.`, [{ expr: "sqrt(2**2+3**2+6**2)", expect: "7" }], R`Ta có $\sqrt{4+9+36}=\sqrt{49}=7$.`),
       luyen(R`Hình hộp chữ nhật có đáy vuông cạnh $3$ và đường chéo $\sqrt{34}$. Tính chiều cao.`, R`Chiều cao bằng $4$.`, [{ expr: "sqrt(34-9-9)", expect: "4" }], R`Cần $9+9+c^2=34$ nên $c^2=16$ và $c=4$.`),
       luyen(R`Tính diện tích toàn phần của hình hộp chữ nhật có ba kích thước $2$, $3$, $4$.`, R`Diện tích toàn phần bằng $52$.`, [{ expr: "2*(2*3+3*4+4*2)", expect: "52" }], R`Ta có $2\cdot(6+12+8)=52$.`),
+      luyen(R`Hình hộp chữ nhật $ABCD.A'B'C'D'$ có $AB=2$, $AD=3$ và đường chéo $AC'=7$. Tính thể tích.`, R`Thể tích bằng $36$.`, [{ expr: "2*3*sqrt(7**2-2**2-3**2)", expect: "36" }], R`Từ $AC'^2=AB^2+AD^2+AA'^2$ ta có $AA'^2=49-4-9=36$ nên $AA'=6$, và thể tích là $2\cdot3\cdot6=36$.`),
     ],
     { topicId: "triangle" }),
 ]);
