@@ -1,3 +1,4 @@
+import type { FigureImage } from "./figureImage.ts";
 import { parseDoc, type Inline } from "./model.ts";
 import { texToPlain } from "./plain.ts";
 import { storeZip, type ZipEntry } from "./zip.ts";
@@ -30,16 +31,34 @@ function paragraph(inlines: Inline[][], style?: string, numId?: string): string 
   return `<w:p>${props.length > 0 ? `<w:pPr>${props.join("")}</w:pPr>` : ""}${body}</w:p>`;
 }
 
-function documentXml(source: string): string {
+const EMU_PER_PX = 9525;
+
+function picture(index: number, image: FigureImage, alt: string): string {
+  const cx = Math.round(image.width * EMU_PER_PX), cy = Math.round(image.height * EMU_PER_PX);
+  const id = index + 1;
+  return `<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${id}" name="Hình ${id}" descr="${xml(alt)}"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${id}" name="hinh-${id}.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIdFig${id}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`;
+}
+
+function caption(text: string): string {
+  return `<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:i/><w:sz w:val="20"/></w:rPr><w:t xml:space="preserve">${xml(text)}</w:t></w:r></w:p>`;
+}
+
+function documentXml(source: string, images: ReadonlyArray<FigureImage | null>): string {
   const blocks = parseDoc(source);
+  let figure = 0;
   const parts = blocks.length === 0 ? [paragraph([[]])] : blocks.map((block) => {
     if (block.kind === "h") return paragraph([block.inlines], `Heading${block.level}`);
     if (block.kind === "p") return paragraph(block.lines);
+    if (block.kind === "figure") {
+      const index = figure++;
+      const image = images[index];
+      return image ? picture(index, image, block.description) + caption(block.description) : caption(`[Hình: ${block.description}]`);
+    }
     if (block.kind === "ul") return block.items.map((item) => paragraph([item], undefined, "1")).join("");
     return block.items.map((item) => paragraph([item], undefined, "2")).join("");
   });
   return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing">
   <w:body>
     ${parts.join("")}
     <w:sectPr>
@@ -54,6 +73,7 @@ const CONTENT_TYPES = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
   <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
   <Default Extension="xml" ContentType="application/xml"/>
+  <Default Extension="png" ContentType="image/png"/>
   <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
   <Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>
   <Override PartName="/word/numbering.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml"/>
@@ -64,11 +84,15 @@ const ROOT_RELS = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
   <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
 </Relationships>`;
 
-const DOC_RELS = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+function docRels(present: ReadonlyArray<FigureImage | null>): string {
+  const images = present.map((image, i) => !image ? "" :
+    `\n  <Relationship Id="rIdFig${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/hinh-${i + 1}.png"/>`).join("");
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
   <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
-  <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering" Target="numbering.xml"/>
+  <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering" Target="numbering.xml"/>${images}
 </Relationships>`;
+}
 
 const STYLES = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
@@ -138,14 +162,22 @@ function entry(name: string, text: string): ZipEntry {
   return { name, data: new TextEncoder().encode(text) };
 }
 
-/** DOCX đúng chuẩn Open XML, không phải HTML đổi đuôi. */
-export function docToDocx(source: string): Uint8Array {
+/**
+ * DOCX đúng chuẩn Open XML, không phải HTML đổi đuôi. `images` là ảnh PNG của các dòng
+ * [[Hình: ...]] theo thứ tự; hình nào không có ảnh thì ghi lại mô tả trong ngoặc.
+ */
+export function docToDocx(source: string, images: ReadonlyArray<FigureImage | null> = []): Uint8Array {
+  const media: ZipEntry[] = [];
+  images.forEach((image, i) => {
+    if (image) media.push({ name: `word/media/hinh-${i + 1}.png`, data: image.png });
+  });
   return storeZip([
     entry("[Content_Types].xml", CONTENT_TYPES),
     entry("_rels/.rels", ROOT_RELS),
-    entry("word/document.xml", documentXml(source)),
-    entry("word/_rels/document.xml.rels", DOC_RELS),
+    entry("word/document.xml", documentXml(source, images)),
+    entry("word/_rels/document.xml.rels", docRels(images)),
     entry("word/styles.xml", STYLES),
     entry("word/numbering.xml", NUMBERING),
+    ...media,
   ]);
 }

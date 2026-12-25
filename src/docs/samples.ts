@@ -178,6 +178,8 @@ $\sqrt{9+16}=\sqrt{25}=5$, không bằng $\sqrt{9}+\sqrt{16}=7$.`,
 
 Cho $y=x^2-5x+6$.
 
+[[Hình: đồ thị y = x^2 - 5x + 6 trên [0; 5]]]
+
 1. $\Delta=25-24=1$.
 2. Nghiệm $x=\dfrac{5\pm 1}{2}$, tức $x=2$ và $x=3$.
 3. Đỉnh $x=-\dfrac{b}{2a}=\dfrac{5}{2}$, tung độ $y=\dfrac{25}{4}- \dfrac{25}{2}+6=-\dfrac{1}{4}$.

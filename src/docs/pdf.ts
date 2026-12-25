@@ -1,5 +1,6 @@
 import fontkit from "@pdf-lib/fontkit";
 import { PDFDocument, rgb, type PDFFont, type PDFPage } from "pdf-lib";
+import type { FigureImage } from "./figureImage.ts";
 import { parseDoc, type Inline } from "./model.ts";
 import { inlinesToPlain, texToPlain } from "./plain.ts";
 
@@ -84,7 +85,7 @@ function inlineRuns(inlines: readonly Inline[], size: number, glyphs: Record<Fac
 }
 
 /** PDF có chữ thật và phông nhúng, không phải ảnh chụp hộp thoại in. */
-export async function buildPdf(source: string, faces: PdfFaces): Promise<Uint8Array> {
+export async function buildPdf(source: string, faces: PdfFaces, images: ReadonlyArray<FigureImage | null> = []): Promise<Uint8Array> {
   const pdf = await PDFDocument.create();
   pdf.registerFontkit(fontkit as Parameters<PDFDocument["registerFontkit"]>[0]);
   const fonts: Record<FaceName, PDFFont> = {
@@ -128,7 +129,22 @@ export async function buildPdf(source: string, faces: PdfFaces): Promise<Uint8Ar
     y -= gap;
   };
   if (blocks.length === 0) return pdf.save();
+  let figure = 0;
   for (const block of blocks) {
+    if (block.kind === "figure") {
+      const image = images[figure++];
+      const captionRuns = [{ text: supported(image ? block.description : `[Hình: ${block.description}]`, glyphs.italic), face: "italic" as const, size: 10 }];
+      if (image) {
+        const embedded = await pdf.embedPng(image.png);
+        const scale = Math.min(1, max / image.width, 300 / image.height);
+        const w = image.width * scale, h = image.height * scale;
+        if (y - h - 24 < MARGIN) nextPage();
+        page.drawImage(embedded, { x: MARGIN + (max - w) / 2, y: y - h, width: w, height: h });
+        y -= h + 4;
+      }
+      paint(wrap(captionRuns, fonts, max), 0, 10);
+      continue;
+    }
     if (block.kind === "h") {
       const size = block.level === 1 ? 20 : block.level === 2 ? 16 : 13;
       const headingRuns = inlineRuns(block.inlines, size, glyphs).map((run) => ({ ...run, face: "bold" as const, text: supported(run.text, glyphs.bold) }));
