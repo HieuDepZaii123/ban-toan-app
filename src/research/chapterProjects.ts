@@ -444,4 +444,72 @@ export const chapterProjects: Record<string, { vi: string; en: string }> = {
     vi: "Xét nghiệm dương tính đáng tin đến đâu? Giữ độ chính xác 90%, đổi tỉ lệ mắc bệnh từ 1% tới 50% và tính xác suất mắc bệnh khi dương tính bằng sơ đồ cây.",
     en: "How far can a positive test be trusted? Keep 90% accuracy, vary prevalence from 1% to 50% and use a tree to find the chance of disease after a positive result.",
   },
+  "10/ham-so-10": {
+    vi: "Quy tắc tính tiền có thể vẽ thành đồ thị không? Ghi giá gửi xe theo số giờ ở một bãi xe gần nhà, tìm tập xác định và tập giá trị, rồi vẽ đồ thị bậc thang.",
+    en: "Can a pricing rule be drawn as a graph? Record parking fees by hours at a nearby car park, find the domain and range, then draw the step graph.",
+  },
+  "10/bac-hai-nc": {
+    vi: "Giá bán nào cho doanh thu lớn nhất? Hỏi một quầy bán nước số ly bán được ở ba mức giá, lập hàm bậc hai của doanh thu rồi tìm đỉnh parabol.",
+    en: "Which price gives the most revenue? Ask a drinks stall how many cups sell at three prices, fit a quadratic revenue function and find its vertex.",
+  },
+  "10/tam-giac-nc": {
+    vi: "Có đo được khoảng cách qua một cái hồ mà không bơi qua? Chọn ba điểm quanh hồ hoặc sân trường, đo hai cạnh và góc xen giữa bằng thước dây và thước đo góc, rồi tính cạnh còn lại.",
+    en: "Can you measure across a pond without crossing it? Pick three points around a pond or schoolyard, measure two sides and the included angle, then compute the third side.",
+  },
+  "10/vt-toa-do-10": {
+    vi: "Robot đi đường nào thì ngắn nhất? Vẽ sơ đồ lớp học trên giấy kẻ ô, ghi tọa độ bàn ghế, rồi cộng các vectơ di chuyển để so sánh hai lộ trình.",
+    en: "Which route is shortest for a robot? Draw the classroom on grid paper, note the coordinates of the desks and add the movement vectors to compare two routes.",
+  },
+  "10/duong-thang-nc": {
+    vi: "Hai vạch kẻ đường có thật sự song song? Chụp ảnh một đoạn đường có vạch kẻ, đặt hệ trục lên ảnh, lập phương trình hai vạch rồi so sánh hệ số và tính khoảng cách.",
+    en: "Are two road markings really parallel? Photograph a stretch of road, put axes on the picture, write equations for the two lines, compare coefficients and compute their distance.",
+  },
+  "10/duong-tron-nc": {
+    vi: "Đặt cột wifi ở đâu để phủ cả sân trường? Đo vị trí ba góc sân, vẽ đường tròn đi qua ba điểm và so bán kính với tầm phủ ghi trên hộp thiết bị.",
+    en: "Where should a wifi mast go to cover the schoolyard? Measure three corners, draw the circle through them and compare its radius with the range on the device’s box.",
+  },
+  "10/conic-nc": {
+    vi: "Quỹ đạo các hành tinh dẹt đến đâu? Tra trục lớn và trục nhỏ quỹ đạo của ba hành tinh, tính tâm sai rồi vẽ ba elip cùng tỉ lệ để so sánh.",
+    en: "How stretched are planetary orbits? Look up the major and minor axes of three planets’ orbits, compute the eccentricities and draw the three ellipses to scale.",
+  },
+  "10/conic-ud": {
+    vi: "Bếp mặt trời bằng bìa có nấu nóng được không? Cắt bìa theo mặt cắt parabol, dán giấy bạc, tính tiêu điểm rồi đo nhiệt độ ở tiêu điểm và ở chỗ khác.",
+    en: "Can a cardboard solar cooker get hot? Cut card to a parabolic profile, cover it with foil, compute the focus and compare temperatures at the focus and elsewhere.",
+  },
+  "10/thong-ke-nc": {
+    vi: "Số trung bình hay trung vị nói đúng hơn về giá nhà? Thu thập giá 20 căn nhà rao bán trong một khu, vẽ biểu đồ hộp, tìm ngoại lệ và so sánh hai số đặc trưng.",
+    en: "Does the mean or the median describe house prices better? Collect 20 listed prices in one area, draw a box plot, find outliers and compare the two measures.",
+  },
+  "11/pt-lg-nc": {
+    vi: "Hai âm thanh cùng tần số cộng lại thành âm thanh to bao nhiêu? Dùng phần mềm vẽ đồ thị, vẽ a sin x, b cos x và tổng của chúng với vài cặp a, b, rồi so biên độ với √(a² + b²).",
+    en: "How loud is the sum of two sounds of the same frequency? Plot a sin x, b cos x and their sum for several pairs a, b and compare the amplitude with √(a² + b²).",
+  },
+  "11/day-so-nc": {
+    vi: "Tiết kiệm đều đặn hay gửi một lần thì có nhiều tiền hơn? Lập bảng 24 tháng cho hai cách tiết kiệm với cùng tổng tiền gửi, tính tổng bằng công thức cấp số rồi so sánh.",
+    en: "Is saving monthly or depositing once worth more? Make a 24-month table for both plans with the same total deposit, sum them with sequence formulas and compare.",
+  },
+  "11/mu-log-nc": {
+    vi: "Gửi tiết kiệm bao lâu thì số tiền gấp đôi? Lấy lãi suất của ba ngân hàng, giải (1 + r)ⁿ = 2 bằng logarit và so với quy tắc ước lượng 72 chia cho lãi suất.",
+    en: "How long until savings double? Take three banks’ interest rates, solve (1 + r)ⁿ = 2 with logarithms and compare with the rule of 72.",
+  },
+  "11/dai-cuong-kg-11": {
+    vi: "Mô hình kim tự tháp cần bao nhiêu bìa? Thiết kế hình chóp tứ giác đều từ chiều cao và cạnh đáy tự chọn, tính cạnh bên và trung đoạn, cắt bìa và dựng mô hình để kiểm tra.",
+    en: "How much card does a pyramid model need? Design a regular square pyramid from a chosen height and base, compute the lateral edge and slant height, then cut and build it to check.",
+  },
+  "11/song-song-kg-11": {
+    vi: "Bóng nắng có giữ được tỉ lệ của vật không? Dựng một que có vạch chia đều dưới nắng, đo bóng của từng đoạn vào ba thời điểm trong ngày và kiểm tra tỉ số các đoạn bóng.",
+    en: "Does a sun shadow keep an object’s proportions? Stand a stick with evenly spaced marks in the sun, measure the shadow of each part at three times of day and check the ratios.",
+  },
+  "11/goc-kg-11": {
+    vi: "Dốc nào trong trường dốc nhất? Đo chiều dài và độ cao của ba đoạn dốc hoặc cầu thang, tính góc với mặt đất rồi so với quy định độ dốc lối đi cho xe lăn.",
+    en: "Which slope at school is steepest? Measure the length and rise of three ramps or staircases, compute their angles with the ground and compare with wheelchair ramp guidelines.",
+  },
+  "11/the-tich-kg-11": {
+    vi: "Rót nước đến nửa chiều cao một ly hình nón thì được bao nhiêu phần ly? Đoán trước, rồi đong nước bằng ống đong để kiểm tra với tỉ số k³.",
+    en: "How full is a conical glass filled to half its height? Guess first, then measure with a graduated cylinder and check against the k³ ratio.",
+  },
+  "11/khoang-cach-11": {
+    vi: "Dây điện và ống nước trong phòng cách nhau bao xa? Chọn hai cạnh chéo nhau của một căn phòng, đo các kích thước, tính khoảng cách và kiểm tra bằng thước dây.",
+    en: "How far apart are a cable and a pipe in a room? Pick two skew edges of a room, measure its dimensions, compute the distance and check it with a tape measure.",
+  },
 };
