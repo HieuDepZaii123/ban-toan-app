@@ -22,6 +22,7 @@ export const g10Extra2En: Record<string, LessonEn> = {
       [R`At which value of $x$ is the function $y=\frac{1}{x+5}$ undefined?`, R`At $x=-5$.`, R`The denominator is $0$ when $x+5=0$, that is $x=-5$.`],
       [R`What is the smallest value of $x$ for which $\sqrt{2x-6}$ makes sense?`, R`The smallest value is $3$.`, R`We need $2x-6\ge0$, that is $x\ge3$.`],
       [R`How many integers $x$ lie in the domain of $y=\sqrt{6-x}+\sqrt{x+2}$?`, R`There are $9$ integers.`, R`We need $6-x\ge0$ and $x+2\ge0$, that is $-2\le x\le6$, which has $6-(-2)+1=9$ integers.`],
+      [R`Find the smallest integer $m$ for which $y=\frac{1}{x^2-4x+m}$ is defined for every real $x$.`, R`The smallest value is $m=5$.`, R`The denominator must differ from $0$ for every $x$, so the quadratic $x^2-4x+m$ has no root, that is $\Delta=16-4m<0$ or $m>4$. The smallest integer with $m>4$ is $5$.`],
     ],
   },
   "chan-le": {
@@ -42,6 +43,7 @@ export const g10Extra2En: Record<string, LessonEn> = {
       [R`For $f(x)=x^3-3x$, simplify $f(x)+f(-x)$ to decide whether the function is even or odd.`, R`It equals $0$ for every $x$, so the function is odd.`, R`We have $f(-x)=-x^3+3x=-f(x)$, so $f(x)+f(-x)=0$ for every $x$, which is exactly an odd function.`],
       [R`For $f(x)=x^2+1$, what is $f(3)-f(-3)$?`, R`It equals $0$.`, R`The function is even, so $f(-3)=f(3)$ and the difference is $0$.`],
       [R`Find $m$ so that $f(x)=x^3+mx^2$ is an odd function.`, R`We obtain $m=0$.`, R`An odd function needs $f(1)+f(-1)=2m=0$, and for $m=0$ we get $f(x)=x^3$, which is indeed odd.`],
+      [R`Which of the following functions is an odd function?`, R`The function $y=x|x|$.`, R`For $f(x)=x|x|$ we have $f(-x)=-x|x|=-f(x)$. The function $x^3+1$ has $f(-x)=-x^3+1$, which differs from $-f(x)$; $x^2-|x|$ is even; and $\sqrt{x}$ has a domain that is not symmetric.`, [], [R`$y=x^3+1$`, R`$y=x|x|$`, R`$y=x^2-|x|$`, R`$y=\sqrt{x}$`]],
     ],
   },
   "tinh-tien-do-thi": {
@@ -62,6 +64,7 @@ export const g10Extra2En: Record<string, LessonEn> = {
       [R`The graph of $y=|x|$ is translated $2$ units left and $1$ unit down. What is the smallest value of the new function?`, R`The smallest value is $-1$.`, R`The new function is $y=|x+2|-1$, smallest at $x=-2$ where it equals $0-1=-1$.`],
       [R`The graph of $y=x^2$ is translated $a$ units right and $5$ units up and passes through $(4;\ 6)$ with $a<4$. Find $a$.`, R`We obtain $a=3$.`, R`The new function is $y=(x-a)^2+5$, so $(4-a)^2+5=6$, that is $(4-a)^2=1$, and with $a<4$ we get $a=3$.`],
       [R`The graph of $y=x^2$ is translated $2$ units right and $b$ units up, and then passes through the point $(0;\ 7)$. Find $b$.`, R`We obtain $b=3$.`, R`The new function is $y=(x-2)^2+b$, and substituting $(0;\ 7)$ gives $4+b=7$, so $b=3$.`],
+      [R`The graph of $y=x^2-4x$ is translated $1$ unit to the left and then $3$ units up. Find the vertex of the new graph.`, R`The new vertex is $(1;\ -1)$.`, R`The new function is $y=(x+1)^2-4(x+1)+3=x^2-2x$, with vertex $(1;\ -1)$. Equally, shifting the old vertex $(2;\ -4)$ left by $1$ and up by $3$ gives $(1;\ -1)$.`],
     ],
   },
   "don-dieu-bac-hai": {
@@ -82,6 +85,7 @@ export const g10Extra2En: Record<string, LessonEn> = {
       [R`The function $y=x^2+6x$ is decreasing on the interval $(-\infty;\ a)$. Find the largest $a$.`, R`The largest value is $a=-3$.`, R`The parabola opens upwards, so it is decreasing to the left of the vertex, and the vertex has x-coordinate $-\frac{6}{2\cdot1}=-3$.`],
       [R`The function $y=-x^2+2x-5$ is increasing on the interval $(-\infty;\ a)$. Find the largest $a$.`, R`The largest value is $a=1$.`, R`The parabola opens downwards, so it is increasing to the left of the vertex, and the vertex has x-coordinate $-\frac{2}{2\cdot(-1)}=1$.`],
       [R`Find $m$ so that $y=x^2-mx+1$ is decreasing on $(-\infty;\ 3)$ and increasing on $(3;\ +\infty)$.`, R`We obtain $m=6$.`, R`The vertex is at $x=\frac{m}{2}$ and must equal $3$, so $m=6$.`],
+      [R`Find the largest value of $m$ for which $y=x^2-2(m-1)x+3$ is increasing on the interval $(2;\ +\infty)$.`, R`The largest value is $m=3$.`, R`The parabola opens upward and increases to the right of the vertex $x=m-1$. We need $(2;\ +\infty)$ to lie to the right of the vertex, that is $m-1\le2$ or $m\le3$.`],
     ],
   },
   "toa-do-vt": {
@@ -102,6 +106,7 @@ export const g10Extra2En: Record<string, LessonEn> = {
       [R`Let $A(1;\ 1)$ and $B(7;\ 9)$. Find the length $AB$.`, R`The length is $10$.`, R`The vector $\overrightarrow{AB}=(6;\ 8)$ has length $\sqrt{36+64}=10$.`],
       [R`Let $\vec a=(3;\ 1)$ and $\vec b=(-1;\ 2)$. What is the second coordinate of $\vec a+\vec b$?`, R`The second coordinate is $3$.`, R`Add the two second coordinates of the vectors: $1+2=3$.`],
       [R`Find the positive $m$ so that the vector $(m;\ 4)$ has length $5$.`, R`We obtain $m=3$.`, R`We need $\sqrt{m^2+16}=5$, that is $m^2=9$, and we take the positive value $m=3$.`],
+      [R`Given $A(1;\ 1)$, $B(3;\ 4)$ and $C(7;\ 5)$, find the point $D$ such that $ABCD$ is a parallelogram.`, R`The point $D$ has coordinates $(5;\ 2)$.`, R`In the parallelogram $ABCD$ we have $\overrightarrow{AD}=\overrightarrow{BC}=(4;\ 1)$. Hence $D=A+(4;\ 1)=(5;\ 2)$.`],
     ],
   },
   "trung-diem-trong-tam": {
@@ -122,6 +127,7 @@ export const g10Extra2En: Record<string, LessonEn> = {
       [R`Find the x-coordinate of the midpoint of the segment joining $A(-2;\ 4)$ and $B(4;\ 0)$.`, R`The x-coordinate is $1$.`, R`We have $\frac{-2+4}{2}=1$.`],
       [R`Find the x-coordinate of the centroid of the triangle with vertices $(1;\ 1)$, $(4;\ 2)$ and $(1;\ 6)$.`, R`The x-coordinate is $2$.`, R`We have $\frac{1+4+1}{3}=2$.`],
       [R`The point $M(2;\ 3)$ is the midpoint of $AB$ with $A(1;\ 1)$. Find the y-coordinate of $B$.`, R`The y-coordinate is $5$.`, R`From $\frac{1+y_B}{2}=3$ we get $y_B=2\cdot3-1=5$.`],
+      [R`Triangle $ABC$ has $A(1;\ 4)$, $B(5;\ -2)$ and centroid $G(2;\ 1)$. Find the vertex $C$.`, R`The vertex $C$ has coordinates $(0;\ 1)$.`, R`From $x_G=\frac{x_A+x_B+x_C}{3}$ we get $x_C=3\cdot2-1-5=0$. Similarly $y_C=3\cdot1-4-(-2)=1$.`],
     ],
   },
   "goc-hai-vt": {
@@ -142,6 +148,7 @@ export const g10Extra2En: Record<string, LessonEn> = {
       [R`Compute the dot product of $(3;\ 4)$ and $(1;\ 2)$.`, R`The dot product is $11$.`, R`We have $3\cdot1+4\cdot2=11$.`],
       [R`Compute $\cos\varphi$ for the vectors $(1;\ 0)$ and $(0;\ 1)$.`, R`It equals $0$.`, R`The dot product is $0$, so $\cos\varphi=0$.`],
       [R`What angle in degrees do the vectors $(2;\ -3)$ and $(3;\ 2)$ make?`, R`The angle is $90$ degrees.`, R`The dot product is $6-6=0$, so $\cos\varphi=0$, that is $\varphi=90^\circ$.`],
+      [R`Find $m>0$ such that the angle between $\vec a=(1;\ m)$ and $\vec b=(1;\ 0)$ equals $60^\circ$.`, R`The value is $m=\sqrt{3}$.`, R`We have $\cos60^\circ=\frac{1}{\sqrt{1+m^2}}=\frac12$, so $1+m^2=4$ and $m^2=3$. Since $m>0$, $m=\sqrt3$.`],
     ],
   },
   "dk-song-song-vuong": {
@@ -162,6 +169,7 @@ export const g10Extra2En: Record<string, LessonEn> = {
       [R`Find $m$ so that $(1;\ 2)$ is parallel to $(3;\ m)$.`, R`We obtain $m=6$.`, R`We need $1\cdot m-3\cdot2=0$, so $m=6$.`],
       [R`Find $m$ so that $(m;\ 3)$ is perpendicular to $(2;\ -1)$.`, R`We obtain $m=\frac{3}{2}$.`, R`We need $2m-3=0$, so $m=\frac{3}{2}$.`],
       [R`The three points $A(0;\ 0)$, $B(1;\ 2)$ and $C(3;\ m)$ are collinear. Find $m$.`, R`We obtain $m=6$.`, R`The vectors $(1;\ 2)$ and $(3;\ m)$ are parallel, so $1\cdot m-3\cdot2=0$ and $m=6$.`],
+      [R`Given $A(1;\ 1)$, $B(3;\ 2)$ and $C(2;\ m)$, find $m$ so that triangle $ABC$ has a right angle at $A$.`, R`The value is $m=-1$.`, R`We have $\overrightarrow{AB}=(2;\ 1)$ and $\overrightarrow{AC}=(1;\ m-1)$. The right angle at $A$ requires $2\cdot1+1\cdot(m-1)=0$, that is $m=-1$.`],
     ],
   },
 };

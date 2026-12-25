@@ -22,6 +22,7 @@ export const g10Extra3En: Record<string, LessonEn> = {
       [R`Find $m$ so that $x+my-1=0$ is parallel to $2x+4y+3=0$.`, R`We obtain $m=2$.`, R`We need $1\cdot4-2\cdot m=0$, so $m=2$, and then the lines do not coincide since $\frac{-1}{3}\ne\frac{1}{2}$.`],
       [R`The lines $2x+y-5=0$ and $x-y-1=0$ meet at $(x_0;\ y_0)$. Compute $x_0+y_0$.`, R`The sum is $3$.`, R`Adding the two equations gives $3x=6$, so $x_0=2$ and $y_0=5-2\cdot2=1$.`],
       [R`What is the relation between the lines $x+2y-3=0$ and $2x+4y-6=0$?`, R`The lines coincide.`, R`The determinant is $0$ and the second equation is twice the first, so the lines coincide.`, [], ["The lines coincide.", "The lines are parallel and do not coincide.", "The lines intersect."]],
+      [R`For which values of $m$ are the lines $mx+4y-5=0$ and $x+my+1=0$ parallel (and distinct)?`, R`For $m=2$ or $m=-2$.`, R`The lines are parallel when $m\cdot m-4\cdot1=0$, that is $m=\pm2$. For both values the constants $-5$ and $1$ are not in the same ratio as the other coefficients, so the lines do not coincide.`, [], [R`For $m=2$ or $m=-2$.`, R`Only for $m=2$.`, R`Only for $m=4$.`]],
     ],
   },
   "goc-hai-dt": {
@@ -42,6 +43,7 @@ export const g10Extra3En: Record<string, LessonEn> = {
       [R`Find the angle between $x+y=0$ and $x=0$ in degrees.`, R`The angle is $45$ degrees.`, R`The normals $(1;\ 1)$ and $(1;\ 0)$ give $\cos\varphi=\frac{1}{\sqrt2}$, that is $\varphi=45^\circ$.`],
       [R`Find $m$ so that $3x+my+1=0$ is perpendicular to $2x-y+5=0$.`, R`We obtain $m=6$.`, R`We need $3\cdot2+m\cdot(-1)=0$, so $m=6$.`],
       [R`Find the angle between $x-\sqrt3y=0$ and $y=0$ in degrees.`, R`The angle is $30$ degrees.`, R`The normal $(1;\ -\sqrt3)$ has length $2$ and $(0;\ 1)$ has length $1$, so $\cos\varphi=\frac{\sqrt3}{2}$ and $\varphi=30^\circ$.`],
+      [R`Let $\varphi$ be the angle between the lines $x+y=0$ and $2x-y+3=0$. Find $\cos\varphi$.`, R`The cosine is $\frac{\sqrt{10}}{10}$.`, R`The two normal vectors are $(1;\ 1)$ and $(2;\ -1)$, so $\cos\varphi=\frac{|2-1|}{\sqrt2\cdot\sqrt5}=\frac{1}{\sqrt{10}}=\frac{\sqrt{10}}{10}$.`],
     ],
   },
   "kc-hai-song-song": {
@@ -62,6 +64,7 @@ export const g10Extra3En: Record<string, LessonEn> = {
       [R`Find the distance between $x+y-2=0$ and $x+y+4=0$.`, R`The distance is $3\sqrt2$.`, R`We have $\frac{|4-(-2)|}{\sqrt2}=\frac{6}{\sqrt2}=3\sqrt2$.`],
       [R`The lines $2x-y+1=0$ and $2x-y+m=0$ are at distance $\sqrt5$. Find the positive value of $m$.`, R`We obtain $m=6$.`, R`We need $\frac{|m-1|}{\sqrt5}=\sqrt5$, that is $|m-1|=5$, so $m=6$ or $m=-4$; take the positive value.`],
       [R`Find the distance from the origin $O$ to the line through $A(3;\ 0)$ and $B(0;\ 4)$.`, R`The distance is $\frac{12}{5}$.`, R`The line $AB$ is $4x+3y-12=0$, so the distance from $O$ is $\frac{12}{\sqrt{16+9}}=\frac{12}{5}$.`],
+      [R`The lines $3x-4y+1=0$ and $3x-4y+m=0$ are $2$ units apart. Find the sum of the possible values of $m$.`, R`The two values are $m=11$ and $m=-9$, so the sum is $2$.`, R`The distance between the lines is $\frac{|m-1|}{5}=2$, so $|m-1|=10$, which gives $m=11$ or $m=-9$. The sum is $11+(-9)=2$.`],
     ],
   },
   "lap-pt-dt": {
@@ -82,6 +85,7 @@ export const g10Extra3En: Record<string, LessonEn> = {
       [R`The line through $B(2;\ 3)$ parallel to $3x+y-1=0$ has the form $3x+y+c=0$. Find $c$.`, R`We obtain $c=-9$.`, R`The point $B$ lies on it, so $3\cdot2+3+c=0$, that is $c=-9$.`],
       [R`The perpendicular bisector of $A(0;\ 0)$ and $B(2;\ 4)$ has the form $x+2y+c=0$. Find $c$.`, R`We obtain $c=-5$.`, R`The line passes through the midpoint $M(1;\ 2)$, so $1+2\cdot2+c=0$, that is $c=-5$.`],
       [R`The line through $C(1;\ 1)$ perpendicular to $x-2y+3=0$ has the form $2x+y+c=0$. Find $c$.`, R`We obtain $c=-3$.`, R`The point $C$ lies on it, so $2\cdot1+1+c=0$, that is $c=-3$.`],
+      [R`A line through $M(1;\ 2)$ meets the axes $Ox$ and $Oy$ at $A$ and $B$ so that $M$ is the midpoint of $AB$. The line has the form $2x+y+c=0$. Find $c$.`, R`The value is $c=-4$.`, R`Since $M$ is the midpoint, $A(2;\ 0)$ and $B(0;\ 4)$. The line $2x+y+c=0$ through $A$ gives $4+c=0$, that is $c=-4$; the point $B$ also satisfies $0+4-4=0$.`],
     ],
   },
   "so-trung-binh": {
@@ -102,6 +106,7 @@ export const g10Extra3En: Record<string, LessonEn> = {
       [R`Find the mean of the sample $5;\ 7;\ 9;\ 11$.`, R`The mean is $8$.`, R`The total is $32$ and the sample size is $4$, so the mean is $8$.`],
       [R`The values $1;\ 2;\ 3$ have frequencies $1;\ 1;\ 2$. Find the mean.`, R`The mean is $\frac{9}{4}$.`, R`The total is $1+2+6=9$ and the sample size is $4$.`],
       [R`Five numbers have mean $8$. If the number $14$ is added, what is the new mean?`, R`The new mean is $9$.`, R`The old total is $40$, the new total is $54$ and the new sample size is $6$, so the mean is $9$.`],
+      [R`Class $10$A has $20$ pupils with mean score $7.5$ and class $10$B has $30$ pupils with mean score $8$. What is the combined mean score of the two classes?`, R`The combined mean score is $7.8$.`, R`The total of the two classes is $20\cdot7.5+30\cdot8=150+240=390$. Dividing by $50$ pupils gives $7.8$, not the simple average $7.75$ of the two means.`],
     ],
   },
   "so-ngoai-le": {
@@ -122,6 +127,7 @@ export const g10Extra3En: Record<string, LessonEn> = {
       [R`A sample has $Q_1=10$ and $Q_3=20$. What is the upper fence for outliers?`, R`The upper fence is $35$.`, R`The interquartile range is $10$, so the upper fence is $20+1.5\cdot10=35$.`],
       [R`A sample has $Q_1=10$ and $Q_3=20$. What is the lower fence for outliers?`, R`The lower fence is $-5$.`, R`The lower fence is $10-1.5\cdot10=-5$.`],
       [R`With $Q_1=10$ and $Q_3=20$, is the value $40$ an outlier?`, R`Yes, because $40$ is above the upper fence $35$.`, R`The upper fence is $35$ and $40>35$, so $40$ is an outlier.`, [], ["Yes, because it is above the upper fence.", "No, because it is below the upper fence."]],
+      [R`The sorted sample $2;\ 4;\ 5;\ 6;\ 7;\ 9;\ 30$ has $Q_1=4$ and $Q_3=9$. How many outliers does it have?`, R`There is $1$ outlier, namely $30$.`, R`The interquartile range is $9-4=5$. The upper fence is $9+1.5\cdot5=16.5$ and the lower fence is $4-7.5=-3.5$. Only $30$ exceeds the upper fence, so there is exactly one outlier.`],
     ],
   },
 };

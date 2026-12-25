@@ -30,6 +30,7 @@ const lop10Base: GradeBook = {
         { ...lesson("he-bpt").drills[0]!, why: "Thế phương trình thứ nhất vào phương trình thứ hai thì chỉ còn một giá trị cho tọa độ kia." },
         lesson("he-bpt").drills[1]!,
         lesson("he-bpt").drills[2]!,
+        {"prompt":"Miền nghiệm của hệ $x\\ge0$, $y\\ge0$, $x+y\\le6$, $x\\le4$ có đỉnh $(4;\\ 2)$ là giao của hai đường biên. Giá trị lớn nhất của $F=3x+2y$ trên miền này bằng bao nhiêu?","answer":"Giá trị lớn nhất bằng $16$, tại $(4;\\ 2)$.","checks":[{"expr":"3*4+2*(6-4)","expect":"16"}],"why":"Bốn đỉnh là $(0;\\ 0)$, $(4;\\ 0)$, $(4;\\ 2)$, $(0;\\ 6)$ cho $F$ lần lượt bằng $0$, $12$, $16$, $12$. Giá trị lớn nhất nằm ở một đỉnh của miền, và đó là $16$."},
       ] },
     ]),
     chuong("ham-bac-hai", "Hàm số bậc hai", [
@@ -39,6 +40,7 @@ const lop10Base: GradeBook = {
         { ...lesson("do-thi").drills[2]!, checks: [
         { ...lesson("do-thi").drills[2]!.checks[0]!, expr: "diff(-2*x**2+x, x, 2)/2" },
       ] },
+      {"prompt":"Cho hàm số $y=x^2-4x+3$. Xét tính đúng sai của từng ý.","answer":"Ý a đúng, ý b sai, ý c đúng, ý d sai.","checks":[{"expr":"solve(diff(x**2-4*x+3, x), x)[0]","expect":"2"},{"expr":"2**2-4*2+3","expect":"-1"}],"why":"Đỉnh có hoành độ $\\frac{4}{2}=2$ và tung độ $-1$, nên trục đối xứng là $x=2$ chứ không phải $x=-2$. Phương trình $x^2-4x+3=0$ có nghiệm $1$ và $3$, và hàm số nghịch biến trên $(-\\infty;\\ 2)$ vì bề lõm hướng lên.","ask":{"kind":"truefalse","statements":["Đỉnh của parabol là $I(2;\\ -1)$.","Trục đối xứng của parabol là đường $x=-2$.","Đồ thị cắt trục hoành tại $(1;\\ 0)$ và $(3;\\ 0)$.","Hàm số đồng biến trên khoảng $(-\\infty;\\ 2)$."],"truth":[true,false,true,false]}},
       ] },
       { ...lesson("dau-tam-thuc"), drills: [...lesson("dau-tam-thuc").drills, {"prompt": "Lan viết $x^2-4>0\\iff x>2$. Lỗi sai nằm ở đâu?", "answer": "Thiếu trường hợp $x<-2$, vì $x=-3$ cũng cho $x^2-4>0$.", "checks": [{"expr": "(-3)**2-4", "expect": "5"}], "why": "Với $x=-3$ ta có $(-3)^2-4=5>0$, nên tập nghiệm là $x<-2$ hoặc $x>2$.", "ask": {"kind": "choice", "options": ["Thiếu trường hợp $x<-2$, vì $x=-3$ cũng cho $x^2-4>0$.", "Phải là $x>4$.", "Không có lỗi, vì $x=-3$ không thỏa bất phương trình."], "correct": 0}}] },
       lesson("bpt-bac-hai"),
@@ -74,6 +76,7 @@ const lop10Base: GradeBook = {
         { ...lesson("trung-vi").drills[0]!, prompt: "Dãy $2;\\ 4;\\ 4;\\ 6$ có mốt bằng bao nhiêu?" },
         { ...lesson("trung-vi").drills[1]!, prompt: "Dãy đã xếp $1;\\ 2;\\ 3;\\ 4$. Trung vị bằng bao nhiêu?" },
         { ...lesson("trung-vi").drills[2]!, prompt: "Với dãy $1;\\ 3;\\ 5;\\ 7;\\ 9;\\ 11$, tứ phân vị thứ nhất bằng bao nhiêu?", why: "Nửa dưới gồm ba số $1;\\ 3;\\ 5$. Số giữa của nửa này là tứ phân vị thứ nhất." },
+        {"prompt":"Mẫu số liệu đã xếp $4;\\ 6;\\ 7;\\ 9;\\ 12;\\ 15;\\ 21;\\ 30$. Tính khoảng tứ phân vị $\\Delta_Q$.","answer":"Khoảng tứ phân vị bằng $\\frac{23}{2}$.","checks":[{"expr":"(15+21)/2-(6+7)/2","expect":"23/2"}],"why":"Nửa dưới $4;\\ 6;\\ 7;\\ 9$ có $Q_1=\\frac{6+7}{2}=6{,}5$. Nửa trên $12;\\ 15;\\ 21;\\ 30$ có $Q_3=\\frac{15+21}{2}=18$, nên $\\Delta_Q=18-6{,}5=11{,}5$."},
       ] },
       { ...lesson("phuong-sai"), examples: [
         { ...lesson("phuong-sai").examples[0]!, prompt: "Với dãy điểm $2;\\ 4;\\ 4;\\ 6;\\ 9$, tính khoảng biến thiên và phương sai.", steps: [
@@ -84,6 +87,7 @@ const lop10Base: GradeBook = {
         lesson("phuong-sai").drills[0]!,
         { ...lesson("phuong-sai").drills[1]!, prompt: "Dãy $1;\\ 2;\\ 3$ có phương sai bằng bao nhiêu?" },
         { ...lesson("phuong-sai").drills[2]!, prompt: "Dãy $4;\\ 7;\\ 10$ có khoảng biến thiên bằng bao nhiêu?" },
+        {"prompt":"Một mẫu số liệu có số trung bình bằng $5$ và trung bình của các bình phương số liệu bằng $29$. Độ lệch chuẩn của mẫu bằng bao nhiêu?","answer":"Độ lệch chuẩn bằng $2$.","checks":[{"expr":"sqrt(29-5**2)","expect":"2"}],"why":"Phương sai bằng trung bình bình phương trừ bình phương trung bình: $29-5^2=4$. Độ lệch chuẩn là căn bậc hai của $4$, tức $2$."},
       ] },
     ]),
     chuong("xs", "Xác suất", [
@@ -91,6 +95,7 @@ const lop10Base: GradeBook = {
         lesson("liet-ke").drills[0]!,
         lesson("liet-ke").drills[1]!,
         { ...lesson("liet-ke").drills[2]!, why: "Sáu mặt đồng khả năng, ba mặt chẵn. Liệt kê mặt chẵn là $2;\\ 4;\\ 6$." },
+        {"prompt":"Chọn ngẫu nhiên hai số khác nhau từ tập $\\{1;\\ 2;\\ 3;\\ 4;\\ 5\\}$. Xác suất để tổng hai số là số chẵn bằng bao nhiêu?","answer":"Xác suất bằng $\\frac{2}{5}$.","checks":[{"expr":"(binomial(3,2)+binomial(2,2))/binomial(5,2)","expect":"2/5"}],"why":"Có $C_5^2=10$ cặp. Tổng chẵn khi hai số cùng lẻ ($C_3^2=3$ cặp) hoặc cùng chẵn ($C_2^2=1$ cặp), tức $4$ cặp, nên xác suất là $\\frac{4}{10}=\\frac25$."},
       ] },
       lesson("bien-co-doi"),
     ]),

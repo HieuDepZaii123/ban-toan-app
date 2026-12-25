@@ -22,6 +22,7 @@ export const g10En: Record<string, LessonEn> = {
       [R`Is the proposition "$3\cdot 4=11$" true or false?`, R`The proposition is false.`, R`The product of $3$ and $4$ is $12$, not $11$, so the statement is false.`],
       [R`Is the proposition "$9$ is a perfect square" true or false?`, R`It is true, because $3^2=9$.`, R`A perfect square is the square of an integer. The square of $3$ matches the given number.`],
       [R`Is the proposition "$7$ is odd" true or false?`, R`It is true, because $7$ divided by $2$ leaves remainder $1$.`, R`An odd number leaves remainder $1$ when divided by $2$. This division confirms the proposition.`],
+      [R`The proposition "$7^2-1=48$" has which proposition as its negation, and is that negation true or false?`, R`The negation is "$7^2-1\ne48$", and it is false.`, R`We have $7^2-1=48$, so the given proposition is true and its negation is false. Taking the negation only changes equals into not equal; it does not change the value of the computation.`, [], [R`The negation is "$7^2-1\ne48$", and it is false.`, R`The negation is "$7^2-1=48$", and it is true.`, R`The negation is "$7^2-1\ne48$", and it is true.`]],
     ],
   },
   "phep-tap": {
@@ -43,6 +44,7 @@ export const g10En: Record<string, LessonEn> = {
       [R`Given $n(A)=12$, $n(B)=9$ and $n(A\cap B)=4$, find $n(A\cup B)$.`, R`The union has $17$ elements.`, R`The intersection is counted in both sets, so it must be subtracted exactly once.`],
       [R`Two disjoint sets have $6$ and $5$ elements. How many elements does their union have?`, R`The union has $11$ elements.`, R`The intersection is empty, so no element is counted twice.`],
       [R`The set $A$ has $10$ elements and $A\cap B$ has $3$ elements. How many elements does $A\setminus B$ have?`, R`The difference has $7$ elements.`, R`The difference removes from $A$ exactly the elements that lie in the intersection.`],
+      [R`A class has $40$ pupils: $25$ like football, $18$ like basketball and $6$ like neither sport. How many pupils like both sports?`, R`There are $9$ pupils who like both sports.`, R`The number who like at least one sport is $40-6=34$. Using $n(A\cap B)=n(A)+n(B)-n(A\cup B)$ gives $25+18-34=9$.`],
     ],
   },
   "bpt-hai": {
@@ -63,6 +65,7 @@ export const g10En: Record<string, LessonEn> = {
       [R`Is the point $(3,2)$ in the region $x+y\le 4$, $x\ge 0$, $y\ge 0$?`, R`No, it is not in the region.`, R`The sum of the coordinates exceeds $4$, so the main inequality of the region fails.`],
       [R`Where does the line $x+2y=6$ meet the horizontal axis?`, R`It meets it at $(6,0)$.`, R`On the horizontal axis the second coordinate is $0$. Substituting into the line gives the first coordinate.`],
       [R`Is the point $(0,0)$ in the half-plane $x+y\le 4$?`, R`Yes, the origin lies in that half-plane.`, R`The sum of the coordinates is $0$, and $0$ does not exceed $4$.`],
+      [R`Find the largest integer $m$ for which the point $(2;\ m)$ lies in the solution region of $3x+2y\le14$.`, R`The largest value is $m=4$.`, R`Substituting $x=2$ gives $6+2m\le14$, that is $m\le4$. The value $m=4$ makes both sides equal, so the point lies on the boundary line and still belongs to the solution region.`],
     ],
   },
   "he-bpt": {
@@ -83,6 +86,7 @@ export const g10En: Record<string, LessonEn> = {
       [R`Find the intersection of $x=0$ and $x+y=4$.`, R`The intersection is the point $(0,4)$.`, R`Substituting the first equation into the second leaves a single value for the other coordinate.`],
       [R`Is the point $(4,0)$ a vertex of the region $x\le 3$, $x+y\le 4$, $x\ge 0$, $y\ge 0$?`, R`No, because the first coordinate $4$ exceeds $3$.`, R`Lying on two boundary lines is not enough. The point must also satisfy every other inequality of the system.`],
       [R`Over the four vertices $(0,0)$, $(3,0)$, $(3,1)$, $(0,4)$, what is the maximum of $x+2y$?`, R`The maximum is $8$, at $(0,4)$.`, R`A linear function on a closed polygon is largest at a vertex. All four vertices have been checked.`],
+      [R`The solution region of the system $x\ge0$, $y\ge0$, $x+y\le6$, $x\le4$ has the vertex $(4;\ 2)$, the intersection of two boundary lines. What is the largest value of $F=3x+2y$ on this region?`, R`The largest value is $16$, at $(4;\ 2)$.`, R`The four vertices $(0;\ 0)$, $(4;\ 0)$, $(4;\ 2)$, $(0;\ 6)$ give $F$ equal to $0$, $12$, $16$, $12$. The maximum occurs at a vertex of the region, and it is $16$.`],
     ],
   },
   "do-thi": {
@@ -103,6 +107,7 @@ export const g10En: Record<string, LessonEn> = {
       [R`Find the first coordinate of the vertex of $y=x^2-6x+5$.`, R`The vertex is at $3$.`, R`The vertex lies halfway between the two roots, which are one and five.`],
       [R`Find the height of the vertex of $y=x^2-6x+5$.`, R`The vertex height is $-4$.`, R`The discriminant is $36-20=16$. The vertex height is $-16$ divided by $4$.`],
       [R`Which way does the leading coefficient of $y=-2x^2+x$ make the parabola open?`, R`It opens downwards, because the leading coefficient is negative.`, R`A negative leading coefficient is enough for the parabola to open downwards.`],
+      [R`Consider the function $y=x^2-4x+3$. Decide whether each statement is true or false.`, R`Statement a is true, b is false, c is true, d is false.`, R`The vertex has abscissa $\frac{4}{2}=2$ and ordinate $-1$, so the axis of symmetry is $x=2$, not $x=-2$. The equation $x^2-4x+3=0$ has roots $1$ and $3$, and the function is decreasing on $(-\infty;\ 2)$ because the parabola opens upward.`, [], [R`The vertex of the parabola is $I(2;\ -1)$.`, R`The axis of symmetry of the parabola is the line $x=-2$.`, R`The graph meets the horizontal axis at $(1;\ 0)$ and $(3;\ 0)$.`, R`The function is increasing on the interval $(-\infty;\ 2)$.`]],
     ],
   },
   "dau-tam-thuc": {
@@ -144,6 +149,7 @@ export const g10En: Record<string, LessonEn> = {
       [R`Solve $x^2-4>0$.`, R`The solution set is $(-\infty,-2)\cup(2,+\infty)$.`, R`A strict inequality excludes the roots. The leading coefficient is positive, so keep the two outer intervals.`],
       [R`Solve $x^2-4\le 0$.`, R`The solution set is $[-2,2]$.`, R`Less than or equal takes both roots and the interval between them.`],
       [R`Does $x=3$ belong to the solution set of $x^2-5x+6\le 0$?`, R`Yes, because $x=3$ is a root of the quadratic.`, R`A non-strict inequality accepts the roots, where the quadratic equals zero.`],
+      [R`How many integers $x$ satisfy the inequality $-x^2+3x+10>0$?`, R`There are $6$ integers.`, R`Multiplying both sides by $-1$ and reversing the sign gives $x^2-3x-10<0$, that is $(x+2)(x-5)<0$, so $-2<x<5$. The integers are $-1,\ 0,\ 1,\ 2,\ 3,\ 4$, which is $6$ numbers.`],
     ],
   },
   "quy-ve-bac-hai": {
@@ -165,6 +171,7 @@ export const g10En: Record<string, LessonEn> = {
       [R`Solve $\sqrt{x}=x-2$.`, R`The only solution is $x=4$.`, R`Squaring gives a necessary condition. A solution must still satisfy the original equation.`],
       [R`After squaring $\sqrt{x+1}=x-1$ there is a candidate $x=0$. Is it kept?`, R`No, because $0$ does not satisfy the condition $x\ge 1$.`, R`A candidate of the squared equation must still be compared with the condition and with the original equation.`],
       [R`Solve $x^2=9$ over the real numbers.`, R`The two solutions are $x=-3$ and $x=3$.`, R`The equation $x^2=a$ with $a>0$ has two opposite solutions. Both are kept when there is no extra condition.`],
+      [R`Find the sum of the solutions of the equation $|2x-1|=x+2$.`, R`The two solutions are $3$ and $-\frac{1}{3}$, so the sum is $\frac{8}{3}$.`, R`Split into two cases: $2x-1=x+2$ gives $x=3$, and $1-2x=x+2$ gives $x=-\frac13$. Both satisfy the condition $x+2\ge0$, so the sum is $3-\frac13=\frac83$.`],
     ],
   },
   gtlg: {
@@ -185,6 +192,7 @@ export const g10En: Record<string, LessonEn> = {
       [R`Find $\sin 90^\circ$.`, R`The sine is $1$.`, R`A right angle has sine $1$ and cosine $0$.`],
       [R`Find $\cos 120^\circ$.`, R`The cosine is $-\frac{1}{2}$.`, R`A supplementary angle has the same sine, while the cosine changes sign.`],
       [R`Find $\sin 0^\circ$.`, R`The sine is $0$.`, R`The angle $0^\circ$ lies on the starting side of the unit circle, where the height is $0$.`],
+      [R`Let $\alpha$ be an angle with $90^\circ<\alpha<180^\circ$ and $\sin\alpha=\frac{3}{5}$. What is $\cos\alpha$?`, R`The cosine is $-\frac{4}{5}$.`, R`From $\sin^2\alpha+\cos^2\alpha=1$ we get $\cos^2\alpha=\frac{16}{25}$, so $\cos\alpha=\pm\frac45$. An obtuse angle has a negative cosine, so $\cos\alpha=-\frac45$.`, [], [R`$-\frac{4}{5}$`, R`$\frac{4}{5}$`, R`$-\frac{3}{5}$`, R`$-\frac{3}{4}$`]],
     ],
   },
   "dinh-li-sin": {
@@ -205,6 +213,7 @@ export const g10En: Record<string, LessonEn> = {
       [R`Angle $A=30^\circ$, angle $B=45^\circ$ and side $a=\sqrt{2}$. Find side $b$.`, R`Side $b$ equals $2$.`, R`The law of sines ties each side to the sine of the angle opposite it.`],
       [R`The side opposite a $90^\circ$ angle is $10$. What is the radius of the circumcircle?`, R`The radius is $5$.`, R`The sine of a right angle is $1$, so the hypotenuse equals the diameter. The radius is half the diameter.`],
       [R`If $\frac{a}{\sin A}=8$ and $\sin B=\frac{1}{2}$, find side $b$.`, R`Side $b$ equals $4$.`, R`Multiply the common ratio by the sine of the angle opposite the side you want.`],
+      [R`In triangle $ABC$, $\widehat A=45^\circ$, $\widehat B=75^\circ$ and $BC=4\sqrt{2}$. Find the length of side $AB$.`, R`The side $AB$ equals $4\sqrt{3}$.`, R`Angle $C=180^\circ-45^\circ-75^\circ=60^\circ$. By the law of sines, $AB=\frac{BC\cdot\sin C}{\sin A}=\frac{4\sqrt2\cdot\frac{\sqrt3}{2}}{\frac{\sqrt2}{2}}=4\sqrt3$.`],
     ],
   },
   "giai-tam-giac": {
@@ -225,6 +234,7 @@ export const g10En: Record<string, LessonEn> = {
       [R`Sides $3$ and $4$ enclose an angle of $90^\circ$. How long is the remaining side?`, R`The remaining side is $5$.`, R`Two sides and the included angle determine the triangle. The remaining side follows from the law of cosines.`],
       [R`Sides $6$ and $4$ enclose an angle of $30^\circ$. What is the area?`, R`The area is $6$.`, R`The area uses the sine of the angle between the two chosen sides.`],
       [R`What is the area of an equilateral triangle with side $2$?`, R`The area is $\sqrt{3}$.`, R`The angle between two sides of an equilateral triangle is $60^\circ$.`],
+      [R`In triangle $ABC$, $AB=5$, $AC=3$ and $\widehat A=120^\circ$. Find the length of side $BC$.`, R`The side $BC$ equals $7$.`, R`By the law of cosines, $BC^2=5^2+3^2-2\cdot5\cdot3\cdot\cos120^\circ=34+15=49$. Since $\cos120^\circ=-\frac12$, the last term is added rather than subtracted, and $BC=7$.`],
     ],
   },
   "tong-hieu": {
@@ -245,6 +255,7 @@ export const g10En: Record<string, LessonEn> = {
       [R`Compute $(4,1)-(1,3)$.`, R`The difference is $(3,-2)$.`, R`Add, subtract or multiply coordinate by coordinate. The two coordinates are computed separately.`],
       [R`Compute $2(1,4)$.`, R`The product is $(2,8)$.`, R`Multiplying by a number multiplies both coordinates of the vector.`],
       [R`Compute $2(1,0)+(0,5)$.`, R`The result is $(2,5)$.`, R`Multiply first, then add the coordinates of the other vector.`],
+      [R`Let $\vec a=(2;\ 1)$ and $\vec b=(0;\ 1)$. The vector $\vec c=(4;\ 5)$ is written as $\vec c=m\vec a+n\vec b$. Find $n$.`, R`The value is $n=3$.`, R`The first coordinate gives $2m=4$, so $m=2$. The second coordinate gives $m+n=5$, so $n=5-2=3$.`],
     ],
   },
   "tich-vh": {
@@ -265,6 +276,7 @@ export const g10En: Record<string, LessonEn> = {
       [R`What is the dot product of $(2,0)$ and $(0,5)$?`, R`The dot product is $0$, so the two vectors are perpendicular.`, R`In the plane the dot product is the sum of the two products of matching coordinates.`],
       [R`Find the $\cos$ of the angle between $(1,2)$ and $(3,-1)$, given that the dot product is $1$ and the denominator is $\sqrt{50}$.`, R`The cosine is $\frac{\sqrt{2}}{10}$.`, R`The cosine is the dot product divided by the product of the lengths. The denominator is not $0$ because neither vector is the zero vector.`],
       [R`How long is the vector $(3,4)$?`, R`The length is $5$.`, R`The length is the non-negative square root of the sum of the squared coordinates.`],
+      [R`Given $|\vec a|=2$, $|\vec b|=3$ and the angle between the two vectors is $120^\circ$, what is the dot product $\vec a\cdot\vec b$?`, R`The dot product is $-3$.`, R`We have $\vec a\cdot\vec b=|\vec a||\vec b|\cos120^\circ=2\cdot3\cdot\left(-\frac12\right)=-3$. An obtuse angle gives a negative dot product.`, [], [R`$-3$`, R`$3$`, R`$-3\sqrt{3}$`, R`$6$`]],
     ],
   },
   "duong-thang": {
@@ -286,6 +298,7 @@ export const g10En: Record<string, LessonEn> = {
       [R`What is the distance from the point $(1,1)$ to the line $x+y-4=0$?`, R`The distance is $\sqrt{2}$.`, R`Same distance formula. The numerator $|1+1-4|$ is $2$ and the denominator is $\sqrt{2}$.`],
       [R`The line $2x-y+3=0$ has normal $(2,-1)$. Is $(1,2)$ a direction vector?`, R`Yes, because its dot product with the normal is $0$.`, R`A direction vector is perpendicular to the normal. Neither vector is the zero vector.`],
       [R`The parametric line is $x=1+2t$, $y=3-t$. Which point corresponds to $t=2$?`, R`The point is $(5,1)$.`, R`The parameter multiplies each coordinate of the direction vector, which is then added to the base point.`],
+      [R`Find $m>0$ such that the distance from $M(1;\ 2)$ to the line $3x+4y+m=0$ equals $3$.`, R`The value is $m=4$.`, R`The distance is $\frac{|3+8+m|}{5}=3$, so $|11+m|=15$, which gives $m=4$ or $m=-26$. Only $m=4$ is positive.`],
     ],
   },
   "duong-tron": {
@@ -306,6 +319,7 @@ export const g10En: Record<string, LessonEn> = {
       [R`What is the equation of the circle with centre $(0,0)$ and radius $5$?`, R`The equation is $x^2+y^2=25$.`, R`A point is on the circle when its distance from the centre equals the radius.`],
       [R`Is the point $(0,5)$ on the circle $x^2+y^2=25$?`, R`Yes, because its distance from the origin is $5$.`, R`A point is on the circle when its squared distance equals the squared radius.`],
       [R`What is the radius of $(x+2)^2+(y-1)^2=4$?`, R`The radius is $2$.`, R`The centre is $(-2,1)$. The radius is the non-negative root of the right-hand side.`],
+      [R`Write the equation of the circle with diameter $AB$, where $A(1;\ 2)$ and $B(5;\ 4)$.`, R`The equation is $(x-3)^2+(y-3)^2=5$.`, R`The centre is the midpoint $I(3;\ 3)$. The squared radius is $\frac{AB^2}{4}=\frac{16+4}{4}=5$.`],
     ],
   },
   "quy-tac": {
@@ -326,6 +340,7 @@ export const g10En: Record<string, LessonEn> = {
       [R`A meal is one dish out of $3$ and one drink out of $4$. How many meals are possible?`, R`There are $12$ meals.`, R`Successive steps multiply. Mutually exclusive cases add.`],
       [R`Choose one student out of $5$, or one out of $4$ from another group; the two groups do not overlap. How many ways are there?`, R`There are $9$ ways.`, R`The groups do not overlap, so the choices exclude each other and are added.`],
       [R`Choose the tens digit from $2$ even digits and the units digit from $3$ remaining digits. How many numbers are there?`, R`There are $6$ numbers.`, R`The two places are two successive steps, so multiply the number of choices for each.`],
+      [R`How many even natural numbers with three pairwise different digits are there?`, R`There are $328$ such numbers.`, R`If the units digit is $0$ there are $9\cdot8=72$ numbers. If the units digit is one of the $4$ even digits different from $0$, the hundreds digit has $8$ choices (not $0$ and not the units digit) and the tens digit has $8$ choices, giving $4\cdot8\cdot8=256$ numbers; the total is $328$.`],
     ],
   },
   "hoan-vi": {
@@ -367,6 +382,7 @@ export const g10En: Record<string, LessonEn> = {
       [R`Choose $2$ students out of $30$, with no distinct roles. How many ways are there?`, R`There are $435$ ways.`, R`When order does not count, divide the number of ordered choices by the factorial of the number chosen.`],
       [R`Compute $C_5^2$.`, R`The combination equals $10$.`, R`Each pair is counted twice in the product $5\cdot 4$, so divide by $2$.`],
       [R`Compute $C_6^1$.`, R`The combination equals $6$.`, R`Choosing one object out of six can be done in exactly six ways.`],
+      [R`A group has $6$ boys and $4$ girls. A team of $4$ is chosen with at least one girl. How many ways are there?`, R`There are $195$ ways.`, R`Choosing freely gives $C_{10}^4=210$ ways. Choosing only boys gives $C_6^4=15$, so there are $210-15=195$ ways to include at least one girl.`],
     ],
   },
   "nhi-thuc": {
@@ -387,6 +403,7 @@ export const g10En: Record<string, LessonEn> = {
       [R`Find the coefficient of $x^3$ in $(1+x)^5$.`, R`The coefficient is $10$.`, R`The exponent of the binomial is at most five. The index k is the power of the factor containing x.`],
       [R`Find the coefficient of $x$ in $(1+3x)^4$.`, R`The coefficient is $12$.`, R`Take $k=1$. Multiply $C_4^1$ by the coefficient $3$ of the term $3x$.`],
       [R`How many terms does the expansion of $(1+x)^5$ have?`, R`It has $6$ terms, for $k$ from $0$ to $5$.`, R`The exponent is at most five, so the index $k$ runs from $0$ to $5$ and takes six values.`],
+      [R`Find the coefficient of $x^2$ in the expansion of $(2x-1)^5$.`, R`The coefficient is $-40$.`, R`The term containing $x^2$ has $k=2$: $C_5^2(2x)^2(-1)^3=10\cdot4x^2\cdot(-1)=-40x^2$. The negative sign comes from the odd power of $-1$.`],
     ],
   },
   "sai-so": {
@@ -407,6 +424,7 @@ export const g10En: Record<string, LessonEn> = {
       [R`The approximation $2.4$ of the exact value $2.37$ has what absolute error?`, R`The absolute error is $0.03$.`, R`The absolute error is the absolute value of the difference between the approximation and the exact value.`],
       [R`The exact value is $20$ and the approximation is $19$. What is the absolute error?`, R`The absolute error is $1$.`, R`Inside the absolute value, the order of subtraction does not matter.`],
       [R`The absolute error is $1$ and the exact value is $20$. What is the relative error?`, R`The relative error is $\frac{1}{20}$.`, R`The relative error is the absolute error divided by the absolute value of the exact value.`],
+      [R`A courtyard's length is measured as $12.5$ m with an absolute error of at most $0.05$ m. What is the maximum relative error as a percentage?`, R`The maximum relative error is $0.4\%$.`, R`The relative error is at most $\frac{0.05}{12.5}=0.004$, that is $0.4\%$.`],
     ],
   },
   "trung-vi": {
@@ -427,6 +445,7 @@ export const g10En: Record<string, LessonEn> = {
       [R`What is the mode of $2, 4, 4, 6$?`, R`The mode is $4$, because it appears $2$ times, more than any other value.`, R`The mode is the value with the highest frequency. Counting the occurrences of $4$ gives two.`],
       [R`The sorted data is $1, 2, 3, 4$. What is the median?`, R`The median is $\frac{5}{2}$.`, R`With four values, the two middle ones are the second and the third.`],
       [R`For the data $1, 3, 5, 7, 9, 11$, what is the first quartile?`, R`The first quartile is $3$.`, R`The lower half has the three values $1, 3, 5$. Its middle value is the first quartile.`],
+      [R`A sorted sample is $4;\ 6;\ 7;\ 9;\ 12;\ 15;\ 21;\ 30$. Find the interquartile range $\Delta_Q$.`, R`The interquartile range is $\frac{23}{2}$.`, R`The lower half $4;\ 6;\ 7;\ 9$ has $Q_1=\frac{6+7}{2}=6.5$. The upper half $12;\ 15;\ 21;\ 30$ has $Q_3=\frac{15+21}{2}=18$, so $\Delta_Q=18-6.5=11.5$.`],
     ],
   },
   "phuong-sai": {
@@ -447,6 +466,7 @@ export const g10En: Record<string, LessonEn> = {
       [R`What is the standard deviation of data with variance $\frac{28}{5}$?`, R`The standard deviation is $\sqrt{\frac{28}{5}}$ points.`, R`The variance divides the sum of squared deviations by the count. The standard deviation is its non-negative square root.`],
       [R`What is the variance of $1, 2, 3$?`, R`The variance is $\frac{2}{3}$ points$^2$.`, R`The mean is $2$. Divide the sum of the two non-zero squared deviations by the three values.`],
       [R`What is the range of $4, 7, 10$?`, R`The range is $6$.`, R`It is the difference between the largest and the smallest value in the sample.`],
+      [R`A sample has mean $5$ and the mean of the squares of its values equals $29$. What is the standard deviation of the sample?`, R`The standard deviation is $2$.`, R`The variance equals the mean of the squares minus the square of the mean: $29-5^2=4$. The standard deviation is the square root of $4$, that is $2$.`],
     ],
   },
   "liet-ke": {
@@ -467,6 +487,7 @@ export const g10En: Record<string, LessonEn> = {
       [R`With the four-outcome sample space from the example, what is the probability of exactly one head?`, R`The probability is $\frac{1}{2}$.`, R`The four outcomes are listed and equally likely. Do not multiply the probabilities for each coin.`],
       [R`A bag has $3$ red and $2$ blue marbles, and one is drawn. What is the probability of red?`, R`The probability is $\frac{3}{5}$.`, R`Five equally likely marbles, three favourable. Both numerator and denominator count outcomes.`],
       [R`For a fair die, what is the probability of an even face?`, R`The probability is $\frac{1}{2}$.`, R`Six equally likely faces, three of them even. The even faces are $2, 4, 6$.`],
+      [R`Two different numbers are chosen at random from the set $\{1;\ 2;\ 3;\ 4;\ 5\}$. What is the probability that their sum is even?`, R`The probability is $\frac{2}{5}$.`, R`There are $C_5^2=10$ pairs. The sum is even when both numbers are odd ($C_3^2=3$ pairs) or both are even ($C_2^2=1$ pair), that is $4$ pairs, so the probability is $\frac{4}{10}=\frac25$.`],
     ],
   },
   "bien-co-doi": {
@@ -487,6 +508,7 @@ export const g10En: Record<string, LessonEn> = {
       [R`If $P(A)=\frac{1}{4}$, what is $P(\overline A)$?`, R`The probability of the complement is $\frac{3}{4}$.`, R`The complement's probability is one minus the probability of the given event.`],
       [R`What is the probability of rolling a $6$ on a fair die?`, R`The probability is $\frac{1}{6}$.`, R`Six equally likely faces and exactly one favourable face.`],
       [R`What is the probability of not rolling a $6$?`, R`The probability is $\frac{5}{6}$.`, R`The complement takes the rest of the sample space.`],
+      [R`Two fair dice are rolled. Find the probability that at least one die shows a $6$.`, R`The probability is $\frac{11}{36}$.`, R`The complementary event is that neither die shows $6$, which has $5\cdot5=25$ outcomes out of $36$. So the required probability is $1-\frac{25}{36}=\frac{11}{36}$.`],
     ],
   },
 };
