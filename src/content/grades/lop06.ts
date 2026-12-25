@@ -602,18 +602,7 @@ export const lop06: GradeBook = {
                 "kind": "number",
                 "value": -7
               }
-            },
-              {
-                "prompt": "Nhiệt độ thật là -5 °C, dự báo là -11 °C. Phần dư bằng bao nhiêu độ C?",
-                "answer": "Kết quả là 6 °C.",
-                "checks": [
-                  {
-                    "expr": "-5-(-11)",
-                    "expect": "6"
-                  }
-                ],
-                "why": "Phần dư là giá trị thật trừ dự đoán: -5 trừ -11 bằng 6, nghĩa là dự báo thấp hơn nhiệt độ thật."
-              }
+            }
             ]
         },
         {
@@ -701,18 +690,7 @@ export const lop06: GradeBook = {
                 "kind": "number",
                 "value": -3
               }
-            },
-              {
-                "prompt": "Khung có ba cột, cột trái 1 ô sáng, cột giữa 3 ô sáng, cột phải 2 ô sáng. Đáp ứng của bộ lọc bằng bao nhiêu?",
-                "answer": "Kết quả là 1.",
-                "checks": [
-                  {
-                    "expr": "2-1",
-                    "expect": "1"
-                  }
-                ],
-                "why": "Bộ lọc lấy tổng cột phải trừ tổng cột trái, nên bằng 2 trừ 1 bằng 1. Cột giữa không tham gia."
-              }
+            }
             ]
         }
       ],

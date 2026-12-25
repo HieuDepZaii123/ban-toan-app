@@ -774,18 +774,7 @@ export const lop04: GradeBook = {
                 "kind": "number",
                 "value": 9
               }
-            },
-              {
-                "prompt": "Một nhóm có bốn điểm ở 2, 4, 6, 12. Tâm mới ở số nào?",
-                "answer": "Kết quả là 6.",
-                "checks": [
-                  {
-                    "expr": "(2+4+6+12)/4",
-                    "expect": "6"
-                  }
-                ],
-                "why": "Tâm mới là trung bình cộng: tổng bốn điểm là 24, chia cho 4 điểm được 6."
-              }
+            }
             ]
         },
         {
@@ -873,18 +862,7 @@ export const lop04: GradeBook = {
                 "kind": "number",
                 "value": 10
               }
-            },
-              {
-                "prompt": "Bốn điểm trên trục số có trung bình 5. Thêm điểm 10 vào nhóm. Tâm mới ở số nào?",
-                "answer": "Kết quả là 6.",
-                "checks": [
-                  {
-                    "expr": "(4*5+10)/5",
-                    "expect": "6"
-                  }
-                ],
-                "why": "Tổng cũ là 4 nhân 5 bằng 20. Thêm điểm 10 thì tổng là 30 và có 5 điểm, nên tâm mới là 6."
-              }
+            }
             ]
         }
       ],

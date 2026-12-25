@@ -435,18 +435,7 @@ export const lop05: GradeBook = {
                 "kind": "number",
                 "value": 82
               }
-            },
-              {
-                "prompt": "Trong 80 lần thử, số lần đúng là 68. Tính độ chính xác theo phần trăm.",
-                "answer": "Kết quả là 85 %.",
-                "checks": [
-                  {
-                    "expr": "68/80*100",
-                    "expect": "85"
-                  }
-                ],
-                "why": "Độ chính xác là 68 chia 80 rồi nhân 100, bằng 85 %."
-              }
+            }
             ]
         },
         {
@@ -534,18 +523,7 @@ export const lop05: GradeBook = {
                 "kind": "number",
                 "value": 25
               }
-            },
-              {
-                "prompt": "Máy đoán đúng 42 lần trong 60 lần. Tỉ lệ sai là bao nhiêu phần trăm? Nhập số.",
-                "answer": "Kết quả là 30 %.",
-                "checks": [
-                  {
-                    "expr": "(60-42)/60*100",
-                    "expect": "30"
-                  }
-                ],
-                "why": "Máy sai 60 trừ 42 bằng 18 lần. Lấy 18 chia 60 rồi nhân 100 được 30 %."
-              }
+            }
             ]
         }
       ],
