@@ -68,7 +68,9 @@ Khi có video thật, thay bằng id YouTube đúng 11 ký tự, ví dụ `dQw4w
 
 
 ## Chấm bài làm (`/cham-bai`, `/api/chat?do=check`)
-Chấm bài chạy trong cùng hàm serverless với trợ lý (`api/chat.ts`), vì gói Hobby của Vercel chỉ cho 12 hàm mỗi lần deploy và `api/` đã đủ 12. Đừng thêm tệp mới vào `api/`; test `scripts/check.test.ts` báo lỗi nếu vượt.
+Trợ lý, chấm bài và kiểm chứng hình học dùng chung hàm `api/chat.ts` trên Vercel. Dự án đã dùng đủ 12 hàm của gói Hobby. Kiểm thử `scripts/check.test.ts` sẽ báo lỗi nếu vượt giới hạn.
+
+Xưởng Hình gửi yêu cầu đến `/api/board-lean`. Vercel chuyển nội bộ sang `/api/chat?do=board-lean`. Bộ xử lý Lean kiểm tra nguồn gửi, loại dữ liệu và giới hạn 64 KiB trước khi gọi dịch vụ kiểm chứng. Máy chủ Vercel cần `BOARD_LEAN_URL` và `BOARD_LEAN_TOKEN` để kết nối dịch vụ này. Khi thiếu cấu hình, yêu cầu hợp lệ nhận mã 503. Trên máy phát triển, Vite dùng Lean cục bộ.
 
 Học sinh ghi đề và các bước tự làm, mỗi dòng một bước (tối đa 20). Server gọi model với `CHECK_INSTRUCTIONS` (`server/chat/check.ts`), nhận về JSON `verdict` / `step` / `why` / `hint` / `fix`, và kiểm từng trường trước khi trả. Chấm lỗi không trừ lượt.
 

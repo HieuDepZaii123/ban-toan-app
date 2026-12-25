@@ -1,0 +1,31 @@
+﻿import { fireEvent, screen } from "@testing-library/react";
+import { expect, test } from "vitest";
+import { renderAt } from "../test/render.tsx";
+import { setLang } from "../lib/store.ts";
+import { Prefs } from "./Prefs.tsx";
+import { AreaNav } from "./AreaNav.tsx";
+
+test("settings remember French and Japanese and keep the lesson URL", () => {
+  setLang("vi");
+  const view = <><AreaNav /><Prefs /></>;
+  const click = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
+  const first = renderAt("/?x=1", view);
+  click("Tùy chọn");
+  click("Français");
+  expect(screen.getByRole("link", { name: "Sciences" })).toBeVisible();
+  expect(screen.getByRole("button", { name: "Français", pressed: true })).toBeVisible();
+  first.unmount();
+  renderAt("/?x=1", view);
+  click("Paramètres");
+  click("日本語");
+  expect(screen.getByRole("button", { name: "日本語", pressed: true })).toBeVisible();
+  expect(screen.getByText("雨音")).toBeVisible();
+  expect(screen.getByRole("link", { name: "科学" })).toBeVisible();
+  expect(localStorage.getItem("bt-interface-language")).toBe("ja");
+  click("English");
+  expect(screen.getByText("Rain sound")).toBeVisible();
+  click("Tiếng Việt");
+  expect(screen.getByText("Tiếng mưa")).toBeVisible();
+  expect(location.search).toBe("?x=1");
+  expect(localStorage.getItem("bt-interface-language")).toBeNull();
+});

@@ -1,0 +1,118 @@
+import type { CaseStudy } from "./types.ts";
+
+export const cases = {
+  "luoi-web": {
+    principle: ["Tạo tệp index.html, đặt ngôn ngữ, bộ ký tự UTF-8 và viewport cho điện thoại. Dùng main cho nội dung chính, h1 cho tên trang, danh sách cho các mục cùng loại. Dùng CSS Grid để trình duyệt tự xếp cột theo chiều rộng thật.","Create index.html with language, UTF-8 and a mobile viewport. Use main for the primary content, h1 for the page title and a list for peers. CSS Grid can fit columns to the available content width."],
+    rule: ["Nếu chiều rộng trong là W, mỗi cột cần ít nhất m > 0 và khoảng cách g ≥ 0, k cột cần $km+(k-1)g\\le W$. Khi W ≥ m, số cột tối đa là $\\lfloor(W+g)/(m+g)\\rfloor$. Cho phép một cột co nhỏ khi W < m.","Given inner width W, column minimum m > 0 and gap g ≥ 0, k columns need $km+(k-1)g\\le W$. For W ≥ m, capacity is $\\lfloor(W+g)/(m+g)\\rfloor$. Allow one column to shrink when W < m."],
+    example: ["Với W = 760, m = 240, g = 16 px, 3 cột cần 752 px, 4 cột cần 1008 px. Mở tệp mẫu, đổi chiều rộng cửa sổ rồi kiểm tra ở 320 px và mức phóng to 200%.","For W = 760, m = 240, g = 16 px, 3 columns need 752 px and 4 need 1008 px. Open the example, resize it and check at 320 px and 200% zoom."],
+    trap: ["Lấy bề rộng phần nội dung sau khi trừ lề trong và viền. Với auto-fit, số cột có nội dung còn bị chặn bởi số mục.","Use the content width after padding and borders. With auto-fit, populated columns are also bounded by item count."],
+    practice: {
+      prompt: ["Vùng trong rộng 968 px, mỗi cột tối thiểu 220 px, khe 20 px. Có đủ mục. Tối đa bao nhiêu cột?","The content width is 968 px, the minimum column width 220 px and the gap 20 px. With enough items, how many columns fit?"],
+      unit: ["cột","columns"],
+      value: 4,
+      hint: ["Có ít hơn số cột đúng một khe.","There is one fewer gap than columns."],
+      steps: [["(968 + 20)/(220 + 20) = 988/240, lấy phần nguyên 4.","(968 + 20)/(220 + 20) = 988/240 gives a floor of 4."],["4 cột cần 940 px, 5 cột cần 1180 px nên 4 là tối đa.","4 columns use 940 px. 5 use 1180 px, so 4 is maximal."]],
+    },
+    sources: ["browser","gap"],
+    code: {
+      filename: "luoi-web.html",
+      body: "<!doctype html>\n<html lang=\"vi\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Bảng chỉ số</title>\n<style>\nbody{font:1rem/1.6 system-ui;margin:1rem;color:#113830}\nmain{max-width:760px;margin:auto}\nul{display:grid;gap:16px;list-style:none;padding:0;\n   grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}\nli{background:#e5f2ed;padding:1rem;overflow-wrap:anywhere}\n</style>\n<main><h1>Bảng chỉ số</h1>\n<ul><li>60 đơn</li><li>54 đơn đúng giờ</li><li>90% đúng giờ</li></ul>\n</main></html>\n",
+      expected: "90% đúng giờ",
+    },
+  },
+  "bieu-mau": {
+    principle: ["Nối nhãn với ô nhập bằng for và id, đặt nút tính trong form để dùng được phím Enter. Khi submit, đọc valueAsNumber, kiểm tra miền rồi cập nhật output bằng textContent. Không chèn chuỗi nhập dưới dạng HTML.","Associate labels using for and id and put the button in a form for Enter support. On submit, read valueAsNumber, check the domain and update output via textContent. Avoid interpreting input as HTML."],
+    rule: ["Đếm k đơn đạt trên n đơn. Cần n nguyên dương, k nguyên và $0\\le k\\le n$. Kết quả $100k/n$ là số phần trăm. Kiểm tra số nguyên an toàn của JavaScript trước khi tính và chỉ làm tròn lúc hiển thị.","Count k successes among n orders. Require a positive integer n and integer k with $0\\le k\\le n$. The percentage is $100k/n$. Check JavaScript safe integers before calculating and round only for display."],
+    example: ["Nhập 7 và 8 sẽ thấy 87,5%. Thử 9 và 8 để kiểm tra thông báo lỗi. Thử 0 và 8 để chắc rằng 0 là một kết quả hợp lệ.","Enter 7 and 8 to see 87.5%. Try 9 and 8 to inspect the error message. Try 0 and 8 to verify that zero is a valid result."],
+    trap: ["Một trường trống không phải số 0. Khi gửi dữ liệu lên máy chủ, máy chủ phải kiểm tra lại cùng điều kiện vì kiểm tra trên trang có thể bị bỏ qua.","An empty field differs from zero. When sending data, repeat the checks on the server because browser validation can be bypassed."],
+    practice: {
+      prompt: ["Có 19 đơn đạt trong 25 đơn hợp lệ. Khi người dùng nhấn Enter, trang cần hiển thị bao nhiêu phần trăm?","19 of 25 eligible orders succeeded. What percentage should the page show after Enter?"],
+      unit: ["%","%"],
+      value: 76,
+      hint: ["Kiểm tra miền trước khi chia.","Check the domain before dividing."],
+      steps: [["19 và 25 là số nguyên, 0 ≤ 19 ≤ 25 và 25 > 0.","19 and 25 are integers, 0 ≤ 19 ≤ 25 and 25 > 0."],["19/25 = 0,76, hiển thị 76%.","19/25 = 0.76, displayed as 76%."]],
+    },
+    sources: ["labels","forms","text"],
+    code: {
+      filename: "bieu-mau.html",
+      body: "<!doctype html>\n<html lang=\"vi\"><meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Tỉ lệ đúng giờ</title>\n<style>body{font:1rem/1.6 system-ui}form{display:grid;max-width:24rem;gap:.6rem}\ninput,button{font:inherit;min-width:0;padding:.5rem}</style>\n<main><h1>Tỉ lệ đúng giờ</h1>\n<form>\n<label for=\"ok\">Đúng giờ</label><input id=\"ok\" type=\"number\" min=\"0\" required value=\"7\">\n<label for=\"all\">Tổng đơn</label><input id=\"all\" type=\"number\" min=\"1\" required value=\"8\">\n<button>Tính</button><output aria-live=\"polite\"></output>\n</form></main>\n<script>\ndocument.querySelector(\"form\").onsubmit = event => {\n  event.preventDefault()\n  const k = document.querySelector(\"#ok\").valueAsNumber\n  const n = document.querySelector(\"#all\").valueAsNumber\n  const valid = [k,n].every(Number.isSafeInteger) && n>0 && k>=0 && k<=n\n  document.querySelector(\"output\").textContent = valid\n    ? (k/n*100).toLocaleString(\"vi-VN\") + \"%\"\n    : \"Nhập hai số đếm hợp lệ, số đúng giờ không vượt tổng đơn.\"\n}\n</script></html>\n",
+      expected: "87,5%",
+    },
+  },
+  "phan-trang": {
+    principle: ["Đặt thứ tự ổn định, dùng mã duy nhất để phá hòa, lọc trước khi cắt trang. Người đọc đánh số trang từ 1, mảng JavaScript đánh chỉ số từ 0. Với n mục và kích thước k nguyên dương, số trang là $\\lceil n/k\\rceil$.","Use deterministic ordering with a unique ID to break ties and filter before slicing. Readers count pages from 1 while JavaScript arrays start at 0. With n items and positive integer page size k, page count is $\\lceil n/k\\rceil$."],
+    rule: ["Trang p hợp lệ bắt đầu ở $a=(p-1)k$. Lấy đoạn nửa mở $[a,\\min(a+k,n))$ bằng slice(a, a+k). Biên phải không được lấy nên là đầu trang tiếp theo. Sao chép tối đa k phần tử, tốn O(k) thời gian và bộ nhớ.","Valid page p starts at $a=(p-1)k$. Extract the half-open range $[a,\\min(a+k,n))$ with slice(a, a+k). Its excluded endpoint starts the next page. Copying at most k elements costs O(k) time and space."],
+    example: ["Có 23 dòng, k = 10, trang 3 bắt đầu tại 20, lấy chỉ số 20, 21, 22. Nếu lọc còn 8 dòng, đặt lại trang 1. Khi không có kết quả, báo danh sách trống.","With 23 rows and k = 10, page 3 starts at 20 and takes indices 20, 21, 22. If filtering leaves 8 rows, return to page 1. For no results show an empty state."],
+    trap: ["Khi dữ liệu thay đổi giữa hai lần gọi, vị trí có thể dịch. Với nguồn thay đổi liên tục, cân nhắc ảnh chụp dữ liệu hoặc con trỏ theo khóa có thứ tự.","If data change between calls, offsets can shift. For changing feeds consider a snapshot or an ordered key cursor."],
+    practice: {
+      prompt: ["Sau lọc còn 53 dòng. Mỗi trang 12 dòng. Trang cuối có bao nhiêu dòng?","Filtering leaves 53 rows at 12 per page. How many rows are on the last page?"],
+      unit: ["dòng","rows"],
+      value: 5,
+      hint: ["Tìm số trang đầy trước trang cuối.","Count full pages before the last one."],
+      steps: [["Có 5 trang. Bốn trang đầu chứa 48 dòng.","There are 5 pages, with 48 rows on the first four."],["Trang cuối lấy từ chỉ số 48 đến 52, tức 53 − 48 = 5 dòng.","The last includes indices 48 to 52, giving 53 − 48 = 5 rows."]],
+    },
+    sources: ["slice","browser"],
+    code: {
+      filename: "phan-trang.mjs",
+      body: "function page(rows, p, k) {\n  if (![p,k].every(Number.isSafeInteger) || k < 1 || p < 1)\n    throw new RangeError(\"page\")\n  if (p > Math.ceil(rows.length / k)) return []\n  const start = (p-1)*k\n  return rows.slice(start, start+k)\n}\nconst rows = Array.from({length:23}, (_, i) => i)\nconsole.log(page(rows, 3, 10).join(\" \"))\n",
+      expected: "20 21 22",
+    },
+  },
+  "tai-json": {
+    principle: ["Mô tả hợp đồng dữ liệu trước. Ở đây máy chủ trả một mảng các dòng có hai số nguyên ok và total. Giao diện cần trạng thái đang tải, thành công, không có dữ liệu và lỗi. Mẫu dùng địa chỉ data: tự chứa để chạy ngoại tuyến.","Define the data contract first. Here the server returns an array of rows with integer ok and total. The UI needs loading, success, empty and error states. The example uses a self-contained data URL for offline use."],
+    rule: ["Chờ fetch, kiểm tra response.ok trước khi đọc JSON. Xác minh kiểu và miền mỗi dòng, rồi gộp $100\\sum ok/\\sum total$ nếu mẫu dương. Khi người dùng đổi bộ lọc, hủy yêu cầu cũ hoặc kiểm tra mã lượt trước khi vẽ.","Await fetch and check response.ok before parsing JSON. Validate each row’s type and domain, then pool $100\\sum ok/\\sum total$ for a positive denominator. When filters change, abort the old request or check a request ID before rendering."],
+    example: ["Hai dòng (1, 2) và (8, 8) cho 9 trên 10, tức 90%. Đổi ok dòng đầu thành 3 để thử lỗi dữ liệu. Trong dự án, thay địa chỉ mẫu bằng /api/orders của cùng máy chủ.","Rows (1, 2) and (8, 8) give 9 out of 10 or 90%. Change the first ok to 3 to trigger a data error. In the project, replace the sample URL with /api/orders on the same server."],
+    trap: ["HTTP 404 hoặc 500 không nhất thiết làm fetch ném lỗi. Ngược lại, mã 200 vẫn có thể chứa JSON sai cấu trúc.","An HTTP 404 or 500 does not necessarily reject fetch. Conversely a 200 response can contain malformed data."],
+    practice: {
+      prompt: ["Máy chủ trả hai dòng hợp lệ (3, 5) và (13, 15). Phần trăm gộp hiển thị là bao nhiêu?","The server returns valid rows (3, 5) and (13, 15). What pooled percentage should appear?"],
+      unit: ["%","%"],
+      value: 80,
+      hint: ["Kiểm tra 0 ≤ ok ≤ total cho từng dòng rồi cộng.","Check 0 ≤ ok ≤ total in each row before summing."],
+      steps: [["Tổng đạt 16 và tổng lượt 20.","Totals are 16 successes and 20 attempts."],["16/20 × 100 = 80%.","16/20 × 100 = 80%."]],
+    },
+    sources: ["fetch","status","forms"],
+    code: {
+      filename: "tai-json.mjs",
+      body: "async function pooled(url) {\n  const response = await fetch(url)\n  if (!response.ok) throw new Error(\"HTTP \" + response.status)\n  const rows = await response.json()\n  if (!Array.isArray(rows)) throw new TypeError(\"rows\")\n  let k = 0, n = 0\n  for (const row of rows) {\n    const {ok,total} = row ?? {}\n    if (![ok,total].every(Number.isSafeInteger) || ok<0 || total<ok)\n      throw new TypeError(\"bad row\")\n    k += ok\n    n += total\n    if (!Number.isSafeInteger(n)) throw new RangeError(\"total\")\n  }\n  return n ? (k/n)*100 : null\n}\nconst data = [{ok:1,total:2},{ok:8,total:8}]\nconst url = \"data:application/json,\" + encodeURIComponent(JSON.stringify(data))\ntry {\n  console.log((await pooled(url)) ?? \"No data\")\n} catch (error) {\n  console.error(error.message)\n}\n",
+      expected: "90",
+    },
+  },
+  "api-noi-bo": {
+    principle: ["API là thỏa thuận giữa chương trình gửi yêu cầu và máy chủ. Tạo tệp .mjs, dùng node:http để nhận GET /api/orders và trả JSON. Mẫu chỉ lắng nghe trên máy của bạn, chọn cổng trống, tự gọi thử rồi đóng.","An API is a contract between a client and a server. Create a .mjs file using node:http to accept GET /api/orders and return JSON. This example binds only to your machine, selects a free port, tests itself and closes."],
+    rule: ["Quy ước limit là số dòng tối đa, nguyên từ 1 tới 50, mặc định 10. Với n dòng trả về $\\min(n,limit)$. Trả 400 cho limit sai, 404 cho đường dẫn lạ, 405 kèm Allow cho phương thức không hỗ trợ.","Define limit as an integer from 1 to 50, default 10. With n rows return $\\min(n,limit)$. Use 400 for an invalid limit, 404 for an unknown route and 405 with Allow for unsupported methods."],
+    example: ["Chạy node api-noi-bo.mjs trong thư mục chứa tệp. Với 2 dòng, yêu cầu limit=1 nhận 200 và 1 dòng, limit=0 nhận 400. Kiểm tra cả mã phản hồi và cấu trúc JSON.","Run node api-noi-bo.mjs in its directory. With 2 rows, limit=1 gives 200 and 1 row, limit=0 gives 400. Check both the status and the JSON shape."],
+    trap: ["parseInt có thể chỉ đọc phần đầu của chuỗi 3x. Kiểm tra toàn bộ chuỗi trước khi chuyển kiểu. Dịch vụ minh họa dùng dữ liệu giả và không dành để công khai trực tiếp.","parseInt may consume just the leading part of 3x. Validate the whole string before conversion. This demonstration uses synthetic data and is for local use."],
+    practice: {
+      prompt: ["Trong 5 yêu cầu GET tới đường dẫn đúng với limit lần lượt là 1, 50, 0, 3x và 51, có bao nhiêu yêu cầu nhận 400?","Five GET requests target the correct path with limits 1, 50, 0, 3x and 51. How many receive a 400?"],
+      unit: ["yêu cầu","requests"],
+      value: 3,
+      hint: ["Kiểm tra cả cú pháp và hai cận.","Check syntax and both bounds."],
+      steps: [["1 và 50 hợp lệ. 0 và 51 ngoài khoảng.","1 and 50 pass. 0 and 51 fall outside the interval."],["3x sai cú pháp nên có tổng cộng 3 yêu cầu lỗi.","3x is malformed, giving 3 invalid requests in total."]],
+    },
+    sources: ["http","status","forms"],
+    code: {
+      filename: "api-noi-bo.mjs",
+      body: "import { createServer } from \"node:http\"\nimport { once } from \"node:events\"\n\nconst rows = [{ok:1,total:2},{ok:8,total:8}]\nconst server = createServer((req,res) => {\n  const url = new URL(req.url, \"http://127.0.0.1\")\n  const raw = url.searchParams.get(\"limit\") ?? \"10\"\n  function send(status, body) {\n    res.writeHead(status, {\"Content-Type\":\"application/json\"})\n    res.end(JSON.stringify(body))\n  }\n  if (url.pathname !== \"/api/orders\") return send(404, {error:\"path\"})\n  if (req.method !== \"GET\") {\n    res.setHeader(\"Allow\",\"GET\")\n    return send(405, {error:\"method\"})\n  }\n  if (!/^[1-9][0-9]?$/.test(raw) || Number(raw)>50 ||\n      url.searchParams.getAll(\"limit\").length>1) return send(400, {error:\"limit\"})\n  send(200, rows.slice(0,Number(raw)))\n})\nserver.listen(0, \"127.0.0.1\")\nawait once(server,\"listening\")\ntry {\n  for (const n of [1,0]) {\n    const url = \"http://127.0.0.1:\"+server.address().port+\"/api/orders?limit=\"+n\n    const r = await fetch(url)\n    const result = await r.json()\n    console.log(r.status, r.ok ? result.length : result.error)\n  }\n} finally {\n  server.close()\n}\n",
+      expected: "200 1\n400 limit",
+    },
+  },
+  "kiem-thu-web": {
+    principle: ["Tách hàm tính ra khỏi giao diện để kiểm tra độc lập. Ghi đầu vào, kết quả mong đợi và kết quả thật. Dùng một ví dụ nhỏ gây lỗi, viết kiểm thử thất bại, sửa rồi chạy lại cả nhóm. Giữ ca này để phát hiện lỗi tái xuất hiện.","Extract the calculation from the view. Record input, expected and actual output. Reproduce the failure on a small example, write a failing test, fix the issue and run the suite. Keep the case as a regression test."],
+    rule: ["Với k đơn đạt trên n > 0, kết quả phải thuộc [0, 100]. Nhân cả k và n cùng một số nguyên dương phải giữ nguyên tỉ lệ trong miền số an toàn. Kiểm tra cả 0, toàn bộ, thiếu dữ liệu và đầu vào sai.","For k successes among n > 0, output lies in [0, 100]. Scaling both counts by the same positive integer preserves the ratio within safe numerical bounds. Check zero, full success, missing and invalid inputs."],
+    example: ["Chạy node --test kiem-thu-web.mjs. Trong dự án Git, xem git status --short, git diff rồi git diff --staged để rà cả phần đã đưa vào vùng chờ. Trước phát hành, thử bàn phím, màn hình hẹp, lỗi mạng và phương án quay về bản ổn định.","Run node --test kiem-thu-web.mjs. In a Git project, inspect git status --short, git diff and git diff --staged to include staged edits. Before release test keyboard access, narrow screens, network errors and a return to the last stable version."],
+    trap: ["Số ca đạt không chứng minh chương trình đúng với mọi đầu vào. Đừng làm tròn từng dòng rồi mới gộp. Với tính gần đúng, ghi rõ dung sai.","Passing examples do not prove correctness for every input. Avoid rounding rows before pooling. State a tolerance when comparing approximations."],
+    practice: {
+      prompt: ["Có 4 nhóm đầu vào và 3 kích thước màn hình. Nếu thử mỗi tổ hợp đúng một lần, cần bao nhiêu lượt?","There are 4 input classes and 3 screen widths. How many runs cover every combination exactly once?"],
+      unit: ["lượt","runs"],
+      value: 12,
+      hint: ["Mỗi nhóm cần kiểm ở cả ba chiều rộng.","Each class needs all three widths."],
+      steps: [["Có 3 lượt cho mỗi nhóm trong 4 nhóm.","Each of the 4 classes requires 3 runs."],["Quy tắc nhân cho 4 × 3 = 12 lượt. Các thao tác khác có thể cần ca riêng.","The product rule gives 4 × 3 = 12 runs. Other interactions may need separate cases."]],
+    },
+    sources: ["test","git","browser"],
+    code: {
+      filename: "kiem-thu-web.mjs",
+      body: "import test from \"node:test\"\nimport assert from \"node:assert/strict\"\n\nfunction percent(k,n) {\n  if (![k,n].every(Number.isSafeInteger) || n<=0 || k<0 || k>n)\n    throw new RangeError(\"invalid counts\")\n  return k/n*100\n}\n\ntest(\"bounds\", () => {\n  assert.equal(percent(0,4),0)\n  assert.equal(percent(4,4),100)\n})\ntest(\"scaling\", () => {\n  assert.equal(percent(3,4),percent(30,40))\n})\ntest(\"reject bad inputs\", () => {\n  for (const args of [[0,0],[3,2],[null,2],[1.5,2]])\n    assert.throws(() => percent(...args), RangeError)\n})\n",
+      expected: "3 tests passed",
+    },
+  },
+} satisfies Record<string, CaseStudy>;

@@ -72,8 +72,13 @@ export const linearAlgebraStudies: Study[] = [
     plotY: "sum",
     measure: (params) => {
       const t = num(params, "t");
-      const l1 = 1;
-      const l2 = 3;
+      // Giá trị riêng của [[1, t], [0, 3]]: nghiệm của λ² − (a + d)λ + (ad − bc) = 0, tính từ các phần tử.
+      const [a, b, c, d] = [1, t, 0, 3];
+      const trace = a + d;
+      const det = a * d - b * c;
+      const root = Math.sqrt(trace * trace - 4 * det);
+      const l1 = (trace - root) / 2;
+      const l2 = (trace + root) / 2;
       return { t, l1, l2, sum: l1 + l2 };
     },
     formula: () => 4,

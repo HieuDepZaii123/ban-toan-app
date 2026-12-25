@@ -1,8 +1,10 @@
+﻿import { createReadStream, existsSync, readFileSync } from "node:fs";
 import react from "@vitejs/plugin-react";
 import hosting from "./vercel.json" with { type: "json" };
 import { defineConfig, type Plugin } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 import { payApi } from "./server/pay/vitePlugin.ts";
+import { boardLean } from "./server/boardLean.ts";
 import { optionalAssets } from "./scripts/build/offlineAssets.ts";
 import { vendorData } from "./scripts/vendorData.ts";
 import { offlineShell } from "./scripts/build/offlineShell.ts";
@@ -38,6 +40,23 @@ export default defineConfig({
     ),
   },
   plugins: [
+    {
+      name: "local-tutor-weights",
+      generateBundle() {
+        for (const lang of ["eng","vie"]) this.emitFile({type:"asset",fileName:"bt-ocr/"+lang+".traineddata.gz",source:readFileSync("node_modules/@tesseract.js-data/"+lang+"/4.0.0_best_int/"+lang+".traineddata.gz")});
+      },
+      configureServer(server) {
+        for (const lang of ["eng","vie"]) server.middlewares.use("/bt-ocr/"+lang+".traineddata.gz", (_req,res) => {
+          createReadStream("node_modules/@tesseract.js-data/"+lang+"/4.0.0_best_int/"+lang+".traineddata.gz").on("error",()=>res.destroy()).pipe(res);
+        });
+        const path = new URL("../bt-qwen.gguf", import.meta.url);
+        server.middlewares.use("/bt-local.gguf", (req,res) => {
+          if (!existsSync(path) || req.method !== "GET") { res.writeHead(404).end(); return; }
+          res.setHeader("Content-Type","application/octet-stream");
+          createReadStream(path).on("error", () => res.destroy()).pipe(res);
+        });
+      }
+    },
     vendorData(),
     offlineShell(),
     {
@@ -50,6 +69,7 @@ export default defineConfig({
     seoBase(),
     react(),
     payApi(),
+    boardLean(),
     VitePWA({
       registerType: "autoUpdate",
       injectRegister: null,
@@ -72,7 +92,7 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ["**/*.{js,css,html,svg,png,webmanifest,woff2}"],
-        globIgnores: ["**/404.html", "**/elk-worker.min-*.js"],
+        globIgnores: ["**/404.html", "**/tesseract-core-*.js", "**/elk-worker.min-*.js"],
         // Use the actual dependency graph. A generated name such as es-*.js can be pdf-lib.
         manifestTransforms: [async (entries) => ({
           manifest: entries.filter(({ url }) => !onDemandFiles.has(url)),
@@ -132,3 +152,5 @@ export default defineConfig({
     },
   },
 });
+
+

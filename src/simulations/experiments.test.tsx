@@ -21,6 +21,7 @@ const solutions: Record<SimulationId, Values> = {
   triangle: { angle: 180, position: 15 }, combo: { n: 8, k: 4 }, probability: { sum: 12, condition: 1, rolls: 100 },
   "thong-ke": { tail: 6 }, "linear-algebra": { a: -1, b: 0, c: 0, d: 2 },
   "calculus-advanced": { x: 1, y: -1, a: 2 }, "probability-advanced": { n: 25, percent: 50 },
+  distributions: { dist: 2, repeats: 500 },
 };
 
 test("the catalog links each topic to an existing knowledge section and covers every grade", async () => {

@@ -337,3 +337,4 @@ export function SphereSectionLab() {
     </Stage>
   );
 }
+

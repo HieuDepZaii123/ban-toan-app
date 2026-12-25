@@ -20,6 +20,7 @@ const loaders: Record<string, () => Promise<TopicKnowledge>> = {
   "linear-algebra": () => import("./linear-algebra.ts").then((mod) => mod.linearAlgebraKnowledge),
   "calculus-advanced": () => import("./calculus-advanced.ts").then((mod) => mod.calculusAdvancedKnowledge),
   "probability-advanced": () => import("./probability-advanced.ts").then((mod) => mod.probabilityAdvancedKnowledge),
+  distributions: () => import("./distributions.ts").then((mod) => mod.distributionsKnowledge),
 };
 
 export const KNOWLEDGE_IDS: readonly string[] = Object.keys(loaders);

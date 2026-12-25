@@ -252,6 +252,18 @@ export const cards = [
     "blurb": "Biến ngẫu nhiên, phân phối, kỳ vọng và định lý giới hạn.",
     "blurbEn": "Random variables, distributions, expectation and limit theorems.",
     "questions": 12
+  },
+  {
+    "id": "distributions",
+    "n": "19",
+    "stream": "chance",
+    "grade": "university",
+    "status": "ready",
+    "title": "Phân phối thường gặp",
+    "titleEn": "Common distributions",
+    "blurb": "Mô phỏng nhị thức, Poisson, chuẩn, đều và mũ; đối chiếu kỳ vọng, phương sai với lý thuyết.",
+    "blurbEn": "Simulate binomial, Poisson, normal, uniform and exponential data; compare mean and variance with theory.",
+    "questions": 12
   }
 ] as const satisfies readonly Card[];
 

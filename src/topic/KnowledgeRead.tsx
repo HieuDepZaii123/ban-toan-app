@@ -1,11 +1,15 @@
+import { uiText as t, useInterfaceLanguage } from "../ui/interfaceLanguage.ts";
+import { Everyday } from "../content/i18n/Everyday.tsx";
+import { useReading } from "../content/i18n/useReading.ts";
 import { useEffect, useMemo, useState } from "react";
 import { topicById } from "../content/catalog.ts";
 import { localizeKnowledge } from "../content/i18n/en.ts";
 import { useKnowledgeEn } from "../content/i18n/useEn.ts";
 import { hasKnowledge, loadKnowledge } from "../content/knowledge/index.ts";
+import { KNOWLEDGE_STORIES } from "../content/knowledge/stories.ts";
 import type { KnowKind, TopicKnowledge } from "../content/knowledge/types.ts";
 import { A } from "../lib/route.tsx";
-import { t } from "../lib/text.ts";
+
 import { simulationHref, titleFor, topicSimulations } from "../simulations/catalog.ts";
 import type { CardId } from "../content/cards.ts";
 import { MathText } from "../ui/MathText.tsx";
@@ -31,10 +35,46 @@ const KIND_LABEL_EN: Record<KnowKind, string> = {
   "vi-du": "Example",
 };
 
+/** Thứ tự phụ thuộc kiến thức theo math-foundations.txt mục 15. */
+const KNOWLEDGE_STAGE: Record<string, { stage: number; label: string }> = {
+  quadratic: { stage: 2, label: "Đại số và hàm số" },
+  ineq: { stage: 2, label: "Đại số và hàm số" },
+  exp: { stage: 2, label: "Đại số và hàm số" },
+  sequence: { stage: 2, label: "Đại số và hàm số" },
+  combo: { stage: 2, label: "Đại số và hàm số" },
+  trig: { stage: 3, label: "Hình học / Lượng giác" },
+  vector: { stage: 3, label: "Hình học / Lượng giác" },
+  analytic: { stage: 3, label: "Hình học / Lượng giác" },
+  triangle: { stage: 3, label: "Hình học / Lượng giác" },
+  limit: { stage: 4, label: "Giải tích và đại số tuyến tính" },
+  derivative: { stage: 4, label: "Giải tích và đại số tuyến tính" },
+  survey: { stage: 4, label: "Giải tích và đại số tuyến tính" },
+  integral: { stage: 4, label: "Giải tích và đại số tuyến tính" },
+  "linear-algebra": { stage: 4, label: "Giải tích và đại số tuyến tính" },
+  "calculus-advanced": { stage: 4, label: "Giải tích và đại số tuyến tính" },
+  probability: { stage: 5, label: "Xác suất / Thống kê chuyên sâu" },
+  "thong-ke": { stage: 5, label: "Xác suất / Thống kê chuyên sâu" },
+  distributions: { stage: 5, label: "Xác suất / Thống kê chuyên sâu" },
+  "probability-advanced": { stage: 5, label: "Xác suất / Thống kê chuyên sâu" },
+  linearalgebra: { stage: 4, label: "Giải tích và đại số tuyến tính" },
+  calculusadvanced: { stage: 4, label: "Giải tích và đại số tuyến tính" },
+  probabilityadvanced: { stage: 5, label: "Xác suất / Thống kê chuyên sâu" },
+};
+
+const STAGE_ORDER: { stage: number; label: string }[] = [
+  { stage: 1, label: "Logic và số học" },
+  { stage: 2, label: "Đại số và hàm số" },
+  { stage: 3, label: "Hình học / Lượng giác" },
+  { stage: 4, label: "Giải tích và đại số tuyến tính" },
+  { stage: 5, label: "Xác suất / Thống kê chuyên sâu" },
+];
+
 /** Kiến thức tổng quát và chi tiết của một chuyên đề, đặt giữa bài giảng ngắn và phần Dạng bài. */
 export function KnowledgeRead({ topicId }: { topicId: string }) {
   const lang = useLang();
-  const enDict = useKnowledgeEn(topicId, lang);
+  const ui = useInterfaceLanguage();
+  const reading = useReading(topicId, useKnowledgeEn(topicId, lang));
+  const enDict = reading.dict;
   const [loaded, setLoaded] = useState<{ id: string; data: TopicKnowledge | null } | null>(null);
 
   useEffect(() => {
@@ -56,18 +96,54 @@ export function KnowledgeRead({ topicId }: { topicId: string }) {
   if (!pack) {
     return loaded?.id === topicId
       ? null
-      : <p className="lecture-note">{t(lang, "Đang mở phần kiến thức…", "Opening this knowledge section…")}</p>;
+      : <p className="lecture-note">{t(ui, "Đang mở phần kiến thức…", "Opening this knowledge section…")}</p>;
   }
   if (lang === "en" && !enDict) {
-    return <p className="lecture-note">{t(lang, "Đang mở phần kiến thức…", "Opening this knowledge section…")}</p>;
+    return <p className="lecture-note">{t(ui, "Đang mở phần kiến thức…", "Opening this knowledge section…")}</p>;
   }
   const kindLabel = lang === "en" ? KIND_LABEL_EN : KIND_LABEL;
   const sim = Object.hasOwn(topicSimulations, topicId) ? topicId as CardId : undefined;
 
   return (
     <section className="knowledge" aria-labelledby="knowledge-title">
-      <h2 id="knowledge-title">{t(lang, "Kiến thức tổng quát và chi tiết", "Overview and details")}</h2>
+      <h2 id="knowledge-title">{t(ui, "Kiến thức tổng quát và chi tiết", "Overview and details")}</h2>
+      <Everyday id={topicId} reading={reading} />
+      {KNOWLEDGE_STORIES[topicId] ? (
+        <div className="kn-story">
+          <h3>{t(ui, "Câu chuyện kiến thức", "The story of this topic")}</h3>
+          {KNOWLEDGE_STORIES[topicId][lang].map((paragraph) => (
+            <p key={paragraph}><MathText text={paragraph} /></p>
+          ))}
+        </div>
+      ) : null}
       {lang === "vi" ? <p className="lecture-note"><a href={`/en/t/${topicId}`} lang="en">English edition</a></p> : null}
+      <div className="kn-path">
+        <h3>{t(ui, "Đường dẫn kiến thức", "Knowledge path")}</h3>
+        <p className="lecture-note">{t(ui, "Theo thứ tự phụ thuộc trong math-foundations.txt mục 15.", "Dependency order per math-foundations.txt §15.")}</p>
+        <ol className="kn-stage-list">
+          {STAGE_ORDER.map((stage) => {
+            const at = stage.stage;
+            const current = KNOWLEDGE_STAGE[topicId]?.stage === at;
+            const members = Object.entries(KNOWLEDGE_STAGE)
+              .filter(([, info]) => info.stage === at)
+              .map(([id]) => [id, topicById(id)] as [string, ReturnType<typeof topicById>]);
+            return (
+              <li key={at} className={current ? "kn-stage current" : "kn-stage"}>
+                <span className={`kn-stage-badge ${current ? "is-current" : ""}`}>{at}</span>
+                <b>{stage.label}</b>{current ? ` ${t(ui, "(bạn đang ở đây)", "(you are here)")}` : ""}
+                {members.length > 0 && !current ? (
+                  <span className="kn-stage-topics">
+                    {members.map(([id], i) => {
+                      const topic = topicById(id);
+                      return (i > 0 ? ", " : "") + (topic?.title ?? topic?.titleEn ?? id);
+                    }).join("")}
+                  </span>
+                ) : null}
+              </li>
+            );
+          })}
+        </ol>
+      </div>
       {["combo", "probability", "thong-ke", "probability-advanced"].includes(topicId) && (
         <div className="kn-related">
           <A href="/so-cong-thuc?xstk=1">{t(lang, "Sổ tay Xác suất và thống kê · 70 mục", "Probability and statistics handbook (Vietnamese)")}</A>
@@ -79,12 +155,12 @@ export function KnowledgeRead({ topicId }: { topicId: string }) {
         </div>
       )}
       <div className="kn-general">
-        <p><b>{t(lang, "Là gì.", "What it is.")}</b> <MathText text={pack.tongQuat.la} /></p>
-        <p><b>{t(lang, "Dùng để làm gì.", "What it is for.")}</b> <MathText text={pack.tongQuat.dungDe} /></p>
-        <p><b>{t(lang, "Nối với đâu.", "Where it connects.")}</b> <MathText text={pack.tongQuat.lienHe} /></p>
+        <p><b>{t(ui, "Là gì.", "What it is.")}</b> <MathText text={pack.tongQuat.la} /></p>
+        <p><b>{t(ui, "Dùng để làm gì.", "What it is for.")}</b> <MathText text={pack.tongQuat.dungDe} /></p>
+        <p><b>{t(ui, "Nối với đâu.", "Where it connects.")}</b> <MathText text={pack.tongQuat.lienHe} /></p>
         {pack.canBiet.length > 0 ? (
           <>
-            <p className="lecture-note">{t(lang, "Nên biết trước:", "Prerequisites:")}</p>
+            <p className="lecture-note">{t(ui, "Nên biết trước:", "Prerequisites:")}</p>
             <ul className="kn-list">
               {pack.canBiet.map((line) => <li key={line}><MathText text={line} /></li>)}
             </ul>
@@ -102,7 +178,7 @@ export function KnowledgeRead({ topicId }: { topicId: string }) {
           {section.items.map((item, at) => (
             <div key={`${at}-${item.title ?? item.kind}`} className={`kn-item kn-${item.kind}`}>
               <p>
-                <span className="kn-tag">{kindLabel[item.kind]}</span>
+                <span className="kn-tag">{t(ui, KIND_LABEL[item.kind], kindLabel[item.kind])}</span>
                 {item.title ? <b> <MathText text={item.title} />.</b> : null}{" "}
                 <MathText text={item.text} />
               </p>
@@ -111,14 +187,14 @@ export function KnowledgeRead({ topicId }: { topicId: string }) {
         </details>
       ))}
       <div className="kn-recap">
-        <h3>{t(lang, "Cần nhớ", "Remember")}</h3>
+        <h3>{t(ui, "Cần nhớ", "Remember")}</h3>
         <ol className="kn-list">
           {pack.canNho.map((line) => <li key={line}><MathText text={line} /></li>)}
         </ol>
       </div>
       {pack.lienQuan.length > 0 ? (
         <div className="kn-related">
-          <h3>{t(lang, "Chuyên đề liên quan", "Related topics")}</h3>
+          <h3>{t(ui, "Chuyên đề liên quan", "Related topics")}</h3>
           <ul className="kn-list">
             {pack.lienQuan.map((item) => {
               const related = topicById(item.id);
