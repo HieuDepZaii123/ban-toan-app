@@ -142,6 +142,22 @@
       "destination": "/index.html"
     },
     {
+      "source": "/tu-duy",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/kien-thuc/:grade/tu-duy",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/en/tu-duy",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/en/kien-thuc/:grade/tu-duy",
+      "destination": "/index.html"
+    },
+    {
       "source": "/luyen",
       "destination": "/index.html"
     },

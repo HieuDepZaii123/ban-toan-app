@@ -104,6 +104,7 @@ const labels: Record<string, [string, string]> = {
   "Rain sound": ["Bruit de pluie", "雨音"], "Rain volume": ["Volume de la pluie", "雨音の音量"],
   Language: ["Langue", "言語"], Close: ["Fermer", "閉じる"], "Close menu": ["Fermer le menu", "メニューを閉じる"],
   "Study music": ["Musique pour étudier", "勉強用BGM"], Sections: ["Rubriques", "カテゴリー"],
+  "Main sections": ["Rubriques principales", "メインメニュー"],
   Learn: ["Apprendre", "学習"], Practice: ["Exercices", "演習"], Tools: ["Outils", "ツール"],
   Today: ["Aujourd’hui", "今日"], Explore: ["Explorer", "探究"], Classroom: ["Classe", "クラス"],
   Premium: ["Premium", "プレミアム"], More: ["Plus", "その他"], Topics: ["Thèmes", "単元"],

@@ -1,5 +1,6 @@
 import { Component, lazy, Suspense, useEffect, type ReactNode } from "react";
 import { ChatEntry } from "./chat/ChatEntry.tsx";
+import { StudyClock } from "./ui/StudyClock.tsx";
 import { HomeDesk } from "./home/HomeDesk.tsx";
 import { canReloadPage, clearChunkRetryOnNavigation, isChunkError, shouldRetryChunk } from "./lib/chunkReload.ts";
 import { captureReferral } from "./lib/referral.ts";
@@ -21,6 +22,7 @@ const TopicDesk = lazy(() => import("./topic/TopicDesk.tsx").then((mod) => ({ de
 const Upgrade = lazy(() => import("./premium/Upgrade.tsx").then((mod) => ({ default: mod.Upgrade })));
 const ExamPage = lazy(() => import("./pages/ExamPage.tsx").then((mod) => ({ default: mod.ExamPage })));
 const LabsHub = lazy(() => import("./pages/LabsHub.tsx").then((mod) => ({ default: mod.LabsHub })));
+const ThinkHub = lazy(() => import("./pages/ThinkHub.tsx").then((mod) => ({ default: mod.ThinkHub })));
 const ReviewPage = lazy(() => import("./pages/ReviewPage.tsx").then((mod) => ({ default: mod.ReviewPage })));
 const StudyPackPage = lazy(() => import("./pages/StudyPackPage.tsx").then((mod) => ({ default: mod.StudyPackPage })));
 const PolicyPage = lazy(() => import("./pages/PolicyPage.tsx").then((mod) => ({ default: mod.PolicyPage })));
@@ -60,6 +62,7 @@ export default function App() {
       <Guarded />
       <StudyPlayer />
       <ChatEntry />
+      <StudyClock />
       <RightMenu />
     </RouteProvider>
   );
@@ -125,6 +128,7 @@ function Shell() {
   if (route === "/so-cong-thuc") return <FormulaPage />;
   if (route === "/phan-tich-dinh-luong") return <QuantPage />;
   if (route === "/thi-nghiem") return <LabsHub />;
+  if (route === "/tu-duy") return <ThinkHub />;
   if (route === "/danh-gia") return <AssessPage />;
   if (route === "/xuong-hinh") return <WorkshopPage />;
   if (route === "/luyen") return <DrillPage />;

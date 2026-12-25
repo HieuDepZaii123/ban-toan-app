@@ -1,3 +1,4 @@
+import { AdvancedCalc } from "./AdvancedCalc.tsx";
 import { CalculatorGuide } from "../calc/CalculatorGuide.tsx";
 import { slots, registerKey, readRegisters, type Slot } from "../calc/memory.ts";
 import { BASES, BASE_INPUT_LIMIT, convertBase } from "../calc/base.ts";
@@ -81,6 +82,7 @@ function explain(code: CalcCode, lang: Lang): string {
 }
 
 export function CalcPage() {
+  const [advanced, setAdvanced] = useState(false);
   const lang = useLang();
   const field = useRef<HTMLInputElement>(null);
   const [group, setGroup] = useState(0);
@@ -199,6 +201,12 @@ export function CalcPage() {
         "Choose a keypad for angles, counting or statistics. Use Ans to continue.",
       )}
     >
+      <div className="read-switch">
+        <button type="button" aria-pressed={!advanced} onClick={() => setAdvanced(false)}>{t(lang, "Máy tính và đồ thị", "Calculator and graphs")}</button>
+        <button type="button" aria-pressed={advanced} onClick={() => setAdvanced(true)}>{t(lang, "Phương trình, thống kê và giải tích", "Equations, statistics and calculus")}</button>
+      </div>
+      {advanced && <AdvancedCalc />}
+      <div hidden={advanced}>
       <CalculatorGuide lang={lang} mode={mode} load={value => {
         setExpr(value);
         field.current?.focus();
@@ -294,6 +302,7 @@ export function CalcPage() {
       </section>
       <BaseConverter lang={lang} />
       <FunctionPlotter mode={mode} registers={registers} slot={slot} save={save} />
+      </div>
     </PageFrame>
   );
 }
