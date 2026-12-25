@@ -14,7 +14,7 @@ type NavPage = {
 };
 
 type NavGroup = {
-  id: "learn" | "practice" | "tools" | "premium" | "more";
+  id: "today" | "learn" | "practice" | "explore" | "classroom" | "premium" | "more";
   label: string;
   en: string;
   /** Nhóm có tab trên thanh đầu trang; nhóm "Khác" chỉ nằm trong Mục lục. */
@@ -22,7 +22,23 @@ type NavGroup = {
   pages: NavPage[];
 };
 
+/**
+ * Sáu khu trên thanh đầu trang. Hôm nay là vòng học hằng ngày; Khám phá đào sâu và chứng minh;
+ * Lớp học dành cho giáo viên và phụ huynh. Mọi trang cũ vẫn còn, chỉ được xếp lại.
+ */
 export const NAV_GROUPS: NavGroup[] = [
+  {
+    id: "today",
+    label: "Hôm nay",
+    en: "Today",
+    top: true,
+    pages: [
+      { href: "/hom-nay", id: "today", label: "Hôm nay", en: "Today" },
+      { href: "/so-loi", id: "miss", label: "Sổ lỗi", en: "Miss book" },
+      { href: "/on-loi-sai", id: "review", label: "Ôn lỗi sai", en: "Mistake review" },
+      { href: "/danh-gia", id: "assess", label: "Đánh giá", en: "Assess" },
+    ],
+  },
   {
     id: "learn",
     label: "Học",
@@ -31,17 +47,14 @@ export const NAV_GROUPS: NavGroup[] = [
     pages: [
       { href: "/", id: "home", label: "Chuyên đề", en: "Topics", also: ["/t/"] },
       { href: "/kien-thuc", id: "grades", label: "Lớp 1–12", en: "Grades 1–12", nested: true },
-      { href: "/dai-hoc", id: "university", label: "Đại học", en: "University" },
       { href: "/so-cong-thuc", id: "formula", label: "Công thức", en: "Formulas" },
       { href: "/phuong-phap", id: "methods", label: "Phương pháp giải", en: "Methods", nested: true },
       { href: "/tai-lieu", id: "packs", label: "Tài liệu ôn tập", en: "Study notes", nested: true },
-      { href: "/khoa-hoc", id: "science", label: "Khoa học", en: "Science", nested: true },
-      { href: "/nghien-cuu", id: "research", label: "Nghiên cứu", en: "Research" },
     ],
   },
   {
     id: "practice",
-    label: "Luyện tập",
+    label: "Luyện và thi",
     en: "Practice",
     top: true,
     pages: [
@@ -49,21 +62,30 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: "/luyen-lop", id: "lop", label: "Lớp 1–9", en: "Grades 1–9", nested: true },
       { href: "/luyen-thpt", id: "thpt", label: "THPT 10–12", en: "Grades 10–12" },
       { href: "/thi-thu", id: "exam2025", label: "Thi thử 2025", en: "2025 mock exam" },
-      { href: "/on-loi-sai", id: "review", label: "Ôn lỗi sai", en: "Mistake review" },
       { href: "/cham-bai", id: "check", label: "Chấm bài", en: "Mark my working" },
-      { href: "/so-loi", id: "miss", label: "Sổ lỗi", en: "Miss book" },
-      { href: "/danh-gia", id: "assess", label: "Đánh giá", en: "Assess" },
     ],
   },
   {
-    id: "tools",
-    label: "Công cụ",
-    en: "Tools",
+    id: "explore",
+    label: "Khám phá",
+    en: "Explore",
+    top: true,
+    pages: [
+      { href: "/xuong-hinh", id: "workshop", label: "Xưởng hình", en: "Workshop" },
+      { href: "/khoa-hoc", id: "science", label: "Khoa học", en: "Science", nested: true },
+      { href: "/nghien-cuu", id: "research", label: "Nghiên cứu", en: "Research" },
+      { href: "/dai-hoc", id: "university", label: "Đại học", en: "University" },
+      { href: "/may-tinh", id: "calc", label: "Máy tính", en: "Calculator" },
+    ],
+  },
+  {
+    id: "classroom",
+    label: "Lớp học",
+    en: "Classroom",
     top: true,
     pages: [
       { href: "/soan-tai-lieu", id: "soan", label: "Soạn tài liệu", en: "Documents" },
-      { href: "/xuong-hinh", id: "workshop", label: "Xưởng hình", en: "Workshop" },
-      { href: "/may-tinh", id: "calc", label: "Máy tính", en: "Calculator" },
+      { href: "/phu-huynh", id: "parent", label: "Phụ huynh", en: "Parents", also: ["/bao-cao"] },
     ],
   },
   {
@@ -83,7 +105,6 @@ export const NAV_GROUPS: NavGroup[] = [
     pages: [
       { href: "/gioi-thieu", id: "about", label: "Giới thiệu", en: "About" },
       { href: "/gioi-thieu-ban-be", id: "refer", label: "Giới thiệu bạn bè", en: "Refer a friend" },
-      { href: "/phu-huynh", id: "parent", label: "Phụ huynh", en: "Parents", also: ["/bao-cao"] },
       { href: "/chinh-sach", id: "policy", label: "Chính sách", en: "Policy" },
     ],
   },

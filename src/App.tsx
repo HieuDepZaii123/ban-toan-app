@@ -43,6 +43,7 @@ const ParentPage = lazy(() => import("./pages/ParentPage.tsx").then((mod) => ({ 
 const ReportPage = lazy(() => import("./pages/ReportPage.tsx").then((mod) => ({ default: mod.ReportPage })));
 const GradePracticePage = lazy(() => import("./pages/GradePracticePage.tsx").then((mod) => ({ default: mod.GradePracticePage })));
 const CalcPage = lazy(() => import("./pages/CalcPage.tsx").then((mod) => ({ default: mod.CalcPage })));
+const TodayPage = lazy(() => import("./pages/TodayPage.tsx").then((mod) => ({ default: mod.TodayPage })));
 const ProgressReportPage = lazy(() => import("./pages/ProgressReportPage.tsx").then((mod) => ({ default: mod.ProgressReportPage })));
 
 export default function App() {
@@ -106,6 +107,7 @@ function Shell() {
   useEffect(clearChunkRetryOnNavigation, [path]);
   const route = routePath(path);
   if (route.startsWith("/t/")) return <TopicDesk id={topicId(route)} />;
+  if (route === "/hom-nay") return <TodayPage />;
   if (route === "/nang-cap") return <Upgrade />;
   if (route === "/chinh-sach") return <PolicyPage />;
   if (route === "/thi-thu") return <ExamPage />;

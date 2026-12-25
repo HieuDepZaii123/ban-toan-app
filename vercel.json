@@ -116,6 +116,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/hom-nay",
+      "destination": "/index.html"
+    },
+    {
       "source": "/gioi-thieu",
       "destination": "/gioi-thieu/index.html"
     },

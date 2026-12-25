@@ -11,6 +11,7 @@ import { BARE, MARK } from "./testkit.ts";
 
 const ROUTES = new Set([
   "/",
+  "/hom-nay",
   "/kien-thuc",
   "/dai-hoc",
   "/soan-tai-lieu",
