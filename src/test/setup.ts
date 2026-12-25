@@ -1,6 +1,7 @@
 import "@testing-library/jest-dom/vitest";
 import { cleanup } from "@testing-library/react";
 import { afterEach } from "vitest";
+import { resetDisplayPrefsForTests } from "../lib/displayPrefs.ts";
 import { resetStore } from "../lib/store.ts";
 
 // jsdom has no layout, so scrolling is a no-op here; the app calls it after sending and navigating.
@@ -12,5 +13,6 @@ afterEach(() => {
   localStorage.clear();
   sessionStorage.clear();
   resetStore();
+  resetDisplayPrefsForTests();
   window.history.replaceState(null, "", "/");
 });

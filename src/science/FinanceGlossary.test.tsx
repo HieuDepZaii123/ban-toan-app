@@ -45,9 +45,10 @@ test.each([["ROE", "15%"], ["thanh toan nhanh", "0,75"], ["EV/EBITDA", "8 lần"
   setLang("vi");
   render(<ScienceStudy id="dinh-gia" />);
   fireEvent.click(screen.getByText("Tra cứu thuật ngữ tài chính"));
-  fireEvent.change(screen.getByRole("searchbox"), {target: {value: query}});
+  const input = screen.getByRole("searchbox");
+  fireEvent.change(input, {target: {value: query}});
   expect(screen.getByText("1 thuật ngữ")).toBeVisible();
-  expect(screen.getByRole("definition")).toHaveTextContent(example);
+  expect(within(input.closest("details")!).getByRole("definition")).toHaveTextContent(example);
 });
 
 test.each(["vi", "en"] as const)("compare bond yields and project returns (%s)", lang => {
@@ -64,7 +65,7 @@ test.each(["vi", "en"] as const)("compare bond yields and project returns (%s)",
     ["chi phi co hoi", "60"],
   ]) {
     fireEvent.change(input, {target: {value}});
-    expect(screen.getByRole("definition")).toHaveTextContent(result!);
+    expect(within(input.closest("details")!).getByRole("definition")).toHaveTextContent(result!);
   }
 });
 
@@ -81,7 +82,7 @@ test.each(["vi", "en"] as const)("portfolio and valuation examples (%s)", lang =
     ["DDM", lang === "vi" ? "25.000 đồng" : "25,000 VND"],
   ] as const) {
     fireEvent.change(input, {target: {value}});
-    expect(screen.getByRole("definition")).toHaveTextContent(expected);
+    expect(within(input.closest("details")!).getByRole("definition")).toHaveTextContent(expected);
   }
 });
 

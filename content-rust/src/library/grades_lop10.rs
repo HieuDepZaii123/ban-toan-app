@@ -503,7 +503,7 @@ pub(super) static LOP10: Node = Object(&[
                             ("steps", List(&[
                                 Object(&[
                                     ("claim", Text("Định lí sin cho $\\frac{6}{\\sin 30^\\circ}=2R$.")),
-                                    ("why", Text("Cạnh và góc đối diện lập thành một tỉ số bằng đường kính đường tròn ngoại tiếp.")),
+                                    ("why", Text("Trong một tam giác, độ dài một cạnh chia cho sin của góc đối diện bằng đường kính đường tròn ngoại tiếp.")),
                                 ]),
                                 Object(&[
                                     ("claim", Text("Vì $\\sin 30^\\circ=\\frac{1}{2}$, ta có $2R=12$.")),
@@ -1301,7 +1301,7 @@ pub(super) static LOP10: Node = Object(&[
                             ("prompt", Text("Số đúng $20$, số gần đúng $19$. Sai số tuyệt đối bằng bao nhiêu?")),
                             ("answer", Text("Sai số tuyệt đối bằng $1$.")),
                             ("checks", List(&[Object(&[("expr", Text("Abs(19-20)")), ("expect", Text("1"))])])),
-                            ("why", Text("Trị tuyệt đối của hiệu không phụ thuộc thứ tự trừ khi đã đặt trong dấu trị tuyệt đối.")),
+                            ("why", Text("Đổi chỗ hai số trong phép trừ không làm thay đổi giá trị tuyệt đối của hiệu.")),
                         ]),
                         Object(&[
                             ("prompt", Text("Sai số tuyệt đối bằng $1$ và số đúng bằng $20$. Sai số tương đối bằng bao nhiêu?")),

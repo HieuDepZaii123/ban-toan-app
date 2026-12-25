@@ -1,3 +1,4 @@
+import "./appLayout.css";
 import type { ReactNode } from "react";
 import { A } from "../lib/route.tsx";
 import { AreaNav } from "./AreaNav.tsx";

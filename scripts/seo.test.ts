@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { Resvg } from "@resvg/resvg-js";
 import { JSDOM } from "jsdom";
+import { courses } from "../src/content/university/courses.ts";
+import { grade3Bookmarks } from "../src/content/grades/lessons.ts";
 import { sciences } from "../src/science/catalog.ts";
 import { renderSeoHead, resolveSeoSiteUrl } from "./seo-meta.ts";
 
@@ -49,6 +51,25 @@ assert.ok(locations.every((url) => new URL(url).origin === site.origin));
 const indexed = new Set(locations);
 assert.equal(indexed.size, locations.length, "Duplicate sitemap URLs");
 
+// Both language URLs must work without first navigating through the app.
+for (const lang of ["en", "vi"]) {
+  const path = (lang === "en" ? "/en" : "") + "/phan-tich-dinh-luong";
+  assert.ok(indexed.has(new URL(path, site).href), path);
+  const page = doc(path.slice(1) + "/index.html");
+  assert.equal(page.documentElement.lang, lang, path);
+  assert.ok(page.querySelector('#root') && page.querySelector('script[type="module"][src]'), path);
+  assert.equal(page.querySelector("h1")?.textContent, lang === "en" ? "Quantitative analysis" : "Phân tích định lượng");
+}
+
+for (const prefix of ["kien-thuc/3", "en/kien-thuc/3"]) {
+  for (const [legacy, current] of grade3Bookmarks) {
+    const canonical = new URL(prefix + "/" + current, site).href;
+    assert.equal(doc(prefix + "/" + legacy + "/index.html").querySelector('link[rel="canonical"]')?.getAttribute("href"), canonical);
+    assert.ok(indexed.has(canonical));
+    assert.ok(!indexed.has(new URL(prefix + "/" + legacy, site).href));
+  }
+}
+
 // A missing escape in TeX can leave "5" visible while the percent sign is commented out.
 const zTest = doc("en/kien-thuc/12/z-test/index.html");
 const levels = [...zTest.querySelectorAll("math")].filter(el => el.querySelector("annotation")?.textContent?.includes("5\\%"));
@@ -83,6 +104,22 @@ for (const lang of ["vi", "en"]) {
     }
   }
 }
+// A refreshed course URL must still load React, including in the English edition.
+for (const lang of ["vi", "en"]) {
+  const prefix = lang === "en" ? "/en/dai-hoc" : "/dai-hoc";
+  const directory = doc(prefix.slice(1) + "/index.html");
+  assert.ok(directory.querySelector('#root') && directory.querySelector('script[type="module"][src]'), prefix);
+  for (const course of courses.filter((item) => item.ready)) {
+    const path = prefix + "/" + course.id;
+    assert.ok(indexed.has(new URL(path, site).href), path);
+    assert.ok(directory.querySelector(`a[href="${path}"]`), path);
+    const page = doc(path.slice(1) + "/index.html");
+    assert.equal(page.documentElement.lang, lang, path);
+    assert.ok(page.querySelector('#root') && page.querySelector('script[type="module"][src]'), path);
+    assert.equal(page.querySelector("h1")?.textContent, lang === "en" ? course.titleEn : course.title);
+  }
+}
+
 for (const href of locations) {
   const path = new URL(href).pathname;
   const page = doc(path === "/" ? "index.html" : path.replace(/^\//, "").replace(/\/$/, "") + "/index.html");

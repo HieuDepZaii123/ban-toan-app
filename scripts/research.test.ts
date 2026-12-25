@@ -7,6 +7,7 @@ import { geomPartial, medianOf } from "../src/lib/math.ts";
 import { studyBriefs } from "../src/research/briefs.ts";
 import { allStudies } from "../src/research/index.ts";
 import { lessonBounds } from "../src/research/bounds.ts";
+import { STUDY_ROWS } from "../src/research/done.ts";
 import { BARE, MARK, mathProblems } from "./testkit.ts";
 
 const fails: string[] = [];
@@ -15,8 +16,8 @@ function assert(cond: boolean, message: string): void {
   if (!cond) fails.push(message);
 }
 
-assert(allStudies.length === 36, `expected 36 investigations, found ${allStudies.length}`);
-assert(studyBriefs.length === 36, "the notebook lists 36 investigations");
+assert(allStudies.length === cards.length * 2, `expected two investigations per topic, found ${allStudies.length}`);
+assert(studyBriefs.length === allStudies.length, "the notebook lists every investigation");
 
 for (const card of cards) {
   const found = allStudies.filter((study) => study.topic === card.id);
@@ -32,21 +33,44 @@ for (const study of allStudies) {
   assert(study.guesses.length === 3, `${study.id} needs three hypotheses`);
   assert(study.guesses.some((guess) => guess.id === study.answerId), `${study.id} answer is not one of the hypotheses`);
   assert(new Set(study.guesses.map((guess) => guess.id)).size === 3, `${study.id} hypothesis ids repeat`);
-  assert(study.samples.length >= 5, `${study.id} needs at least 5 sample points`);
+  assert(study.samples.length >= STUDY_ROWS, `${study.id} needs at least ${STUDY_ROWS} sample points`);
   if (study.controls) {
     const range = lessonBounds[study.topic]?.range;
     for (const key of study.controls) {
       const bounds = range?.[key];
       assert(bounds !== undefined, `${study.id} control ${key} has no range in lessonBounds`);
       if (!bounds) continue;
+      if (!bounds.every(Number.isFinite) || bounds[2] <= 0 || bounds[0] >= bounds[1]) {
+        fails.push(`${study.id} invalid slider bounds for ${key}`);
+        continue;
+      }
+      assert(study.measure({}) === null, `${study.id} should reject a missing control`);
+      for (const value of [NaN, Infinity, -Infinity]) {
+        assert(study.measure({ ...study.preset, [key]: value }) === null, `${study.id} accepted ${key}=${value}`);
+      }
       // Mỗi điểm mẫu phải kéo tới được bằng thanh trượt, và thanh trượt cho ít nhất STUDY_ROWS giá trị khác nhau.
-      for (const sample of study.samples) {
+      for (const sample of [study.preset, ...study.samples]) {
         const value = sample[key];
-        if (typeof value !== "number") continue;
+        if (typeof value !== "number") {
+          fails.push(`${study.id} sample missing ${key}`);
+          continue;
+        }
         const steps = (value - bounds[0]) / bounds[2];
         assert(value >= bounds[0] - 1e-9 && value <= bounds[1] + 1e-9 && Math.abs(steps - Math.round(steps)) < 1e-6, `${study.id} sample ${key}=${value} is off the slider`);
       }
-      assert((bounds[1] - bounds[0]) / bounds[2] + 1 >= 5, `${study.id} control ${key} has too few positions`);
+      const count = Math.round((bounds[1] - bounds[0]) / bounds[2]) + 1;
+      const positions = new Set<number>();
+      for (let i = 0; i < count; i++) {
+        const value = Number((bounds[0] + i * bounds[2]).toFixed(6));
+        const row = study.measure({ ...study.preset, [key]: value });
+        const x = row?.[study.plotX];
+        const y = row?.[study.plotY];
+        if (x !== undefined && y !== undefined) {
+          positions.add(x);
+          assert(Math.abs(y - study.formula(x, study.preset)) <= study.tol, `${study.id} incorrect at ${key}=${value}`);
+        } else fails.push(`${study.id} cannot record ${key}=${value}`);
+      }
+      assert(positions.size >= STUDY_ROWS, `${study.id} control ${key} has too few usable positions`);
     }
   }
   assert(study.columns.some((column) => column.key === study.plotX), `${study.id} plot x is not a column`);
@@ -94,16 +118,34 @@ for (const study of allStudies) {
 }
 
 const geometric = allStudies.find((study) => study.id === "ca-r-geom")!;
-for (const r of [-0.9, 0.9]) {
+for (const r of [-0.9, 0.9, -0.999999, 0.999999, 1 - Number.EPSILON, -1 + Number.EPSILON]) {
   const row = geometric.measure({ r });
-  assert(row !== null && Math.abs(row.sum! - 1 / (1 - r)) < 1e-6, "geometric sum at slider endpoint");
+  assert(row !== null && Math.abs(row.sum! * (1 - r) - 1) < 1e-12, `incorrect series limit at r=${r}`);
 }
-for (const r of [-1, 1]) assert(geometric.measure({ r }) === null, "geometric sum requires |r| < 1");
-const bernoulli = allStudies.find((study) => study.id === "pa-r-bernoulli")!;
-for (const p of [-0.1, 1.1]) assert(bernoulli.measure({ p }) === null, "invalid Bernoulli probability");
-for (const [id, key] of [["thong-ke-r-shift", "k"], ["thong-ke-r-scale", "s"]] as const) {
-  assert(allStudies.find((study) => study.id === id)?.controls?.includes(key) === true, `${id} needs slider ${key}`);
+for (const r of [-1.05, -1, 1, 1.05]) {
+  assert(geometric.measure({ r }) === null, "geometric sum requires |r| < 1");
+  assert(!Number.isFinite(geometric.formula(r, {})), "do not plot divergent sums in the chart margin");
 }
+for (const study of allStudies.filter(({ id }) => id.startsWith("pa-r-"))) {
+  for (const p of [-0.1, 1.1]) {
+    assert(study.measure({ p }) === null, `${study.id} accepted p=${p}`);
+    assert(!Number.isFinite(study.formula(p, {})), `${study.id} plotted p=${p}`);
+  }
+}
+const success = allStudies.find(({ id }) => id === "pa-r-at-least-one")!;
+assert(Math.abs(success.formula(1e-30, {}) / 1e-30 - 3) < 1e-12, "retain precision for rare events");
+const eigen = allStudies.find(({ id }) => id === "la-r-eigen")!;
+for (const t of [-3, 0, 3]) {
+  const row = eigen.measure({ t });
+  assert(row?.l1 === 1 && row.l2 === 3 && row.sum === 4, `triangular eigenvalues at t=${t}`);
+}
+const shift = allStudies.find(({ id }) => id === "thong-ke-r-shift")!;
+const scale = allStudies.find(({ id }) => id === "thong-ke-r-scale")!;
+assert(shift.controls?.includes("k") === true && scale.controls?.includes("s") === true, "both statistics studies need sliders");
+assert(shift.measure({ k: -5 })?.variance === 2, "translation must preserve population variance");
+const reflected = scale.measure({ s: -2 });
+assert(reflected?.mean === -6 && reflected.variance === 8 && reflected.sd === Math.sqrt(8), "negative scale reflects the mean but preserves a positive spread");
+assert(scale.measure({ s: 0 })?.sd === 0, "zero scale collapses all five points");
 
 const cone = allStudies.find((study) => study.id === "shp-r-cone");
 if (cone) {
