@@ -360,4 +360,88 @@ export const chapterProjects: Record<string, { vi: string; en: string }> = {
     vi: "Biết ít nhất một viên ra 6 thì xác suất cả hai ra 6 là bao nhiêu? Với hai xúc xắc cân đối độc lập, lọc 36 cặp rồi so với điều kiện viên đầu ra 6.",
     en: "Given at least one six, how likely are two sixes? Filter the 36 pairs of two independent fair dice and compare with knowing the first die shows six.",
   },
+  "12/ung-dung-dh": {
+    vi: "Hàng rào 60 m nên rào khu đất theo hình nào? Dựa vào tường, khảo sát diện tích x(60 − 2x) rồi đổi thành rào đủ bốn cạnh và so hai kết quả.",
+    en: "How should 60 m of fence enclose a plot? Against a wall, optimise x(60 − 2x), then fence all four sides and compare the two results.",
+  },
+  "12/do-thi-ham": {
+    vi: "Chỉ nhìn đồ thị có đoán được dấu các hệ số? Vẽ y = ax³ + bx² + cx + d với bốn bộ hệ số, ghi giao điểm với trục tung, chiều hai đầu và vị trí cực trị.",
+    en: "Can a graph alone reveal the signs of the coefficients? Plot y = ax³ + bx² + cx + d for four sets, noting the y-intercept, end behaviour and turning points.",
+  },
+  "12/tuong-giao-12": {
+    vi: "Đường thẳng y = m cắt y = x³ − 3x mấy lần khi m thay đổi? Trượt m từ −3 tới 3 theo bước 0,5, đếm giao điểm và đánh dấu hai mức tiếp xúc.",
+    en: "How many times does y = m meet y = x³ − 3x as m changes? Slide m from −3 to 3 in steps of 0.5, count the crossings and mark the two tangent levels.",
+  },
+  "12/vecto-kg-12": {
+    vi: "Ba lực vuông góc cho hợp lực lớn bao nhiêu? Dựng hình hộp từ ba lực 3 N, 4 N, 12 N, đo đường chéo bằng tích vô hướng rồi đổi một lực thành chếch 60°.",
+    en: "How large is the resultant of three perpendicular forces? Build a box from 3 N, 4 N and 12 N, measure its diagonal with dot products, then tilt one force by 60°.",
+  },
+  "12/vecto-ung-dung-12": {
+    vi: "Đặt hệ trục vào hình có làm bài dễ hơn? Với lập phương cạnh 1, tính góc giữa hai đường chéo mặt bằng cách vẽ hình rồi bằng tọa độ, so số bước của hai cách.",
+    en: "Does a coordinate system make a solid easier? In a unit cube find the angle between two face diagonals by sketching and by coordinates, then compare the steps.",
+  },
+  "12/ky-thuat-tp": {
+    vi: "Đổi biến và từng phần có cho cùng kết quả với máy tính? Tính ∫ 2t(t² + 1)³ và ∫ t·eᵗ trên [0; 1] bằng tay rồi so với tổng hình thang 10 khoảng.",
+    en: "Do substitution and parts agree with a numerical sum? Integrate 2t(t² + 1)³ and t·eᵗ over [0, 1] by hand, then compare with a 10-strip trapezoid sum.",
+  },
+  "12/tp-nang-cao": {
+    vi: "Khi nào tích phân bằng 0 mà diện tích khác 0? Thử hàm lẻ, hàm chẵn và hàm có trị tuyệt đối trên [−2; 2], ghi riêng tích phân có dấu và diện tích.",
+    en: "When is an integral zero while the area is not? Try odd, even and absolute-value functions on [−2, 2], recording the signed integral and the area separately.",
+  },
+  "12/tp-van-dung": {
+    vi: "Cổng parabol cần bao nhiêu sơn? Đo chiều rộng và chiều cao một cổng thật, viết parabol, tính diện tích bằng tích phân rồi so với công thức hai phần ba.",
+    en: "How much paint does a parabolic gate need? Measure a real gate, write its parabola, integrate the area and compare with the two-thirds rule.",
+  },
+  "12/tich-co-huong": {
+    vi: "Tích có hướng đo diện tích có đúng không? Lấy ba điểm trên giấy kẻ ô, tính diện tích tam giác bằng tích có hướng rồi đếm ô để đối chiếu.",
+    en: "Does the cross product really measure area? Pick three points on grid paper, find the triangle area with a cross product, then count squares to check.",
+  },
+  "12/pt-oxyz": {
+    vi: "Một đường bay có những cách viết nào? Từ hai điểm cho trước, viết phương trình tham số và chính tắc, rồi kiểm tra ba điểm trên đường bằng cả hai dạng.",
+    en: "How many ways can one flight path be written? From two given points, write parametric and symmetric equations, then test three points with both forms.",
+  },
+  "12/quan-he-oxyz": {
+    vi: "Mái nhà dốc bao nhiêu độ? Chọn pháp tuyến mái và sàn, tính góc giữa hai mặt, rồi đổi độ dốc mái để xem góc thay đổi ra sao.",
+    en: "How steep is a roof? Choose normals for the roof and the floor, compute the angle between the planes, then change the slope and watch the angle.",
+  },
+  "12/dt-oxyz-nc": {
+    vi: "Hai đường ống có gặp nhau không? Với ba cặp đường thẳng, tính tích hỗn tạp để phân loại cắt nhau, song song hay chéo nhau, rồi tìm giao điểm khi có.",
+    en: "Do two pipes meet? For three pairs of lines use the mixed product to sort intersecting, parallel or skew, then find the meeting point when there is one.",
+  },
+  "12/dt-oxyz-kc": {
+    vi: "Dây điện và ống nước cách nhau bao xa? Tính khoảng cách hai đường chéo nhau bằng công thức, rồi kiểm tra bằng cách tìm đoạn vuông góc chung.",
+    en: "How far apart are a cable and a pipe? Compute the distance between skew lines by formula, then confirm it by finding the common perpendicular.",
+  },
+  "12/mat-cau-vtt": {
+    vi: "Mặt phẳng cắt quả cầu theo đường tròn lớn cỡ nào? Cho khoảng cách tới tâm tăng từ 0 tới bán kính, ghi bán kính đường tròn giao và vẽ đồ thị.",
+    en: "How big is the circle where a plane cuts a sphere? Increase the distance from the centre from 0 to the radius, record the circle radius and plot it.",
+  },
+  "12/mat-cau-nc": {
+    vi: "Hai quả bóng ở vị trí nào khi dịch lại gần? Giữ bán kính 4 và 6, giảm khoảng cách hai tâm từ 14 xuống 0 và ghi từng vị trí tương đối.",
+    en: "How do two balls relate as they move closer? Keep radii 4 and 6, reduce the centre distance from 14 to 0 and record each relative position.",
+  },
+  "12/oxyz-tong-hop": {
+    vi: "Tia sáng phản xạ đi đường ngắn nhất qua đâu? Đặt hai điểm trên một mặt phẳng, lấy điểm đối xứng, tìm điểm phản xạ rồi so với năm điểm khác trên mặt phẳng.",
+    en: "Where does the shortest reflected ray touch? Put two points above a plane, reflect one, find the touching point and compare with five other points on the plane.",
+  },
+  "12/oxyz-van-dung-cao": {
+    vi: "Điểm nào trên mặt cầu xa vệ tinh nhất? Với tâm, bán kính và vị trí vệ tinh cho trước, tìm điểm xa và gần nhất trên đường qua tâm, rồi thử một điểm khác để so.",
+    en: "Which point on a sphere is farthest from a satellite? Given centre, radius and satellite, find the far and near points on the line through the centre, then test another point.",
+  },
+  "12/oxyz-thuc-te": {
+    vi: "Máy bay bay trong vùng radar bao lâu? Với tầm quét 13 km và đường bay cách trạm 5 km, tính độ dài đoạn trong vùng, rồi đổi khoảng cách để tìm lúc chỉ chạm biên.",
+    en: "How long does a plane stay inside radar range? With 13 km range and a path 5 km from the station, find the inside length, then vary the distance until it only touches.",
+  },
+  "12/tk-12-nc": {
+    vi: "Máy đóng gói nào ổn định hơn? Ghép nhóm khối lượng 40 gói của hai máy, tính phương sai bằng công thức rút gọn rồi đổi đơn vị gam sang kilôgam để xem kết luận có đổi.",
+    en: "Which packing machine is steadier? Group the weights of 40 packs from two machines, compute variances with the short formula, then convert grams to kilograms and recheck.",
+  },
+  "12/xs-12-nc": {
+    vi: "Lấy có hoàn lại hay không làm xác suất khác bao nhiêu? Với hộp 3 pin tốt và 2 pin hỏng, vẽ sơ đồ cây cho hai cách lấy và so xác suất hai pin đều tốt.",
+    en: "How much does replacement change a probability? With 3 good and 2 faulty batteries, draw trees for drawing with and without replacement and compare both-good chances.",
+  },
+  "12/xs-12-ud": {
+    vi: "Xét nghiệm dương tính đáng tin đến đâu? Giữ độ chính xác 90%, đổi tỉ lệ mắc bệnh từ 1% tới 50% và tính xác suất mắc bệnh khi dương tính bằng sơ đồ cây.",
+    en: "How far can a positive test be trusted? Keep 90% accuracy, vary prevalence from 1% to 50% and use a tree to find the chance of disease after a positive result.",
+  },
 };

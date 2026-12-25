@@ -420,10 +420,48 @@ function AskForm({ ask, index, correct, onCorrect, onNote }: { ask: GradeAsk; in
   const ui = useInterfaceLanguage();
   const [text, setText] = useState("");
   const [choice, setChoice] = useState(-1);
+  const [marks, setMarks] = useState<(boolean | null)[]>(() => (ask.kind === "truefalse" ? ask.statements.map(() => null) : []));
   function check() {
+    if (ask.kind === "truefalse") {
+      if (marks.some((mark) => mark === null)) {
+        onNote(t(ui, "Hãy chọn Đúng hoặc Sai cho mọi ý trước khi kiểm tra.", "Choose True or False for every statement before checking."));
+        return;
+      }
+      const right = marks.filter((mark, i) => mark === ask.truth[i]).length;
+      const all = right === ask.truth.length;
+      // Thang điểm Phần II của đề tốt nghiệp THPT từ 2025: đúng 1, 2, 3, 4 ý được 0,1; 0,25; 0,5; 1 điểm.
+      const SCALE = [0, 0.1, 0.25, 0.5, 1];
+      const score = ask.truth.length === 4 ? SCALE[right]! : right / ask.truth.length;
+      onNote(all
+        ? t(ui, "Đúng cả, được trọn điểm.", "All correct, full marks.")
+        : t(ui, `Đúng ${right}/${ask.truth.length} ý, được ${String(score).replace(".", ",")} trên 1 điểm theo thang đề thi từ 2025. Xem lại các ý còn lại rồi thử lại.`,
+          `${right} of ${ask.truth.length} correct, worth ${score} out of 1 mark on the exam scale used since 2025. Check the others and try again.`));
+      if (all) onCorrect();
+      return;
+    }
     const ok = ask.kind === "choice" ? choice === ask.correct : matchesGradeAnswer(text, ask);
     onNote(ok ? t(ui, "Đúng.", "Correct.") : t(ui, "Chưa đúng. Hãy thử lại.", "Not quite. Try again."));
     if (ok) onCorrect();
+  }
+  if (ask.kind === "truefalse") {
+    return (
+      <fieldset className="grade-ask grade-tf">
+        <legend>{t(ui, `Chọn Đúng hoặc Sai cho từng ý của bài ${index + 1}`, `Choose True or False for each statement of exercise ${index + 1}`)}</legend>
+        {ask.statements.map((statement, i) => (
+          <div key={statement} className="tf-row" role="group" aria-label={t(ui, `Ý ${String.fromCharCode(97 + i)}`, `Statement ${String.fromCharCode(97 + i)}`)}>
+            <span className="tf-text"><b>{String.fromCharCode(97 + i)})</b> <MathText text={statement} /></span>
+            {[true, false].map((value) => (
+              <label key={String(value)} className="tf-pick">
+                <input type="radio" name={`tf-${index}-${i}`} checked={marks[i] === value} disabled={correct}
+                  onChange={() => { setMarks((all) => all.map((mark, j) => (j === i ? value : mark))); onNote(""); }} />
+                {value ? t(ui, "Đúng", "True") : t(ui, "Sai", "False")}
+              </label>
+            ))}
+          </div>
+        ))}
+        <button type="button" className="text-btn" onClick={check} disabled={correct}>{t(ui, "Kiểm tra", "Check")}</button>
+      </fieldset>
+    );
   }
   if (ask.kind === "choice") {
     return (
