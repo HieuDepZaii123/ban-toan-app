@@ -286,3 +286,13 @@ test("My data lists what this device holds and can stop the shared-drill backup"
   fireEvent.click(sync);
   expect(localStorage.getItem("bt-drill-sync")).toBeNull();
 });
+
+test("states the rights under the personal data law and how long each request takes", () => {
+  setLang("vi");
+  renderAt("/chinh-sach", <PolicyPage />);
+  expect(screen.getByRole("heading", { name: "7. Quyền của bạn với dữ liệu cá nhân" })).toBeInTheDocument();
+  expect(screen.getByText(/Luật số 91\/2025\/QH15/)).toBeInTheDocument();
+  expect(screen.getByText(/xóa trong 20 ngày/)).toBeInTheDocument();
+  expect(screen.getByText(/trẻ từ đủ 7 tuổi/)).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: "8. Liên hệ" })).toBeInTheDocument();
+});
