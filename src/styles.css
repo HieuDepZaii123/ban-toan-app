@@ -2188,6 +2188,53 @@ html[data-lamp="on"] body::before {
 .pay-exam li { background: var(--sheet); border-radius: 8px; padding: 12px 14px; display: grid; gap: 4px; }
 .pay-exam li a { color: var(--accent); }
 
+.space-figure { display: block; width: min(100%, 340px); height: auto; margin: 0.6rem auto; color: var(--ink, #1f2937); }
+
+.sp-edge { stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+
+.sp-hidden { stroke-dasharray: 5 4; opacity: 0.6; }
+
+.sp-hl { stroke: var(--accent, #2563eb); stroke-width: 2.6; }
+
+.sp-hl2 { stroke: var(--clay); stroke-width: 2.6; }
+
+.sp-vec { stroke-width: 2; }
+
+.sp-arrowhead { fill: currentColor; }
+
+.sp-plane { fill: var(--accent, #2563eb); opacity: 0.14; stroke: none; }
+
+.sp-plane-b { fill: var(--clay); opacity: 0.16; }
+
+.sp-right { stroke: currentColor; stroke-width: 1.2; }
+
+.sp-angle { stroke: var(--accent, #2563eb); stroke-width: 1.6; }
+
+.sp-dot { fill: currentColor; }
+
+.sp-label { fill: currentColor; font-size: 13px; font-weight: 600; }
+
+.sp-edge-label { fill: currentColor; font-size: 11px; font-style: italic; }
+
+.sp-axis { stroke-width: 1.1; opacity: 0.55; }
+
+.sp-sphere { fill: var(--accent, #2563eb); fill-opacity: 0.06; stroke: currentColor; stroke-width: 1.2; }
+
+.space-wrap { display: block; }
+
+.space-turnable { touch-action: none; cursor: grab; outline-offset: 2px; }
+
+.space-turnable:active { cursor: grabbing; }
+
+.space-tools { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin: 0.25rem 0 0.5rem; }
+
+.space-btn { min-height: 44px; padding: 0.4rem 0.9rem; border: 1px solid var(--line, #d0d7de); border-radius: 999px; background: var(--sheet); color: inherit; font: inherit; cursor: pointer; }
+
+.space-btn[aria-pressed="true"] { border-color: var(--accent, #2563eb); box-shadow: 0 0 0 2px var(--accent, #2563eb) inset; }
+
+.space-hint { margin: 0 0 0.5rem; text-align: center; font-size: 0.85rem; opacity: 0.75; }
+
+.space-turnable, .space-turnable text { user-select: none; -webkit-user-select: none; }
 .break-note {
   position: fixed;
   left: 0;

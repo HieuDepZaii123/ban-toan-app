@@ -23,6 +23,8 @@ import { PageFrame } from "../ui/PageFrame.tsx";
 import { useLang } from "../ui/useLang.ts";
 import { Recall } from "../study/Recall.tsx";
 import { lessonSolids } from "./lessonSolids.ts";
+import { SpaceFigure } from "./SpaceFigure.tsx";
+import { allSpaceFigures } from "../content/grades/spaceAll.ts";
 import { GradeFigure } from "./GradeFigure.tsx";
 import { ApplicationFigure } from "./illustrations/ApplicationFigure.tsx";
 import { GradeWidgetView } from "./GradeWidgets.tsx";
@@ -312,6 +314,7 @@ function LessonView({ book, chapterId, chapterTitle, lesson, reading }: { chapte
         {solid ? (
           <Suspense fallback={null}><LessonSolid key={lesson.id} model={solid} /></Suspense>
         ) : lesson.figure ? <GradeFigure kind={lesson.figure} lang={lang} /> : null}
+        {allSpaceFigures[`${book.grade}/${lesson.id}`] ? <SpaceFigure spec={allSpaceFigures[`${book.grade}/${lesson.id}`]!} english={lang === "en"} /> : null}
         {lesson.widget ? <GradeWidgetView kind={lesson.widget} lang={lang} /> : null}
         {topic ? <p><A href={`/t/${topic.id}`}>{t(ui, `Mở chuyên đề ${topic.title}`, `Open the topic: ${topic.titleEn}`)}</A></p> : null}
       </article>
