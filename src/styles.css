@@ -934,6 +934,14 @@ html[data-lamp="on"] body::before {
 .pay-consent input { width: 22px; height: 22px; flex: none; margin-top: 2px; accent-color: var(--accent); }
 .policy { max-width: min(68ch, 100%); min-width: 0; overflow-wrap: anywhere; }
 .policy .mathline { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: bottom; }
+.my-data { margin: 16px 0 20px; }
+.my-data-table { width: 100%; border-collapse: collapse; margin: 8px 0 10px; font-size: .95rem; }
+.my-data-table th, .my-data-table td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.my-data-table td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.my-data-table tbody th { font-weight: 600; }
+.my-data-note { display: block; font-weight: 400; font-size: .88rem; opacity: .8; margin-top: 2px; }
+.my-data-switch { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; min-height: 44px; cursor: pointer; }
+.my-data-switch input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--accent); }
 .backup-card {
   margin: 20px 0 28px;
   padding: clamp(12px, 3vw, 22px);
@@ -1087,6 +1095,7 @@ html[data-lamp="on"] body::before {
 .policy h2 { font-size: 1.15rem; margin: 28px 0 8px; }
 .policy li { margin: 6px 0; line-height: 1.6; }
 .policy h3 { font-size: 1rem; margin: 18px 0 6px; }
+.policy-updated { font-size: .9rem; opacity: .75; }
 .policy-table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
 .policy-table th, .policy-table td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
 @media (max-width: 560px) { .policy-table { font-size: 0.85rem; } .policy-table th, .policy-table td { padding: 6px; } }

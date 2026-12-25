@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { deviceId } from "./device.ts";
+import { drillSyncOn } from "./drillSync.ts";
 
 const url = import.meta.env.VITE_SUPABASE_URL || "https://npohzccvejgonxvoaibc.supabase.co";
 const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY
@@ -17,6 +18,8 @@ function supabase(): Promise<SupabaseClient> {
 
 /** Ghi tiến độ luyện nếu bảng anon cho phép. Lỗi mạng hay lỗi tải SDK không chặn bài. */
 export function mirrorDrill(picks: Record<string, number>, index: number): void {
+  // The learner can keep shared-drill picks on this device only (Chính sách › Dữ liệu của tôi).
+  if (!drillSyncOn()) return;
   const id = deviceId();
   // With no per-browser ID there is no private row to update.
   if (!id) return;

@@ -15,6 +15,7 @@ import { applyDisplayPrefs } from "../lib/displayPrefs.ts";
 import { clearDeviceData } from "../lib/privacy.ts";
 import { reloadStoreFromDisk } from "../lib/store.ts";
 import { t } from "../lib/text.ts";
+import { MyData } from "../ui/MyData.tsx";
 import { PageFrame } from "../ui/PageFrame.tsx";
 import { useLang } from "../ui/useLang.ts";
 import { PARENT_REFUND_DAYS, PAYBACK_WORKING_DAYS, REFUND_DAYS, REPLY_WORKING_DAYS, SUPPORT_EMAIL } from "../premium/terms.ts";
@@ -247,6 +248,7 @@ export function PolicyPage({ onReload = () => window.location.reload() }: { onRe
         <p>{t(lang,
           "Dữ liệu trong bộ nhớ trình duyệt không được Bàn Toán mã hóa riêng. Nếu dùng máy chung, hãy dùng hồ sơ trình duyệt riêng, khóa màn hình khi rời máy và không lưu thông tin nhạy cảm trong ghi chú hay cuộc trò chuyện.",
           "Bàn Toán does not separately encrypt data in browser storage. On a shared computer, use your own browser profile, lock the screen when you step away, and avoid putting sensitive information in notes or chats.")}</p>
+        <MyData lang={lang} />
         <section className="backup-card" aria-labelledby="p-backup">
           <h3 id="p-backup" tabIndex={-1} ref={backupHeading}>{t(lang, "Sao lưu và khôi phục dữ liệu học tập", "Back up and restore study data")}</h3>
           <p className="backup-note">{t(
@@ -343,8 +345,8 @@ export function PolicyPage({ onReload = () => window.location.reload() }: { onRe
             "Báo cáo tuần cho phụ huynh: báo cáo nằm trong phần sau dấu # của đường link, trình duyệt không gửi phần này lên máy chủ. Ai có link đều đọc được.",
             "Weekly parent report: the report sits in the part of the link after #, which browsers never send to the server. Anyone with the link can read it.")}</li>
           <li>{t(lang,
-            "Luyện chung (/luyen): lựa chọn đáp án được sao lưu kèm một mã thiết bị ngẫu nhiên, không kèm tên hay email.",
-            "Shared drill (/luyen): your answer choices are backed up with a random device id, with no name or email.")}</li>
+            "Luyện chung (/luyen): lựa chọn đáp án được sao lưu kèm một mã thiết bị ngẫu nhiên, không kèm tên hay email. Bạn tắt được việc này ở mục Dữ liệu của tôi phía trên.",
+            "Shared drill (/luyen): your answer choices are backed up with a random device id, with no name or email. You can turn this off under My data above.")}</li>
           <li>{t(lang,
             "Khi mua Premium, máy chủ lưu email, gói, số tiền, mã đơn và mã giao dịch. Trình duyệt giữ một cookie riêng cho từng đơn trong 48 giờ để bạn lấy mã sau khi thanh toán. Hãy chép mã trước khi xóa dữ liệu trang. Máy chủ kiểm tra mã khi bạn dùng quyền Premium. MoMo, ngân hàng hoặc mạng blockchain (USDT/USDC cho người mua ngoài Việt Nam) xử lý thanh toán theo điều khoản của họ.",
             "When you buy Premium, the server stores your email, plan, amount, order ID and transaction ID. A separate browser cookie for each order lets you retrieve the key for 48 hours after creating the order. Copy the key before clearing site data. The server checks your key when you use Premium. MoMo, your bank or a blockchain network (USDT/USDC for buyers outside Vietnam) processes payment under its own terms.")}</li>
@@ -459,8 +461,35 @@ export function PolicyPage({ onReload = () => window.location.reload() }: { onRe
         </ul>
       </section>
 
+      <section className="policy" aria-labelledby="p-rights">
+        <h2 id="p-rights">{t(lang, "7. Quyền của bạn với dữ liệu cá nhân", "7. Your rights over personal data")}</h2>
+        <p>{t(lang,
+          "Bàn Toán xử lý dữ liệu cá nhân theo Luật Bảo vệ dữ liệu cá nhân (Luật số 91/2025/QH15, hiệu lực từ 01/01/2026) và Nghị định 356/2025/NĐ-CP. Bàn Toán chỉ thu những gì cần cho việc bạn đang làm: câu hỏi khi bạn hỏi trợ lý, email khi bạn mua Premium. Bàn Toán không bán dữ liệu, không dùng để quảng cáo và không tự bật sẵn sự đồng ý thay bạn.",
+          "Bàn Toán handles personal data under Vietnam's Personal Data Protection Law (Law 91/2025/QH15, in force from 1 January 2026) and Decree 356/2025/ND-CP. We only collect what the task in front of you needs: your question when you ask the tutor, your email when you buy Premium. We do not sell data, use it for advertising, or pre-tick consent for you.")}</p>
+        <h3>{t(lang, "Bạn có quyền", "You have the right to")}</h3>
+        <ul>
+          <li>{t(lang, "Được biết Bàn Toán xử lý dữ liệu nào của bạn, để làm gì và gửi cho ai (mục 1 đến 3 ở trên).", "Know what data of yours we process, why, and who receives it (sections 1 to 3 above).")}</li>
+          <li>{t(lang, "Đồng ý, từ chối hoặc rút lại sự đồng ý. Bạn dùng được bài học, đề luyện và Xưởng hình mà không cần đưa dữ liệu cá nhân nào.", "Consent, refuse, or withdraw consent. Lessons, drills and the Workshop work without giving any personal data.")}</li>
+          <li>{t(lang, "Xem, sửa, yêu cầu cung cấp bản sao, xóa, hạn chế hoặc phản đối việc xử lý dữ liệu của bạn ở máy chủ.", "See, correct, get a copy of, delete, restrict or object to the processing of your data on our server.")}</li>
+          <li>{t(lang, "Khiếu nại, tố cáo hoặc khởi kiện theo quy định của pháp luật.", "Complain or take legal action as the law provides.")}</li>
+        </ul>
+        <h3>{t(lang, "Cách thực hiện và thời hạn", "How to ask, and how long it takes")}</h3>
+        <p>{t(lang,
+          "Dữ liệu trên máy: bạn tự xem, tải về và xóa ở mục 2, ngay lập tức. Dữ liệu ở máy chủ (đơn Premium, bản sao lưu Đề luyện chung): gửi email theo mục 8, kèm mã đơn hoặc email mua hàng, hoặc mã thiết bị trong bản sao lưu. Bàn Toán xác nhận đã nhận yêu cầu trong 2 ngày làm việc, rồi thực hiện: xem, sửa hoặc cung cấp bản sao trong 10 ngày; rút đồng ý, hạn chế hoặc phản đối trong 15 ngày; xóa trong 20 ngày. Phần luật kế toán buộc phải lưu sẽ được giữ đến hết thời hạn luật định.",
+          "Data on your device: you can see, download and delete it yourself in section 2, right away. Data on our server (Premium orders, shared-drill backups): email us as in section 8 with your order id or checkout email, or the device id in your backup. We confirm receipt within 2 working days, then act: viewing, correcting or sending a copy within 10 days; withdrawing consent, restricting or objecting within 15 days; deleting within 20 days. Records that accounting law requires us to keep are held until that period ends.")}</p>
+        <h3>{t(lang, "Trẻ em", "Children")}</h3>
+        <p>{t(lang,
+          "Với trẻ từ đủ 7 tuổi, việc xử lý dữ liệu cá nhân cần sự đồng ý của cả trẻ và cha mẹ hoặc người giám hộ. Cha mẹ hoặc người giám hộ thực hiện các quyền trên thay cho con. Bàn Toán không yêu cầu trẻ nhập tên, ngày sinh hay ảnh chân dung để học.",
+          "For a child aged 7 or older, processing personal data needs the consent of both the child and a parent or guardian. Parents or guardians exercise the rights above on the child's behalf. Bàn Toán does not ask children for a name, date of birth or photo of themselves in order to study.")}</p>
+        <h3>{t(lang, "Gửi ra nước ngoài và khi có sự cố", "Transfers abroad and incidents")}</h3>
+        <p>{t(lang,
+          `Câu hỏi gửi trợ lý được chuyển cho nhà cung cấp AI ở nước ngoài (${AI_PROVIDERS}). Máy chủ và cơ sở dữ liệu của Bàn Toán có thể đặt ở ngoài Việt Nam. Dữ liệu đi qua kết nối mã hóa (HTTPS). Nếu xảy ra sự cố làm lộ dữ liệu cá nhân, Bàn Toán sẽ thông báo cho cơ quan có thẩm quyền và cho người bị ảnh hưởng theo quy định.`,
+          `Questions to the tutor go to AI providers outside Vietnam (${AI_PROVIDERS}). Bàn Toán's servers and database may be located outside Vietnam. Data travels over encrypted connections (HTTPS). If an incident exposes personal data, we will notify the authorities and the people affected as the law requires.`)}</p>
+        <p className="policy-updated">{t(lang, "Cập nhật lần cuối: 25/12/2026.", "Last updated: 25 December 2026.")}</p>
+      </section>
+
       <section className="policy" aria-labelledby="p-contact">
-        <h2 id="p-contact">{t(lang, "7. Liên hệ", "7. Contact")}</h2>
+        <h2 id="p-contact">{t(lang, "8. Liên hệ", "8. Contact")}</h2>
         <p>{t(lang, "Hỏi đáp, hoàn tiền, xem hoặc xóa dữ liệu: ", "Questions, refunds, seeing or deleting data: ")}{contact}.</p>
         <p><A href="/nang-cap">{t(lang, "Về trang Nâng cấp", "Back to Upgrade")}</A></p>
       </section>
