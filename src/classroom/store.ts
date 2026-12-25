@@ -54,11 +54,12 @@ export function addResults(book: ClassBook, id: string, incoming: Result[]): { b
   for (const result of incoming) {
     const key = result.name.toLocaleLowerCase("vi");
     const at = list.findIndex((old) => old.name.toLocaleLowerCase("vi") === key);
-    if (at === -1) {
+    const old = at === -1 ? undefined : list[at];
+    if (!old) {
       list.push(result);
       added += 1;
-    } else if (list[at].at !== result.at || list[at].picks.join() !== result.picks.join()) {
-      if (result.at >= list[at].at) list[at] = result;
+    } else if (old.at !== result.at || old.picks.join() !== result.picks.join()) {
+      if (result.at >= old.at) list[at] = result;
       replaced += 1;
     }
   }
