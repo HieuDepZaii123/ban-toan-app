@@ -1,5 +1,6 @@
 import { Component, lazy, Suspense, useEffect, type ReactNode } from "react";
 import { ChatEntry } from "./chat/ChatEntry.tsx";
+import { StudyClock } from "./ui/StudyClock.tsx";
 import { HomeDesk } from "./home/HomeDesk.tsx";
 import { canReloadPage, clearChunkRetryOnNavigation, isChunkError, shouldRetryChunk } from "./lib/chunkReload.ts";
 import { captureReferral } from "./lib/referral.ts";
@@ -60,6 +61,7 @@ export default function App() {
       <Guarded />
       <StudyPlayer />
       <ChatEntry />
+      <StudyClock />
       <RightMenu />
     </RouteProvider>
   );
