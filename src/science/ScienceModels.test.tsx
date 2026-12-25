@@ -21,6 +21,17 @@ test("every model lesson follows the template and its answers match the model", 
   expect(Math.round(byId["dong-dat"]!.curve(0.4, 0))).toBe(4);
   expect(byId["nem-xien"]!.metrics(30)[1]!.value).toBeCloseTo(5, 9);
   expect(byId["nem-xien"]!.metrics(45)[0]!.value).toBeCloseTo(40, 9);
+  expect(byId["thang-ph"]!.metrics(10)[0]!.value).toBeCloseTo(2, 9);
+  expect(Math.round(-Math.log10(0.0005) * 10) / 10).toBe(byId["thang-ph"]!.short.answer);
+  expect(Math.round(byId["vi-khuan"]!.metrics(20)[0]!.value)).toBe(266);
+  expect(byId["vi-khuan"]!.curve(160 / 60, 20)).toBeCloseTo(25.6, 9);
+  expect(byId["decibel"]!.metrics(10)[0]!.value).toBeCloseTo(80, 9);
+  expect(byId["decibel"]!.metrics(20)[0]!.value).toBeLessThan(90);
+  expect(Math.round(byId["nhiet-do-do-cao"]!.metrics(25)[0]!.value * 10) / 10).toBe(6.5);
+  expect(byId["nhiet-do-do-cao"]!.curve(2.3, 25)).toBeCloseTo(12, 9);
+  expect(byId["sai-so-khao-sat"]!.metrics(400)[0]!.value).toBeCloseTo(5, 9);
+  expect(byId["sai-so-khao-sat"]!.curve(625, 0)).toBeCloseTo(4, 9);
+  expect(new Set(MODEL_LESSONS.map((lesson) => lesson.id)).size).toBe(MODEL_LESSONS.length);
 });
 
 test("the chemistry lesson renders fractions with KaTeX and checks all three exam parts", () => {
