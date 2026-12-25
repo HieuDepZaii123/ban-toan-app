@@ -213,5 +213,15 @@
 "Ta tính được $36\\times 24=864$.": "The calculation gives $36\\times 24=864$.",
 "Nhân số cuốn đã bán với giá một cuốn. Ta tính được $10\\times 18=180$.": "Multiply books sold by the price per book. The calculation gives $10\\times 18=180$.",
 "Nhân số cuốn đã bán với giá một cuốn. Ta tính được $25\\times 16=400$.": "Multiply books sold by the price per book. The calculation gives $25\\times 16=400$.",
-"Nhân số cuốn đã bán với giá một cuốn. Ta tính được $36\\times 24=864$.": "Multiply books sold by the price per book. The calculation gives $36\\times 24=864$."
+"Nhân số cuốn đã bán với giá một cuốn. Ta tính được $36\\times 24=864$.": "Multiply books sold by the price per book. The calculation gives $36\\times 24=864$.",
+"Một nhóm có bốn điểm ở 2, 4, 6, 12. Tâm mới ở số nào?": "A group has four points at 2, 4, 6, 12. Where is the new center?",
+"Tâm mới là trung bình cộng: tổng bốn điểm là 24, chia cho 4 điểm được 6.": "The new center is the mean: the four points add up to 24, and 24 divided by 4 points is 6.",
+"Bốn điểm trên trục số có trung bình 5. Thêm điểm 10 vào nhóm. Tâm mới ở số nào?": "Four points on the number line have mean 5. Add the point 10 to the group. Where is the new center?",
+"Tổng cũ là 4 nhân 5 bằng 20. Thêm điểm 10 thì tổng là 30 và có 5 điểm, nên tâm mới là 6.": "The old sum is 4 times 5, which is 20. After adding 10 the sum is 30 with 5 points, so the new center is 6.",
+"Quỹ có 360 nghìn đồng. Chia đều thành 9 phần, dành 4 phần mua sách và 2 phần mua bút. Còn lại bao nhiêu nghìn đồng?": "The fund has 360 thousand dong. Split it into 9 equal parts, spend 4 parts on books and 2 parts on pens. How many thousand dong are left?",
+"Kết quả là 120 nghìn đồng.": "The result is 120 thousand dong.",
+"Mỗi phần là 360 chia 9 bằng 40 nghìn đồng. Còn lại 3 phần, tức 120 nghìn đồng.": "Each part is 360 divided by 9, which is 40 thousand dong. Three parts are left, which is 120 thousand dong.",
+"Quầy bán 40 cuốn sách giá 15 nghìn đồng mỗi cuốn và 12 cuốn giá 25 nghìn đồng mỗi cuốn. Doanh thu cả hai loại là bao nhiêu nghìn đồng?": "The stall sells 40 books at 15 thousand dong each and 12 books at 25 thousand dong each. How many thousand dong is the revenue from both kinds?",
+"Kết quả là 900 nghìn đồng.": "The result is 900 thousand dong.",
+"Loại thứ nhất thu 40 nhân 15 bằng 600, loại thứ hai thu 12 nhân 25 bằng 300, cộng lại được 900 nghìn đồng.": "The first kind brings in 40 times 15, which is 600, and the second kind brings in 12 times 25, which is 300. Together that is 900 thousand dong."
 }

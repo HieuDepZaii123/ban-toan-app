@@ -326,5 +326,17 @@
 "Ta tính được $72\\div 160\\times 100=45$.": "The calculation gives $72\\div 160\\times 100=45$.",
 "Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100. Ta tính được $20\\div 100\\times 100=20$.": "Divide paper spending by the original fund and multiply by 100. The calculation gives $20\\div 100\\times 100=20$.",
 "Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100. Ta tính được $45\\div 150\\times 100=30$.": "Divide paper spending by the original fund and multiply by 100. The calculation gives $45\\div 150\\times 100=30$.",
-"Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100. Ta tính được $72\\div 160\\times 100=45$.": "Divide paper spending by the original fund and multiply by 100. The calculation gives $72\\div 160\\times 100=45$."
+"Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100. Ta tính được $72\\div 160\\times 100=45$.": "Divide paper spending by the original fund and multiply by 100. The calculation gives $72\\div 160\\times 100=45$.",
+"Trong 80 lần thử, số lần đúng là 68. Tính độ chính xác theo phần trăm.": "Out of 80 trials, 68 predictions are correct. Find the accuracy as a percentage.",
+"Kết quả là 85 %.": "The result is 85 %.",
+"Độ chính xác là 68 chia 80 rồi nhân 100, bằng 85 %.": "The accuracy is 68 divided by 80, times 100, which is 85 %.",
+"Máy đoán đúng 42 lần trong 60 lần. Tỉ lệ sai là bao nhiêu phần trăm? Nhập số.": "The machine is right 42 times out of 60. What percentage of its predictions are wrong? Enter a number.",
+"Kết quả là 30 %.": "The result is 30 %.",
+"Máy sai 60 trừ 42 bằng 18 lần. Lấy 18 chia 60 rồi nhân 100 được 30 %.": "The machine is wrong 60 minus 42, which is 18 times. Then 18 divided by 60, times 100, is 30 %.",
+"Áo giá 250 nghìn đồng, giảm 20%, rồi giảm tiếp 10% trên giá đã giảm. Phải trả bao nhiêu nghìn đồng?": "A shirt costs 250 thousand dong, with a 20% discount and then a further 10% off the reduced price. How many thousand dong must be paid?",
+"Kết quả là 180 nghìn đồng.": "The result is 180 thousand dong.",
+"Sau lần giảm đầu còn 250 nhân 80% bằng 200. Lần hai còn 90% của 200, tức 180 nghìn đồng.": "After the first discount, 250 times 80% is 200. After the second, 90% of 200 remains, which is 180 thousand dong.",
+"Quỹ 200 nghìn đồng: chi 25% mua giấy, rồi chi 30 nghìn đồng mua bút. Số tiền còn lại chiếm bao nhiêu phần trăm quỹ ban đầu?": "A fund of 200 thousand dong: 25% is spent on paper, then 30 thousand dong on pens. What percentage of the original fund is left?",
+"Kết quả là 60 phần trăm.": "The result is 60 percent.",
+"Tiền giấy là 25% của 200, tức 50 nghìn đồng. Còn lại 200 trừ 50 trừ 30 bằng 120 nghìn đồng, chiếm 60 phần trăm quỹ.": "The paper costs 25% of 200, which is 50 thousand dong. What is left is 200 minus 50 minus 30, which is 120 thousand dong, or 60 percent of the fund."
 }

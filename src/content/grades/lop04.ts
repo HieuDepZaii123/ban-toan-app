@@ -70,8 +70,19 @@ export const lop04: GradeBook = {
                 }
               ],
               "why": "Một triệu thêm hai mươi nghìn. Hàng triệu vẫn là $1$."
-            }
-          ],
+            },
+              {
+                "prompt": "Cộng thêm $1$ vào số lớn nhất có sáu chữ số thì được số nào?",
+                "answer": "Được số $1\\,000\\,000$, tức một triệu.",
+                "checks": [
+                  {
+                    "expr": "999999+1",
+                    "expect": "1000000"
+                  }
+                ],
+                "why": "Số lớn nhất có sáu chữ số là $999\\,999$. Thêm $1$ thì nhảy sang hàng đầu tiên của lớp triệu."
+              }
+            ],
           "titleEn": "Reading numbers in the millions",
           "figure": undefined,
           "topicId": undefined,
@@ -139,8 +150,19 @@ export const lop04: GradeBook = {
                 }
               ],
               "why": "Ba mươi nghìn thuộc lớp nghìn. Ba triệu thuộc lớp triệu và lớn hơn đúng một trăm lần."
-            }
-          ],
+            },
+              {
+                "prompt": "Ba số $2\\,100\\,000$, $2\\,010\\,000$ và $2\\,001\\,000$. Số nào đứng ở giữa khi xếp từ bé đến lớn?",
+                "answer": "Số đứng giữa là $2\\,010\\,000$.",
+                "checks": [
+                  {
+                    "expr": "Max(Min(2100000,2010000),Min(Max(2100000,2010000),2001000))",
+                    "expect": "2010000"
+                  }
+                ],
+                "why": "Cả ba số đều có $2$ triệu. Ở lớp nghìn, $001<010<100$ nên thứ tự từ bé đến lớn là $2\\,001\\,000$, $2\\,010\\,000$, $2\\,100\\,000$."
+              }
+            ],
           "titleEn": "Comparing numbers in the millions",
           "figure": undefined,
           "topicId": undefined,
@@ -220,8 +242,19 @@ export const lop04: GradeBook = {
                 }
               ],
               "why": "Nhân tử và mẫu của $\\frac{3}{5}$ với $2$ được $\\frac{6}{10}$."
-            }
-          ],
+            },
+              {
+                "prompt": "Tìm số $x$ để $\\frac{5}{9}=\\frac{x}{36}$.",
+                "answer": "Giá trị $x$ bằng $20$.",
+                "checks": [
+                  {
+                    "expr": "Rational(5,9)*36",
+                    "expect": "20"
+                  }
+                ],
+                "why": "Mẫu $9$ nhân $4$ được $36$, nên tử $5$ cũng nhân $4$: $5\\times 4=20$."
+              }
+            ],
           "titleEn": "Equivalent fractions",
           "figure": undefined,
           "topicId": undefined,
@@ -293,8 +326,19 @@ export const lop04: GradeBook = {
                 }
               ],
               "why": "Cùng mẫu thì cộng tử và giữ mẫu. Đây là phép cộng, không phải phép nhân."
-            }
-          ],
+            },
+              {
+                "prompt": "Có $\\frac{3}{4}$ lít nước chia đều vào các cốc, mỗi cốc đựng $\\frac{1}{8}$ lít. Được bao nhiêu cốc?",
+                "answer": "Được $6$ cốc.",
+                "checks": [
+                  {
+                    "expr": "Rational(3,4)/Rational(1,8)",
+                    "expect": "6"
+                  }
+                ],
+                "why": "Số cốc là $\\frac{3}{4}:\\frac{1}{8}=\\frac{3}{4}\\times 8=6$."
+              }
+            ],
           "titleEn": "Comparing and dividing fractions",
           "figure": undefined,
           "topicId": undefined,
@@ -373,8 +417,19 @@ export const lop04: GradeBook = {
                 }
               ],
               "why": "Góc vuông là nửa góc bẹt. Thước đo góc ghi vạch $90$ tại góc này."
-            }
-          ],
+            },
+              {
+                "prompt": "Một góc bẹt được chia thành hai góc, trong đó một góc bằng $110^\\circ$. Góc còn lại bằng bao nhiêu độ?",
+                "answer": "Góc còn lại bằng $70^\\circ$.",
+                "checks": [
+                  {
+                    "expr": "180-110",
+                    "expect": "70"
+                  }
+                ],
+                "why": "Góc bẹt bằng $180^\\circ$, nên góc còn lại là $180^\\circ-110^\\circ=70^\\circ$, và đó là góc nhọn."
+              }
+            ],
           "titleEn": "Acute, obtuse and straight angles; measuring angles",
           "figure": "angle",
           "topicId": undefined,
@@ -442,8 +497,19 @@ export const lop04: GradeBook = {
                 }
               ],
               "why": "Đường vuông góc với một trong hai đường song song thì vuông góc với đường còn lại. Hai góc vuông cộng thành góc bẹt."
-            }
-          ],
+            },
+              {
+                "prompt": "Hình bình hành có chu vi $30$ cm và một cạnh dài $9$ cm. Cạnh liền kề với nó dài bao nhiêu xăng-ti-mét?",
+                "answer": "Cạnh liền kề dài $6$ xăng-ti-mét.",
+                "checks": [
+                  {
+                    "expr": "30/2-9",
+                    "expect": "6"
+                  }
+                ],
+                "why": "Nửa chu vi là $30:2=15$ cm, nên cạnh liền kề dài $15-9=6$ cm."
+              }
+            ],
           "titleEn": "Perpendicular and parallel lines",
           "figure": "parallel-lines",
           "topicId": undefined,
@@ -518,8 +584,19 @@ export const lop04: GradeBook = {
                 }
               ],
               "why": "Tổng hai số là $10$. Chia cho $2$ được $5$."
-            }
-          ],
+            },
+              {
+                "prompt": "Trung bình cộng của ba số bằng $12$. Hai trong ba số đó là $10$ và $15$. Số còn lại bằng bao nhiêu?",
+                "answer": "Số còn lại bằng $11$.",
+                "checks": [
+                  {
+                    "expr": "3*12-(10+15)",
+                    "expect": "11"
+                  }
+                ],
+                "why": "Tổng ba số là $12\\times 3=36$. Số còn lại là $36-10-15=11$."
+              }
+            ],
           "titleEn": "Finding the average",
           "figure": "bar",
           "topicId": undefined,
@@ -591,8 +668,19 @@ export const lop04: GradeBook = {
                 }
               ],
               "why": "Cộng các số đọc được trên biểu đồ cột."
-            }
-          ],
+            },
+              {
+                "prompt": "Biểu đồ có bốn cột cao $12$, $7$, $9$ và $4$ đơn vị. Cột cao nhất cao hơn cột thấp nhất bao nhiêu đơn vị?",
+                "answer": "Cao hơn $8$ đơn vị.",
+                "checks": [
+                  {
+                    "expr": "Max(12,7,9,4)-Min(12,7,9,4)",
+                    "expect": "8"
+                  }
+                ],
+                "why": "Cột cao nhất là $12$, cột thấp nhất là $4$. Hiệu hai cột là $12-4=8$."
+              }
+            ],
           "titleEn": "Bar charts",
           "figure": "bar",
           "topicId": undefined,
@@ -686,8 +774,19 @@ export const lop04: GradeBook = {
                 "kind": "number",
                 "value": 9
               }
-            }
-          ]
+            },
+              {
+                "prompt": "Một nhóm có bốn điểm ở 2, 4, 6, 12. Tâm mới ở số nào?",
+                "answer": "Kết quả là 6.",
+                "checks": [
+                  {
+                    "expr": "(2+4+6+12)/4",
+                    "expect": "6"
+                  }
+                ],
+                "why": "Tâm mới là trung bình cộng: tổng bốn điểm là 24, chia cho 4 điểm được 6."
+              }
+            ]
         },
         {
           "id": "hoc-may-tiep-4",
@@ -774,8 +873,19 @@ export const lop04: GradeBook = {
                 "kind": "number",
                 "value": 10
               }
-            }
-          ]
+            },
+              {
+                "prompt": "Bốn điểm trên trục số có trung bình 5. Thêm điểm 10 vào nhóm. Tâm mới ở số nào?",
+                "answer": "Kết quả là 6.",
+                "checks": [
+                  {
+                    "expr": "(4*5+10)/5",
+                    "expect": "6"
+                  }
+                ],
+                "why": "Tổng cũ là 4 nhân 5 bằng 20. Thêm điểm 10 thì tổng là 30 và có 5 điểm, nên tâm mới là 6."
+              }
+            ]
         }
       ],
       "titleEn": "Averages and bar charts"
@@ -870,8 +980,19 @@ export const lop04: GradeBook = {
                 "kind": "number",
                 "value": 175
               }
-            }
-          ]
+            },
+              {
+                "prompt": "Quỹ có 360 nghìn đồng. Chia đều thành 9 phần, dành 4 phần mua sách và 2 phần mua bút. Còn lại bao nhiêu nghìn đồng?",
+                "answer": "Kết quả là 120 nghìn đồng.",
+                "checks": [
+                  {
+                    "expr": "360/9*(9-4-2)",
+                    "expect": "120"
+                  }
+                ],
+                "why": "Mỗi phần là 360 chia 9 bằng 40 nghìn đồng. Còn lại 3 phần, tức 120 nghìn đồng."
+              }
+            ]
         },
         {
           "id": "doanh-thu-quay",
@@ -958,8 +1079,19 @@ export const lop04: GradeBook = {
                 "kind": "number",
                 "value": 864
               }
-            }
-          ]
+            },
+              {
+                "prompt": "Quầy bán 40 cuốn sách giá 15 nghìn đồng mỗi cuốn và 12 cuốn giá 25 nghìn đồng mỗi cuốn. Doanh thu cả hai loại là bao nhiêu nghìn đồng?",
+                "answer": "Kết quả là 900 nghìn đồng.",
+                "checks": [
+                  {
+                    "expr": "40*15+12*25",
+                    "expect": "900"
+                  }
+                ],
+                "why": "Loại thứ nhất thu 40 nhân 15 bằng 600, loại thứ hai thu 12 nhân 25 bằng 300, cộng lại được 900 nghìn đồng."
+              }
+            ]
         }
       ]
     }

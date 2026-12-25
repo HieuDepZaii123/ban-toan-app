@@ -22,6 +22,7 @@ export const g4En: Record<string, LessonEn> = {
       [R`How much is four million?`, R`Four million is $4\,000\,000$.`, R`Each million is $1\,000\,000$. Four lots of that lie in the millions group.`],
       [R`Which is bigger, $3\,000\,000$ or $999\,999$?`, R`The number $3\,000\,000$ is bigger.`, R`A number with something in the millions group is bigger than one that only reaches the thousands group.`],
       [R`Work out $1\,000\,000+20\,000$.`, R`The sum is $1\,020\,000$.`, R`One million and twenty thousand more. The millions digit is still $1$.`],
+      [R`Add $1$ to the largest six-digit number. What number do you get?`, R`You get $1\,000\,000$, which is one million.`, R`The largest six-digit number is $999\,999$. Adding $1$ moves to the first place of the millions group.`],
     ],
   },
   "so-sanh-trieu": {
@@ -42,6 +43,7 @@ export const g4En: Record<string, LessonEn> = {
       [R`Which is bigger, $5\,000\,000$ or $4\,999\,999$?`, R`The number $5\,000\,000$ is bigger.`, R`Five million comes right after $4\,999\,999$, so it is exactly $1$ more.`],
       [R`Compare $1\,200\,000$ and $1\,200\,500$.`, R`The number $1\,200\,500$ is bigger.`, R`The millions and thousands groups are the same. The ones group $500$ is bigger than $0$.`],
       [R`Order $30\,000$ and $3\,000\,000$. Which is smaller?`, R`The smaller number is $30\,000$.`, R`Thirty thousand is in the thousands group. Three million is in the millions group and is exactly one hundred times as big.`],
+      [R`Take the three numbers $2\,100\,000$, $2\,010\,000$ and $2\,001\,000$. Which one is in the middle when they are listed from smallest to biggest?`, R`The middle number is $2\,010\,000$.`, R`All three numbers have $2$ millions. In the thousands group, $001<010<100$, so the order from smallest to biggest is $2\,001\,000$, $2\,010\,000$, $2\,100\,000$.`],
     ],
   },
   "phan-bang": {
@@ -62,6 +64,7 @@ export const g4En: Record<string, LessonEn> = {
       [R`Is the fraction $\frac{1}{3}$ equal to $\frac{2}{6}$?`, R`Yes, the two fractions are equal.`, R`Multiplying the numerator and denominator of the first fraction by $2$ gives the second.`],
       [R`Simplify $\frac{4}{10}$.`, R`In lowest terms it is $\frac{2}{5}$.`, R`Divide the numerator and denominator by the common factor $2$. The fraction's value does not change.`],
       [R`Are the fractions $\frac{3}{5}$ and $\frac{6}{10}$ equal?`, R`Yes.`, R`Multiplying the numerator and denominator of $\frac{3}{5}$ by $2$ gives $\frac{6}{10}$.`],
+      [R`Find the number $x$ such that $\frac{5}{9}=\frac{x}{36}$.`, R`The value of $x$ is $20$.`, R`The denominator $9$ times $4$ is $36$, so the numerator $5$ is also multiplied by $4$: $5\times 4=20$.`],
     ],
   },
   "so-sanh-phan-4": {
@@ -82,6 +85,7 @@ export const g4En: Record<string, LessonEn> = {
       [R`Compare $\frac{1}{2}$ and $\frac{1}{3}$.`, R`The fraction $\frac{1}{2}$ is bigger.`, R`With the common denominator $6$ they become $\frac{3}{6}$ and $\frac{2}{6}$. The bigger numerator gives the bigger fraction.`],
       [R`Work out $\frac{2}{3}:\frac{4}{5}$.`, R`The quotient is $\frac{5}{6}$.`, R`Multiply $\frac{2}{3}$ by the upside-down fraction $\frac{5}{4}$, then simplify.`],
       [R`Work out $\frac{2}{8}+\frac{1}{8}$.`, R`The sum is $\frac{3}{8}$.`, R`With the same denominator, add the numerators and keep the denominator. This is addition, not multiplication.`],
+      [R`There are $\frac{3}{4}$ of a litre of water shared into cups, each cup holding $\frac{1}{8}$ of a litre. How many cups are there?`, R`There are $6$ cups.`, R`The number of cups is $\frac{3}{4}:\frac{1}{8}=\frac{3}{4}\times 8=6$.`],
     ],
   },
   "quy-dong": {
@@ -102,6 +106,7 @@ export const g4En: Record<string, LessonEn> = {
       [R`Simplify $\frac{6}{8}$.`, R`In lowest terms it is $\frac{3}{4}$.`, R`Divide the numerator and denominator by $2$ to get $\frac{3}{4}$.`],
       [R`Write $\frac{2}{5}$ as a fraction with denominator $10$. What is the new numerator?`, R`The new numerator is $4$.`, R`Multiply the numerator and denominator by $2$, because $5\times 2=10$.`],
       [R`Bring $\frac{3}{4}$ and $\frac{5}{6}$ to the common denominator $12$. What is the new numerator of the first fraction?`, R`The new numerator is $9$.`, R`The denominator $4$ times $3$ is $12$, so the numerator is also multiplied by $3$: $3\times 3=9$.`],
+      [R`Bring $\frac{5}{6}$ and $\frac{3}{8}$ to a common denominator, using the smallest one possible. What is that common denominator?`, R`The smallest common denominator is $24$.`, R`The common denominator must be divisible by $6$ and by $8$. The smallest such number is $24$, because $24=6\times 4=8\times 3$.`],
     ],
   },
   "cong-tru-phan-so": {
@@ -122,6 +127,7 @@ export const g4En: Record<string, LessonEn> = {
       [R`Work out $\frac{3}{5}-\frac{1}{5}$.`, R`The difference is $\frac{2}{5}$.`, R`With the same denominator $5$, subtract the numerators: $3-1=2$.`],
       [R`Work out $\frac{1}{4}+\frac{1}{2}$.`, R`The sum is $\frac{3}{4}$.`, R`Change $\frac{1}{2}$ to $\frac{2}{4}$, then add the numerators: $1+2=3$.`],
       [R`Work out $\frac{2}{5}\times\frac{1}{3}$.`, R`The product is $\frac{2}{15}$.`, R`Numerator times numerator gives $2$, and denominator times denominator gives $15$.`],
+      [R`Compute $\frac{2}{3}+\frac{3}{4}-\frac{1}{6}$.`, R`The result is $\frac{5}{4}$.`, R`Use the common denominator $12$: $\frac{8}{12}+\frac{9}{12}-\frac{2}{12}=\frac{15}{12}=\frac{5}{4}$.`],
     ],
   },
   "goc-4": {
@@ -142,6 +148,7 @@ export const g4En: Record<string, LessonEn> = {
       [R`How many degrees is a straight angle?`, R`A straight angle is $180^\circ$.`, R`Two right angles side by side on a line make a straight angle.`],
       [R`What kind of angle is $180^\circ$?`, R`It is a straight angle.`, R`The measure $180$ is exactly $90$ degrees more than a right angle and equals a straight angle.`],
       [R`Using a protractor, how many degrees is a right angle?`, R`A right angle is $90^\circ$.`, R`A right angle is half a straight angle. The protractor marks $90$ at this angle.`],
+      [R`A straight angle is split into two angles, and one of them is $110^\circ$. How many degrees is the other angle?`, R`The other angle is $70^\circ$.`, R`A straight angle is $180^\circ$, so the other angle is $180^\circ-110^\circ=70^\circ$, which is an acute angle.`],
     ],
   },
   "vuong-song": {
@@ -162,6 +169,7 @@ export const g4En: Record<string, LessonEn> = {
       [R`How many degrees is the angle between two perpendicular lines?`, R`The angle is $90^\circ$.`, R`A right angle is half a straight angle. A set square is used to draw it.`],
       [R`What is the perimeter of a parallelogram with sides $5$ and $3$?`, R`The perimeter is $16$.`, R`The two pairs of opposite sides are equal. The perimeter is twice the sum of two neighbouring sides.`],
       [R`A line is perpendicular to both of two parallel lines. What do those two right angles add up to?`, R`They add up to $180^\circ$, because each is $90^\circ$.`, R`A line perpendicular to one of two parallel lines is perpendicular to the other too. Two right angles make a straight angle.`],
+      [R`A parallelogram has a perimeter of $30$ cm and one side of $9$ cm. How many centimetres long is the adjacent side?`, R`The adjacent side is $6$ centimetres long.`, R`Half the perimeter is $30:2=15$ cm, so the adjacent side is $15-9=6$ cm long.`],
     ],
   },
   "trung-binh-4": {
@@ -182,6 +190,7 @@ export const g4En: Record<string, LessonEn> = {
       [R`What is the mean of $4, 6, 8$?`, R`The mean is $6$.`, R`The three numbers add up to $18$. Dividing by three numbers gives $6$.`],
       [R`Three numbers add up to $15$. What is their mean?`, R`The mean is $5$.`, R`Divide the total by how many numbers there are. Here there are exactly three.`],
       [R`What is the mean of $2$ and $8$?`, R`The mean is $5$.`, R`The two numbers add up to $10$. Dividing by $2$ gives $5$.`],
+      [R`The mean of three numbers is $12$. Two of the numbers are $10$ and $15$. What is the third number?`, R`The third number is $11$.`, R`The sum of the three numbers is $12\times 3=36$. The third number is $36-10-15=11$.`],
     ],
   },
   "bieu-do-cot-4": {
@@ -202,6 +211,7 @@ export const g4En: Record<string, LessonEn> = {
       [R`A chart has bars of $4, 4, 1$. Is there one single tallest bar?`, R`No. Two bars are both $4$ tall.`, R`The largest value appears twice, so there is no single tallest bar.`],
       [R`How many units taller is the bar of $8$ than the bar of $3$?`, R`It is $5$ units taller.`, R`The difference of the two heights is how much one bar stands above the other.`],
       [R`What do the three bars $1, 2, 3$ add up to?`, R`The total is $6$.`, R`Add the numbers read from the bar chart.`],
+      [R`A bar chart has four bars of height $12$, $7$, $9$ and $4$ units. By how many units is the tallest bar taller than the shortest one?`, R`It is taller by $8$ units.`, R`The tallest bar is $12$ and the shortest is $4$. The difference is $12-4=8$.`],
     ],
   },
   "nhan-hai-chu-so": {
@@ -222,6 +232,7 @@ export const g4En: Record<string, LessonEn> = {
       [R`Work out $12\times 11$.`, R`The product is $132$.`, R`We have $12\times 1=12$ and $12\times 10=120$, which add up to $132$.`],
       [R`Work out $45\times 20$.`, R`The product is $900$.`, R`Multiply $45$ by $2$ to get $90$, then add one $0$ because it is $2$ tens.`],
       [R`Each crate has $24$ bottles of water. How many bottles are in $15$ crates?`, R`There are $360$ bottles.`, R`We have $24\times 5=120$ and $24\times 10=240$, which add up to $360$.`],
+      [R`A school has $38$ classes and each class plants $27$ trees. How many trees does the whole school plant?`, R`The whole school plants $1\,026$ trees.`, R`Compute $38\times 27$: $38\times 20=760$ and $38\times 7=266$, which add up to $1\,026$.`],
     ],
   },
   "chia-hai-chu-so": {
@@ -242,6 +253,7 @@ export const g4En: Record<string, LessonEn> = {
       [R`Work out $240:12$.`, R`The quotient is $20$.`, R`Take $24$ divided by $12$ to get $2$, bring down $0$, which divided by $12$ is $0$; the quotient is $20$.`],
       [R`Work out $156:13$.`, R`The quotient is $12$.`, R`We have $13\times 12=156$, so the division is exact and the quotient is $12$.`],
       [R`Pack $375$ books into boxes of $25$. How many boxes are needed?`, R`You need $15$ boxes.`, R`We have $25\times 15=375$, so exactly $15$ boxes are filled.`],
+      [R`Dividing $500$ by $23$ gives the quotient $21$. What is the remainder?`, R`The remainder is $17$.`, R`We have $23\times 21=483$ and $500-483=17$. Since $17<23$, the number $17$ is indeed the remainder.`],
     ],
   },
   "tinh-chat": {
@@ -262,6 +274,7 @@ export const g4En: Record<string, LessonEn> = {
       [R`Work out $36+47+64$ quickly.`, R`The sum is $147$.`, R`Group $36$ with $64$ to make $100$, then add $47$ to get $147$.`],
       [R`Work out $8\times(10+5)$ in two ways.`, R`The result is $120$.`, R`First way: $8\times 15=120$. Second way: $8\times 10+8\times 5=80+40=120$.`],
       [R`Work out $17\times 6+17\times 4$ quickly.`, R`The result is $170$.`, R`Take $17$ as the common factor: $17\times(6+4)=17\times 10=170$.`],
+      [R`Compute quickly $25\times 37\times 4$.`, R`The result is $3\,700$.`, R`Swap the factors to pair $25\times 4=100$, then multiply by $37$: $100\times 37=3\,700$.`],
     ],
   },
   "tong-hieu": {
@@ -282,6 +295,7 @@ export const g4En: Record<string, LessonEn> = {
       [R`Two numbers have sum $100$ and difference $20$. What is the bigger number?`, R`The bigger number is $60$.`, R`Add the sum and the difference, then halve: $120:2=60$.`],
       [R`Two numbers have sum $50$ and difference $6$. What is the smaller number?`, R`The smaller number is $22$.`, R`Take the difference from the sum, then halve: $44:2=22$.`],
       [R`A class has $35$ pupils, with $3$ more girls than boys. How many girls are there?`, R`There are $19$ girls.`, R`The girls are the bigger number: $(35+3):2=19$.`],
+      [R`Two numbers have sum $84$, and the bigger one is $12$ more than the smaller one. What is their product?`, R`The product is $1\,728$.`, R`The bigger number is $(84+12):2=48$ and the smaller is $(84-12):2=36$. The product is $48\times 36=1\,728$.`],
     ],
   },
   "yen-ta-tan": {
@@ -302,6 +316,7 @@ export const g4En: Record<string, LessonEn> = {
       [R`Change $4$ quintals to kilograms.`, R`It is $400$ kilograms.`, R`Each quintal is $100$ kilograms, so four quintals is $400$ kilograms.`],
       [R`Change $2000$ kilograms to tonnes.`, R`It is $2$ tonnes.`, R`Every $1000$ kilograms is one tonne, so $2000$ kilograms is $2$ tonnes.`],
       [R`One lorry carries $2$ tonnes of rice and another carries $15$ quintals. How many quintals of rice do both lorries carry?`, R`Both lorries carry $35$ quintals of rice.`, R`Change $2$ tonnes to $20$ quintals, then add $15$ quintals to get $35$ quintals.`],
+      [R`A warehouse has $3$ tonnes $5$ quintals of rice and sells $12$ decakilograms. How many kilograms of rice are left?`, R`There are $3\,380$ kilograms of rice left.`, R`We have $3$ tonnes $5$ quintals, which is $3\,500$ kg, and $12$ decakilograms is $120$ kg, so $3\,500-120=3\,380$ kg are left.`],
     ],
   },
   "giay-the-ki": {
@@ -322,6 +337,7 @@ export const g4En: Record<string, LessonEn> = {
       [R`How many years are in two centuries?`, R`There are $200$ years.`, R`Each century has $100$ years, so two centuries have $200$ years.`],
       [R`Change $120$ seconds to minutes.`, R`It is $2$ minutes.`, R`Every $60$ seconds is one minute, so $120$ seconds is $2$ minutes.`],
       [R`Which century is the year $1945$ in?`, R`The year $1945$ is in the $20$th century.`, R`The years $1901$ to $2000$ make up the $20$th century, and $1945$ falls in that range.`],
+      [R`A song lasts $3$ minutes $25$ seconds. How many seconds long is the song?`, R`The song is $205$ seconds long.`, R`Convert: $3$ minutes is $3\times 60=180$ seconds, and adding $25$ seconds gives $205$ seconds.`],
     ],
   },
   "dien-tich-4": {
@@ -342,6 +358,7 @@ export const g4En: Record<string, LessonEn> = {
       [R`Change $5$ square metres to square decimetres.`, R`It is $500$ square decimetres.`, R`Each square metre is $100$ square decimetres, so five square metres is $500$.`],
       [R`Change $300$ square centimetres to square decimetres.`, R`It is $3$ square decimetres.`, R`Every $100$ square centimetres is one square decimetre.`],
       [R`A rectangular room is $5$ metres long and $4$ metres wide. What is its area in square metres?`, R`The area is $20$ square metres.`, R`Multiply the length by the width: $5\times 4=20$ square metres.`],
+      [R`A rectangular floor is $6$ m long and $4$ m wide. How many square decimetres is its area?`, R`The area is $2\,400$ square decimetres.`, R`The area is $6\times 4=24$ square metres. Since $1$ square metre is $100$ square decimetres, the area is $24\times 100=2\,400$.`],
     ],
   },
 };

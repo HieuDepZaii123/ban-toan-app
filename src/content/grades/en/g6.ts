@@ -23,6 +23,7 @@ export const g6En: Record<string, LessonEn> = {
       [R`Compute $(2+3)\cdot 4$.`, R`The value is $20$.`, R`The brackets force the two numbers to be added first. The sum $5$ times $4$ is $20$.`],
       [R`Compute $20-6:2$.`, R`The value is $17$.`, R`Division comes before subtraction. The quotient $3$ is subtracted from $20$.`],
       [R`Compute $8:2+1$.`, R`The value is $5$.`, R`Divide first to get $4$, then add $1$. Do not add $2$ and $1$ before dividing.`],
+      [R`Compute $36-4\cdot(2+3)^2:5$.`, R`The value is $16$.`, R`Do the brackets $2+3=5$, the power $5^2=25$, then $4\cdot 25:5=20$. Finally $36-20=16$.`],
     ],
   },
   "luy-thua": {
@@ -43,6 +44,7 @@ export const g6En: Record<string, LessonEn> = {
       [R`Compute $3^3$.`, R`The value is $27$.`, R`Three factors of $3$ multiplied. The product $3\cdot 3\cdot 3$ is $27$.`],
       [R`Compute $10^2$.`, R`The value is $100$.`, R`The square of $10$ is the product of two factors of $10$.`],
       [R`Compute $5^1$.`, R`The value is $5$.`, R`The exponent $1$ means exactly one factor, equal to the base itself.`],
+      [R`Write $2^3\cdot 2^4$ as a single power of $2$ and find its value.`, R`The product is $2^7=128$.`, R`To multiply powers with the same base, add the exponents: $3+4=7$, and $2^7=128$.`],
     ],
   },
   ucln: {
@@ -63,6 +65,7 @@ export const g6En: Record<string, LessonEn> = {
       [R`Find the greatest common divisor of $8$ and $12$.`, R`The greatest common divisor is $4$.`, R`The number $4$ divides both $8$ and $12$, and no larger positive common divisor exists.`],
       [R`Find the least common multiple of $4$ and $6$.`, R`The least common multiple is $12$.`, R`The number $12$ is the smallest positive multiple of both $4$ and $6$.`],
       [R`Is $135$ divisible by $9$? Use the sum of its digits.`, R`Yes, because the digit sum is $9$ and $135=9\cdot 15$.`, R`A number is divisible by $9$ when the sum of its digits is divisible by $9$.`],
+      [R`An is on duty every $6$ days and Binh is on duty every $8$ days. Today they are on duty together. After at least how many days will they be on duty together again?`, R`After at least $24$ days.`, R`The number of days must be a common multiple of $6$ and $8$. The least common multiple is $24$.`],
     ],
   },
   "so-nguyen-to": {
@@ -83,6 +86,7 @@ export const g6En: Record<string, LessonEn> = {
       [R`Is $15$ a prime number?`, R`No. The number $15$ is composite because $15=3\cdot 5$.`, R`The number $15$ has the divisor $3$, which is neither $1$ nor the number itself, so it is not prime.`],
       [R`Is $2$ a prime number?`, R`Yes. The number $2$ is the only even prime.`, R`The number $2$ is greater than $1$ and its only positive divisors are $1$ and $2$.`],
       [R`Check the factorisation $18=2\cdot 3^2$.`, R`It is correct, because $2\cdot 9=18$.`, R`Every factor is prime. The square of $3$ counts the factor $3$ twice.`],
+      [R`What is the smallest prime number greater than $50$?`, R`That number is $53$.`, R`The number $51=3\cdot 17$ and the number $52$ is divisible by $2$, so neither is prime. The number $53$ is not divisible by $2$, $3$, $5$ or $7$, so it is prime.`],
     ],
   },
   "cong-tru-nguyen": {
@@ -103,6 +107,7 @@ export const g6En: Record<string, LessonEn> = {
       [R`Compute $7+(-10)$.`, R`The sum is $-3$.`, R`Adding a negative number means subtracting its absolute value from $7$.`],
       [R`Compute $(-6)\cdot 2$.`, R`The product is $-12$.`, R`The factors have different signs, so the product is negative and equals $6\cdot 2$ in size.`],
       [R`Compute $(-8)-(-3)$.`, R`The difference is $-5$.`, R`Subtracting a negative number means adding its absolute value. From $-8$, adding $3$ gives $-5$.`],
+      [R`Compute $(-4)\cdot 5+(-3)\cdot(-6)$.`, R`The value is $-2$.`, R`We have $(-4)\cdot 5=-20$ and $(-3)\cdot(-6)=18$, which add up to $-20+18=-2$.`],
     ],
   },
   "tri-tuyet-doi": {
@@ -123,6 +128,7 @@ export const g6En: Record<string, LessonEn> = {
       [R`Find $|4|$ and $|-4|$.`, R`Both absolute values equal $4$.`, R`Opposite numbers are the same distance from $0$, so they have the same absolute value.`],
       [R`Which is larger, $-10$ or $-1$?`, R`The number $-1$ is larger than $-10$.`, R`The number $-1$ lies to the right of $-10$ on the number line. The difference of the absolute values gives the distance between them.`],
       [R`Compute $|-3|+|2|$.`, R`The sum is $5$.`, R`Each absolute value is non-negative. Adding $3$ and $2$ gives $5$.`],
+      [R`Compute $|-7|-|3-10|+|-2|$.`, R`The value is $2$.`, R`We have $|-7|=7$, $|3-10|=|-7|=7$ and $|-2|=2$, so the value is $7-7+2=2$.`],
     ],
   },
   "phan-am": {
@@ -143,6 +149,7 @@ export const g6En: Record<string, LessonEn> = {
       [R`Compute $\frac{2}{5}+\left(-\frac{1}{5}\right)$.`, R`The sum is $\frac{1}{5}$.`, R`With the same denominator, add the numerators. The numerator $2+(-1)$ is $1$.`],
       [R`Compute $\left(-\frac{3}{4}\right)\cdot\frac{2}{3}$.`, R`The product is $-\frac{1}{2}$.`, R`A negative fraction times a positive fraction gives a negative product. It simplifies to one half.`],
       [R`What is the opposite of $-\frac{5}{6}$?`, R`The opposite is $\frac{5}{6}$.`, R`The opposite of a negative number is the positive number with the same absolute value.`],
+      [R`Compute $\left(-\frac{2}{3}\right)\cdot\left(-\frac{9}{4}\right)$.`, R`The product is $\frac{3}{2}$.`, R`Both numbers are negative, so the product is positive: $\frac{2\cdot 9}{3\cdot 4}=\frac{18}{12}=\frac{3}{2}$.`],
     ],
   },
   "hon-so": {
@@ -163,6 +170,7 @@ export const g6En: Record<string, LessonEn> = {
       [R`Write $1\frac{1}{4}$ as a fraction.`, R`The fraction is $\frac{5}{4}$.`, R`One unit is four quarters. One more quarter makes five quarters.`],
       [R`Written as a mixed number, what whole part does $\frac{11}{4}$ have?`, R`The whole part is $2$, because $\frac{11}{4}=2\frac{3}{4}$.`, R`Divide the numerator by the denominator. The whole quotient is the whole part, and the remainder is the numerator of the fraction.`],
       [R`Compute $3\frac{1}{2}+1\frac{1}{2}$.`, R`The sum is $5$.`, R`Add the whole parts together and the fractions together. A half plus a half makes one whole.`],
+      [R`Compute $2\frac{1}{3}\cdot 1\frac{1}{2}$.`, R`The product is $\frac{7}{2}$, which is $3\frac{1}{2}$.`, R`Convert to fractions: $2\frac{1}{3}=\frac{7}{3}$ and $1\frac{1}{2}=\frac{3}{2}$. Multiplying gives $\frac{7}{3}\cdot\frac{3}{2}=\frac{7}{2}$.`],
     ],
   },
   "cong-tru-phan-so-6": {
@@ -183,6 +191,7 @@ export const g6En: Record<string, LessonEn> = {
       [R`Compute $\frac{3}{8}+\frac{1}{8}$.`, R`The sum is $\frac{1}{2}$.`, R`With the same denominator $8$, adding the numerators gives $\frac{4}{8}$, which simplifies to $\frac{1}{2}$.`],
       [R`Compute $\frac{5}{6}-\frac{1}{4}$.`, R`The difference is $\frac{7}{12}$.`, R`Common denominator $12$: $\frac{10}{12}-\frac{3}{12}=\frac{7}{12}$.`],
       [R`Compute $-\frac{1}{3}+\frac{1}{2}$.`, R`The sum is $\frac{1}{6}$.`, R`Common denominator $6$: $-\frac{2}{6}+\frac{3}{6}=\frac{1}{6}$.`],
+      [R`Compute $\frac{3}{4}-\frac{5}{6}+\frac{7}{12}$.`, R`The value is $\frac{1}{2}$.`, R`Use the common denominator $12$: $\frac{9}{12}-\frac{10}{12}+\frac{7}{12}=\frac{6}{12}=\frac{1}{2}$.`],
     ],
   },
   "nhan-chia-phan-so-6": {
@@ -203,6 +212,7 @@ export const g6En: Record<string, LessonEn> = {
       [R`Compute $\frac{3}{5}:\frac{9}{10}$.`, R`The quotient is $\frac{2}{3}$.`, R`Multiply by the reciprocal: $\frac{3}{5}\cdot\frac{10}{9}=\frac{30}{45}=\frac{2}{3}$.`],
       [R`Compute $-\frac{1}{2}\cdot\frac{4}{7}$.`, R`The product is $-\frac{2}{7}$.`, R`The factors have different signs, so the product is negative, and $\frac{4}{14}$ simplifies to $\frac{2}{7}$.`],
       [R`A class has $40$ students, and $\frac{2}{5}$ of them join a club. How many join?`, R`There are $16$ students who join.`, R`Multiply $40$ by $\frac{2}{5}$: $40$ divided by $5$ is $8$, then multiply by $2$.`],
+      [R`A tank holds $120$ litres of water. In the morning $\frac{1}{4}$ of the water is used, and in the afternoon $\frac{2}{3}$ of what remains is used. How many litres are left?`, R`There are $30$ litres of water left.`, R`After the morning, $120\cdot\frac{3}{4}=90$ litres are left. After the afternoon, $90\cdot\frac{1}{3}=30$ litres are left.`],
     ],
   },
   "thap-phan-am": {
@@ -223,6 +233,7 @@ export const g6En: Record<string, LessonEn> = {
       [R`Compute $-2.5+1$.`, R`The sum is $-1.5$.`, R`From $-2.5$, moving one unit in the positive direction reaches $-1.5$.`],
       [R`Which is larger, $-0.4$ or $-0.7$?`, R`The number $-0.4$ is larger.`, R`On the number line, $-0.4$ lies to the right of $-0.7$. A positive difference confirms the comparison.`],
       [R`Compute $|-1.5|$.`, R`The absolute value is $1.5$.`, R`The absolute value of a negative decimal is the opposite positive decimal.`],
+      [R`Compute $-3.6+(-2.4)-(-1.5)$.`, R`The value is $-4.5$.`, R`We have $-3.6+(-2.4)=-6$. Subtracting $-1.5$ means adding $1.5$, so $-6+1.5=-4.5$.`],
     ],
   },
   "uoc-luong": {
@@ -243,6 +254,7 @@ export const g6En: Record<string, LessonEn> = {
       [R`Round $46$ and $23$ to the nearest ten, then estimate their sum.`, R`The estimate is $50+20=70$.`, R`The number $46$ rounds to $50$ and $23$ rounds to $20$. Add the two round numbers.`],
       [R`What is the exact sum of $48$ and $37$?`, R`The exact sum is $85$.`, R`The estimate $90$ is only for checking. The exact sum is computed from the original numbers.`],
       [R`Estimate $62-18$ to the nearest ten.`, R`The estimate is $60-20=40$.`, R`Round each number before subtracting. The difference of the two round numbers is the estimate.`],
+      [R`Estimate $397+204$ by rounding to the nearest hundred. By how many units is the exact sum bigger than the estimate?`, R`The exact sum is bigger than the estimate by $1$ unit.`, R`Rounding gives $397\approx 400$ and $204\approx 200$, so the estimate is $600$. The exact sum is $601$, which is $1$ more.`],
     ],
   },
   "ti-so-phan-tram": {
@@ -263,6 +275,7 @@ export const g6En: Record<string, LessonEn> = {
       [R`Write the ratio $\frac{3}{5}$ as a percentage.`, R`The ratio is $60\%$.`, R`Multiply the fraction by $100$. Three fifths is sixty percent.`],
       [R`Compare $60\%$ and $50\%$. What is the difference in percentage points?`, R`The difference is $10$ percentage points, so $60\%$ is larger.`, R`Once two ratios are written as percentages, subtract the percentages.`],
       [R`Out of $40$ students, $8$ choose subject A. What is the percentage?`, R`The percentage is $20\%$.`, R`Dividing $8$ by $40$ gives $\frac{1}{5}$, then multiply by $100$.`],
+      [R`The price of an item rises from $80$ thousand dong to $92$ thousand dong. By what percentage does the price rise compared with the old price?`, R`The price rises by $15\%$.`, R`The price rises by $92-80=12$ thousand dong, and $\frac{12}{80}\cdot 100\%=15\%$.`],
     ],
   },
   "so-sanh-ti-so": {
@@ -283,6 +296,7 @@ export const g6En: Record<string, LessonEn> = {
       [R`What percentage is the ratio $\frac{1}{4}$?`, R`It is $25\%$.`, R`One quarter of $100$ is $25$.`],
       [R`Of the two ratios $\frac{4}{5}$ and $\frac{3}{4}$, which is larger?`, R`The ratio $\frac{4}{5}$ is larger, because $80\%>75\%$.`, R`Turn both ratios into percentages. The difference of $5$ percentage points shows which is larger.`],
       [R`If $25\%$ of a number is $10$, what is the whole number?`, R`The whole number is $40$.`, R`Knowing one part, divide by its percentage to find the whole.`],
+      [R`Class A has $21$ girls among $30$ students and class B has $17$ girls among $25$ students. By how many percentage points is the share of girls in class A higher than in class B?`, R`It is higher by $2$ percentage points.`, R`Class A has $\frac{21}{30}=70\%$ girls and class B has $\frac{17}{25}=68\%$ girls. The difference is $2$ percentage points.`],
     ],
   },
   "so-do-goc": {
@@ -303,6 +317,7 @@ export const g6En: Record<string, LessonEn> = {
       [R`Two angles are supplementary and adjacent. One is $35^\circ$. How many degrees is the other?`, R`The other angle is $145^\circ$.`, R`Adjacent supplementary angles add up to $180^\circ$. The other angle is $180^\circ$ minus the known one.`],
       [R`An angle of $90^\circ$ is split into an angle of $40^\circ$ and a remaining angle. How many degrees is the remaining angle?`, R`The remaining angle is $50^\circ$.`, R`The two parts add up to the original angle. Subtract the $40^\circ$ angle from the right angle.`],
       [R`Three adjacent angles of $20^\circ$, $30^\circ$ and $40^\circ$ are combined. How many degrees is the result?`, R`The combined angle is $90^\circ$.`, R`Add the three measures in turn. The sum is exactly a right angle.`],
+      [R`Three adjacent angles together form a straight angle. The first two are $50^\circ$ and $75^\circ$. How many degrees is the third angle?`, R`The third angle is $55^\circ$.`, R`A straight angle is $180^\circ$, so the third angle is $180^\circ-50^\circ-75^\circ=55^\circ$.`],
     ],
   },
   "hinh-deu": {
@@ -323,6 +338,7 @@ export const g6En: Record<string, LessonEn> = {
       [R`What is the perimeter of an equilateral triangle with side $6$?`, R`The perimeter is $18$.`, R`The three sides of an equilateral triangle are equal. Multiply the length of one side by $3$.`],
       [R`A regular shape has $6$ sides, each of length $4$. What is its perimeter?`, R`The perimeter is $24$.`, R`A regular shape has all sides equal. The perimeter is the number of sides times the length of one side.`],
       [R`A square has $4$ lines of symmetry and an equilateral triangle has $3$. What is the difference?`, R`The difference is $1$ line.`, R`Subtract the number of lines of the equilateral triangle from that of the square.`],
+      [R`A regular hexagon has perimeter $42$ centimetres. An equilateral triangle has sides equal to the hexagon's side. What is its perimeter?`, R`The perimeter of the triangle is $21$ centimetres.`, R`The side of the hexagon is $42:6=7$ cm. An equilateral triangle has $3$ sides, so its perimeter is $3\cdot 7=21$ cm.`],
     ],
   },
   "diem-duong": {
@@ -343,6 +359,7 @@ export const g6En: Record<string, LessonEn> = {
       [R`How many segments do four points, no three collinear, determine?`, R`There are $6$ segments.`, R`Each pair of points gives one segment. The number of pairs chosen from four points is $6$.`],
       [R`The segment $AB$ is $9$ centimetres long, the point $M$ lies between the endpoints, and $AM=4$ centimetres. How long is $MB$?`, R`The segment $MB$ is $5$ centimetres long.`, R`When a point lies between the endpoints, the whole segment is the sum of the two smaller segments.`],
       [R`A ray has one endpoint. How many endpoints do two rays with different endpoints have altogether?`, R`They have $2$ endpoints.`, R`Each ray has exactly one endpoint. Two rays with different endpoints have two endpoints.`],
+      [R`There are $5$ points and no three of them lie on one line. How many lines pass through two of these points?`, R`There are $10$ lines.`, R`Each pair of points determines exactly one line, so the number of lines is $\frac{5\cdot 4}{2}=10$.`],
     ],
   },
   "thu-thap": {
@@ -363,6 +380,7 @@ export const g6En: Record<string, LessonEn> = {
       [R`Assumed data. Three groups are counted $2$, $5$ and $1$ times. What is the sample size?`, R`The sample size is $8$.`, R`Add all three counts. The result is the number of observations collected.`],
       [R`Assumed data. A sample has $12$ values, and $7$ values of type one have been recorded. How many values of other types remain?`, R`There are $5$ values left.`, R`The rest is the sample size minus the number counted for type one.`],
       [R`Assumed data. Two people count the same sample and both get $9$. What is the difference between their counts?`, R`The difference is $0$; the two counts agree.`, R`Two collections of the same sample giving the same number have a difference of zero.`],
+      [R`Assumed data. A survey of $30$ students finds $12$ like A, $9$ like B and the rest like C. How many students like C?`, R`There are $9$ students who like C.`, R`The sample size is $30$, so the number who like C is $30-12-9=9$.`],
     ],
   },
   "bieu-dien-6": {
@@ -383,6 +401,7 @@ export const g6En: Record<string, LessonEn> = {
       [R`Assumed data. How many units taller is the bar of height $8$ than the bar of height $3$?`, R`It is $5$ units taller.`, R`The difference of the two heights is the gap shown on the chart.`],
       [R`Assumed data. Three bars have heights $1$, $1$ and $5$. Is there a single tallest bar?`, R`Yes. The bar of height $5$ is the single tallest bar.`, R`Two bars both have height $1$, and the remaining one is taller, so it is the single tallest.`],
       [R`Assumed data. What is the total of bars of heights $3$, $3$ and $4$?`, R`The total is $10$.`, R`Add the numbers read from the chart. Both bars of equal height are added.`],
+      [R`Assumed data. A bar chart has four bars of height $6$, $9$, $4$ and $11$. By how many units is the tallest bar above the mean of the four bars?`, R`The tallest bar is $3.5$ units above the mean.`, R`The four bars add up to $30$, so the mean is $7.5$. The tallest bar is $11-7.5=3.5$ units above it.`],
     ],
   },
   "xs-thuc-nghiem": {
@@ -403,6 +422,7 @@ export const g6En: Record<string, LessonEn> = {
       [R`Assumed data. In $10$ trials, the event happens $3$ times. What is the experimental probability?`, R`It is $\frac{3}{10}$.`, R`Divide the number of times it happens by the number of trials.`],
       [R`Assumed data. In $20$ trials heads came up $9$ times. How many times were tails, if each toss shows exactly one face?`, R`Tails came up $11$ times.`, R`Each trial shows exactly one face. The rest are tails.`],
       [R`Assumed data. In $5$ trials all $5$ were favourable. What is the experimental probability?`, R`It is $1$.`, R`When every trial is favourable the estimate is one. A larger sample might give a different number.`],
+      [R`Assumed data. A coin is tossed $50$ times and heads appears $28$ times, with exactly one face each time. What is the experimental probability of tails?`, R`It equals $\frac{11}{25}$.`, R`Tails appears $50-28=22$ times, so the experimental probability is $\frac{22}{50}=\frac{11}{25}$.`],
     ],
   },
 };

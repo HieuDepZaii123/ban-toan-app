@@ -21,6 +21,7 @@ const lop04Base: GradeBook = {
         lesson("phan-bang").drills[0]!,
         { ...lesson("phan-bang").drills[1]!, ask: {"kind": "reducedFraction", "numerator": 2, "denominator": 5} },
         lesson("phan-bang").drills[2]!,
+        lesson("phan-bang").drills[3]!,
       ] },
       lesson("so-sanh-phan-4"),
       bai(
@@ -40,6 +41,7 @@ const lop04Base: GradeBook = {
           { ...luyen(R`Rút gọn $\frac{6}{8}$.`, R`Phân số tối giản là $\frac{3}{4}$.`, [{ expr: "Rational(6,8)", expect: "Rational(3,4)" }], R`Chia cả tử và mẫu cho $2$ thì được $\frac{3}{4}$.`), ask: { kind: "reducedFraction", numerator: 3, denominator: 4 } },
           luyen(R`Viết $\frac{2}{5}$ thành phân số có mẫu $10$. Tử số mới bằng bao nhiêu?`, R`Tử số mới bằng $4$.`, [{ expr: "Rational(2,5)*10", expect: "4" }], R`Nhân cả tử và mẫu với $2$, vì $5\times 2=10$.`),
           luyen(R`Quy đồng $\frac{3}{4}$ và $\frac{5}{6}$ với mẫu chung $12$. Tử số mới của phân số thứ nhất bằng bao nhiêu?`, R`Tử số mới bằng $9$.`, [{ expr: "Rational(3,4)*12", expect: "9" }], R`Mẫu $4$ nhân $3$ được $12$, nên tử cũng nhân $3$: $3\times 3=9$.`),
+        luyen(R`Quy đồng mẫu số $\frac{5}{6}$ và $\frac{3}{8}$ với mẫu chung nhỏ nhất. Mẫu chung đó bằng bao nhiêu?`, R`Mẫu chung nhỏ nhất bằng $24$.`, [{ expr: "lcm(6,8)", expect: "24" }], R`Mẫu chung phải chia hết cho $6$ và $8$. Số nhỏ nhất như vậy là $24$, vì $24=6\times 4=8\times 3$.`),
         ],
         {
           whyTrue: R`Chia mỗi phần của hình thành các phần nhỏ bằng nhau thì số phần lấy và tổng số phần cùng gấp lên, lượng được lấy không đổi. Rút gọn là làm ngược lại, gộp các phần nhỏ thành phần lớn.`,
@@ -63,6 +65,7 @@ const lop04Base: GradeBook = {
           luyen(R`Tính $\frac{3}{5}-\frac{1}{5}$.`, R`Hiệu bằng $\frac{2}{5}$.`, [{ expr: "Rational(3,5)-Rational(1,5)", expect: "Rational(2,5)" }], R`Cùng mẫu $5$, lấy tử trừ tử: $3-1=2$.`),
           luyen(R`Tính $\frac{1}{4}+\frac{1}{2}$.`, R`Tổng bằng $\frac{3}{4}$.`, [{ expr: "Rational(1,4)+Rational(1,2)", expect: "Rational(3,4)" }], R`Đổi $\frac{1}{2}$ thành $\frac{2}{4}$, rồi cộng tử: $1+2=3$.`),
           luyen(R`Tính $\frac{2}{5}\times\frac{1}{3}$.`, R`Tích bằng $\frac{2}{15}$.`, [{ expr: "Rational(2,5)*Rational(1,3)", expect: "Rational(2,15)" }], R`Tử nhân tử được $2$, mẫu nhân mẫu được $15$.`),
+        luyen(R`Tính $\frac{2}{3}+\frac{3}{4}-\frac{1}{6}$.`, R`Kết quả bằng $\frac{5}{4}$.`, [{ expr: "Rational(2,3)+Rational(3,4)-Rational(1,6)", expect: "5/4" }], R`Quy đồng mẫu $12$: $\frac{8}{12}+\frac{9}{12}-\frac{2}{12}=\frac{15}{12}=\frac{5}{4}$.`),
         ],
         {
           whyTrue: R`Phân số cùng mẫu là các phần to bằng nhau, nên cộng chúng giống như cộng số quả táo. Nhân với $\frac{3}{4}$ là lấy ba phần tư của một lượng: mẫu nhân lên vì chia nhỏ thêm, tử nhân lên vì lấy nhiều phần.`,
@@ -81,11 +84,13 @@ const lop04Base: GradeBook = {
         { ...lesson("trung-binh-4").drills[0]!, prompt: "Trung bình cộng của $4;\\ 6;\\ 8$ bằng bao nhiêu?" },
         lesson("trung-binh-4").drills[1]!,
         lesson("trung-binh-4").drills[2]!,
+        lesson("trung-binh-4").drills[3]!,
       ] },
       { ...lesson("bieu-do-cot-4"), drills: [
         { ...lesson("bieu-do-cot-4").drills[0]!, prompt: "Biểu đồ có các cột $4;\\ 4;\\ 1$. Có một cột cao nhất duy nhất không?" },
         lesson("bieu-do-cot-4").drills[1]!,
         { ...lesson("bieu-do-cot-4").drills[2]!, prompt: "Ba cột $1;\\ 2;\\ 3$ có tổng bằng bao nhiêu?" },
+        lesson("bieu-do-cot-4").drills[3]!,
       ] },
     ]),
     chuong("bon-phep-tinh", "Bốn phép tính với số tự nhiên", [
@@ -106,6 +111,7 @@ const lop04Base: GradeBook = {
           luyen(R`Tính $12\times 11$.`, R`Tích bằng $132$.`, [{ expr: "12*11", expect: "132" }], R`Ta có $12\times 1=12$ và $12\times 10=120$, cộng lại được $132$.`),
           luyen(R`Tính $45\times 20$.`, R`Tích bằng $900$.`, [{ expr: "45*20", expect: "900" }], R`Nhân $45$ với $2$ được $90$, rồi thêm một chữ số $0$ vì nhân với $2$ chục.`),
           luyen(R`Mỗi thùng có $24$ chai nước. Hỏi $15$ thùng có bao nhiêu chai?`, R`Có $360$ chai.`, [{ expr: "24*15", expect: "360" }], R`Ta có $24\times 5=120$ và $24\times 10=240$, tổng là $360$.`),
+        luyen(R`Một trường có $38$ lớp, mỗi lớp trồng $27$ cây. Cả trường trồng được bao nhiêu cây?`, R`Cả trường trồng được $1\,026$ cây.`, [{ expr: "38*27", expect: "1026" }], R`Tính $38\times 27$: $38\times 20=760$ và $38\times 7=266$, cộng lại được $1\,026$.`),
         ],
         {
           whyTrue: R`Nhân với $23$ là lấy $23$ lần, gồm $3$ lần và $20$ lần. Tính riêng từng phần rồi cộng lại, đó là tính chất phân phối của phép nhân đối với phép cộng.`,
@@ -129,6 +135,7 @@ const lop04Base: GradeBook = {
           luyen(R`Tính $240:12$.`, R`Thương bằng $20$.`, [{ expr: "240/12", expect: "20" }], R`Lấy $24$ chia $12$ được $2$, hạ $0$ chia $12$ được $0$, thương là $20$.`),
           luyen(R`Tính $156:13$.`, R`Thương bằng $12$.`, [{ expr: "156/13", expect: "12" }], R`Ta có $13\times 12=156$, nên phép chia hết và thương là $12$.`),
           luyen(R`Xếp $375$ quyển sách vào các thùng, mỗi thùng $25$ quyển. Cần bao nhiêu thùng?`, R`Cần $15$ thùng.`, [{ expr: "375/25", expect: "15" }], R`Ta có $25\times 15=375$, nên xếp vừa đủ $15$ thùng.`),
+        luyen(R`Chia $500$ cho $23$ được thương là $21$. Số dư bằng bao nhiêu?`, R`Số dư bằng $17$.`, [{ expr: "500%23", expect: "17" }], R`Ta có $23\times 21=483$ và $500-483=17$. Vì $17<23$ nên $17$ đúng là số dư.`),
         ],
         {
           whyTrue: R`Phép chia hỏi số chia được lấy bao nhiêu lần thì vừa bằng số bị chia. Chia từng phần từ hàng cao xuống hàng thấp là trả lời câu hỏi đó theo từng chục, rồi từng đơn vị.`,
@@ -152,6 +159,7 @@ const lop04Base: GradeBook = {
           luyen(R`Tính nhanh $36+47+64$.`, R`Tổng bằng $147$.`, [{ expr: "36+47+64", expect: "147" }], R`Nhóm $36$ với $64$ được $100$, rồi cộng $47$ thành $147$.`),
           luyen(R`Tính $8\times(10+5)$ theo hai cách.`, R`Kết quả bằng $120$.`, [{ expr: "8*(10+5)", expect: "120" }, { expr: "8*10+8*5", expect: "120" }], R`Cách một: $8\times 15=120$. Cách hai: $8\times 10+8\times 5=80+40=120$.`),
           luyen(R`Tính nhanh $17\times 6+17\times 4$.`, R`Kết quả bằng $170$.`, [{ expr: "17*6+17*4", expect: "170" }], R`Đặt $17$ làm thừa số chung: $17\times(6+4)=17\times 10=170$.`),
+        luyen(R`Tính nhanh $25\times 37\times 4$.`, R`Kết quả bằng $3\,700$.`, [{ expr: "25*37*4", expect: "3700" }], R`Đổi chỗ để ghép $25\times 4=100$, rồi nhân với $37$: $100\times 37=3\,700$.`),
         ],
         {
           whyTrue: R`Xếp các chấm tròn thành $3$ hàng, mỗi hàng $5$ chấm. Đếm theo hàng được $3\times 5$, đếm theo cột được $5\times 3$, và số chấm vẫn như cũ. Tách mỗi hàng thành hai đoạn thì thấy tính chất phân phối.`,
@@ -175,6 +183,7 @@ const lop04Base: GradeBook = {
           luyen(R`Hai số có tổng $100$ và hiệu $20$. Số lớn bằng bao nhiêu?`, R`Số lớn bằng $60$.`, [{ expr: "(100+20)/2", expect: "60" }], R`Lấy tổng cộng hiệu rồi chia đôi: $120:2=60$.`),
           luyen(R`Hai số có tổng $50$ và hiệu $6$. Số bé bằng bao nhiêu?`, R`Số bé bằng $22$.`, [{ expr: "(50-6)/2", expect: "22" }], R`Lấy tổng trừ hiệu rồi chia đôi: $44:2=22$.`),
           luyen(R`Lớp có $35$ bạn, số bạn nữ nhiều hơn số bạn nam $3$ bạn. Lớp có bao nhiêu bạn nữ?`, R`Lớp có $19$ bạn nữ.`, [{ expr: "(35+3)/2", expect: "19" }], R`Số bạn nữ là số lớn: $(35+3):2=19$.`),
+        luyen(R`Hai số có tổng $84$ và số lớn hơn số bé $12$ đơn vị. Tích hai số bằng bao nhiêu?`, R`Tích hai số bằng $1\,728$.`, [{ expr: "((84+12)/2)*((84-12)/2)", expect: "1728" }], R`Số lớn là $(84+12):2=48$, số bé là $(84-12):2=36$. Tích là $48\times 36=1\,728$.`),
         ],
         {
           figure: "segment",
@@ -201,6 +210,7 @@ const lop04Base: GradeBook = {
           luyen(R`Đổi $4$ tạ ra kilôgam.`, R`Bằng $400$ kilôgam.`, [{ expr: "4*100", expect: "400" }], R`Mỗi tạ là $100$ kilôgam, bốn tạ là $400$ kilôgam.`),
           luyen(R`Đổi $2000$ kilôgam ra tấn.`, R`Bằng $2$ tấn.`, [{ expr: "2000/1000", expect: "2" }], R`Cứ $1000$ kilôgam là một tấn, nên $2000$ kilôgam là $2$ tấn.`),
           luyen(R`Một xe chở $2$ tấn gạo, xe khác chở $15$ tạ gạo. Cả hai xe chở bao nhiêu tạ gạo?`, R`Cả hai xe chở $35$ tạ gạo.`, [{ expr: "2*10+15", expect: "35" }], R`Đổi $2$ tấn thành $20$ tạ, rồi cộng $15$ tạ được $35$ tạ.`),
+        luyen(R`Một kho có $3$ tấn $5$ tạ gạo, bán đi $12$ yến. Kho còn lại bao nhiêu kilôgam gạo?`, R`Còn lại $3\,380$ kilôgam gạo.`, [{ expr: "3*1000+5*100-12*10", expect: "3380" }], R`Ta có $3$ tấn $5$ tạ là $3\,500$ kg, $12$ yến là $120$ kg, nên còn lại $3\,500-120=3\,380$ kg.`),
         ],
         {
           whyTrue: R`Các đơn vị đo khối lượng xếp theo bậc mười, giống các hàng của số tự nhiên. Mỗi đơn vị gấp $10$ lần đơn vị bé hơn liền sau nó.`,
@@ -224,6 +234,7 @@ const lop04Base: GradeBook = {
           luyen(R`Hai thế kỉ có bao nhiêu năm?`, R`Có $200$ năm.`, [{ expr: "2*100", expect: "200" }], R`Mỗi thế kỉ có $100$ năm, hai thế kỉ là $200$ năm.`),
           luyen(R`Đổi $120$ giây ra phút.`, R`Bằng $2$ phút.`, [{ expr: "120/60", expect: "2" }], R`Cứ $60$ giây là một phút, nên $120$ giây là $2$ phút.`),
           luyen(R`Năm $1945$ thuộc thế kỉ thứ mấy?`, R`Năm $1945$ thuộc thế kỉ thứ $20$.`, [{ expr: "floor(Rational(1945-1,100))+1", expect: "20" }], R`Các năm từ $1901$ đến $2000$ thuộc thế kỉ thứ $20$, và $1945$ nằm trong khoảng đó.`),
+        luyen(R`Một bài hát dài $3$ phút $25$ giây. Bài hát đó dài bao nhiêu giây?`, R`Bài hát dài $205$ giây.`, [{ expr: "3*60+25", expect: "205" }], R`Đổi $3$ phút là $3\times 60=180$ giây, cộng thêm $25$ giây thì được $205$ giây.`),
         ],
         {
           whyTrue: R`Thế kỉ thứ nhất bắt đầu từ năm $1$, không có năm $0$. Vì vậy mỗi thế kỉ kết thúc ở một năm tròn trăm, và năm tròn trăm thuộc về thế kỉ cũ.`,
@@ -247,6 +258,7 @@ const lop04Base: GradeBook = {
           luyen(R`Đổi $5$ mét vuông ra đềximét vuông.`, R`Bằng $500$ đềximét vuông.`, [{ expr: "5*100", expect: "500" }], R`Mỗi mét vuông bằng $100$ đềximét vuông, năm mét vuông là $500$.`),
           luyen(R`Đổi $300$ xentimét vuông ra đềximét vuông.`, R`Bằng $3$ đềximét vuông.`, [{ expr: "300/100", expect: "3" }], R`Cứ $100$ xentimét vuông là một đềximét vuông.`),
           luyen(R`Căn phòng hình chữ nhật dài $5$ mét và rộng $4$ mét. Diện tích căn phòng bằng bao nhiêu mét vuông?`, R`Diện tích bằng $20$ mét vuông.`, [{ expr: "5*4", expect: "20" }], R`Lấy chiều dài nhân chiều rộng: $5\times 4=20$ mét vuông.`),
+        luyen(R`Một nền nhà hình chữ nhật dài $6$ m, rộng $4$ m. Diện tích nền nhà bằng bao nhiêu đềximét vuông?`, R`Diện tích bằng $2\,400$ đềximét vuông.`, [{ expr: "6*4*100", expect: "2400" }], R`Diện tích là $6\times 4=24$ mét vuông. Vì $1$ mét vuông bằng $100$ đềximét vuông nên diện tích là $24\times 100=2\,400$.`),
         ],
         {
           figure: "rect",

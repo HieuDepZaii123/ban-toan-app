@@ -17,6 +17,7 @@ const lop06Base: GradeBook = {
         lesson("thu-tu-tinh").drills[0]!,
         { ...lesson("thu-tu-tinh").drills[1]!, prompt: "Tính $20-6:2$." },
         { ...lesson("thu-tu-tinh").drills[2]!, prompt: "Tính $8:2+1$." },
+        lesson("thu-tu-tinh").drills[3]!,
       ] },
       lesson("luy-thua"),
     ]),
@@ -48,6 +49,7 @@ const lop06Base: GradeBook = {
           luyen(R`Tính $\frac{3}{8}+\frac{1}{8}$.`, R`Tổng bằng $\frac{1}{2}$.`, [{ expr: "Rational(3,8)+Rational(1,8)", expect: "Rational(1,2)" }], R`Cùng mẫu $8$, cộng tử được $\frac{4}{8}$, rút gọn thành $\frac{1}{2}$.`),
           luyen(R`Tính $\frac{5}{6}-\frac{1}{4}$.`, R`Hiệu bằng $\frac{7}{12}$.`, [{ expr: "Rational(5,6)-Rational(1,4)", expect: "Rational(7,12)" }], R`Mẫu chung $12$: $\frac{10}{12}-\frac{3}{12}=\frac{7}{12}$.`),
           luyen(R`Tính $-\frac{1}{3}+\frac{1}{2}$.`, R`Tổng bằng $\frac{1}{6}$.`, [{ expr: "Rational(-1,3)+Rational(1,2)", expect: "Rational(1,6)" }], R`Mẫu chung $6$: $-\frac{2}{6}+\frac{3}{6}=\frac{1}{6}$.`),
+        luyen(R`Tính $\frac{3}{4}-\frac{5}{6}+\frac{7}{12}$.`, R`Giá trị bằng $\frac{1}{2}$.`, [{ expr: "Rational(3,4)-Rational(5,6)+Rational(7,12)", expect: "1/2" }], R`Quy đồng mẫu $12$: $\frac{9}{12}-\frac{10}{12}+\frac{7}{12}=\frac{6}{12}=\frac{1}{2}$.`),
         ],
         {
           whyTrue: R`Mẫu số cho biết đơn vị được chia thành mấy phần bằng nhau. Chỉ khi các phần to bằng nhau, tức cùng mẫu, thì cộng số phần mới có nghĩa.`,
@@ -71,6 +73,7 @@ const lop06Base: GradeBook = {
           luyen(R`Tính $\frac{3}{5}:\frac{9}{10}$.`, R`Thương bằng $\frac{2}{3}$.`, [{ expr: "Rational(3,5)/Rational(9,10)", expect: "Rational(2,3)" }], R`Nhân với nghịch đảo: $\frac{3}{5}\cdot\frac{10}{9}=\frac{30}{45}=\frac{2}{3}$.`),
           luyen(R`Tính $-\frac{1}{2}\cdot\frac{4}{7}$.`, R`Tích bằng $-\frac{2}{7}$.`, [{ expr: "Rational(-1,2)*Rational(4,7)", expect: "Rational(-2,7)" }], R`Hai thừa số khác dấu nên tích âm, và $\frac{4}{14}$ rút gọn thành $\frac{2}{7}$.`),
           luyen(R`Lớp có $40$ bạn, $\frac{2}{5}$ số bạn tham gia câu lạc bộ. Có bao nhiêu bạn tham gia?`, R`Có $16$ bạn tham gia.`, [{ expr: "40*Rational(2,5)", expect: "16" }], R`Lấy $40$ nhân $\frac{2}{5}$: chia $40$ cho $5$ được $8$, rồi nhân $2$.`),
+        luyen(R`Một bể chứa $120$ lít nước. Buổi sáng dùng $\frac{1}{4}$ số nước, buổi chiều dùng $\frac{2}{3}$ số nước còn lại. Bể còn bao nhiêu lít nước?`, R`Bể còn $30$ lít nước.`, [{ expr: "120*(1-Rational(1,4))*(1-Rational(2,3))", expect: "30" }], R`Sau buổi sáng còn $120\cdot\frac{3}{4}=90$ lít. Sau buổi chiều còn $90\cdot\frac{1}{3}=30$ lít.`),
         ],
         {
           whyTrue: R`Nhân với $\frac{1}{n}$ là chia thành $n$ phần bằng nhau rồi lấy một phần. Phép chia là phép ngược của phép nhân, nên chia cho $\frac{a}{b}$ là nhân với $\frac{b}{a}$, vì hai số này có tích bằng $1$.`,
