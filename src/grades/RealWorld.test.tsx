@@ -1,6 +1,7 @@
 import { cleanup, fireEvent, screen } from "@testing-library/react";
 import { afterEach, expect, test } from "vitest";
 import { GradeDesk } from "./GradeDesk.tsx";
+import { KnowledgeRead } from "../topic/KnowledgeRead.tsx";
 import { renderAt } from "../test/render.tsx";
 import { setLang } from "../lib/store.ts";
 import { saveInterfaceLanguage } from "../ui/interfaceLanguage.ts";
@@ -21,4 +22,14 @@ test("a lesson opens a real-world example and keeps its result behind a tap", as
   fireEvent.click(solution);
   expect(screen.getByText(/Kết quả:/)).toHaveTextContent("Kết quả: 21");
   expect(screen.getByRole("link", { name: "Tự làm một bài vận dụng khác" })).toHaveAttribute("href", "#van-dung");
+});
+
+test("each knowledge section of a topic ends with its own real-world example", async () => {
+  setLang("vi");
+  renderAt("/t/quadratic", <KnowledgeRead topicId="quadratic" />);
+  await screen.findAllByRole("article", { name: "Ví dụ thực tế", hidden: true }, { timeout: 10000 });
+  const cards = screen.getAllByRole("article", { name: "Ví dụ thực tế", hidden: true });
+  expect(cards.length).toBe(7);
+  expect(cards[0]).toHaveTextContent("Tia nước từ vòi phun");
+  expect(cards[0]!.closest("details.kn-section")?.querySelector("summary")).toHaveTextContent("Định nghĩa và hình dạng đồ thị");
 });

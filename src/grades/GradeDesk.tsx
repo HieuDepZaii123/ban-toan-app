@@ -1,7 +1,8 @@
 import { ChapterInsight } from "./ChapterInsight.tsx";
 import { matchesGradeAnswer } from "./gradeAnswer.ts";
 import { applicationFor } from "../content/grades/applications.ts";
-import { formatValue, realWorldFor } from "../content/grades/realWorld.ts";
+import { realWorldFor } from "../content/grades/realWorld.ts";
+import { RealWorldCard } from "../ui/RealWorldCard.tsx";
 import { Everyday } from "../content/i18n/Everyday.tsx";
 import { useReading } from "../content/i18n/useReading.ts";
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
@@ -26,7 +27,6 @@ import { GradeWidgetView } from "./GradeWidgets.tsx";
 import { doneCount, markDone, readDone } from "./progress.ts";
 import { gradeSimulation, titleFor } from "../simulations/catalog.ts";
 import "../simulations/links.css";
-import "./realWorld.css";
 
 const SimulationDesk = lazy(() => import("../simulations/SimulationDesk.tsx"));
 const LessonSolid = lazy(() => import("../workshop/SolidBench.tsx").then(module => ({ default: module.LessonSolid })));
@@ -311,17 +311,8 @@ function LessonView({ book, chapterId, chapterTitle, lesson, reading }: { chapte
         {lesson.widget ? <GradeWidgetView kind={lesson.widget} lang={lang} /> : null}
         {topic ? <p><A href={`/t/${topic.id}`}>{t(ui, `Mở chuyên đề ${topic.title}`, `Open the topic: ${topic.titleEn}`)}</A></p> : null}
       </article>
-      {realWorld && <article className="tool-card real-world" id="thuc-te" aria-labelledby="thuc-te-title">
-        <h2 id="thuc-te-title">Ví dụ thực tế</h2>
-        <p className="real-world-field">{realWorld.field}</p>
-        <p><MathText text={realWorld.situation} /></p>
-        <details>
-          <summary>Xem cách dùng kiến thức của bài</summary>
-          <p><MathText text={realWorld.solution} /></p>
-          <p className="real-world-value">Kết quả: <strong>{formatValue(realWorld.value)}</strong></p>
-        </details>
-        {application ? <p className="lecture-note"><a href="#van-dung">Tự làm một bài vận dụng khác</a></p> : null}
-      </article>}
+      {realWorld && <RealWorldCard example={realWorld} id="thuc-te"
+        more={application ? { href: "#van-dung", label: "Tự làm một bài vận dụng khác" } : undefined} />}
       {lab && <Suspense fallback={null}><ModelLab key={lesson.id} lab={lab} lang={lang} /></Suspense>}
       {lesson.examples.map((example, index) => (
         <ExampleBlock key={example.prompt} example={example} index={index} />

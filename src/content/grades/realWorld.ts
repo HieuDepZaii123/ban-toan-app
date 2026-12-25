@@ -3,9 +3,9 @@
  * Mỗi dòng gồm lĩnh vực, tình huống, lời giải và phép tính kiểm tra. Kết quả hiện cho người học được tính từ phép tính
  * kiểm tra, và scripts/real-world.test.ts kiểm tra lời giải ghi đúng con số đó.
  */
-export type RealWorld = { field: string; situation: string; solution: string; value: number };
+import { realWorldOf, type RealWorld, type RealWorldRow as Row } from "../realWorldCalc.ts";
 
-type Row = [field: string, situation: string, solution: string, calc: string];
+export { evaluateCalc, formatValue, type RealWorld } from "../realWorldCalc.ts";
 
 // Khóa theo mã lớp và mã bài, giống applications.ts.
 export const realWorldRows: Record<string, Row> = {
@@ -332,23 +332,6 @@ export const realWorldRows: Record<string, Row> = {
   "12/ung-dung-xs-12": ["Xét nghiệm nhanh", "Bệnh có ở 2% dân số. Que thử dương tính với 95% người bệnh và 5% người khỏe. Một người dương tính, xác suất mắc bệnh?", "Ta có $\\frac{0{,}019}{0{,}019+0{,}049}\\approx 0{,}28$. Kết quả dương tính cần xét nghiệm lại.", "Math.round(0.019/(0.019+0.049)*100)/100"],
 };
 
-/** Phép tính kiểm tra chỉ gồm số, phép toán và vài hàm của Math. */
-const SAFE = /^[\d\s+\-*/().,]*(?:(?:Math\.(?:sqrt|round|ceil|floor|max|min|abs|hypot|log|log10|exp|sin|cos|asin|atan|PI|SQRT2))[\d\s+\-*/().,]*)*$/;
-
-export function evaluateCalc(calc: string): number {
-  if (!SAFE.test(calc)) throw new Error(`Phép tính kiểm tra không hợp lệ: ${calc}`);
-  return Number(new Function(`return (${calc});`)());
-}
-
-/** Viết số theo kiểu Việt Nam: dấu phẩy thập phân, tối đa bốn chữ số sau dấu phẩy. */
-export function formatValue(value: number): string {
-  const rounded = Math.round(value * 10000) / 10000;
-  return String(rounded).replace("-", "−").replace(".", ",");
-}
-
 export function realWorldFor(grade: number, id: string): RealWorld | undefined {
-  const row = realWorldRows[`${grade}/${id}`];
-  if (!row) return undefined;
-  const [field, situation, solution, calc] = row;
-  return { field, situation, solution, value: evaluateCalc(calc) };
+  return realWorldOf(realWorldRows[`${grade}/${id}`]);
 }
