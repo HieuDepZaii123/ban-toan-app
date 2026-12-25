@@ -17,7 +17,8 @@ describe("bài giao trong đường dẫn", () => {
     expect(link).not.toContain("?");
   });
   it("không ghi đáp án vào đường dẫn", () => {
-    const text = atob(encodeAssignment(item).replace(/-/g, "+").replace(/_/g, "/") + "==");
+    const body = encodeAssignment(item).replace(/-/g, "+").replace(/_/g, "/");
+    const text = atob(body + "=".repeat((4 - (body.length % 4)) % 4));
     expect(text).not.toMatch(/answer|"a":/);
   });
   it("từ chối đường dẫn bị cắt hoặc câu không có", () => {
@@ -76,7 +77,7 @@ describe("sổ giao bài trên máy giáo viên", () => {
     expect(perQuestion([lan, wrong], answers)[0]).toEqual({ index: 0, right: 1, total: 2 });
     const csv = resultsCsv(item, [lan, wrong], answers);
     expect(csv.split("\n")).toHaveLength(3);
-    expect(csv).toMatch(/Lan,4,4,10,[^,]+,[A-D] đúng/);
+    expect(csv).toMatch(/Lan,4,4,10,"1,7",[A-D] đúng/);
   });
   it("đọc sổ hỏng thành sổ trống", () => {
     expect(parseClassBook("{hỏng")).toEqual({ assignments: [], results: {} });
