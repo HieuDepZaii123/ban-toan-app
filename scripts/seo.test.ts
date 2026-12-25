@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { Resvg } from "@resvg/resvg-js";
 import { JSDOM } from "jsdom";
+import { grade3Bookmarks } from "../src/content/grades/lessons.ts";
 import { sciences } from "../src/science/catalog.ts";
 import { renderSeoHead, resolveSeoSiteUrl } from "./seo-meta.ts";
 
@@ -48,6 +49,15 @@ assert.ok(locations.every((url) => new URL(url).origin === site.origin));
 // Verify every indexable page, not only the two homepages.
 const indexed = new Set(locations);
 assert.equal(indexed.size, locations.length, "Duplicate sitemap URLs");
+
+for (const prefix of ["kien-thuc/3", "en/kien-thuc/3"]) {
+  for (const [legacy, current] of grade3Bookmarks) {
+    const canonical = new URL(prefix + "/" + current, site).href;
+    assert.equal(doc(prefix + "/" + legacy + "/index.html").querySelector('link[rel="canonical"]')?.getAttribute("href"), canonical);
+    assert.ok(indexed.has(canonical));
+    assert.ok(!indexed.has(new URL(prefix + "/" + legacy, site).href));
+  }
+}
 
 // A missing escape in TeX can leave "5" visible while the percent sign is commented out.
 const zTest = doc("en/kien-thuc/12/z-test/index.html");

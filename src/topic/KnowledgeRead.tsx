@@ -1,3 +1,6 @@
+import { ConceptPractice } from "../ui/ConceptPractice.tsx";
+import { loadApplications } from "../content/applications/load.ts";
+import type { Applications } from "../content/applications/types.ts";
 import { uiText as t, useInterfaceLanguage } from "../ui/interfaceLanguage.ts";
 import { Everyday } from "../content/i18n/Everyday.tsx";
 import { useReading } from "../content/i18n/useReading.ts";
@@ -77,6 +80,8 @@ export function KnowledgeRead({ topicId }: { topicId: string }) {
   const enDict = reading.dict;
   const [loaded, setLoaded] = useState<{ id: string; data: TopicKnowledge | null } | null>(null);
 
+  const [practice, setPractice] = useState<{ id: string; bank: Applications }>();
+
   useEffect(() => {
     if (!hasKnowledge(topicId)) return;
     let live = true;
@@ -84,10 +89,21 @@ export function KnowledgeRead({ topicId }: { topicId: string }) {
       (data) => { if (live) setLoaded({ id: topicId, data }); },
       () => { if (live) setLoaded({ id: topicId, data: null }); },
     );
+    // An unavailable exercise chunk must not prevent reading the lesson offline.
+    void loadApplications(topicId).then((bank) => {
+      if (live) setPractice({ id: topicId, bank });
+    }).catch(() => { if (live) setPractice(undefined); });
     return () => { live = false; };
   }, [topicId]);
 
   const rawPack = loaded?.id === topicId ? loaded.data : null;
+  function exerciseFor(section: number, at: number) {
+    const original = rawPack?.sections[section];
+    const item = original?.items[at];
+    if (!original || !item || practice?.id !== topicId) return;
+    return practice.bank[original.title]?.[item.title ?? item.text];
+  }
+
   const pack = useMemo(
     () => (rawPack && lang === "en" && enDict ? localizeKnowledge(rawPack, enDict) : rawPack),
     [rawPack, lang, enDict],
@@ -182,6 +198,7 @@ export function KnowledgeRead({ topicId }: { topicId: string }) {
                 {item.title ? <b> <MathText text={item.title} />.</b> : null}{" "}
                 <MathText text={item.text} />
               </p>
+              <ConceptPractice exercise={exerciseFor(index, at)} name={item.title ?? section.title + " · " + (at + 1)} />
             </div>
           ))}
         </details>
