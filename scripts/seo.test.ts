@@ -50,6 +50,16 @@ assert.ok(locations.every((url) => new URL(url).origin === site.origin));
 const indexed = new Set(locations);
 assert.equal(indexed.size, locations.length, "Duplicate sitemap URLs");
 
+// Both language URLs must work without first navigating through the app.
+for (const lang of ["en", "vi"]) {
+  const path = (lang === "en" ? "/en" : "") + "/phan-tich-dinh-luong";
+  assert.ok(indexed.has(new URL(path, site).href), path);
+  const page = doc(path.slice(1) + "/index.html");
+  assert.equal(page.documentElement.lang, lang, path);
+  assert.ok(page.querySelector('#root') && page.querySelector('script[type="module"][src]'), path);
+  assert.equal(page.querySelector("h1")?.textContent, lang === "en" ? "Quantitative analysis" : "Phân tích định lượng");
+}
+
 for (const prefix of ["kien-thuc/3", "en/kien-thuc/3"]) {
   for (const [legacy, current] of grade3Bookmarks) {
     const canonical = new URL(prefix + "/" + current, site).href;

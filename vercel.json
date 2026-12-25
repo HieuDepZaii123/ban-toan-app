@@ -114,6 +114,14 @@
       "destination": "/index.html"
     },
     {
+      "source": "/phan-tich-dinh-luong",
+      "destination": "/phan-tich-dinh-luong/index.html"
+    },
+    {
+      "source": "/en/phan-tich-dinh-luong",
+      "destination": "/en/phan-tich-dinh-luong/index.html"
+    },
+    {
       "source": "/xuong-hinh",
       "destination": "/index.html"
     },
