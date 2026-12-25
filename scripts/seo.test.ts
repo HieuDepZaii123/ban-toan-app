@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { Resvg } from "@resvg/resvg-js";
 import { JSDOM } from "jsdom";
+import { grade3Bookmarks } from "../src/content/grades/lessons.ts";
 import { sciences } from "../src/science/catalog.ts";
 import { renderSeoHead, resolveSeoSiteUrl } from "./seo-meta.ts";
 
@@ -57,6 +58,15 @@ for (const lang of ["en", "vi"]) {
   assert.equal(page.documentElement.lang, lang, path);
   assert.ok(page.querySelector('#root') && page.querySelector('script[type="module"][src]'), path);
   assert.equal(page.querySelector("h1")?.textContent, lang === "en" ? "Quantitative analysis" : "Phân tích định lượng");
+}
+
+for (const prefix of ["kien-thuc/3", "en/kien-thuc/3"]) {
+  for (const [legacy, current] of grade3Bookmarks) {
+    const canonical = new URL(prefix + "/" + current, site).href;
+    assert.equal(doc(prefix + "/" + legacy + "/index.html").querySelector('link[rel="canonical"]')?.getAttribute("href"), canonical);
+    assert.ok(indexed.has(canonical));
+    assert.ok(!indexed.has(new URL(prefix + "/" + legacy, site).href));
+  }
 }
 
 // A missing escape in TeX can leave "5" visible while the percent sign is commented out.
