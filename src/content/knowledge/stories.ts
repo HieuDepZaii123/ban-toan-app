@@ -199,4 +199,44 @@ export const KNOWLEDGE_STORIES: Readonly<Record<string, KnowledgeStory>> = {
       "Bàn Toán's Common distributions simulation lets you adjust parameters and compare shapes side by side instead of staring at a table of formulas. When sampling with or without replacement gets muddled, the written-solution checker flags the model's condition right away.",
     ],
   },
+  linalg: {
+    vi: [
+      "Một nhóm sinh viên cần chia ngân sách cho ba câu lạc bộ sao cho tổng tiền, số buổi và số người đều khớp với kế hoạch. Ba điều kiện thành một hệ ba phương trình. Khi viết hệ thành ma trận và khử Gauss, nhóm thấy ngay hệ có một nghiệm, vô số nghiệm hay vô nghiệm.",
+      "Trên trang Đại học của Bàn Toán, bạn đọc từng bước khử Gauss rồi quay một vectơ đơn vị trong hình động để thấy chỉ vài hướng giữ nguyên khi nhân với ma trận. Đó là các vectơ riêng, công cụ được dùng tiếp trong phép lặp và bình phương tối thiểu.",
+    ],
+    en: [
+      "A group of students must split a budget among three clubs so that the money, the number of sessions and the headcount all match the plan. The three conditions form a system of three equations. Written as a matrix and reduced by Gaussian elimination, the system shows at once whether it has one solution, infinitely many or none.",
+      "On the University page of Bàn Toán, you read each elimination step and then spin a unit vector in the animation to see that only a few directions keep their line under the matrix. Those are the eigenvectors, which the course reuses for repeated multiplication and least squares.",
+    ],
+  },
+  calculus: {
+    vi: [
+      "Một bạn muốn biết máy tính bỏ túi tính sin của một góc nhỏ bằng cách nào. Câu trả lời là chuỗi Taylor: cộng vài số hạng đầu đã cho kết quả rất sát. Giải tích đại học cho biết cần cộng bao nhiêu số hạng để sai số nhỏ hơn mức mong muốn.",
+      "Trang Đại học của Bàn Toán có hình động để bạn thêm từng số hạng Taylor và nhìn đường xấp xỉ bám sát đồ thị sin. Bạn cũng có thể cho một điểm đi ngược gradient từng bước nhỏ và xem nó xuống tới đáy thung lũng.",
+    ],
+    en: [
+      "A student wonders how a pocket calculator finds the sine of a small angle. The answer is a Taylor series: adding the first few terms already gives a very close result. University calculus tells you how many terms you need for the error to fall below a chosen bound.",
+      "The University page of Bàn Toán has an animation where you add Taylor terms one by one and watch the approximation hug the sine graph. You can also send a point against the gradient in small steps and watch it reach the bottom of the valley.",
+    ],
+  },
+  stats: {
+    vi: [
+      "Một quán nước muốn biết trung bình mỗi khách mua bao nhiêu cốc nhưng chỉ ghi được một tuần. Định lí giới hạn trung tâm cho biết trung bình của mẫu dao động quanh giá trị thật theo một quy luật gần chuẩn, nên quán có thể nêu kèm một khoảng tin cậy thay vì một con số trơ trọi.",
+      "Trên trang Đại học của Bàn Toán, bạn cộng thêm xúc xắc và xem biểu đồ tổng dần thành hình chuông. Một hình động khác lấy nhiều mẫu liên tiếp để bạn thấy khoảng 95% số khoảng tin cậy phủ được trung bình thật.",
+    ],
+    en: [
+      "A drinks stall wants to know how many cups an average customer buys, but it has only one week of records. The central limit theorem says the sample mean fluctuates around the true value in a nearly normal pattern, so the stall can report a confidence interval instead of a bare number.",
+      "On the University page of Bàn Toán, you add dice and watch the histogram of their sum turn into a bell. Another animation draws sample after sample so you can see about 95% of the confidence intervals cover the true mean.",
+    ],
+  },
+  discrete: {
+    vi: [
+      "Một hồ cá được thả 200 con, mỗi tháng đàn cá tăng theo tỉ lệ với số cá đang có nhưng bị giới hạn bởi sức chứa của hồ. Phương trình vi phân logistic mô tả đúng quy luật đó và cho biết đàn cá sẽ dừng ở mức nào. Nửa còn lại của môn học là toán rời rạc, với đồ thị và phép đếm.",
+      "Trên trang Đại học của Bàn Toán, bạn tăng số bước Euler và xem đường gấp khúc bám sát nghiệm logistic thật. Một hình động khác thêm từng cạnh vào đồ thị để bạn thấy tổng bậc các đỉnh luôn tăng đúng 2.",
+    ],
+    en: [
+      "A pond is stocked with 200 fish. Each month the population grows in proportion to its size but is limited by the pond's capacity. The logistic differential equation captures that rule and tells you where the population will level off. The other half of the course is discrete mathematics, with graphs and counting.",
+      "On the University page of Bàn Toán, you raise the number of Euler steps and watch the polyline follow the exact logistic solution. Another animation adds edges to a graph one at a time so you can see the sum of degrees always rise by exactly 2.",
+    ],
+  },
 };
