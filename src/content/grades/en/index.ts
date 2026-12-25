@@ -1,3 +1,4 @@
+import { enText } from "../../i18n/en.ts";
 import type { GradeLesson } from "../types.ts";
 import type { LessonEn } from "./types.ts";
 import { g1En } from "./g1.ts";
@@ -71,7 +72,7 @@ export function lessonInEnglish(grade: number, lesson: GradeLesson): GradeLesson
     }),
     drills: lesson.drills.map((drill, i) => {
       const [prompt, answer, why, hints, options] = en.dr[i]!;
-      const ask = drill.ask?.kind === "choice" && options ? { ...drill.ask, options } : drill.ask?.kind === "truefalse" && options ? { ...drill.ask, statements: options } : drill.ask;
+      const ask = drill.ask?.kind === "choice" ? { ...drill.ask, options: options ?? drill.ask.options.map((option) => enText(null, option).replace(/\{,\}/g, ".")) } : drill.ask?.kind === "truefalse" && options ? { ...drill.ask, statements: options } : drill.ask;
       return { ...drill, prompt, answer, why, hints, ask };
     }),
   };

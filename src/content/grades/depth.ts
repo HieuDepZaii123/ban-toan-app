@@ -81,6 +81,39 @@ function numberAsk(drill: GradeDrill): number | null {
   return said ? value : null;
 }
 
+/**
+ * Câu hỏi đang chỉ có đáp án chữ: nếu là so sánh hai số hoặc hỏi có/không thì cho học sinh tự chọn
+ * thay vì chỉ xem đáp án.
+ */
+function choiceAsk(drill: GradeDrill): GradeDrill["ask"] | null {
+  const answer = drill.answer.trim();
+  const which = drill.prompt.match(/^Số nào (lớn|nhỏ) hơn,\s*\$(.+?)\$\s*hay\s*\$(.+?)\$\s*\?$/);
+  if (which) {
+    const [, , a = "", b = ""] = which;
+    const ia = answer.indexOf("$" + a + "$");
+    const ib = answer.indexOf("$" + b + "$");
+    if (ia < 0 && ib < 0) return null;
+    const first = ia >= 0 && (ib < 0 || ia < ib) ? 0 : 1;
+    return { kind: "choice", options: ["$" + a + "$", "$" + b + "$"], correct: first };
+  }
+  const compare = drill.prompt.match(/^(?:So sánh|Điền dấu giữa)\s*\$(.+?)\$\s*và\s*\$(.+?)\$\.$/);
+  if (compare) {
+    const [, a = "", b = ""] = compare;
+    const sign = answer.match(/\$[^$]*?([<>=])[^$]*?\$/)?.[1];
+    if (!sign) return null;
+    return {
+      kind: "choice",
+      options: ["$" + a + "<" + b + "$", "$" + a + ">" + b + "$", "$" + a + "=" + b + "$"],
+      correct: sign === "<" ? 0 : sign === ">" ? 1 : 2,
+    };
+  }
+  if (/\?$/.test(drill.prompt) && /(có phải|có thuộc|có nội tiếp|có là|đúng không|hay không|có .* không\s*\?$)/i.test(drill.prompt)) {
+    if (/^Có\b/.test(answer)) return { kind: "choice", options: ["Có.", "Không."], correct: 0 };
+    if (/^Không\b/.test(answer)) return { kind: "choice", options: ["Có.", "Không."], correct: 1 };
+  }
+  return null;
+}
+
 /** Thang độ khó 1–3 sao: câu đầu bám ví dụ, câu giữa đổi dạng, câu cuối vận dụng; bài nâng cao dịch lên một bậc. */
 function starsAt(index: number, count: number, hard: boolean): number {
   const base = (count <= 3 ? [1, 1, 2][index] : [1, 1, 2, 3][Math.min(index, 3)]) ?? 2;
@@ -100,7 +133,10 @@ export function deepen(book: GradeBook): GradeBook {
           const starred = drill.stars ? drill : { ...drill, stars: starsAt(index, all.length, hard) };
           if (starred.ask) return starred;
           const value = numberAsk(starred);
-          if (value === null) return starred;
+          if (value === null) {
+            const choice = choiceAsk(starred);
+            return choice ? { ...starred, ask: choice } : starred;
+          }
           return { ...starred, ask: { kind: "number" as const, value, tolerance: 0.001 } };
         });
         const written = noteFor(book.grade, lesson.id);

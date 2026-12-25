@@ -5,7 +5,7 @@ import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { cards } from "../content/cards.ts";
 import { findLesson, lessonsOf } from "../content/grades/lessons.ts";
 import { GRADES, hasGrade, loadGradeBook } from "../content/grades/load.ts";
-import type { GradeAsk, GradeBook, GradeDrill, GradeExample } from "../content/grades/types.ts";
+import type { GradeAsk, GradeBook, GradeDrill, GradeExample, GradeLesson } from "../content/grades/types.ts";
 import { localizeGradeBook } from "../content/i18n/en.ts";
 import { useGradeEn } from "../content/i18n/useEn.ts";
 import { plainMath } from "../lib/plainMath.ts";
@@ -318,7 +318,7 @@ function LessonView({ book, chapterId, chapterTitle, lesson: source }: { book: G
           <h2>{t(lang, "Tự luyện", "Practice")}</h2>
           <p className="lecture-note" role="status">{t(lang, `Đã đúng ${score}/${lesson.drills.length} bài`, `${score}/${lesson.drills.length} correct`)}</p>
           {lesson.drills.map((drill, index) => (
-            <DrillBlock
+            <DrillBlock lesson={lesson}
               key={drill.prompt}
               drill={drill}
               index={index}
@@ -363,14 +363,16 @@ function ExampleBlock({ example, index, lang, speech }: { example: GradeExample;
   );
 }
 
-function DrillBlock({ drill, index, lang, speech, correct, onCorrect }: { drill: GradeDrill; index: number; lang: Lang; speech: "vi" | "en"; correct: boolean; onCorrect: () => void }) {
+function DrillBlock({ drill, lesson, index, lang, speech, correct, onCorrect }: { drill: GradeDrill; lesson: GradeLesson; index: number; lang: Lang; speech: "vi" | "en"; correct: boolean; onCorrect: () => void }) {
   const [open, setOpen] = useState(false);
   const [hints, setHints] = useState(0);
   const [note, setNote] = useState("");
-  const hintList = drill.hints?.length ? drill.hints : ((drill.stars ?? 0) >= 2
-    ? [t(lang, "Gạch dưới dữ kiện và điều cần tìm, rồi nhìn lại ví dụ của bài để chọn cùng cách làm.", "Underline the given data and what you must find, then look back at the example of the lesson and pick the same method."),
-       t(lang, "Đối chiếu bước vừa làm với điều kiện của đề trước khi chọn đáp án.", "Check your last step against the conditions in the question before choosing your answer.")]
-    : undefined);
+  const idea = lesson.summary.split(/(?<=[.!?])\s+/)[0] ?? "";
+  const firstStep = lesson.examples[0]?.steps[0];
+  const hintList = drill.hints?.length ? drill.hints : [
+    ...(idea ? [t(lang, `Ý chính của bài: ${idea}`, `Main idea of the lesson: ${idea}`)] : []),
+    ...(firstStep ? [t(lang, `Bước đầu trong ví dụ của bài: ${firstStep.claim} ${firstStep.why}`, `First step of the lesson example: ${firstStep.claim} ${firstStep.why}`)] : []),
+  ];
   return (
     <div className="fitem">
       <p>
@@ -379,8 +381,8 @@ function DrillBlock({ drill, index, lang, speech, correct, onCorrect }: { drill:
         <MathText text={drill.prompt} />
       </p>
       <Speak speech={speech} text={drill.prompt} />
-      {drill.ask ? <AskForm ask={drill.ask} index={index} lang={lang} correct={correct} onCorrect={onCorrect} onNote={setNote} /> : null}
-      {note ? <p role="status" className={correct ? "ask-ok" : "ask-miss"}>{note}</p> : null}
+      {drill.ask ? <AskForm ask={drill.ask} index={index} lang={lang} correct={correct} onCorrect={onCorrect} pitfall={lesson.pitfalls} onNote={setNote} /> : null}
+      {note ? <p role="status" className={correct ? "ask-ok" : "ask-miss"}><MathText text={note} /></p> : null}
       {hintList && hints < hintList.length ? (
         <button type="button" className="text-btn" onClick={() => setHints((value) => value + 1)}>
           {t(lang, `Gợi ý ${hints + 1}`, `Hint ${hints + 1}`)}
@@ -413,7 +415,7 @@ function shownOrder(count: number, seed: string): number[] {
   return order;
 }
 
-function AskForm({ ask, index, lang, correct, onCorrect, onNote }: { ask: GradeAsk; index: number; lang: Lang; correct: boolean; onCorrect: () => void; onNote: (text: string) => void }) {
+function AskForm({ ask, index, lang, correct, onCorrect, onNote, pitfall }: { ask: GradeAsk; index: number; lang: Lang; correct: boolean; onCorrect: () => void; onNote: (text: string) => void; pitfall?: string | undefined }) {
   const [text, setText] = useState("");
   const [choice, setChoice] = useState(-1);
   const [marks, setMarks] = useState<(boolean | null)[]>(() => (ask.kind === "truefalse" ? ask.statements.map(() => null) : []));
@@ -433,7 +435,7 @@ function AskForm({ ask, index, lang, correct, onCorrect, onNote }: { ask: GradeA
       return;
     }
     const ok = ask.kind === "choice" ? choice === ask.correct : matchesGradeAnswer(text, ask);
-    onNote(ok ? t(lang, "Đúng rồi.", "Correct.") : t(lang, "Chưa đúng. Xem gợi ý rồi thử lại nhé.", "Not yet. Read a hint and try again."));
+    onNote(ok ? t(lang, "Đúng rồi.", "Correct.") : t(lang, `Chưa đúng. Lỗi hay gặp ở bài này: ${pitfall ?? "xem gợi ý rồi thử lại nhé."}`, `Not yet. A common slip in this lesson: ${pitfall ?? "read a hint and try again."}`));
     if (ok) onCorrect();
   }
   if (ask.kind === "truefalse") {
@@ -462,7 +464,7 @@ function AskForm({ ask, index, lang, correct, onCorrect, onNote }: { ask: GradeA
         {shownOrder(ask.options.length, `${index}|${ask.correct}|${ask.options.length}|${ask.options.map((o) => o.length).join(",")}`).map((optionIndex) => { const option = ask.options[optionIndex] ?? ""; return (
           <label key={option}>
             <input type="radio" name={`ask-${index}`} checked={choice === optionIndex} onChange={() => setChoice(optionIndex)} />
-            <MathText text={option} />
+            <MathText text={lang === "en" ? ({ "Có.": "Yes.", "Không.": "No." } as Record<string, string>)[option] ?? option : option} />
           </label>
         ); })}
         <button type="button" className="text-btn" onClick={check} disabled={correct}>{t(lang, "Kiểm tra", "Check")}</button>
