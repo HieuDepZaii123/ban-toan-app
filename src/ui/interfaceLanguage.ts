@@ -115,7 +115,7 @@ const labels: Record<string, [string, string]> = {
   "Mark my working": ["Corriger ma solution", "解答の採点"], "Miss book": ["Carnet d’erreurs", "間違いノート"],
   Assess: ["Évaluation", "実力診断"], Documents: ["Documents", "資料作成"], Workshop: ["Atelier", "図形工房"],
   Calculator: ["Calculatrice", "電卓"], About: ["À propos", "サイト紹介"], "Refer a friend": ["Inviter un ami", "友達を招待"],
-  Parents: ["Parents", "保護者向け"], Policy: ["Politique", "ポリシー"],
+  Parents: ["Parents", "保護者向け"], Assignments: ["Devoirs", "課題"], Policy: ["Politique", "ポリシー"],
   Search: ["Rechercher", "検索"], "Search (press / or Ctrl+K)": ["Rechercher (/ ou Ctrl+K)", "検索（/ または Ctrl+K）"],
   "Find a topic, formula, lesson…": ["Thème, formule, cours…", "単元・公式・授業を検索…"],
   Clear: ["Effacer", "クリア"], "Popular searches": ["Recherches fréquentes", "よく検索される語句"],

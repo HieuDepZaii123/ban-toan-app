@@ -1,0 +1,125 @@
+import type { Assignment, Result } from "./codec.ts";
+import { shownLetter } from "./bank.ts";
+
+/** Sổ giao bài của giáo viên, chỉ nằm trên máy này. */
+export const CLASSROOM_KEY = "ban-toan-classroom-v1";
+/** Bài đang làm của học sinh, theo từng mã bài. */
+export const attemptKey = (id: string) => `ban-toan-assignment-${id}`;
+
+export type ClassBook = { assignments: Assignment[]; results: Record<string, Result[]> };
+
+export type Attempt = { name: string; picks: Record<number, number>; startedAt: number; code?: string; seconds?: number };
+
+const empty = (): ClassBook => ({ assignments: [], results: {} });
+
+export function parseClassBook(raw: string | null): ClassBook {
+  if (!raw) return empty();
+  try {
+    const data = JSON.parse(raw) as Partial<ClassBook>;
+    return {
+      assignments: Array.isArray(data.assignments) ? data.assignments.filter((item) => item && typeof item.id === "string" && Array.isArray(item.ids)) : [],
+      results: data.results && typeof data.results === "object" ? data.results : {},
+    };
+  } catch {
+    return empty();
+  }
+}
+
+export function loadClassBook(): ClassBook {
+  try { return parseClassBook(localStorage.getItem(CLASSROOM_KEY)); } catch { return empty(); }
+}
+
+export function saveClassBook(book: ClassBook): void {
+  try { localStorage.setItem(CLASSROOM_KEY, JSON.stringify(book)); } catch { /* bộ nhớ tùy chọn */ }
+}
+
+export function addAssignment(book: ClassBook, item: Assignment): ClassBook {
+  return { ...book, assignments: [item, ...book.assignments.filter((old) => old.id !== item.id)] };
+}
+
+export function removeAssignment(book: ClassBook, id: string): ClassBook {
+  const results = { ...book.results };
+  delete results[id];
+  return { assignments: book.assignments.filter((item) => item.id !== id), results };
+}
+
+/**
+ * Thêm kết quả vào sổ. Cùng một tên nộp lại thì giữ bản nộp sau cùng, để học sinh gửi lại mã
+ * khi làm lại không bị đếm hai lần.
+ */
+export function addResults(book: ClassBook, id: string, incoming: Result[]): { book: ClassBook; added: number; replaced: number } {
+  const list = [...(book.results[id] ?? [])];
+  let added = 0;
+  let replaced = 0;
+  for (const result of incoming) {
+    const key = result.name.toLocaleLowerCase("vi");
+    const at = list.findIndex((old) => old.name.toLocaleLowerCase("vi") === key);
+    if (at === -1) {
+      list.push(result);
+      added += 1;
+    } else if (list[at].at !== result.at || list[at].picks.join() !== result.picks.join()) {
+      if (result.at >= list[at].at) list[at] = result;
+      replaced += 1;
+    }
+  }
+  return { book: { ...book, results: { ...book.results, [id]: list } }, added, replaced };
+}
+
+export function removeResult(book: ClassBook, id: string, name: string): ClassBook {
+  return { ...book, results: { ...book.results, [id]: (book.results[id] ?? []).filter((item) => item.name !== name) } };
+}
+
+export function loadAttempt(id: string): Attempt | null {
+  try {
+    const raw = localStorage.getItem(attemptKey(id));
+    if (!raw) return null;
+    const data = JSON.parse(raw) as Attempt;
+    return data && typeof data.name === "string" && data.picks && typeof data.picks === "object" ? data : null;
+  } catch {
+    return null;
+  }
+}
+
+export function saveAttempt(id: string, attempt: Attempt): void {
+  try { localStorage.setItem(attemptKey(id), JSON.stringify(attempt)); } catch { /* bộ nhớ tùy chọn */ }
+}
+
+export function clearAttempt(id: string): void {
+  try { localStorage.removeItem(attemptKey(id)); } catch { /* bộ nhớ tùy chọn */ }
+}
+
+/** Số câu đúng của một bài nộp. */
+export function rightCount(result: Result, answers: readonly number[]): number {
+  return result.picks.reduce((sum, pick, at) => sum + (pick === answers[at] ? 1 : 0), 0);
+}
+
+/** Tỉ lệ đúng từng câu trên cả lớp, theo thứ tự bài. */
+export function perQuestion(results: readonly Result[], answers: readonly number[]): Array<{ index: number; right: number; total: number }> {
+  return answers.map((answer, index) => ({
+    index,
+    right: results.filter((item) => item.picks[index] === answer).length,
+    total: results.length,
+  }));
+}
+
+const csvCell = (value: string | number) => {
+  const text = String(value);
+  return /[",\n;]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+};
+
+/** Bảng điểm CSV, mở được bằng Excel hoặc Google Trang tính. */
+export function resultsCsv(item: Assignment, results: readonly Result[], answers: readonly number[]): string {
+  const head = ["Tên", "Số câu đúng", "Số câu", "Điểm /10", "Thời gian (phút)", ...item.ids.map((_, at) => `Câu ${at + 1}`)];
+  const rows = results.map((result) => {
+    const right = rightCount(result, answers);
+    return [
+      result.name,
+      right,
+      item.ids.length,
+      (Math.round((right / item.ids.length) * 100) / 10).toString().replace(".", ","),
+      (Math.round(result.seconds / 6) / 10).toString().replace(".", ","),
+      ...result.picks.map((pick, at) => (pick < 0 ? "" : `${shownLetter(item.ids[at] ?? "", pick)}${pick === answers[at] ? " đúng" : " sai"}`)),
+    ];
+  });
+  return "\ufeff" + [head, ...rows].map((row) => row.map(csvCell).join(",")).join("\n");
+}

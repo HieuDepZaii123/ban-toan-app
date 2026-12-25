@@ -143,6 +143,7 @@ export function TodayPage() {
         <ul>
           <li><A href="/xuong-hinh">{t(lang, "Xưởng hình: dựng hình và kiểm chứng bằng Lean", "Workshop: build figures and check them with Lean")}</A></li>
           <li><A href="/khoa-hoc">{t(lang, "Khoa học: toán trong vật lý, dữ liệu và tài chính", "Science: maths in physics, data and finance")}</A></li>
+          <li><A href="/lop-hoc">{t(lang, "Giao bài cho lớp qua đường dẫn, không cần tài khoản", "Assign work to your class by link, no accounts")}</A></li>
           <li><A href="/soan-tai-lieu">{t(lang, "Soạn phiếu học cho lớp của bạn", "Make worksheets for your class")}</A></li>
           <li><A href="/phu-huynh">{t(lang, "Dành cho phụ huynh", "For parents")}</A></li>
         </ul>
