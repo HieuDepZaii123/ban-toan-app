@@ -22,6 +22,7 @@ export const g12Extra4En: Record<string, LessonEn> = {
       [R`At how many distinct points does the graph of $y=x^3-3x$ meet the line $y=-2$?`, R`At $2$ points.`, R`The equation $x^3-3x+2=(x-1)^2(x+2)=0$ has a double root $x=1$ and a simple root $x=-2$, so there are only two distinct points.`],
       [R`The graph of $y=x^2-1$ meets $y=x+1$ at two points. Find the y-coordinate of the intersection with positive x-coordinate.`, R`The y-coordinate is $3$.`, R`The equation $x^2-x-2=0$ has the positive root $x=2$, and $y=2+1=3$.`],
       [R`At how many distinct points does the graph of $y=x^4-2x^2$ meet the line $y=-1$?`, R`At $2$ points.`, R`The equation $x^4-2x^2+1=(x^2-1)^2=0$ has two double roots $x=\pm1$, so there are only two distinct common points.`],
+      [R`The graph of $y=\frac{x+1}{x-1}$ meets the line $y=x+1$ at two points. Find the distance between the two intersections.`, R`The distance equals $3\sqrt2$.`, R`The equation $\frac{x+1}{x-1}=x+1$ with $x\neq 1$ gives $(x+1)(x-2)=0$, so the two intersections are $(-1;\ 0)$ and $(2;\ 3)$, at distance $\sqrt{9+9}=3\sqrt2$.`],
     ],
   },
   "tuong-giao-tham-so": {
@@ -42,6 +43,7 @@ export const g12Extra4En: Record<string, LessonEn> = {
       [R`Find $m$ so that $y=2x+m$ is tangent to $y=x^2$.`, R`We obtain $m=-1$.`, R`The equation $x^2-2x-m=0$ has $\Delta=4+4m=0$ when $m=-1$, that is a double root.`],
       [R`How many integers $m$ in $[-5;\ 5]$ make $y=x+m$ meet $y=x^2$ at two distinct points?`, R`There are $6$ integers.`, R`The condition is $m>-\frac{1}{4}$, so $m\in\{0;\ 1;\ 2;\ 3;\ 4;\ 5\}$, which has $6$ numbers.`],
       [R`The line $y=mx+1$ meets the parabola $y=x^2$ at two points with x-coordinates $x_1$ and $x_2$. Find $x_1x_2$.`, R`The product is $-1$.`, R`The equation $x^2-mx-1=0$ has product of roots $\frac{c}{a}=-1$ by Vieta's formulas, for every $m$.`],
+      [R`The line $y=x+m$ meets the graph of $y=\frac{2x-1}{x+1}$ at two distinct points. Find the smallest positive integer value of $m$.`, R`The required value is $m=7$.`, R`The equation of x-coordinates gives $x^2+(m-1)x+m+1=0$ and $x=-1$ is not a root. We need $\Delta=m^2-6m-3>0$, and since $m$ is positive this means $m>3+2\sqrt3$. As $6<3+2\sqrt3<7$, the smallest positive integer is $7$.`],
     ],
   },
   "tiep-xuc-hai-do-thi": {
@@ -62,6 +64,7 @@ export const g12Extra4En: Record<string, LessonEn> = {
       [R`Find $m$ so that $y=x^2$ is tangent to $y=4x+m$.`, R`We obtain $m=-4$.`, R`The equation $x^2-4x-m=0$ has a double root when $\Delta=16+4m=0$, that is $m=-4$.`],
       [R`Find the positive value of $m$ for which $y=x^3$ is tangent to $y=12x+m$.`, R`We obtain $m=16$.`, R`We need $3x^2=12$, so $x=\pm2$, and $m=x^3-12x$ equals $-16$ for $x=2$ and $16$ for $x=-2$.`],
       [R`The graph of $y=x^3$ is tangent to the line $y=3x+2$. Find the x-coordinate of the point of tangency.`, R`The x-coordinate of the point of tangency is $-1$.`, R`The equation $x^3-3x-2=(x+1)^2(x-2)$ has the double root $x=-1$ so that is the point of tangency, while $x=2$ is the other intersection.`],
+      [R`The graph of $y=x^3+ax+b$ is tangent to the $Ox$ axis at the point with x-coordinate $1$. Find $a+b$.`, R`We have $a+b=-1$.`, R`The tangency conditions are $y(1)=0$ and $y'(1)=0$, that is $1+a+b=0$ and $3+a=0$, so $a=-3$ and $b=2$.`],
     ],
   },
   "tinh-tich-co-huong": {
@@ -82,6 +85,7 @@ export const g12Extra4En: Record<string, LessonEn> = {
       [R`Find the second coordinate of $\left[\vec a,\vec b\right]$ for $\vec a=(2;\ 1;\ 0)$ and $\vec b=(1;\ 3;\ 1)$.`, R`The second coordinate is $-2$.`, R`The second coordinate is $a_3b_1-a_1b_3=0\cdot1-2\cdot1=-2$.`],
       [R`Find $m$ so that $\vec a=(1;\ 2;\ m)$ and $\vec b=(2;\ 4;\ 6)$ are parallel.`, R`We obtain $m=3$.`, R`They are parallel when $\left[\vec a,\vec b\right]=\vec0$; the second coordinate is $m\cdot2-1\cdot6=0$, so $m=3$.`],
       [R`Find the length of $\left[\vec a,\vec b\right]$ for $\vec a=(3;\ 0;\ 0)$ and $\vec b=(0;\ 4;\ 0)$.`, R`The length is $12$.`, R`The cross product is $(0;\ 0;\ 12)$ because the two vectors are perpendicular with lengths $3$ and $4$.`],
+      [R`Compute the cross product $\left[\vec a,\vec b\right]$ for $\vec a=(1;\ 0;\ 2)$ and $\vec b=(3;\ 1;\ -1)$.`, R`The cross product equals $(-2;\ 7;\ 1)$.`, R`The first coordinate is $0\cdot(-1)-2\cdot1=-2$, the second is $2\cdot3-1\cdot(-1)=7$ and the third is $1\cdot1-0\cdot3=1$. The option $(-2;\ -7;\ 1)$ forgets the sign change in the middle coordinate, and $(2;\ -7;\ -1)$ is $\left[\vec b,\vec a\right]$.`, [], [R`$(-2;\ 7;\ 1)$`, R`$(-2;\ -7;\ 1)$`, R`$(2;\ -7;\ -1)$`]],
     ],
   },
   "dien-tich-tam-giac": {
@@ -102,6 +106,7 @@ export const g12Extra4En: Record<string, LessonEn> = {
       [R`Find the area of triangle $ABC$ with $A(0;\ 0;\ 0)$, $B(3;\ 0;\ 0)$, $C(0;\ 4;\ 0)$.`, R`The area is $6$.`, R`The cross product of $(3;\ 0;\ 0)$ and $(0;\ 4;\ 0)$ has length $12$, so $S=6$.`],
       [R`Find the area of triangle $ABC$ with $A(0;\ 0;\ 0)$, $B(1;\ 1;\ 0)$, $C(0;\ 1;\ 1)$.`, R`The area is $\frac{\sqrt3}{2}$.`, R`The cross product is $(1;\ -1;\ 1)$ with length $\sqrt3$, so $S=\frac{\sqrt3}{2}$.`],
       [R`Find the distance from $C(0;\ 3;\ 0)$ to the line $AB$ with $A(0;\ 0;\ 0)$ and $B(2;\ 0;\ 0)$.`, R`The distance is $3$.`, R`We have $\frac{|[\overrightarrow{AB},\overrightarrow{AC}]|}{|\overrightarrow{AB}|}=\frac{6}{2}=3$.`],
+      [R`Triangle $ABC$ has $A(1;\ 0;\ 1)$, $B(2;\ 1;\ 3)$ and $C(0;\ 2;\ 1)$. Find the length of the altitude from $A$ to the side $BC$.`, R`The length equals $\frac{\sqrt{29}}{3}$.`, R`We have $\left[\overrightarrow{AB},\overrightarrow{AC}\right]=(-4;\ -2;\ 3)$, so the area is $\frac{\sqrt{29}}{2}$. Since $BC=3$, the altitude equals $\frac{2S}{BC}=\frac{\sqrt{29}}{3}$.`],
     ],
   },
   "the-tich-hon-tap": {
@@ -122,6 +127,7 @@ export const g12Extra4En: Record<string, LessonEn> = {
       [R`The tetrahedron $OABC$ has $A(2;\ 0;\ 0)$, $B(0;\ 3;\ 0)$, $C(0;\ 0;\ 4)$. Find its volume.`, R`The volume is $4$.`, R`The triple product is $2\cdot3\cdot4=24$, so the volume is $\frac{24}{6}=4$.`],
       [R`The four points $A(0;\ 0;\ 0)$, $B(1;\ 0;\ 0)$, $C(0;\ 1;\ 0)$, $D(1;\ 1;\ m)$ are coplanar. Find $m$.`, R`We obtain $m=0$.`, R`The triple product of $\overrightarrow{AB}$, $\overrightarrow{AC}$, $\overrightarrow{AD}$ equals $m$, so they are coplanar when $m=0$.`],
       [R`A box has $\overrightarrow{AB}=(1;\ 0;\ 0)$, $\overrightarrow{AD}=(1;\ 2;\ 0)$, $\overrightarrow{AA'}=(0;\ 1;\ 3)$. Find its volume.`, R`The volume is $6$.`, R`The cross product of $\overrightarrow{AD}$ and $\overrightarrow{AA'}$ is $(6;\ -3;\ 1)$, and its dot product with $\overrightarrow{AB}$ is $6$.`],
+      [R`The tetrahedron $ABCD$ has $A(1;\ 0;\ 0)$, $B(0;\ 2;\ 0)$, $C(0;\ 0;\ 3)$ and $D(1;\ 1;\ 1)$. Find the length of the altitude from $D$ to the plane $(ABC)$.`, R`The length equals $\frac{5}{7}$.`, R`The volume is $V=\frac16\left|\overrightarrow{AB}\cdot\left[\overrightarrow{AC},\overrightarrow{AD}\right]\right|=\frac56$ and the base area is $S=\frac12\left|\left[\overrightarrow{AB},\overrightarrow{AC}\right]\right|=\frac72$. Hence the height is $h=\frac{3V}{S}=\frac57$.`],
     ],
   },
   "mp-qua-ba-diem": {

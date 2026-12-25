@@ -68,6 +68,7 @@ export const g12Extra2En: Record<string, LessonEn> = {
       [R`Find $m$ so that $y=x^3-6x^2+mx$ has two extreme points.`, R`The condition is $m<12$.`, R`The derivative $3x^2-12x+m$ has $\Delta'=36-3m>0$, so $m<12$.`],
       [R`Find $m$ so that $y=x^3+3x^2+mx$ has a minimum at $x=1$.`, R`We obtain $m=-9$.`, R`From $y'(1)=3+6+m=0$ we get $m=-9$, and $y''(1)=6+6=12>0$, so it is a minimum.`],
       [R`How many integers $m$ in $[-5;\ 5]$ make $y=x^3-3x^2+mx+1$ have two extreme points?`, R`There are $8$ integer values of $m$.`, R`The condition is $m<3$, so the integers from $-5$ to $2$ count: $2-(-5)+1=8$ numbers.`],
+      [R`Find $m$ so that the function $y=x^3-3mx^2+3(m^2-1)x$ has a maximum at $x=1$.`, R`The required value is $m=2$.`, R`From $y'(1)=3m^2-6m=0$ we get $m=0$ or $m=2$. Since $y''(1)=6-6m<0$ requires $m>1$, only $m=2$ is accepted, while for $m=0$ the point $x=1$ is a minimum.`],
     ],
   },
   "tiep-tuyen-hs": {
@@ -130,6 +131,7 @@ export const g12Extra2En: Record<string, LessonEn> = {
       [R`Compute $\displaystyle\int_{-3}^3 x^5\,dx$.`, R`The value is $0$.`, R`The function $x^5$ is odd, so its integral over a symmetric interval is $0$.`],
       [R`Compute $\displaystyle\int_{-2}^2 x^2\,dx$.`, R`The value is $\frac{16}{3}$.`, R`The function $x^2$ is even, so the integral equals $2\int_0^2 x^2\,dx=2\cdot\frac{8}{3}$.`],
       [R`Compute $\displaystyle\int_{-1}^1 (x^4+x^3)\,dx$.`, R`The value is $\frac{2}{5}$.`, R`The odd part $x^3$ gives $0$ and the even part gives $2\int_0^1 x^4\,dx=\frac{2}{5}$.`],
+      [R`The function $f$ is continuous and even on $\mathbb{R}$ with $\int_0^2 f(x)\,dx=5$. Find $\int_{-2}^{2}\left(2f(x)+3x^3\right)dx$.`, R`The value equals $20$.`, R`Since the function is even, $\int_{-2}^2 f(x)\,dx=2\cdot5=10$, while $3x^3$ is odd so its integral equals $0$. Hence the result is $2\cdot10+0=20$.`],
     ],
   },
   "dt-hai-do-thi": {
@@ -150,6 +152,7 @@ export const g12Extra2En: Record<string, LessonEn> = {
       [R`Find the area of the region bounded by $y=x^2$ and $y=4$.`, R`The area is $\frac{32}{3}$.`, R`The intersections are at $x=\pm2$ and $S=\int_{-2}^2(4-x^2)\,dx=16-\frac{16}{3}$.`],
       [R`Find the area of the region bounded by $y=x^2-2x$ and the axis $Ox$.`, R`The area is $\frac{4}{3}$.`, R`The intersections with $Ox$ are at $x=0$ and $x=2$, and the parabola is below the axis, so $S=\int_0^2(2x-x^2)\,dx$.`],
       [R`Find the area of the region bounded by $y=x^2$ and $y=x^3$.`, R`The area is $\frac{1}{12}$.`, R`The intersections are at $x=0$ and $x=1$, where $x^2\ge x^3$, so $S=\frac{1}{3}-\frac{1}{4}$.`],
+      [R`Let $m>0$. The region bounded by the parabola $y=x^2$ and the line $y=mx$ has area $\frac92$. Find $m$.`, R`The required value is $m=3$.`, R`The two graphs meet at $x=0$ and $x=m$, so $S=\int_0^m(mx-x^2)\,dx=\frac{m^3}{6}$. From $\frac{m^3}{6}=\frac92$ we get $m^3=27$, that is $m=3$.`],
     ],
   },
   "tp-huu-ti": {
@@ -170,6 +173,7 @@ export const g12Extra2En: Record<string, LessonEn> = {
       [R`Compute $\displaystyle\int_0^2\frac{1}{x+1}\,dx$.`, R`The value is $\ln3$.`, R`An antiderivative is $\ln|x+1|$, and $\ln3-\ln1=\ln3$.`],
       [R`Compute $\displaystyle\int_1^2\frac{3}{x}\,dx$.`, R`The value is $3\ln2$.`, R`An antiderivative is $3\ln|x|$, and $3\ln2-3\ln1=3\ln2$.`],
       [R`Compute $\displaystyle\int_0^1\frac{x}{x^2+1}\,dx$.`, R`The value is $\frac{1}{2}\ln2$.`, R`Write $\frac{x}{x^2+1}=\frac{1}{2}\cdot\frac{2x}{x^2+1}$, so the value is $\frac{1}{2}\ln2$.`],
+      [R`Compute $\displaystyle\int_0^1\frac{2x+3}{x+1}\,dx$.`, R`The value equals $2+\ln2$.`, R`Write $\frac{2x+3}{x+1}=2+\frac{1}{x+1}$, so the integral is $\left[2x+\ln(x+1)\right]_0^1=2+\ln2$.`],
     ],
   },
   "kc-hai-dt": {
@@ -190,6 +194,7 @@ export const g12Extra2En: Record<string, LessonEn> = {
       [R`The line $\Delta_1$ passes through $O$ with $\vec{u_1}=(2;\ 0;\ 0)$ and the line $\Delta_2$ passes through $B(1;\ 5;\ 4)$ with $\vec{u_2}=(0;\ 3;\ 0)$. Find the distance between them.`, R`The distance is $4$.`, R`The cross product is $(0;\ 0;\ 6)$, its dot product with $\overrightarrow{OB}$ is $24$ and its length is $6$, so $d=\frac{24}{6}=4$.`],
       [R`Two lines have $\vec{u_1}=(1;\ 2;\ 3)$ and $\vec{u_2}=(2;\ 4;\ 6)$. Can the formula for the distance between skew lines be used?`, R`No, because the vectors are parallel so the cross product is $\vec0$.`, R`The cross product is $\vec0$, so the denominator of the formula is $0$, and the lines are parallel or coincide.`, [], ["It can be used.", "It cannot be used."]],
       [R`Find the distance between $\Delta_1$ through $O(0;\ 0;\ 0)$ with $\vec{u_1}=(1;\ 0;\ 0)$ and $\Delta_2$ through $B(0;\ 0;\ 3)$ with $\vec{u_2}=(0;\ 1;\ 0)$.`, R`The distance is $3$.`, R`The cross product is $(0;\ 0;\ 1)$, its dot product with $\overrightarrow{OB}$ is $3$ and its length is $1$, so $d=3$.`],
+      [R`Find the distance between $\Delta_1$ through $O(0;\ 0;\ 0)$ with $\vec{u_1}=(2;\ 1;\ 2)$ and $\Delta_2$ through $B(1;\ 1;\ 4)$ with $\vec{u_2}=(1;\ 2;\ -2)$.`, R`The distance equals $\frac{4}{3}$.`, R`We have $\left[\vec{u_1},\vec{u_2}\right]=(-6;\ 6;\ 3)$ with length $9$ and $\overrightarrow{OB}\cdot\left[\vec{u_1},\vec{u_2}\right]=12$, so the distance equals $\frac{12}{9}=\frac43$.`],
     ],
   },
   "mat-cau-tx": {
@@ -210,6 +215,7 @@ export const g12Extra2En: Record<string, LessonEn> = {
       [R`Find the distance from $I(0;\ 0;\ 0)$ to the plane $2x+y+2z-9=0$.`, R`The distance is $3$.`, R`We have $\frac{|-9|}{\sqrt{4+1+4}}=\frac{9}{3}=3$.`],
       [R`Find the positive $D$ so that the plane $x+2y+2z+D=0$ is tangent to the sphere with centre $O$ and radius $3$.`, R`We obtain $D=9$.`, R`We need $\frac{|D|}{\sqrt{1+4+4}}=3$, that is $|D|=9$, and we take the positive value $D=9$.`],
       [R`Find the radius of the sphere with centre $I(1;\ 1;\ 1)$ tangent to the plane $x+y+z-6=0$ (answer in the form $\sqrt{3}$).`, R`The radius is $\sqrt{3}$.`, R`The radius equals the distance $\frac{|3-6|}{\sqrt{3}}=\frac{3}{\sqrt{3}}=\sqrt{3}$.`],
+      [R`The sphere with centre $I(1;\ 1;\ 2)$ and radius $\sqrt{13}$ meets the plane $(P):\ 2x-y+2z+1=0$ in a circle. Find the radius of that circle.`, R`The radius equals $3$.`, R`The distance from $I$ to $(P)$ is $\frac{|2-1+4+1|}{3}=2$, so the radius of the circle is $r=\sqrt{13-4}=3$.`],
     ],
   },
   "hinh-chieu-dx": {
@@ -231,6 +237,7 @@ export const g12Extra2En: Record<string, LessonEn> = {
       [R`Find $t$ for the point $M(2;\ 0;\ 0)$ and the plane $x+y+z-1=0$.`, R`The value is $t=\frac{1}{3}$.`, R`We have $\frac{2-1}{3}=\frac{1}{3}$.`],
       [R`Find the reflection $M'$ of $M(1;\ 2;\ 3)$ in the plane $x+y+z-9=0$ and then the sum of the three coordinates of $M'$.`, R`The sum of the coordinates is $12$, since $M'=(3;\ 4;\ 5)$.`, R`We have $t=\frac{6-9}{3}=-1$, so $M'=M-2t\vec{n}=(1;\ 2;\ 3)+2(1;\ 1;\ 1)=(3;\ 4;\ 5)$.`],
       [R`Find the x-coordinate of the projection of $M(2;\ 2;\ 2)$ onto the plane $x+y+z-3=0$.`, R`The x-coordinate is $1$.`, R`We have $t=\frac{3}{3}=1$ and the x-coordinate is $2-1\cdot1=1$.`],
+      [R`The point $N$ is the reflection of $M(1;\ 2;\ 3)$ in the plane $(P):\ 2x-y+2z-3=0$. Find the length $MN$.`, R`The length equals $2$.`, R`The distance from $M$ to $(P)$ equals $\frac{|2-2+6-3|}{3}=1$. Since $M$ and $N$ are symmetric about $(P)$, $MN=2\cdot1=2$.`],
     ],
   },
 };

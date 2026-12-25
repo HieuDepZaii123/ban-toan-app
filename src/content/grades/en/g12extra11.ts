@@ -68,6 +68,7 @@ export const g12Extra11En: Record<string, LessonEn> = {
       [R`Let $A$ be the origin $O$ and let $d$ pass through $P_0(3;\ 0;\ 0)$ with direction vector $(0;\ 3;\ 4)$. Find the largest distance from $O$ to a plane containing $d$.`, R`The largest distance equals $3$.`, R`Since $\overrightarrow{OP_0}\cdot\vec u=0$, the point $P_0$ is the projection of $O$ onto $d$ and the largest distance equals $OP_0=3$.`],
       [R`The plane $2x+y+2z+m=0$ with $m>0$ is tangent to the sphere $x^2+y^2+z^2=9$. Find $m$.`, R`We obtain $m=9$.`, R`The distance from $O$ is $\frac{m}{3}$ and must equal the radius $3$, so $m=9$.`],
       [R`Among the planes containing a line $d$, what property does the plane farthest from a point $A$ have?`, R`It is perpendicular to $AH$, where $H$ is the projection of $A$ onto $d$.`, R`The distance from $A$ to any plane containing $d$ does not exceed $AH$, with equality when the plane is perpendicular to $AH$.`, [], [R`It is perpendicular to $AH$ with $H$ the projection of $A$ onto $d$.`, R`It is parallel to $AH$.`, R`It passes through the point $A$.`]],
+      [R`Given $A(2;\ 0;\ 3)$ and the line $d:\ x=t,\ y=t,\ z=0$, write the equation of the plane containing $d$ that is farthest from $A$.`, R`The equation is $x-y+3z=0$.`, R`The projection of $A$ onto $d$ is $H(1;\ 1;\ 0)$, with $t=1$. The plane farthest from $A$ has $\overrightarrow{HA}=(1;\ -1;\ 3)$ as a normal vector and passes through $H$, so its equation is $x-y+3z=0$.`],
     ],
   },
   "cuc-tri-mat-cau": {
@@ -89,6 +90,7 @@ export const g12Extra11En: Record<string, LessonEn> = {
       [R`The sphere has centre $O$ and radius $3$, and $A(2;\ 3;\ 6)$. Find the least value of $MA$ for $M$ on the sphere.`, R`The least value equals $4$.`, R`We have $OA=7$, so the least value is $7-3=4$.`],
       [R`The sphere $x^2+y^2+z^2=4$ and $(P):\ 2x-y+2z-9=0$. Find the greatest distance from a point of the sphere to $(P)$.`, R`The greatest distance equals $5$.`, R`The distance from $O$ to $(P)$ is $3$, so the greatest distance is $3+2=5$.`],
       [R`Let the sphere be $x^2+y^2+z^2=4$ and $A(0;\ 0;\ 5)$. Decide whether each statement is true or false.`, R`Statements a, b and c are true, statement d is false.`, R`We have $OA=5$, so the least $MA$ equals $5-2=3$ and not $1$, the greatest equals $7$, and the point $(0;\ 0;\ 2)$ lies on the segment $OA$ so it gives the least value.`, [], [R`The point $(0;\ 0;\ 2)$ is the point of the sphere closest to $A$.`, R`The least value of $MA$ equals $3$.`, R`The greatest value of $MA$ equals $7$.`, R`The least value of $MA$ equals $1$.`]],
+      [R`Given $B(3;\ 0;\ 0)$, the point $M$ satisfying $OM=2MB$ moves on a sphere. Find the minimum value of $OM$.`, R`The minimum value equals $2$.`, R`From $OM^2=4MB^2$ we get $(x-4)^2+y^2+z^2=4$, the sphere with centre $I(4;\ 0;\ 0)$ and radius $2$. Hence the minimum of $OM$ is $OI-2=4-2=2$.`],
     ],
   },
 };

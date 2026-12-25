@@ -174,6 +174,17 @@ export const lop12: GradeBook = {
                 }
               ],
               "why": "Hiệu hai đầu mút cho thấy giá trị tại $3$ lớn hơn giá trị tại $0$, nhưng cả hai đều nhỏ hơn giá trị tại điểm dừng."
+            },
+            {
+              "prompt": "Tìm $m$ để giá trị nhỏ nhất của $f(x)=x^2-2x+m$ trên đoạn $[0;\\ 3]$ bằng $2$.",
+              "answer": "Giá trị cần tìm là $m=3$.",
+              "checks": [
+                {
+                  "expr": "solve(1**2-2*1+x-2, x)[0]",
+                  "expect": "3"
+                }
+              ],
+              "why": "Điểm dừng $x=1$ thuộc đoạn nên giá trị nhỏ nhất là $f(1)=m-1$, nhỏ hơn $f(0)=m$ và $f(3)=m+3$. Từ $m-1=2$ suy ra $m=3$."
             }
           ],
           "titleEn": "Maximum and minimum values on a closed interval",
@@ -351,6 +362,36 @@ export const lop12: GradeBook = {
                 }
               ],
               "why": "Điểm $2$ nằm bên phải $1$. Dấu dương khớp khoảng đồng biến bên phải."
+            },
+            {
+              "prompt": "Cho hàm số $y=-x^3+3x$. Xét tính đúng sai của từng ý.",
+              "answer": "Ý a đúng, ý b sai, ý c đúng, ý d sai.",
+              "checks": [
+                {
+                  "expr": "-(-1)**3+3*(-1)",
+                  "expect": "-2"
+                },
+                {
+                  "expr": "solve(-3*x**2+3, x)[1]",
+                  "expect": "1"
+                }
+              ],
+              "why": "Ta có $y'=-3x^2+3$ dương trên $(-1;\\ 1)$ và âm ở hai phía ngoài, nên $x=-1$ là cực tiểu với $y(-1)=-2$, còn $x=1$ mới là cực đại.",
+              "ask": {
+                "kind": "truefalse",
+                "statements": [
+                  "Hàm số đồng biến trên khoảng $(-1;\\ 1)$.",
+                  "Hàm số đồng biến trên khoảng $(1;\\ +\\infty)$.",
+                  "Giá trị cực tiểu của hàm số bằng $-2$.",
+                  "Hàm số đạt cực đại tại $x=-1$."
+                ],
+                "truth": [
+                  true,
+                  false,
+                  true,
+                  false
+                ]
+              }
             }
           ],
           "titleEn": "Variation tables and graphs",
@@ -714,6 +755,25 @@ export const lop12: GradeBook = {
                 }
               ],
               "why": "Tích bằng $0$ là điều kiện cần và đủ của hai vectơ vuông góc, khi dùng định nghĩa này."
+            },
+            {
+              "prompt": "Cho $A(1;\\ 2;\\ 0)$, $B(3;\\ 1;\\ 2)$ và $C(4;\\ 4;\\ 1)$. Tìm tọa độ điểm $D$ để $ABCD$ là hình bình hành.",
+              "answer": "Điểm $D(2;\\ 5;\\ -1)$.",
+              "checks": [
+                {
+                  "expr": "1+4-3",
+                  "expect": "2"
+                },
+                {
+                  "expr": "2+4-1",
+                  "expect": "5"
+                },
+                {
+                  "expr": "0+1-2",
+                  "expect": "-1"
+                }
+              ],
+              "why": "Hình bình hành $ABCD$ có $\\overrightarrow{AB}=\\overrightarrow{DC}$ nên $D=A+C-B=(1+4-3;\\ 2+4-1;\\ 0+1-2)=(2;\\ 5;\\ -1)$."
             }
           ],
           "titleEn": "Vectors in space",
@@ -783,6 +843,21 @@ export const lop12: GradeBook = {
                 }
               ],
               "why": "Mặt phẳng tọa độ ngang nhận trục cao làm một pháp tuyến."
+            },
+            {
+              "prompt": "Viết phương trình mặt phẳng trung trực của đoạn thẳng $AB$ với $A(0;\\ 1;\\ -1)$ và $B(2;\\ -1;\\ 1)$.",
+              "answer": "Phương trình là $x-y+z-1=0$.",
+              "checks": [
+                {
+                  "expr": "sqrt(2**2+(-2)**2+2**2)",
+                  "expect": "2*sqrt(3)"
+                },
+                {
+                  "expr": "-(1*Rational(0+2,2)-1*Rational(1+(-1),2)+1*Rational(-1+1,2))",
+                  "expect": "-1"
+                }
+              ],
+              "why": "Mặt phẳng đi qua trung điểm $M(1;\\ 0;\\ 0)$ và nhận $\\overrightarrow{AB}=(2;\\ -2;\\ 2)$ làm pháp tuyến. Chọn pháp tuyến $(1;\\ -1;\\ 1)$ thì phương trình có dạng $x-y+z+d=0$ với $d=-1$."
             }
           ],
           "titleEn": "Equations of a plane",
@@ -856,6 +931,17 @@ export const lop12: GradeBook = {
                 }
               ],
               "why": "Chỉ tung độ của chỉ phương khác $0$, nên tham số cộng vào đúng tung độ."
+            },
+            {
+              "prompt": "Đường thẳng $d:\\ x=t,\\ y=t,\\ z=t$ cắt mặt cầu $x^2+y^2+z^2=12$ tại hai điểm. Tính khoảng cách giữa hai giao điểm.",
+              "answer": "Khoảng cách bằng $4\\sqrt3$.",
+              "checks": [
+                {
+                  "expr": "2*sqrt(Rational(12,3))*sqrt(3)",
+                  "expect": "4*sqrt(3)"
+                }
+              ],
+              "why": "Thay vào phương trình mặt cầu được $3t^2=12$ nên $t=\\pm2$. Hai giao điểm là $(2;\\ 2;\\ 2)$ và $(-2;\\ -2;\\ -2)$, cách nhau $\\sqrt{3\\cdot4^2}=4\\sqrt3$."
             }
           ],
           "titleEn": "Lines and spheres",
@@ -1013,6 +1099,17 @@ export const lop12: GradeBook = {
                 }
               ],
               "why": "Ba nhóm kề nhau, mỗi nhóm dài $10$, phủ đoạn từ $0$ đến $30$."
+            },
+            {
+              "prompt": "Thời gian chạy (phút) của $20$ học sinh được ghép nhóm: $[0;\\ 5)$ có $4$ học sinh, $[5;\\ 10)$ có $8$ học sinh, $[10;\\ 15)$ có $6$ học sinh và $[15;\\ 20)$ có $2$ học sinh. Tính khoảng tứ phân vị.",
+              "answer": "Khoảng tứ phân vị bằng $\\frac{55}{8}$.",
+              "checks": [
+                {
+                  "expr": "Rational(25,2)-(5+Rational(5-4,8)*5)",
+                  "expect": "55/8"
+                }
+              ],
+              "why": "Ta có $Q_1=5+\\frac{5-4}{8}\\cdot5=\\frac{45}{8}$ và $Q_3=10+\\frac{15-12}{6}\\cdot5=\\frac{25}{2}$, nên $Q_3-Q_1=\\frac{25}{2}-\\frac{45}{8}=\\frac{55}{8}$."
             }
           ],
           "titleEn": "Range and interquartile range of grouped data",
@@ -1086,6 +1183,17 @@ export const lop12: GradeBook = {
                 }
               ],
               "why": "Độ lệch âm vẫn cho bình phương dương. Số $169$ được nhân với tần số $2$ trong tử của phương sai."
+            },
+            {
+              "prompt": "Thời gian chờ (phút) của khách được ghép nhóm: $[10;\\ 20)$ có $5$ khách, $[20;\\ 30)$ có $10$ khách và $[30;\\ 40)$ có $5$ khách. Tính độ lệch chuẩn.",
+              "answer": "Độ lệch chuẩn bằng $5\\sqrt2$.",
+              "checks": [
+                {
+                  "expr": "sqrt(Rational(5*(15-25)**2+10*(25-25)**2+5*(35-25)**2,20))",
+                  "expect": "5*sqrt(2)"
+                }
+              ],
+              "why": "Giá trị đại diện $15$, $25$, $35$ có trung bình $25$ nên phương sai là $\\frac{5\\cdot100+10\\cdot0+5\\cdot100}{20}=50$ và độ lệch chuẩn là $\\sqrt{50}=5\\sqrt2$."
             }
           ],
           "titleEn": "Variance and standard deviation of grouped data",
@@ -1511,6 +1619,17 @@ export const lop12: GradeBook = {
                 }
               ],
               "why": "Mẫu $P(B)$ khác $0$ nên được chia. Nếu mẫu bằng $0$ thì công thức không dùng được."
+            },
+            {
+              "prompt": "Gieo độc lập hai xúc xắc cân đối, phân biệt được. Biết tích hai số chấm là số chẵn, tính xác suất để tổng hai số chấm bằng $7$.",
+              "answer": "Xác suất bằng $\\frac{2}{9}$.",
+              "checks": [
+                {
+                  "expr": "Rational(6,36)/Rational(27,36)",
+                  "expect": "2/9"
+                }
+              ],
+              "why": "Tích lẻ chỉ khi cả hai mặt đều lẻ, có $3\\cdot3=9$ kết quả, nên tích chẵn có $36-9=27$ kết quả. Cả $6$ kết quả có tổng $7$ đều có một mặt chẵn nên xác suất là $\\frac{6}{27}=\\frac29$."
             }
           ],
           "titleEn": "Conditional probability",
@@ -1580,6 +1699,17 @@ export const lop12: GradeBook = {
                 }
               ],
               "why": "Nhân xác suất có điều kiện với xác suất của nhóm. Chưa cộng nhóm kia."
+            },
+            {
+              "prompt": "Ba phân xưởng sản xuất lần lượt $50\\%$, $30\\%$ và $20\\%$ số sản phẩm, với tỉ lệ sản phẩm lỗi tương ứng là $1\\%$, $2\\%$ và $5\\%$. Chọn ngẫu nhiên một sản phẩm. Tính xác suất sản phẩm đó bị lỗi.",
+              "answer": "Xác suất bằng $0{,}021$.",
+              "checks": [
+                {
+                  "expr": "Rational(50,100)*Rational(1,100)+Rational(30,100)*Rational(2,100)+Rational(20,100)*Rational(5,100)",
+                  "expect": "21/1000"
+                }
+              ],
+              "why": "Theo công thức xác suất toàn phần, $P=0{,}5\\cdot0{,}01+0{,}3\\cdot0{,}02+0{,}2\\cdot0{,}05=0{,}005+0{,}006+0{,}01=0{,}021$."
             }
           ],
           "titleEn": "The law of total probability",
@@ -1649,6 +1779,26 @@ export const lop12: GradeBook = {
                 }
               ],
               "why": "Khi cả hai biến cố đều có xác suất dương và biết B không làm thay đổi xác suất của A, công thức Bayes cho kết quả $P(B)$."
+            },
+            {
+              "prompt": "Có $30\\%$ học sinh học thêm. Trong nhóm học thêm có $80\\%$ đạt loại khá, trong nhóm không học thêm có $50\\%$ đạt loại khá. Chọn ngẫu nhiên một học sinh đạt loại khá. Xác suất học sinh đó có học thêm bằng bao nhiêu?",
+              "answer": "Xác suất bằng $\\frac{24}{59}$.",
+              "checks": [
+                {
+                  "expr": "Rational(30,100)*Rational(80,100)/(Rational(30,100)*Rational(80,100)+Rational(70,100)*Rational(50,100))",
+                  "expect": "24/59"
+                }
+              ],
+              "why": "Theo công thức Bayes, $P=\\frac{0{,}3\\cdot0{,}8}{0{,}3\\cdot0{,}8+0{,}7\\cdot0{,}5}=\\frac{0{,}24}{0{,}59}=\\frac{24}{59}$. Phương án $\\frac45$ đảo ngược điều kiện, còn $\\frac{6}{25}$ chỉ lấy tử số $0{,}24$ mà quên chia cho xác suất đạt khá.",
+              "ask": {
+                "kind": "choice",
+                "options": [
+                  "$\\frac{24}{59}$",
+                  "$\\frac45$",
+                  "$\\frac{6}{25}$"
+                ],
+                "correct": 0
+              }
             }
           ],
           "titleEn": "Bayes' formula",

@@ -44,6 +44,7 @@ export const g12En: Record<string, LessonEn> = {
       [R`On $[0,3]$, at which endpoint does $f(x)=-x^2+4x$ reach its minimum?`, R`At $x=0$, where the value is $0$.`, R`It has been compared with the stationary point and the other endpoint. The number $0$ is the smallest of the three values.`],
       [R`Does the stationary point of $f(x)=-x^2+4x$ lie in $[0,3]$?`, R`Yes, because $x=2$ lies between $0$ and $3$.`, R`A stationary point inside the interval must be compared together with the two endpoints.`],
       [R`Compute $f(3)-f(0)$ for $f(x)=-x^2+4x$.`, R`The difference is $3$.`, R`The difference shows the value at $3$ is larger than at $0$, but both are below the value at the stationary point.`],
+      [R`Find $m$ so that the minimum value of $f(x)=x^2-2x+m$ on the interval $[0;\ 3]$ equals $2$.`, R`The required value is $m=3$.`, R`The stationary point $x=1$ lies in the interval, so the minimum is $f(1)=m-1$, smaller than $f(0)=m$ and $f(3)=m+3$. From $m-1=2$ we get $m=3$.`],
     ],
   },
   "tiem-can": {
@@ -86,6 +87,7 @@ export const g12En: Record<string, LessonEn> = {
       [R`Compute $f(-1)$ and $f(1)$ for $f(x)=x^3-3x$.`, R`The values are $2$ and $-2$.`, R`These two values are the heights of the extrema, written in the value row of the variation table.`],
       [R`Is the derivative of $x^3-3x$ at $x=0$ negative or positive?`, R`The derivative is $-3$, so it is negative.`, R`The point $0$ lies between the two roots of the derivative. The negative sign confirms the graph goes down on the middle interval.`],
       [R`What is the derivative of $x^3-3x$ at $x=2$?`, R`The derivative is $9$, so the graph is rising.`, R`The point $2$ lies to the right of $1$. The positive sign matches the increasing interval on the right.`],
+      [R`Consider the function $y=-x^3+3x$. Decide whether each statement is true or false.`, R`Statements a and c are true, statements b and d are false.`, R`We have $y'=-3x^2+3$, positive on $(-1;\ 1)$ and negative outside it, so $x=-1$ is the minimum with $y(-1)=-2$, while $x=1$ is the maximum.`, [], [R`The function is increasing on $(-1;\ 1)$.`, R`The function is increasing on $(1;\ +\infty)$.`, R`The minimum value of the function equals $-2$.`, R`The function reaches its maximum at $x=-1$.`]],
     ],
   },
   "nguyen-ham": {
@@ -190,6 +192,7 @@ export const g12En: Record<string, LessonEn> = {
       [R`How long is the vector $(2,3,6)$?`, R`The length is $7$ (length units).`, R`Adding the three squares $4+9+36$ gives $49$, whose non-negative root is $7$.`],
       [R`Compute $(1,0,2)+(3,4,-1)$.`, R`The sum is $(4,4,1)$.`, R`Add coordinate by coordinate in space, including the height.`],
       [R`What is the dot product of $(1,1,1)$ and $(1,-1,0)$?`, R`The dot product is $0$.`, R`With this definition, a dot product of $0$ is necessary and sufficient for the vectors to be perpendicular.`],
+      [R`Given $A(1;\ 2;\ 0)$, $B(3;\ 1;\ 2)$ and $C(4;\ 4;\ 1)$, find the coordinates of the point $D$ such that $ABCD$ is a parallelogram.`, R`The point is $D(2;\ 5;\ -1)$.`, R`In the parallelogram $ABCD$ we have $\overrightarrow{AB}=\overrightarrow{DC}$, so $D=A+C-B=(1+4-3;\ 2+4-1;\ 0+1-2)=(2;\ 5;\ -1)$.`],
     ],
   },
   "mat-phang": {
@@ -210,6 +213,7 @@ export const g12En: Record<string, LessonEn> = {
       [R`Does the point $(1,2,-2)$ lie in the plane $x+y+z-1=0$?`, R`Yes, because the expression equals $0$.`, R`A point lies in the plane exactly when it satisfies the equation.`],
       [R`What are the coordinates of a normal to $2x-y+z+1=0$? Is the vector $(1,2,0)$ a direction lying in the plane, perpendicular to that normal?`, R`One normal is $(2,-1,1)$, and the vector $(1,2,0)$ is perpendicular to it.`, R`The three coefficients of $x, y, z$ form a normal. A dot product of $0$ confirms a direction lying in the plane.`],
       [R`Give a normal to the plane $z=0$.`, R`One normal is $(0,0,1)$.`, R`The horizontal coordinate plane takes the vertical axis as a normal.`],
+      [R`Write the equation of the perpendicular bisector plane of the segment $AB$ with $A(0;\ 1;\ -1)$ and $B(2;\ -1;\ 1)$.`, R`The equation is $x-y+z-1=0$.`, R`The plane passes through the midpoint $M(1;\ 0;\ 0)$ and has $\overrightarrow{AB}=(2;\ -2;\ 2)$ as a normal vector. Choosing the normal $(1;\ -1;\ 1)$ gives an equation of the form $x-y+z+d=0$ with $d=-1$.`],
     ],
   },
   "duong-cau": {
@@ -230,6 +234,7 @@ export const g12En: Record<string, LessonEn> = {
       [R`Does the point $(1,2,2)$ lie on the sphere $x^2+y^2+z^2=9$?`, R`Yes, because the sum of squares is $9$.`, R`A point is on the sphere when its distance to the centre equals the radius.`],
       [R`What is the radius of the sphere $x^2+y^2+z^2=9$?`, R`The radius is $3$ (length units).`, R`With the centre at the origin, the radius is the non-negative root of the right-hand side.`],
       [R`For the line through $(0,0,0)$ with direction $(0,1,0)$, what is the second coordinate at $t=4$?`, R`The second coordinate is $4$.`, R`Only the second coordinate of the direction is not $0$, so the parameter is added to the second coordinate alone.`],
+      [R`The line $d:\ x=t,\ y=t,\ z=t$ meets the sphere $x^2+y^2+z^2=12$ at two points. Find the distance between the two intersections.`, R`The distance equals $4\sqrt3$.`, R`Substituting into the sphere equation gives $3t^2=12$, so $t=\pm2$. The two intersections are $(2;\ 2;\ 2)$ and $(-2;\ -2;\ -2)$, at distance $\sqrt{3\cdot4^2}=4\sqrt3$.`],
     ],
   },
   "khoang-12": {
@@ -250,6 +255,7 @@ export const g12En: Record<string, LessonEn> = {
       [R`For the same table, what is the interquartile range $Q_3-Q_1$?`, R`The interquartile range is $\frac{40}{3}$.`, R`Subtract the interpolated first quartile from the third quartile. Do not subtract two group boundaries.`],
       [R`What is the cumulative frequency before the group $[20,30)$?`, R`The cumulative frequency is $5$.`, R`Add the frequencies of the groups before it. The mark $\frac{3n}{4}=7.5$ is greater than $5$, so it lies in the last group.`],
       [R`What is the width of each group in the table above, and how many times that width is $R$?`, R`The group width is $10$ and the range is $3$ times the group width.`, R`Three adjacent groups, each of width $10$, cover the interval from $0$ to $30$.`],
+      [R`The running times (minutes) of $20$ students are grouped: $[0;\ 5)$ has $4$ students, $[5;\ 10)$ has $8$ students, $[10;\ 15)$ has $6$ students and $[15;\ 20)$ has $2$ students. Find the interquartile range.`, R`The interquartile range equals $\frac{55}{8}$.`, R`We have $Q_1=5+\frac{5-4}{8}\cdot5=\frac{45}{8}$ and $Q_3=10+\frac{15-12}{6}\cdot5=\frac{25}{2}$, so $Q_3-Q_1=\frac{25}{2}-\frac{45}{8}=\frac{55}{8}$.`],
     ],
   },
   "lech-chuan": {
@@ -270,6 +276,7 @@ export const g12En: Record<string, LessonEn> = {
       [R`What is the standard deviation of a sample with variance $61$?`, R`The standard deviation is $\sqrt{61}$.`, R`It is the non-negative square root of the variance. The numerator $2\cdot 13^2+3\cdot 3^2+5\cdot 7^2$ is the sum of $n_i$ times the squared deviations.`],
       [R`How much does the representative value $25$ with frequency $5$ contribute to the numerator of the mean?`, R`It contributes $125$.`, R`The mean formula uses the products $n_i c_i$. This group contributes $5$ times $25$.`],
       [R`What is the squared deviation of the representative value $5$ from the mean $18$?`, R`The squared deviation is $169$.`, R`A negative deviation still gives a positive square. The number $169$ is multiplied by the frequency $2$ in the numerator of the variance.`],
+      [R`The waiting times (minutes) of customers are grouped: $[10;\ 20)$ has $5$ customers, $[20;\ 30)$ has $10$ customers and $[30;\ 40)$ has $5$ customers. Find the standard deviation.`, R`The standard deviation equals $5\sqrt2$.`, R`The representative values $15$, $25$, $35$ have mean $25$, so the variance is $\frac{5\cdot100+10\cdot0+5\cdot100}{20}=50$ and the standard deviation is $\sqrt{50}=5\sqrt2$.`],
     ],
   },
   "co-dieu-kien": {
@@ -290,6 +297,7 @@ export const g12En: Record<string, LessonEn> = {
       [R`If $P(A\cap B)=\frac{1}{4}$ and $P(B)=\frac{1}{2}$, find $P(A\mid B)$.`, R`The conditional probability is $\frac{1}{2}$.`, R`Divide the probability of the intersection by the probability of the condition; the denominator is not $0$.`],
       [R`Among the outcomes with total $8$, consider $(3,5)$, $(4,4)$ and $(5,3)$. What is the total of each?`, R`Each has total $8$, and these are the three outcomes without a face $6$.`, R`These three pairs satisfy the condition of total $8$ and contain no face $6$. Each total is computed separately.`],
       [R`If $P(A\cap B)=\frac{1}{6}$ and $P(B)=\frac{1}{3}$, what does the conditional formula give?`, R`The conditional probability is $\frac{1}{2}$.`, R`The denominator $P(B)$ is not $0$, so the division is allowed. If the denominator were $0$, the formula could not be used.`],
+      [R`Two fair, distinguishable dice are rolled independently. Given that the product of the two numbers is even, find the probability that their sum equals $7$.`, R`The probability equals $\frac{2}{9}$.`, R`The product is odd only when both numbers are odd, which has $3\cdot3=9$ outcomes, so an even product has $36-9=27$ outcomes. All $6$ outcomes with sum $7$ contain an even number, so the probability is $\frac{6}{27}=\frac29$.`],
     ],
   },
   "toan-phan": {
@@ -310,6 +318,7 @@ export const g12En: Record<string, LessonEn> = {
       [R`If $P(B)=\frac{1}{4}$, what is $P(\overline B)$?`, R`The probability is $\frac{3}{4}$.`, R`The complement takes the remaining probability so the total is $1$.`],
       [R`Compute $\frac{1}{2}\cdot\frac{1}{4}+\frac{1}{2}\cdot\frac{3}{4}$.`, R`The sum is $\frac{1}{2}$.`, R`These are the two branches of the total probability formula. Here the conditional probability is the same on both branches.`],
       [R`What is one branch $\frac{2}{5}\cdot\frac{1}{2}$ equal to?`, R`The branch equals $\frac{1}{5}$.`, R`Multiply the conditional probability by the probability of the group. The other group is not added yet.`],
+      [R`Three workshops produce $50\%$, $30\%$ and $20\%$ of the products, with defect rates $1\%$, $2\%$ and $5\%$ respectively. A product is chosen at random. Find the probability that it is defective.`, R`The probability equals $0.021$.`, R`By the law of total probability, $P=0.5\cdot0.01+0.3\cdot0.02+0.2\cdot0.05=0.005+0.006+0.01=0.021$.`],
     ],
   },
   bayes: {
@@ -330,6 +339,7 @@ export const g12En: Record<string, LessonEn> = {
       [R`If the Bayes numerator is $\frac{1}{6}$ and $P(A)=\frac{1}{3}$, what is the result?`, R`The result is $\frac{1}{2}$.`, R`Divide the numerator by the total probability of $A$. The denominator is not $0$.`],
       [R`Compute $P(A\mid B)P(B)$ when both factors equal $\frac{1}{2}$.`, R`The product is $\frac{1}{4}$.`, R`This product is the numerator of Bayes' formula, before dividing by $P(A)$.`],
       [R`If $P(A\mid B)=P(A)$ and $P(B)>0$, what does Bayes' formula give for $P(B\mid A)$?`, R`The result is $P(B)$.`, R`When the conditional probability equals the unconditional one, Bayes gives back exactly $P(B)$.`],
+      [R`$30\%$ of students take extra classes. In the extra-class group $80\%$ reach a good grade, and in the other group $50\%$ do. A student with a good grade is chosen at random. What is the probability that this student takes extra classes?`, R`The probability equals $\frac{24}{59}$.`, R`By Bayes' formula, $P=\frac{0.3\cdot0.8}{0.3\cdot0.8+0.7\cdot0.5}=\frac{0.24}{0.59}=\frac{24}{59}$. The option $\frac45$ reverses the condition, and $\frac{6}{25}$ takes only the numerator $0.24$ and forgets to divide by the probability of a good grade.`, [], [R`$\frac{24}{59}$`, R`$\frac45$`, R`$\frac{6}{25}$`]],
     ],
   },
 };

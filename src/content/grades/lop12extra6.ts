@@ -27,6 +27,7 @@ export const lop12PtOxyz: GradeChapter = chuong("pt-oxyz", "Phương trình đư
       luyen(R`Đường thẳng $d:\ x=1+t,\ y=-2t,\ z=3+t$. Điểm của $d$ có hoành độ $4$ có tung độ bằng bao nhiêu?`, R`Tung độ bằng $-6$.`, [{ expr: "-2*3", expect: "-6" }], R`Từ $1+t=4$ được $t=3$, nên $y=-2\cdot3=-6$.`),
       luyen(R`Đường thẳng $d:\ x=1+2t,\ y=3-t,\ z=-2+t$. Tìm $m$ để điểm $A(5;\ m;\ 0)$ thuộc $d$.`, R`Giá trị cần tìm là $m=1$.`, [{ expr: "3-solve(1+2*x-5, x)[0]", expect: "1" }], R`Từ $1+2t=5$ được $t=2$, khi đó $z=-2+2=0$ khớp và $y=3-2=1$.`),
       luyen(R`Đường thẳng qua $A(1;\ 2;\ 3)$ và $B(4;\ 2;\ 1)$ có phương trình tham số $z=3+ct$. Tìm $c$.`, R`Hệ số $c=-2$.`, [{ expr: "Matrix([4,2,1])[2]-Matrix([1,2,3])[2]", expect: "-2" }], R`Vectơ chỉ phương $\overrightarrow{AB}=(3;\ 0;\ -2)$ nên $c=1-3=-2$.`),
+      luyen(R`Đường thẳng $d:\ \frac{x-1}{2}=\frac{y+1}{-1}=\frac{z-3}{3}$ cắt mặt phẳng $(Oxy)$ tại điểm có hoành độ bằng bao nhiêu?`, R`Hoành độ bằng $-1$.`, [{ expr: "1+2*Rational(0-3,3)", expect: "-1" }], R`Mặt phẳng $(Oxy)$ có $z=0$ nên $t=\frac{0-3}{3}=-1$, suy ra $x=1+2\cdot(-1)=-1$.`),
     ],
     { topicId: "analytic" }),
   bai("doan-thang-oxyz", "Phương trình đoạn thẳng và điểm chia",
@@ -51,6 +52,7 @@ export const lop12PtOxyz: GradeChapter = chuong("pt-oxyz", "Phương trình đư
       luyen(R`Cho $A(0;\ 0;\ 0)$ và $B(6;\ 3;\ 9)$. Điểm $M$ trên $AB$ có $AM=\frac13AB$. Tìm cao độ của $M$.`, R`Cao độ bằng $3$.`, [{ expr: "9*Rational(1,3)", expect: "3" }], R`Điểm $M$ ứng với $t=\frac13$ nên $z=\frac13\cdot9=3$.`),
       luyen(R`Điểm $M$ trên đoạn $AB$ với $A$ có hoành độ $2$, $B$ có hoành độ $10$, và $AM=\frac14AB$. Tìm hoành độ của $M$.`, R`Hoành độ bằng $4$.`, [{ expr: "2+Rational(1,4)*(10-2)", expect: "4" }], R`Hoành độ là $2+\frac14\cdot(10-2)=4$.`),
       { ...luyen(R`Đoạn thẳng $AB$ với $A(1;\ 1;\ 2)$ và $B(3;\ 1;\ 4)$ có cắt mặt phẳng $z=0$ không?`, R`Không, vì giao điểm ứng với $t=-1$ nằm ngoài đoạn $[0;\ 1]$.`, [{ expr: "solve(2+2*x, x)[0]", expect: "-1" }], R`Phương trình đoạn thẳng cho $z=2+2t=0$ nên $t=-1$, không thuộc $[0;\ 1]$; đường thẳng $AB$ cắt mặt phẳng nhưng đoạn thẳng thì không.`), ask: { kind: "choice", options: ["Có, vì đường thẳng $AB$ cắt mặt phẳng.", "Không, vì giao điểm ứng với $t=-1$ ngoài đoạn.", "Chưa đủ dữ kiện."], correct: 1 } },
+      luyen(R`Đoạn thẳng $AB$ với $A(1;\ 2;\ 3)$ và $B(3;\ -4;\ 1)$ cắt mặt phẳng $(Oxz)$ tại $M$. Tính tỉ số $\frac{MA}{MB}$.`, R`Tỉ số bằng $\frac{1}{2}$.`, [{ expr: "Rational(2,2+4)/(1-Rational(2,2+4))", expect: "1/2" }], R`Điểm $M=A+t\overrightarrow{AB}$ có tung độ $2-6t=0$ nên $t=\frac13$. Do đó $MA=\frac13AB$ và $MB=\frac23AB$, suy ra tỉ số bằng $\frac12$.`),
     ],
     { topicId: "analytic" }),
   bai("pt-mp-dang", "Các cách viết phương trình mặt phẳng",
@@ -100,6 +102,7 @@ export const lop12PtOxyz: GradeChapter = chuong("pt-oxyz", "Phương trình đư
       luyen(R`Mặt phẳng qua $A(1;\ 2;\ 3)$ song song với $(P):\ 2x-y+2z-7=0$ có dạng $2x-y+2z+d=0$. Tìm $d$.`, R`Giá trị cần tìm là $d=-6$.`, [{ expr: "-(2*1-2+2*3)", expect: "-6" }], R`Thay $A$ được $2-2+6+d=0$ nên $d=-6$.`),
       luyen(R`Đường thẳng qua $A(2;\ 0;\ 1)$ song song với đường thẳng có chỉ phương $(1;\ 2;\ -1)$. Điểm ứng với $t=2$ có tung độ bằng bao nhiêu?`, R`Tung độ bằng $4$.`, [{ expr: "0+2*2", expect: "4" }], R`Phương trình có $y=0+2t$, nên với $t=2$ được $y=4$.`),
       luyen(R`Đường thẳng qua gốc $O$ vuông góc với mặt phẳng $x+y+z-3=0$ có phương trình $x=t$, $y=t$, $z=t$. Tìm $t$ ứng với hình chiếu của $O$ lên mặt phẳng.`, R`Giá trị $t=1$.`, [{ expr: "solve(x+x+x-3, x)[0]", expect: "1" }], R`Thay vào mặt phẳng được $3t-3=0$ nên $t=1$, hình chiếu là $(1;\ 1;\ 1)$.`),
+      luyen(R`Viết phương trình mặt phẳng đi qua $A(1;\ 0;\ 0)$, $B(0;\ 2;\ 0)$ và vuông góc với mặt phẳng $(P):\ x+y+z-3=0$.`, R`Phương trình là $2x+y-3z-2=0$.`, [{ expr: "sqrt(2**2+1**2+(-3)**2)", expect: "sqrt(14)" }, { expr: "-Matrix([-1,2,0]).cross(Matrix([1,1,1])).dot(Matrix([1,0,0]))", expect: "-2" }], R`Pháp tuyến cần tìm là $\left[\overrightarrow{AB},\overrightarrow{n_P}\right]=(2;\ 1;\ -3)$ với $\overrightarrow{AB}=(-1;\ 2;\ 0)$ và $\overrightarrow{n_P}=(1;\ 1;\ 1)$. Thay tọa độ $A$ vào $2x+y-3z+d=0$ được $d=-2$.`),
     ],
     { topicId: "analytic" }),
 ]);
