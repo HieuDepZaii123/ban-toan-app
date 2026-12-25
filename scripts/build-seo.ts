@@ -349,6 +349,19 @@ addPage({
   ])}</article>`,
 });
 
+for (const en of [false, true]) {
+  const path = en ? "/en/phan-tich-dinh-luong" : "/phan-tich-dinh-luong";
+  const title = en ? "Quantitative analysis" : "Phân tích định lượng";
+  const lead = en
+    ? "Practise reading charts and calculating means, medians, ranges, differences, shares and percentage changes."
+    : "Luyện đọc biểu đồ, tính trung bình, trung vị, khoảng biến thiên, chênh lệch, tỉ trọng và phần trăm thay đổi với dữ liệu thực hành.";
+  addPage({
+    path, interactive: true, title: title + " · Bàn Toán", description: lead,
+    body: `<article>${breadcrumb(path, title, en)}<h1>${title}</h1>${paragraph(lead)}</article>`,
+    structuredData: [learningResource(title, path, lead, "Practice", en ? "en" : "vi"), breadcrumbData(path, title)],
+  });
+}
+
 // Trang SPA tĩnh: metadata riêng cho mỗi route, không index trang tìm kiếm.
 const spaPages: Array<{ path: string; title: string; description: string; noindex?: boolean }> = [
   { path: "/nang-cap", title: "Nâng cấp Premium · Bàn Toán", description: "Gói Premium mở toàn bộ tài liệu, tệp tải về và tính năng học tập trên Bàn Toán." },
