@@ -134,6 +134,14 @@
       "destination": "/index.html"
     },
     {
+      "source": "/thi-nghiem",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/en/thi-nghiem",
+      "destination": "/index.html"
+    },
+    {
       "source": "/tu-duy",
       "destination": "/index.html"
     },

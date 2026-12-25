@@ -29,6 +29,7 @@ import { titleFor, topicSimulations } from "../simulations/catalog.ts";
 import "../simulations/links.css";
 
 const SimulationDesk = lazy(() => import("../simulations/SimulationDesk.tsx"));
+const LabChallenges = lazy(() => import("../labs/LabChallenges.tsx").then((mod) => ({ default: mod.LabChallenges })));
 const ThinkSet = lazy(() => import("./ThinkSet.tsx").then((mod) => ({ default: mod.ThinkSet })));
 const FromZero = lazy(() => import("./zero/FromZero.tsx"));
 const Research = lazy(() => import("./Research.tsx").then((mod) => ({ default: mod.Research })));
@@ -81,6 +82,7 @@ export function TopicDesk({ id }: { id: string }) {
   const tab = tabParam === "lam" || tabParam === "so" || tabParam === "nc" || tabParam === "mo-phong" ? tabParam : "hoc";
   const [pack, setPack] = useState<Loaded | null>(null);
   const [focus, setFocus] = useState(false);
+  const [labRun, setLabRun] = useState(0);
   const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
@@ -207,7 +209,8 @@ export function TopicDesk({ id }: { id: string }) {
             </div>
             {Lab ? (
               <Suspense fallback={<div className="graph-wrap skeleton" aria-hidden="true" />}>
-                <Lab />
+                <Lab key={`${topic.id}:${labRun}`} />
+                <LabChallenges key={topic.id} id={topic.id} onPreset={() => setLabRun((n) => n + 1)} />
               </Suspense>
             ) : isCardId(topic.id) ? (
               <Suspense fallback={<div className="graph-wrap skeleton" aria-hidden="true" />}>

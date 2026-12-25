@@ -73,6 +73,7 @@ export const NAV_GROUPS: NavGroup[] = [
     top: true,
     pages: [
       { href: "/xuong-hinh", id: "workshop", label: "Xưởng hình", en: "Workshop" },
+      { href: "/thi-nghiem", id: "labs", label: "Thí nghiệm", en: "Labs" },
       { href: "/tu-duy", id: "think", label: "Tư duy và sáng tạo", en: "Thinking and creating" },
       { href: "/khoa-hoc", id: "science", label: "Khoa học", en: "Science", nested: true },
       { href: "/nghien-cuu", id: "research", label: "Nghiên cứu", en: "Research" },
