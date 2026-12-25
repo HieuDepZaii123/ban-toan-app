@@ -1,14 +1,18 @@
-import { num } from "./num.ts";
+import { binom } from "../lib/math.ts";
 import type { Study } from "./types.ts";
 
 const R = String.raw;
 
-function combination(n: number, k: number): number {
-  if (k < 0 || k > n) return 0;
-  if (k === 0 || k === n) return 1;
-  let result = 1;
-  for (let i = 1; i <= k; i += 1) result = (result * (n - k + i)) / i;
-  return result;
+function isProbability(p: number | undefined): p is number {
+  return typeof p === "number" && p >= 0 && p <= 1;
+}
+
+/** Compute the moments from the same probability mass function as the chart. */
+function moments(n: number, p: number) {
+  const masses = Array.from({ length: n + 1 }, (_, k) => binom(n, k, p));
+  const mean = masses.reduce((sum, pk, k) => sum + pk * k, 0);
+  const variance = masses.reduce((sum, pk, k) => sum + pk * (k - mean) ** 2, 0);
+  return { mean, variance };
 }
 
 export const probabilityAdvancedStudies: Study[] = [
@@ -29,11 +33,8 @@ export const probabilityAdvancedStudies: Study[] = [
     answerId: "product",
     columns: [{ key: "p", vi: "$p$", en: "$p$" }, { key: "v", vi: "Phương sai", en: "Variance" }],
     plotX: "p", plotY: "v",
-    measure: params => {
-      const p = num(params, "p");
-      return { p, v: (1-p)*p**2 + p*(1-p)**2 };
-    },
-    formula: p => p*(1-p), tol: 1e-9,
+    measure: ({ p }) => isProbability(p) ? { p, v: moments(1, p).variance } : null,
+    formula: p => isProbability(p) ? p * (1 - p) : Number.NaN, tol: 1e-9,
     samples: [0, 0.25, 0.5, 0.75, 1].map(p => ({ p })),
     result: "Vì $X^2=X$, phương sai bằng $p-p^2=p(1-p)$.",
     resultEn: "Since $X^2=X$, the variance is $p-p^2=p(1-p)$.",
@@ -55,11 +56,12 @@ export const probabilityAdvancedStudies: Study[] = [
     answerId: "complement",
     columns: [{ key: "p", vi: "$p$", en: "$p$" }, { key: "q", vi: "Xác suất", en: "Probability" }],
     plotX: "p", plotY: "q",
-    measure: params => {
-      const p = num(params, "p");
-      return { p, q: 3*p*(1-p)**2 + 3*p**2*(1-p) + p**3 };
+    measure: ({ p }) => {
+      if (!isProbability(p)) return null;
+      return { p, q: binom(3, 1, p) + binom(3, 2, p) + binom(3, 3, p) };
     },
-    formula: p => 1-(1-p)**3, tol: 1e-9,
+    // Evaluate 1 - (1 - p)^3 without subtracting nearly equal values for small p.
+    formula: p => isProbability(p) ? -Math.expm1(3 * Math.log1p(-p)) : Number.NaN, tol: 1e-9,
     samples: [0, 0.25, 0.5, 0.75, 1].map(p => ({ p })),
     result: "Do độc lập, cả ba lần thất bại có xác suất $(1-p)^3$. Xác suất cần tìm là $1-(1-p)^3$.",
     resultEn: "By independence, three failures have probability $(1-p)^3$. The complement has probability $1-(1-p)^3$.",
@@ -90,11 +92,8 @@ export const probabilityAdvancedStudies: Study[] = [
     ],
     plotX: "p",
     plotY: "ex",
-    measure: (params) => {
-      const p = num(params, "p");
-      return { p, ex: p };
-    },
-    formula: (p) => p,
+    measure: ({ p }) => isProbability(p) ? { p, ex: moments(1, p).mean } : null,
+    formula: (p) => isProbability(p) ? p : Number.NaN,
     tol: 1e-9,
     samples: [{ p: 0 }, { p: 0.25 }, { p: 0.5 }, { p: 0.75 }, { p: 1 }],
     result: R`$E[X]=0\cdot(1-p)+1\cdot p=p$.`,
@@ -127,19 +126,8 @@ export const probabilityAdvancedStudies: Study[] = [
     ],
     plotX: "p",
     plotY: "variance",
-    measure: (params) => {
-      const p = num(params, "p");
-      const n = 10;
-      let ex = 0;
-      let ex2 = 0;
-      for (let k = 0; k <= n; k += 1) {
-        const pk = combination(n, k) * (p ** k) * ((1 - p) ** (n - k));
-        ex += k * pk;
-        ex2 += k * k * pk;
-      }
-      return { p, variance: ex2 - ex * ex };
-    },
-    formula: (p) => 10 * p * (1 - p),
+    measure: ({ p }) => isProbability(p) ? { p, variance: moments(10, p).variance } : null,
+    formula: (p) => isProbability(p) ? 10 * p * (1 - p) : Number.NaN,
     tol: 1e-9,
     samples: [{ p: 0 }, { p: 0.2 }, { p: 0.5 }, { p: 0.8 }, { p: 1 }],
     result: R`Với $X\sim \operatorname{Bin}(n,p)$, $\operatorname{Var}(X)=np(1-p)$. Ở đây $n=10$ nên $\operatorname{Var}(X)=10p(1-p)$.`,
