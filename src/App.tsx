@@ -20,6 +20,7 @@ import { useLang } from "./ui/useLang.ts";
 const TopicDesk = lazy(() => import("./topic/TopicDesk.tsx").then((mod) => ({ default: mod.TopicDesk })));
 const Upgrade = lazy(() => import("./premium/Upgrade.tsx").then((mod) => ({ default: mod.Upgrade })));
 const ExamPage = lazy(() => import("./pages/ExamPage.tsx").then((mod) => ({ default: mod.ExamPage })));
+const ThinkHub = lazy(() => import("./pages/ThinkHub.tsx").then((mod) => ({ default: mod.ThinkHub })));
 const ReviewPage = lazy(() => import("./pages/ReviewPage.tsx").then((mod) => ({ default: mod.ReviewPage })));
 const StudyPackPage = lazy(() => import("./pages/StudyPackPage.tsx").then((mod) => ({ default: mod.StudyPackPage })));
 const PolicyPage = lazy(() => import("./pages/PolicyPage.tsx").then((mod) => ({ default: mod.PolicyPage })));
@@ -123,6 +124,7 @@ function Shell() {
   if (route === "/tai-lieu" || route.startsWith("/tai-lieu/")) return <StudyPackPage path={route} />;
   if (route === "/so-cong-thuc") return <FormulaPage />;
   if (route === "/phan-tich-dinh-luong") return <QuantPage />;
+  if (route === "/tu-duy") return <ThinkHub />;
   if (route === "/danh-gia") return <AssessPage />;
   if (route === "/xuong-hinh") return <WorkshopPage />;
   if (route === "/luyen") return <DrillPage />;
