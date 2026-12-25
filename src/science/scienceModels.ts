@@ -1,4 +1,5 @@
 import type { ScienceId } from "./catalog.ts";
+import { MORE_LESSONS } from "./scienceModelsMore.ts";
 
 /**
  * Bài "Toán trong khoa học" theo một khuôn: câu hỏi thật → mô hình toán → mô phỏng có đồ thị →
@@ -48,7 +49,7 @@ const height = (x: number, angle: number) => {
 const range = (angle: number) => (V * V * Math.sin(2 * rad(angle))) / G;
 const peak = (angle: number) => (V * V * Math.sin(rad(angle)) ** 2) / (2 * G);
 
-export const MODEL_LESSONS: readonly ModelLesson[] = [
+const BASE_LESSONS: readonly ModelLesson[] = [
   {
     id: "carbon-14",
     area: "hoa",
@@ -330,6 +331,8 @@ export const MODEL_LESSONS: readonly ModelLesson[] = [
     ],
   },
 ];
+
+export const MODEL_LESSONS: readonly ModelLesson[] = [...BASE_LESSONS, ...MORE_LESSONS];
 
 export function modelLessonsFor(area: ScienceId): readonly ModelLesson[] {
   return MODEL_LESSONS.filter((lesson) => lesson.area === area);

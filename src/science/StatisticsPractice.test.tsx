@@ -1,13 +1,14 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, screen, within } from "@testing-library/react";
 import { expect, test } from "vitest";
 import { setLang } from "../lib/store.ts";
+import { renderAt } from "../test/render.tsx";
 import { ScienceStudy } from "./ScienceStudy.tsx";
 import { statisticsPractice } from "./statisticsPractice.ts";
 
 for (const lang of ["vi", "en"] as const) {
   test("statistics scenarios and progressive solutions in " + lang, () => {
     setLang(lang);
-    render(<ScienceStudy id="thong-ke" />);
+    renderAt("/khoa-hoc/thong-ke", <ScienceStudy id="thong-ke" />);
     const vi = lang === "vi";
     const tabs = screen.getAllByRole("tab");
     const levels = Object.values(statisticsPractice);
