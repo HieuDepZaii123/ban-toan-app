@@ -2295,8 +2295,19 @@ pub(super) static DICTS: &[(&str, &str)] = &[
 "Ta tính được $36\\times 24=864$.": "The calculation gives $36\\times 24=864$.",
 "Nhân số cuốn đã bán với giá một cuốn. Ta tính được $10\\times 18=180$.": "Multiply books sold by the price per book. The calculation gives $10\\times 18=180$.",
 "Nhân số cuốn đã bán với giá một cuốn. Ta tính được $25\\times 16=400$.": "Multiply books sold by the price per book. The calculation gives $25\\times 16=400$.",
-"Nhân số cuốn đã bán với giá một cuốn. Ta tính được $36\\times 24=864$.": "Multiply books sold by the price per book. The calculation gives $36\\times 24=864$."
-}"###),
+"Nhân số cuốn đã bán với giá một cuốn. Ta tính được $36\\times 24=864$.": "Multiply books sold by the price per book. The calculation gives $36\\times 24=864$.",
+"Một nhóm có bốn điểm ở 2, 4, 6, 12. Tâm mới ở số nào?": "A group has four points at 2, 4, 6, 12. Where is the new center?",
+"Tâm mới là trung bình cộng: tổng bốn điểm là 24, chia cho 4 điểm được 6.": "The new center is the mean: the four points add up to 24, and 24 divided by 4 points is 6.",
+"Bốn điểm trên trục số có trung bình 5. Thêm điểm 10 vào nhóm. Tâm mới ở số nào?": "Four points on the number line have mean 5. Add the point 10 to the group. Where is the new center?",
+"Tổng cũ là 4 nhân 5 bằng 20. Thêm điểm 10 thì tổng là 30 và có 5 điểm, nên tâm mới là 6.": "The old sum is 4 times 5, which is 20. After adding 10 the sum is 30 with 5 points, so the new center is 6.",
+"Quỹ có 360 nghìn đồng. Chia đều thành 9 phần, dành 4 phần mua sách và 2 phần mua bút. Còn lại bao nhiêu nghìn đồng?": "The fund has 360 thousand dong. Split it into 9 equal parts, spend 4 parts on books and 2 parts on pens. How many thousand dong are left?",
+"Kết quả là 120 nghìn đồng.": "The result is 120 thousand dong.",
+"Mỗi phần là 360 chia 9 bằng 40 nghìn đồng. Còn lại 3 phần, tức 120 nghìn đồng.": "Each part is 360 divided by 9, which is 40 thousand dong. Three parts are left, which is 120 thousand dong.",
+"Quầy bán 40 cuốn sách giá 15 nghìn đồng mỗi cuốn và 12 cuốn giá 25 nghìn đồng mỗi cuốn. Doanh thu cả hai loại là bao nhiêu nghìn đồng?": "The stall sells 40 books at 15 thousand dong each and 12 books at 25 thousand dong each. How many thousand dong is the revenue from both kinds?",
+"Kết quả là 900 nghìn đồng.": "The result is 900 thousand dong.",
+"Loại thứ nhất thu 40 nhân 15 bằng 600, loại thứ hai thu 12 nhân 25 bằng 300, cộng lại được 900 nghìn đồng.": "The first kind brings in 40 times 15, which is 600, and the second kind brings in 12 times 25, which is 300. Together that is 900 thousand dong."
+}
+"###),
     ("i18n/grades/grade-5.json", r###"{
 "Mỗi dự đoán được chấm đúng hoặc sai. Hai tỉ lệ cộng lại bằng 100% khi có ít nhất một dự đoán.": "Each prediction is right or wrong. The rates sum to 100% for a nonempty set.",
 "Thử trên mô phỏng với bộ số riêng. Đổi ngưỡng và cộng hai ô báo nhầm và bỏ sót.": "Try the simulation with its own data. Change the threshold and add false positives and false negatives.",
@@ -2625,8 +2636,21 @@ pub(super) static DICTS: &[(&str, &str)] = &[
 "Ta tính được $72\\div 160\\times 100=45$.": "The calculation gives $72\\div 160\\times 100=45$.",
 "Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100. Ta tính được $20\\div 100\\times 100=20$.": "Divide paper spending by the original fund and multiply by 100. The calculation gives $20\\div 100\\times 100=20$.",
 "Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100. Ta tính được $45\\div 150\\times 100=30$.": "Divide paper spending by the original fund and multiply by 100. The calculation gives $45\\div 150\\times 100=30$.",
-"Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100. Ta tính được $72\\div 160\\times 100=45$.": "Divide paper spending by the original fund and multiply by 100. The calculation gives $72\\div 160\\times 100=45$."
-}"###),
+"Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100. Ta tính được $72\\div 160\\times 100=45$.": "Divide paper spending by the original fund and multiply by 100. The calculation gives $72\\div 160\\times 100=45$.",
+"Trong 80 lần thử, số lần đúng là 68. Tính độ chính xác theo phần trăm.": "Out of 80 trials, 68 predictions are correct. Find the accuracy as a percentage.",
+"Kết quả là 85 %.": "The result is 85 %.",
+"Độ chính xác là 68 chia 80 rồi nhân 100, bằng 85 %.": "The accuracy is 68 divided by 80, times 100, which is 85 %.",
+"Máy đoán đúng 42 lần trong 60 lần. Tỉ lệ sai là bao nhiêu phần trăm? Nhập số.": "The machine is right 42 times out of 60. What percentage of its predictions are wrong? Enter a number.",
+"Kết quả là 30 %.": "The result is 30 %.",
+"Máy sai 60 trừ 42 bằng 18 lần. Lấy 18 chia 60 rồi nhân 100 được 30 %.": "The machine is wrong 60 minus 42, which is 18 times. Then 18 divided by 60, times 100, is 30 %.",
+"Áo giá 250 nghìn đồng, giảm 20%, rồi giảm tiếp 10% trên giá đã giảm. Phải trả bao nhiêu nghìn đồng?": "A shirt costs 250 thousand dong, with a 20% discount and then a further 10% off the reduced price. How many thousand dong must be paid?",
+"Kết quả là 180 nghìn đồng.": "The result is 180 thousand dong.",
+"Sau lần giảm đầu còn 250 nhân 80% bằng 200. Lần hai còn 90% của 200, tức 180 nghìn đồng.": "After the first discount, 250 times 80% is 200. After the second, 90% of 200 remains, which is 180 thousand dong.",
+"Quỹ 200 nghìn đồng: chi 25% mua giấy, rồi chi 30 nghìn đồng mua bút. Số tiền còn lại chiếm bao nhiêu phần trăm quỹ ban đầu?": "A fund of 200 thousand dong: 25% is spent on paper, then 30 thousand dong on pens. What percentage of the original fund is left?",
+"Kết quả là 60 phần trăm.": "The result is 60 percent.",
+"Tiền giấy là 25% của 200, tức 50 nghìn đồng. Còn lại 200 trừ 50 trừ 30 bằng 120 nghìn đồng, chiếm 60 phần trăm quỹ.": "The paper costs 25% of 200, which is 50 thousand dong. What is left is 200 minus 50 minus 30, which is 120 thousand dong, or 60 percent of the fund."
+}
+"###),
     ("i18n/grades/grade-6.json", r###"{
 "Trong ảnh nhị phân, ô sáng mang giá trị 1, ô tối mang giá trị 0. Bộ lọc lấy tổng cột phải trừ tổng cột trái của khung 3 × 3.": "In a binary image, bright cells are 1 and dark cells are 0. The filter subtracts the left column sum from the right in a 3 × 3 window.",
 "Thử trên mô phỏng với bộ số riêng. Tìm vị trí cho kết quả lớn nhất rồi kiểm tra hai cột ngoài.": "Try the simulation with its own data. Find the maximum response and check the two outer columns.",
@@ -3015,8 +3039,24 @@ pub(super) static DICTS: &[(&str, &str)] = &[
 "Ta tính được $67-105=-38$.": "The calculation gives $67-105=-38$.",
 "Lấy tổng thu trừ tổng chi trong ngày. Ta tính được $80-30=50$.": "Subtract daily payments from daily receipts. The calculation gives $80-30=50$.",
 "Lấy tổng thu trừ tổng chi trong ngày. Ta tính được $45-45=0$.": "Subtract daily payments from daily receipts. The calculation gives $45-45=0$.",
-"Lấy tổng thu trừ tổng chi trong ngày. Ta tính được $67-105=-38$.": "Subtract daily payments from daily receipts. The calculation gives $67-105=-38$."
-}"###),
+"Lấy tổng thu trừ tổng chi trong ngày. Ta tính được $67-105=-38$.": "Subtract daily payments from daily receipts. The calculation gives $67-105=-38$.",
+"Nhiệt độ thật là -5 °C, dự báo là -11 °C. Phần dư bằng bao nhiêu độ C?": "The true temperature is -5 °C and the forecast is -11 °C. What is the residual in degrees C?",
+"Kết quả là 6 °C.": "The result is 6 °C.",
+"Phần dư là giá trị thật trừ dự đoán: -5 trừ -11 bằng 6, nghĩa là dự báo thấp hơn nhiệt độ thật.": "The residual is the true value minus the prediction: -5 minus -11 is 6, so the forecast is lower than the true temperature.",
+"Khung có ba cột, cột trái 1 ô sáng, cột giữa 3 ô sáng, cột phải 2 ô sáng. Đáp ứng của bộ lọc bằng bao nhiêu?": "A window has three columns, with 1 bright cell in the left column, 3 in the middle column and 2 in the right column. What is the filter response?",
+"Kết quả là 1.": "The result is 1.",
+"Bộ lọc lấy tổng cột phải trừ tổng cột trái, nên bằng 2 trừ 1 bằng 1. Cột giữa không tham gia.": "The filter takes the right column sum minus the left column sum, so it is 2 minus 1, which is 1. The middle column does not take part.",
+"Hình hộp chữ nhật dài 5, rộng 3, cao 2 xentimét. Tổng độ dài 12 cạnh bằng bao nhiêu xentimét?": "A cuboid is 5 long, 3 wide and 2 high, in centimetres. What is the total length of its 12 edges in centimetres?",
+"Tổng độ dài 12 cạnh bằng 40 xentimét.": "The total length of the 12 edges is 40 centimetres.",
+"Có 4 cạnh cho mỗi kích thước, nên tổng độ dài là 4 nhân tổng ba kích thước, bằng 4 nhân 10 bằng 40 xentimét.": "There are 4 edges for each dimension, so the total is 4 times the sum of the three dimensions, which is 4 times 10, or 40 centimetres.",
+"Gói A giá 72 nghìn đồng nặng 4 kg, gói B giá 96 nghìn đồng nặng 6 kg. Mua 12 kg theo giá của gói rẻ hơn thì phải trả bao nhiêu nghìn đồng?": "Pack A costs 72 thousand dong for 4 kg and pack B costs 96 thousand dong for 6 kg. How many thousand dong must be paid for 12 kg at the price of the cheaper pack?",
+"Kết quả là 192 nghìn đồng.": "The result is 192 thousand dong.",
+"Gói A có giá 18 nghìn đồng mỗi kg, gói B có giá 16 nghìn đồng mỗi kg. Gói B rẻ hơn nên 12 kg giá 192 nghìn đồng.": "Pack A costs 18 thousand dong per kg and pack B costs 16 thousand dong per kg. Pack B is cheaper, so 12 kg cost 192 thousand dong.",
+"Số dư ban đầu là 120 nghìn đồng. Ngày một thu 50 và chi 80, ngày hai thu 30 và chi 95. Số dư cuối là bao nhiêu nghìn đồng?": "The starting balance is 120 thousand dong. On day one 50 comes in and 80 goes out, on day two 30 comes in and 95 goes out. What is the final balance in thousand dong?",
+"Kết quả là 25 nghìn đồng.": "The result is 25 thousand dong.",
+"Ngày một thay đổi -30, ngày hai thay đổi -65. Số dư cuối là 120 trừ 30 trừ 65 bằng 25 nghìn đồng.": "Day one changes the balance by -30 and day two by -65. The final balance is 120 minus 30 minus 65, which is 25 thousand dong."
+}
+"###),
     ("i18n/grades/grade-7.json", r###"{
 "Precision đo phần tài liệu hữu ích trong nhóm đã lấy. Recall đo phần tìm được trong toàn bộ tài liệu liên quan.": "Precision measures relevance among retrieved documents. Recall measures coverage of all relevant documents.",
 "Thử trên mô phỏng với bộ số riêng. Tăng số tài liệu lấy đến khi gặp một tài liệu không liên quan. So sánh hai tỉ lệ.": "Try the simulation with its own data. Retrieve one more item at a time until an irrelevant one appears. Compare both rates.",

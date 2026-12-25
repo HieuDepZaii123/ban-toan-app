@@ -71,18 +71,18 @@ export const lop06: GradeBook = {
               ],
               "why": "Chia trước được $4$, rồi cộng $1$. Không cộng $2$ với $1$ trước khi chia."
             },
-              {
-                "prompt": "Tính $36-4\\cdot(2+3)^2:5$.",
-                "answer": "Giá trị bằng $16$.",
-                "checks": [
-                  {
-                    "expr": "36-4*(2+3)**2/5",
-                    "expect": "16"
-                  }
-                ],
-                "why": "Làm trong ngoặc $2+3=5$, lũy thừa $5^2=25$, rồi $4\\cdot 25:5=20$. Cuối cùng $36-20=16$."
-              }
-            ],
+            {
+              "prompt": "Tính $36-4\\cdot(2+3)^2:5$.",
+              "answer": "Giá trị bằng $16$.",
+              "checks": [
+                {
+                  "expr": "36-4*(2+3)**2/5",
+                  "expect": "16"
+                }
+              ],
+              "why": "Làm trong ngoặc $2+3=5$, lũy thừa $5^2=25$, rồi $4\\cdot 25:5=20$. Cuối cùng $36-20=16$."
+            }
+          ],
           "titleEn": "Order of operations",
           "figure": undefined,
           "topicId": undefined,
@@ -151,18 +151,18 @@ export const lop06: GradeBook = {
               ],
               "why": "Số mũ $1$ nghĩa là còn đúng một thừa số, bằng chính cơ số."
             },
-              {
-                "prompt": "Viết $2^3\\cdot 2^4$ thành một lũy thừa của $2$ rồi tính giá trị.",
-                "answer": "Tích bằng $2^7=128$.",
-                "checks": [
-                  {
-                    "expr": "2**3*2**4",
-                    "expect": "128"
-                  }
-                ],
-                "why": "Nhân các lũy thừa cùng cơ số thì cộng số mũ: $3+4=7$, và $2^7=128$."
-              }
-            ],
+            {
+              "prompt": "Viết $2^3\\cdot 2^4$ thành một lũy thừa của $2$ rồi tính giá trị.",
+              "answer": "Tích bằng $2^7=128$.",
+              "checks": [
+                {
+                  "expr": "2**3*2**4",
+                  "expect": "128"
+                }
+              ],
+              "why": "Nhân các lũy thừa cùng cơ số thì cộng số mũ: $3+4=7$, và $2^7=128$."
+            }
+          ],
           "titleEn": "Powers with natural-number exponents",
           "figure": undefined,
           "topicId": undefined,
@@ -242,18 +242,18 @@ export const lop06: GradeBook = {
               ],
               "why": "Một số chia hết cho $9$ khi tổng các chữ số của nó chia hết cho $9$."
             },
-              {
-                "prompt": "An cứ $6$ ngày trực nhật một lần, Bình cứ $8$ ngày trực nhật một lần. Hôm nay hai bạn cùng trực. Sau ít nhất bao nhiêu ngày nữa hai bạn lại cùng trực?",
-                "answer": "Sau ít nhất $24$ ngày.",
-                "checks": [
-                  {
-                    "expr": "lcm(6,8)",
-                    "expect": "24"
-                  }
-                ],
-                "why": "Số ngày phải là bội chung của $6$ và $8$. Bội chung nhỏ nhất là $24$."
-              }
-            ],
+            {
+              "prompt": "An cứ $6$ ngày trực nhật một lần, Bình cứ $8$ ngày trực nhật một lần. Hôm nay hai bạn cùng trực. Sau ít nhất bao nhiêu ngày nữa hai bạn lại cùng trực?",
+              "answer": "Sau ít nhất $24$ ngày.",
+              "checks": [
+                {
+                  "expr": "lcm(6,8)",
+                  "expect": "24"
+                }
+              ],
+              "why": "Số ngày phải là bội chung của $6$ và $8$. Bội chung nhỏ nhất là $24$."
+            }
+          ],
           "titleEn": "Highest common factor and lowest common multiple",
           "figure": undefined,
           "topicId": undefined,
@@ -326,18 +326,18 @@ export const lop06: GradeBook = {
               ],
               "why": "Mỗi thừa số đều là số nguyên tố. Bình phương của $3$ đếm hai lần thừa số $3$."
             },
-              {
-                "prompt": "Số nguyên tố nhỏ nhất lớn hơn $50$ là số nào?",
-                "answer": "Số đó là $53$.",
-                "checks": [
-                  {
-                    "expr": "nextprime(50)",
-                    "expect": "53"
-                  }
-                ],
-                "why": "Số $51=3\\cdot 17$ và số $52$ chia hết cho $2$ nên không nguyên tố. Số $53$ không chia hết cho $2$, $3$, $5$, $7$ nên là số nguyên tố."
-              }
-            ],
+            {
+              "prompt": "Số nguyên tố nhỏ nhất lớn hơn $50$ là số nào?",
+              "answer": "Số đó là $53$.",
+              "checks": [
+                {
+                  "expr": "nextprime(50)",
+                  "expect": "53"
+                }
+              ],
+              "why": "Số $51=3\\cdot 17$ và số $52$ chia hết cho $2$ nên không nguyên tố. Số $53$ không chia hết cho $2$, $3$, $5$, $7$ nên là số nguyên tố."
+            }
+          ],
           "titleEn": "Prime numbers and prime factorisation",
           "figure": undefined,
           "topicId": undefined,
@@ -417,18 +417,18 @@ export const lop06: GradeBook = {
               ],
               "why": "Trừ một số âm là cộng trị tuyệt đối của số đó. Từ $-8$ cộng $3$ được $-5$."
             },
-              {
-                "prompt": "Tính $(-4)\\cdot 5+(-3)\\cdot(-6)$.",
-                "answer": "Giá trị bằng $-2$.",
-                "checks": [
-                  {
-                    "expr": "(-4)*5+(-3)*(-6)",
-                    "expect": "-2"
-                  }
-                ],
-                "why": "Ta có $(-4)\\cdot 5=-20$ và $(-3)\\cdot(-6)=18$, cộng lại được $-20+18=-2$."
-              }
-            ],
+            {
+              "prompt": "Tính $(-4)\\cdot 5+(-3)\\cdot(-6)$.",
+              "answer": "Giá trị bằng $-2$.",
+              "checks": [
+                {
+                  "expr": "(-4)*5+(-3)*(-6)",
+                  "expect": "-2"
+                }
+              ],
+              "why": "Ta có $(-4)\\cdot 5=-20$ và $(-3)\\cdot(-6)=18$, cộng lại được $-20+18=-2$."
+            }
+          ],
           "titleEn": "Adding and multiplying integers",
           "figure": undefined,
           "topicId": undefined,
@@ -497,18 +497,18 @@ export const lop06: GradeBook = {
               ],
               "why": "Mỗi trị tuyệt đối là số không âm. Cộng $3$ với $2$ được $5$."
             },
-              {
-                "prompt": "Tính $|-7|-|3-10|+|-2|$.",
-                "answer": "Giá trị bằng $2$.",
-                "checks": [
-                  {
-                    "expr": "Abs(-7)-Abs(3-10)+Abs(-2)",
-                    "expect": "2"
-                  }
-                ],
-                "why": "Ta có $|-7|=7$, $|3-10|=|-7|=7$ và $|-2|=2$, nên giá trị là $7-7+2=2$."
-              }
-            ],
+            {
+              "prompt": "Tính $|-7|-|3-10|+|-2|$.",
+              "answer": "Giá trị bằng $2$.",
+              "checks": [
+                {
+                  "expr": "Abs(-7)-Abs(3-10)+Abs(-2)",
+                  "expect": "2"
+                }
+              ],
+              "why": "Ta có $|-7|=7$, $|3-10|=|-7|=7$ và $|-2|=2$, nên giá trị là $7-7+2=2$."
+            }
+          ],
           "titleEn": "Absolute value and comparing integers",
           "figure": undefined,
           "topicId": undefined,
@@ -603,7 +603,7 @@ export const lop06: GradeBook = {
                 "value": -7
               }
             }
-            ]
+          ]
         },
         {
           "id": "hoc-may-tiep-6",
@@ -691,7 +691,7 @@ export const lop06: GradeBook = {
                 "value": -3
               }
             }
-            ]
+          ]
         }
       ],
       "titleEn": "Integers"
@@ -760,18 +760,18 @@ export const lop06: GradeBook = {
               ],
               "why": "Số đối của một số âm là số dương có cùng trị tuyệt đối."
             },
-              {
-                "prompt": "Tính $\\left(-\\frac{2}{3}\\right)\\cdot\\left(-\\frac{9}{4}\\right)$.",
-                "answer": "Tích bằng $\\frac{3}{2}$.",
-                "checks": [
-                  {
-                    "expr": "Rational(-2,3)*Rational(-9,4)",
-                    "expect": "3/2"
-                  }
-                ],
-                "why": "Hai số cùng âm nên tích dương: $\\frac{2\\cdot 9}{3\\cdot 4}=\\frac{18}{12}=\\frac{3}{2}$."
-              }
-            ],
+            {
+              "prompt": "Tính $\\left(-\\frac{2}{3}\\right)\\cdot\\left(-\\frac{9}{4}\\right)$.",
+              "answer": "Tích bằng $\\frac{3}{2}$.",
+              "checks": [
+                {
+                  "expr": "Rational(-2,3)*Rational(-9,4)",
+                  "expect": "3/2"
+                }
+              ],
+              "why": "Hai số cùng âm nên tích dương: $\\frac{2\\cdot 9}{3\\cdot 4}=\\frac{18}{12}=\\frac{3}{2}$."
+            }
+          ],
           "titleEn": "Negative fractions",
           "figure": undefined,
           "topicId": undefined,
@@ -840,18 +840,18 @@ export const lop06: GradeBook = {
               ],
               "why": "Cộng phần nguyên với nhau và phần phân số với nhau. Một nửa cộng một nửa thành một đơn vị."
             },
-              {
-                "prompt": "Tính $2\\frac{1}{3}\\cdot 1\\frac{1}{2}$.",
-                "answer": "Tích bằng $\\frac{7}{2}$, tức $3\\frac{1}{2}$.",
-                "checks": [
-                  {
-                    "expr": "Rational(7,3)*Rational(3,2)",
-                    "expect": "7/2"
-                  }
-                ],
-                "why": "Đổi ra phân số: $2\\frac{1}{3}=\\frac{7}{3}$ và $1\\frac{1}{2}=\\frac{3}{2}$. Nhân lại được $\\frac{7}{3}\\cdot\\frac{3}{2}=\\frac{7}{2}$."
-              }
-            ],
+            {
+              "prompt": "Tính $2\\frac{1}{3}\\cdot 1\\frac{1}{2}$.",
+              "answer": "Tích bằng $\\frac{7}{2}$, tức $3\\frac{1}{2}$.",
+              "checks": [
+                {
+                  "expr": "Rational(7,3)*Rational(3,2)",
+                  "expect": "7/2"
+                }
+              ],
+              "why": "Đổi ra phân số: $2\\frac{1}{3}=\\frac{7}{3}$ và $1\\frac{1}{2}=\\frac{3}{2}$. Nhân lại được $\\frac{7}{3}\\cdot\\frac{3}{2}=\\frac{7}{2}$."
+            }
+          ],
           "titleEn": "Mixed numbers",
           "figure": "mixed-number",
           "topicId": undefined,
@@ -927,18 +927,18 @@ export const lop06: GradeBook = {
               ],
               "why": "Trị tuyệt đối của số thập phân âm là số thập phân dương đối với nó."
             },
-              {
-                "prompt": "Tính $-3{,}6+(-2{,}4)-(-1{,}5)$.",
-                "answer": "Giá trị bằng $-4{,}5$.",
-                "checks": [
-                  {
-                    "expr": "-Rational(36,10)-Rational(24,10)+Rational(15,10)",
-                    "expect": "-9/2"
-                  }
-                ],
-                "why": "Ta có $-3{,}6+(-2{,}4)=-6$. Trừ $-1{,}5$ là cộng $1{,}5$, nên $-6+1{,}5=-4{,}5$."
-              }
-            ],
+            {
+              "prompt": "Tính $-3{,}6+(-2{,}4)-(-1{,}5)$.",
+              "answer": "Giá trị bằng $-4{,}5$.",
+              "checks": [
+                {
+                  "expr": "-Rational(36,10)-Rational(24,10)+Rational(15,10)",
+                  "expect": "-9/2"
+                }
+              ],
+              "why": "Ta có $-3{,}6+(-2{,}4)=-6$. Trừ $-1{,}5$ là cộng $1{,}5$, nên $-6+1{,}5=-4{,}5$."
+            }
+          ],
           "titleEn": "Negative decimals",
           "figure": undefined,
           "topicId": undefined,
@@ -1007,18 +1007,18 @@ export const lop06: GradeBook = {
               ],
               "why": "Làm tròn từng số trước khi trừ. Hiệu của hai số tròn chục là ước lượng."
             },
-              {
-                "prompt": "Ước lượng $397+204$ bằng cách làm tròn đến hàng trăm. Tổng đúng hơn ước lượng bao nhiêu đơn vị?",
-                "answer": "Tổng đúng hơn ước lượng $1$ đơn vị.",
-                "checks": [
-                  {
-                    "expr": "(397+204)-(400+200)",
-                    "expect": "1"
-                  }
-                ],
-                "why": "Làm tròn $397\\approx 400$ và $204\\approx 200$ nên ước lượng là $600$. Tổng đúng là $601$, hơn $1$ đơn vị."
-              }
-            ],
+            {
+              "prompt": "Ước lượng $397+204$ bằng cách làm tròn đến hàng trăm. Tổng đúng hơn ước lượng bao nhiêu đơn vị?",
+              "answer": "Tổng đúng hơn ước lượng $1$ đơn vị.",
+              "checks": [
+                {
+                  "expr": "(397+204)-(400+200)",
+                  "expect": "1"
+                }
+              ],
+              "why": "Làm tròn $397\\approx 400$ và $204\\approx 200$ nên ước lượng là $600$. Tổng đúng là $601$, hơn $1$ đơn vị."
+            }
+          ],
           "titleEn": "Estimating results",
           "figure": undefined,
           "topicId": undefined,
@@ -1094,18 +1094,18 @@ export const lop06: GradeBook = {
               ],
               "why": "Chia $8$ cho $40$ được $\\frac{1}{5}$, rồi nhân $100$."
             },
-              {
-                "prompt": "Giá một món hàng tăng từ $80$ nghìn đồng lên $92$ nghìn đồng. Giá tăng bao nhiêu phần trăm so với giá cũ?",
-                "answer": "Giá tăng $15\\%$.",
-                "checks": [
-                  {
-                    "expr": "(92-80)/80*100",
-                    "expect": "15"
-                  }
-                ],
-                "why": "Giá tăng $92-80=12$ nghìn đồng, và $\\frac{12}{80}\\cdot 100\\%=15\\%$."
-              }
-            ],
+            {
+              "prompt": "Giá một món hàng tăng từ $80$ nghìn đồng lên $92$ nghìn đồng. Giá tăng bao nhiêu phần trăm so với giá cũ?",
+              "answer": "Giá tăng $15\\%$.",
+              "checks": [
+                {
+                  "expr": "(92-80)/80*100",
+                  "expect": "15"
+                }
+              ],
+              "why": "Giá tăng $92-80=12$ nghìn đồng, và $\\frac{12}{80}\\cdot 100\\%=15\\%$."
+            }
+          ],
           "titleEn": "Writing a ratio as a percentage",
           "figure": undefined,
           "topicId": undefined,
@@ -1174,18 +1174,18 @@ export const lop06: GradeBook = {
               ],
               "why": "Biết một phần trăm thì chia cho tỉ số phần trăm đó để tìm cả số."
             },
-              {
-                "prompt": "Lớp A có $21$ nữ trong $30$ bạn, lớp B có $17$ nữ trong $25$ bạn. Tỉ lệ nữ của lớp A cao hơn lớp B bao nhiêu điểm phần trăm?",
-                "answer": "Cao hơn $2$ điểm phần trăm.",
-                "checks": [
-                  {
-                    "expr": "Rational(21,30)*100-Rational(17,25)*100",
-                    "expect": "2"
-                  }
-                ],
-                "why": "Lớp A có $\\frac{21}{30}=70\\%$ nữ, lớp B có $\\frac{17}{25}=68\\%$ nữ. Hiệu là $2$ điểm phần trăm."
-              }
-            ],
+            {
+              "prompt": "Lớp A có $21$ nữ trong $30$ bạn, lớp B có $17$ nữ trong $25$ bạn. Tỉ lệ nữ của lớp A cao hơn lớp B bao nhiêu điểm phần trăm?",
+              "answer": "Cao hơn $2$ điểm phần trăm.",
+              "checks": [
+                {
+                  "expr": "Rational(21,30)*100-Rational(17,25)*100",
+                  "expect": "2"
+                }
+              ],
+              "why": "Lớp A có $\\frac{21}{30}=70\\%$ nữ, lớp B có $\\frac{17}{25}=68\\%$ nữ. Hiệu là $2$ điểm phần trăm."
+            }
+          ],
           "titleEn": "Comparing two ratios using percentages",
           "figure": undefined,
           "topicId": undefined,
@@ -1261,18 +1261,18 @@ export const lop06: GradeBook = {
               ],
               "why": "Cộng lần lượt ba số đo. Tổng này đúng bằng một góc vuông."
             },
-              {
-                "prompt": "Ba góc kề nhau gộp thành một góc bẹt. Hai góc đầu là $50^\\circ$ và $75^\\circ$. Góc thứ ba bằng bao nhiêu độ?",
-                "answer": "Góc thứ ba bằng $55^\\circ$.",
-                "checks": [
-                  {
-                    "expr": "180-50-75",
-                    "expect": "55"
-                  }
-                ],
-                "why": "Góc bẹt bằng $180^\\circ$, nên góc thứ ba là $180^\\circ-50^\\circ-75^\\circ=55^\\circ$."
-              }
-            ],
+            {
+              "prompt": "Ba góc kề nhau gộp thành một góc bẹt. Hai góc đầu là $50^\\circ$ và $75^\\circ$. Góc thứ ba bằng bao nhiêu độ?",
+              "answer": "Góc thứ ba bằng $55^\\circ$.",
+              "checks": [
+                {
+                  "expr": "180-50-75",
+                  "expect": "55"
+                }
+              ],
+              "why": "Góc bẹt bằng $180^\\circ$, nên góc thứ ba là $180^\\circ-50^\\circ-75^\\circ=55^\\circ$."
+            }
+          ],
           "titleEn": "Angles and measuring angles",
           "figure": "angle",
           "topicId": undefined,
@@ -1341,18 +1341,18 @@ export const lop06: GradeBook = {
               ],
               "why": "Lấy số trục của hình vuông trừ số trục của tam giác đều."
             },
-              {
-                "prompt": "Lục giác đều có chu vi $42$ xentimét. Tam giác đều có cạnh bằng cạnh của lục giác đó thì chu vi bằng bao nhiêu?",
-                "answer": "Chu vi tam giác đều bằng $21$ xentimét.",
-                "checks": [
-                  {
-                    "expr": "42/6*3",
-                    "expect": "21"
-                  }
-                ],
-                "why": "Cạnh lục giác là $42:6=7$ cm. Tam giác đều có $3$ cạnh nên chu vi là $3\\cdot 7=21$ cm."
-              }
-            ],
+            {
+              "prompt": "Lục giác đều có chu vi $42$ xentimét. Tam giác đều có cạnh bằng cạnh của lục giác đó thì chu vi bằng bao nhiêu?",
+              "answer": "Chu vi tam giác đều bằng $21$ xentimét.",
+              "checks": [
+                {
+                  "expr": "42/6*3",
+                  "expect": "21"
+                }
+              ],
+              "why": "Cạnh lục giác là $42:6=7$ cm. Tam giác đều có $3$ cạnh nên chu vi là $3\\cdot 7=21$ cm."
+            }
+          ],
           "titleEn": "Regular shapes and lines of symmetry",
           "figure": "rect",
           "topicId": undefined,
@@ -1421,18 +1421,18 @@ export const lop06: GradeBook = {
               ],
               "why": "Mỗi tia có đúng một gốc. Hai tia khác gốc thì có hai gốc."
             },
-              {
-                "prompt": "Có $5$ điểm, không có ba điểm nào thẳng hàng. Có bao nhiêu đường thẳng đi qua hai trong các điểm đó?",
-                "answer": "Có $10$ đường thẳng.",
-                "checks": [
-                  {
-                    "expr": "binomial(5,2)",
-                    "expect": "10"
-                  }
-                ],
-                "why": "Mỗi cặp điểm xác định đúng một đường thẳng, nên số đường thẳng là $\\frac{5\\cdot 4}{2}=10$."
-              }
-            ],
+            {
+              "prompt": "Có $5$ điểm, không có ba điểm nào thẳng hàng. Có bao nhiêu đường thẳng đi qua hai trong các điểm đó?",
+              "answer": "Có $10$ đường thẳng.",
+              "checks": [
+                {
+                  "expr": "binomial(5,2)",
+                  "expect": "10"
+                }
+              ],
+              "why": "Mỗi cặp điểm xác định đúng một đường thẳng, nên số đường thẳng là $\\frac{5\\cdot 4}{2}=10$."
+            }
+          ],
           "titleEn": "Points, lines, rays and line segments",
           "figure": "segment",
           "topicId": undefined,
@@ -1505,18 +1505,18 @@ export const lop06: GradeBook = {
               ],
               "why": "Mười hai cạnh của hình lập phương bằng nhau nên chia tổng độ dài cho $12$."
             },
-              {
-                "prompt": "Hình hộp chữ nhật dài 5, rộng 3, cao 2 xentimét. Tổng độ dài 12 cạnh bằng bao nhiêu xentimét?",
-                "answer": "Tổng độ dài 12 cạnh bằng 40 xentimét.",
-                "checks": [
-                  {
-                    "expr": "4*(5+3+2)",
-                    "expect": "40"
-                  }
-                ],
-                "why": "Có 4 cạnh cho mỗi kích thước, nên tổng độ dài là 4 nhân tổng ba kích thước, bằng 4 nhân 10 bằng 40 xentimét."
-              }
-            ],
+            {
+              "prompt": "Hình hộp chữ nhật dài 5, rộng 3, cao 2 xentimét. Tổng độ dài 12 cạnh bằng bao nhiêu xentimét?",
+              "answer": "Tổng độ dài 12 cạnh bằng 40 xentimét.",
+              "checks": [
+                {
+                  "expr": "4*(5+3+2)",
+                  "expect": "40"
+                }
+              ],
+              "why": "Có 4 cạnh cho mỗi kích thước, nên tổng độ dài là 4 nhân tổng ba kích thước, bằng 4 nhân 10 bằng 40 xentimét."
+            }
+          ],
           "titleEn": "Cuboids and cubes",
           "figure": "cube",
           "topicId": undefined,
@@ -1592,18 +1592,18 @@ export const lop06: GradeBook = {
               ],
               "why": "Hai lần thu thập cùng một mẫu cho cùng một số thì hiệu bằng không."
             },
-              {
-                "prompt": "Số liệu giả định. Khảo sát $30$ bạn: $12$ bạn thích A, $9$ bạn thích B, còn lại thích C. Có bao nhiêu bạn thích C?",
-                "answer": "Có $9$ bạn thích C.",
-                "checks": [
-                  {
-                    "expr": "30-12-9",
-                    "expect": "9"
-                  }
-                ],
-                "why": "Cỡ mẫu là $30$ nên số bạn thích C là $30-12-9=9$."
-              }
-            ],
+            {
+              "prompt": "Số liệu giả định. Khảo sát $30$ bạn: $12$ bạn thích A, $9$ bạn thích B, còn lại thích C. Có bao nhiêu bạn thích C?",
+              "answer": "Có $9$ bạn thích C.",
+              "checks": [
+                {
+                  "expr": "30-12-9",
+                  "expect": "9"
+                }
+              ],
+              "why": "Cỡ mẫu là $30$ nên số bạn thích C là $30-12-9=9$."
+            }
+          ],
           "titleEn": "Collecting data",
           "figure": "bar",
           "topicId": undefined,
@@ -1676,18 +1676,18 @@ export const lop06: GradeBook = {
               ],
               "why": "Cộng các số đọc trên biểu đồ. Hai cột cùng độ cao đều được cộng."
             },
-              {
-                "prompt": "Số liệu giả định. Biểu đồ cột có bốn cột cao $6$, $9$, $4$ và $11$. Cột cao nhất hơn trung bình cộng của bốn cột bao nhiêu đơn vị?",
-                "answer": "Cột cao nhất hơn $3{,}5$ đơn vị.",
-                "checks": [
-                  {
-                    "expr": "11-Rational(6+9+4+11,4)",
-                    "expect": "7/2"
-                  }
-                ],
-                "why": "Tổng bốn cột là $30$, trung bình cộng là $7{,}5$. Cột cao nhất hơn $11-7{,}5=3{,}5$ đơn vị."
-              }
-            ],
+            {
+              "prompt": "Số liệu giả định. Biểu đồ cột có bốn cột cao $6$, $9$, $4$ và $11$. Cột cao nhất hơn trung bình cộng của bốn cột bao nhiêu đơn vị?",
+              "answer": "Cột cao nhất hơn $3{,}5$ đơn vị.",
+              "checks": [
+                {
+                  "expr": "11-Rational(6+9+4+11,4)",
+                  "expect": "7/2"
+                }
+              ],
+              "why": "Tổng bốn cột là $30$, trung bình cộng là $7{,}5$. Cột cao nhất hơn $11-7{,}5=3{,}5$ đơn vị."
+            }
+          ],
           "titleEn": "Representing data",
           "figure": "bar",
           "topicId": undefined,
@@ -1756,18 +1756,18 @@ export const lop06: GradeBook = {
               ],
               "why": "Mọi lần thử đều thuận thì ước lượng bằng một. Mẫu lớn hơn có thể cho số khác."
             },
-              {
-                "prompt": "Số liệu giả định. Tung đồng xu $50$ lần, mặt ngửa xuất hiện $28$ lần, mỗi lần ra đúng một mặt. Xác suất thực nghiệm của mặt sấp bằng bao nhiêu?",
-                "answer": "Bằng $\\frac{11}{25}$.",
-                "checks": [
-                  {
-                    "expr": "Rational(50-28,50)",
-                    "expect": "11/25"
-                  }
-                ],
-                "why": "Mặt sấp xuất hiện $50-28=22$ lần, nên xác suất thực nghiệm là $\\frac{22}{50}=\\frac{11}{25}$."
-              }
-            ],
+            {
+              "prompt": "Số liệu giả định. Tung đồng xu $50$ lần, mặt ngửa xuất hiện $28$ lần, mỗi lần ra đúng một mặt. Xác suất thực nghiệm của mặt sấp bằng bao nhiêu?",
+              "answer": "Bằng $\\frac{11}{25}$.",
+              "checks": [
+                {
+                  "expr": "Rational(50-28,50)",
+                  "expect": "11/25"
+                }
+              ],
+              "why": "Mặt sấp xuất hiện $50-28=22$ lần, nên xác suất thực nghiệm là $\\frac{22}{50}=\\frac{11}{25}$."
+            }
+          ],
           "titleEn": "Experimental probability",
           "figure": "bar",
           "topicId": undefined,
@@ -1870,18 +1870,18 @@ export const lop06: GradeBook = {
                 "value": 3
               }
             },
-              {
-                "prompt": "Gói A giá 72 nghìn đồng nặng 4 kg, gói B giá 96 nghìn đồng nặng 6 kg. Mua 12 kg theo giá của gói rẻ hơn thì phải trả bao nhiêu nghìn đồng?",
-                "answer": "Kết quả là 192 nghìn đồng.",
-                "checks": [
-                  {
-                    "expr": "12*Min(Rational(72,4),Rational(96,6))",
-                    "expect": "192"
-                  }
-                ],
-                "why": "Gói A có giá 18 nghìn đồng mỗi kg, gói B có giá 16 nghìn đồng mỗi kg. Gói B rẻ hơn nên 12 kg giá 192 nghìn đồng."
-              }
-            ]
+            {
+              "prompt": "Gói A giá 72 nghìn đồng nặng 4 kg, gói B giá 96 nghìn đồng nặng 6 kg. Mua 12 kg theo giá của gói rẻ hơn thì phải trả bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 192 nghìn đồng.",
+              "checks": [
+                {
+                  "expr": "12*Min(Rational(72,4),Rational(96,6))",
+                  "expect": "192"
+                }
+              ],
+              "why": "Gói A có giá 18 nghìn đồng mỗi kg, gói B có giá 16 nghìn đồng mỗi kg. Gói B rẻ hơn nên 12 kg giá 192 nghìn đồng."
+            }
+          ]
         },
         {
           "id": "so-du-quy",
@@ -1969,18 +1969,18 @@ export const lop06: GradeBook = {
                 "value": -38
               }
             },
-              {
-                "prompt": "Số dư ban đầu là 120 nghìn đồng. Ngày một thu 50 và chi 80, ngày hai thu 30 và chi 95. Số dư cuối là bao nhiêu nghìn đồng?",
-                "answer": "Kết quả là 25 nghìn đồng.",
-                "checks": [
-                  {
-                    "expr": "120+(50-80)+(30-95)",
-                    "expect": "25"
-                  }
-                ],
-                "why": "Ngày một thay đổi -30, ngày hai thay đổi -65. Số dư cuối là 120 trừ 30 trừ 65 bằng 25 nghìn đồng."
-              }
-            ]
+            {
+              "prompt": "Số dư ban đầu là 120 nghìn đồng. Ngày một thu 50 và chi 80, ngày hai thu 30 và chi 95. Số dư cuối là bao nhiêu nghìn đồng?",
+              "answer": "Kết quả là 25 nghìn đồng.",
+              "checks": [
+                {
+                  "expr": "120+(50-80)+(30-95)",
+                  "expect": "25"
+                }
+              ],
+              "why": "Ngày một thay đổi -30, ngày hai thay đổi -65. Số dư cuối là 120 trừ 30 trừ 65 bằng 25 nghìn đồng."
+            }
+          ]
         }
       ]
     }

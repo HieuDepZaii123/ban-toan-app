@@ -55,6 +55,8 @@ use std::{collections::HashSet, fs, path::Path};
 enum Node {
     Text(&'static str),
     Int(i64),
+    Float(f64),
+    Bool(bool),
     Undefined,
     List(&'static [Node]),
     Object(&'static [(&'static str, Node)]),
@@ -75,6 +77,8 @@ impl Node {
         match self {
             Self::Text(s) => quote(s),
             Self::Int(i) => i.to_string(),
+            Self::Float(x) => x.to_string(),
+            Self::Bool(b) => b.to_string(),
             Self::Undefined => "undefined".into(),
             Self::List(items) => block("[", items.iter().map(|n| n.render(depth+1)).collect(), "]"),
             Self::Object(fields) => {
