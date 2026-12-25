@@ -12,7 +12,8 @@ test("settings remember French and Japanese and keep the lesson URL", () => {
   const first = renderAt("/?x=1", view);
   click("Tùy chọn");
   click("Français");
-  expect(screen.getByRole("link", { name: "Sciences" })).toBeVisible();
+  expect(screen.getByRole("link", { name: "Explorer" })).toBeVisible();
+  expect(screen.getByRole("link", { name: "Thèmes" })).toBeVisible();
   expect(screen.getByRole("button", { name: "Français", pressed: true })).toBeVisible();
   first.unmount();
   renderAt("/?x=1", view);
@@ -20,7 +21,7 @@ test("settings remember French and Japanese and keep the lesson URL", () => {
   click("日本語");
   expect(screen.getByRole("button", { name: "日本語", pressed: true })).toBeVisible();
   expect(screen.getByText("雨音")).toBeVisible();
-  expect(screen.getByRole("link", { name: "科学" })).toBeVisible();
+  expect(screen.getByRole("link", { name: "探究" })).toBeVisible();
   expect(localStorage.getItem("bt-interface-language")).toBe("ja");
   click("English");
   expect(screen.getByText("Rain sound")).toBeVisible();

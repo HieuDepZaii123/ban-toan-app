@@ -15,7 +15,7 @@
   .bar:has(> .section-pages) {grid-template-columns:auto minmax(0,1fr);
     grid-template-areas:"brand tools" "groups groups" "sub sub"; gap:4px 8px; padding:6px 12px 0}
   .bar:has(> .section-pages) .bar-actions {grid-area:tools;min-width:0;flex-wrap:wrap;justify-content:flex-end}
-  .bar:has(> .section-pages) .area-nav {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;gap:2px}
+  .bar:has(> .section-pages) .area-nav {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;gap:2px}
   .bar:has(> .section-pages) .area-nav a {padding:3px;white-space:normal;overflow-wrap:anywhere;justify-content:center;text-align:center;line-height:1.25}
   .bar > nav.section-pages.sub-nav {
     display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;padding:0 2px;
