@@ -42,7 +42,7 @@ test("read aloud uses the browser voice and can be stopped", () => {
   const speak = vi.fn();
   const cancel = vi.fn();
   vi.stubGlobal("speechSynthesis", { speak, cancel });
-  vi.stubGlobal("SpeechSynthesisUtterance", class { lang = ""; rate = 1; onend: unknown; onerror: unknown; constructor(public text: string) {} });
+  vi.stubGlobal("SpeechSynthesisUtterance", class { lang = ""; rate = 1; onend: unknown; onerror: unknown; text: string; constructor(text: string) { this.text = text; } });
   render(<Speak text="Tính $3 + 4$." />);
   fireEvent.click(screen.getByRole("button", { name: /Đọc to/ }));
   expect(speak).toHaveBeenCalledOnce();
