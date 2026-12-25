@@ -2225,5 +2225,267 @@
    "10 kB の画像が 3 枚あります。画像だけの合計は何 kB ですか。",
    "ほかのファイルを除いて 30 kB です。"
   ]
+ },
+ {
+  "ids": [
+   "tap-xac-dinh",
+   "chan-le",
+   "tinh-tien-do-thi",
+   "don-dieu-bac-hai"
+  ],
+  "fr": [
+   "Une fonction est une machine qui reçoit un nombre et en rend un seul ; son domaine dit quels nombres elle accepte."
+  ],
+  "ja": [
+   "かんすうは かずを ひとつ いれると ひとつ かえす きかいだよ。いれて いい かずを きめるのが ていぎいき だよ。"
+  ]
+ },
+ {
+  "ids": [
+   "bpt-tham-so",
+   "vdc-bac-hai-10",
+   "doanh-thu-b2",
+   "quy-dao-b2"
+  ],
+  "fr": [
+   "Quand on lance un ballon ou qu’on fixe un prix, la courbe monte puis redescend ; le sommet donne le meilleur choix."
+  ],
+  "ja": [
+   "ボールを なげる ときも ねだんを きめる ときも、あがって さがる まがりかたの いちばん うえが いちばん いい ところ だよ。"
+  ]
+ },
+ {
+  "ids": [
+   "dinh-li-cosin",
+   "dien-tich-heron"
+  ],
+  "fr": [
+   "Pour connaître la distance de l’autre côté d’un lac, on mesure deux côtés et l’angle entre eux, puis la loi des cosinus fait le reste."
+  ],
+  "ja": [
+   "みずうみの むこうまでの きょりは、ふたつの へんと あいだの かどを はかれば けいさんで わかるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "toa-do-vt",
+   "trung-diem-trong-tam",
+   "goc-hai-vt",
+   "dk-song-song-vuong"
+  ],
+  "fr": [
+   "Un vecteur dit de combien on avance vers la droite et vers le haut ; additionner les vecteurs, c’est enchaîner les déplacements."
+  ],
+  "ja": [
+   "ベクトルは みぎに いくつ、うえに いくつ すすむかを あらわすよ。たすと うごきを つなげた ことに なるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "vi-tri-hai-dt",
+   "goc-hai-dt",
+   "kc-hai-song-song",
+   "lap-pt-dt"
+  ],
+  "fr": [
+   "Deux bords de route parallèles gardent toujours le même écart ; on le mesure le long d’une perpendiculaire."
+  ],
+  "ja": [
+   "へいこうな みちの はしは どこでも おなじ はばだよ。まっすぐ よこに はかれば その はばが わかるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "vtt-dt-tron",
+   "tiep-tuyen-tron",
+   "hai-duong-tron",
+   "duong-tron-3-diem"
+  ],
+  "fr": [
+   "Une roue touche la route en un seul point, et le rayon qui y arrive est perpendiculaire à la route."
+  ],
+  "ja": [
+   "くるまの わは みちに いってん だけ ふれるよ。そこへの はんけいは みちと すいちょく だよ。"
+  ]
+ },
+ {
+  "ids": [
+   "elip-tieu-diem",
+   "hypebol-tieu-diem",
+   "parabol-chuan"
+  ],
+  "fr": [
+   "Avec deux punaises et une ficelle, on trace une ellipse : la somme des distances aux deux punaises ne change jamais."
+  ],
+  "ja": [
+   "ピンを ふたつと ひもで だえんが かけるよ。ふたつの ピンまでの きょりの わは いつも おなじ だよ。"
+  ]
+ },
+ {
+  "ids": [
+   "lap-pt-conic",
+   "ung-dung-conic"
+  ],
+  "fr": [
+   "Une antenne parabolique renvoie tous les signaux vers un seul point, le foyer, où l’on place le récepteur."
+  ],
+  "ja": [
+   "パラボラアンテナは でんぱを ぜんぶ しょうてんに あつめるよ。そこに うけとる きかいを おくんだ。"
+  ]
+ },
+ {
+  "ids": [
+   "so-gan-dung-quy-tron",
+   "so-trung-binh",
+   "so-ngoai-le"
+  ],
+  "fr": [
+   "Une seule maison très chère fait grimper la moyenne du quartier, alors que la médiane reste presque la même."
+  ],
+  "ja": [
+   "とても たかい いえが ひとつ あると へいきんは あがるけど、ちゅうおうちは ほとんど かわらないよ。"
+  ]
+ },
+ {
+  "ids": [
+   "pt-asin-bcos",
+   "pt-bac-hai-lg",
+   "nghiem-trong-khoang",
+   "gtln-lg"
+  ],
+  "fr": [
+   "Deux vagues de même rythme s’ajoutent en une seule vague plus haute, dont la hauteur se calcule comme une hypoténuse."
+  ],
+  "ja": [
+   "おなじ リズムの なみが ふたつ かさなると たかい なみ ひとつに なるよ。その たかさは しゃへんの ように けいさん できるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "day-so-tq",
+   "tong-cap-so"
+  ],
+  "fr": [
+   "Mettre un peu plus de côté chaque mois forme une suite arithmétique, et la somme se calcule en associant le premier et le dernier mois."
+  ],
+  "ja": [
+   "まいつき すこしずつ ふやして ちょきんすると とうさすうれつ に なるよ。はじめと おわりを くみに すると ごうけいが すぐ わかるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "pt-mu-an-phu",
+   "bpt-log-dk",
+   "ung-dung-mu-log",
+   "so-sanh-mu-log"
+  ],
+  "fr": [
+   "L’argent placé à intérêts composés grandit de plus en plus vite ; le logarithme répond à la question « dans combien d’années ? »."
+  ],
+  "ja": [
+   "ふくりで ためた おかねは どんどん はやく ふえるよ。なんねんで そう なるかは たいすうで わかるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "vi-tri-tuong-doi-kg",
+   "giao-tuyen",
+   "thiet-dien",
+   "hinh-chop-deu"
+  ],
+  "fr": [
+   "Au sommet d’une pyramide régulière, la hauteur tombe pile au centre de la base, comme un fil à plomb."
+  ],
+  "ja": [
+   "せいかくすいの てっぺんから まっすぐ おろすと ちょうど そこの まんなかに とどくよ。"
+  ]
+ },
+ {
+  "ids": [
+   "phep-chieu-ss",
+   "hinh-hop-11",
+   "thales-kg",
+   "thiet-dien-ss"
+  ],
+  "fr": [
+   "L’ombre d’une règle graduée au soleil garde les graduations régulières, même si elle s’allonge le soir."
+  ],
+  "ja": [
+   "めもりの ある ものさしの かげは ゆうがた ながく なっても めもりの まは そろった ままだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "goc-hai-dt-cheo",
+   "goc-duong-mat-11",
+   "goc-nhi-dien-11"
+  ],
+  "fr": [
+   "Pour savoir si une échelle est trop penchée, on regarde l’angle entre l’échelle et son ombre au sol à midi."
+  ],
+  "ja": [
+   "はしごが かたむきすぎて いないかは、はしごと じめんの かげとの かどを みれば わかるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "the-tich-goc",
+   "ty-so-the-tich",
+   "vdc-hinh-kg-11",
+   "ung-dung-kg-11"
+  ],
+  "fr": [
+   "Un verre conique rempli à mi-hauteur ne contient qu’un huitième de son volume : le volume suit le cube des longueurs."
+  ],
+  "ja": [
+   "とがった コップの はんぶんの たかさまで いれても みずは 8ぶんの1 だけだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "kc-diem-mp",
+   "kc-diem-duong",
+   "kc-song-song-kg",
+   "kc-cheo-nhau"
+  ],
+  "fr": [
+   "Un câble au plafond et un tuyau au sol qui ne se croisent jamais ont un écart minimal, mesuré par le segment perpendiculaire aux deux."
+  ],
+  "ja": [
+   "てんじょうの でんせんと ゆかの パイプの いちばん ちかい きょりは、ふたつに すいちょくな せんで はかるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "menh-de-luong-tu"
+  ],
+  "fr": [
+   "« Tous les élèves ont un stylo » tombe dès qu’on trouve un seul élève sans stylo."
+  ],
+  "ja": [
+   "「みんな ペンを もって いる」は、ペンの ない ひとが ひとり いれば まちがい だよ。"
+  ]
+ },
+ {
+  "ids": [
+   "quy-tac-vecto-mp"
+  ],
+  "fr": [
+   "Deux personnes qui tirent un bateau avec deux cordes produisent une seule force, la diagonale du parallélogramme."
+  ],
+  "ja": [
+   "ふたりで ふねを ひっぱると ちからは ひとつに まとまるよ。へいこうしへんけいの たいかくせん だよ。"
+  ]
+ },
+ {
+  "ids": [
+   "vdc-xs-10"
+  ],
+  "fr": [
+   "Pour un cadenas à trois chiffres, il y a mille codes possibles, et un seul est le bon."
+  ],
+  "ja": [
+   "3けたの かぎの ばんごうは 1000とおり あって、あたりは ひとつ だけ だよ。"
+  ]
  }
 ]

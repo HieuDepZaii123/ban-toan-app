@@ -15,8 +15,8 @@ const loaders: Record<number, () => Promise<GradeBook>> = {
   7: () => import("./lop07.ts").then((mod) => mod.lop07),
   8: () => import("./lop08.ts").then((mod) => mod.lop08),
   9: () => import("./lop09.ts").then((mod) => mod.lop09),
-  10: () => import("./lop10.ts").then((mod) => mod.lop10),
-  11: () => import("./lop11.ts").then((mod) => mod.lop11),
+  10: () => import("./lop10.extended.ts").then((mod) => mod.lop10),
+  11: () => import("./lop11.extended.ts").then((mod) => mod.lop11),
   12: () => import("./lop12.extended.ts").then((mod) => mod.lop12),
 };
 
