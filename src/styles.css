@@ -2187,3 +2187,23 @@ html[data-lamp="on"] body::before {
 .pay-exam ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
 .pay-exam li { background: var(--sheet); border-radius: 8px; padding: 12px 14px; display: grid; gap: 4px; }
 .pay-exam li a { color: var(--accent); }
+
+.think-set { display: grid; gap: 14px; margin-top: 1.5rem; }
+
+.think-set h2 { margin: 0; }
+
+.think-card { display: grid; gap: 8px; }
+
+.think-card h3 { margin: 0; font-size: 1.02rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+
+.think-prompt { margin: 0; }
+
+.think-hint { margin: 0; padding: 6px 10px; border-left: 3px solid var(--accent); }
+
+.think-card, .tool-card, .challenge, .lab-tools { min-width: 0; overflow-wrap: anywhere; }
+
+.think-card .mathline, .tool-card .mathline { max-width: 100%; overflow-x: auto; vertical-align: bottom; }
+
+.think-draft { display: grid; gap: 4px; font-size: 0.9rem; color: var(--ink-soft); }
+
+.think-draft textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--ink); font: inherit; resize: vertical; }
