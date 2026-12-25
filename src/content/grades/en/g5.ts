@@ -22,6 +22,7 @@ export const g5En: Record<string, LessonEn> = {
       [R`Work out $0.5\times 0.4$.`, R`The product is $0.2$.`, R`Change to fractions and multiply. Half of $\frac{2}{5}$ is $\frac{1}{5}$, that is $0.2$.`],
       [R`Work out $1.5\times 2$.`, R`The product is $3$.`, R`One point five is $\frac{3}{2}$. Multiplying by $2$ gives $3$.`],
       [R`Work out $2.4\times 0.5$.`, R`The product is $1.2$.`, R`Half of $2.4$ is $1.2$. This is still a decimal multiplication.`],
+      [R`A rectangular garden is $12.5$ m long and $3.2$ m wide. What is the area of the garden in square metres?`, R`The area is $40$ square metres.`, R`Multiply $125\times 32=4\,000$. The two factors have two decimal places in total, so the product is $40.00=40$.`],
     ],
   },
   "lam-tron": {
@@ -42,6 +43,7 @@ export const g5En: Record<string, LessonEn> = {
       [R`Round $7.86$ to the nearest tenth.`, R`The result is $7.9$.`, R`The hundredths digit is $6$, more than $5$, so the tenths digit goes up from $8$ to $9$.`],
       [R`Round $4.13$ to the nearest tenth.`, R`The result is $4.1$.`, R`The hundredths digit is $3$, less than $5$, so the tenths digit stays the same.`],
       [R`What is the difference between $3.3$ and $3.26$?`, R`The difference is $0.04$.`, R`The rounded-up number is bigger than the original. The difference is four hundredths.`],
+      [R`Round $12.496$ to the nearest hundredth.`, R`The result is $12.50$.`, R`The thousandths digit is $6$, which is $5$ or more, so the hundredths digit $9$ goes up by $1$, giving $12.50$.`],
     ],
   },
   "cong-tru-thap-phan": {
@@ -62,6 +64,7 @@ export const g5En: Record<string, LessonEn> = {
       [R`Work out $2.5+0.75$.`, R`The sum is $3.25$.`, R`Write $2.5$ as $2.50$, then add $0.75$ to get $3.25$.`],
       [R`Work out $5-1.3$.`, R`The difference is $3.7$.`, R`Write $5$ as $5.0$ and borrow one unit to subtract in the tenths.`],
       [R`A rope is $4.2$ metres long and $1.65$ metres are cut off. How many metres are left?`, R`There are $2.55$ metres left.`, R`Write $4.2$ as $4.20$, then take away $1.65$ to get $2.55$.`],
+      [R`Compute $12.4-3.75+0.6$.`, R`The result is $9.25$.`, R`Work from left to right: $12.4-3.75=8.65$, then $8.65+0.6=9.25$.`],
     ],
   },
   "chia-thap-phan": {
@@ -82,6 +85,7 @@ export const g5En: Record<string, LessonEn> = {
       [R`Work out $8.4:4$.`, R`The quotient is $2.1$.`, R`Divide $8$ by $4$ to get $2$, put the point, then divide the $4$ tenths by $4$ to get $1$.`],
       [R`Work out $1.5:0.5$.`, R`The quotient is $3$.`, R`Multiply both numbers by $10$ to get $15:5=3$.`],
       [R`There are $4.5$ litres of oil poured equally into bottles of $0.75$ litres. How many bottles are filled?`, R`They fill $6$ bottles.`, R`Multiply both numbers by $100$ to get $450:75=6$.`],
+      [R`Compute $12.6:0.18$.`, R`The quotient is $70$.`, R`Multiply both the dividend and the divisor by $100$ so that the divisor is a whole number: $1\,260:18=70$.`],
     ],
   },
   "mot-phan-tram": {
@@ -102,6 +106,7 @@ export const g5En: Record<string, LessonEn> = {
       [R`Find $10\%$ of $250$.`, R`The answer is $25$.`, R`Ten percent is one tenth. One tenth of $250$ is $25$.`],
       [R`Find $50\%$ of $18$.`, R`The answer is $9$.`, R`Fifty percent is one half. Half of $18$ is $9$.`],
       [R`In a class of $40$ pupils, $30\%$ win a prize. How many pupils win a prize?`, R`There are $12$ pupils who win a prize.`, R`Take $30$ percent of $40$. Multiplying $40$ by $\frac{30}{100}$ gives $12$.`],
+      [R`A shop has $240$ kg of rice and sells $35\%$ of it in the morning. How many kilograms of rice are left?`, R`There are $156$ kg of rice left.`, R`The rice sold is $240\times 0.35=84$ kg, so $240-84=156$ kg are left.`],
     ],
   },
   "doi-phan-tram": {
@@ -122,6 +127,7 @@ export const g5En: Record<string, LessonEn> = {
       [R`Change $\frac{1}{2}$ into a percentage.`, R`One half is $50\%$.`, R`Multiply the fraction by $100$. Half of $100$ is $50$.`],
       [R`Change $\frac{1}{5}$ into a percentage.`, R`One fifth is $20\%$.`, R`Multiplying $\frac{1}{5}$ by $100$ gives $20$. That is the percentage.`],
       [R`Given that $25\%$ of a number is $10$, what is the whole number?`, R`The whole number is $40$.`, R`Divide the known part by the percentage as a fraction. The quotient is the whole number.`],
+      [R`Convert $\frac{3}{8}$ to a percentage.`, R`It equals $37.5\%$.`, R`Multiplying $\frac{3}{8}$ by $100$ gives $37.5$, so the fraction equals $37.5\%$.`],
     ],
   },
   "tam-giac-thang": {
@@ -142,6 +148,7 @@ export const g5En: Record<string, LessonEn> = {
       [R`What is the area of a triangle with base $10$ and height $3$?`, R`The area is $15$.`, R`Half of the product of $10$ and $3$ is $15$. The height must go with the chosen base.`],
       [R`What is the area of a trapezium with parallel sides $2$ and $6$ and height $5$?`, R`The area is $20$.`, R`The average of the parallel sides is $4$. Times the height $5$ gives $20$.`],
       [R`What is the area of a $4$ by $4$ rectangle?`, R`The area is $16$.`, R`This rectangle has two equal sides, so it is a square with side $4$. Its area is the side squared.`],
+      [R`A trapezoid has bases $14$ and $6$ and area $50$. What is its height?`, R`The height is $5$.`, R`The area is $(14+6)\times h:2=50$, so $h=50\times 2:20=5$.`],
     ],
   },
   "hinh-tron-5": {
@@ -162,6 +169,7 @@ export const g5En: Record<string, LessonEn> = {
       [R`The diameter is $10$ centimetres. What is the radius?`, R`The radius is $5$ centimetres.`, R`The radius is half the diameter. The circumference and area formulas use the radius.`],
       [R`A circle has radius $1$ centimetre; use $3.14$. What is its circumference?`, R`The circumference is $6.28$ centimetres.`, R`Multiply $2$ by $3.14$ and by the radius $1$.`],
       [R`A circle has radius $3$ centimetres; use $3.14$. What is its area?`, R`The area is $28.26$ square centimetres.`, R`The radius squared is $9$. Multiply $9$ by $3.14$.`],
+      [R`A circle has circumference $31.4$ centimetres, taking $3.14$. How many centimetres is the radius?`, R`The radius is $5$ centimetres.`, R`The circumference is $2\times 3.14\times r=31.4$, so $r=31.4:6.28=5$.`],
     ],
   },
   hop: {
@@ -182,6 +190,7 @@ export const g5En: Record<string, LessonEn> = {
       [R`What is the volume of a cube with side $3$?`, R`The volume is $27$.`, R`A cube has three equal dimensions. Its volume is the side cubed.`],
       [R`What is the volume of a $5\times 2\times 2$ box?`, R`The volume is $20$.`, R`Multiply the three dimensions in turn. The base area $10$ times the height $2$ also gives $20$.`],
       [R`A box has volume $24$ cubic centimetres and height $4$ centimetres. What is the area of its base?`, R`The base area is $6$ square centimetres.`, R`Volume is base area times height. Working out $24:4$ gives the base area.`],
+      [R`A tank shaped like a cuboid is $50$ centimetres long and $30$ centimetres wide, and the water is $20$ centimetres deep. Given that $1$ litre is $1000$ cubic centimetres, how many litres of water are in the tank?`, R`The tank holds $30$ litres of water.`, R`The volume of the water is $50\times 30\times 20=30000$ cubic centimetres. Dividing by $1000$ gives $30$ litres.`],
     ],
   },
   "lap-phuong": {
@@ -202,6 +211,7 @@ export const g5En: Record<string, LessonEn> = {
       [R`What is the volume of a cube with edge $2$?`, R`The volume is $8$.`, R`The cube of $2$ is $8$. The edge is used three times as a factor.`],
       [R`What is the area of one face of a cube with edge $5$?`, R`The area of one face is $25$.`, R`Each face is a square. The area of one face is the edge squared.`],
       [R`What is the total surface area of a cube with edge $5$?`, R`The total surface area is $150$.`, R`Six square faces, each of area $25$. Six times $25$ is $150$.`],
+      [R`A cube has total surface area $216$. How long is its edge?`, R`The edge is $6$ long.`, R`One face has area $216:6=36$. Since $36=6\times 6$, the edge is $6$ long.`],
     ],
   },
   "ti-so-5": {
@@ -222,6 +232,7 @@ export const g5En: Record<string, LessonEn> = {
       [R`Is the ratio $3:5$ equal to $6:10$?`, R`Yes, because both cross products are $30$.`, R`Multiply across. A difference of $0$ means the ratios are equal.`],
       [R`Given $4:x=2:5$ and $x\neq 0$, find $x$.`, R`The value of $x$ is $10$.`, R`Cross-multiplying gives $2x=20$. Dividing by $2$ gives $10$.`],
       [R`What is the ratio $8:2$ equal to?`, R`The ratio is $4$.`, R`Divide the first number by the second when the second is not $0$.`],
+      [R`The ratio of red pens to blue pens is $3:4$. There are $12$ red pens. How many blue pens are there?`, R`There are $16$ blue pens.`, R`For every $3$ red pens there are $4$ blue pens. Since $12=3\times 4$, the number of blue pens is $4\times 4=16$.`],
     ],
   },
   "ban-do": {
@@ -242,6 +253,7 @@ export const g5En: Record<string, LessonEn> = {
       [R`On a $1:50\,000$ map, a line is $2$ centimetres long. What is the real length in centimetres?`, R`The real length is $100\,000$ centimetres.`, R`Multiply the length on the map by $50\,000$.`],
       [R`What is $100\,000$ centimetres in kilometres?`, R`It is $1$ kilometre.`, R`Divide by $100\,000$, because that is the number of centimetres in a kilometre.`],
       [R`On a $1:100\,000$ map, a real road is $4$ kilometres. How many centimetres long is it on the map?`, R`It is $4$ centimetres long.`, R`Four kilometres is $400\,000$ centimetres. Dividing by the scale number $100\,000$ gives $4$ centimetres.`],
+      [R`A map has scale $1:200\,000$. Two cities are $7.5$ centimetres apart on the map. How many kilometres apart are they in reality?`, R`The real distance is $15$ kilometres.`, R`The real length is $7.5\times 200\,000=1\,500\,000$ centimetres. Converted to kilometres, that is $15$.`],
     ],
   },
   "chuyen-dong": {
@@ -262,6 +274,7 @@ export const g5En: Record<string, LessonEn> = {
       [R`A car travels steadily at $40$ kilometres per hour for $3$ hours. What is the distance?`, R`The distance is $120$ kilometres.`, R`Multiply the speed by the time.`],
       [R`Travelling steadily, $45$ kilometres take $3$ hours. What is the speed?`, R`The speed is $15$ kilometres per hour.`, R`Divide the distance by the time.`],
       [R`The speed is $20$ kilometres per hour and the distance is $80$ kilometres. How many hours does it take?`, R`It takes $4$ hours.`, R`Time is distance divided by speed, when the speed is not $0$.`],
+      [R`A car travels steadily for $100$ km in $2$ hours $30$ minutes. What is its speed in kilometres per hour?`, R`The speed is $40$ kilometres per hour.`, R`Convert: $2$ hours $30$ minutes is $2.5$ hours, so the speed is $100:2.5=40$ km/h.`],
     ],
   },
   "doi-gio": {
@@ -282,6 +295,7 @@ export const g5En: Record<string, LessonEn> = {
       [R`Change $3$ hours to minutes.`, R`It is $180$ minutes.`, R`Multiply the number of hours by $60$, because each hour has sixty minutes.`],
       [R`Change $90$ minutes to hours and minutes.`, R`It is $1$ hour $30$ minutes.`, R`One hour takes $60$ minutes. The rest is the extra minutes.`],
       [R`Change $2$ minutes to seconds.`, R`It is $120$ seconds.`, R`Each minute has $60$ seconds. Two minutes is two lots of sixty seconds.`],
+      [R`Convert $5400$ seconds to hours.`, R`It equals $1.5$ hours.`, R`One hour has $3600$ seconds, so $5400:3600=1.5$ hours.`],
     ],
   },
   "khoang-gio": {
@@ -302,6 +316,7 @@ export const g5En: Record<string, LessonEn> = {
       [R`How many hours is it from $7$ o'clock to $9$ o'clock?`, R`It is $2$ hours.`, R`Subtract the two times when both are whole hours.`],
       [R`Change $150$ minutes to hours and minutes.`, R`It is $2$ hours $30$ minutes.`, R`Dividing by $60$ gives the hours. The remainder $30$ is the minutes.`],
       [R`A job runs from $14$ hours to $14$ hours $20$ minutes. How many minutes is that?`, R`It is $20$ minutes.`, R`Change both times to minutes and subtract. The hours are the same, so only $20$ minutes are left.`],
+      [R`A train leaves at $22$:$15$ and arrives at $5$:$40$ the next morning. How many minutes long is the journey?`, R`The journey is $445$ minutes long.`, R`From $22$ hours $15$ minutes to midnight is $105$ minutes, and from midnight to $5$ hours $40$ minutes is $340$ minutes. Together that is $445$ minutes.`],
     ],
   },
   "quat-5": {
@@ -322,6 +337,7 @@ export const g5En: Record<string, LessonEn> = {
       [R`How many degrees is the sector for half the group?`, R`The sector is $180$ degrees.`, R`Half of $360$ degrees is $180$ degrees.`],
       [R`What share of the whole group does a sector of $72$ degrees stand for?`, R`It stands for $\frac{1}{5}$ of the group.`, R`Divide the sector's measure by $360$ degrees.`],
       [R`Two sectors are $90$ degrees and $120$ degrees. How many degrees is the rest of the circle?`, R`The rest is $150$ degrees.`, R`The sectors of a complete pie chart add up to $360$ degrees.`],
+      [R`A sector of a pie chart has an angle of $108^\circ$. What percentage of the whole circle does it take?`, R`The sector takes $30\%$.`, R`The sector is $108:360=0.3$ of the circle, which is $30\%$.`],
     ],
   },
   "doc-quat": {
@@ -342,6 +358,7 @@ export const g5En: Record<string, LessonEn> = {
       [R`In a group of $20$ children, a sector is $180$ degrees. How many children are in that sector?`, R`There are $10$ children.`, R`Half a turn is half the group.`],
       [R`In a group of $30$ children, a sector is $120$ degrees. How many children are in that sector?`, R`There are $10$ children.`, R`The share $\frac{120}{360}$ is $\frac{1}{3}$. One third of $30$ is $10$.`],
       [R`How many children are in a $360$ degree sector for a group of $15$ children?`, R`There are $15$ children.`, R`The whole circle is the whole group.`],
+      [R`A $90$-degree sector stands for $18$ students. How many students are in the whole group?`, R`The whole group has $72$ students.`, R`A $90$-degree sector is $\frac{1}{4}$ of the circle, so the whole group is $4$ times $18$ students, which is $72$ students.`],
     ],
   },
   "tong-ti": {
@@ -362,6 +379,7 @@ export const g5En: Record<string, LessonEn> = {
       [R`Two numbers have sum $36$ and ratio $\frac{1}{2}$. What is the smaller number?`, R`The smaller number is $12$.`, R`There are $3$ parts in total; one part is $36:3=12$, and the smaller number is $1$ part.`],
       [R`Two numbers have sum $63$ and ratio $\frac{2}{7}$. What is the bigger number?`, R`The bigger number is $49$.`, R`There are $9$ parts in total and one part is $7$; the bigger number is $7$ parts, so it is $49$.`],
       [R`A class has $32$ pupils, and the number of boys is $\frac{3}{5}$ of the number of girls. How many girls are there?`, R`There are $20$ girls.`, R`Boys are $3$ parts and girls $5$ parts; one part is $32:8=4$, so there are $20$ girls.`],
+      [R`Two numbers have sum $90$, and the bigger one is $4$ times the smaller one. What is their difference?`, R`The difference is $54$.`, R`The sum is $1+4=5$ parts, and each part is $90:5=18$. The difference is $3$ parts, which is $3\times 18=54$.`],
     ],
   },
   "hieu-ti": {
@@ -382,6 +400,7 @@ export const g5En: Record<string, LessonEn> = {
       [R`Two numbers have difference $10$ and ratio $\frac{1}{3}$. What is the smaller number?`, R`The smaller number is $5$.`, R`The difference in parts is $2$; one part is $10:2=5$, and the smaller number is $1$ part.`],
       [R`Two numbers have difference $18$ and ratio $\frac{2}{5}$. What is the bigger number?`, R`The bigger number is $30$.`, R`The difference in parts is $3$ and one part is $6$; the bigger number is $5$ parts, so it is $30$.`],
       [R`A mother is $28$ years older than her child, and the child's age is $\frac{1}{5}$ of hers. How old is the mother?`, R`The mother is $35$.`, R`The difference in parts is $4$; one part is $28:4=7$, and the mother's age is $5$ parts, so $35$.`],
+      [R`A rectangular plot is $9$ m longer than it is wide, and its width is $\frac{2}{5}$ of its length. What is the perimeter of the plot in metres?`, R`The perimeter is $42$ metres.`, R`The difference is $5-2=3$ parts, and each part is $9:3=3$ m. The length is $15$ m, the width is $6$ m, and the perimeter is $2\times(15+6)=42$ m.`],
     ],
   },
 };

@@ -32,6 +32,7 @@ const lop05Base: GradeBook = {
           luyen(R`Tính $2{,}5+0{,}75$.`, R`Tổng bằng $3{,}25$.`, [{ expr: "Rational(5,2)+Rational(3,4)", expect: "Rational(13,4)" }], R`Viết $2{,}5$ thành $2{,}50$, rồi cộng với $0{,}75$ được $3{,}25$.`),
           luyen(R`Tính $5-1{,}3$.`, R`Hiệu bằng $3{,}7$.`, [{ expr: "5-Rational(13,10)", expect: "Rational(37,10)" }], R`Viết $5$ thành $5{,}0$, mượn một đơn vị để trừ ở hàng phần mười.`),
           luyen(R`Một sợi dây dài $4{,}2$ mét, cắt đi $1{,}65$ mét. Còn lại bao nhiêu mét?`, R`Còn lại $2{,}55$ mét.`, [{ expr: "Rational(42,10)-Rational(165,100)", expect: "Rational(51,20)" }], R`Viết $4{,}2$ thành $4{,}20$, rồi trừ $1{,}65$ được $2{,}55$.`),
+        luyen(R`Tính $12{,}4-3{,}75+0{,}6$.`, R`Kết quả bằng $9{,}25$.`, [{ expr: "Rational(124,10)-Rational(375,100)+Rational(6,10)", expect: "37/4" }], R`Làm từ trái sang phải: $12{,}4-3{,}75=8{,}65$, rồi $8{,}65+0{,}6=9{,}25$.`),
         ],
         {
           whyTrue: R`Dấu phẩy thẳng cột bảo đảm đơn vị cộng với đơn vị, phần mười cộng với phần mười. Đó vẫn là quy tắc cộng từng hàng của số tự nhiên, mở rộng sang bên phải dấu phẩy.`,
@@ -55,6 +56,7 @@ const lop05Base: GradeBook = {
           luyen(R`Tính $8{,}4:4$.`, R`Thương bằng $2{,}1$.`, [{ expr: "Rational(84,10)/4", expect: "Rational(21,10)" }], R`Chia $8$ cho $4$ được $2$, đặt dấu phẩy, rồi chia $4$ phần mười cho $4$ được $1$.`),
           luyen(R`Tính $1{,}5:0{,}5$.`, R`Thương bằng $3$.`, [{ expr: "Rational(3,2)/Rational(1,2)", expect: "3" }], R`Nhân cả hai số với $10$ được $15:5=3$.`),
           luyen(R`Có $4{,}5$ lít dầu rót đều vào các chai, mỗi chai $0{,}75$ lít. Rót được bao nhiêu chai?`, R`Rót được $6$ chai.`, [{ expr: "Rational(45,10)/Rational(75,100)", expect: "6" }], R`Nhân cả hai số với $100$ được $450:75=6$.`),
+        luyen(R`Tính $12{,}6:0{,}18$.`, R`Thương bằng $70$.`, [{ expr: "Rational(126,10)/Rational(18,100)", expect: "70" }], R`Nhân cả số bị chia và số chia với $100$ để số chia thành số tự nhiên: $1\,260:18=70$.`),
         ],
         {
           whyTrue: R`Thương cho biết số bị chia gấp mấy lần số chia. Gấp cả hai số lên cùng một số lần thì tỉ lệ giữa chúng không đổi, nên thương giữ nguyên.`,
@@ -105,6 +107,7 @@ const lop05Base: GradeBook = {
           luyen(R`Hai số có tổng $36$ và tỉ số $\frac{1}{2}$. Số bé bằng bao nhiêu?`, R`Số bé bằng $12$.`, [{ expr: "Rational(36,3)*1", expect: "12" }], R`Tổng số phần là $3$, một phần là $36:3=12$, và số bé gồm $1$ phần.`),
           luyen(R`Hai số có tổng $63$ và tỉ số $\frac{2}{7}$. Số lớn bằng bao nhiêu?`, R`Số lớn bằng $49$.`, [{ expr: "Rational(63,9)*7", expect: "49" }], R`Tổng số phần là $9$, một phần là $7$, số lớn gồm $7$ phần nên bằng $49$.`),
           luyen(R`Lớp có $32$ bạn, số bạn nam bằng $\frac{3}{5}$ số bạn nữ. Lớp có bao nhiêu bạn nữ?`, R`Lớp có $20$ bạn nữ.`, [{ expr: "Rational(32,8)*5", expect: "20" }], R`Nam $3$ phần, nữ $5$ phần, một phần là $32:8=4$, nên nữ có $20$ bạn.`),
+        luyen(R`Hai số có tổng $90$, số lớn gấp $4$ lần số bé. Hiệu hai số bằng bao nhiêu?`, R`Hiệu hai số bằng $54$.`, [{ expr: "90/5*(4-1)", expect: "54" }], R`Tổng gồm $1+4=5$ phần, mỗi phần là $90:5=18$. Hiệu là $3$ phần, tức $3\times 18=54$.`),
         ],
         {
           figure: "segment",
@@ -129,6 +132,7 @@ const lop05Base: GradeBook = {
           luyen(R`Hai số có hiệu $10$ và tỉ số $\frac{1}{3}$. Số bé bằng bao nhiêu?`, R`Số bé bằng $5$.`, [{ expr: "Rational(10,2)*1", expect: "5" }], R`Hiệu số phần là $2$, một phần là $10:2=5$, số bé gồm $1$ phần.`),
           luyen(R`Hai số có hiệu $18$ và tỉ số $\frac{2}{5}$. Số lớn bằng bao nhiêu?`, R`Số lớn bằng $30$.`, [{ expr: "Rational(18,3)*5", expect: "30" }], R`Hiệu số phần là $3$, một phần là $6$, số lớn gồm $5$ phần nên bằng $30$.`),
           luyen(R`Mẹ hơn con $28$ tuổi, tuổi con bằng $\frac{1}{5}$ tuổi mẹ. Mẹ bao nhiêu tuổi?`, R`Mẹ $35$ tuổi.`, [{ expr: "Rational(28,4)*5", expect: "35" }], R`Hiệu số phần là $4$, một phần là $28:4=7$, tuổi mẹ gồm $5$ phần nên là $35$.`),
+        luyen(R`Mảnh đất hình chữ nhật có chiều dài hơn chiều rộng $9$ m, chiều rộng bằng $\frac{2}{5}$ chiều dài. Chu vi mảnh đất bằng bao nhiêu mét?`, R`Chu vi bằng $42$ mét.`, [{ expr: "2*(9/(5-2)*5+9/(5-2)*2)", expect: "42" }], R`Hiệu là $5-2=3$ phần, mỗi phần là $9:3=3$ m. Dài $15$ m, rộng $6$ m, chu vi là $2\times(15+6)=42$ m.`),
         ],
         {
           figure: "segment",

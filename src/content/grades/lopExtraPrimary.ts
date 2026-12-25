@@ -174,7 +174,8 @@ export const lop4HinhBinhHanh: GradeChapter = chuong("hinh-binh-hanh-4", "Hình 
       luyen(R`Hình bình hành có đáy $12$ cm và chiều cao $7$ cm. Diện tích là bao nhiêu?`, R`Diện tích là $84$ xăng-ti-mét vuông.`, [{ expr: "12*7", expect: "84" }], R`Diện tích bằng đáy nhân chiều cao: $12\times7=84$.`),
       luyen(R`Hình bình hành có diện tích $60$ cm vuông và chiều cao $5$ cm. Đáy dài bao nhiêu?`, R`Đáy dài $12$ cm.`, [{ expr: "60/5", expect: "12" }], R`Đáy bằng diện tích chia chiều cao: $60:5=12$.`),
       luyen(R`Hình bình hành có hai cạnh liền kề dài $10$ cm và $6$ cm. Chu vi là bao nhiêu?`, R`Chu vi là $32$ cm.`, [{ expr: "2*(10+6)", expect: "32" }], R`Hai cặp cạnh đối bằng nhau nên chu vi là $(10+6)\times2=32$.`),
-    ]),
+        luyen(R`Hình bình hành có đáy $15$ cm và chiều cao $8$ cm. Một hình chữ nhật có cùng diện tích và chiều rộng $6$ cm. Chiều dài hình chữ nhật bằng bao nhiêu xăng-ti-mét?`, R`Chiều dài hình chữ nhật là $20$ cm.`, [{ expr: "15*8/6", expect: "20" }], R`Diện tích hình bình hành là $15\times 8=120$ cm vuông. Chiều dài hình chữ nhật là $120:6=20$ cm.`),
+        ]),
   bai("hinh-thoi-4", "Hình thoi",
     R`Hình thoi có bốn cạnh bằng nhau và hai đường chéo vuông góc với nhau. Diện tích bằng tích hai đường chéo chia $2$.`,
     [
@@ -197,7 +198,8 @@ export const lop4HinhBinhHanh: GradeChapter = chuong("hinh-binh-hanh-4", "Hình 
       luyen(R`Hình thoi có hai đường chéo dài $10$ cm và $12$ cm. Diện tích là bao nhiêu?`, R`Diện tích là $60$ xăng-ti-mét vuông.`, [{ expr: "10*12/2", expect: "60" }], R`Diện tích là $10\times12:2=60$.`),
       luyen(R`Hình thoi có chu vi $36$ cm. Mỗi cạnh dài bao nhiêu?`, R`Mỗi cạnh dài $9$ cm.`, [{ expr: "36/4", expect: "9" }], R`Bốn cạnh bằng nhau nên mỗi cạnh dài $36:4=9$.`),
       luyen(R`Hình thoi có diện tích $48$ cm vuông và một đường chéo dài $8$ cm. Đường chéo kia dài bao nhiêu?`, R`Đường chéo kia dài $12$ cm.`, [{ expr: "48*2/8", expect: "12" }], R`Từ $S=d_1\times d_2:2$ suy ra $d_2=2S:d_1=96:8=12$.`),
-    ]),
+        luyen(R`Hình thoi có đường chéo thứ nhất dài $16$ cm, đường chéo thứ hai bằng một nửa đường chéo thứ nhất. Diện tích hình thoi bằng bao nhiêu?`, R`Diện tích là $64$ xăng-ti-mét vuông.`, [{ expr: "16*(16/2)/2", expect: "64" }], R`Đường chéo thứ hai dài $16:2=8$ cm. Diện tích là $16\times 8:2=64$ cm vuông.`),
+        ]),
 ]);
 
 export const chuyenDong2: GradeLesson = bai("chuyen-dong-2", "Chuyển động ngược chiều và cùng chiều",
@@ -222,7 +224,8 @@ export const chuyenDong2: GradeLesson = bai("chuyen-dong-2", "Chuyển động n
     luyen(R`Hai xe đi ngược chiều từ hai nơi cách nhau $240$ km, vận tốc $50$ km/giờ và $70$ km/giờ. Sau mấy giờ hai xe gặp nhau?`, R`Sau $2$ giờ hai xe gặp nhau.`, [{ expr: "240/(50+70)", expect: "2" }], R`Mỗi giờ hai xe lại gần nhau $50+70=120$ km, nên thời gian là $240:120=2$ giờ.`),
     luyen(R`Xe máy chạy $45$ km/giờ và ô tô chạy $60$ km/giờ cùng chiều, ô tô ở sau xe máy $90$ km. Sau mấy giờ ô tô đuổi kịp xe máy?`, R`Sau $6$ giờ ô tô đuổi kịp xe máy.`, [{ expr: "90/(60-45)", expect: "6" }], R`Mỗi giờ ô tô lại gần xe máy $60-45=15$ km, nên thời gian là $90:15=6$ giờ.`),
     luyen(R`Hai xe cách nhau $200$ km, đi ngược chiều với vận tốc $40$ km/giờ và $60$ km/giờ. Chỗ hai xe gặp nhau cách nơi xuất phát của xe chậm bao nhiêu ki-lô-mét?`, R`Cách $80$ km.`, [{ expr: "200/(40+60)*40", expect: "80" }], R`Hai xe gặp nhau sau $200:100=2$ giờ, xe chậm đi được $40\times2=80$ km.`),
-  ]);
+        luyen(R`Hai người đi xe đạp ngược chiều từ hai bến cách nhau $63$ km, vận tốc $12$ km/giờ và $9$ km/giờ. Họ cùng xuất phát lúc $7$ giờ. Hai người gặp nhau lúc mấy giờ?`, R`Hai người gặp nhau lúc $10$ giờ.`, [{ expr: "7+63/(12+9)", expect: "10" }], R`Hai người lại gần nhau với tốc độ $12+9=21$ km/giờ. Thời gian gặp là $63:21=3$ giờ, nên gặp lúc $7+3=10$ giờ.`),
+        ]);
 
 export const lop5BaiToan: GradeChapter = chuong("bai-toan-5", "Chuyển động đều và bài toán lãi lỗ", [
   chuyenDong2,
@@ -248,5 +251,6 @@ export const lop5BaiToan: GradeChapter = chuong("bai-toan-5", "Chuyển động 
       luyen(R`Mua giá $80$ nghìn đồng, bán giá $100$ nghìn đồng. Lãi bao nhiêu phần trăm so với giá vốn?`, R`Lãi $25\%$.`, [{ expr: "(100-80)*100/80", expect: "25" }], R`Tiền lãi là $20$ nghìn đồng, và $\frac{20}{80}=0{,}25$, tức $25\%$.`),
       luyen(R`Giá vốn là $50$ nghìn đồng, bán lãi $30\%$. Giá bán là bao nhiêu nghìn đồng?`, R`Giá bán là $65$ nghìn đồng.`, [{ expr: "50*130/100", expect: "65" }], R`Giá bán bằng $130\%$ giá vốn: $50\times1{,}3=65$.`),
       luyen(R`Một món hàng bán với giá $90$ nghìn đồng thì lỗ $10\%$ so với giá vốn. Giá vốn là bao nhiêu nghìn đồng?`, R`Giá vốn là $100$ nghìn đồng.`, [{ expr: "90/Rational(9,10)", expect: "100" }], R`Giá bán bằng $90\%$ giá vốn nên giá vốn là $90:0{,}9=100$.`),
-    ]),
+        luyen(R`Cửa hàng bán hai món cùng giá bán $120$ nghìn đồng. Món thứ nhất lãi $20\%$ so với giá vốn, món thứ hai lỗ $20\%$ so với giá vốn. Bán cả hai món thì cửa hàng lỗ bao nhiêu nghìn đồng?`, R`Cửa hàng lỗ $10$ nghìn đồng.`, [{ expr: "(120/Rational(120,100)+120/Rational(80,100))-240", expect: "10" }], R`Giá vốn món thứ nhất là $120:1{,}2=100$, món thứ hai là $120:0{,}8=150$. Tổng vốn là $250$, tổng bán là $240$ nên lỗ $10$ nghìn đồng.`),
+        ]),
 ]);

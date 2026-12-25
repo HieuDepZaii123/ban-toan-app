@@ -157,6 +157,7 @@ export const g4ExtraEn: Record<string, LessonEn> = {
       [R`A parallelogram has base $12$ cm and height $7$ cm. What is its area?`, R`The area is $84$ square centimetres.`, R`The area is the base times the height: $12\times7=84$.`],
       [R`A parallelogram has area $60$ square cm and height $5$ cm. How long is the base?`, R`The base is $12$ cm.`, R`The base is the area divided by the height: $60:5=12$.`],
       [R`A parallelogram has two adjacent sides of $10$ cm and $6$ cm. What is its perimeter?`, R`The perimeter is $32$ cm.`, R`Opposite sides are equal, so the perimeter is $(10+6)\times2=32$.`],
+      [R`A parallelogram has base $15$ cm and height $8$ cm. A rectangle has the same area and width $6$ cm. How many centimetres long is the rectangle?`, R`The length of the rectangle is $20$ cm.`, R`The area of the parallelogram is $15\times 8=120$ square centimetres. The length of the rectangle is $120:6=20$ cm.`],
     ],
   },
   "hinh-thoi-4": {
@@ -177,6 +178,7 @@ export const g4ExtraEn: Record<string, LessonEn> = {
       [R`A rhombus has diagonals of $10$ cm and $12$ cm. What is its area?`, R`The area is $60$ square centimetres.`, R`The area is $10\times12:2=60$.`],
       [R`A rhombus has perimeter $36$ cm. How long is each side?`, R`Each side is $9$ cm.`, R`The four sides are equal, so each is $36:4=9$.`],
       [R`A rhombus has area $48$ square cm and one diagonal of $8$ cm. How long is the other diagonal?`, R`The other diagonal is $12$ cm.`, R`From $S=d_1\times d_2:2$ we get $d_2=2S:d_1=96:8=12$.`],
+      [R`A rhombus has a first diagonal of $16$ cm, and the second diagonal is half of the first. What is the area of the rhombus?`, R`The area is $64$ square centimetres.`, R`The second diagonal is $16:2=8$ cm long. The area is $16\times 8:2=64$ square centimetres.`],
     ],
   },
 };
@@ -200,6 +202,7 @@ export const g5ExtraEn: Record<string, LessonEn> = {
       [R`Two cars start $240$ km apart and drive towards each other at $50$ km/h and $70$ km/h. After how many hours do they meet?`, R`They meet after $2$ hours.`, R`Each hour the cars close the gap by $50+70=120$ km, so the time is $240:120=2$ hours.`],
       [R`A motorbike travels at $45$ km/h and a car at $60$ km/h in the same direction, the car $90$ km behind the motorbike. After how many hours does the car catch up?`, R`The car catches up after $6$ hours.`, R`Each hour the car gains $60-45=15$ km, so the time is $90:15=6$ hours.`],
       [R`Two cars $200$ km apart drive towards each other at $40$ km/h and $60$ km/h. How many kilometres from the slower car's start do they meet?`, R`They meet $80$ km away.`, R`They meet after $200:100=2$ hours, and the slower car has travelled $40\times2=80$ km.`],
+      [R`Two cyclists ride towards each other from two stations $63$ km apart, at $12$ km/h and $9$ km/h. They both start at $7$ o'clock. At what time do they meet?`, R`They meet at $10$ o'clock.`, R`They close the gap at $12+9=21$ km/h. The time until they meet is $63:21=3$ hours, so they meet at $7+3=10$ o'clock.`],
     ],
   },
   "lai-lo": {
@@ -220,6 +223,7 @@ export const g5ExtraEn: Record<string, LessonEn> = {
       [R`Bought for $80$ thousand dong and sold for $100$ thousand dong. What percentage profit on the cost price?`, R`The profit is $25\%$.`, R`The profit is $20$ thousand dong, and $\frac{20}{80}=0.25$, that is $25\%$.`],
       [R`The cost price is $50$ thousand dong and it is sold at a profit of $30\%$. What is the selling price in thousand dong?`, R`The selling price is $65$ thousand dong.`, R`The selling price is $130\%$ of the cost price: $50\times1.3=65$.`],
       [R`An item sold for $90$ thousand dong makes a loss of $10\%$ on the cost price. What is the cost price in thousand dong?`, R`The cost price is $100$ thousand dong.`, R`The selling price is $90\%$ of the cost price, so the cost price is $90:0.9=100$.`],
+      [R`A shop sells two items, each at a selling price of $120$ thousand dong. The first item makes a profit of $20\%$ of its cost and the second makes a loss of $20\%$ of its cost. By how many thousand dong does the shop lose on the two items together?`, R`The shop loses $10$ thousand dong.`, R`The cost of the first item is $120:1.2=100$ and of the second is $120:0.8=150$. The total cost is $250$ and the total sales are $240$, so the loss is $10$ thousand dong.`],
     ],
   },
 };
@@ -243,6 +247,7 @@ export const g6ExtraEn: Record<string, LessonEn> = {
       [R`Calculate quickly $125\cdot8\cdot17$.`, R`The result is $17000$.`, R`Pair $125\cdot8=1000$, then multiply by $17$ to get $17000$.`],
       [R`Calculate quickly $45\cdot99+45$.`, R`The result is $4500$.`, R`Take $45$ as a common factor: $45\cdot(99+1)=4500$.`],
       [R`Calculate quickly $101\cdot99$.`, R`The result is $9999$.`, R`We have $(100+1)(100-1)=100^2-1=9999$.`],
+      [R`Compute quickly $998\cdot 25$.`, R`The result is $24950$.`, R`Write $998\cdot 25=(1000-2)\cdot 25=25000-50=24950$.`],
     ],
   },
   "day-cach-deu": {
@@ -263,6 +268,7 @@ export const g6ExtraEn: Record<string, LessonEn> = {
       [R`For the sequence $5,\ 8,\ 11,\ 14,\ \dots$ find the $20$th term.`, R`The $20$th term is $62$.`, R`We have $5+(20-1)\cdot3=5+57=62$.`],
       [R`Compute the sum $2+4+6+\dots+20$.`, R`The sum is $110$.`, R`There are $10$ terms, so the sum is $\frac{(2+20)\cdot10}{2}=110$.`],
       [R`Compute the sum of the natural numbers from $1$ to $100$.`, R`The sum is $5050$.`, R`There are $100$ terms, so the sum is $\frac{(1+100)\cdot100}{2}=5050$.`],
+      [R`The sequence $7,\ 12,\ 17,\ \dots$ ends with the term $102$. How many terms does it have?`, R`The sequence has $20$ terms.`, R`The common difference is $5$ and $a_n=a_1+(n-1)\cdot 5$, so $102=7+(n-1)\cdot 5$, which gives $n=20$.`],
     ],
   },
 };

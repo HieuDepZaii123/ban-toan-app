@@ -26,7 +26,8 @@ export const tinhNhanh: GradeLesson = bai("tinh-nhanh", "Tính nhanh bằng tín
     luyen(R`Tính nhanh $125\cdot8\cdot17$.`, R`Kết quả là $17000$.`, [{ expr: "125*8*17", expect: "17000" }], R`Ghép $125\cdot8=1000$ rồi nhân với $17$ được $17000$.`),
     luyen(R`Tính nhanh $45\cdot99+45$.`, R`Kết quả là $4500$.`, [{ expr: "45*99+45", expect: "4500" }], R`Đặt $45$ làm thừa số chung: $45\cdot(99+1)=4500$.`),
     luyen(R`Tính nhanh $101\cdot99$.`, R`Kết quả là $9999$.`, [{ expr: "101*99", expect: "9999" }], R`Ta có $(100+1)(100-1)=100^2-1=9999$.`),
-  ]);
+        luyen(R`Tính nhanh $998\cdot 25$.`, R`Kết quả là $24950$.`, [{ expr: "998*25", expect: "24950" }], R`Viết $998\cdot 25=(1000-2)\cdot 25=25000-50=24950$.`),
+        ]);
 
 export const luyThuaHuuTi: GradeLesson = bai("luy-thua-huu-ti", "Lũy thừa của số hữu tỉ",
   R`Lũy thừa bậc $n$ của $x$ là tích của $n$ thừa số $x$. Ta có $x^m\cdot x^n=x^{m+n}$, $x^m:x^n=x^{m-n}$ và $(x^m)^n=x^{mn}$.`,
@@ -76,7 +77,8 @@ export const lop6BaiToan: GradeChapter = chuong("bai-toan-6", "Phân số của 
       luyen(R`Cho dãy $5;\ 8;\ 11;\ 14;\ \dots$ Tìm số hạng thứ $20$.`, R`Số hạng thứ $20$ là $62$.`, [{ expr: "5+19*3", expect: "62" }], R`Ta có $5+(20-1)\cdot3=5+57=62$.`),
       luyen(R`Tính tổng $2+4+6+\dots+20$.`, R`Tổng là $110$.`, [{ expr: "(2+20)*10/2", expect: "110" }], R`Có $10$ số hạng nên tổng là $\frac{(2+20)\cdot10}{2}=110$.`),
       luyen(R`Tính tổng các số tự nhiên từ $1$ đến $100$.`, R`Tổng là $5050$.`, [{ expr: "(1+100)*100/2", expect: "5050" }], R`Có $100$ số hạng nên tổng là $\frac{(1+100)\cdot100}{2}=5050$.`),
-    ]),
+        luyen(R`Dãy $7;\ 12;\ 17;\ \dots$ có số hạng cuối là $102$. Dãy có bao nhiêu số hạng?`, R`Dãy có $20$ số hạng.`, [{ expr: "(102-7)/5+1", expect: "20" }], R`Công sai là $5$ và $a_n=a_1+(n-1)\cdot 5$, nên $102=7+(n-1)\cdot 5$, suy ra $n=20$.`),
+        ]),
 ]);
 
 export const lop7BaiToan: GradeChapter = chuong("bai-toan-7", "Chia theo tỉ lệ và giá trị biểu thức đại số", [
