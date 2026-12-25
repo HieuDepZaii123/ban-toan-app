@@ -8,7 +8,11 @@ export type Block =
   | { kind: "h"; level: 1 | 2 | 3; inlines: Inline[] }
   | { kind: "p"; lines: Inline[][] }
   | { kind: "ul"; items: Inline[][] }
-  | { kind: "ol"; items: Inline[][] };
+  | { kind: "ol"; items: Inline[][] }
+  | { kind: "figure"; description: string };
+
+/** Dòng chèn hình trong bản soạn: [[Hình: mô tả]] đứng riêng một dòng. */
+export const FIGURE_LINE = /^\s*\[\[\s*(?:Hình|Hinh|Figure)\s*:\s*(.+?)\s*\]\]\s*$/i;
 
 type MathSlot = { tex: string; display: boolean };
 
@@ -70,7 +74,7 @@ function parseLine(line: string, slots: readonly MathSlot[]): Inline[] {
   return out;
 }
 
-/** Đọc bản soạn: tiêu đề, đoạn, danh sách, đậm, nghiêng, và công thức $...$ / $$...$$. */
+/** Đọc bản soạn: tiêu đề, đoạn, danh sách, đậm, nghiêng, công thức $...$ / $$...$$ và dòng [[Hình: ...]]. */
 export function parseDoc(source: string): Block[] {
   const slots: MathSlot[] = [];
   const masked = source.replace(/\r\n/g, "\n").replace(/\r/g, "\n").replace(/\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g, (_full, block: string | undefined, inline: string | undefined) => {
@@ -89,6 +93,17 @@ export function parseDoc(source: string): Block[] {
   let index = 0;
   while (index < lines.length) {
     const line = lines[index] ?? "";
+    const figure = FIGURE_LINE.exec(line);
+    if (figure?.[1]) {
+      flush();
+      const description = figure[1].replace(/@@([DI])(\d+)@@/g, (_m, kind: string, slot: string) => {
+        const tex = slots[Number(slot)]?.tex ?? "";
+        return kind === "D" ? `$$${tex}$$` : `$${tex}$`;
+      });
+      blocks.push({ kind: "figure", description });
+      index += 1;
+      continue;
+    }
     const heading = /^(#{1,3}) (.*)$/.exec(line);
     if (heading?.[1] && heading[2] !== undefined) {
       flush();
