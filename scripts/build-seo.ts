@@ -1,3 +1,4 @@
+import { courses } from "../src/content/university/courses.ts";
 import { UNI_TOPICS } from "../src/content/university.ts";
 import katex from "katex";
 import { methodEn } from "../src/methods/methods-en.ts";
@@ -511,8 +512,24 @@ for (const en of [false, true]) {
       + enList(en ? topic.stepsEn : topic.steps, true) + enParagraph(en ? topic.answerEn : topic.answer)
       + "</details></section>";
   });
-  addPage({ path, title: title + " · Bàn Toán", description: lead,
-    body: `<h1>${title}</h1>${paragraph(lead)}${sections.join("")}`,
+  const available = courses.filter((course) => course.ready);
+  const links = available.map((course) => ({
+    href: path + "/" + course.id,
+    label: en ? course.titleEn : course.title,
+  }));
+  for (const course of available) {
+    const url = path + "/" + course.id;
+    const name = en ? course.titleEn : course.title;
+    const blurb = en ? course.blurbEn : course.blurb;
+    addPage({
+      path: url, interactive: true, title: name + " · Bàn Toán", description: blurb,
+      body: `<article><a href="${path}">${title}</a><h1>${escapeHtml(name)}</h1>${paragraph(blurb)}</article>`,
+      structuredData: [learningResource(name, url, blurb, "Study guide", en ? "en" : "vi"), breadcrumbData(url, name)],
+    });
+  }
+  addPage({ path, interactive: true, title: title + " · Bàn Toán", description: lead,
+    body: `<h1>${title}</h1>${paragraph(lead)}${sections.join("")}`
+      + `<h2>${en ? "Further reading and simulations (Vietnamese)" : "Bài đọc và mô phỏng"}</h2>${linkList(links)}`,
     structuredData: [learningResource(title, path, lead, "Study guide", en ? "en" : "vi")] });
 }
 
