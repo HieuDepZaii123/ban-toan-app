@@ -87,6 +87,10 @@ export const lectures: Record<CardId, [LectureVideo, LectureVideo]> = {
     { slot: "calculus-advanced-basic", youtubeId: "", title: "Chuỗi và hội tụ", level: "basic" },
     { slot: "calculus-advanced-exam", youtubeId: "", title: "Đạo hàm riêng và tích phân bội", level: "exam" },
   ],
+  distributions: [
+    { slot: "distributions-basic", youtubeId: "", title: "Nhị thức và Poisson", level: "basic" },
+    { slot: "distributions-exam", youtubeId: "", title: "Phân phối liên tục", level: "exam" },
+  ],
   "probability-advanced": [
     { slot: "probability-advanced-basic", youtubeId: "", title: "Biến ngẫu nhiên, kỳ vọng và phương sai", level: "basic" },
     { slot: "probability-advanced-exam", youtubeId: "", title: "Phân phối chuẩn và định lý giới hạn trung tâm", level: "exam" },
@@ -146,6 +150,18 @@ export const scienceLectures: Record<ScienceId, [LectureVideo, LectureVideo]> = 
   "ke-toan": [
     { slot: "ke-toan-basic", youtubeId: "", title: "Tài sản, nợ và vốn chủ sở hữu", level: "basic" },
     { slot: "ke-toan-exam", youtubeId: "", title: "Doanh thu, lợi nhuận và dòng tiền", level: "exam" },
+  ],
+  "dinh-luong": [
+    { slot: "dinh-luong-basic", youtubeId: "", title: "Biến động theo điểm phần trăm", level: "basic" },
+    { slot: "dinh-luong-exam", youtubeId: "", title: "So sánh các kịch bản rủi ro", level: "exam" },
+  ],
+  "thuat-toan": [
+    { slot: "thuat-toan-basic", youtubeId: "", title: "Chi phí của một vòng lặp", level: "basic" },
+    { slot: "thuat-toan-exam", youtubeId: "", title: "Tìm kiếm nhị phân trên dãy đã sắp", level: "exam" },
+  ],
+  "lap-trinh-web": [
+    { slot: "lap-trinh-web-basic", youtubeId: "", title: "Từ tệp HTML đến trang web", level: "basic" },
+    { slot: "lap-trinh-web-exam", youtubeId: "", title: "Đo thời gian chờ và kiểm tra phản hồi", level: "exam" },
   ],
   "may-hoc": [
     { slot: "may-hoc-basic", youtubeId: "", title: "Dữ liệu, ma trận và một mô hình dự đoán", level: "basic" },

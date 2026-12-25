@@ -1,4 +1,5 @@
 import { dimension, validDimension } from "./dimensions.ts";
+import { polygonStudy, StudyButton } from "./FigureStudy.tsx";
 import { download } from "./downloadDrawing.ts";
 import { useState, useRef } from "react";
 import { useLang } from "../ui/useLang.ts";
@@ -222,6 +223,9 @@ export function Studio() {
   }
   return (
     <section className="geometryStudio" ref={box}>
+      <StudyButton data={{title:models[kind]!,given:"a = "+a+" · h = "+body.h,
+        tasks:[["V",body.volume,["a³","a²h","a²h/3","√3 a²h/4","√3 a²h/12"][kind]!]]}}/>
+      {!net && cut && <StudyButton data={polygonStudy(t("Thiết diện","Section"),cut.flat.map(([x,y])=>({x,y})),vi)}/>}
       <div className="read-switch">
         {modes.map((m, i) => (
           <button

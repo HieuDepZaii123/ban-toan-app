@@ -295,9 +295,9 @@ const expected: Record<string, string> = {
   "thong-ke-thang-do": String.raw`$18$`,
 };
 
-assert(topics.length === 18, `topic count ${topics.length}`);
-assert(topics.filter((topic) => topic.status === "ready").length === 18, "ready count");
-assert(QUESTION_TOTAL === 244, `QUESTION_TOTAL ${QUESTION_TOTAL}`);
+assert(topics.length === 19, `topic count ${topics.length}`);
+assert(topics.filter((topic) => topic.status === "ready").length === 19, "ready count");
+assert(QUESTION_TOTAL === 256, `QUESTION_TOTAL ${QUESTION_TOTAL}`);
 
 const banks = [
   ["quadratic", quadraticQuestions],

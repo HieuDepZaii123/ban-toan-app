@@ -1,7 +1,18 @@
+import {DeepSearch} from "./DeepSearch.tsx";
+import {DiameterPractice} from "./DiameterPractice.tsx";
+import {LeanFigureCheck} from "./LeanFigureCheck.tsx";
+import {WrittenProof} from "./WrittenProof.tsx";
+import {isLeanKind} from "./leanCheck.ts";
+import type {Auxiliary} from "./auxiliary.ts";
 import { useMemo, useState } from "react";
+import { ReasoningPanel } from "./ReasoningPanel.tsx";
+import {QuadReview} from "./QuadReview.tsx";
+import {GeometryGuide} from "./GeometryGuide.tsx";
+import {classifyQuad} from "./quadrilateral.ts";
 import { useLang } from "../ui/useLang.ts";
 import {
   boardDeductions,
+  constructionIssue,
   discoverProperties,
   examine,
   polygon,
@@ -488,12 +499,16 @@ function Verdict({
 }) {
   const lang = useLang() === "vi" ? 0 : 1;
   const t = (vi: string, en: string) => (lang === 0 ? vi : en);
-  const result = examine(kind, path, links, db);
+  const signature=JSON.stringify([kind,path,links]);
+  const [deep,remember]=useState<{signature:string;plan:Auxiliary}|null>(null);
+  const base=useMemo(()=>examine(kind,path,links,db),[kind,path,links,db]);
+  const found=deep?.signature===signature?deep.plan:null;
+  const result=found&&base?{...base,status:"proved" as const,synthetic:found.steps,auxiliary:found}:base;
   if (!result)
     return (
       <p role="status">
         {t("Kiểm tra lại điều kiện dựng hình.", "Check the construction conditions.")}{" "}
-        {extended(kind)
+        {constructionIssue(kind,path,lang===0) ?? (extended(kind)
           ? guidance[kind][lang]
           : kind === "parallel"
             ? t("Điểm thứ ba phải nằm ngoài đường thứ nhất.", "The third point must lie off the first line.")
@@ -502,7 +517,7 @@ function Verdict({
                   "Cần bốn điểm phân biệt và ba điểm đầu không thẳng hàng.",
                   "Use four distinct points with the first three non-collinear.",
                 )
-              : t("Tránh điểm trùng hoặc quá sát nhau.", "Avoid coincident or nearly coincident points.")}
+              : t("Tránh điểm trùng hoặc quá sát nhau.", "Avoid coincident or nearly coincident points."))}
       </p>
     );
   const { goal, formula, proof, synthetic, status, error } = result;
@@ -529,6 +544,24 @@ function Verdict({
             ? t("Khớp số đo, chưa có chứng minh tổng quát", "Numerical match only, no general proof")
             : t("Số đo hiện tại không khớp", "Current measurements disagree")}
       </p>
+      {status==="observed" && result.snapshot===false && <p>{t("Chỉ khớp trong sai số. Tọa độ đã lưu không thỏa đẳng thức chính xác.","Within tolerance only. Stored coordinates fail exact equality.")}</p>}
+      {base && base.status!=="different" && base.snapshot!==false && links.length>0 &&
+        ["parallel","perpendicular","circle","cyclic","midpoint","collinear","equal","half"].includes(kind) &&
+        <DeepSearch key={"search:"+signature} kind={kind} links={links} path={path}
+          depth={base.auxiliary?3:1} accept={plan=>remember({signature,plan})}/>}
+      {base?.auxiliary?.radius && <DiameterPractice key={"diameter:"+signature} plan={base.auxiliary} vi={lang===0}/>}
+      {result.auxiliary && <details className="tool-card">
+        <summary>{t("Xem đường phụ và chứng minh","Show auxiliary construction and proof")}</summary>
+        {result.auxiliary.strategy && <p><strong>{t("Vì sao dựng thêm?","Why this construction?")}</strong>{" "}{lang===0?result.auxiliary.strategy.vi:result.auxiliary.strategy.en}</p>}
+        <AuxSketch plan={result.auxiliary} path={path}/>
+        <ol style={{overflowWrap:"anywhere"}}>{result.auxiliary.steps.map((s,i)=><li key={i}>{lang===0?s.vi:s.en}</li>)}</ol>
+      </details>}
+      {base?.alternative && <details className="tool-card">
+        <summary>{t("Cách khác bằng đường phụ nối hai điểm","Alternative proof with a connecting line")}</summary>
+        <AuxSketch plan={base.alternative} path={path}/>
+        <ol style={{overflowWrap:"anywhere"}}>{base.alternative.steps.map((s,i)=><li key={i}>{lang===0?s.vi:s.en}</li>)}</ol>
+      </details>}
+      <ReasoningPanel result={result} path={path} links={links} probe={probe} />
       {result.signedRatios ? (
         <p className="signedRatios">
           {t("Tỉ số có hướng", "Signed ratios")}{" "}
@@ -543,7 +576,7 @@ function Verdict({
         <p>{t("Có điểm nằm lệch đường chứa cạnh. Hãy kiểm tra thứ tự sáu điểm.",
               "A point lies off its side line. Check the order of the six points.")}</p>
       )}
-      {status === "proved" && synthetic && synthetic.length > 0 && (
+      {status === "proved" && synthetic && synthetic!==result.auxiliary?.steps && synthetic.length > 0 && (
         <div className="syntheticProof">
           <strong>{t("Lập luận hình học từng bước", "Step-by-step geometric reasoning")}</strong>
           <ol>
@@ -636,6 +669,15 @@ function Verdict({
           </li>
         )}
       </ol>
+      {isLeanKind(kind) && <LeanFigureCheck kind={kind} path={path} links={links} points={allPoints}/>}
+      {(["midpoint","equal","half","parallel","perpendicular","collinear","cyclic"] as Relation[]).includes(kind) &&
+        path.length===arity(kind) && path.every(p=>p.name) &&
+        new Set(path.map(p=>p.name)).size===path.length && (
+        <WrittenProof
+          key={"written:"+JSON.stringify([kind,path.map(p=>p.name),allPoints,links])}
+          goal={{kind,names:path.map(p=>p.name)}}
+          points={allPoints} links={links} db={db}/>
+      )}
       {proof.limited ? (
         <p>
           {t(
@@ -714,6 +756,7 @@ export function FreeFigure({ board, pristine, scale, example, loadExample, join 
 
   return (
     <div className="freeFigure">
+      <GeometryGuide/>
       <div className="read-switch">
         <button type="button" aria-pressed={loop} onClick={() => change("polygon")}>
           {t("Đa giác tự chọn", "Custom polygon")}
@@ -936,6 +979,7 @@ export function FreeFigure({ board, pristine, scale, example, loadExample, join 
                     {poly.convex ? t("Đa giác lồi", "Convex polygon") : t("Đa giác lõm", "Concave polygon")} ·{" "}
                     {path.length} {t("cạnh", "sides")}
                   </h3>
+                  {path.length===4 && <QuadReview result={classifyQuad(path)} labels={chosen} />}
                   <p className="polygonMetrics">
                     {t("Chu vi", "Perimeter")} ≈ {num(poly.perimeter)} {t("ô", "units")}
                     <br />
@@ -1033,4 +1077,86 @@ export function FreeFigure({ board, pristine, scale, example, loadExample, join 
       )}
     </div>
   );
+}
+
+export type PinnedBoard = {points:Named[];links:FigureLink[];selected:string[]};
+
+export function BoardProof({board}:{board:PinnedBoard}) {
+  const [open,toggle]=useState(false);
+  const vi=useLang()==="vi";
+  return <details onToggle={e=>toggle(e.currentTarget.open)}>
+    <summary>{vi?"Suy luận từ phép dựng trên bảng":"Reason from board constructions"}</summary>
+    {open && <PinnedGoals board={board}/>}
+  </details>;
+}
+
+function PinnedGoals({board:{points,links,selected}}:{board:PinnedBoard}) {
+  const lang=useLang()==="vi"?0:1;
+  const tr=(v:string,e:string)=>lang===0?v:e;
+  const db=useMemo(()=>boardDeductions(points,links),[points,links]);
+  const facts=useMemo(()=>discoverProperties(points,links,12,5,db),[points,links,db]);
+  const [choice,choose]=useState<{kind:Relation; names:string[]}|null>(null);
+  const first=choice??facts.proved[0]??facts.observed[0];
+  const kind=first?.kind??"collinear";
+  const names=Array.from({length:arity(kind)},(_,i)=>first?.names[i]??selected[i]??points[i]?.name??"");
+  const path=names.flatMap(n=>points.filter(p=>p.name===n));
+  const group=(items:DiscoveredProperty[],label:string)=>items.length>0 && <>
+    <strong>{label}</strong>
+    <div className="read-switch">{items.map(item=>
+      <button type="button" key={item.kind+":"+item.names.join(",")}
+        onClick={()=>choose({kind:item.kind,names:item.names})}>
+        {relations[item.kind][lang]} · {item.goal}
+      </button>)}</div>
+  </>;
+  return <section className="discoveryPanel">
+    <p>{tr("Các điểm trên bảng","Board points")} · {points.map(p=>p.name).join(", ")}</p>
+    {group(facts.proved,tr("Đã chứng minh từ phép dựng","Proved from links"))}
+    {group(facts.observed,tr("Dự đoán từ số đo","Measurement conjectures"))}
+    <label>{tr("Quan hệ cần xét","Relation to check")}
+      <select style={{maxWidth:"100%"}} value={kind} onChange={e=>choose({kind:e.target.value as Relation,names:[...selected]})}>
+        {(Object.keys(relations) as Relation[]).map(k=><option key={k} value={k}>{relations[k][lang]}</option>)}
+      </select>
+    </label>
+    {extended(kind) && <p>{guidance[kind][lang]}</p>}
+    <div className="read-switch">{names.map((n,i)=>
+      <label key={i}>{tr("Điểm ","Point ")}{i+1}
+        <select value={points.some(p=>p.name===n)?n:""} onChange={e=>choose({kind,names:names.map((x,j)=>i===j?e.target.value:x)})}>
+          <option value="">…</option>
+          {points.map(p=><option key={p.name} value={p.name}>{p.name}</option>)}
+        </select>
+      </label>)}</div>
+    {path.length===arity(kind)?<Verdict kind={kind} path={path} allPoints={points} links={links} db={db}/>:
+      <p>{tr("Chọn đủ điểm để kiểm tra.","Choose all required points.")}</p>}
+  </section>;
+}
+
+function AuxSketch({plan,path}:{plan:import("./auxiliary.ts").Auxiliary;path:Named[]}) {
+  const {point:k,ends}=plan;
+  const construction=plan.construction??[{point:k,ends}];
+  const pts=[...new Map([...path,...construction.map(n=>n.point)].map(p=>[p.name,p])).values()];
+  const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y);
+  if(plan.radius){
+    xs.push(k.x-plan.radius,k.x+plan.radius);
+    ys.push(k.y-plan.radius,k.y+plan.radius);
+  }
+  const left=Math.min(...xs),top=Math.min(...ys);
+  const w=Math.max(...xs)-left,h=Math.max(...ys)-top;
+  const scale=Math.min(252/w,148/h);
+  const x=(p:Named)=>150+(p.x-left-w/2)*scale;
+  const y=(p:Named)=>95+(p.y-top-h/2)*scale;
+  const vi=useLang()==="vi";
+  return <svg role="img" aria-label={(vi?"Điểm phụ ":"Auxiliary point ")+k.name}
+    viewBox="0 0 300 190" width="100%" style={{maxHeight:220}}>
+    {plan.radius && <circle cx={x(k)} cy={y(k)} r={plan.radius*scale} stroke="var(--accent)" strokeWidth="1.5" fill="none"/>}
+    {(path.length===3?[0,1]:[0,2]).map(i=><line key={i} stroke="currentColor" strokeWidth="2"
+      x1={x(path[i]!)} y1={y(path[i]!)} x2={x(path[i+1]!)} y2={y(path[i+1]!)}/>)}
+    {construction.map(({point,ends:targets})=><g key={point.name}>{targets.map((p,i)=><line key={i} stroke="var(--accent)" strokeDasharray="5 3" strokeWidth="2"
+      x1={x(point)} y1={y(point)} x2={x(p)} y2={y(p)}/>)}</g>)}
+    {plan.bridge && <line stroke="var(--accent)" strokeWidth="3"
+      x1={x(plan.bridge[0])} y1={y(plan.bridge[0])} x2={x(plan.bridge[1])} y2={y(plan.bridge[1])}/>}
+    {pts.map(p=><g key={p.name} fill={construction.some(n=>n.point===p)?"var(--accent)":"currentColor"}>
+      <circle cx={x(p)} cy={y(p)} r={3}/>
+      <text x={x(p)} y={y(p)+(construction.some(n=>n.point===p)?16:-7)} fontSize="12" textAnchor="middle">{p.name}</text>
+    </g>)}
+  </svg>;
 }

@@ -32,6 +32,7 @@ for (const topic of UNI_TOPICS) {
 const proof = String.raw`
 import sympy as sp
 x, y = sp.symbols("x y")
+assert sp.binomial(3,2) * sp.Rational(1,2)**3 == sp.Rational(3,8)
 A = sp.Matrix([[1, 1], [1, -1]])
 assert A.det() == -2
 assert sp.solve([x + y - 2, x - y], [x, y]) == {x: 1, y: 1}

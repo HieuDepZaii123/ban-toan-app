@@ -1,0 +1,74 @@
+.insight {
+  margin: 1.25rem 0;
+  padding: clamp(.9rem, 2.5vw, 1.4rem);
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--accent);
+  border-radius: .7rem;
+  color: var(--ink);
+  line-height: 1.6;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+
+.insight > h3, .insight > summary {
+  margin: 0;
+  font-weight: 700;
+  color: var(--accent);
+}
+.insight > summary { cursor: pointer; }
+.insight p { margin: .6rem 0; }
+.insight .insight-example {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .75rem;
+  padding: .55rem .75rem;
+  align-items: center;
+  background: var(--accent-soft);
+  border-radius: .4rem;
+}
+.insight-example b, .insight-question legend b { color: var(--accent); }
+.insight-question { padding: 0; margin: 1rem 0 0; min-width: 0; border: 0; }
+.insight-question legend { padding: 0; margin-bottom: .65rem; max-width: 100%; }
+.insight-question legend b { display: block; }
+.insight-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .5rem;
+}
+@container (min-width: 36rem) {
+  .insight-options { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@container (max-width: 18rem) {
+  .insight-options { grid-template-columns: minmax(0, 1fr); }
+}
+.insight-options button {
+  display: flex;
+  gap: .7rem;
+  align-items: center;
+  padding: .55rem .75rem;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: inherit;
+  border-radius: .5rem;
+  font: inherit;
+  cursor: pointer;
+}
+.insight-options button > span:first-child { font-size: .8rem; color: var(--ink-soft); font-weight: 700; }
+.insight-options button:hover:not(:disabled), .insight-options button[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.insight-options button[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--accent); }
+.insight-options button.is-wrong { border-style: dashed; box-shadow: none; }
+.insight-options button:disabled { opacity: 1; cursor: default; }
+.insight :is(button, summary, a):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.insight-result { color: var(--accent); font-weight: 600; }
+.insight-actions { display: flex; flex-wrap: wrap; gap: .2rem 1rem; margin-top: .3rem; }
+.insight-actions button { min-height: 40px; }
+.insight-steps { padding-inline-start: 1.5rem; margin: .5rem 0; }
+.insight-steps li + li { margin-top: .5rem; }
+.insight .mathline { max-width: 100%; }
+.insight .katex { font-size: 1.06em; }
+.insight .insight-more { margin: .65rem 0 0; font-size: .925rem; }

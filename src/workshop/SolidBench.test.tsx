@@ -1,3 +1,4 @@
+import { useLayoutEffect } from "react";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { setLang } from "../lib/store.ts";
@@ -22,6 +23,23 @@ function expectArea(label: RegExp, value: string) {
   visible.querySelector(".katex-mathml")?.remove();
   expect(visible.textContent).not.toMatch(/\\|\$|\^/);
 }
+
+test("opening the geometry quiz does not overwrite a prism selected as soon as the controls mount", () => {
+  function SelectOnMount() {
+    useLayoutEffect(() => {
+      screen.getByRole("button", { name: "Lăng trụ" }).click();
+    }, []);
+    return <SolidBench />;
+  }
+  render(<SelectOnMount />);
+  expect(screen.getByRole("button", { name: "Lăng trụ" })).toHaveAttribute("aria-pressed", "true");
+  expect(screen.getByLabelText("Thanh h")).toBeVisible();
+  fireEvent.click(screen.getByRole("button", { name: "Bài sau" }));
+  expect(screen.getByLabelText("Thanh h")).toHaveValue("5");
+  fireEvent.click(screen.getByRole("button", { name: "Bài trước" }));
+  expect(screen.getByRole("button", { name: "Chóp" })).toHaveAttribute("aria-pressed", "true");
+  expect(screen.queryByLabelText("Thanh h")).toBeNull();
+});
 
 test("workshop prism area follows the height and language", () => {
   render(<SolidBench />);
