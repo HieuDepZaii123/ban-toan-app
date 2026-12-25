@@ -14,6 +14,7 @@ import { sciences } from "../src/science/catalog.ts";
 import { renderSeoHead, resolveSeoSiteUrl, SITE_DESCRIPTION, SITE_TITLE } from "./seo-meta.ts";
 import { staticPolicy } from "./build/scriptPolicy.ts";
 import { ABOUT_FAQ } from "../src/content/about/aboutFaq.ts";
+import { ABOUT_APPLICATIONS } from "../src/content/about/aboutApplications.ts";
 import { ABOUT_DIFFERENCES } from "../src/content/about/aboutDifferences.ts";
 import { ABOUT_STORY } from "../src/content/about/aboutStory.ts";
 import { STORY_PREVIEW } from "../src/home/storyPreview.ts";
@@ -187,6 +188,16 @@ function aboutStory(lang: "vi" | "en"): string {
     `<h3>${escapeHtml(chapter.title)}</h3>${chapter.paragraphs.map(paragraph).join("")}`,
   ).join("");
   return `<section aria-labelledby="about-story"><h2 id="about-story">${escapeHtml(story.title)}</h2>${chapters}<p><strong>${escapeHtml(story.closing)}</strong></p></section>`;
+}
+
+function aboutApplications(lang: "vi" | "en"): string {
+  const later = ABOUT_APPLICATIONS[lang];
+  const chapters = later.chapters.map((chapter) =>
+    `<h3>${escapeHtml(chapter.title)}</h3>${chapter.paragraphs.map(paragraph).join("")}`,
+  ).join("");
+  const benefits = `<ul>${later.benefits.map((text) => `<li>${escapeHtml(text)}</li>`).join("")}</ul>`;
+  const uses = `<ul>${later.uses.map((item) => `<li><a href="${escapeHtml(item.href)}"><strong>${escapeHtml(item.area)}</strong></a>: ${escapeHtml(item.use)}</li>`).join("")}</ul>`;
+  return `<section aria-labelledby="about-later"><h2 id="about-later">${escapeHtml(later.title)}</h2>${paragraph(later.note)}${chapters}</section><section aria-labelledby="about-gains"><h2 id="about-gains">${escapeHtml(later.benefitsTitle)}</h2>${benefits}</section><section aria-labelledby="about-uses"><h2 id="about-uses">${escapeHtml(later.usesTitle)}</h2>${paragraph(later.usesLead)}${uses}</section>`;
 }
 
 function aboutDifferences(lang: "vi" | "en"): string {
@@ -400,7 +411,7 @@ addPage({
   path: aboutPath,
   title: "Giới thiệu Bàn Toán · Bàn Toán",
   description: ABOUT_STORY.vi.lead,
-  body: `<article>${breadcrumb(aboutPath, "Giới thiệu")}<h1>Giới thiệu Bàn Toán</h1>${paragraph(ABOUT_STORY.vi.lead)}${aboutStory("vi")}${aboutDifferences("vi")}<section><h2>Câu hỏi thường gặp</h2>${ABOUT_FAQ.map((item) => `<h3>${escapeHtml(plainText(item.q))}</h3>${paragraph(item.a)}`).join("")}</section>${linkList([
+  body: `<article>${breadcrumb(aboutPath, "Giới thiệu")}<h1>Giới thiệu Bàn Toán</h1>${paragraph(ABOUT_STORY.vi.lead)}${aboutStory("vi")}${aboutApplications("vi")}${aboutDifferences("vi")}<section><h2>Câu hỏi thường gặp</h2>${ABOUT_FAQ.map((item) => `<h3>${escapeHtml(plainText(item.q))}</h3>${paragraph(item.a)}`).join("")}</section>${linkList([
     { href: "/kien-thuc", label: "Kiến thức lớp 1–12" },
     { href: "/phuong-phap", label: "Phương pháp giải" },
     { href: "/so-cong-thuc", label: "Sổ công thức" },
@@ -414,7 +425,7 @@ addPage({
   path: englishAbout,
   title: "About Bàn Toán · Bàn Toán",
   description: ABOUT_STORY.en.lead,
-  body: `<article>${breadcrumb(englishAbout, "About", true)}<h1>About Bàn Toán</h1>${paragraph(ABOUT_STORY.en.lead)}${aboutStory("en")}${aboutDifferences("en")}<section><h2>Frequently asked questions</h2>${ABOUT_FAQ.map((item) => `<h3>${escapeHtml(item.qEn)}</h3>${paragraph(item.aEn)}`).join("")}</section>${linkList([
+  body: `<article>${breadcrumb(englishAbout, "About", true)}<h1>About Bàn Toán</h1>${paragraph(ABOUT_STORY.en.lead)}${aboutStory("en")}${aboutApplications("en")}${aboutDifferences("en")}<section><h2>Frequently asked questions</h2>${ABOUT_FAQ.map((item) => `<h3>${escapeHtml(item.qEn)}</h3>${paragraph(item.aEn)}`).join("")}</section>${linkList([
     { href: "/en/kien-thuc", label: "Mathematics by grade" },
     { href: "/en/phuong-phap", label: "Solving methods" },
     { href: aboutPath, label: "Tiếng Việt" },

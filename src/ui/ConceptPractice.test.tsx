@@ -52,7 +52,8 @@ test("English distributions loads its reading and a practice question under Bino
 
 test("science choices are scoped to their own concepts", () => {
   setLang("vi");
-  render(<ScienceStudy id="sinh-hoc" />);
+  // The science page now holds lesson links, so it renders inside the router as in the app.
+  renderAt("/khoa-hoc/sinh-hoc", <ScienceStudy id="sinh-hoc" />);
   fireEvent.click(screen.getByRole("button", { name: /Bài tập vận dụng · Tế bào/ }));
   fireEvent.click(screen.getByRole("button", { name: /Bài tập vận dụng · Màng tế bào/ }));
   const [one, two] = screen.getAllByRole("radiogroup");

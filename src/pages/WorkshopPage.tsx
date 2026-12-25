@@ -18,6 +18,7 @@ const CircleTask = lazy(() => import("../workshop/CircleTask.tsx").then(m => ({ 
 const CubeLab = lazy(() => import("../workshop/CubeLab.tsx").then(m => ({ default: m.CubeLab })));
 const Composite = lazy(() => import("../workshop/Composite.tsx").then(m => ({ default: m.Composite })));
 const SolidConstruct = lazy(() => import("../workshop/SolidConstruct.tsx").then(m => ({ default: m.SolidConstruct })));
+const Challenges = lazy(() => import("../workshop/Challenges.tsx").then(m => ({ default: m.Challenges })));
 
 const areas = [
   {
@@ -60,6 +61,7 @@ const areas = [
     tools: [
       { label: ["Đường tròn ngoại tiếp", "Circumcircle"], id: "ngoai-tiep", View: CircleTask },
       { label: ["Các tâm tam giác", "Triangle centers"], id: "tam-giac", View: Centers },
+      { label: ["Thử thách thước và compa", "Ruler and compass"], id: "thu-thach", View: Challenges },
     ],
   },
 ] as const;
@@ -130,7 +132,7 @@ export function WorkshopPage() {
       {areas.map((item, i) =>
         item.tools.map(({ View, id }, j) => (area === i && active === j) || visited.has(id) ? (
           <StudySurface key={id} id={id} visible={area === i && active === j}>
-              {(item.id === "dinh-ly" || item.id === "bai-tap") && <TriangleLesson />}
+              {(item.id === "dinh-ly" || (item.id === "bai-tap" && id !== "thu-thach")) && <TriangleLesson />}
               <Suspense fallback={<p role="status">{t(lang, "Đang mở công cụ…", "Opening tool…")}</p>}>
                 <View />
               </Suspense>
