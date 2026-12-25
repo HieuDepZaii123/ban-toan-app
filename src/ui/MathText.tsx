@@ -1,6 +1,6 @@
 import katex from "katex";
 import { useMemo } from "react";
-import "katex/dist/katex.min.css";
+import { plotFromToken } from "../lib/plotSvg.ts";
 
 function escapeHtml(value: string): string {
   return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -10,10 +10,15 @@ function escapeHtml(value: string): string {
 const STICKY = /^[,.;:)!?…]/;
 
 function renderMixed(text: string): string {
-  const parts = text.split(/(\$[^$]+\$)/g);
+  const parts = text.split(/(\{\{plotr?:[^}]+\}\}|\$[^$]+\$)/g);
   let html = "";
   for (let i = 0; i < parts.length; i++) {
     const part = parts[i] ?? "";
+    const plot = part.match(/^\{\{(plotr?):([^}]+)\}\}$/);
+    if (plot) {
+      html += plotFromToken(plot[1] as "plot" | "plotr", plot[2] ?? "") ?? "";
+      continue;
+    }
     if (part.startsWith("$") && part.endsWith("$") && part.length > 2) {
       const math = katex.renderToString(part.slice(1, -1), { throwOnError: false, output: "htmlAndMathml" });
       const next = parts[i + 1] ?? "";

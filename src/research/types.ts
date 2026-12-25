@@ -15,6 +15,11 @@ export type Study = {
   block: string;
   blockEn: string;
   preset: Record<string, number>;
+  /**
+   * Tham số trang nghiên cứu tự hiện thanh trượt (khoảng lấy từ lessonBounds). Dùng khi phòng thí nghiệm
+   * của chủ đề không có thanh trượt cho tham số đó, để người học vẫn đổi được số và ghi đủ dòng.
+   */
+  controls?: readonly string[];
   guesses: readonly [StudyGuess, StudyGuess, StudyGuess];
   answerId: string;
   columns: readonly StudyColumn[];

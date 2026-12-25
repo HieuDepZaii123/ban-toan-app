@@ -1,0 +1,75 @@
+/* Màn Hôm nay: các bước của vòng học hằng ngày, dùng màu và chữ của tờ giấy chung. */
+.today-steps {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.today-card {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+
+.today-card h2 {
+  margin: 0 0 10px;
+  font-size: 1.1rem;
+}
+
+.today-card p {
+  margin: 8px 0;
+}
+
+.today-plan {
+  border-left: 4px solid var(--accent);
+}
+
+.today-date {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.today-date input {
+  min-height: 40px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--plot-bg);
+  color: var(--ink);
+  font: inherit;
+}
+
+.today-count {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.today-card progress {
+  width: 100%;
+  height: 10px;
+  accent-color: var(--accent);
+}
+
+.today-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+.today-more {
+  margin-top: 28px;
+}
+
+.today-more ul {
+  padding-left: 1.2em;
+}
+
+.today-more li {
+  margin: 6px 0;
+}

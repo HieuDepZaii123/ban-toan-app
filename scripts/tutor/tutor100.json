@@ -1,0 +1,702 @@
+[
+  {
+    "level": 1,
+    "topic": "Số học",
+    "q": "Tính 347 + 685",
+    "key": "1032",
+    "why": "300+600+47+85"
+  },
+  {
+    "level": 1,
+    "topic": "Số học",
+    "q": "Tính 903 − 487",
+    "key": "416",
+    "why": "416+487=903"
+  },
+  {
+    "level": 1,
+    "topic": "Số học",
+    "q": "Tính 24 × 35",
+    "key": "840",
+    "why": "24×(30+5)"
+  },
+  {
+    "level": 1,
+    "topic": "Số học",
+    "q": "Tính 924 ÷ 21",
+    "key": "44",
+    "why": "44×21=924"
+  },
+  {
+    "level": 1,
+    "topic": "Phân số",
+    "q": "Tính 3/8 + 1/4",
+    "key": "5/8",
+    "why": "3/8+2/8"
+  },
+  {
+    "level": 1,
+    "topic": "Phân số",
+    "q": "Tính 7/9 − 2/3",
+    "key": "1/9",
+    "why": "7/9−6/9"
+  },
+  {
+    "level": 1,
+    "topic": "Tỉ lệ",
+    "q": "Tính 12% của 750",
+    "key": "90",
+    "why": "75×1,2"
+  },
+  {
+    "level": 1,
+    "topic": "Số học",
+    "q": "Tính 8,4 ÷ 0,7",
+    "key": "12",
+    "why": "84/7"
+  },
+  {
+    "level": 1,
+    "topic": "Đại số",
+    "q": "3x + 8 = 35",
+    "key": "9",
+    "why": "3×9+8=35"
+  },
+  {
+    "level": 1,
+    "topic": "Đại số",
+    "q": "7x − 11 = 31",
+    "key": "6",
+    "why": "7×6−11=31"
+  },
+  {
+    "level": 1,
+    "topic": "Đo lường",
+    "q": "Đổi 3,5 km sang m",
+    "key": "3500 m",
+    "why": "3,5×1000"
+  },
+  {
+    "level": 1,
+    "topic": "Đo lường",
+    "q": "Đổi 240 phút sang giờ",
+    "key": "4 giờ",
+    "why": "240/60"
+  },
+  {
+    "level": 1,
+    "topic": "Đo lường",
+    "q": "Đổi 4500 ml sang lít",
+    "key": "4,5 L",
+    "why": "4500/1000"
+  },
+  {
+    "level": 1,
+    "topic": "Đo lường",
+    "q": "Đổi 2,75 kg sang g",
+    "key": "2750 g",
+    "why": "2,75×1000"
+  },
+  {
+    "level": 1,
+    "topic": "Hình học",
+    "q": "Tính diện tích hình chữ nhật dài 13 cm, rộng 7 cm.",
+    "key": "91 cm²",
+    "why": "13×7"
+  },
+  {
+    "level": 1,
+    "topic": "Hình học",
+    "q": "Tính chu vi hình vuông cạnh 18 cm.",
+    "key": "72 cm",
+    "why": "4×18"
+  },
+  {
+    "level": 1,
+    "topic": "Hình học",
+    "q": "Tính diện tích tam giác đáy 16 cm, chiều cao tương ứng 9 cm.",
+    "key": "72 cm²",
+    "why": "16×9/2"
+  },
+  {
+    "level": 1,
+    "topic": "Hình khối",
+    "q": "Tính thể tích hình lập phương cạnh 6 cm.",
+    "key": "216 cm³",
+    "why": "6³"
+  },
+  {
+    "level": 1,
+    "topic": "Thống kê",
+    "q": "Tính trung bình cộng của 6; 9; 12; 17.",
+    "key": "11",
+    "why": "44/4"
+  },
+  {
+    "level": 1,
+    "topic": "Thống kê",
+    "q": "Tìm trung vị của 8; 2; 5; 11; 3.",
+    "key": "5",
+    "why": "2,3,5,8,11"
+  },
+  {
+    "level": 1,
+    "topic": "Xác suất",
+    "q": "Gieo một xúc xắc cân đối. Xác suất ra số chẵn là bao nhiêu?",
+    "key": "1/2",
+    "why": "3/6"
+  },
+  {
+    "level": 1,
+    "topic": "Chuyển động",
+    "q": "Một xe đi với vận tốc 36 km/h trong 30 phút. Tính quãng đường.",
+    "key": "18 km",
+    "why": "36×0,5"
+  },
+  {
+    "level": 1,
+    "topic": "Mua sắm",
+    "q": "Một chiếc áo giá 180000 đồng, giảm 10%. Hỏi phải trả bao nhiêu tiền?",
+    "key": "162000 đồng",
+    "why": "180000−18000"
+  },
+  {
+    "level": 1,
+    "topic": "Đóng gói",
+    "q": "Cần đóng 84 quả vào hộp, mỗi hộp chứa tối đa 7 quả. Cần ít nhất bao nhiêu hộp?",
+    "key": "12 hộp",
+    "why": "7×12=84"
+  },
+  {
+    "level": 1,
+    "topic": "Tài chính",
+    "q": "Tính 5% của 3200000",
+    "key": "160000",
+    "why": "3200000/20"
+  },
+  {
+    "level": 2,
+    "topic": "Số học",
+    "q": "Tính (18 + 6) × 5 − 17",
+    "key": "103",
+    "why": "120−17"
+  },
+  {
+    "level": 2,
+    "topic": "Số học",
+    "q": "Tính 45 − 3 × (7 + 2)",
+    "key": "18",
+    "why": "45−27"
+  },
+  {
+    "level": 2,
+    "topic": "Phân số",
+    "q": "Tính 2/3 ÷ 4/9",
+    "key": "3/2",
+    "why": "2×9/(3×4)"
+  },
+  {
+    "level": 2,
+    "topic": "Phân số",
+    "q": "Tính (3/4 + 1/6) × 12",
+    "key": "11",
+    "why": "9+2"
+  },
+  {
+    "level": 2,
+    "topic": "Số học",
+    "q": "Tính 2^5 + 3^3",
+    "key": "59",
+    "why": "32+27"
+  },
+  {
+    "level": 2,
+    "topic": "Đại số",
+    "q": "5x + 9 = 2x + 30",
+    "key": "7",
+    "why": "3x=21"
+  },
+  {
+    "level": 2,
+    "topic": "Đại số",
+    "q": "4x − 5 = 11 − 4x",
+    "key": "2",
+    "why": "8x=16"
+  },
+  {
+    "level": 2,
+    "topic": "Đại số",
+    "q": "x² − 10x + 25 = 0",
+    "key": "5",
+    "why": "(x−5)²=0"
+  },
+  {
+    "level": 2,
+    "topic": "Tỉ lệ",
+    "q": "Tính 17,5% của 480",
+    "key": "84",
+    "why": "48+36"
+  },
+  {
+    "level": 2,
+    "topic": "Đo lường",
+    "q": "Đổi 1,25 m² sang cm²",
+    "key": "12500 cm²",
+    "why": "1,25×100²"
+  },
+  {
+    "level": 2,
+    "topic": "Đo lường",
+    "q": "Đổi 0,48 m³ sang lít",
+    "key": "480 L",
+    "why": "0,48×1000"
+  },
+  {
+    "level": 2,
+    "topic": "Hình học",
+    "q": "Tính chu vi hình chữ nhật dài 21 cm, rộng 14 cm.",
+    "key": "70 cm",
+    "why": "2×35"
+  },
+  {
+    "level": 2,
+    "topic": "Hình học",
+    "q": "Tam giác vuông có hai cạnh góc vuông 8 cm và 15 cm. Tính cạnh huyền.",
+    "key": "17 cm",
+    "why": "64+225=289"
+  },
+  {
+    "level": 2,
+    "topic": "Hình khối",
+    "q": "Bể hình hộp chữ nhật có kích thước trong 60 × 40 × 30 cm, chứa nước bằng 50% dung tích. Có bao nhiêu lít nước?",
+    "key": "36 L",
+    "why": "72/2"
+  },
+  {
+    "level": 2,
+    "topic": "Thống kê",
+    "q": "Tìm trung vị của 10; 16; 3; 8; 20; 1.",
+    "key": "9",
+    "why": "(8+10)/2"
+  },
+  {
+    "level": 2,
+    "topic": "Thống kê",
+    "q": "Tính trung bình cộng của 12; 16; 9; 13; 17.",
+    "key": "13,4",
+    "why": "67/5"
+  },
+  {
+    "level": 2,
+    "topic": "Thống kê",
+    "q": "Tính khoảng biến thiên của 5; 17; 8; 31; 6.",
+    "key": "26",
+    "why": "31−5"
+  },
+  {
+    "level": 2,
+    "topic": "Xác suất",
+    "q": "Hộp có 5 bi đỏ và 7 bi xanh. Rút ngẫu nhiên 1 bi. Tính xác suất được bi đỏ.",
+    "key": "5/12",
+    "why": "5 trên 12"
+  },
+  {
+    "level": 2,
+    "topic": "Chuyển động",
+    "q": "Một xe đi với vận tốc 54 km/h trong 85 phút. Tính quãng đường.",
+    "key": "76,5 km",
+    "why": "0,9×85"
+  },
+  {
+    "level": 2,
+    "topic": "Đóng gói",
+    "q": "Cần đóng 237 quả vào hộp, mỗi hộp chứa tối đa 16 quả. Cần ít nhất bao nhiêu hộp?",
+    "key": "15 hộp",
+    "why": "224<237≤240"
+  },
+  {
+    "level": 2,
+    "topic": "Mua sắm",
+    "q": "Một chiếc áo giá 325000 đồng, giảm 18%. Hỏi phải trả bao nhiêu tiền?",
+    "key": "266500 đồng",
+    "why": "325000−58500"
+  },
+  {
+    "level": 2,
+    "topic": "Tài chính",
+    "q": "Mua call giá thực hiện 85 USD, phí 4 USD mỗi đơn vị. Giá đáo hạn 91 USD. Tính lãi lỗ mỗi đơn vị, bỏ qua chi phí khác.",
+    "key": "2 USD",
+    "why": "6−4"
+  },
+  {
+    "level": 2,
+    "topic": "Tài chính",
+    "q": "Mua 2 hợp đồng tương lai ở giá 70, bán ở 73,5. Hệ số 20 USD/điểm. Tính lãi lỗ trước phí.",
+    "key": "140 USD",
+    "why": "3,5×40"
+  },
+  {
+    "level": 2,
+    "topic": "Tài chính",
+    "q": "Quỹ có tài sản 96 triệu đồng, nợ 6 triệu đồng và 7500 chứng chỉ lưu hành. Tính NAV mỗi chứng chỉ bằng đồng.",
+    "key": "12000 đồng",
+    "why": "90000000/7500"
+  },
+  {
+    "level": 2,
+    "topic": "Hình học",
+    "q": "Nền nhà hình chữ nhật dài 5 m, rộng 3 m. Gạch vuông cạnh 25 cm. Bỏ qua mạch vữa, không cắt gạch. Cần bao nhiêu viên?",
+    "key": "240 viên",
+    "why": "20×12"
+  },
+  {
+    "level": 3,
+    "topic": "Mua sắm",
+    "q": "Giá gốc 800000 đồng, giảm liên tiếp 20% và 15%. Tính giá cuối.",
+    "key": "544000 đồng",
+    "why": "640000×0,85"
+  },
+  {
+    "level": 3,
+    "topic": "Mua sắm",
+    "q": "Sau khi giảm 25%, giá còn 360000 đồng. Tính giá gốc.",
+    "key": "480000 đồng",
+    "why": "360000/0,75"
+  },
+  {
+    "level": 3,
+    "topic": "Tài chính",
+    "q": "Gửi 20000000 đồng, lãi kép 6% mỗi năm trong 2 năm, không thêm rút. Tính số dư.",
+    "key": "22472000 đồng",
+    "why": "20000000×1,1236"
+  },
+  {
+    "level": 3,
+    "topic": "Tài chính",
+    "q": "Mua 5 hợp đồng tương lai ở giá 146,25, bán ở 143,75. Hệ số 12 USD/điểm. Tính lãi lỗ trước phí.",
+    "key": "-150 USD",
+    "why": "−2,5×60"
+  },
+  {
+    "level": 3,
+    "topic": "Tài chính",
+    "q": "Mua call giá thực hiện 120 USD, phí 7 USD mỗi đơn vị. Giá đáo hạn 115 USD. Tính lãi lỗ mỗi đơn vị, bỏ qua chi phí khác.",
+    "key": "-7 USD",
+    "why": "0−7"
+  },
+  {
+    "level": 3,
+    "topic": "Tài chính",
+    "q": "Quỹ có tài sản 245 triệu đồng, nợ 17 triệu đồng và 16000 chứng chỉ lưu hành. Tính NAV mỗi chứng chỉ bằng đồng.",
+    "key": "14250 đồng",
+    "why": "228000000/16000"
+  },
+  {
+    "level": 3,
+    "topic": "Chuyển động",
+    "q": "Xe đi 90 km với tốc độ 45 km/h rồi 120 km với tốc độ 60 km/h. Tính tốc độ trung bình, không nghỉ.",
+    "key": "52,5 km/h",
+    "why": "210/4"
+  },
+  {
+    "level": 3,
+    "topic": "Chuyển động",
+    "q": "Hai xe cách nhau 210 km, cùng lúc đi ngược chiều về phía nhau với tốc độ 40 và 65 km/h. Sau bao lâu gặp nhau?",
+    "key": "2 giờ",
+    "why": "210/105"
+  },
+  {
+    "level": 3,
+    "topic": "Năng suất",
+    "q": "Hai vòi riêng rẽ đầy bể sau 6 giờ và 12 giờ. Cùng mở từ bể rỗng, lưu lượng không đổi. Bao lâu đầy bể?",
+    "key": "4 giờ",
+    "why": "1/(1/6+1/12)"
+  },
+  {
+    "level": 3,
+    "topic": "Hình khối",
+    "q": "Bể hình hộp chữ nhật có kích thước trong 125 × 64 × 50 cm, chứa nước bằng 65% dung tích. Có bao nhiêu lít nước?",
+    "key": "260 L",
+    "why": "400×0,65"
+  },
+  {
+    "level": 3,
+    "topic": "Hình học",
+    "q": "Nền nhà hình chữ nhật dài 9 m, rộng 6 m. Gạch vuông cạnh 30 cm. Bỏ qua mạch vữa, không cắt gạch. Cần bao nhiêu viên?",
+    "key": "600 viên",
+    "why": "30×20"
+  },
+  {
+    "level": 3,
+    "topic": "Hình học",
+    "q": "Thang dài 13 m tựa vào tường vuông góc mặt đất. Chân thang cách tường 5 m. Tính độ cao đầu thang.",
+    "key": "12 m",
+    "why": "√(169−25)"
+  },
+  {
+    "level": 3,
+    "topic": "Hình khối",
+    "q": "Hình chóp đáy vuông cạnh 12 cm, chiều cao 15 cm. Tính thể tích.",
+    "key": "720 cm³",
+    "why": "144×15/3"
+  },
+  {
+    "level": 3,
+    "topic": "Tổ hợp",
+    "q": "Chọn 3 học sinh từ 10 học sinh, không phân vai. Có bao nhiêu cách?",
+    "key": "120 cách",
+    "why": "10×9×8/6"
+  },
+  {
+    "level": 3,
+    "topic": "Tổ hợp",
+    "q": "Có 8 người. Chọn một trưởng nhóm và một thư ký khác nhau. Có bao nhiêu cách?",
+    "key": "56 cách",
+    "why": "8×7"
+  },
+  {
+    "level": 3,
+    "topic": "Xác suất",
+    "q": "Hộp có 6 bi đỏ và 4 bi xanh. Rút ngẫu nhiên 2 bi không hoàn lại. Tính xác suất cả hai đỏ.",
+    "key": "1/3",
+    "why": "15/45"
+  },
+  {
+    "level": 3,
+    "topic": "Xác suất",
+    "q": "Hộp có 3 bi đỏ và 5 bi xanh. Rút ngẫu nhiên 2 bi không hoàn lại. Tính xác suất khác màu.",
+    "key": "15/28",
+    "why": "3×5/28"
+  },
+  {
+    "level": 3,
+    "topic": "Thống kê",
+    "q": "Tính phương sai tổng thể của 2; 4; 6; 8; 10.",
+    "key": "8",
+    "why": "40/5"
+  },
+  {
+    "level": 3,
+    "topic": "Thống kê",
+    "q": "Điểm 7 hệ số 2, điểm 9 hệ số 3. Tính trung bình có trọng số.",
+    "key": "8,2",
+    "why": "41/5"
+  },
+  {
+    "level": 3,
+    "topic": "Đại số",
+    "q": "Gà và thỏ có tổng cộng 35 con và 94 chân. Có bao nhiêu thỏ?",
+    "key": "12 con",
+    "why": "94−70=24 chân thêm"
+  },
+  {
+    "level": 3,
+    "topic": "Đại số",
+    "q": "Tổng hai số là 86, hiệu số lớn trừ số bé là 24. Tìm số bé.",
+    "key": "31",
+    "why": "(86−24)/2"
+  },
+  {
+    "level": 3,
+    "topic": "Đóng gói",
+    "q": "Cần chở 257 người bằng xe 45 chỗ dành cho khách. Cần ít nhất bao nhiêu xe?",
+    "key": "6 xe",
+    "why": "225<257≤270"
+  },
+  {
+    "level": 3,
+    "topic": "Số học",
+    "q": "Tính (2^4 − 7) × (5/6 + 1/3)",
+    "key": "21/2",
+    "why": "9×7/6"
+  },
+  {
+    "level": 3,
+    "topic": "Tỉ lệ",
+    "q": "Pha 200 g dung dịch muối 12% với 300 g dung dịch muối 7%. Tính nồng độ phần trăm khối lượng.",
+    "key": "9%",
+    "why": "45/500"
+  },
+  {
+    "level": 3,
+    "topic": "Đo lường",
+    "q": "Đổi 72 km/h sang m/s",
+    "key": "20 m/s",
+    "why": "72000/3600"
+  },
+  {
+    "level": 4,
+    "topic": "Tối ưu",
+    "q": "Vườn chữ nhật có chu vi 54 m, hai cạnh nguyên dương tính bằng mét. Tính diện tích lớn nhất.",
+    "key": "182 m²",
+    "why": "13×14, hai cạnh gần bằng nhau nhất"
+  },
+  {
+    "level": 4,
+    "topic": "Tối ưu",
+    "q": "Có 60 m rào cho ba cạnh vườn chữ nhật sát tường. Tính diện tích lớn nhất.",
+    "key": "450 m²",
+    "why": "x(60−2x)=450−2(x−15)²"
+  },
+  {
+    "level": 4,
+    "topic": "Tối ưu",
+    "q": "Cắt bốn góc tấm bìa 30 × 18 cm thành các hình vuông cạnh nguyên dương theo cm rồi gấp hộp không nắp. Thể tích lớn nhất là bao nhiêu?",
+    "key": "880 cm³",
+    "why": "x=1…8 cho 448, 728, 864, 880, 800, 648, 448, 224"
+  },
+  {
+    "level": 4,
+    "topic": "Tối ưu",
+    "q": "Hộp chữ nhật có cạnh nguyên dương theo cm, tổng ba kích thước là 20 cm. Tính thể tích lớn nhất.",
+    "key": "294 cm³",
+    "why": "6×7×7, chuyển 1 từ cạnh dài sang ngắn nếu chênh ít nhất 2"
+  },
+  {
+    "level": 4,
+    "topic": "Tối ưu",
+    "q": "Gói 6 vé giá 50 nghìn đồng, gói 10 vé giá 78 nghìn đồng. Mua ít nhất 32 vé với chi phí nhỏ nhất bao nhiêu nghìn đồng?",
+    "key": "256 nghìn đồng",
+    "why": "2×6+2×10, xét 0 đến 4 gói lớn"
+  },
+  {
+    "level": 4,
+    "topic": "Tối ưu",
+    "q": "Gói 4 bút giá 19 nghìn đồng, gói 9 bút giá 40 nghìn đồng. Có 125 nghìn đồng mua nhiều nhất bao nhiêu bút?",
+    "key": "27 bút",
+    "why": "3 gói lớn, 28 bút cần ít nhất 28×40/9"
+  },
+  {
+    "level": 4,
+    "topic": "Xác suất",
+    "q": "Gieo hai xúc xắc cân đối độc lập. Biết ít nhất một mặt 6, tính xác suất tổng bằng 9.",
+    "key": "2/11",
+    "why": "(3,6),(6,3) trong 11"
+  },
+  {
+    "level": 4,
+    "topic": "Xác suất",
+    "q": "Gieo hai xúc xắc cân đối độc lập. Biết tổng chẵn, tính xác suất hai mặt giống nhau.",
+    "key": "1/3",
+    "why": "6/18"
+  },
+  {
+    "level": 4,
+    "topic": "Xác suất",
+    "q": "Hộp có 4 bi đỏ và 6 bi xanh. Rút ngẫu nhiên 3 bi không hoàn lại. Tính xác suất có ít nhất một bi đỏ.",
+    "key": "5/6",
+    "why": "1−20/120"
+  },
+  {
+    "level": 4,
+    "topic": "Xác suất",
+    "q": "Hộp có 5 bi đỏ và 7 bi xanh. Rút ngẫu nhiên 4 bi không hoàn lại. Tính xác suất đúng 2 bi đỏ.",
+    "key": "14/33",
+    "why": "10×21/495"
+  },
+  {
+    "level": 4,
+    "topic": "Tổ hợp",
+    "q": "Từ 5 nữ và 6 nam chọn nhóm 4 người có ít nhất 2 nữ. Có bao nhiêu cách?",
+    "key": "215 cách",
+    "why": "150+60+5"
+  },
+  {
+    "level": 4,
+    "topic": "Tổ hợp",
+    "q": "Xếp 7 người phân biệt thành hàng, hai người An và Bình không đứng cạnh nhau. Có bao nhiêu cách?",
+    "key": "3600 cách",
+    "why": "7!−2×6!"
+  },
+  {
+    "level": 4,
+    "topic": "Tài chính",
+    "q": "Giá trị chứng chỉ quỹ lần lượt 100; 125; 95; 150; 120. Tính mức sụt giảm tối đa theo phần trăm.",
+    "key": "24%",
+    "why": "max(30/125,30/150)"
+  },
+  {
+    "level": 4,
+    "topic": "Tài chính",
+    "q": "Gửi 10000000 đồng, lãi kép 10% mỗi năm trong 3 năm. Cuối mỗi năm sau ghi lãi nộp thêm 1000000 đồng. Tính số dư sau lần nộp cuối.",
+    "key": "16620000 đồng",
+    "why": "13310000+3310000"
+  },
+  {
+    "level": 4,
+    "topic": "Tài chính",
+    "q": "Vốn 25000 USD, ngân sách lỗ 2%, stop 9 tick, giá trị 5 USD/tick, phí khứ hồi 3 USD mỗi hợp đồng. Nếu trượt thêm 2 tick mỗi hợp đồng, ngân sách đủ tối đa bao nhiêu hợp đồng?",
+    "key": "8 hợp đồng",
+    "why": "8×58≤500<9×58"
+  },
+  {
+    "level": 4,
+    "topic": "Tỉ lệ",
+    "q": "Giá tăng 25% rồi giảm 12%. Cần giảm thêm bao nhiêu phần trăm giá hiện tại để trở về giá gốc?",
+    "key": "100/11%",
+    "why": "1−1/1,1"
+  },
+  {
+    "level": 4,
+    "topic": "Chuyển động",
+    "q": "Một xe đi và về cùng quãng đường với tốc độ 40 và 60 km/h, không nghỉ. Tính tốc độ trung bình.",
+    "key": "48 km/h",
+    "why": "2/(1/40+1/60)"
+  },
+  {
+    "level": 4,
+    "topic": "Năng suất",
+    "q": "Hai vòi cấp riêng đầy bể sau 4 và 6 giờ. Vòi xả riêng cạn bể đầy sau 12 giờ. Mở cả ba từ bể rỗng, lưu lượng không đổi. Bao lâu đầy bể?",
+    "key": "3 giờ",
+    "why": "1/(1/4+1/6−1/12)"
+  },
+  {
+    "level": 4,
+    "topic": "Hình học",
+    "q": "Tam giác có ba cạnh 13, 14, 15 cm. Tính bán kính đường tròn nội tiếp.",
+    "key": "4 cm",
+    "why": "Heron cho diện tích 84, nửa chu vi 21"
+  },
+  {
+    "level": 4,
+    "topic": "Hình khối",
+    "q": "Khối lập phương cạnh 12 cm sơn cả sáu mặt, cắt thành các khối lập phương cạnh 2 cm theo lưới. Bao nhiêu khối nhỏ có đúng hai mặt sơn?",
+    "key": "48 khối",
+    "why": "12 cạnh × (6−2)"
+  },
+  {
+    "level": 4,
+    "topic": "Đại số",
+    "q": "Tìm số nghiệm nguyên của bất phương trình x² − 5x − 14 < 0.",
+    "key": "8",
+    "why": "−2<x<7"
+  },
+  {
+    "level": 4,
+    "topic": "Đại số",
+    "q": "Tìm giá trị nhỏ nhất của 3x² − 12x + 17 trên tập số thực.",
+    "key": "5",
+    "why": "3(x−2)²+5"
+  },
+  {
+    "level": 4,
+    "topic": "Thống kê",
+    "q": "Nhóm 8 người có trung bình 12, nhóm 12 người có trung bình 17. Sau khi bỏ một người có giá trị 19, trung bình chung còn bao nhiêu?",
+    "key": "281/19",
+    "why": "(96+204−19)/19"
+  },
+  {
+    "level": 4,
+    "topic": "Số học",
+    "q": "Tìm số nguyên dương nhỏ nhất chia 5 dư 2, chia 7 dư 3 và chia 9 dư 4.",
+    "key": "157",
+    "why": "2n+1 chia hết cho 315"
+  },
+  {
+    "level": 4,
+    "topic": "Hình học",
+    "q": "Một đường tròn bán kính 10 cm có dây dài 16 cm. Tính khoảng cách từ tâm đến dây.",
+    "key": "6 cm",
+    "why": "√(100−64)"
+  }
+]

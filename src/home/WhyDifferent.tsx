@@ -1,5 +1,7 @@
+import { A } from "../lib/route.tsx";
 import { t } from "../lib/text.ts";
 import { useLang } from "../ui/useLang.ts";
+import { STORY_PREVIEW } from "./storyPreview.ts";
 
 /**
  * "Cách Bàn Toán hoạt động": what the app does, one card per feature, each a thing it does today.
@@ -174,24 +176,14 @@ const BENEFITS: { id: string; vi: string; en: string; aimVi: string; aimEn: stri
 
 export function WhyDifferent() {
   const lang = useLang();
+  const story = STORY_PREVIEW[lang];
   return (
     <section id="vi-sao" className="stream why" aria-labelledby="why-title">
       <div className="why-story">
-        <h2 id="why-story-title">{t(lang, "Vì sao có Bàn Toán", "Why Bàn Toán exists")}</h2>
-        <p>
-          {t(
-            lang,
-            "Mình tạo ra Bàn Toán vì muốn thay đổi tận gốc cách học, tiếp cận và nhìn nhận toán: theo hướng nghiên cứu, sáng tạo và tạo ra những ý tưởng thiết thực cho đời sống hằng ngày, không gò bó.",
-            "I built Bàn Toán to change, from the ground up, how maths is learned, approached and seen: through investigation and creativity, producing ideas that are useful in everyday life, without being boxed in.",
-          )}
-        </p>
-        <p>
-          {t(
-            lang,
-            "“Bàn Toán” là một chiếc bàn để học, làm việc, nghiên cứu và sáng tạo toán. Ý tưởng lấy từ chiếc bàn học: tông màu vàng gỗ, và có đầy đủ công cụ cho người học.",
-            "“Bàn Toán” means “maths desk”: a desk for learning, working on, investigating and creating maths. The idea comes from a study desk, in warm wood-yellow tones, with every tool a learner needs.",
-          )}
-        </p>
+        <h2 id="why-story-title">{story.title}</h2>
+        <p>{story.text}</p>
+        <p><strong>{story.motto}</strong></p>
+        <p><A href={story.href}>{story.link}</A></p>
         <h3>{t(lang, "Thực trạng học toán hiện nay", "How maths is learned today")}</h3>
         <ul className="why-problems">
           {PROBLEMS.map((item) => (

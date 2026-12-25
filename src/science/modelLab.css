@@ -1,0 +1,126 @@
+.model-lab {
+  --ml-blue: #075f99;
+  --ml-orange: #ad410c;
+  --ml-paper: #fffefa;
+  --ml-text: #202f39;
+  --ml-tint: #e4eef2;
+  --ml-grid: #b4c6cd;
+  margin-block: 1rem;
+  padding: clamp(8px, 2vw, 20px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--sheet);
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+[data-theme="night"] .model-lab {
+  --ml-blue: #80d0ff;
+  --ml-orange: #ffa569;
+  --ml-paper: #152027;
+  --ml-text: #f5f6ef;
+  --ml-tint: #293c46;
+  --ml-grid: #556b75;
+}
+.model-lab .ml-heading, .model-lab .ml-actions, .model-lab .ml-key {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.model-lab .ml-heading { justify-content: space-between; margin-bottom: 12px; }
+.model-lab .ml-heading strong { flex: 1 1 220px; line-height: 1.4; }
+.model-lab .ml-key { justify-content: center; gap: 4px 18px; font-size: .88rem; font-weight: 600; }
+.model-lab .ml-key span::before {
+  content: "";
+  display: inline-block;
+  width: .72em;
+  height: .72em;
+  margin-right: .4em;
+  border-radius: 50%;
+  background: var(--ml-blue);
+}
+.model-lab .ml-key span + span::before { background: var(--ml-orange); }
+.model-lab .ml-charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  align-items: stretch;
+  margin-block: 10px 16px;
+  gap: 10px;
+}
+.model-lab figure {
+  margin: 0;
+  min-width: 0;
+  text-align: center;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  background: var(--ml-paper);
+  color: var(--ml-text);
+  display: flex;
+  flex-direction: column;
+}
+.model-lab figure svg {
+  display: block;
+  width: min(100%, 560px);
+  height: auto;
+  margin: auto;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.model-lab svg text { font-family: "Be Vietnam Pro", sans-serif; }
+.model-lab figcaption { padding: 9px; font-size: .9rem; font-weight: 600; }
+.model-lab figure > :is(span,output) {
+  display: block;
+  background: var(--ml-tint);
+  color: var(--ml-text);
+  padding: 10px;
+  line-height: 1.55;
+  font-weight: 600;
+}
+.model-lab .ml-pinned { border-style: dashed; border-color: var(--muted); }
+.model-lab .ml-current figcaption { color: var(--ml-blue); }
+.model-lab label { display: block; font-weight: 600; }
+.model-lab label b { float: right; color: var(--accent); }
+.model-lab input[type=range] { display: block; width: 100%; margin: 0; min-height: 40px; accent-color: var(--accent); }
+.model-lab button, .model-lab select {
+  font: inherit;
+  font-size: .92rem;
+  font-weight: 600;
+  color: inherit;
+  border: 1px solid var(--line);
+  background: var(--plot-bg);
+  border-radius: 9px;
+  padding: 7px 12px;
+  cursor: pointer;
+  min-height: 42px;
+  min-width: 42px;
+  max-width: 100%;
+}
+.model-lab select { margin-bottom: 8px; }
+.model-lab button:disabled { opacity: .5; cursor: default; }
+.model-lab button:hover:not(:disabled) { border-color: var(--accent); }
+.model-lab .ml-actions button:nth-child(2) { background: var(--accent); color: var(--on-accent); }
+.model-lab :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.model-lab p:last-child { margin-bottom: 0; color: var(--ink-soft); }
+.model-lab dialog {
+  width: min(96vw, 1280px);
+  max-width: 98vw;
+  max-height: 95dvh;
+  margin: auto;
+  padding: clamp(8px, 2vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--sheet);
+  color: var(--ink);
+  overscroll-behavior: contain;
+}
+.model-lab dialog::backdrop { background: rgb(8 18 25 / 76%); }
+.model-lab dialog figure svg { width: min(100%, max(680px, 125dvh - 180px)); }
+.model-lab dialog .ml-heading { position: sticky; top: 0; background: var(--sheet); }
+@media (max-width: 480px) {
+  .model-lab .ml-charts { margin-inline: -5px; }
+  .model-lab .ml-actions { gap: 5px; }
+  .model-lab button { padding-inline: 9px; }
+  .model-lab dialog { width: 98vw; }
+}
+

@@ -2,12 +2,16 @@
 
 export type FigureKind = 
   | "count" | "segment" | "angle" | "triangle" | "rect" | "circle" | "bar"
+  | "pie" | "percent-bar" | "mixed-number" | "area-model" | "number-line" | "right-triangle" | "vector-plane" | "parallel-lines"
+  | "clock" | "calendar" | "ruler" | "multiplication-model" | "map-scale" | "motion-graph" | "proportion" | "feasible-region" | "sine-curve" | "integral-area"
+  | "basic-shapes" | "pythagorean" | "parabola" | "symmetry"
   | "cube"       // khối lập phương (cube)
   | "prism"      // prisma chóp/lăng
   | "pyramid"    // hình chóp
   | "sphere"     // cầu tròn
   | "cylinder"   // hình trụ
-  | "cone";      // hìnhCone
+  | "cone"       // hình nón
+  | "trapezoid";
 
 export type GradeCheck = { expr: string; expect: string };
 
@@ -20,11 +24,14 @@ export type GradeExample = {
   checks: GradeCheck[];
 };
 
-type AskNumber = { kind: "number"; value: number; tolerance?: number };
-type AskChoice = { kind: "choice"; options: string[]; correct: number };
-export type GradeAsk = AskNumber | AskChoice;
+export type AskNumber = { kind: "number"; value: number; tolerance?: number };
+export type AskChoice = { kind: "choice"; options: string[]; correct: number };
+/** Câu đúng/sai theo cấu trúc Phần II đề THPT: mỗi ý một lựa chọn Đúng hoặc Sai. */
+export type AskTrueFalse = { kind: "truefalse"; statements: string[]; truth: boolean[] };
+export type AskReducedFraction = { kind: "reducedFraction"; numerator: number; denominator: number };
+export type GradeAsk = AskNumber | AskChoice | AskReducedFraction | AskTrueFalse;
 
-export type GradeWidget = "fraction" | "line" | "linear" | "quadratic";
+export type GradeWidget = "fraction" | "line" | "linear" | "quadratic" | "quadratic-general" | "area" | "circle" | "unit-circle";
 
 export type GradeDrill = {
   prompt: string;
@@ -58,7 +65,7 @@ export type GradeLesson = {
   topicId?: string;
 };
 
-type GradeChapter = { id: string; title: string; titleEn?: string; lessons: GradeLesson[] };
+export type GradeChapter = { id: string; title: string; titleEn?: string; lessons: GradeLesson[] };
 
 type GradeBand = "tieu-hoc" | "thcs" | "thpt";
 

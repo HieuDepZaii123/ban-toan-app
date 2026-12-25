@@ -87,6 +87,10 @@ export const lectures: Record<CardId, [LectureVideo, LectureVideo]> = {
     { slot: "calculus-advanced-basic", youtubeId: "", title: "Chuỗi và hội tụ", level: "basic" },
     { slot: "calculus-advanced-exam", youtubeId: "", title: "Đạo hàm riêng và tích phân bội", level: "exam" },
   ],
+  distributions: [
+    { slot: "distributions-basic", youtubeId: "", title: "Nhị thức và Poisson", level: "basic" },
+    { slot: "distributions-exam", youtubeId: "", title: "Phân phối liên tục", level: "exam" },
+  ],
   "probability-advanced": [
     { slot: "probability-advanced-basic", youtubeId: "", title: "Biến ngẫu nhiên, kỳ vọng và phương sai", level: "basic" },
     { slot: "probability-advanced-exam", youtubeId: "", title: "Phân phối chuẩn và định lý giới hạn trung tâm", level: "exam" },
@@ -96,8 +100,8 @@ export const lectures: Record<CardId, [LectureVideo, LectureVideo]> = {
 /** Bài giảng các mảng Khoa học — cùng kiểu id với Toán. */
 export const scienceLectures: Record<ScienceId, [LectureVideo, LectureVideo]> = {
   python: [
-    { slot: "python-basic", youtubeId: SAMPLE_YOUTUBE_ID, title: "Biến, vòng lặp và một hàm tính toán", level: "basic" },
-    { slot: "python-exam", youtubeId: "", title: "Vẽ đồ thị từ dãy số tính được", level: "exam" },
+    { slot: "python-basic", youtubeId: SAMPLE_YOUTUBE_ID, title: "Python cơ bản, vòng lặp và biểu diễn số", level: "basic" },
+    { slot: "python-exam", youtubeId: "", title: "Phân nhánh, tìm kiếm và đếm bằng Python", level: "exam" },
   ],
   "du-lieu": [
     { slot: "du-lieu-basic", youtubeId: "", title: "Trung bình và trung vị trên một dãy điểm", level: "basic" },
@@ -111,6 +115,14 @@ export const scienceLectures: Record<ScienceId, [LectureVideo, LectureVideo]> = 
     { slot: "vat-ly-basic", youtubeId: "", title: "Rơi tự do và vận tốc theo thời gian", level: "basic" },
     { slot: "vat-ly-exam", youtubeId: "", title: "Định luật Ohm và công suất", level: "exam" },
   ],
+  "kinh-te": [
+    { slot: "kinh-te-basic", youtubeId: "", title: "Khan hiếm và chi phí cơ hội", level: "basic" },
+    { slot: "kinh-te-exam", youtubeId: "", title: "Cung cầu và giá cân bằng", level: "exam" },
+  ],
+  "sinh-hoc": [
+    { slot: "sinh-hoc-basic", youtubeId: "", title: "Đo tế bào bằng thước tỉ lệ", level: "basic" },
+    { slot: "sinh-hoc-exam", youtubeId: "", title: "Xác suất di truyền một tính trạng", level: "exam" },
+  ],
   hoa: [
     { slot: "hoa-basic", youtubeId: "", title: "Lượng chất n = m/M", level: "basic" },
     { slot: "hoa-exam", youtubeId: "", title: "Nồng độ mol và pH", level: "exam" },
@@ -118,6 +130,42 @@ export const scienceLectures: Record<ScienceId, [LectureVideo, LectureVideo]> = 
   "thong-ke": [
     { slot: "thong-ke-science-basic", youtubeId: "", title: "Trung bình và phương sai trong dữ liệu", level: "basic" },
     { slot: "thong-ke-science-exam", youtubeId: "", title: "Độ lệch chuẩn của các lần đo trong thí nghiệm", level: "exam" },
+  ],
+  "tai-chinh": [
+    { slot: "tai-chinh-basic", youtubeId: "", title: "Ngân sách, thu nhập và chi tiêu", level: "basic" },
+    { slot: "tai-chinh-exam", youtubeId: "", title: "Lãi đơn, lãi kép và sức mua", level: "exam" },
+  ],
+  "doi-song": [
+    { slot: "doi-song-basic", youtubeId: "", title: "Phần trăm, đo đạc và lựa chọn hằng ngày", level: "basic" },
+    { slot: "doi-song-exam", youtubeId: "", title: "Lãi kép và thang đo logarit quanh ta", level: "exam" },
+  ],
+  "cau-truc-von": [
+    { slot: "cau-truc-von-basic", youtubeId: "", title: "Nợ, vốn chủ sở hữu và đòn bẩy", level: "basic" },
+    { slot: "cau-truc-von-exam", youtubeId: "", title: "Chứng minh hai mệnh đề Modigliani–Miller", level: "exam" },
+  ],
+  "dinh-gia": [
+    { slot: "dinh-gia-basic", youtubeId: "", title: "Dòng tiền và giá trị theo thời gian", level: "basic" },
+    { slot: "dinh-gia-exam", youtubeId: "", title: "DCF, trái phiếu và định giá cổ phiếu", level: "exam" },
+  ],
+  "ke-toan": [
+    { slot: "ke-toan-basic", youtubeId: "", title: "Tài sản, nợ và vốn chủ sở hữu", level: "basic" },
+    { slot: "ke-toan-exam", youtubeId: "", title: "Doanh thu, lợi nhuận và dòng tiền", level: "exam" },
+  ],
+  "dinh-luong": [
+    { slot: "dinh-luong-basic", youtubeId: "", title: "Biến động theo điểm phần trăm", level: "basic" },
+    { slot: "dinh-luong-exam", youtubeId: "", title: "So sánh các kịch bản rủi ro", level: "exam" },
+  ],
+  "thuat-toan": [
+    { slot: "thuat-toan-basic", youtubeId: "", title: "Chi phí của một vòng lặp", level: "basic" },
+    { slot: "thuat-toan-exam", youtubeId: "", title: "Tìm kiếm nhị phân trên dãy đã sắp", level: "exam" },
+  ],
+  "lap-trinh-web": [
+    { slot: "lap-trinh-web-basic", youtubeId: "", title: "Từ tệp HTML đến trang web", level: "basic" },
+    { slot: "lap-trinh-web-exam", youtubeId: "", title: "Đo thời gian chờ và kiểm tra phản hồi", level: "exam" },
+  ],
+  "may-hoc": [
+    { slot: "may-hoc-basic", youtubeId: "", title: "Dữ liệu, ma trận và một mô hình dự đoán", level: "basic" },
+    { slot: "may-hoc-exam", youtubeId: "", title: "Gradient descent và entropy chéo", level: "exam" },
   ],
 };
 

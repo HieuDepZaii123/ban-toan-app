@@ -1,309 +1,1732 @@
+// Generated from content-rust/src/library. Run npm run content:generate.
 import type { GradeBook } from "./types.ts";
-import { bai, buoc, chuong, luyen, vd } from "./types.ts";
-
-const R = String.raw;
 
 export const lop12: GradeBook = {
-  grade: 12,
-  band: "thpt",
-  title: "Khảo sát hàm số, tích phân, tọa độ không gian, thống kê và xác suất.",
-  titleEn: "Studying functions, integrals, coordinates in space, statistics and probability.",
-  chapters: [
-    chuong("khao-sat", "Khảo sát hàm số", [
-      bai("cuc-tri", "Tính đơn điệu và cực trị",
-        R`Nếu $f$ có đạo hàm tại một điểm cực trị thì $f'(x)=0$ tại điểm đó. Đây là điều kiện cần. Điều kiện đủ là $f'$ đổi dấu khi đi qua điểm đó. Nếu $f'$ không đổi dấu thì điểm dừng không phải cực trị.`,
-        [vd(R`Xét $f(x)=-x^2+4x$. Tìm điểm cực trị và loại điểm dừng của $g(x)=x^3$.`,
-          [
-            buoc(R`Ta có $f'(x)=-2x+4=0$ khi $x=2$. Đây là điều kiện cần.`, "Hàm đa thức có đạo hàm mọi nơi. Điểm cực trị, nếu có, phải làm đạo hàm bằng $0$."),
-            buoc(R`Đạo hàm $f'(1)$ bằng $2>0$ và $f'(3)$ bằng $-2<0$, nên $f'$ đổi từ dương sang âm. Điểm $x=2$ là điểm cực đại.`, "Đổi dấu của đạo hàm là điều kiện đủ. Với $g(x)=x^3$, $g'(0)=0$ nhưng $g'$ không đổi dấu, nên $x=0$ không phải cực trị."),
+  "grade": 12,
+  "band": "thpt",
+  "title": "Khảo sát hàm số, tích phân, tọa độ không gian, thống kê và xác suất.",
+  "titleEn": "Studying functions, integrals, coordinates in space, statistics and probability.",
+  "chapters": [
+    {
+      "id": "khao-sat",
+      "title": "Khảo sát hàm số",
+      "lessons": [
+        {
+          "id": "cuc-tri",
+          "title": "Tính đơn điệu và cực trị",
+          "summary": "Nếu $f$ khả vi tại một điểm cực trị nằm trong khoảng xét thì $f'(x)=0$ tại đó. Đây là điều kiện cần. Nếu hàm khả vi trong lân cận và $f'$ đổi dấu khi qua điểm này thì có cực trị. Nếu $f'$ cùng dương hoặc cùng âm ở hai phía thì không có cực trị tại đó.",
+          "examples": [
+            {
+              "prompt": "Xét $f(x)=-x^2+4x$. Tìm điểm cực trị và loại điểm dừng của $g(x)=x^3$.",
+              "steps": [
+                {
+                  "claim": "Ta có $f'(x)=-2x+4=0$ khi $x=2$. Đây là điều kiện cần.",
+                  "why": "Hàm đa thức có đạo hàm mọi nơi. Điểm cực trị, nếu có, phải làm đạo hàm bằng $0$."
+                },
+                {
+                  "claim": "Ta có $f'(1)$ bằng $2>0$ và $f'(3)$ bằng $-2<0$. Vì $f'$ là hàm bậc nhất có nghiệm 2 nên đạo hàm đổi từ dương sang âm tại đó. Hàm số đạt cực đại tại $x=2$.",
+                  "why": "Đổi dấu của đạo hàm là điều kiện đủ. Với $g(x)=x^3$, $g'(0)=0$ nhưng $g'$ không đổi dấu, nên $x=0$ không phải cực trị."
+                }
+              ],
+              "ket": "Hàm $f$ đạt cực đại tại $x=2$. Điểm $x=0$ của $g(x)=x^3$ không phải cực trị.",
+              "checks": [
+                {
+                  "expr": "solve(diff(-x**2+4*x, x), x)[0]",
+                  "expect": "2"
+                },
+                {
+                  "expr": "diff(x**3, x).subs(x,0)",
+                  "expect": "0"
+                },
+                {
+                  "expr": "diff(x**3, x).subs(x,1)",
+                  "expect": "3"
+                }
+              ]
+            }
           ],
-          R`Hàm $f$ đạt cực đại tại $x=2$. Điểm $x=0$ của $g(x)=x^3$ không phải cực trị.`,
-          [{ expr: "solve(diff(-x**2+4*x, x), x)[0]", expect: "2" }, { expr: "diff(x**3, x).subs(x,0)", expect: "0" }, { expr: "diff(x**3, x).subs(x,1)", expect: "3" }],
-        )],
-        [
-          luyen(R`Đạo hàm của $x^3-3x$ bằng $0$ tại những điểm nào?`, R`Tại $x=-1$ và $x=1$.`, [{ expr: "solve(diff(x**3-3*x, x), x)[0]", expect: "-1" }, { expr: "solve(diff(x**3-3*x, x), x)[1]", expect: "1" }], "Điều kiện cần của cực trị là đạo hàm bằng $0$. Còn phải xét đổi dấu trước khi gọi tên cực trị."),
-          luyen(R`Với $f(x)=-x^2+4x$, dấu của $f'(1)$ và $f'(3)$ cho biết điều gì?`, R`Đạo hàm $f'(1)$ dương và $f'(3)$ âm, nên $x=2$ là điểm cực đại.`, [{ expr: "diff(-x**2+4*x, x).subs(x,1)", expect: "2" }, { expr: "diff(-x**2+4*x, x).subs(x,3)", expect: "-2" }], "Đạo hàm đổi từ dương sang âm. Đó là điều kiện đủ của cực đại."),
-          luyen(R`Tính $f(1)$ với $f(x)=-x^2+4x$.`, R`Giá trị bằng $3$.`, [{ expr: "-(1**2)+4*1", expect: "3" }], "Thay hoành độ vào hàm. Đây là một giá trị của hàm, chưa phải tung độ cực đại."),
-        ],
-        { titleEn: "Monotonicity and extrema", topicId: "survey" }),
-      bai("gtln", "Giá trị lớn nhất và giá trị nhỏ nhất trên một đoạn",
-        R`Hàm liên tục trên đoạn $[a;b]$ đạt giá trị lớn nhất và giá trị nhỏ nhất. Nếu đạo hàm chỉ bằng $0$ tại những điểm trong đoạn, so sánh giá trị tại các điểm đó và tại hai đầu mút.`,
-        [vd(R`Tìm giá trị lớn nhất và giá trị nhỏ nhất của $f(x)=-x^2+4x$ trên $[0;3]$.`,
-          [
-            buoc(R`Điểm dừng $x=2$ nằm trong $[0;3]$.`, "Điều kiện cần $f'(x)=0$ cho $x=2$. Điểm này thuộc đoạn nên được đưa vào bảng so sánh."),
-            buoc(R`Ba giá trị là $f(0)=0$, $f(2)=4$ và $f(3)=3$.`, "Giá trị lớn nhất trên đoạn là $4$, giá trị nhỏ nhất là $0$. Hai đầu mút không được bỏ."),
+          "drills": [
+            {
+              "prompt": "Đạo hàm của $x^3-3x$ bằng $0$ tại những điểm nào?",
+              "answer": "Tại $x=-1$ và $x=1$.",
+              "checks": [
+                {
+                  "expr": "solve(diff(x**3-3*x, x), x)[0]",
+                  "expect": "-1"
+                },
+                {
+                  "expr": "solve(diff(x**3-3*x, x), x)[1]",
+                  "expect": "1"
+                }
+              ],
+              "why": "Điều kiện cần của cực trị là đạo hàm bằng $0$. Còn phải xét đổi dấu trước khi gọi tên cực trị."
+            },
+            {
+              "prompt": "Với $f(x)=-x^2+4x$, dấu của $f'(1)$ và $f'(3)$ cho biết điều gì?",
+              "answer": "Đạo hàm $f'(1)$ dương và $f'(3)$ âm, nên $x=2$ là điểm cực đại.",
+              "checks": [
+                {
+                  "expr": "diff(-x**2+4*x, x).subs(x,1)",
+                  "expect": "2"
+                },
+                {
+                  "expr": "diff(-x**2+4*x, x).subs(x,3)",
+                  "expect": "-2"
+                }
+              ],
+              "why": "Đạo hàm đổi từ dương sang âm. Đó là điều kiện đủ của cực đại."
+            },
+            {
+              "prompt": "Tính $f(1)$ với $f(x)=-x^2+4x$.",
+              "answer": "Giá trị bằng $3$.",
+              "checks": [
+                {
+                  "expr": "-(1**2)+4*1",
+                  "expect": "3"
+                }
+              ],
+              "why": "Thay hoành độ vào hàm. Đây là một giá trị của hàm, chưa phải tung độ cực đại."
+            }
           ],
-          R`Giá trị lớn nhất bằng $4$ và giá trị nhỏ nhất bằng $0$.`,
-          [{ expr: "-(2**2)+4*2", expect: "4" }, { expr: "-(3**2)+4*3", expect: "3" }, { expr: "-(0**2)+4*0", expect: "0" }],
-        )],
-        [
-          luyen(R`Trên $[0;3]$, $f(x)=-x^2+4x$ đạt giá trị nhỏ nhất tại đầu mút nào?`, R`Tại $x=0$, giá trị bằng $0$.`, [{ expr: "-(0**2)+0", expect: "0" }], "Đã so với điểm dừng và đầu mút còn lại. Số $0$ là số nhỏ nhất trong ba giá trị."),
-          luyen(R`Điểm dừng của $f(x)=-x^2+4x$ có thuộc $[0;3]$ không?`, R`Có, vì $x=2$ nằm giữa $0$ và $3$.`, [{ expr: "solve(diff(-x**2+4*x, x), x)[0]", expect: "2" }], "Điểm dừng nằm trong đoạn thì phải được so sánh cùng hai đầu mút."),
-          luyen(R`Tính $f(3)-f(0)$ với $f(x)=-x^2+4x$.`, R`Hiệu bằng $3$.`, [{ expr: "(-(3**2)+4*3)-0", expect: "3" }], "Hiệu hai đầu mút cho thấy giá trị tại $3$ lớn hơn giá trị tại $0$, nhưng cả hai đều nhỏ hơn giá trị tại điểm dừng."),
-        ],
-        { titleEn: "Maximum and minimum values on a closed interval", topicId: "survey" }),
-      bai("tiem-can", "Tiệm cận",
-        R`Đường $y=y_0$ là tiệm cận ngang khi giới hạn tại vô cực bằng $y_0$. Đường $x=x_0$ là tiệm cận đứng khi một giới hạn một bên tại $x_0$ là vô cực. Mỗi phía được viết thành một giới hạn một bên riêng.`,
-        [vd(R`Xét $y=\frac{2x^2+1}{x^2-1}$. Tìm tiệm cận ngang và các tiệm cận đứng.`,
-          [
-            buoc(R`Giới hạn khi $x$ ra dương vô cực bằng $2$, nên $y=2$ là tiệm cận ngang.`, "Bậc tử và bậc mẫu bằng nhau. Tỉ số hai hệ số cao nhất là $2$."),
-            buoc(R`Khi $x\to 1^+$, tử tiến tới $3$ và mẫu $x^2-1=(x-1)(x+1)$ tiến tới $0$ vì $x-1\to 0^+$ còn $x+1\to 2>0$. Vậy $\lim_{x\to 1^+}\frac{2x^2+1}{x^2-1}=+\infty$. Khi $x\to 1^-$, mẫu tiến tới $0^-$, nên giới hạn bên trái bằng $-\infty$.`, "Tử hữu hạn khác $0$ và mẫu tiến tới $0$ theo một phía thì thương ra vô cực về phía dấu của mẫu."),
-            buoc(R`Khi $x\to -1^-$, nhân tử $x+1\to 0^-$ và $x-1\to -2$, mẫu tiến tới $0^+$, tử tiến tới $3$, nên giới hạn bên trái bằng $+\infty$. Khi $x\to -1^+$, mẫu tiến tới $0^-$, nên giới hạn bên phải bằng $-\infty$.`, "Cả bốn giới hạn một bên đều vô cực. Vậy $x=1$ và $x=-1$ đều là tiệm cận đứng."),
+          "titleEn": "Monotonicity and extrema",
+          "figure": undefined,
+          "topicId": "survey",
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "gtln",
+          "title": "Giá trị lớn nhất và giá trị nhỏ nhất trên một đoạn",
+          "summary": "Hàm liên tục trên đoạn $[a;b]$ đạt giá trị lớn nhất và nhỏ nhất. Hãy so sánh giá trị ở hai đầu mút và tại các điểm bên trong mà đạo hàm bằng $0$ hoặc không tồn tại.",
+          "examples": [
+            {
+              "prompt": "Tìm giá trị lớn nhất và giá trị nhỏ nhất của $f(x)=-x^2+4x$ trên $[0;3]$.",
+              "steps": [
+                {
+                  "claim": "Điểm dừng $x=2$ nằm trong $[0;3]$.",
+                  "why": "Điều kiện cần $f'(x)=0$ cho $x=2$. Điểm này thuộc đoạn nên được đưa vào bảng so sánh."
+                },
+                {
+                  "claim": "Ba giá trị là $f(0)=0$, $f(2)=4$ và $f(3)=3$.",
+                  "why": "Giá trị lớn nhất trên đoạn là $4$, giá trị nhỏ nhất là $0$. Hai đầu mút không được bỏ."
+                }
+              ],
+              "ket": "Giá trị lớn nhất bằng $4$ và giá trị nhỏ nhất bằng $0$.",
+              "checks": [
+                {
+                  "expr": "-(2**2)+4*2",
+                  "expect": "4"
+                },
+                {
+                  "expr": "-(3**2)+4*3",
+                  "expect": "3"
+                },
+                {
+                  "expr": "-(0**2)+4*0",
+                  "expect": "0"
+                }
+              ]
+            }
           ],
-          R`Đường $y=2$ là tiệm cận ngang. Hai tiệm cận đứng là $x=-1$ và $x=1$.`,
-          [
-            { expr: "limit(2*x**2+1, x, 1)", expect: "3" },
-            { expr: "sign(limit((2*x**2+1)/(x**2-1), x, 1, dir='+'))", expect: "1" },
-            { expr: "sign(limit((2*x**2+1)/(x**2-1), x, 1, dir='-'))", expect: "-1" },
-            { expr: "sign(limit((2*x**2+1)/(x**2-1), x, -1, dir='+'))", expect: "-1" },
-            { expr: "sign(limit((2*x**2+1)/(x**2-1), x, -1, dir='-'))", expect: "1" },
+          "drills": [
+            {
+              "prompt": "Trên $[0;3]$, $f(x)=-x^2+4x$ đạt giá trị nhỏ nhất tại đầu mút nào?",
+              "answer": "Tại $x=0$, giá trị bằng $0$.",
+              "checks": [
+                {
+                  "expr": "-(0**2)+0",
+                  "expect": "0"
+                }
+              ],
+              "why": "Đã so với điểm dừng và đầu mút còn lại. Số $0$ là số nhỏ nhất trong ba giá trị."
+            },
+            {
+              "prompt": "Điểm dừng của $f(x)=-x^2+4x$ có thuộc $[0;3]$ không?",
+              "answer": "Có, vì $x=2$ nằm giữa $0$ và $3$.",
+              "checks": [
+                {
+                  "expr": "solve(diff(-x**2+4*x, x), x)[0]",
+                  "expect": "2"
+                }
+              ],
+              "why": "Điểm dừng nằm trong đoạn thì phải được so sánh cùng hai đầu mút."
+            },
+            {
+              "prompt": "Tính $f(3)-f(0)$ với $f(x)=-x^2+4x$.",
+              "answer": "Hiệu bằng $3$.",
+              "checks": [
+                {
+                  "expr": "(-(3**2)+4*3)-0",
+                  "expect": "3"
+                }
+              ],
+              "why": "Hiệu hai đầu mút cho thấy giá trị tại $3$ lớn hơn giá trị tại $0$, nhưng cả hai đều nhỏ hơn giá trị tại điểm dừng."
+            }
           ],
-        )],
-        [
-          luyen(R`Tiệm cận ngang của $y=\frac{3x+1}{x}$ khi $x$ ra dương vô cực là đường nào?`, R`Tiệm cận ngang là $y=3$.`, [{ expr: "limit((3*x+1)/x, x, oo)", expect: "3" }], "Tách thành $3+\\frac{1}{x}$. Phần phân số tiến tới $0$."),
-          luyen(R`Giới hạn bên phải của $\frac{2x^2+1}{x^2-1}$ tại $1$ bằng $+\infty$ hay $-\infty$?`, R`Giới hạn bên phải bằng $+\infty$, vì tử tiến tới $3$ và mẫu tiến tới $0^+$.`, [{ expr: "sign(limit((2*x**2+1)/(x**2-1), x, 1, dir='+'))", expect: "1" }], "Dấu dương của giới hạn một bên này là dấu của $+\\infty$. Mẫu $(x-1)(x+1)$ mang dấu của $x-1$ khi $x$ gần $1$."),
-          luyen(R`Giới hạn bên trái của cùng hàm tại $-1$ bằng bao nhiêu, và hai tiệm cận đứng là gì?`, R`Giới hạn bên trái bằng $+\infty$. Hai tiệm cận đứng là $x=-1$ và $x=1$.`, [{ expr: "sign(limit((2*x**2+1)/(x**2-1), x, -1, dir='-'))", expect: "1" }], "Phía bên trái của $-1$, mẫu tiến tới $0^+$. Cả $x=-1$ và $x=1$ đều có giới hạn một bên vô cực."),
-        ],
-        { titleEn: "Asymptotes", topicId: "survey" }),
-      bai("bbt", "Bảng biến thiên và đồ thị",
-        R`Bảng biến thiên ghi các điểm làm đạo hàm bằng $0$, dấu của đạo hàm trên mỗi khoảng, chiều biến thiên và các giá trị đặc biệt. Đồ thị đi lên trên khoảng đạo hàm dương và đi xuống trên khoảng đạo hàm âm.`,
-        [vd(R`Với $f(x)=x^3-3x$, lập các mốc của bảng biến thiên.`,
-          [
-            buoc(R`Đạo hàm $f'(x)=3x^2-3$ bằng $0$ tại $x=-1$ và $x=1$.`, "Hai nghiệm này chia trục hoành thành ba khoảng. Đây là các cột mốc của bảng."),
-            buoc(R`Trên $(-\infty;-1)$ và $(1;+\infty)$ đạo hàm dương, trên $(-1;1)$ đạo hàm âm.`, "Dấu của $3(x+1)(x-1)$ đổi tại mỗi nghiệm đơn. Đồ thị đi lên, rồi xuống, rồi lại đi lên."),
+          "titleEn": "Maximum and minimum values on a closed interval",
+          "figure": undefined,
+          "topicId": "survey",
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "tiem-can",
+          "title": "Tiệm cận",
+          "summary": "Đường $y=y_0$ là tiệm cận ngang khi giới hạn tại vô cực bằng $y_0$. Đường $x=x_0$ là tiệm cận đứng khi một giới hạn một bên tại $x_0$ là vô cực. Mỗi phía được viết thành một giới hạn một bên riêng.",
+          "examples": [
+            {
+              "prompt": "Xét $y=\\frac{2x^2+1}{x^2-1}$. Tìm tiệm cận ngang và các tiệm cận đứng.",
+              "steps": [
+                {
+                  "claim": "Giới hạn khi $x$ ra dương vô cực bằng $2$, nên $y=2$ là tiệm cận ngang.",
+                  "why": "Bậc tử và bậc mẫu bằng nhau. Tỉ số hai hệ số cao nhất là $2$."
+                },
+                {
+                  "claim": "Khi $x\\to 1^+$, tử tiến tới $3$ và mẫu $x^2-1=(x-1)(x+1)$ tiến tới $0$ vì $x-1\\to 0^+$ còn $x+1\\to 2>0$. Vậy $\\lim_{x\\to 1^+}\\frac{2x^2+1}{x^2-1}=+\\infty$. Khi $x\\to 1^-$, mẫu tiến tới $0^-$, nên giới hạn bên trái bằng $-\\infty$.",
+                  "why": "Nếu tử tiến tới một số hữu hạn lớn hơn $0$ và mẫu tiến tới $0$ từ một phía, thương tiến tới vô cực cùng dấu với mẫu."
+                },
+                {
+                  "claim": "Khi $x\\to -1^-$, nhân tử $x+1\\to 0^-$ và $x-1\\to -2$, mẫu tiến tới $0^+$, tử tiến tới $3$, nên giới hạn bên trái bằng $+\\infty$. Khi $x\\to -1^+$, mẫu tiến tới $0^-$, nên giới hạn bên phải bằng $-\\infty$.",
+                  "why": "Cả bốn giới hạn một bên đều vô cực. Vậy $x=1$ và $x=-1$ đều là tiệm cận đứng."
+                }
+              ],
+              "ket": "Đường $y=2$ là tiệm cận ngang. Hai tiệm cận đứng là $x=-1$ và $x=1$.",
+              "checks": [
+                {
+                  "expr": "limit(2*x**2+1, x, 1)",
+                  "expect": "3"
+                },
+                {
+                  "expr": "sign(limit((2*x**2+1)/(x**2-1), x, 1, dir='+'))",
+                  "expect": "1"
+                },
+                {
+                  "expr": "sign(limit((2*x**2+1)/(x**2-1), x, 1, dir='-'))",
+                  "expect": "-1"
+                },
+                {
+                  "expr": "sign(limit((2*x**2+1)/(x**2-1), x, -1, dir='+'))",
+                  "expect": "-1"
+                },
+                {
+                  "expr": "sign(limit((2*x**2+1)/(x**2-1), x, -1, dir='-'))",
+                  "expect": "1"
+                }
+              ]
+            }
           ],
-          R`Hàm đồng biến trên $(-\infty;-1]$ và trên $[1;+\infty)$, nghịch biến trên $[-1;1]$.`,
-          [{ expr: "solve(diff(x**3-3*x, x), x)[0]", expect: "-1" }, { expr: "solve(diff(x**3-3*x, x), x)[1]", expect: "1" }],
-        )],
-        [
-          luyen(R`Tính $f(-1)$ và $f(1)$ với $f(x)=x^3-3x$.`, R`Giá trị là $2$ và $-2$.`, [{ expr: "(-1)**3-3*(-1)", expect: "2" }, { expr: "1**3-3*1", expect: "-2" }], "Hai giá trị này là tung độ các điểm cực trị, ghi vào hàng giá trị của bảng biến thiên."),
-          luyen(R`Đạo hàm của $x^3-3x$ tại $x=0$ âm hay dương?`, R`Đạo hàm bằng $-3$, nên âm.`, [{ expr: "diff(x**3-3*x, x).subs(x,0)", expect: "-3" }], "Điểm $0$ nằm giữa hai nghiệm của đạo hàm. Dấu âm xác nhận chiều đi xuống trên khoảng giữa."),
-          luyen(R`Đạo hàm của $x^3-3x$ tại $x=2$ bằng bao nhiêu?`, R`Đạo hàm bằng $9$, nên đồ thị đang đi lên.`, [{ expr: "diff(x**3-3*x, x).subs(x,2)", expect: "9" }], "Điểm $2$ nằm bên phải $1$. Dấu dương khớp khoảng đồng biến bên phải."),
-        ],
-        { titleEn: "Variation tables and graphs", topicId: "survey" }),
-    ], "Studying functions and their graphs"),
-    chuong("tich-phan", "Nguyên hàm và tích phân", [
-      bai("nguyen-ham", "Nguyên hàm",
-        R`Hàm $F$ là một nguyên hàm của $f$ trên một khoảng khi $F'(x)=f(x)$ tại mọi điểm của khoảng. Nếu $F$ là một nguyên hàm thì $F+C$ cũng là nguyên hàm, với $C$ là hằng số.`,
-        [vd(R`Chứng minh $F(x)=x^2$ là một nguyên hàm của $f(x)=2x$.`,
-          [
-            buoc(R`Đạo hàm của $x^2$ bằng $2x$.`, "Công thức đạo hàm lũy thừa. Kết quả trùng hàm đã cho."),
-            buoc(R`Vậy $x^2$ là một nguyên hàm của $2x$, và $x^2+C$ cũng là nguyên hàm.`, "Đạo hàm của hằng số bằng $0$, nên cộng một hằng số không đổi đạo hàm."),
+          "drills": [
+            {
+              "prompt": "Tiệm cận ngang của $y=\\frac{3x+1}{x}$ khi $x$ ra dương vô cực là đường nào?",
+              "answer": "Tiệm cận ngang là $y=3$.",
+              "checks": [
+                {
+                  "expr": "limit((3*x+1)/x, x, oo)",
+                  "expect": "3"
+                }
+              ],
+              "why": "Tách thành $3+\\frac{1}{x}$. Phần phân số tiến tới $0$."
+            },
+            {
+              "prompt": "Giới hạn bên phải của $\\frac{2x^2+1}{x^2-1}$ tại $1$ bằng $+\\infty$ hay $-\\infty$?",
+              "answer": "Giới hạn bên phải bằng $+\\infty$, vì tử tiến tới $3$ và mẫu tiến tới $0^+$.",
+              "checks": [
+                {
+                  "expr": "sign(limit((2*x**2+1)/(x**2-1), x, 1, dir='+'))",
+                  "expect": "1"
+                }
+              ],
+              "why": "Dấu dương của giới hạn một bên này là dấu của $+\\infty$. Mẫu $(x-1)(x+1)$ mang dấu của $x-1$ khi $x$ gần $1$."
+            },
+            {
+              "prompt": "Giới hạn bên trái của cùng hàm tại $-1$ bằng bao nhiêu, và hai tiệm cận đứng là gì?",
+              "answer": "Giới hạn bên trái bằng $+\\infty$. Hai tiệm cận đứng là $x=-1$ và $x=1$.",
+              "checks": [
+                {
+                  "expr": "sign(limit((2*x**2+1)/(x**2-1), x, -1, dir='-'))",
+                  "expect": "1"
+                }
+              ],
+              "why": "Phía bên trái của $-1$, mẫu tiến tới $0^+$. Cả $x=-1$ và $x=1$ đều có giới hạn một bên vô cực."
+            }
           ],
-          R`Một nguyên hàm của $2x$ là $x^2$.`,
-          [{ expr: "diff(x**2, x)-2*x", expect: "0" }],
-        )],
-        [
-          luyen(R`Đạo hàm của $\frac{x^3}{3}$ có bằng $x^2$ không?`, R`Có, nên $\frac{x^3}{3}$ là một nguyên hàm của $x^2$.`, [{ expr: "diff(x**3/3, x)-x**2", expect: "0" }], "Đạo hàm trả lại đúng hàm ban đầu là điều kiện đủ để khẳng định nguyên hàm."),
-          luyen(R`Đạo hàm của $x^2+7$ có trùng đạo hàm của $x^2$ không?`, R`Có, cả hai đạo hàm đều bằng $2x$.`, [{ expr: "diff(x**2+7, x)-diff(x**2, x)", expect: "0" }], "Hằng số có đạo hàm bằng $0$. Hai nguyên hàm của cùng một hàm hơn kém một hằng số."),
-          luyen(R`Một nguyên hàm của $3x^2$ là $x^3$. Đạo hàm của $x^3$ bằng bao nhiêu?`, R`Đạo hàm bằng $3x^2$.`, [{ expr: "diff(x**3, x)", expect: "3*x**2" }], "Kiểm tra nguyên hàm bằng cách đạo hàm trở lại."),
-        ],
-        { titleEn: "Antiderivatives", topicId: "integral" }),
-      bai("tich-phan-bai", "Tích phân",
-        R`Nếu $F$ là một nguyên hàm của $f$ thì $\int_a^b f(x)\,\mathrm{d}x=F(b)-F(a)$. Cận dưới và cận trên không được đảo nếu chưa đổi dấu.`,
-        [vd(R`Tính tích phân từ $0$ đến $1$ của $3x^2\,\mathrm{d}x$.`,
-          [
-            buoc(R`Một nguyên hàm của $3x^2$ là $x^3$.`, "Đạo hàm của $x^3$ bằng $3x^2$, nên nguyên hàm này dùng được."),
-            buoc(R`Hiệu hai cận bằng $1^3-0^3=1$.`, "Công thức Newton–Leibniz. Cận dưới đóng góp $0$."),
+          "titleEn": "Asymptotes",
+          "figure": undefined,
+          "topicId": "survey",
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "bbt",
+          "title": "Bảng biến thiên và đồ thị",
+          "summary": "Bảng biến thiên ghi các điểm làm đạo hàm bằng $0$, dấu của đạo hàm trên mỗi khoảng, chiều biến thiên và các giá trị đặc biệt. Đồ thị đi lên trên khoảng đạo hàm dương và đi xuống trên khoảng đạo hàm âm.",
+          "examples": [
+            {
+              "prompt": "Với $f(x)=x^3-3x$, lập các mốc của bảng biến thiên.",
+              "steps": [
+                {
+                  "claim": "Đạo hàm $f'(x)=3x^2-3$ bằng $0$ tại $x=-1$ và $x=1$.",
+                  "why": "Hai nghiệm này chia trục hoành thành ba khoảng. Đây là các cột mốc của bảng."
+                },
+                {
+                  "claim": "Trên $(-\\infty;-1)$ và $(1;+\\infty)$ đạo hàm dương, trên $(-1;1)$ đạo hàm âm.",
+                  "why": "Dấu của $3(x+1)(x-1)$ đổi tại mỗi nghiệm đơn. Đồ thị đi lên, rồi xuống, rồi lại đi lên."
+                }
+              ],
+              "ket": "Hàm đồng biến trên $(-\\infty;-1]$ và trên $[1;+\\infty)$, nghịch biến trên $[-1;1]$.",
+              "checks": [
+                {
+                  "expr": "solve(diff(x**3-3*x, x), x)[0]",
+                  "expect": "-1"
+                },
+                {
+                  "expr": "solve(diff(x**3-3*x, x), x)[1]",
+                  "expect": "1"
+                }
+              ]
+            }
           ],
-          R`Tích phân bằng $1$.`,
-          [{ expr: "integrate(3*x**2, (x,0,1))", expect: "1" }],
-        )],
-        [
-          luyen(R`Tính $\int_0^2 x\,\mathrm{d}x$.`, R`Tích phân bằng $2$.`, [{ expr: "integrate(x, (x,0,2))", expect: "2" }], "Nguyên hàm $\\frac{x^2}{2}$ tại $2$ trừ giá trị tại $0$ bằng $2$."),
-          luyen(R`Tính $\int_0^1 1\,\mathrm{d}x$.`, R`Tích phân bằng $1$.`, [{ expr: "integrate(1, (x,0,1))", expect: "1" }], "Nguyên hàm của hằng số $1$ là $x$. Hiệu hai cận bằng $1$."),
-          luyen(R`Tính $\int_1^3 2x\,\mathrm{d}x$.`, R`Tích phân bằng $8$.`, [{ expr: "integrate(2*x, (x,1,3))", expect: "8" }], "Nguyên hàm $x^2$ tại $3$ trừ tại $1$ bằng $9-1$."),
-        ],
-        { titleEn: "Definite integrals", topicId: "integral" }),
-      bai("dien-tich", "Ứng dụng tích phân: diện tích",
-        R`Nếu $f(x)\ge 0$ trên $[a;b]$ thì diện tích hình phẳng giới hạn bởi đồ thị, trục hoành và hai đường $x=a$, $x=b$ bằng $\int_a^b f(x)\,\mathrm{d}x$.`,
-        [vd(R`Tính diện tích hình phẳng giới hạn bởi $y=x$, trục hoành và hai đường $x=0$, $x=2$.`,
-          [
-            buoc(R`Trên $[0;2]$, hàm $y=x$ không âm.`, "Điều kiện để tích phân chính là diện tích, không phải diện tích đại số âm."),
-            buoc(R`Diện tích bằng $\int_0^2 x\,\mathrm{d}x=2$.`, "Đây cũng là diện tích tam giác đáy $2$ và cao $2$, bằng một nửa tích hai cạnh."),
+          "drills": [
+            {
+              "prompt": "Tính $f(-1)$ và $f(1)$ với $f(x)=x^3-3x$.",
+              "answer": "Giá trị là $2$ và $-2$.",
+              "checks": [
+                {
+                  "expr": "(-1)**3-3*(-1)",
+                  "expect": "2"
+                },
+                {
+                  "expr": "1**3-3*1",
+                  "expect": "-2"
+                }
+              ],
+              "why": "Hai giá trị này là tung độ các điểm cực trị, ghi vào hàng giá trị của bảng biến thiên."
+            },
+            {
+              "prompt": "Đạo hàm của $x^3-3x$ tại $x=0$ âm hay dương?",
+              "answer": "Đạo hàm bằng $-3$, nên âm.",
+              "checks": [
+                {
+                  "expr": "diff(x**3-3*x, x).subs(x,0)",
+                  "expect": "-3"
+                }
+              ],
+              "why": "Điểm $0$ nằm giữa hai nghiệm của đạo hàm. Dấu âm xác nhận chiều đi xuống trên khoảng giữa."
+            },
+            {
+              "prompt": "Đạo hàm của $x^3-3x$ tại $x=2$ bằng bao nhiêu?",
+              "answer": "Đạo hàm bằng $9$, nên đồ thị đang đi lên.",
+              "checks": [
+                {
+                  "expr": "diff(x**3-3*x, x).subs(x,2)",
+                  "expect": "9"
+                }
+              ],
+              "why": "Điểm $2$ nằm bên phải $1$. Dấu dương khớp khoảng đồng biến bên phải."
+            }
           ],
-          R`Diện tích bằng $2$.`,
-          [{ expr: "integrate(x, (x,0,2))", expect: "2" }],
-        )],
-        [
-          luyen(R`Diện tích dưới $y=1$ từ $0$ đến $3$ bằng bao nhiêu?`, R`Diện tích bằng $3$.`, [{ expr: "integrate(1, (x,0,3))", expect: "3" }], "Hình là hình chữ nhật cao $1$ và rộng $3$. Tích phân cho cùng kết quả."),
-          luyen(R`Diện tích dưới $y=2x$ từ $0$ đến $1$ bằng bao nhiêu?`, R`Diện tích bằng $1$.`, [{ expr: "integrate(2*x, (x,0,1))", expect: "1" }], "Hàm không âm trên đoạn. Nguyên hàm $x^2$ cho hiệu $1$."),
-          luyen(R`Diện tích dưới $y=3x^2$ từ $0$ đến $1$ bằng bao nhiêu?`, R`Diện tích bằng $1$.`, [{ expr: "integrate(3*x**2, (x,0,1))", expect: "1" }], "Hàm không âm trên đoạn. Tích phân vừa tính ở bài tích phân."),
-        ],
-        { titleEn: "Applications of integrals: area", topicId: "integral" }),
-      bai("the-tich-tp", "Ứng dụng tích phân: thể tích",
-        R`Khối tròn xoay sinh bởi hình phẳng $0\le y\le f(x)$, $a\le x\le b$, khi quay quanh trục hoành, có thể tích $\pi\int_a^b \bigl(f(x)\bigr)^2\,\mathrm{d}x$ nếu $f$ liên tục.`,
-        [vd(R`Hình $0\le y\le x$ trên $[0;1]$ quay quanh trục hoành. Tính thể tích khối tròn xoay.`,
-          [
-            buoc(R`Bình phương bán kính lát cắt là $x^2$.`, "Hàm biên là $y=x$, không âm trên đoạn. Công thức dùng bình phương hàm này."),
-            buoc(R`Thể tích bằng $\pi\int_0^1 x^2\,\mathrm{d}x=\frac{\pi}{3}$.`, "Nguyên hàm của $x^2$ là $\\frac{x^3}{3}$. Hiệu hai cận bằng $\\frac{1}{3}$, rồi nhân với $\\pi$."),
+          "titleEn": "Variation tables and graphs",
+          "figure": undefined,
+          "topicId": "survey",
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        }
+      ],
+      "titleEn": "Studying functions and their graphs"
+    },
+    {
+      "id": "tich-phan",
+      "title": "Nguyên hàm và tích phân",
+      "lessons": [
+        {
+          "id": "nguyen-ham",
+          "title": "Nguyên hàm",
+          "summary": "Hàm $F$ là một nguyên hàm của $f$ trên một khoảng khi $F'(x)=f(x)$ tại mọi điểm của khoảng. Nếu $F$ là một nguyên hàm thì $F+C$ cũng là nguyên hàm, với $C$ là hằng số.",
+          "examples": [
+            {
+              "prompt": "Chứng minh $F(x)=x^2$ là một nguyên hàm của $f(x)=2x$.",
+              "steps": [
+                {
+                  "claim": "Đạo hàm của $x^2$ bằng $2x$.",
+                  "why": "Công thức đạo hàm lũy thừa. Kết quả trùng hàm đã cho."
+                },
+                {
+                  "claim": "Vậy $x^2$ là một nguyên hàm của $2x$, và $x^2+C$ cũng là nguyên hàm.",
+                  "why": "Đạo hàm của hằng số bằng $0$, nên cộng một hằng số không đổi đạo hàm."
+                }
+              ],
+              "ket": "Một nguyên hàm của $2x$ là $x^2$.",
+              "checks": [
+                {
+                  "expr": "diff(x**2, x)-2*x",
+                  "expect": "0"
+                }
+              ]
+            }
           ],
-          R`Thể tích bằng $\frac{\pi}{3}$.`,
-          [{ expr: "pi*integrate(x**2, (x,0,1))", expect: "pi/3" }],
-        )],
-        [
-          luyen(R`Tính $\pi\int_0^1 1\,\mathrm{d}x$.`, R`Thể tích bằng $\pi$.`, [{ expr: "pi*integrate(1, (x,0,1))", expect: "pi" }], "Đây là hình trụ bán kính $1$ và chiều cao $1$. Tích phân xác nhận công thức trụ."),
-          luyen(R`Tính $\int_0^1 x^2\,\mathrm{d}x$ trước khi nhân $\pi$.`, R`Tích phân bằng $\frac{1}{3}$.`, [{ expr: "integrate(x**2, (x,0,1))", expect: "Rational(1,3)" }], "Nhân với $\\pi$ sau khi đã có phần tích phân. Thứ tự này tránh nhầm hệ số."),
-          luyen(R`Nếu hàm biên bằng $2$ trên $[0;1]$, thể tích khối tròn xoay bằng bao nhiêu?`, R`Thể tích bằng $4\pi$.`, [{ expr: "pi*integrate(4, (x,0,1))", expect: "4*pi" }], "Bình phương bán kính là $4$. Tích phân của hằng số $4$ trên đoạn dài $1$ bằng $4$."),
-        ],
-        { titleEn: "Applications of integrals: volume", topicId: "integral" }),
-    ], "Antiderivatives and integrals"),
-    chuong("oxyz", "Phương pháp tọa độ trong không gian", [
-      bai("vecto-kg", "Vectơ trong không gian",
-        R`Vectơ $\vec u=(x;y;z)$ có độ dài $\sqrt{x^2+y^2+z^2}$. Tổng và hiệu tính theo từng tọa độ. Tích vô hướng là $x_1x_2+y_1y_2+z_1z_2$.`,
-        [vd(R`Tính độ dài vectơ $(1;2;2)$ và tích vô hướng của nó với $(2;-1;0)$.`,
-          [
-            buoc(R`Độ dài bằng $\sqrt{1+4+4}=3$ (đơn vị đo dài).`, "Công thức độ dài trong không gian cộng đủ ba bình phương. Căn lấy giá trị không âm."),
-            buoc(R`Tích vô hướng bằng $1\cdot 2+2\cdot(-1)+2\cdot 0=0$.`, "Ba cặp tọa độ đều được nhân. Tích bằng $0$ nên hai vectơ vuông góc."),
+          "drills": [
+            {
+              "prompt": "Đạo hàm của $\\frac{x^3}{3}$ có bằng $x^2$ không?",
+              "answer": "Có, nên $\\frac{x^3}{3}$ là một nguyên hàm của $x^2$.",
+              "checks": [
+                {
+                  "expr": "diff(x**3/3, x)-x**2",
+                  "expect": "0"
+                }
+              ],
+              "why": "Đạo hàm trả lại đúng hàm ban đầu là điều kiện đủ để khẳng định nguyên hàm."
+            },
+            {
+              "prompt": "Đạo hàm của $x^2+7$ có trùng đạo hàm của $x^2$ không?",
+              "answer": "Có, cả hai đạo hàm đều bằng $2x$.",
+              "checks": [
+                {
+                  "expr": "diff(x**2+7, x)-diff(x**2, x)",
+                  "expect": "0"
+                }
+              ],
+              "why": "Hằng số có đạo hàm bằng $0$. Hai nguyên hàm của cùng một hàm hơn kém một hằng số."
+            },
+            {
+              "prompt": "Một nguyên hàm của $3x^2$ là $x^3$. Đạo hàm của $x^3$ bằng bao nhiêu?",
+              "answer": "Đạo hàm bằng $3x^2$.",
+              "checks": [
+                {
+                  "expr": "diff(x**3, x)",
+                  "expect": "3*x**2"
+                }
+              ],
+              "why": "Kiểm tra nguyên hàm bằng cách đạo hàm trở lại."
+            }
           ],
-          R`Độ dài bằng $3$ (đơn vị đo dài) và tích vô hướng bằng $0$.`,
-          [{ expr: "sqrt(1**2+2**2+2**2)", expect: "3" }, { expr: "1*2+2*(-1)+2*0", expect: "0" }],
-        )],
-        [
-          luyen(R`Độ dài vectơ $(2;3;6)$ bằng bao nhiêu?`, R`Độ dài bằng $7$ (đơn vị đo dài).`, [{ expr: "sqrt(2**2+3**2+6**2)", expect: "7" }], "Cộng ba bình phương $4+9+36$ được $49$, căn không âm bằng $7$."),
-          luyen(R`Tính $(1;0;2)+(3;4;-1)$.`, R`Tổng bằng $(4;4;1)$.`, [{ expr: "1+3", expect: "4" }], "Cộng từng tọa độ trong không gian, đủ cả cao độ."),
-          luyen(R`Tích vô hướng của $(1;1;1)$ và $(1;-1;0)$ bằng bao nhiêu?`, R`Tích vô hướng bằng $0$.`, [{ expr: "1*1+1*(-1)+1*0", expect: "0" }], "Tích bằng $0$ là điều kiện cần và đủ của hai vectơ vuông góc, khi dùng định nghĩa này."),
-        ],
-        { titleEn: "Vectors in space", topicId: "analytic", figure: "prism" }),
-      bai("mat-phang", "Phương trình mặt phẳng",
-        R`Mặt phẳng qua $M_0(x_0;y_0;z_0)$ và có pháp tuyến $\vec n=(a;b;c)$ khác vectơ không có phương trình $a(x-x_0)+b(y-y_0)+c(z-z_0)=0$.`,
-        [vd(R`Viết mặt phẳng qua $(1;0;0)$ và có pháp tuyến $(1;1;1)$.`,
-          [
-            buoc(R`Phương trình là $1(x-1)+1(y-0)+1(z-0)=0$.`, "Mỗi tọa độ pháp tuyến nhân với hiệu tọa độ so với điểm đã cho."),
-            buoc(R`Rút gọn được $x+y+z-1=0$.`, "Khai triển và chuyển số hạng sang một vế. Pháp tuyến vẫn là $(1;1;1)$."),
+          "titleEn": "Antiderivatives",
+          "figure": undefined,
+          "topicId": "integral",
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "tich-phan-bai",
+          "title": "Tích phân",
+          "summary": "Nếu $F$ là một nguyên hàm của $f$ thì $\\int_a^b f(x)\\,\\mathrm{d}x=F(b)-F(a)$. Cận dưới và cận trên không được đảo nếu chưa đổi dấu.",
+          "examples": [
+            {
+              "prompt": "Tính tích phân từ $0$ đến $1$ của $3x^2\\,\\mathrm{d}x$.",
+              "steps": [
+                {
+                  "claim": "Một nguyên hàm của $3x^2$ là $x^3$.",
+                  "why": "Đạo hàm của $x^3$ bằng $3x^2$, nên nguyên hàm này dùng được."
+                },
+                {
+                  "claim": "Hiệu hai cận bằng $1^3-0^3=1$.",
+                  "why": "Công thức Newton–Leibniz. Cận dưới đóng góp $0$."
+                }
+              ],
+              "ket": "Tích phân bằng $1$.",
+              "checks": [
+                {
+                  "expr": "integrate(3*x**2, (x,0,1))",
+                  "expect": "1"
+                }
+              ]
+            }
           ],
-          R`Phương trình là $x+y+z-1=0$.`,
-          [{ expr: "1+0+0-1", expect: "0" }],
-        )],
-        [
-          luyen(R`Điểm $(1;2;-2)$ có thuộc mặt phẳng $x+y+z-1=0$ không?`, R`Có, vì biểu thức bằng $0$.`, [{ expr: "1+2+(-2)-1", expect: "0" }], "Điểm thuộc mặt phẳng khi và chỉ khi thỏa phương trình."),
-          luyen(R`Pháp tuyến của $2x-y+z+1=0$ có tọa độ nào? Vectơ $(1;2;0)$ có nằm trong mặt phẳng theo hướng vuông góc với pháp tuyến đó không?`, R`Một pháp tuyến là $(2;-1;1)$, và vectơ $(1;2;0)$ vuông góc với pháp tuyến này.`, [{ expr: "2*1+(-1)*2+1*0", expect: "0" }], "Ba hệ số của $x, y, z$ là một pháp tuyến. Tích vô hướng bằng $0$ xác nhận một hướng nằm trong mặt phẳng."),
-          luyen(R`Mặt phẳng $z=0$ có một pháp tuyến nào?`, R`Một pháp tuyến là $(0;0;1)$.`, [{ expr: "0*1+0*1+1*1", expect: "1" }], "Mặt phẳng tọa độ ngang nhận trục cao làm một pháp tuyến."),
-        ],
-        { titleEn: "Equations of a plane", topicId: "analytic", figure: "cube" }),
-      bai("duong-cau", "Đường thẳng và mặt cầu",
-        R`Đường thẳng qua $M_0$ với vectơ chỉ phương $\vec u\neq\vec 0$ có phương trình tham số theo $t$. Mặt cầu tâm $I$ bán kính $R>0$ gồm các điểm cách $I$ đúng $R$.`,
-        [vd(R`Đường thẳng qua $(1;2;3)$ với chỉ phương $(1;0;0)$. Điểm ứng với $t=2$ là điểm nào? Mặt cầu tâm gốc bán kính $3$ có phương trình nào?`,
-          [
-            buoc(R`Điểm trên đường là $(1+2;2;3)=(3;2;3)$.`, "Cộng tham số nhân chỉ phương vào điểm mốc. Chỉ tung và cao độ không đổi vì hai tọa độ chỉ phương bằng $0$."),
-            buoc(R`Mặt cầu là $x^2+y^2+z^2=9$.`, "Tâm tại gốc nên không có số hạng bậc một. Vế phải là bình phương bán kính."),
+          "drills": [
+            {
+              "prompt": "Tính $\\int_0^2 x\\,\\mathrm{d}x$.",
+              "answer": "Tích phân bằng $2$.",
+              "checks": [
+                {
+                  "expr": "integrate(x, (x,0,2))",
+                  "expect": "2"
+                }
+              ],
+              "why": "Nguyên hàm $\\frac{x^2}{2}$ tại $2$ trừ giá trị tại $0$ bằng $2$."
+            },
+            {
+              "prompt": "Tính $\\int_0^1 1\\,\\mathrm{d}x$.",
+              "answer": "Tích phân bằng $1$.",
+              "checks": [
+                {
+                  "expr": "integrate(1, (x,0,1))",
+                  "expect": "1"
+                }
+              ],
+              "why": "Nguyên hàm của hằng số $1$ là $x$. Hiệu hai cận bằng $1$."
+            },
+            {
+              "prompt": "Tính $\\int_1^3 2x\\,\\mathrm{d}x$.",
+              "answer": "Tích phân bằng $8$.",
+              "checks": [
+                {
+                  "expr": "integrate(2*x, (x,1,3))",
+                  "expect": "8"
+                }
+              ],
+              "why": "Nguyên hàm $x^2$ tại $3$ trừ tại $1$ bằng $9-1$."
+            }
           ],
-          R`Điểm ứng với $t=2$ là $(3;2;3)$. Mặt cầu là $x^2+y^2+z^2=9$.`,
-          [{ expr: "1+2", expect: "3" }, { expr: "3**2", expect: "9" }],
-        )],
-        [
-          luyen(R`Điểm $(1;2;2)$ có thuộc mặt cầu $x^2+y^2+z^2=9$ không?`, R`Có, vì tổng bình phương bằng $9$.`, [{ expr: "1**2+2**2+2**2", expect: "9" }], "Điểm thuộc mặt cầu khi khoảng cách tới tâm bằng bán kính."),
-          luyen(R`Bán kính của mặt cầu $x^2+y^2+z^2=9$ bằng bao nhiêu?`, R`Bán kính bằng $3$ (đơn vị đo dài).`, [{ expr: "sqrt(9)", expect: "3" }], "Căn không âm của vế phải là bán kính khi tâm ở gốc."),
-          luyen(R`Đường qua $(0;0;0)$ với chỉ phương $(0;1;0)$, tại $t=4$, có tung độ bao nhiêu?`, R`Tung độ bằng $4$.`, [{ expr: "0+4*1", expect: "4" }], "Chỉ tung độ của chỉ phương khác $0$, nên tham số cộng vào đúng tung độ."),
-        ],
-        { titleEn: "Lines and spheres", topicId: "analytic", figure: "sphere" }),
-      bai("goc-kc-12", "Góc và khoảng cách trong không gian tọa độ",
-        R`Côsin góc giữa hai vectơ khác vectơ không là tích vô hướng chia cho tích hai độ dài. Khoảng cách từ điểm đến mặt phẳng dùng trị tuyệt đối của phương trình chia cho độ dài pháp tuyến.`,
-        [vd(R`Tính khoảng cách từ $(0;0;5)$ đến mặt phẳng $z=0$, và côsin góc giữa $(1;0;0)$ và $(1;1;0)$.`,
-          [
-            buoc(R`Khoảng cách bằng $5$ (đơn vị đo dài).`, "Pháp tuyến $(0;0;1)$ có độ dài $1$. Tử là trị tuyệt đối của cao độ."),
-            buoc(R`Tích vô hướng bằng $1$, hai độ dài là $1$ và $\sqrt{2}$, nên côsin bằng $\frac{1}{\sqrt{2}}$.`, "Cả hai vectơ khác vectơ không nên được viết côsin. Kết quả thuộc $[-1;1]$."),
+          "titleEn": "Definite integrals",
+          "figure": undefined,
+          "topicId": "integral",
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "dien-tich",
+          "title": "Ứng dụng tích phân: diện tích",
+          "summary": "Nếu $f(x)\\ge 0$ trên $[a;b]$ thì diện tích hình phẳng giới hạn bởi đồ thị, trục hoành và hai đường $x=a$, $x=b$ bằng $\\int_a^b f(x)\\,\\mathrm{d}x$.",
+          "examples": [
+            {
+              "prompt": "Tính diện tích hình phẳng giới hạn bởi $y=x$, trục hoành và hai đường $x=0$, $x=2$.",
+              "steps": [
+                {
+                  "claim": "Trên $[0;2]$, hàm $y=x$ không âm.",
+                  "why": "Điều kiện để tích phân chính là diện tích, không phải diện tích đại số âm."
+                },
+                {
+                  "claim": "Diện tích bằng $\\int_0^2 x\\,\\mathrm{d}x=2$.",
+                  "why": "Đây cũng là diện tích tam giác đáy $2$ và cao $2$, bằng một nửa tích hai cạnh."
+                }
+              ],
+              "ket": "Diện tích bằng $2$.",
+              "checks": [
+                {
+                  "expr": "integrate(x, (x,0,2))",
+                  "expect": "2"
+                }
+              ]
+            }
           ],
-          R`Khoảng cách bằng $5$ (đơn vị đo dài). Côsin bằng $\frac{\sqrt{2}}{2}$.`,
-          [{ expr: "Abs(5)/1", expect: "5" }, { expr: "1/sqrt(1**2+1**2)", expect: "sqrt(2)/2" }],
-        )],
-        [
-          luyen(R`Khoảng cách từ $(1;2;2)$ đến gốc bằng bao nhiêu?`, R`Khoảng cách bằng $3$ (đơn vị đo dài).`, [{ expr: "sqrt(1+4+4)", expect: "3" }], "Ba bình phương cộng thành $9$. Căn không âm là khoảng cách tới gốc."),
-          luyen(R`Hai vectơ $(1;0;0)$ và $(0;1;0)$ có côsin góc bằng bao nhiêu?`, R`Côsin bằng $0$, nên góc bằng $90^\circ$.`, [{ expr: "0/(1*1)", expect: "0" }], "Tích vô hướng bằng $0$ và cả hai độ dài bằng $1$. Góc giữa hai vectơ là góc vuông."),
-          luyen(R`Độ dài pháp tuyến $(0;0;2)$ bằng bao nhiêu?`, R`Độ dài bằng $2$.`, [{ expr: "sqrt(0+0+4)", expect: "2" }], "Mẫu của công thức khoảng cách tới mặt phẳng là độ dài này."),
-        ],
-        { titleEn: "Angles and distances with coordinates in space", topicId: "analytic", figure: "pyramid" }),
-    ], "Coordinates in space"),
-    chuong("tk-12", "Thống kê mẫu ghép nhóm", [
-      bai("khoang-12", "Khoảng biến thiên và khoảng tứ phân vị của mẫu ghép nhóm",
-        R`Mẫu ghép nhóm có các mút nhóm $a_1<a_2<\cdots<a_{k+1}$. Khoảng biến thiên là $R=a_{k+1}-a_1$. Tứ phân vị tính bằng nội suy trong nhóm chứa mốc: $Q_1=a+\frac{\frac{n}{4}-N}{n_i}h$ và $Q_3=a+\frac{\frac{3n}{4}-N}{n_i}h$, với $a$ là mút trái của nhóm, $N$ là tần số tích lũy trước nhóm, $n_i$ là tần số nhóm và $h$ là độ dài nhóm.`,
-        [vd(R`Ba nhóm $[0;10)$, $[10;20)$, $[20;30)$ có tần số $2, 3, 5$. Tính $R$, $Q_1$ và $Q_3$.`,
-          [
-            buoc(R`Khoảng biến thiên $R=a_{k+1}-a_1=30-0=30$.`, "Mút trái của nhóm đầu là $0$, mút phải của nhóm cuối là $30$. Hiệu này là khoảng biến thiên của mẫu ghép nhóm."),
-            buoc(R`Cỡ mẫu $n=10$. Mốc $\frac{n}{4}=2{,}5$ rơi vào nhóm $[10;20)$, nên $Q_1=10+\frac{2{,}5-2}{3}\cdot 10=\frac{35}{3}$. Mốc $\frac{3n}{4}=7{,}5$ rơi vào nhóm $[20;30)$, nên $Q_3=20+\frac{7{,}5-5}{5}\cdot 10=25$.`, "Nội suy dùng tần số tích lũy trước nhóm và tần số của chính nhóm. Không lấy trung bình hai số của mẫu rời."),
+          "drills": [
+            {
+              "prompt": "Diện tích dưới $y=1$ từ $0$ đến $3$ bằng bao nhiêu?",
+              "answer": "Diện tích bằng $3$.",
+              "checks": [
+                {
+                  "expr": "integrate(1, (x,0,3))",
+                  "expect": "3"
+                }
+              ],
+              "why": "Hình là hình chữ nhật cao $1$ và rộng $3$. Tích phân cho cùng kết quả."
+            },
+            {
+              "prompt": "Diện tích dưới $y=2x$ từ $0$ đến $1$ bằng bao nhiêu?",
+              "answer": "Diện tích bằng $1$.",
+              "checks": [
+                {
+                  "expr": "integrate(2*x, (x,0,1))",
+                  "expect": "1"
+                }
+              ],
+              "why": "Hàm không âm trên đoạn. Nguyên hàm $x^2$ cho hiệu $1$."
+            },
+            {
+              "prompt": "Diện tích dưới $y=3x^2$ từ $0$ đến $1$ bằng bao nhiêu?",
+              "answer": "Diện tích bằng $1$.",
+              "checks": [
+                {
+                  "expr": "integrate(3*x**2, (x,0,1))",
+                  "expect": "1"
+                }
+              ],
+              "why": "Hàm không âm trên đoạn. Tích phân vừa tính ở bài tích phân."
+            }
           ],
-          R`Khoảng biến thiên bằng $30$, tứ phân vị thứ nhất bằng $\frac{35}{3}$ và tứ phân vị thứ ba bằng $25$.`,
-          [
-            { expr: "30-0", expect: "30" },
-            { expr: "10+(Rational(5,2)-2)/3*10", expect: "Rational(35,3)" },
-            { expr: "20+(Rational(15,2)-5)/5*10", expect: "25" },
+          "titleEn": "Applications of integrals: area",
+          "figure": "integral-area",
+          "topicId": "integral",
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "the-tich-tp",
+          "title": "Ứng dụng tích phân: thể tích",
+          "summary": "Khi quay miền $0\\le y\\le f(x)$, $a\\le x\\le b$ quanh trục hoành, thể tích khối tròn xoay là $\\pi\\int_a^b \\bigl(f(x)\\bigr)^2\\,\\mathrm{d}x$ nếu $f$ liên tục và không âm trên đoạn đang xét.",
+          "examples": [
+            {
+              "prompt": "Hình $0\\le y\\le x$ trên $[0;1]$ quay quanh trục hoành. Tính thể tích khối tròn xoay.",
+              "steps": [
+                {
+                  "claim": "Bình phương bán kính lát cắt là $x^2$.",
+                  "why": "Hàm biên là $y=x$, không âm trên đoạn. Công thức dùng bình phương hàm này."
+                },
+                {
+                  "claim": "Thể tích bằng $\\pi\\int_0^1 x^2\\,\\mathrm{d}x=\\frac{\\pi}{3}$.",
+                  "why": "Nguyên hàm của $x^2$ là $\\frac{x^3}{3}$. Hiệu hai cận bằng $\\frac{1}{3}$, rồi nhân với $\\pi$."
+                }
+              ],
+              "ket": "Thể tích bằng $\\frac{\\pi}{3}$.",
+              "checks": [
+                {
+                  "expr": "pi*integrate(x**2, (x,0,1))",
+                  "expect": "pi/3"
+                }
+              ]
+            }
           ],
-        )],
-        [
-          luyen(R`Với cùng bảng, khoảng tứ phân vị $Q_3-Q_1$ bằng bao nhiêu?`, R`Khoảng tứ phân vị bằng $\frac{40}{3}$.`, [{ expr: "25-Rational(35,3)", expect: "Rational(40,3)" }], "Lấy tứ phân vị thứ ba trừ tứ phân vị thứ nhất vừa nội suy. Không trừ hai mút nhóm."),
-          luyen(R`Tần số tích lũy trước nhóm $[20;30)$ bằng bao nhiêu?`, R`Tần số tích lũy bằng $5$.`, [{ expr: "2+3", expect: "5" }], "Cộng tần số các nhóm đứng trước. Mốc $\\frac{3n}{4}=7{,}5$ lớn hơn $5$ nên nằm trong nhóm cuối."),
-          luyen(R`Độ dài mỗi nhóm của bảng trên bằng bao nhiêu, và $R$ bằng bao nhiêu lần độ dài đó?`, R`Độ dài nhóm bằng $10$ và khoảng biến thiên bằng $3$ lần độ dài nhóm.`, [{ expr: "30/10", expect: "3" }], "Ba nhóm kề nhau, mỗi nhóm dài $10$, phủ đoạn từ $0$ đến $30$."),
-        ],
-        { titleEn: "Range and interquartile range of grouped data", topicId: "combo" }),
-      bai("lech-chuan", "Phương sai và độ lệch chuẩn của mẫu ghép nhóm",
-        R`Với giá trị đại diện $c_i$ và tần số $n_i$, số trung bình là $\bar x=\frac{1}{n}\sum n_i c_i$. Phương sai là $\frac{1}{n}\sum n_i(c_i-\bar x)^2$. Độ lệch chuẩn là căn không âm của phương sai.`,
-        [vd(R`Cùng ba nhóm $[0;10)$, $[10;20)$, $[20;30)$, tần số $2, 3, 5$ và giá trị đại diện $5, 15, 25$. Tính số trung bình, phương sai và độ lệch chuẩn.`,
-          [
-            buoc(R`Số trung bình bằng $\frac{2\cdot 5+3\cdot 15+5\cdot 25}{10}=18$.`, "Mỗi giá trị đại diện nhân với tần số của nhóm, rồi chia cho cỡ mẫu $n=10$."),
-            buoc(R`Phương sai bằng $\frac{2(5-18)^2+3(15-18)^2+5(25-18)^2}{10}=61$. Độ lệch chuẩn bằng $\sqrt{61}$.`, "Độ lệch lấy theo giá trị đại diện, không theo từng số liệu gốc. Bình phương độ lệch rồi nhân với $n_i$."),
+          "drills": [
+            {
+              "prompt": "Tính $\\pi\\int_0^1 1\\,\\mathrm{d}x$.",
+              "answer": "Thể tích bằng $\\pi$.",
+              "checks": [
+                {
+                  "expr": "pi*integrate(1, (x,0,1))",
+                  "expect": "pi"
+                }
+              ],
+              "why": "Đây là hình trụ bán kính $1$ và chiều cao $1$. Tích phân xác nhận công thức trụ."
+            },
+            {
+              "prompt": "Tính $\\int_0^1 x^2\\,\\mathrm{d}x$ trước khi nhân $\\pi$.",
+              "answer": "Tích phân bằng $\\frac{1}{3}$.",
+              "checks": [
+                {
+                  "expr": "integrate(x**2, (x,0,1))",
+                  "expect": "Rational(1,3)"
+                }
+              ],
+              "why": "Nhân với $\\pi$ sau khi đã có phần tích phân. Thứ tự này tránh nhầm hệ số."
+            },
+            {
+              "prompt": "Nếu hàm biên bằng $2$ trên $[0;1]$, thể tích khối tròn xoay bằng bao nhiêu?",
+              "answer": "Thể tích bằng $4\\pi$.",
+              "checks": [
+                {
+                  "expr": "pi*integrate(4, (x,0,1))",
+                  "expect": "4*pi"
+                }
+              ],
+              "why": "Bình phương bán kính là $4$. Tích phân của hằng số $4$ trên đoạn dài $1$ bằng $4$."
+            }
           ],
-          R`Số trung bình bằng $18$, phương sai bằng $61$ và độ lệch chuẩn bằng $\sqrt{61}$.`,
-          [
-            { expr: "Rational(2*5+3*15+5*25,10)", expect: "18" },
-            { expr: "Rational(2*(5-18)**2+3*(15-18)**2+5*(25-18)**2,10)", expect: "61" },
+          "titleEn": "Applications of integrals: volume",
+          "figure": undefined,
+          "topicId": "integral",
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        }
+      ],
+      "titleEn": "Antiderivatives and integrals"
+    },
+    {
+      "id": "oxyz",
+      "title": "Phương pháp tọa độ trong không gian",
+      "lessons": [
+        {
+          "id": "vecto-kg",
+          "title": "Vectơ trong không gian",
+          "summary": "Vectơ $\\vec u=(x;y;z)$ có độ dài $\\sqrt{x^2+y^2+z^2}$. Tổng và hiệu tính theo từng tọa độ. Tích vô hướng là $x_1x_2+y_1y_2+z_1z_2$.",
+          "examples": [
+            {
+              "prompt": "Tính độ dài vectơ $(1;2;2)$ và tích vô hướng của nó với $(2;-1;0)$.",
+              "steps": [
+                {
+                  "claim": "Độ dài bằng $\\sqrt{1+4+4}=3$ (đơn vị đo dài).",
+                  "why": "Công thức độ dài trong không gian cộng đủ ba bình phương. Căn lấy giá trị không âm."
+                },
+                {
+                  "claim": "Tích vô hướng bằng $1\\cdot 2+2\\cdot(-1)+2\\cdot 0=0$.",
+                  "why": "Ba cặp tọa độ đều được nhân. Tích bằng $0$ nên hai vectơ vuông góc."
+                }
+              ],
+              "ket": "Độ dài bằng $3$ (đơn vị đo dài) và tích vô hướng bằng $0$.",
+              "checks": [
+                {
+                  "expr": "sqrt(1**2+2**2+2**2)",
+                  "expect": "3"
+                },
+                {
+                  "expr": "1*2+2*(-1)+2*0",
+                  "expect": "0"
+                }
+              ]
+            }
           ],
-        )],
-        [
-          luyen(R`Độ lệch chuẩn của mẫu có phương sai $61$ bằng bao nhiêu?`, R`Độ lệch chuẩn bằng $\sqrt{61}$.`, [{ expr: "sqrt(Rational(2*169+3*9+5*49,10))", expect: "sqrt(61)" }], "Căn không âm của phương sai. Tử $2\\cdot 13^2+3\\cdot 3^2+5\\cdot 7^2$ là tổng $n_i$ nhân bình phương độ lệch."),
-          luyen(R`Giá trị đại diện $25$ với tần số $5$ đóng góp bao nhiêu vào tử của số trung bình?`, R`Đóng góp bằng $125$.`, [{ expr: "5*25", expect: "125" }], "Công thức số trung bình dùng tích $n_i c_i$. Nhóm này đóng góp $5$ lần $25$."),
-          luyen(R`Độ lệch của giá trị đại diện $5$ so với trung bình $18$, sau khi bình phương, bằng bao nhiêu?`, R`Bình phương độ lệch bằng $169$.`, [{ expr: "(5-18)**2", expect: "169" }], "Độ lệch âm vẫn cho bình phương dương. Số $169$ được nhân với tần số $2$ trong tử của phương sai."),
-        ],
-        { titleEn: "Variance and standard deviation of grouped data", topicId: "thong-ke" }),
-    ], "Statistics for grouped data"),
-    chuong("xs-12", "Xác suất", [
-      bai("co-dieu-kien", "Xác suất có điều kiện",
-        R`Nếu $P(B)>0$ thì $P(A\mid B)=\frac{P(A\cap B)}{P(B)}$. Mẫu là xác suất của điều kiện, không phải xác suất của toàn bộ không gian mẫu.`,
-        [vd(R`Gieo hai xúc xắc phân biệt. Biết tổng bằng $8$, tính xác suất có một mặt bằng $6$.`,
-          [
-            buoc(R`Các kết quả tổng $8$ là $(2;6)$, $(3;5)$, $(4;4)$, $(5;3)$ và $(6;2)$, có $5$ kết quả.`, "Điều kiện thu không gian mẫu còn năm kết quả đồng khả năng. Không dùng các tổng khác."),
-            buoc(R`Hai kết quả có một mặt $6$, nên xác suất có điều kiện bằng $\frac{2}{5}$.`, "Tử đếm kết quả vừa thỏa điều kiện vừa thuộc biến cố. Mẫu là số kết quả của điều kiện."),
+          "drills": [
+            {
+              "prompt": "Độ dài vectơ $(2;3;6)$ bằng bao nhiêu?",
+              "answer": "Độ dài bằng $7$ (đơn vị đo dài).",
+              "checks": [
+                {
+                  "expr": "sqrt(2**2+3**2+6**2)",
+                  "expect": "7"
+                }
+              ],
+              "why": "Cộng ba bình phương $4+9+36$ được $49$, căn không âm bằng $7$."
+            },
+            {
+              "prompt": "Tính $(1;0;2)+(3;4;-1)$.",
+              "answer": "Tổng bằng $(4;4;1)$.",
+              "checks": [
+                {
+                  "expr": "1+3",
+                  "expect": "4"
+                }
+              ],
+              "why": "Cộng từng tọa độ trong không gian, đủ cả cao độ."
+            },
+            {
+              "prompt": "Tích vô hướng của $(1;1;1)$ và $(1;-1;0)$ bằng bao nhiêu?",
+              "answer": "Tích vô hướng bằng $0$.",
+              "checks": [
+                {
+                  "expr": "1*1+1*(-1)+1*0",
+                  "expect": "0"
+                }
+              ],
+              "why": "Tích bằng $0$ là điều kiện cần và đủ của hai vectơ vuông góc, khi dùng định nghĩa này."
+            }
           ],
-          R`Xác suất có điều kiện bằng $\frac{2}{5}$.`,
-          [{ expr: "Rational(2,5)", expect: "2/(2+3)" }],
-        )],
-        [
-          luyen(R`Nếu $P(A\cap B)=\frac{1}{4}$ và $P(B)=\frac{1}{2}$, tính $P(A\mid B)$.`, R`Xác suất có điều kiện bằng $\frac{1}{2}$.`, [{ expr: "Rational(1,4)/Rational(1,2)", expect: "Rational(1,2)" }], "Chia xác suất giao cho xác suất của điều kiện, và mẫu khác $0$."),
-          luyen(R`Trong các kết quả tổng $8$ là $(3;5)$, $(4;4)$ và $(5;3)$, mỗi kết quả có tổng bằng bao nhiêu?`, R`Mỗi kết quả có tổng bằng $8$, và đây là ba kết quả không có mặt $6$.`, [{ expr: "3+5", expect: "8" }, { expr: "4+4", expect: "8" }, { expr: "5+3", expect: "8" }], "Ba cặp này thỏa điều kiện tổng bằng $8$ và không chứa mặt $6$. Mỗi tổng được tính riêng."),
-          luyen(R`Nếu $P(A\cap B)=\frac{1}{6}$ và $P(B)=\frac{1}{3}$, công thức có điều kiện cho kết quả bao nhiêu?`, R`Xác suất có điều kiện bằng $\frac{1}{2}$.`, [{ expr: "Rational(1,6)/Rational(1,3)", expect: "Rational(1,2)" }], "Mẫu $P(B)$ khác $0$ nên được chia. Nếu mẫu bằng $0$ thì công thức không dùng được."),
-        ],
-        { titleEn: "Conditional probability", topicId: "probability" }),
-      bai("toan-phan", "Công thức xác suất toàn phần",
-        R`Nếu $B$ và $\overline B$ lập thành một hệ đầy đủ và $P(B)$, $P(\overline B)$ đều dương, thì $P(A)=P(A\mid B)P(B)+P(A\mid\overline B)P(\overline B)$.`,
-        [vd(R`Cho $P(B)=\frac{1}{3}$, $P(A\mid B)=\frac{1}{2}$ và $P(A\mid\overline B)=\frac{1}{4}$. Tính $P(A)$.`,
-          [
-            buoc(R`Xác suất của biến cố đối là $1-\frac{1}{3}=\frac{2}{3}$.`, "Hai biến cố $B$ và biến cố đối lập thành hệ đầy đủ. Tổng hai xác suất bằng $1$."),
-            buoc(R`Công thức toàn phần cho $\frac{1}{2}\cdot\frac{1}{3}+\frac{1}{4}\cdot\frac{2}{3}=\frac{1}{3}$.`, "Cộng hai nhánh. Mỗi nhánh là xác suất có điều kiện nhân với xác suất của nhánh đó."),
+          "titleEn": "Vectors in space",
+          "figure": "prism",
+          "topicId": "analytic",
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "mat-phang",
+          "title": "Phương trình mặt phẳng",
+          "summary": "Mặt phẳng qua $M_0(x_0;y_0;z_0)$ và có pháp tuyến $\\vec n=(a;b;c)$ khác vectơ không có phương trình $a(x-x_0)+b(y-y_0)+c(z-z_0)=0$.",
+          "examples": [
+            {
+              "prompt": "Viết mặt phẳng qua $(1;0;0)$ và có pháp tuyến $(1;1;1)$.",
+              "steps": [
+                {
+                  "claim": "Phương trình là $1(x-1)+1(y-0)+1(z-0)=0$.",
+                  "why": "Mỗi tọa độ pháp tuyến nhân với hiệu tọa độ so với điểm đã cho."
+                },
+                {
+                  "claim": "Rút gọn được $x+y+z-1=0$.",
+                  "why": "Khai triển và chuyển số hạng sang một vế. Pháp tuyến vẫn là $(1;1;1)$."
+                }
+              ],
+              "ket": "Phương trình là $x+y+z-1=0$.",
+              "checks": [
+                {
+                  "expr": "1+0+0-1",
+                  "expect": "0"
+                }
+              ]
+            }
           ],
-          R`Xác suất toàn phần bằng $\frac{1}{3}$.`,
-          [{ expr: "Rational(1,2)*Rational(1,3)+Rational(1,4)*Rational(2,3)", expect: "Rational(1,3)" }],
-        )],
-        [
-          luyen(R`Nếu $P(B)=\frac{1}{4}$ thì $P(\overline B)$ bằng bao nhiêu?`, R`Xác suất bằng $\frac{3}{4}$.`, [{ expr: "1-Rational(1,4)", expect: "Rational(3,4)" }], "Biến cố đối lấy phần xác suất còn lại để đủ $1$."),
-          luyen(R`Tính $\frac{1}{2}\cdot\frac{1}{4}+\frac{1}{2}\cdot\frac{3}{4}$.`, R`Tổng bằng $\frac{1}{2}$.`, [{ expr: "Rational(1,2)*Rational(1,4)+Rational(1,2)*Rational(3,4)", expect: "Rational(1,2)" }], "Hai nhánh của công thức toàn phần. Xác suất có điều kiện ở đây không đổi giữa hai nhánh."),
-          luyen(R`Một nhánh $\frac{2}{5}\cdot\frac{1}{2}$ bằng bao nhiêu?`, R`Nhánh bằng $\frac{1}{5}$.`, [{ expr: "Rational(2,5)*Rational(1,2)", expect: "Rational(1,5)" }], "Nhân xác suất có điều kiện với xác suất của nhóm. Chưa cộng nhóm kia."),
-        ],
-        { titleEn: "The law of total probability" }),
-      bai("bayes", "Công thức Bayes",
-        R`Nếu $P(A)>0$ và $P(B)>0$ thì $P(B\mid A)=\frac{P(A\mid B)P(B)}{P(A)}$. Tử là một nhánh của công thức toàn phần. Mẫu là xác suất toàn phần của $A$.`,
-        [vd(R`Cho $P(A\mid B)=\frac{1}{2}$, $P(B)=\frac{1}{3}$ và $P(A)=\frac{1}{3}$. Tính $P(B\mid A)$.`,
-          [
-            buoc(R`Tử bằng $\frac{1}{2}\cdot\frac{1}{3}=\frac{1}{6}$.`, "Tử là xác suất giao khi đã có công thức nhân của xác suất có điều kiện."),
-            buoc(R`Chia cho $P(A)=\frac{1}{3}$ được $\frac{1}{2}$.`, "Mẫu khác $0$. Kết quả là xác suất của $B$ khi đã biết $A$ xảy ra."),
+          "drills": [
+            {
+              "prompt": "Điểm $(1;2;-2)$ có thuộc mặt phẳng $x+y+z-1=0$ không?",
+              "answer": "Có, vì biểu thức bằng $0$.",
+              "checks": [
+                {
+                  "expr": "1+2+(-2)-1",
+                  "expect": "0"
+                }
+              ],
+              "why": "Điểm thuộc mặt phẳng khi và chỉ khi thỏa phương trình."
+            },
+            {
+              "prompt": "Nêu tọa độ một vectơ pháp tuyến của mặt phẳng $2x-y+z+1=0$. Vectơ $(1;2;0)$ có vuông góc với pháp tuyến đó và do đó có phương song song với mặt phẳng không?",
+              "answer": "Một pháp tuyến là $(2;-1;1)$, và vectơ $(1;2;0)$ vuông góc với pháp tuyến này.",
+              "checks": [
+                {
+                  "expr": "2*1+(-1)*2+1*0",
+                  "expect": "0"
+                }
+              ],
+              "why": "Ba hệ số của $x, y, z$ là một pháp tuyến. Tích vô hướng bằng $0$ xác nhận một hướng nằm trong mặt phẳng."
+            },
+            {
+              "prompt": "Mặt phẳng $z=0$ có một pháp tuyến nào?",
+              "answer": "Một pháp tuyến là $(0;0;1)$.",
+              "checks": [
+                {
+                  "expr": "0*1+0*1+1*1",
+                  "expect": "1"
+                }
+              ],
+              "why": "Mặt phẳng tọa độ ngang nhận trục cao làm một pháp tuyến."
+            }
           ],
-          R`Xác suất $P(B\mid A)$ bằng $\frac{1}{2}$.`,
-          [{ expr: "(Rational(1,2)*Rational(1,3))/Rational(1,3)", expect: "Rational(1,2)" }],
-        )],
-        [
-          luyen(R`Nếu tử Bayes bằng $\frac{1}{6}$ và $P(A)=\frac{1}{3}$, kết quả bằng bao nhiêu?`, R`Kết quả bằng $\frac{1}{2}$.`, [{ expr: "Rational(1,6)/Rational(1,3)", expect: "Rational(1,2)" }], "Chia tử cho xác suất toàn phần của $A$. Mẫu khác $0$."),
-          luyen(R`Tính $P(A\mid B)P(B)$ khi hai thừa số đều bằng $\frac{1}{2}$.`, R`Tích bằng $\frac{1}{4}$.`, [{ expr: "Rational(1,2)*Rational(1,2)", expect: "Rational(1,4)" }], "Tích này là tử của công thức Bayes trước khi chia cho $P(A)$."),
-          luyen(R`Nếu $P(A\mid B)=P(A)$ và $P(B)>0$, công thức Bayes cho $P(B\mid A)$ bằng gì?`, R`Kết quả bằng $P(B)$.`, [{ expr: "(Rational(1,5)*Rational(2,5))/Rational(1,5)", expect: "Rational(2,5)" }], "Khi xác suất có điều kiện trùng xác suất không điều kiện, Bayes trả lại đúng $P(B)$."),
-        ],
-        { titleEn: "Bayes' formula", topicId: "probability" }),
-    ], "Probability"),
-  ],
+          "titleEn": "Equations of a plane",
+          "figure": "cube",
+          "topicId": "analytic",
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "duong-cau",
+          "title": "Đường thẳng và mặt cầu",
+          "summary": "Đường thẳng qua $M_0$ với vectơ chỉ phương $\\vec u\\neq\\vec 0$ có phương trình tham số theo $t$. Mặt cầu tâm $I$ bán kính $R>0$ gồm các điểm cách $I$ đúng $R$.",
+          "examples": [
+            {
+              "prompt": "Đường thẳng qua $(1;2;3)$ với chỉ phương $(1;0;0)$. Điểm ứng với $t=2$ là điểm nào? Mặt cầu tâm gốc bán kính $3$ có phương trình nào?",
+              "steps": [
+                {
+                  "claim": "Điểm trên đường là $(1+2;2;3)=(3;2;3)$.",
+                  "why": "Cộng tham số nhân chỉ phương vào điểm mốc. Chỉ tung và cao độ không đổi vì hai tọa độ chỉ phương bằng $0$."
+                },
+                {
+                  "claim": "Mặt cầu là $x^2+y^2+z^2=9$.",
+                  "why": "Tâm tại gốc nên không có số hạng bậc một. Vế phải là bình phương bán kính."
+                }
+              ],
+              "ket": "Điểm ứng với $t=2$ là $(3;2;3)$. Mặt cầu là $x^2+y^2+z^2=9$.",
+              "checks": [
+                {
+                  "expr": "1+2",
+                  "expect": "3"
+                },
+                {
+                  "expr": "3**2",
+                  "expect": "9"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Điểm $(1;2;2)$ có thuộc mặt cầu $x^2+y^2+z^2=9$ không?",
+              "answer": "Có, vì tổng bình phương bằng $9$.",
+              "checks": [
+                {
+                  "expr": "1**2+2**2+2**2",
+                  "expect": "9"
+                }
+              ],
+              "why": "Điểm thuộc mặt cầu khi khoảng cách tới tâm bằng bán kính."
+            },
+            {
+              "prompt": "Bán kính của mặt cầu $x^2+y^2+z^2=9$ bằng bao nhiêu?",
+              "answer": "Bán kính bằng $3$ (đơn vị đo dài).",
+              "checks": [
+                {
+                  "expr": "sqrt(9)",
+                  "expect": "3"
+                }
+              ],
+              "why": "Căn không âm của vế phải là bán kính khi tâm ở gốc."
+            },
+            {
+              "prompt": "Đường qua $(0;0;0)$ với chỉ phương $(0;1;0)$, tại $t=4$, có tung độ bao nhiêu?",
+              "answer": "Tung độ bằng $4$.",
+              "checks": [
+                {
+                  "expr": "0+4*1",
+                  "expect": "4"
+                }
+              ],
+              "why": "Chỉ tung độ của chỉ phương khác $0$, nên tham số cộng vào đúng tung độ."
+            }
+          ],
+          "titleEn": "Lines and spheres",
+          "figure": "sphere",
+          "topicId": "analytic",
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "goc-kc-12",
+          "title": "Góc và khoảng cách trong không gian tọa độ",
+          "summary": "Côsin góc giữa hai vectơ khác vectơ không là tích vô hướng chia cho tích hai độ dài. Khoảng cách từ điểm đến mặt phẳng dùng trị tuyệt đối của phương trình chia cho độ dài pháp tuyến.",
+          "examples": [
+            {
+              "prompt": "Tính khoảng cách từ $(0;0;5)$ đến mặt phẳng $z=0$, và côsin góc giữa $(1;0;0)$ và $(1;1;0)$.",
+              "steps": [
+                {
+                  "claim": "Khoảng cách bằng $5$ (đơn vị đo dài).",
+                  "why": "Pháp tuyến $(0;0;1)$ có độ dài $1$. Tử là trị tuyệt đối của cao độ."
+                },
+                {
+                  "claim": "Tích vô hướng bằng $1$, hai độ dài là $1$ và $\\sqrt{2}$, nên côsin bằng $\\frac{1}{\\sqrt{2}}$.",
+                  "why": "Cả hai vectơ khác vectơ không nên được viết côsin. Kết quả thuộc $[-1;1]$."
+                }
+              ],
+              "ket": "Khoảng cách bằng $5$ (đơn vị đo dài). Côsin bằng $\\frac{\\sqrt{2}}{2}$.",
+              "checks": [
+                {
+                  "expr": "Abs(5)/1",
+                  "expect": "5"
+                },
+                {
+                  "expr": "1/sqrt(1**2+1**2)",
+                  "expect": "sqrt(2)/2"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Khoảng cách từ $(1;2;2)$ đến gốc bằng bao nhiêu?",
+              "answer": "Khoảng cách bằng $3$ (đơn vị đo dài).",
+              "checks": [
+                {
+                  "expr": "sqrt(1+4+4)",
+                  "expect": "3"
+                }
+              ],
+              "why": "Ba bình phương cộng thành $9$. Căn không âm là khoảng cách tới gốc."
+            },
+            {
+              "prompt": "Hai vectơ $(1;0;0)$ và $(0;1;0)$ có côsin góc bằng bao nhiêu?",
+              "answer": "Côsin bằng $0$, nên góc bằng $90^\\circ$.",
+              "checks": [
+                {
+                  "expr": "0/(1*1)",
+                  "expect": "0"
+                }
+              ],
+              "why": "Tích vô hướng bằng $0$ và cả hai độ dài bằng $1$. Góc giữa hai vectơ là góc vuông."
+            },
+            {
+              "prompt": "Độ dài pháp tuyến $(0;0;2)$ bằng bao nhiêu?",
+              "answer": "Độ dài bằng $2$.",
+              "checks": [
+                {
+                  "expr": "sqrt(0+0+4)",
+                  "expect": "2"
+                }
+              ],
+              "why": "Mẫu của công thức khoảng cách tới mặt phẳng là độ dài này."
+            }
+          ],
+          "titleEn": "Angles and distances with coordinates in space",
+          "figure": "pyramid",
+          "topicId": "analytic",
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        }
+      ],
+      "titleEn": "Coordinates in space"
+    },
+    {
+      "id": "tk-12",
+      "title": "Thống kê mẫu ghép nhóm",
+      "lessons": [
+        {
+          "id": "khoang-12",
+          "title": "Khoảng biến thiên và khoảng tứ phân vị của mẫu ghép nhóm",
+          "summary": "Mẫu ghép nhóm có các mút nhóm $a_1<a_2<\\cdots<a_{k+1}$. Khoảng biến thiên là $R=a_{k+1}-a_1$. Tứ phân vị tính bằng nội suy trong nhóm chứa mốc: $Q_1=a+\\frac{\\frac{n}{4}-N}{n_i}h$ và $Q_3=a+\\frac{\\frac{3n}{4}-N}{n_i}h$, với $a$ là mút trái của nhóm, $N$ là tần số tích lũy trước nhóm, $n_i$ là tần số nhóm và $h$ là độ dài nhóm.",
+          "examples": [
+            {
+              "prompt": "Ba nhóm $[0;10)$, $[10;20)$, $[20;30)$ có tần số $2, 3, 5$. Tính $R$, $Q_1$ và $Q_3$.",
+              "steps": [
+                {
+                  "claim": "Khoảng biến thiên $R=a_{k+1}-a_1=30-0=30$.",
+                  "why": "Mút trái của nhóm đầu là $0$, mút phải của nhóm cuối là $30$. Hiệu này là khoảng biến thiên của mẫu ghép nhóm."
+                },
+                {
+                  "claim": "Cỡ mẫu $n=10$. Mốc $\\frac{n}{4}=2{,}5$ rơi vào nhóm $[10;20)$, nên $Q_1=10+\\frac{2{,}5-2}{3}\\cdot 10=\\frac{35}{3}$. Mốc $\\frac{3n}{4}=7{,}5$ rơi vào nhóm $[20;30)$, nên $Q_3=20+\\frac{7{,}5-5}{5}\\cdot 10=25$.",
+                  "why": "Nội suy dùng tần số tích lũy trước nhóm và tần số của chính nhóm. Không lấy trung bình hai số của mẫu rời."
+                }
+              ],
+              "ket": "Khoảng biến thiên bằng $30$, tứ phân vị thứ nhất bằng $\\frac{35}{3}$ và tứ phân vị thứ ba bằng $25$.",
+              "checks": [
+                {
+                  "expr": "30-0",
+                  "expect": "30"
+                },
+                {
+                  "expr": "10+(Rational(5,2)-2)/3*10",
+                  "expect": "Rational(35,3)"
+                },
+                {
+                  "expr": "20+(Rational(15,2)-5)/5*10",
+                  "expect": "25"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Với cùng bảng, khoảng tứ phân vị $Q_3-Q_1$ bằng bao nhiêu?",
+              "answer": "Khoảng tứ phân vị bằng $\\frac{40}{3}$.",
+              "checks": [
+                {
+                  "expr": "25-Rational(35,3)",
+                  "expect": "Rational(40,3)"
+                }
+              ],
+              "why": "Lấy tứ phân vị thứ ba trừ tứ phân vị thứ nhất vừa nội suy. Không trừ hai mút nhóm."
+            },
+            {
+              "prompt": "Tần số tích lũy trước nhóm $[20;30)$ bằng bao nhiêu?",
+              "answer": "Tần số tích lũy bằng $5$.",
+              "checks": [
+                {
+                  "expr": "2+3",
+                  "expect": "5"
+                }
+              ],
+              "why": "Cộng tần số các nhóm đứng trước. Mốc $\\frac{3n}{4}=7{,}5$ lớn hơn $5$ nên nằm trong nhóm cuối."
+            },
+            {
+              "prompt": "Độ dài mỗi nhóm của bảng trên bằng bao nhiêu, và $R$ bằng bao nhiêu lần độ dài đó?",
+              "answer": "Độ dài nhóm bằng $10$ và khoảng biến thiên bằng $3$ lần độ dài nhóm.",
+              "checks": [
+                {
+                  "expr": "30/10",
+                  "expect": "3"
+                }
+              ],
+              "why": "Ba nhóm kề nhau, mỗi nhóm dài $10$, phủ đoạn từ $0$ đến $30$."
+            }
+          ],
+          "titleEn": "Range and interquartile range of grouped data",
+          "figure": undefined,
+          "topicId": "combo",
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "lech-chuan",
+          "title": "Phương sai và độ lệch chuẩn của mẫu ghép nhóm",
+          "summary": "Với giá trị đại diện $c_i$ và tần số $n_i$, số trung bình là $\\bar x=\\frac{1}{n}\\sum n_i c_i$. Phương sai là $\\frac{1}{n}\\sum n_i(c_i-\\bar x)^2$. Độ lệch chuẩn là căn không âm của phương sai.",
+          "examples": [
+            {
+              "prompt": "Cùng ba nhóm $[0;10)$, $[10;20)$, $[20;30)$, tần số $2, 3, 5$ và giá trị đại diện $5, 15, 25$. Tính số trung bình, phương sai và độ lệch chuẩn.",
+              "steps": [
+                {
+                  "claim": "Số trung bình bằng $\\frac{2\\cdot 5+3\\cdot 15+5\\cdot 25}{10}=18$.",
+                  "why": "Mỗi giá trị đại diện nhân với tần số của nhóm, rồi chia cho cỡ mẫu $n=10$."
+                },
+                {
+                  "claim": "Phương sai bằng $\\frac{2(5-18)^2+3(15-18)^2+5(25-18)^2}{10}=61$. Độ lệch chuẩn bằng $\\sqrt{61}$.",
+                  "why": "Độ lệch lấy theo giá trị đại diện, không theo từng số liệu gốc. Bình phương độ lệch rồi nhân với $n_i$."
+                }
+              ],
+              "ket": "Số trung bình bằng $18$, phương sai bằng $61$ và độ lệch chuẩn bằng $\\sqrt{61}$.",
+              "checks": [
+                {
+                  "expr": "Rational(2*5+3*15+5*25,10)",
+                  "expect": "18"
+                },
+                {
+                  "expr": "Rational(2*(5-18)**2+3*(15-18)**2+5*(25-18)**2,10)",
+                  "expect": "61"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Độ lệch chuẩn của mẫu có phương sai $61$ bằng bao nhiêu?",
+              "answer": "Độ lệch chuẩn bằng $\\sqrt{61}$.",
+              "checks": [
+                {
+                  "expr": "sqrt(Rational(2*169+3*9+5*49,10))",
+                  "expect": "sqrt(61)"
+                }
+              ],
+              "why": "Căn không âm của phương sai. Tử $2\\cdot 13^2+3\\cdot 3^2+5\\cdot 7^2$ là tổng $n_i$ nhân bình phương độ lệch."
+            },
+            {
+              "prompt": "Giá trị đại diện $25$ với tần số $5$ đóng góp bao nhiêu vào tử của số trung bình?",
+              "answer": "Đóng góp bằng $125$.",
+              "checks": [
+                {
+                  "expr": "5*25",
+                  "expect": "125"
+                }
+              ],
+              "why": "Công thức số trung bình dùng tích $n_i c_i$. Nhóm này đóng góp $5$ lần $25$."
+            },
+            {
+              "prompt": "Độ lệch của giá trị đại diện $5$ so với trung bình $18$, sau khi bình phương, bằng bao nhiêu?",
+              "answer": "Bình phương độ lệch bằng $169$.",
+              "checks": [
+                {
+                  "expr": "(5-18)**2",
+                  "expect": "169"
+                }
+              ],
+              "why": "Độ lệch âm vẫn cho bình phương dương. Số $169$ được nhân với tần số $2$ trong tử của phương sai."
+            }
+          ],
+          "titleEn": "Variance and standard deviation of grouped data",
+          "figure": undefined,
+          "topicId": "thong-ke",
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "hoc-may-12",
+          "title": "Một bước giảm theo đạo hàm",
+          "titleEn": "One gradient descent step",
+          "summary": "Xét hàm mất mát L(w) = (w − c)². Với tốc độ học 1/4, cập nhật bằng cách trừ một phần tư đạo hàm tại w.",
+          "dataNote": "Thử trên mô phỏng với bộ số riêng. Đổi tốc độ học và tìm bước có lỗi xác thực thấp nhất trong ví dụ mô phỏng.",
+          "examples": [
+            {
+              "prompt": "Ban đầu w = 10 và c = 2. Sau một bước, w mới bằng bao nhiêu?",
+              "steps": [
+                {
+                  "claim": "Đạo hàm bằng 2 × (10 − 2) = 16.",
+                  "why": "Tính đạo hàm tại điểm hiện tại bằng 2(w − c)."
+                },
+                {
+                  "claim": "Ta tính được 10-2 × (10-2) ÷ 4 = 6.",
+                  "why": "Trừ một phần tư đạo hàm để đi về phía cực tiểu."
+                }
+              ],
+              "ket": "Kết quả là 6.",
+              "checks": [
+                {
+                  "expr": "10-2*(10-2)/4",
+                  "expect": "6"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Ban đầu w = 6 và c = 0. Sau một bước, w mới bằng bao nhiêu?",
+              "answer": "Kết quả là 3.",
+              "why": "Trừ một phần tư đạo hàm để đi về phía cực tiểu. Ta tính được 6-2 × (6-0) ÷ 4 = 3.",
+              "checks": [
+                {
+                  "expr": "6-2*(6-0)/4",
+                  "expect": "3"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Tính đạo hàm tại điểm hiện tại bằng 2(w − c)."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 3
+              }
+            },
+            {
+              "prompt": "Ban đầu w = 2 và c = 8. Sau một bước, w mới bằng bao nhiêu?",
+              "answer": "Kết quả là 5.",
+              "why": "Trừ một phần tư đạo hàm để đi về phía cực tiểu. Ta tính được 2-2 × (2-8) ÷ 4 = 5.",
+              "checks": [
+                {
+                  "expr": "2-2*(2-8)/4",
+                  "expect": "5"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Tính đạo hàm tại điểm hiện tại bằng 2(w − c)."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 5
+              }
+            },
+            {
+              "prompt": "Ban đầu w = -6 và c = 4. Sau một bước, w mới bằng bao nhiêu?",
+              "answer": "Kết quả là -1.",
+              "why": "Trừ một phần tư đạo hàm để đi về phía cực tiểu. Ta tính được -6-2 × (-6-4) ÷ 4 = -1.",
+              "checks": [
+                {
+                  "expr": "-6-2*(-6-4)/4",
+                  "expect": "-1"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Tính đạo hàm tại điểm hiện tại bằng 2(w − c)."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": -1
+              }
+            }
+          ]
+        }
+      ],
+      "titleEn": "Statistics for grouped data"
+    },
+    {
+      "id": "kiem-dinh",
+      "title": "Kiểm định giả thuyết",
+      "lessons": [
+        {
+          "id": "z-test",
+          "title": "Kiểm định z",
+          "summary": "Kiểm định $z$ so sánh trung bình mẫu với một giá trị giả định $\\mu_0$ khi đã biết độ lệch chuẩn tổng thể $\\sigma$, hoặc khi mẫu lớn. Thống kê là $z=\\frac{\\bar x-\\mu_0}{\\sigma/\\sqrt n}$. Với mức ý nghĩa $\\alpha=5\\%$ hai phía, ngưỡng là $1,96$.",
+          "examples": [
+            {
+              "prompt": "Mẫu $n=36$ có trung bình $\\bar x=7,5$. Giả thuyết $H_0$: $\\mu_0=8$ và $\\sigma=1$. Kiểm định ở mức $5\\%$.",
+              "steps": [
+                {
+                  "claim": "Sai số chuẩn bằng $\\sigma/\\sqrt n=1/6$.",
+                  "why": "Sai số chuẩn đo độ dao động của trung bình mẫu, nhỏ hơn độ lệch chuẩn của từng quan sát."
+                },
+                {
+                  "claim": "Thống kê $z=(7,5-8)/(1/6)=-3$.",
+                  "why": "Tử là khoảng cách từ trung bình mẫu tới giá trị giả định, mẫu là sai số chuẩn."
+                },
+                {
+                  "claim": "Vì $|z|=3>1,96$ nên bác bỏ $H_0$ ở mức $5\\%$.",
+                  "why": "Ngưỡng hai phía $1,96$ ứng với $5\\%$. Giá trị tuyệt đối vượt ngưỡng thì kết luận có khác biệt."
+                }
+              ],
+              "ket": "Trung bình khác $8$ ở mức ý nghĩa $5\\%$.",
+              "checks": [
+                {
+                  "expr": "(Rational(15,2)-8)/(1/sqrt(36))",
+                  "expect": "-3"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Mẫu $n=49$ có $\\bar x=102$, $\\mu_0=100$ và $\\sigma=7$. Tính $z$.",
+              "answer": "Ta có $z=2$.",
+              "checks": [
+                {
+                  "expr": "(102-100)/(7/sqrt(49))",
+                  "expect": "2"
+                }
+              ],
+              "why": "Sai số chuẩn bằng $7/7=1$, tử bằng $2$, nên thống kê $z$ bằng $2$."
+            },
+            {
+              "prompt": "Mẫu $n=100$ có $\\sigma=10$. Sai số chuẩn bằng bao nhiêu?",
+              "answer": "Sai số chuẩn bằng $1$.",
+              "checks": [
+                {
+                  "expr": "10/sqrt(100)",
+                  "expect": "1"
+                }
+              ],
+              "why": "Chia độ lệch chuẩn cho căn bậc hai của cỡ mẫu, tức chia $10$ cho $10$."
+            },
+            {
+              "prompt": "Mẫu $n=64$ có $\\bar x=48$, $\\mu_0=50$ và $\\sigma=8$. Tính $z$ và cho biết có bác bỏ $H_0$ ở mức $5\\%$ không.",
+              "answer": "Ta có $z=-2$ nên bác bỏ $H_0$ vì $|z|>1,96$.",
+              "checks": [
+                {
+                  "expr": "(48-50)/(8/sqrt(64))",
+                  "expect": "-2"
+                },
+                {
+                  "expr": "Abs(-2)",
+                  "expect": "2"
+                }
+              ],
+              "why": "Sai số chuẩn bằng $8/8=1$. Giá trị tuyệt đối $2$ vượt ngưỡng $1,96$ nên bác bỏ.",
+              "stars": 2
+            }
+          ],
+          "titleEn": "The z-test",
+          "figure": undefined,
+          "topicId": "thong-ke",
+          "whyTrue": "Trung bình mẫu dao động quanh trung bình tổng thể theo phân phối chuẩn khi mẫu lớn. Chia khoảng lệch cho sai số chuẩn thì được một đại lượng so sánh được với ngưỡng chuẩn.",
+          "pitfalls": "Dùng kiểm định $z$ khi chưa biết $\\sigma$ và mẫu nhỏ, hoặc quên nhân đôi mức ý nghĩa khi kiểm định hai phía. Trường hợp đó phải dùng kiểm định $t$.",
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "t-test",
+          "title": "Kiểm định t",
+          "summary": "Kiểm định $t$ dùng khi chưa biết độ lệch chuẩn tổng thể và mẫu nhỏ. Thống kê là $t=\\frac{\\bar x-\\mu_0}{s/\\sqrt n}$ với $s$ là độ lệch chuẩn mẫu và bậc tự do $df=n-1$. So sánh $|t|$ với giá trị tới hạn $t_{\\alpha/2,\\,df}$.",
+          "examples": [
+            {
+              "prompt": "Mẫu $n=16$ có $\\bar x=52$ và $s=4$. Giả thuyết $H_0$: $\\mu_0=50$. Kiểm định hai phía ở mức $5\\%$.",
+              "steps": [
+                {
+                  "claim": "Bậc tự do bằng $df=16-1=15$.",
+                  "why": "Bậc tự do là số quan sát trừ một, vì đã dùng dữ liệu để tính trung bình mẫu."
+                },
+                {
+                  "claim": "Thống kê $t=(52-50)/(4/\\sqrt{16})=2$.",
+                  "why": "Sai số chuẩn bằng $4/4=1$, tử bằng $2$, nên thống kê $t$ bằng $2$."
+                },
+                {
+                  "claim": "Giá trị tới hạn $t_{0,025;\\,15}=2,131$. Vì $2<2,131$ nên chưa bác bỏ $H_0$.",
+                  "why": "Với mẫu nhỏ, ngưỡng tới hạn lớn hơn $1,96$. Chưa đủ bằng chứng để kết luận trung bình khác $50$."
+                }
+              ],
+              "ket": "Chưa bác bỏ $H_0$ ở mức ý nghĩa $5\\%$.",
+              "checks": [
+                {
+                  "expr": "(52-50)/(4/sqrt(16))",
+                  "expect": "2"
+                },
+                {
+                  "expr": "16-1",
+                  "expect": "15"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Mẫu $n=25$ có $\\bar x=10,6$, $\\mu_0=10$ và $s=3$. Tính $t$.",
+              "answer": "Ta có $t=1$.",
+              "checks": [
+                {
+                  "expr": "(Rational(53,5)-10)/(3/sqrt(25))",
+                  "expect": "1"
+                }
+              ],
+              "why": "Sai số chuẩn bằng $3/5$. Tử bằng $0,6$, nên thương bằng đúng $1$."
+            },
+            {
+              "prompt": "Mẫu có $n=25$. Bậc tự do của kiểm định $t$ bằng bao nhiêu?",
+              "answer": "Bậc tự do bằng $24$.",
+              "checks": [
+                {
+                  "expr": "25-1",
+                  "expect": "24"
+                }
+              ],
+              "why": "Bậc tự do bằng cỡ mẫu trừ một. Giá trị này quyết định cột tra bảng tới hạn."
+            },
+            {
+              "prompt": "Một kiểm định cho $t=2,5$ với $df=20$; giá trị tới hạn hai phía ở $5\\%$ là $2,086$. Kết luận thế nào?",
+              "answer": "Bác bỏ $H_0$ vì $2,5>2,086$.",
+              "checks": [
+                {
+                  "expr": "Abs(-5/2)",
+                  "expect": "Rational(5,2)"
+                },
+                {
+                  "expr": "Rational(25,10)-Rational(2086,1000)",
+                  "expect": "Rational(207,500)"
+                }
+              ],
+              "why": "So sánh trị tuyệt đối của thống kê với ngưỡng. Hiệu dương nghĩa là thống kê vượt ngưỡng.",
+              "stars": 2
+            }
+          ],
+          "titleEn": "The t-test",
+          "figure": undefined,
+          "topicId": "thong-ke",
+          "whyTrue": "Khi phương sai tổng thể chưa biết, ta thay bằng phương sai mẫu, nên thống kê dao động rộng hơn. Phân phối $t$ có đuôi dày hơn phân phối chuẩn và tiến về chuẩn khi bậc tự do tăng.",
+          "pitfalls": "Tra bảng $t$ với bậc tự do sai, hoặc dùng ngưỡng $1,96$ của phân phối chuẩn cho mẫu nhỏ. Bậc tự do phải là $n-1$ với kiểm định một mẫu.",
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "f-test",
+          "title": "Kiểm định F",
+          "summary": "Kiểm định $F$ so sánh hai phương sai qua tỉ số $F=\\frac{s_1^2}{s_2^2}$, với phương sai lớn hơn đặt ở tử. Bậc tự do là $df_1=n_1-1$ và $df_2=n_2-1$. Trong phân tích phương sai, $F$ so sánh phương sai giữa các nhóm với phương sai trong nhóm.",
+          "examples": [
+            {
+              "prompt": "Hai mẫu có $n_1=10$, $s_1^2=9$ và $n_2=13$, $s_2^2=3$. Kiểm định hai phương sai bằng nhau ở mức $5\\%$.",
+              "steps": [
+                {
+                  "claim": "Tỉ số $F=9/3=3$.",
+                  "why": "Đặt phương sai lớn hơn ở tử để $Fge 1$. Tỉ số càng xa $1$ thì hai phương sai càng khác nhau."
+                },
+                {
+                  "claim": "Bậc tự do là $df_1=9$ và $df_2=12$.",
+                  "why": "Mỗi bậc tự do bằng cỡ mẫu tương ứng trừ một. Cần cả hai để tra bảng $F$."
+                },
+                {
+                  "claim": "Giá trị tới hạn $F_{0,05;\\,9;\\,12}=2,80$. Vì $3>2,80$ nên bác bỏ $H_0$.",
+                  "why": "Thống kê vượt ngưỡng tới hạn thì kết luận hai phương sai khác nhau có ý nghĩa."
+                }
+              ],
+              "ket": "Hai phương sai khác nhau ở mức ý nghĩa $5\\%$.",
+              "checks": [
+                {
+                  "expr": "Rational(9,3)",
+                  "expect": "3"
+                },
+                {
+                  "expr": "10-1",
+                  "expect": "9"
+                },
+                {
+                  "expr": "13-1",
+                  "expect": "12"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Hai mẫu có $s_1^2=16$ và $s_2^2=4$. Tính $F$.",
+              "answer": "Ta có $F=4$.",
+              "checks": [
+                {
+                  "expr": "Rational(16,4)",
+                  "expect": "4"
+                }
+              ],
+              "why": "Chia phương sai lớn cho phương sai nhỏ. Tỉ số bằng $4$ nghĩa là phương sai thứ nhất gấp bốn lần."
+            },
+            {
+              "prompt": "Hai mẫu cùng cỡ $n=11$. Mỗi bậc tự do bằng bao nhiêu?",
+              "answer": "Mỗi bậc tự do bằng $10$.",
+              "checks": [
+                {
+                  "expr": "11-1",
+                  "expect": "10"
+                }
+              ],
+              "why": "Bậc tự do của mỗi phương sai bằng cỡ mẫu của nó trừ một. Hai mẫu cùng cỡ nên hai bậc tự do bằng nhau."
+            },
+            {
+              "prompt": "Trong phân tích phương sai một yếu tố có $k=3$ nhóm và $n=30$ quan sát. Bậc tự do tử và bậc tự do mẫu bằng bao nhiêu?",
+              "answer": "Bậc tự do tử bằng $2$ và bậc tự do mẫu bằng $27$.",
+              "checks": [
+                {
+                  "expr": "3-1",
+                  "expect": "2"
+                },
+                {
+                  "expr": "30-3",
+                  "expect": "27"
+                }
+              ],
+              "why": "Tử lấy số nhóm trừ một, mẫu lấy tổng số quan sát trừ số nhóm. Tổng hai bậc tự do bằng $n-1$.",
+              "stars": 2
+            }
+          ],
+          "titleEn": "The F-test",
+          "figure": undefined,
+          "topicId": "thong-ke",
+          "whyTrue": "Nếu hai tổng thể có cùng phương sai thì tỉ số hai phương sai mẫu xấp xỉ $1$. Phân phối $F$ cho biết tỉ số lớn đến mức nào thì khó giải thích chỉ bằng dao động ngẫu nhiên.",
+          "pitfalls": "Đặt phương sai nhỏ ở tử rồi so với bảng một phía, hoặc quên rằng $F$ chỉ so sánh phương sai chứ không so sánh trung bình. Muốn so trung bình nhiều nhóm phải dùng phân tích phương sai.",
+          "dataNote": undefined,
+          "widget": undefined
+        }
+      ],
+      "titleEn": "Hypothesis testing"
+    },
+    {
+      "id": "xs-12",
+      "title": "Xác suất",
+      "lessons": [
+        {
+          "id": "co-dieu-kien",
+          "title": "Xác suất có điều kiện",
+          "summary": "Nếu $P(B)>0$ thì $P(A\\mid B)=\\frac{P(A\\cap B)}{P(B)}$. Mẫu là xác suất của điều kiện, không phải xác suất của toàn bộ không gian mẫu.",
+          "examples": [
+            {
+              "prompt": "Gieo độc lập hai xúc xắc cân đối, phân biệt được. Biết tổng bằng $8$, tính xác suất có một mặt bằng $6$.",
+              "steps": [
+                {
+                  "claim": "Các kết quả tổng $8$ là $(2;6)$, $(3;5)$, $(4;4)$, $(5;3)$ và $(6;2)$, có $5$ kết quả.",
+                  "why": "Điều kiện thu không gian mẫu còn năm kết quả đồng khả năng. Không dùng các tổng khác."
+                },
+                {
+                  "claim": "Hai kết quả có một mặt $6$, nên xác suất có điều kiện bằng $\\frac{2}{5}$.",
+                  "why": "Tử đếm kết quả vừa thỏa điều kiện vừa thuộc biến cố. Mẫu là số kết quả của điều kiện."
+                }
+              ],
+              "ket": "Xác suất có điều kiện bằng $\\frac{2}{5}$.",
+              "checks": [
+                {
+                  "expr": "Rational(2,5)",
+                  "expect": "2/(2+3)"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Nếu $P(A\\cap B)=\\frac{1}{4}$ và $P(B)=\\frac{1}{2}$, tính $P(A\\mid B)$.",
+              "answer": "Xác suất có điều kiện bằng $\\frac{1}{2}$.",
+              "checks": [
+                {
+                  "expr": "Rational(1,4)/Rational(1,2)",
+                  "expect": "Rational(1,2)"
+                }
+              ],
+              "why": "Chia xác suất giao cho xác suất của điều kiện, và mẫu khác $0$."
+            },
+            {
+              "prompt": "Trong các cặp có tổng $8$, xét ba cặp $(3;5)$, $(4;4)$ và $(5;3)$. Kiểm tra tổng của mỗi cặp.",
+              "answer": "Mỗi kết quả có tổng bằng $8$, và đây là ba kết quả không có mặt $6$.",
+              "checks": [
+                {
+                  "expr": "3+5",
+                  "expect": "8"
+                },
+                {
+                  "expr": "4+4",
+                  "expect": "8"
+                },
+                {
+                  "expr": "5+3",
+                  "expect": "8"
+                }
+              ],
+              "why": "Ba cặp này thỏa điều kiện tổng bằng $8$ và không chứa mặt $6$. Mỗi tổng được tính riêng."
+            },
+            {
+              "prompt": "Nếu $P(A\\cap B)=\\frac{1}{6}$ và $P(B)=\\frac{1}{3}$, công thức có điều kiện cho kết quả bao nhiêu?",
+              "answer": "Xác suất có điều kiện bằng $\\frac{1}{2}$.",
+              "checks": [
+                {
+                  "expr": "Rational(1,6)/Rational(1,3)",
+                  "expect": "Rational(1,2)"
+                }
+              ],
+              "why": "Mẫu $P(B)$ khác $0$ nên được chia. Nếu mẫu bằng $0$ thì công thức không dùng được."
+            }
+          ],
+          "titleEn": "Conditional probability",
+          "figure": undefined,
+          "topicId": "probability",
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "toan-phan",
+          "title": "Công thức xác suất toàn phần",
+          "summary": "Nếu $B$ và $\\overline B$ lập thành một hệ đầy đủ và $P(B)$, $P(\\overline B)$ đều dương, thì $P(A)=P(A\\mid B)P(B)+P(A\\mid\\overline B)P(\\overline B)$.",
+          "examples": [
+            {
+              "prompt": "Cho $P(B)=\\frac{1}{3}$, $P(A\\mid B)=\\frac{1}{2}$ và $P(A\\mid\\overline B)=\\frac{1}{4}$. Tính $P(A)$.",
+              "steps": [
+                {
+                  "claim": "Xác suất của biến cố đối là $1-\\frac{1}{3}=\\frac{2}{3}$.",
+                  "why": "Hai biến cố $B$ và biến cố đối lập thành hệ đầy đủ. Tổng hai xác suất bằng $1$."
+                },
+                {
+                  "claim": "Công thức toàn phần cho $\\frac{1}{2}\\cdot\\frac{1}{3}+\\frac{1}{4}\\cdot\\frac{2}{3}=\\frac{1}{3}$.",
+                  "why": "Cộng hai nhánh. Mỗi nhánh là xác suất có điều kiện nhân với xác suất của nhánh đó."
+                }
+              ],
+              "ket": "Xác suất toàn phần bằng $\\frac{1}{3}$.",
+              "checks": [
+                {
+                  "expr": "Rational(1,2)*Rational(1,3)+Rational(1,4)*Rational(2,3)",
+                  "expect": "Rational(1,3)"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Nếu $P(B)=\\frac{1}{4}$ thì $P(\\overline B)$ bằng bao nhiêu?",
+              "answer": "Xác suất bằng $\\frac{3}{4}$.",
+              "checks": [
+                {
+                  "expr": "1-Rational(1,4)",
+                  "expect": "Rational(3,4)"
+                }
+              ],
+              "why": "Biến cố đối lấy phần xác suất còn lại để đủ $1$."
+            },
+            {
+              "prompt": "Tính $\\frac{1}{2}\\cdot\\frac{1}{4}+\\frac{1}{2}\\cdot\\frac{3}{4}$.",
+              "answer": "Tổng bằng $\\frac{1}{2}$.",
+              "checks": [
+                {
+                  "expr": "Rational(1,2)*Rational(1,4)+Rational(1,2)*Rational(3,4)",
+                  "expect": "Rational(1,2)"
+                }
+              ],
+              "why": "Hai nhánh của công thức toàn phần. Xác suất có điều kiện ở đây không đổi giữa hai nhánh."
+            },
+            {
+              "prompt": "Một nhánh $\\frac{2}{5}\\cdot\\frac{1}{2}$ bằng bao nhiêu?",
+              "answer": "Nhánh bằng $\\frac{1}{5}$.",
+              "checks": [
+                {
+                  "expr": "Rational(2,5)*Rational(1,2)",
+                  "expect": "Rational(1,5)"
+                }
+              ],
+              "why": "Nhân xác suất có điều kiện với xác suất của nhóm. Chưa cộng nhóm kia."
+            }
+          ],
+          "titleEn": "The law of total probability",
+          "figure": undefined,
+          "topicId": undefined,
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "bayes",
+          "title": "Công thức Bayes",
+          "summary": "Nếu $P(A)>0$ và $P(B)>0$ thì $P(B\\mid A)=\\frac{P(A\\mid B)P(B)}{P(A)}$. Tử là một nhánh của công thức toàn phần. Mẫu là xác suất toàn phần của $A$.",
+          "examples": [
+            {
+              "prompt": "Cho $P(A\\mid B)=\\frac{1}{2}$, $P(B)=\\frac{1}{3}$ và $P(A)=\\frac{1}{3}$. Tính $P(B\\mid A)$.",
+              "steps": [
+                {
+                  "claim": "Tử bằng $\\frac{1}{2}\\cdot\\frac{1}{3}=\\frac{1}{6}$.",
+                  "why": "Tử là xác suất giao khi đã có công thức nhân của xác suất có điều kiện."
+                },
+                {
+                  "claim": "Chia cho $P(A)=\\frac{1}{3}$ được $\\frac{1}{2}$.",
+                  "why": "Mẫu khác $0$. Kết quả là xác suất của $B$ khi đã biết $A$ xảy ra."
+                }
+              ],
+              "ket": "Xác suất $P(B\\mid A)$ bằng $\\frac{1}{2}$.",
+              "checks": [
+                {
+                  "expr": "(Rational(1,2)*Rational(1,3))/Rational(1,3)",
+                  "expect": "Rational(1,2)"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Nếu tử Bayes bằng $\\frac{1}{6}$ và $P(A)=\\frac{1}{3}$, kết quả bằng bao nhiêu?",
+              "answer": "Kết quả bằng $\\frac{1}{2}$.",
+              "checks": [
+                {
+                  "expr": "Rational(1,6)/Rational(1,3)",
+                  "expect": "Rational(1,2)"
+                }
+              ],
+              "why": "Chia tử cho xác suất toàn phần của $A$. Mẫu khác $0$."
+            },
+            {
+              "prompt": "Tính $P(A\\mid B)P(B)$ khi hai thừa số đều bằng $\\frac{1}{2}$.",
+              "answer": "Tích bằng $\\frac{1}{4}$.",
+              "checks": [
+                {
+                  "expr": "Rational(1,2)*Rational(1,2)",
+                  "expect": "Rational(1,4)"
+                }
+              ],
+              "why": "Tích này là tử của công thức Bayes trước khi chia cho $P(A)$."
+            },
+            {
+              "prompt": "Nếu $P(A\\mid B)=P(A)$, $P(B)>0$ và xác suất của A cũng dương, công thức Bayes cho $P(B\\mid A)$ bằng bao nhiêu?",
+              "answer": "Kết quả bằng $P(B)$.",
+              "checks": [
+                {
+                  "expr": "(Rational(1,5)*Rational(2,5))/Rational(1,5)",
+                  "expect": "Rational(2,5)"
+                }
+              ],
+              "why": "Khi cả hai biến cố đều có xác suất dương và biết B không làm thay đổi xác suất của A, công thức Bayes cho kết quả $P(B)$."
+            }
+          ],
+          "titleEn": "Bayes' formula",
+          "figure": undefined,
+          "topicId": "probability",
+          "whyTrue": undefined,
+          "pitfalls": undefined,
+          "dataNote": undefined,
+          "widget": undefined
+        },
+        {
+          "id": "hoc-may-tiep-12",
+          "title": "Một từ khóa có đủ để kết luận?",
+          "titleEn": "Is one keyword enough?",
+          "summary": "Bộ lọc thư dùng xác suất có điều kiện. Khi biết thư có từ khóa, ta chỉ xét những thư chứa từ đó, kể cả thư thường.",
+          "dataNote": "Thử trên mô phỏng với bộ số riêng. Đặt tỉ lệ thư rác ở 20% rồi so với ví dụ. Giảm xuống 1% và giải thích sự thay đổi.",
+          "examples": [
+            {
+              "prompt": "Có 20 thư rác và 80 thư thường. Đúng 80% thư rác và 10% thư thường có từ khóa. Chọn đều một thư trong nhóm có từ khóa. Xác suất là thư rác bằng bao nhiêu phần trăm? Nhập số.",
+              "steps": [
+                {
+                  "claim": "Có 16 thư rác và 8 thư thường chứa từ khóa. Trong 24 thư này, 16/24 là thư rác.",
+                  "why": "Đếm số thư có từ khóa riêng trong mỗi nhóm."
+                },
+                {
+                  "claim": "Ta tính được 100 × 8 × 20 ÷ (8 × 20+80) = 200/3.",
+                  "why": "Chia số thư rác khớp cho tổng số thư khớp dương. Nhân cả tử và mẫu với 10 để bỏ số thập phân."
+                }
+              ],
+              "ket": "Kết quả là 200/3 %.",
+              "checks": [
+                {
+                  "expr": "100*8*20/(8*20+80)",
+                  "expect": "200/3"
+                }
+              ]
+            }
+          ],
+          "drills": [
+            {
+              "prompt": "Có 10 thư rác và 80 thư thường. Đúng 80% thư rác và 10% thư thường có từ khóa. Chọn đều một thư trong nhóm có từ khóa. Xác suất là thư rác bằng bao nhiêu phần trăm? Nhập số.",
+              "answer": "Kết quả là 50 %.",
+              "why": "Chia số thư rác khớp cho tổng số thư khớp dương. Nhân cả tử và mẫu với 10 để bỏ số thập phân. Ta tính được 100 × 8 × 10 ÷ (8 × 10+80) = 50.",
+              "checks": [
+                {
+                  "expr": "100*8*10/(8*10+80)",
+                  "expect": "50"
+                }
+              ],
+              "stars": 1,
+              "hints": [
+                "Đếm số thư có từ khóa riêng trong mỗi nhóm."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 50
+              }
+            },
+            {
+              "prompt": "Có 15 thư rác và 40 thư thường. Đúng 80% thư rác và 10% thư thường có từ khóa. Chọn đều một thư trong nhóm có từ khóa. Xác suất là thư rác bằng bao nhiêu phần trăm? Nhập số.",
+              "answer": "Kết quả là 75 %.",
+              "why": "Chia số thư rác khớp cho tổng số thư khớp dương. Nhân cả tử và mẫu với 10 để bỏ số thập phân. Ta tính được 100 × 8 × 15 ÷ (8 × 15+40) = 75.",
+              "checks": [
+                {
+                  "expr": "100*8*15/(8*15+40)",
+                  "expect": "75"
+                }
+              ],
+              "stars": 2,
+              "hints": [
+                "Đếm số thư có từ khóa riêng trong mỗi nhóm."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 75
+              }
+            },
+            {
+              "prompt": "Có 5 thư rác và 160 thư thường. Đúng 80% thư rác và 10% thư thường có từ khóa. Chọn đều một thư trong nhóm có từ khóa. Xác suất là thư rác bằng bao nhiêu phần trăm? Nhập số.",
+              "answer": "Kết quả là 20 %.",
+              "why": "Chia số thư rác khớp cho tổng số thư khớp dương. Nhân cả tử và mẫu với 10 để bỏ số thập phân. Ta tính được 100 × 8 × 5 ÷ (8 × 5+160) = 20.",
+              "checks": [
+                {
+                  "expr": "100*8*5/(8*5+160)",
+                  "expect": "20"
+                }
+              ],
+              "stars": 3,
+              "hints": [
+                "Đếm số thư có từ khóa riêng trong mỗi nhóm."
+              ],
+              "ask": {
+                "kind": "number",
+                "value": 20
+              }
+            }
+          ]
+        }
+      ],
+      "titleEn": "Probability"
+    }
+  ]
 };

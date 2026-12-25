@@ -1,10 +1,11 @@
-import { screen } from "@testing-library/react";
+﻿import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 import { setLang } from "../lib/store.ts";
 import { fakeServer, renderAt } from "../test/render.tsx";
 import { ChatPanel } from "./ChatPanel.tsx";
 
+vi.hoisted(() => vi.stubEnv("VITE_TUTOR_ONLINE", "true"));
 beforeEach(() => setLang("en"));
 
 function question() {
@@ -12,6 +13,31 @@ function question() {
 }
 
 describe("ChatPanel", () => {
+  test("loads an editable word problem without submitting it", async () => {
+    const user = userEvent.setup();
+    const server = fakeServer({});
+    renderAt("/", <ChatPanel onClose={() => undefined} />);
+    await user.click(screen.getByText("Examples and quick questions"));
+    await user.selectOptions(screen.getByLabelText(/Word problems/), "Packing");
+    expect(question()).toHaveValue("Pack 125 fruits into boxes holding at most 12 fruits each. What is the minimum number of boxes?");
+    expect(server.sent("POST /api/chat")).toHaveLength(0);
+  });
+  test("previews a guided example before sending and identifies the built-in reply", async () => {
+    const user = userEvent.setup();
+    const server = fakeServer({ "POST /api/chat": () => ({ body: { reply: "What is x?", mode: "math" } }) });
+    renderAt("/", <ChatPanel onClose={() => undefined} />);
+    await user.click(screen.getByText("Personal tutor · choose how to learn"));
+    await user.selectOptions(screen.getByLabelText("Learning activity"), "guide");
+    await user.click(screen.getByText("Examples and quick questions"));
+    await user.click(screen.getByRole("button", { name: "3x − 7 = 8" }));
+    expect(question()).toHaveValue("3x − 7 = 8");
+    expect(server.sent("POST /api/chat")).toHaveLength(0);
+    await user.click(screen.getByRole("button", { name: "Send" }));
+    await screen.findByText("What is x?");
+    expect(screen.getByText(/AI unavailable/)).toBeInTheDocument();
+    expect(server.sent("POST /api/chat")[0]).toMatchObject({ activity: "guide", language: "en", mode: "hint" });
+  });
+
   test("sends personal learning choices with the question", async () => {
     const user = userEvent.setup();
     const server = fakeServer({ "POST /api/chat": () => ({ body: { reply: "Try this diagnostic question." } }) });
@@ -81,6 +107,7 @@ describe("ChatPanel", () => {
     await user.click(screen.getByRole("button", { name: "Send" }));
 
     expect(await screen.findByRole("status")).toHaveTextContent("The tutor did not connect. Try again.");
+    expect(question()).toHaveValue("Hello?");
     expect(screen.queryByText("Typing…")).not.toBeInTheDocument();
   });
 
@@ -109,3 +136,4 @@ describe("ChatPanel", () => {
     expect(screen.getByText("Use the vertex formula.")).toBeInTheDocument();
   });
 });
+

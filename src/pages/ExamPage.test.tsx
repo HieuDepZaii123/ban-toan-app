@@ -3,16 +3,87 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 import { EXAM_KEY } from "../parent/report.ts";
 import { setLang } from "../lib/store.ts";
-import { renderAt } from "../test/render.tsx";
+import { fakeServer, renderAt } from "../test/render.tsx";
 import { ExamPage } from "./ExamPage.tsx";
+import { LICENSE_KEY } from "../premium/license.ts";
 
-beforeEach(() => setLang("en"));
+beforeEach(() => {
+  localStorage.clear();
+  setLang("en");
+});
 
 function startFree() {
   return screen.getByRole("button", { name: "Start the paper (90 minutes)" });
 }
 
+// The timer contains the first Submit button and the live answer count.
+// Scope the queries here to avoid parsing every math answer on the paper.
+function paperBar() {
+  return within(screen.getByRole("timer"));
+}
+
 describe("ExamPage", () => {
+  test("shows the score trend only to Premium learners with multiple papers", async () => {
+    const now = Date.now();
+    const history = [
+      { at: now - 2 * 86_400_000, total: 5.5, mcq: 1.5, tf: 2, short: 2 },
+      { at: now - 86_400_000, total: 7.25, mcq: 2, tf: 3, short: 2.25 },
+    ];
+    localStorage.setItem(EXAM_KEY, JSON.stringify({ active: null, last: null, history }));
+    const license = "bt_abcdefghijklmnop";
+    localStorage.setItem(LICENSE_KEY, license);
+    localStorage.setItem("ban-toan-premium-cache", JSON.stringify({ key: license, until: now + 86_400_000 }));
+    fakeServer({ "GET /api/premium/status": () => ({ body: { active: true, premiumUntil: now + 86_400_000 } }) });
+
+    renderAt("/thi-thu", <ExamPage />);
+
+    expect(await screen.findByRole("heading", { name: "Score progress" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Total scores across 2 papers, from 5.5 to 7.25 out of 10." })).toBeInTheDocument();
+    expect(screen.getByText("Up 1.75 points")).toBeInTheDocument();
+    expect(document.querySelectorAll("[data-score-point]")).toHaveLength(2);
+  });
+
+  test("does not show the score trend to free learners", () => {
+    const now = Date.now();
+    localStorage.setItem(EXAM_KEY, JSON.stringify({
+      active: null,
+      last: null,
+      history: [
+        { at: now - 86_400_000, total: 5, mcq: 1, tf: 2, short: 2 },
+        { at: now, total: 7, mcq: 2, tf: 3, short: 2 },
+      ],
+    }));
+
+    renderAt("/thi-thu", <ExamPage />);
+
+    expect(screen.queryByRole("heading", { name: "Score progress" })).not.toBeInTheDocument();
+  });
+
+  test("caps the Premium chart at ten papers and spaces date labels", async () => {
+    const now = Date.now();
+    const license = "bt_abcdefghijklmnop";
+    localStorage.setItem(EXAM_KEY, JSON.stringify({
+      active: null,
+      last: null,
+      history: Array.from({ length: 12 }, (_, index) => ({
+        at: now - (11 - index) * 86_400_000,
+        total: 4 + (index % 5),
+        mcq: 1,
+        tf: 2,
+        short: 1,
+      })),
+    }));
+    localStorage.setItem(LICENSE_KEY, license);
+    localStorage.setItem("ban-toan-premium-cache", JSON.stringify({ key: license, until: now + 86_400_000 }));
+    fakeServer({ "GET /api/premium/status": () => ({ body: { active: true, premiumUntil: now + 86_400_000 } }) });
+
+    renderAt("/thi-thu", <ExamPage />);
+
+    expect(await screen.findByRole("heading", { name: "Score progress" })).toBeInTheDocument();
+    expect(document.querySelectorAll("[data-score-point]")).toHaveLength(10);
+    expect(document.querySelectorAll(".exam-trend-date")).toHaveLength(6);
+  });
+
   test("lets a free learner sit one paper, then shows the score and locks further papers", async () => {
     const user = userEvent.setup();
     vi.spyOn(window, "confirm").mockReturnValue(true);
@@ -21,19 +92,19 @@ describe("ExamPage", () => {
     expect(screen.getByText("Your first paper is free.")).toBeInTheDocument();
     await user.click(startFree());
 
-    expect(screen.getByRole("heading", { name: "Paper in progress" })).toBeInTheDocument();
-    expect(screen.getByText("Answered 0/34")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Paper in progress" })).toBeInTheDocument();
+    expect(paperBar().getByText("Answered 0/34")).toBeInTheDocument();
     const firstQuestion = screen.getByRole("group", { name: "Question 1" });
     const choice = within(firstQuestion).getAllByRole("button")[0]!;
     await user.click(choice);
     expect(choice).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getByText("Answered 1/34")).toBeInTheDocument();
+    expect(paperBar().getByText("Answered 1/34")).toBeInTheDocument();
 
-    await user.click(screen.getAllByRole("button", { name: "Submit" })[0]!);
+    await user.click(paperBar().getByRole("button", { name: "Submit" }));
 
     expect(window.confirm).toHaveBeenCalledWith("33 items are unanswered. Submit anyway?");
-    expect(screen.getByRole("heading", { name: /^Last score: [\d.]+\/10$/ })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Past papers" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: /^Last score: [\d.]+\/10$/ })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "Past papers" })).toBeInTheDocument();
     expect(screen.getByText("You have used your free paper.")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Start/ })).not.toBeInTheDocument();
   });
@@ -44,9 +115,9 @@ describe("ExamPage", () => {
     renderAt("/thi-thu", <ExamPage />);
 
     await user.click(startFree());
-    await user.click(screen.getAllByRole("button", { name: "Submit" })[0]!);
+    await user.click(paperBar().getByRole("button", { name: "Submit" }));
 
-    expect(screen.getByRole("heading", { name: "Paper in progress" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Paper in progress" })).toBeInTheDocument();
     expect(screen.queryByText(/Last score/)).not.toBeInTheDocument();
   });
 

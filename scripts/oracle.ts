@@ -99,6 +99,18 @@ function addedFixed(): Record<string, Choice> {
 
 const FIXED: Record<string, Choice> = {
   ...addedFixed(),
+  "distributions-1": both("8"),
+  "distributions-2": both("3"),
+  "distributions-3": both("2"),
+  "distributions-4": both("3"),
+  "distributions-5": both("7"),
+  "distributions-6": both("6"),
+  "distributions-7": both("3"),
+  "distributions-8": both("4"),
+  "distributions-9": both("8"),
+  "distributions-10": both("4"),
+  "distributions-11": both("4"),
+  "distributions-12": both("25"),
   "quad-delta": {
     vi: "Parabol tiếp xúc trục Ox tại đúng một điểm",
     en: "The parabola touches the x-axis at exactly one point",
@@ -114,6 +126,28 @@ const FIXED: Record<string, Choice> = {
   "thong-ke-cong-them": { vi: String.raw`$9$`, en: String.raw`$9$` },
   "thong-ke-nhan-len": { vi: String.raw`$6$`, en: String.raw`$6$` },
   "thong-ke-ngoai-lai": { vi: String.raw`$5$`, en: String.raw`$5$` },
+  // University sheets keep their numbers, so the canonical choice is the answer.
+  "la-det-2x2": { vi: String.raw`$1$`, en: String.raw`$1$` },
+  "la-system-unique": { vi: String.raw`$(3;1)$`, en: String.raw`$(3,1)$` },
+  "la-matrix-mul": { vi: String.raw`$4$`, en: String.raw`$4$` },
+  "la-independence": {
+    vi: String.raw`Không, vì $(2,4)=2(1,2)$`,
+    en: String.raw`No, because $(2,4)=2(1,2)$`,
+  },
+  "la-eigenvalue": { vi: String.raw`$3$ và $5$`, en: String.raw`$3$ and $5$` },
+  "ca-geo-series": { vi: String.raw`$\dfrac{3}{2}$`, en: String.raw`$\dfrac{3}{2}$` },
+  "ca-partial": { vi: String.raw`$4$`, en: String.raw`$4$` },
+  "ca-double-integral": { vi: String.raw`$2$`, en: String.raw`$2$` },
+  "ca-convergence": { vi: "Hội tụ", en: "Converges" },
+  "ca-gradient": { vi: String.raw`$(2,4)$`, en: String.raw`$(2,4)$` },
+  "pa-expectation": { vi: String.raw`$1{,}1$`, en: String.raw`$1.1$` },
+  "pa-variance": { vi: String.raw`$0{,}49$`, en: String.raw`$0.49$` },
+  "pa-binomial": { vi: String.raw`$\dfrac{3}{8}$`, en: String.raw`$\dfrac{3}{8}$` },
+  "pa-normal": { vi: String.raw`$2$`, en: String.raw`$2$` },
+  "pa-clt": {
+    vi: "Phân phối chuẩn cho trung bình mẫu",
+    en: "A normal distribution for the sample mean",
+  },
 };
 
 type Exact = { coef: number; rad: number | null; den: number };

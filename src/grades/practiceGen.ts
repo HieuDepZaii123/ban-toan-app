@@ -1,14 +1,16 @@
 /**
- * Thêm 100 câu luyện cho mỗi lớp 1–12, sinh từ mẫu với hạt giống cố định.
+ * Sinh câu luyện cho lớp 1–12 từ mẫu với hạt giống cố định.
  * Cùng mã nguồn thì luôn ra cùng câu, cùng id, cùng thứ tự lựa chọn.
  * Đáp số tính bằng TypeScript; `check` là biểu thức sympy tính lại độc lập.
  */
 import type { GradeQuestion } from "./practiceBank.ts";
+import { bbt, bbtSympy } from "./bbt.ts";
+import { originalPracticeId } from "./practiceId.ts";
 
 const PER_TEMPLATE = 10;
 
 type Steps = [string, string, string];
-type Made = { prompt: string; right: string; wrong: string[]; steps: Steps; check: string; expect: string };
+type Made = { en?: GradeQuestion["en"]; prompt: string; right: string; wrong: string[]; steps: Steps; check: string; expect: string };
 type Rand = {
   int: (lo: number, hi: number) => number;
   nz: (lo: number, hi: number) => number;
@@ -221,6 +223,17 @@ const grade1: Template[] = [
     return made(`Tính $${10 * a}+${10 * b}$.`, nums(s, [a + b, s + 10, s - 10], m, 0),
       [`$${10 * a}$ là $${a}$ chục, $${10 * b}$ là $${b}$ chục.`, `$${a}$ chục cộng $${b}$ chục được $${a + b}$ chục.`, `$${a + b}$ chục là $${s}$.`], `${10 * a}+${10 * b}`, String(s));
   } },
+  // Thêm mẫu ở cuối để giữ nguyên seed và thứ tự nhận câu của các mẫu cũ.
+  { key: "tong3", make: (r) => {
+    const a = r.int(1, 5), b = r.int(1, 5), c = r.int(1, 5), s = a + b + c;
+    return made(`Tính $${a}+${b}+${c}$.`, nums(s, [s - 1, s + 1, s + 5], m, 0),
+      [`Cộng hai số đầu: $${a}+${b}=${a + b}$.`, `Cộng thêm số thứ ba: $${a + b}+${c}=${s}$.`, `Thử lại theo thứ tự khác: $${a}+${c}=${a + c}$, rồi $${a + c}+${b}=${s}$.`], `${a}+${b}+${c}`, String(s));
+  } },
+  { key: "tien", make: (r) => {
+    const a = r.int(10, 90), b = r.int(1, 9), s = a + b;
+    return made(`Có $${a}$ nghìn đồng, được thêm $${b}$ nghìn đồng. Hỏi có tất cả bao nhiêu tiền?`, nums(s, [a, s + 1, s - 1], unit("nghìn đồng"), 0),
+      [`Được thêm tiền nên dùng phép cộng: $${a}+${b}=${s}$.`, `Vậy có tất cả $${s}$ nghìn đồng.`, `Thử lại: $${s}-${b}=${a}$, đúng bằng số tiền ban đầu.`], `${a}+${b}`, String(s));
+  } },
 ];
 
 /* ---------- lớp 2 ---------- */
@@ -282,6 +295,19 @@ const grade2: Template[] = [
     return made(`Số thích hợp điền vào ô trống: $\\square+${a}=${b}$.`, nums(v, [a + b, v + 10, v - 1], m, 0),
       [`Số cần tìm cộng với $${a}$ được $${b}$.`, `Lấy tổng trừ đi số đã biết: $${b}-${a}=${v}$.`, `Thử lại: $${v}+${a}=${b}$.`], `${b}-${a}`, String(v));
   } },
+  // Thêm mẫu ở cuối để giữ nguyên seed và thứ tự nhận câu của các mẫu cũ.
+  { key: "trunho2", make: (r) => {
+    const h = r.int(1, 9), t1 = r.int(2, 9), t2 = r.int(1, t1 - 1);
+    const u1 = r.int(0, 8), u2 = r.int(u1 + 1, 9);
+    const a = 100 * h + 10 * t1 + u1, b = 10 * t2 + u2, d = a - b;
+    return made(`Tính $${a}-${b}$.`, nums(d, [d + 10, d - 10, d + 1], m, 0),
+      [`Hàng đơn vị không đủ trừ nên mượn một chục: $${u1 + 10}-${u2}=${u1 + 10 - u2}$.`, `Hàng chục: $${t1}-1-${t2}=${t1 - 1 - t2}$. Hàng trăm vẫn là $${h}$.`, `Hiệu là $${d}$. Thử lại: $${d}+${b}=${a}$.`], `${a}-${b}`, String(d));
+  } },
+  { key: "phan", make: (r) => {
+    const k = r.pick([2, 5]), q = r.int(2, 10), total = k * q;
+    return made(`Có $${total}$ viên bi. Một phần ${word[k]} số viên bi là bao nhiêu viên?`, nums(q, [total, q + 1, q - 1], unit("viên bi"), 1),
+      [`Chia $${total}$ viên bi thành $${k}$ phần bằng nhau.`, `Mỗi phần có $${total}\\div ${k}=${q}$ viên bi.`, `Thử lại: $${q}\\times ${k}=${total}$.`], `${total}/${k}`, String(q));
+  } },
 ];
 
 /* ---------- lớp 3 ---------- */
@@ -338,6 +364,17 @@ const grade3: Template[] = [
     const a = r.int(2, 40), b = r.int(2, 9), c = r.int(2, 9), v = a + b * c;
     return made(`Tính $${a}+${b}\\times ${c}$.`, nums(v, [(a + b) * c, a * b + c, v + 1], m, 0),
       ["Nhân chia trước, cộng trừ sau.", `$${b}\\times ${c}=${b * c}$.`, `$${a}+${b * c}=${v}$. Làm từ trái sang phải thì ra $${(a + b) * c}$, sai.`], `${a}+${b}*${c}`, String(v));
+  } },
+  // Thêm mẫu ở cuối để giữ nguyên seed và thứ tự nhận câu của các mẫu cũ.
+  { key: "chia3", make: (r) => {
+    const d = r.int(2, 9), q = r.int(Math.ceil(100 / d), 99), a = d * q;
+    return made(`Tính $${a}\\div ${d}$.`, nums(q, [q + 1, q - 1, q + d], m, 1),
+      [`Tìm số nhân với $${d}$ được $${a}$.`, `Thử $${d}\\times ${q}=${a}$, đúng.`, `Thương là $${q}$.`], `${a}/${d}`, String(q));
+  } },
+  { key: "do", make: (r) => {
+    const a = r.int(1, 50), b = r.int(1, 50), c = r.int(1, 50), s = Math.max(a, b, c);
+    return made(`Ba đoạn thẳng dài $${a}$ cm, $${b}$ cm và $${c}$ cm. Độ dài lớn nhất là bao nhiêu?`, nums(s, [a, b, c, s + 1, s - 1], unit("cm"), 1),
+      [`Cả ba độ dài đều tính bằng cm nên so sánh trực tiếp $${a}$, $${b}$ và $${c}$.`, `Số lớn nhất trong ba số là $${s}$.`, `Vậy độ dài lớn nhất là $${s}$ cm.`], `Max(${a},${b},${c})`, String(s));
   } },
 ];
 
@@ -1111,6 +1148,201 @@ const grade12More: Template[] = [
   } },
 ];
 
+/** Mẫu vận dụng cao lớp 12: tham số, bội của nghiệm, bài toán tối ưu, khối đa diện, tích phân đổi biến, xác suất Bayes, Oxyz hai bước. */
+export const HARD_KEYS = new Set(["thamsodb", "cucdaim", "cuctrinhi", "hopkhongnap", "chopvuong", "tdiencb", "langtru", "tpdoibien", "tpphanh", "bayes", "giaodiem", "tdiemoabc", "bbtcucdai", "bbtnghiem", "dothinghiem"]);
+
+/** Thừa số $(x-u)^e$ của đạo hàm, viết gọn khi $u=0$ hay $e=1$. */
+function factor(root: number, e: number): string {
+  const base = root === 0 ? "x" : `(x${sgn(-root)})`;
+  return e === 1 ? base : `${base}^{${e}}`;
+}
+
+/** Phân số chính tắc của đường thẳng: $\dfrac{x-p}{u}$. */
+function dir(v: string, p: number, u: number): string {
+  return `\\dfrac{${v}${p === 0 ? "" : sgn(-p)}}{${u}}`;
+}
+
+const grade12Hard: Template[] = [
+  { key: "thamsodb", make: (r) => {
+    const a = r.int(1, 5), b = 3 * a * a, hi = r.int(b + 2, b + 12), lo = -r.int(1, 6), right = hi - b + 1;
+    return made(`Có bao nhiêu giá trị nguyên của tham số $m$ thuộc đoạn $[${lo};${hi}]$ để hàm số $y=x^3+${3 * a}x^2+mx+2$ đồng biến trên $\\mathbb{R}$?`,
+      nums(right, [hi - b, hi - lo + 1, hi - b + 2], m, 1),
+      [`$y'=3x^2+${6 * a}x+m$. Hàm số đồng biến trên $\\mathbb{R}$ khi $y'\\ge 0$ với mọi $x$.`, `Cần $\\Delta'=${9 * a * a}-3m\\le 0$, tức $m\\ge ${b}$.`, `Các số nguyên $m$ từ $${b}$ đến $${hi}$: $${hi}-${b}+1=${right}$.`],
+      `${hi} - solve(9*${a * a}-3*x, x)[0] + 1`, String(right));
+  } },
+  { key: "cucdaim", make: (r) => {
+    const a = r.int(1, 4), k = r.int(-9, 9), v = k + 4 * a ** 3;
+    return made(`Cho hàm số $y=x^3-${3 * a}x^2+m$ với $m$ là tham số. Giá trị cực tiểu của hàm số bằng $${k}$ khi $m$ bằng`, nums(v, [k - 4 * a ** 3, k, -v]),
+      [`$y'=3x^2-${6 * a}x=3x(x-${2 * a})$ và $y'$ đổi dấu từ âm sang dương tại $x=${2 * a}$, nên đó là điểm cực tiểu.`, `$y(${2 * a})=${8 * a ** 3}-${12 * a ** 3}+m=m-${4 * a ** 3}$.`, `$m-${4 * a ** 3}=${k}$ nên $m=${v}$.`],
+      `solve((x**3-${3 * a}*x**2).subs(x, Max(*solve(diff(x**3-${3 * a}*x**2, x), x)))+x-(${k}), x)[0]`, String(v));
+  } },
+  { key: "cuctrinhi", make: (r) => {
+    const p = r.int(1, 4), q = r.int(1, 4), s = r.int(1, 4), u = r.int(-6, -2), v = r.int(-1, 1), w = r.int(2, 6);
+    const count = (p % 2) + (q % 2) + (s % 2);
+    return made(`Hàm số $y=f(x)$ có đạo hàm $f'(x)=${factor(u, p)}${factor(v, q)}${factor(w, s)}$ với mọi $x\\in\\mathbb{R}$. Số điểm cực trị của hàm số đã cho là`, nums(count, [3, 2, 1, 0], m, 0),
+      ["Điểm cực trị là nghiệm của $f'(x)=0$ mà $f'(x)$ đổi dấu khi đi qua nghiệm đó.", `Nghiệm bội lẻ làm $f'$ đổi dấu, nghiệm bội chẵn thì không. Ba nghiệm $${u}$, $${v}$, $${w}$ có bội $${p}$, $${q}$, $${s}$.`, `Có $${count}$ nghiệm bội lẻ nên có $${count}$ điểm cực trị.`],
+      `${p}%2+${q}%2+${s}%2`, String(count));
+  } },
+  { key: "hopkhongnap", make: (r) => {
+    const k = r.int(1, 10), side = 6 * k, vol = 16 * k ** 3, u = r.pick(["dm", "cm"]);
+    return made(`Từ một tấm tôn hình vuông cạnh $${side}$ ${u}, người ta cắt bỏ bốn hình vuông nhỏ cạnh $x$ ở bốn góc rồi gập lại thành một cái hộp không nắp. Thể tích lớn nhất của hộp, tính theo ${u}$^3$, bằng`,
+      nums(vol, [vol / 2, 2 * vol, (side * side * side) / 27, vol + k]),
+      [`Đáy là hình vuông cạnh $${side}-2x$, chiều cao $x$: $V(x)=x(${side}-2x)^2$ với $0<x<${side / 2}$.`, `$V'(x)=(${side}-2x)(${side}-6x)=0$ nên $x=${k}$ (nhận) hoặc $x=${side / 2}$ (loại).`, `$V(${k})=${k}\\cdot ${side - 2 * k}^2=${vol}$.`],
+      `maximum(x*(${side}-2*x)**2, x, Interval(0, ${side / 2}))`, String(vol));
+  } },
+  { key: "chopvuong", make: (r) => {
+    const a = 3 * r.int(1, 12), v = a ** 3 / 3;
+    return made(`Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $${a}$, cạnh bên $SA$ vuông góc với mặt phẳng đáy và đường thẳng $SB$ tạo với mặt phẳng đáy một góc $45^\\circ$. Thể tích khối chóp $S.ABCD$ bằng`,
+      nums(v, [a ** 3, 2 * v, a * a, v + a]),
+      [`Góc giữa $SB$ và mặt đáy là $\\widehat{SBA}=45^\\circ$ nên tam giác $SAB$ vuông cân tại $A$: $SA=AB=${a}$.`, `Diện tích đáy $S_{ABCD}=${a}^2=${a * a}$.`, `$V=\\dfrac{1}{3}\\cdot ${a * a}\\cdot ${a}=${v}$.`],
+      `Rational(1,3)*${a}**2*${a}`, String(v));
+  } },
+  { key: "tdiencb", make: (r) => {
+    const a = 3 * r.int(1, 12), v = a ** 3 / 3;
+    return made(`Cho hình lập phương $ABCD.A'B'C'D'$ cạnh $${a}$. Thể tích khối tứ diện $ACB'D'$ bằng`, nums(v, [a ** 3, 2 * v, a ** 3 / 6 + 1, a * a]),
+      [`Khối lập phương có thể tích $${a}^3=${a ** 3}$.`, `Cắt bỏ bốn góc (các đỉnh $B$, $D$, $A'$, $C'$), mỗi góc là một tứ diện có ba cạnh vuông góc dài $${a}$, thể tích $\\dfrac{1}{6}\\cdot ${a}^3=${F(a ** 3, 6).tex()}$.`, `$V=${a ** 3}-4\\cdot ${F(a ** 3, 6).tex()}=${v}$.`],
+      `${a}**3-4*Rational(${a ** 3},6)`, String(v));
+  } },
+  { key: "langtru", make: (r) => {
+    const a = 2 * r.int(1, 12), v = a ** 3 / 2;
+    return made(`Cho lăng trụ đứng $ABC.A'B'C'$ có đáy $ABC$ là tam giác vuông cân tại $A$, $AB=${a}$. Đường thẳng $A'B$ tạo với mặt phẳng đáy một góc $45^\\circ$. Thể tích khối lăng trụ bằng`, nums(v, [a ** 3, 2 * v + 1, a * a / 2, v + a]),
+      [`$A'A$ vuông góc với đáy nên góc giữa $A'B$ và đáy là $\\widehat{A'BA}=45^\\circ$, suy ra $AA'=AB=${a}$.`, `Diện tích đáy $\\dfrac{1}{2}\\cdot ${a}\\cdot ${a}=${a * a / 2}$.`, `$V=${a * a / 2}\\cdot ${a}=${v}$.`],
+      `Rational(1,2)*${a}**2*${a}`, String(v));
+  } },
+  { key: "tpdoibien", make: (r) => {
+    const k = r.int(1, 6), n = r.int(2, 4), top = k * k + 1, res = F(top ** (n + 1) - 1, 2 * (n + 1));
+    const wrong = [F(top ** (n + 1) - 1, n + 1), F(top ** (n + 1), 2 * (n + 1)), F(top ** n - 1, 2 * n)].filter((v) => v.n !== res.n || v.d !== res.d);
+    return made(`Tính $\\displaystyle\\int_0^{${k}}x(x^2+1)^{${n}}\\,dx$.`, fracs(res, wrong),
+      [`Đặt $t=x^2+1$, $dt=2x\\,dx$. Cận: $x=0$ thì $t=1$; $x=${k}$ thì $t=${top}$.`, `$I=\\dfrac{1}{2}\\displaystyle\\int_1^{${top}}t^{${n}}\\,dt=\\dfrac{1}{2}\\cdot\\dfrac{t^{${n + 1}}}{${n + 1}}\\Big|_1^{${top}}$.`, `$I=${res.tex()}$.`],
+      `integrate(x*(x**2+1)**${n}, (x, 0, ${k}))`, res.sym());
+  } },
+  { key: "tpphanh", make: (r) => {
+    let v0 = 0, a = 0;
+    do {
+      v0 = 5 * r.int(2, 12);
+      a = r.pick([2, 4, 5, 10]);
+    } while ((v0 * v0) % (2 * a) !== 0);
+    const dist = (v0 * v0) / (2 * a), stop = F(v0, a);
+    return made(`Một ô tô đang chạy với vận tốc $${v0}$ m/s thì người lái đạp phanh. Từ lúc đó ô tô chuyển động chậm dần với vận tốc $v(t)=${v0}-${a}t$ (m/s), trong đó $t$ là số giây kể từ lúc đạp phanh. Quãng đường ô tô đi được từ lúc đạp phanh đến khi dừng hẳn, tính theo mét, là`,
+      nums(dist, [v0 * stop.n / stop.d, 2 * dist, dist + a, v0], m, 1),
+      [`Xe dừng khi $v(t)=0$, tức $t=\\dfrac{${v0}}{${a}}=${stop.tex()}$ giây.`, `$S=\\displaystyle\\int_0^{${stop.tex()}}(${v0}-${a}t)\\,dt=\\left(${v0}t-\\dfrac{${a}}{2}t^2\\right)\\Big|_0^{${stop.tex()}}$.`, `$S=${dist}$ mét.`],
+      `integrate(${v0}-${a}*x, (x, 0, Rational(${v0},${a})))`, String(dist));
+  } },
+  { key: "bayes", make: (r) => {
+    const sick = r.pick([1, 2, 5, 10, 20]), pos = r.pick([80, 90, 95]), fals = r.pick([5, 10, 20]);
+    const num = sick * pos, den = sick * pos + (100 - sick) * fals, res = F(num, den);
+    const wrong = [F(pos, pos + fals), F(num, 10000), F(sick, 100), F(den, 10000)].filter((v) => v.n !== res.n || v.d !== res.d);
+    return made(`Một bệnh có $${sick}\\%$ dân số mắc. Xét nghiệm cho kết quả dương tính với $${pos}\\%$ số người mắc bệnh và với $${fals}\\%$ số người không mắc bệnh. Chọn ngẫu nhiên một người có kết quả dương tính. Xác suất người đó thật sự mắc bệnh là`, fracs(res, wrong),
+      [`Gọi $A$ là biến cố "mắc bệnh", $B$ là biến cố "dương tính": $P(A)=\\dfrac{${sick}}{100}$, $P(B\\mid A)=\\dfrac{${pos}}{100}$, $P(B\\mid\\bar A)=\\dfrac{${fals}}{100}$.`, `Xác suất toàn phần: $P(B)=\\dfrac{${sick}\\cdot ${pos}+${100 - sick}\\cdot ${fals}}{10000}=\\dfrac{${den}}{10000}$.`, `Công thức Bayes: $P(A\\mid B)=\\dfrac{${num}}{${den}}=${res.tex()}$.`],
+      `Rational(${num}, ${den})`, res.sym());
+  } },
+  { key: "giaodiem", make: (r) => {
+    const I = [r.int(-5, 5), r.int(-5, 5), r.int(-5, 5)] as const, u = [r.nz(-3, 3), r.nz(-3, 3), r.nz(-3, 3)] as const, t0 = r.nz(-3, 3);
+    let n = [r.nz(-3, 3), r.int(-3, 3), r.nz(-3, 3)] as [number, number, number];
+    while (n[0] * u[0] + n[1] * u[1] + n[2] * u[2] === 0) n = [r.nz(-3, 3), r.int(-3, 3), r.nz(-3, 3)];
+    const P = [I[0] - t0 * u[0], I[1] - t0 * u[1], I[2] - t0 * u[2]] as const, d = -(n[0] * I[0] + n[1] * I[1] + n[2] * I[2]), sum = I[0] + I[1] + I[2];
+    const coef = n[0] * u[0] + n[1] * u[1] + n[2] * u[2], rest = n[0] * P[0] + n[1] * P[1] + n[2] * P[2] + d;
+    return made(`Trong không gian $Oxyz$, cho đường thẳng $d:\\ ${dir("x", P[0], u[0])}=${dir("y", P[1], u[1])}=${dir("z", P[2], u[2])}$ và mặt phẳng $(P):\\ ${lin([[n[0], "x"], [n[1], "y"], [n[2], "z"], [d, ""]])}=0$. Gọi $I$ là giao điểm của $d$ và $(P)$. Tổng $x_I+y_I+z_I$ bằng`,
+      nums(sum, [I[0] * I[1] * I[2], P[0] + P[1] + P[2], t0, -sum]),
+      [`Tham số hóa $d$: $x=${lin([[P[0], ""], [u[0], "t"]])}$, $y=${lin([[P[1], ""], [u[1], "t"]])}$, $z=${lin([[P[2], ""], [u[2], "t"]])}$.`, `Thay vào $(P)$: $${lin([[coef, "t"], [rest, ""]])}=0$ nên $t=${t0}$, và $I(${I.join(";")})$.`, `$x_I+y_I+z_I=${sum}$.`],
+      `solve(${n[0]}*(${P[0]}+${u[0]}*x)+(${n[1]})*(${P[1]}+${u[1]}*x)+(${n[2]})*(${P[2]}+${u[2]}*x)+(${d}), x)[0]*(${u[0]}+${u[1]}+${u[2]})+(${P[0]})+(${P[1]})+(${P[2]})`, String(sum));
+  } },
+  { key: "bbtcucdai", make: (r) => {
+    const a = r.int(-3, 1), c = r.int(-5, 5), t = bbt(a, a + 2 * r.int(1, 2), c);
+    return made(`Cho hàm số $y=f(x)$ có bảng biến thiên như sau: $${t.table}$. Hàm số đạt cực đại tại điểm $x$ bằng`, nums(t.a, [t.b, t.M, t.m, -t.a]),
+      ["Cực đại nằm ở chỗ mũi tên đi lên chuyển sang đi xuống, tức là chỗ $f'(x)$ đổi dấu từ dương sang âm.", `Trong bảng, dấu $+$ chuyển sang dấu $-$ khi đi qua $x=${t.a}$.`, `Hàm số đạt cực đại tại $x=${t.a}$ với giá trị cực đại $${t.M}$.`],
+      `Min(*solve(diff(${bbtSympy(t.a, t.b, t.c)}, x), x))`, String(t.a));
+  } },
+  { key: "bbtnghiem", make: (r) => {
+    const a = r.int(-3, 1), c = r.int(-5, 5), t = bbt(a, a + 2 * r.int(1, 2), c), kind = r.int(0, 3);
+    const k = kind === 0 ? t.m + 1 : kind === 1 ? t.M : kind === 2 ? t.M + r.int(1, 3) : t.m - r.int(1, 3);
+    const count = kind === 0 ? 3 : kind === 1 ? 2 : 1;
+    return made(`Cho hàm số $y=f(x)$ có bảng biến thiên như sau: $${t.table}$. Số nghiệm của phương trình $f(x)=${k}$ là`, nums(count, [0, 1, 2, 3, 4], m, 0),
+      [`Nghiệm của $f(x)=${k}$ là hoành độ giao điểm của đồ thị với đường thẳng $y=${k}$.`, `Giá trị cực đại là $${t.M}$ và giá trị cực tiểu là $${t.m}$, nên so sánh $${k}$ với hai giá trị này.`, `Đường thẳng $y=${k}$ cắt đồ thị tại $${count}$ điểm.`],
+      `len(set(Poly(${bbtSympy(t.a, t.b, t.c)}-(${k}), x).real_roots()))`, String(count));
+  } },
+  { key: "dothicucdai", make: (r) => {
+    const a = r.int(-3, 1), c = r.int(-5, 5), t = bbt(a, a + 2 * r.int(1, 2), c);
+    return made(`Cho hàm số bậc ba $y=f(x)$ có đồ thị như hình vẽ: ${t.plot} Hàm số đạt cực đại tại điểm $x$ bằng`, nums(t.a, [t.b, t.M, t.m, -t.a]),
+      ["Cực đại là điểm đồ thị đi lên rồi bắt đầu đi xuống, tức là đỉnh cao nhất trong một khoảng quanh nó.", `Trên hình, đỉnh bên trái có hoành độ $x=${t.a}$ và đỉnh bên phải có hoành độ $x=${t.b}$.`, `Đỉnh bên trái là điểm cực đại nên hàm số đạt cực đại tại $x=${t.a}$.`],
+      `Min(*solve(diff(${bbtSympy(t.a, t.b, t.c)}, x), x))`, String(t.a));
+  } },
+  { key: "dothinghiem", make: (r) => {
+    const a = r.int(-3, 1), c = r.int(-5, 5), t = bbt(a, a + 2 * r.int(1, 2), c), kind = r.int(0, 3);
+    const k = kind === 0 ? t.m + 1 : kind === 1 ? t.M : kind === 2 ? t.M + r.int(1, 3) : t.m - r.int(1, 3);
+    const count = kind === 0 ? 3 : kind === 1 ? 2 : 1;
+    return made(`Cho hàm số bậc ba $y=f(x)$ có đồ thị như hình vẽ: ${t.plot} Số nghiệm thực phân biệt của phương trình $f(x)=${k}$ là`, nums(count, [0, 1, 2, 3, 4], m, 0),
+      [`Nghiệm của $f(x)=${k}$ là hoành độ giao điểm của đồ thị với đường thẳng nằm ngang $y=${k}$.`, `Đọc trên hình: đỉnh cao có tung độ $${t.M}$ và đỉnh thấp có tung độ $${t.m}$; so sánh $${k}$ với hai giá trị này.`, `Đường thẳng $y=${k}$ cắt đồ thị tại $${count}$ điểm phân biệt.`],
+      `len(set(Poly(${bbtSympy(t.a, t.b, t.c)}-(${k}), x).real_roots()))`, String(count));
+  } },
+  { key: "dothipttcd", make: (r) => {
+    const p = r.nz(-3, 3), h = r.nz(-3, 3), k = r.nz(-2, 2) * (Math.abs(p) === 1 ? 1 : 1);
+    return made(`Cho hàm số $y=f(x)$ có đồ thị như hình vẽ: {{plotr:${h},${k - h * p},1,${-p}|-6|6|-6|6}} Đồ thị có tiệm cận đứng là đường thẳng $x=a$. Giá trị của $a$ bằng`, nums(p, [-p, h, -h, p + 1]),
+      ["Tiệm cận đứng là đường thẳng đứng nét đứt mà hai nhánh của đồ thị tiến sát nhưng không cắt.", `Trên hình, đường thẳng đứng nét đứt cắt trục hoành tại điểm có hoành độ $${p}$.`, `Vậy tiệm cận đứng là $x=${p}$ và $a=${p}$.`],
+      `solve(x-(${p}), x)[0]`, String(p));
+  } },
+  { key: "dothipttcn", make: (r) => {
+    const p = r.nz(-3, 3), h = r.nz(-3, 3), k = r.nz(-2, 2);
+    return made(`Cho hàm số $y=f(x)$ có đồ thị như hình vẽ: {{plotr:${h},${k - h * p},1,${-p}|-6|6|-6|6}} Đồ thị có tiệm cận ngang là đường thẳng $y=b$. Giá trị của $b$ bằng`, nums(h, [-h, p, -p, h + 1]),
+      ["Tiệm cận ngang là đường nằm ngang nét đứt mà hai nhánh tiến sát khi $x$ rất lớn hoặc rất nhỏ.", `Trên hình, đường nằm ngang nét đứt đi qua điểm có tung độ $${h}$.`, `Vậy tiệm cận ngang là $y=${h}$ và $b=${h}$.`],
+      `limit((${h}*x+(${k - h * p}))/(x-(${p})), x, oo)`, String(h));
+  } },
+  { key: "dothiptdbien", make: (r) => {
+    const p = r.nz(-3, 3), h = r.nz(-3, 3), k = r.nz(-2, 2);
+    const up = k < 0;
+    return made(`Cho hàm số $y=f(x)$ có đồ thị như hình vẽ: {{plotr:${h},${k - h * p},1,${-p}|-6|6|-6|6}} Mệnh đề nào dưới đây đúng?`,
+      { right: up ? `Hàm số đồng biến trên mỗi khoảng $(-\\infty;\\ ${p})$ và $(${p};\\ +\\infty)$.` : `Hàm số nghịch biến trên mỗi khoảng $(-\\infty;\\ ${p})$ và $(${p};\\ +\\infty)$.`,
+        wrong: [up ? `Hàm số nghịch biến trên mỗi khoảng $(-\\infty;\\ ${p})$ và $(${p};\\ +\\infty)$.` : `Hàm số đồng biến trên mỗi khoảng $(-\\infty;\\ ${p})$ và $(${p};\\ +\\infty)$.`, `Hàm số đồng biến trên $\\mathbb{R}$.`, `Hàm số nghịch biến trên $\\mathbb{R}$.`] },
+      [`Hàm số không xác định tại $x=${p}$ nên chỉ xét trên từng khoảng, không nói trên $\\mathbb{R}$.`, `Trên mỗi nhánh, đi từ trái sang phải thì đồ thị đi ${up ? "lên" : "xuống"}.`, `Vậy hàm số ${up ? "đồng" : "nghịch"} biến trên mỗi khoảng xác định.`],
+      `diff((${h}*x+(${k - h * p}))/(x-(${p})), x).subs(x, ${p + 1})`, String(-k));
+  } },
+  { key: "dothib4cuctieu", make: (r) => {
+    const k = r.int(1, 3), c = r.int(-3, 3), lo = c - k * k, w = Math.ceil(Math.sqrt(k)) + 2;
+    return made(`Cho hàm số trùng phương $y=f(x)$ có đồ thị như hình vẽ: {{plot:1,0,${-2 * k},0,${c}|${-w}|${w}|${lo - 3}|${c + 4}}} Giá trị cực tiểu của hàm số bằng`, nums(lo, [c, -c, k, -k]),
+      ["Cực tiểu là điểm thấp nhất trong một khoảng quanh nó, và giá trị cực tiểu là tung độ của điểm đó.", `Trên hình, hai điểm thấp nhất đối xứng nhau qua trục tung và có tung độ $${lo}$, còn điểm giữa là cực đại có tung độ $${c}$.`, `Vậy giá trị cực tiểu của hàm số bằng $${lo}$.`],
+      `(x**4-2*${k}*x**2+(${c})).subs(x, sqrt(${k}))`, String(lo));
+  } },
+  { key: "dothib4nghiem", make: (r) => {
+    const k = r.int(1, 3), c = r.int(-3, 3), lo = c - k * k, w = Math.ceil(Math.sqrt(k)) + 2, kind = r.int(0, 4);
+    const m0 = kind === 0 ? c + r.int(1, 2) : kind === 1 ? c : kind === 2 ? lo + 1 : kind === 3 ? lo : lo - r.int(1, 2);
+    const count = kind === 0 ? 2 : kind === 1 ? 3 : kind === 2 ? 4 : kind === 3 ? 2 : 0;
+    return made(`Cho hàm số trùng phương $y=f(x)$ có đồ thị như hình vẽ: {{plot:1,0,${-2 * k},0,${c}|${-w}|${w}|${lo - 3}|${c + 4}}} Số nghiệm thực phân biệt của phương trình $f(x)=${m0}$ là`, nums(count, [0, 1, 2, 3, 4], m, 0),
+      [`Nghiệm của $f(x)=${m0}$ là hoành độ giao điểm của đồ thị với đường thẳng nằm ngang $y=${m0}$.`, `Đọc trên hình: cực đại có tung độ $${c}$ và hai cực tiểu có tung độ $${lo}$; so sánh $${m0}$ với hai giá trị này.`, `Đường thẳng $y=${m0}$ cắt đồ thị tại $${count}$ điểm phân biệt.`],
+      `len(Poly(x**4-2*${k}*x**2+(${c})-(${m0}), x).sqf_part().real_roots())`, String(count));
+  } },
+  { key: "dothigiao", make: (r) => {
+    const a = r.int(-3, 1), c = r.int(-3, 3), t = bbt(a, a + 2 * r.int(1, 2), c);
+    const s = (t.a + t.b) / 2, k0 = -((t.b - t.a) ** 2) / 2, n0 = t.M - k0 * t.a, d = r.pick([0, 0, 0, 2, -2, 3]);
+    const B = -3 * s, C = 3 * t.a * t.b - k0, D = c - n0 - d;
+    const disc = 18 * B * C * D - 4 * B ** 3 * D + B * B * C * C - 4 * C ** 3 - 27 * D * D;
+    const count = disc > 0 ? 3 : disc === 0 ? 2 : 1;
+    return made(`Cho hàm số bậc ba $y=f(x)$ và đường thẳng $y=g(x)$ có đồ thị như hình vẽ (đường nét đứt là đường thẳng): {{plot:1,${-3 * s},${3 * t.a * t.b},${c}|${t.a - 3}|${t.b + 3}|${Math.floor(t.m) - 6}|${Math.ceil(t.M) + 6}|${k0},${n0 + d}}} Số nghiệm thực phân biệt của phương trình $f(x)=g(x)$ là`, nums(count, [0, 1, 2, 3, 4], m, 0),
+      ["Nghiệm của $f(x)=g(x)$ là hoành độ các giao điểm của hai đồ thị.", "Đếm số điểm chung của đường cong liền nét và đường thẳng nét đứt trên hình.", `Hai đồ thị có $${count}$ điểm chung nên phương trình có $${count}$ nghiệm phân biệt.`],
+      `len(Poly(${bbtSympy(t.a, t.b, t.c)}-(${k0}*x+${n0 + d}), x).sqf_part().real_roots())`, String(count));
+  } },
+  { key: "dothigiaohd", make: (r) => {
+    const a = r.int(-3, 1), c = r.int(-3, 3), t = bbt(a, a + 2 * r.int(1, 2), c);
+    const s = (t.a + t.b) / 2, k0 = -((t.b - t.a) ** 2) / 2, n0 = t.M - k0 * t.a;
+    return made(`Cho hàm số bậc ba $y=f(x)$ và đường thẳng $y=g(x)$ có đồ thị như hình vẽ (đường nét đứt là đường thẳng): {{plot:1,${-3 * s},${3 * t.a * t.b},${c}|${t.a - 3}|${t.b + 3}|${Math.floor(t.m) - 6}|${Math.ceil(t.M) + 6}|${k0},${n0}}} Hai đồ thị cắt nhau tại ba điểm, hai điểm trong đó có hoành độ $${t.a}$ và $${t.b}$. Hoành độ của giao điểm còn lại là`, nums(s, [t.a, t.b, -s, s + 1]),
+      ["Ba hoành độ giao điểm là ba nghiệm của phương trình bậc ba $f(x)-g(x)=0$, và tổng ba nghiệm bằng $-\\frac{b}{a}$ với $a=1$.", `Tổng ba hoành độ bằng $${3 * s}$, đọc từ hệ số của $x^2$ trong $f(x)$.`, `Hoành độ còn lại là $${3 * s}-(${t.a})-(${t.b})=${s}$.`],
+      `Rational(3*(${t.a}+${t.b}),2)-(${t.a})-(${t.b})`, String(s));
+  } },
+  { key: "tdiemoabc", make: (r) => {
+    let a = 1, b = 1, c = 1;
+    do {
+      a = r.int(1, 6);
+      b = r.int(1, 6);
+      c = r.int(1, 6);
+    } while ((a * b * c) % 6 !== 0 || (a === b && b === c));
+    const big = lcm(lcm(a, b), c), res = F(a * b * c, 6);
+    return made(`Trong không gian $Oxyz$, mặt phẳng $(P):\\ ${lin([[big / a, "x"], [big / b, "y"], [big / c, "z"], [-big, ""]])}=0$ cắt ba trục tọa độ tại $A$, $B$, $C$. Thể tích khối tứ diện $OABC$ bằng`, nums(res.n / res.d, [a * b * c, a + b + c, (a * b * c) / 3, (a * b * c) / 2]),
+      [`Cho hai tọa độ bằng $0$: $A(${a};0;0)$, $B(0;${b};0)$, $C(0;0;${c})$.`, "$OA$, $OB$, $OC$ đôi một vuông góc nên $V=\\dfrac{1}{6}\\cdot OA\\cdot OB\\cdot OC$.", `$V=\\dfrac{1}{6}\\cdot ${a}\\cdot ${b}\\cdot ${c}=${res.tex()}$.`],
+      `Rational(${a}*${b}*${c}, 6)`, res.sym());
+  } },
+];
+
+export const advancedTemplateKeys = new Set(grade12Hard.map(template => template.key));
+
 /** Chủ đề THPT theo chương; mỗi mẫu lớp 10–12 thuộc đúng một chủ đề. */
 export const thptTopics: { id: string; grade: number; vi: string; en: string; keys: string[] }[] = [
   { id: "g10-tap-hop", grade: 10, vi: "Mệnh đề và tập hợp", en: "Sets", keys: ["taphop"] },
@@ -1127,11 +1359,12 @@ export const thptTopics: { id: string; grade: number; vi: string; en: string; ke
   { id: "g11-mu-log", grade: 11, vi: "Mũ và logarit", en: "Exponents and logarithms", keys: ["log", "mu", "loghieu"] },
   { id: "g11-dao-ham", grade: 11, vi: "Đạo hàm", en: "Derivatives", keys: ["daoham", "daohamhop"] },
   { id: "g11-xac-suat", grade: 11, vi: "Xác suất", en: "Probability", keys: ["xsdoclap", "xscodien"] },
-  { id: "g12-ung-dung", grade: 12, vi: "Ứng dụng đạo hàm", en: "Applications of derivatives", keys: ["cucdai", "dongbien", "gtln"] },
+  { id: "g12-ung-dung", grade: 12, vi: "Ứng dụng đạo hàm", en: "Applications of derivatives", keys: ["cucdai", "dongbien", "gtln", "thamsodb", "cucdaim", "cuctrinhi", "hopkhongnap", "bbtcucdai", "bbtnghiem", "dothicucdai", "dothinghiem", "dothipttcd", "dothipttcn", "dothiptdbien", "dothib4cuctieu", "dothib4nghiem", "dothigiao", "dothigiaohd"] },
   { id: "g12-tiem-can", grade: 12, vi: "Tiệm cận", en: "Asymptotes", keys: ["tcngang", "tcdung"] },
-  { id: "g12-tich-phan", grade: 12, vi: "Nguyên hàm và tích phân", en: "Antiderivatives and integrals", keys: ["nguyenham", "tp1", "tp2", "dientich"] },
-  { id: "g12-khong-gian", grade: 12, vi: "Tọa độ trong không gian", en: "Space coordinates", keys: ["kc3d", "kcmp", "matcau", "vuonggoc", "ptmp"] },
-  { id: "g12-xac-suat", grade: 12, vi: "Xác suất có điều kiện", en: "Conditional probability", keys: ["dieukien"] },
+  { id: "g12-tich-phan", grade: 12, vi: "Nguyên hàm và tích phân", en: "Antiderivatives and integrals", keys: ["nguyenham", "tp1", "tp2", "dientich", "tpdoibien", "tpphanh"] },
+  { id: "g12-khong-gian", grade: 12, vi: "Tọa độ trong không gian", en: "Space coordinates", keys: ["kc3d", "kcmp", "matcau", "vuonggoc", "ptmp", "giaodiem", "tdiemoabc"] },
+  { id: "g12-xac-suat", grade: 12, vi: "Xác suất có điều kiện", en: "Conditional probability", keys: ["dieukien", "bayes"] },
+  { id: "g12-khoi", grade: 12, vi: "Khối đa diện", en: "Solids", keys: ["chopvuong", "tdiencb", "langtru"] },
 ];
 
 /* ---------- lắp ráp ---------- */
@@ -1139,7 +1372,7 @@ export const thptTopics: { id: string; grade: number; vi: string; en: string; ke
 const gradeTemplates: Record<number, Template[]> = {
   1: grade1, 2: grade2, 3: grade3, 4: grade4, 5: grade5, 6: grade6,
   7: grade7, 8: grade8, 9: grade9,
-  10: [...grade10, ...grade10More], 11: [...grade11, ...grade11More], 12: [...grade12, ...grade12More],
+  10: [...grade10, ...grade10More], 11: [...grade11, ...grade11More], 12: [...grade12, ...grade12More, ...grade12Hard],
 };
 
 function build(grade: number, taken: Set<string>): GradeQuestion[] {
@@ -1167,6 +1400,7 @@ function build(grade: number, taken: Set<string>): GradeQuestion[] {
       out.push({
         id: `l${grade}-${template.key}-${seen.size}`,
         grade,
+        en: item.en,
         prompt: item.prompt,
         choices: choices as [string, string, string, string],
         answer,
@@ -1180,12 +1414,12 @@ function build(grade: number, taken: Set<string>): GradeQuestion[] {
 }
 
 /** Câu sinh cho các lớp `grades`; bỏ qua đề trùng với câu viết tay `existing` cùng lớp.
- * Lớp 1–9 có 10 mẫu (100 câu), lớp 10–12 có 15 mẫu (150 câu). */
+ * Lớp 1–3 có 12 mẫu, lớp 4–9 có 10 mẫu, lớp 10–12 có 15 mẫu. */
 export function generatePractice(existing: readonly GradeQuestion[], grades: readonly number[]): GradeQuestion[] {
   return grades.flatMap((grade) => build(grade, new Set(existing.filter((item) => item.grade === grade).map((item) => item.prompt))));
 }
 
-/** Mẫu sinh ra câu `id`, ví dụ `l10-dinh-3` → `dinh`. */
+/** Cả `l10-dinh-3` và `quick-l10-dinh-3` đều thuộc mẫu `dinh`. */
 export function templateKeyOf(id: string): string {
-  return /^l\d+-(.+)-\d+$/.exec(id)?.[1] ?? "";
+  return /^l\d+-(.+)-\d+$/.exec(originalPracticeId(id))?.[1] ?? "";
 }

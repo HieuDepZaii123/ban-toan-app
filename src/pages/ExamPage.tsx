@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { prefersCalmMotion } from "../lib/displayPrefs.ts";
 import { isRecord } from "../lib/isRecord.ts";
 import { decimalComma } from "../lib/format.ts";
 import { A } from "../lib/route.tsx";
@@ -132,13 +133,20 @@ export function ExamPage() {
         "Built like the real paper: 12 multiple choice, 4 true/false, 6 short answer, 90 minutes, scored out of 10 on the Ministry's scale. Every start draws a new paper.",
       )}
     >
+      <p className="lecture-note exam-source">
+        {t(
+          lang,
+          "Căn cứ: cấu trúc định dạng đề thi tốt nghiệp THPT áp dụng từ kỳ thi năm 2025 (Quyết định 764/QĐ-BGDĐT ngày 8/3/2024 của Bộ Giáo dục và Đào tạo). Đây là đề luyện do Bàn Toán soạn và rút ngẫu nhiên từ ngân hàng câu của Bàn Toán, không phải đề của Bộ; điểm ở đây chỉ để tự ước lượng.",
+          "Basis: the THPT graduation exam format in force since the 2025 exam (Decision 764/QĐ-BGDĐT of 8 March 2024, Ministry of Education and Training). These are practice papers written by Bàn Toán and drawn at random from its own question bank, not Ministry papers; the score is only an estimate for yourself.",
+        )}
+      </p>
       {saved.last ? <Result finished={saved.last} /> : null}
       <section className="exam-intro" aria-labelledby="exam-how">
         <h2 id="exam-how">{t(lang, "Cách chấm", "Scoring")}</h2>
         <ul>
           <li>{t(lang, "Phần I: 12 câu × 0,25 điểm = 3 điểm.", "Part I: 12 questions × 0.25 = 3 points.")}</li>
           <li>{t(lang, "Phần II: 4 câu, mỗi câu 4 ý. Đúng 1 ý được 0,1; 2 ý 0,25; 3 ý 0,5; cả 4 ý 1 điểm. Tối đa 4 điểm.", "Part II: 4 questions of 4 statements. 1 right earns 0.1, 2 earn 0.25, 3 earn 0.5, all 4 earn 1 point. 4 points in all.")}</li>
-          <li>{t(lang, "Phần III: 6 câu × 0,5 điểm = 3 điểm. Ghi một số, dấu phẩy thập phân, tối đa 4 chữ số.", "Part III: 6 questions × 0.5 = 3 points. Write one number, at most 4 digits.")}</li>
+          <li>{t(lang, "Phần III: 6 câu × 0,5 điểm = 3 điểm. Ghi một số, dấu phẩy thập phân, tối đa 4 chữ số. Trên phiếu thi thật, mỗi đáp án tô tối đa 4 ký tự, tính cả dấu trừ và dấu phẩy.", "Part III: 6 questions × 0.5 = 3 points. Write one number, at most 4 digits. On the real answer sheet each answer takes at most 4 characters, counting the minus sign and the decimal comma.")}</li>
         </ul>
         {canStart ? (
           <p>
@@ -183,7 +191,70 @@ export function ExamPage() {
           </table>
         </section>
       ) : null}
+      {premium.kind === "active" && saved.history.length >= 2 ? <ScoreTrend history={saved.history} /> : null}
     </PageFrame>
+  );
+}
+
+function ScoreTrend({ history }: { history: HistoryRow[] }) {
+  const lang = useLang();
+  const rows = [...history].sort((a, b) => a.at - b.at).slice(-10);
+  const first = rows[0]!;
+  const last = rows[rows.length - 1]!;
+  const left = 44;
+  const right = 536;
+  const top = 18;
+  const bottom = 164;
+  const points = rows.map((row, index) => ({
+    row,
+    x: left + (index / (rows.length - 1)) * (right - left),
+    y: top + ((10 - row.total) / 10) * (bottom - top),
+  }));
+  const line = points.map((point) => `${point.x},${point.y}`).join(" ");
+  const delta = last.total - first.total;
+  const deltaText = delta > 0
+    ? t(lang, `Tăng ${decimalComma(delta, lang)} điểm`, `Up ${decimalComma(delta, lang)} points`)
+    : delta < 0
+      ? t(lang, `Giảm ${decimalComma(Math.abs(delta), lang)} điểm`, `Down ${decimalComma(Math.abs(delta), lang)} points`)
+      : t(lang, "Không đổi", "No change");
+
+  return (
+    <section className="exam-trend" aria-labelledby="exam-trend-title">
+      <div className="exam-trend-heading">
+        <h2 id="exam-trend-title">{t(lang, "Tiến bộ qua các lần thi", "Score progress")}</h2>
+        <p>{t(lang, `Điểm tổng · ${rows.length} đề gần nhất`, `Total score · last ${rows.length} papers`)} — <b>{deltaText}</b></p>
+      </div>
+      <svg
+        viewBox="0 0 560 194"
+        role="img"
+        aria-label={t(
+          lang,
+          `Biểu đồ điểm tổng qua ${rows.length} đề, từ ${decimalComma(first.total, lang)} đến ${decimalComma(last.total, lang)} trên 10.`,
+          `Total scores across ${rows.length} papers, from ${decimalComma(first.total, lang)} to ${decimalComma(last.total, lang)} out of 10.`,
+        )}
+      >
+        {[0, 2, 4, 6, 8, 10].map((score) => {
+          const y = top + ((10 - score) / 10) * (bottom - top);
+          return (
+            <g key={score}>
+              <line x1={left} y1={y} x2={right} y2={y} className="exam-trend-grid" />
+              <text x={left - 10} y={y + 4} textAnchor="end" className="exam-trend-label">{score}</text>
+            </g>
+          );
+        })}
+        <polyline points={line} className="exam-trend-line" />
+        {points.map(({ row, x, y }, index) => (
+          <g key={row.at} data-score-point={row.total}>
+            <circle cx={x} cy={y} r="5" className="exam-trend-point" />
+            {index === 0 || index === points.length - 1 || index % 2 === 0 ? (
+              <text x={x} y={bottom + 20} textAnchor="middle" className="exam-trend-label exam-trend-date">
+                {new Date(row.at).toLocaleDateString(lang === "vi" ? "vi-VN" : "en-GB", { day: "numeric", month: "short" })}
+              </text>
+            ) : null}
+          </g>
+        ))}
+      </svg>
+    </section>
   );
 }
 
@@ -218,7 +289,7 @@ function SittingView({ sitting, onChange, onFinish, onStart }: { sitting: Sittin
 
   useEffect(() => {
     if (!walked.current) return;
-    cards.current.get(cursor)?.scrollIntoView?.({ block: "center", behavior: "smooth" });
+    cards.current.get(cursor)?.scrollIntoView?.({ block: "center", behavior: prefersCalmMotion() ? "instant" : "smooth" });
   }, [cursor]);
 
   useEffect(() => {
@@ -286,7 +357,7 @@ function SittingView({ sitting, onChange, onFinish, onStart }: { sitting: Sittin
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [answers, cursor, onChange, onStart, slots, sitting]);
+  }, [answers, cursor, onChange, onFinish, onStart, slots, sitting]);
 
   function cardRef(index: number) {
     return (node: HTMLElement | null) => {
@@ -393,7 +464,8 @@ function SittingView({ sitting, onChange, onFinish, onStart }: { sitting: Sittin
 /** Pointer from the result to the mistake review plan, with how many questions wait there today. */
 function ReviewLink() {
   const lang = useLang();
-  const plan = useMemo(() => schedule(loadReview(), Date.now()), []);
+  const [today] = useState(() => Date.now());
+  const plan = useMemo(() => schedule(loadReview(), today), [today]);
   if (plan.total === 0) return null;
   return (
     <p className="exam-2025">

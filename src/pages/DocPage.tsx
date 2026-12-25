@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import "katex/dist/katex.min.css";
-import regularUrl from "../docs/fonts/Sans-Regular.ttf";
-import boldUrl from "../docs/fonts/Sans-Bold.ttf";
-import italicUrl from "../docs/fonts/Sans-Italic.ttf";
+import { exportDoc } from "../docs/exportFile.ts";
 import { downloadBytes } from "../docs/download.ts";
 import { clearDocDraft, readDocDraft, writeDocDraft } from "../docs/draft.ts";
 import { docSamples } from "../docs/samples.ts";
+import { FigureInsert } from "../docs/FigureInsert.tsx";
+import "../docs/figures.css";
 import { renderDoc } from "../docs/render.ts";
 import { t } from "../lib/text.ts";
 import { PageFrame } from "../ui/PageFrame.tsx";
@@ -26,6 +25,7 @@ export function DocPage() {
   const [sampleId, setSampleId] = useState("");
   const [note, setNote] = useState("");
   const [confirmClear, setConfirmClear] = useState(false);
+  const [figureOpen, setFigureOpen] = useState(false);
 
   useEffect(() => {
     document.title = t(lang, "Soạn tài liệu · Bàn Toán", "Documents · Bàn Toán");
@@ -57,6 +57,19 @@ export function DocPage() {
     apply(next, start + before.length + picked.length);
   }
 
+  function insertLine(line: string) {
+    const el = area.current;
+    const at = el ? el.selectionEnd : text.length;
+    const before = text.slice(0, at);
+    const after = text.slice(at);
+    const lead = before === "" || before.endsWith("\n\n") ? "" : before.endsWith("\n") ? "\n" : "\n\n";
+    const tail = after.startsWith("\n") ? "\n" : "\n\n";
+    const next = before + lead + line + tail + after.replace(/^\n/, "");
+    apply(next, (before + lead + line).length);
+    setFigureOpen(false);
+    setNote(t(lang, "Đã chèn hình. Sửa mô tả trong dòng [[Hình: ...]] thì hình đổi theo.", "Figure inserted. Edit the description inside [[Hình: ...]] and the figure follows."));
+  }
+
   function markLines(mark: (line: string, index: number) => string) {
     const el = area.current;
     if (!el) return;
@@ -64,26 +77,14 @@ export function DocPage() {
     apply(changed.next, changed.cursor);
   }
 
-  async function fontBytes(url: string): Promise<Uint8Array> {
-    const response = await fetch(url);
-    if (!response.ok) throw new Error("font");
-    return new Uint8Array(await response.arrayBuffer());
-  }
-
   async function exportFile(kind: "pdf" | "txt" | "docx") {
-    const filename = kind === "pdf" ? "ban-toan.pdf" : kind === "txt" ? "ban-toan.txt" : "ban-toan.docx";
+    const filename = `ban-toan.${kind}`;
     try {
       if (kind === "txt") {
         const { docToTxt } = await import("../docs/plain.ts");
         downloadBytes(docToTxt(text), filename, "text/plain;charset=utf-8");
-      } else if (kind === "docx") {
-        const { docToDocx } = await import("../docs/docx.ts");
-        downloadBytes(docToDocx(text), filename, "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
       } else {
-        const { buildPdf } = await import("../docs/pdf.ts");
-        const [regular, bold, italic] = await Promise.all([fontBytes(regularUrl), fontBytes(boldUrl), fontBytes(italicUrl)]);
-        const bytes = await buildPdf(text, { regular, bold, italic });
-        downloadBytes(bytes, filename, "application/pdf");
+        await exportDoc(kind, text, "ban-toan");
       }
       setNote(t(lang, `Đã tải ${filename}. Đây là tệp tải thẳng, không phải hộp thoại in.`, `Downloaded ${filename}. This is a file download, not the print dialog.`));
     } catch {
@@ -112,7 +113,7 @@ export function DocPage() {
     <PageFrame
       kicker={t(lang, "Soạn tài liệu", "Documents")}
       title={t(lang, "Soạn tài liệu", "Write a document")}
-      lead={t(lang, "Gõ tiếng Việt thoải mái. Đậm, nghiêng, tiêu đề và danh sách nằm trên thanh. Công thức đặt trong $...$ hoặc $$...$$. Lưu giữ chữ khi đổi trang. Xuất PDF, TXT hoặc Word đúng bản đang soạn, kể cả mẫu đang mở.", "Type in Vietnamese. Bold, italic, headings, and lists are on the toolbar. Put formulas in $...$ or $$...$$. Save keeps the text across pages. Export PDF, TXT, or Word for the draft you are writing, including an open sample.")}
+      lead={t(lang, "Gõ tiếng Việt thoải mái. Đậm, nghiêng, tiêu đề và danh sách nằm trên thanh. Công thức đặt trong $...$ hoặc $$...$$. Nút Chèn hình vẽ tam giác, đồ thị, trục số hay biểu đồ từ mô tả. Lưu giữ chữ khi đổi trang. Xuất PDF, TXT hoặc Word đúng bản đang soạn, kể cả mẫu đang mở.", "Type in Vietnamese. Bold, italic, headings, and lists are on the toolbar. Put formulas in $...$ or $$...$$. Insert figure draws triangles, graphs, number lines or charts from a description. Save keeps the text across pages. Export PDF, TXT, or Word for the draft you are writing, including an open sample.")}
     >
       <div className="doc-tools">
         <label>
@@ -139,6 +140,7 @@ export function DocPage() {
         <button type="button" className="text-btn" onClick={() => wrap("*", "*")}>{t(lang, "Nghiêng", "Italic")}</button>
         <button type="button" className="text-btn" onClick={() => markLines((line) => /^[-•] /.test(line) ? line : `- ${line}`)}>{t(lang, "Danh sách", "Bullet list")}</button>
         <button type="button" className="text-btn" onClick={() => markLines((line, index) => /^\d+\. /.test(line) ? line : `${index + 1}. ${line}`)}>{t(lang, "Danh sách số", "Numbered list")}</button>
+        <button type="button" className="text-btn" aria-expanded={figureOpen} onClick={() => setFigureOpen(!figureOpen)}>{t(lang, "Chèn hình", "Insert figure")}</button>
         <button type="button" className="text-btn" id="soan-luu" onClick={save}>{t(lang, "Lưu", "Save")}</button>
         {confirmClear ? (
           <span className="doc-confirm" role="group" aria-label={t(lang, "Xác nhận xóa bản soạn", "Confirm clearing the draft")}>
@@ -157,6 +159,7 @@ export function DocPage() {
       </div>
       <p className="lecture-note" role="status">{note || t(lang, "PDF, TXT và DOCX tải thẳng trong trình duyệt. Xóa bản soạn chỉ xóa ô này.", "PDF, TXT, and DOCX download directly in the browser. Clear draft removes only this box.")}</p>
       <p className="lecture-note">{t(lang, "Chọn mẫu thì chữ mẫu vào ô soạn. Sửa tiếp tùy ý. Mẫu không gắn với bài học.", "Choosing a sample fills the editor. Edit it freely. Samples are not tied to a lesson.")}</p>
+      {figureOpen ? <FigureInsert onInsert={insertLine} onClose={() => setFigureOpen(false)} /> : null}
       <div className="doc-split">
         <label className="doc-source">
           {t(lang, "Bản soạn", "Draft")}

@@ -1,0 +1,184 @@
+﻿.geometryStudio {
+  padding: 12px 0;
+  line-height: 1.55;
+}
+.geometryStudio:fullscreen {
+  background: Canvas;
+  color: CanvasText;
+  overflow: auto;
+  padding: 1rem;
+}
+.studioGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(235px, 3fr);
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.geometryStudio aside {
+  border-inline-start: 2px solid #69aaa2;
+  padding-inline: 1rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.geometryStudio :is(input, select, button) {
+  font: inherit;
+  max-width: 100%;
+  min-height: 40px;
+  accent-color: var(--accent);
+}
+.geometryStudio :is(select, input, label) {
+  display: block;
+  width: 100%;
+  margin-block: 0.35rem;
+}
+.geometryStudio .coeff {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.geometryStudio summary,
+.geometryStudio button {
+  cursor: pointer;
+}
+.geometryStudio details {
+  margin-block: 0.7rem;
+}
+.geometryStudio svg text {
+  font: 600 13px system-ui;
+}
+.geometryStudio :focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+@media (max-width: 740px) {
+  .studioGrid {
+    grid-template-columns: 100%;
+  }
+  .geometryStudio aside {
+    border: 0;
+    border-top: 2px solid #69aaa2;
+    padding: 10px 0;
+  }
+  .geometryStudio .read-switch button {
+    min-height: 44px;
+  }
+}
+.compositeLayers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.compositeLayers button {
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 0.93rem;
+}
+.compositeLayers button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.compositeValues {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.compositeValues caption {
+  caption-side: top;
+  text-align: left;
+  font-size: 0.82rem;
+  opacity: 0.75;
+  padding-bottom: 4px;
+}
+.compositeValues th,
+.compositeValues td {
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.compositeValues td {
+  text-align: right;
+}
+.compositeChecks {
+  padding-inline-start: 1.1rem;
+  font-size: 0.93rem;
+}
+.compositeChecks small {
+  opacity: 0.7;
+}
+.compositeStudio aside h3 {
+  margin-block: 1rem 0.4rem;
+  font-size: 1rem;
+}
+.compositeLegend {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 6px 0 10px;
+  padding: 0;
+  font-size: 0.82rem;
+}
+.compositeLegend li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.compositeSwatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  display: inline-block;
+  flex: none;
+}
+
+
+.compositeStudio .movableVertex { cursor: grab; }
+.compositeStudio .vertexHit:focus-visible { stroke: var(--focus); stroke-width: 4px; outline: none; }
+.compositeStudio .movableVertex text { pointer-events: none; }
+.compositeStudio svg text { font: 700 16px system-ui; }
+.compositeStudio .layerToggle, .compositeStudio .layerGroupPicker { display: none; }
+.compositePresets { margin-bottom: 10px; }
+.compositeStudio .vertexPanel summary { font-weight: 600; padding: 10px 0; color: var(--accent); }
+.compositeStudio .vertexPanel input { margin: 0; }
+.compositeStudio .studioGrid > * { min-width: 0; }
+.compositeStudio .compositeLayers button[aria-pressed="true"] { color: var(--on-accent); }
+@media (max-width: 740px) {
+  .compositeStudio .layerToggle { display: block; }
+  .compositeStudio .layerGroupPicker { display: block; grid-column: 1/-1; }
+  .compositeStudio .compositeLayers .otherGroup { display: none; }
+  .compositeStudio .compositeLayers:not(.expanded) { display: none; }
+  .compositeStudio .compositeLayers.expanded { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .compositeStudio .compositeLayers button { border-radius: 10px; padding: 5px; overflow-wrap: anywhere; }
+  .compositeStudio .compositePresets { display: flex; gap: 5px; }
+  .compositeStudio .compositePresets button { padding: 6px 9px; }
+  .compositeStudio .compositeLegend { font-size: 0.78rem; gap: 4px 9px; }
+}
+.geometryStudio .cubeView { display: block; width: 100%; max-width: 540px; margin:auto; }
+.geometryStudio .cubeSection { display:flex; align-items:center; gap:1rem; }
+.geometryStudio .cubeSection svg { flex: 0 0 40%; max-width:112px; }
+.geometryStudio .cubeEquation { border-inline-start:3px solid var(--accent); padding:8px; background:var(--plot-bg); }
+.geometryStudio .cubeEquation small { display:block; }
+.geometryStudio .cubeMeasures {
+  width:100%; border-collapse:collapse; font-size:.875rem;
+  font-variant-numeric:tabular-nums; margin-block:.75rem;
+}
+.geometryStudio .cubeMeasures caption { text-align:start; padding-bottom:.4rem; }
+.geometryStudio .cubeMeasures :is(td,th) {
+  padding:.4rem .25rem; text-align:end; overflow-wrap:anywhere;
+  border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent);
+}
+.geometryStudio .cubeMeasures th:first-child { text-align:start; font-weight:500; }
+.geometryStudio .cubeMeasures tr > :nth-child(2) { background:var(--plot-bg); }
+.geometryStudio .figureAddress summary, .solid-construct summary { padding:10px 0; color:var(--accent); font-weight:600; }
+.geometryStudio .figureAddress input { font-size:.9rem; }
+.geometryStudio .figureAddress input, .geometryStudio select, .solid-construct input {
+  background:var(--plot-bg); color:var(--ink); border:1px solid var(--muted);
+  border-radius:8px; padding:6px 8px; min-height:44px; min-width:0;
+}
+.solid-construct form { align-items:end; }
+.solid-construct form label { width:6rem; flex:1 1 5rem; }
+.solid-construct form button { margin-bottom:.35rem; }
+.solid-construct .spaceResult { border-inline-start:3px solid var(--accent); padding:12px; overflow-wrap:anywhere; background:var(--plot-bg); }
+.solid-construct .spaceResult ol { padding-inline-start:1.25rem; }
+.solid-construct .spaceResult li { margin-bottom:.5rem; }

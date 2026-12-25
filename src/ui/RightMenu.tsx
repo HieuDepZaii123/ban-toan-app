@@ -1,22 +1,22 @@
 import { useEffect, useId, useRef, useState } from "react";
+import { routePath } from "../lib/langPath.ts";
 import { A } from "../lib/route.tsx";
-import { t } from "../lib/text.ts";
+import { uiText as t, useInterfaceLanguage } from "./interfaceLanguage.ts";
 import { useRoute } from "../lib/useRoute.ts";
 import { LangSwitch } from "./LangSwitch.tsx";
 import { NAV_GROUPS, menuArea } from "./navLinks.ts";
 import { OPEN_MENU_EVENT, OPEN_MUSIC_EVENT } from "./events.ts";
-import { useLang } from "./useLang.ts";
 
 const FOCUSABLE = "a[href], button:not([disabled]), [tabindex]:not([tabindex='-1'])";
 
 export function RightMenu() {
   const { path } = useRoute();
-  const lang = useLang();
+  const lang = useInterfaceLanguage();
   const [open, setOpen] = useState(false);
   const panelRef = useRef<HTMLElement>(null);
   const openerRef = useRef<HTMLButtonElement>(null);
   const titleId = useId();
-  const current = menuArea(path);
+  const current = menuArea(routePath(path));
 
   useEffect(() => {
     const show = () => setOpen(true);
@@ -89,7 +89,7 @@ export function RightMenu() {
           <nav
             ref={panelRef}
             id="side-menu"
-            className="menu-panel"
+            lang={lang} className="menu-panel"
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}

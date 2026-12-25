@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { t } from "../lib/text.ts";
 import { useLang } from "../ui/useLang.ts";
-import { type Crop, dragCrop, exportPhoto, fileToCanvas, FULL, type Grip, renderCrop, rotateCanvas, toCanvas } from "./photo.ts";
+import { canUseCamera, type Crop, dragCrop, exportPhoto, fileToCanvas, FULL, type Grip, renderCrop, rotateCanvas, toCanvas } from "./photo.ts";
 
 export type StudioStart = { kind: "camera" } | { kind: "file"; file: Blob };
 
@@ -23,7 +23,8 @@ export function PhotoStudio({ start, onDone, onClose }: {
   /** Bumped for each new or rotated picture, so the editor starts with a fresh crop. */
   const [version, setVersion] = useState(0);
   const [enhance, setEnhance] = useState(false);
-  const [error, setError] = useState("");
+  const [file, setFile] = useState<Blob | null>(start.kind === "file" ? start.file : null);
+  const [fileFailed, setFileFailed] = useState(false);
   const [fromCamera, setFromCamera] = useState(start.kind === "camera");
   const library = useRef<HTMLInputElement>(null);
 
@@ -35,31 +36,22 @@ export function PhotoStudio({ start, onDone, onClose }: {
   }, []);
 
   useEffect(() => {
-    if (start.kind !== "file") return;
+    if (!file) return;
     let live = true;
-    void fileToCanvas(start.file).then((canvas) => {
+    void fileToCanvas(file).catch(() => null).then((canvas) => {
       if (!live) return;
-      if (canvas) show(canvas);
-      else setError(t(lang, "Ảnh này chưa đọc được. Thử ảnh khác.", "That picture could not be read. Try another."));
+      if (canvas) {
+        setFromCamera(false);
+        show(canvas);
+      } else setFileFailed(true);
+      setFile(null);
     });
     return () => { live = false; };
-    // Only the picture the studio opened with; later picks go through openFile.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [file]);
 
   function show(canvas: HTMLCanvasElement): void {
     setImage(canvas);
     setVersion((n) => n + 1);
-  }
-
-  async function openFile(file: File | undefined): Promise<void> {
-    if (!file) return;
-    const canvas = await fileToCanvas(file);
-    if (!canvas) return setError(t(lang, "Ảnh này chưa đọc được. Thử ảnh khác.", "That picture could not be read. Try another."));
-    setError("");
-    setFromCamera(false);
-    show(canvas);
-    setStage("edit");
   }
 
   return createPortal(
@@ -70,10 +62,16 @@ export function PhotoStudio({ start, onDone, onClose }: {
         accept="image/*"
         hidden
         onChange={(event) => {
-          void openFile(event.target.files?.[0]);
+          const selected = event.target.files?.[0];
           event.target.value = "";
+          if (!selected) return;
+          // Release the camera immediately, even if decoding is slow or fails.
+          setStage("edit");
+          setFileFailed(false);
+          setFile(selected);
         }}
       />
+      {image && fileFailed ? <p className="studio-tip" role="alert">{t(lang, "Ảnh mới chưa đọc được. Ảnh cũ vẫn được giữ.", "Could not read the new picture. Your previous photo is still here.")}</p> : null}
       {stage === "camera" ? (
         <CameraStage
           onShot={(canvas) => { show(canvas); setFromCamera(true); setStage("edit"); }}
@@ -88,16 +86,24 @@ export function PhotoStudio({ start, onDone, onClose }: {
           onEnhance={setEnhance}
           onRotate={(turn) => show(rotateCanvas(image, turn))}
           retakeLabel={fromCamera ? t(lang, "Chụp lại", "Retake") : t(lang, "Chọn ảnh khác", "Choose another")}
-          onRetake={() => (fromCamera ? setStage("camera") : library.current?.click())}
+          onRetake={() => {
+            if (!fromCamera) return library.current?.click();
+            setImage(null);
+            setStage("camera");
+          }}
+          loading={!!file}
           onDone={onDone}
           onClose={onClose}
         />
       ) : (
         <div className="studio-center">
-          <p>{error || t(lang, "Đang mở ảnh…", "Opening the picture…")}</p>
+          <p role={fileFailed ? "alert" : "status"}>{fileFailed
+            ? t(lang, "Ảnh này chưa đọc được. Thử ảnh khác.", "That picture could not be read. Try another.")
+            : t(lang, "Đang mở ảnh…", "Opening the picture…")}</p>
           <div className="studio-row">
             <button type="button" className="studio-btn" onClick={onClose}>{t(lang, "Đóng", "Close")}</button>
-            {error ? <button type="button" className="studio-btn is-primary" onClick={() => library.current?.click()}>{t(lang, "Chọn ảnh khác", "Choose another")}</button> : null}
+            {fileFailed && fromCamera ? <button type="button" className="studio-btn" onClick={() => { setFileFailed(false); setStage("camera"); }}>{t(lang, "Mở máy ảnh", "Open camera")}</button> : null}
+            {fileFailed ? <button type="button" className="studio-btn is-primary" onClick={() => library.current?.click()}>{t(lang, "Chọn ảnh khác", "Choose another")}</button> : null}
           </div>
         </div>
       )}
@@ -106,101 +112,203 @@ export function PhotoStudio({ start, onDone, onClose }: {
   );
 }
 
-function CameraStage({ onShot, onLibrary, onClose }: {
+type CameraProps = {
   onShot: (canvas: HTMLCanvasElement) => void;
   onLibrary: () => void;
   onClose: () => void;
+};
+type Facing = "environment" | "user";
+type Lens = { facing: Facing; deviceId?: string };
+type CameraRequest = Lens & { previous?: Lens };
+type ActiveLens = Lens & { track: MediaStreamTrack; canTorch: boolean; knownFacing: boolean };
+
+// Some browsers offer a working preview without exposing device metadata.
+function settings(track: MediaStreamTrack): MediaTrackSettings & { torch?: boolean } {
+  try { return track.getSettings?.() ?? {}; }
+  catch { return {}; }
+}
+
+function supportsTorch(track: MediaStreamTrack): boolean {
+  try {
+    return typeof track.applyConstraints === "function"
+      && (track.getCapabilities?.() as { torch?: boolean } | undefined)?.torch === true;
+  } catch { return false; }
+}
+
+function CameraStage(props: CameraProps) {
+  const [request, setRequest] = useState<CameraRequest>({ facing: "environment" });
+  const [attempt, setAttempt] = useState(0);
+  const [active, setActive] = useState(() => !document.hidden);
+
+  useEffect(() => {
+    const visibility = () => setActive(!document.hidden);
+    const hide = () => setActive(false);
+    document.addEventListener("visibilitychange", visibility);
+    window.addEventListener("pagehide", hide);
+    window.addEventListener("pageshow", visibility);
+    return () => {
+      document.removeEventListener("visibilitychange", visibility);
+      window.removeEventListener("pagehide", hide);
+      window.removeEventListener("pageshow", visibility);
+    };
+  }, []);
+
+  // Each request owns its viewfinder and any error. Keep only the chosen lens across visits.
+  if (!active) return null;
+  return <CameraSession
+    key={attempt}
+    {...props}
+    request={request}
+    onSwitch={(next) => { setRequest(next); setAttempt((n) => n + 1); }}
+    onRetry={() => setAttempt((n) => n + 1)}
+  />;
+}
+
+function CameraSession({ onShot, onLibrary, onClose, request, onSwitch, onRetry }: CameraProps & {
+  request: CameraRequest;
+  onSwitch: (request: CameraRequest) => void;
+  onRetry: () => void;
 }) {
   const lang = useLang();
   const video = useRef<HTMLVideoElement>(null);
   const shutter = useRef<HTMLButtonElement>(null);
-  const [facing, setFacing] = useState<"environment" | "user">("environment");
   const [ready, setReady] = useState(false);
-  const [failed, setFailed] = useState<"" | "denied" | "none">("");
-  const [cameras, setCameras] = useState(0);
-  const [track, setTrack] = useState<MediaStreamTrack | null>(null);
+  const [failure, setFailure] = useState<"denied" | "none" | "ended" | "">("");
+  const supported = canUseCamera();
+  const failed = supported ? failure : "none";
+  const [cameras, setCameras] = useState<string[]>([]);
+  const [lens, setLens] = useState<ActiveLens | null>(null);
   const [torch, setTorch] = useState(false);
+  const [torchPending, setTorchPending] = useState(false);
+  const [notice, setNotice] = useState("");
   const [flash, setFlash] = useState(false);
+  const shotTimer = useRef<number | null>(null);
   const view = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ width: 0, height: 0 });
   const frame = useFit(view, size.width, size.height, 0);
 
   useEffect(() => {
+    const videoEl = video.current;
+    if (failed || !videoEl) return;
+    const devices = navigator.mediaDevices;
     let live = true;
     let media: MediaStream | null = null;
-    navigator.mediaDevices
-      .getUserMedia({ video: { facingMode: { ideal: facing }, width: { ideal: 2560 }, height: { ideal: 1440 } }, audio: false })
-      .then((stream) => {
-        if (!live) return stream.getTracks().forEach((item) => item.stop());
-        media = stream;
-        const el = video.current;
-        if (el) {
-          el.srcObject = stream;
-          void el.play().catch(() => { /* muted inline video may autoplay; a refusal just leaves the first frame */ });
-        }
-        setTrack(stream.getVideoTracks()[0] ?? null);
-        void navigator.mediaDevices.enumerateDevices()
-          .then((list) => { if (live) setCameras(list.filter((item) => item.kind === "videoinput").length); })
-          .catch(() => {});
-      })
-      .catch((error: unknown) => {
-        if (!live) return;
-        const name = error instanceof DOMException ? error.name : "";
-        setFailed(name === "NotAllowedError" || name === "SecurityError" ? "denied" : "none");
+    const ended = () => { if (live) setFailure("ended"); };
+    void Promise.resolve().then(async () => {
+      if (!live) return;
+      const stream = await devices.getUserMedia({
+        video: {
+          facingMode: { ideal: request.facing },
+          ...(request.deviceId ? { deviceId: { ideal: request.deviceId } } : {}),
+          width: { ideal: 2560 }, height: { ideal: 1440 },
+        },
+        audio: false,
       });
+      if (!live) return stream.getTracks().forEach((item) => item.stop());
+      media = stream;
+      const track = stream.getVideoTracks()[0];
+      if (!track || track.readyState === "ended") return ended();
+      track.addEventListener?.("ended", ended);
+      videoEl.srcObject = stream;
+      const { facingMode, deviceId, torch } = settings(track);
+      const previous = request.previous;
+      const sameDevice = !!deviceId && deviceId === previous?.deviceId;
+      const knownFacing = facingMode === "environment" || facingMode === "user";
+      const facing = knownFacing ? facingMode : (sameDevice ? previous.facing : request.facing);
+      setLens({ facing, deviceId, knownFacing, track, canTorch: supportsTorch(track) });
+      setTorch(torch === true);
+      void Promise.resolve().then(() => devices.enumerateDevices())
+        .then((list) => { if (live) setCameras(list.filter((item) => item.kind === "videoinput").map((item) => item.deviceId)); })
+        .catch(() => {});
+      await videoEl.play();
+    }).catch((error: unknown) => {
+      if (!live) return;
+      const name = error instanceof DOMException ? error.name : "";
+      setFailure(!media && (name === "NotAllowedError" || name === "SecurityError") ? "denied" : "none");
+    });
     return () => {
       live = false;
+      if (shotTimer.current !== null) window.clearTimeout(shotTimer.current);
+      media?.getVideoTracks()[0]?.removeEventListener?.("ended", ended);
+      if (videoEl.srcObject === media) videoEl.srcObject = null;
       media?.getTracks().forEach((item) => item.stop());
-      setReady(false);
-      setTrack(null);
-      setTorch(false);
     };
-  }, [facing]);
+  }, [request, failed]);
 
   useEffect(() => { if (ready) shutter.current?.focus(); }, [ready]);
 
-  const canTorch = (track?.getCapabilities?.() as { torch?: boolean } | undefined)?.torch === true;
+  function switchCamera(): void {
+    if (!lens) return;
+    const { facing, deviceId } = lens;
+    // Desktop webcams often omit facingMode. In that case cycle the actual device IDs.
+    const index = deviceId ? cameras.indexOf(deviceId) : -1;
+    const alternate = index >= 0 && (!lens.knownFacing || cameras.length === 2)
+      ? cameras[(index + 1) % cameras.length] : undefined;
+    onSwitch({ facing: facing === "environment" ? "user" : "environment", deviceId: alternate, previous: { facing, deviceId } });
+  }
 
-  function toggleTorch(): void {
-    if (!track) return;
+  async function toggleTorch(): Promise<void> {
+    if (!lens?.canTorch || torchPending) return;
+    setTorchPending(true);
+    setNotice("");
     const next = !torch;
-    track.applyConstraints({ advanced: [{ torch: next } as MediaTrackConstraintSet] })
-      .then(() => setTorch(next))
-      .catch(() => {});
+    try {
+      await lens.track.applyConstraints({ advanced: [{ torch: next } as MediaTrackConstraintSet] });
+      // Advanced constraints can be silently ignored. Trust a reported value over the requested one.
+      const actual = settings(lens.track).torch ?? next;
+      setTorch(actual);
+      if (actual === next) return;
+    } catch {
+      setTorch(settings(lens.track).torch ?? torch);
+    } finally {
+      setTorchPending(false);
+    }
+    setNotice(t(lang, "Chưa đổi được trạng thái đèn. Thử lại hoặc đóng máy ảnh.", "Could not change the light. Retry or close the camera."));
   }
 
   function shoot(): void {
     const el = video.current;
-    if (!el || !el.videoWidth) return;
+    if (!ready || shotTimer.current !== null || !el || !el.videoWidth) return;
     const canvas = toCanvas(el, el.videoWidth, el.videoHeight);
-    if (!canvas) return;
+    if (!canvas) return setNotice(t(lang, "Chưa chụp được ảnh. Thử lại hoặc chọn ảnh có sẵn.", "Could not take the photo. Retry or choose a saved picture."));
     setFlash(true);
-    window.setTimeout(() => onShot(canvas), 120);
+    shotTimer.current = window.setTimeout(() => {
+      shotTimer.current = null;
+      onShot(canvas);
+    }, 120);
   }
 
   if (failed) {
     return (
       <div className="studio-center">
-        <p>
+        <p role="alert">
           {failed === "denied"
             ? t(lang, "Chưa được phép dùng máy ảnh. Cho phép trong cài đặt trình duyệt rồi thử lại, hoặc chọn ảnh có sẵn.", "Camera access was refused. Allow it in your browser settings and try again, or choose a saved picture.")
-            : t(lang, "Không mở được máy ảnh trên thiết bị này. Bạn có thể chọn ảnh có sẵn.", "The camera could not start on this device. You can choose a saved picture.")}
+            : failed === "ended"
+              ? t(lang, "Máy ảnh đã ngắt kết nối. Thử lại hoặc chọn ảnh có sẵn.", "The camera disconnected. Retry or choose a saved picture.")
+              : t(lang, "Không mở được máy ảnh trên thiết bị này. Bạn có thể chọn ảnh có sẵn.", "The camera could not start on this device. You can choose a saved picture.")}
         </p>
         <div className="studio-row">
           <button type="button" className="studio-btn" onClick={onClose}>{t(lang, "Đóng", "Close")}</button>
+          {supported ? <button type="button" autoFocus className="studio-btn" onClick={onRetry}>{t(lang, "Thử lại", "Retry")}</button> : null}
           <button type="button" className="studio-btn is-primary" onClick={onLibrary}>{t(lang, "Chọn ảnh có sẵn", "Choose a saved picture")}</button>
         </div>
       </div>
     );
   }
 
+  const unchanged = lens && request.previous && lens.facing !== request.facing;
+  const tip = ready
+    ? t(lang, "Giữ máy song song với trang giấy, để đề bài nằm trong khung. Bước sau có thể cắt lại.", "Hold the phone parallel to the page with the problem inside the frame. You can crop next.")
+    : t(lang, "Đang mở máy ảnh…", "Opening the camera…");
+
   return (
     <>
       <div className="studio-top">
         <button type="button" className="studio-btn" onClick={onClose}>{t(lang, "Đóng", "Close")}</button>
         <span className="studio-title">{t(lang, "Chụp đề bài", "Photograph the problem")}</span>
-        {canTorch ? (
-          <button type="button" className={`studio-btn${torch ? " is-on" : ""}`} aria-pressed={torch} onClick={toggleTorch}>
+        {lens?.canTorch ? (
+          <button type="button" className={`studio-btn${torch ? " is-on" : ""}`} aria-pressed={torch} aria-busy={torchPending} disabled={torchPending || flash} onClick={toggleTorch}>
             {t(lang, "Đèn", "Light")}
           </button>
         ) : <span className="studio-spacer" />}
@@ -210,7 +318,8 @@ function CameraStage({ onShot, onLibrary, onClose }: {
           ref={video}
           muted
           playsInline
-          className={facing === "user" ? "is-mirror" : undefined}
+          onError={() => setFailure("none")}
+          className={lens?.facing === "user" ? "is-mirror" : undefined}
           onLoadedData={(event) => {
             setSize({ width: event.currentTarget.videoWidth, height: event.currentTarget.videoHeight });
             setReady(true);
@@ -226,23 +335,23 @@ function CameraStage({ onShot, onLibrary, onClose }: {
           </div>
         ) : null}
       </div>
-      <p className="studio-tip">
-        {ready
-          ? t(lang, "Giữ máy song song với trang giấy, để đề bài nằm trong khung. Bước sau có thể cắt lại.", "Hold the phone parallel to the page with the problem inside the frame. You can crop next.")
-          : t(lang, "Đang mở máy ảnh…", "Opening the camera…")}
+      <p className="studio-tip" role={notice ? "alert" : "status"}>
+        {notice || (unchanged
+          ? t(lang, "Chưa đổi được góc nhìn. Bạn có thể chụp hoặc thử đổi lại.", "The camera is still facing the same way. Take a photo or try switching again.")
+          : tip)}
       </p>
       <div className="studio-bottom">
-        <button type="button" className="studio-btn" onClick={onLibrary}>{t(lang, "Thư viện", "Library")}</button>
+        <button type="button" className="studio-btn" disabled={flash} onClick={onLibrary}>{t(lang, "Thư viện", "Library")}</button>
         <button
           ref={shutter}
           type="button"
           className="studio-shutter"
-          disabled={!ready}
+          disabled={!ready || flash}
           onClick={shoot}
           aria-label={t(lang, "Chụp", "Take photo")}
         />
-        {cameras > 1 ? (
-          <button type="button" className="studio-btn" onClick={() => setFacing((side) => (side === "environment" ? "user" : "environment"))}>
+        {cameras.length > 1 ? (
+          <button type="button" className="studio-btn" disabled={flash} onClick={switchCamera}>
             {t(lang, "Đổi camera", "Switch")}
           </button>
         ) : <span className="studio-spacer" />}
@@ -272,8 +381,9 @@ function useFit(ref: React.RefObject<HTMLElement | null>, width: number, height:
 const GRIPS: Exclude<Grip, "move">[] = ["nw", "ne", "sw", "se"];
 const PREVIEW_SIDE = 1100;
 
-function EditStage({ image, enhance, onEnhance, onRotate, retakeLabel, onRetake, onDone, onClose }: {
+function EditStage({ image, enhance, onEnhance, onRotate, retakeLabel, onRetake, onDone, onClose, loading }: {
   image: HTMLCanvasElement;
+  loading: boolean;
   enhance: boolean;
   onEnhance: (on: boolean) => void;
   onRotate: (turn: 1 | -1) => void;
@@ -291,6 +401,7 @@ function EditStage({ image, enhance, onEnhance, onRotate, retakeLabel, onRetake,
   const [error, setError] = useState("");
   const drag = useRef<{ grip: Grip; x: number; y: number; crop: Crop } | null>(null);
   const done = useRef<HTMLButtonElement>(null);
+  const exportTimer = useRef<number | null>(null);
 
   // One downscaled preview of the whole picture, plain and cleaned up, so toggling is instant.
   const preview = useMemo(() => ({
@@ -298,8 +409,12 @@ function EditStage({ image, enhance, onEnhance, onRotate, retakeLabel, onRetake,
     clean: renderCrop(image, FULL, true, PREVIEW_SIDE)?.toDataURL("image/jpeg", 0.85) ?? "",
   }), [image]);
 
-
-  useEffect(() => { done.current?.focus(); }, []);
+  useEffect(() => {
+    done.current?.focus();
+    return () => {
+      if (exportTimer.current !== null) window.clearTimeout(exportTimer.current);
+    };
+  }, []);
 
   function down(grip: Grip, event: React.PointerEvent<HTMLElement>): void {
     event.preventDefault();
@@ -332,7 +447,8 @@ function EditStage({ image, enhance, onEnhance, onRotate, retakeLabel, onRetake,
     setBusy(true);
     setError("");
     // Let the button show its busy state before the (synchronous) encode.
-    window.setTimeout(() => {
+    exportTimer.current = window.setTimeout(() => {
+      exportTimer.current = null;
       const url = exportPhoto(image, crop, enhance);
       setBusy(false);
       if (url) onDone(url);
@@ -348,7 +464,7 @@ function EditStage({ image, enhance, onEnhance, onRotate, retakeLabel, onRetake,
       <div className="studio-top">
         <button type="button" className="studio-btn" onClick={onClose}>{t(lang, "Đóng", "Close")}</button>
         <span className="studio-title">{t(lang, "Cắt đề bài", "Crop")}</span>
-        <button type="button" className="studio-btn" onClick={onRetake}>{retakeLabel}</button>
+        <button type="button" className="studio-btn" disabled={busy || loading} onClick={onRetake}>{retakeLabel}</button>
       </div>
       <div className="studio-view" ref={stageBox} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
         {src && box.width > 0 ? (
@@ -385,8 +501,8 @@ function EditStage({ image, enhance, onEnhance, onRotate, retakeLabel, onRetake,
         <button type="button" className="studio-btn" disabled={whole} onClick={() => setCrop(FULL)}>{t(lang, "Cả ảnh", "Whole")}</button>
       </div>
       <div className="studio-bottom">
-        <button ref={done} type="button" className="studio-btn is-primary is-wide" disabled={busy || !src} onClick={finish}>
-          {busy ? t(lang, "Đang xử lý…", "Working…") : t(lang, "Dùng ảnh này", "Use this photo")}
+        <button ref={done} type="button" className="studio-btn is-primary is-wide" disabled={busy || loading || !src} onClick={finish}>
+          {busy || loading ? t(lang, "Đang xử lý…", "Working…") : t(lang, "Dùng ảnh này", "Use this photo")}
         </button>
       </div>
     </>

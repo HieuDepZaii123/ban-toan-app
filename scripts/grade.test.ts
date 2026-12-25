@@ -134,14 +134,36 @@ for (const book of gradeBooks) {
 }
 
 // Mỗi bài có đúng một mục giải thích viết riêng, và không có mục thừa.
-const lessonIds = gradeBooks.flatMap((book) => book.chapters.flatMap((chapter) => chapter.lessons.map((lesson) => lesson.id)));
-assert(new Set(lessonIds).size === lessonIds.length, "mã bài trùng giữa các lớp");
-for (const id of lessonIds) assert(id in EXPLAIN, `bài ${id} chưa có Vì sao đúng / Lỗi hay gặp viết riêng`);
-for (const id of Object.keys(EXPLAIN)) assert(lessonIds.includes(id), `mục giải thích thừa: ${id}`);
+const lessonIds = gradeBooks.flatMap((book) => lessonsOf(book).map(({ lesson }) => lesson.id));
+const uniqueIds = new Set(lessonIds);
+assert(uniqueIds.size === lessonIds.length, "mã bài trùng giữa các lớp");
+for (const id of lessonIds) {
+  const entry = EXPLAIN[id];
+  assert(!!entry?.why.trim() && !!entry.pit.trim(), `bài ${id} thiếu giải thích riêng`);
+}
+for (const id of Object.keys(EXPLAIN)) assert(uniqueIds.has(id), `mục giải thích thừa: ${id}`);
 
 for (const card of cards) {
   if (card.grade === "university") continue; // Đại học: không thuộc chương trình lớp 10–12.
   assert(linked.has(card.id), `chuyên đề ${card.id} chưa được nối từ lớp 10–12`);
+}
+
+// Các liên kết cũ vẫn mở được bài mới, nhưng không dùng lại mã tiến độ cũ.
+const grade3 = gradeBooks.find((book) => book.grade === 3)!;
+for (const [legacy, current] of [["buoc-dao-ham", "on-cong-ba-chu"], ["trung-vi-phat-so", "tong-hai-o-3"]] as const) {
+  assert(!uniqueIds.has(legacy) && findLesson(grade3, legacy)?.lesson.id === current, `liên kết cũ lớp 3 sai: ${legacy}`);
+}
+for (const id of ["so-lon-hon", "kien-tra-dang-nhap"]) {
+  assert(findLesson(grade3, id)?.lesson.id === id, `lớp 3 mất ID ${id}`);
+}
+for (const { lesson } of lessonsOf(grade3)) {
+  assert(!/phương sai|đạo hàm|hàm số|variance|derivative/i.test(JSON.stringify(lesson)), `lớp 3 vượt chương trình: ${lesson.id}`);
+}
+const expressions = findLesson(grade3, "bieu-thuc-3")?.lesson.drills;
+for (const [expr, value] of [["12+4*5", 32], ["(12+4)*5", 80]] as const) {
+  const drill = expressions?.find((item) => item.checks[0]?.expr === expr);
+  assert(drill?.ask?.kind === "number" && drill.ask.value === value && !/cam|giỏ/i.test(drill.answer),
+    `lớp 3 sai thứ tự phép tính hoặc lẫn đơn vị: ${expr}`);
 }
 
 const allBlob = JSON.stringify(gradeBooks);
@@ -166,9 +188,9 @@ const g11 = JSON.stringify(gradeBooks.find((book) => book.grade === 11));
 const g12 = JSON.stringify(gradeBooks.find((book) => book.grade === 12));
 assert(g6.includes("nguyên tố") && g6.includes("hỗn số") && g6.includes("ước lượng") && g6.includes("đối xứng"), "lớp 6 thiếu số nguyên tố, hỗn số, ước lượng hoặc đối xứng");
 assert(g6.includes("xác suất thực nghiệm") && g6.includes("đoạn thẳng") && g6.includes("tia"), "lớp 6 thiếu xác suất thực nghiệm hoặc bài điểm, đường, tia");
-assert(JSON.stringify(gradeBooks.find((book) => book.grade === 3)).includes("chắc chắn") && JSON.stringify(gradeBooks.find((book) => book.grade === 3)).includes("không thể"), "lớp 3 thiếu khả năng xảy ra");
+assert(JSON.stringify(grade3).includes("chắc chắn") && JSON.stringify(grade3).includes("không thể"), "lớp 3 thiếu khả năng xảy ra");
 assert(g7.includes("biểu đồ quạt") && g7.includes("xác suất"), "lớp 7 thiếu thống kê hoặc xác suất");
-assert(!JSON.stringify(gradeBooks.find((book) => book.grade === 3)).includes("tử") && !JSON.stringify(gradeBooks.find((book) => book.grade === 3)).includes("mẫu"), "lớp 3 còn từ tử hoặc mẫu");
+assert(!JSON.stringify(grade3).includes("tử") && !JSON.stringify(grade3).includes("mẫu"), "lớp 3 còn từ tử hoặc mẫu");
 assert(!g6.includes("Tổng các góc"), "lớp 6 còn tổng các góc của tam giác");
 assert(g7.includes("bằng nhau") && g7.includes("đa thức") && g7.includes("tỉ lệ thuận"), "lớp 7 thiếu tam giác bằng nhau, đa thức hoặc đại lượng tỉ lệ");
 assert(!g7.includes("tần suất"), "lớp 7 còn tần suất");
@@ -204,7 +226,7 @@ if (fails.length) {
 }
 
 const checks = collectGradeChecks();
-execFileSync("python3", ["scripts/dang_sympy.py"], {
+execFileSync(process.platform === "win32" ? "python" : "python3", ["scripts/dang_sympy.py"], {
   input: JSON.stringify(checks),
   stdio: ["pipe", "inherit", "inherit"],
 });

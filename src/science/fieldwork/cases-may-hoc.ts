@@ -1,0 +1,118 @@
+import type { CaseStudy } from "./types.ts";
+
+export const cases = {
+  "moc-so-sanh": {
+    principle: ["Chia dữ liệu trước khi tính mốc. Với chi phí tỉ lệ độ trễ tuyệt đối, trung vị tập huấn luyện là mốc hằng hợp lý. Với chi phí bình phương, dùng trung bình tập huấn luyện. So mọi cách trên cùng các dòng chưa dùng để học.","Split the data before fitting a baseline. For absolute loss, a training median is a sensible constant baseline. For squared loss, use the training mean. Score every approach on the same held-out rows."],
+    rule: ["Với n > 0 sai số e tính bằng phút, $\\mathrm{MAE}=\\sum|e_i|/n$ và $\\mathrm{RMSE}=\\sqrt{\\sum e_i^2/n}$. Cả hai có đơn vị phút. Bình phương khiến RMSE nhạy hơn với sai số lớn.","For n > 0 errors e in minutes, $\\mathrm{MAE}=\\sum|e_i|/n$ and $\\mathrm{RMSE}=\\sqrt{\\sum e_i^2/n}$. Both are in minutes. Squaring makes RMSE more sensitive to large errors."],
+    example: ["Tập học 8, 10, 12 cho mốc 10. Tập kiểm tra có 9, 11, 16. Mốc sai tuyệt đối 1, 1, 6 nên MAE = 8/3. Dự đoán 10, 12, 13 sai 1, 1, 3, giảm MAE xuống 5/3 và có RMSE bằng căn của 11/3.","Training values 8, 10, 12 give baseline 10. Test values are 9, 11, 16. Baseline absolute errors 1, 1, 6 yield MAE 8/3. Predictions 10, 12, 13 give errors of magnitude 1, 1, 3, cutting MAE to 5/3 with RMSE the square root of 11/3."],
+    trap: ["Chọn mô hình bằng tập kiểm tra nhiều lần sẽ biến nó thành tập dùng để lựa chọn. Dành một tập xác thực riêng.","Repeated selection on test results turns the test set into tuning data. Reserve a separate validation set."],
+    practice: {
+      prompt: ["Trên cùng 4 đơn, sai số mốc là −2, 2, 4, −4 và mô hình là −1, 1, 2, 0 phút. MAE giảm bao nhiêu phút?","On the same 4 orders, baseline errors are −2, 2, 4, −4 and model errors −1, 1, 2, 0 minutes. By how many minutes does MAE fall?"],
+      unit: ["phút","min"],
+      value: 2,
+      hint: ["Lấy trị tuyệt đối trước khi cộng.","Take absolute values before summing."],
+      steps: [["MAE mốc bằng 12/4 = 3. MAE mô hình bằng 4/4 = 1.","Baseline MAE is 12/4 = 3. Model MAE is 4/4 = 1."],["Mức giảm là 3 − 1 = 2 phút trên mẫu này.","The decrease is 3 − 1 = 2 minutes on this sample."]],
+    },
+    sources: ["scores","leakage","forecast"],
+    code: {
+      filename: "moc-so-sanh.py",
+      body: "from statistics import median\nfrom math import sqrt\ntrain = [8,10,12]\ntest = [9,11,16]\nfor pred in [[median(train)]*len(test), [10,12,13]]:\n    errors = [a-b for a,b in zip(test, pred, strict=True)]\n    print(\"%.3f %.3f\" % (sum(map(abs, errors))/len(test),\n          sqrt(sum(e*e for e in errors)/len(test))))\n",
+      expected: "2.667 3.559\n1.667 1.915",
+    },
+  },
+  "ro-ri": {
+    principle: ["Đo khoảng cách giữa các điểm có km và số phút cần thống nhất thang đo. Chia tập trước. Mỗi cột chỉ học trung bình và độ lệch chuẩn từ phần huấn luyện, rồi áp dụng chính các số đó cho dữ liệu mới.","Distance across kilometres and minutes needs comparable scales. Split first. Learn each column’s mean and standard deviation from training rows alone and apply those same numbers to future rows."],
+    rule: ["Ở đây dùng $s=\\sqrt{\\sum(x_i-\\bar x)^2/n}$ với n > 0, giống quy ước chia n của StandardScaler. Nếu s > 0, dùng $z=(x-\\bar x)/s$. Nếu s = 0, đánh dấu cột hằng và loại cột theo quy tắc đã chọn trước.","Use $s=\\sqrt{\\sum(x_i-\\bar x)^2/n}$ for n > 0, the divisor n convention of StandardScaler. For s > 0 use $z=(x-\\bar x)/s$. At s = 0 flag the constant column and drop it under a predeclared rule."],
+    example: ["Hai chuyến huấn luyện dài 2 và 6 km cho trung bình 4, s = 2. Điểm kiểm tra 10 km có z = 3. Nếu gộp cả 10 trước khi tính trung bình, tâm bị kéo tới 6 và phép thử đã dùng thông tin tương lai.","Two training trips of 2 and 6 km give mean 4 and s = 2. A held-out 10 km has z = 3. Including 10 in the mean would shift the centre to 6 and let future data into the calculation."],
+    trap: ["Khi đánh giá qua nhiều lượt chia dữ liệu, cần học lại cả bước điền khuyết và chuẩn hóa bên trong từng lượt.","In cross-validation refit imputation and scaling inside every training fold."],
+    practice: {
+      prompt: ["Tập học gồm 2, 2, 8, 8. Đổi điểm mới 2 sang z theo quy ước trên.","Train on 2, 2, 8, 8. Convert a new value 2 to z using the convention above."],
+      unit: ["không đơn vị","unitless"],
+      value: -1,
+      hint: ["Mọi khoảng cách đến trung bình có cùng độ lớn.","Every distance from the mean has the same magnitude."],
+      steps: [["Trung bình 5, phương sai 36/4 = 9, s = 3.","Mean 5, variance 36/4 = 9, s = 3."],["z = (2 − 5)/3 = −1. Điểm mới nằm dưới trung bình một độ lệch chuẩn.","z = (2 − 5)/3 = −1. The new point is one standard deviation below the mean."]],
+    },
+    sources: ["scale","leakage"],
+    code: {
+      filename: "ro-ri.py",
+      body: "from statistics import mean, pstdev\ntrain = [2, 6]\nmu, s = mean(train), pstdev(train)\nif not s:\n    raise ValueError(\"constant feature\")\nprint((10 - mu) / s)\n",
+      expected: "3.0",
+    },
+  },
+  "nhan-hiem": {
+    principle: ["Chọn lớp dương là đơn bị trễ. TP là báo trễ đúng, FP là báo nhầm, FN là bỏ sót, TN là đúng giờ và được dự báo đúng giờ. Viết hàng theo thực tế, cột theo dự báo rồi ghi rõ thứ tự.","Call late orders positive. TP is a correct alert, FP a false alarm, FN a missed late order and TN an on-time order predicted on time. Label rows by truth and columns by prediction, stating their order."],
+    rule: ["Độ chính xác trong các cảnh báo là $P=TP/(TP+FP)$. Tỉ lệ phát hiện trong các đơn trễ là $R=TP/(TP+FN)$. $F_1=2TP/(2TP+FP+FN)$. Mỗi phân số cần mẫu dương.","Precision among alerts is $P=TP/(TP+FP)$. Recall among actual late orders is $R=TP/(TP+FN)$. $F_1=2TP/(2TP+FP+FN)$. Each fraction needs a positive denominator."],
+    example: ["Trong 100 đơn chỉ 1 đơn trễ, đoán đúng giờ hết sẽ đúng 99 đơn, recall bằng 0 và precision không xác định. Ở tập khác, TP = 6, FP = 2, FN = 4 cho P = 75%, R = 60%, F₁ = 2/3.","With 1 late order out of 100, predicting all on time gets 99 right, with zero recall and undefined precision. In another sample TP = 6, FP = 2, FN = 4 give P = 75%, R = 60% and F₁ = 2/3."],
+    trap: ["Báo rõ quy ước nếu phần mềm gán 0 cho phân số có mẫu bằng 0. F₁ không tính TN và không mô tả mọi chi phí.","Report any software convention assigning zero to a fraction with zero denominator. F₁ ignores TN and does not capture every cost."],
+    practice: {
+      prompt: ["Có 16 cảnh báo, 12 cảnh báo đúng và còn 8 đơn trễ bị bỏ sót. Tỉ lệ phát hiện là bao nhiêu phần trăm?","Of 16 alerts, 12 are correct. Another 8 late orders are missed. What is recall as a percentage?"],
+      unit: ["%","%"],
+      value: 60,
+      hint: ["Mẫu số phải là số đơn trễ thật.","Use all truly late orders as the denominator."],
+      steps: [["TP = 12, FN = 8 nên có 20 đơn trễ.","TP = 12, FN = 8, so there are 20 late orders."],["Recall = 12/20 = 60%. Lấy 12/16 sẽ ra precision 75%.","Recall = 12/20 = 60%. Using 12/16 instead gives 75% precision."]],
+    },
+    sources: ["scores"],
+    code: {
+      filename: "nhan-hiem.py",
+      body: "from fractions import Fraction\ndef ratio(a, b):\n    return Fraction(a, b) if b else None\ntp, fp, fn = 6, 2, 4\nprint(ratio(tp,tp+fp),ratio(tp,tp+fn),ratio(2*tp,2*tp+fp+fn))\n",
+      expected: "3/4 3/5 2/3",
+    },
+  },
+  "nguong": {
+    principle: ["Điểm dự báo và hành động là hai bước. Trên tập xác thực, báo động nếu điểm ít nhất bằng ngưỡng t. Đếm cảnh báo nhầm và ca bị bỏ qua ở từng ngưỡng.","A score and a decision are separate. On validation data, alert when the score reaches threshold t. Count false alarms and missed cases for each candidate."],
+    rule: ["Với chi phí cố định không âm, tổng tổn thất $C=c_{FP}FP+c_{FN}FN$. Chọn ngưỡng có C thấp nhất trong danh sách, quy ước cách xử lý hòa trước khi xem tập kiểm tra.","With fixed nonnegative costs the total loss is $C=c_{FP}FP+c_{FN}FN$. Choose the candidate with the lowest C, deciding ties before opening the test set."],
+    example: ["Điểm 0,9 / 0,7 / 0,4 / 0,2 có nhãn thật 1 / 0 / 1 / 0. Báo nhầm tốn 1, bỏ sót tốn 5. Ngưỡng 0,8 mất 5, ngưỡng 0,6 mất 6, ngưỡng 0,4 mất 1 vì lấy cả điểm bằng ngưỡng.","Scores 0.9 / 0.7 / 0.4 / 0.2 have labels 1 / 0 / 1 / 0. A false alarm costs 1 and a miss costs 5. Threshold 0.8 costs 5, 0.6 costs 6 and 0.4 costs 1 since ties trigger an alert."],
+    trap: ["Tối ưu trên vài điểm chỉ là minh họa. Khóa ngưỡng, đánh giá trên dữ liệu mới và theo dõi khi tần suất ca dương thay đổi.","Optimisation on a handful of observations is illustrative. Freeze the threshold, evaluate on new data and monitor shifts in prevalence."],
+    practice: {
+      prompt: ["Trên dữ liệu ví dụ, ngưỡng 0,7, báo nhầm tốn 2 và bỏ sót tốn 7. Tổng chi phí bằng bao nhiêu?","Using the example data, threshold 0.7, false alarm cost 2 and miss cost 7, find total cost."],
+      unit: ["đơn vị chi phí","cost units"],
+      value: 9,
+      hint: ["Điểm 0,7 cũng được báo động.","A score of 0.7 is included."],
+      steps: [["Cảnh báo 0,9 và 0,7 nên có 1 báo nhầm. Điểm 0,4 là 1 ca bị bỏ qua.","Alert on 0.9 and 0.7, giving 1 false alarm. The 0.4 case is 1 miss."],["Tổng 1 × 2 + 1 × 7 = 9.","Total 1 × 2 + 1 × 7 = 9."]],
+    },
+    sources: ["threshold","scores"],
+    code: {
+      filename: "nguong.py",
+      body: "cases = [(0.9,1),(0.7,0),(0.4,1),(0.2,0)]\nfor t in (0.8,0.6,0.4):\n    fp = sum(s>=t and y==0 for s,y in cases)\n    fn = sum(s<t and y==1 for s,y in cases)\n    print(t, fp + 5*fn)\n",
+      expected: "0.8 5\n0.6 6\n0.4 1",
+    },
+  },
+  "ridge-dao-ham": {
+    principle: ["Xét mô hình một biến đi qua gốc $\\hat y=wx$, không có hệ số chặn. Để hạn chế hệ số quá lớn, thêm khoản phạt $\\lambda w^2$ với λ không âm vào tổng bình phương sai số.","For the one-feature model $\\hat y=wx$ through the origin, with no intercept, penalise large slopes by adding $\\lambda w^2$ with nonnegative λ to the sum of squared errors."],
+    rule: ["Đạo hàm bằng $2w(\\sum x_i^2+\\lambda)-2\\sum x_i y_i$. Khi $D=\\sum x_i^2+\\lambda>0$, đạo hàm bậc hai 2D dương nên $w=\\sum x_i y_i/D$ là nghiệm cực tiểu duy nhất.","The derivative is $2w(\\sum x_i^2+\\lambda)-2\\sum x_i y_i$. When $D=\\sum x_i^2+\\lambda>0$, the second derivative 2D is positive and $w=\\sum x_i y_i/D$ is the unique minimiser."],
+    example: ["Hai điểm (1, 2), (2, 4) cho tổng xy = 10, tổng x² = 5. Khi λ = 0 thì w = 2. Khi λ = 5 thì w = 1. Hệ số nhỏ hơn đổi lấy sai số huấn luyện lớn hơn.","Points (1, 2), (2, 4) give sum xy = 10 and sum x² = 5. At λ = 0, w = 2. At λ = 5, w = 1. The smaller coefficient comes at a cost in training error."],
+    trap: ["Dùng trung bình thay tổng trong mất mát làm thay đổi hệ số phạt tương đương. Khi D = 0, mọi w có cùng mất mát. Chọn λ trên tập xác thực.","A mean instead of a sum in the loss changes the equivalent penalty. At D = 0, all w have equal loss. Select λ using validation."],
+    practice: {
+      prompt: ["Với (1, 3), (2, 6), λ = 1 và cùng mô hình, hệ số tối ưu là bao nhiêu?","For (1, 3), (2, 6), λ = 1 and the same model, find the optimal coefficient."],
+      unit: ["hệ số w","slope w"],
+      value: 2.5,
+      hint: ["Cộng λ vào mẫu đúng một lần.","Add λ to the denominator once."],
+      steps: [["Tổng xy = 3 + 12 = 15. D = 1 + 4 + 1 = 6 > 0.","Sum xy = 3 + 12 = 15. D = 1 + 4 + 1 = 6 > 0."],["w = 15/6 = 2,5. Đạo hàm bằng 0 và đạo hàm bậc hai bằng 12.","w = 15/6 = 2.5. The derivative vanishes and the second derivative is 12."]],
+    },
+    sources: ["ridge","fit"],
+    code: {
+      filename: "ridge-dao-ham.py",
+      body: "from fractions import Fraction\npoints = [(1,2),(2,4)]\nfor penalty in [0,5]:\n    den = sum(x*x for x,y in points) + penalty\n    if penalty < 0 or den <= 0:\n        raise ValueError(\"check penalty and features\")\n    print(Fraction(sum(x*y for x,y in points),den))\n",
+      expected: "2\n1",
+    },
+  },
+  "kiem-tra-cuon": {
+    principle: ["Dự báo tuần tới cần bắt chước thông tin có lúc ra quyết định. Giữ các tuần cách đều, chọn chân trời một tuần. Mỗi lượt chỉ học trên quá khứ, dự báo tuần kế, rồi mới mở số thực tế.","A next-week forecast must reflect information available when it is made. Use equally spaced weeks and a one-week horizon. Each fold uses only the past, predicts the next week, then reveals its actual value."],
+    rule: ["So dự báo giữ nguyên tuần trước $\\hat y_t=y_{t-1}$ với trung bình hai tuần $\\hat y_t=(y_{t-1}+y_{t-2})/2$. Cùng bắt đầu từ tuần 3. Chấm MAE trên đúng những tuần chung.","Compare the last observation $\\hat y_t=y_{t-1}$ with a two-week mean $\\hat y_t=(y_{t-1}+y_{t-2})/2$. Both start at week 3. Score MAE on identical target weeks."],
+    example: ["Chuỗi 8, 12, 10, 14, 12 cho mốc 12, 10, 14 và dự báo trung bình 10, 11, 12. Tổng sai số tuyệt đối là 8 và 3. MAE lần lượt là 8/3 và 1.","For 8, 12, 10, 14, 12, the baseline predicts 12, 10, 14 and the moving mean predicts 10, 11, 12. Absolute errors sum to 8 and 3. MAE is 8/3 and 1 respectively."],
+    trap: ["Nếu dữ liệu đến muộn, chừa khoảng trễ tương ứng. Không dùng điểm đánh giá đã chọn độ dài cửa sổ để báo cáo như tập kiểm tra cuối.","If data arrive late, leave a matching gap. Do not present the scores used to choose window length as final test performance."],
+    practice: {
+      prompt: ["Chuỗi 4, 8, 7, 9. Dùng trung bình hai tuần để dự báo tuần 3 và 4. MAE bằng bao nhiêu?","For 4, 8, 7, 9, forecast weeks 3 and 4 by the preceding two-week mean. Find MAE."],
+      unit: ["đơn vị/tuần","units/week"],
+      value: 1.25,
+      hint: ["Dự báo tuần 4 dùng số thật của tuần 3 đã công bố.","Week 4 uses the newly available actual for week 3."],
+      steps: [["Tuần 3 dự báo 6, sai 1. Tuần 4 dự báo 7,5, sai 1,5.","Forecast 6 for week 3, error magnitude 1. Forecast 7.5 for week 4, error magnitude 1.5."],["MAE = (1 + 1,5)/2 = 1,25.","MAE = (1 + 1.5)/2 = 1.25."]],
+    },
+    sources: ["times","forecast","leakage"],
+    code: {
+      filename: "kiem-tra-cuon.py",
+      body: "from statistics import mean\nseries = [8,12,10,14,12]\nfor width in [1,2]:\n    mae = mean(abs(series[t] - mean(series[t-width:t]))\n               for t in range(2,len(series)))\n    print(round(mae, 3))\n",
+      expected: "2.667\n1",
+    },
+  },
+} satisfies Record<string, CaseStudy>;

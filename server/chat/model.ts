@@ -59,9 +59,8 @@ function tuning(source: NodeJS.ProcessEnv, defaults: boolean): Tuning {
 
 /** One line per failed provider so Vercel logs show why. No keys or prompts. */
 function logFailure(id: string, detail: unknown): void {
-  const message = detail instanceof Error ? `${detail.name}: ${detail.message}` : String(detail);
   const status = (detail as { statusCode?: unknown } | null)?.statusCode;
-  console.error(`[chat] model ${id} failed${typeof status === "number" ? ` (HTTP ${status})` : ""}: ${message.slice(0, 300)}`);
+  console.error(`[chat] model ${id} failed${typeof status === "number" && Number.isInteger(status) ? ` (HTTP ${status})` : ""}`);
 }
 
 export function hasLiveKey(source: NodeJS.ProcessEnv = process.env): boolean {

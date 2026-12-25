@@ -78,6 +78,7 @@ const summaries = {
   "calculus-advanced": (_params, lang) => lang === "en"
     ? "Series, partial derivatives and multiple integrals extend single-variable calculus."
     : "Chuỗi, đạo hàm riêng và tích phân bội mở rộng giải tích một biến.",
+  distributions: (_, lang) => lang === "en" ? "Binomial mean np, variance np(1−p)." : "Nhị thức có kỳ vọng np và phương sai np(1−p).",
   "probability-advanced": (_params, lang) => lang === "en"
     ? "Random variables, expectation, variance and limit theorems model uncertainty."
     : "Biến ngẫu nhiên, kỳ vọng, phương sai và định lý giới hạn mô hình hóa sự ngẫu nhiên.",

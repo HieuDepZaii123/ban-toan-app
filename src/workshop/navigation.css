@@ -1,0 +1,100 @@
+.workshopNav { margin-block: 12px 18px; }
+.boardStudy { margin:12px 0; border-block:1px solid var(--line); padding-block:8px; }
+.boardStudy summary { cursor:pointer; font-weight:650; color:var(--accent); padding-block:10px; }
+.boardStudy :is(input,select), .workshopSurface .studyPin {
+  display:block; max-width:100%; margin:8px 0; padding:9px 12px;
+  font:inherit; min-height:44px; border-radius:10px; border:1px solid var(--line);
+  background:var(--plot-bg); color:var(--ink); overflow-wrap:anywhere;
+}
+.workshopSurface .studyPin { background:var(--accent-soft); color:var(--accent); cursor:pointer; }
+.figureStudy:focus { outline:2px solid var(--accent); outline-offset:2px; }
+.figureStudy .read-switch { align-items:center; }
+.figureStudy .read-switch strong { margin-right:auto; }
+.figureStudy .read-switch button[aria-pressed="true"] { background:var(--accent); color:var(--plot-bg); }
+.triangleLesson {
+  background:var(--plot-bg); border-inline-start:4px solid var(--accent);
+  padding:14px; margin:12px 0; border-radius:8px; overflow-wrap:anywhere;
+}
+.triangleLesson :is(h3,p) { margin:0 0 8px; }
+.triangleLesson summary { cursor:pointer; color:var(--accent); padding:10px 0; }
+.triangleLesson form { display:flex; flex-wrap:wrap; align-items:end; gap:8px; margin:8px 0; }
+.triangleLesson label { min-width:0; flex:1 1 190px; }
+.triangleLesson input { display:block; width:100%; }
+.triangleLesson :is(input,button) {
+  font:inherit; color:var(--ink); border:1px solid var(--line); border-radius:8px;
+  background:var(--plot-bg); padding:8px; min-height:44px;
+}
+.triangleLesson button { background:var(--accent-soft); color:var(--accent); cursor:pointer; }
+.workshopNav > .workshopTools {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+.workshopNav .workshopTools button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 5px 8px;
+  line-height: 1.2;
+  text-align: start;
+  min-height: 46px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: .9rem;
+  border-radius: 9px;
+}
+.workshopNav svg { flex: none; }
+.workshopNav button[aria-pressed="true"] { box-shadow: inset 0 -3px var(--accent); }
+.workshopNav > select {
+  display: none;
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 8px;
+  background: var(--plot-bg);
+  color: var(--ink);
+  font: inherit;
+}
+@media (max-width: 899px) {
+  .workshopNav > .workshopTools { display: none; }
+  .workshopNav > select { display: block; }
+}
+
+/* Let the workshop use the full viewport for drawing, including keyboard focus. */
+body:has(.workshopNav) header.bar { position: relative; top: auto; }
+body:has(.workshopNav) main :is(summary, button, input, select, [tabindex]) { scroll-margin-block: 16px 72px; }
+body:has(.workshopNav) main :is(button, input, select, summary):focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+@media (max-width: 740px) {
+  body:has(.workshopNav) .chat-fab:not(:focus-visible):not([aria-expanded="true"]),
+  body:has(.workshopNav) .study-player:not(.is-open):not(:focus-within) {
+    position: static;
+    display: flex;
+    margin: 8px auto;
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
+  }
+  body:has(.workshopNav) .study-player:not(.is-open) { width: fit-content; max-width: 96%; }
+}
+@media (max-width: 460px) {
+  body:has(.workshopNav) .workshop :is(input, select) { max-width: 100%; }
+  body:has(.workshopNav) .workshop label { min-width: 0; }
+
+}
+@media (max-width: 390px) {
+  body:has(.workshopNav) header.bar:has(> .area-nav) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 4px;
+    padding-inline: 10px;
+  }
+  body:has(.workshopNav) .bar .brand { font-size: .93rem; }
+  body:has(.workshopNav) .bar .brand .bt-logo { display: none; }
+  body:has(.workshopNav) .bar .sub-nav { min-width: 0; margin-inline: -10px; padding-inline: 6px; }
+  body:has(.workshopNav) .bar .bar-actions { gap: 4px; }
+  body:has(.workshopNav) .bar .head-btn { padding-inline: 4px; }
+}

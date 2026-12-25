@@ -22,6 +22,9 @@ import { surveyDssItems } from "../src/content/vary/dss/survey.ts";
 import { triangleDssItems } from "../src/content/vary/dss/triangle.ts";
 import { trigDssItems } from "../src/content/vary/dss/trig.ts";
 import { vectorDssItems } from "../src/content/vary/dss/vector.ts";
+import { linearAlgebraDssItems } from "../src/content/vary/dss/linear-algebra.ts";
+import { calculusAdvancedDssItems } from "../src/content/vary/dss/calculus-advanced.ts";
+import { probabilityAdvancedDssItems } from "../src/content/vary/dss/probability-advanced.ts";
 import { areaOf, UNRELATED } from "../src/content/vary/dss/unrelated.ts";
 import type { Claim, E } from "../src/content/vary/dss/expr.ts";
 import { mulberry32 } from "../src/lib/prng.ts";
@@ -54,6 +57,9 @@ const banks: readonly (readonly DssItem[])[] = [
   comboDssItems,
   probabilityDssItems,
   thongKeDssItems,
+  linearAlgebraDssItems,
+  calculusAdvancedDssItems,
+  probabilityAdvancedDssItems,
 ];
 
 /** True when the expression reads a parameter or an unknown of the problem. */
@@ -155,8 +161,8 @@ for (const bank of banks) {
   }
 }
 
-assert(items === 45, `expected 45 items, saw ${items}`);
-assert(banks.length === 15, `expected 15 topics, saw ${banks.length}`);
+assert(items === 54, `expected 54 items, saw ${items}`);
+assert(banks.length === 18, `expected 18 topics, saw ${banks.length}`);
 
 if (fails.length > 0) {
   console.error(fails.join("\n"));

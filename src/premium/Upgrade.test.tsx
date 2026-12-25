@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, test } from "vitest";
 import { setLang } from "../lib/store.ts";
 import { fakeServer, renderAt } from "../test/render.tsx";
-import { LICENSE_KEY } from "./license.ts";
+import { activateLicense, LICENSE_KEY } from "./license.ts";
 import { Upgrade } from "./Upgrade.tsx";
 
 const allOpen = { wallet: true, qr: true, bank: true, crypto: { "tron-usdt": true } };
@@ -64,6 +64,8 @@ describe("Upgrade", () => {
 
     expect(await screen.findByText(/Waiting for payment/)).toBeInTheDocument();
     expect(server.sent("POST /api/premium/create")[0]).toMatchObject({ email: "hs@example.com", plan: "year", method: "wallet" });
+    expect(server.fetch.mock.calls.find(([url]) => url === "/api/premium/create")?.[1])
+      .toMatchObject({ credentials: "same-origin", cache: "no-store", redirect: "error" });
     expect(window.location.search).toBe("?orderId=ord_1");
     expect(screen.getByRole("link", { name: "Open MoMo" })).toHaveAttribute("href", "https://pay.example/ord_1");
   });
@@ -71,7 +73,7 @@ describe("Upgrade", () => {
   test("keeps the license key on this device once the order is paid", async () => {
     fakeServer({
       "GET /api/premium/plans": () => plans(),
-      "GET /api/premium/status": (url) => url.searchParams.has("license")
+      "GET /api/premium/status": (url) => !url.searchParams.has("orderId")
         ? { body: { active: true, premiumUntil: Date.now() + 86_400_000 } }
         : order("paid", { licenseKey: "bt_abcdefghijklmnop" }),
     });
@@ -80,6 +82,62 @@ describe("Upgrade", () => {
     expect(await screen.findByText("Paid. Premium is on.")).toBeInTheDocument();
     expect(screen.getByText("bt_abcdefghijklmnop")).toBeInTheDocument();
     expect(localStorage.getItem(LICENSE_KEY)).toBe("bt_abcdefghijklmnop");
+  });
+
+  test("uses the authorization header only and never follows a redirect with the key", async () => {
+    const key = "bt_abcdefghijklmnop";
+    const server = fakeServer({
+      "GET /api/premium/status": () => ({ body: { active: true, premiumUntil: Date.now() + 100_000 } }),
+    });
+    expect(await activateLicense(key)).toEqual(expect.any(Number));
+    const [input, init] = server.fetch.mock.calls[0]!;
+    expect(input).toBe("/api/premium/status");
+    expect(new Headers(init?.headers).get("authorization")).toBe("Bearer " + key);
+    expect(init).toMatchObject({ cache: "no-store", redirect: "error", credentials: "omit" });
+  });
+
+  test("a missing receipt or another order must not show a key or payment links", async () => {
+    fakeServer({
+      "GET /api/premium/plans": () => plans(),
+      "GET /api/premium/status": () => ({ status: 403, body: { error: "order_access" } }),
+    });
+    renderAt("/nang-cap?orderId=ord_1", <Upgrade />);
+    expect(await screen.findByRole("alert")).toHaveTextContent("do not pay again");
+    expect(screen.queryByRole("link", { name: "Open MoMo" })).not.toBeInTheDocument();
+    expect(localStorage.getItem(LICENSE_KEY)).toBeNull();
+  });
+
+  test("an order for another ID does not activate Premium", async () => {
+    const server = fakeServer({
+      "GET /api/premium/plans": () => plans(),
+      "GET /api/premium/status": () => order("paid", { orderId: "ord_2", licenseKey: "bt_abcdefghijklmnop" }),
+    });
+    renderAt("/nang-cap?orderId=ord_1", <Upgrade />);
+    expect(await screen.findByRole("alert")).toHaveTextContent("original browser");
+    expect(localStorage.getItem(LICENSE_KEY)).toBeNull();
+    expect(server.fetch.mock.calls.some(([input]) => String(input).includes("license="))).toBe(false);
+  });
+
+  test("pending data never displays or saves an activation key", async () => {
+    fakeServer({
+      "GET /api/premium/plans": () => plans(),
+      "GET /api/premium/status": () => order("pending", { licenseKey: "bt_abcdefghijklmnop" }),
+    });
+    renderAt("/nang-cap?orderId=ord_1", <Upgrade />);
+    expect(await screen.findByText(/Waiting for payment/)).toBeInTheDocument();
+    expect(screen.queryByText("bt_abcdefghijklmnop")).toBeNull();
+    expect(localStorage.getItem(LICENSE_KEY)).toBeNull();
+  });
+
+  test("refunds do not display payment instructions", async () => {
+    fakeServer({
+      "GET /api/premium/plans": () => plans(),
+      "GET /api/premium/status": () => order("paid", { status: "refunded" }),
+    });
+    renderAt("/nang-cap?orderId=ord_1", <Upgrade />);
+    expect(await screen.findByText(/Refunded. This key/)).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Open MoMo" })).not.toBeInTheDocument();
+    expect(localStorage.getItem(LICENSE_KEY)).toBeNull();
   });
 
   test("says payments are not open and blocks checkout when no method takes money", async () => {
@@ -118,6 +176,18 @@ describe("Upgrade", () => {
 
     expect(await screen.findByText("The price list did not load.")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Create the payment" })).toBeDisabled();
+  });
+
+  test("puts graduation-exam revision first, inside Premium", async () => {
+    fakeServer({ "GET /api/premium/plans": () => plans() });
+    renderAt("/nang-cap", <Upgrade />);
+
+    const headings = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
+    expect(headings[0]).toBe("Revise for the graduation exam");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Upgrade to Premium");
+    expect(screen.getByRole("link", { name: "Mock exams in the graduation-exam format" })).toHaveAttribute("href", "/thi-thu");
+    expect(screen.getByText(/not official Ministry papers/)).toBeInTheDocument();
+    await screen.findByRole("button", { name: "Create the payment" });
   });
 
   test("rejects a malformed license key without asking the server", async () => {

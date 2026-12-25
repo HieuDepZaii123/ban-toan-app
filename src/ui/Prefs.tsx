@@ -1,14 +1,17 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { setLang, setTheme, useSlice } from "../lib/store.ts";
-import { t } from "../lib/text.ts";
+import { setTextSize, setMotionPreference, useDisplayPrefs, type TextSize } from "../lib/displayPrefs.ts";
+import { A } from "../lib/route.tsx";
+import { setTheme, useSlice } from "../lib/store.ts";
+import { uiText as t, useInterfaceLanguage } from "./interfaceLanguage.ts";
 import { OPEN_MENU_EVENT } from "./events.ts";
+import { LangSwitch } from "./LangSwitch.tsx";
 import { effectiveTheme, readThemeMode, writeThemeMode, type ThemeMode } from "./themeMode.ts";
 
-
-/** Nút Tùy chọn (giao diện, tiếng mưa, ngôn ngữ) và nút Mục lục ở góc phải thanh đầu trang. */
+/** Nút Tùy chọn (giao diện, cỡ chữ, chuyển động, tiếng mưa, ngôn ngữ) và nút Mục lục ở góc phải thanh đầu trang. */
 export function Prefs() {
   const theme = useSlice((data) => data.theme);
-  const lang = useSlice((data) => data.lang);
+  const lang = useInterfaceLanguage();
+  const display = useDisplayPrefs();
   const [open, setOpen] = useState(false);
   const [mode, setMode] = useState<ThemeMode>(() => readThemeMode(theme));
   const [rain, setRain] = useState(() => {
@@ -46,19 +49,23 @@ export function Prefs() {
   };
 
   return (
-    <div className="prefs" ref={box}>
+    <div
+      className="prefs"
+      lang={lang}
+      ref={box}
+      onBlur={(event) => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
+    >
       <button
         ref={opener}
         type="button"
         className="head-btn"
         aria-expanded={open}
-        aria-controls={panelId}
+        aria-controls={open ? panelId : undefined}
         onClick={() => setOpen((value) => !value)}
       >
         {t(lang, "Tùy chọn", "Settings")}
-      </button>
-      <button type="button" className="head-btn" onClick={() => window.dispatchEvent(new Event(OPEN_MENU_EVENT))}>
-        {t(lang, "Mục lục", "Menu")}
       </button>
       {open ? (
         <div className="prefs-panel" id={panelId} role="group" aria-label={t(lang, "Tùy chọn", "Settings")}>
@@ -70,7 +77,23 @@ export function Prefs() {
               <option value="auto">{t(lang, "Tự động sau 21h", "Auto after 21:00")}</option>
             </select>
           </label>
+          <label className="prefs-row prefs-divider">
+            <span>{t(lang, "Cỡ chữ", "Text size")}</span>
+            <select value={display.textSize} onChange={(event) => setTextSize(event.target.value as TextSize)}>
+              <option value="normal">{t(lang, "Chuẩn", "Standard")}</option>
+              <option value="large">{t(lang, "Lớn", "Large")}</option>
+              <option value="xlarge">{t(lang, "Rất lớn", "Extra large")}</option>
+            </select>
+          </label>
           <label className="prefs-row">
+            <span>{t(lang, "Giảm chuyển động", "Reduce motion")}</span>
+            <input
+              type="checkbox"
+              checked={display.motion === "reduce"}
+              onChange={(event) => setMotionPreference(event.target.checked ? "reduce" : "system")}
+            />
+          </label>
+          <label className="prefs-row prefs-divider">
             <span>{t(lang, "Tiếng mưa", "Rain sound")}</span>
             <input
               type="checkbox"
@@ -98,15 +121,40 @@ export function Prefs() {
               }}
             />
           </label>
-          <div className="prefs-row">
+          <div className="prefs-row prefs-language">
             <span>{t(lang, "Ngôn ngữ", "Language")}</span>
-            <div className="seg" role="group" aria-label={t(lang, "Ngôn ngữ", "Language")}>
-              <button type="button" aria-pressed={lang === "vi"} onClick={() => setLang("vi")}>Tiếng Việt</button>
-              <button type="button" aria-pressed={lang === "en"} onClick={() => setLang("en")}>English</button>
-            </div>
+            <LangSwitch className="seg" />
           </div>
+          <A
+            className="prefs-backup"
+            href="/chinh-sach?section=backup"
+            onClick={(event) => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+              setOpen(false);
+              const heading = document.getElementById("p-backup");
+              if (heading) {
+                event.preventDefault();
+                heading.focus({ preventScroll: true });
+                heading.scrollIntoView?.({ block: "start" });
+              }
+            }}
+          >
+            {t(lang, "Sao lưu và khôi phục", "Backup and restore")}
+            <span aria-hidden="true">→</span>
+          </A>
         </div>
       ) : null}
+      <button
+        type="button"
+        className="head-btn"
+        onFocus={() => setOpen(false)}
+        onClick={() => {
+          setOpen(false);
+          window.dispatchEvent(new Event(OPEN_MENU_EVENT));
+        }}
+      >
+        {t(lang, "Mục lục", "Menu")}
+      </button>
     </div>
   );
 }

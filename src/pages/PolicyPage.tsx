@@ -1,5 +1,19 @@
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { A } from "../lib/route.tsx";
+import { useRoute } from "../lib/useRoute.ts";
+import {
+  backupFilename,
+  createBackup,
+  readBackupFile,
+  restoreBackup,
+  RollbackError,
+  serializeBackup,
+  validateBackup,
+  type BackupError,
+} from "../lib/backup.ts";
+import { applyDisplayPrefs } from "../lib/displayPrefs.ts";
+import { clearDeviceData } from "../lib/privacy.ts";
+import { reloadStoreFromDisk } from "../lib/store.ts";
 import { t } from "../lib/text.ts";
 import { PageFrame } from "../ui/PageFrame.tsx";
 import { useLang } from "../ui/useLang.ts";
@@ -8,11 +22,195 @@ import { PARENT_REFUND_DAYS, PAYBACK_WORKING_DAYS, REFUND_DAYS, REPLY_WORKING_DA
 /** AI providers the tutor may forward a question to (server/chat/free.ts). */
 const AI_PROVIDERS = "Groq, Google Gemini, OpenRouter, Mistral AI, NVIDIA, Z.ai";
 
-export function PolicyPage() {
+type BackupNotice = { tone: "ok" | "error" | "info"; text: string };
+
+function backupErrorText(lang: "vi" | "en", error: BackupError): string {
+  switch (error) {
+    case "invalid_json":
+      return t(lang, "Tệp không phải JSON hợp lệ.", "The file is not valid JSON.");
+    case "not_backup":
+      return t(lang, "Tệp này không phải bản sao lưu Bàn Toán.", "This is not a Bàn Toán backup file.");
+    case "unsupported_version":
+      return t(lang, "Bản sao lưu thuộc phiên bản chưa được hỗ trợ.", "This backup version is not supported.");
+    case "invalid_data":
+      return t(lang, "Bản sao lưu bị thiếu hoặc chứa dữ liệu không hợp lệ.", "The backup is incomplete or contains invalid data.");
+    case "too_large":
+      return t(lang, "Tệp sao lưu quá lớn (tối đa 5 MB và 250 mục).", "The backup file is too large (limit 5 MB and 250 items).");
+    case "empty":
+      return t(lang, "Bản sao lưu không có dữ liệu để khôi phục.", "The backup contains no data to restore.");
+  }
+}
+
+function formatBackupDate(iso: string, lang: "vi" | "en"): string {
+  try {
+    return new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "vi-VN", { dateStyle: "medium", timeStyle: "short" }).format(new Date(iso));
+  } catch {
+    return iso;
+  }
+}
+
+export function PolicyPage({ onReload = () => window.location.reload() }: { onReload?: () => void } = {}) {
   const lang = useLang();
+  const { search } = useRoute();
+  const [clearError, setClearError] = useState(false);
+  const [backupNotice, setBackupNotice] = useState<BackupNotice | null>(null);
+  const [backupBusy, setBackupBusy] = useState(false);
+  const backupHeading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (new URLSearchParams(search).get("section") !== "backup") return;
+    const heading = backupHeading.current;
+    heading?.focus({ preventScroll: true });
+    heading?.scrollIntoView?.({ block: "start" });
+  }, [search]);
+  const alive = useRef(true);
+  const revokeTimer = useRef<number | null>(null);
+  const pendingUrl = useRef<string | null>(null);
   useEffect(() => {
     document.title = t(lang, "Chính sách · Bàn Toán", "Policy · Bàn Toán");
   }, [lang]);
+  useEffect(() => {
+    alive.current = true;
+    return () => {
+      alive.current = false;
+      if (revokeTimer.current !== null) window.clearTimeout(revokeTimer.current);
+      if (pendingUrl.current) {
+        try { URL.revokeObjectURL(pendingUrl.current); } catch { /* ignore */ }
+      }
+    };
+  }, []);
+
+  const releasePendingDownload = () => {
+    if (revokeTimer.current !== null) {
+      window.clearTimeout(revokeTimer.current);
+      revokeTimer.current = null;
+    }
+    if (pendingUrl.current) {
+      try { URL.revokeObjectURL(pendingUrl.current); } catch { /* ignore */ }
+      pendingUrl.current = null;
+    }
+  };
+
+  const downloadBackup = () => {
+    setBackupNotice(null);
+    releasePendingDownload();
+    let url = "";
+    try {
+      const checked = validateBackup(createBackup());
+      if (!checked.ok) {
+        if (checked.error === "empty") {
+          setBackupNotice({
+            tone: "info",
+            text: t(lang, "Chưa có dữ liệu học tập để sao lưu trên thiết bị này.", "There is no study data on this device to back up yet."),
+          });
+        } else {
+          setBackupNotice({
+            tone: "error",
+            text: checked.error === "too_large"
+              ? t(lang, "Dữ liệu học tập quá lớn để sao lưu (tối đa 5 MB và 250 mục).", "Study data is too large to back up (limit 5 MB and 250 items).")
+              : t(lang, "Không thể tạo bản sao lưu từ dữ liệu hiện tại.", "Could not create a backup from the current data."),
+          });
+        }
+        return;
+      }
+      const text = serializeBackup(checked.backup);
+      const blob = new Blob([text], { type: "application/json;charset=utf-8" });
+      url = URL.createObjectURL(blob);
+      pendingUrl.current = url;
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = backupFilename();
+      link.rel = "noopener";
+      document.body.appendChild(link);
+      try {
+        link.click();
+      } finally {
+        link.remove();
+      }
+      revokeTimer.current = window.setTimeout(() => {
+        try { URL.revokeObjectURL(url); } catch { /* ignore */ }
+        if (pendingUrl.current === url) {
+          pendingUrl.current = null;
+          revokeTimer.current = null;
+        }
+      }, 1000);
+      setBackupNotice({
+        tone: "ok",
+        text: t(
+          lang,
+          `Đã tạo bản sao lưu gồm ${checked.summary.count} mục. Tệp JSON không được mã hóa. Hãy giữ tệp ở nơi riêng tư.`,
+          `Backup created with ${checked.summary.count} items. The JSON file is not encrypted. Keep it private.`,
+        ),
+      });
+    } catch {
+      if (url && pendingUrl.current === url) {
+        try { URL.revokeObjectURL(url); } catch { /* ignore */ }
+        pendingUrl.current = null;
+      }
+      setBackupNotice({
+        tone: "error",
+        text: t(lang, "Không thể tạo bản sao lưu trong trình duyệt này.", "The browser could not create the backup."),
+      });
+    }
+  };
+
+  const restoreFromFile = async (file: File) => {
+    setBackupBusy(true);
+    setBackupNotice(null);
+    const parsed = await readBackupFile(file);
+    if (!alive.current) return;
+    if (!parsed.ok) {
+      setBackupBusy(false);
+      setBackupNotice({ tone: "error", text: backupErrorText(lang, parsed.error) });
+      return;
+    }
+    const when = formatBackupDate(parsed.summary.exportedAt, lang);
+    const confirmed = window.confirm(t(
+      lang,
+      `Khôi phục bản sao lưu ngày ${when} (${parsed.summary.count} mục)? Dữ liệu học tập và tùy chọn trên máy sẽ bị thay thế. Các mục cũ không có trong tệp sẽ bị xóa. Mã Premium và PIN phụ huynh được giữ nguyên. Không thể hoàn tác.`,
+      `Restore the backup from ${when} (${parsed.summary.count} items)? This replaces study data and preferences on this device and removes existing items missing from the file. The Premium key and parent PIN are kept. This cannot be undone.`,
+    ));
+    if (!alive.current) return;
+    if (!confirmed) {
+      setBackupBusy(false);
+      setBackupNotice({
+        tone: "info",
+        text: t(lang, "Đã hủy khôi phục. Dữ liệu hiện tại không thay đổi.", "Restore cancelled. Current data was not changed."),
+      });
+      return;
+    }
+    let written = false;
+    try {
+      const result = restoreBackup(parsed.backup);
+      written = true;
+      reloadStoreFromDisk();
+      applyDisplayPrefs();
+      setBackupBusy(false);
+      setBackupNotice({
+        tone: "ok",
+        text: t(
+          lang,
+          `Đã khôi phục ${result.restored} mục${result.removed ? ` và xóa ${result.removed} mục cũ` : ""}. Đang tải lại trang…`,
+          `Restored ${result.restored} items${result.removed ? ` and removed ${result.removed} old items` : ""}. Reloading the page…`,
+        ),
+      });
+      onReload();
+    } catch (error) {
+      if (!alive.current) return;
+      setBackupBusy(false);
+      setBackupNotice({
+        tone: "error",
+        text: written
+          ? t(lang, "Dữ liệu đã được khôi phục. Hãy tải lại trang để xem thay đổi.", "Data restored. Reload the page to see your changes.")
+          : error instanceof RollbackError
+            ? t(lang, "Trình duyệt không thể khôi phục đầy đủ dữ liệu cũ. Hãy giữ tệp sao lưu và kiểm tra dung lượng trống.", "Previous data could not be fully restored. Keep the backup file and check available space.")
+            : t(
+                lang,
+                "Không thể ghi bản sao lưu vào trình duyệt (có thể bộ nhớ đã đầy). Dữ liệu cũ được giữ nguyên.",
+                "The browser could not write the backup (storage may be full). Previous data was kept.",
+              ),
+      });
+    }
+  };
   const contact = SUPPORT_EMAIL
     ? <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
     : <>{t(lang, "địa chỉ liên hệ ghi trong biên lai thanh toán", "the contact address on your payment receipt")}</>;
@@ -27,6 +225,13 @@ export function PolicyPage() {
         "Bàn Toán is for students in grades 1–12. This page says which data stays on your device, which leaves it, and how buying and refunding Premium works.",
       )}
     >
+      <p>
+        {t(
+          lang,
+          "Bàn Toán là nền tảng học toán lớp 1–12 kiểu “bàn học sống”: bài đọc, hình tương tác, bài luyện và lời giải từng bước nằm cùng một trang để học sinh tự đọc, thử và sửa. Chính sách này giải thích cách dữ liệu được xử lý, quyền riêng tư và các điều khoản sử dụng liên quan.",
+          "Bàn Toán is a grade 1–12 maths platform shaped like a “living study desk”: reading, interactive figures, practice and step-by-step solutions on one page so students can read, try and fix their work. This policy explains how data is handled, privacy and the terms of use.",
+        )}
+      </p>
       <section className="policy" aria-labelledby="p-data">
         <h2 id="p-data">{t(lang, "1. Dữ liệu ở lại trên máy", "1. Data that stays on your device")}</h2>
         <p>{t(lang,
@@ -37,8 +242,93 @@ export function PolicyPage() {
           "On a shared device, clear the site data when you finish if you do not want others to see your notes or Premium key.")}</p>
       </section>
 
+      <section className="policy" aria-labelledby="p-protect">
+        <h2 id="p-protect">{t(lang, "2. Bảo vệ thông tin trên thiết bị", "2. Protecting information on your device")}</h2>
+        <p>{t(lang,
+          "Dữ liệu trong bộ nhớ trình duyệt không được Bàn Toán mã hóa riêng. Nếu dùng máy chung, hãy dùng hồ sơ trình duyệt riêng, khóa màn hình khi rời máy và không lưu thông tin nhạy cảm trong ghi chú hay cuộc trò chuyện.",
+          "Bàn Toán does not separately encrypt data in browser storage. On a shared computer, use your own browser profile, lock the screen when you step away, and avoid putting sensitive information in notes or chats.")}</p>
+        <section className="backup-card" aria-labelledby="p-backup">
+          <h3 id="p-backup" tabIndex={-1} ref={backupHeading}>{t(lang, "Sao lưu và khôi phục dữ liệu học tập", "Back up and restore study data")}</h3>
+          <p className="backup-note">{t(
+            lang,
+            "Tệp JSON không được mã hóa. Tệp có thể chứa tiến độ, ghi chú, lịch sử trò chuyện, hình đã lưu, ảnh nền và tùy chọn. Hãy giữ tệp ở nơi riêng tư.",
+            "The backup is plain, unencrypted JSON. It may include progress, notes, chat history, drawings, a background image and preferences. Keep it private.",
+          )}</p>
+          <p id="p-backup-note" className="backup-note">{t(
+            lang,
+            "Khôi phục sẽ thay thế dữ liệu học tập trên máy. Tệp không chứa mã Premium, mã thiết bị, mã giới thiệu hay PIN phụ huynh. Các mã này được giữ nguyên trên máy.",
+            "Restoring replaces study data on this device. The file does not contain the Premium key, device ID, referral codes or parent PIN. These stay on the device.",
+          )}</p>
+          <div className="backup-tools">
+            <button type="button" className="text-btn" disabled={backupBusy} onClick={downloadBackup}>
+              {t(lang, "Tải bản sao lưu (.json)", "Download backup (.json)")}
+            </button>
+            <label className="text-btn backup-pick">
+              {t(lang, "Khôi phục từ tệp…", "Restore from file…")}
+              <input
+                type="file"
+                accept="application/json,.json"
+                aria-describedby={backupNotice?.tone === "error" ? "p-backup-note p-backup-status" : "p-backup-note"}
+                disabled={backupBusy}
+                onChange={(event) => {
+                  const file = event.target.files?.[0];
+                  event.target.value = "";
+                  if (file) void restoreFromFile(file);
+                }}
+              />
+            </label>
+          </div>
+          {backupNotice ? (
+            <p
+              id="p-backup-status"
+              className={`backup-status is-${backupNotice.tone}`}
+              role={backupNotice.tone === "error" ? "alert" : "status"}
+            >
+              {backupNotice.text}
+            </p>
+          ) : null}
+        </section>
+
+        <h3>{t(lang, "Xóa dữ liệu đã lưu", "Clear saved data")}</h3>
+        <p>{t(lang,
+          "Bạn có thể xóa dữ liệu Bàn Toán đang lưu trên trình duyệt này. Thao tác sẽ xóa tiến độ, ghi chú, lịch sử trò chuyện, mã Premium và tùy chọn đã lưu trên thiết bị; không thể khôi phục từ trình duyệt sau khi xóa.",
+          "You can clear Bàn Toán data saved in this browser. This removes progress, notes, chat history, the Premium key and saved preferences from this device; the browser cannot restore them afterward.")}</p>
+        <p>{t(lang,
+          "Nút này chỉ xóa localStorage và sessionStorage của trang trên thiết bị hiện tại. Nó không xóa bản sao bài luyện đã đồng bộ lên máy chủ, hồ sơ thanh toán, cookie khôi phục đơn hàng hoặc nội dung đã gửi tới nhà cung cấp AI. Hãy liên hệ Bàn Toán để hỏi về dữ liệu ở máy chủ; dữ liệu nhà cung cấp AI tuân theo chính sách riêng của họ.",
+          "This button only clears this site's localStorage and sessionStorage on this device. It does not delete drill backups synced to the server, payment records, order-recovery cookies or content already sent to an AI provider. Contact Bàn Toán about server-held data; AI-provider data is governed by their own policies.")}</p>
+        <button
+          type="button"
+          className="text-btn"
+          disabled={backupBusy}
+          onClick={() => {
+            if (!window.confirm(t(
+              lang,
+              "Xóa tiến độ, ghi chú, lịch sử trò chuyện, mã Premium và tùy chọn đang lưu trên thiết bị này? Không thể hoàn tác.",
+              "Clear saved progress, notes, chat history, Premium key and preferences from this device? This cannot be undone.",
+            ))) return;
+            try {
+              clearDeviceData();
+            } catch {
+              setClearError(true);
+              return;
+            }
+            reloadStoreFromDisk();
+            onReload();
+          }}
+        >
+          {t(lang, "Xóa dữ liệu trên thiết bị này", "Clear data on this device")}
+        </button>
+        {clearError ? (
+          <p role="alert">{t(
+            lang,
+            "Không thể xóa hết dữ liệu trong trình duyệt. Hãy vào cài đặt trình duyệt và xóa dữ liệu của trang Bàn Toán.",
+            "The browser could not clear all data. Open its settings and clear data for the Bàn Toán site.",
+          )}</p>
+        ) : null}
+      </section>
+
       <section className="policy" aria-labelledby="p-out">
-        <h2 id="p-out">{t(lang, "2. Dữ liệu rời khỏi máy", "2. Data that leaves your device")}</h2>
+        <h2 id="p-out">{t(lang, "3. Dữ liệu rời khỏi máy", "3. Data that leaves your device")}</h2>
         <ul>
           <li>{t(lang,
             `Trợ lý toán: câu hỏi, ảnh đề bài nếu bạn gửi, và vài lượt trò chuyện gần nhất được gửi tới máy chủ Bàn Toán rồi chuyển cho một nhà cung cấp AI (${AI_PROVIDERS}). Gói miễn phí của các nhà cung cấp này có thể dùng nội dung để cải thiện mô hình. Đừng gửi họ tên, địa chỉ, số điện thoại hay ảnh có thông tin cá nhân.`,
@@ -56,8 +346,8 @@ export function PolicyPage() {
             "Luyện chung (/luyen): lựa chọn đáp án được sao lưu kèm một mã thiết bị ngẫu nhiên, không kèm tên hay email.",
             "Shared drill (/luyen): your answer choices are backed up with a random device id, with no name or email.")}</li>
           <li>{t(lang,
-            "Mua Premium: email, gói, số tiền, mã đơn và mã giao dịch được lưu để cấp và tra cứu quyền. Thanh toán do MoMo, ngân hàng của bạn, hoặc mạng blockchain (USDT/USDC, cho người mua ngoài Việt Nam) xử lý theo điều khoản của họ.",
-            "Buying Premium: email, plan, amount, order id and transaction id are stored to issue and look up the licence. Payments are processed by MoMo, your bank, or the blockchain network (USDT/USDC, for buyers outside Vietnam) under their own terms.")}</li>
+            "Khi mua Premium, máy chủ lưu email, gói, số tiền, mã đơn và mã giao dịch. Trình duyệt giữ một cookie riêng cho từng đơn trong 48 giờ để bạn lấy mã sau khi thanh toán. Hãy chép mã trước khi xóa dữ liệu trang. Máy chủ kiểm tra mã khi bạn dùng quyền Premium. MoMo, ngân hàng hoặc mạng blockchain (USDT/USDC cho người mua ngoài Việt Nam) xử lý thanh toán theo điều khoản của họ.",
+            "When you buy Premium, the server stores your email, plan, amount, order ID and transaction ID. A separate browser cookie for each order lets you retrieve the key for 48 hours after creating the order. Copy the key before clearing site data. The server checks your key when you use Premium. MoMo, your bank or a blockchain network (USDT/USDC for buyers outside Vietnam) processes payment under its own terms.")}</li>
           <li>{t(lang,
             "Nhạc học: chỉ phát tệp được lưu trên chính máy chủ Bàn Toán, không tải dịch vụ video bên ngoài.",
             "Study music: only files hosted on the Bàn Toán server are played; no outside video service is loaded.")}</li>
@@ -65,7 +355,7 @@ export function PolicyPage() {
       </section>
 
       <section className="policy" aria-labelledby="p-kids">
-        <h2 id="p-kids">{t(lang, "3. Học sinh dưới 16 tuổi", "3. Students under 16")}</h2>
+        <h2 id="p-kids">{t(lang, "4. Học sinh dưới 16 tuổi", "4. Students under 16")}</h2>
         <p>{t(lang,
           "Học sinh dưới 16 tuổi cần cha mẹ hoặc người giám hộ đồng ý trước khi mua Premium hoặc tham gia chương trình giới thiệu.",
           "Students under 16 need a parent or guardian's consent before buying Premium or joining the referral programme.")}</p>
@@ -78,7 +368,7 @@ export function PolicyPage() {
       </section>
 
       <section className="policy" aria-labelledby="p-buy">
-        <h2 id="p-buy">{t(lang, "4. Premium và hoàn tiền", "4. Premium and refunds")}</h2>
+        <h2 id="p-buy">{t(lang, "5. Premium và hoàn tiền", "5. Premium and refunds")}</h2>
         <p>{t(lang,
           "Premium mua một lần theo kỳ 30 hoặc 365 ngày, không tự gia hạn. Quyền gắn với mã Premium, nhập được trên máy khác ở trang Nâng cấp.",
           "Premium is bought once for 30 or 365 days and never renews automatically. It is tied to the Premium key, which can be entered on another device on the Upgrade page.")}</p>
@@ -155,7 +445,7 @@ export function PolicyPage() {
       </section>
 
       <section className="policy" aria-labelledby="p-use">
-        <h2 id="p-use">{t(lang, "5. Điều khoản dùng", "5. Terms of use")}</h2>
+        <h2 id="p-use">{t(lang, "6. Điều khoản dùng", "6. Terms of use")}</h2>
         <ul>
           <li>{t(lang,
             "Nội dung và lời giải được kiểm bằng máy nhưng vẫn có thể sai. Nếu thấy sai, hãy báo để sửa. Bàn Toán là công cụ học, không thay thế thầy cô hay đề chính thức.",
@@ -170,7 +460,7 @@ export function PolicyPage() {
       </section>
 
       <section className="policy" aria-labelledby="p-contact">
-        <h2 id="p-contact">{t(lang, "6. Liên hệ", "6. Contact")}</h2>
+        <h2 id="p-contact">{t(lang, "7. Liên hệ", "7. Contact")}</h2>
         <p>{t(lang, "Hỏi đáp, hoàn tiền, xem hoặc xóa dữ liệu: ", "Questions, refunds, seeing or deleting data: ")}{contact}.</p>
         <p><A href="/nang-cap">{t(lang, "Về trang Nâng cấp", "Back to Upgrade")}</A></p>
       </section>

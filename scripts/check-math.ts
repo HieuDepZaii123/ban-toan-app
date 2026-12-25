@@ -217,12 +217,6 @@ const expected: Record<string, string> = {
   "deriv-2nd": String.raw`$12$`,
   "deriv-opt-area": String.raw`$x = 2$`,
   "deriv-decrease": "Nghịch biến",
-  "thong-ke-trung-binh": String.raw`$6$`,
-  "thong-ke-trung-vi": String.raw`$5$`,
-  "thong-ke-phuong-sai": String.raw`$5{,}6$`,
-  "thong-ke-do-lech-chuan": String.raw`$2$`,
-  "thong-ke-tu-phan-vi": String.raw`$7$`,
-  "thong-ke-ghep-nhom": String.raw`$23$`,
   "lim-hole": String.raw`$2$`,
   "lim-assign": String.raw`$2$`,
   "lim-jump": "Không tồn tại",
@@ -289,6 +283,12 @@ const expected: Record<string, string> = {
   "cmb-mean": "4",
   "cmb-comm": "56",
   "cmb-order": "6",
+  "thong-ke-trung-binh": String.raw`$6$`,
+  "thong-ke-trung-vi": String.raw`$5$`,
+  "thong-ke-phuong-sai": String.raw`$5{,}6$`,
+  "thong-ke-do-lech-chuan": String.raw`$2$`,
+  "thong-ke-tu-phan-vi": String.raw`$7$`,
+  "thong-ke-ghep-nhom": String.raw`$23$`,
   "thong-ke-mot": String.raw`$8$`,
   "thong-ke-bang-tan-so": String.raw`$6{,}4$`,
   "thong-ke-cong-them": String.raw`$9$`,
@@ -296,9 +296,9 @@ const expected: Record<string, string> = {
   "thong-ke-ngoai-lai": String.raw`$5$`,
 };
 
-assert(topics.length === 18, `topic count ${topics.length}`);
-assert(topics.filter((topic) => topic.status === "ready").length === 18, "ready count");
-assert(QUESTION_TOTAL === 248, `QUESTION_TOTAL ${QUESTION_TOTAL}`);
+assert(topics.length === 19, `topic count ${topics.length}`);
+assert(topics.filter((topic) => topic.status === "ready").length === 19, "ready count");
+assert(QUESTION_TOTAL === 257, `QUESTION_TOTAL ${QUESTION_TOTAL}`);
 
 const banks = [
   ["quadratic", quadraticQuestions],

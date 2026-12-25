@@ -1,11 +1,17 @@
-/**
- * Đề luyện chung và luyện nhanh lớp 1–9: id ổn định, đáp số sympy.
+﻿/**
+ * Đề luyện chung và luyện nhanh lớp 1–12: id ổn định, đáp số sympy.
  * Run with: tsx scripts/practice.test.ts
  */
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import katex from "katex";
 import { execFileSync } from "node:child_process";
 import { sharedDrill } from "../src/content/sharedDrill.ts";
 import { gradePractice, handPractice, questionsForGrade } from "../src/grades/practiceBank.ts";
+import { dangOf, gradeDangs } from "../src/grades/dangTable.ts";
+import { advancedTemplateKeys, templateKeyOf, thptTopics } from "../src/grades/practiceGen.ts";
+import { originalPracticeId } from "../src/grades/practiceId.ts";
+import { displayOrder } from "../src/lib/prng.ts";
 import { answerGrade, emptyGradeBag, gradeIndex, gradePickKey, parseGradeBag, rememberGrade } from "../src/grades/practiceStore.ts";
 import { resolveDrillIndex } from "../src/lib/drillPlace.ts";
 import { checkMarked, checkShape, sympyRows } from "./questionCheck.ts";
@@ -23,19 +29,143 @@ for (const item of sharedDrill.slice(26)) {
 
 const HAND = ["l1-cong", "l1-tru", "l1-qua", "l1-lon"];
 assert.deepEqual(handPractice.slice(0, 4).map((item) => item.id), HAND);
-assert.equal(handPractice.length, 36);
-assert.deepEqual(gradePractice.slice(0, 36), handPractice);
-assert.equal(gradePractice.length, 36 + 9 * 100);
+const handCounts = [9, 9, 9, 9, 9, 9, 9, 13, 17, 25, 31, 51];
+assert.equal(handPractice.length, 200);
+for (let grade = 1; grade <= 12; grade++) {
+  const apps = questionsForGrade(grade).filter(q => q.id.startsWith(`l${grade}-vd-`));
+  assert.equal(apps.length, 2);
+  assert.equal(checkMarked(apps), 2);
+  for (const q of apps) assert.ok(dangOf(grade, q.id), q.id);
+}
+assert.deepEqual(gradePractice.slice(0, handPractice.length), handPractice);
+const upperCount = (grade: number) => thptTopics.filter((t) => t.grade === grade).reduce((n, t) => n + t.keys.length * 10, 0);
+assert.equal(gradePractice.length, handPractice.length + 9 * 100 + [10, 11, 12].reduce((n, g) => n + upperCount(g), 0) + 60);
 for (let grade = 1; grade <= 9; grade += 1) {
   const rows = questionsForGrade(grade);
-  assert.equal(handPractice.filter((item) => item.grade === grade).length, 4, `lớp ${grade} câu viết tay`);
-  assert.equal(rows.length, 104, `lớp ${grade} cần 4 câu viết tay và 100 câu sinh`);
+  assert.equal(handPractice.filter((item) => item.grade === grade).length, handCounts[grade - 1], `lớp ${grade} câu viết tay`);
+  assert.equal(rows.length, handCounts[grade - 1]! + (grade <= 3 ? 120 : 100), `lớp ${grade}: số câu không đúng`);
   assert.ok(rows.every((item) => item.grade === grade), `lớp ${grade} lẫn lớp khác`);
   checkShape(rows, `lớp ${grade}`);
 }
-for (const grade of [10, 11, 12]) assert.equal(questionsForGrade(grade).length, 0, `lớp ${grade} thuộc luyện THPT riêng`);
+for (let grade = 10; grade <= 12; grade += 1) {
+  const rows = questionsForGrade(grade);
+  assert.equal(handPractice.filter((item) => item.grade === grade).length, handCounts[grade - 1], `lớp ${grade} câu viết tay`);
+  assert.ok(upperCount(grade) >= 150);
+  assert.equal(rows.length, handCounts[grade - 1]! + upperCount(grade), `lớp ${grade} cần ít nhất 150 câu sinh`);
+  assert.ok(rows.every((item) => item.grade === grade), `lớp ${grade} lẫn lớp khác`);
+  checkShape(rows, `lớp ${grade}`);
+}
 assert.equal(new Set(gradePractice.map((item) => item.id)).size, gradePractice.length);
-assert.ok(checkMarked(gradePractice.slice(handPractice.length)) >= 800, "so được quá ít đáp án");
+assert.ok(checkMarked(gradePractice.slice(handPractice.length)) >= 1000, "số được quá ít đáp án");
+
+const restoredTemplates = {
+  tong3: [1, "d1-cong-ba-so"],
+  tien: [1, "d1-tien"],
+  trunho2: [2, "d2-tru-ba-so"],
+  phan: [2, "d2-mot-phan"],
+  chia3: [3, "d3-nhan-chia"],
+  do: [3, "d3-do"],
+} as const;
+const keys = new Set(Object.keys(restoredTemplates));
+const additions = new Set(handPractice.slice(48));
+const legacy = gradePractice.filter((q) => !additions.has(q) && !keys.has(templateKeyOf(q.id)) && !advancedTemplateKeys.has(templateKeyOf(q.id)));
+assert.equal(legacy.length, 1398);
+// The current IDs separate grade practice from THPT. All generated upper-grade rows
+// must still resolve to the same templates, categories and display order as the original IDs.
+for (const grade of [10, 11, 12]) {
+  const questions = questionsForGrade(grade);
+  const ids = questions.map((q) => q.id);
+  const generated = questions.filter((q) => q.id.startsWith("quick-"));
+  assert.equal(generated.length, upperCount(grade));
+  for (const q of generated) {
+    const original = q.id.slice("quick-".length);
+    assert.equal(originalPracticeId(q.id), original);
+    assert.ok(original.startsWith(`l${grade}-`), q.id);
+    assert.ok(templateKeyOf(q.id), q.id);
+    assert.equal(templateKeyOf(q.id), templateKeyOf(original));
+    assert.ok(dangOf(grade, q.id), q.id);
+    assert.equal(dangOf(grade, q.id), dangOf(grade, original));
+
+    const oldKey = gradePickKey(grade, original);
+    const newKey = gradePickKey(grade, q.id);
+    const previous = (q.answer + 1) % 4;
+    // Existing answers in the new namespace must win, regardless of insertion order.
+    for (const picks of [{ [oldKey]: previous }, { [oldKey]: previous, [newKey]: q.answer }, { [newKey]: q.answer, [oldKey]: previous }]) {
+      const saved = parseGradeBag(JSON.stringify({ at: { [grade]: original }, picks }));
+      assert.equal(ids[gradeIndex(ids, saved, grade)], q.id);
+      assert.equal(saved.picks[newKey], picks[newKey] ?? previous);
+    }
+  }
+}
+// Keep #80's checksum intact: only undo the storage prefix when comparing to 271a4db.
+const snapshot = JSON.stringify(legacy.map((q) => [originalPracticeId(q.id), q.prompt, q.choices, q.answer])) + "\n";
+assert.equal(createHash("sha256").update(snapshot).digest("hex"), "1f36d988beff565d0e645417e61b4f60d5b281238f781f3f480666532e9e3291");
+const du = legacy.find((q) => q.id === "l3-du-1");
+assert.ok(du);
+assert.match(du.prompt, /105\\div 8/);
+assert.equal(du.answer, 1);
+assert.equal(displayOrder(du.id, du.choices.length)[3], du.answer); // saved display D
+
+function checkStepMath(tex: string, id: string) {
+  const math = tex.replace(/\\times/g, "*").replace(/\\div/g, "/").replace(/\s/g, "");
+  if (!math.includes("=")) return;
+  function value(expr: string) {
+    if (/^\d+(?:[+-]\d+)*$/.test(expr)) return (expr.match(/[+-]?\d+/g) ?? []).reduce((a, b) => a + Number(b), 0);
+    const m = /^(\d+)([*/])(\d+)$/.exec(expr);
+    assert.ok(m, `${id}: phép tính chưa có kiểm tra độc lập: ${expr}`);
+    return m[2] === "*" ? Number(m[1]) * Number(m[3]) : Number(m[1]) / Number(m[3]);
+  }
+  const sides = math.split("=").map(value);
+  assert.ok(sides.every((side) => side === sides[0]), `${id}: sai phép tính ${tex}`);
+}
+
+for (const [key, [grade, category]] of Object.entries(restoredTemplates)) {
+  const rows = questionsForGrade(grade).filter((q) => templateKeyOf(q.id) === key);
+  assert.deepEqual(rows.map((q) => q.id), Array.from({ length: 10 }, (_, i) => `l${grade}-${key}-${i + 1}`));
+  assert.equal(new Set(rows.map((q) => q.prompt)).size, 10, key);
+  assert.deepEqual(gradeDangs(grade).filter((d) => d.keys.includes(key)).map((d) => d.id), [category]);
+  for (const q of rows) {
+    assert.equal(dangOf(grade, q.id)?.id, category, q.id);
+    const ns = [...q.prompt.matchAll(/\d+/g)].map((m) => Number(m[0]));
+    const [a = NaN, b = NaN, c = NaN] = ns;
+    let result: number;
+    let unit = "";
+    if (key === "tong3" || key === "tien") {
+      assert.equal(ns.length, key === "tong3" ? 3 : 2, q.id);
+      result = ns.reduce((x, y) => x + y, 0);
+      assert.ok(result <= 100, q.id);
+      unit = key === "tien" ? " nghìn đồng" : "";
+    } else if (key === "trunho2") {
+      assert.ok(a >= 100 && a < 1000 && b >= 10 && b < 100 && a % 10 < b % 10, q.id);
+      assert.ok(Math.floor(a / 10) % 10 > Math.floor(b / 10), q.id);
+      result = a - b;
+    } else if (key === "phan") {
+      assert.match(q.prompt, /Một phần (hai|năm)/);
+      const denominator = q.prompt.includes("phần hai") ? 2 : 5;
+      result = a / denominator;
+      unit = " viên bi";
+    } else if (key === "chia3") {
+      assert.ok(a >= 100 && a < 1000 && b >= 2 && b <= 9 && a % b === 0, q.id);
+      result = a / b;
+    } else {
+      assert.equal(ns.length, 3, q.id); // đề không được ghi sẵn kết quả
+      result = Math.max(a, b, c);
+      unit = " cm";
+    }
+    assert.ok(Number.isInteger(result), q.id);
+    assert.equal(q.choices[q.answer], `$${result}$${unit}`, q.id);
+    assert.equal(new Set(q.choices).size, 4, q.id);
+    for (const part of [q.prompt, ...q.choices, ...q.steps]) {
+      const tokens = part.split("$");
+      assert.equal(tokens.length % 2, 1, `${q.id}: thiếu dấu đóng công thức`);
+      for (const [i, tex] of tokens.entries()) {
+        if (i % 2 !== 1) continue;
+        katex.renderToString(tex, { throwOnError: true, strict: "error" });
+        if (q.steps.includes(part)) checkStepMath(tex, q.id);
+      }
+    }
+  }
+}
 
 const ids = sharedDrill.map((item) => item.id);
 assert.equal(resolveDrillIndex(ids, "5", null), 5);
@@ -66,5 +196,6 @@ const rows = [
   ...thpt,
   ...sympyRows(gradePractice),
 ];
-execFileSync("python3", ["scripts/practice_sympy.py"], { input: JSON.stringify(rows), stdio: ["pipe", "inherit", "inherit"] });
+execFileSync(process.platform === "win32" ? "python" : "python3", ["scripts/practice_sympy.py"], { input: JSON.stringify(rows), stdio: ["pipe", "inherit", "inherit"] });
 console.log("practice bank ok");
+
