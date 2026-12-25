@@ -26,6 +26,7 @@ const ROUTES = new Set([
   "/luyen-thpt",
   "/phuong-phap",
   "/so-loi",
+  "/phan-tich-dinh-luong",
   "/danh-gia",
   "/so-cong-thuc",
   "/may-tinh",
