@@ -70,6 +70,26 @@ export const lop10: GradeBook = {
                 }
               ],
               "why": "Số lẻ chia cho $2$ dư $1$. Phép chia này xác nhận mệnh đề."
+            },
+            {
+              "prompt": "Mệnh đề \"$7^2-1=48$\" có phủ định là mệnh đề nào, và phủ định đó đúng hay sai?",
+              "answer": "Phủ định là \"$7^2-1\\ne48$\", và phủ định này sai.",
+              "checks": [
+                {
+                  "expr": "7**2-1",
+                  "expect": "48"
+                }
+              ],
+              "why": "Ta có $7^2-1=48$ nên mệnh đề đã cho đúng, do đó phủ định của nó sai. Lấy phủ định chỉ đổi dấu bằng thành khác, không đổi giá trị đúng sai của phép tính.",
+              "ask": {
+                "kind": "choice",
+                "options": [
+                  "Phủ định là \"$7^2-1\\ne48$\", và phủ định này sai.",
+                  "Phủ định là \"$7^2-1=48$\", và phủ định này đúng.",
+                  "Phủ định là \"$7^2-1\\ne48$\", và phủ định này đúng."
+                ],
+                "correct": 0
+              }
             }
           ],
           "titleEn": "Propositions",
@@ -139,6 +159,17 @@ export const lop10: GradeBook = {
                 }
               ],
               "why": "Hiệu bỏ khỏi $A$ đúng các phần tử đã thuộc giao."
+            },
+            {
+              "prompt": "Lớp có $40$ học sinh, trong đó $25$ bạn thích bóng đá, $18$ bạn thích bóng rổ và $6$ bạn không thích môn nào. Có bao nhiêu bạn thích cả hai môn?",
+              "answer": "Có $9$ bạn thích cả hai môn.",
+              "checks": [
+                {
+                  "expr": "25+18-(40-6)",
+                  "expect": "9"
+                }
+              ],
+              "why": "Số bạn thích ít nhất một môn là $40-6=34$. Áp dụng $n(A\\cap B)=n(A)+n(B)-n(A\\cup B)$ được $25+18-34=9$."
             }
           ],
           "titleEn": "Set operations",
@@ -215,6 +246,17 @@ export const lop10: GradeBook = {
                 }
               ],
               "why": "Tổng hai tọa độ bằng $0$, và $0$ không vượt quá $4$."
+            },
+            {
+              "prompt": "Tìm giá trị nguyên lớn nhất của $m$ để điểm $(2;\\ m)$ thuộc miền nghiệm của bất phương trình $3x+2y\\le14$.",
+              "answer": "Giá trị lớn nhất là $m=4$.",
+              "checks": [
+                {
+                  "expr": "solve(3*2+2*x-14, x)[0]",
+                  "expect": "4"
+                }
+              ],
+              "why": "Thay $x=2$ vào được $6+2m\\le14$, tức $m\\le4$. Giá trị $m=4$ làm hai vế bằng nhau nên điểm nằm trên đường biên và vẫn thuộc miền nghiệm."
             }
           ],
           "titleEn": "Linear inequalities in two variables",
@@ -502,6 +544,17 @@ export const lop10: GradeBook = {
                 }
               ],
               "why": "Bất phương trình không chặt nhận nghiệm làm tam thức bằng không."
+            },
+            {
+              "prompt": "Có bao nhiêu số nguyên $x$ thỏa mãn bất phương trình $-x^2+3x+10>0$?",
+              "answer": "Có $6$ số nguyên.",
+              "checks": [
+                {
+                  "expr": "5-(-2)-1",
+                  "expect": "6"
+                }
+              ],
+              "why": "Nhân hai vế với $-1$ và đổi chiều được $x^2-3x-10<0$, tức $(x+2)(x-5)<0$ nên $-2<x<5$. Các số nguyên là $-1;\\ 0;\\ 1;\\ 2;\\ 3;\\ 4$, có $6$ số."
             }
           ],
           "titleEn": "Quadratic inequalities",
@@ -571,6 +624,17 @@ export const lop10: GradeBook = {
                 }
               ],
               "why": "Phương trình $x^2=a$ với $a>0$ có hai nghiệm đối nhau. Cả hai đều được giữ khi không có điều kiện phụ."
+            },
+            {
+              "prompt": "Tính tổng các nghiệm của phương trình $|2x-1|=x+2$.",
+              "answer": "Hai nghiệm là $3$ và $-\\frac{1}{3}$, nên tổng bằng $\\frac{8}{3}$.",
+              "checks": [
+                {
+                  "expr": "solve(2*x-1-(x+2), x)[0]+solve(1-2*x-(x+2), x)[0]",
+                  "expect": "8/3"
+                }
+              ],
+              "why": "Chia hai trường hợp: $2x-1=x+2$ cho $x=3$, và $1-2x=x+2$ cho $x=-\\frac13$. Cả hai đều thỏa điều kiện $x+2\\ge0$, nên tổng là $3-\\frac13=\\frac83$."
             }
           ],
           "titleEn": "Equations reducible to quadratics",
@@ -651,6 +715,27 @@ export const lop10: GradeBook = {
                 }
               ],
               "why": "Góc $0^\\circ$ nằm trên cạnh đầu của đường tròn lượng giác, tung độ bằng $0$."
+            },
+            {
+              "prompt": "Cho góc $\\alpha$ với $90^\\circ<\\alpha<180^\\circ$ và $\\sin\\alpha=\\frac{3}{5}$. Giá trị của $\\cos\\alpha$ bằng bao nhiêu?",
+              "answer": "Côsin bằng $-\\frac{4}{5}$.",
+              "checks": [
+                {
+                  "expr": "-sqrt(1-Rational(3,5)**2)",
+                  "expect": "-4/5"
+                }
+              ],
+              "why": "Từ $\\sin^2\\alpha+\\cos^2\\alpha=1$ có $\\cos^2\\alpha=\\frac{16}{25}$ nên $\\cos\\alpha=\\pm\\frac45$. Góc tù có côsin âm nên $\\cos\\alpha=-\\frac45$.",
+              "ask": {
+                "kind": "choice",
+                "options": [
+                  "$-\\frac{4}{5}$",
+                  "$\\frac{4}{5}$",
+                  "$-\\frac{3}{5}$",
+                  "$-\\frac{3}{4}$"
+                ],
+                "correct": 0
+              }
             }
           ],
           "titleEn": "Trigonometric values of angles from $0^\\circ$ to $180^\\circ$",
@@ -720,6 +805,17 @@ export const lop10: GradeBook = {
                 }
               ],
               "why": "Nhân tỉ số chung với sin của góc đối diện cạnh cần tìm."
+            },
+            {
+              "prompt": "Tam giác $ABC$ có $\\widehat A=45^\\circ$, $\\widehat B=75^\\circ$ và $BC=4\\sqrt{2}$. Tính độ dài cạnh $AB$.",
+              "answer": "Cạnh $AB$ bằng $4\\sqrt{3}$.",
+              "checks": [
+                {
+                  "expr": "4*sqrt(2)*sin(pi/3)/sin(pi/4)",
+                  "expect": "4*sqrt(3)"
+                }
+              ],
+              "why": "Góc $C=180^\\circ-45^\\circ-75^\\circ=60^\\circ$. Theo định lí sin, $AB=\\frac{BC\\cdot\\sin C}{\\sin A}=\\frac{4\\sqrt2\\cdot\\frac{\\sqrt3}{2}}{\\frac{\\sqrt2}{2}}=4\\sqrt3$."
             }
           ],
           "titleEn": "The sine rule",
@@ -789,6 +885,17 @@ export const lop10: GradeBook = {
                 }
               ],
               "why": "Góc xen giữa hai cạnh của tam giác đều bằng $60^\\circ$."
+            },
+            {
+              "prompt": "Tam giác $ABC$ có $AB=5$, $AC=3$ và $\\widehat A=120^\\circ$. Tính độ dài cạnh $BC$.",
+              "answer": "Cạnh $BC$ bằng $7$.",
+              "checks": [
+                {
+                  "expr": "sqrt(3**2+5**2-2*3*5*cos(2*pi/3))",
+                  "expect": "7"
+                }
+              ],
+              "why": "Theo định lí côsin, $BC^2=5^2+3^2-2\\cdot5\\cdot3\\cdot\\cos120^\\circ=34+15=49$. Vì $\\cos120^\\circ=-\\frac12$ nên số hạng cuối được cộng chứ không trừ, và $BC=7$."
             }
           ],
           "titleEn": "Solving triangles",
@@ -869,6 +976,17 @@ export const lop10: GradeBook = {
                 }
               ],
               "why": "Nhân trước, rồi cộng từng tọa độ của vectơ còn lại."
+            },
+            {
+              "prompt": "Cho $\\vec a=(2;\\ 1)$ và $\\vec b=(0;\\ 1)$. Biết $\\vec c=(4;\\ 5)$ được viết là $\\vec c=m\\vec a+n\\vec b$. Tìm $n$.",
+              "answer": "Giá trị cần tìm là $n=3$.",
+              "checks": [
+                {
+                  "expr": "5-1*solve(2*x-4, x)[0]",
+                  "expect": "3"
+                }
+              ],
+              "why": "Hoành độ cho $2m=4$ nên $m=2$. Tung độ cho $m+n=5$ nên $n=5-2=3$."
             }
           ],
           "titleEn": "Adding, subtracting and scaling vectors",
@@ -938,6 +1056,27 @@ export const lop10: GradeBook = {
                 }
               ],
               "why": "Độ dài là căn không âm của tổng bình phương hai tọa độ."
+            },
+            {
+              "prompt": "Cho $|\\vec a|=2$, $|\\vec b|=3$ và góc giữa hai vectơ bằng $120^\\circ$. Tích vô hướng $\\vec a\\cdot\\vec b$ bằng bao nhiêu?",
+              "answer": "Tích vô hướng bằng $-3$.",
+              "checks": [
+                {
+                  "expr": "2*3*cos(2*pi/3)",
+                  "expect": "-3"
+                }
+              ],
+              "why": "Ta có $\\vec a\\cdot\\vec b=|\\vec a||\\vec b|\\cos120^\\circ=2\\cdot3\\cdot\\left(-\\frac12\\right)=-3$. Góc tù cho tích vô hướng âm.",
+              "ask": {
+                "kind": "choice",
+                "options": [
+                  "$-3$",
+                  "$3$",
+                  "$-3\\sqrt{3}$",
+                  "$6$"
+                ],
+                "correct": 0
+              }
             }
           ],
           "titleEn": "The scalar product",
@@ -1110,6 +1249,17 @@ export const lop10: GradeBook = {
                 }
               ],
               "why": "Tham số nhân từng tọa độ của chỉ phương rồi cộng vào điểm mốc."
+            },
+            {
+              "prompt": "Tìm $m>0$ để khoảng cách từ $M(1;\\ 2)$ đến đường thẳng $3x+4y+m=0$ bằng $3$.",
+              "answer": "Giá trị cần tìm là $m=4$.",
+              "checks": [
+                {
+                  "expr": "solve(3*1+4*2+x-15, x)[0]",
+                  "expect": "4"
+                }
+              ],
+              "why": "Khoảng cách là $\\frac{|3+8+m|}{5}=3$ nên $|11+m|=15$, cho $m=4$ hoặc $m=-26$. Chỉ $m=4$ dương."
             }
           ],
           "titleEn": "Equations of a line",
@@ -1179,6 +1329,21 @@ export const lop10: GradeBook = {
                 }
               ],
               "why": "Tâm là $(-2;1)$. Bán kính là căn không âm của vế phải."
+            },
+            {
+              "prompt": "Viết phương trình đường tròn đường kính $AB$ với $A(1;\\ 2)$ và $B(5;\\ 4)$.",
+              "answer": "Phương trình là $(x-3)^2+(y-3)^2=5$.",
+              "checks": [
+                {
+                  "expr": "((5-1)**2+(4-2)**2)/4",
+                  "expect": "5"
+                },
+                {
+                  "expr": "(1+5)/2",
+                  "expect": "3"
+                }
+              ],
+              "why": "Tâm là trung điểm $I(3;\\ 3)$. Bán kính bình phương bằng $\\frac{AB^2}{4}=\\frac{16+4}{4}=5$."
             }
           ],
           "titleEn": "Equations of a circle",
@@ -1328,6 +1493,17 @@ export const lop10: GradeBook = {
                 }
               ],
               "why": "Hai hàng là hai bước nối tiếp, nên nhân số cách của từng hàng."
+            },
+            {
+              "prompt": "Có bao nhiêu số tự nhiên chẵn có ba chữ số đôi một khác nhau?",
+              "answer": "Có $328$ số.",
+              "checks": [
+                {
+                  "expr": "9*8+4*8*8",
+                  "expect": "328"
+                }
+              ],
+              "why": "Nếu chữ số hàng đơn vị là $0$ thì có $9\\cdot8=72$ số. Nếu hàng đơn vị là một trong $4$ chữ số chẵn khác $0$ thì hàng trăm có $8$ cách (khác $0$ và khác hàng đơn vị), hàng chục có $8$ cách, được $4\\cdot8\\cdot8=256$ số; tổng là $328$."
             }
           ],
           "titleEn": "The addition and multiplication rules",
@@ -1470,6 +1646,17 @@ export const lop10: GradeBook = {
                 }
               ],
               "why": "Chọn một phần tử từ sáu phần tử có đúng sáu cách."
+            },
+            {
+              "prompt": "Một tổ có $6$ bạn nam và $4$ bạn nữ. Chọn $4$ bạn lập nhóm sao cho có ít nhất một bạn nữ. Có bao nhiêu cách?",
+              "answer": "Có $195$ cách.",
+              "checks": [
+                {
+                  "expr": "binomial(10,4)-binomial(6,4)",
+                  "expect": "195"
+                }
+              ],
+              "why": "Số cách chọn tùy ý là $C_{10}^4=210$. Số cách chọn toàn nam là $C_6^4=15$, nên có $210-15=195$ cách chọn ít nhất một bạn nữ."
             }
           ],
           "titleEn": "Combinations",
@@ -1539,6 +1726,17 @@ export const lop10: GradeBook = {
                 }
               ],
               "why": "Số mũ không vượt quá năm, nên chỉ số $k$ chạy từ $0$ đến $5$ và có sáu giá trị."
+            },
+            {
+              "prompt": "Tìm hệ số của $x^2$ trong khai triển $(2x-1)^5$.",
+              "answer": "Hệ số bằng $-40$.",
+              "checks": [
+                {
+                  "expr": "binomial(5,2)*2**2*(-1)**3",
+                  "expect": "-40"
+                }
+              ],
+              "why": "Số hạng chứa $x^2$ ứng với $k=2$: $C_5^2(2x)^2(-1)^3=10\\cdot4x^2\\cdot(-1)=-40x^2$. Dấu âm đến từ lũy thừa lẻ của $-1$."
             }
           ],
           "titleEn": "The binomial theorem",
@@ -1764,6 +1962,17 @@ export const lop10: GradeBook = {
                 }
               ],
               "why": "Sai số tương đối là sai số tuyệt đối chia cho trị tuyệt đối của số đúng."
+            },
+            {
+              "prompt": "Đo chiều dài một sân được $12{,}5$ m với sai số tuyệt đối không vượt quá $0{,}05$ m. Sai số tương đối tối đa là bao nhiêu phần trăm?",
+              "answer": "Sai số tương đối tối đa là $0{,}4\\%$.",
+              "checks": [
+                {
+                  "expr": "Rational(5,100)/Rational(125,10)*100",
+                  "expect": "2/5"
+                }
+              ],
+              "why": "Sai số tương đối không vượt quá $\\frac{0{,}05}{12{,}5}=0{,}004$, tức $0{,}4\\%$."
             }
           ],
           "titleEn": "Approximations and errors",
@@ -2135,6 +2344,17 @@ export const lop10: GradeBook = {
                 }
               ],
               "why": "Biến cố đối lấy phần còn lại của không gian mẫu."
+            },
+            {
+              "prompt": "Gieo hai con xúc xắc cân đối. Tính xác suất để có ít nhất một con xuất hiện mặt $6$ chấm.",
+              "answer": "Xác suất bằng $\\frac{11}{36}$.",
+              "checks": [
+                {
+                  "expr": "1-Rational(5,6)**2",
+                  "expect": "11/36"
+                }
+              ],
+              "why": "Biến cố đối là không con nào ra mặt $6$, có $5\\cdot5=25$ kết quả trong $36$ kết quả. Vậy xác suất cần tìm là $1-\\frac{25}{36}=\\frac{11}{36}$."
             }
           ],
           "titleEn": "Events and complementary events",
