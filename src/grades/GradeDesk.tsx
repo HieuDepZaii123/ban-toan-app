@@ -1,4 +1,6 @@
 import { ChapterInsight } from "./ChapterInsight.tsx";
+import { Speak } from "../ui/Speak.tsx";
+import { ThinkView } from "./GradeThink.tsx";
 import { matchesGradeAnswer } from "./gradeAnswer.ts";
 import { applicationFor } from "../content/grades/applications.ts";
 import { realWorldFor } from "../content/grades/realWorld.ts";
@@ -99,6 +101,7 @@ export function GradeDesk() {
     );
   }
   if (!parsed.lesson) return <GradeIndex book={book} />;
+  if (parsed.lesson === "tu-duy") return <ThinkView book={book} />;
   if (!found) {
     return (
       <PageFrame kicker={t(ui, `Lớp ${book.grade}`, `Grade ${book.grade}`)} title={t(ui, "Không thấy bài này", "This lesson is missing")} lead={t(ui, "Bài không nằm trong danh sách của lớp.", "This lesson is not in the grade list.")}>
@@ -193,7 +196,7 @@ function GradeIndex({ book }: { book: GradeBook }) {
   const count = doneCount(book.grade, ids, done);
   return (
     <PageFrame kicker={t(ui, "Kiến thức lớp 1–12", "Grades 1–12")} title={t(ui, `Lớp ${book.grade}`, `Grade ${book.grade}`)} lead={tr(lang, book)}>
-      <p><A href="/kien-thuc">{t(ui, "Tất cả các lớp", "All grades")}</A>{" · "}{book.grade <= 9 ? <A href={`/luyen-lop/${book.grade}`}>{t(ui, "Luyện nhanh lớp này", "Quick practice")}</A> : <A href="/luyen-thpt">{t(ui, "Luyện THPT", "Upper-secondary practice")}</A>}{lang === "vi" ? <>{" · "}<a href={`/en/kien-thuc/${book.grade}`} lang="en">English edition</a></> : null}</p>
+      <p><A href="/kien-thuc">{t(ui, "Tất cả các lớp", "All grades")}</A>{" · "}{book.grade <= 9 ? <A href={`/luyen-lop/${book.grade}`}>{t(ui, "Luyện nhanh lớp này", "Quick practice")}</A> : <A href="/luyen-thpt">{t(ui, "Luyện THPT", "Upper-secondary practice")}</A>}{" · "}<A href={`/kien-thuc/${book.grade}/tu-duy`}>{t(ui, "Bài tư duy", "Thinking problems")}</A>{lang === "vi" ? <>{" · "}<a href={`/en/kien-thuc/${book.grade}`} lang="en">English edition</a></> : null}</p>
       <ProgressBar done={count} total={ids.length} label={t(ui, `Tiến độ lớp ${book.grade}`, `Grade ${book.grade} progress`)} />
       {next ? (
         <A className="grade-continue" href={`/kien-thuc/${book.grade}/${next.id}`}>
@@ -290,6 +293,7 @@ function LessonView({ book, chapterId, chapterTitle, lesson, reading }: { chapte
         example={lesson.examples[0]?.prompt} solution={lesson.examples[0]?.ket} />
       <article className="tool-card">
         <h2>{t(ui, "Tóm tắt", "Summary")}</h2>
+        <Speak speech={lang === "en" ? "en" : "vi"} text={[lesson.summary, lesson.whyTrue, lesson.pitfalls].filter(Boolean).join(". ")} />
         {lesson.dataNote ? <p className="lecture-note">{lesson.dataNote}</p> : null}
         <p><MathText text={lesson.summary} /></p>
         {sim && <A className="sim-link" href={`/kien-thuc/${book.grade}/${lesson.id}?tab=mo-phong`}>
@@ -363,11 +367,13 @@ function LessonView({ book, chapterId, chapterTitle, lesson, reading }: { chapte
 
 function ExampleBlock({ example, index }: { example: GradeExample; index: number }) {
   const ui = useInterfaceLanguage();
+  const speech = useLang() === "en" ? "en" : "vi";
   const [shown, setShown] = useState(0);
   const done = shown >= example.steps.length;
   return (
     <article className="tool-card">
       <h2>{t(ui, `Ví dụ ${index + 1}`, `Example ${index + 1}`)}</h2>
+      <Speak speech={speech} text={[example.prompt, ...example.steps.slice(0, shown).map((step) => `${step.claim}. ${speech === "en" ? "Why" : "Lý do"}: ${step.why}`)].join(". ")} />
       <p><MathText text={example.prompt} /></p>
       <ol className="steps">
         {example.steps.slice(0, shown).map((step) => (
@@ -388,6 +394,7 @@ function ExampleBlock({ example, index }: { example: GradeExample; index: number
 
 function DrillBlock({ drill, index, correct, onCorrect, illustration }: { drill: GradeDrill; index: number; correct: boolean; onCorrect: () => void; illustration?: string }) {
   const ui = useInterfaceLanguage();
+  const speech = useLang() === "en" ? "en" : "vi";
   const [open, setOpen] = useState(false);
   const [hints, setHints] = useState(0);
   const [note, setNote] = useState("");
@@ -397,6 +404,7 @@ function DrillBlock({ drill, index, correct, onCorrect, illustration }: { drill:
         <b>{t(ui, `Bài ${index + 1}.`, `Exercise ${index + 1}.`)}</b> {drill.stars ? <span aria-label={t(ui, `Độ khó ${drill.stars} trên 3`, `Difficulty ${drill.stars} of 3`)}>{"★".repeat(drill.stars)} </span> : null}
         <MathText text={drill.prompt} />
       </p>
+      <Speak speech={speech} text={drill.prompt} />
       {illustration && <ApplicationFigure lesson={illustration} />}
       {drill.ask ? <AskForm ask={drill.ask} index={index} correct={correct} onCorrect={onCorrect} onNote={setNote} /> :
         <p className="lecture-note">{correct ? t(ui, "Đã tự đối chiếu", "Self-reviewed")

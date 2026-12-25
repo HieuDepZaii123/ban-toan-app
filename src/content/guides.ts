@@ -248,8 +248,8 @@ export const guides = {
       "lam": "Sort first. $\\bar x=\\frac{\\sum x_i}{n}$, the median is the middle value, $s^2=\\frac{\\sum (x_i-\\bar x)^2}{n}$, $s=\\sqrt{s^2}$.",
       "ket": "With outliers, use the median and $\\Delta_Q$; without them, use $\\bar x$ and $s$."
     },
-    "trap": "Tương quan không bằng nhân lý. Một điểm lệch có thể đoán tổng thể.",
-    "trapEn": "Correlation does not imply causation. One outlier may skew the whole dataset."
+    "trap": "Trung vị cần sắp xếp trước. Phương sai chia cho $n$, và độ lệch chuẩn là căn của phương sai, không phải phương sai.",
+    "trapEn": "The median needs sorting first. The variance divides by $n$, and the standard deviation is its square root, not the variance itself."
   },
   "linear-algebra": {
     "soon": "Ma trận, định thức, không gian vectơ và nghiệm của hệ tuyến tính.",

@@ -1,0 +1,11 @@
+/* Khối 3D: nhãn đỉnh và tên trục đặt chồng lên khung vẽ, không chặn thao tác kéo. */
+.solid-3d { position: relative; }
+.solid-3d canvas { display: block; width: 100%; touch-action: none; cursor: grab; }
+.solid-3d canvas:active { cursor: grabbing; }
+.solid-3d-marks { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.solid-3d-marks span {
+  position: absolute; transform: translate(6px, -18px);
+  font-size: 12px; font-weight: 600; color: var(--ink);
+  padding: 0 4px; border-radius: 6px; background: color-mix(in srgb, var(--plot-bg) 80%, transparent);
+}
+.solid-3d-marks span[data-axis] { color: var(--ink-soft); background: none; font-weight: 500; }

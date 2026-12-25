@@ -1,0 +1,67 @@
+/* Thanh điều hướng dưới đáy: chỉ hiện trên màn hình hẹp, nằm trong tầm ngón cái. */
+.bottom-nav { display: none; }
+@media screen and (max-width: 720px) {
+  .bottom-nav {
+    display: block;
+    position: fixed; inset: auto 0 0 0; z-index: 40;
+    background: var(--sheet);
+    box-shadow: 0 -1px 0 var(--line), 0 -10px 24px -18px rgba(0, 0, 0, .45);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .bottom-nav-tabs {
+    list-style: none; margin: 0; padding: 4px 4px 6px;
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .bottom-nav-tabs a, .bottom-nav-tabs button {
+    display: grid; justify-items: center; align-content: center; gap: 2px;
+    min-height: 56px; width: 100%; padding: 4px 2px; border: 0; border-radius: 14px;
+    background: none; color: var(--ink-soft); font: inherit; font-size: .72rem; font-weight: 600;
+    line-height: 1.2; text-align: center; text-decoration: none; cursor: pointer;
+    overflow-wrap: anywhere;
+  }
+  .bottom-nav-tabs a[aria-current], .bottom-nav-tabs button[data-current], .bottom-nav-tabs button[aria-expanded="true"] {
+    color: var(--accent);
+  }
+  .bottom-nav-tabs a[aria-current] .bottom-nav-icon, .bottom-nav-tabs button[data-current] .bottom-nav-icon {
+    background: var(--accent-soft); border-radius: 999px; box-sizing: content-box; padding: 2px 14px;
+  }
+  .bottom-nav :focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .bottom-nav-scrim {
+    position: fixed; inset: 0; z-index: -1; border: 0; padding: 0;
+    background: color-mix(in srgb, var(--ink) 30%, transparent);
+  }
+  .bottom-nav-sheet {
+    position: absolute; inset: auto 8px calc(100% + 8px) 8px;
+    max-height: min(70dvh, 520px); overflow: auto;
+    background: var(--sheet); border-radius: 20px; padding: 14px 16px;
+    box-shadow: 0 18px 40px -16px rgba(0, 0, 0, .5), 0 0 0 1px var(--line);
+    display: grid; gap: 12px;
+  }
+  .bottom-nav-sheet h2 {
+    margin: 0 0 4px; font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted);
+  }
+  .bottom-nav-sheet ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+  .bottom-nav-sheet a {
+    display: flex; align-items: center; min-height: 48px; padding: 6px 12px; border-radius: 12px;
+    background: var(--bg); color: var(--ink); text-decoration: none; font-weight: 500;
+  }
+  .bottom-nav-sheet a[aria-current] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  @media (prefers-reduced-motion: no-preference) {
+    .bottom-nav-sheet { animation: bottom-nav-rise .18s ease-out; }
+  }
+  :root[data-motion="reduce"] .bottom-nav-sheet { animation: none; }
+
+  /* Chừa chỗ cho thanh dưới đáy, và bỏ hàng nhóm trên đầu trang vì đã có ở dưới. */
+  body:has(.bottom-nav) { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+  /* "html body" để thắng các luật cũ của đầu trang trên màn hình hẹp, bất kể thứ tự nạp CSS. */
+  html body .bar > nav.area-nav { display: none; }
+  html body .bar:has(> .area-nav) { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "brand tools" "sub sub"; }
+  /* Gia sư và nhạc học đứng trên thanh dưới đáy; khung trò chuyện khi mở thì phủ cả thanh. */
+  body:has(.bottom-nav) .chat-fab,
+  body:has(.bottom-nav) .study-player { bottom: calc(76px + env(safe-area-inset-bottom)); }
+  body:has(.bottom-nav) .chat-panel { z-index: 41; }
+  body:has(.desk.is-focus) .bottom-nav { display: none; }
+  body:has(.desk.is-focus) { padding-bottom: 0; }
+}
+@keyframes bottom-nav-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media print { .bottom-nav { display: none; } }

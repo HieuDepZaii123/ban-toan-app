@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { t } from "../lib/text.ts";
 import { useLang } from "../ui/useLang.ts";
 import { Construction } from "./Construction.tsx";
@@ -9,6 +9,7 @@ import { angleAt, nearIndex, solveQuadratic, transformPoint, vertex, type Pt } f
 import { withoutPoint, withoutSeg, type SegRef } from "./select.ts";
 import "./planeShop.css";
 import { BoardStudy } from "./BoardStudy.tsx";
+import { downloadCanvasPng, useBoardHistory, useUndoKeys } from "./boardHistory.ts";
 import { TriangleLesson, useBoardTriangle } from "./TriangleBridge.tsx";
 
 const FreeFigure = lazy(() => import("./FreeFigure.tsx").then(m => ({default:m.FreeFigure})));
@@ -125,6 +126,22 @@ export function PlaneShop() {
   const pristine = sampleBoard?.points === points && sampleBoard.links === links &&
     sampleBoard.circles === circles && sampleBoard.segs === segs;
   const [view, setView] = useState({ x: 0, y: 0, zoom: 1 });
+  const restoreBoard = useCallback((board: { points: Named[]; segs: SegRef[]; outlines: string[][]; circles: SegRef[]; links: FigureLink[] }) => {
+    pointsRef.current = board.points;
+    setPoints(board.points);
+    setSegs(board.segs);
+    setOutlines(board.outlines);
+    setCircles(board.circles);
+    setLinks(board.links);
+    // Indices kept by these may point past the restored points.
+    setPending([]);
+    setSelected(null);
+    setMeasurement(null);
+    setMovingPoint(null);
+    drag.current = null;
+  }, []);
+  const history = useBoardHistory({ points, segs, outlines, circles, links }, restoreBoard, { mergeKey: "points" });
+  useUndoKeys(history.undo, history.redo);
   const gridInterval = Math.max(1, Math.ceil(4 / (scale * view.zoom)));
   const toBoard = (x: number, y: number) => ({
     x: (x - view.x) / view.zoom,
@@ -741,6 +758,13 @@ export function PlaneShop() {
         onPointerCancel={() => { drag.current = null; }}
         onPointerLeave={() => { drag.current = null; }}
       />
+      <div className="read-switch boardHistory" role="toolbar" aria-label={t(lang, "Lịch sử bảng", "Board history")}>
+        <button type="button" disabled={!history.canUndo} onClick={history.undo} title="Ctrl+Z">{t(lang, "Hoàn tác", "Undo")}</button>
+        <button type="button" disabled={!history.canRedo} onClick={history.redo} title="Ctrl+Shift+Z">{t(lang, "Làm lại", "Redo")}</button>
+        <button type="button" disabled={!points.length} onClick={() => {
+          if (canvas.current && downloadCanvasPng(canvas.current, "xuong-hinh.png")) setNote(t(lang, "Đã tải hình thành tệp xuong-hinh.png.", "Saved the board as xuong-hinh.png."));
+        }}>{t(lang, "Tải ảnh PNG", "Save as PNG")}</button>
+      </div>
       {!!points.length && <div className="read-switch figureTools">
         <button type="button" onClick={() => fitBoard(points, circles)}>{t(lang, "Vừa bảng", "Fit board")}</button>
         <button type="button" onClick={() => setView({x: 0, y: 0, zoom: 1})}>100%</button>

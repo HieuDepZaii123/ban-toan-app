@@ -29,6 +29,7 @@ import { titleFor, topicSimulations } from "../simulations/catalog.ts";
 import "../simulations/links.css";
 
 const SimulationDesk = lazy(() => import("../simulations/SimulationDesk.tsx"));
+const ThinkSet = lazy(() => import("./ThinkSet.tsx").then((mod) => ({ default: mod.ThinkSet })));
 const FromZero = lazy(() => import("./zero/FromZero.tsx"));
 const Research = lazy(() => import("./Research.tsx").then((mod) => ({ default: mod.Research })));
 
@@ -249,7 +250,8 @@ export function TopicDesk({ id }: { id: string }) {
                 ) : null}
               </div>
               {searchQuery.trim() === "" ? (
-                <Practice key={topic.id} topicId={topic.id} questions={questions} vary={vary} />
+                <><Suspense fallback={null}><ThinkSet topicId={topic.id} /></Suspense>
+                <Practice key={topic.id} topicId={topic.id} questions={questions} vary={vary} /></>
               ) : null}
             </>
           ) : (

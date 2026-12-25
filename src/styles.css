@@ -2235,3 +2235,118 @@ html[data-lamp="on"] body::before {
 .space-hint { margin: 0 0 0.5rem; text-align: center; font-size: 0.85rem; opacity: 0.75; }
 
 .space-turnable, .space-turnable text { user-select: none; -webkit-user-select: none; }
+.break-note {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 44;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 14px;
+  padding: calc(8px + env(safe-area-inset-top)) 14px 8px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.92rem;
+}
+
+.break-note .text-btn { background: var(--sheet); color: var(--ink); border-color: transparent; }
+
+.time-lock {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: var(--bg);
+}
+
+.time-lock-card { width: min(460px, 100%); display: grid; gap: 14px; padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--sheet); }
+
+@media print {
+  .break-note, .time-lock { display: none !important; }
+  .report-card, .data-card { border: 0; padding: 0; background: none; }
+}
+
+.speak-btn { min-height: 36px; font-size: 0.9rem; justify-self: start; }
+
+.practice .speak-btn { margin-top: -4px; }
+
+.speak-icon { margin-right: 6px; font-size: 0.8em; }
+
+.time-lock-card form { display: grid; gap: 8px; }
+.time-lock-card label, .study-hours label { display: grid; gap: 4px; }
+.time-lock-card input, .study-hours input[type="password"], .study-hours select { min-height: 44px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--sheet); color: var(--ink); font: inherit; }
+.study-hours { display: grid; gap: 12px; }
+.study-hours form { display: grid; gap: 8px; }
+.study-hours-settings { display: grid; gap: 10px; border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin: 0; }
+.study-hours-settings:disabled { opacity: 0.6; }
+.study-hours .check-row { display: flex; align-items: center; gap: 8px; }
+.think-set { display: grid; gap: 14px; margin-top: 1.5rem; }
+
+.think-set h2 { margin: 0; }
+
+.think-card { display: grid; gap: 8px; }
+
+.think-card h3 { margin: 0; font-size: 1.02rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+
+.think-prompt { margin: 0; }
+
+.think-hint { margin: 0; padding: 6px 10px; border-left: 3px solid var(--accent); }
+
+.think-card, .tool-card, .challenge, .lab-tools { min-width: 0; overflow-wrap: anywhere; }
+
+.think-card .mathline, .tool-card .mathline { max-width: 100%; overflow-x: auto; vertical-align: bottom; }
+
+.think-draft { display: grid; gap: 4px; font-size: 0.9rem; color: var(--ink-soft); }
+
+.think-draft textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--ink); font: inherit; resize: vertical; }
+/* Máy tính khoa học: thanh chế độ, các bảng công cụ, bàn phím hàm. */
+.calc-tabs { margin-bottom: 8px; }
+
+.calc-exact { margin: 0; text-align: right; color: var(--muted); padding-right: 36px; }
+
+.calc-fn-group { display: grid; gap: 6px; }
+
+.calc-fn-group > .lecture-note { margin: 0; }
+
+.calc-vars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+
+.calc-var { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px; }
+
+.calc-var button { min-height: 44px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.calc-panel { width: min(100%, 640px); gap: 12px; }
+
+.calc-panel h3 { margin: 6px 0 0; font-size: 1rem; }
+
+.calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 8px; }
+
+.calc-field { display: grid; gap: 4px; min-width: 0; }
+
+.calc-field > span { color: var(--muted); font-size: 0.9rem; }
+
+.calc-field input, .calc-field textarea { width: 100%; min-width: 0; min-height: 44px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--sheet); color: var(--ink); font: inherit; }
+
+.calc-field textarea { resize: vertical; }
+
+.calc-out { padding: 10px 12px; border-radius: 12px; background: var(--accent-soft); display: grid; gap: 6px; overflow-x: auto; }
+
+.calc-out p { margin: 0; }
+
+.calc-table-wrap { overflow-x: auto; max-height: 360px; overflow-y: auto; border: 1px solid var(--line); border-radius: 12px; }
+
+.calc-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+
+.calc-table th, .calc-table td { padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; }
+
+.calc-table thead th { position: sticky; top: 0; background: var(--sheet); color: var(--muted); }
+
+.calc-plot { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--plot-bg, var(--sheet)); }
+
+.calc-axis { stroke: var(--plot-axis, var(--ink)); stroke-width: 1; opacity: 0.55; }
+
+.calc-curve { fill: none; stroke: var(--plot-curve, var(--accent)); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
