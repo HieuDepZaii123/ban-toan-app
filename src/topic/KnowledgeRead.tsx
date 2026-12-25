@@ -1,3 +1,6 @@
+import { ConceptPractice } from "../ui/ConceptPractice.tsx";
+import { loadApplications } from "../content/applications/load.ts";
+import type { Applications } from "../content/applications/types.ts";
 import { uiText as t, useInterfaceLanguage } from "../ui/interfaceLanguage.ts";
 import { Everyday } from "../content/i18n/Everyday.tsx";
 import { useReading } from "../content/i18n/useReading.ts";
@@ -5,7 +8,7 @@ import { useEffect, useMemo, useState } from "react";
 import { topicById } from "../content/catalog.ts";
 import { localizeKnowledge } from "../content/i18n/en.ts";
 import { useKnowledgeEn } from "../content/i18n/useEn.ts";
-import { hasKnowledge, loadKnowledge } from "../content/knowledge/index.ts";
+import { hasKnowledge, loadKnowledge, UNIVERSITY_IDS } from "../content/knowledge/index.ts";
 import { KNOWLEDGE_STORIES } from "../content/knowledge/stories.ts";
 import type { KnowKind, TopicKnowledge } from "../content/knowledge/types.ts";
 import { A } from "../lib/route.tsx";
@@ -33,6 +36,12 @@ const KIND_LABEL_EN: Record<KnowKind, string> = {
   "cach-lam": "Method",
   "luu-y": "Note",
   "vi-du": "Example",
+};
+
+/** Tên phần suy luận theo loại mục: định lí thì chứng minh, công thức thì suy ra, còn lại là giải thích. */
+const WHY_LABEL: Partial<Record<KnowKind, string>> = {
+  "dinh-ly": "Chứng minh từng bước",
+  "cong-thuc": "Công thức này từ đâu ra",
 };
 
 /** Thứ tự phụ thuộc kiến thức theo math-foundations.txt mục 15. */
@@ -71,11 +80,14 @@ const STAGE_ORDER: { stage: number; label: string }[] = [
 
 /** Kiến thức tổng quát và chi tiết của một chuyên đề, đặt giữa bài giảng ngắn và phần Dạng bài. */
 export function KnowledgeRead({ topicId }: { topicId: string }) {
-  const lang = useLang();
+  const uiLang = useLang();
+  const lang = UNIVERSITY_IDS.includes(topicId) ? "vi" : uiLang;
   const ui = useInterfaceLanguage();
   const reading = useReading(topicId, useKnowledgeEn(topicId, lang));
   const enDict = reading.dict;
   const [loaded, setLoaded] = useState<{ id: string; data: TopicKnowledge | null } | null>(null);
+
+  const [practice, setPractice] = useState<{ id: string; bank: Applications }>();
 
   useEffect(() => {
     if (!hasKnowledge(topicId)) return;
@@ -84,10 +96,21 @@ export function KnowledgeRead({ topicId }: { topicId: string }) {
       (data) => { if (live) setLoaded({ id: topicId, data }); },
       () => { if (live) setLoaded({ id: topicId, data: null }); },
     );
+    // An unavailable exercise chunk must not prevent reading the lesson offline.
+    void loadApplications(topicId).then((bank) => {
+      if (live) setPractice({ id: topicId, bank });
+    }).catch(() => { if (live) setPractice(undefined); });
     return () => { live = false; };
   }, [topicId]);
 
   const rawPack = loaded?.id === topicId ? loaded.data : null;
+  function exerciseFor(section: number, at: number) {
+    const original = rawPack?.sections[section];
+    const item = original?.items[at];
+    if (!original || !item || practice?.id !== topicId) return;
+    return practice.bank[original.title]?.[item.title ?? item.text];
+  }
+
   const pack = useMemo(
     () => (rawPack && lang === "en" && enDict ? localizeKnowledge(rawPack, enDict) : rawPack),
     [rawPack, lang, enDict],
@@ -155,9 +178,28 @@ export function KnowledgeRead({ topicId }: { topicId: string }) {
         </div>
       )}
       <div className="kn-general">
+        {lang === "vi" && pack.tuDau?.length ? (
+          <div className="kn-start">
+            <h3>Bắt đầu từ con số không</h3>
+            {pack.tuDau.map((line) => <p key={line}><MathText text={line} /></p>)}
+          </div>
+        ) : null}
         <p><b>{t(ui, "Là gì.", "What it is.")}</b> <MathText text={pack.tongQuat.la} /></p>
         <p><b>{t(ui, "Dùng để làm gì.", "What it is for.")}</b> <MathText text={pack.tongQuat.dungDe} /></p>
         <p><b>{t(ui, "Nối với đâu.", "Where it connects.")}</b> <MathText text={pack.tongQuat.lienHe} /></p>
+        {lang === "vi" && pack.kyHieu?.length ? (
+          <details className="kn-symbols">
+            <summary>Cách đọc các ký hiệu trong chuyên đề</summary>
+            <dl>
+              {pack.kyHieu.map((row) => (
+                <div key={row.kh}>
+                  <dt><MathText text={row.kh} /></dt>
+                  <dd><MathText text={row.doc} /></dd>
+                </div>
+              ))}
+            </dl>
+          </details>
+        ) : null}
         {pack.canBiet.length > 0 ? (
           <>
             <p className="lecture-note">{t(ui, "Nên biết trước:", "Prerequisites:")}</p>
@@ -182,6 +224,24 @@ export function KnowledgeRead({ topicId }: { topicId: string }) {
                 {item.title ? <b> <MathText text={item.title} />.</b> : null}{" "}
                 <MathText text={item.text} />
               </p>
+              {lang === "vi" && item.de ? <p className="kn-plain"><b>Nói dễ hiểu.</b> <MathText text={item.de} /></p> : null}
+              {lang === "vi" && item.suy && item.suy.length > 0 ? (
+                <details className="kn-why">
+                  <summary>{WHY_LABEL[item.kind] ?? "Vì sao đúng"}</summary>
+                  <ol>
+                    {item.suy.map((step) => <li key={step}><MathText text={step} /></li>)}
+                  </ol>
+                </details>
+              ) : null}
+              {lang === "vi" && item.suyKhac?.map((other) => (
+                <details key={other.cach} className="kn-why kn-alt">
+                  <summary><span>Cách khác:</span> <MathText text={other.cach} /></summary>
+                  <ol>
+                    {other.buoc.map((step) => <li key={step}><MathText text={step} /></li>)}
+                  </ol>
+                </details>
+              ))}
+              <ConceptPractice exercise={exerciseFor(index, at)} name={item.title ?? section.title + " · " + (at + 1)} />
             </div>
           ))}
         </details>

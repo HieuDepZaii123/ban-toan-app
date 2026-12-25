@@ -1,6 +1,7 @@
+/// <reference types="node" />
+import { readFileSync } from "node:fs";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, test } from "vitest";
-import styles from "../styles.css?raw";
 import { GradeWidgetView } from "./GradeWidgets.tsx";
 import { lop09 } from "../content/grades/lop09.ts";
 import { lop10 } from "../content/grades/lop10.ts";
@@ -15,6 +16,8 @@ import { lop03 } from "../content/grades/lop03.ts";
 import { lop07 } from "../content/grades/lop07.ts";
 import { lop12 } from "../content/grades/lop12.ts";
 import { GradeFigure } from "./GradeFigure.tsx";
+
+const styles = readFileSync("src/styles.css", "utf8");
 
 function lesson(book: typeof lop01 | typeof lop02 | typeof lop03 | typeof lop04 | typeof lop05 | typeof lop06 | typeof lop07 | typeof lop08 | typeof lop09 | typeof lop10 | typeof lop11 | typeof lop12, id: string) {
   for (const chapter of book.chapters) {
@@ -165,23 +168,54 @@ test("the square-area diagram uses square dimensions for the (a+b)^2 identity", 
 });
 
 
-test("parabola vertex coincides with the coordinate origin", () => {
-  const { container } = render(<GradeFigure kind="parabola" />);
-  const curve = container.querySelector("polyline")!;
-  const points = curve.getAttribute("points")!.split(" ").map(p => p.split(",").map(Number) as [number, number]);
-  expect(points[8]).toEqual([80, 66]);
-  expect(points.every(([x, y]) => y <= 66 && Math.abs(y - (66 - 3 * ((x - 80) / 14) ** 2)) < 1e-9)).toBe(true);
-  expect(curve).toHaveAttribute("fill", "none");
+test.each([
+  ["symmetry", 11, 68, 3.5],
+  ["parabola", 14, 66, 3],
+] as const)("%s has its vertex at the origin and symmetric samples on y = x²", (kind, scaleX, originY, scaleY) => {
+  const { container } = render(<GradeFigure kind={kind} />);
+  const points = container.querySelector("polyline")!.getAttribute("points")!
+    .split(" ").map((point) => point.split(",").map(Number) as [number, number]);
+  expect(points).toHaveLength(17);
+  expect(points[8]).toEqual([80, originY]);
+  points.forEach(([X, Y], index) => {
+    const x = (X - 80) / scaleX;
+    expect(x).toBe(-4 + index * 0.5);
+    expect((originY - Y) / scaleY).toBeCloseTo(x ** 2);
+    expect(Y).toBeLessThanOrEqual(originY);
+    expect(X + points[16 - index]![0]).toBeCloseTo(160);
+    expect(Y).toBeCloseTo(points[16 - index]![1]);
+  });
+  for (const marker of container.querySelectorAll("circle")) {
+    expect(points).toContainEqual([Number(marker.getAttribute("cx")), Number(marker.getAttribute("cy"))]);
+  }
 });
 
-test("accent fill respects explicitly unfilled SVG shapes", () => {
-  const style = document.createElement("style");
-  style.textContent = styles;
-  document.head.append(style);
-  const { container } = render(<GradeFigure kind="parabola" />);
-  expect(getComputedStyle(container.querySelector("polyline")!).fill).not.toBe("var(--accent)");
-  style.remove();
-});
+test.each(["symmetry", "parabola", "motion-graph", "proportion", "sine-curve"] as const)(
+  "%s keeps graph strokes unfilled under the application CSS",
+  (kind) => {
+    const style = document.createElement("style");
+    style.textContent = styles;
+    document.head.append(style);
+    try {
+      const { container } = render(<GradeFigure kind={kind} />);
+      const curves = container.querySelectorAll("polyline.grade-ink, path.grade-ink");
+      expect(curves).toHaveLength(kind === "proportion" ? 2 : 1);
+      // jsdom does not compute SVG fill reliably. Check which elements the CSS actually targets.
+      const accentRules = Array.from(style.sheet!.cssRules).filter(
+        (rule): rule is CSSStyleRule => rule instanceof CSSStyleRule
+          && rule.style.getPropertyValue("fill") === "var(--accent)",
+      );
+      const hasAccentFill = (element: Element) => accentRules.some((rule) => element.matches(rule.selectorText));
+      for (const curve of curves) {
+        expect(curve).toHaveAttribute("fill", "none");
+        expect(hasAccentFill(curve)).toBe(false);
+      }
+      expect(hasAccentFill(container.querySelector("text.grade-ink")!)).toBe(true);
+    } finally {
+      style.remove();
+    }
+  },
+);
 
 test("general quadratic handles Delta, Viete and degenerate coefficients", () => {
   render(<GradeWidgetView kind="quadratic-general" />);
