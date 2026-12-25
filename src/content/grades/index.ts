@@ -9,7 +9,7 @@ import { lop08 } from "./lop08.ts";
 import { lop09 } from "./lop09.ts";
 import { lop10 } from "./lop10.ts";
 import { lop11 } from "./lop11.ts";
-import { lop12 } from "./lop12.ts";
+import { lop12 } from "./lop12.extended.ts";
 import { deepen } from "./depth.ts";
 import type { GradeBook, GradeCheck } from "./types.ts";
 

@@ -241,6 +241,295 @@
  },
  {
   "ids": [
+   "toi-uu",
+   "tham-so-dd",
+   "boi-cuc-tri",
+   "vdc-gtln-tham-so"
+  ],
+  "fr": [
+   "Pour choisir la meilleure boîte ou le meilleur enclos, on écrit ce qu’on veut rendre grand comme une fonction, puis on cherche où elle cesse de monter."
+  ],
+  "ja": [
+   "いちばん おおきい はこを つくりたい ときは、おおきさを しきに して、ふえるのが とまる ところを さがすよ。"
+  ]
+ },
+ {
+  "ids": [
+   "nhan-dang-do-thi",
+   "tuong-giao",
+   "tham-so-cuc-tri",
+   "tiep-tuyen-hs"
+  ],
+  "fr": [
+   "Une courbe se lit comme un paysage : où elle coupe l’axe, où sont les collines et les vallées, et la pente à chaque endroit."
+  ],
+  "ja": [
+   "グラフは けしきのように よめるよ。じくと まじわる ところ、やまと たに、そして その ばしょの さかの きつさを みよう。"
+  ]
+ },
+ {
+  "ids": [
+   "giao-do-thi-duong-thang",
+   "tuong-giao-tham-so",
+   "tiep-xuc-hai-do-thi"
+  ],
+  "fr": [
+   "Deux courbes se rencontrent là où elles ont la même hauteur. Si elles se touchent sans se croiser, elles ont aussi la même pente."
+  ],
+  "ja": [
+   "ふたつの グラフは おなじ たかさの ところで であうよ。ふれるだけで まじわらない ときは、さかの きつさも おなじだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "quy-tac-vecto-kg",
+   "phan-tich-vecto",
+   "tich-vo-huong-hinh",
+   "dong-phang-3-vecto"
+  ],
+  "fr": [
+   "Dans l’espace, une flèche se fabrique avec trois pas : en avant, à côté et vers le haut. Mises bout à bout, les flèches donnent le trajet entier."
+  ],
+  "ja": [
+   "そらの なかの やじるしは、まえ、よこ、うえの みっつの あしで つくれるよ。つなげると ぜんぶの みちに なるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "chung-minh-vecto-kg",
+   "tinh-goc-do-dai-vecto",
+   "toa-do-hoa-hinh"
+  ],
+  "fr": [
+   "On pose des axes sur un solide, et chaque coin reçoit une adresse. Ensuite les longueurs et les angles se calculent avec des nombres."
+  ],
+  "ja": [
+   "かたちに じくを おくと、かどに じゅうしょが つくよ。それで ながさや かくども かずで けいさん できるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "doi-bien-tp",
+   "tung-phan-bai",
+   "van-toc-qd"
+  ],
+  "fr": [
+   "Pour additionner beaucoup de petits morceaux, on peut changer de variable ou découper le produit autrement. Additionner la vitesse donne la distance."
+  ],
+  "ja": [
+   "ちいさな ぶぶんを たくさん たす とき、みかたを かえると らくに なるよ。はやさを たしあわせると すすんだ きょりに なるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "tp-tuyet-doi",
+   "tp-chan-le",
+   "dt-hai-do-thi"
+  ],
+  "fr": [
+   "Une aire est toujours positive, même sous l’axe. Les morceaux symétriques peuvent s’annuler, alors on regarde où la courbe change de côté."
+  ],
+  "ja": [
+   "めんせきは じくの したでも プラスだよ。たいしょうな ぶぶんは けしあう ことが あるから、グラフが どちらがわに あるか みよう。"
+  ]
+ },
+ {
+  "ids": [
+   "tp-huu-ti",
+   "vdc-tp-tham-so",
+   "ung-dung-tp-12"
+  ],
+  "fr": [
+   "Une porte en arc, un réservoir qui se vide : on les mesure en additionnant des tranches très fines."
+  ],
+  "ja": [
+   "アーチの もんや みずが へる タンクも、とても うすい ぶぶんを たして はかれるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "tinh-tich-co-huong",
+   "dien-tich-tam-giac",
+   "the-tich-hon-tap",
+   "mp-qua-ba-diem"
+  ],
+  "fr": [
+   "Deux flèches donnent une troisième flèche perpendiculaire aux deux. Sa longueur mesure l’aire du parallélogramme qu’elles forment."
+  ],
+  "ja": [
+   "ふたつの やじるしから、どちらにも ちょっかくな やじるしが できるよ。その ながさは ふたつで つくる へいこうしへんけいの めんせきだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "pt-dt-oxyz",
+   "doan-thang-oxyz",
+   "pt-mp-dang",
+   "lap-dt-mp"
+  ],
+  "fr": [
+   "Une droite, c’est un point de départ et une direction. Un plan, c’est un point et une flèche qui sort du plan à angle droit."
+  ],
+  "ja": [
+   "ちょくせんは スタートの てんと むき で きまるよ。へいめんは てんと、へいめんに ちょっかくな やじるしで きまるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "tich-vo-huong-kg",
+   "goc-hai-dt-kg",
+   "song-song-vuong-goc-mp",
+   "duong-mat-quan-he"
+  ],
+  "fr": [
+   "Pour savoir si deux directions sont perpendiculaires ou font un angle, on multiplie leurs coordonnées deux à deux et on additionne."
+  ],
+  "ja": [
+   "ふたつの むきが ちょっかくか どうか、ざひょうを かけて たすと わかるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "vtt-hai-dt",
+   "giao-hai-dt",
+   "duong-cat-hai-dt"
+  ],
+  "fr": [
+   "Dans l’espace, deux droites peuvent se croiser, rester parallèles, ou passer l’une à côté de l’autre sans jamais se toucher."
+  ],
+  "ja": [
+   "そらの なかの ふたつの ちょくせんは、まじわる、へいこう、それとも ふれずに すれちがう ことも あるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "dt-trong-mp",
+   "kc-hai-dt",
+   "hinh-chieu-dx"
+  ],
+  "fr": [
+   "L’ombre d’un point sur un plan tombe tout droit. La plus courte distance entre deux droites est le petit pont perpendiculaire aux deux."
+  ],
+  "ja": [
+   "てんの かげは へいめんに まっすぐ おちるよ。ふたつの ちょくせんの いちばん みじかい きょりは、どちらにも ちょっかくな はしだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "mat-cau-tx",
+   "pt-mat-cau-tq",
+   "cau-cat-mp-dt"
+  ],
+  "fr": [
+   "Une sphère, ce sont tous les points à la même distance du centre. Coupée par un plan, elle laisse un cercle."
+  ],
+  "ja": [
+   "きゅうは まんなかから おなじ きょりに ある てんの あつまりだよ。へいめんで きると えんが のこるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "hai-cau-kc-ss",
+   "tiep-dien-cau"
+  ],
+  "fr": [
+   "Deux boules se touchent quand la distance entre leurs centres égale la somme des rayons. Un plan qui touche une boule est perpendiculaire au rayon."
+  ],
+  "ja": [
+   "ふたつの ボールは、まんなかの きょりが はんけいの たしざんと おなじ ときに ふれるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "kc-diem-oxyz",
+   "mp-cuc-tri-oxyz",
+   "cuc-tri-hieu-oxyz",
+   "tong-hop-oxyz"
+  ],
+  "fr": [
+   "Pour le plus court chemin qui rebondit sur un sol, on imagine le reflet d’un point dans le sol, puis on trace une ligne droite."
+  ],
+  "ja": [
+   "ゆかで はねかえる いちばん みじかい みちは、ゆかに うつった かがみの てんまで まっすぐ ひけば わかるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "mp-chua-dt-cuc-tri",
+   "cuc-tri-mat-cau",
+   "vdc-dung-hinh-oxyz"
+  ],
+  "fr": [
+   "Le point d’une boule le plus proche ou le plus loin d’un objet se trouve sur la droite qui passe par le centre."
+  ],
+  "ja": [
+   "ボールの うえで いちばん ちかい てんと とおい てんは、まんなかを とおる ちょくせんの うえに あるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "vdc-cuc-tri-binh-phuong",
+   "ung-dung-oxyz-thuc-te"
+  ],
+  "fr": [
+   "Un radar couvre une boule autour de lui. Un avion qui vole tout droit y entre si sa route passe assez près du centre."
+  ],
+  "ja": [
+   "レーダーは まわりの ボールの かたちを みはるよ。まっすぐ とぶ ひこうきは、みちが まんなかに ちかいと なかに はいるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "trung-vi-nhom"
+  ],
+  "fr": [
+   "Quand les données sont rangées en groupes, la médiane est l’endroit qui partage tout le monde en deux moitiés égales."
+  ],
+  "ja": [
+   "データが グループに わかれて いる とき、まんなかの あたいは みんなを はんぶんずつに わける ところだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "phuong-sai-ngan",
+   "so-sanh-hai-mau",
+   "bien-doi-mau",
+   "ung-dung-tk-12"
+  ],
+  "fr": [
+   "La variance dit si les valeurs restent serrées ou s’éparpillent. Ajouter le même nombre partout ne change pas l’étalement."
+  ],
+  "ja": [
+   "ぶんさんは あたいが まとまって いるか ちらばって いるかを しめすよ。みんなに おなじ かずを たしても ちらばりは かわらないよ。"
+  ]
+ },
+ {
+  "ids": [
+   "cay-xac-suat",
+   "cong-thuc-nhan",
+   "doc-lap-12"
+  ],
+  "fr": [
+   "Sur un arbre, on suit une branche puis la suivante et on multiplie les chances. Si un tirage ne change rien à l’autre, ils sont indépendants."
+  ],
+  "ja": [
+   "きの えで えだを じゅんに たどり、かくりつを かけるよ。いっぽうが もう いっぽうに えいきょう しなければ どくりつだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "bayes-cay",
+   "ung-dung-xs-12"
+  ],
+  "fr": [
+   "Un test positif ne veut pas forcément dire malade : il faut comparer les vrais positifs avec tous les positifs, y compris les fausses alertes."
+  ],
+  "ja": [
+   "けんさが プラスでも びょうきとは かぎらないよ。ほんとうの プラスと まちがいの プラスを くらべよう。"
+  ]
+ },
+ {
+  "ids": [
    "dinh-nghia-dh",
    "derivative",
    "calculus-advanced"
