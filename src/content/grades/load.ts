@@ -17,7 +17,7 @@ const loaders: Record<number, () => Promise<GradeBook>> = {
   9: () => import("./lop09.ts").then((mod) => mod.lop09),
   10: () => import("./lop10.ts").then((mod) => mod.lop10),
   11: () => import("./lop11.ts").then((mod) => mod.lop11),
-  12: () => import("./lop12.ts").then((mod) => mod.lop12),
+  12: () => import("./lop12.extended.ts").then((mod) => mod.lop12),
 };
 
 export const GRADES: readonly number[] = Object.keys(loaders).map(Number);

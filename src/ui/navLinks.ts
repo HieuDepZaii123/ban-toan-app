@@ -85,6 +85,7 @@ export const NAV_GROUPS: NavGroup[] = [
     en: "Classroom",
     top: true,
     pages: [
+      { href: "/lop-hoc", id: "assign", label: "Giao bài", en: "Assignments" },
       { href: "/soan-tai-lieu", id: "soan", label: "Soạn tài liệu", en: "Documents" },
       { href: "/phu-huynh", id: "parent", label: "Phụ huynh", en: "Parents", also: ["/bao-cao"] },
     ],

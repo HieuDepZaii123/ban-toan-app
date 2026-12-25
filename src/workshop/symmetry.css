@@ -1,0 +1,30 @@
+/* Xưởng hoa văn đối xứng. */
+.sym { display: grid; gap: 14px; }
+.sym-lead { margin: 0; }
+.sym-controls { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+.sym-controls label { display: grid; gap: 4px; }
+.sym-check { display: flex !important; gap: 8px; align-items: center; }
+.sym-colors { display: flex; gap: 6px; }
+.sym-colors button { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--sheet); box-shadow: 0 0 0 1px var(--line); }
+.sym-colors button[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--accent); }
+.sym-stage { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 860px) { .sym-stage { grid-template-columns: minmax(0, 3fr) minmax(220px, 2fr); } }
+.sym-board { width: 100%; max-width: 560px; aspect-ratio: 1; background: var(--plot-bg); border: 1px solid var(--line); border-radius: 12px; touch-action: none; cursor: crosshair; }
+.sym-edge { fill: none; stroke: var(--line); stroke-width: 0.6; }
+.sym-axis { stroke: var(--plot-alt); stroke-width: 0.5; stroke-dasharray: 3 2; opacity: 0.7; }
+.sym-turn { stroke: var(--plot-grid); stroke-width: 0.6; }
+.sym-stroke { fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; }
+.sym-stroke.is-first { opacity: 1; stroke-width: 2.8; }
+.sym-centre { fill: var(--ink); }
+.sym-side { display: grid; gap: 10px; align-content: start; }
+.sym-side h3 { margin: 0; }
+.sym-facts { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin: 0; }
+.sym-facts dd { margin: 0; font-weight: 600; }
+.sym-why { margin: 0; color: var(--ink-soft); }
+.sym-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.sym-actions button { min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); }
+.sym-actions button:disabled { opacity: 0.6; }
+.sym-goals { display: grid; gap: 8px; }
+.sym-goals h3 { margin: 0; }
+.sym-done { color: var(--ok); font-weight: 600; }
+.sym-wait { color: var(--ink-soft); }
