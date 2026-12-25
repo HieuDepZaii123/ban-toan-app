@@ -2175,3 +2175,11 @@ html[data-lamp="on"] body::before {
 .fz-node:focus-visible circle, .fz-node:hover circle { stroke-width: 3; }
 .fz-edge-list { margin: 0; padding-left: 1.2rem; display: grid; gap: 4px; }
 .fz-bridge-title { margin: 8px 0 0; }
+
+/* Phần ôn thi nổi bật ở đầu trang Premium. */
+.pay-exam { margin: 20px 0 28px; padding: 18px 20px; background: var(--accent-soft); border: 2px solid var(--accent); border-radius: 12px; }
+.pay-exam h2 { margin: 2px 0 12px; }
+.pay-exam-tag { margin: 0; font-size: .85rem; font-weight: 700; color: var(--accent); }
+.pay-exam ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.pay-exam li { background: var(--sheet); border-radius: 8px; padding: 12px 14px; display: grid; gap: 4px; }
+.pay-exam li a { color: var(--accent); }
