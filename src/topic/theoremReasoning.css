@@ -33,3 +33,4 @@
 .tr-fb { margin: 6px 0 0; font-size: .95rem; }
 .tr-fb.is-good { color: var(--accent); }
 .tr-fb.is-bad { color: var(--clay, #8d3d32); }
+.tr-val { color: var(--accent); font-weight: 700; }

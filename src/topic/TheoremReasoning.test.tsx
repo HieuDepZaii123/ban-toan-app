@@ -27,7 +27,7 @@ test("the AM–GM theorem shows the square, the proof and checks a Bộ-format a
   fireEvent.click(screen.getByText("Bất đẳng thức Cô-si cho hai số"));
   expect(screen.getByRole("heading", { name: "3. Chứng minh" })).toBeInTheDocument();
   expect(screen.getByText("100 = 84 + 16")).toBeInTheDocument();
-  fireEvent.change(screen.getByLabelText(/Cạnh b/), { target: { value: "7" } });
+  fireEvent.change(screen.getByRole("slider", { name: "Cạnh b" }), { target: { value: "7" } });
   expect(screen.getByText(/lỗ hổng biến mất/)).toBeInTheDocument();
   const options = screen.getByRole("group", { name: "Bốn phương án" });
   fireEvent.click(within(options).getAllByRole("button")[1]!);

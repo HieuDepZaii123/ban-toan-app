@@ -44,11 +44,11 @@ function AmGmFigure({ lang }: { lang: Lang }) {
         {s > 0 && gap > 0 && <rect x={P + Math.min(A, B)} y={P + Math.min(A, B)} width={Math.abs(A - B)} height={Math.abs(A - B)} className="tr-hole" />}
       </svg>
       <div className="tr-controls">
-        <label>{t(lang, "Cạnh a", "Side a")} <output>{fmt(a)}</output>
-          <input type="range" min={0} max={12} step={0.5} value={a} onChange={(e) => setA(Number(e.target.value))} />
+        <label>{t(lang, "Cạnh a", "Side a")} <span className="tr-val">{fmt(a)}</span>
+          <input type="range" aria-label={t(lang, "Cạnh a", "Side a")} min={0} max={12} step={0.5} value={a} onChange={(e) => setA(Number(e.target.value))} />
         </label>
-        <label>{t(lang, "Cạnh b", "Side b")} <output>{fmt(b)}</output>
-          <input type="range" min={0} max={12} step={0.5} value={b} onChange={(e) => setB(Number(e.target.value))} />
+        <label>{t(lang, "Cạnh b", "Side b")} <span className="tr-val">{fmt(b)}</span>
+          <input type="range" aria-label={t(lang, "Cạnh b", "Side b")} min={0} max={12} step={0.5} value={b} onChange={(e) => setB(Number(e.target.value))} />
         </label>
         <p className="tr-big" aria-live="polite">{fmt(s * s)} = {fmt(4 * a * b)} + {fmt(gap)}</p>
         <p className="tr-note"><MathText text="$(a+b)^2=4ab+(a-b)^2$" /></p>
