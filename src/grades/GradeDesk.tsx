@@ -2,6 +2,8 @@ import { ChapterInsight } from "./ChapterInsight.tsx";
 import { Speak } from "../ui/Speak.tsx";
 import { matchesGradeAnswer } from "./gradeAnswer.ts";
 import { applicationFor } from "../content/grades/applications.ts";
+import { realWorldFor } from "../content/grades/realWorld.ts";
+import { RealWorldCard } from "../ui/RealWorldCard.tsx";
 import { Everyday } from "../content/i18n/Everyday.tsx";
 import { useReading } from "../content/i18n/useReading.ts";
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
@@ -271,6 +273,7 @@ function LessonView({ book, chapterId, chapterTitle, lesson, reading }: { chapte
   const next = ordered[position + 1]?.lesson;
   const [applied, setApplied] = useState(false);
   const application = ui === "vi" ? applicationFor(book.grade, lesson.id) : undefined;
+  const realWorld = ui === "vi" ? realWorldFor(book.grade, lesson.id) : undefined;
   function finishDrill(index: number) {
     if (finished[index]) return;
     const updated = finished.map((done, i) => done || i === index);
@@ -310,6 +313,8 @@ function LessonView({ book, chapterId, chapterTitle, lesson, reading }: { chapte
         {lesson.widget ? <GradeWidgetView kind={lesson.widget} lang={lang} /> : null}
         {topic ? <p><A href={`/t/${topic.id}`}>{t(ui, `Mở chuyên đề ${topic.title}`, `Open the topic: ${topic.titleEn}`)}</A></p> : null}
       </article>
+      {realWorld && <RealWorldCard example={realWorld} id="thuc-te"
+        more={application ? { href: "#van-dung", label: "Tự làm một bài vận dụng khác" } : undefined} />}
       {lab && <Suspense fallback={null}><ModelLab key={lesson.id} lab={lab} lang={lang} /></Suspense>}
       {lesson.examples.map((example, index) => (
         <ExampleBlock key={example.prompt} example={example} index={index} />
