@@ -34,7 +34,17 @@
       ]
     }
   ],
+  "crons": [
+    {
+      "path": "/api/keepalive",
+      "schedule": "0 3 * * *"
+    }
+  ],
   "rewrites": [
+    {
+      "source": "/api/keepalive",
+      "destination": "/api/chat?do=keepalive"
+    },
     {
       "source": "/api/health",
       "destination": "/api/chat?do=health"
