@@ -146,6 +146,14 @@
       "destination": "/index.html"
     },
     {
+      "source": "/lop-hoc",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/lam-bai",
+      "destination": "/index.html"
+    },
+    {
       "source": "/gioi-thieu",
       "destination": "/gioi-thieu/index.html"
     },
