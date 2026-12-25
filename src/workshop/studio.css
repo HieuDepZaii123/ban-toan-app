@@ -159,6 +159,17 @@
 .geometryStudio .cubeSection svg { flex: 0 0 40%; max-width:112px; }
 .geometryStudio .cubeEquation { border-inline-start:3px solid var(--accent); padding:8px; background:var(--plot-bg); }
 .geometryStudio .cubeEquation small { display:block; }
+.geometryStudio .cubeMeasures {
+  width:100%; border-collapse:collapse; font-size:.875rem;
+  font-variant-numeric:tabular-nums; margin-block:.75rem;
+}
+.geometryStudio .cubeMeasures caption { text-align:start; padding-bottom:.4rem; }
+.geometryStudio .cubeMeasures :is(td,th) {
+  padding:.4rem .25rem; text-align:end; overflow-wrap:anywhere;
+  border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent);
+}
+.geometryStudio .cubeMeasures th:first-child { text-align:start; font-weight:500; }
+.geometryStudio .cubeMeasures tr > :nth-child(2) { background:var(--plot-bg); }
 .geometryStudio .figureAddress summary, .solid-construct summary { padding:10px 0; color:var(--accent); font-weight:600; }
 .geometryStudio .figureAddress input { font-size:.9rem; }
 .geometryStudio .figureAddress input, .geometryStudio select, .solid-construct input {

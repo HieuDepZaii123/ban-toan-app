@@ -1,3 +1,4 @@
+import { chapterPractice } from "./chapterPractice.ts";
 import { EXPLAIN } from "./explain.ts";
 import type { GradeBook, GradeDrill, GradeLesson, GradeWidget } from "./types.ts";
 
@@ -99,8 +100,9 @@ export function deepen(book: GradeBook): GradeBook {
     ...book,
     chapters: book.chapters.map((chapter) => ({
       ...chapter,
-      lessons: chapter.lessons.map((lesson) => {
-        const drills = lesson.drills.map((drill, index, all) => {
+      lessons: chapter.lessons.map((lesson, position) => {
+        const extra = position === Math.max(0, chapter.lessons.findIndex(item => item.drills.length < 4)) ? chapterPractice(book.grade, chapter.id) : [];
+        const drills = [...lesson.drills, ...extra].map((drill, index, all) => {
           const starred = index === all.length - 1 && (drill.stars ?? 0) < 2 ? { ...drill, stars: 2 } : drill;
           if (starred.ask) return starred;
           const value = numberAsk(starred);

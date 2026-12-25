@@ -1,8 +1,5 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-
-function reducedMotion(): boolean {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
+import { useEffect, useLayoutEffect, useRef } from "react";
+import { useCalmMotion } from "../lib/displayPrefs.ts";
 
 export function useClock(
   running: boolean,
@@ -13,6 +10,7 @@ export function useClock(
 ): void {
   const frameRef = useRef(onFrame);
   const doneRef = useRef(onDone);
+  const calm = useCalmMotion();
   useLayoutEffect(() => {
     frameRef.current = onFrame;
     doneRef.current = onDone;
@@ -20,7 +18,7 @@ export function useClock(
 
   useEffect(() => {
     if (!running) return;
-    if (reducedMotion()) {
+    if (calm) {
       if (!loop) {
         frameRef.current(1);
         doneRef.current?.();
@@ -65,16 +63,9 @@ export function useClock(
       cancelAnimationFrame(raf);
       document.removeEventListener("visibilitychange", onVis);
     };
-  }, [running, ms, loop]);
+  }, [running, ms, loop, calm]);
 }
 
 export function useCalm(): boolean {
-  const [calm, setCalm] = useState(reducedMotion);
-  useEffect(() => {
-    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const onChange = () => setCalm(query.matches);
-    query.addEventListener("change", onChange);
-    return () => query.removeEventListener("change", onChange);
-  }, []);
-  return calm;
+  return useCalmMotion();
 }

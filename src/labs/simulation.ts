@@ -100,6 +100,11 @@ function sampler(id: DistributionId, params: Params, next: () => number): () => 
   }
 }
 
+/** Một mẫu duy nhất; `draw` là nguồn số ngẫu nhiên dùng chung để câu trả lời lặp lại được. */
+export function sample(id: DistributionId, params: Params, draw: () => number): number {
+  return sampler(id, params, draw)();
+}
+
 /** The lab validates the parameters, count, and seed before calling this function. */
 export function simulate(id: DistributionId, params: Params, count: number, seed: number): number[] {
   const draw = sampler(id, params, rng(seed));

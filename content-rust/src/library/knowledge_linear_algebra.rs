@@ -184,37 +184,37 @@ pub(super) static LINEARALGEBRAKNOWLEDGE: Node = Object(&[
                 Object(&[
                     ("kind", Text("dinh-nghia")),
                     ("title", Text("Dữ liệu là ma trận")),
-                    ("text", Text("Trong học máy, mỗi mẫu là một hàng của ma trận dữ liệu $X$ cỡ $n\\times d$: $n$ mẫu và $d$ đặc trưng. Một mô hình tuyến tính nhân $X$ với vectơ trọng số $w$ để cho cả $n$ dự đoán cùng lúc, nên toàn bộ tập dữ liệu chỉ cần một phép nhân ma trận.")),
+                    ("text", Text("Xếp mỗi mẫu thành một hàng của ma trận $X\\in\\mathbb R^{n\\times d}$. Có $n$ mẫu và $d$ đặc trưng. Với một cột trọng số $w\\in\\mathbb R^d$, tích $Xw$ có một giá trị cho mỗi mẫu.")),
                 ]),
                 Object(&[
                     ("kind", Text("cong-thuc")),
                     ("title", Text("Lớp tuyến tính")),
-                    ("text", Text("$y=Xw+b$ với $w\\in\\mathbb{R}^d$ và $b$ là độ lệch. Mỗi đặc trưng nhận một trọng số, trọng số âm nghĩa là đặc trưng đó kéo dự đoán xuống; đây là lớp cơ bản của mạng nơron trước khi thêm hàm kích hoạt.")),
+                    ("text", Text("Với một đầu ra và độ lệch vô hướng $b$, dự đoán là $\\hat y=Xw+b\\mathbf1_n$, trong đó $\\mathbf1_n$ gồm toàn số 1. Khi giữ các đặc trưng khác cố định, tăng đặc trưng thứ j thêm một đơn vị làm dự đoán thay đổi một lượng $w_j$.")),
                 ]),
                 Object(&[
                     ("kind", Text("tinh-chat")),
                     ("title", Text("Tích vô hướng và độ tương đồng")),
-                    ("text", Text("Tích vô hướng $u\\cdot v=\\sum u_iv_i$ lớn khi hai vectơ cùng hướng, nên nó đo mức giống nhau giữa hai vectơ đặc trưng. Chia cho tích hai độ dài được cosin, dùng để so khớp văn bản, ảnh và gợi ý sản phẩm.")),
+                    ("text", Text("Tích vô hướng $u\\cdot v=\\sum_i u_iv_i$ phụ thuộc cả hướng lẫn độ dài. Với hai vectơ khác 0, độ tương đồng cosin là $\\frac{u\\cdot v}{\\|u\\|\\|v\\|}$. Nhân một vectơ với số dương giữ nguyên cosin, nhưng thường đổi tích vô hướng.")),
                 ]),
                 Object(&[
                     ("kind", Text("cach-lam")),
                     ("title", Text("Hồi quy bình phương nhỏ nhất")),
-                    ("text", Text("Viết sai số $e=Xw-y$ rồi tối thiểu hoá $\\|e\\|^2$; lấy đạo hàm theo $w$ được $2X^T(Xw-y)=0$, nên $w=(X^TX)^{-1}X^Ty$ khi $X^TX$ khả nghịch. Nếu ma trận suy biến hoặc quá lớn, dùng giả nghịch đảo hoặc phương pháp lặp thay vì nghịch đảo trực tiếp.")),
+                    ("text", Text("Gộp hệ số tự do vào ma trận thiết kế bằng một cột toàn số 1 nếu cần. Cực tiểu hóa $\\|Xw-y\\|_2^2$ dẫn đến $X^T(Xw-y)=0$. Nếu các cột độc lập tuyến tính thì nghiệm duy nhất là $w=(X^TX)^{-1}X^Ty$. Khi phụ thuộc tuyến tính, giả nghịch đảo cho nghiệm có chuẩn nhỏ nhất.")),
                 ]),
                 Object(&[
                     ("kind", Text("cach-lam")),
                     ("title", Text("Giảm chiều bằng SVD")),
-                    ("text", Text("Phân rã $X=U\\Sigma V^T$ rồi giữ $k$ giá trị kỳ dị lớn nhất cho xấp xỉ hạng $k$ tốt nhất theo chuẩn Frobenius. Đây là cơ sở của PCA và nén ảnh: bỏ những hướng ít phương sai mà vẫn giữ phần lớn thông tin.")),
+                    ("text", Text("Phân rã $X=U\\Sigma V^T$. Giữ $k$ giá trị kỳ dị lớn nhất cùng các vectơ kỳ dị tương ứng cho một xấp xỉ tốt nhất có hạng không quá $k$ theo chuẩn Frobenius. Khi dùng SVD cho phân tích thành phần chính, trước hết trừ trung bình từng cột.")),
                 ]),
                 Object(&[
                     ("kind", Text("luu-y")),
                     ("title", Text("Chuẩn hoá và số điều kiện")),
-                    ("text", Text("Đặc trưng lệch đơn vị làm $X^TX$ có số điều kiện lớn, khiến nghiệm nhạy với nhiễu; chuẩn hoá về cùng thang đo giúp tính toán ổn định. Cũng phải tách tập kiểm tra trước khi chuẩn hoá để tránh rò rỉ dữ liệu.")),
+                    ("text", Text("Chênh lệch lớn về thang đo có thể làm bài toán nhạy với nhiễu. Chuẩn hóa có thể giúp, song các cột gần phụ thuộc vẫn gây khó khăn. Hãy tách dữ liệu trước, ước lượng tham số chuẩn hóa trên tập huấn luyện rồi dùng lại chúng cho tập kiểm tra.")),
                 ]),
                 Object(&[
                     ("kind", Text("vi-du")),
                     ("title", Text("Một bước dự đoán")),
-                    ("text", Text("Với $X=\\begin{pmatrix}1&2\\\\1&3\\end{pmatrix}$, $w=\\begin{pmatrix}4\\\\5\\end{pmatrix}$ và $b=0$, ta có $Xw=\\begin{pmatrix}14\\\\19\\end{pmatrix}$: mẫu thứ nhất dự đoán $14$, mẫu thứ hai dự đoán $19$. Bình phương nhỏ nhất với $y=(1,2,2)$ cho $w=\\left(\\frac23,\\frac12\\right)$.")),
+                    ("text", Text("Với $X=\\begin{pmatrix}1&2\\\\1&3\\end{pmatrix}$ và $w=(4,5)^T$, ta có $Xw=(14,19)^T$. Xét riêng ba điểm $(1,1),(2,2),(3,2)$. Đường thẳng bình phương nhỏ nhất là $\\hat y=\\frac23+\\frac12x$. Các sai lệch dự đoán trừ quan sát là $(1,-2,1)/6$. Tổng sai lệch và tổng sai lệch nhân với hoành độ đều bằng 0.")),
                 ]),
             ])),
         ]),
@@ -226,8 +226,8 @@ pub(super) static LINEARALGEBRAKNOWLEDGE: Node = Object(&[
         Text("Ma trận vuông khả nghịch khi và chỉ khi định thức khác $0$."),
         Text("Khi $\\det(A)=0$, chưa kết luận hệ vô nghiệm; cần xét hạng hoặc ma trận bổ sung."),
         Text("Giá trị riêng thỏa $\\det(A-\\lambda I)=0$ và vectơ riêng phải khác vectơ không."),
-        Text("Mô hình tuyến tính trong học máy là $y=Xw+b$, nên dữ liệu nhiều mẫu xử lý bằng một phép nhân ma trận."),
-        Text("Hồi quy bình phương nhỏ nhất cho $w=(X^TX)^{-1}X^Ty$ khi $X^TX$ khả nghịch; nếu không, dùng giả nghịch đảo."),
+        Text("Dự đoán trên n mẫu với hệ số tự do chung có dạng $\\hat y=Xw+b\\mathbf1_n$. Kiểm tra số hàng của X bằng số phần tử của vectơ đích."),
+        Text("Khi $X^TX$ khả nghịch, nghiệm bình phương nhỏ nhất là $w=(X^TX)^{-1}X^Ty$. Nếu không, có thể dùng giả nghịch đảo của X."),
     ])),
     ("lienQuan", List(&[
         Object(&[

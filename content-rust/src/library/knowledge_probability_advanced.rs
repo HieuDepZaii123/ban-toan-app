@@ -179,32 +179,32 @@ pub(super) static PROBABILITYADVANCEDKNOWLEDGE: Node = Object(&[
                 Object(&[
                     ("kind", Text("dinh-nghia")),
                     ("title", Text("Hợp lý cực đại")),
-                    ("text", Text("Với dữ liệu độc lập, hàm hợp lý là tích xác suất của từng quan sát, $L(\\theta)=\\prod p(x_i\\mid\\theta)$. Lấy logarit biến tích thành tổng, nên tối đa hoá log hợp lý dễ tính hơn và cho cùng nghiệm.")),
+                    ("text", Text("Với các quan sát độc lập cùng mô hình, $L(\\theta)=\\prod_i p_\\theta(x_i)$. Ở đây p là hàm khối xác suất cho dữ liệu rời rạc hoặc mật độ cho dữ liệu liên tục. Khi các thừa số dương, logarit biến tích thành tổng và bảo toàn thứ tự.")),
                 ]),
                 Object(&[
                     ("kind", Text("cong-thuc")),
                     ("title", Text("Entropy chéo")),
-                    ("text", Text("Với nhãn đúng $y$ và xác suất dự đoán $p$, mất mát $H=-\\sum y\\log p$ phạt nặng dự đoán tự tin nhưng sai. Với hai lớp và $p$ là xác suất của lớp đúng, công thức rút gọn còn $-\\log p$.")),
+                    ("text", Text("Dùng logarit tự nhiên. Với nhãn chỉ báo y và xác suất dự đoán p, entropy chéo là $H=-\\sum_i y_i\\ln p_i$. Khi chỉ có một lớp đúng c, $H=-\\ln p_c$ nếu $p_c>0$. Khi xác suất lớp đúng tiến về 0, mất mát tăng không bị chặn.")),
                 ]),
                 Object(&[
                     ("kind", Text("dinh-ly")),
                     ("title", Text("Bayes cho bộ phân loại")),
-                    ("text", Text("$P(C\\mid x)\\propto P(x\\mid C)P(C)$ đổi xác suất tiên nghiệm của lớp thành xác suất hậu nghiệm khi đã thấy dữ liệu $x$. Bộ phân loại Bayes chọn lớp có hậu nghiệm lớn nhất, nên tiên nghiệm sai làm lệch quyết định.")),
+                    ("text", Text("Với dữ liệu rời rạc và $P(x)>0$, công thức Bayes cho $P(C\\mid x)=P(x\\mid C)P(C)/P(x)$ khi $P(C)>0$. Nếu mọi lỗi phân loại có cùng chi phí, chọn một lớp có xác suất hậu nghiệm lớn nhất sẽ giảm thiểu xác suất sai tại x.")),
                 ]),
                 Object(&[
                     ("kind", Text("cach-lam")),
                     ("title", Text("Đánh giá mô hình")),
-                    ("text", Text("Chia dữ liệu thành tập huấn luyện và tập kiểm tra, chọn tham số trên tập huấn luyện rồi báo kết quả trên tập kiểm tra. Độ chính xác cao trên tập huấn luyện mà thấp trên tập kiểm tra là dấu hiệu học vẹt, không phải mô hình tốt.")),
+                    ("text", Text("Ước lượng tham số trên tập huấn luyện, chọn mô hình bằng tập xác thực hoặc kiểm định chéo. Giữ riêng tập kiểm tra để đánh giá cuối cùng. Chênh lệch lớn giữa hai kết quả có thể do học quá khớp hoặc do phân phối dữ liệu thay đổi.")),
                 ]),
                 Object(&[
                     ("kind", Text("luu-y")),
                     ("title", Text("So với đường cơ sở")),
-                    ("text", Text("Luôn so độ chính xác với đường cơ sở của dữ liệu, ví dụ đoán lớp chiếm đa số. Bộ dữ liệu $80\\%$ một lớp thì đoán bừa cũng được $80\\%$, nên con số $85\\%$ chỉ hơn cơ sở $5$ điểm phần trăm.")),
+                    ("text", Text("Nếu lớp chiếm đa số lúc huấn luyện cũng chiếm $80\\%$ tập kiểm tra thì luôn chọn lớp đó đạt $80\\%$. Mô hình đạt $85\\%$ chỉ hơn mốc này $5$ điểm phần trăm. Cần xem riêng tỉ lệ phát hiện lớp thiểu số.")),
                 ]),
                 Object(&[
                     ("kind", Text("vi-du")),
-                    ("title", Text("Sai số của dự đoán tự tin")),
-                    ("text", Text("Nếu mô hình cho xác suất $0{,}9$ cho lớp đúng thì $-\\log 0{,}9\\approx0{,}105$; nếu chỉ cho $0{,}1$ thì $-\\log 0{,}1\\approx2{,}303$, tức mất mát lớn hơn khoảng $22$ lần cho cùng một mẫu.")),
+                    ("title", Text("Cái giá của một dự đoán sai đầy tự tin")),
+                    ("text", Text("Xác suất dự đoán cho lớp đúng là 0,9 thì $-\\ln(0{,}9)\\approx0{,}105$. Nếu giảm xuống 0,1 thì $-\\ln(0{,}1)\\approx2{,}303$. Tỉ số hai mức mất mát xấp xỉ 21,85.")),
                 ]),
             ])),
         ]),
@@ -216,8 +216,8 @@ pub(super) static PROBABILITYADVANCEDKNOWLEDGE: Node = Object(&[
         Text("Kỳ vọng là trung bình có trọng số, không nhất thiết là giá trị xuất hiện nhiều nhất."),
         Text("Nếu $X\\sim \\operatorname{Bin}(n,p)$ thì $E[X]=np$ và $\\operatorname{Var}(X)=np(1-p)$."),
         Text("Chuẩn hóa phân phối chuẩn bằng $Z=\\frac{X-\\mu}{\\sigma}$ khi $\\sigma>0$."),
-        Text("Hợp lý cực đại chọn tham số làm dữ liệu đã quan sát dễ xảy ra nhất; lấy logarit cho cùng nghiệm và dễ tính."),
-        Text("Mất mát entropy chéo bằng $-\\log p$ khi chỉ có một nhãn đúng, nên dự đoán tự tin mà sai bị phạt rất nặng."),
+        Text("Giữ dữ liệu quan sát cố định và thay đổi tham số để cực đại hóa hàm hợp lý. Với hàm hợp lý dương, lấy logarit không làm đổi tập điểm cực đại toàn cục."),
+        Text("Khi có một lớp đúng và xác suất dự đoán cho lớp đó là $p>0$, mất mát entropy chéo dùng logarit tự nhiên bằng $-\\ln p$."),
     ])),
     ("lienQuan", List(&[
         Object(&[

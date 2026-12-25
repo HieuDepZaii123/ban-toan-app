@@ -1,6 +1,6 @@
 import type { FigureKind } from "../content/grades/types.ts";
 
-const LABEL: Record<FigureKind, string> = {
+const LABEL: Record<FigureKind, string> & Record<string, string> = {
   count: "Năm chấm tròn xếp thành một nhóm",
   segment: "Một đoạn thẳng có hai đầu mút",
   angle: "Một góc tạo bởi hai tia",
@@ -37,9 +37,20 @@ const LABEL: Record<FigureKind, string> = {
   cylinder: "Hình trụ",
   cone: "Một hình nón",
   "trapezoid": "Hình thang",
+  "cone-truncated": "Hình nón cụt",
+  "pyramid-truncated": "Hình chóp cụt",
+  "graph-quadratic": "Đồ thị hàm bậc hai",
+  "graph-exponential": "Đồ thị hàm mũ",
+  "graph-absolute": "Đồ thị hàm giá trị tuyệt đối",
+  "word-problem": "Bài toán có lời văn",
+  "proof-step": "Bước chứng minh",
+  "inequality": "Bất đẳng thức",
+  "sequence": "Dãy số",
+  "logic": "Lập luận logic",
+  "statistics": "Thống kê",
 };
 
-const LABEL_EN: Record<FigureKind, string> = {
+const LABEL_EN: Record<FigureKind, string> & Record<string, string> = {
   count: "Five dots grouped together",
   segment: "A line segment with two endpoints",
   angle: "An angle formed by two rays",
@@ -76,6 +87,17 @@ const LABEL_EN: Record<FigureKind, string> = {
   cylinder: "A cylinder",
   cone: "A cone",
   "trapezoid": "A trapezoid",
+  "cone-truncated": "Truncated cone",
+  "pyramid-truncated": "Truncated pyramid",
+  "graph-quadratic": "Quadratic graph",
+  "graph-exponential": "Exponential graph",
+  "graph-absolute": "Absolute value graph",
+  "word-problem": "Word problem",
+  "proof-step": "Proof step",
+  "inequality": "Inequality",
+  "sequence": "Sequence",
+  "logic": "Logic",
+  "statistics": "Statistics",
 };
 
 type Lang = "vi" | "en";

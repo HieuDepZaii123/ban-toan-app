@@ -24,6 +24,7 @@ import { FocusBar } from "./FocusBar.tsx";
 import { KnowledgeRead } from "./KnowledgeRead.tsx";
 import { LectureVideos } from "./LectureVideos.tsx";
 import { SangTao } from "./SangTao.tsx";
+import { TheoremReasoningList } from "./TheoremReasoning.tsx";
 import { titleFor, topicSimulations } from "../simulations/catalog.ts";
 import "../simulations/links.css";
 
@@ -198,6 +199,7 @@ export function TopicDesk({ id }: { id: string }) {
               )}
               {topic.grade !== "university" && <AlgorithmDemo key={topic.id} topicId={topic.id} />}
               <KnowledgeRead topicId={topic.id} />
+              <TheoremReasoningList topicId={topic.id} />
               <DangHoc topicId={topic.id} />
               <LectureVideos topicId={topic.id} />
               <SangTao topicId={topic.id} />

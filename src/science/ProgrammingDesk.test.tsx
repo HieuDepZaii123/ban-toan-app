@@ -30,6 +30,7 @@ for (const lang of ["vi", "en"] as const) {
       setLang("vi");
       const group = programTopics.filter(item => item.level === level);
       const { container } = renderAt(prefix + programHref(group[0]!.id), <ScienceStudy id="python" />);
+      const prog = within(container.querySelector<HTMLElement>(".prog")!);
       const nav = within(screen.getByRole("navigation", { name: en ? "Programming lessons" : "Chọn bài lập trình" }));
       expect(nav.getAllByRole("button")).toHaveLength(6);
       for (const item of group) {
@@ -37,8 +38,8 @@ for (const lang of ["vi", "en"] as const) {
         fireEvent.click(nav.getByRole("button", { name: item[lang] }));
         expect(location.pathname + location.search).toBe(prefix + programHref(id));
         expect(screen.getByRole("heading", { name: item[lang] })).toBeInTheDocument();
-        expect(screen.getByRole("textbox")).toHaveValue("");
-        expect(screen.queryByText(en ? "Answer:" : "Đáp số:")).toBeNull();
+        expect(prog.getByRole("textbox")).toHaveValue("");
+        expect(prog.queryByText(en ? "Answer:" : "Đáp số:")).toBeNull();
         const sample = runExample(id, lang);
         const code = screen.getByLabelText(en ? "Python code" : "Mã Python");
         expect(code.textContent).toBe(sample.code);
@@ -61,16 +62,16 @@ for (const lang of ["vi", "en"] as const) {
           fireEvent.click(screen.getByText(en ? "Reset" : "Đặt lại"));
           expect(slider).toHaveValue(String(start));
         }
-        input(screen.getByRole("textbox"), programUnits[id].drill.answer.replaceAll("$", ""));
-        fireEvent.click(screen.getByText(en ? "Check" : "Kiểm tra"));
-        expect(screen.getByText(en ? "Correct!" : "Chính xác!")).toBeInTheDocument();
-        fireEvent.click(screen.getByText(en ? "Hint" : "Gợi ý"));
-        const next = screen.getByText(en ? "Next step" : "Bước tiếp");
+        input(prog.getByRole("textbox"), programUnits[id].drill.answer.replaceAll("$", ""));
+        fireEvent.click(prog.getByText(en ? "Check" : "Kiểm tra"));
+        expect(prog.getByText(en ? "Correct!" : "Chính xác!")).toBeInTheDocument();
+        fireEvent.click(prog.getByText(en ? "Hint" : "Gợi ý"));
+        const next = prog.getByText(en ? "Next step" : "Bước tiếp");
         fireEvent.click(next);
         expect(container.querySelectorAll("ol.steps li")).toHaveLength(2);
-        expect(screen.queryByText(en ? "Answer:" : "Đáp số:")).toBeNull();
+        expect(prog.queryByText(en ? "Answer:" : "Đáp số:")).toBeNull();
         fireEvent.click(next);
-        expect(screen.getByText(en ? "Answer:" : "Đáp số:")).toBeInTheDocument();
+        expect(prog.getByText(en ? "Answer:" : "Đáp số:")).toBeInTheDocument();
         expect(container.querySelector(".katex-error")).toBeNull();
       }
     }, 15_000);
@@ -79,8 +80,9 @@ for (const lang of ["vi", "en"] as const) {
 
 test("a shared link keeps the lesson when changing language, then navigates across levels", () => {
   setLang("vi");
-  renderAt("/en/khoa-hoc/python?bai=dice", <><LangSwitch /><ScienceStudy id="python" /></>);
-  expect(screen.getByRole("tab", { selected: true })).toHaveTextContent("Exam practice");
+  const { container } = renderAt("/en/khoa-hoc/python?bai=dice", <><LangSwitch /><ScienceStudy id="python" /></>);
+  const prog = within(container.querySelector<HTMLElement>(".prog")!);
+  expect(prog.getByRole("tab", { selected: true })).toHaveTextContent("Exam practice");
   fireEvent.click(button("Tiếng Việt"));
   expect(location.pathname + location.search).toBe(programHref("dice"));
   expect(screen.getByRole("heading", { name: "Xác suất có điều kiện" })).toBeInTheDocument();
@@ -90,7 +92,7 @@ test("a shared link keeps the lesson when changing language, then navigates acro
   fireEvent.click(button("Lời giải"));
   fireEvent.click(button(/Bài tiếp theo/));
   expect(screen.getByRole("heading", { name: "Tích phân số" })).toHaveFocus();
-  expect(screen.getByRole("tab", { selected: true })).toHaveTextContent("Nâng cao");
+  expect(prog.getByRole("tab", { selected: true })).toHaveTextContent("Nâng cao");
   expect(screen.queryByText("Đáp số:")).toBeNull();
   fireEvent.click(button(/Bài trước/));
   expect(location.search).toBe("?bai=dice");
@@ -113,10 +115,11 @@ test("previous and next focus the new title below a wrapping header", () => {
 test("unknown lessons fall back to the first unit, tabs work by keyboard, mobile selection updates the URL", () => {
   setLang("vi");
   const { container } = renderAt("/khoa-hoc/python?bai=missing", <ScienceStudy id="python" />);
+  const prog = within(container.querySelector<HTMLElement>(".prog")!);
   expect(screen.getByRole("heading", { name: "Vòng lặp và tổng" })).toBeInTheDocument();
   for (const [key, level] of [["ArrowLeft", "Nâng cao"], ["ArrowRight", "Cơ bản"], ["End", "Nâng cao"], ["Home", "Cơ bản"]]) {
-    fireEvent.keyDown(screen.getByRole("tab", { selected: true }), { key });
-    const tab = screen.getByRole("tab", { selected: true });
+    fireEvent.keyDown(prog.getByRole("tab", { selected: true }), { key });
+    const tab = prog.getByRole("tab", { selected: true });
     expect(tab).toHaveTextContent(level!);
     expect(tab).toHaveFocus();
   }
@@ -144,11 +147,12 @@ test("the dice sample filters the 36 ordered pairs before counting outcomes", ()
 
 test("exact grading distinguishes equivalent fractions, approximate values and invalid answers", () => {
   setLang("vi");
-  renderAt(programHref("integral"), <ScienceStudy id="python" />);
+  const { container } = renderAt(programHref("integral"), <ScienceStudy id="python" />);
+  const prog = within(container.querySelector<HTMLElement>(".prog")!);
   const grade = (text: string) => {
-    input(screen.getByRole("textbox"), text);
-    fireEvent.click(button("Kiểm tra"));
-    return screen.getByRole("status");
+    input(prog.getByRole("textbox"), text);
+    fireEvent.click(prog.getByRole("button", { name: "Kiểm tra" }));
+    return prog.getByRole("status");
   };
   for (const value of ["", "3/0", "0/0", "2/3/4", "1e3", "abc"]) {
     expect(grade(value)).toHaveTextContent("mẫu khác 0");
@@ -160,7 +164,7 @@ test("exact grading distinguishes equivalent fractions, approximate values and i
   fireEvent.click(button("Ma trận và phép quay"));
   expect(grade("−3,00")).toHaveTextContent("Chính xác");
   expect(grade("-3.0")).toHaveTextContent("Chính xác");
-  expect(screen.queryByText("Đáp số:")).toBeNull();
+  expect(prog.queryByText("Đáp số:")).toBeNull();
 });
 
 test("degenerate equations keep zero, linear, constant and repeated-root cases distinct", () => {
