@@ -18,6 +18,7 @@ const CircleTask = lazy(() => import("../workshop/CircleTask.tsx").then(m => ({ 
 const CubeLab = lazy(() => import("../workshop/CubeLab.tsx").then(m => ({ default: m.CubeLab })));
 const Composite = lazy(() => import("../workshop/Composite.tsx").then(m => ({ default: m.Composite })));
 const SolidConstruct = lazy(() => import("../workshop/SolidConstruct.tsx").then(m => ({ default: m.SolidConstruct })));
+const SymmetryStudio = lazy(() => import("../workshop/SymmetryStudio.tsx").then(m => ({ default: m.SymmetryStudio })));
 const Challenges = lazy(() => import("../workshop/Challenges.tsx").then(m => ({ default: m.Challenges })));
 
 const areas = [
@@ -63,6 +64,12 @@ const areas = [
       { label: ["Các tâm tam giác", "Triangle centers"], id: "tam-giac", View: Centers },
       { label: ["Thử thách thước và compa", "Ruler and compass"], id: "thu-thach", View: Challenges },
     ],
+  },
+  {
+    id: "sang-tao",
+    icon: "M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4",
+    label: ["Sáng tạo", "Create"],
+    tools: [{ label: ["Hoa văn đối xứng", "Symmetry patterns"], id: "hoa-van", View: SymmetryStudio }],
   },
 ] as const;
 
