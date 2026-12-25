@@ -13,7 +13,7 @@ import { docToPlain } from "../src/docs/plain.ts";
 import { renderDoc } from "../src/docs/render.ts";
 import { buildStudyPack, PACK_EXAMPLES, packContents, packTeaser, type Lang } from "../src/premium/studyPack.ts";
 
-const inlinesOf = (block: Block): Inline[] => (block.kind === "h" ? block.inlines : block.kind === "p" ? block.lines.flat() : block.items.flat());
+const inlinesOf = (block: Block): Inline[] => (block.kind === "h" ? block.inlines : block.kind === "p" ? block.lines.flat() : block.kind === "figure" ? [] : block.items.flat());
 const textOf = (inlines: readonly Inline[]) => inlines.map((part) => (part.kind === "math" ? `$${part.tex}$` : part.text)).join("");
 
 const ready = topics.filter((topic) => topic.status === "ready");
