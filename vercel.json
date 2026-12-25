@@ -62,6 +62,14 @@
       "destination": "/en/dai-hoc/index.html"
     },
     {
+      "source": "/dai-hoc/:id",
+      "destination": "/dai-hoc/:id/index.html"
+    },
+    {
+      "source": "/en/dai-hoc/:id",
+      "destination": "/en/dai-hoc/:id/index.html"
+    },
+    {
       "source": "/en/khoa-hoc",
       "destination": "/en/khoa-hoc/index.html"
     },
@@ -112,6 +120,14 @@
     {
       "source": "/danh-gia",
       "destination": "/index.html"
+    },
+    {
+      "source": "/phan-tich-dinh-luong",
+      "destination": "/phan-tich-dinh-luong/index.html"
+    },
+    {
+      "source": "/en/phan-tich-dinh-luong",
+      "destination": "/en/phan-tich-dinh-luong/index.html"
     },
     {
       "source": "/xuong-hinh",
