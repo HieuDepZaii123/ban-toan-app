@@ -1,9 +1,11 @@
+import { courses } from "../src/content/university/courses.ts";
 import { UNI_TOPICS } from "../src/content/university.ts";
 import katex from "katex";
 import { methodEn } from "../src/methods/methods-en.ts";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { topics, streams, streamName } from "../src/content/catalog.ts";
+import { grade3Bookmarks } from "../src/content/grades/lessons.ts";
 import { GRADES, loadGradeBook } from "../src/content/grades/load.ts";
 import { localizeGradeBook, localizeKnowledge, type EnDict } from "../src/content/i18n/en.ts";
 import { loadKnowledge } from "../src/content/knowledge/index.ts";
@@ -347,6 +349,19 @@ addPage({
   ])}</article>`,
 });
 
+for (const en of [false, true]) {
+  const path = en ? "/en/phan-tich-dinh-luong" : "/phan-tich-dinh-luong";
+  const title = en ? "Quantitative analysis" : "Phân tích định lượng";
+  const lead = en
+    ? "Practise reading charts and calculating means, medians, ranges, differences, shares and percentage changes."
+    : "Luyện đọc biểu đồ, tính trung bình, trung vị, khoảng biến thiên, chênh lệch, tỉ trọng và phần trăm thay đổi với dữ liệu thực hành.";
+  addPage({
+    path, interactive: true, title: title + " · Bàn Toán", description: lead,
+    body: `<article>${breadcrumb(path, title, en)}<h1>${title}</h1>${paragraph(lead)}</article>`,
+    structuredData: [learningResource(title, path, lead, "Practice", en ? "en" : "vi"), breadcrumbData(path, title)],
+  });
+}
+
 // Trang SPA tĩnh: metadata riêng cho mỗi route, không index trang tìm kiếm.
 const spaPages: Array<{ path: string; title: string; description: string; noindex?: boolean }> = [
   { path: "/nang-cap", title: "Nâng cấp Premium · Bàn Toán", description: "Gói Premium mở toàn bộ tài liệu, tệp tải về và tính năng học tập trên Bàn Toán." },
@@ -498,8 +513,24 @@ for (const en of [false, true]) {
       + enList(en ? topic.stepsEn : topic.steps, true) + enParagraph(en ? topic.answerEn : topic.answer)
       + "</details></section>";
   });
-  addPage({ path, title: title + " · Bàn Toán", description: lead,
-    body: `<h1>${title}</h1>${paragraph(lead)}${sections.join("")}`,
+  const available = courses.filter((course) => course.ready);
+  const links = available.map((course) => ({
+    href: path + "/" + course.id,
+    label: en ? course.titleEn : course.title,
+  }));
+  for (const course of available) {
+    const url = path + "/" + course.id;
+    const name = en ? course.titleEn : course.title;
+    const blurb = en ? course.blurbEn : course.blurb;
+    addPage({
+      path: url, interactive: true, title: name + " · Bàn Toán", description: blurb,
+      body: `<article><a href="${path}">${title}</a><h1>${escapeHtml(name)}</h1>${paragraph(blurb)}</article>`,
+      structuredData: [learningResource(name, url, blurb, "Study guide", en ? "en" : "vi"), breadcrumbData(url, name)],
+    });
+  }
+  addPage({ path, interactive: true, title: title + " · Bàn Toán", description: lead,
+    body: `<h1>${title}</h1>${paragraph(lead)}${sections.join("")}`
+      + `<h2>${en ? "Further reading and simulations (Vietnamese)" : "Bài đọc và mô phỏng"}</h2>${linkList(links)}`,
     structuredData: [learningResource(title, path, lead, "Study guide", en ? "en" : "vi")] });
 }
 
@@ -611,6 +642,16 @@ for (const page of pages) {
     }
   }
   await writeFile(file, html, "utf8");
+}
+
+// Static hosts need a file for bookmarked routes before the client router can take over.
+// Reuse the new page's canonical URL and leave the aliases out of the sitemap.
+for (const prefix of ["kien-thuc/3", "en/kien-thuc/3"]) {
+  for (const [legacy, current] of grade3Bookmarks) {
+    const folder = join(dist, prefix, legacy);
+    await mkdir(folder, { recursive: true });
+    await copyFile(join(dist, prefix, current, "index.html"), join(folder, "index.html"));
+  }
 }
 
 const notFound = `<!doctype html>

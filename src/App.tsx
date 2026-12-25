@@ -26,6 +26,7 @@ const PolicyPage = lazy(() => import("./pages/PolicyPage.tsx").then((mod) => ({ 
 const ScienceDesk = lazy(() => import("./science/ScienceDesk.tsx").then((mod) => ({ default: mod.ScienceDesk })));
 const GradeDesk = lazy(() => import("./grades/GradeDesk.tsx").then((mod) => ({ default: mod.GradeDesk })));
 const FormulaPage = lazy(() => import("./pages/FormulaPage.tsx").then((mod) => ({ default: mod.FormulaPage })));
+const QuantPage = lazy(() => import("./pages/QuantPage.tsx"));
 const AssessPage = lazy(() => import("./pages/AssessPage.tsx").then((mod) => ({ default: mod.AssessPage })));
 const WorkshopPage = lazy(() => import("./pages/WorkshopPage.tsx").then((mod) => ({ default: mod.WorkshopPage })));
 const DrillPage = lazy(() => import("./pages/DrillPage.tsx").then((mod) => ({ default: mod.DrillPage })));
@@ -117,6 +118,7 @@ function Shell() {
   if (route === "/on-loi-sai") return <ReviewPage />;
   if (route === "/tai-lieu" || route.startsWith("/tai-lieu/")) return <StudyPackPage path={route} />;
   if (route === "/so-cong-thuc") return <FormulaPage />;
+  if (route === "/phan-tich-dinh-luong") return <QuantPage />;
   if (route === "/danh-gia") return <AssessPage />;
   if (route === "/xuong-hinh") return <WorkshopPage />;
   if (route === "/luyen") return <DrillPage />;
@@ -135,7 +137,7 @@ function Shell() {
   if (route === "/luyen-thpt") return <ThptPracticePage />;
   if (route === "/en/luyen-thpt") return <ThptPracticePage />;
   if (route === "/khoa-hoc" || route.startsWith("/khoa-hoc/")) return <ScienceDesk path={route} />;
-  if (route === "/dai-hoc") return <UniversityPage />;
+  if (route === "/dai-hoc" || route.startsWith("/dai-hoc/")) return <UniversityPage path={route} />;
   if (route === "/kien-thuc" || route.startsWith("/kien-thuc/")) return <GradeDesk />;
   if (route === "/" || route === "") return <HomeDesk />;
   return <NotFound />;

@@ -68,9 +68,21 @@ export const chapterProjects: Record<string, { vi: string; en: string }> = {
     vi: "Màu nào dễ rút hơn? Bỏ 3 thẻ đỏ và 1 xanh cùng cỡ vào túi, rút ngẫu nhiên 20 lần, trả lại và trộn sau mỗi lần.",
     en: "Which colour is likelier? Draw blindly 20 times from 3 red and 1 blue identical-size cards, replacing and mixing each time.",
   },
+  "3/dai-luong-3": {
+    vi: "Cần bao nhiêu cốc để đong một lít? Dự đoán rồi thử với cốc 200 ml và 250 ml, ghi số cốc đầy mỗi lần.",
+    en: "How many cups make a litre? Predict the count, then measure a litre with 200 ml and 250 ml cups and record both counts.",
+  },
   "3/da-dang": {
-    vi: "Hai phía của số 0 có đối xứng? Đánh dấu các cặp điểm cách 0 đúng 1, 2, 3 ô rồi gấp trục tại 0.",
-    en: "Do the two sides of zero mirror each other? Mark pairs 1, 2 and 3 squares from zero and fold at zero.",
+    vi: "Có những cặp số nào cộng lại bằng 500? Chọn một số có ba chữ số bé hơn 400, tìm số còn lại bằng phép trừ và thử lại bằng phép cộng.",
+    en: "Which pairs add up to 500? Pick a three-digit number less than 400, subtract it from 500 and check your pair by adding.",
+  },
+  "3/logic": {
+    vi: "Với 20 000 đồng, mua được những gì? Chọn ba món giá 3 000, 5 000 và 8 000 đồng, thử mua mỗi món tối đa một lần và ghi tiền còn lại cho từng cách.",
+    en: "What can you buy with 20,000 dong? Try combinations of items priced at 3,000, 5,000 and 8,000 dong, buying each at most once. Record your change each time.",
+  },
+  "3/thong-ke": {
+    vi: "Màu nào được chọn nhiều nhất? Hỏi 10 bạn, mỗi bạn chọn đúng một trong ba màu. Lập bảng đếm rồi kiểm tra tổng số phiếu.",
+    en: "Which colour is most popular? Ask 10 classmates to pick one of three colours each. Make a tally table and check the total.",
   },
   "3/kinh-te-3": {
     vi: "Có mấy cách trả lại 8 nghìn? Dùng tiền giả mệnh giá 1, 2 và 5 nghìn, liệt kê theo số tờ 5 nghìn.",
