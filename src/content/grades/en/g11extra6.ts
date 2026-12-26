@@ -24,6 +24,7 @@ export const g11Extra6En: Record<string, LessonEn> = {
       [R`With the points above and $V_{S.ABC}=60$, find $V_{S.MNP}$.`, R`The volume equals $2$.`, R`We have $V_{S.MNP}=60\cdot\frac1{30}=2$.`],
       [R`In the second example, what is the ratio of the volume of the part containing the apex $S$ to that of the other part?`, R`The ratio is $3:5$.`, R`The part containing $S$ takes $\frac38$ of the volume and the other part takes $\frac58$, so the ratio is $3:5$.`, [], [R`$3:5$`, R`$1:1$`, R`$1:3$`]],
       [R`The pyramid $S.ABC$ has volume $48$. The points $M$, $N$, $P$ lie on $SA$, $SB$, $SC$ with $\frac{SM}{SA}=\frac12$, $\frac{SN}{SB}=\frac13$, $\frac{SP}{SC}=\frac14$. Find $V_{S.MNP}$.`, R`The volume equals $2$.`, R`The volume ratio is $\frac12\cdot\frac13\cdot\frac14=\frac1{24}$ so $V_{S.MNP}=\frac{48}{24}=2$.`],
+      [R`In the pyramid $S.ABC$, $M$ lies on $SA$ with $\frac{SM}{SA}=\frac13$ and $N$ is the midpoint of $SB$. A student computes $\frac{V_{S.MNC}}{V_{S.ABC}}=\frac13+\frac12=\frac56$. What is the correct value?`, R`The ratio is $\frac16$.`, R`The volume ratio is the product of the ratios on the three edges: $\frac13\cdot\frac12\cdot\frac{SC}{SC}=\frac16$. The student added the ratios instead of multiplying.`, [], [R`$\frac56$`, R`$\frac13$`, R`$\frac16$`]]
     ],
   },
 };

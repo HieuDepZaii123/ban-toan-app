@@ -94,6 +94,30 @@ pub(super) static LOP11: Node = Object(&[
                                 ("correct", Int(0)),
                             ])),
                         ]),
+                        Object(&[
+                            ("prompt", Text(r####"Một bạn tính $\sin\frac{4\pi}{3}$ như sau: góc $\frac{4\pi}{3}$ có góc tham chiếu $\frac{\pi}{3}$ nên $\sin\frac{4\pi}{3}=\sin\frac{\pi}{3}=\frac{\sqrt3}{2}$. Kết quả đúng là bao nhiêu?"####)),
+                            ("answer", Text(r####"Sin bằng $-\frac{\sqrt3}{2}$."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"sin(4*pi/3)"####)),
+                                    ("expect", Text(r####"-sqrt(3)/2"####)),
+                                ]),
+                                Object(&[
+                                    ("expr", Text(r####"sin(pi/3)+sin(4*pi/3)"####)),
+                                    ("expect", Text(r####"0"####)),
+                                ]),
+                            ])),
+                            ("why", Text(r####"Góc $\frac{4\pi}{3}$ nằm ở góc phần tư thứ ba, nơi tung độ âm, nên sin của nó là số âm. Bạn kia dùng góc tham chiếu nhưng quên dấu âm."####)),
+                            ("ask", Object(&[
+                                ("kind", Text(r####"choice"####)),
+                                ("options", List(&[
+                                    Text(r####"$\frac{\sqrt3}{2}$"####),
+                                    Text(r####"$-\frac{\sqrt3}{2}$"####),
+                                    Text(r####"$-\frac12$"####),
+                                ])),
+                                ("correct", Int(1)),
+                            ])),
+                        ]),
                     ])),
                     ("titleEn", Text(r####"Trigonometric angles"####)),
                     ("figure", Undefined),
@@ -173,6 +197,30 @@ pub(super) static LOP11: Node = Object(&[
                                 ]),
                             ])),
                             ("why", Text(r####"Hai góc nhọn nên $\cos a=\frac35$ và $\sin b=\frac{12}{13}$, do đó $\sin(a+b)=\frac45\cdot\frac{5}{13}+\frac35\cdot\frac{12}{13}=\frac{56}{65}$."####)),
+                        ]),
+                        Object(&[
+                            ("prompt", Text(r####"Một bạn tính $\cos 2a$ khi $\sin a=\frac13$ như sau: $\cos 2a=2\sin^2a-1=\frac29-1=-\frac79$. Kết quả đúng là bao nhiêu?"####)),
+                            ("answer", Text(r####"Côsin bằng $\frac79$."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"1-2*Rational(1,3)**2"####)),
+                                    ("expect", Text(r####"Rational(7,9)"####)),
+                                ]),
+                                Object(&[
+                                    ("expr", Text(r####"2*(1-Rational(1,3)**2)-1"####)),
+                                    ("expect", Text(r####"Rational(7,9)"####)),
+                                ]),
+                            ])),
+                            ("why", Text(r####"Công thức nhân đôi theo sin là $\cos 2a=1-2\sin^2a=1-\frac29=\frac79$. Bạn kia đã dùng nhầm công thức $2\cos^2a-1$ cho $\sin a$."####)),
+                            ("ask", Object(&[
+                                ("kind", Text(r####"choice"####)),
+                                ("options", List(&[
+                                    Text(r####"$-\frac79$"####),
+                                    Text(r####"$\frac19$"####),
+                                    Text(r####"$\frac79$"####),
+                                ])),
+                                ("correct", Int(2)),
+                            ])),
                         ]),
                     ])),
                     ("titleEn", Text(r####"Addition, double-angle and sum-to-product formulas"####)),
@@ -273,6 +321,30 @@ pub(super) static LOP11: Node = Object(&[
                                 ])),
                             ])),
                         ]),
+                        Object(&[
+                            ("prompt", Text(r####"Một bạn tìm giá trị lớn nhất của $y=3-2\cos x$ như sau: lấy $\cos x=1$ nên $y=3-2=1$. Kết quả đúng là bao nhiêu?"####)),
+                            ("answer", Text(r####"Giá trị lớn nhất bằng $5$."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"3-2*cos(pi)"####)),
+                                    ("expect", Text(r####"5"####)),
+                                ]),
+                                Object(&[
+                                    ("expr", Text(r####"3-2*cos(0)"####)),
+                                    ("expect", Text(r####"1"####)),
+                                ]),
+                            ])),
+                            ("why", Text(r####"Hệ số của $\cos x$ là số âm, nên $y$ lớn nhất khi $\cos x=-1$, cho $y=3+2=5$. Bạn kia đã lấy $\cos x=1$, là lúc $y$ nhỏ nhất bằng $1$."####)),
+                            ("ask", Object(&[
+                                ("kind", Text(r####"choice"####)),
+                                ("options", List(&[
+                                    Text(r####"$5$"####),
+                                    Text(r####"$1$"####),
+                                    Text(r####"$3$"####),
+                                ])),
+                                ("correct", Int(0)),
+                            ])),
+                        ]),
                     ])),
                     ("titleEn", Text(r####"Trigonometric functions and their graphs"####)),
                     ("figure", Text(r####"sine-curve"####)),
@@ -369,6 +441,30 @@ pub(super) static LOP11: Node = Object(&[
                             ])),
                             ("why", Text(r####"Ta có $2x=\frac{\pi}{3}+k2\pi$ hoặc $2x=\frac{2\pi}{3}+k2\pi$ nên $x=\frac{\pi}{6}+k\pi$ hoặc $x=\frac{\pi}{3}+k\pi$; trong $[0;\ \pi]$ chỉ còn $\frac{\pi}{6}$ và $\frac{\pi}{3}$."####)),
                         ]),
+                        Object(&[
+                            ("prompt", Text(r####"Một bạn giải $\cos x=-\frac12$ và viết nghiệm $x=\pm\frac{\pi}{3}+k\cdot 2\pi$ với $k$ nguyên. Nghiệm đúng là gì?"####)),
+                            ("answer", Text(r####"Nghiệm là $x=\pm\frac{2\pi}{3}+k\cdot 2\pi$."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"cos(2*pi/3)"####)),
+                                    ("expect", Text(r####"-Rational(1,2)"####)),
+                                ]),
+                                Object(&[
+                                    ("expr", Text(r####"cos(pi/3)"####)),
+                                    ("expect", Text(r####"Rational(1,2)"####)),
+                                ]),
+                            ])),
+                            ("why", Text(r####"Ta có $\cos\frac{2\pi}{3}=-\frac12$ nên $\alpha=\frac{2\pi}{3}$ và nghiệm là $x=\pm\frac{2\pi}{3}+k\cdot 2\pi$. Bạn kia đã dùng góc $\frac{\pi}{3}$ có côsin bằng $\frac12$, quên dấu âm."####)),
+                            ("ask", Object(&[
+                                ("kind", Text(r####"choice"####)),
+                                ("options", List(&[
+                                    Text(r####"$x=\pm\frac{\pi}{3}+k\cdot 2\pi$"####),
+                                    Text(r####"$x=\pm\frac{2\pi}{3}+k\cdot 2\pi$"####),
+                                    Text(r####"$x=\pm\frac{5\pi}{6}+k\cdot 2\pi$"####),
+                                ])),
+                                ("correct", Int(1)),
+                            ])),
+                        ]),
                     ])),
                     ("titleEn", Text(r####"Trigonometric equations"####)),
                     ("figure", Undefined),
@@ -460,6 +556,30 @@ pub(super) static LOP11: Node = Object(&[
                             ])),
                             ("why", Text(r####"Vì $u_1+u_5=2u_3$ nên $u_3=7$; khi đó $u_2u_4=(7-d)(7+d)=49-d^2=45$ cho $d=2$ và $u_1=7-2d=3$."####)),
                         ]),
+                        Object(&[
+                            ("prompt", Text(r####"Cấp số cộng có $u_1=3$ và $d=2$. Một bạn tính $u_{10}=3+10\cdot2=23$ rồi $S_{10}=\frac{10}{2}(3+23)=130$. Kết quả đúng của $S_{10}$ là bao nhiêu?"####)),
+                            ("answer", Text(r####"Tổng bằng $120$."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"10*(3+(3+9*2))/2"####)),
+                                    ("expect", Text(r####"120"####)),
+                                ]),
+                                Object(&[
+                                    ("expr", Text(r####"3+9*2"####)),
+                                    ("expect", Text(r####"21"####)),
+                                ]),
+                            ])),
+                            ("why", Text(r####"Số hạng thứ mười là $u_{10}=u_1+9d=3+18=21$, không phải $3+10d$. Khi đó $S_{10}=\frac{10}{2}(3+21)=120$."####)),
+                            ("ask", Object(&[
+                                ("kind", Text(r####"choice"####)),
+                                ("options", List(&[
+                                    Text(r####"$130$"####),
+                                    Text(r####"$240$"####),
+                                    Text(r####"$120$"####),
+                                ])),
+                                ("correct", Int(2)),
+                            ])),
+                        ]),
                     ])),
                     ("titleEn", Text(r####"Finite arithmetic and geometric sequences"####)),
                     ("figure", Undefined),
@@ -543,6 +663,30 @@ pub(super) static LOP11: Node = Object(&[
                                 ]),
                             ])),
                             ("why", Text(r####"Tính được $u_{n+1}-u_n=\frac{2a-1}{(n+2)(n+3)}$ nên dãy tăng khi $2a-1>0$, tức $a>\frac12$; số nguyên nhỏ nhất là $1$."####)),
+                        ]),
+                        Object(&[
+                            ("prompt", Text(r####"Một bạn xét dãy $u_n=\frac{n+2}{n+1}$ và kết luận dãy tăng vì tử và mẫu cùng tăng. Kết luận nào đúng?"####)),
+                            ("answer", Text(r####"Dãy giảm."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"Rational(4,3)-Rational(3,2)"####)),
+                                    ("expect", Text(r####"-Rational(1,6)"####)),
+                                ]),
+                                Object(&[
+                                    ("expr", Text(r####"1+Rational(1,2)"####)),
+                                    ("expect", Text(r####"Rational(3,2)"####)),
+                                ]),
+                            ])),
+                            ("why", Text(r####"Ta có $u_n=1+\frac{1}{n+1}$ và $\frac{1}{n+1}$ giảm khi $n$ tăng nên dãy giảm; chẳng hạn $u_1=\frac32>u_2=\frac43$. Tử và mẫu cùng tăng chưa đủ để kết luận về chiều biến thiên của thương."####)),
+                            ("ask", Object(&[
+                                ("kind", Text(r####"choice"####)),
+                                ("options", List(&[
+                                    Text(r####"Dãy giảm, vì $u_n=1+\frac{1}{n+1}$"####),
+                                    Text(r####"Dãy tăng, vì tử và mẫu cùng tăng"####),
+                                    Text(r####"Dãy không tăng cũng không giảm, vì tử hơn mẫu một đơn vị"####),
+                                ])),
+                                ("correct", Int(0)),
+                            ])),
                         ]),
                     ])),
                     ("titleEn", Text(r####"Increasing, decreasing and bounded sequences"####)),
@@ -723,6 +867,26 @@ pub(super) static LOP11: Node = Object(&[
                             ])),
                             ("why", Text(r####"Nhân liên hợp được $\frac{3n}{\sqrt{n^2+3n}+n}=\frac{3}{\sqrt{1+\frac3n}+1}$, và biểu thức này tiến tới $\frac32$."####)),
                         ]),
+                        Object(&[
+                            ("prompt", Text(r####"Một bạn kết luận $\lim\frac{2n^2+1}{n^2+n}=+\infty$ vì tử và mẫu cùng tiến tới $+\infty$. Giới hạn đúng là bao nhiêu?"####)),
+                            ("answer", Text(r####"Giới hạn bằng $2$."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"limit((2*x**2+1)/(x**2+x), x, oo)"####)),
+                                    ("expect", Text(r####"2"####)),
+                                ]),
+                            ])),
+                            ("why", Text(r####"Chia cả tử và mẫu cho $n^2$ được $\frac{2+\frac{1}{n^2}}{1+\frac1n}$, tiến tới $\frac21=2$. Hai đại lượng cùng tiến tới vô cực chưa cho biết giới hạn của thương."####)),
+                            ("ask", Object(&[
+                                ("kind", Text(r####"choice"####)),
+                                ("options", List(&[
+                                    Text(r####"$+\infty$"####),
+                                    Text(r####"$1$"####),
+                                    Text(r####"$2$"####),
+                                ])),
+                                ("correct", Int(2)),
+                            ])),
+                        ]),
                     ])),
                     ("titleEn", Text(r####"Limits of sequences"####)),
                     ("figure", Undefined),
@@ -807,6 +971,26 @@ pub(super) static LOP11: Node = Object(&[
                             ])),
                             ("why", Text(r####"Tử phải triệt tiêu tại $x=2$ nên $4+2a-6=0$ và $a=1$; khi đó $x^2+x-6=(x-2)(x+3)$ và giới hạn bằng $2+3=5$."####)),
                         ]),
+                        Object(&[
+                            ("prompt", Text(r####"Một bạn tính $\lim_{x\to-\infty}\frac{\sqrt{x^2+1}}{x}$ như sau: $\sqrt{x^2+1}\approx x$ khi $|x|$ lớn nên giới hạn bằng $1$. Kết quả đúng là bao nhiêu?"####)),
+                            ("answer", Text(r####"Giới hạn bằng $-1$."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"limit(sqrt(x**2+1)/x, x, -oo)"####)),
+                                    ("expect", Text(r####"-1"####)),
+                                ]),
+                            ])),
+                            ("why", Text(r####"Với $x<0$ ta có $\sqrt{x^2+1}\approx|x|=-x$, nên tỉ số tiến tới $\frac{-x}{x}=-1$. Căn bậc hai luôn không âm, không thể xấp xỉ $x$ khi $x$ âm."####)),
+                            ("ask", Object(&[
+                                ("kind", Text(r####"choice"####)),
+                                ("options", List(&[
+                                    Text(r####"$-1$"####),
+                                    Text(r####"$1$"####),
+                                    Text(r####"$0$"####),
+                                ])),
+                                ("correct", Int(0)),
+                            ])),
+                        ]),
                     ])),
                     ("titleEn", Text(r####"One-sided limits and limits at infinity"####)),
                     ("figure", Undefined),
@@ -886,6 +1070,26 @@ pub(super) static LOP11: Node = Object(&[
                                 ]),
                             ])),
                             ("why", Text(r####"Với $x\ne3$ ta có $f(x)=x+2$ nên giới hạn tại $3$ bằng $5$; liên tục khi $2m+1=5$, tức $m=2$."####)),
+                        ]),
+                        Object(&[
+                            ("prompt", Text(r####"Hàm số $f(x)=\frac{x^2-4}{x-2}$ khi $x\ne2$ và $f(2)=m$. Một bạn tính $\lim_{x\to2}f(x)=\lim(x-2)=0$ nên chọn $m=0$ để $f$ liên tục tại $2$. Giá trị đúng của $m$ là bao nhiêu?"####)),
+                            ("answer", Text(r####"Giá trị cần tìm là $m=4$."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"limit((x**2-4)/(x-2), x, 2)"####)),
+                                    ("expect", Text(r####"4"####)),
+                                ]),
+                            ])),
+                            ("why", Text(r####"Ta có $x^2-4=(x-2)(x+2)$ nên $f(x)=x+2$ với $x\ne2$ và giới hạn tại $2$ bằng $4$. Hàm liên tục khi $m=4$; bạn kia đã rút gọn sai thành $x-2$."####)),
+                            ("ask", Object(&[
+                                ("kind", Text(r####"choice"####)),
+                                ("options", List(&[
+                                    Text(r####"$m=0$"####),
+                                    Text(r####"$m=4$"####),
+                                    Text(r####"$m=2$"####),
+                                ])),
+                                ("correct", Int(1)),
+                            ])),
                         ]),
                     ])),
                     ("titleEn", Text(r####"Continuous functions"####)),
@@ -987,6 +1191,30 @@ pub(super) static LOP11: Node = Object(&[
                                 ("correct", Int(0)),
                             ])),
                         ]),
+                        Object(&[
+                            ("prompt", Text(r####"Một bạn tính $\log_3 18-\log_3 2$ như sau: $\log_3 18-\log_3 2=\frac{\log_3 18}{\log_3 2}=\log_2 18$. Giá trị đúng là bao nhiêu?"####)),
+                            ("answer", Text(r####"Giá trị bằng $2$."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"log(Rational(18,2), 3)"####)),
+                                    ("expect", Text(r####"2"####)),
+                                ]),
+                                Object(&[
+                                    ("expr", Text(r####"simplify(log(18,3)-log(2,3))"####)),
+                                    ("expect", Text(r####"2"####)),
+                                ]),
+                            ])),
+                            ("why", Text(r####"Hiệu hai logarit cùng cơ số bằng logarit của thương: $\log_3\frac{18}{2}=\log_39=2$. Công thức đổi cơ số dùng cho một logarit, không dùng cho hiệu của hai logarit."####)),
+                            ("ask", Object(&[
+                                ("kind", Text(r####"choice"####)),
+                                ("options", List(&[
+                                    Text(r####"$\log_2 18$"####),
+                                    Text(r####"$16$"####),
+                                    Text(r####"$2$"####),
+                                ])),
+                                ("correct", Int(2)),
+                            ])),
+                        ]),
                     ])),
                     ("titleEn", Text(r####"Working with powers and logarithms"####)),
                     ("figure", Undefined),
@@ -1080,6 +1308,30 @@ pub(super) static LOP11: Node = Object(&[
                                 ("correct", Int(0)),
                             ])),
                         ]),
+                        Object(&[
+                            ("prompt", Text(r####"Một bạn tìm tập xác định của $y=\log_2(x^2-4x+3)$: giải $x^2-4x+3>0$ rồi kết luận $1<x<3$. Tập xác định đúng là gì?"####)),
+                            ("answer", Text(r####"Tập xác định là $(-\infty;\ 1)\cup(3;\ +\infty)$."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"Max(*solve(x**2-4*x+3, x))"####)),
+                                    ("expect", Text(r####"3"####)),
+                                ]),
+                                Object(&[
+                                    ("expr", Text(r####"2**2-4*2+3"####)),
+                                    ("expect", Text(r####"-1"####)),
+                                ]),
+                            ])),
+                            ("why", Text(r####"Tam thức $x^2-4x+3=(x-1)(x-3)$ dương khi $x<1$ hoặc $x>3$, tức nằm ngoài khoảng hai nghiệm. Khoảng $(1;\ 3)$ là nơi tam thức âm."####)),
+                            ("ask", Object(&[
+                                ("kind", Text(r####"choice"####)),
+                                ("options", List(&[
+                                    Text(r####"$(-\infty;\ 1)\cup(3;\ +\infty)$"####),
+                                    Text(r####"$(1;\ 3)$"####),
+                                    Text(r####"$(-\infty;\ 1]\cup[3;\ +\infty)$"####),
+                                ])),
+                                ("correct", Int(0)),
+                            ])),
+                        ]),
                     ])),
                     ("titleEn", Text(r####"Exponential and logarithmic functions"####)),
                     ("figure", Undefined),
@@ -1163,6 +1415,30 @@ pub(super) static LOP11: Node = Object(&[
                                 ]),
                             ])),
                             ("why", Text(r####"Điều kiện $x>1$; gộp logarit được $x^2-1=8$ nên $x=3$ hoặc $x=-3$, và $x=-3$ không thỏa điều kiện."####)),
+                        ]),
+                        Object(&[
+                            ("prompt", Text(r####"Một bạn giải $\log_{\frac12}x>1$ như sau: giữ nguyên chiều bất phương trình nên $x>\frac12$. Tập nghiệm đúng là gì?"####)),
+                            ("answer", Text(r####"Tập nghiệm là $\left(0;\ \frac12\right)$."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"log(Rational(1,4), Rational(1,2))"####)),
+                                    ("expect", Text(r####"2"####)),
+                                ]),
+                                Object(&[
+                                    ("expr", Text(r####"log(1, Rational(1,2))"####)),
+                                    ("expect", Text(r####"0"####)),
+                                ]),
+                            ])),
+                            ("why", Text(r####"Cơ số $\frac12$ nằm giữa $0$ và $1$ nên hàm logarit nghịch biến và bất phương trình đổi chiều: $x<\left(\frac12\right)^1=\frac12$. Kết hợp điều kiện $x>0$ được $0<x<\frac12$."####)),
+                            ("ask", Object(&[
+                                ("kind", Text(r####"choice"####)),
+                                ("options", List(&[
+                                    Text(r####"$\left(\frac12;\ +\infty\right)$"####),
+                                    Text(r####"$\left(0;\ \frac12\right)$"####),
+                                    Text(r####"$\left(-\infty;\ \frac12\right)$"####),
+                                ])),
+                                ("correct", Int(1)),
+                            ])),
                         ]),
                     ])),
                     ("titleEn", Text(r####"Exponential and logarithmic equations and inequalities"####)),
@@ -1339,6 +1615,26 @@ pub(super) static LOP11: Node = Object(&[
                             ])),
                             ("why", Text(r####"Ta có $\frac{f(2+h)-f(2)}{h}=\frac{\frac{1}{2+h}-\frac12}{h}=\frac{-1}{2(2+h)}$, và khi $h\to0$ giá trị này tiến tới $-\frac14$."####)),
                         ]),
+                        Object(&[
+                            ("prompt", Text(r####"Một bạn tính đạo hàm của $f(x)=x^2$ tại $x=1$ bằng định nghĩa: $\frac{(1+h)^2-1}{h}=\frac{1+h^2-1}{h}=h$, tiến tới $0$ khi $h\to0$. Kết quả đúng là bao nhiêu?"####)),
+                            ("answer", Text(r####"Đạo hàm bằng $2$."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"limit(((1+x)**2-1)/x, x, 0)"####)),
+                                    ("expect", Text(r####"2"####)),
+                                ]),
+                            ])),
+                            ("why", Text(r####"Phải khai triển $(1+h)^2=1+2h+h^2$, nên tử số là $2h+h^2$ và thương bằng $2+h$, tiến tới $2$. Bạn kia đã bỏ mất số hạng $2h$."####)),
+                            ("ask", Object(&[
+                                ("kind", Text(r####"choice"####)),
+                                ("options", List(&[
+                                    Text(r####"$2$"####),
+                                    Text(r####"$0$"####),
+                                    Text(r####"$1$"####),
+                                ])),
+                                ("correct", Int(0)),
+                            ])),
+                        ]),
                     ])),
                     ("titleEn", Text(r####"Definition of the derivative"####)),
                     ("figure", Undefined),
@@ -1418,6 +1714,26 @@ pub(super) static LOP11: Node = Object(&[
                                 ]),
                             ])),
                             ("why", Text(r####"Đạo hàm của thương cho $f'(x)=\frac{a(x-1)-(ax+1)}{(x-1)^2}=\frac{-a-1}{(x-1)^2}$, nên $f'(2)=-a-1=-4$ và $a=3$."####)),
+                        ]),
+                        Object(&[
+                            ("prompt", Text(r####"Một bạn tính $y'(1)$ của $y=\frac{x^2}{x+1}$ như sau: $y'=\frac{2x(x+1)-x^2}{x+1}$ nên $y'(1)=\frac{4-1}{2}=\frac32$. Kết quả đúng là bao nhiêu?"####)),
+                            ("answer", Text(r####"Đạo hàm bằng $\frac34$."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"diff(x**2/(x+1), x).subs(x, 1)"####)),
+                                    ("expect", Text(r####"Rational(3,4)"####)),
+                                ]),
+                            ])),
+                            ("why", Text(r####"Mẫu của đạo hàm thương phải là $v^2=(x+1)^2$, nên $y'(1)=\frac{4-1}{2^2}=\frac34$. Bạn kia đã quên bình phương mẫu."####)),
+                            ("ask", Object(&[
+                                ("kind", Text(r####"choice"####)),
+                                ("options", List(&[
+                                    Text(r####"$\frac32$"####),
+                                    Text(r####"$\frac34$"####),
+                                    Text(r####"$\frac54$"####),
+                                ])),
+                                ("correct", Int(1)),
+                            ])),
                         ]),
                     ])),
                     ("titleEn", Text(r####"Derivatives of products, quotients and composite functions"####)),
@@ -1503,6 +1819,26 @@ pub(super) static LOP11: Node = Object(&[
                             ])),
                             ("why", Text(r####"Đạo hàm hàm hợp cho $y'=\frac{\cos x}{\sin x}=\cot x$, và $\cot\frac{\pi}{6}=\sqrt3$."####)),
                         ]),
+                        Object(&[
+                            ("prompt", Text(r####"Một bạn tính đạo hàm của $y=\sin 3x$ là $y'=\cos 3x$. Giá trị đúng của $y'(0)$ là bao nhiêu?"####)),
+                            ("answer", Text(r####"Đạo hàm tại $0$ bằng $3$."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"diff(sin(3*x), x).subs(x, 0)"####)),
+                                    ("expect", Text(r####"3"####)),
+                                ]),
+                            ])),
+                            ("why", Text(r####"Hàm hợp có $y'=\cos 3x\cdot(3x)'=3\cos 3x$, nên $y'(0)=3$. Bạn kia đã quên nhân với đạo hàm của $3x$ nên ra $1$."####)),
+                            ("ask", Object(&[
+                                ("kind", Text(r####"choice"####)),
+                                ("options", List(&[
+                                    Text(r####"$1$"####),
+                                    Text(r####"$-3$"####),
+                                    Text(r####"$3$"####),
+                                ])),
+                                ("correct", Int(2)),
+                            ])),
+                        ]),
                     ])),
                     ("titleEn", Text(r####"Derivatives of trigonometric, exponential and logarithmic functions"####)),
                     ("figure", Undefined),
@@ -1582,6 +1918,30 @@ pub(super) static LOP11: Node = Object(&[
                                 ]),
                             ])),
                             ("why", Text(r####"Ta có $y''=6x-6=0$ tại $x=1$, và $y'=3x^2-6x$ cho $y'(1)=-3$."####)),
+                        ]),
+                        Object(&[
+                            ("prompt", Text(r####"Một bạn viết tiếp tuyến của $y=x^3-3x$ tại $x=2$ là $y=9(x-2)$, tức $y=9x-18$. Phương trình đúng là gì?"####)),
+                            ("answer", Text(r####"Tiếp tuyến là $y=9x-16$."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"diff(x**3-3*x, x).subs(x, 2)"####)),
+                                    ("expect", Text(r####"9"####)),
+                                ]),
+                                Object(&[
+                                    ("expr", Text(r####"2**3-3*2"####)),
+                                    ("expect", Text(r####"2"####)),
+                                ]),
+                            ])),
+                            ("why", Text(r####"Tiếp tuyến là $y=f(2)+f'(2)(x-2)$ với $f(2)=8-6=2$ và $f'(2)=3\cdot4-3=9$, nên $y=9(x-2)+2=9x-16$. Bạn kia đã bỏ số hạng $f(2)$."####)),
+                            ("ask", Object(&[
+                                ("kind", Text(r####"choice"####)),
+                                ("options", List(&[
+                                    Text(r####"$y=9x-18$"####),
+                                    Text(r####"$y=9x-16$"####),
+                                    Text(r####"$y=3x-4$"####),
+                                ])),
+                                ("correct", Int(1)),
+                            ])),
                         ]),
                     ])),
                     ("titleEn", Text(r####"Second derivatives and tangent lines"####)),
@@ -1806,6 +2166,26 @@ pub(super) static LOP11: Node = Object(&[
                                     ("expr", Text(r####"Abs(6)"####)),
                                     ("expect", Text(r####"6"####)),
                                 ]),
+                            ])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text(r####"Hình chóp tứ giác đều $S.ABCD$ có cạnh đáy $2$ và chiều cao $SO=1$ với $O$ là tâm đáy. Một bạn tính tang góc giữa mặt bên $(SCD)$ và đáy bằng $\frac{SO}{OA}=\frac{1}{\sqrt2}$. Giá trị đúng là bao nhiêu?"####)),
+                            ("answer", Text(r####"Tang bằng $1$."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"Integer(1)/(Integer(2)/2)"####)),
+                                    ("expect", Text(r####"1"####)),
+                                ]),
+                            ])),
+                            ("why", Text(r####"Góc phẳng của nhị diện là góc $\widehat{SMO}$ với $M$ là trung điểm của $CD$, nên $\tan=\frac{SO}{OM}=\frac11=1$ vì $OM$ bằng nửa cạnh đáy. Đoạn $OA$ không vuông góc với giao tuyến $CD$ nên bạn kia dùng sai."####)),
+                            ("ask", Object(&[
+                                ("kind", Text(r####"choice"####)),
+                                ("options", List(&[
+                                    Text(r####"$\frac{\sqrt2}{2}$"####),
+                                    Text(r####"$1$"####),
+                                    Text(r####"$\sqrt2$"####),
+                                ])),
+                                ("correct", Int(1)),
                             ])),
                         ]),
                     ])),
@@ -2135,6 +2515,26 @@ pub(super) static LOP11: Node = Object(&[
                             ])),
                             ("why", Text(r####"Ta có $P(A)=\frac36$, $P(B)=\frac26$ và $A\cap B=\{6\}$ nên $P(A\cap B)=\frac16$, do đó $P(A\cup B)=\frac36+\frac26-\frac16=\frac23$."####)),
                         ]),
+                        Object(&[
+                            ("prompt", Text(r####"Rút ngẫu nhiên một thẻ trong $10$ thẻ đánh số từ $1$ đến $10$. Gọi $A$ là biến cố số chia hết cho $2$ và $B$ là biến cố số chia hết cho $5$. Một bạn nói hai biến cố xung khắc nên $P(A\cup B)=\frac{5}{10}+\frac{2}{10}=\frac{7}{10}$. Giá trị đúng là bao nhiêu?"####)),
+                            ("answer", Text(r####"Xác suất bằng $\frac35$."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"Rational(5,10)+Rational(2,10)-Rational(1,10)"####)),
+                                    ("expect", Text(r####"Rational(3,5)"####)),
+                                ]),
+                            ])),
+                            ("why", Text(r####"Thẻ số $10$ vừa chia hết cho $2$ vừa chia hết cho $5$ nên $A$ và $B$ không xung khắc. Do đó $P(A\cup B)=\frac{5}{10}+\frac{2}{10}-\frac{1}{10}=\frac35$, ứng với các thẻ $2;\ 4;\ 5;\ 6;\ 8;\ 10$."####)),
+                            ("ask", Object(&[
+                                ("kind", Text(r####"choice"####)),
+                                ("options", List(&[
+                                    Text(r####"$\frac{7}{10}$"####),
+                                    Text(r####"$\frac35$"####),
+                                    Text(r####"$\frac{1}{10}$"####),
+                                ])),
+                                ("correct", Int(1)),
+                            ])),
+                        ]),
                     ])),
                     ("titleEn", Text(r####"Union and intersection of events"####)),
                     ("figure", Undefined),
@@ -2215,6 +2615,26 @@ pub(super) static LOP11: Node = Object(&[
                             ])),
                             ("why", Text(r####"Biến cố đối là không có bi đỏ, tức chọn $2$ bi trong $5$ bi còn lại, có xác suất $\frac{\binom52}{\binom{10}{2}}=\frac{10}{45}=\frac29$, nên đáp số là $1-\frac29=\frac79$."####)),
                         ]),
+                        Object(&[
+                            ("prompt", Text(r####"Hai biến cố độc lập $A$ và $B$ có $P(A)=0{,}5$ và $P(B)=0{,}6$. Một bạn tính $P(A\cup B)=0{,}5+0{,}6=1{,}1$. Giá trị đúng là bao nhiêu?"####)),
+                            ("answer", Text(r####"Xác suất bằng $0{,}8$."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"Rational(5,10)+Rational(6,10)-Rational(5,10)*Rational(6,10)"####)),
+                                    ("expect", Text(r####"Rational(4,5)"####)),
+                                ]),
+                            ])),
+                            ("why", Text(r####"Hai biến cố độc lập không xung khắc nên phải trừ phần giao $P(A\cap B)=0{,}5\cdot0{,}6=0{,}3$, được $P(A\cup B)=1{,}1-0{,}3=0{,}8$. Xác suất không thể lớn hơn $1$, nên kết quả $1{,}1$ chắc chắn sai."####)),
+                            ("ask", Object(&[
+                                ("kind", Text(r####"choice"####)),
+                                ("options", List(&[
+                                    Text(r####"$0{,}8$"####),
+                                    Text(r####"$1{,}1$"####),
+                                    Text(r####"$0{,}3$"####),
+                                ])),
+                                ("correct", Int(0)),
+                            ])),
+                        ]),
                     ])),
                     ("titleEn", Text(r####"The addition rule for probability"####)),
                     ("figure", Undefined),
@@ -2294,6 +2714,30 @@ pub(super) static LOP11: Node = Object(&[
                                 ]),
                             ])),
                             ("why", Text(r####"Có hai trường hợp xung khắc: người thứ nhất trúng và người thứ hai trượt, hoặc ngược lại, nên xác suất là $0{,}8\cdot0{,}3+0{,}2\cdot0{,}7=0{,}38$."####)),
+                        ]),
+                        Object(&[
+                            ("prompt", Text(r####"Gieo một con xúc xắc cân đối. Gọi $A$ là biến cố số chấm chẵn và $B$ là biến cố số chấm lẻ. Một bạn tính $P(A\cap B)=P(A)P(B)=\frac12\cdot\frac12=\frac14$. Giá trị đúng của $P(A\cap B)$ là bao nhiêu?"####)),
+                            ("answer", Text(r####"Xác suất bằng $0$."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"Rational(0,6)"####)),
+                                    ("expect", Text(r####"0"####)),
+                                ]),
+                                Object(&[
+                                    ("expr", Text(r####"Rational(3,6)*Rational(3,6)"####)),
+                                    ("expect", Text(r####"Rational(1,4)"####)),
+                                ]),
+                            ])),
+                            ("why", Text(r####"Một mặt không thể vừa chẵn vừa lẻ nên $A\cap B$ là biến cố rỗng và $P(A\cap B)=0$. Vì $0\ne\frac14=P(A)P(B)$ nên $A$ và $B$ không độc lập, không được dùng quy tắc nhân."####)),
+                            ("ask", Object(&[
+                                ("kind", Text(r####"choice"####)),
+                                ("options", List(&[
+                                    Text(r####"$\frac14$"####),
+                                    Text(r####"$\frac12$"####),
+                                    Text(r####"$0$"####),
+                                ])),
+                                ("correct", Int(2)),
+                            ])),
                         ]),
                     ])),
                     ("titleEn", Text(r####"Independent events and the multiplication rule"####)),

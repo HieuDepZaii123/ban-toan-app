@@ -158,6 +158,7 @@ export const g11Extra3En: Record<string, LessonEn> = {
       [R`Does parallel projection always preserve the lengths of segments?`, R`No, it only preserves ratios on the same line or on parallel lines.`, R`For example two segments $MN=1$ and $NP=3$ can project to segments $2$ and $6$, so lengths change but the ratio stays $1:3$.`, [], ["Yes, it always preserves lengths.", "No, it only preserves ratios on the same line or on parallel lines."]],
       [R`The point $M$ is the midpoint of $AB$ and the projection has $A'B'=10$. Find $A'M'$.`, R`The length is $5$.`, R`Projection keeps midpoints, so $M'$ is the midpoint of $A'B'$ and $A'M'=\frac{10}{2}=5$.`],
       [R`Triangle $ABC$ has the parallel projection $A'B'C'$. Let $M$ be the midpoint of $BC$ and $G$ the centroid of triangle $ABC$. Given the median $A'M'=9$, find $A'G'$.`, R`The length $A'G'$ is $6$.`, R`A parallel projection preserves midpoints and ratios on a line, so $G'$ is the centroid of $A'B'C'$ and $A'G'=\frac23A'M'=6$.`, []],
+      [R`A student says parallel projection preserves angles, so the image of an equilateral triangle is always equilateral. Which statement is correct?`, R`The midpoint of a segment projects to a midpoint.`, R`Parallel projection preserves length ratios on one line, so it preserves midpoints, but it does not preserve angles, lengths or perpendicularity. So an equilateral triangle may project to a scalene triangle.`, [], [R`An equilateral triangle always projects to an equilateral triangle.`, R`Two perpendicular lines always have perpendicular projections.`, R`A midpoint of a segment projects to a midpoint.`]]
     ],
   },
   "hinh-hop-11": {
@@ -179,6 +180,7 @@ export const g11Extra3En: Record<string, LessonEn> = {
       [R`A rectangular box has a square base with side $3$ and diagonal $\sqrt{34}$. Find its height.`, R`The height is $4$.`, R`We need $9+9+c^2=34$, so $c^2=16$ and $c=4$.`],
       [R`Find the total surface area of a rectangular box with dimensions $2$, $3$, $4$.`, R`The total surface area is $52$.`, R`We have $2\cdot(6+12+8)=52$.`],
       [R`The cuboid $ABCD.A'B'C'D'$ has $AB=2$, $AD=3$ and diagonal $AC'=7$. Find its volume.`, R`The volume is $36$.`, R`From $AC'^2=AB^2+AD^2+AA'^2$ we get $AA'^2=49-4-9=36$, so $AA'=6$, and the volume is $2\cdot3\cdot6=36$.`, []],
+      [R`A student computes the diagonal of a rectangular box with dimensions $3$, $4$, $12$ like this: $\sqrt{3^2+4^2}+12=17$. What is the correct value?`, R`The diagonal equals $13$.`, R`The diagonal is $\sqrt{a^2+b^2+c^2}=\sqrt{9+16+144}=13$. The student took the root of only two squares and then added the third dimension; the value $19$ comes from adding all three dimensions.`, [], [R`$13$`, R`$17$`, R`$19$`]]
     ],
   },
 };

@@ -23,6 +23,7 @@ export const g11Extra8En: Record<string, LessonEn> = {
       [R`A sequence has $u_1=1$ and $u_{n+1}=u_n+2n$. Compute $u_4$.`, R`The term $u_4$ equals $13$.`, R`We have $u_2=1+2=3$, $u_3=3+4=7$ and $u_4=7+6=13$.`],
       [R`Let $u_n=\frac{n+1}{n}$. Decide whether each statement is true or false.`, R`Statements b and c are true, statements a and d are false.`, R`We have $u_n=1+\frac1n$ so $u_1=2$ and the sequence is decreasing, hence $u_n>2$ is not true for every $n$ and the sequence is not increasing.`, [], [R`Every term satisfies $u_n>2$.`, R`The first term is $u_1=2$.`, R`The sequence $(u_n)$ is decreasing.`, R`The sequence $(u_n)$ is increasing.`]],
       [R`Let $u_n=2n+1$. Compute $u_{10}$.`, R`The term $u_{10}$ equals $21$.`, R`Substitute $n=10$ into the formula: $u_{10}=2\cdot10+1=21$.`],
+      [R`A sequence has $u_1=2$ and $u_{n+1}=3u_n-1$. A student computes $u_3=3\cdot2-1=5$. What is the correct value of $u_3$?`, R`The term $u_3$ equals $14$.`, R`We must compute step by step: $u_2=3\cdot2-1=5$ and then $u_3=3\cdot5-1=14$. The student stopped at $u_2$, and the value $15$ comes from dropping the subtraction of $1$.`, [], [R`$5$`, R`$14$`, R`$15$`]]
     ],
   },
   "tong-cap-so": {
@@ -44,6 +45,7 @@ export const g11Extra8En: Record<string, LessonEn> = {
       [R`A geometric progression has $u_1=1$ and $q=2$. Find the sum of the first $8$ terms.`, R`The sum equals $255$.`, R`We have $S_8=\frac{1-256}{1-2}=255$.`],
       [R`Each month a person saves $100$ thousand dong more than the month before, starting with $500$ thousand dong in the first month. Decide whether each statement is true or false.`, R`Statements b and d are true, statements a and c are false.`, R`The savings form an arithmetic progression with difference $100$, the twelfth month saves $1600$ thousand dong, and the total over twelve months is $\frac{12\cdot(500+1600)}{2}=12600$ thousand dong and not $12000$.`, [], [R`The total savings over $12$ months equal $12000$ thousand dong.`, R`The amount saved in the $12$th month is $1600$ thousand dong.`, R`The monthly amounts form a geometric progression.`, R`The monthly amounts form an arithmetic progression.`]],
       [R`An arithmetic progression has $u_1=2$, common difference $d=3$ and the sum of the first $n$ terms equals $77$. Find $n$.`, R`We obtain $n=7$.`, R`From $S_n=\frac{n(4+3(n-1))}{2}=77$ we get $3n^2+n-154=0$, so $n=7$ because $n>0$.`],
+      [R`In the first month a person saves $500$ thousand dong, and each later month saves $100$ thousand dong more than the month before. A student computes $u_6=500+6\cdot100=1100$ and then $S_6=\frac{6(500+1100)}{2}=4800$. What is the correct total after $6$ months, in thousand dong?`, R`The total is $4500$ thousand dong.`, R`The sixth month's amount is $u_6=500+5\cdot100=1000$, since there are only $5$ increases from the first month to the sixth. Then $S_6=\frac{6(500+1000)}{2}=4500$.`, [], [R`$4800$`, R`$4500$`, R`$3000$`]]
     ],
   },
 };

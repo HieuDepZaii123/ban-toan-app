@@ -203,6 +203,7 @@ export const g11Extra2En: Record<string, LessonEn> = {
       [R`What is the largest positive integer $c$ for which $\sin x+\sqrt3\cos x=c$ has a solution?`, R`It is $2$.`, R`We need $c^2\le1+3=4$, that is $c\le2$; the value $c=2$ still has a solution because equality can occur.`],
       [R`Solve $\sin x+\cos x=\sqrt2$ on $[0;\ 2\pi)$. How many degrees is that solution?`, R`It is $45$ degrees, that is $x=\frac{\pi}{4}$.`, R`We have $\sqrt2\sin\left(x+\frac{\pi}{4}\right)=\sqrt2$, so $x+\frac{\pi}{4}=\frac{\pi}{2}$ and $x=\frac{\pi}{4}$.`],
       [R`Find the smallest positive value of $m$ for which the equation $m\sin x-\cos x=2$ has a solution.`, R`The required value is $m=\sqrt3$.`, R`The condition for a solution is $m^2+1\ge2^2=4$, that is $m^2\ge3$; for $m>0$ the smallest value is $\sqrt3$.`, [], [R`$\sqrt3$`, R`$3$`, R`$\sqrt5$`]],
+      [R`A student looks at $2\sin x+2\cos x=3$ and writes: the condition for a solution is $c\le a+b$, that is $3\le4$, so the equation has a solution. Which conclusion is correct?`, R`The equation has no solution.`, R`The condition for a solution is $c^2\le a^2+b^2$, not $c\le a+b$. Here $c^2=9>2^2+2^2=8$, so there is no solution, because $2\sin x+2\cos x$ never exceeds $2\sqrt2$.`, [], [R`No solution, because $9>8$`, R`There is a solution, because $3<2+2=4$`, R`Cannot be decided.`]]
     ],
   },
   "pt-bac-hai-lg": {
@@ -225,6 +226,7 @@ export const g11Extra2En: Record<string, LessonEn> = {
       [R`Solve $2t^2-t=0$. What is the larger root?`, R`The larger root is $\frac12$.`, R`Factor $t(2t-1)=0$, so $t=0$ or $t=\frac12$.`],
       [R`What is the larger root of $t^2+t-6=0$, and can it be used for $t=\cos x$?`, R`It equals $2$, which is greater than $1$, so it cannot be used.`, R`The equation has two roots $2$ and $-3$, both outside $[-1;\ 1]$, so the trigonometric equation has no solution.`],
       [R`The equation $2\cos^2x-3\cos x+m=0$ has the solution $x=0$. Find $m$ and the other value of $\cos x$ that satisfies the equation.`, R`We get $m=1$ and the other value is $\cos x=\frac12$.`, R`Substituting $x=0$ gives $\cos x=1$, so $2-3+m=0$ and $m=1$; the equation $2t^2-3t+1=0$ has the two roots $t=1$ and $t=\frac12$.`, []],
+      [R`A student solves $\cos^2x-\cos x-2=0$ as follows. Step 1: put $t=\cos x$ to get $t^2-t-2=0$. Step 2: $t=-1$ or $t=2$. Step 3: both values can be used because they solve the quadratic equation. Which step is wrong?`, R`Step 3 is wrong.`, R`Since $-1\le\cos x\le1$, the value $t=2$ must be rejected, leaving only $\cos x=-1$, which gives $x=\pi+k\cdot 2\pi$. Steps 1 and 2 are correct because $t^2-t-2=(t+1)(t-2)$.`, [], [R`Step 1.`, R`Step 2.`, R`Step 3.`]]
     ],
   },
   "nghiem-trong-khoang": {
@@ -246,6 +248,7 @@ export const g11Extra2En: Record<string, LessonEn> = {
       [R`How many degrees is the solution of $\sin x=1$ in $[0;\ 2\pi]$?`, R`It is $90$ degrees, that is $x=\frac{\pi}{2}$.`, R`The two families of solutions coincide, and there is only one solution in the interval.`],
       [R`Find the sum of the two solutions of $\sin x=-\frac12$ in $[0;\ 2\pi]$ in degrees.`, R`The sum is $540$ degrees, that is $3\pi$.`, R`The two solutions are $\frac{7\pi}{6}$ and $\frac{11\pi}{6}$, whose sum is $3\pi$, that is $540^\circ$.`],
       [R`Find the sum of the solutions of $\sin\left(x-\frac{\pi}{3}\right)=\frac12$ in $[0;\ 2\pi]$.`, R`The sum of the solutions is $\frac{5\pi}{3}$.`, R`Put $u=x-\frac{\pi}{3}$, so $u\in\left[-\frac{\pi}{3};\ \frac{5\pi}{3}\right]$ and $\sin u=\frac12$ gives $u=\frac{\pi}{6}$ or $u=\frac{5\pi}{6}$, that is $x=\frac{\pi}{2}$ or $x=\frac{7\pi}{6}$.`, []],
+      [R`A student solves $\cos x=-\frac{\sqrt2}{2}$ on the interval $[0,\ \pi]$: the general solution is $x=\pm\frac{3\pi}{4}+k\cdot 2\pi$, taking $k=0$ gives two solutions $\frac{3\pi}{4}$ and $-\frac{3\pi}{4}$, so the sum of the solutions is $0$. What is the correct sum of the solutions in the interval?`, R`The sum is $\frac{3\pi}{4}$.`, R`The solution $-\frac{3\pi}{4}$ is not in $[0,\ \pi]$, and every $k\ne0$ moves the solutions outside the interval, so only $\frac{3\pi}{4}$ remains.`, [], [R`$\frac{3\pi}{4}$`, R`$0$`, R`$\frac{3\pi}{2}$`]]
     ],
   },
   "gtln-lg": {
@@ -267,6 +270,7 @@ export const g11Extra2En: Record<string, LessonEn> = {
       [R`Find the minimum of $y=\sqrt3\sin x-\cos x$.`, R`The minimum is $-2$.`, R`We have $\sqrt{3+1}=2$, so the minimum is $-2$.`],
       [R`Find the minimum of $y=\sin x-\cos x+3$.`, R`The minimum is $3-\sqrt2$.`, R`The trigonometric part has minimum $-\sqrt2$, which we add to $3$.`],
       [R`What is the minimum value of $y=\cos^2x+\cos x+1$?`, R`The minimum value is $\frac34$.`, R`Put $t=\cos x\in[-1;\ 1]$; then $y=t^2+t+1$ is smallest at the vertex $t=-\frac12$, which lies in the interval, giving $\frac14-\frac12+1=\frac34$; the endpoints give only $1$ and $3$.`, [], [R`$\frac34$`, R`$1$`, R`$\frac14$`]],
+      [R`A student finds the minimum of $y=3\sin x+4\cos x-1$ like this: $3\sin x+4\cos x\ge-(3+4)=-7$, so the minimum is $-7-1=-8$. What is the correct value?`, R`The minimum is $-6$.`, R`The minimum of $3\sin x+4\cos x$ is $-\sqrt{3^2+4^2}=-5$, not $-(3+4)$, because $\sin x$ and $\cos x$ cannot both equal $-1$. So the minimum of $y$ is $-5-1=-6$.`, [], [R`$-8$`, R`$-5$`, R`$-6$`]]
     ],
   },
   "pt-mu-an-phu": {
@@ -289,6 +293,7 @@ export const g11Extra2En: Record<string, LessonEn> = {
       [R`Solve $9^x-10\cdot3^x+9=0$. What is the larger solution for $x$?`, R`The larger solution is $2$.`, R`Setting $t=3^x$ gives $t=1$ or $t=9$; the larger solution corresponds to $3^x=9$.`],
       [R`The equation $4^x-3\cdot2^x+m=0$ has exactly one solution $x$ when $t=2^x$ is a positive double root. Find $m$ in this case.`, R`We obtain $m=\frac{9}{4}$.`, R`The equation $t^2-3t+m=0$ has a double root when $\Delta=9-4m=0$, and then $t=\frac{3}{2}>0$. Also when $m\le0$ the equation in $t$ has exactly one positive root, so the original equation also has exactly one solution.`],
       [R`Solve $2^{2x+1}-9\cdot2^x+4=0$. What is the sum of the solutions?`, R`The sum of the solutions is $1$.`, R`Put $t=2^x>0$ to get $2t^2-9t+4=0$, so $t=4$ or $t=\frac12$, that is $x=2$ or $x=-1$.`, []],
+      [R`A student solves $4^x-3\cdot2^x-4=0$: put $t=2^x$ to get $t^2-3t-4=0$, so $t=4$ or $t=-1$, hence $x=2$ or $x=-1$. What are the correct solutions?`, R`The equation has the single solution $x=2$.`, R`Since $t=2^x>0$, the value $t=-1$ is rejected, leaving $2^x=4$ and $x=2$. No real $x$ gives $2^x=-1$.`, [], [R`$x=2$ or $x=-1$`, R`$x=4$`, R`$x=2$`]]
     ],
   },
   "bpt-log-dk": {
@@ -310,6 +315,7 @@ export const g11Extra2En: Record<string, LessonEn> = {
       [R`Solve $\log_2x<4$. What is the upper bound of $x$?`, R`The upper bound is $16$.`, R`The base $2>1$, so $x<2^4=16$, and with the condition $x>0$ we get $0<x<16$.`],
       [R`Solve $\log_3(x-1)\ge1$. What is the lower bound of $x$?`, R`The lower bound is $4$.`, R`We need $x-1\ge3$, that is $x\ge4$, which satisfies the condition $x>1$.`],
       [R`Solve the inequality $\log_{\frac12}(x-1)>\log_{\frac12}(2x-4)$.`, R`The solution set is $x>3$.`, R`The condition is $x>2$; the base $\frac12$ is less than $1$, so the inequality reverses to $x-1<2x-4$, that is $x>3$, which meets the condition.`, [], [R`$x>3$`, R`$2<x<3$`, R`$x>2$`]],
+      [R`A student solves $\log_2(x-1)<3$ like this: $x-1<8$, so $x<9$. What is the correct solution set?`, R`The solution set is $1<x<9$.`, R`We need the domain condition $x-1>0$, that is $x>1$. Together with $x-1<8$ this gives $1<x<9$; the student dropped the domain condition.`, [], [R`$1<x<9$`, R`$x<9$`, R`$1<x<8$`]]
     ],
   },
   "ung-dung-mu-log": {
@@ -332,6 +338,7 @@ export const g11Extra2En: Record<string, LessonEn> = {
       [R`The interest rate is $8\%$ per year at compound interest. After at least how many years does the amount triple?`, R`After at least $15$ years.`, R`We need $n\ge\frac{\ln3}{\ln1.08}\approx14.27$, and rounding up gives $15$.`],
       [R`A radioactive substance halves in each period. What fraction of the original mass remains after $3$ periods?`, R`A fraction $\frac{1}{8}$ remains.`, R`Each period multiplies by $\frac12$, so after $3$ periods $\left(\frac12\right)^3=\frac18$ remains.`],
       [R`Deposit $200$ million dong at $6\%$ per year with compound interest. After at least how many years does the amount exceed $300$ million dong?`, R`After at least $7$ years.`, R`We need $1.06^n>1.5$, so $n>\frac{\ln1.5}{\ln1.06}\approx6.96$; the smallest integer is $7$.`, []],
+      [R`Deposit $100$ million dong at $7\%$ per year with compound interest. A student solves $100\cdot1.07^n>200$ to get $n>10.24$, rounds down and concludes $10$ years are needed. What is the correct least number of years?`, R`At least $11$ years are needed.`, R`After $10$ years the amount is only $100\cdot1.07^{10}\approx196.7$ million dong, which does not exceed $200$ million. Since $n$ is an integer at least $10.24$, we must round up to $11$.`, [], [R`$10$`, R`$11$`, R`$15$`]]
     ],
   },
   "so-sanh-mu-log": {
@@ -353,6 +360,7 @@ export const g11Extra2En: Record<string, LessonEn> = {
       [R`Compute $\log_3\frac19$.`, R`It equals $-2$.`, R`By the definition of the logarithm, since $3^{-2}=\frac19$ the result is $-2$.`],
       [R`Compute $\log_{1/2}4$.`, R`It equals $-2$.`, R`By the definition of the logarithm, since $\left(\frac12\right)^{-2}=4$ the result is $-2$.`],
       [R`Among $a=2^{0.5}$, $b=\log_23$ and $c=\log_{\frac12}3$, which number is the largest?`, R`The largest is $b=\log_23$.`, R`We have $a=\sqrt2\approx1.41$, $b\approx1.58$ and $c=-\log_23<0$, so $b$ is the largest.`, [], [R`$2^{0.5}$`, R`$\log_23$`, R`$\log_{\frac12}3$`]],
+      [R`A student compares $0.5^{0.3}$ and $0.5^{0.7}$ like this: since $0.3<0.7$, we get $0.5^{0.3}<0.5^{0.7}$. Which conclusion is correct?`, R`We have $0.5^{0.3}>0.5^{0.7}$.`, R`The base $0.5$ is between $0$ and $1$, so $y=0.5^x$ is decreasing: the smaller exponent gives the larger value. So $0.5^{0.3}>0.5^{0.7}$, roughly $0.81>0.62$.`, [], [R`$0.5^{0.3}<0.5^{0.7}$`, R`$0.5^{0.3}=0.5^{0.7}$`, R`$0.5^{0.3}>0.5^{0.7}$`]]
     ],
   },
 };
