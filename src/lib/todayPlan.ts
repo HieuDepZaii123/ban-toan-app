@@ -88,3 +88,21 @@ export function pickTopic<T extends TopicLite>(
   }
   return fewest;
 }
+
+export type StepState = "done" | "now" | "todo";
+
+/**
+ * Trạng thái của bốn bước trong vòng học hôm nay. Một bước được đánh dấu xong khi dữ liệu trên máy
+ * cho thấy điều đó: đã làm đúng câu trong bài gợi ý, đủ mục tiêu câu đúng, không còn câu sai chờ ôn,
+ * hoặc đã nộp một đề thi thử trong 7 ngày qua. Bước đầu tiên chưa xong là bước "đang làm".
+ */
+export function loopSteps(input: { lessonDone: boolean; goalDone: number; goal: number; misses: number; examThisWeek: boolean }): StepState[] {
+  const done = [input.lessonDone, input.goalDone >= input.goal, input.misses === 0, input.examThisWeek];
+  const first = done.indexOf(false);
+  return done.map((isDone, index) => (isDone ? "done" : index === first ? "now" : "todo"));
+}
+
+/** Có đề thi thử nào được nộp trong 7 ngày tính đến `now` không. */
+export function examWithinWeek(rows: readonly { at: number }[], now: number): boolean {
+  return rows.some((row) => row.at <= now && now - row.at < 7 * DAY);
+}
