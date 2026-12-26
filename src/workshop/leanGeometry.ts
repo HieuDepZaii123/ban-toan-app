@@ -321,20 +321,16 @@ export function geometry(kind: LeanKind, points: XY[], snapshot = false) {
       const cyclic = ab + " * " + det(v,z,ty) + " - " + ac + " * " + det(u,z,ty) + " + " + norm(z,ty) + " * " + det(u,v,ty) + " = " + zero;
       if (kind === "cyclic") return result(cyclic);
       // A squared identity alone also admits a difference of products.
-      // The positive branch needs an order condition, so construction scope
-      // only states the algebraic identities valid for the convex order.
+      // boardSource rejects construction scope here because it lacks order.
       const turns = [area(a,b,c,ty),area(b,c,d,ty),area(c,d,a,ty),area(d,a,b,ty)];
       for (const s of turns.slice(1)) domain.add("0 < " + E(turns[0] + " * " + s));
       const y = E(ab + " * " + dist(c,d,ty)), z2 = E(norm(z,ty) + " * " + bc);
       const x = E("(" + ac + " * " + dist(b,d,ty) + " - " + y + " - " + z2 + ")");
       const squared = x + "^2 = 4 * " + y + " * " + z2;
-      if (snapshot) return result(cyclic, squared, "0 < " + x);
-      // Convex order is not expressible over an unordered field, so the
-      // construction certificate keeps the squared identity as a claim only
-      // when the caller supplies the order-free sign relation below.
-      const s = area(a,c,d,ty);
-      nonzero(s);
-      return result(cyclic, squared, x + " * " + s + " = 2 * " + det(u,v,ty) + " * " + norm(z,ty) + " * " + dist(c,d,ty));
+      // result normalizes equations only. Keep positivity as a separate claim.
+      const goal = result(cyclic, squared);
+      goal.claims.push("0 < " + x);
+      return goal;
     }
     case "concurrent": return result(concurrent(a,b,c,d,e,f));
     case "inverse": return result(...inverse(d));

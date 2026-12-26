@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import {createServer} from "vite";
 import {boardLean,boardSource,hostedVerifier,LeanUnavailable} from "../server/boardLean.ts";
 import {derive} from "../src/workshop/linkedFigures.ts";
+import {boardSnapshots} from "./board-snapshots.ts";
 const a={x:1,y:2},b={x:7,y:4};
 const pts:Record<string,{x:number;y:number}>={A:a,B:b,...derive("square",[a,b])!};
 const path=(s:string)=>[...s].map(name=>({name,...pts[name]!}));
@@ -34,6 +35,21 @@ try{
     console.log(kind,order,actual);
     assert.deepEqual(actual,{scope,verified});
   }
+  let count = 0;
+  for (const {request, verified} of boardSnapshots()) {
+    const label = request.kind + " snapshot " + verified;
+    const response = await post(request);
+    assert.equal(response.status, 200, label);
+    assert.deepEqual(await response.json(), {scope:"snapshot", verified}, label);
+    count++;
+  }
+  console.log(count, "Lean coordinate checks passed");
+  const unsupported = await post({kind:"ptolemy", path:path("ABCD"), links});
+  assert.equal(unsupported.status, 400);
+  assert.deepEqual(await unsupported.json(), {error:"unsupported"});
+  const crossed = await post({kind:"ptolemy", path:path("ACBD"), links:[]});
+  assert.equal(crossed.status, 400);
+  assert.deepEqual(await crossed.json(), {error:"degenerate"});
 }finally{await vite.close()}
 
 // A serverless build has no Lean worker. It may confirm only goals already
