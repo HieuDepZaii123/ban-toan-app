@@ -23,6 +23,7 @@ export const g1ExtraEn: Record<string, LessonEn> = {
       [R`Hoa has $6$ flowers and a friend gives her $4$ more. How many flowers does Hoa have in all?`, R`There are $10$ flowers.`, R`Adding more means we add: $6+4=10$.`],
       [R`Binh has $3$ blue marbles and $5$ red marbles, then gets $2$ yellow marbles. How many marbles does Binh have in all?`, R`There are $10$ marbles.`, R`Join all three groups: $3+5+2=10$.`],
       [R`Lan has $8$ sweets. She wants to have $10$ sweets. How many more sweets does she need?`, R`She needs $2$ more sweets.`, R`To find how many more are needed, take $8$ from $10$ to get $2$.`],
+      [R`Lan has $5$ balls and her mother buys her $3$ more. Consider these statements:`, R`Statement a is false, b is true, c is false, d is true.`, R`Mother buys more, so there are more balls and we add $5+3=8$. Doing the subtraction $5-3=2$ is a mistake because no balls are taken away.`, [], [R`To find how many balls Lan has, we do the subtraction $5-3$.`, R`Lan has $8$ balls in all.`, R`Lan has $2$ balls.`, R`When there are more things we do addition.`]],
     ],
   },
   "toan-bot": {
@@ -44,6 +45,7 @@ export const g1ExtraEn: Record<string, LessonEn> = {
       [R`Tu has $7$ pens and gives $2$ to a friend. How many pens does Tu have left?`, R`Tu has $5$ pens left.`, R`Giving away means taking away, so $7-2=5$.`],
       [R`There are $10$ birds in a tree, $3$ fly away and then $2$ fly in. How many birds are in the tree?`, R`There are $9$ birds.`, R`Take away $3$ birds then add $2$ birds: $10-3+2=9$.`],
       [R`There are $9$ sweets. Mai eats $2$ and Nam eats $3$. How many sweets are left?`, R`There are $4$ sweets left.`, R`Both children take some away, so subtract twice: $9-2=7$, then $7-3=4$.`],
+      [R`Mai has $9$ cakes and she eats $4$ of them. Consider these statements:`, R`Statement a is false, b is false, c is true, d is true.`, R`Eating takes cakes away, so we subtract $9-4=5$ and Mai has $5$ left. To check, add what is left to what was eaten: $5+4=9$. The addition $9+4=13$ is a mistake.`, [], [R`The right calculation is $9+4$.`, R`Mai has $13$ cakes left.`, R`Mai has $5$ cakes left.`, R`Checking: $5+4=9$.`]],
     ],
   },
 };
@@ -68,6 +70,7 @@ export const g2ExtraEn: Record<string, LessonEn> = {
       [R`Nga has $20$ sweets, which is $8$ fewer than Ha. How many sweets does Ha have?`, R`Ha has $28$ sweets.`, R`Ha has $8$ more than Nga, so $20+8=28$.`],
       [R`A shop sold $34$ cakes in the morning and $9$ fewer in the afternoon. How many cakes did it sell all day?`, R`It sold $59$ cakes all day.`, R`The afternoon sales are $34-9=25$ cakes, and all day is $34+25=59$ cakes.`],
       [R`Lan has $15$ labels. Mai has $6$ more than Lan. Ha has $4$ fewer than Mai. How many labels does Ha have?`, R`Ha has $17$ labels.`, R`Mai has $15+6=21$ labels. Ha has $4$ fewer, so $21-4=17$.`],
+      [R`Nga has $20$ sweets, which is $8$ fewer than Ha has. Consider these statements:`, R`Statement a is true, b is false, c is true, d is false.`, R`Nga has $8$ fewer than Ha, so Ha has more and we add: $20+8=28$, not $12$. Together they have $20+28=48$. Nga is the one with fewer, so we cannot say Nga has more than Ha.`, [], [R`The two girls have $48$ sweets in all.`, R`Nga has $8$ more sweets than Ha.`, R`Ha has $28$ sweets.`, R`Ha has $12$ sweets.`]],
     ],
   },
   "chia-deu": {
@@ -89,6 +92,7 @@ export const g2ExtraEn: Record<string, LessonEn> = {
       [R`There are $18$ cakes put equally into $2$ boxes. How many cakes are in each box?`, R`Each box has $9$ cakes.`, R`Sharing equally is division: $18:2=9$.`],
       [R`There are $24$ sweets shared equally between $4$ children, then each child gets $3$ more from the teacher. How many sweets does each child have in all?`, R`Each child has $9$ sweets.`, R`Each child gets $24:4=6$ sweets, and with $3$ more that is $9$ sweets.`],
       [R`There are $35$ mangoes packed into bags of $5$. How many bags are needed?`, R`$7$ bags are needed.`, R`Divide the $35$ mangoes into groups of $5$: $35:5=7$ groups.`],
+      [R`There are $24$ sweets shared equally among $4$ children. To check an equal share, multiply back. Consider these statements:`, R`Statement a is false, b is true, c is true, d is true.`, R`The number divided is the total number of sweets, so $24:4=6$, and we check $4\times 6=24$. When the teacher gives $3$ more, each child has $6+3=9$. Packing mangoes is dividing into groups: $35:5=7$ bags. We cannot write $4:24$.`, [], [R`The right division is $4:24$.`, R`Each child gets $6$ sweets.`, R`There are $35$ mangoes packed in bags of $5$, so $7$ bags are needed.`, R`The teacher gives each child $3$ more, so each child then has $9$ sweets.`]],
     ],
   },
 };
@@ -113,6 +117,7 @@ export const g3ExtraEn: Record<string, LessonEn> = {
       [R`A car travels $200$ km in $4$ hours. How many kilometres does it travel in $6$ hours at the same rate?`, R`It travels $300$ km.`, R`Each hour it travels $200:4=50$ km, so $6$ hours is $50\times6=300$ km.`],
       [R`A worker earns $480$ thousand dong in $6$ days. How many thousand dong does the worker earn in $9$ such days?`, R`The worker earns $720$ thousand dong.`, R`Each day earns $480:6=80$ thousand dong, and $9$ days earn $80\times9=720$ thousand dong.`],
       [R`$4$ notebooks cost $28$ thousand dong. How many thousand dong do $7$ such notebooks cost?`, R`They cost $49$ thousand dong.`, R`One notebook costs $28:4=7$ thousand dong. Seven notebooks cost $7\times 7=49$ thousand dong.`],
+      [R`Buying $4$ exercise books costs $28$ thousand dong, and all the books cost the same. To find the cost of many books, first find the cost of one. Consider these statements:`, R`Statement a is false, b is false, c is true, d is true.`, R`One book costs $28:4=7$ thousand dong, so $7$ books cost $7\times 7=49$ thousand dong. We do not add $7$ to $28$ to get $35$, nor multiply $28\times 4=112$, because when we know the price of several books we divide to find the price of one.`, [], [R`Buying $7$ such exercise books costs $35$ thousand dong.`, R`One exercise book costs $112$ thousand dong.`, R`One exercise book costs $7$ thousand dong.`, R`Buying $7$ such exercise books costs $49$ thousand dong.`]],
     ],
   },
   "hai-buoc": {
@@ -134,6 +139,7 @@ export const g3ExtraEn: Record<string, LessonEn> = {
       [R`A rope is $50$ m long and $2$ pieces of $12$ m each are cut off. How many metres are left?`, R`$26$ m are left.`, R`Two pieces are $2\times12=24$ m, so $50-24=26$ m are left.`],
       [R`A shop sells $3$ bags of rice of $5$ kg each and $4$ bags of sugar of $2$ kg each. How many kilograms do the rice and sugar weigh together?`, R`They weigh $23$ kg.`, R`The rice weighs $3\times5=15$ kg and the sugar $4\times2=8$ kg, so the total is $15+8=23$ kg.`],
       [R`Mum buys $3$ boxes of cakes with $8$ cakes in each box. The family eats $11$ cakes. How many cakes are left?`, R`There are $13$ cakes left.`, R`Mum buys $3\times 8=24$ cakes. After eating $11$ cakes, $24-11=13$ are left.`],
+      [R`Mother buys $3$ boxes of cakes with $8$ cakes in each box. The family eats $11$ of them. This problem is solved with two calculations. Consider these statements:`, R`Statement a is true, b is false, c is false, d is true.`, R`Step one: the cakes bought are $3\times 8=24$. Step two: the cakes left are $24-11=13$. The number $24$ is only the result of step one and does not answer the question, and $19$ comes from wrongly adding $8+11$.`, [], [R`Mother buys $24$ cakes in all.`, R`The number of cakes left is $19$.`, R`The number of cakes left is $24$.`, R`The number of cakes left is $13$.`]],
     ],
   },
 };

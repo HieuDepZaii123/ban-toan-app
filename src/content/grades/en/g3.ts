@@ -23,6 +23,7 @@ export const g3En: Record<string, LessonEn> = {
       [R`Work out $60\,000+4\,000$.`, R`The sum is $64\,000$.`, R`Six ten thousands and four thousands more. The other places are $0$.`],
       [R`How many more than $99\,999$ is $100\,000$?`, R`It is $1$ more.`, R`The number right after $99\,999$, within the numbers learned, is $100\,000$.`],
       [R`Which number is made of $4$ ten thousands, $2$ thousands and $5$ hundreds?`, R`The number is $42\,500$.`, R`Put the places together: $40\,000+2\,000+500=42\,500$.`],
+      [R`A big number is split into places: ten thousands, thousands, hundreds, tens and ones. A place with nothing in it is written with the digit $0$. Consider these statements:`, R`Statement a is false, b is true, c is true, d is false.`, R`The number made of $4$ ten thousands, $5$ thousands, $3$ tens and $2$ ones is $40\,000+5\,000+30+2=45\,032$; the hundreds place is empty so it gets a $0$, and without that $0$ we would get a different number, $4\,532$. Three ten thousands are $30\,000$. The number $100\,000$ is exactly $1$ more than $99\,999$.`, [], [R`The number $4\,532$ is also made of $4$ ten thousands, $5$ thousands, $3$ tens and $2$ ones.`, R`The number made of $4$ ten thousands, $5$ thousands, $3$ tens and $2$ ones is $45\,032$.`, R`Three ten thousands make $30\,000$.`, R`The number $100\,000$ is $10$ more than the number $99\,999$.`]],
     ],
   },
   "lam-tron-3": {
@@ -44,6 +45,7 @@ export const g3En: Record<string, LessonEn> = {
       [R`Round $820$ to the nearest hundred.`, R`The result is $800$.`, R`The tens digit is $2$, less than $5$, so the hundreds stay the same.`],
       [R`Round $74$ to the nearest ten.`, R`The result is $70$.`, R`The ones digit is $4$, so by this rule the nearest round ten is $70$.`],
       [R`Round $4\,560$ to the nearest thousand.`, R`The result is $5\,000$.`, R`The hundreds digit is $5$, and from $5$ up we round up, so $4\,560$ becomes $5\,000$.`],
+      [R`Rounding means finding the nearest round number: look at the digit just to the right of the place being rounded; $5$ or more rounds up and less than $5$ rounds down. Consider these statements:`, R`Statement a is false, b is false, c is true, d is true.`, R`The number $46$ has $6$ in the ones place, which is $5$ or more, so it rounds up to $50$. The number $820$ has $2$ in the tens place, which is less than $5$, so it rounds down to $800$, not $900$. The number $74$ has $4$ in the ones place so it rounds down to $70$. The number $4\,560$ has $5$ in the hundreds place so it rounds up to $5\,000$.`, [], [R`Rounding $820$ to the nearest hundred gives $900$.`, R`Rounding $74$ to the nearest ten gives $80$.`, R`Rounding $4\,560$ to the nearest thousand gives $5\,000$.`, R`Rounding $46$ to the nearest ten gives $50$.`]],
     ],
   },
   "so-la-ma": {
@@ -65,6 +67,7 @@ export const g3En: Record<string, LessonEn> = {
       [R`What number is the Roman numeral $IX$?`, R`It is $9$.`, R`The letter $I$ comes before $X$, so take one from ten.`],
       [R`What number is the Roman numeral $XV$?`, R`It is $15$.`, R`The letter $V$ comes after $X$, so add $10$ and $5$.`],
       [R`What is the Roman numeral $XVIII$ equal to?`, R`It equals $18$.`, R`$X$ is $10$, $V$ is $5$ and three $I$s make $3$. Add: $10+5+3=18$.`],
+      [R`Roman numerals: $I$ is $1$, $V$ is $5$ and $X$ is $10$. A smaller letter after a larger letter is added, and a smaller letter before a larger letter is subtracted. Consider these statements:`, R`Statement a is false, b is true, c is true, d is false.`, R`The letter $I$ before $V$ is subtracted: $IV=5-1=4$, not $6$. And $VI=5+1=6$ because $I$ comes after. The numeral $XV=10+5=15$, not $14$, and $XVIII=10+5+1+1+1=18$ is right.`, [], [R`$XV=14$.`, R`$XVIII=18$.`, R`$VI=6$.`, R`$IV=6$.`]],
     ],
   },
   "nhan-hai-chu": {
@@ -86,6 +89,7 @@ export const g3En: Record<string, LessonEn> = {
       [R`Work out $15\times 4$.`, R`The product is $60$.`, R`Four lots of $15$ make $60$. You can work out $10\times 4$ and then add $5\times 4$.`],
       [R`Work out $25\times 4$.`, R`The product is $100$.`, R`Four lots of $25$ make one hundred.`],
       [R`Work out $23\times 4$.`, R`The product is $92$.`, R`Multiply each place: $20\times 4=80$ and $3\times 4=12$. Add: $80+12=92$.`],
+      [R`When multiplying a two-digit number by a one-digit number, we multiply the ones first and then the tens, and add the carried digit to the tens product. Consider these statements:`, R`Statement a is false, b is true, c is false, d is true.`, R`For $23\times 4$: in the ones $3\times 4=12$, write $2$ and carry $1$; in the tens $2\times 4=8$ plus $1$ is $9$; so we get $92$. Forgetting the carry gives $82$, which is wrong. Also $25\times 4=100$, not $90$, and $12\times 3=36$ is right.`, [], [R`$25\times 4=90$.`, R`$23\times 4=92$.`, R`$23\times 4=82$.`, R`$12\times 3=36$.`]],
     ],
   },
   "chia-du": {
@@ -107,6 +111,7 @@ export const g3En: Record<string, LessonEn> = {
       [R`Work out $25:4$. What is the remainder?`, R`The quotient is $6$ and the remainder is $1$.`, R`Four times $6$ is $24$. The difference $25-24$ is the remainder.`],
       [R`Work out $18:5$.`, R`The quotient is $3$, remainder $3$, because $5\times 3+3=18$.`, R`The number divided equals the quotient times the divisor, plus the remainder.`],
       [R`There are $29$ sweets put into bags of $6$. How many full bags are there and how many sweets are left over?`, R`There are $4$ full bags and $5$ sweets left over.`, R`Four bags use $6\times 4=24$ sweets. The leftover is $29-24=5$.`],
+      [R`Not every division works out exactly. A division with a remainder always has a remainder smaller than the divisor. Consider these statements:`, R`Statement a is false, b is true, c is true, d is false.`, R`$17$ divided by $5$ gives $3$ because $5\times 3=15$, leaving remainder $2$, and $2<5$. For $18:5$ the quotient must be $3$ remainder $3$, not $2$ remainder $8$, because the remainder $8$ is bigger than the divisor. For $29:6$ the quotient is $4$ remainder $5$, because $6\times 5=30$ is already more than $29$.`, [], [R`$18:5=2$ remainder $8$.`, R`$17:5=3$ remainder $2$.`, R`The remainder is always smaller than the divisor.`, R`$29:6=5$ remainder $1$.`]],
     ],
   },
   "bang-nhan-3-9": {
@@ -128,6 +133,7 @@ export const g3En: Record<string, LessonEn> = {
       [R`Work out $7\times 7$.`, R`The product is $49$.`, R`From $7\times 5=35$, two more lots of $7$ make $14$ more, giving $49$.`],
       [R`A week has $7$ days. How many days are in $4$ weeks?`, R`Four weeks have $28$ days.`, R`Four lots of $7$ days is $28$ days.`],
       [R`Each box has $9$ cakes. How many cakes are in $6$ boxes?`, R`There are $54$ cakes.`, R`Each box has $9$ and there are $6$ boxes, so $9\times 6=54$.`],
+      [R`A week has $7$ days. Swapping the two factors does not change the product, and we can check by adding one more copy of the factor to the previous product. Consider these statements:`, R`Statement a is true, b is true, c is false, d is false.`, R`We have $6\times 8=48$, not $56$; adding one more $8$ gives $7\times 8=48+8=56$. And $7\times 7=49$, not $42$, because $42=6\times 7$. Four weeks have $4\times 7=28$ days.`, [], [R`Four weeks have $28$ days.`, R`Since $6\times 8=48$, we get $7\times 8=48+8=56$.`, R`$7\times 7=42$.`, R`$6\times 8=56$.`]],
     ],
   },
   "chia-ba-chu": {
@@ -149,6 +155,7 @@ export const g3En: Record<string, LessonEn> = {
       [R`Work out $375:5$.`, R`The quotient is $75$.`, R`The hundreds digit $3$ is too small to divide by $5$, so take $37$ divided by $5$ to get $7$ remainder $2$, then $25$ divided by $5$ is $5$.`],
       [R`There are $126$ notebooks shared equally among $3$ classes. How many does each class get?`, R`Each class gets $42$ notebooks.`, R`Take $12$ divided by $3$ to get $4$, then $6$ divided by $3$ to get $2$; the quotient is $42$.`],
       [R`Work out $936:3$.`, R`The quotient is $312$.`, R`Divide each place: $9:3=3$, $3:3=1$, $6:3=2$. That gives $312$.`],
+      [R`When dividing a three-digit number by a one-digit number, we divide from the hundreds; a place that is too small to divide gets a $0$ in the quotient. Consider these statements:`, R`Statement a is true, b is false, c is true, d is false.`, R`For $612:6$: $6$ hundreds divided by $6$ gives $1$ hundred, the tens digit $1$ is too small to divide by $6$ so we write $0$, then $12:6=2$; the quotient is $102$, not $12$. The division $848:4=212$ is right. And $126:3=42$ books, not $32$.`, [], [R`$612:6=102$.`, R`$126$ exercise books shared equally among $3$ classes gives each class $32$ books.`, R`$848:4=212$.`, R`$612:6=12$.`]],
     ],
   },
   "phan-nho": {
@@ -170,6 +177,7 @@ export const g3En: Record<string, LessonEn> = {
       [R`What is one quarter of $20$?`, R`The answer is $5$.`, R`Divide $20$ by $4$. Each part is $5$.`],
       [R`What is one half of $10$?`, R`The answer is $5$.`, R`Split $10$ into two equal parts. Each part is $5$.`],
       ["What is one fifth of $30$?", "The answer is $6$.", "Divide $30$ by $5$. Each share is $6$."],
+      [R`One half, one third and one quarter mean splitting a group into equal parts and taking one part. Consider these statements:`, R`Statement a is false, b is false, c is true, d is true.`, R`One third of $12$ is $12:3=4$ and one half of $10$ is $10:2=5$. One quarter of $20$ is $20:4=5$, not $4$. The two parts must be equal for each to be called one half.`, [], [R`One quarter of $20$ is $4$.`, R`If $10$ cakes are split into two unequal parts, each part is still one half.`, R`One half of $10$ is $5$.`, R`One third of $12$ is $4$.`]],
     ],
   },
   "phan-lon": {
@@ -191,6 +199,7 @@ export const g3En: Record<string, LessonEn> = {
       [R`What is one eighth of $16$?`, R`The answer is $2$.`, R`Divide $16$ by $8$. Each part is $2$.`],
       [R`What is one seventh of $21$?`, R`The answer is $3$.`, R`Divide $21$ by $7$. Each part is $3$.`],
       [R`What is one fifth of $35$?`, R`The result is $7$.`, R`Taking one fifth means dividing by $5$: $35:5=7$.`],
+      [R`One fifth means splitting something into $5$ equal parts and taking one. The more parts we make, the smaller each part is. Consider these statements:`, R`Statement a is false, b is true, c is false, d is true.`, R`Splitting into $9$ parts makes each part smaller than splitting into $5$ parts, so one ninth is smaller than one fifth. One eighth of $16$ is $16:8=2$, not $8$. And $24:6=4$ and $21:7=3$ are both right.`, [], [R`One ninth of a cake is bigger than one fifth of the same cake because $9$ is bigger than $5$.`, R`One seventh of $21$ is $3$.`, R`One eighth of $16$ is $8$.`, R`One sixth of $24$ is $4$.`]],
     ],
   },
   "don-vi-do": {
@@ -212,6 +221,7 @@ export const g3En: Record<string, LessonEn> = {
       [R`Change $500$ centimetres to metres as $500:100$.`, R`It is $5$ metres.`, R`One metre has $100$ centimetres. Divide the number of centimetres by $100$.`],
       [R`A $1$ metre piece is joined to a $20$ centimetre piece. How many centimetres long is the whole piece?`, R`It is $120$ centimetres long.`, R`Change metres to centimetres before adding.`],
       [R`Change $3$ kilometres to metres.`, R`It equals $3\,000$ metres.`, R`One kilometre is $1\,000$ metres, so $3\times 1\,000=3\,000$.`],
+      [R`Each unit of length is $10$ times the next smaller unit; $1$ m is $100$ cm and $1$ km is $1\,000$ m. Consider these statements:`, R`Statement a is true, b is true, c is true, d is false.`, R`Changing to a smaller unit makes the number bigger, so we multiply: $2\times 100=200$ cm, $3\times 1\,000=3\,000$ m. Changing $500$ cm to metres needs division: $500:100=5$ m. So dividing $2$ by $100$ to get centimetres is wrong.`, [], [R`$3$ km equals $3\,000$ m.`, R`$500$ cm equals $5$ m.`, R`$2$ m equals $200$ cm.`, R`To change $2$ m to centimetres, divide $2$ by $100$.`]],
     ],
   },
   "chu-vi-3": {
@@ -233,6 +243,7 @@ export const g3En: Record<string, LessonEn> = {
       [R`What is the area of a rectangle $9$ long and $2$ wide?`, R`The area is $18$.`, R`Area is the number of squares covering the shape, found by length times width.`],
       [R`What is the perimeter of a rectangle $6$ long and $1$ wide?`, R`The perimeter is $14$.`, R`Adding the length and the width gives $7$, then multiply by $2$.`],
       [R`A rectangle is $12$ centimetres long and $5$ centimetres wide. What is its perimeter in centimetres?`, R`The perimeter is $34$ centimetres.`, R`The perimeter is the length plus the width, times two: $(12+5)\times 2=34$.`],
+      [R`The perimeter of a rectangle is the length plus the width, multiplied by $2$. The perimeter of a square is its side multiplied by $4$. Consider these statements:`, R`Statement a is false, b is true, c is false, d is true.`, R`The perimeter is the distance all the way round, so it counts two lengths and two widths: $(5+3)\times 2=16$ cm, not $5+3=8$ cm. A rectangle $12$ cm long and $5$ cm wide has perimeter $(12+5)\times 2=34$ cm, not $17$ cm. A square with side $4$ cm has perimeter $4\times 4=16$ cm.`, [], [R`A rectangle $12$ cm long and $5$ cm wide has a perimeter of $17$ cm.`, R`A square with side $4$ cm has a perimeter of $16$ cm.`, R`A rectangle $5$ cm long and $3$ cm wide has a perimeter of $8$ cm.`, R`A rectangle $5$ cm long and $3$ cm wide has a perimeter of $16$ cm.`]],
     ],
   },
   "trung-diem": {
@@ -254,6 +265,7 @@ export const g3En: Record<string, LessonEn> = {
       [R`Each part from an end to the midpoint is $5$ centimetres. How long is the whole segment?`, R`The whole segment is $10$ centimetres long.`, R`The two equal parts together make the whole segment.`],
       [R`A segment is $10$ centimetres long with midpoint $M$. How long is the part left after $AM$?`, R`It is $5$ centimetres long.`, R`The part left is the other half, which is also the whole segment take away one half.`],
       [R`$M$ is the midpoint of $AB$ and $AM=9$ centimetres. Point $N$ lies on $MB$ with $MN=4$ centimetres. How long is $NB$?`, R`$NB$ is $5$ centimetres long.`, R`Since $M$ is the midpoint, $MB=AM=9$. Then $NB=MB-MN=9-4=5$.`],
+      [R`Segment $AB$ has midpoint $M$, and $AM=9$ cm. The point $N$ lies on segment $MB$ with $MN=4$ cm. Consider these statements:`, R`Statement a is true, b is false, c is true, d is false.`, R`A midpoint is the same distance from both ends, so $MB=AM=9$ cm and $AB=9\times 2=18$ cm; segment $MB$ is not $18$ cm long. Since $N$ is on $MB$, $NB=9-4=5$ cm. A point between the ends that is not the same distance from both is not a midpoint.`, [], [R`Segment $NB$ is $5$ cm long.`, R`Any point between $A$ and $B$ is a midpoint of $AB$.`, R`Segment $AB$ is $18$ cm long.`, R`Segment $MB$ is $18$ cm long.`]],
     ],
   },
   "hinh-tron-3": {
@@ -275,6 +287,7 @@ export const g3En: Record<string, LessonEn> = {
       [R`The radius is $6$ centimetres. What is the diameter?`, R`The diameter is $12$ centimetres.`, R`The diameter is twice the radius.`],
       [R`A diameter is $8$ centimetres long. What is the radius of that circle?`, R`The radius is $4$ centimetres.`, R`The radius is half the diameter. Working out $8:2$ gives the length of the radius.`],
       [R`Two circles have radii of $3$ centimetres and $5$ centimetres. How many centimetres longer is the diameter of the bigger circle?`, R`It is $4$ centimetres longer.`, R`A diameter is twice the radius: $10$ and $6$. The difference is $10-6=4$.`],
+      [R`A circle has centre $O$. A radius is a segment from the centre to the circle. A diameter is a segment through the centre joining two points on the circle. Consider these statements:`, R`Statement a is true, b is false, c is false, d is true.`, R`The diameter is twice the radius: $6\times 2=12$ cm, and the radius is half the diameter: $8:2=4$ cm. For diameter $14$ cm the radius is $14:2=7$ cm, not $28$ cm. A segment that does not pass through the centre is not a diameter.`, [], [R`A circle with diameter $8$ cm has a radius of $4$ cm.`, R`A segment joining two points on the circle that does not pass through the centre is also a diameter.`, R`A circle with diameter $14$ cm has a radius of $28$ cm.`, R`A circle with radius $6$ cm has a diameter of $12$ cm.`]],
     ],
   },
   "bang-so-lieu": {
@@ -296,6 +309,7 @@ export const g3En: Record<string, LessonEn> = {
       [R`Among the numbers $12$, $8$ and $15$, which is the biggest?`, R`The biggest number is $15$.`, R`The cell with the biggest number is the one that stands out when asked for the highest value.`],
       [R`How much more is the cell $14$ than the cell $9$?`, R`It is $5$ more.`, R`The difference between two cells in the same table shows the gap.`],
       [R`Week one sells $15$ notebooks and week two sells $18$. Week three sells $7$ more than week two. How many notebooks are sold in the three weeks?`, R`They sell $58$ notebooks in the three weeks.`, R`Week three sells $18+7=25$ notebooks. In all: $15+18+25=58$.`],
+      [R`A data table shows how many pens a shop sold: Monday $4$, Tuesday $7$, Wednesday $9$. Consider these statements:`, R`Statement a is true, b is true, c is false, d is false.`, R`The biggest number in the table is $9$ on Wednesday, so Wednesday sold the most, not Tuesday. Wednesday sold $9-4=5$ more than Monday, and the three days total $4+7+9=20$. Tuesday sold $7$, which is more than Monday's $4$.`, [], [R`The shop sold $20$ pens over the three days.`, R`Wednesday sold $5$ more pens than Monday.`, R`Tuesday sold fewer pens than Monday.`, R`The day with the most pens sold is Tuesday.`]],
     ],
   },
   "chan-chan": {
@@ -317,6 +331,7 @@ export const g3En: Record<string, LessonEn> = {
       [R`Roll a fair die. What kind of event is getting a number from $1$ to $6$?`, R`It is certain.`, R`All six faces show a number from $1$ to $6$. Every result fits.`],
       [R`A bag has only red marbles. What kind of event is drawing a blue marble?`, R`It is impossible.`, R`There are no blue marbles, so no result fits.`],
       [R`Assumed data. A box has $5$ cards numbered $1$ to $5$. Draw one card. What kind of event is drawing a card with a number less than $6$?`, R`It is a certain event.`, R`The biggest number on a card is $5$ and $6-5=1$ is more than $0$. Every card is less than $6$.`],
+      [R`Assumed data. A bag has $3$ red marbles and $2$ blue marbles and no yellow marbles. One marble is drawn at random. A certain event happens every time and an impossible event never happens. Consider these statements:`, R`Statement a is true, b is false, c is true, d is false.`, R`The bag also has blue marbles, so drawing a red one is not certain, only possible; having more red marbles does not make it certain. Drawing a blue one can also happen because there are $2$ blue marbles. The bag holds only $3+2=5$ red or blue marbles, so any marble drawn is certain to be one of the two colours.`, [], [R`Drawing a red or a blue marble is a certain event.`, R`Drawing a red marble is certain because there are more red marbles.`, R`Drawing a red marble is a possible event.`, R`Drawing a blue marble is an impossible event.`]],
     ],
   },
   "so-kha-nang": {
@@ -338,6 +353,7 @@ export const g3En: Record<string, LessonEn> = {
       [R`A bag has $3$ red marbles and $3$ blue marbles. Are drawing red and drawing blue equally likely?`, R`Yes, they are equally likely.`, R`When two colours have the same number of marbles, neither is more likely.`],
       [R`A bag has $1$ red marble and $8$ blue marbles. What is the number of blue marbles take away the number of red marbles?`, R`The difference is $7$, so blue is more likely to be drawn.`, R`A positive difference shows the colour after the minus sign has fewer marbles than the colour before it.`],
       [R`Assumed data. A bag has $4$ red, $4$ blue and $2$ yellow marbles. Which colour is least likely to be drawn?`, R`Yellow is the least likely.`, R`Yellow has $4-2=2$ fewer marbles than each other colour, so it is hardest to draw.`],
+      [R`Assumed data. A bag has $2$ red marbles, $6$ blue marbles and $2$ yellow marbles. One marble is drawn at random. A colour with more marbles is more likely to be drawn. Consider these statements:`, R`Statement a is true, b is true, c is false, d is false.`, R`There are $6$ blue marbles, more than the $2$ red and the $2$ yellow, so blue is the most likely. Red and yellow both have $2$ so they are equally likely. More likely does not mean certain, because there are still $2+2=4$ marbles that are not blue.`, [], [R`Drawing a red marble and drawing a yellow marble are equally likely.`, R`A blue marble is more likely to be drawn than a red one.`, R`A yellow marble is more likely to be drawn than a blue one.`, R`Because blue is the most common colour, this draw is certain to be blue.`]],
     ],
   },
   "dien-tich-3": {
@@ -359,6 +375,7 @@ export const g3En: Record<string, LessonEn> = {
       [R`A rectangle is $8$ centimetres long and $2$ centimetres wide. Find its area.`, R`The area is $16$ square centimetres.`, R`Multiply the length by the width: $8\times 2=16$.`],
       [R`A rectangle has area $24$ square centimetres and width $4$ centimetres. How many centimetres long is it?`, R`The length is $6$ centimetres.`, R`Area is length times width, so the length is $24:4=6$.`],
       [R`A square has a perimeter of $20$ centimetres. What is its area in square centimetres?`, R`The area is $25$ square centimetres.`, R`The side of the square is $20:4=5$. The area is $5\times 5=25$.`],
+      [R`Area is the part of the flat surface inside a shape, measured in square centimetres; perimeter is the length of the edge, measured in centimetres. Consider these statements:`, R`Statement a is false, b is false, c is true, d is true.`, R`The rectangle has area $8\times 2=16$ square centimetres. A square with side $4$ cm has area $4\times 4=16$, not $8$. The length is $24:4=6$ cm, not $20$ cm. A square with perimeter $20$ cm has side $20:4=5$ cm so its area is $5\times 5=25$ square centimetres.`, [], [R`A square with side $4$ cm has an area of $8$ square centimetres.`, R`A rectangle with area $24$ square centimetres and width $4$ cm has length $20$ cm.`, R`A square with perimeter $20$ cm has an area of $25$ square centimetres.`, R`A rectangle $8$ cm long and $2$ cm wide has an area of $16$ square centimetres.`]],
     ],
   },
   "gam-ml": {
@@ -380,6 +397,7 @@ export const g3En: Record<string, LessonEn> = {
       [R`A bottle holds $1000$ millilitres, and $250$ millilitres have been drunk. How many millilitres are left?`, R`There are $750$ millilitres left.`, R`Take the amount drunk from the amount at the start: $1000-250=750$.`],
       [R`Each cup holds $200$ millilitres. How many cups are needed to pour out $1$ litre of water?`, R`You need $5$ cups.`, R`One litre is $1000$ millilitres, and $1000:200=5$.`],
       [R`A bag of sugar weighs $2$ kilograms $500$ grams. How many grams does it weigh?`, R`It weighs $2\,500$ grams.`, R`Change $2$ kilograms to $2\,000$ grams and add $500$ grams to get $2\,500$ grams.`],
+      [R`Grams are used for light things and $1\,000$ grams make $1$ kilogram. Millilitres are used for small amounts of water and $1\,000$ millilitres make $1$ litre. Consider these statements:`, R`Statement a is false, b is true, c is true, d is false.`, R`Changing kilograms to grams means multiplying by $1\,000$: $3\times 1\,000=3\,000$ grams, not multiplying by $100$. The bottle has $1\,000-250=750$ millilitres left. Pouring out $1\,000$ millilitres with $200$ millilitre cups takes $1\,000:200=5$ cups, not $4$.`, [], [R`$3$ kilograms equal $300$ grams.`, R`$3$ kilograms equal $3\,000$ grams.`, R`A bottle of $1\,000$ millilitres from which $250$ millilitres have been drunk has $750$ millilitres left.`, R`It takes $4$ cups of $200$ millilitres to pour out $1$ litre of water.`]],
     ],
   },
 };

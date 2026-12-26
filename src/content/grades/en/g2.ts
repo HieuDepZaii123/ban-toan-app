@@ -23,6 +23,7 @@ export const g2En: Record<string, LessonEn> = {
       [R`Work out $50+18$.`, R`The sum is $68$.`, R`The ones $0+8$ give $8$. The tens $5+1$ make $6$, so the sum is $68$.`],
       [R`Work out $19+21$.`, R`The sum is $40$.`, R`The ones $9+1$ make $10$, so carry $1$ to the tens and get $40$.`],
       ["Work out $47+35$.", "The sum is $82$.", "The ones $7+5$ make $12$. Write $2$ and carry $1$. The tens $4+3+1$ make $8$."],
+      [R`Ha works out $27+15$ by writing the numbers in columns: when the ones reach $10$ or more, write the ones digit and carry $1$ to the tens. Consider these statements:`, R`Statement a is true, b is true, c is true, d is false.`, R`In the ones, $7+5=12$ so we write $2$ and carry $1$. The tens must include the carried digit: $2+1+1=4$, so $27+15=42$. Forgetting the carry would give $32$. The sum $36+8=44$ is also right.`, [], [R`The result of $27+15$ is $42$.`, R`Ones: $7+5=12$, write $2$ and carry $1$.`, R`Working out $36+8$ gives $44$.`, R`The tens column only adds $2+1=3$, without the carried digit.`]],
     ],
   },
   "tru-nho": {
@@ -44,6 +45,7 @@ export const g2En: Record<string, LessonEn> = {
       [R`Work out $51-16$.`, R`The difference is $35$.`, R`The ones borrow one ten. After taking away both places, the difference is $35$.`],
       [R`Work out $40-25$.`, R`The difference is $15$.`, R`The number $40$ has no ones to start with, so borrow one ten before taking away $5$.`],
       ["Work out $63-27$.", "The difference is $36$.", "Borrow one ten to get $13-7=6$. The tens $5-2$ give $3$. The difference is $36$."],
+      [R`Ha works out $42-15$ by writing the numbers in columns: when the ones are too small to subtract, borrow $1$ ten, which adds $10$ ones. Consider these statements:`, R`Statement a is true, b is false, c is true, d is false.`, R`The ones become $12-5=7$ after borrowing. The tens of $42$ lent $1$, so only $3$ remain, and $3-1=2$, giving $42-15=27$. Not taking away the borrowed ten gives a wrong result. The difference $30-7=23$ is right.`, [], [R`Working out $30-7$ gives $23$.`, R`After borrowing, the tens digit of $42$ still counts as $4$, so the tens digit of the difference is $3$.`, R`Since $2$ cannot take away $5$, we borrow $1$ ten and work out $12-5=7$.`, R`The result of $42-15$ is $33$.`]],
     ],
   },
   "bang-nhan": {
@@ -65,6 +67,7 @@ export const g2En: Record<string, LessonEn> = {
       [R`Work out $5\times 5$.`, R`The product is $25$.`, R`Five lots of $5$ make $25$. The $5$ times table ends at fifty when multiplying by ten.`],
       [R`Work out $2\times 9$.`, R`The product is $18$.`, R`Nine lots of $2$ make $18$. Adding nine lots of $2$ gives the same answer.`],
       [R`Each child has $5$ sweets. How many sweets do $6$ children have in all?`, R`They have $30$ sweets in all.`, R`Each child has $5$ and there are $6$ children, so $5\times 6=30$.`],
+      [R`Each child has $5$ sweets and there are $6$ children like that. Multiplying means adding the same number many times. Consider these statements:`, R`Statement a is false, b is true, c is true, d is true.`, R`With $6$ children and $5$ sweets each there are $5\times 6=30$. The product $5\times 6$ is not $5+6=11$; it means adding $5$ six times. Taking $5\times 5=25$ and adding one more $5$ also gives $30$, and $2\times 6=12$ is right.`, [], [R`Working out $5\times 6$ gives $11$.`, R`Working out $2\times 6$ gives $12$.`, R`There are $30$ sweets in all.`, R`If you forget $5\times 6$, take $5\times 5=25$ and add one more $5$ to get $30$.`]],
     ],
   },
   "bang-chia": {
@@ -86,6 +89,7 @@ export const g2En: Record<string, LessonEn> = {
       [R`Work out $15:5$.`, R`The quotient is $3$.`, R`Five times $3$ makes $15$. This division is exact, with nothing left over.`],
       [R`Work out $16:2$.`, R`The quotient is $8$.`, R`Two times $8$ makes $16$. The quotient of this exact division is $8$.`],
       [R`Which number times $5$ equals $30$?`, R`The number is $6$.`, R`To find it, divide $30$ by $5$ to get $6$. Check: $5\times 6=30$.`],
+      [R`There are $20$ sweets shared equally among $4$ children. If you know multiplication you can find the division. Consider these statements:`, R`Statement a is false, b is false, c is true, d is true.`, R`The number being divided is the total number of sweets, so the right division is $20:4=5$, not $4:20$. Since $4\times 5=20$, we have $20:4=5$. And $18:2=9$ because $2\times 9=18$, so $8$ is wrong.`, [], [R`Working out $18:2$ gives $8$.`, R`The right calculation is $4:20$.`, R`Each child gets $5$ sweets.`, R`Since $4\times 5=20$, we have $20:4=5$.`]],
     ],
   },
   "chia-2-5": {
@@ -107,6 +111,7 @@ export const g2En: Record<string, LessonEn> = {
       [R`Work out $45:5$.`, R`The quotient is $9$.`, R`Five times $9$ makes $45$, so $45$ divided by $5$ is $9$.`],
       [R`There are $20$ chopsticks put into pairs. How many pairs of chopsticks are there?`, R`There are $10$ pairs of chopsticks.`, R`Each pair has $2$ chopsticks, so divide $20$ by $2$ to get $10$.`],
       [R`What is half of $16$?`, R`Half of $16$ is $8$.`, R`Taking half means dividing by $2$: $16:2=8$.`],
+      [R`There are $20$ chopsticks put into pairs of $2$. The division tables for $2$ and $5$ are read backwards from the multiplication tables. Consider these statements:`, R`Statement a is false, b is false, c is true, d is true.`, R`There are $20:2=10$ pairs and $45:5=9$ because $5\times 9=45$. From $5\times 7=35$ we get $35:5=7$; the quotient is the other factor, not $5$. Half means dividing by $2$: half of $16$ is $16:2=8$.`, [], [R`Half of $16$ is $32$.`, R`Since $5\times 7=35$, we have $35:5=5$.`, R`Working out $45:5$ gives $9$.`, R`We can make $10$ pairs of chopsticks.`]],
     ],
   },
   tram: {
@@ -128,6 +133,7 @@ export const g2En: Record<string, LessonEn> = {
       [R`Work out $400+50$.`, R`The sum is $450$.`, R`Four hundreds and five tens. The ones are still $0$.`],
       [R`Work out $1000-1$.`, R`The difference is $999$.`, R`The number just before $1000$ is $999$. Take one away from one thousand.`],
       [R`How many hundreds, tens and ones are in the number $605$?`, R`The number $605$ has $6$ hundreds, $0$ tens and $5$ ones.`, R`The tens digit is $0$, so there are no tens. Put them together: $600+5=605$.`],
+      [R`Ten tens make one hundred. Each digit of a number sits in one place, and the digit $0$ holds an empty place. Consider these statements:`, R`Statement a is false, b is false, c is true, d is true.`, R`Three hundreds is $3\times 100=300$ and $400+50=450$ is right. The number with $3$ hundreds and $5$ ones needs a $0$ in the tens place, so it is $305$, not $35$. The number $460$ is made of $4$ hundreds, $6$ tens and $0$ ones.`, [], [R`The number $460$ is made of $4$ hundreds, $0$ tens and $6$ ones.`, R`The number made of $3$ hundreds and $5$ ones is $35$.`, R`Three hundreds make $300$.`, R`Working out $400+50$ gives $450$.`]],
     ],
   },
   "so-sanh-tram": {
@@ -149,6 +155,7 @@ export const g2En: Record<string, LessonEn> = {
       [R`Compare $640$ and $604$.`, R`The number $640$ is bigger than $604$.`, R`Both have $6$ hundreds. The tens digit $4$ is bigger than the tens digit $0$.`],
       [R`Which number has $7$ hundreds and $8$ ones?`, R`That number is $708$.`, R`With no tens, the tens digit is $0$. Putting $700$ and $8$ together gives $708$.`],
       [R`What number comes right after $399$?`, R`The next number is $400$.`, R`The next number is that number plus $1$. Adding $1$ to $399$ gives $400$.`],
+      [R`Mai compares three-digit numbers: look at the hundreds first; if they are equal compare the tens, and only then the ones. Consider these statements:`, R`Statement a is false, b is false, c is true, d is true.`, R`Compare the hundreds first: $802$ has $8$ hundreds so it is bigger than $280$ with $2$ hundreds. The numbers $305$ and $350$ both have $3$ hundreds so we compare the tens, $0<5$. The number right after $399$ is $400$. The numbers $640$ and $604$ both have $6$ hundreds, and $4$ tens is more than $0$ tens, so $640>604$.`, [], [R`$280>802$ because the digit $8$ is bigger than the digit $2$.`, R`$640<604$.`, R`$305<350$ because the hundreds are equal and $0$ tens is less than $5$ tens.`, R`The number right after $399$ is $400$.`]],
     ],
   },
   "cong-tru-1000": {
@@ -170,6 +177,7 @@ export const g2En: Record<string, LessonEn> = {
       [R`Work out $562-238$.`, R`The difference is $324$.`, R`The ones borrow one ten: $12-8=4$. The tens become $5-3=2$, and the hundreds $5-2=3$.`],
       [R`A school has $416$ boys and $389$ girls. How many pupils are there altogether?`, R`The school has $805$ pupils.`, R`Ones $6+9=15$ carry $1$, tens $1+8+1=10$ carry $1$, hundreds $4+3+1=8$.`],
       [R`Work out $300+450-200$.`, R`The result is $550$.`, R`Work from left to right: $300+450=750$, then $750-200=550$.`],
+      [R`A school has $416$ boys and $389$ girls. When adding or subtracting numbers with several digits, we write them in columns and work from right to left. Consider these statements:`, R`Statement a is true, b is true, c is false, d is true.`, R`The total is $416+389=805$ and the boys outnumber the girls by $416-389=27$. We have $562-238=324$: the ones become $12-8=4$ after borrowing, the tens give $5-3=2$ and the hundreds give $5-2=3$, so it is not $334$. Columns must always line up the ones.`, [], [R`When adding a two-digit number to a three-digit number, the ones digits must be in the same column.`, R`There are $27$ more boys than girls.`, R`Working out $562-238$ gives $334$.`, R`The school has $805$ children in all.`]],
     ],
   },
   "gap-khuc": {
@@ -191,6 +199,7 @@ export const g2En: Record<string, LessonEn> = {
       [R`A triangle has three sides of $3$, $4$ and $5$ centimetres. What is its perimeter?`, R`The perimeter is $12$ centimetres.`, R`The perimeter is the total length of the sides. All three sides are in the same unit, so they can be added.`],
       [R`A $20$ centimetre segment has $6$ centimetres taken off. How much is left?`, R`There are $14$ centimetres left.`, R`Taking part of a segment away means finding the difference of two lengths in the same unit.`],
       [R`A broken line has three parts of $6$, $7$ and $9$ centimetres. How long is the whole broken line?`, R`The whole line is $22$ centimetres long.`, R`The length of a broken line is the sum of its parts: $6+7+9=22$.`],
+      [R`The broken line $ABCD$ has three segments: $AB=6$ cm, $BC=7$ cm and $CD=9$ cm. Consider these statements:`, R`Statement a is true, b is false, c is true, d is false.`, R`The length of the broken line is the sum of all three segments: $6+7+9=22$ cm, not just $6+7=13$ cm. The segments $BC$ and $CD$ together are $7+9=16$ cm. To add $2$ m and $50$ cm we must first use one unit, for example $200+50=250$ cm.`, [], [R`The whole broken line is $22$ cm long.`, R`The whole broken line is $13$ cm long.`, R`The two segments $BC$ and $CD$ are $16$ cm long together.`, R`We can add $2$ m and $50$ cm straight away to get $52$ without changing units.`]],
     ],
   },
   "met-cm": {
@@ -212,6 +221,7 @@ export const g2En: Record<string, LessonEn> = {
       [R`Change $400$ centimetres to metres.`, R`It is $4$ metres.`, R`Divide the number of centimetres by $100$. Four hundred centimetres is four metres.`],
       [R`A $1$ metre piece is joined to a $20$ centimetre piece. How many centimetres long is the whole piece?`, R`The whole piece is $120$ centimetres long.`, R`Change metres to centimetres before adding. One metre is $100$ centimetres, and $20$ more makes $120$.`],
       [R`A rope is $2$ metres long. Cut off $50$ centimetres. How many centimetres are left?`, R`There are $150$ centimetres left.`, R`Change $2$ metres to $200$ centimetres. Then $200-50=150$.`],
+      [R`One metre is $100$ centimetres. Changing metres to centimetres makes the number bigger and changing centimetres to metres makes it smaller. Consider these statements:`, R`Statement a is true, b is false, c is true, d is false.`, R`Changing $5$ m to centimetres: $5\times 100=500$ cm. Changing $400$ cm to metres needs division: $400:100=4$ m. A $2$ m rope is $200$ cm, and taking away $50$ cm leaves $150$ cm. The $1$ m piece and the $20$ cm piece must use one unit: $100+20=120$ cm, not $21$.`, [], [R`$5$ m equals $500$ cm.`, R`A piece of $1$ m joined to a piece of $20$ cm is $21$ cm long.`, R`A rope is $2$ m long and $50$ cm is cut off, so $150$ cm is left.`, R`To change $400$ cm to metres, multiply $400$ by $100$.`]],
     ],
   },
   "kg-lit": {
@@ -233,6 +243,7 @@ export const g2En: Record<string, LessonEn> = {
       [R`Each bottle holds $2$ litres of water. How many litres do five such bottles hold?`, R`They hold $10$ litres.`, R`Five equal bottles is five lots of $2$ litres, that is $10$ litres.`],
       [R`A bag of rice weighs $50$ kilograms and $18$ kilograms have been used. How many kilograms are left?`, R`There are $32$ kilograms left.`, R`Take $18$ from $50$, borrowing one ten for the ones, to get $32$.`],
       [R`Nga buys $3$ kilograms of rice and $2$ kilograms of sugar, then uses $1$ kilogram of rice. How many kilograms of rice and sugar are left?`, R`There are $4$ kilograms left.`, R`Together that is $3+2=5$ kilograms. Using $1$ kilogram leaves $5-1=4$.`],
+      [R`Kilograms (kg) are used to weigh heavy things and litres (l) to measure water. We only add or subtract measures with the same unit. Consider these statements:`, R`Statement a is true, b is true, c is false, d is false.`, R`The big can holds $10-4=6$ litres more. Five bottles hold $5\times 2=10$ litres. Rice that is used is taken away, so $50-18=32$ kg are left, not $68$ kg. Kilograms measure weight and litres measure water; they are different units so we do not add them.`, [], [R`A big can holds $10$ litres of water and a small can holds $4$ litres. The big can holds $6$ litres more.`, R`Each bottle holds $2$ litres, so five such bottles hold $10$ litres.`, R`A sack of rice weighs $50$ kg and $18$ kg has been used. $68$ kg is left.`, R`We can add $50$ kg of rice and $10$ litres of water to get $60$.`]],
     ],
   },
   "gio-phut": {
@@ -254,6 +265,7 @@ export const g2En: Record<string, LessonEn> = {
       [R`Lan studies from $7$ o'clock to $10$ o'clock. For how many hours does Lan study?`, R`Lan studies for $3$ hours.`, R`Take the starting time from the finishing time: $10-7=3$ hours.`],
       [R`The minute hand points at $3$. How many minutes have passed since the hour?`, R`$15$ minutes have passed.`, R`The numbers on the clock face are $5$ minutes apart, so the number $3$ stands for $15$ minutes.`],
       [R`One hour has $60$ minutes. How many minutes are in two hours?`, R`Two hours have $120$ minutes.`, R`Two hours are two times $60$ minutes: $60\times 2=120$.`],
+      [R`One hour has $60$ minutes and the numbers on a clock face are $5$ minutes apart. Consider these statements:`, R`Statement a is true, b is false, c is true, d is false.`, R`The numbers are $5$ minutes apart, so the number $6$ means $6\times 5=30$ minutes and the number $3$ means $3\times 5=15$ minutes. Half an hour is $60:2=30$ minutes. Two hours are $2\times 60=120$ minutes, not $100$.`, [], [R`Half an hour has $30$ minutes.`, R`When the minute hand points at $6$, $6$ minutes have passed.`, R`When the minute hand points at $3$, $15$ minutes have passed.`, R`Two hours have $100$ minutes.`]],
     ],
   },
   "hinh-khoi": {
@@ -275,6 +287,7 @@ export const g2En: Record<string, LessonEn> = {
       [R`There are $5$ cylinder-shaped milk cartons and $3$ sphere-shaped balls. How many solids are there altogether?`, R`There are $8$ solids altogether.`, R`Put the cylinders and the spheres together: $5+3=8$ solids.`],
       [R`A cylinder has $2$ circular ends. How many ends do four cylinders have altogether?`, R`They have $8$ ends altogether.`, R`Four solids with $2$ ends each is four lots of $2$, that is $8$.`],
       [R`There are $4$ spheres and $6$ cylinders. How many more cylinders than spheres are there?`, R`There are $2$ more cylinders.`, R`Take the number of spheres from the number of cylinders: $6-4=2$.`],
+      [R`A cylinder has $2$ circular bases. A quadrilateral is a closed shape with $4$ straight sides and $4$ corners. Consider these statements:`, R`Statement a is false, b is true, c is false, d is true.`, R`Every closed shape with $4$ straight sides is a quadrilateral, even when it is squashed. Two quadrilaterals have $2\times 4=8$ corners. Four cylinders have $4\times 2=8$ bases, not $4$. There are $6-4=2$ more cylinders than spheres, not $6+4=10$.`, [], [R`With $4$ spheres and $6$ cylinders, there are $10$ more cylinders than spheres.`, R`Two separate quadrilaterals have $8$ corners in all.`, R`Four cylinders have $4$ bases in all.`, R`A squashed quadrilateral is still a quadrilateral.`]],
     ],
   },
   "bieu-do-tranh": {
@@ -296,6 +309,7 @@ export const g2En: Record<string, LessonEn> = {
       [R`The pen row shows $7$ pens and the ruler row shows $7$ rulers. Which row has more?`, R`The two rows are equal.`, R`Both rows have $7$ pictures, so the numbers are the same.`],
       [R`Three rows show $2$, $4$ and $6$ flowers. How many more flowers does the biggest row have than the smallest?`, R`It has $4$ more flowers.`, R`The biggest row has $6$ flowers and the smallest has $2$; the difference is $4$.`],
       [R`The apple row shows $9$ apples and the orange row shows $4$ oranges. How many more oranges must be drawn so the rows are equal?`, R`Draw $5$ more oranges.`, R`Oranges are $9-4=5$ fewer than apples, so draw $5$ more oranges.`],
+      [R`A picture chart has three rows; each picture is one animal and the pictures are the same size and lined up: the cat row has $3$ pictures, the dog row has $5$ and the rabbit row has $9$. Consider these statements:`, R`Statement a is false, b is true, c is false, d is true.`, R`Each picture is one animal, so cats and dogs make $3+5=8$. There are $5-3=2$ more dogs than cats, not $3$. There are $9-3=6$ more rabbits than cats and $9-5=4$ more than dogs, not $5$.`, [], [R`There are $5$ more rabbits than dogs.`, R`There are $8$ cats and dogs in all.`, R`There are $3$ more dogs than cats.`, R`There are $6$ more rabbits than cats.`]],
     ],
   },
 };

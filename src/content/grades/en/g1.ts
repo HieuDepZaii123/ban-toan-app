@@ -23,6 +23,7 @@ export const g1En: Record<string, LessonEn> = {
       [R`Which number comes right before $6$?`, R`The number before it is $5$.`, R`The number right before a number is that number take away $1$. Before $6$ comes $5$.`],
       [R`Count to $3$, then count $1$ more. What number do you get?`, R`You get $4$.`, R`Counting one more is one step along the numbers. From $3$ to $4$.`],
       [R`Count backwards from $9$: $9$, $8$, then which number?`, R`Then comes $7$.`, R`When you count backwards, each step takes away $1$. After $8$ comes $7$.`],
+      [R`Binh counts the apples on the table in the order $1$, $2$, $3$ and so on up to $10$. Consider these statements about Binh's counting:`, R`Statement a is true, b is false, c is true, d is false.`, R`The number after is exactly $1$ more than the one before, so after $6$ comes $7$ and before $4$ comes $3$. Counting backwards takes away $1$ each step, so after $5$ comes $4$, not $6$.`, [], [R`Counting $8$ and then counting $1$ more gives $9$.`, R`The number right before $4$ is $5$.`, R`The number right after $6$ is $7$.`, R`Counting backwards from $5$, the next number is $6$.`]],
     ],
   },
   "so-sanh": {
@@ -44,6 +45,7 @@ export const g1En: Record<string, LessonEn> = {
       [R`Are the number right after $3$ and the number right before $5$ the same number?`, R`Yes. Both ways give the number $4$.`, R`The number after $3$ is $3$ plus $1$. The number before $5$ is $5$ take away $1$. Both answers are $4$.`],
       [R`Which is smaller, $1$ or $10$?`, R`The number $1$ is smaller than $10$.`, R`The number $1$ comes before $10$. A number that comes earlier is smaller.`],
       [R`Lan has $6$ sweets and Hoa has $9$ sweets. How many more sweets does Hoa have than Lan?`, R`Hoa has $3$ more sweets than Lan.`, R`Take the smaller number from the bigger one to see how many more: $9-6=3$.`],
+      [R`Lan has $6$ sweets, Hoa has $9$ sweets and Nam has $6$ sweets. Consider these statements:`, R`Statement a is false, b is true, c is true, d is false.`, R`Hoa has $9-6=3$ more than Lan. Lan and Nam both have $6$, so they are equal and neither has more. The pointed end of the sign points to the smaller number, so $6<9$ is correct and $6>9$ has the sign the wrong way round.`, [], [R`Writing $6>9$ is correct.`, R`Lan and Nam have the same number of sweets.`, R`Hoa has $3$ more sweets than Lan.`, R`Lan has more sweets than Nam.`]],
     ],
   },
   "so-0": {
@@ -65,6 +67,7 @@ export const g1En: Record<string, LessonEn> = {
       [R`Work out $4-0$.`, R`The difference is $4$.`, R`Taking no apples away leaves all $4$ apples.`],
       [R`Work out $6-6$.`, R`The difference is $0$.`, R`Taking all $6$ away leaves nothing, which is $0$.`],
       [R`A basket has $0$ oranges. Put in $7$ more oranges. How many oranges are in the basket?`, R`The basket has $7$ oranges.`, R`The basket had none, so after adding $7$ oranges it has $0+7=7$.`],
+      [R`There are $3$ apples on a plate. Ha eats all $3$ apples. Consider these statements about the plate of apples and the number $0$:`, R`Statement a is false, b is true, c is false, d is true.`, R`Eating all $3$ apples leaves $3-3=0$, and $0$ is still a number that says there is nothing. Taking away $0$ changes nothing, so $7-0=7$, but $3-3$ takes everything away, so it is $0$, not $3$.`, [], [R`The number $0$ is not a number.`, R`After Ha eats, there are $0$ apples left on the plate.`, R`Working out $3-3$ gives $3$.`, R`Working out $7-0$ gives $7$.`]],
     ],
   },
   "tach-gop": {
@@ -86,6 +89,7 @@ export const g1En: Record<string, LessonEn> = {
       [R`What do $4$ and $4$ make together?`, R`They make $8$.`, R`Count on four steps from $4$ to reach $8$.`],
       [R`The number $10$ splits into $7$ and what?`, R`It splits into $7$ and $3$.`, R`Seven and three together make exactly ten.`],
       [R`There are $3$ blue marbles, $2$ red marbles and $4$ yellow marbles. How many marbles are there when you put them together?`, R`There are $9$ marbles.`, R`Put the three groups together by adding: $3+2=5$, then $5+4=9$.`],
+      [R`Mai has $5$ sweets and holds them in her two hands: $2$ in her left hand and the rest in her right hand. Consider these statements about splitting and joining numbers:`, R`Statement a is false, b is true, c is true, d is false.`, R`The right hand holds $5-2=3$ sweets, not $2$. A number can be split in many ways: $4+1=5$ and $3+2=5$ are both right. Joining $4$ and $4$ gives $8$, not $7$, and $7+3=10$ so splitting $10$ into $7$ and $3$ is correct.`, [], [R`Joining $4$ and $4$ gives $7$.`, R`The number $5$ can be split into $4$ and $1$, and also into $3$ and $2$.`, R`The number $10$ can be split into $7$ and $3$.`, R`Mai holds $2$ sweets in her right hand.`]],
     ],
   },
   "cong-10": {
@@ -107,6 +111,7 @@ export const g1En: Record<string, LessonEn> = {
       [R`Work out $6+4$.`, R`The sum is $10$.`, R`Putting $6$ and $4$ together still stays within $10$. The sum is exactly $10$.`],
       [R`There is $1$ fish, and $5$ more come. How many fish are there altogether?`, R`There are $6$ fish altogether.`, R`Adding puts both groups of fish together. One and five more make six.`],
       [R`Work out $2+3+4$.`, R`The sum is $9$.`, R`Add the first two numbers: $2+3=5$. Then $5+4=9$.`],
+      [R`Ha has $3$ oranges and her mother gives her $2$ more. Consider these statements about addition:`, R`Statement a is true, b is false, c is false, d is true.`, R`Putting $3$ and $2$ together gives $3+2=5$. When counting on from $3$ you must take two full steps, $4$ and then $5$, so you do not stop at $4$. The sum $4+3$ is $7$, not $8$, and $6+4=10$ is correct.`, [], [R`Working out $6+4$ gives $10$.`, R`Working out $4+3$ gives $8$.`, R`For $3+2$, count $3$ and then count on $4$ and stop, so $3+2=4$.`, R`Ha has $5$ oranges in all.`]],
     ],
   },
   "tru-10": {
@@ -128,6 +133,7 @@ export const g1En: Record<string, LessonEn> = {
       [R`Work out $10-6$.`, R`The difference is $4$.`, R`From $10$ take away $6$ leaves $4$. This subtraction stays within $10$.`],
       [R`You have $5$ sweets and eat all $5$. How many are left?`, R`There are $0$ sweets left.`, R`Taking away the whole group leaves nothing. The difference is $0$.`],
       [R`Work out $10-3-2$.`, R`The difference is $5$.`, R`Take away from left to right: $10-3=7$, then $7-2=5$.`],
+      [R`Tuan has $7$ marbles and gives $3$ to a friend. Consider these statements about subtraction:`, R`Statement a is false, b is true, c is true, d is false.`, R`Giving away $3$ takes marbles away, so Tuan has $7-3=4$ left, not $10$ as adding would give. Checking with $4+3=7$ is correct. The answer to $10-6$ must be $4$ because $4+6=10$, so $6$ is wrong.`, [], [R`Working out $10-6$ gives $6$.`, R`Tuan has $4$ marbles left.`, R`From $7-3=4$ we can check that $4+3=7$.`, R`Tuan has $10$ marbles left.`]],
     ],
   },
   chuc: {
@@ -149,6 +155,7 @@ export const g1En: Record<string, LessonEn> = {
       [R`Work out $50+7$.`, R`The sum is $57$.`, R`Five tens and $7$ more ones. Putting the two places together gives $57$.`],
       [R`Work out $20+30$.`, R`The sum is $50$.`, R`Add the tens together. Two tens and three more tens make five tens.`],
       [R`How many tens are in the number $40$?`, R`The number $40$ has $4$ tens.`, R`Each ten is $10$. Four tens make $40$, so $40$ has $4$ tens.`],
+      [R`Mai ties sticks into bundles of $10$ sticks each, called a ten. Consider these statements about tens and ones:`, R`Statement a is true, b is false, c is true, d is true.`, R`In $34$ the digit $3$ is in the tens place and the digit $4$ is in the ones place, so it is $3$ tens and $4$ ones, that is $30+4$. Two tens is $2\times 10=20$ and $50+7=57$ are right; only the statement that swaps the two digits of $34$ is wrong.`, [], [R`The digit $3$ in the number $34$ means $3$ tens, which is $30$.`, R`The number $34$ is made of $4$ tens and $3$ ones.`, R`Two tens make $20$.`, R`Working out $50+7$ gives $57$.`]],
     ],
   },
   "so-sanh-chuc": {
@@ -170,6 +177,7 @@ export const g1En: Record<string, LessonEn> = {
       [R`Compare $61$ and $67$.`, R`The number $67$ is bigger than $61$.`, R`Both numbers have $6$ tens, so compare the ones. The number $7$ is bigger than $1$.`],
       [R`Which number is three tens and seven ones?`, R`That number is $37$.`, R`Three tens is $30$, and $7$ more ones makes $37$.`],
       [R`How many more is $90$ than $70$?`, R`It is $20$ more.`, R`Take the smaller number from the bigger one: $90-70=20$. Nine tens is two tens more than seven tens.`],
+      [R`Mai compares two-digit numbers on number cards: look at the tens first, and look at the ones only when the tens are equal. Consider these statements about the results:`, R`Statement a is false, b is true, c is false, d is true.`, R`The numbers $46$ and $38$ have different tens, so we compare tens: $4$ tens is more than $3$ tens, so $46>38$ even though $8$ is bigger than $6$. The numbers $61$ and $67$ both have $6$ tens, so we compare ones, $1<7$. The number $52$ has $5$ tens so it is bigger than $25$.`, [], [R`$52<25$.`, R`$61<67$.`, R`$38>46$ because the digit $8$ is bigger than the digit $6$.`, R`$46>38$ because $4$ tens is more than $3$ tens.`]],
     ],
   },
   "cong-khong-nho": {
@@ -191,6 +199,7 @@ export const g1En: Record<string, LessonEn> = {
       [R`Work out $50+30$.`, R`The sum is $80$.`, R`Two whole tens numbers are added by their tens. Five tens and three more tens make eight tens.`],
       [R`Work out $14+5$.`, R`The sum is $19$.`, R`Only the ones change. The sum $4+5$ is $9$, not yet $10$.`],
       ["Work out $35+42$.", "The sum is $77$.", "Neither the ones $5+2$ nor the tens $3+4$ need carrying."],
+      [R`Binh works out $42+35$ by writing the numbers in columns: ones under ones, tens under tens. Consider these statements:`, R`Statement a is false, b is true, c is true, d is false.`, R`The ones add as $2+5=7$ and the tens add as $4+3=7$, so $42+35=77$, not $12$ in the tens. For $14+5$ the $5$ must go in the same column as the digit $4$ to get $19$; writing it in the wrong column adds the wrong places.`, [], [R`When working out $14+5$, writing $5$ in the same column as the digit $1$ still gives the right result.`, R`The result of $42+35$ is $77$.`, R`The ones column adds up to $2+5=7$.`, R`The tens column adds up to $4+3=12$.`]],
     ],
   },
   "tru-khong-nho": {
@@ -212,6 +221,7 @@ export const g1En: Record<string, LessonEn> = {
       [R`Work out $90-40$.`, R`The difference is $50$.`, R`Take the tens away from each other. Nine tens take away four tens leaves five tens.`],
       [R`Work out $29-6$.`, R`The difference is $23$.`, R`Only the ones change. The difference $9-6$ is $3$, and the tens stay the same.`],
       ["Work out $75-23$.", "The difference is $52$.", "Subtract the ones $5-3$ and the tens $7-2$ without borrowing."],
+      [R`Nam works out subtractions with no borrowing by writing the numbers in columns and subtracting the ones first and then the tens. Consider these statements:`, R`Statement a is false, b is true, c is false, d is true.`, R`For $57-24$ we have $7-4=3$ in the ones and $5-2=3$ in the tens, so the result is $33$. For $68-35$ we must also subtract the ones $8-5=3$, so it is $33$, not $30$. And $90-40=50$ is correct.`, [], [R`Working out $68-35$ gives $30$.`, R`Working out $90-40$ gives $50$.`, R`For $57-24$, the tens column gives $5-2=7$.`, R`For $57-24$, the ones column gives $7-4=3$.`]],
     ],
   },
   "hinh-quen": {
@@ -233,6 +243,7 @@ export const g1En: Record<string, LessonEn> = {
       [R`How many sides do three triangles have altogether?`, R`They have $9$ sides altogether.`, R`Each triangle has three sides. Three shapes means three lots of three.`],
       [R`How many sides do two rectangles have altogether?`, R`They have $8$ sides altogether.`, R`Each rectangle has four sides. Two shapes means adding four and four.`],
       [R`There are $3$ triangles and $2$ circles. How many more triangles than circles are there?`, R`There is $1$ more triangle.`, R`Take the number of circles from the number of triangles: $3-2=1$.`],
+      [R`Binh draws these shapes: one triangle, one square and one circle. Consider these statements about the shapes:`, R`Statement a is true, b is true, c is false, d is false.`, R`A square has $4$ equal sides and a triangle has $3$ sides, so the two shapes have $3+4=7$ sides, not $8$. Turning a shape does not change its number of sides, so its name stays the same. A circle has only a curved edge and no straight sides.`, [], [R`A circle has no straight sides.`, R`A square has $4$ sides of equal length.`, R`If you turn a triangle upside down it is no longer a triangle.`, R`One triangle and one square have $8$ sides in all.`]],
     ],
   },
   "do-cm": {
@@ -254,6 +265,7 @@ export const g1En: Record<string, LessonEn> = {
       [R`A ruler is $20$ centimetres long and a pen is $15$ centimetres long. How much longer is the ruler?`, R`The ruler is $5$ centimetres longer.`, R`The difference of the two measurements gives how much longer.`],
       [R`One hand span is $10$ centimetres. How long are two hand spans end to end?`, R`They are $20$ centimetres long.`, R`Two lots of the same length means adding the two measurements.`],
       [R`A pencil is $12$ centimetres long. Cut off $5$ centimetres. How long is the pencil now?`, R`The pencil is $7$ centimetres long.`, R`Cutting off means taking away, so subtract: $12-5=7$.`],
+      [R`Ha puts one end of a pencil level with the $0$ mark of a ruler and reads the mark $12$ at the other end. An eraser is $3$ cm long. Consider these statements:`, R`Statement a is true, b is true, c is false, d is false.`, R`With one end at $0$ and the other at $12$ the pencil is $12$ cm long, which is $12-3=9$ cm more than the eraser, not $12+3=15$ cm. If the end is at the mark $1$ the pencil is only $12-1=11$ cm long.`, [], [R`The pencil is $12$ cm long.`, R`The pencil is $9$ cm longer than the eraser.`, R`The pencil is $15$ cm longer than the eraser.`, R`If the end of the pencil is at the mark $1$ and the other end is still read at the mark $12$, the pencil is $12$ cm long.`]],
     ],
   },
   "xem-gio": {
@@ -275,6 +287,7 @@ export const g1En: Record<string, LessonEn> = {
       [R`How many hours is it from $1$ o'clock to $4$ o'clock?`, R`It is $3$ hours.`, R`The difference between two exact hours on the clock face is the length of time.`],
       [R`It is now $9$ o'clock. What time is it $1$ hour later?`, R`It is $10$ o'clock.`, R`One more exact hour means moving on to the next number on the clock face.`],
       [R`Nam gets to school at $7$ o'clock and goes home at $11$ o'clock. How many hours is Nam at school?`, R`Nam is at school for $4$ hours.`, R`Take the time he arrives from the time he leaves: $11-7=4$.`],
+      [R`Nam gets to school at exactly $7$ o'clock and leaves at exactly $11$ o'clock. The short hand shows the hour and the long hand shows the minutes. Consider these statements:`, R`Statement a is false, b is false, c is true, d is true.`, R`At an exact hour the long hand points at $12$ and the short hand points at the hour, which is $7$. Nam is at school from $7$ to $11$, which is $11-7=4$ hours; we do not add the two times to get $18$.`, [], [R`At exactly $7$ o'clock, the short hand points at $12$.`, R`Nam is at school for $18$ hours.`, R`At exactly $7$ o'clock, the long hand points at $12$.`, R`Nam is at school for $4$ hours.`]],
     ],
   },
   "xem-lich": {
@@ -296,6 +309,7 @@ export const g1En: Record<string, LessonEn> = {
       [R`April, month $4$, has $30$ days. After $12$ days have passed, how many days are left?`, R`There are $18$ days left.`, R`Take the days that have passed away from the days in the month.`],
       [R`In one week, $3$ days have passed. How many days are left in the week?`, R`There are $4$ days left.`, R`A week has seven days. Seven take away the three days that have passed leaves four days.`],
       [R`Monday is the $5$th. What date is Saturday of the same week?`, R`Saturday is the $10$th.`, R`From Monday to Saturday is $5$ days, so $5+5=10$.`],
+      [R`Month $4$ has $30$ days. Today is the $12$th of month $4$, and Monday of this week is the $5$th. Consider these statements:`, R`Statement a is false, b is true, c is true, d is false.`, R`A week has $7$ days, so two weeks have $2\times 7=14$ days. Month $4$ has $30-12=18$ days left, not $30+12=42$. From Monday the $5$th to Saturday is $5$ more days, so it is the $10$th. Some months have $31$ days, so not every month has $30$ days.`, [], [R`Every month has $30$ days.`, R`The Saturday of the same week as Monday the $5$th is the $10$th.`, R`Two weeks have $14$ days.`, R`From today to the end of month $4$ there are $42$ days left.`]],
     ],
   },
 };
