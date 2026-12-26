@@ -5,13 +5,33 @@ import { loadMisses } from "../lib/missBook.ts";
 import { A } from "../lib/route.tsx";
 import { useSlice } from "../lib/store.ts";
 import { t } from "../lib/text.ts";
-import { daysUntil, pickTopic, readPlan, writePlan, type PlanGrade, type TodayPlan } from "../lib/todayPlan.ts";
+import { daysUntil, examWithinWeek, loopSteps, pickTopic, readPlan, writePlan, type PlanGrade, type StepState, type TodayPlan } from "../lib/todayPlan.ts";
+import { EXAM_KEY, readExamRows } from "../parent/report.ts";
 import { RecallList } from "../study/RecallList.tsx";
 import { PageFrame } from "../ui/PageFrame.tsx";
 import { useLang } from "../ui/useLang.ts";
 import "./today.css";
 
 const GRADES: PlanGrade[] = ["10", "11", "12"];
+const RING = 2 * Math.PI * 24;
+
+function readExamThisWeek(): boolean {
+  try {
+    return examWithinWeek(readExamRows(localStorage.getItem(EXAM_KEY)), Date.now());
+  } catch {
+    return false;
+  }
+}
+
+/** Chấm tròn trước tên mỗi bước: dấu tích khi xong, viền đậm cho bước đang làm. */
+function StepDot({ state, n, lang }: { state: StepState; n: number; lang: "vi" | "en" }) {
+  const label = state === "done" ? t(lang, "Đã xong", "Done") : state === "now" ? t(lang, "Đang làm", "Up next") : t(lang, "Chưa làm", "Not yet");
+  return (
+    <span className={`today-dot is-${state}`} role="img" aria-label={label}>
+      {state === "done" ? "✓" : n}
+    </span>
+  );
+}
 
 /**
  * Màn Hôm nay: vòng học hằng ngày khoảng 20 phút. Một bài gợi ý, vài câu luyện, ôn lại chỗ sai,
@@ -39,6 +59,17 @@ export function TodayPage() {
   const misses = drillMisses + sheetMisses;
   const days = daysUntil(plan.exam);
   const goalDone = Math.min(daily.count, DAILY_GOAL);
+  const [examThisWeek] = useState(readExamThisWeek);
+  const lessonDone = topic ? Object.keys(right).some((key) => key.startsWith(`${topic.id}:`)) : false;
+  const steps = loopSteps({ lessonDone, goalDone, goal: DAILY_GOAL, misses, examThisWeek });
+  const left = steps.filter((state) => state !== "done").length;
+  const nowIndex = steps.indexOf("now");
+  const next = [
+    { href: topic ? `/t/${topic.id}` : "/kien-thuc", vi: "Mở bài hôm nay", en: "Open today's lesson" },
+    { href: "/luyen", vi: "Làm vài câu luyện", en: "Do a few questions" },
+    { href: "/so-loi", vi: "Ôn câu còn sai", en: "Review your misses" },
+    { href: "/thi-thu", vi: "Làm đề thi thử", en: "Take a mock exam" },
+  ][nowIndex];
 
   return (
     <PageFrame
@@ -50,6 +81,36 @@ export function TodayPage() {
         "About 20 minutes: one short lesson, a few questions on your own, then the spots you still miss. Every solution needs a reason.",
       )}
     >
+      <section className="today-card today-ring" aria-labelledby="today-ring">
+        <svg width="64" height="64" viewBox="0 0 58 58" aria-hidden="true">
+          <circle cx="29" cy="29" r="24" className="ring-track" />
+          <circle
+            cx="29"
+            cy="29"
+            r="24"
+            className="ring-fill"
+            strokeDasharray={RING}
+            strokeDashoffset={RING * (1 - goalDone / DAILY_GOAL)}
+            transform="rotate(-90 29 29)"
+          />
+          <text x="29" y="34" textAnchor="middle">{goalDone}</text>
+        </svg>
+        <div>
+          <h2 id="today-ring">{t(lang, `${goalDone} trên ${DAILY_GOAL} câu đúng hôm nay`, `${goalDone} of ${DAILY_GOAL} correct today`)}</h2>
+          <p className="lecture-note">
+            {streaks > 0 ? t(lang, `Chuỗi ${streaks} ngày liên tiếp. `, `${streaks}-day streak. `) : ""}
+            {left === 0
+              ? t(lang, "Bạn đã xong cả 4 bước hôm nay.", "You've finished all 4 steps today.")
+              : t(lang, `Còn ${left} trên 4 bước.`, `${left} of 4 steps left.`)}
+          </p>
+          {next ? (
+            <A className="today-next" href={next.href}>
+              {t(lang, next.vi, next.en)} →
+            </A>
+          ) : null}
+        </div>
+      </section>
+
       <ol className="today-steps">
         <li className="today-card today-plan">
           <h2>{t(lang, "Kỳ thi của bạn", "Your exam")}</h2>
@@ -87,8 +148,11 @@ export function TodayPage() {
           </p>
         </li>
 
-        <li className="today-card">
-          <h2>{t(lang, "1. Bài hôm nay", "1. Today's lesson")}</h2>
+        <li className={`today-card is-${steps[0]}`} aria-current={steps[0] === "now" ? "step" : undefined}>
+          <h2>
+            <StepDot state={steps[0] ?? "todo"} n={1} lang={lang} />
+            {t(lang, "Bài hôm nay", "Today's lesson")}
+          </h2>
           {topic ? (
             <A className="continue" href={`/t/${topic.id}`}>
               <span>{lastId === topic.id ? t(lang, "Học tiếp", "Continue") : t(lang, "Gợi ý cho bạn", "Suggested for you")}</span>
@@ -101,8 +165,11 @@ export function TodayPage() {
           )}
         </li>
 
-        <li className="today-card">
-          <h2>{t(lang, "2. Tự làm vài câu", "2. A few questions on your own")}</h2>
+        <li className={`today-card is-${steps[1]}`} aria-current={steps[1] === "now" ? "step" : undefined}>
+          <h2>
+            <StepDot state={steps[1] ?? "todo"} n={2} lang={lang} />
+            {t(lang, "Tự làm vài câu", "A few questions on your own")}
+          </h2>
           <p>
             {t(lang, `Hôm nay: ${goalDone}/${DAILY_GOAL} câu đúng.`, `Today: ${goalDone}/${DAILY_GOAL} correct.`)}
             {streaks > 0 ? t(lang, ` Chuỗi ${streaks} ngày liên tiếp.`, ` ${streaks}-day streak.`) : ""}
@@ -114,8 +181,11 @@ export function TodayPage() {
           </p>
         </li>
 
-        <li className="today-card">
-          <h2>{t(lang, "3. Ôn lại chỗ còn sai", "3. Review what you missed")}</h2>
+        <li className={`today-card is-${steps[2]}`} aria-current={steps[2] === "now" ? "step" : undefined}>
+          <h2>
+            <StepDot state={steps[2] ?? "todo"} n={3} lang={lang} />
+            {t(lang, "Ôn lại chỗ còn sai", "Review what you missed")}
+          </h2>
           <p>
             {misses === 0
               ? t(lang, "Chưa có câu sai nào cần ôn.", "No misses to review yet.")
@@ -128,8 +198,11 @@ export function TodayPage() {
           </p>
         </li>
 
-        <li className="today-card">
-          <h2>{t(lang, "4. Thi thử trong tuần", "4. A mock exam this week")}</h2>
+        <li className={`today-card is-${steps[3]}`} aria-current={steps[3] === "now" ? "step" : undefined}>
+          <h2>
+            <StepDot state={steps[3] ?? "todo"} n={4} lang={lang} />
+            {t(lang, "Thi thử trong tuần", "A mock exam this week")}
+          </h2>
           <p>{t(lang, "Mỗi tuần một đề để thấy điểm của bạn đang lên hay xuống.", "One paper a week shows whether your score is rising.")}</p>
           <p className="today-links">
             <A className="practice-link" href="/thi-thu">{t(lang, "Làm đề thi thử", "Take a mock exam")}</A>
