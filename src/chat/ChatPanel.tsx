@@ -1,5 +1,5 @@
 import "./tutorLayout.css";
-﻿import { localReply } from "./localTutor.ts";
+import { localReply } from "./localTutor.ts";
 import { useEffect, useRef, useState } from "react";
 import { routePath } from "../lib/langPath.ts";
 import { A } from "../lib/route.tsx";
@@ -16,6 +16,9 @@ import { PhotoStudio, type StudioStart } from "./PhotoStudio.tsx";
 import { usePremium } from "../premium/license.ts";
 import { appliedExamples } from "./appliedExamples.ts";
 import { TOPIC_QUICK, topicById } from "./tutorCopy.ts";
+import { useSlice } from "../lib/store.ts";
+import { skills, topics } from "./adaptiveTasks.ts";
+import { coach, commands, defaults, loadProfile, recommend, storageKey, type Round, type Profile, type Action } from "./personalCoach.ts";
 
 type Turn = { role: "user" | "assistant"; content: string };
 type TutorMode = "hint" | "solve" | "check";
@@ -91,19 +94,17 @@ function loadHistory(): Turn[] {
   }
 }
 
-export function ChatPanel({ onClose, question }: { onClose: () => void; question?: {text:string} | undefined }) {
+export function ChatPanel({ onClose, question }: { onClose: () => void; question?: {text:string;guide?:boolean} | undefined }) {
   const lang = useLang();
   const { path } = useRoute();
   const studying = topicById(sheetId(routePath(path)));
   const examples = studying && lang === "vi" ? TOPIC_QUICK[studying.id] : (lang === "en" ? QUICK_EN : QUICK);
   const [turns, setTurns] = useState<Turn[]>(loadHistory);
-  const [draft, setDraft] = useState("");
+  const [questionDraft, setQuestionDraft] = useState("");
+  const [practiceDraft, setPracticeDraft] = useState("");
   const [review,setReview]=useState<{image:string;checked:string|null}|null>(null);
   const reviewing=!!review;
-  const pending=!!review && (review.checked!==draft || !draft.trim() || draft.length>1500);
-  useEffect(()=>{
-    if (question) setDraft(old=>old.includes(question.text) ? old : [old,question.text].filter(Boolean).join("\n"));
-  },[question]);
+  const pending=!!review && (review.checked!==questionDraft || !questionDraft.trim() || questionDraft.length>1500);
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState("");
   const [premiumAsk, setPremiumAsk] = useState(false);
@@ -130,10 +131,75 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
   const selected = activities.find(a => a[0] === activity)!;
   const quick = activity === "guide" ? ["3x − 7 = 8", "x² − 5x + 6 = 0", "2/3 + 1/4"]
     : activity === "ask" ? examples
-    : (lang === "vi" ? ["Phân số", "Phương trình bậc hai", "Xác suất"] : ["Fractions", "Quadratic equations", "Probability"]);
-  const [grade, setGrade] = useState("");
-  const [goal, setGoal] = useState("foundation");
-  const [minutes, setMinutes] = useState(30);
+    : skills.map(key=>topics[key][lang==="en"?1:0]);
+  const [saved]=useState(loadProfile);
+  const [profile,setProfile]=useState<Profile>(saved??defaults);
+  const {grade,goal,minutes,style}=profile;
+  const [remember,setRemember]=useState(!!saved);
+  const [storageIssue,setStorageIssue]=useState(false);
+  const [round,setRound]=useState<Round>();
+  const [session,setSession]=useState<Turn[]>([]);
+  const learning=offline && activity!=="ask" && activity!=="guide" && !review;
+  const draft=learning?practiceDraft:questionDraft;
+  const setDraft=learning?setPracticeDraft:setQuestionDraft;
+  const visible=learning?session:turns;
+  const wrong=useSlice(data=>data.wrong);
+  const suggestion=recommend(profile,studying?.id,wrong,lang==="en");
+  const suggested=topics[suggestion.skill][lang==="en"?1:0];
+  useEffect(()=>{
+    function onStorage(event:StorageEvent){
+      if(event.key!==null && event.key!==storageKey)return;
+      if(event.storageArea && event.storageArea!==localStorage)return;
+      // A second tab may have removed consent. Never write the old profile back.
+      if(event.newValue===null){
+        setRemember(false);
+        setProfile(defaults);
+        setPracticeDraft("");
+        setSession([]);
+        setRound(undefined);
+      }
+    }
+    window.addEventListener("storage",onStorage);
+    return ()=>window.removeEventListener("storage",onStorage);
+  },[]);
+  function updateProfile(p:Profile,keep=remember){
+    setProfile(p);
+    try {
+      if(keep)localStorage.setItem(storageKey,JSON.stringify({...p,v:1}));
+      else if(remember)localStorage.removeItem(storageKey);
+      setRemember(keep);
+      setStorageIssue(false);
+    }catch{
+      setStorageIssue(true);
+    }
+  }
+  function changeActivity(key:string){
+    setActivity(key);
+    setPracticeDraft("");
+    setRound(undefined);
+    setSession([]);
+    setNote("");
+  }
+  function practice(input:string,key=activity){
+    const response=coach(profile,round,input,key,lang==="en");
+    if(!response){
+      setNote(t(lang,"Cho buổi học này, hãy chọn một chủ đề trong Bài mẫu. Với đề riêng, chọn Trả lời câu hỏi.","Choose a topic from Examples for this session. For your own problem, choose Questions and answers."));
+      return;
+    }
+    updateProfile(response.profile);
+    setRound(response.round);
+    setSession(items=>[...items,{role:"user" as const,content:input},{role:"assistant" as const,content:response.reply}].slice(-12));
+    setNote("");
+    setPracticeDraft("");
+    box.current?.focus();
+  }
+  const actions:Action[]=round?.stage==="open"?["hint"]:["next"];
+  const canSummarize=round?.stage==="open" && round.completed===round.target;
+  if(round?.stage==="open" && round.misses)actions.push("next");
+  if(round && round.stage!=="plan" && !canSummarize){
+    if(round.level>1)actions.push("easier");
+    if(round.level<3)actions.push("harder");
+  }
   const [photo, setPhoto] = useState<string | null>(null);
   const [studio, setStudio] = useState<StudioStart | null>(null);
   /** Small copies of photos sent this session, shown in the log (not saved: photos stay off the device's storage). */
@@ -151,9 +217,18 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
   useEffect(()=>{if(reviewing)box.current?.focus()},[reviewing]);
   const scroller = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    box.current?.focus();
-  }, []);
+  const [lastQuestion,setLastQuestion]=useState<typeof question>();
+  if(question!==lastQuestion){
+    setLastQuestion(question);
+    if(question){
+      setQuestionDraft(old=>old.includes(question.text) ? old : [old,question.text].filter(Boolean).join("\n"));
+      if(question.guide || learning){
+        setTutorMode("hint");
+        changeActivity(question.guide?"guide":"ask");
+      }
+    }
+  }
+  useEffect(()=>{box.current?.focus();},[question]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -167,8 +242,10 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
 
   useEffect(() => {
     try { localStorage.setItem(HISTORY, JSON.stringify(turns)); } catch { /* ignore */ }
-    scroller.current?.scrollTo({ top: scroller.current.scrollHeight });
   }, [turns, busy]);
+  useEffect(()=>{
+    scroller.current?.scrollTo({top:scroller.current.scrollHeight});
+  },[visible,busy,note]);
 
   function premiumOnly(): void {
     setPremiumAsk(true);
@@ -182,13 +259,17 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
     }
     if (next !== "hint" && !isPremium) return premiumOnly();
     setTutorMode(next);
-    if (next !== "hint") setActivity("ask");
+    if (next !== "hint") changeActivity("ask");
     setNote("");
   }
 
   /** Open a chosen, pasted or dropped picture in the studio for cropping. */
   function openPhoto(file: Blob | undefined | null): void {
     if(review)return;
+    if(learning){
+      setNote(t(lang,"Để hỏi bằng ảnh, chọn Trả lời câu hỏi.","Choose Questions and answers to ask about a photo."));
+      return;
+    }
     if (busy) return;
     if (!file) return;
     if (!offline && !isPremium) return premiumOnly();
@@ -217,6 +298,7 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
     const attached = text === undefined ? photo : null;
     const content = typed || (attached ? t(lang, "Đề bài trong ảnh.", "The problem is in the photo.") : "");
     if (!content || busy || pending || (review && text!==undefined)) return;
+    if(learning)return practice(content);
     const localMode = !offline && (mock || url.trim() !== "");
     if (localMode && usedToday() >= LOCAL_LIMIT) {
       setNote(t(lang, `Hết ${LOCAL_LIMIT} tin mẫu hôm nay. Mai tiếp, hoặc bỏ chế độ mẫu để dùng máy chủ.`, `The ${LOCAL_LIMIT} sample messages for today are used.`));
@@ -274,7 +356,7 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
             mode: sentMode,
             language: lang,
             activity,
-            learner: { grade: grade ? Number(grade) : undefined, goal, minutes },
+            learner: { grade: grade ? Number(grade) : undefined, goal, minutes, style },
             parent: parentModeOn(),
             ...(attached ? { image: attached } : {}),
           }),
@@ -348,29 +430,59 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
       <details className="chat-learning">
         <summary>{activity === "ask" ? t(lang, "Gia sư cá nhân · chọn cách học", "Personal tutor · choose how to learn") : t(lang, selected[1], selected[2])}</summary>
         <label>{t(lang, "Cách học", "Learning activity")}
-          <select value={activity} disabled={busy} onChange={(event) => { setActivity(event.target.value); pickMode("hint"); }}>
+          <select value={activity} disabled={busy} onChange={(event) => { changeActivity(event.target.value); pickMode("hint"); }}>
             {activities.map(([key, vi, en]) => <option key={key} value={key}>{t(lang, vi, en)}</option>)}
           </select>
         </label>
         <label>{t(lang, "Lớp", "Grade")}
-          <select value={grade} disabled={busy} onChange={(event) => setGrade(event.target.value)}>
+          <select value={grade} disabled={busy} onChange={(event) => updateProfile({...profile,grade:event.target.value})}>
             <option value="">{t(lang, "Chưa chọn", "Not selected")}</option>
             {Array.from({ length: 12 }, (_, i) => <option key={i + 1} value={i + 1}>{i + 1}</option>)}
           </select>
         </label>
         <label>{t(lang, "Mục tiêu", "Goal")}
-          <select value={goal} disabled={busy} onChange={(event) => setGoal(event.target.value)}>
+          <select value={goal} disabled={busy} onChange={(event) => updateProfile({...profile,goal:event.target.value})}>
             <option value="foundation">{t(lang, "Củng cố nền tảng", "Build foundations")}</option>
             <option value="practice">{t(lang, "Luyện tập", "Practice")}</option>
             <option value="exam">{t(lang, "Ôn thi", "Prepare for an exam")}</option>
           </select>
         </label>
         <label>{t(lang, "Phút mỗi buổi", "Minutes per session")}
-          <select value={minutes} disabled={busy} onChange={(event) => setMinutes(Number(event.target.value))}>
+          <select value={minutes} disabled={busy} onChange={(event) => updateProfile({...profile,minutes:Number(event.target.value)})}>
             {[15, 30, 45, 60].map((n) => <option key={n} value={n}>{n}</option>)}
           </select>
         </label>
-        <p>{t(lang, "Nhập chủ đề hoặc bài làm rồi gửi. Đánh giá dựa trên bài bạn đã làm, chỉ mang tính định hướng. Các lựa chọn áp dụng khi dùng AI của ứng dụng và giữ đến khi đóng khung chat.", "Enter a topic or your working, then send. Assessment uses your attempts and is provisional. These choices apply to the app's AI and last until this panel closes.")}</p>
+        <label>{t(lang,"Cách giải thích","Explanation style")}
+          <select value={style} disabled={busy} onChange={e=>updateProfile({...profile,style:e.target.value})}>
+            <option value="guided">{t(lang,"Gợi mở từng bước","Step by step")}</option>
+            <option value="brief">{t(lang,"Ngắn gọn","Brief")}</option>
+            <option value="example">{t(lang,"Ví dụ trước","Example first")}</option>
+          </select>
+        </label>
+        <label className="coach-save"><input type="checkbox" checked={remember} disabled={busy}
+          onChange={e=>updateProfile(profile,e.target.checked)}/>
+          {t(lang,"Ghi nhớ trên thiết bị này","Remember on this device")}
+        </label>
+        <p>{offline?t(lang,"Lưu tùy chọn và kết quả gần đây theo chủ đề. Bỏ chọn để xóa bản lưu. Lượt luyện riêng không vào lịch sử chat. Thay đổi áp dụng cho bài mới.","Stores preferences and recent results per topic. Uncheck to remove saved data. Practice stays out of chat history. Changes apply to new tasks."):
+          t(lang,"Chỉ lưu tùy chọn. Bỏ chọn để xóa bản lưu. Các lựa chọn được gửi cùng câu hỏi.","Saves preferences. Uncheck to remove them. Preferences are sent with your question.")}</p>
+        {offline && <div className="coach-start">
+          <p>{suggestion.why} · {minutes} {t(lang,"phút","min")}</p>
+          <button type="button" className="pay-btn" disabled={busy||!!practiceDraft.trim()||!!photo} onClick={e=>{
+            e.currentTarget.closest("details")?.removeAttribute("open");
+            const key=learning?activity:"practice";
+            changeActivity(key);
+            pickMode("hint");
+            practice(suggested,key);
+          }}>{learning? t(lang,"Bắt đầu","Start"):t(lang,"Luyện ngay","Practise now")} · {suggested}</button>
+          {Object.keys(profile.tracks).length>0 && <details>
+            <summary>{t(lang,"Tiến độ theo chủ đề","Progress by topic")}</summary>
+            <p>{t(lang,"Đúng lần đầu, không xin thêm gợi ý. Tính tối đa 6 bài gần nhất mỗi chủ đề.","First-try successes without extra hints, over up to six recent tasks per topic.")}</p>
+            {skills.map(skill=>{
+              const row=profile.tracks[skill];
+              return row && <p key={skill}>{topics[skill][lang==="en"?1:0]} · {t(lang,"Mức","Level")} {row.level} · {row.recent.length?row.recent.replace(/0/g,"").length+"/"+row.recent.length:t(lang,"Chưa chấm","Not scored")}</p>;
+            })}
+          </details>}
+        </div>}
       {offline && <details>
         <summary>{t(lang,"AI sinh lời giải trên máy","On-device generation")}</summary>
         <label><input type="checkbox" disabled={busy} checked={generate} onChange={e=>setGenerate(e.target.checked)}/>
@@ -379,17 +491,25 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
         <input type="file" accept=".gguf" disabled={busy} aria-label="GGUF" onChange={e=>setModelFile(e.target.files?.[0]??null)}/>
       </details>}
       </details>
+      {storageIssue && <p role="alert" className="chat-note">{t(lang,"Không cập nhật được bộ nhớ trình duyệt. Bản lưu cũ có thể vẫn còn.","Browser storage could not be updated. Previous data may remain.")}</p>}
       <div className="chat-log" ref={scroller} aria-live="polite">
-        {turns.length === 0 ? (
+        {learning && !session.length ? <p className="chat-note">{t(lang,"Chọn chủ đề trong Bài mẫu hoặc nhập tên chủ đề. Mức đề xuất chỉ dựa trên bài luyện, không phải điểm năng lực.","Pick a topic in Examples or type its name. Suggested levels guide practice and are not ability scores.")}</p> : visible.length === 0 ? (
           <p className="chat-note">{offline ? t(lang, "Nhập đề toán hoặc công thức. ", "Enter a problem or formula. ") : t(lang, "Câu hỏi được gửi tới nhà cung cấp AI bên ngoài. ", "Questions go to an external AI provider. ")}<A href="/chinh-sach">{t(lang, "Chính sách", "Policy")}</A></p>
         ) : null}
-        {turns.map((turn, index) => (
-          <article key={`${turn.role}-${index}`} className={`chat-turn is-${turn.role}`}>
+        {visible.map((turn, index) => (
+          <article key={`${learning}-${turn.role}-${index}-${turn.content.slice(0,32)}`} className={`chat-turn is-${turn.role}`}>
             <b>{turn.role === "user" ? t(lang, "Bạn", "You") : t(lang, "Trợ lý", "Tutor")}</b>
             {shots.get(turn) ? <img className="chat-shot" src={shots.get(turn)} alt={t(lang, "Ảnh đề bài đã gửi", "Photo you sent")} /> : null}
             <Bubble role={turn.role} content={turn.content} />
-            {turn.role === "assistant" && index === turns.length - 1 ? (
-              <FollowUps content={turn.content} fallbackId={studying?.id} busy={busy} onAsk={(item) => void send(item)} />
+            {turn.role === "assistant" && index === visible.length - 1 ? (
+              learning && round ? <div className="coach-actions">{actions.map(action=>{
+                const label=round.stage==="plan"?t(lang,"Bắt đầu","Start"):
+                  action==="next" && canSummarize?t(lang,"Xem tổng kết","See summary"):commands[action][lang==="en"?1:0];
+                return <button className="text-btn" type="button" key={action} disabled={busy||!!draft.trim()} onClick={()=>practice(label)}>
+                  {label}
+                </button>;
+              })}</div> :
+                <FollowUps content={turn.content} fallbackId={studying?.id} busy={busy} onAsk={(item) => void send(item)} />
             ) : null}
           </article>
         ))}
@@ -507,7 +627,7 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
           event.target.value = "";
         }}
       />
-      {!review && <div className="chat-photo-row">
+      {!review && !learning && <div className="chat-photo-row">
         <button
           type="button"
           className="text-btn chat-photo-btn"
@@ -550,6 +670,7 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
             ? t(lang, "Dán đề bài rồi bài làm của bạn, mỗi bước một dòng", "Paste the problem, then your working, one step per line")
             : tutorMode === "solve" ? t(lang, "Nhập đề bài và điều kiện để nhận lời giải", "Enter the problem and its conditions")
             : activity === "guide" ? t(lang, "Nhập đề hoặc bước bạn vừa làm", "Enter a problem or your latest step")
+            : learning && round?.stage==="open"?t(lang,"Nhập số hoặc phân số","Enter a number or fraction")
             : activity !== "ask" ? t(lang, "Chủ đề muốn học hoặc câu trả lời của bạn", "Topic to study or your attempt")
             : t(lang, "Hỏi vì sao hoặc nhập một bài toán…", "Ask why or enter a maths problem…")}
           onChange={(event) => {setDraft(event.target.value);if(review)setReview({...review,checked:null})}}

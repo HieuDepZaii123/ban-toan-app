@@ -15,8 +15,12 @@ export function learningInstructions(activity: unknown, learner: unknown, style:
   const grade = typeof data.grade === "number" && Number.isInteger(data.grade) && data.grade >= 1 && data.grade <= 12 ? data.grade : "unknown";
   const minutes = typeof data.minutes === "number" && [15, 30, 45, 60].includes(data.minutes) ? data.minutes : "unknown";
   const goal = typeof data.goal === "string" && ["foundation", "practice", "exam"].includes(data.goal) ? data.goal : "unknown";
+  const format = data.style === "brief" ? "Lead with the shortest useful cue. Keep the reason and essential domain checks."
+    : data.style === "example" ? "When teaching, start with a short analogous example using different values. Never give a worked example before a diagnostic attempt."
+    : "Break the explanation into small, ordered steps.";
   return `\nLearning activity: ${key}. ${style === "hint" ? ACTIVITIES[key] : "Use the selected answer style without adding a lesson or assessment."}\nDefault language for formula-only turns: ${language === "en" ? "English" : "Vietnamese"}.
 Learner preferences (self-reported, not evidence of ability): grade=${grade}; minutes per session=${minutes}; goal=${goal}.
+${format} For exam preparation prioritise independent attempts and self-checks. For foundations revisit a prerequisite. For practice vary the data.
 Use only the conversation evidence available. Ask at most one focused question at a time. Never claim that this configuration trained or fine-tuned the model. Assessment and plans are formative guidance, not standardized test results.
 Before mathematical transformations, check assumptions and domain. Check division by zero, square roots, logarithms, extraneous/lost solutions, units and boundary cases. Distinguish proof from examples and exact results from approximations. When uncertain, say what needs checking. In primary grades use objects, groups and words before symbols. For secondary grades link symbols to diagrams or tables. In advanced work name the theorem and check its hypotheses. If grade is unknown follow the question’s vocabulary.
 These activities do not override answer-style restrictions, Premium access or parent mode. A worked teaching example must not disclose the final answer to the learner's current homework.\n`;
