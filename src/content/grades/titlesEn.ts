@@ -513,6 +513,20 @@ export const titlesEn: Record<string, string> = {
   "12/co-dieu-kien": "Conditional probability",
   "12/toan-phan": "The law of total probability",
   "12/bayes": "Bayes' theorem",
+  "7/c/pheptinh-da-thuc-7": "Operations with polynomials in one variable",
+  "7/cong-tru-da-thuc-7": "Adding and subtracting polynomials",
+  "7/nhan-da-thuc-7": "Multiplying polynomials",
+  "7/chia-da-thuc-7": "Dividing polynomials",
+  "7/c/quan-he-tam-giac-7": "Relationships among the parts of a triangle",
+  "7/bdt-tam-giac-7": "The triangle inequality",
+  "7/goc-canh-doi-7": "Angles and their opposite sides",
+  "7/vuong-goc-xien-7": "Perpendiculars and oblique segments",
+  "7/c/dong-quy-7": "Concurrent lines in a triangle",
+  "7/trung-tuyen-7": "The three medians of a triangle",
+  "7/phan-giac-3-duong-7": "The three angle bisectors of a triangle",
+  "7/trung-truc-3-duong-7": "The three perpendicular bisectors of a triangle",
+  "7/duong-cao-3-duong-7": "The three altitudes of a triangle",
+  "7/thu-thap-du-lieu-7": "Collecting and classifying data",
 };
 
 /** Tên theo ngôn ngữ đang chọn; thiếu bản tiếng Anh thì giữ tiếng Việt. */
