@@ -1,3 +1,4 @@
+import { new09Notes } from "./new09.ts";
 import { thcsNotes } from "./thcs.ts";
 import { thptNotes } from "./thpt.ts";
 import { tieuHocExtraNotes } from "./extra-tieuHoc.ts";
@@ -9,7 +10,7 @@ import { thpt1011Notes } from "./thpt1011.ts";
 import { tieuHocNotes } from "./tieuHoc.ts";
 import type { LessonNote, NoteBook } from "./types.ts";
 
-const ALL: NoteBook = { ...tieuHocNotes, ...thcsNotes, ...thptNotes, ...thptExtraNotes, ...thptExtra2Notes, ...thpt1011Notes, ...mathExtraNotes, ...lowerExtraNotes, ...tieuHocExtraNotes };
+const ALL: NoteBook = { ...tieuHocNotes, ...thcsNotes, ...thptNotes, ...thptExtraNotes, ...thptExtra2Notes, ...thpt1011Notes, ...mathExtraNotes, ...lowerExtraNotes, ...tieuHocExtraNotes, ...new09Notes };
 
 export function noteFor(grade: number, lessonId: string): LessonNote | undefined {
   return ALL[`${grade}/${lessonId}`];

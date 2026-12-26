@@ -513,6 +513,13 @@ export const titlesEn: Record<string, string> = {
   "12/co-dieu-kien": "Conditional probability",
   "12/toan-phan": "The law of total probability",
   "12/bayes": "Bayes' theorem",
+  "9/truc-can-mau": "Rationalising the denominator",
+  "9/vi-tri-dt-dtron": "A line and a circle: relative positions",
+  "9/vi-tri-hai-dtron": "Two circles: relative positions",
+  "9/ngoai-noi-tiep-tg": "Circumscribed and inscribed circles of a triangle",
+  "9/c/da-giac-deu-9": "Regular polygons and rotations",
+  "9/da-giac-deu": "Regular polygons",
+  "9/phep-quay": "Rotations",
 };
 
 /** Tên theo ngôn ngữ đang chọn; thiếu bản tiếng Anh thì giữ tiếng Việt. */
