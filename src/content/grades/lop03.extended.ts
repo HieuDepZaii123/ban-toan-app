@@ -1,5 +1,5 @@
 import { lop03 as source } from "./lop03.ts";
-import { extendBook, lessonReader } from "./merge.ts";
+import { extendBook, lessonReader, moveChapterAfter } from "./merge.ts";
 import { lop3BaiToan } from "./lopExtraPrimary.ts";
 import type { GradeBook, GradeDrill } from "./types.ts";
 import { bai, buoc, chuong, luyen, vd } from "./types.ts";
@@ -549,40 +549,6 @@ const thuNam: Record<string, GradeDrill> = {
       truth: [true, true, false, false],
     },
   },
-  "buoc-dao-ham": {
-    prompt: R`Thay $x$ bằng $-x$ vào mỗi biểu thức rồi rút gọn. Xét các ý sau:`,
-    answer: R`Ý a sai, ý b đúng, ý c đúng, ý d sai.`,
-    why: R`Số hạng bậc chẵn giữ nguyên còn số hạng bậc lẻ đổi dấu. Vì thế $g(-x)=x^2+3$ và $k(-x)=-2x$ đúng, nhưng $h(-x)=x^2-x$ chứ không phải $x^2+x$, và $m(-x)=-x^3+x$ chứ không phải $x^3-x$.`,
-    checks: [{ expr: "expand((-x)**2+(-x))", expect: "x**2-x" }, { expr: "expand((-x)**2+3)", expect: "x**2+3" }, { expr: "expand((-x)**3-(-x))", expect: "-x**3+x" }, { expr: "2*(-x)", expect: "-2*x" }],
-    stars: 3,
-    ask: {
-      kind: "truefalse",
-      statements: [
-        R`Với $m(x)=x^3-x$ thì $m(-x)=x^3-x$.`,
-        R`Với $k(x)=2x$ thì $k(-x)=-2x$.`,
-        R`Với $g(x)=x^2+3$ thì $g(-x)=x^2+3$.`,
-        R`Với $h(x)=x^2+x$ thì $h(-x)=x^2+x$.`,
-      ],
-      truth: [false, true, true, false],
-    },
-  },
-  "trung-vi-phat-so": {
-    prompt: R`Trung bình cộng là tổng các số chia cho số các số. Phương sai là trung bình cộng của bình phương các độ lệch so với số trung bình. Xét các ý sau:`,
-    answer: R`Ý a sai, ý b đúng, ý c đúng, ý d sai.`,
-    why: R`Trung bình của $1;\ 2;\ 3$ là $\frac{1+2+3}{3}=2$. Với $5;\ 5;\ 5$ mọi độ lệch đều $0$ nên phương sai bằng $0$. Với $2;\ 6$ trung bình là $4$ và phương sai là $\frac{4+4}{2}=4$, nhưng phải bình phương các độ lệch trước, vì cộng thẳng $-2+2$ luôn ra $0$.`,
-    checks: [{ expr: "(1+2+3)/3", expect: "2" }, { expr: "((5-5)**2+(5-5)**2+(5-5)**2)/3", expect: "0" }, { expr: "((2-4)**2+(6-4)**2)/2", expect: "4" }, { expr: "(2-4)+(6-4)", expect: "0" }],
-    stars: 3,
-    ask: {
-      kind: "truefalse",
-      statements: [
-        R`Với $2;\ 6$, cộng các độ lệch $-2$ và $2$ được $4$ nên phương sai là $4$.`,
-        R`Trung bình cộng của $1;\ 2;\ 3$ là $2$.`,
-        R`Phương sai của $2;\ 6$ bằng $4$.`,
-        R`Phương sai của $5;\ 5;\ 5$ bằng $5$.`,
-      ],
-      truth: [false, true, true, false],
-    },
-  },
   "tien-thua": {
     prompt: R`Hà đưa $100$ nghìn đồng để mua $3$ quyển vở, mỗi quyển $12$ nghìn đồng, và $2$ cái bút, mỗi cái $7$ nghìn đồng. Xét các ý sau:`,
     answer: R`Ý a sai, ý b đúng, ý c đúng, ý d sai.`,
@@ -633,7 +599,7 @@ function themBaiNam(book: GradeBook): GradeBook {
 }
 
 /** Chương bài toán bổ sung nằm cuối sách của lớp. */
-export const lop03: GradeBook = themBaiNam(themBaiLuyen(extendBook(source, {
+export const lop03: GradeBook = moveChapterAfter(themBaiNam(themBaiLuyen(extendBook(source, {
   ...lop03Base,
   chapters: [...lop03Base.chapters, lop3BaiToan],
-})));
+}))), "so-sanh", "so-100000");

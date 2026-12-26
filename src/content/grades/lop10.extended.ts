@@ -8,7 +8,7 @@ import { lop10DuongThangNC, lop10ThongKeNC } from "./lop1011extra2.ts";
 import { lop10ConicNC } from "./lop1011extra3.ts";
 import { lop10DuongTronNC } from "./lop1011extra4.ts";
 import { bptThamSo, dienTichHeron, duongTronBaDiem } from "./lop1011extra5.ts";
-import { baiCua, gop } from "./merge.ts";
+import { baiCua, gop, moveLessonToStart } from "./merge.ts";
 import { ungDungConic } from "./lop1011extra7.ts";
 import { vdcBacHai10 } from "./lop1011extra8.ts";
 import { vdcXs10 } from "./lop1011extra9.ts";
@@ -104,7 +104,7 @@ const lop10Base: GradeBook = {
 };
 
 /** Chương bổ sung xen vào cạnh chương cùng mạch. */
-export const lop10: GradeBook = withPed(extendBook(source, {
+export const lop10: GradeBook = withPed(moveLessonToStart(extendBook(source, {
   ...lop10Base,
   chapters: lop10Base.chapters.flatMap((chapter) => {
     if (chapter.id === "ham-bac-hai") return [lop10HamSo, { ...chapter, lessons: [...chapter.lessons, bptThamSo, vdcBacHai10] }, lop10UngDung];
@@ -120,4 +120,4 @@ export const lop10: GradeBook = withPed(extendBook(source, {
     if (chapter.id === "menh-de") return [{ ...chapter, lessons: [...chapter.lessons, menhDeLuongTu] }];
     return [chapter];
   }),
-}));
+}), "ba-conic", "conic-nc"));

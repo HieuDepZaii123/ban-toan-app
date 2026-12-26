@@ -1064,7 +1064,7 @@ export const lop07: GradeBook = {
       "lessons": [
         {
           "id": "hop-lap-phuong-7",
-          "title": "Hình hộp chữ nhật và hình lập phương",
+          "title": "Công thức thể tích và diện tích xung quanh hình hộp",
           "summary": "Hình hộp chữ nhật có hai đáy kích thước $a, b$ và chiều cao $h$ có diện tích xung quanh $2(a+b)h$ và thể tích $abh$. Với hình lập phương cạnh $a$, thể tích là $a^3$.",
           "examples": [
             {
@@ -1138,7 +1138,7 @@ export const lop07: GradeBook = {
               ]
             }
           ],
-          "titleEn": "Cuboids and cubes",
+          "titleEn": "Volume and lateral area formulas for cuboids",
           "figure": "cube",
           "topicId": undefined,
           "whyTrue": undefined,
@@ -1148,7 +1148,7 @@ export const lop07: GradeBook = {
         },
         {
           "id": "lang-tru-dung-7",
-          "title": "Hình lăng trụ đứng tam giác và tứ giác",
+          "title": "Công thức hình lăng trụ đứng tam giác và tứ giác",
           "summary": "Hình lăng trụ đứng có các mặt bên là hình chữ nhật vuông góc với hai đáy. Diện tích xung quanh bằng chu vi đáy nhân chiều cao, còn thể tích bằng diện tích đáy nhân chiều cao.",
           "examples": [
             {
@@ -1222,7 +1222,7 @@ export const lop07: GradeBook = {
               ]
             }
           ],
-          "titleEn": "Right triangular and quadrilateral prisms",
+          "titleEn": "Right prism formulas, triangular and quadrilateral",
           "figure": "prism",
           "topicId": undefined,
           "whyTrue": undefined,

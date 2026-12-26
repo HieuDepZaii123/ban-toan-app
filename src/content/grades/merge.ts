@@ -37,3 +37,25 @@ export function lessonReader(source: GradeBook) {
     return lesson;
   };
 }
+
+/** Đặt một chương ngay sau chương khác, giữ nguyên thứ tự các chương còn lại. */
+export function moveChapterAfter(book: GradeBook, id: string, afterId: string): GradeBook {
+  const moving = book.chapters.find((c) => c.id === id);
+  if (!moving) throw new Error(`Không có chương ${id}`);
+  const rest = book.chapters.filter((c) => c.id !== id);
+  const at = rest.findIndex((c) => c.id === afterId);
+  if (at < 0) throw new Error(`Không có chương ${afterId}`);
+  return { ...book, chapters: [...rest.slice(0, at + 1), moving, ...rest.slice(at + 1)] };
+}
+
+/** Chuyển một bài sang đầu chương khác (cùng lớp). */
+export function moveLessonToStart(book: GradeBook, lessonId: string, chapterId: string): GradeBook {
+  const lesson = book.chapters.flatMap((c) => c.lessons).find((l) => l.id === lessonId);
+  if (!lesson) throw new Error(`Không có bài ${lessonId}`);
+  return {
+    ...book,
+    chapters: book.chapters.map((c) => c.id === chapterId
+      ? { ...c, lessons: [lesson, ...c.lessons.filter((l) => l.id !== lessonId)] }
+      : { ...c, lessons: c.lessons.filter((l) => l.id !== lessonId) }),
+  };
+}

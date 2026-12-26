@@ -36,8 +36,6 @@ export const pictures: Record<string, Picture> = {
   "3/kien-tra-dang-nhap": {"k": "bars", "values": [5, 3], "labels": ["5", "3"], "alt": "Nhóm thứ nhất có năm chấm, nhóm thứ hai có ba chấm."},
   "3/hoc-may-3": {"k": "bars", "values": [6, 12], "labels": ["6", "12"], "alt": "Hai quãng đường dài sáu mét và mười hai mét."},
   "3/hoc-may-tiep-3": {"k": "bars", "values": [2, 5], "labels": ["2", "5"], "alt": "Hai phiếu cho chó và năm phiếu cho mèo."},
-  "3/buoc-dao-ham": {"k": "bars", "values": [4, 4], "labels": ["4", "4"], "alt": "Bình phương của hai và âm hai đều bằng bốn."},
-  "3/trung-vi-phat-so": {"k": "bars", "values": [2, 4, 6], "labels": ["2", "4", "6"], "alt": "Ba cột cao lần lượt hai, bốn và sáu đơn vị."},
   "3/tien-thua": {"k": "bars", "values": [24, 26], "labels": ["24", "26"], "alt": "Hai mươi tư nghìn đã trả và hai mươi sáu nghìn tiền thừa."},
   "3/chia-deu": {"k": "bars", "values": [9, 9, 9, 9], "labels": ["9", "9", "9", "9"], "alt": "Bốn phần bằng nhau, mỗi phần chín nghìn."},
   // Lớp 1

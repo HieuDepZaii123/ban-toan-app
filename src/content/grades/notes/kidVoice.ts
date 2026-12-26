@@ -17,8 +17,6 @@ export const kidSummaries: Record<string, string> = {
   "3/kien-tra-dang-nhap": "Đầu nhọn của dấu so sánh chỉ về số nhỏ hơn. Hai số bằng nhau thì viết dấu bằng.",
   "3/hoc-may-3": "Từ chỗ con đứng, hãy đếm xem đi tới mỗi nhà hết bao nhiêu mét. Nhà nào ít bước hơn thì gần hơn.",
   "3/hoc-may-tiep-3": "Các hình ở gần cùng bỏ phiếu. Đếm số phiếu của mỗi loại rồi so sánh.",
-  "3/buoc-dao-ham": "Thử lấy hai số đối nhau rồi bình phương từng số. Hai kết quả có bằng nhau không?",
-  "3/trung-vi-phat-so": "Tìm số trung bình của cả nhóm. Xem từng số cách số trung bình bao xa.",
   "3/tien-thua": "Cộng giá của các món. Lấy số tiền đưa người bán trừ đi số tiền mua hàng.",
   "3/chia-deu": "Chia đều tổng số tiền cho số bạn. Mỗi bạn góp đúng một phần.",
   // Lớp 1

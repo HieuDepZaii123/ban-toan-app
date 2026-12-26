@@ -1762,7 +1762,7 @@ pub(super) static LOP10: Node = Object(&[
         ]),
         Object(&[
             ("id", Text(r####"hinh-khoi-10"####)),
-            ("title", Text(r####"Hình khối trong không gian"####)),
+            ("title", Text(r####"Ôn hình khối trong không gian (chuẩn bị cho lớp 11)"####)),
             ("lessons", List(&[
                 Object(&[
                     ("id", Text(r####"hinh-hop-10"####)),
@@ -1929,7 +1929,7 @@ pub(super) static LOP10: Node = Object(&[
                     ("widget", Undefined),
                 ]),
             ])),
-            ("titleEn", Text(r####"Solids in space"####)),
+            ("titleEn", Text(r####"Solid shapes in space (a preview for grade 11)"####)),
         ]),
         Object(&[
             ("id", Text(r####"thong-ke"####)),

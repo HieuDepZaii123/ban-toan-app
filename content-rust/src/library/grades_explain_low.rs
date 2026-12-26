@@ -89,14 +89,6 @@ pub(super) static EXPLAIN_LOW: Node = Object(&[
         ("why", Text("Miệng rộng của dấu so sánh quay về số lớn hơn. Hai số có cùng giá trị được nối bằng dấu bằng.")),
         ("pit", Text("Đọc lại từ trái sang phải sau khi điền dấu. Khi đổi chỗ hai số khác nhau, phải đổi chiều dấu.")),
     ])),
-    ("buoc-dao-ham", Object(&[
-        ("why", Text("Tính giá trị hàm tại số đối bằng cách thay mọi lần xuất hiện của biến bằng số đối trong ngoặc. Với bình phương, hai thừa số cùng đổi dấu nên tích giữ nguyên.")),
-        ("pit", Text("Chỉ số hạng bậc chẵn giữ nguyên khi thay số đối vào một đa thức. Cần đổi dấu cả số hạng bậc lẻ.")),
-    ])),
-    ("trung-vi-phat-so", Object(&[
-        ("why", Text("Trung bình cộng là tổng chia cho số giá trị. Phương sai của cả bộ số là trung bình cộng của các bình phương độ lệch so với trung bình đó.")),
-        ("pit", Text("Bình phương từng độ lệch trước khi cộng. Nếu cộng các độ lệch trước thì tổng luôn bằng không.")),
-    ])),
     ("doc-100000", Object(&[
         ("why", Text("Mỗi hàng lớn gấp mười hàng bên phải nó. Đọc theo nhóm từ trái sang phải cho biết giá trị của từng chữ số.")),
         ("pit", Text("Bỏ quên chữ số $0$ ở giữa, như viết ba mươi nghìn không trăm linh năm thành $3005$.")),

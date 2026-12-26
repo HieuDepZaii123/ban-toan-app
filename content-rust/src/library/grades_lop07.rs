@@ -1063,7 +1063,7 @@ pub(super) static LOP07: Node = Object(&[
             ("lessons", List(&[
                 Object(&[
                     ("id", Text(r####"hop-lap-phuong-7"####)),
-                    ("title", Text(r####"Hình hộp chữ nhật và hình lập phương"####)),
+                    ("title", Text(r####"Công thức thể tích và diện tích xung quanh hình hộp"####)),
                     ("summary", Text(r####"Hình hộp chữ nhật có hai đáy kích thước $a, b$ và chiều cao $h$ có diện tích xung quanh $2(a+b)h$ và thể tích $abh$. Với hình lập phương cạnh $a$, thể tích là $a^3$."####)),
                     ("examples", List(&[
                         Object(&[
@@ -1137,7 +1137,7 @@ pub(super) static LOP07: Node = Object(&[
                             ])),
                         ]),
                     ])),
-                    ("titleEn", Text(r####"Cuboids and cubes"####)),
+                    ("titleEn", Text(r####"Volume and lateral area formulas for cuboids"####)),
                     ("figure", Text(r####"cube"####)),
                     ("topicId", Undefined),
                     ("whyTrue", Undefined),
@@ -1147,7 +1147,7 @@ pub(super) static LOP07: Node = Object(&[
                 ]),
                 Object(&[
                     ("id", Text(r####"lang-tru-dung-7"####)),
-                    ("title", Text(r####"Hình lăng trụ đứng tam giác và tứ giác"####)),
+                    ("title", Text(r####"Công thức hình lăng trụ đứng tam giác và tứ giác"####)),
                     ("summary", Text(r####"Hình lăng trụ đứng có các mặt bên là hình chữ nhật vuông góc với hai đáy. Diện tích xung quanh bằng chu vi đáy nhân chiều cao, còn thể tích bằng diện tích đáy nhân chiều cao."####)),
                     ("examples", List(&[
                         Object(&[
@@ -1221,7 +1221,7 @@ pub(super) static LOP07: Node = Object(&[
                             ])),
                         ]),
                     ])),
-                    ("titleEn", Text(r####"Right triangular and quadrilateral prisms"####)),
+                    ("titleEn", Text(r####"Right prism formulas, triangular and quadrilateral"####)),
                     ("figure", Text(r####"prism"####)),
                     ("topicId", Undefined),
                     ("whyTrue", Undefined),

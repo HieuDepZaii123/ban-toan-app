@@ -1557,7 +1557,7 @@ pub(super) static LOP12: Node = Object(&[
         ]),
         Object(&[
             ("id", Text(r####"kiem-dinh"####)),
-            ("title", Text(r####"Kiểm định giả thuyết"####)),
+            ("title", Text(r####"Kiểm định giả thuyết (mở rộng, ngoài chương trình)"####)),
             ("lessons", List(&[
                 Object(&[
                     ("id", Text(r####"z-test"####)),
@@ -1914,7 +1914,7 @@ pub(super) static LOP12: Node = Object(&[
                     ("widget", Undefined),
                 ]),
             ])),
-            ("titleEn", Text(r####"Hypothesis testing"####)),
+            ("titleEn", Text(r####"Hypothesis testing (extension, outside the national curriculum)"####)),
         ]),
         Object(&[
             ("id", Text(r####"xs-12"####)),

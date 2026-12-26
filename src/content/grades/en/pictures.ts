@@ -14,8 +14,6 @@ export const pictureTextEn: Record<string, string> = {
   "Nhóm thứ nhất có năm chấm, nhóm thứ hai có ba chấm.": "Five dots in the first group and three in the second.",
   "Hai quãng đường dài sáu mét và mười hai mét.": "Two distances of six and twelve metres.",
   "Hai phiếu cho chó và năm phiếu cho mèo.": "Two votes for dogs and five votes for cats.",
-  "Bình phương của hai và âm hai đều bằng bốn.": "Two and negative two both square to four.",
-  "Ba cột cao lần lượt hai, bốn và sáu đơn vị.": "Bars of heights two, four and six.",
   "Hai mươi tư nghìn đã trả và hai mươi sáu nghìn tiền thừa.": "Twenty-four thousand spent and twenty-six thousand in change.",
   "Bốn phần bằng nhau, mỗi phần chín nghìn.": "Four equal shares of nine thousand each.",
   "Năm quả bóng cam và ba quả bóng xanh: gộp lại được tám quả.": "Five orange balls and three blue balls: together they make eight.",

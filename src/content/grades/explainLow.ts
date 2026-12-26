@@ -90,14 +90,6 @@ export const EXPLAIN_LOW: Record<string, Explain> = {
     "why": "Miệng rộng của dấu so sánh quay về số lớn hơn. Hai số có cùng giá trị được nối bằng dấu bằng.",
     "pit": "Đọc lại từ trái sang phải sau khi điền dấu. Khi đổi chỗ hai số khác nhau, phải đổi chiều dấu."
   },
-  "buoc-dao-ham": {
-    "why": "Tính giá trị hàm tại số đối bằng cách thay mọi lần xuất hiện của biến bằng số đối trong ngoặc. Với bình phương, hai thừa số cùng đổi dấu nên tích giữ nguyên.",
-    "pit": "Chỉ số hạng bậc chẵn giữ nguyên khi thay số đối vào một đa thức. Cần đổi dấu cả số hạng bậc lẻ."
-  },
-  "trung-vi-phat-so": {
-    "why": "Trung bình cộng là tổng chia cho số giá trị. Phương sai của cả bộ số là trung bình cộng của các bình phương độ lệch so với trung bình đó.",
-    "pit": "Bình phương từng độ lệch trước khi cộng. Nếu cộng các độ lệch trước thì tổng luôn bằng không."
-  },
   "doc-100000": {
     "why": "Mỗi hàng lớn gấp mười hàng bên phải nó. Đọc theo nhóm từ trái sang phải cho biết giá trị của từng chữ số.",
     "pit": "Bỏ quên chữ số $0$ ở giữa, như viết ba mươi nghìn không trăm linh năm thành $3005$."

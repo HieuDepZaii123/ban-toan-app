@@ -1763,7 +1763,7 @@ export const lop10: GradeBook = {
     },
     {
       "id": "hinh-khoi-10",
-      "title": "Hình khối trong không gian",
+      "title": "Ôn hình khối trong không gian (chuẩn bị cho lớp 11)",
       "lessons": [
         {
           "id": "hinh-hop-10",
@@ -1930,7 +1930,7 @@ export const lop10: GradeBook = {
           "widget": undefined
         }
       ],
-      "titleEn": "Solids in space"
+      "titleEn": "Solid shapes in space (a preview for grade 11)"
     },
     {
       "id": "thong-ke",

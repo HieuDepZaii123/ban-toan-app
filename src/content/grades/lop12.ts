@@ -1558,7 +1558,7 @@ export const lop12: GradeBook = {
     },
     {
       "id": "kiem-dinh",
-      "title": "Kiểm định giả thuyết",
+      "title": "Kiểm định giả thuyết (mở rộng, ngoài chương trình)",
       "lessons": [
         {
           "id": "z-test",
@@ -1915,7 +1915,7 @@ export const lop12: GradeBook = {
           "widget": undefined
         }
       ],
-      "titleEn": "Hypothesis testing"
+      "titleEn": "Hypothesis testing (extension, outside the national curriculum)"
     },
     {
       "id": "xs-12",
