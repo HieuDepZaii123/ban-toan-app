@@ -20,7 +20,9 @@ function Viewport({ shapes, title }: { shapes: Shape[]; title: string }) {
   const view = useRef<Viewer | null>(null);
   const drag = useRef<{ id: number; x: number; y: number } | null>(null);
   const [svg, setSvg] = useState(false);
-  const [status, setStatus] = useState<"loading" | "ready" | "failed">("loading");
+  const [status, setStatus] = useState<"loading" | "ready" | "failed">(
+    "loading",
+  );
   const [attempt, setAttempt] = useState(0);
   const [spin, setSpin] = useState(false);
   const hintId = useId();
@@ -82,7 +84,8 @@ function Viewport({ shapes, title }: { shapes: Shape[]; title: string }) {
             reset();
             return;
           }
-          const x = Number(e.key === "ArrowRight") - Number(e.key === "ArrowLeft");
+          const x =
+            Number(e.key === "ArrowRight") - Number(e.key === "ArrowLeft");
           const y = Number(e.key === "ArrowUp") - Number(e.key === "ArrowDown");
           if (!x && !y) return;
           e.preventDefault();
@@ -98,7 +101,10 @@ function Viewport({ shapes, title }: { shapes: Shape[]; title: string }) {
         onPointerMove={(e) => {
           const prev = drag.current;
           if (prev?.id !== e.pointerId) return;
-          view.current?.orbit((prev.x - e.clientX) * 0.012, (e.clientY - prev.y) * 0.012);
+          view.current?.orbit(
+            (prev.x - e.clientX) * 0.012,
+            (e.clientY - prev.y) * 0.012,
+          );
           prev.x = e.clientX;
           prev.y = e.clientY;
         }}
@@ -107,7 +113,9 @@ function Viewport({ shapes, title }: { shapes: Shape[]; title: string }) {
         }}
       >
         <div ref={host} className="space-canvas" aria-hidden="true" />
-        {status === "loading" && <span role="status">{en ? "Loading model…" : "Đang dựng hình…"}</span>}
+        {status === "loading" && (
+          <span role="status">{en ? "Loading model…" : "Đang dựng hình…"}</span>
+        )}
         {status === "failed" && (
           <button
             type="button"
@@ -121,14 +129,26 @@ function Viewport({ shapes, title }: { shapes: Shape[]; title: string }) {
         )}
       </div>
       <div className="space-tools">
-        <button type="button" aria-label={en ? "Zoom out" : "Thu nhỏ"} onClick={() => view.current?.zoom(1 / 1.2)}>
+        <button
+          type="button"
+          aria-label={en ? "Zoom out" : "Thu nhỏ"}
+          onClick={() => view.current?.zoom(1 / 1.2)}
+        >
           −
         </button>
-        <button type="button" aria-label={en ? "Zoom in" : "Phóng to"} onClick={() => view.current?.zoom(1.2)}>
+        <button
+          type="button"
+          aria-label={en ? "Zoom in" : "Phóng to"}
+          onClick={() => view.current?.zoom(1.2)}
+        >
           +
         </button>
         {!calm && (
-          <button type="button" aria-pressed={spin} onClick={() => setSpin(!spin)}>
+          <button
+            type="button"
+            aria-pressed={spin}
+            onClick={() => setSpin(!spin)}
+          >
             {spin ? (en ? "Pause" : "Dừng xoay") : en ? "Spin" : "Tự xoay"}
           </button>
         )}
@@ -137,7 +157,9 @@ function Viewport({ shapes, title }: { shapes: Shape[]; title: string }) {
         </button>
       </div>
       <p id={hintId} className="space-tip">
-        {en ? "Drag or use the arrow keys to rotate." : "Kéo hình hoặc dùng phím mũi tên để xoay."}
+        {en
+          ? "Drag or use the arrow keys to rotate."
+          : "Kéo hình hoặc dùng phím mũi tên để xoay."}
       </p>
     </div>
   );
@@ -198,7 +220,9 @@ function Question({
             aria-label={en ? "Change sign" : "Đổi dấu"}
             onClick={() => {
               field.current?.focus();
-              setInput((value) => (value.startsWith("-") ? value.slice(1) : "-" + value));
+              setInput((value) =>
+                value.startsWith("-") ? value.slice(1) : "-" + value,
+              );
               setError(null);
             }}
           >
@@ -299,9 +323,13 @@ export default function SpaceLesson({ id }: { id: SimulationId }) {
     setState(next);
     writeParams(key, next);
   }
-  const count = Number(!!(done & 1)) + Number(!!(done & 2));
+  const count = frame.tasks.filter((_, i) => done & (1 << i)).length;
   return (
-    <section className="sim-shell space-lesson" data-space={id} aria-labelledby={uid}>
+    <section
+      className="sim-shell space-lesson"
+      data-space={id}
+      aria-labelledby={uid}
+    >
       <header className="sim-heading">
         <h2 id={uid}>{title}</h2>
       </header>
@@ -326,7 +354,13 @@ export default function SpaceLesson({ id }: { id: SimulationId }) {
                   min={min}
                   max={max}
                   value={value}
-                  onChange={(e) => update({ ...state, [i ? "b" : "a"]: e.currentTarget.valueAsNumber, done: 0 })}
+                  onChange={(e) =>
+                    update({
+                      ...state,
+                      [i ? "b" : "a"]: e.currentTarget.valueAsNumber,
+                      done: 0,
+                    })
+                  }
                 />
               </div>
             );
@@ -339,13 +373,25 @@ export default function SpaceLesson({ id }: { id: SimulationId }) {
                 aria-pressed={active}
                 onClick={() => setSample(active ? null : y[2])}
               >
-                {active ? (en ? "Stop demo" : "Dừng thử") : en ? "Run demo" : "Chạy thử"}
+                {active
+                  ? en
+                    ? "Stop demo"
+                    : "Dừng thử"
+                  : en
+                    ? "Run demo"
+                    : "Chạy thử"}
               </button>
             )}
             <button
               type="button"
               disabled={active}
-              onClick={() => update({ a: a === x[3] ? x[2] : a + 1, b: b === y[3] ? y[2] : b + 1, done: 0 })}
+              onClick={() =>
+                update({
+                  a: a === x[3] ? x[2] : a + 1,
+                  b: b === y[3] ? y[2] : b + 1,
+                  done: 0,
+                })
+              }
             >
               {en ? "New values" : "Đổi số liệu"}
             </button>
@@ -356,8 +402,8 @@ export default function SpaceLesson({ id }: { id: SimulationId }) {
                 ? "The second slider is moving. Stop to return to your problems."
                 : "Thanh trượt thứ hai đang thay đổi. Dừng để trở về bài đang làm."
               : en
-                ? "Changing values starts a new pair of problems."
-                : "Đổi số liệu để làm lại hai bài với đề mới."}
+                ? "Changing values starts a new set of problems."
+                : "Đổi số liệu để làm lại ba bài với đề mới."}
           </p>
         </div>
       </div>
@@ -365,7 +411,7 @@ export default function SpaceLesson({ id }: { id: SimulationId }) {
         <div className="space-progress">
           <h3>{en ? "Apply it" : "Bài tập vận dụng"}</h3>
           <span>
-            {en ? "Solved" : "Đã giải"} {count}/2
+            {`${en ? "Solved" : "Đã giải"} ${count}/${frame.tasks.length}`}
           </span>
         </div>
         <p className="space-tip">
@@ -381,7 +427,8 @@ export default function SpaceLesson({ id }: { id: SimulationId }) {
               n={i + 1}
               solved={!!(done & (1 << i))}
               signed={
-                (id === "discriminant" && i === 0) || ((id === "derivative" || id === "calculus-advanced") && i === 1)
+                (id === "discriminant" && (i === 0 || i === 2)) ||
+                ((id === "derivative" || id === "calculus-advanced") && i === 1)
               }
               onSolve={() => update({ ...state, done: done | (1 << i) })}
             />
