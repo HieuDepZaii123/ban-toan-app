@@ -11,12 +11,12 @@ import { searchSite } from "../src/lib/search.ts";
 const cases: { id: string; inputs: number[]; code: string; output: string }[] = [];
 let formulas = 0;
 const answers: Record<string, string> = {};
-assert.equal(new Set(programTopics.map(item => item.id)).size, 18);
+assert.equal(new Set(programTopics.map(item => item.id)).size, 24);
 for (const level of ["basic", "exam", "adv"] as const) {
   const lesson = scienceLessons.python[level];
   const topics = programTopics.filter(item => item.level === level);
-  assert.equal(topics.length, 6);
-  assert.equal(lesson.extraDrills?.length, 5);
+  assert.equal(topics.length, 8);
+  assert.equal(lesson.extraDrills?.length, 7);
   assert.deepEqual([lesson.drill, ...lesson.extraDrills!], topics.map(({ id }) => programUnits[id].drill));
   assert.equal(lesson.code, runExample(topics[0]!.id, "vi").code);
 }
@@ -122,6 +122,33 @@ def expected(name, inputs, output):
     if name == 'paths': return str(math.comb(sum(inputs),n))
     if name == 'bfs': return str([0,1,1,2,2,3][n])
     if name == 'rotation': return ['3 2','-2 3','-3 -2','2 -3'][n%4]
+    if name == 'collatz':
+        steps = 0
+        while n != 1:
+            n = n // 2 if n % 2 == 0 else 3*n + 1
+            steps += 1
+        return str(steps)
+    if name == 'pairs': return str(math.comb(n, 2))
+    if name == 'bubble':
+        a = [5,1,4,2,8,3]
+        inversions = lambda b: sum(b[i] > b[j] for i in range(len(b)) for j in range(i+1, len(b)))
+        before = inversions(a)
+        for p in range(n):
+            for i in range(len(a)-1-p):
+                if a[i] > a[i+1]: a[i], a[i+1] = a[i+1], a[i]
+        assert n < 5 or a == sorted(a)
+        return f'{a} {before - inversions(a)}'
+    if name == 'insertion':
+        a = [n,8,2,6,4]
+        inversions = sum(a[i] > a[j] for i in range(5) for j in range(i+1, 5))
+        return f'{sorted(a)} {inversions}'
+    if name == 'merge':
+        a = [38,27,43,3,9,82,10,5][:n]
+        comparisons = int(output.split()[-1])
+        rounds = math.ceil(math.log2(n)) if n > 1 else 0
+        assert comparisons <= n * rounds
+        return f'{sorted(a)} {comparisons}'
+    if name == 'counting': return str(sorted([7,3,9,3,10,7,5,n]))
     raise AssertionError(name)
 
 data = json.load(sys.stdin)
@@ -164,6 +191,12 @@ drills = {
     'bisect': next(k for k in range(20) if Fraction(1,2**k) <= Fraction(1,100)),
     'power': pow(3,13,17), 'paths': math.comb(7,3),
     'bfs': hops, 'rotation': int(((4-3j)*1j**3).real),
+    'collatz': expected('collatz',[12],''),
+    'pairs': sum((i+j) % 3 == 0 for i in range(1,9) for j in range(i+1,9)),
+    'bubble': sum(a > b for k,a in enumerate([3,1,2,5,4]) for b in [3,1,2,5,4][k+1:]),
+    'insertion': sum(a > b for k,a in enumerate([6,5,4,3,2,1]) for b in [6,5,4,3,2,1][k+1:]),
+    'merge': 4 + 5 - 1,
+    'counting': sorted([4,1,3,4,2,4,1]).index(3) + 1,
 }
 assert {key:str(value) for key,value in drills.items()} == data['answers']
 `;

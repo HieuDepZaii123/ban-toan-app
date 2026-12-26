@@ -26,13 +26,13 @@ for (const lang of ["vi", "en"] as const) {
   const en = lang === "en";
   const prefix = en ? "/en" : "";
   for (const level of ["basic", "exam", "adv"] as const) {
-    test("six interactive Python lessons · " + lang + " · " + level, () => {
+    test("eight interactive Python lessons · " + lang + " · " + level, () => {
       setLang("vi");
       const group = programTopics.filter(item => item.level === level);
       const { container } = renderAt(prefix + programHref(group[0]!.id), <ScienceStudy id="python" />);
       const prog = within(container.querySelector<HTMLElement>(".prog")!);
       const nav = within(screen.getByRole("navigation", { name: en ? "Programming lessons" : "Chọn bài lập trình" }));
-      expect(nav.getAllByRole("button")).toHaveLength(6);
+      expect(nav.getAllByRole("button")).toHaveLength(8);
       for (const item of group) {
         const id = item.id;
         fireEvent.click(nav.getByRole("button", { name: item[lang] }));
@@ -80,12 +80,12 @@ for (const lang of ["vi", "en"] as const) {
 
 test("a shared link keeps the lesson when changing language, then navigates across levels", () => {
   setLang("vi");
-  const { container } = renderAt("/en/khoa-hoc/python?bai=dice", <><LangSwitch /><ScienceStudy id="python" /></>);
+  const { container } = renderAt("/en/khoa-hoc/python?bai=insertion", <><LangSwitch /><ScienceStudy id="python" /></>);
   const prog = within(container.querySelector<HTMLElement>(".prog")!);
   expect(prog.getByRole("tab", { selected: true })).toHaveTextContent("Exam practice");
   fireEvent.click(button("Tiếng Việt"));
-  expect(location.pathname + location.search).toBe(programHref("dice"));
-  expect(screen.getByRole("heading", { name: "Xác suất có điều kiện" })).toBeInTheDocument();
+  expect(location.pathname + location.search).toBe(programHref("insertion"));
+  expect(screen.getByRole("heading", { name: "Sắp xếp chèn" })).toBeInTheDocument();
   fireEvent.click(button("Lời giải"));
   fireEvent.click(button("Ẩn lời giải"));
   expect(screen.queryByText("Đáp số:")).toBeNull();
@@ -95,12 +95,12 @@ test("a shared link keeps the lesson when changing language, then navigates acro
   expect(prog.getByRole("tab", { selected: true })).toHaveTextContent("Nâng cao");
   expect(screen.queryByText("Đáp số:")).toBeNull();
   fireEvent.click(button(/Bài trước/));
-  expect(location.search).toBe("?bai=dice");
+  expect(location.search).toBe("?bai=insertion");
 });
 
 test("previous and next focus the new title below a wrapping header", () => {
   setLang("vi");
-  renderAt(programHref("dice"), <div className="desk"><header className="bar" /><ScienceStudy id="python" /></div>);
+  renderAt(programHref("insertion"), <div className="desk"><header className="bar" /><ScienceStudy id="python" /></div>);
   const bounds = vi.spyOn(screen.getByRole("banner"), "getBoundingClientRect");
   bounds.mockReturnValueOnce(new DOMRect(0, 0, 320, 140.6));
   fireEvent.click(button(/Bài tiếp theo/));
@@ -109,7 +109,7 @@ test("previous and next focus the new title below a wrapping header", () => {
   expect(title.style.scrollMarginTop).toBe("153px");
   bounds.mockReturnValueOnce(new DOMRect(0, 0, 1264, 96));
   fireEvent.click(button(/Bài trước/));
-  expect(screen.getByRole("heading", { name: "Xác suất có điều kiện" }).style.scrollMarginTop).toBe("108px");
+  expect(screen.getByRole("heading", { name: "Sắp xếp chèn" }).style.scrollMarginTop).toBe("108px");
 });
 
 test("unknown lessons fall back to the first unit, tabs work by keyboard, mobile selection updates the URL", () => {
