@@ -2016,6 +2016,13 @@ html[data-lamp="on"] body::before {
 .parent-list { list-style: disc; padding-left: 1.2em; }
 .parent-card .parent-list li { display: list-item; }
 .parent-card label { display: grid; gap: 4px; }
+.news-card form { display: grid; gap: 10px; }
+.news-card form > label { display: grid; gap: 4px; }
+.news-card input[type="email"] { max-width: 28rem; }
+.news-roles { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.news-roles legend { padding: 0; margin-bottom: 4px; }
+.news-roles label, .news-consent { display: flex; gap: 8px; align-items: flex-start; }
+.news-consent input { margin-top: 0.2em; flex: none; }
 .report { display: grid; gap: 8px; }
 .report-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 0; }
 .report-stats div { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }

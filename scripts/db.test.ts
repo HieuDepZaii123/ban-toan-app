@@ -33,7 +33,7 @@ assert.deepEqual(await migrate(client, () => NOW), MIGRATIONS.map((_, index) => 
 assert.deepEqual(await migrate(client), [], "migrate chạy lại không làm gì");
 assert.deepEqual(await Promise.all([migrate(client), migrate(client)]), [[], []], "hai lần song song vẫn an toàn");
 const tables = (await client.query<{ table_name: string }>("SELECT table_name FROM information_schema.tables WHERE table_schema = current_schema() ORDER BY 1")).rows.map((row) => row.table_name);
-assert.deepEqual(tables, ["affiliate_commissions", "affiliate_visits", "affiliates", "chat_hits", "orders", "payment_events", "schema_migrations"]);
+assert.deepEqual(tables, ["affiliate_commissions", "affiliate_visits", "affiliates", "chat_hits", "newsletter_subscribers", "orders", "payment_events", "schema_migrations"]);
 
 /* ---------- kho đơn ---------- */
 const store = pgStore(client);
