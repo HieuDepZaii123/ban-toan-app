@@ -293,6 +293,7 @@ export const g7ExtraEn: Record<string, LessonEn> = {
       [R`Calculate $\left(\frac{1}{2}\right)^4$.`, R`It equals $\frac{1}{16}$.`, R`The numerator is $1^4=1$ and the denominator is $2^4=16$.`],
       [R`Calculate $(3^2)^3:3^4$.`, R`It equals $9$.`, R`We have $(3^2)^3=3^6$, then $3^6:3^4=3^2=9$.`],
       [R`Lan computes $2^3\cdot2^2=2^6$. Where is the mistake?`, R`When multiplying powers with the same base we add the exponents: $2^3\cdot2^2=2^5$.`, R`To multiply powers with the same base we keep the base and add the exponents. Check: $8\cdot4=32=2^5$, not $2^6=64$.`, [], [R`We must multiply the bases: $2^3\cdot2^2=4^5$.`, R`There is no mistake, because $3\cdot2=6$.`, R`When multiplying powers with the same base we add the exponents: $2^3\cdot2^2=2^5$.`]],
+      [R`Consider powers of rational numbers. Decide whether each statement is true or false.`, R`Statement a is false, statement b is false, statement c is true, statement d is true.`, R`Dividing powers with the same base subtracts the exponents: $2^5:2^2=2^3$, not $2^7$. A power of a power multiplies the exponents: $(2^3)^2=2^6$, not $2^5$. Both $\left(\frac{2}{3}\right)^2=\frac{4}{9}$ and $(-2)^3\cdot(-2)^2=(-2)^5=-32$ are correct.`, [], [R`We have $2^5:2^2=2^7$.`, R`We have $(2^3)^2=2^5$.`, R`We have $\left(\frac{2}{3}\right)^2=\frac{4}{9}$.`, R`We have $(-2)^3\cdot(-2)^2=-32$.`]],
     ],
   },
   "chia-ti-le": {
@@ -314,6 +315,7 @@ export const g7ExtraEn: Record<string, LessonEn> = {
       [R`A triangle has perimeter $36$ cm and sides proportional to $3$, $4$, $5$. Find the longest side.`, R`The longest side is $15$ cm.`, R`We have $k=36:12=3$, so the longest side is $5\cdot3=15$ cm.`],
       [R`Three numbers $x$, $y$, $z$ are proportional to $2$, $3$, $4$ and $x+y+z=45$. Find $z-x$.`, R`We have $z-x=10$.`, R`We have $k=45:9=5$, so $z-x=(4-2)\cdot5=10$.`],
       [R`Given $\frac{x}{2}=\frac{y}{3}$ and $xy=54$ with $x>0$, find $x$.`, R`The value of $x$ is $6$.`, R`Put $x=2k$ and $y=3k$. Then $xy=6k^2=54$, so $k^2=9$ and $k=3$ because $x>0$. Hence $x=2\cdot3=6$.`],
+      [R`Split the number $90$ into three parts $x;\ y;\ z$ proportional to $2;\ 3;\ 4$. Decide whether each statement is true or false.`, R`Statement a is false, statement b is true, statement c is false, statement d is true.`, R`The parts of the ratio add up to $2+3+4=9$, so each part is $90:9=10$. Hence $x=20$, $y=30$, $z=40$. Therefore $x=30$ and $z=45$ are both wrong, while $z-x=40-20=20$ is correct.`, [], [R`The part $x=30$.`, R`The part $y=30$.`, R`The part $z=45$.`, R`The difference $z-x=20$.`]],
     ],
   },
 };
