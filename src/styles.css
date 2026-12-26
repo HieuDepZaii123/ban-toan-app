@@ -2397,6 +2397,8 @@ html[data-lamp="on"] body::before {
 
 .calc-curve { fill: none; stroke: var(--plot-curve, var(--accent)); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 
+.dang-card summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 0.4em; font-size: 1.05rem; }
+.dang-card h3 { margin: 1rem 0 0.25rem; font-size: 0.95rem; }
 /* Thanh công cụ lab: hoàn tác, chia sẻ, lưu cấu hình, tốc độ, ảnh chụp để so sánh. */
 .lab-tools { display: grid; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--sheet); min-width: 0; overflow-wrap: anywhere; }
 .lab-tools-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
