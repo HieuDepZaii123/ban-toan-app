@@ -190,6 +190,18 @@ describe("Upgrade", () => {
     await screen.findByRole("button", { name: "Create the payment" });
   });
 
+  test("lists only benefits the app really has", async () => {
+    fakeServer({ "GET /api/premium/plans": () => plans() });
+    renderAt("/nang-cap", <Upgrade />);
+
+    await screen.findByRole("button", { name: "Create the payment" });
+    for (const promise of ["No ads", "Early access to new content", "Priority engineer support", "Personal study tracker", "High-quality PDF export", "24/7 tutor via messaging"]) {
+      expect(screen.queryByText(promise)).toBeNull();
+    }
+    expect(screen.getByText("Photo of a problem")).toBeInTheDocument();
+    expect(screen.getByText("Full worked solutions")).toBeInTheDocument();
+  });
+
   test("rejects a malformed license key without asking the server", async () => {
     const user = userEvent.setup();
     const server = fakeServer({ "GET /api/premium/plans": () => plans() });

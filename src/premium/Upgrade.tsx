@@ -657,30 +657,6 @@ function PremiumBenefits() {
           {t(lang, ": chụp đề trong sách hay đề thi, trợ lý đọc ảnh rồi giúp bạn giải.", ": photograph a problem from a book or paper and the tutor reads it and helps.")}
         </li>
         <li>
-          <b>{t(lang, "Không quảng cáo", "No ads")}</b>
-          {t(lang, ": trải nghiệm học tập không bị gián đoạn bởi quảng cáo.", ": ad-free learning experience.")}
-        </li>
-        <li>
-          <b>{t(lang, "Cập nhật nội dung mới đầu", "Early access to new content")}</b>
-          {t(lang, ": các bài học, đề thi và tính năng mới được cập trước khi công khai.", ": new lessons, papers and features released before public launch.")}
-        </li>
-        <li>
-          <b>{t(lang, "Hỗ trợ ưu tiên từ kỹ sư", "Priority engineer support")}</b>
-          {t(lang, ": liên hệ trực tiếp với team phát triển khi gặp vấn đề kỹ thuật.", ": direct line to the dev team for technical issues.")}
-        </li>
-        <li>
-          <b>{t(lang, "Lưu lịch học tập cá nhân", "Personal study tracker")}</b>
-          {t(lang, ": theo dõi tiến độ, lưu bài đã làm và đề xuất lộ trình ôn tập cá nhân.", ": track progress, save completed papers, personalised review recommendations.")}
-        </li>
-        <li>
-          <b>{t(lang, "In và xuất PDF chất lượng", "High-quality PDF export")}</b>
-          {t(lang, ": in ra bài làm, đề thi và lời giải với định dạng PDF in ưu.", ": print your work, papers and solutions as print-ready PDF.")}
-        </li>
-        <li>
-          <b>{t(lang, "Trợ lý 24/7 qua tin nhắn", "24/7 tutor via messaging")}</b>
-          {t(lang, ": gửi câu hỏi bất cứ khi nào, nhận lời giải ngay cả ngoài giờ học.", ": ask anytime, get solutions even outside class hours.")}
-        </li>
-        <li>
           <b>{t(lang, "Chế độ phụ huynh và báo cáo tuần", "Parent mode and a weekly report")}</b>
           {t(lang,
             ": khóa lời giải đến khi con tự làm, và báo cáo điểm thi thử con gửi cho bố mẹ bằng link. Miễn phí cho mọi người.",
