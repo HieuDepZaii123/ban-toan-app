@@ -41,15 +41,15 @@ test("3D problems allow a retry, keep the score across a reload and isolate the 
   fireEvent.change(q.getByRole("textbox"), { target: { value: "48,0" } });
   fireEvent.click(button);
   expect(q.getByRole("status")).toHaveTextContent("Chính xác");
-  expect(screen.getByText("Đã giải 1/2")).toBeVisible();
+  expect(screen.getByText("Đã giải 1/3")).toBeVisible();
   flushSave();
   page.unmount();
   resetStore(load(localStorage.getItem("ban-toan")));
   lesson();
-  expect(await screen.findByText("Đã giải 1/2")).toBeVisible();
+  expect(await screen.findByText("Đã giải 1/3")).toBeVisible();
   expect(screen.getByRole("button", { name: "Đã giải" })).toBeDisabled();
   fireEvent.change(screen.getByRole("slider", { name: "Cạnh đáy (m)" }), { target: { value: "9" } });
-  expect(screen.getByText("Đã giải 0/2")).toBeVisible();
+  expect(screen.getByText("Đã giải 0/3")).toBeVisible();
   expect(getData().params["sim3d:triangle"]).toEqual({ a: 9, b: 4, done: 0 });
   expect(getData().params["sim:triangle"]).toEqual({ angle: 43 });
   expect(getData().params.triangle).toEqual({ base: 9 });

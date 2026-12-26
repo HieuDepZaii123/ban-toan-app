@@ -91,13 +91,16 @@ export function concepts(id: ConceptId, a: number, b: number, lang: Lang): Frame
           t("Tổng diện tích các khối, tức quãng đường ước lượng, bằng bao nhiêu mét?", "What is the total area of the blocks, the estimated distance, in metres?"),
           sum,
           t("Cộng chiều rộng nhân chiều cao của từng khối.", "Add width times height for every block."),
-          `Σ ${w.toFixed(2)} × (điểm giữa)²`,
+          `Σ ${w.toFixed(2)} × (${t("điểm giữa", "midpoint")})²`,
         ),
         task(
-          t("Quãng đường đúng lớn hơn ước lượng bao nhiêu mét?", "By how many metres does the exact distance exceed the estimate?"),
-          b ** 3 / 3 - sum,
-          t("Quãng đường đúng là b³ : 3.", "The exact distance is b³ : 3."),
-          `${b}³ : 3 − ước lượng`,
+          t("Ước lượng thấp hơn quãng đường đúng bao nhiêu phần trăm?", "By what percentage is the estimate below the exact distance?"),
+          (100 * (b ** 3 / 3 - sum)) / (b ** 3 / 3),
+          t(
+            "Quãng đường đúng là b³ : 3. Lấy phần chênh lệch chia cho quãng đường đúng rồi nhân 100.",
+            "The exact distance is b³ : 3. Divide the gap by the exact distance and multiply by 100.",
+          ),
+          `(${b}³ : 3 − ${t("ước lượng", "estimate")}) : (${b}³ : 3) × 100`,
         ),
       );
     }
@@ -123,27 +126,28 @@ export function concepts(id: ConceptId, a: number, b: number, lang: Lang): Frame
           t("Độ lệch chuẩn của số mặt ngửa là bao nhiêu?", "What is the standard deviation of the number of heads?"),
           Math.sqrt(n * p * (1 - p)),
           t("Lấy căn của n · p · (1 − p).", "Take the square root of n · p · (1 − p)."),
-          `√(${n} × ${p} × ${1 - p})`,
+          `√(${n} × ${p} × ${(10 - a) / 10})`,
         ),
       );
     }
     case "bayes": {
-      const ill = 10 * a, truePositive = 0.9 * ill;
-      const falsePositive = ((1000 - ill) * (10 - b)) / 100;
-      box(0, truePositive / 40, 0, 1, truePositive / 20, 1, "coral");
-      box(1.5, falsePositive / 40, 0, 1, falsePositive / 20, 1, "blue");
-      box(3, ill / 40, 0, 1, ill / 20, 1, "slate");
+      // 10 000 người để mọi số người đều nguyên: 90a dương tính thật, (100 − a)(10 − b) dương tính giả.
+      const ill = 100 * a, truePositive = 90 * a;
+      const falsePositive = (100 - a) * (10 - b);
+      box(0, truePositive / 400, 0, 1, truePositive / 200, 1, "coral");
+      box(1.5, falsePositive / 400, 0, 1, falsePositive / 200, 1, "blue");
+      box(3, ill / 400, 0, 1, ill / 200, 1, "slate");
       rod([-0.6, 0, 0.8], [3.6, 0, 0.8], "mist", 0.03);
       return frame(
         t(
-          "Xét 1000 người. Cột đỏ là người bệnh có kết quả dương tính, cột xanh là người khỏe nhưng dương tính, cột xám là tất cả người bệnh. Xét nghiệm phát hiện đúng 90% người bệnh.",
-          "Take 1000 people. Red is ill people who test positive, blue is healthy people who test positive, grey is everyone who is ill. The test catches 90% of ill people.",
+          "Xét 10.000 người. Cột cam là người bệnh có kết quả dương tính, cột xanh là người khỏe nhưng dương tính, cột xám là tất cả người bệnh. Xét nghiệm phát hiện đúng 90% người bệnh.",
+          "Take 10,000 people. Orange is ill people who test positive, blue is healthy people who test positive, grey is everyone who is ill. The test catches 90% of ill people.",
         ),
         task(
           t("Có bao nhiêu người khỏe nhưng dương tính?", "How many healthy people test positive?"),
           falsePositive,
           t("Người khỏe nhân với (100% − độ đặc hiệu).", "Multiply the healthy people by (100% − specificity)."),
-          `(1000 − ${ill}) × ${10 - b}%`,
+          `(10000 − ${ill}) × ${10 - b}%`,
         ),
         task(
           t("Một người dương tính thì xác suất người đó bệnh là bao nhiêu phần trăm?", "If someone tests positive, what is the percentage chance they are ill?"),
@@ -176,7 +180,7 @@ export function concepts(id: ConceptId, a: number, b: number, lang: Lang): Frame
           t("Phương sai của số lần thành công là bao nhiêu?", "What is the variance of the number of successes?"),
           a * p * (1 - p),
           t("Dùng n · p · (1 − p).", "Use n · p · (1 − p)."),
-          `${a} × ${p} × ${1 - p}`,
+          `${a} × ${p} × ${(10 - b) / 10}`,
         ),
       );
     }

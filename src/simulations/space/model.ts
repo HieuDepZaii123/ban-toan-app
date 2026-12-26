@@ -158,7 +158,7 @@ export type Shape =
   | { kind: "face"; points: Point[]; color: Color };
 
 export type Task = { prompt: string; answer: number; hint: string; work: string };
-export type Frame = { caption: string; shapes: Shape[]; tasks: [Task, Task] };
+export type Frame = { caption: string; shapes: Shape[]; tasks: [Task, Task] | [Task, Task, Task] };
 export const task = (prompt: string, answer: number, hint: string, work: string): Task => ({
   prompt,
   answer,
