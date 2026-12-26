@@ -35,6 +35,6 @@ export const spaceTitles: Record<SimulationId, Label> = {
   secant: ["Cát tuyến trên đường đi s = t²", "A secant on the path s = t²"],
   riemann: ["Các khối đo quãng đường từ vận tốc", "Blocks that measure distance from speed"],
   coins: ["Cột mặt ngửa và mặt sấp khi tung nhiều lần", "Heads and tails columns over many flips"],
-  bayes: ["1000 người và kết quả xét nghiệm", "1000 people and their test results"],
+  bayes: ["10.000 người và kết quả xét nghiệm", "10,000 people and their test results"],
   distributions: ["Các cột của phân phối nhị thức", "The bars of a binomial distribution"],
 };
