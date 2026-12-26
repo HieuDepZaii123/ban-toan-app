@@ -339,6 +339,8 @@
  "Tìm giá một áo rồi nhân với số áo mới. Ta tính được $120\\div 4\\times 6=180$.": "シャツ1枚の値段を求めて、新しい枚数をかけます。計算では$120\\div 4\\times 6=180$となります。",
  "Tìm giá một áo rồi nhân với số áo mới. Ta tính được $315\\div 7\\times 9=405$.": "シャツ1枚の値段を求めて、新しい枚数をかけます。計算では$315\\div 7\\times 9=405$となります。",
  "Tìm giá một áo rồi nhân với số áo mới. Ta tính được $450\\div 12\\times 8=300$.": "シャツ1枚の値段を求めて、新しい枚数をかけます。計算では$450\\div 12\\times 8=300$となります。",
+ "Có.": "はい。",
+ "Không.": "いいえ。",
  "Nam tính $\\frac{1}{2}+\\frac{1}{3}=\\frac{2}{5}$. Lỗi sai nằm ở đâu?": "ナムさんは $\\frac{1}{2}+\\frac{1}{3}=\\frac{2}{5}$ と計算しました。どこがまちがいですか。",
  "Phải quy đồng mẫu: $\\frac{1}{2}+\\frac{1}{3}=\\frac{3}{6}+\\frac{2}{6}=\\frac{5}{6}$.": "通分しなければなりません。$\\frac{1}{2}+\\frac{1}{3}=\\frac{3}{6}+\\frac{2}{6}=\\frac{5}{6}$。",
  "Hai phân số khác mẫu phải quy đồng trước khi cộng, nên tổng đúng là $\\frac{5}{6}$. Không được cộng tử với tử và mẫu với mẫu.": "分母がちがう分数は、たす前に通分します。正しい和は $\\frac{5}{6}$ です。分子どうし、分母どうしを別々にたしてはいけません。",

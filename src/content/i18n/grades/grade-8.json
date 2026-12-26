@@ -260,6 +260,8 @@
 "Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ. Ta tính được $(30-10)\\div (12-7)=4$.": "Divide the extra starting fee of A by its hourly savings. The calculation gives $(30-10)\\div (12-7)=4$.",
 "Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ. Ta tính được $(55-15)\\div (18-10)=5$.": "Divide the extra starting fee of A by its hourly savings. The calculation gives $(55-15)\\div (18-10)=5$.",
 "Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ. Ta tính được $(78-18)\\div (25-19)=10$.": "Divide the extra starting fee of A by its hourly savings. The calculation gives $(78-18)\\div (25-19)=10$.",
+"Có.": "Yes.",
+"Không.": "No.",
 "Khai triển $(2x-3y)^2$. Hệ số của $xy$ bằng bao nhiêu?": "Expand $(2x-3y)^2$. What is the coefficient of $xy$?",
 "Hệ số bằng $-12$.": "The coefficient equals $-12$.",
 "Số hạng giữa là $-2\\cdot2x\\cdot3y=-12xy$, nên hệ số của $xy$ là $-12$.": "The middle term is $-2\\cdot2x\\cdot3y=-12xy$, so the coefficient of $xy$ is $-12$.",

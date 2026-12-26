@@ -232,6 +232,7 @@
  "Tìm giá trị một phần rồi nhân với số phần dành cho sách. Ta tính được $150\\div 5\\times 2=60$.": "1つ分の金額を求め、本に使う分け方の数でかけます。計算すると $150\\div 5\\times 2=60$ となります。",
  "Tìm giá trị một phần rồi nhân với số phần dành cho sách. Ta tính được $280\\div 8\\times 5=175$.": "1つ分の金額を求め、本に使う分け方の数でかけます。計算すると $280\\div 8\\times 5=175$ となります。",
  "Khi giá không đổi, mỗi cuốn bán thêm làm doanh thu tăng đúng bằng giá một cuốn.": "固定価格で,販売ごとに収入に一冊の額が追加されます.",
+ "Không.": "いいえ。",
  "Cộng thêm $1$ vào số lớn nhất có sáu chữ số thì được số nào?": "6けたでいちばん大きい数に $1$ をたすと、いくつになりますか。",
  "Được số $1\\,000\\,000$, tức một triệu.": "$1\\,000\\,000$、つまり百万になります。",
  "Số lớn nhất có sáu chữ số là $999\\,999$. Thêm $1$ thì nhảy sang hàng đầu tiên của lớp triệu.": "6けたでいちばん大きい数は $999\\,999$ です。$1$ をたすと百万の位に上がります。",

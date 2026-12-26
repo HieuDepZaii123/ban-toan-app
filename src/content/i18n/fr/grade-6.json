@@ -420,6 +420,8 @@
  "Đổi cả hai tỉ số ra phần trăm. Hiệu $5$ điểm phần trăm cho biết chiều so sánh.": "Exprime les deux rapports en pourcentages. Le plus grand dépasse le plus petit de $5$ points de pourcentage.",
  "Đoạn $AB$ dài $9$ xentimét, điểm $M$ nằm giữa và $AM=4$ xentimét. Đoạn $MB$ dài bao nhiêu?": "Le segment $AB$ mesure $9$ centimètres. Le point $M$ se trouve entre ses extrémités et on sait que $AM=4$ centimètres. Combien mesure le segment $MB$ ?",
  "Giá trị của cột $6$ gặp nhiều nhất. Cỡ mẫu bằng $12$.": "Le bâton de hauteur $6$ représente la valeur la plus fréquente. La taille de l’échantillon est de $12$.",
+ "Có.": "Oui.",
+ "Không.": "Non.",
  "Tính $36-4\\cdot(2+3)^2:5$.": "Calcule $36-4\\cdot(2+3)^2:5$.",
  "Giá trị bằng $16$.": "La valeur est $16$.",
  "Làm trong ngoặc $2+3=5$, lũy thừa $5^2=25$, rồi $4\\cdot 25:5=20$. Cuối cùng $36-20=16$.": "On fait la parenthèse $2+3=5$, la puissance $5^2=25$, puis $4\\cdot 25:5=20$. Enfin $36-20=16$.",

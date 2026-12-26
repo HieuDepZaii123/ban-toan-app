@@ -422,6 +422,8 @@
  "Trừ tiền giả định nếu toàn vé thường rồi chia cho chênh lệch giá vé. Ta tính được $(560-25\\times 20)\\div (35-20)=4$.": "Calcule ce que la vente aurait rapporté si tous les billets avaient été au tarif ordinaire. Soustrais cette somme de la recette réelle, puis divise par la différence entre les deux tarifs. Tu obtiens $(560-25\\times 20)\\div (35-20)=4$.",
  "Giá trị lớn nhất.": "Un maximum.",
  "Giá trị nhỏ nhất.": "Un minimum.",
+ "Có.": "Oui.",
+ "Không.": "Non.",
  "Hà tính $\\sqrt{9+16}=\\sqrt{9}+\\sqrt{16}=7$. Lỗi sai nằm ở đâu?": "Hà calcule $\\sqrt{9+16}=\\sqrt{9}+\\sqrt{16}=7$. Où est l'erreur ?",
  "Căn của một tổng không bằng tổng các căn: $\\sqrt{9+16}=\\sqrt{25}=5$.": "La racine d'une somme n'est pas la somme des racines : $\\sqrt{9+16}=\\sqrt{25}=5$.",
  "Phép nhân và chia mới tách được qua dấu căn, còn phép cộng thì không. Cộng trước được $\\sqrt{25}=5$, không phải $7$.": "Seules la multiplication et la division se répartissent sous un radical, pas l'addition. En additionnant d'abord, on obtient $\\sqrt{25}=5$ et non $7$.",

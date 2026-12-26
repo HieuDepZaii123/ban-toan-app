@@ -476,6 +476,8 @@
  "Vì độc lập, giao có xác suất bằng tích hai xác suất.": "独立であるため、共通部分の確率は2つの確率の積に等しくなります。",
  "Hai lần rút có hoàn lại được xem là độc lập, xác suất mỗi lần được bi đỏ là $\\frac{3}{5}$. Xác suất cả hai lần đều đỏ bằng bao nhiêu?": "復元抽出による2回の抽出は独立とみなされ、毎回赤いボールを引く確率は$\\frac{3}{5}$です。両方とも赤になる確率はいくらですか。",
  "Quy tắc nhân của hai biến cố độc lập là tích hai xác suất.": "独立な2つの事象の乗法規則は、それらの確率の積です。",
+ "Có.": "はい。",
+ "Không.": "いいえ。",
  "Cho $\\sin x=\\frac35$ và $\\frac{\\pi}{2}<x<\\pi$. Giá trị của $\\cos x$ là bao nhiêu?": "$\\sin x=\\frac35$、$\\frac{\\pi}{2}<x<\\pi$ のとき、$\\cos x$ はいくつですか。",
  "Côsin bằng $-\\frac45$.": "余弦は $-\\frac45$ です。",
  "Từ $\\sin^2x+\\cos^2x=1$ suy ra $\\cos^2x=\\frac{16}{25}$; góc thuộc góc phần tư thứ hai nên côsin mang dấu âm.": "$\\sin^2x+\\cos^2x=1$ より $\\cos^2x=\\frac{16}{25}$。角は第2象限にあるので、余弦は負です。",

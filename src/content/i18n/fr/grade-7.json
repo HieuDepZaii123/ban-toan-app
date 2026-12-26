@@ -339,6 +339,8 @@
  "Tìm giá một áo rồi nhân với số áo mới. Ta tính được $120\\div 4\\times 6=180$.": "Calcule le prix d’une chemise, puis multiplie-le par le nouveau nombre de chemises. Tu obtiens $120\\div 4\\times 6=180$.",
  "Tìm giá một áo rồi nhân với số áo mới. Ta tính được $315\\div 7\\times 9=405$.": "Calcule le prix d’une chemise, puis multiplie-le par le nouveau nombre de chemises. Tu obtiens $315\\div 7\\times 9=405$.",
  "Tìm giá một áo rồi nhân với số áo mới. Ta tính được $450\\div 12\\times 8=300$.": "Calcule le prix d’une chemise, puis multiplie-le par le nouveau nombre de chemises. Tu obtiens $450\\div 12\\times 8=300$.",
+ "Có.": "Oui.",
+ "Không.": "Non.",
  "Nam tính $\\frac{1}{2}+\\frac{1}{3}=\\frac{2}{5}$. Lỗi sai nằm ở đâu?": "Nam calcule $\\frac{1}{2}+\\frac{1}{3}=\\frac{2}{5}$. Où est l'erreur ?",
  "Phải quy đồng mẫu: $\\frac{1}{2}+\\frac{1}{3}=\\frac{3}{6}+\\frac{2}{6}=\\frac{5}{6}$.": "Il faut utiliser un dénominateur commun : $\\frac{1}{2}+\\frac{1}{3}=\\frac{3}{6}+\\frac{2}{6}=\\frac{5}{6}$.",
  "Hai phân số khác mẫu phải quy đồng trước khi cộng, nên tổng đúng là $\\frac{5}{6}$. Không được cộng tử với tử và mẫu với mẫu.": "Des fractions de dénominateurs différents doivent être mises au même dénominateur avant l'addition, donc la somme correcte est $\\frac{5}{6}$. On ne doit pas additionner séparément les numérateurs et les dénominateurs.",

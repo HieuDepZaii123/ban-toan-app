@@ -327,6 +327,8 @@
 "Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100. Ta tính được $20\\div 100\\times 100=20$.": "Divide paper spending by the original fund and multiply by 100. The calculation gives $20\\div 100\\times 100=20$.",
 "Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100. Ta tính được $45\\div 150\\times 100=30$.": "Divide paper spending by the original fund and multiply by 100. The calculation gives $45\\div 150\\times 100=30$.",
 "Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100. Ta tính được $72\\div 160\\times 100=45$.": "Divide paper spending by the original fund and multiply by 100. The calculation gives $72\\div 160\\times 100=45$.",
+"Có.": "Yes.",
+"Không.": "No.",
 "Một mảnh vườn hình chữ nhật dài $12{,}5$ m, rộng $3{,}2$ m. Diện tích mảnh vườn bằng bao nhiêu mét vuông?": "A rectangular garden is $12.5$ m long and $3.2$ m wide. What is the area of the garden in square metres?",
 "Diện tích bằng $40$ mét vuông.": "The area is $40$ square metres.",
 "Nhân $125\\times 32=4\\,000$. Hai thừa số có tất cả hai chữ số sau dấu phẩy, nên tích là $40{,}00=40$.": "Multiply $125\\times 32=4\\,000$. The two factors have two decimal places in total, so the product is $40.00=40$.",

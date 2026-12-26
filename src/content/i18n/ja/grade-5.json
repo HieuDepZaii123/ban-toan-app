@@ -354,6 +354,8 @@
  "Tìm phần trăm còn phải trả rồi nhân với giá gốc. Ta tính được $120\\times (100-25)\\div 100=90$.": "元の価格に、支払う割合をかけます。計算では$120\\times (100-25)\\div 100=90$となります。",
  "Tìm phần trăm còn phải trả rồi nhân với giá gốc. Ta tính được $350\\times (100-16)\\div 100=294$.": "元の価格に、支払う割合をかけます。計算では$350\\times (100-16)\\div 100=294$となります。",
  "Tiền giấy bằng một phần tư quỹ.": "紙代は予算の4分の1です。",
+ "Có.": "はい。",
+ "Không.": "いいえ。",
  "Một mảnh vườn hình chữ nhật dài $12{,}5$ m, rộng $3{,}2$ m. Diện tích mảnh vườn bằng bao nhiêu mét vuông?": "長方形の庭は、たて $12.5$ m、よこ $3.2$ m です。庭の面積は何平方メートルですか。",
  "Diện tích bằng $40$ mét vuông.": "面積は $40$ 平方メートルです。",
  "Nhân $125\\times 32=4\\,000$. Hai thừa số có tất cả hai chữ số sau dấu phẩy, nên tích là $40{,}00=40$.": "$125\\times 32=4\\,000$ を計算します。2つの数の小数部分はあわせて2けたなので、積は $40.00=40$ です。",

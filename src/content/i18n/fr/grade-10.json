@@ -521,6 +521,8 @@
  "Biến cố đối của $A$, ký hiệu $\\overline A$, xảy ra khi $A$ không xảy ra. Với không gian mẫu hữu hạn, $P(\\overline A)=1-P(A)$.": "L’événement contraire de $A$, noté $\\overline A$, se réalise quand $A$ ne se réalise pas. Dans un univers fini, on a $P(\\overline A)=1-P(A)$.",
  "Sau khi đã chọn trưởng nhóm, những bạn nào còn có thể làm phó nhóm?": "Qui peut encore devenir adjoint après le choix du responsable ?",
  "Với mỗi cách chọn trưởng nhóm, có bao nhiêu cách hoàn tất cặp trưởng và phó?": "Pour chaque responsable, combien de choix reste-t-il pour son adjoint ?",
+ "Có.": "Oui.",
+ "Không.": "Non.",
  "Mệnh đề \"$7^2-1=48$\" có phủ định là mệnh đề nào, và phủ định đó đúng hay sai?": "La proposition « $7^2-1=48$ » a quelle proposition pour négation, et cette négation est-elle vraie ou fausse ?",
  "Phủ định là \"$7^2-1\\ne48$\", và phủ định này sai.": "La négation est « $7^2-1\\ne48$ », et elle est fausse.",
  "Ta có $7^2-1=48$ nên mệnh đề đã cho đúng, do đó phủ định của nó sai. Lấy phủ định chỉ đổi dấu bằng thành khác, không đổi giá trị đúng sai của phép tính.": "On a $7^2-1=48$, donc la proposition donnée est vraie et sa négation est fausse. Prendre la négation change seulement « égal » en « différent » ; cela ne change pas la valeur du calcul.",

@@ -441,6 +441,8 @@
 "Xác suất giao $\\frac{1}{10}$ và $P(B)=\\frac{1}{5}$. Nếu độc lập thì $P(A)$ bằng bao nhiêu?": "The probability of the intersection of $\\frac{1}{10}$ and $P(B)=\\frac{1}{5}$. If they are independent, what is $P(A)$?",
 "Xác suất $P(A)$ bằng $\\frac{1}{2}$.": "The probability $P(A)$ equals $\\frac{1}{2}$.",
 "Từ tích đã biết, chia cho xác suất khác $0$ để tìm thừa số còn lại.": "From the known product, divide by the probability not equal to $0$ to find the remaining factor.",
+"Có.": "Yes.",
+"Không.": "No.",
 "Cho $\\sin x=\\frac35$ và $\\frac{\\pi}{2}<x<\\pi$. Giá trị của $\\cos x$ là bao nhiêu?": "Given $\\sin x=\\frac35$ and $\\frac{\\pi}{2}<x<\\pi$, what is $\\cos x$?",
 "Côsin bằng $-\\frac45$.": "The cosine is $-\\frac45$.",
 "Từ $\\sin^2x+\\cos^2x=1$ suy ra $\\cos^2x=\\frac{16}{25}$; góc thuộc góc phần tư thứ hai nên côsin mang dấu âm.": "From $\\sin^2x+\\cos^2x=1$ we get $\\cos^2x=\\frac{16}{25}$; the angle lies in the second quadrant, so the cosine is negative.",

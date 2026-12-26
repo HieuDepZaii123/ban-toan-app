@@ -389,6 +389,8 @@
 "Trừ tiền giả định nếu toàn vé thường rồi chia cho chênh lệch giá vé. Ta tính được $(560-25\\times 20)\\div (35-20)=4$.": "Subtract the all-regular revenue and divide by the price difference. The calculation gives $(560-25\\times 20)\\div (35-20)=4$.",
 "Giá trị lớn nhất.": "A maximum.",
 "Giá trị nhỏ nhất.": "A minimum.",
+"Có.": "Yes.",
+"Không.": "No.",
 "Hà tính $\\sqrt{9+16}=\\sqrt{9}+\\sqrt{16}=7$. Lỗi sai nằm ở đâu?": "Ha computes $\\sqrt{9+16}=\\sqrt{9}+\\sqrt{16}=7$. Where is the mistake?",
 "Căn của một tổng không bằng tổng các căn: $\\sqrt{9+16}=\\sqrt{25}=5$.": "The square root of a sum is not the sum of the square roots: $\\sqrt{9+16}=\\sqrt{25}=5$.",
 "Phép nhân và chia mới tách được qua dấu căn, còn phép cộng thì không. Cộng trước được $\\sqrt{25}=5$, không phải $7$.": "Only multiplication and division can be split across a root sign, not addition. Adding first gives $\\sqrt{25}=5$, not $7$.",

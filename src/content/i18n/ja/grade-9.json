@@ -422,6 +422,8 @@
  "Gọi x là số vé đặc biệt và y là số vé thường. Ta có $x+y=10$ và $20x+10y=160$.": "特別券を x 枚、普通券を y 枚とすると、$x+y=10$ と $20x+10y=160$ が成り立ちます。",
  "Giá trị lớn nhất.": "最大値。",
  "Giá trị nhỏ nhất.": "最小値。",
+ "Có.": "はい。",
+ "Không.": "いいえ。",
  "Hà tính $\\sqrt{9+16}=\\sqrt{9}+\\sqrt{16}=7$. Lỗi sai nằm ở đâu?": "ハーさんは $\\sqrt{9+16}=\\sqrt{9}+\\sqrt{16}=7$ と計算しました。どこがまちがいですか。",
  "Căn của một tổng không bằng tổng các căn: $\\sqrt{9+16}=\\sqrt{25}=5$.": "和の平方根は平方根の和ではありません。$\\sqrt{9+16}=\\sqrt{25}=5$。",
  "Phép nhân và chia mới tách được qua dấu căn, còn phép cộng thì không. Cộng trước được $\\sqrt{25}=5$, không phải $7$.": "根号の中で分けられるのはかけ算とわり算だけで、たし算は分けられません。先にたすと $\\sqrt{25}=5$ で、$7$ ではありません。",

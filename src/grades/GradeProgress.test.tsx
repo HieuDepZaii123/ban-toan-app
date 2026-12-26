@@ -88,15 +88,19 @@ test("mixed practice requires both self-review and a correct answer, even if sto
   const drills = await practice();
   for (const reveal of drills.getAllByText("Xem đáp án")) fireEvent.click(reveal);
   for (const button of drills.getAllByText("Tôi đã đối chiếu lời giải")) fireEvent.click(button);
-  expect(drills.getByText("2/2")).toBeVisible();
-  expect(drills.getByText("0/2")).toBeVisible();
+  expect(drills.getByText("1/1")).toBeVisible();
+  expect(drills.getByText("0/3")).toBeVisible();
+  // "Số nào lớn hơn" nay là câu chọn có chấm điểm; bài luyện thứ tư là ô điền số.
+  const bigger = drills.getAllByRole("radio").find((radio) => radio.closest("label")?.textContent?.startsWith("802"))!;
+  fireEvent.click(bigger);
+  fireEvent.click(drills.getAllByText("Kiểm tra")[0]!);
   const [first, fourth] = drills.getAllByRole("textbox");
   fireEvent.change(fourth!, { target: { value: "400" } });
-  fireEvent.click(drills.getAllByText("Kiểm tra")[1]!);
+  fireEvent.click(drills.getAllByText("Kiểm tra")[2]!);
   expect(readDone()).toEqual([]);
   fireEvent.change(first!, { target: { value: "708" } });
   vi.spyOn(Storage.prototype, "setItem").mockImplementationOnce(() => { throw new DOMException("Full", "QuotaExceededError"); });
-  fireEvent.click(drills.getAllByText("Kiểm tra")[0]!);
+  fireEvent.click(drills.getAllByText("Kiểm tra")[1]!);
   expect(drills.getByText(/chỉ giữ tiến độ/)).toBeVisible();
   expect(readDone()).toEqual(["2/so-sanh-tram"]);
   expect(localStorage.getItem(key)).toBeNull();

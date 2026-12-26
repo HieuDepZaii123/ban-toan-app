@@ -281,6 +281,8 @@
  "Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ. Ta tính được $(30-10)\\div (12-7)=4$.": "Divise le supplément payé au départ pour le forfait A par l’économie réalisée chaque heure avec ce forfait. Tu obtiens $(30-10)\\div (12-7)=4$.",
  "Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ. Ta tính được $(55-15)\\div (18-10)=5$.": "Divise le supplément payé au départ pour le forfait A par l’économie réalisée chaque heure avec ce forfait. Tu obtiens $(55-15)\\div (18-10)=5$.",
  "Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ. Ta tính được $(78-18)\\div (25-19)=10$.": "Divise le supplément payé au départ pour le forfait A par l’économie réalisée chaque heure avec ce forfait. Tu obtiens $(78-18)\\div (25-19)=10$.",
+ "Có.": "Oui.",
+ "Không.": "Non.",
  "Khai triển $(2x-3y)^2$. Hệ số của $xy$ bằng bao nhiêu?": "Développe $(2x-3y)^2$. Quel est le coefficient de $xy$ ?",
  "Hệ số bằng $-12$.": "Le coefficient vaut $-12$.",
  "Số hạng giữa là $-2\\cdot2x\\cdot3y=-12xy$, nên hệ số của $xy$ là $-12$.": "Le terme du milieu est $-2\\cdot2x\\cdot3y=-12xy$, donc le coefficient de $xy$ est $-12$.",

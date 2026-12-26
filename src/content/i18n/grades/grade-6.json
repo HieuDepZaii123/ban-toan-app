@@ -387,6 +387,8 @@
 "Lấy tổng thu trừ tổng chi trong ngày. Ta tính được $80-30=50$.": "Subtract daily payments from daily receipts. The calculation gives $80-30=50$.",
 "Lấy tổng thu trừ tổng chi trong ngày. Ta tính được $45-45=0$.": "Subtract daily payments from daily receipts. The calculation gives $45-45=0$.",
 "Lấy tổng thu trừ tổng chi trong ngày. Ta tính được $67-105=-38$.": "Subtract daily payments from daily receipts. The calculation gives $67-105=-38$.",
+"Có.": "Yes.",
+"Không.": "No.",
 "Tính $36-4\\cdot(2+3)^2:5$.": "Compute $36-4\\cdot(2+3)^2:5$.",
 "Giá trị bằng $16$.": "The value is $16$.",
 "Làm trong ngoặc $2+3=5$, lũy thừa $5^2=25$, rồi $4\\cdot 25:5=20$. Cuối cùng $36-20=16$.": "Do the brackets $2+3=5$, the power $5^2=25$, then $4\\cdot 25:5=20$. Finally $36-20=16$.",

@@ -476,6 +476,8 @@
  "Một phần tư của $10$ là $2{,}5$. Tần số tích lũy nhóm đầu bằng $2$, chưa đủ, nên mốc nằm ở nhóm thứ hai.": "Le quart de $10$ vaut $2{,}5$. L’effectif cumulé de la première classe, $2$, est encore trop faible. Le seuil est franchi dans la deuxième classe.",
  "Biến cố hợp $A\\cup B$ xảy ra khi ít nhất một trong hai biến cố xảy ra. Biến cố giao $A\\cap B$ xảy ra khi cả hai cùng xảy ra. Nếu $A$ và $B$ xung khắc thì giao là biến cố rỗng.": "La réunion $A\\cup B$ se réalise si au moins un des deux événements se réalise. L’intersection $A\\cap B$ se réalise si les deux événements se réalisent ensemble. Si $A$ et $B$ sont incompatibles, leur intersection est l’événement impossible.",
  "Hai biến cố độc lập có $P(A)=\\frac{1}{2}$ và $P(B)=\\frac{1}{5}$. Tính $P(A\\cap B)$.": "Deux événements indépendants ont pour probabilités $P(A)=\\frac{1}{2}$ et $P(B)=\\frac{1}{5}$. Calcule $P(A\\cap B)$.",
+ "Có.": "Oui.",
+ "Không.": "Non.",
  "Cho $\\sin x=\\frac35$ và $\\frac{\\pi}{2}<x<\\pi$. Giá trị của $\\cos x$ là bao nhiêu?": "Sachant que $\\sin x=\\frac35$ et $\\frac{\\pi}{2}<x<\\pi$, que vaut $\\cos x$ ?",
  "Côsin bằng $-\\frac45$.": "Le cosinus vaut $-\\frac45$.",
  "Từ $\\sin^2x+\\cos^2x=1$ suy ra $\\cos^2x=\\frac{16}{25}$; góc thuộc góc phần tư thứ hai nên côsin mang dấu âm.": "De $\\sin^2x+\\cos^2x=1$, on tire $\\cos^2x=\\frac{16}{25}$ ; l'angle est dans le deuxième quadrant, donc le cosinus est négatif.",

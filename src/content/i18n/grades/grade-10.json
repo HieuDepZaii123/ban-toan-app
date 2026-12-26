@@ -481,6 +481,8 @@
 "Biến cố đối lấy phần còn lại của không gian mẫu.": "The complementary event takes the remaining part of the sample space.",
 "Sau khi đã chọn trưởng nhóm, những bạn nào còn có thể làm phó nhóm?": "Once the leader is chosen, who can still be the deputy?",
 "Với mỗi cách chọn trưởng nhóm, có bao nhiêu cách hoàn tất cặp trưởng và phó?": "For each choice of leader, how many ways can you complete the pair?",
+"Có.": "Yes.",
+"Không.": "No.",
 "Mệnh đề \"$7^2-1=48$\" có phủ định là mệnh đề nào, và phủ định đó đúng hay sai?": "The proposition \"$7^2-1=48$\" has which proposition as its negation, and is that negation true or false?",
 "Phủ định là \"$7^2-1\\ne48$\", và phủ định này sai.": "The negation is \"$7^2-1\\ne48$\", and it is false.",
 "Ta có $7^2-1=48$ nên mệnh đề đã cho đúng, do đó phủ định của nó sai. Lấy phủ định chỉ đổi dấu bằng thành khác, không đổi giá trị đúng sai của phép tính.": "We have $7^2-1=48$, so the given proposition is true and its negation is false. Taking the negation only changes equals into not equal; it does not change the value of the computation.",

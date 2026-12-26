@@ -232,6 +232,7 @@
  "Nhân số cuốn đã bán với giá một cuốn. Ta tính được $10\\times 18=180$.": "Multiplie le nombre de livres vendus par le prix d’un livre. Tu obtiens $10\\times 18=180$.",
  "Nhân số cuốn đã bán với giá một cuốn. Ta tính được $25\\times 16=400$.": "Multiplie le nombre de livres vendus par le prix d’un livre. Tu obtiens $25\\times 16=400$.",
  "Nhân số cuốn đã bán với giá một cuốn. Ta tính được $36\\times 24=864$.": "Multiplie le nombre de livres vendus par le prix d’un livre. Tu obtiens $36\\times 24=864$.",
+ "Không.": "Non.",
  "Cộng thêm $1$ vào số lớn nhất có sáu chữ số thì được số nào?": "Ajoute $1$ au plus grand nombre à six chiffres. Quel nombre obtiens-tu ?",
  "Được số $1\\,000\\,000$, tức một triệu.": "On obtient $1\\,000\\,000$, c'est-à-dire un million.",
  "Số lớn nhất có sáu chữ số là $999\\,999$. Thêm $1$ thì nhảy sang hàng đầu tiên của lớp triệu.": "Le plus grand nombre à six chiffres est $999\\,999$. Ajouter $1$ fait passer au premier rang de la classe des millions.",
