@@ -72,8 +72,10 @@ export default function App() {
 function Guarded() {
   const { path } = useRoute();
   const lang = useLang();
+  // Switching editions of the economics lesson must keep the current order and chapter.
+  const pageKey = routePath(path) === "/khoa-hoc/kinh-te" ? routePath(path) : path;
   return (
-    <Boundary key={path}>
+    <Boundary key={pageKey}>
       <Suspense fallback={<PageLoading label={t(lang, "Đang mở trang…", "Opening this page…")} />}>
         <Shell />
       </Suspense>

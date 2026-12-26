@@ -1,10 +1,26 @@
-import { fireEvent, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
+import App from "../App.tsx";
 import { expect, test } from "vitest";
 import { flushSave, setLang } from "../lib/store.ts";
 import { renderAt } from "../test/render.tsx";
 import { ScienceDesk } from "./ScienceDesk.tsx";
 
 const finance = ["ke-toan", "tai-chinh", "cau-truc-von", "dinh-gia"];
+
+test("switching editions through the app keeps the book fair chapter and order", async () => {
+  setLang("vi");
+  const path = "/khoa-hoc/kinh-te";
+  window.history.replaceState(null, "", path);
+  render(<App />);
+  fireEvent.click(await screen.findByText("4. Mua sách", {}, { timeout: 5000 }));
+  fireEvent.click(screen.getByText("Nếu tặng thêm một túi thì sao?"));
+  expect(screen.getByText(/Mua được 2 cuốn/)).toHaveTextContent("36.000 đ");
+  fireEvent.click(screen.getByRole("button", { name: "Tùy chọn" }));
+  fireEvent.click(screen.getByRole("button", { name: "English" }));
+  expect(location.pathname).toBe("/en" + path);
+  expect(screen.getByText("Meet me at the book fair")).toBeVisible();
+  expect(screen.getByText(/You can buy 2 books/)).toHaveTextContent("36,000 VND");
+});
 
 test.each(finance)("opening /en/khoa-hoc/%s overrides a saved Vietnamese preference", (slug) => {
   setLang("vi");
