@@ -1,3 +1,4 @@
+import { DangView } from "./GradeDang.tsx";
 import { ChapterInsight } from "./ChapterInsight.tsx";
 import { Speak } from "../ui/Speak.tsx";
 import { ThinkView } from "./GradeThink.tsx";
@@ -102,6 +103,7 @@ export function GradeDesk() {
   }
   if (!parsed.lesson) return <GradeIndex book={book} />;
   if (parsed.lesson === "tu-duy") return <ThinkView book={book} />;
+  if (parsed.lesson === "dang") return <DangView book={book} />;
   if (!found) {
     return (
       <PageFrame kicker={t(ui, `Lớp ${book.grade}`, `Grade ${book.grade}`)} title={t(ui, "Không thấy bài này", "This lesson is missing")} lead={t(ui, "Bài không nằm trong danh sách của lớp.", "This lesson is not in the grade list.")}>
@@ -196,7 +198,7 @@ function GradeIndex({ book }: { book: GradeBook }) {
   const count = doneCount(book.grade, ids, done);
   return (
     <PageFrame kicker={t(ui, "Kiến thức lớp 1–12", "Grades 1–12")} title={t(ui, `Lớp ${book.grade}`, `Grade ${book.grade}`)} lead={tr(lang, book)}>
-      <p><A href="/kien-thuc">{t(ui, "Tất cả các lớp", "All grades")}</A>{" · "}{book.grade <= 9 ? <A href={`/luyen-lop/${book.grade}`}>{t(ui, "Luyện nhanh lớp này", "Quick practice")}</A> : <A href="/luyen-thpt">{t(ui, "Luyện THPT", "Upper-secondary practice")}</A>}{" · "}<A href={`/kien-thuc/${book.grade}/tu-duy`}>{t(ui, "Bài tư duy", "Thinking problems")}</A>{lang === "vi" ? <>{" · "}<a href={`/en/kien-thuc/${book.grade}`} lang="en">English edition</a></> : null}</p>
+      <p><A href="/kien-thuc">{t(ui, "Tất cả các lớp", "All grades")}</A>{" · "}{book.grade <= 9 ? <A href={`/luyen-lop/${book.grade}`}>{t(ui, "Luyện nhanh lớp này", "Quick practice")}</A> : <A href="/luyen-thpt">{t(ui, "Luyện THPT", "Upper-secondary practice")}</A>}{" · "}<A href={`/kien-thuc/${book.grade}/tu-duy`}>{t(ui, "Bài tư duy", "Thinking problems")}</A>{" · "}<A href={`/kien-thuc/${book.grade}/dang`}>{t(ui, "Dạng bài và phương pháp", "Problem types and methods")}</A>{lang === "vi" ? <>{" · "}<a href={`/en/kien-thuc/${book.grade}`} lang="en">English edition</a></> : null}</p>
       <ProgressBar done={count} total={ids.length} label={t(ui, `Tiến độ lớp ${book.grade}`, `Grade ${book.grade} progress`)} />
       {next ? (
         <A className="grade-continue" href={`/kien-thuc/${book.grade}/${next.id}`}>
