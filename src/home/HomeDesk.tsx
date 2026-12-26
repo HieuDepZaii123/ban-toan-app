@@ -9,7 +9,7 @@ import { matchesTerms, searchTerms, t } from "../lib/text.ts";
 import { SiteHeader } from "../ui/SiteHeader.tsx";
 import { SiteFooter } from "../ui/SiteFooter.tsx";
 import { useLang } from "../ui/useLang.ts";
-import { RecallList } from "../study/Recall.tsx";
+import { RecallList } from "../study/RecallList.tsx";
 import { Motion } from "../motion/Motion.tsx";
 import { Room } from "./Room.tsx";
 import { DeskTools, Welcome } from "./Welcome.tsx";
