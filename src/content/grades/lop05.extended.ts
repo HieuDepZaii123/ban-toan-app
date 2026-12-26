@@ -1,6 +1,7 @@
 import { lop05 as source } from "./lop05.ts";
 import { extendBook, lessonReader } from "./merge.ts";
 import { lop5BaiToan } from "./lopExtraPrimary.ts";
+import { lop5HinhKhoi, lop5KhaiNiemThapPhan } from "./lopNew05.ts";
 import type { GradeBook } from "./types.ts";
 import { bai, buoc, chuong, luyen, vd } from "./types.ts";
 
@@ -151,5 +152,9 @@ const lop05Base: GradeBook = {
 /** Chương bài toán bổ sung nằm cuối sách của lớp. */
 export const lop05: GradeBook = extendBook(source, {
   ...lop05Base,
-  chapters: [...lop05Base.chapters, lop5BaiToan],
+  chapters: [
+    ...lop05Base.chapters.flatMap((c) => c.id === "thap-phan" ? [{ ...c, lessons: [...lop5KhaiNiemThapPhan, ...c.lessons] }]
+      : c.id === "the-tich" ? [c, lop5HinhKhoi] : [c]),
+    lop5BaiToan,
+  ],
 });
