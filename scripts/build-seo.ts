@@ -2,7 +2,7 @@ import { courses } from "../src/content/university/courses.ts";
 import { UNI_TOPICS } from "../src/content/university.ts";
 import katex from "katex";
 import { methodEn } from "../src/methods/methods-en.ts";
-import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { topics, streams, streamName } from "../src/content/catalog.ts";
 import { grade3Bookmarks } from "../src/content/grades/lessons.ts";
@@ -628,6 +628,11 @@ for (const topic of topics) {
 }
 
 const template = await readFile(join(dist, "index.html"), "utf8");
+// Lesson pages render formulas at once, so let the browser fetch KaTeX with the app's own code.
+// Other pages (home, Hôm nay, Máy tính…) load it only if they show a formula.
+const katexChunk = (await readdir(join(dist, "assets"))).find((name) => /^katex-[\w-]+\.js$/.test(name));
+const katexPreload = katexChunk ? `<link rel="modulepreload" crossorigin href="/assets/${katexChunk}">` : "";
+const showsFormulas = (path: string) => /^\/(?:t|kien-thuc)\//.test(routePath(path));
 for (const page of pages) {
   const file = page.path === "/"
     ? join(dist, "index.html")
@@ -638,6 +643,7 @@ for (const page of pages) {
   const en = englishHref("/en", vi);
   const paired = pages.some((candidate) => candidate.path === vi) && pages.some((candidate) => candidate.path === en);
   let html = pageHtml(page, template);
+  if (katexPreload && showsFormulas(page.path)) html = html.replace("</head>", `${katexPreload}\n</head>`);
   if (paired) {
     // Keep the interactive About page on direct visits, including its language switch.
     if (english && page.path !== englishAbout && !page.interactive) {

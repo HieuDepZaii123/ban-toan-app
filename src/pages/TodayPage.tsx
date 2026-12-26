@@ -6,7 +6,7 @@ import { A } from "../lib/route.tsx";
 import { useSlice } from "../lib/store.ts";
 import { t } from "../lib/text.ts";
 import { daysUntil, pickTopic, readPlan, writePlan, type PlanGrade, type TodayPlan } from "../lib/todayPlan.ts";
-import { RecallList } from "../study/Recall.tsx";
+import { RecallList } from "../study/RecallList.tsx";
 import { PageFrame } from "../ui/PageFrame.tsx";
 import { useLang } from "../ui/useLang.ts";
 import "./today.css";
