@@ -259,5 +259,7 @@
 "Ta tính được $(78-18)\\div (25-19)=10$.": "The calculation gives $(78-18)\\div (25-19)=10$.",
 "Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ. Ta tính được $(30-10)\\div (12-7)=4$.": "Divide the extra starting fee of A by its hourly savings. The calculation gives $(30-10)\\div (12-7)=4$.",
 "Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ. Ta tính được $(55-15)\\div (18-10)=5$.": "Divide the extra starting fee of A by its hourly savings. The calculation gives $(55-15)\\div (18-10)=5$.",
-"Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ. Ta tính được $(78-18)\\div (25-19)=10$.": "Divide the extra starting fee of A by its hourly savings. The calculation gives $(78-18)\\div (25-19)=10$."
+"Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ. Ta tính được $(78-18)\\div (25-19)=10$.": "Divide the extra starting fee of A by its hourly savings. The calculation gives $(78-18)\\div (25-19)=10$.",
+"Có.": "Yes.",
+"Không.": "No."
 }

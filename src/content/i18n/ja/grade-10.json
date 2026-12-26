@@ -520,5 +520,7 @@
  "Xác suất biến cố đối bằng một trừ xác suất biến cố đã cho.": "余事象の確率は、与えられた事象の確率を1から引いたものに等しくなります。",
  "Sáu mặt đồng khả năng và đúng một mặt thuận lợi.": "六つの目はどれも同じ確率で出ます。そのうち条件に合う目は一つだけです。",
  "Sau khi đã chọn trưởng nhóm, những bạn nào còn có thể làm phó nhóm?": "班長を選んだ後、副班長に選べるのは誰ですか。",
- "Với mỗi cách chọn trưởng nhóm, có bao nhiêu cách hoàn tất cặp trưởng và phó?": "班長を一人決めるごとに、副班長の選び方は何通りありますか。"
+ "Với mỗi cách chọn trưởng nhóm, có bao nhiêu cách hoàn tất cặp trưởng và phó?": "班長を一人決めるごとに、副班長の選び方は何通りありますか。",
+ "Có.": "はい。",
+ "Không.": "いいえ。"
 }

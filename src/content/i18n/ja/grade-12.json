@@ -371,5 +371,7 @@
  "Ta có $z=-2$ nên bác bỏ $H_0$ vì $|z|>1,96$.": "$z=-2$ となり、$H_0$ を棄却する。理由は $|z|>1.96$。",
  "Sai số chuẩn bằng $8/8=1$. Giá trị tuyệt đối $2$ vượt ngưỡng $1,96$ nên bác bỏ.": "標準誤差は $8/8=1$。絶対値 $2$ が $1.96$ を超えるので棄却する。",
  "Khi $H_0$ đúng và tổng thể chuẩn, thống kê $z$ có phân phối chuẩn tắc. Với tổng thể không chuẩn có phương sai hữu hạn, có thể dùng xấp xỉ chuẩn nếu mẫu độc lập, cùng phân phối và đủ lớn.": "正規母集団で $H_0$ が正しいとき $z$ は標準正規分布に従う。分散が有限かつ正で、独立同分布の標本が十分大きければ正規近似が使える。",
- "Kiểm định hai phía dành $\\alpha/2$ cho mỗi đuôi. Nếu chưa biết $\\sigma$ và lấy mẫu ngẫu nhiên độc lập từ tổng thể chuẩn, dùng kiểm định $t$ với $n-1$ bậc tự do khi $n>1$ và độ lệch chuẩn mẫu dương.": "両側検定では片側を $\\alpha/2$ とする。$\\sigma$ が未知なら、正規母集団からの独立標本には $t$ 検定を使う。自由度は $n-1$ で、$n>1$ かつ標本標準偏差が正とする。"
+ "Kiểm định hai phía dành $\\alpha/2$ cho mỗi đuôi. Nếu chưa biết $\\sigma$ và lấy mẫu ngẫu nhiên độc lập từ tổng thể chuẩn, dùng kiểm định $t$ với $n-1$ bậc tự do khi $n>1$ và độ lệch chuẩn mẫu dương.": "両側検定では片側を $\\alpha/2$ とする。$\\sigma$ が未知なら、正規母集団からの独立標本には $t$ 検定を使う。自由度は $n-1$ で、$n>1$ かつ標本標準偏差が正とする。",
+ "Có.": "はい。",
+ "Không.": "いいえ。"
 }

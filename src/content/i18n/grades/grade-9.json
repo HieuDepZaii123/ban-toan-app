@@ -388,5 +388,7 @@
 "Trừ tiền giả định nếu toàn vé thường rồi chia cho chênh lệch giá vé. Ta tính được $(225-12\\times 15)\\div (30-15)=3$.": "Subtract the all-regular revenue and divide by the price difference. The calculation gives $(225-12\\times 15)\\div (30-15)=3$.",
 "Trừ tiền giả định nếu toàn vé thường rồi chia cho chênh lệch giá vé. Ta tính được $(560-25\\times 20)\\div (35-20)=4$.": "Subtract the all-regular revenue and divide by the price difference. The calculation gives $(560-25\\times 20)\\div (35-20)=4$.",
 "Giá trị lớn nhất.": "A maximum.",
-"Giá trị nhỏ nhất.": "A minimum."
+"Giá trị nhỏ nhất.": "A minimum.",
+"Có.": "Yes.",
+"Không.": "No."
 }

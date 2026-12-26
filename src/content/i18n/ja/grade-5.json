@@ -353,5 +353,7 @@
  "Tìm phần trăm còn phải trả rồi nhân với giá gốc. Ta tính được $80\\times (100-10)\\div 100=72$.": "元の価格に、支払う割合をかけます。計算では$80\\times (100-10)\\div 100=72$となります。",
  "Tìm phần trăm còn phải trả rồi nhân với giá gốc. Ta tính được $120\\times (100-25)\\div 100=90$.": "元の価格に、支払う割合をかけます。計算では$120\\times (100-25)\\div 100=90$となります。",
  "Tìm phần trăm còn phải trả rồi nhân với giá gốc. Ta tính được $350\\times (100-16)\\div 100=294$.": "元の価格に、支払う割合をかけます。計算では$350\\times (100-16)\\div 100=294$となります。",
- "Tiền giấy bằng một phần tư quỹ.": "紙代は予算の4分の1です。"
+ "Tiền giấy bằng một phần tư quỹ.": "紙代は予算の4分の1です。",
+ "Có.": "はい。",
+ "Không.": "いいえ。"
 }
