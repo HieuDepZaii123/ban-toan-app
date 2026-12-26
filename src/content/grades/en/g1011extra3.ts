@@ -24,6 +24,7 @@ export const g10Extra4En: Record<string, LessonEn> = {
       [R`An ellipse has $a=5$ and eccentricity $e=\frac35$. Find $b$.`, R`We obtain $b=4$.`, R`From $c=ae=3$ we get $b^2=a^2-c^2=25-9=16$, so $b=4$.`],
       [R`On which axis do the foci of the ellipse $\frac{x^2}{9}+\frac{y^2}{16}=1$ lie?`, R`The foci lie on the vertical axis.`, R`The larger denominator $16$ lies under $y^2$, so the major axis and both foci lie on the vertical axis, with $c^2=16-9=7$.`, [], ["The horizontal axis.", "The vertical axis.", "Both axes."]],
       [R`An ellipse has focal length $6$ and eccentricity $e=\frac35$. Find the length of the major axis.`, R`The major axis has length $10$.`, R`We have $c=3$ so $a=\frac{c}{e}=5$ and the major axis has length $2a=10$.`],
+      [R`Let $(E):\ \frac{x^2}{100}+\frac{y^2}{36}=1$ be an ellipse with foci $F_1$ and $F_2$. Decide whether each statement is true or false.`, R`Statements a and d are true, statements b and c are false.`, R`We have $a=10$ and $b=6$, so $c=\sqrt{100-36}=8$. The focal distance is $2c=16$; the number $8$ is only the value of $c$. The eccentricity is $e=\frac{c}{a}=\frac{8}{10}=\frac45$, while $\frac43$ is the wrong result from using $\frac{c}{b}$. Every point $M$ of the ellipse has $MF_1+MF_2=2a=20$.`, [], [R`For every point $M$ on the ellipse, the sum $MF_1+MF_2$ equals $20$.`, R`The eccentricity of the ellipse equals $\frac43$.`, R`The focal distance of the ellipse equals $8$.`, R`The focal distance of the ellipse equals $16$.`]],
     ],
   },
   "hypebol-tieu-diem": {
@@ -46,6 +47,7 @@ export const g10Extra4En: Record<string, LessonEn> = {
       [R`Find the eccentricity of the hyperbola $\frac{x^2}{16}-\frac{y^2}{9}=1$.`, R`The eccentricity is $\frac54$.`, R`We have $c^2=16+9=25$, so $c=5$ and $e=\frac{c}{a}=\frac{5}{4}$.`],
       [R`What are the two asymptotes of the hyperbola $\frac{x^2}{4}-\frac{y^2}{16}=1$?`, R`The two asymptotes are $y=\pm2x$.`, R`The slope of an asymptote is $\frac{b}{a}=\frac{4}{2}=2$.`, [], [R`$y=\pm2x$`, R`$y=\pm\frac12x$`, R`$y=\pm4x$`]],
       [R`Let $\frac{x^2}{9}-\frac{y^2}{16}=1$ be a hyperbola. Decide whether each statement is true or false.`, R`Statements b and c are true, statements a and d are false.`, R`We have $c=5$, so the focal length is $10$ and the eccentricity is $\frac53$; the asymptotes have slope $\frac43$ and not $\frac34$, and the point $(0;\ 4)$ gives a left side of $-1$.`, [], [R`The point $(0;\ 4)$ lies on the hyperbola.`, R`The focal length of the hyperbola equals $10$.`, R`The eccentricity of the hyperbola equals $\frac53$.`, R`The two asymptotes are $y=\pm\frac34x$.`]],
+      [R`Ha writes: "The hyperbola $\frac{x^2}{9}-\frac{y^2}{16}=1$ has $c^2=a^2-b^2=9-16=-7<0$, so it has no foci". Which choice states Ha's mistake correctly?`, R`For a hyperbola we must use $c^2=a^2+b^2=25$; the focal distance is $10$.`, R`A hyperbola has $c^2=a^2+b^2=9+16=25$, so $c=5$, the foci are $(\pm5;\ 0)$ and the focal distance is $2c=10$. The formula $c^2=a^2-b^2$ is only for the ellipse.`, [], [R`Ha should change it to $c^2=b^2-a^2=7$, giving $c=\sqrt7$ and focal distance $2\sqrt7$, so Ha only swapped the two numbers.`, R`Ha used the ellipse formula by mistake; for a hyperbola $c^2=a^2+b^2=25$, so $c=5$.`, R`Ha used the right formula; this hyperbola has $b>a$, so it really has no foci on the horizontal axis.`]],
     ],
   },
   "parabol-chuan": {
@@ -67,6 +69,7 @@ export const g10Extra4En: Record<string, LessonEn> = {
       [R`The point $M$ lies on the parabola $y^2=8x$ and has abscissa $6$. Find the distance from $M$ to the focus.`, R`The distance is $8$.`, R`We have $p=4$, so $MF=x_M+\frac{p}{2}=6+2=8$.`],
       [R`What is the focus of the parabola $x^2=8y$?`, R`The focus is $F(0;\ 2)$.`, R`From $2p=8$ we get $p=4$ and the focus lies on the vertical axis at $\left(0;\ \frac{p}{2}\right)=(0;\ 2)$.`, [], [R`$F(2;\ 0)$`, R`$F(0;\ 2)$`, R`$F(0;\ 4)$`]],
       [R`A point $M$ of the parabola $y^2=12x$ has $MF=9$. Find the abscissa of $M$.`, R`The abscissa of $M$ equals $6$.`, R`We have $p=6$ so $MF=x_M+\frac p2=x_M+3=9$ and $x_M=6$.`],
+      [R`Let $(P):\ y^2=12x$ be a parabola with focus $F$ and directrix $\Delta$. Decide whether each statement is true or false.`, R`Statements b and c are true, statements a and d are false.`, R`From $2p=12$ we get $p=6$, so the focus is $F\left(\frac p2;\ 0\right)=(3;\ 0)$ and not $(6;\ 0)$, and the directrix is $x=-\frac p2=-3$ and not $x=3$. A point $M$ of $(P)$ with abscissa $5$ has $MF=x_M+\frac p2=5+3=8$.`, [], [R`The focus of $(P)$ is the point $F(6;\ 0)$.`, R`A point $M$ of $(P)$ with abscissa $5$ has $MF=8$.`, R`The focus of $(P)$ is the point $F(3;\ 0)$.`, R`The directrix of $(P)$ is the line $x=3$.`]],
     ],
   },
   "lap-pt-conic": {
@@ -88,6 +91,7 @@ export const g10Extra4En: Record<string, LessonEn> = {
       [R`A hyperbola has focal length $10$ and $a=3$. Find $b$.`, R`We obtain $b=4$.`, R`We have $c=5$ so $b^2=c^2-a^2=25-9=16$ and $b=4$.`],
       [R`What is the equation of the parabola with vertex $O$ and focus $F(3;\ 0)$?`, R`The equation is $y^2=12x$.`, R`From $\frac{p}{2}=3$ we get $p=6$ so $y^2=2px=12x$.`, [], [R`$y^2=6x$`, R`$y^2=12x$`, R`$y^2=3x$`]],
       [R`An ellipse has foci $(\pm4;\ 0)$ and passes through the point $(0;\ 3)$. Find $a^2$.`, R`We obtain $a^2=25$.`, R`The point $(0;\ 3)$ gives $b=3$, and $a^2=b^2+c^2=9+16=25$.`],
+      [R`Let the ellipse $(E)$ have major axis of length $12$ and focal distance $8$. Decide whether each statement is true or false.`, R`Statements a and c are true, statements b and d are false.`, R`The major axis $2a=12$ gives $a=6$, and the focal distance $2c=8$ gives $c=4$, not $8$. Then $b^2=a^2-c^2=36-16=20$ and the standard equation is $\frac{x^2}{36}+\frac{y^2}{20}=1$. The equation $\frac{x^2}{12}+\frac{y^2}{8}=1$ is wrong because it takes $a^2=12$ and $b^2=8$ instead of the half-lengths.`, [], [R`The ellipse has $a=6$.`, R`The standard equation of the ellipse is $\frac{x^2}{12}+\frac{y^2}{8}=1$.`, R`The standard equation of the ellipse is $\frac{x^2}{36}+\frac{y^2}{20}=1$.`, R`The ellipse has $c=8$.`]],
     ],
   },
 };

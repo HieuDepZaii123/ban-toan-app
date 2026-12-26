@@ -73,6 +73,7 @@ export const g10ExtraEn: Record<string, LessonEn> = {
       [R`What is the largest value of the revenue $-2x^2+80x$?`, R`The largest revenue is $800$.`, R`Substitute $x=20$ into the function: $20\cdot 40=800$.`],
       [R`With cost $5$ per item and $80-2x$ items sold, find the price $x$ that makes profit $(x-5)(80-2x)$ largest.`, R`The price is $x=22.5$.`, R`Expanding $(x-5)(80-2x)=-2x^2+90x-400$ gives vertex abscissa $\frac{90}{4}=22.5$.`],
       [R`The number of items sold is $60-2x$. Find the price $x$ that makes the revenue $x(60-2x)$ largest, then find that revenue.`, R`The price is $x=15$ and the largest revenue is $450$.`, R`The function $-2x^2+60x$ has vertex abscissa $-\frac{60}{2\cdot(-2)}=15$ and its value there is $15\cdot 30=450$.`],
+      [R`A shop sells $80-2x$ items when the price is $x$ thousand dong. The cost per item is $10$ thousand dong, so the profit is $L(x)=(x-10)(80-2x)$. Decide whether each statement is true or false.`, R`Statements b and d are true, statements a and c are false.`, R`Expanding gives $L(x)=-2x^2+100x-800$ with its vertex at $x=25$ and $L(25)=15\cdot30=450$. The number $1250$ is only the value of $-2x^2+100x$ at $x=25$ when the $800$ is forgotten. Revenue $x(80-2x)$ is largest at $x=20$, which differs from the price $25$ that maximizes profit, because the cost shifts the vertex. At $x=10$ we have $L(10)=0$.`, [], [R`The price that maximizes revenue is also the price that maximizes profit.`, R`When the price is $x=10$, the profit equals $0$.`, R`The largest profit equals $1250$ thousand dong.`, R`The profit is largest when the price is $x=25$.`]],
     ],
   },
   "quy-dao-b2": {
@@ -94,6 +95,7 @@ export const g10ExtraEn: Record<string, LessonEn> = {
       [R`For the path $y=-x^2+4x$, how far from the origin does the object land?`, R`It lands $4$ from the origin.`, R`Solving $-x^2+4x=0$ gives $x=0$ or $x=4$.`],
       [R`The path of an object is $y=-0.05x^2+x$. Find the greatest height.`, R`The greatest height is $5$.`, R`The vertex is at $x=\frac{1}{0.1}=10$ and $y(10)=-5+10=5$.`],
       [R`A projectile follows the path $y=-x^2+6x$. What is the maximum height?`, R`The maximum height is $9$.`, R`The vertex has abscissa $-\frac{6}{2\cdot(-1)}=3$ and $y(3)=-9+18=9$.`],
+      [R`An object moves along the trajectory $y=-0.1x^2+x$ (in metres) with the origin at the launch point. Decide whether each statement is true or false.`, R`Statements a and c are true, statements b and d are false.`, R`The vertex has $x=-\frac{1}{2\cdot(-0.1)}=5$ and $y(5)=-2.5+5=2.5$, so the maximum height is $2.5$ m at $x=5$, not at $x=10$. The equation $y=0$ gives $x=0$ or $x=10$, so the range is $10$ m, not $5$ m. At $x=2$ we have $y=-0.4+2=1.6$.`, [], [R`When $x=2$ the object is at height $1.6$ m.`, R`The object reaches its maximum height when $x=10$.`, R`The maximum height of the object equals $2.5$ m.`, R`The range of the object equals $5$ m.`]],
     ],
   },
 };

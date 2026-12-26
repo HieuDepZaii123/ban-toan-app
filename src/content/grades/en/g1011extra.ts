@@ -23,6 +23,7 @@ export const g10Extra2En: Record<string, LessonEn> = {
       [R`What is the smallest value of $x$ for which $\sqrt{2x-6}$ makes sense?`, R`The smallest value is $3$.`, R`We need $2x-6\ge0$, that is $x\ge3$.`],
       [R`How many integers $x$ lie in the domain of $y=\sqrt{6-x}+\sqrt{x+2}$?`, R`There are $9$ integers.`, R`We need $6-x\ge0$ and $x+2\ge0$, that is $-2\le x\le6$, which has $6-(-2)+1=9$ integers.`],
       [R`Find the smallest integer $m$ for which $y=\frac{1}{x^2-4x+m}$ is defined for every real $x$.`, R`The smallest value is $m=5$.`, R`The denominator must differ from $0$ for every $x$, so the quadratic $x^2-4x+m$ has no root, that is $\Delta=16-4m<0$ or $m>4$. The smallest integer with $m>4$ is $5$.`],
+      [R`Consider the function $y=\frac{\sqrt{x+3}}{x-1}$. Decide whether each statement is true or false.`, R`Statements a and d are true, statements b and c are false.`, R`The function is defined when $x+3\ge0$ and $x-1\ne0$, that is $x\ge-3$ and $x\ne1$. The value $x=-3$ makes the expression under the root equal to $0$, so it stays in the domain. The value $x=-4$ makes it equal to $-1$, so it is excluded, and $x=1$ makes the denominator $0$, so it is excluded too. The domain is $[-3;\ +\infty)\setminus\{1\}$.`, [], [R`The domain of the function is $[-3;\ +\infty)\setminus\{1\}$.`, R`The value $x=-4$ belongs to the domain.`, R`The value $x=1$ belongs to the domain.`, R`The value $x=-3$ belongs to the domain.`]],
     ],
   },
   "chan-le": {
@@ -44,6 +45,7 @@ export const g10Extra2En: Record<string, LessonEn> = {
       [R`For $f(x)=x^2+1$, what is $f(3)-f(-3)$?`, R`It equals $0$.`, R`The function is even, so $f(-3)=f(3)$ and the difference is $0$.`],
       [R`Find $m$ so that $f(x)=x^3+mx^2$ is an odd function.`, R`We obtain $m=0$.`, R`An odd function needs $f(1)+f(-1)=2m=0$, and for $m=0$ we get $f(x)=x^3$, which is indeed odd.`],
       [R`Which of the following functions is an odd function?`, R`The function $y=x|x|$.`, R`For $f(x)=x|x|$ we have $f(-x)=-x|x|=-f(x)$. The function $x^3+1$ has $f(-x)=-x^3+1$, which differs from $-f(x)$; $x^2-|x|$ is even; and $\sqrt{x}$ has a domain that is not symmetric.`, [], [R`$y=x^3+1$`, R`$y=x|x|$`, R`$y=x^2-|x|$`, R`$y=\sqrt{x}$`]],
+      [R`Consider four functions defined on $\mathbb R$: $f(x)=x^4-x^2$, $g(x)=x^3+x$, $h(x)=x^2+x$ and $k(x)=x^3+1$. Decide whether each statement is true or false.`, R`Statements c and d are true, statements a and b are false.`, R`We have $f(-x)=f(x)$, so $f$ is even. We have $g(-x)=-g(x)$, so $g$ is odd and not even. For $h$ we have $h(1)=2$ and $h(-1)=0$, which differs from both $h(1)$ and $-h(1)$, so $h$ is neither even nor odd. For $k$ we have $k(1)=2$ and $k(-1)=0$, which differs from $-k(1)=-2$, so $k$ is not odd because of the term $1$.`, [], [R`The function $k$ is odd.`, R`The function $g$ is even.`, R`The function $h$ is neither even nor odd.`, R`The function $f$ is even.`]],
     ],
   },
   "tinh-tien-do-thi": {
@@ -65,6 +67,7 @@ export const g10Extra2En: Record<string, LessonEn> = {
       [R`The graph of $y=x^2$ is translated $a$ units right and $5$ units up and passes through $(4;\ 6)$ with $a<4$. Find $a$.`, R`We obtain $a=3$.`, R`The new function is $y=(x-a)^2+5$, so $(4-a)^2+5=6$, that is $(4-a)^2=1$, and with $a<4$ we get $a=3$.`],
       [R`The graph of $y=x^2$ is translated $2$ units right and $b$ units up, and then passes through the point $(0;\ 7)$. Find $b$.`, R`We obtain $b=3$.`, R`The new function is $y=(x-2)^2+b$, and substituting $(0;\ 7)$ gives $4+b=7$, so $b=3$.`],
       [R`The graph of $y=x^2-4x$ is translated $1$ unit to the left and then $3$ units up. Find the vertex of the new graph.`, R`The new vertex is $(1;\ -1)$.`, R`The new function is $y=(x+1)^2-4(x+1)+3=x^2-2x$, with vertex $(1;\ -1)$. Equally, shifting the old vertex $(2;\ -4)$ left by $1$ and up by $3$ gives $(1;\ -1)$.`],
+      [R`The graph of $y=x^2$ is translated $3$ units to the right and then $2$ units up, giving the graph $(G)$ of $y=(x-3)^2+2$. Decide whether each statement is true or false.`, R`Statements b and c are true, statements a and d are false.`, R`Translating $3$ units to the right changes $x$ into $x-3$, so the vertex $(0;\ 0)$ moves to $(3;\ 2)$ and not to $(-3;\ 2)$. At $x=1$ we have $y=(1-3)^2+2=6$, not $4$. Since $(x-3)^2\ge0$, the minimum value of the function is $2$, reached at $x=3$.`, [], [R`The graph $(G)$ passes through the point $(1;\ 4)$.`, R`The vertex of $(G)$ is the point $(3;\ 2)$.`, R`The minimum value of the function $y=(x-3)^2+2$ equals $2$.`, R`The vertex of $(G)$ is the point $(-3;\ 2)$.`]],
     ],
   },
   "don-dieu-bac-hai": {
@@ -86,6 +89,7 @@ export const g10Extra2En: Record<string, LessonEn> = {
       [R`The function $y=-x^2+2x-5$ is increasing on the interval $(-\infty;\ a)$. Find the largest $a$.`, R`The largest value is $a=1$.`, R`The parabola opens downwards, so it is increasing to the left of the vertex, and the vertex has x-coordinate $-\frac{2}{2\cdot(-1)}=1$.`],
       [R`Find $m$ so that $y=x^2-mx+1$ is decreasing on $(-\infty;\ 3)$ and increasing on $(3;\ +\infty)$.`, R`We obtain $m=6$.`, R`The vertex is at $x=\frac{m}{2}$ and must equal $3$, so $m=6$.`],
       [R`Find the largest value of $m$ for which $y=x^2-2(m-1)x+3$ is increasing on the interval $(2;\ +\infty)$.`, R`The largest value is $m=3$.`, R`The parabola opens upward and increases to the right of the vertex $x=m-1$. We need $(2;\ +\infty)$ to lie to the right of the vertex, that is $m-1\le2$ or $m\le3$.`],
+      [R`Consider the function $y=-x^2+4x-1$. Decide whether each statement is true or false.`, R`Statements b and d are true, statements a and c are false.`, R`The coefficient is $a=-1<0$ and the vertex has $x=-\frac{4}{2\cdot(-1)}=2$, so the function increases on $(-\infty;\ 2)$ and decreases on $(2;\ +\infty)$. The maximum value is $y(2)=-4+8-1=3$. Since $y(3)=2$ is smaller than $y(2)=3$, the claim $y(3)>y(2)$ is false.`, [], [R`The value $y(3)$ is greater than the value $y(2)$.`, R`The function is increasing on the interval $(-\infty;\ 2)$.`, R`The function is increasing on the interval $(2;\ +\infty)$.`, R`The maximum value of the function equals $3$.`]],
     ],
   },
   "toa-do-vt": {
@@ -107,6 +111,7 @@ export const g10Extra2En: Record<string, LessonEn> = {
       [R`Let $\vec a=(3;\ 1)$ and $\vec b=(-1;\ 2)$. What is the second coordinate of $\vec a+\vec b$?`, R`The second coordinate is $3$.`, R`Add the two second coordinates of the vectors: $1+2=3$.`],
       [R`Find the positive $m$ so that the vector $(m;\ 4)$ has length $5$.`, R`We obtain $m=3$.`, R`We need $\sqrt{m^2+16}=5$, that is $m^2=9$, and we take the positive value $m=3$.`],
       [R`Given $A(1;\ 1)$, $B(3;\ 4)$ and $C(7;\ 5)$, find the point $D$ such that $ABCD$ is a parallelogram.`, R`The point $D$ has coordinates $(5;\ 2)$.`, R`In the parallelogram $ABCD$ we have $\overrightarrow{AD}=\overrightarrow{BC}=(4;\ 1)$. Hence $D=A+(4;\ 1)=(5;\ 2)$.`],
+      [R`Let $A(1;\ 2)$, $B(4;\ 6)$ and $C(-1;\ 5)$. Decide whether each statement is true or false.`, R`Statements a and c are true, statements b and d are false.`, R`We have $\overrightarrow{AB}=(3;\ 4)$ and $\overrightarrow{AC}=(-2;\ 3)$, so $\overrightarrow{AB}+\overrightarrow{AC}=(1;\ 7)$. The length $AB=\sqrt{9+16}=5$, not $7$, because $7$ is only the sum of the two coordinates. The vector $\overrightarrow{BC}=(-1-4;\ 5-6)=(-5;\ -1)$, while $(5;\ 1)$ is the coordinate pair of $\overrightarrow{CB}$.`, [], [R`The sum $\overrightarrow{AB}+\overrightarrow{AC}$ has coordinates $(1;\ 7)$.`, R`The length of the segment $AB$ equals $7$.`, R`The vector $\overrightarrow{AB}$ has coordinates $(3;\ 4)$.`, R`The vector $\overrightarrow{BC}$ has coordinates $(5;\ 1)$.`]],
     ],
   },
   "trung-diem-trong-tam": {
@@ -128,6 +133,7 @@ export const g10Extra2En: Record<string, LessonEn> = {
       [R`Find the x-coordinate of the centroid of the triangle with vertices $(1;\ 1)$, $(4;\ 2)$ and $(1;\ 6)$.`, R`The x-coordinate is $2$.`, R`We have $\frac{1+4+1}{3}=2$.`],
       [R`The point $M(2;\ 3)$ is the midpoint of $AB$ with $A(1;\ 1)$. Find the y-coordinate of $B$.`, R`The y-coordinate is $5$.`, R`From $\frac{1+y_B}{2}=3$ we get $y_B=2\cdot3-1=5$.`],
       [R`Triangle $ABC$ has $A(1;\ 4)$, $B(5;\ -2)$ and centroid $G(2;\ 1)$. Find the vertex $C$.`, R`The vertex $C$ has coordinates $(0;\ 1)$.`, R`From $x_G=\frac{x_A+x_B+x_C}{3}$ we get $x_C=3\cdot2-1-5=0$. Similarly $y_C=3\cdot1-4-(-2)=1$.`],
+      [R`Let triangle $ABC$ have $A(2;\ 3)$, $B(6;\ -1)$ and $C(1;\ 7)$. Decide whether each statement is true or false.`, R`Statements a and b are true, statements c and d are false.`, R`The midpoint of $AB$ is $\left(\frac{2+6}{2};\ \frac{3-1}{2}\right)=(4;\ 1)$; the result $(8;\ 2)$ comes from forgetting to divide by $2$. The centroid has abscissa $\frac{2+6+1}{3}=3$ and ordinate $\frac{3-1+7}{3}=3$, so $G(3;\ 3)$. The abscissa $\frac92$ comes from dividing the sum by $2$ instead of $3$.`, [], [R`The centroid $G$ of triangle $ABC$ has coordinates $(3;\ 3)$.`, R`The midpoint $M$ of $AB$ has coordinates $(4;\ 1)$.`, R`The centroid $G$ of triangle $ABC$ has abscissa $\frac92$.`, R`The midpoint $M$ of $AB$ has coordinates $(8;\ 2)$.`]],
     ],
   },
   "goc-hai-vt": {
@@ -149,6 +155,7 @@ export const g10Extra2En: Record<string, LessonEn> = {
       [R`Compute $\cos\varphi$ for the vectors $(1;\ 0)$ and $(0;\ 1)$.`, R`It equals $0$.`, R`The dot product is $0$, so $\cos\varphi=0$.`],
       [R`What angle in degrees do the vectors $(2;\ -3)$ and $(3;\ 2)$ make?`, R`The angle is $90$ degrees.`, R`The dot product is $6-6=0$, so $\cos\varphi=0$, that is $\varphi=90^\circ$.`],
       [R`Find $m>0$ such that the angle between $\vec a=(1;\ m)$ and $\vec b=(1;\ 0)$ equals $60^\circ$.`, R`The value is $m=\sqrt{3}$.`, R`We have $\cos60^\circ=\frac{1}{\sqrt{1+m^2}}=\frac12$, so $1+m^2=4$ and $m^2=3$. Since $m>0$, $m=\sqrt3$.`],
+      [R`Let $\vec a=(1;\ 1)$ and $\vec b=(-1;\ 0)$. Decide whether each statement is true or false.`, R`Statements a and d are true, statements b and c are false.`, R`The dot product is $\vec a\cdot\vec b=1\cdot(-1)+1\cdot0=-1$, which is not $0$, so the vectors are not perpendicular. We have $\cos\varphi=\frac{-1}{\sqrt2\cdot1}=-\frac{\sqrt2}{2}$, so $\varphi=135^\circ$. The angle $45^\circ$ is the wrong result from ignoring the negative sign of the cosine.`, [], [R`The dot product $\vec a\cdot\vec b$ equals $-1$.`, R`The vectors $\vec a$ and $\vec b$ are perpendicular.`, R`The angle between the two vectors equals $45^\circ$.`, R`The angle between the two vectors equals $135^\circ$.`]],
     ],
   },
   "dk-song-song-vuong": {
@@ -170,6 +177,7 @@ export const g10Extra2En: Record<string, LessonEn> = {
       [R`Find $m$ so that $(m;\ 3)$ is perpendicular to $(2;\ -1)$.`, R`We obtain $m=\frac{3}{2}$.`, R`We need $2m-3=0$, so $m=\frac{3}{2}$.`],
       [R`The three points $A(0;\ 0)$, $B(1;\ 2)$ and $C(3;\ m)$ are collinear. Find $m$.`, R`We obtain $m=6$.`, R`The vectors $(1;\ 2)$ and $(3;\ m)$ are parallel, so $1\cdot m-3\cdot2=0$ and $m=6$.`],
       [R`Given $A(1;\ 1)$, $B(3;\ 2)$ and $C(2;\ m)$, find $m$ so that triangle $ABC$ has a right angle at $A$.`, R`The value is $m=-1$.`, R`We have $\overrightarrow{AB}=(2;\ 1)$ and $\overrightarrow{AC}=(1;\ m-1)$. The right angle at $A$ requires $2\cdot1+1\cdot(m-1)=0$, that is $m=-1$.`],
+      [R`Let $\vec a=(2;\ 3)$ and $\vec b=(4;\ m)$ with $m$ a real number. Decide whether each statement is true or false.`, R`Statements b and c are true, statements a and d are false.`, R`The vectors are parallel when $2m-3\cdot4=0$, that is $m=6$. They are perpendicular when $2\cdot4+3m=0$, that is $m=-\frac83$ and not $\frac83$. For $m=6$ the dot product is $8+18=26\ne0$, so the vectors are not perpendicular: being parallel and being perpendicular are different conditions.`, [], [R`For $m=6$ the vectors are perpendicular.`, R`The vectors are perpendicular when $m=-\frac83$.`, R`The vectors are parallel when $m=6$.`, R`The vectors are perpendicular when $m=\frac83$.`]],
     ],
   },
 };

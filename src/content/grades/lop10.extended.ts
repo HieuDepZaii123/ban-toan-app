@@ -12,6 +12,7 @@ import { baiCua, gop } from "./merge.ts";
 import { ungDungConic } from "./lop1011extra7.ts";
 import { vdcBacHai10 } from "./lop1011extra8.ts";
 import { vdcXs10 } from "./lop1011extra9.ts";
+import { withPed } from "./lop10.ped.ts";
 import { dinhLiCosin, menhDeLuongTu, quyTacVectoMp, soGanDungQuyTron } from "./lop1011extra6.ts";
 
 const lesson = lessonReader(source);
@@ -103,7 +104,7 @@ const lop10Base: GradeBook = {
 };
 
 /** Chương bổ sung xen vào cạnh chương cùng mạch. */
-export const lop10: GradeBook = extendBook(source, {
+export const lop10: GradeBook = withPed(extendBook(source, {
   ...lop10Base,
   chapters: lop10Base.chapters.flatMap((chapter) => {
     if (chapter.id === "ham-bac-hai") return [lop10HamSo, { ...chapter, lessons: [...chapter.lessons, bptThamSo, vdcBacHai10] }, lop10UngDung];
@@ -119,4 +120,4 @@ export const lop10: GradeBook = extendBook(source, {
     if (chapter.id === "menh-de") return [{ ...chapter, lessons: [...chapter.lessons, menhDeLuongTu] }];
     return [chapter];
   }),
-});
+}));
