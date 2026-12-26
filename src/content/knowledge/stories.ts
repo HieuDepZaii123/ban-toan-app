@@ -239,4 +239,14 @@ export const KNOWLEDGE_STORIES: Readonly<Record<string, KnowledgeStory>> = {
       "On the University page of Bàn Toán, you raise the number of Euler steps and watch the polyline follow the exact logistic solution. Another animation adds edges to a graph one at a time so you can see the sum of degrees always rise by exactly 2.",
     ],
   },
+  stochastic: {
+    vi: [
+      "Một bạn mua cổ phiếu giá 100 nghìn đồng và muốn biết sau một năm giá thường nằm ở đâu. Giải tích ngẫu nhiên mô tả giá như một chuyển động Brown hình học, rồi dùng bổ đề Itô để tính cả mức trung bình lẫn mức giữa của giá, và cho thấy hai mức này khác nhau khi giá dao động mạnh.",
+      "Trên trang Đại học của Bàn Toán, bạn tăng số bước của một bước đi ngẫu nhiên và xem nó thành chuyển động Brown. Một hình khác chia quỹ đạo thành lưới ngày càng mịn để bạn thấy tổng bình phương các bước nhảy dồn về đúng độ dài thời gian.",
+    ],
+    en: [
+      "Someone buys a share at 100 thousand dong and wants to know where the price usually sits after a year. Stochastic calculus models the price as geometric Brownian motion, then uses Itô's lemma to compute both the average and the middle price, and shows the two differ when prices swing strongly.",
+      "On the University page of Bàn Toán, you raise the number of steps of a random walk and watch it turn into Brownian motion. Another figure cuts a path into ever finer grids so you can see the sum of squared jumps settle at exactly the length of time.",
+    ],
+  },
 };
