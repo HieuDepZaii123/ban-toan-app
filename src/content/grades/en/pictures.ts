@@ -1,7 +1,8 @@
 /** Chữ trong hình minh họa lớp 1–3 bằng tiếng Anh, tra theo đúng chuỗi tiếng Việt trong pictures.ts. */
 import type { Picture } from "../pictures.ts";
+import { pictureTextEnNew } from "../picturesNew.ts";
 
-export const pictureTextEn: Record<string, string> = {
+const pictureTextEnBase: Record<string, string> = {
   "Bốn thẻ số không và một thẻ số một.": "Four zero cards and one one card.",
   "Ba phiếu xanh và hai phiếu vàng.": "Three blue votes and two yellow votes.",
   "Sáu thẻ chia thành bốn thẻ còn lại và hai thẻ đã đổi.": "Six tickets split into four kept and two spent.",
@@ -107,6 +108,8 @@ export const pictureTextEn: Record<string, string> = {
   "g": "g",
   "Hai gói đường, mỗi gói năm trăm gam, cộng lại một kilôgam.": "Two bags of sugar of five hundred grams each, making one kilogram together.",
 };
+
+export const pictureTextEn: Record<string, string> = { ...pictureTextEnBase, ...pictureTextEnNew };
 
 /** Bản tiếng Anh của một hình: thay mọi chuỗi có trong bảng, giữ nguyên số liệu và màu. */
 export function pictureInEnglish(spec: Picture): Picture {

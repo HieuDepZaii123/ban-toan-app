@@ -1,3 +1,4 @@
+import { picturesNew } from "./picturesNew.ts";
 /**
  * Hình minh họa riêng cho từng bài lớp 1–3, vẽ đúng số liệu trong ví dụ của bài.
  * `alt` là lời tả cho trình đọc màn hình. Khóa là "<lớp>/<mã bài>".
@@ -23,7 +24,7 @@ export type Picture =
   | { k: "calendar"; days: number; past: number; alt: string }
   | { k: "tiles"; items: { top: string; bottom: string }[]; alt: string };
 
-export const pictures: Record<string, Picture> = {
+const basePictures: Record<string, Picture> = {
   "1/hoc-may-1": {"k": "bars", "values": [4, 1], "labels": ["4", "1"], "alt": "Bốn thẻ số không và một thẻ số một."},
   "1/hoc-may-tiep-1": {"k": "bars", "values": [3, 2], "labels": ["3", "2"], "alt": "Ba phiếu xanh và hai phiếu vàng."},
   "1/doi-the": {"k": "bars", "values": [4, 2], "labels": ["4", "2"], "alt": "Sáu thẻ chia thành bốn thẻ còn lại và hai thẻ đã đổi."},
@@ -97,3 +98,5 @@ export const pictures: Record<string, Picture> = {
   "3/rut-ve-don-vi": { k: "share", total: 24, groups: 4, alt: "Hai mươi bốn nghìn đồng chia đều cho bốn quyển vở, mỗi quyển sáu nghìn đồng." },
   "3/hai-buoc": { k: "bars", values: [45, 33, 12], labels: ["Ban đầu", "Đã bán", "Còn lại"], unit: "kg", alt: "Ba cột: bốn mươi lăm ki-lô-gam gạo ban đầu, ba mươi ba ki-lô-gam đã bán, mười hai ki-lô-gam còn lại." },
 };
+
+export const pictures: Record<string, Picture> = { ...basePictures, ...picturesNew };

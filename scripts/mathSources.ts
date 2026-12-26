@@ -36,7 +36,8 @@ function collect(value: unknown, vi: string[], en: string[], seen: Set<unknown>,
 }
 
 function levelOf(file: string): Level {
-  if (/lop0[1-5](?:\.extended)?\.ts$|tieuHoc\.ts$|kidVoice\.ts$|secondKids\.ts$|lopExtraPrimary\.ts$|lopNew0[45]\.ts$|newG46\.ts$/.test(file)) return "primary";
+  if (/lop0[1-5](?:\.extended)?\.ts$|tieuHoc\.ts$|kidVoice\.ts$|secondKids\.ts$|lopExtraPrimary\.ts$|lopNew0[45]\.ts$|newG46\.ts$/.test(file)) return "primary";,
+  if (/lop0[1-5](?:\.extended)?\.ts$|tieuHoc\.ts$|kidVoice\.ts$|secondKids\.ts$|lopExtraPrimary\.ts$|lopNew0[1-3]\.ts$|newLower\.ts$/.test(file)) return "primary";
   return "upper";
 }
 
