@@ -35,7 +35,9 @@ function drill(dict: EnDict, item: GradeDrill): GradeDrill {
     ...(item.hints ? { hints: item.hints.map((hint) => enText(dict, hint)) } : {}),
     ...(item.ask?.kind === "choice"
       ? { ask: { ...item.ask, options: item.ask.options.map((option) => enText(dict, option)) } }
-      : {}),
+      : item.ask?.kind === "truefalse"
+        ? { ask: { ...item.ask, statements: item.ask.statements.map((statement) => enText(dict, statement)) } }
+        : {}),
   };
 }
 

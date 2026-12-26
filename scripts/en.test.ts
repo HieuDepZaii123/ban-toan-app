@@ -51,7 +51,7 @@ for (const book of gradeBooks) {
       const raw = lessonsEn[key];
       const fallback = localized.chapters.flatMap(c => c.lessons).find(l => l.id === lesson.id)!;
       if (!raw) {
-        for (const text of [fallback.titleEn, fallback.summary, ...fallback.drills.map(d => d.prompt)]) {
+        for (const text of [fallback.titleEn, fallback.summary, ...fallback.drills.map(d => d.prompt), ...fallback.drills.flatMap(d => d.ask?.kind === "choice" ? d.ask.options : d.ask?.kind === "truefalse" ? d.ask.statements : [])]) {
           if (!text || VI_LETTERS.test(text.replace(/\$[^$]+\$/g, ""))) fail(key, "missing generated English translation: " + text);
         }
         lessons++;

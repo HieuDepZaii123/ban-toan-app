@@ -81,6 +81,26 @@ pub(super) static LOP05: Node = Object(&[
                             ])),
                             ("why", Text(r####"Nhân $125\times 32=4\,000$. Hai thừa số có tất cả hai chữ số sau dấu phẩy, nên tích là $40{,}00=40$."####)),
                         ]),
+                        Object(&[
+                            ("prompt", Text(r####"Bạn An tính $0{,}6\times 0{,}7$ bằng cách làm $6\times 7=42$ rồi viết ngay kết quả là $4{,}2$. Kết quả đúng là bao nhiêu?"####)),
+                            ("answer", Text(r####"Kết quả đúng là $0{,}42$."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"Rational(6,10)*Rational(7,10)"####)),
+                                    ("expect", Text(r####"Rational(42,100)"####)),
+                                ]),
+                            ])),
+                            ("why", Text(r####"Hai thừa số có tất cả $2$ chữ số sau dấu phẩy nên tích $42$ phải có $2$ chữ số sau dấu phẩy, tức là $0{,}42$. Bạn An đặt dấu phẩy sai chỗ, còn $0{,}042$ thì có tới ba chữ số thập phân."####)),
+                            ("ask", Object(&[
+                                ("kind", Text(r####"choice"####)),
+                                ("options", List(&[
+                                    Text(r####"$4{,}2$"####),
+                                    Text(r####"$0{,}42$"####),
+                                    Text(r####"$0{,}042$"####),
+                                ])),
+                                ("correct", Int(1)),
+                            ])),
+                        ]),
                     ])),
                     ("titleEn", Text(r####"Multiplying decimals"####)),
                     ("figure", Undefined),
@@ -164,6 +184,26 @@ pub(super) static LOP05: Node = Object(&[
                                 ]),
                             ])),
                             ("why", Text(r####"Chữ số hàng phần nghìn là $6$, từ $5$ trở lên nên tăng chữ số hàng phần trăm $9$ thêm $1$, được $12{,}50$."####)),
+                        ]),
+                        Object(&[
+                            ("prompt", Text(r####"Bạn Bình làm tròn $5{,}449$ đến hàng phần mười như sau: chữ số $9$ nên $5{,}449\approx5{,}45$, rồi $5{,}45\approx5{,}5$. Kết quả đúng là bao nhiêu?"####)),
+                            ("answer", Text(r####"Kết quả đúng là $5{,}4$."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"floor(Rational(5449,1000)*10)/10"####)),
+                                    ("expect", Text(r####"Rational(27,5)"####)),
+                                ]),
+                            ])),
+                            ("why", Text(r####"Chỉ cần nhìn chữ số ngay sau hàng phần mười, là chữ số phần trăm $4$. Vì $4<5$ nên giữ nguyên chữ số phần mười và được $5{,}4$. Bạn Bình làm tròn hai lần liên tiếp nên ra $5{,}5$, còn $5{,}45$ là kết quả làm tròn đến hàng phần trăm."####)),
+                            ("ask", Object(&[
+                                ("kind", Text(r####"choice"####)),
+                                ("options", List(&[
+                                    Text(r####"$5{,}4$"####),
+                                    Text(r####"$5{,}5$"####),
+                                    Text(r####"$5{,}45$"####),
+                                ])),
+                                ("correct", Int(0)),
+                            ])),
                         ]),
                     ])),
                     ("titleEn", Text(r####"Rounding decimals"####)),
@@ -256,6 +296,26 @@ pub(super) static LOP05: Node = Object(&[
                             ])),
                             ("why", Text(r####"Số gạo đã bán là $240\times 0{,}35=84$ kg, nên còn lại $240-84=156$ kg."####)),
                         ]),
+                        Object(&[
+                            ("prompt", Text(r####"Bạn Hà tính $20\%$ của $150$ bằng cách làm $150\times 20=3000$. Kết quả đúng là bao nhiêu?"####)),
+                            ("answer", Text(r####"Kết quả đúng là $30$."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"150*20/100"####)),
+                                    ("expect", Text(r####"30"####)),
+                                ]),
+                            ])),
+                            ("why", Text(r####"Có $20\%$ của một số là nhân số đó với $\frac{20}{100}$, nên $150\times\frac{20}{100}=30$. Bạn Hà quên chia cho $100$ nên ra $3000$. Nếu lấy $150:20$ thì ra $7{,}5$, đó là phép chia chứ không phải tìm phần trăm."####)),
+                            ("ask", Object(&[
+                                ("kind", Text(r####"choice"####)),
+                                ("options", List(&[
+                                    Text(r####"$7{,}5$"####),
+                                    Text(r####"$30$"####),
+                                    Text(r####"$3000$"####),
+                                ])),
+                                ("correct", Int(1)),
+                            ])),
+                        ]),
                     ])),
                     ("titleEn", Text(r####"Finding a percentage of a number"####)),
                     ("figure", Text(r####"percent-bar"####)),
@@ -339,6 +399,26 @@ pub(super) static LOP05: Node = Object(&[
                                 ]),
                             ])),
                             ("why", Text(r####"Nhân $\frac{3}{8}$ với $100$ được $37{,}5$, nên phân số đó bằng $37{,}5\%$."####)),
+                        ]),
+                        Object(&[
+                            ("prompt", Text(r####"Bạn Khoa đổi $\frac{3}{20}$ thành phần trăm: $3:20=0{,}15$ nên bằng $0{,}15\%$. Kết quả đúng là bao nhiêu?"####)),
+                            ("answer", Text(r####"Kết quả đúng là $15\%$."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"Rational(3,20)*100"####)),
+                                    ("expect", Text(r####"15"####)),
+                                ]),
+                            ])),
+                            ("why", Text(r####"Đổi sang phần trăm thì nhân với $100$: $0{,}15\times 100=15$, nên $\frac{3}{20}=15\%$. Bạn Khoa viết thẳng $0{,}15$ rồi thêm dấu phần trăm mà quên nhân $100$. Nhân nhầm với $1000$ thì ra $150\%$."####)),
+                            ("ask", Object(&[
+                                ("kind", Text(r####"choice"####)),
+                                ("options", List(&[
+                                    Text(r####"$15\%$"####),
+                                    Text(r####"$0{,}15\%$"####),
+                                    Text(r####"$150\%$"####),
+                                ])),
+                                ("correct", Int(0)),
+                            ])),
                         ]),
                     ])),
                     ("titleEn", Text(r####"Converting fractions to percentages"####)),
@@ -607,6 +687,26 @@ pub(super) static LOP05: Node = Object(&[
                             ])),
                             ("why", Text(r####"Diện tích là $(14+6)\times h:2=50$, nên $h=50\times 2:20=5$."####)),
                         ]),
+                        Object(&[
+                            ("prompt", Text(r####"Bạn Lan tính diện tích hình thang có hai đáy $6$ và $10$, chiều cao $4$ bằng $(6+10)\times 4=64$. Kết quả đúng là bao nhiêu?"####)),
+                            ("answer", Text(r####"Diện tích đúng là $32$."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"(6+10)*4/2"####)),
+                                    ("expect", Text(r####"32"####)),
+                                ]),
+                            ])),
+                            ("why", Text(r####"Diện tích hình thang bằng tổng hai đáy nhân chiều cao rồi chia $2$: $(6+10)\times 4:2=32$. Bạn Lan quên chia $2$ nên ra $64$. Nếu chỉ chia đôi một đáy, tức tính $(6+10:2)\times 4$, thì ra $44$."####)),
+                            ("ask", Object(&[
+                                ("kind", Text(r####"choice"####)),
+                                ("options", List(&[
+                                    Text(r####"$64$"####),
+                                    Text(r####"$44$"####),
+                                    Text(r####"$32$"####),
+                                ])),
+                                ("correct", Int(2)),
+                            ])),
+                        ]),
                     ])),
                     ("titleEn", Text(r####"Area of triangles and trapeziums"####)),
                     ("figure", Text(r####"triangle"####)),
@@ -690,6 +790,26 @@ pub(super) static LOP05: Node = Object(&[
                                 ]),
                             ])),
                             ("why", Text(r####"Chu vi là $2\times 3{,}14\times r=31{,}4$, nên $r=31{,}4:6{,}28=5$."####)),
+                        ]),
+                        Object(&[
+                            ("prompt", Text(r####"Bạn Minh tính diện tích hình tròn bán kính $4$ xentimét (lấy $3{,}14$) bằng $3{,}14\times 4\times 2=25{,}12$ xentimét vuông. Kết quả đúng là bao nhiêu?"####)),
+                            ("answer", Text(r####"Diện tích đúng là $50{,}24$ xentimét vuông."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"Rational(314,100)*4*4"####)),
+                                    ("expect", Text(r####"Rational(1256,25)"####)),
+                                ]),
+                            ])),
+                            ("why", Text(r####"Diện tích hình tròn là $3{,}14\times r\times r=3{,}14\times 4\times 4=50{,}24$ xentimét vuông. Bạn Minh nhân $r$ với $2$ thay vì với $r$, nên ra $25{,}12$. Nếu chỉ tính $3{,}14\times 4$ thì ra $12{,}56$."####)),
+                            ("ask", Object(&[
+                                ("kind", Text(r####"choice"####)),
+                                ("options", List(&[
+                                    Text(r####"$25{,}12$"####),
+                                    Text(r####"$50{,}24$"####),
+                                    Text(r####"$12{,}56$"####),
+                                ])),
+                                ("correct", Int(1)),
+                            ])),
                         ]),
                     ])),
                     ("titleEn", Text(r####"Circumference and area of a circle"####)),
@@ -778,6 +898,26 @@ pub(super) static LOP05: Node = Object(&[
                             ])),
                             ("why", Text(r####"Thể tích nước là $50\times 30\times 20=30000$ xentimét khối. Chia cho $1000$ được $30$ lít."####)),
                         ]),
+                        Object(&[
+                            ("prompt", Text(r####"Bạn Nam tính thể tích hình hộp chữ nhật dài $6$ xentimét, rộng $4$ xentimét, cao $3$ xentimét bằng $6+4+3=13$ xentimét khối. Kết quả đúng là bao nhiêu?"####)),
+                            ("answer", Text(r####"Thể tích đúng là $72$ xentimét khối."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"6*4*3"####)),
+                                    ("expect", Text(r####"72"####)),
+                                ]),
+                            ])),
+                            ("why", Text(r####"Thể tích hình hộp chữ nhật bằng tích ba kích thước: $6\times 4\times 3=72$ xentimét khối. Bạn Nam cộng ba kích thước nên ra $13$. Nếu bỏ chiều cao, chỉ tính $6\times 4$, thì ra $24$ là diện tích đáy chứ không phải thể tích."####)),
+                            ("ask", Object(&[
+                                ("kind", Text(r####"choice"####)),
+                                ("options", List(&[
+                                    Text(r####"$13$ xentimét khối."####),
+                                    Text(r####"$24$ xentimét khối."####),
+                                    Text(r####"$72$ xentimét khối."####),
+                                ])),
+                                ("correct", Int(2)),
+                            ])),
+                        ]),
                     ])),
                     ("titleEn", Text(r####"Volume of a cuboid"####)),
                     ("figure", Text(r####"rect"####)),
@@ -861,6 +1001,26 @@ pub(super) static LOP05: Node = Object(&[
                                 ]),
                             ])),
                             ("why", Text(r####"Một mặt có diện tích $216:6=36$. Vì $36=6\times 6$ nên cạnh dài $6$."####)),
+                        ]),
+                        Object(&[
+                            ("prompt", Text(r####"Bạn Phúc tính diện tích toàn phần của hình lập phương cạnh $3$ bằng $3\times 3\times 3=27$. Kết quả đúng là bao nhiêu?"####)),
+                            ("answer", Text(r####"Diện tích toàn phần đúng là $54$."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"6*3**2"####)),
+                                    ("expect", Text(r####"54"####)),
+                                ]),
+                            ])),
+                            ("why", Text(r####"Diện tích toàn phần bằng sáu lần diện tích một mặt: $6\times 3\times 3=54$. Bạn Phúc tính $3\times 3\times 3=27$ là thể tích. Nếu chỉ nhân $6\times 3$ thì ra $18$, quên rằng mỗi mặt có diện tích $3\times 3$."####)),
+                            ("ask", Object(&[
+                                ("kind", Text(r####"choice"####)),
+                                ("options", List(&[
+                                    Text(r####"$27$"####),
+                                    Text(r####"$18$"####),
+                                    Text(r####"$54$"####),
+                                ])),
+                                ("correct", Int(2)),
+                            ])),
                         ]),
                     ])),
                     ("titleEn", Text(r####"Cubes"####)),
@@ -949,6 +1109,26 @@ pub(super) static LOP05: Node = Object(&[
                             ])),
                             ("why", Text(r####"Cứ $3$ bút đỏ thì có $4$ bút xanh. Vì $12=3\times 4$ nên số bút xanh là $4\times 4=16$."####)),
                         ]),
+                        Object(&[
+                            ("prompt", Text(r####"Bạn Quân giải $3:5=x:20$ như sau: mẫu tăng thêm $20-5=15$ nên tử cũng tăng thêm $15$, được $x=3+15=18$. Giá trị đúng của $x$ là bao nhiêu?"####)),
+                            ("answer", Text(r####"Giá trị đúng là $x=12$."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"3*20/5"####)),
+                                    ("expect", Text(r####"12"####)),
+                                ]),
+                            ])),
+                            ("why", Text(r####"Hai tỉ số bằng nhau khi hai số cùng được nhân lên với một số: $5\times 4=20$ nên $x=3\times 4=12$. Bạn Quân cộng thêm cùng một số vào hai số hạng, cách đó không giữ nguyên tỉ số. Giá trị $15$ chính là hiệu $20-5$."####)),
+                            ("ask", Object(&[
+                                ("kind", Text(r####"choice"####)),
+                                ("options", List(&[
+                                    Text(r####"$18$"####),
+                                    Text(r####"$12$"####),
+                                    Text(r####"$15$"####),
+                                ])),
+                                ("correct", Int(1)),
+                            ])),
+                        ]),
                     ])),
                     ("titleEn", Text(r####"Ratios"####)),
                     ("figure", Undefined),
@@ -1029,6 +1209,26 @@ pub(super) static LOP05: Node = Object(&[
                             ])),
                             ("why", Text(r####"Độ dài thực là $7{,}5\times 200\,000=1\,500\,000$ xentimét. Đổi ra kilômét thì được $15$."####)),
                         ]),
+                        Object(&[
+                            ("prompt", Text(r####"Bản đồ có tỉ lệ $1:50\,000$. Bạn Hà đổi đoạn $3$ xentimét trên bản đồ như sau: $3\times 50\,000=150\,000$ xentimét, chia $1000$ được $150$ kilômét. Độ dài thực đúng là bao nhiêu?"####)),
+                            ("answer", Text(r####"Độ dài thực đúng là $1{,}5$ kilômét."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"3*50000/100000"####)),
+                                    ("expect", Text(r####"Rational(3,2)"####)),
+                                ]),
+                            ])),
+                            ("why", Text(r####"Một kilômét bằng $100\,000$ xentimét, nên $150\,000$ xentimét là $150\,000:100\,000=1{,}5$ kilômét. Bạn Hà chia cho $1000$ như khi đổi mét ra kilômét nên ra $150$. Chia cho $10\,000$ thì ra $15$."####)),
+                            ("ask", Object(&[
+                                ("kind", Text(r####"choice"####)),
+                                ("options", List(&[
+                                    Text(r####"$150$ kilômét."####),
+                                    Text(r####"$15$ kilômét."####),
+                                    Text(r####"$1{,}5$ kilômét."####),
+                                ])),
+                                ("correct", Int(2)),
+                            ])),
+                        ]),
                     ])),
                     ("titleEn", Text(r####"Map scales"####)),
                     ("figure", Text(r####"map-scale"####)),
@@ -1108,6 +1308,26 @@ pub(super) static LOP05: Node = Object(&[
                                 ]),
                             ])),
                             ("why", Text(r####"Đổi $2$ giờ $30$ phút là $2{,}5$ giờ, nên vận tốc là $100:2{,}5=40$ km/giờ."####)),
+                        ]),
+                        Object(&[
+                            ("prompt", Text(r####"Bạn Dũng tính thời gian xe đi $90$ kilômét với vận tốc $45$ kilômét mỗi giờ bằng $90\times 45=4050$ giờ. Thời gian đúng là bao nhiêu?"####)),
+                            ("answer", Text(r####"Thời gian đúng là $2$ giờ."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"90/45"####)),
+                                    ("expect", Text(r####"2"####)),
+                                ]),
+                            ])),
+                            ("why", Text(r####"Thời gian bằng quãng đường chia vận tốc: $90:45=2$ giờ. Bạn Dũng nhân hai số với nhau. Nếu chia ngược, lấy $45:90$, thì ra $0{,}5$ giờ, đó là phần quãng đường đi được trong một giờ chứ không phải thời gian."####)),
+                            ("ask", Object(&[
+                                ("kind", Text(r####"choice"####)),
+                                ("options", List(&[
+                                    Text(r####"$2$ giờ."####),
+                                    Text(r####"$0{,}5$ giờ."####),
+                                    Text(r####"$4050$ giờ."####),
+                                ])),
+                                ("correct", Int(0)),
+                            ])),
                         ]),
                     ])),
                     ("titleEn", Text(r####"Uniform motion"####)),
@@ -1196,6 +1416,26 @@ pub(super) static LOP05: Node = Object(&[
                             ])),
                             ("why", Text(r####"Một giờ có $3600$ giây, nên $5400:3600=1{,}5$ giờ."####)),
                         ]),
+                        Object(&[
+                            ("prompt", Text(r####"Bạn Lan đổi $2{,}5$ giờ ra phút như sau: $2$ giờ là $120$ phút, cộng $5$ phút được $125$ phút. Kết quả đúng là bao nhiêu?"####)),
+                            ("answer", Text(r####"Kết quả đúng là $150$ phút."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"Rational(5,2)*60"####)),
+                                    ("expect", Text(r####"150"####)),
+                                ]),
+                            ])),
+                            ("why", Text(r####"Phần $0{,}5$ giờ là nửa giờ, tức $30$ phút chứ không phải $5$ phút. Vậy $2{,}5$ giờ là $120+30=150$ phút, hay $2{,}5\times 60=150$. Bạn Lan đọc $0{,}5$ thành $5$ phút. Nhân $2{,}5$ với $100$ thì ra $250$ là nhầm một giờ với $100$ phút."####)),
+                            ("ask", Object(&[
+                                ("kind", Text(r####"choice"####)),
+                                ("options", List(&[
+                                    Text(r####"$125$ phút."####),
+                                    Text(r####"$150$ phút."####),
+                                    Text(r####"$250$ phút."####),
+                                ])),
+                                ("correct", Int(1)),
+                            ])),
+                        ]),
                     ])),
                     ("titleEn", Text(r####"Converting units of time"####)),
                     ("figure", Undefined),
@@ -1275,6 +1515,26 @@ pub(super) static LOP05: Node = Object(&[
                                 ]),
                             ])),
                             ("why", Text(r####"Từ $22$ giờ $15$ phút đến nửa đêm là $105$ phút, từ nửa đêm đến $5$ giờ $40$ phút là $340$ phút. Cộng lại được $445$ phút."####)),
+                        ]),
+                        Object(&[
+                            ("prompt", Text(r####"Bạn Minh tính khoảng thời gian từ $8$ giờ $45$ phút đến $10$ giờ $15$ phút như sau: $10-8=2$ giờ, $45-15=30$ phút, nên là $2$ giờ $30$ phút. Kết quả đúng là bao nhiêu?"####)),
+                            ("answer", Text(r####"Kết quả đúng là $1$ giờ $30$ phút."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"(10*60+15)-(8*60+45)"####)),
+                                    ("expect", Text(r####"90"####)),
+                                ]),
+                            ])),
+                            ("why", Text(r####"Đổi cả hai mốc ra phút: $10\times 60+15=615$ và $8\times 60+45=525$, hiệu là $90$ phút, tức $1$ giờ $30$ phút. Bạn Minh lấy $45-15$, tức trừ số phút của mốc đầu cho số phút của mốc sau, mà không mượn $1$ giờ. Khi mượn $1$ giờ phải đổi thành $60$ phút, nếu đổi thành $100$ phút sẽ ra $1$ giờ $70$ phút."####)),
+                            ("ask", Object(&[
+                                ("kind", Text(r####"choice"####)),
+                                ("options", List(&[
+                                    Text(r####"$2$ giờ $30$ phút."####),
+                                    Text(r####"$1$ giờ $70$ phút."####),
+                                    Text(r####"$1$ giờ $30$ phút."####),
+                                ])),
+                                ("correct", Int(2)),
+                            ])),
                         ]),
                     ])),
                     ("titleEn", Text(r####"Working out time intervals"####)),
@@ -1363,6 +1623,26 @@ pub(super) static LOP05: Node = Object(&[
                             ])),
                             ("why", Text(r####"Phần của quạt là $108:360=0{,}3$, tức là $30\%$."####)),
                         ]),
+                        Object(&[
+                            ("prompt", Text(r####"Bạn Phúc nói quạt chiếm $25\%$ cả hình tròn thì có góc $25^\circ$ vì $25\%$ là $25$. Góc quạt đúng là bao nhiêu?"####)),
+                            ("answer", Text(r####"Góc quạt đúng là $90^\circ$."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"360*25/100"####)),
+                                    ("expect", Text(r####"90"####)),
+                                ]),
+                            ])),
+                            ("why", Text(r####"Cả hình tròn là $360^\circ$ nên $25\%$ của nó là $360^\circ\times\frac{25}{100}=90^\circ$. Bạn Phúc lẫn phần trăm với độ. Nếu lấy $25\%$ của nửa hình tròn, tức $180^\circ$, thì ra $45^\circ$."####)),
+                            ("ask", Object(&[
+                                ("kind", Text(r####"choice"####)),
+                                ("options", List(&[
+                                    Text(r####"$25^\circ$"####),
+                                    Text(r####"$90^\circ$"####),
+                                    Text(r####"$45^\circ$"####),
+                                ])),
+                                ("correct", Int(1)),
+                            ])),
+                        ]),
                     ])),
                     ("titleEn", Text(r####"Pie charts"####)),
                     ("figure", Text(r####"pie"####)),
@@ -1442,6 +1722,26 @@ pub(super) static LOP05: Node = Object(&[
                                 ]),
                             ])),
                             ("why", Text(r####"Quạt $90$ độ là $\frac{1}{4}$ hình tròn, nên cả nhóm gấp $4$ lần $18$ bạn, tức $72$ bạn."####)),
+                        ]),
+                        Object(&[
+                            ("prompt", Text(r####"Nhóm có $60$ bạn. Bạn Chi tính số bạn ở quạt $90^\circ$ bằng $60\times 90:180=30$ bạn. Số bạn đúng là bao nhiêu?"####)),
+                            ("answer", Text(r####"Số bạn đúng là $15$ bạn."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"60*90/360"####)),
+                                    ("expect", Text(r####"15"####)),
+                                ]),
+                            ])),
+                            ("why", Text(r####"Cả hình tròn là $360^\circ$ ứng với cả nhóm, nên quạt $90^\circ$ có $60\times 90:360=15$ bạn. Bạn Chi chia cho $180$ là góc của nửa hình tròn. Còn $360:90=4$ chỉ cho biết quạt đó là một phần tư cả hình tròn chứ không phải số bạn."####)),
+                            ("ask", Object(&[
+                                ("kind", Text(r####"choice"####)),
+                                ("options", List(&[
+                                    Text(r####"$30$ bạn."####),
+                                    Text(r####"$15$ bạn."####),
+                                    Text(r####"$4$ bạn."####),
+                                ])),
+                                ("correct", Int(1)),
+                            ])),
                         ]),
                     ])),
                     ("titleEn", Text(r####"Reading data from pie charts"####)),
@@ -1557,6 +1857,26 @@ pub(super) static LOP05: Node = Object(&[
                             ])),
                             ("why", Text(r####"Sau lần giảm đầu còn 250 nhân 80% bằng 200. Lần hai còn 90% của 200, tức 180 nghìn đồng."####)),
                         ]),
+                        Object(&[
+                            ("prompt", Text(r####"Áo giá 200 nghìn đồng, giảm 15%. Bạn Minh tính số tiền phải trả bằng $200-15=185$ nghìn đồng. Số tiền phải trả đúng là bao nhiêu?"####)),
+                            ("answer", Text(r####"Số tiền phải trả đúng là 170 nghìn đồng."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"200-200*15/100"####)),
+                                    ("expect", Text(r####"170"####)),
+                                ]),
+                            ])),
+                            ("why", Text(r####"Số tiền được giảm là $200\times\frac{15}{100}=30$ nghìn đồng, nên phải trả $200-30=170$ nghìn đồng. Bạn Minh trừ thẳng $15$ như thể giảm $15$ nghìn đồng. Còn $30$ nghìn đồng chỉ là số tiền được giảm."####)),
+                            ("ask", Object(&[
+                                ("kind", Text(r####"choice"####)),
+                                ("options", List(&[
+                                    Text(r####"185 nghìn đồng."####),
+                                    Text(r####"30 nghìn đồng."####),
+                                    Text(r####"170 nghìn đồng."####),
+                                ])),
+                                ("correct", Int(2)),
+                            ])),
+                        ]),
                     ])),
                 ]),
                 Object(&[
@@ -1655,6 +1975,26 @@ pub(super) static LOP05: Node = Object(&[
                                 ]),
                             ])),
                             ("why", Text(r####"Tiền giấy là 25% của 200, tức 50 nghìn đồng. Còn lại 200 trừ 50 trừ 30 bằng 120 nghìn đồng, chiếm 60 phần trăm quỹ."####)),
+                        ]),
+                        Object(&[
+                            ("prompt", Text(r####"Quỹ có 250 nghìn đồng, chi 50 nghìn đồng mua giấy. Bạn Chi tính $250:50=5$ nên nói tiền giấy chiếm 5% quỹ. Tỉ lệ phần trăm đúng là bao nhiêu?"####)),
+                            ("answer", Text(r####"Tỉ lệ đúng là 20% quỹ."####)),
+                            ("checks", List(&[
+                                Object(&[
+                                    ("expr", Text(r####"Rational(50,250)*100"####)),
+                                    ("expect", Text(r####"20"####)),
+                                ]),
+                            ])),
+                            ("why", Text(r####"Tiền giấy chiếm $50:250=0{,}2=20\%$ quỹ. Bạn Chi chia quỹ cho tiền giấy, tức chia ngược số bị chia và số chia, nên ra $5$. Rồi nhân $5$ với $100$ lại ra $500\%$ là lớn hơn cả quỹ, không thể đúng."####)),
+                            ("ask", Object(&[
+                                ("kind", Text(r####"choice"####)),
+                                ("options", List(&[
+                                    Text(r####"$20\%$"####),
+                                    Text(r####"$5\%$"####),
+                                    Text(r####"$500\%$"####),
+                                ])),
+                                ("correct", Int(0)),
+                            ])),
                         ]),
                     ])),
                 ]),

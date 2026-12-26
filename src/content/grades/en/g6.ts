@@ -24,6 +24,7 @@ export const g6En: Record<string, LessonEn> = {
       [R`Compute $20-6:2$.`, R`The value is $17$.`, R`Division comes before subtraction. The quotient $3$ is subtracted from $20$.`],
       [R`Compute $8:2+1$.`, R`The value is $5$.`, R`Divide first to get $4$, then add $1$. Do not add $2$ and $1$ before dividing.`],
       [R`Compute $36-4\cdot(2+3)^2:5$.`, R`The value is $16$.`, R`Do the brackets $2+3=5$, the power $5^2=25$, then $4\cdot 25:5=20$. Finally $36-20=16$.`],
+      [R`An works out $12-3\cdot 2+8:4$ strictly from left to right: $12-3=9$, $9\cdot 2=18$, $18+8=26$, $26:4=6.5$. Another pupil does $(12-3)\cdot 2+8:4=20$. What is the correct value of the expression?`, R`The correct value is $8$.`, R`Multiplication and division come before addition and subtraction: $3\cdot 2=6$ and $8:4=2$, so $12-6+2=8$. An went strictly from left to right without giving priority to multiplication and division. The other pupil added brackets around $12-3$ and got $20$.`, [], [R`$6.5$`, R`$20$`, R`$8$`]],
     ],
   },
   "luy-thua": {
@@ -45,6 +46,7 @@ export const g6En: Record<string, LessonEn> = {
       [R`Compute $10^2$.`, R`The value is $100$.`, R`The square of $10$ is the product of two factors of $10$.`],
       [R`Compute $5^1$.`, R`The value is $5$.`, R`The exponent $1$ means exactly one factor, equal to the base itself.`],
       [R`Write $2^3\cdot 2^4$ as a single power of $2$ and find its value.`, R`The product is $2^7=128$.`, R`To multiply powers with the same base, add the exponents: $3+4=7$, and $2^7=128$.`],
+      [R`Binh writes $2^3\cdot 2^2=2^6$ because $3\cdot 2=6$. Which calculation is correct?`, R`The correct calculation is $2^3\cdot 2^2=2^5=32$.`, R`To multiply two powers with the same base, keep the base and add the exponents: $2^{3+2}=2^5=32$. Binh multiplied the exponents and got $2^6$. The version $4^5$ multiplies the bases and adds the exponents, which is also wrong.`, [], [R`$2^3\cdot 2^2=2^6=64$`, R`$2^3\cdot 2^2=2^5=32$`, R`$2^3\cdot 2^2=4^5=1024$`]],
     ],
   },
   ucln: {
@@ -66,6 +68,7 @@ export const g6En: Record<string, LessonEn> = {
       [R`Find the least common multiple of $4$ and $6$.`, R`The least common multiple is $12$.`, R`The number $12$ is the smallest positive multiple of both $4$ and $6$.`],
       [R`Is $135$ divisible by $9$? Use the sum of its digits.`, R`Yes, because the digit sum is $9$ and $135=9\cdot 15$.`, R`A number is divisible by $9$ when the sum of its digits is divisible by $9$.`],
       [R`An is on duty every $6$ days and Binh is on duty every $8$ days. Today they are on duty together. After at least how many days will they be on duty together again?`, R`After at least $24$ days.`, R`The number of days must be a common multiple of $6$ and $8$. The least common multiple is $24$.`],
+      [R`Chi finds the least common multiple of $6$ and $9$ by multiplying them: $6\cdot 9=54$. What is the correct least common multiple?`, R`The correct least common multiple is $18$.`, R`The multiples of $9$ are $9,\ 18,\ 27,\dots$ and the smallest one divisible by $6$ is $18$. The product $6\cdot 9=54$ is a common multiple but not the least one, because the two numbers share the factor $3$. And $3$ is the greatest common divisor, not the least common multiple.`, [], [R`$54$`, R`$3$`, R`$18$`]],
     ],
   },
   "so-nguyen-to": {
@@ -87,6 +90,7 @@ export const g6En: Record<string, LessonEn> = {
       [R`Is $2$ a prime number?`, R`Yes. The number $2$ is the only even prime.`, R`The number $2$ is greater than $1$ and its only positive divisors are $1$ and $2$.`],
       [R`Check the factorisation $18=2\cdot 3^2$.`, R`It is correct, because $2\cdot 9=18$.`, R`Every factor is prime. The square of $3$ counts the factor $3$ twice.`],
       [R`What is the smallest prime number greater than $50$?`, R`That number is $53$.`, R`The number $51=3\cdot 17$ and the number $52$ is divisible by $2$, so neither is prime. The number $53$ is not divisible by $2$, $3$, $5$ or $7$, so it is prime.`],
+      [R`Dung writes $84=2\cdot 3\cdot 14$ and says this is the prime factorisation. Which is the correct prime factorisation of $84$?`, R`The correct factorisation is $84=2^2\cdot 3\cdot 7$.`, R`Every factor in the factorisation must be prime. The numbers $14=2\cdot 7$ and $6=2\cdot 3$ are composite, so they can be factorised further. Factorising completely gives $84=2\cdot 2\cdot 3\cdot 7=2^2\cdot 3\cdot 7$.`, [], [R`$84=2\cdot 6\cdot 7$`, R`$84=2^2\cdot 3\cdot 7$`, R`$84=2\cdot 3\cdot 14$`]],
     ],
   },
   "cong-tru-nguyen": {
@@ -108,6 +112,7 @@ export const g6En: Record<string, LessonEn> = {
       [R`Compute $(-6)\cdot 2$.`, R`The product is $-12$.`, R`The factors have different signs, so the product is negative and equals $6\cdot 2$ in size.`],
       [R`Compute $(-8)-(-3)$.`, R`The difference is $-5$.`, R`Subtracting a negative number means adding its absolute value. From $-8$, adding $3$ gives $-5$.`],
       [R`Compute $(-4)\cdot 5+(-3)\cdot(-6)$.`, R`The value is $-2$.`, R`We have $(-4)\cdot 5=-20$ and $(-3)\cdot(-6)=18$, which add up to $-20+18=-2$.`],
+      [R`Ha works out $(-7)-(-4)$ by removing brackets: $-7-4=-11$. What is the correct result?`, R`The correct result is $-3$.`, R`Subtracting a negative number means adding its opposite: $(-7)-(-4)=-7+4=-3$. Ha removed the brackets but kept the minus sign of $-4$ and got $-11$. Changing the sign of the first number as well gives $3$.`, [], [R`$-3$`, R`$-11$`, R`$3$`]],
     ],
   },
   "tri-tuyet-doi": {
@@ -129,6 +134,7 @@ export const g6En: Record<string, LessonEn> = {
       [R`Which is larger, $-10$ or $-1$?`, R`The number $-1$ is larger than $-10$.`, R`The number $-1$ lies to the right of $-10$ on the number line. The difference of the absolute values gives the distance between them.`],
       [R`Compute $|-3|+|2|$.`, R`The sum is $5$.`, R`Each absolute value is non-negative. Adding $3$ and $2$ gives $5$.`],
       [R`Compute $|-7|-|3-10|+|-2|$.`, R`The value is $2$.`, R`We have $|-7|=7$, $|3-10|=|-7|=7$ and $|-2|=2$, so the value is $7-7+2=2$.`],
+      [R`Khoa works out $|-5|+|-3|$ by adding the two negative numbers: $-5+(-3)=-8$. What is the correct result?`, R`The correct result is $8$.`, R`The absolute value of a number is its distance from $0$, so it is not negative: $|-5|=5$ and $|-3|=3$, with sum $8$. Khoa ignored the absolute value signs and got $-8$. Working out $|-5|-|-3|$ gives $2$.`, [], [R`$-8$`, R`$2$`, R`$8$`]],
     ],
   },
   "phan-am": {
@@ -150,6 +156,7 @@ export const g6En: Record<string, LessonEn> = {
       [R`Compute $\left(-\frac{3}{4}\right)\cdot\frac{2}{3}$.`, R`The product is $-\frac{1}{2}$.`, R`A negative fraction times a positive fraction gives a negative product. It simplifies to one half.`],
       [R`What is the opposite of $-\frac{5}{6}$?`, R`The opposite is $\frac{5}{6}$.`, R`The opposite of a negative number is the positive number with the same absolute value.`],
       [R`Compute $\left(-\frac{2}{3}\right)\cdot\left(-\frac{9}{4}\right)$.`, R`The product is $\frac{3}{2}$.`, R`Both numbers are negative, so the product is positive: $\frac{2\cdot 9}{3\cdot 4}=\frac{18}{12}=\frac{3}{2}$.`],
+      [R`Lan works out $-\frac{1}{2}+\left(-\frac{1}{3}\right)$ by adding the tops and the bottoms: $-\frac{2}{5}$. What is the correct result?`, R`The correct result is $-\frac{5}{6}$.`, R`Use a common denominator and add: $-\frac{3}{6}+\left(-\frac{2}{6}\right)=-\frac{5}{6}$. Lan added both the tops and the bottoms and got $-\frac{2}{5}$, which is smaller in size than $\frac{1}{2}$, impossible when a negative number is added. And $-\frac{1}{6}$ is what we get by treating two negatives as if they had different signs.`, [], [R`$-\frac{5}{6}$`, R`$-\frac{2}{5}$`, R`$-\frac{1}{6}$`]],
     ],
   },
   "hon-so": {
@@ -171,6 +178,7 @@ export const g6En: Record<string, LessonEn> = {
       [R`Written as a mixed number, what whole part does $\frac{11}{4}$ have?`, R`The whole part is $2$, because $\frac{11}{4}=2\frac{3}{4}$.`, R`Divide the numerator by the denominator. The whole quotient is the whole part, and the remainder is the numerator of the fraction.`],
       [R`Compute $3\frac{1}{2}+1\frac{1}{2}$.`, R`The sum is $5$.`, R`Add the whole parts together and the fractions together. A half plus a half makes one whole.`],
       [R`Compute $2\frac{1}{3}\cdot 1\frac{1}{2}$.`, R`The product is $\frac{7}{2}$, which is $3\frac{1}{2}$.`, R`Convert to fractions: $2\frac{1}{3}=\frac{7}{3}$ and $1\frac{1}{2}=\frac{3}{2}$. Multiplying gives $\frac{7}{3}\cdot\frac{3}{2}=\frac{7}{2}$.`],
+      [R`Minh changes $2\frac{3}{4}$ to an improper fraction by writing the two digits side by side: $\frac{23}{4}$. What is the correct result?`, R`The correct result is $\frac{11}{4}$.`, R`We have $2\frac{3}{4}=2+\frac{3}{4}=\frac{2\cdot 4+3}{4}=\frac{11}{4}$. Minh wrote the two digits side by side and got $\frac{23}{4}$. Adding the whole part straight to the top gives $\frac{5}{4}$.`, [], [R`$\frac{5}{4}$`, R`$\frac{23}{4}$`, R`$\frac{11}{4}$`]],
     ],
   },
   "cong-tru-phan-so-6": {
@@ -192,6 +200,7 @@ export const g6En: Record<string, LessonEn> = {
       [R`Compute $\frac{5}{6}-\frac{1}{4}$.`, R`The difference is $\frac{7}{12}$.`, R`Common denominator $12$: $\frac{10}{12}-\frac{3}{12}=\frac{7}{12}$.`],
       [R`Compute $-\frac{1}{3}+\frac{1}{2}$.`, R`The sum is $\frac{1}{6}$.`, R`Common denominator $6$: $-\frac{2}{6}+\frac{3}{6}=\frac{1}{6}$.`],
       [R`Compute $\frac{3}{4}-\frac{5}{6}+\frac{7}{12}$.`, R`The value is $\frac{1}{2}$.`, R`Use the common denominator $12$: $\frac{9}{12}-\frac{10}{12}+\frac{7}{12}=\frac{6}{12}=\frac{1}{2}$.`],
+      [R`Nam works out $\frac{2}{3}-\frac{1}{4}$ as $\frac{2-1}{3\cdot 4}=\frac{1}{12}$. What is the correct result?`, R`The correct result is $\frac{5}{12}$.`, R`Use the common denominator $12$: $\frac{2}{3}-\frac{1}{4}=\frac{8}{12}-\frac{3}{12}=\frac{5}{12}$. Nam subtracted the tops but multiplied the bottoms without using a common denominator. Subtracting tops and bottoms separately gives $\frac{2-1}{3-4}=-1$.`, [], [R`$\frac{1}{12}$`, R`$-1$`, R`$\frac{5}{12}$`]],
     ],
   },
   "nhan-chia-phan-so-6": {
@@ -213,6 +222,7 @@ export const g6En: Record<string, LessonEn> = {
       [R`Compute $-\frac{1}{2}\cdot\frac{4}{7}$.`, R`The product is $-\frac{2}{7}$.`, R`The factors have different signs, so the product is negative, and $\frac{4}{14}$ simplifies to $\frac{2}{7}$.`],
       [R`A class has $40$ students, and $\frac{2}{5}$ of them join a club. How many join?`, R`There are $16$ students who join.`, R`Multiply $40$ by $\frac{2}{5}$: $40$ divided by $5$ is $8$, then multiply by $2$.`],
       [R`A tank holds $120$ litres of water. In the morning $\frac{1}{4}$ of the water is used, and in the afternoon $\frac{2}{3}$ of what remains is used. How many litres are left?`, R`There are $30$ litres of water left.`, R`After the morning, $120\cdot\frac{3}{4}=90$ litres are left. After the afternoon, $90\cdot\frac{1}{3}=30$ litres are left.`],
+      [R`Phuc works out $\frac{3}{4}:\frac{3}{8}$ by multiplying the two fractions: $\frac{3}{4}\cdot\frac{3}{8}=\frac{9}{32}$. What is the correct result?`, R`The correct result is $2$.`, R`Dividing by a fraction means multiplying by its reciprocal: $\frac{3}{4}:\frac{3}{8}=\frac{3}{4}\cdot\frac{8}{3}=2$. Phuc multiplied directly and got $\frac{9}{32}$. Flipping the wrong fraction gives $\frac{4}{3}\cdot\frac{3}{8}=\frac{1}{2}$.`, [], [R`$2$`, R`$\frac{1}{2}$`, R`$\frac{9}{32}$`]],
     ],
   },
   "thap-phan-am": {
@@ -234,6 +244,7 @@ export const g6En: Record<string, LessonEn> = {
       [R`Which is larger, $-0.4$ or $-0.7$?`, R`The number $-0.4$ is larger.`, R`On the number line, $-0.4$ lies to the right of $-0.7$. A positive difference confirms the comparison.`],
       [R`Compute $|-1.5|$.`, R`The absolute value is $1.5$.`, R`The absolute value of a negative decimal is the opposite positive decimal.`],
       [R`Compute $-3.6+(-2.4)-(-1.5)$.`, R`The value is $-4.5$.`, R`We have $-3.6+(-2.4)=-6$. Subtracting $-1.5$ means adding $1.5$, so $-6+1.5=-4.5$.`],
+      [R`Quan works out $-1.5+0.8$ by adding the two absolute values and putting a minus sign: $-2.3$. What is the correct result?`, R`The correct result is $-0.7$.`, R`For numbers of different signs we take the difference of the absolute values, $1.5-0.8=0.7$, and keep the sign of the number with the larger absolute value, which is minus, so the result is $-0.7$. Quan added the two absolute values and got $-2.3$. The result $0.7$ has the wrong sign.`, [], [R`$0.7$`, R`$-2.3$`, R`$-0.7$`]],
     ],
   },
   "uoc-luong": {
@@ -255,6 +266,7 @@ export const g6En: Record<string, LessonEn> = {
       [R`What is the exact sum of $48$ and $37$?`, R`The exact sum is $85$.`, R`The estimate $90$ is only for checking. The exact sum is computed from the original numbers.`],
       [R`Estimate $62-18$ to the nearest ten.`, R`The estimate is $60-20=40$.`, R`Round each number before subtracting. The difference of the two round numbers is the estimate.`],
       [R`Estimate $397+204$ by rounding to the nearest hundred. By how many units is the exact sum bigger than the estimate?`, R`The exact sum is bigger than the estimate by $1$ unit.`, R`Rounding gives $397\approx 400$ and $204\approx 200$, so the estimate is $600$. The exact sum is $601$, which is $1$ more.`],
+      [R`An estimates $48\cdot 21$ by rounding $48\approx 50$ and $21\approx 20$ and then writing $50\cdot 20=100$. What is the correct estimate from that rounding?`, R`The correct estimate is $1000$.`, R`After rounding we compute $50\cdot 20=1000$, since $5\cdot 2=10$ and the two digits $0$ of the factors are kept. An kept only one digit $0$ and got $100$. Keeping three digits $0$ gives $10000$, which is ten times too big.`, [], [R`$1000$`, R`$100$`, R`$10000$`]],
     ],
   },
   "ti-so-phan-tram": {
@@ -276,6 +288,7 @@ export const g6En: Record<string, LessonEn> = {
       [R`Compare $60\%$ and $50\%$. What is the difference in percentage points?`, R`The difference is $10$ percentage points, so $60\%$ is larger.`, R`Once two ratios are written as percentages, subtract the percentages.`],
       [R`Out of $40$ students, $8$ choose subject A. What is the percentage?`, R`The percentage is $20\%$.`, R`Dividing $8$ by $40$ gives $\frac{1}{5}$, then multiply by $100$.`],
       [R`The price of an item rises from $80$ thousand dong to $92$ thousand dong. By what percentage does the price rise compared with the old price?`, R`The price rises by $15\%$.`, R`The price rises by $92-80=12$ thousand dong, and $\frac{12}{80}\cdot 100\%=15\%$.`],
+      [R`Binh changes the ratio $\frac{3}{8}$ to a percentage: $3:8=0.375$, so it equals $0.375\%$. What is the correct result?`, R`The correct result is $37.5\%$.`, R`To change to a percentage we multiply by $100$: $0.375\cdot 100=37.5$, so $\frac{3}{8}=37.5\%$. Binh forgot to multiply by $100$. Multiplying by $1000$ by mistake gives $375\%$.`, [], [R`$375\%$`, R`$0.375\%$`, R`$37.5\%$`]],
     ],
   },
   "so-sanh-ti-so": {
@@ -297,6 +310,7 @@ export const g6En: Record<string, LessonEn> = {
       [R`Of the two ratios $\frac{4}{5}$ and $\frac{3}{4}$, which is larger?`, R`The ratio $\frac{4}{5}$ is larger, because $80\%>75\%$.`, R`Turn both ratios into percentages. The difference of $5$ percentage points shows which is larger.`],
       [R`If $25\%$ of a number is $10$, what is the whole number?`, R`The whole number is $40$.`, R`Knowing one part, divide by its percentage to find the whole.`],
       [R`Class A has $21$ girls among $30$ students and class B has $17$ girls among $25$ students. By how many percentage points is the share of girls in class A higher than in class B?`, R`It is higher by $2$ percentage points.`, R`Class A has $\frac{21}{30}=70\%$ girls and class B has $\frac{17}{25}=68\%$ girls. The difference is $2$ percentage points.`],
+      [R`Two pupils compare $\frac{2}{5}$ and $\frac{3}{8}$: An picks $\frac{3}{8}$ because its top is bigger, and Binh picks $\frac{3}{8}$ because its bottom is bigger. Which conclusion is correct?`, R`The ratio $\frac{2}{5}$ is bigger.`, R`Change both to percentages: $\frac{2}{5}=40\%$ and $\frac{3}{8}=37.5\%$, and $40\%>37.5\%$, so $\frac{2}{5}$ is bigger. Comparing only the tops or only the bottoms is not enough, because both change together.`, [], [R`$\frac{3}{8}$ is bigger, because $3>2$`, R`$\frac{2}{5}$ is bigger, because $40\%>37.5\%$`, R`$\frac{3}{8}$ is bigger, because $8>5$`]],
     ],
   },
   "so-do-goc": {
@@ -318,6 +332,7 @@ export const g6En: Record<string, LessonEn> = {
       [R`An angle of $90^\circ$ is split into an angle of $40^\circ$ and a remaining angle. How many degrees is the remaining angle?`, R`The remaining angle is $50^\circ$.`, R`The two parts add up to the original angle. Subtract the $40^\circ$ angle from the right angle.`],
       [R`Three adjacent angles of $20^\circ$, $30^\circ$ and $40^\circ$ are combined. How many degrees is the result?`, R`The combined angle is $90^\circ$.`, R`Add the three measures in turn. The sum is exactly a right angle.`],
       [R`Three adjacent angles together form a straight angle. The first two are $50^\circ$ and $75^\circ$. How many degrees is the third angle?`, R`The third angle is $55^\circ$.`, R`A straight angle is $180^\circ$, so the third angle is $180^\circ-50^\circ-75^\circ=55^\circ$.`],
+      [R`Two adjacent supplementary angles are given and one of them is $70^\circ$. Dung works out the other as $90^\circ-70^\circ=20^\circ$. What is the correct measure of the other angle?`, R`The correct measure is $110^\circ$.`, R`Two adjacent supplementary angles add up to $180^\circ$, so the other angle is $180^\circ-70^\circ=110^\circ$. Dung used the sum $90^\circ$ of two complementary angles. Working out $360^\circ-70^\circ$ gives $290^\circ$, which is the sum of the angles around a point.`, [], [R`$20^\circ$`, R`$290^\circ$`, R`$110^\circ$`]],
     ],
   },
   "hinh-deu": {
@@ -339,6 +354,7 @@ export const g6En: Record<string, LessonEn> = {
       [R`A regular shape has $6$ sides, each of length $4$. What is its perimeter?`, R`The perimeter is $24$.`, R`A regular shape has all sides equal. The perimeter is the number of sides times the length of one side.`],
       [R`A square has $4$ lines of symmetry and an equilateral triangle has $3$. What is the difference?`, R`The difference is $1$ line.`, R`Subtract the number of lines of the equilateral triangle from that of the square.`],
       [R`A regular hexagon has perimeter $42$ centimetres. An equilateral triangle has sides equal to the hexagon's side. What is its perimeter?`, R`The perimeter of the triangle is $21$ centimetres.`, R`The side of the hexagon is $42:6=7$ cm. An equilateral triangle has $3$ sides, so its perimeter is $3\cdot 7=21$ cm.`],
+      [R`Ha counts the lines of symmetry of a square and lists only the two diagonals. How many lines of symmetry does a square have?`, R`A square has $4$ lines of symmetry.`, R`Besides the two diagonals, a square also has two lines joining the midpoints of opposite sides, so there are $2+2=4$ lines. Ha missed the last two. And $8$ comes from counting every line twice.`, [], [R`$4$ lines.`, R`$2$ lines.`, R`$8$ lines.`]],
     ],
   },
   "diem-duong": {
@@ -360,6 +376,7 @@ export const g6En: Record<string, LessonEn> = {
       [R`The segment $AB$ is $9$ centimetres long, the point $M$ lies between the endpoints, and $AM=4$ centimetres. How long is $MB$?`, R`The segment $MB$ is $5$ centimetres long.`, R`When a point lies between the endpoints, the whole segment is the sum of the two smaller segments.`],
       [R`A ray has one endpoint. How many endpoints do two rays with different endpoints have altogether?`, R`They have $2$ endpoints.`, R`Each ray has exactly one endpoint. Two rays with different endpoints have two endpoints.`],
       [R`There are $5$ points and no three of them lie on one line. How many lines pass through two of these points?`, R`There are $10$ lines.`, R`Each pair of points determines exactly one line, so the number of lines is $\frac{5\cdot 4}{2}=10$.`],
+      [R`There are $6$ points and no three are in a line. Khoa works out the number of segments joining pairs of points as $6\cdot 5=30$. What is the correct number of segments?`, R`There are $15$ segments.`, R`Each point joins to the other $5$ points, giving $6\cdot 5=30$ ordered choices, but segment $AB$ and segment $BA$ are the same, so the number of segments is $30:2=15$. Khoa counted every segment twice. Taking $6\cdot 6=36$ also counts a segment from a point to itself.`, [], [R`$30$ segments.`, R`$15$ segments.`, R`$36$ segments.`]],
     ],
   },
   "thu-thap": {
@@ -381,6 +398,7 @@ export const g6En: Record<string, LessonEn> = {
       [R`Assumed data. A sample has $12$ values, and $7$ values of type one have been recorded. How many values of other types remain?`, R`There are $5$ values left.`, R`The rest is the sample size minus the number counted for type one.`],
       [R`Assumed data. Two people count the same sample and both get $9$. What is the difference between their counts?`, R`The difference is $0$; the two counts agree.`, R`Two collections of the same sample giving the same number have a difference of zero.`],
       [R`Assumed data. A survey of $30$ students finds $12$ like A, $9$ like B and the rest like C. How many students like C?`, R`There are $9$ students who like C.`, R`The sample size is $30$, so the number who like C is $30-12-9=9$.`],
+      [R`Hypothetical data. A survey of $24$ pupils: $10$ choose orange, $6$ choose apple and the rest choose banana. Nam works out the number choosing banana as $10-6=4$. What is the correct number choosing banana?`, R`$8$ pupils choose banana.`, R`The counts add up to the sample size, so the number choosing banana is $24-10-6=8$. Nam took the difference of the two known groups, which has nothing to do with the remaining group. And $16$ is the sum $10+6$ of the two known groups.`, [], [R`$16$ pupils.`, R`$4$ pupils.`, R`$8$ pupils.`]],
     ],
   },
   "bieu-dien-6": {
@@ -402,6 +420,7 @@ export const g6En: Record<string, LessonEn> = {
       [R`Assumed data. Three bars have heights $1$, $1$ and $5$. Is there a single tallest bar?`, R`Yes. The bar of height $5$ is the single tallest bar.`, R`Two bars both have height $1$, and the remaining one is taller, so it is the single tallest.`],
       [R`Assumed data. What is the total of bars of heights $3$, $3$ and $4$?`, R`The total is $10$.`, R`Add the numbers read from the chart. Both bars of equal height are added.`],
       [R`Assumed data. A bar chart has four bars of height $6$, $9$, $4$ and $11$. By how many units is the tallest bar above the mean of the four bars?`, R`The tallest bar is $3.5$ units above the mean.`, R`The four bars add up to $30$, so the mean is $7.5$. The tallest bar is $11-7.5=3.5$ units above it.`],
+      [R`Hypothetical data. A bar chart has four bars of heights $4$, $7$, $7$ and $2$ units, each unit meaning one occurrence. Phuc says the sample size is $7$ because the tallest bar is $7$. What is the correct sample size?`, R`The correct sample size is $20$.`, R`The sample size is the total of the bar heights: $4+7+7+2=20$. Phuc took the height of the tallest bar, which only tells us the most frequent value. And $13$ is the total when one bar of height $7$ is left out.`, [], [R`$13$`, R`$7$`, R`$20$`]],
     ],
   },
   "xs-thuc-nghiem": {
@@ -423,6 +442,7 @@ export const g6En: Record<string, LessonEn> = {
       [R`Assumed data. In $20$ trials heads came up $9$ times. How many times were tails, if each toss shows exactly one face?`, R`Tails came up $11$ times.`, R`Each trial shows exactly one face. The rest are tails.`],
       [R`Assumed data. In $5$ trials all $5$ were favourable. What is the experimental probability?`, R`It is $1$.`, R`When every trial is favourable the estimate is one. A larger sample might give a different number.`],
       [R`Assumed data. A coin is tossed $50$ times and heads appears $28$ times, with exactly one face each time. What is the experimental probability of tails?`, R`It equals $\frac{11}{25}$.`, R`Tails appears $50-28=22$ times, so the experimental probability is $\frac{22}{50}=\frac{11}{25}$.`],
+      [R`Hypothetical data. In $40$ trials the event happens $10$ times. Quan works out the experimental probability as $\frac{40}{10}=4$. What is the correct experimental probability?`, R`The correct experimental probability is $\frac{1}{4}$.`, R`The experimental probability is the number of times it happens divided by the number of trials: $\frac{10}{40}=\frac{1}{4}$. Quan divided the wrong way round and got $4$, and a number bigger than $1$ cannot be a probability. And $\frac{3}{4}$ is the share of trials in which the event does not happen.`, [], [R`$\frac{3}{4}$`, R`$\frac{1}{4}$`, R`$4$`]],
     ],
   },
 };
