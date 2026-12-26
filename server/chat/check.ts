@@ -9,6 +9,7 @@
 import { createHash } from "node:crypto";
 import { clientIp, type ChatEnv } from "./handlers.ts";
 import { firstWrongStep } from "../../src/check/arith.ts";
+import { writtenIdea, explain } from "../../src/chat/misconceptions.ts";
 import { isCriterion, markingPrompts, type Criterion } from "../../src/check/criteria.ts";
 
 const DAY_MS = 86_400_000;
@@ -59,6 +60,7 @@ Reply with ONE JSON object and nothing else, no code fence:
 Use the following curriculum-informed prompts only where relevant to the task and supported by the student's written work:
 ${markingPrompts.map((prompt) => prompt.en).join("\n")}
 For a wrong step add "criterion" with exactly one value: "conditions" for a violated assumption, "calculation" for an incorrect equality or computation, "reasoning" for an invalid inference, "conclusion" for an answer inconsistent with the question, "modelling" for an incorrect translation of the situation, "communication" for notation or units that change the meaning, or "tools" for demonstrated misuse or misreading of a tool. Do not penalise an alternative valid method, style or an unused optional tool. Explain the specific evidence in why and give an actionable hint. If valid working is incomplete or ambiguous, use "unclear" and identify the missing information. Do not assign a score or infer general proficiency from one answer.
+If the first error suggests a mistaken rule, explain why the rule fails here in why. Use tentative language unless the student stated the rule explicitly. Use a contrasting example or a single question in hint to distinguish a slip from a misconception. A bare wrong result is insufficient evidence for a diagnosis.
 Write why, hint and fix in the language of the problem (Vietnamese or English). Formulas inside $...$ on one line. Never solve the rest of the problem. Never give the final answer unless the student already reached it.`;
 
 function readSteps(value: unknown): string[] {
@@ -96,6 +98,7 @@ export function parseVerdict(text: string, steps: number): CheckJson | null {
 export function demoVerdict(steps: string[], lang: "vi" | "en"): CheckJson {
   const found = firstWrongStep(steps);
   if (found.kind === "wrong") {
+    const idea = writtenIdea(steps[found.step-1] ?? "");
     return {
       verdict: "wrong",
       step: found.step,
@@ -103,7 +106,7 @@ export function demoVerdict(steps: string[], lang: "vi" | "en"): CheckJson {
       why: lang === "en"
         ? `The two sides of step ${found.step} are not equal: ${found.left} ≠ ${found.right}.`
         : `Hai vế của bước ${found.step} không bằng nhau: ${found.left} ≠ ${found.right}.`,
-      hint: lang === "en" ? "Redo that one calculation slowly, term by term." : "Tính lại riêng bước đó, từng số hạng một.",
+      hint: idea ? explain(idea,lang==="en") : lang === "en" ? "Redo that one calculation slowly, term by term." : "Tính lại riêng bước đó, từng số hạng một.",
       fix: "",
     };
   }
