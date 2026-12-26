@@ -35,10 +35,10 @@ async function call(body: unknown, headers: Record<string, string> = {}, over: P
   return { status: response.status, body: await response.json() as Record<string, unknown> };
 }
 
-type Row = { email: string; role: string; source: string; consent_version: string; consented_at: number; unsubscribe_token: string; unsubscribed_at: number | null };
+type Row = { email: string; role: string; source: string; consent_version: string; consented_at: number; unsubscribe_token: string; unsubscribed_at: number | null; created_at: number };
 async function rows(): Promise<Row[]> {
   return (await client.query<Row>("SELECT * FROM newsletter_subscribers ORDER BY email")).rows.map((row) => ({
-    ...row, consented_at: Number(row.consented_at), unsubscribed_at: row.unsubscribed_at === null ? null : Number(row.unsubscribed_at),
+    ...row, consented_at: Number(row.consented_at), created_at: Number(row.created_at), unsubscribed_at: row.unsubscribed_at === null ? null : Number(row.unsubscribed_at),
   }));
 }
 
@@ -80,9 +80,8 @@ let list = await rows();
 assert.equal(list.length, 1);
 assert.deepEqual(list[0], {
   email: "me@example.vn", role: "parent", source: "phu-huynh", consent_version: NEWS_CONSENT_VERSION,
-  consented_at: NOW, unsubscribe_token: "tok0000000000000000000000000000000000000001", unsubscribed_at: null,
-  created_at: list[0]?.created_at,
-} as Row);
+  consented_at: NOW, unsubscribe_token: "tok0000000000000000000000000000000000000001", unsubscribed_at: null, created_at: NOW,
+});
 const first = list[0]!.unsubscribe_token;
 /* Đăng ký lại trả cùng câu trả lời (không lộ email đã có hay chưa) và giữ mã hủy. */
 result = await call({ ...good, role: "teacher", source: "lop-hoc" });
