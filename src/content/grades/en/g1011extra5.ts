@@ -24,6 +24,7 @@ export const g10Extra6En: Record<string, LessonEn> = {
       [R`Find the largest integer value of $m$ for which $x^2+y^2-2x+4y+m=0$ is the equation of a circle.`, R`The largest value is $m=4$.`, R`We need $a^2+b^2-c=1+4-m>0$, so $m<5$, and the largest integer is $4$.`],
       [R`What is the radius of the circle through $O(0;\ 0)$, $A(6;\ 0)$ and $B(0;\ 8)$?`, R`The radius equals $5$.`, R`Substituting the three points gives $c=0$, $a=3$, $b=4$, so $R=\sqrt{9+16}=5$.`],
       [R`What is the radius of the circle through $A(1;\ 1)$, $B(1;\ -3)$ and $C(5;\ 1)$?`, R`The radius equals $2\sqrt2$.`, R`Substituting the three points gives $b=-1$, $a=3$, $c=2$, so $R=\sqrt{9+1-2}=\sqrt8=2\sqrt2$.`],
+      [R`Let $x^2+y^2-4x+6y-12=0$ be the equation of a circle $(C)$. Decide whether each statement is true or false.`, R`Statements b and c are true, statements a and d are false.`, R`Written as $x^2+y^2-2ax-2by+c=0$ we have $a=2$, $b=-3$ and $c=-12$, so the centre is $I(2;\ -3)$ and not $(-2;\ 3)$. The radius is $R=\sqrt{a^2+b^2-c}=\sqrt{4+9+12}=5$; the result $1$ comes from a sign error with $c$. The point $(2;\ 2)$ gives $4+4-8+12-12=0$, so it lies on $(C)$.`, [], [R`The radius of the circle $(C)$ equals $1$.`, R`The point $(2;\ 2)$ lies on the circle $(C)$.`, R`The centre of the circle $(C)$ is $I(2;\ -3)$.`, R`The centre of the circle $(C)$ is $I(-2;\ 3)$.`]],
     ],
   },
   "dien-tich-heron": {
@@ -46,6 +47,7 @@ export const g10Extra6En: Record<string, LessonEn> = {
       [R`Find the inradius of the triangle with sides $6$, $8$, $10$.`, R`The inradius equals $2$.`, R`We have $r=\frac{S}{p}=\frac{24}{12}=2$.`],
       [R`Find the circumradius of the triangle with sides $6$, $8$, $10$.`, R`The circumradius equals $5$.`, R`We have $R=\frac{abc}{4S}=\frac{480}{96}=5$.`],
       [R`A triangle has sides $5$, $12$, $13$. Find the inradius.`, R`The inradius equals $2$.`, R`The area is $\frac12\cdot5\cdot12=30$ and the semi-perimeter is $15$ so $r=\frac{30}{15}=2$.`],
+      [R`Triangle $ABC$ has sides $13$, $14$ and $15$. Decide whether each statement is true or false.`, R`Statements a and d are true, statements b and c are false.`, R`The semi-perimeter is $p=\frac{13+14+15}{2}=21$, not $42$. By Heron's formula, $S=\sqrt{21\cdot8\cdot7\cdot6}=\sqrt{7056}=84$. The inradius is $r=\frac{S}{p}=\frac{84}{21}=4$; the result $2$ comes from dividing by the perimeter $42$ instead of the semi-perimeter. The circumradius is $R=\frac{abc}{4S}=\frac{2730}{336}=\frac{65}{8}$.`, [], [R`The area of the triangle equals $84$.`, R`The semi-perimeter $p$ of the triangle equals $42$.`, R`The inradius equals $2$.`, R`The circumradius equals $\frac{65}{8}$.`]],
     ],
   },
   "bpt-tham-so": {
@@ -68,6 +70,7 @@ export const g10Extra6En: Record<string, LessonEn> = {
       [R`Find the largest value of $m$ for which $-x^2+2x+m\le0$ holds for every $x$.`, R`The largest value is $m=-1$.`, R`We have $a=-1<0$ and $\Delta=4+4m\le0$, so $m\le-1$.`],
       [R`What is the condition on $m$ for $mx^2+2x+1>0$ to hold for every $x$?`, R`The condition is $m>1$.`, R`For $m=0$ the inequality is $2x+1>0$, which does not hold for every $x$. We need $m>0$ and $\Delta=4-4m<0$, so $m>1$; for $m=1$ the expression $(x+1)^2$ equals $0$ at $x=-1$, so we reject it.`, [], [R`$m>1$`, R`$m<1$`, R`$m\ge1$`]],
       [R`How many integers $m$ make $x^2-2mx+4>0$ hold for every $x$?`, R`There are $3$ integers: $-1$, $0$, $1$.`, R`We need $\Delta'=m^2-4<0$ so $-2<m<2$, and the integers in that interval are $-1$, $0$, $1$.`],
+      [R`Consider the inequality $x^2+2x+m\ge0$ with a parameter $m$. Decide whether each statement is true or false.`, R`Statements a and b are true, statements c and d are false.`, R`The inequality holds for all $x$ when $a=1>0$ and $\Delta'=1-m\le0$, that is $m\ge1$; equality is allowed because the inequality is not strict. For $m=1$ we get $(x+1)^2\ge0$, true for all $x$. For $m=0$, $x=-1$ gives $-1<0$, so it does not hold for all $x$. For $m=3$ we have $\Delta'=-2<0$, so it holds for all $x$.`, [], [R`For $m=3$, the inequality holds for every real $x$.`, R`For $m=1$, the inequality holds for every real $x$.`, R`The inequality holds for every $x$ if and only if $m>1$.`, R`For $m=0$, the inequality holds for every real $x$.`]],
     ],
   },
 };
