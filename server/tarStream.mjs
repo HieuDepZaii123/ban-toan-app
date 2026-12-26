@@ -52,7 +52,7 @@ export async function* readTar(source) {
         if (pending.length === 0 && n === 512) return null;
         throw new Error("Truncated tar stream");
       }
-      pending = Buffer.concat([pending, step.value]);
+      pending = pending.length ? Buffer.concat([pending, step.value]) : step.value;
     }
     const out = pending.subarray(0, n);
     pending = pending.subarray(n);
@@ -60,8 +60,12 @@ export async function* readTar(source) {
   }
   while (true) {
     const header = await take(512);
-    if (!header) return;
-    if (header.every(b => b === 0)) return;
+    if (!header) throw new Error("Missing tar terminator");
+    if (header.every(b => b === 0)) {
+      // Finish the compression frame so the decoder checks its trailer.
+      while (!(await reader.next()).done) { /* padding */ }
+      return;
+    }
     const name = cstr(header, 0, 100);
     const prefix = cstr(header, 345, 155);
     const full = prefix ? prefix + "/" + name : name;
@@ -73,8 +77,10 @@ export async function* readTar(source) {
     let finished = false;
     const chunks = (async function* () {
       while (left > 0) {
-        const want = Math.min(left, 512);
+        // Keep sector padding but pass whole decoder chunks to the writer.
+        const want = Math.min(left, pending.length || 512);
         const block = await take(want);
+        if (!block) throw new Error("Truncated tar payload");
         left -= want;
         if (emitted < size) yield block.subarray(0, Math.min(block.length, size - emitted));
         emitted += block.length;

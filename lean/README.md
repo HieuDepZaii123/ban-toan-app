@@ -29,6 +29,12 @@ Với bốn điểm bất kỳ, đặt x = AB·CD, y = AD·BC, z = AC·BD. Sau k
 - Khi bốn đỉnh theo thứ tự quanh tứ giác lồi, B và D nằm về hai phía của AC. Định lý khi đó quy dấu bằng về k = 0. Nút kiểm chứng yêu cầu Lean chứng minh điều kiện này từ các liên kết dựng hình, với giả thiết giữ thứ tự lồi.
 - Khi xét riêng tọa độ, Lean kiểm tra cả hai điều kiện bằng số nguyên sau khi đổi tỉ lệ chung. Cách này dùng được cả khi hình lõm, tự cắt, thẳng hàng hoặc trùng điểm. Tọa độ làm tròn có thể mất đẳng thức đúng về mặt dựng hình.
 
+## Ptolemy trong không gian
+
+Trong **Dựng hình không gian**, chọn **Xét bốn điểm** rồi chọn lần lượt bốn điểm. Xưởng giữ đủ ba tọa độ. Có thể chọn lặp vì bất đẳng thức vẫn đúng khi có độ dài bằng 0.
+
+Trong `Ptolemy.lean`, định lý `ptolemy3D` dùng cùng x, y, z và q như trên. Lấy A làm gốc, đặt u = AB, v = AC, w = AD là ba vectơ. Khi đó q² + 4‖‖u‖²(v × w) − ‖v‖²(u × w) + ‖w‖²(u × v)‖² = 4x²y². Suy ra z ≤ x + y. Dấu bằng xảy ra đúng khi q ≥ 0 và q² = 4x²y². Không cần giả thiết đồng phẳng. Lean kiểm tra hai điều kiện trên tọa độ hiện tại sau khi nhân cùng một lũy thừa của 10.
+
 ## Hình học trên số thực với Mathlib
 
 Gói Lean trong thư mục này dùng phiên bản 4.24.0 và cố định các phụ thuộc trong lake-manifest.json. Cần Git và Lake đi kèm Lean. Có thể đặt LEAN_BIN_DIR trỏ đến thư mục chứa lake và lean. Trên Windows, tập lệnh cũng tìm lean-4.24.0-windows/bin cạnh thư mục gốc dự án.

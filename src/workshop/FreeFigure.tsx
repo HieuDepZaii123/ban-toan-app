@@ -2,7 +2,7 @@ import {DeepSearch} from "./DeepSearch.tsx";
 import {DiameterPractice} from "./DiameterPractice.tsx";
 import {LeanFigureCheck} from "./LeanFigureCheck.tsx";
 import {WrittenProof} from "./WrittenProof.tsx";
-import {isLeanKind} from "./leanCheck.ts";
+import {isLeanKind, prepareLean} from "./leanCheck.ts";
 import type {Auxiliary} from "./auxiliary.ts";
 import { useMemo, useState } from "react";
 import { ReasoningPanel } from "./ReasoningPanel.tsx";
@@ -769,6 +769,7 @@ export function FreeFigure({ board, pristine, scale, example, loadExample, join 
           type="button"
           aria-pressed={!loop}
           onClick={() => {
+            void prepareLean();
             if (loop) change("parallel");
           }}
         >
@@ -1088,7 +1089,10 @@ export type PinnedBoard = {points:Named[];links:FigureLink[];selected:string[]};
 export function BoardProof({board}:{board:PinnedBoard}) {
   const [open,toggle]=useState(false);
   const vi=useLang()==="vi";
-  return <details onToggle={e=>toggle(e.currentTarget.open)}>
+  return <details onToggle={e=>{
+    if (e.currentTarget.open) void prepareLean();
+    toggle(e.currentTarget.open);
+  }}>
     <summary>{vi?"Suy luận từ phép dựng trên bảng":"Reason from board constructions"}</summary>
     {open && <PinnedGoals board={board}/>}
   </details>;

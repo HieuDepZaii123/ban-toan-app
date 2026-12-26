@@ -378,6 +378,20 @@ class Construction {
 const finish = "\n#print axioms boardGoal\n";
 export function boardSource(request: BoardRequest): Certificate {
   const {kind,path,links,roots} = prepareBoard(request);
+  if (kind === "ptolemy" && path[0]!.z !== undefined) {
+    // ptolemy3D in lean/Ptolemy.lean. Give Lean the coordinates, not
+    // precomputed distances, and retain the sign before squaring.
+    const xyz = integers(path.flatMap(p => [p.x,p.y,p.z!]));
+    const point = (i:number,k:number) => "(" + xyz[3*i+k] + " : Int)";
+    const d = (i:number,j:number) => "(" + [0,1,2].map(k =>
+      "(" + point(i,k) + " - " + point(j,k) + ")^2").join(" + ") + ")";
+    const source = `theorem boardGoal :
+  let s := ${d(0,1)} * ${d(2,3)}
+  let t := ${d(0,3)} * ${d(1,2)}
+  let q := ${d(0,2)} * ${d(1,3)} - s - t
+  q^2 = 4*s*t ∧ 0 ≤ q := by decide +kernel` + finish;
+    return {scope:"snapshot", variables:{}, source};
+  }
   if (!links.length) {
     const ints = integers(path.flatMap(p => [p.x,p.y]));
     const coords = path.map((_,j) => pair(i => "(" + ints[2*j+i] + " : Int)"));
