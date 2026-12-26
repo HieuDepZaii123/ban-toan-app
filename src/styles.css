@@ -2397,6 +2397,13 @@ html[data-lamp="on"] body::before {
 
 .calc-curve { fill: none; stroke: var(--plot-curve, var(--accent)); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 
+/* Chạy từng bước: dòng sắp chạy được tô, số dòng mờ bên trái. */
+.code-trace { display: grid; gap: 8px; }
+.code-line { display: block; padding: 0 6px; border-radius: 4px; }
+.code-line.is-now { background: color-mix(in srgb, var(--accent) 22%, transparent); outline: 1px solid var(--accent); }
+.code-no { display: inline-block; width: 2ch; margin-right: 10px; text-align: right; color: var(--muted); user-select: none; }
+.code-state { display: grid; gap: 6px; }
+.code-state code { font-size: 0.95rem; }
 .dang-card summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 0.4em; font-size: 1.05rem; }
 .dang-card h3 { margin: 1rem 0 0.25rem; font-size: 0.95rem; }
 /* Thanh công cụ lab: hoàn tác, chia sẻ, lưu cấu hình, tốc độ, ảnh chụp để so sánh. */
