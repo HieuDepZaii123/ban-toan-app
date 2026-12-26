@@ -386,10 +386,6 @@ export function boardSource(request: BoardRequest): Certificate {
     return {scope:"snapshot", variables:{},
       source: "theorem boardGoal :\n  " + goal + " := by decide +kernel" + finish};
   }
-  // Ptolemy needs the convex order of the four points; an unordered field
-  // admits crossing orders where the other product is the sum. Only the
-  // exact-coordinate snapshot path can check that order condition.
-  if (kind === "ptolemy") throw new BoardError("unsupported");
   const model = new Construction();
   const required = new Set([...path.map(p => p.name), ...links.flatMap(link => link.anchors)]);
   const frame = roots.length >= 2 ? roots.slice(0,2) : [];

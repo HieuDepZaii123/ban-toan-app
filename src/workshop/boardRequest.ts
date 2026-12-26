@@ -1,6 +1,6 @@
 import {anchorCount, maxSides, proofs, type Shape} from "./construction.ts";
 import {derive, type FigureLink, type Named, type Operation} from "./linkedFigures.ts";
-import {integers} from "./quadrilateral.ts";
+import {classifyQuad, integers} from "./quadrilateral.ts";
 import {sources} from "./reasoning.ts";
 import type {Relation} from "./symbolic.ts";
 import {extended, goalSizes, measureGoal} from "./theoremGoals.ts";
@@ -83,6 +83,12 @@ function checkedLinks(raw: Link[]): FigureLink[] {
 }
 
 function checkDomain(kind: LeanKind, path: Named[], linked: boolean) {
+  if (kind === "ptolemy") {
+    // The construction corollary needs convex order. The exact coordinate
+    // criterion applies to any order, including collinear or repeated points.
+    if (linked && !classifyQuad(path.map(point))) throw new BoardError("degenerate");
+    return;
+  }
   if (extended(kind)) {
     if (!measureGoal(kind, path)) throw new BoardError("degenerate");
     return;
@@ -147,5 +153,11 @@ export function prepareBoard(data: BoardRequest) {
     }
   }
   checkDomain(kind, path, links.length > 0);
+  if (kind === "ptolemy" && links.length) {
+    checkDomain(kind, path.map(p => built.get(p.name)!), true);
+    // The normalized coordinate frame must be an invertible similarity.
+    const [a,b] = roots.map(name => built.get(name)!);
+    if (a && b && a.x === b.x && a.y === b.y) throw new BoardError("degenerate");
+  }
   return {kind, path, links, roots};
 }

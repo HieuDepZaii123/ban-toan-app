@@ -3,6 +3,18 @@ import {createServer} from "vite";
 import {boardLean,boardSource,hostedVerifier,LeanUnavailable} from "../server/boardLean.ts";
 import {derive} from "../src/workshop/linkedFigures.ts";
 import {boardSnapshots} from "./board-snapshots.ts";
+import {ptolemyCases} from "./board-ptolemy.ts";
+import {execFileSync} from "node:child_process";
+import {existsSync} from "node:fs";
+import {join} from "node:path";
+
+// Check the universal implication once, not on every interactive request.
+const local = "../lean-4.24.0-windows/bin";
+const bin = process.env.LEAN_BIN_DIR || (existsSync(local) ? local : "");
+const proof = execFileSync(join(bin,process.platform === "win32" ? "lean.exe" : "lean"),
+  ["-j1","-M640","-DwarningAsError=true","lean/Ptolemy.lean"], {encoding:"utf8",timeout:120000});
+assert.match(proof,/^'ptolemy' depends on axioms: \[propext, Classical.choice, Quot.sound\]/m);
+console.log("Universal Ptolemy inequality and equality conditions verified");
 const a={x:1,y:2},b={x:7,y:4};
 const pts:Record<string,{x:number;y:number}>={A:a,B:b,...derive("square",[a,b])!};
 const path=(s:string)=>[...s].map(name=>({name,...pts[name]!}));
@@ -44,10 +56,13 @@ try{
     count++;
   }
   console.log(count, "Lean coordinate checks passed");
-  const unsupported = await post({kind:"ptolemy", path:path("ABCD"), links});
-  assert.equal(unsupported.status, 400);
-  assert.deepEqual(await unsupported.json(), {error:"unsupported"});
-  const crossed = await post({kind:"ptolemy", path:path("ACBD"), links:[]});
+  for (const {label,request,verified} of ptolemyCases()) {
+    const response = await post(request);
+    assert.equal(response.status,200,label);
+    assert.deepEqual(await response.json(),{scope:request.links.length?"construction":"snapshot",verified},label);
+    console.log("Ptolemy",label,verified);
+  }
+  const crossed = await post({kind:"ptolemy", path:path("ACBD"), links});
   assert.equal(crossed.status, 400);
   assert.deepEqual(await crossed.json(), {error:"degenerate"});
 }finally{await vite.close()}

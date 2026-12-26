@@ -2,6 +2,7 @@ import {useState} from "react";
 import {useLang} from "../ui/useLang.ts";
 import type {FigureLink, Named} from "./linkedFigures.ts";
 import {makeBoardRequest, type BoardRequest} from "./boardRequest.ts";
+import {classifyQuad, ptolemyEquality} from "./quadrilateral.ts";
 import {checkBoardLean, type LeanKind, type LeanResult} from "./leanCheck.ts";
 
 type State = {status: "idle"} | {status: "checking"} | LeanResult;
@@ -17,16 +18,22 @@ export function LeanFigureCheck({
   links: FigureLink[];
   points?: Named[];
 }) {
-  // Ptolemy requires convex order, which only the coordinate verifier checks.
-  const request = makeBoardRequest(kind, path, kind === "ptolemy" ? [] : links, points);
+  const snapshotOnly = kind === "ptolemy" && !classifyQuad(path);
+  const request = makeBoardRequest(kind, path, snapshotOnly ? [] : links, points);
   // A changed anchor invalidates even a pending result for the old drawing.
   return <Verification key={JSON.stringify(request)} request={request}/>;
 }
 
-function Verification({request}: {request: BoardRequest}) {
+function Verification({request: original}: {request: BoardRequest}) {
   const vi = useLang() === "vi";
   const t = (v: string, e: string) => (vi ? v : e);
   const [state, setState] = useState<State>({status: "idle"});
+  const [coordinatesOnly, setCoordinatesOnly] = useState(false);
+  const request = coordinatesOnly ? makeBoardRequest("ptolemy", original.path, []) : original;
+  const [a,b,c,d] = request.path.map(p => p.name);
+  const ptolemy = request.kind === "ptolemy";
+  const equal = ptolemy && !request.links.length ? ptolemyEquality(request.path) : null;
+  const formula = (sign: string) => `${a}${c}·${b}${d} ${sign} ${a}${b}·${c}${d} + ${a}${d}·${b}${c}`;
 
   async function verify() {
     setState({status: "checking"});
@@ -35,11 +42,36 @@ function Verification({request}: {request: BoardRequest}) {
 
   return (
     <div className="leanCheck">
-      {request.kind === "ptolemy" && (
-        <p>{t(
-          "Với Ptolemy, Lean chỉ kiểm tra tọa độ hiện tại. Hãy chọn bốn đỉnh theo thứ tự quanh tứ giác lồi.",
-          "For Ptolemy, Lean checks only the current coordinates. Select the four vertices in order around the convex quadrilateral.",
-        )}</p>
+      {ptolemy && (
+        <>
+          <strong>{formula("≤")}</strong>
+          <p>{t(
+            "Lean 4 đã chứng minh bất đẳng thức Ptolemy cho bốn điểm bất kỳ, kể cả khi thẳng hàng hoặc trùng nhau.",
+            "Lean 4 has proved Ptolemy’s inequality for any four points, including collinear or coincident points.",
+          )}</p>
+          {original.links.length > 0 && <label>
+            <input type="checkbox" checked={coordinatesOnly} disabled={state.status === "checking"}
+              onChange={e => {
+                setState({status:"idle"});
+                setCoordinatesOnly(e.target.checked);
+              }}/>
+            {t("Chỉ xét tọa độ hiện tại", "Check current coordinates only")}
+          </label>}
+          {equal !== null && <p>{t("Tại tọa độ đã lưu, ", "At the stored coordinates, ")}
+            <strong>{formula(equal ? "=" : "<")}</strong>
+          </p>}
+          {coordinatesOnly && <p>{t(
+            "Việc làm tròn tọa độ có thể làm mất dấu bằng dù cách dựng bảo đảm đẳng thức.",
+            "Rounding coordinates can break exact equality even when the construction guarantees it.",
+          )}</p>}
+          <p>{request.links.length ? t(
+            "Với thứ tự lồi này, dấu bằng xảy ra khi và chỉ khi bốn điểm cùng nằm trên một đường tròn. Lean sẽ kiểm tra điều đó từ cách dựng.",
+            "In this convex order, equality holds exactly when the points are concyclic. Lean will check concyclicity from the construction.",
+          ) : t(
+            "Lean sẽ kiểm tra dấu bằng theo đúng thứ tự và tọa độ hiện tại.",
+            "Lean will check equality in the selected order at the current coordinates.",
+          )}</p>
+        </>
       )}
       <button type="button" onClick={verify} disabled={state.status === "checking"}>
         {t("Kiểm chứng bằng Lean 4", "Verify with Lean 4")}
@@ -57,7 +89,13 @@ function Verification({request}: {request: BoardRequest}) {
       )}
       {state.status === "verified" && (
         <p role="status" className="leanResult proved">
-          {state.scope === "construction"
+          {ptolemy && state.scope === "construction" ? t(
+            "Lean 4 đã chứng minh bốn điểm đồng viên từ cách dựng. Đẳng thức Ptolemy đúng khi giữ thứ tự lồi này.",
+            "Lean 4 proved concyclicity from the construction. Ptolemy’s equality holds while this convex order is preserved.",
+          ) : ptolemy ? t(
+            "Lean 4 xác nhận dấu bằng tại bộ tọa độ hiện tại.",
+            "Lean 4 verified equality at the current coordinates.",
+          ) : state.scope === "construction"
             ? t(
                 "Lean 4 đã chứng minh từ các giả thiết dựng hình.",
                 "Lean 4 proved this from the construction hypotheses.",
@@ -70,7 +108,13 @@ function Verification({request}: {request: BoardRequest}) {
       )}
       {state.status === "rejected" && (
         <p role="status" className="leanResult different">
-          {state.scope === "construction"
+          {ptolemy && state.scope === "snapshot" ? t(
+            "Lean 4 không xác nhận dấu bằng tại tọa độ hiện tại. Bất đẳng thức vẫn đúng.",
+            "Lean 4 did not verify equality at the current coordinates. The inequality still holds.",
+          ) : ptolemy ? t(
+            "Lean 4 chưa chứng minh được dấu bằng từ cách dựng. Bất đẳng thức vẫn đúng.",
+            "Lean 4 could not prove equality from the construction. The inequality still holds.",
+          ) : state.scope === "construction"
             ? t(
                 "Lean 4 chưa chấp nhận kết luận này từ các giả thiết dựng hình.",
                 "Lean 4 did not accept this conclusion from the construction hypotheses.",

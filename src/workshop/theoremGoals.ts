@@ -78,8 +78,8 @@ export const guidance = {
     "Choose the apex, the two base endpoints, then another point on the base line. Orient the base from the second point to the third.",
   ],
   ptolemy: [
-    "Chọn bốn đỉnh phân biệt của tứ giác lồi theo thứ tự quanh hình. Hai đường chéo phải cắt nhau bên trong.",
-    "Choose four vertices of a strictly convex quadrilateral in boundary order. Its diagonals must cross inside.",
+    "Chọn bốn điểm bất kỳ. Thứ tự chọn quyết định tích độ dài nằm ở vế trái. Để xét tứ giác nội tiếp, hãy đi theo thứ tự quanh hình.",
+    "Choose any four points. Their order determines the product on the left. To test a cyclic quadrilateral, follow its boundary.",
   ],
   angle: [
     "Chọn hai bộ ba điểm không thẳng hàng. Điểm giữa mỗi bộ là đỉnh góc. Hai góc định hướng được xem là bằng nhau nếu chênh nhau một bội của 180°.",

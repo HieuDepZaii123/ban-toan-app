@@ -20,6 +20,15 @@ Nếu đưa các tệp vào một bản dự án khác, giữ nguyên đường 
 - Nếu Lean dừng, quá hạn hoặc không chứng minh được, lệnh thất bại. Điều đó chưa đủ để kết luận đề sai. Lệnh mặc định kiểm tra thêm việc từ chối một đạo hàm cố ý sai.
 - Chạy riêng trên máy. Chưa có nút kiểm chứng trên trang web. Không dùng tệp Lean do người lạ gửi làm đầu vào.
 
+## Ptolemy trên bảng dựng 2D
+
+Chạy `npm run check:board-lean` từ thư mục gốc để kiểm tra [định lý tổng quát](Ptolemy.lean) và các yêu cầu mẫu gửi tới Lean. Phần này chỉ cần Lean cơ bản.
+
+Với bốn điểm bất kỳ, đặt x = AB·CD, y = AD·BC, z = AC·BD. Sau khi tịnh tiến A về gốc, gọi k là hai lần định thức có ba hàng (u, v, u² + v²) của B, C, D và q = z² − x² − y². Lean chứng minh q² + k² = 4x²y². Vì x, y, z không âm, suy ra z ≤ x + y. Dấu bằng tương đương với k = 0 và q ≥ 0. Điều kiện dấu phân biệt các thứ tự điểm và vẫn dùng được khi có độ dài bằng 0.
+
+- Khi bốn đỉnh theo thứ tự quanh tứ giác lồi, B và D nằm về hai phía của AC. Định lý khi đó quy dấu bằng về k = 0. Nút kiểm chứng yêu cầu Lean chứng minh điều kiện này từ các liên kết dựng hình, với giả thiết giữ thứ tự lồi.
+- Khi xét riêng tọa độ, Lean kiểm tra cả hai điều kiện bằng số nguyên sau khi đổi tỉ lệ chung. Cách này dùng được cả khi hình lõm, tự cắt, thẳng hàng hoặc trùng điểm. Tọa độ làm tròn có thể mất đẳng thức đúng về mặt dựng hình.
+
 ## Hình học trên số thực với Mathlib
 
 Gói Lean trong thư mục này dùng phiên bản 4.24.0 và cố định các phụ thuộc trong lake-manifest.json. Cần Git và Lake đi kèm Lean. Có thể đặt LEAN_BIN_DIR trỏ đến thư mục chứa lake và lean. Trên Windows, tập lệnh cũng tìm lean-4.24.0-windows/bin cạnh thư mục gốc dự án.
