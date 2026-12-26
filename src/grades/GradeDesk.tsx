@@ -11,7 +11,7 @@ import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { cards } from "../content/cards.ts";
 import { findLesson, lessonsOf } from "../content/grades/lessons.ts";
 import { GRADES, hasGrade, loadGradeBook } from "../content/grades/load.ts";
-import type { GradeAsk, GradeBook, GradeDrill, GradeExample } from "../content/grades/types.ts";
+import type { GradeAsk, GradeBook, GradeDrill, GradeExample, GradeLesson } from "../content/grades/types.ts";
 import { localizeGradeBook } from "../content/i18n/en.ts";
 import { useGradeEn } from "../content/i18n/useEn.ts";
 import { routePath } from "../lib/langPath.ts";
@@ -334,6 +334,7 @@ function LessonView({ book, chapterId, chapterTitle, lesson, reading }: { chapte
         {lesson.drills.map((drill, index) => (
           <DrillBlock
             key={drill.prompt}
+            lesson={lesson}
             drill={drill}
             index={index}
             correct={finished[index] ?? false}
@@ -348,7 +349,7 @@ function LessonView({ book, chapterId, chapterTitle, lesson, reading }: { chapte
       {application && <article className="tool-card" id="van-dung">
         <h2>Bài tập vận dụng</h2>
         <p className="lecture-note">Nhập kết quả bằng số, không kèm đơn vị. Bài này không tính vào điểm tự luyện.</p>
-        <DrillBlock drill={application} index={lesson.drills.length} correct={applied} onCorrect={() => setApplied(true)}
+        <DrillBlock drill={application} lesson={lesson} index={lesson.drills.length} correct={applied} onCorrect={() => setApplied(true)}
           illustration={book.grade + "/" + lesson.id} />
       </article>}
       <nav className="grade-nav" aria-label={t(ui, "Chuyển bài", "Lesson navigation")}>
@@ -392,12 +393,19 @@ function ExampleBlock({ example, index }: { example: GradeExample; index: number
   );
 }
 
-function DrillBlock({ drill, index, correct, onCorrect, illustration }: { drill: GradeDrill; index: number; correct: boolean; onCorrect: () => void; illustration?: string }) {
+function DrillBlock({ drill, lesson, index, correct, onCorrect, illustration }: { drill: GradeDrill; lesson: GradeLesson; index: number; correct: boolean; onCorrect: () => void; illustration?: string }) {
   const ui = useInterfaceLanguage();
   const speech = useLang() === "en" ? "en" : "vi";
   const [open, setOpen] = useState(false);
   const [hints, setHints] = useState(0);
   const [note, setNote] = useState("");
+  // Bài không có gợi ý viết sẵn thì gợi ý hai bậc lấy từ chính bài học: ý chính, rồi bước đầu của ví dụ.
+  const idea = lesson.summary.split(/(?<=[.!?])\s+/)[0] ?? "";
+  const firstStep = lesson.examples[0]?.steps[0];
+  const hintList = drill.hints?.length ? drill.hints : [
+    ...(idea ? [t(ui, `Ý chính của bài: ${idea}`, `Main idea of the lesson: ${idea}`)] : []),
+    ...(firstStep ? [t(ui, `Bước đầu trong ví dụ của bài: ${firstStep.claim} ${firstStep.why}`, `First step of the lesson example: ${firstStep.claim} ${firstStep.why}`)] : []),
+  ];
   return (
     <div className="fitem">
       <p>
@@ -406,16 +414,16 @@ function DrillBlock({ drill, index, correct, onCorrect, illustration }: { drill:
       </p>
       <Speak speech={speech} text={drill.prompt} />
       {illustration && <ApplicationFigure lesson={illustration} />}
-      {drill.ask ? <AskForm ask={drill.ask} index={index} correct={correct} onCorrect={onCorrect} onNote={setNote} /> :
+      {drill.ask ? <AskForm ask={drill.ask} index={index} correct={correct} onCorrect={onCorrect} pitfall={lesson.pitfalls} onNote={setNote} /> :
         <p className="lecture-note">{correct ? t(ui, "Đã tự đối chiếu", "Self-reviewed")
           : t(ui, "Thử giải rồi mở đáp án để tự đối chiếu.", "Try it first, then reveal the answer to check your work.")}</p>}
-      {note ? <p role="status">{note}</p> : null}
-      {drill.hints && hints < drill.hints.length ? (
+      {note ? <p role="status"><MathText text={note} /></p> : null}
+      {hints < hintList.length ? (
         <button type="button" className="text-btn" aria-expanded={hints > 0} onClick={() => setHints((value) => value + 1)}>
           {t(ui, `Gợi ý ${hints + 1}`, `Hint ${hints + 1}`)}
         </button>
       ) : null}
-      {drill.hints?.slice(0, hints).map((hint) => <p key={hint} className="lecture-note">{t(ui, "Gợi ý:", "Hint:")} <MathText text={hint} /></p>)}
+      {hintList.slice(0, hints).map((hint) => <p key={hint} className="lecture-note">{t(ui, "Gợi ý:", "Hint:")} <MathText text={hint} /></p>)}
       <button type="button" className="text-btn" aria-expanded={open} onClick={() => setOpen((value) => !value)}>
         {open ? t(ui, "Ẩn đáp án", "Hide the answer") : t(ui, "Xem đáp án", "Show the answer")}
       </button>
@@ -432,7 +440,7 @@ function DrillBlock({ drill, index, correct, onCorrect, illustration }: { drill:
   );
 }
 
-function AskForm({ ask, index, correct, onCorrect, onNote }: { ask: GradeAsk; index: number; correct: boolean; onCorrect: () => void; onNote: (text: string) => void }) {
+function AskForm({ ask, index, correct, onCorrect, onNote, pitfall }: { ask: GradeAsk; index: number; correct: boolean; onCorrect: () => void; onNote: (text: string) => void; pitfall?: string | undefined }) {
   const ui = useInterfaceLanguage();
   const [text, setText] = useState("");
   const [choice, setChoice] = useState(-1);
@@ -456,7 +464,9 @@ function AskForm({ ask, index, correct, onCorrect, onNote }: { ask: GradeAsk; in
       return;
     }
     const ok = ask.kind === "choice" ? choice === ask.correct : matchesGradeAnswer(text, ask);
-    onNote(ok ? t(ui, "Đúng.", "Correct.") : t(ui, "Chưa đúng. Hãy thử lại.", "Not quite. Try again."));
+    onNote(ok ? t(ui, "Đúng.", "Correct.") : pitfall
+      ? t(ui, `Chưa đúng. Lỗi hay gặp ở bài này: ${pitfall}`, `Not quite. A common slip in this lesson: ${pitfall}`)
+      : t(ui, "Chưa đúng. Hãy thử lại.", "Not quite. Try again."));
     if (ok) onCorrect();
   }
   if (ask.kind === "truefalse") {
@@ -486,7 +496,7 @@ function AskForm({ ask, index, correct, onCorrect, onNote }: { ask: GradeAsk; in
         {ask.options.map((option, optionIndex) => (
           <label key={option}>
             <input type="radio" name={`ask-${index}`} checked={choice === optionIndex} disabled={correct} onChange={() => { setChoice(optionIndex); onNote(""); }} />
-            <MathText text={option} />
+            <MathText text={ui === "en" ? ({ "Có.": "Yes.", "Không.": "No." } as Record<string, string>)[option] ?? option : option} />
           </label>
         ))}
         <button type="button" className="text-btn" onClick={check} disabled={correct || choice < 0}>{t(ui, "Kiểm tra", "Check")}</button>

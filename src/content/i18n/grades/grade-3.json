@@ -730,5 +730,7 @@
 "Đề chỉ hỏi thứ hai và thứ tư. Bỏ qua ô ghi thứ ba.": "The question only asks about Monday and Wednesday. Leave out Tuesday’s number.",
 "Vận dụng: Mua 3 vở giá 7 nghìn đồng mỗi cuốn, đưa 50 nghìn. Thối lại mấy nghìn đồng?": "Try it. You buy 3 notebooks at 7 thousand VND each and pay with 50 thousand VND. How many thousand VND do you get back?",
 "Đáp số là 29.": "The answer is 29.",
-"Cách tính như sau. Ba cuốn hết 21 nghìn.": "First find the cost of the three notebooks. It is 21 thousand VND."
+"Cách tính như sau. Ba cuốn hết 21 nghìn.": "First find the cost of the three notebooks. It is 21 thousand VND.",
+"Có.": "Yes.",
+"Không.": "No."
 }
