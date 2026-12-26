@@ -2395,3 +2395,11 @@ html[data-lamp="on"] body::before {
 .calc-axis { stroke: var(--plot-axis, var(--ink)); stroke-width: 1; opacity: 0.55; }
 
 .calc-curve { fill: none; stroke: var(--plot-curve, var(--accent)); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+
+/* Chạy từng bước: dòng sắp chạy được tô, số dòng mờ bên trái. */
+.code-trace { display: grid; gap: 8px; }
+.code-line { display: block; padding: 0 6px; border-radius: 4px; }
+.code-line.is-now { background: color-mix(in srgb, var(--accent) 22%, transparent); outline: 1px solid var(--accent); }
+.code-no { display: inline-block; width: 2ch; margin-right: 10px; text-align: right; color: var(--muted); user-select: none; }
+.code-state { display: grid; gap: 6px; }
+.code-state code { font-size: 0.95rem; }
