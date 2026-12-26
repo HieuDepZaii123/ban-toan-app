@@ -100,6 +100,24 @@ export const primary: Scenes = {
       {repeat(2,j=>line(64+167*i+65*j,24,64+167*i+65*j,42,ink,6))}
       {label(96+167*i,57,i ? "Ngày mai" : "Hôm nay",ink,16)}{label(96+167*i,112,i ? "?" : "16",i ? rust : teal,36)}</>)}
     {arrow(161,96,197,96)}</>],
+  "1/so-11-20": ["Một bó có mười que tính buộc lại, bên cạnh là tám que rời.", ()=><>
+    {sticks(78,10)}{sticks(214,8)}{label(105,153,"1 bó chục",teal,16)}{label(235,153,"8 que rời",rust,16)}{label(180,85,"+",ink,26)}</>],
+  "1/cong-tru-20": ["Hàng trên có 8 lá cờ của tổ một, hàng dưới có 6 lá cờ của tổ hai.", ()=><>
+    {[8,6].map((n,row)=><g key={row}>{label(42,48+row*70,row ? "Tổ hai" : "Tổ một",row ? rust : teal,16)}
+      {repeat(n,i=><>{line(88+i*32,26+row*70,88+i*32,70+row*70,ink)}
+        {path("M"+(88+i*32)+" "+(27+row*70)+" l21 9 l-21 9Z",row ? peach : mint,row ? rust : teal)}</>)}</g>)}
+    {label(180,160,"Có tất cả ? lá cờ",ink,16)}</>],
+  "1/khoi-hop-lap-phuong": ["Khối lập phương nhìn từ phía trước, ba mặt nhìn thấy được, cạnh khuất vẽ nét đứt.", ()=><>
+    {box(116,58,90,90,mint)}{path("M116 58 L152 26 H242 L206 58Z",sky)}{path("M206 58 L242 26 V116 L206 148Z",gold)}
+    {line(116,148,152,116,guide,1.8,true)}{line(152,116,242,116,guide,1.8,true)}{line(152,116,152,26,guide,1.8,true)}</>],
+  "1/dai-ngan": ["Bút dài 14 cm và tẩy dài 5 cm đặt thẳng một đầu bên trái.", ()=><>
+    {span(40,320,40,"14 cm")}{path("M40 52 H296 L320 64 L296 76 H40Z",gold,rust)}
+    {box(40,92,100,28,peach,rust,4)}{label(90,106,"5 cm",rust,17)}
+    {line(140,84,140,134,guide,1.5,true)}{line(320,80,320,134,guide,1.5,true)}{span(140,320,150,"? cm",ink)}</>],
+  "1/vi-tri": ["Chín toa tàu xếp thành hàng, toa thứ sáu từ bên trái là toa ăn.", ()=><>
+    {repeat(9,i=><>{i<8 && line(47+i*35,85,53+i*35,85,ink,3)}{box(18+i*35,62,30,38,i===5 ? gold : sky,i===5 ? rust : blue,4)}
+      {dot(26+i*35,107,5,ink)}{dot(40+i*35,107,5,ink)}</>)}
+    {arrow(20,42,150,42,teal)}{label(85,24,"Đếm từ bên trái",teal,16)}{label(208,140,"Toa ăn, thứ 6",rust,16)}</>],
   "1/doi-the": ["Có tám thẻ. Năm thẻ trong khung được dùng để đổi quà.", ()=><>
     {box(22,28,188,69,peach,rust,8)}{cards(5,44,62,36,true)}{cards(3,243,62,36)}
     {arrow(116,101,116,123,rust)}{picture("gift",116,145,48)}{label(281,140,"Còn ?")}</>],
@@ -141,6 +159,16 @@ export const primary: Scenes = {
   "2/tiet-kiem": ["Mục tiêu 45 nghìn để mua sách, đã có 28 nghìn.", ()=>portion(28,45,"Giá sách 45 nghìn","Có 28 nghìn","Thiếu ?")],
   "2/gio-hang": ["Một cuốn vở giá 17 nghìn và một bút giá 8 nghìn đồng.", ()=>pair(["Vở","17 nghìn","book"],["Bút","8 nghìn","pencil"],"+")],
 
+  "2/duong-thang-cong": ["Hai loại nét, một nét thẳng và một nét cong. Cả tranh có 11 nét, trong đó 4 nét cong.", ()=><>
+    {line(40,100,150,50,teal,5)}{path("M210 90 Q237 20 265 75 T320 60","none",rust,5)}
+    {label(95,130,"Nét thẳng ?",teal,17)}{label(265,130,"Nét cong 4",rust,17)}{label(180,160,"Tất cả 11 nét",ink,16)}</>],
+  "2/ba-diem-thang-hang": ["Nhà, chợ và trường nằm trên một đường thẳng. Nhà cách chợ 6 km, chợ cách trường 7 km.", ()=><>
+    {line(40,92,320,92,teal,5)}{[40,169,320].map((x,i)=><g key={x}>{dot(x,92,7,paper,ink)}{label(x,122,["Nhà","Chợ","Trường"][i]!,ink,17)}</g>)}
+    {label(104,68,"6 km",teal)}{label(245,68,"7 km",rust)}{span(40,320,38,"? km",ink)}</>],
+  "2/ngay-thang": ["Ba chặng liền nhau, mỗi chặng một tuần, bắt đầu từ ngày 5 tháng 9.", ()=><>
+    {line(50,100,310,100,ink,3)}{repeat(4,i=>dot(50+i*260/3,100,7,i===3 ? gold : paper,ink))}
+    {repeat(3,i=><>{path("M"+(54+i*260/3)+" 90 q39 -36 78 0","none",teal)}{label(93+i*260/3,52,"1 tuần",teal,16)}</>)}
+    {label(50,130,"Ngày 5",ink,17)}{label(306,130,"Ngày ?",rust,17)}</>],
   "3/doc-100000": ["Bảng ghế ngồi gồm hai chục nghìn và sáu ghế lẻ. Các hàng còn lại bỏ trống.", ()=><>
     {label(180,32,"Hai mươi nghìn linh sáu ghế",teal)}
     {repeat(5,i=><>{box(34+i*60,63,52,65,i<2 ? mint : sky,i<2 ? teal : blue,6)}
@@ -218,6 +246,16 @@ export const primary: Scenes = {
     {path("M28 54 H40 V42","none",rust,2.5)}{path("M96 42 V54 H108","none",rust,2.5)}
     {path("M28 88 H40 V100","none",rust,2.5)}{path("M108 88 H96 V100","none",rust,2.5)}
     {label(68,128,"4 góc vuông",rust,16)}{label(236,128,"? góc vuông",ink,16)}</>],
+  "3/gap-giam": ["Thanh 45 kg của con lợn chia thành 5 phần bằng nhau, con chó nặng bằng một phần.", ()=>strip(5,1,"Lợn 45 kg","Chó ? kg")],
+  "3/hinh-chu-nhat-vuong": ["Dây thép uốn thành hình vuông, cạnh 7 cm, bốn cạnh có dấu bằng nhau.", ()=><>
+    {path("M126 34 H234 V142 H126Z","none",teal,5)}{label(180,16,"7 cm")}
+    {line(180,28,180,40,rust)}{line(180,136,180,148,rust)}{line(120,88,132,88,rust)}{line(228,88,240,88,rust)}</>],
+  "3/nhiet-do": ["Hai nhiệt kế, buổi sáng chỉ 19 độ C, buổi trưa chỉ 27 độ C.", ()=><>
+    {[19,27].map((v,i)=>{
+      const x = 110+i*140, top = 118-v*3;
+      return <g key={v}>{box(x-9,16,18,104,paper,ink,9)}{box(x-4,top,8,124-top,"#df4536","none")}{dot(x,126,13,"#df4536",ink)}
+        {label(x+42,top,v+" °C",i ? rust : teal,17)}{label(x,158,i ? "Trưa" : "Sáng",ink,16)}</g>;
+    })}</>],
   "3/on-cong-ba-chu": ["Kệ trên có 168 cuốn sách, kệ dưới có 257 cuốn.", ()=>pair(["Kệ trên","168 cuốn","book"],["Kệ dưới","257 cuốn","book"],"+")],
   "3/on-tru-ba-chu": ["Cuộn 800 vé xe, phần 376 vé đã bán được tô màu, phần còn lại chưa biết.", ()=>portion(376,800,"Có 800 vé","Bán 376","Còn ?")],
   "3/so-sanh-hieu": ["Hai thanh so sánh đường tới trường 850 m và đường tới chợ 620 m.", ()=><>
