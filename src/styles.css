@@ -455,6 +455,7 @@ main {
   .hoc > .stage,
   .hoc > .stub-stage,
   .hoc > .graph-wrap { grid-column: 2; grid-row: 2 / span 2; position: sticky; top: 108px; }
+  .hoc > .lab-tools { grid-column: 2; }
 }
 .stage, .guide, .practice, .notebook { display: grid; gap: 12px; }
 .stage-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
@@ -2403,3 +2404,19 @@ html[data-lamp="on"] body::before {
 .code-no { display: inline-block; width: 2ch; margin-right: 10px; text-align: right; color: var(--muted); user-select: none; }
 .code-state { display: grid; gap: 6px; }
 .code-state code { font-size: 0.95rem; }
+/* Thanh công cụ lab: hoàn tác, chia sẻ, lưu cấu hình, tốc độ, ảnh chụp để so sánh. */
+.lab-tools { display: grid; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--sheet); min-width: 0; overflow-wrap: anywhere; }
+.lab-tools-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.lab-tools-label { color: var(--muted); font-size: 0.86rem; }
+.lab-tools button:disabled { opacity: 0.45; cursor: not-allowed; }
+.lab-tools button, .lab-tools input { min-height: 44px; }
+.lab-name, .lab-share { flex: 1 1 200px; min-height: 40px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--ink); font: inherit; }
+.lab-share { width: 100%; }
+.lab-status { margin: 0; min-height: 1.2em; }
+.lab-saved { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.lab-saved li { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.lab-saved li span { flex: 1 1 120px; }
+.cmp { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.cmp th, .cmp td { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--line); }
+.cmp tr.changed td:last-child { background: var(--accent-soft); font-weight: 600; }
+.lab-keys ul { margin: 6px 0 0; padding-left: 1.1rem; }
