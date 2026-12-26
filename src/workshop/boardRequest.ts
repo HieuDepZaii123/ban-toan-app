@@ -18,7 +18,8 @@ export const isLeanKind = (kind: string): kind is LeanKind =>
   (LEAN_KINDS as readonly string[]).includes(kind);
 
 type Link = {shape: string; anchors: string[]; outputs: Record<string, string>; sides?: number};
-export type BoardRequest = {kind: string; path: Named[]; links: Link[]; inputs?: Named[]};
+type BoardPoint = Named & {z?: number};
+export type BoardRequest = {kind: string; path: BoardPoint[]; links: Link[]; inputs?: BoardPoint[]};
 export type LeanScope = "construction" | "snapshot";
 export type BoardResult =
   | {scope: LeanScope; verified: boolean; via?: never}
@@ -121,11 +122,17 @@ export function prepareBoard(data: BoardRequest) {
   const n = extended(kind) ? goalSizes[kind] : ["circle", "midpoint", "collinear"].includes(kind) ? 3 : 4;
   if (!Array.isArray(path) || path.length !== n || !Array.isArray(inputs) || inputs.length > 256)
     throw new BoardError("invalid");
-  const known = new Map<string, Named>();
+  // Spatial requests use all three coordinates. Never project a 3D claim
+  // onto the 2D construction engine or infer a missing coordinate.
+  const spatial = [...path,...inputs].some(p => p?.z !== undefined);
+  if (spatial && (kind !== "ptolemy" || inputs.length || !Array.isArray(data.links) || data.links.length))
+    throw new BoardError("invalid");
+  const known = new Map<string, BoardPoint>();
   for (const p of [...path, ...inputs]) {
     if (!p || !label(p.name) || !coord(p.x) || !coord(p.y)) throw new BoardError("invalid");
+    if (spatial && (p.z === undefined || !coord(p.z))) throw new BoardError("invalid");
     const old = known.get(p.name);
-    if (old && (old.x !== p.x || old.y !== p.y)) throw new BoardError("inconsistent");
+    if (old && (old.x !== p.x || old.y !== p.y || old.z !== p.z)) throw new BoardError("inconsistent");
     known.set(p.name, p);
   }
   const {used: links, inputs: roots} = sources(path.map(p => p.name), checkedLinks(data.links));

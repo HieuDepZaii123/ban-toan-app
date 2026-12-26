@@ -4,6 +4,8 @@ import {boardLean,boardSource,hostedVerifier,LeanUnavailable} from "../server/bo
 import {derive} from "../src/workshop/linkedFigures.ts";
 import {boardSnapshots} from "./board-snapshots.ts";
 import {ptolemyCases} from "./board-ptolemy.ts";
+import {ptolemyEquality} from "../src/workshop/quadrilateral.ts";
+import "./lean-runtime.test.ts";
 import {execFileSync} from "node:child_process";
 import {existsSync} from "node:fs";
 import {join} from "node:path";
@@ -12,9 +14,10 @@ import {join} from "node:path";
 const local = "../lean-4.24.0-windows/bin";
 const bin = process.env.LEAN_BIN_DIR || (existsSync(local) ? local : "");
 const proof = execFileSync(join(bin,process.platform === "win32" ? "lean.exe" : "lean"),
-  ["-j1","-M640","-DwarningAsError=true","lean/Ptolemy.lean"], {encoding:"utf8",timeout:120000});
+  ["-j1","-M640","-DwarningAsError=true","lean/Ptolemy.lean"], {encoding:"utf8",timeout:300000});
 assert.match(proof,/^'ptolemy' depends on axioms: \[propext, Classical.choice, Quot.sound\]/m);
-console.log("Universal Ptolemy inequality and equality conditions verified");
+assert.match(proof,/^'ptolemy3D' depends on axioms: \[propext, Classical.choice, Quot.sound\]/m);
+console.log("2D and 3D Ptolemy inequality and equality conditions verified");
 const a={x:1,y:2},b={x:7,y:4};
 const pts:Record<string,{x:number;y:number}>={A:a,B:b,...derive("square",[a,b])!};
 const path=(s:string)=>[...s].map(name=>({name,...pts[name]!}));
@@ -57,11 +60,20 @@ try{
   }
   console.log(count, "Lean coordinate checks passed");
   for (const {label,request,verified} of ptolemyCases()) {
+    if (!request.links.length) assert.equal(ptolemyEquality(request.path),verified,label);
     const response = await post(request);
     assert.equal(response.status,200,label);
     assert.deepEqual(await response.json(),{scope:request.links.length?"construction":"snapshot",verified},label);
     console.log("Ptolemy",label,verified);
   }
+  const spatial = path("ABCD").map((p,z)=>({...p,z}));
+  for (const bad of [
+    {kind:"ptolemy",path:spatial,links},
+    {kind:"cyclic",path:spatial,links:[]},
+    {kind:"ptolemy",path:[...spatial.slice(0,3),...path("D")],links:[]},
+    {kind:"ptolemy",path:spatial.map(p=>({...p,z:"1"})),links:[]},
+    {kind:"ptolemy",path:spatial.map(p=>({...p,name:"A",x:0,y:0})),links:[]},
+  ]) assert.equal((await post(bad)).status,400);
   const crossed = await post({kind:"ptolemy", path:path("ACBD"), links});
   assert.equal(crossed.status, 400);
   assert.deepEqual(await crossed.json(), {error:"degenerate"});

@@ -22,11 +22,13 @@ export function integers(values: number[]) {
 // AC·BD = AB·CD + AD·BC iff q = 2·AB·CD·AD·BC. Keep the sign
 // before squaring. This independent snapshot comparison works offline.
 export function ptolemyEquality(points: Point[]) {
-  const values = points.flatMap(p => [p.x,p.y]);
+  const values = points.flatMap(p => [p.x,p.y,p.z ?? 0]);
   if (points.length !== 4 || !values.every(Number.isFinite)) return null;
-  const xy = integers(values);
-  const d2 = (i:number,j:number) =>
-    (xy[2*i]! - xy[2*j]!)**2n + (xy[2*i+1]! - xy[2*j+1]!)**2n;
+  const xyz = integers(values);
+  const d2 = (i:number,j:number) => {
+    const v = [0,1,2].map(k => xyz[3*i+k]! - xyz[3*j+k]!) as Vec;
+    return norm2(v);
+  };
   const x2 = d2(0,1)*d2(2,3), y2 = d2(0,3)*d2(1,2);
   const q = d2(0,2)*d2(1,3) - x2 - y2;
   return q >= 0n && q*q === 4n*x2*y2;

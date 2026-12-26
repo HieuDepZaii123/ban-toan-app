@@ -2,6 +2,7 @@ import {afterEach, expect, test, vi} from "vitest";
 import {fireEvent, render, screen} from "@testing-library/react";
 import {setLang} from "../lib/store.ts";
 import {BoardProof} from "./FreeFigure.tsx";
+import {SolidConstruct} from "./SolidConstruct.tsx";
 import {FigureProof} from "./FigureProof.tsx";
 import {LeanFigureCheck} from "./LeanFigureCheck.tsx";
 import {makeBoardRequest, prepareBoard} from "./boardRequest.ts";
@@ -26,6 +27,25 @@ function mockLean(result: unknown, ok = true) {
   vi.stubGlobal("fetch", fetch);
   return fetch;
 }
+
+test("3D Ptolemy keeps heights, handles repeated points and resets stale results", async () => {
+  setLang("en");
+  const fetch = mockLean({scope:"snapshot",verified:false});
+  render(<SolidConstruct/>);
+  fireEvent.click(screen.getByRole("button",{name:"Analyze four points"}));
+  const pick = (name:string) => fireEvent.click(screen.getByRole("button",{name:new RegExp("^"+name+" ")}));
+  for (const label of "ABCD") pick(label);
+  expect(screen.getByText("AC·BD < AB·CD + AD·BC")).toBeTruthy();
+  fireEvent.click(screen.getByRole("button",{name:"Verify with Lean 4"}));
+  expect(await screen.findByText(/inequality still holds/)).toBeTruthy();
+  const [,init] = fetch.mock.calls[0] as unknown as [string,RequestInit];
+  expect(JSON.parse(String(init.body)).path[3]).toEqual({name:"D",x:0,y:0,z:2});
+  for (const label of "AABC") pick(label);
+  expect(screen.queryByText(/inequality still holds/)).toBeNull();
+  expect(screen.getByText("AB·AC = AA·BC + AC·AB")).toBeTruthy();
+  fireEvent.click(screen.getByRole("button",{name:"Square example"}));
+  expect(screen.getByText(/At the stored coordinates/).textContent).toContain(" = ");
+});
 
 test("offers Lean for all 34 board relations", () => {
   const kinds = Object.keys(relations);

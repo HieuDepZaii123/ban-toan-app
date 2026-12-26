@@ -7,6 +7,10 @@ import {checkBoardLean, type LeanKind, type LeanResult} from "./leanCheck.ts";
 
 type State = {status: "idle"} | {status: "checking"} | LeanResult;
 
+export function SpacePtolemy({path}: {path: (Named & {z:number})[]}) {
+  return <Verification key={JSON.stringify(path)} request={{kind:"ptolemy",path,links:[]}}/>;
+}
+
 export function LeanFigureCheck({
   kind,
   path,
@@ -45,7 +49,10 @@ function Verification({request: original}: {request: BoardRequest}) {
       {ptolemy && (
         <>
           <strong>{formula("≤")}</strong>
-          <p>{t(
+          <p>{request.path[0]?.z !== undefined ? t(
+            "Lean 4 đã chứng minh bất đẳng thức Ptolemy cho bốn điểm bất kỳ trong không gian, kể cả khi không đồng phẳng hoặc trùng nhau.",
+            "Lean 4 has proved Ptolemy’s inequality for any four points in space, including noncoplanar or coincident points.",
+          ) : t(
             "Lean 4 đã chứng minh bất đẳng thức Ptolemy cho bốn điểm bất kỳ, kể cả khi thẳng hàng hoặc trùng nhau.",
             "Lean 4 has proved Ptolemy’s inequality for any four points, including collinear or coincident points.",
           )}</p>

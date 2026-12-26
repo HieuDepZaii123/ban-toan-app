@@ -37,5 +37,19 @@ export function ptolemyCases() {
   ] as [string, number[][], boolean][]) {
     cases.push({label,request:{kind:"ptolemy",path:named("ABCD",xy),links:[]},verified});
   }
+  for (const [label,xyz,verified] of [
+    ["tetrahedron",[[0,0,0],[2,0,0],[0,2,0],[0,0,2]],false],
+    ["vertical square",[[0,0,0],[2,0,0],[2,0,2],[0,0,2]],true],
+    ["tilted rectangle",[[1,1,1],[2,2,1],[2,2,4],[1,1,4]],true],
+    ["lifted corner",[[0,0,0],[2,0,0],[2,2,0],[0,2,1e-12]],false],
+    ["crossed in space",[[1,1,1],[2,2,4],[2,2,1],[1,1,4]],false],
+    ["collinear 3D",[[0,0,0],[1,2,3],[2,4,6],[3,6,9]],true],
+    ["coincident 3D",[[0,0,3],[0,0,3],[1,2,3],[0,0,0]],true],
+    ["same projection",[[0,0,0],[0,0,1],[0,0,0],[0,0,1]],false],
+    ["extreme square",[[-1000,0,-1000],[1000,0,-1000],[1000,0,1000],[-1000,0,1000]],true],
+  ] as [string, number[][], boolean][]) {
+    const path = named("ABCD",xyz).map((p,i)=>({...p,z:xyz[i]![2]!}));
+    cases.push({label,request:{kind:"ptolemy",path,links:[]},verified});
+  }
   return cases;
 }

@@ -97,3 +97,61 @@ theorem ptolemy (a b c d e f x y z : R)
     exact turnIdentity a b c d e f
 
 #print axioms ptolemy
+
+-- A = 0, B = (a,b,c), C = (d,e,f), D = (g,h,i).
+-- The scalar circle determinant is replaced by the vector
+-- |B|²(C × D) - |C|²(B × D) + |D|²(B × C).
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 4000000 in
+theorem spaceIdentity (a b c d e f g h i : R) :
+    let u := a^2+b^2+c^2
+    let v := d^2+e^2+f^2
+    let w := g^2+h^2+i^2
+    let s := u*((d-g)^2+(e-h)^2+(f-i)^2)
+    let t := w*((a-d)^2+(b-e)^2+(c-f)^2)
+    let r := v*((a-g)^2+(b-h)^2+(c-i)^2)
+    (r-s-t)^2 + (2*(u*(e*i-f*h)-v*(b*i-c*h)+w*(b*f-c*e)))^2 +
+      (2*(u*(f*g-d*i)-v*(c*g-a*i)+w*(c*d-a*f)))^2 +
+      (2*(u*(d*h-e*g)-v*(a*h-b*g)+w*(a*e-b*d)))^2 = 4*s*t := by
+  dsimp
+  grind -linarith
+
+private theorem sumBound (r l m n p : R) (h : r+l^2+m^2+n^2 = p) : r ≤ p := by
+  have hl : 0 ≤ l^2 := OrderedRing.sq_nonneg
+  have hm : 0 ≤ m^2 := OrderedRing.sq_nonneg
+  have hn : 0 ≤ n^2 := OrderedRing.sq_nonneg
+  grind
+
+theorem ptolemy3D (a b c d e f g h i x y z : R)
+    (hx : 0 ≤ x) (hy : 0 ≤ y) (hz : 0 ≤ z)
+    (hx2 : x^2 = (a^2+b^2+c^2)*((d-g)^2+(e-h)^2+(f-i)^2))
+    (hy2 : y^2 = (g^2+h^2+i^2)*((a-d)^2+(b-e)^2+(c-f)^2))
+    (hz2 : z^2 = (d^2+e^2+f^2)*((a-g)^2+(b-h)^2+(c-i)^2)) :
+    let q := z^2-x^2-y^2
+    z ≤ x+y ∧ (z = x+y ↔ q^2 = 4*x^2*y^2 ∧ 0 ≤ q) := by
+  intro q
+  have bound : q^2 ≤ 4*x^2*y^2 := by
+    unfold q
+    rw [hx2, hy2, hz2]
+    exact sumBound _ _ _ _ _ (spaceIdentity a b c d e f g h i)
+  clear hx2 hy2 hz2 a b c d e f g h i
+  have hp : 0 ≤ 2*x*y := by
+    have hxy := OrderedRing.mul_nonneg hx hy
+    have h : 2*x*y = x*y + x*y := by grind
+    grind
+  have hp2 : (2*x*y)^2 = 4*x^2*y^2 := by grind
+  have hq := squareLe hp (x := q) (by rw [hp2]; exact bound)
+  have he : (x+y)^2 = x^2 + y^2 + 2*x*y := by grind
+  have defq : q = z^2-x^2-y^2 := rfl
+  have upper : z ≤ x+y := squareLe (by grind) (by grind)
+  refine ⟨upper, ?_⟩
+  constructor
+  · intro eq
+    have h : q = 2*x*y := by grind
+    exact ⟨by rw [h, hp2], by grind⟩
+  · rintro ⟨h, h0⟩
+    have h1 := squareLe h0 (x := 2*x*y) (by rw [hp2,h]; grind)
+    have h2 : x+y ≤ z := squareLe hz (by grind)
+    grind
+
+#print axioms ptolemy3D

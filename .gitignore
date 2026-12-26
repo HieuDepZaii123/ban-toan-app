@@ -32,3 +32,5 @@ data/
 
 dist-check
 .vercel
+/api/lean-core.tar.gz
+/api/lean-core.tar.zst
