@@ -1,0 +1,202 @@
+.space-lesson {
+  padding-bottom: 2rem;
+}
+.space-grid,
+.space-pair {
+  display: grid;
+  gap: 1rem;
+  align-items: start;
+}
+.space-view,
+.space-controls,
+.space-task {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--plot-bg);
+  padding: 1rem;
+}
+.space-view {
+  padding: 0 0 0.8rem;
+  overflow: hidden;
+  text-align: center;
+}
+.space-plot {
+  width: 100%;
+  height: clamp(245px, 57cqi, 370px);
+  position: relative;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle, #44637722 0.9px, transparent 1px) 0 0/18px 18px,
+    radial-gradient(ellipse at 44% 32%, #ffffff, #e3eee9);
+  color: #133430;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+:root[data-theme="night"] .space-plot {
+  background:
+    radial-gradient(circle, #a4eeda25 0.9px, transparent 1px) 0 0/18px 18px,
+    radial-gradient(ellipse at 44% 32%, #223b43, #14232b);
+  color: #faf7f1;
+}
+.space-plot:active {
+  cursor: grabbing;
+}
+.space-plot:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -4px;
+}
+.space-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.space-canvas > :is(canvas, svg) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: transparent !important;
+}
+.space-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 0.75rem 0.5rem 0.25rem;
+  gap: 0.4rem;
+}
+.space-tools button {
+  min-width: 44px;
+}
+.space-tools button:nth-child(-n + 2) {
+  font-size: 1.16rem;
+  padding: 0.25rem;
+}
+.space-tip {
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--muted);
+  margin: 0.35rem 0 0;
+}
+.space-view .space-tip {
+  padding-inline: 0.85rem;
+}
+.space-controls > p:first-child {
+  line-height: 1.55;
+  margin: 0 0 1rem;
+}
+.space-field > div,
+.space-progress {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  align-items: center;
+}
+.space-field label,
+.space-field output,
+.space-progress span {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.space-field output,
+.space-progress span {
+  border-radius: 8px;
+  padding: 0.24rem 0.65rem;
+  color: var(--accent);
+  background: var(--accent-soft);
+  white-space: nowrap;
+}
+.space-field input {
+  width: 100%;
+  height: 44px;
+  margin: 0 0 0.45rem;
+  accent-color: var(--accent);
+}
+.space-field input[type="range"] {
+  touch-action: pan-y;
+}
+.space-progress {
+  margin-top: 1.6rem;
+}
+.space-progress h3 {
+  font-size: 1.2rem;
+  margin: 0;
+}
+.space-pair {
+  margin-top: 0.9rem;
+}
+.space-task {
+  min-width: 0;
+  display: grid;
+  gap: 0.6rem;
+  line-height: 1.55;
+}
+.space-task h4 {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--accent);
+}
+.space-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.space-entry {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.2rem;
+}
+.space-entry input {
+  flex: 1 1 6rem;
+  width: 0;
+  min-height: 44px;
+  color: inherit;
+  font: inherit;
+  font-size: max(16px, 1rem);
+  background: var(--sheet);
+  border: 1px solid var(--sim-border);
+  border-radius: 8px;
+  padding: 0.45rem 0.7rem;
+}
+.space-task [role="status"] {
+  color: var(--clay);
+  font-size: 0.9rem;
+}
+.space-task [role="status"]:empty {
+  display: none;
+}
+.space-task[data-done="true"] {
+  border-color: var(--accent);
+}
+.space-task[data-done="true"] [role="status"],
+.space-task strong {
+  color: var(--accent);
+}
+.space-task summary {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  padding-block: 0.72rem;
+}
+.space-task details {
+  border-top: 1px solid var(--line);
+}
+.space-task details p {
+  margin-block: 0.25rem 0.65rem;
+}
+.space-task .mathline {
+  overflow-wrap: anywhere;
+}
+@container (min-width: 640px) {
+  .space-grid {
+    grid-template-columns: minmax(0, 1.45fr) minmax(245px, 1fr);
+  }
+  .space-pair {
+    grid-template-columns: 1fr 1fr;
+  }
+  .space-task label {
+    min-height: 3.1em;
+  }
+}

@@ -8,6 +8,7 @@ import { experiments } from "./experiments.ts";
 import { Dot } from "./Marks.tsx";
 import { bounds, context, normalize, settings, type Frame, type Handle, type Values } from "./model.ts";
 import { clay, teal } from "./plot.ts";
+import { spaceTitles } from "./space/titles.ts";
 import "./simulations.css";
 
 function MovePoint({ handle, change }: { handle: Handle; change: (patch: Values) => void }) {
@@ -191,7 +192,8 @@ export function Experiment({ id }: { id: SimulationId }) {
   return <div className="sim-shell"><ExperimentSession key={id} id={id}/></div>;
 }
 
-export function SimulationShelf({ id, onSelect, back }: {
+export function SimulationShelf({ id, onSelect, back, space = false, children }: {
+  space?: boolean; children?: ReactNode;
   id: SimulationId; onSelect: (id: SimulationId) => void; back?: ReactNode;
 }) {
   const l = useLang() === "vi" ? 0 : 1;
@@ -205,7 +207,7 @@ export function SimulationShelf({ id, onSelect, back }: {
           onChange={e => onSelect(e.currentTarget.value as SimulationId)}>
           {groups.map(group => <optgroup label={group} key={group}>
             {simulations.filter(item => item.group[l] === group).map(item =>
-              <option key={item.id} value={item.id}>{item.subject[l]} · {item.title[l]}</option>)}
+              <option key={item.id} value={item.id}>{item.subject[l]} · {space ? spaceTitles[item.id][l] : item.title[l]}</option>)}
           </optgroup>)}
         </select>
       </label>
@@ -217,6 +219,6 @@ export function SimulationShelf({ id, onSelect, back }: {
       </div>
       {back}
     </div>
-    <Experiment id={id}/>
+    {children ?? <Experiment id={id}/>}
   </div>;
 }
