@@ -1,0 +1,45 @@
+/* Bộ giải tam giác trong Xưởng hình. */
+.tri-solver { display: grid; gap: 12px; }
+.tri-solver h3 { margin: 0; }
+.tri-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.tri-fields label { display: grid; gap: 4px; font-size: 0.9rem; }
+.tri-fields input {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--plot-bg);
+  color: var(--ink);
+  font: inherit;
+}
+.tri-alert { margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--sheet); border-left: 4px solid #c4552a; }
+.tri-note { margin: 0; font-weight: 600; color: var(--accent); }
+.tri-svg { width: 100%; max-width: 520px; height: auto; background: var(--plot-bg); border: 1px solid var(--line); border-radius: 14px; }
+.tri-shape { fill: color-mix(in srgb, var(--accent) 12%, transparent); stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.tri-arc { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+.tri-h, .tri-m, .tri-l { stroke-width: 1.5; stroke-dasharray: 5 4; }
+.tri-h { stroke: #c4552a; }
+.tri-m { stroke: #3b6fb6; }
+.tri-l { stroke: #8a5bb5; }
+.tri-circle { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+.tri-in { stroke: #c08a1a; }
+.tri-dot { fill: var(--ink); }
+.tri-name { fill: currentColor; font-weight: 800; font-size: 15px; }
+.tri-len { fill: currentColor; font-size: 12px; }
+.tri-small { fill: currentColor; font-size: 11px; }
+.tri-table { border-collapse: collapse; width: 100%; max-width: 520px; font-variant-numeric: tabular-nums; }
+.tri-table th, .tri-table td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: right; }
+.tri-table th[scope="row"] { text-align: left; font-weight: 600; }
+.tri-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0; max-width: 520px; }
+.tri-facts div { background: var(--sheet); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
+.tri-facts dt { font-size: 0.8rem; opacity: 0.8; }
+.tri-facts dd { margin: 0; font-weight: 800; font-size: 1.1rem; }
+.tri-steps { display: grid; gap: 8px; padding-left: 1.3em; }
+@media (max-width: 560px) {
+  .tri-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tri-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

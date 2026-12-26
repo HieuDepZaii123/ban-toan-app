@@ -19,6 +19,7 @@ const CubeLab = lazy(() => import("../workshop/CubeLab.tsx").then(m => ({ defaul
 const Composite = lazy(() => import("../workshop/Composite.tsx").then(m => ({ default: m.Composite })));
 const SolidConstruct = lazy(() => import("../workshop/SolidConstruct.tsx").then(m => ({ default: m.SolidConstruct })));
 const SymmetryStudio = lazy(() => import("../workshop/SymmetryStudio.tsx").then(m => ({ default: m.SymmetryStudio })));
+const TriangleSolver = lazy(() => import("../workshop/TriangleSolver.tsx").then(m => ({ default: m.TriangleSolver })));
 const Challenges = lazy(() => import("../workshop/Challenges.tsx").then(m => ({ default: m.Challenges })));
 
 const areas = [
@@ -60,6 +61,7 @@ const areas = [
     icon: "M4 8V4h12v4M4 8v13h13v-3M9 16l1-4L20 2l3 3L13 15ZM17 5l3 3",
     label: ["Bài tập", "Practice"],
     tools: [
+      { label: ["Giải tam giác", "Solve a triangle"], id: "giai-tam-giac", View: TriangleSolver },
       { label: ["Đường tròn ngoại tiếp", "Circumcircle"], id: "ngoai-tiep", View: CircleTask },
       { label: ["Các tâm tam giác", "Triangle centers"], id: "tam-giac", View: Centers },
       { label: ["Thử thách thước và compa", "Ruler and compass"], id: "thu-thach", View: Challenges },
