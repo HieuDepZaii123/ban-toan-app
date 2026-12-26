@@ -43,9 +43,9 @@ export function span(x: number, u: number, y: number, text: string, color = teal
     {label((x+u)/2,y-16,text,color)}</>;
 }
 
-// A single local, transparent storybook atlas. The windows follow its actual
+// A single local, transparent storybook atlas (WebP: about a sixth of the PNG it replaced). The windows follow its actual
 // gutters, not an assumed 4 × 4 pixel-perfect grid.
-const atlas = new URL("./objects.png", import.meta.url).href;
+const atlas = new URL("./objects.webp", import.meta.url).href;
 const objects = ["bus","train","taxi","sub","cat","dog","rabbit","robot",
   "book","pencil","ticket","gift","orange","shirt","parcel","home"] as const;
 export type ObjectName = typeof objects[number];

@@ -84,7 +84,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ["**/*.{js,css,html,svg,png,webmanifest,woff2}"],
+        globPatterns: ["**/*.{js,css,html,svg,png,webp,webmanifest,woff2}"],
         globIgnores: ["**/404.html", "**/tesseract-core-*.js", "**/elk-worker.min-*.js"],
         // Use the actual dependency graph. A generated name such as es-*.js can be pdf-lib.
         manifestTransforms: [async (entries) => ({
