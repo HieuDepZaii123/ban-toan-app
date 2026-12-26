@@ -97,6 +97,31 @@ export const lop12: GradeBook = {
                 }
               ],
               "why": "Đạo hàm $3x^2-6x=0$ cho $x=0$ hoặc $x=2$, và đạo hàm đổi dấu từ âm sang dương tại $x=2$ nên đó là điểm cực tiểu."
+            },
+            {
+              "prompt": "Một lời giải tìm cực trị của $y=x^3-3x^2$: bước 1, $y'=3x^2-6x$; bước 2, $y'=0$ cho $x=0$ hoặc $x=2$; bước 3, $y'$ đổi dấu từ âm sang dương tại $x=0$ nên $x=0$ là điểm cực tiểu. Nhận xét nào đúng?",
+              "answer": "Bước 3 sai: $x=0$ là điểm cực đại.",
+              "checks": [
+                {
+                  "expr": "diff(x**3-3*x**2, x).subs(x, -1)",
+                  "expect": "9"
+                },
+                {
+                  "expr": "diff(x**3-3*x**2, x).subs(x, 1)",
+                  "expect": "-3"
+                }
+              ],
+              "why": "Với $y'=3x(x-2)$ ta có $y'(-1)=9>0$ và $y'(1)=-3<0$, nên $y'$ đổi dấu từ dương sang âm tại $x=0$. Đổi dấu từ dương sang âm cho cực đại, và $x=2$ mới là cực tiểu.",
+              "stars": 3,
+              "ask": {
+                "kind": "choice",
+                "options": [
+                  "Bước 2 sai: phương trình $y'=0$ có nghiệm $x=1$ và $x=2$.",
+                  "Bước 3 sai: $x=0$ là điểm cực đại.",
+                  "Cả ba bước đều đúng, vì $y'=0$ tại $x=0$ nên $x=0$ là cực tiểu."
+                ],
+                "correct": 1
+              }
             }
           ],
           "titleEn": "Monotonicity and extrema",
@@ -185,6 +210,31 @@ export const lop12: GradeBook = {
                 }
               ],
               "why": "Điểm dừng $x=1$ thuộc đoạn nên giá trị nhỏ nhất là $f(1)=m-1$, nhỏ hơn $f(0)=m$ và $f(3)=m+3$. Từ $m-1=2$ suy ra $m=3$."
+            },
+            {
+              "prompt": "Một lời giải tìm giá trị lớn nhất của $f(x)=x^3-3x$ trên $[0;\\ 2]$: $f'(x)=3x^2-3=0$ cho $x=1$ (loại $x=-1$), $f(1)=-2$, nên giá trị lớn nhất bằng $-2$. Nhận xét nào đúng?",
+              "answer": "Sai vì chưa xét hai đầu mút; giá trị lớn nhất là $f(2)=2$.",
+              "checks": [
+                {
+                  "expr": "(x**3-3*x).subs(x, 2)",
+                  "expect": "2"
+                },
+                {
+                  "expr": "Max((x**3-3*x).subs(x, 0), (x**3-3*x).subs(x, 1), (x**3-3*x).subs(x, 2))",
+                  "expect": "2"
+                }
+              ],
+              "why": "Trên đoạn kín phải so sánh giá trị tại điểm dừng với giá trị tại hai đầu mút: $f(0)=0$, $f(1)=-2$ và $f(2)=2$. Giá trị lớn nhất là $2$, còn $-2$ là giá trị nhỏ nhất.",
+              "stars": 3,
+              "ask": {
+                "kind": "choice",
+                "options": [
+                  "Sai vì phải xét cả điểm dừng $x=-1$, dù điểm này nằm ngoài đoạn.",
+                  "Đúng, vì điểm dừng trong đoạn luôn cho giá trị lớn nhất.",
+                  "Sai vì chưa xét hai đầu mút; giá trị lớn nhất là $f(2)=2$."
+                ],
+                "correct": 2
+              }
             }
           ],
           "titleEn": "Maximum and minimum values on a closed interval",
@@ -285,6 +335,31 @@ export const lop12: GradeBook = {
                 }
               ],
               "why": "Mẫu bằng $0$ tại $x=3$ còn tử bằng $7$ khác $0$ ở đó, nên $x=3$ là tiệm cận đứng."
+            },
+            {
+              "prompt": "Một lời giải tìm tiệm cận đứng của $y=\\frac{x^2-4}{x^2-3x+2}$: mẫu bằng $0$ tại $x=1$ và $x=2$ nên đồ thị có hai tiệm cận đứng $x=1$ và $x=2$. Nhận xét nào đúng?",
+              "answer": "Sai vì tại $x=2$ giới hạn bằng $4$; chỉ có tiệm cận đứng $x=1$.",
+              "checks": [
+                {
+                  "expr": "limit((x**2-4)/(x**2-3*x+2), x, 2)",
+                  "expect": "4"
+                },
+                {
+                  "expr": "limit((x**2-4)/(x**2-3*x+2), x, 1, '+')",
+                  "expect": "oo"
+                }
+              ],
+              "why": "Rút gọn: $y=\\frac{(x-2)(x+2)}{(x-1)(x-2)}=\\frac{x+2}{x-1}$ với $x\\ne2$. Khi $x\\to2$ thì $y\\to4$ nên $x=2$ không phải tiệm cận đứng, còn khi $x\\to1^+$ thì $y\\to+\\infty$.",
+              "stars": 3,
+              "ask": {
+                "kind": "choice",
+                "options": [
+                  "Sai vì phải có thêm tiệm cận đứng $x=-2$, là nghiệm của tử số.",
+                  "Đúng, vì mọi nghiệm của mẫu số đều cho một tiệm cận đứng.",
+                  "Sai vì tại $x=2$ giới hạn bằng $4$; chỉ có tiệm cận đứng $x=1$."
+                ],
+                "correct": 2
+              }
             }
           ],
           "titleEn": "Asymptotes",
@@ -391,6 +466,31 @@ export const lop12: GradeBook = {
                   true,
                   false
                 ]
+              }
+            },
+            {
+              "prompt": "Một lời giải đọc bảng biến thiên của $y=-x^3+3x$: \"Vì $a=-1<0$ nên đồ thị đi lên rồi đi xuống, do đó $x=-1$ là điểm cực đại với $y(-1)=2$\". Kết quả đúng là gì?",
+              "answer": "Điểm cực tiểu $(-1;\\ -2)$ và điểm cực đại $(1;\\ 2)$.",
+              "checks": [
+                {
+                  "expr": "(-x**3+3*x).subs(x, -1)",
+                  "expect": "-2"
+                },
+                {
+                  "expr": "diff(-x**3+3*x, x).subs(x, 0)",
+                  "expect": "3"
+                }
+              ],
+              "why": "Ta có $y'=-3x^2+3$ dương trên $(-1;\\ 1)$ và âm bên ngoài, nên hàm số giảm, tăng rồi giảm. Do đó $x=-1$ là cực tiểu với $y(-1)=-2$ và $x=1$ là cực đại với $y(1)=2$.",
+              "stars": 3,
+              "ask": {
+                "kind": "choice",
+                "options": [
+                  "Điểm cực đại $(-1;\\ 2)$ và điểm cực tiểu $(1;\\ -2)$, như lời giải nêu.",
+                  "Điểm cực tiểu $(-1;\\ -2)$ và điểm cực đại $(1;\\ 2)$.",
+                  "Điểm cực đại $(-1;\\ -2)$ và điểm cực tiểu $(1;\\ 2)$, như lời giải nêu."
+                ],
+                "correct": 1
               }
             }
           ],
@@ -774,6 +874,31 @@ export const lop12: GradeBook = {
                 }
               ],
               "why": "Hình bình hành $ABCD$ có $\\overrightarrow{AB}=\\overrightarrow{DC}$ nên $D=A+C-B=(1+4-3;\\ 2+4-1;\\ 0+1-2)=(2;\\ 5;\\ -1)$."
+            },
+            {
+              "prompt": "Cho $\\vec a=(1;\\ 2;\\ 2)$ và $\\vec b=(2;\\ 1;\\ -2)$. Một lời giải viết: \"$\\vec a\\cdot\\vec b=1\\cdot2+2\\cdot1+2\\cdot2=8$ nên hai vectơ không vuông góc\". Nhận xét nào đúng?",
+              "answer": "Sai ở dấu thành phần thứ ba: tích vô hướng bằng $0$.",
+              "checks": [
+                {
+                  "expr": "Matrix([1,2,2]).dot(Matrix([2,1,-2]))",
+                  "expect": "0"
+                },
+                {
+                  "expr": "2*(-2)",
+                  "expect": "-4"
+                }
+              ],
+              "why": "Thành phần thứ ba của $\\vec b$ là $-2$ nên $2\\cdot(-2)=-4$. Do đó $\\vec a\\cdot\\vec b=2+2-4=0$ và hai vectơ vuông góc.",
+              "stars": 3,
+              "ask": {
+                "kind": "choice",
+                "options": [
+                  "Đúng, vì $\\vec a\\cdot\\vec b=8\\ne0$ nên hai vectơ không vuông góc.",
+                  "Sai vì tích vô hướng của hai vectơ là một vectơ $(2;\\ 2;\\ -4)$.",
+                  "Sai ở dấu thành phần thứ ba: tích vô hướng bằng $0$."
+                ],
+                "correct": 2
+              }
             }
           ],
           "titleEn": "Vectors in space",
@@ -858,6 +983,31 @@ export const lop12: GradeBook = {
                 }
               ],
               "why": "Mặt phẳng đi qua trung điểm $M(1;\\ 0;\\ 0)$ và nhận $\\overrightarrow{AB}=(2;\\ -2;\\ 2)$ làm pháp tuyến. Chọn pháp tuyến $(1;\\ -1;\\ 1)$ thì phương trình có dạng $x-y+z+d=0$ với $d=-1$."
+            },
+            {
+              "prompt": "Một lời giải viết phương trình mặt phẳng đi qua $A(1;\\ 2;\\ 3)$ với vectơ pháp tuyến $(2;\\ -1;\\ 1)$: \"$2x-y+z+D=0$, thế $A$ vào được $2-2+3+D=0$ nên $D=3$, mặt phẳng là $2x-y+z+3=0$\". Nhận xét nào đúng?",
+              "answer": "Sai ở dấu: $3+D=0$ cho $D=-3$, vậy $2x-y+z-3=0$.",
+              "checks": [
+                {
+                  "expr": "(2*x-y+z-3).subs({x:1, y:2, z:3})",
+                  "expect": "0"
+                },
+                {
+                  "expr": "(2*x-y+z+3).subs({x:1, y:2, z:3})",
+                  "expect": "6"
+                }
+              ],
+              "why": "Từ $3+D=0$ ta có $D=-3$. Mặt phẳng là $2x-y+z-3=0$, và thế $A(1;\\ 2;\\ 3)$ vào cho $2-2+3-3=0$.",
+              "stars": 3,
+              "ask": {
+                "kind": "choice",
+                "options": [
+                  "Sai ở dấu: $3+D=0$ cho $D=-3$, vậy $2x-y+z-3=0$.",
+                  "Đúng, mặt phẳng cần tìm là $2x-y+z+3=0$ như lời giải nêu.",
+                  "Sai vì $D=-(2+1+3)=-6$ nên mặt phẳng là $2x-y+z-6=0$."
+                ],
+                "correct": 0
+              }
             }
           ],
           "titleEn": "Equations of a plane",
@@ -942,6 +1092,31 @@ export const lop12: GradeBook = {
                 }
               ],
               "why": "Thay vào phương trình mặt cầu được $3t^2=12$ nên $t=\\pm2$. Hai giao điểm là $(2;\\ 2;\\ 2)$ và $(-2;\\ -2;\\ -2)$, cách nhau $\\sqrt{3\\cdot4^2}=4\\sqrt3$."
+            },
+            {
+              "prompt": "Một lời giải viết phương trình mặt cầu tâm $I(1;\\ -2;\\ 3)$ bán kính $4$: \"$(x-1)^2+(y-2)^2+(z-3)^2=16$\". Nhận xét nào đúng?",
+              "answer": "Sai ở số hạng thứ hai: phải là $(y+2)^2$.",
+              "checks": [
+                {
+                  "expr": "((x-1)**2+(y+2)**2+(z-3)**2).subs({x:1, y:-2, z:7})",
+                  "expect": "16"
+                },
+                {
+                  "expr": "((x-1)**2+(y-2)**2+(z-3)**2).subs({x:1, y:-2, z:3})",
+                  "expect": "16"
+                }
+              ],
+              "why": "Phương trình mặt cầu là $(x-a)^2+(y-b)^2+(z-c)^2=R^2$. Với $b=-2$ ta có $(y-(-2))^2=(y+2)^2$, nên phương trình đúng là $(x-1)^2+(y+2)^2+(z-3)^2=16$.",
+              "stars": 3,
+              "ask": {
+                "kind": "choice",
+                "options": [
+                  "Đúng, vì mặt cầu có bán kính $4$ nên vế phải bằng $16$.",
+                  "Sai ở số hạng thứ hai: phải là $(y+2)^2$.",
+                  "Sai ở vế phải: phải bằng $4$ chứ không phải $16$."
+                ],
+                "correct": 1
+              }
             }
           ],
           "titleEn": "Lines and spheres",
@@ -1026,6 +1201,31 @@ export const lop12: GradeBook = {
                   "expect": "sqrt(2)/2"
                 }
               ]
+            },
+            {
+              "prompt": "Một lời giải tính khoảng cách từ $M(1;\\ 1;\\ 1)$ đến mặt phẳng $x+2y+2z-8=0$: \"$d=\\frac{|1+2+2-8|}{1^2+2^2+2^2}=\\frac39=\\frac13$\". Kết quả đúng là gì?",
+              "answer": "Đáp án đúng: $d=1$, vì mẫu số phải là $\\sqrt{1^2+2^2+2^2}=3$.",
+              "checks": [
+                {
+                  "expr": "Abs(1+2+2-8)/sqrt(1**2+2**2+2**2)",
+                  "expect": "1"
+                },
+                {
+                  "expr": "sqrt(1**2+2**2+2**2)",
+                  "expect": "3"
+                }
+              ],
+              "why": "Công thức khoảng cách có mẫu là $\\sqrt{a^2+b^2+c^2}=\\sqrt9=3$, không phải $9$. Do đó $d=\\frac{|-3|}{3}=1$.",
+              "stars": 3,
+              "ask": {
+                "kind": "choice",
+                "options": [
+                  "$d=\\frac13$, đúng như lời giải nêu.",
+                  "$d=1$, vì mẫu số phải là $\\sqrt{1^2+2^2+2^2}=3$.",
+                  "$d=-1$, vì tử số $1+2+2-8=-3$ không lấy giá trị tuyệt đối."
+                ],
+                "correct": 1
+              }
             }
           ],
           "titleEn": "Angles and distances with coordinates in space",
@@ -1121,6 +1321,31 @@ export const lop12: GradeBook = {
                 }
               ],
               "why": "Ta có $Q_1=5+\\frac{5-4}{8}\\cdot5=\\frac{45}{8}$ và $Q_3=10+\\frac{15-12}{6}\\cdot5=\\frac{25}{2}$, nên $Q_3-Q_1=\\frac{25}{2}-\\frac{45}{8}=\\frac{55}{8}$."
+            },
+            {
+              "prompt": "Mẫu ghép nhóm có bốn nhóm $[0;\\ 5)$, $[5;\\ 10)$, $[10;\\ 15)$, $[15;\\ 20)$ với tần số $4;\\ 6;\\ 6;\\ 4$ ($n=20$). Một lời giải viết: \"$Q_3$ thuộc nhóm $[10;\\ 15)$ và $Q_3=10+\\frac{15-6}{6}\\cdot5=17{,}5$\". Nhận xét nào đúng?",
+              "answer": "Sai vì phải dùng tần số tích lũy $10$: $Q_3=\\frac{85}{6}$.",
+              "checks": [
+                {
+                  "expr": "10+Rational(15-10,6)*5",
+                  "expect": "85/6"
+                },
+                {
+                  "expr": "4+6",
+                  "expect": "10"
+                }
+              ],
+              "why": "Công thức dùng tổng tần số của các nhóm đứng trước, tức $4+6=10$, không phải tần số của một nhóm. Do đó $Q_3=10+\\frac{15-10}{6}\\cdot5=\\frac{85}{6}$, nằm trong nhóm $[10;\\ 15)$; kết quả $17{,}5$ lại vượt khỏi nhóm này.",
+              "stars": 3,
+              "ask": {
+                "kind": "choice",
+                "options": [
+                  "Đúng, vì $Q_3$ thuộc nhóm $[10;\\ 15)$.",
+                  "Sai vì phải dùng tần số tích lũy $10$: $Q_3=\\frac{85}{6}$.",
+                  "Sai vì $Q_3$ thuộc nhóm $[15;\\ 20)$ nên $Q_3=\\frac{85}{6}+5$."
+                ],
+                "correct": 1
+              }
             }
           ],
           "titleEn": "Range and interquartile range of grouped data",
@@ -1205,6 +1430,31 @@ export const lop12: GradeBook = {
                 }
               ],
               "why": "Giá trị đại diện $15$, $25$, $35$ có trung bình $25$ nên phương sai là $\\frac{5\\cdot100+10\\cdot0+5\\cdot100}{20}=50$ và độ lệch chuẩn là $\\sqrt{50}=5\\sqrt2$."
+            },
+            {
+              "prompt": "Mẫu ghép nhóm có giá trị đại diện $2;\\ 4;\\ 6$ với tần số $1;\\ 2;\\ 1$. Một lời giải viết: \"Số trung bình là $4$, phương sai là $s^2=\\frac{4+0+4}{4}=2$, nên độ lệch chuẩn là $s=2$\". Nhận xét nào đúng?",
+              "answer": "Sai vì $s=\\sqrt{s^2}=\\sqrt2$.",
+              "checks": [
+                {
+                  "expr": "sqrt(Rational(1*(2-4)**2+2*(4-4)**2+1*(6-4)**2,4))",
+                  "expect": "sqrt(2)"
+                },
+                {
+                  "expr": "Rational(2*1+4*2+6*1,4)",
+                  "expect": "4"
+                }
+              ],
+              "why": "Độ lệch chuẩn là $s=\\sqrt{s^2}=\\sqrt2$, không bằng phương sai. Giá trị $s=2$ trùng với $s^2=2$ nên lời giải đã quên lấy căn.",
+              "stars": 3,
+              "ask": {
+                "kind": "choice",
+                "options": [
+                  "Đúng, vì độ lệch chuẩn bằng phương sai của mẫu.",
+                  "Sai vì độ lệch chuẩn bằng nửa phương sai nên $s=1$.",
+                  "Sai vì $s=\\sqrt{s^2}=\\sqrt2$."
+                ],
+                "correct": 2
+              }
             }
           ],
           "titleEn": "Variance and standard deviation of grouped data",
@@ -1389,6 +1639,31 @@ export const lop12: GradeBook = {
                   "expect": "3"
                 }
               ]
+            },
+            {
+              "prompt": "Mẫu $n=25$ có $\\bar x=105$, $\\mu_0=100$ và $\\sigma=10$. Một lời giải viết: \"$z=\\frac{\\bar x-\\mu_0}{\\sigma}=\\frac{5}{10}=\\frac12$\". Kết quả đúng là gì?",
+              "answer": "Đáp án đúng: $z=\\frac52$, vì mẫu số là $\\frac{\\sigma}{\\sqrt n}=2$.",
+              "checks": [
+                {
+                  "expr": "(105-100)/(10/sqrt(25))",
+                  "expect": "5/2"
+                },
+                {
+                  "expr": "10/sqrt(25)",
+                  "expect": "2"
+                }
+              ],
+              "why": "Thống kê kiểm định là $z=\\frac{\\bar x-\\mu_0}{\\sigma/\\sqrt n}$. Sai số chuẩn là $\\frac{10}{\\sqrt{25}}=2$ nên $z=\\frac52$. Lời giải sai đã quên chia cho $\\sqrt n$.",
+              "stars": 3,
+              "ask": {
+                "kind": "choice",
+                "options": [
+                  "$z=\\frac12$, đúng như lời giải nêu.",
+                  "$z=\\frac52$, vì mẫu số là $\\frac{\\sigma}{\\sqrt n}=2$.",
+                  "$z=\\frac{25}{2}$, vì sai số chuẩn là $\\frac{\\sigma}{n}=\\frac25$."
+                ],
+                "correct": 1
+              }
             }
           ],
           "titleEn": "The z-test",
@@ -1482,6 +1757,31 @@ export const lop12: GradeBook = {
                   "expect": "2"
                 }
               ]
+            },
+            {
+              "prompt": "Mẫu $n=16$ cho $t=2{,}1$. Một lời giải viết: \"$|t|=2{,}1>1{,}96$ nên bác bỏ $H_0$ ở mức $5\\%$\". Với $df=15$ giá trị tới hạn hai phía ở $5\\%$ là $2{,}131$. Nhận xét nào đúng?",
+              "answer": "Sai vì phải dùng $2{,}131$ nên chưa bác bỏ $H_0$.",
+              "checks": [
+                {
+                  "expr": "Rational(21,10)-Rational(2131,1000)",
+                  "expect": "-31/1000"
+                },
+                {
+                  "expr": "16-1",
+                  "expect": "15"
+                }
+              ],
+              "why": "Kiểm định $t$ phải dùng giá trị tới hạn của phân phối $t$ với $df=n-1=15$, tức $2{,}131$, không phải $1{,}96$ của phân phối chuẩn. Vì $2{,}1<2{,}131$ nên chưa bác bỏ $H_0$.",
+              "stars": 3,
+              "ask": {
+                "kind": "choice",
+                "options": [
+                  "Đúng, vì $2{,}1>1{,}96$ nên bác bỏ $H_0$.",
+                  "Sai vì phải so với $df=16$, nên giá trị tới hạn khác.",
+                  "Sai vì phải dùng $2{,}131$ nên chưa bác bỏ $H_0$."
+                ],
+                "correct": 2
+              }
             }
           ],
           "titleEn": "The t-test",
@@ -1579,6 +1879,31 @@ export const lop12: GradeBook = {
                   "expect": "3"
                 }
               ]
+            },
+            {
+              "prompt": "Hai mẫu có $s_1^2=5$ và $s_2^2=25$. Một lời giải viết: \"$F=\\frac{s_1^2}{s_2^2}=\\frac15$\". Kết quả đúng là gì?",
+              "answer": "Đáp án đúng: $F=5$, vì phương sai lớn ở tử.",
+              "checks": [
+                {
+                  "expr": "Max(25,5)/Min(25,5)",
+                  "expect": "5"
+                },
+                {
+                  "expr": "Min(25,5)/Max(25,5)",
+                  "expect": "1/5"
+                }
+              ],
+              "why": "Thống kê $F=\\frac{s_1^2}{s_2^2}$ được lập với phương sai lớn hơn ở tử nên luôn $F\\ge1$. Do đó $F=\\frac{25}{5}=5$, không phải $\\frac15$.",
+              "stars": 3,
+              "ask": {
+                "kind": "choice",
+                "options": [
+                  "$F=5$, vì phương sai lớn ở tử.",
+                  "$F=\\frac15$, đúng như lời giải nêu về thống kê.",
+                  "$F=20$, vì lấy hiệu hai phương sai."
+                ],
+                "correct": 0
+              }
             }
           ],
           "titleEn": "The F-test",
@@ -1674,6 +1999,31 @@ export const lop12: GradeBook = {
                 }
               ],
               "why": "Tích lẻ chỉ khi cả hai mặt đều lẻ, có $3\\cdot3=9$ kết quả, nên tích chẵn có $36-9=27$ kết quả. Cả $6$ kết quả có tổng $7$ đều có một mặt chẵn nên xác suất là $\\frac{6}{27}=\\frac29$."
+            },
+            {
+              "prompt": "Cho $P(A\\cap B)=\\frac15$, $P(A)=\\frac12$ và $P(B)=\\frac25$. Một lời giải viết: \"$P(A\\mid B)=\\frac{P(A\\cap B)}{P(A)}=\\frac{\\frac15}{\\frac12}=\\frac25$\". Kết quả đúng là gì?",
+              "answer": "Đáp án đúng: $P(A\\mid B)=\\frac12$, vì phải chia cho $P(B)$.",
+              "checks": [
+                {
+                  "expr": "Rational(1,5)/Rational(2,5)",
+                  "expect": "1/2"
+                },
+                {
+                  "expr": "Rational(1,5)/Rational(1,2)",
+                  "expect": "2/5"
+                }
+              ],
+              "why": "Xác suất của $A$ với điều kiện $B$ chia cho xác suất của điều kiện, tức $P(B)$: $P(A\\mid B)=\\frac{\\frac15}{\\frac25}=\\frac12$. Lời giải sai đã chia cho $P(A)$, tính ra $P(B\\mid A)$.",
+              "stars": 3,
+              "ask": {
+                "kind": "choice",
+                "options": [
+                  "$P(A\\mid B)=\\frac25$, đúng như lời giải nêu.",
+                  "$P(A\\mid B)=\\frac15\\cdot\\frac25=\\frac{2}{25}$, vì phải nhân hai xác suất.",
+                  "$P(A\\mid B)=\\frac12$, vì phải chia cho $P(B)$."
+                ],
+                "correct": 2
+              }
             }
           ],
           "titleEn": "Conditional probability",
@@ -1754,6 +2104,31 @@ export const lop12: GradeBook = {
                 }
               ],
               "why": "Theo công thức xác suất toàn phần, $P=0{,}5\\cdot0{,}01+0{,}3\\cdot0{,}02+0{,}2\\cdot0{,}05=0{,}005+0{,}006+0{,}01=0{,}021$."
+            },
+            {
+              "prompt": "Hộp I có $3$ bi đỏ và $2$ bi xanh, hộp II có $1$ bi đỏ và $4$ bi xanh. Chọn ngẫu nhiên một hộp rồi lấy một bi; gọi $D$ là biến cố lấy được bi đỏ. Một lời giải viết: \"$P(D)=\\frac35+\\frac15=\\frac45$\". Kết quả đúng là gì?",
+              "answer": "Đáp án đúng: $P(D)=\\frac25$, vì mỗi nhánh nhân với $\\frac12$.",
+              "checks": [
+                {
+                  "expr": "Rational(1,2)*Rational(3,5)+Rational(1,2)*Rational(1,5)",
+                  "expect": "2/5"
+                },
+                {
+                  "expr": "Rational(3,5)+Rational(1,5)",
+                  "expect": "4/5"
+                }
+              ],
+              "why": "Theo công thức xác suất toàn phần, $P(D)=\\frac12\\cdot\\frac35+\\frac12\\cdot\\frac15=\\frac25$. Lời giải sai đã bỏ hệ số $\\frac12$ của việc chọn hộp.",
+              "stars": 3,
+              "ask": {
+                "kind": "choice",
+                "options": [
+                  "$P(D)=\\frac25$, vì mỗi nhánh nhân với $\\frac12$.",
+                  "$P(D)=\\frac45$, đúng như lời giải nêu.",
+                  "$P(D)=\\frac{3}{25}$, vì phải nhân hai xác suất thành phần."
+                ],
+                "correct": 0
+              }
             }
           ],
           "titleEn": "The law of total probability",
@@ -1842,6 +2217,31 @@ export const lop12: GradeBook = {
                   "$\\frac{6}{25}$"
                 ],
                 "correct": 0
+              }
+            },
+            {
+              "prompt": "Máy $A$ làm $40\\%$ sản phẩm với tỉ lệ lỗi $5\\%$, máy $B$ làm $60\\%$ với tỉ lệ lỗi $2\\%$. Gọi $L$ là biến cố sản phẩm bị lỗi. Một lời giải viết: \"Sản phẩm bị lỗi thì xác suất do máy $A$ làm là $5\\%$\". Kết quả đúng là gì?",
+              "answer": "Bằng $\\frac58$, vì $5\\%$ chỉ là $P(L\\mid A)$.",
+              "checks": [
+                {
+                  "expr": "Rational(4,10)*Rational(5,100)/(Rational(4,10)*Rational(5,100)+Rational(6,10)*Rational(2,100))",
+                  "expect": "5/8"
+                },
+                {
+                  "expr": "Rational(4,10)*Rational(5,100)+Rational(6,10)*Rational(2,100)",
+                  "expect": "4/125"
+                }
+              ],
+              "why": "Tỉ lệ $5\\%$ là $P(L\\mid A)$, không phải $P(A\\mid L)$. Theo Bayes, $P(A\\mid L)=\\frac{0{,}4\\cdot0{,}05}{0{,}4\\cdot0{,}05+0{,}6\\cdot0{,}02}=\\frac{0{,}02}{0{,}032}=\\frac58$.",
+              "stars": 3,
+              "ask": {
+                "kind": "choice",
+                "options": [
+                  "Xác suất bằng $5\\%$, đúng như lời giải nêu.",
+                  "Bằng $\\frac58$, vì $5\\%$ chỉ là $P(L\\mid A)$.",
+                  "Xác suất bằng $40\\%$, vì đó là tỉ lệ sản phẩm của máy $A$."
+                ],
+                "correct": 1
               }
             }
           ],
