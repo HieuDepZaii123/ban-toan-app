@@ -27,7 +27,7 @@ export const extras: Record<SimulationId, Extra> = {
       "Take the remainder when the total is divided by 2.",
     ],
     value: (a, b) => (a + b) % 2,
-    work: (a, b) => `(${a} + ${b}) : 2 dư ?`,
+    work: (a, b) => `(${a} + ${b}) mod 2`,
   },
   subtract: {
     prompt: [
@@ -433,7 +433,7 @@ export const extras: Record<SimulationId, Extra> = {
       "Take the square root of the variance.",
     ],
     value: (a, b) => Math.sqrt(a * (b / 10) * (1 - b / 10)),
-    work: (a, b) => `√(${a} × ${b / 10} × ${1 - b / 10})`,
+    work: (a, b) => `√(${a} × ${b / 10} × ${(10 - b) / 10})`,
   },
 };
 
