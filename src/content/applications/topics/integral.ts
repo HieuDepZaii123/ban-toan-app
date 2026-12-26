@@ -113,6 +113,33 @@ const bank: Applications = {
       en: ["A toy car has velocity $v(t)=2t-6$ m/s. How many metres does it travel in total during the first 4 seconds?", "Locate the change of direction, then integrate speed $|v(t)|$ on each part.", "The car reverses at $t=3$. The distance is $\\int_0^3(6-2t)\\,dt+\\int_3^4(2t-6)\\,dt=9+1=10$ m."],
     },
   },
+  "Tổng Riemann và sai số khi tính gần đúng": {
+    "Tổng Riemann trên lưới đều": {
+      answer: 2,
+      vi: ["Chia đoạn $[2,14]$ thành 6 khoảng đều. Bề rộng mỗi hình chữ nhật là bao nhiêu?","Chia độ dài đoạn cho số khoảng.","Ta được $(14-2)/6=2$."],
+      en: ["Divide $[2,14]$ into six equal parts. What is the rectangle width?","Divide the interval length by six.","The width is $(14-2)/6=2$."],
+    },
+    "Từ tổng đến tích phân": {
+      answer: 9,
+      vi: ["Các tổng Riemann của $2x$ trên $[0,3]$ tiến tới số nào khi chia đều ngày càng mịn?","Tính tích phân của hàm liên tục.","Nguyên hàm là $x^2$, nên giới hạn bằng $3^2-0^2=9$."],
+      en: ["What is the limit of uniform Riemann sums for $2x$ on $[0,3]$?","Integrate the continuous function.","An antiderivative is $x^2$, giving $3^2-0^2=9$."],
+    },
+    "Kẹp tích phân bằng hai tổng": {
+      answer: 3,
+      vi: ["Với $f(x)=3x$ trên $[0,2]$ và 4 khoảng đều, tính $R_4-L_4$.","Các giá trị bên trong triệt tiêu.","Ta có $h=1/2$ nên hiệu là $(6-0)/2=3$."],
+      en: ["For $f(x)=3x$ on $[0,2]$ with four equal parts, find $R_4-L_4$.","Interior terms cancel.","The width is $1/2$, so the difference is $(6-0)/2=3$."],
+    },
+    "Bốn hình chữ nhật": {
+      answer: 14,
+      vi: ["Tính tổng trái của $x^2$ trên $[0,4]$ với 4 khoảng đều.","Lấy các đầu trái 0, 1, 2, 3.","Bề rộng là 1 nên tổng bằng $0+1+4+9=14$."],
+      en: ["Find the left sum for $x^2$ on $[0,4]$ with four equal parts.","Use the left endpoints 0, 1, 2, 3.","The width is 1, so the sum is $0+1+4+9=14$."],
+    },
+    "Quy tắc hình thang": {
+      answer: 17,
+      vi: ["Trên cùng lưới đều, tổng trái là 14, tổng phải là 20. Tính tổng hình thang.","Lấy trung bình hai tổng.","Kết quả là $(14+20)/2=17$."],
+      en: ["On one uniform grid the left sum is 14 and the right sum is 20. Find the trapezoidal sum.","Average the two sums.","This gives $(14+20)/2=17$."],
+    },
+  },
 };
 
 export default bank;

@@ -93,5 +93,13 @@
  "Chi phí sản xuất $q$ sản phẩm là $C(q)=100+2q+0{,}01q^2$ nghìn đồng. Chi phí biên $C'(q)=2+0{,}02q$ cho biết chi phí thêm cho một sản phẩm nữa, và tại $q=100$ là $4$ nghìn đồng mỗi sản phẩm.": "$q$ 個の製品を作る生産費用は $C(q)=100+2q+0{,}01q^2$ 千ドンです。限界費用 $C'(q)=2+0{,}02q$ はさらに1個作ると増える費用を示し、$q=100$ のとき1個当たり $4$ 千ドンです。",
  "Hai tiếp tuyến song song thì cùng hệ số góc, vuông góc thì tích hệ số góc bằng $-1$.": "平行な2接線は傾きが同じで、垂直なら傾きの積が $-1$ です。",
  "Kiểm tra một bước cập nhật": "更新を一回分だけ確かめる",
- "Hai bước giảm gradient": "勾配降下を2回行う"
+ "Hai bước giảm gradient": "勾配降下を2回行う",
+ "Đạo hàm của hàm ngược": "逆関数の導関数",
+ "Cho $f$ liên tục và đơn điệu nghiêm ngặt trên một khoảng mở chứa $a$. Nếu $f$ khả vi tại $a$ và $f'(a)\\ne0$ thì với $b=f(a)$ ta có $(f^{-1})'(b)=1/f'(a)$. Hai đồ thị đối xứng qua $y=x$ nên vai trò của độ tăng theo hai trục đổi chỗ.": "$f$ は $a$ を含む開区間で連続かつ狭義単調とする。$f$ が $a$ で微分可能で $f'(a)\\ne0$ なら、$b=f(a)$ に対し $(f^{-1})'(b)=1/f'(a)$ となる。$y=x$ に関する対称移動で縦横の増分が入れ替わる。",
+ "Tìm điểm gốc trước khi lấy nghịch đảo": "先に元の入力を求める",
+ "Với $f(x)=x^3$, ta có $f(2)=8$ và $f'(2)=12$. Vì thế đạo hàm của hàm căn bậc ba tại $8$ là $1/12$. Tại $0$, thương sai phân $\\sqrt[3]{h}/h=1/|h|^{2/3}$ với $h\\ne0$ tăng vô hạn khi $h\\to0$, nên không có đạo hàm hữu hạn.": "$f(x)=x^3$ では $f(2)=8$ かつ $f'(2)=12$ なので、$8$ における立方根の微分係数は $1/12$ である。$0$ では $h\\ne0$ のとき差商 $\\sqrt[3]{h}/h=1/|h|^{2/3}$ が $h\\to0$ で無限大に発散するため、有限の微分係数は存在しない。",
+ "Cho $f(x)=x^3+x$. Tính $(f^{-1})'(2)$ mà không giải phương trình bậc ba tổng quát.": "$f(x)=x^3+x$ のとき、一般の三次方程式を解かずに $(f^{-1})'(2)$ を求めよう。",
+ "Trên $\\mathbb R$, hàm $f$ liên tục và đồng biến vì $f'(x)=3x^2+1>0$. Từ $f(1)=2$ và $f'(1)=4$ suy ra $(f^{-1})'(2)=1/4$. Thay $2$ thẳng vào đạo hàm của hàm gốc sẽ chọn sai điểm.": "$\\mathbb R$ 上で $f$ は連続であり、$f'(x)=3x^2+1>0$ より狭義単調増加である。$f(1)=2$ と $f'(1)=4$ から $(f^{-1})'(2)=1/4$ を得る。元の導関数に直接 $2$ を代入すると評価点が違ってしまう。",
+ "Định lí giá trị trung bình Lagrange": "平均値の定理",
+ "Nếu $a<b$, hàm $f$ liên tục trên $[a,b]$ và khả vi trên $(a,b)$ thì tồn tại $c\\in(a,b)$ sao cho $f'(c)=\\frac{f(b)-f(a)}{b-a}$. Tiếp tuyến tại đó có cùng hệ số góc với cát tuyến qua hai đầu mút. Khi $f(a)=f(b)$ ta được định lí Rolle với $f'(c)=0$.": "$a<b$ とし、$f$ が $[a,b]$ で連続、$(a,b)$ で微分可能なら、$f'(c)=\\frac{f(b)-f(a)}{b-a}$ を満たす $c\\in(a,b)$ が存在する。その点の接線と両端を結ぶ割線の傾きは等しい。$f(a)=f(b)$ の場合は $f'(c)=0$ となり、ロルの定理を得る。"
 }

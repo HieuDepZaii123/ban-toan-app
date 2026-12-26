@@ -2,6 +2,16 @@ import type { Applications } from "../types.ts";
 
 const bank: Applications = {
   "Quy trình khảo sát một hàm số": {
+    "Từ độ dốc đến chiều cong": {
+      answer: 2,
+      vi: ["Tìm hoành độ điểm uốn của $y=x^3-6x^2$.","Xét dấu đạo hàm cấp hai.","Ta có $y''=6x-12$ đổi dấu từ âm sang dương tại 2."],
+      en: ["Find the inflection abscissa for $y=x^3-6x^2$.","Check the sign of the second derivative.","The sign of $y''=6x-12$ changes from negative to positive at 2."],
+    },
+    "Một nghiệm chưa đủ": {
+      answer: 0,
+      vi: ["Đồ thị $y=(x-1)^4$ có bao nhiêu điểm uốn?","Xét dấu hai bên điểm có đạo hàm cấp hai bằng không.","Ta có $y''=12(x-1)^2$ không đổi dấu, nên số điểm uốn bằng 0."],
+      en: ["How many inflection points does $y=(x-1)^4$ have?","Check both sides of the zero of the second derivative.","Since $y''=12(x-1)^2$ never changes sign, the count is 0."],
+    },
     "Bảy bước": {
       answer: 0,
       choices: { vi: ["Vẽ hai nhánh giảm, ngăn bởi tiệm cận đứng $x=1$", "Giữ đường liền và đánh dấu cực tiểu tại $x=1$", "Vẽ hai nhánh tăng ở hai phía của $x=1$"], en: ["Draw two decreasing branches separated by the vertical asymptote $x=1$", "Keep the curve continuous and mark a local minimum at $x=1$", "Draw two increasing branches on either side of $x=1$"] },
@@ -94,6 +104,7 @@ const bank: Applications = {
     },
   },
   "Tương giao và biện luận số nghiệm": {
+
     "Giao điểm của hai đồ thị": {
       answer: 5,
       vi: ["Hai đồ thị $y=(x+4)/(x-2)$ và $y=x$ cắt nhau tại hai điểm. Tính khoảng cách giữa hai hình chiếu của chúng trên trục hoành.", "Cho hai biểu thức của $y$ bằng nhau rồi lấy hiệu tuyệt đối của hai nghiệm hợp lệ.", "Với $x\\ne2$, ta có $x+4=x(x-2)$ hay $(x-4)(x+1)=0$. Hai hoành độ là 4 và $-1$, cách nhau $4-(-1)=5$."],

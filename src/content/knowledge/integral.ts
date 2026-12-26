@@ -252,8 +252,62 @@ export const integralKnowledge: TopicKnowledge = {
         { kind: "luu-y", text: R`Khi hình giới hạn bởi hai đồ thị rồi quay quanh trục hoành, với $f\ge g\ge 0$ thể tích là hiệu hai thể tích $\pi\int(f^2-g^2)$, không phải $\pi\int(f-g)^2$.` },
       ],
     },
+    {
+      title: "Tổng Riemann và sai số khi tính gần đúng",
+      items: [
+        {
+          kind: "dinh-nghia",
+          title: "Tổng Riemann trên lưới đều",
+          text: R`Chia $[a,b]$ với $a<b$ thành $n$ khoảng bằng nhau, mỗi khoảng rộng $h=(b-a)/n$. Trong khoảng con thứ $k$ (kể cả hai đầu), chọn $t_k$. Tổng $S_n=h\sum_{k=1}^n f(t_k)$ cộng diện tích có dấu của các hình chữ nhật.`,
+          de: R`Hãy hình dung đồng hồ đo lưu lượng nước đều đặn sau mỗi phút. Lấy lưu lượng tại một thời điểm trong phút nhân với một phút, rồi cộng lại để ước lượng lượng nước đã chảy qua.`,
+        },
+        {
+          kind: "dinh-ly",
+          title: "Từ tổng đến tích phân",
+          text: R`Nếu $f$ liên tục trên $[a,b]$ thì $S_n\to\int_a^b f(x)\,dx$ khi $n\to\infty$, dù chọn đầu trái, đầu phải hay trung điểm. Với số khoảng hữu hạn, các lựa chọn này có thể cho kết quả khác nhau.`,
+          suy: [
+            R`Trên đoạn đóng, hàm liên tục thì liên tục đều. Với $\varepsilon>0$, khi bước chia đủ nhỏ, dao động trên mỗi khoảng con nhỏ hơn $\varepsilon/(b-a)$.`,
+            R`Sai lệch giữa tích phân trên mỗi khoảng và diện tích có dấu của hình chữ nhật không quá độ rộng nhân với dao động. Cộng các sai lệch tuyệt đối cho kết quả nhỏ hơn $\varepsilon$.`,
+          ],
+          suyKhac: [{ cach: "Dùng nguyên hàm và định lí Lagrange", buoc: [
+            R`Lấy nguyên hàm $F$ của $f$. Trên mỗi đoạn con $[x_{k-1},x_k]$, định lí Lagrange cho $F(x_k)-F(x_{k-1})=hf(c_k)$ với $c_k$ trong đoạn con.`,
+            R`Cộng lại được $F(b)-F(a)$. Khi thay $c_k$ bằng $t_k$, sai số của tổng không vượt quá $(b-a)\max_k|f(c_k)-f(t_k)|$, tiến về không do tính liên tục đều.`,
+          ] }],
+        },
+        {
+          kind: "cach-lam",
+          title: "Kẹp tích phân bằng hai tổng",
+          text: R`Gọi $L_n$ và $R_n$ là tổng lấy đầu trái và đầu phải. Nếu $f$ liên tục và không giảm thì $L_n\le\int_a^b f(x)\,dx\le R_n$. Trừ hai tổng, các giá trị ở điểm chia bên trong triệt tiêu nên $R_n-L_n=h(f(b)-f(a))$. Nếu hàm không tăng thì thứ tự hai cận đảo lại.`,
+        },
+        {
+          kind: "vi-du",
+          title: "Bốn hình chữ nhật",
+          text: R`Với $f(x)=x^2$ trên $[0,1]$, lấy $n=4$ nên $h=1/4$. Tổng trái là $L_4=(0+1+4+9)/64=7/32$, tổng phải là $R_4=(1+4+9+16)/64=15/32$. Giá trị đúng $\int_0^1 x^2\,dx=1/3$ nằm giữa hai tổng.`,
+        },
+        {
+          kind: "cong-thuc",
+          title: "Quy tắc hình thang",
+          text: R`Nối hai điểm liên tiếp trên đồ thị bằng đoạn thẳng. Tổng diện tích có dấu của các hình thang là $T_n=(L_n+R_n)/2$. Với hàm liên tục đơn điệu, tích phân nằm giữa hai tổng nên sai số tuyệt đối của $T_n$ không quá $|R_n-L_n|/2$.`,
+          suy: [
+            R`Tích phân của đoạn thẳng nội suy trên một khoảng con bằng độ rộng $h$ nhân trung bình hai giá trị ở hai đầu, kể cả khi chúng trái dấu.`,
+            R`Cộng các giá trị này ta được trung bình hai tổng. Với hàm đơn điệu, khoảng cách từ trung điểm tới mọi số nằm giữa hai tổng không vượt quá nửa độ chênh của chúng.`,
+          ],
+        },
+        {
+          kind: "vi-du",
+          question: R`Với $f(x)=x^2$ trên $[0,1]$, tính $T_4$ và so sánh sai số thực với cận sai số.`,
+          text: R`Lấy trung bình hai tổng được $T_4=11/32$. Sai số thực là $|11/32-1/3|=1/96$. Trong khi đó, cận sai số tính từ hai tổng là $(15/32-7/32)/2=1/8$. Cận này vẫn dùng được khi chưa biết giá trị đúng.`,
+        },
+        {
+          kind: "vi-du",
+          question: R`Với cùng hàm và đoạn trên, cần chia ít nhất bao nhiêu khoảng đều để cận $|R_n-L_n|/2$ không quá $0.01$?`,
+          text: R`Ở đây $h=1/n$ và $f(1)-f(0)=1$ nên cận là $1/(2n)$. Điều kiện $1/(2n)\le 0.01$ cho $n\ge50$. Vậy $50$ khoảng là đủ theo cận này. Sai số thực có thể đạt yêu cầu sớm hơn.`,
+        },
+      ],
+    },
   ],
   canNho: [
+    R`Với hàm liên tục đơn điệu trên đoạn, tổng trái và tổng phải kẹp tích phân. Nửa độ chênh của hai tổng là một cận sai số cho quy tắc hình thang.`,
     R`Nguyên hàm: $F'=f$; mọi nguyên hàm sai khác một hằng số $C$.`,
     R`Bảng nguyên hàm: $\int x^n=\frac{x^{n+1}}{n+1}$, $\int\frac{1}{x}=\ln|x|$, $\int e^x=e^x$, $\int\sin x=-\cos x$, $\int\cos x=\sin x$.`,
     R`Newton–Leibniz: $\int_a^b f=F(b)-F(a)$; tích phân xác định là diện tích có dấu.`,
@@ -299,5 +353,12 @@ export const integralKnowledge: TopicKnowledge = {
     { expr: "pi*integrate(x, (x,0,4))", expect: "8*pi" },
     { expr: "simplify(pi*integrate(r**2*x**2/h**2, (x,0,h))-pi*r**2*h/3)", expect: "0" },
     { expr: "integrate(3*t**2, (t,0,2))", expect: "8" },
+    { expr: "summation(k**2,(k,0,3))/64", expect: "Rational(7,32)" },
+    { expr: "summation(k**2,(k,1,4))/64", expect: "Rational(15,32)" },
+    { expr: "integrate(x**2,(x,0,1))", expect: "Rational(1,3)" },
+    { expr: "(Rational(7,32)+Rational(15,32))/2", expect: "Rational(11,32)" },
+    { expr: "Abs(Rational(11,32)-Rational(1,3))", expect: "Rational(1,96)" },
+    { expr: "(Rational(15,32)-Rational(7,32))/2", expect: "Rational(1,8)" },
+    { expr: "ceiling(1/(2*Rational(1,100)))", expect: "50" },
   ],
 };

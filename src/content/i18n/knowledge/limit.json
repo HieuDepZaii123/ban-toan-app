@@ -16,7 +16,6 @@
 "$\\lim n^k=+\\infty$ với $k>0$ và $\\lim q^n=+\\infty$ khi $q>1$. Nếu $\\lim u_n=+\\infty$ thì $\\lim\\frac{1}{u_n}=0$.": "$\\lim n^k=+\\infty$ with $k>0$ and $\\lim q^n=+\\infty$ when $q>1$. If $\\lim u_n=+\\infty$, then $\\lim\\frac{1}{u_n}=0$.",
 "Dãy phân thức theo chỉ số": "Rational sequences indexed by index",
 "Chia cả tử và mẫu cho lũy thừa cao nhất của $n$ rồi dùng các giới hạn cơ bản. Bậc tử nhỏ hơn bậc mẫu thì giới hạn bằng $0$, bằng nhau thì bằng tỉ số các hệ số cao nhất, lớn hơn thì ra vô cực.": "Divide both numerator and denominator by the highest power of $n$, then use basic limits. If the degree of the numerator is less than the degree of the denominator, the limit equals $0$; if they are equal, it equals the ratio of the leading coefficients; if greater, it equals infinity.",
-"Dãy $(-1)^n$ nhận lần lượt các giá trị $-1,1,-1,1,\\dots$ nên không có giới hạn. Một dãy bị chặn vẫn có thể phân kì, vì bị chặn chưa đủ, còn cần đơn điệu.": "The sequence $(-1)^n$ takes the values $-1,1,-1,1,\\dots$ successively and thus has no limit. A bounded sequence can still diverge, because being bounded is not sufficient; monotonicity is also required.",
 "$\\lim\\frac{2n+1}{n}=\\lim\\left(2+\\frac{1}{n}\\right)=2$. $\\lim\\frac{3n^2+1}{n^2-2n}=\\lim\\frac{3+\\frac{1}{n^2}}{1-\\frac{2}{n}}=3$. Dãy $\\left(\\frac{1}{2}\\right)^n$ tiến về $0$ vì $q=\\frac{1}{2}$ có $|q|<1$.": "$\\lim\\frac{2n+1}{n}=\\lim\\left(2+\\frac{1}{n}\\right)=2$. $\\lim\\frac{3n^2+1}{n^2-2n}=\\lim\\frac{3+\\frac{1}{n^2}}{1-\\frac{2}{n}}=3$. The sequence $\\left(\\frac{1}{2}\\right)^n$ converges to $0$ because $q=\\frac{1}{2}$ has $|q|<1$.",
 "Giới hạn của hàm số tại một điểm": "Limit of a function at a point",
 "Giới hạn tại một điểm": "Limit at a point",
@@ -87,5 +86,19 @@
 "Giá trị trung gian: $f$ liên tục trên $[a;b]$ và $f(a)f(b)<0$ thì có nghiệm trong $(a;b)$.": "Intermediate value: if $f$ is continuous on $[a;b]$ and $f(a)f(b)<0$, then there is a root in $(a;b)$.",
 "Đạo hàm được định nghĩa là giới hạn $\\lim_{h\\to 0}\\frac{f(a+h)-f(a)}{h}$, một dạng $\\frac{0}{0}$ điển hình.": "The derivative is defined as the limit $\\lim_{h\\to 0}\\frac{f(a+h)-f(a)}{h}$, a typical form of $\\frac{0}{0}$.",
 "Tiệm cận ngang và tiệm cận đứng của đồ thị đều đọc từ giới hạn, và là một bước bắt buộc trong khảo sát hàm số.": "Both horizontal and vertical asymptotes of the graph are read from limits, and represent a mandatory step in function analysis.",
-"Tổng vô hạn của cấp số nhân là giới hạn của dãy các tổng riêng $S_n$.": "The sum of an infinite geometric series is the limit of the sequence of partial sums $S_n$."
+"Tổng vô hạn của cấp số nhân là giới hạn của dãy các tổng riêng $S_n$.": "The sum of an infinite geometric series is the limit of the sequence of partial sums $S_n$.",
+"Dãy $(-1)^n$ bị chặn nhưng phân kì vì các số hạng chẵn và lẻ có giới hạn khác nhau. Dãy đơn điệu bị chặn thì hội tụ, song một dãy hội tụ vẫn có thể dao động.": "The bounded sequence $(-1)^n$ diverges because its even and odd subsequences have different limits. A bounded monotone sequence converges, but a convergent sequence may still oscillate.",
+"Định lí kẹp": "Squeeze theorem",
+"Giả sử $g(x)\\le f(x)\\le h(x)$ với mọi $x$ trong miền xét đủ gần $a$, trừ chính $a$. Nếu $g(x)$ và $h(x)$ cùng tiến tới $L$ khi $x\\to a$ thì $f(x)\\to L$. Với dãy số, chỉ cần bất đẳng thức đúng từ một chỉ số nào đó trở đi.": "Suppose $g(x)\\le f(x)\\le h(x)$ for every $x$ in the domain sufficiently close to $a$, excluding $a$ itself. If $g(x)$ and $h(x)$ both tend to $L$ as $x\\to a$, then $f(x)\\to L$. For sequences, the inequalities need only hold from some index onward.",
+"Ước lượng độ lệch": "Bound the error",
+"Khi đã đoán được giới hạn $L$, hãy tìm $u(x)$ sao cho $|f(x)-L|\\le u(x)$ và $u(x)\\to0$. Lấy trị tuyệt đối trước khi nhân giúp tránh đảo sai chiều bất đẳng thức lúc $x$ đổi dấu.": "For a proposed limit $L$, find $u(x)$ such that $|f(x)-L|\\le u(x)$ and $u(x)\\to0$. Taking absolute values first avoids reversing inequalities incorrectly when $x$ changes sign.",
+"Dao động trong một dải hẹp": "Oscillation in a narrowing band",
+"Với $x\\ne0$, ta có $|x\\sin(1/x)|\\le |x|$ vì $|\\sin t|\\le1$. Khi $x\\to0$, hai biên $-|x|$ và $|x|$ đều tiến về $0$. Vậy tích tiến về $0$ dù riêng thừa số sin vẫn dao động.": "For $x\\ne0$, we have $|x\\sin(1/x)|\\le |x|$ since $|\\sin t|\\le1$. As $x\\to0$, both bounds $-|x|$ and $|x|$ tend to $0$. Thus the product tends to $0$ even though the sine factor keeps oscillating.",
+"Hai biên khác nhau": "Different limiting bounds",
+"Nếu hai biên tiến tới hai số khác nhau thì phép kẹp này chưa cho kết luận. Chẳng hạn cả $0$ và $(-1)^n$ đều nằm trong $[-1,1]$, nhưng chỉ dãy hằng hội tụ.": "Bounds with different limits are inconclusive. Both $0$ and $(-1)^n$ lie in $[-1,1]$, yet only the constant sequence converges.",
+"Dãy $u_n=2+(-1)^n/n$ có hội tụ và có đơn điệu không?": "Does $u_n=2+(-1)^n/n$ converge? Is it monotone?",
+"Với $n\\ge1$, ta có $|u_n-2|=1/n\\to0$. Vậy $u_n\\to2$. Các số hạng luân phiên nằm trên và dưới $2$ nên dãy không đơn điệu.": "For $n\\ge1$, $|u_n-2|=1/n\\to0$. Hence $u_n\\to2$. Terms alternate above and below $2$, so the sequence is not monotone.",
+"Tính $\\lim_{x\\to0}(3+x^2\\cos(1/x))$.": "Evaluate $\\lim_{x\\to0}(3+x^2\\cos(1/x))$.",
+"Với $x\\ne0$, độ lệch so với $3$ không vượt quá $x^2$ vì $|\\cos(1/x)|\\le1$. Do $x^2\\to0$, giới hạn cần tìm bằng $3$.": "For $x\\ne0$ the distance from $3$ is at most $x^2$ since $|\\cos(1/x)|\\le1$. As $x^2\\to0$, the limit is $3$.",
+"Định lí kẹp và giới hạn của biểu thức dao động": "The squeeze theorem and oscillating expressions"
 }

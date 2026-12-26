@@ -24,6 +24,16 @@ const bank: Applications = {
     },
   },
   "Bảng đạo hàm": {
+    "Đạo hàm của hàm ngược": {
+      answer: 0.25,
+      vi: ["Với $f(x)=4x-3$, tìm $(f^{-1})'(5)$.","Đạo hàm của hàm gốc là hằng số.","Hàm tăng trên toàn trục và có đạo hàm 4, nên đạo hàm hàm ngược là $1/4$."],
+      en: ["For $f(x)=4x-3$, find $(f^{-1})'(5)$.","The original derivative is constant.","The function increases everywhere with slope 4, so the inverse slope is $1/4$."],
+    },
+    "Tìm điểm gốc trước khi lấy nghịch đảo": {
+      answer: 0.1,
+      vi: ["Cho $f(x)=x^2$ trên $(0,+\\infty)$. Tính $(f^{-1})'(25)$.","Tìm số dương có bình phương bằng 25.","Vì $f(5)=25$ và $f'(5)=10$, đáp số là $1/10$."],
+      en: ["Let $f(x)=x^2$ on $(0,+\\infty)$. Find $(f^{-1})'(25)$.","Find the positive square root of 25.","Since $f(5)=25$ and $f'(5)=10$, the answer is $1/10$."],
+    },
     "Hàm đa thức và căn": {
       answer: 35 / 4,
       vi: ["Một cảm biến cho tín hiệu $S(x)=x^2+3\\sqrt{x}+7$. Tính độ nhạy $S'(4)$.", "Dùng quy tắc lũy thừa cho $x^2$ và viết đạo hàm của căn bậc hai dưới dạng phân số.", "Ta có $S'(x)=2x+3/(2\\sqrt{x})$, nên $S'(4)=8+3/4=35/4$."],
@@ -69,6 +79,11 @@ const bank: Applications = {
     },
   },
   "Phương trình tiếp tuyến": {
+    "Định lí giá trị trung bình Lagrange": {
+      answer: 3,
+      vi: ["Với $f(x)=x^2$ trên $[1,5]$, tìm điểm $c$ trong định lí Lagrange.","Tính hệ số góc cát tuyến.","Đa thức thỏa giả thiết. Từ $2c=(25-1)/4=6$ suy ra $c=3$ thuộc khoảng."],
+      en: ["For $f(x)=x^2$ on $[1,5]$, find the mean value point $c$.","Compute the secant slope.","The polynomial meets the hypotheses. Solving $2c=(25-1)/4=6$ gives the interior point $c=3$."],
+    },
     "Tiếp tuyến tại một điểm": {
       answer: 11,
       vi: ["Đường thẳng tiếp xúc với đường cong $y=x^2+3$ tại $x=2$. Tìm tung độ trên đường thẳng tại $x=3$.", "Tính độ cao và độ dốc ở tiếp điểm, rồi dùng phương trình tiếp tuyến.", "Tiếp điểm là $(2,7)$, hệ số góc là $2\\cdot2=4$. Trên tiếp tuyến $y=7+4(x-2)$, thay $x=3$ được $y=11$."],

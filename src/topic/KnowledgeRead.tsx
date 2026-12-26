@@ -223,7 +223,17 @@ export function KnowledgeRead({ topicId }: { topicId: string }) {
               {t(lang, "Mô phỏng", "Simulate")} · {titleFor(sim, lang)} <span aria-hidden="true">→</span>
             </A>
           )}
-          {section.items.map((item, at) => (
+          {section.items.map((item, at) => item.question ? (
+            <div key={item.question} className="kn-item kn-check">
+              <p><span className="kn-tag">{t(ui, "Tự kiểm", "Self-check")}</span>{" "}
+                <MathText text={item.question} />
+              </p>
+              <details>
+                <summary>{t(ui, "Lời giải", "Solution")}</summary>
+                <p><MathText text={item.text} /></p>
+              </details>
+            </div>
+          ) : (
             <div key={`${at}-${item.title ?? item.kind}`} className={`kn-item kn-${item.kind}`}>
               <p>
                 <span className="kn-tag">{t(ui, KIND_LABEL[item.kind], kindLabel[item.kind])}</span>

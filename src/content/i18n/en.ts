@@ -80,6 +80,7 @@ export function localizeKnowledge(pack: TopicKnowledge, dict: EnDict): TopicKnow
       items: section.items.map((item) => ({
         ...item,
         ...(item.title ? { title: enText(dict, item.title) } : {}),
+        ...(item.question ? { question: enText(dict, item.question) } : {}),
         text: enText(dict, item.text),
       })),
     })),

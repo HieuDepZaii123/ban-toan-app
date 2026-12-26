@@ -7,6 +7,8 @@ export type KnowItem = {
   kind: KnowKind;
   /** Tên ngắn của mục, ví dụ «Hệ thức Viète». */
   title?: string;
+  /** Với bài tự kiểm, hiện câu hỏi trước và đặt lời giải trong text. */
+  question?: string;
   /** Một mục là một ý, viết trong một đoạn. Công thức nằm trong $...$ trên cùng một dòng. */
   text: string;
   /** Nói dễ hiểu: cùng ý đó bằng lời đời thường, cho người chưa học gì về toán. Bắt buộc với định nghĩa. */
