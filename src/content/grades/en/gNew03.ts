@@ -45,7 +45,7 @@ export const gNew03En: Record<string, LessonEn> = {
       [R`A rectangular card has a long side of $12$ centimetres and a short side of $8$ centimetres. A square with sides of $8$ centimetres is cut off at one end. How many centimetres long is the rest of the long side?`, R`The rest is $4$ centimetres long.`, R`After cutting off a square with sides of $8$ centimetres, the long side of $12$ centimetres has $12-8=4$ centimetres left.`],
       [R`Consider these statements about rectangles and squares:`, R`Statement a is true, b is false, c is true, d is false.`, R`A square has $4$ equal sides and $4$ right angles. A rectangle also has $4$ right angles, but only its opposite sides are equal, so not every rectangle is a square.`, [], [
         R`A square has $4$ equal sides.`,
-        R`A rectangle has $4$ equal sides.`,
+        R`Every rectangle has $4$ equal sides.`,
         R`A rectangle has $4$ right angles.`,
         R`Every rectangle is a square.`,
       ]],

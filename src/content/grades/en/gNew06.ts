@@ -43,7 +43,7 @@ export const gNew06En: Record<string, LessonEn> = {
       [R`How is the number $14$ written in Roman numerals?`, R`The number $14$ is written XIV.`, R`We have $14=10+4$, and $4$ is written IV, so $14$ is written XIV.`, [], ["XIV.", "XVI.", "IVX."]],
       [R`What is the value of the Roman numeral XXVII?`, R`The value is $27$.`, R`Two X symbols make $20$, the V symbol is $5$, two I symbols make $2$, and $20+5+2=27$.`],
       [R`From the digits $0$, $4$, $7$, using each once, form the largest three-digit number. Which number is it?`, R`It is the number $740$.`, R`The largest digit goes in the hundreds place, then the next largest in the tens place, so the largest number is $740$.`],
-      [R`About Roman numerals. Decide whether each statement is true or false.`, R`Statement a is false, b is true, c is true, d is false.`, R`IV equals $5-1=4$, not $6$. XIX equals $10+9=19$ and XXX equals $30$. The number $4$ is written IV, not IIII.`, [], [R`IV equals $6$.`, R`XIX equals $19$.`, R`The number $30$ is written XXX.`, R`The correct way to write $4$ is IIII.`]],
+      [R`About Roman numerals. Decide whether each statement is true or false.`, R`Statement a is false, b is true, c is true, d is false.`, R`IV equals $5-1=4$, not $6$. XIX equals $10+9=19$ and XXX equals $30$. The number $4$ is written IV, not IIII.`, [], [R`IV equals $6$.`, R`XIX equals $19$.`, R`The number $30$ is written XXX.`, R`By the textbook rule, the correct way to write $4$ is IIII.`]],
     ],
   },
   "hinh-deu-ba-6": {
@@ -97,10 +97,10 @@ export const gNew06En: Record<string, LessonEn> = {
         [R`The diagonals of a parallelogram meet at the midpoint of each.`, R`This is the property of a parallelogram about its diagonals.`],
         [R`So $OA=16:2=8$ cm and $OB=10:2=5$ cm.`, R`The midpoint cuts each diagonal into two equal parts.`],
       ], R`We have $OA=8$ cm and $OB=5$ cm.`],
-      [R`Rhombus $ABCD$ has $AB=7$ cm, diagonal $AC=10$ cm and diagonal $BD=12$ cm. Find its perimeter and area.`, [
-        [R`The four sides are equal, so the perimeter is $4\cdot 7=28$ cm.`, R`A rhombus has four equal sides.`],
-        [R`The area is $10\cdot 12:2=60$ square centimetres.`, R`The area of a rhombus is half the product of the two diagonals.`],
-      ], R`The perimeter of the rhombus is $28$ cm and its area is $60$ square centimetres.`],
+      [R`Rhombus $ABCD$ has $AB=13$ cm, diagonal $AC=24$ cm and diagonal $BD=10$ cm. Find its perimeter and area.`, [
+        [R`The four sides are equal, so the perimeter is $4\cdot 13=52$ cm.`, R`A rhombus has four equal sides.`],
+        [R`The area is $24\cdot 10:2=120$ square centimetres.`, R`The area of a rhombus is half the product of the two diagonals.`],
+      ], R`The perimeter of the rhombus is $52$ cm and its area is $120$ square centimetres.`],
     ],
     dr: [
       [R`In parallelogram $ABCD$ the diagonals meet at $O$ and $AC=18$ cm. How many centimetres is $OA$?`, R`The length $OA$ is $9$ cm.`, R`The point $O$ is the midpoint of $AC$, so $OA=18:2=9$.`],

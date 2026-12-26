@@ -64,7 +64,7 @@ export const g7NewEn: Record<string, LessonEn> = {
       [R`Calculate $(8x^4-4x^2):(4x^2)$ and then find the value of the quotient at $x=2$.`, R`The value of the quotient at $x=2$ is $7$.`, R`The quotient is $2x^2-1$, and at $x=2$ its value is $2\cdot 4-1=7$.`, []],
       [R`Calculate $(x^2-9):(x-3)$ and then find the value of the quotient at $x=5$.`, R`The value of the quotient at $x=5$ is $8$.`, R`We have $x^2-9=(x-3)(x+3)$, so the quotient is $x+3$, which equals $8$ at $x=5$.`, []],
       [R`Lan computes $(4x^3+2x):(2x)=2x^2$. Where is the mistake?`, R`Lan forgot to divide the term $2x$: the correct result is $2x^2+1$.`, R`Every term must be divided by $2x$, and $2x:2x=1$, so the term $+1$ is missing from the quotient.`, [], [R`Lan must divide $4x^3$ by $2x$ to get $2x^3$.`, R`Lan forgot to divide the term $2x$: the correct result is $2x^2+1$.`, R`There is no mistake, $2x^2$ is the correct result.`]],
-      [R`A rectangle has area $2x^2+5x+2$ square cm and width $x+2$ cm. Find its length when $x=3$.`, R`The length when $x=3$ is $7$ cm.`, R`The length is the area divided by the width, that is $2x+1$, which equals $7$ cm when $x=3$.`, []],
+      [R`A rectangle has area $2x^2+5x+2$ $\text{cm}^2$ and width $x+2$ cm, where $x$ is in centimetres. Find its length when $x=3$.`, R`The length when $x=3$ is $7$ cm.`, R`The length is the area divided by the width, that is $2x+1$, which equals $7$ cm when $x=3$.`, []],
     ],
   },
   "bdt-tam-giac-7": {

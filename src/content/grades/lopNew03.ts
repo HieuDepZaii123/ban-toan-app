@@ -65,11 +65,11 @@ const gocHinh = chuong("goc-hinh-3", "Góc vuông, hình chữ nhật và hình 
       sao(luyen(R`Mảnh bìa hình chữ nhật có cạnh dài $12$ xentimét và cạnh ngắn $8$ xentimét. Cắt ra một hình vuông cạnh $8$ xentimét ở một đầu. Đoạn cạnh dài còn lại bao nhiêu xentimét?`, R`Đoạn còn lại dài $4$ xentimét.`, [{ expr: "12-8", expect: "4" }], R`Cắt đi hình vuông cạnh $8$ xentimét thì từ cạnh dài $12$ xentimét còn $12-8=4$ xentimét.`), 2),
       sao(luyen(R`Xét các ý sau về hình chữ nhật và hình vuông:`, R`Ý a đúng, ý b sai, ý c đúng, ý d sai.`,
         [{ expr: "8/2", expect: "4" }],
-        R`Hình vuông có $4$ cạnh bằng nhau và $4$ góc vuông. Hình chữ nhật cũng có $4$ góc vuông nhưng chỉ có các cạnh đối bằng nhau, nên không phải hình chữ nhật nào cũng là hình vuông.`), 3, {
+        R`Hình vuông có $4$ cạnh bằng nhau và $4$ góc vuông. Hình chữ nhật cũng có $4$ góc vuông nhưng chỉ có các cạnh đối bằng nhau, nên không phải hình chữ nhật nào cũng có bốn cạnh bằng nhau hay là hình vuông.`), 3, {
         kind: "truefalse",
         statements: [
           R`Hình vuông có $4$ cạnh bằng nhau.`,
-          R`Hình chữ nhật có $4$ cạnh bằng nhau.`,
+          R`Mọi hình chữ nhật đều có $4$ cạnh bằng nhau.`,
           R`Hình chữ nhật có $4$ góc vuông.`,
           R`Mọi hình chữ nhật đều là hình vuông.`,
         ],

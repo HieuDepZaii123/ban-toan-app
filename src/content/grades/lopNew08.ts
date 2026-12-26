@@ -155,7 +155,7 @@ export const lop8PhanThuc: GradeChapter = chuong("phan-thuc-8", "Phép tính v�
       luyen(R`Tính $\frac{3}{x}\cdot\frac{x^2}{6}$ với $x\neq 0$.`, R`Kết quả là $\frac{x}{2}$.`, [{ expr: "simplify(3/x*x**2/6)", expect: "x/2" }], R`Tích là $\frac{3x^2}{6x}$, rút gọn $3$ và $x$ được $\frac{x}{2}$.`),
       luyen(R`Tính $\frac{x+1}{x}:\frac{x+1}{2}$ với $x\neq 0$ và $x\neq -1$.`, R`Kết quả là $\frac{2}{x}$.`, [{ expr: "simplify(((x+1)/x)/((x+1)/2))", expect: "2/x" }], R`Nhân với nghịch đảo: $\frac{x+1}{x}\cdot\frac{2}{x+1}=\frac{2}{x}$ sau khi rút gọn $x+1$.`),
       luyen(R`Tính $\frac{x^2-1}{x}\cdot\frac{x}{x+1}$ với $x\neq 0$ và $x\neq -1$.`, R`Kết quả là $x-1$.`, [{ expr: "simplify((x**2-1)/x*x/(x+1))", expect: "x-1" }], R`Phân tích $x^2-1=(x-1)(x+1)$, rút gọn $x$ và $x+1$ thì còn lại $x-1$.`),
-      chon(R`Vy tính $\frac{x}{2}:\frac{x}{4}$ và viết $\frac{x}{2}\cdot\frac{x}{4}=\frac{x^2}{8}$. Lỗi sai nằm ở đâu?`,
+      chon(R`Vy tính $\frac{x}{2}:\frac{x}{4}$ với $x\neq0$ và viết $\frac{x}{2}\cdot\frac{x}{4}=\frac{x^2}{8}$. Lỗi sai nằm ở đâu?`,
         [R`Phải nhân với phân thức nghịch đảo $\frac{4}{x}$, kết quả là $2$.`, R`Phải nhân với $\frac{-x}{4}$, kết quả là $-2$.`, R`Không có lỗi, vì chia hay nhân đều cho $\frac{x^2}{8}$.`],
         [{ expr: "simplify((x/2)/(x/4))", expect: "2" }],
         R`Chia cho một phân thức là nhân với phân thức nghịch đảo, tức là đổi chỗ tử và mẫu: $\frac{x}{2}\cdot\frac{4}{x}=2$.`),

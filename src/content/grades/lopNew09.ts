@@ -108,7 +108,7 @@ export const viTriDuongThangDuongTron: GradeLesson = bai(
 export const viTriHaiDuongTron: GradeLesson = bai(
   "vi-tri-hai-dtron",
   "Vị trí tương đối của hai đường tròn",
-  R`Cho hai đường tròn $(O;R)$ và $(O';r)$ với $R\ge r$ và khoảng cách hai tâm $d=OO'$. Hai đường tròn ngoài nhau khi $d>R+r$ và tiếp xúc ngoài khi $d=R+r$. Chúng cắt nhau tại hai điểm khi $R-r<d<R+r$. Chúng tiếp xúc trong khi $d=R-r$ và đựng nhau khi $d<R-r$.`,
+  R`Cho hai đường tròn $(O;R)$ và $(O';r)$ với $R>r$ và khoảng cách hai tâm $d=OO'$ (nếu $R=r$ và $d=0$ thì hai đường tròn trùng nhau). Hai đường tròn ngoài nhau khi $d>R+r$ và tiếp xúc ngoài khi $d=R+r$. Chúng cắt nhau tại hai điểm khi $R-r<d<R+r$. Chúng tiếp xúc trong khi $d=R-r$ và đựng nhau khi $d<R-r$ (kể cả khi $d=0$, hai đường tròn đồng tâm).`,
   [
     vd(
       R`Hai đường tròn $(O;5)$ và $(O';3)$ có $OO'=8$. Xác định vị trí tương đối của chúng.`,

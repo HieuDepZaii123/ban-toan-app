@@ -59,7 +59,7 @@ export const gNew09En: Record<string, LessonEn> = {
     ],
   },
   "vi-tri-hai-dtron": {
-    s: R`Given circles $(O;R)$ and $(O';r)$ with $R\ge r$ and distance between centres $d=OO'$. The circles are apart when $d>R+r$ and externally tangent when $d=R+r$. They meet at two points when $R-r<d<R+r$. They are internally tangent when $d=R-r$, and one lies inside the other when $d<R-r$.`,
+    s: R`Given circles $(O;R)$ and $(O';r)$ with $R>r$ and distance between centres $d=OO'$ (if $R=r$ and $d=0$ the circles coincide). The circles are apart when $d>R+r$ and externally tangent when $d=R+r$. They meet at two points when $R-r<d<R+r$. They are internally tangent when $d=R-r$, and one lies inside the other when $d<R-r$ (including $d=0$, concentric circles).`,
     w: R`A common point of the two circles is at distance $R$ from $O$ and $r$ from $O'$, so $O$, $O'$ and that point form a triangle or lie on one line. The triangle inequality gives $R-r\le d\le R+r$, with equality when the circles are tangent.`,
     p: R`Mixing up internal and external tangency. External tangency uses the sum of the radii, and internal tangency uses the difference of the radii.`,
     ex: [

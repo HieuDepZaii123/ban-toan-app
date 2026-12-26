@@ -57,7 +57,7 @@ export const lop6TapHop: GradeChapter = chuong("tap-hop-6", "Tập hợp và cá
       num(luyen(R`Số La Mã XXVII có giá trị bằng bao nhiêu?`, R`Giá trị bằng $27$.`, [{ expr: "10+10+5+1+1", expect: "27" }], R`Hai kí hiệu X là $20$, kí hiệu V là $5$, hai kí hiệu I là $2$, và $20+5+2=27$.`), 27),
       num(luyen(R`Từ ba chữ số $0$, $4$, $7$, mỗi chữ số dùng một lần, lập số có ba chữ số lớn nhất. Đó là số nào?`, R`Đó là số $740$.`, [{ expr: "7*100+4*10+0", expect: "740" }], R`Chữ số lớn nhất đặt ở hàng trăm, rồi đến chữ số lớn nhì ở hàng chục, nên số lớn nhất là $740$.`), 740),
       tf(luyen(R`Về số La Mã. Xét tính đúng sai của từng ý.`, R`Ý a sai, ý b đúng, ý c đúng, ý d sai.`, [{ expr: "5-1", expect: "4" }, { expr: "10+(10-1)", expect: "19" }, { expr: "10+10+10", expect: "30" }], R`IV bằng $5-1=4$ chứ không bằng $6$. XIX bằng $10+9=19$ và XXX bằng $30$. Số $4$ viết là IV, không viết IIII.`),
-        [R`IV bằng $6$.`, R`XIX bằng $19$.`, R`Số $30$ viết là XXX.`, R`Cách viết đúng của số $4$ là IIII.`], [false, true, true, false]),
+        [R`IV bằng $6$.`, R`XIX bằng $19$.`, R`Số $30$ viết là XXX.`, R`Theo quy tắc trong sách giáo khoa, cách viết đúng của số $4$ là IIII.`], [false, true, true, false]),
     ]),
 ]);
 
@@ -123,13 +123,13 @@ export const lop6HinhPhang: GradeChapter = chuong("hinh-phang-6", "Các hình ph
         ],
         R`Ta có $OA=8$ cm và $OB=5$ cm.`,
         [{ expr: "Rational(16,2)", expect: "8" }, { expr: "Rational(10,2)", expect: "5" }]),
-      vd(R`Hình thoi $ABCD$ có $AB=7$ cm, đường chéo $AC=10$ cm và $BD=12$ cm. Tính chu vi và diện tích.`,
+      vd(R`Hình thoi $ABCD$ có $AB=13$ cm, đường chéo $AC=24$ cm và $BD=10$ cm. Tính chu vi và diện tích.`,
         [
-          buoc(R`Bốn cạnh bằng nhau nên chu vi là $4\cdot 7=28$ cm.`, R`Hình thoi có bốn cạnh bằng nhau.`),
-          buoc(R`Diện tích là $10\cdot 12:2=60$ xăng-ti-mét vuông.`, R`Diện tích hình thoi bằng nửa tích hai đường chéo.`),
+          buoc(R`Bốn cạnh bằng nhau nên chu vi là $4\cdot 13=52$ cm.`, R`Hình thoi có bốn cạnh bằng nhau.`),
+          buoc(R`Diện tích là $24\cdot 10:2=120$ xăng-ti-mét vuông.`, R`Diện tích hình thoi bằng nửa tích hai đường chéo.`),
         ],
-        R`Chu vi hình thoi là $28$ cm và diện tích là $60$ xăng-ti-mét vuông.`,
-        [{ expr: "4*7", expect: "28" }, { expr: "Rational(10*12,2)", expect: "60" }]),
+        R`Chu vi hình thoi là $52$ cm và diện tích là $120$ xăng-ti-mét vuông.`,
+        [{ expr: "4*13", expect: "52" }, { expr: "Rational(24*10,2)", expect: "120" }]),
     ],
     [
       num(luyen(R`Hình bình hành $ABCD$ có hai đường chéo cắt nhau tại $O$ và $AC=18$ cm. Độ dài $OA$ bằng bao nhiêu xăng-ti-mét?`, R`Độ dài $OA$ bằng $9$ cm.`, [{ expr: "Rational(18,2)", expect: "9" }], R`Điểm $O$ là trung điểm của $AC$ nên $OA=18:2=9$.`), 9),
