@@ -316,20 +316,22 @@ export function geometry(kind: LeanKind, points: XY[], snapshot = false) {
       nz(a,b); nz(c,d);
       return result((kind === "half" ? "4 * " : "") + ab + " = " + dist(c,d,ty));
     case "cyclic": case "ptolemy": {
-      distinct(a,b,c,d); triangle(a,b,c);
       const z = sub(d,a,ty);
       const cyclic = ab + " * " + det(v,z,ty) + " - " + ac + " * " + det(u,z,ty) + " + " + norm(z,ty) + " * " + det(u,v,ty) + " = " + zero;
-      if (kind === "cyclic") return result(cyclic);
-      // A squared identity alone also admits a difference of products.
-      // boardSource rejects construction scope here because it lacks order.
-      const turns = [area(a,b,c,ty),area(b,c,d,ty),area(c,d,a,ty),area(d,a,b,ty)];
-      for (const s of turns.slice(1)) domain.add("0 < " + E(turns[0] + " * " + s));
+      if (kind === "cyclic" || !snapshot) {
+        distinct(a,b,c,d); triangle(a,b,c);
+        // lean/Ptolemy.lean proves that for convex order, equality is
+        // equivalent to this determinant vanishing. Prove it from the
+        // construction; never assume it or infer the order in a field.
+        return result(cyclic);
+      }
+      // For ANY four coordinates use both conditions of the same theorem.
+      // Non-strict sign includes zero lengths. A negative sign excludes
+      // the other branch even if the four points lie on one circle.
       const y = E(ab + " * " + dist(c,d,ty)), z2 = E(norm(z,ty) + " * " + bc);
       const x = E("(" + ac + " * " + dist(b,d,ty) + " - " + y + " - " + z2 + ")");
-      const squared = x + "^2 = 4 * " + y + " * " + z2;
-      // result normalizes equations only. Keep positivity as a separate claim.
-      const goal = result(cyclic, squared);
-      goal.claims.push("0 < " + x);
+      const goal = result(cyclic);
+      goal.claims.push("0 ≤ " + x);
       return goal;
     }
     case "concurrent": return result(concurrent(a,b,c,d,e,f));

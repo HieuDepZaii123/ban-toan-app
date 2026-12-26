@@ -504,6 +504,10 @@ function Verdict({
   const base=useMemo(()=>examine(kind,path,links,db),[kind,path,links,db]);
   const found=deep?.signature===signature?deep.plan:null;
   const result=found&&base?{...base,status:"proved" as const,synthetic:found.steps,auxiliary:found}:base;
+  // The classical proof panel needs a convex quadrilateral. The general
+  // inequality and the exact equality test need only four points.
+  if (!result && kind === "ptolemy" && path.length === 4)
+    return <LeanFigureCheck kind={kind} path={path} links={links} points={allPoints}/>;
   if (!result)
     return (
       <p role="status">
