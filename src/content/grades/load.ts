@@ -8,9 +8,9 @@ import type { GradeBook } from "./types.ts";
  * trang một lớp chỉ tải đúng lớp đó thay vì cả mười hai sách (~230 KB).
  */
 const loaders: Record<number, () => Promise<GradeBook>> = {
-  1: () => import("./lop01.ts").then((mod) => mod.lop01),
-  2: () => import("./lop02.ts").then((mod) => mod.lop02),
-  3: () => import("./lop03.ts").then((mod) => mod.lop03),
+  1: () => import("./lop01.extended.ts").then((mod) => mod.lop01),
+  2: () => import("./lop02.extended.ts").then((mod) => mod.lop02),
+  3: () => import("./lop03.extended.ts").then((mod) => mod.lop03),
   4: () => import("./lop04.ts").then((mod) => mod.lop04),
   5: () => import("./lop05.ts").then((mod) => mod.lop05),
   6: () => import("./lop06.ts").then((mod) => mod.lop06),
