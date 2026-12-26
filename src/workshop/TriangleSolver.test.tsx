@@ -27,3 +27,16 @@ test("shows extra lines on the figure and explains impossible input", () => {
   fireEvent.change(screen.getByLabelText("Góc A (độ)"), { target: { value: "" } });
   expect(screen.getByRole("status")).toHaveTextContent("Cần nhập đúng ba yếu tố");
 });
+
+test("draws the altitude from A perpendicular to BC", () => {
+  render(<TriangleSolver />);
+  fireEvent.click(screen.getByRole("button", { name: "Ba cạnh 3, 4, 5" }));
+  const svg = screen.getByRole("img");
+  const [A, B, C] = svg.querySelector("polygon")!.getAttribute("points")!.split(" ").map((p) => p.split(",").map(Number)) as [number[], number[], number[]];
+  const line = svg.querySelector("line.tri-h")!;
+  const n = ["x1", "y1", "x2", "y2"].map((k) => Number(line.getAttribute(k)));
+  expect(Math.hypot(n[0]! - A[0]!, n[1]! - A[1]!)).toBeLessThan(1e-6);
+  const dot = (n[2]! - n[0]!) * (C[0]! - B[0]!) + (n[3]! - n[1]!) * (C[1]! - B[1]!);
+  expect(Math.abs(dot)).toBeLessThan(1e-6);
+  expect(Math.hypot(n[2]! - n[0]!, n[3]! - n[1]!)).toBeGreaterThan(1);
+});

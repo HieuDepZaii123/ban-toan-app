@@ -51,12 +51,18 @@ const PAD = 34;
 
 function Drawing({ t, layers, label }: { t: Solution; layers: Set<Layer>; label: string }) {
   const v = vertices(t);
-  const pts = [v.A, v.B, v.C];
+  const pts: Pt[] = [v.A, v.B, v.C];
+  // Khi hiện đường tròn ngoại tiếp, khung hình phải chứa cả đường tròn.
+  const model = layers.has("O") ? triangleCenters(v.A, v.B, v.C) : null;
+  if (model) {
+    const R = t.extras.R;
+    pts.push({ x: model.O.x - R, y: model.O.y - R }, { x: model.O.x + R, y: model.O.y + R });
+  }
   const xs = pts.map((p) => p.x);
   const ys = pts.map((p) => p.y);
   const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-  let scale = Math.min((W - 2 * PAD) / (x1 - x0 || 1), (H - 2 * PAD) / (y1 - y0 || 1));
-  if (layers.has("O")) scale = Math.min(scale, (Math.min(W, H) / 2 - 8) / t.extras.R);
+  const pad = model ? 8 : PAD;
+  const scale = Math.min((W - 2 * pad) / (x1 - x0 || 1), (H - 2 * pad) / (y1 - y0 || 1));
   const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
   const P = (p: Pt): Pt => ({ x: W / 2 + (p.x - cx) * scale, y: H / 2 - (p.y - cy) * scale });
   const A = P(v.A), B = P(v.B), C = P(v.C);
@@ -84,7 +90,7 @@ function Drawing({ t, layers, label }: { t: Solution; layers: Set<Layer>; label:
     [C, A, B, t.C],
   ];
   const lines: { p: Pt; q: Pt; cls: string }[] = [];
-  if (layers.has("h")) for (const [p, q, r] of corners) lines.push({ p, q: foot(p, q, r), cls: "tri-h" });
+  if (layers.has("h")) for (const [p, q, r] of corners) lines.push({ p, q: foot(q, r, p), cls: "tri-h" });
   if (layers.has("m")) for (const [p, q, r] of corners) lines.push({ p, q: midpoint(q, r), cls: "tri-m" });
   if (layers.has("l"))
     for (const [p, q, r] of corners) {
