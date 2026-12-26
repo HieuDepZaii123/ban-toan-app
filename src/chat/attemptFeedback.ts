@@ -1,6 +1,25 @@
 import {taskData,type Level,type Skill} from "./adaptiveTasks.ts";
 import {same,exact,type Exact} from "./exactNumber.ts";
-import {explain, type Cue} from "./misconceptions.ts";
+import type {Cue} from "./misconceptions.ts";
+
+// Practice has a single graded input. Keep questions about the analogy in free chat.
+export function ruleReminder(idea:Cue,en:boolean){
+  const tr=(vi:string,eng:string)=>en?eng:vi;
+  switch(idea){
+    case "denominators":return tr("Mẫu số cho biết kích thước mỗi phần. Hai nửa ghép thành một chiếc bánh, trong khi cộng cả tử và mẫu sẽ cho hai phần tư. Hãy đổi về các phần cùng cỡ rồi cộng tử.",
+      "The denominator sets the size of each piece. Two halves make a whole cake, yet adding tops and bottoms gives two quarters. Match the piece sizes, then add the numerators.");
+    case "replacement":return tr("Viên vừa rút không trở lại túi. Bớt một ở tổng số bi và ở số bi của màu vừa rút.",
+      "The ball stays out of the bag. Reduce both the total and the count of the colour drawn by one.");
+    case "balance":return tr("Chuyển một số hạng là cộng số đối của nó vào cả hai vế để giữ nguyên nghiệm.",
+      "Moving a term means adding its opposite to both sides to preserve the solutions.");
+    case "triangle":return tr("Ba góc trong tam giác phẳng ghép thành góc bẹt 180°. Một vòng tròn mới là 360°.",
+      "A plane triangle's interior angles make a straight angle of 180°. A full turn measures 360°.");
+    case "derivative":return tr("Đồ thị hàm hằng nằm ngang nên độ dốc bằng 0. Chú ý phân biệt số hạng cộng thêm và hệ số nhân.",
+      "A constant function has a horizontal graph with zero slope. Distinguish an added constant from a constant factor.");
+    case "square":return tr("Khi bình phương một tổng, nhân hai ngoặc giống nhau để giữ cả hai tích chéo.",
+      "When squaring a sum, multiply two identical brackets so you include both cross terms.");
+  }
+}
 
 export function relevant(idea:Cue,skill:Skill,level:Level){
   switch(idea){
@@ -30,16 +49,16 @@ export function attemptFeedback(skill:Skill,level:Level,draw:number,value:Exact,
         "Kết quả khớp với phép cộng. Bớt đi một số dương phải làm số ban đầu nhỏ hơn. Em thử đếm lùi nhé.",
         "That matches addition. Taking away a positive amount should leave less. Try counting back.");
       if(level===3 && is(3*a+b))return cue("unfinished",
-        "Em đã có tổng hai số đầu. Dấu trừ ở cuối còn yêu cầu bớt đi bao nhiêu?",
-        "You have the first sum. How much does the last minus sign tell you to remove?");
+        "Em đã có tổng hai số đầu. Hãy bớt đi số cuối để hoàn thành phép tính.",
+        "You have the first sum. Subtract the last number to finish.");
       break;
     case "fractions":
       if(level===1 && is(a,c))return cue("eaten",
-        "Phân số này chỉ phần đã ăn. Cả thanh gồm phần đã ăn và phần còn lại. Em đếm được mấy phần chưa ăn?",
-        "That fraction describes the part eaten. Both parts make the whole bar. How many pieces are left?");
+        "Phân số này chỉ phần đã ăn. Em đếm số phần chưa ăn rồi chia cho tổng số phần ban đầu nhé.",
+        "That fraction describes the part eaten. Divide the number of pieces left by the original total.");
       if(level===2 && is(2,3*a))return cue("denominators",
-        "Kết quả khớp với cách cộng cả tử và mẫu. "+explain("denominators",false),
-        "That matches adding both tops and bottoms. "+explain("denominators",true));
+        "Kết quả khớp với cách cộng cả tử và mẫu. "+ruleReminder("denominators",false),
+        "That matches adding both tops and bottoms. "+ruleReminder("denominators",true));
       if(level===2 && is(2,2*a))return cue("scale",
         "Kết quả khớp với việc đổi mẫu mà giữ tử đầu. Chia đôi mỗi phần thì cần gấp đôi số phần để giữ nguyên lượng. Em đổi lại phân số đầu nhé.",
         "This fits changing the first denominator alone. Halving the piece size doubles the number needed for the same amount. Rewrite the first fraction.");
@@ -52,11 +71,11 @@ export function attemptFeedback(skill:Skill,level:Level,draw:number,value:Exact,
         "Kết quả khớp với việc cộng thêm lần nữa. Muốn bỏ số hạng cộng, cần làm phép ngược lại ở cả hai vế. Em thử thay kết quả vào đề nhé.",
         "This fits adding again. Undo addition with its inverse on both sides. Try substituting your value.");
       if(level===2 && is(a*b))return cue("coefficient",
-        "Đây là giá trị của cả tích, còn đề hỏi một thừa số. Em chia hai vế cho hệ số nào để còn lại x?",
-        "That is the entire product. You need one factor. Which coefficient should you divide both sides by to isolate x?");
+        "Đây là giá trị của cả tích, còn đề hỏi một thừa số. Chia hai vế cho hệ số của x để tách x.",
+        "That is the entire product. Divide both sides by the coefficient of x to isolate x.");
       if(level===3 && is(-1,b))return cue("collect",
-        "Kết quả khớp với việc bỏ qua x ở vế phải. Trừ x ở cả hai vế thì hệ số bên trái thay đổi thế nào?",
-        "This fits omitting the x on the right. How does subtracting x on both sides change the left coefficient?");
+        "Kết quả khớp với việc bỏ qua x ở vế phải. Trừ x ở cả hai vế làm hệ số bên trái giảm một.",
+        "This fits omitting the x on the right. Subtracting x on both sides reduces the left coefficient by one.");
       if(same(value,exact(-answer.n,answer.d)))return cue("sign",
         "Kiểm tra dấu khi chuyển vế. Cộng số đối ở cả hai vế giúp giữ nguyên đẳng thức. Em thử thay số vừa nhập vào đề nhé.",
         "Check the sign. Adding the opposite on both sides preserves equality. Substitute your value to check.");
@@ -69,25 +88,25 @@ export function attemptFeedback(skill:Skill,level:Level,draw:number,value:Exact,
         "Đó là tổng hai góc đã biết. Tổng ấy cộng với góc cần tìm phải bằng một góc bẹt. Em còn thiếu bao nhiêu độ?",
         "That is the sum of the given angles. Together with the missing angle it makes a straight angle. How many degrees remain?");
       if(level===2 && is(180-u))return cue("bothBase",
-        "Đó là tổng hai góc đáy. Tam giác cân có hai góc đáy bằng nhau. Em chia tổng ấy thành mấy phần bằng nhau?",
-        "That is the total for both base angles. They are equal in an isosceles triangle. How many equal shares do you need?");
+        "Đó là tổng hai góc đáy. Vì hai góc đáy bằng nhau, em chia đều tổng ấy cho hai góc nhé.",
+        "That is the total for both base angles. They are equal, so split the total evenly between them.");
       if(level===3 && is(3*(180-v),5))return cue("larger",
-        "Kết quả ứng với ba phần, tức góc lớn hơn. Trong tỉ lệ 2 và 3, góc nhỏ hơn chiếm mấy phần?",
-        "That is three shares, the larger angle. In a ratio of 2 to 3, how many shares belong to the smaller angle?");
+        "Kết quả ứng với ba phần, tức góc lớn hơn. Góc nhỏ chiếm hai phần trong tổng năm phần.",
+        "That is three shares, the larger angle. The smaller one takes two of the five shares.");
       break;
     case "probability":
       if(level===1 && is(a,b))return cue("odds",
-        "Kết quả bằng tỉ số bi đỏ trên bi xanh. Mỗi viên đều có thể được chọn. Mẫu số cần đếm những viên nào?",
-        "That is the ratio of red to blue. Every ball can be drawn. Which balls should the denominator count?");
+        "Kết quả bằng tỉ số bi đỏ trên bi xanh. Vì viên nào cũng có thể được chọn, mẫu số phải tính cả hai màu.",
+        "That is the ratio of red to blue. Every ball can be drawn, so count both colours in the denominator.");
       if(level===2 && is(a,c))return cue("replacement",
-        "Đây là xác suất trước lần rút đầu. "+explain("replacement",false),
-        "That is the initial probability. "+explain("replacement",true));
+        "Đây là xác suất trước lần rút đầu. "+ruleReminder("replacement",false),
+        "That is the initial probability. "+ruleReminder("replacement",true));
       if(level===2 && is(a-1,c))return cue("total",
-        "Kết quả khớp với việc chỉ bớt ở tử. Viên đỏ vừa lấy cũng nằm trong tổng ban đầu. Trong túi còn mấy viên?",
-        "This fits reducing only the numerator. The red ball was part of the original total too. How many balls remain?");
+        "Kết quả khớp với việc chỉ bớt ở tử. Viên đỏ vừa lấy cũng nằm trong tổng ban đầu nên mẫu số cũng giảm một.",
+        "This fits reducing only the numerator. The red ball was part of the original total so the denominator decreases too.");
       if(level===3 && is(a*b,c*(c-1)))return cue("order",
-        "Kết quả đúng cho một thứ tự màu. Hai lần rút khác màu cũng có thể bắt đầu bằng màu kia. Em còn cần tính trường hợp nào?",
-        "That covers one colour order. A different-colour pair can also start with the other colour. Which case is missing?");
+        "Kết quả đúng cho một thứ tự màu. Hai lần rút khác màu cũng có thể bắt đầu bằng màu kia. Em cộng thêm xác suất của thứ tự còn lại nhé.",
+        "That covers one colour order. A different-colour pair can also start with the other colour. Add that probability too.");
       if(value.n<0n||value.n>value.d)return cue("range",
         "Xác suất nằm trong đoạn từ 0 đến 1. Em kiểm tra xem mình đã nhập phần trăm kèm dấu % chưa nhé.",
         "Probability is between 0 and 1. If you meant a percentage, did you include %?");
@@ -111,10 +130,10 @@ export function attemptFeedback(skill:Skill,level:Level,draw:number,value:Exact,
         "Kết quả khớp với việc chỉ giảm số mũ. Khi đạo hàm một lũy thừa, số mũ cũ còn trở thành hệ số. Em thử viết lại đạo hàm nhé.",
         "That fits reducing the power alone. The old exponent also becomes a factor. Write the derivative again.");
       if(level===2 && is(2*b*a))return cue("minusX",
-        "Đây là phần đóng góp của số hạng bậc hai. Khi x tăng một đơn vị, số hạng −x thay đổi bao nhiêu?",
-        "This covers the quadratic term. When x increases by one, how much does the term −x change?");
+        "Đây là phần đóng góp của số hạng bậc hai. Khi x tăng một đơn vị, số hạng −x giảm một. Em tính thêm độ dốc này nhé.",
+        "This covers the quadratic term. When x increases by one, the term −x falls by one. Include its slope too.");
       if(level===3 && is(3*a*a))return cue("inner",
-        "Kết quả khớp với đạo hàm của riêng x³. Hằng số nằm bên trong ngoặc được lập phương. Em cần bình phương cả biểu thức nào?",
-        "That matches differentiating x³ alone. The constant is inside the cube. Which entire expression needs squaring?");
+        "Kết quả khớp với đạo hàm của riêng x³. Hằng số nằm bên trong ngoặc được lập phương nên em giữ cả ngoặc khi giảm số mũ.",
+        "That matches differentiating x³ alone. The constant is inside the cube, so keep the whole bracket when reducing the exponent.");
   }
 }

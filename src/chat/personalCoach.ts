@@ -1,7 +1,7 @@
 import { identify, levels, rules, skills, task, topics, type Level, type Skill } from "./adaptiveTasks.ts";
 import { exact, readNumber, same, tex } from "./exactNumber.ts";
-import { attemptFeedback, relevant } from "./attemptFeedback.ts";
-import { classifyIdea, writtenIdea, explain } from "./misconceptions.ts";
+import { attemptFeedback, relevant, ruleReminder } from "./attemptFeedback.ts";
+import { classifyIdea, writtenIdea } from "./misconceptions.ts";
 
 export const storageKey="ban-toan-coach-v1";
 type Track={level:Level; recent:string; run:number; draw:number};
@@ -154,7 +154,7 @@ export function coach(p:Profile, round:Round|undefined, input:string, activity:s
   const value=percent && parsed?exact(parsed.n,parsed.d*100n):parsed;
   const idea=!hint&&!value?(writtenIdea(input)??classifyIdea(input)):undefined;
   if(idea && relevant(idea,key,current.level)){
-    return make({...r,helped:true},[tr("Cùng kiểm tra quy tắc em vừa nêu. ","Let's check that rule. ")+explain(idea,en),
+    return make({...r,helped:true},[tr("Cùng kiểm tra quy tắc em vừa nêu. ","Let's check that rule. ")+ruleReminder(idea,en),
       tr("Chưa tính điểm. Nhập đáp số cho bài này · ","Not scored. Enter the result for this problem · ")+q.question].join("\n"));
   }
   if(!hint&&!value)return make(r,tr("Chưa chấm. Nhập một số hoặc phân số có mẫu khác 0. Để hỏi đề riêng, chọn Trả lời câu hỏi.",

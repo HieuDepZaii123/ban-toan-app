@@ -75,7 +75,10 @@ test("requires independent evidence, resets by topic, accepts equivalent values"
   send("Phân số");
   expect(send("1/0").profile.tracks.fractions?.recent).toBe("");
   expect(send("Em cộng cả tử và mẫu").reply).toContain("kích thước");
-  expect(send("1/3").reply).toContain("Một khả năng");
+  const wrong=send("1/3").reply;
+  expect(wrong).toContain("Một khả năng");
+  expect(wrong).not.toContain("mấy chiếc bánh?");
+  expect(wrong).toContain("hai phần tư");
   expect(send("2/6").reply).not.toContain("Hai bài khác nhau");
   expect(send("0,75").reply).toContain("sửa được");
   send("Bài tiếp");
