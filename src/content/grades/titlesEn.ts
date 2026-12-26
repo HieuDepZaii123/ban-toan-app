@@ -513,6 +513,23 @@ export const titlesEn: Record<string, string> = {
   "12/co-dieu-kien": "Conditional probability",
   "12/toan-phan": "The law of total probability",
   "12/bayes": "Bayes' theorem",
+  "1/c/so-20": "Numbers to 20, adding and subtracting within 20",
+  "1/so-11-20": "Numbers from 11 to 20",
+  "1/cong-tru-20": "Adding and subtracting within 20",
+  "1/c/hinh-vi-tri-1": "Solids, length and position",
+  "1/khoi-hop-lap-phuong": "Cuboids and cubes",
+  "1/dai-ngan": "Longer and shorter",
+  "1/vi-tri": "Position: above, below, left and right",
+  "2/c/duong-2": "Straight lines, curves and three collinear points",
+  "2/duong-thang-cong": "Straight lines and curves",
+  "2/ba-diem-thang-hang": "Three points on a line",
+  "2/ngay-thang": "Days, months and reading a calendar",
+  "3/c/goc-hinh-3": "Right angles, rectangles and squares",
+  "3/goc-vuong": "Right angles and angles that are not right",
+  "3/hinh-chu-nhat-vuong": "Rectangles and squares",
+  "3/gap-giam": "Multiplying a number several times and dividing it several times",
+  "3/bieu-thuc": "Number expressions and the order of operations",
+  "3/nhiet-do": "Temperature",
 };
 
 /** Tên theo ngôn ngữ đang chọn; thiếu bản tiếng Anh thì giữ tiếng Việt. */

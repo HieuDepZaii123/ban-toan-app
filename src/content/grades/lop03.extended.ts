@@ -1,6 +1,7 @@
 import { lop03 as source } from "./lop03.ts";
 import { extendBook, lessonReader, moveChapterAfter } from "./merge.ts";
 import { lop3BaiToan } from "./lopExtraPrimary.ts";
+import { applyNew03 } from "./lopNew03.ts";
 import type { GradeBook, GradeDrill } from "./types.ts";
 import { bai, buoc, chuong, luyen, vd } from "./types.ts";
 
@@ -599,7 +600,7 @@ function themBaiNam(book: GradeBook): GradeBook {
 }
 
 /** Chương bài toán bổ sung nằm cuối sách của lớp. */
-export const lop03: GradeBook = moveChapterAfter(themBaiNam(themBaiLuyen(extendBook(source, {
+export const lop03: GradeBook = applyNew03(moveChapterAfter(themBaiNam(themBaiLuyen(extendBook(source, {
   ...lop03Base,
   chapters: [...lop03Base.chapters, lop3BaiToan],
-}))), "so-sanh", "so-100000");
+}))), "so-sanh", "so-100000"));

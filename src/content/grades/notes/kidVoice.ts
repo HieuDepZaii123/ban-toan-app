@@ -1,3 +1,6 @@
+import { kidNew01 } from "../lopNew01.ts";
+import { kidNew02 } from "../lopNew02.ts";
+import { kidNew03 } from "../lopNew03.ts";
 /**
  * Tóm tắt bài lớp 1–3 viết cho trẻ nhỏ: câu ngắn, ví dụ bằng đồ vật quen thuộc, nói rõ vì sao.
  * Thay cho tóm tắt gọn của sách khi hiển thị và khi đọc to. Khóa là "<lớp>/<mã bài>".
@@ -78,4 +81,7 @@ export const kidSummaries: Record<string, string> = {
   "2/chia-deu": R`Chia đều là chia thành các phần bằng nhau, mỗi phần giống hệt nhau. Có $10$ cái kẹo chia cho $2$ bạn thì mỗi bạn được $10:2=5$ cái. Muốn kiểm tra, nhân lại: $2\times5=10$.`,
   "3/rut-ve-don-vi": R`Biết giá của nhiều món, hãy tìm giá của một món trước. Mua $4$ quyển vở hết $24$ nghìn đồng thì một quyển là $24:4=6$ nghìn đồng. Rồi mua $7$ quyển thì hết $6\times7=42$ nghìn đồng.`,
   "3/hai-buoc": R`Có bài phải làm hai phép tính, làm lần lượt từng phép. Có $45$ kg gạo, bán $18$ kg rồi $15$ kg. Bước một: đã bán $18+15=33$ kg. Bước hai: còn $45-33=12$ kg.`,
+  ...kidNew01,
+  ...kidNew02,
+  ...kidNew03,
 };

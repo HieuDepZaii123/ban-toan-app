@@ -1,6 +1,7 @@
 import { lop02 as source } from "./lop02.ts";
 import { extendBook, lessonReader } from "./merge.ts";
 import { lop2BaiToan } from "./lopExtraPrimary.ts";
+import { applyNew02 } from "./lopNew02.ts";
 import type { GradeBook, GradeDrill } from "./types.ts";
 import { bai, buoc, chuong, luyen, vd } from "./types.ts";
 
@@ -530,7 +531,7 @@ function themBaiNam(book: GradeBook): GradeBook {
 }
 
 /** Chương bài toán bổ sung nằm cuối sách của lớp. */
-export const lop02: GradeBook = themBaiNam(themBaiLuyen(extendBook(source, {
+export const lop02: GradeBook = applyNew02(themBaiNam(themBaiLuyen(extendBook(source, {
   ...lop02Base,
   chapters: [...lop02Base.chapters, lop2BaiToan],
-})));
+}))));
