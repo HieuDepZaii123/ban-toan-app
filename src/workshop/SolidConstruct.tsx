@@ -9,6 +9,7 @@ import { fourPoints, inPlane, linePlane, planeFrom3, planeIntersection, type Pla
 import { SpaceReview } from "./ReasoningPanel.tsx";
 import { QuadReview } from "./QuadReview.tsx";
 import { SpacePtolemy } from "./LeanFigureCheck.tsx";
+import { prepareLean } from "./leanCheck.ts";
 import { classifyQuad } from "./quadrilateral.ts";
 import { pyramid } from "./space.ts";
 type Mode = "mp" | "tuyến" | "giao" | "check" | "pyramid";
@@ -282,6 +283,7 @@ export function SolidConstruct() {
             type="button"
             aria-pressed={mode === item}
             onClick={() => {
+              if (item === "check") void prepareLean();
               setMode(item);
               setPractice(null);
               check([]);

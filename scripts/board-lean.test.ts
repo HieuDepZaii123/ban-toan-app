@@ -37,6 +37,12 @@ try{
   function vimOrigin(){return new URL(vite.resolvedUrls!.local[0]!).origin}
   const post=(data:unknown,from=origin)=>fetch(origin+"/api/board-lean",{method:"POST",headers:{origin:from,"Content-Type":"application/json"},body:JSON.stringify(data)});
   assert.equal((await post(sample,"https://example.org")).status,403);
+  const warm = (from:string,body?:string) => fetch(origin+"/api/board-lean",{
+    method:"POST",headers:{origin:from,"Content-Type":"application/json","X-Lean-Prepare":"1"},body,
+  });
+  assert.equal((await warm("https://example.org")).status,403);
+  assert.equal((await warm(origin,"{}")).status,400);
+  assert.equal((await warm(origin)).status,204);
   for(const [kind,order,scope,verified] of [
     ["perpendicular","ABBC","construction",true],
     ["equal","ABAC","construction",false],

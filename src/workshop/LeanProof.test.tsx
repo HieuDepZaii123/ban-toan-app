@@ -6,11 +6,12 @@ import {SolidConstruct} from "./SolidConstruct.tsx";
 import {FigureProof} from "./FigureProof.tsx";
 import {LeanFigureCheck} from "./LeanFigureCheck.tsx";
 import {makeBoardRequest, prepareBoard} from "./boardRequest.ts";
-import {checkBoardLean, isLeanKind} from "./leanCheck.ts";
+import {checkBoardLean, isLeanKind, prepareLean} from "./leanCheck.ts";
 import {relations} from "./symbolic.ts";
 import type {Named, FigureLink} from "./linkedFigures.ts";
 
 afterEach(() => {
+  vi.unstubAllEnvs();
   vi.unstubAllGlobals();
 });
 
@@ -45,6 +46,19 @@ test("3D Ptolemy keeps heights, handles repeated points and resets stale results
   expect(screen.getByText("AB·AC = AA·BC + AC·AB")).toBeTruthy();
   fireEvent.click(screen.getByRole("button",{name:"Square example"}));
   expect(screen.getByText(/At the stored coordinates/).textContent).toContain(" = ");
+});
+
+test("preparing Lean sends no points, is throttled and does not replace verification", async () => {
+  vi.stubEnv("PROD",true);
+  const fetch = mockLean({scope:"snapshot",verified:true});
+  await prepareLean();
+  await prepareLean();
+  expect(fetch).toHaveBeenCalledTimes(1);
+  const [, init] = fetch.mock.calls[0] as unknown as [string,RequestInit];
+  expect(init.body).toBeUndefined();
+  expect(init.headers).toMatchObject({"X-Lean-Prepare":"1"});
+  expect(await checkBoardLean(makeBoardRequest("midpoint",points,[]))).toEqual({scope:"snapshot",status:"verified"});
+  expect(fetch).toHaveBeenCalledTimes(2);
 });
 
 test("offers Lean for all 34 board relations", () => {
