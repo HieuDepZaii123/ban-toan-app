@@ -4,8 +4,10 @@ import type { TopicKnowledge } from "../knowledge/types.ts";
 /** A Vietnamese string mapped to its English edition. Keys are the original text, so a missing key simply keeps Vietnamese. */
 export type EnDict = Record<string, string>;
 
+const YES_NO_EN: Record<string, string> = { "Có.": "Yes.", "Không.": "No." };
+
 export function enText(dict: EnDict | null | undefined, value: string): string {
-  return dict?.[value] ?? value;
+  return dict?.[value] ?? YES_NO_EN[value] ?? value;
 }
 
 function titleOf(dict: EnDict | null | undefined, item: { title: string; titleEn?: string }): string {

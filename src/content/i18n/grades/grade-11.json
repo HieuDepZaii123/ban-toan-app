@@ -440,5 +440,7 @@
 "Quy tắc nhân của hai biến cố độc lập là tích hai xác suất.": "The multiplication rule for two independent events is the product of their probabilities.",
 "Xác suất giao $\\frac{1}{10}$ và $P(B)=\\frac{1}{5}$. Nếu độc lập thì $P(A)$ bằng bao nhiêu?": "The probability of the intersection of $\\frac{1}{10}$ and $P(B)=\\frac{1}{5}$. If they are independent, what is $P(A)$?",
 "Xác suất $P(A)$ bằng $\\frac{1}{2}$.": "The probability $P(A)$ equals $\\frac{1}{2}$.",
-"Từ tích đã biết, chia cho xác suất khác $0$ để tìm thừa số còn lại.": "From the known product, divide by the probability not equal to $0$ to find the remaining factor."
+"Từ tích đã biết, chia cho xác suất khác $0$ để tìm thừa số còn lại.": "From the known product, divide by the probability not equal to $0$ to find the remaining factor.",
+"Có.": "Yes.",
+"Không.": "No."
 }

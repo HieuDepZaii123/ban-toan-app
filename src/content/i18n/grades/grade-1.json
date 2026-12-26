@@ -272,5 +272,7 @@
 "Ta tính được $4+6=10$.": "The calculation gives $4+6=10$.",
 "Cộng số thẻ của hai bạn lại. Ta tính được $2+4=6$.": "Add the two token counts together. The calculation gives $2+4=6$.",
 "Cộng số thẻ của hai bạn lại. Ta tính được $5+3=8$.": "Add the two token counts together. The calculation gives $5+3=8$.",
-"Cộng số thẻ của hai bạn lại. Ta tính được $4+6=10$.": "Add the two token counts together. The calculation gives $4+6=10$."
+"Cộng số thẻ của hai bạn lại. Ta tính được $4+6=10$.": "Add the two token counts together. The calculation gives $4+6=10$.",
+"Có.": "Yes.",
+"Không.": "No."
 }

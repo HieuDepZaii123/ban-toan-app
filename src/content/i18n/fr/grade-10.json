@@ -520,5 +520,7 @@
  "Sáu mặt đồng khả năng, ba mặt chẵn. Liệt kê mặt chẵn là $2, 4, 6$.": "Les six faces ont la même chance de sortir. Trois portent un nombre pair, à savoir $2, 4, 6$.",
  "Biến cố đối của $A$, ký hiệu $\\overline A$, xảy ra khi $A$ không xảy ra. Với không gian mẫu hữu hạn, $P(\\overline A)=1-P(A)$.": "L’événement contraire de $A$, noté $\\overline A$, se réalise quand $A$ ne se réalise pas. Dans un univers fini, on a $P(\\overline A)=1-P(A)$.",
  "Sau khi đã chọn trưởng nhóm, những bạn nào còn có thể làm phó nhóm?": "Qui peut encore devenir adjoint après le choix du responsable ?",
- "Với mỗi cách chọn trưởng nhóm, có bao nhiêu cách hoàn tất cặp trưởng và phó?": "Pour chaque responsable, combien de choix reste-t-il pour son adjoint ?"
+ "Với mỗi cách chọn trưởng nhóm, có bao nhiêu cách hoàn tất cặp trưởng và phó?": "Pour chaque responsable, combien de choix reste-t-il pour son adjoint ?",
+ "Có.": "Oui.",
+ "Không.": "Non."
 }
