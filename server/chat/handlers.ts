@@ -34,7 +34,7 @@ export type ChatEnv = {
 const DEVICE_ID = /^[A-Za-z0-9-]{8,64}$/;
 const MODES: readonly TutorMode[] = ["hint", "solve", "check"];
 /** Base64 length of a photo after the client shrinks it (~1600 px JPEG is 200–600 KB). */
-const MAX_IMAGE_CHARS = 2_000_000;
+export const MAX_IMAGE_CHARS = 2_000_000;
 const IMAGE_URL = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/]+={0,2})$/;
 
 /** A `data:image/...;base64,` URL from the client, or null when missing or not an accepted image. */
