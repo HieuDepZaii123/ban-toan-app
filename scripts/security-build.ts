@@ -10,6 +10,16 @@ if (rules.get("x-content-type-options") !== "nosniff" || rules.get("x-frame-opti
     rules.get("referrer-policy") !== "no-referrer" || !rules.get("content-security-policy")?.includes("frame-ancestors 'none'") ||
     !rules.get("permissions-policy")?.includes("camera=(self)")) throw new Error("Missing protection for static pages");
 
+// Built files under /assets carry a content hash in their name, so browsers may keep them for a year.
+const assetCache = JSON.parse(readFileSync("vercel.json", "utf8")).headers
+  .find((group: { source: string }) => group.source === "/assets/(.*)")?.headers
+  ?.find(({ key }: { key: string }) => key.toLowerCase() === "cache-control")?.value ?? "";
+if (!/max-age=31536000/.test(assetCache) || !/immutable/.test(assetCache)) throw new Error("Missing long cache for /assets");
+for (const name of readdirSync(join("dist", "assets"))) {
+  // A file without a hash would be cached for a year and never update.
+  if (!/-[A-Za-z0-9_-]{8}\.[a-z0-9]+$/.test(name)) throw new Error(`Unhashed file in dist/assets: ${name}`);
+}
+
 function checkPublicText(path: string, source: string) {
   // Only high-confidence indicators. This is not an exhaustive secret scanner.
   const privateMarker = /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|\bsb_secret_[A-Za-z0-9_-]{16,}|\bgh[pousr]_[A-Za-z0-9]{36,}|\bgithub_pat_[A-Za-z0-9_]{70,}|\bsk-proj-[A-Za-z0-9_-]{40,}|\bpostgres(?:ql)?:\/\/[^/\s"'<>:]+:[^/\s"'<>@]+@/;

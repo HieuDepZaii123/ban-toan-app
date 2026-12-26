@@ -1,7 +1,8 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { RouteProvider } from "../lib/route.tsx";
-import { Recall, RecallList } from "./Recall.tsx";
+import { Recall } from "./Recall.tsx";
+import { RecallList } from "./RecallList.tsx";
 
 beforeEach(() => {
   vi.useFakeTimers();
@@ -56,4 +57,15 @@ test("storage failure keeps the note editable", () => {
   click(/Mai ôn/);
   expect(screen.getByRole("alert").textContent).toContain("Không lưu");
   expect(screen.getByRole("dialog")).toBeTruthy();
+});
+
+test("review list shows plain titles at once and formula titles with KaTeX", async () => {
+  vi.useRealTimers();
+  localStorage.setItem("ban-toan.recall.v1", JSON.stringify([
+    { path: "/t/quadratic", title: "Hàm số bậc hai", due: 0, note: "" },
+    { path: "/t/exp", title: "Mũ $a^x$", due: 0, note: "" },
+  ]));
+  const { container } = render(<RouteProvider><RecallList /></RouteProvider>);
+  expect(screen.getByText("Hàm số bậc hai")).toBeTruthy();
+  await vi.waitFor(() => expect(container.querySelector(".katex")).toBeTruthy());
 });
