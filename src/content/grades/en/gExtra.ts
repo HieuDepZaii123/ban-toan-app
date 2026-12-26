@@ -118,6 +118,7 @@ export const g11ExtraEn: Record<string, LessonEn> = {
       [R`Pyramid $S.ABCD$ has a rectangular base with sides $3$ and $4$, $SA\perp(ABCD)$, and $SC$ makes an angle $45^\circ$ with the base. Find the volume.`, R`The volume is $20$.`, R`The diagonal $AC=5$ so $SA=5$, and $V=\frac{1}{3}\cdot 12\cdot 5=20$.`],
       [R`A regular triangular pyramid $S.ABC$ has base side $6$, and the lateral edge $SA$ makes an angle $60^\circ$ with the base. Find the volume.`, R`The volume is $18\sqrt{3}$.`, R`The foot of the height is the centre of the base, at distance $2\sqrt{3}$ from each vertex, so $h=2\sqrt{3}\cdot\tan60^\circ=6$ and $B=9\sqrt{3}$.`],
       [R`The pyramid $S.ABC$ has base $ABC$ right-angled at $B$ with $AB=BC=3$, $SA\perp(ABC)$ and $SC$ makes an angle of $45^\circ$ with the base. Find the volume.`, R`The volume is $\frac{9\sqrt{2}}{2}$.`, R`The hypotenuse is $AC=3\sqrt{2}$, so $SA=3\sqrt{2}$ and $V=\frac{1}{3}\cdot\frac{9}{2}\cdot 3\sqrt{2}=\frac{9\sqrt{2}}{2}$.`],
+      [R`The pyramid $S.ABCD$ has a square base of side $2$, $SA\perp(ABCD)$ and $SC$ makes an angle of $60^\circ$ with the base. A student computes $SA=AC\cdot\tan60^\circ$ with $AC=2$ and gets $V=\frac{8\sqrt3}{3}$. What is the correct volume?`, R`The volume equals $\frac{8\sqrt6}{3}$.`, R`The diagonal of the square is $AC=2\sqrt2$, so $SA=2\sqrt2\cdot\sqrt3=2\sqrt6$ and $V=\frac13\cdot4\cdot2\sqrt6=\frac{8\sqrt6}{3}$. The student took $AC$ equal to the side; the value $8\sqrt6$ comes from forgetting the factor $\frac13$.`, [], [R`$\frac{8\sqrt3}{3}$`, R`$\frac{8\sqrt6}{3}$`, R`$8\sqrt6$`]]
     ],
   },
   "kc-diem-mp": {
@@ -140,6 +141,7 @@ export const g11ExtraEn: Record<string, LessonEn> = {
       [R`Triangle $SAB$ is right-angled at $A$ with $SA=3$ and $AB=4$. Find the distance from $A$ to $SB$.`, R`The distance is $\frac{12}{5}$.`, R`The altitude to the hypotenuse is the product of the legs over the hypotenuse: $\frac{3\cdot 4}{5}=\frac{12}{5}$.`],
       [R`Pyramid $S.ABCD$ has a square base of side $3$, $SA\perp(ABCD)$ and $SA=6$. Find the distance from $A$ to the plane $(SCD)$.`, R`The distance is $\frac{6\sqrt{5}}{5}$.`, R`Since $CD\perp(SAD)$, the distance is the altitude of triangle $SAD$ right-angled at $A$: $\frac{6\cdot 3}{3\sqrt{5}}=\frac{6\sqrt{5}}{5}$.`],
       [R`A pyramid has volume $18$ and base area $9$. What is the distance from the apex to the base plane?`, R`The distance is $6$.`, R`Use the formula $d=\frac{3V}{B}=\frac{54}{9}=6$.`],
+      [R`The pyramid $S.ABC$ has $SA$, $SB$, $SC$ mutually perpendicular, each of length $3$. A student computes the distance from $S$ to $(ABC)$ as $\frac{V}{B}$ with $V=\frac92$ and $B=\frac{9\sqrt3}{2}$, getting $\frac{\sqrt3}{3}$. What is the correct value?`, R`The distance equals $\sqrt3$.`, R`The distance from the apex to the base is $d=\frac{3V}{B}=\frac{3\cdot\frac92}{\frac{9\sqrt3}{2}}=\sqrt3$. The student used $\frac{V}{B}$, missing the factor $3$ of the pyramid volume formula.`, [], [R`$\frac{\sqrt3}{3}$`, R`$3$`, R`$\sqrt3$`]]
     ],
   },
 };

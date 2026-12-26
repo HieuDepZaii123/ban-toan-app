@@ -124,4 +124,8 @@ export const gradeAdditionsEn: EnDict = {
   "Hai mẫu có $s_1^2=18$ và $s_2^2=6$. Tính $F$ với phương sai lớn hơn đặt ở tử.": "Two samples have $s_1^2=18$ and $s_2^2=6$. Compute $F$ with the larger variance in the numerator.",
   "Thống kê bằng $F=3$.": "The statistic is $F=3$.",
   "Lấy phương sai lớn chia cho phương sai nhỏ. Ta tính được $F=\\frac{18}{6}=3$.": "Divide the larger variance by the smaller one. We get $F=\\frac{18}{6}=3$.",
+  // pedagogy claude/ped-g11
+  "Hình chóp tứ giác đều $S.ABCD$ có cạnh đáy $2$ và chiều cao $SO=1$ với $O$ là tâm đáy. Một bạn tính tang góc giữa mặt bên $(SCD)$ và đáy bằng $\\frac{SO}{OA}=\\frac{1}{\\sqrt2}$. Giá trị đúng là bao nhiêu?": "The regular square pyramid $S.ABCD$ has base edge $2$ and height $SO=1$, where $O$ is the centre of the base. A student computes the tangent of the angle between the side face $(SCD)$ and the base as $\\frac{SO}{OA}=\\frac{1}{\\sqrt2}$. What is the correct value?",
+  "Tang bằng $1$.": "The tangent equals $1$.",
+  "Góc phẳng của nhị diện là góc $\\widehat{SMO}$ với $M$ là trung điểm của $CD$, nên $\\tan=\\frac{SO}{OM}=\\frac11=1$ vì $OM$ bằng nửa cạnh đáy. Đoạn $OA$ không vuông góc với giao tuyến $CD$ nên bạn kia dùng sai.": "The plane angle of the dihedral angle is $\\widehat{SMO}$ with $M$ the midpoint of $CD$, so $\\tan=\\frac{SO}{OM}=\\frac11=1$ because $OM$ is half the base edge. The segment $OA$ is not perpendicular to the edge $CD$, so the student used the wrong segment.",
 };
