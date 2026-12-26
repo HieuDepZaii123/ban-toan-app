@@ -1,4 +1,4 @@
-/** Longest side and JPEG quality steps for a photo of a problem; the server accepts about 1.5 MB. */
+/** Longest side and JPEG quality steps for a photo of a problem; the server accepts about 2 MB (MAX_IMAGE_CHARS in server/chat/handlers.ts). */
 const STEPS: readonly { side: number; quality: number }[] = [
   { side: 1600, quality: 0.82 },
   { side: 1280, quality: 0.72 },
