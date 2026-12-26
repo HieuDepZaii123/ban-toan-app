@@ -73,3 +73,8 @@
 .today-more li {
   margin: 6px 0;
 }
+
+/* Nút "Mở bài" giữ dáng viên thuốc, không kéo dài theo chiều cao của thẻ. */
+.today-card .continue-go {
+  align-self: center;
+}

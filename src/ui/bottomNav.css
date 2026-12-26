@@ -54,8 +54,10 @@
   /* Chừa chỗ cho thanh dưới đáy, và bỏ hàng nhóm trên đầu trang vì đã có ở dưới. */
   body:has(.bottom-nav) { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
   /* "html body" để thắng các luật cũ của đầu trang trên màn hình hẹp, bất kể thứ tự nạp CSS. */
-  html body .bar > nav.area-nav { display: none; }
+  /* Phải thắng `.bar:has(> .section-pages) .area-nav` (0,3,0) trong appLayout.css, nên thêm :has và tên thẻ. */
+  html body .bar:has(> .area-nav) > nav.area-nav { display: none; }
   html body .bar:has(> .area-nav) { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "brand tools" "sub sub"; }
+  html body .bar:has(> .area-nav) > .bar-actions { grid-area: tools; justify-content: flex-end; flex-wrap: nowrap; }
   /* Gia sư và nhạc học đứng trên thanh dưới đáy; khung trò chuyện khi mở thì phủ cả thanh. */
   body:has(.bottom-nav) .chat-fab,
   body:has(.bottom-nav) .study-player { bottom: calc(76px + env(safe-area-inset-bottom)); }
