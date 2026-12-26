@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { Lang } from "../lib/math.ts";
-import { searchSite, type SearchResult } from "../lib/search.ts";
+import type { SearchResult } from "../lib/searchMeta.ts";
 
 type SearchResponse = { term: string; lang: Lang; limit: number; rows: SearchResult[] };
 const EMPTY: SearchResult[] = [];
@@ -13,7 +13,7 @@ export function useSiteSearch(query: string, lang: Lang, limit: number, delay: n
     if (!term) return;
     let live = true;
     const timer = window.setTimeout(() => {
-      void searchSite(term, lang, limit)
+      void import("../lib/search.ts").then(({ searchSite }) => searchSite(term, lang, limit))
         .catch(() => [])
         .then((rows) => {
           if (live) setResponse({ term, lang, limit, rows });
