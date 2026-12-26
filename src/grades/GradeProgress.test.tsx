@@ -12,21 +12,21 @@ async function practice() {
 }
 
 test("a lesson with only written work needs explicit review for each answer", async () => {
-  localStorage.setItem(key, JSON.stringify(["4/doc-trieu"]));
-  renderAt("/kien-thuc/4/so-sanh-trieu", <GradeDesk />);
+  localStorage.setItem(key, JSON.stringify(["5/nhan-thap-phan"]));
+  renderAt("/kien-thuc/5/lam-tron", <GradeDesk />);
   const drills = await practice();
   expect(drills.queryByText(/Chấm đúng/)).toBeNull();
   expect(drills.queryByText("Tôi đã đối chiếu lời giải")).toBeNull();
   for (const reveal of drills.getAllByText("Xem đáp án")) {
     fireEvent.click(reveal);
-    expect(readDone()).toEqual(["4/doc-trieu"]);
+    expect(readDone()).toEqual(["5/nhan-thap-phan"]);
     fireEvent.click(drills.getByText("Tôi đã đối chiếu lời giải"));
   }
-  expect(drills.getByText("3/3")).toBeVisible();
-  expect(readDone()).toEqual(["4/doc-trieu", "4/so-sanh-trieu"]);
-  fireEvent.click(screen.getByText("Về các bài lớp 4"));
+  expect(drills.getByText("4/4")).toBeVisible();
+  expect(readDone()).toEqual(["5/nhan-thap-phan", "5/lam-tron"]);
+  fireEvent.click(screen.getByText("Về các bài lớp 5"));
   const resume = await screen.findByRole("link", { name: /Học tiếp/ });
-  expect(resume).toHaveAttribute("href", "/kien-thuc/4/phan-bang");
+  expect(resume).toHaveAttribute("href", "/kien-thuc/5/mot-phan-tram");
   expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "2");
 });
 
@@ -89,13 +89,16 @@ test("mixed practice requires both self-review and a correct answer, even if sto
   for (const reveal of drills.getAllByText("Xem đáp án")) fireEvent.click(reveal);
   for (const button of drills.getAllByText("Tôi đã đối chiếu lời giải")) fireEvent.click(button);
   expect(drills.getByText("1/1")).toBeVisible();
-  expect(drills.getByText("0/2")).toBeVisible();
-  // "Số nào lớn hơn" nay là câu chọn có chấm điểm.
+  expect(drills.getByText("0/3")).toBeVisible();
+  // "Số nào lớn hơn" nay là câu chọn có chấm điểm; bài luyện thứ tư là ô điền số.
   const bigger = drills.getAllByRole("radio").find((radio) => radio.closest("label")?.textContent?.startsWith("802"))!;
   fireEvent.click(bigger);
   fireEvent.click(drills.getAllByText("Kiểm tra")[0]!);
+  const [first, fourth] = drills.getAllByRole("textbox");
+  fireEvent.change(fourth!, { target: { value: "400" } });
+  fireEvent.click(drills.getAllByText("Kiểm tra")[2]!);
   expect(readDone()).toEqual([]);
-  fireEvent.change(drills.getByRole("textbox"), { target: { value: "708" } });
+  fireEvent.change(first!, { target: { value: "708" } });
   vi.spyOn(Storage.prototype, "setItem").mockImplementationOnce(() => { throw new DOMException("Full", "QuotaExceededError"); });
   fireEvent.click(drills.getAllByText("Kiểm tra")[1]!);
   expect(drills.getByText(/chỉ giữ tiến độ/)).toBeVisible();
