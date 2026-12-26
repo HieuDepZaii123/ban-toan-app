@@ -1,6 +1,10 @@
 import { fireEvent, render, screen } from "@testing-library/react";
+import type { ReactNode } from "react";
 import { afterEach, expect, test, vi } from "vitest";
+import { RouteProvider } from "../lib/route.tsx";
 import { NewsletterSignup } from "./NewsletterSignup.tsx";
+
+const inRoute = (node: ReactNode) => render(<RouteProvider>{node}</RouteProvider>);
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -9,7 +13,7 @@ afterEach(() => {
 test("the consent box starts unticked and the button waits for email, role and consent", async () => {
   const fetchMock = vi.fn(async () => new Response(JSON.stringify({ status: "subscribed" }), { status: 200 }));
   vi.stubGlobal("fetch", fetchMock);
-  render(<NewsletterSignup source="phu-huynh" />);
+  inRoute(<NewsletterSignup source="phu-huynh" />);
 
   const consent = screen.getByRole("checkbox") as HTMLInputElement;
   const button = screen.getByRole("button", { name: "Đăng ký nhận tin" }) as HTMLButtonElement;
@@ -34,7 +38,7 @@ test("the consent box starts unticked and the button waits for email, role and c
 
 test("a server refusal shows its message and keeps the form", async () => {
   vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ error: "email", message: "Email chưa đúng." }), { status: 400 })));
-  render(<NewsletterSignup source="lop-hoc" />);
+  inRoute(<NewsletterSignup source="lop-hoc" />);
   fireEvent.change(screen.getByLabelText("Email"), { target: { value: "x" } });
   fireEvent.click(screen.getByLabelText("Giáo viên"));
   fireEvent.click(screen.getByRole("checkbox"));
