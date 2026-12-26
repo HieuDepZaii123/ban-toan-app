@@ -91,13 +91,13 @@ export function concepts(id: ConceptId, a: number, b: number, lang: Lang): Frame
           t("Tổng diện tích các khối, tức quãng đường ước lượng, bằng bao nhiêu mét?", "What is the total area of the blocks, the estimated distance, in metres?"),
           sum,
           t("Cộng chiều rộng nhân chiều cao của từng khối.", "Add width times height for every block."),
-          `Σ ${w.toFixed(2)} × (điểm giữa)²`,
+          `Σ ${w.toFixed(2)} × (${t("điểm giữa", "midpoint")})²`,
         ),
         task(
           t("Quãng đường đúng lớn hơn ước lượng bao nhiêu mét?", "By how many metres does the exact distance exceed the estimate?"),
           b ** 3 / 3 - sum,
           t("Quãng đường đúng là b³ : 3.", "The exact distance is b³ : 3."),
-          `${b}³ : 3 − ước lượng`,
+          `${b}³ : 3 − ${t("ước lượng", "estimate")}`,
         ),
       );
     }
@@ -123,7 +123,7 @@ export function concepts(id: ConceptId, a: number, b: number, lang: Lang): Frame
           t("Độ lệch chuẩn của số mặt ngửa là bao nhiêu?", "What is the standard deviation of the number of heads?"),
           Math.sqrt(n * p * (1 - p)),
           t("Lấy căn của n · p · (1 − p).", "Take the square root of n · p · (1 − p)."),
-          `√(${n} × ${p} × ${1 - p})`,
+          `√(${n} × ${p} × ${(10 - a) / 10})`,
         ),
       );
     }
@@ -176,7 +176,7 @@ export function concepts(id: ConceptId, a: number, b: number, lang: Lang): Frame
           t("Phương sai của số lần thành công là bao nhiêu?", "What is the variance of the number of successes?"),
           a * p * (1 - p),
           t("Dùng n · p · (1 − p).", "Use n · p · (1 − p)."),
-          `${a} × ${p} × ${1 - p}`,
+          `${a} × ${p} × ${(10 - b) / 10}`,
         ),
       );
     }
