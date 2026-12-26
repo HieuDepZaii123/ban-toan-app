@@ -94,7 +94,7 @@ assert.equal((await preParsed({ big: "x".repeat(2000) })).status, 413);
 /* Giới hạn thật của hai API. */
 assert.ok(CHAT_MAX_BYTES >= MAX_IMAGE_CHARS + 8 * 1500 * 4, "chat đủ chỗ cho một ảnh đề bài và 8 lượt UTF-8");
 assert.ok(CHAT_MAX_BYTES <= 4 * 1024 * 1024, "dưới giới hạn 4,5 MB của Vercel");
-assert.ok(PAY_MAX_BYTES > CHAT_MAX_BYTES);
+assert.ok(PAY_MAX_BYTES >= 64 * 1024 && PAY_MAX_BYTES < CHAT_MAX_BYTES, "thanh toán không nhận ảnh nên giữ giới hạn nhỏ hơn chat");
 
 /* .env cho server khi chạy local. */
 const target: NodeJS.ProcessEnv = { ADMIN_TOKEN: "from-shell" };
