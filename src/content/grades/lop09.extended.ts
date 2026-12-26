@@ -1,9 +1,10 @@
 import { lop09 as source } from "./lop09.ts";
 import { extendBook, lessonReader } from "./merge.ts";
 import { withFifthDrill, withFourthDrill } from "./lop09.drills.ts";
-import type { GradeBook } from "./types.ts";
+import type { GradeBook, GradeChapter, GradeLesson } from "./types.ts";
 import { bai, buoc, chuong, luyen, vd } from "./types.ts";
 import { lop9ThucTe } from "./lopExtra.ts";
+import { lop9DaGiacDeu, ngoaiNoiTiepTamGiac, trucCanMau, viTriDuongThangDuongTron, viTriHaiDuongTron } from "./lopNew09.ts";
 
 const R = String.raw;
 
@@ -265,8 +266,19 @@ const lop09Base: GradeBook = {
   ],
 };
 
+/** Bài mới xen vào đúng chỗ trong chương cùng mạch (thứ tự theo sách giáo khoa). */
+function withNewLessons(chapter: GradeChapter): GradeChapter {
+  const place = (before: string, ...added: GradeLesson[]) => chapter.lessons.flatMap((item) => (item.id === before ? [...added, item] : [item]));
+  if (chapter.id === "can") return { ...chapter, lessons: [...chapter.lessons.slice(0, 2), trucCanMau, ...chapter.lessons.slice(2)] };
+  if (chapter.id === "tron") {
+    const lessons = place("tiep-tuyen", viTriDuongThangDuongTron).flatMap((item) => (item.id === "tiep-tuyen" ? [item, viTriHaiDuongTron] : item.id === "goc-noi-tiep" ? [item, ngoaiNoiTiepTamGiac] : [item]));
+    return { ...chapter, lessons };
+  }
+  return chapter;
+}
+
 /** Chương bổ sung xen vào cạnh chương cùng mạch. */
 export const lop09: GradeBook = withFifthDrill(withFourthDrill(extendBook(source, {
   ...lop09Base,
-  chapters: lop09Base.chapters.flatMap((chapter) => (chapter.id === "on-vao-10" ? [lop9ThucTe, chapter] : [chapter])),
+  chapters: lop09Base.chapters.map(withNewLessons).flatMap((chapter) => (chapter.id === "on-vao-10" ? [lop9ThucTe, chapter] : chapter.id === "tron" ? [chapter, lop9DaGiacDeu] : [chapter])),
 })));
