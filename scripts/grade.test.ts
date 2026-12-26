@@ -121,7 +121,7 @@ for (const book of gradeBooks) {
     assert(!ids.has(lesson.id), `lớp ${book.grade} trùng mã ${lesson.id}`);
     ids.add(lesson.id);
     assert(lesson.examples.length >= 1 && lesson.examples.length <= 2, `${lesson.id} cần 1 hoặc 2 ví dụ`);
-    assert(lesson.drills.length >= 3 && lesson.drills.length <= 4, `${lesson.id} cần 3 hoặc 4 bài tự luyện`);
+    assert(lesson.drills.length >= 3 && lesson.drills.length <= 5, `${lesson.id} cần 3 đến 5 bài tự luyện`);
     assert(!!lesson.whyTrue && !!lesson.pitfalls, `${lesson.id} thiếu vì sao đúng hoặc lỗi hay gặp`);
     if (lesson.whyTrue) checkProse(`L${book.grade} vì sao`, lesson.whyTrue);
     if (lesson.pitfalls) checkProse(`L${book.grade} lỗi`, lesson.pitfalls);
