@@ -1,4 +1,6 @@
 import { deepen } from "./depth.ts";
+import { withFourth } from "./fourth/apply.ts";
+import { fourthLoaders } from "./fourth/index.ts";
 import type { GradeBook } from "./types.ts";
 
 /**
@@ -33,7 +35,7 @@ export function loadGradeBook(grade: number): Promise<GradeBook | null> {
   if (!hasGrade(grade)) return Promise.resolve(null);
   let book = cache.get(grade);
   if (!book) {
-    book = loaders[grade]!().then(deepen);
+    book = Promise.all([loaders[grade]!(), fourthLoaders[grade]?.() ?? Promise.resolve({})]).then(([raw, fourth]) => deepen(withFourth(raw, fourth)));
     book.catch(() => cache.delete(grade)); // a failed chunk load can be retried on the next visit
     cache.set(grade, book);
   }
