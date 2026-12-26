@@ -244,7 +244,8 @@ const bayes = experiment({
     const ill = Math.round(PEOPLE * p);
     const truePositive = Math.round(ill * SENSITIVITY);
     const falsePositive = Math.round((PEOPLE - ill) * (1 - q));
-    const posterior = (SENSITIVITY * p) / (SENSITIVITY * p + (1 - q) * (1 - p));
+    // Tính từ chính các số người đang hiện, để phép chia trên màn hình ra đúng phần trăm bên cạnh.
+    const posterior = truePositive / (truePositive + falsePositive);
     const colour = (i: number) => i < truePositive ? teal : i < ill ? ink : i < ill + falsePositive ? clay : "var(--line)";
     return {
       art: <g>
