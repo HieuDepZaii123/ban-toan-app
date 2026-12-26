@@ -171,6 +171,14 @@
       "destination": "/index.html"
     },
     {
+      "source": "/kien-thuc/:grade/dang",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/en/kien-thuc/:grade/dang",
+      "destination": "/index.html"
+    },
+    {
       "source": "/luyen",
       "destination": "/index.html"
     },
