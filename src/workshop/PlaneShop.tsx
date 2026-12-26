@@ -14,7 +14,7 @@ import { TriangleLesson, useBoardTriangle } from "./TriangleBridge.tsx";
 
 const FreeFigure = lazy(() => import("./FreeFigure.tsx").then(m => ({default:m.FreeFigure})));
 
-type Tool = "chon" | "move" | "point" | "seg" | "mid" | "mirror" | "halfTurn" | "perp" | "circle" | "parallel" | "intersect" | "lineCircle" | "circleCircle" | "tangents" | "invert" | "centers" | "bisect" | "mediatrix" | "goc" | "triangle" | "transform" | "extreme" | "root";
+type Tool = "chon" | "move" | "point" | "seg" | "mid" | "mirror" | "halfTurn" | "perp" | "circle" | "parallel" | "intersect" | "lineCircle" | "circleCircle" | "tangents" | "invert" | "centers" | "bisect" | "mediatrix" | "goc" | "triangle" | "transform" | "extreme" | "root" | "regular" | "rotate" | "translate";
 type Named = Pt & { name: string };
 type Sel = { kind: "point" | "seg" | "circle"; index: number };
 
@@ -28,6 +28,9 @@ const TOOLS: { id: Tool; vi: string; en: string; hintVi: string; hintEn: string 
   { id: "parallel", vi: "Song song", en: "Parallel", hintVi: "Chọn hai điểm xác định đường, rồi chọn điểm cần dựng đường song song qua đó.", hintEn: "Pick two points defining a line, then pick the point through which to draw the parallel." },
   { id: "mid", vi: "Trung điểm", en: "Midpoint", hintVi: "Chọn hai điểm. Trung điểm sẽ hiện ra và đoạn nối sẽ được cắt đôi.", hintEn: "Pick two points. The midpoint appears and the segment is bisected." },
   { id: "bisect", vi: "Phân giác", en: "Angle bisector", hintVi: "Chọn ba điểm A, B, C. Phân giác sẽ dựng qua B và chia đôi góc ABC.", hintEn: "Pick three points A, B, C. The bisector is drawn through B, dividing angle ABC in two." },
+  { id: "regular", vi: "Đa giác đều", en: "Regular polygon", hintVi: "Chọn số cạnh, rồi chọn tâm và một đỉnh. Kéo tâm hoặc đỉnh, đa giác vẫn đều.", hintEn: "Choose the number of sides, then pick the centre and one vertex. Drag either and the polygon stays regular." },
+  { id: "rotate", vi: "Phép quay", en: "Rotation", hintVi: "Chọn góc quay, rồi chọn tâm quay và điểm cần quay. Góc dương là ngược chiều kim đồng hồ.", hintEn: "Choose the angle, then pick the centre and the point to rotate. A positive angle turns anticlockwise." },
+  { id: "translate", vi: "Tịnh tiến", en: "Translation", hintVi: "Chọn hai điểm A, B làm vectơ AB, rồi chọn điểm cần tịnh tiến.", hintEn: "Pick two points A, B for the vector AB, then the point to translate." },
   { id: "mirror", vi: "Đối xứng trục", en: "Reflect across line", hintVi: "Chọn hai điểm xác định trục rồi chọn điểm ngoài trục.", hintEn: "Pick two points on the axis, then a point off the axis." },
   { id: "halfTurn", vi: "Đối xứng tâm", en: "Reflect about point", hintVi: "Chọn tâm trước rồi chọn điểm cần lấy ảnh.", hintEn: "Pick the center first, then the point to reflect." },
   { id: "mediatrix", vi: "Trung trực", en: "Perpendicular bisector", hintVi: "Chọn hai điểm. Trung trực đi qua trung điểm và vuông góc với đoạn nối.", hintEn: "Pick two points. The perpendicular bisector crosses the midpoint at right angles." },
@@ -50,12 +53,12 @@ const TOOL_GROUPS: { vi: string; en: string; tools: Tool[] }[] = [
   {
     vi: "Dựng quan hệ hình học",
     en: "Geometric constructions",
-    tools: ["perp", "parallel", "mid", "bisect", "mediatrix", "intersect", "lineCircle", "circleCircle"],
+    tools: ["perp", "parallel", "mid", "bisect", "mediatrix", "intersect", "lineCircle", "circleCircle", "regular"],
   },
   {
     vi: "Biến đổi và khám phá",
     en: "Transform and explore",
-    tools: ["mirror", "halfTurn", "tangents", "invert", "centers", "transform", "extreme", "root"],
+    tools: ["mirror", "halfTurn", "rotate", "translate", "tangents", "invert", "centers", "transform", "extreme", "root"],
   },
 ];
 
@@ -114,6 +117,8 @@ export function PlaneShop() {
   const [scale, setScale] = useState(24);
   useBoardTriangle(points, measurement?.kind === "triangle" ? measurement.ids : null, scale);
   const [transformKind, setTransformKind] = useState<"dich" | "xoay" | "tile">("dich");
+  const [polySides, setPolySides] = useState(6);
+  const [turnAngle, setTurnAngle] = useState(60);
   const [transformValue, setTransformValue] = useState(1);
   const [coeff, setCoeff] = useState({ a: 1, b: 0, c: 0 });
   const [keyboardX, setKeyboardX] = useState("48");
@@ -311,9 +316,9 @@ export function PlaneShop() {
     return ids.map(i=>pointsRef.current[i]!.name);
   }
 
-  function operation(shape: Operation, indices: number[]) {
+  function operation(shape: Operation, indices: number[], sides = 0) {
     const inputs = indices.map(id => pointsRef.current[id]!);
-    const drawing = derive(shape, inputs);
+    const drawing = derive(shape, inputs, sides);
     if (!drawing || Object.values(drawing).some(p => !Number.isFinite(p.x) || !Number.isFinite(p.y))) {
       setNote(shape === "tangents" ? t(lang, "Cần một điểm ở ngoài đường tròn để có hai tiếp tuyến phân biệt.", "Two distinct tangents require an exterior point.")
         : shape === "invert" ? t(lang, "Bán kính phải dương và điểm nghịch đảo phải khác tâm.", "Use a nonzero radius and a point other than the center.")
@@ -344,7 +349,7 @@ export function PlaneShop() {
       setCircles(next);
       fitBoard(pointsRef.current, next);
     }
-    setLinks(old=>[...old,{shape,sides:0,anchors:inputs.map(p=>p.name),outputs}]);
+    setLinks(old=>[...old,{shape,sides,anchors:inputs.map(p=>p.name),outputs}]);
     return ids;
   }
 
@@ -561,7 +566,7 @@ export function PlaneShop() {
     } else if (pending.includes(index)) return;
     const next = [...pending, index];
     const need = tool === "transform" ? 1 : tool === "intersect" || pairTool ? 4
-      : ["mirror","perp","parallel","bisect","goc","triangle","tangents","invert","centers"].includes(tool) ? 3 : 2;
+      : ["mirror","perp","parallel","bisect","goc","triangle","tangents","invert","centers","translate"].includes(tool) ? 3 : 2;
     if (next.length < need) {
       setPending(next);
       return;
@@ -612,6 +617,40 @@ export function PlaneShop() {
         }
       }
     }
+    if (tool === "regular" && j !== undefined) {
+      const ids = operation("polyAround", next, polySides);
+      if (ids) {
+        const ring = [j, ...Array.from({ length: polySides - 1 }, (_, n) => ids[`V${n + 2}`]!)];
+        ring.forEach((id, n) => link(id, ring[(n + 1) % ring.length]!));
+        fitBoard(pointsRef.current, circles);
+        const names = ring.map(id => pointsRef.current[id]!.name).join("");
+        const inner = Math.round(((polySides - 2) * 180) / polySides * 10) / 10;
+        setNote(t(lang, `${names} là đa giác đều ${polySides} cạnh tâm ${pointsRef.current[i!]!.name}. Mỗi góc trong bằng ${inner}°, mỗi góc ở tâm bằng ${Math.round(3600 / polySides) / 10}°.`,
+          `${names} is a regular ${polySides}-gon centred at ${pointsRef.current[i!]!.name}. Each interior angle is ${inner}° and each central angle ${Math.round(3600 / polySides) / 10}°.`));
+      }
+    }
+    if (tool === "rotate" && j !== undefined) {
+      const ids = operation("turn", next, turnAngle);
+      if (ids) {
+        link(i!, j);
+        link(i!, ids.Q!);
+        fitBoard(pointsRef.current, circles);
+        const [o, p, q] = [i!, j, ids.Q!].map(id => pointsRef.current[id]!.name);
+        setNote(t(lang, `${q} là ảnh của ${p} qua phép quay tâm ${o} góc ${turnAngle}°: ${o}${p} = ${o}${q}.`,
+          `${q} is the image of ${p} under the rotation about ${o} by ${turnAngle}°: ${o}${p} = ${o}${q}.`));
+      }
+    }
+    if (tool === "translate" && k !== undefined) {
+      const ids = operation("shift", next);
+      if (ids) {
+        link(i!, j!);
+        link(k, ids.Q!);
+        fitBoard(pointsRef.current, circles);
+        const [a, b, p, q] = [i!, j!, k, ids.Q!].map(id => pointsRef.current[id]!.name);
+        setNote(t(lang, `${q} là ảnh của ${p} qua phép tịnh tiến theo vectơ ${a}${b}: ${p}${q} song song và bằng ${a}${b}.`,
+          `${q} is the image of ${p} under the translation by vector ${a}${b}: ${p}${q} is parallel and equal to ${a}${b}.`));
+      }
+    }
     if ((tool === "goc" || tool === "triangle") && j !== undefined && k !== undefined) {
       setMeasurement({ kind: tool, ids: [i!, j, k] });
     }
@@ -657,6 +696,9 @@ export function PlaneShop() {
   const hint = tool === "circle" && pending.length ? t(lang, "Chọn một điểm khác mà đường tròn đi qua.", "Pick a different point on the circumference.")
     : tool === "mirror" && pending.length === 2 ? t(lang, "Chọn điểm ngoài trục. Điểm trên trục có ảnh là chính nó.", "Pick a point off the axis. Points on the axis are fixed.")
     : tool === "halfTurn" && pending.length === 1 ? t(lang, "Chọn điểm khác tâm.", "Pick a point other than the center.")
+    : tool === "regular" && pending.length === 1 ? t(lang, "Chọn một đỉnh của đa giác, khác tâm.", "Pick a vertex of the polygon, other than the centre.")
+    : tool === "rotate" && pending.length === 1 ? t(lang, "Chọn điểm cần quay, khác tâm.", "Pick the point to rotate, other than the centre.")
+    : tool === "translate" && pending.length === 2 ? t(lang, "Chọn điểm cần tịnh tiến theo vectơ vừa chọn.", "Pick the point to translate by this vector.")
     : tool === "parallel" && pending.length === 2 ? t(lang, "Chọn điểm cần dựng đường song song qua đó.", "Pick the point to draw the parallel through.")
     : tool === "invert" && pending.length === 2 ? t(lang, "Chọn điểm khác tâm. Điểm trên đường tròn sẽ giữ nguyên.", "Pick any point except the center. Points on the circle stay fixed.")
     : tool === "tangents" && pending.length === 2 ? t(lang, "Chọn điểm nằm ngoài đường tròn.", "Pick a point outside the circle.")
@@ -719,6 +761,22 @@ export function PlaneShop() {
             ? t(lang, "Đang chọn một thành phần. Xóa chỉ xóa phần đó.", "One part is selected. Delete removes only that part.")
             : t(lang, "Chưa chọn thành phần.", "Nothing is selected.")}
         </p>}
+        {tool === "regular" && <div className="read-switch" role="group" aria-label={t(lang, "Số cạnh", "Number of sides")}>
+          {[3, 4, 5, 6, 8, 12].map((n) => (
+            <button key={n} type="button" aria-pressed={polySides === n} onClick={() => setPolySides(n)}>
+              {n} {t(lang, "cạnh", "sides")}
+            </button>
+          ))}
+        </div>}
+        {tool === "rotate" && <div className="read-switch" role="group" aria-label={t(lang, "Góc quay", "Rotation angle")}>
+          {[30, 45, 60, 90, 120, 180, -90].map((deg) => (
+            <button key={deg} type="button" aria-pressed={turnAngle === deg} onClick={() => setTurnAngle(deg)}>{deg}°</button>
+          ))}
+          <label>{t(lang, "Góc khác", "Other angle")}
+            <input type="number" min={-360} max={360} aria-label={t(lang, "Góc quay tính bằng độ", "Rotation angle in degrees")} value={turnAngle}
+              onChange={(event) => { const value = Number(event.target.value); if (Number.isFinite(value)) setTurnAngle(Math.max(-360, Math.min(360, value))); }} />
+          </label>
+        </div>}
         {tool === "transform" && <div className="read-switch" role="toolbar" aria-label={t(lang, "Phép biến đổi", "Transformation")}>
           {(["dich", "xoay", "tile"] as const).map((kind) => (
             <button key={kind} type="button" aria-pressed={transformKind === kind} onClick={() => setTransformKind(kind)}>
