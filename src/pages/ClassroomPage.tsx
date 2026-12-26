@@ -19,6 +19,7 @@ import { freshSeed, shuffleIds } from "../lib/prng.ts";
 import { A } from "../lib/route.tsx";
 import { t } from "../lib/text.ts";
 import { MathText } from "../ui/MathText.tsx";
+import { NewsletterSignup } from "../ui/NewsletterSignup.tsx";
 import { PageFrame } from "../ui/PageFrame.tsx";
 import { useLang } from "../ui/useLang.ts";
 import "./classroom.css";
@@ -97,6 +98,8 @@ export function ClassroomPage() {
         {t(lang, "Cần phiếu in thay cho bài làm trên máy? ", "Need a printed worksheet instead? ")}
         <A href="/soan-tai-lieu">{t(lang, "Mở Soạn tài liệu", "Open Documents")}</A>
       </p>
+
+      <NewsletterSignup source="lop-hoc" />
     </PageFrame>
   );
 }

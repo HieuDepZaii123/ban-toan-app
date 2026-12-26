@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { t } from "../lib/text.ts";
 import { PageFrame } from "../ui/PageFrame.tsx";
+import { NewsletterSignup } from "../ui/NewsletterSignup.tsx";
 import { useLang } from "../ui/useLang.ts";
 import { disableParentMode, enableParentMode, parentSince, PIN_RULE, useParentMode } from "../parent/parentMode.ts";
 import { encodeReport, reportFromDevice } from "../parent/report.ts";
@@ -114,6 +115,8 @@ export function ParentPage() {
       </section>
 
       <StudyHours />
+
+      <NewsletterSignup source="phu-huynh" />
     </PageFrame>
   );
 }

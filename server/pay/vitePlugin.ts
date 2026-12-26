@@ -2,6 +2,7 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { loadEnv, type Connect, type Plugin } from "vite";
 import { adaptChat } from "../chat/nodeAdapter.ts";
 import { healthHandler } from "../http/health.ts";
+import { adaptNewsletter } from "../news/newsletter.ts";
 import { adaptNode } from "./nodeAdapter.ts";
 
 type Route = { prefix: string; handle: (req: IncomingMessage, res: ServerResponse) => void | Promise<void> };
@@ -10,13 +11,14 @@ const ROUTES: Route[] = [
   { prefix: "/api/chat", handle: adaptChat },
   { prefix: "/api/premium", handle: adaptNode },
   { prefix: "/api/health", handle: healthHandler },
+  { prefix: "/api/newsletter", handle: adaptNewsletter },
 ];
 
 /** Đường API nào xử lý `path`, hoặc null nếu không phải API. */
 export function routeFor(path: string): Route | null {
   const [pathname, query] = path.split(/\?(.*)/s, 2);
-  const target = pathname === "/api/chat" && new URLSearchParams(query).get("do") === "health"
-    ? "/api/health" : pathname;
+  const action = pathname === "/api/chat" ? new URLSearchParams(query).get("do") : null;
+  const target = action === "health" ? "/api/health" : action === "newsletter" ? "/api/newsletter" : pathname;
   return ROUTES.find(({ prefix }) => target === prefix
     || (prefix !== "/api/health" && target?.startsWith(prefix + "/"))) ?? null;
 }
@@ -54,7 +56,7 @@ function middleware(): Connect.NextHandleFunction {
   };
 }
 
-/** Phục vụ /api/chat (cả chấm bài qua ?do=check), /api/premium và /api/health trên Vite dev và preview. Production dùng các hàm trong `api/`. */
+/** Phục vụ /api/chat (cả chấm bài qua ?do=check), /api/premium, /api/health và /api/newsletter trên Vite dev và preview. Production dùng các hàm trong `api/`. */
 export function payApi(): Plugin {
   return {
     name: "ban-toan-api",

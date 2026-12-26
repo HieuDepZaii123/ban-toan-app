@@ -50,6 +50,10 @@
       "destination": "/api/chat?do=health"
     },
     {
+      "source": "/api/newsletter",
+      "destination": "/api/chat?do=newsletter"
+    },
+    {
       "source": "/api/board-lean",
       "destination": "/api/chat?do=board-lean"
     },
@@ -187,6 +191,10 @@
     },
     {
       "source": "/gioi-thieu-ban-be",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/huy-nhan-tin",
       "destination": "/index.html"
     },
     {
