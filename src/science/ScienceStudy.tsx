@@ -17,6 +17,7 @@ import { useState } from "react";
 import type { ScienceId } from "./catalog.ts";
 import { scienceLessons, type ScienceLayer } from "./lessons.ts";
 import { MathText } from "../ui/MathText.tsx";
+import { CodeTrace } from "./CodeTrace.tsx";
 import { t } from "../lib/text.ts";
 import { useLang } from "../ui/useLang.ts";
 import { FinanceLab } from "./FinanceLab.tsx";
@@ -156,7 +157,7 @@ function LayerBody({ layer, lang, language }: { language: ReturnType<typeof useR
         </section>
       )}
       {bits.map((bit) => <p key={bit}><MathText text={bit} /></p>)}
-      {layer.code ? <pre className="code-block">{layer.code}</pre> : null}
+      {layer.code ? <CodeTrace code={layer.code} lang={lang} /> : null}
       {drills.map((drill, i) => (
         <Exercise key={drill.q} drill={drill} lang={lang} number={drills.length > 1 ? i + 1 : undefined} />
       ))}
