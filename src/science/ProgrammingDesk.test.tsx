@@ -26,13 +26,13 @@ for (const lang of ["vi", "en"] as const) {
   const en = lang === "en";
   const prefix = en ? "/en" : "";
   for (const level of ["basic", "exam", "adv"] as const) {
-    test("six interactive Python lessons · " + lang + " · " + level, () => {
+    test("eight interactive Python lessons · " + lang + " · " + level, () => {
       setLang("vi");
       const group = programTopics.filter(item => item.level === level);
       const { container } = renderAt(prefix + programHref(group[0]!.id), <ScienceStudy id="python" />);
       const prog = within(container.querySelector<HTMLElement>(".prog")!);
       const nav = within(screen.getByRole("navigation", { name: en ? "Programming lessons" : "Chọn bài lập trình" }));
-      expect(nav.getAllByRole("button")).toHaveLength(6);
+      expect(nav.getAllByRole("button")).toHaveLength(8);
       for (const item of group) {
         const id = item.id;
         fireEvent.click(nav.getByRole("button", { name: item[lang] }));
