@@ -13,10 +13,7 @@ import { new08Notes } from "./new08.ts";
 import { tieuHocNotes } from "./tieuHoc.ts";
 import type { LessonNote, NoteBook } from "./types.ts";
 
-const ALL: NoteBook = { ...tieuHocNotes, ...thcsNotes, ...thptNotes, ...thptExtraNotes, ...thptExtra2Notes, ...thpt1011Notes, ...mathExtraNotes, ...lowerExtraNotes, ...tieuHocExtraNotes, ...new09Notes };,
-const ALL: NoteBook = { ...tieuHocNotes, ...thcsNotes, ...thptNotes, ...thptExtraNotes, ...thptExtra2Notes, ...thpt1011Notes, ...mathExtraNotes, ...lowerExtraNotes, ...tieuHocExtraNotes, ...new08Notes };,
-const ALL: NoteBook = { ...tieuHocNotes, ...thcsNotes, ...thptNotes, ...thptExtraNotes, ...thptExtra2Notes, ...thpt1011Notes, ...mathExtraNotes, ...lowerExtraNotes, ...tieuHocExtraNotes, ...newG46Notes };,
-const ALL: NoteBook = { ...tieuHocNotes, ...thcsNotes, ...thptNotes, ...thptExtraNotes, ...thptExtra2Notes, ...thpt1011Notes, ...mathExtraNotes, ...lowerExtraNotes, ...tieuHocExtraNotes, ...newLowerNotes };
+const ALL: NoteBook = { ...tieuHocNotes, ...thcsNotes, ...thptNotes, ...thptExtraNotes, ...thptExtra2Notes, ...thpt1011Notes, ...mathExtraNotes, ...lowerExtraNotes, ...tieuHocExtraNotes, ...new09Notes, ...new08Notes, ...newG46Notes, ...newLowerNotes };
 
 export function noteFor(grade: number, lessonId: string): LessonNote | undefined {
   return ALL[`${grade}/${lessonId}`];
