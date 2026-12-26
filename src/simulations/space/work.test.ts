@@ -15,3 +15,17 @@ test.each(simulations)("worked answers read cleanly for $id", ({ id }) => {
       }
     }
 });
+
+test("Bayes counts people in whole numbers and Riemann never shows a zero answer", () => {
+  const [x, y] = axes.bayes;
+  for (let a = x[2]; a <= x[3]; a++)
+    for (let b = y[2]; b <= y[3]; b++) {
+      const [falsePositive, , positives] = makeFrame("bayes", a, b, "vi").tasks;
+      expect(Number.isInteger(falsePositive!.answer)).toBe(true);
+      expect(Number.isInteger(positives!.answer)).toBe(true);
+    }
+  const [n, t] = axes.riemann;
+  for (let a = n[2]; a <= n[3]; a++)
+    for (let b = t[2]; b <= t[3]; b++)
+      for (const task of makeFrame("riemann", a, b, "vi").tasks) expect(Number(task.answer.toFixed(2))).not.toBe(0);
+});

@@ -215,8 +215,8 @@ export const extras: Record<SimulationId, Extra> = {
       "Cộng dương tính thật với dương tính giả.",
       "Add the true positives and the false positives.",
     ],
-    value: (a, b) => 9 * a + ((1000 - 10 * a) * (10 - b)) / 100,
-    work: (a, b) => `${9 * a} + (1000 − ${10 * a}) × ${10 - b}%`,
+    value: (a, b) => 90 * a + (100 - a) * (10 - b),
+    work: (a, b) => `${90 * a} + (10000 − ${100 * a}) × ${10 - b}%`,
   },
   quadratic: {
     prompt: [

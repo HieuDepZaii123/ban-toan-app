@@ -87,12 +87,12 @@ const checks: Record<SimulationId, Check> = {
   secant: (a, b) => [((a + b / 10) ** 2 - a * a) / (b / 10), b / 10],
   riemann: (a, b) => [
     b ** 3 / 3 - b ** 3 / (12 * a * a),
-    b ** 3 / (12 * a * a),
+    (100 * (b ** 3 / (12 * a * a))) / (b ** 3 / 3),
   ],
   coins: (a, b) => [a * b, Math.sqrt(10 * b * (a / 10) * (1 - a / 10))],
   bayes: (a, b) => {
-    const fp = (1000 - 10 * a) * (1 - (90 + b) / 100);
-    return [fp, (100 * 9 * a) / (9 * a + fp)];
+    const fp = (10000 - 100 * a) * (1 - (90 + b) / 100);
+    return [fp, (100 * 90 * a) / (90 * a + fp)];
   },
   distributions: (a, b) => [(a * b) / 10, a * (b / 10) * (1 - b / 10)],
   "probability-advanced": (a, b) => {
@@ -131,7 +131,7 @@ const third: Record<SimulationId, (a: number, b: number) => number> = {
   coins: (a, b) => 10 * b - 10 * b * (a / 10),
   riemann: (_a, b) => b ** 2,
   bayes: (a, b) =>
-    ((1000 * a) / 100) * 0.9 + (1000 - 10 * a) * (1 - (90 + b) / 100),
+    ((10000 * a) / 100) * 0.9 + (10000 - 100 * a) * (1 - (90 + b) / 100),
   quadratic: (a) => 4 * a - 2 * a,
   ineq: (a, b) => b + a * (series(61).find((n) => n * a + b > 60)! - 1),
   exp: (a, b) => 2 * (a * 2 ** b),
