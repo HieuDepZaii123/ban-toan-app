@@ -200,6 +200,8 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
     if(round.level>1)actions.push("easier");
     if(round.level<3)actions.push("harder");
   }
+  if(round?.probe!==undefined)actions.splice(0,actions.length,"hint","back");
+  else if(round?.stage==="open" && round.helped)actions.splice(1,0,"probe");
   const [photo, setPhoto] = useState<string | null>(null);
   const [studio, setStudio] = useState<StudioStart | null>(null);
   /** Small copies of photos sent this session, shown in the log (not saved: photos stay off the device's storage). */
@@ -670,7 +672,7 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
             ? t(lang, "Dán đề bài rồi bài làm của bạn, mỗi bước một dòng", "Paste the problem, then your working, one step per line")
             : tutorMode === "solve" ? t(lang, "Nhập đề bài và điều kiện để nhận lời giải", "Enter the problem and its conditions")
             : activity === "guide" ? t(lang, "Nhập đề hoặc bước bạn vừa làm", "Enter a problem or your latest step")
-            : learning && round?.stage==="open"?t(lang,"Nhập số hoặc phân số","Enter a number or fraction")
+            : learning && round?.stage==="open"?t(lang,"Nhập đáp số hoặc nêu quy tắc em dùng","Enter an answer or the rule you used")
             : activity !== "ask" ? t(lang, "Chủ đề muốn học hoặc câu trả lời của bạn", "Topic to study or your attempt")
             : t(lang, "Hỏi vì sao hoặc nhập một bài toán…", "Ask why or enter a maths problem…")}
           onChange={(event) => {setDraft(event.target.value);if(review)setReview({...review,checked:null})}}

@@ -33,10 +33,14 @@ export function identify(input:string){
 
 export type Level = 1|2|3;
 export const levels = [1,2,3] as const;
-export function task(skill:Skill, level:Level, draw:number, en:boolean){
-  const tr=(vi:string,eng:string)=>en?eng:vi;
+export function taskData(draw:number){
   // Draws 0–5 are practice tasks. Draws 6–11 are reserved for worked examples.
   const i=draw%12, a=i+2, b=3+(3*i)%7, c=a+b;
+  return {a,b,c,u:20+5*i,v:45+2*i};
+}
+export function task(skill:Skill, level:Level, draw:number, en:boolean){
+  const tr=(vi:string,eng:string)=>en?eng:vi;
+  const {a,b,c,u,v}=taskData(draw);
   const make=(question:string,n:number,d:number,hint:string,reason:string)=>({
     question, answer:exact(BigInt(n),BigInt(d)), hint, reason
   });
@@ -60,7 +64,6 @@ export function task(skill:Skill, level:Level, draw:number, en:boolean){
       return make(find+`$${b}(x+${a})=x+${a*b-1}$`,-1,b-1,tr("Khai triển rồi gom các hạng tử chứa x về một vế.","Expand, then collect x on one side."),`$${b-1}x=-1$`);
     }
     case "triangle": {
-      const u=20+5*i, v=45+2*i;
       if(level===1)return make(tr(`Tam giác có hai góc ${u}° và ${v}°. Góc còn lại bao nhiêu độ?`,`Two angles of a triangle are ${u}° and ${v}°. Find the third in degrees.`),180-u-v,1,
         tr("Tổng ba góc là 180°.","Angles add up to 180°."),`$180-${u}-${v}=${180-u-v}$`);
       if(level===2)return make(tr(`Tam giác cân có góc ở đỉnh ${u}°. Mỗi góc đáy bao nhiêu độ?`,`An isosceles triangle has vertex angle ${u}°. Find one base angle in degrees.`),180-u,2,

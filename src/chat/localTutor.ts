@@ -1,5 +1,6 @@
 import {numericLine,suspectSteps} from "./checkDraft.ts";
 import { tokens } from "./features.ts";
+import { writtenIdea, explain } from "./misconceptions.ts";
 import model from "./localWeights.json";
 import { tutorMath } from "../../server/chat/tutorMath.ts";
 import {route, sequence, inspectChain, tips} from "./mathRoute.ts";
@@ -23,6 +24,9 @@ export function localReply(...args: Parameters<typeof tutorMath>) {
   const text = args[0].at(-1)?.content ?? "";
   const en = args[1] === "en";
   if(args[2]==="check"){
+    if(writtenIdea(text)==="denominators"){
+      return (en?"This sum matches adding both denominators. ":"Tổng chưa đúng. Kết quả khớp với cách cộng cả hai mẫu số. ")+explain("denominators",en);
+    }
     const review=inspectChain(numericLine(text));
     if(review)return review.ok ? (en?"These equalities hold.":"Các đẳng thức này đúng.") :
       (en?"First mismatch: ":"Sai từ bước ")+review.pair+(en?". Left side: ":". Vế trái bằng ")+review.value;
