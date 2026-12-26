@@ -16,6 +16,7 @@ const SECTIONS: Record<string, React.LazyExoticComponent<() => React.JSX.Element
   calculus: lazy(() => import("../topic/zero/sections/uni-calculus.tsx")),
   stats: lazy(() => import("../topic/zero/sections/uni-stats.tsx")),
   discrete: lazy(() => import("../topic/zero/sections/uni-discrete.tsx")),
+  stochastic: lazy(() => import("../topic/zero/sections/uni-stochastic.tsx")),
 };
 
 /** Chủ đề cấp Đại học, theo thứ tự trong cards.ts. */
