@@ -34,7 +34,9 @@ export class BoardError extends Error {
   }
 }
 
-const operations: Record<Operation, number> = {
+// Đa giác đều quanh tâm, phép quay và tịnh tiến chưa có bản dịch sang Lean.
+const UNVERIFIED: readonly string[] = ["polyAround", "turn", "shift"] satisfies readonly Operation[];
+const operations: Record<Exclude<Operation, "polyAround" | "turn" | "shift">, number> = {
   mid: 2, halfTurn: 2, mediatrix: 2, mirror: 3, perp: 3, parallelLine: 3, bisect: 3,
   centers: 3, invert: 3, tangents: 3, intersect: 4, lineCircle: 4, circleCircle: 4,
 };
@@ -65,7 +67,8 @@ function checkedLinks(raw: Link[]): FigureLink[] {
     const {shape, anchors, outputs, sides} = link;
     if (typeof shape !== "string" || !Array.isArray(anchors) || !anchors.every(label) ||
         !outputs || typeof outputs !== "object" || Array.isArray(outputs)) throw new BoardError("invalid");
-    const arity = Object.hasOwn(operations, shape) ? operations[shape as Operation] :
+    if (UNVERIFIED.includes(shape)) throw new BoardError("unsupported");
+    const arity = Object.hasOwn(operations, shape) ? operations[shape as keyof typeof operations] :
       Object.hasOwn(proofs, shape) ? anchorCount(shape as Shape) : 0;
     if (!arity || anchors.length !== arity || (shape === "regular" &&
         (typeof sides !== "number" || !Number.isInteger(sides) || sides < 3 || sides > maxSides)))
