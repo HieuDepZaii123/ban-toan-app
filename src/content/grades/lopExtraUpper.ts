@@ -27,6 +27,7 @@ export const tinhNhanh: GradeLesson = bai("tinh-nhanh", "Tính nhanh bằng tín
     luyen(R`Tính nhanh $45\cdot99+45$.`, R`Kết quả là $4500$.`, [{ expr: "45*99+45", expect: "4500" }], R`Đặt $45$ làm thừa số chung: $45\cdot(99+1)=4500$.`),
     luyen(R`Tính nhanh $101\cdot99$.`, R`Kết quả là $9999$.`, [{ expr: "101*99", expect: "9999" }], R`Ta có $(100+1)(100-1)=100^2-1=9999$.`),
         luyen(R`Tính nhanh $998\cdot 25$.`, R`Kết quả là $24950$.`, [{ expr: "998*25", expect: "24950" }], R`Viết $998\cdot 25=(1000-2)\cdot 25=25000-50=24950$.`),
+          { ...luyen(R`Bạn An tính nhanh $37\cdot 99$ bằng cách viết $99=100+1$, nên $37\cdot 99=37\cdot 100+37=3737$. Kết quả đúng là bao nhiêu?`, R`Kết quả đúng là $3663$.`, [{ expr: "37*99", expect: "3663" }], R`Ta có $99=100-1$ nên $37\cdot 99=37\cdot 100-37=3700-37=3663$. Bạn An viết sai $99=100+1$ nên ra $3737$. Nếu chỉ trừ $1$ thay vì trừ $37$ thì ra $3699$.`), ask: { kind: "choice", options: [R`$3663$`, R`$3737$`, R`$3699$`], correct: 0 } },
         ]);
 
 export const luyThuaHuuTi: GradeLesson = bai("luy-thua-huu-ti", "Lũy thừa của số hữu tỉ",
@@ -78,6 +79,7 @@ export const lop6BaiToan: GradeChapter = chuong("bai-toan-6", "Phân số của 
       luyen(R`Tính tổng $2+4+6+\dots+20$.`, R`Tổng là $110$.`, [{ expr: "(2+20)*10/2", expect: "110" }], R`Có $10$ số hạng nên tổng là $\frac{(2+20)\cdot10}{2}=110$.`),
       luyen(R`Tính tổng các số tự nhiên từ $1$ đến $100$.`, R`Tổng là $5050$.`, [{ expr: "(1+100)*100/2", expect: "5050" }], R`Có $100$ số hạng nên tổng là $\frac{(1+100)\cdot100}{2}=5050$.`),
         luyen(R`Dãy $7;\ 12;\ 17;\ \dots$ có số hạng cuối là $102$. Dãy có bao nhiêu số hạng?`, R`Dãy có $20$ số hạng.`, [{ expr: "(102-7)/5+1", expect: "20" }], R`Công sai là $5$ và $a_n=a_1+(n-1)\cdot 5$, nên $102=7+(n-1)\cdot 5$, suy ra $n=20$.`),
+          { ...luyen(R`Dãy $3;\ 7;\ 11;\ 15;\ \dots$ có công sai $4$. Bạn Hà tính số hạng thứ $10$ bằng $3+10\cdot 4=43$. Số hạng thứ $10$ đúng là bao nhiêu?`, R`Số hạng thứ $10$ là $39$.`, [{ expr: "3+(10-1)*4", expect: "39" }], R`Số hạng thứ $n$ là $a_1+(n-1)\cdot d$, nên số hạng thứ $10$ là $3+9\cdot 4=39$. Bạn Hà nhân với $10$ thay vì $9$ vì từ số hạng đầu đến số hạng thứ $10$ chỉ có $9$ bước. Còn $40$ là $10\cdot 4$.`), ask: { kind: "choice", options: [R`$43$`, R`$39$`, R`$40$`], correct: 1 } },
         ]),
 ]);
 

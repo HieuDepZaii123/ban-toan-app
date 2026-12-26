@@ -164,6 +164,7 @@ export const g4ExtraEn: Record<string, LessonEn> = {
       [R`A parallelogram has area $60$ square cm and height $5$ cm. How long is the base?`, R`The base is $12$ cm.`, R`The base is the area divided by the height: $60:5=12$.`],
       [R`A parallelogram has two adjacent sides of $10$ cm and $6$ cm. What is its perimeter?`, R`The perimeter is $32$ cm.`, R`Opposite sides are equal, so the perimeter is $(10+6)\times2=32$.`],
       [R`A parallelogram has base $15$ cm and height $8$ cm. A rectangle has the same area and width $6$ cm. How many centimetres long is the rectangle?`, R`The length of the rectangle is $20$ cm.`, R`The area of the parallelogram is $15\times 8=120$ square centimetres. The length of the rectangle is $120:6=20$ cm.`],
+      [R`About parallelograms. Decide whether each statement is true or false.`, R`Statements a and c are true, statements b and d are false.`, R`The area is $9\times 4=36$ square centimetres. The perimeter is $2\times(8+5)=26$ cm, not $13$ cm, because $13$ is only half the perimeter. The base is $48:6=8$ cm. A parallelogram only has equal opposite sides; four equal sides is a feature of the rhombus.`, [], [R`A parallelogram with base $9$ cm and height $4$ cm has an area of $36$ square centimetres.`, R`A parallelogram with adjacent sides of $8$ cm and $5$ cm has a perimeter of $13$ cm.`, R`A parallelogram with area $48$ square centimetres and height $6$ cm has a base of $8$ cm.`, R`Every parallelogram has four equal sides.`]],
     ],
   },
   "hinh-thoi-4": {
@@ -185,6 +186,7 @@ export const g4ExtraEn: Record<string, LessonEn> = {
       [R`A rhombus has perimeter $36$ cm. How long is each side?`, R`Each side is $9$ cm.`, R`The four sides are equal, so each is $36:4=9$.`],
       [R`A rhombus has area $48$ square cm and one diagonal of $8$ cm. How long is the other diagonal?`, R`The other diagonal is $12$ cm.`, R`From $S=d_1\times d_2:2$ we get $d_2=2S:d_1=96:8=12$.`],
       [R`A rhombus has a first diagonal of $16$ cm, and the second diagonal is half of the first. What is the area of the rhombus?`, R`The area is $64$ square centimetres.`, R`The second diagonal is $16:2=8$ cm long. The area is $16\times 8:2=64$ square centimetres.`],
+      [R`About rhombuses. Decide whether each statement is true or false.`, R`Statements b and c are true, statements a and d are false.`, R`The area of a rhombus is $6\times 8:2=24$ square centimetres, not $48$, because we must divide by $2$. The four sides are equal, so the perimeter is $7\times 4=28$ cm. The diagonals of a rhombus are perpendicular. The other diagonal is $2\times 30:5=12$ cm, not $6$ cm.`, [], [R`A rhombus with diagonals of $6$ cm and $8$ cm has an area of $48$ square centimetres.`, R`A rhombus with side $7$ cm has a perimeter of $28$ cm.`, R`The two diagonals of a rhombus are perpendicular.`, R`A rhombus has area $30$ square centimetres and one diagonal of $5$ cm, so the other diagonal is $6$ cm.`]],
     ],
   },
 };
@@ -209,6 +211,7 @@ export const g5ExtraEn: Record<string, LessonEn> = {
       [R`A motorbike travels at $45$ km/h and a car at $60$ km/h in the same direction, the car $90$ km behind the motorbike. After how many hours does the car catch up?`, R`The car catches up after $6$ hours.`, R`Each hour the car gains $60-45=15$ km, so the time is $90:15=6$ hours.`],
       [R`Two cars $200$ km apart drive towards each other at $40$ km/h and $60$ km/h. How many kilometres from the slower car's start do they meet?`, R`They meet $80$ km away.`, R`They meet after $200:100=2$ hours, and the slower car has travelled $40\times2=80$ km.`],
       [R`Two cyclists ride towards each other from two stations $63$ km apart, at $12$ km/h and $9$ km/h. They both start at $7$ o'clock. At what time do they meet?`, R`They meet at $10$ o'clock.`, R`They close the gap at $12+9=21$ km/h. The time until they meet is $63:21=3$ hours, so they meet at $7+3=10$ o'clock.`],
+      [R`Two cars set off towards each other from places $300$ kilometres apart at $40$ and $60$ kilometres per hour. Khoa works out the meeting time as $300:(60-40)=15$ hours. What is the correct time?`, R`The correct time is $3$ hours.`, R`Two cars moving towards each other close the gap at the sum of their speeds: $40+60=100$ kilometres per hour. The time is $300:100=3$ hours. Khoa used the difference of the speeds, which is for two cars going the same way. Using only the speed $60$ gives $5$ hours.`, [], [R`$3$ hours.`, R`$15$ hours.`, R`$5$ hours.`]],
     ],
   },
   "lai-lo": {
@@ -230,6 +233,7 @@ export const g5ExtraEn: Record<string, LessonEn> = {
       [R`The cost price is $50$ thousand dong and it is sold at a profit of $30\%$. What is the selling price in thousand dong?`, R`The selling price is $65$ thousand dong.`, R`The selling price is $130\%$ of the cost price: $50\times1.3=65$.`],
       [R`An item sold for $90$ thousand dong makes a loss of $10\%$ on the cost price. What is the cost price in thousand dong?`, R`The cost price is $100$ thousand dong.`, R`The selling price is $90\%$ of the cost price, so the cost price is $90:0.9=100$.`],
       [R`A shop sells two items, each at a selling price of $120$ thousand dong. The first item makes a profit of $20\%$ of its cost and the second makes a loss of $20\%$ of its cost. By how many thousand dong does the shop lose on the two items together?`, R`The shop loses $10$ thousand dong.`, R`The cost of the first item is $120:1.2=100$ and of the second is $120:0.8=150$. The total cost is $250$ and the total sales are $240$, so the loss is $10$ thousand dong.`],
+      [R`An item is bought for $60$ thousand dong and sold for $75$ thousand dong. Lan works out the profit as $15:75=20\%$. What is the correct profit as a percentage of the cost price?`, R`The correct profit is $25\%$ of the cost price.`, R`The profit is $75-60=15$ thousand dong and it must be divided by the cost price: $15:60=25\%$. Lan divided by the selling price and got $20\%$. The value $15\%$ takes the profit of $15$ thousand dong as a percentage.`, [], [R`$25\%$`, R`$20\%$`, R`$15\%$`]],
     ],
   },
 };
@@ -254,6 +258,7 @@ export const g6ExtraEn: Record<string, LessonEn> = {
       [R`Calculate quickly $45\cdot99+45$.`, R`The result is $4500$.`, R`Take $45$ as a common factor: $45\cdot(99+1)=4500$.`],
       [R`Calculate quickly $101\cdot99$.`, R`The result is $9999$.`, R`We have $(100+1)(100-1)=100^2-1=9999$.`],
       [R`Compute quickly $998\cdot 25$.`, R`The result is $24950$.`, R`Write $998\cdot 25=(1000-2)\cdot 25=25000-50=24950$.`],
+      [R`An calculates $37\cdot 99$ quickly by writing $99=100+1$, so $37\cdot 99=37\cdot 100+37=3737$. What is the correct result?`, R`The correct result is $3663$.`, R`We have $99=100-1$, so $37\cdot 99=37\cdot 100-37=3700-37=3663$. An wrote $99=100+1$ wrongly and got $3737$. Subtracting only $1$ instead of $37$ gives $3699$.`, [], [R`$3663$`, R`$3737$`, R`$3699$`]],
     ],
   },
   "day-cach-deu": {
@@ -275,6 +280,7 @@ export const g6ExtraEn: Record<string, LessonEn> = {
       [R`Compute the sum $2+4+6+\dots+20$.`, R`The sum is $110$.`, R`There are $10$ terms, so the sum is $\frac{(2+20)\cdot10}{2}=110$.`],
       [R`Compute the sum of the natural numbers from $1$ to $100$.`, R`The sum is $5050$.`, R`There are $100$ terms, so the sum is $\frac{(1+100)\cdot100}{2}=5050$.`],
       [R`The sequence $7,\ 12,\ 17,\ \dots$ ends with the term $102$. How many terms does it have?`, R`The sequence has $20$ terms.`, R`The common difference is $5$ and $a_n=a_1+(n-1)\cdot 5$, so $102=7+(n-1)\cdot 5$, which gives $n=20$.`],
+      [R`The sequence $3,\ 7,\ 11,\ 15,\ \dots$ has common difference $4$. Ha works out the $10$th term as $3+10\cdot 4=43$. What is the correct $10$th term?`, R`The $10$th term is $39$.`, R`The $n$th term is $a_1+(n-1)\cdot d$, so the $10$th term is $3+9\cdot 4=39$. Ha multiplied by $10$ instead of $9$, but from the first term to the $10$th there are only $9$ steps. And $40$ is just $10\cdot 4$.`, [], [R`$43$`, R`$39$`, R`$40$`]],
     ],
   },
 };

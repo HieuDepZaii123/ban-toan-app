@@ -23,6 +23,7 @@ export const g4En: Record<string, LessonEn> = {
       [R`Which is bigger, $3\,000\,000$ or $999\,999$?`, R`The number $3\,000\,000$ is bigger.`, R`A number with something in the millions group is bigger than one that only reaches the thousands group.`],
       [R`Work out $1\,000\,000+20\,000$.`, R`The sum is $1\,020\,000$.`, R`One million and twenty thousand more. The millions digit is still $1$.`],
       [R`Add $1$ to the largest six-digit number. What number do you get?`, R`You get $1\,000\,000$, which is one million.`, R`The largest six-digit number is $999\,999$. Adding $1$ moves to the first place of the millions group.`],
+      [R`Consider numbers in the millions. Decide whether each statement is true or false.`, R`Statements a and d are true, statements b and c are false.`, R`The number $3\,040\,005$ is read correctly in statement a. The digit $5$ of $5\,200\,000$ is in the millions place, not the ten millions place. Eight million three hundred thousand is $8\,300\,000$, while $8\,030\,000$ is eight million thirty thousand. Adding $1$ to $9\,999\,999$ gives $10\,000\,000$.`, [], [R`The number $3\,040\,005$ is read three million forty thousand and five.`, R`The digit $5$ in the number $5\,200\,000$ is in the ten millions place.`, R`The number eight million three hundred thousand is written $8\,030\,000$.`, R`Adding $1$ to $9\,999\,999$ gives $10\,000\,000$, which is ten million.`]],
     ],
   },
   "so-sanh-trieu": {
@@ -44,6 +45,7 @@ export const g4En: Record<string, LessonEn> = {
       [R`Compare $1\,200\,000$ and $1\,200\,500$.`, R`The number $1\,200\,500$ is bigger.`, R`The millions and thousands groups are the same. The ones group $500$ is bigger than $0$.`],
       [R`Order $30\,000$ and $3\,000\,000$. Which is smaller?`, R`The smaller number is $30\,000$.`, R`Thirty thousand is in the thousands group. Three million is in the millions group and is exactly one hundred times as big.`],
       [R`Take the three numbers $2\,100\,000$, $2\,010\,000$ and $2\,001\,000$. Which one is in the middle when they are listed from smallest to biggest?`, R`The middle number is $2\,010\,000$.`, R`All three numbers have $2$ millions. In the thousands group, $001<010<100$, so the order from smallest to biggest is $2\,001\,000$, $2\,010\,000$, $2\,100\,000$.`],
+      [R`Compare numbers in the millions. Decide whether each statement is true or false.`, R`Statements a and c are true, statements b and d are false.`, R`The number $4\,999\,999$ is exactly $1$ less than $5\,000\,000$. The numbers $2\,300\,000$ and $2\,030\,000$ both have $2$ millions, but $300$ thousands is more than $30$ thousands, so the first number is bigger. The number $1\,200\,500$ has $500$ in the ones group, which is more than $50$. The number $999\,999$ does not reach the millions group, so it is smaller than $1\,000\,000$ even though it has many digits $9$.`, [], [R`The number $4\,999\,999$ is smaller than $5\,000\,000$.`, R`Of the two numbers $2\,300\,000$ and $2\,030\,000$, the number $2\,030\,000$ is bigger.`, R`The number $1\,200\,500$ is bigger than $1\,200\,050$.`, R`The number $999\,999$ is bigger than $1\,000\,000$ because it has more digits $9$.`]],
     ],
   },
   "phan-bang": {
@@ -65,6 +67,7 @@ export const g4En: Record<string, LessonEn> = {
       [R`Simplify $\frac{4}{10}$.`, R`In lowest terms it is $\frac{2}{5}$.`, R`Divide the numerator and denominator by the common factor $2$. The fraction's value does not change.`],
       [R`Are the fractions $\frac{3}{5}$ and $\frac{6}{10}$ equal?`, R`Yes.`, R`Multiplying the numerator and denominator of $\frac{3}{5}$ by $2$ gives $\frac{6}{10}$.`],
       [R`Find the number $x$ such that $\frac{5}{9}=\frac{x}{36}$.`, R`The value of $x$ is $20$.`, R`The denominator $9$ times $4$ is $36$, so the numerator $5$ is also multiplied by $4$: $5\times 4=20$.`],
+      [R`Consider some fractions. Decide whether each statement is true or false.`, R`Statements a and d are true, statements b and c are false.`, R`Multiplying the top and bottom of $\frac{2}{3}$ by $4$ gives $\frac{8}{12}$. For $\frac{3}{5}$, the bottom is multiplied by $3$ to get $15$, so the top must also be multiplied by $3$ to give $9$, not $6$. Dividing the top and bottom of $\frac{12}{18}$ by $6$ gives $\frac{2}{3}$. The bottom $7$ is multiplied by $3$ to get $21$, so $x=5\times 3=15$.`, [], [R`$\frac{2}{3}=\frac{8}{12}$.`, R`$\frac{3}{5}=\frac{6}{15}$.`, R`Simplifying $\frac{12}{18}$ gives $\frac{3}{4}$.`, R`If $\frac{5}{7}=\frac{x}{21}$ then $x=15$.`]],
     ],
   },
   "so-sanh-phan-4": {
@@ -86,6 +89,7 @@ export const g4En: Record<string, LessonEn> = {
       [R`Work out $\frac{2}{3}:\frac{4}{5}$.`, R`The quotient is $\frac{5}{6}$.`, R`Multiply $\frac{2}{3}$ by the upside-down fraction $\frac{5}{4}$, then simplify.`],
       [R`Work out $\frac{2}{8}+\frac{1}{8}$.`, R`The sum is $\frac{3}{8}$.`, R`With the same denominator, add the numerators and keep the denominator. This is addition, not multiplication.`],
       [R`There are $\frac{3}{4}$ of a litre of water shared into cups, each cup holding $\frac{1}{8}$ of a litre. How many cups are there?`, R`There are $6$ cups.`, R`The number of cups is $\frac{3}{4}:\frac{1}{8}=\frac{3}{4}\times 8=6$.`],
+      [R`Compare and divide fractions. Decide whether each statement is true or false.`, R`Statements b and c are true, statements a and d are false.`, R`For two fractions with the same bottom $7$, the one with the smaller top is smaller, so $\frac{3}{7}<\frac{5}{7}$. With the same top $1$, the bigger the bottom the smaller the fraction, so $\frac{1}{4}<\frac{1}{3}$. Dividing by $\frac{1}{2}$ means multiplying by $2$, so $\frac{3}{4}:\frac{1}{2}=\frac{3}{2}$. The number of bottles is $\frac{2}{3}:\frac{1}{6}=4$, not $3$.`, [], [R`$\frac{3}{7}>\frac{5}{7}$.`, R`$\frac{1}{4}<\frac{1}{3}$.`, R`$\frac{3}{4}:\frac{1}{2}=\frac{3}{2}$.`, R`Pouring $\frac{2}{3}$ litre of water into bottles of $\frac{1}{6}$ litre each fills $3$ bottles.`]],
     ],
   },
   "quy-dong": {
@@ -107,6 +111,7 @@ export const g4En: Record<string, LessonEn> = {
       [R`Write $\frac{2}{5}$ as a fraction with denominator $10$. What is the new numerator?`, R`The new numerator is $4$.`, R`Multiply the numerator and denominator by $2$, because $5\times 2=10$.`],
       [R`Bring $\frac{3}{4}$ and $\frac{5}{6}$ to the common denominator $12$. What is the new numerator of the first fraction?`, R`The new numerator is $9$.`, R`The denominator $4$ times $3$ is $12$, so the numerator is also multiplied by $3$: $3\times 3=9$.`],
       [R`Bring $\frac{5}{6}$ and $\frac{3}{8}$ to a common denominator, using the smallest one possible. What is that common denominator?`, R`The smallest common denominator is $24$.`, R`The common denominator must be divisible by $6$ and by $8$. The smallest such number is $24$, because $24=6\times 4=8\times 3$.`],
+      [R`Simplify fractions and find common denominators. Decide whether each statement is true or false.`, R`Statements a and b are true, statements c and d are false.`, R`The common denominator $6$ is divisible by $2$ and $3$, so $\frac{1}{2}=\frac{3}{6}$ and $\frac{1}{3}=\frac{2}{6}$. Dividing the top and bottom of $\frac{10}{15}$ by $5$ gives $\frac{2}{3}$. The smallest common denominator of $4$ and $6$ is $12$, not $24$. To go from the bottom $5$ to $20$ we multiply by $4$, so the new top is $3\times 4=12$, not $15$.`, [], [R`Rewriting $\frac{1}{2}$ and $\frac{1}{3}$ with common denominator $6$ gives $\frac{3}{6}$ and $\frac{2}{6}$.`, R`Simplifying $\frac{10}{15}$ gives $\frac{2}{3}$.`, R`The smallest common denominator of $\frac{1}{4}$ and $\frac{1}{6}$ is $24$.`, R`Writing $\frac{3}{5}$ as a fraction with denominator $20$ gives the new top $15$.`]],
     ],
   },
   "cong-tru-phan-so": {
@@ -128,6 +133,7 @@ export const g4En: Record<string, LessonEn> = {
       [R`Work out $\frac{1}{4}+\frac{1}{2}$.`, R`The sum is $\frac{3}{4}$.`, R`Change $\frac{1}{2}$ to $\frac{2}{4}$, then add the numerators: $1+2=3$.`],
       [R`Work out $\frac{2}{5}\times\frac{1}{3}$.`, R`The product is $\frac{2}{15}$.`, R`Numerator times numerator gives $2$, and denominator times denominator gives $15$.`],
       [R`Compute $\frac{2}{3}+\frac{3}{4}-\frac{1}{6}$.`, R`The result is $\frac{5}{4}$.`, R`Use the common denominator $12$: $\frac{8}{12}+\frac{9}{12}-\frac{2}{12}=\frac{15}{12}=\frac{5}{4}$.`],
+      [R`Add, subtract and multiply fractions. Decide whether each statement is true or false.`, R`Statements a and d are true, statements b and c are false.`, R`Using a common denominator, $\frac{1}{3}+\frac{1}{4}=\frac{4}{12}+\frac{3}{12}=\frac{7}{12}$. Subtraction needs a common denominator, not top minus top and bottom minus bottom: $\frac{5}{6}-\frac{1}{3}=\frac{5}{6}-\frac{2}{6}=\frac{1}{2}$. To multiply fractions, multiply tops and multiply bottoms: $\frac{2\times 3}{3\times 5}=\frac{2}{5}$. Two fractions with the same bottom add to $\frac{4}{4}=1$.`, [], [R`$\frac{1}{3}+\frac{1}{4}=\frac{7}{12}$.`, R`$\frac{5}{6}-\frac{1}{3}=\frac{4}{3}$.`, R`$\frac{2}{3}\times\frac{3}{5}=\frac{5}{8}$.`, R`$\frac{3}{4}+\frac{1}{4}=1$.`]],
     ],
   },
   "goc-4": {
@@ -149,6 +155,7 @@ export const g4En: Record<string, LessonEn> = {
       [R`What kind of angle is $180^\circ$?`, R`It is a straight angle.`, R`The measure $180$ is exactly $90$ degrees more than a right angle and equals a straight angle.`],
       [R`Using a protractor, how many degrees is a right angle?`, R`A right angle is $90^\circ$.`, R`A right angle is half a straight angle. The protractor marks $90$ at this angle.`],
       [R`A straight angle is split into two angles, and one of them is $110^\circ$. How many degrees is the other angle?`, R`The other angle is $70^\circ$.`, R`A straight angle is $180^\circ$, so the other angle is $180^\circ-110^\circ=70^\circ$, which is an acute angle.`],
+      [R`About kinds of angles. Decide whether each statement is true or false.`, R`Statements b and d are true, statements a and c are false.`, R`An acute angle is smaller than $90^\circ$, so an angle of $100^\circ$ is obtuse. An obtuse angle lies between $90^\circ$ and $180^\circ$. Two angles making a straight angle add up to $180^\circ$, so the other angle is $180^\circ-65^\circ=115^\circ$, not $90^\circ-65^\circ=25^\circ$. An angle of $150^\circ$ lies between $90^\circ$ and $180^\circ$, so it is obtuse.`, [], [R`An angle of $100^\circ$ is an acute angle.`, R`An angle bigger than $90^\circ$ and smaller than $180^\circ$ is an obtuse angle.`, R`A straight angle is split into two angles. If one is $65^\circ$, the other is $25^\circ$.`, R`An angle of $150^\circ$ is an obtuse angle.`]],
     ],
   },
   "vuong-song": {
@@ -170,6 +177,7 @@ export const g4En: Record<string, LessonEn> = {
       [R`What is the perimeter of a parallelogram with sides $5$ and $3$?`, R`The perimeter is $16$.`, R`The two pairs of opposite sides are equal. The perimeter is twice the sum of two neighbouring sides.`],
       [R`A line is perpendicular to both of two parallel lines. What do those two right angles add up to?`, R`They add up to $180^\circ$, because each is $90^\circ$.`, R`A line perpendicular to one of two parallel lines is perpendicular to the other too. Two right angles make a straight angle.`],
       [R`A parallelogram has a perimeter of $30$ cm and one side of $9$ cm. How many centimetres long is the adjacent side?`, R`The adjacent side is $6$ centimetres long.`, R`Half the perimeter is $30:2=15$ cm, so the adjacent side is $15-9=6$ cm long.`],
+      [R`About lines and parallelograms. Decide whether each statement is true or false.`, R`Statements a and c are true, statements b and d are false.`, R`Two perpendicular lines make four right angles. Two parallel lines never meet. The perimeter of the parallelogram is $2\times(7+4)=22$ cm. Half the perimeter is $20$ cm, so the adjacent side is $20-12=8$ cm, not $28$ cm.`, [], [R`Two perpendicular lines that cross make four right angles.`, R`Two parallel lines meet at one point.`, R`A parallelogram with two adjacent sides of $7$ cm and $4$ cm has a perimeter of $22$ cm.`, R`A parallelogram has a perimeter of $40$ cm and one side of $12$ cm, so the adjacent side is $28$ cm long.`]],
     ],
   },
   "trung-binh-4": {
@@ -191,6 +199,7 @@ export const g4En: Record<string, LessonEn> = {
       [R`Three numbers add up to $15$. What is their mean?`, R`The mean is $5$.`, R`Divide the total by how many numbers there are. Here there are exactly three.`],
       [R`What is the mean of $2$ and $8$?`, R`The mean is $5$.`, R`The two numbers add up to $10$. Dividing by $2$ gives $5$.`],
       [R`The mean of three numbers is $12$. Two of the numbers are $10$ and $15$. What is the third number?`, R`The third number is $11$.`, R`The sum of the three numbers is $12\times 3=36$. The third number is $36-10-15=11$.`],
+      [R`About averages. Decide whether each statement is true or false.`, R`Statements b and c are true, statements a and d are false.`, R`The sum $3+5+7=15$, divided by $3$ numbers, gives an average of $5$, not $15$. The average of $2$ and $10$ is $(2+10):2=6$. The sum of three numbers is $8\times 3=24$. Two numbers have sum $9\times 2=18$, so the other is $18-5=13$, not $4$.`, [], [R`The average of $3,\ 5,\ 7$ is $15$.`, R`The average of $2$ and $10$ is $6$.`, R`Three numbers with average $8$ have a sum of $24$.`, R`Two numbers have average $9$ and one of them is $5$, so the other is $4$.`]],
     ],
   },
   "bieu-do-cot-4": {
@@ -212,6 +221,7 @@ export const g4En: Record<string, LessonEn> = {
       [R`How many units taller is the bar of $8$ than the bar of $3$?`, R`It is $5$ units taller.`, R`The difference of the two heights is how much one bar stands above the other.`],
       [R`What do the three bars $1, 2, 3$ add up to?`, R`The total is $6$.`, R`Add the numbers read from the bar chart.`],
       [R`A bar chart has four bars of height $12$, $7$, $9$ and $4$ units. By how many units is the tallest bar taller than the shortest one?`, R`It is taller by $8$ units.`, R`The tallest bar is $12$ and the shortest is $4$. The difference is $12-4=8$.`],
+      [R`Read data from bar charts. Decide whether each statement is true or false.`, R`Statements a and c are true, statements b and d are false.`, R`The tallest bar $9$ minus the shortest bar $5$ is $4$. The sum $3+7+2=12$, not $11$. The difference $15-9=6$. Two bars are both $8$ tall, so there are two tallest bars, not one.`, [], [R`A chart has three bars of heights $5,\ 9,\ 6$ units, so the tallest bar is $4$ units taller than the shortest.`, R`Three bars of heights $3,\ 7,\ 2$ units have a total height of $11$ units.`, R`A bar of $15$ units is $6$ units taller than a bar of $9$ units.`, R`A chart has three bars of heights $8,\ 8,\ 3$ units, so exactly one bar is the tallest.`]],
     ],
   },
   "nhan-hai-chu-so": {
@@ -233,6 +243,7 @@ export const g4En: Record<string, LessonEn> = {
       [R`Work out $45\times 20$.`, R`The product is $900$.`, R`Multiply $45$ by $2$ to get $90$, then add one $0$ because it is $2$ tens.`],
       [R`Each crate has $24$ bottles of water. How many bottles are in $15$ crates?`, R`There are $360$ bottles.`, R`We have $24\times 5=120$ and $24\times 10=240$, which add up to $360$.`],
       [R`A school has $38$ classes and each class plants $27$ trees. How many trees does the whole school plant?`, R`The whole school plants $1\,026$ trees.`, R`Compute $38\times 27$: $38\times 20=760$ and $38\times 7=266$, which add up to $1\,026$.`],
+      [R`Check these multiplications. Decide whether each statement is true or false.`, R`Statements a and d are true, statements b and c are false.`, R`We have $23\times 12=230+46=276$ and $16\times 25=400$. For $45\times 20$ we multiply $45\times 2=90$ and add one digit $0$ to get $900$. For $34\times 21$, $34\times 20=680$ plus $34$ gives $714$, not $704$.`, [], [R`$23\times 12=276$.`, R`$45\times 20=90$.`, R`$34\times 21=704$.`, R`$16\times 25=400$.`]],
     ],
   },
   "chia-hai-chu-so": {
@@ -254,6 +265,7 @@ export const g4En: Record<string, LessonEn> = {
       [R`Work out $156:13$.`, R`The quotient is $12$.`, R`We have $13\times 12=156$, so the division is exact and the quotient is $12$.`],
       [R`Pack $375$ books into boxes of $25$. How many boxes are needed?`, R`You need $15$ boxes.`, R`We have $25\times 15=375$, so exactly $15$ boxes are filled.`],
       [R`Dividing $500$ by $23$ gives the quotient $21$. What is the remainder?`, R`The remainder is $17$.`, R`We have $23\times 21=483$ and $500-483=17$. Since $17<23$, the number $17$ is indeed the remainder.`],
+      [R`Check these divisions. Decide whether each statement is true or false.`, R`Statements b and c are true, statements a and d are false.`, R`Since $12\times 13=156$, we get $156:12=13$, not $14$. We have $25\times 12=300$. For $100:12$, $12\times 8=96$ and the remainder is $100-96=4$. For $250:23$, $23\times 10=230$ and the remainder is $20$; a remainder of $30$ is bigger than the divisor, so it cannot be right.`, [], [R`$156:12=14$.`, R`$300:25=12$.`, R`Dividing $100$ by $12$ gives quotient $8$ and remainder $4$.`, R`Dividing $250$ by $23$ gives quotient $10$ and remainder $30$.`]],
     ],
   },
   "tinh-chat": {
@@ -275,6 +287,7 @@ export const g4En: Record<string, LessonEn> = {
       [R`Work out $8\times(10+5)$ in two ways.`, R`The result is $120$.`, R`First way: $8\times 15=120$. Second way: $8\times 10+8\times 5=80+40=120$.`],
       [R`Work out $17\times 6+17\times 4$ quickly.`, R`The result is $170$.`, R`Take $17$ as the common factor: $17\times(6+4)=17\times 10=170$.`],
       [R`Compute quickly $25\times 37\times 4$.`, R`The result is $3\,700$.`, R`Swap the factors to pair $25\times 4=100$, then multiply by $37$: $100\times 37=3\,700$.`],
+      [R`Calculate quickly with the properties of operations. Decide whether each statement is true or false.`, R`Statements a and c are true, statements b and d are false.`, R`Group $36+64=100$ and add $47$ to get $147$. To multiply a number by a sum, multiply by each term: $8\times(10+5)=8\times 10+8\times 5=120$. Take out the common factor $19$: $19\times(6+4)=190$. Group $25\times 4=100$ and multiply by $7$ to get $700$, not $170$.`, [], [R`$36+47+64=147$.`, R`$8\times(10+5)=8\times 10+5$.`, R`$19\times 6+19\times 4=190$.`, R`$25\times 7\times 4=170$.`]],
     ],
   },
   "tong-hieu": {
@@ -296,6 +309,7 @@ export const g4En: Record<string, LessonEn> = {
       [R`Two numbers have sum $50$ and difference $6$. What is the smaller number?`, R`The smaller number is $22$.`, R`Take the difference from the sum, then halve: $44:2=22$.`],
       [R`A class has $35$ pupils, with $3$ more girls than boys. How many girls are there?`, R`There are $19$ girls.`, R`The girls are the bigger number: $(35+3):2=19$.`],
       [R`Two numbers have sum $84$, and the bigger one is $12$ more than the smaller one. What is their product?`, R`The product is $1\,728$.`, R`The bigger number is $(84+12):2=48$ and the smaller is $(84-12):2=36$. The product is $48\times 36=1\,728$.`],
+      [R`Find two numbers from their sum and difference. Decide whether each statement is true or false.`, R`Statements c and d are true, statements a and b are false.`, R`The bigger number is $(50+10):2=30$, not $40$, because we must divide by $2$. The smaller number is $(64-8):2=28$, not $36$. The bigger number is $(90+20):2=55$. The number of girls is $(32+4):2=18$.`, [], [R`Two numbers have sum $50$ and difference $10$, so the bigger one is $40$.`, R`Two numbers have sum $64$ and difference $8$, so the smaller one is $36$.`, R`Two numbers have sum $90$ and difference $20$, so the bigger one is $55$.`, R`A class has $32$ pupils and $4$ more girls than boys, so there are $18$ girls.`]],
     ],
   },
   "yen-ta-tan": {
@@ -317,6 +331,7 @@ export const g4En: Record<string, LessonEn> = {
       [R`Change $2000$ kilograms to tonnes.`, R`It is $2$ tonnes.`, R`Every $1000$ kilograms is one tonne, so $2000$ kilograms is $2$ tonnes.`],
       [R`One lorry carries $2$ tonnes of rice and another carries $15$ quintals. How many quintals of rice do both lorries carry?`, R`Both lorries carry $35$ quintals of rice.`, R`Change $2$ tonnes to $20$ quintals, then add $15$ quintals to get $35$ quintals.`],
       [R`A warehouse has $3$ tonnes $5$ quintals of rice and sells $12$ decakilograms. How many kilograms of rice are left?`, R`There are $3\,380$ kilograms of rice left.`, R`We have $3$ tonnes $5$ quintals, which is $3\,500$ kg, and $12$ decakilograms is $120$ kg, so $3\,500-120=3\,380$ kg are left.`],
+      [R`Convert units of mass. Decide whether each statement is true or false.`, R`Statements a and c are true, statements b and d are false.`, R`One quintal is $100$ kilograms, so $3$ quintals are $300$ kilograms. One decakilogram is $10$ kilograms, so $5$ decakilograms are only $50$ kilograms. One tonne is $10$ quintals, so $2$ tonnes are $20$ quintals. We have $30$ decakilograms equal $300$ kilograms, which is $3$ quintals, so the total is $6+3=9$ quintals.`, [], [R`$3$ quintals equal $300$ kilograms.`, R`$5$ decakilograms equal $500$ kilograms.`, R`$2$ tonnes equal $20$ quintals.`, R`$6$ quintals plus $30$ decakilograms equal $36$ quintals.`]],
     ],
   },
   "giay-the-ki": {
@@ -338,6 +353,7 @@ export const g4En: Record<string, LessonEn> = {
       [R`Change $120$ seconds to minutes.`, R`It is $2$ minutes.`, R`Every $60$ seconds is one minute, so $120$ seconds is $2$ minutes.`],
       [R`Which century is the year $1945$ in?`, R`The year $1945$ is in the $20$th century.`, R`The years $1901$ to $2000$ make up the $20$th century, and $1945$ falls in that range.`],
       [R`A song lasts $3$ minutes $25$ seconds. How many seconds long is the song?`, R`The song is $205$ seconds long.`, R`Convert: $3$ minutes is $3\times 60=180$ seconds, and adding $25$ seconds gives $205$ seconds.`],
+      [R`About seconds and centuries. Decide whether each statement is true or false.`, R`Statements a and c are true, statements b and d are false.`, R`A minute has $60$ seconds, so $180$ seconds are $3$ minutes and $2\times 60+15=135$ seconds. The $20$th century covers the years $1901$ to $2000$, so the year $2000$ is not in the $21$st century and the year $1901$ is not in the $19$th century.`, [], [R`$180$ seconds equal $3$ minutes.`, R`The year $2000$ belongs to the $21$st century.`, R`$2$ minutes $15$ seconds equal $135$ seconds.`, R`The year $1901$ belongs to the $19$th century.`]],
     ],
   },
   "dien-tich-4": {
@@ -359,6 +375,7 @@ export const g4En: Record<string, LessonEn> = {
       [R`Change $300$ square centimetres to square decimetres.`, R`It is $3$ square decimetres.`, R`Every $100$ square centimetres is one square decimetre.`],
       [R`A rectangular room is $5$ metres long and $4$ metres wide. What is its area in square metres?`, R`The area is $20$ square metres.`, R`Multiply the length by the width: $5\times 4=20$ square metres.`],
       [R`A rectangular floor is $6$ m long and $4$ m wide. How many square decimetres is its area?`, R`The area is $2\,400$ square decimetres.`, R`The area is $6\times 4=24$ square metres. Since $1$ square metre is $100$ square decimetres, the area is $24\times 100=2\,400$.`],
+      [R`Convert units of area and find areas. Decide whether each statement is true or false.`, R`Statements a and c are true, statements b and d are false.`, R`One square metre is $100$ square decimetres, so $4$ square metres are $400$ square decimetres. One square decimetre is $100$ square centimetres, so $200$ square centimetres are only $2$ square decimetres. The area of the room is $6\times 5=30$ square metres. The floor has area $3\times 2=6$ square metres, which is $600$ square decimetres, not $60$.`, [], [R`$4$ square metres equal $400$ square decimetres.`, R`$200$ square centimetres equal $20$ square decimetres.`, R`A rectangular room $6$ m long and $5$ m wide has an area of $30$ square metres.`, R`A rectangular floor $3$ m long and $2$ m wide has an area of $60$ square decimetres.`]],
     ],
   },
 };
