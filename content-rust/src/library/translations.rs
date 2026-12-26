@@ -273,7 +273,9 @@ pub(super) static DICTS: &[(&str, &str)] = &[
 "Ta tính được $4+6=10$.": "The calculation gives $4+6=10$.",
 "Cộng số thẻ của hai bạn lại. Ta tính được $2+4=6$.": "Add the two token counts together. The calculation gives $2+4=6$.",
 "Cộng số thẻ của hai bạn lại. Ta tính được $5+3=8$.": "Add the two token counts together. The calculation gives $5+3=8$.",
-"Cộng số thẻ của hai bạn lại. Ta tính được $4+6=10$.": "Add the two token counts together. The calculation gives $4+6=10$."
+"Cộng số thẻ của hai bạn lại. Ta tính được $4+6=10$.": "Add the two token counts together. The calculation gives $4+6=10$.",
+"Có.": "Yes.",
+"Không.": "No."
 }
 "###),
     ("i18n/grades/grade-10.json", r###"{
@@ -758,7 +760,9 @@ pub(super) static DICTS: &[(&str, &str)] = &[
 "Xác suất bằng $\\frac{5}{6}$.": "The probability is $\\frac{5}{6}$.",
 "Biến cố đối lấy phần còn lại của không gian mẫu.": "The complementary event takes the remaining part of the sample space.",
 "Sau khi đã chọn trưởng nhóm, những bạn nào còn có thể làm phó nhóm?": "Once the leader is chosen, who can still be the deputy?",
-"Với mỗi cách chọn trưởng nhóm, có bao nhiêu cách hoàn tất cặp trưởng và phó?": "For each choice of leader, how many ways can you complete the pair?"
+"Với mỗi cách chọn trưởng nhóm, có bao nhiêu cách hoàn tất cặp trưởng và phó?": "For each choice of leader, how many ways can you complete the pair?",
+"Có.": "Yes.",
+"Không.": "No."
 }
 "###),
     ("i18n/grades/grade-11.json", r###"{
@@ -1203,7 +1207,9 @@ pub(super) static DICTS: &[(&str, &str)] = &[
 "Quy tắc nhân của hai biến cố độc lập là tích hai xác suất.": "The multiplication rule for two independent events is the product of their probabilities.",
 "Xác suất giao $\\frac{1}{10}$ và $P(B)=\\frac{1}{5}$. Nếu độc lập thì $P(A)$ bằng bao nhiêu?": "The probability of the intersection of $\\frac{1}{10}$ and $P(B)=\\frac{1}{5}$. If they are independent, what is $P(A)$?",
 "Xác suất $P(A)$ bằng $\\frac{1}{2}$.": "The probability $P(A)$ equals $\\frac{1}{2}$.",
-"Từ tích đã biết, chia cho xác suất khác $0$ để tìm thừa số còn lại.": "From the known product, divide by the probability not equal to $0$ to find the remaining factor."
+"Từ tích đã biết, chia cho xác suất khác $0$ để tìm thừa số còn lại.": "From the known product, divide by the probability not equal to $0$ to find the remaining factor.",
+"Có.": "Yes.",
+"Không.": "No."
 }
 "###),
     ("i18n/grades/grade-12.json", r###"{
@@ -1547,7 +1553,9 @@ pub(super) static DICTS: &[(&str, &str)] = &[
 "Ta có $z=-2$ nên bác bỏ $H_0$ vì $|z|>1,96$.": "We get $z=-2$, so reject $H_0$ because $|z|>1.96$.",
 "Sai số chuẩn bằng $8/8=1$. Giá trị tuyệt đối $2$ vượt ngưỡng $1,96$ nên bác bỏ.": "The standard error is $8/8=1$. The magnitude $2$ exceeds the critical value of about $1.96$.",
 "Khi $H_0$ đúng và tổng thể chuẩn, thống kê $z$ có phân phối chuẩn tắc. Với tổng thể không chuẩn có phương sai hữu hạn, có thể dùng xấp xỉ chuẩn nếu mẫu độc lập, cùng phân phối và đủ lớn.": "When $H_0$ is true and the population is normal, $z$ has the standard normal distribution. For a non-normal population with finite variance, a normal approximation can be appropriate for a sufficiently large sample of independent, identically distributed observations.",
-"Kiểm định hai phía dành $\\alpha/2$ cho mỗi đuôi. Nếu chưa biết $\\sigma$ và lấy mẫu ngẫu nhiên độc lập từ tổng thể chuẩn, dùng kiểm định $t$ với $n-1$ bậc tự do khi $n>1$ và độ lệch chuẩn mẫu dương.": "In a two-sided test each tail gets $\\alpha/2$. If $\\sigma$ is unknown and the sample consists of independent draws from a normal population, use a $t$-test with $n-1$ degrees of freedom when $n>1$ and the sample standard deviation is positive."
+"Kiểm định hai phía dành $\\alpha/2$ cho mỗi đuôi. Nếu chưa biết $\\sigma$ và lấy mẫu ngẫu nhiên độc lập từ tổng thể chuẩn, dùng kiểm định $t$ với $n-1$ bậc tự do khi $n>1$ và độ lệch chuẩn mẫu dương.": "In a two-sided test each tail gets $\\alpha/2$. If $\\sigma$ is unknown and the sample consists of independent draws from a normal population, use a $t$-test with $n-1$ degrees of freedom when $n>1$ and the sample standard deviation is positive.",
+"Có.": "Yes.",
+"Không.": "No."
 }
 "###),
     ("i18n/grades/grade-2.json", r###"{
@@ -1768,7 +1776,9 @@ pub(super) static DICTS: &[(&str, &str)] = &[
 "Ta tính được $46+49=95$.": "The calculation gives $46+49=95$.",
 "Cộng giá hộp bút với giá quyển sổ. Ta tính được $12+15=27$.": "Add the pencil case price to the notebook price. The calculation gives $12+15=27$.",
 "Cộng giá hộp bút với giá quyển sổ. Ta tính được $35+27=62$.": "Add the pencil case price to the notebook price. The calculation gives $35+27=62$.",
-"Cộng giá hộp bút với giá quyển sổ. Ta tính được $46+49=95$.": "Add the pencil case price to the notebook price. The calculation gives $46+49=95$."
+"Cộng giá hộp bút với giá quyển sổ. Ta tính được $46+49=95$.": "Add the pencil case price to the notebook price. The calculation gives $46+49=95$.",
+"Có.": "Yes.",
+"Không.": "No."
 }
 "###),
     ("i18n/grades/grade-3.json", r###"{
@@ -2503,7 +2513,9 @@ pub(super) static DICTS: &[(&str, &str)] = &[
 "Đề chỉ hỏi thứ hai và thứ tư. Bỏ qua ô ghi thứ ba.": "The question only asks about Monday and Wednesday. Leave out Tuesday’s number.",
 "Vận dụng: Mua 3 vở giá 7 nghìn đồng mỗi cuốn, đưa 50 nghìn. Thối lại mấy nghìn đồng?": "Try it. You buy 3 notebooks at 7 thousand VND each and pay with 50 thousand VND. How many thousand VND do you get back?",
 "Đáp số là 29.": "The answer is 29.",
-"Cách tính như sau. Ba cuốn hết 21 nghìn.": "First find the cost of the three notebooks. It is 21 thousand VND."
+"Cách tính như sau. Ba cuốn hết 21 nghìn.": "First find the cost of the three notebooks. It is 21 thousand VND.",
+"Có.": "Yes.",
+"Không.": "No."
 }
 "###),
     ("i18n/grades/grade-4.json", r###"{
@@ -2721,7 +2733,8 @@ pub(super) static DICTS: &[(&str, &str)] = &[
 "Ta tính được $36\\times 24=864$.": "The calculation gives $36\\times 24=864$.",
 "Nhân số cuốn đã bán với giá một cuốn. Ta tính được $10\\times 18=180$.": "Multiply books sold by the price per book. The calculation gives $10\\times 18=180$.",
 "Nhân số cuốn đã bán với giá một cuốn. Ta tính được $25\\times 16=400$.": "Multiply books sold by the price per book. The calculation gives $25\\times 16=400$.",
-"Nhân số cuốn đã bán với giá một cuốn. Ta tính được $36\\times 24=864$.": "Multiply books sold by the price per book. The calculation gives $36\\times 24=864$."
+"Nhân số cuốn đã bán với giá một cuốn. Ta tính được $36\\times 24=864$.": "Multiply books sold by the price per book. The calculation gives $36\\times 24=864$.",
+"Không.": "No."
 }
 "###),
     ("i18n/grades/grade-5.json", r###"{
@@ -3052,7 +3065,9 @@ pub(super) static DICTS: &[(&str, &str)] = &[
 "Ta tính được $72\\div 160\\times 100=45$.": "The calculation gives $72\\div 160\\times 100=45$.",
 "Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100. Ta tính được $20\\div 100\\times 100=20$.": "Divide paper spending by the original fund and multiply by 100. The calculation gives $20\\div 100\\times 100=20$.",
 "Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100. Ta tính được $45\\div 150\\times 100=30$.": "Divide paper spending by the original fund and multiply by 100. The calculation gives $45\\div 150\\times 100=30$.",
-"Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100. Ta tính được $72\\div 160\\times 100=45$.": "Divide paper spending by the original fund and multiply by 100. The calculation gives $72\\div 160\\times 100=45$."
+"Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100. Ta tính được $72\\div 160\\times 100=45$.": "Divide paper spending by the original fund and multiply by 100. The calculation gives $72\\div 160\\times 100=45$.",
+"Có.": "Yes.",
+"Không.": "No."
 }
 "###),
     ("i18n/grades/grade-6.json", r###"{
@@ -3443,7 +3458,9 @@ pub(super) static DICTS: &[(&str, &str)] = &[
 "Ta tính được $67-105=-38$.": "The calculation gives $67-105=-38$.",
 "Lấy tổng thu trừ tổng chi trong ngày. Ta tính được $80-30=50$.": "Subtract daily payments from daily receipts. The calculation gives $80-30=50$.",
 "Lấy tổng thu trừ tổng chi trong ngày. Ta tính được $45-45=0$.": "Subtract daily payments from daily receipts. The calculation gives $45-45=0$.",
-"Lấy tổng thu trừ tổng chi trong ngày. Ta tính được $67-105=-38$.": "Subtract daily payments from daily receipts. The calculation gives $67-105=-38$."
+"Lấy tổng thu trừ tổng chi trong ngày. Ta tính được $67-105=-38$.": "Subtract daily payments from daily receipts. The calculation gives $67-105=-38$.",
+"Có.": "Yes.",
+"Không.": "No."
 }
 "###),
     ("i18n/grades/grade-7.json", r###"{
@@ -3760,7 +3777,9 @@ pub(super) static DICTS: &[(&str, &str)] = &[
 "Ta tính được $450\\div 12\\times 8=300$.": "The calculation gives $450\\div 12\\times 8=300$.",
 "Tìm giá một áo rồi nhân với số áo mới. Ta tính được $120\\div 4\\times 6=180$.": "Find the price of one shirt and multiply by the new quantity. The calculation gives $120\\div 4\\times 6=180$.",
 "Tìm giá một áo rồi nhân với số áo mới. Ta tính được $315\\div 7\\times 9=405$.": "Find the price of one shirt and multiply by the new quantity. The calculation gives $315\\div 7\\times 9=405$.",
-"Tìm giá một áo rồi nhân với số áo mới. Ta tính được $450\\div 12\\times 8=300$.": "Find the price of one shirt and multiply by the new quantity. The calculation gives $450\\div 12\\times 8=300$."
+"Tìm giá một áo rồi nhân với số áo mới. Ta tính được $450\\div 12\\times 8=300$.": "Find the price of one shirt and multiply by the new quantity. The calculation gives $450\\div 12\\times 8=300$.",
+"Có.": "Yes.",
+"Không.": "No."
 }
 "###),
     ("i18n/grades/grade-8.json", r###"{
@@ -4024,7 +4043,9 @@ pub(super) static DICTS: &[(&str, &str)] = &[
 "Ta tính được $(78-18)\\div (25-19)=10$.": "The calculation gives $(78-18)\\div (25-19)=10$.",
 "Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ. Ta tính được $(30-10)\\div (12-7)=4$.": "Divide the extra starting fee of A by its hourly savings. The calculation gives $(30-10)\\div (12-7)=4$.",
 "Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ. Ta tính được $(55-15)\\div (18-10)=5$.": "Divide the extra starting fee of A by its hourly savings. The calculation gives $(55-15)\\div (18-10)=5$.",
-"Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ. Ta tính được $(78-18)\\div (25-19)=10$.": "Divide the extra starting fee of A by its hourly savings. The calculation gives $(78-18)\\div (25-19)=10$."
+"Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ. Ta tính được $(78-18)\\div (25-19)=10$.": "Divide the extra starting fee of A by its hourly savings. The calculation gives $(78-18)\\div (25-19)=10$.",
+"Có.": "Yes.",
+"Không.": "No."
 }
 "###),
     ("i18n/grades/grade-9.json", r###"{
@@ -4417,7 +4438,9 @@ pub(super) static DICTS: &[(&str, &str)] = &[
 "Trừ tiền giả định nếu toàn vé thường rồi chia cho chênh lệch giá vé. Ta tính được $(225-12\\times 15)\\div (30-15)=3$.": "Subtract the all-regular revenue and divide by the price difference. The calculation gives $(225-12\\times 15)\\div (30-15)=3$.",
 "Trừ tiền giả định nếu toàn vé thường rồi chia cho chênh lệch giá vé. Ta tính được $(560-25\\times 20)\\div (35-20)=4$.": "Subtract the all-regular revenue and divide by the price difference. The calculation gives $(560-25\\times 20)\\div (35-20)=4$.",
 "Giá trị lớn nhất.": "A maximum.",
-"Giá trị nhỏ nhất.": "A minimum."
+"Giá trị nhỏ nhất.": "A minimum.",
+"Có.": "Yes.",
+"Không.": "No."
 }
 "###),
     ("i18n/knowledge-university/calculus-advanced.json", r###"{

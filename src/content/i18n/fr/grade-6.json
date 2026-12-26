@@ -419,5 +419,7 @@
  "Ước lượng $90$ chỉ để đối chiếu. Phép cộng đúng vẫn tính trên hai số ban đầu.": "L’estimation $90$ sert à vérifier le résultat. Pour trouver la somme exacte, additionne les deux nombres de départ.",
  "Đổi cả hai tỉ số ra phần trăm. Hiệu $5$ điểm phần trăm cho biết chiều so sánh.": "Exprime les deux rapports en pourcentages. Le plus grand dépasse le plus petit de $5$ points de pourcentage.",
  "Đoạn $AB$ dài $9$ xentimét, điểm $M$ nằm giữa và $AM=4$ xentimét. Đoạn $MB$ dài bao nhiêu?": "Le segment $AB$ mesure $9$ centimètres. Le point $M$ se trouve entre ses extrémités et on sait que $AM=4$ centimètres. Combien mesure le segment $MB$ ?",
- "Giá trị của cột $6$ gặp nhiều nhất. Cỡ mẫu bằng $12$.": "Le bâton de hauteur $6$ représente la valeur la plus fréquente. La taille de l’échantillon est de $12$."
+ "Giá trị của cột $6$ gặp nhiều nhất. Cỡ mẫu bằng $12$.": "Le bâton de hauteur $6$ représente la valeur la plus fréquente. La taille de l’échantillon est de $12$.",
+ "Có.": "Oui.",
+ "Không.": "Non."
 }
