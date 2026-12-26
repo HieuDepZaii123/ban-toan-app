@@ -124,6 +124,7 @@ export const realWorldTopicRows: Record<string, RealWorldRow> = {
   "distributions/Đối chiếu mô phỏng với lý thuyết": ["Mô phỏng tung xu", "Mô phỏng 400 lần tung xu. Sai số chuẩn của tỉ lệ mặt ngửa là bao nhiêu?", "Ta có $\\sqrt{\\frac{0{,}5\\cdot 0{,}5}{400}}=0{,}025$. Tỉ lệ mô phỏng thường lệch 0,5 khoảng 2,5 điểm phần trăm.", "Math.sqrt(0.25/400)"],
   "distributions/Chọn mô hình từ cách thu thập dữ liệu": ["Kiểm tra lô hàng", "Kiểm 20 sản phẩm độc lập, mỗi cái lỗi với xác suất 0,05. Số sản phẩm lỗi theo mô hình nào, trung bình bao nhiêu?", "Đếm số thành công trong $n$ phép thử độc lập là nhị thức, kỳ vọng $20\\cdot 0{,}05=1$.", "20*0.05"],
   "distributions/Từ mật độ đến xác suất trên một khoảng": ["Đến muộn", "Thời gian đến lớp phân phối đều từ 7 giờ 50 đến 8 giờ 10. Xác suất đến sau 8 giờ?", "Xác suất bằng phần diện tích $\\frac{10}{20}=0{,}5$.", "10/20"],
+  "distributions/Từ nhị thức đến phân phối chuẩn": ["Đặt chỗ máy bay", "Hãng bán 200 vé, mỗi khách vắng mặt độc lập với xác suất 0,1. Số khách vắng mặt có kỳ vọng và độ lệch chuẩn bao nhiêu? Cho độ lệch chuẩn.", "Kỳ vọng $200\\cdot 0{,}1=20$ khách, độ lệch chuẩn $\\sqrt{200\\cdot 0{,}1\\cdot 0{,}9}\\approx 4{,}24$ khách. Hãng dùng xấp xỉ chuẩn để ước lượng số ghế có thể bán thêm.", "Math.round(Math.sqrt(200*0.1*0.9)*100)/100"],
 };
 
 export function realWorldForSection(topicId: string, sectionTitle: string): RealWorld | undefined {

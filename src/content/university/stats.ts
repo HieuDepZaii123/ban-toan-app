@@ -85,6 +85,7 @@ export const statsKnowledge: TopicKnowledge = {
             R`Tách thành hai tổng: $a\sum_ix_i\sum_jp_{ij}+b\sum_jy_j\sum_ip_{ij}$. Tổng $\sum_jp_{ij}$ chính là $P(X=x_i)$ và $\sum_ip_{ij}$ là $P(Y=y_j)$, nên kết quả là $aE[X]+bE[Y]$.`,
             R`Trong cả hai bước ta không dùng đến tính độc lập, vì vậy kết luận đúng cho mọi cặp biến. Chứng minh viết cho biến rời rạc có kì vọng hội tụ tuyệt đối; biến liên tục làm tương tự, thay tổng bằng tích phân.`,
           ],
+          suyKhac: [{ cach: "Cộng theo từng kết quả của phép thử", buoc: [R`Giả sử phép thử có hữu hạn kết quả $\omega$ với xác suất $P(\omega)$. Mọi biến ngẫu nhiên $Z$ có $E[Z]=\sum_\omega Z(\omega)P(\omega)$, vì gom các kết quả cùng giá trị lại cho đúng định nghĩa kì vọng.`, R`Áp dụng cho $Z=aX+bY$: $E[Z]=\sum_\omega\big(aX(\omega)+bY(\omega)\big)P(\omega)=a\sum_\omega X(\omega)P(\omega)+b\sum_\omega Y(\omega)P(\omega)$.`, R`Hai tổng sau cùng là $E[X]$ và $E[Y]$. Cách này cho thấy kì vọng tuyến tính vì nó là một tổng có trọng số cố định, giống như phép cộng có trọng số thông thường.`] }],
         },
         {
           kind: "cong-thuc", title: "Công thức tính phương sai",
@@ -138,6 +139,7 @@ export const statsKnowledge: TopicKnowledge = {
             R`Vì $X\ge0$ nên $X\ge a$ trên biến cố $\{X\ge a\}$ và $X\ge0$ ở nơi khác. Viết gọn, $X\ge a\cdot\mathbf{1}_{\{X\ge a\}}$ với mọi kết quả, trong đó $\mathbf{1}$ bằng $1$ khi biến cố xảy ra và bằng $0$ khi ngược lại.`,
             R`Lấy kì vọng hai vế: $E[X]\ge a\,P(X\ge a)$. Chia cho $a>0$ được $P(X\ge a)\le\frac{E[X]}{a}$.`,
           ],
+          suyKhac: [{ cach: "Bằng diện tích dưới đuôi phân phối", buoc: [R`Với $X\ge0$ ta viết $X=\int_0^\infty\mathbf{1}_{\{t<X\}}\,dt$, vì hàm dưới dấu tích phân bằng $1$ đúng trên đoạn $[0;X)$. Lấy kì vọng hai vế được $E[X]=\int_0^\infty P(X>t)\,dt$.`, R`Bỏ phần tích phân từ $a$ đến vô cùng, vốn không âm: $E[X]\ge\int_0^aP(X>t)\,dt$. Với $t<a$ thì $P(X>t)\ge P(X\ge a)$.`, R`Do đó $E[X]\ge a\,P(X\ge a)$, tức $P(X\ge a)\le\frac{E[X]}{a}$. Trên hình vẽ, hình chữ nhật cao $P(X\ge a)$ rộng $a$ nằm gọn dưới đường cong $P(X>t)$.`] }],
         },
         {
           kind: "dinh-ly", title: "Bất đẳng thức Chebyshev",
@@ -165,6 +167,7 @@ export const statsKnowledge: TopicKnowledge = {
             R`Áp dụng bất đẳng thức Chebyshev cho $\bar X_n$ với $\varepsilon=k\frac{\sigma}{\sqrt n}$: $P(|\bar X_n-\mu|\ge\varepsilon)\le\frac{\sigma^2/n}{\varepsilon^2}=\frac{\sigma^2}{n\varepsilon^2}$.`,
             R`Với $\varepsilon$ cố định, vế phải tiến về $0$ khi $n\to\infty$. Nghĩa là trung bình mẫu ở gần $\mu$ với xác suất tiến về $1$.`,
           ],
+          suyKhac: [{ cach: "Bằng hàm sinh moment", buoc: [R`Giả sử hàm sinh moment $M(t)=E[e^{tX_1}]$ tồn tại gần $0$. Các biến độc lập cùng phân phối nên $E[e^{t\bar X_n}]=\left(M\left(\frac tn\right)\right)^n$.`, R`Khai triển $M(s)=1+\mu s+o(s)$ khi $s\to0$. Thay $s=\frac tn$: $\left(1+\frac{\mu t}{n}+o\left(\frac1n\right)\right)^n\to e^{\mu t}$.`, R`Hàm $e^{\mu t}$ là hàm sinh moment của hằng số $\mu$. Hội tụ về phân phối của một hằng số tương đương với hội tụ theo xác suất, nên $P(|\bar X_n-\mu|\ge\varepsilon)\to0$.`] }],
         },
         {
           kind: "cach-lam", title: "Tính số lần thử cần thiết",
@@ -194,6 +197,7 @@ export const statsKnowledge: TopicKnowledge = {
             R`Thay $s=\frac{t}{\sqrt n}$: $\left(1+\frac{t^2}{2n}+o\left(\frac1n\right)\right)^n\to e^{t^2/2}$ khi $n\to\infty$. Đây chính là hàm sinh moment của phân phối chuẩn tắc.`,
             R`Hội tụ của hàm sinh moment về hàm sinh moment của chuẩn tắc kéo theo hội tụ của phân phối (định lí Curtiss, tương ứng với định lí liên tục Lévy cho hàm đặc trưng). Khẳng định này được dùng mà không chứng minh.`,
           ],
+          suyKhac: [{ cach: "Bằng phép thay thế từng biến", buoc: [R`Thêm giả thiết $E|Y_i|^3<\infty$ và lấy một hàm $f$ trơn, bị chặn cùng các đạo hàm. Gọi $G_1,\dots,G_n$ là các biến chuẩn tắc độc lập; khi đó $\frac{1}{\sqrt n}\sum G_i$ có đúng phân phối chuẩn tắc.`, R`Thay lần lượt từng $Y_i$ bằng $G_i$. Khai triển Taylor của $f$ đến bậc ba quanh phần tổng còn lại: số hạng bậc một và bậc hai có cùng kì vọng vì $Y_i$ và $G_i$ cùng kì vọng $0$ và phương sai $1$.`, R`Chỉ phần dư bậc ba khác nhau, và nó cỡ $\frac{1}{n^{3/2}}$ vì mỗi biến được chia cho $\sqrt n$. Qua $n$ lần thay, tổng sai khác của $E[f]$ cỡ $\frac{n}{n^{3/2}}=\frac{1}{\sqrt n}\to0$.`, R`Vậy $E[f(Z_n)]$ tiến tới $E[f(G)]$ với $G$ chuẩn tắc cho mọi hàm trơn như thế, và điều đó đủ để suy ra hội tụ theo phân phối. Cách này của Lindeberg không cần hàm sinh moment.`] }],
         },
         {
           kind: "cong-thuc", title: "Sai số chuẩn của trung bình mẫu",
@@ -238,6 +242,7 @@ export const statsKnowledge: TopicKnowledge = {
             R`Lấy kì vọng: $E\left[\sum(x_i-\mu)^2\right]=n\sigma^2$ và $E\left[n(\bar x-\mu)^2\right]=n\operatorname{Var}(\bar x)=n\cdot\frac{\sigma^2}{n}=\sigma^2$.`,
             R`Vậy $E\left[\sum(x_i-\bar x)^2\right]=n\sigma^2-\sigma^2=(n-1)\sigma^2$. Phần mất đi một đơn vị phương sai là do $\bar x$ được tính từ chính mẫu nên làm các độ lệch nhỏ hơn độ lệch thật.`,
           ],
+          suyKhac: [{ cach: "Qua hiệu của từng cặp quan sát", buoc: [R`Với mọi dãy số có đẳng thức $\sum_{i<j}(x_i-x_j)^2=n\sum_i(x_i-\bar x)^2$, vì cả hai vế đều bằng $n\sum x_i^2-\left(\sum x_i\right)^2$.`, R`Với $i\ne j$, hai quan sát độc lập nên $x_i-x_j$ có kì vọng $0$ và phương sai $2\sigma^2$, tức $E[(x_i-x_j)^2]=2\sigma^2$. Không cần biết $\mu$.`, R`Có $\frac{n(n-1)}{2}$ cặp nên $E\left[\sum_{i<j}(x_i-x_j)^2\right]=n(n-1)\sigma^2$. Chia cho $n$ được $E\left[\sum(x_i-\bar x)^2\right]=(n-1)\sigma^2$.`] }],
         },
         {
           kind: "cong-thuc", title: "Khoảng tin cậy cho trung bình",
@@ -300,6 +305,59 @@ export const statsKnowledge: TopicKnowledge = {
         { kind: "luu-y", text: R`Kiểm định chỉ so sánh với $H_0$. Không bác bỏ được $H_0$ nghĩa là chưa đủ bằng chứng, không phải bằng chứng cho rằng hai phiên bản giống hệt nhau.` },
       ],
     },
+    {
+      title: "Hiệp phương sai, tương quan và hồi quy",
+      items: [
+        {
+          kind: "dinh-nghia", title: "Hệ số tương quan",
+          text: R`Với hai biến $X$, $Y$ có độ lệch chuẩn dương, hệ số tương quan là $\rho(X,Y)=\frac{\operatorname{Cov}(X,Y)}{\sigma_X\sigma_Y}$. Với dữ liệu cặp $(x_i;y_i)$, hệ số tương quan mẫu $r$ tính bằng cùng công thức, thay kì vọng bằng trung bình mẫu.`,
+          de: R`Hệ số tương quan cho biết hai đại lượng có hay cùng tăng cùng giảm theo một đường thẳng hay không. Gần $1$ nghĩa là điểm dữ liệu bám sát một đường đi lên, gần $-1$ là bám sát một đường đi xuống, gần $0$ là không thấy xu hướng thẳng nào. Nó không có đơn vị, nên đổi mét sang xăng-ti-mét không làm nó thay đổi.`,
+        },
+        {
+          kind: "dinh-ly", title: "Tương quan nằm giữa âm một và một",
+          text: R`Luôn có $-1\le\rho(X,Y)\le1$. Dấu bằng $|\rho|=1$ xảy ra khi và chỉ khi $Y=aX+b$ với xác suất $1$ cho một cặp số $a\ne0$, $b$.`,
+          suy: [
+            R`Đặt $U=\frac{X-\mu_X}{\sigma_X}$ và $V=\frac{Y-\mu_Y}{\sigma_Y}$. Hai biến này có kì vọng $0$, phương sai $1$ và $E[UV]=\rho$.`,
+            R`Phương sai không âm nên $0\le\operatorname{Var}(U+V)=1+1+2\rho$ và $0\le\operatorname{Var}(U-V)=2-2\rho$. Từ đó $-1\le\rho\le1$.`,
+            R`Nếu $\rho=1$ thì $\operatorname{Var}(U-V)=0$, nên $U-V$ là hằng số, và vì kì vọng bằng $0$ nên $U=V$. Viết lại theo $X$, $Y$ được một hàm bậc nhất đồng biến; trường hợp $\rho=-1$ tương tự với $U=-V$.`,
+          ],
+          suyKhac: [{ cach: "Bằng biệt thức của một tam thức", buoc: [
+            R`Với mọi số thực $t$, $E[(tU+V)^2]\ge0$. Khai triển: $t^2E[U^2]+2tE[UV]+E[V^2]=t^2+2\rho t+1\ge0$.`,
+            R`Một tam thức bậc hai không âm với mọi $t$ phải có biệt thức không dương: $4\rho^2-4\le0$, tức $\rho^2\le1$.`,
+            R`Đây chính là bất đẳng thức Cauchy–Schwarz $\left(E[UV]\right)^2\le E[U^2]E[V^2]$. Dấu bằng khi tam thức có nghiệm kép $t_0$, nghĩa là $t_0U+V=0$ với xác suất $1$.`,
+          ] }],
+        },
+        {
+          kind: "cong-thuc", title: "Đường hồi quy bình phương tối thiểu",
+          text: R`Với dữ liệu $(x_i;y_i)$ có $s_x^2>0$, đường thẳng $y=a+bx$ làm tổng $\sum(y_i-a-bx_i)^2$ nhỏ nhất có hệ số góc $b=\frac{s_{xy}}{s_x^2}$ và tung độ gốc $a=\bar y-b\bar x$, trong đó $s_{xy}=\frac1n\sum(x_i-\bar x)(y_i-\bar y)$ và $s_x^2=\frac1n\sum(x_i-\bar x)^2$.`,
+          suy: [
+            R`Cố định $b$. Tổng $\sum(c_i-a)^2$ với $c_i=y_i-bx_i$ nhỏ nhất khi $a$ là trung bình của các $c_i$, tức $a=\bar y-b\bar x$, vì trung bình làm tổng bình phương độ lệch nhỏ nhất.`,
+            R`Thay $a$ vào: $\sum\big((y_i-\bar y)-b(x_i-\bar x)\big)^2=n\left(s_y^2-2bs_{xy}+b^2s_x^2\right)$, một tam thức bậc hai theo $b$ với hệ số $b^2$ dương.`,
+            R`Tam thức nhỏ nhất tại đỉnh $b=\frac{2s_{xy}}{2s_x^2}=\frac{s_{xy}}{s_x^2}$. Đường hồi quy luôn đi qua điểm trung bình $(\bar x;\bar y)$.`,
+          ],
+        },
+        {
+          kind: "tinh-chat", title: "Hệ số xác định",
+          text: R`Với đường hồi quy bình phương tối thiểu, tổng bình phương phần dư bằng $ns_y^2(1-r^2)$. Vì vậy $r^2$ là tỉ lệ biến thiên của $y$ được đường thẳng giải thích, còn $1-r^2$ là phần còn lại.`,
+          suy: [
+            R`Thay $b=\frac{s_{xy}}{s_x^2}$ vào tam thức ở công thức hồi quy: $n\left(s_y^2-2\frac{s_{xy}^2}{s_x^2}+\frac{s_{xy}^2}{s_x^2}\right)=n\left(s_y^2-\frac{s_{xy}^2}{s_x^2}\right)$.`,
+            R`Vì $r=\frac{s_{xy}}{s_xs_y}$ nên $\frac{s_{xy}^2}{s_x^2}=r^2s_y^2$. Tổng phần dư bằng $ns_y^2(1-r^2)$, còn tổng biến thiên ban đầu của $y$ là $ns_y^2$.`,
+          ],
+        },
+        {
+          kind: "vi-du",
+          text: R`Năm cặp số $(1;2)$, $(2;3)$, $(3;5)$, $(4;4)$, $(5;6)$ có $\bar x=3$, $\bar y=4$, $s_{xy}=\frac95$ và $s_x^2=s_y^2=2$. Đường hồi quy là $y=1{,}3+0{,}9x$, hệ số tương quan $r=\frac{9/5}{2}=0{,}9$ và $r^2=0{,}81$. Tổng bình phương phần dư bằng $5\cdot2\cdot0{,}19=1{,}9$, khớp với tính trực tiếp từ năm phần dư $-0{,}2$; $-0{,}1$; $1$; $-0{,}9$; $0{,}2$.`,
+        },
+        {
+          kind: "cach-lam", title: "Đọc một đường hồi quy",
+          text: R`Tính trung bình hai biến, rồi hiệp phương sai và phương sai của biến giải thích. Lấy hệ số góc, cho đường đi qua điểm trung bình, kiểm tra tổng các phần dư bằng $0$. Chỉ dùng đường để dự đoán trong khoảng giá trị đã quan sát, và nêu kèm $r^2$ để biết đường giải thích được bao nhiêu.`,
+        },
+        {
+          kind: "luu-y",
+          text: R`Tương quan không phải nhân quả: số kem bán ra và số vụ đuối nước cùng tăng vào mùa hè. Tương quan bằng $0$ cũng không có nghĩa là độc lập. Với $X$ nhận $-1$, $0$, $1$ đồng khả năng và $Y=X^2$, ta có $\operatorname{Cov}(X,Y)=E[X^3]=0$ dù $Y$ hoàn toàn xác định bởi $X$.`,
+        },
+      ],
+    },
   ],
   canNho: [
     R`Kì vọng là trung bình lâu dài và luôn tuyến tính; phương sai đo dao động và chỉ cộng được khi độc lập.`,
@@ -318,6 +376,13 @@ export const statsKnowledge: TopicKnowledge = {
     { id: "exp", vi: R`Hàm mũ $e^{-x^2/2}$ trong mật độ chuẩn, và giới hạn $\left(1+\frac{t^2}{2n}\right)^n\to e^{t^2/2}$ trong chứng minh định lí giới hạn trung tâm.` },
   ],
   checks: [
+    { expr: "Rational(9,5)/2", expect: "9/10" },
+    { expr: "4-Rational(9,10)*3", expect: "13/10" },
+    { expr: "Rational(9,5)/sqrt(2*2)", expect: "9/10" },
+    { expr: "5*2*(1-Rational(81,100))", expect: "19/10" },
+    { expr: "Rational(4,100)+Rational(1,100)+1+Rational(81,100)+Rational(4,100)", expect: "19/10" },
+    { expr: "expand((x1-x2)**2+(x1-x3)**2+(x2-x3)**2-3*((x1-(x1+x2+x3)/3)**2+(x2-(x1+x2+x3)/3)**2+(x3-(x1+x2+x3)/3)**2))", expect: "0" },
+    { expr: "expand((t*u+v)**2-(t**2*u**2+2*t*u*v+v**2))", expect: "0" },
     { expr: "binomial(10,3)/2**10", expect: "15/128" },
     { expr: "integrate(Rational(1,2), (x, Rational(1,2), Rational(3,2)))", expect: "1/2" },
     { expr: "Rational(1+2+3+4+5+6,6)", expect: "7/2" },
