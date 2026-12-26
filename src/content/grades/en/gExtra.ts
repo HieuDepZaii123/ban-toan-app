@@ -23,6 +23,7 @@ export const g9ExtraEn: Record<string, LessonEn> = {
       [R`A town's population grows $2\%$ a year and is now $10000$. How many people after $2$ years?`, R`There are $10404$ people.`, R`Multiply by $1.02$ twice, and $1.02^2=1.0404$.`],
       [R`Deposit $100$ million dong at compound rate $r$ a year; after $2$ years it is $121$ million dong. Find $r$.`, R`The rate is $10\%$ a year.`, R`Solving $(1+r)^2=1.21$ gives $1+r=1.1$ because $1+r>0$, so $r=0.1$.`],
       [R`The price of an item rises by $20\%$ and then falls by $20\%$. Compared with the original price, by what percent is the final price lower?`, R`The final price is $4\%$ lower than the original price.`, R`The final price is $1.2\cdot0.8=0.96$ of the original, that is $4\%$ lower. The two percentages do not cancel because they apply to different prices.`],
+      [R`Deposit $100$ million dong in a bank at $5\%$ compound interest per year. Decide whether each statement is true or false.`, R`Statement a is true, statement b is true, statement c is false, statement d is false.`, R`Compound interest multiplies the amount by $1.05$ each year: after $1$ year it is $105$, after $2$ years it is $100\cdot1.05^2=110.25$ and after $3$ years it is $100\cdot1.05^3=115.7625$ million dong. The numbers $110$ and $115$ come from simple interest, which adds only $5$ million dong per year.`, [], [R`After $1$ year there are $105$ million dong.`, R`After $2$ years there are $110.25$ million dong.`, R`After $2$ years there are $110$ million dong.`, R`After $3$ years there are $115$ million dong.`]],
     ],
   },
   "dong-nuoc": {
@@ -45,6 +46,7 @@ export const g9ExtraEn: Record<string, LessonEn> = {
       [R`For the boat in the previous exercise, find the speed of the current.`, R`The speed of the current is $5$ km/h.`, R`The speed of the current is $y=20-15=5$ km/h.`],
       [R`A boat has own speed $18$ km/h. It goes downstream along a stretch of river in $2$ hours and back in $3$ hours. Find the speed of the current.`, R`The speed of the current is $3.6$ km/h.`, R`Both directions cover the same distance, so $2(18+y)=3(18-y)$, giving $5y=18$ and $y=3.6$.`],
       [R`A boat goes downstream from $A$ to $B$ in $2$ hours and upstream from $B$ to $A$ in $3$ hours. The current speed is $4$ km/h. Find the length of the river stretch $AB$.`, R`The stretch $AB$ is $48$ km long.`, R`Let the boat's own speed be $v$. Then $2(v+4)=3(v-4)$, so $v=20$. The distance is $2\cdot(20+4)=48$ km.`],
+      [R`A boat has its own speed $20$ km/h and the current flows at $4$ km/h. Decide whether each statement is true or false.`, R`Statement a is true, statement b is false, statement c is true, statement d is true.`, R`Downstream the speed is $20+4=24$ km/h, so $48$ km takes $48:24=2$ hours. Upstream the speed is $20-4=16$ km/h, not $24$ km/h, so $48$ km takes $48:16=3$ hours.`, [], [R`The downstream speed is $24$ km/h.`, R`The upstream speed is $24$ km/h.`, R`Going downstream $48$ km takes $2$ hours.`, R`Going upstream $48$ km takes $3$ hours.`]],
     ],
   },
 };

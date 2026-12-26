@@ -1,6 +1,6 @@
 import { lop07 as source } from "./lop07.ts";
 import { extendBook, lessonReader } from "./merge.ts";
-import { withFourthDrill } from "./lop07.drills.ts";
+import { withFifthDrill, withFourthDrill } from "./lop07.drills.ts";
 import { lop7BaiToan } from "./lopExtraUpper.ts";
 import type { GradeBook } from "./types.ts";
 import { bai, buoc, chuong, luyen, vd } from "./types.ts";
@@ -141,7 +141,7 @@ const lop07Base: GradeBook = {
 };
 
 /** Chương bài toán bổ sung nằm cuối sách của lớp. */
-export const lop07: GradeBook = withFourthDrill(extendBook(source, {
+export const lop07: GradeBook = withFifthDrill(withFourthDrill(extendBook(source, {
   ...lop07Base,
   chapters: [...lop07Base.chapters, lop7BaiToan],
-}));
+})));

@@ -305,6 +305,7 @@ export const g7ExtraEn: Record<string, LessonEn> = {
       [R`Calculate $\left(\frac{1}{2}\right)^4$.`, R`It equals $\frac{1}{16}$.`, R`The numerator is $1^4=1$ and the denominator is $2^4=16$.`],
       [R`Calculate $(3^2)^3:3^4$.`, R`It equals $9$.`, R`We have $(3^2)^3=3^6$, then $3^6:3^4=3^2=9$.`],
       [R`Lan computes $2^3\cdot2^2=2^6$. Where is the mistake?`, R`When multiplying powers with the same base we add the exponents: $2^3\cdot2^2=2^5$.`, R`To multiply powers with the same base we keep the base and add the exponents. Check: $8\cdot4=32=2^5$, not $2^6=64$.`, [], [R`We must multiply the bases: $2^3\cdot2^2=4^5$.`, R`There is no mistake, because $3\cdot2=6$.`, R`When multiplying powers with the same base we add the exponents: $2^3\cdot2^2=2^5$.`]],
+      [R`Consider powers of rational numbers. Decide whether each statement is true or false.`, R`Statement a is false, statement b is false, statement c is true, statement d is true.`, R`Dividing powers with the same base subtracts the exponents: $2^5:2^2=2^3$, not $2^7$. A power of a power multiplies the exponents: $(2^3)^2=2^6$, not $2^5$. Both $\left(\frac{2}{3}\right)^2=\frac{4}{9}$ and $(-2)^3\cdot(-2)^2=(-2)^5=-32$ are correct.`, [], [R`We have $2^5:2^2=2^7$.`, R`We have $(2^3)^2=2^5$.`, R`We have $\left(\frac{2}{3}\right)^2=\frac{4}{9}$.`, R`We have $(-2)^3\cdot(-2)^2=-32$.`]],
     ],
   },
   "chia-ti-le": {
@@ -326,6 +327,7 @@ export const g7ExtraEn: Record<string, LessonEn> = {
       [R`A triangle has perimeter $36$ cm and sides proportional to $3$, $4$, $5$. Find the longest side.`, R`The longest side is $15$ cm.`, R`We have $k=36:12=3$, so the longest side is $5\cdot3=15$ cm.`],
       [R`Three numbers $x$, $y$, $z$ are proportional to $2$, $3$, $4$ and $x+y+z=45$. Find $z-x$.`, R`We have $z-x=10$.`, R`We have $k=45:9=5$, so $z-x=(4-2)\cdot5=10$.`],
       [R`Given $\frac{x}{2}=\frac{y}{3}$ and $xy=54$ with $x>0$, find $x$.`, R`The value of $x$ is $6$.`, R`Put $x=2k$ and $y=3k$. Then $xy=6k^2=54$, so $k^2=9$ and $k=3$ because $x>0$. Hence $x=2\cdot3=6$.`],
+      [R`Split the number $90$ into three parts $x;\ y;\ z$ proportional to $2;\ 3;\ 4$. Decide whether each statement is true or false.`, R`Statement a is false, statement b is true, statement c is false, statement d is true.`, R`The parts of the ratio add up to $2+3+4=9$, so each part is $90:9=10$. Hence $x=20$, $y=30$, $z=40$. Therefore $x=30$ and $z=45$ are both wrong, while $z-x=40-20=20$ is correct.`, [], [R`The part $x=30$.`, R`The part $y=30$.`, R`The part $z=45$.`, R`The difference $z-x=20$.`]],
     ],
   },
 };
@@ -350,6 +352,7 @@ export const g8ExtraEn: Record<string, LessonEn> = {
       [R`Solve the equation $x^2-9=0$.`, R`The solutions are $x=3$ and $x=-3$.`, R`Factorising $(x-3)(x+3)=0$ gives $x=3$ or $x=-3$.`],
       [R`Solve the equation $x^2-3x+2=0$.`, R`The solutions are $x=1$ and $x=2$.`, R`Factorising $(x-1)(x-2)=0$ gives $x=1$ or $x=2$.`],
       [R`Solve the equation $x^3-4x=0$.`, R`The solutions are $x=0$, $x=2$ and $x=-2$.`, R`Take out the common factor: $x(x^2-4)=x(x-2)(x+2)=0$. Each factor equal to $0$ gives one solution.`],
+      [R`Binh solves $(x-1)(x+2)=4$ and writes $x-1=4$ or $x+2=4$. Choose the correct remark.`, R`We must rewrite it as $x^2+x-6=0$, so $x=2$ or $x=-3$.`, R`If a product is $0$ then some factor is $0$; if a product is $4$ it does not follow that a factor is $4$. Rewriting as $x^2+x-6=0$, that is $(x-2)(x+3)=0$, gives $x=2$ or $x=-3$. Testing $x=5$: $4\cdot7=28\neq4$.`, [], [R`It must be $x-1=2$ or $x+2=2$, because $2\cdot2=4$ and both factors equal $2$.`, R`Binh is correct, so $x=5$ or $x=2$.`, R`We must rewrite it as $x^2+x-6=0$, so $x=2$ or $x=-3$.`]],
     ],
   },
   "pt-mau": {
@@ -373,6 +376,7 @@ export const g8ExtraEn: Record<string, LessonEn> = {
       [R`Solve the equation $\frac{1}{x}+\frac{1}{2}=1$.`, R`The solution is $x=2$.`, R`The condition is $x\ne0$, and $\frac{1}{x}=\frac{1}{2}$, so $x=2$.`],
       [R`Solve the equation $\frac{x+1}{x-1}=\frac{2}{x-1}+3$.`, R`The equation has no solution.`, R`Clearing denominators gives $x+1=2+3(x-1)$, so $x=1$, but $x=1$ makes a denominator $0$ so it is rejected.`],
       [R`A student solves $\frac{x^2}{x-3}=\frac{9}{x-3}$, gets $x=3$ or $x=-3$, and concludes that both are solutions. Where is the mistake?`, R`The condition is $x\neq3$, so $x=3$ must be rejected and the only solution is $x=-3$.`, R`Clearing the denominator gives $x^2=9$, that is $x=\pm3$. But $x=3$ makes the denominator $0$, so it is rejected and only $x=-3$ remains.`, [], [R`The condition is $x\neq3$, so $x=3$ must be rejected and the only solution is $x=-3$.`, R`We must reject $x=-3$ and keep $x=3$.`, R`There is no mistake, because both values satisfy $x^2=9$.`]],
+      [R`Lan solves $\frac{x}{x-2}-3=\frac{4}{x-2}$ by multiplying both sides by $x-2$ and writes $x-3=4$, so $x=7$. Choose the correct remark.`, R`The $3$ must also be multiplied by $x-2$: $x-3(x-2)=4$, so $x=1$.`, R`When multiplying both sides by $x-2$ every term must be multiplied, including $-3$: $x-3(x-2)=4$, that is $-2x+6=4$ and $x=1$. The condition $x\neq2$ holds. Check $x=1$: $\frac{1}{-1}-3=-4$ and $\frac{4}{-1}=-4$.`, [], [R`The $3$ must also be multiplied by $x-2$: $x-3(x-2)=4$, so $x=1$.`, R`Lan is correct, because both sides were multiplied by $x-2$ so the solution is $x=7$.`, R`We must reject $x=7$ because it makes the denominator $0$.`]],
     ],
   },
 };
