@@ -26,7 +26,7 @@ export const newLowerNotes: NoteBook = {
     R`Đếm nhầm cả vật đang xét. Vật đứng thứ $4$ tính từ bên trái thì bên trái nó chỉ có $3$ vật, không phải $4$ vật.`,
   ),
   "2/duong-thang-cong": note(
-    R`Đường thẳng không đổi hướng, còn đường cong luôn uốn về một phía, nên mỗi đường chỉ thuộc một trong hai loại. Vì thế số đường cong bằng tổng số đường trừ đi số đường thẳng.`,
+    R`Đường thẳng không đổi hướng, còn đường cong là đường không thẳng, có thể uốn ở nhiều chỗ, nên mỗi đường chỉ thuộc một trong hai loại. Vì thế số đường cong bằng tổng số đường trừ đi số đường thẳng.`,
     R`Thấy đường nằm nghiêng là cho rằng nó cong. Đường nghiêng nhưng không bị uốn vẫn là đường thẳng.`,
   ),
   "2/ba-diem-thang-hang": note(

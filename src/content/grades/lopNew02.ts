@@ -33,7 +33,7 @@ const duongThang = chuong("duong-2", "Đường thẳng, đường cong và ba �
     [
       sao(luyen(R`Một hình có $6$ đường, trong đó có $2$ đường cong. Hình có mấy đường thẳng?`, R`Hình có $4$ đường thẳng.`, [{ expr: "6-2", expect: "4" }], R`Mỗi đường hoặc thẳng hoặc cong nên lấy $6-2=4$ đường thẳng.`), 1),
       sao(luyen(R`Mai vẽ $3$ đường thẳng và $5$ đường cong. Mai vẽ tất cả bao nhiêu đường?`, R`Mai vẽ tất cả $8$ đường.`, [{ expr: "3+5", expect: "8" }], R`Gộp đường thẳng và đường cong lại: $3+5=8$ đường.`), 1),
-      sao(luyen(R`Trên bảng có $9$ nét vẽ. Cô xóa đi $3$ đường cong thì trên bảng còn $4$ đường cong. Ban đầu trên bảng có mấy đường thẳng?`, R`Ban đầu có $2$ đường thẳng.`, [{ expr: "9-4-3", expect: "2" }], R`Ban đầu có $4+3=7$ đường cong, nên số đường thẳng là $9-7=2$.`), 2),
+      sao(luyen(R`Ban đầu trên bảng có $9$ nét vẽ. Cô xóa đi $3$ đường cong thì trên bảng còn $4$ đường cong. Ban đầu trên bảng có mấy đường thẳng?`, R`Ban đầu có $2$ đường thẳng.`, [{ expr: "9-4-3", expect: "2" }], R`Ban đầu có $4+3=7$ đường cong, nên số đường thẳng là $9-7=2$.`), 2),
       sao(luyen(R`Xét các ý sau về đường thẳng và đường cong:`, R`Ý a đúng, ý b sai, ý c đúng, ý d sai.`,
         [{ expr: "4-2", expect: "2" }],
         R`Mép thước thẳng nên cho hình ảnh đường thẳng, còn vành đĩa tròn là đường cong. Đường cong là đường bị uốn. Hai điểm bất kỳ luôn nối được bằng một đường thẳng.`), 3, {

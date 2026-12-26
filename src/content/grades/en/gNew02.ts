@@ -6,7 +6,7 @@ const R = String.raw;
 export const gNew02En: Record<string, LessonEn> = {
   "duong-thang-cong": {
     s: R`The edge of a ruler shows a straight line, because it does not bend. A winding string and a rainbow show curves. Every line in a picture is either a straight line or a curve.`,
-    w: R`A straight line never changes direction, while a curve keeps bending to one side, so each line is only one of the two kinds. That is why the number of curves is the total number of lines minus the number of straight lines.`,
+    w: R`A straight line never changes direction, while a curve is a line that is not straight and may bend in several places, so each line is only one of the two kinds. That is why the number of curves is the total number of lines minus the number of straight lines.`,
     p: R`Thinking that a slanted line is a curve. A line that is slanted but not bent is still a straight line.`,
     ex: [
       [R`There are $4$ objects: a table edge, a tight straight string, a rainbow and a bracelet. Which objects show a straight line and which show a curve?`, [
@@ -21,7 +21,7 @@ export const gNew02En: Record<string, LessonEn> = {
     dr: [
       [R`A drawing has $6$ lines, and $2$ of them are curves. How many straight lines does it have?`, R`The drawing has $4$ straight lines.`, R`Each line is straight or curved, so we take $6-2=4$ straight lines.`],
       [R`Mai draws $3$ straight lines and $5$ curves. How many lines does Mai draw in all?`, R`Mai draws $8$ lines in all.`, R`Putting the straight lines and the curves together gives $3+5=8$ lines.`],
-      [R`There are $9$ strokes on the board. The teacher rubs out $3$ curves and $4$ curves are left. At first, how many straight lines were on the board?`, R`At first there were $2$ straight lines.`, R`At first there were $4+3=7$ curves, so the number of straight lines is $9-7=2$.`],
+      [R`At first there are $9$ strokes on the board. The teacher rubs out $3$ curves and $4$ curves are left. How many straight lines were there?`, R`At first there were $2$ straight lines.`, R`At first there were $4+3=7$ curves, so the number of straight lines is $9-7=2$.`],
       [R`Consider these statements about straight lines and curves:`, R`Statement a is true, b is false, c is true, d is false.`, R`The edge of a ruler is straight, so it shows a straight line, while the rim of a plate is round, so it is a curve. A curve is a line that is bent. Any two points can always be joined by a straight line.`, [], [
         R`The edge of a ruler shows a straight line.`,
         R`A curve is a line that is not bent.`,

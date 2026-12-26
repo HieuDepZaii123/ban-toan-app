@@ -258,13 +258,13 @@ export const lop8DongDang: GradeChapter = chuong("dong-dang-8", "Các trường 
   bai("dd-gg", "Đồng dạng góc – góc",
     R`Nếu hai góc của tam giác này lần lượt bằng hai góc của tam giác kia thì hai tam giác đồng dạng (trường hợp g.g). Khi đó các cạnh tương ứng tỉ lệ và tỉ số đồng dạng bằng tỉ số hai cạnh tương ứng. Với hai tam giác vuông, chỉ cần một góc nhọn bằng nhau.`,
     [
-      vd(R`Tam giác $ABC$ có $\widehat{A}=50^\circ$ và $\widehat{B}=60^\circ$. Tam giác $DEF$ có $\widehat{D}=50^\circ$ và $\widehat{E}=60^\circ$. Biết $AB=6$, $DE=9$ và $BC=8$. Tính $EF$.`,
+      vd(R`Tam giác $ABC$ có $\widehat{A}=50^\circ$ và $\widehat{B}=60^\circ$. Tam giác $DEF$ có $\widehat{D}=50^\circ$ và $\widehat{E}=60^\circ$. Biết $BC=8$ và $EF=12$. Tính tỉ số $\frac{DE}{AB}$.`,
         [
           buoc(R`Hai tam giác có hai cặp góc bằng nhau nên $\triangle ABC\sim\triangle DEF$ theo trường hợp g.g.`, R`Theo trường hợp g.g, hai góc bằng nhau là đủ để kết luận đồng dạng.`),
-          buoc(R`Các cạnh tương ứng tỉ lệ: $\frac{EF}{BC}=\frac{DE}{AB}=\frac{9}{6}=\frac{3}{2}$, nên $EF=8\cdot\frac{3}{2}=12$.`, R`Hai cạnh $EF$ và $BC$ nằm đối diện với các góc $D$ và $A$ bằng nhau nên là hai cạnh tương ứng.`),
+          buoc(R`Các cạnh tương ứng tỉ lệ: $\frac{DE}{AB}=\frac{EF}{BC}=\frac{12}{8}=\frac{3}{2}$.`, R`Hai cạnh $EF$ và $BC$ nằm đối diện với các góc $D$ và $A$ bằng nhau nên là hai cạnh tương ứng.`),
         ],
-        R`Độ dài $EF$ bằng $12$.`,
-        [{ expr: "8*Rational(9,6)", expect: "12" }]),
+        R`Tỉ số $\frac{DE}{AB}$ bằng $\frac{3}{2}$.`,
+        [{ expr: "Rational(12,8)", expect: "Rational(3,2)" }]),
       vd(R`Tam giác $ABC$ vuông tại $A$ có $AB=6$ cm, $BC=10$ cm và $AH$ là đường cao. Tính $BH$.`,
         [
           buoc(R`Hai tam giác $HBA$ và $ABC$ có $\widehat{BHA}=\widehat{BAC}=90^\circ$ và chung góc $B$, nên $\triangle HBA\sim\triangle ABC$ theo trường hợp g.g.`, R`Hai tam giác vuông có chung một góc nhọn thì đồng dạng.`),
@@ -286,13 +286,13 @@ export const lop8DongDang: GradeChapter = chuong("dong-dang-8", "Các trường 
   bai("dd-cgc", "Đồng dạng cạnh – góc – cạnh",
     R`Nếu hai cạnh của tam giác này tỉ lệ với hai cạnh của tam giác kia và hai góc xen giữa các cặp cạnh ấy bằng nhau thì hai tam giác đồng dạng (trường hợp c.g.c). Cần kiểm tra góc nằm xen giữa hai cạnh, không phải một góc bất kì.`,
     [
-      vd(R`Tam giác $ABC$ có $AB=4$, $AC=6$, $\widehat{A}=70^\circ$. Tam giác $DEF$ có $DE=6$, $DF=9$, $\widehat{D}=70^\circ$. Biết $BC=5$. Tính $EF$.`,
+      vd(R`Tam giác $ABC$ có $AB=3$, $AC=4$, $\widehat{A}=90^\circ$ và $BC=5$. Tam giác $DEF$ có $DE=6$, $DF=8$, $\widehat{D}=90^\circ$. Tính $EF$.`,
         [
-          buoc(R`Ta có $\frac{DE}{AB}=\frac{6}{4}=\frac{3}{2}$ và $\frac{DF}{AC}=\frac{9}{6}=\frac{3}{2}$, hai tỉ số bằng nhau. Góc $A$ và góc $D$ đều xen giữa hai cạnh đó và bằng nhau, nên $\triangle ABC\sim\triangle DEF$ theo trường hợp c.g.c.`, R`Hai cạnh tỉ lệ cùng với góc xen giữa bằng nhau là đủ điều kiện c.g.c.`),
-          buoc(R`Tỉ số đồng dạng là $\frac{3}{2}$ nên $EF=\frac{3}{2}\cdot BC=\frac{3}{2}\cdot 5=7{,}5$.`, R`Cạnh $EF$ đối diện với góc $D$, tương ứng với cạnh $BC$ đối diện với góc $A$.`),
+          buoc(R`Ta có $\frac{DE}{AB}=\frac{6}{3}=2$ và $\frac{DF}{AC}=\frac{8}{4}=2$, hai tỉ số bằng nhau. Góc $A$ và góc $D$ đều xen giữa hai cạnh đó và bằng nhau, nên $\triangle ABC\sim\triangle DEF$ theo trường hợp c.g.c.`, R`Hai cạnh tỉ lệ cùng với góc xen giữa bằng nhau là đủ điều kiện c.g.c.`),
+          buoc(R`Tỉ số đồng dạng là $2$ nên $EF=2\cdot BC=2\cdot 5=10$.`, R`Cạnh $EF$ đối diện với góc $D$, tương ứng với cạnh $BC$ đối diện với góc $A$.`),
         ],
-        R`Độ dài $EF$ bằng $7{,}5$.`,
-        [{ expr: "5*Rational(3,2)", expect: "Rational(15,2)" }]),
+        R`Độ dài $EF$ bằng $10$.`,
+        [{ expr: "5*Rational(6,3)", expect: "10" }]),
       vd(R`Tam giác $ABC$ có $AB=6$, $AC=9$ và $BC=12$. Điểm $D$ nằm trên $AB$ với $AD=4$, điểm $E$ nằm trên $AC$ với $AE=6$. Tính $DE$.`,
         [
           buoc(R`Ta có $\frac{AD}{AB}=\frac{4}{6}=\frac{2}{3}$ và $\frac{AE}{AC}=\frac{6}{9}=\frac{2}{3}$, lại có chung góc $A$ xen giữa, nên $\triangle ADE\sim\triangle ABC$ theo trường hợp c.g.c.`, R`Góc $A$ là góc chung, nằm xen giữa các cặp cạnh $AD$, $AE$ và $AB$, $AC$.`),

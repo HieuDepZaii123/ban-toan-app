@@ -177,10 +177,10 @@ export const g8NewEn: Record<string, LessonEn> = {
     w: R`If two angles are equal, the third angles are equal too, because the angles of a triangle add up to $180^\circ$. With all three angles equal, the triangles have the same shape and differ only in size, so corresponding sides are proportional.`,
     p: R`Writing the vertices in the wrong order and so setting up the wrong ratio. Corresponding vertices are those with equal angles, and corresponding sides are those opposite equal angles.`,
     ex: [
-      [R`Triangle $ABC$ has $\widehat{A}=50^\circ$ and $\widehat{B}=60^\circ$. Triangle $DEF$ has $\widehat{D}=50^\circ$ and $\widehat{E}=60^\circ$. Given $AB=6$, $DE=9$ and $BC=8$, find $EF$.`, [
+      [R`Triangle $ABC$ has $\widehat{A}=50^\circ$ and $\widehat{B}=60^\circ$. Triangle $DEF$ has $\widehat{D}=50^\circ$ and $\widehat{E}=60^\circ$. Given $BC=8$ and $EF=12$, find the ratio $\frac{DE}{AB}$.`, [
         [R`The triangles have two pairs of equal angles, so $\triangle ABC\sim\triangle DEF$ by the A.A. case.`, R`By the A.A. case, two equal angles are enough to conclude that the triangles are similar.`],
-        [R`Corresponding sides are proportional: $\frac{EF}{BC}=\frac{DE}{AB}=\frac{9}{6}=\frac{3}{2}$, so $EF=8\cdot\frac{3}{2}=12$.`, R`The two sides $EF$ and $BC$ lie opposite the equal angles $D$ and $A$, so they correspond.`],
-      ], R`The length $EF$ is $12$.`],
+        [R`Corresponding sides are proportional: $\frac{DE}{AB}=\frac{EF}{BC}=\frac{12}{8}=\frac{3}{2}$.`, R`The two sides $EF$ and $BC$ lie opposite the equal angles $D$ and $A$, so they correspond.`],
+      ], R`The ratio $\frac{DE}{AB}$ is $\frac{3}{2}$.`],
       [R`Triangle $ABC$ has a right angle at $A$, with $AB=6$ cm, $BC=10$ cm and altitude $AH$. Find $BH$.`, [
         [R`Triangles $HBA$ and $ABC$ have $\widehat{BHA}=\widehat{BAC}=90^\circ$ and share angle $B$, so $\triangle HBA\sim\triangle ABC$ by the A.A. case.`, R`Two right triangles that share an acute angle are similar.`],
         [R`From $\frac{BH}{BA}=\frac{BA}{BC}$ we get $BH=\frac{BA^2}{BC}=\frac{36}{10}=3.6$ cm.`, R`The side $BH$ of the small triangle corresponds to the side $BA$ of the large triangle.`],
@@ -198,10 +198,10 @@ export const g8NewEn: Record<string, LessonEn> = {
     w: R`Two sides next to an angle, together with that angle, completely determine the shape of a triangle. If the two sides are proportional and the included angle is equal, the third side is proportional with the same ratio, so the triangles are similar.`,
     p: R`Using an angle that is not between the two given sides. With two proportional sides and an equal angle that is not included, we cannot conclude that the triangles are similar.`,
     ex: [
-      [R`Triangle $ABC$ has $AB=4$, $AC=6$, $\widehat{A}=70^\circ$. Triangle $DEF$ has $DE=6$, $DF=9$, $\widehat{D}=70^\circ$. Given $BC=5$, find $EF$.`, [
-        [R`We have $\frac{DE}{AB}=\frac{6}{4}=\frac{3}{2}$ and $\frac{DF}{AC}=\frac{9}{6}=\frac{3}{2}$, so the two ratios are equal. Angles $A$ and $D$ lie between those sides and are equal, so $\triangle ABC\sim\triangle DEF$ by the S.A.S. case.`, R`Two proportional sides with equal included angles satisfy the S.A.S. condition.`],
-        [R`The similarity ratio is $\frac{3}{2}$, so $EF=\frac{3}{2}\cdot BC=\frac{3}{2}\cdot 5=7.5$.`, R`The side $EF$ is opposite angle $D$, so it corresponds to $BC$, which is opposite angle $A$.`],
-      ], R`The length $EF$ is $7.5$.`],
+      [R`Triangle $ABC$ has $AB=3$, $AC=4$, $\widehat{A}=90^\circ$ and $BC=5$. Triangle $DEF$ has $DE=6$, $DF=8$, $\widehat{D}=90^\circ$. Find $EF$.`, [
+        [R`We have $\frac{DE}{AB}=\frac{6}{3}=2$ and $\frac{DF}{AC}=\frac{8}{4}=2$, so the two ratios are equal. Angles $A$ and $D$ lie between those sides and are equal, so $\triangle ABC\sim\triangle DEF$ by the S.A.S. case.`, R`Two proportional sides with equal included angles satisfy the S.A.S. condition.`],
+        [R`The similarity ratio is $2$, so $EF=2\cdot BC=2\cdot 5=10$.`, R`The side $EF$ is opposite angle $D$, so it corresponds to $BC$, which is opposite angle $A$.`],
+      ], R`The length $EF$ is $10$.`],
       [R`Triangle $ABC$ has $AB=6$, $AC=9$ and $BC=12$. The point $D$ lies on $AB$ with $AD=4$, and $E$ lies on $AC$ with $AE=6$. Find $DE$.`, [
         [R`We have $\frac{AD}{AB}=\frac{4}{6}=\frac{2}{3}$ and $\frac{AE}{AC}=\frac{6}{9}=\frac{2}{3}$, and the angle $A$ is shared and lies between them, so $\triangle ADE\sim\triangle ABC$ by the S.A.S. case.`, R`Angle $A$ is common, and it lies between the pairs of sides $AD$, $AE$ and $AB$, $AC$.`],
         [R`The similarity ratio is $\frac{2}{3}$, so $DE=\frac{2}{3}\cdot BC=\frac{2}{3}\cdot 12=8$.`, R`The side $DE$ corresponds to the side $BC$.`],

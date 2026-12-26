@@ -590,7 +590,7 @@ export const titlesEn: Record<string, string> = {
   "3/c/goc-hinh-3": "Right angles, rectangles and squares",
   "3/goc-vuong": "Right angles and angles that are not right",
   "3/hinh-chu-nhat-vuong": "Rectangles and squares",
-  "3/gap-giam": "Multiplying a number several times and dividing it several times",
+  "3/gap-giam": "Making a number several times bigger or smaller",
   "3/bieu-thuc": "Number expressions and the order of operations",
   "3/nhiet-do": "Temperature",
 };
