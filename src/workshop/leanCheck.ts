@@ -1,21 +1,5 @@
 import type {BoardRequest, BoardResult, LeanScope} from "./boardRequest.ts";
-import type {Relation} from "./symbolic.ts";
-
-export const LEAN_KINDS = [
-  "parallel",
-  "perpendicular",
-  "equal",
-  "half",
-  "collinear",
-  "midpoint",
-  "cyclic",
-  "circle",
-] as const;
-
-export type LeanKind = (typeof LEAN_KINDS)[number];
-export function isLeanKind(kind: Relation): kind is LeanKind {
-  return (LEAN_KINDS as readonly string[]).includes(kind);
-}
+export {LEAN_KINDS, isLeanKind, type LeanKind} from "./boardRequest.ts";
 
 export type LeanResult =
   | {status: "verified" | "rejected"; scope: LeanScope}

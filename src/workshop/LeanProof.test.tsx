@@ -5,7 +5,8 @@ import {BoardProof} from "./FreeFigure.tsx";
 import {FigureProof} from "./FigureProof.tsx";
 import {LeanFigureCheck} from "./LeanFigureCheck.tsx";
 import {makeBoardRequest, prepareBoard} from "./boardRequest.ts";
-import {checkBoardLean} from "./leanCheck.ts";
+import {checkBoardLean, isLeanKind} from "./leanCheck.ts";
+import {relations} from "./symbolic.ts";
 import type {Named, FigureLink} from "./linkedFigures.ts";
 
 afterEach(() => {
@@ -25,6 +26,25 @@ function mockLean(result: unknown, ok = true) {
   vi.stubGlobal("fetch", fetch);
   return fetch;
 }
+
+test("offers Lean for all 34 board relations", () => {
+  const kinds = Object.keys(relations);
+  expect(kinds).toHaveLength(34);
+  expect(kinds.filter(kind => !isLeanKind(kind))).toEqual([]);
+});
+
+test("Ptolemy checks coordinates even for linked corners and never claims a general proof", async () => {
+  setLang("en");
+  const fetch = mockLean({scope:"snapshot", verified:true});
+  const corners = [...points.slice(0,2), {name:"C",x:4,y:-4}, {name:"D",x:0,y:-4}];
+  const square: FigureLink = {shape:"square", anchors:["A","B"], outputs:{C:"C",D:"D"}, sides:4};
+  render(<LeanFigureCheck kind="ptolemy" path={corners} links={[square]}/>);
+  expect(screen.getByText(/Ptolemy.*current coordinates/)).toBeTruthy();
+  fireEvent.click(screen.getByRole("button", {name:"Verify with Lean 4"}));
+  expect(await screen.findByText(/exact numerical check/)).toBeTruthy();
+  const [, init] = fetch.mock.calls[0] as unknown as [string, RequestInit];
+  expect(JSON.parse(String(init.body))).toEqual({kind:"ptolemy", path:corners, links:[]});
+});
 
 test("verifies a midpoint from construction with the local Lean endpoint", async () => {
   setLang("en");

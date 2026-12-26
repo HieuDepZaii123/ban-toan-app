@@ -17,7 +17,8 @@ export function LeanFigureCheck({
   links: FigureLink[];
   points?: Named[];
 }) {
-  const request = makeBoardRequest(kind, path, links, points);
+  // Ptolemy requires convex order, which only the coordinate verifier checks.
+  const request = makeBoardRequest(kind, path, kind === "ptolemy" ? [] : links, points);
   // A changed anchor invalidates even a pending result for the old drawing.
   return <Verification key={JSON.stringify(request)} request={request}/>;
 }
@@ -34,6 +35,12 @@ function Verification({request}: {request: BoardRequest}) {
 
   return (
     <div className="leanCheck">
+      {request.kind === "ptolemy" && (
+        <p>{t(
+          "Với Ptolemy, Lean chỉ kiểm tra tọa độ hiện tại. Hãy chọn bốn đỉnh theo thứ tự quanh tứ giác lồi.",
+          "For Ptolemy, Lean checks only the current coordinates. Select the four vertices in order around the convex quadrilateral.",
+        )}</p>
+      )}
       <button type="button" onClick={verify} disabled={state.status === "checking"}>
         {t("Kiểm chứng bằng Lean 4", "Verify with Lean 4")}
       </button>
