@@ -184,6 +184,18 @@ curl -s -X POST http://127.0.0.1:43123/api/premium/bank \
 
 `content` phải chứa đúng mã hiện trên đơn. Casso gửi mảng `data[]` với `description`, `amount`, `id`. SePay gửi `content`, `transferAmount`, `id` và header `Authorization: Apikey <BANK_WEBHOOK_SECRET>`.
 
+### Nối SePay trên production
+
+SePay đọc biến động số dư của tài khoản nhận tiền và gọi `POST /api/premium/bank` cho mỗi giao dịch. Server ghi nhận đơn khi nội dung chuyển khoản có mã `BT...` của đơn và số tiền khớp đúng giá.
+
+1. Tạo tài khoản SePay và liên kết tài khoản ngân hàng đang đặt trong `BANK_ACCOUNT_NO`.
+2. Tạo một chuỗi ngẫu nhiên dài ít nhất 32 ký tự, ví dụ bằng `openssl rand -hex 32`. Production từ chối chuỗi ngắn hơn 16 ký tự.
+3. Trong SePay, thêm webhook: URL `https://<tên miền production>/api/premium/bank`, kiểu xác thực **API Key**, khóa là chuỗi ở bước 2. Không cần cấu hình mã thanh toán của SePay, vì server tự tìm mã `BT...` trong nội dung.
+4. Trên Vercel, đặt `BANK_WEBHOOK_SECRET` bằng đúng chuỗi đó, chọn **Sensitive**, chỉ cho Production, rồi deploy lại.
+5. Chuyển thử một đơn nhỏ. Trong nhật ký webhook của SePay, lần gọi phải hiện thành công.
+
+Server trả đúng `{"success": true}` (điều kiện SePay coi là đã nhận) cho giao dịch đã ghi nhận, giao dịch gửi lại, tiền chuyển đi (`transferType: "out"`), tiền vào tài khoản khác và nội dung không có mã đơn. Sai số tiền hoặc đơn hết hạn thì trả `{"success": false, "error": ...}`: SePay để lần gọi đó ở trạng thái thất bại, nên chủ app thấy trong nhật ký và duyệt tay bằng `/api/premium/confirm` nếu cần.
+
 Duyệt tay:
 
 ```bash
