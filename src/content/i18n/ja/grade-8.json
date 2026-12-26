@@ -280,5 +280,7 @@
  "Đáy là hình vuông cạnh $6$ nên chu vi bằng bốn lần độ dài cạnh.": "底面は一辺 $6$ の正方形なので、周囲は一辺の長さの四倍になります。",
  "Chu vi đáy tam giác đều là $3\\cdot 4=12$, lấy nửa chu vi nhân trung đoạn $6$.": "底面の正三角形の周りの長さは$3\\cdot 4=12$です。その半分に斜高$6$を掛けます。",
  "Phí thiết kế chỉ tính một lần. Nếu kết quả không nguyên thì không có số tờ phù hợp chính xác.": "デザイン料は一度だけかかります。計算結果が整数でなければ、その金額にぴったり合う枚数はありません。",
- "Kết quả là 5 giờ.": "5時間です。"
+ "Kết quả là 5 giờ.": "5時間です。",
+ "Có.": "はい。",
+ "Không.": "いいえ。"
 }

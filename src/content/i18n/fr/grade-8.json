@@ -280,5 +280,7 @@
  "Gọi x là số giờ, ta có $40+10x=10+15x$.": "Si x désigne la durée en heures, on obtient $40+10x=10+15x$.",
  "Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ. Ta tính được $(30-10)\\div (12-7)=4$.": "Divise le supplément payé au départ pour le forfait A par l’économie réalisée chaque heure avec ce forfait. Tu obtiens $(30-10)\\div (12-7)=4$.",
  "Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ. Ta tính được $(55-15)\\div (18-10)=5$.": "Divise le supplément payé au départ pour le forfait A par l’économie réalisée chaque heure avec ce forfait. Tu obtiens $(55-15)\\div (18-10)=5$.",
- "Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ. Ta tính được $(78-18)\\div (25-19)=10$.": "Divise le supplément payé au départ pour le forfait A par l’économie réalisée chaque heure avec ce forfait. Tu obtiens $(78-18)\\div (25-19)=10$."
+ "Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ. Ta tính được $(78-18)\\div (25-19)=10$.": "Divise le supplément payé au départ pour le forfait A par l’économie réalisée chaque heure avec ce forfait. Tu obtiens $(78-18)\\div (25-19)=10$.",
+ "Có.": "Oui.",
+ "Không.": "Non."
 }

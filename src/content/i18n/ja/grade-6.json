@@ -419,5 +419,7 @@
  "Số liệu giả định. Thử $20$ lần, mặt ngửa $9$ lần. Mặt sấp xảy ra bao nhiêu lần nếu mỗi lần ra đúng một mặt?": "架空のデータです。$20$回投げて表が$9$回出ました。各回ちょうど1つの面が出るなら、裏は何回出ますか。",
  "Mỗi lần thử ra đúng một mặt. Phần còn lại là mặt sấp.": "各試行でちょうど1つの面が出ます。残りは裏です。",
  "Mọi lần thử đều thuận thì ước lượng bằng một. Mẫu lớn hơn có thể cho số khác.": "すべての試行で起こったなら、推定値は1です。標本が大きければ、別の値になることがあります。",
- "Gói có giá thấp hơn vẫn có thể đắt hơn tính trên mỗi ki-lô-gam.": "安い袋でも、同じ重さで比べると割高なことがあります。"
+ "Gói có giá thấp hơn vẫn có thể đắt hơn tính trên mỗi ki-lô-gam.": "安い袋でも、同じ重さで比べると割高なことがあります。",
+ "Có.": "はい。",
+ "Không.": "いいえ。"
 }

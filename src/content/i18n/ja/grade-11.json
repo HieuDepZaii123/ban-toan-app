@@ -475,5 +475,7 @@
  "Hai biến cố độc lập có $P(A)=\\frac{1}{2}$ và $P(B)=\\frac{1}{5}$. Tính $P(A\\cap B)$.": "独立な2つの事象で$P(A)=\\frac{1}{2}$と$P(B)=\\frac{1}{5}$です。$P(A\\cap B)$を計算します。",
  "Vì độc lập, giao có xác suất bằng tích hai xác suất.": "独立であるため、共通部分の確率は2つの確率の積に等しくなります。",
  "Hai lần rút có hoàn lại được xem là độc lập, xác suất mỗi lần được bi đỏ là $\\frac{3}{5}$. Xác suất cả hai lần đều đỏ bằng bao nhiêu?": "復元抽出による2回の抽出は独立とみなされ、毎回赤いボールを引く確率は$\\frac{3}{5}$です。両方とも赤になる確率はいくらですか。",
- "Quy tắc nhân của hai biến cố độc lập là tích hai xác suất.": "独立な2つの事象の乗法規則は、それらの確率の積です。"
+ "Quy tắc nhân của hai biến cố độc lập là tích hai xác suất.": "独立な2つの事象の乗法規則は、それらの確率の積です。",
+ "Có.": "はい。",
+ "Không.": "いいえ。"
 }

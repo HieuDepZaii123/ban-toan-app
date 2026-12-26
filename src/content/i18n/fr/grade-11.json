@@ -475,5 +475,7 @@
  "Mốt của mẫu ghép nhóm nằm ở nhóm có tần số cao nhất. Có đúng một nhóm đạt tần số $5$.": "La classe modale est celle dont l’effectif est le plus élevé. Une seule classe atteint l’effectif $5$.",
  "Một phần tư của $10$ là $2{,}5$. Tần số tích lũy nhóm đầu bằng $2$, chưa đủ, nên mốc nằm ở nhóm thứ hai.": "Le quart de $10$ vaut $2{,}5$. L’effectif cumulé de la première classe, $2$, est encore trop faible. Le seuil est franchi dans la deuxième classe.",
  "Biến cố hợp $A\\cup B$ xảy ra khi ít nhất một trong hai biến cố xảy ra. Biến cố giao $A\\cap B$ xảy ra khi cả hai cùng xảy ra. Nếu $A$ và $B$ xung khắc thì giao là biến cố rỗng.": "La réunion $A\\cup B$ se réalise si au moins un des deux événements se réalise. L’intersection $A\\cap B$ se réalise si les deux événements se réalisent ensemble. Si $A$ et $B$ sont incompatibles, leur intersection est l’événement impossible.",
- "Hai biến cố độc lập có $P(A)=\\frac{1}{2}$ và $P(B)=\\frac{1}{5}$. Tính $P(A\\cap B)$.": "Deux événements indépendants ont pour probabilités $P(A)=\\frac{1}{2}$ et $P(B)=\\frac{1}{5}$. Calcule $P(A\\cap B)$."
+ "Hai biến cố độc lập có $P(A)=\\frac{1}{2}$ và $P(B)=\\frac{1}{5}$. Tính $P(A\\cap B)$.": "Deux événements indépendants ont pour probabilités $P(A)=\\frac{1}{2}$ et $P(B)=\\frac{1}{5}$. Calcule $P(A\\cap B)$.",
+ "Có.": "Oui.",
+ "Không.": "Non."
 }

@@ -231,5 +231,6 @@
  "Tìm giá trị một phần rồi nhân với số phần dành cho sách. Ta tính được $280\\div 8\\times 5=175$.": "Calcule le montant d’une part, puis multiplie-le par le nombre de parts réservées aux livres. Tu obtiens $280\\div 8\\times 5=175$.",
  "Nhân số cuốn đã bán với giá một cuốn. Ta tính được $10\\times 18=180$.": "Multiplie le nombre de livres vendus par le prix d’un livre. Tu obtiens $10\\times 18=180$.",
  "Nhân số cuốn đã bán với giá một cuốn. Ta tính được $25\\times 16=400$.": "Multiplie le nombre de livres vendus par le prix d’un livre. Tu obtiens $25\\times 16=400$.",
- "Nhân số cuốn đã bán với giá một cuốn. Ta tính được $36\\times 24=864$.": "Multiplie le nombre de livres vendus par le prix d’un livre. Tu obtiens $36\\times 24=864$."
+ "Nhân số cuốn đã bán với giá một cuốn. Ta tính được $36\\times 24=864$.": "Multiplie le nombre de livres vendus par le prix d’un livre. Tu obtiens $36\\times 24=864$.",
+ "Không.": "Non."
 }

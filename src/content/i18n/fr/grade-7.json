@@ -338,5 +338,7 @@
  "Nhân số máy ban đầu với số giờ rồi chia cho số máy mới. Ta tính được $6\\times 14\\div 7=12$.": "Multiplie le nombre initial de machines par la durée en heures, puis divise par le nouveau nombre de machines. Tu obtiens $6\\times 14\\div 7=12$.",
  "Tìm giá một áo rồi nhân với số áo mới. Ta tính được $120\\div 4\\times 6=180$.": "Calcule le prix d’une chemise, puis multiplie-le par le nouveau nombre de chemises. Tu obtiens $120\\div 4\\times 6=180$.",
  "Tìm giá một áo rồi nhân với số áo mới. Ta tính được $315\\div 7\\times 9=405$.": "Calcule le prix d’une chemise, puis multiplie-le par le nouveau nombre de chemises. Tu obtiens $315\\div 7\\times 9=405$.",
- "Tìm giá một áo rồi nhân với số áo mới. Ta tính được $450\\div 12\\times 8=300$.": "Calcule le prix d’une chemise, puis multiplie-le par le nouveau nombre de chemises. Tu obtiens $450\\div 12\\times 8=300$."
+ "Tìm giá một áo rồi nhân với số áo mới. Ta tính được $450\\div 12\\times 8=300$.": "Calcule le prix d’une chemise, puis multiplie-le par le nouveau nombre de chemises. Tu obtiens $450\\div 12\\times 8=300$.",
+ "Có.": "Oui.",
+ "Không.": "Non."
 }
