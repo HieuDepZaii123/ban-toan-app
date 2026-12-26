@@ -24,6 +24,7 @@ export const g12En: Record<string, LessonEn> = {
       [R`For $f(x)=-x^2+4x$, what do the signs of $f'(1)$ and $f'(3)$ tell you?`, R`The derivative $f'(1)$ is positive and $f'(3)$ is negative, so $x=2$ is a maximum.`, R`The derivative changes from positive to negative. That is the sufficient condition for a maximum.`],
       [R`Compute $f(1)$ for $f(x)=-x^2+4x$.`, R`The value is $3$.`, R`Substitute the point into the function. This is one value of the function, not the maximum value.`],
       [R`At which $x$ does $y=x^3-3x^2$ have its minimum point?`, R`The minimum point is at $x=2$.`, R`The derivative $3x^2-6x=0$ gives $x=0$ or $x=2$, and the derivative changes sign from negative to positive at $x=2$, so that is the minimum point.`],
+      [R`A solution looks for the extrema of $y=x^3-3x^2$: step 1, $y'=3x^2-6x$; step 2, $y'=0$ gives $x=0$ or $x=2$; step 3, $y'$ changes sign from negative to positive at $x=0$, so $x=0$ is a local minimum. Which comment is correct?`, R`Step 3 is wrong: $x=0$ is a local maximum.`, R`For $y'=3x(x-2)$ we have $y'(-1)=9>0$ and $y'(1)=-3<0$, so $y'$ changes sign from positive to negative at $x=0$. That gives a local maximum, and $x=2$ is the local minimum.`, [], ["Step 2 is wrong: the equation $y'=0$ has roots $x=1$ and $x=2$.", "Step 3 is wrong: $x=0$ is a local maximum.", "All three steps are correct, because $y'=0$ at $x=0$ so $x=0$ is a minimum."]],
     ],
   },
   gtln: {
@@ -45,6 +46,7 @@ export const g12En: Record<string, LessonEn> = {
       [R`Does the stationary point of $f(x)=-x^2+4x$ lie in $[0,3]$?`, R`Yes, because $x=2$ lies between $0$ and $3$.`, R`A stationary point inside the interval must be compared together with the two endpoints.`],
       [R`Compute $f(3)-f(0)$ for $f(x)=-x^2+4x$.`, R`The difference is $3$.`, R`The difference shows the value at $3$ is larger than at $0$, but both are below the value at the stationary point.`],
       [R`Find $m$ so that the minimum value of $f(x)=x^2-2x+m$ on the interval $[0;\ 3]$ equals $2$.`, R`The required value is $m=3$.`, R`The stationary point $x=1$ lies in the interval, so the minimum is $f(1)=m-1$, smaller than $f(0)=m$ and $f(3)=m+3$. From $m-1=2$ we get $m=3$.`],
+      [R`A solution looks for the maximum of $f(x)=x^3-3x$ on $[0;\ 2]$: $f'(x)=3x^2-3=0$ gives $x=1$ (reject $x=-1$), $f(1)=-2$, so the maximum equals $-2$. Which comment is correct?`, R`Wrong, because the endpoints were not compared; the maximum is $f(2)=2$.`, R`On a closed interval the value at the stationary point must be compared with the values at both endpoints: $f(0)=0$, $f(1)=-2$ and $f(2)=2$. The maximum is $2$, while $-2$ is the minimum.`, [], ["Wrong, because the stationary point $x=-1$ must also be used, even though it lies outside the interval.", "Correct, because a stationary point inside the interval always gives the maximum.", "Wrong, because the endpoints were not compared; the maximum is $f(2)=2$."]],
     ],
   },
   "tiem-can": {
@@ -67,6 +69,7 @@ export const g12En: Record<string, LessonEn> = {
       [R`Is the right-hand limit of $\frac{2x^2+1}{x^2-1}$ at $1$ equal to $+\infty$ or $-\infty$?`, R`The right-hand limit is $+\infty$, because the numerator tends to $3$ and the denominator to $0^+$.`, R`The positive sign of this one-sided limit is the sign of $+\infty$. The denominator $(x-1)(x+1)$ has the sign of $x-1$ when $x$ is near $1$.`],
       [R`What is the left-hand limit of the same function at $-1$, and what are the two vertical asymptotes?`, R`The left-hand limit is $+\infty$. The two vertical asymptotes are $x=-1$ and $x=1$.`, R`To the left of $-1$ the denominator tends to $0^+$. Both $x=-1$ and $x=1$ have infinite one-sided limits.`],
       [R`The graph of $y=\frac{2x+1}{x-3}$ has the vertical asymptote $x=a$. Find $a$.`, R`We obtain $a=3$.`, R`The denominator is $0$ at $x=3$ while the numerator equals $7$, which is not $0$ there, so $x=3$ is a vertical asymptote.`],
+      [R`A solution finds the vertical asymptotes of $y=\frac{x^2-4}{x^2-3x+2}$: the denominator is $0$ at $x=1$ and $x=2$, so the graph has two vertical asymptotes $x=1$ and $x=2$. Which comment is correct?`, R`Wrong, because at $x=2$ the limit equals $4$; only $x=1$ is a vertical asymptote.`, R`Simplify: $y=\frac{(x-2)(x+2)}{(x-1)(x-2)}=\frac{x+2}{x-1}$ for $x\ne2$. As $x\to2$ we get $y\to4$, so $x=2$ is not a vertical asymptote, while as $x\to1^+$ we get $y\to+\infty$.`, [], ["Wrong, because there is also a vertical asymptote $x=-2$, a root of the numerator.", "Correct, because every root of the denominator gives a vertical asymptote.", "Wrong, because at $x=2$ the limit equals $4$; only $x=1$ is a vertical asymptote."]],
     ],
   },
   bbt: {
@@ -88,6 +91,7 @@ export const g12En: Record<string, LessonEn> = {
       [R`Is the derivative of $x^3-3x$ at $x=0$ negative or positive?`, R`The derivative is $-3$, so it is negative.`, R`The point $0$ lies between the two roots of the derivative. The negative sign confirms the graph goes down on the middle interval.`],
       [R`What is the derivative of $x^3-3x$ at $x=2$?`, R`The derivative is $9$, so the graph is rising.`, R`The point $2$ lies to the right of $1$. The positive sign matches the increasing interval on the right.`],
       [R`Consider the function $y=-x^3+3x$. Decide whether each statement is true or false.`, R`Statements a and c are true, statements b and d are false.`, R`We have $y'=-3x^2+3$, positive on $(-1;\ 1)$ and negative outside it, so $x=-1$ is the minimum with $y(-1)=-2$, while $x=1$ is the maximum.`, [], [R`The function is increasing on $(-1;\ 1)$.`, R`The function is increasing on $(1;\ +\infty)$.`, R`The minimum value of the function equals $-2$.`, R`The function reaches its maximum at $x=-1$.`]],
+      [R`A solution reads the variation table of $y=-x^3+3x$: "Since $a=-1<0$ the graph goes up and then down, so $x=-1$ is a local maximum with $y(-1)=2$". What is the correct result?`, R`A local minimum $(-1;\ -2)$ and a local maximum $(1;\ 2)$.`, R`We have $y'=-3x^2+3$, positive on $(-1;\ 1)$ and negative outside, so the function decreases, increases and then decreases. Hence $x=-1$ is a local minimum with $y(-1)=-2$ and $x=1$ is a local maximum with $y(1)=2$.`, [], ["A local maximum $(-1;\\ 2)$ and a local minimum $(1;\\ -2)$, as the solution states.", "A local minimum $(-1;\\ -2)$ and a local maximum $(1;\\ 2)$.", "A local maximum $(-1;\\ -2)$ and a local minimum $(1;\\ 2)$, as the solution states."]],
     ],
   },
   "nguyen-ham": {
@@ -109,6 +113,7 @@ export const g12En: Record<string, LessonEn> = {
       [R`Is the derivative of $x^2+7$ the same as the derivative of $x^2$?`, R`Yes, both derivatives equal $2x$.`, R`A constant has derivative $0$. Two antiderivatives of the same function differ by a constant.`],
       [R`One antiderivative of $3x^2$ is $x^3$. What is the derivative of $x^3$?`, R`The derivative is $3x^2$.`, R`Check an antiderivative by differentiating it back.`],
       [R`Let $F(x)$ be an antiderivative of $f(x)=3x^2+2$ with $F(0)=1$. Compute $F(1)$.`, R`The value $F(1)$ equals $4$.`, R`We have $F(x)=x^3+2x+C$ and $F(0)=1$ so $C=1$, hence $F(1)=1+2+1=4$.`],
+      [R`Let $F(x)$ be an antiderivative of $f(x)=2x+1$ with $F(0)=3$. A solution writes: "$F(x)=x^2+x+C$, and $F(0)=3$ so $C=0$ since $0^2+0=0$; hence $F(2)=6$". What is the correct value of $F(2)$?`, R`Correct answer: $F(2)=9$, because $F(0)=C=3$.`, R`Substituting $x=0$ into $F(x)=x^2+x+C$ gives $F(0)=C$, and $F(0)=3$ so $C=3$. Hence $F(2)=4+2+3=9$. The wrong solution took $C=0$ instead of using the condition $F(0)=3$.`, [], ["$F(2)=6$, exactly as the solution states.", "$F(2)=8$, because $F(2)=F(0)+f(2)=3+5$.", "$F(2)=9$, because $F(0)=C=3$."]],
     ],
   },
   "tich-phan-bai": {
@@ -130,6 +135,7 @@ export const g12En: Record<string, LessonEn> = {
       [R`Compute $\int_0^1 1\,\mathrm{d}x$.`, R`The integral equals $1$.`, R`The antiderivative of the constant $1$ is $x$. The difference between the limits is $1$.`],
       [R`Compute $\int_1^3 2x\,\mathrm{d}x$.`, R`The integral equals $8$.`, R`The antiderivative $x^2$ at $3$ minus at $1$ is $9-1$.`],
       [R`Compute $\int_1^2(2x+1)\,dx$.`, R`The integral equals $4$.`, R`The antiderivative is $x^2+x$ so the value is $(4+2)-(1+1)=4$.`],
+      [R`A solution computes $\int_1^3(2x+1)\,dx$: "An antiderivative is $F(x)=x^2+x$, so the integral equals $F(3)+F(1)=12+2=14$". What is the correct result?`, R`The integral equals $F(3)-F(1)=12-2=10$.`, R`The Newton–Leibniz formula is $\int_a^bf(x)\,dx=F(b)-F(a)$, not a sum. We have $F(3)=12$ and $F(1)=2$, so the value is $12-2=10$.`, [], ["The integral equals $F(3)-F(1)=12-2=10$.", "The integral equals $14$, exactly as the solution states.", "The integral equals $F(1)-F(3)=-10$."]],
     ],
   },
   "dien-tich": {
@@ -151,6 +157,7 @@ export const g12En: Record<string, LessonEn> = {
       [R`What is the area under $y=2x$ from $0$ to $1$?`, R`The area is $1$.`, R`The function is non-negative on the interval. The antiderivative $x^2$ gives the difference $1$.`],
       [R`What is the area under $y=3x^2$ from $0$ to $1$?`, R`The area is $1$.`, R`The function is non-negative on the interval. The integral was just computed in the integrals lesson.`],
       [R`Compute the area of the region bounded by $y=x$ and $y=x^2$.`, R`The area equals $\frac16$.`, R`The graphs meet at $x=0$ and $x=1$, and $\int_0^1(x-x^2)\,dx=\frac12-\frac13=\frac16$.`],
+      [R`A solution computes the area bounded by $y=x^2-4$ and the $Ox$ axis: "$S=\int_{-2}^{2}(x^2-4)\,dx=-\frac{32}{3}$, so the area equals $-\frac{32}{3}$". Which comment is correct?`, R`Wrong, because the area needs the absolute value: $S=\frac{32}{3}$.`, R`On $[-2;\ 2]$ the function $x^2-4\le0$, so the integral is negative. The area is $\int_{-2}^{2}|x^2-4|\,dx=\left|-\frac{32}{3}\right|=\frac{32}{3}$, which cannot be negative.`, [], ["Correct, because the integral of a continuous function always equals the area of the region.", "Wrong, because the area needs the absolute value: $S=\\frac{32}{3}$.", "Wrong, because only half is taken: $S=\\frac{16}{3}$."]],
     ],
   },
   "the-tich-tp": {
@@ -172,6 +179,7 @@ export const g12En: Record<string, LessonEn> = {
       [R`Compute $\int_0^1 x^2\,\mathrm{d}x$ before multiplying by $\pi$.`, R`The integral is $\frac{1}{3}$.`, R`Multiply by $\pi$ after the integral is done. This order avoids mistakes with the coefficient.`],
       [R`If the boundary function is $2$ on $[0,1]$, what is the volume of the solid?`, R`The volume is $4\pi$.`, R`The squared radius is $4$. The integral of the constant $4$ over an interval of length $1$ is $4$.`],
       [R`The region bounded by $y=x$, the $Ox$ axis and $x=2$ is rotated about $Ox$. The volume equals how many times $\pi$?`, R`The volume equals $\frac{8}{3}$ times $\pi$.`, R`We have $V=\pi\int_0^2x^2\,dx=\pi\cdot\frac{8}{3}$.`],
+      [R`A solution computes the volume of the solid obtained by rotating the region bounded by $y=\sqrt x$, the $Ox$ axis and $x=4$ about $Ox$: "$V=\pi\int_0^4\sqrt x\,dx=\pi\cdot\frac{16}{3}$". Which comment is correct?`, R`Wrong because the function was not squared: $V=\pi\int_0^4x\,dx=8\pi$.`, R`The volume formula is $V=\pi\int_a^b\left[f(x)\right]^2dx$. For $f(x)=\sqrt x$ we have $f(x)^2=x$, so $V=\pi\int_0^4x\,dx=\pi\cdot8=8\pi$.`, [], ["Correct, because $V=\\pi\\int_a^bf(x)\\,dx$ with $f(x)=\\sqrt x$.", "Wrong, because an extra factor $2$ is needed: $V=2\\pi\\cdot\\frac{16}{3}$.", "Wrong because the function was not squared: $V=\\pi\\int_0^4x\\,dx=8\\pi$."]],
     ],
   },
   "vecto-kg": {
@@ -193,6 +201,7 @@ export const g12En: Record<string, LessonEn> = {
       [R`Compute $(1,0,2)+(3,4,-1)$.`, R`The sum is $(4,4,1)$.`, R`Add coordinate by coordinate in space, including the height.`],
       [R`What is the dot product of $(1,1,1)$ and $(1,-1,0)$?`, R`The dot product is $0$.`, R`With this definition, a dot product of $0$ is necessary and sufficient for the vectors to be perpendicular.`],
       [R`Given $A(1;\ 2;\ 0)$, $B(3;\ 1;\ 2)$ and $C(4;\ 4;\ 1)$, find the coordinates of the point $D$ such that $ABCD$ is a parallelogram.`, R`The point is $D(2;\ 5;\ -1)$.`, R`In the parallelogram $ABCD$ we have $\overrightarrow{AB}=\overrightarrow{DC}$, so $D=A+C-B=(1+4-3;\ 2+4-1;\ 0+1-2)=(2;\ 5;\ -1)$.`],
+      [R`Given $\vec a=(1;\ 2;\ 2)$ and $\vec b=(2;\ 1;\ -2)$. A solution writes: "$\vec a\cdot\vec b=1\cdot2+2\cdot1+2\cdot2=8$ so the vectors are not perpendicular". Which comment is correct?`, R`Wrong about the sign of the third term: the dot product is $0$.`, R`The third component of $\vec b$ is $-2$, so $2\cdot(-2)=-4$. Hence $\vec a\cdot\vec b=2+2-4=0$ and the vectors are perpendicular.`, [], ["Correct, because $\\vec a\\cdot\\vec b=8\\ne0$ so the vectors are not perpendicular.", "Wrong, because the dot product of two vectors is the vector $(2;\\ 2;\\ -4)$.", "Wrong about the sign of the third term: the dot product is $0$."]],
     ],
   },
   "mat-phang": {
@@ -214,6 +223,7 @@ export const g12En: Record<string, LessonEn> = {
       [R`What are the coordinates of a normal to $2x-y+z+1=0$? Is the vector $(1,2,0)$ a direction lying in the plane, perpendicular to that normal?`, R`One normal is $(2,-1,1)$, and the vector $(1,2,0)$ is perpendicular to it.`, R`The three coefficients of $x, y, z$ form a normal. A dot product of $0$ confirms a direction lying in the plane.`],
       [R`Give a normal to the plane $z=0$.`, R`One normal is $(0,0,1)$.`, R`The horizontal coordinate plane takes the vertical axis as a normal.`],
       [R`Write the equation of the perpendicular bisector plane of the segment $AB$ with $A(0;\ 1;\ -1)$ and $B(2;\ -1;\ 1)$.`, R`The equation is $x-y+z-1=0$.`, R`The plane passes through the midpoint $M(1;\ 0;\ 0)$ and has $\overrightarrow{AB}=(2;\ -2;\ 2)$ as a normal vector. Choosing the normal $(1;\ -1;\ 1)$ gives an equation of the form $x-y+z+d=0$ with $d=-1$.`],
+      [R`A solution writes the plane through $A(1;\ 2;\ 3)$ with normal vector $(2;\ -1;\ 1)$: "$2x-y+z+D=0$, substituting $A$ gives $2-2+3+D=0$ so $D=3$, and the plane is $2x-y+z+3=0$". Which comment is correct?`, R`Wrong about the sign: $3+D=0$ gives $D=-3$, so $2x-y+z-3=0$.`, R`From $3+D=0$ we get $D=-3$. The plane is $2x-y+z-3=0$, and substituting $A(1;\ 2;\ 3)$ gives $2-2+3-3=0$.`, [], ["Wrong about the sign: $3+D=0$ gives $D=-3$, so $2x-y+z-3=0$.", "Correct, the required plane is $2x-y+z+3=0$ as the solution states.", "Wrong, because $D=-(2+1+3)=-6$ so the plane is $2x-y+z-6=0$."]],
     ],
   },
   "duong-cau": {
@@ -235,6 +245,7 @@ export const g12En: Record<string, LessonEn> = {
       [R`What is the radius of the sphere $x^2+y^2+z^2=9$?`, R`The radius is $3$ (length units).`, R`With the centre at the origin, the radius is the non-negative root of the right-hand side.`],
       [R`For the line through $(0,0,0)$ with direction $(0,1,0)$, what is the second coordinate at $t=4$?`, R`The second coordinate is $4$.`, R`Only the second coordinate of the direction is not $0$, so the parameter is added to the second coordinate alone.`],
       [R`The line $d:\ x=t,\ y=t,\ z=t$ meets the sphere $x^2+y^2+z^2=12$ at two points. Find the distance between the two intersections.`, R`The distance equals $4\sqrt3$.`, R`Substituting into the sphere equation gives $3t^2=12$, so $t=\pm2$. The two intersections are $(2;\ 2;\ 2)$ and $(-2;\ -2;\ -2)$, at distance $\sqrt{3\cdot4^2}=4\sqrt3$.`],
+      [R`A solution writes the equation of the sphere with centre $I(1;\ -2;\ 3)$ and radius $4$: "$(x-1)^2+(y-2)^2+(z-3)^2=16$". Which comment is correct?`, R`Wrong in the second term: it must be $(y+2)^2$.`, R`The sphere equation is $(x-a)^2+(y-b)^2+(z-c)^2=R^2$. With $b=-2$ we have $(y-(-2))^2=(y+2)^2$, so the correct equation is $(x-1)^2+(y+2)^2+(z-3)^2=16$.`, [], ["Correct, because the radius is $4$ so the right-hand side is $16$.", "Wrong in the second term: it must be $(y+2)^2$.", "Wrong on the right-hand side: it must be $4$, not $16$."]],
     ],
   },
   "khoang-12": {
@@ -256,6 +267,7 @@ export const g12En: Record<string, LessonEn> = {
       [R`What is the cumulative frequency before the group $[20,30)$?`, R`The cumulative frequency is $5$.`, R`Add the frequencies of the groups before it. The mark $\frac{3n}{4}=7.5$ is greater than $5$, so it lies in the last group.`],
       [R`What is the width of each group in the table above, and how many times that width is $R$?`, R`The group width is $10$ and the range is $3$ times the group width.`, R`Three adjacent groups, each of width $10$, cover the interval from $0$ to $30$.`],
       [R`The running times (minutes) of $20$ students are grouped: $[0;\ 5)$ has $4$ students, $[5;\ 10)$ has $8$ students, $[10;\ 15)$ has $6$ students and $[15;\ 20)$ has $2$ students. Find the interquartile range.`, R`The interquartile range equals $\frac{55}{8}$.`, R`We have $Q_1=5+\frac{5-4}{8}\cdot5=\frac{45}{8}$ and $Q_3=10+\frac{15-12}{6}\cdot5=\frac{25}{2}$, so $Q_3-Q_1=\frac{25}{2}-\frac{45}{8}=\frac{55}{8}$.`],
+      [R`A grouped sample has four groups $[0;\ 5)$, $[5;\ 10)$, $[10;\ 15)$, $[15;\ 20)$ with frequencies $4;\ 6;\ 6;\ 4$ ($n=20$). A solution writes: "$Q_3$ lies in the group $[10;\ 15)$ and $Q_3=10+\frac{15-6}{6}\cdot5=17.5$". Which comment is correct?`, R`Wrong, because the cumulative frequency $10$ must be used: $Q_3=\frac{85}{6}$.`, R`The formula uses the total frequency of the groups before, that is $4+6=10$, not the frequency of one group. Hence $Q_3=10+\frac{15-10}{6}\cdot5=\frac{85}{6}$, which lies in the group $[10;\ 15)$; the value $17.5$ falls outside that group.`, [], ["Correct, because $Q_3$ lies in the group $[10;\\ 15)$.", "Wrong, because the cumulative frequency $10$ must be used: $Q_3=\\frac{85}{6}$.", "Wrong, because $Q_3$ lies in the group $[15;\\ 20)$ so $Q_3=\\frac{85}{6}+5$."]],
     ],
   },
   "lech-chuan": {
@@ -277,6 +289,7 @@ export const g12En: Record<string, LessonEn> = {
       [R`How much does the representative value $25$ with frequency $5$ contribute to the numerator of the mean?`, R`It contributes $125$.`, R`The mean formula uses the products $n_i c_i$. This group contributes $5$ times $25$.`],
       [R`What is the squared deviation of the representative value $5$ from the mean $18$?`, R`The squared deviation is $169$.`, R`A negative deviation still gives a positive square. The number $169$ is multiplied by the frequency $2$ in the numerator of the variance.`],
       [R`The waiting times (minutes) of customers are grouped: $[10;\ 20)$ has $5$ customers, $[20;\ 30)$ has $10$ customers and $[30;\ 40)$ has $5$ customers. Find the standard deviation.`, R`The standard deviation equals $5\sqrt2$.`, R`The representative values $15$, $25$, $35$ have mean $25$, so the variance is $\frac{5\cdot100+10\cdot0+5\cdot100}{20}=50$ and the standard deviation is $\sqrt{50}=5\sqrt2$.`],
+      [R`A grouped sample has representative values $2;\ 4;\ 6$ with frequencies $1;\ 2;\ 1$. A solution writes: "The mean is $4$, the variance is $s^2=\frac{4+0+4}{4}=2$, so the standard deviation is $s=2$". Which comment is correct?`, R`Wrong, because $s=\sqrt{s^2}=\sqrt2$.`, R`The standard deviation is $s=\sqrt{s^2}=\sqrt2$, which is not the variance. The value $s=2$ equals $s^2=2$, so the solution forgot to take the root.`, [], ["Correct, because the standard deviation equals the variance of the sample.", "Wrong, because the standard deviation is half the variance so $s=1$.", "Wrong, because $s=\\sqrt{s^2}=\\sqrt2$."]],
     ],
   },
   "co-dieu-kien": {
@@ -298,6 +311,7 @@ export const g12En: Record<string, LessonEn> = {
       [R`Among the outcomes with total $8$, consider $(3,5)$, $(4,4)$ and $(5,3)$. What is the total of each?`, R`Each has total $8$, and these are the three outcomes without a face $6$.`, R`These three pairs satisfy the condition of total $8$ and contain no face $6$. Each total is computed separately.`],
       [R`If $P(A\cap B)=\frac{1}{6}$ and $P(B)=\frac{1}{3}$, what does the conditional formula give?`, R`The conditional probability is $\frac{1}{2}$.`, R`The denominator $P(B)$ is not $0$, so the division is allowed. If the denominator were $0$, the formula could not be used.`],
       [R`Two fair, distinguishable dice are rolled independently. Given that the product of the two numbers is even, find the probability that their sum equals $7$.`, R`The probability equals $\frac{2}{9}$.`, R`The product is odd only when both numbers are odd, which has $3\cdot3=9$ outcomes, so an even product has $36-9=27$ outcomes. All $6$ outcomes with sum $7$ contain an even number, so the probability is $\frac{6}{27}=\frac29$.`],
+      [R`Given $P(A\cap B)=\frac15$, $P(A)=\frac12$ and $P(B)=\frac25$. A solution writes: "$P(A\mid B)=\frac{P(A\cap B)}{P(A)}=\frac{\frac15}{\frac12}=\frac25$". What is the correct result?`, R`Correct answer: $P(A\mid B)=\frac12$, because we must divide by $P(B)$.`, R`The probability of $A$ given $B$ divides by the probability of the condition, that is $P(B)$: $P(A\mid B)=\frac{\frac15}{\frac25}=\frac12$. The wrong solution divided by $P(A)$, which computes $P(B\mid A)$.`, [], ["$P(A\\mid B)=\\frac25$, exactly as the solution states.", "$P(A\\mid B)=\\frac15\\cdot\\frac25=\\frac{2}{25}$, because the two probabilities must be multiplied.", "$P(A\\mid B)=\\frac12$, because we must divide by $P(B)$."]],
     ],
   },
   "toan-phan": {
@@ -319,6 +333,7 @@ export const g12En: Record<string, LessonEn> = {
       [R`Compute $\frac{1}{2}\cdot\frac{1}{4}+\frac{1}{2}\cdot\frac{3}{4}$.`, R`The sum is $\frac{1}{2}$.`, R`These are the two branches of the total probability formula. Here the conditional probability is the same on both branches.`],
       [R`What is one branch $\frac{2}{5}\cdot\frac{1}{2}$ equal to?`, R`The branch equals $\frac{1}{5}$.`, R`Multiply the conditional probability by the probability of the group. The other group is not added yet.`],
       [R`Three workshops produce $50\%$, $30\%$ and $20\%$ of the products, with defect rates $1\%$, $2\%$ and $5\%$ respectively. A product is chosen at random. Find the probability that it is defective.`, R`The probability equals $0.021$.`, R`By the law of total probability, $P=0.5\cdot0.01+0.3\cdot0.02+0.2\cdot0.05=0.005+0.006+0.01=0.021$.`],
+      [R`Box I has $3$ red balls and $2$ blue balls, box II has $1$ red ball and $4$ blue balls. A box is chosen at random and one ball is drawn; let $D$ be the event that the ball is red. A solution writes: "$P(D)=\frac35+\frac15=\frac45$". What is the correct result?`, R`Correct answer: $P(D)=\frac25$, because each branch is multiplied by $\frac12$.`, R`By the law of total probability, $P(D)=\frac12\cdot\frac35+\frac12\cdot\frac15=\frac25$. The wrong solution dropped the factor $\frac12$ for choosing the box.`, [], ["$P(D)=\\frac25$, because each branch is multiplied by $\\frac12$.", "$P(D)=\\frac45$, exactly as the solution states.", "$P(D)=\\frac{3}{25}$, because the two branch probabilities must be multiplied."]],
     ],
   },
   bayes: {
@@ -340,6 +355,7 @@ export const g12En: Record<string, LessonEn> = {
       [R`Compute $P(A\mid B)P(B)$ when both factors equal $\frac{1}{2}$.`, R`The product is $\frac{1}{4}$.`, R`This product is the numerator of Bayes' formula, before dividing by $P(A)$.`],
       [R`If $P(A\mid B)=P(A)$ and $P(B)>0$, what does Bayes' formula give for $P(B\mid A)$?`, R`The result is $P(B)$.`, R`When the conditional probability equals the unconditional one, Bayes gives back exactly $P(B)$.`],
       [R`$30\%$ of students take extra classes. In the extra-class group $80\%$ reach a good grade, and in the other group $50\%$ do. A student with a good grade is chosen at random. What is the probability that this student takes extra classes?`, R`The probability equals $\frac{24}{59}$.`, R`By Bayes' formula, $P=\frac{0.3\cdot0.8}{0.3\cdot0.8+0.7\cdot0.5}=\frac{0.24}{0.59}=\frac{24}{59}$. The option $\frac45$ reverses the condition, and $\frac{6}{25}$ takes only the numerator $0.24$ and forgets to divide by the probability of a good grade.`, [], [R`$\frac{24}{59}$`, R`$\frac45$`, R`$\frac{6}{25}$`]],
+      [R`Machine $A$ makes $40\%$ of the products with a defect rate of $5\%$, and machine $B$ makes $60\%$ with a defect rate of $2\%$. Let $L$ be the event that a product is defective. A solution writes: "For a defective product the probability that machine $A$ made it is $5\%$". What is the correct result?`, R`It equals $\frac58$, because $5\%$ is only $P(L\mid A)$.`, R`The rate $5\%$ is $P(L\mid A)$, not $P(A\mid L)$. By Bayes, $P(A\mid L)=\frac{0.4\cdot0.05}{0.4\cdot0.05+0.6\cdot0.02}=\frac{0.02}{0.032}=\frac58$.`, [], ["The probability equals $5\\%$, exactly as the solution states.", "It equals $\\frac58$, because $5\\%$ is only $P(L\\mid A)$.", "The probability equals $40\\%$, because that is the share of products from machine $A$."]],
     ],
   },
 };

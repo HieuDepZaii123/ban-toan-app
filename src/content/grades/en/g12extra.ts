@@ -25,6 +25,7 @@ export const g12ExtraEn: Record<string, LessonEn> = {
       [R`A square sheet of metal with side $18$ dm is made into an open box as above. Find the largest volume.`, R`The largest volume is $432$ cubic dm.`, R`The stationary point is $x=3$ and $V(3)=3\cdot 12^2=432$.`],
       [R`A rectangle has perimeter $40$ cm. What is its largest possible area?`, R`The largest area is $100$ square cm, when both sides equal $10$ cm.`, R`With one side $x$ the other is $20-x$, and $S(x)=x(20-x)$ has stationary point $x=10$.`],
       [R`Two positive numbers $x$ and $y$ have sum $12$. Find $x$ so that $x^2y$ is largest.`, R`We obtain $x=8$.`, R`With $y=12-x$ we get $f(x)=12x^2-x^3$ and $f'(x)=24x-3x^2=0$ gives $x=8$, where $f$ changes sign from positive to negative.`],
+      [R`A solution builds a fish tank shaped like a box with a square base of side $x$, no lid, volume $32$, height $h=\frac{32}{x^2}$ and material area $S=x^2+\frac{128}{x}$. It then writes: "$S'=2x-\frac{128}{x^2}=0$ so $x^2=64$, $x=8$". Which comment is correct?`, R`Wrong in the step solving the equation: $x^3=64$ so $x=4$ and $S_{\min}=48$.`, R`Multiplying both sides of $2x=\frac{128}{x^2}$ by $x^2$ gives $2x^3=128$, that is $x^3=64$ and $x=4$. Then $S=16+32=48$.`, [], ["Correct, because $x=8$ gives $S=64+16=80$, the minimum.", "Wrong in the step forming $S$: the lid must be added, so $S=2x^2+\\frac{128}{x}$.", "Wrong in the step solving the equation: $x^3=64$ so $x=4$ and $S_{\\min}=48$."]],
     ],
   },
   "tham-so-dd": {
@@ -48,6 +49,7 @@ export const g12ExtraEn: Record<string, LessonEn> = {
       [R`Find $m$ so that $y=-x^3+3x^2+mx+1$ is decreasing on $\mathbb{R}$.`, R`The condition is $m\le -3$.`, R`The derivative $y'=-3x^2+6x+m$ has a negative leading coefficient and $\Delta'=9+3m\le 0$, so $m\le -3$.`],
       [R`How many integers $m$ in the interval $[0,20]$ make $y=x^3+6x^2+mx$ increasing on $\mathbb{R}$?`, R`There are $9$ integer values of $m$.`, R`The condition is $36-3m\le 0$, that is $m\ge 12$, and the integers from $12$ to $20$ are $9$ numbers.`],
       [R`Find the largest integer $m$ so that $y=\frac{x+m}{x+1}$ is increasing on each interval of its domain.`, R`The largest value is $m=0$.`, R`We have $y'=\frac{1-m}{(x+1)^2}$ so we need $1-m>0$, that is $m<1$, and the largest integer is $0$.`],
+      [R`A solution looks for $m$ so that $y=x^3-3x^2+mx$ is increasing on $\mathbb{R}$: "We need $y'=3x^2-6x+m\ge0$ for all $x$, that is $\Delta'=9-3m\ge0$, so $m\le3$". Which comment is correct?`, R`Wrong, because the sign must be reversed: we need $\Delta'\le0$, so $m\ge3$.`, R`The quadratic $3x^2-6x+m$ has $a=3>0$, so it is non-negative for all $x$ when $\Delta'\le0$, that is $9-3m\le0$ and $m\ge3$. For $m=3$ we get $y'=3(x-1)^2\ge0$, so that value is accepted.`, [], ["Wrong, because we need $\\Delta'<0$, so $m>3$; the value $m=3$ is rejected.", "Wrong, because the sign must be reversed: we need $\\Delta'\\le0$, so $m\\ge3$.", "Correct, the result is $m\\le3$."]],
     ],
   },
   "boi-cuc-tri": {
@@ -70,6 +72,7 @@ export const g12ExtraEn: Record<string, LessonEn> = {
       [R`A function $f$ has $f'(x)=x^2(x^2-4)$. How many extrema does it have?`, R`It has $2$ extrema.`, R`Factoring gives $f'(x)=x^2(x-2)(x+2)$, so the root $0$ of even multiplicity is rejected, while $2$ and $-2$ have multiplicity $1$.`],
       [R`A function $f$ has $f'(x)=x(x-1)(x-2)(x-3)^2$. How many extrema does it have?`, R`It has $3$ extrema.`, R`The three roots $0$, $1$, $2$ have multiplicity $1$ so the sign changes, while the root $3$ has multiplicity $2$ and is rejected.`],
       [R`The function $f$ has $f'(x)=(x-1)(x^2-2x+m)$. How many integers $m$ in $[-3;\ 3]$ make the function have exactly one extremum point?`, R`There are $3$ integer values of $m$.`, R`If $m<1$ then $x^2-2x+m$ has two distinct roots different from $1$, so $f$ has three extremum points. If $m\ge 1$ then $f'$ changes sign only at $x=1$ (for $m=1$ we have $f'=(x-1)^3$), so $m=1$, $m=2$ or $m=3$.`],
+      [R`A solution counts the extrema of a function with $f'(x)=x(x-2)^2(x+1)^3$: "$f'$ has three roots $x=0$, $x=2$, $x=-1$, so the function has three extrema". Which comment is correct?`, R`Wrong, because $x=2$ is a root of even multiplicity and $f'$ does not change sign; there are only two extrema.`, R`A root of even multiplicity does not make $f'$ change sign: $f'(1)=8>0$ and $f'(3)=192>0$, so $x=2$ is not an extremum. Only $x=0$ and $x=-1$ (odd multiplicity) make $f'$ change sign.`, [], ["Wrong, because $x=2$ is a root of even multiplicity and $f'$ does not change sign; there are only two extrema.", "Correct, because every root of $f'$ is an extremum.", "Wrong, because $x=-1$ is a triple root so it is not an extremum; there are only two extrema."]],
     ],
   },
   "doi-bien-tp": {
@@ -93,6 +96,7 @@ export const g12ExtraEn: Record<string, LessonEn> = {
       [R`Compute $\displaystyle\int_0^1 x(x^2+1)^2\,dx$.`, R`The value is $\frac{7}{6}$.`, R`Put $t=x^2+1$, so $x\,dx=\frac{1}{2}dt$, the limits run from $1$ to $2$, and $\frac{1}{2}\cdot\frac{2^3-1}{3}=\frac{7}{6}$.`],
       [R`Compute $\displaystyle\int_0^{\frac{\pi}{2}}\cos x\,e^{\sin x}\,dx$.`, R`The value is $e-1$.`, R`Put $t=\sin x$, so $dt=\cos x\,dx$, the limits run from $0$ to $1$, and $\int_0^1 e^t\,dt=e-1$.`],
       [R`Compute $\int_0^1 2x(x^2+1)^3\,dx$ using $u=x^2+1$.`, R`The integral equals $\frac{15}{4}$.`, R`Then $du=2x\,dx$ and the limits become $1$ and $2$, so the integral is $\int_1^2u^3\,du=\frac{16-1}{4}=\frac{15}{4}$.`],
+      [R`A solution computes $\int_0^1 3x^2(x^3+1)^2\,dx$: "Let $u=x^3+1$, then $du=3x^2\,dx$, so the integral equals $\int_0^1u^2\,du=\frac13$" (keeping the limits). What is the correct result?`, R`It equals $\frac73$, because the new limits are $u(0)=1$ and $u(1)=2$.`, R`When changing variables the limits must change too: $x=0$ gives $u=1$ and $x=1$ gives $u=2$. Hence the integral equals $\int_1^2u^2\,du=\frac{8-1}{3}=\frac73$.`, [], ["It equals $\\frac13$, because the limits $0$ and $1$ stay the same when changing variables.", "It equals $\\frac73$, because the new limits are $u(0)=1$ and $u(1)=2$.", "It equals $\\frac83$, because the new limits are $0$ and $2$."]],
     ],
   },
   "tung-phan-bai": {
@@ -116,6 +120,7 @@ export const g12ExtraEn: Record<string, LessonEn> = {
       [R`Compute $\displaystyle\int_1^e \ln x\,dx$.`, R`The value is $1$.`, R`Choose $u=\ln x$ and $dv=dx$ to get $x\ln x\Big|_1^e-\int_1^e dx=e-(e-1)=1$.`],
       [R`Compute $\displaystyle\int_0^1 x^2 e^x\,dx$.`, R`The value is $e-2$.`, R`Apply parts twice: $x^2e^x\Big|_0^1-2\int_0^1 xe^x\,dx=e-2\cdot 1$.`],
       [R`Compute $\int_0^1xe^x\,dx$.`, R`The integral equals $1$.`, R`Taking $u=x$, $dv=e^x\,dx$ gives $\left[xe^x-e^x\right]_0^1=(e-e)-(0-1)=1$.`],
+      [R`A solution computes $\int_0^\pi x\sin x\,dx$ by parts: "Let $u=x$, $dv=\sin x\,dx$ so $v=\cos x$; the integral equals $\left[x\cos x\right]_0^\pi-\int_0^\pi\cos x\,dx=-\pi-0=-\pi$". What is the correct result?`, R`It equals $\pi$, because $v=-\cos x$.`, R`An antiderivative of $\sin x$ is $-\cos x$, so $v=-\cos x$. Then the integral equals $\left[-x\cos x\right]_0^\pi+\int_0^\pi\cos x\,dx=\pi+0=\pi$.`, [], ["It equals $\\pi$, because $v=-\\cos x$.", "It equals $-\\pi$, exactly as the solution states.", "It equals $0$, because $\\sin x$ changes sign on the interval."]],
     ],
   },
   "van-toc-qd": {
@@ -139,6 +144,7 @@ export const g12ExtraEn: Record<string, LessonEn> = {
       [R`A car has velocity $v(t)=12-2t$ (m/s) from the moment it brakes. Find the distance it travels until it stops.`, R`The car travels $36$ metres.`, R`The car stops when $t=6$ and $\int_0^6(12-2t)\,dt=(12t-t^2)\Big|_0^6=36$.`],
       [R`An object has velocity $v(t)=t^2-4t$ (m/s). Find the distance it travels from $t=0$ to $t=4$.`, R`It travels $\frac{32}{3}$ metres.`, R`On $[0,4]$ we have $v(t)\le 0$, so the distance is $\int_0^4(4t-t^2)\,dt=32-\frac{64}{3}=\frac{32}{3}$.`],
       [R`An object moves in a straight line with velocity $v(t)=t^2-6t+8$ (m/s). Find the distance it travels in the first $5$ seconds.`, R`The object travels $\frac{28}{3}$ metres.`, R`The velocity changes sign at $t=2$ and $t=4$, so the distance is $\int_0^2 v\,dt-\int_2^4 v\,dt+\int_4^5 v\,dt=\frac{20}{3}+\frac43+\frac43=\frac{28}{3}$.`],
+      [R`An object has velocity $v(t)=6-2t$ (m/s). A solution computes the distance travelled from $t=0$ to $t=6$: "$s=\int_0^6(6-2t)\,dt=0$, so the object does not travel at all". Which comment is correct?`, R`Wrong, because $0$ is the displacement; the distance is $\int_0^6|v|\,dt=18$ m.`, R`The integral $\int_0^6v\,dt=0$ is only the displacement, because the object turns around at $t=3$. The distance is $\int_0^6|v|\,dt=\int_0^3(6-2t)\,dt+\int_3^6(2t-6)\,dt=9+9=18$ m.`, [], ["Correct, because the integral equals $0$ so the distance is also $0$ metres.", "Wrong, because the distance is $\\int_0^3(6-2t)\\,dt=9$ m, taking only the first part.", "Wrong, because $0$ is the displacement; the distance is $\\int_0^6|v|\\,dt=18$ m."]],
     ],
   },
 };
