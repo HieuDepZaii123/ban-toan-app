@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { t } from "../lib/text.ts";
 import { useLang } from "../ui/useLang.ts";
 import { Construction } from "./Construction.tsx";
@@ -7,17 +7,29 @@ import { anchorCount, type Drawing, type Shape } from "./construction.ts";
 import { derive, freshName, type Operation, isDerived, moveLinked, removeLinks, type FigureLink } from "./linkedFigures.ts";
 import { angleAt, nearIndex, solveQuadratic, transformPoint, vertex, type Pt } from "./plane.ts";
 import { withoutPoint, withoutSeg, type SegRef } from "./select.ts";
+import {
+  planeBoardSvg, readPlaneDraft, snapshotKey, validSnapshot, writePlaneDraft,
+  type NamedPoint, type PlaneMeasurement, type PlaneSnapshot,
+} from "./planeDraft.ts";
 import "./planeShop.css";
+import { buildPath, hasSide, hitStroke, inks, regionsOf, vertexAt, type Stroke } from "./freePath.ts";
+import { FreePathLayer, PathActions, PenActions } from "./FreePathLayer.tsx";
+import { polygon } from "./planarMeasures.ts";
 import { BoardStudy } from "./BoardStudy.tsx";
 import { TriangleLesson, useBoardTriangle } from "./TriangleBridge.tsx";
 
 const FreeFigure = lazy(() => import("./FreeFigure.tsx").then(m => ({default:m.FreeFigure})));
 
-type Tool = "chon" | "move" | "point" | "seg" | "mid" | "mirror" | "halfTurn" | "perp" | "circle" | "parallel" | "intersect" | "lineCircle" | "circleCircle" | "tangents" | "invert" | "centers" | "bisect" | "mediatrix" | "goc" | "triangle" | "transform" | "extreme" | "root";
-type Named = Pt & { name: string };
-type Sel = { kind: "point" | "seg" | "circle"; index: number };
+type Tool = "path" | "pen" | "chon" | "move" | "point" | "seg" | "mid" | "mirror" | "halfTurn" | "perp" | "circle" | "parallel" | "intersect" | "lineCircle" | "circleCircle" | "tangents" | "invert" | "centers" | "bisect" | "mediatrix" | "goc" | "triangle" | "transform" | "extreme" | "root";
+type Named = NamedPoint;
+type Sel = { kind: "point" | "seg" | "circle" | "ink"; index: number };
+const EMPTY_BOARD: PlaneSnapshot = {
+  points: [], segs: [], circles: [], outlines: [], links: [], measurement: null,
+};
 
 const TOOLS: { id: Tool; vi: string; en: string; hintVi: string; hintEn: string }[] = [
+  { id: "path", vi: "Hình bất kỳ", en: "Custom shape", hintVi: "Chọn các đỉnh theo thứ tự. Dùng Enter để khép hình, Escape để hủy.", hintEn: "Pick vertices in order. Press Enter to close or Escape to cancel." },
+  { id: "pen", vi: "Bút tự do", en: "Freehand pen", hintVi: "Vẽ nét cong trực tiếp. Dùng Chọn để xóa từng nét.", hintEn: "Draw freely. Use Select to delete individual strokes." },
   { id: "point", vi: "Điểm", en: "Point", hintVi: "Chạm vào lưới để đặt các điểm A, B, C…", hintEn: "Tap the grid to place points A, B, C…" },
   { id: "triangle", vi: "Đo tam giác", en: "Measure triangle", hintVi: "Chọn hoặc đặt ba đỉnh. Dùng Kéo để xem số đo thay đổi.", hintEn: "Pick or place three vertices. Drag a vertex to update the measurements." },
   { id: "seg", vi: "Đoạn", en: "Segment", hintVi: "Chọn hai điểm đã đặt để nối thành đoạn thẳng.", hintEn: "Pick two already-placed points to draw a segment." },
@@ -97,20 +109,37 @@ export function PlaneShop() {
   },[]);
   const lang = useLang();
   const canvas = useRef<HTMLCanvasElement>(null);
-  const pointsRef = useRef<Named[]>([]);
+  const [saved] = useState(readPlaneDraft);
+  const initial = saved ?? { ...EMPTY_BOARD, scale: 24, origin: { x: 0, y: 0 }, axes: true, snap: true };
+  const pointsRef = useRef<Named[]>(initial.points);
   const [tool, setTool] = useState<Tool>("point");
-  const [points, setPoints] = useState<Named[]>([]);
-  const [segs, setSegs] = useState<SegRef[]>([]);
-  const [outlines, setOutlines] = useState<string[][]>([]);
+  const [strokes,setStrokes] = useState<Stroke[]>(initial.strokes ?? []);
+  const [ink,setInk] = useState<Stroke["ink"]>(inks[0]);
+  const [path,setPath] = useState<Named[]>([]);
+  const [hover,setHover] = useState<Pt|null>(null);
+  const pen = useRef<{id:number; stroke:Stroke}|null>(null);
+  const [stroke,setStroke] = useState<Stroke|null>(null);
+  function cancelPath() {
+    setPath([]);
+    setHover(null);
+    pen.current = null;
+    setStroke(null);
+    setNote("");
+  }
+  const [points, setPoints] = useState<Named[]>(initial.points);
+  const [segs, setSegs] = useState<SegRef[]>(initial.segs);
+  const [outlines, setOutlines] = useState<string[][]>(initial.outlines);
   // Ordered anchors: a is the centre, b fixes the radius.
-  const [circles, setCircles] = useState<SegRef[]>([]);
+  const [circles, setCircles] = useState<SegRef[]>(initial.circles);
   const [pending, setPending] = useState<number[]>([]);
-  const [measurement, setMeasurement] = useState<{ kind: "triangle" | "goc"; ids: [number, number, number] } | null>(null);
+  const [measurement, setMeasurement] = useState<PlaneMeasurement | null>(initial.measurement);
   const [selected, setSelected] = useState<Sel | null>(null);
   const [note, setNote] = useState("");
-  const [axes, setAxes] = useState(true);
-  const [origin, setOrigin] = useState({ x: 0, y: 0 });
-  const [scale, setScale] = useState(24);
+  const [axes, setAxes] = useState(initial.axes);
+  const [origin, setOrigin] = useState(initial.origin);
+  const [scale, setScale] = useState(initial.scale);
+  const [snap, setSnap] = useState(initial.snap);
+  const [inputUnit, setInputUnit] = useState<"px" | "grid">("px");
   useBoardTriangle(points, measurement?.kind === "triangle" ? measurement.ids : null, scale);
   const [transformKind, setTransformKind] = useState<"dich" | "xoay" | "tile">("dich");
   const [transformValue, setTransformValue] = useState(1);
@@ -120,18 +149,123 @@ export function PlaneShop() {
   const [movingPoint, setMovingPoint] = useState<number | null>(null);
   const drag = useRef<number | null>(null);
   const [analyze, showAnalysis] = useState(false);
-  const [links, setLinks] = useState<FigureLink[]>([]);
+  const [links, setLinks] = useState<FigureLink[]>(initial.links);
   const [sampleBoard, setSampleBoard] = useState<ExampleBoard | null>(null);
-  const pristine = sampleBoard?.points === points && sampleBoard.links === links &&
+  const pristine = !strokes.length && sampleBoard?.points === points && sampleBoard.links === links &&
     sampleBoard.circles === circles && sampleBoard.segs === segs;
   const [view, setView] = useState({ x: 0, y: 0, zoom: 1 });
   const gridInterval = Math.max(1, Math.ceil(4 / (scale * view.zoom)));
+  const structural: PlaneSnapshot = { points, segs, circles, outlines, links, measurement, strokes };
+  const hasDrawing = points.length>0 || strokes.length>0;
+  const regions = useMemo(()=>regionsOf(points,outlines,scale),[points,outlines,scale]);
+  const structuralRef = useRef(structural);
+  structuralRef.current = structural;
+  const history = useRef<{ past: string[]; future: string[] }>({ past: [], future: [] });
+  const [historyVersion, setHistoryVersion] = useState(0);
+  const canUndo = historyVersion >= 0 && history.current.past.length > 0;
+  const canRedo = historyVersion >= 0 && history.current.future.length > 0;
+
+  function checkpoint() {
+    if (path.length || pen.current) cancelPath();
+    const key = snapshotKey(structuralRef.current);
+    if (history.current.past.at(-1) === key) return;
+    history.current.past.push(key);
+    if (history.current.past.length > 100) history.current.past.shift();
+    history.current.future = [];
+    setHistoryVersion(version => version + 1);
+  }
+
+  function restore(snapshot: PlaneSnapshot) {
+    cancelPath();
+    setStrokes(snapshot.strokes ?? []);
+    drag.current = null;
+    setMovingPoint(null);
+    pointsRef.current = snapshot.points;
+    setPoints(snapshot.points);
+    setSegs(snapshot.segs);
+    setCircles(snapshot.circles);
+    setOutlines(snapshot.outlines);
+    setLinks(snapshot.links);
+    setMeasurement(snapshot.measurement);
+    setSelected(null);
+    setPending([]);
+    setHistoryVersion(version => version + 1);
+  }
+
+  function undo() {
+    const previous = history.current.past.pop();
+    if (!previous) return;
+    history.current.future.push(snapshotKey(structuralRef.current));
+    const parsed: unknown = JSON.parse(previous);
+    if (validSnapshot(parsed)) restore(parsed);
+  }
+
+  function redo() {
+    const next = history.current.future.pop();
+    if (!next) return;
+    history.current.past.push(snapshotKey(structuralRef.current));
+    const parsed: unknown = JSON.parse(next);
+    if (validSnapshot(parsed)) restore(parsed);
+  }
+
+  useEffect(() => {
+    writePlaneDraft({ points, segs, circles, outlines, links, measurement, strokes, scale, origin, axes, snap });
+  }, [points, segs, circles, outlines, links, measurement, strokes, scale, origin, axes, snap]);
+
+  function snapPoint(p: Pt): Pt {
+    return snap ? {
+      x: origin.x + Math.round((p.x - origin.x) / scale) * scale,
+      y: origin.y + Math.round((p.y - origin.y) / scale) * scale,
+    } : p;
+  }
+
+  async function exportBoard(format: "SVG" | "PNG") {
+    try {
+      const box = canvas.current?.getBoundingClientRect();
+      const width = box?.width || 320;
+      const height = box?.height || 420;
+      const svg = planeBoardSvg(structuralRef.current, {
+        view, gridInterval, scale, origin, axes, width, height,
+      });
+      let blob: Blob;
+      if (format === "SVG") {
+        blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+      } else {
+        const image = new Image();
+        const source = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+        await new Promise<void>((resolve, reject) => {
+          image.onload = () => resolve();
+          image.onerror = () => reject(new Error("image"));
+          image.src = source;
+        });
+        const out = document.createElement("canvas");
+        out.width = Math.round(width * 2);
+        out.height = Math.round(height * 2);
+        const ctx = out.getContext("2d");
+        if (!ctx) throw new Error("context");
+        ctx.drawImage(image, 0, 0, out.width, out.height);
+        blob = await new Promise<Blob>((resolve, reject) => {
+          out.toBlob(result => result ? resolve(result) : reject(new Error("blob")), "image/png");
+        });
+      }
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `ban-toan-hinh.${format.toLowerCase()}`;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setNote(t(lang, `Đã xuất ${format}.`, `Exported ${format}.`));
+    } catch {
+      setNote(t(lang, "Xuất hình thất bại.", "Export failed."));
+    }
+  }
+
   const toBoard = (x: number, y: number) => ({
     x: (x - view.x) / view.zoom,
     y: (y - view.y) / view.zoom,
   });
-  function fitBoard(list: Named[], refs: SegRef[]) {
-    if (!list.length) return;
+  function fitBoard(list: Named[], refs: SegRef[], marks=strokes) {
+    if (!list.length && !marks.length) return;
     const width = canvas.current?.getBoundingClientRect().width || 320;
     let left = Infinity, right = -Infinity, top = Infinity, bottom = -Infinity;
     function include(p: Pt, r = 0) {
@@ -141,6 +275,7 @@ export function PlaneShop() {
       bottom = Math.max(bottom, p.y + r);
     }
     for (const p of list) include(p);
+    for (const s of marks) for (const p of s.path) include(p);
     for (const {a, b} of refs) {
       const center = list[a]!, rim = list[b]!;
       include(center, Math.hypot(center.x - rim.x, center.y - rim.y));
@@ -202,6 +337,34 @@ export function PlaneShop() {
       ctx.fillText("O", originPx.x + 6, originPx.y + 14);
     }
     ctx.fillStyle = teal;
+    for (const {vertices,metrics} of regions) {
+      if (metrics.issue) continue;
+      ctx.beginPath();
+      vertices.forEach((p,i)=>{
+        const q=project(p);
+        if (!i) ctx.moveTo(q.x,q.y);
+        else ctx.lineTo(q.x,q.y);
+      });
+      ctx.closePath();
+      ctx.globalAlpha=.13;
+      ctx.fill();
+      ctx.globalAlpha=1;
+    }
+    ctx.save();
+    ctx.lineCap="round";
+    ctx.lineJoin="round";
+    strokes.forEach((s,i)=>{
+      ctx.beginPath();
+      s.path.forEach((p,k)=>{
+        const q=project(p);
+        if (!k) ctx.moveTo(q.x,q.y);
+        else ctx.lineTo(q.x,q.y);
+      });
+      ctx.lineWidth=selected?.kind==="ink" && selected.index===i ? 6 : 3;
+      ctx.strokeStyle=s.ink;
+      ctx.stroke();
+    });
+    ctx.restore();
     if (measurement?.kind === "triangle") {
       const [a, b, c] = measurement.ids.map(id => pixels[id]!);
       ctx.beginPath();
@@ -267,7 +430,7 @@ export function PlaneShop() {
     const observer = new ResizeObserver(() => paint());
     observer.observe(node);
     return () => observer.disconnect();
-  }, [points, segs, circles, pending, selected, axes, origin, scale, measurement, view, gridInterval]);
+  }, [points, segs, circles, pending, selected, axes, origin, scale, measurement, view, gridInterval, strokes, regions]);
 
   function addPoint(x: number, y: number, force = false): number {
     const list = pointsRef.current;
@@ -333,15 +496,18 @@ export function PlaneShop() {
 
   function loadExample(next: ExampleBoard | null) {
     if (!next && !pristine) return;
+    checkpoint();
     const board = next ?? { points: [], segs: [], circles: [], links: [] };
-    setSampleBoard(points.length === 0 ? next : null);
+    cancelPath();
+    setSampleBoard(!hasDrawing ? next : null);
     pointsRef.current = board.points;
     setOutlines([]);
+    setStrokes([]);
     setPoints(board.points);
     setLinks(board.links);
     setSegs(board.segs);
     setCircles(board.circles);
-    if (next) fitBoard(next.points, next.circles);
+    if (next) fitBoard(next.points, next.circles, []);
     else setView({ x: 0, y: 0, zoom: 1 });
     setNote("");
     setTool(next ? "move" : "point");
@@ -353,6 +519,7 @@ export function PlaneShop() {
   }
 
   function join(names:string[], withMids:boolean) {
+    checkpoint();
     const ids = names.map(name => pointsRef.current.findIndex(p=>p.name===name));
     const mids:number[] = [];
     ids.forEach((i,index)=>{
@@ -380,6 +547,7 @@ export function PlaneShop() {
   }
 
   function stamp(drawing: Drawing, sample: boolean, shape: Shape, sides: number, linked: boolean) {
+    checkpoint();
     const keys = [..."ABC"].slice(0, anchorCount(shape));
     const outputs: Record<string, string> = {};
     const width = canvas.current?.getBoundingClientRect().width || 320;
@@ -455,10 +623,12 @@ export function PlaneShop() {
         nearest = { kind: "circle", index };
       }
     });
-    return nearest;
+    const index=hitStroke(strokes,{x,y},10/view.zoom);
+    return nearest ?? (index<0 ? null : {kind:"ink",index});
   }
 
   function removeSelected() {
+    checkpoint();
     setMeasurement(null);
     if (!selected) return;
     if (selected.kind === "point") {
@@ -470,9 +640,13 @@ export function PlaneShop() {
       setOutlines(old=>old.filter(names=>!names.includes(points[selected.index]!.name)));
       setSegs(withoutPoint(segs, selected.index));
       setCircles(withoutPoint(circles, selected.index));
+    } else if (selected.kind === "ink") {
+      setStrokes(strokes.filter((_,i)=>i!==selected.index));
     } else if (selected.kind === "circle") {
       setCircles(withoutSeg(circles, selected.index));
     } else {
+      const edge=segs[selected.index]!;
+      setOutlines(old=>old.filter(names=>!hasSide(names,points[edge.a]!.name,points[edge.b]!.name)));
       setSegs(withoutSeg(segs, selected.index));
     }
     setSelected(null);
@@ -480,17 +654,91 @@ export function PlaneShop() {
     setPending([]);
   }
 
+  function finishPath(closed:boolean) {
+    const next = buildPath(points,segs,outlines,path,closed);
+    if (!next) {
+      const issue = polygon(path,scale).issue;
+      setNote(issue==="crossing"
+        ? t(lang,"Các cạnh cắt nhau. Lùi đỉnh để sửa hoặc giữ nét hở.","Edges cross. Go back a vertex or keep the path open.")
+        : issue==="flat" ? t(lang,"Ba đỉnh liên tiếp thẳng hàng. Hãy đổi đỉnh hoặc giữ nét hở.","Three consecutive vertices are collinear. Change a vertex or keep the path open.")
+        : t(lang,"Cần các đỉnh khác nhau và ít nhất ba đỉnh để khép hình.","Use distinct vertices and at least three to close."));
+      return;
+    }
+    checkpoint();
+    pointsRef.current=next.points;
+    setPoints(next.points);
+    setSegs(next.segs);
+    setOutlines(next.outlines);
+    setSelected(null);
+    setNote(closed ? "" : t(lang,"Đã nối đường gấp khúc.","Open path added."));
+  }
+
+  function addVertex(p:Pt) {
+    const vertex=vertexAt(points,path,p,14/view.zoom);
+    if (path.length>=3 && path[0]!.name===vertex.name) {
+      finishPath(true);
+      return;
+    }
+    if (path.some(q=>q.name===vertex.name)) {
+      setNote(t(lang,"Đỉnh này đã có trong nét vẽ. Chọn một vị trí khác.","Vertex already used. Pick another location."));
+      return;
+    }
+    setHover(null);
+    setNote("");
+    setPath([...path,vertex]);
+  }
+
+  function backVertex() {
+    setPath(path.slice(0,-1));
+    setHover(null);
+    setNote("");
+  }
+
+  function pointerPoint(event:ReactPointerEvent<HTMLCanvasElement>) {
+    const box=event.currentTarget.getBoundingClientRect();
+    return toBoard(event.clientX-box.left,event.clientY-box.top);
+  }
+  function extendPen(event:ReactPointerEvent<HTMLCanvasElement>,finish=false) {
+    const active=pen.current;
+    if (!active || active.id!==event.pointerId) return;
+    const p=pointerPoint(event);
+    const last=active.stroke.path.at(-1)!;
+    const delta=Math.hypot(p.x-last.x,p.y-last.y)*view.zoom;
+    if (delta>(finish?0:1.5)) {
+      active.stroke={...active.stroke,path:[...active.stroke.path,p]};
+      setStroke(active.stroke);
+    }
+    if (finish) {
+      pen.current=null;
+      setStroke(null);
+      if (active.stroke.path.length>1) {
+        checkpoint();
+        setStrokes(old=>[...old,active.stroke]);
+      }
+    }
+  }
   function onPointerDown(event: ReactPointerEvent<HTMLCanvasElement>) {
-    const node = canvas.current;
-    if (!node) return;
-    const box = node.getBoundingClientRect();
-    const {x, y} = toBoard(event.clientX - box.left, event.clientY - box.top);
+    if (event.button>0 || pen.current) return;
+    const p=pointerPoint(event);
+    if (tool==="pen") {
+      event.currentTarget.setPointerCapture?.(event.pointerId);
+      const mark={ink,path:[p]};
+      pen.current={id:event.pointerId,stroke:mark};
+      setStroke(mark);
+      return;
+    }
+    const existing=tool==="path" ? vertexAt(points,path,p,14/view.zoom) : null;
+    const {x,y}=tool==="chon" || (existing && (points.includes(existing) || path.includes(existing)))
+      ? p : snapPoint(p);
     setMovingPoint(null);
     actAt(x, y);
   }
 
   function actAt(x: number, y: number) {
+    if (tool === "path") { addVertex({x,y}); return; }
+    if (tool === "pen") { setNote(t(lang,"Dùng Hình bất kỳ để nhập từng đỉnh.","Choose Custom shape to enter vertices.")); return; }
     if (tool === "root" || tool === "extreme") return;
+    if (tool !== "chon") checkpoint();
     if (tool === "chon") {
       setSelected(pickAt(x, y));
       return;
@@ -610,16 +858,20 @@ export function PlaneShop() {
   }
 
   function onPointerMove(event: ReactPointerEvent<HTMLCanvasElement>) {
+    if (tool==="pen") { extendPen(event); return; }
+    if (tool==="path" && path.length && event.pointerType!=="touch") {
+      setHover(snapPoint(pointerPoint(event)));
+      return;
+    }
     if (drag.current === null || tool !== "move") return;
     const node = canvas.current;
     if (!node) return;
     const box = node.getBoundingClientRect();
-    const {x, y} = toBoard(event.clientX - box.left, event.clientY - box.top);
-    const index = drag.current;
-    movePoint(index, x, y);
+    const {x, y} = snapPoint(toBoard(event.clientX - box.left, event.clientY - box.top));
+    movePoint(drag.current, x, y, false);
   }
 
-  function movePoint(index: number, x: number, y: number) {
+  function movePoint(index: number, x: number, y: number, record = true) {
     const name = pointsRef.current[index]?.name;
     if (!name) return;
     if (isDerived(links, name)) {
@@ -631,6 +883,7 @@ export function PlaneShop() {
       setNote(t(lang, "Vị trí này làm hình liên kết suy biến. Đã giữ hình trước đó.", "That move would collapse a linked figure. The previous position was kept."));
       return;
     }
+    if (record) checkpoint();
     pointsRef.current = next;
     setPoints(next);
     setNote("");
@@ -649,6 +902,8 @@ export function PlaneShop() {
     : currentTool ? t(lang, currentTool.hintVi, currentTool.hintEn) : "";
   const circle = selected?.kind === "circle" ? circles[selected.index] : undefined;
   function chooseTool(next: Tool) {
+    if (path.length || pen.current) cancelPath();
+    if (next==="path" || next==="pen") setSelected(null);
     setTool(next);
     setMovingPoint(null);
     drag.current = null;
@@ -662,6 +917,8 @@ export function PlaneShop() {
       {compact && <div className="boardPicker">
         <select aria-label={t(lang, "Dụng cụ vẽ", "Drawing tool")} value={tool}
           onChange={e => chooseTool(e.target.value as Tool)}>
+          <option value="path">{t(lang,"Hình bất kỳ","Custom shape")}</option>
+          <option value="pen">{t(lang,"Bút tự do","Freehand pen")}</option>
           {TOOL_GROUPS.map(group => <optgroup key={group.en} label={t(lang,group.vi,group.en)}>
             {group.tools.map(id => {
               const item = TOOLS.find(candidate => candidate.id === id)!;
@@ -730,23 +987,88 @@ export function PlaneShop() {
         </div>}
       </section>
       <section className="planeBoard" aria-labelledby="plane-board-title">
+      <div className="pathBar">
       <h2 id="plane-board-title">{t(lang, "Bảng dựng hình", "Drawing board")}</h2>
+        <button type="button" aria-pressed={tool==="path"} onClick={()=>chooseTool(tool==="path"?"point":"path")}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+            <path d="M4 18 7 5 20 8 13 14 19 20Z"/><circle cx="7" cy="5" r="2"/><circle cx="13" cy="14" r="2"/>
+          </svg>{t(lang,"Hình bất kỳ","Custom shape")}
+        </button>
+        <button type="button" aria-pressed={tool==="pen"} onClick={()=>chooseTool(tool==="pen"?"point":"pen")}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+            <path d="m10 14 1-4 8-8 3 3-8 8zM8 8C-4 13 7 23 10 17S19 17 21 21"/>
+          </svg>{t(lang,"Bút tự do","Freehand pen")}
+        </button>
+      </div>
+      {tool==="path" && <PathActions path={path} scale={scale} finish={finishPath} back={backVertex} cancel={cancelPath}/>}
+      {tool==="pen" && <PenActions ink={ink} select={setInk}/>}
+      <div className="pathSurface">
       <canvas
         ref={canvas}
+        tabIndex={tool==="path" || tool==="pen" ? 0 : undefined}
+        onKeyDown={e=>{
+          if (e.key==="Escape") cancelPath();
+          if (tool==="path" && path.length) {
+            if (e.key==="Backspace") {e.preventDefault();backVertex();}
+            if (e.key==="Enter") {e.preventDefault();finishPath(true);}
+          }
+        }}
         className="plane-canvas"
         aria-label={t(lang, "Bảng dựng hình. Có thể nhập tọa độ bằng bàn phím ở bên dưới.", "Drawing board. Keyboard coordinates are available below.")}
-        onPointerDown={onPointerDown}
+        onPointerDown={e=>{
+          if (tool==="path" || tool==="pen") e.currentTarget.focus({preventScroll:true});
+          onPointerDown(e);
+        }}
         onPointerMove={onPointerMove}
-        onPointerUp={() => { drag.current = null; }}
-        onPointerCancel={() => { drag.current = null; }}
-        onPointerLeave={() => { drag.current = null; }}
+        onPointerUp={e => { extendPen(e,true); drag.current = null; }}
+        onPointerCancel={e => { if (pen.current?.id===e.pointerId) cancelPath(); drag.current = null; }}
+        onLostPointerCapture={e=>{ if (pen.current?.id===e.pointerId) cancelPath(); }}
+        onPointerLeave={() => { setHover(null); drag.current = null; }}
       />
-      {!!points.length && <div className="read-switch figureTools">
+      {(path.length>0 || stroke) && <FreePathLayer path={path} hover={hover} view={view} stroke={stroke}/>}
+      </div>
+      {tool==="path" && note && <p role="status" className="note">{note}</p>}
+      {regions.length>0 && <div className="pathMetrics" aria-live="polite">
+        {regions.map(({vertices,metrics,names},i)=><p key={i}>
+          <strong>{names.join(" · ")}</strong>{" · "}
+          {metrics.issue ? t(lang,"Kiểm tra đỉnh trùng, thẳng hàng hoặc cạnh tự cắt.","Check for coincident vertices, collinearity or crossing edges.") : <>
+            {vertices.length>3 && (metrics.convex ? t(lang,"Lồi · ","Convex · ") : t(lang,"Lõm · ","Concave · "))}
+            {t(lang,"Chu vi","Perimeter")} ≈ {metrics.perimeter.toFixed(2)} {t(lang,"ô","units")}
+            {" · "}{t(lang,"Diện tích","Area")} ≈ {metrics.area.toFixed(2)} {t(lang,"ô vuông","square units")}
+          </>}
+        </p>)}
+      </div>}
+      <div className="read-switch figureTools" role="toolbar" aria-label={t(lang, "Thao tác bảng dựng hình", "Drawing board actions")}>
+        <button type="button" disabled={!canUndo || !!path.length} onClick={undo}>{t(lang, "Hoàn tác", "Undo")}</button>
+        <button type="button" disabled={!canRedo || !!path.length} onClick={redo}>{t(lang, "Làm lại", "Redo")}</button>
+        <button type="button" disabled={!hasDrawing} onClick={() => {
+          checkpoint();
+          pointsRef.current = [];
+          setPoints([]);
+          setSegs([]);
+          setCircles([]);
+          setOutlines([]);
+          setStrokes([]);
+          setLinks([]);
+          setMeasurement(null);
+          setSelected(null);
+          setPending([]);
+          setSampleBoard(null);
+          setView({ x: 0, y: 0, zoom: 1 });
+          setTool("point");
+          setMovingPoint(null);
+          drag.current = null;
+          setNote("");
+        }}>{t(lang, "Xóa bảng", "Clear board")}</button>
+        <button type="button" disabled={!hasDrawing} onClick={() => exportBoard("SVG")}>{t(lang, "Xuất SVG", "Export SVG")}</button>
+        <button type="button" disabled={!hasDrawing} onClick={() => exportBoard("PNG")}>{t(lang, "Xuất PNG", "Export PNG")}</button>
+      </div>
+      {hasDrawing && <div className="read-switch figureTools">
         <button type="button" onClick={() => fitBoard(points, circles)}>{t(lang, "Vừa bảng", "Fit board")}</button>
         <button type="button" onClick={() => setView({x: 0, y: 0, zoom: 1})}>100%</button>
         {!!links.length && <>
           <span>{t(lang, "Đỉnh gốc có thể kéo", "Draggable anchors")} · {[...new Set(links.flatMap(link => link.anchors))].filter(name => !isDerived(links, name)).join(", ")}</span>
-          <button type="button" onClick={() => { setLinks([]); setNote(""); }}>{t(lang, "Tách mọi liên kết", "Unlink all figures")}</button>
+          <button type="button" onClick={() => { checkpoint(); setLinks([]); setNote(""); }}>{t(lang, "Tách mọi liên kết", "Unlink all figures")}</button>
         </>}
       </div>}
       {view.zoom < 1 && <small>{t(lang, "Tỉ lệ hiển thị", "View scale")} {+(100 * view.zoom).toFixed(2)}% · {t(lang, "Khoảng cách hai vạch lưới", "Grid line spacing")} {gridInterval} {t(lang, "ô", "units")}</small>}
@@ -756,28 +1078,34 @@ export function PlaneShop() {
         outlines={measurement?.kind==="triangle" ? [measurement.ids.map(i=>points[i]!.name),...outlines] : outlines}
         angle={measurement?.kind==="goc" ? angleAt(points[measurement.ids[0]]!,points[measurement.ids[1]]!,points[measurement.ids[2]]!) : undefined}/>
       {circle && <p role="status">{t(lang, "Tâm", "Centre")} {points[circle.a]!.name} · {t(lang, "qua", "through")} {points[circle.b]!.name} · r ≈ {(Math.hypot(points[circle.b]!.x - points[circle.a]!.x, points[circle.b]!.y - points[circle.a]!.y) / scale).toFixed(2)} {t(lang, "ô lưới", "grid units")}</p>}
-      {note && <p role="status" className="note">{note}</p>}
+      {tool!=="path" && note && <p role="status" className="note">{note}</p>}
       </section>
       <details>
         <summary>{t(lang, "Dựng hình bằng bàn phím", "Construct with the keyboard")}</summary>
-        <p>{t(lang, "Nhập tọa độ theo pixel từ góc trên bên trái. Dùng công cụ Kéo để chọn điểm rồi nhập vị trí mới.", "Enter pixel coordinates from the top left. With Drag, select a point first, then enter its destination.")}</p>
+        <p>{t(lang, "Nhập tọa độ từ góc trên bên trái, theo pixel hoặc theo ô lưới. Dùng công cụ Kéo để chọn điểm rồi nhập vị trí mới.", "Enter coordinates from the top left, in pixels or grid units. With Drag, select a point first, then enter its destination.")}</p>
+        <div className="read-switch" role="group" aria-label={t(lang, "Đơn vị nhập tọa độ", "Coordinate input unit")}>
+          <button type="button" aria-pressed={inputUnit === "px"} onClick={() => setInputUnit("px")}>{t(lang, "Pixel", "Pixels")}</button>
+          <button type="button" aria-pressed={inputUnit === "grid"} onClick={() => setInputUnit("grid")}>{t(lang, "Ô lưới", "Grid units")}</button>
+        </div>
         <form onSubmit={event => {
           event.preventDefault();
           const x = Number(keyboardX), y = Number(keyboardY);
           if (!keyboardX || !keyboardY || !Number.isFinite(x) || !Number.isFinite(y)) return;
+          const bx = inputUnit === "grid" ? origin.x + x * scale : x;
+          const by = inputUnit === "grid" ? origin.y + y * scale : y;
           if (tool !== "move") {
-            actAt(x, y);
+            actAt(bx, by);
           } else if (movingPoint === null) {
-            const index = nearIndex(points, x, y, 18);
+            const index = nearIndex(points, bx, by, 18);
             setMovingPoint(index < 0 ? null : index);
             setNote(index < 0 ? t(lang, "Không có điểm tại đây.", "No point here.") : points[index]!.name);
           } else {
-            movePoint(movingPoint, x, y);
+            movePoint(movingPoint, bx, by);
             setMovingPoint(null);
           }
         }}>
-          <label>x (px) <input type="number" required step="any" value={keyboardX} onChange={e => setKeyboardX(e.target.value)} /></label>
-          <label>y (px) <input type="number" required step="any" value={keyboardY} onChange={e => setKeyboardY(e.target.value)} /></label>
+          <label>{inputUnit === "px" ? "x (px)" : t(lang, "x (ô)", "x (units)")} <input type="number" required step="any" value={keyboardX} onChange={e => setKeyboardX(e.target.value)} /></label>
+          <label>{inputUnit === "px" ? "y (px)" : t(lang, "y (ô)", "y (units)")} <input type="number" required step="any" value={keyboardY} onChange={e => setKeyboardY(e.target.value)} /></label>
           <button type="submit">{movingPoint === null ? t(lang, "Dùng tọa độ", "Use coordinates") : t(lang, "Di chuyển đến đây", "Move here")}</button>
         </form>
         <p aria-live="polite">{points.map(point => `${point.name} (${Number(point.x.toFixed(2))}, ${Number(point.y.toFixed(2))})`).join(" · ")}</p>
@@ -793,6 +1121,9 @@ export function PlaneShop() {
         <button type="button" onClick={() => { setOrigin({ x: 0, y: 0 }); setScale(24); }}>{t(lang, "Đặt lại trục", "Reset axes")}</button>
         <button type="button" onClick={() => setScale((value) => Math.max(4, value - 4))}>{t(lang, "Ô nhỏ hơn", "Smaller grid")}</button>
         <button type="button" onClick={() => setScale((value) => Math.min(100, value + 4))}>{t(lang, "Ô lớn hơn", "Larger grid")}</button>
+        <button type="button" aria-pressed={snap} onClick={() => setSnap(value => !value)}>
+          {snap ? t(lang, "Tắt hút lưới", "Disable grid snap") : t(lang, "Bật hút lưới", "Enable grid snap")}
+        </button>
       </div>
       <p className="lecture-note">{t(lang, "Gốc O theo pixel", "Origin in pixels")} ({origin.x}, {origin.y}) · {t(lang, "mỗi ô", "grid step")} {scale}px</p>
       </details>

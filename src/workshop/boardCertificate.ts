@@ -1,12 +1,13 @@
 import {alphabet, offsets, type Shape} from "./construction.ts";
 import type {FigureLink} from "./linkedFigures.ts";
 import {integers} from "./quadrilateral.ts";
+import {circleCertificate} from "./leanCircle.ts";
 import {BoardError, prepareBoard, type BoardRequest, type LeanScope} from "./boardRequest.ts";
 import {
   add, det, dist, dot, geometry, isNonzeroNum, isZero, mul, norm, pair, simplify, sub, turn, type XY,
 } from "./leanGeometry.ts";
 
-export type Certificate = {scope: LeanScope; source: string; variables: Record<string,string>};
+export type Certificate = {scope: LeanScope; source: string; variables: Record<string,string>; construction?: string};
 const ZERO = "(0 : R)";
 const ONE = "(1 : R)";
 const half = (a: XY, b: XY): XY => pair(i => simplify("((" + a[i] + " + " + b[i] + ") / 2)"));
@@ -21,6 +22,8 @@ class Construction {
   readonly definitions: string[] = [];
   readonly hypotheses = new Set<string>();
   readonly nonzero = new Set<string>();
+  readonly altitudeEquations = new Set<string>();
+  readonly divisionEquations = new Set<string>();
   readonly points = new Map<string, XY>();
   readonly labels: Record<string,string> = {};
   private readonly lengths = new Map<string, string>();
@@ -37,20 +40,23 @@ class Construction {
     return name;
   }
   fresh(): XY { return [this.variable(), this.variable()]; }
-  pointEq(p: XY, q: XY) {
-    for (const i of [0, 1] as const) this.assume(p[i] + " = " + q[i]);
+  pointEq(p: XY, q: XY, group?: Set<string>) {
+    for (const i of [0, 1] as const) this.assume(p[i] + " = " + q[i], group);
   }
   save(p: XY): XY { return pair(i => this.bind(p[i])); }
-  need(p: string) {
+  need(p: string, group?: Set<string>) {
     const s = simplify(p);
     if (isNonzeroNum(s)) return;
     if (isZero(s)) throw new BoardError("degenerate");
     this.nonzero.add(s + " ≠ " + ZERO);
+    group?.add(s + " ≠ " + ZERO);
   }
-  assume(p: string) {
+  assume(p: string, group?: Set<string>) {
     const at = p.indexOf(" = ");
     const left = simplify(p.slice(0, at)), right = simplify(p.slice(at + 3));
-    if (left !== right) this.hypotheses.add(left + " = " + right);
+    if (left === right) return;
+    this.hypotheses.add(left + " = " + right);
+    group?.add(left + " = " + right);
   }
   // One length variable per segment, shared by every construction that uses
   // it. A free sign per construction would let Ceva pick inconsistent
@@ -177,7 +183,7 @@ class Construction {
         // conditions avoid dividing by |AB|^2 in every later goal.
         const h = this.fresh();
         this.assume(det(u, sub(h,a)) + " = " + ZERO);
-        this.assume(dot(sub(c,h), u) + " = " + ZERO);
+        this.assume(dot(sub(c,h), u) + " = " + ZERO, this.altitudeEquations);
         if (wantH) emit("H", h);
         if (wantQ) {
           const q = this.fresh();
@@ -276,10 +282,10 @@ class Construction {
         needU();
         this.need(norm(sub(b,c)));
         this.need(det(u, sub(c,a)));
-        this.need("(" + la + " + " + lb + ")");
+        this.need("(" + la + " + " + lb + ")", this.divisionEquations);
         if (!want("D")) return;
         const dp = this.fresh();
-        this.pointEq(mul("(" + la + " + " + lb + ")", dp), add(mul(lb, a), mul(la, c)));
+        this.pointEq(mul("(" + la + " + " + lb + ")", dp), add(mul(lb, a), mul(la, c)), this.divisionEquations);
         // Redundant ratio equation (BD/DC = AB/AC) in polynomial form. It is
         // implied by the equation above, and lets `grind` finish Ceva's
         // product without expanding high-degree rational expressions.
@@ -376,23 +382,36 @@ class Construction {
 }
 
 const finish = "\n#print axioms boardGoal\n";
-export function boardSource(request: BoardRequest): Certificate {
-  const {kind,path,links,roots} = prepareBoard(request);
-  if (!links.length) {
-    const ints = integers(path.flatMap(p => [p.x,p.y]));
-    const coords = path.map((_,j) => pair(i => "(" + ints[2*j+i] + " : Int)"));
-    const {domain, claims} = geometry(kind, coords, true);
-    const goal = [...domain,...claims].join(" ∧\n  ");
-    return {scope:"snapshot", variables:{},
-      source: "theorem boardGoal :\n  " + goal + " := by decide +kernel" + finish};
-  }
-  // Ptolemy needs the convex order of the four points; an unordered field
-  // admits crossing orders where the other product is the sum. Only the
-  // exact-coordinate snapshot path can check that order condition.
+type Prepared = ReturnType<typeof prepareBoard>;
+
+// Exact-coordinate certificate: every coordinate is scaled by a common power
+// of ten, and the claim is decided by the kernel over Int. This is a check of
+// the listed coordinates, never a proof about the construction.
+export function snapshotSource(request: BoardRequest): Certificate {
+  return snapshotCertificate(prepareBoard(request));
+}
+
+function snapshotCertificate({kind, path}: Prepared): Certificate {
+  const ints = integers(path.flatMap(p => [p.x, p.y]));
+  if (ints.some(v => (v < 0n ? -v : v) > 10n ** 18n)) throw new BoardError("complex");
+  // Leave the integer arithmetic to Lean, including the sign checks.
+  const bindings = ints.map((v,i) => "let p" + i + " : Int := " + v + "\n  ").join("");
+  const coords = path.map((_,j) => pair(i => "p" + (2*j+i)));
+  const {domain, claims} = geometry(kind, coords, true);
+  const goal = [...domain, ...claims].join(" ∧\n  ");
+  const source = "theorem boardGoal :\n  " + bindings + goal + " := by decide +kernel" + finish;
+  if (source.length > 32000) throw new BoardError("complex");
+  return {scope:"snapshot", source, variables:{}};
+}
+
+function constructionSource(board: Prepared): Certificate {
+  const {kind,path,links,roots,frame} = board;
+  const circle = circleCertificate(board);
+  if (circle) return circle;
+  // The generic field encoding cannot prove the positive branch.
   if (kind === "ptolemy") throw new BoardError("unsupported");
   const model = new Construction();
   const required = new Set([...path.map(p => p.name), ...links.flatMap(link => link.anchors)]);
-  const frame = roots.length >= 2 ? roots.slice(0,2) : [];
   if (frame.length === 2) {
     model.put(frame[0]!, [ZERO, ZERO]);
     model.put(frame[1]!, [ONE, ZERO]);
@@ -408,20 +427,64 @@ export function boardSource(request: BoardRequest): Certificate {
   // their defining equations instead of `let` bindings. The equations are
   // equivalent to the definitions (field division is total), and `grind`
   // handles them far faster than reducing a large let-chain with `dsimp`.
-  const useModel = process.env.BOARD_NO_MODEL ? [] : model.nonzero;
-  const useDomain = process.env.BOARD_NO_DOMAIN ? [] : domain;
-  const hypotheses = [...new Set([...model.definitions, ...model.hypotheses, ...useModel, ...useDomain])];
+  const hypotheses = [...new Set([...model.definitions, ...model.hypotheses, ...model.nonzero, ...domain])];
   const assumptions = hypotheses.map(s => s + " →\n  ").join("");
   const names = hypotheses.map((_,i) => "h" + i);
   const intro = names.length ? "intro " + names.join(" ") + "\n  " : "";
+  // Preserve all domain conditions in the statement. For these goals the
+  // projection or division equations suffice, and searching the redundant
+  // polynomial relations can exhaust the solver budget.
+  const focus = kind === "concurrent" && links.every(l => l.shape === "perp") ? model.altitudeEquations
+    : ["ceva","stewart","concurrent"].includes(kind) && links.every(l => l.shape === "bisect")
+      ? model.divisionEquations : undefined;
+  // The nine-point goal is a conjunction of polynomial identities. Its
+  // nondegeneracy conditions are not needed and only add case splits to
+  // `grind`; keep construction-side assumptions that may be required.
+  const domainSet = new Set(domain);
+  const unused = kind === "ninePoint"
+    ? names.filter((_,i) => domainSet.has(hypotheses[i]!))
+    : focus?.size ? names.filter((_,i) => !focus.has(hypotheses[i]!)) : [];
+  const clear = unused.length ? "clear " + unused.join(" ") + "\n  " : "";
+  const tactic = kind === "ninePoint" ? "grind (splits := 16)" : "grind";
   const allParams = [...model.parameters, ...model.definitions.map((_,i) => "t" + i)];
   const parametrized = allParams.length ? "\n  (" + allParams.join(" ") + " : R)" : "";
   const source = "open Lean.Grind\nset_option maxHeartbeats 1000000\n" +
     "set_option linter.unusedVariables false\n" +
     "theorem boardGoal {R : Type} [Field R] [IsCharP R 0]" +
     parametrized + " :\n  " + assumptions + claims.join(" ∧\n  ") +
-    " := by\n  " + intro + "grind" + finish;
+    " := by\n  " + intro + clear + tactic + finish;
   if (source.length > 32000 || hypotheses.length > 160 || model.definitions.length > 256)
     throw new BoardError("complex");
   return {scope:"construction", source, variables: model.labels};
+}
+
+// Preferred certificate first. For linked boards whose general construction
+// certificate is known to exceed the core solver's budget, the exact
+// coordinate snapshot is offered as a sound (but only numerical) fallback.
+export function boardSources(request: BoardRequest): Certificate[] {
+  const board = prepareBoard(request);
+  if (!board.links.length) return [snapshotCertificate(board)];
+  let general: Certificate;
+  try {
+    general = constructionSource(board);
+    // Identify only the validated operations used by the goal. Renaming points
+    // or dragging an anchor must not invalidate an otherwise identical proof.
+    general.construction = board.links.map(({shape, sides}) =>
+      shape === "regular" ? shape + ":" + sides : shape).join("/");
+  } catch (error) {
+    if (!(error instanceof BoardError) || (error.issue !== "complex" && error.issue !== "unsupported")) throw error;
+    return [snapshotCertificate(board)];
+  }
+  try {
+    return [general, snapshotCertificate(board)];
+  } catch (error) {
+    if (!(error instanceof BoardError) || error.issue !== "complex") throw error;
+    return [general];
+  }
+}
+
+// Single-certificate API for tests and static catalog generation.
+export function boardSource(request: BoardRequest): Certificate {
+  const [first] = boardSources(request);
+  return first!;
 }

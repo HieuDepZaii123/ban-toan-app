@@ -1,6 +1,7 @@
 import { appliedExamples } from "../../src/chat/appliedExamples.ts";
 import { exercises } from "../../src/workshop/solidExercises.ts";
 import { markets } from "../../src/science/markets.ts";
+import { tradingUnits } from "../../src/science/trading/curriculum.ts";
 
 type Kind = keyof typeof appliedExamples;
 const digits = /\d+(?:[.,]\d+)?/g;
@@ -20,7 +21,7 @@ for (const i of [0,1] as const) {
       full: [entry.answer[i],entry.meaning[i]].join("\n"), value:null, unit:"",
     });
   }
-  for (const {drill} of Object.values(markets).flat()) {
+  for (const {drill} of [...Object.values(markets).flat(), ...Object.values(tradingUnits).flat()]) {
     const steps = en ? drill.stepsEn! : drill.steps;
     reviewed.set(clean(en ? drill.qEn! : drill.q), {
       en, hint:steps[0]!, cue:steps[0]!+" "+(en ? "Write the calculation with units before evaluating it." : "Viết phép tính kèm đơn vị trước khi tính."),

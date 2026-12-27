@@ -23,6 +23,9 @@ export const thongKeKnowledge: TopicKnowledge = {
         { kind: "cach-lam", title: "Lập bảng tần số", text: R`Liệt kê các giá trị khác nhau theo thứ tự tăng dần, rồi đếm mỗi giá trị xuất hiện bao nhiêu lần. Kiểm tra lại bằng cách cộng các tần số: tổng phải bằng cỡ mẫu. Bảng tần số giúp tính số trung bình nhanh hơn khi có nhiều giá trị lặp lại.` },
         { kind: "vi-du", text: R`Điểm của $10$ bạn là $7, 8, 8, 6, 9, 8, 7, 10, 8, 9$. Giá trị $8$ có tần số $4$ và tần số tương đối $40\%$; giá trị $7$ và $9$ cùng có tần số $2$; các giá trị $6$ và $10$ có tần số $1$. Tổng các tần số là $4 + 2 + 2 + 1 + 1 = 10$, đúng bằng cỡ mẫu.` },
         { kind: "luu-y", text: R`Bảng tần số giữ nguyên mọi giá trị, nên mọi số đặc trưng tính từ bảng giống hệt khi tính từ danh sách gốc. Điều đó không còn đúng với mẫu ghép nhóm, nơi mỗi nhóm chỉ được đại diện bằng một số.` },
+        { kind: "dinh-nghia", title: "Tổng thể và mẫu", text: R`Tổng thể là toàn bộ đối tượng hoặc số đo cần nghiên cứu, ví dụ điểm kiểm tra của mọi học sinh trong một trường. Mẫu là một phần nhỏ được chọn từ tổng thể để quan sát, ví dụ điểm của $30$ học sinh được rút ngẫu nhiên. Kết luận về tổng thể chỉ đáng tin khi cách chọn mẫu không thiên lệch.` },
+        { kind: "dinh-nghia", title: "Tham số và thống kê mẫu", text: R`Tham số là số đặc trưng của tổng thể, thường ký hiệu bằng chữ Hy Lạp như trung bình $\mu$, độ lệch chuẩn $\sigma$ hay tỉ lệ $p$. Thống kê mẫu là số tính từ mẫu, như $\bar x$, $s$ hay $\hat p$, dùng để ước lượng tham số. Tham số thường không biết chính xác, còn thống kê mẫu thay đổi từ mẫu này sang mẫu khác.` },
+        { kind: "cach-lam", title: "Lấy mẫu ngẫu nhiên và tránh thiên lệch", text: R`Chọn mẫu ngẫu nhiên để mỗi phần tử của tổng thể có cơ hội được chọn như nhau. Nếu chỉ hỏi bạn bè trong một lớp về thời gian học của cả trường thì mẫu bị thiên lệch, dù cỡ mẫu rất lớn. Hãy kiểm tra cả nguồn dữ liệu lẫn cách thu thập trước khi tin vào con số trung bình.` },
       ],
     },
     {
@@ -34,6 +37,8 @@ export const thongKeKnowledge: TopicKnowledge = {
         { kind: "tinh-chat", title: "Ảnh hưởng của giá trị bất thường", text: R`Số trung bình dùng mọi giá trị nên bị một giá trị rất lớn hoặc rất nhỏ kéo đi xa. Trung vị chỉ phụ thuộc thứ tự nên gần như không đổi. Vì thế thu nhập hay giá nhà thường được báo bằng trung vị thay cho số trung bình.` },
         { kind: "vi-du", text: R`Mẫu $2, 4, 4, 6, 9$ có tổng $25$ nên số trung bình bằng $5$; số đứng giữa là $4$ nên trung vị bằng $4$; giá trị $4$ xuất hiện hai lần nên mốt bằng $4$. Nếu thay $9$ bằng $59$ thì số trung bình thành $15$ còn trung vị vẫn là $4$.` },
         { kind: "luu-y", text: R`Phải sắp xếp trước khi tìm trung vị. Với mẫu $5, 1, 3$, số đứng giữa khi chưa sắp xếp là $1$, nhưng trung vị đúng là $3$ vì mẫu sắp xếp là $1, 3, 5$.` },
+        { kind: "dinh-nghia", title: "Thước đo xu thế trung tâm (Measure of center)", text: R`Thước đo xu thế trung tâm là một số đại diện cho vị trí giữa của dữ liệu; ba thước đo thường dùng là số trung bình, trung vị và mốt. Trong mô phỏng Cùng trung bình, khác độ phân tán của Bàn Toán, hai mẫu có cùng số trung bình nhưng dữ liệu phân bố rất khác nhau, nên một con số giữa chưa đủ để mô tả cả mẫu.` },
+        { kind: "cach-lam", title: "Chọn thước đo trung tâm phù hợp", text: R`Chọn số trung bình khi dữ liệu gần đối xứng và không có giá trị bất thường, vì nó dùng mọi quan sát và dễ đưa vào tính toán tiếp. Chọn trung vị khi dữ liệu lệch mạnh hoặc có giá trị bất thường, ví dụ thu nhập hay giá nhà. Chọn mốt khi cần biết giá trị hay danh mục phổ biến nhất, như cỡ áo bán chạy nhất.` },
       ],
     },
     {
@@ -55,6 +60,8 @@ export const thongKeKnowledge: TopicKnowledge = {
         { kind: "vi-du", text: R`Mẫu $1, 2, 3, 4, 5, 6, 7, 8$ có nửa dưới $1, 2, 3, 4$ và nửa trên $5, 6, 7, 8$. Vậy $Q_1 = 2{,}5$, $Q_2 = 4{,}5$, $Q_3 = 6{,}5$ và $\Delta_Q = 4$. Mọi giá trị lớn hơn $6{,}5 + 1{,}5 \cdot 4 = 12{,}5$ sẽ là giá trị bất thường.` },
         { kind: "tinh-chat", title: "Biểu đồ hộp", text: R`Biểu đồ hộp vẽ một hộp từ $Q_1$ đến $Q_3$, một vạch tại trung vị, và hai râu kéo tới giá trị nhỏ nhất và lớn nhất. Hộp dài nghĩa là nửa giữa của dữ liệu trải rộng; trung vị lệch về một phía cho thấy dữ liệu bị lệch.` },
         { kind: "luu-y", text: R`Khoảng tứ phân vị khác khoảng biến thiên. Với mẫu $1, 2, \dots, 8$, khoảng biến thiên là $7$ nhưng khoảng tứ phân vị chỉ là $4$.` },
+        { kind: "dinh-nghia", title: "Phân vị (Quantile)", text: R`Phân vị là ngưỡng chia mẫu đã sắp xếp thành các phần có tỉ lệ xác định. Tứ phân vị $Q_1,Q_2,Q_3$ chia thành bốn phần bằng nhau, trong đó $Q_2$ là trung vị; phần trăm thứ $p$ là phân vị tại tỉ lệ $p/100$. Với mẫu có $n$ số đã sắp xếp, vị trí của phân vị tỉ lệ $q$ thường lấy ở $q(n+1)$, nội suy tuyến tính giữa hai số kề nhau khi vị trí không nguyên.` },
+        { kind: "vi-du", title: "Tính phần trăm thứ 75", text: R`Mẫu đã sắp xếp $2, 4, 5, 7, 9, 12$ có $n=6$. Phần trăm thứ $75$ có vị trí $0{,}75(6+1)=5{,}25$, nằm giữa số thứ năm là $9$ và số thứ sáu là $12$. Nội suy tuyến tính cho $9+0{,}25(12-9)=9{,}75$. Với $Q_2$, vị trí $0{,}5(6+1)=3{,}5$ cho trung vị $\frac{5+7}{2}=6$, khớp với cách lấy trung bình hai số đứng giữa.` },
       ],
     },
     {
@@ -67,6 +74,7 @@ export const thongKeKnowledge: TopicKnowledge = {
         { kind: "vi-du", text: R`Mẫu $2, 4, 4, 6, 9$ có số trung bình $5$ và các độ lệch $-3, -1, -1, 1, 4$. Tổng bình phương độ lệch là $28$ nên phương sai bằng $5{,}6$ và độ lệch chuẩn xấp xỉ $2{,}37$. Theo cách tính thứ hai, $\frac{4 + 16 + 16 + 36 + 81}{5} - 25 = 5{,}6$, cùng kết quả.` },
         { kind: "luu-y", text: R`Sách giáo khoa chia cho $n$ khi tính phương sai của mẫu. Một số máy tính và phần mềm còn có phương sai hiệu chỉnh chia cho $n - 1$, cho kết quả lớn hơn một chút; khi làm bài cần dùng đúng công thức đề bài yêu cầu.` },
         { kind: "luu-y", text: R`Đừng lấy phương sai làm độ lệch chuẩn. Với mẫu có phương sai bằng $4$, độ lệch chuẩn là $2$ chứ không phải $4$.` },
+        { kind: "dinh-nghia", title: "Thước đo độ phân tán (Measure of dispersion)", text: R`Thước đo độ phân tán cho biết dữ liệu rải rộng thế nào quanh giá trị trung tâm: khoảng biến thiên, khoảng tứ phân vị, phương sai, độ lệch chuẩn và hệ số biến thiên $CV=s/\bar x$ khi $\bar x\ne0$, dùng để so sánh độ phân tán giữa hai thang đo khác nhau. Độ lệch chuẩn có cùng đơn vị với dữ liệu, còn phương sai có đơn vị bình phương.` },
       ],
     },
     {
@@ -77,6 +85,9 @@ export const thongKeKnowledge: TopicKnowledge = {
         { kind: "cong-thuc", title: "Trung vị của mẫu ghép nhóm", text: R`Tìm nhóm chứa trung vị, là nhóm đầu tiên có tần số tích lũy đạt ít nhất $\frac{n}{2}$. Nếu nhóm đó là $[u_m; u_{m+1})$ với tần số $n_m$ và $C$ là tổng tần số các nhóm trước nó thì $M_e = u_m + \frac{\frac{n}{2} - C}{n_m}(u_{m+1} - u_m)$.` },
         { kind: "vi-du", text: R`Mẫu $20$ giá trị có nhóm $[0; 10)$, $[10; 20)$, $[20; 30)$, $[30; 40)$ với tần số $2, 5, 8, 5$. Số trung bình là $\frac{2 \cdot 5 + 5 \cdot 15 + 8 \cdot 25 + 5 \cdot 35}{20} = 23$. Trung vị nằm trong nhóm $[20; 30)$ vì hai nhóm đầu mới có $7$ giá trị, và $M_e = 20 + \frac{10 - 7}{8} \cdot 10 = 23{,}75$.` },
         { kind: "luu-y", text: R`Số đặc trưng của mẫu ghép nhóm chỉ là giá trị ước lượng, vì mỗi nhóm được thay bằng trung điểm của nó. Dùng đầu mút trái hay phải của nhóm thay cho trung điểm là lỗi hay gặp và làm lệch kết quả đúng nửa độ rộng nhóm.` },
+        { kind: "dinh-nghia", title: "Biểu đồ tần số (Histogram)", text: R`Biểu đồ tần số gồm các cột kề nhau cho các nhóm liên tiếp của biến liên tục, chiều cao bằng tần số hoặc tần suất tương đối của từng nhóm. Khi các nhóm có độ rộng bằng nhau, diện tích mỗi cột tỉ lệ với số quan sát; nếu độ rộng khác nhau thì phải vẽ theo mật độ, tức tần suất chia cho độ rộng nhóm, để diện tích biểu thị xác suất. Trục ngang là thang số liên tục, không phải tên danh mục.` },
+        { kind: "dinh-nghia", title: "Biểu đồ đường (Line graph)", text: R`Biểu đồ đường nối các điểm theo thứ tự thời gian hoặc theo một biến liên tục có thứ tự, dùng để thấy xu hướng tăng, giảm, chu kì và điểm gãy của dữ liệu. Ví dụ vẽ điểm số trung bình của từng tháng rồi nối lại để xem xu hướng cả năm. Không dùng biểu đồ đường cho các danh mục không có thứ tự, vì đường nối sẽ gợi ra mối liên hệ không có thật.` },
+        { kind: "luu-y", title: "Histogram khác biểu đồ cột", text: R`Biểu đồ cột dùng cho danh mục rời rạc, các cột có thể có khoảng hở và thứ tự có thể đổi mà không làm mất nghĩa. Histogram dùng cho số liệu liên tục đã ghép nhóm, các cột phải kề nhau và trục hoành mang thang số. Đọc nhầm hai loại này dễ dẫn tới nhầm lẫn giữa chiều cao cột và diện tích cột.` },
       ],
     },
     {
@@ -85,6 +96,11 @@ export const thongKeKnowledge: TopicKnowledge = {
         { kind: "cach-lam", title: "So sánh hai mẫu", text: R`So xu thế trung tâm trước bằng số trung bình, hoặc bằng trung vị khi có giá trị bất thường. Sau đó so độ phân tán bằng độ lệch chuẩn, hoặc bằng khoảng tứ phân vị khi có giá trị bất thường. Mẫu có độ lệch chuẩn nhỏ hơn thì ổn định hơn.` },
         { kind: "vi-du", text: R`Lớp A có $20$ bạn với điểm trung bình $7$, lớp B có $30$ bạn với điểm trung bình $8$. Điểm trung bình của cả hai lớp là $\frac{20 \cdot 7 + 30 \cdot 8}{50} = 7{,}6$, không phải $7{,}5$, vì lớp B đông hơn.` },
         { kind: "luu-y", text: R`Hai mẫu có cùng số trung bình vẫn có thể rất khác nhau. Mẫu $5, 5, 5, 5$ và mẫu $1, 3, 7, 9$ cùng có số trung bình $5$, nhưng mẫu đầu có độ lệch chuẩn $0$ còn mẫu sau có độ lệch chuẩn $\sqrt{10}$.` },
+        { kind: "cong-thuc", title: "Hiệp phương sai (Covariance)", text: R`Hiệp phương sai đo hai biến cùng biến động theo hướng nào: $\operatorname{Cov}(X,Y)=E[(X-\mu_X)(Y-\mu_Y)]$. Với mẫu có $n$ cặp $(x_i,y_i)$, dùng $\frac{1}{n}\sum_{i=1}^{n}(x_i-\bar x)(y_i-\bar y)$. Dấu dương nghĩa là khi $X$ lớn hơn trung bình thì $Y$ cũng có xu hướng lớn hơn; dấu âm nghĩa là ngược chiều. Giá trị phụ thuộc đơn vị của cả hai biến nên khó so sánh trực tiếp giữa các bộ dữ liệu.` },
+        { kind: "cong-thuc", title: "Hệ số tương quan Pearson (Correlation)", text: R`Hệ số tương quan Pearson chuẩn hóa hiệp phương sai bằng độ lệch chuẩn của hai biến: $r=\frac{\operatorname{Cov}(X,Y)}{\sigma_X\sigma_Y}$, với $\sigma_X>0$ và $\sigma_Y>0$. Luôn có $-1\le r\le 1$; $r$ gần $1$ hoặc $-1$ là liên hệ tuyến tính mạnh, còn $r=0$ chỉ nói không có liên hệ tuyến tính, không khẳng định hai biến độc lập. Gắn hệ trục tọa độ Oxy để biểu diễn đám mây điểm rồi mới kết luận.` },
+        { kind: "cong-thuc", title: "Độ lệch (Skewness)", text: R`Độ lệch đo mức bất đối xứng của phân phối: $g_1=\frac{1}{n}\sum_{i=1}^{n}\left(\frac{x_i-\bar x}{s}\right)^3$ với $s>0$. Nếu $g_1>0$ thì đuôi bên phải dài hơn, số trung bình thường lớn hơn trung vị; nếu $g_1<0$ thì đuôi bên trái dài hơn. Phân phối đối xứng như chuẩn có $g_1=0$, nhưng $g_1=0$ chưa chắc bảo đảm đối xứng hoàn toàn.` },
+        { kind: "cong-thuc", title: "Độ nhọn (Kurtosis)", text: R`Độ nhọn dư (excess kurtosis) đo độ nặng của hai đuôi và mức nhọn quanh trung tâm: $g_2=\frac{1}{n}\sum_{i=1}^{n}\left(\frac{x_i-\bar x}{s}\right)^4-3$ với $s>0$. Phân phối chuẩn có $g_2=0$; $g_2>0$ là đuôi nặng và có nhiều giá trị bất thường hơn chuẩn, $g_2<0$ là đuôi nhẹ và phân phối dẹt hơn. Độ nhọn chủ yếu phản ánh đuôi chứ không chỉ đo đỉnh cao hay thấp.` },
+        { kind: "vi-du", title: "Tương quan không phải nhân quả", text: R`Hai dãy $x=1,2,3$ và $y=2,4,6$ có $\bar x=2$, $\bar y=4$, $\operatorname{Cov}(x,y)=\frac{4}{3}$, $\sigma_x=\sqrt{\frac{2}{3}}$ và $\sigma_y=2\sqrt{\frac{2}{3}}$ nên $r=1$. Tương tự số cây kem bán ra và số người đi bơi trong ngày hè cùng tăng khi trời nóng, nhưng bán kem không làm người ta đi bơi; trước khi nói «A gây ra B» phải kiểm tra biến gây nhiễu và thiết kế nghiên cứu.` },
       ],
     },
     {
@@ -110,7 +126,8 @@ export const thongKeKnowledge: TopicKnowledge = {
     R`Cộng một số vào cả mẫu không đổi độ lệch chuẩn; nhân cả mẫu với $c$ thì độ lệch chuẩn nhân với $|c|$.`,
     R`Mẫu ghép nhóm dùng trung điểm của mỗi nhóm làm giá trị đại diện, và các số đặc trưng chỉ là ước lượng.`,
     R`ANOVA so sánh số trung bình của ba nhóm trở lên bằng tỉ số $F=\frac{MSG}{MSE}$, cần các quan sát độc lập, phân phối chuẩn gần đúng và phương sai các nhóm xấp xỉ bằng nhau.`,
-  ],
+    R`Phân vị chia mẫu đã sắp xếp theo tỉ lệ; $Q_1,Q_2,Q_3$ là các tứ phân vị và $Q_2$ là trung vị.`,
+    R`Tham số mô tả tổng thể ($\mu,\sigma,p$), còn thống kê mẫu ($\bar x,s,\hat p$) tính từ mẫu để ước lượng tham số.`],
   lienQuan: [
     { id: "probability", vi: R`Số trung bình của mẫu ghép nhóm là trung bình có trọng số, cùng ý tưởng với kỳ vọng của một biến ngẫu nhiên.` },
     { id: "combo", vi: R`Chuyên đề Tổ hợp và thống kê dùng các quy tắc đếm và cũng có bài về số trung bình và trung vị.` },
@@ -132,5 +149,9 @@ export const thongKeKnowledge: TopicKnowledge = {
     { expr: "4*((4-7)**2 + (7-7)**2 + (10-7)**2)", expect: "72" },
     { expr: "((2-4)**2 + (4-4)**2 + (6-4)**2 + (4-4)**2) + ((5-7)**2 + (7-7)**2 + (9-7)**2 + (7-7)**2) + ((8-10)**2 + (10-10)**2 + (12-10)**2 + (10-10)**2)", expect: "24" },
     { expr: "Rational(72, 2) / Rational(24, 9)", expect: "Rational(27, 2)" },
-  ],
+    { expr: "Rational(9, 1) + Rational(1, 4)*(12-9)", expect: "Rational(39, 4)" },
+    { expr: "Rational(5+7, 2)", expect: "6" },
+    { expr: "Rational((1-2)*(-2) + (2-2)*(0) + (3-2)*(2), 3)", expect: "Rational(4, 3)" },
+    { expr: "sqrt(Rational(2,3)) * 2*sqrt(Rational(2,3))", expect: "Rational(4, 3)" },
+    { expr: "Rational(4, 3) / Rational(4, 3)", expect: "1" }],
 };

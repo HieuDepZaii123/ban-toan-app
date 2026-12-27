@@ -2,6 +2,7 @@ import { uiText } from "../ui/interfaceLanguage.ts";
 import { Everyday } from "../content/i18n/Everyday.tsx";
 import { useReading } from "../content/i18n/useReading.ts";
 import { MarketLab } from "./MarketLab.tsx";
+import { TradingDesk } from "./trading/TradingDesk.tsx";
 import { PricePhysicsBridge, PricePhysicsLab } from "./PricePhysicsLab.tsx";
 import { PhysicsConceptsLab } from "./PhysicsConceptsLab.tsx";
 import { Exercise } from "./ScienceExercise.tsx";
@@ -19,6 +20,9 @@ import { useLang } from "../ui/useLang.ts";
 import { FinanceLab } from "./FinanceLab.tsx";
 import { scienceFoundations } from "./scienceFoundations.ts";
 import { ScienceFieldwork } from "./Fieldwork.tsx";
+import { EconomicsMathLab } from "./EconomicsMathLab.tsx";
+import { MmTheoremLab } from "./MmTheoremLab.tsx";
+import { StatArbLab } from "./StatArbLab.tsx";
 
 const LAYERS = [
   ["basic", "Cơ bản", "Foundations"],
@@ -34,6 +38,7 @@ export function ScienceStudy({ id }: { id: ScienceId }) {
   const reading = useReading("science");
   const intro = <Everyday id={id} reading={reading} />;
   if (id === "python") return <>{intro}<ProgrammingDesk translate={reading.translate} lang={lang} levels={LAYERS} /><ScienceFieldwork id={id} /></>;
+  const translated = translateLayer(lesson[layer], reading.translate);
   return (
     <section className="sang-tao" aria-label={uiText(reading.language, "Bài luyện", "Practice")}>
       {intro}
@@ -48,6 +53,9 @@ export function ScienceStudy({ id }: { id: ScienceId }) {
           </ul>
         </section>
       ) : null}
+      {id === "kinh-te" && <EconomicsMathLab lang={lang} />}
+      {id === "kinh-te" && <MmTheoremLab lang={lang} />}
+      {id === "kinh-te" && <StatArbLab lang={lang} />}
       {id === "vat-ly" && <PhysicsConceptsLab lang={lang} />}
       {id === "vat-ly" && <PricePhysicsBridge lang={lang} />}
       <div className="read-switch" role="tablist" aria-label={uiText(reading.language, "Mức bài", "Lesson level")}>
@@ -59,9 +67,11 @@ export function ScienceStudy({ id }: { id: ScienceId }) {
       </div>
       {["tai-chinh", "dinh-gia", "ke-toan", "cau-truc-von"].includes(id) && <FinanceGlossary />}
       {["tai-chinh", "dinh-gia", "ke-toan", "cau-truc-von"].includes(id) && <FinanceFormulas />}
+      {id === "tai-chinh" && <TradingDesk level={layer} choose={setLayer} lang={lang}
+        locale={reading.comparing ? "en" : reading.language} translate={reading.translate} drills={translated.extraDrills ?? []} />}
       {id === "tai-chinh" && <MarketLab key={layer} level={layer} lang={lang} />}
       {id === "tai-chinh" && <PricePhysicsLab lang={lang} />}
-      <LayerBody language={reading.language} key={id + layer} layer={translateLayer(lesson[layer], reading.translate)} lang={lang} />
+      <LayerBody language={reading.language} key={id + layer} layer={translated} lang={lang} />
       {id === "ke-toan" && layer === "adv" && <NotebookLab lang={lang} />}
       {id === "tai-chinh" ? <><FinanceLab /><RegressionLab /></> : null}
       <ScienceFieldwork id={id} />
@@ -124,7 +134,8 @@ function translateLayer(layer: ScienceLayer, translate: (s: string) => string): 
 
 function LayerBody({ layer, lang, language }: { language: ReturnType<typeof useReading>["language"]; layer: ScienceLayer; lang: "vi" | "en" }) {
   const bits = lang === "en" && layer.bitsEn ? layer.bitsEn : layer.bits;
-  const drills = [layer.drill, ...(layer.extraDrills ?? [])];
+  // Trading exercises stay next to their worked example in TradingDesk.
+  const drills = [layer.drill, ...(layer.extraDrills ?? []).filter(drill => !drill.tradingId)];
   return (
     <>
       {layer.models && (

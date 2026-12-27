@@ -86,6 +86,32 @@ describe("camera lifecycle", () => {
     view.unmount();
     expect(rear.track.stop).toHaveBeenCalledTimes(1);
   });
+  test("detaches a failed preview immediately and ignores its late rejection after Retry", async () => {
+    const first = media(), next = media();
+    devices(vi.fn().mockResolvedValueOnce(first.stream).mockResolvedValueOnce(next.stream));
+    let rejectPlay!: (reason: Error) => void;
+    vi.mocked(HTMLMediaElement.prototype.play).mockImplementationOnce(
+      () => new Promise<void>((_, reject) => { rejectPlay = reject; }),
+    );
+    const view = studio();
+    const video = screen.getByLabelText<HTMLVideoElement>("Camera viewfinder");
+    await waitFor(() => expect(video.srcObject).toBe(first.stream));
+    act(() => {
+      video.dispatchEvent(new Event("error"));
+      expect(first.track.stop).toHaveBeenCalledTimes(1);
+      expect(video.srcObject).toBeNull();
+    });
+    fireEvent.click(await screen.findByRole("button", { name: "Retry" }));
+    const preview = await screen.findByLabelText<HTMLVideoElement>("Camera viewfinder");
+    await waitFor(() => expect(preview.srcObject).toBe(next.stream));
+    await act(async () => { rejectPlay(new Error("old preview")); });
+    expect(screen.queryByText(/camera could not start/i)).toBeNull();
+    expect(preview.srcObject).toBe(next.stream);
+    expect(next.track.stop).not.toHaveBeenCalled();
+    view.unmount();
+    expect(first.track.stop).toHaveBeenCalledTimes(1);
+    expect(next.track.stop).toHaveBeenCalledTimes(1);
+  });
   test("discards a late stream after resuming the page without replacing the live preview", async () => {
     const stale = media(), current = media();
     let resolve!: (stream: MediaStream) => void;

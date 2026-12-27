@@ -71,6 +71,7 @@ export const integralKnowledge: TopicKnowledge = {
         { kind: "luu-y", text: R`Không bỏ giá trị tuyệt đối khi hàm đổi dấu trong đoạn lấy tích phân. Ví dụ $\int_0^{2\pi}\sin x\,dx=0$, trong khi diện tích hình bị giới hạn là $2\int_0^{\pi}\sin x\,dx=4$.` },
         { kind: "vi-du", text: R`Hình giới hạn bởi $y=x$ và $y=x^2$: giải $x=x^2$ được $x=0$ và $x=1$, và trên $[0;1]$ có $x\ge x^2$. Diện tích là $\int_0^1(x-x^2)\,dx=\frac{1}{2}-\frac{1}{3}=\frac{1}{6}$.` },
         { kind: "vi-du", text: R`Hình giới hạn bởi $y=4-x^2$ và trục hoành: giao điểm là $x=\pm 2$ và hàm không âm trên $[-2;2]$. Diện tích là $\int_{-2}^{2}(4-x^2)\,dx=\frac{32}{3}$.` },
+        { kind: "vi-du", title: "Hai đồ thị đổi vị trí", text: R`Trên $[-1,1]$, đường $y=x$ nằm dưới $y=x^2$ khi $x<0$ và nằm trên khi $0<x<1$. Vì vậy $S=\int_{-1}^0(x^2-x)\,dx+\int_0^1(x-x^2)\,dx$. Hai phần có diện tích $5/6$ và $1/6$, cộng được $1$ đơn vị diện tích.` },
       ],
     },
     {
@@ -82,6 +83,17 @@ export const integralKnowledge: TopicKnowledge = {
         { kind: "vi-du", text: R`Vận tốc $v(t)=3t^2$ m/s, nên từ $t=0$ đến $t=2$ giây vật đi được $\int_0^2 3t^2\,dt=t^3\Big|_0^2=8$ mét. Vì $v\ge 0$, độ dời cũng bằng quãng đường.` },
         { kind: "luu-y", text: R`Công thức thể tích bình phương hàm trước khi lấy tích phân: $\pi\int f^2\neq\pi\left(\int f\right)^2$. Đây là lỗi hay gặp khi tính thể tích.` },
         { kind: "luu-y", text: R`Khi hình giới hạn bởi hai đồ thị rồi quay quanh trục hoành, với $f\ge g\ge 0$ thể tích là hiệu hai thể tích $\pi\int(f^2-g^2)$, không phải $\pi\int(f-g)^2$.` },
+        { kind: "cong-thuc", title: "Tính thể tích theo thiết diện", text: R`Nếu diện tích thiết diện vuông góc với trục hoành là hàm liên tục $A(x)$ trên $[a,b]$ với $a<b$ thì $V=\int_a^b A(x)\,dx$. Khi quay, nếu thiết diện là vành khăn có bán kính $R\ge r\ge0$ thì $A=\pi(R^2-r^2)$. Đo bán kính từ trục quay.` },
+        { kind: "vi-du", title: "Một miền, hai đại lượng", text: R`Miền giữa $y=x$ và $y=x^2$ trên $[0,1]$ có diện tích $1/6$. Quay miền quanh trục hoành, bán kính ngoài là $x$, bán kính trong là $x^2$. Thể tích là $V=\pi\int_0^1(x^2-x^4)\,dx=2\pi/15$ đơn vị thể tích. Bình phương từng bán kính trước khi trừ.` },
+      ],
+    },
+    {
+      title: "Công thức Leibniz cho tích phân phụ thuộc tham số",
+      items: [
+        { kind: "dinh-ly", title: "Hai cận cùng thay đổi", text: R`Cho $f$ liên tục trên một khoảng chứa các giá trị của hai cận khả vi $a(x),b(x)$. Nếu $I(x)=\int_{a(x)}^{b(x)}f(t)\,dt$ thì $I'(x)=f(b(x))b'(x)-f(a(x))a'(x)$. Áp dụng Newton–Leibniz rồi lấy đạo hàm hàm hợp ở từng cận.` },
+        { kind: "cong-thuc", title: "Khi hàm dưới dấu tích phân cũng thay đổi", text: R`Với $I(x)=\int_{a(x)}^{b(x)}f(x,t)\,dt$, giả sử hai cận khả vi và $f,\partial_x f$ liên tục trên hình chữ nhật chứa miền đang xét. Đặt $B=f(x,b(x))b'(x)-f(x,a(x))a'(x)$. Khi đó $I'(x)=B+\int_{a(x)}^{b(x)}\partial_x f(x,t)\,dt$. Phần tích phân đo thay đổi bên trong khi giữ hai cận cố định.` },
+        { kind: "vi-du", title: "Tự kiểm bằng hai cách", text: R`Với $x>0$ và $I(x)=\int_0^x xt\,dt$, cận trên đóng góp $x^2$, còn bên trong cho $\int_0^x t\,dt=x^2/2$. Vậy $I'(x)=3x^2/2$. Kiểm lại bằng cách tính $I(x)=x^3/2$ rồi lấy đạo hàm.` },
+        { kind: "vi-du", title: "Dấu trừ ở cận dưới", text: R`Nếu $J(x)=\int_x^{2x} t^2\,dt$ thì $J'(x)=2(2x)^2-x^2=7x^2$. Hệ số $2$ đến từ đạo hàm của cận trên. Tăng cận dưới làm mất một lát ở đầu khoảng nên phải trừ phần đó.` },
       ],
     },
   ],
@@ -126,5 +138,12 @@ export const integralKnowledge: TopicKnowledge = {
     { expr: "pi*integrate(x, (x,0,4))", expect: "8*pi" },
     { expr: "simplify(pi*integrate(r**2*x**2/h**2, (x,0,h))-pi*r**2*h/3)", expect: "0" },
     { expr: "integrate(3*t**2, (t,0,2))", expect: "8" },
+    { expr: "integrate(x**2-x,(x,-1,0))", expect: "Rational(5,6)" },
+    { expr: "integrate(x-x**2,(x,0,1))", expect: "Rational(1,6)" },
+    { expr: "integrate(Abs(x-x**2),(x,-1,1))", expect: "1" },
+    { expr: "pi*integrate(x**2-x**4,(x,0,1))", expect: "2*pi/15" },
+    { expr: "integrate(x*t,(t,0,x))", expect: "x**3/2" },
+    { expr: "diff(integrate(x*t,(t,0,x)),x)", expect: "3*x**2/2" },
+    { expr: "diff(integrate(t**2,(t,x,2*x)),x)", expect: "7*x**2" },
   ],
 };

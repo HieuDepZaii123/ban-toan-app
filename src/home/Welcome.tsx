@@ -5,6 +5,7 @@ import { A } from "../lib/route.tsx";
 import { countRight, useSlice } from "../lib/store.ts";
 import { t } from "../lib/text.ts";
 import { useLang } from "../ui/useLang.ts";
+import { Warmup } from "./Warmup.tsx";
 
 const CURVE_KEY = "bt-curve";
 const NOTE_KEY = "bt-notes-pad";
@@ -27,17 +28,17 @@ export function Welcome({ start, searching = false }: { start?: ReactNode; searc
       <p className="lead">
         {t(
           lang,
-          "Có 189 bài học từ lớp 1 đến lớp 12, 15 chuyên đề ôn thi THPT và 30 bài tự khám phá. Kèm gợi ý và lời giải.",
-          "189 lessons from grade 1 to 12, 15 topics for the upper-secondary exam and 30 hands-on investigations. With hints and worked solutions.",
+          "Chọn bài theo lớp, ôn thi THPT hoặc thử một bài khám phá. Khi bí, mở gợi ý rồi xem từng bước giải.",
+          "Choose a lesson by grade, practise for exams or try an investigation. If you get stuck, open a hint or follow the worked solution.",
         )}{" "}
-        <a href="#vi-sao">{t(lang, "Cách Bàn Toán hoạt động", "How Bàn Toán works")}</a>
+        {!searching && <a href="#vi-sao">{t(lang, "Cách Bàn Toán hoạt động", "How Bàn Toán works")}</a>}
       </p>
       </div>
       {start}
       </div>
       {/* While searching, the results come straight after the search box. */}
       {searching ? null : <>
-      {/* Counts are the app's real numbers (15 topics, 189 grade lessons, 30 studies). */}
+      <Warmup />
       <div className="pillars">
         {PILLARS.map((pillar) => (
           <article key={pillar.id} className="pillar" aria-labelledby={`pillar-${pillar.id}`}>

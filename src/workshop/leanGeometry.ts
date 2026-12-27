@@ -1,4 +1,4 @@
-import type {LeanKind} from "./boardRequest.ts";
+import {BoardError, type LeanKind} from "./boardRequest.ts";
 
 export type XY = [string, string];
 export type Ty = "R" | "Int";
@@ -270,6 +270,8 @@ export function geometry(kind: LeanKind, points: XY[], snapshot = false) {
   const domain = new Set<string>();
   const nonzero = (value: string) => {
     const s = E(value);
+    // An impossible hypothesis would make any implication provable.
+    if (s === zero) throw new BoardError("degenerate");
     if (!isNonzeroNum(s, ty)) domain.add(s + " ≠ " + zero);
   };
   const nz = (p: XY, q: XY) => nonzero(dist(p,q,ty));
@@ -321,20 +323,15 @@ export function geometry(kind: LeanKind, points: XY[], snapshot = false) {
       const cyclic = ab + " * " + det(v,z,ty) + " - " + ac + " * " + det(u,z,ty) + " + " + norm(z,ty) + " * " + det(u,v,ty) + " = " + zero;
       if (kind === "cyclic") return result(cyclic);
       // A squared identity alone also admits a difference of products.
-      // The positive branch needs an order condition, so construction scope
-      // only states the algebraic identities valid for the convex order.
+      // Check both the boundary order and the positive branch.
       const turns = [area(a,b,c,ty),area(b,c,d,ty),area(c,d,a,ty),area(d,a,b,ty)];
       for (const s of turns.slice(1)) domain.add("0 < " + E(turns[0] + " * " + s));
       const y = E(ab + " * " + dist(c,d,ty)), z2 = E(norm(z,ty) + " * " + bc);
       const x = E("(" + ac + " * " + dist(b,d,ty) + " - " + y + " - " + z2 + ")");
       const squared = x + "^2 = 4 * " + y + " * " + z2;
-      if (snapshot) return result(cyclic, squared, "0 < " + x);
-      // Convex order is not expressible over an unordered field, so the
-      // construction certificate keeps the squared identity as a claim only
-      // when the caller supplies the order-free sign relation below.
-      const s = area(a,c,d,ty);
-      nonzero(s);
-      return result(cyclic, squared, x + " * " + s + " = 2 * " + det(u,v,ty) + " * " + norm(z,ty) + " * " + dist(c,d,ty));
+      const goal = result(cyclic, squared);
+      goal.claims.push("0 < " + x);
+      return goal;
     }
     case "concurrent": return result(concurrent(a,b,c,d,e,f));
     case "inverse": return result(...inverse(d));

@@ -5,8 +5,13 @@ import type { Pt } from "./plane.ts";
 import { composite, extend, perpendicular, distance, type Triangle } from "./composite.ts";
 import { download } from "./downloadDrawing.ts";
 import "./studio.css";
+import { StepDrawing, StepOverlay, type Target } from "./StepDrawing.tsx";
+import { useStepEditor } from "./useStepEditor.ts";
+import { StepReplay } from "./StepReplay.tsx";
+import { midpointParent, useStepReplay } from "./useStepReplay.ts";
 import { StepPanel } from "./StepPanel.tsx";
-import { evaluateSteps, unpack, validSteps, baseNames } from "./buildSteps.ts";
+import { evaluateSteps, unpack, validSteps, baseNames, firstId, secondId, pointName,
+  free, hidden, kindOf, references, limit, stepColor, unit as UNIT } from "./buildSteps.ts";
 import { initialFigure } from "./figureDraft.ts";
 import { FigureAddress } from "./FigureAddress.tsx";
 
@@ -310,17 +315,85 @@ function restore() {
   };
 }
 
+type Drawing = ReturnType<typeof restore>;
+type Handle = Name | number;
+const layersFor = (enabled: Set<LayerId>) =>
+  Object.fromEntries(LAYERS.map(l => [l.id,enabled.has(l.id)])) as Drawing["on"];
+const sidesOnly = layersFor(new Set(["sides"]));
+const assemblies: { label: [string,string]; tri: Triangle; steps: number[][]; hideSides?: boolean }[] = [
+  {
+    label: ["Hai tiếp tuyến", "Two tangents"],
+    tri: {a:{x:225,y:255},b:{x:225,y:105},c:{x:550,y:255}},
+    hideSides:true,
+    steps: [[17,0,1,2],[1,0,9],[1,0,100],[18,0,9,2],[18,0,100,2]],
+  },
+  {
+    label: ["Tứ giác trung điểm", "Midpoint quadrilateral"],
+    tri: {a:{x:85,y:325}, b:{x:505,y:410}, c:{x:560,y:135}},
+    hideSides:true,
+    steps: [[free,195,65],[8,0,1,2,9],[0,0,1],[0,1,2],[0,2,9],[0,9,0],[8,11,12,13,14]],
+  },
+  {
+    label: ["Ba hình vuông", "Three squares"],
+    tri: {a:{x:240,y:285}, b:{x:400,y:285}, c:{x:320,y:145}},
+    steps: [[9,1,0],[9,2,1],[9,0,2]],
+  },
+  {
+    label: ["Hai đường tròn và dây chung", "Two circles and a common chord"],
+    tri: {a:{x:230,y:260}, b:{x:410,y:260}, c:{x:320,y:60}},
+    steps: [[free,80,260],[free,560,260],[2,0,9],[2,1,10],[13,0,9,1,10],
+      [7,0,firstId(4),secondId(4)],[7,1,firstId(4),secondId(4)],[1,firstId(4),secondId(4)]],
+  },
+];
+
 export function Composite() {
   const vi = useLang() === "vi";
   const t = (a: string, b: string) => (vi ? a : b);
-  const [initial] = useState(restore);
-  const [tri, setTri] = useState(initial.tri);
+  const [drawing,setDrawing] = useState(restore);
+  const {tri,on,steps} = drawing;
+  const replay = useStepReplay(steps.length);
+  const reviewing = replay.at !== null;
+  const shown = steps.slice(0,replay.at ?? steps.length);
+  const [past,setPast] = useState<Drawing[]>([]);
+  const [future,setFuture] = useState<Drawing[]>([]);
+  const dragOrigin = useRef<Drawing | null>(null);
+  function edit(patch: Partial<Drawing>, continuation = false) {
+    if (reviewing) replay.close();
+    if (!continuation) {
+      setPast(prev => [...prev.slice(-59), drawing]);
+      setFuture([]);
+    }
+    setDrawing({...drawing,...patch});
+    say("");
+  }
+  function showExample(example: Drawing) {
+    replay.close();
+    editor.reset();
+    // On a fresh board the example can be retraced one step at a time.
+    // On a working board one undo always restores the user's whole drawing.
+    const stages = steps.length ? [] : example.steps.slice(1).map((_,i) =>
+      ({...example,steps:example.steps.slice(0,i+1)}));
+    setPast(prev=>[...prev,drawing,...stages].slice(-60));
+    setFuture([]);
+    setDrawing(example);
+    setDrag(null);
+    say("");
+  }
+  function travel(back: boolean) {
+    const from = back ? past : future;
+    const target = from.at(-1);
+    if (!target) return;
+    (back ? setPast : setFuture)(from.slice(0,-1));
+    (back ? setFuture : setPast)(prev => [...prev,drawing]);
+    editor.reset();
+    setDrawing(target);
+    setDrag(null);
+    say("");
+  }
   const [message, say] = useState("");
   const [expanded, expand] = useState(false);
   const [group, setGroup] = useState(0);
-  const [steps,setSteps]=useState(initial.steps);
-  const [on, setOn] = useState(initial.on);
-  const [drag, setDrag] = useState<Name | null>(null);
+  const [drag, setDrag] = useState<Handle | null>(null);
   const svg = useRef<SVGSVGElement>(null);
   const [marker, setMarker] = useState(1);
   useEffect(()=>{
@@ -335,8 +408,7 @@ export function Composite() {
   },[]);
   const data = composite(tri);
   const toggle = (id: LayerId) => {
-    say("");
-    setOn((old) => ({ ...old, [id]: !old[id] }));
+    edit({on:{...on,[id]:!on[id]}});
   };
   function save(load: boolean) {
     try {
@@ -348,9 +420,8 @@ export function Composite() {
         })) || !LAYERS.every(({ id }) => typeof stored.on[id] === "boolean")) throw Error();
         const rows=stored.steps??[];
         if(!validSteps(rows)) throw Error();
-        setSteps(rows);
-        setTri(stored.tri);
-        setOn(stored.on);
+        editor.reset();
+        edit({steps:rows,tri:stored.tri,on:stored.on});
         setDrag(null);
       } else localStorage.setItem(saveKey, JSON.stringify({ tri, on, steps }));
       say(load ? t("Đã mở hình.", "Figure loaded.") : t("Đã lưu trên thiết bị.", "Saved locally."));
@@ -358,19 +429,28 @@ export function Composite() {
       say(t("Không thể lưu hoặc mở hình. Bản đang vẽ vẫn được giữ.", "Cannot save or open. Current figure preserved."));
     }
   }
-  function place(name: Name, x: number, y: number) {
-    setTri(old => ({ ...old, [name]: { x: clamp(x, 24, bounds("x")), y: clamp(y, 24, bounds("y")) } }));
-    say("");
+  function place(name: Handle, x: number, y: number, continuation = false) {
+    if (reviewing || !Number.isFinite(x) || !Number.isFinite(y)) return;
+    const p = { x:clamp(x,24,bounds("x")), y:clamp(y,24,bounds("y")) };
+    if (name === editor.editing) {
+      if (editor.op === free) editor.locate(p);
+      return;
+    }
+    if (typeof name === "number") {
+      edit({steps:steps.map((row,i)=>i===name ? [free,Math.round(p.x),Math.round(p.y)] : row)},continuation);
+    } else edit({tri:{...tri,[name]:p}},continuation);
   }
   const move = (e: ReactPointerEvent<SVGSVGElement>) => {
     const matrix = svg.current?.getScreenCTM?.();
-    if (!drag || !matrix) return;
+    if (drag === null || !matrix) return;
     const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(matrix.inverse());
-    place(drag, p.x, p.y);
+    place(drag, p.x, p.y, dragOrigin.current !== drawing);
   };
-  const start = (name: Name) => (e: ReactPointerEvent<SVGGElement>) => {
+  const start = (name: Handle) => (e: ReactPointerEvent<SVGGElement>) => {
+    if (reviewing || editor.picking !== null || (editor.editing === name && editor.op !== free)) return;
     e.preventDefault();
     e.currentTarget.setPointerCapture?.(e.pointerId);
+    dragOrigin.current = drawing;
     setDrag(name);
   };
   const fmt = (x: number) => x.toFixed(3);
@@ -395,7 +475,7 @@ export function Composite() {
   );
 
   const figure = data.ok ? data : null;
-  const centers: {p: Pt; text: string; color: string}[] = [];
+  const centers: {p: Pt; text: string; color: string; direction?:number}[] = [];
   if (figure) {
     if (on.medians || on.euler) centers.push({ p: figure.centroid, text: "G", color: "#2065a8" });
     if (on.altitudes || on.euler) centers.push({ p: figure.orthocenter, text: "H", color: "#c0392b" });
@@ -408,39 +488,78 @@ export function Composite() {
   // while leader lines continue to meet the exact mathematical coordinates.
   const base=[tri.a,tri.b,tri.c,figure?.centroid,figure?.orthocenter,figure?.circumcenter,
     figure?.incenter,figure?.nineCenter,figure?.gergonne];
-  const shapes=evaluateSteps(base,steps);
-  const used=new Set(steps.flatMap(row=>row.slice(1)));
+  const allShapes = evaluateSteps(base,steps);
+  const parent = reviewing ? midpointParent(steps,allShapes,shown.length-1) : -1;
+  const guide = replay.guides && parent>=0 ? allShapes[parent]?.vertices : undefined;
+  const shapes = allShapes.slice(0,shown.length);
+  const editor = useStepEditor(steps,base,allShapes);
+  const used=new Set(shown.filter(row=>!hidden(row[0]!)).flatMap(references));
   base.forEach((p,i)=>{
     const text=baseNames[i]!;
     if(i>=3 && p && used.has(i) && !centers.some(c=>c.text===text))
       centers.push({p,text,color:"#08786d"});
   });
+  const handles: {name:Handle; text:string; p:Pt; color:string}[] = vertices.map(name=>({
+    name, text:name.toUpperCase(), p:tri[name], color:"#0c8873",
+  }));
   shapes.forEach((shape,i)=>{
-    if(shape?.point) centers.push({p:shape.point,text:"P"+(i+1),color:"#08786d"});
+    if (!shape || hidden(steps[i]![0]!)) return;
+    const color = stepColor(i);
+    const direction = (p:Pt) => shape.center && steps[i]![0]===17
+      ? Math.atan2(p.y-shape.center.y,p.x-shape.center.x) : undefined;
+    if (shape.point) {
+      const entry = {p:shape.point,text:pointName(firstId(i)),color,direction:direction(shape.point)};
+      if (steps[i]![0] === free) handles.push({...entry,name:i});
+      else centers.push(entry);
+    }
+    if (shape.second) centers.push({p:shape.second,text:pointName(secondId(i)),color,direction:direction(shape.second)});
   });
-  const taken = [...vertices.map(id => tri[id]), ...centers.map(c => c.p)];
-  function labelPosition(p:Pt, phase:number) {
+  const taken = [...handles, ...centers].map(c => c.p);
+  function addFreePoint() {
+    editor.reset();
+    const spots = [160,320,80,400,240].flatMap(y=>[470,170,550,90,390,250,310].map(x=>({x,y})));
+    const p = spots.find(q=>taken.every(v=>distance(v,q)>45)) ?? {x:320,y:240};
+    edit({steps:[...steps,[free,p.x,p.y]]});
+  }
+  function labelPosition(p:Pt, phase:number, degrees?:number) {
+    const angle = degrees !== undefined;
     if (p.x < frame.left || p.y < frame.top ||
         p.x > frame.left + frame.width || p.y > frame.top + frame.height) return null;
+    const margin = (angle ? 32 : 18)*marker;
     let at: Pt | undefined;
-    for (const radius of [26, 48, 72, 96, 120]) {
+    // Keep acute-angle text away from the rays on narrow screens.
+    const radii = angle ? [degrees >= 85 ? Math.max(42,56/marker) : 56,76,96] : [48,72,96,120];
+    for (const radius of radii) {
       const r = radius * marker;
-      for (let i = 0; i < 16; i++) {
+      for (let i = 0; i < (angle ? 1 : 16); i++) {
         const theta = phase + i * Math.PI / 8;
         const q = { x: p.x + r * Math.cos(theta), y: p.y + r * Math.sin(theta) };
-        if (q.x < frame.left + 12*marker || q.x > frame.left + frame.width - 12*marker ||
-            q.y < frame.top + 12*marker || q.y > frame.top + frame.height - 12*marker) continue;
-        if (taken.every(v => distance(v, q) >= 23*marker)) { at = q; break; }
+        if (q.x < frame.left + margin || q.x > frame.left + frame.width - margin ||
+            q.y < frame.top + margin || q.y > frame.top + frame.height - margin) continue;
+        if (taken.every(v => distance(v, q) >= (angle ? 40 : 34)*marker)) { at = q; break; }
       }
       if (at) break;
     }
     if (!at) return null;
+    if (angle) taken.push({x:p.x+24*Math.cos(phase), y:p.y+24*Math.sin(phase)});
     taken.push(at);
     return at;
   }
-  const vertexLabels = vertices.map((v,i)=>labelPosition(tri[v], [-3*Math.PI/4,Math.PI/4,-Math.PI/4][i]!));
-  const labels = centers.map(({p, text, color}) => {
-    const at = labelPosition(p,-Math.PI/4);
+  const angleLabels = shapes.map((shape,i)=>{
+    if (!shape?.angle || hidden(steps[i]![0]!)) return null;
+    const {vertex,direction} = shape.angle;
+    const at = labelPosition(vertex,direction,shape.angle.degrees);
+    if (!at) return null;
+    return <text key={i} x={at.x} y={at.y+5*marker} style={{fontSize:14*marker}} textAnchor="middle"
+      fill={stepColor(i)} paintOrder="stroke" stroke="var(--sheet)" strokeWidth="5" pointerEvents="none">
+      {Number(shape.angle.degrees.toFixed(2))}°
+    </text>;
+  });
+  const vertexLabels = handles.map(({p},i)=>labelPosition(p, [-3*Math.PI/4,Math.PI/4,-Math.PI/4][i%3]!));
+  const targets: Target[] = handles.map(({p,text},i)=>({p,text,label:vertexLabels[i] ?? null}));
+  const labels = centers.map(({p, text, color, direction}) => {
+    const at = labelPosition(p,direction ?? -Math.PI/4);
+    targets.push({p,text,label:at});
     if (!at) return null;
     return <g key={text} pointerEvents="none">
       <line x1={p.x} y1={p.y} x2={at.x} y2={at.y} stroke={color} strokeWidth="1.5" />
@@ -449,7 +568,7 @@ export function Composite() {
       <text x={at.x} y={at.y + 5*marker} style={{fontSize:(text.length>1?13:16)*marker}} textAnchor="middle" fill="#162b39">{text}</text>
     </g>;
   });
-  const UNIT = 40;
+
   const valueRows: [string, string][] = figure
     ? [
         ["R", fmt(figure.circumradius / UNIT)],
@@ -480,13 +599,13 @@ export function Composite() {
       </>}
       <p>
         {t(
-          "Chọn các lớp muốn xem. Kéo đỉnh hoặc dùng phím mũi tên để thay đổi tam giác.",
-          "Choose layers, then drag a vertex or use the arrow keys to change the triangle.",
+          "Thêm điểm tự do, rồi ghép các hình bằng đỉnh chung. Kéo điểm hoặc dùng phím mũi tên để thử.",
+          "Add free points and join shapes at shared vertices. Drag points or use the arrow keys to experiment.",
         )}
       </p>
       <div className="read-switch compositePresets" role="group" aria-label={t("Mẫu tam giác", "Triangle presets")}>
         {samples.map(({ label, tri: preset }) => <button key={label[1]} type="button"
-          aria-pressed={vertices.every(v => distance(tri[v], preset[v]) < 1e-8)} onClick={() => { setTri(preset); say(""); setDrag(null); }}>
+          aria-pressed={vertices.every(v => distance(tri[v], preset[v]) < 1e-8)} onClick={() => { edit({tri:preset}); setDrag(null); }}>
           {t(...label)}
         </button>)}
         <button type="button" className="layerToggle" aria-expanded={expanded} aria-controls="composite-layers"
@@ -516,15 +635,59 @@ export function Composite() {
           </button>
         ))}
       </div>
-      <div className="studioGrid">
+      <div className="assemblyBar read-switch" role="group" aria-label={t("Mẫu ghép hình","Assembly presets")}>
+        <strong>{t("Mẫu ghép","Examples")}</strong>
+        {assemblies.map(({label,tri,steps,hideSides})=><button type="button" key={label[1]}
+          onClick={()=>showExample({tri,steps,on:hideSides ? layersFor(new Set()) : sidesOnly})}>{t(...label)}</button>)}
+        <button type="button" onClick={()=>showExample({tri,steps:[[0,1,2],[1,0,9],[2,9,1]],on:sidesOnly})}>
+          {t("Mẫu trung tuyến","Median example")}</button>
+      </div>
+      <div className="studioGrid" onKeyDown={e=>{
+        if (e.key==="Escape") {
+          if (reviewing) replay.close();
+          else if (editor.picking!==null) editor.pick(null);
+          else editor.reset();
+        }
+      }}>
         <div>
+          <div className="read-switch stepTools">
+            {steps.length > 0 && <button type="button" className="stepReplayToggle"
+              aria-pressed={reviewing} disabled={editor.editing!==null || editor.picking!==null}
+              onClick={()=>{
+                setDrag(null);
+                if (reviewing) replay.close();
+                else replay.seek(1);
+              }}>
+              {reviewing ? t("Trở lại dựng hình","Back to drawing") : t("Xem từng bước","Review steps")}
+            </button>}
+            {!reviewing && <>
+            <button type="button" disabled={steps.length>=limit || editor.editing!==null} onClick={addFreePoint}>{t("+ Điểm tự do","+ Free point")}</button>
+            <button type="button" onClick={()=>edit({on:sidesOnly})}>{t("Chỉ giữ lớp ABC","Keep only ABC layer")}</button>
+            </>}
+            {reviewing && <small>{t("Bản gốc được giữ nguyên.","Original drawing preserved.")}</small>}
+          </div>
+          {editor.picking!==null && <div className="stepPrompt" aria-live="polite">
+            {editor.op===free ? t("Chạm nơi muốn đặt điểm","Tap to place the point")
+              : t("Chọn điểm ","Pick point ")+(editor.picking+1)+"/"+editor.refs.length+
+                (editor.picking ? " · "+editor.refs.slice(0,editor.picking).map(pointName).join(" → ") : "")}
+            <button type="button" onClick={()=>editor.pick(null)}>{t("Dừng","Stop")}</button>
+          </div>}
           <svg
+            data-replay={reviewing}
+            data-picking={editor.picking!==null}
+            onClick={e=>{
+              if (editor.picking===null || editor.op!==free) return;
+              const matrix = svg.current?.getScreenCTM?.();
+              if (!matrix) return;
+              const p = new DOMPoint(e.clientX,e.clientY).matrixTransform(matrix.inverse());
+              editor.locate({x:clamp(p.x,24,bounds("x")), y:clamp(p.y,24,bounds("y"))});
+            }}
             ref={svg}
             viewBox={[frame.left, frame.top, frame.width, frame.height].join(" ")}
             width="100%"
             role="group"
             aria-label={t("Tam giác ABC và các thành phần đang bật", "Triangle ABC and the active components")}
-            style={{ touchAction: "none", maxHeight: "70vh" }}
+            style={{ touchAction: reviewing ? "auto" : "none", maxHeight: "70vh" }}
             onPointerMove={move}
             onPointerUp={() => setDrag(null)}
             onPointerCancel={() => setDrag(null)}
@@ -648,18 +811,21 @@ export function Composite() {
                 <circle key={`touch-${i}`} cx={p.x} cy={p.y} r="3" fill="#ad3075" />
               ))}
 
-            <g stroke="#08786d" strokeWidth="2.6" fill="none" pointerEvents="none">
-              {shapes.map((shape,i)=>shape && <g key={i} data-step={i+1}>
-                {shape.lines?.map(([a,b],j)=><line key={j} x1={a.x} y1={a.y} x2={b.x} y2={b.y}
-                  strokeDasharray={steps[i]![0]===1?undefined:"7 4"}/>)}
-                {shape.center && <circle cx={shape.center.x} cy={shape.center.y} r={shape.radius}/>}
-              </g>)}
+            <g strokeWidth="2.6" fill="none" pointerEvents="none" strokeLinejoin="round">
+              {shapes.map((shape,i)=>shape && !hidden(steps[i]![0]!) &&
+                <g key={i} data-step={i+1} strokeWidth={replay.at===i+1 ? 4 : undefined} color={stepColor(i)} stroke="currentColor">
+                  <StepDrawing shape={shape} kind={kindOf(steps[i]![0]!)}/>
+                </g>)}
             </g>
+            {guide && <g data-diagonals="" pointerEvents="none">
+              {line("ac",guide[0]!,guide[2]!,"#08786d","8 5")}
+              {line("bd",guide[1]!,guide[3]!,"#6553b5","8 5")}
+            </g>}
             {labels}
-            {vertices.map((name,i) => {
-              const p = tri[name];
+            {angleLabels}
+            {handles.map(({name,p,text,color},i) => {
               const at = vertexLabels[i]!;
-              const nameText = t("Đỉnh ", "Vertex ") + name.toUpperCase();
+              const nameText = (typeof name === "number" ? t("Điểm tự do ","Free point ") : t("Đỉnh ", "Vertex ")) + text;
               const valueText = "x " + fmt(p.x) + ", y " + fmt(p.y);
               return (
                 <g key={name} className="movableVertex" role="group"
@@ -676,29 +842,47 @@ export function Composite() {
                     if (!x && !y) return;
                     event.preventDefault();
                     const step = event.shiftKey ? 10 : 1;
-                    place(name, p.x + x * step, p.y + y * step);
+                    const from = name===editor.editing && editor.op===free ? editor.candidate?.point ?? p : p;
+                    place(name, from.x + x * step, from.y + y * step);
                   }}>
                   {at && <line x1={p.x} y1={p.y} x2={at.x} y2={at.y} stroke="currentColor" strokeWidth="1.2" />}
                   <circle className="vertexHit" cx={p.x} cy={p.y} r={19*marker} fill="transparent"
-                    tabIndex={0} role="slider" aria-label={nameText} aria-valuemin={24} aria-valuemax={bounds("x")}
+                    tabIndex={reviewing?-1:0} aria-disabled={reviewing || undefined} role="slider" aria-label={nameText} aria-valuemin={24} aria-valuemax={bounds("x")}
                     aria-valuenow={p.x} aria-valuetext={valueText}
                     aria-description={t("Trái phải chỉnh x, lên xuống chỉnh y. Giữ Shift để đi 10 px.","Left and right adjust x, up and down adjust y. Hold Shift for 10 px.")}/>
                   <circle
                     cx={p.x}
                     cy={p.y}
                     r={6*marker}
-                    fill="#0c8873"
+                    fill={color}
                     stroke="#fff"
                     strokeWidth="1.5"
                   />
                   {at && <text x={at.x} y={at.y+5*marker} style={{fontSize:16*marker}} textAnchor="middle" fill="currentColor"
                     paintOrder="stroke" stroke="var(--sheet)" strokeWidth="5">
-                    {name.toUpperCase()}
+                    {text}
                   </text>}
                 </g>
               );
             })}
+            {!reviewing && <StepOverlay editor={editor} vi={vi} targets={targets} marker={marker}/>}
+            {!!replay.at && !hidden(shown.at(-1)![0]!) && <g data-editor="" pointerEvents="none"
+              stroke={stepColor(replay.at-1)} fill="none" strokeWidth={2*marker}>
+              {[shapes.at(-1)?.point,shapes.at(-1)?.second].map((p,i)=>p &&
+                <circle key={i} cx={p.x} cy={p.y} r={12*marker}/>)}
+            </g>}
           </svg>
+        </div>
+        {reviewing ? <StepReplay parent={parent} vi={vi} rows={steps} shapes={allShapes} replay={replay}/> :
+        <StepPanel vi={vi} rows={steps} shapes={shapes} editor={editor} change={steps=>edit({steps})}
+          undo={past.length ? ()=>travel(true) : steps.length ? ()=>{
+            editor.reset();
+            setFuture(prev=>[...prev,drawing]);
+            setDrawing({...drawing,steps:steps.slice(0,-1)});
+            say("");
+          } : undefined}
+          redo={future.length ? ()=>travel(false) : undefined}/>}
+        <div>
           <ul className="compositeLegend" aria-label={t("Màu sắc các thành phần", "Component colours")}>
             {[
               ["currentColor", "Cạnh tam giác", "Triangle sides"],
@@ -710,7 +894,9 @@ export function Composite() {
               ["#087a79", "Tam giác trung bình", "Medial triangle"],
               ["#167065", "Đường qua T", "Gergonne cevians"],
               ["#cd7816", "Chín điểm · tam giác trực tâm", "Nine points · orthic triangle"],
-            ].map(([color, viLabel, enLabel]) => (
+            ].filter((_,i)=>[on.sides,on.medians || on.circumcircle,on.altitudes,on.bisectors,
+              on.angleBisectors || on.incircle,on.euler,on.medial,on.gergonne,on.nine || on.orthic][i])
+              .map(([color, viLabel, enLabel]) => (
               <li key={viLabel}>
                 <span
                   className="compositeSwatch"
@@ -727,7 +913,7 @@ export function Composite() {
             <div className="coeff">
               {vertices.map(id => (["x", "y"] as const).map(axis => (
                 <label key={id + axis}>{id.toUpperCase()} · {axis} ≈ {+tri[id][axis].toFixed(2)}
-                  <input type="range" aria-label={id.toUpperCase() + " " + axis} min={24} max={bounds(axis)}
+                  <input type="range" disabled={reviewing} aria-label={id.toUpperCase() + " " + axis} min={24} max={bounds(axis)}
                     value={Math.round(tri[id][axis])} onChange={e => {
                       const p = { ...tri[id], [axis]: +e.target.value };
                       place(id, p.x, p.y);
@@ -737,21 +923,21 @@ export function Composite() {
             </div>
           </details>
           <div className="read-switch">
-            <button type="button" onClick={() => { setTri(samples[0]!.tri); setSteps([]); setDrag(null); say(""); }}>
+            <button type="button" onClick={() => { editor.reset(); edit({tri:samples[0]!.tri,steps:[],on:layersFor(defaultLayers)}); setDrag(null); }}>
               {t("Về hình mặc định", "Reset figure")}
             </button>
             <button type="button" onClick={() => save(false)}>{t("Lưu hình", "Save figure")}</button>
             <button type="button" onClick={() => save(true)}>{t("Mở hình", "Load figure")}</button>
             {["SVG", "PNG", "PDF"].map(format => <button key={format} type="button"
               onClick={() => svg.current && download(svg.current, format).catch(() => say(t("Xuất hình thất bại.", "Export failed.")))}>
-              {t("Tải ", "Download ") + format}
+              {(reviewing ? t("Tải bước này · ","Download step · ") : t("Tải ", "Download ")) + format}
             </button>)}
           </div>
+          {reviewing && <small>{t("Lưu và chia sẻ giữ đủ các bước. Tệp tải về chỉ có hình đang xem.","Saving and sharing keep every step. Downloads capture the current view.")}</small>}
           <FigureAddress tool="phuc-hop" values={[...coordinates(tri),...LAYERS.map(l=>Number(on[l.id])),...steps.flat()]} />
           {message && <p role="status">{message}</p>}
         </div>
         <aside>
-          <StepPanel vi={vi} rows={steps} shapes={shapes} change={rows=>{setSteps(rows); say("");}}/>
           {figure ? (
             <>
               <table className="compositeValues">
@@ -768,7 +954,7 @@ export function Composite() {
                 </tbody>
               </table>
               <p role="status">
-                {t("Hình hợp lệ.", "The figure is valid.")}{" "}
+                {t("Tam giác ABC hợp lệ.", "Triangle ABC is valid.")}{" "}
                 {!figure.acute &&
                   t(
                     "Tam giác này không nhọn, nên H không còn là tâm nội tiếp của tam giác trực tâm.",
@@ -777,7 +963,7 @@ export function Composite() {
               </p>
               {on.euler && distance(figure.circumcenter, figure.orthocenter) < 1e-6 &&
                 <p>{t("O, G và H trùng nhau. Không có đường Euler duy nhất.", "O, G and H coincide. There is no unique Euler line.")}</p>}
-              {labels.includes(null) && <p>{t("Có tâm nằm ngoài khung vẽ.", "Some centers lie outside the frame.")}</p>}
+              {labels.includes(null) && <p>{t("Có điểm ngoài khung hoặc thiếu chỗ đặt nhãn.", "Some points are outside the frame or lack space for labels.")}</p>}
               <ul className="compositeChecks">
                 {figure.checks.map((check, i) => (
                   <li key={i}>

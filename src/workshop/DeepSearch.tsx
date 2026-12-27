@@ -18,10 +18,8 @@ export function DeepSearch({kind,path,links,depth,accept}:{
     worker.current?.terminate();
     worker.current=null;
   }
-  useLayoutEffect(()=>{
-    set(current=>current==="running"||current==="paused"?"idle":current);
-    return stop;
-  },[]);
+  // A new board signature mounts a fresh search with its own idle state.
+  useLayoutEffect(() => stop, []);
   function start(){
     stop();
     set("running");

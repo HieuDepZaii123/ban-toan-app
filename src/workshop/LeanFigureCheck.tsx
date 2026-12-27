@@ -1,6 +1,8 @@
 import {useState} from "react";
+import {OfflineProof} from "./OfflineProof.tsx";
 import {useLang} from "../ui/useLang.ts";
 import type {FigureLink, Named} from "./linkedFigures.ts";
+import {makeBoardRequest, type BoardRequest} from "./boardRequest.ts";
 import {checkBoardLean, type LeanKind, type LeanResult} from "./leanCheck.ts";
 
 type State = {status: "idle"} | {status: "checking"} | LeanResult;
@@ -9,18 +11,26 @@ export function LeanFigureCheck({
   kind,
   path,
   links,
+  points,
 }: {
   kind: LeanKind;
   path: Named[];
   links: FigureLink[];
+  points?: Named[];
 }) {
+  const request = makeBoardRequest(kind, path, links, points);
+  // A changed anchor invalidates even a pending result for the old drawing.
+  return <Verification key={JSON.stringify(request)} request={request}/>;
+}
+
+function Verification({request}: {request: BoardRequest}) {
   const vi = useLang() === "vi";
   const t = (v: string, e: string) => (vi ? v : e);
   const [state, setState] = useState<State>({status: "idle"});
 
   async function verify() {
     setState({status: "checking"});
-    setState(await checkBoardLean(kind, path, links));
+    setState(await checkBoardLean(request));
   }
 
   return (
@@ -29,7 +39,15 @@ export function LeanFigureCheck({
         {t("Kiểm chứng bằng Lean 4", "Verify with Lean 4")}
       </button>
       {state.status === "checking" && (
-        <p role="status">{t("Lean 4 đang kiểm tra…", "Lean 4 is checking…")}</p>
+        <p role="status">{t("Đang kiểm tra…", "Checking…")}</p>
+      )}
+      {state.status === "catalog" && (
+        <p role="status" className="leanResult proved">
+          {t(
+            "Giả thiết và kết luận khớp với một chứng minh mà Lean 4 đã kiểm chứng trước đó.",
+            "The hypotheses and conclusion match a proof previously verified by Lean 4.",
+          )}
+        </p>
       )}
       {state.status === "verified" && (
         <p role="status" className="leanResult proved">
@@ -57,14 +75,24 @@ export function LeanFigureCheck({
               )}
         </p>
       )}
+      {state.status === "busy" && (
+        <p role="status">{t("Lean 4 đang bận. Hãy thử lại sau ít giây.", "Lean 4 is busy. Try again in a few seconds.")}</p>
+      )}
+      {state.status === "invalid" && (
+        <p role="status">{t("Kiểm tra các điểm đã chọn và điều kiện dựng hình.", "Check the selected points and construction conditions.")}</p>
+      )}
+      {state.status === "complex" && (
+        <p role="status">{t("Hình vượt giới hạn kiểm chứng. Hãy thử từng bước dựng.", "The figure exceeds the verification limit. Try individual steps.")}</p>
+      )}
       {state.status === "unavailable" && (
         <p role="status" className="leanResult">
           {t(
-            "Chưa gọi được Lean 4. Máy chủ kiểm chứng chỉ chạy khi phát triển cục bộ.",
-            "Lean 4 is unavailable. Verification runs only on the local development server.",
+            "Chưa nhận được kết quả từ Lean 4. Hãy thử lại sau.",
+            "Lean 4 is unavailable. Try again later.",
           )}
         </p>
       )}
+      <OfflineProof request={request}/>
     </div>
   );
 }

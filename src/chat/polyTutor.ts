@@ -14,16 +14,37 @@ function explicit(raw:string) {
   return raw.replace(/\s/g,"").replace(/²/g,"^2").replace(/³/g,"^3").replace(/−/g,"-")
     .replace(/(\d|\))(?=x|\()/g,"$1*").replace(/x\(/g,"x*(")
 }
+type ScaledPolynomial = {p:Poly; divisor:bigint}
+// The integer-only tutor also emits Lean certificates. Only the evaluation
+// path opts in to numeric TeX fractions, never division by a variable.
 function parse(raw:string) {
-  const s=explicit(raw)
+  return parseScaledPolynomial(raw, false).p
+}
+export function parseScaledPolynomial(raw:string, fractions=true):ScaledPolynomial {
+  if(raw.length>320)throw Error("length")
+  const s=explicit(raw).replace(/\}(?=x|\()/g,"}*")
+  function product(a:ScaledPolynomial,b:ScaledPolynomial):ScaledPolynomial {
+    return {p:mul(a.p,b.p),divisor:a.divisor*b.divisor}
+  }
   let i=0
-  function factor():Poly {
-    let p:Poly
+  function factor():ScaledPolynomial {
+    let p:Poly, divisor=1n
     if(s[i]==="(") {
       i++
-      p=sum()
+      const group=sum()
+      p=group.p
+      divisor=group.divisor
       if(s[i++]!==")") throw Error("paren")
     } else if(s[i]==="x") {i++;p=[0n,1n]}
+    else if(fractions && s[i]==="\\") {
+      const f=/^\\d?frac\{([+-]?\d{1,12})\}\{([+-]?\d{1,12})\}/.exec(s.slice(i))
+      if(!f) throw Error("fraction")
+      i+=f[0].length
+      divisor=BigInt(f[2]!)
+      if(!divisor) throw Error("zero denominator")
+      p=[BigInt(f[1]!)*(divisor<0n?-1n:1n)]
+      if(divisor<0n) divisor=-divisor
+    }
     else {
       const n=s.slice(i).match(/^\d{1,12}/)?.[0]
       if(!n) throw Error("term")
@@ -34,22 +55,29 @@ function parse(raw:string) {
       const k=s.slice(++i).match(/^(?:1[0-2]|[1-9])(?!\d)/)?.[0]
       if(!k) throw Error("exponent")
       i+=k.length
+      divisor **= BigInt(k)
       const base=p
       for(let j=1;j<Number(k);j++) p=mul(p,base)
     }
-    if(p.some(x=>x>10n**80n||x< -(10n**80n)))throw Error("size")
-    return p
+    if(divisor>10n**80n||p.some(x=>x>10n**80n||x< -(10n**80n)))throw Error("size")
+    return {p,divisor}
   }
-  function sum():Poly {
-    let p=[0n]
+  function sum():ScaledPolynomial {
+    let p=[0n], divisor=1n
     do {
       const sign=s[i]==="-"?-1n:1n
       if(s[i]==="-"||s[i]==="+")i++
       let term=factor()
-      while(s[i]==="*"){i++;term=mul(term,factor())}
-      p=add(p,term,sign)
+      while(s[i]==="*"){i++;term=product(term,factor())}
+      if(divisor===term.divisor) p=add(p,term.p,sign)
+      else {
+        const common=gcd(divisor,term.divisor)
+        const scale=term.divisor/common
+        p=add(p.map(c=>c*scale),term.p,sign*(divisor/common))
+        divisor*=scale
+      }
     }while(s[i]==="+"||s[i]==="-")
-    return p
+    return {p,divisor}
   }
   const result=sum()
   if(i!==s.length)throw Error("suffix")
@@ -68,6 +96,7 @@ const diff=(p:Poly)=>p.slice(1).map((v,i)=>v*BigInt(i+1))
 const scale=360360n // lcm(1,...,13)
 const primitive=(p:Poly)=>[0n,...p.map((v,i)=>v*scale/BigInt(i+1))]
 const value=(p:Poly,x:bigint)=>p.reduceRight((s,v)=>s*x+v,0n)
+export {parse as parsePolynomial, format as formatPolynomial, diff, primitive, scale as primitiveScale};
 const starts=[
  /^(?:(?:hãy |cho mình )?(?:(?:tính|tìm|lấy) )?đạo hàm(?: theo x)?(?: của)?|differentiate(?: with respect to x)?|(?:(?:find|compute|calculate) )?(?:the )?derivative of)\s*/u,
  /^(?:(?:hãy |cho mình )?(?:(?:tính|tìm|lấy|họ) )?nguyên hàm(?: của)?|integrate(?: with respect to x)?|(?:(?:find|compute|calculate) )?(?:an? |the )?(?:antiderivative|primitive|indefinite integral) of)\s*/u,

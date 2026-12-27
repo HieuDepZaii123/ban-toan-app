@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { createPortal } from "react-dom";
 import { A } from "../lib/route.tsx";
 import { useRoute } from "../lib/useRoute.ts";
@@ -34,12 +34,24 @@ export function QuickSearch() {
   const results = found.key === foundKey ? found.rows : [];
   const loading = open && trimmed !== "" && found.key !== foundKey;
   const opener = useRef<HTMLButtonElement>(null);
+  const restoreFocus = useRef<HTMLElement | null>(null);
   const input = useRef<HTMLInputElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const dialogId = useId();
 
-  const show = useCallback(() => setOpen(true), []);
+  const show = useCallback(() => {
+    const current = document.activeElement;
+    if (panel.current) {
+      input.current?.focus();
+      return;
+    }
+    restoreFocus.current = current instanceof HTMLElement && current !== document.body ? current : opener.current;
+    setOpen(true);
+  }, []);
   const close = useCallback(() => {
     setOpen(false);
-    opener.current?.focus();
+    (restoreFocus.current?.isConnected ? restoreFocus.current : opener.current)?.focus();
+    restoreFocus.current = null;
   }, []);
 
   useEffect(() => {
@@ -64,7 +76,24 @@ export function QuickSearch() {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
+        event.stopPropagation();
         close();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const focusable = panel.current?.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      );
+      if (!focusable?.length) return;
+      const first = focusable[0]!;
+      const last = focusable[focusable.length - 1]!;
+      const active = document.activeElement;
+      if (event.shiftKey && (active === first || !panel.current?.contains(active))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (active === last || !panel.current?.contains(active))) {
+        event.preventDefault();
+        first.focus();
       }
     };
     document.addEventListener("keydown", onKey);
@@ -93,12 +122,12 @@ export function QuickSearch() {
   }, [open, trimmed, lang, foundKey]);
 
   const onInputKey = (event: ReactKeyboardEvent<HTMLInputElement>) => {
-    if (event.key === "ArrowDown") {
+    if (event.nativeEvent.isComposing) return;
+    if ((event.key === "ArrowDown" || event.key === "ArrowUp") && results.length) {
       event.preventDefault();
-      setActive((value) => (results.length === 0 ? 0 : (value + 1) % results.length));
-    } else if (event.key === "ArrowUp") {
-      event.preventDefault();
-      setActive((value) => (results.length === 0 ? 0 : (value - 1 + results.length) % results.length));
+      const next = (active + (event.key === "ArrowDown" ? 1 : -1) + results.length) % results.length;
+      setActive(next);
+      document.getElementById("quick-result-" + next)?.scrollIntoView?.({block:"nearest"});
     } else if (event.key === "Enter" && results[active]) {
       event.preventDefault();
       const href = results[active]!.href;
@@ -115,7 +144,9 @@ export function QuickSearch() {
         className="head-btn quick-search-trigger"
         title={t(ui, "Tìm kiếm", "Search")}
         aria-label={t(ui, "Tìm kiếm (nhấn / hoặc Ctrl+K)", "Search (press / or Ctrl+K)")}
+        aria-haspopup="dialog"
         aria-expanded={open}
+        aria-controls={open ? dialogId : undefined}
         aria-keyshortcuts="/ Control+K Meta+K"
         onClick={show}
       >
@@ -127,8 +158,8 @@ export function QuickSearch() {
       {open
         ? createPortal(
             <div className="quick-search-layer">
-              <div className="quick-search-backdrop" onPointerDown={close} aria-hidden="true" />
-              <div className="quick-search-panel" role="dialog" aria-modal="true" aria-label={t(ui, "Tìm kiếm", "Search")}>
+              <div className="quick-search-backdrop" onPointerDown={event=>{event.preventDefault();close();}} aria-hidden="true" />
+              <div className="quick-search-panel" ref={panel} id={dialogId} role="dialog" aria-modal="true" aria-label={t(ui, "Tìm kiếm", "Search")}>
                 <form className="quick-search-field" role="search" onSubmit={(event) => event.preventDefault()}>
                   <span aria-hidden="true">⌕</span>
                   <input
@@ -145,7 +176,16 @@ export function QuickSearch() {
                       {t(ui, "Xóa", "Clear")}
                     </button>
                   ) : null}
+                  <button type="button" className="quick-dismiss" onClick={close}
+                    aria-label={ui==="fr"?"Fermer":ui==="ja"?"閉じる":t(ui,"Đóng","Close")}>
+                    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+                      <path d="M3 3L15 15M3 15L15 3" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                    </svg>
+                  </button>
                 </form>
+                <span className="sr" role="status" aria-atomic="true">
+                  {results[active] ? (active+1)+" / "+results.length+" · "+resultTitle(results[active],lang) : ""}
+                </span>
 
                 {!query.trim() ? (
                   <div className="quick-suggest">

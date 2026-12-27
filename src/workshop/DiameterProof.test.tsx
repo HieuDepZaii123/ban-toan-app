@@ -1,10 +1,11 @@
-import {expect,test} from "vitest";
+import {expect,test,vi} from "vitest";
 import {render,screen,fireEvent} from "@testing-library/react";
 import {setLang} from "../lib/store.ts";
 import {BoardProof} from "./FreeFigure.tsx";
 import {derive} from "./linkedFigures.ts";
 
 test("changing a point clears the diameter proof and reveals the degenerate segment",async()=>{
+  const errors = vi.spyOn(console, "error");
   setLang("vi");
   const A={x:1,y:2},B={x:7,y:4};
   const {C,D,O}=derive("square",[A,B])!;
@@ -35,4 +36,5 @@ test("changing a point clears the diameter proof and reveals the degenerate segm
   expect(screen.queryByText("Vì sao dựng thêm?")).toBeNull();
   expect(screen.queryByText(/Đã hoàn thành ba bước/)).toBeNull();
   expect(screen.getByText(/Tách hai điểm/)).toBeVisible();
+  expect(errors.mock.calls.some(args => String(args[0]).includes("same key"))).toBe(false);
 });

@@ -77,6 +77,13 @@
 .freeFigure .syntheticProof li:last-child { margin-bottom: 0; }
 .freeFigure .construction-body > section { min-width: 0; }
 .leanCheck { display: grid; gap: 8px; margin-block: 12px; }
+.leanCheck > * { min-width: 0; overflow-wrap: anywhere; }
+.leanCheck a[download] { display:inline-block; margin-block:5px; text-decoration:underline; color:var(--accent); }
+.writtenProof summary { color:var(--accent); cursor:pointer; font-weight:600; }
+.writtenProof .writtenRefs { color:var(--ink-soft); font-size:.9em; }
+.writtenProof .writtenLines { margin-block:4px; }
+.writtenProof .writtenLines li { padding:4px; border-bottom:1px solid var(--line); }
+.writtenProof .writtenLines li small { opacity:1; }
 .leanCheck label { font-weight: 600; }
 .leanResult { margin: 0; padding: 8px 12px; border-radius: 8px; background: var(--plot-bg); }
 .leanResult.proved { background: var(--accent-soft); color: var(--accent); }

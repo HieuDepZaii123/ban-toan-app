@@ -4,12 +4,16 @@ import type {IncomingMessage, ServerResponse} from "node:http";
 import {join, resolve} from "node:path";
 import {timingSafeEqual} from "node:crypto";
 import type {Plugin} from "vite";
-import {boardSource} from "../src/workshop/boardCertificate.ts";
+import {boardSources, boardSource} from "../src/workshop/boardCertificate.ts";
 import {BoardError, type BoardRequest, type BoardResult} from "../src/workshop/boardRequest.ts";
+import {proofKey} from "./boardProofKey.ts";
+import {checkedProofs} from "./boardProofs.generated.ts";
 export {boardSource};
 export type {BoardRequest, BoardResult};
 
 export class LeanUnavailable extends Error {}
+class LeanLimit extends LeanUnavailable {}
+export class LeanBusy extends Error {}
 const maxBytes = 64 * 1024;
 const localHosts = /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i;
 const localAddresses = new Set(["127.0.0.1","::1","::ffff:127.0.0.1"]);
@@ -21,19 +25,17 @@ function executable() {
   return existsSync(local) ? local : file;
 }
 
-// Do not expose a source-code endpoint. Only run code from boardSource.
-// Core Lean suffices, so there is no per-request Lake build or package download.
-export async function verifyBoard(data: BoardRequest): Promise<BoardResult> {
-  const {scope,source} = boardSource(data);
+function runLean(scope: BoardResult["scope"], source: string, timeout: number): Promise<BoardResult> {
   return new Promise((accept,reject) => {
     const proc = execFile(executable(),["-j1","-M640","-DwarningAsError=true","--stdin"],
-      {timeout: 18000,windowsHide:true,maxBuffer:2*1024*1024,encoding:"utf8"},
+      {timeout,windowsHide:true,maxBuffer:2*1024*1024,encoding:"utf8"},
       (error,out,err) => {
         const transcript = out + "\n" + err;
         if (error) {
-          if (error.code !== 1 || error.killed || error.signal ||
-              /heartbeats|stack overflow|out of memory|unknown module|failed to load|maximum number of ring steps/i.test(transcript))
-            reject(new LeanUnavailable("Lean unavailable or resource limit reached"));
+          if (error.killed || /heartbeats|stack overflow|out of memory|maximum number of (?:ring steps|case-splits)|maximum recursion depth/i.test(transcript))
+            reject(new LeanLimit("Lean resource limit reached"));
+          else if (error.code !== 1 || error.signal || /unknown module|failed to load/i.test(transcript))
+            reject(new LeanUnavailable("Lean unavailable"));
           else if (/\berror:/.test(transcript)) accept({scope,verified:false});
           else reject(new LeanUnavailable("Incomplete Lean output"));
           return;
@@ -48,6 +50,28 @@ export async function verifyBoard(data: BoardRequest): Promise<BoardResult> {
     proc.stdin?.on("error",() => reject(new LeanUnavailable("Cannot send certificate")));
     proc.stdin?.end(source,"utf8");
   });
+}
+
+// Do not expose a source-code endpoint. Only run code from boardSource.
+// Core Lean suffices, so there is no per-request Lake build or package download.
+// If a general construction certificate exceeds the solver budget, retry with
+// the exact-coordinate snapshot and report that narrower scope honestly.
+export async function verifyBoard(data: BoardRequest): Promise<BoardResult> {
+  return verifyCandidates(boardSources(data));
+}
+
+async function verifyCandidates([first, fallback]: ReturnType<typeof boardSources>): Promise<BoardResult> {
+  if (!first) throw new LeanUnavailable("No usable certificate");
+  // Reserve part of the upstream/client timeout for a small numeric retry.
+  const deadline = Date.now() + 22000;
+  try {
+    return await runLean(first.scope, first.source, fallback ? 18000 : 21000);
+  } catch (error) {
+    if (!(error instanceof LeanLimit) || !fallback) throw error;
+    const remaining = deadline - Date.now();
+    if (remaining <= 0) throw error;
+    return runLean(fallback.scope, fallback.source, remaining);
+  }
 }
 
 class PayloadTooLarge extends Error {}
@@ -108,7 +132,8 @@ export function leanHandler(options: LeanHandlerOptions = {}) {
       const result = await verify(data);
       send(200,result);
     } catch(error) {
-      if (error instanceof LeanUnavailable) send(503,{error:"unavailable"});
+      if (error instanceof LeanBusy) send(429);
+      else if (error instanceof LeanUnavailable) send(503,{error:"unavailable"});
       else if (error instanceof PayloadTooLarge) send(413);
       else if (error instanceof BoardError) send(400,{error:error.issue});
       else if (error instanceof SyntaxError) send(400);
@@ -117,30 +142,57 @@ export function leanHandler(options: LeanHandlerOptions = {}) {
   };
 }
 
+// Run validation and regenerate the full Lean statement before any lookup.
+// Never use an old proof for a coordinate check or to overrule a live verdict.
+function catalogResult(kind: string, [first]: ReturnType<typeof boardSources>): BoardResult {
+  if (first?.scope === "construction" && first.construction &&
+      checkedProofs.has(proofKey(first.construction, kind, first.source))) {
+    return {scope:"construction", verified:true, via:"catalog"};
+  }
+  throw new LeanUnavailable();
+}
+
 // Fixed server-side address only. The browser cannot choose the upstream,
 // provide code, control authentication, or force network redirects.
 export function hostedVerifier(url?: string, token?: string) {
   return async (data: BoardRequest): Promise<BoardResult> => {
-    const {scope} = boardSource(data);
+    const candidates = boardSources(data);
+    const fallback = () => catalogResult(data.kind, candidates);
     if (!url) {
-      if (process.env.VERCEL && !process.env.LEAN_BIN_DIR) throw new LeanUnavailable();
-      return verifyBoard(data);
+      if (process.env.VERCEL && !process.env.LEAN_BIN_DIR) return fallback();
+      try {
+        return await verifyCandidates(candidates);
+      } catch (error) {
+        if (error instanceof LeanUnavailable) return fallback();
+        throw error;
+      }
     }
+    if (!token || !URL.canParse(url)) throw new LeanUnavailable();
+    const target = new URL(url);
+    if (target.username || target.password ||
+        (target.protocol !== "https:" && !(target.protocol === "http:" && localHosts.test(target.host))))
+      throw new LeanUnavailable();
+    let response: Response;
     try {
-      const target = new URL(url);
-      if (!token || target.username || target.password ||
-          (target.protocol !== "https:" && !(target.protocol === "http:" && localHosts.test(target.host))))
-        throw new LeanUnavailable();
-      const response = await fetch(target,{
-        method:"POST",redirect:"error",signal:AbortSignal.timeout(21000),
+      response = await fetch(target,{
+        method:"POST",redirect:"error",signal:AbortSignal.timeout(24000),
         headers:{"Content-Type":"application/json",Authorization:"Bearer " + token},
         body:JSON.stringify(data),
       });
-      if (!response.ok || !response.headers.get("content-type")?.startsWith("application/json")) throw new LeanUnavailable();
-      const result = await response.json() as Partial<BoardResult>;
-      if (result?.scope !== scope || typeof result.verified !== "boolean") throw new LeanUnavailable();
-      return {scope,verified:result.verified};
-    } catch {throw new LeanUnavailable()}
+    } catch {
+      return fallback();
+    }
+    if (response.status === 429) throw new LeanBusy();
+    if (response.status >= 500) return fallback();
+    if (!response.ok || !response.headers.get("content-type")?.startsWith("application/json")) throw new LeanUnavailable();
+    const result: Partial<BoardResult> | null = await response.json().catch(() => null);
+    // The worker must report an actual attempt at one of these certificates.
+    // An invalid reply is not an outage and cannot be upgraded to a success.
+    if (!result || typeof result.verified !== "boolean" || result.via !== undefined)
+      throw new LeanUnavailable();
+    const match = candidates.find(candidate => candidate.scope === result.scope);
+    if (!match) throw new LeanUnavailable();
+    return {scope:match.scope, verified:result.verified};
   };
 }
 

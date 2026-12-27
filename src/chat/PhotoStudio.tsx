@@ -170,7 +170,24 @@ function CameraSession({ onShot, onLibrary, onClose, facing, onSwitch, onRetry }
     const devices = navigator.mediaDevices;
     let live = true;
     let media: MediaStream | null = null;
-    const ended = () => { if (live) setFailure("none"); };
+    // Detach before showing an error. React may run passive cleanup after the
+    // error screen is already visible. A later rejection must not stop a retry.
+    const release = () => {
+      if (!live) return;
+      live = false;
+      if (shotTimer.current !== null) window.clearTimeout(shotTimer.current);
+      videoEl.removeEventListener("error", ended);
+      media?.getVideoTracks()[0]?.removeEventListener?.("ended", ended);
+      if (videoEl.srcObject === media) videoEl.srcObject = null;
+      media?.getTracks().forEach((item) => item.stop());
+    };
+    const fail = (reason: "denied" | "none") => {
+      if (!live) return;
+      release();
+      setFailure(reason);
+    };
+    const ended = () => fail("none");
+    videoEl.addEventListener("error", ended);
     void Promise.resolve().then(async () => {
       if (!live) return;
       const stream = await devices.getUserMedia({ video: { facingMode: { ideal: facing }, width: { ideal: 2560 }, height: { ideal: 1440 } }, audio: false });
@@ -186,17 +203,10 @@ function CameraSession({ onShot, onLibrary, onClose, facing, onSwitch, onRetry }
         .catch(() => {});
       await videoEl.play();
     }).catch((error: unknown) => {
-      if (!live) return;
       const name = error instanceof DOMException ? error.name : "";
-      setFailure(!media && (name === "NotAllowedError" || name === "SecurityError") ? "denied" : "none");
+      fail(!media && (name === "NotAllowedError" || name === "SecurityError") ? "denied" : "none");
     });
-    return () => {
-      live = false;
-      if (shotTimer.current !== null) window.clearTimeout(shotTimer.current);
-      media?.getVideoTracks()[0]?.removeEventListener?.("ended", ended);
-      if (videoEl.srcObject === media) videoEl.srcObject = null;
-      media?.getTracks().forEach((item) => item.stop());
-    };
+    return release;
   }, [facing, failed]);
 
   useEffect(() => { if (ready) shutter.current?.focus(); }, [ready]);
@@ -258,7 +268,6 @@ function CameraSession({ onShot, onLibrary, onClose, facing, onSwitch, onRetry }
           ref={video}
           muted
           playsInline
-          onError={() => setFailure("none")}
           className={facing === "user" ? "is-mirror" : undefined}
           onLoadedData={(event) => {
             setSize({ width: event.currentTarget.videoWidth, height: event.currentTarget.videoHeight });

@@ -1,11 +1,12 @@
 import { appliedLayers } from "./fieldwork/appliedLayers.ts";
 import { markets } from "./markets.ts";
+import { tradingUnits } from "./trading/curriculum.ts";
 import { statisticsPractice } from "./statisticsPractice.ts";
 import { programLayer } from "./programmingLessons.ts";
 import type { ScienceId } from "./catalog.ts";
 import { models, type ModelLesson } from "./modelLessons.ts";
 
-type ScienceDrill = { q: string; answer: string; steps: string[]; qEn?: string; answerEn?: string; stepsEn?: string[] };
+type ScienceDrill = { q: string; answer: string; steps: string[]; qEn?: string; answerEn?: string; stepsEn?: string[]; tradingId?: string };
 export type ScienceLayer = { bits: string[]; bitsEn?: string[]; code?: string; drill: ScienceDrill; extraDrills?: ScienceDrill[]; models?: ModelLesson[] };
 type ScienceLesson = { basic: ScienceLayer; exam: ScienceLayer; adv: ScienceLayer };
 
@@ -386,7 +387,7 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
         stepsEn: ["Use NAV as the denominator.", "(51 − 50)/50 = 0.02 > 0."],
         answer: "Premium 2%.",
         answerEn: "2% premium.",
-      }, ...markets.basic.map(topic => topic.drill)],
+      }, ...markets.basic.map(topic => topic.drill), ...tradingUnits.basic.map(topic => topic.drill)],
       drill: {
         q: "Với các số liệu giả định trên, khoản chi bằng 2,4 triệu chiếm bao nhiêu phần trăm thu nhập 12 triệu?",
         answer: "$20\\%$",
@@ -414,7 +415,7 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
         stepsEn: ["The price is below par.", "The discount is 200 × 0.06 = 12. Subtract 12 from 200."],
         answer: "188 đơn vị tiền.",
         answerEn: "188 monetary units.",
-      }, ...markets.exam.map(topic => topic.drill)],
+      }, ...markets.exam.map(topic => topic.drill), ...tradingUnits.exam.map(topic => topic.drill)],
       drill: {
         q: "Gửi giả định 50 triệu đồng với lãi kép 4% mỗi năm trong 2 năm, không nộp thêm hoặc rút tiền. Số dư là bao nhiêu?",
         answer: "54,08 triệu đồng",
@@ -432,6 +433,12 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
         "Ví dụ VN30 · Liệu chọn 10 mã điểm cao có tốt hơn chia đều vốn cho cả 30 mã? Sau đóng cửa 30/10/2026, dùng rổ HOSE khi đó và dữ liệu ngày SSI, đối chiếu DNSE. Cả hai nguồn cho cùng 10 mã theo thứ tự VPB, HDB, TCB, MCH, BSR, ACB, VJC, VCB, MSN, BID.",
         "Chấm bốn tiêu chí theo thứ tự sau. Động lượng (35%) lấy giá đóng cửa 01/10 chia cho 04/05 rồi trừ 1. Rủi ro giảm (25%) lấy căn bậc hai của trung bình bình phương phần âm của 63 lợi suất ngày, tính ngày không giảm bằng 0. Độ đều (25%) là tỷ lệ phiên tăng trong 63 phiên. Thanh khoản (15%) dùng trung vị khối lượng 20 phiên thay cho giá trị khớp lệnh, nên có thể ưu ái cổ phiếu giá thấp.",
         "Xếp từng tiêu chí từ 1 (kém nhất) đến 30 (tốt nhất), đồng hạng lấy hạng trung bình. Chỉ rủi ro giảm là càng thấp càng tốt. Quy đổi hạng h thành 100 × (h − 1)/29 rồi cộng theo trọng số. VPB có các hạng 28, 19, 26,5 và 25, đạt 82,5/100 nhưng giá từ mở cửa 02/11 đến đóng cửa 30/11 giảm từ 22,70 xuống 20,45, tức giảm 9,91%. Điểm xếp hạng không cho biết xác suất thắng.",
+        "Quỹ gom tiền của nhiều nhà đầu tư để nắm giữ nhiều tài sản theo quy tắc công khai. Giá trị tài sản ròng trên mỗi đơn vị (NAV/đơn vị) bằng (tổng tài sản − nợ phải trả) chia cho số đơn vị đang lưu hành; trả giá cao hơn NAV nghĩa là trả nhiều hơn giá trị tài sản nhận được.",
+        "Quản lý quỹ bắt đầu bằng mục tiêu và ràng buộc: lợi suất kỳ vọng, mức sụt giảm tối đa chịu được, thời gian giữ vốn và nhu cầu rút tiền. Khi hai mục tiêu mâu thuẫn, hãy nêu rõ đánh đổi thay vì tìm công thức thần kỳ.",
+        "Với tỷ trọng $w_i$ và lợi suất $R_i$, lợi suất danh mục là $R_p=\\sum_i w_iR_i$ với $\\sum_i w_i=1$. Phương sai là $\\sigma_p^2=\\sum_i\\sum_j w_iw_j\\sigma_{ij}$, trong đó $\\sigma_{ij}=\\rho_{ij}\\sigma_i\\sigma_j$. Khi tương quan nhỏ hơn $1$, rủi ro danh mục thấp hơn tổng rủi ro từng phần: đó là lợi ích của đa dạng hóa, không phải lời hứa không lỗ.",
+        "Tái cân bằng đưa tỷ trọng về mức mục tiêu: bán bớt tài sản tăng giá, mua thêm tài sản giảm giá. Làm mỗi ngày dễ tốn phí và thuế; nhiều quỹ dùng dải ngưỡng, chỉ tái cân bằng khi tỷ trọng lệch quá vài điểm phần trăm hoặc đến lịch định kỳ.",
+        "Đo hiệu quả bằng tỷ lệ Sharpe $S=(R_p-R_f)/\\sigma_p$ với $\\sigma_p>0$, cùng kỳ và cùng đơn vị với lãi suất phi rủi ro $R_f$. So thêm với chuẩn tham chiếu qua lợi suất vượt chuẩn, sai số bám sát và mức sụt giảm tối đa. Một năm vượt chuẩn chưa chứng minh kỹ năng quản lý.",
+        "Phí quản lý, phí giao dịch, chênh lệch giá mua bán và trượt giá làm giảm lợi suất ròng. Phí $1\\%$ mỗi năm trông nhỏ, nhưng trừ đều trên số dư qua nhiều năm làm tài sản cuối kỳ thấp hơn đáng kể; luôn đọc tổng chi phí trước khi so sánh hai quỹ.",
       ],
       bitsEn: [
         "If annual inflation is $i$, the estimated present purchasing power of a future balance $A$ after $t$ years is $A/(1+i)^t$.",
@@ -440,6 +447,12 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
         "VN30 case study · Can the top ten beat all thirty with equal weights in each portfolio? After the close on 30 Oct 2026, use the HOSE constituents then in force and daily SSI data cross-checked against DNSE. Both feeds rank VPB, HDB, TCB, MCH, BSR, ACB, VJC, VCB, MSN and BID in that order.",
         "Momentum (35%) divides the 1 Oct close by the 4 May close and subtracts one. Downside risk (25%) is the root mean square of 63 daily returns with nonnegative returns set to zero. Consistency (25%) is the fraction of those days with positive returns. Liquidity (15%) uses median share volume over 20 sessions in place of traded value, which may favor lower-priced shares.",
         "Rank each factor from 1 (worst) to 30 (best), averaging ties. Only downside risk favors lower values. Convert rank h to 100 × (h − 1)/29 and take the weighted sum. VPB ranked 28, 19, 26.5 and 25 for a score of 82.5/100. Its price fell from 22.70 at the 2 Nov open to 20.45 at the 30 Nov close, a 9.91% loss. A rank score does not estimate win probability.",
+        "A fund pools money from many investors to hold a basket of assets under stated rules. Net asset value per unit (NAV per unit) equals (total assets − liabilities) divided by units outstanding; paying above NAV means paying more than the underlying assets are worth.",
+        "Fund management starts with objectives and constraints: expected return, tolerable drawdown, investment horizon, and liquidity needs. When two goals conflict, state the trade-off instead of hunting for a magic formula.",
+        "With weights $w_i$ and returns $R_i$, portfolio return is $R_p=\\sum_i w_iR_i$ with $\\sum_i w_i=1$. Variance is $\\sigma_p^2=\\sum_i\\sum_j w_iw_j\\sigma_{ij}$, where $\\sigma_{ij}=\\rho_{ij}\\sigma_i\\sigma_j$. When correlation is below $1$, portfolio risk is lower than the weighted sum of individual risks: that is diversification, not a promise against loss.",
+        "Rebalancing restores target weights: trim assets that rose and add to assets that fell. Doing it daily wastes fees and taxes; many funds use tolerance bands and rebalance only after a weight drifts several percentage points or on a fixed schedule.",
+        "Measure efficiency with the Sharpe ratio $S=(R_p-R_f)/\\sigma_p$ for $\\sigma_p>0$, using the same period and units as the risk-free rate $R_f$. Also compare with a benchmark through excess return, tracking error, and maximum drawdown. One year of beating a benchmark does not prove management skill.",
+        "Management fees, trading costs, bid-ask spreads, and slippage reduce net returns. A $1\\%$ annual fee looks small, but deducted from the balance year after year it noticeably lowers ending wealth; always read total costs before comparing two funds.",
       ],
       extraDrills: [{
         q: "Cùng một năm, danh mục lãi 12%, thị trường lãi 9%, lãi suất phi rủi ro 3%, β = 1,2. Tính alpha theo CAPM.",
@@ -462,6 +475,20 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
         stepsEn: ["Distinguish a rising stock from a portfolio beating its benchmark.", "Stocks share market shocks. We observed one portfolio period. Let d be the monthly net return of the ten minus that of the equal-weight thirty.", "Freeze the rules before testing unseen months with historical constituents and executable prices. Once enough data are available, resample consecutive monthly blocks to estimate a one-sided 95% lower bound for mean d."],
         answer: "Chưa đủ dữ liệu. H₀: E(d) ≤ 0. H₁: E(d) > 0. Chỉ bác bỏ H₀ ở mức 5% nếu cận dưới dương với phép kiểm định phù hợp.",
         answerEn: "Insufficient data. H₀: E(d) ≤ 0. H₁: E(d) > 0. Reject H₀ at 5% only if the lower bound is positive under a valid test.",
+      }, ...tradingUnits.adv.map(topic => topic.drill), {
+        q: "Hai tài sản có độ lệch chuẩn lợi suất đều $20\\%$ và tương quan $0{,}4$. Vốn chia đều $50/50$. Độ lệch chuẩn của danh mục gần bằng bao nhiêu?",
+        qEn: "Two assets each have a $20\\%$ return standard deviation and correlation $0.4$. With equal $50/50$ weights, what is the portfolio's approximate standard deviation?",
+        steps: ["Với trọng số và độ lệch chuẩn bằng nhau, $\\sigma_p^2=\\sigma^2(1+\\rho)/2$.", "Thay $\\sigma=0{,}2$ và $\\rho=0{,}4$ được $0{,}04\\cdot0{,}7=0{,}028$.", "Căn bậc hai xấp xỉ $0{,}1673$, tức $16{,}73\\%$."],
+        stepsEn: ["With equal weights and equal standard deviations, $\\sigma_p^2=\\sigma^2(1+\\rho)/2$.", "Substitute $\\sigma=0.2$ and $\\rho=0.4$ to get $0.04\\cdot0.7=0.028$.", "The square root is about $0.1673$, or $16.73\\%$."],
+        answer: "Khoảng $16{,}73\\%$.",
+        answerEn: "About $16.73\\%$.",
+      }, {
+        q: "Danh mục mục tiêu $60\\%$ cổ phiếu, $40\\%$ trái phiếu với tổng $100$ triệu đồng. Cổ phiếu tăng $20\\%$, trái phiếu giữ nguyên. Muốn về đúng $60/40$ thì chuyển bao nhiêu từ cổ phiếu sang trái phiếu?",
+        qEn: "A target $60\\%$ stock, $40\\%$ bond portfolio starts at $100$ million VND. Stocks rise $20\\%$ while bonds stay flat. How much must move from stocks to bonds to restore $60/40$?",
+        steps: ["Cổ phiếu thành $60\\cdot1{,}2=72$ triệu, trái phiếu vẫn $40$ triệu, tổng $112$ triệu.", "Phần cổ phiếu mục tiêu là $0{,}6\\cdot112=67{,}2$ triệu.", "Bán $72-67{,}2=4{,}8$ triệu cổ phiếu để mua trái phiếu, bỏ qua phí và thuế."],
+        stepsEn: ["Stocks become $60\\cdot1.2=72$ million and bonds stay at $40$ million, total $112$ million.", "The target stock value is $0.6\\cdot112=67.2$ million.", "Sell $72-67.2=4.8$ million of stocks to buy bonds, ignoring fees and taxes."],
+        answer: "$4{,}8$ triệu đồng.",
+        answerEn: "$4.8$ million VND.",
       }],
       drill: {
         q: "Số dư giả định 121 triệu đồng sau 2 năm; lạm phát 10% mỗi năm. Sức mua quy về hiện tại gần bằng bao nhiêu?",

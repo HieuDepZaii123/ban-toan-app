@@ -1,3 +1,4 @@
+import { functionScenes, sceneHref } from "../labs/functionScenes.ts";
 import { lazy, Suspense, useEffect, useMemo, useState, type ComponentType } from "react";
 import type { CardId } from "../content/cards.ts";
 import { streamName, topicById } from "../content/catalog.ts";
@@ -27,6 +28,7 @@ import { SangTao } from "./SangTao.tsx";
 import { titleFor, topicSimulations } from "../simulations/catalog.ts";
 import "../simulations/links.css";
 
+const CalculusApplications = lazy(() => import("./CalculusApplications.tsx"));
 const SimulationDesk = lazy(() => import("../simulations/SimulationDesk.tsx"));
 const FromZero = lazy(() => import("./zero/FromZero.tsx"));
 const Research = lazy(() => import("./Research.tsx").then((mod) => ({ default: mod.Research })));
@@ -75,7 +77,10 @@ export function TopicDesk({ id }: { id: string }) {
   const topic = topicById(id);
   const lang = useLang();
   const { search, go } = useRoute();
-  const tabParam = new URLSearchParams(search).get("tab");
+  const params = new URLSearchParams(search);
+  const tabParam = params.get("tab");
+  const scenes = functionScenes(id);
+  const selected = scenes.find(scene => scene.slug === params.get("hinh"));
   const tab = tabParam === "lam" || tabParam === "so" || tabParam === "nc" || tabParam === "mo-phong" ? tabParam : "hoc";
   const [pack, setPack] = useState<Loaded | null>(null);
   const [focus, setFocus] = useState(false);
@@ -108,9 +113,9 @@ export function TopicDesk({ id }: { id: string }) {
       return;
     }
     const title = tab === "mo-phong" && isCardId(topic.id)
-      ? titleFor(topic.id, lang) : lang === "en" ? topic.titleEn : topic.title;
+      ? selected?.[lang] ?? titleFor(topic.id, lang) : lang === "en" ? topic.titleEn : topic.title;
     document.title = `${title} · Bàn Toán`;
-  }, [topic, lang, tab]);
+  }, [topic, lang, tab, selected]);
 
   const ready = pack?.id === topic?.id ? pack : null;
   const lesson = ready?.lesson ?? null;
@@ -173,7 +178,22 @@ export function TopicDesk({ id }: { id: string }) {
       <main id="content">
         {tab === "mo-phong" && isCardId(topic.id) ? (
           <Suspense fallback={<p className="loading">{t(lang, "Đang mở mô phỏng…", "Opening simulation…")}</p>}>
-            <SimulationDesk id={topic.id}/>
+            {selected ? (
+              <section className="function-lab">
+                <A className="sim-link" href={`/t/${id}?tab=mo-phong`}>← {t(lang, "Các mô phỏng khác", "Other simulations")}</A>
+                {id === "limit"
+                  ? <LimitLab key={selected.slug} scene={selected.id} onScene={n => go(sceneHref(id, scenes[n]!.slug), "replace")} />
+                  : <DerivativeLab key={selected.slug} scene={selected.id} onScene={n => go(sceneHref(id, scenes[n]!.slug), "replace")} />}
+              </section>
+            ) : (
+              <>
+                {scenes.length > 0 && <nav className="chips" aria-label={t(lang, "Đồ thị hàm số", "Function graphs")}>
+                  {scenes.filter(scene => scene.section !== undefined).map(scene =>
+                    <A key={scene.slug} className="sim-link" href={sceneHref(id, scene.slug)}>{scene[lang]} →</A>)}
+                </nav>}
+                <SimulationDesk id={topic.id}/>
+              </>
+            )}
           </Suspense>
         ) : <DailyGoal />}
         {tab === "hoc" ? <TopicHandbookLinks topic={topic.id} /> : null}
@@ -197,6 +217,11 @@ export function TopicDesk({ id }: { id: string }) {
                 </>
               )}
               {topic.grade !== "university" && <AlgorithmDemo key={topic.id} topicId={topic.id} />}
+              {topic.id === "derivative" || topic.id === "integral" || topic.id === "calculus-advanced" ? (
+                <Suspense fallback={null}>
+                  <CalculusApplications key={topic.id} topicId={topic.id} />
+                </Suspense>
+              ) : null}
               <KnowledgeRead topicId={topic.id} />
               <DangHoc topicId={topic.id} />
               <LectureVideos topicId={topic.id} />

@@ -55,6 +55,7 @@ const labels: Record<string, [string, string]> = {
   "Correct!": ["Bravo !", "正解！"], "Not quite. Try again or open the hint below.": ["Essaie encore ou lis l’indice ci-dessous.", "もう一度試すか、下のヒントを見てみよう。"],
   "Your answer": ["Ta réponse", "あなたの答え"], "Number or fraction": ["Nombre ou fraction", "数または分数"],
   "Overview and details": ["Vue d’ensemble et détails", "概要と詳しい説明"],
+  "The story of this topic": ["L’histoire de ce thème", "この単元の物語"],
   "Opening this knowledge section…": ["Ouverture du cours…", "教材を開いています…"],
   "What it is.": ["Définition", "どんなもの？"], "What it is for.": ["Utilité", "何に使う？"],
   "Where it connects.": ["Liens avec les autres notions", "ほかの単元とのつながり"],

@@ -30,6 +30,7 @@ import type {
   Track,
   TrackStudy,
 } from "./fieldwork/index.ts";
+import { formatValue, matchesCheckpoint } from "./fieldwork/checkpoint.ts";
 import "./fieldwork.css";
 
 const ORDER: readonly Level[] = ["basic", "exam", "adv"];
@@ -40,26 +41,6 @@ function pick(pair: Pair, lang: "vi" | "en") {
 
 function asTrack(id: string): Track | undefined {
   return (tracks as readonly string[]).includes(id) ? (id as Track) : undefined;
-}
-
-/** True when the typed value matches within tolerance; accepts decimals and a/b fractions. */
-export function matchesCheckpoint(raw: string, value: number, tolerance = 0.001): boolean {
-  const text = raw.trim().replace(/,/g, ".");
-  if (!text) return false;
-  const fraction = text.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(-?\d+(?:\.\d+)?)$/);
-  if (fraction) {
-    const denominator = Number(fraction[2]);
-    if (!Number.isFinite(denominator) || denominator === 0) return false;
-    const got = Number(fraction[1]) / denominator;
-    return Math.abs(got - value) <= tolerance;
-  }
-  const got = Number(text);
-  return Number.isFinite(got) && Math.abs(got - value) <= tolerance;
-}
-
-function formatValue(value: number, lang: "vi" | "en") {
-  const rounded = Number.isInteger(value) ? value : Number(value.toPrecision(5));
-  return rounded.toLocaleString(lang === "en" ? "en-US" : "vi-VN", { maximumFractionDigits: 5 });
 }
 
 function Sources({ ids, ui, label }: { ids: readonly Source[]; ui: ReturnType<typeof useInterfaceLanguage>; label?: string }) {
@@ -124,7 +105,7 @@ export function CheckpointBox({ item, label, lang }: { item: Checkpoint; label: 
           <ol className="steps">
             {item.steps.map((step) => <li key={step[0]}><MathText text={pick(step, lang)} /></li>)}
           </ol>
-          <p><b>{t(ui, "Đáp số:", "Answer:")}</b> {formatValue(item.value, lang)}{unit ? ` ${unit}` : ""}</p>
+          <p><b>{t(ui, "Đáp số:", "Answer:")}</b> {formatValue(item.value, lang, item.tolerance)}{unit ? ` ${unit}` : ""}</p>
         </>
       )}
     </div>
@@ -162,7 +143,7 @@ function CaseView({
           aria-controls={bodyId}
           onClick={onToggle}
         >
-          <span className="fieldwork-caret" aria-hidden="true">{open ? "â–¾" : "â–¸"}</span>
+          <span className="fieldwork-caret" aria-hidden="true">{open ? "▾" : "▸"}</span>
           <MathText text={pick(entry.title, lang)} />
         </button>
       </h4>
@@ -179,7 +160,7 @@ function CaseView({
           <CheckpointBox item={item.practice} label={t(ui, "Tự kiểm tra", "Checkpoint")} lang={lang} />
           {item.code && (
             <details className="fieldwork-code">
-              <summary>{item.code.filename} Â· {t(ui, "kết quả in ra", "printed output")}: <code>{item.code.expected}</code></summary>
+              <summary>{item.code.filename} · {t(ui, "kết quả in ra", "printed output")}: <code>{item.code.expected}</code></summary>
               <pre className="code-block">{item.code.body}</pre>
             </details>
           )}

@@ -13,6 +13,7 @@
    - mục «cần nhớ»;
    - liên kết sang tờ khác;
    - các phép kiểm SymPy cho mọi số trong ví dụ.
+   - một câu chuyện ngắn song ngữ trong `src/content/knowledge/stories.ts`, gồm đúng hai đoạn: lợi ích khi học kiến thức đó và cách nối với công cụ trên Bàn Toán.
 
    Tiêu đề không có công thức. Khi đang soạn dở, chạy riêng `npx tsx scripts/knowledge.test.ts <id>`.
 7. `npm test` phải vẫn xanh. Nếu thêm hàm mới vào `src/lib/math.ts` thì thêm một khẳng định vào `scripts/check-math.ts`.

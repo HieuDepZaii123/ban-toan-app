@@ -9,7 +9,7 @@ export const derivativeLesson: Lesson = {
     { k: "vd", vi: R`Với $f(x)=x^2$ từ $1$ đến $1+h$: $\frac{(1+h)^2-1}{h}=2+h$. Cho $h\to 0$ được $f'(1)=2$.`, en: R`For $f(x)=x^2$ from $1$ to $1+h$: $\frac{(1+h)^2-1}{h}=2+h$. Sending $h\to 0$ gives $f'(1)=2$.` },
   ],
   exam: [
-    { k: "dinh", vi: R`$(x^n)'=nx^{n-1}$. Trên một đoạn đóng, giá trị lớn nhất nằm ở đầu mút hoặc tại điểm $f'(x)$ đổi dấu.`, en: R`$(x^n)'=nx^{n-1}$. On a closed interval the maximum is at an endpoint or where $f'(x)$ changes sign.` },
+    { k: "dinh", vi: R`$(x^n)'=nx^{n-1}$. Với hàm liên tục trên đoạn đóng, so sánh giá trị ở hai đầu mút, điểm dừng và các điểm trong đoạn không có đạo hàm.`, en: R`$(x^n)'=nx^{n-1}$. For a continuous function on a closed bounded interval, compare endpoints, stationary points and interior points without a derivative.` },
     { k: "vd", vi: R`Ném lên: $h=20t-5t^2$, vận tốc $v=20-10t$. Đỉnh khi $v=0$, tức $t=2$, và $h(2)=20$.`, en: R`A throw: $h=20t-5t^2$, velocity $v=20-10t$. The top is where $v=0$, so $t=2$, and $h(2)=20$.` },
     { k: "loi", vi: R`Với $y=x^3$ có $y'(0)=0$, nhưng $y(-1)=-1$ và $y(1)=1$: hàm vẫn tăng, nên đó không phải cực trị.`, en: R`For $y=x^3$, $y'(0)=0$, but $y(-1)=-1$ and $y(1)=1$: the function still increases, so this is not an extremum.` },
     { k: "kiem", vi: R`Với $y=x^3-3x$, $y'=3x^2-3=0$ tại $x=\pm 1$. Ta có $y(-1)=2$ và $y(1)=-2$.`, en: R`For $y=x^3-3x$, $y'=3x^2-3=0$ at $x=\pm 1$. We get $y(-1)=2$ and $y(1)=-2$.` },

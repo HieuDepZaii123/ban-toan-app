@@ -108,6 +108,21 @@ pub(super) static PROBABILITYADVANCEDKNOWLEDGE: Node = Object(&[
                     ("kind", Text("vi-du")),
                     ("text", Text("Với $X\\sim \\operatorname{Bin}(4,0{,}5)$, ta có $P(X=2)=\\binom{4}{2}(0{,}5)^4=6/16=3/8$.")),
                 ]),
+                Object(&[
+                    ("kind", Text("cong-thuc")),
+                    ("title", Text("Hàm phân phối tích lũy nhị thức")),
+                    ("text", Text("Với $X\\sim\\operatorname{Bin}(n,p)$, hàm phân phối tích lũy là $F(k)=P(X\\le k)=\\sum_{i=0}^{k}\\binom{n}{i}p^i(1-p)^{n-i}$. Từ đó $P(X\\ge k)=1-F(k-1)$, công thức hữu ích cho câu hỏi «ít nhất $k$ lần thành công». Điều kiện vẫn là $n$ phép thử Bernoulli độc lập cùng xác suất $p$.")),
+                ]),
+                Object(&[
+                    ("kind", Text("tinh-chat")),
+                    ("title", Text("Xấp xỉ chuẩn của phân phối nhị thức")),
+                    ("text", Text("Khi $np\\ge5$ và $n(1-p)\\ge5$, phân phối của $X\\sim\\operatorname{Bin}(n,p)$ xấp xỉ chuẩn có trung bình $np$ và phương sai $np(1-p)$, nên $Z=\\frac{X-np}{\\sqrt{np(1-p)}}$ gần chuẩn tắc. Với xác suất trên một khoảng rời rạc, hiệu chỉnh liên tục bằng cách thay $X\\le k$ bởi $X<k+\\frac{1}{2}$ giúp xấp xỉ tốt hơn.")),
+                ]),
+                Object(&[
+                    ("kind", Text("vi-du")),
+                    ("title", Text("Tính xác suất tích lũy nhị thức")),
+                    ("text", Text("Tung $10$ lần đồng xu cân đối, $X\\sim\\operatorname{Bin}\\left(10,\\frac{1}{2}\\right)$. Xác suất có không quá $1$ lần ngửa là $F(1)=\\frac{1}{1024}+\\frac{10}{1024}=\\frac{11}{1024}$, nên xác suất có ít nhất $2$ lần ngửa là $1-\\frac{11}{1024}=\\frac{1013}{1024}$. Kỳ vọng là $5$ và phương sai là $\\frac{5}{2}$.")),
+                ]),
             ])),
         ]),
         Object(&[
@@ -208,6 +223,96 @@ pub(super) static PROBABILITYADVANCEDKNOWLEDGE: Node = Object(&[
                 ]),
             ])),
         ]),
+        Object(&[
+            ("title", Text("Hàm phân phối, mật độ và phân vị")),
+            ("items", List(&[
+                Object(&[
+                    ("kind", Text("dinh-nghia")),
+                    ("title", Text("Hàm phân phối tích lũy (CDF)")),
+                    ("text", Text("Hàm phân phối tích lũy của biến ngẫu nhiên $X$ là $F(x)=P(X\\le x)$ cho mọi số thực $x$. Hàm này không giảm, liên tục phải và có giới hạn $0$ khi $x\\to-\\infty$, $1$ khi $x\\to+\\infty$. Mọi xác suất khoảng đều đọc được từ CDF: $P(a<X\\le b)=F(b)-F(a)$ và $P(X>a)=1-F(a)$.")),
+                ]),
+                Object(&[
+                    ("kind", Text("cong-thuc")),
+                    ("title", Text("CDF rời rạc và liên tục")),
+                    ("text", Text("Nếu $X$ rời rạc với hàm khối $p(k)$ thì $F(x)=\\sum_{k\\le x}p(k)$ là hàm bậc thang, nhảy tại các giá trị có xác suất dương. Nếu $X$ liên tục với mật độ $f$ thì $F(x)=\\int_{-\\infty}^{x}f(t)\\,dt$ là hàm liên tục, và $F'(x)=f(x)$ tại mọi điểm mà $f$ liên tục.")),
+                ]),
+                Object(&[
+                    ("kind", Text("dinh-nghia")),
+                    ("title", Text("Hàm mật độ xác suất (PDF)")),
+                    ("text", Text("Hàm mật độ xác suất $f$ của biến liên tục thỏa $f(x)\\ge0$ và $\\int_{-\\infty}^{\\infty}f(x)\\,dx=1$. Xác suất không phải là giá trị của mật độ tại một điểm, mà là diện tích dưới đường mật độ trên một khoảng: $P(a\\le X\\le b)=\\int_a^b f(x)\\,dx$. Vì vậy $f(x)$ có thể lớn hơn $1$ mà vẫn là mật độ hợp lệ.")),
+                ]),
+                Object(&[
+                    ("kind", Text("dinh-nghia")),
+                    ("title", Text("Phân vị và hàm ngược CDF")),
+                    ("text", Text("Với $0<p<1$, phân vị bậc $p$ là $Q(p)=\\inf\\{x:F(x)\\ge p\\}$. Khi $F$ liên tục và tăng nghiêm ngặt thì $Q=F^{-1}$ và $F(Q(p))=p$. Trung vị là $Q(0{,}5)$, các tứ phân vị là $Q(0{,}25)$ và $Q(0{,}75)$; nếu $F$ có bậc thang thì dùng định nghĩa infimum thay vì tìm nghiệm $F(x)=p$, vì nghiệm có thể không tồn tại.")),
+                ]),
+                Object(&[
+                    ("kind", Text("cong-thuc")),
+                    ("title", Text("Phân vị của phân phối chuẩn")),
+                    ("text", Text("Nếu $X\\sim N(\\mu,\\sigma^2)$ thì $F(x)=\\Phi\\left(\\frac{x-\\mu}{\\sigma}\\right)$ và $Q(p)=\\mu+\\sigma\\Phi^{-1}(p)$ với $\\sigma>0$. Các mốc thường dùng là $\\Phi^{-1}(0{,}5)=0$, $\\Phi^{-1}(0{,}975)\\approx1{,}96$ và $\\Phi^{-1}(0{,}995)\\approx2{,}576$, nền tảng của khoảng tin cậy và kiểm định giả thuyết.")),
+                ]),
+                Object(&[
+                    ("kind", Text("cach-lam")),
+                    ("title", Text("Tính xác suất qua CDF")),
+                    ("text", Text("Xác định đúng dạng biến rời rạc hay liên tục, viết $F(x)$ theo công thức của phân phối đó, rồi biến mọi câu hỏi về hiệu hai giá trị của $F$. Với biến chuẩn, chuẩn hóa đầu mút bằng $z=\\frac{x-\\mu}{\\sigma}$ trước khi tra $\\Phi$; vẽ sơ đồ khoảng cần tính để tránh nhầm dấu bất đẳng thức.")),
+                ]),
+                Object(&[
+                    ("kind", Text("vi-du")),
+                    ("title", Text("CDF của phân phối đều và mũ")),
+                    ("text", Text("Với $X\\sim U(0,10)$, $F(x)=\\frac{x}{10}$ trên $[0;10]$, nên $P(2<X\\le7)=\\frac{7}{10}-\\frac{2}{10}=\\frac{1}{2}$ và $Q(0{,}9)=9$. Với thời gian chờ mũ có tốc độ $r>0$, $F(x)=1-e^{-rx}$ khi $x\\ge0$, nên $P(X>t)=e^{-rt}$; ở $r=\\frac{1}{5}$ và $t=5$ ta được $e^{-1}\\approx0{,}368$.")),
+                ]),
+                Object(&[
+                    ("kind", Text("luu-y")),
+                    ("title", Text("Đọc đúng CDF ở điểm rời rạc")),
+                    ("text", Text("Với biến rời rạc, $P(X\\le k)=F(k)$ khác $P(X<k)=F(k^-)$ vì có nhảy tại $k$. Đừng dùng $F(k)$ thay cho $F(k^-)$ trong công thức $P(X\\ge k)=1-F(k^-)$; nếu tính nhầm thì chính giá trị $X=k$ bị loại hoặc được cộng hai lần.")),
+                ]),
+            ])),
+        ]),
+        Object(&[
+            ("title", Text("Kiểm định giả thuyết")),
+            ("items", List(&[
+                Object(&[
+                    ("kind", Text("dinh-nghia")),
+                    ("title", Text("Giả thuyết không và giả thuyết đối")),
+                    ("text", Text("Kiểm định giả thuyết bắt đầu từ giả thuyết không $H_0$, thường là «không có khác biệt» hay «tham số bằng giá trị chuẩn», và giả thuyết đối $H_1$ là điều muốn tìm bằng chứng. Chọn mức ý nghĩa $\\alpha$ trước khi tính, thường $0{,}05$ hoặc $0{,}01$. Bác bỏ $H_0$ không chứng minh $H_1$ đúng tuyệt đối, còn không bác bỏ không chứng minh $H_0$ đúng.")),
+                ]),
+                Object(&[
+                    ("kind", Text("dinh-nghia")),
+                    ("title", Text("Mức ý nghĩa, p-value và hai loại sai")),
+                    ("text", Text("Giá trị p là xác suất, giả sử $H_0$ đúng, nhận được thống kê kiểm định ít nhất cực đoan như dữ liệu quan sát. Bác bỏ $H_0$ khi $p\\le\\alpha$. Sai loại I là bác bỏ $H_0$ dù nó đúng, xác suất do $\\alpha$ kiểm soát; sai loại II là không bác bỏ $H_0$ dù nó sai. Giá trị p không phải xác suất $H_0$ đúng.")),
+                ]),
+                Object(&[
+                    ("kind", Text("cach-lam")),
+                    ("title", Text("Kiểm định z cho số trung bình")),
+                    ("text", Text("Khi độ lệch chuẩn tổng thể $\\sigma$ đã biết hoặc cỡ mẫu đủ lớn, kiểm định giá trị $\\mu_0$ dùng $Z=\\frac{\\bar x-\\mu_0}{\\sigma/\\sqrt n}$. Với $H_1:\\mu\\ne\\mu_0$ thì bác bỏ $H_0$ khi $|Z|>z_{1-\\alpha/2}$, trong đó $z_{0{,}975}\\approx1{,}96$ ở mức $5\\%$. Cần các quan sát độc lập và $\\sigma>0$.")),
+                ]),
+                Object(&[
+                    ("kind", Text("cach-lam")),
+                    ("title", Text("Kiểm định t cho số trung bình")),
+                    ("text", Text("Khi $\\sigma$ chưa biết, thay $\\sigma$ bằng độ lệch chuẩn mẫu $s$ và dùng $T=\\frac{\\bar x-\\mu_0}{s/\\sqrt n}$ có phân phối $t$ với $n-1$ bậc tự do nếu dữ liệu xấp xỉ chuẩn. Với hai mẫu độc lập có phương sai xấp xỉ bằng nhau, $t=\\frac{\\bar x_1-\\bar x_2}{s_p\\sqrt{1/n_1+1/n_2}}$ với $s_p^2=\\frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2}$ và $n_1+n_2-2$ bậc tự do.")),
+                ]),
+                Object(&[
+                    ("kind", Text("cach-lam")),
+                    ("title", Text("Kiểm định Chi-square")),
+                    ("text", Text("Kiểm định phù hợp so sánh tần số quan sát $O_i$ với tần số kỳ vọng $E_i$ bằng $\\chi^2=\\sum_{i=1}^{k}\\frac{(O_i-E_i)^2}{E_i}$, bậc tự do $k-1$, cần mọi $E_i$ đủ lớn, thường không nhỏ hơn $5$. Trên bảng liên bảng có $r$ hàng và $c$ cột, $E_{ij}=\\frac{O_{i\\cdot}O_{\\cdot j}}{n}$ và bậc tự do là $(r-1)(c-1)$ để kiểm định tính độc lập của hai biến phân loại.")),
+                ]),
+                Object(&[
+                    ("kind", Text("cach-lam")),
+                    ("title", Text("Kiểm định F về phương sai")),
+                    ("text", Text("Để so sánh phương sai của hai mẫu độc lập xấp xỉ chuẩn, dùng $F=\\frac{s_1^2}{s_2^2}$, đặt mẫu có phương sai lớn hơn lên tử, với bậc tự do $(n_1-1,\\,n_2-1)$; nếu hai tổng thể có cùng phương sai thì $F$ gần $1$. Đây là kiểm định F của hai phương sai, khác với thống kê $F=\\frac{MSG}{MSE}$ trong ANOVA so sánh ba nhóm trung bình trở lên.")),
+                ]),
+                Object(&[
+                    ("kind", Text("vi-du")),
+                    ("title", Text("Áp dụng kiểm định z và Chi-square")),
+                    ("text", Text("Một mẫu $n=100$ có $\\bar x=52$ và $\\sigma=10$; với $H_0:\\mu=50$ ta có $Z=\\frac{52-50}{10/\\sqrt{100}}=2$, vượt ngưỡng $1{,}96$ nên bác bỏ $H_0$ ở mức $5\\%$. Trong bảng liên bảng $2\\times2$, nếu một tần số kỳ vọng nhỏ hơn $5$ thì không dùng công thức $\\chi^2$ trên mà cần gộp nhóm hoặc dùng kiểm định chính xác của Fisher.")),
+                ]),
+                Object(&[
+                    ("kind", Text("luu-y")),
+                    ("title", Text("Điều kiện áp dụng và cách đọc p-value")),
+                    ("text", Text("Mỗi kiểm định có giả thiết riêng: z cần $\\sigma$ biết hoặc $n$ lớn, t cần dữ liệu gần chuẩn khi $n$ nhỏ, $\\chi^2$ cần tần số kỳ vọng đủ lớn, còn F rất nhạy với độ lệch khỏi phân phối chuẩn. Kết quả có ý nghĩa thống kê chưa chắc quan trọng trong thực tế, và chạy nhiều kiểm định cùng lúc làm tăng xác suất báo sai ít nhất một lần.")),
+                ]),
+            ])),
+        ]),
     ])),
     ("canNho", List(&[
         Text("Phân phối rời rạc có tổng xác suất bằng $1$; mật độ liên tục có tích phân toàn miền bằng $1$."),
@@ -218,6 +323,8 @@ pub(super) static PROBABILITYADVANCEDKNOWLEDGE: Node = Object(&[
         Text("Chuẩn hóa phân phối chuẩn bằng $Z=\\frac{X-\\mu}{\\sigma}$ khi $\\sigma>0$."),
         Text("Giữ dữ liệu quan sát cố định và thay đổi tham số để cực đại hóa hàm hợp lý. Với hàm hợp lý dương, lấy logarit không làm đổi tập điểm cực đại toàn cục."),
         Text("Khi có một lớp đúng và xác suất dự đoán cho lớp đó là $p>0$, mất mát entropy chéo dùng logarit tự nhiên bằng $-\\ln p$."),
+        Text("CDF $F(x)=P(X\\le x)$ tăng từ $0$ đến $1$; $P(a<X\\le b)=F(b)-F(a)$ và $Q(p)=F^{-1}(p)$ khi $F$ liên tục tăng nghiêm ngặt."),
+        Text("Giá trị p không phải xác suất $H_0$ đúng; chọn kiểm định z, t, $\\chi^2$ hay F theo giả thiết và cỡ mẫu, không theo kết quả mong muốn."),
     ])),
     ("lienQuan", List(&[
         Object(&[
@@ -238,10 +345,7 @@ pub(super) static PROBABILITYADVANCEDKNOWLEDGE: Node = Object(&[
         Object(&[("expr", Text("log(Rational(9,10))")), ("expect", Text("log(9)-log(10)"))]),
         Object(&[("expr", Text("Rational(85,100)-Rational(80,100)")), ("expect", Text("Rational(1,20)"))]),
         Object(&[("expr", Text("Rational(9,10)*Rational(8,10)*Rational(7,10)")), ("expect", Text("Rational(63,125)"))]),
-        Object(&[
-            ("expr", Text("Integer(0)*Rational(1,5) + Integer(1)*Rational(1,2) + Integer(2)*Rational(3,10)")),
-            ("expect", Text("Rational(11,10)")),
-        ]),
+        Object(&[("expr", Text("Integer(0)*Rational(1,5) + Integer(1)*Rational(1,2) + Integer(2)*Rational(3,10)")), ("expect", Text("Rational(11,10)"))]),
         Object(&[("expr", Text("Rational(17,10) - Rational(121,100)")), ("expect", Text("Rational(49,100)"))]),
         Object(&[("expr", Text("binomial(4,2)*Rational(1,16)")), ("expect", Text("Rational(3,8)"))]),
         Object(&[("expr", Text("Rational(14-10,2)")), ("expect", Text("2"))]),
@@ -249,5 +353,10 @@ pub(super) static PROBABILITYADVANCEDKNOWLEDGE: Node = Object(&[
         Object(&[("expr", Text("Integer(10)*Rational(1,2)*Rational(1,2)")), ("expect", Text("Rational(5,2)"))]),
         Object(&[("expr", Text("Rational(1,5)+Rational(1,2)+Rational(3,10)")), ("expect", Text("1"))]),
         Object(&[("expr", Text("Integer(3)*Rational(1,2)*Rational(1,2)")), ("expect", Text("Rational(3,4)"))]),
+        Object(&[("expr", Text("binomial(10,0)*Rational(1,2)**10 + binomial(10,1)*Rational(1,2)**10")), ("expect", Text("Rational(11, 1024)"))]),
+        Object(&[("expr", Text("1 - (binomial(10,0)*Rational(1,2)**10 + binomial(10,1)*Rational(1,2)**10)")), ("expect", Text("Rational(1013, 1024)"))]),
+        Object(&[("expr", Text("Rational(52-50, 10/sqrt(100))")), ("expect", Text("2"))]),
+        Object(&[("expr", Text("1 - exp(-Rational(1,5)*5)")), ("expect", Text("1 - exp(-1)"))]),
+        Object(&[("expr", Text("Rational(7,10) - Rational(2,10)")), ("expect", Text("Rational(1,2)"))]),
     ])),
 ]);

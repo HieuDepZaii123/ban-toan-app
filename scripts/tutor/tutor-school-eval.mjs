@@ -64,40 +64,53 @@ function leadingNumber(s) {
   if (m[5]) { const d = 10n ** BigInt(m[5].length); return { n: sign * BigInt(m[2] + m[5]), d, rest: m[6] ?? "" }; }
   return { n: sign * whole, d: 1n, rest: m[6] ?? "" };
 }
-function oldLeading(s) {
-  const m = /^(-?\d+)(?:\s*\/\s*(\d+)|,(\d+)|\.(\d+))?\s*(.*)$/.exec(s);
-  if (!m) return null;
-  if (m[2]) return { n: BigInt(m[1]), d: BigInt(m[2]), rest: m[5] ?? "" };
-  if (m[3]) { const d = 10n ** BigInt(m[3].length); return { n: BigInt(m[1] + m[3]), d, rest: m[5] ?? "" }; }
-  if (m[4]) { const d = 10n ** BigInt(m[4].length); return { n: BigInt(m[1] + m[4]), d, rest: m[5] ?? "" }; }
-  return { n: BigInt(m[1]), d: 1n, rest: m[5] ?? "" };
-}
 const unitKey = (s) => s.toLowerCase().replace(/\s+/g, "").replace(/^°$/, "°").trim();
 
+// Prefer the labelled final answer. Some exact solvers (integrals, linear
+// equations) only end with an equation such as "$...=12$" or "$x = 4$", so
+// fall back to the right-hand side of the last numeric equality. Never take
+// the "+h" substitution note as the answer.
+function answerOf(reply) {
+  if (!reply) return "";
+  const label = /(?:Đáp số|Answer|Kết quả|Vậy)\s*:\s*([^\n]+)/.exec(reply);
+  if (label) return label[1].trim();
+  const lines = reply.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+  if (/^Đã đối chiếu bằng cách đổi biến /u.test(lines.at(-1))) lines.pop();
+  // Do not award credit for a number halfway through an unfinished answer.
+  const line = (lines.at(-1) ?? "").replace(/[.,;:]+$/, "").trim();
+  const math = /(?:^|:\s*)\$([^$]+)\$$/.exec(line);
+  const expression = math?.[1] ?? line;
+  const candidate = expression.slice(expression.lastIndexOf("=")+1).trim();
+  if (/^-?\d+(?:[.,/]\d+)?$/.test(canon(candidate))) return candidate;
+  return reply.trim();
+}
+
 /** Compare the tutor's final answer with the bank's official choice. */
-export function judge(reply, expectedRaw, promptRaw) {
+export function judge(reply, expectedRaw, promptRaw = "") {
   if (!reply) return "trống";
-  const m = /(?:Đáp số|Answer|Kết quả|Vậy)\s*:\s*([^\n]+)/.exec(reply);
-  let got = canon(m ? m[1] : reply.trim());
+  let got = canon(answerOf(reply));
   if (!/^-?\d/.test(got)) got = got.replace(/^[a-z]\s*=\s*/i, "");
   let exp = canon(expectedRaw);
   if (!/^-?\d/.test(exp)) exp = exp.replace(/^[a-z]\s*=\s*/i, "");
   const a = leadingNumber(got), b = leadingNumber(exp);
   // numeric answers: compare exact rational value and the unit that follows
   if (a && b) {
+    if (a.d === 0n || b.d === 0n) return "sai";
     const value = a.n * b.d === b.n * a.d;
     const sameUnit = unitKey(a.rest) === unitKey(b.rest) || (!a.rest && !b.rest);
     // the bank sometimes omits a unit in the key while the choice carries it, and vice versa
     if (value && sameUnit) return "đúng";
     // distance vs "bằng" prompts: a bare number is accepted when the choice only adds a unit
-    if (value && (!a.rest || !b.rest)) return "đúng";
+    if (value && (!a.rest || !b.rest) && /^[\p{L}°²³\s]+$/u.test(a.rest || b.rest)) return "đúng";
     return "sai";
   }
   // symmetric interval written with brackets or parentheses
-  const norm = (x) => x.replace(/\s+/g, "").replace(/≤/g, "<=");
+  const norm = (x) => x.toLowerCase().replace(/\s+/g, "").replace(/≤|\\leq?/g, "<=").replace(/≥|\\geq?/g, ">=");
   if (norm(got) === norm(exp)) return "đúng";
-  // open response that lists a valid option among others (e.g. both monotonic intervals)
-  if (norm(exp).length >= 3 && norm(got).includes(norm(exp))) return "đúng";
+  if (/khoảng nào/iu.test(promptRaw) && /^\([^;]+;[^;]+\)$/.test(exp)
+      && got.split(/\s+và\s+/u).some(part=>norm(part)===norm(exp))) return "đúng";
+  // Match a complete bound, never a substring such as x>2 inside x>20.
+  if (/^x\s*[<>≤≥]/i.test(exp) && norm(got.split(/\s+hay\s+S=/u)[0]) === norm(exp)) return "đúng";
   // algebraically equal numeric forms: "2^2" vs "4"
   const gv = ratEval(norm(got)), ev = ratEval(norm(exp));
   if (gv && ev && gv.cmp(ev) === 0) return "đúng";
@@ -117,7 +130,7 @@ for (const p of gradePractice) {
   const plain = plainPrompt(p.prompt);
   const reply = tutorMath([{ role: "user", content: plain }], "vi", "solve", "ask").fallback;
   const status = judge(reply, p.choices[p.answer], plain);
-  const got = reply ? (/Đáp số:\s*([^\n]+)/.exec(reply)?.[1] ?? "").trim() : "";
+  const got = reply ? answerOf(reply) : "";
   rows.push({ id: p.id, grade: p.grade, prompt: plain, expected: canon(p.choices[p.answer]), got, status, reply });
 }
 const total = rows.length;

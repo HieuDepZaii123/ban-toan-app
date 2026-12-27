@@ -13,6 +13,8 @@ export async function download(svg: SVGSVGElement, format: string) {
   clone.querySelectorAll("text").forEach((node, i) => {
     node.style.font = getComputedStyle(originals[i]!).font || "bold 16px sans-serif";
   });
+  // Selection targets and uncommitted previews belong only to the editor.
+  clone.querySelectorAll("[data-editor]").forEach(node => node.remove());
   clone.setAttribute("width", "1600");
   clone.setAttribute("height", "1200");
   const url =

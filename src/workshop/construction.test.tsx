@@ -1,7 +1,10 @@
-import { expect, test, vi } from "vitest";
+import { beforeEach, expect, test, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { setLang } from "../lib/store.ts";
+import { clearPlaneDraft } from "./planeDraft.ts";
 import { construct, maxSides, proofs, regularProof, type Shape } from "./construction.ts";
+
+beforeEach(() => clearPlaneDraft());
 import { moveLinked, removeLinks, type FigureLink } from "./linkedFigures.ts";
 import { PlaneShop } from "./PlaneShop.tsx";
 import { angleAt, midpoint, type Pt } from "./plane.ts";
@@ -134,6 +137,8 @@ test("a board polygon follows anchor drags until unlinked", () => {
   const board = container.querySelector("canvas")!;
   const press = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
   const tap = (clientX:number,clientY:number) => fireEvent.pointerDown(board, {clientX,clientY});
+  fireEvent.click(screen.getByText("Grid and axes"));
+  fireEvent.click(screen.getByRole("button", { name: "Disable grid snap" }));
   tap(80,250);
   tap(200,250);
   fireEvent.click(screen.getByText("Construct and prove"));

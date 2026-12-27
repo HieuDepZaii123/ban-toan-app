@@ -2,6 +2,14 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { expect, test } from "vitest";
 import { setLang } from "../lib/store.ts";
 import { ScienceStudy } from "./ScienceStudy.tsx";
+import { scienceLessons } from "./lessons.ts";
+
+const LEVELS = ["basic", "exam", "adv"] as const;
+
+function layerDrills(id: "tai-chinh" | "ke-toan" | "thong-ke", level: number) {
+  const layer = scienceLessons[id][LEVELS[level]!];
+  return [layer.drill, ...(layer.extraDrills ?? []).filter(drill => !drill.tradingId)];
+}
 
 const examples = [
   ["tai-chinh", 0, "Premium 2%", "2% premium"],
@@ -22,7 +30,9 @@ for (const lang of ["vi", "en"] as const) {
       expect(screen.getByRole("heading", {name: /Giá so với|Price versus|ghi sổ kép|double entry|z-score/i})).toBeVisible();
       const tabs = screen.getAllByRole("tab");
       fireEvent.click(tabs[level]!);
-      const block = screen.getByRole("group", {name: vi ? "Bài luyện 2" : "Practice 2"});
+      const number = layerDrills(id, level).findIndex(drill => (vi ? drill.answer : drill.answerEn ?? drill.answer).includes(vi ? vn : en)) + 1;
+      expect(number).toBeGreaterThan(0);
+      const block = screen.getByRole("group", {name: (vi ? "Bài luyện " : "Practice ") + number});
       const click = (name: string) => fireEvent.click(within(block).getByRole("button", {name}));
       click(vi ? "Gợi ý" : "Hint");
       expect(block).not.toHaveTextContent(vi ? vn : en);
@@ -40,10 +50,15 @@ for (const lang of ["vi", "en"] as const) {
     fireEvent.click(screen.getAllByRole("tab")[2]!);
     const vi = lang === "vi";
     expect(screen.getByText(/VPB, HDB, TCB/)).toBeVisible();
-    for (const n of [6, 7]) {
+    const drills = layerDrills("tai-chinh", 2);
+    const cases = [/2[,.]45/, /E\(d\)/].map(answer => ({
+      answer,
+      n: drills.findIndex(drill => answer.test(drill.answer) || answer.test(drill.answerEn ?? "")) + 1,
+    }));
+    for (const { n, answer } of cases) {
+      expect(n).toBeGreaterThan(0);
       const block = screen.getByRole("group", { name: (vi ? "Bài luyện " : "Practice ") + n });
       const click = (name: string) => fireEvent.click(within(block).getByRole("button", { name }));
-      const answer = n === 6 ? /2[,.]45/ : /E\(d\)/;
       click(vi ? "Gợi ý" : "Hint");
       expect(block).not.toHaveTextContent(answer);
       click(vi ? "Lời giải" : "Solution");

@@ -4,8 +4,9 @@ import { setLang } from "../lib/store.ts";
 import { renderAt } from "../test/render.tsx";
 import { sciences } from "./catalog.ts";
 import { ScienceDesk } from "./ScienceDesk.tsx";
-import { matchesCheckpoint, ScienceFieldwork } from "./Fieldwork.tsx";
-import { casesFor, projectByTopic, type Track } from "./fieldwork/index.ts";
+import { ScienceFieldwork } from "./Fieldwork.tsx";
+import { formatValue, matchesCheckpoint } from "./fieldwork/checkpoint.ts";
+import { caseStudies, casesFor, projectByTopic, type Track } from "./fieldwork/index.ts";
 
 const CASES = /^Case studies: real-world decisions/;
 const PROJECT = /^Applied project/;
@@ -22,6 +23,43 @@ test("checkpoint grading accepts decimals, comma decimals and fractions within t
   expect(matchesCheckpoint("", 0)).toBe(false);
   expect(matchesCheckpoint("abc", 0)).toBe(false);
   expect(matchesCheckpoint("0.6", 0.5)).toBe(false);
+  expect(matchesCheckpoint("−1,5 / 3", -0.5)).toBe(true);
+  expect(matchesCheckpoint("4e-1", 0.3, 0.1)).toBe(true);
+  expect(matchesCheckpoint("0.40001", 0.3, 0.1)).toBe(false);
+  expect(matchesCheckpoint("0x10", 16)).toBe(false);
+  expect(matchesCheckpoint("1/1e999", 0)).toBe(false);
+  expect(matchesCheckpoint("1/2/3", 0.5)).toBe(false);
+  expect(matchesCheckpoint("1.0000000000000002", 1, 0)).toBe(false);
+});
+
+test("inclusive decimal limits do not admit values just beyond either edge", () => {
+  expect(matchesCheckpoint("30,001", 30)).toBe(true);
+  expect(matchesCheckpoint("29.999", 30)).toBe(true);
+  expect(matchesCheckpoint("30.001000000000004", 30)).toBe(false);
+  expect(matchesCheckpoint("29.99899999999999999", 30)).toBe(false);
+  expect(matchesCheckpoint("−30001 / −1000", 30)).toBe(true);
+  expect(matchesCheckpoint("1.00000000000000001", 1, 0)).toBe(false);
+  expect(matchesCheckpoint("4e-324 / 6e-324", 1)).toBe(false);
+  expect(matchesCheckpoint("1e-999", 0, 0)).toBe(false);
+  expect(matchesCheckpoint("1e-308 / 1e150", 0, 0)).toBe(false);
+  expect(matchesCheckpoint("0e99999", 0, 0)).toBe(true);
+  expect(matchesCheckpoint("1 / -0", 1)).toBe(false);
+  expect(matchesCheckpoint("1", 1, -1)).toBe(false);
+});
+
+test("every displayed solution is accepted on re-entry in both languages", () => {
+  const checks = [
+    ...Object.values(caseStudies).map(c => c.practice),
+    ...Object.values(projectByTopic).flatMap(p => p.checks),
+    {value: 12345.67, tolerance: 0},
+    {value: 1 / 7, tolerance: 1e-9},
+  ];
+  for (const {value, tolerance} of checks) {
+    for (const lang of ["vi", "en"] as const) {
+      const display = formatValue(value, lang, tolerance);
+      expect(matchesCheckpoint(display, value, tolerance), display).toBe(true);
+    }
+  }
 });
 
 test("case deep link opens the case; checkpoints, hints, solutions and sections update the URL", () => {
@@ -37,6 +75,9 @@ test("case deep link opens the case; checkpoints, hints, solutions and sections 
 
   const opened = screen.getByRole("button", { name: "One payment, several expense periods" });
   expect(opened).toHaveAttribute("aria-expanded", "true");
+  expect(opened.querySelector(".fieldwork-caret")).toHaveTextContent("▾");
+  expect(container.querySelector(".fieldwork-code summary")).toHaveTextContent("tra-truoc.py · printed output: 6 18");
+  expect(container.textContent).not.toContain("Â");
   expect(screen.getByText("Key idea")).toBeVisible();
   expect(screen.getByText("Rule")).toBeVisible();
   expect(screen.getByText("Worked example")).toBeVisible();
@@ -71,7 +112,11 @@ test("case deep link opens the case; checkpoints, hints, solutions and sections 
   fireEvent.click(screen.getByRole("button", { name: "Reconcile receivables" }));
   expect(location.pathname + location.search).toBe("/en/khoa-hoc/ke-toan?case=doi-chieu-no");
   expect(screen.getByRole("button", { name: "Reconcile receivables" })).toHaveAttribute("aria-expanded", "true");
+  expect(screen.getByRole("button", { name: "Reconcile receivables" }).querySelector(".fieldwork-caret"))
+    .toHaveTextContent("▾");
   expect(screen.getByRole("button", { name: "One payment, several expense periods" })).toHaveAttribute("aria-expanded", "false");
+  expect(screen.getByRole("button", { name: "One payment, several expense periods" }).querySelector(".fieldwork-caret"))
+    .toHaveTextContent("▸");
   expect(screen.getByText(/A credit invoice increases receivables/)).toBeVisible();
 
   fireEvent.click(projectButton);

@@ -1,0 +1,59 @@
+.calc-apply {
+  margin: 24px 0;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.calc-apply :is(h2, h3, p, ol) { margin: 0; }
+.calc-model {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: clamp(12px, 3vw, 20px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.calc-model svg {
+  width: min(100%, 440px);
+  justify-self: center;
+  color: var(--ink-soft);
+}
+.calc-pair {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 16px;
+  font-variant-numeric: tabular-nums;
+}
+.calc-pair strong { display: block; color: var(--accent); font-size: 1.2em; }
+.calc-model input[type="range"] {
+  width: 100%;
+  margin: 0;
+  min-height: 44px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.calc-model [role="status"] {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+}
+.calc-model details { overflow-x: auto; }
+.calc-reading { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+.calc-model summary { cursor: pointer; font-weight: 600; padding: 10px 0; }
+.calc-apply ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 4px 24px;
+  padding-inline-start: 1.65em;
+}
+.calc-apply li::marker { color: var(--muted); font-variant-numeric: tabular-nums; }
+.calc-apply a {
+  display: block;
+  padding: 10px 4px;
+  min-height: 44px;
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+.calc-apply a:hover, .calc-apply a:focus-visible { text-decoration: underline; }

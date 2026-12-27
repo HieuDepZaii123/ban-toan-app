@@ -60,6 +60,8 @@ import { calculusAdvancedDssQuestions } from "../src/content/vary/dss/calculus-a
 import { probabilityAdvancedConceptQuestions } from "../src/content/vary/concept/probability-advanced.ts";
 import { probabilityAdvancedDssQuestions } from "../src/content/vary/dss/probability-advanced.ts";
 
+import { derivativePractice, integralPractice, calculusAdvancedPractice } from "../src/content/vary/calculusPractice.ts";
+
 const banks = {
   quadratic: { lesson: quadraticLesson, questions: [...quadraticQuestions, ...quadraticConceptQuestions, ...quadraticDssQuestions] },
   ineq: { lesson: ineqLesson, questions: [...ineqQuestions, ...ineqConceptQuestions, ...ineqDssQuestions] },
@@ -67,9 +69,9 @@ const banks = {
   sequence: { lesson: sequenceLesson, questions: [...sequenceQuestions, ...sequenceConceptQuestions, ...sequenceDssQuestions] },
   trig: { lesson: trigLesson, questions: [...trigQuestions, ...trigConceptQuestions, ...trigDssQuestions] },
   limit: { lesson: limitLesson, questions: [...limitQuestions, ...limitConceptQuestions, ...limitDssQuestions] },
-  derivative: { lesson: derivativeLesson, questions: [...derivativeQuestions, ...derivativeConceptQuestions, ...derivativeDssQuestions] },
+  derivative: { lesson: derivativeLesson, questions: [...derivativeQuestions, ...derivativeConceptQuestions, ...derivativeDssQuestions, ...derivativePractice.questions] },
   survey: { lesson: surveyLesson, questions: [...surveyQuestions, ...surveyConceptQuestions, ...surveyDssQuestions] },
-  integral: { lesson: integralLesson, questions: [...integralQuestions, ...integralConceptQuestions, ...integralDssQuestions] },
+  integral: { lesson: integralLesson, questions: [...integralQuestions, ...integralConceptQuestions, ...integralDssQuestions, ...integralPractice.questions] },
   vector: { lesson: vectorLesson, questions: [...vectorQuestions, ...vectorConceptQuestions, ...vectorDssQuestions] },
   analytic: { lesson: analyticLesson, questions: [...analyticQuestions, ...analyticConceptQuestions, ...analyticDssQuestions] },
   triangle: { lesson: triangleLesson, questions: [...triangleQuestions, ...triangleConceptQuestions, ...triangleDssQuestions] },
@@ -77,7 +79,7 @@ const banks = {
   probability: { lesson: probabilityLesson, questions: [...probabilityQuestions, ...probabilityConceptQuestions, ...probabilityDssQuestions] },
   "thong-ke": { lesson: thongKeLesson, questions: [...thongKeQuestions, ...thongKeConceptQuestions, ...thongKeDssQuestions] },
   "linear-algebra": { lesson: linearAlgebraLesson, questions: [...linearAlgebraQuestions, ...linearAlgebraConceptQuestions, ...linearAlgebraDssQuestions] },
-  "calculus-advanced": { lesson: calculusAdvancedLesson, questions: [...calculusAdvancedQuestions, ...calculusAdvancedConceptQuestions, ...calculusAdvancedDssQuestions] },
+  "calculus-advanced": { lesson: calculusAdvancedLesson, questions: [...calculusAdvancedQuestions, ...calculusAdvancedConceptQuestions, ...calculusAdvancedDssQuestions, ...calculusAdvancedPractice.questions] },
   distributions: { lesson: distributionLesson, questions: distributionQuestions },
   "probability-advanced": { lesson: probabilityAdvancedLesson, questions: [...probabilityAdvancedQuestions, ...probabilityAdvancedConceptQuestions, ...probabilityAdvancedDssQuestions] },
 } satisfies Record<CardId, { lesson: Lesson; questions: Question[] }>;

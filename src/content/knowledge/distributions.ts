@@ -18,7 +18,8 @@ export const distributionsKnowledge: TopicKnowledge = {
       items: [
         { kind: "dinh-nghia", title: "Nhị thức", text: "Số thành công X trong n phép thử Bernoulli độc lập, cùng xác suất p, có E(X)=np và Var(X)=np(1−p)." },
         { kind: "dinh-nghia", title: "Poisson", text: "Poisson(λ) mô hình số sự kiện trong khoảng cố định khi chúng xảy ra độc lập với cường độ λ. E(X)=Var(X)=λ." },
-        { kind: "vi-du", text: "Với n=10 và p=0,5, kỳ vọng bằng 5 và phương sai bằng 2,5. Sau 500 lượt, hãy so sánh hai đại lượng này với trung bình và phương sai thực nghiệm." }
+        { kind: "vi-du", text: "Với n=10 và p=0,5, kỳ vọng bằng 5 và phương sai bằng 2,5. Sau 500 lượt, hãy so sánh hai đại lượng này với trung bình và phương sai thực nghiệm." },
+        { kind: "cong-thuc", title: "Hàm khối và hàm phân phối nhị thức", text: "Với $X\\sim\\operatorname{Bin}(n,p)$, hàm khối là $P(X=k)=\\binom{n}{k}p^k(1-p)^{n-k}$ cho $k=0,1,\\dots,n$. Hàm phân phối tích lũy là $F(k)=P(X\\le k)=\\sum_{i=0}^{k}\\binom{n}{i}p^i(1-p)^{n-i}$, nên $P(X\\ge k)=1-F(k-1)$. Kỳ vọng $np$ và phương sai $np(1-p)$ đi kèm điều kiện $n$ phép thử độc lập cùng xác suất $p$." },
       ]
     },
     {
@@ -26,7 +27,8 @@ export const distributionsKnowledge: TopicKnowledge = {
       items: [
         { kind: "dinh-nghia", title: "Chuẩn", text: "N(μ, σ²) có mật độ đối xứng quanh μ, E(X)=μ và Var(X)=σ². Quy tắc 68–95–99,7 mô tả xác suất trong một, hai, ba độ lệch chuẩn." },
         { kind: "dinh-nghia", title: "Đều và mũ", text: "U(a,b) có E(X)=(a+b)/2 và Var(X)=(b−a)²/12. Exponential(rate) có E(X)=1/rate và Var(X)=1/rate²." },
-        { kind: "luu-y", title: "Hạt giống", text: "Cùng hạt giống cho cùng dãy mẫu, giúp kiểm chứng lại kết quả. Đổi hạt giống chỉ đổi dãy mẫu, không đổi phân phối lý thuyết." }
+        { kind: "luu-y", title: "Hạt giống", text: "Cùng hạt giống cho cùng dãy mẫu, giúp kiểm chứng lại kết quả. Đổi hạt giống chỉ đổi dãy mẫu, không đổi phân phối lý thuyết." },
+        { kind: "cong-thuc", title: "Hàm số của phân phối chuẩn", text: "Phân phối chuẩn $N(\\mu,\\sigma^2)$ có hàm mật độ $f(x)=\\frac{1}{\\sigma\\sqrt{2\\pi}}e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}$ với $\\sigma>0$ và hàm phân phối tích lũy $F(x)=\\Phi\\left(\\frac{x-\\mu}{\\sigma}\\right)$, trong đó $\\Phi(z)=\\frac{1}{\\sqrt{2\\pi}}\\int_{-\\infty}^{z}e^{-t^2/2}\\,dt$ là hàm chuẩn tắc. Phân vị chuẩn $Q(p)=\\mu+\\sigma\\Phi^{-1}(p)$ cho ngưỡng có xác suất $p$ nằm bên trái; $\\Phi^{-1}(0{,}975)\\approx1{,}96$." },
       ]
     },
     {
@@ -109,14 +111,27 @@ export const distributionsKnowledge: TopicKnowledge = {
       "text": "Tham số tốc độ và thời gian chờ trung bình là nghịch đảo của nhau. Đọc kỹ quy ước của công cụ mô phỏng trước khi nhập số liệu. Nhập thời gian trung bình vào ô tốc độ có thể làm đảo ngược cả xu hướng dự đoán."
     }
   ]
-}
+},
+    {
+      title: "Đối chiếu dữ liệu với phân phối lý thuyết",
+      items: [
+        { kind: "dinh-nghia", title: "Hàm phân phối thực nghiệm (ECDF)", text: "Từ mẫu đã sắp xếp $x_1\\le x_2\\le\\dots\\le x_n$, hàm phân phối thực nghiệm là $F_n(x)=\\frac{1}{n}\\#\\{i:x_i\\le x\\}$, tức tỉ lệ quan sát không vượt quá $x$. Đồ thị của $F_n$ là đường bậc thang tăng từ $0$ đến $1$, nhảy $1/n$ tại mỗi giá trị quan sát được; khi $n$ lớn nó tiến gần hàm phân phối lý thuyết $F$." },
+        { kind: "dinh-nghia", title: "Đồ thị P-P (Probability–Probability plot)", text: "Đồ thị P-P đặt các cặp điểm $\\left(F(x_i),\\,F_n(x_i)\\right)$ trên hệ trục tọa độ Oxy với hai trục cùng thang từ $0$ đến $1$. Nếu mẫu đến từ phân phối $F$ thì các điểm nằm gần đường chéo $y=x$. Đường cong lệch đều về một phía báo dịch chuyển vị trí, còn độ lệch hình chữ S báo khác biệt về độ phân tán hoặc hình dạng." },
+        { kind: "dinh-nghia", title: "Đồ thị Q-Q (Quantile–Quantile plot)", text: "Đồ thị Q-Q so sánh phân vị mẫu với phân vị lý thuyết bằng cách vẽ điểm $\\left(Q(p_i),\\,Q_n(p_i)\\right)$ với $p_i=\\frac{i-0{,}5}{n}$. Nếu dữ liệu khớp phân phối chọn thì các điểm thẳng hàng gần đường $y=x$; trên đồ thị Q-Q chuẩn, phần giữa cong rõ báo lệch, còn hai đầu tách khỏi đường thẳng báo đuôi nặng hoặc nhẹ hơn chuẩn." },
+        { kind: "cach-lam", title: "Đọc đồ thị P-P và Q-Q", text: "Trước hết kẻ đường tham chiếu $y=x$ rồi nhìn độ lệch có hệ thống, không chỉ đếm vài điểm nằm gần đường. P-P nhạy ở giữa phân phối, còn Q-Q nhạy ở hai đuôi nên thường dùng để kiểm tra giả thiết phân phối chuẩn. Đây là công cụ chẩn đoán bằng hình ảnh, phải đi cùng kiểm định phù hợp và kiểm tra điều kiện độc lập của mẫu." },
+        { kind: "vi-du", title: "Đọc phân vị chuẩn trên đồ thị Q-Q", text: "Với mẫu chuẩn tắc $N(0,1)$, phân vị lý thuyết tại $p=0{,}975$ là $\\Phi^{-1}(0{,}975)\\approx1{,}96$. Nếu phân vị mẫu cùng mức chỉ khoảng $1{,}4$ thì điểm tương ứng nằm thấp hơn đường $y=x$, gợi ý đuôi phải mẫu nhẹ hơn chuẩn; cần thêm nhiều điểm và cỡ mẫu đủ lớn trước khi kết luận." },
+        { kind: "luu-y", title: "Đồ thị không thay cho chứng minh", text: "Đường P-P hay Q-Q gần thẳng chỉ là dấu hiệu phù hợp, không chứng minh dữ liệu sinh ra từ đúng phân phối đó; nhiều phân phối khác nhau trông giống nhau ở cỡ mẫu nhỏ. Đừng chọn phân phối rồi cố giải thích mọi độ lệch, và nhớ rằng điểm ngoài đường có thể chỉ là biến động ngẫu nhiên." },
+      ],
+    }
   ],
   canNho: [
   "Biến đếm nhận giá trị nguyên không âm.",
   "Khi lấy mẫu không hoàn lại, cần kiểm tra sự phụ thuộc.",
   "Tốc độ và thời gian phải dùng đơn vị tương ứng.",
   "Độ lệch chuẩn là căn bậc hai của phương sai."
-,"Nhị thức đếm số lần thành công trong số phép thử cố định.", "Với phân phối liên tục, xác suất trên một khoảng là diện tích dưới đường mật độ."],
+,"Nhị thức đếm số lần thành công trong số phép thử cố định.", "Với phân phối liên tục, xác suất trên một khoảng là diện tích dưới đường mật độ.",
+    "Hàm phân phối tích lũy $F(x)=P(X\\le x)$ tăng từ $0$ đến $1$; với biến liên tục thì $F'(x)=f(x)$ khi đạo hàm tồn tại.",
+    "Đồ thị P-P so sánh xác suất tích lũy, đồ thị Q-Q so sánh phân vị; điểm gần đường $y=x$ chỉ là dấu hiệu phù hợp, không phải chứng minh."],
   lienQuan: [{
   "id": "probability",
   "vi": "Biến cố đối giúp tính xác suất ít nhất một lần."
@@ -158,5 +173,9 @@ export const distributionsKnowledge: TopicKnowledge = {
     "expr": "(7-5)/2",
     "expect": "1"
   }
-,{expr:"12*(1/2)*(1-1/2)",expect:"3"}]
+,{expr:"12*(1/2)*(1-1/2)",expect:"3"},
+    { "expr": "binomial(10,0)*Rational(1,2)**10 + binomial(10,1)*Rational(1,2)**10", "expect": "Rational(11, 1024)" },
+    { "expr": "1 - (binomial(10,0)*Rational(1,2)**10 + binomial(10,1)*Rational(1,2)**10)", "expect": "Rational(1013, 1024)" },
+    { "expr": "Rational(7,10) - Rational(2,10)", "expect": "Rational(1,2)" },
+    { "expr": "1 - exp(-Rational(1,5)*5)", "expect": "1 - exp(-1)" }]
 };

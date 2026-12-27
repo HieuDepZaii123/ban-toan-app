@@ -196,8 +196,38 @@ function power(base: number, exp: number): number {
   return value;
 }
 
+// Independent SymPy results for every allowed parameter, in order n = 2 through 6.
+const calculusAnswers: Record<string, number[]> = {
+  "deriv-limit": [1, 3, 5, 7, 9],
+  "deriv-decay": [-4, -6, -8, -10, -12],
+  "deriv-leibniz": [2, 6, 12, 20, 30],
+  "deriv-robot": [4, 6, 8, 10, 12],
+  "deriv-plan": [6, 7, 8, 9, 10],
+  "deriv-fence": [2, 3, 4, 5, 6],
+  "int-cross": [2, 3, 4, 5, 6],
+  "int-hopper": [32, 48, 64, 80, 96],
+  "int-pipe": [10, 14, 18, 22, 26],
+  "int-pump": [21, 27, 33, 39, 45],
+  "int-bounds": [6, 9, 12, 15, 18],
+  "int-kernel": [12, 27, 48, 75, 108],
+  "ca-heat": [8, 12, 16, 20, 24],
+  "ca-direction": [10, 13, 16, 19, 22],
+  "ca-chain": [7, 9, 11, 13, 15],
+  "ca-taylor": [13, 25, 41, 61, 85],
+  "ca-sensor": [102, 103, 104, 105, 106],
+  "ca-cooling": [24, 26, 28, 30, 32],
+  "ca-repeated": [2, 3, 4, 5, 6],
+  "ca-allocation": [2, 3, 4, 5, 6],
+};
+
 /** Correct Vietnamese and English choice for this parameter draw. */
 export function expectCorrect(id: string, params: Record<string, number>): Choice {
+  const row = calculusAnswers[id];
+  if (row) {
+    const value = row[num(id, params, "n") - 2];
+    if (value === undefined) throw new Error("Unexpected parameter for " + id);
+    return both(texInt(value));
+  }
   const fixed = FIXED[id];
   if (fixed) return fixed;
   const n = (key: string) => num(id, params, key);

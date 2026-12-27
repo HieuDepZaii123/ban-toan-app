@@ -8,6 +8,7 @@ import { execFileSync } from "node:child_process";
 import katex from "katex";
 import { cards } from "../src/content/cards.ts";
 import { KNOWLEDGE_IDS, loadKnowledge } from "../src/content/knowledge/index.ts";
+import { KNOWLEDGE_STORIES } from "../src/content/knowledge/stories.ts";
 import type { TopicKnowledge } from "../src/content/knowledge/types.ts";
 import { MARK } from "./testkit.ts";
 
@@ -61,6 +62,18 @@ for (const id of ids) {
     continue;
   }
   assert(pack.id === id, `${id}: id trong bộ là ${pack.id}`);
+  const story = KNOWLEDGE_STORIES[id];
+  assert(Boolean(story), `${id}: thiếu câu chuyện kiến thức`);
+  if (story) {
+    for (const [edition, paragraphs] of [["vi", story.vi], ["en", story.en]] as const) {
+      assert(paragraphs.length === 2, `${id}: câu chuyện ${edition} cần đúng 2 đoạn (lợi ích và nối với Bàn Toán)`);
+      paragraphs.forEach((paragraph, i) => {
+        assert(paragraph.length >= 80 && paragraph.length <= 600, `${id}: câu chuyện ${edition} đoạn ${i + 1} độ dài ${paragraph.length}`);
+        assert(/[.!?]$/.test(paragraph.trim()), `${id}: câu chuyện ${edition} đoạn ${i + 1} thiếu dấu câu cuối`);
+        if (edition === "vi") prose(`${id} câu chuyện đoạn ${i + 1}`, paragraph);
+      });
+    }
+  }
   for (const key of ["la", "dungDe", "lienHe"] as const) {
     prose(`${id} tổng quát ${key}`, pack.tongQuat[key]);
     assert(pack.tongQuat[key].length >= 80, `${id} tổng quát ${key} quá ngắn`);

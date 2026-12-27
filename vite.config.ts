@@ -124,7 +124,11 @@ export default defineConfig({
       },
     }),
   ],
-  server: { host: "127.0.0.1", port: 43123, strictPort: true },
+  server: {
+    host: "127.0.0.1", port: 43123, strictPort: true,
+    // Lake's downloaded packages and build products are not web app inputs.
+    watch: { ignored: ["**/lean/.lake/**"] },
+  },
   preview: {
     host: "127.0.0.1", port: 43991, strictPort: true,
     headers: Object.fromEntries(hosting.headers[0]!.headers.map(({ key, value }) => [key, value])),

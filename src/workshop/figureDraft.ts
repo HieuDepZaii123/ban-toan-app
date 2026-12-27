@@ -4,7 +4,7 @@ export function encode(values: number[]) {
   return values.join(",");
 }
 function decode(raw: string | null, count: number, steps:boolean) {
-  if (!raw || raw.length > 640 || !/^[0-9.,]+$/.test(raw)) return null;
+  if (!raw || raw.length > (steps ? 1024 : 640) || !/^[0-9.,]+$/.test(raw)) return null;
   const parts = raw.split(",");
   if ((steps ? parts.length < count : parts.length !== count) || parts.includes("")) return null;
   const values = parts.map(Number);

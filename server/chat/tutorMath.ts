@@ -1,7 +1,9 @@
 import { verifiedEquation, type Certificate } from "./verifiedEquation.ts";
+import { checkLinearAnswer, linearInequality, linearSystem } from "./linearTutor.ts";
 import { wordMath } from "./wordMath.ts";
 import { trigSigns } from "./trigSigns.ts";
 import { polyTutor } from "../../src/chat/polyTutor.ts";
+import { guidedReply } from "../../src/chat/guidedProblems.ts";
 import { autoGeo, geometryRequest } from "../../src/workshop/autoGeo.ts";
 import { schoolMath } from "./schoolMath.ts";
 import { appliedProblem } from "./applied.ts";
@@ -60,6 +62,12 @@ export function arithmetic(text: string, en: boolean) {
 }
 
 const followup = /^(?:tiếp tục|gợi ý tiếp|giải thích lại|giải thích cách khác|next hint|explain again|explain another way|continue)[.!?]?$/iu;
+const guidedAttempt = /^(?:[+-]?\d+(?:\s*\/\s*[+-]?\d+|[.,]\d+)?|[+-]?\s*\\d?frac\{[+-]?\d+\}\{[+-]?\d+\}|[+-]?\s*(?:\d+\s*[*·]?\s*)?(?:√|\\?sqrt)[\s\d(){}-]{1,60}|y\s*=.{1,240})$/i;
+
+function previousTask(messages: Turn[]) {
+  return messages.slice(0,-1).findLast(m => m.role==="user" && !followup.test(m.content)
+    && !guidedAttempt.test(m.content.trim().replaceAll("−","-")))?.content;
+}
 
 export function tutorMath(messages: Turn[], language: unknown, mode: TutorMode, activity: unknown) {
   const last = messages.at(-1)!.content;
@@ -68,8 +76,46 @@ export function tutorMath(messages: Turn[], language: unknown, mode: TutorMode, 
   const en = /\p{L}/u.test(problem.replace(/x|\\d?frac|\\cdot/gi, "")) ? replyLanguage(problem) === "en" : language === "en";
   const previous = messages.at(-2);
   const prior = previous?.role === "assistant" ? previous.content : "";
+  const linearEnglish = (source: string) =>
+    /\p{L}/u.test(source.replace(/\\[a-z]+|[xy]|cases/gi, "")) ? replyLanguage(source) === "en" : language === "en";
+  // Stay with the original exercise across retries only if our previous
+  // feedback was generated for that exact attempt and exercise.
+  function linearTask() {
+    let source: string | undefined;
+    for (let i=0; i<messages.length-1; i++) {
+      const turn=messages[i]!;
+      if(turn.role!=="user" || followup.test(turn.content))continue;
+      const reply=messages[i+1];
+      if(source && reply?.role==="assistant" && reply.content &&
+        checkLinearAnswer(source,turn.content,linearEnglish(source))===reply.content)continue;
+      source=turn.content;
+    }
+    return source;
+  }
+  if (mode === "check" || (mode === "hint" && activity === "guide" && prior)) {
+    const inline = last.trim().split(/\s*(?:;|\n)\s*(?:đáp số|kết quả|answer)\s*:\s*/iu);
+    const source = inline.length === 2 ? inline[0] : prior && !next ? linearTask() : undefined;
+    if (source && inline.length <= 2) {
+      const feedback = checkLinearAnswer(source, inline.at(-1)!, linearEnglish(source));
+      if (feedback) return {fallback:feedback, note:"", verified:true};
+    }
+    const parts = last.trim().split(/\s*(?:\n|;\s*(?:đáp số|kết quả|answer)\s*:)\s*/iu);
+    const answer = parts.at(-1)!.trim().replaceAll("−","-");
+    if (parts.length<=2 && guidedAttempt.test(answer)) {
+      const original = parts.length===2 ? parts[0] : previousTask(messages);
+      const feedback = original && guidedReply(original,language==="en",false,false,answer);
+      if(feedback)return {fallback:feedback,note:"",verified:true};
+    }
+  }
   if (mode === "solve" || (mode === "hint" && (!activity || activity === "guide" || activity === "ask"))) {
+    const task = next && activity==="guide" ? previousTask(messages) ?? problem : problem;
+    const guided = guidedReply(task,language==="en",mode==="hint",next);
+    if(guided)return {fallback:guided,note:"",verified:true};
     let certificate: Certificate | undefined;
+    const linearSource = next ? linearTask() ?? task : task;
+    const linear = linearInequality(linearSource, linearEnglish(linearSource), mode === "hint", next) ??
+      linearSystem(linearSource, linearEnglish(linearSource), mode === "hint", next);
+    if (linear) return { fallback: linear, note: "", verified: true };
     const exact = verifiedEquation(problem, language === "en", mode === "hint", next, data => { certificate = data; });
     if (exact) return { fallback: exact, note: "", verified: true, certificate };
     const polynomial = polyTutor(problem, en, mode);

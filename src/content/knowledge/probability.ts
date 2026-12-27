@@ -70,6 +70,7 @@ export const probabilityKnowledge: TopicKnowledge = {
         { kind: "luu-y", text: R`Rút có hoàn lại thì các lần độc lập, còn rút không hoàn lại thì các lần phụ thuộc nhau và phải dùng xác suất có điều kiện. Đọc kĩ đề xem sản phẩm đã rút có được trả lại không.` },
         { kind: "vi-du", text: R`Tung đồng xu cân đối $4$ lần, xác suất đúng $2$ lần sấp là $C_4^2\cdot\left(\frac{1}{2}\right)^4=\frac{6}{16}=\frac{3}{8}$.` },
         { kind: "vi-du", text: R`Một xạ thủ bắn trúng với xác suất $0{,}8$ mỗi lần và bắn $3$ lần độc lập. Xác suất ít nhất một lần trúng là $1-0{,}2^3=0{,}992$.` },
+        { kind: "dinh-nghia", title: "Bảng liên bảng (Contingency table)", text: R`Bảng liên bảng xếp tần số của hai biến phân loại theo hàng và cột, ví dụ hàng là giới tính và cột là kết quả đạt hoặc không đạt. Tần số ở giao một hàng và một cột đếm số quan sát có cả hai đặc tính; tổng hàng, tổng cột và tổng toàn bảng cho phép tính xác suất riêng, xác suất có điều kiện và kiểm định tính độc lập bằng $\chi^2$.` },
       ],
     },
     {
@@ -94,7 +95,7 @@ export const probabilityKnowledge: TopicKnowledge = {
     R`Xác suất toàn phần: $P(A)=\sum P(B_i)P(A\mid B_i)$; Bayes đảo chiều điều kiện.`,
     R`Phép thử lặp: có đúng $k$ lần thành công với xác suất $C_n^kp^k(1-p)^{n-k}$.`,
     R`Thống kê ghép nhóm dùng giá trị đại diện của nhóm; mọi số đặc trưng chỉ là xấp xỉ.`,
-  ],
+    R`Bảng liên bảng cho tần số đồng thời của hai biến phân loại; xác suất có điều kiện lấy ô giao chia cho tổng hàng hoặc tổng cột tương ứng.`],
   lienQuan: [
     { id: "combo", vi: R`Số kết quả thuận lợi và số kết quả có thể của xác suất cổ điển đều đếm bằng quy tắc nhân và tổ hợp.` },
     { id: "ineq", vi: R`Các bất đẳng thức về trung bình được dùng để so sánh các số đặc trưng của một mẫu số liệu.` },
@@ -119,5 +120,6 @@ export const probabilityKnowledge: TopicKnowledge = {
     { expr: "Rational(5*5+10*15+5*25,20)", expect: "15" },
     { expr: "10+Rational(10-5,10)*10", expect: "15" },
     { expr: "Rational(5*25+10*225+5*625,20)-15**2", expect: "50" },
-  ],
+    { expr: "Rational(18, 30)", expect: "Rational(3, 5)" },
+    { expr: "Rational(12, 30) / Rational(18, 30)", expect: "Rational(2, 3)" }],
 };

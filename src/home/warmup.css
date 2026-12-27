@@ -1,0 +1,37 @@
+.warmup {
+  display:grid; grid-template-columns:minmax(190px,27%) minmax(0,1fr);
+  align-items:center; gap:clamp(14px,3vw,32px); margin:2px 0 22px;
+  padding:16px clamp(14px,2.5vw,28px); background:var(--plot-bg);
+  border:1px solid var(--line); border-radius:14px; box-shadow:0 3px 0 var(--line);
+}
+.warmup-figure {min-width:0; color:var(--ink-soft)}
+.warmup-figure svg {width:100%; max-height:154px; display:block; overflow:hidden}
+.warmup-meter {display:flex;gap:5px;justify-content:center;margin-top:8px}
+.warmup-meter i {width:22px;height:4px;border-radius:3px;background:var(--line)}
+.warmup-meter [data-step="here"] {background:var(--clay)}
+.warmup-meter [data-step="done"] {background:var(--accent)}
+.warmup-top,.warmup form,.warmup-actions,.warmup.summary {display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.warmup.summary,.warmup-top {justify-content:space-between}
+.warmup h2 {color:var(--accent);font-size:1rem;scroll-margin-block:180px 80px}
+.warmup a {font-size:.9rem;color:var(--accent);text-underline-offset:4px;display:inline-flex;align-items:center;min-height:36px}
+.warmup.summary a {margin-right:12px}
+.warmup-body {font-size:1.04rem;min-width:0;overflow-wrap:anywhere}
+.warmup form {margin-top:12px;gap:8px 12px}
+.warmup input {width:12.5rem;max-width:100%;background:var(--sheet);border:1px solid var(--muted);padding:8px 12px;border-radius:8px;font-size:1rem;min-height:46px}
+.warmup input::placeholder {color:var(--muted);opacity:1}
+.warmup button {min-height:44px;font-size:.94rem}
+.warmup .practice-primary {background:var(--accent);border-radius:8px;padding:8px 18px;color:var(--on-accent);font-weight:600;border:0}
+.warmup .practice-primary:hover {text-decoration:underline;text-underline-offset:4px}
+#round-feedback p {padding:10px 0 0;font-size:.94rem;color:var(--ink-soft)}
+#round-feedback strong {color:var(--accent)}
+#round-feedback .warmup-error {color:var(--clay)}
+.warmup-actions:not(:empty) {margin-top:8px}
+@media(max-width:680px){
+ .warmup {position:relative;grid-template-columns:minmax(0,1fr);gap:6px;padding:12px 14px 16px}
+ .warmup-figure svg {max-height:116px}
+ .warmup-meter {margin-top:4px}
+ .warmup input {flex:1 1 152px;min-width:0;width:100%}
+ .warmup-body {font-size:1rem}
+ .warmup-top {gap:4px}
+}
+@media(max-width:420px){.warmup input {flex-basis:100%}}

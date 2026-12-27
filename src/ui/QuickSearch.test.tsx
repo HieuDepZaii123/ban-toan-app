@@ -46,3 +46,25 @@ test("Escape closes the quick search panel", async () => {
   await user.keyboard("{Escape}");
   await waitFor(() => expect(screen.queryByRole("dialog", { name: "Search" })).not.toBeInTheDocument());
 });
+
+test("keyboard search wraps focus and returns to the field or button that opened it", async () => {
+  const user = userEvent.setup();
+  renderAt("/", <><input aria-label="Answer" /><QuickSearch /></>);
+  const answer = screen.getByLabelText("Answer");
+  answer.focus();
+  await user.keyboard("{Control>}k{/Control}");
+  const input = screen.getByRole("textbox", {name:"Search"});
+  expect(input).toHaveFocus();
+  await user.tab({shift:true});
+  expect(screen.getByRole("link",{name:"All results"})).toHaveFocus();
+  await user.tab();
+  expect(input).toHaveFocus();
+  await user.keyboard("{Escape}");
+  expect(answer).toHaveFocus();
+  const launch=screen.getByRole("button",{name:/Search \(press/});
+  await user.click(launch);
+  expect(launch).toHaveAttribute("aria-controls",screen.getByRole("dialog").id);
+  await user.click(screen.getByRole("button",{name:"Close"}));
+  expect(launch).toHaveFocus();
+  expect(launch).toHaveAttribute("aria-expanded","false");
+});

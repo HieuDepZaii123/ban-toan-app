@@ -297,7 +297,7 @@ const expected: Record<string, string> = {
 
 assert(topics.length === 19, `topic count ${topics.length}`);
 assert(topics.filter((topic) => topic.status === "ready").length === 19, "ready count");
-assert(QUESTION_TOTAL === 256, `QUESTION_TOTAL ${QUESTION_TOTAL}`);
+assert(QUESTION_TOTAL === 276, `QUESTION_TOTAL ${QUESTION_TOTAL}`);
 
 const banks = [
   ["quadratic", quadraticQuestions],
@@ -322,7 +322,9 @@ for (const [id, numeric] of banks) {
   const list = questionsFor(id);
   const meta = topics.find((topic) => topic.id === id);
   assert(meta?.questions === list.length, `${id} catalog count ${meta?.questions} vs ${list.length}`);
-  assert(list.length === numeric.length + 7, `${id} concept and dss count`);
+  assert(list.filter(q => q.kind === "concept" || q.kind === "dss").length === 7, `${id} concept and dss count`);
+  const added = id === "derivative" || id === "integral" ? 6 : 0;
+  assert(list.length === numeric.length + 7 + added, `${id} bank length`);
   counted += list.length;
   for (const question of numeric) {
     const correct = expected[question.id];
@@ -346,12 +348,14 @@ for (const [id, numeric] of banks) {
     checkQuestion(question, question.choices[0]);
   }
 }
-assert(counted === 208, `bank size ${counted}`);
+assert(counted === 220, `bank size ${counted}`);
 checkSheets();
 for (const id of ["ineq", "vector", "analytic", "triangle", "combo"]) {
   assert(questionsFor(id).length === 13, `${id} bank`);
 }
-assert(questionsFor("derivative").length === 19, "derivative bank");
+assert(questionsFor("derivative").length === 25, "derivative bank");
+assert(questionsFor("integral").length === 19, "integral bank");
+assert(questionsFor("calculus-advanced").length === 20, "advanced calculus bank");
 assert(topicSummary("ineq", undefined, "vi").includes("6,5"), "ineq summary");
 assert(topicSummary("vector", undefined, "vi").includes("3"), "vector summary");
 assert(topicSummary("analytic", undefined, "vi").includes("√2"), "analytic summary");

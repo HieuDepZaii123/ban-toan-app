@@ -20,9 +20,12 @@ export const trigRange: Range = {
   tilt: [5, 75, 1],
 };
 
-export const limitInit = { scene: 0, h: 1, assigned: 5, left: -1, right: 1, at: 0, probe: -1.5, time: 0 };
+export const limitInit = {
+  scene: 0, h: 1, assigned: 5, left: -1, right: 1, at: 0, probe: -1.5, time: 0,
+  aa: 1, ab: 1, ac: 1, ad: 1, ax: 2.5,
+};
 export const limitRange: Range = {
-  scene: [0, 2, 1],
+  scene: [0, 3, 1],
   h: [-2, 2, 0.05],
   assigned: [-1, 5, 0.5],
   left: [-2, 3, 0.5],
@@ -30,6 +33,11 @@ export const limitRange: Range = {
   at: [-2, 3, 0.5],
   probe: [-2.5, 2.5, 0.05],
   time: [0, 20, 0.1],
+  aa: [-1, 1, 0.25],
+  ab: [-2, 2, 0.5],
+  ac: [0.5, 4, 0.5],
+  ad: [-1, 2, 0.25],
+  ax: [-2.8, 4.8, 0.05],
 };
 
 export const integralInit = { scene: 0, upper: 2, strips: 8, gap: 1, span: 2 };
@@ -85,13 +93,22 @@ export const surveyRange: Range = {
   px: [-2, 2, 0.05],
 };
 
-export const derivInit = { scene: 0, h: 1, v0: 20, time: 2, brake: 0 };
+export const derivInit = {
+  scene: 0, h: 1, v0: 20, time: 2, brake: 0,
+  m: 1, mx: 1.5, turn: 0, lo: -0.5, hi: 2.2, open: 0,
+};
 export const derivRange: Range = {
-  scene: [0, 2, 1],
+  scene: [0, 4, 1],
   h: [-1.5, 1.5, 0.05],
   v0: [8, 30, 1],
   time: [0, 10, 0.05],
   brake: [0, 5, 0.1],
+  m: [-2, 2, 0.25],
+  mx: [-2.2, 2.2, 0.05],
+  turn: [-1, 1, 1],
+  open: [0, 1, 1],
+  lo: [-2.5, 2.4, 0.05],
+  hi: [-2.4, 2.5, 0.05],
 };
 
 export const ineqInit = { scene: 0, a: 4, b: 9, p: 1, q: 2, c: 3, d: 4, x: 6, y: 4 };

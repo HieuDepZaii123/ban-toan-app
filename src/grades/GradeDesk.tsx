@@ -20,6 +20,7 @@ import { useLang } from "../ui/useLang.ts";
 import { Recall } from "../study/Recall.tsx";
 import { lessonSolids } from "./lessonSolids.ts";
 import { GradeFigure } from "./GradeFigure.tsx";
+import { ApplicationFigure } from "./illustrations/ApplicationFigure.tsx";
 import { GradeWidgetView } from "./GradeWidgets.tsx";
 import { doneCount, markDone, readDone } from "./progress.ts";
 import { gradeSimulation, titleFor } from "../simulations/catalog.ts";
@@ -303,7 +304,8 @@ function LessonView({ book, chapterId, chapterTitle, lesson, reading }: { chapte
       {application && <article className="tool-card" id="van-dung">
         <h2>Bài tập vận dụng</h2>
         <p className="lecture-note">Nhập kết quả bằng số, không kèm đơn vị. Bài này không tính vào điểm tự luyện.</p>
-        <DrillBlock drill={application} index={lesson.drills.length} correct={applied} onCorrect={() => setApplied(true)} />
+        <DrillBlock drill={application} index={lesson.drills.length} correct={applied} onCorrect={() => setApplied(true)}
+          illustration={book.grade + "/" + lesson.id} />
       </article>}
     </PageFrame>
   );
@@ -334,7 +336,7 @@ function ExampleBlock({ example, index }: { example: GradeExample; index: number
   );
 }
 
-function DrillBlock({ drill, index, correct, onCorrect }: { drill: GradeDrill; index: number; correct: boolean; onCorrect: () => void }) {
+function DrillBlock({ drill, index, correct, onCorrect, illustration }: { drill: GradeDrill; index: number; correct: boolean; onCorrect: () => void; illustration?: string }) {
   const ui = useInterfaceLanguage();
   const [open, setOpen] = useState(false);
   const [hints, setHints] = useState(0);
@@ -345,6 +347,7 @@ function DrillBlock({ drill, index, correct, onCorrect }: { drill: GradeDrill; i
         <b>{t(ui, `Bài ${index + 1}.`, `Exercise ${index + 1}.`)}</b> {drill.stars ? <span aria-label={t(ui, `Độ khó ${drill.stars} trên 3`, `Difficulty ${drill.stars} of 3`)}>{"★".repeat(drill.stars)} </span> : null}
         <MathText text={drill.prompt} />
       </p>
+      {illustration && <ApplicationFigure lesson={illustration} />}
       {drill.ask ? <AskForm ask={drill.ask} index={index} correct={correct} onCorrect={onCorrect} onNote={setNote} /> : null}
       {note ? <p role="status">{note}</p> : null}
       {drill.hints && hints < drill.hints.length ? (

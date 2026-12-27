@@ -54,12 +54,13 @@ export const limitKnowledge: TopicKnowledge = {
     {
       title: "Giới hạn vô cực và tiệm cận",
       items: [
-        { kind: "dinh-nghia", title: "Tiệm cận đứng", text: R`Đường thẳng $x=a$ là tiệm cận đứng của đồ thị nếu ít nhất một trong hai giới hạn một bên của $f$ tại $a$ là $+\infty$ hoặc $-\infty$. Đồ thị tiến sát đường thẳng này nhưng không cắt nó.` },
+        { kind: "dinh-nghia", title: "Tiệm cận đứng", text: R`Đường thẳng $x=a$ là tiệm cận đứng nếu ít nhất một giới hạn một bên của $f$ tại $a$ bằng $+\infty$ hoặc $-\infty$. Điều kiện này không phụ thuộc vào việc $f(a)$ có xác định hay không.` },
         { kind: "dinh-nghia", title: "Tiệm cận ngang", text: R`Đường thẳng $y=L$ là tiệm cận ngang nếu $\lim_{x\to+\infty}f(x)=L$ hoặc $\lim_{x\to-\infty}f(x)=L$. Một hàm có thể có hai tiệm cận ngang khác nhau ở hai phía.` },
         { kind: "cach-lam", title: "Hàm phân thức hữu tỉ", text: R`Bậc tử nhỏ hơn bậc mẫu thì tiệm cận ngang là $y=0$. Bậc bằng nhau thì tiệm cận ngang là $y$ bằng tỉ số hệ số cao nhất của tử và mẫu. Bậc tử lớn hơn bậc mẫu đúng $1$ thì có tiệm cận xiên.` },
         { kind: "cong-thuc", title: "Vô cực quen thuộc", text: R`$\lim_{x\to 0}\frac{1}{x^2}=+\infty$ còn $\lim_{x\to 0^{+}}\frac{1}{x}=+\infty$ và $\lim_{x\to 0^{-}}\frac{1}{x}=-\infty$. Dấu của vô cực phụ thuộc phía mà $x$ tiến tới.` },
         { kind: "luu-y", text: R`Không có tiệm cận đứng tại điểm mà giới hạn hữu hạn. Với $\frac{x^2-1}{x-1}$ tại $x=1$, hàm không xác định nhưng giới hạn bằng $2$, nên đồ thị chỉ thủng một điểm.` },
         { kind: "vi-du", text: R`Với $f(x)=\frac{2x+1}{x-1}$: $\lim_{x\to\pm\infty}f(x)=2$ nên $y=2$ là tiệm cận ngang. Tại $x=1$ có $\lim_{x\to 1^{+}}f=+\infty$ và $\lim_{x\to 1^{-}}f=-\infty$ nên $x=1$ là tiệm cận đứng.` },
+        { kind: "dinh-nghia", title: "Tiệm cận xiên", text: R`Với $s$ là $+\infty$ hoặc $-\infty$, đường thẳng $y=ax+b$ với $a\ne0$ là tiệm cận xiên nếu $\lim_{x\to s}[f(x)-(ax+b)]=0$. Tính $a=\lim_{x\to s}f(x)/x$ và $b=\lim_{x\to s}[f(x)-ax]$ ở cùng một phía. Cả hai giới hạn phải hữu hạn.` },
       ],
     },
     {
@@ -85,6 +86,18 @@ export const limitKnowledge: TopicKnowledge = {
         { kind: "vi-du", text: R`Phương trình $x^3+x-1=0$ có nghiệm trong $(0;1)$ vì hàm $f(x)=x^3+x-1$ liên tục, $f(0)=-1<0$ và $f(1)=1>0$.` },
       ],
     },
+    {
+      title: "Gián đoạn và liên tục trên đoạn",
+      items: [
+        { kind: "dinh-nghia", title: "Liên tục trên khoảng, trên đoạn", text: R`Hàm $f$ liên tục trên khoảng $I$ nếu nó liên tục tại mọi điểm của $I$. Trên đoạn $[a;b]$, hàm phải liên tục tại mọi điểm bên trong và liên tục phải tại $a$, liên tục trái tại $b$.` },
+        { kind: "dinh-nghia", title: "Gián đoạn loại bỏ được", text: R`Gián đoạn tại $a$ có thể khử nếu giới hạn $L=\lim_{x\to a}f(x)$ tồn tại hữu hạn. Khi đó $f(a)$ chưa xác định hoặc khác $L$. Đặt $f(a)=L$ để hàm liên tục tại $a$.` },
+        { kind: "dinh-nghia", title: "Gián đoạn bước nhảy", text: R`Hàm gián đoạn bước nhảy tại $a$ nếu hai giới hạn một bên $\lim_{x\to a^{+}}f(x)$ và $\lim_{x\to a^{-}}f(x)$ đều tồn tại hữu hạn nhưng khác nhau. Độ lớn bước nhảy là $\left|\lim_{x\to a^{+}}f(x)-\lim_{x\to a^{-}}f(x)\right|$; đồ thị đứt thành hai nhánh không nối liền.` },
+        { kind: "tinh-chat", title: "Các phép toán giữ tính liên tục", text: R`Tổng, hiệu, tích của hai hàm liên tục tại $a$ là hàm liên tục tại $a$. Thương của chúng liên tục tại $a$ nếu mẫu khác $0$, và hàm hợp $g\circ f$ liên tục tại $a$ khi $f$ liên tục tại $a$, $g$ liên tục tại $f(a)$.` },
+        { kind: "luu-y", text: R`Hàm liên tục trên đoạn $[a;b]$ thì bị chặn trên đoạn đó và đạt cả giá trị lớn nhất lẫn giá trị nhỏ nhất. Trên khoảng mở, hàm liên tục vẫn có thể không đạt giá trị lớn nhất hay nhỏ nhất, chẳng hạn $f(x)=\frac{1}{x}$ trên $(0;1)$.` },
+        { kind: "vi-du", text: R`Hàm $f(x)=\frac{x^2-4}{x-2}$ với $x\neq2$ và $f(2)=3$ có $\lim_{x\to2}f(x)=4$. Đây là gián đoạn loại bỏ được tại $x=2$; chỉ cần đổi $f(2)$ thành $4$ là hàm liên tục tại đó.` },
+        { kind: "vi-du", text: R`Hàm $f(x)=1$ khi $x\ge0$ và $f(x)=-1$ khi $x<0$ có giới hạn trái $-1$, giới hạn phải $1$. Hai giới hạn một bên khác nhau nên đồ thị gián đoạn bước nhảy tại $0$ với độ lớn $2$; không thể vá bằng cách đổi giá trị $f(0)$.` },
+      ],
+    },
   ],
   canNho: [
     R`Giới hạn tại $a$ tồn tại khi giới hạn trái và giới hạn phải bằng nhau; giá trị $f(a)$ không quyết định giới hạn.`,
@@ -95,6 +108,8 @@ export const limitKnowledge: TopicKnowledge = {
     R`Giới hạn đặc biệt: $\lim_{x\to 0}\frac{\sin x}{x}=1$, $\lim_{x\to 0}\frac{e^x-1}{x}=1$, $\lim\left(1+\frac{1}{n}\right)^n=e$.`,
     R`Liên tục tại $a$ cần ba điều kiện: xác định, có giới hạn, và hai số đó bằng nhau.`,
     R`Giá trị trung gian: $f$ liên tục trên $[a;b]$ và $f(a)f(b)<0$ thì có nghiệm trong $(a;b)$.`,
+    R`Hàm liên tục trên đoạn $[a;b]$ thì đạt cả giá trị lớn nhất và nhỏ nhất trên đoạn đó.`,
+    R`Tại điểm gián đoạn, nếu hai giới hạn một bên đều hữu hạn thì chúng bằng nhau khi gián đoạn có thể khử, khác nhau khi có bước nhảy.`,
   ],
   lienQuan: [
     { id: "derivative", vi: R`Đạo hàm được định nghĩa là giới hạn $\lim_{h\to 0}\frac{f(a+h)-f(a)}{h}$, một dạng $\frac{0}{0}$ điển hình.` },
@@ -132,5 +147,13 @@ export const limitKnowledge: TopicKnowledge = {
     { expr: "limit(sin(x*pi/180)/x, x, 0)", expect: "pi/180" },
     { expr: "0**3+0-1", expect: "-1" },
     { expr: "1**3+1-1", expect: "1" },
+    { expr: "limit((x**3-8)/(x-2), x, 2)", expect: "12" },
+    { expr: "limit(((x**2+1)/(x-1))-(x+1), x, oo)", expect: "0" },
+    { expr: "limit(((x**2+1)/(x-1))-(x+1), x, -oo)", expect: "0" },
+    { expr: "limit(x**2/(x**2+1), x, oo)", expect: "1" },
+    { expr: "limit(x**2/(x**2+1), x, -oo)", expect: "1" },
+    { expr: "limit(Abs(x), x, 0, '+')", expect: "0" },
+    { expr: "limit(Abs(x), x, 0, '-')", expect: "0" },
+    { expr: "limit(Abs(x)/x, x, 0, '+')-limit(Abs(x)/x, x, 0, '-')", expect: "2" },
   ],
 };

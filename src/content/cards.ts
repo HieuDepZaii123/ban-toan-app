@@ -119,7 +119,7 @@ export const cards = [
     "titleEn": "Derivatives",
     "blurb": "Cát tuyến thành tiếp tuyến khi h về 0.",
     "blurbEn": "The secant becomes the tangent as h goes to 0.",
-    "questions": 19
+    "questions": 25
   },
   {
     "id": "survey",
@@ -143,7 +143,7 @@ export const cards = [
     "titleEn": "Integrals",
     "blurb": "Diện tích có dấu, và phần giữa hai đồ thị.",
     "blurbEn": "Signed area, and the region between two graphs.",
-    "questions": 13
+    "questions": 19
   },
   {
     "id": "vector",
@@ -239,7 +239,7 @@ export const cards = [
     "titleEn": "Advanced calculus",
     "blurb": "Chuỗi, đạo hàm riêng, tích phân bội và định lý cơ bản.",
     "blurbEn": "Series, partial derivatives, multiple integrals and fundamental theorems.",
-    "questions": 12
+    "questions": 20
   },
   {
     "id": "probability-advanced",

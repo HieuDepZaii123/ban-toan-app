@@ -494,6 +494,10 @@ function seedShapeAxioms(db: DeductionDB, link: FigureLink) {
     case "square":
     case "rectangle": {
       const pC = out("C"), pD = out("D"), O = out("O");
+      // A partial construction can retain C without retaining the fourth corner.
+      if (pC && !pD) {
+        emitPerp(db, A, B, B, pC, `Góc tại ${B} vuông nên ${A}${B} ⟂ ${B}${pC}.`, `Angle at ${B} is right, so ${A}${B} ⟂ ${B}${pC}.`);
+      }
       if (pC && pD) {
         emitParallel(db, A, B, pC, pD, `Hai cạnh đối ${A}${B} ∥ ${pC}${pD}.`, `Opposite sides ${A}${B} ∥ ${pC}${pD}.`);
         emitParallel(db, B, pC, A, pD, `Hai cạnh đối ${B}${pC} ∥ ${A}${pD}.`, `Opposite sides ${B}${pC} ∥ ${A}${pD}.`);
@@ -915,7 +919,7 @@ function forwardChain(db: DeductionDB, links: FigureLink[]) {
   }
 }
 
-export function deduce(links: FigureLink[], admissible?: DeductionDB["admissible"], boardNames: string[] = []): DeductionDB {
+function seedBoard(links: FigureLink[], admissible?: DeductionDB["admissible"]): DeductionDB {
   const db: DeductionDB = {
     admissible,
     facts: new Map(),
@@ -928,6 +932,17 @@ export function deduce(links: FigureLink[], admissible?: DeductionDB["admissible
     halves: [],
   };
   for (const link of links) seedShapeAxioms(db, link);
+  return db;
+}
+
+// The written-proof grader must not let the solver supply omitted steps.
+// Even the initial construction pass emits consequences with dependencies.
+export function constructionPremises(links: FigureLink[]) {
+  return [...seedBoard(links).facts.values()].filter(f => !f.deps.length && !f.steps?.length);
+}
+
+export function deduce(links: FigureLink[], admissible?: DeductionDB["admissible"], boardNames: string[] = []): DeductionDB {
+  const db = seedBoard(links, admissible);
   const images = new Map<string, [string,string][]>();
   for (const {shape, anchors, outputs} of links) {
     if ((shape !== "mirror" && shape !== "halfTurn") || !outputs.Q) continue;
@@ -1005,6 +1020,42 @@ function collectProofSteps(db: DeductionDB, ...rootKeys: string[]): ProofStep[] 
   return ordered.flatMap(f=>[...(f.steps ?? []),{ vi: f.vi, en: f.en }]);
 }
 
+// Match the vertices in the stated order. A shared edge needs no prior fact.
+// Both the automatic prover and the written grader use this same criterion.
+export function triangleSides(names: string[]) {
+  if (names.length !== 6 || new Set(names.slice(0,3)).size !== 3 || new Set(names.slice(3)).size !== 3) return [];
+  return ([[0,1],[0,2],[1,2]] as const).map(([i,j]) => {
+    const a=names[i]!, b=names[j]!, c=names[i+3]!, d=names[j+3]!;
+    return {left:a+b, right:c+d, shared:segKey(a,b)===segKey(c,d), key:canonicalKey("equal",[a,b,c,d])};
+  });
+}
+
+// Work backwards only for a selected goal. Enumerating pairs of arbitrary
+// triangles during every pointer move would be prohibitively expensive.
+function byThreeSides(kind: "congruent"|"similar"|"equalArea", names: string[], db: DeductionDB) {
+  if (names.length !== 6) return null;
+  const left = names.slice(0,3), right = names.slice(3);
+  // Area ignores vertex order. Similarity and congruence must respect it.
+  const orders = kind==="equalArea" ? ["012","021","102","120","201","210"] : ["012"];
+  for (const order of orders) {
+    const other = [...order].map(i=>right[Number(i)]!);
+    const sides = triangleSides([...left,...other]);
+    const required = sides.filter(s=>!s.shared);
+    if (!required.length || !required.every(s=>db.facts.has(s.key))) continue;
+    const proof = collectProofSteps(db,...required.map(s=>s.key));
+    const pair = "△"+left.join("")+" ≅ △"+other.join("");
+    const equalities = sides.map(s=>s.left+" = "+s.right).join(", ");
+    proof.push({
+      vi: `${equalities}. Theo trường hợp cạnh–cạnh–cạnh, ${pair}.`,
+      en: `${equalities}. By SSS, ${pair}.`,
+    });
+    if (kind==="similar") proof.push({vi:"Hai tam giác bằng nhau nên đồng dạng với tỉ số 1.",en:"Congruent triangles are similar with scale factor 1."});
+    if (kind==="equalArea") proof.push({vi:"Hai tam giác bằng nhau có cùng diện tích.",en:"Congruent triangles have equal areas."});
+    return proof;
+  }
+  return null;
+}
+
 export function explainSynthetic(kind: Relation, names: string[], db: DeductionDB): ProofStep[] | null {
   const direct = db.facts.get(canonicalKey(kind, names));
   // A symmetric goal may have been discovered in a different vertex order.
@@ -1016,6 +1067,10 @@ export function explainSynthetic(kind: Relation, names: string[], db: DeductionD
     ...(requested.steps??[]),{vi:requested.vi,en:requested.en},
   ];
   if (direct) return collectProofSteps(db, direct.key);
+  if (kind==="congruent" || kind==="similar" || kind==="equalArea") {
+    const proof = byThreeSides(kind,names,db);
+    if (proof) return proof;
+  }
 
   // Either side may be unchanged or reversed.
   if (kind === "parallel" || kind === "perpendicular") {

@@ -16,7 +16,7 @@ test.each(["tai-chinh", "dinh-gia", "ke-toan", "cau-truc-von"] as const)("lookup
   search("zzzz");
   expect(screen.getByText(/Không tìm thấy/)).toBeVisible();
   search("");
-  expect(screen.getByText("73 thuật ngữ")).toBeVisible();
+  expect(screen.getByText("77 thuật ngữ")).toBeVisible();
 });
 
 test("English glossary supports punctuation in abbreviations", () => {

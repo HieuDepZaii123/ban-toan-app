@@ -35,20 +35,20 @@ const loaders = {
     questions: [...sheet.limitQuestions, ...concept.limitConceptQuestions, ...dss.limitDssQuestions],
     vary: [...vary.limitVary(sheet.limitQuestions), ...concept.limitConceptVary, ...dss.limitDssVary],
   })),
-  derivative: () => Promise.all([import("./derivative.ts"), import("./vary/derivative.ts"), import("./vary/concept/derivative.ts"), import("./vary/dss/derivative.ts")]).then(([sheet, vary, concept, dss]) => ({
+  derivative: () => Promise.all([import("./derivative.ts"), import("./vary/derivative.ts"), import("./vary/concept/derivative.ts"), import("./vary/dss/derivative.ts"), import("./vary/calculusPractice.ts")]).then(([sheet, vary, concept, dss, extra]) => ({
     lesson: sheet.derivativeLesson,
-    questions: [...sheet.derivativeQuestions, ...concept.derivativeConceptQuestions, ...dss.derivativeDssQuestions],
-    vary: [...vary.derivativeVary(sheet.derivativeQuestions), ...concept.derivativeConceptVary, ...dss.derivativeDssVary],
+    questions: [...sheet.derivativeQuestions, ...concept.derivativeConceptQuestions, ...dss.derivativeDssQuestions, ...extra.derivativePractice.questions],
+    vary: [...vary.derivativeVary(sheet.derivativeQuestions), ...concept.derivativeConceptVary, ...dss.derivativeDssVary, ...extra.derivativePractice.vary],
   })),
   survey: () => Promise.all([import("./survey.ts"), import("./vary/survey.ts"), import("./vary/concept/survey.ts"), import("./vary/dss/survey.ts")]).then(([sheet, vary, concept, dss]) => ({
     lesson: sheet.surveyLesson,
     questions: [...sheet.surveyQuestions, ...concept.surveyConceptQuestions, ...dss.surveyDssQuestions],
     vary: [...vary.surveyVary(sheet.surveyQuestions), ...concept.surveyConceptVary, ...dss.surveyDssVary],
   })),
-  integral: () => Promise.all([import("./integral.ts"), import("./vary/integral.ts"), import("./vary/concept/integral.ts"), import("./vary/dss/integral.ts")]).then(([sheet, vary, concept, dss]) => ({
+  integral: () => Promise.all([import("./integral.ts"), import("./vary/integral.ts"), import("./vary/concept/integral.ts"), import("./vary/dss/integral.ts"), import("./vary/calculusPractice.ts")]).then(([sheet, vary, concept, dss, extra]) => ({
     lesson: sheet.integralLesson,
-    questions: [...sheet.integralQuestions, ...concept.integralConceptQuestions, ...dss.integralDssQuestions],
-    vary: [...vary.integralVary(sheet.integralQuestions), ...concept.integralConceptVary, ...dss.integralDssVary],
+    questions: [...sheet.integralQuestions, ...concept.integralConceptQuestions, ...dss.integralDssQuestions, ...extra.integralPractice.questions],
+    vary: [...vary.integralVary(sheet.integralQuestions), ...concept.integralConceptVary, ...dss.integralDssVary, ...extra.integralPractice.vary],
   })),
   vector: () => Promise.all([import("./vector.ts"), import("./vary/vector.ts"), import("./vary/concept/vector.ts"), import("./vary/dss/vector.ts")]).then(([sheet, vary, concept, dss]) => ({
     lesson: sheet.vectorLesson,
@@ -85,10 +85,10 @@ const loaders = {
     questions: [...sheet.linearAlgebraQuestions, ...concept.linearAlgebraConceptQuestions, ...dss.linearAlgebraDssQuestions],
     vary: [...vary.linearAlgebraVary(sheet.linearAlgebraQuestions), ...concept.linearAlgebraConceptVary, ...dss.linearAlgebraDssVary],
   })),
-  "calculus-advanced": () => Promise.all([import("./calculus-advanced.ts"), import("./vary/calculus-advanced.ts"), import("./vary/concept/calculus-advanced.ts"), import("./vary/dss/calculus-advanced.ts")]).then(([sheet, vary, concept, dss]) => ({
+  "calculus-advanced": () => Promise.all([import("./calculus-advanced.ts"), import("./vary/calculus-advanced.ts"), import("./vary/concept/calculus-advanced.ts"), import("./vary/dss/calculus-advanced.ts"), import("./vary/calculusPractice.ts")]).then(([sheet, vary, concept, dss, extra]) => ({
     lesson: sheet.calculusAdvancedLesson,
-    questions: [...sheet.calculusAdvancedQuestions, ...concept.calculusAdvancedConceptQuestions, ...dss.calculusAdvancedDssQuestions],
-    vary: [...vary.calculusAdvancedVary(sheet.calculusAdvancedQuestions), ...concept.calculusAdvancedConceptVary, ...dss.calculusAdvancedDssVary],
+    questions: [...sheet.calculusAdvancedQuestions, ...concept.calculusAdvancedConceptQuestions, ...dss.calculusAdvancedDssQuestions, ...extra.calculusAdvancedPractice.questions],
+    vary: [...vary.calculusAdvancedVary(sheet.calculusAdvancedQuestions), ...concept.calculusAdvancedConceptVary, ...dss.calculusAdvancedDssVary, ...extra.calculusAdvancedPractice.vary],
   })),
   distributions: async () => {
     const { lesson, questions } = await import("./distributions.ts");

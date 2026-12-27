@@ -32,3 +32,27 @@
 @media (max-height: 500px) {
   .desk .bar:has(.with-sim) { position: static; }
 }
+
+.function-controls { display: contents; }
+.function-lab > .sim-link { margin-bottom: 1rem; }
+.function-lab .stage { grid-template-columns: minmax(0, 1fr); }
+.function-lab .function-controls { display: grid; gap: .8rem; min-width: 0; }
+.function-lab .readout {
+  background: var(--accent-soft);
+  border-radius: 12px;
+  padding: .85rem 1rem;
+}
+.function-lab .note { margin: 0; }
+@media (min-width: 850px) {
+  .function-lab .stage {
+    grid-template-columns: minmax(0, 1.45fr) minmax(20rem, 1fr);
+    gap: 1rem 1.5rem;
+    align-items: start;
+  }
+  .function-lab .stage-bar { grid-column: 1 / -1; }
+  .function-lab .graph-wrap { position: sticky; top: 8rem; }
+}
+@media (max-width: 849px) {
+  .function-lab .readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .function-lab .readout .wide { grid-column: 1 / -1; }
+}

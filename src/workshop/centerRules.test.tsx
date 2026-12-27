@@ -1,7 +1,10 @@
-import { expect, test, vi } from "vitest";
+import { beforeEach, expect, test, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { setLang } from "../lib/store.ts";
 import { PlaneShop } from "./PlaneShop.tsx";
+import { clearPlaneDraft } from "./planeDraft.ts";
+
+beforeEach(() => clearPlaneDraft());
 import { boardDeductions, discoverProperties, examine } from "./analyzeFigure.ts";
 import { canonicalKey } from "./deductive.ts";
 import { derive, moveLinked, removeLinks, type FigureLink, type Named } from "./linkedFigures.ts";

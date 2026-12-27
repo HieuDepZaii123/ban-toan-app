@@ -84,5 +84,8 @@
  "Một xạ thủ bắn trúng với xác suất $0{,}8$ mỗi lần và bắn $3$ lần độc lập. Xác suất ít nhất một lần trúng là $1-0{,}2^3=0{,}992$.": "1回ごとに的に当たる確率が $0{,}8$ で、互いに独立に $3$ 回試すとき、少なくとも1回当たる確率は $1-0{,}2^3=0{,}992$ です。",
  "Gọi $[u_m;u_{m+1})$ là nhóm chứa phân vị cần tìm, $C$ là tổng tần số các nhóm đứng trước, $n_m$ là tần số của nhóm đó. Khi đó $Q_j=u_m+\\frac{\\frac{jn}{4}-C}{n_m}\\,(u_{m+1}-u_m)$ với $j=1,2,3$, và $j=2$ là trung vị.": "四分位数を推定する階級を $[u_m;u_{m+1})$、その直前までの累積度数を $C$、その階級の度数を $n_m$ とします。階級内でデータが一様に分布すると仮定すると、$Q_j=u_m+\\frac{\\frac{jn}{4}-C}{n_m}\\,(u_{m+1}-u_m)$ となります。ここで $j=1,2,3$ とし、$j=2$ の場合が中央値です。",
  "Lập cột tần số tích lũy, rồi tìm nhóm đầu tiên có tần số tích lũy không nhỏ hơn $\\frac{jn}{4}$. Nhóm đó là nhóm chứa phân vị $Q_j$.": "累積度数の欄を作り、累積度数が初めて $\\frac{jn}{4}$ 以上になる階級を探します。この階級を使って四分位数 $Q_j$ を推定します。",
- "Biến cố đối: $P(\\overline{A})=1-P(A)$; dùng cho «ít nhất một».": "余事象の公式は $P(\\overline{A})=1-P(A)$ です。「少なくとも1回」という問題に役立ちます。"
+ "Biến cố đối: $P(\\overline{A})=1-P(A)$; dùng cho «ít nhất một».": "余事象の公式は $P(\\overline{A})=1-P(A)$ です。「少なくとも1回」という問題に役立ちます。",
+ "Bảng liên bảng (Contingency table)": "分割表は 2 つのカテゴリ変数の度数を行と列に並べた表です。例えば性別と合格・不合格の組み合わせです。行と列の交わるマスは両方の特徴を持つ観測数で、行合計・列合計・総計から周辺確率、条件付き確率、$\\chi^2$ による独立の検定が求められます。",
+ "Bảng liên bảng xếp tần số của hai biến phân loại theo hàng và cột, ví dụ hàng là giới tính và cột là kết quả đạt hoặc không đạt. Tần số ở giao một hàng và một cột đếm số quan sát có cả hai đặc tính; tổng hàng, tổng cột và tổng toàn bảng cho phép tính xác suất riêng, xác suất có điều kiện và kiểm định tính độc lập bằng $\\chi^2$.": "分割表は 2 つのカテゴリ変数の度数を行と列に並べた表です。例えば性別と合格・不合格の組み合わせです。行と列の交わるマスは両方の特徴を持つ観測数で、行合計・列合計・総計から周辺確率、条件付き確率、$\\chi^2$ による独立の検定が求められます。",
+ "Bảng liên bảng cho tần số đồng thời của hai biến phân loại; xác suất có điều kiện lấy ô giao chia cho tổng hàng hoặc tổng cột tương ứng.": "分割表は 2 つのカテゴリ変数の同時度数を表します。条件付き確率は該当するマスを行合計または列合計で割って求めます。"
 }

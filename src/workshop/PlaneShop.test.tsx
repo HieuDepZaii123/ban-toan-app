@@ -1,8 +1,11 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { expect, test, vi } from "vitest";
+import { beforeEach, expect, test, vi } from "vitest";
 import { setLang } from "../lib/store.ts";
 import { RouteProvider } from "../lib/route.tsx";
 import { PlaneShop } from "./PlaneShop.tsx";
+import { clearPlaneDraft, PLANE_DRAFT_KEY } from "./planeDraft.ts";
+
+beforeEach(() => clearPlaneDraft());
 
 test("constructs a circle, follows its radius point and removes it with that point", () => {
   vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
@@ -158,6 +161,8 @@ test("keeps a measured triangle across tabs and recomputes after rescaling and d
   const canvas = container.querySelector(".plane-canvas")!;
   const tool = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
   const tap = (clientX: number, clientY: number) => fireEvent.pointerDown(canvas, { clientX, clientY });
+  fireEvent.click(screen.getByText("Grid and axes"));
+  tool("Disable grid snap");
   tool("Measure triangle");
   tap(48, 48);
   tap(120, 48);
@@ -224,4 +229,57 @@ test("opens a workshop tool by URL and keeps other query parameters", async () =
   } finally {
     history.replaceState(null, "", previous);
   }
+});
+
+test("supports undo, redo and autosaves the board between mounts", () => {
+  vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
+  vi.stubGlobal("ResizeObserver", class { observe() {} disconnect() {} });
+  setLang("en");
+  const first = render(<PlaneShop />);
+  const canvas = first.container.querySelector("canvas")!;
+  const button = (name: string) => screen.getByRole("button", { name });
+  const press = (name: string) => fireEvent.click(button(name));
+  const tap = (x: number, y: number) => fireEvent.pointerDown(canvas, { clientX: x, clientY: y });
+  expect(button("Undo")).toBeDisabled();
+  fireEvent.click(screen.getByText("Construct with the keyboard"));
+  press("Point");
+  tap(48, 72);
+  expect(screen.getByText("A (48, 72)")).toBeVisible();
+  expect(button("Undo")).toBeEnabled();
+  press("Undo");
+  expect(screen.queryByText("A (48, 72)")).toBeNull();
+  press("Redo");
+  expect(screen.getByText("A (48, 72)")).toBeVisible();
+  tap(96, 72);
+  expect(screen.getByText(/B \(96, 72\)/)).toBeVisible();
+  press("Undo");
+  expect(screen.queryByText(/B \(96, 72\)/)).toBeNull();
+  const saved = JSON.parse(localStorage.getItem(PLANE_DRAFT_KEY) ?? "null");
+  expect(saved.points).toHaveLength(1);
+  first.unmount();
+  render(<PlaneShop />);
+  fireEvent.click(screen.getByText("Construct with the keyboard"));
+  expect(screen.getByText("A (48, 72)")).toBeVisible();
+  expect(screen.getByRole("button", { name: "Export SVG" })).toBeEnabled();
+  expect(screen.getByRole("button", { name: "Clear board" })).toBeEnabled();
+});
+
+test("snaps to the grid by default and accepts keyboard coordinates in grid units", () => {
+  vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
+  vi.stubGlobal("ResizeObserver", class { observe() {} disconnect() {} });
+  setLang("en");
+  const { container } = render(<PlaneShop />);
+  const canvas = container.querySelector("canvas")!;
+  fireEvent.click(screen.getByText("Construct with the keyboard"));
+  fireEvent.pointerDown(canvas, { clientX: 52, clientY: 76 });
+  expect(screen.getByText("A (48, 72)")).toBeVisible();
+  fireEvent.click(screen.getByRole("button", { name: "Grid units" }));
+  fireEvent.change(screen.getByLabelText("x (units)"), { target: { value: "5" } });
+  fireEvent.change(screen.getByLabelText("y (units)"), { target: { value: "2" } });
+  fireEvent.click(screen.getByRole("button", { name: "Use coordinates" }));
+  expect(screen.getByText(/B \(120, 48\)/)).toBeVisible();
+  fireEvent.click(screen.getByText("Grid and axes"));
+  fireEvent.click(screen.getByRole("button", { name: "Disable grid snap" }));
+  fireEvent.pointerDown(canvas, { clientX: 167, clientY: 187 });
+  expect(screen.getByText(/C \(167, 187\)/)).toBeVisible();
 });

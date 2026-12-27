@@ -1,3 +1,4 @@
+import { functionScenes, sceneHref } from "../labs/functionScenes.ts";
 import { uiText as t, useInterfaceLanguage } from "../ui/interfaceLanguage.ts";
 import { Everyday } from "../content/i18n/Everyday.tsx";
 import { useReading } from "../content/i18n/useReading.ts";
@@ -6,6 +7,7 @@ import { topicById } from "../content/catalog.ts";
 import { localizeKnowledge } from "../content/i18n/en.ts";
 import { useKnowledgeEn } from "../content/i18n/useEn.ts";
 import { hasKnowledge, loadKnowledge } from "../content/knowledge/index.ts";
+import { KNOWLEDGE_STORIES } from "../content/knowledge/stories.ts";
 import type { KnowKind, TopicKnowledge } from "../content/knowledge/types.ts";
 import { A } from "../lib/route.tsx";
 
@@ -107,6 +109,14 @@ export function KnowledgeRead({ topicId }: { topicId: string }) {
     <section className="knowledge" aria-labelledby="knowledge-title">
       <h2 id="knowledge-title">{t(ui, "Kiến thức tổng quát và chi tiết", "Overview and details")}</h2>
       <Everyday id={topicId} reading={reading} />
+      {KNOWLEDGE_STORIES[topicId] ? (
+        <div className="kn-story">
+          <h3>{t(ui, "Câu chuyện kiến thức", "The story of this topic")}</h3>
+          {KNOWLEDGE_STORIES[topicId][lang].map((paragraph) => (
+            <p key={paragraph}><MathText text={paragraph} /></p>
+          ))}
+        </div>
+      ) : null}
       {lang === "vi" ? <p className="lecture-note"><a href={`/en/t/${topicId}`} lang="en">English edition</a></p> : null}
       <div className="kn-path">
         <h3>{t(ui, "Đường dẫn kiến thức", "Knowledge path")}</h3>
@@ -161,6 +171,11 @@ export function KnowledgeRead({ topicId }: { topicId: string }) {
       {pack.sections.map((section, index) => (
         <details key={section.title} className="kn-section" open={index === 0}>
           <summary>{section.title}</summary>
+          {functionScenes(topicId).filter(scene => scene.section === index).map(scene => (
+            <A key={scene.slug} className="sim-link" href={sceneHref(topicId, scene.slug)}>
+              {t(ui, "Mô phỏng", "Simulate")} · {scene[lang]} <span aria-hidden="true">→</span>
+            </A>
+          ))}
           {sim && topicSimulations[sim][2] === index && (
             <A className="sim-link" href={simulationHref(sim)}>
               {t(lang, "Mô phỏng", "Simulate")} · {titleFor(sim, lang)} <span aria-hidden="true">→</span>

@@ -59,8 +59,8 @@ export const sciences = [
     id: "tai-chinh",
     title: "Toán trong tài chính",
     titleEn: "Maths in finance",
-    blurb: "Ngân sách, lãi kép, sức mua, alpha Jensen, lệnh market/limit/stop, pip và tick, phái sinh (futures/options), quản trị rủi ro, phân tích định lượng và quản lý quỹ. Nối vật lý với biến động giá qua chuyển động Brown, phân rã alpha và entropy.",
-    blurbEn: "Budgets, compounding, purchasing power, Jensen’s alpha, market/limit/stop orders, pips and ticks, futures, options, risk management, quantitative analysis and fund management. Connects physics to price movements through Brownian motion, alpha decay and entropy.",
+    blurb: "Từ ngân sách, lãi kép và phái sinh đến quản lý quỹ và vật lý của giá. Đọc dòng lệnh, thực hành với broker mô phỏng, phân tích kỹ thuật, cơ bản và tin tức. Kiểm định chiến lược bằng vốn ảo, Sharpe, drawdown và Monte Carlo.",
+    blurbEn: "From budgets, compounding and derivatives to fund management and price physics. Read order flow, use a simulated broker and explore technical, fundamental and news analysis. Backtest with virtual capital, Sharpe, drawdown and Monte Carlo.",
   },
   {
     id: "cau-truc-von",

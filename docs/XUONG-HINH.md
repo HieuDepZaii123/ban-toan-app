@@ -18,6 +18,7 @@ Màn hình được chia thành ba phần: nhóm **công cụ**, **bảng dựng
 3. Dùng **Kéo** để di chuyển điểm gốc. Điểm sinh ra từ phép dựng sẽ đi theo điểm gốc; nếu hình sắp suy biến, thao tác sẽ không được áp dụng.
 4. Kết quả đo và thông báo hiện ngay dưới bảng. Độ dài dùng đơn vị **ô lưới**; thay đổi kích thước hiển thị ô không đổi hình học.
 5. **Vừa bảng** chỉ căn hình vào khung nhìn, còn **100%** trả về tỉ lệ xem ban đầu. Chúng không thay đổi tọa độ hình.
+6. Thanh công cụ ngay dưới bảng có **Hoàn tác**, **Làm lại**, **Xóa bảng**, **Xuất SVG** và **Xuất PNG**. Bảng tự lưu nháp trên thiết bị, nên mở lại trang vẫn giữ hình đang dựng; tối đa 100 bước hoàn tác.
 
 Các nhóm dụng cụ gồm:
 
@@ -28,8 +29,8 @@ Các nhóm dụng cụ gồm:
 
 ### Tọa độ, trục và lưới
 
-- Mở **Dựng hình bằng bàn phím** để nhập tọa độ theo pixel tính từ góc trên bên trái của bảng. Khi dùng công cụ Kéo, nhập tọa độ điểm cần chọn, sau đó nhập vị trí mới.
-- Mở **Thiết lập lưới và trục** để bật hoặc tắt trục, dịch gốc tọa độ và đổi khoảng cách hiển thị giữa các vạch lưới.
+- Mở **Dựng hình bằng bàn phím** để nhập tọa độ theo pixel hoặc theo **ô lưới** tính từ góc trên bên trái của bảng. Khi dùng công cụ Kéo, nhập tọa độ điểm cần chọn, sau đó nhập vị trí mới.
+- Mở **Thiết lập lưới và trục** để bật hoặc tắt trục, dịch gốc tọa độ, đổi khoảng cách hiển thị giữa các vạch lưới và bật/tắt **hút vào lưới** (bật sẵn: chạm gần một nút lưới sẽ đặt điểm đúng vào nút đó).
 - Các nút căn bảng và đổi lưới chỉ thay đổi cách nhìn hoặc tỉ lệ pixel trên mỗi ô, không phải phép biến đổi hình.
 - **Tách mọi liên kết** giữ nguyên các điểm hiện có nhưng làm các hình phụ thuộc ngừng cập nhật theo đỉnh gốc.
 
@@ -50,3 +51,22 @@ Kết quả cần được hiểu theo nhãn:
 - **Không khớp / chưa đủ căn cứ:** quan hệ không đúng trên hình, hoặc dữ kiện/phép dựng chưa đủ để kết luận.
 
 Một hình trông đúng hoặc một vài phép đo trùng nhau không tự nó là chứng minh. Khi quan hệ chưa được bộ suy luận hỗ trợ, hãy thêm giả thiết hoặc phép dựng thích hợp; nếu vẫn chưa đủ, giữ kết quả ở trạng thái chưa chứng minh.
+
+## Chấm lời giải viết
+
+Viết mỗi kết luận kèm một lý do. Xưởng chỉ dùng dữ kiện trực tiếp của phép dựng và những bước đã chấm đúng trước đó. Số bước được trích dẫn bên dưới mỗi kết luận. Khi kéo điểm, hãy chấm lại bản nháp.
+
+Ví dụ với hình vuông ABCD dựng từ AB
+
+1. AB = CD vì cách dựng.
+2. BC = DA vì cách dựng.
+3. △ABC ≅ △CDA theo CCC.
+4. S(ABC) = S(CDA) vì hai tam giác bằng nhau.
+
+Ở bước 3, AC là cạnh chung. Xưởng so khớp từng cặp đỉnh theo thứ tự đã viết. Khi thiếu một đẳng thức, Xưởng gợi ý cặp cạnh cần kiểm tra. Với mục tiêu so sánh diện tích, bộ suy luận tự động có thể thử cả sáu cách ghép đỉnh.
+
+Với đường trung trực, ghi rõ chân đường vuông góc, ví dụ “PM là đường trung trực của AB tại M theo định nghĩa đường trung trực”. Trước đó cần nêu M là trung điểm của AB và PM vuông góc với AB.
+
+Với đường tròn (O; R), O là tâm và R là điểm xác định bán kính OR. Để suy ra “PT là tiếp tuyến của (O; R) tại T theo dấu hiệu tiếp tuyến”, hãy chứng minh T thuộc đường tròn và OT vuông góc với PT. Làm tương tự cho U trước khi kết luận “PT = PU vì hai tiếp tuyến”.
+
+Mỗi bài tối đa 80 bước và 12.000 ký tự. Phần này chấm theo các mẫu câu và quy tắc được hỗ trợ, không chạy Lean cho từng dòng.

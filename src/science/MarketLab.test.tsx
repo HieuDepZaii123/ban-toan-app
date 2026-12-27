@@ -3,6 +3,7 @@ import { test, expect } from "vitest";
 import { setLang } from "../lib/store.ts";
 import { ScienceStudy } from "./ScienceStudy.tsx";
 import { markets } from "./markets.ts";
+import { scienceLessons } from "./lessons.ts";
 
 for (const lang of ["vi", "en"] as const) {
   test("market topics, hints and solutions · " + lang, () => {
@@ -12,10 +13,12 @@ for (const lang of ["vi", "en"] as const) {
     const tabs = screen.getAllByRole("tab");
     (["basic","exam","adv"] as const).forEach((level,index) => {
       fireEvent.click(tabs[index]!);
-      markets[level].forEach(({title,example,drill},n) => {
+      const layer = scienceLessons["tai-chinh"][level];
+      const drills = [layer.drill, ...(layer.extraDrills ?? []).filter(drill => !drill.tradingId)];
+      markets[level].forEach(({title,example,drill}) => {
         fireEvent.click(screen.getByText(title[i]).closest("summary")!);
         expect(screen.getByText((_,el) => el?.tagName === "P" && !!el.textContent?.includes(example[i]))).toBeVisible();
-        const group = screen.getByRole("group",{name:(i ? "Practice " : "Bài luyện ")+(n+3)});
+        const group = screen.getByRole("group",{name:(i ? "Practice " : "Bài luyện ")+(drills.indexOf(drill)+1)});
         const answer = i ? drill.answerEn! : drill.answer;
         expect(group).not.toHaveTextContent(answer);
         fireEvent.click(within(group).getByText(i ? "Hint" : "Gợi ý"));

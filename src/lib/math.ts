@@ -181,6 +181,76 @@ export function cubicSlope(x: number): number {
   return 3 * x * x - 3;
 }
 
+/**
+ * Family f(x) = a x + b + c/(x − d).
+ * It has vertical asymptote x = d when c ≠ 0, and horizontal asymptote y = b when a = 0,
+ * otherwise oblique asymptote y = a x + b.
+ */
+export function asymptoteCurve(a: number, b: number, c: number, d: number, x: number): number {
+  if (x === d) return Number.NaN;
+  return a * x + b + c / (x - d);
+}
+
+export function asymptoteLine(a: number, b: number, x: number): number {
+  return a * x + b;
+}
+
+/** f_m(x) = x³ − 3 m x, with f'_m(x) = 3(x² − m). For m > 0 it falls on (−√m; √m). */
+export function monoValue(x: number, m: number): number {
+  return x ** 3 - 3 * m * x;
+}
+
+export function monoSlope(x: number, m: number): number {
+  return 3 * (x * x - m);
+}
+
+export type MonoCritical = { x: number; y: number; kind: "max" | "min" };
+
+/** Turning points of f_m inside its domain: none for m ≤ 0, maximum at −√m and minimum at √m for m > 0. */
+export function monoCriticalPoints(m: number): MonoCritical[] {
+  if (m <= 0) return [];
+  const r = Math.sqrt(m);
+  return [
+    { x: -r, y: monoValue(-r, m), kind: "max" },
+    { x: r, y: monoValue(r, m), kind: "min" },
+  ];
+}
+
+export type ExtremumPoint = { x: number; y: number; critical: boolean };
+
+/**
+ * Candidates for the maximum and minimum of f(x) = x³ − 3x on [lo; hi]:
+ * the two endpoints together with the turning points x = ±1 that lie strictly inside.
+ */
+export function cubicExtremaOnInterval(lo: number, hi: number, open = false): {
+  points: ExtremumPoint[];
+  max: { value: number; at: number[] };
+  min: { value: number; at: number[] };
+} {
+  const a = Math.min(lo, hi);
+  const b = Math.max(lo, hi);
+  const points: ExtremumPoint[] = [];
+  const add = (x: number, critical: boolean) => {
+    if (points.some((point) => Math.abs(point.x - x) < 1e-9)) return;
+    points.push({ x, y: cubic(x), critical });
+  };
+  add(a, false);
+  add(b, false);
+  for (const c of [-1, 1]) if (c > a + 1e-9 && c < b - 1e-9) add(c, true);
+  points.sort((p, q) => p.x - q.x);
+  const maxValue = Math.max(...points.map((point) => point.y));
+  const minValue = Math.min(...points.map((point) => point.y));
+  // On (a,b) continuity preserves the bounds, but only interior points can attain them.
+  const attainedAt = (value: number) => points
+    .filter(point => (!open || point.critical) && Math.abs(point.y - value) < 1e-9)
+    .map(point => point.x);
+  return {
+    points,
+    max: { value: maxValue, at: attainedAt(maxValue) },
+    min: { value: minValue, at: attainedAt(minValue) },
+  };
+}
+
 /** (x² − 1)/(x − 1) = x + 1 for x ≠ 1. The limit at 1 is 2. */
 export function holeY(x: number): number {
   return x + 1;

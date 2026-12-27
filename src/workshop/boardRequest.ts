@@ -20,7 +20,9 @@ export const isLeanKind = (kind: string): kind is LeanKind =>
 type Link = {shape: string; anchors: string[]; outputs: Record<string, string>; sides?: number};
 export type BoardRequest = {kind: string; path: Named[]; links: Link[]; inputs?: Named[]};
 export type LeanScope = "construction" | "snapshot";
-export type BoardResult = {scope: LeanScope; verified: boolean};
+export type BoardResult =
+  | {scope: LeanScope; verified: boolean; via?: never}
+  | {scope: "construction"; verified: true; via: "catalog"};
 export type BoardIssue = "invalid" | "incomplete" | "degenerate" | "inconsistent" | "complex" | "unsupported";
 
 export class BoardError extends Error {
@@ -145,5 +147,19 @@ export function prepareBoard(data: BoardRequest) {
     }
   }
   checkDomain(kind, path, links.length > 0);
-  return {kind, path, links, roots};
+  // The tolerance above only reconciles serialization round-off. It must
+  // never turn a coincident output into a distinct point or a valid line.
+  if (links.length) {
+    const reconstructed = path.map(p => built.get(p.name)!);
+    checkDomain(kind, reconstructed, true);
+  }
+  // Different labels can describe coincident points. A similarity frame
+  // requires actual nonzero separation, not just two different names.
+  const origin = built.get(roots[0]!);
+  const axis = origin && roots.find(name => {
+    const p = built.get(name)!;
+    return p.x !== origin.x || p.y !== origin.y;
+  });
+  const frame = origin && axis ? [origin.name, axis] : [];
+  return {kind, path, links, roots, frame};
 }
