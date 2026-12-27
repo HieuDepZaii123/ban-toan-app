@@ -149,6 +149,91 @@ export const ineqDang: TopicDang = {
         checks: [{ expr: "(6/2)**2", expect: "9" }],
       },
     },
+    {
+      name: "Dùng bất đẳng thức để tìm giá trị lớn nhất, nhỏ nhất",
+      nhanDang: "Đề hỏi giá trị lớn nhất hay nhỏ nhất của một biểu thức nhiều biến có ràng buộc, khi không thể đưa về một biến dễ dàng.",
+      phuongPhap: R`Làm theo ba bước. Chặn: dùng một bất đẳng thức như AM–GM, Cauchy–Schwarz hay một bình phương không âm để được biểu thức $\le M$ hoặc $\ge m$ với $M$, $m$ là hằng số. Đạt: chỉ ra giá trị cụ thể của các biến thỏa ràng buộc làm dấu bằng xảy ra. Kết luận: chỉ khi có cả hai bước thì $M$ mới là giá trị lớn nhất, $m$ mới là giá trị nhỏ nhất. Bất đẳng thức Cauchy–Schwarz cho hai cặp số: $(ax+by)^2\le(a^2+b^2)(x^2+y^2)$, dấu bằng khi $\frac{x}{a}=\frac{y}{b}$.`,
+      viDu: {
+        prompt: R`Cho $x,y>0$ và $x+2y=8$. Tìm giá trị lớn nhất của $xy$.`,
+        steps: [
+          { claim: R`Viết $xy=\frac{1}{2}\cdot x\cdot 2y\le\frac{1}{2}\left(\frac{x+2y}{2}\right)^2=\frac{1}{2}\cdot 16=8$.`, why: "Áp dụng AM–GM cho hai số dương x và 2y, có tổng đã biết bằng tám." },
+          { claim: R`Dấu bằng khi $x=2y$, cùng $x+2y=8$ cho $x=4$, $y=2$, và $xy=8$.`, why: "Có giá trị cụ thể đạt chặn trên, nên chặn đó là giá trị lớn nhất." },
+        ],
+        ket: R`Giá trị lớn nhất của $xy$ là $8$, đạt tại $x=4$, $y=2$.`,
+        checks: [{ expr: "maximum(x*(8-x)/2, x, Interval.open(0, 8))", expect: "8" }],
+      },
+      loi: "Có chặn trên mà không kiểm dấu bằng, hoặc dấu bằng đòi giá trị nằm ngoài ràng buộc.",
+      ungDung: "Rào một mảnh vườn hình chữ nhật dọc bờ tường với số lưới cố định sao cho diện tích lớn nhất, hay chia ngân sách cho hai hạng mục.",
+      kyNang: "Tách bài tìm cực trị thành hai việc rõ ràng: chứng minh chặn và chỉ ra điểm đạt.",
+      luyen: {
+        kind: "luyen",
+        prompt: R`Cho $x^2+y^2=1$. Tìm giá trị lớn nhất của $3x+4y$.`,
+        think: R`Dùng Cauchy–Schwarz với cặp $(3;4)$ và $(x;y)$.`,
+        answer: R`Giá trị lớn nhất là $5$, đạt tại $x=\frac{3}{5}$, $y=\frac{4}{5}$.`,
+        steps: [
+          { claim: R`Ta có $(3x+4y)^2\le(3^2+4^2)(x^2+y^2)=25$, nên $3x+4y\le 5$.`, why: "Bất đẳng thức Cauchy–Schwarz cho hai cặp số." },
+          { claim: R`Dấu bằng khi $\frac{x}{3}=\frac{y}{4}$ và $x^2+y^2=1$ với $x,y>0$, tức $x=\frac{3}{5}$, $y=\frac{4}{5}$.`, why: "Thay vào được $\\frac{9}{5}+\\frac{16}{5}=5$, nên chặn đạt được." },
+        ],
+        checks: [{ expr: "3*Rational(3,5)+4*Rational(4,5)", expect: "5" }, { expr: "Rational(3,5)**2+Rational(4,5)**2", expect: "1" }],
+      },
+    },
+    {
+      name: "Giá trị nhỏ nhất bằng cách gom thành tổng bình phương",
+      nhanDang: "Biểu thức là đa thức bậc hai theo hai biến, đề hỏi giá trị nhỏ nhất.",
+      phuongPhap: R`Hoàn thành bình phương lần lượt theo từng biến để viết biểu thức thành tổng các bình phương cộng một hằng số. Vì mỗi bình phương không âm, biểu thức không nhỏ hơn hằng số đó. Dấu bằng khi mọi bình phương cùng bằng không; giải hệ đó để tìm điểm đạt.`,
+      viDu: {
+        prompt: R`Tìm giá trị nhỏ nhất của $P=x^2+y^2-2x+4y+10$.`,
+        steps: [
+          { claim: R`Ta có $P=(x-1)^2+(y+2)^2+5$.`, why: "Hoàn thành bình phương riêng cho x và cho y, phần dư là năm." },
+          { claim: R`Vậy $P\ge 5$, dấu bằng khi $x=1$, $y=-2$.`, why: "Tổng hai bình phương không âm và bằng không khi cả hai bằng không." },
+        ],
+        ket: R`Giá trị nhỏ nhất là $5$, đạt tại $x=1$, $y=-2$.`,
+        checks: [{ expr: "expand((x-1)**2+(y+2)**2+5)", expect: "x**2+y**2-2*x+4*y+10" }],
+      },
+      loi: "Gom bình phương sai hệ số, làm hằng số còn lại lệch.",
+      ungDung: "Bình phương sai số nhỏ nhất, cách máy học tìm đường thẳng gần dữ liệu nhất, cũng là gom tổng bình phương.",
+      kyNang: "Dùng hằng đẳng thức như một công cụ chứng minh, không chỉ để khai triển.",
+      luyen: {
+        kind: "luyen",
+        prompt: R`Tìm giá trị nhỏ nhất của $Q=x^2+2y^2-2xy-2y+3$.`,
+        think: R`Gom $x^2-2xy+y^2$ thành $(x-y)^2$, phần còn lại là $y^2-2y+3$.`,
+        answer: R`Giá trị nhỏ nhất là $2$, đạt tại $x=y=1$.`,
+        steps: [
+          { claim: R`Ta có $Q=(x-y)^2+(y-1)^2+2$.`, why: "Tách $2y^2$ thành hai phần, một phần đi với x, một phần đi với số hạng bậc nhất của y." },
+          { claim: R`Vậy $Q\ge 2$, dấu bằng khi $x=y$ và $y=1$.`, why: "Hai bình phương cùng bằng không tại x bằng y bằng một." },
+        ],
+        checks: [{ expr: "expand((x-y)**2+(y-1)**2+2)", expect: "x**2+2*y**2-2*x*y-2*y+3" }],
+      },
+    },
+    {
+      name: "Quy hoạch tuyến tính là gì và vì sao tối ưu tại một đỉnh",
+      nhanDang: "Bài có vài đại lượng cần chọn, các giới hạn về nguồn lực viết được thành bất phương trình bậc nhất, và một mục tiêu bậc nhất cần làm lớn nhất hay nhỏ nhất.",
+      phuongPhap: R`Quy hoạch tuyến tính gồm bốn phần. Biến quyết định: các số cần chọn, như số bàn $x$ và số ghế $y$. Ràng buộc: các bất phương trình bậc nhất mô tả giới hạn về giờ máy, vật liệu, tiền, cùng điều kiện không âm. Miền nghiệm: phần mặt phẳng thỏa mọi ràng buộc, là một đa giác lồi. Hàm mục tiêu: biểu thức bậc nhất như lợi nhuận $F=ax+by$. Các đường $ax+by=c$ song song nhau; khi tăng $c$, đường trượt ra xa và lần cuối còn chạm miền nghiệm tại một đỉnh. Vì vậy chỉ cần tính $F$ tại các đỉnh rồi so sánh.`,
+      viDu: {
+        prompt: R`Số liệu giả định. Một xưởng làm bàn lãi $2$ triệu đồng mỗi chiếc và ghế lãi $3$ triệu đồng mỗi chiếc. Mỗi bàn cần $1$ giờ máy và $1$ giờ thợ, mỗi ghế cần $1$ giờ máy và $2$ giờ thợ. Mỗi ngày có $5$ giờ máy và $8$ giờ thợ. Làm bao nhiêu bàn, bao nhiêu ghế để lãi nhiều nhất?`,
+        steps: [
+          { claim: R`Ràng buộc là $x+y\le 5$, $x+2y\le 8$, $x\ge 0$, $y\ge 0$, mục tiêu là $F=2x+3y$.`, why: "Mỗi nguồn lực cho một bất phương trình, lợi nhuận cộng theo từng sản phẩm." },
+          { claim: R`Miền nghiệm là tứ giác có đỉnh $(0;0)$, $(5;0)$, $(2;3)$, $(0;4)$.`, why: "Đỉnh $(2;3)$ là giao của hai đường biên $x+y=5$ và $x+2y=8$." },
+          { claim: R`Giá trị $F$ tại các đỉnh là $0$, $10$, $13$, $12$, lớn nhất là $13$ tại $(2;3)$.`, why: "Hàm mục tiêu bậc nhất đạt lớn nhất tại một đỉnh của miền đa giác lồi." },
+        ],
+        ket: R`Làm $2$ bàn và $3$ ghế, lãi $13$ triệu đồng mỗi ngày.`,
+        checks: [{ expr: "2*2+3*3", expect: "13" }, { expr: "Max(2*5+0, 2*2+3*3, 0+3*4)", expect: "13" }],
+      },
+      loi: "Chỉ thử các điểm trên trục, bỏ qua đỉnh là giao của hai ràng buộc, nơi thường cho kết quả tốt nhất.",
+      ungDung: "Lập kế hoạch sản xuất, pha trộn thức ăn chăn nuôi rẻ nhất mà đủ chất, xếp lịch vận chuyển hàng, đều là quy hoạch tuyến tính.",
+      kyNang: "Mô hình hóa một quyết định thật thành biến, ràng buộc và mục tiêu, rồi đọc lời giải từ hình học.",
+      luyen: {
+        kind: "luyen",
+        prompt: R`Tìm giá trị lớn nhất của $F=3x+2y$ với $x+y\le 4$, $x+3y\le 6$, $x\ge 0$, $y\ge 0$.`,
+        think: R`Tìm bốn đỉnh của miền nghiệm rồi tính $F$ tại từng đỉnh.`,
+        answer: R`Giá trị lớn nhất là $12$, đạt tại $(4;0)$.`,
+        steps: [
+          { claim: R`Các đỉnh là $(0;0)$, $(4;0)$, $(3;1)$, $(0;2)$.`, why: "Đỉnh $(3;1)$ là giao của $x+y=4$ và $x+3y=6$." },
+          { claim: R`Giá trị $F$ lần lượt là $0$, $12$, $11$, $4$, nên lớn nhất là $12$.`, why: "So hàm mục tiêu tại mọi đỉnh của miền." },
+        ],
+        checks: [{ expr: "Max(0, 3*4, 3*3+2*1, 2*2)", expect: "12" }],
+      },
+    },
   ],
   sangTao: [
     {

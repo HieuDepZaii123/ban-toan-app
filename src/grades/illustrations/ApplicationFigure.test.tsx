@@ -32,7 +32,7 @@ afterEach(() => {
 test("renders an accessible SVG diagram for every application lesson", () => {
   mockMatchMedia(false);
   const keys = Object.keys(applications);
-  expect(keys.length).toBe(439);
+  expect(keys.length).toBe(450);
   for (const key of keys) {
     const { container, unmount } = render(<ApplicationFigure lesson={key} />);
     const svg = container.querySelector("svg[role='img']");

@@ -16,6 +16,10 @@ export type GradeDang = {
   example: { prompt: Bi; steps: Bi[]; ket: Bi; checks: GradeCheck[] };
   mistake: Bi;
   drill: { prompt: Bi; answer: Bi; checks: GradeCheck[] };
+  /** Ứng dụng thực tế của dạng bài. */
+  use?: Bi;
+  /** Kỹ năng học sinh rèn được qua dạng bài. */
+  skill?: Bi;
 };
 
 export const b = (vi: string, en: string): Bi => ({ vi, en });

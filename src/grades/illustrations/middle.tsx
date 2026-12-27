@@ -138,6 +138,14 @@ export const middle: Scenes = {
   "7/da-thuc": ["Hai hàng tương ứng hai xưởng, cùng cột là các hạng tử cùng bậc.", ()=>repeat(2,i=><>
     {label(61,53+i*70,"Xưởng "+(i+1),ink,16)}{badge(160,53+i*70,83,i?"x²":"3x²")}
     {label(221,53+i*70,"+")}{badge(282,53+i*70,83,i?"5x":"2x",true)}</>)],
+  "7/cong-tru-da-thuc-7": ["Cửa hàng nhập 5x cộng 20 hộp sữa, bán 3x cộng 8 hộp, với x bằng 10.", ()=><>
+    {label(86,38,"Nhập vào",ink,17)}{badge(86,80,128,"5x + 20")}{label(180,80,"−",rust,29)}
+    {label(274,38,"Bán ra",ink,17)}{badge(274,80,128,"3x + 8",true)}{label(180,138,"x = 10",teal,20)}</>],
+  "7/nhan-da-thuc-7": ["Mảnh vườn vuông cạnh x mét được nới thêm 3 m chiều dài và 2 m chiều rộng.", ()=><>
+    {box(108,36,80,80)}{box(188,36,48,80,peach,rust)}{box(108,116,80,32,peach,rust)}{box(188,116,48,32,gold,rust)}
+    {label(148,18,"x")}{label(212,18,"3 m",rust)}{label(90,76,"x")}{label(82,132,"2 m",rust)}{label(293,92,"x = 5",teal,20)}</>],
+  "7/chia-da-thuc-7": ["Tấm bạt chữ nhật có diện tích x² + 7x + 10 mét vuông, chiều rộng x cộng 2 mét.", ()=><>
+    {box(118,42,176,110)}{label(206,97,"x² + 7x + 10")}{label(206,22,"? m",rust,20)}{label(66,97,"x + 2 (m)",teal,17)}</>],
   "7/tong-goc": ["Mái tam giác có góc ở chân trái 48°, chân phải 67° và góc đỉnh cần tính.", ()=><>
     {path("M90 152 L212.33 16.14 L270 152Z",peach,rust)}
     {label(149,129,"48°")}{label(228,129,"67°")}{label(207,60,"?",teal,24)}</>],
@@ -150,6 +158,38 @@ export const middle: Scenes = {
   "7/can-deu": ["Tam giác cân có góc ở đỉnh 44°, hai cạnh bên cùng dấu gạch.", ()=><>
     {path("M129.5 148 L180 23 L230.5 148Z",mint)}{line(147,83,164,90)}{line(196,90,213,83)}
     {label(180,99,"44°",teal,17)}{label(106,142,"?",rust,23)}{label(254,142,"?",rust,23)}</>],
+  "7/bdt-tam-giac-7": ["Hai thanh gỗ dài 30 cm và 50 cm, thanh thứ ba chưa biết độ dài.", ()=><>
+    {box(40,28,108,22,gold,rust,4)}{label(200,39,"30 cm")}{box(40,74,180,22,gold,rust,4)}{label(272,85,"50 cm")}
+    {line(40,132,250,132,rust,3,true)}{label(290,132,"? cm",rust)}</>],
+  "7/goc-canh-doi-7": ["Công viên tam giác ABC có góc A 70° và góc B 50°. Cần tìm độ dài cạnh BC.", ()=><>
+    {path("M96 146 L139 27 L239 146Z",mint)}{label(82,154,"A")}{label(139,12,"C")}{label(254,154,"B")}
+    {label(119,130,"70°",teal,17)}{label(203,130,"50°",teal,17)}{label(211,78,"? m",rust,20)}</>],
+  "7/vuong-goc-xien-7": ["Ba lối thẳng từ A ra mép nước, lối ở giữa vuông góc với mép nước.", ()=><>
+    {box(24,138,312,30,sky,blue)}{line(140,28,58,138,teal,3)}{line(140,28,140,138,rust,4)}{line(140,28,287,138,teal,3)}
+    {path("M140 126 H152 V138","none",rust,2)}{dot(140,28,5,ink)}{label(140,12,"A")}
+    {label(68,78,"15 m",teal,17)}{label(166,108,"12 m",rust,17)}{label(244,74,"20 m",teal,17)}{label(180,154,"Mép nước",blue,16)}</>],
+  "7/trung-tuyen-7": ["Tấm bìa tam giác ABC có trung tuyến AM dài 21 cm và trọng tâm G trên AM.", ()=><>
+    {path("M150 24 L70 146 L290 146Z",mint)}{line(150,24,180,146,rust,3)}{line(70,146,220,85,guide,1.8,true)}{line(290,146,110,85,guide,1.8,true)}
+    {dot(170,105.33,5,ink)}{label(188,96,"G")}{label(150,10,"A")}{label(180,163,"M")}{label(56,152,"B")}{label(304,152,"C")}
+    {label(286,48,"AM = 21 cm",rust,17)}</>],
+  "7/phan-giac-3-duong-7": ["Vòi phun ở giao điểm ba đường phân giác của bãi cỏ tam giác, cách cạnh dưới 6 m.", ()=><>
+    <g transform="translate(106.5 156)">{path("M0 0 L147 0 L52.5 -126Z",mint)}
+      {line(0,0,63,-42,guide,1.8,true)}{line(147,0,63,-42,guide,1.8,true)}{line(52.5,-126,63,-42,guide,1.8,true)}
+      {line(63,-42,63,0,rust,3)}{line(63,-42,24.23,-58.15,rust,3)}{line(63,-42,96.6,-67.2,rust,3)}{dot(63,-42,6,blue)}</g>
+    {label(191,138,"6 m",rust,16)}{label(292,60,"Vòi phun",blue,17)}{line(252,69,177,110,blue,1.5)}</>],
+  "7/trung-truc-3-duong-7": ["Giếng O cách đều ba nhà A, B, C. Ống từ giếng đến nhà A dài 40 m.", ()=><>
+    <polygon points="172,30 112,141 248,141" fill={mint} stroke={teal} strokeWidth="2"/>
+    {[["A",172,30],["B",112,141],["C",248,141]].map(([n,x,y])=><g key={n}>{line(180,106,Number(x),Number(y),rust,3)}
+      {picture("home",Number(x),Number(y),42)}{label(Number(x)+(n==="B"?-32:32),Number(y),n!)}</g>)}
+    {dot(180,106,7,blue)}{label(201,98,"O",blue)}{label(245,70,"40 m",rust,17)}{line(224,72,180,72,rust,1.5)}</>],
+  "7/duong-cao-3-duong-7": ["Mái nhà tam giác cân, hai chân mái cách nhau 8 m, dây dọi thả từ đỉnh.", ()=><>
+    {path("M60 118 L180 28 L300 118Z",peach,rust)}{line(180,28,180,118,blue,3)}{path("M180 106 H192 V118","none",blue,2)}
+    {line(112,68,122,81)}{line(238,81,248,68)}{label(120,103,"? m",rust)}{span(60,300,162,"8 m")}</>],
+  "7/thu-thap-du-lieu-7": ["Bảng kết quả hỏi 50 bạn: bơi 18, cầu lông 15, bóng đá 9, cờ vua chưa biết.", ()=><>
+    {label(180,14,"50 bạn, mỗi bạn chọn một môn",teal,17)}
+    {[["Bơi","18"],["Cầu lông","15"],["Bóng đá","9"],["Cờ vua","?"]].map(([a,b],i)=><g key={a}>
+      {box(70,30+34*i,140,34,i%2?paper:mint)}{box(210,30+34*i,80,34,i===3?peach:paper)}
+      {label(140,47+34*i,a!,ink,17)}{label(250,47+34*i,b!,i===3?rust:ink)}</g>)}</>],
   "7/doan-thang": ["Đường gấp khúc biểu diễn lượng khách 32, 45, 39 qua ba ngày.", ()=><>
     {path("M53 115 L180 50 L307 80","none",teal,4)}
     {[32,45,39].map((v,i)=><g key={i}>{dot(53+i*127,275-5*v,6,gold,ink)}{label(53+i*127,254-5*v,v)}

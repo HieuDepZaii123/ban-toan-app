@@ -228,9 +228,21 @@ export const chapterProjects: Record<string, { vi: string; en: string }> = {
     vi: "Viền ô vuông rộng một ô cần bao nhiêu viên? Đếm viền ngoài các bảng cạnh 2, 3, 4 rồi so hai cách tính bằng đa thức.",
     en: "How many tiles make a one-tile border? Count outside squares of side 2, 3 and 4 and compare two polynomial counts.",
   },
+  "7/pheptinh-da-thuc-7": {
+    vi: "Vì sao 23 × 27 tính nhẩm được ngay? Đặt hai số là 10a + b và 10a + 10 − b, nhân ra rồi thử quy tắc với mười cặp số.",
+    en: "Why is 23 × 27 easy to do mentally? Write the numbers as 10a + b and 10a + 10 − b, expand, then test the rule on ten pairs.",
+  },
   "7/tam-giac": {
     vi: "Ba que nào ghép được tam giác? Chọn ba trong các độ dài 2, 3, 5, 6 cm, dựng thử rồi kiểm tra bất đẳng thức tam giác.",
     en: "Which sticks form a triangle? Choose three of 2, 3, 5 and 6 cm, build each set and check the triangle inequality.",
+  },
+  "7/quan-he-tam-giac-7": {
+    vi: "Ba que bất kì ghép được tam giác thường xuyên đến mức nào? Cắt que dài từ 3 đến 12 cm, rút 30 bộ ba, đoán trước rồi ghép thử.",
+    en: "How often do three random sticks form a triangle? Cut sticks from 3 to 12 cm, draw 30 triples, predict each one, then build it.",
+  },
+  "7/dong-quy-7": {
+    vi: "Tấm bìa tam giác thăng bằng ở điểm nào? Cắt năm tấm khác dạng, kẻ ba trung tuyến, đo hai phần của mỗi đường rồi lập bảng tỉ số.",
+    en: "Where does a cardboard triangle balance? Cut five different shapes, draw the medians, measure both parts of each and tabulate the ratios.",
   },
   "7/thong-ke": {
     vi: "Đoạn nào tăng nhanh nhất? Vẽ đường biểu diễn số lượt đọc 10, 14, 13, 21, 24 trong năm ngày rồi so từng hiệu.",

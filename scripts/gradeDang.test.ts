@@ -47,8 +47,8 @@ function bi(where: string, text: Bi, min = 12): void {
 let total = 0;
 for (let grade = 1; grade <= 12; grade += 1) {
   const list = dangByGrade[grade] ?? [];
-  if (list.length < 10 || list.length > 14)
-    fail(`lớp ${grade}`, `có ${list.length} dạng, cần từ 10 đến 14`);
+  if (list.length < 10 || list.length > 16)
+    fail(`lớp ${grade}`, `có ${list.length} dạng, cần từ 10 đến 16`);
   const names = new Set<string>();
   list.forEach((d, i) => {
     total += 1;
@@ -68,6 +68,9 @@ for (let grade = 1; grade <= 12; grade += 1) {
     bi(`${at} lỗi`, d.mistake);
     bi(`${at} luyện đề`, d.drill.prompt);
     bi(`${at} luyện đáp`, d.drill.answer, 4);
+    if (d.use) bi(`${at} ứng dụng`, d.use);
+    if (d.skill) bi(`${at} kỹ năng`, d.skill);
+    if (!d.use !== !d.skill) fail(at, "cần có cả ứng dụng và kỹ năng");
     if (!d.example.checks.length || !d.drill.checks.length)
       fail(at, "thiếu phép kiểm sympy");
   });

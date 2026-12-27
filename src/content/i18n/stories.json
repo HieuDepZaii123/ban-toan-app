@@ -2776,6 +2776,127 @@
  },
  {
   "ids": [
+   "cong-tru-da-thuc-7"
+  ],
+  "fr": [
+   "Range d’abord les carrés avec les carrés et les barres avec les barres. On compte ensuite chaque tas. Les termes d’un polynôme se rangent de la même façon."
+  ],
+  "ja": [
+   "正方形は正方形、棒は棒で集めてから数えよう。多項式も、同じ種類の項だけを集めるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "nhan-da-thuc-7"
+  ],
+  "fr": [
+   "Dessine un rectangle et coupe chaque côté en deux parties. Tu obtiens quatre petits rectangles : ce sont les quatre produits à additionner."
+  ],
+  "ja": [
+   "長方形をかいて、縦と横をそれぞれ2つに分けよう。小さい長方形が4つできる。それが、たし合わせる4つの積だよ。"
+  ]
+ },
+ {
+  "ids": [
+   "chia-da-thuc-7"
+  ],
+  "fr": [
+   "Tu connais l’aire d’un rectangle et sa largeur. Pour retrouver la longueur, tu divises. Avec des polynômes, c’est la même idée."
+  ],
+  "ja": [
+   "長方形の面積と縦の長さがわかれば、わり算で横の長さが出るね。多項式のわり算も同じ考えだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "bdt-tam-giac-7"
+  ],
+  "fr": [
+   "Prends deux pailles courtes et une très longue. Les courtes ne se rejoignent pas : le triangle reste ouvert."
+  ],
+  "ja": [
+   "短いストロー2本と、とても長いストロー1本を用意しよう。短い2本の先がとどかず、三角形はとじないね。"
+  ]
+ },
+ {
+  "ids": [
+   "goc-canh-doi-7"
+  ],
+  "fr": [
+   "Ouvre une paire de ciseaux. Plus l’angle s’ouvre, plus les deux pointes s’éloignent. Un grand angle fait face à un grand côté."
+  ],
+  "ja": [
+   "はさみを開いてみよう。角を大きく開くほど、2つの先ははなれるね。大きい角の向かいには長い辺があるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "vuong-goc-xien-7"
+  ],
+  "fr": [
+   "Pour rejoindre vite le bord d’une piscine, tu nages tout droit vers lui. En biais, le chemin est plus long."
+  ],
+  "ja": [
+   "プールのかべに早く着くには、かべに向かってまっすぐ泳ごう。ななめに進むと長くなるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "trung-tuyen-7"
+  ],
+  "fr": [
+   "Découpe un triangle en carton et trace ses médianes. Pose le point où elles se croisent sur ton doigt : le carton tient en équilibre."
+  ],
+  "ja": [
+   "厚紙を三角形に切って、3本の中線をひこう。交わった点を指先にのせると、厚紙はつり合うよ。"
+  ]
+ },
+ {
+  "ids": [
+   "phan-giac-3-duong-7"
+  ],
+  "fr": [
+   "Plie un triangle en papier pour poser un côté sur l’autre. Le pli partage l’angle en deux. Fais-le pour les trois angles : les plis se croisent en un point."
+  ],
+  "ja": [
+   "紙の三角形を、2つの辺が重なるように折ろう。折り目は角を半分に分けるよ。3つの角で折ると、折り目は1点で交わるね。"
+  ]
+ },
+ {
+  "ids": [
+   "trung-truc-3-duong-7"
+  ],
+  "fr": [
+   "Trois amis veulent se retrouver à un endroit aussi loin de l’un que de l’autre. Ce point est au croisement des trois médiatrices."
+  ],
+  "ja": [
+   "3人が、みんな同じきょりだけ歩いて集まりたいんだ。その場所は、3本の垂直二等分線が交わる点だよ。"
+  ]
+ },
+ {
+  "ids": [
+   "duong-cao-3-duong-7"
+  ],
+  "fr": [
+   "La hauteur d’une montagne se mesure tout droit, pas le long de la pente. Dans un triangle aussi, la hauteur tombe à angle droit."
+  ],
+  "ja": [
+   "山の高さは、坂にそってではなく、まっすぐ下にはかるね。三角形の垂線も、辺をふくむ直線と直角に交わるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "thu-thap-du-lieu-7"
+  ],
+  "fr": [
+   "Pour savoir si une soupe est assez salée, tu la mélanges puis tu goûtes une cuillère. Pour une enquête aussi, il faut bien mélanger les personnes interrogées."
+  ],
+  "ja": [
+   "スープの味を見るときは、よくまぜてから一口飲むね。調査でも、いろいろな人にまんべんなく聞くことが大切だよ。"
+  ]
+ },
+ {
+  "ids": [
    "so-0"
   ],
   "fr": [
