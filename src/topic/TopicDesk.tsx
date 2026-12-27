@@ -19,6 +19,7 @@ import { Motion } from "../motion/Motion.tsx";
 import { Notebook } from "./Notebook.tsx";
 import { Practice } from "./Practice.tsx";
 import { DangHoc } from "./DangHoc.tsx";
+import { NangCaoHoc } from "./NangCaoHoc.tsx";
 import { DailyGoal } from "./DailyGoal.tsx";
 import { FocusBar } from "./FocusBar.tsx";
 import { KnowledgeRead } from "./KnowledgeRead.tsx";
@@ -239,6 +240,7 @@ export function TopicDesk({ id }: { id: string }) {
               <KnowledgeRead topicId={topic.id} />
               <TheoremReasoningList topicId={topic.id} />
               <DangHoc topicId={topic.id} />
+              <NangCaoHoc topicId={topic.id} />
               <LectureVideos topicId={topic.id} />
               <SangTao topicId={topic.id} />
             </div>
