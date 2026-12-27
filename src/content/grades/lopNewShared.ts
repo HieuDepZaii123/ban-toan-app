@@ -6,6 +6,21 @@ export function sao(drill: GradeDrill, stars: number, ask?: GradeAsk): GradeDril
   return { ...drill, stars, ...(ask ? { ask } : {}) };
 }
 
+/** Bài luyện trả lời bằng một số. */
+export function num(drill: GradeDrill, value: number): GradeDrill {
+  return { ...drill, ask: { kind: "number", value, tolerance: 0.001 } };
+}
+
+/** Bài luyện chọn một phương án. */
+export function pick(drill: GradeDrill, options: string[], correct: number): GradeDrill {
+  return { ...drill, ask: { kind: "choice", options, correct } };
+}
+
+/** Bài luyện xét đúng sai từng ý. */
+export function tf(drill: GradeDrill, statements: string[], truth: boolean[]): GradeDrill {
+  return { ...drill, ask: { kind: "truefalse", statements, truth } };
+}
+
 /** Thêm một chương ngay sau chương `afterId`. */
 export function themChuong(book: GradeBook, chapter: GradeChapter, afterId: string): GradeBook {
   const at = book.chapters.findIndex((item) => item.id === afterId);

@@ -108,6 +108,14 @@ export const chapterProjects: Record<string, { vi: string; en: string }> = {
     vi: "Đổi chỗ hai chữ số ảnh hưởng ra sao? Trong 2 345 678, đổi 2 với 3 rồi thử đổi 7 với 8 từ số gốc, so độ chênh.",
     en: "What does swapping digits change? In 2,345,678 swap 2 and 3, then separately swap 7 and 8 and compare the differences.",
   },
+  "4/chia-het-4": {
+    vi: "Số trang của cuốn sách nào chia hết cho 3? Chọn mười cuốn, đoán bằng tổng các chữ số rồi kiểm tra bằng phép chia.",
+    en: "Which books have a number of pages divisible by 3? Pick ten books, predict with the digit sum, then check by dividing.",
+  },
+  "4/bieu-thuc-chu-4": {
+    vi: "Que tính xếp n hình vuông rời nhau cần bao nhiêu que? Xếp với n từ 1 đến 5, viết biểu thức rồi thử với các hình chung cạnh.",
+    en: "How many sticks make n separate squares? Build n from 1 to 5, write an expression, then try squares that share sides.",
+  },
   "4/phan-so": {
     vi: "Có bao nhiêu cách tô đúng nửa băng giấy bằng các phần đầu liên tiếp? Chia lần lượt thành 2, 3, 4, 6, 8 phần bằng nhau, chỉ tô phần nguyên.",
     en: "Which strips can be shaded exactly halfway? Split strips into 2, 3, 4, 6 and 8 equal parts and shade whole parts from the left.",
@@ -115,6 +123,10 @@ export const chapterProjects: Record<string, { vi: string; en: string }> = {
   "4/goc-duong": {
     vi: "Mặt bàn có gần hình chữ nhật? Dùng ê ke kiểm tra bốn góc rồi đo khoảng cách hai cạnh đối tại ba vị trí.",
     en: "Is a desktop nearly rectangular? Check four corners with a set square and measure the gap between opposite sides at three points.",
+  },
+  "4/du-lieu-4": {
+    vi: "Mặt nào của xúc xắc ra nhiều nhất? Gieo 30 lần, ghi bằng vạch, vẽ biểu đồ cột rồi so với kết quả của một bạn khác.",
+    en: "Which face of a die comes up most? Roll 30 times, tally, draw a bar chart and compare with a classmate's results.",
   },
   "4/thong-ke-4": {
     vi: "Cùng trung bình có cùng nhịp đọc? Vẽ cột cho số trang mỗi ngày của hai bạn (4,4,4) và (1,4,7), so trung bình và độ chênh.",
@@ -140,6 +152,10 @@ export const chapterProjects: Record<string, { vi: string; en: string }> = {
     vi: "Hộp nào chứa nhiều hơn? So hai hộp có kích thước trong 3×4×6 và 2×6×6 cm bằng cách đếm khối lập phương đơn vị theo lớp.",
     en: "Which box holds more? Count unit cubes by layer in boxes with inside dimensions 3×4×6 and 2×6×6 cm.",
   },
+  "5/hinh-khoi-5": {
+    vi: "Chu vi đáy lon gấp khoảng mấy lần đường kính? Quấn dây quanh năm lon khác nhau, đo dây và đường kính rồi lập bảng thương.",
+    en: "How many times the diameter is the distance around a can? Wrap string around five cans, measure both and tabulate the quotients.",
+  },
   "5/ti-so": {
     vi: "Trên bản đồ 1:5 000, đi đường nào ngắn hơn? Đổi hai lộ trình 3 + 4 cm và 2 + 4,5 cm ra mét.",
     en: "Which route is shorter on a 1:5,000 map? Convert routes of 3 + 4 cm and 2 + 4.5 cm to metres.",
@@ -155,6 +171,10 @@ export const chapterProjects: Record<string, { vi: string; en: string }> = {
   "5/kinh-te-5": {
     vi: "Giảm 20% hay bớt 30 nghìn lợi hơn? Tính giá cuối cho ba mức 100, 150, 200 nghìn đồng.",
     en: "Which saves more, 20% off or 30 units off? Compare final prices for 100, 150 and 200 units.",
+  },
+  "6/tap-hop-6": {
+    vi: "Số La Mã nào từ 1 đến 30 dài nhất? Viết cả 30 số, đếm kí hiệu rồi lập tập hợp các số cần ít nhất năm kí hiệu.",
+    en: "Which Roman numeral from 1 to 30 is longest? Write all 30, count symbols and list the set of those needing at least five.",
   },
   "6/so-tu-nhien": {
     vi: "Đặt ngoặc đổi kết quả thế nào? Tìm mọi kết quả của 8 + 4 × 3 − 2 khi giữ thứ tự và thay cách nhóm.",
@@ -179,6 +199,10 @@ export const chapterProjects: Record<string, { vi: string; en: string }> = {
   "6/ti-so-pt": {
     vi: "Tăng rồi giảm 10% có trở về ban đầu? Thử với 100 và 250 điểm, ghi rõ cơ sở tính từng lần.",
     en: "Do a 10% rise and a 10% fall cancel? Try 100 and 250 points and record each percentage base.",
+  },
+  "6/hinh-phang-6": {
+    vi: "Hình nào quanh nhà có tâm đối xứng? Vẽ lại mười hình lên giấy trong, xoay nửa vòng và lập bảng trục, tâm đối xứng.",
+    en: "Which shapes at home have a centre of symmetry? Trace ten shapes, give each a half turn and tabulate axes and centres.",
   },
   "6/hinh": {
     vi: "Đa giác đều nào lát kín quanh một đỉnh? Ghép các bản sao của từng hình tam giác đều, vuông, ngũ giác đều và lục giác đều rồi cộng góc.",

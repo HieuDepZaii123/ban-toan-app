@@ -1,6 +1,17 @@
 import type { Insight } from "./types.ts";
 
 export const middleInsights: Record<string, Insight> = {
+  "6/tap-hop-6": {
+    idea: ["Khi các phần tử cách đều nhau, lấy số cuối trừ số đầu, chia cho khoảng cách rồi cộng 1. Số 1 cộng thêm là phần tử đầu tiên.","When elements are equally spaced, subtract the first from the last, divide by the gap and add 1. The extra 1 counts the first element.","Si les éléments sont régulièrement espacés, soustrais le premier du dernier, divise par l’écart et ajoute 1. Ce 1 compte le premier élément.","要素が同じ間かくで並ぶときは、最後から最初をひき、間かくでわって1をたす。その1は最初の要素の分だよ。"],
+    example: "6-3+1=4",
+    question: ["Tập hợp các số có hai chữ số chia hết cho 10 có bao nhiêu phần tử?","How many elements are in the set of two-digit numbers divisible by 10?","Combien d’éléments a l’ensemble des nombres de deux chiffres divisibles par 10 ?","10でわりきれる2けたの数の集合には、要素がいくつあるかな。"],
+    hint: ["Số nhỏ nhất là 10, số lớn nhất là 90.","The smallest is 10 and the largest is 90.","Le plus petit est 10 et le plus grand est 90.","いちばん小さいのは10、いちばん大きいのは90だよ。"],
+    choices: ["10","8","9","90"],
+    answer: 2,
+    steps: ["(90-10):10=8","8+1=9"],
+    takeaway: ["Từ 10 đến 90 có 8 bước nhảy nhưng có 9 số. Số 100 có ba chữ số nên không thuộc tập hợp.","From 10 to 90 there are 8 jumps but 9 numbers. The number 100 has three digits, so it is not in the set.","De 10 à 90, il y a 8 sauts mais 9 nombres. Le nombre 100 a trois chiffres : il n’est pas dans l’ensemble.","10から90まで、進むのは8回でも数は9個ある。100は3けただから入らないよ。"],
+    link: "6/tap-hop-6",
+  },
   "6/so-tu-nhien": {
     idea: ["Lũy thừa chỉ tác động lên cơ số đứng ngay trước số mũ. Ngoặc có thể biến cả tích thành cơ số.","A power applies to its base. Parentheses make an entire product the base.","Une puissance porte sur sa base. Des parenthèses permettent de prendre tout un produit comme base.","累乗は底にだけ作用する。積全体を底にするには括弧で囲む。"],
     example: "(2\\times3)^2=6^2=36",
@@ -66,6 +77,17 @@ export const middleInsights: Record<string, Insight> = {
     steps: ["30-24=6","\\frac6{24}\\times100\\%=25\\%"],
     takeaway: ["Từ 30 trở về 24 lại là giảm 20%, vì lúc đó 30 là mốc so sánh.","Returning from 30 to 24 is a 20% decrease because the starting count is then 30.","Revenir de 30 à 24 est une baisse de 20 %, car la base devient 30.","逆に30冊から24冊なら、基準が30冊になるので20%減だよ。"],
     link: "6/ti-so-phan-tram",
+  },
+  "6/hinh-phang-6": {
+    idea: ["Hai đường chéo của hình thoi vuông góc và cắt nhau tại trung điểm mỗi đường, nên chia hình thoi thành bốn tam giác vuông bằng nhau.","The diagonals of a rhombus are perpendicular and meet at their midpoints, so they cut it into four equal right triangles.","Les diagonales d’un losange sont perpendiculaires et se coupent en leur milieu : elles le partagent en quatre triangles rectangles égaux.","ひし形の対角線は垂直で、それぞれの中点で交わる。だから、ひし形は合同な4つの直角三角形に分かれるよ。"],
+    example: "10\\cdot4:2=20",
+    question: ["Hình thoi có hai đường chéo 8 cm và 6 cm. Cắt theo hai đường chéo được bốn tam giác. Mỗi tam giác có diện tích bao nhiêu cm²?","A rhombus has diagonals of 8 cm and 6 cm. Cutting along both gives four triangles. What is the area of each in cm²?","Un losange a des diagonales de 8 cm et 6 cm. On le découpe le long des deux diagonales. Quelle est l’aire de chaque triangle en cm² ?","対角線が8 cmと6 cmのひし形を、2本の対角線で切ると三角形が4つできる。1つの面積は何 cm²かな。"],
+    hint: ["Tính diện tích cả hình thoi rồi chia cho 4.","Find the area of the whole rhombus, then divide by 4.","Calcule l’aire du losange entier, puis divise par 4.","ひし形全体の面積を求めてから4でわろう。"],
+    choices: ["12","24","6","48"],
+    answer: 2,
+    steps: ["8\\cdot6:2=24","24:4=6"],
+    takeaway: ["Mỗi tam giác vuông có hai cạnh góc vuông 4 cm và 3 cm, nên diện tích là 4 · 3 : 2 = 6 cm².","Each right triangle has legs of 4 cm and 3 cm, so its area is 4 · 3 : 2 = 6 cm².","Chaque triangle rectangle a des côtés de l’angle droit de 4 cm et 3 cm, donc une aire de 4 · 3 : 2 = 6 cm².","どの直角三角形も、直角をはさむ辺は4 cmと3 cm。面積は4·3:2＝6 cm²だね。"],
+    link: "6/binh-hanh-thoi-6",
   },
   "6/hinh": {
     idea: ["Với ba điểm thẳng hàng, chỉ cộng hai độ dài để được độ dài lớn nhất khi điểm chung nằm giữa hai điểm còn lại.","For three collinear points, two distances add to the largest one when the shared endpoint is between the other two.","Pour trois points alignés, deux distances s’ajoutent pour donner la plus grande si leur extrémité commune est entre les deux autres.","一直線上の3点では、共通の点が残りの2点の間にあるとき、二つの長さの和が全体の長さになる。"],
