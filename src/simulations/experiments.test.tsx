@@ -25,6 +25,7 @@ const solutions: Record<SimulationId, Values> = {
   "calculus-advanced": { x: 1, y: -1, a: 2 }, "probability-advanced": { n: 25, percent: 50 },
   distributions: { dist: 2, repeats: 500 },
   sectors: { n: 26, r: 3 }, cylinder: { n: 38, h: 3 }, sphere: { n: 11, r: 2 },
+  compose: { outer: 0, m: 1 }, limits: { kind: 0, h: 0.01 }, differential: { x: 2, dx: 0.03 }, basis: { a: 3, b: 4 },
 };
 
 test("the catalog links each topic to an existing knowledge section and covers every grade", async () => {

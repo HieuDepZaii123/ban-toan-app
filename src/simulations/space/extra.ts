@@ -206,6 +206,42 @@ export const extras: Record<SimulationId, Extra> = {
     value: (_a, b) => b * b,
     work: (_a, b) => `${b}²`,
   },
+  compose: {
+    prompt: [
+      "Tại x = 2, g(f(x)) bằng bao nhiêu?",
+      "What is g(f(x)) at x = 2?",
+    ],
+    hint: ["Tính f(2) = 2 trước, rồi đưa vào g.", "Work out f(2) = 2 first, then feed it into g."],
+    value: (_a, b) => [2, 4, 4][b - 1]!,
+    work: () => "g(f(2)) = g(2)",
+  },
+  limits: {
+    prompt: [
+      "Độ dốc phải lớn hơn độ dốc trái bao nhiêu? Nếu hiệu này không dần về 0 khi h nhỏ đi, hàm không khả vi tại 0.",
+      "By how much does the right slope exceed the left one? If this gap does not shrink to 0 with h, the function is not differentiable at 0.",
+    ],
+    hint: ["Lấy độ dốc phải trừ độ dốc trái.", "Subtract the left slope from the right one."],
+    value: (a, b) => [2, 2 * (b / 10), 2 / Math.sqrt(b / 10)][a - 1]!,
+    work: (_a, b) => `(f(${b / 10}) − f(0)) : ${b / 10} − (f(0) − f(−${b / 10})) : ${b / 10}`,
+  },
+  differential: {
+    prompt: [
+      "Một tấm thép vuông cạnh x mét nở thêm dx mét. Phần diện tích ở góc mà vi phân bỏ qua là bao nhiêu mét vuông?",
+      "A square steel plate of side x metres expands by dx metres. How many square metres does the differential leave out at the corner?",
+    ],
+    hint: ["Phần đó là Δy − dy, đúng bằng một ô vuông cạnh dx.", "That part is Δy − dy, exactly a small square of side dx."],
+    value: (_a, b) => (b / 10) ** 2,
+    work: (_a, b) => `${b / 10}²`,
+  },
+  basis: {
+    prompt: [
+      "Vectơ đối của v có hệ số theo i bằng bao nhiêu?",
+      "What is the coefficient of i in the opposite vector of v?",
+    ],
+    hint: ["Vectơ đối đổi dấu mọi hệ số.", "The opposite vector flips the sign of every coefficient."],
+    value: (a) => -a,
+    work: (a) => `−(${a})`,
+  },
   sectors: {
     prompt: [
       "Viền quanh một mặt bàn tròn bán kính r dm cần một dải nhựa dài bao nhiêu dm?",
