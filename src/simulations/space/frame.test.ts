@@ -108,7 +108,6 @@ const checks: Record<SimulationId, Check> = {
     const base = n * 0.5 * (2 * 2 * Math.sin(half)) * (2 * Math.cos(half));
     return [base * b, 4 * Math.PI * b];
   },
-<<<<<<< HEAD
   compose: (a, b) => {
     // Đếm nghiệm bằng biệt thức của x³ − 3x − u: Δ = 4·27 − 27u² dương thì ba nghiệm.
     const count = (u: number) => { const d = 108 - 27 * u * u; return d > 0 ? 3 : d === 0 ? 2 : 1; };
@@ -121,8 +120,6 @@ const checks: Record<SimulationId, Check> = {
   },
   differential: (a, b) => [2 * a * (b / 10) + (b / 10) ** 2, 2 * a * (b / 10)],
   basis: (a, b) => [Math.hypot(a, b, 2), a + b + 2],
-=======
->>>>>>> origin/main
   sphere: (a, b) => {
     // Quy tắc điểm giữa lệch đúng 2πr³ : (3n²) với hàm bậc hai.
     const exact = (4 / 3) * Math.PI * b ** 3;
@@ -191,13 +188,10 @@ const third: Record<SimulationId, (a: number, b: number) => number> = {
   "calculus-advanced": (a, b) => Math.hypot(2 * a, 2 * b),
   "probability-advanced": (a, b) => b * a,
   distributions: (a, b) => Math.sqrt((a * b * (10 - b)) / 100),
-<<<<<<< HEAD
   compose: (_a, b) => (b === 1 ? 2 : 4),
   limits: (a, b) => (a === 1 ? 2 : a === 2 ? (2 * b) / 10 : 2 * Math.sqrt(10 / b)),
   differential: (_a, b) => (b * b) / 100,
   basis: (a) => 0 - a,
-=======
->>>>>>> origin/main
   sectors: (_a, b) => Math.PI * 2 * b,
   cylinder: (_a, b) => Math.PI * 2 * 2 * b * 1000,
   sphere: (_a, b) => 2 * Math.PI * b * (2 * b),

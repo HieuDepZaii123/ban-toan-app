@@ -155,7 +155,6 @@ export const axes: Record<SimulationId, [Axis, Axis]> = {
     ["Số lát n", "Discs n", 2, 12, 4],
     ["Bán kính r", "Radius r", 1, 4, 2],
   ],
-<<<<<<< HEAD
   compose: [
     ["Mức m", "Level m", 0, 3, 1],
     ["Hàm ngoài: 1 là |u|, 2 là u², 3 là 2ᵘ", "Outer: 1 is |u|, 2 is u², 3 is 2ᵘ", 1, 3, 1],
@@ -172,8 +171,6 @@ export const axes: Record<SimulationId, [Axis, Axis]> = {
     ["Hệ số a của i", "Coefficient a of i", -3, 3, 2],
     ["Hệ số b của j", "Coefficient b of j", -3, 3, 1],
   ],
-=======
->>>>>>> origin/main
   distributions: [
     ["Số phép thử n", "Trials n", 2, 10, 6],
     ["Xác suất thành công (phần mười)", "Chance of success (tenths)", 1, 9, 5],

@@ -25,13 +25,10 @@ const foundations = {
   sectors: ["Cắt hình tròn thành hình quạt để thấy πr²", "Cutting a disc into sectors to see πr²", "5/hinh-tron-5"],
   cylinder: ["Hình trụ từ các lát hình quạt", "A cylinder from wedge slices", "9/tru"],
   sphere: ["Thể tích hình cầu từ các lát tròn", "The volume of a ball from thin discs", "9/non-cau"],
-<<<<<<< HEAD
   compose: ["Hàm hợp qua trị tuyệt đối, bình phương, mũ, căn và sin", "Composing with absolute value, square, exponential, root and sine", "12/tuong-giao"],
   limits: ["Giới hạn, tiệm cận và khả vi khác nhau thế nào", "How limit, asymptote and differentiability differ", "11/gh-ham"],
   differential: ["Vi phân: thay đồ thị bằng tiếp tuyến", "The differential: replace the graph by its tangent", "11/cap-hai"],
   basis: ["Vectơ từ các vectơ cơ sở i, j, k", "Vectors built from the basis i, j, k", "10/toa-do-vt"],
-=======
->>>>>>> origin/main
 } satisfies Record<string, [string, string, string]>;
 
 export type BasicId = keyof typeof foundations;
