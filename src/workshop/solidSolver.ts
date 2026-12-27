@@ -85,8 +85,7 @@ export function plain(x: number, power: number, symbolic: boolean): string {
 export function parseLength(raw: string, scale: number): number {
   let s = raw.trim().replace(/,/g, ".").replace(/\s+/g, "").replace(/sqrt/gi, "√").replace(/[×·]/g, "*");
   if (!s) return Number.NaN;
-  const hasA = /a/i.test(s);
-  s = s.replace(/a/gi, "");
+  s = s.replace(/a/gi, "A");
   let i = 0;
   const peek = () => s[i];
   function expr(): number {
@@ -100,7 +99,7 @@ export function parseLength(raw: string, scale: number): number {
       const c = peek();
       if (c === "*") (i++, (v *= factor()));
       else if (c === "/") (i++, (v /= factor()));
-      else if (c !== undefined && /[0-9.√(]/.test(c)) v *= factor();
+      else if (c !== undefined && /[0-9.√(A]/.test(c)) v *= factor();
       else return v;
     }
   }
@@ -108,6 +107,7 @@ export function parseLength(raw: string, scale: number): number {
     const c = peek();
     if (c === "-") return i++, -factor();
     if (c === "√") return i++, Math.sqrt(factor());
+    if (c === "A") return i++, scale;
     if (c === "(") {
       i++;
       const v = expr();
@@ -116,13 +116,11 @@ export function parseLength(raw: string, scale: number): number {
     }
     const m = /^\d*\.?\d+/.exec(s.slice(i));
     if (m) return (i += m[0].length), Number(m[0]);
-    if (c === undefined || c === "+" || c === ")" || c === "*" || c === "/") return 1;
     throw new Error("ký tự lạ");
   }
   try {
-    const v = s ? expr() : 1;
-    if (i !== s.length || !Number.isFinite(v)) return Number.NaN;
-    return hasA ? v * scale : v;
+    const v = expr();
+    return i === s.length && Number.isFinite(v) ? v : Number.NaN;
   } catch {
     return Number.NaN;
   }
@@ -141,6 +139,8 @@ export type Built = {
   height: number;
   baseArea: number;
   steps: string[];
+  /** Điểm dựng thêm cho giả thiết (như trung điểm I), không phải đỉnh của khối. */
+  helpers?: Record<string, P3>;
 };
 export type ShapeDef = {
   id: string;
@@ -200,7 +200,7 @@ export const SHAPES: ShapeDef[] = [
       const Pt = { A: P(0, 0, 0), B: P(a, 0, 0), C: P(a, a, 0), D: P(0, a, 0), O: P(a / 2, a / 2, 0), S: P(a / 2, a / 2, h) };
       steps.unshift(`Gắn hệ trục: ${coords(Pt, ["A", "B", "C", "D", "O"], symbolic)}.`);
       steps.push(`Đỉnh $S(${texA(a / 2, 1, symbolic)};\\ ${texA(a / 2, 1, symbolic)};\\ ${texA(h, 1, symbolic)})$.`);
-      return { P: Pt, faces: [["A", "B", "C", "D"], ["S", "A", "B"], ["S", "B", "C"], ["S", "C", "D"], ["S", "D", "A"]], inner: [["S", "O"], ["A", "C"], ["B", "D"]], base: ["A", "B", "C", "D"], pyramid: true, height: h, baseArea: a * a, steps };
+      return { P: Pt, faces: [["A", "B", "C", "D"], ["S", "A", "B"], ["S", "B", "C"], ["S", "C", "D"], ["S", "D", "A"]], inner: [["S", "O"], ["A", "C"], ["B", "D"]], base: ["A", "B", "C", "D"], pyramid: true, height: h, baseArea: a * a, steps, helpers: { I: P(a / 2, a, 0) } };
     },
   },
   {
@@ -214,8 +214,8 @@ export const SHAPES: ShapeDef[] = [
       { id: "face-angle", label: "Góc giữa mặt bên và đáy", field: degField("phi", "Góc ((SBC), đáy)", "60") },
       { id: "height", label: "Chiều cao", field: lenField("h", "Chiều cao SO", "a") },
     ],
-    aux: "M: trung điểm BC",
-    questions: ["d(A, (SBC))", "d(O, (SBC))", "d(SA, BC)", "góc(SA, (ABC))", "góc((SBC), (ABC))", "góc((SAB), (SBC))"],
+    aux: "M: trung điểm SA",
+    questions: ["d(A, (SBC))", "d(O, (SBC))", "d(SA, BC)", "d(M, (SBC))", "góc(SA, (ABC))", "góc((SBC), (ABC))", "góc((SAB), (SBC))"],
     build(v, mode, symbolic) {
       const a = v.a!;
       const R = a / Math.sqrt(3);
@@ -242,7 +242,7 @@ export const SHAPES: ShapeDef[] = [
       const Pt = { A: P(0, 0, 0), B: P(a, 0, 0), C: P(a / 2, t, 0), O: P(a / 2, t / 3, 0), S: P(a / 2, t / 3, h) };
       steps.unshift(`Gắn hệ trục: ${coords(Pt, ["A", "B", "C", "O"], symbolic)}.`);
       steps.push(`Đỉnh $S(${texA(a / 2, 1, symbolic)};\\ ${texA(t / 3, 1, symbolic)};\\ ${texA(h, 1, symbolic)})$.`);
-      return { P: Pt, faces: [["A", "B", "C"], ["S", "A", "B"], ["S", "B", "C"], ["S", "C", "A"]], inner: [["S", "O"]], base: ["A", "B", "C"], pyramid: true, height: h, baseArea: (a * a * Math.sqrt(3)) / 4, steps };
+      return { P: Pt, faces: [["A", "B", "C"], ["S", "A", "B"], ["S", "B", "C"], ["S", "C", "A"]], inner: [["S", "O"]], base: ["A", "B", "C"], pyramid: true, height: h, baseArea: (a * a * Math.sqrt(3)) / 4, steps, helpers: { I: P((3 * a) / 4, t / 2, 0) } };
     },
   },
   {
@@ -323,8 +323,8 @@ export const SHAPES: ShapeDef[] = [
       { id: "line-angle", label: "Góc giữa A'B và đáy", field: degField("phi", "Góc (A'B, đáy)", "60") },
       { id: "face-angle", label: "Góc giữa (A'BC) và đáy", field: degField("phi", "Góc ((A'BC), đáy)", "45") },
     ],
-    aux: "M: trung điểm BC",
-    questions: ["d(A, (A'BC))", "d(AB, A'C)", "d(AA', BC)", "d(B'C, AM)", "góc(A'C, (ABC))", "góc(A'C, (ABB'A'))", "góc((A'BC), (ABC))", "góc(AB', BC')"],
+    aux: "M: trung điểm CC'",
+    questions: ["d(A, (A'BC))", "d(AB, A'C)", "d(AA', BC)", "d(B'C, AI)", "d(M, (A'BC))", "góc(A'C, (ABC))", "góc(A'C, (ABB'A'))", "góc((A'BC), (ABC))", "góc(AB', BC')"],
     build(v, mode, symbolic) {
       const a = v.a!;
       const steps: string[] = [];
@@ -347,7 +347,7 @@ export const SHAPES: ShapeDef[] = [
       const up = P(0, 0, h);
       const Pt = { A, B, C, "A'": add(A, up), "B'": add(B, up), "C'": add(C, up) };
       steps.unshift(`Gắn hệ trục: ${coords(Pt, ["A", "B", "C", "A'"], symbolic)}; $B'$, $C'$ có cao độ bằng $A'$.`);
-      return { P: Pt, faces: [["A", "B", "C"], ["A'", "B'", "C'"], ["A", "B", "B'", "A'"], ["B", "C", "C'", "B'"], ["C", "A", "A'", "C'"]], inner: [], base: ["A", "B", "C"], pyramid: false, height: h, baseArea: (a * a * Math.sqrt(3)) / 4, steps };
+      return { P: Pt, faces: [["A", "B", "C"], ["A'", "B'", "C'"], ["A", "B", "B'", "A'"], ["B", "C", "C'", "B'"], ["C", "A", "A'", "C'"]], inner: [], base: ["A", "B", "C"], pyramid: false, height: h, baseArea: (a * a * Math.sqrt(3)) / 4, steps, helpers: { I: P((3 * a) / 4, t / 2, 0) } };
     },
   },
   {
@@ -655,7 +655,7 @@ export function solveSolid(shapeId: string, raw: Record<string, string>, mode: s
   }
   const built = shape.build(vals, md.id, symbolic);
   if (typeof built === "string") return { ok: false, message: built };
-  const withAux = addAux(built.P, aux);
+  const withAux = addAux({ ...built.P, ...built.helpers }, aux);
   if (withAux.error) return { ok: false, message: withAux.error };
   const volume = built.pyramid ? (built.baseArea * built.height) / 3 : built.baseArea * built.height;
   const lateral = built.faces.filter((f) => f.join() !== built.base.join() && !(!built.pyramid && f.length === built.base.length && f.every((n) => n.endsWith("'")))).reduce((s, f) => s + polyArea(f.map((n) => built.P[n]!)), 0);

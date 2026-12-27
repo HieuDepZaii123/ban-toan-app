@@ -84,3 +84,17 @@
 .solid-answers details { border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; }
 .solid-answers summary { cursor: pointer; }
 .solid-error { color: #b3261e; }
+.solid-note-plane { fill-opacity: .2; stroke: none; }
+.solid-plane-name { font-size: 12px; font-weight: 700; paint-order: stroke; stroke: var(--plot-bg); stroke-width: 3px; }
+.solid-right { fill: none; stroke: #c4552a; stroke-width: 1.5; }
+.solid-angle { fill: none; stroke: #c4552a; stroke-width: 2; }
+.solid-angle-name { fill: #c4552a; font-weight: 700; font-size: 14px; }
+.solid-stage { display: grid; gap: 8px; justify-items: start; }
+.solid-turn { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.solid-turn label { display: flex; align-items: center; gap: 6px; }
+.solid-hyps { padding-left: 1.2em; display: grid; gap: 6px; }
+.solid-hyps > li > button { text-align: left; font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--plot-bg); color: inherit; cursor: pointer; }
+.solid-hyps > li > button[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 30%, transparent); }
+.solid-hyps ul { margin: 6px 0 0; padding-left: 1.1em; display: grid; gap: 4px; }
+.solid-plane-notes { list-style: none; padding: 0; display: grid; gap: 4px; }
+.solid-swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: middle; opacity: .7; }

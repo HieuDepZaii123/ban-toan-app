@@ -47,7 +47,7 @@ test("volume graph agrees with physical solids, inverse and best one-percent set
 
 test("both languages have complete checks and exact numeric grading",()=>{
   const ids=Object.keys(trail) as ToolId[];
-  expect(ids).toHaveLength(21);
+  expect(ids).toHaveLength(22);
   for(const id of ids){
     const q=trail[id];
     for(const entry of [...q.prompt,...q.hint,...q.solution])expect(entry.trim().length).toBeGreaterThan(5);

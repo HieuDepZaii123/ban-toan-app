@@ -99,6 +99,12 @@ export const trail = {
     hint:["Tính tổng bình phương cả ba tọa độ.","Sum the squares of all three coordinates."],
     solution:["Độ dài OM = √(2² + (−3)² + 6²) = 7.","The distance OM = √(2² + (−3)² + 6²) = 7."],answer:7
   },
+  "chop-lang-tru":{
+    tags:"hình chóp lăng trụ thể tích khoảng cách góc mặt phẳng tọa độ hóa pyramid prism volume distance angle plane",
+    prompt:["Hình chóp tứ giác đều có cạnh đáy 6 và cạnh bên √34. Thể tích của khối chóp bằng bao nhiêu?","A regular square pyramid has base edge 6 and lateral edge √34. What is its volume?"],
+    hint:["Nửa đường chéo đáy là 3√2. Tìm chiều cao bằng định lí Pythagore rồi dùng V = S·h/3.","Half the base diagonal is 3√2. Find the height with Pythagoras, then use V = S·h/3."],
+    solution:["h = √(34 − 18) = 4, nên V = 36 · 4 / 3 = 48.","h = √(34 − 18) = 4, so V = 36 · 4 / 3 = 48."],answer:48
+  },
   "ngoai-tiep":{
     tags:"bán kính tâm đường kính vuông circumcenter radius diameter",
     prompt:["Tam giác vuông có cạnh huyền 10. Đường tròn ngoại tiếp có bán kính bao nhiêu?","A right triangle has hypotenuse 10. What is the circumradius?"],

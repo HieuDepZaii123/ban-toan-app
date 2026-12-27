@@ -3,6 +3,7 @@ import { createElement } from "react";
 import { beforeEach, expect, test } from "vitest";
 import { setLang } from "../lib/store.ts";
 import { SolidSolver } from "./SolidSolver.tsx";
+import { NOTES } from "./solidNotes.ts";
 import { answer, exact, parseLength, plain, SHAPES, solveSolid } from "./solidSolver.ts";
 
 beforeEach(() => setLang("vi"));
@@ -70,4 +71,29 @@ test("draws the solid and answers typed questions", () => {
   expect(screen.getByText("= a√42/7")).toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "Hộp chữ nhật, lập phương" }));
   expect(screen.getAllByText("= a√3/3").length).toBeGreaterThan(0);
+});
+
+test("every hypothesis and plane note names points that exist in its figure", () => {
+  for (const shape of SHAPES) {
+    const notes = NOTES[shape.id];
+    expect(notes, shape.id).toBeDefined();
+    for (const mode of shape.modes) {
+      const r = solveSolid(shape.id, {}, mode.id, "a", "", "");
+      if (!r.ok) throw new Error(`${shape.id}/${mode.id}: ${r.message}`);
+      const marks = [...notes!.base, ...(notes!.modes[mode.id] ? [notes!.modes[mode.id]!] : [])].flatMap((h) => h.marks);
+      expect(notes!.modes[mode.id], `${shape.id}/${mode.id}`).toBeDefined();
+      for (const m of [...marks, ...notes!.planes.map((p) => ({ kind: "plane", ns: p.ns }))]) for (const n of m.ns) expect(r.solved.P[n], `${shape.id}/${mode.id}: ${m.ns.join("")}`).toBeDefined();
+    }
+  }
+});
+
+test("explains a hypothesis and annotates a plane on demand", () => {
+  render(createElement(SolidSolver));
+  fireEvent.click(screen.getByRole("button", { name: /hình chóp đều/ }));
+  expect(screen.getByText(/Chân đường cao là tâm đáy/)).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "(SAC)" }));
+  expect(screen.getByText(/Mặt chéo chứa đường cao/)).toBeInTheDocument();
+  expect(screen.getByRole("img").textContent).toContain("(SAC)");
+  fireEvent.change(screen.getByLabelText("Góc xoay hình"), { target: { value: "90" } });
+  expect(screen.getByRole("img")).toBeInTheDocument();
 });
