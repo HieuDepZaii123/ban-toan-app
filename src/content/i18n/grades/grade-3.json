@@ -833,7 +833,7 @@
 "Ý a đúng, ý b sai, ý c đúng, ý d sai.": "Statement a is true, b is false, c is true, d is false.",
 "Hình vuông có $4$ cạnh bằng nhau và $4$ góc vuông. Hình chữ nhật cũng có $4$ góc vuông nhưng chỉ có các cạnh đối bằng nhau, nên không phải hình chữ nhật nào cũng là hình vuông.": "A square has $4$ equal sides and $4$ right angles. A rectangle also has $4$ right angles, but only its opposite sides are equal, so not every rectangle is a square.",
 "Hình vuông có $4$ cạnh bằng nhau.": "A square has $4$ equal sides.",
-"Hình chữ nhật có $4$ cạnh bằng nhau.": "Every rectangle has $4$ equal sides.",
+"Mọi hình chữ nhật đều có $4$ cạnh bằng nhau.": "Every rectangle has $4$ equal sides.",
 "Mọi hình chữ nhật đều là hình vuông.": "Every rectangle is a square.",
 "Nhiệt độ cho biết vật nóng hay lạnh. Ta đo nhiệt độ bằng nhiệt kế, đơn vị là độ C. Nước đá đang tan có nhiệt độ $0$ độ C, nước đang sôi có nhiệt độ $100$ độ C. Nhiệt độ càng cao thì vật càng nóng.": "Temperature tells us how hot or cold something is. We measure it with a thermometer, and the unit is the degree Celsius. Melting ice has a temperature of $0$ degrees Celsius and boiling water has a temperature of $100$ degrees Celsius. The higher the temperature, the hotter the thing.",
 "Nhiệt kế đo mức nóng lạnh bằng số, số càng lớn thì vật càng nóng. Nóng lên thì số đo tăng nên cộng, lạnh đi thì số đo giảm nên trừ.": "A thermometer measures hot and cold with a number, and a bigger number means hotter. When it gets hotter the reading goes up, so we add, and when it gets colder the reading goes down, so we subtract.",
