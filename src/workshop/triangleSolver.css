@@ -107,3 +107,5 @@
 .solid-sphere-ring { fill: none; stroke: #2f7de1; stroke-width: 1.1; stroke-dasharray: 5 4; opacity: .8; }
 .solid-sphere-radius { stroke: #2f7de1; stroke-width: 1.4; stroke-dasharray: 3 3; }
 .solid-ball-toggle { margin: .25rem 0 .5rem; }
+.round-curve { fill: none; }
+.solid-check { display: flex; align-items: center; gap: .4rem; }
