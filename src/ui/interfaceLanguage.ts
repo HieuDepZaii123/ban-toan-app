@@ -43,6 +43,7 @@ const labels: Record<string, [string, string]> = {
   "Skip to content": ["Aller au contenu", "本文へ"], "Science · Bàn Toán": ["Sciences · Bàn Toán", "科学 · Bàn Toán"],
   "← Science areas": ["← Domaines scientifiques", "← 科学の分野"], "Back to Science": ["Retour aux sciences", "科学に戻る"],
   "This area is not on the desk.": ["Ce domaine est introuvable.", "この分野は見つかりません。"],
+  "Choose an exercise": ["Choisir un exercice", "問題を選ぶ"], "Solved": ["Résolu", "正解済み"],
   "Apply it": ["Mise en pratique", "応用問題"], "Choose an answer.": ["Choisis une réponse.", "答えを選んでください。"],
   "Try the algorithm": ["Essayer l’algorithme", "アルゴリズムを試す"], Reset: ["Réinitialiser", "リセット"],
   "Back to example": ["Revenir à l’exemple", "例に戻る"], "Try it": ["Essayer", "試してみよう"],
@@ -166,6 +167,7 @@ export function uiText(lang: InterfaceLanguage, vi: string, en: string) {
     case "Example #": return i ? "れい " + n : "Exemple " + n;
     case "Show step #": return i ? "ステップ " + n + " を みる" : "Voir l’étape " + n;
     case "Hint #": return i ? "ヒント " + n : "Indice " + n;
+    case "Exercise #":
     case "Exercise #.": return i ? "もんだい " + n : "Exercice " + n;
     case "Answer to exercise #": return i ? "もんだい " + n + " の こたえ" : "Réponse à l’exercice " + n;
     case "Enter the answer to exercise #": return i ? "もんだい " + n + " の こたえを かこう" : "Écris la réponse à l’exercice " + n;

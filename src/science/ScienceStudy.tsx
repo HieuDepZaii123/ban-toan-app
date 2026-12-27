@@ -54,7 +54,7 @@ export function ScienceStudy({ id }: { id: ScienceId }) {
             {foundation.concepts.map((concept, index) => (
               <li key={concept.title}>
                 <strong>{reading.translate(concept.title)}:</strong> {reading.translate(concept.description)}
-                <ConceptPractice name={reading.translate(concept.title)} exercise={foundations[id]?.[editions.vi.concepts[index]!.title]} />
+                <ConceptPractice name={reading.translate(concept.title)} exercises={foundations[id]?.[editions.vi.concepts[index]!.title]} />
               </li>
             ))}
           </ul>

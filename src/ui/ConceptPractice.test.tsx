@@ -50,6 +50,12 @@ test("English distributions loads its reading and a practice question under Bino
   fireEvent.change(screen.getByRole("textbox"), { target: { value: "12" } });
   fireEvent.click(screen.getByText("Check"));
   expect(screen.getByRole("status")).toHaveTextContent("Correct!");
+  fireEvent.click(screen.getByRole("button", { name: "Exercise 2" }));
+  expect(screen.getByRole("textbox")).toHaveValue("");
+  expect(screen.getByRole("form").querySelector("p")).toHaveTextContent(/customers/i);
+  fireEvent.change(screen.getByRole("textbox"), { target: { value: "40" } });
+  fireEvent.click(screen.getByText("Check"));
+  expect(screen.getByRole("button", { name: "Apply it · Binomial" })).toHaveTextContent("2/2");
 });
 
 test("science choices are scoped to their own concepts", () => {
@@ -92,15 +98,57 @@ test("finance lookup keeps the exercise with the term after filtering", async ()
 
 test("a tiny probability is not rounded to zero and decimal commas work", () => {
   setLang("vi");
-  render(<ConceptPractice name="Xác suất" exercise={{
+  render(<ConceptPractice name="Xác suất" exercises={[{
     vi: ["Tính xác suất", "Đếm trường hợp", "Chia cho tổng số"],
     en: ["Find the probability", "Count cases", "Divide by the total"],
     answer: 1 / 10000000,
-  }} />);
+  }, {
+    vi: ["Đếm kết quả", "Liệt kê", "Có 3 kết quả"],
+    en: ["Count outcomes", "List them", "There are 3 outcomes"],
+    answer: 3,
+  }]} />);
   fireEvent.click(screen.getByRole("button"));
   for (const value of ["0", "0,0000001"]) {
     fireEvent.change(screen.getByRole("textbox"), { target: { value } });
     fireEvent.click(screen.getByText("Kiểm tra"));
     expect(screen.getByRole("status")).toHaveTextContent(value === "0" ? "Chưa đúng" : "Chính xác!");
   }
+});
+
+test("moving between an input and a choice preserves separate work, feedback and hints", async () => {
+  setLang("vi");
+  renderAt("/t/quadratic", <KnowledgeRead topicId="quadratic" />);
+  const toggle = await screen.findByRole("button", { name: "Bài tập vận dụng · Hàm số bậc hai" }, { timeout: 10000 });
+  const practice = within(toggle.closest(".concept-practice") as HTMLElement);
+  fireEvent.click(toggle);
+  const first = practice.getByRole("button", { name: "Bài 1", pressed: true });
+  const second = practice.getByRole("button", { name: "Bài 2", pressed: false });
+  fireEvent.change(practice.getByRole("textbox"), { target: { value: "6 / 2" } });
+  fireEvent.click(practice.getByText("Kiểm tra"));
+  fireEvent.click(practice.getByText("Gợi ý"));
+  expect(toggle).toHaveTextContent("1/2");
+  fireEvent.click(second);
+  expect(practice.queryByRole("textbox")).toBeNull();
+  expect(practice.getByRole("status")).toBeEmptyDOMElement();
+  expect(practice.getByText("Gợi ý")).toHaveAttribute("aria-expanded", "false");
+  fireEvent.click(practice.getAllByRole("radio")[0]!);
+  fireEvent.click(practice.getByText("Kiểm tra"));
+  expect(practice.getByRole("status")).toHaveTextContent("Chưa đúng");
+  fireEvent.click(practice.getAllByRole("radio")[1]!);
+  fireEvent.click(practice.getByText("Kiểm tra"));
+  fireEvent.click(practice.getByText("Lời giải"));
+  expect(toggle).toHaveTextContent("2/2");
+  fireEvent.click(first);
+  expect(practice.getByRole("textbox")).toHaveValue("6 / 2");
+  expect(practice.getByText("Gợi ý")).toHaveAttribute("aria-expanded", "true");
+  expect(practice.queryByText("Ẩn lời giải")).toBeNull();
+  fireEvent.click(practice.getByText("Làm lại"));
+  expect(toggle).toHaveTextContent("1/2");
+  fireEvent.click(second);
+  expect(practice.getAllByRole("radio")[1]).toBeChecked();
+  expect(practice.getByRole("status")).toHaveTextContent("Chính xác!");
+  expect(practice.getByText("Ẩn lời giải")).toBeVisible();
+  fireEvent.click(toggle);
+  fireEvent.click(toggle);
+  expect(practice.getByRole("button", { name: /Bài 2/, pressed: true })).toBeVisible();
 });
