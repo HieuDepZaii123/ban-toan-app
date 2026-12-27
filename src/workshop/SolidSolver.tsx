@@ -23,7 +23,7 @@ const planeKey = (ns: string[]) => ns.join("");
 type FigMark = { kind: Mark["kind"] | "point"; ns: string[] };
 type Focus = { kind: "q"; id: string } | { kind: "h"; i: number };
 
-function Figure({ s, marks, planes, turn, label }: { s: Solved; marks: FigMark[]; planes: string[][]; turn: number; label: string }) {
+function Figure({ s, marks, planes, turn, label, extra }: { s: Solved; marks: FigMark[]; planes: string[][]; turn: number; label: string; extra: Record<string, P3> }) {
   const { built } = s;
   const solidNames = [...new Set(built.faces.flat())];
   const pivot = mean(solidNames.map((n) => built.P[n]!));
@@ -34,7 +34,7 @@ function Figure({ s, marks, planes, turn, label }: { s: Solved; marks: FigMark[]
     return { x: pivot.x + d.x * c - d.y * sn, y: pivot.y + d.x * sn + d.y * c, z: p.z };
   };
   const project = (p: P3) => ({ x: p.x + 0.45 * p.y, y: -(p.z + 0.3 * p.y) });
-  const R: Record<string, P3> = Object.fromEntries(Object.entries(s.P).map(([n, p]) => [n, rot(p)]));
+  const R: Record<string, P3> = Object.fromEntries(Object.entries({ ...s.P, ...extra }).map(([n, p]) => [n, rot(p)]));
   const centre = mean(solidNames.map((n) => R[n]!));
   const visible = built.faces.map((f) => {
     const pts = f.map((n) => R[n]!);
@@ -175,11 +175,13 @@ export function SolidSolver() {
   const modeNote = notes.modes[md.id];
   const hyps = [...notes.base, ...(modeNote ? [modeNote] : [])];
   let marks: FigMark[] = [];
+  let extra: Record<string, P3> = {};
   if (result.ok) {
     if (focus.kind === "h") marks = hyps[focus.i]?.marks ?? [];
     else {
       const an = result.solved.answers.find((a) => a.query === focus.id);
       marks = an && !("error" in an) ? an.marks : [];
+      extra = an && !("error" in an) ? (an.extra ?? {}) : {};
     }
   }
   const shownPlanes = notes.planes.filter((p) => planesOn.includes(planeKey(p.ns))).map((p) => p.ns);
@@ -265,7 +267,7 @@ export function SolidSolver() {
       ) : (
         <>
           <div className="solid-stage">
-            <Figure s={result.solved} marks={marks} planes={shownPlanes} turn={turn} label={`${shape.title} ${tr("Đang tô", "Highlighted")}: ${focusName}`} />
+            <Figure s={result.solved} marks={marks} extra={extra} planes={shownPlanes} turn={turn} label={`${shape.title} ${tr("Đang tô", "Highlighted")}: ${focusName}`} />
             <div className="solid-turn">
               <label>
                 <span>{tr("Xoay hình", "Turn")}</span>
@@ -315,6 +317,20 @@ export function SolidSolver() {
               </li>
             ))}
           </ol>
+          {result.solved.derived.length ? (
+            <details className="solid-derived">
+              <summary>
+                {tr("Bộ suy luận rút ra thêm", "What the reasoner derives")} ({result.solved.derived.length})
+              </summary>
+              <ul>
+                {result.solved.derived.slice(0, 12).map((t, i) => (
+                  <li key={i}>
+                    <MathText text={t} />
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ) : null}
           <h4>{tr("Các mặt phẳng", "Planes")}</h4>
           <div className="chips" role="group" aria-label={tr("Bật mặt phẳng trên hình", "Show planes")}>
             {notes.planes.map((p) => {
@@ -360,6 +376,21 @@ export function SolidSolver() {
                     <summary>
                       <span>{an.label}</span> <strong>= {an.value}</strong>
                     </summary>
+                    {an.synthetic ? (
+                      <>
+                        <p className="solid-method">{tr("Lời giải hình học", "Synthetic solution")}</p>
+                        <ol className="tri-steps">
+                          {an.synthetic.map((step, i) => (
+                            <li key={i}>
+                              <MathText text={step} />
+                            </li>
+                          ))}
+                        </ol>
+                        <p className="solid-method">{tr("Kiểm tra bằng tọa độ", "Check with coordinates")}</p>
+                      </>
+                    ) : (
+                      <p className="solid-method">{tr("Lời giải bằng tọa độ", "Coordinate solution")}</p>
+                    )}
                     <ol className="tri-steps">
                       {an.steps.map((step, i) => (
                         <li key={i}>

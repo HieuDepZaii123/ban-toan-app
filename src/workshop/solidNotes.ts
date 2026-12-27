@@ -14,7 +14,8 @@ function split(s: string): string[] {
   return s.match(/[A-Z]'?/g) ?? [];
 }
 
-type Notes = { base: Hypothesis[]; modes: Record<string, Hypothesis>; planes: PlaneNote[] };
+/** facts: giả thiết cho bộ suy luận, dạng "SA⊥(ABCD)", "AB⊥BC", "AA'∥BB'∥CC'". */
+type Notes = { facts: string[]; base: Hypothesis[]; modes: Record<string, Hypothesis>; planes: PlaneNote[] };
 
 const heightGiven = (edge: string): Hypothesis => ({
   title: `Cho chiều cao $${edge} = h$`,
@@ -24,6 +25,7 @@ const heightGiven = (edge: string): Hypothesis => ({
 
 export const NOTES: Record<string, Notes> = {
   "chop-deu-4": {
+    facts: ["SO⊥(ABCD)", "AC⊥BD", "OI⊥CD", "AB⊥AD", "AB⊥BC", "BC⊥CD", "CD⊥DA", "AB∥CD", "AD∥BC∥OI"],
     base: [
       {
         title: "Đáy $ABCD$ là hình vuông cạnh $a$",
@@ -76,6 +78,7 @@ export const NOTES: Record<string, Notes> = {
     ],
   },
   "chop-deu-3": {
+    facts: ["SO⊥(ABC)", "AI⊥BC"],
     base: [
       {
         title: "Đáy $ABC$ là tam giác đều cạnh $a$",
@@ -120,6 +123,7 @@ export const NOTES: Record<string, Notes> = {
     ],
   },
   "chop-vuong-hcn": {
+    facts: ["SA⊥(ABCD)", "AB⊥AD", "AB⊥BC", "BC⊥CD", "CD⊥DA", "AB∥CD", "AD∥BC"],
     base: [
       {
         title: "$SA \\perp (ABCD)$",
@@ -162,6 +166,7 @@ export const NOTES: Record<string, Notes> = {
     ],
   },
   "chop-vuong-tg": {
+    facts: ["SA⊥(ABC)", "AB⊥BC"],
     base: [
       {
         title: "$SA \\perp (ABC)$",
@@ -202,6 +207,7 @@ export const NOTES: Record<string, Notes> = {
     ],
   },
   "lang-tru-deu-3": {
+    facts: ["AA'⊥(ABC)", "AI⊥BC", "AA'∥BB'∥CC'", "AB∥A'B'", "BC∥B'C'", "CA∥C'A'"],
     base: [
       {
         title: "$ABC.A'B'C'$ là lăng trụ đứng",
@@ -242,6 +248,7 @@ export const NOTES: Record<string, Notes> = {
     ],
   },
   hop: {
+    facts: ["AA'⊥(ABCD)", "AB⊥AD", "AB⊥BC", "BC⊥CD", "CD⊥DA", "AA'∥BB'∥CC'∥DD'", "AB∥CD∥A'B'∥C'D'", "AD∥BC∥A'D'∥B'C'"],
     base: [
       {
         title: "$ABCD.A'B'C'D'$ là hình hộp chữ nhật",

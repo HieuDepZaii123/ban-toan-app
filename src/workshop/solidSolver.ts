@@ -3,6 +3,8 @@
  * tọa độ hóa, chuẩn hóa a = 1), rồi mọi câu hỏi khoảng cách và góc được tính bằng véctơ. Kết quả
  * được nhận dạng về dạng chính xác như a√6/3 khi có thể.
  */
+import { NOTES } from "./solidNotes.ts";
+import { reasoner, type Goal, type Reasoner } from "./solidReasoning.ts";
 import { num } from "./triangleSolver.ts";
 
 export type P3 = { x: number; y: number; z: number };
@@ -384,6 +386,7 @@ export const SHAPES: ShapeDef[] = [
       const Pt = { A, B, C, D, "A'": add(A, up), "B'": add(B, up), "C'": add(C, up), "D'": add(D, up) };
       steps.unshift(`Gắn hệ trục gốc $A$ theo ba cạnh $AB$, $AD$, $AA'$: ${coords(Pt, ["B", "D", "A'", "C'"], symbolic)}.`);
       return {
+        helpers: { O: P(a / 2, b / 2, 0) },
         P: Pt,
         faces: [["A", "B", "C", "D"], ["A'", "B'", "C'", "D'"], ["A", "B", "B'", "A'"], ["B", "C", "C'", "B'"], ["C", "D", "D'", "C'"], ["D", "A", "A'", "D'"]],
         inner: [],
@@ -467,7 +470,7 @@ export function addAux(Pt: Record<string, P3>, text: string): { P: Record<string
 /* ---------- Câu hỏi khoảng cách và góc ---------- */
 
 type Arg = { kind: "point" | "line" | "plane"; ns: string[] };
-export type Answer = { query: string; label: string; value: string; steps: string[]; marks: Arg[] };
+export type Answer = { query: string; label: string; value: string; steps: string[]; marks: Arg[]; synthetic?: string[]; extra?: Record<string, P3> };
 
 function splitArgs(s: string): string[] | null {
   let depth = 0;
@@ -510,7 +513,28 @@ const nice = (deg: number) => {
   return Math.abs(deg - r) < 1e-6 ? String(r) : String(Number(deg.toFixed(2))).replace(".", ",");
 };
 
-export function answer(Pt: Record<string, P3>, query: string, symbolic: boolean): Answer | string {
+export function answer(Pt: Record<string, P3>, query: string, symbolic: boolean, r?: Reasoner): Answer | string {
+  const res = coordAnswer(Pt, query, symbolic);
+  if (typeof res === "string" || !r) return res;
+  const [x, y] = res.marks as [Arg, Arg];
+  let goal: Goal | null = null;
+  const isAngle = res.label.startsWith("góc");
+  if (!isAngle && x.kind === "point" && y.kind === "plane") goal = { kind: "dist-point-plane", point: x.ns[0]!, plane: y.ns };
+  else if (!isAngle && y.kind === "point" && x.kind === "plane") goal = { kind: "dist-point-plane", point: y.ns[0]!, plane: x.ns };
+  else if (!isAngle && x.kind === "line" && y.kind === "line") goal = { kind: "dist-line-line", a: x.ns, b: y.ns };
+  else if (isAngle && x.kind === "line" && y.kind === "plane") goal = { kind: "angle-line-plane", line: x.ns, plane: y.ns };
+  else if (isAngle && y.kind === "line" && x.kind === "plane") goal = { kind: "angle-line-plane", line: y.ns, plane: x.ns };
+  else if (isAngle && x.kind === "plane" && y.kind === "plane") goal = { kind: "angle-plane-plane", a: x.ns, b: y.ns };
+  const syn = goal ? r.prove(goal) : null;
+  if (!syn) return res;
+  // Nối điểm cần tính với chân đường vuông góc vừa dựng để thấy đoạn khoảng cách trên hình.
+  const from = goal?.kind === "dist-point-plane" ? goal.point : null;
+  const feet = Object.keys(syn.extra).filter((n) => n !== "K");
+  const marks = from ? [...res.marks, ...feet.map((n) => ({ kind: "line" as const, ns: [from, n] }))] : res.marks;
+  return { ...res, marks, synthetic: syn.steps, extra: syn.extra };
+}
+
+function coordAnswer(Pt: Record<string, P3>, query: string, symbolic: boolean): Answer | string {
   const q = query.replace(/[’′`´]/g, "'").trim();
   const m = /^(d|kc|khoảng cách|khoang cach|góc|goc|angle)\s*\((.*)\)\s*$/i.exec(q);
   if (!m) return `Không đọc được "${q}". Viết như d(A, (SBC)), d(AB, SC), góc(SC, (ABCD)) hoặc góc((SBC), (ABCD)).`;
@@ -644,6 +668,7 @@ export type Solved = {
   facts: { label: string; value: string }[];
   steps: string[];
   answers: (Answer | { query: string; error: string })[];
+  derived: string[];
 };
 
 export function solveSolid(shapeId: string, raw: Record<string, string>, mode: string, unit: string, aux: string, queries: string): { ok: true; solved: Solved } | { ok: false; message: string } {
@@ -682,13 +707,17 @@ export function solveSolid(shapeId: string, raw: Record<string, string>, mode: s
     { label: "Diện tích xung quanh", value: plain(lateral, 2, symbolic) },
     { label: "Diện tích toàn phần", value: exact(total) || !exact(lateral) || !exact(total - lateral) ? plain(total, 2, symbolic) : `${plain(total - lateral, 2, symbolic)} + ${plain(lateral, 2, symbolic)}` },
   ];
+  const notes = NOTES[shapeId];
+  // Đáy hình hộp là hình vuông khi AB = AD: thêm hệ quả hai đường chéo vuông góc.
+  const square = shapeId === "hop" && Math.abs(vals.a! - vals.b!) < 1e-9 ? ["AC⊥BD", "A'C'⊥B'D'"] : [];
+  const r = notes ? reasoner(withAux.P, built.faces, [...notes.facts, ...square], { len: (x) => texA(x, 1, symbolic), area: (x) => texA(x, 2, symbolic), num: tex }) : undefined;
   const answers = queries
     .split(/[\n;]+/)
     .map((s) => s.trim())
     .filter(Boolean)
     .map((qq) => {
-      const r = answer(withAux.P, qq, symbolic);
-      return typeof r === "string" ? { query: qq, error: r } : r;
+      const a = answer(withAux.P, qq, symbolic, r);
+      return typeof a === "string" ? { query: qq, error: a } : a;
     });
-  return { ok: true, solved: { built, P: withAux.P, facts, steps, answers } };
+  return { ok: true, solved: { built, P: withAux.P, facts, steps, answers, derived: r?.facts() ?? [] } };
 }
