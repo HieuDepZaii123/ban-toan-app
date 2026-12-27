@@ -17,7 +17,8 @@ const len = (u: P3) => Math.hypot(u.x, u.y, u.z);
 const dist = (p: P3, q: P3) => len(sub(p, q));
 
 export type Fmt = { len: (x: number) => string; area: (x: number) => string; num: (x: number) => string };
-export type Synthetic = { steps: string[]; extra: Pts };
+/** lines: các đoạn phụ nên vẽ thêm trên hình (giao tuyến, đường vuông góc vừa dựng, hình chiếu). */
+export type Synthetic = { steps: string[]; extra: Pts; lines: [string, string][] };
 
 type Fact = { key: string; tex: string; deps: string[]; given?: boolean };
 
@@ -285,7 +286,7 @@ function foot(p: P3, a: P3, b: P3): P3 {
 }
 const pointAt = (w: World, p: P3) => w.names.find((n) => dist(w.P[n]!, p) < EPS);
 
-type Ctx = { w: World; fmt: Fmt; extra: Pts };
+type Ctx = { w: World; fmt: Fmt; extra: Pts; lines: [string, string][] };
 const lenOf = (c: Ctx, p: P3, q: P3) => c.fmt.len(dist(p, q));
 
 function pointPlaneDirect(c: Ctx, X: string, plane: string): string[] | null {
@@ -317,6 +318,7 @@ function pointPlaneVia(c: Ctx, X: string, plane: string): string[] | null {
     const known = same ? w.facts.get(LL(w.lineKey(X, same) ?? "", d)) : undefined;
     const H = known ? same! : freeName(w, new Set(Object.keys(c.extra)), ["H"]);
     if (!known) c.extra[H] = Hp;
+    c.lines.push(w.lineName.get(d)! as [string, string], [X, H]);
     const qTex = w.Pl(q).replace(/^\((.*)\)$/, "$($1)$");
     const steps = [
       ...chain(w, known ? [f.key, known.key] : [f.key]),
@@ -357,9 +359,11 @@ function pointPlane(c: Ctx, X: string, plane: string, depth = 0): string[] | nul
   const candidates = w.names.filter((n) => n !== X && !w.pts(plane).includes(n));
   for (const Y of candidates) {
     const saved = { ...c.extra };
+    const savedLines = [...c.lines];
     const inner = pointPlaneDirect(c, Y, plane) ?? pointPlaneVia(c, Y, plane);
     if (!inner) {
       c.extra = saved;
+      c.lines = savedLines;
       continue;
     }
     const u = sub(w.P[Y]!, w.P[X]!);
@@ -373,6 +377,7 @@ function pointPlane(c: Ctx, X: string, plane: string, depth = 0): string[] | nul
     const Kp = add(w.P[X]!, mul(u, t));
     const K = pointAt(w, Kp) ?? freeName(w, new Set(Object.keys(c.extra)), ["K"]);
     if (!w.P[K]) c.extra[K] = Kp;
+    c.lines.push([X, K]);
     const ratio = dist(w.P[X]!, Kp) / dist(w.P[Y]!, Kp);
     return [
       `Đường thẳng $${X}${Y}$ cắt ${w.Pl(plane).replace(/^\((.*)\)$/, "$($1)$")} tại $${K}$ nên $\\frac{d(${X}, ${w.Pl(plane)})}{d(${Y}, ${w.Pl(plane)})} = \\frac{${X}${K}}{${Y}${K}} = ${c.fmt.num(ratio)}$.`,
@@ -399,9 +404,11 @@ function lineLine(c: Ctx, a: string[], b: string[]): string[] | null {
       if (!par) continue;
       for (const X of w.pts(x)) {
         const saved = { ...c.extra };
+        const savedLines = [...c.lines];
         const sol = pointPlane(c, X, q);
         if (sol) return [`$${w.L(x)} \\parallel ${w.L(par)} \\subset ${w.Pl(q)}$ và ${w.Pl(q).replace(/^\((.*)\)$/, "$($1)$")} chứa $${w.L(y)}$ nên $d(${w.L(la)}, ${w.L(lb)}) = d(${w.L(x)}, ${w.Pl(q)}) = d(${X}, ${w.Pl(q)})$.`, ...sol];
         c.extra = saved;
+        c.lines = savedLines;
       }
     }
   }
@@ -428,6 +435,7 @@ function lineAngle(c: Ctx, ab: string[], plane: string): string[] | null {
       if (!W) continue;
       if (W === U) return [...chain(w, [f.key]), `Vậy góc bằng $90^\\circ$.`];
       const t = dist(w.P[V]!, w.P[W]!) / dist(w.P[U]!, w.P[W]!);
+      c.lines.push([U, W], [V, W]);
       return [
         ...chain(w, [f.key]),
         `$${W}$ là hình chiếu của $${V}$ lên ${w.Pl(plane).replace(/^\((.*)\)$/, "$($1)$")} nên hình chiếu của $${U}${V}$ là $${U}${W}$, góc cần tìm là $\\widehat{${V}${U}${W}}$.`,
@@ -461,6 +469,7 @@ function planeAngle(c: Ctx, P1: string, P2: string): string[] | null {
       const known = same ? w.facts.get(LL(w.lineKey(Y, same) ?? "", d)) : undefined;
       const E = known ? same! : freeName(w, new Set(Object.keys(c.extra)), ["E", "H"]);
       if (!known) c.extra[E] = Ep;
+      c.lines.push([X, E], [Y, E], [X, Y]);
       const t = dist(w.P[X]!, w.P[Y]!) / dist(w.P[Y]!, Ep);
       return [
         ...chain(w, known ? [f.key, known.key] : [f.key]),
@@ -493,7 +502,7 @@ export function reasoner(P: Pts, faces: string[][], hypotheses: string[], fmt: F
   };
   return {
     prove(goal) {
-      const c: Ctx = { w, fmt, extra: {} };
+      const c: Ctx = { w, fmt, extra: {}, lines: [] };
       let steps: string[] | null = null;
       if (goal.kind === "dist-point-plane") {
         const p = named(goal.plane);
@@ -506,7 +515,7 @@ export function reasoner(P: Pts, faces: string[][], hypotheses: string[], fmt: F
         const a = named(goal.a), b = named(goal.b);
         if (a && b && a !== b) steps = planeAngle(c, a, b);
       }
-      return steps ? { steps, extra: c.extra } : null;
+      return steps ? { steps, extra: c.extra, lines: c.lines } : null;
     },
     facts() {
       return [...w.facts.values()].filter((f) => !f.given && f.key.startsWith("LP")).map((f) => f.tex);

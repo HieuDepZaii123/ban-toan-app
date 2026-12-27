@@ -527,10 +527,8 @@ export function answer(Pt: Record<string, P3>, query: string, symbolic: boolean,
   else if (isAngle && x.kind === "plane" && y.kind === "plane") goal = { kind: "angle-plane-plane", a: x.ns, b: y.ns };
   const syn = goal ? r.prove(goal) : null;
   if (!syn) return res;
-  // Nối điểm cần tính với chân đường vuông góc vừa dựng để thấy đoạn khoảng cách trên hình.
-  const from = goal?.kind === "dist-point-plane" ? goal.point : null;
-  const feet = Object.keys(syn.extra).filter((n) => n !== "K");
-  const marks = from ? [...res.marks, ...feet.map((n) => ({ kind: "line" as const, ns: [from, n] }))] : res.marks;
+  // Vẽ thêm giao tuyến, đường vuông góc vừa dựng và hình chiếu để thấy lời giải trên hình.
+  const marks = [...res.marks, ...syn.lines.map((ns) => ({ kind: "line" as const, ns }))];
   return { ...res, marks, synthetic: syn.steps, extra: syn.extra };
 }
 
