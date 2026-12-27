@@ -143,6 +143,18 @@ export const axes: Record<SimulationId, [Axis, Axis]> = {
     ["Tỉ lệ mắc bệnh (%)", "How common (%)", 1, 20, 10],
     ["Độ đặc hiệu trên 90 (%)", "Specificity above 90 (%)", 0, 9, 5],
   ],
+  sectors: [
+    ["Số cặp tam giác", "Pairs of triangles", 2, 12, 4],
+    ["Bán kính r", "Radius r", 1, 4, 2],
+  ],
+  cylinder: [
+    ["Số cặp lát", "Pairs of wedges", 2, 12, 4],
+    ["Chiều cao h", "Height h", 1, 5, 3],
+  ],
+  sphere: [
+    ["Số lát n", "Discs n", 2, 12, 4],
+    ["Bán kính r", "Radius r", 1, 4, 2],
+  ],
   distributions: [
     ["Số phép thử n", "Trials n", 2, 10, 6],
     ["Xác suất thành công (phần mười)", "Chance of success (tenths)", 1, 9, 5],

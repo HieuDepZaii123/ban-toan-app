@@ -36,5 +36,8 @@ export const spaceTitles: Record<SimulationId, Label> = {
   riemann: ["Các khối đo quãng đường từ vận tốc", "Blocks that measure distance from speed"],
   coins: ["Cột mặt ngửa và mặt sấp khi tung nhiều lần", "Heads and tails columns over many flips"],
   bayes: ["10.000 người và kết quả xét nghiệm", "10,000 people and their test results"],
+  sectors: ["Hình tròn ghép từ tam giác", "A disc built from triangles"],
+  cylinder: ["Hình trụ ghép từ lăng trụ", "A cylinder built from prisms"],
+  sphere: ["Hình cầu xếp từ lát tròn", "A ball stacked from discs"],
   distributions: ["Các cột của phân phối nhị thức", "The bars of a binomial distribution"],
 };
