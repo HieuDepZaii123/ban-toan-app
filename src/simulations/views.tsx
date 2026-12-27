@@ -309,19 +309,24 @@ const basis = experiment({
   ],
   frame: ({ get, t, f }) => {
     const a = get("a"), b = get("b");
-    const c = chart(-4.6, 4.6, -4.6, 4.6, true);
+    // Trục ngang giữ cố định khi chạy theo a; trục đứng co lại khi b nhỏ để hình to hơn trên điện thoại.
+    const yHalf = Math.max(2.4, Math.abs(b) + 0.8);
+    const c = chart(-4.6, 4.6, -yHalf, yHalf, true);
     const length = Math.hypot(a, b);
+    const yTicks = [-4, -3, -2, -1, 0, 1, 2, 3, 4].filter((v) => Math.abs(v) <= yHalf - 0.3 && (yHalf > 3 ? v % 2 === 0 : true));
+    // Nhãn v đặt lệch sang bên trái của mũi tên để không đè lên vectơ.
+    const nx = length ? -b / length : 0, ny = length ? a / length : 1;
     return {
-      art: <Axes g={c} xs={[-4, -2, 0, 2, 4]} ys={[-4, -2, 0, 2, 4]} xLabel="x" yLabel="y">
+      art: <Axes g={c} xs={[-4, -2, 0, 2, 4]} ys={yTicks} xLabel="x" yLabel="y">
         {series(Math.abs(a)).map((i) => <Line key={`a${i}`} from={c.at(Math.sign(a) * i, 0)} to={c.at(Math.sign(a) * (i + 1), 0)} color={clay} width={3.2} />)}
         {series(Math.abs(b)).map((i) => <Line key={`b${i}`} from={c.at(a, Math.sign(b) * i)} to={c.at(a, Math.sign(b) * (i + 1))} color={soft} width={3.2} />)}
         <Line from={c.at(0, 0)} to={c.at(a, b)} color={teal} width={3.4} />
         <Dot at={c.at(a, b)} />
         <Line from={c.at(0, 0)} to={c.at(1, 0)} color={ink} width={2} />
         <Line from={c.at(0, 0)} to={c.at(0, 1)} color={ink} width={2} />
-        <LabelAt at={[c.x(1) + 2, c.y(0) + 14]} size={14}>i</LabelAt>
-        <LabelAt at={[c.x(0) - 12, c.y(1)]} size={14}>j</LabelAt>
-        <LabelAt at={[c.x(a / 2) + 10, c.y(b / 2) - 12]} size={14} color={teal}>v</LabelAt>
+        <LabelAt at={[c.x(0.5), c.y(0) + 18]} size={15}>i</LabelAt>
+        <LabelAt at={[c.x(0) - 12, c.y(0.5) + 5]} size={15}>j</LabelAt>
+        <LabelAt at={[c.x(a / 2) + nx * 16, c.y(b / 2) - ny * 16 + 5]} size={15} color={teal}>v</LabelAt>
       </Axes>,
       description: t(
         `v = ${a}·i + ${b}·j: đi ${Math.abs(a)} bước theo ${a < 0 ? "ngược " : ""}i rồi ${Math.abs(b)} bước theo ${b < 0 ? "ngược " : ""}j. Tọa độ là (${a}; ${b}).`,
