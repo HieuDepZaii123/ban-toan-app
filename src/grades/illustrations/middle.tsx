@@ -39,6 +39,16 @@ function tickets(large: number, price: number,y: number) {
 }
 
 export const middle: Scenes = {
+  "6/tap-hop-6": ["Mười hai tháng trong năm được ghi bằng số từ 1 đến 12.", ()=><>
+    {label(180,18,"Tháng nào có 30 ngày?",teal,17)}
+    {repeat(12,i=><>{box(39+48*(i%6),42+58*Math.floor(i/6),42,48,i%2 ? sky : mint,teal,6)}
+      {label(60+48*(i%6),66+58*Math.floor(i/6),i+1,ink,20)}</>)}</>],
+  "6/ghi-so-6": ["Đồng hồ ghi số La Mã, kim giờ chỉ VIII và kim phút chỉ XII.", ()=><>
+    {dot(180,88,82,paper,ink)}
+    {["XII","I","II","III","IV","V","VI","VII","VIII","IX","X","XI"].map((s,i)=>
+      <g key={s}>{label(180+67*Math.sin(i*Math.PI/6),88-67*Math.cos(i*Math.PI/6),s,ink,14)}</g>)}
+    {line(180,88,180,40,teal,3)}{line(180,88,180-32*Math.sin(Math.PI/3),88+32*Math.cos(Math.PI/3),rust,5)}{dot(180,88,5,ink)}
+    {label(309,88,"Buổi tối",blue,17)}</>],
   "6/thu-tu-tinh": ["Từ 50 nghìn, mua ba cuốn vở giá 8 nghìn mỗi cuốn.", ()=><>
     {badge(76,81,115,"50 nghìn")}{label(161,81,"−",rust,29)}
     {repeat(3,i=>picture("book",209+50*i,80,49))}{label(259,130,"8 nghìn / vở",rust)}</>],
@@ -77,6 +87,23 @@ export const middle: Scenes = {
   "6/so-sanh-ti-so": ["Hai thanh cùng chiều dài, một thanh tô 7 phần trong 10, thanh kia tô 13 phần trong 20.", ()=>repeat(2,i=><>
     {label(58,53+i*70,i?"13/20":"7/10")}
     {repeat(i?20:10,j=>box(100+j*(i?12:24),37+i*70,i?12:24,32,j<(i?13:7)?(i?gold:mint):paper,i?rust:teal))}</>)],
+  "6/hinh-deu-ba-6": ["Mặt bàn hình lục giác đều cạnh 60 cm, một đường chéo chính được kẻ đậm.", ()=><>
+    <polygon points={Array.from({length:6},(_,i)=>[160+78*Math.cos(i*Math.PI/3),82+78*Math.sin(i*Math.PI/3)]).join(" ")}
+      stroke={teal} strokeWidth="3" fill={mint}/>
+    {line(121,14.4,199,149.6,guide,1.8,true)}{line(199,14.4,121,149.6,guide,1.8,true)}
+    {line(82,82,238,82,rust,4)}{dot(160,82,4,ink)}{label(276,82,"? cm",rust)}{label(260,132,"60 cm",teal)}</>],
+  "6/hinh-thang-can-6": ["Khung cửa sổ hình thang cân có hai đáy 80 cm và 120 cm, cạnh bên 50 cm.", ()=><>
+    {path("M108 46 H252 L288 128.5 H72Z",sky,teal,3.5)}
+    {line(83,84,97,90,rust,2.5)}{line(263,90,277,84,rust,2.5)}
+    {label(180,26,"80 cm")}{label(180,150,"120 cm")}{label(52,80,"50 cm",rust,17)}{label(308,80,"50 cm",rust,17)}</>],
+  "6/binh-hanh-thoi-6": ["Con diều hình thoi có hai đường chéo 60 cm và 40 cm vuông góc với nhau.", ()=><>
+    {path("M75 82 L180 12 L285 82 L180 152Z",gold,rust,3)}
+    {line(75,82,285,82,teal,2.5)}{line(180,12,180,152,blue,2.5)}{path("M180 70 H192 V82","none",ink,2)}
+    {label(146,98,"60 cm",teal,17)}{label(210,56,"40 cm",blue,17)}</>],
+  "6/doi-xung-tam-6": ["Cánh quạt có hai đầu A và B, trục O ở giữa, A cách O 15 cm.", ()=><>
+    {path("M180 88 C140 50 80 58 48 88 C80 104 140 108 180 88Z",mint)}{path("M180 88 C220 126 280 118 312 88 C280 72 220 68 180 88Z",mint)}
+    {line(48,88,312,88,guide,1.8,true)}{dot(180,88,7,rust)}{dot(48,88,5,ink)}{dot(312,88,5,ink)}
+    {label(28,88,"A")}{label(332,88,"B")}{label(180,66,"O",rust)}{span(48,180,50,"15 cm")}{span(48,312,152,"AB = ? cm",rust)}</>],
   "6/so-do-goc": ["Một tia chia góc vuông thành góc 37° và góc cần tìm.", rightAngle],
   "6/hinh-deu": ["Bông tuyết có đường bao là lục giác đều, chưa vẽ các trục đối xứng.", ()=><>
     <polygon points={Array.from({length:6},(_,i)=>[180+75*Math.cos(i*Math.PI/3),88+75*Math.sin(i*Math.PI/3)]).join(" ")}

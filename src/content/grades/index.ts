@@ -1,9 +1,9 @@
 import { lop01 } from "./lop01.extended.ts";
 import { lop02 } from "./lop02.extended.ts";
 import { lop03 } from "./lop03.extended.ts";
-import { lop04 } from "./lop04.ts";
-import { lop05 } from "./lop05.ts";
-import { lop06 } from "./lop06.ts";
+import { lop04 } from "./lop04.extended.ts";
+import { lop05 } from "./lop05.extended.ts";
+import { lop06 } from "./lop06.extended.ts";
 import { lop07 } from "./lop07.ts";
 import { lop08 } from "./lop08.ts";
 import { lop09 } from "./lop09.ts";
