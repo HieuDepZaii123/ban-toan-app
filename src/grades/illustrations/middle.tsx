@@ -216,6 +216,21 @@ export const middle: Scenes = {
   "8/phan-thuc": ["Phép chia đều số bánh x² trừ 9 cho x trừ 3 hộp, với x bằng 12.", ()=><>
     {label(107,56,"x² − 9 bánh")}{line(38,88,176,88)}{label(107,119,"x − 3 hộp")}
     {arrow(193,88,222,88)}{label(277,49,"x = 12",rust)}{picture("parcel",277,106,75)}</>],
+  "8/don-thuc-nhieu-bien": ["Bể kính hình hộp có đáy x và 2x đề-xi-mét, cao 3y đề-xi-mét.", ()=><>
+    <g transform="translate(94 150)">{path("M0 0 V-84 H112 V0Z",sky,blue)}{path("M0 -84 L44 -112 H156 L112 -84Z",paper,blue)}{path("M112 0 L156 -28 V-112 L112 -84Z",sky,blue)}</g>
+    {label(150,163,"2x")}{label(241,146,"x")}{label(72,108,"3y",rust)}{label(305,62,"x = 2",teal,20)}{label(305,96,"y = 3",teal,20)}</>],
+  "8/da-thuc-nhieu-bien": ["Buổi sáng bán 3x cộng 2y, buổi chiều bán 4x cộng 6y, với x bằng 30 và y bằng 20.", ()=><>
+    {label(86,34,"Buổi sáng",ink,17)}{badge(86,76,128,"3x + 2y")}{label(180,76,"+",rust,29)}
+    {label(274,34,"Buổi chiều",ink,17)}{badge(274,76,128,"4x + 6y",true)}{label(180,136,"x = 30, y = 20",teal,20)}</>],
+  "8/nhan-da-thuc": ["Tấm bìa chữ nhật có diện tích 6x²y cộng 4xy² và chiều rộng 2xy.", ()=><>
+    {box(100,42,200,110)}{label(200,97,"6x²y + 4xy²")}{label(200,22,"? cm",rust,20)}{label(66,97,"2xy",teal)}</>],
+  "8/pt-cong-tru": ["Hai vòi cùng chảy vào một bể, vòi thứ nhất đầy bể trong 3 giờ, vòi thứ hai trong 6 giờ.", ()=><>
+    {box(120,104,120,48,sky,blue)}{path("M120 72 V152 H240 V72","none",blue,4)}
+    {path("M88 34 H146 V60","none",ink,8)}{path("M272 34 H214 V60","none",ink,8)}{line(146,64,146,104,blue,4)}{line(214,64,214,104,blue,3)}
+    {label(50,34,"3 giờ",rust)}{label(310,34,"6 giờ",rust)}{label(180,128,"? giờ",blue)}</>],
+  "8/pt-nhan-chia": ["Tàu đi x² trừ 25 kilômét trong x cộng 5 phần 2 giờ, với x bằng 25.", ()=><>
+    {picture("train",70,60,84)}{arrow(122,60,326,60,rust,3)}{label(224,38,"x² − 25 (km)",rust)}
+    {label(176,118,"Thời gian:",ink,17)}{label(256,104,"x + 5")}{line(228,118,284,118,ink,2)}{label(256,134,"2")}{label(70,134,"x = 25",teal,20)}</>],
   "8/pt-bac-nhat": ["Tiền taxi gồm phí ban đầu 12 nghìn và 9 nghìn mỗi kilômét, tổng 75 nghìn.", ()=><>
     {picture("taxi",78,80,121)}{span(159,330,61,"75 nghìn")}
     {label(245,94,"12 nghìn")}{label(245,131,"+ 9 nghìn/km",rust)}</>],
@@ -226,6 +241,22 @@ export const middle: Scenes = {
     {box(47,80,37,68,sky,blue)}{box(245,23,69,125,mint)}{dot(75,115,3,ink)}{dot(300,88,5,ink)}
     {label(65,57,"5 cm")}{label(281,87,"?",teal,23)}{arrow(105,107,220,107)}{label(163,78,"1 : 40",teal)}</>],
   "8/pitago": ["Thang dài 5 m là cạnh huyền, chân thang cách tường 3 m. Nền và tường vuông góc.", ()=>ramp(90,120,"3 m","? m","5 m")],
+  "8/dd-gg": ["Gương trên mặt đất cách chân tháp 24 m và cách người 2 m, mắt người cao 1,5 m.", ()=><>
+    {line(20,140,340,140,guide,3)}{line(130,140,60,92,rust,2.5,true)}{line(130,140,296,26,rust,2.5,true)}
+    {line(60,92,60,140,teal,5)}{dot(60,90,6,teal)}{box(284,26,24,114,gold,rust)}{line(116,141,144,141,blue,6)}
+    {label(32,114,"1,5 m",teal,16)}{label(82,160,"2 m")}{label(222,160,"24 m")}{label(328,82,"?",rust,24)}{label(134,160,"Gương",blue,15)}</>],
+  "8/dd-cgc": ["Bàn là có hai chân bắt chéo tại O. Mặt bàn AB dài 40 cm, hai chân chạm đất tại C và D.", ()=><>
+    {line(140,32,240,152,teal,5)}{line(220,32,120,152,teal,5)}{line(128,32,232,32,rust,7)}{line(80,155,280,155,guide,3)}
+    {dot(180,80,5,ink)}{label(200,80,"O")}{label(118,32,"A")}{label(243,32,"B")}{label(254,142,"C")}{label(106,142,"D")}
+    {label(180,14,"40 cm",rust,17)}{label(180,138,"? cm",rust)}{label(302,58,"OA = OB = 30",ink,15)}{label(302,96,"OC = OD = 45",ink,15)}</>],
+  "8/dd-ccc": ["Bản vẽ tam giác cạnh 3, 5, 6 cm và mảnh đất thật đồng dạng có cạnh dài nhất 42 m.", ()=><>
+    <g transform="translate(24 128)">{path("M0 0 L72 0 L26 -24.94Z",mint)}</g>{label(60,146,"6 cm",teal,16)}{label(26,100,"3 cm",teal,16)}{label(84,100,"5 cm",teal,16)}
+    {arrow(112,84,146,84,rust,3)}
+    <g transform="translate(164 128)">{path("M0 0 L168 0 L60.67 -58.19Z",peach,rust)}</g>{label(248,148,"42 m",rust)}{label(248,30,"Chu vi ? m",rust)}</>],
+  "8/dd-ung-dung": ["Cọc cao 2 m có bóng dài 3 m, toà nhà có bóng dài 45 m.", ()=><>
+    {line(16,140,344,140,guide,3)}{line(40,108,40,140,teal,5)}{line(40,108,88,140,gold,2.5,true)}{label(20,122,"2 m",teal,15)}{label(66,158,"3 m",ink,17)}
+    {box(140,34,44,106,peach,rust)}{repeat(6,i=>box(148+16*(i%2),44+28*Math.floor(i/2),10,14,sky,blue))}
+    {line(184,34,343,140,gold,2.5,true)}{line(184,140,343,140,ink,4)}{line(40,140,88,140,ink,4)}{label(264,158,"45 m",ink,17)}{label(120,84,"?",rust,24)}</>],
   "8/binh-hanh": ["Hai đường chéo AC và BD của hình bình hành cắt nhau tại O. AO dài 17 cm.", ()=><>
     {path("M106 35 H307 L254 141 H53Z",mint)}{line(106,35,254,141,blue)}{line(307,35,53,141)}
     {line(106,35,180,88,rust,4)}{dot(180,88,4,ink)}
@@ -233,6 +264,31 @@ export const middle: Scenes = {
     {label(95,78,"17 cm",rust,16)}</>],
   "8/chop-deu": ["Mái chóp vuông đều, cạnh đáy 6 m. Đường cao 5 m hạ từ đỉnh tới tâm đáy.", ()=>pyramid(false)],
   "8/chop-tu-giac-deu": ["Mái chóp có cạnh đáy 8 m, trung đoạn 5 m nối đỉnh với trung điểm cạnh đáy.", ()=>pyramid(true)],
+  "8/hinh-thang-can": ["Mặt cắt con đê là hình thang cân, mặt đê rộng 6 m, chân đê rộng 22 m, sườn dài 10 m.", ()=><>
+    {path("M48 118 L144 46 L216 46 L312 118Z",gold,rust)}{line(144,46,144,118,blue,3,true)}{path("M144 106 H156 V118","none",blue,2)}
+    {span(144,216,34,"6 m")}{label(76,72,"10 m",rust)}{label(284,72,"10 m",rust)}{label(170,84,"? m",blue)}{span(48,312,160,"22 m")}</>],
+  "8/hinh-thoi-dau-hieu": ["Viên gạch hình thoi có hai đường chéo dài 30 cm và 40 cm, vuông góc với nhau.", ()=><>
+    {path("M180 28 L260 88 L180 148 L100 88Z",mint)}{line(180,28,180,148,rust,2.5,true)}{line(100,88,260,88,blue,2.5,true)}{path("M180 78 H190 V88","none",ink,1.8)}
+    {label(180,13,"30 cm",rust,17)}{label(300,88,"40 cm",blue,17)}{label(108,46,"? cm",teal)}</>],
+  "8/hinh-vuong-dau-hieu": ["Mặt bàn hình vuông có đường chéo dài 12 dm.", ()=><>
+    {box(116,24,128,128,gold,rust)}{line(116,152,244,24,ink,3,true)}{label(154,70,"12 dm")}{label(300,88,"? dm²",rust,20)}</>],
+  "8/bieu-do-cot-kep": ["Biểu đồ cột kép: áo bán 12, 18, 15 chiếc, mũ bán 8, 14, 17 chiếc trong ba ngày.", ()=><>
+    {[[12,8],[18,14],[15,17]].map(([a,b],i)=><g key={i}>
+      {box(38+80*i,142-5.4*a!,28,5.4*a!,mint)}{box(66+80*i,142-5.4*b!,28,5.4*b!,peach,rust)}
+      {label(52+80*i,132-5.4*a!,a!,teal,15)}{label(80+80*i,132-5.4*b!,b!,rust,15)}{label(66+80*i,158,"Ngày "+(i+1),ink,15)}</g>)}
+    {line(26,142,272,142)}{box(288,54,16,16,mint)}{label(326,62,"Áo",ink,17)}{box(288,88,16,16,peach,rust)}{label(326,96,"Mũ",ink,17)}</>],
+  "8/bieu-do-doan-thang": ["Biểu đồ đoạn thẳng mực nước sông: 120, 150, 180, 165 cm lúc 6, 9, 12, 15 giờ.", ()=><>
+    {line(44,20,44,142)}{line(44,142,336,142)}
+    {[[82,118],[158,82],[234,46],[310,64]].map(([x,y],i,p)=><g key={i}>{i>0 && line(p[i-1]![0]!,p[i-1]![1]!,x!,y!,blue,3)}
+      {line(x!,y!,x!,142,guide,1.4,true)}{label(x!,158,6+3*i+" giờ",ink,15)}</g>)}
+    {[[82,118,120],[158,82,150],[234,46,180],[310,64,165]].map(([x,y,v])=><g key={v}>{dot(x!,y!,5,rust)}{label(x!,y!-17,v!,rust,16)}</g>)}
+    {label(66,16,"cm",ink,15)}</>],
+  "8/bieu-do-hinh-quat": ["Biểu đồ hình quạt chi tiêu, phần ăn uống có góc ở tâm 150 độ.", ()=><>
+    {dot(110,88,70,mint,ink)}{path("M110 88 L110 18 A70 70 0 0 1 145 148.62Z",gold,ink,2)}{label(142,80,"150°",rust)}
+    {box(210,34,20,20,gold,rust,3)}{label(284,44,"Ăn uống",ink,17)}{box(210,72,20,20,mint,teal,3)}{label(290,82,"Khoản khác",ink,17)}
+    {label(270,130,"Cả tháng 12 triệu",teal,17)}</>],
+  "8/chon-bieu-do": ["Biểu đồ hình quạt tủ sách: truyện 45%, khoa học 30%, còn lại là từ điển.", ()=>
+    pie([45,30,25],["Truyện 45%","Khoa học 30%","Từ điển ?"])],
   "8/chi-phi-in": ["Tổng tiền in 45 nghìn đồng gồm phí cố định 15 nghìn và khoản tính theo trang.", ()=>portion(15,45,"45 nghìn đồng","15 nghìn","500 đ/trang")],
   "8/so-sanh-goi": ["Hai đường biểu diễn chi phí hai gói cước theo số kilômét, cần tìm hoành độ giao điểm.", ()=>
     plot({x:[0,9],y:[0,96],f:x=>30+5*x,second:x=>10+9*x,notes:["30 + 5x","10 + 9x","x = ?"]})],
