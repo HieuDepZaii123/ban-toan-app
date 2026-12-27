@@ -108,10 +108,12 @@ function Figure({ s, marks, planes, turn, label, extra, ball }: { s: Solved; mar
     const q = at(o);
     const ring = Array.from({ length: 49 }, (_, i) => at({ x: o.x + ball.R * Math.cos((i * Math.PI) / 24), y: o.y + ball.R * Math.sin((i * Math.PI) / 24), z: o.z }));
     const top = solidNames.find((n) => n === "S") ?? solidNames[0]!;
+    // Phép chiếu xiên làm đường viền mặt cầu hơi dẹt; vẽ đường tròn đủ lớn để mọi đỉnh nằm trên hoặc trong nó.
+    const outline = Math.max(ball.R * k, ...solidNames.map((n) => Math.hypot(at(R[n]!).x - q.x, at(R[n]!).y - q.y)));
     const t = at(R[top]!);
     return (
       <g className="solid-sphere">
-        <circle cx={q.x} cy={q.y} r={ball.R * k} className="solid-sphere-outline" />
+        <circle cx={q.x} cy={q.y} r={outline} className="solid-sphere-outline" />
         <polyline points={ring.map((p) => `${p.x},${p.y}`).join(" ")} className="solid-sphere-ring" />
         <line x1={q.x} y1={q.y} x2={t.x} y2={t.y} className="solid-sphere-radius" />
         <circle cx={q.x} cy={q.y} r={3.2} className="solid-hot" />
