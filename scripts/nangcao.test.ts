@@ -25,7 +25,7 @@ function prose(where: string, text: string): void {
   }
 }
 
-const university = new Set(cards.filter((card) => card.grade === "university").map((card) => card.id));
+const university = new Set<string>(cards.filter((card) => card.grade === "university").map((card) => card.id));
 assert(allNangCao.length === cards.length, "mỗi chủ đề có bài nâng cao");
 assert(NANG_CAO_IDS.length === allNangCao.length, "load.ts có đủ chủ đề");
 for (const card of cards) assert(allNangCao.some((topic) => topic.id === card.id), `thiếu ${card.id}`);
