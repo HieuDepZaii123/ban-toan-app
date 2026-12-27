@@ -6,6 +6,7 @@
 import { NOTES } from "./solidNotes.ts";
 import { reasoner, type Goal, type Reasoner } from "./solidReasoning.ts";
 import { num } from "./triangleSolver.ts";
+import { circumsphere, type Sphere } from "./solidSphere.ts";
 
 export type P3 = { x: number; y: number; z: number };
 const EPS = 1e-9;
@@ -78,6 +79,16 @@ export function plain(x: number, power: number, symbolic: boolean): string {
   const root = e.q === 1 ? "" : `√${e.q}`;
   let top = `${e.p === 1 && (unit || root) ? "" : e.p}${unit}${root}`;
   if (!top) top = "1";
+  return e.r === 1 ? top : `${top}/${e.r}`;
+}
+
+/** Như plain, nhưng nhân với π và đặt π ngay sau hệ số: 3πa²√2/4. */
+export function plainPi(x: number, power: number, symbolic: boolean): string {
+  const e = exact(x);
+  const unit = symbolic && power ? (power === 1 ? "a" : power === 2 ? "a²" : "a³") : "";
+  if (!e) return `≈ ${String(Number((x * Math.PI).toFixed(3))).replace(".", ",")}${unit}`;
+  if (e.p === 0) return "0";
+  const top = `${e.p === 1 ? "" : e.p}π${unit}${e.q === 1 ? "" : `√${e.q}`}`;
   return e.r === 1 ? top : `${top}/${e.r}`;
 }
 
@@ -667,6 +678,8 @@ export type Solved = {
   steps: string[];
   answers: (Answer | { query: string; error: string })[];
   derived: string[];
+  /** Mặt cầu ngoại tiếp, hoặc lời giải thích vì sao khối không có. */
+  sphere: Sphere | string;
 };
 
 export function solveSolid(shapeId: string, raw: Record<string, string>, mode: string, unit: string, aux: string, queries: string): { ok: true; solved: Solved } | { ok: false; message: string } {
@@ -705,6 +718,13 @@ export function solveSolid(shapeId: string, raw: Record<string, string>, mode: s
     { label: "Diện tích xung quanh", value: plain(lateral, 2, symbolic) },
     { label: "Diện tích toàn phần", value: exact(total) || !exact(lateral) || !exact(total - lateral) ? plain(total, 2, symbolic) : `${plain(total - lateral, 2, symbolic)} + ${plain(lateral, 2, symbolic)}` },
   ];
+  const sphere = circumsphere(shapeId, built, withAux.P, (x, power) => texA(x, power, symbolic));
+  if (typeof sphere !== "string")
+    facts.push(
+      { label: "Bán kính mặt cầu ngoại tiếp", value: plain(sphere.R, 1, symbolic) },
+      { label: "Diện tích mặt cầu", value: plainPi(4 * sphere.R ** 2, 2, symbolic) },
+      { label: "Thể tích khối cầu", value: plainPi((4 * sphere.R ** 3) / 3, 3, symbolic) },
+    );
   const notes = NOTES[shapeId];
   // Đáy hình hộp là hình vuông khi AB = AD: thêm hệ quả hai đường chéo vuông góc.
   const square = shapeId === "hop" && Math.abs(vals.a! - vals.b!) < 1e-9 ? ["AC⊥BD", "A'C'⊥B'D'"] : [];
@@ -717,5 +737,5 @@ export function solveSolid(shapeId: string, raw: Record<string, string>, mode: s
       const a = answer(withAux.P, qq, symbolic, r);
       return typeof a === "string" ? { query: qq, error: a } : a;
     });
-  return { ok: true, solved: { built, P: withAux.P, facts, steps, answers, derived: r?.facts() ?? [] } };
+  return { ok: true, solved: { built, P: withAux.P, facts, steps, answers, derived: r?.facts() ?? [], sphere } };
 }
