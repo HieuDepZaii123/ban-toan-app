@@ -371,11 +371,13 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
     basic: {
       bits: [
         "Ngân sách là cách ghi lại thu nhập và chi tiêu trong một khoảng thời gian.",
+        "Khi mua sắm, coupon là phiếu hoặc mã giảm giá. Nếu dùng mã giảm 10% cho đơn 200.000 đồng và không có phí khác, bạn trả 180.000 đồng. Ghi số tiền thực trả vào mục chi tiêu.",
         "Ví dụ giả định: thu 12 triệu, chi cố định 5,4 triệu, chi thay đổi 3 triệu và dành dụm 2,4 triệu. Còn lại $12-5{,}4-3-2{,}4=1{,}2$ triệu.",
         "Tỉ lệ tiết kiệm trong ví dụ là khoản dành dụm chia cho thu nhập. Đây là bài tập số học, không phải lời khuyên tài chính.",
       ],
       bitsEn: [
         "A budget records income and spending over a chosen period.",
+        "A shopping coupon is a discount voucher or code. With a 10% coupon on a 200,000 VND order and no other fees, record the 180,000 VND you actually spend.",
         "Example assumptions: income is 12 million VND, fixed costs 5.4 million, variable costs 3 million and savings 2.4 million. The remainder is $12-5.4-3-2.4=1.2$ million.",
         "A savings ratio is the amount saved divided by income. This is an arithmetic example, not financial advice.",
       ],
@@ -640,12 +642,14 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
     },
     exam: {
       bits: [
+        "Coupon là khoản lãi trái phiếu trả mỗi kỳ. Với lãi suất coupon cố định, lấy mệnh giá nhân với lãi suất năm rồi chia cho số kỳ trả lãi đều nhau trong năm. Mệnh giá 100 triệu đồng, lãi suất 8%/năm, trả sáu tháng một lần thì mỗi kỳ nhận 4 triệu đồng nếu bên phát hành trả đủ.",
         "Ví dụ. Trái phiếu mệnh giá 100 triệu trả coupon 12 triệu, còn đúng một năm. Nếu lợi suất yêu cầu là 10%, giá hôm nay bằng $112/1.1≈101.82$ triệu. Giá vượt mệnh giá vì coupon cao hơn mức sinh lời yêu cầu trên mệnh giá.",
         "Trái phiếu là một khoản vay: người mua nhận coupon $C$ mỗi kỳ và mệnh giá $F$ khi đáo hạn. Giả sử trả đủ coupon cố định cuối kỳ và gốc khi đáo hạn. Nếu lợi suất mỗi kỳ bằng 0 thì giá là $nC+F$. Khi $r>-1$ và $r≠0$, giá là $P=C\\cdot\\dfrac{1-(1+r)^{-n}}{r}+\\dfrac{F}{(1+r)^n}$.",
         "Ví dụ giả định: $F=100$ triệu, $C=8$ triệu mỗi năm, $n=3$ năm, lãi thị trường $r=10\\%$. Ta có $P\\approx8\\cdot2{,}4869+100\\cdot0{,}7513\\approx95{,}03$ triệu, dưới mệnh giá vì coupon $8\\%$ thấp hơn lãi thị trường $10\\%$.",
         "Giá trái phiếu và lãi suất thị trường nghịch biến: lãi thị trường tăng thì giá giảm. Trái phiếu không trả coupon có giá $F/(1+r)^n$, ví dụ $100/1{,}1^3\\approx75{,}13$ triệu.",
       ],
       bitsEn: [
+        "A bond coupon is the interest paid each period. For a fixed rate, multiply face value by the annual coupon rate and divide by the number of equal payments per year. At 8% a year on 100 million VND, each half-year payment is 4 million VND if the issuer pays in full.",
         "Example. A bond pays a final coupon of 12 million VND plus 100 million principal in one year. At a 10% yield its price is $112/1.1≈101.82$ million, above par because the coupon rate exceeds the yield.",
         "A bond is a loan: the buyer receives a coupon $C$ each period and the face value $F$ at maturity. Assume full payment and fixed end-of-period coupons. At zero yield the price is $nC+F$. For per-period yield $r>-1$ and $r≠0$, the price is $P=C\\cdot\\dfrac{1-(1+r)^{-n}}{r}+\\dfrac{F}{(1+r)^n}$.",
         "Example assumptions: $F=100$ million, $C=8$ million a year, $n=3$ years, market rate $r=10\\%$. Then $P\\approx8\\cdot2.4869+100\\cdot0.7513\\approx95.03$ million, below face value because the 8% coupon is lower than the 10% market rate.",

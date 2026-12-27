@@ -16,7 +16,7 @@ test.each(["tai-chinh", "dinh-gia", "ke-toan", "cau-truc-von"] as const)("lookup
   search("zzzz");
   expect(screen.getByText(/Không tìm thấy/)).toBeVisible();
   search("");
-  expect(screen.getByText("73 thuật ngữ")).toBeVisible();
+  expect(screen.getByText("75 thuật ngữ")).toBeVisible();
 });
 
 test("English glossary supports punctuation in abbreviations", () => {
@@ -101,4 +101,27 @@ test.each(["vi", "en"] as const)("portfolio regression glossary (%s)", lang => {
       expect(within(input.closest("details")!).getByRole("definition")).toHaveTextContent(result);
     }
   }
+});
+
+test.each(["vi", "en"] as const)("coupon search distinguishes interest, rate and discount (%s)", async lang => {
+  setLang(lang);
+  render(<ScienceStudy id="tai-chinh" />);
+  const toggle = screen.getByText(/Tra cứu thuật ngữ tài chính|Financial glossary/);
+  fireEvent.click(toggle);
+  const details = toggle.closest("details")!;
+  fireEvent(details, new Event("toggle"));
+  const book = within(details);
+  const search = book.getByRole("searchbox");
+  fireEvent.change(search, {target: {value: "coupon"}});
+  expect(book.getAllByRole("definition")).toHaveLength(3);
+  for (const [name, value] of [[/Tiền lãi định kỳ của trái phiếu|Bond coupon/, "60"], [/Phiếu giảm giá|Shopping coupon/, "220"]] as const) {
+    const apply = await book.findByRole("button", {name});
+    fireEvent.click(apply);
+    const exercise = within(apply.closest("dd")!);
+    fireEvent.change(exercise.getByRole("textbox"), {target: {value}});
+    fireEvent.click(exercise.getByRole("button", {name: /^(Kiểm tra|Check)$/}));
+    expect(exercise.getByRole("status")).toHaveTextContent(/Chính xác|Correct/);
+  }
+  fireEvent.change(search, {target: {value: "coupon rate"}});
+  expect(book.getByRole("definition")).toHaveTextContent(/6[,.]32%/);
 });

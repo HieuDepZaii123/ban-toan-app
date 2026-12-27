@@ -112,6 +112,16 @@ const bank: Record<string, Application> = {
     vi: ["Mỗi trái phiếu hoàn trả 5 triệu đồng tiền gốc và 0,25 triệu đồng tiền lãi cuối kỳ vào ngày đáo hạn. Nếu bên phát hành trả đủ, 4 trái phiếu mang về tổng cộng bao nhiêu triệu đồng hôm đó?", "Tính tiền gốc và lãi của một trái phiếu trước.", "Mỗi trái phiếu trả $5+0{,}25=5{,}25$ triệu đồng. Bốn trái phiếu trả $4\\cdot5{,}25=21$ triệu đồng."],
     en: ["Each bond pays 5 million VND of principal and a final 0.25 million VND interest payment at maturity. If the issuer pays in full, how much do 4 bonds pay that day in million VND?", "Find the principal plus interest on one bond first.", "Each bond pays $5+0.25=5.25$ million VND. Four bonds pay $4\\cdot5.25=21$ million VND."],
   },
+  "Tiền lãi định kỳ của trái phiếu": {
+    answer: 60,
+    vi: ["Trái phiếu mệnh giá 2 triệu đồng, lãi suất cố định 6%/năm, trả lãi hai kỳ bằng nhau. Nếu mua với giá 1,9 triệu đồng thì mỗi kỳ bạn nhận bao nhiêu nghìn đồng tiền lãi khi bên phát hành trả đủ?", "Tính lãi năm theo mệnh giá rồi chia cho số kỳ trong năm.", "Mệnh giá là 2 000 nghìn đồng. Tiền lãi mỗi kỳ bằng $2000 \\times 0{,}06 / 2 = 60$ nghìn đồng."],
+    en: ["A bond with a face value of 2 million VND pays fixed interest of 6% a year in two equal payments. You buy it for 1.9 million VND. How many thousand VND do you receive each period if the issuer pays in full?", "Apply the annual rate to face value and divide by the number of payments.", "Face value is 2,000 thousand VND. Each payment is $2000 \\times 0.06 / 2 = 60$ thousand VND."],
+  },
+  "Phiếu giảm giá": {
+    answer: 220,
+    vi: ["Đơn hàng 250 nghìn đồng đủ điều kiện dùng coupon giảm 15%, tối đa 30 nghìn đồng. Không có phí khác. Bạn ghi bao nhiêu nghìn đồng vào mục chi tiêu?", "So sánh số tiền giảm theo phần trăm với mức giảm tối đa.", "Mức giảm theo tỷ lệ là $250 \\times 0{,}15 = 37{,}5$ nghìn đồng, vượt mức tối đa 30 nghìn đồng. Số tiền phải trả là $250 - 30 = 220$ nghìn đồng."],
+    en: ["A 250 thousand VND order qualifies for a 15% coupon capped at 30 thousand VND. With no other fees, how many thousand VND do you record as spending?", "Compare the percentage discount with the cap.", "The discount of $250 \\times 0.15 = 37.5$ thousand VND exceeds the cap of 30 thousand VND. You pay $250 - 30 = 220$ thousand VND."],
+  },
   "Lãi suất trái phiếu": {
     answer: 7,
     vi: ["Một trái phiếu mệnh giá 2 triệu đồng được mua với giá 1,9 triệu đồng. Tiền lãi cố định là 140 000 đồng mỗi năm. Lãi suất coupon là bao nhiêu phần trăm mỗi năm?", "Dùng mệnh giá làm mẫu số khi tính lãi suất coupon.", "Đổi mệnh giá ra đồng rồi tính $140000/2000000\\cdot100=7$% mỗi năm. Giá mua không ảnh hưởng đến coupon."],

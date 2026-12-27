@@ -64,3 +64,18 @@ test("closed topics render nothing inside, so the lesson's own practice stays un
   expect(screen.getByText(/Sổ cái, tài khoản chữ T/)).toBeInTheDocument();
   expect(screen.queryByText("Ứng dụng thực tế:")).toBeNull();
 });
+
+
+test("a household budget records interest once and spending after the discount", async () => {
+  render(<ScienceStudy id="tai-chinh" />);
+  const topic = within(await openTopic(/Quản lý tài chính cá nhân bằng toán/));
+  const coupon = topic.getByText(/Coupon trái phiếu là tiền lãi/);
+  expect(coupon).toHaveTextContent("ghi chi 180.000 đồng");
+  expect(coupon).toHaveTextContent("tránh ghi thêm 20.000 đồng vào thu nhập");
+});
+
+test("bond valuation distinguishes a fixed annual rate from each payment", async () => {
+  render(<ScienceStudy id="dinh-gia" />);
+  const topic = within(await openTopic(/Lợi suất đến hạn .*hàm số mũ/));
+  expect(topic.getByText(/Coupon là số tiền lãi từng kỳ/)).toHaveTextContent("4 triệu đồng mỗi kỳ");
+});

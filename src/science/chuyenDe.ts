@@ -35,12 +35,14 @@ export const chuyenDe: ChuyenDe[] = [
     giaiThich: {
       vi: [
         R`Trái phiếu là một chuỗi khoản tiền hẹn trước: tiền lãi định kỳ (coupon) và mệnh giá trả lúc đáo hạn. Lợi suất đến hạn (YTM) là lãi suất $y$ mỗi năm làm tổng giá trị hiện tại của mọi khoản đó đúng bằng giá đang mua.`,
+        R`Coupon là số tiền lãi từng kỳ. Lãi suất coupon cố định cho biết lãi cả năm tính theo mệnh giá. Ví dụ, mệnh giá 100 triệu đồng với lãi suất 8%/năm cho 8 triệu đồng tiền lãi mỗi năm, hay 4 triệu đồng mỗi kỳ nếu chia đều thành hai kỳ. Giá mua thay đổi làm lợi suất thay đổi nhưng số tiền lãi đã cam kết vẫn giữ nguyên.`,
         R`Với trái phiếu không trả lãi, chỉ có một khoản $F$ sau $T$ năm. Giá $P=\frac{F}{(1+y)^T}$ là một hàm mũ theo $T$, nên $y=\left(\frac FP\right)^{1/T}-1$. Nếu tính lãi kép liên tục thì $P=Fe^{-yT}$ và $y=\frac1T\ln\frac FP$.`,
         R`Với trái phiếu có coupon $C$ mỗi năm, $P=\sum_{t=1}^{T}\frac{C}{(1+y)^t}+\frac{F}{(1+y)^T}$. Vế phải giảm khi $y$ tăng, nên phương trình có đúng một nghiệm dương và ta tìm nó bằng cách thử dần hoặc chia đôi khoảng.`,
         R`Giá và lợi suất đi ngược chiều nhau: mua rẻ hơn mệnh giá thì YTM cao hơn lãi coupon, mua đắt hơn mệnh giá thì YTM thấp hơn.`,
       ],
       en: [
         R`A bond is a promised stream of payments: periodic coupons and the face value at maturity. Yield to maturity (YTM) is the annual rate $y$ that makes the present value of all those payments equal to the price paid.`,
+        R`The coupon is the interest payment. The fixed coupon rate gives annual interest as a percentage of face value. At 8% on 100 million VND, the annual interest is 8 million VND, or 4 million VND per payment if split evenly in two. A change in purchase price changes the yield while the promised payments stay fixed.`,
         R`A zero-coupon bond pays a single amount $F$ after $T$ years. Its price $P=\frac{F}{(1+y)^T}$ is exponential in $T$, so $y=\left(\frac FP\right)^{1/T}-1$. With continuous compounding $P=Fe^{-yT}$ and $y=\frac1T\ln\frac FP$.`,
         R`With an annual coupon $C$, $P=\sum_{t=1}^{T}\frac{C}{(1+y)^t}+\frac{F}{(1+y)^T}$. The right side falls as $y$ rises, so there is exactly one positive solution, found by trial or bisection.`,
         R`Price and yield move in opposite directions: buying below face value gives a YTM above the coupon rate, buying above face value gives a lower YTM.`,
@@ -223,6 +225,7 @@ export const chuyenDe: ChuyenDe[] = [
     giaiThich: {
       vi: [
         R`Ngân sách bắt đầu từ một phép trừ: thu nhập trừ các khoản chi cố định và chi linh hoạt, phần còn lại để tiết kiệm. Một cách chia hay được dùng làm điểm xuất phát là 50% cho nhu cầu thiết yếu, 30% cho mong muốn và 20% để tiết kiệm; mỗi người điều chỉnh theo hoàn cảnh của mình.`,
+        R`Khi lập ngân sách, hãy xem coupon xuất hiện ở đâu. Coupon trái phiếu là tiền lãi, ghi vào khoản thu khi nhận được. Coupon mua sắm là phiếu hoặc mã giảm giá. Ví dụ, đơn 200.000 đồng được giảm 15% nhưng tối đa 20.000 đồng. Nếu không có phí khác, ghi chi 180.000 đồng và tránh ghi thêm 20.000 đồng vào thu nhập.`,
         R`Quỹ dự phòng nên đủ trang trải vài tháng chi tiêu thiết yếu, gửi ở nơi rút được nhanh, để một khoản bất ngờ không buộc phải vay lãi cao.`,
         R`Gửi đều $P$ mỗi kỳ với lãi $i$ mỗi kỳ trong $n$ kỳ (cuối kỳ) thì sau cùng có $FV=P\,\frac{(1+i)^n-1}{i}$. Đây là tổng của một cấp số nhân, và phần lãi chồng lãi lớn dần theo thời gian.`,
         R`Vay $L$ trả góp đều trong $n$ kỳ với lãi $i$ mỗi kỳ thì mỗi kỳ trả $A=\frac{L\,i}{1-(1+i)^{-n}}$. Tổng tiền lãi là $nA-L$, nên so sánh các khoản vay bằng tổng tiền phải trả chứ không chỉ bằng số tiền mỗi tháng.`,
@@ -230,6 +233,7 @@ export const chuyenDe: ChuyenDe[] = [
       ],
       en: [
         R`A budget starts with a subtraction: income minus fixed and flexible spending leaves the amount to save. A common starting split is 50% for needs, 30% for wants and 20% for saving; everyone adjusts it to their own situation.`,
+        R`When budgeting, check the context. Record a bond coupon as interest income when received. A shopping coupon reduces spending. For a 200,000 VND order, a 15% discount capped at 20,000 VND leaves 180,000 VND to record as spending if there are no other fees. Counting the discount as income as well would double-count the saving.`,
         R`An emergency fund should cover a few months of essential spending and sit somewhere it can be withdrawn quickly, so a surprise bill does not force a high-interest loan.`,
         R`Saving $P$ each period at rate $i$ per period for $n$ periods (end of period) gives $FV=P\,\frac{(1+i)^n-1}{i}$. This is a geometric series sum, and interest on interest grows over time.`,
         R`Borrowing $L$ repaid in $n$ equal instalments at rate $i$ per period costs $A=\frac{L\,i}{1-(1+i)^{-n}}$ each period. Total interest is $nA-L$, so compare loans by the total repaid, not just the monthly amount.`,
