@@ -895,7 +895,7 @@
  "Ý a đúng, ý b sai, ý c đúng, ý d sai.": "aは正しい、bはまちがい、cは正しい、dはまちがいです。",
  "Hình vuông có $4$ cạnh bằng nhau và $4$ góc vuông. Hình chữ nhật cũng có $4$ góc vuông nhưng chỉ có các cạnh đối bằng nhau, nên không phải hình chữ nhật nào cũng là hình vuông.": "正方形には等しい辺が $4$ つと直角が $4$ つあります。長方形にも直角が $4$ つありますが、等しいのは向かい合う辺だけなので、どの長方形も正方形というわけではありません。",
  "Hình vuông có $4$ cạnh bằng nhau.": "正方形には等しい辺が $4$ つあります。",
- "Hình chữ nhật có $4$ cạnh bằng nhau.": "どの長方形にも等しい辺が $4$ つあります。",
+ "Mọi hình chữ nhật đều có $4$ cạnh bằng nhau.": "どの長方形にも等しい辺が $4$ つあります。",
  "Mọi hình chữ nhật đều là hình vuông.": "どの長方形も正方形です。",
  "Nhiệt độ cho biết vật nóng hay lạnh. Ta đo nhiệt độ bằng nhiệt kế, đơn vị là độ C. Nước đá đang tan có nhiệt độ $0$ độ C, nước đang sôi có nhiệt độ $100$ độ C. Nhiệt độ càng cao thì vật càng nóng.": "温度は、ものの熱さや冷たさを表します。温度計ではかり、単位は度（セ氏）です。とけている氷は $0$ 度、ふっとうしている水は $100$ 度です。温度が高いほど、ものは熱くなります。",
  "Nhiệt kế đo mức nóng lạnh bằng số, số càng lớn thì vật càng nóng. Nóng lên thì số đo tăng nên cộng, lạnh đi thì số đo giảm nên trừ.": "温度計は熱さや冷たさを数で表し、数が大きいほど熱いです。あつくなると目もりが上がるのでたし、寒くなると目もりが下がるので引きます。",

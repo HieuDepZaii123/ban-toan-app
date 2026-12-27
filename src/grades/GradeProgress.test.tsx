@@ -12,22 +12,23 @@ async function practice() {
 }
 
 test("a lesson with only written work needs explicit review for each answer", async () => {
-  localStorage.setItem(key, JSON.stringify(["5/nhan-thap-phan"]));
+  const before = ["5/khai-niem-thap-phan", "5/hang-thap-phan", "5/nhan-thap-phan"];
+  localStorage.setItem(key, JSON.stringify(before));
   renderAt("/kien-thuc/5/lam-tron", <GradeDesk />);
   const drills = await practice();
   expect(drills.queryByText(/Chấm đúng/)).toBeNull();
   expect(drills.queryByText("Tôi đã đối chiếu lời giải")).toBeNull();
   for (const reveal of drills.getAllByText("Xem đáp án")) {
     fireEvent.click(reveal);
-    expect(readDone()).toEqual(["5/nhan-thap-phan"]);
+    expect(readDone()).toEqual(before);
     fireEvent.click(drills.getByText("Tôi đã đối chiếu lời giải"));
   }
   expect(drills.getByText("4/4")).toBeVisible();
-  expect(readDone()).toEqual(["5/nhan-thap-phan", "5/lam-tron"]);
+  expect(readDone()).toEqual([...before, "5/lam-tron"]);
   fireEvent.click(screen.getByText("Về các bài lớp 5"));
   const resume = await screen.findByRole("link", { name: /Học tiếp/ });
   expect(resume).toHaveAttribute("href", "/kien-thuc/5/mot-phan-tram");
-  expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "2");
+  expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "4");
 });
 
 test("revealing a graded answer earns no credit, and retries preserve the last correct value", async () => {
