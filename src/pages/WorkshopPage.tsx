@@ -22,6 +22,7 @@ const SymmetryStudio = lazy(() => import("../workshop/SymmetryStudio.tsx").then(
 const TriangleSolver = lazy(() => import("../workshop/TriangleSolver.tsx").then(m => ({ default: m.TriangleSolver })));
 const CircleSolver = lazy(() => import("../workshop/CircleSolver.tsx").then(m => ({ default: m.CircleSolver })));
 const QuadSolver = lazy(() => import("../workshop/QuadSolver.tsx").then(m => ({ default: m.QuadSolver })));
+const CoordSolver = lazy(() => import("../workshop/CoordSolver.tsx").then(m => ({ default: m.CoordSolver })));
 const Challenges = lazy(() => import("../workshop/Challenges.tsx").then(m => ({ default: m.Challenges })));
 
 const areas = [
@@ -66,6 +67,7 @@ const areas = [
       { label: ["Giải tam giác", "Solve a triangle"], id: "giai-tam-giac", View: TriangleSolver },
       { label: ["Dây cung và hình quạt", "Chords and sectors"], id: "day-cung", View: CircleSolver },
       { label: ["Tứ giác đặc biệt", "Special quadrilaterals"], id: "tu-giac", View: QuadSolver },
+      { label: ["Tọa độ Oxy", "Coordinates"], id: "toa-do", View: CoordSolver },
       { label: ["Đường tròn ngoại tiếp", "Circumcircle"], id: "ngoai-tiep", View: CircleTask },
       { label: ["Các tâm tam giác", "Triangle centers"], id: "tam-giac", View: Centers },
       { label: ["Thử thách thước và compa", "Ruler and compass"], id: "thu-thach", View: Challenges },
