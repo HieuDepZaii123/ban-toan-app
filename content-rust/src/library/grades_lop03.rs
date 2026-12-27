@@ -62,7 +62,7 @@ pub(super) static LOP03: Node = Object(&[
                 Object(&[
                     ("id", Text("lam-tron-3")),
                     ("title", Text("Làm tròn số")),
-                    ("summary", Text("Làm tròn đến một hàng: nhìn chữ số ngay bên phải hàng đó. Từ $5$ trở lên thì tăng chữ số của hàng làm tròn. Nhỏ hơn $5$ thì giữ nguyên.")),
+                    ("summary", Text("Muốn làm tròn đến một hàng, nhìn chữ số ngay bên phải hàng đó. Từ $5$ trở lên thì tăng chữ số của hàng làm tròn. Nhỏ hơn $5$ thì giữ nguyên. Thay các chữ số bên phải hàng làm tròn bằng $0$.")),
                     ("examples", List(&[
                         Object(&[
                             ("prompt", Text("Làm tròn $46$ và $23$ đến hàng chục.")),
@@ -101,6 +101,14 @@ pub(super) static LOP03: Node = Object(&[
                             ("answer", Text("Kết quả là $70$.")),
                             ("checks", List(&[Object(&[("expr", Text("round(74,-1)")), ("expect", Text("70"))])])),
                             ("why", Text("Chữ số đơn vị là $4$, nên số tròn chục gần nhất theo quy tắc này là $70$.")),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Làm tròn $46\\,720$ đến hàng nghìn.")),
+                            ("answer", Text("Kết quả là $47\\,000$.")),
+                            ("checks", List(&[
+                                Object(&[("expr", Text("round(46720,-3)")), ("expect", Text("47000"))]),
+                            ])),
+                            ("why", Text("Hàng trăm là $7$ nên tăng hàng nghìn từ $6$ lên $7$ và thay ba chữ số bên phải bằng $0$.")),
                         ]),
                     ])),
                     ("titleEn", Text("Rounding numbers")),
@@ -156,6 +164,63 @@ pub(super) static LOP03: Node = Object(&[
                         ]),
                     ])),
                     ("titleEn", Text("Roman numerals")),
+                    ("figure", Undefined),
+                    ("topicId", Undefined),
+                    ("whyTrue", Undefined),
+                    ("pitfalls", Undefined),
+                    ("dataNote", Undefined),
+                    ("widget", Undefined),
+                ]),
+                Object(&[
+                    ("id", Text("cong-tru-100000")),
+                    ("title", Text("Cộng và trừ trong phạm vi 100 000")),
+                    ("summary", Text("Đặt các chữ số cùng hàng thẳng cột. Tính từ hàng đơn vị sang trái, nhớ khi cộng và đổi một đơn vị hàng cao hơn khi trừ cần mượn.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Tính $26845+15736$.")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Cộng hàng đơn vị: $5+6=11$, viết một nhớ một.")),
+                                    ("why", Text("Mười đơn vị đổi thành một chục.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Cộng hàng chục: $4+3+1=8$. Cộng hàng trăm: $8+7=15$, viết năm nhớ một.")),
+                                    ("why", Text("Mười trăm đổi thành một nghìn.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Cộng hàng nghìn: $6+5+1=12$, viết hai nhớ một. Cộng hàng chục nghìn: $2+1+1=4$.")),
+                                    ("why", Text("Ghép các chữ số kết quả theo đúng thứ tự hàng.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Tổng bằng $42581$.")),
+                            ("checks", List(&[Object(&[("expr", Text("26845+15736")), ("expect", Text("42581"))])])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Tính $23500+12400$.")),
+                            ("answer", Text("Tổng bằng $35900$.")),
+                            ("checks", List(&[Object(&[("expr", Text("23500+12400")), ("expect", Text("35900"))])])),
+                            ("why", Text("Cộng từng hàng từ phải sang trái.")),
+                            ("stars", Int(1)),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Tính $42000-17500$.")),
+                            ("answer", Text("Hiệu bằng $24500$.")),
+                            ("checks", List(&[Object(&[("expr", Text("42000-17500")), ("expect", Text("24500"))])])),
+                            ("why", Text("Đổi đơn vị ở hàng cao hơn khi chữ số hàng đang trừ không đủ.")),
+                            ("stars", Int(2)),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Kho có $25000$ quyển vở, nhận thêm $12000$ quyển rồi xuất $8500$ quyển. Kho còn bao nhiêu quyển?")),
+                            ("answer", Text("Kho còn $28500$ quyển.")),
+                            ("checks", List(&[Object(&[("expr", Text("25000+12000-8500")), ("expect", Text("28500"))])])),
+                            ("why", Text("Tính số vở sau khi nhận thêm rồi trừ số vở đã xuất.")),
+                            ("stars", Int(3)),
+                            ("hints", List(&[Text("Số vở đã xuất phải bớt khỏi số vở có sau khi nhận thêm.")])),
+                        ]),
+                    ])),
+                    ("titleEn", Text("Addition and subtraction to 100 000")),
                     ("figure", Undefined),
                     ("topicId", Undefined),
                     ("whyTrue", Undefined),
@@ -543,6 +608,127 @@ pub(super) static LOP03: Node = Object(&[
                     ("dataNote", Undefined),
                     ("widget", Undefined),
                 ]),
+                Object(&[
+                    ("id", Text("bieu-thuc-3")),
+                    ("title", Text("Tính giá trị biểu thức")),
+                    ("summary", Text("Thực hiện phép nhân và chia trước phép cộng và trừ. Nếu có dấu ngoặc thì tính trong ngoặc trước. Các phép tính cùng mức ưu tiên được thực hiện từ trái sang phải.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Tính $24+6\\times 3$.")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Tính tích $6\\times 3=18$.")),
+                                    ("why", Text("Biểu thức không có dấu ngoặc nên ta nhân trước khi cộng.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Cộng $24+18=42$.")),
+                                    ("why", Text("Thay tích vừa tính bằng $18$ thì chỉ còn phép cộng.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Kết quả bằng $42$.")),
+                            ("checks", List(&[Object(&[("expr", Text("24+6*3")), ("expect", Text("42"))])])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Tính $12+4\\times 5$.")),
+                            ("answer", Text("Kết quả bằng $32$.")),
+                            ("checks", List(&[Object(&[("expr", Text("12+4*5")), ("expect", Text("32"))])])),
+                            ("why", Text("Nhân bốn với năm trước rồi cộng thêm mười hai.")),
+                            ("stars", Int(1)),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Tính $(12+4)\\times 5$.")),
+                            ("answer", Text("Kết quả bằng $80$.")),
+                            ("checks", List(&[Object(&[("expr", Text("(12+4)*5")), ("expect", Text("80"))])])),
+                            ("why", Text("Tính tổng trong ngoặc trước rồi nhân với năm.")),
+                            ("stars", Int(2)),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Có ba hộp, mỗi hộp tám bút và thêm năm bút rời. Có tất cả bao nhiêu bút?")),
+                            ("answer", Text("Có tất cả $29$ bút.")),
+                            ("checks", List(&[Object(&[("expr", Text("3*8+5")), ("expect", Text("29"))])])),
+                            ("why", Text("Nhân số hộp với số bút mỗi hộp rồi cộng số bút rời.")),
+                            ("stars", Int(3)),
+                            ("hints", List(&[Text("Tính số bút trong ba hộp trước, chưa tính bút rời.")])),
+                        ]),
+                    ])),
+                    ("titleEn", Text("Evaluating expressions")),
+                    ("figure", Undefined),
+                    ("topicId", Undefined),
+                    ("whyTrue", Undefined),
+                    ("pitfalls", Undefined),
+                    ("dataNote", Undefined),
+                    ("widget", Undefined),
+                ]),
+                Object(&[
+                    ("id", Text("nhan-chia-100000")),
+                    ("title", Text("Nhân và chia số có nhiều chữ số cho số có một chữ số")),
+                    ("summary", Text("Khi nhân, tính từ hàng đơn vị sang trái và nhớ nếu cần. Khi chia, tính từ hàng cao nhất sang phải, hạ lần lượt từng chữ số.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Tính $12345\\times 3$.")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Nhân hàng đơn vị: $5\\times3=15$, viết năm nhớ một. Nhân hàng chục: $4\\times3+1=13$, viết ba nhớ một.")),
+                                    ("why", Text("Mỗi mười đơn vị đổi thành một đơn vị ở hàng bên trái.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Nhân hàng trăm: $3\\times3+1=10$, viết không nhớ một. Nhân hàng nghìn: $2\\times3+1=7$, hàng chục nghìn: $1\\times3=3$.")),
+                                    ("why", Text("Ghép các chữ số từ trái sang phải để đọc kết quả.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Tích bằng $37035$.")),
+                            ("checks", List(&[Object(&[("expr", Text("12345*3")), ("expect", Text("37035"))])])),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Tính $86424:4$.")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Lấy tám chia bốn được hai. Hạ sáu, chia bốn được một, dư hai.")),
+                                    ("why", Text("Bắt đầu chia từ hàng chục nghìn.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Hạ bốn được hai mươi tư, chia bốn được sáu. Hạ hai, chia bốn được không, dư hai. Hạ bốn được hai mươi tư, chia bốn được sáu.")),
+                                    ("why", Text("Viết cả chữ số không ở thương để giữ đúng giá trị hàng.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Thương bằng $21606$.")),
+                            ("checks", List(&[Object(&[("expr", Text("86424/4")), ("expect", Text("21606"))])])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Tính $12034\\times2$.")),
+                            ("answer", Text("Tích bằng $24068$.")),
+                            ("checks", List(&[Object(&[("expr", Text("12034*2")), ("expect", Text("24068"))])])),
+                            ("why", Text("Nhân lần lượt từng chữ số với hai, bắt đầu từ hàng đơn vị.")),
+                            ("stars", Int(1)),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Tính $72515:5$.")),
+                            ("answer", Text("Thương bằng $14503$.")),
+                            ("checks", List(&[Object(&[("expr", Text("72515/5")), ("expect", Text("14503"))])])),
+                            ("why", Text("Chia từ trái sang phải và giữ chữ số không ở hàng chục của thương.")),
+                            ("stars", Int(2)),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Ba kho mỗi kho có $12450$ kilôgam gạo. Chia đều toàn bộ gạo cho năm điểm nhận. Mỗi điểm nhận bao nhiêu kilôgam?")),
+                            ("answer", Text("Mỗi điểm nhận $7470$ kilôgam.")),
+                            ("checks", List(&[Object(&[("expr", Text("3*12450/5")), ("expect", Text("7470"))])])),
+                            ("why", Text("Tính tổng khối lượng ba kho rồi chia đều cho năm điểm nhận.")),
+                            ("stars", Int(3)),
+                            ("hints", List(&[Text("Gộp gạo của cả ba kho rồi mới chia thành năm phần bằng nhau.")])),
+                        ]),
+                    ])),
+                    ("titleEn", Text("Multiplication and division to 100 000")),
+                    ("figure", Undefined),
+                    ("topicId", Undefined),
+                    ("whyTrue", Undefined),
+                    ("pitfalls", Undefined),
+                    ("dataNote", Undefined),
+                    ("widget", Undefined),
+                ]),
             ])),
             ("titleEn", Text("Multiplication and division")),
         ]),
@@ -656,7 +842,7 @@ pub(super) static LOP03: Node = Object(&[
         ]),
         Object(&[
             ("id", Text("do")),
-            ("title", Text("Đơn vị đo và chu vi")),
+            ("title", Text("Đo độ dài, chu vi, diện tích và thời gian")),
             ("lessons", List(&[
                 Object(&[
                     ("id", Text("don-vi-do")),
@@ -736,8 +922,8 @@ pub(super) static LOP03: Node = Object(&[
                             ("why", Text("Hình vuông có bốn cạnh bằng nhau. Chu vi bằng bốn lần một cạnh.")),
                         ]),
                         Object(&[
-                            ("prompt", Text("Hình chữ nhật dài $9$ và rộng $2$ có diện tích bằng bao nhiêu?")),
-                            ("answer", Text("Diện tích bằng $18$.")),
+                            ("prompt", Text("Hình chữ nhật dài $9$ xentimét và rộng $2$ xentimét có diện tích bằng bao nhiêu?")),
+                            ("answer", Text("Diện tích bằng $18$ xentimét vuông.")),
                             ("checks", List(&[Object(&[("expr", Text("9*2")), ("expect", Text("18"))])])),
                             ("why", Text("Diện tích là số ô vuông phủ kín hình, tính bằng dài nhân rộng.")),
                         ]),
@@ -756,12 +942,228 @@ pub(super) static LOP03: Node = Object(&[
                     ("dataNote", Undefined),
                     ("widget", Undefined),
                 ]),
+                Object(&[
+                    ("id", Text("dien-tich-3")),
+                    ("title", Text("Diện tích hình chữ nhật và hình vuông")),
+                    ("summary", Text("Mỗi ô vuông cạnh một xentimét có diện tích một xentimét vuông. Đo hai cạnh của hình chữ nhật cùng đơn vị rồi nhân chiều dài với chiều rộng. Với hình vuông, nhân độ dài một cạnh với chính nó.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Hình chữ nhật dài sáu xentimét, rộng bốn xentimét. Tính diện tích.")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Mỗi hàng có sáu ô vuông cạnh một xentimét.")),
+                                    ("why", Text("Mỗi ô chiếm một xentimét dọc theo cạnh dài sáu xentimét.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Có bốn hàng nên tính $6\\times4=24$.")),
+                                    ("why", Text("Chiều rộng bốn xentimét vừa đủ cho bốn hàng ô vuông giống nhau.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Diện tích bằng $24$ xentimét vuông.")),
+                            ("checks", List(&[Object(&[("expr", Text("6*4")), ("expect", Text("24"))])])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Hình vuông cạnh năm xentimét có diện tích bao nhiêu xentimét vuông?")),
+                            ("answer", Text("Diện tích bằng $25$ xentimét vuông.")),
+                            ("checks", List(&[Object(&[("expr", Text("5*5")), ("expect", Text("25"))])])),
+                            ("why", Text("Hình vuông có chiều dài và chiều rộng đều bằng năm xentimét.")),
+                            ("stars", Int(1)),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Hình chữ nhật dài tám xentimét, rộng ba xentimét có diện tích bao nhiêu xentimét vuông?")),
+                            ("answer", Text("Diện tích bằng $24$ xentimét vuông.")),
+                            ("checks", List(&[Object(&[("expr", Text("8*3")), ("expect", Text("24"))])])),
+                            ("why", Text("Nhân chiều dài với chiều rộng để đếm số ô vuông.")),
+                            ("stars", Int(2)),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Hai hình vuông cạnh ba xentimét không chồng lên nhau. Tổng diện tích bằng bao nhiêu xentimét vuông?")),
+                            ("answer", Text("Tổng diện tích bằng $18$ xentimét vuông.")),
+                            ("checks", List(&[Object(&[("expr", Text("2*3*3")), ("expect", Text("18"))])])),
+                            ("why", Text("Tính diện tích một hình vuông rồi nhân đôi kết quả.")),
+                            ("stars", Int(3)),
+                            ("hints", List(&[Text("Đếm số ô vuông trong một hình rồi tính cho cả hai hình.")])),
+                        ]),
+                    ])),
+                    ("titleEn", Text("Area of rectangles and squares")),
+                    ("figure", Text("rect")),
+                    ("topicId", Undefined),
+                    ("whyTrue", Undefined),
+                    ("pitfalls", Undefined),
+                    ("dataNote", Undefined),
+                    ("widget", Undefined),
+                ]),
+                Object(&[
+                    ("id", Text("thoi-gian-3")),
+                    ("title", Text("Đọc giờ và tính thời gian")),
+                    ("summary", Text("Một giờ có sáu mươi phút. Có thể đếm số phút từ thời điểm bắt đầu đến thời điểm kết thúc.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Buổi đọc sách bắt đầu lúc tám giờ mười phút và kết thúc lúc tám giờ bốn mươi phút. Buổi đọc kéo dài bao nhiêu phút?")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Cả hai mốc đều tính từ tám giờ.")),
+                                    ("why", Text("Cả hai mốc đều sau tám giờ và trước chín giờ.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Thời gian đọc sách là $40-10=30$ phút.")),
+                                    ("why", Text("Bỏ mười phút trước lúc bắt đầu ra khỏi bốn mươi phút kể từ tám giờ.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Buổi đọc kéo dài $30$ phút.")),
+                            ("checks", List(&[Object(&[("expr", Text("40-10")), ("expect", Text("30"))])])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Hai giờ bằng bao nhiêu phút?")),
+                            ("answer", Text("Hai giờ bằng $120$ phút.")),
+                            ("checks", List(&[Object(&[("expr", Text("2*60")), ("expect", Text("120"))])])),
+                            ("why", Text("Mỗi giờ có sáu mươi phút nên nhân hai với sáu mươi.")),
+                            ("stars", Int(1)),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Từ chín giờ bốn mươi lăm đến mười giờ mười lăm là bao nhiêu phút?")),
+                            ("answer", Text("Khoảng thời gian này dài $30$ phút.")),
+                            ("checks", List(&[Object(&[("expr", Text("60-45+15")), ("expect", Text("30"))])])),
+                            ("why", Text("Từ chín giờ bốn mươi lăm đến mười giờ là $15$ phút. Cộng thêm $15$ phút nữa được $30$ phút.")),
+                            ("stars", Int(2)),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Một tiết học kéo dài ba mươi lăm phút và nghỉ mười phút. Tổng thời gian bằng bao nhiêu phút?")),
+                            ("answer", Text("Tổng thời gian bằng $45$ phút.")),
+                            ("checks", List(&[Object(&[("expr", Text("35+10")), ("expect", Text("45"))])])),
+                            ("why", Text("Cộng thời gian học với thời gian nghỉ để tìm tổng số phút.")),
+                            ("stars", Int(3)),
+                            ("hints", List(&[Text("Hai khoảng thời gian nối tiếp nhau và đều tính bằng phút.")])),
+                        ]),
+                    ])),
+                    ("titleEn", Text("Reading clocks and elapsed time")),
+                    ("figure", Text("clock")),
+                    ("topicId", Undefined),
+                    ("whyTrue", Undefined),
+                    ("pitfalls", Undefined),
+                    ("dataNote", Undefined),
+                    ("widget", Undefined),
+                ]),
             ])),
-            ("titleEn", Text("Units of measurement and perimeter")),
+            ("titleEn", Text("Length, perimeter, area and time")),
+        ]),
+        Object(&[
+            ("id", Text("dai-luong-3")),
+            ("title", Text("Khối lượng và dung tích")),
+            ("lessons", List(&[
+                Object(&[
+                    ("id", Text("khoi-luong-3")),
+                    ("title", Text("Gam và kilôgam")),
+                    ("summary", Text("Một kilôgam bằng một nghìn gam. Đổi về cùng đơn vị trước khi cộng hoặc trừ.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Một túi gạo nặng hai kilôgam và một túi nặng năm trăm gam. Cả hai nặng bao nhiêu gam?")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Đổi hai kilôgam thành $2000$ gam.")),
+                                    ("why", Text("Mỗi kilôgam có một nghìn gam, nên hai kilôgam có hai nghìn gam.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Cộng $2000+500=2500$ gam.")),
+                                    ("why", Text("Cả hai túi đã được tính bằng gam nên có thể cộng trực tiếp.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Hai túi nặng tất cả $2500$ gam.")),
+                            ("checks", List(&[Object(&[("expr", Text("2000+500")), ("expect", Text("2500"))])])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Ba kilôgam bằng bao nhiêu gam?")),
+                            ("answer", Text("Ba kilôgam bằng $3000$ gam.")),
+                            ("checks", List(&[Object(&[("expr", Text("3*1000")), ("expect", Text("3000"))])])),
+                            ("why", Text("Mỗi kilôgam bằng một nghìn gam.")),
+                            ("stars", Int(1)),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Một túi nặng tám trăm gam, lấy ra hai trăm gam. Còn bao nhiêu gam?")),
+                            ("answer", Text("Trong túi còn $600$ gam.")),
+                            ("checks", List(&[Object(&[("expr", Text("800-200")), ("expect", Text("600"))])])),
+                            ("why", Text("Lấy khối lượng ban đầu trừ khối lượng đã lấy.")),
+                            ("stars", Int(2)),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Hai túi mỗi túi nặng năm trăm gam. Tổng khối lượng bằng bao nhiêu kilôgam?")),
+                            ("answer", Text("Hai túi nặng $1$ kilôgam.")),
+                            ("checks", List(&[Object(&[("expr", Text("2*500/1000")), ("expect", Text("1"))])])),
+                            ("why", Text("Hai túi nặng một nghìn gam, bằng một kilôgam.")),
+                            ("stars", Int(3)),
+                            ("hints", List(&[Text("Gộp hai túi rồi đổi từ gam sang kilôgam.")])),
+                        ]),
+                    ])),
+                    ("titleEn", Text("Grams and kilograms")),
+                    ("figure", Undefined),
+                    ("topicId", Undefined),
+                    ("whyTrue", Undefined),
+                    ("pitfalls", Undefined),
+                    ("dataNote", Undefined),
+                    ("widget", Undefined),
+                ]),
+                Object(&[
+                    ("id", Text("dung-tich-3")),
+                    ("title", Text("Lít và mililít")),
+                    ("summary", Text("Một lít bằng một nghìn mililít. Đổi về cùng đơn vị trước khi tính.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Một bình có một lít nước, rót ra hai trăm mililít. Còn bao nhiêu mililít?")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Đổi một lít thành $1000$ mililít.")),
+                                    ("why", Text("Một lít gồm một nghìn mililít.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Tính $1000-200=800$ mililít.")),
+                                    ("why", Text("Lấy lượng nước ban đầu trừ lượng đã rót.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Còn $800$ mililít.")),
+                            ("checks", List(&[Object(&[("expr", Text("1000-200")), ("expect", Text("800"))])])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Hai lít bằng bao nhiêu mililít?")),
+                            ("answer", Text("Bằng $2000$ mililít.")),
+                            ("checks", List(&[Object(&[("expr", Text("2*1000")), ("expect", Text("2000"))])])),
+                            ("why", Text("Mỗi lít bằng một nghìn mililít.")),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Hai cốc chứa lần lượt hai trăm và ba trăm mililít. Tổng là bao nhiêu mililít?")),
+                            ("answer", Text("Bằng $500$ mililít.")),
+                            ("checks", List(&[Object(&[("expr", Text("200+300")), ("expect", Text("500"))])])),
+                            ("why", Text("Cộng hai lượng nước cùng đơn vị.")),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Có một lít nước chia đều vào bốn cốc. Mỗi cốc có bao nhiêu mililít?")),
+                            ("answer", Text("Mỗi cốc có $250$ mililít.")),
+                            ("checks", List(&[Object(&[("expr", Text("1000/4")), ("expect", Text("250"))])])),
+                            ("why", Text("Đổi một lít thành một nghìn mililít rồi chia đều cho bốn.")),
+                            ("hints", List(&[Text("Một lít có bao nhiêu mililít? Chia lượng đó làm bốn phần bằng nhau.")])),
+                        ]),
+                    ])),
+                    ("titleEn", Text("Litres and millilitres")),
+                    ("figure", Undefined),
+                    ("topicId", Undefined),
+                    ("whyTrue", Undefined),
+                    ("pitfalls", Undefined),
+                    ("dataNote", Undefined),
+                    ("widget", Undefined),
+                ]),
+            ])),
+            ("titleEn", Text("Mass and capacity")),
         ]),
         Object(&[
             ("id", Text("hinh-3")),
-            ("title", Text("Trung điểm, hình tròn và bảng số liệu")),
+            ("title", Text("Trung điểm, hình tròn, góc và bảng số liệu")),
             ("lessons", List(&[
                 Object(&[
                     ("id", Text("trung-diem")),
@@ -858,7 +1260,7 @@ pub(super) static LOP03: Node = Object(&[
                 Object(&[
                     ("id", Text("bang-so-lieu")),
                     ("title", Text("Bảng số liệu")),
-                    ("summary", Text("Bảng số liệu xếp số theo hàng và cột. Muốn biết cả bảng thì cộng các số. Ô lớn nhất là số lớn nhất trong bảng.")),
+                    ("summary", Text("Bảng số liệu xếp số theo hàng và cột. Muốn tìm tổng số lượng của các nhóm không trùng nhau và cùng đơn vị thì cộng các số tương ứng. Khi so sánh, chỉ xét các ô cùng loại và cùng đơn vị.")),
                     ("examples", List(&[
                         Object(&[
                             ("prompt", Text("Ba lớp có $20$, $25$ và $30$ bạn. Cả ba lớp có bao nhiêu bạn, và lớp nào đông nhất?")),
@@ -907,8 +1309,61 @@ pub(super) static LOP03: Node = Object(&[
                     ("dataNote", Undefined),
                     ("widget", Undefined),
                 ]),
+                Object(&[
+                    ("id", Text("goc-vuong-3")),
+                    ("title", Text("Góc vuông và góc không vuông")),
+                    ("summary", Text("Dùng ê ke để nhận biết góc vuông: đặt đỉnh góc vuông của ê ke trùng đỉnh góc cần kiểm tra, rồi so hai cạnh.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Một hình chữ nhật có bao nhiêu góc vuông?")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Dùng ê ke kiểm tra từng góc của hình chữ nhật.")),
+                                    ("why", Text("Hai cạnh của ê ke phải lần lượt nằm dọc theo hai cạnh của góc cần kiểm tra.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Đếm được bốn góc vuông.")),
+                                    ("why", Text("Ở cả bốn đỉnh, hai cạnh của hình đều khớp với hai cạnh góc vuông của ê ke.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Hình chữ nhật có $4$ góc vuông.")),
+                            ("checks", List(&[Object(&[("expr", Text("4*1")), ("expect", Text("4"))])])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Một hình vuông có bao nhiêu góc vuông?")),
+                            ("answer", Text("Hình vuông có $4$ góc vuông.")),
+                            ("checks", List(&[Object(&[("expr", Text("4*1")), ("expect", Text("4"))])])),
+                            ("why", Text("Mỗi góc của hình vuông đều khớp với góc vuông của ê ke.")),
+                            ("stars", Int(1)),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Hai hình chữ nhật rời nhau có tất cả bao nhiêu góc vuông?")),
+                            ("answer", Text("Hai hình có $8$ góc vuông.")),
+                            ("checks", List(&[Object(&[("expr", Text("2*4")), ("expect", Text("8"))])])),
+                            ("why", Text("Mỗi hình có bốn góc vuông.")),
+                            ("stars", Int(2)),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Một hình có ba góc, trong đó chỉ một góc vuông. Có bao nhiêu góc không vuông?")),
+                            ("answer", Text("Có $2$ góc không vuông.")),
+                            ("checks", List(&[Object(&[("expr", Text("3-1")), ("expect", Text("2"))])])),
+                            ("why", Text("Lấy tổng số góc trừ số góc vuông.")),
+                            ("stars", Int(3)),
+                            ("hints", List(&[Text("Bớt góc vuông khỏi tổng số góc của hình.")])),
+                        ]),
+                    ])),
+                    ("titleEn", Text("Right and non-right angles")),
+                    ("figure", Text("angle")),
+                    ("topicId", Undefined),
+                    ("whyTrue", Undefined),
+                    ("pitfalls", Undefined),
+                    ("dataNote", Undefined),
+                    ("widget", Undefined),
+                ]),
             ])),
-            ("titleEn", Text("Midpoints, circles and data tables")),
+            ("titleEn", Text("Midpoints, circles, angles and data tables")),
         ]),
         Object(&[
             ("id", Text("kha-nang")),
@@ -917,7 +1372,7 @@ pub(super) static LOP03: Node = Object(&[
                 Object(&[
                     ("id", Text("chan-chan")),
                     ("title", Text("Chắc chắn, có thể và không thể")),
-                    ("summary", Text("Số liệu giả định. Một việc chắc chắn xảy ra khi mọi kết quả đều thuận. Một việc không thể xảy ra khi không có kết quả thuận nào. Còn lại là việc có thể xảy ra.")),
+                    ("summary", Text("Khi rút một viên từ túi chỉ có bi đỏ, ta chắc chắn lấy được bi đỏ và không thể lấy được bi xanh. Nếu có cả hai màu, ta có thể lấy được bi xanh.")),
                     ("examples", List(&[
                         Object(&[
                             ("prompt", Text("Túi chỉ có $5$ viên bi đỏ. Rút một viên. Việc được bi đỏ thuộc loại nào? Việc được bi xanh thuộc loại nào?")),
@@ -969,7 +1424,7 @@ pub(super) static LOP03: Node = Object(&[
                 Object(&[
                     ("id", Text("so-kha-nang")),
                     ("title", Text("So sánh hai khả năng")),
-                    ("summary", Text("Số liệu giả định. Khi rút ngẫu nhiên một viên, việc nào có nhiều viên thuận hơn thì dễ xảy ra hơn.")),
+                    ("summary", Text("Khi các viên bi cùng kích thước được trộn đều trong túi, màu có nhiều viên hơn sẽ dễ được rút hơn.")),
                     ("examples", List(&[
                         Object(&[
                             ("prompt", Text("Túi có $4$ bi đỏ và $1$ bi xanh. Việc nào dễ xảy ra hơn khi rút một viên?")),
@@ -1020,50 +1475,51 @@ pub(super) static LOP03: Node = Object(&[
         ]),
         Object(&[
             ("id", Text("da-dang")),
-            ("title", Text("Đa dạng toán học")),
+            ("title", Text("Ôn tập phép tính")),
             ("lessons", List(&[
                 Object(&[
-                    ("id", Text("buoc-dao-ham")),
-                    ("title", Text("Thay số đối vào hàm số")),
-                    ("summary", Text("Với số thực $x$, thay từng chỗ có $x$ bằng $(-x)$ rồi rút gọn.")),
+                    ("id", Text("on-cong-ba-chu")),
+                    ("title", Text("Cộng các số có ba chữ số")),
+                    ("summary", Text("Đặt các chữ số cùng hàng thẳng cột. Cộng từ phải sang trái và nhớ sang hàng kế bên khi tổng ở một hàng từ mười trở lên.")),
                     ("examples", List(&[
                         Object(&[
-                            ("prompt", Text("Cho $f(x)=x^2$. Chứng minh $f(-x)=f(x)$.")),
+                            ("prompt", Text("Tính $125+234$ bằng cách cộng theo từng hàng.")),
                             ("steps", List(&[
                                 Object(&[
-                                    ("claim", Text("Thay vào công thức được $f(-x)=(-x)^2$.")),
-                                    ("why", Text("Dấu ngoặc cho biết ta bình phương toàn bộ số đối.")),
+                                    ("claim", Text("Cộng hàng đơn vị được $5+4=9$.")),
+                                    ("why", Text("Cả hai chữ số ở cột ngoài cùng bên phải đều đếm số đơn vị.")),
                                 ]),
                                 Object(&[
-                                    ("claim", Text("Tích $(-x)(-x)$ bằng $x^2$.")),
-                                    ("why", Text("Hai thừa số cùng đổi dấu nên tích giữ nguyên.")),
+                                    ("claim", Text("Cộng hàng chục được $2+3=5$, hàng trăm được $1+2=3$.")),
+                                    ("why", Text("Ghép ba trăm, năm chục và chín đơn vị lại được $359$.")),
                                 ]),
                             ])),
-                            ("ket", Text("Vậy $f(-x)=f(x)$ với mọi số thực $x$.")),
-                            ("checks", List(&[Object(&[("expr", Text("(-x)**2")), ("expect", Text("x**2"))])])),
+                            ("ket", Text("Kết quả bằng $359$.")),
+                            ("checks", List(&[Object(&[("expr", Text("125+234")), ("expect", Text("359"))])])),
                         ]),
                     ])),
                     ("drills", List(&[
                         Object(&[
-                            ("prompt", Text("Cho $g(x)=x^2+3$. Tính $g(-x)$.")),
-                            ("answer", Text("Kết quả là $x^2+3$.")),
-                            ("checks", List(&[Object(&[("expr", Text("(-x)**2+3")), ("expect", Text("x**2+3"))])])),
-                            ("why", Text("Bình phương của hai số đối nhau bằng nhau.")),
+                            ("prompt", Text("Tính $213+145$.")),
+                            ("answer", Text("Kết quả bằng $358$.")),
+                            ("checks", List(&[Object(&[("expr", Text("213+145")), ("expect", Text("358"))])])),
+                            ("why", Text("Cộng lần lượt được tám đơn vị, năm chục và ba trăm.")),
                         ]),
                         Object(&[
-                            ("prompt", Text("Cho $h(x)=x^2+x$. Tính $h(-x)$.")),
-                            ("answer", Text("Kết quả là $x^2-x$.")),
-                            ("checks", List(&[Object(&[("expr", Text("(-x)**2+(-x)")), ("expect", Text("x**2-x"))])])),
-                            ("why", Text("Phần bình phương giữ nguyên, còn số hạng bậc nhất đổi dấu.")),
+                            ("prompt", Text("Tính $320+150$.")),
+                            ("answer", Text("Kết quả bằng $470$.")),
+                            ("checks", List(&[Object(&[("expr", Text("320+150")), ("expect", Text("470"))])])),
+                            ("why", Text("Hai số cùng có hàng đơn vị là $0$. Cộng $32$ chục với $15$ chục được $47$ chục.")),
                         ]),
                         Object(&[
-                            ("prompt", Text("Cho $k(x)=2x$. Tính $k(-x)$.")),
-                            ("answer", Text("Kết quả là $-2x$.")),
-                            ("checks", List(&[Object(&[("expr", Text("2*(-x)")), ("expect", Text("-2*x"))])])),
-                            ("why", Text("Nhân hai với số đối cho số đối của tích ban đầu.")),
+                            ("prompt", Text("Tính $405+218$.")),
+                            ("answer", Text("Kết quả bằng $623$.")),
+                            ("checks", List(&[Object(&[("expr", Text("405+218")), ("expect", Text("623"))])])),
+                            ("why", Text("Ở hàng đơn vị, $5+8=13$ nên viết $3$ và nhớ $1$ chục. Hàng chục được $0+1+1=2$.")),
+                            ("hints", List(&[Text("Ở hàng đơn vị, cộng năm với tám rồi nhớ sang hàng chục.")])),
                         ]),
                     ])),
-                    ("titleEn", Text("Substituting the opposite input")),
+                    ("titleEn", Text("Adding three-digit numbers")),
                     ("figure", Undefined),
                     ("topicId", Undefined),
                     ("whyTrue", Undefined),
@@ -1072,59 +1528,48 @@ pub(super) static LOP03: Node = Object(&[
                     ("widget", Undefined),
                 ]),
                 Object(&[
-                    ("id", Text("trung-vi-phat-so")),
-                    ("title", Text("Trung bình và phương sai")),
-                    ("summary", Text("Phương sai của cả bộ số là trung bình cộng các bình phương độ lệch so với trung bình.")),
+                    ("id", Text("on-tru-ba-chu")),
+                    ("title", Text("Trừ các số có ba chữ số")),
+                    ("summary", Text("Đặt thẳng cột rồi trừ từng hàng từ phải sang trái. Nếu một hàng chưa đủ để trừ, đổi một đơn vị ở hàng kế bên trái lấy mười đơn vị ở hàng đó.")),
                     ("examples", List(&[
                         Object(&[
-                            ("prompt", Text("Tính trung bình và phương sai của $2,4,6$.")),
+                            ("prompt", Text("Tính $456-123$.")),
                             ("steps", List(&[
                                 Object(&[
-                                    ("claim", Text("Trung bình bằng $(2+4+6)/3=4$.")),
-                                    ("why", Text("Cộng ba giá trị rồi chia cho số giá trị.")),
+                                    ("claim", Text("Trừ hàng đơn vị được $6-3=3$, hàng chục được $5-2=3$.")),
+                                    ("why", Text("Trong mỗi cột, chỉ trừ các chữ số cùng hàng.")),
                                 ]),
                                 Object(&[
-                                    ("claim", Text("Các độ lệch là $-2,0,2$ nên tổng bình phương độ lệch bằng $8$.")),
-                                    ("why", Text("Bình phương từng độ lệch trước khi cộng để các dấu không triệt tiêu nhau.")),
+                                    ("claim", Text("Trừ hàng trăm được $4-1=3$.")),
+                                    ("why", Text("Ba trăm, ba chục và ba đơn vị hợp thành $333$. Cộng lại $333+123=456$.")),
                                 ]),
                             ])),
-                            ("ket", Text("Trung bình bằng $4$ và phương sai bằng $8/3$.")),
-                            ("checks", List(&[
-                                Object(&[("expr", Text("(2+4+6)/3")), ("expect", Text("4"))]),
-                                Object(&[("expr", Text("(4+0+4)/3")), ("expect", Text("8/3"))]),
-                            ])),
+                            ("ket", Text("Kết quả bằng $333$.")),
+                            ("checks", List(&[Object(&[("expr", Text("456-123")), ("expect", Text("333"))])])),
                         ]),
                     ])),
                     ("drills", List(&[
                         Object(&[
-                            ("prompt", Text("Tính trung bình và phương sai của $1,2,3$.")),
-                            ("answer", Text("Trung bình bằng $2$ và phương sai bằng $2/3$.")),
-                            ("checks", List(&[
-                                Object(&[("expr", Text("(1+2+3)/3")), ("expect", Text("2"))]),
-                                Object(&[("expr", Text("(1+0+1)/3")), ("expect", Text("2/3"))]),
-                            ])),
-                            ("why", Text("Hai giá trị ngoài cùng cách trung bình một đơn vị.")),
+                            ("prompt", Text("Tính $678-245$.")),
+                            ("answer", Text("Kết quả bằng $433$.")),
+                            ("checks", List(&[Object(&[("expr", Text("678-245")), ("expect", Text("433"))])])),
+                            ("why", Text("Trừ từ phải sang trái được ba đơn vị, ba chục và bốn trăm.")),
                         ]),
                         Object(&[
-                            ("prompt", Text("Tính trung bình và phương sai của $5,5,5$.")),
-                            ("answer", Text("Trung bình bằng $5$ và phương sai bằng $0$.")),
-                            ("checks", List(&[
-                                Object(&[("expr", Text("(5+5+5)/3")), ("expect", Text("5"))]),
-                                Object(&[("expr", Text("(5-5)**2")), ("expect", Text("0"))]),
-                            ])),
-                            ("why", Text("Mọi giá trị đều bằng trung bình nên mọi độ lệch đều bằng không.")),
+                            ("prompt", Text("Tính $900-350$.")),
+                            ("answer", Text("Kết quả bằng $550$.")),
+                            ("checks", List(&[Object(&[("expr", Text("900-350")), ("expect", Text("550"))])])),
+                            ("why", Text("Đổi một trăm lấy mười chục. Trừ năm chục còn năm chục, trừ ba trăm còn năm trăm.")),
                         ]),
                         Object(&[
-                            ("prompt", Text("Tính trung bình và phương sai của $2,6$.")),
-                            ("answer", Text("Trung bình bằng $4$ và phương sai bằng $4$.")),
-                            ("checks", List(&[
-                                Object(&[("expr", Text("(2+6)/2")), ("expect", Text("4"))]),
-                                Object(&[("expr", Text("(4+4)/2")), ("expect", Text("4"))]),
-                            ])),
-                            ("why", Text("Hai giá trị đều cách trung bình hai đơn vị.")),
+                            ("prompt", Text("Tính $712-208$.")),
+                            ("answer", Text("Kết quả bằng $504$.")),
+                            ("checks", List(&[Object(&[("expr", Text("712-208")), ("expect", Text("504"))])])),
+                            ("why", Text("Đổi một chục lấy mười đơn vị. Lấy $12-8=4$ ở hàng đơn vị, hàng chục còn $0$.")),
+                            ("hints", List(&[Text("Hàng đơn vị chưa đủ để trừ. Hãy đổi một chục thành mười đơn vị.")])),
                         ]),
                     ])),
-                    ("titleEn", Text("Mean and variance")),
+                    ("titleEn", Text("Subtracting three-digit numbers")),
                     ("figure", Undefined),
                     ("topicId", Undefined),
                     ("whyTrue", Undefined),
@@ -1133,7 +1578,327 @@ pub(super) static LOP03: Node = Object(&[
                     ("widget", Undefined),
                 ]),
             ])),
-            ("titleEn", Text("Further mathematics")),
+            ("titleEn", Text("Arithmetic review")),
+        ]),
+        Object(&[
+            ("id", Text("logic")),
+            ("title", Text("Giải toán thực hành")),
+            ("lessons", List(&[
+                Object(&[
+                    ("id", Text("so-sanh-hieu")),
+                    ("title", Text("Tìm phần chênh lệch")),
+                    ("summary", Text("Muốn biết một nhóm nhiều hơn nhóm kia bao nhiêu, lấy số lớn trừ số bé.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Lan có $80$ tem, Mai có $35$ tem. Lan nhiều hơn Mai bao nhiêu tem?")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Đổi một chục của $80$ thành mười đơn vị, còn bảy chục.")),
+                                    ("why", Text("Để trừ năm đơn vị, ta đổi một chục thành mười đơn vị.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Trừ hàng đơn vị được $10-5=5$, hàng chục được $7-3=4$.")),
+                                    ("why", Text("Phần nhiều hơn cộng lại với số tem của Mai phải bằng số tem của Lan. Ta có $45+35=80$.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Lan nhiều hơn Mai $45$ tem.")),
+                            ("checks", List(&[Object(&[("expr", Text("80-35")), ("expect", Text("45"))])])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Hộp có $92$ viên bi đỏ và $41$ viên bi xanh. Số bi đỏ nhiều hơn số bi xanh bao nhiêu viên?")),
+                            ("answer", Text("Bi đỏ nhiều hơn $51$ viên.")),
+                            ("checks", List(&[Object(&[("expr", Text("92-41")), ("expect", Text("51"))])])),
+                            ("why", Text("Ghép mỗi viên bi xanh với một viên bi đỏ, còn lại $92-41=51$ viên bi đỏ.")),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Có $125$ ghế cho $100$ khán giả, mỗi người ngồi một ghế. Thừa bao nhiêu ghế?")),
+                            ("answer", Text("Thừa $25$ ghế.")),
+                            ("checks", List(&[Object(&[("expr", Text("125-100")), ("expect", Text("25"))])])),
+                            ("why", Text("Một trăm ghế đã có người ngồi, còn $125-100=25$ ghế trống.")),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Đội A được $300$ điểm, đội B được $120$ điểm. Đội B cần thêm bao nhiêu điểm để bằng đội A?")),
+                            ("answer", Text("Đội B cần thêm $180$ điểm.")),
+                            ("checks", List(&[Object(&[("expr", Text("300-120")), ("expect", Text("180"))])])),
+                            ("why", Text("Muốn biết đội thua cần thêm bao nhiêu điểm để hòa, tính $300-120=180$.")),
+                            ("hints", List(&[Text("Đặt hai số điểm cạnh nhau rồi tìm phần còn thiếu của đội B.")])),
+                        ]),
+                    ])),
+                    ("titleEn", Text("Finding differences")),
+                    ("figure", Undefined),
+                    ("topicId", Undefined),
+                    ("whyTrue", Undefined),
+                    ("pitfalls", Undefined),
+                    ("dataNote", Undefined),
+                    ("widget", Undefined),
+                ]),
+                Object(&[
+                    ("id", Text("tim-phan-con-lai")),
+                    ("title", Text("Tìm số lượng còn lại")),
+                    ("summary", Text("Muốn tìm số còn lại, lấy số ban đầu trừ đi số đã dùng hoặc đã bán.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Một giỏ có $48$ quả cam, đã bán $16$ quả. Hỏi còn bao nhiêu quả cam?")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Ta cần bớt đi $16$ quả đã bán.")),
+                                    ("why", Text("Giỏ có $48$ quả lúc đầu. Mỗi quả bán đi làm số cam trong giỏ giảm một quả.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Số cam còn lại là $48-16=32$ quả.")),
+                                    ("why", Text("Gộp $32$ quả còn lại với $16$ quả đã bán thì vừa đủ $48$ quả ban đầu.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Giỏ còn $32$ quả cam.")),
+                            ("checks", List(&[Object(&[("expr", Text("48-16")), ("expect", Text("32"))])])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Lớp có $75$ chiếc bút và đã phát $23$ chiếc. Còn mấy chiếc bút?")),
+                            ("answer", Text("Còn $52$ chiếc bút.")),
+                            ("checks", List(&[Object(&[("expr", Text("75-23")), ("expect", Text("52"))])])),
+                            ("why", Text("Số bút đã phát và số bút còn lại gộp thành $75$ chiếc nên còn $75-23=52$ chiếc.")),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Quầy có $86$ vé và đã bán $39$ vé. Còn lại bao nhiêu vé?")),
+                            ("answer", Text("Còn $47$ vé.")),
+                            ("checks", List(&[Object(&[("expr", Text("86-39")), ("expect", Text("47"))])])),
+                            ("why", Text("Lấy số vé ban đầu trừ số đã bán, được $86-39=47$ vé.")),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Lan đọc được $45$ trang của cuốn sách dày $100$ trang. Lan còn bao nhiêu trang chưa đọc?")),
+                            ("answer", Text("Lan còn $55$ trang chưa đọc.")),
+                            ("checks", List(&[Object(&[("expr", Text("100-45")), ("expect", Text("55"))])])),
+                            ("why", Text("Số trang chưa đọc là $100-45=55$ trang. Cộng lại $55+45=100$.")),
+                            ("hints", List(&[Text("Số trang đã đọc và số trang chưa đọc cộng lại bằng số trang của sách.")])),
+                        ]),
+                    ])),
+                    ("titleEn", Text("Finding the remaining quantity")),
+                    ("figure", Undefined),
+                    ("topicId", Undefined),
+                    ("whyTrue", Undefined),
+                    ("pitfalls", Undefined),
+                    ("dataNote", Undefined),
+                    ("widget", Undefined),
+                ]),
+                Object(&[
+                    ("id", Text("tien-viet-3")),
+                    ("title", Text("Tiền Việt Nam")),
+                    ("summary", Text("Khi mua hàng, cộng giá các món để tìm số tiền phải trả. Lấy số tiền đưa trừ số tiền phải trả để tìm tiền thừa.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Một quyển vở giá sáu nghìn đồng, một bút giá bốn nghìn đồng. Đưa hai mươi nghìn đồng thì nhận lại bao nhiêu đồng?")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Tổng tiền mua là $6000+4000=10000$ đồng.")),
+                                    ("why", Text("Cần trả tiền cho cả quyển vở và chiếc bút nên cộng hai giá tiền.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Tiền thừa bằng $20000-10000=10000$ đồng.")),
+                                    ("why", Text("Tiền mua hàng cộng với tiền trả lại phải bằng số tiền đã đưa.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Nhận lại $10000$ đồng.")),
+                            ("checks", List(&[Object(&[("expr", Text("20000-(6000+4000)")), ("expect", Text("10000"))])])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Hai bút giá ba nghìn đồng mỗi chiếc. Phải trả bao nhiêu đồng?")),
+                            ("answer", Text("Hai chiếc bút giá $6000$ đồng.")),
+                            ("checks", List(&[Object(&[("expr", Text("2*3000")), ("expect", Text("6000"))])])),
+                            ("why", Text("Nhân giá một chiếc bút với số chiếc cần mua.")),
+                            ("stars", Int(1)),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Mua vở giá bảy nghìn đồng và đưa mười nghìn đồng. Nhận lại bao nhiêu đồng?")),
+                            ("answer", Text("Nhận lại $3000$ đồng.")),
+                            ("checks", List(&[Object(&[("expr", Text("10000-7000")), ("expect", Text("3000"))])])),
+                            ("why", Text("Lấy số tiền đưa trừ giá quyển vở để tìm tiền thừa.")),
+                            ("stars", Int(2)),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Mua ba vở giá năm nghìn đồng mỗi quyển và một bút giá hai nghìn đồng. Phải trả bao nhiêu đồng?")),
+                            ("answer", Text("Phải trả $17000$ đồng.")),
+                            ("checks", List(&[Object(&[("expr", Text("3*5000+2000")), ("expect", Text("17000"))])])),
+                            ("why", Text("Tính tiền ba quyển vở trước rồi cộng giá chiếc bút.")),
+                            ("stars", Int(3)),
+                            ("hints", List(&[Text("Tính giá ba quyển vở trước khi cộng tiền mua bút.")])),
+                        ]),
+                    ])),
+                    ("titleEn", Text("Vietnamese money")),
+                    ("figure", Undefined),
+                    ("topicId", Undefined),
+                    ("whyTrue", Undefined),
+                    ("pitfalls", Undefined),
+                    ("dataNote", Undefined),
+                    ("widget", Undefined),
+                ]),
+                Object(&[
+                    ("id", Text("hai-buoc-3")),
+                    ("title", Text("Bài toán giải bằng hai bước tính")),
+                    ("summary", Text("Đọc đề, tìm đại lượng trung gian cần biết trước, sau đó dùng kết quả ấy để trả lời câu hỏi.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Thư viện có một trăm hai mươi quyển sách, nhận thêm ba mươi quyển rồi cho mượn bốn mươi quyển. Còn bao nhiêu quyển?")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Sau khi nhận thêm có $120+30=150$ quyển.")),
+                                    ("why", Text("Nhận sách làm số sách trong thư viện tăng lên.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Sau khi cho mượn còn $150-40=110$ quyển.")),
+                                    ("why", Text("Bốn mươi quyển được mượn từ số sách đã có sau khi nhận thêm.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Thư viện còn $110$ quyển sách.")),
+                            ("checks", List(&[Object(&[("expr", Text("120+30-40")), ("expect", Text("110"))])])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Ba hộp có tám bút mỗi hộp, thêm hai bút rời. Có bao nhiêu bút?")),
+                            ("answer", Text("Có $26$ bút.")),
+                            ("checks", List(&[Object(&[("expr", Text("3*8+2")), ("expect", Text("26"))])])),
+                            ("why", Text("Tìm số bút trong các hộp rồi cộng số bút rời.")),
+                            ("stars", Int(1)),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Có bốn mươi quả cam, bán mười sáu quả rồi chia đều số còn lại vào bốn túi. Mỗi túi có bao nhiêu quả?")),
+                            ("answer", Text("Mỗi túi có $6$ quả.")),
+                            ("checks", List(&[Object(&[("expr", Text("(40-16)/4")), ("expect", Text("6"))])])),
+                            ("why", Text("Tìm số cam còn lại rồi chia đều vào bốn túi.")),
+                            ("stars", Int(2)),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Hai lớp mỗi lớp có ba mươi hai bạn. Có sáu bạn nghỉ. Bao nhiêu bạn đi học?")),
+                            ("answer", Text("Có $58$ bạn đi học.")),
+                            ("checks", List(&[Object(&[("expr", Text("2*32-6")), ("expect", Text("58"))])])),
+                            ("why", Text("Tìm tổng số bạn hai lớp rồi trừ số bạn nghỉ.")),
+                            ("stars", Int(3)),
+                            ("hints", List(&[Text("Tính số bạn của cả hai lớp nếu không có ai nghỉ.")])),
+                        ]),
+                    ])),
+                    ("titleEn", Text("Two-step word problems")),
+                    ("figure", Undefined),
+                    ("topicId", Undefined),
+                    ("whyTrue", Undefined),
+                    ("pitfalls", Undefined),
+                    ("dataNote", Undefined),
+                    ("widget", Undefined),
+                ]),
+            ])),
+            ("titleEn", Text("Practical arithmetic")),
+        ]),
+        Object(&[
+            ("id", Text("thong-ke")),
+            ("title", Text("Đọc và tính với số liệu")),
+            ("lessons", List(&[
+                Object(&[
+                    ("id", Text("tong-hai-o-3")),
+                    ("title", Text("Tính tổng hai ô số liệu")),
+                    ("summary", Text("Đọc tên hàng và cột để chọn hai ô cần cộng. Kiểm tra hai nhóm có cùng đơn vị và không đếm trùng vật nào.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Bảng ghi tên tổ ở hàng trên và số cây đã trồng ở hàng dưới $\\begin{array}{c|c}1&2\\\\\\hline 12&16\\end{array}$. Hai tổ trồng được tất cả bao nhiêu cây?")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Đọc dưới tên tổ Một được $12$ cây và dưới tên tổ Hai được $16$ cây.")),
+                                    ("why", Text("Hàng đầu ghi tên tổ, hàng dưới ghi số cây mỗi tổ trồng được.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Cộng số cây hai tổ trồng được $12+16=28$.")),
+                                    ("why", Text("Mỗi cây chỉ được tính cho một tổ, nên cộng hai số đếm đủ cây của hai tổ.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Hai tổ trồng tất cả $28$ cây.")),
+                            ("checks", List(&[Object(&[("expr", Text("12+16")), ("expect", Text("28"))])])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Sổ mượn sách ghi thứ hai $21$ quyển, thứ ba $14$ quyển. Cả hai ngày cho mượn bao nhiêu quyển?")),
+                            ("answer", Text("Cả hai ngày cho mượn $35$ quyển.")),
+                            ("checks", List(&[Object(&[("expr", Text("21+14")), ("expect", Text("35"))])])),
+                            ("why", Text("Chọn hai ô của thứ hai và thứ ba rồi cộng $21+14=35$ quyển.")),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Bảng thu gom ghi tổ Một $35$ chai, tổ Hai $18$ chai, tổ Ba $25$ chai. Tổ Một và tổ Ba góp tất cả bao nhiêu chai?")),
+                            ("answer", Text("Hai tổ góp $60$ chai.")),
+                            ("checks", List(&[Object(&[("expr", Text("35+25")), ("expect", Text("60"))])])),
+                            ("why", Text("Chỉ số chai của tổ Một và tổ Ba được hỏi nên cộng $35+25=60$ chai.")),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Bảng ghi bút xanh $42$ chiếc, bút đỏ $18$ chiếc, tổng $60$ chiếc. Cộng riêng hai ô ghi số bút theo màu được mấy chiếc?")),
+                            ("answer", Text("Hai màu có tất cả $60$ chiếc bút.")),
+                            ("checks", List(&[Object(&[("expr", Text("42+18")), ("expect", Text("60"))])])),
+                            ("why", Text("Hai ô đầu cho $42+18=60$ chiếc. Cột tổng đã gộp cả hai ô nên chỉ dùng để kiểm tra.")),
+                            ("hints", List(&[Text("Trong bảng đã có cột tổng. Hãy chọn hai ô chỉ ghi từng màu.")])),
+                        ]),
+                    ])),
+                    ("titleEn", Text("Adding two data values")),
+                    ("figure", Undefined),
+                    ("topicId", Undefined),
+                    ("whyTrue", Undefined),
+                    ("pitfalls", Undefined),
+                    ("dataNote", Undefined),
+                    ("widget", Undefined),
+                ]),
+                Object(&[
+                    ("id", Text("chenh-lech-so-lieu")),
+                    ("title", Text("Tìm chênh lệch số liệu")),
+                    ("summary", Text("Đọc tên hàng và cột để chọn đúng hai ô cần so sánh. Lấy số lớn trừ số bé để tìm phần chênh lệch.")),
+                    ("examples", List(&[
+                        Object(&[
+                            ("prompt", Text("Bảng ghi tên lớp ở hàng trên và số sách đã đọc ở hàng dưới $\\begin{array}{c|c}A&B\\\\\\hline 36&24\\end{array}$. Lớp A đọc nhiều hơn lớp B bao nhiêu quyển?")),
+                            ("steps", List(&[
+                                Object(&[
+                                    ("claim", Text("Đọc hàng số sách, lớp A có $36$ quyển, lớp B có $24$ quyển.")),
+                                    ("why", Text("Hai số cùng đếm quyển sách nên có thể so sánh trực tiếp.")),
+                                ]),
+                                Object(&[
+                                    ("claim", Text("Lấy số sách lớp A trừ số sách lớp B được $36-24=12$.")),
+                                    ("why", Text("Bỏ phần bằng nhau ở cả hai lớp, số sách còn lại là phần lớp A đọc nhiều hơn.")),
+                                ]),
+                            ])),
+                            ("ket", Text("Lớp A đọc nhiều hơn lớp B $12$ quyển sách.")),
+                            ("checks", List(&[Object(&[("expr", Text("36-24")), ("expect", Text("12"))])])),
+                        ]),
+                    ])),
+                    ("drills", List(&[
+                        Object(&[
+                            ("prompt", Text("Bảng trồng cây ghi tuần trước $30$ cây, tuần sau $45$ cây. Tuần sau trồng nhiều hơn mấy cây?")),
+                            ("answer", Text("Tuần sau trồng nhiều hơn $15$ cây.")),
+                            ("checks", List(&[Object(&[("expr", Text("45-30")), ("expect", Text("15"))])])),
+                            ("why", Text("Số cây trồng thêm ở tuần sau so với tuần trước là $45-30=15$ cây.")),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Bảng bán vé ghi buổi sáng $58$ vé, buổi chiều $32$ vé. Buổi chiều bán ít hơn mấy vé?")),
+                            ("answer", Text("Buổi chiều bán ít hơn $26$ vé.")),
+                            ("checks", List(&[Object(&[("expr", Text("58-32")), ("expect", Text("26"))])])),
+                            ("why", Text("Chỉ so sánh hai ô sáng và chiều, ta có $58-32=26$ vé.")),
+                        ]),
+                        Object(&[
+                            ("prompt", Text("Sổ ghi số bánh bán được thứ hai $70$ chiếc, thứ ba $55$ chiếc và thứ tư $42$ chiếc. Thứ hai bán nhiều hơn thứ tư bao nhiêu chiếc?")),
+                            ("answer", Text("Thứ hai bán nhiều hơn $28$ chiếc bánh.")),
+                            ("checks", List(&[Object(&[("expr", Text("70-42")), ("expect", Text("28"))])])),
+                            ("why", Text("Chọn hai ngày thứ hai và thứ tư. Lấy số lớn trừ số bé được $70-42=28$ chiếc.")),
+                            ("hints", List(&[Text("Đề chỉ hỏi thứ hai và thứ tư. Bỏ qua ô ghi thứ ba.")])),
+                        ]),
+                    ])),
+                    ("titleEn", Text("Comparing data values")),
+                    ("figure", Undefined),
+                    ("topicId", Undefined),
+                    ("whyTrue", Undefined),
+                    ("pitfalls", Undefined),
+                    ("dataNote", Undefined),
+                    ("widget", Undefined),
+                ]),
+            ])),
+            ("titleEn", Text("Reading and calculating with data")),
         ]),
         Object(&[
             ("id", Text("kinh-te-3")),

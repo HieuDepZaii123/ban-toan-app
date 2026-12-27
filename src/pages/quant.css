@@ -1,0 +1,17 @@
+.quant { display: grid; gap: 16px; align-items: start; margin-block: 20px; }
+.quant .tool-card { min-width: 0; gap: 14px; }
+.quant :is(figure, h2, h3, p) { margin: 0; }
+.quant figcaption { font-weight: 600; margin-bottom: 8px; }
+.quant figure label { display: grid; grid-template-columns: 4em 1fr 5em; align-items: center; gap: 10px; padding-block: 4px; }
+.quant figure span { background: var(--accent-soft); border-radius: 4px; }
+.quant figure i { display: block; height: 18px; background: var(--accent); border-radius: 4px; }
+.quant input { width: 100%; min-width: 0; padding: 8px; color: var(--ink); border: 1px solid var(--line); background: var(--sheet); border-radius: 8px; font: inherit; }
+.quant form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; }
+.quant form :is(small, div) { grid-column: 1 / -1; }
+.quant button { min-height: 44px; }
+.quant button:is([aria-pressed=true], [type=submit]) { background: var(--accent); color: var(--sheet); }
+.quant button[type=submit] { border: 0; border-radius: 8px; padding-inline: 14px; cursor: pointer; }
+.quant details { padding: 12px; border-radius: 10px; background: var(--accent-soft); }
+.quant summary { cursor: pointer; font-weight: 600; }
+.quant details p { margin-block: 8px; }
+@media (min-width: 840px) { .quant { grid-template-columns: 1fr 1fr; } }

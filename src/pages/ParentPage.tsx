@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 import { t } from "../lib/text.ts";
 import { PageFrame } from "../ui/PageFrame.tsx";
+import { NewsletterSignup } from "../ui/NewsletterSignup.tsx";
 import { useLang } from "../ui/useLang.ts";
 import { disableParentMode, enableParentMode, parentSince, PIN_RULE, useParentMode } from "../parent/parentMode.ts";
 import { encodeReport, reportFromDevice } from "../parent/report.ts";
 import { ReportView } from "../parent/ReportView.tsx";
+import { StudyHours } from "./StudyHours.tsx";
 
 export function ParentPage() {
   const lang = useLang();
@@ -111,6 +113,10 @@ export function ParentPage() {
           "The report lives inside the link itself; Bàn Toán keeps no copy. Anyone with the link can read it, so send it only to a parent.",
         )}</small>
       </section>
+
+      <StudyHours />
+
+      <NewsletterSignup source="phu-huynh" />
     </PageFrame>
   );
 }

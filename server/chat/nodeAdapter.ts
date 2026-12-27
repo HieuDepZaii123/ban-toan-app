@@ -1,10 +1,13 @@
 import { nodeHandler } from "../http/bridge.ts";
 import { chatEnv, checkEnv } from "./env.ts";
 import { handleCheck } from "./check.ts";
-import { handleChat } from "./handlers.ts";
+import { handleChat, MAX_IMAGE_CHARS } from "./handlers.ts";
 
-/** Tối đa 8 lượt × 1500 ký tự; 64 KB đủ rộng cho UTF-8 và JSON. */
-export const CHAT_MAX_BYTES = 64 * 1024;
+/**
+ * Một ảnh đề bài (tối đa MAX_IMAGE_CHARS ký tự base64, trình duyệt nén ảnh 1600 px còn 200–600 KB)
+ * cộng 8 lượt × 1500 ký tự. Phần 128 KB thừa đủ cho UTF-8 và JSON. Vercel nhận tới 4,5 MB.
+ */
+export const CHAT_MAX_BYTES = MAX_IMAGE_CHARS + 128 * 1024;
 
 /**
  * One serverless function serves both the tutor and marking: `/api/chat?do=check` goes to marking.

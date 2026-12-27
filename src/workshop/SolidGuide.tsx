@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useLang } from "../ui/useLang.ts";
+import { StudyButton } from "./FigureStudy.tsx";
 import { t } from "../lib/text.ts";
 import { solidLessons, extraMeasure, cutMeasures, type CutKind } from "./solidLessons.ts";
 import type { SolidParams, SolidKind } from "./solids.ts";
@@ -83,6 +84,8 @@ export function MoreSolids() {
           )}
         </summary>
         {slider(tr("Số cạnh đáy n", "Base sides n"), n, 12, setN, 3)}
+        <StudyButton data={{title:tr("Đếm cạnh","Edge counts"),given:"n = "+n,tasks:[
+          [tr("Số cạnh chóp","Pyramid edges"),2*n,"n + n"],[tr("Số cạnh lăng trụ","Prism edges"),3*n,"2n + n"]]}}/>
         <p>
           {tr(
             "Chóp có một đáy và thêm một đỉnh. Mỗi cạnh đáy ứng với một mặt bên tam giác.",
@@ -204,6 +207,9 @@ export function MoreSolids() {
             {slider("h (cm)", h, 15, setH)}
           </>
         )}
+        <StudyButton data={{title:labels[kind],given:(half?"R = "+R:(round?"R = "+R+" · r = "+r:"a = "+R+" · b = "+r)+" · h = "+h)+" (cm)",tasks:[
+          ["V (cm³)",data.volume,half?"2πR³/3":round?"πh(R² + Rr + r²)/3":"h(a² + ab + b²)/3"],
+          ["S (cm²)",data.total,half?"3πR²":round?"π(R+r)√(h²+(R−r)²) + π(R²+r²)":"2(a+b)√(h²+(a−b)²/4) + a²+b²"]]}}/>
         <p>
           {half
             ? "V = 2πR³/3 · S = 3πR²"

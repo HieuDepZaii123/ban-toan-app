@@ -3,6 +3,7 @@ import { A } from "../lib/route.tsx";
 import { t } from "../lib/text.ts";
 import { PageFrame } from "../ui/PageFrame.tsx";
 import { useLang } from "../ui/useLang.ts";
+import { ABOUT_APPLICATIONS } from "../content/about/aboutApplications.ts";
 import { ABOUT_DIFFERENCES } from "../content/about/aboutDifferences.ts";
 import { ABOUT_FAQ } from "../content/about/aboutFaq.ts";
 import { ABOUT_STORY } from "../content/about/aboutStory.ts";
@@ -12,6 +13,7 @@ export function AboutPage() {
   const lang = useLang();
   const story = ABOUT_STORY[lang];
   const differences = ABOUT_DIFFERENCES[lang];
+  const later = ABOUT_APPLICATIONS[lang];
   useEffect(() => {
     document.title = t(lang, "Giới thiệu Bàn Toán · Bàn Toán", "About Bàn Toán · Bàn Toán");
   }, [lang]);
@@ -32,6 +34,32 @@ export function AboutPage() {
           </Fragment>
         ))}
         <p><strong>{story.closing}</strong></p>
+      </section>
+
+      <section className="policy stream why-story" aria-labelledby="about-later">
+        <h2 id="about-later">{later.title}</h2>
+        <p className="lecture-note">{later.note}</p>
+        {later.chapters.map((chapter) => (
+          <Fragment key={chapter.title}>
+            <h3>{chapter.title}</h3>
+            {chapter.paragraphs.map((text) => <p key={text}>{text}</p>)}
+          </Fragment>
+        ))}
+      </section>
+
+      <section className="policy" aria-labelledby="about-gains">
+        <h2 id="about-gains">{later.benefitsTitle}</h2>
+        <ul>{later.benefits.map((text) => <li key={text}>{text}</li>)}</ul>
+      </section>
+
+      <section className="policy" aria-labelledby="about-uses">
+        <h2 id="about-uses">{later.usesTitle}</h2>
+        <p>{later.usesLead}</p>
+        <ul className="about-uses">
+          {later.uses.map((item) => (
+            <li key={item.area}><A href={item.href}><strong>{item.area}</strong></A>: {item.use}</li>
+          ))}
+        </ul>
       </section>
 
       <section className="policy" aria-labelledby="about-what">

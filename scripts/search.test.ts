@@ -43,6 +43,18 @@ assert.ok(median.some((item) => item.id === "science:du-lieu" || item.kind === "
 const stats = await searchSite("thong ke", "vi", 10);
 assert.ok(stats.some((item) => item.id === "science:thong-ke"));
 
+const drawdown = await searchSite("drawdown", "vi", 8);
+assert.equal(drawdown.find((item) => item.id === "science:case:sut-giam")?.href, "/khoa-hoc/dinh-luong?case=sut-giam");
+assert.ok(drawdown.some((item) => item.id === "science:project:dinh-luong" && item.href === "/khoa-hoc/dinh-luong?du-an=1"));
+assert.ok((await searchSite("on-time duplicate", "en", 8)).some((item) => item.id === "science:project:du-lieu"));
+
+const retrieval = await searchSite("roediger", "en", 8);
+assert.ok(retrieval.some((item) => item.id === "science:study:retrieval" && item.href === "/khoa-hoc?phan=ky-nang"));
+const skills = await searchSite("ky nang hoc", "vi", 20);
+for (const track of ["ke-toan", "du-lieu", "may-hoc", "dinh-luong", "thuat-toan", "lap-trinh-web"]) {
+  assert.ok(skills.some((item) => item.id === `science:study:track:${track}` && item.href === `/khoa-hoc/${track}?phan=ky-nang`), track);
+}
+
 assert.deepEqual(await searchSite("zzz khong co tu nay", "vi", 10), []);
 assert.deepEqual(await searchSite("   ", "vi", 10), []);
 

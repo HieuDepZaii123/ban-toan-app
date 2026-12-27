@@ -1,0 +1,118 @@
+import type { CaseStudy } from "./types.ts";
+
+export const cases = {
+  "khoa-du-lieu": {
+    principle: ["Muốn tính thời gian giao trung bình cho mỗi đơn, trước hết cần một dòng cho mỗi mã đơn. Chuẩn hóa đơn vị, kiểm tra mã trống và tách bản ghi lặp y hệt khỏi các bản ghi cùng mã nhưng khác giá trị.","To estimate mean delivery time per order, first get one row per order ID. Standardise units, check for empty IDs and distinguish exact duplicates from conflicting records with the same ID."],
+    rule: ["Gọi U là tập mã phân biệt hợp lệ và V là các mã trong U có thời gian. Tỉ lệ có dữ liệu là $|V|/|U|$ nếu U không rỗng. Trung bình quan sát chia cho số mã trong V, chỉ tính khi V không rỗng.","Let U be the distinct valid IDs and V the IDs in U with a time. Coverage is $|V|/|U|$ if U is nonempty. The observed mean divides by the size of V and requires V to be nonempty."],
+    example: ["A 12 phút, A 12 phút, B trống, C 18 phút cho 3 đơn, 2 đơn có số đo. Độ phủ 2/3, trung bình 15 phút. Điền 0 cho B sẽ kéo kết quả xuống 10 phút.","A 12 min, A 12 min, B missing, C 18 min give 3 orders, 2 measured. Coverage is 2/3 and the mean is 15 min. Imputing zero for B would lower it to 10 min."],
+    trap: ["Nếu đơn chậm thường bị thiếu, trung bình quan sát vẫn có thể thấp hơn thực tế. Hãy công bố số dòng loại và lý do.","If slow orders tend to be missing, the observed mean can still be too low. Report exclusions and reasons."],
+    practice: {
+      prompt: ["Tệp có A 8, A 8, B 0, C trống, D 16 phút. Số 0 đã được xác nhận. Trung bình sau bỏ bản sao và bỏ số đo thiếu là bao nhiêu?","Rows show A 8, A 8, B 0, C missing, D 16 min. Zero has been verified. Find the mean after removing duplicates and omitting missing measurements."],
+      unit: ["phút","min"],
+      value: 8,
+      hint: ["Giữ B trong cả tử và mẫu.","Include B in both numerator and denominator."],
+      steps: [["Có 4 mã, 3 số đo hợp lệ là 8, 0, 16.","There are 4 IDs and 3 valid values, 8, 0, 16."],["Tổng 24 chia 3 bằng 8 phút. Độ phủ 75%.","The sum 24 divided by 3 is 8 minutes. Coverage is 75%."]],
+    },
+    sources: ["missing","centre"],
+    code: {
+      filename: "khoa-du-lieu.py",
+      body: "from statistics import mean\nrows = [(\"A\", 12), (\"A\", 12), (\"B\", None), (\"C\", 18)]\norders = {}\nfor key, minutes in rows:\n    if not key or (key in orders and orders[key] != minutes):\n        raise ValueError(\"Check ID \" + key)\n    orders[key] = minutes\nvalid = [x for x in orders.values() if x is not None]\nprint(len(valid), len(orders), mean(valid) if valid else None)\n",
+      expected: "2 3 15",
+    },
+  },
+  "trong-so": {
+    principle: ["Xác định một cơ hội thành công, thời gian và nhóm. Muốn biết tỉ lệ cho một lượt chọn ngẫu nhiên từ toàn bộ lượt, hãy cho mỗi lượt trọng số ngang nhau. Mỗi nhóm một phiếu sẽ trả lời câu hỏi khác.","Define the trial, period and groups. For the success rate of a randomly drawn trial from the pool, weight trials equally. One vote per group answers a different question."],
+    rule: ["Các nhóm rời nhau có $0\\le k_i\\le n_i$. Tỉ lệ gộp $p=\\sum k_i/\\sum n_i$ khi tổng lượt dương. Với mọi $n_i>0$, đó chính là trung bình các tỉ lệ nhóm với trọng số $n_i/\\sum n_j$.","For disjoint groups with $0\\le k_i\\le n_i$, pooled $p=\\sum k_i/\\sum n_i$ requires positive total trials. When all $n_i>0$, it is the mean of group rates with weights $n_i/\\sum n_j$."],
+    example: ["Quầy A phục vụ đúng hẹn 9/10, quầy B 45/90. Toàn cửa hàng đạt 54/100 = 54%. Trung bình hai tỉ lệ là 70% nếu chọn quầy đồng xác suất rồi mới chọn lượt trong quầy.","Desk A is on time for 9/10 visits and B for 45/90. The shop rate is 54/100 = 54%. The mean of the two rates is 70% if we first choose a desk uniformly and then a visit at that desk."],
+    trap: ["Nếu cùng một người xuất hiện ở nhiều nhóm thì số lượt và số người là hai mẫu số khác nhau. Khi tổng bằng 0, báo thiếu dữ liệu.","If people appear in several groups, visits and people have different denominators. Report no data for a zero total."],
+    practice: {
+      prompt: ["Ngày thứ nhất có 12/20 đơn đúng hẹn, ngày thứ hai 72/80. Tính phần trăm đúng hẹn của cả hai ngày.","On day one 12/20 orders arrive on time and on day two 72/80. Find the on-time percentage for the combined days."],
+      unit: ["%","%"],
+      value: 84,
+      hint: ["Cộng riêng số đơn đúng và số đơn đã giao.","Sum the on-time counts and total deliveries separately."],
+      steps: [["Hai ngày có 84 đơn đúng trong 100 đơn.","The days have 84 on-time orders out of 100."],["Tỉ lệ 84%, nằm giữa 60% và 90% và gần nhóm lớn hơn.","The rate of 84% lies between 60% and 90%, closer to the larger group."]],
+    },
+    sources: ["group","expected"],
+    code: {
+      filename: "trong-so.sql",
+      body: "WITH visits(ok, total) AS (VALUES (9,10), (45,90))\nSELECT 100.0 * SUM(ok) / NULLIF(SUM(total),0) AS pct\nFROM visits;\n",
+      expected: "54",
+    },
+  },
+  "noi-bang": {
+    principle: ["Bảng đơn có một dòng mỗi đơn, bảng mặt hàng có thể có nhiều dòng mỗi đơn. Nối theo mã sẽ sao chép tổng tiền đơn trên từng dòng hàng. Chọn cấp độ đầu ra trước khi viết SQL.","Orders contain one row per order while items can contain many. A join on ID repeats the order total on each item line. Choose the output grain before writing SQL."],
+    rule: ["Nếu hai phía có m và n dòng cùng khóa, phép nối trong sinh mn cặp cho khóa đó. Gom mặt hàng theo mã trước, kiểm tra tính duy nhất rồi dùng LEFT JOIN để giữ cả đơn chưa có dòng hàng.","If the two sides have m and n rows for a key, an inner join yields mn pairs for it. Aggregate items by ID first, verify uniqueness and use LEFT JOIN to retain orders with no lines."],
+    example: ["Đơn A trị giá 100 có 2 dòng, B trị giá 60 có 1 dòng, C trị giá 40 chưa có dòng. Nối trong trực tiếp cho 260. Gom rồi nối trái cho 100 + 60 + 40 = 200 và đếm được 1 đơn chưa khớp.","A worth 100 has 2 lines, B worth 60 has 1 and C worth 40 has none. A direct inner join totals 260. Pre-aggregation and a left join give 100 + 60 + 40 = 200 and identify 1 unmatched order."],
+    trap: ["SUM(DISTINCT total) xóa cả các đơn khác mã nhưng bằng tiền. Đối chiếu số mã và tổng tiền trước và sau khi nối.","SUM(DISTINCT total) also drops different orders with equal totals. Reconcile ID counts and amounts before and after the join."],
+    practice: {
+      prompt: ["Hai đơn riêng biệt đều trị giá 80 nghìn, lần lượt có 3 và 2 dòng. Cộng tiền đơn sau nối trực tiếp làm thừa bao nhiêu nghìn?","Two distinct orders of 80 thousand each have 3 and 2 lines. By how many thousands does summing order totals after the raw join overstate revenue?"],
+      unit: ["nghìn đồng","thousand VND"],
+      value: 240,
+      hint: ["Tính tổng sai rồi trừ tổng sổ đơn.","Subtract the order ledger from the inflated total."],
+      steps: [["Năm dòng cho 5 × 80 = 400, hai đơn thật cho 160.","Five lines imply 5 × 80 = 400, two real orders give 160."],["Chênh 400 − 160 = 240. DISTINCT theo giá trị lại chỉ cho 80.","The excess is 400 − 160 = 240. DISTINCT on the amount would return only 80."]],
+    },
+    sources: ["join","group","merge"],
+    code: {
+      filename: "noi-bang.sql",
+      body: "WITH orders(id,amount) AS (VALUES ('A',100), ('B',60), ('C',40)),\nitems(id) AS (VALUES ('A'), ('A'), ('B')),\ncounts AS (SELECT id, COUNT(*) AS n FROM items GROUP BY id)\nSELECT SUM(o.amount), COUNT(*) - COUNT(c.n)\nFROM orders AS o LEFT JOIN counts AS c ON o.id = c.id;\n",
+      expected: "200 1",
+    },
+  },
+  "ngoai-le": {
+    principle: ["Một điểm cực lớn có thể là lần giao đặc biệt hoặc lỗi đơn vị. Sắp tăng và tìm vùng giữa của phân phối trước khi kiểm tra từng dòng. Ở đây lấy trung vị từng nửa, bỏ số giữa khi n lẻ, với ít nhất bốn số.","An extreme delay might be real or a unit error. Sort the values and find the middle of the distribution before checking individual rows. Here use the median of each half, excluding the centre for odd n, with at least four observations."],
+    rule: ["Khoảng tứ phân vị $I=Q_3-Q_1$. Gắn cờ nếu nhỏ hơn $Q_1-1.5I$ hoặc lớn hơn $Q_3+1.5I$. Đây là quy ước thăm dò. Ghi rõ cách tính tứ phân vị khi so với phần mềm.","The interquartile range is $I=Q_3-Q_1$. Flag values below $Q_1-1.5I$ or above $Q_3+1.5I$. This is exploratory. Report the quartile convention when comparing software."],
+    example: ["Với 2, 3, 3, 4, 4, 5, 5, 20 phút, hai nửa cho 3 và 5. Khoảng giữa rộng 2, hàng rào là 0 và 8. Chỉ 20 cần rà lại. Trung vị vẫn là 4.","For 2, 3, 3, 4, 4, 5, 5, 20 minutes, the halves give 3 and 5. The width is 2 and fences are 0 and 8. Only 20 needs review. The median is 4."],
+    trap: ["Đừng tự động bỏ một chậm trễ thật. Nếu I bằng 0, nhiều giá trị khác trung vị có thể bị gắn cờ.","Do not automatically discard a real delay. When I is zero, many values away from the median can be flagged."],
+    practice: {
+      prompt: ["Với 1, 2, 4, 5, 6, 8, 10, 30 phút, hàng rào trên theo quy ước này bằng bao nhiêu?","For 1, 2, 4, 5, 6, 8, 10, 30 minutes, what is the upper fence under this convention?"],
+      unit: ["phút","min"],
+      value: 18,
+      hint: ["Tìm trung bình hai số giữa của từng nhóm bốn.","Average the two middle numbers of each group of four."],
+      steps: [["Q₁ = (2 + 4)/2 = 3, Q₃ = (8 + 10)/2 = 9. Khoảng rộng 6.","Q₁ = (2 + 4)/2 = 3 and Q₃ = (8 + 10)/2 = 9. The width is 6."],["Hàng rào trên 9 + 1,5 × 6 = 18 phút. Số 30 vượt ngưỡng.","The upper fence is 9 + 1.5 × 6 = 18 minutes. The value 30 exceeds it."]],
+    },
+    sources: ["box","centre"],
+    code: {
+      filename: "ngoai-le.py",
+      body: "from statistics import median\nx = sorted([2,3,3,4,4,5,5,20])\nn = len(x)\nassert n >= 4\nq1, q3 = median(x[:n//2]), median(x[(n+1)//2:])\nwidth = q3 - q1\nprint([v for v in x if v < q1-1.5*width or v > q3+1.5*width])\n",
+      expected: "[20]",
+    },
+  },
+  "simpson": {
+    principle: ["Hai nhóm dịch vụ nhận đơn khó và dễ với cơ cấu khác nhau. Ngay cả khi A tốt hơn B ở từng mức khó, A có thể kém hơn khi gộp vì nhận nhiều đơn khó hơn.","Two teams receive different mixes of easy and difficult orders. Even when A outperforms B at each difficulty, A can look worse overall because it handles more difficult orders."],
+    rule: ["Tách theo cùng tiêu chí đã biết trước. Chọn cùng trọng số không âm có tổng 1 và tính $p^*=\\sum w_i p_i$. Cần quan sát cho mọi nhóm có trọng số dương ở cả hai bên.","Stratify on the same prior criterion. Apply common nonnegative weights summing to 1 and compute $p^*=\\sum w_i p_i$. Both teams need observations in every positively weighted stratum."],
+    example: ["A đúng 9/10 đơn dễ, 36/90 đơn khó. B đúng 72/90 đơn dễ, 3/10 đơn khó. A hơn 10 điểm phần trăm ở từng mức nhưng gộp lại chỉ 45% so với 75%. Với cơ cấu 50/50, A đạt 65%, B đạt 55%.","A meets 9/10 easy and 36/90 hard orders. B meets 72/90 easy and 3/10 hard. A leads by 10 percentage points at each level yet trails 45% to 75% overall. A common 50/50 mix gives A 65% and B 55%."],
+    trap: ["Chuẩn hóa giúp so cùng cơ cấu. Nó không loại hết yếu tố gây nhiễu và không tự chứng minh nguyên nhân.","Standardisation compares a common mix. It cannot remove every confounder or establish causality by itself."],
+    practice: {
+      prompt: ["Giữ các tỉ lệ theo mức của A ở ví dụ. Nếu cơ cấu chuẩn có 30% đơn dễ và 70% khó thì A đạt bao nhiêu phần trăm?","Keep A’s stratum rates from the example. Under a reference mix of 30% easy and 70% hard, what percentage does A achieve?"],
+      unit: ["%","%"],
+      value: 55,
+      hint: ["Dùng tỉ lệ trong từng mức, không lấy 45% gộp.","Use the within-level rates instead of the pooled 45%."],
+      steps: [["Đơn dễ đóng góp 0,3 × 90 = 27 điểm phần trăm.","Easy orders contribute 0.3 × 90 = 27 percentage points."],["Đơn khó đóng góp 0,7 × 40 = 28. Tổng bằng 55%.","Hard orders contribute 0.7 × 40 = 28. The total is 55%."]],
+    },
+    sources: ["simpson","conditional"],
+    code: {
+      filename: "simpson.py",
+      body: "from fractions import Fraction as F\nfor easy, hard in [((9,10),(36,90)), ((72,90),(3,10))]:\n    pooled = F(easy[0]+hard[0], easy[1]+hard[1])\n    adjusted = (F(*easy) + F(*hard)) / 2\n    print(100*pooled, 100*adjusted)\n",
+      expected: "45 65\n75 55",
+    },
+  },
+  "phan-du": {
+    principle: ["Trên hệ Oxy, x là số km và y là số phút. Tìm đường $\\hat y=a+bx$ làm nhỏ nhất tổng bình phương phần dư $e_i=y_i-\\hat y_i$. Hệ số b có đơn vị phút/km.","On the xy plane, x is distance in km and y is time in minutes. Fit $\\hat y=a+bx$ by minimising the sum of squared residuals $e_i=y_i-\\hat y_i$. Slope b is in min/km."],
+    rule: ["Với x không đồng nhất, $b=\\sum(x_i-\\bar x)(y_i-\\bar y)/\\sum(x_i-\\bar x)^2$ và $a=\\bar y-b\\bar x$. Lấy đạo hàm theo a cho tổng phần dư bằng 0, thế vào phương trình theo b cho tỉ số trên.","When x varies, $b=\\sum(x_i-\\bar x)(y_i-\\bar y)/\\sum(x_i-\\bar x)^2$ and $a=\\bar y-b\\bar x$. Differentiation in a gives zero residual sum. Substitute into the b equation for the ratio."],
+    example: ["Các điểm (1, 3), (2, 6), (3, 7) cho trung bình x = 2, y = 16/3. Tử 4 và mẫu 2 cho b = 2, a = 4/3. Tại x = 2 dự đoán 16/3, phần dư 2/3 phút.","Points (1, 3), (2, 6), (3, 7) have means 2 and 16/3. Numerator 4 and denominator 2 give b = 2, a = 4/3. At x = 2 the prediction is 16/3 and the residual is 2/3 minute."],
+    trap: ["Vẽ phần dư theo x. Dạng cong gợi ý thiếu thành phần phi tuyến. Ba điểm chưa đủ để khẳng định dự báo tốt ngoài mẫu hoặc quan hệ nhân quả.","Plot residuals against x. Curvature suggests a missing nonlinear term. Three points cannot establish out-of-sample accuracy or causation."],
+    practice: {
+      prompt: ["Khớp đường có hệ số tự do qua (1, 5), (2, 7), (3, 12) theo bình phương nhỏ nhất. Tính hệ số góc.","Fit a least squares line with intercept to (1, 5), (2, 7), (3, 12). Find the slope."],
+      unit: ["phút/km","min/km"],
+      value: 3.5,
+      hint: ["Trung bình x bằng 2 nên điểm giữa không đóng góp vào tử.","Mean x is 2, so the middle point adds zero to the numerator."],
+      steps: [["Trung bình y bằng 8. Tử là (−1)(−3) + 0 + 1 × 4 = 7.","Mean y is 8. The numerator is (−1)(−3) + 0 + 1 × 4 = 7."],["Mẫu 1 + 0 + 1 = 2. Suy ra b = 7/2 = 3,5 và a = 1.","The denominator is 1 + 0 + 1 = 2. Hence b = 7/2 = 3.5 and a = 1."]],
+    },
+    sources: ["fit","xy"],
+    code: {
+      filename: "phan-du.py",
+      body: "from fractions import Fraction as F\ndata = [(1,3), (2,6), (3,7)]\nmx, my = [F(sum(col), len(col)) for col in zip(*data)]\nden = sum((x-mx)**2 for x,y in data)\nif den == 0:\n    raise ValueError(\"constant x\")\nb = sum((x-mx)*(y-my) for x,y in data) / den\na = my - b*mx\nprint(a, b, 6 - (a + 2*b))\n",
+      expected: "4/3 2 2/3",
+    },
+  },
+} satisfies Record<string, CaseStudy>;

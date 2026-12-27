@@ -1,42 +1,8 @@
 import { useRef, useState } from "react";
-import { A } from "../lib/route.tsx";
 import { MathText } from "../ui/MathText.tsx";
 import { useLang } from "../ui/useLang.ts";
+import { dateLabel, read, RECALL_KEY, type Page } from "./recallStore.ts";
 import "./recall.css";
-
-
-type Page = { path: string; title: string; titleEn?: string };
-type Entry = Page & { due: number; note: string };
-const key = "ban-toan.recall.v1";
-
-function read(): Entry[] {
-  try {
-    const rows = JSON.parse(localStorage.getItem(key) ?? "[]");
-    return Array.isArray(rows) ? rows.filter(r => r && typeof r.path === "string" &&
-      /^\/(t|kien-thuc\/\d+)\/[\w-]+$/.test(r.path) && typeof r.title === "string" &&
-      (!r.titleEn || typeof r.titleEn === "string") && typeof r.note === "string" &&
-      Number.isFinite(r.due) && Number.isFinite(new Date(r.due).getTime())) : [];
-  } catch { return []; }
-}
-
-function dateLabel(due: number, en: boolean) {
-  return new Date(due).toLocaleDateString(en ? "en-GB" : "vi-VN", { day: "numeric", month: "short", year: "numeric" });
-}
-
-export function RecallList() {
-  const en = useLang() === "en";
-  const [rows] = useState(() => read().sort((a,b) => a.due - b.due));
-  const [today] = useState(Date.now);
-  if (!rows.length) return null;
-  const count = rows.filter(row => row.due <= today).length;
-  return <details className="recall-list" open={count > 0}>
-    <summary>{en ? "Review plan" : "Lịch tự ôn"} · {count} {en ? "due" : "bài đến hạn"}</summary>
-    <ul>{rows.map(row => <li key={row.path}>
-      <A href={row.path}><MathText text={en && row.titleEn || row.title} /></A>
-      {" · "}{row.due <= today ? (en ? "Review now" : "Ôn ngay") : dateLabel(row.due,en)}
-    </li>)}</ul>
-  </details>;
-}
 
 type Props = Page & { answer: string; trap?: string; example?: string; solution?: string };
 
@@ -56,7 +22,7 @@ export function Recall({ path, title, titleEn, answer, trap, example, solution }
     const next = { path, title, titleEn, due: date.getTime(), note: note.trim() };
     try {
       const others = read().filter(r => r.path !== path);
-      localStorage.setItem(key, JSON.stringify(days ? [...others, next] : others));
+      localStorage.setItem(RECALL_KEY, JSON.stringify(days ? [...others, next] : others));
     } catch {
       setError(true);
       return;

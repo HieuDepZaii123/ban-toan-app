@@ -26,7 +26,7 @@ try {
     await migrate(client);
     const versions = (await client.query<{ version: number }>("SELECT version FROM schema_migrations ORDER BY version")).rows.map((row) => Number(row.version));
     console.log(`Phiên bản: ${versions.join(", ")} / ${MIGRATIONS.length}`);
-    for (const table of ["orders", "payment_events", "affiliates", "affiliate_visits", "affiliate_commissions", "chat_hits"]) {
+    for (const table of ["orders", "payment_events", "affiliates", "affiliate_visits", "affiliate_commissions", "chat_hits", "newsletter_subscribers"]) {
       const row = (await client.query<{ n: unknown }>(`SELECT COUNT(*) AS n FROM ${table}`)).rows[0];
       console.log(`${table}: ${Number(row?.n ?? 0)} dòng`);
     }

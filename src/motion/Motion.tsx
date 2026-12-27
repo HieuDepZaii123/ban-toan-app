@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Spark } from "../home/Spark.tsx";
+import { DISPLAY_EVENT, prefersCalmMotion } from "../lib/displayPrefs.ts";
 import { loadClip } from "./load.ts";
 import { play } from "./ticker.ts";
 import type { Clip } from "./types.ts";
@@ -33,8 +34,9 @@ export function Motion({ id, variant, label }: { id: string; variant: "card" | "
     let ink = readInk();
     let visible = false;
     let hovered = false;
-    let calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    let calm = prefersCalmMotion();
+    const canHover = typeof window.matchMedia === "function"
+      && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     let release = () => {};
     let loading = false;
     let lastU = 0;
@@ -115,14 +117,17 @@ export function Motion({ id, variant, label }: { id: string; variant: "card" | "
     );
     io.observe(host);
 
-    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const motionQuery = typeof window.matchMedia === "function"
+      ? window.matchMedia("(prefers-reduced-motion: reduce)")
+      : null;
     const onMotion = () => {
-      calm = motionQuery.matches;
+      calm = prefersCalmMotion();
       host.dataset.calm = calm ? "1" : "0";
       sync();
     };
     onMotion();
-    motionQuery.addEventListener("change", onMotion);
+    motionQuery?.addEventListener?.("change", onMotion);
+    window.addEventListener(DISPLAY_EVENT, onMotion);
 
     const onTheme = () => {
       ink = readInk();
@@ -141,7 +146,8 @@ export function Motion({ id, variant, label }: { id: string; variant: "card" | "
       release();
       io.disconnect();
       resize.disconnect();
-      motionQuery.removeEventListener("change", onMotion);
+      motionQuery?.removeEventListener?.("change", onMotion);
+      window.removeEventListener(DISPLAY_EVENT, onMotion);
       window.removeEventListener("ban-toan-theme", onTheme);
       hoverTarget.removeEventListener("pointerenter", onEnter);
       hoverTarget.removeEventListener("pointerleave", onLeave);

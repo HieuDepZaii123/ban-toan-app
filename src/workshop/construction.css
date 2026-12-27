@@ -76,3 +76,28 @@
 .freeFigure .discoveryPanel button { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 .freeFigure .syntheticProof li:last-child { margin-bottom: 0; }
 .freeFigure .construction-body > section { min-width: 0; }
+.leanCheck { display: grid; gap: 8px; margin-block: 12px; }
+.leanCheck label { font-weight: 600; }
+.leanResult { margin: 0; padding: 8px 12px; border-radius: 8px; background: var(--plot-bg); }
+.leanResult.proved { background: var(--accent-soft); color: var(--accent); }
+.leanResult.different { background: var(--clay-soft); color: var(--clay); }
+.writtenProof { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 12px; display: grid; gap: 8px; }
+.writtenProof h3 { color: var(--accent); margin: 0; }
+.writtenProof p { margin: 0; }
+.writtenProof textarea {
+  width: 100%; min-height: 96px; padding: 8px; resize: vertical;
+  font: inherit; color: var(--ink); background: var(--plot-bg);
+  border: 1px solid var(--muted); border-radius: 8px;
+}
+.writtenProof button { justify-self: start; }
+.writtenStatus { padding: 8px 12px; border-radius: 8px; font-weight: 600; }
+.writtenStatus.proved { background: var(--accent-soft); color: var(--accent); }
+.writtenStatus.observed { background: var(--clay-soft); color: var(--clay); }
+.writtenLines { display: grid; gap: 6px; padding-left: 1.4em; overflow-wrap: anywhere; }
+.writtenLines li small { display: block; opacity: .85; }
+.writtenLines li.valid small { color: var(--accent); }
+.writtenLines li.invalid small { color: var(--clay); }
+.freeFigure .writtenProof textarea {
+  background: var(--plot-bg); color: var(--ink); border: 1px solid var(--muted);
+  border-radius: 8px; min-height: 96px; width: 100%; padding: 8px; font: inherit;
+}

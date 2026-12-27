@@ -1,3 +1,5 @@
+import { ConceptPractice } from "../ui/ConceptPractice.tsx";
+import { useFinancePractice } from "./useFinancePractice.ts";
 import { useState } from "react";
 import { useLang } from "../ui/useLang.ts";
 
@@ -109,6 +111,7 @@ function normalize(text: string) {
 
 export function FinanceGlossary() {
   const vi = useLang() === "vi";
+  const { bank, onToggle } = useFinancePractice("glossary");
   const [query, setQuery] = useState("");
   const key = normalize(query);
   const exact = groups.some(group => group.items.some(([, en]) =>
@@ -121,7 +124,7 @@ export function FinanceGlossary() {
   }));
   const count = matches.reduce((n, group) => n + group.items.length, 0);
   return (
-    <details style={{marginBlock: "1rem"}}>
+    <details onToggle={onToggle} style={{marginBlock: "1rem"}}>
       <summary style={{cursor: "pointer", fontWeight: 600}}>
         {vi ? "Tra cứu thuật ngữ tài chính" : "Financial glossary"}
       </summary>
@@ -141,7 +144,9 @@ export function FinanceGlossary() {
             {items.map(([vn, en, meaning, translation]) => (
               <div key={vn} style={{marginBottom:"1rem"}}>
                 <dt><strong>{vi ? vn : en}</strong> · {vi ? en : vn}</dt>
-                <dd style={{margin:"0.25rem 0"}}>{vi ? meaning : translation}</dd>
+                <dd style={{margin:"0.25rem 0"}}>{vi ? meaning : translation}
+                  <ConceptPractice name={vi ? vn : en} exercise={bank?.[vn]} />
+                </dd>
               </div>
             ))}
           </dl>

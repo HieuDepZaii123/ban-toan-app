@@ -103,6 +103,9 @@
     </script>
     <script>
       try {
+        var textSize = localStorage.getItem("bt-text-size");
+        if (textSize === "large" || textSize === "xlarge") document.documentElement.dataset.textSize = textSize;
+        if (localStorage.getItem("bt-motion") === "reduce") document.documentElement.dataset.motion = "reduce";
         var saved = JSON.parse(localStorage.getItem("ban-toan") || "null");
         var mode = localStorage.getItem("bt-theme");
         var hour = new Date().getHours();

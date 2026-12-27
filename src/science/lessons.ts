@@ -1,3 +1,4 @@
+import { appliedLayers } from "./fieldwork/appliedLayers.ts";
 import { markets } from "./markets.ts";
 import { statisticsPractice } from "./statisticsPractice.ts";
 import { programLayer } from "./programmingLessons.ts";
@@ -9,6 +10,7 @@ export type ScienceLayer = { bits: string[]; bitsEn?: string[]; code?: string; d
 type ScienceLesson = { basic: ScienceLayer; exam: ScienceLayer; adv: ScienceLayer };
 
 export const scienceLessons: Record<ScienceId, ScienceLesson> = {
+  ...appliedLayers,
   python: {
     basic: programLayer("basic"),
     exam: programLayer("exam"),
@@ -20,7 +22,11 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
         "Trung bình cộng là tổng chia cho số phần tử.",
         "Trung vị là số đứng giữa sau khi xếp tăng. Dãy chẵn lấy trung bình hai số giữa.",
       ],
+      bitsEn: ["The arithmetic mean is the sum divided by the number of values.","The median is the middle value after sorting. For an even count, average the two middle values."],
       drill: {
+        qEn: "Find the mean and median of 2, 4, 4, 6, 9.",
+        answerEn: "Mean 5, median 4",
+        stepsEn: ["The five numbers sum to 25, so the mean is 5.","The middle value is 4."],
         q: "Dãy 2, 4, 4, 6, 9. Trung bình và trung vị?",
         answer: "Trung bình 5, trung vị 4",
         steps: ["Tổng 25, có 5 số, trung bình 5.", "Số giữa là 4."],
@@ -31,7 +37,11 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
         "Phương sai quần thể: $\\dfrac1n\\sum (x_i-\\bar x)^2$.",
         "Độ lệch chuẩn là căn của phương sai.",
       ],
+      bitsEn: ["For a nonempty population, variance is $\\dfrac1n\\sum (x_i-\\bar x)^2$.","The standard deviation is the nonnegative square root of the variance."],
       drill: {
+        qEn: "Find the population variance of 2, 4, 6.",
+        answerEn: "$8/3$",
+        stepsEn: ["The mean is 4.","Squared deviations are 4, 0, 4.","Divide the sum 8 by 3 to obtain $8/3$."],
         q: "Phương sai quần thể của 2, 4, 6.",
         answer: "$8/3$",
         steps: ["Trung bình 4.", "Bình phương độ lệch: 4, 0, 4.", "Tổng 8, chia 3 được $8/3$."],
@@ -42,7 +52,11 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
         "Một điểm lệch xa kéo trung bình, trung vị có thể đứng yên hơn.",
         "Đọc biểu đồ: nhìn đơn vị trục trước khi so sánh cột.",
       ],
+      bitsEn: ["An extreme observation can move the mean more than the median.","Check the units on the axes before comparing bars."],
       drill: {
+        qEn: "Find the median of 1, 2, 3, 100.",
+        answerEn: "$2.5$",
+        stepsEn: ["The middle values are 2 and 3.","The median is $(2+3)/2=2.5$.","The value 100 pulls the mean up to 26.5."],
         q: "Trung vị của 1, 2, 3, 100.",
         answer: "$2{,}5$",
         steps: ["Hai số giữa là 2 và 3.", "Trung vị $(2+3)/2=2{,}5$.", "Trung bình 26,5 bị 100 kéo đi."],
@@ -89,34 +103,79 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
       bits: [
         "Rơi tự do gần đất: $h=4{,}9t^2$ nếu bỏ sức cản, $h$ tính bằng mét, $t$ bằng giây.",
         "Chiều thời gian lấy nghiệm dương.",
+        "Quãng đường rơi tự do tỉ lệ với bình phương thời gian; vận tốc chạm đất $v=gt$ với $g\\approx9{,}8\\ \\mathrm{m/s^2}$.",
+      ],
+      bitsEn: [
+        "Free fall near the ground: $h=4{,}9t^2$ when air resistance is ignored, with $h$ in metres and $t$ in seconds.",
+        "Time is taken as the positive root.",
+        "Free-fall distance is proportional to the square of time; impact speed is $v=gt$ with $g\\approx9{,}8\\ \\mathrm{m/s^2}$.",
       ],
       drill: {
         q: "Từ 122,5 m, $h=4{,}9t^2$. Sau bao nhiêu giây chạm đất?",
+        qEn: "From 122.5 m, with $h=4{,}9t^2$, how many seconds until it hits the ground?",
         answer: "5",
         steps: ["$4{,}9t^2=122{,}5$.", "$t^2=25$.", "$t=5$."],
+        stepsEn: ["$4{,}9t^2=122{,}5$.", "$t^2=25$.", "$t=5$."],
       },
+      extraDrills: [{
+        q: "Vật rơi tự do từ độ cao 45 m, lấy $g=10\\ \\mathrm{m/s^2}$. Tính thời gian rơi và vận tốc chạm đất (bỏ sức cản).",
+        qEn: "An object falls freely from 45 m; take $g=10\\ \\mathrm{m/s^2}$. Find the falling time and impact speed, ignoring air resistance.",
+        steps: ["$h=\\tfrac12 gt^2$ nên $t=\\sqrt{2h/g}=\\sqrt9=3$ s.", "$v=gt=10\\cdot3=30$ m/s."],
+        stepsEn: ["$h=\\tfrac12 gt^2$, so $t=\\sqrt{2h/g}=\\sqrt9=3$ s.", "$v=gt=10\\cdot3=30$ m/s."],
+        answer: "3 s; 30 m/s", answerEn: "3 s; 30 m/s",
+      }],
     },
     exam: {
       bits: [
         "Đi một quãng với $v_1$, về cùng quãng với $v_2$: tốc độ trung bình là trung bình điều hòa $\\dfrac{2v_1v_2}{v_1+v_2}$.",
         "Không lấy trung bình cộng của hai vận tốc.",
+        "Công cơ học $A=Fs\\cos\\alpha$ với $\\alpha$ là góc giữa lực và độ dời; công suất $P=A/t$, đơn vị oát (W).",
+      ],
+      bitsEn: [
+        "Going one way at $v_1$ and returning over the same distance at $v_2$, the average speed is the harmonic mean $\\dfrac{2v_1v_2}{v_1+v_2}$.",
+        "Do not take the arithmetic mean of the two speeds.",
+        "Mechanical work is $A=Fs\\cos\\alpha$, where $\\alpha$ is the angle between force and displacement; power is $P=A/t$ in watts (W).",
       ],
       drill: {
         q: "Đi 60 km/h, về 40 km/h. Tốc độ trung bình cả đi lẫn về (km/h)?",
+        qEn: "Travel out at 60 km/h and back at 40 km/h. What is the average speed for the whole round trip (km/h)?",
         answer: "48",
         steps: ["$2\\cdot 60\\cdot 40/(60+40)$.", "$4800/100=48$."],
+        stepsEn: ["$2\\cdot 60\\cdot 40/(60+40)$.", "$4800/100=48$."],
       },
+      extraDrills: [{
+        q: "Lực kéo 50 N làm thùng đi đều 10 m theo phương của lực trong 20 s. Tính công của lực kéo và công suất.",
+        qEn: "A 50 N pulling force moves a crate 10 m along the force's direction in 20 s. Find the work done by the pull and the power.",
+        steps: ["$A=Fs=50\\cdot10=500$ J.", "$P=A/t=500/20=25$ W."],
+        stepsEn: ["$A=Fs=50\\cdot10=500$ J.", "$P=A/t=500/20=25$ W."],
+        answer: "500 J; 25 W", answerEn: "500 J; 25 W",
+      }],
     },
     adv: {
       bits: [
         "Định luật Ohm: $U=IR$. Công suất một chiều $P=UI=I^2R$.",
         "Đơn vị: vôn, ampe, ôm, oát.",
+        "Hai điện trở mắc nối tiếp: $R=R_1+R_2$; mắc song song: $\\dfrac1R=\\dfrac1{R_1}+\\dfrac1{R_2}$.",
+      ],
+      bitsEn: [
+        "Ohm's law: $U=IR$. DC power: $P=UI=I^2R$.",
+        "Units: volt, ampere, ohm, watt.",
+        "Two resistors in series: $R=R_1+R_2$; in parallel: $\\dfrac1R=\\dfrac1{R_1}+\\dfrac1{R_2}$.",
       ],
       drill: {
         q: "Hiệu điện thế 12 V, điện trở 4 Ω. Cường độ dòng điện bằng bao nhiêu ampe?",
+        qEn: "A voltage of 12 V is applied across a 4 Ω resistor. What is the current in amperes?",
         answer: "3",
         steps: ["$I=U/R$.", "$12/4=3$."],
+        stepsEn: ["$I=U/R$.", "$12/4=3$."],
       },
+      extraDrills: [{
+        q: "Hai điện trở $6\\ \\Omega$ và $3\\ \\Omega$ mắc song song vào hiệu điện thế 12 V. Tính điện trở tương đương và cường độ dòng điện trong mạch chính.",
+        qEn: "Resistors of $6\\ \\Omega$ and $3\\ \\Omega$ are connected in parallel across 12 V. Find the equivalent resistance and the total current.",
+        steps: ["$\\dfrac1R=\\dfrac16+\\dfrac13=\\dfrac12$ nên $R=2\\ \\Omega$.", "$I=U/R=12/2=6$ A."],
+        stepsEn: ["$\\dfrac1R=\\dfrac16+\\dfrac13=\\dfrac12$, so $R=2\\ \\Omega$.", "$I=U/R=12/2=6$ A."],
+        answer: "$2\\ \\Omega$; 6 A", answerEn: "$2\\ \\Omega$; 6 A",
+      }],
     },
   },
   "kinh-te": {
@@ -262,15 +321,18 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
         "Khoảng tin cậy đối xứng thường có dạng ước lượng ± hệ số tới hạn × sai số chuẩn. Sai số chuẩn đo độ biến thiên của ước lượng qua các mẫu.",
       ],
       bitsEn: [
+        "For a nonempty population, variance is $\\dfrac1n\\sum (x_i-\\bar x)^2$.",
+        "The standard deviation is the nonnegative square root of the variance.",
         "Population variance averages squared deviations. For an unbiased estimate from independent identically distributed observations, divide the squared deviation sum by n − 1 for n > 1.",
         "Specify the null H₀ and alternative H₁ before seeing results. Identify the parameter, units and direction.",
         "A symmetric confidence interval often uses estimate ± critical value × standard error. Standard error measures variation of the estimate across samples.",
       ],
       extraDrills: statisticsPractice.exam,
       drill: {
-        q: "Phương sai quần thể của 2, 4, 6.",
         qEn: "Find the population variance of 2, 4, 6.",
-        stepsEn: ["The mean is 4.", "Sum 4, 0 and 4 and divide by 3."],
+        answerEn: "$8/3$",
+        stepsEn: ["The mean is 4.","Squared deviations are 4, 0, 4.","Divide the sum 8 by 3 to obtain $8/3$."],
+        q: "Phương sai quần thể của 2, 4, 6.",
         answer: "$8/3$",
         steps: ["Trung bình 4.", "Bình phương độ lệch: 4, 0, 4.", "Tổng 8, chia 3 được $8/3$."],
       },

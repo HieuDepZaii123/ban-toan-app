@@ -1,0 +1,103 @@
+/* Bộ giải tam giác trong Xưởng hình. */
+.tri-solver { display: grid; gap: 12px; }
+.tri-solver h3 { margin: 0; }
+.tri-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.tri-fields label { display: grid; gap: 4px; font-size: 0.9rem; }
+.tri-fields input {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--plot-bg);
+  color: var(--ink);
+  font: inherit;
+}
+.tri-alert { margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--sheet); border-left: 4px solid #c4552a; }
+.tri-note { margin: 0; font-weight: 600; color: var(--accent); }
+.tri-svg { width: 100%; max-width: 520px; height: auto; background: var(--plot-bg); border: 1px solid var(--line); border-radius: 14px; }
+.tri-shape { fill: color-mix(in srgb, var(--accent) 12%, transparent); stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.tri-arc { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+.tri-h, .tri-m, .tri-l { stroke-width: 1.5; stroke-dasharray: 5 4; }
+.tri-h { stroke: #c4552a; }
+.tri-m { stroke: #3b6fb6; }
+.tri-l { stroke: #8a5bb5; }
+.tri-circle { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+.tri-in { stroke: #c08a1a; }
+.tri-dot { fill: var(--ink); }
+.tri-name { fill: currentColor; font-weight: 800; font-size: 15px; }
+.tri-len { fill: currentColor; font-size: 12px; }
+.tri-small { fill: currentColor; font-size: 11px; }
+.tri-table { border-collapse: collapse; width: 100%; max-width: 520px; font-variant-numeric: tabular-nums; }
+.tri-table th, .tri-table td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: right; }
+.tri-table th[scope="row"] { text-align: left; font-weight: 600; }
+.tri-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0; max-width: 520px; }
+.tri-facts div { background: var(--sheet); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
+.tri-facts dt { font-size: 0.8rem; opacity: 0.8; }
+.tri-facts dd { margin: 0; font-weight: 800; font-size: 1.1rem; }
+.tri-steps { display: grid; gap: 8px; padding-left: 1.3em; }
+@media (max-width: 560px) {
+  .tri-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tri-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Dây cung, cung và hình quạt. */
+.circ-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.circ-fill { stroke: none; fill: color-mix(in srgb, var(--accent) 28%, transparent); }
+.circ-arc { fill: none; stroke: var(--accent); stroke-width: 3.5; stroke-linecap: round; }
+.circ-radius { stroke: var(--ink); stroke-width: 1.5; }
+.circ-chord { stroke: var(--ink); stroke-width: 2.5; }
+
+/* Hình học tọa độ Oxy. */
+.coord-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.coord-fields fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; }
+.coord-fields legend { font-weight: 700; padding: 0 4px; }
+.coord-fields label { display: grid; gap: 2px; font-size: 0.85rem; }
+.coord-fields input { min-height: 44px; min-width: 0; padding: 0 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--plot-bg); color: var(--ink); font: inherit; }
+.coord-grid { stroke: var(--line); stroke-width: 1; }
+.coord-axis { stroke: var(--ink); stroke-width: 1.5; opacity: 0.7; }
+.coord-tick { fill: currentColor; font-size: 10px; opacity: 0.75; }
+.coord-extra { fill: var(--accent); }
+.coord-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 560px) { .coord-fields { grid-template-columns: 1fr; } }
+
+/* Tọa độ không gian Oxyz. */
+.oxyz-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.oxyz-fields fieldset { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* Hình chóp, lăng trụ. */
+.solid-title { font-weight: 600; }
+.solid-fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 10px 0; }
+.solid-field, .solid-area { display: grid; gap: 4px; font-size: .9rem; }
+.solid-area { margin: 8px 0; }
+.solid-area textarea { font: inherit; padding: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--plot-bg); color: inherit; }
+.solid-edge { stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
+.solid-hidden { stroke: var(--ink); stroke-width: 1.4; stroke-dasharray: 6 5; opacity: .75; }
+.solid-plane { fill: color-mix(in srgb, var(--accent) 22%, transparent); stroke: none; }
+.solid-plane-edge { stroke: var(--accent); stroke-width: 1.5; opacity: .8; }
+.solid-line { stroke: #c4552a; stroke-width: 3; stroke-linecap: round; }
+.solid-hot { fill: #c4552a; }
+.solid-answers { list-style: none; padding: 0; display: grid; gap: 6px; }
+.solid-answers details { border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; }
+.solid-answers summary { cursor: pointer; }
+.solid-error { color: #b3261e; }
+.solid-note-plane { fill-opacity: .2; stroke: none; }
+.solid-plane-name { font-size: 12px; font-weight: 700; paint-order: stroke; stroke: var(--plot-bg); stroke-width: 3px; }
+.solid-right { fill: none; stroke: #c4552a; stroke-width: 1.5; }
+.solid-angle { fill: none; stroke: #c4552a; stroke-width: 2; }
+.solid-angle-name { fill: #c4552a; font-weight: 700; font-size: 14px; }
+.solid-stage { display: grid; gap: 8px; justify-items: start; }
+.solid-turn { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.solid-turn label { display: flex; align-items: center; gap: 6px; }
+.solid-hyps { padding-left: 1.2em; display: grid; gap: 6px; }
+.solid-hyps > li > button { text-align: left; font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--plot-bg); color: inherit; cursor: pointer; }
+.solid-hyps > li > button[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 30%, transparent); }
+.solid-hyps ul { margin: 6px 0 0; padding-left: 1.1em; display: grid; gap: 4px; }
+.solid-plane-notes { list-style: none; padding: 0; display: grid; gap: 4px; }
+.solid-swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: middle; opacity: .7; }
+.solid-method { margin: 8px 0 2px; font-weight: 700; font-size: .9rem; color: var(--accent); }
+.solid-derived { margin: 6px 0; }
+.solid-derived summary { cursor: pointer; font-weight: 600; }

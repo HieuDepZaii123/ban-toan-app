@@ -17,6 +17,7 @@ describe("ChatPanel", () => {
     const user = userEvent.setup();
     const server = fakeServer({});
     renderAt("/", <ChatPanel onClose={() => undefined} />);
+    await user.click(screen.getByText("Examples and quick questions"));
     await user.selectOptions(screen.getByLabelText(/Word problems/), "Packing");
     expect(question()).toHaveValue("Pack 125 fruits into boxes holding at most 12 fruits each. What is the minimum number of boxes?");
     expect(server.sent("POST /api/chat")).toHaveLength(0);
@@ -27,6 +28,7 @@ describe("ChatPanel", () => {
     renderAt("/", <ChatPanel onClose={() => undefined} />);
     await user.click(screen.getByText("Personal tutor · choose how to learn"));
     await user.selectOptions(screen.getByLabelText("Learning activity"), "guide");
+    await user.click(screen.getByText("Examples and quick questions"));
     await user.click(screen.getByRole("button", { name: "3x − 7 = 8" }));
     expect(question()).toHaveValue("3x − 7 = 8");
     expect(server.sent("POST /api/chat")).toHaveLength(0);
@@ -45,9 +47,12 @@ describe("ChatPanel", () => {
     await user.selectOptions(screen.getByLabelText("Grade"), "6");
     await user.selectOptions(screen.getByLabelText("Goal"), "exam");
     await user.selectOptions(screen.getByLabelText("Minutes per session"), "15");
+    await user.selectOptions(screen.getByLabelText("Explanation style"), "example");
     await user.type(question(), "Fractions{Enter}");
     await screen.findByText("Try this diagnostic question.");
-    expect(server.sent("POST /api/chat")[0]).toMatchObject({ activity: "assess", learner: { grade: 6, goal: "exam", minutes: 15 }, mode: "hint" });
+    const sent=server.sent("POST /api/chat")[0];
+    expect(sent).toMatchObject({ activity: "assess", learner: { grade: 6, goal: "exam", minutes: 15, style: "example" }, mode: "hint" });
+    expect(sent).not.toHaveProperty("learner.tracks");
   });
 
   test("sends a question as a hint request and shows the reply with the quota left", async () => {

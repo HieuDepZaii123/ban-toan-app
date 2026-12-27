@@ -1,4 +1,3 @@
-import { num } from "./num.ts";
 import type { Study } from "./types.ts";
 
 const R = String.raw;
@@ -13,8 +12,8 @@ export const linearAlgebraStudies: Study[] = [
     questionEn: R`Let $A_k=\begin{pmatrix}k&0\\0&1\end{pmatrix}$. When the plane is transformed, by what factor is the unit square area scaled?`,
     hint: R`Kéo $k$, tính $\det(A_k)$ và diện tích ảnh của hình vuông đơn vị.`,
     hintEn: R`Drag $k$, compute $\det(A_k)$ and the area of the unit square image.`,
-    block: R`Cần $k$ hữu hạn; ở đây xét $k>0$ để diện tích không đổi dấu.`,
-    blockEn: R`Need finite $k$; here consider $k>0$ so area sign does not flip.`,
+    block: R`Chọn $k>0$ để phép biến đổi giữ nguyên hướng.`,
+    blockEn: R`Choose $k>0$ to preserve orientation.`,
     preset: { k: 1 },
     controls: ["k"],
     guesses: [
@@ -30,10 +29,9 @@ export const linearAlgebraStudies: Study[] = [
     ],
     plotX: "k",
     plotY: "area",
-    measure: (params) => {
-      const k = num(params, "k");
-      const det = k * 1;
-      return { k, det, area: Math.abs(det) };
+    measure: ({ k }) => {
+      if (k === undefined || !Number.isFinite(k) || k <= 0) return null;
+      return { k, det: k, area: k };
     },
     formula: (k) => Math.abs(k),
     tol: 1e-9,
@@ -52,8 +50,8 @@ export const linearAlgebraStudies: Study[] = [
     questionEn: R`Let $A_t=\begin{pmatrix}1&t\\0&3\end{pmatrix}$. How does the sum of the two eigenvalues depend on $t$?`,
     hint: R`Kéo $t$, tính giá trị riêng và so với vết $1+3$.`,
     hintEn: R`Drag $t$, compute eigenvalues and compare with trace $1+3$.`,
-    block: R`Ma trận tam giác trên có giá trị riêng trên đường chéo.`,
-    blockEn: R`An upper triangular matrix has eigenvalues on its diagonal.`,
+    block: R`Chọn giá trị $t$ hữu hạn.`,
+    blockEn: R`Choose a finite value of $t$.`,
     preset: { t: 0 },
     controls: ["t"],
     guesses: [
@@ -70,8 +68,8 @@ export const linearAlgebraStudies: Study[] = [
     ],
     plotX: "t",
     plotY: "sum",
-    measure: (params) => {
-      const t = num(params, "t");
+    measure: ({ t }) => {
+      if (t === undefined || !Number.isFinite(t)) return null;
       // Giá trị riêng của [[1, t], [0, 3]]: nghiệm của λ² − (a + d)λ + (ad − bc) = 0, tính từ các phần tử.
       const [a, b, c, d] = [1, t, 0, 3];
       const trace = a + d;
@@ -84,8 +82,8 @@ export const linearAlgebraStudies: Study[] = [
     formula: () => 4,
     tol: 1e-9,
     samples: [{ t: -2 }, { t: -1 }, { t: 0 }, { t: 1 }, { t: 2 }],
-    result: R`Với ma trận tam giác, giá trị riêng là $1$ và $3$ nên tổng là $4=\operatorname{tr}(A_t)$, không phụ thuộc $t$.`,
-    resultEn: R`For a triangular matrix, eigenvalues are $1$ and $3$, so the sum is $4=\operatorname{tr}(A_t)$, independent of $t$.`,
+    result: R`Vì $\det(A_t-\lambda I)=(1-\lambda)(3-\lambda)-t\cdot0$, hai nghiệm luôn là $1$ và $3$. Tổng của chúng bằng vết $\operatorname{tr}(A_t)=4$ với mọi $t$.`,
+    resultEn: R`Since $\det(A_t-\lambda I)=(1-\lambda)(3-\lambda)-t\cdot0$, the roots are always $1$ and $3$. Their sum equals the trace $\operatorname{tr}(A_t)=4$ for every $t$.`,
     follow: R`Tích hai giá trị riêng có bằng định thức không?`,
     followEn: R`Does the product of eigenvalues equal the determinant?`,
   },

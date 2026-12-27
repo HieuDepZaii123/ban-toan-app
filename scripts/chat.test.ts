@@ -168,6 +168,25 @@ for (const card of cards) {
   );
 }
 
+const photoTask = {...ask("Giải bài trong ảnh"),license:"bt_premium",mode:"solve",image:"data:image/png;base64,AA=="};
+const photoEnv = env({mode:"live",complete:async (_,__,image)=>image
+  ? "Đề từ ảnh: Cho tứ diện ABCD. AB ⊥ BC. AB ⊥ BD. Chứng minh AB ⊥ (BCD).\nLời giải thử."
+  : "Thiếu ảnh"});
+const viaImage = await post(photoEnv,photoTask);
+assert(viaImage.status===200 && String(viaImage.json.transcription).includes("AB ⊥ (BCD)")&&!/§82|Lời giải thử/.test(String(viaImage.json.reply)),"only transcription before confirmation");
+const lostStroke=await post(env({mode:"live",complete:async()=>"PHOTO: Cho hình chữ nhật ABCD. Chứng minh AC = BD.\nGiải ngay."}),photoTask);
+assert(String(lostStroke.json.transcription).endsWith("AC = BD.")&&!String(lostStroke.json.reply).includes("Giải ngay"),"missing inequality stroke requires review");
+const malformed=await post(env({mode:"live",complete:async()=>"Giải ngay."}),photoTask);
+assert(!malformed.json.transcription&&!String(malformed.json.reply).includes("Giải ngay"),"never forward an unstructured photo solution");
+const imageHint = await post(photoEnv,{...photoTask,mode:"hint"});
+assert(!String(imageHint.json.reply).includes("§82"),"no local full proof in hint mode");
+assert((await post(photoEnv,{...photoTask,parent:true})).status===403,"parent restriction for photos");
+const blurry = await post(env({mode:"live",complete:async()=>"Ảnh mờ, hãy gửi lại."}),photoTask);
+assert(blurry.json.reply==="Ảnh mờ, hãy gửi lại.","uncertain image kept");
+const misread = await post(env({mode:"live",complete:async()=>"Đề từ ảnh: Cho tam giac ABC vuong tai A. Chung minh BCA2 = ABA2 + ACA2.\nĐáp án giả."}),photoTask);
+assert(String(misread.json.reply).includes("dấu mũ")&&!String(misread.json.reply).includes("Đáp án giả"),"ambiguous OCR exponent blocks answer");
+const unverifiedPhoto = await post(env({mode:"live",complete:async()=>"Đề từ ảnh: Cho tam giac ABC. Chung minh AC = BC.\nThử giải."}),photoTask);
+assert(String(unverifiedPhoto.json.reply).includes("chưa xác minh"),"flag unverified photo");
 if (fails.length > 0) {
   console.error(fails.join("\n"));
   process.exit(1);

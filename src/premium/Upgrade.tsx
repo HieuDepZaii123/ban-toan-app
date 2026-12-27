@@ -156,6 +156,7 @@ export function Upgrade() {
       <main id="content" className="pay">
         <p className="kicker">Premium</p>
         <h1>{t(lang, "Nâng cấp Premium", "Upgrade to Premium")}</h1>
+        <ExamHighlight />
         <ComparePlans />
         <PremiumBenefits />
         <p className="pay-note">
@@ -548,6 +549,32 @@ function BankBlock({
   );
 }
 
+/** Phần ôn thi tốt nghiệp THPT, gom lên đầu trang Premium. Chỉ nêu những gì Premium đã có. */
+function ExamHighlight() {
+  const lang = useLang();
+  const items = [
+    [t(lang, "Thi thử theo cấu trúc đề tốt nghiệp", "Mock exams in the graduation-exam format"), t(lang, "Ba phần như đề từ năm 2025: 12 câu trắc nghiệm, 4 câu đúng sai, 6 câu trả lời ngắn, 90 phút. Làm bao nhiêu đề cũng được.", "The three parts used since 2025: 12 multiple choice, 4 true/false, 6 short answer, 90 minutes. As many papers as you like."), "/thi-thu"],
+    [t(lang, "Ôn lỗi sai theo lịch", "Scheduled mistake review"), t(lang, "Câu sai tự quay lại sau 1, 3, 7 và 14 ngày, kèm chủ đề mất điểm nhiều nhất.", "Missed questions come back after 1, 3, 7 and 14 days, with the topics that cost the most points."), "/on-loi-sai"],
+    [t(lang, "Biểu đồ tiến bộ", "Progress chart"), t(lang, "Điểm tổng qua 10 đề gần nhất cho biết bạn đang lên hay xuống.", "Total scores across your 10 latest papers show whether you are rising."), "/thi-thu"],
+    [t(lang, "Lời giải đầy đủ và chấm bài", "Full solutions and marking"), t(lang, "Sau khi tự thử, xem trọn từng bước. Chấm 40 lượt mỗi ngày, chỉ ra bước sai đầu tiên.", "After trying, see every step. 40 markings a day that point to the first wrong step."), "/cham-bai"],
+  ] as const;
+  return (
+    <section className="pay-exam" aria-labelledby="exam-title">
+      <p className="pay-exam-tag">{t(lang, "Nổi bật trong Premium", "Highlighted in Premium")}</p>
+      <h2 id="exam-title">{t(lang, "Ôn thi tốt nghiệp THPT", "Revise for the graduation exam")}</h2>
+      <ul>
+        {items.map(([title, body, href]) => (
+          <li key={title}>
+            <A href={href}><strong>{title}</strong></A>
+            <span>{body}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="pay-note">{t(lang, "Đề do Bàn Toán soạn theo cấu trúc đề thi của Bộ GD&ĐT, không phải đề chính thức của Bộ.", "Papers are written by Bàn Toán in the Ministry of Education's exam format. They are not official Ministry papers.")}</p>
+    </section>
+  );
+}
+
 function ComparePlans() {
   const lang = useLang();
   const rows = [
@@ -628,30 +655,6 @@ function PremiumBenefits() {
         <li>
           <b>{t(lang, "Chụp ảnh đề bài", "Photo of a problem")}</b>
           {t(lang, ": chụp đề trong sách hay đề thi, trợ lý đọc ảnh rồi giúp bạn giải.", ": photograph a problem from a book or paper and the tutor reads it and helps.")}
-        </li>
-        <li>
-          <b>{t(lang, "Không quảng cáo", "No ads")}</b>
-          {t(lang, ": trải nghiệm học tập không bị gián đoạn bởi quảng cáo.", ": ad-free learning experience.")}
-        </li>
-        <li>
-          <b>{t(lang, "Cập nhật nội dung mới đầu", "Early access to new content")}</b>
-          {t(lang, ": các bài học, đề thi và tính năng mới được cập trước khi công khai.", ": new lessons, papers and features released before public launch.")}
-        </li>
-        <li>
-          <b>{t(lang, "Hỗ trợ ưu tiên từ kỹ sư", "Priority engineer support")}</b>
-          {t(lang, ": liên hệ trực tiếp với team phát triển khi gặp vấn đề kỹ thuật.", ": direct line to the dev team for technical issues.")}
-        </li>
-        <li>
-          <b>{t(lang, "Lưu lịch học tập cá nhân", "Personal study tracker")}</b>
-          {t(lang, ": theo dõi tiến độ, lưu bài đã làm và đề xuất lộ trình ôn tập cá nhân.", ": track progress, save completed papers, personalised review recommendations.")}
-        </li>
-        <li>
-          <b>{t(lang, "In và xuất PDF chất lượng", "High-quality PDF export")}</b>
-          {t(lang, ": in ra bài làm, đề thi và lời giải với định dạng PDF in ưu.", ": print your work, papers and solutions as print-ready PDF.")}
-        </li>
-        <li>
-          <b>{t(lang, "Trợ lý 24/7 qua tin nhắn", "24/7 tutor via messaging")}</b>
-          {t(lang, ": gửi câu hỏi bất cứ khi nào, nhận lời giải ngay cả ngoài giờ học.", ": ask anytime, get solutions even outside class hours.")}
         </li>
         <li>
           <b>{t(lang, "Chế độ phụ huynh và báo cáo tuần", "Parent mode and a weekly report")}</b>

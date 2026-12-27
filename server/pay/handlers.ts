@@ -473,7 +473,9 @@ async function cryptoResult(request: Request, env: PayEnv, store: PayStore, orde
 
 async function bankHook(request: Request, env: PayEnv, store: PayStore): Promise<Response> {
   if (!env.webhookSecret || !secretOk(request, env.webhookSecret)) return json(401, { error: "bad_secret" });
-  const notices = readBankNotices(await readJson(request));
+  const body = await readJson(request);
+  if (isSepay(request, body)) return sepayHook(env, store, body);
+  const notices = readBankNotices(body);
   if (notices.length === 0) return json(400, { error: "body" });
   const results = [];
   for (const notice of notices) {
@@ -483,6 +485,36 @@ async function bankHook(request: Request, env: PayEnv, store: PayStore): Promise
   if (!first) return json(400, { error: "body" });
   if (results.length === 1) return first;
   return json(200, { ok: true, count: results.length });
+}
+
+/** SePay sends one transaction per call and signs with `Authorization: Apikey ...`. */
+function isSepay(request: Request, body: Record<string, unknown>): boolean {
+  return typeof body.transferType === "string" || /^Apikey\s/i.test(request.headers.get("authorization") ?? "");
+}
+
+function digits(value: unknown): string {
+  return typeof value === "string" ? value.replace(/\D/g, "") : "";
+}
+
+/**
+ * SePay counts a delivery as received only for HTTP 200/201 with the body {"success": true},
+ * and retries anything else. A transfer that is not a Bàn Toán order (money going out, another
+ * linked account, a memo without an order code) is acknowledged and ignored, so SePay stops
+ * retrying. A wrong amount or an expired order is not acknowledged: it stays as a failed
+ * delivery in SePay's log, where the owner sees it and can confirm the order by hand.
+ */
+async function sepayHook(env: PayEnv, store: PayStore, body: Record<string, unknown>): Promise<Response> {
+  const received = json(200, { success: true });
+  if (body.transferType !== undefined && body.transferType !== "in") return received;
+  const accounts = [digits(body.accountNumber), digits(body.subAccount)].filter(Boolean);
+  if (accounts.length > 0 && !accounts.includes(digits(env.bankAccountNo))) return received;
+  const notice = oneNotice(body)[0];
+  if (!notice) return received;
+  const result = await settleBank(env, store, notice);
+  if (result.status === 200) return received;
+  const { error } = await result.json() as { error?: string };
+  if (error === "content" || error === "not_found") return received;
+  return json(200, { success: false, error: error ?? "not_applied" });
 }
 
 async function settleBank(env: PayEnv, store: PayStore, notice: BankNotice): Promise<Response> {

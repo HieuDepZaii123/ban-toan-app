@@ -74,6 +74,19 @@ export const MIGRATIONS: readonly (readonly string[])[] = [
     )`,
     "CREATE INDEX IF NOT EXISTS chat_hits_key_at ON chat_hits (key, at)",
   ],
+  [
+    // Người đã tự đánh dấu đồng ý nhận email (server/news/newsletter.ts). Email đã viết thường.
+    `CREATE TABLE IF NOT EXISTS newsletter_subscribers (
+      email TEXT PRIMARY KEY,
+      role TEXT NOT NULL,
+      source TEXT NOT NULL,
+      consent_version TEXT NOT NULL,
+      consented_at BIGINT NOT NULL,
+      unsubscribe_token TEXT NOT NULL UNIQUE,
+      unsubscribed_at BIGINT,
+      created_at BIGINT NOT NULL
+    )`,
+  ],
 ];
 
 /** Khóa advisory riêng của app (số tùy chọn, cố định). */

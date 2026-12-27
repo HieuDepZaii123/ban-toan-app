@@ -1,0 +1,118 @@
+import type { CaseStudy } from "./types.ts";
+
+export const cases = {
+  "tan-suat": {
+    principle: ["Cho dãy mã, đếm cặp vị trí i < j có cùng mã. Khi đọc mã tại j, mỗi lần xuất hiện trước đó tạo ra đúng một cặp mới. Dùng từ điển lưu số lần đã thấy của từng mã.","Given a sequence of IDs, count equal pairs of positions i < j. Each earlier occurrence of the current ID forms exactly one new pair with j. Store the frequency seen so far in a dictionary."],
+    rule: ["Trước mỗi lượt, biến đếm bằng số cặp trong phần đã đọc. Cộng tần suất cũ rồi mới tăng nó giữ đúng bất biến này. Với k mã khác nhau, bộ nhớ O(k), thời gian kỳ vọng O(n) khi tra bảng băm trung bình O(1).","Before each step the count equals all pairs in the processed prefix. Adding the old frequency before incrementing preserves this invariant. With k distinct IDs, space is O(k) and expected time is O(n) for average O(1) hash lookups."],
+    example: ["Dãy A, B, A, A thêm lần lượt 0, 0, 1, 2 cặp. Tổng 3 cũng bằng số cách chọn hai trong ba vị trí A.","A, B, A, A adds 0, 0, 1, 2 pairs. The total 3 also equals the number of ways to choose two of the three A positions."],
+    trap: ["Tăng trước rồi cộng sẽ ghép một phần tử với chính nó. Dãy rỗng và dãy một phần tử đều phải cho 0.","Incrementing first pairs a position with itself. Empty and singleton inputs must both yield 0."],
+    practice: {
+      prompt: ["Dãy A, C, A, B, C, A, C có bao nhiêu cặp vị trí cùng mã?","How many equal-ID position pairs are in A, C, A, B, C, A, C?"],
+      unit: ["cặp","pairs"],
+      value: 6,
+      hint: ["Mỗi mã xuất hiện k lần đóng góp k(k − 1)/2 cặp.","A key appearing k times contributes k(k − 1)/2 pairs."],
+      steps: [["A và C đều xuất hiện 3 lần, B xuất hiện 1 lần.","A and C each occur 3 times and B once."],["Tổng 3 + 3 + 0 = 6. Không phân biệt thứ tự hai vị trí.","Total 3 + 3 + 0 = 6. Reversing a pair does not count again."]],
+    },
+    sources: ["algorithms"],
+    code: {
+      filename: "tan-suat.py",
+      body: "def pairs(keys):\n    seen, total = {}, 0\n    for key in keys:\n        count = seen.get(key, 0)\n        total += count\n        seen[key] = count + 1\n    return total\n\nassert pairs([]) == pairs(\"Z\") == 0\nprint(pairs(\"ABAA\"))\n",
+      expected: "3",
+    },
+  },
+  "hai-con-tro": {
+    principle: ["Trên dãy số tăng không nghiêm ngặt, đặt l ở đầu và r ở cuối. Cần hai vị trí khác nhau. Khi l < r, so tổng hai đầu với đích T rồi chỉ dịch một đầu.","On a nondecreasing array place l at the start and r at the end. Require distinct positions. While l < r, compare the endpoint sum with target T and move just one endpoint."],
+    rule: ["Nếu tổng nhỏ hơn T, mọi phần tử còn lại ghép với đầu trái đều quá nhỏ nên loại trái. Nếu lớn hơn T thì loại phải theo lý do đối xứng. Mỗi bước thu hẹp khoảng, tốn O(n) thời gian và O(1) bộ nhớ phụ trên dãy đã sắp.","If the sum is below T, even the largest remaining partner is too small for the left endpoint. Discard it. Symmetrically discard the right endpoint for an excessive sum. The interval shrinks, giving O(n) time and O(1) extra space on sorted input."],
+    example: ["Tìm 10 trong [1, 3, 4, 7, 12]. Các tổng lần lượt là 13, 8, 10. Cặp 3 và 7 ở chỉ số 1 và 3 nếu đếm từ 0.","Find 10 in [1, 3, 4, 7, 12]. Sums are 13, 8, 10. Values 3 and 7 occupy indices 1 and 3 counting from 0."],
+    trap: ["Với dãy chưa sắp, bước loại không còn đúng. Sắp xếp trước thường tốn O(n log n) và cần lưu chỉ số gốc nếu đề yêu cầu.","With unsorted input the elimination rule fails. Sorting first typically costs O(n log n) and requires tracking original indices if requested."],
+    practice: {
+      prompt: ["Tìm tổng 11 trong [1, 2, 4, 6, 9, 13]. Tính cả lần tìm thấy, có bao nhiêu phép tính tổng hai đầu?","Seek sum 11 in [1, 2, 4, 6, 9, 13]. How many endpoint sums are computed, including the match?"],
+      unit: ["lần","sums"],
+      value: 3,
+      hint: ["Tổng quá lớn thì lùi đầu phải.","Move the right endpoint left if the sum is too large."],
+      steps: [["1 + 13 = 14 nên loại 13. 1 + 9 = 10 nên loại 1.","1 + 13 = 14 drops 13. Then 1 + 9 = 10 drops 1."],["2 + 9 = 11 ở lần thứ 3.","2 + 9 = 11 on the third comparison."]],
+    },
+    sources: ["pointers"],
+    code: {
+      filename: "hai-con-tro.py",
+      body: "def find_pair(a, target):\n    if any(a[i] > a[i+1] for i in range(len(a)-1)):\n        raise ValueError(\"expected sorted input\")\n    left, right = 0, len(a)-1\n    while left < right:\n        s = a[left] + a[right]\n        if s == target:\n            return left, right\n        if s < target:\n            left += 1\n        else:\n            right -= 1\n    return None\n\nassert find_pair([5], 10) is None\nassert find_pair([5,5], 10) == (0,1)\nprint(find_pair([1,3,4,7,12], 10))\n",
+      expected: "(1, 3)",
+    },
+  },
+  "cua-so": {
+    principle: ["Biết thay đổi từng ngày, tìm đúng k ngày liên tiếp có tổng lớn nhất, với k nguyên và 1 ≤ k ≤ n. Hai cửa sổ kề nhau dùng chung k − 1 số. Không cần cộng lại phần chung.","Given daily changes, find exactly k consecutive days with maximum sum, for integer 1 ≤ k ≤ n. Adjacent windows share k − 1 values. No need to sum them again."],
+    rule: ["Cửa sổ bắt đầu tại i có tổng $S_i$. Khi dịch một ngày, $S_{i+1}=S_i-x_i+x_{i+k}$. Khởi tạo bằng cửa sổ đầu tiên. Trên mảng có truy cập chỉ số, thời gian O(n), bộ nhớ phụ O(1) nếu không cắt mảng.","Let $S_i$ be the sum starting at i. Moving one day gives $S_{i+1}=S_i-x_i+x_{i+k}$. Initialise from the first window. On an indexed array this takes O(n) time and O(1) auxiliary space without slicing."],
+    example: ["Dãy [4, −2, 3, 8, −6] với k = 3 cho tổng 5, 9, 5. Chẳng hạn 5 − 4 + 8 = 9. Cửa sổ tốt nhất là ngày 2 đến 4 nếu đếm từ 1.","For [4, −2, 3, 8, −6] and k = 3, sums are 5, 9, 5. For instance 5 − 4 + 8 = 9. The best period is days 2 to 4 counting from 1."],
+    trap: ["Nếu mọi số âm thì đáp án vẫn âm. Với luồng dữ liệu chỉ đọc một lượt và không truy cập lại được, cần hàng đợi O(k) để nhớ số đi ra.","All-negative input still gives a negative result. For a one-pass stream without random access keep a queue of size O(k) to remember the outgoing values."],
+    practice: {
+      prompt: ["Tổng lớn nhất của 2 phần tử kề nhau trong [−8, −3, −4, −2, −9] là bao nhiêu?","What is the largest sum of 2 adjacent elements in [−8, −3, −4, −2, −9]?"],
+      unit: ["đơn vị","units"],
+      value: -6,
+      hint: ["Tổng đầu tiên là −11. Đừng khởi tạo kỷ lục bằng 0.","The initial sum is −11. Avoid starting the record at zero."],
+      steps: [["Bốn tổng là −11, −7, −6, −11.","The four sums are −11, −7, −6, −11."],["Lớn nhất là −4 + (−2) = −6.","The largest is −4 + (−2) = −6."]],
+    },
+    sources: ["pointers"],
+    code: {
+      filename: "cua-so.py",
+      body: "def best_window(a, k):\n    if type(k) is not int or not 1 <= k <= len(a):\n        raise ValueError(\"window\")\n    best = total = sum(a[i] for i in range(k))\n    for i in range(k, len(a)):\n        total += a[i] - a[i-k]\n        best = max(best, total)\n    return best\n\nassert best_window([-5, -1], 1) == -1\nprint(best_window([4,-2,3,8,-6], 3))\n",
+      expected: "9",
+    },
+  },
+  "tron": {
+    principle: ["Chia danh sách gần đều tới khi mỗi phần có nhiều nhất một dòng. Trộn hai nửa đã sắp tăng bằng cách lấy dòng nhỏ hơn ở đầu. Khi bằng khóa, lấy từ nửa trái để giữ thứ tự ban đầu.","Halve the list until each piece has at most one row. Merge sorted halves by taking the smaller head. On equal keys take the left head to preserve original order."],
+    rule: ["Hai đầu là hai ứng viên nhỏ nhất còn lại nên đầu ra luôn là phần đầu đúng của dãy đã sắp. Trộn m và n dòng dương cần tối đa m + n − 1 lần so khóa. Mỗi tầng xử lý O(N) dòng, có O(log N) tầng, bộ nhớ phụ cực đại O(N).","The heads are the two candidates for the next minimum, so output is always the correct sorted prefix. Merging positive lengths m and n takes at most m + n − 1 key comparisons. O(N) per level over O(log N) levels uses O(N) peak extra space."],
+    example: ["Trộn [2A, 5B] và [2C, 4D] theo số. Lấy 2A trước 2C, tiếp đến 4D rồi chép 5B. Có 3 lần so khóa. A vẫn đứng trước C.","Merge [2A, 5B] and [2C, 4D] by number. Take 2A before 2C, then 4D and append 5B. This takes 3 key comparisons. A stays before C."],
+    trap: ["Nếu lấy bên phải khi bằng nhau, thứ tự cũ có thể đảo. Xóa đầu danh sách Python liên tục còn làm tăng chi phí dịch phần tử.","Choosing right on ties can reverse the original order. Repeatedly removing the first Python list item also incurs shifting costs."],
+    practice: {
+      prompt: ["Trộn [1, 4, 8] và [2, 3, 5, 7] theo cách trên. Cần bao nhiêu lần so hai khóa trước khi chép phần dư?","Merge [1, 4, 8] with [2, 3, 5, 7] as above. How many key comparisons before appending leftovers?"],
+      unit: ["lần","comparisons"],
+      value: 6,
+      hint: ["Đếm mỗi lần lấy một đầu khi cả hai bên chưa rỗng.","Count one selection while both sides remain nonempty."],
+      steps: [["Lần lượt lấy 1, 2, 3, 4, 5, 7 sau 6 lần so.","Take 1, 2, 3, 4, 5, 7 in 6 comparisons."],["Hết bên phải. Chép 8 không so thêm. Tổng là 6.","The right is empty. Append 8 without comparison. Total 6."]],
+    },
+    sources: ["algorithms"],
+    code: {
+      filename: "tron.py",
+      body: "def merge_sort(rows):\n    if len(rows) <= 1:\n        return rows\n    mid = len(rows)//2\n    a, b = merge_sort(rows[:mid]), merge_sort(rows[mid:])\n    i = j = 0\n    out = []\n    while i < len(a) and j < len(b):\n        if a[i][0] <= b[j][0]:\n            out.append(a[i])\n            i += 1\n        else:\n            out.append(b[j])\n            j += 1\n    return out + a[i:] + b[j:]\n\nprint(\" \".join(merge_sort([\"2A\",\"5B\",\"2C\",\"4D\"])))\n",
+      expected: "2A 2C 4D 5B",
+    },
+  },
+  "dijkstra": {
+    principle: ["Với đồ thị hữu hạn có hướng và trọng số không âm, cần tổng trọng số nhỏ nhất từ nguồn. Đặt khoảng cách nguồn bằng 0, nơi khác vô cực. Lấy đỉnh có nhãn tạm nhỏ nhất, rồi thử rút ngắn từng đỉnh kề.","For a finite directed graph with nonnegative weights, minimise total weight from a source. Start at distance 0 for the source and infinity elsewhere. Take the smallest tentative label and try to improve each neighbour."],
+    rule: ["Cập nhật $d_v=\\min(d_v,d_u+w_{uv})$. Mọi đường vòng qua phần chưa chốt phải tới một đỉnh có nhãn ít nhất bằng nhãn vừa lấy rồi cộng chi phí không âm. Vì thế có thể chốt nhãn nhỏ nhất hợp lệ. Mã dùng heap với bản ghi cũ, tốn O((V+E) log(E+2)) thời gian và O(V+E) bộ nhớ cho V đỉnh, E cạnh.","Relax $d_v=\\min(d_v,d_u+w_{uv})$. A detour through unsettled vertices must first reach one with a label at least the extracted minimum and then add nonnegative cost. The smallest valid label is final. The lazy heap code costs O((V+E) log(E+2)) time and O(V+E) space for V vertices and E edges."],
+    example: ["A→B mất 7 phút, A→C mất 2, C→B mất 3. Sau A, hai nhãn là 7 và 2. Chốt C, sửa B thành 5. Khi gặp nhãn 7 cũ của B, bỏ qua.","A→B takes 7 minutes, A→C takes 2 and C→B takes 3. After A the labels are 7 and 2. Settle C and reduce B to 5. Discard the stale label 7 for B."],
+    trap: ["BFS chỉ đảm bảo ít cạnh nhất trên đồ thị không trọng số. Dijkstra cần trọng số không âm. Đỉnh không tới được phải giữ vô cực hoặc được báo riêng.","BFS guarantees the fewest edges on an unweighted graph. Dijkstra requires nonnegative weights. Unreachable vertices should remain infinite or be reported separately."],
+    practice: {
+      prompt: ["A→B 8, A→C 3, C→B 2, C→D 10, B→D 4 phút. Đường nhanh nhất từ A đến D mất bao lâu?","A→B 8, A→C 3, C→B 2, C→D 10, B→D 4 minutes. What is the fastest time from A to D?"],
+      unit: ["phút","min"],
+      value: 9,
+      hint: ["Sau A, xét C trước B.","After A process C before B."],
+      steps: [["Qua C cải thiện B xuống 3 + 2 = 5 và đặt D = 13.","Via C improve B to 3 + 2 = 5 and set D to 13."],["Qua B hạ D xuống 5 + 4 = 9. Đường đi A→C→B→D.","Via B reduce D to 5 + 4 = 9. The route is A→C→B→D."]],
+    },
+    sources: ["paths","heap","algorithms"],
+    code: {
+      filename: "dijkstra.py",
+      body: "from heapq import heappop, heappush\nfrom math import inf, isfinite\n\ndef distances(graph, source):\n    for edges in graph.values():\n        if any(w < 0 or not isfinite(w) for _,w in edges):\n            raise ValueError(\"nonnegative finite weights only\")\n    dist, queue = {source: 0}, [(0, source)]\n    while queue:\n        d, u = heappop(queue)\n        if dist[u] != d:\n            continue\n        for v, w in graph.get(u, []):\n            if d + w < dist.get(v, inf):\n                dist[v] = d + w\n                heappush(queue, (dist[v], v))\n    return dist\n\ng = {\"A\": [(\"B\",7),(\"C\",2)], \"C\":[(\"B\",3)]}\nprint(distances(g,\"A\")[\"B\"])\n",
+      expected: "5",
+    },
+  },
+  "doi-xu": {
+    principle: ["Cho các mệnh giá nguyên dương, mỗi loại có vô hạn đồng. Cần đúng tổng T nguyên không âm với ít đồng nhất. Gọi d[t] là số đồng ít nhất để tạo t, d[0] = 0. Tổng không đạt được mang giá trị vô cực.","There are unlimited coins of each positive integer denomination. Make exact nonnegative integer T with the fewest coins. Let d[t] be the minimum count for t, with d[0] = 0 and unreachable totals infinite."],
+    rule: ["Duyệt t tăng dần, thử mọi đồng cuối c ≤ t. $d[t]=\\min_c(1+d[t-c])$ với min trên tập rỗng là vô cực. Nếu phần t − c chưa tối ưu, thay bằng cách tốt hơn sẽ giảm số đồng, mâu thuẫn. Với m loại, thời gian O(mT), bộ nhớ O(T).","Scan increasing t and try every last coin c ≤ t. $d[t]=\\min_c(1+d[t-c])$ with the empty minimum infinite. A nonoptimal remainder could be replaced by a better one, contradicting optimality. With m types, time O(mT), memory O(T)."],
+    example: ["Với 1, 3, 4 và T = 6, lấy đồng lớn nhất trước cho 4 + 1 + 1. Bảng d từ 0 đến 6 là [0, 1, 2, 1, 1, 2, 2]. Hai đồng 3 tốt hơn.","For 1, 3, 4 and T = 6, largest first gives 4 + 1 + 1. The table from 0 to 6 is [0, 1, 2, 1, 1, 2, 2]. Two 3s do better."],
+    trap: ["T có thể lớn so với số chữ số biểu diễn nó. Bài chỉ có một đồng mỗi loại cần trạng thái hoặc thứ tự cập nhật khác.","T may be large compared with its digit count. A single coin per denomination requires a different state or update order."],
+    practice: {
+      prompt: ["Với đồng 1, 4, 6, ít nhất cần bao nhiêu đồng để được 8?","With coins 1, 4, 6, what is the minimum count for 8?"],
+      unit: ["đồng xu","coins"],
+      value: 2,
+      hint: ["Thử chọn đồng 4 làm đồng cuối.","Try a 4 for the last coin."],
+      steps: [["Không có đồng 8 nên cần ít nhất 2 đồng.","No 8 coin exists, so at least 2 are needed."],["4 + 4 đạt đúng 8, chạm cận dưới 2. Tham lam sẽ lấy 6 + 1 + 1.","4 + 4 reaches 8 with the lower bound of 2. Greedy would use 6 + 1 + 1."]],
+    },
+    sources: ["algorithms"],
+    code: {
+      filename: "doi-xu.py",
+      body: "from math import inf\n\ndef minimum(coins, total):\n    if type(total) is not int or total < 0:\n        raise ValueError(\"total\")\n    if any(type(c) is not int or c <= 0 for c in coins):\n        raise ValueError(\"coin\")\n    d = [0] + [inf]*total\n    for t in range(1,total+1):\n        d[t] = min((1 + d[t-c] for c in coins if c <= t), default=inf)\n    return d[-1] if d[-1] != inf else None\n\nassert minimum([2],3) is None\nassert minimum([],0) == 0\nprint(minimum([1,3,4],6))\n",
+      expected: "2",
+    },
+  },
+} satisfies Record<string, CaseStudy>;

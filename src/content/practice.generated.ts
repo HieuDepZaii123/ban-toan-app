@@ -3345,5 +3345,461 @@ export const handPractice: GradeQuestion[] = [
     ],
     "check": "2-1**2",
     "expect": "1"
+  },
+  {
+    "id": "l1-vd-them",
+    "grade": 1,
+    "prompt": "Tổ Một đã cắm 6 lá cờ. Cần cắm thêm mấy lá để đủ 10 lá?",
+    "choices": [
+      "$3$",
+      "$5$",
+      "$4$",
+      "$6$"
+    ],
+    "answer": 2,
+    "steps": [
+      "Đã có 6 lá cờ.",
+      "Đếm tiếp từ 6 đến 10 được 4 bước.",
+      "Cắm thêm 4 lá thì 6 + 4 = 10."
+    ],
+    "check": "10-6",
+    "expect": "4"
+  },
+  {
+    "id": "l1-vd-tru2",
+    "grade": 1,
+    "prompt": "Trên giá có 38 cuốn truyện. Cô chuyển 12 cuốn sang giá khác. Giá cũ còn mấy cuốn?",
+    "choices": [
+      "$26$",
+      "$16$",
+      "$28$",
+      "$36$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Chuyển 10 cuốn thì còn 28 cuốn.",
+      "Chuyển tiếp 2 cuốn thì còn 26 cuốn.",
+      "Kiểm tra bằng cách cộng lại 26 + 12 = 38."
+    ],
+    "check": "38-12",
+    "expect": "26"
+  },
+  {
+    "id": "l2-vd-nhom",
+    "grade": 2,
+    "prompt": "Bốn bàn có 5 bạn mỗi bàn. Nếu 2 bạn ra sân thì còn bao nhiêu bạn trong phòng, biết ban đầu chỉ có các bạn ở bốn bàn?",
+    "choices": [
+      "$20$",
+      "$12$",
+      "$22$",
+      "$18$"
+    ],
+    "answer": 3,
+    "steps": [
+      "Ban đầu có 4 × 5 = 20 bạn.",
+      "Hai bạn rời phòng nên lấy 20 − 2.",
+      "Còn 18 bạn trong phòng."
+    ],
+    "check": "4*5-2",
+    "expect": "18"
+  },
+  {
+    "id": "l2-vd-gapkhuc",
+    "grade": 2,
+    "prompt": "Kiến bò dọc ba đoạn liên tiếp dài 18 cm, 12 cm và 25 cm. Kiến bò tất cả bao nhiêu cm?",
+    "choices": [
+      "$30$",
+      "$55$",
+      "$43$",
+      "$45$"
+    ],
+    "answer": 1,
+    "steps": [
+      "Hai đoạn đầu dài 18 + 12 = 30 cm.",
+      "Cộng thêm đoạn cuối dài 25 cm.",
+      "Đường kiến bò dài 30 + 25 = 55 cm."
+    ],
+    "check": "18+12+25",
+    "expect": "55"
+  },
+  {
+    "id": "l3-vd-du",
+    "grade": 3,
+    "prompt": "Có 53 bạn đi thuyền. Mỗi thuyền chở tối đa 6 bạn. Cần ít nhất mấy thuyền để đi cùng lúc?",
+    "choices": [
+      "$8$",
+      "$5$",
+      "$9$",
+      "$10$"
+    ],
+    "answer": 2,
+    "steps": [
+      "Chia 53 cho 6 được 8 dư 5.",
+      "Tám thuyền chỉ chở được 48 bạn.",
+      "Năm bạn còn lại cần thêm một thuyền, tổng cộng 9 thuyền."
+    ],
+    "check": "floor((53+6-1)/6)",
+    "expect": "9"
+  },
+  {
+    "id": "l3-vd-cvcn",
+    "grade": 3,
+    "prompt": "Vườn dài 14 m, rộng 8 m, hình chữ nhật. Chừa lối vào rộng 2 m, cần bao nhiêu mét lưới để rào phần còn lại?",
+    "choices": [
+      "$42$",
+      "$44$",
+      "$20$",
+      "$46$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Một chiều dài cộng một chiều rộng là 22 m.",
+      "Chu vi vườn là 22 × 2 = 44 m.",
+      "Trừ lối vào, cần 44 − 2 = 42 m lưới."
+    ],
+    "check": "2*(14+8)-2",
+    "expect": "42"
+  },
+  {
+    "id": "l4-vd-tonghieu",
+    "grade": 4,
+    "prompt": "Hai đội trồng 96 cây. Đội Xanh trồng nhiều hơn đội Đỏ 14 cây. Đội Đỏ trồng mấy cây?",
+    "choices": [
+      "$55$",
+      "$48$",
+      "$82$",
+      "$41$"
+    ],
+    "answer": 3,
+    "steps": [
+      "Bớt 14 cây của đội Xanh thì hai đội bằng nhau.",
+      "Tổng lúc đó là 96 − 14 = 82 cây.",
+      "Đội Đỏ trồng 82 : 2 = 41 cây."
+    ],
+    "check": "(96-14)/2",
+    "expect": "41"
+  },
+  {
+    "id": "l4-vd-phancua",
+    "grade": 4,
+    "prompt": "Thư viện có 84 sách mới, trong đó $3/7$ là truyện. Có bao nhiêu cuốn không phải truyện?",
+    "choices": [
+      "$36$",
+      "$48$",
+      "$12$",
+      "$72$"
+    ],
+    "answer": 1,
+    "steps": [
+      "Chia đều 84 cuốn thành 7 phần, mỗi phần 12 cuốn.",
+      "Sách không phải truyện chiếm 7 − 3 = 4 phần.",
+      "Có 4 × 12 = 48 cuốn như vậy."
+    ],
+    "check": "84*(7-3)/7",
+    "expect": "48"
+  },
+  {
+    "id": "l5-vd-ptcua",
+    "grade": 5,
+    "prompt": "Một bể chứa 240 lít nước. Dùng 35% lượng nước rồi đổ thêm 20 lít. Bể còn bao nhiêu lít?",
+    "choices": [
+      "$156$",
+      "$104$",
+      "$176$",
+      "$196$"
+    ],
+    "answer": 2,
+    "steps": [
+      "Sau khi dùng còn 100% − 35% = 65% lượng ban đầu.",
+      "Lượng còn lại là 240 × 65 : 100 = 156 lít.",
+      "Đổ thêm nước được 156 + 20 = 176 lít."
+    ],
+    "check": "240*65/100+20",
+    "expect": "176"
+  },
+  {
+    "id": "l5-vd-vantoc",
+    "grade": 5,
+    "prompt": "Một xe đi 90 km trong 2 giờ kể cả 30 phút nghỉ. Vận tốc trung bình khi xe chạy là bao nhiêu km/h?",
+    "choices": [
+      "$60$",
+      "$45$",
+      "$30$",
+      "$90$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Đổi 30 phút thành 0,5 giờ.",
+      "Thời gian chạy xe là 2 − 0,5 = 1,5 giờ.",
+      "Chia quãng đường cho thời gian chạy được 90 : 1,5 = 60 km/h."
+    ],
+    "check": "90/(2-30/60)",
+    "expect": "60"
+  },
+  {
+    "id": "l6-vd-bcnn",
+    "grade": 6,
+    "prompt": "Hai đèn cùng lóe sáng lúc 19 giờ. Một đèn lóe mỗi 12 giây, đèn kia mỗi 18 giây. Sau ít nhất mấy giây chúng lại cùng lóe?",
+    "choices": [
+      "$6$",
+      "$30$",
+      "$72$",
+      "$36$"
+    ],
+    "answer": 3,
+    "steps": [
+      "Thời gian cần tìm là bội chung dương nhỏ nhất.",
+      "Đèn đầu lóe sau 12, 24, 36 giây.",
+      "Đèn sau lóe sau 18, 36 giây nên lần trùng đầu tiên là sau 36 giây."
+    ],
+    "check": "lcm(12,18)",
+    "expect": "36"
+  },
+  {
+    "id": "l6-vd-tru",
+    "grade": 6,
+    "prompt": "Nhiệt độ kho đang ở −7 °C. Máy làm lạnh hạ thêm 5 °C, rồi khi mở cửa nhiệt độ tăng 9 °C. Nhiệt độ cuối tính theo °C là bao nhiêu?",
+    "choices": [
+      "$-21$",
+      "$-3$",
+      "$3$",
+      "$7$"
+    ],
+    "answer": 1,
+    "steps": [
+      "Khi làm lạnh, nhiệt độ giảm nên trừ 5.",
+      "Kho đạt −7 − 5 = −12 °C.",
+      "Mở cửa làm nhiệt độ tăng lên −12 + 9 = −3 °C."
+    ],
+    "check": "-7-5+9",
+    "expect": "-3"
+  },
+  {
+    "id": "l7-vd-tilenghich",
+    "grade": 7,
+    "prompt": "Sáu máy giống nhau đóng xong một lô hàng trong 10 giờ. Nếu chỉ dùng 4 máy cùng năng suất, cần mấy giờ để đóng lô hàng đó?",
+    "choices": [
+      "$12$",
+      "$16$",
+      "$15$",
+      "$20$"
+    ],
+    "answer": 2,
+    "steps": [
+      "Khối lượng công việc cố định nên số máy và thời gian tỉ lệ nghịch.",
+      "Cả lô cần 6 × 10 = 60 giờ máy.",
+      "Bốn máy cùng làm cần 60 : 4 = 15 giờ."
+    ],
+    "check": "6*10/4",
+    "expect": "15"
+  },
+  {
+    "id": "l7-vd-gocngoai",
+    "grade": 7,
+    "prompt": "Một mái nhà có mặt cắt tam giác. Góc ngoài tại chân trái là 125°, góc trong ở đỉnh là 75°. Góc trong tại chân phải bằng bao nhiêu độ?",
+    "choices": [
+      "$50$",
+      "$55$",
+      "$105$",
+      "$25$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Góc ngoài bằng tổng hai góc trong không kề với nó.",
+      "Gọi góc ở chân phải là x độ, ta có 75 + x = 125.",
+      "Suy ra x = 50, tức góc cần tìm là 50°."
+    ],
+    "check": "125-75",
+    "expect": "50"
+  },
+  {
+    "id": "l8-vd-hambac1",
+    "grade": 8,
+    "prompt": "Phí thuê xe gồm 25 nghìn đồng cố định và 12 nghìn đồng mỗi giờ. Với 100 nghìn đồng, thuê được tối đa mấy giờ tròn?",
+    "choices": [
+      "$5$",
+      "$7$",
+      "$8$",
+      "$6$"
+    ],
+    "answer": 3,
+    "steps": [
+      "Trừ phí cố định còn 75 nghìn đồng.",
+      "Sáu giờ tốn thêm 72 nghìn, bảy giờ tốn thêm 84 nghìn.",
+      "Vì 72 ≤ 75 < 84 nên thuê được tối đa 6 giờ."
+    ],
+    "check": "floor((100-25)/12)",
+    "expect": "6"
+  },
+  {
+    "id": "l8-vd-canhgv",
+    "grade": 8,
+    "prompt": "Một đường dốc thẳng dài 17 m đưa xe lên cao 8 m. Hình chiếu của đường dốc trên mặt đất ngang dài mấy mét?",
+    "choices": [
+      "$9$",
+      "$15$",
+      "$25$",
+      "$225$"
+    ],
+    "answer": 1,
+    "steps": [
+      "Đường dốc là cạnh huyền của tam giác vuông.",
+      "Bình phương chiều dài hình chiếu là 17² − 8² = 225.",
+      "Lấy căn dương được 15 m."
+    ],
+    "check": "sqrt(17**2-8**2)",
+    "expect": "15"
+  },
+  {
+    "id": "l9-vd-he",
+    "grade": 9,
+    "prompt": "Rạp bán 30 vé, vé người lớn 80 nghìn đồng, vé trẻ nhỏ 50 nghìn đồng. Thu được 1 860 nghìn đồng. Có bao nhiêu vé người lớn?",
+    "choices": [
+      "$18$",
+      "$15$",
+      "$12$",
+      "$24$"
+    ],
+    "answer": 2,
+    "steps": [
+      "Nếu toàn vé trẻ nhỏ thì thu 30 × 50 = 1 500 nghìn đồng.",
+      "Mỗi vé người lớn làm tăng 30 nghìn đồng so với giả định.",
+      "Khoản chênh 360 nghìn đồng ứng với 360 : 30 = 12 vé người lớn."
+    ],
+    "check": "(1860-30*50)/(80-50)",
+    "expect": "12"
+  },
+  {
+    "id": "l9-vd-goc30",
+    "grade": 9,
+    "prompt": "Một dây neo thẳng dài 24 m nối đỉnh cột thẳng đứng với mặt đất ngang và tạo góc 30° với mặt đất. Cột cao mấy mét?",
+    "choices": [
+      "$12$",
+      "$24$",
+      "$6$",
+      "$48$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Chiều cao là cạnh đối diện góc 30°.",
+      "Dây neo là cạnh huyền nên chiều cao bằng $24\\sin 30^\\circ$.",
+      "Vì $\\sin 30^\\circ=1/2$ nên cột cao 12 m."
+    ],
+    "check": "24*sin(pi/6)",
+    "expect": "12"
+  },
+  {
+    "id": "l10-vd-taphop",
+    "grade": 10,
+    "prompt": "Trong 40 bạn có 24 bạn biết bơi, 19 bạn biết đạp xe và 8 bạn biết cả hai. Mấy bạn chưa biết môn nào trong hai môn?",
+    "choices": [
+      "$3$",
+      "$8$",
+      "$13$",
+      "$5$"
+    ],
+    "answer": 3,
+    "steps": [
+      "Cộng hai nhóm được 43 lượt, trong đó 8 bạn bị đếm hai lần.",
+      "Có 43 − 8 = 35 bạn biết ít nhất một môn.",
+      "Còn 40 − 35 = 5 bạn chưa biết môn nào."
+    ],
+    "check": "40-(24+19-8)",
+    "expect": "5"
+  },
+  {
+    "id": "l10-vd-cosin",
+    "grade": 10,
+    "prompt": "Hai đường thẳng xuất phát từ cùng một ngã ba tạo góc 60°. Hai người đi theo hai đường, lần lượt được 5 km và 8 km. Họ cách nhau bao nhiêu km theo đường chim bay?",
+    "choices": [
+      "$3$",
+      "$7$",
+      "$13$",
+      "$49$"
+    ],
+    "answer": 1,
+    "steps": [
+      "Hai quãng đường là hai cạnh kẹp góc 60°.",
+      "Định lý cosin cho $d^2=25+64-80\\cos 60^\\circ=49$.",
+      "Khoảng cách dương nên d = 7 km."
+    ],
+    "check": "sqrt(25+64-2*5*8*cos(pi/3))",
+    "expect": "7"
+  },
+  {
+    "id": "l11-vd-cscsn",
+    "grade": 11,
+    "prompt": "Rạp có 15 hàng ghế. Hàng đầu có 18 ghế, mỗi hàng sau thêm 2 ghế so với hàng trước. Rạp có tổng cộng mấy ghế?",
+    "choices": [
+      "$495$",
+      "$270$",
+      "$480$",
+      "$690$"
+    ],
+    "answer": 2,
+    "steps": [
+      "Từ hàng đầu đến hàng cuối có 14 lần tăng.",
+      "Hàng cuối có 18 + 14 × 2 = 46 ghế.",
+      "Tổng cấp số cộng là 15 × (18 + 46) : 2 = 480 ghế."
+    ],
+    "check": "15*(18+18+14*2)/2",
+    "expect": "480"
+  },
+  {
+    "id": "l11-vd-xsdoclap",
+    "grade": 11,
+    "prompt": "Hai cảm biến phát hiện chuyển động độc lập với xác suất 90% và 80% khi có người đi qua. Nếu một người đi qua, xác suất đúng một cảm biến phát hiện là bao nhiêu phần trăm?",
+    "choices": [
+      "$26$",
+      "$72$",
+      "$98$",
+      "$18$"
+    ],
+    "answer": 0,
+    "steps": [
+      "Chỉ cảm biến đầu phát hiện có xác suất 0,9 × 0,2 = 0,18.",
+      "Chỉ cảm biến sau phát hiện có xác suất 0,1 × 0,8 = 0,08.",
+      "Hai trường hợp xung khắc nên cộng lại được 0,26 tức 26%."
+    ],
+    "check": "100*(9*2+1*8)/100",
+    "expect": "26"
+  },
+  {
+    "id": "l12-vd-tp1",
+    "grade": 12,
+    "prompt": "Bồn có sẵn 50 lít nước. Trong 4 phút đầu, nước chảy vào với lưu lượng $3t^2+2$ lít/phút, t tính bằng phút. Không có nước thoát ra hay tràn bồn. Sau 4 phút có mấy lít?",
+    "choices": [
+      "$72$",
+      "$100$",
+      "$114$",
+      "$122$"
+    ],
+    "answer": 3,
+    "steps": [
+      "Tích phân lưu lượng từ 0 đến 4 cho lượng nước thêm vào.",
+      "Nguyên hàm là $t^3+2t$, nên lượng thêm là $4^3+8=72$ lít.",
+      "Cộng 50 lít ban đầu được 122 lít."
+    ],
+    "check": "50+integrate(3*x**2+2,(x,0,4))",
+    "expect": "122"
+  },
+  {
+    "id": "l12-vd-dieukien",
+    "grade": 12,
+    "prompt": "Một lô có 60 hộp từ xưởng A và 40 hộp từ B. Có 3 hộp của A và 2 hộp của B bị móp. Chọn đều một hộp trong lô, biết hộp đó bị móp. Xác suất hộp đến từ A là bao nhiêu phần trăm?",
+    "choices": [
+      "$3$",
+      "$60$",
+      "$5$",
+      "$40$"
+    ],
+    "answer": 1,
+    "steps": [
+      "Điều kiện bị móp thu hẹp mẫu còn 3 + 2 = 5 hộp.",
+      "Trong đó có 3 hộp của A và mỗi hộp có cùng khả năng được chọn.",
+      "Xác suất có điều kiện là 3/5 = 60%."
+    ],
+    "check": "100*3/(3+2)",
+    "expect": "60"
   }
 ];

@@ -89,20 +89,20 @@ pub(super) static EXPLAIN_LOW: Node = Object(&[
         ("why", Text("Miệng rộng của dấu so sánh quay về số lớn hơn. Hai số có cùng giá trị được nối bằng dấu bằng.")),
         ("pit", Text("Đọc lại từ trái sang phải sau khi điền dấu. Khi đổi chỗ hai số khác nhau, phải đổi chiều dấu.")),
     ])),
-    ("buoc-dao-ham", Object(&[
-        ("why", Text("Tính giá trị hàm tại số đối bằng cách thay mọi lần xuất hiện của biến bằng số đối trong ngoặc. Với bình phương, hai thừa số cùng đổi dấu nên tích giữ nguyên.")),
-        ("pit", Text("Chỉ số hạng bậc chẵn giữ nguyên khi thay số đối vào một đa thức. Cần đổi dấu cả số hạng bậc lẻ.")),
+    ("on-cong-ba-chu", Object(&[
+        ("why", Text("Khi cộng theo cột, ta cộng các chữ số cùng hàng. Cứ mười đơn vị ở một hàng thì đổi thành một đơn vị của hàng kế bên trái.")),
+        ("pit", Text("Viết thẳng hàng trăm, chục và đơn vị. Nếu một hàng có tổng từ mười trở lên, nhớ cộng phần đã đổi vào hàng kế tiếp.")),
     ])),
-    ("trung-vi-phat-so", Object(&[
-        ("why", Text("Trung bình cộng là tổng chia cho số giá trị. Phương sai của cả bộ số là trung bình cộng của các bình phương độ lệch so với trung bình đó.")),
-        ("pit", Text("Bình phương từng độ lệch trước khi cộng. Nếu cộng các độ lệch trước thì tổng luôn bằng không.")),
+    ("tong-hai-o-3", Object(&[
+        ("why", Text("Hai ô ghi số cây của hai tổ khác nhau. Cộng số cây trong hai ô sẽ cho biết cả hai tổ trồng được bao nhiêu cây.")),
+        ("pit", Text("Đọc tên tổ và đơn vị trước khi chọn hai ô. Tránh cộng thêm ô tổng vì ô đó đã tính cả hai tổ.")),
     ])),
     ("doc-100000", Object(&[
         ("why", Text("Mỗi hàng lớn gấp mười hàng bên phải nó. Đọc theo nhóm từ trái sang phải cho biết giá trị của từng chữ số.")),
         ("pit", Text("Bỏ quên chữ số $0$ ở giữa, như viết ba mươi nghìn không trăm linh năm thành $3005$.")),
     ])),
     ("lam-tron-3", Object(&[
-        ("why", Text("Làm tròn chọn số tròn gần nhất. Chữ số từ $5$ trở lên nghĩa là số đã đi quá nửa đường tới số tròn kế tiếp.")),
+        ("why", Text("Làm tròn đến số tròn gần nhất. Nếu chữ số ngay bên phải từ $5$ trở lên, ta đã đến hoặc qua điểm giữa nên làm tròn lên.")),
         ("pit", Text("Nhìn chữ số của chính hàng làm tròn thay vì chữ số ngay bên phải nó.")),
     ])),
     ("so-la-ma", Object(&[
@@ -119,19 +119,19 @@ pub(super) static EXPLAIN_LOW: Node = Object(&[
     ])),
     ("phan-nho", Object(&[
         ("why", Text("Chia một số thành các phần bằng nhau rồi lấy một phần. Số phần bằng nhau chính là số chia.")),
-        ("pit", Text("Nhân thay vì chia, như tính một phần ba của $12$ là $36$. Một phần của một số luôn nhỏ hơn số đó.")),
+        ("pit", Text("Đừng nhân với ba để tìm một phần ba. Chia $12$ thành ba phần bằng nhau, mỗi phần có $4$ đơn vị.")),
     ])),
     ("phan-lon", Object(&[
         ("why", Text("Càng chia thành nhiều phần bằng nhau thì mỗi phần càng nhỏ. Một phần chín của một số là số đó chia cho chín.")),
-        ("pit", Text("Cho rằng một phần chín lớn hơn một phần năm vì chín lớn hơn năm. Mẫu càng lớn thì mỗi phần càng nhỏ.")),
+        ("pit", Text("Khi chia cùng một chiếc bánh thành các phần bằng nhau, chia chín phần thì mỗi phần nhỏ hơn khi chia năm phần.")),
     ])),
     ("don-vi-do", Object(&[
-        ("why", Text("Mỗi đơn vị lớn chứa đúng mười đơn vị liền sau nó. Đổi sang đơn vị nhỏ hơn thì cần nhiều đơn vị hơn, nên nhân.")),
+        ("why", Text("Một mét bằng mười đềximét. Mỗi đềximét lại bằng mười xentimét nên một mét bằng một trăm xentimét.")),
         ("pit", Text("Cộng hai số đo khác đơn vị mà không đổi trước, như cộng mét với xentimét.")),
     ])),
     ("chu-vi-3", Object(&[
         ("why", Text("Đi hết một vòng quanh hình chữ nhật là đi qua hai cạnh dài và hai cạnh ngắn. Nửa vòng gồm một dài một rộng.")),
-        ("pit", Text("Nhân dài với rộng, là công thức diện tích. Chu vi là cộng các cạnh: $(a+b)\\times 2$.")),
+        ("pit", Text("Nhân chiều dài với chiều rộng sẽ ra diện tích. Để tính chu vi, cộng độ dài bốn cạnh theo công thức $(a+b)\\times 2$.")),
     ])),
     ("trung-diem", Object(&[
         ("why", Text("Trung điểm cắt đoạn thẳng thành hai đoạn bằng nhau. Hai đoạn bằng nhau ghép lại đủ cả đoạn, nên mỗi đoạn bằng một nửa.")),
@@ -147,7 +147,7 @@ pub(super) static EXPLAIN_LOW: Node = Object(&[
     ])),
     ("chan-chan", Object(&[
         ("why", Text("Một việc chắc chắn khi không còn kết quả nào ngược lại, và không thể khi không có kết quả nào thuận.")),
-        ("pit", Text("Gọi một việc là chắc chắn chỉ vì nó hay xảy ra. Chỉ cần còn một kết quả không thuận thì đó là có thể.")),
+        ("pit", Text("Một việc hay xảy ra vẫn có thể không xảy ra. Chỉ cần có một trường hợp ngoại lệ thì sự việc ấy chưa chắc chắn.")),
     ])),
     ("so-kha-nang", Object(&[
         ("why", Text("Khi mỗi viên đều có cơ hội được rút như nhau, việc có nhiều viên thuận hơn thì có nhiều cách xảy ra hơn.")),
@@ -416,5 +416,61 @@ pub(super) static EXPLAIN_LOW: Node = Object(&[
     ("hoc-may-tiep-6", Object(&[
         ("why", Text("Viết số bên phải trước dấu trừ. Dấu âm cho biết bên trái có nhiều ô sáng hơn. Hai tổng bằng nhau cho kết quả 0.")),
         ("pit", Text("Kết quả 0 vẫn có thể đi cùng một cột giữa rất sáng.")),
+    ])),
+    ("cong-tru-100000", Object(&[
+        ("why", Text("Mỗi hàng bên trái có giá trị gấp mười lần hàng bên phải. Vì thế mười đơn vị có thể đổi thành một chục khi cộng hoặc trừ.")),
+        ("pit", Text("Đặt thẳng các hàng rồi tính từ phải sang trái. Sau khi mượn một chục, nhớ bớt một ở hàng chục.")),
+    ])),
+    ("bieu-thuc-3", Object(&[
+        ("why", Text("Trong phép tính $24+6\\times 3$, tích cho biết số đồ vật trong ba nhóm bằng nhau. Tính số đó trước rồi mới cộng thêm $24$.")),
+        ("pit", Text("Tìm dấu ngoặc trước. Nếu không có dấu ngoặc, làm nhân và chia trước cộng và trừ.")),
+    ])),
+    ("nhan-chia-100000", Object(&[
+        ("why", Text("Có thể tách số theo từng hàng rồi nhân từng phần với cùng một số. Cộng các phần lại cho đúng kết quả của phép nhân.")),
+        ("pit", Text("Khi chia, sau khi thương đã có chữ số đầu tiên, nếu hạ một chữ số mà vẫn chưa đủ chia thì viết $0$ vào thương rồi mới hạ tiếp.")),
+    ])),
+    ("dien-tich-3", Object(&[
+        ("why", Text("Mỗi hàng ô vuông có số ô bằng số đo chiều dài. Số hàng bằng số đo chiều rộng nên nhân hai số đo sẽ đếm đủ các ô.")),
+        ("pit", Text("Đổi hai cạnh về cùng đơn vị trước khi tính. Diện tích đo bằng đơn vị vuông, còn chu vi đo bằng đơn vị độ dài.")),
+    ])),
+    ("thoi-gian-3", Object(&[
+        ("why", Text("Chia khoảng thời gian thành hai đoạn ở mốc giờ tròn rồi cộng số phút của từng đoạn sẽ cho thời gian đã trôi qua.")),
+        ("pit", Text("Một giờ có sáu mươi phút. Khi qua giờ mới, đếm đến mốc giờ tròn rồi đếm tiếp.")),
+    ])),
+    ("khoi-luong-3", Object(&[
+        ("why", Text("Một kilôgam bằng một nghìn gam. Đổi từng túi sang gam giúp ta cộng các khối lượng theo cùng một đơn vị.")),
+        ("pit", Text("Đọc kĩ đơn vị trên từng túi. Hai kilôgam là hai nghìn gam trước khi cộng thêm số gam của túi kia.")),
+    ])),
+    ("dung-tich-3", Object(&[
+        ("why", Text("Một lít bằng một nghìn mililít. Lấy số mililít ban đầu trừ số đã rót ra sẽ được lượng nước còn lại.")),
+        ("pit", Text("Cần đổi lít sang mililít trước khi trừ và ghi đúng đơn vị mà đề bài hỏi.")),
+    ])),
+    ("goc-vuong-3", Object(&[
+        ("why", Text("Đặt đỉnh góc vuông của ê ke vào đỉnh góc cần kiểm tra. Nếu hai cạnh tương ứng trùng nhau thì góc đó là góc vuông.")),
+        ("pit", Text("Xoay ê ke để một cạnh trùng trước rồi kiểm tra cạnh kia. Góc vuông vẫn giữ nguyên khi xoay hình.")),
+    ])),
+    ("on-tru-ba-chu", Object(&[
+        ("why", Text("Trừ theo từng hàng cho biết còn bao nhiêu trăm, chục và đơn vị. Cộng hiệu với số trừ sẽ được số ban đầu.")),
+        ("pit", Text("Nếu hàng đơn vị không đủ để trừ, đổi một chục thành mười đơn vị rồi giảm hàng chục đi một.")),
+    ])),
+    ("so-sanh-hieu", Object(&[
+        ("why", Text("Bỏ đi phần bằng nhau của hai nhóm thì phần dư ở nhóm lớn chính là phần chênh lệch.")),
+        ("pit", Text("Xác định số lớn và số bé. Lấy số lớn trừ số bé rồi thử lại bằng phép cộng.")),
+    ])),
+    ("tim-phan-con-lai", Object(&[
+        ("why", Text("Số quả ban đầu gồm số đã bán và số còn trong giỏ. Bớt số đã bán sẽ được số còn lại.")),
+        ("pit", Text("Đọc xem đề hỏi số ban đầu hay số còn lại. Cộng số còn lại với số đã bán để tự kiểm tra.")),
+    ])),
+    ("tien-viet-3", Object(&[
+        ("why", Text("Tiền đưa bằng tổng tiền mua hàng cộng tiền trả lại. Vì vậy cần tính tiền của tất cả các món trước khi tìm tiền thừa.")),
+        ("pit", Text("Kiểm tra xem đã tính đủ từng món chưa. Ghi các giá tiền cùng đơn vị đồng trước khi cộng.")),
+    ])),
+    ("hai-buoc-3", Object(&[
+        ("why", Text("Sau mỗi lần thêm hoặc bớt, số sách trong thư viện thay đổi. Kết quả của bước đầu là số sách để dùng ở bước sau.")),
+        ("pit", Text("Ghi rõ số sách sau khi nhận thêm rồi mới trừ số cho mượn. Đọc lại câu hỏi trước khi ghi đáp số.")),
+    ])),
+    ("chenh-lech-so-lieu", Object(&[
+        ("why", Text("Hiệu của hai số liệu cho biết nhóm lớn hơn có thêm bao nhiêu so với nhóm bé hơn.")),
+        ("pit", Text("Đối chiếu đúng hàng và cột trong bảng. Khi hỏi chênh lệch, lấy số lớn trừ số bé.")),
     ])),
 ]);

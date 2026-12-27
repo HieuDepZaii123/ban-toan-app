@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { pages, refs } from "../../content/statisticsHandbook.json";
 import { A } from "../../lib/route.tsx";
 import { index } from "../../content/statisticsIndex.ts";
@@ -86,6 +87,8 @@ export function StatisticsHandbook({ n }: { n: number }) {
             {labels[block.kind] && <strong>{labels[block.kind]} </strong>}{content}
           </p>;
         })}
+        {n === 4 && <DiceExperiment />}
+        {n === 9 && <OutlierExperiment />}
         {n < 25 && <A className="stat-next" href={href(n+1)}>Đọc tiếp · {pages[n-1]?.title} →</A>}
       </article> : <>
         <p>Chọn một trang để xem công thức, điều kiện dùng và cách suy ra kết quả. Số trang trùng với bản PDF.</p>
@@ -97,4 +100,41 @@ export function StatisticsHandbook({ n }: { n: number }) {
       </details>}
     </div>
   </PageFrame>;
+}
+
+function DiceExperiment() {
+  const [counts, setCounts] = useState({ total: 0, kept: 0, both: 0 });
+  function roll(size: number) {
+    let kept = 0, both = 0;
+    for (let i = 0; i < size; i++) {
+      const a = Math.random() < 1/6;
+      const b = Math.random() < 1/6;
+      if (a || b) kept++;
+      if (a && b) both++;
+    }
+    setCounts(c => ({ total: c.total + size, kept: c.kept + kept, both: c.both + both }));
+  }
+  return <section>
+    <h2>Thử gieo hai xúc xắc</h2>
+    <p>Gieo độc lập hai xúc xắc sáu mặt cân đối trong mỗi lượt. Các lượt độc lập. Chỉ giữ lượt có ít nhất một mặt 6.</p>
+    <p>Mỗi cặp có xác suất 1/36. Có 5 × 5 cặp không có mặt 6, nên xác suất giữ một lượt là 11/36. Vì hai mặt 6 luôn được giữ, xác suất cần tìm là (1/36) ÷ (11/36) = 1/11 ≈ 9,09%.</p>
+    <button type="button" onClick={() => roll(100)}>Gieo thêm 100 lượt</button>{" "}
+    <button type="button" onClick={() => roll(10000)}>Gieo thêm 10.000 lượt</button>{" "}
+    <button type="button" onClick={() => setCounts({total:0, kept:0, both:0})}>Đặt lại</button>
+    <p aria-live="polite">Đã gieo {counts.total} lượt, giữ {counts.kept} lượt. {counts.kept
+      ? <>Tỷ lệ hai mặt 6 trong nhóm giữ lại là {counts.both}/{counts.kept} ≈ {(100*counts.both/counts.kept).toLocaleString("vi-VN",{maximumFractionDigits:2})}%.</>
+      : "Chưa có lượt nào đủ điều kiện để tính tỷ lệ."}</p>
+    <p>Theo luật số lớn, hai tần suất tính trên tổng số lượt lần lượt tiến tới 1/36 và 11/36. Mẫu số có giới hạn dương nên tỷ số tiến tới 1/11. Sai số vẫn có thể tăng sau một đợt gieo.</p>
+  </section>;
+}
+
+function OutlierExperiment() {
+  const [x, setX] = useState(20);
+  return <section>
+    <h2>Một điểm kéo trung bình đi bao xa?</h2>
+    <p>Thử với mẫu 1, 2, 3, 4, 5, 6, 7, {x}. Giữ nguyên bảy số đầu và thay số cuối.</p>
+    <label>Giá trị cuối ({x}) <input type="range" min="8" max="100" value={x} onChange={e => setX(Number(e.target.value))}/></label>
+    <p aria-live="polite">Trung bình = (28 + {x}) / 8 = {((28+x)/8).toLocaleString("vi-VN")}. Trung vị = (4 + 5) / 2 = 4,5. Điểm {x} {x > 12.5 ? "vượt" : "không vượt"} ngưỡng trên 12,5.</p>
+    <p>Thử tăng số cuối thêm 8. Tổng tăng 8 nên trung bình tăng 1. Hai số giữa vẫn là 4 và 5, còn hai tứ phân vị ngoài vẫn là 2,5 và 6,5. Nếu điểm lớn là một quan sát thật, hãy giữ lại và giải thích vì sao trung bình khác trung vị.</p>
+  </section>;
 }

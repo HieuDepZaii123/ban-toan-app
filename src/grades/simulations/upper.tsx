@@ -14,7 +14,6 @@ const overlap = "Số phần tử chung|Overlap";
 const distance = "Khoảng cách|Distance";
 const sin = (u: number) => Math.sin(u * rad);
 const cos = (u: number) => Math.cos(u * rad);
-const sq = (u: number) => u * u;
 const cubic = (u: number) => u ** 3 - 3 * u;
 
 export const upper: Labs = {
@@ -308,15 +307,6 @@ export const upper: Labs = {
     "1 − 1/#",
     "Dãy tăng nhưng không vượt 1. Khoảng cách đến 1 thay đổi ra sao?|This sequence increases but stays below 1. What happens to the gap?",
   ),
-  "11/gh-ham": lab(
-    x,
-    [1, 3, 1.2, 2, 0.1],
-    "Giá trị gần điểm khuyết|Extended value",
-    (u) => u + 2,
-    "# + 2",
-    "Với x khác 2, (x² − 4)/(x − 2) = x + 2. Tại 2, chấm cho biết giới hạn.|For x ≠ 2, (x² − 4)/(x − 2) = x + 2. At 2 the dot marks the limit.",
-    (u) => curve(u, (t) => t + 2, [1, 3], [2, 6]),
-  ),
   "11/lien-tuc": lab(
     "f(1)|f(1)",
     [-1, 5, 4, 2],
@@ -340,15 +330,6 @@ export const upper: Labs = {
     "log₂(4 × 2^#)",
     "So sánh logarit của tích với tổng hai logarit.|Compare the logarithm of a product with the sum of logarithms.",
   ),
-  "11/ham-mu": lab(
-    x,
-    [-3, 3, 1, 2, 0.5],
-    y,
-    (u) => 2 ** u,
-    "2^#",
-    "Đọc x và y trên y = 2ˣ. Đảo vai trò hai tọa độ để tìm log₂ y.|Read x and y on y = 2ˣ. Reverse the coordinates to find log₂ y.",
-    (u) => curve(u, (t) => 2 ** t, [-3, 3], [-1, 9]),
-  ),
   "11/pt-log": lab(
     x,
     [1, 16, 2, 8],
@@ -357,15 +338,6 @@ export const upper: Labs = {
     "log₂(#)",
     "Giải log₂ x = 3 từ giao điểm với đường ngang.|Solve log₂ x = 3 at the intersection with the horizontal line.",
     (u) => curve(u, Math.log2, [1, 16], [-1, 5], () => 3),
-  ),
-  "11/dinh-nghia-dh": lab(
-    "Bước h|Step h",
-    [0.1, 2, 1.5, 0.1, 0.1],
-    "Hệ số góc cát tuyến|Secant slope",
-    (u) => 2 + u,
-    "((1 + #)² − 1)/#",
-    "Cho h tiến về 0. Cát tuyến qua (1,1) tiến tới tiếp tuyến nào?|Move h toward 0. Which tangent does the secant through (1,1) approach?",
-    (u) => curve(1 + u, sq, [-1, 4], [-2, 10], (t) => 1 + (2 + u) * (t - 1)),
   ),
   "11/tich-thuong": lab(
     x,
@@ -391,22 +363,6 @@ export const upper: Labs = {
     "cos(#)",
     "Di chuyển tiếp điểm trên y = sin x. Độ dốc thay đổi như thế nào?|Move along y = sin x and track the slope.",
     (u, v) => curve(u, Math.sin, [-3, 3], [-2, 2], (t) => Math.sin(u) + v * (t - u)),
-  ),
-  "11/cap-hai": lab(
-    x,
-    [-2, 2, -1, 0, 0.25],
-    "f″(x)|f″(x)",
-    (u) => 6 * u,
-    "6 × #",
-    "Dịch tiếp tuyến trên đồ thị x³. Chỗ nào đạo hàm cấp hai đổi dấu?|Slide the tangent along x³. Where does the second derivative change sign?",
-    (u) =>
-      curve(
-        u,
-        (t) => t ** 3,
-        [-2, 2],
-        [-9, 9],
-        (t) => u ** 3 + 3 * u * u * (t - u),
-      ),
   ),
   "11/song-song": lab(
     "Khoảng cách hai đáy|Base separation",
@@ -471,15 +427,6 @@ export const upper: Labs = {
     "Mỗi tập có 10 trong 20 kết quả đồng khả năng. Vì sao phải trừ phần giao?|Each event has 10 of 20 equally likely outcomes. Why subtract the overlap?",
     (u) => venn(u),
   ),
-  "11/doc-lap": lab(
-    "P(B) (%)|P(B) (%)",
-    [0, 100, 30, 80, 10],
-    "P(A ∩ B) (%)|P(A ∩ B) (%)",
-    (u) => u / 2,
-    "0.5 × #",
-    "A và B độc lập, P(A) = 0,5. Tính khả năng cả hai cùng xảy ra.|A and B are independent and P(A) = 0.5. Find the chance of both.",
-    (_, v) => pie(v / 100),
-  ),
 
   "12/cuc-tri": lab(
     x,
@@ -507,15 +454,6 @@ export const upper: Labs = {
     "#³ − 3 × #",
     "Dò từ trái sang phải. Đối chiếu các khoảng tăng giảm của x³ − 3x.|Trace x³ − 3x from left to right. Identify rising and falling intervals.",
     (u) => curve(u, cubic, [-2, 2], [-3, 3]),
-  ),
-  "12/nguyen-ham": lab(
-    "Hằng số C|Constant C",
-    [-4, 4, 0, 3],
-    "F(1)|F(1)",
-    (u) => 1 + u,
-    "1² + #",
-    "Các nguyên hàm x² + C của 2x chỉ khác nhau một phép tịnh tiến đứng.|Antiderivatives x² + C of 2x differ only by vertical translation.",
-    (u) => curve(1, (t) => t * t + u, [-3, 3], [-5, 13], sq),
   ),
   "12/the-tich-tp": lab(
     "Cận trên b|Upper bound b",
@@ -620,14 +558,5 @@ export const upper: Labs = {
     "0.8 × #/100 + 0.2 × (1 − #/100)",
     "Tỉ lệ đạt ở nhóm A là 80%, nhóm B là 20%. Dự đoán tỉ lệ đạt chung.|Pass rates are 80% in A and 20% in B. Predict the overall rate.",
     (_, v) => pie(v),
-  ),
-  "12/bayes": lab(
-    "Tỉ trọng A (%)|Prior A (%)",
-    [5, 95, 50, 20, 5],
-    "P(A ∣ đạt)|P(A ∣ pass)",
-    (u) => (4 * u) / (100 + 3 * u),
-    "4 × #/(100 + 3 × #)",
-    "Trong 100 bạn, 80% nhóm A và 20% nhóm B đạt. Hai cột đếm số đạt. Một bạn đạt thuộc A với xác suất nào?|Of 100 learners, 80% of A and 20% of B pass. The bars count passes. What fraction of those passing are in A?",
-    (u) => bars([0.8 * u, 0.2 * (100 - u)]),
   ),
 };

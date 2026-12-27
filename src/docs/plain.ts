@@ -96,6 +96,8 @@ export function docToPlain(source: string): string {
     if (block.kind === "h" || block.kind === "p") {
       const lines = block.kind === "h" ? [block.inlines] : block.lines;
       chunks.push(lines.map((line) => inlinesToPlain(line)).join("\n"));
+    } else if (block.kind === "figure") {
+      chunks.push(`[Hình: ${block.description}]`);
     } else if (block.kind === "ul") {
       chunks.push(block.items.map((item) => `• ${inlinesToPlain(item)}`).join("\n"));
     } else {

@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { expect, test, vi } from "vitest";
+import { afterEach, expect, test, vi } from "vitest";
 import { gradeBooks, lessonsOf } from "../../content/grades/index.ts";
 import { RouteProvider } from "../../lib/route.tsx";
 import { getData } from "../../lib/store.ts";
@@ -11,6 +11,8 @@ import { lessonSolids } from "../lessonSolids.ts";
 import { lessonExperiments } from "./catalog.ts";
 import { gradeLabs } from "./models.ts";
 
+afterEach(() => vi.unstubAllGlobals());
+
 test("every lesson in all twelve books has exactly one simulation destination", () => {
   const active = new Set<string>();
   expect(gradeBooks.map((b) => b.grade)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
@@ -19,7 +21,8 @@ test("every lesson in all twelve books has exactly one simulation destination", 
       const slug = book.grade + "/" + lesson.id;
       const sources = [
         gradeSimulation(book.grade, lesson.id),
-        lessonSolids[slug],
+        // A topic simulation takes the tab. The inline solid remains part of the lesson.
+        !gradeSimulation(book.grade, lesson.id) && lessonSolids[slug],
         gradeLabs[lesson.id as keyof typeof gradeLabs],
         lessonExperiments[slug],
       ];
@@ -56,14 +59,21 @@ test.each([
   ["2/cong-nho", 7, 35],
   ["3/nhan-hai-chu", 4, 48],
   ["4/chia-quy", 6, 90],
-  ["5/hinh-tron-5", 2, 4 * Math.PI],
+  ["5/hang-thap-phan", 2, 3.42],
   ["6/tri-tuyet-doi", -4, 4],
   ["7/nang-suat-in", 15, 8],
   ["8/so-sanh-goi", 10, 0],
   ["9/viete", -2, -4],
   ["10/phuong-sai", 3, 6],
-  ["11/dinh-nghia-dh", 0.2, 2.2],
-  ["12/bayes", 20, 0.5],
+  ["11/tong-cap-so", 5, 15],
+  ["12/bayes-cay", 20, 0.5],
+  ["1/khoi-hop-lap-phuong", 3, 0],
+  ["3/thoi-gian-3", 45, 15],
+  ["7/duong-cao-3-duong-7", 8, 2],
+  ["10/dinh-li-cosin", 90, 5],
+  ["11/ty-so-the-tich", 0.5, 0.125],
+  ["12/tiep-dien-cau", 5, 25],
+  ["12/van-toc-qd", 4, 4],
 ] as const)("checks the calculation for %s", (slug, x, expected) => {
   const spec = lessonExperiments[slug]!;
   const ctx = context("en", { x });

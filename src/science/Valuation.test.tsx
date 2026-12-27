@@ -7,7 +7,8 @@ test.each(["vi", "en"] as const)("valuation drills reveal steps independently (%
   setLang(lang);
   const vi = lang === "vi";
   render(<ScienceStudy id="dinh-gia" />);
-  for (const tab of screen.getAllByRole("tab")) {
+  const tabs = within(screen.getByRole("tablist", { name: vi ? "Mức bài" : "Lesson level" })).getAllByRole("tab");
+  for (const tab of tabs) {
     fireEvent.click(tab);
     const groups = screen.getAllByRole("group", { name: /^(Bài luyện|Practice) [1-5]$/ });
     const basic = tab.textContent === (vi ? "Cơ bản" : "Foundations");
