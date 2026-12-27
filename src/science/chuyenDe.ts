@@ -4,6 +4,7 @@
  * Số liệu là ví dụ minh họa để học cách tính, không phải lời khuyên tài chính.
  */
 import type { ScienceId } from "./catalog.ts";
+import { keToan } from "./chuyenDeKeToan.ts";
 
 const R = String.raw;
 
@@ -642,6 +643,7 @@ export const chuyenDe: ChuyenDe[] = [
       },
     ],
   },
+  ...keToan,
 ];
 
 export function chuyenDeFor(area: ScienceId): ChuyenDe[] {
