@@ -40,6 +40,10 @@ type Dang = {
   phuongPhap: string;
   viDu: Worked;
   loi: string;
+  /** Nơi dạng bài này xuất hiện ngoài đời. */
+  ungDung?: string;
+  /** Kỹ năng người học rèn được khi làm dạng bài này. */
+  kyNang?: string;
   luyen: Drill;
 };
 
