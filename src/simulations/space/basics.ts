@@ -2,9 +2,10 @@ import type { Lang } from "../../lib/math.ts";
 import type { BasicId } from "../catalog.ts";
 import type { ConceptId } from "./concepts.ts";
 import type { SliceId } from "./slices.ts";
+import type { ViewId } from "./views.ts";
 import { points, task, workshop, type Frame, type Point } from "./model.ts";
 
-export function basics(id: Exclude<BasicId, ConceptId | SliceId>, a: number, b: number, lang: Lang): Frame {
+export function basics(id: Exclude<BasicId, ConceptId | SliceId | ViewId>, a: number, b: number, lang: Lang): Frame {
   const { frame, t, box, ball, path, face, rod } = workshop(lang);
   switch (id) {
     case "add": {

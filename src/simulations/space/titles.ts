@@ -39,5 +39,9 @@ export const spaceTitles: Record<SimulationId, Label> = {
   sectors: ["Hình tròn ghép từ tam giác", "A disc built from triangles"],
   cylinder: ["Hình trụ ghép từ lăng trụ", "A cylinder built from prisms"],
   sphere: ["Hình cầu xếp từ lát tròn", "A ball stacked from discs"],
+  compose: ["Hàm hợp và mức cắt", "A composite graph and a cutting level"],
+  limits: ["Hai độ dốc quanh gốc", "Two slopes around the origin"],
+  differential: ["Vi phân và độ thay đổi thật", "The differential and the real change"],
+  basis: ["Ba vectơ cơ sở trong không gian", "Three basis vectors in space"],
   distributions: ["Các cột của phân phối nhị thức", "The bars of a binomial distribution"],
 };
