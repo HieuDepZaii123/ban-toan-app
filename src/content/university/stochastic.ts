@@ -329,6 +329,55 @@ export const stochasticKnowledge: TopicKnowledge = {
         },
       ],
     },
+    {
+      title: "Giải tích ngẫu nhiên khác giải tích thông thường ở đâu",
+      items: [
+        {
+          kind: "tinh-chat", title: "Đối tượng: đường trơn và đường rung",
+          text: R`Giải tích thông thường làm việc với hàm $x(t)$ trơn, biết trước, có đạo hàm $x'(t)$ ở mọi điểm. Giải tích ngẫu nhiên làm việc với quá trình $B_t$ mà mỗi lần chạy cho một quỹ đạo khác, liên tục nhưng không có đạo hàm ở điểm nào. Vì vậy câu trả lời không còn là một con số mà là một phân phối: kì vọng, phương sai, xác suất.`,
+          suy: [
+            R`Với hàm trơn, trên đoạn ngắn $\Delta t$ thì $\Delta x\approx x'(t)\Delta t$, tức thay đổi cỡ $\Delta t$.`,
+            R`Với chuyển động Brown, $\Delta B\sim N(0,\Delta t)$ nên thay đổi điển hình cỡ $\sqrt{\Delta t}$, lớn hơn nhiều so với $\Delta t$ khi $\Delta t$ nhỏ.`,
+            R`Tỉ số $\frac{\Delta B}{\Delta t}$ có độ lớn cỡ $\frac{1}{\sqrt{\Delta t}}$, tiến ra vô cùng, nên không có giới hạn để gọi là đạo hàm.`,
+          ],
+        },
+        {
+          kind: "tinh-chat", title: "Bình phương của bước nhỏ không bỏ được",
+          text: R`Trong giải tích thông thường $(dx)^2=0$: tổng bình phương các thay đổi trên $[0;T]$ tiến về $0$. Trong giải tích ngẫu nhiên $(dB_t)^2=dt$: tổng bình phương các gia số tiến về $T$. Đây là gốc của mọi khác biệt còn lại.`,
+          suy: [
+            R`Với hàm trơn, $\sum(\Delta x_i)^2\approx\sum x'(t_i)^2(\Delta t)^2\le M^2\,T\,\Delta t\to0$.`,
+            R`Với chuyển động Brown, mỗi $(\Delta B_i)^2$ có kì vọng $\Delta t$, nên tổng có kì vọng đúng bằng $T$.`,
+            R`Phương sai của tổng là $\sum2(\Delta t)^2=2T\Delta t\to0$, nên tổng không chỉ có trung bình $T$ mà còn dồn sát về $T$.`,
+          ],
+        },
+        {
+          kind: "tinh-chat", title: "Quy tắc dây chuyền có thêm một số hạng",
+          text: R`Giải tích thông thường cho $d\big(x^2\big)=2x\,dx$. Giải tích ngẫu nhiên cho $d\big(B_t^2\big)=2B_t\,dB_t+dt$. Tổng quát, Taylor bậc hai giữ lại $\frac12f''(B_t)(dB_t)^2=\frac12f''(B_t)\,dt$, đó là bổ đề Itô.`,
+          suy: [
+            R`Khai triển $f(x+\Delta x)-f(x)=f'(x)\Delta x+\frac12f''(x)(\Delta x)^2+\dots$ đúng cho cả hai loại.`,
+            R`Với hàm trơn, số hạng $(\Delta x)^2$ cỡ $(\Delta t)^2$ nên bị bỏ khi cộng lại.`,
+            R`Với chuyển động Brown, $(\Delta B)^2$ cỡ $\Delta t$ nên cộng lại thành $\frac12\int f''(B_t)\,dt$, không bỏ được.`,
+          ],
+        },
+        {
+          kind: "vi-du",
+          text: R`So sánh hai tích phân giống hệt nhau về hình thức. Thông thường $\int_0^Tx\,dx=\frac{x(T)^2}{2}$ khi $x(0)=0$. Theo Itô, $\int_0^TB_t\,dB_t=\frac{B_T^2-T}{2}$. Lấy kì vọng: vế phải có $E\big[B_T^2\big]=T$ nên tích phân Itô có kì vọng $0$, đúng với tính chất trò chơi công bằng.`,
+        },
+        {
+          kind: "tinh-chat", title: "Phương trình vi phân: một nghiệm hay một phân phối",
+          text: R`Phương trình $y'=\mu y$ có nghiệm $y=y_0e^{\mu t}$. Phương trình ngẫu nhiên $dS_t=\mu S_t\,dt+\sigma S_t\,dB_t$ có nghiệm $S_t=S_0e^{(\mu-\sigma^2/2)t+\sigma B_t}$. Số hạng $-\frac{\sigma^2}{2}$ không có ở bài toán thông thường; nó làm trung vị của giá thấp hơn kì vọng $S_0e^{\mu t}$.`,
+          suy: [
+            R`Đặt $Y_t=\ln S_t$ và dùng bổ đề Itô với $f(s)=\ln s$, $f'(s)=\frac1s$, $f''(s)=-\frac{1}{s^2}$.`,
+            R`Ta có $dY_t=\frac{dS_t}{S_t}-\frac12\frac{(dS_t)^2}{S_t^2}=\mu\,dt+\sigma\,dB_t-\frac12\sigma^2\,dt$.`,
+            R`Lấy tích phân hai vế rồi mũ hóa được $S_t=S_0e^{(\mu-\sigma^2/2)t+\sigma B_t}$.`,
+          ],
+        },
+        {
+          kind: "luu-y", title: "Chọn điểm lấy giá trị đổi kết quả",
+          text: R`Với hàm trơn, tổng Riemann lấy ở đầu trái, đầu phải hay trung điểm đều cho cùng tích phân. Với chuyển động Brown thì khác: đầu trái cho tích phân Itô, trung điểm cho tích phân Stratonovich, và hai kết quả chênh nhau $\frac T2$ trong ví dụ $\int B\,dB$. Tài chính dùng đầu trái vì quyết định mua bán chỉ được dựa trên thông tin đã có.`,
+        },
+      ],
+    },
   ],
   canNho: [
     R`Bước đi ngẫu nhiên $n$ bước có kì vọng $0$ và độ lệch chuẩn $\sqrt n$; chuyển động Brown có $B_t\sim N(0,t)$.`,
@@ -363,5 +412,10 @@ export const stochasticKnowledge: TopicKnowledge = {
     { expr: "integrate(exp(z/5)*exp(-z**2/2)/sqrt(2*pi), (z,-oo,oo))", expect: "exp(Rational(1,50))" },
     { expr: "Rational(5,100)-Rational(2,10)**2/2", expect: "3/100" },
     { expr: "expand(a*z-z**2/2-(a**2/2-(z-a)**2/2))", expect: "0" },
+    { expr: "diff(x**2, x)", expect: "2*x" },
+    { expr: "diff(x**2, x) + diff(x**2, x, 2)/2", expect: "2*x + 1" },
+    { expr: "integrate(x, (x, 0, X))", expect: "X**2/2" },
+    { expr: "simplify(diff(log(s),s)*m*s + diff(log(s),s,2)*(v*s)**2/2)", expect: "m - v**2/2" },
+    { expr: "limit(2*T*dt, dt, 0)", expect: "0" },
   ],
 };
