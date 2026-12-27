@@ -411,6 +411,18 @@ export const applications: Record<string, [prompt:string, hint:string, why:strin
   "11/kc-diem-duong": ["Con đường thẳng đi qua hai điểm A và B cách nhau 10 km. Làng C cách A 6 km và cách B 8 km. Làng C cách con đường bao nhiêu km?","Tam giác ABC vuông tại C","Khoảng cách bằng 6 · 8 / 10 = 4,8",4.8],
   "11/kc-song-song-kg": ["Cầu thang thẳng dài 5 m nối hai tầng sàn song song, hình chiếu của cầu thang trên sàn dài 4 m. Hai sàn cách nhau bao nhiêu mét?","Khoảng cách giữa hai mặt phẳng song song là đoạn vuông góc chung","√(25 − 16) = 3",3],
   "11/kc-cheo-nhau": ["Căn phòng hình hộp dài 6 m, rộng 4 m, cao 3 m. Ống nước chạy dọc một cạnh sàn dài 6 m, dây điện chạy dọc cạnh đứng ở góc đối diện bên kia bề rộng. Ống và dây cách nhau bao nhiêu mét?","Đoạn vuông góc chung là một cạnh rộng của phòng","Cạnh rộng 4 m vuông góc với cả ống và dây nên khoảng cách bằng 4",4],
+  "1/so-0": ["Khay có 6 cái bánh. Cả nhà ăn hết 6 cái. Trong khay còn mấy cái?","Ăn hết nghĩa là không còn cái nào","6 − 6 = 0", 0],
+  "1/tach-gop": ["Có 7 quả trứng, đặt 5 quả vào tô. Số trứng còn lại đặt vào đĩa. Đĩa có mấy quả?","Tách 7 thành 5 và một số nữa","5 và 2 gộp lại được 7", 2],
+  "1/toan-them": ["Bến có 6 thuyền. Có thêm 3 thuyền cập bến. Bến có mấy thuyền?","Có thêm thì cộng","6 + 3 = 9", 9],
+  "1/toan-bot": ["Trên dây có 8 cái áo. Mẹ cất 3 cái. Trên dây còn mấy cái áo?","Cất đi thì trừ","8 − 3 = 5", 5],
+  "2/cong-tru-1000": ["Trại có 425 con gà, bán 118 con. Trại còn mấy con gà?","Trừ từ hàng đơn vị, mượn một chục","425 − 118 = 307", 307],
+  "2/kg-lit": ["Bình có 15 l nước. Rót đầy 4 ca, mỗi ca 2 l. Bình còn mấy lít?","Tính số nước đã rót trước","2 × 4 = 8, 15 − 8 = 7", 7],
+  "2/gio-phut": ["Giờ ra chơi bắt đầu khi kim phút chỉ số 3 và kết thúc khi kim phút chỉ số 7. Ra chơi mấy phút?","Mỗi số cách nhau 5 phút","Từ số 3 đến số 7 là 4 khoảng, 5 × 4 = 20", 20],
+  "2/hinh-khoi": ["Bé xếp tháp gồm 3 khối trụ và 2 khối cầu, mỗi khối trụ có 2 mặt đáy tròn. Tháp có mấy mặt đáy tròn?","Khối cầu không có mặt đáy","2 × 3 = 6", 6],
+  "2/bieu-do-tranh": ["Mỗi hình cây ứng với 5 cây đã trồng. Tổ Một có 4 hình cây. Tổ Một trồng mấy cây?","Đếm số hình rồi nhân với 5","5 × 4 = 20", 20],
+  "2/nhieu-hon": ["Anh cao 132 cm, em thấp hơn anh 17 cm. Em cao mấy cm?","Thấp hơn thì bớt đi","132 − 17 = 115", 115],
+  "3/bang-nhan-3-9": ["Phòng họp có 8 hàng ghế, mỗi hàng 7 ghế. Có tất cả mấy ghế?","Lấy số ghế một hàng nhân số hàng","7 × 8 = 56", 56],
+  "3/rut-ve-don-vi": ["Có 5 túi cam như nhau nặng 15 kg. 8 túi như thế nặng mấy kg?","Tìm cân nặng một túi trước","15 : 5 = 3, 3 × 8 = 24", 24],
 };
 
 export function applicationFor(grade:number, id:string): GradeDrill | undefined {

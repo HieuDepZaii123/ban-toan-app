@@ -139,4 +139,8 @@ export const insightChecks: Record<string, readonly [string, string, string]> = 
   "11/goc-kg-11": ["atan(sqrt(6)/sqrt(2))*180/pi", "atan(sqrt(2)/sqrt(2))*180/pi", "45"],
   "11/the-tich-kg-11": ["Rational(1,2)**3", "Rational(1,3)*Rational(1,2)*Rational(1,5)", "1/30"],
   "11/khoang-cach-11": ["3", "5*12/13", "60/13"],
+  "1/bai-toan-1": ["4+5-2","7-3","4"],
+  "2/do-luong-2": ["60-45","60-20","40"],
+  "2/hinh-so-lieu-2": ["(5-3)*2","2*3","6"],
+  "3/bang-nhan-3": ["48-48/6","7*5+7","42"],
 };
