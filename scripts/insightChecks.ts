@@ -143,4 +143,8 @@ export const insightChecks: Record<string, readonly [string, string, string]> = 
   "2/do-luong-2": ["60-45","60-20","40"],
   "2/hinh-so-lieu-2": ["(5-3)*2","2*3","6"],
   "3/bang-nhan-3": ["48-48/6","7*5+7","42"],
+  "4/bon-phep-tinh": ["(35-3)/2","25*4*9","900"],
+  "4/do-luong-4": ["(10/2)*(10/2)","10*10","100"],
+  "5/chia-lam-tron": ["floor(5/Rational(2,5))","6/Rational(1,2)","12"],
+  "5/giai-toan-5": ["18/(5-2)*2","40/(3+5)","5"],
 };

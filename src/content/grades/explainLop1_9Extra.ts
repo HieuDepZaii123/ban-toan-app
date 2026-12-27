@@ -156,4 +156,76 @@ export const EXPLAIN_LOP1_9_EXTRA: Record<string, Explain> = {
     why: R`Các đơn vị giống nhau thì có giá trị bằng nhau, nên chia tổng cho số đơn vị cho giá trị của một đơn vị. Nhiều đơn vị hơn thì giá trị gấp lên cùng số lần đó, nên nhân lên.`,
     pit: R`Chỉ làm một phép tính rồi dừng. Cần chia để biết giá trị của một đơn vị trước, rồi mới nhân với số đơn vị mới.`,
   },
+  "quy-dong": {
+    why: R`Chia mỗi phần của hình thành các phần nhỏ bằng nhau thì số phần lấy và tổng số phần cùng gấp lên, lượng được lấy không đổi. Rút gọn là làm ngược lại, gộp các phần nhỏ thành phần lớn.`,
+    pit: R`Chỉ nhân mẫu mà quên nhân tử. Khi đó phân số mới nhỏ hơn phân số ban đầu.`,
+  },
+  "cong-tru-phan-so": {
+    why: R`Phân số cùng mẫu là các phần to bằng nhau, nên cộng chúng giống như cộng số quả táo. Nhân với $\frac{3}{4}$ là lấy ba phần tư của một lượng: mẫu nhân lên vì chia nhỏ thêm, tử nhân lên vì lấy nhiều phần.`,
+    pit: R`Cộng tử với tử và mẫu với mẫu. Tổng $\frac{1}{2}+\frac{1}{3}$ là $\frac{5}{6}$, không phải $\frac{2}{5}$.`,
+  },
+  "nhan-hai-chu-so": {
+    why: R`Nhân với $23$ là lấy $23$ lần, gồm $3$ lần và $20$ lần. Tính riêng từng phần rồi cộng lại, đó là tính chất phân phối của phép nhân đối với phép cộng.`,
+    pit: R`Viết tích riêng thứ hai thẳng cột với tích riêng thứ nhất. Tích riêng thứ hai là số chục nên phải lùi sang trái một cột.`,
+  },
+  "chia-hai-chu-so": {
+    why: R`Phép chia hỏi số chia được lấy bao nhiêu lần thì vừa bằng số bị chia. Chia từng phần từ hàng cao xuống hàng thấp là trả lời câu hỏi đó theo từng chục, rồi từng đơn vị.`,
+    pit: R`Quên viết chữ số $0$ vào thương khi phần vừa hạ nhỏ hơn số chia. Với $240:12$, thương là $20$ chứ không phải $2$.`,
+  },
+  "tinh-chat": {
+    why: R`Xếp các chấm tròn thành $3$ hàng, mỗi hàng $5$ chấm. Đếm theo hàng được $3\times 5$, đếm theo cột được $5\times 3$, và số chấm vẫn như cũ. Tách mỗi hàng thành hai đoạn thì thấy tính chất phân phối.`,
+    pit: R`Dùng tính chất giao hoán cho phép trừ và phép chia. Hiệu $8-3$ khác $3-8$, thương $8:2$ khác $2:8$.`,
+  },
+  "tong-hieu-4": {
+    why: R`Vẽ hai đoạn thẳng, đoạn dài hơn đoạn ngắn đúng bằng hiệu. Cắt bỏ phần hơn thì còn hai đoạn bằng số bé, nên tổng trừ hiệu bằng hai lần số bé.`,
+    pit: R`Chia đôi tổng rồi coi đó là một trong hai số. Chia đôi tổng chỉ cho số nằm chính giữa hai số cần tìm.`,
+  },
+  "yen-ta-tan": {
+    why: R`Các đơn vị đo khối lượng xếp theo bậc mười, giống các hàng của số tự nhiên. Mỗi đơn vị gấp $10$ lần đơn vị bé hơn liền sau nó.`,
+    pit: R`Nhầm một tạ là $1000$ kilôgam. Tạ là $100$ kilôgam, tấn mới là $1000$ kilôgam.`,
+  },
+  "giay-the-ki": {
+    why: R`Thế kỉ thứ nhất bắt đầu từ năm $1$, không có năm $0$. Vì vậy mỗi thế kỉ kết thúc ở một năm tròn trăm, và năm tròn trăm thuộc về thế kỉ cũ.`,
+    pit: R`Lấy hai chữ số đầu của năm làm số thế kỉ. Năm $1945$ thuộc thế kỉ thứ $20$, không phải thế kỉ thứ $19$.`,
+  },
+  "dien-tich-4": {
+    why: R`Hình vuông cạnh $1$ đềximét có cạnh dài $10$ xentimét, nên chia được thành $10$ hàng, mỗi hàng $10$ ô vuông cạnh $1$ xentimét. Vì thế hai đơn vị diện tích liền nhau gấp nhau $100$ lần, không phải $10$ lần.`,
+    pit: R`Đổi đơn vị diện tích theo bậc $10$ như đơn vị độ dài. Một mét bằng $10$ đềximét, nhưng một mét vuông bằng $100$ đềximét vuông.`,
+  },
+  "cong-tru-thap-phan": {
+    why: R`Dấu phẩy thẳng cột bảo đảm đơn vị cộng với đơn vị, phần mười cộng với phần mười. Đó vẫn là quy tắc cộng từng hàng của số tự nhiên, mở rộng sang bên phải dấu phẩy.`,
+    pit: R`Căn thẳng theo chữ số cuối cùng thay vì theo dấu phẩy. Khi đó $3{,}45+1{,}8$ bị tính thành $3{,}63$.`,
+  },
+  "chia-thap-phan": {
+    why: R`Thương cho biết số bị chia gấp mấy lần số chia. Gấp cả hai số lên cùng một số lần thì tỉ lệ giữa chúng không đổi, nên thương giữ nguyên.`,
+    pit: R`Chỉ dời dấu phẩy của số chia mà quên dời ở số bị chia. Phải nhân cả hai số với cùng $10$ hoặc $100$.`,
+  },
+  "tong-ti": {
+    why: R`Tỉ số cho biết hai số được ghép từ những phần bằng nhau, số này mấy phần và số kia mấy phần. Tổng hai số chính là giá trị của tất cả các phần đó gộp lại.`,
+    pit: R`Lấy tổng chia cho mẫu số của tỉ số. Phải chia cho tổng số phần, tức tử cộng mẫu.`,
+  },
+  "hieu-ti": {
+    why: R`Hai số gồm các phần bằng nhau, nên phần hơn của số lớn cũng là một số nguyên phần. Hiệu hai số chính là giá trị của những phần hơn đó.`,
+    pit: R`Chia hiệu cho tổng số phần như bài tổng và tỉ. Bài cho hiệu thì chia cho hiệu số phần.`,
+  },
+  "chuyen-dong-2": {
+    why: R`Hai vật đi ngược chiều thì mỗi giờ khoảng cách giữa chúng giảm đi tổng hai vận tốc. Đi cùng chiều thì khoảng cách giảm đi hiệu hai vận tốc, nên thời gian gặp nhau là khoảng cách chia cho tổng hoặc hiệu đó.`,
+    pit: R`Dùng tổng hai vận tốc cho hai xe cùng chiều, hoặc hiệu cho hai xe ngược chiều. Hãy vẽ sơ đồ để xem hai xe đang lại gần hay đuổi nhau.`,
+  },
+  "lai-lo": {
+    why: R`Phần trăm so sánh một số với giá vốn, nên giá vốn là $100\%$. Lãi $25\%$ nghĩa là giá bán bằng $125\%$ giá vốn.`,
+    pit: R`So sánh tiền lãi với giá bán thay vì giá vốn. Đề nói lãi so với giá vốn thì phải chia cho giá vốn.`,
+  },
+  "cong-tru-phan-so-6": {
+    why: R`Mẫu số cho biết đơn vị được chia thành mấy phần bằng nhau. Chỉ khi các phần to bằng nhau, tức cùng mẫu, thì cộng số phần mới có nghĩa.`,
+    pit: R`Chọn mẫu chung quá lớn rồi quên rút gọn. Với hai mẫu $6$ và $4$, mẫu chung nhỏ nhất là $12$, không cần dùng $24$.`,
+  },
+  "nhan-chia-phan-so-6": {
+    why: R`Nhân với $\frac{1}{n}$ là chia thành $n$ phần bằng nhau rồi lấy một phần. Phép chia là phép ngược của phép nhân, nên chia cho $\frac{a}{b}$ là nhân với $\frac{b}{a}$, vì hai số này có tích bằng $1$.`,
+    pit: R`Đảo ngược cả hai phân số khi chia. Chỉ đảo phân số đứng sau dấu chia.`,
+  },
+  "tinh-nhanh": {
+    why: R`Các tính chất giao hoán, kết hợp và phân phối luôn đúng với mọi số, nên đổi thứ tự hoặc nhóm lại không làm thay đổi kết quả. Ta chỉ chọn cách nhóm sao cho phép tính ra số tròn.`,
+    pit: R`Đặt thừa số chung sai, chẳng hạn $45\cdot99+45$ thành $45\cdot99$. Số hạng cuối $45$ chính là $45\cdot1$, nên nhóm lại là $45\cdot(99+1)$.`,
+  },
 };

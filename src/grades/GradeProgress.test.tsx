@@ -23,7 +23,7 @@ function judge(drills: Practice, truth: boolean[]) {
 }
 
 test("written work needs explicit review for each answer before the lesson counts", async () => {
-  const before = ["5/khai-niem-thap-phan", "5/hang-thap-phan", "5/nhan-thap-phan"];
+  const before = ["5/khai-niem-thap-phan", "5/hang-thap-phan", "5/cong-tru-thap-phan", "5/nhan-thap-phan", "5/chia-thap-phan"];
   localStorage.setItem(key, JSON.stringify(before));
   renderAt("/kien-thuc/5/lam-tron", <GradeDesk />);
   const drills = await practice();
@@ -45,7 +45,7 @@ test("written work needs explicit review for each answer before the lesson count
   fireEvent.click(screen.getByText("Về các bài lớp 5"));
   const resume = await screen.findByRole("link", { name: /Học tiếp/ });
   expect(resume).toHaveAttribute("href", "/kien-thuc/5/mot-phan-tram");
-  expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "4");
+  expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "6");
 });
 
 test("revealing a graded answer earns no credit, and retries preserve the last correct value", async () => {
