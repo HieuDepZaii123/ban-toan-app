@@ -1,4 +1,5 @@
 ﻿import {
+  createContext,
   useContext,
   useEffect,
   useId,
@@ -58,18 +59,22 @@ function Sources({ ids, ui, label }: { ids: readonly Source[]; ui: ReturnType<ty
   );
 }
 
+// The data objects are stable across section changes. Drafts live only while the desk is open.
+const Drafts = createContext<Map<Checkpoint, string> | null>(null);
+
 export function CheckpointBox({ item, label, lang }: { item: Checkpoint; label: string; lang: "vi" | "en" }) {
   const ui = useInterfaceLanguage();
   const inputId = useId();
   const statusId = useId();
-  const [raw, setRaw] = useState("");
+  const drafts = useContext(Drafts);
+  const [raw, setRaw] = useState(() => drafts?.get(item) ?? "");
   const [status, setStatus] = useState<"idle" | "right" | "wrong">("idle");
   const [hint, setHint] = useState(false);
   const [solution, setSolution] = useState(false);
   const unit = pick(item.unit, lang);
   function submit(event: FormEvent) {
     event.preventDefault();
-    setStatus(matchesCheckpoint(raw, item.value, item.tolerance) ? "right" : "wrong");
+    setStatus(matchesCheckpoint(raw, item.value, item.tolerance, item) ? "right" : "wrong");
   }
   return (
     <div className="fieldwork-check" role="group" aria-label={label}>
@@ -82,7 +87,12 @@ export function CheckpointBox({ item, label, lang }: { item: Checkpoint; label: 
             inputMode="decimal"
             autoComplete="off"
             aria-describedby={statusId}
-            onChange={(event) => { setRaw(event.target.value); setStatus("idle"); }}
+            maxLength={256}
+            onChange={(event) => {
+              drafts?.set(item, event.target.value);
+              setRaw(event.target.value);
+              setStatus("idle");
+            }}
           />
         </label>
         <button type="submit" className="text-btn">{t(ui, "Kiểm tra", "Check")}</button>
@@ -105,7 +115,7 @@ export function CheckpointBox({ item, label, lang }: { item: Checkpoint; label: 
           <ol className="steps">
             {item.steps.map((step) => <li key={step[0]}><MathText text={pick(step, lang)} /></li>)}
           </ol>
-          <p><b>{t(ui, "Đáp số:", "Answer:")}</b> {formatValue(item.value, lang, item.tolerance)}{unit ? ` ${unit}` : ""}</p>
+          <p><b>{t(ui, "Đáp số:", "Answer:")}</b> {formatValue(item.value, lang, item.tolerance, item.decimalPlaces)}{unit ? ` ${unit}` : ""}</p>
         </>
       )}
     </div>
@@ -338,11 +348,12 @@ export function ScienceFieldwork({ id }: { id: ScienceId }) {
       : null;
   const uid = useId().replace(/:/g, "");
   const rootRef = useRef<HTMLDivElement>(null);
+  const [drafts] = useState(() => new Map<Checkpoint, string>());
 
   useEffect(() => {
     const search = typeof window === "undefined" ? "" : window.location.search;
     const query = new URLSearchParams(search);
-    if (query.has("case") || query.has("chuyen-sau") || query.has("du-an") || query.has("phan")) {
+    if (query.has("case") || query.has("chuyen-sau") || query.has("du-an") || query.get("phan") === "ky-nang") {
       rootRef.current?.scrollIntoView?.({ block: "start" });
     }
   }, [id]);
@@ -352,6 +363,7 @@ export function ScienceFieldwork({ id }: { id: ScienceId }) {
     query.delete("case");
     query.delete("chuyen-sau");
     query.delete("du-an");
+    if (query.get("phan") === "3d") query.delete("mo-hinh");
     query.delete("phan");
     if (section === "cases") {
       if (caseId) query.set("case", caseId);
@@ -386,6 +398,7 @@ export function ScienceFieldwork({ id }: { id: ScienceId }) {
   }
 
   return (
+    <Drafts.Provider value={drafts}>
     <div className="fieldwork" ref={rootRef}>
       {hasCases && (
         <section className={"fieldwork-section" + (openSection === "cases" ? " is-open" : "")}>
@@ -483,6 +496,7 @@ export function ScienceFieldwork({ id }: { id: ScienceId }) {
         )}
       </section>
     </div>
+    </Drafts.Provider>
   );
 }
 

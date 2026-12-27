@@ -42,7 +42,8 @@ export function recommend(p:Profile, current:string|undefined, wrong:Record<stri
 
 export type Round={
   skill:Skill; level:Level; draw:number; stage:"plan"|"open"|"done";
-  misses:number; helped:boolean; completed:number; clean:number; target:number; review?:Level;
+  misses:number; helped:boolean; examples:number; completed:number; clean:number; target:number;
+  review?:{level:Level;draw:number};
 };
 export type Action="next"|"hint"|"easier"|"harder";
 export const commands={next:["Bài tiếp","Next problem"],hint:["Gợi ý thêm","Another hint"],easier:["Dễ hơn","Easier"],harder:["Khó hơn","Harder"]} as const;
@@ -56,29 +57,42 @@ export function coach(p:Profile, round:Round|undefined, input:string, activity:s
   if(!["plan","assess","practice","lesson"].includes(activity))return;
   const tr=(vi:string,eng:string)=>en?eng:vi;
   const skill=identify(input);
-  const command=/^(bắt đầu|start)$/iu.test(input.trim())?"next":(Object.keys(commands) as Action[]).find(k=>commands[k].some(label=>label.toLowerCase()===input.trim().toLowerCase()));
+  const command=/^(bắt đầu|start|xem tổng kết|see summary)$/iu.test(input.trim())?"next":(Object.keys(commands) as Action[]).find(k=>commands[k].some(label=>label.toLowerCase()===input.trim().toLowerCase()));
   const title=(s:Skill)=>topics[s][en?1:0];
   const status=(r:Round)=>`${title(r.skill)} · ${tr("Mức","Level")} ${r.level} · ${r.completed+1}/${r.target}`;
   const problem=(r:Round)=>task(r.skill,r.level,r.draw,en);
+  const worked=(r:Round)=>{
+    const sample=task(r.skill,r.level,6+(r.draw+r.examples)%6,en);
+    return tr("Ví dụ khác","Another example")+" · "+sample.question+" "+sample.reason+" → $"+tex(sample.answer)+"$.";
+  };
+  const target=activity==="assess"?3:Math.min(6,Math.floor(p.minutes/15)+(p.goal==="foundation"?1:2));
+  const summary=(r:Round)=>{
+    const result=tr(
+      `Buổi này · Đúng ngay ${r.clean}/${r.target} bài không xin thêm gợi ý.`,
+      `This session · ${r.clean}/${r.target} correct on the first try without extra hints.`);
+    if(!r.review)return result+" "+tr("Hãy thử giải thích quy tắc.","Try explaining the rule.");
+    const item=task(r.skill,r.review.level,r.review.draw,en);
+    return [result,tr("Điểm cần ôn · ","Review · ")+item.hint,
+      tr("Thử lại (không tính điểm) · ","Try again (unscored) · ")+item.question].join("\n");
+  };
   const make=(r:Round,text:string,profile=p)=>({round:r,reply:text,profile});
   const start=(r:Round,lead:string)=>{
-    const sample=task(r.skill,r.level,r.draw+6,en);
     const q=problem(r);
     const independent=activity==="assess" || (p.goal==="exam" && activity!=="lesson");
     const show=!independent && (activity==="lesson"||p.style==="example");
-    const example=show?tr("Ví dụ khác","Another example")+" · "+sample.question+" "+sample.reason+" → $"+tex(sample.answer)+"$.":"";
+    const example=show?worked(r):"";
     const cue=independent||p.style==="brief"?"":q.hint;
-    const instruction=tr("Nhập một số hoặc phân số.","Enter a number or fraction.");
+    const instruction=r.skill==="probability"?tr("Nhập số, phân số hoặc phần trăm chính xác.","Enter an exact number, fraction or percentage."):
+      tr("Nhập một số hoặc phân số.","Enter a number or fraction.");
     const previous=p.tracks[r.skill];
     const track={level:r.level,draw:(r.draw+1)%6,recent:previous?.recent??"",run:previous?.level===r.level?previous.run:0};
     const lesson=activity==="lesson"?rules[r.skill][en?1:0]:"";
-    return make(r,[lead,status(r),lesson,example,q.question,cue,instruction].filter(Boolean).join("\n"),
+    return make({...r,examples:Number(show)},[lead,status(r),lesson,example,q.question,cue,instruction].filter(Boolean).join("\n"),
       {...p,tracks:{...p.tracks,[r.skill]:track}});
   };
   if(skill){
     const saved=p.tracks[skill], level=saved?.level??entryLevel(p);
-    const target=activity==="assess"?3:Math.min(6,Math.floor(p.minutes/15)+(p.goal==="foundation"?1:2));
-    const fresh:Round={skill,level,draw:saved?.draw??0,stage:"open",misses:0,helped:false,completed:0,clean:0,target};
+    const fresh:Round={skill,level,draw:saved?.draw??0,stage:"open",misses:0,helped:false,examples:0,completed:0,clean:0,target};
     const evidence=saved?.recent?tr(`Đúng lần đầu không xin thêm gợi ý ở ${count(saved.recent)}/${saved.recent.length} bài gần đây của chủ đề này.`,
       `First try without extra hints on ${count(saved.recent)}/${saved.recent.length} recent tasks in this topic.`):
       tr("Mức khởi đầu tạm chọn. Bạn có thể đổi mức.","This starting level is provisional. You can change it.");
@@ -100,45 +114,57 @@ export function coach(p:Profile, round:Round|undefined, input:string, activity:s
   if(!round)return;
   const r=round, key=r.skill;
   const track=p.tracks[key]??{level:r.level,recent:"",run:0,draw:r.draw};
-  const q=problem(r);
+  const retry=r.stage==="done" && r.completed===r.target?r.review:undefined;
+  const q=retry?task(key,retry.level,retry.draw,en):problem(r);
   if(r.stage==="plan"||command==="next"||command==="easier"||command==="harder"){
-    if(!command && r.stage==="plan")return make(r,tr("Chọn Bắt đầu để nhận bài đầu tiên.","Select Start to see your first problem."));
+    if(r.stage==="plan" && command!=="next")return make(r,tr("Chọn Bắt đầu để nhận bài đầu tiên.","Select Start to see your first problem."));
+    if(r.stage==="open" && r.completed===r.target)return make({...r,stage:"done"},summary(r));
+    if(r.stage==="open" && !r.misses && command==="next")return make(r,tr("Hãy thử trả lời hoặc chọn Gợi ý thêm.","Try an answer or choose Another hint.")+"\n"+q.question);
     const level=command==="easier"?shift(r.level-1):command==="harder"?shift(r.level+1):track.level;
     const reset=r.completed>=r.target;
-    return start({skill:key,target:r.target,stage:"open",misses:0,helped:false,draw:track.draw,level,
+    return start({skill:key,target:reset?target:r.target,stage:"open",misses:0,helped:false,examples:0,draw:track.draw,level,
       ...(!reset && r.review?{review:r.review}:{}),completed:reset?0:r.completed,clean:reset?0:r.clean},
       level===r.level?"":level>r.level?tr("Thử thêm một bước.","Try an extra step."):tr("Quay lại bước nền tảng.","Revisit a prerequisite."));
   }
-  if(r.stage==="done")return make(r,tr("Bài này đã chấm. Chọn Bài tiếp để luyện thêm.","Already marked. Choose Next problem to continue."));
+  if(r.stage==="done" && !retry)return make(r,tr("Bài này đã chấm. Chọn Bài tiếp để luyện thêm.","Already marked. Choose Next problem to continue."));
   const hint=command==="hint"||/^(?:gợi ý(?: tiếp)?|hint|next hint|không biết|i don't know)$/iu.test(input);
-  const raw=input.trim().replace(key==="linear"?/^x\s*=\s*/i:key==="triangle"?/°$/:/^$/,"");
-  const value=readNumber(raw);
+  const findX=key==="linear" || (key==="quadratic" && (retry?.level??r.level)===3);
+  const raw=input.trim().replace(findX?/^x\s*=\s*/i:key==="triangle"?/°$/:/^$/,"");
+  const percent=key==="probability" && raw.endsWith("%");
+  const parsed=readNumber(percent?raw.slice(0,-1):raw);
+  const value=percent && parsed?exact(parsed.n,parsed.d*100n):parsed;
   if(!hint&&!value)return make(r,tr("Chưa chấm. Nhập một số hoặc phân số có mẫu khác 0. Để hỏi đề riêng, chọn Trả lời câu hỏi.",
     "Not scored. Enter a number or a fraction with a nonzero denominator. For a separate problem choose Questions and answers.")+"\n"+q.question);
   const ok=!!value && same(value,q.answer);
+  const feedback=tr("Đúng rồi. ","Correct. ")+q.reason+" → $"+tex(q.answer)+"$.";
+  if(retry){
+    if(!ok)return make(r,[hint?"":tr("Chưa đúng. Thử lại nhé.","Not quite. Try again."),q.hint,q.question].filter(Boolean).join("\n"));
+    const done={...r};
+    delete done.review;
+    return make(done,feedback+"\n"+tr("Đã ôn lại. Kết quả buổi học giữ nguyên.","Review complete. Your session score is unchanged."));
+  }
   const clean=ok&&!r.helped&&!r.misses;
   const first=!hint&&!r.misses;
+  // Count at the same instant as the topic history, even when the learner
+  // leaves a missed question for another level instead of retrying it.
+  const scored:Round=first?{...r,completed:r.completed+1,clean:r.clean+Number(clean),
+    ...(!clean?{review:{level:r.level,draw:r.draw}}:{})}:r;
   const run=clean?Math.max(0,track.run)+1:Math.min(0,track.run)-1;
   const adjusted=Math.abs(run)===2?shift(r.level+Math.sign(run)):r.level;
   const profile=first?{...p,tracks:{...p.tracks,[key]:{...track,level:adjusted,
     recent:(track.recent+(clean?"1":"0")).slice(-6),run:Math.abs(run)===2?0:run}}}:p;
   if(ok){
-    const done={...r,...(!clean?{review:r.level}:{}),stage:"done" as const,completed:r.completed+1,clean:r.clean+Number(clean)};
+    const done={...scored,stage:"done" as const};
     const next=profile.tracks[key]!.level;
-    const feedback=tr("Đúng rồi. ","Correct. ")+q.reason+" → $"+tex(q.answer)+"$.";
-    const summary=done.completed===done.target?tr(
-      `Buổi này · Đúng ngay ${done.clean}/${done.target} bài không xin thêm gợi ý. ${done.clean===done.target?"Hãy thử giải thích quy tắc.":"Ôn lại các câu cần trợ giúp trước buổi tới."}`,
-      `This session · ${done.clean}/${done.target} correct on the first try without extra hints. ${done.clean===done.target?"Try explaining the rule.":"Review assisted questions before your next session."}`):"";
     const reason=next>r.level?tr("Hai bài tự làm đúng liên tiếp. Tăng một mức.","Two consecutive unaided successes. Moving up one level."):
       next<r.level?tr("Hai bài liên tiếp cần hỗ trợ. Ôn lại mức trước.","Two tasks needed help. Review the previous level."):
       tr("Luyện tiếp cùng mức với số liệu khác.","Try new values at this level.");
-    const review=summary && done.review?tr("Điểm cần ôn · ","Review · ")+task(key,done.review,0,en).hint:"";
-    return make(done,[feedback,summary,review,reason].filter(Boolean).join("\n"),profile);
+    return make(done,[feedback,done.completed===done.target?summary(done):"",reason].filter(Boolean).join("\n"),profile);
   }
-  const another=task(key,r.level,r.draw+6,en);
   let cue=q.hint;
   if(value && key==="probability" && (value.n<0n||value.n>value.d))cue=tr("Xác suất nằm trong đoạn từ 0 đến 1.","Probability is between 0 and 1.");
   if(value && key==="linear" && same(value,exact(-q.answer.n,q.answer.d)))cue=tr("Kiểm tra dấu khi chuyển vế. Thử thay số vừa nhập vào cả hai vế.","Check the sign when moving terms. Substitute your value on both sides.");
-  const example=r.helped||hint||r.misses>0?tr("Ví dụ khác","Another example")+" · "+another.question+" "+another.reason+" → $"+tex(another.answer)+"$.":"";
-  return make({...r,helped:true,misses:r.misses+Number(!hint)},[hint?"":tr("Chưa đúng. Thử lại nhé.","Not quite. Try again."),cue,example,q.question].filter(Boolean).join("\n"),profile);
+  const example=r.helped||hint?worked(r):"";
+  return make({...scored,helped:true,examples:r.examples+Number(!!example),misses:r.misses+Number(!hint)},
+    [hint?"":tr("Chưa đúng. Thử lại nhé.","Not quite. Try again."),cue,example,q.question].filter(Boolean).join("\n"),profile);
 }

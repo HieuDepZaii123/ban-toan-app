@@ -14,6 +14,8 @@ import {
 import "./planeShop.css";
 import { buildPath, hasSide, hitStroke, inks, regionsOf, vertexAt, type Stroke } from "./freePath.ts";
 import { FreePathLayer, PathActions, PenActions } from "./FreePathLayer.tsx";
+import { SplitLayer, SplitPanel } from "./AreaSplit.tsx";
+import { useAreaSplit } from "./useAreaSplit.ts";
 import { polygon } from "./planarMeasures.ts";
 import { BoardStudy } from "./BoardStudy.tsx";
 import { TriangleLesson, useBoardTriangle } from "./TriangleBridge.tsx";
@@ -158,6 +160,7 @@ export function PlaneShop() {
   const structural: PlaneSnapshot = { points, segs, circles, outlines, links, measurement, strokes };
   const hasDrawing = points.length>0 || strokes.length>0;
   const regions = useMemo(()=>regionsOf(points,outlines,scale),[points,outlines,scale]);
+  const areaSplit = useAreaSplit(regions, scale);
   const structuralRef = useRef(structural);
   structuralRef.current = structural;
   const history = useRef<{ past: string[]; future: string[] }>({ past: [], future: [] });
@@ -406,7 +409,7 @@ export function PlaneShop() {
       const span = Math.hypot(dx, dy) || 1;
       const len = (span / (scale * view.zoom)).toFixed(1);
       ctx.fillStyle = ink;
-      if (span > 45 || on) ctx.fillText(len, (a.x + b.x) / 2 + (-dy / span) * 14, (a.y + b.y) / 2 + (dx / span) * 14);
+      if ((!areaSplit.split && span > 45) || on) ctx.fillText(len, (a.x + b.x) / 2 + (-dy / span) * 14, (a.y + b.y) / 2 + (dx / span) * 14);
     });
     pixels.forEach((point, index) => {
       const on = selected?.kind === "point" && selected.index === index;
@@ -430,7 +433,7 @@ export function PlaneShop() {
     const observer = new ResizeObserver(() => paint());
     observer.observe(node);
     return () => observer.disconnect();
-  }, [points, segs, circles, pending, selected, axes, origin, scale, measurement, view, gridInterval, strokes, regions]);
+  }, [points, segs, circles, pending, selected, axes, origin, scale, measurement, view, gridInterval, strokes, regions, areaSplit.split]);
 
   function addPoint(x: number, y: number, force = false): number {
     const list = pointsRef.current;
@@ -669,6 +672,7 @@ export function PlaneShop() {
     setPoints(next.points);
     setSegs(next.segs);
     setOutlines(next.outlines);
+    if (closed && next.outlines !== outlines) areaSplit.choose();
     setSelected(null);
     setNote(closed ? "" : t(lang,"Đã nối đường gấp khúc.","Open path added."));
   }
@@ -912,6 +916,19 @@ export function PlaneShop() {
     if (next !== "move") setMeasurement(null);
     if (next === "triangle" || next === "goc") setSelected(null);
   }
+
+  function loadAreaSample() {
+    if (hasDrawing || path.length || pen.current) return;
+    const vertices = [[2,2],[10,2],[10,5],[5,5],[5,9],[2,9]].map(([x,y],i)=>({
+      x:origin.x+x!*scale, y:origin.y+y!*scale, name:"ABCDEF"[i]!,
+    }));
+    const sample = buildPath([],[],[],vertices,true)!;
+    checkpoint();
+    restore({...EMPTY_BOARD,...sample});
+    areaSplit.choose();
+    chooseTool("move");
+    fitBoard(sample.points,[]);
+  }
   return (
     <div className="workshop planeWorkshop">
       {compact && <div className="boardPicker">
@@ -999,6 +1016,11 @@ export function PlaneShop() {
             <path d="m10 14 1-4 8-8 3 3-8 8zM8 8C-4 13 7 23 10 17S19 17 21 21"/>
           </svg>{t(lang,"Bút tự do","Freehand pen")}
         </button>
+        <button type="button" className="splitToggle" aria-pressed={areaSplit.open} onClick={areaSplit.toggle}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+            <path d="M3 19 6 4 21 8 18 20Z"/><path d="M3 19 21 8" strokeDasharray="3 2"/>
+          </svg>{t(lang,"Chia tam giác","Split into triangles")}
+        </button>
       </div>
       {tool==="path" && <PathActions path={path} scale={scale} finish={finishPath} back={backVertex} cancel={cancelPath}/>}
       {tool==="pen" && <PenActions ink={ink} select={setInk}/>}
@@ -1025,8 +1047,19 @@ export function PlaneShop() {
         onLostPointerCapture={e=>{ if (pen.current?.id===e.pointerId) cancelPath(); }}
         onPointerLeave={() => { setHover(null); drag.current = null; }}
       />
+      {areaSplit.split && <SplitLayer split={areaSplit.split} index={areaSplit.index} view={view}/>}
       {(path.length>0 || stroke) && <FreePathLayer path={path} hover={hover} view={view} stroke={stroke}/>}
       </div>
+      {areaSplit.open && <SplitPanel state={areaSplit} regions={regions} points={points} segs={segs}
+        sample={!hasDrawing && !path.length && !stroke ? loadAreaSample : undefined}
+        busy={!!path.length || !!stroke}
+        save={edges=>{
+          checkpoint();
+          setSegs([...segs,...edges]);
+          setSelected(null);
+          setPending([]);
+          setNote("");
+        }}/>}
       {tool==="path" && note && <p role="status" className="note">{note}</p>}
       {regions.length>0 && <div className="pathMetrics" aria-live="polite">
         {regions.map(({vertices,metrics,names},i)=><p key={i}>

@@ -1,3 +1,5 @@
+import type { Checkpoint } from "./types.ts";
+
 const decimal = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
 
 // Keep the decimal digits as written. Number is only a range check, since
@@ -19,8 +21,16 @@ function readDecimal(text: string) {
 const abs = (n: bigint) => n < 0n ? -n : n;
 
 /** Accept a decimal or a single fraction. Reject nondecimal JS literals and division by zero. */
-export function matchesCheckpoint(raw: string, value: number, tolerance = 0.001): boolean {
+export function matchesCheckpoint(raw: string, value: number, tolerance = 0.001, item?: Pick<Checkpoint, "unit" | "decimalPlaces">): boolean {
   if (!Number.isFinite(value) || !Number.isFinite(tolerance) || tolerance < 0) return false;
+  raw = raw.trim();
+  if (raw.length > 256) return false;
+  if (item?.unit[0] === "%" && raw.endsWith("%")) raw = raw.slice(0, -1);
+  // A requested rounded answer must equal the displayed value, not just lie near it.
+  if (item?.decimalPlaces !== undefined) {
+    value = Number(formatValue(value, "en", tolerance, item.decimalPlaces));
+    tolerance = 0;
+  }
   const [top = "", bottom = "1", extra] = raw.replaceAll("−", "-").replaceAll(",", ".").split("/", 3);
   if (extra !== undefined) return false;
   const a = readDecimal(top.trim()), b = readDecimal(bottom.trim());
@@ -35,11 +45,11 @@ export function matchesCheckpoint(raw: string, value: number, tolerance = 0.001)
     <= abs(denominator) * scale(margin);
 }
 
-export function formatValue(value: number, lang: "vi" | "en", tolerance = 0.001) {
+export function formatValue(value: number, lang: "vi" | "en", tolerance = 0.001, decimalPlaces?: number) {
   // A thousands separator would be read as a decimal point on re-entry.
   const shown = value.toLocaleString(lang === "en" ? "en-US" : "vi-VN", {
-    useGrouping: false, maximumFractionDigits: 5,
+    useGrouping: false, minimumFractionDigits: decimalPlaces ?? 0, maximumFractionDigits: decimalPlaces ?? 5,
   });
-  if (matchesCheckpoint(shown, value, tolerance)) return shown;
+  if (decimalPlaces !== undefined || matchesCheckpoint(shown, value, tolerance)) return shown;
   return lang === "vi" ? String(value).replace(".", ",") : String(value);
 }

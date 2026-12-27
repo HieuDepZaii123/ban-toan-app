@@ -1,12 +1,16 @@
+import { withDecisions } from "./decisionDrills.ts";
+import { withLabDrills } from "./labs3d/study.ts";
+import type { Experiment } from "./labs3d/models.ts";
 import { appliedLayers } from "./fieldwork/appliedLayers.ts";
 import { markets } from "./markets.ts";
 import { tradingUnits } from "./trading/curriculum.ts";
 import { statisticsPractice } from "./statisticsPractice.ts";
+import { dataAnalysisLayers } from "./dataPractice.ts";
 import { programLayer } from "./programmingLessons.ts";
 import type { ScienceId } from "./catalog.ts";
 import { models, type ModelLesson } from "./modelLessons.ts";
 
-type ScienceDrill = { q: string; answer: string; steps: string[]; qEn?: string; answerEn?: string; stepsEn?: string[]; tradingId?: string };
+type ScienceDrill = { decisionStart?: boolean; q: string; answer: string; steps: string[]; qEn?: string; answerEn?: string; stepsEn?: string[]; tradingId?: string; lab3d?: Experiment };
 export type ScienceLayer = { bits: string[]; bitsEn?: string[]; code?: string; drill: ScienceDrill; extraDrills?: ScienceDrill[]; models?: ModelLesson[] };
 type ScienceLesson = { basic: ScienceLayer; exam: ScienceLayer; adv: ScienceLayer };
 
@@ -17,53 +21,7 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
     exam: programLayer("exam"),
     adv: programLayer("adv"),
   },
-  "du-lieu": {
-    basic: {
-      bits: [
-        "Trung bình cộng là tổng chia cho số phần tử.",
-        "Trung vị là số đứng giữa sau khi xếp tăng. Dãy chẵn lấy trung bình hai số giữa.",
-      ],
-      bitsEn: ["The arithmetic mean is the sum divided by the number of values.","The median is the middle value after sorting. For an even count, average the two middle values."],
-      drill: {
-        qEn: "Find the mean and median of 2, 4, 4, 6, 9.",
-        answerEn: "Mean 5, median 4",
-        stepsEn: ["The five numbers sum to 25, so the mean is 5.","The middle value is 4."],
-        q: "Dãy 2, 4, 4, 6, 9. Trung bình và trung vị?",
-        answer: "Trung bình 5, trung vị 4",
-        steps: ["Tổng 25, có 5 số, trung bình 5.", "Số giữa là 4."],
-      },
-    },
-    exam: {
-      bits: [
-        "Phương sai quần thể: $\\dfrac1n\\sum (x_i-\\bar x)^2$.",
-        "Độ lệch chuẩn là căn của phương sai.",
-      ],
-      bitsEn: ["For a nonempty population, variance is $\\dfrac1n\\sum (x_i-\\bar x)^2$.","The standard deviation is the nonnegative square root of the variance."],
-      drill: {
-        qEn: "Find the population variance of 2, 4, 6.",
-        answerEn: "$8/3$",
-        stepsEn: ["The mean is 4.","Squared deviations are 4, 0, 4.","Divide the sum 8 by 3 to obtain $8/3$."],
-        q: "Phương sai quần thể của 2, 4, 6.",
-        answer: "$8/3$",
-        steps: ["Trung bình 4.", "Bình phương độ lệch: 4, 0, 4.", "Tổng 8, chia 3 được $8/3$."],
-      },
-    },
-    adv: {
-      bits: [
-        "Một điểm lệch xa kéo trung bình, trung vị có thể đứng yên hơn.",
-        "Đọc biểu đồ: nhìn đơn vị trục trước khi so sánh cột.",
-      ],
-      bitsEn: ["An extreme observation can move the mean more than the median.","Check the units on the axes before comparing bars."],
-      drill: {
-        qEn: "Find the median of 1, 2, 3, 100.",
-        answerEn: "$2.5$",
-        stepsEn: ["The middle values are 2 and 3.","The median is $(2+3)/2=2.5$.","The value 100 pulls the mean up to 26.5."],
-        q: "Trung vị của 1, 2, 3, 100.",
-        answer: "$2{,}5$",
-        steps: ["Hai số giữa là 2 và 3.", "Trung vị $(2+3)/2=2{,}5$.", "Trung bình 26,5 bị 100 kéo đi."],
-      },
-    },
-  },
+  "du-lieu": dataAnalysisLayers,
   chuyen: {
     basic: {
       bits: [
@@ -99,7 +57,7 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
       },
     },
   },
-  "vat-ly": {
+  "vat-ly": withLabDrills("vat-ly", {
     basic: {
       bits: [
         "Rơi tự do gần đất: $h=4{,}9t^2$ nếu bỏ sức cản, $h$ tính bằng mét, $t$ bằng giây.",
@@ -178,8 +136,8 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
         answer: "$2\\ \\Omega$; 6 A", answerEn: "$2\\ \\Omega$; 6 A",
       }],
     },
-  },
-  "kinh-te": {
+  }),
+  "kinh-te": withDecisions("kinh-te", {
     basic: {
       bits: ["Đo chi phí cơ hội bằng sản lượng bị bỏ qua khi chỉ có hai lựa chọn loại trừ nhau.", "Ví dụ, cùng một giờ lò có thể nướng 30 ổ bánh mì hoặc 10 bánh ngọt. Chọn cả mẻ bánh mì đồng nghĩa bỏ qua 10 bánh ngọt."],
       bitsEn: ["With two mutually exclusive options, measure opportunity cost in units of the output forgone.", "For example, an oven can bake 30 loaves or 10 cakes in an hour. Choosing the full batch of bread costs 10 cakes."],
@@ -213,8 +171,8 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
         answer: "Giảm 4%", answerEn: "Down 4%",
       },
     },
-  },
-  "sinh-hoc": {
+  }),
+  "sinh-hoc": withLabDrills("sinh-hoc", {
     basic: {
       bits: ["Đọc ảnh tế bào bằng thước tỉ lệ. Đo tế bào và thanh chuẩn trên cùng ảnh, cùng đơn vị.", "Ví dụ, thanh chuẩn 10 µm dài 2 cm trên ảnh. Tế bào dài 6 cm trên ảnh có chiều dài thật 6/2 × 10 = 30 µm."],
       bitsEn: ["Read a cell image using its scale bar. Measure both lengths on the same image in the same units.", "Example: a 10 µm bar measures 2 cm on the image. A cell measuring 6 cm on it is actually 6/2 × 10 = 30 µm long."],
@@ -248,42 +206,60 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
         answer: "Khoảng 300 cây", answerEn: "About 300 plants",
       },
     },
-  },
-  hoa: {
+  }),
+  hoa: withLabDrills("hoa", {
     basic: {
       bits: [
         "Lượng chất $n=m/M$, với $m$ là khối lượng và $M$ là khối lượng mol.",
-        "Nước có $M=18\\ \\mathrm{g/mol}$.",
+        "Lấy khối lượng mol của nước xấp xỉ $18\\ \\mathrm{g/mol}$.",
+      ],
+      bitsEn: [
+        "The amount of substance is $n=m/M$, where $m$ is the mass and $M$ is the molar mass.",
+        "Use a rounded molar mass of $18\\ \\mathrm{g/mol}$ for water.",
       ],
       drill: {
         q: "36 g nước là bao nhiêu mol?",
+        qEn: "How many moles are in 36 g of water?",
         answer: "2",
         steps: ["$n=36/18$.", "$n=2$ mol."],
+        stepsEn: ["$n=36/18$.", "$n=2$ mol."],
       },
     },
     exam: {
       bits: [
         "Pha loãng: khối lượng chất tan giữ nguyên, khối lượng dung dịch tăng.",
-        "Nồng độ phần trăm mới = chất tan / dung dịch mới.",
+        "Nồng độ phần trăm theo khối lượng bằng khối lượng chất tan chia cho khối lượng dung dịch mới rồi nhân 100%.",
+      ],
+      bitsEn: [
+        "On dilution with water, the mass of solute stays the same while the mass of solution increases.",
+        "Mass percent equals the mass of solute divided by the new solution mass, multiplied by 100%.",
       ],
       drill: {
         q: "200 g dung dịch muối 10%. Thêm bao nhiêu gam nước để được dung dịch 8%?",
+        qEn: "How many grams of water must be added to 200 g of a 10% salt solution to get an 8% solution by mass?",
         answer: "50",
         steps: ["Muối: 20 g.", "$20/(200+x)=0{,}08$.", "$x=50$."],
+        stepsEn: ["The salt mass is 20 g.", "$20/(200+x)=0.08$.", "$x=50$ g."],
       },
     },
     adv: {
       bits: [
-        "Axit mạnh một nấc: $\\mathrm{pH}=-\\log[\\mathrm{H}^+]$.",
-        "$[\\mathrm{H}^+]=10^{-2}\\ \\mathrm{mol/L}$ thì pH = 2.",
+        "Với axit mạnh một nấc trong dung dịch loãng, bỏ qua ảnh hưởng của hoạt độ và sự tự ion hóa của nước. Khi đó $\\mathrm{pH}\\approx-\\log_{10}c$ với $c$ là giá trị nồng độ ion hiđro theo mol/L.",
+        "Với $[\\mathrm{H}^+]=10^{-2}\\ \\mathrm{mol/L}$, ta có $\\mathrm{pH}\\approx 2$.",
+      ],
+      bitsEn: [
+        "For a dilute monoprotic strong acid, neglect activity corrections and water autoionisation. Then $\\mathrm{pH}\\approx-\\log_{10}c$, where $c$ is the numerical hydrogen ion concentration in mol/L.",
+        "For $[\\mathrm{H}^+]=10^{-2}\\ \\mathrm{mol/L}$ this gives $\\mathrm{pH}\\approx 2$.",
       ],
       drill: {
-        q: "pH của dung dịch HCl $0{,}01\\ \\mathrm{mol/L}$.",
+        q: "Ước tính pH của dung dịch HCl $0{,}01\\ \\mathrm{mol/L}$.",
+        qEn: "Estimate the pH of $0.01\\ \\mathrm{mol/L}$ HCl.",
         answer: "2",
-        steps: ["$\\mathrm{pH}=-\\log 10^{-2}$.", "pH = 2."],
+        steps: ["HCl phân li gần như hoàn toàn nên $c\\approx 10^{-2}$.", "$\\mathrm{pH}\\approx-\\log_{10}(10^{-2})=2$."],
+        stepsEn: ["HCl dissociates almost completely, so $c\\approx 10^{-2}$.", "$\\mathrm{pH}\\approx-\\log_{10}(10^{-2})=2$."],
       },
     },
-  },
+  }),
   "thong-ke": {
     basic: {
       bitsEn: [
@@ -368,17 +344,19 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
       },
     },
   },
-  "tai-chinh": {
+  "tai-chinh": withDecisions("tai-chinh", {
     basic: {
       bits: [
         "Ngân sách là cách ghi lại thu nhập và chi tiêu trong một khoảng thời gian.",
         "Ví dụ giả định: thu 12 triệu, chi cố định 5,4 triệu, chi thay đổi 3 triệu và dành dụm 2,4 triệu. Còn lại $12-5{,}4-3-2{,}4=1{,}2$ triệu.",
         "Tỉ lệ tiết kiệm trong ví dụ là khoản dành dụm chia cho thu nhập. Đây là bài tập số học, không phải lời khuyên tài chính.",
+        "Khoản góp cuối tháng bắt đầu sinh lãi từ tháng sau. Góp đầu tháng giúp mỗi khoản hưởng thêm một kỳ lãi nếu giữ nguyên ngày kết thúc.",
       ],
       bitsEn: [
         "A budget records income and spending over a chosen period.",
         "Example assumptions: income is 12 million VND, fixed costs 5.4 million, variable costs 3 million and savings 2.4 million. The remainder is $12-5.4-3-2.4=1.2$ million.",
         "A savings ratio is the amount saved divided by income. This is an arithmetic example, not financial advice.",
+        "A month-end deposit starts earning interest next month. Moving it to the start of the month adds one interest period if the end date stays the same.",
       ],
       extraDrills: [{
         q: "Một chứng chỉ ETF giá 51, NAV cùng thời điểm là 50. Giá cao hay thấp hơn NAV bao nhiêu phần trăm?",
@@ -387,6 +365,13 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
         stepsEn: ["Use NAV as the denominator.", "(51 − 50)/50 = 0.02 > 0."],
         answer: "Premium 2%.",
         answerEn: "2% premium.",
+      }, {
+        q: "Có 12 triệu, góp thêm 2 triệu mỗi tháng trong hai tháng, lãi kép 1% mỗi tháng. Học phí cuối tháng thứ hai là 16,3 triệu. Góp đầu hay cuối mỗi tháng mới đủ? Bỏ qua thuế và phí.",
+        qEn: "Start with 12 million VND and add 2 million each month for two months at 1% monthly compound interest. Tuition of 16.3 million is due at the end of month two. Which works, start or end of month deposits? Ignore taxes and fees.",
+        steps: ["Vẽ trục thời gian. Đánh dấu khoản góp nằm trước hay sau lần tính lãi mỗi tháng.", "Góp cuối tháng. Sau tháng đầu có 12 × 1,01 + 2 = 14,12. Sau tháng hai có 14,12 × 1,01 + 2 = 16,2612 triệu.", "Góp đầu tháng. Sau tháng đầu có (12 + 2) × 1,01 = 14,14. Sau tháng hai có (14,14 + 2) × 1,01 = 16,3014 triệu."],
+        stepsEn: ["Draw a timeline. Mark whether each deposit comes before or after the monthly interest credit.", "Month-end deposits give 12 × 1.01 + 2 = 14.12, then 14.12 × 1.01 + 2 = 16.2612 million.", "Month-start deposits give (12 + 2) × 1.01 = 14.14, then (14.14 + 2) × 1.01 = 16.3014 million."],
+        answer: "Góp đầu tháng dư 1.400 đồng. Góp cuối tháng thiếu 38.800 đồng.",
+        answerEn: "Starting each month leaves 1,400 VND over. Month-end deposits leave a 38,800 VND gap.",
       }, ...markets.basic.map(topic => topic.drill), ...tradingUnits.basic.map(topic => topic.drill)],
       drill: {
         q: "Với các số liệu giả định trên, khoản chi bằng 2,4 triệu chiếm bao nhiêu phần trăm thu nhập 12 triệu?",
@@ -402,11 +387,13 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
         "Lãi đơn tính lãi trên vốn ban đầu: $A=P(1+rt)$.",
         "Lãi kép nhập lãi vào vốn mỗi kỳ: $A=P(1+r)^t$. Lãi suất $r$ viết dưới dạng số thập phân, thời gian $t$ phải cùng đơn vị với kỳ lãi.",
         "Ví dụ giả định: $P=100$ triệu, lãi suất năm $6\\%$, sau 3 năm: lãi đơn được $118$ triệu; ghép lãi mỗi năm được khoảng $119{,}10$ triệu.",
+        "Lãi vay tính trên dư nợ đầu kỳ. Khi so lịch trả nợ, hãy kiểm tra cả tổng lãi lẫn từng kỳ có vượt ngân sách hay không.",
       ],
       bitsEn: [
         "Simple interest is calculated on the original principal: $A=P(1+rt)$.",
         "Compound interest adds each period's interest to the balance: $A=P(1+r)^t$. Write the rate $r$ as a decimal and use matching time periods.",
         "Example assumptions: $P=100$ million VND, annual rate $6\\%$, 3 years: simple interest gives 118 million; annual compounding gives about 119.10 million.",
+        "Loan interest applies to the opening debt. Compare total interest and check each payment against the budget.",
       ],
       extraDrills: [{
         q: "Trái phiếu mệnh giá 200 được niêm yết ở mức discount 6%. Giá là bao nhiêu?",
@@ -415,6 +402,13 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
         stepsEn: ["The price is below par.", "The discount is 200 × 0.06 = 12. Subtract 12 from 200."],
         answer: "188 đơn vị tiền.",
         answerEn: "188 monetary units.",
+      }, {
+        q: "Cửa hàng vay 20 triệu trong 4 tháng, lãi cố định 1% mỗi tháng trên dư nợ đầu tháng. Mỗi cuối tháng trả tối đa 5,15 triệu, không chuyển hạn mức dư, không phí. So sánh trả gốc đều và trả tổng đều.",
+        qEn: "A shop borrows 20 million VND over four months at 1% per month on the opening debt. It can pay at most 5.15 million at each month-end with no carry-over or fees. Compare equal principal and level payments.",
+        steps: ["Tính tháng trả nhiều nhất ở mỗi lịch trước khi so tổng lãi.", "Gốc đều 5 triệu. Các lần trả là 5,20 rồi 5,15 rồi 5,10 rồi 5,05 triệu. Tổng lãi 0,5 triệu, kỳ đầu vượt trần 0,05 triệu.", "Tổng đều mỗi tháng là 20 × 0,01 / (1 − 1,01^(−4)) ≈ 5,125622 triệu. Nhân giá trị chưa làm tròn với 4 rồi trừ 20 được khoảng 0,502488 triệu tiền lãi."],
+        stepsEn: ["Find the highest payment on each schedule before comparing total interest.", "Equal principal of 5 million gives payments of 5.20, 5.15, 5.10 and 5.05 million. Total interest is 0.5 million. The first payment exceeds the limit by 0.05 million.", "Level payment is 20 × 0.01 / (1 − 1.01^(−4)) ≈ 5.125622 million. Multiply the unrounded payment by four and subtract 20 for about 0.502488 million in interest."],
+        answer: "Chỉ trả tổng đều vừa trần mọi tháng, dù tốn thêm khoảng 2.488 đồng tiền lãi.",
+        answerEn: "Only level payments fit every month, despite about 2,488 VND more interest.",
       }, ...markets.exam.map(topic => topic.drill), ...tradingUnits.exam.map(topic => topic.drill)],
       drill: {
         q: "Gửi giả định 50 triệu đồng với lãi kép 4% mỗi năm trong 2 năm, không nộp thêm hoặc rút tiền. Số dư là bao nhiêu?",
@@ -439,6 +433,7 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
         "Tái cân bằng đưa tỷ trọng về mức mục tiêu: bán bớt tài sản tăng giá, mua thêm tài sản giảm giá. Làm mỗi ngày dễ tốn phí và thuế; nhiều quỹ dùng dải ngưỡng, chỉ tái cân bằng khi tỷ trọng lệch quá vài điểm phần trăm hoặc đến lịch định kỳ.",
         "Đo hiệu quả bằng tỷ lệ Sharpe $S=(R_p-R_f)/\\sigma_p$ với $\\sigma_p>0$, cùng kỳ và cùng đơn vị với lãi suất phi rủi ro $R_f$. So thêm với chuẩn tham chiếu qua lợi suất vượt chuẩn, sai số bám sát và mức sụt giảm tối đa. Một năm vượt chuẩn chưa chứng minh kỹ năng quản lý.",
         "Phí quản lý, phí giao dịch, chênh lệch giá mua bán và trượt giá làm giảm lợi suất ròng. Phí $1\\%$ mỗi năm trông nhỏ, nhưng trừ đều trên số dư qua nhiều năm làm tài sản cuối kỳ thấp hơn đáng kể; luôn đọc tổng chi phí trước khi so sánh hai quỹ.",
+        "Khi thử kịch bản giảm thu, cần nêu rõ khoản nào thay đổi. Chi phí bảo trì và tiền thanh lý có thể được giữ cố định trong mô hình.",
       ],
       bitsEn: [
         "If annual inflation is $i$, the estimated present purchasing power of a future balance $A$ after $t$ years is $A/(1+i)^t$.",
@@ -453,6 +448,7 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
         "Rebalancing restores target weights: trim assets that rose and add to assets that fell. Doing it daily wastes fees and taxes; many funds use tolerance bands and rebalance only after a weight drifts several percentage points or on a fixed schedule.",
         "Measure efficiency with the Sharpe ratio $S=(R_p-R_f)/\\sigma_p$ for $\\sigma_p>0$, using the same period and units as the risk-free rate $R_f$. Also compare with a benchmark through excess return, tracking error, and maximum drawdown. One year of beating a benchmark does not prove management skill.",
         "Management fees, trading costs, bid-ask spreads, and slippage reduce net returns. A $1\\%$ annual fee looks small, but deducted from the balance year after year it noticeably lowers ending wealth; always read total costs before comparing two funds.",
+        "Specify which receipts change in a downside scenario. The model can hold maintenance costs and resale proceeds fixed.",
       ],
       extraDrills: [{
         q: "Cùng một năm, danh mục lãi 12%, thị trường lãi 9%, lãi suất phi rủi ro 3%, β = 1,2. Tính alpha theo CAPM.",
@@ -461,6 +457,13 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
         stepsEn: ["Find the market risk premium first.", "The benchmark is 3% + 1.2 × (9% − 3%) = 10.2%. Subtract it from 12%."],
         answer: "Alpha dương 1,8 điểm phần trăm.",
         answerEn: "Positive alpha of 1.8 percentage points.",
+      }, {
+        q: "Xưởng chi 100 triệu hôm nay, thu ròng 55 triệu cuối năm 1. Cuối năm 2 chi bảo trì 12,1 triệu và thu thanh lý 84,7 triệu. Chiết khấu 10%/năm. Nếu chỉ khoản thu năm 1 giảm, mức giảm nào làm NPV bằng 0? Nếu giảm 25% thì sao?",
+        qEn: "A workshop spends 100 million VND now and receives 55 million net at the end of year 1. At the end of year 2 it pays 12.1 million for maintenance and receives 84.7 million on resale. Discount at 10% a year. Only the first receipt falls. What cut makes NPV zero? What happens at a 25% cut?",
+        steps: ["Gọi d là tỉ lệ giảm dạng thập phân từ 0 đến 1. Chỉ nhân khoản thu năm đầu với (1 − d).", "Giá trị hiện tại năm 1 là 50(1 − d) triệu. Năm 2 đóng góp (84,7 − 12,1)/1,1² = 60 triệu.", "NPV = −100 + 50(1 − d) + 60 = 10 − 50d. Giải 10 − 50d = 0 rồi thay d = 0,25 để thử kịch bản thứ hai."],
+        stepsEn: ["Let d be the cut as a decimal between 0 and 1. Multiply only the first receipt by (1 − d).", "The first present value is 50(1 − d) million. Year 2 contributes (84.7 − 12.1)/1.1² = 60 million.", "NPV = −100 + 50(1 − d) + 60 = 10 − 50d. Solve 10 − 50d = 0, then test d = 0.25."],
+        answer: "Hòa vốn ở mức giảm 20%. Giảm 25% cho NPV bằng −2,5 triệu đồng.",
+        answerEn: "A 20% cut breaks even. A 25% cut gives NPV of −2.5 million VND.",
       }, ...markets.adv.map(topic => topic.drill), {
         q: "VN30 tháng 11/2026. Mua đều vốn lúc mở cửa 02/11, bán hết lúc đóng cửa 30/11. Lợi suất gộp theo chuỗi giá điều chỉnh của nhóm 10 mã là −6,33444%, của cả 30 mã là −3,87629%. Giả sử mua tốn thêm 0,2%, bán bị trừ 0,3%, khớp đủ và không làm tròn lô. Nhóm nào giữ được nhiều vốn hơn sau phí?",
         qEn: "VN30 in November 2026. Invest equal amounts at the 2 Nov open and sell at the 30 Nov close. Gross adjusted-price returns were −6.33444% for the top ten and −3.87629% for all thirty. Assume full fills, fractional shares, a 0.2% purchase surcharge and a 0.3% sale deduction. Which portfolio retains more capital?",
@@ -499,7 +502,7 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
         stepsEn: ["Divide the balance by the price-level factor: $121/(1.10)^2$.", "$(1.10)^2=1.21$, so estimated purchasing power is 100 million VND."],
       },
     },
-  },
+  }),
   "cau-truc-von": {
     basic: {
       bits: [

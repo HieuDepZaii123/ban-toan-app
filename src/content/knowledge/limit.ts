@@ -23,7 +23,7 @@ export const limitKnowledge: TopicKnowledge = {
         { kind: "dinh-ly", title: "Dãy đơn điệu bị chặn", text: R`Dãy tăng và bị chặn trên thì có giới hạn, dãy giảm và bị chặn dưới thì có giới hạn. Định lí này cho biết giới hạn tồn tại mà chưa cần biết nó bằng bao nhiêu.` },
         { kind: "cong-thuc", title: "Giới hạn vô cực", text: R`$\lim n^k=+\infty$ với $k>0$ và $\lim q^n=+\infty$ khi $q>1$. Nếu $\lim u_n=+\infty$ thì $\lim\frac{1}{u_n}=0$.` },
         { kind: "cach-lam", title: "Dãy phân thức theo chỉ số", text: R`Chia cả tử và mẫu cho lũy thừa cao nhất của $n$ rồi dùng các giới hạn cơ bản. Bậc tử nhỏ hơn bậc mẫu thì giới hạn bằng $0$, bằng nhau thì bằng tỉ số các hệ số cao nhất, lớn hơn thì ra vô cực.` },
-        { kind: "luu-y", text: R`Dãy $(-1)^n$ nhận lần lượt các giá trị $-1,1,-1,1,\dots$ nên không có giới hạn. Một dãy bị chặn vẫn có thể phân kì, vì bị chặn chưa đủ, còn cần đơn điệu.` },
+        { kind: "luu-y", text: R`Dãy $(-1)^n$ bị chặn nhưng phân kì vì các số hạng chẵn và lẻ có giới hạn khác nhau. Dãy đơn điệu bị chặn thì hội tụ, song một dãy hội tụ vẫn có thể dao động.` },
         { kind: "vi-du", text: R`$\lim\frac{2n+1}{n}=\lim\left(2+\frac{1}{n}\right)=2$. $\lim\frac{3n^2+1}{n^2-2n}=\lim\frac{3+\frac{1}{n^2}}{1-\frac{2}{n}}=3$. Dãy $\left(\frac{1}{2}\right)^n$ tiến về $0$ vì $q=\frac{1}{2}$ có $|q|<1$.` },
       ],
     },
@@ -98,6 +98,17 @@ export const limitKnowledge: TopicKnowledge = {
         { kind: "vi-du", text: R`Hàm $f(x)=1$ khi $x\ge0$ và $f(x)=-1$ khi $x<0$ có giới hạn trái $-1$, giới hạn phải $1$. Hai giới hạn một bên khác nhau nên đồ thị gián đoạn bước nhảy tại $0$ với độ lớn $2$; không thể vá bằng cách đổi giá trị $f(0)$.` },
       ],
     },
+    {
+      title: "Định lí kẹp và giới hạn của biểu thức dao động",
+      items: [
+        { kind: "dinh-ly", title: "Định lí kẹp", text: R`Giả sử $g(x)\le f(x)\le h(x)$ với mọi $x$ trong miền xét đủ gần $a$, trừ chính $a$. Nếu $g(x)$ và $h(x)$ cùng tiến tới $L$ khi $x\to a$ thì $f(x)\to L$. Với dãy số, chỉ cần bất đẳng thức đúng từ một chỉ số nào đó trở đi.` },
+        { kind: "cach-lam", title: "Ước lượng độ lệch", text: R`Khi đã đoán được giới hạn $L$, hãy tìm $u(x)$ sao cho $|f(x)-L|\le u(x)$ và $u(x)\to0$. Lấy trị tuyệt đối trước khi nhân giúp tránh đảo sai chiều bất đẳng thức lúc $x$ đổi dấu.` },
+        { kind: "vi-du", title: "Dao động trong một dải hẹp", text: R`Với $x\ne0$, ta có $|x\sin(1/x)|\le |x|$ vì $|\sin t|\le1$. Khi $x\to0$, hai biên $-|x|$ và $|x|$ đều tiến về $0$. Vậy tích tiến về $0$ dù riêng thừa số sin vẫn dao động.` },
+        { kind: "luu-y", title: "Hai biên khác nhau", text: R`Nếu hai biên tiến tới hai số khác nhau thì phép kẹp này chưa cho kết luận. Chẳng hạn cả $0$ và $(-1)^n$ đều nằm trong $[-1,1]$, nhưng chỉ dãy hằng hội tụ.` },
+        { kind: "vi-du", question: R`Dãy $u_n=2+(-1)^n/n$ có hội tụ và có đơn điệu không?`, text: R`Với $n\ge1$, ta có $|u_n-2|=1/n\to0$. Vậy $u_n\to2$. Các số hạng luân phiên nằm trên và dưới $2$ nên dãy không đơn điệu.` },
+        { kind: "vi-du", question: R`Tính $\lim_{x\to0}(3+x^2\cos(1/x))$.`, text: R`Với $x\ne0$, độ lệch so với $3$ không vượt quá $x^2$ vì $|\cos(1/x)|\le1$. Do $x^2\to0$, giới hạn cần tìm bằng $3$.` },
+      ],
+    },
   ],
   canNho: [
     R`Giới hạn tại $a$ tồn tại khi giới hạn trái và giới hạn phải bằng nhau; giá trị $f(a)$ không quyết định giới hạn.`,
@@ -155,5 +166,11 @@ export const limitKnowledge: TopicKnowledge = {
     { expr: "limit(Abs(x), x, 0, '+')", expect: "0" },
     { expr: "limit(Abs(x), x, 0, '-')", expect: "0" },
     { expr: "limit(Abs(x)/x, x, 0, '+')-limit(Abs(x)/x, x, 0, '-')", expect: "2" },
+    { expr: "(-1)**(2*Symbol('k', integer=True))", expect: "1" },
+    { expr: "(-1)**(2*Symbol('k', integer=True)+1)", expect: "-1" },
+    { expr: "limit(x*sin(1/x),x,0,'+-')", expect: "0" },
+    { expr: "limit(2+1/(2*n),n,oo)", expect: "2" },
+    { expr: "limit(2-1/(2*n+1),n,oo)", expect: "2" },
+    { expr: "limit(3+x**2*cos(1/x),x,0,'+-')", expect: "3" },
   ],
 };

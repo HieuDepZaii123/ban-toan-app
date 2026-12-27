@@ -8,6 +8,8 @@ import { levels, skills, task, topics } from "./adaptiveTasks.ts";
 import { coach, defaults, loadProfile, recommend, storageKey, type Profile } from "./personalCoach.ts";
 import { plain } from "./exactNumber.ts";
 
+vi.hoisted(()=>vi.stubEnv("VITE_TUTOR_ONLINE","false"));
+
 test.each(skills)("checks all draws, prompts and parallel examples for %s",key=>{
   for(const level of levels){
     const prompts=new Set<string>();
@@ -152,4 +154,114 @@ test("a learner can save just preferences and counts, reopen, then remove them l
     expect(localStorage.getItem(storageKey)).toBeNull();
     expect(network).not.toHaveBeenCalled();
   }finally{vi.unstubAllGlobals();}
+});
+
+test("changing level after a wrong attempt cannot inflate a diagnostic score",()=>{
+  const send=session(defaults,"assess");
+  send("Phân số");
+  send("0");
+  send("0");
+  expect(send("Khó hơn").reply).toContain("2/3");
+  send("1/2");
+  send("Bài tiếp");
+  const end=send("3/8");
+  expect(end.reply).toContain("Đúng ngay 2/3");
+  expect(end.reply).toContain(task("fractions",1,0,false).question);
+  expect(end.profile.tracks.fractions?.recent).toBe("011");
+  expect(send("1/2").reply).toContain("Chưa đúng");
+  const review=send("3/5");
+  expect(review.reply).toContain("Kết quả buổi học giữ nguyên");
+  expect(review.profile).toEqual(end.profile);
+  expect(review.round.clean).toBe(2);
+  expect(send("3/5").reply).toContain("đã chấm");
+});
+
+test("a learner can finish a difficult session without guessing until correct",()=>{
+  const send=session({...defaults,minutes:15});
+  send("Cộng và trừ");
+  send("0");
+  send("Bài tiếp");
+  send("0");
+  const end=send("Bài tiếp");
+  expect(end.reply).toContain("Đúng ngay 0/2");
+  expect(end.round.stage).toBe("done");
+  expect(end.reply).toContain(task("sums",1,1,false).hint);
+  expect(send("Bài tiếp").round.completed).toBe(0);
+});
+
+test("extra help rotates examples and accepts exact answers in context",()=>{
+  const send=session({...defaults,style:"example"});
+  send("Xác suất");
+  const first=send("Gợi ý thêm");
+  expect(first.reply).not.toContain(task("probability",1,6,false).question);
+  expect(send("Gợi ý thêm").reply).not.toBe(first.reply);
+  expect(send("40 %").round.stage).toBe("done");
+  expect(send("Bài tiếp").profile.tracks.probability?.recent).toBe("0");
+  expect(send("33,33%").round.stage).toBe("open");
+  send("Phương trình bậc hai");
+  send("Khó hơn");
+  send("Khó hơn");
+  expect(send("x = 4").round.stage).toBe("done");
+});
+
+test("private drafts and photos never cross into regular questions by accident",()=>{
+  setLang("vi");
+  renderAt("/",<ChatPanel onClose={()=>undefined}/>);
+  const field=screen.getByLabelText("Câu hỏi toán");
+  fireEvent.change(field,{target:{value:"Đề riêng"}});
+  fireEvent.click(screen.getByText("Gia sư cá nhân · chọn cách học"));
+  const select=screen.getByLabelText("Cách học");
+  fireEvent.change(select,{target:{value:"practice"}});
+  expect(field).toHaveValue("");
+  expect(screen.queryByText("Chọn ảnh")).toBeNull();
+  fireEvent.change(field,{target:{value:"12345"}});
+  fireEvent.change(select,{target:{value:"ask"}});
+  expect(field).toHaveValue("Đề riêng");
+  expect(screen.getByText("Chọn ảnh")).toBeInTheDocument();
+});
+
+test("the final missed task can be reviewed from the panel",()=>{
+  setLang("vi");
+  renderAt("/",<ChatPanel onClose={()=>undefined}/>);
+  fireEvent.click(screen.getByText("Gia sư cá nhân · chọn cách học"));
+  fireEvent.change(screen.getByLabelText("Phút mỗi buổi"),{target:{value:"15"}});
+  fireEvent.click(screen.getByText("Luyện ngay · Phân số"));
+  for(const action of ["Bài tiếp","Xem tổng kết"]){
+    fireEvent.change(screen.getByLabelText("Câu hỏi toán"),{target:{value:"0"}});
+    fireEvent.click(screen.getByText("Gửi"));
+    fireEvent.click(screen.getByRole("button",{name:action}));
+  }
+  expect(screen.getByText(/Đúng ngay 0\/2/)).toBeVisible();
+  expect(screen.getByText(/Điểm cần ôn/)).toBeVisible();
+  fireEvent.change(screen.getByLabelText("Câu hỏi toán"),{target:{value:"2/3"}});
+  fireEvent.click(screen.getByText("Gửi"));
+  expect(screen.getByText(/Kết quả buổi học giữ nguyên/)).toBeVisible();
+});
+
+test("changes in time apply at the next session, while review keeps the current score",()=>{
+  const p={...defaults,minutes:15};
+  const begin=coach(p,undefined,"Số học","practice",false)!;
+  const answer=coach({...begin.profile,minutes:60},begin.round,"5","practice",false)!;
+  const last=coach(answer.profile,answer.round,"Bài tiếp","practice",false)!;
+  expect(last.round.target).toBe(2);
+  const result=coach(last.profile,last.round,"9","practice",false)!;
+  expect(result.reply).toContain("2/2");
+  const next=coach(result.profile,result.round,"Bài tiếp","practice",false)!;
+  expect(next.round).toMatchObject({target:5,clean:0,completed:0,level:2});
+});
+
+test("profile deletion in another tab also clears the private draft and stops future saves",()=>{
+  setLang("en");
+  renderAt("/",<ChatPanel onClose={()=>undefined}/>);
+  fireEvent.click(screen.getByText("Personal tutor · choose how to learn"));
+  fireEvent.click(screen.getByLabelText("Remember on this device"));
+  fireEvent.click(screen.getByText("Practise now · Fractions"));
+  const field=screen.getByLabelText("Math question");
+  fireEvent.change(field,{target:{value:"12345"}});
+  localStorage.removeItem(storageKey);
+  fireEvent(window,new StorageEvent("storage",{key:storageKey,newValue:null,storageArea:localStorage}));
+  expect(field).toHaveValue("");
+  expect(screen.getByLabelText("Remember on this device")).not.toBeChecked();
+  fireEvent.change(screen.getByLabelText("Grade"),{target:{value:"8"}});
+  expect(localStorage.getItem(storageKey)).toBeNull();
 });

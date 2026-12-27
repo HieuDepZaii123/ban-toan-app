@@ -10,6 +10,7 @@ export type Checkpoint = {
   unit: Pair;
   value: number;
   tolerance?: number;
+  decimalPlaces?: number;
   hint: Pair;
   steps: Pair[];
 };

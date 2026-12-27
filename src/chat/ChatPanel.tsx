@@ -100,10 +100,11 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
   const studying = topicById(sheetId(routePath(path)));
   const examples = studying && lang === "vi" ? TOPIC_QUICK[studying.id] : (lang === "en" ? QUICK_EN : QUICK);
   const [turns, setTurns] = useState<Turn[]>(loadHistory);
-  const [draft, setDraft] = useState("");
+  const [questionDraft, setQuestionDraft] = useState("");
+  const [practiceDraft, setPracticeDraft] = useState("");
   const [review,setReview]=useState<{image:string;checked:string|null}|null>(null);
   const reviewing=!!review;
-  const pending=!!review && (review.checked!==draft || !draft.trim() || draft.length>1500);
+  const pending=!!review && (review.checked!==questionDraft || !questionDraft.trim() || questionDraft.length>1500);
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState("");
   const [premiumAsk, setPremiumAsk] = useState(false);
@@ -139,6 +140,8 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
   const [round,setRound]=useState<Round>();
   const [session,setSession]=useState<Turn[]>([]);
   const learning=offline && activity!=="ask" && activity!=="guide" && !review;
+  const draft=learning?practiceDraft:questionDraft;
+  const setDraft=learning?setPracticeDraft:setQuestionDraft;
   const visible=learning?session:turns;
   const wrong=useSlice(data=>data.wrong);
   const suggestion=recommend(profile,studying?.id,wrong,lang==="en");
@@ -151,6 +154,7 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
       if(event.newValue===null){
         setRemember(false);
         setProfile(defaults);
+        setPracticeDraft("");
         setSession([]);
         setRound(undefined);
       }
@@ -171,6 +175,7 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
   }
   function changeActivity(key:string){
     setActivity(key);
+    setPracticeDraft("");
     setRound(undefined);
     setSession([]);
     setNote("");
@@ -185,11 +190,13 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
     setRound(response.round);
     setSession(items=>[...items,{role:"user" as const,content:input},{role:"assistant" as const,content:response.reply}].slice(-12));
     setNote("");
-    setDraft("");
+    setPracticeDraft("");
     box.current?.focus();
   }
   const actions:Action[]=round?.stage==="open"?["hint"]:["next"];
-  if(round && round.stage!=="plan"){
+  const canSummarize=round?.stage==="open" && round.completed===round.target;
+  if(round?.stage==="open" && round.misses)actions.push("next");
+  if(round && round.stage!=="plan" && !canSummarize){
     if(round.level>1)actions.push("easier");
     if(round.level<3)actions.push("harder");
   }
@@ -214,7 +221,7 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
   if(question!==lastQuestion){
     setLastQuestion(question);
     if(question){
-      setDraft(old=>old.includes(question.text) ? old : [old,question.text].filter(Boolean).join("\n"));
+      setQuestionDraft(old=>old.includes(question.text) ? old : [old,question.text].filter(Boolean).join("\n"));
       if(question.guide || learning){
         setTutorMode("hint");
         changeActivity(question.guide?"guide":"ask");
@@ -259,6 +266,10 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
   /** Open a chosen, pasted or dropped picture in the studio for cropping. */
   function openPhoto(file: Blob | undefined | null): void {
     if(review)return;
+    if(learning){
+      setNote(t(lang,"Để hỏi bằng ảnh, chọn Trả lời câu hỏi.","Choose Questions and answers to ask about a photo."));
+      return;
+    }
     if (busy) return;
     if (!file) return;
     if (!offline && !isPremium) return premiumOnly();
@@ -456,7 +467,7 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
           t(lang,"Chỉ lưu tùy chọn. Bỏ chọn để xóa bản lưu. Các lựa chọn được gửi cùng câu hỏi.","Saves preferences. Uncheck to remove them. Preferences are sent with your question.")}</p>
         {offline && <div className="coach-start">
           <p>{suggestion.why} · {minutes} {t(lang,"phút","min")}</p>
-          <button type="button" className="pay-btn" disabled={busy||!!draft.trim()||!!photo} onClick={e=>{
+          <button type="button" className="pay-btn" disabled={busy||!!practiceDraft.trim()||!!photo} onClick={e=>{
             e.currentTarget.closest("details")?.removeAttribute("open");
             const key=learning?activity:"practice";
             changeActivity(key);
@@ -491,10 +502,13 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
             {shots.get(turn) ? <img className="chat-shot" src={shots.get(turn)} alt={t(lang, "Ảnh đề bài đã gửi", "Photo you sent")} /> : null}
             <Bubble role={turn.role} content={turn.content} />
             {turn.role === "assistant" && index === visible.length - 1 ? (
-              learning && round ? <div className="coach-actions">{actions.map(action=>
-                <button className="text-btn" type="button" key={action} disabled={busy||!!draft.trim()} onClick={()=>practice(commands[action][lang==="en"?1:0])}>
-                  {round.stage==="plan"?t(lang,"Bắt đầu","Start"):commands[action][lang==="en"?1:0]}
-                </button>)}</div> :
+              learning && round ? <div className="coach-actions">{actions.map(action=>{
+                const label=round.stage==="plan"?t(lang,"Bắt đầu","Start"):
+                  action==="next" && canSummarize?t(lang,"Xem tổng kết","See summary"):commands[action][lang==="en"?1:0];
+                return <button className="text-btn" type="button" key={action} disabled={busy||!!draft.trim()} onClick={()=>practice(label)}>
+                  {label}
+                </button>;
+              })}</div> :
                 <FollowUps content={turn.content} fallbackId={studying?.id} busy={busy} onAsk={(item) => void send(item)} />
             ) : null}
           </article>
@@ -620,7 +634,7 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
           event.target.value = "";
         }}
       />
-      {!review && <div className="chat-photo-row">
+      {!review && !learning && <div className="chat-photo-row">
         <button
           type="button"
           className="text-btn chat-photo-btn"

@@ -1,0 +1,69 @@
+.decision-lab {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: clamp(14px,3vw,24px);
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 14px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.decision-lab h2, .decision-lab > p { margin: 0; }
+.decision-head, .decision-grid span {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 12px;
+  flex-wrap: wrap;
+}
+.decision-head { color: var(--accent); font-size: .9rem; }
+.decision-lab .text-btn { justify-self: start; }
+.decision-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px),1fr));
+  gap: 18px;
+}
+.decision-grid label { display: block; }
+.decision-grid input { width: 100%; margin: 0; accent-color: var(--accent); height: 38px; }
+.decision-plot { display: grid; gap: 9px; font-size: .94rem; align-content: start; }
+.decision-plot > strong { color: var(--muted); }
+.decision-track { position: relative; height: 9px; background: var(--line); margin-top: 4px; }
+.decision-track > div { position: absolute; height: 100%; }
+.decision-track i { position: absolute; top: -2px; bottom: -2px; border-left: 1px solid var(--ink); }
+.decision-lab output { display: block; background: var(--accent-soft); padding: 12px; border-radius: 8px; }
+.decision-lab summary { cursor: pointer; font-weight: 600; }
+.decision-lab details { overflow-x: auto; }
+.decision-practice { scroll-margin-top: 6rem; }
+.decision-case {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  border-block: 1px solid var(--line);
+  padding-block: 16px;
+}
+.decision-case h3, .decision-case p { margin: 0; }
+.decision-case small { color: var(--muted); font-size: .9rem; }
+.decision-case .text-btn { white-space: normal; text-align: start; }
+.decision-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.decision-options button {
+  min-height: 44px;
+  padding: 9px 14px;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  text-align: start;
+  white-space: normal;
+  font: inherit;
+  cursor: pointer;
+}
+.decision-options button:hover, .decision-options button[aria-pressed=true] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.decision-options button[aria-pressed=true] { box-shadow: inset 0 0 0 1px var(--accent); }
+.decision-case button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.decision-feedback { border-inline-start: 3px solid var(--accent); padding-inline-start: 12px; }
+@media (max-width: 560px) {
+  .decision-options button { flex: 1 1 100%; }
+}

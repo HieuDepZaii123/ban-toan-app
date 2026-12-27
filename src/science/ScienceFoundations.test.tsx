@@ -1,4 +1,4 @@
-import { fireEvent, screen } from "@testing-library/react";
+import { fireEvent, screen, within } from "@testing-library/react";
 import { expect, test } from "vitest";
 import { setLang } from "../lib/store.ts";
 import { renderAt } from "../test/render.tsx";
@@ -74,10 +74,11 @@ test.each(["vi", "en"] as const)("economics practice in %s resets solutions betw
     : ["8 cakes", "20 thousand VND per loaf, 40 loaves per day", "Down 4%"];
   tabs.forEach((name, i) => {
     fireEvent.click(screen.getByRole("tab", { name }));
+    const primary = within(screen.getByRole("group", { name: vi ? "Bài luyện 1" : "Practice 1" }));
     expect(screen.queryByText(vi ? "Đáp số:" : "Answer:")).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: vi ? "Gợi ý" : "Hint" }));
+    fireEvent.click(primary.getByRole("button", { name: vi ? "Gợi ý" : "Hint" }));
     expect(screen.queryByText(vi ? "Đáp số:" : "Answer:")).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: vi ? "Lời giải" : "Solution" }));
+    fireEvent.click(primary.getByRole("button", { name: vi ? "Lời giải" : "Solution" }));
     expect(screen.getByText(vi ? "Đáp số:" : "Answer:").parentElement).toHaveTextContent(answers[i]!);
   });
 });

@@ -11,18 +11,23 @@ import { ModelLab } from "./ModelLab.tsx";
 import { RegressionLab } from "./RegressionLab.tsx";
 import { FinanceGlossary } from "./FinanceGlossary.tsx";
 import { FinanceFormulas } from "./FinanceFormulas.tsx";
-import { useState } from "react";
+import { Fragment, useId, useState } from "react";
+import { DecisionLab } from "./DecisionLab.tsx";
 import type { ScienceId } from "./catalog.ts";
+import { isLabSubject } from "./labs3d/models.ts";
+import { ScienceLab } from "./labs3d/ScienceLab.tsx";
 import { scienceLessons, type ScienceLayer } from "./lessons.ts";
 import { MathText } from "../ui/MathText.tsx";
 import { t } from "../lib/text.ts";
 import { useLang } from "../ui/useLang.ts";
+import { FinancePractice } from "./appliedFinance/FinancePractice.tsx";
 import { FinanceLab } from "./FinanceLab.tsx";
 import { scienceFoundations } from "./scienceFoundations.ts";
 import { ScienceFieldwork } from "./Fieldwork.tsx";
 import { EconomicsMathLab } from "./EconomicsMathLab.tsx";
 import { MmTheoremLab } from "./MmTheoremLab.tsx";
 import { StatArbLab } from "./StatArbLab.tsx";
+import { DataLab } from "./DataLab.tsx";
 
 const LAYERS = [
   ["basic", "Cơ bản", "Foundations"],
@@ -33,15 +38,18 @@ const LAYERS = [
 export function ScienceStudy({ id }: { id: ScienceId }) {
   const lang = useLang();
   const lesson = scienceLessons[id];
-  const foundation = id === "vat-ly" || id === "hoa" || id === "sinh-hoc" || id === "kinh-te" || id === "tai-chinh" || id === "ke-toan" || id === "thong-ke" ? scienceFoundations[id][lang] : null;
+  const foundation = id === "vat-ly" || id === "hoa" || id === "sinh-hoc" || id === "kinh-te" || id === "tai-chinh" || id === "ke-toan" || id === "thong-ke" || id === "du-lieu" ? scienceFoundations[id][lang] : null;
   const [layer, setLayer] = useState<(typeof LAYERS)[number][0]>("basic");
   const reading = useReading("science");
+  const practiceId = useId();
   const intro = <Everyday id={id} reading={reading} />;
   if (id === "python") return <>{intro}<ProgrammingDesk translate={reading.translate} lang={lang} levels={LAYERS} /><ScienceFieldwork id={id} /></>;
   const translated = translateLayer(lesson[layer], reading.translate);
   return (
     <section className="sang-tao" aria-label={uiText(reading.language, "Bài luyện", "Practice")}>
+      {isLabSubject(id) && <ScienceLab key={id} subject={id} level={layer} choose={setLayer} lang={lang} />}
       {intro}
+      {id === "tai-chinh" && <FinancePractice locale={reading.comparing ? "en" : reading.language} />}
       {foundation ? (
         <section className="policy" aria-labelledby={`science-foundations-${id}`}>
           <h2 id={`science-foundations-${id}`}>{reading.translate(foundation.title)}</h2>
@@ -58,6 +66,7 @@ export function ScienceStudy({ id }: { id: ScienceId }) {
       {id === "kinh-te" && <StatArbLab lang={lang} />}
       {id === "vat-ly" && <PhysicsConceptsLab lang={lang} />}
       {id === "vat-ly" && <PricePhysicsBridge lang={lang} />}
+      {id === "du-lieu" && <DataLab lang={lang} language={reading.language} translate={reading.translate} />}
       <div className="read-switch" role="tablist" aria-label={uiText(reading.language, "Mức bài", "Lesson level")}>
         {LAYERS.map(([key, label, labelEn]) => (
           <button key={key} type="button" role="tab" aria-selected={layer === key} onClick={() => setLayer(key)}>
@@ -65,13 +74,17 @@ export function ScienceStudy({ id }: { id: ScienceId }) {
           </button>
         ))}
       </div>
+      {(id === "kinh-te" || id === "tai-chinh") && (
+        <DecisionLab key={"case-" + id + layer} field={id} level={layer} lang={lang}
+          onPractice={() => document.getElementById(practiceId)?.focus()} />
+      )}
       {["tai-chinh", "dinh-gia", "ke-toan", "cau-truc-von"].includes(id) && <FinanceGlossary />}
       {["tai-chinh", "dinh-gia", "ke-toan", "cau-truc-von"].includes(id) && <FinanceFormulas />}
       {id === "tai-chinh" && <TradingDesk level={layer} choose={setLayer} lang={lang}
         locale={reading.comparing ? "en" : reading.language} translate={reading.translate} drills={translated.extraDrills ?? []} />}
       {id === "tai-chinh" && <MarketLab key={layer} level={layer} lang={lang} />}
       {id === "tai-chinh" && <PricePhysicsLab lang={lang} />}
-      <LayerBody language={reading.language} key={id + layer} layer={translated} lang={lang} />
+      <LayerBody practiceId={practiceId} language={reading.language} key={id + layer} layer={translated} lang={lang} />
       {id === "ke-toan" && layer === "adv" && <NotebookLab lang={lang} />}
       {id === "tai-chinh" ? <><FinanceLab /><RegressionLab /></> : null}
       <ScienceFieldwork id={id} />
@@ -132,10 +145,10 @@ function translateLayer(layer: ScienceLayer, translate: (s: string) => string): 
   };
 }
 
-function LayerBody({ layer, lang, language }: { language: ReturnType<typeof useReading>["language"]; layer: ScienceLayer; lang: "vi" | "en" }) {
+function LayerBody({ layer, lang, language, practiceId }: { practiceId: string; language: ReturnType<typeof useReading>["language"]; layer: ScienceLayer; lang: "vi" | "en" }) {
   const bits = lang === "en" && layer.bitsEn ? layer.bitsEn : layer.bits;
-  // Trading exercises stay next to their worked example in TradingDesk.
-  const drills = [layer.drill, ...(layer.extraDrills ?? []).filter(drill => !drill.tradingId)];
+  // The trading and 3D exercises already appear beside their interactive examples.
+  const drills = [layer.drill, ...(layer.extraDrills ?? []).filter(drill => !drill.tradingId && !drill.lab3d)];
   return (
     <>
       {layer.models && (
@@ -155,7 +168,12 @@ function LayerBody({ layer, lang, language }: { language: ReturnType<typeof useR
       {bits.map((bit) => <p key={bit}><MathText text={bit} /></p>)}
       {layer.code ? <pre className="code-block">{layer.code}</pre> : null}
       {drills.map((drill, i) => (
-        <Exercise key={drill.q} drill={drill} lang={lang} number={drills.length > 1 ? i + 1 : undefined} />
+        <Fragment key={drill.q}>
+          {drill.decisionStart && <h3 className="decision-practice" id={practiceId} tabIndex={-1}>
+            {t(lang, "Vận dụng mô phỏng", "Apply the simulation")}
+          </h3>}
+          <Exercise drill={drill} lang={lang} number={drills.length > 1 ? i + 1 : undefined} />
+        </Fragment>
       ))}
     </>
   );

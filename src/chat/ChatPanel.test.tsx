@@ -47,9 +47,12 @@ describe("ChatPanel", () => {
     await user.selectOptions(screen.getByLabelText("Grade"), "6");
     await user.selectOptions(screen.getByLabelText("Goal"), "exam");
     await user.selectOptions(screen.getByLabelText("Minutes per session"), "15");
+    await user.selectOptions(screen.getByLabelText("Explanation style"), "example");
     await user.type(question(), "Fractions{Enter}");
     await screen.findByText("Try this diagnostic question.");
-    expect(server.sent("POST /api/chat")[0]).toMatchObject({ activity: "assess", learner: { grade: 6, goal: "exam", minutes: 15 }, mode: "hint" });
+    const sent=server.sent("POST /api/chat")[0];
+    expect(sent).toMatchObject({ activity: "assess", learner: { grade: 6, goal: "exam", minutes: 15, style: "example" }, mode: "hint" });
+    expect(sent).not.toHaveProperty("learner.tracks");
   });
 
   test("sends a question as a hint request and shows the reply with the quota left", async () => {

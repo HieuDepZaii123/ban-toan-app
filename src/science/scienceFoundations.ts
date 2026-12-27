@@ -4,7 +4,7 @@ export type ScienceFoundation = {
   concepts: { title: string; description: string }[];
 };
 
-export const scienceFoundations: Record<"vat-ly" | "hoa" | "sinh-hoc" | "kinh-te" | "tai-chinh" | "ke-toan" | "thong-ke", Record<"vi" | "en", ScienceFoundation>> = {
+export const scienceFoundations: Record<"vat-ly" | "hoa" | "sinh-hoc" | "kinh-te" | "tai-chinh" | "ke-toan" | "thong-ke" | "du-lieu", Record<"vi" | "en", ScienceFoundation>> = {
   "tai-chinh": {
     vi: {
       title: "Giá so với giá trị tham chiếu và hiệu quả đầu tư",
@@ -70,6 +70,30 @@ export const scienceFoundations: Record<"vat-ly" | "hoa" | "sinh-hoc" | "kinh-te
         { title: "From return to z", description: "With mean monthly return 1% and standard deviation 2 percentage points, a −3% month has z = −2, two standard deviations below average. Standardizing requires no normality assumption and by itself gives neither a probability nor a trading signal." },
         { title: "Significance level alpha (α)", description: "The null hypothesis H₀ is the claim being tested. Choosing α = 5% limits the probability of falsely rejecting a true H₀ to at most 5% under the test assumptions. It does not give the probability that H₀ is true or false." },
         { title: "Comparing p with α", description: "Under H₀, the p-value is the probability of a test statistic at least as extreme as observed in the direction(s) tested. Reject H₀ if p ≤ α. Otherwise evidence is insufficient to reject it. A p-value of 0.03 meets a 5% threshold but not 1%. When testing whether financial alpha equals zero, the significance level and financial alpha are distinct." },
+      ],
+    },
+  },
+  "du-lieu": {
+    vi: {
+      title: "Kiến thức đại cương về Phân tích dữ liệu",
+      introduction: "Phân tích dữ liệu biến bảng số thô thành kết luận có căn cứ bằng cách kiểm tra đơn vị quan sát, chất lượng dữ liệu và giả định của từng thước đo. Các ví dụ dưới đây dùng số liệu minh họa.",
+      concepts: [
+        { title: "Đơn vị quan sát và làm sạch dữ liệu", description: "Xác định một dòng đại diện cho gì (như một mã đơn). Chuẩn hóa đơn vị, tách bản sao giống hệt khỏi xung đột cùng mã khác giá trị, phân biệt số 0 đã xác nhận với ô trống (thiếu) và ghi rõ độ phủ |V|/|U|." },
+        { title: "Trung tâm và độ phân tán", description: "Trung bình cộng x̄ nhạy với điểm lệch xa; trung vị ít bị kéo hơn. Độ lệch chuẩn đo mức phân tán theo đúng đơn vị dữ liệu; phân biệt phương sai quần thể (chia n) với phương sai mẫu hiệu chỉnh (chia n − 1 khi n ≥ 2)." },
+        { title: "Ngoại lệ và khoảng tứ phân vị (IQR)", description: "Sắp tăng dãy số và tách hai nửa (bỏ số giữa nếu n lẻ, với n ≥ 4) để tính Q₁, Q₃ và IQR = Q₃ − Q₁. Quy ước hàng rào [Q₁ − 1,5·IQR, Q₃ + 1,5·IQR] giúp gắn cờ điểm lạ để điều tra chứ không tự động xóa dữ liệu thật." },
+        { title: "Gộp tỉ lệ và nối bảng SQL", description: "Khi gộp các nhóm rời nhau, dùng tỉ lệ gộp ∑kᵢ/∑nᵢ thay vì trung bình cộng phần trăm các nhóm. Khi nối bảng 1–nhiều, gom bảng con theo khóa trước rồi mới LEFT JOIN để tránh nhân đôi tổng tiền và mất bản ghi chưa khớp." },
+        { title: "Phân tầng và hồi quy với phần dư", description: "Nghịch lý Simpson xảy ra khi cơ cấu nhóm khác nhau làm đảo chiều kết quả gộp; hãy chuẩn hóa theo cùng trọng số nhóm. Với hai biến (x, y), đường bình phương tối thiểu ŷ = a + bx giảm thiểu tổng bình phương phần dư eᵢ = yᵢ − ŷᵢ; luôn kiểm tra biểu đồ phần dư và tránh ngoại suy ngoài miền." },
+      ],
+    },
+    en: {
+      title: "Data analysis foundations",
+      introduction: "Data analysis turns raw tables into defensible conclusions by checking what each row represents, data quality and metric assumptions. All examples below use illustrative data.",
+      concepts: [
+        { title: "Observation grain and data cleaning", description: "Define what one row represents (such as one order ID). Standardise units, separate exact duplicates from conflicting records with the same ID, distinguish verified zeros from blanks and report coverage |V|/|U|." },
+        { title: "Centre and spread", description: "The mean x̄ responds to extreme values while the median is more resistant. Standard deviation measures spread in the original units; distinguish population variance (dividing by n) from corrected sample variance (dividing by n − 1 for n ≥ 2)." },
+        { title: "Outliers and interquartile range (IQR)", description: "Sort values and split into halves (omitting the middle item when n is odd, for n ≥ 4) to obtain Q₁, Q₃ and IQR = Q₃ − Q₁. Tukey fences [Q₁ − 1.5·IQR, Q₃ + 1.5·IQR] flag points for inspection rather than automatic deletion." },
+        { title: "Pooled rates and SQL joins", description: "When combining disjoint groups, compute the pooled rate ∑kᵢ/∑nᵢ instead of averaging group percentages. In one-to-many joins, aggregate the child table by key first, then LEFT JOIN to avoid duplicating totals or dropping unmatched rows." },
+        { title: "Stratification and regression residuals", description: "Simpson’s paradox occurs when differing group mixes reverse a pooled comparison; standardise using common stratum weights. For paired (x, y), least squares ŷ = a + bx minimises squared residuals eᵢ = yᵢ − ŷᵢ; inspect residual plots and avoid out-of-range extrapolation." },
       ],
     },
   },

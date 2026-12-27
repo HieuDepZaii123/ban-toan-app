@@ -279,3 +279,39 @@ test("science home shows study skills and links to each quantitative track's tip
   expect(within(nav).getByRole("link", { name: "Maths in accounting" })).toHaveAttribute("href", "/en/khoa-hoc/ke-toan?phan=ky-nang");
   expect(within(nav).getByRole("link", { name: "Maths in machine learning" })).toHaveAttribute("href", "/en/khoa-hoc/may-hoc?phan=ky-nang");
 });
+
+test("delivery project grades percent signs and the requested precision consistently", () => {
+  setLang("vi");
+  renderAt("/khoa-hoc/du-lieu?du-an=1", <ScienceFieldwork id="du-lieu" />);
+  const [first, second] = projectByTopic["du-lieu"]!.checks;
+  expect(matchesCheckpoint("80 %", first.value, first.tolerance, first)).toBe(true);
+  expect(matchesCheckpoint("80%", 80)).toBe(false);
+  expect(matchesCheckpoint("80%%", 80, undefined, first)).toBe(false);
+  expect(formatValue(second.value, "en", second.tolerance, second.decimalPlaces)).toBe("66.67");
+  const group = within(screen.getByRole("group", {name: "Kiểm tra 2"}));
+  fireEvent.click(group.getByText("Xem lời giải"));
+  expect(group.getByText("Đáp số:").closest("p")).toHaveTextContent("66,67 %");
+  for (const [value, result] of [["66,662", "wrong"], ["0x50", "wrong"], ["66,67%", "right"], ["66.67", "right"]]) {
+    fireEvent.change(group.getByRole("textbox"), {target: {value}});
+    fireEvent.click(group.getByText("Kiểm tra"));
+    expect(group.getByRole("status")).toHaveAttribute("data-state", result);
+  }
+});
+
+test("case and project drafts survive switching sections without mixing answers", () => {
+  setLang("en");
+  renderAt("/en/khoa-hoc/du-lieu?case=khoa-du-lieu", <ScienceFieldwork id="du-lieu" />);
+  fireEvent.change(screen.getByRole("textbox"), {target: {value: "8"}});
+  fireEvent.click(screen.getByRole("button", {name: /Pool rates/}));
+  expect(screen.getByRole("textbox")).toHaveValue("");
+  fireEvent.change(screen.getByRole("textbox"), {target: {value: "84%"}});
+  fireEvent.click(screen.getByRole("button", {name: /^Check$/}));
+  expect(screen.getByRole("status")).toHaveAttribute("data-state", "right");
+  fireEvent.click(screen.getByRole("button", {name: PROJECT}));
+  fireEvent.change(screen.getAllByRole("textbox")[0]!, {target: {value: "80%"}});
+  fireEvent.click(screen.getByRole("button", {name: CASES}));
+  fireEvent.click(screen.getByRole("button", {name: /What does one row/}));
+  expect(screen.getByRole("textbox")).toHaveValue("8");
+  fireEvent.click(screen.getByRole("button", {name: PROJECT}));
+  expect(screen.getAllByRole("textbox")[0]).toHaveValue("80%");
+});

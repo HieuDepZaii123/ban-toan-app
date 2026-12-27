@@ -11,6 +11,7 @@ import { scienceById, sciences, type ScienceId } from "./catalog.ts";
 import { ScienceStudy } from "./ScienceStudy.tsx";
 import { StudySkillsPanel } from "./Fieldwork.tsx";
 import { tracks, trackTitles } from "./fieldwork/index.ts";
+import { LabIndex } from "./labs3d/ScienceLab.tsx";
 
 export function ScienceDesk({ path }: { path: string }) {
   const lang = useInterfaceLanguage();
@@ -69,6 +70,7 @@ function ScienceHome() {
           "From programming, data, physics, chemistry and biology to statistics, finance, accounting, everyday life and machine learning. Each area offers three levels of study, case studies, an applied project and study skills.",
         )}
       </p>
+      <LabIndex lang={contentLang} />
       <div className="science-list">
         {sciences.map((item) => (
           <A key={item.id} className="study-card" href={`/khoa-hoc/${item.id}`}>
