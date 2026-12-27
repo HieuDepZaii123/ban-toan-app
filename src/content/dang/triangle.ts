@@ -367,6 +367,63 @@ export const triangleDang: TopicDang = {
         checks: [{ expr: "(1/cbrt(2))**3", expect: "Rational(1,2)" }],
       },
     },
+    {
+      name: "Tối ưu bằng hình học: chu vi cố định thì hình đều có diện tích lớn nhất",
+      nhanDang: "Đề cố định chu vi, đường chéo hay bán kính đường tròn ngoại tiếp, và hỏi hình có diện tích lớn nhất.",
+      phuongPhap: R`Viết diện tích qua các đại lượng đã cố định, rồi dùng một bất đẳng thức hình học hay AM–GM. Với tam giác chu vi $2p$, công thức Heron $S^2=p(p-a)(p-b)(p-c)$ và AM–GM cho ba số $p-a$, $p-b$, $p-c$ có tổng bằng $p$ cho $S^2\le p\left(\frac{p}{3}\right)^3$, dấu bằng khi tam giác đều. Với tứ giác có hai đường chéo $d_1$, $d_2$ cắt nhau dưới góc $\theta$, $S=\frac{1}{2}d_1d_2\sin\theta\le\frac{1}{2}d_1d_2$. Hình càng cân đối thì càng chứa nhiều diện tích với cùng một chu vi.`,
+      viDu: {
+        prompt: R`Trong các tam giác có chu vi $12$, tam giác nào có diện tích lớn nhất?`,
+        steps: [
+          { claim: R`Nửa chu vi $p=6$, và $(6-a)+(6-b)+(6-c)=6$.`, why: "Tổng ba cạnh bằng mười hai nên tổng ba hiệu bằng sáu." },
+          { claim: R`Theo AM–GM, $(6-a)(6-b)(6-c)\le 2^3=8$, nên $S^2\le 48$, tức $S\le 4\sqrt{3}$.`, why: "Tích ba số dương có tổng cố định lớn nhất khi ba số bằng nhau." },
+          { claim: R`Dấu bằng khi $a=b=c=4$, tam giác đều có diện tích $\frac{\sqrt{3}}{4}\cdot 16=4\sqrt{3}$.`, why: "Có hình cụ thể đạt chặn trên, nên chặn là giá trị lớn nhất." },
+        ],
+        ket: R`Tam giác đều cạnh $4$ có diện tích lớn nhất, bằng $4\sqrt{3}$.`,
+        checks: [{ expr: "sqrt(6*2*2*2)", expect: "4*sqrt(3)" }, { expr: "sqrt(3)/4*16", expect: "4*sqrt(3)" }],
+      },
+      loi: "Tối ưu từng cạnh riêng lẻ mà quên ràng buộc chung về chu vi.",
+      ungDung: "Bong bóng xà phòng tròn, tổ ong lục giác và bể chứa hình trụ đều là cách tự nhiên và con người dùng ít vật liệu nhất cho nhiều chỗ chứa nhất.",
+      kyNang: "Nhìn ra tính đối xứng của lời giải trước khi tính, rồi chứng minh bằng bất đẳng thức.",
+      luyen: {
+        kind: "luyen",
+        prompt: R`Trong các hình chữ nhật nội tiếp đường tròn bán kính $5$, hình nào có diện tích lớn nhất?`,
+        think: R`Hai đường chéo bằng đường kính $10$, diện tích bằng $\frac{1}{2}\cdot 10\cdot 10\cdot\sin\theta$.`,
+        answer: R`Hình vuông có diện tích lớn nhất, bằng $50$.`,
+        steps: [
+          { claim: R`Hình chữ nhật nội tiếp có hai đường chéo là đường kính, nên $S=\frac{1}{2}\cdot 10^2\sin\theta=50\sin\theta$.`, why: "Diện tích tứ giác bằng nửa tích hai đường chéo nhân sin góc giữa chúng." },
+          { claim: R`Lớn nhất khi $\sin\theta=1$, tức hai đường chéo vuông góc, hình chữ nhật là hình vuông, diện tích $50$.`, why: "Sin không vượt quá một, và đạt một khi góc vuông." },
+        ],
+        checks: [{ expr: "maximum(50*sin(t), t, Interval(0, pi))", expect: "50" }],
+      },
+    },
+    {
+      name: "Khoảng cách lớn nhất, nhỏ nhất từ một điểm tới đường tròn",
+      nhanDang: "Một điểm chạy trên đường tròn, đề hỏi khoảng cách nhỏ nhất hay lớn nhất tới một điểm cố định.",
+      phuongPhap: R`Gọi $O$ là tâm, $R$ là bán kính, $M$ là điểm cố định, $d=OM$. Với mọi $N$ trên đường tròn, bất đẳng thức tam giác cho $|d-R|\le MN\le d+R$. Cả hai dấu bằng xảy ra khi $N$ nằm trên đường thẳng $OM$: gần nhất là giao điểm cùng phía với $M$, xa nhất là giao điểm phía bên kia.`,
+      viDu: {
+        prompt: R`Cho đường tròn tâm $O(0;0)$ bán kính $5$ và điểm $M(6;8)$. Tìm khoảng cách nhỏ nhất và lớn nhất từ $M$ tới các điểm của đường tròn.`,
+        steps: [
+          { claim: R`Ta có $OM=\sqrt{36+64}=10$.`, why: "Khoảng cách giữa hai điểm theo tọa độ." },
+          { claim: R`Nhỏ nhất là $10-5=5$ tại $N(3;4)$, lớn nhất là $10+5=15$ tại $N(-3;-4)$.`, why: "Hai giao điểm của đường thẳng OM với đường tròn cho hai dấu bằng." },
+        ],
+        ket: "Khoảng cách nhỏ nhất bằng $5$, lớn nhất bằng $15$.",
+        checks: [{ expr: "sqrt((6-3)**2+(8-4)**2)", expect: "5" }, { expr: "sqrt((6+3)**2+(8+4)**2)", expect: "15" }],
+      },
+      loi: "Lấy khoảng cách tới tâm làm đáp số, quên trừ hay cộng bán kính.",
+      ungDung: "Tìm thời điểm một vệ tinh bay vòng gần hay xa một trạm mặt đất nhất, hay chỗ trên đường chạy vòng gần khán đài nhất.",
+      kyNang: "Đưa một bài có điểm chạy về một đoạn thẳng cố định qua tâm.",
+      luyen: {
+        kind: "luyen",
+        prompt: R`Cho đường tròn $(x-4)^2+(y-5)^2=4$ và điểm $M(1;1)$. Tìm khoảng cách nhỏ nhất và lớn nhất từ $M$ tới đường tròn.`,
+        think: R`Tâm $(4;5)$, bán kính $2$. Tính khoảng cách từ $M$ tới tâm.`,
+        answer: "Khoảng cách nhỏ nhất bằng $3$, lớn nhất bằng $7$.",
+        steps: [
+          { claim: R`Khoảng cách từ $M$ tới tâm là $\sqrt{9+16}=5$.`, why: "Điểm M nằm ngoài đường tròn vì năm lớn hơn bán kính hai." },
+          { claim: R`Vậy nhỏ nhất là $5-2=3$, lớn nhất là $5+2=7$.`, why: "Bất đẳng thức tam giác với dấu bằng trên đường thẳng qua tâm." },
+        ],
+        checks: [{ expr: "sqrt(3**2+4**2)-2", expect: "3" }, { expr: "sqrt(3**2+4**2)+2", expect: "7" }],
+      },
+    },
   ],
   sangTao: [
     {
