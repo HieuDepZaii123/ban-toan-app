@@ -138,7 +138,7 @@ const cylinder = experiment({
     const prisms = inscribedArea(n, CYL_R) * h;
     const exact = Math.PI * CYL_R * CYL_R * h;
     const gap = (100 * (exact - prisms)) / exact;
-    const bottom = top + strip.height + R * squash;
+    const bottom = top + R * squash;
     return {
       art: <g>
         <path d={path([[36, 62], [36, 62 + tall]])} stroke={ink} strokeWidth="1.4" />
