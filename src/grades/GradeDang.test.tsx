@@ -40,3 +40,19 @@ test("the English edition shows the problem types in English", async () => {
     "Monotonicity and finding a parameter",
   );
 }, 30_000);
+
+test("grade 8 types show real-life use and skills for the new methods", async () => {
+  window.history.replaceState(null, "", "/kien-thuc/8/dang");
+  const { container } = render(
+    <RouteProvider>
+      <GradeDesk />
+    </RouteProvider>,
+  );
+  await waitFor(
+    () => expect(container.textContent).toContain("Chia đa thức một biến"),
+    { timeout: 20_000 },
+  );
+  expect(container.querySelectorAll(".dang-card")).toHaveLength(dangByGrade[8]!.length);
+  expect(container.textContent).toContain("Ứng dụng thực tế của định lý Thalès");
+  expect(container.textContent).toContain("Kỹ năng rèn được");
+}, 30_000);
