@@ -5,6 +5,12 @@ export const fifthLoaders: Record<
   number,
   () => Promise<Record<string, GradeDrill>>
 > = {
+  1: () => import("./lop01.ts").then((mod) => mod.default),
+  2: () => import("./lop02.ts").then((mod) => mod.default),
+  3: () => import("./lop03.ts").then((mod) => mod.default),
+  4: () => import("./lop04.ts").then((mod) => mod.default),
+  5: () => import("./lop05.ts").then((mod) => mod.default),
+  6: () => import("./lop06.ts").then((mod) => mod.default),
   10: () => import("./lop10.ts").then((mod) => mod.default),
   11: () => import("./lop11.ts").then((mod) => mod.default),
   12: () => import("./lop12.ts").then((mod) => mod.default),

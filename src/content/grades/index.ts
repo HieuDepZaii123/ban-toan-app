@@ -13,6 +13,12 @@ import { lop12 } from "./lop12.extended.ts";
 import { deepen } from "./depth.ts";
 import { withFourth } from "./fourth/apply.ts";
 import { withFifth } from "./fifth/apply.ts";
+import fifth01 from "./fifth/lop01.ts";
+import fifth02 from "./fifth/lop02.ts";
+import fifth03 from "./fifth/lop03.ts";
+import fifth04 from "./fifth/lop04.ts";
+import fifth05 from "./fifth/lop05.ts";
+import fifth06 from "./fifth/lop06.ts";
 import fifth10 from "./fifth/lop10.ts";
 import fifth11 from "./fifth/lop11.ts";
 import fifth12 from "./fifth/lop12.ts";
@@ -33,7 +39,7 @@ import type { GradeBook, GradeCheck } from "./types.ts";
 
 export { lessonsOf } from "./lessons.ts";
 
-const FIFTH: Record<number, Parameters<typeof withFifth>[1]> = { 10: fifth10, 11: fifth11, 12: fifth12 };
+const FIFTH: Record<number, Parameters<typeof withFifth>[1]> = { 1: fifth01, 2: fifth02, 3: fifth03, 4: fifth04, 5: fifth05, 6: fifth06, 10: fifth10, 11: fifth11, 12: fifth12 };
 const FOURTH = [fourth01, fourth02, fourth03, fourth04, fourth05, fourth06, fourth07, fourth08, fourth09, fourth10, fourth11, fourth12];
 
 /** All twelve books at once, for tests and tools. Pages load one grade through load.ts. */
