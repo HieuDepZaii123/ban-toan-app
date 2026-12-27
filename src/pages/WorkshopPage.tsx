@@ -4,6 +4,7 @@ import { PageFrame } from "../ui/PageFrame.tsx";
 import { useRoute } from "../lib/useRoute.ts";
 import { useLang } from "../ui/useLang.ts";
 import "../workshop/navigation.css";
+import { WorkshopNav } from "../workshop/WorkshopNav.tsx";
 import "../workshop/studio.css";
 import { BoardContext, TriangleLesson, type Triangle } from "../workshop/TriangleBridge.tsx";
 import { StudyDesk, StudySurface } from "../workshop/FigureStudy.tsx";
@@ -26,6 +27,11 @@ const CoordSolver = lazy(() => import("../workshop/CoordSolver.tsx").then(m => (
 const OxyzSolver = lazy(() => import("../workshop/OxyzSolver.tsx").then(m => ({ default: m.OxyzSolver })));
 const Challenges = lazy(() => import("../workshop/Challenges.tsx").then(m => ({ default: m.Challenges })));
 
+const Locus = lazy(() => import("../workshop/Locus.tsx"));
+const SurfaceRoute = lazy(() => import("../workshop/SurfaceRoute.tsx"));
+const OrderLab = lazy(() => import("../workshop/OrderLab.tsx"));
+const SurveyLab = lazy(() => import("../workshop/SurveyLab.tsx"));
+
 const areas = [
   {
     id: "dung-hinh",
@@ -34,6 +40,8 @@ const areas = [
     tools: [
       { label: ["Mặt phẳng 2D", "Plane"], id: "mat-phang", View: PlaneShop },
       { label: ["Hình phức hợp", "Composite figure"], id: "phuc-hop", View: Composite },
+      { label: ["Quỹ tích", "Loci"], id: "quy-tich", View: Locus },
+      { label: ["Ghép phép biến hình", "Compose transformations"], id: "bien-hinh", View: OrderLab },
       { label: ["Không gian 3D", "Space"], id: "khong-gian", View: SolidConstruct },
     ],
   },
@@ -51,6 +59,7 @@ const areas = [
         id: "da-dien", View: Studio,
       },
       { label: ["Khối tròn xoay", "Round solids"], id: "tron-xoay", View: RoundLab },
+      { label: ["Đường đi trên hộp", "Paths on a box"], id: "duong-di", View: SurfaceRoute },
       { label: ["Khám phá lập phương", "Cube lab"], id: "lap-phuong", View: CubeLab },
     ],
   },
@@ -81,7 +90,20 @@ const areas = [
     label: ["Sáng tạo", "Create"],
     tools: [{ label: ["Hoa văn đối xứng", "Symmetry patterns"], id: "hoa-van", View: SymmetryStudio }],
   },
+  {
+    id: "thuc-dia",
+    icon: "M2 19H22M4 19L12 5L20 19M12 5V19M8 10H16M2 4H6V8",
+    label: ["Thực địa", "Fieldwork"],
+    tools: [{ label: ["Trạm đo", "Survey station"], id: "tram-do", View: SurveyLab }],
+  },
 ] as const;
+
+const catalog = areas.flatMap((group,i) => group.tools.map(({id,label},j) => ({
+  id,label,group:group.label,i,j,
+  icon:id==="quy-tich"?"M2 12a10 6 0 1 0 20 0 10 6 0 1 0-20 0 M6 11v2 M18 11v2":
+    id==="duong-di"?"M2 6l10-4 10 4v12l-10 4-10-4zM2 6l10 4 10-4M12 10v12M2 18l10-3 10-9":
+    id==="bien-hinh"?"M3 20V9l9 11zM12 4h9v11zM3 5h5m-2-2 2 2-2 2":group.icon
+})));
 
 export function WorkshopPage() {
   const lang = useLang();
@@ -107,43 +129,17 @@ export function WorkshopPage() {
   }
   const current = areas[area]!;
   const [triangle,publish] = useState<Triangle>(null);
-  const label = ([vi, en]: readonly [string, string]) => t(lang, vi, en);
+  const activeId = current.tools[active]!.id;
   return (
     <PageFrame
       kicker={null}
       title={t(lang, "Xưởng hình", "Workshop")}
     >
-      <div className="workshopNav">
-        <div className="read-switch workshopTools" role="group" aria-label={t(lang, "Công cụ Xưởng hình", "Workshop tools")}>
-          {areas.map((item, i) => item.tools.map((tool, j) => (
-            <button
-              type="button"
-              key={tool.id}
-              aria-pressed={area === i && active === j}
-              onClick={() => select(i, j)}
-            >
-              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-                <path d={item.icon} />
-              </svg>
-              {label(tool.label)}
-            </button>
-          )))}
-        </div>
-        <select
-          aria-label={t(lang, "Chọn công cụ", "Choose tool")}
-          value={current.tools[active]!.id}
-          onChange={event => {
-            const id = event.currentTarget.value;
-            const i = areas.findIndex(item => item.tools.some(tool => tool.id === id));
-            if (i >= 0) select(i, areas[i]!.tools.findIndex(tool => tool.id === id));
-          }}
-        >
-          {areas.map(item => item.tools.map(tool => (
-            <option key={tool.id} value={tool.id}>{label(tool.label)}</option>
-          )))}
-        </select>
-      </div>
+      <WorkshopNav tools={catalog} id={activeId} lang={lang} select={target=>{
+        const tool=catalog.find(entry=>entry.id===target);
+        if(tool) select(tool.i,tool.j);
+      }}/>
+      <div id="wbActive" tabIndex={-1} role="region" aria-label={current.tools[active]!.label[lang==="vi"?0:1]}>
       <StudyDesk>
       <BoardContext.Provider value={{triangle,publish}}>
       {areas.map((item, i) =>
@@ -151,13 +147,14 @@ export function WorkshopPage() {
           <StudySurface key={id} id={id} visible={area === i && active === j}>
               {(item.id === "dinh-ly" || (item.id === "bai-tap" && id !== "thu-thach")) && <TriangleLesson />}
               <Suspense fallback={<p role="status">{t(lang, "Đang mở công cụ…", "Opening tool…")}</p>}>
-                <View />
+                <View lang={lang} />
               </Suspense>
           </StudySurface>
         ) : null),
       )}
       </BoardContext.Provider>
       </StudyDesk>
+      </div>
     </PageFrame>
   );
 }
