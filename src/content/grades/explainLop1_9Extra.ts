@@ -108,4 +108,48 @@ export const EXPLAIN_LOP1_9_EXTRA: Record<string, Explain> = {
     why: R`Đối xứng qua tâm $O$ đưa mỗi đỉnh sang một đỉnh đối diện, cách $O$ một khoảng như nhau. Các đỉnh phải ghép thành từng cặp nên số đỉnh là số chẵn, còn tam giác có $3$ đỉnh nên không thể có tâm đối xứng.`,
     pit: R`Nhầm tâm đối xứng với trục đối xứng. Trục đối xứng là một đường thẳng để gấp, còn tâm đối xứng là một điểm để quay nửa vòng; hình thang cân có trục nhưng không có tâm đối xứng.`,
   },
+  "cong-tru-da-thuc-7": {
+    why: R`Mỗi hạng tử có dạng $ax^n$, nên hai hạng tử cùng số mũ là $ax^n$ và $bx^n$. Đặt $x^n$ làm thừa số chung, ta có $ax^n+bx^n=(a+b)x^n$, nghĩa là chỉ cộng hệ số.`,
+    pit: R`Quên đổi dấu mọi hạng tử trong ngoặc khi trừ đa thức. Dấu trừ trước ngoặc làm $-(x-4)$ thành $-x+4$ chứ không phải $-x-4$.`,
+  },
+  "nhan-da-thuc-7": {
+    why: R`Phép nhân phân phối đối với phép cộng: $(a+b)\cdot C=a\cdot C+b\cdot C$. Áp dụng liên tiếp cho từng hạng tử của đa thức thứ nhất, ta phải nhân nó với cả đa thức thứ hai.`,
+    pit: R`Chỉ nhân hạng tử đầu với hạng tử đầu và hạng tử cuối với hạng tử cuối, bỏ sót các tích chéo. Tích $(x+2)(x+3)$ có bốn tích riêng, không phải hai.`,
+  },
+  "chia-da-thuc-7": {
+    why: R`Phép chia là phép ngược của phép nhân: $A:B=Q$ khi $A=B\cdot Q$. Vì thế sau mỗi phép chia, thương nhân với số chia phải trả lại đúng số bị chia.`,
+    pit: R`Quên chia một hạng tử cho đơn thức, hoặc trừ sai dấu khi lấy số bị chia trừ tích riêng. Sau khi chia nên nhân thương với số chia để kiểm tra.`,
+  },
+  "bdt-tam-giac-7": {
+    why: R`Đường thẳng là đường ngắn nhất nối hai điểm. Đi thẳng từ $B$ đến $C$ ngắn hơn đi vòng qua $A$, nên $BC<AB+AC$.`,
+    pit: R`Chỉ so sánh hai cạnh ngắn với nhau, hoặc nhận cả trường hợp bằng nhau. Nếu tổng hai cạnh bằng cạnh còn lại thì ba điểm thẳng hàng, không có tam giác.`,
+  },
+  "goc-canh-doi-7": {
+    why: R`Giả sử $AC>AB$. Lấy $D$ trên cạnh $AC$ sao cho $AD=AB$, thì tam giác $ABD$ cân nên $\widehat{ABD}=\widehat{ADB}$. Góc $ADB$ là góc ngoài của tam giác $BDC$ nên lớn hơn góc $C$, suy ra $\widehat{B}>\widehat{C}$.`,
+    pit: R`Nhầm cạnh lớn nhất với cạnh kề góc lớn nhất. Cạnh lớn nhất nằm đối diện với góc lớn nhất, tức là không đi qua đỉnh của góc đó.`,
+  },
+  "vuong-goc-xien-7": {
+    why: R`Trong tam giác $AHB$ vuông tại $H$, hai góc còn lại đều nhọn nên góc vuông là góc lớn nhất. Cạnh đối diện góc lớn nhất là cạnh lớn nhất, suy ra $AB>AH$.`,
+    pit: R`Cho rằng đường xiên nào cũng ngắn hơn hoặc bằng đường vuông góc. Đoạn $AH$ vuông góc với $d$ mới là đoạn ngắn nhất, vì mọi đường xiên đều dài hơn nó.`,
+  },
+  "trung-tuyen-7": {
+    why: R`Ba trung tuyến chia tam giác thành sáu tam giác nhỏ có diện tích bằng nhau. Phần từ đỉnh đến $G$ chứa hai tam giác, phần từ $G$ đến trung điểm chứa một tam giác, và các tam giác này cùng chiều cao, nên tỉ lệ hai đoạn là $2:1$.`,
+    pit: R`Lấy $\frac{2}{3}$ của đoạn từ trọng tâm đến trung điểm, hoặc lấy $\frac{2}{3}$ từ phía trung điểm. Tỉ lệ $\frac{2}{3}$ luôn tính trên cả đường trung tuyến và đo từ đỉnh.`,
+  },
+  "phan-giac-3-duong-7": {
+    why: R`Điểm nằm trên tia phân giác của một góc thì cách đều hai cạnh của góc. Giao điểm $I$ của hai đường phân giác cách đều ba cạnh, nên $I$ cũng nằm trên đường phân giác thứ ba.`,
+    pit: R`Nhầm điểm cách đều ba cạnh với điểm cách đều ba đỉnh. Giao ba đường phân giác cách đều ba cạnh, còn điểm cách đều ba đỉnh là giao ba đường trung trực.`,
+  },
+  "trung-truc-3-duong-7": {
+    why: R`Gọi $I$ là trung điểm của $AB$ và $M$ nằm trên trung trực của $AB$. Hai tam giác vuông $MIA$ và $MIB$ có chung $MI$ và $IA=IB$, nên bằng nhau, suy ra $MA=MB$.`,
+    pit: R`Nhầm giao ba đường trung trực với giao ba đường phân giác. Điểm cách đều ba đỉnh nằm trên các đường trung trực, còn điểm cách đều ba cạnh nằm trên các đường phân giác.`,
+  },
+  "duong-cao-3-duong-7": {
+    why: R`Qua mỗi đỉnh kẻ đường thẳng song song với cạnh đối diện, ta được một tam giác lớn hơn. Ba đường cao của tam giác ban đầu là ba đường trung trực của tam giác lớn đó, mà ba đường trung trực cùng đi qua một điểm nên ba đường cao cũng vậy.`,
+    pit: R`Cho rằng đường cao luôn nằm trong tam giác. Với tam giác tù có hai đường cao nằm ngoài tam giác, và đường cao chỉ trùng với trung tuyến khi tam giác cân tại đỉnh đó.`,
+  },
+  "thu-thap-du-lieu-7": {
+    why: R`Muốn kết luận đúng về cả nhóm, dữ liệu phải lấy từ các đối tượng đại diện cho nhóm đó. Mỗi đối tượng chỉ ghi vào một nhóm, nên tổng các phần phải bằng số đối tượng được khảo sát.`,
+    pit: R`Khảo sát một nhóm quá nhỏ hoặc toàn những bạn giống nhau rồi kết luận cho cả trường. Nên cộng lại các số trong bảng để kiểm tra có khớp với tổng số đối tượng hay không.`,
+  },
 };

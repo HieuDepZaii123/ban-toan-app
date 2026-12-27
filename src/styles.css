@@ -1038,6 +1038,18 @@ html[data-lamp="on"] body::before {
 .econ-actions button:last-child { background: var(--sheet); }
 .econ-actions button:hover { border-color: var(--accent); }
 .econ-figure, .econ-slider, .econ-slider input { min-width: 0; }
+.ledger { display: grid; gap: 10px; min-width: 0; }
+.ledger-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+.ledger-form label { display: grid; gap: 2px; font-size: 0.92rem; }
+.ledger-form input { width: 6em; }
+.ledger-journal { margin: 0; padding-left: 1.4em; font-size: 0.92rem; }
+.ledger-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.t-account { display: grid; gap: 4px; padding: 8px; border-radius: 10px; background: var(--sheet); font-variant-numeric: tabular-nums; }
+.t-account .t-cols { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--ink); min-height: 2.4em; }
+.t-account .t-cols > div { display: grid; align-content: start; gap: 2px; padding: 2px 6px; }
+.t-account .t-cols > div + div { border-left: 2px solid var(--ink); }
+.t-account small { color: var(--muted); }
+.t-account em { font-style: normal; font-weight: 600; }
 .kn-general { display: grid; gap: 6px; }
 .kn-general p, .kn-item p { margin: 0; }
 .kn-list { margin: 0; padding-left: 1.25rem; display: grid; gap: 4px; }

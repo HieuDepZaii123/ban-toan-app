@@ -269,6 +269,92 @@ export const integralDang: TopicDang = {
         checks: [{ expr: "pi*integrate(x, (x, 0, 1))", expect: "pi/2" }],
       },
     },
+    {
+      name: "Diện tích hình tròn bằng tích phân",
+      nhanDang: R`Đề hỏi vì sao diện tích hình tròn bằng $\pi r^2$, hoặc đòi tính diện tích một phần hình tròn hay elip bằng tích phân.`,
+      phuongPhap: R`Đặt tâm tại gốc tọa độ. Lát dọc tại hoành độ $x$ có độ dài $2\sqrt{r^2-x^2}$, nên diện tích là $S=\int_{-r}^{r}2\sqrt{r^2-x^2}\,\mathrm{d}x$. Đổi biến $x=r\sin t$ với $t\in\left[-\frac{\pi}{2};\frac{\pi}{2}\right]$ thì $\sqrt{r^2-x^2}=r\cos t\ge 0$ và $\mathrm{d}x=r\cos t\,\mathrm{d}t$. Hạ bậc $\cos^2 t=\frac{1+\cos 2t}{2}$ để tính.`,
+      viDu: {
+        prompt: R`Chứng minh diện tích hình tròn bán kính $r$ bằng $\pi r^2$.`,
+        steps: [
+          { claim: R`Ta có $S=\int_{-r}^{r}2\sqrt{r^2-x^2}\,\mathrm{d}x$, vì đường tròn là $y=\pm\sqrt{r^2-x^2}$.`, why: "Diện tích giữa hai đồ thị bằng tích phân của hiệu hàm trên trừ hàm dưới." },
+          { claim: R`Đặt $x=r\sin t$ được $S=\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}2r^2\cos^2 t\,\mathrm{d}t=r^2\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}(1+\cos 2t)\,\mathrm{d}t$.`, why: "Trên đoạn này cos không âm, nên căn bằng $r\\cos t$ mà không cần trị tuyệt đối." },
+          { claim: R`Tích phân bằng $r^2\left[t+\frac{\sin 2t}{2}\right]_{-\frac{\pi}{2}}^{\frac{\pi}{2}}=\pi r^2$.`, why: "Phần chứa $\\sin 2t$ bằng không tại cả hai cận, chỉ còn độ dài đoạn $\\pi$." },
+        ],
+        ket: R`Diện tích hình tròn bán kính $r$ bằng $\pi r^2$.`,
+        checks: [{ expr: "integrate(2*sqrt(4-x**2), (x, -2, 2))", expect: "4*pi" }],
+      },
+      loi: R`Viết $\sqrt{r^2-r^2\sin^2 t}=r\sin t$, hoặc quên đổi cận khi đổi biến.`,
+      ungDung: "Cùng cách lát cắt đó tính được diện tích mặt cắt ống nước, tiết diện dây cáp hay diện tích một cánh đồng hình elip.",
+      kyNang: "Biến một công thức học thuộc thành một kết quả tự chứng minh được bằng tích phân.",
+      luyen: {
+        kind: "luyen",
+        prompt: R`Tính diện tích elip $\frac{x^2}{a^2}+\frac{y^2}{b^2}\le 1$ với $a,b>0$.`,
+        think: R`Lát dọc dài $\frac{2b}{a}\sqrt{a^2-x^2}$, gấp $\frac{b}{a}$ lần lát của hình tròn bán kính $a$.`,
+        answer: R`Diện tích elip là $\pi ab$.`,
+        steps: [
+          { claim: R`Ta có $S=\frac{b}{a}\int_{-a}^{a}2\sqrt{a^2-x^2}\,\mathrm{d}x$.`, why: "Giải ra $y=\\pm\\frac{b}{a}\\sqrt{a^2-x^2}$ từ phương trình elip." },
+          { claim: R`Tích phân là diện tích hình tròn bán kính $a$, nên $S=\frac{b}{a}\cdot\pi a^2=\pi ab$.`, why: "Dùng lại kết quả của ví dụ thay vì tính lại từ đầu." },
+        ],
+        checks: [{ expr: "Rational(3,2)*integrate(2*sqrt(4-x**2), (x, -2, 2))", expect: "pi*2*3" }],
+      },
+    },
+    {
+      name: "Thể tích hình trụ bằng tích phân: lát cắt ngang và lát hình quạt",
+      nhanDang: "Đề hỏi thể tích hình trụ, hay một phần hình trụ, và muốn thấy công thức đến từ đâu.",
+      phuongPhap: R`Thể tích bằng tích phân của diện tích lát cắt: $V=\int_a^b S(z)\,\mathrm{d}z$. Cắt ngang hình trụ, mọi lát là hình tròn $S(z)=\pi r^2$, nên $V=\int_0^h\pi r^2\,\mathrm{d}z=\pi r^2h$. Cắt theo hình quạt như cắt bánh, lát có góc $\mathrm{d}\theta$ là một lăng trụ gần đúng, đáy diện tích $\frac{1}{2}r^2\,\mathrm{d}\theta$, nên $V=\int_0^{2\pi}\frac{1}{2}r^2h\,\mathrm{d}\theta=\pi r^2h$. Hai cách cho cùng một kết quả.`,
+      viDu: {
+        prompt: R`Tính thể tích hình trụ bán kính $2$, cao $3$ theo hai cách lát cắt.`,
+        steps: [
+          { claim: R`Cắt ngang: $V=\int_0^3\pi\cdot 2^2\,\mathrm{d}z=12\pi$.`, why: "Mọi lát ngang đều là hình tròn bán kính hai, diện tích không đổi theo độ cao." },
+          { claim: R`Cắt hình quạt: $V=\int_0^{2\pi}\frac{1}{2}\cdot 2^2\cdot 3\,\mathrm{d}\theta=12\pi$.`, why: "Mỗi lát hình quạt góc dθ có thể tích bằng diện tích hình quạt nhân chiều cao." },
+        ],
+        ket: R`Thể tích bằng $12\pi$ theo cả hai cách.`,
+        checks: [{ expr: "integrate(pi*2**2, (z, 0, 3))", expect: "12*pi" }, { expr: "integrate(Rational(1,2)*2**2*3, (theta, 0, 2*pi))", expect: "12*pi" }],
+      },
+      loi: "Nhân với chu vi thay vì diện tích đáy, hoặc quên thừa số một phần hai trong diện tích hình quạt.",
+      ungDung: "Tính dung tích bể nước, lon nước, ống dẫn, và lượng bánh trong một lát cắt hình quạt.",
+      kyNang: "Thấy cùng một vật có thể cắt theo nhiều cách, và chọn cách cho lát có diện tích dễ tính.",
+      luyen: {
+        kind: "luyen",
+        prompt: R`Số liệu giả định. Một khúc bánh hình quạt cắt từ bánh hình trụ bán kính $10$ cm, cao $6$ cm, với góc ở tâm $60^\circ$. Tính thể tích khúc bánh.`,
+        think: R`Lấy tích phân theo góc từ $0$ tới $\frac{\pi}{3}$ của $\frac{1}{2}r^2h$.`,
+        answer: R`Thể tích là $100\pi$ cm khối, khoảng $314$ cm khối.`,
+        steps: [
+          { claim: R`Ta có $V=\int_0^{\frac{\pi}{3}}\frac{1}{2}\cdot 10^2\cdot 6\,\mathrm{d}\theta=300\cdot\frac{\pi}{3}$.`, why: "Góc $60^\\circ$ bằng $\\frac{\\pi}{3}$ radian, và lát có diện tích đáy không đổi theo góc." },
+          { claim: R`Vậy $V=100\pi$ cm khối, đúng bằng một phần sáu cả bánh.`, why: "Góc sáu mươi độ là một phần sáu vòng tròn, khớp với tỉ lệ thể tích." },
+        ],
+        checks: [{ expr: "integrate(Rational(1,2)*10**2*6, (theta, 0, pi/3))", expect: "pi*10**2*6/6" }],
+      },
+    },
+    {
+      name: "Thể tích hình cầu bằng tích phân",
+      nhanDang: R`Đề hỏi vì sao thể tích hình cầu bằng $\frac{4}{3}\pi r^3$, hoặc hỏi thể tích một chỏm cầu.`,
+      phuongPhap: R`Cắt hình cầu tâm $O$ bán kính $r$ bằng các mặt phẳng vuông góc với một trục. Lát ở cao độ $z$ là hình tròn bán kính $\sqrt{r^2-z^2}$, theo định lí Pythagore, nên diện tích là $S(z)=\pi(r^2-z^2)$. Thể tích là $V=\int_{-r}^{r}\pi(r^2-z^2)\,\mathrm{d}z$. Với chỏm cầu, chỉ đổi cận dưới.`,
+      viDu: {
+        prompt: R`Chứng minh thể tích hình cầu bán kính $r$ bằng $\frac{4}{3}\pi r^3$.`,
+        steps: [
+          { claim: R`Lát ở cao độ $z$ có bán kính $\sqrt{r^2-z^2}$ và diện tích $\pi(r^2-z^2)$.`, why: "Tam giác vuông có cạnh huyền r, một cạnh góc vuông là z, cạnh còn lại là bán kính lát." },
+          { claim: R`Vậy $V=\int_{-r}^{r}\pi(r^2-z^2)\,\mathrm{d}z=\pi\left[r^2z-\frac{z^3}{3}\right]_{-r}^{r}=\pi\left(2r^3-\frac{2r^3}{3}\right)$.`, why: "Nguyên hàm của đa thức, rồi lấy hiệu tại hai cận đối nhau." },
+          { claim: R`Rút gọn được $V=\frac{4}{3}\pi r^3$.`, why: "Hai phần ba của $2r^3$ trừ ra khỏi $2r^3$ còn bốn phần ba của $r^3$." },
+        ],
+        ket: R`Thể tích hình cầu bán kính $r$ bằng $\frac{4}{3}\pi r^3$.`,
+        checks: [{ expr: "integrate(pi*(r**2-z**2), (z, -r, r))", expect: "Rational(4,3)*pi*r**3" }],
+      },
+      loi: R`Lấy diện tích lát là $\pi r^2$ ở mọi độ cao, tức coi hình cầu như hình trụ.`,
+      ungDung: "Tính lượng không khí trong quả bóng, khối lượng một viên bi thép, hay lượng nước trong một bồn cầu chứa đầy một phần.",
+      kyNang: "Viết diện tích lát cắt theo vị trí, bước then chốt của mọi bài thể tích bằng tích phân.",
+      luyen: {
+        kind: "luyen",
+        prompt: R`Một bồn hình cầu bán kính $3$ m chứa nước sâu $2$ m tính từ đáy. Tính thể tích nước.`,
+        think: R`Đặt tâm tại gốc, đáy ở $z=-3$, mặt nước ở $z=-1$. Lấy tích phân của $\pi(9-z^2)$ từ $-3$ tới $-1$.`,
+        answer: R`Thể tích nước là $\frac{28\pi}{3}$ mét khối, khoảng $29{,}3$ mét khối.`,
+        steps: [
+          { claim: R`Ta có $V=\int_{-3}^{-1}\pi(9-z^2)\,\mathrm{d}z=\pi\left[9z-\frac{z^3}{3}\right]_{-3}^{-1}$.`, why: "Chỉ lấy các lát nằm dưới mặt nước, nên cận trên là cao độ mặt nước." },
+          { claim: R`Tính được $\pi\left(\left(-9+\frac{1}{3}\right)-(-27+9)\right)=\frac{28\pi}{3}$ mét khối.`, why: "Thay hai cận và lấy hiệu, kết quả nhỏ hơn nửa thể tích bồn vì nước chưa tới tâm." },
+        ],
+        checks: [{ expr: "integrate(pi*(9-z**2), (z, -3, -1))", expect: "28*pi/3" }],
+      },
+    },
   ],
   sangTao: [
     {

@@ -560,6 +560,282 @@ const lop08: GradeDang[] = [
       checks: [{ expr: "Rational(3,6)", expect: "Rational(1,2)" }],
     },
   },
+  {
+    name: b(R`Chia đa thức một biến`, R`Dividing polynomials in one variable`),
+    spot: b(
+      R`Đề cho đa thức $A$ chia cho đa thức $B$ có bậc nhỏ hơn, hỏi thương và dư, hoặc tìm tham số để phép chia hết.`,
+      R`A polynomial $A$ is divided by a polynomial $B$ of lower degree, asking for quotient and remainder, or a parameter that makes it divide exactly.`,
+    ),
+    method: [
+      b(
+        R`Sắp xếp hai đa thức theo lũy thừa giảm dần của biến, viết thêm hạng tử hệ số $0$ nếu thiếu bậc.`,
+        R`Arrange both polynomials in decreasing powers of the variable, writing a term with coefficient $0$ for any missing degree.`,
+      ),
+      b(
+        R`Chia hạng tử bậc cao nhất của số bị chia cho hạng tử bậc cao nhất của số chia, nhân ngược rồi trừ, lặp lại đến khi bậc của dư nhỏ hơn bậc của số chia.`,
+        R`Divide the leading term of the dividend by the leading term of the divisor, multiply back and subtract, and repeat until the remainder has lower degree than the divisor.`,
+      ),
+      b(
+        R`Kiểm tra bằng đẳng thức $A=B\cdot Q+R$. Khi chia cho $x-a$, dư đúng bằng $A(a)$, nên chia hết khi và chỉ khi $A(a)=0$.`,
+        R`Check with $A=B\cdot Q+R$. When dividing by $x-a$ the remainder equals $A(a)$, so it divides exactly if and only if $A(a)=0$.`,
+      ),
+    ],
+    example: {
+      prompt: b(
+        R`Chia $2x^3-3x^2+4x-5$ cho $x-2$. Tìm $m$ để $x^3+mx-6$ chia hết cho $x-2$.`,
+        R`Divide $2x^3-3x^2+4x-5$ by $x-2$. Find $m$ so that $x^3+mx-6$ is divisible by $x-2$.`,
+      ),
+      steps: [
+        b(
+          R`Lần lượt được các hạng tử của thương $2x^2$, rồi $x$, rồi $6$, nên thương là $2x^2+x+6$.`,
+          R`The quotient terms come out as $2x^2$, then $x$, then $6$, so the quotient is $2x^2+x+6$.`,
+        ),
+        b(
+          R`Dư bằng giá trị tại $x=2$: $2\cdot8-3\cdot4+4\cdot2-5=7$.`,
+          R`The remainder is the value at $x=2$: $2\cdot8-3\cdot4+4\cdot2-5=7$.`,
+        ),
+        b(
+          R`Chia hết khi $2^3+2m-6=0$, tức $m=-1$.`,
+          R`It divides exactly when $2^3+2m-6=0$, so $m=-1$.`,
+        ),
+      ],
+      ket: b(
+        R`Thương $2x^2+x+6$, dư $7$; và $m=-1$.`,
+        R`Quotient $2x^2+x+6$, remainder $7$; and $m=-1$.`,
+      ),
+      checks: [
+        { expr: "div(2*x**3-3*x**2+4*x-5, x-2)[0]", expect: "2*x**2+x+6" },
+        { expr: "div(2*x**3-3*x**2+4*x-5, x-2)[1]", expect: "7" },
+        { expr: "solve(2**3+2*m-6, m)[0]", expect: "-1" },
+      ],
+    },
+    mistake: b(
+      R`Quên viết hạng tử bậc thiếu nên các cột lệch nhau, hoặc dừng chia khi dư vẫn còn bậc bằng bậc của số chia.`,
+      R`Leaving out a missing degree so the columns slip, or stopping while the remainder still has the divisor's degree.`,
+    ),
+    drill: {
+      prompt: b(
+        R`Thực hiện phép chia $x^4-2x^2+3x-1$ cho $x^2+1$.`,
+        R`Divide $x^4-2x^2+3x-1$ by $x^2+1$.`,
+      ),
+      answer: b(
+        R`Thương $x^2-3$, dư $3x+2$.`,
+        R`Quotient $x^2-3$, remainder $3x+2$.`,
+      ),
+      checks: [
+        { expr: "div(x**4-2*x**2+3*x-1, x**2+1)[0]", expect: "x**2-3" },
+        { expr: "div(x**4-2*x**2+3*x-1, x**2+1)[1]", expect: "3*x+2" },
+      ],
+    },
+    use: b(
+      R`Chia đều một khoản theo công thức, rút gọn biểu thức trong vật lý và tin học, và là nền cho việc tìm nghiệm của đa thức bậc cao ở lớp trên.`,
+      R`Splitting an amount by a formula, simplifying expressions in physics and computing, and the basis for finding roots of higher-degree polynomials later.`,
+    ),
+    skill: b(
+      R`Làm việc có thứ tự theo cột, tự kiểm tra bằng phép nhân ngược và dùng định lý dư để rút ngắn tính toán.`,
+      R`Working column by column, checking by multiplying back and using the remainder theorem to shorten the work.`,
+    ),
+  },
+  {
+    name: b(R`Mẹo phân tích đa thức thành nhân tử`, R`Tricks for factorising polynomials`),
+    spot: b(
+      R`Đặt nhân tử chung và hằng đẳng thức không dùng được ngay; đa thức có ba hạng tử bậc hai, có dạng gần một bình phương, hoặc có bậc ba.`,
+      R`Common factors and identities do not apply at once; the polynomial is a quadratic trinomial, close to a square, or cubic.`,
+    ),
+    method: [
+      b(
+        R`Tách hạng tử: với $x^2+bx+c$, tìm hai số có tích $c$ và tổng $b$ rồi tách $bx$ thành hai hạng tử để nhóm.`,
+        R`Split a term: for $x^2+bx+c$, find two numbers with product $c$ and sum $b$, then split $bx$ into two terms and group.`,
+      ),
+      b(
+        R`Thêm bớt cùng một hạng tử để tạo bình phương, rồi dùng hiệu hai bình phương.`,
+        R`Add and subtract the same term to make a square, then use a difference of squares.`,
+      ),
+      b(
+        R`Nhẩm nghiệm: thử các ước của hệ số tự do; nếu $P(a)=0$ thì $P(x)$ có nhân tử $x-a$, chia để hạ bậc.`,
+        R`Guess a root: try divisors of the constant term; if $P(a)=0$ then $P(x)$ has the factor $x-a$, and dividing lowers the degree.`,
+      ),
+    ],
+    example: {
+      prompt: b(
+        R`Phân tích $x^2-5x+6$, $x^4+4$ và $x^3-7x+6$ thành nhân tử.`,
+        R`Factorise $x^2-5x+6$, $x^4+4$ and $x^3-7x+6$.`,
+      ),
+      steps: [
+        b(
+          R`Hai số có tích $6$, tổng $-5$ là $-2$ và $-3$: $x^2-5x+6=(x-2)(x-3)$.`,
+          R`The numbers with product $6$ and sum $-5$ are $-2$ and $-3$: $x^2-5x+6=(x-2)(x-3)$.`,
+        ),
+        b(
+          R`Thêm bớt $4x^2$: $x^4+4=(x^2+2)^2-(2x)^2=(x^2-2x+2)(x^2+2x+2)$.`,
+          R`Add and subtract $4x^2$: $x^4+4=(x^2+2)^2-(2x)^2=(x^2-2x+2)(x^2+2x+2)$.`,
+        ),
+        b(
+          R`Thử $x=1$ được $1-7+6=0$, chia cho $x-1$: $x^3-7x+6=(x-1)(x^2+x-6)=(x-1)(x-2)(x+3)$.`,
+          R`Trying $x=1$ gives $1-7+6=0$; dividing by $x-1$: $x^3-7x+6=(x-1)(x^2+x-6)=(x-1)(x-2)(x+3)$.`,
+        ),
+      ],
+      ket: b(
+        R`Ba kết quả là $(x-2)(x-3)$, $(x^2-2x+2)(x^2+2x+2)$ và $(x-1)(x-2)(x+3)$.`,
+        R`The three results are $(x-2)(x-3)$, $(x^2-2x+2)(x^2+2x+2)$ and $(x-1)(x-2)(x+3)$.`,
+      ),
+      checks: [
+        { expr: "expand((x-2)*(x-3))", expect: "x**2-5*x+6" },
+        { expr: "expand((x**2-2*x+2)*(x**2+2*x+2))", expect: "x**4+4" },
+        { expr: "expand((x-1)*(x-2)*(x+3))", expect: "x**3-7*x+6" },
+      ],
+    },
+    mistake: b(
+      R`Thêm một hạng tử mà quên bớt đi, làm đa thức thay đổi; hoặc nhẩm nghiệm bằng số không phải ước của hệ số tự do.`,
+      R`Adding a term without subtracting it, which changes the polynomial; or testing roots that do not divide the constant term.`,
+    ),
+    drill: {
+      prompt: b(
+        R`Phân tích $x^3+2x^2-5x-6$ thành nhân tử.`,
+        R`Factorise $x^3+2x^2-5x-6$.`,
+      ),
+      answer: b(
+        R`Bằng $(x+1)(x-2)(x+3)$.`,
+        R`It is $(x+1)(x-2)(x+3)$.`,
+      ),
+      checks: [{ expr: "factor(x**3+2*x**2-5*x-6)", expect: "(x+1)*(x-2)*(x+3)" }],
+    },
+    use: b(
+      R`Giải nhanh phương trình bậc cao, rút gọn phân thức trước khi tính, và tìm kích thước khi biết diện tích hay thể tích của hộp.`,
+      R`Solving higher-degree equations quickly, simplifying fractions before computing, and finding dimensions from a known area or box volume.`,
+    ),
+    skill: b(
+      R`Nhìn ra cấu trúc ẩn trong biểu thức, thử có hệ thống và luôn kiểm tra lại bằng cách khai triển.`,
+      R`Spotting hidden structure in an expression, trying cases systematically and always checking by expanding.`,
+    ),
+  },
+  {
+    name: b(R`Hằng đẳng thức nhìn bằng hình`, R`Seeing the identities as pictures`),
+    spot: b(
+      R`Cần nhớ hoặc tự dựng lại một hằng đẳng thức, hoặc khai triển bình phương của tổng ba số, lập phương của tổng hai số.`,
+      R`You need to remember or rebuild an identity, or expand the square of three terms or the cube of two terms.`,
+    ),
+    method: [
+      b(
+        R`Hình vuông cạnh $a+b$ cắt thành hình vuông $a^2$, hình vuông $b^2$ và hai hình chữ nhật $ab$, nên $(a+b)^2=a^2+2ab+b^2$.`,
+        R`A square of side $a+b$ splits into a square $a^2$, a square $b^2$ and two rectangles $ab$, so $(a+b)^2=a^2+2ab+b^2$.`,
+      ),
+      b(
+        R`Cắt hình vuông nhỏ $b^2$ khỏi hình vuông $a^2$ rồi ghép phần còn lại thành hình chữ nhật $(a+b)(a-b)$, nên $a^2-b^2=(a+b)(a-b)$.`,
+        R`Cut a small square $b^2$ out of a square $a^2$ and rearrange the rest into a rectangle $(a+b)(a-b)$, so $a^2-b^2=(a+b)(a-b)$.`,
+      ),
+      b(
+        R`Khối lập phương cạnh $a+b$ gồm $1$ khối $a^3$, $3$ khối $a^2b$, $3$ khối $ab^2$ và $1$ khối $b^3$; hệ số $1,3,3,1$ là một hàng của tam giác Pascal.`,
+        R`A cube of side $a+b$ is $1$ block $a^3$, $3$ blocks $a^2b$, $3$ blocks $ab^2$ and $1$ block $b^3$; the coefficients $1,3,3,1$ are a row of Pascal's triangle.`,
+      ),
+    ],
+    example: {
+      prompt: b(
+        R`Khai triển $(x+3)^3$ và tính nhanh $49^2$.`,
+        R`Expand $(x+3)^3$ and compute $49^2$ quickly.`,
+      ),
+      steps: [
+        b(
+          R`Dùng hệ số $1,3,3,1$: $(x+3)^3=x^3+3\cdot x^2\cdot3+3\cdot x\cdot9+27=x^3+9x^2+27x+27$.`,
+          R`Use the coefficients $1,3,3,1$: $(x+3)^3=x^3+3\cdot x^2\cdot3+3\cdot x\cdot9+27=x^3+9x^2+27x+27$.`,
+        ),
+        b(
+          R`Hình vuông $50\times50$ bớt hai dải $50\times1$ và trả lại ô $1\times1$ bị bớt hai lần: $49^2=2500-100+1=2401$.`,
+          R`A $50\times50$ square minus two strips $50\times1$, adding back the $1\times1$ corner removed twice: $49^2=2500-100+1=2401$.`,
+        ),
+      ],
+      ket: b(
+        R`Ta có $x^3+9x^2+27x+27$ và $2401$.`,
+        R`We get $x^3+9x^2+27x+27$ and $2401$.`,
+      ),
+      checks: [
+        { expr: "expand((x+3)**3)", expect: "x**3+9*x**2+27*x+27" },
+        { expr: "2500-100+1", expect: "49**2" },
+      ],
+    },
+    mistake: b(
+      R`Nhớ công thức mà không nhớ hình nên quên số hạng $2ab$, hoặc viết hệ số lập phương là $1,2,2,1$.`,
+      R`Remembering the formula without the picture, so dropping the $2ab$ term, or writing the cube coefficients as $1,2,2,1$.`,
+    ),
+    drill: {
+      prompt: b(
+        R`Hình vuông cạnh $x+y+2$ chia thành lưới $3\times3$. Dùng các mảnh để khai triển $(x+y+2)^2$.`,
+        R`A square of side $x+y+2$ is split into a $3\times3$ grid. Use the pieces to expand $(x+y+2)^2$.`,
+      ),
+      answer: b(
+        R`Bằng $x^2+y^2+4+2xy+4x+4y$.`,
+        R`It is $x^2+y^2+4+2xy+4x+4y$.`,
+      ),
+      checks: [{ expr: "expand((x+y+2)**2)", expect: "x**2+y**2+4+2*x*y+4*x+4*y" }],
+    },
+    use: b(
+      R`Tính nhẩm bình phương và tích các số gần số tròn, ước lượng diện tích khi mở rộng một mảnh đất hay một màn hình, và hiểu cách cộng lãi chồng lãi.`,
+      R`Mental squares and products near round numbers, estimating area when enlarging a plot of land or a screen, and understanding how interest compounds.`,
+    ),
+    skill: b(
+      R`Nối đại số với hình học, tự dựng lại công thức khi quên và nhận ra quy luật hệ số.`,
+      R`Linking algebra with geometry, rebuilding a formula when you forget it and spotting the pattern in the coefficients.`,
+    ),
+  },
+  {
+    name: b(R`Ứng dụng thực tế của định lý Thalès`, R`Real-life uses of Thales' theorem`),
+    spot: b(
+      R`Cần đo một độ dài không đến gần được (cây cao, bề rộng sông, độ cao của dốc) nhưng dựng được hai đường song song và đo được các đoạn còn lại.`,
+      R`A length cannot be reached (a tall tree, a river's width, the rise of a slope) but two parallel lines can be set up and the other segments measured.`,
+    ),
+    method: [
+      b(
+        R`Vẽ hình, chỉ ra hai đường thẳng song song, ví dụ tia nắng song song hoặc hai cọc cùng thẳng đứng.`,
+        R`Draw the figure and point out the two parallel lines, for example parallel sun rays or two upright posts.`,
+      ),
+      b(
+        R`Viết tỉ lệ theo định lý Thalès, đặt đoạn cần tìm là ẩn và giữ cùng đơn vị đo.`,
+        R`Write the proportion from Thales' theorem, call the unknown segment a variable and keep the same units.`,
+      ),
+      b(
+        R`Giải tỉ lệ thức rồi kiểm tra kết quả có hợp lý với thực tế không.`,
+        R`Solve the proportion and check the answer is reasonable in real life.`,
+      ),
+    ],
+    example: {
+      prompt: b(
+        R`Một cọc cao $1{,}5$ m có bóng dài $2$ m. Cùng lúc đó bóng của một cây dài $12$ m. Cây cao bao nhiêu?`,
+        R`A post $1.5$ m tall casts a $2$ m shadow. At the same moment a tree's shadow is $12$ m long. How tall is the tree?`,
+      ),
+      steps: [
+        b(
+          R`Tia nắng song song, cọc và cây cùng thẳng đứng nên hai tam giác có các cạnh tương ứng tỉ lệ: $\frac{h}{1{,}5}=\frac{12}{2}$.`,
+          R`Sun rays are parallel and both post and tree are upright, so corresponding sides are proportional: $\frac{h}{1.5}=\frac{12}{2}$.`,
+        ),
+        b(
+          R`Suy ra chiều cao $h=1{,}5\cdot6=9$ m.`,
+          R`So the height is $h=1.5\cdot6=9$ m.`,
+        ),
+      ],
+      ket: b(R`Cây cao $9$ m.`, R`The tree is $9$ m tall.`),
+      checks: [{ expr: "Rational(3,2)*12/2", expect: "9" }],
+    },
+    mistake: b(
+      R`Ghép sai cặp đoạn tương ứng, ví dụ lấy chiều cao chia cho bóng ở hình này nhưng bóng chia cho chiều cao ở hình kia.`,
+      R`Pairing the wrong segments, such as height over shadow in one figure but shadow over height in the other.`,
+    ),
+    drill: {
+      prompt: b(
+        R`Trên một con dốc thẳng, cứ đi $100$ m dọc dốc thì lên cao $8$ m. Đi $350$ m dọc dốc thì lên cao bao nhiêu?`,
+        R`On a straight slope, every $100$ m along the slope rises $8$ m. How much does $350$ m along the slope rise?`,
+      ),
+      answer: b(R`Lên cao $28$ m.`, R`It rises $28$ m.`),
+      checks: [{ expr: "8*350/Integer(100)", expect: "28" }],
+    },
+    use: b(
+      R`Đo chiều cao cây, cột điện hay tòa nhà bằng bóng nắng, đo bề rộng sông mà không cần qua sông, phóng to thu nhỏ bản vẽ và chia một đoạn thẳng thành nhiều phần bằng nhau bằng thước kẻ.`,
+      R`Measuring a tree, pole or building from its shadow, finding a river's width without crossing it, scaling drawings up or down and dividing a segment into equal parts with a ruler.`,
+    ),
+    skill: b(
+      R`Chuyển tình huống thực tế thành hình vẽ, lập tỉ lệ thức đúng cặp và kiểm tra tính hợp lý của kết quả.`,
+      R`Turning a real situation into a diagram, setting up a correctly paired proportion and checking that the answer is sensible.`,
+    ),
+  },
 ];
 
 export default lop08;
