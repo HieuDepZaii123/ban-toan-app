@@ -5,6 +5,7 @@ import type { ScienceId } from "./catalog.ts";
 import { chuyenDeFor, type ChuyenDe } from "./chuyenDe.ts";
 import { Graph, Slider, type Pt } from "./EconomicsMathLab.tsx";
 import { Exercise } from "./ScienceExercise.tsx";
+import { ACCOUNTS, balances, equation, minVarianceWeight, portfolio, type AccountId, type Entry } from "./chuyenDeMath.ts";
 
 type Lang = "vi" | "en";
 
@@ -22,9 +23,19 @@ export function ScienceChuyenDe({ area, lang }: { area: ScienceId; lang: Lang })
 
 function Topic({ item, lang }: { item: ChuyenDe; lang: Lang }) {
   const [vi, en] = item.title;
+  // Chỉ dựng nội dung khi mở, để trang nhẹ và các bài luyện, ô trạng thái không trùng với phần bài chính.
+  const [open, setOpen] = useState(false);
   return (
-    <details>
+    <details className="chuyen-de" onToggle={(e) => setOpen(e.currentTarget.open)}>
       <summary><strong>{t(lang, vi, en)}</strong></summary>
+      {open && <TopicBody item={item} lang={lang} />}
+    </details>
+  );
+}
+
+function TopicBody({ item, lang }: { item: ChuyenDe; lang: Lang }) {
+  return (
+    <>
       {(lang === "en" ? item.giaiThich.en : item.giaiThich.vi).map((text) => <p key={text}><MathText text={text} /></p>)}
       {item.lab === "portfolio" && <PortfolioLab lang={lang} />}
       {item.lab === "ledger" && <><LedgerFigure lang={lang} /><LedgerSandbox lang={lang} /></>}
@@ -33,28 +44,11 @@ function Topic({ item, lang }: { item: ChuyenDe; lang: Lang }) {
       {item.luyen.map((drill, i) => (
         <Exercise key={drill.q} drill={drill} lang={lang} number={item.luyen.length > 1 ? i + 1 : undefined} />
       ))}
-    </details>
+    </>
   );
 }
 
 /* ---------- Danh mục hai tài sản ---------- */
-
-const A1 = { e: 12, s: 20 };
-const A2 = { e: 6, s: 10 };
-
-export function portfolio(w: number, rho: number): { e: number; s: number } {
-  const e = w * A1.e + (1 - w) * A2.e;
-  const v = w * w * A1.s ** 2 + (1 - w) ** 2 * A2.s ** 2 + 2 * w * (1 - w) * rho * A1.s * A2.s;
-  return { e, s: Math.sqrt(Math.max(0, v)) };
-}
-
-/** Tỉ trọng tài sản 1 cho phương sai nhỏ nhất, giới hạn trong [0; 1]. */
-export function minVarianceWeight(rho: number): number {
-  const c = rho * A1.s * A2.s;
-  const denom = A1.s ** 2 + A2.s ** 2 - 2 * c;
-  if (denom <= 0) return 0;
-  return Math.min(1, Math.max(0, (A2.s ** 2 - c) / denom));
-}
 
 function PortfolioLab({ lang }: { lang: Lang }) {
   const [w, setW] = useState(50);
@@ -98,19 +92,6 @@ function PortfolioLab({ lang }: { lang: Lang }) {
 
 /* ---------- Sổ cái ---------- */
 
-type Kind = "asset" | "liability" | "equity" | "revenue" | "expense";
-type AccountId = "cash" | "inventory" | "payable" | "capital" | "revenue" | "cogs" | "rent";
-export const ACCOUNTS: { id: AccountId; kind: Kind; vi: string; en: string }[] = [
-  { id: "cash", kind: "asset", vi: "Tiền mặt", en: "Cash" },
-  { id: "inventory", kind: "asset", vi: "Hàng tồn kho", en: "Inventory" },
-  { id: "payable", kind: "liability", vi: "Phải trả người bán", en: "Payables" },
-  { id: "capital", kind: "equity", vi: "Vốn chủ sở hữu", en: "Owner's equity" },
-  { id: "revenue", kind: "revenue", vi: "Doanh thu", en: "Revenue" },
-  { id: "cogs", kind: "expense", vi: "Giá vốn hàng bán", en: "Cost of goods sold" },
-  { id: "rent", kind: "expense", vi: "Chi phí thuê", en: "Rent expense" },
-];
-export type Entry = { debit: AccountId; credit: AccountId; amount: number; vi: string; en: string };
-
 const PRESETS: Entry[][] = [
   [{ debit: "cash", credit: "capital", amount: 50, vi: "Chủ góp vốn bằng tiền mặt", en: "Owner invests cash" }],
   [
@@ -131,32 +112,6 @@ const PRESET_LABELS: [string, string][] = [
   ["Trả thuê 5", "Pay rent 5"],
   ["Trả nợ 10", "Repay 10"],
 ];
-
-const debitNormal = (kind: Kind) => kind === "asset" || kind === "expense";
-
-export function balances(entries: Entry[]): Record<AccountId, number> {
-  const out = Object.fromEntries(ACCOUNTS.map((a) => [a.id, 0])) as Record<AccountId, number>;
-  for (const e of entries) {
-    const d = ACCOUNTS.find((a) => a.id === e.debit)!;
-    const c = ACCOUNTS.find((a) => a.id === e.credit)!;
-    out[d.id] += debitNormal(d.kind) ? e.amount : -e.amount;
-    out[c.id] += debitNormal(c.kind) ? -e.amount : e.amount;
-  }
-  return out;
-}
-
-/** Hai vế của phương trình kế toán: tài sản và nợ phải trả cộng vốn chủ sở hữu (đã gồm lãi lỗ). */
-export function equation(entries: Entry[]): { assets: number; sources: number } {
-  const b = balances(entries);
-  let assets = 0;
-  let sources = 0;
-  for (const a of ACCOUNTS) {
-    if (a.kind === "asset") assets += b[a.id];
-    else if (a.kind === "expense") sources -= b[a.id];
-    else sources += b[a.id];
-  }
-  return { assets, sources };
-}
 
 const KEY = "ban-toan:ke-toan:so-cai";
 function load(): Entry[] {

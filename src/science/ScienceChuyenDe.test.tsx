@@ -2,23 +2,25 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, expect, test } from "vitest";
 import { setLang } from "../lib/store.ts";
 import { ScienceStudy } from "./ScienceStudy.tsx";
-import { balances, equation, minVarianceWeight, portfolio, type Entry } from "./ScienceChuyenDe.tsx";
+import { balances, equation, minVarianceWeight, portfolio, type Entry } from "./chuyenDeMath.ts";
 
 beforeEach(() => {
   localStorage.clear();
   setLang("vi");
 });
 
-function openTopic(title: RegExp): HTMLElement {
+async function openTopic(title: RegExp): Promise<HTMLElement> {
   const summary = screen.getByText(title);
   const details = summary.closest("details")!;
   details.open = true;
+  fireEvent(details, new Event("toggle"));
+  await screen.findAllByText("Ứng dụng thực tế:");
   return details;
 }
 
-test("ledger sandbox posts double entries and keeps the equation balanced", () => {
+test("ledger sandbox posts double entries and keeps the equation balanced", async () => {
   render(<ScienceStudy id="ke-toan" />);
-  const box = within(openTopic(/Sổ cái, tài khoản chữ T/));
+  const box = within(await openTopic(/Sổ cái, tài khoản chữ T/));
   expect(box.getByRole("img", { name: /Tài khoản chữ T của tiền mặt/ })).toBeInTheDocument();
   for (const name of ["Góp vốn 50", "Mua hàng 30", "Bán hàng 25"]) fireEvent.click(box.getByRole("button", { name }));
   expect(box.getByRole("status")).toHaveTextContent("Tài sản 70 = Nợ phải trả và vốn chủ sở hữu 70. Sổ cân.");
@@ -48,11 +50,17 @@ test("portfolio maths: least risk at 20% when uncorrelated, zero risk at a third
   expect(portfolio(0.5, 1).s).toBeCloseTo(15, 10);
 });
 
-test("finance page shows the extended topics with applications and skills", () => {
+test("finance page shows the extended topics with applications and skills", async () => {
   render(<ScienceStudy id="tai-chinh" />);
-  const box = within(openTopic(/Quản lý và tối ưu danh mục/));
+  const box = within(await openTopic(/Quản lý và tối ưu danh mục/));
   expect(box.getByRole("status")).toHaveTextContent("Rủi ro nhỏ nhất 8,94% khi tỉ trọng tài sản 1 là 20%");
   expect(box.getByText("Ứng dụng thực tế:")).toBeInTheDocument();
   expect(box.getByText("Kỹ năng rèn được:")).toBeInTheDocument();
   expect(screen.getByText(/Quản lý tài chính cá nhân bằng toán/)).toBeInTheDocument();
+});
+
+test("closed topics render nothing inside, so the lesson's own practice stays unique", () => {
+  render(<ScienceStudy id="ke-toan" />);
+  expect(screen.getByText(/Sổ cái, tài khoản chữ T/)).toBeInTheDocument();
+  expect(screen.queryByText("Ứng dụng thực tế:")).toBeNull();
 });
