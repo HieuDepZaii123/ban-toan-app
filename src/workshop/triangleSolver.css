@@ -63,3 +63,7 @@
 .coord-extra { fill: var(--accent); }
 .coord-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 560px) { .coord-fields { grid-template-columns: 1fr; } }
+
+/* Tọa độ không gian Oxyz. */
+.oxyz-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.oxyz-fields fieldset { grid-template-columns: repeat(3, minmax(0, 1fr)); }
