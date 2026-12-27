@@ -18,3 +18,21 @@ test("answers locally without a request", async () => {
     expect(network).not.toHaveBeenCalled();
   } finally { vi.unstubAllGlobals(); }
 });
+
+test.each(["ask", "practice"])("gives the helpline on the device when a student is in distress (%s)", async (activity) => {
+  setLang("vi");
+  localStorage.clear();
+  const user = userEvent.setup();
+  const network = vi.fn();
+  vi.stubGlobal("fetch", network);
+  try {
+    const { container } = renderAt("/", <ChatPanel onClose={() => undefined} />);
+    if (activity !== "ask") {
+      await user.click(screen.getByText("Gia sư cá nhân · chọn cách học"));
+      await user.selectOptions(container.querySelector("select:has(option[value=practice])")!, activity);
+    }
+    await user.type(container.querySelector("textarea")!, "em muốn chết cho xong{Enter}");
+    expect(await screen.findByText(/Tổng đài Quốc gia Bảo vệ Trẻ em/)).toBeVisible();
+    expect(network).not.toHaveBeenCalled();
+  } finally { vi.unstubAllGlobals(); }
+});

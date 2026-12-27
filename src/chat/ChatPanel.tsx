@@ -1,5 +1,6 @@
 import "./tutorLayout.css";
 import { localReply } from "./localTutor.ts";
+import { safetyReply } from "./safety.ts";
 import { useEffect, useRef, useState } from "react";
 import { routePath } from "../lib/langPath.ts";
 import { A } from "../lib/route.tsx";
@@ -297,7 +298,16 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
     const typed = (text ?? draft).trim();
     const attached = text === undefined ? photo : null;
     const content = typed || (attached ? t(lang, "Đề bài trong ảnh.", "The problem is in the photo.") : "");
-    if (!content || busy || pending || (review && text!==undefined)) return;
+    if (!content || busy) return;
+    // Tin có dấu hiệu tự hại hay bị xâm hại được trả lời ngay trên máy: không gửi đi đâu, không tính lượt.
+    const safe = safetyReply(typed);
+    if (safe) {
+      (learning ? setSession : setTurns)((current) => [...current, { role: "user" as const, content: typed }, { role: "assistant" as const, content: safe }].slice(-12));
+      if (text === undefined) setDraft("");
+      setNote("");
+      return;
+    }
+    if (pending || (review && text!==undefined)) return;
     if(learning)return practice(content);
     const localMode = !offline && (mock || url.trim() !== "");
     if (localMode && usedToday() >= LOCAL_LIMIT) {
