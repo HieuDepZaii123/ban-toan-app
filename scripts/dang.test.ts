@@ -42,6 +42,8 @@ function walk(topic: TopicDang): void {
     checkProse(`${topic.id} ${dang.name} ví dụ`, dang.viDu.prompt);
     checkProse(`${topic.id} ${dang.name} kết`, dang.viDu.ket);
     checkProse(`${topic.id} ${dang.name} lỗi`, dang.loi);
+    if (dang.ungDung !== undefined) checkProse(`${topic.id} ${dang.name} ứng dụng`, dang.ungDung);
+    if (dang.kyNang !== undefined) checkProse(`${topic.id} ${dang.name} kỹ năng`, dang.kyNang);
     assert(dang.viDu.steps.length >= 2, `${topic.id} ví dụ thiếu bước`);
     for (const step of dang.viDu.steps) {
       checkProse(`${topic.id} bước`, step.claim);
