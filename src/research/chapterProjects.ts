@@ -16,6 +16,14 @@ export const chapterProjects: Record<string, { vi: string; en: string }> = {
     vi: "Bàn dài mấy gang tay? Hai người đo cùng cạnh bàn rồi đo lại bằng một chiếc bút.",
     en: "How many hand spans long is a desk? Have two people measure one edge, then both use the same pencil.",
   },
+  "1/so-20": {
+    vi: "Có mấy cách tách 15 thành hai số không quá 10? Chia 15 hạt vào hai khung 10 ô, ghi từng cặp số.",
+    en: "How many ways can 15 split into two numbers up to 10? Share 15 beads between two ten-frames and list each pair.",
+  },
+  "1/hinh-vi-tri-1": {
+    vi: "Hai khối lập phương ghép lại còn mấy mặt bên ngoài? Dán hai hộp vuông bằng nhau sát nhau rồi đếm từng mặt vuông.",
+    en: "How many square faces stay outside when two cubes join? Tape two equal cubes together and count each square.",
+  },
   "1/kinh-te-1": {
     vi: "Đổi 2 thẻ lấy 1 nhãn, 9 thẻ được bao nhiêu nhãn? Ghép từng cặp và đếm thẻ dư.",
     en: "How many stickers can 9 tokens buy at 2 per sticker? Pair the tokens and count leftovers.",
@@ -31,6 +39,10 @@ export const chapterProjects: Record<string, { vi: string; en: string }> = {
   "2/den-1000": {
     vi: "Số nào lớn nhất từ 0, 3, 7? Lập mọi số có ba chữ số dùng mỗi thẻ một lần, rồi sắp thứ tự.",
     en: "What is the largest number using 0, 3 and 7? List and order all three-digit numbers using each card once.",
+  },
+  "2/duong-2": {
+    vi: "Ba điểm trên giấy có thẳng hàng không? Đoán bằng mắt với năm bộ ba điểm rồi kiểm tra bằng thước và ghi số lần đoán đúng.",
+    en: "Are three dots on paper in line? Guess by eye for five sets of three, then check with a ruler and count correct guesses.",
   },
   "2/do-dai": {
     vi: "Bẻ đường đi có làm nó dài hơn? Vẽ hai đường gấp khúc cùng hai đầu, đo và cộng từng đoạn rồi so với đoạn thẳng.",
@@ -55,6 +67,10 @@ export const chapterProjects: Record<string, { vi: string; en: string }> = {
   "3/mot-phan": {
     vi: "Một phần ba có lớn hơn một phần tư? Gấp hai dải giấy bằng nhau thành 3 và 4 phần đều rồi chồng một phần mỗi dải.",
     en: "Is a third bigger than a quarter? Fold equal strips into thirds and quarters and overlay one piece of each.",
+  },
+  "3/goc-hinh-3": {
+    vi: "Hình bốn cạnh bằng nhau có luôn là hình vuông? Ghép bốn que bằng nhau, đẩy nghiêng khung rồi thử từng góc bằng ê ke.",
+    en: "Is a shape with four equal sides always a square? Join four equal sticks, tilt the frame and test each corner with a set square.",
   },
   "3/do": {
     vi: "Cùng chu vi 20 cm có cùng hình dạng? Vẽ các hình chữ nhật cạnh nguyên trên giấy ô vuông và đo lại.",

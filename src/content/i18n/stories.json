@@ -2487,5 +2487,126 @@
   "ja": [
    "3けたの かぎの ばんごうは 1000とおり あって、あたりは ひとつ だけ だよ。"
   ]
+ },
+ {
+  "ids": [
+   "so-11-20"
+  ],
+  "fr": [
+   "Attache dix bâtons ensemble. Avec trois bâtons à côté, tu en as treize. Quand tu as deux paquets de dix, cela fait vingt."
+  ],
+  "ja": [
+   "ぼうを 10ぽん たばに しよう。となりに 3ぼん あれば 13ぼん。たばが ふたつに なったら 20ぽんだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "cong-tru-20"
+  ],
+  "fr": [
+   "Pour huit plus cinq, remplis d’abord une boîte de dix œufs : il manque deux œufs. Il en reste trois à côté, donc cela fait treize."
+  ],
+  "ja": [
+   "8こと 5この たまごを 10こ はいる はこに いれよう。あと 2こで はこが いっぱい。3こ のこるから 13こだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "khoi-hop-lap-phuong"
+  ],
+  "fr": [
+   "Prends un dé et touche ses faces : une en haut, une en bas, quatre autour. Cela fait six carrés. Une boîte de mouchoirs a aussi six faces, mais plus longues."
+  ],
+  "ja": [
+   "さいころの めんを さわろう。うえ、した、まわりに 4つ。ぜんぶで 6つの ましかくだよ。ティッシュの はこも めんは 6つ あるね。"
+  ]
+ },
+ {
+  "ids": [
+   "dai-ngan"
+  ],
+  "fr": [
+   "Pose deux crayons côte à côte, un bout bien aligné. Celui qui dépasse est le plus long. Le morceau qui dépasse montre la différence."
+  ],
+  "ja": [
+   "えんぴつを 2ほん、はしを そろえて ならべよう。はみだした ほうが ながいよ。はみだした ぶんが ながさの ちがいだね。"
+  ]
+ },
+ {
+  "ids": [
+   "vi-tri"
+  ],
+  "fr": [
+   "Mets tes jouets en rang et compte depuis la gauche. Si l’ours est le deuxième, un seul jouet est avant lui. Tous les autres sont à sa droite."
+  ],
+  "ja": [
+   "おもちゃを ならべて ひだりから かぞえよう。くまが 2ばんめなら、まえには ひとつだけ。のこりは みんな みぎに あるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "duong-thang-cong"
+  ],
+  "fr": [
+   "Une ficelle bien tendue fait une ligne droite. Relâche-la : elle se courbe. Penche la ficelle tendue, elle reste droite."
+  ],
+  "ja": [
+   "ひもを ぴんと はると 直線。ゆるめると 曲線に なるよ。はった ひもは ななめに しても 直線の ままだね。"
+  ]
+ },
+ {
+  "ids": [
+   "ba-diem-thang-hang"
+  ],
+  "fr": [
+   "Plante trois piquets et tends une ficelle du premier au dernier. Si elle touche celui du milieu, les trois sont alignés."
+  ],
+  "ja": [
+   "くいを 3本 たてて、はしから はしへ ひもを はろう。まんなかの くいに ふれたら、一直線に ならんで いるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "ngay-thang"
+  ],
+  "fr": [
+   "Sur un calendrier, descends d’une ligne : c’est le même jour, une semaine plus tard. La date augmente de sept."
+  ],
+  "ja": [
+   "カレンダーで 一つ 下を 見よう。同じ 曜日で、一週間 あとの 日だよ。日づけは 7 ふえるね。"
+  ]
+ },
+ {
+  "ids": [
+   "gap-giam"
+  ],
+  "fr": [
+   "Trois fois plus de billes, c’est trois paquets pareils. Trois fois moins, c’est partager en trois paquets pareils et en garder un."
+  ],
+  "ja": [
+   "ビー玉の 3ばいは、同じ ふくろが 三つ分。3ぶんの1は、同じ 数ずつ 三つに 分けた 一つ分だよ。"
+  ]
+ },
+ {
+  "ids": [
+   "hinh-chu-nhat-vuong"
+  ],
+  "fr": [
+   "Plie une feuille en rapprochant deux bords opposés : ils ont la même longueur. Si tous les bords sont égaux et les coins droits, la feuille est carrée."
+  ],
+  "ja": [
+   "紙を おって、むかいあう 辺を かさねよう。ぴったり 同じ 長さだね。4つの 辺が みんな 同じで、かどが 直角なら 正方形だよ。"
+  ]
+ },
+ {
+  "ids": [
+   "nhiet-do"
+  ],
+  "fr": [
+   "Quand il fait plus chaud, le liquide du thermomètre monte. Quand il fait plus froid, il descend. La différence entre deux nombres dit de combien la température a changé."
+  ],
+  "ja": [
+   "あつくなると 温度計の 赤い えきが 上がり、寒くなると 下がるよ。二つの 数の ちがいが、変わった 温度だね。"
+  ]
  }
 ]

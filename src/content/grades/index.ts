@@ -1,6 +1,6 @@
-import { lop01 } from "./lop01.ts";
-import { lop02 } from "./lop02.ts";
-import { lop03 } from "./lop03.ts";
+import { lop01 } from "./lop01.extended.ts";
+import { lop02 } from "./lop02.extended.ts";
+import { lop03 } from "./lop03.extended.ts";
 import { lop04 } from "./lop04.ts";
 import { lop05 } from "./lop05.ts";
 import { lop06 } from "./lop06.ts";
