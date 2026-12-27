@@ -97,8 +97,13 @@ export function parseLength(raw: string, scale: number): number {
     let v = factor();
     for (;;) {
       const c = peek();
-      if (c === "*") (i++, (v *= factor()));
-      else if (c === "/") (i++, (v /= factor()));
+      if (c === "*") {
+        i++;
+        v *= factor();
+      } else if (c === "/") {
+        i++;
+        v /= factor();
+      }
       else if (c !== undefined && /[0-9.√(A]/.test(c)) v *= factor();
       else return v;
     }
@@ -493,7 +498,10 @@ function angleTex(deg: number): string {
   let best: string | null = null, score = Infinity;
   for (const [f, v] of opts) {
     const e = exact(v);
-    if (e && e.p > 0 && e.p * e.q * e.r < score) (score = e.p * e.q * e.r), (best = `${f}\\varphi = ${tex(v)}`);
+    if (e && e.p > 0 && e.p * e.q * e.r < score) {
+      score = e.p * e.q * e.r;
+      best = `${f}\\varphi = ${tex(v)}`;
+    }
   }
   return best ? `${best}` : "";
 }
