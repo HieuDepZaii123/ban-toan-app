@@ -1,7 +1,10 @@
 import type { BasicId } from "./catalog.ts";
 import { concepts } from "./concepts.tsx";
 import { slices } from "./slices.tsx";
+<<<<<<< HEAD
 import { views } from "./views.tsx";
+=======
+>>>>>>> origin/main
 import { extensions } from "./extensions.tsx";
 import { commonTile } from "./math.ts";
 import { choices, experiment, slider, type Experiment, type Point } from "./model.ts";
@@ -255,4 +258,8 @@ const angles = experiment({
   },
 });
 
+<<<<<<< HEAD
 export const basics = { ...extensions, ...concepts, ...slices, ...views, add: tenFrame(false), subtract: tenFrame(true), multiply, divide, mean, discount, gcd, angles } satisfies Record<BasicId, Experiment>;
+=======
+export const basics = { ...extensions, ...concepts, ...slices, add: tenFrame(false), subtract: tenFrame(true), multiply, divide, mean, discount, gcd, angles } satisfies Record<BasicId, Experiment>;
+>>>>>>> origin/main

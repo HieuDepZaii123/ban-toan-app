@@ -25,6 +25,7 @@ import { scienceFoundations } from "./scienceFoundations.ts";
 import { EconomicsMathLab } from "./EconomicsMathLab.tsx";
 import { BookFairLab } from "./BookFairLab.tsx";
 import { ScienceFieldwork } from "./Fieldwork.tsx";
+import { ScienceChuyenDe } from "./ScienceChuyenDe.tsx";
 
 const LAYERS = [
   ["basic", "Cơ bản", "Foundations"],
@@ -79,6 +80,7 @@ export function ScienceStudy({ id }: { id: ScienceId }) {
       <LayerBody language={reading.language} key={id + layer} layer={translateLayer(lesson[layer], reading.translate)} lang={lang} />
       {id === "ke-toan" && layer === "adv" && <NotebookLab lang={lang} />}
       {id === "tai-chinh" ? <><FinanceLab /><RegressionLab /></> : null}
+      <ScienceChuyenDe area={id} lang={lang} />
       <ScienceFieldwork id={id} />
     </section>
   );

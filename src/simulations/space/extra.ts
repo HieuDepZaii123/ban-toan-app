@@ -206,6 +206,7 @@ export const extras: Record<SimulationId, Extra> = {
     value: (_a, b) => b * b,
     work: (_a, b) => `${b}²`,
   },
+<<<<<<< HEAD
   compose: {
     prompt: [
       "Tại x = 2, g(f(x)) bằng bao nhiêu?",
@@ -242,6 +243,8 @@ export const extras: Record<SimulationId, Extra> = {
     value: (a) => -a,
     work: (a) => `−(${a})`,
   },
+=======
+>>>>>>> origin/main
   sectors: {
     prompt: [
       "Viền quanh một mặt bàn tròn bán kính r dm cần một dải nhựa dài bao nhiêu dm?",
