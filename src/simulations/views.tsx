@@ -10,11 +10,11 @@ import { chart, clay, ink, path, series, soft, teal } from "./plot.ts";
 const cubic = (x: number) => x ** 3 - 3 * x;
 
 export const outers = [
-  { vi: "|u|", en: "|u|", fn: (u: number) => Math.abs(u) },
-  { vi: "u²", en: "u²", fn: (u: number) => u * u },
-  { vi: "2ᵘ", en: "2ᵘ", fn: (u: number) => 2 ** u },
-  { vi: "√u", en: "√u", fn: (u: number) => (u >= 0 ? Math.sqrt(u) : Number.NaN) },
-  { vi: "sin u", en: "sin u", fn: (u: number) => Math.sin(u) },
+  { vi: "|u|", en: "|u|", of: "|x³ − 3x|", fn: (u: number) => Math.abs(u) },
+  { vi: "u²", en: "u²", of: "(x³ − 3x)²", fn: (u: number) => u * u },
+  { vi: "2ᵘ", en: "2ᵘ", of: "2^(x³ − 3x)", fn: (u: number) => 2 ** u },
+  { vi: "√u", en: "√u", of: "√(x³ − 3x)", fn: (u: number) => (u >= 0 ? Math.sqrt(u) : Number.NaN) },
+  { vi: "sin u", en: "sin u", of: "sin(x³ − 3x)", fn: (u: number) => Math.sin(u) },
 ] as const;
 
 const EDGE = cubic(2.5);
@@ -127,7 +127,7 @@ const compose = experiment({
         `Đường nét đứt là f(x) = x³ − 3x, đường liền là g(f(x)) với g(u) = ${outer.vi}. Đường ngang y = ${f(m, 1)} cắt đồ thị ${roots} lần.`,
         `The dashed curve is f(x) = x³ − 3x and the solid one is g(f(x)) with g(u) = ${outer.en}. The line y = ${f(m, 1)} meets it ${roots} times.`,
       ),
-      equation: `g(f(x)) = ${outer.vi.replace("u", "(x³ − 3x)")}`,
+      equation: `g(f(x)) = ${outer.of}`,
       metrics: [
         [t("Số nghiệm của g(f(x)) = m", "Solutions of g(f(x)) = m"), String(roots)],
         [t("Số điểm cực trị", "Turning points"), String(turns)],
@@ -247,12 +247,17 @@ const differential = experiment({
   frame: ({ get, t, f }) => {
     const x = get("x"), dx = get("dx");
     const dy = x * dx, delta = half(x + dx) - half(x), gap = delta - dy;
-    const c = chart(0, 4.6, 0, 10.5);
+    // Khung theo điểm x (không theo dx) để vùng quanh tiếp điểm luôn đủ lớn, và khung đứng yên khi dx chạy.
+    const xMax = x + 2.1;
+    const yMax = half(x + 1.6) + 0.4;
+    const yStep = yMax > 6 ? 2 : 1;
+    const c = chart(0, xMax, 0, yMax);
     const tangent = (u: number) => half(x) + x * (u - x);
+    const ticks = (top: number, step: number) => Array.from({ length: Math.floor(top / step) + 1 }, (_, i) => i * step);
     return {
-      art: <Axes g={c} xs={[0, 1, 2, 3, 4]} ys={[0, 2, 4, 6, 8, 10]} xLabel="x" yLabel="y">
-        <path d={c.curve(half, 0, 4.6)} stroke={teal} strokeWidth="2.6" fill="none" />
-        <path d={c.curve(tangent, Math.max(0, x - 1.2), Math.min(4.6, x + dx + 0.5))} stroke={soft} strokeWidth="1.6" fill="none" />
+      art: <Axes g={c} xs={ticks(xMax, 1)} ys={ticks(yMax, yStep)} xLabel="x" yLabel="y">
+        <path d={c.curve(half, 0, Math.min(xMax, Math.sqrt(2 * yMax)))} stroke={teal} strokeWidth="2.6" fill="none" />
+        <path d={c.curve(tangent, Math.max(0, x - 1.2), Math.min(xMax, x + dx + 0.5))} stroke={soft} strokeWidth="1.6" fill="none" />
         <Line from={c.at(x, half(x))} to={c.at(x + dx, half(x))} color={ink} width={1.6} dash="4 4" />
         <Line from={c.at(x + dx, half(x))} to={c.at(x + dx, half(x) + dy)} color={clay} width={3} />
         <Line from={c.at(x + dx, half(x) + dy)} to={c.at(x + dx, half(x + dx))} color={teal} width={3} />
