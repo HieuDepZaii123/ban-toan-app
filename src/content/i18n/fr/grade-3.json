@@ -895,7 +895,7 @@
  "Ý a đúng, ý b sai, ý c đúng, ý d sai.": "La phrase a est vraie, b est fausse, c est vraie, d est fausse.",
  "Hình vuông có $4$ cạnh bằng nhau và $4$ góc vuông. Hình chữ nhật cũng có $4$ góc vuông nhưng chỉ có các cạnh đối bằng nhau, nên không phải hình chữ nhật nào cũng là hình vuông.": "Un carré a $4$ côtés égaux et $4$ angles droits. Un rectangle a aussi $4$ angles droits, mais seuls ses côtés opposés sont égaux ; tous les rectangles ne sont donc pas des carrés.",
  "Hình vuông có $4$ cạnh bằng nhau.": "Un carré a $4$ côtés égaux.",
- "Hình chữ nhật có $4$ cạnh bằng nhau.": "Tout rectangle a $4$ côtés égaux.",
+ "Mọi hình chữ nhật đều có $4$ cạnh bằng nhau.": "Tout rectangle a $4$ côtés égaux.",
  "Mọi hình chữ nhật đều là hình vuông.": "Tout rectangle est un carré.",
  "Nhiệt độ cho biết vật nóng hay lạnh. Ta đo nhiệt độ bằng nhiệt kế, đơn vị là độ C. Nước đá đang tan có nhiệt độ $0$ độ C, nước đang sôi có nhiệt độ $100$ độ C. Nhiệt độ càng cao thì vật càng nóng.": "La température dit si une chose est chaude ou froide. On la mesure avec un thermomètre, en degrés Celsius. La glace qui fond est à $0$ degré Celsius et l’eau qui bout est à $100$ degrés Celsius. Plus la température est haute, plus la chose est chaude.",
  "Nhiệt kế đo mức nóng lạnh bằng số, số càng lớn thì vật càng nóng. Nóng lên thì số đo tăng nên cộng, lạnh đi thì số đo giảm nên trừ.": "Un thermomètre mesure le chaud et le froid avec un nombre : plus il est grand, plus il fait chaud. Quand il fait plus chaud, le nombre monte, donc on additionne ; quand il fait plus froid, il descend, donc on soustrait.",

@@ -287,6 +287,17 @@ export const primary: Scenes = {
   "4/so-sanh-trieu": ["Hai số 2 080 000 và 2 008 000 được đặt thẳng hàng theo nhóm ba chữ số.", ()=><>
     {repeat(2,i=><>{label(53,58+i*60,"Quỹ "+(i+1))}{badge(120,58+i*60,48,2)}
       {badge(205,58+i*60,92,i ? "008":"080",true)}{badge(295,58+i*60,68,"000")}</>)}</>],
+  "4/chia-het-2-5": ["Có 47 quả trứng, mỗi vỉ có đúng 5 chỗ.", ()=><>
+    {badge(88,82,120,"47 quả",true)}{arrow(158,82,186,82)}
+    {box(198,54,142,56,paper,teal,8)}{repeat(5,i=><ellipse cx={217+26*i} cy={82} rx={10} ry={14} fill={gold} stroke={rust} strokeWidth="2"/>)}
+    {label(269,134,"1 vỉ = 5 quả",teal,17)}</>],
+  "4/chia-het-9-3": ["Biển số nhà có ba chữ số: 2, một chữ số bị mờ, rồi 5.", ()=>tiles([2,"?",5],"chia hết cho 9",1)],
+  "4/bieu-thuc-chu-4": ["Vé vào cổng 10 nghìn đồng và n lượt chơi, mỗi lượt 5 nghìn đồng.", ()=><>
+    {picture("ticket",84,58,88)}{label(84,120,"Vé 10 nghìn",ink,17)}{label(168,70,"+",rust,28)}
+    {badge(266,58,150,"n lượt chơi")}{label(266,102,"5 nghìn / lượt",ink,17)}{label(266,138,"n = 4",rust,20)}</>],
+  "4/cong-thuc-chu-4": ["Khung ảnh hình chữ nhật dài a = 30 cm, rộng b = 20 cm.", ()=><>
+    {box(90,38,150,100,gold,rust)}{box(103,51,124,74,paper,rust)}
+    {label(165,18,"a = 30 cm",rust)}{label(293,88,"b = 20 cm",rust)}</>],
   "4/phan-bang": ["Băng giấy chia bốn phần bằng nhau. Ba phần được tô và mỗi phần có năm ô nhỏ.", ()=>strip(4,3,"Một băng giấy","20 ô bằng nhau",5)],
   "4/so-sanh-phan-4": ["Bình chứa ba phần tư lít, mỗi cốc nhỏ chứa một phần tám lít.", ()=><>
     {box(60,27,90,108,sky,blue,5)}{box(60,54,90,81,"#8bcaed",blue,4)}
@@ -300,6 +311,14 @@ export const primary: Scenes = {
   "4/trung-binh-4": ["Ba cột biểu thị 27, 30 và 39 vé bán được trong ba ngày.", ()=>columns([27,30,39],["Ngày 1","Ngày 2","Ngày 3"])],
   "4/bieu-do-cot-4": ["Hai cột ghép từ 4 và 7 ô. Mỗi ô tượng trưng cho 5 cây.", ()=><>
     {columns([4,7],["Nhóm 1","Nhóm 2"],true)}{label(106,36,"1 ô = 5 cây",teal,17)}</>],
+  "4/kiem-dem-4": ["Bảng vạch: xe máy có 3 nhóm năm vạch và 2 vạch lẻ, ô tô có 1 nhóm năm vạch và 4 vạch lẻ.", ()=>{
+    const tally = (y: number, n: number) => repeat(n,i=>{
+      const x = 122+Math.floor(i/5)*60+(i%5)*10;
+      return i%5===4 ? line(x-46,y+17,x-4,y-17,rust,3) : line(x,y-17,x,y+17,ink,3);
+    });
+    return <>{box(20,30,320,58,sky,blue)}{box(20,88,320,58,paper,blue)}{line(104,30,104,146,blue,2)}
+      {label(62,59,"Xe máy",ink,17)}{label(62,117,"Ô tô",ink,17)}{tally(59,17)}{tally(117,9)}</>;
+  }],
   "4/hoc-may-4": ["Ba mốc 8, 11 và 17 cùng nằm trên một trục số.", ()=>axis(7,18,[8,11,17])],
   "4/hoc-may-tiep-4": ["Đặt điểm 15 vào nhóm hai điểm 4 và 8 trên cùng trục số.", ()=><>
     {axis(3,16,[4,8,15],15)}{arrow(306,55,306,81,rust)}{label(281,34,"Điểm mới",rust)}</>],
@@ -308,6 +327,10 @@ export const primary: Scenes = {
     {repeat(16,i=>picture("book",42+i%4*36,34+Math.floor(i/4)*36,34))}
     {label(253,56,"Mỗi cuốn")}{badge(253,99,132,"25 nghìn",true)}</>],
 
+  "5/khai-niem-thap-phan": ["Thanh 1 mét chia thành 10 phần bằng nhau, sợi dây dài 7 phần.", ()=>strip(10,7,"1 m","Dây dài ? m")],
+  "5/hang-thap-phan": ["Gói hàng trên cân điện tử, màn hình chỉ 2,305 kg.", ()=><>
+    {picture("parcel",180,48,84)}{box(96,92,168,58,mint,teal,8)}{box(112,102,136,38,paper,ink,4)}
+    {label(180,122,"2,305 kg",rust,22)}</>],
   "5/nhan-thap-phan": ["Ba chiếc rèm, mỗi chiếc cần 1,25 mét vải.", ()=>repeat(3,i=><>
     {box(35+106*i,39,78,90,i===1 ? peach : mint,ink,4)}
     {repeat(4,j=>line(43+106*i+20*j,40,40+106*i+20*j,127,i===1?rust:teal,3))}
@@ -328,6 +351,14 @@ export const primary: Scenes = {
     {line(36,82,146,82,rust,4)}{badge(91,82,82,"40 cm",true)}{label(237,76,"1 vòng")}</>],
   "5/hop": ["Bể nước hình hộp có ba kích thước bên trong là 5, 4 và 3 dm.", ()=>cuboid(5,4,3,"dm")],
   "5/lap-phuong": ["Khối lập phương cạnh 4 cm, các mặt cần được bọc kín.", ()=>cuboid(4,4,4,"cm")],
+  "5/hinh-tru-5": ["Lon nước hình trụ có đường kính đáy 6 cm và nhãn giấy đã trải phẳng thành hình chữ nhật.", ()=><>
+    {path("M40 38 V138 A36 11 0 0 0 112 138 V38",mint)}<ellipse cx={76} cy={38} rx={36} ry={11} fill={sky} stroke={teal} strokeWidth="2.5"/>
+    {line(40,38,112,38,rust,3)}{label(76,13,"6 cm",rust,17)}
+    {arrow(124,90,150,90)}{box(162,42,176,92,peach,rust)}{label(250,88,"Nhãn giấy",ink,17)}{line(162,146,338,146,teal,1.8)}{line(162,141,162,151,teal,2)}{line(338,141,338,151,teal,2)}{label(250,163,"? cm",teal)}</>],
+  "5/hinh-cau-5": ["Quả bóng bán kính 11 cm nằm vừa khít trong hộp, nhìn từ phía trước.", ()=><>
+    {box(118,22,132,132,paper,ink)}{dot(184,88,65,sky,blue)}
+    <ellipse cx={184} cy={88} rx={65} ry={17} fill="none" stroke={blue} strokeWidth="1.8" strokeDasharray="5 5"/>
+    {line(184,88,249,88,rust,3)}{dot(184,88,4,rust)}{label(212,56,"11 cm",rust,17)}{label(302,88,"? cm",ink)}</>],
   "5/ti-so-5": ["Hai phần siro ứng với năm phần nước, lượng nước thực dùng là 15 cốc.", ()=><>
     {repeat(2,i=><>{label(63,50+i*70,i?"Nước":"Siro")}{repeat(i?5:2,j=>box(112+j*29,33+i*70,29,34,i?sky:peach,i?blue:rust))}
       {label(306,50+i*70,i?"15 cốc":"? cốc",ink,17)}</>)}</>],
