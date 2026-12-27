@@ -24,6 +24,7 @@ const solutions: Record<SimulationId, Values> = {
   "thong-ke": { tail: 6 }, "linear-algebra": { a: -1, b: 0, c: 0, d: 2 },
   "calculus-advanced": { x: 1, y: -1, a: 2 }, "probability-advanced": { n: 25, percent: 50 },
   distributions: { dist: 2, repeats: 500 },
+  sectors: { n: 26, r: 3 }, cylinder: { n: 38, h: 3 }, sphere: { n: 11, r: 2 },
 };
 
 test("the catalog links each topic to an existing knowledge section and covers every grade", async () => {

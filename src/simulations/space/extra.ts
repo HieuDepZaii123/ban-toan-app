@@ -206,6 +206,33 @@ export const extras: Record<SimulationId, Extra> = {
     value: (_a, b) => b * b,
     work: (_a, b) => `${b}²`,
   },
+  sectors: {
+    prompt: [
+      "Viền quanh một mặt bàn tròn bán kính r dm cần một dải nhựa dài bao nhiêu dm?",
+      "How many dm of trim go round a round table top of radius r dm?",
+    ],
+    hint: ["Chu vi hình tròn bằng 2πr.", "The circumference is 2πr."],
+    value: (_a, b) => 2 * Math.PI * b,
+    work: (_a, b) => `2 × π × ${b}`,
+  },
+  cylinder: {
+    prompt: [
+      "Một bể hình trụ như thế, tính bằng mét, chứa được bao nhiêu lít nước? Một mét khối là 1000 lít.",
+      "A tank of this shape, measured in metres, holds how many litres? One cubic metre is 1000 litres.",
+    ],
+    hint: ["Tính πr²h theo mét khối rồi nhân 1000.", "Work out πr²h in cubic metres, then multiply by 1000."],
+    value: (_a, b) => 1000 * Math.PI * 4 * b,
+    work: (_a, b) => `1000 × π × 2² × ${b}`,
+  },
+  sphere: {
+    prompt: [
+      "May vỏ một quả bóng bán kính r dm cần bao nhiêu dm vuông da?",
+      "How many square dm of leather cover a ball of radius r dm?",
+    ],
+    hint: ["Diện tích mặt cầu bằng 4πr².", "A sphere's surface area is 4πr²."],
+    value: (_a, b) => 4 * Math.PI * b * b,
+    work: (_a, b) => `4 × π × ${b}²`,
+  },
   bayes: {
     prompt: [
       "Tổng cộng có bao nhiêu người nhận kết quả dương tính?",
