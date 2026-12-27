@@ -52,3 +52,10 @@ test("plots the points and updates when a coordinate changes", () => {
   fireEvent.change(screen.getByLabelText("x B"), { target: { value: "" } });
   expect(screen.getByRole("status")).toHaveTextContent("Tọa độ phải là số");
 });
+
+test("puts negative numbers in brackets inside squares and products", () => {
+  const r = solveCoord({ A: { x: -2, y: 1 }, B: { x: 4, y: -1 }, C: { x: 2, y: 5 } });
+  if (!r.ok) throw new Error(r.message);
+  expect(r.solved.steps[1]).toContain("(-2)^2");
+  expect(r.solved.steps.join(" ")).toContain("\\cdot (-2)");
+});

@@ -38,6 +38,8 @@ export type CoordResult = { ok: true; solved: CoordSolved } | { ok: false; messa
 const EPS = 1e-9;
 const dist = (p: Pt, q: Pt) => Math.hypot(q.x - p.x, q.y - p.y);
 const pt = (p: Pt) => `(${num(p.x)};\\ ${num(p.y)})`;
+/** Số âm trong tích hay lũy thừa cần ngoặc: $(-2)^2$, $4\cdot(-2)$. */
+const par = (x: number) => (x < 0 ? `(${num(x)})` : num(x));
 const plain = (p: Pt) => `(${show(p.x)}; ${show(p.y)})`;
 
 /** Số hiển thị ngoài KaTeX: làm tròn 2 chữ số, dấu phẩy thập phân. */
@@ -103,7 +105,7 @@ export function solveCoord(given: CoordGiven): CoordResult {
   const line = lineThrough(A, B);
   const steps = [
     `Véctơ $\\overrightarrow{AB} = (x_B - x_A;\\ y_B - y_A) = ${pt(u)}$.`,
-    `Độ dài: $AB = \\sqrt{${num(u.x)}^2 + ${num(u.y)}^2} = \\sqrt{${num(u.x * u.x + u.y * u.y)}} \\approx ${num(AB)}$.`,
+    `Độ dài: $AB = \\sqrt{${par(u.x)}^2 + ${par(u.y)}^2} = \\sqrt{${num(u.x * u.x + u.y * u.y)}} \\approx ${num(AB)}$.`,
     `Trung điểm: $M = \\left(\\frac{x_A + x_B}{2};\\ \\frac{y_A + y_B}{2}\\right) = ${pt(M)}$.`,
     `Đường thẳng $AB$ có véctơ pháp tuyến $\\vec n = (${num(line.a)};\\ ${num(line.b)})$ vuông góc với $\\overrightarrow{AB}$, nên $AB:\\ ${formatLine(line)}$.`,
   ];
@@ -132,7 +134,7 @@ export function solveCoord(given: CoordGiven): CoordResult {
   angles[2] = 180 - angles[0] - angles[1];
   const v = { x: C.x - A.x, y: C.y - A.y };
   steps.push(
-    `Diện tích: $S = \\frac{1}{2}\\left|(x_B - x_A)(y_C - y_A) - (x_C - x_A)(y_B - y_A)\\right| = \\frac{1}{2}\\left|${num(u.x)}\\cdot ${num(v.y)} - ${num(v.x)}\\cdot ${num(u.y)}\\right| = ${num(area)}$.`,
+    `Diện tích: $S = \\frac{1}{2}\\left|(x_B - x_A)(y_C - y_A) - (x_C - x_A)(y_B - y_A)\\right| = \\frac{1}{2}\\left|${par(u.x)}\\cdot ${par(v.y)} - ${par(v.x)}\\cdot ${par(u.y)}\\right| = ${num(area)}$.`,
     `Trọng tâm: $G = \\left(\\frac{x_A + x_B + x_C}{3};\\ \\frac{y_A + y_B + y_C}{3}\\right) = ${pt(G)}$.`,
     `Khoảng cách từ $C$ đến $AB$: $d = \\frac{|a x_C + b y_C + c|}{\\sqrt{a^2 + b^2}} = \\frac{|${num(line.a * C.x + line.b * C.y + line.c)}|}{\\sqrt{${num(line.a ** 2 + line.b ** 2)}}} \\approx ${num(distance)}$; chân đường vuông góc $K = ${pt(footC)}$. Kiểm tra: $\\frac{1}{2}\\cdot AB\\cdot d = ${num(0.5 * AB * distance)}$.`,
     `Góc $A$: $\\cos A = \\frac{\\overrightarrow{AB}\\cdot\\overrightarrow{AC}}{AB\\cdot AC} = \\frac{${num(u.x * v.x + u.y * v.y)}}{${num(AB)}\\cdot ${num(CA)}}$, nên $A \\approx ${num(angles[0])}^\\circ$. Tương tự $B \\approx ${num(angles[1])}^\\circ$, $C \\approx ${num(angles[2])}^\\circ$.`,
