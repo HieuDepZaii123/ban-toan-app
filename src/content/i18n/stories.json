@@ -2608,5 +2608,170 @@
   "ja": [
    "あつくなると 温度計の 赤い えきが 上がり、寒くなると 下がるよ。二つの 数の ちがいが、変わった 温度だね。"
   ]
+ },
+ {
+  "ids": [
+   "chia-het-2-5"
+  ],
+  "fr": [
+   "Range des œufs par boîtes de dix : il n’en reste jamais si le nombre finit par 0. Pour des boîtes de cinq, il peut aussi finir par 5."
+  ],
+  "ja": [
+   "たまごを 10こ入りの 箱に つめるよ。最後の 数字が 0なら あまらない。5こ入りの 箱なら、最後が 5でも あまらないよ。"
+  ]
+ },
+ {
+  "ids": [
+   "chia-het-9-3"
+  ],
+  "fr": [
+   "Une dizaine, c’est un paquet de neuf et un objet de plus. Garde ces objets en trop et ajoute-les : s’ils font des paquets de neuf, tout le nombre en fait aussi."
+  ],
+  "ja": [
+   "10こは、9この 組と あと1こだよ。あまった 1こずつを 集めて、また 9この 組に できれば、全部が 9こずつに 分けられるね。"
+  ]
+ },
+ {
+  "ids": [
+   "bieu-thuc-chu-4"
+  ],
+  "fr": [
+   "Une lettre est comme une boîte fermée. Elle contient un nombre. Quand tu sais lequel, tu le mets à sa place et tu calcules."
+  ],
+  "ja": [
+   "文字は ふたの ある 箱みたいだよ。中には 数が 入っている。その 数が わかったら、文字の かわりに 入れて 計算しよう。"
+  ]
+ },
+ {
+  "ids": [
+   "cong-thuc-chu-4"
+  ],
+  "fr": [
+   "Pour faire le tour d’un cadre, tu suis deux longs côtés et deux petits. Avec des lettres, la même phrase marche pour tous les cadres."
+  ],
+  "ja": [
+   "がくの まわりを 一周すると、長い 辺を 2回、短い 辺を 2回 通るよ。文字で 書けば、どの がくにも 使えるね。"
+  ]
+ },
+ {
+  "ids": [
+   "kiem-dem-4"
+  ],
+  "fr": [
+   "Chaque fois qu’une voiture passe, trace un trait. Au cinquième, barre le paquet. Tu comptes ensuite de cinq en cinq."
+  ],
+  "ja": [
+   "車が 1台 通るたびに 線を 1本 引こう。5本で 1組に すると、5、10、15と 早く 数えられるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "khai-niem-thap-phan"
+  ],
+  "fr": [
+   "Coupe une barre de chocolat en dix morceaux égaux. Trois morceaux, c’est trois dixièmes : on écrit 0 virgule 3."
+  ],
+  "ja": [
+   "板チョコを 同じ 大きさの 10こに 分けよう。3こ分は 10分の3で、0.3と 書くよ。"
+  ]
+ },
+ {
+  "ids": [
+   "hang-thap-phan"
+  ],
+  "fr": [
+   "Un mètre contient dix décimètres, et un décimètre contient dix centimètres. Après la virgule, chaque place est aussi dix fois plus petite que celle d’avant."
+  ],
+  "ja": [
+   "1メートルは 10デシメートル、1デシメートルは 10センチメートル。小数点の 右も、一つ 進むたびに 10分の1の 大きさに なるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "hinh-tru-5"
+  ],
+  "fr": [
+   "Prends une boîte de conserve. En haut et en bas, il y a deux ronds pareils. Décolle l’étiquette : à plat, c’est un rectangle."
+  ],
+  "ja": [
+   "かんづめを 見てみよう。上と 下は 同じ 大きさの 円だね。ラベルを はがして 広げると、長方形に なるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "hinh-cau-5"
+  ],
+  "fr": [
+   "Une balle a la même forme de tous les côtés. Du centre jusqu’à la surface, la distance est toujours la même."
+  ],
+  "ja": [
+   "ボールは どこから 見ても 同じ 形だね。中心から 表面までの 長さは、どこでも 同じだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "tap-hop-6"
+  ],
+  "fr": [
+   "Un ensemble est comme un sac avec une règle claire. Chaque chose est dans le sac ou dehors. On ne la compte qu’une fois."
+  ],
+  "ja": [
+   "集合は、決まりの ある 袋みたいだよ。どの ものも、中か 外か はっきり している。同じ ものは 1回だけ 数えるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "ghi-so-6"
+  ],
+  "fr": [
+   "Dans 55, le premier 5 vaut cinquante et le second vaut cinq : la place compte. Avec les chiffres romains, V vaut toujours cinq, mais un petit signe devant enlève."
+  ],
+  "ja": [
+   "55の 左の 5は 50、右の 5は 5だよ。場所で 大きさが 変わるね。ローマ数字の Vは いつも 5。小さい 記号が 前に あると ひくよ。"
+  ]
+ },
+ {
+  "ids": [
+   "hinh-deu-ba-6"
+  ],
+  "fr": [
+   "Mets six triangles pareils, aux côtés égaux, autour d’un point. Ils forment un hexagone, comme une case de nid d’abeille."
+  ],
+  "ja": [
+   "同じ 大きさの 正三角形を、1つの 点の まわりに 6まい 並べよう。はちの すの ような 正六角形に なるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "hinh-thang-can-6"
+  ],
+  "fr": [
+   "Regarde un abat-jour de face : le haut et le bas sont parallèles, et les deux bords penchés sont égaux. Plie-le au milieu, les bords se couvrent."
+  ],
+  "ja": [
+   "ランプの かさを 前から 見よう。上と 下は 平行で、ななめの 辺は 同じ 長さ。まん中で 折ると ぴったり 重なるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "binh-hanh-thoi-6"
+  ],
+  "fr": [
+   "Pousse le coin d’un cadre rectangulaire articulé : il devient un parallélogramme. Si les quatre barres sont égales, c’est un losange."
+  ],
+  "ja": [
+   "角が 動く 長方形の わくを 横に おすと、平行四辺形に なるよ。4本の 棒が 同じ 長さなら、ひし形だね。"
+  ]
+ },
+ {
+  "ids": [
+   "doi-xung-tam-6"
+  ],
+  "fr": [
+   "Pique une feuille en son centre et fais-la tourner d’un demi-tour. Si le dessin est exactement pareil, ce point est son centre de symétrie."
+  ],
+  "ja": [
+   "紙の まん中を おさえて、半回転 させよう。絵が もとと ぴったり 同じなら、その 点が 対称の 中心だよ。"
+  ]
  }
 ]

@@ -37,7 +37,7 @@ export const hinhChuNhatVuong = bai("hinh-chu-nhat-vuong", "Hình chữ nhật v
       kind: "truefalse",
       statements: [
         R`Hình vuông có $4$ cạnh bằng nhau.`,
-        R`Hình chữ nhật có $4$ cạnh bằng nhau.`,
+        R`Mọi hình chữ nhật đều có $4$ cạnh bằng nhau.`,
         R`Hình chữ nhật có $4$ góc vuông.`,
         R`Mọi hình chữ nhật đều là hình vuông.`,
       ],
