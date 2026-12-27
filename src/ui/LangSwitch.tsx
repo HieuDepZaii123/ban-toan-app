@@ -11,9 +11,9 @@ export function LangSwitch({ className = "lang-switch" }: { className?: string }
     saveInterfaceLanguage(next);
     const edition = next === "vi" ? "vi" : "en";
     setLang(edition);
-    // The story has a shareable address in both languages. On other pages,
-    // keep the current view unless the /en prefix would override the choice.
-    if (isEnglishPath(path) || path === "/gioi-thieu" || path === "/khoa-hoc" || path.startsWith("/khoa-hoc/")) replaceEdition(edition);
+    // Shareable bilingual pages keep the current tool, query and fragment.
+    if (isEnglishPath(path) || path === "/gioi-thieu" || path === "/xuong-hinh" ||
+      path === "/khoa-hoc" || path.startsWith("/khoa-hoc/")) replaceEdition(edition);
   };
   return (
     <div className={className} role="group" aria-label={t(lang, "Ngôn ngữ", "Language")}>

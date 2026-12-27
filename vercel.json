@@ -144,7 +144,11 @@
     },
     {
       "source": "/xuong-hinh",
-      "destination": "/index.html"
+      "destination": "/xuong-hinh/index.html"
+    },
+    {
+      "source": "/en/xuong-hinh",
+      "destination": "/en/xuong-hinh/index.html"
     },
     {
       "source": "/thi-nghiem",

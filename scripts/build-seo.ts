@@ -373,6 +373,24 @@ for (const en of [false, true]) {
   });
 }
 
+for (const en of [false, true]) {
+  const path = en ? "/en/xuong-hinh" : "/xuong-hinh";
+  const title = en ? "Workshop" : "Xưởng hình";
+  const lead = en
+    ? "Construct plane and solid figures, trace loci and measure a river or a tree. Explore angle errors and practise with your own readings."
+    : "Dựng hình phẳng và hình không gian, vẽ quỹ tích, đo bề rộng sông và chiều cao cây. Khảo sát sai số góc và luyện tập với số đo của bạn.";
+  const tools = [
+    { href: path + "?khu=thuc-dia&cong-cu=tram-do", label: en ? "Survey station" : "Trạm đo" },
+    { href: path + "?khu=dung-hinh&cong-cu=quy-tich", label: en ? "Loci" : "Quỹ tích" },
+    { href: path + "?khu=khoi&cong-cu=duong-di", label: en ? "Paths on a box" : "Đường đi trên hộp" }
+  ];
+  addPage({
+    path, interactive: true, title: title + " · Bàn Toán", description: lead,
+    body: `<article>${breadcrumb(path, title, en)}<h1>${title}</h1>${paragraph(lead)}${linkList(tools)}</article>`,
+    structuredData: [learningResource(title, path, lead, "Practice", en ? "en" : "vi"), breadcrumbData(path, title)],
+  });
+}
+
 // Trang SPA tĩnh: metadata riêng cho mỗi route, không index trang tìm kiếm.
 const spaPages: Array<{ path: string; title: string; description: string; noindex?: boolean }> = [
   { path: "/nang-cap", title: "Nâng cấp Premium · Bàn Toán", description: "Gói Premium mở toàn bộ tài liệu, tệp tải về và tính năng học tập trên Bàn Toán." },
@@ -386,7 +404,6 @@ const spaPages: Array<{ path: string; title: string; description: string; noinde
   { path: "/danh-gia", title: "Đánh giá kiến thức · Bàn Toán", description: "Làm bài đánh giá ngắn để kiểm tra kiến thức và nhận lộ trình học tập phù hợp." },
   { path: "/thi-nghiem", title: "Thí nghiệm Toán · Bàn Toán", description: "14 phòng thí nghiệm Toán THPT với 94 thử thách: đặt hình, đoán trước kết quả, kéo thanh trượt rồi kiểm bằng phép tính." },
   { path: "/tu-duy", title: "Tư duy và sáng tạo · Bàn Toán", description: "Bài toán để nghĩ chứ không chỉ để tính: tìm lỗi sai, tìm phản ví dụ, tự ra đề, thử nhiều cách giải và ước lượng, theo lớp 1–12 và chuyên đề THPT." },
-  { path: "/xuong-hinh", title: "Xưởng hình · Bàn Toán", description: "Dựng hình phẳng và hình không gian, kéo thả các đỉnh, kiểm tra tính chất và xem chứng minh hình học từng bước." },
   { path: "/luyen", title: "Luyện tập Toán · Bàn Toán", description: "Bài tập thể hình theo từng chuyên đề, tự động chấm điểm và giải thích lỗi." },
   { path: "/hom-nay", title: "Hôm nay · Bàn Toán", description: "Vòng học hằng ngày khoảng 20 phút: một bài gợi ý, vài câu tự làm, ôn lại chỗ sai và đếm ngược đến kỳ thi." },
   { path: "/lop-hoc", title: "Giao bài · Bàn Toán", description: "Giáo viên soạn bài luyện lớp 1–12, gửi đường dẫn cho học sinh và nhận mã kết quả để xem bảng điểm, không cần tài khoản." },

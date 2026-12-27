@@ -11,7 +11,7 @@ Bàn Toán là ứng dụng học và luyện toán từ tiểu học đến đ�
 | Học theo lớp hoặc tra cứu | [Lớp 1–12](https://ban-toan.vercel.app/kien-thuc), [sổ công thức](https://ban-toan.vercel.app/so-cong-thuc), [phương pháp giải](https://ban-toan.vercel.app/phuong-phap) |
 | Luyện và thi thử | [Đề trộn](https://ban-toan.vercel.app/luyen), [luyện THPT](https://ban-toan.vercel.app/luyen-thpt), [thi thử theo cấu trúc 2025](https://ban-toan.vercel.app/thi-thu) |
 | Kiểm tra lời giải | [Chấm bài](https://ban-toan.vercel.app/cham-bai), [sổ lỗi](https://ban-toan.vercel.app/so-loi), [ôn lỗi sai](https://ban-toan.vercel.app/on-loi-sai) |
-| Dựng hình phức hợp từng bước và lưu chuỗi phép dựng | [Xưởng hình](https://ban-toan.vercel.app/xuong-hinh) |
+| Dựng hình, khám phá quỹ tích và luyện đo đạc với sổ thực địa | [Xưởng hình](https://ban-toan.vercel.app/xuong-hinh), [Trạm đo](https://ban-toan.vercel.app/xuong-hinh?khu=thuc-dia&cong-cu=tram-do), [Survey station](https://ban-toan.vercel.app/en/xuong-hinh?khu=thuc-dia&cong-cu=tram-do) |
 | Khám phá ứng dụng của toán trong khoa học, dữ liệu và tài chính | [Khoa học](https://ban-toan.vercel.app/khoa-hoc), [nghiên cứu](https://ban-toan.vercel.app/nghien-cuu) |
 | Soạn và xuất phiếu học PDF hoặc Word | [Soạn tài liệu](https://ban-toan.vercel.app/soan-tai-lieu) |
 

@@ -1,5 +1,6 @@
 ﻿import { useRef, useState } from "react";
 import { useLang } from "../ui/useLang.ts";
+import { FillGauge } from "./FillGauge.tsx";
 import type { Point as P } from "./cubeGeometry.ts";
 import { download } from "./downloadDrawing.ts";
 
@@ -299,6 +300,7 @@ export function RoundLab() {
           )}
         </aside>
       </div>
+      {!w && <FillGauge vi={vi} k={k} level={level} onApply={F}/>}
     </section>
   );
 }

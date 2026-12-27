@@ -6,7 +6,8 @@ import assert from "node:assert/strict";
 import katex from "katex";
 import { studyBriefs } from "../src/research/briefs.ts";
 import { researchIdeas } from "../src/research/ideas.ts";
-import { MENU_LINKS } from "../src/ui/navLinks.ts";
+import { MENU_LINKS, menuArea } from "../src/ui/navLinks.ts";
+import { englishHref, routePath } from "../src/lib/langPath.ts";
 import { BARE, MARK } from "./testkit.ts";
 
 const ROUTES = new Set([
@@ -63,6 +64,10 @@ for (const idea of researchIdeas) {
 }
 
 for (const link of MENU_LINKS) assert.ok(ROUTES.has(link.href), link.href);
+const workshop = MENU_LINKS.find(link => link.id === "workshop");
+assert.ok(workshop);
+assert.equal(englishHref("/en", workshop.href), "/en/xuong-hinh");
+assert.equal(menuArea(routePath("/en/xuong-hinh")), "workshop");
 assert.match(MENU_LINKS.map((link) => link.label).join(" "), MARK);
 
 console.log(`ideas ok (${researchIdeas.length} briefs, ${MENU_LINKS.length} menu links)`);

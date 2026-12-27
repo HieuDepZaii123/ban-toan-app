@@ -10,6 +10,9 @@ export type Study = {
   title: string;
   given: string;
   tasks: [string, number, string][];
+  // A bilingual pin keeps the Vietnamese problem as its stable identity.
+  // Even a frozen pin can switch captions without replacing the student’s answer.
+  en?: { title:string; given:string; labels:string[] };
   base?: {area:number; round:boolean; vertices?:Pt[]};
 };
 const Tool = createContext("");
@@ -50,7 +53,7 @@ export function StudyButton({data,onPin}: {data: Study | null;onPin?:()=>void}) 
   useLayoutEffect(()=>()=>set?.(old=>old?.id===id?{...old,connected:false}:old),[id,set]);
   if(!pin || !valid)return null;
   return <button type="button" className="studyPin" aria-pressed={active} onClick={()=>{onPin?.();pin.save(id,valid,tool)}}>
-    {vi?"Ghim hình để luyện":"Pin for practice"} · {valid.title}
+    {vi?"Ghim hình để luyện":"Pin for practice"} · {vi?valid.title:valid.en?.title??valid.title}
   </button>;
 }
 export function StudyDesk({children}:{children:ReactNode}) {
@@ -67,7 +70,7 @@ export function StudyDesk({children}:{children:ReactNode}) {
   return <Pin.Provider value={{active:link?.id,tool:link?.tool,frozen:!!link?.frozen,set,save}}>
     {link && <div className="triangleLesson figureStudy" ref={region} tabIndex={-1}>
       <div className="read-switch">
-        <strong>{vi?"Bản ghim":"Pinned figure"} {study?.title}</strong>
+        <strong>{vi?"Bản ghim":"Pinned figure"} {vi?study?.title:study?.en?.title??study?.title}</strong>
         {study && link.connected && <button type="button" onClick={()=>set({...link,frozen:!link.frozen})}>
           {link.frozen?(vi?"Tiếp tục cập nhật":"Resume updates"):(vi?"Giữ số liệu":"Freeze values")}
         </button>}
@@ -108,7 +111,9 @@ function Exercise({data}:{data:Study}) {
   const vi=useLang()==="vi";
   const [height,setHeight]=useState(3);
   const [index,choose]=useState(0);
-  const tasks=[...data.tasks];
+  const translated=vi?undefined:data.en;
+  const {title,given}=translated??data;
+  const tasks:Study["tasks"]=data.tasks.map(([name,value,rule],i)=>[translated?.labels[i]??name,value,rule]);
   if(data.base){
     const b=data.base;
     tasks.push([b.round?"V · "+(vi?"trụ":"cylinder"):"V · "+(vi?"lăng trụ đứng":"right prism"),b.area*height,"V = S × h"],
@@ -116,17 +121,17 @@ function Exercise({data}:{data:Study}) {
   }
   return <>
     {data.base && <Preview base={data.base} height={index>=data.tasks.length?height:0} taper={index>data.tasks.length}/>}
-    {data.base?.vertices && data.given.length>120 ? <details>
+    {data.base?.vertices && given.length>120 ? <details>
       <summary>{vi?"Xem tọa độ các đỉnh":"Show vertex coordinates"}</summary>
-      <p>{data.given}</p>
-    </details>:<p>{data.given}</p>}
+      <p>{given}</p>
+    </details>:<p>{given}</p>}
     <div className="read-switch">
       {tasks.map(([label],i)=><button type="button" key={i} aria-pressed={index===i} onClick={()=>choose(i)}>{label}</button>)}
     </div>
     {index>=data.tasks.length && <label>{vi?"Chiều cao":"Height"} h = {height}
       <input type="range" min="1" max="20" value={height} onChange={e=>setHeight(+e.target.value)}/>
     </label>}
-    <Answer key={JSON.stringify([data.given,data.title,tasks[index],index,height])} task={tasks[index]!} given={data.title+" · "+data.given+(index>=data.tasks.length?" · h = "+height:"")}/>
+    <Answer key={JSON.stringify([data.given,data.title,data.tasks[index]??tasks[index],index,height])} task={tasks[index]!} given={title+" · "+given+(index>=data.tasks.length?" · h = "+height:"")}/>
     {data.board && data.board.points.length>=3 && <Suspense fallback={null}>
       <BoardProof board={data.board}/>
     </Suspense>}
@@ -150,7 +155,7 @@ function Answer({task:[label,value,rule],given}:{task:Study["tasks"][number];giv
     </form>
     {checked && <p role="status">{!valid?(vi?"Hãy nhập một số.":"Enter a number."):correct?(vi?"Chính xác!":"Correct!"):(vi?"Thử lại với công thức bên dưới.":"Try the formula below.")}</p>}
     <details><summary>{vi?"Công thức và đáp số":"Formula and result"}</summary>
-      <p>{rule}</p><p>{label} ≈ {value.toFixed(2)}</p>
+      <p>{rule}</p><p>{label} ≈ {vi?value.toFixed(2).replace(".",","):value.toFixed(2)}</p>
     </details>
     <button type="button" onClick={()=>window.dispatchEvent(new CustomEvent("workshop:draft",{detail:prompt}))}>{vi?"Soạn câu hỏi về hình đã ghim":"Draft a question about this figure"}</button>
   </>;
