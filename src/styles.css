@@ -939,6 +939,8 @@ html[data-lamp="on"] body::before {
 .pay-consent input { width: 22px; height: 22px; flex: none; margin-top: 2px; accent-color: var(--accent); }
 .policy { max-width: min(68ch, 100%); min-width: 0; overflow-wrap: anywhere; }
 .policy .mathline { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: bottom; }
+/* Trong lời giải đánh số, để số thứ tự đứng ngang dòng đầu của bước thay vì dòng cuối. */
+.policy ol.steps > li > .mathline { display: block; }
 .backup-card {
   margin: 20px 0 28px;
   padding: clamp(12px, 3vw, 22px);
