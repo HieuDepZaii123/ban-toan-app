@@ -67,3 +67,20 @@
 /* Tọa độ không gian Oxyz. */
 .oxyz-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .oxyz-fields fieldset { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* Hình chóp, lăng trụ. */
+.solid-title { font-weight: 600; }
+.solid-fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 10px 0; }
+.solid-field, .solid-area { display: grid; gap: 4px; font-size: .9rem; }
+.solid-area { margin: 8px 0; }
+.solid-area textarea { font: inherit; padding: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--plot-bg); color: inherit; }
+.solid-edge { stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
+.solid-hidden { stroke: var(--ink); stroke-width: 1.4; stroke-dasharray: 6 5; opacity: .75; }
+.solid-plane { fill: color-mix(in srgb, var(--accent) 22%, transparent); stroke: none; }
+.solid-plane-edge { stroke: var(--accent); stroke-width: 1.5; opacity: .8; }
+.solid-line { stroke: #c4552a; stroke-width: 3; stroke-linecap: round; }
+.solid-hot { fill: #c4552a; }
+.solid-answers { list-style: none; padding: 0; display: grid; gap: 6px; }
+.solid-answers details { border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; }
+.solid-answers summary { cursor: pointer; }
+.solid-error { color: #b3261e; }
