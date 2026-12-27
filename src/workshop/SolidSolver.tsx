@@ -86,7 +86,7 @@ function Figure({ s, marks, planes, turn, label }: { s: Solved; marks: FigMark[]
       const t = (total * i) / 12;
       return at(add(V, add(mul(u, size * 1.6 * Math.cos(t)), mul(w2, size * 1.6 * Math.sin(t)))));
     });
-    const tip = at(add(V, add(mul(u, size * 2.6 * Math.cos(total / 2)), mul(w2, size * 2.6 * Math.sin(total / 2)))));
+    const tip = at(add(V, add(mul(u, size * 2.2 * Math.cos(total / 2)), mul(w2, size * 2.2 * Math.sin(total / 2)))));
     return (
       <g key={key}>
         <polyline points={arc.map((p) => `${p.x},${p.y}`).join(" ")} className="solid-angle" />
@@ -183,7 +183,7 @@ export function SolidSolver() {
     }
   }
   const shownPlanes = notes.planes.filter((p) => planesOn.includes(planeKey(p.ns))).map((p) => p.ns);
-  const focusName = focus.kind === "q" ? focus.id : (hyps[focus.i]?.title.replace(/\$|\\/g, "") ?? "");
+  const focusName = focus.kind === "q" ? focus.id : (hyps[focus.i]?.title.replace(/\\varphi/g, "φ").replace(/\\perp/g, "⊥").replace(/\$|\\/g, "") ?? "");
   const field = (f: { key: string; label: string; kind: string; init: string }) => {
     const value = values[f.key] ?? f.init;
     return (
