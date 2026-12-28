@@ -123,6 +123,12 @@ export const trail = {
     hint:["AB = (3; 1), CB = (2; 4); nhân tọa độ tương ứng rồi cộng.","AB = (3; 1), CB = (2; 4); multiply matching coordinates and add."],
     solution:["3·2 + 1·4 = 10.","3·2 + 1·4 = 10."],answer:10
   },
+  "de-bai":{
+    tags:"đề bài chứng minh tự vẽ hình trung điểm song song vuông góc thẳng hàng hình bình hành proof from a problem draw",
+    prompt:["Cho tam giác ABC, M là trung điểm AB, N là trung điểm AC, BC = 10. MN dài bao nhiêu?","In triangle ABC, M and N are the midpoints of AB and AC, BC = 10. How long is MN?"],
+    hint:["MN là đường trung bình của tam giác ABC.","MN is a midsegment of triangle ABC."],
+    solution:["MN = BC/2 = 5.","MN = BC/2 = 5."],answer:5
+  },
   "tich-phan":{
     tags:"tích phân diện tích hình phẳng thể tích khối tròn xoay nguyên hàm integral area volume revolution",
     prompt:["Tính diện tích hình phẳng giới hạn bởi y = x² và y = x + 2.","Find the area between y = x² and y = x + 2."],
