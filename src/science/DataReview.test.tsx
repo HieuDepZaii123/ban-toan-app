@@ -46,3 +46,26 @@ test("English labels and constant-value plot", () => {
   expect(screen.getByRole("img").innerHTML).not.toMatch(/NaN|Infinity/);
   expect(screen.getByText(/No values outside/)).toBeVisible();
 });
+
+test("projects load the right chart, grade reports and preserve the learner's own data", () => {
+  renderAt("/khoa-hoc/du-lieu", <DataReview />);
+  fireEvent.change(screen.getByLabelText("Dãy số"), { target: { value: "9;8;7" } });
+  for (const [i, a, b, choice] of [[1, 5, 6, 1], [2, 39, 5, 0], [3, 8, 12, 1]] as const) {
+    fireEvent.click(screen.getByRole("button", { name: new RegExp("Dự án " + i) }));
+    expect(screen.getByLabelText("Dãy số")).toHaveAttribute("readonly");
+    expect(screen.getByRole("button", { name: "Tần số" })).toHaveAttribute("aria-pressed", String(i === 2));
+    const [, first, second] = screen.getAllByRole("textbox");
+    expect(first).toHaveValue("");
+    fireEvent.change(first!, { target: { value: String(a) } });
+    fireEvent.change(second!, { target: { value: String(b) } });
+    fireEvent.click(screen.getAllByRole("radio")[1-choice]!);
+    fireEvent.click(screen.getByText("Kiểm tra báo cáo"));
+    expect(screen.getByRole("status")).toHaveTextContent("kiểm tra lại");
+    fireEvent.click(screen.getAllByRole("radio")[choice]!);
+    expect(screen.queryByRole("status")).toBeNull();
+    fireEvent.click(screen.getByText("Kiểm tra báo cáo"));
+    expect(screen.getByRole("status")).toHaveTextContent("Hoàn thành");
+  }
+  fireEvent.click(screen.getByText("Dữ liệu của bạn"));
+  expect(screen.getByLabelText("Dãy số")).toHaveValue("9;8;7");
+});

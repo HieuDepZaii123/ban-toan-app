@@ -1,13 +1,17 @@
 import { useState } from "react";
 import { useLang } from "../ui/useLang.ts";
 import { reviewData, rowLimit } from "./dataReview.ts";
+import { projects, type Project } from "./dataProjects.ts";
+import { DataProject } from "./DataProject.tsx";
 import "./dataReview.css";
 
 const sample = "1; 2; 4; 5; 6; 8; 10; 30";
 export function DataReview() {
   const lang = useLang();
   const t = (vi: string, en: string) => lang === "vi" ? vi : en;
-  const [raw, setRaw] = useState(sample);
+  const [draft, setRaw] = useState(sample);
+  const [project, setProject] = useState<Project>();
+  const raw = project?.data ?? draft;
   const [line, setLine] = useState(true);
   const result = reviewData(raw);
   const stats = result?.stats;
@@ -20,17 +24,25 @@ export function DataReview() {
   const peak = stats ? Math.max(...stats.frequencies.values()) : 0;
   return <section className="data-review tool-card" aria-labelledby="review-heading">
     <h2 id="review-heading">{t("Đánh giá và trực quan hóa dữ liệu", "Data quality and visualization")}</h2>
+    <nav className="read-switch" aria-label={t("Dự án phân tích dữ liệu", "Data analysis projects")}>
+      <button aria-pressed={!project} onClick={() => setProject(undefined)}>{t("Dữ liệu của bạn", "Your data")}</button>
+      {projects.map((p, i) => <button key={p.title.en} aria-pressed={project === p}
+        onClick={() => { setProject(p); setLine(!p.frequency); }}>
+        {t("Dự án", "Project")} {i + 1} · {p.title[lang]}
+      </button>)}
+    </nav>
+    {project && <p><strong>{t("Dữ liệu mô phỏng", "Simulated data")} · </strong>{project.brief[lang]}</p>}
     <div className="review-layout">
       <div>
         <label htmlFor="review-data">{t("Dãy số", "Values")}</label>
-        <textarea id="review-data" rows={3} value={raw} onChange={e => setRaw(e.target.value)} spellCheck={false} />
-        <small>{t(`Dán tối đa ${rowLimit} ô. Tách bằng dấu chấm phẩy, tab hoặc xuống dòng. Dùng 2,5 hoặc 2.5 cho số thập phân.`,
+        <textarea id="review-data" rows={3} readOnly={!!project} value={raw} onChange={e => setRaw(e.target.value)} spellCheck={false} />
+        {!project && <><small>{t(`Dán tối đa ${rowLimit} ô. Tách bằng dấu chấm phẩy, tab hoặc xuống dòng. Dùng 2,5 hoặc 2.5 cho số thập phân.`,
           `Paste up to ${rowLimit} cells separated by semicolons, tabs or newlines. Both 2.5 and 2,5 are accepted.`)}</small>
         <div className="read-switch">
           <button onClick={() => setRaw(sample)}>{t("Mẫu thời gian chờ (phút)", "Wait time sample (min)")}</button>
           <button onClick={() => setRaw("4; 5; NA; 4; ?; 6; 5; 4; 22")}>{t("Mẫu cần làm sạch", "Messy sample")}</button>
           <button onClick={() => setRaw("")}>{t("Xóa", "Clear")}</button>
-        </div>
+        </div></>}
         <h3>{t("Chất lượng dữ liệu", "Data quality")}</h3>
         <div aria-live="polite">
           {!result ? <p role="alert">{t("Quá 500 ô. Hãy chia nhỏ dữ liệu.", "Over 500 cells. Split the data first.")}</p> :
@@ -92,5 +104,6 @@ export function DataReview() {
         </details>
       </> : <p>{t("Cần ít nhất 4 số hợp lệ để xét theo IQR.", "Enter at least four valid numbers for the IQR check.")}</p>}
     </div>}
+    {project && <DataProject key={project.title.en} project={project} />}
   </section>;
 }
