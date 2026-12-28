@@ -98,11 +98,15 @@ export function liquidation(i: PositionInputs, sized: Sizing, leverage: number, 
   const available = mode === "isolated" ? i.wallet : pool;
   const usable = margin - feeOpen;
   const mmr = i.mmrPct / 100;
-  const instant = usable <= mmr * notional;
+  // Allow for rounding in the fee subtraction at exact maintenance.
+  const tolerance = 8 * Number.EPSILON * Math.max(margin, feeOpen, mmr * notional);
+  const instant = usable <= mmr * notional + tolerance;
   let price: number | null;
-  if (sign === 1) {
+  if (instant) {
+    price = i.entry;
+  } else if (sign === 1) {
     const raw = (i.entry - usable / qty) / (1 - mmr);
-    price = raw > 0 ? raw : null;
+    price = usable >= notional ? null : raw;
   } else {
     price = (i.entry + usable / qty) / (1 + mmr);
   }
@@ -131,7 +135,7 @@ export function scenario(i: PositionInputs): Scenario {
   const liq = liquidation(i, sized, i.leverage, i.mode);
   const { sign, qty, feeRate } = sized;
   const price = i.entry * (1 + i.movePct / 100);
-  const pnl = sign * qty * (price - i.entry);
+  const pnl = price === i.entry ? 0 : sign * qty * (price - i.entry);
   const liquidated = liq.instant || (liq.price !== null && (sign === 1 ? price <= liq.price : price >= liq.price));
   const otherLoss = i.mode === "cross" ? i.wallet * i.otherLossPct / 100 : 0;
   const closeFee = liquidated ? 0 : feeRate * qty * price;
