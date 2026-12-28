@@ -12,6 +12,21 @@ const bank: Applications = {
       vi: ["Số cuộc gọi trong một ca có phân phối Poisson với trung bình 25 cuộc. Tính độ lệch chuẩn của số cuộc gọi trong một ca.", "Tìm phương sai từ trung bình Poisson trước khi lấy căn.", "Với phân phối Poisson, phương sai bằng trung bình là 25. Độ lệch chuẩn bằng $\\sqrt{25}=5$ cuộc."],
       en: ["The number of calls per shift follows a Poisson distribution with mean 25. Find the standard deviation of the call count per shift.", "Find the variance from the Poisson mean before taking a square root.", "The Poisson variance equals its mean of 25. The standard deviation is $\\sqrt{25}=5$ calls."],
     },
+    "Xác suất nhị thức": {
+      answer: 0.375,
+      vi: ["Tung độc lập 4 đồng xu cân đối. Xác suất có đúng 2 mặt ngửa, viết dưới dạng số thập phân, là bao nhiêu?", "Dùng công thức nhị thức với $n=4$, $k=2$ và $p=\\frac12$.", "Ta có $P(X=2)=\\binom42\\left(\\frac12\\right)^4=\\frac{6}{16}=0{,}375$."],
+      en: ["Toss 4 fair coins independently. What is the probability of exactly 2 heads, as a decimal?", "Use the binomial formula with $n=4$, $k=2$ and $p=\\frac12$.", "We get $P(X=2)=\\binom42\\left(\\frac12\\right)^4=\\frac{6}{16}=0.375$."],
+    },
+    "Xác suất Poisson": {
+      answer: 4,
+      vi: ["Số tin nhắn đến trong một phút có phân phối Poisson với tham số $\\lambda=4$. Tỉ số $\\frac{P(X=1)}{P(X=0)}$ bằng bao nhiêu?", "Viết hai xác suất theo công thức Poisson rồi chia, thừa số $e^{-\\lambda}$ sẽ triệt tiêu.", "Ta có $\\frac{P(X=1)}{P(X=0)}=\\frac{e^{-4}\\cdot4/1!}{e^{-4}\\cdot1}=4$, đúng bằng $\\lambda$."],
+      en: ["The number of messages per minute is Poisson with parameter $\\lambda=4$. What is the ratio $\\frac{P(X=1)}{P(X=0)}$?", "Write both probabilities with the Poisson formula and divide. The factor $e^{-\\lambda}$ cancels.", "We get $\\frac{P(X=1)}{P(X=0)}=\\frac{e^{-4}\\cdot4/1!}{e^{-4}\\cdot1}=4$, which equals $\\lambda$."],
+    },
+    "Poisson là giới hạn của nhị thức": {
+      answer: 2,
+      vi: ["Một nhà máy làm 1000 sản phẩm, mỗi sản phẩm lỗi độc lập với xác suất $0{,}002$. Nếu xấp xỉ số sản phẩm lỗi bằng phân phối Poisson thì tham số $\\lambda$ bằng bao nhiêu?", "Tham số Poisson giữ đúng kỳ vọng của nhị thức.", "Ta lấy $\\lambda=np=1000\\cdot0{,}002=2$. Khi đó xác suất không có sản phẩm lỗi xấp xỉ $e^{-2}\\approx0{,}135$."],
+      en: ["A factory makes 1000 items, each defective independently with probability $0.002$. If the number of defects is approximated by a Poisson distribution, what is the parameter $\\lambda$?", "The Poisson parameter keeps the binomial mean.", "We take $\\lambda=np=1000\\cdot0.002=2$. Then the chance of no defect is about $e^{-2}\\approx0.135$."],
+    },
   },
   "Các phân phối liên tục": {
     "Chuẩn": {
@@ -29,6 +44,17 @@ const bank: Applications = {
       choices: { vi: ["Khởi tạo lại với cùng hạt giống", "Đổi hạt giống và giữ nguyên cỡ mẫu", "Tiếp tục lấy 100 mẫu kế tiếp mà không khởi tạo lại"], en: ["Reset to the same seed", "Change the seed and keep the sample size", "Continue with the next 100 draws without resetting"] },
       vi: ["Hai bạn muốn tái tạo đúng 100 mẫu đầu của một mô phỏng chuẩn. Cả hai dùng cùng phiên bản phần mềm, bộ sinh, tham số và thứ tự lệnh. Cách nào giúp tái tạo đúng dãy mẫu?", "Phân biệt việc lặp lại một dãy cụ thể với việc lấy mẫu từ cùng phân phối.", "Khởi tạo lại cùng bộ sinh với cùng hạt giống cho cùng trạng thái ban đầu. Với cùng thứ tự lệnh, cả hai thu được cùng dãy số."],
       en: ["Two students want to reproduce the exact first 100 draws of a normal simulation. Both use the same software version, generator, parameters and call order. Which step reproduces the sequence?", "Distinguish reproducing one sequence from sampling the same distribution.", "Resetting the same generator to the same seed restores its initial state. With identical call order, both students get the same sequence."],
+    },
+    "Kỳ vọng của phân phối mũ": {
+      answer: 15,
+      vi: ["Xe đến trạm sạc theo quá trình Poisson với 4 xe mỗi giờ. Thời gian chờ trung bình đến xe tiếp theo là bao nhiêu phút?", "Kỳ vọng của thời gian chờ mũ là nghịch đảo của tốc độ.", "Thời gian chờ trung bình là $\\frac14$ giờ, tức $60\\cdot\\frac14=15$ phút."],
+      en: ["Cars reach a charging station as a Poisson process at 4 cars per hour. What is the mean wait for the next car in minutes?", "The mean of an exponential waiting time is the reciprocal of the rate.", "The mean wait is $\\frac14$ hour, that is $60\\cdot\\frac14=15$ minutes."],
+    },
+    "Tính không nhớ": {
+      answer: 0,
+      choices: { vi: ["$P(T>3)$", "$P(T>8)$", "$P(T>8)-P(T>5)$"], en: ["$P(T>3)$", "$P(T>8)$", "$P(T>8)-P(T>5)$"] },
+      vi: ["Thời gian chờ T có phân phối mũ. Bạn đã chờ 5 phút mà chưa có lượt nào. Xác suất phải chờ thêm hơn 3 phút nữa bằng biểu thức nào?", "Viết xác suất có điều kiện $P(T>8\\mid T>5)$ rồi dùng $P(T>t)=e^{-rt}$.", "Ta có $P(T>8\\mid T>5)=\\frac{e^{-8r}}{e^{-5r}}=e^{-3r}=P(T>3)$. Thời gian đã chờ không làm thay đổi phần còn lại."],
+      en: ["A waiting time T is exponential. You have already waited 5 minutes with no arrival. Which expression gives the probability of waiting more than 3 further minutes?", "Write the conditional probability $P(T>8\\mid T>5)$ and use $P(T>t)=e^{-rt}$.", "We get $P(T>8\\mid T>5)=\\frac{e^{-8r}}{e^{-5r}}=e^{-3r}=P(T>3)$. The time already spent does not change the remaining wait."],
     },
   },
   "Đối chiếu mô phỏng với lý thuyết": {
@@ -81,6 +107,18 @@ const bank: Applications = {
       answer: 1 / 2,
       vi: ["Thời gian chờ $T$ có phân phối mũ với tốc độ $2\\ln 2$ mỗi giờ. Tính xác suất chờ lâu hơn 30 phút.", "Đổi thời gian sang giờ rồi dùng xác suất đuôi $e^{-rt}$.", "Vì 30 phút bằng nửa giờ, ta có $P(T>1/2)=e^{-(2\\ln 2)(1/2)}=e^{-\\ln 2}=1/2$ khi $T$ tính bằng giờ."],
       en: ["Waiting time $T$ is exponential with rate $2\\ln 2$ per hour. What is the probability of waiting longer than 30 minutes?", "Convert time to hours and use the tail probability $e^{-rt}$.", "Since 30 minutes is half an hour, $P(T>1/2)=e^{-(2\\ln 2)(1/2)}=e^{-\\ln 2}=1/2$ with $T$ in hours."],
+    },
+  },
+  "Từ nhị thức đến phân phối chuẩn": {
+    "Xấp xỉ chuẩn của nhị thức": {
+      answer: 10,
+      vi: ["Tung đồng xu cân đối 400 lần. Khi xấp xỉ số mặt ngửa bằng phân phối chuẩn, độ lệch chuẩn của phân phối chuẩn đó bằng bao nhiêu?", "Độ lệch chuẩn của nhị thức là $\\sqrt{np(1-p)}$.", "Ta có $\\sqrt{400\\cdot\\frac12\\cdot\\frac12}=\\sqrt{100}=10$, nên số mặt ngửa thường nằm trong $200\\pm20$."],
+      en: ["Toss a fair coin 400 times. When the number of heads is approximated by a normal distribution, what is its standard deviation?", "The binomial standard deviation is $\\sqrt{np(1-p)}$.", "We get $\\sqrt{400\\cdot\\frac12\\cdot\\frac12}=\\sqrt{100}=10$, so the number of heads usually lies within $200\\pm20$."],
+    },
+    "Hiệu chỉnh liên tục": {
+      answer: 30.5,
+      vi: ["Để xấp xỉ $P(X\\le30)$ của một biến nhị thức bằng phân phối chuẩn có hiệu chỉnh liên tục, ta thay 30 bằng cận nào?", "Mỗi giá trị nguyên là một cột rộng 1 đơn vị, và cột của 30 kéo dài đến nửa đơn vị bên phải.", "Ta dùng cận $30+0{,}5=30{,}5$ để giữ trọn cột của giá trị 30."],
+      en: ["To approximate $P(X\\le30)$ for a binomial variable by a normal distribution with a continuity correction, which bound replaces 30?", "Each integer value is a bar 1 unit wide, and the bar for 30 extends half a unit to the right.", "We use the bound $30+0.5=30.5$ so the whole bar for 30 is kept."],
     },
   },
 };

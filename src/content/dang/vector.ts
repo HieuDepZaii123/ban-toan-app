@@ -396,6 +396,34 @@ export const vectorDang: TopicDang = {
         checks: [{ expr: "6*3", expect: "18" }],
       },
     },
+    {
+      name: "Vectơ qua vectơ cơ sở: tọa độ là các hệ số",
+      nhanDang: R`Đề cho vectơ dưới dạng $a\vec i+b\vec j$, hoặc hỏi vì sao cộng vectơ là cộng tọa độ, hoặc cần chuyển từ hình vẽ sang tọa độ.`,
+      phuongPhap: R`Trong mặt phẳng $Oxy$, hai vectơ đơn vị $\vec i$ trên trục hoành và $\vec j$ trên trục tung dài $1$ và vuông góc nhau; chúng tạo thành một cơ sở. Vì $\vec i$, $\vec j$ không cùng phương, mỗi vectơ $\vec v$ viết được duy nhất thành $\vec v=a\vec i+b\vec j$, và cặp $(a;b)$ gọi là tọa độ của $\vec v$. Từ đó các phép toán đi theo hệ số: $(a\vec i+b\vec j)+(c\vec i+d\vec j)=(a+c)\vec i+(b+d)\vec j$, và $k(a\vec i+b\vec j)=ka\vec i+kb\vec j$. Độ dài là $\sqrt{a^2+b^2}$ theo định lí Pythagore. Trong không gian thêm $\vec k$ vuông góc với cả hai, và $\vec v=a\vec i+b\vec j+c\vec k$.`,
+      viDu: {
+        prompt: R`Cho $\vec u=3\vec i-2\vec j$ và $\vec v=-\vec i+4\vec j$. Tìm tọa độ và độ dài của $2\vec u+\vec v$.`,
+        steps: [
+          { claim: R`Ta có $2\vec u=6\vec i-4\vec j$, nên $2\vec u+\vec v=5\vec i+0\vec j$.`, why: "Nhân rồi cộng theo từng hệ số của cùng một vectơ cơ sở." },
+          { claim: R`Vậy tọa độ là $(5;0)$ và độ dài bằng $\sqrt{25+0}=5$.`, why: "Hệ số theo i và j chính là hai tọa độ, độ dài theo định lí Pythagore." },
+        ],
+        ket: R`Vectơ $2\vec u+\vec v$ có tọa độ $(5;0)$ và độ dài $5$.`,
+        checks: [{ expr: "2*Matrix([3,-2])+Matrix([-1,4])", expect: "Matrix([5,0])" }],
+      },
+      loi: "Cộng hệ số của i với hệ số của j, tức trộn hai hướng khác nhau.",
+      ungDung: "Máy tính lưu vị trí, vận tốc và lực bằng các hệ số theo trục; ảnh, trò chơi và bản đồ đều dịch chuyển hình bằng cách cộng hệ số.",
+      kyNang: "Chuyển một mũi tên hình học thành vài con số, và hiểu vì sao phép toán trên con số khớp với hình.",
+      luyen: {
+        kind: "luyen",
+        prompt: R`Biểu diễn $\vec w=(7;1)$ theo $\vec a=(1;1)$ và $\vec b=(1;-1)$, hai vectơ không cùng phương.`,
+        think: R`Đặt $\vec w=x\vec a+y\vec b$ và đồng nhất từng tọa độ.`,
+        answer: R`Biểu diễn là $\vec w=4\vec a+3\vec b$.`,
+        steps: [
+          { claim: R`Ta có $x+y=7$ và $x-y=1$, nên $x=4$, $y=3$.`, why: "Hai vectơ không cùng phương cũng là một cơ sở, nên hệ có nghiệm duy nhất." },
+          { claim: R`Kiểm lại $4(1;1)+3(1;-1)=(7;1)$.`, why: "Cộng theo từng tọa độ cho đúng vectơ ban đầu." },
+        ],
+        checks: [{ expr: "4*Matrix([1,1])+3*Matrix([1,-1])", expect: "Matrix([7,1])" }],
+      },
+    },
   ],
   sangTao: [
     {

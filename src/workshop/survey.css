@@ -1,0 +1,55 @@
+.svLab {min-width:0;container:survey / inline-size}
+.svLab .svLine {display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+.svLab h2,.svLab h3 {margin:0}
+.svLab h3 {font-size:1.12rem;line-height:1.35}
+.svHead,.svMissions>.svLine {margin:10px 0 14px}
+.svFigure {min-width:0;color:#effff9;background:#12343d;overflow:hidden;border-radius:14px}
+.svFigure>.svLine {padding:10px 16px}
+.svFigure b {color:#ffd68a;font-size:1.1rem}
+.svFigure svg {width:100%;height:auto;display:block;user-select:none}
+.svHandle {cursor:grab;touch-action:none}
+.svHandle:active {cursor:grabbing}
+.svFigure text {stroke:#12343d;stroke-width:5px;paint-order:stroke;stroke-linejoin:round;font:700 24px system-ui}
+.svCaption {padding:12px 16px;font-size:.94rem}
+.svControls label,.svEdit input,.svAnswer small {display:block}
+.svControls label {font-weight:600}
+.svControls input[type="range"] {margin:0 0 5px;width:100%;min-height:40px;accent-color:var(--accent);cursor:pointer}
+.svControls input[type="range"]::-webkit-slider-runnable-track {background:color-mix(in srgb,var(--ink) 60%,var(--bg))}
+.svControls input[type="range"]::-moz-range-track {background:color-mix(in srgb,var(--ink) 60%,var(--bg))}
+.svControls b {color:var(--accent)}
+.svControls [role="status"]:not(:empty),.svMissions [role="status"]:not(:empty) {margin:10px 0}
+.svResult {padding:10px 14px;border-inline-start:4px solid var(--accent);background:var(--accent-soft);line-height:1.6}
+.svResult strong,.svResult span {display:block}
+.svResult strong {font-size:1.08rem}
+.svLab .wbButtons button.svAction {background:var(--accent);color:var(--on-accent)}
+.svLab button {min-width:44px}
+.svLab .svDetails {border-block-start:1px solid var(--line);margin-top:14px}
+.svLab li {margin-block:7px}
+.svUncertainty {padding:15px 0 8px;border-block-start:1px solid var(--line)}
+.svUncertainty .svDetails {border-block-start:none;margin:0}
+.svUncertainty p {margin-bottom:4px}
+.svBar {margin-top:14px}
+.svBar>div:nth-child(2) {margin:3px 0;background:var(--line);height:8px;border-radius:2px}
+.svBar i {display:block;height:100%;border-radius:2px}
+.svEdit input,.svAnswer input {font:inherit;min-height:44px;color:var(--ink);background:var(--plot-bg);border:1px solid var(--accent);padding:7px 12px;border-radius:9px;min-width:0;max-width:100%}
+.svEdit input {width:100%}
+.svEdit>div {margin-block:8px}
+.svEdit [aria-invalid=true],.svAnswer [aria-invalid=true] {border:3px double var(--ink)}
+.svEdit [aria-invalid=true]+small,.svEdit [role=alert] {font-weight:700}
+.svBook a {display:inline-block;min-height:44px;padding:8px 0;text-decoration:underline;color:var(--accent)}
+.svEntry {padding:12px 0;border-top:1px solid var(--line)}
+.svAnswer input {width:9rem;flex:1 1 100px}
+.svAnswer .wbButtons {margin:10px 0}
+.svLab :focus-visible {outline:3px solid var(--focus);outline-offset:2px}
+@container survey (max-width:740px) {
+  .svLab .wbSplit {grid-template-columns:100%;gap:14px}
+  .svLab .svHead .wbButtons {width:100%}
+  .svHead button {flex:1 1 100px}
+  .svLab .svLine {gap:5px 8px}
+  .svLab .svFigure text {font-size:26px}
+  .svLab .svFigure b {font-size:1rem}
+  .svLab .wbButtons button {padding-inline:8px}
+  .svMissions>.svLine>.wbButtons {gap:4px}
+  .svLab .svMissions>.svLine button {padding-inline:5px;min-width:40px}
+  .svLab .svCaption {font-size:.9rem}
+}

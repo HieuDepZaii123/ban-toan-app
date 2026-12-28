@@ -85,3 +85,15 @@ test("changing language on the About page replaces the whole story in place", ()
   expect(screen.queryByText(/On Bàn Toán, a question/)).not.toBeInTheDocument();
   expect(screen.getByText(/Ở Bàn Toán, một câu hỏi/)).toBeInTheDocument();
 });
+
+test("the About page tells what learners take into everyday life and links each use to a lesson", () => {
+  setLang("vi");
+  renderAt("/gioi-thieu", <AboutPage />);
+  const later = within(screen.getByRole("region", { name: "Vài năm sau, ở ngoài lớp học" }));
+  expect(later.getAllByRole("heading", { level: 3 })).toHaveLength(3);
+  expect(later.getByText(/không phải lời kể của người dùng thật/)).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: "Học trên Bàn Toán để được gì" })).toBeInTheDocument();
+  const uses = within(screen.getByRole("region", { name: "Toán đi vào đời" }));
+  expect(uses.getByRole("link", { name: "Hàm số mũ và logarit" })).toHaveAttribute("href", "/kien-thuc/11/ham-mu");
+  expect(uses.getAllByRole("link")).toHaveLength(9);
+});

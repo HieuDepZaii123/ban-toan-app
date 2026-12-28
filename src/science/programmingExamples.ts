@@ -21,6 +21,12 @@ export const controls: Record<ProgramId, Control[]> = {
   paths: [["Số bước sang phải", "Right steps", 0, 6, 3], ["Số bước xuống", "Down steps", 0, 5, 2]],
   bfs: [["Đỉnh đích (0–5)", "Destination (0–5)", 0, 5, 5]],
   rotation: [["Số lần quay 90°", "Quarter turns", 0, 8, 1]],
+  collatz: [["Số bắt đầu n", "Starting number n", 1, 30, 6]],
+  pairs: [["Số phần tử n", "Number of items n", 2, 8, 5]],
+  bubble: [["Số lượt duyệt", "Passes", 0, 5, 2]],
+  insertion: [["Phần tử đầu x", "First item x", 0, 9, 5]],
+  merge: [["Số phần tử n", "Number of items n", 1, 8, 8]],
+  counting: [["Điểm thêm vào x", "Added score x", 0, 10, 8]],
 };
 
 // A second input for each example. Let readers predict a result before they inspect it.
@@ -65,6 +71,18 @@ export const trials: Record<ProgramId, ReturnType<typeof trial>> = {
     "Khoảng cách từ đỉnh 0 đến chính nó bằng 0. Không cần xét hàng xóm.", "Vertex 0 is zero hops from itself. No neighbours need to be visited."),
   rotation: trial([4], "Sau bốn lần quay 90°, điểm nằm ở đâu?", "Where does the point land after four quarter turns?",
     "Bốn lần quay tạo thành một vòng tròn. Điểm trở về (3, 2).", "Four turns make a full circle. The point returns to (3, 2)."),
+  collatz: trial([1], "Bắt đầu từ n = 1 thì thân vòng lặp chạy mấy lần?", "Starting from n = 1, how many times does the loop body run?",
+    "Không lần nào. Điều kiện n != 1 sai ngay từ đầu nên steps vẫn bằng 0.", "None. The condition n != 1 is false at the start, so steps stays at zero."),
+  pairs: trial([2], "Với n = 2, vòng lặp trong chạy bao nhiêu lần?", "With n = 2, how many times does the inner loop run?",
+    "Chỉ một lần, cho cặp (1, 2). Khi i = 2, range(3, 3) rỗng.", "Only once, for the pair (1, 2). When i = 2, range(3, 3) is empty."),
+  bubble: trial([5], "Sau lượt thứ ba dãy đã tăng. Hai lượt cuối còn đổi chỗ không?", "The list is sorted after the third pass. Do the last two passes swap anything?",
+    "Không. Số lần đổi chỗ dừng ở 7, đúng bằng số cặp nghịch thế của dãy ban đầu.", "No. The swap count stays at 7, the number of inversions in the original list."),
+  insertion: trial([9], "Nếu phần tử đầu là 9, lớn nhất dãy, thì phải dời bao nhiêu lần?", "If the first item is 9, the largest, how many shifts are needed?",
+    "Số 9 tạo nghịch thế với cả bốn số sau nên tổng số lần dời tăng lên 8.", "The 9 forms an inversion with all four later items, so the total rises to 8 shifts."),
+  merge: trial([5], "Với 5 phần tử, cần mấy vòng trộn?", "How many merge rounds do 5 items need?",
+    "Cần 3 vòng vì độ rộng khối đi 1, 2, 4 và $2^2<5\\le2^3$.", "Three rounds, since the block width goes 1, 2, 4 and $2^2<5\\le2^3$."),
+  counting: trial([0], "Thêm điểm 0 thì số 0 đứng ở đâu sau khi sắp xếp?", "Where does an added score of 0 land after sorting?",
+    "Ở đầu dãy, vì ô đếm của điểm 0 được đọc trước mọi ô khác.", "At the front, because the count for 0 is read before every other count."),
 };
 
 export const network = [[1, 2], [0, 3], [0, 3, 4], [1, 2, 5], [2, 5], [3, 4]];
@@ -427,6 +445,168 @@ print(dist[target])`, dist[n]!);
 for _ in range(${n}):
     x, y = -y, x
 print(x, y)`, `${x} ${y}`);
+    }
+    case "collatz": {
+      let a = n, steps = 0;
+      const seen = [a];
+      cells(say("Bắt đầu với n = ", "Start with n = ") + a + ".", seen.slice(), 8, [0]);
+      while (a !== 1) {
+        const even = a % 2 === 0, before = a;
+        a = even ? a / 2 : 3 * a + 1;
+        steps += 1;
+        seen.push(a);
+        cells((even ? `${before} ${say("chẵn", "is even")} → ${before} // 2 = ${a}` : `${before} ${say("lẻ", "is odd")} → 3 × ${before} + 1 = ${a}`)
+          + `   ·   steps = ${steps}`, seen.slice(), 8, [seen.length - 1]);
+      }
+      if (!steps) cells(say("n đã bằng 1 nên vòng lặp không chạy.", "n is already 1, so the loop does not run."), seen, 8, [0]);
+      return finish(`n = ${n}
+steps = 0
+while n != 1:
+    if n % 2 == 0:
+        n //= 2
+    else:
+        n = 3 * n + 1
+    steps += 1
+print(steps)`, steps);
+    }
+    case "pairs": {
+      const labels = indices(n * n).map(k => `${1 + Math.floor(k / n)},${1 + k % n}`);
+      const lower = indices(n * n).filter(k => k % n <= Math.floor(k / n));
+      const chosen: number[] = [];
+      cells(say(`Bảng ${n} × ${n} cặp. Chỉ lấy ô có i < j.`, `A ${n} × ${n} table of pairs. Keep only cells with i < j.`), labels, n, [], lower);
+      for (let i = 1; i <= n; i++) {
+        const row = indices(n).filter(c => c + 1 > i).map(c => (i - 1) * n + c);
+        chosen.push(...row);
+        cells(`i = ${i}   ·   j ${say("chạy từ", "runs from")} ${i + 1} ${say("đến", "to")} ${n}   ·   count = ${chosen.length}`,
+          labels, n, row, lower, chosen.slice());
+      }
+      return finish(`n = ${n}
+count = 0
+for i in range(1, n + 1):
+    for j in range(i + 1, n + 1):
+        count += 1
+print(count)`, chosen.length);
+    }
+    case "bubble": {
+      const a = [5, 1, 4, 2, 8, 3];
+      let swaps = 0;
+      cells(say("Dãy ban đầu.", "The original list."), a.slice(), 6);
+      for (let pass = 0; pass < n; pass++) {
+        let changed = 0;
+        for (let i = 0; i < a.length - 1 - pass; i++) {
+          if (a[i]! > a[i + 1]!) {
+            [a[i], a[i + 1]] = [a[i + 1]!, a[i]!];
+            swaps += 1;
+            changed += 1;
+          }
+        }
+        const fixed = indices(a.length).filter(i => i >= a.length - 1 - pass);
+        cells(say(`Sau lượt ${pass + 1}: ${changed} lần đổi chỗ, tổng ${swaps}.`, `After pass ${pass + 1}: ${changed} swaps, ${swaps} in total.`),
+          a.slice(), 6, [], [], fixed);
+      }
+      if (!n) cells(say("Chưa duyệt lượt nào.", "No pass has run yet."), a.slice(), 6);
+      return finish(`a = [5, 1, 4, 2, 8, 3]
+swaps = 0
+for p in range(${n}):
+    for i in range(len(a) - 1 - p):
+        if a[i] > a[i + 1]:
+            a[i], a[i + 1] = a[i + 1], a[i]
+            swaps += 1
+print(a, swaps)`, `[${a.join(", ")}] ${swaps}`);
+    }
+    case "insertion": {
+      const a = [n, 8, 2, 6, 4];
+      let shifts = 0;
+      cells(say("Phần tử đầu tự nó là một dãy đã sắp.", "The first item alone is already sorted."), a.slice(), 5, [0], [], [0]);
+      for (let i = 1; i < a.length; i++) {
+        const x = a[i]!;
+        let j = i - 1;
+        while (j >= 0 && a[j]! > x) {
+          a[j + 1] = a[j]!;
+          j -= 1;
+          shifts += 1;
+        }
+        a[j + 1] = x;
+        cells(say(`Chèn ${x} vào vị trí ${j + 1}. Tổng số lần dời: ${shifts}.`, `Insert ${x} at index ${j + 1}. Shifts so far: ${shifts}.`),
+          a.slice(), 5, [j + 1], [], indices(i + 1));
+      }
+      return finish(`a = [${n}, 8, 2, 6, 4]
+shifts = 0
+for i in range(1, len(a)):
+    x = a[i]
+    j = i - 1
+    while j >= 0 and a[j] > x:
+        a[j + 1] = a[j]
+        j -= 1
+        shifts += 1
+    a[j + 1] = x
+print(a, shifts)`, `[${a.join(", ")}] ${shifts}`);
+    }
+    case "merge": {
+      let a = [38, 27, 43, 3, 9, 82, 10, 5].slice(0, n);
+      let width = 1, comparisons = 0;
+      cells(say(`Mỗi phần tử là một khối dài 1.`, `Each item is a block of length 1.`), a.slice(), 8);
+      while (width < a.length) {
+        const merged: number[] = [];
+        for (let lo = 0; lo < a.length; lo += 2 * width) {
+          const left = a.slice(lo, lo + width), right = a.slice(lo + width, lo + 2 * width);
+          let i = 0, j = 0;
+          while (i < left.length && j < right.length) {
+            comparisons += 1;
+            if (left[i]! <= right[j]!) merged.push(left[i++]!);
+            else merged.push(right[j++]!);
+          }
+          merged.push(...left.slice(i), ...right.slice(j));
+        }
+        a = merged;
+        width *= 2;
+        cells(say(`Trộn xong các khối dài ${width}. Tổng số phép so sánh: ${comparisons}.`, `Blocks of length ${width} merged. Comparisons so far: ${comparisons}.`),
+          a.slice(), 8, [], [], indices(Math.min(width, a.length)));
+      }
+      if (a.length < 2) cells(say("Một phần tử thì đã sắp xếp, không cần trộn.", "A single item is already sorted, so no merge is needed."), a.slice(), 8);
+      return finish(`a = [38, 27, 43, 3, 9, 82, 10, 5][:${n}]
+width = 1
+comparisons = 0
+while width < len(a):
+    merged = []
+    for lo in range(0, len(a), 2 * width):
+        left = a[lo:lo + width]
+        right = a[lo + width:lo + 2 * width]
+        i = j = 0
+        while i < len(left) and j < len(right):
+            comparisons += 1
+            if left[i] <= right[j]:
+                merged.append(left[i])
+                i += 1
+            else:
+                merged.append(right[j])
+                j += 1
+        merged += left[i:] + right[j:]
+    a = merged
+    width *= 2
+print(a, comparisons)`, `[${a.join(", ")}] ${comparisons}`);
+    }
+    case "counting": {
+      const scores = [7, 3, 9, 3, 10, 7, 5, n];
+      const count = indices(11).map(() => 0);
+      for (const s of scores) count[s]! += 1;
+      const bins = () => count.map((c, s) => `${s}: ${c}`);
+      cells(say("Đếm số lần xuất hiện của từng điểm từ 0 đến 10.", "Count how often each score from 0 to 10 appears."), bins(), 6, [n], [], indices(11).filter(s => count[s]));
+      const out: number[] = [];
+      for (let s = 0; s <= 10; s++) {
+        if (!count[s]) continue;
+        for (let k = 0; k < count[s]!; k++) out.push(s);
+        cells(say(`Viết ${count[s]} lần điểm ${s}. Dãy kết quả có ${out.length} số.`, `Write score ${s} ${count[s]} time(s). The output now has ${out.length} items.`),
+          bins(), 6, [s], [], indices(11).filter(t => count[t] && t <= s));
+      }
+      return finish(`scores = [7, 3, 9, 3, 10, 7, 5, ${n}]
+count = [0] * 11
+for s in scores:
+    count[s] += 1
+result = []
+for s in range(11):
+    result += [s] * count[s]
+print(result)`, `[${out.join(", ")}]`);
     }
   }
 }

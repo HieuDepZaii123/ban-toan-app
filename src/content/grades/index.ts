@@ -1,26 +1,42 @@
-import { lop01 } from "./lop01.ts";
-import { lop02 } from "./lop02.ts";
-import { lop03 } from "./lop03.ts";
-import { lop04 } from "./lop04.ts";
-import { lop05 } from "./lop05.ts";
-import { lop06 } from "./lop06.ts";
-import { lop07 } from "./lop07.ts";
-import { lop08 } from "./lop08.ts";
+import { lop01 } from "./lop01.extended.ts";
+import { lop02 } from "./lop02.extended.ts";
+import { lop03 } from "./lop03.extended.ts";
+import { lop04 } from "./lop04.extended.ts";
+import { lop05 } from "./lop05.extended.ts";
+import { lop06 } from "./lop06.extended.ts";
+import { lop07 } from "./lop07.extended.ts";
+import { lop08 } from "./lop08.extended.ts";
 import { lop09 } from "./lop09.ts";
-import { lop10 } from "./lop10.ts";
-import { lop11 } from "./lop11.ts";
-import { lop12 } from "./lop12.ts";
+import { lop10 } from "./lop10.extended.ts";
+import { lop11 } from "./lop11.extended.ts";
+import { lop12 } from "./lop12.extended.ts";
 import { deepen } from "./depth.ts";
+import { withFourth } from "./fourth/apply.ts";
+import fourth01 from "./fourth/lop01.ts";
+import fourth02 from "./fourth/lop02.ts";
+import fourth03 from "./fourth/lop03.ts";
+import fourth04 from "./fourth/lop04.ts";
+import fourth05 from "./fourth/lop05.ts";
+import fourth06 from "./fourth/lop06.ts";
+import fourth07 from "./fourth/lop07.ts";
+import fourth08 from "./fourth/lop08.ts";
+import fourth09 from "./fourth/lop09.ts";
+import fourth10 from "./fourth/lop10.ts";
+import fourth11 from "./fourth/lop11.ts";
+import fourth12 from "./fourth/lop12.ts";
+
 import type { GradeBook, GradeCheck } from "./types.ts";
 
 export { lessonsOf } from "./lessons.ts";
+
+const FOURTH = [fourth01, fourth02, fourth03, fourth04, fourth05, fourth06, fourth07, fourth08, fourth09, fourth10, fourth11, fourth12];
 
 /** All twelve books at once, for tests and tools. Pages load one grade through load.ts. */
 export const gradeBooks: GradeBook[] = [
   lop01, lop02, lop03, lop04, lop05,
   lop06, lop07, lop08, lop09,
   lop10, lop11, lop12,
-].map(deepen);
+].map((book, index) => deepen(withFourth(book, FOURTH[index] ?? {})));
 
 export function collectGradeChecks(): { where: string; expr: string; expect: string }[] {
   const rows: { where: string; expr: string; expect: string }[] = [];

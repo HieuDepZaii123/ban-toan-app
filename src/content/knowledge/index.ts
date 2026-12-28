@@ -29,6 +29,7 @@ const universityLoaders: Record<string, () => Promise<TopicKnowledge>> = {
   calculus: () => import("../university/calculus.ts").then((mod) => mod.calculusKnowledge),
   stats: () => import("../university/stats.ts").then((mod) => mod.statsKnowledge),
   discrete: () => import("../university/discrete.ts").then((mod) => mod.discreteKnowledge),
+  stochastic: () => import("../university/stochastic.ts").then((mod) => mod.stochasticKnowledge),
 };
 
 export const KNOWLEDGE_IDS: readonly string[] = Object.keys(loaders);

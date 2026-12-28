@@ -8,6 +8,7 @@ import { createServer, type IncomingMessage, type ServerResponse } from "node:ht
 import type { AddressInfo } from "node:net";
 import { Readable } from "node:stream";
 import chatEndpoint from "../api/chat.ts";
+import { MAX_IMAGE_CHARS } from "../server/chat/handlers.ts";
 import { CHAT_MAX_BYTES } from "../server/chat/nodeAdapter.ts";
 import { nodeHandler } from "../server/http/bridge.ts";
 import { PAY_MAX_BYTES } from "../server/pay/nodeAdapter.ts";
@@ -91,8 +92,9 @@ assert.equal(JSON.parse((await preParsed("raw")).text).body, "raw");
 assert.equal((await preParsed({ big: "x".repeat(2000) })).status, 413);
 
 /* Giới hạn thật của hai API. */
-assert.ok(CHAT_MAX_BYTES >= 8 * 1500 * 4, "chat đủ chỗ cho 8 lượt UTF-8");
-assert.ok(PAY_MAX_BYTES > CHAT_MAX_BYTES);
+assert.ok(CHAT_MAX_BYTES >= MAX_IMAGE_CHARS + 8 * 1500 * 4, "chat đủ chỗ cho một ảnh đề bài và 8 lượt UTF-8");
+assert.ok(CHAT_MAX_BYTES <= 4 * 1024 * 1024, "dưới giới hạn 4,5 MB của Vercel");
+assert.ok(PAY_MAX_BYTES >= 64 * 1024 && PAY_MAX_BYTES < CHAT_MAX_BYTES, "thanh toán không nhận ảnh nên giữ giới hạn nhỏ hơn chat");
 
 /* .env cho server khi chạy local. */
 const target: NodeJS.ProcessEnv = { ADMIN_TOKEN: "from-shell" };
@@ -136,6 +138,15 @@ try {
   }
   assert.equal((await post(board.destination, "{}", "https://example.org")).status, 403);
   assert.equal((await post(board.destination, "x".repeat(64 * 1024 + 1))).status, 413);
+
+  /* Ảnh đề bài cỡ thật (khoảng 600 KB) đi qua bridge tới bước kiểm tra nội dung, không bị chặn 413. */
+  const photo = "data:image/jpeg;base64," + "A".repeat(800_000);
+  const withPhoto = await post("/api/chat", JSON.stringify({ messages: [], mode: "solve", image: photo }));
+  assert.notEqual(withPhoto.status, 413, "ảnh khoảng 600 KB không bị chặn");
+  assert.equal((await withPhoto.json() as { error: string }).error, "message");
+  const largest = "data:image/jpeg;base64," + "A".repeat(MAX_IMAGE_CHARS - 40);
+  assert.notEqual((await post("/api/chat", JSON.stringify({ messages: [], image: largest }))).status, 413, "ảnh lớn nhất trình duyệt gửi vẫn qua");
+  assert.equal((await post("/api/chat", "x".repeat(CHAT_MAX_BYTES + 1))).status, 413, "vẫn chặn thân quá lớn");
 } finally {
   await new Promise<void>((resolve) => api.close(() => resolve()));
 }

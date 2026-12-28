@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import App from "./App.tsx";
 import { initDisplayPrefs } from "./lib/displayPrefs.ts";
 import "./styles.css";
+import "./designSystem.css";
 
 initDisplayPrefs();
 const root = document.getElementById("root");

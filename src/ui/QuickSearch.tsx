@@ -7,9 +7,8 @@ import {
   groupLabel,
   resultDetail,
   resultTitle,
-  searchSite,
   type SearchResult,
-} from "../lib/search.ts";
+} from "../lib/searchMeta.ts";
 import { uiText as t, useInterfaceLanguage } from "./interfaceLanguage.ts";
 import { useLang } from "./useLang.ts";
 
@@ -75,7 +74,8 @@ export function QuickSearch() {
     if (!open || !trimmed) return;
     let live = true;
     const timer = window.setTimeout(() => {
-      void searchSite(trimmed, lang, 8)
+      // The index holds every lesson's text: load it on the first search, not with every page.
+      void import("../lib/search.ts").then(({ searchSite }) => searchSite(trimmed, lang, 8))
         .then((rows) => {
           if (!live) return;
           setFound({ key: foundKey, rows });

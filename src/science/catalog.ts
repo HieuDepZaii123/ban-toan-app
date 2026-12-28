@@ -3,8 +3,8 @@ export const sciences = [
     id: "python",
     title: "Toán trong lập trình",
     titleEn: "Maths in programming",
-    blurb: "Đổi đầu vào, theo dõi từng bước và thử sức với 18 bài Python, từ vòng lặp đến tìm đường trên đồ thị.",
-    blurbEn: "Change inputs and trace 18 Python examples, from simple loops to finding paths in a graph.",
+    blurb: "Đổi đầu vào, theo dõi từng bước và thử sức với 24 bài Python, từ vòng lặp, sắp xếp đến tìm đường trên đồ thị.",
+    blurbEn: "Change inputs and trace 24 Python examples, from simple loops and sorting to finding paths in a graph.",
   },
   {
     id: "du-lieu",

@@ -24,6 +24,9 @@ const doc = (path: string) => {
   documents.set(path, document);
   return document;
 };
+for (const path of ["blog/index.html", "en/blog/index.html"]) {
+  assert.ok(doc(path).querySelector('script[type="module"][src]'), path + " must load the discussion app");
+}
 const home = doc("index.html");
 const english = doc("en/index.html");
 const search = doc("tim-kiem/index.html");
@@ -50,6 +53,21 @@ assert.ok(locations.every((url) => new URL(url).origin === site.origin));
 // Verify every indexable page, not only the two homepages.
 const indexed = new Set(locations);
 assert.equal(indexed.size, locations.length, "Duplicate sitemap URLs");
+
+// A direct visit in either edition loads the geometry tools, not a text-only fallback.
+const config = JSON.parse(readFileSync(new URL("../vercel.json", import.meta.url), "utf8"));
+for (const lang of ["en", "vi"]) {
+  const path = (lang === "en" ? "/en" : "") + "/xuong-hinh";
+  const page = doc(path.slice(1) + "/index.html");
+  assert.ok(indexed.has(new URL(path, site).href), path);
+  assert.equal(page.documentElement.lang, lang);
+  assert.equal(page.querySelector("h1")?.textContent, lang === "en" ? "Workshop" : "Xưởng hình");
+  assert.ok(page.querySelector("#root") && page.querySelector('script[type="module"][src]'), path);
+  assert.ok(page.querySelector(`a[href="${path}?khu=thuc-dia&cong-cu=tram-do"]`), path);
+  assert.equal(page.querySelector('link[hreflang="vi"]')?.getAttribute("href"), new URL("/xuong-hinh", site).href);
+  assert.equal(page.querySelector('link[hreflang="en"]')?.getAttribute("href"), new URL("/en/xuong-hinh", site).href);
+  assert.equal(config.rewrites.find((r: { source: string }) => r.source === path)?.destination, path + "/index.html");
+}
 
 // Both language URLs must work without first navigating through the app.
 for (const lang of ["en", "vi"]) {

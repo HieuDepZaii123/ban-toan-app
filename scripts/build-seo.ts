@@ -2,7 +2,7 @@ import { courses } from "../src/content/university/courses.ts";
 import { UNI_TOPICS } from "../src/content/university.ts";
 import katex from "katex";
 import { methodEn } from "../src/methods/methods-en.ts";
-import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { topics, streams, streamName } from "../src/content/catalog.ts";
 import { grade3Bookmarks } from "../src/content/grades/lessons.ts";
@@ -14,6 +14,7 @@ import { sciences } from "../src/science/catalog.ts";
 import { renderSeoHead, resolveSeoSiteUrl, SITE_DESCRIPTION, SITE_TITLE } from "./seo-meta.ts";
 import { staticPolicy } from "./build/scriptPolicy.ts";
 import { ABOUT_FAQ } from "../src/content/about/aboutFaq.ts";
+import { ABOUT_APPLICATIONS } from "../src/content/about/aboutApplications.ts";
 import { ABOUT_DIFFERENCES } from "../src/content/about/aboutDifferences.ts";
 import { ABOUT_STORY } from "../src/content/about/aboutStory.ts";
 import { STORY_PREVIEW } from "../src/home/storyPreview.ts";
@@ -189,6 +190,16 @@ function aboutStory(lang: "vi" | "en"): string {
   return `<section aria-labelledby="about-story"><h2 id="about-story">${escapeHtml(story.title)}</h2>${chapters}<p><strong>${escapeHtml(story.closing)}</strong></p></section>`;
 }
 
+function aboutApplications(lang: "vi" | "en"): string {
+  const later = ABOUT_APPLICATIONS[lang];
+  const chapters = later.chapters.map((chapter) =>
+    `<h3>${escapeHtml(chapter.title)}</h3>${chapter.paragraphs.map(paragraph).join("")}`,
+  ).join("");
+  const benefits = `<ul>${later.benefits.map((text) => `<li>${escapeHtml(text)}</li>`).join("")}</ul>`;
+  const uses = `<ul>${later.uses.map((item) => `<li><a href="${escapeHtml(item.href)}"><strong>${escapeHtml(item.area)}</strong></a>: ${escapeHtml(item.use)}</li>`).join("")}</ul>`;
+  return `<section aria-labelledby="about-later"><h2 id="about-later">${escapeHtml(later.title)}</h2>${paragraph(later.note)}${chapters}</section><section aria-labelledby="about-gains"><h2 id="about-gains">${escapeHtml(later.benefitsTitle)}</h2>${benefits}</section><section aria-labelledby="about-uses"><h2 id="about-uses">${escapeHtml(later.usesTitle)}</h2>${paragraph(later.usesLead)}${uses}</section>`;
+}
+
 function aboutDifferences(lang: "vi" | "en"): string {
   const differences = ABOUT_DIFFERENCES[lang];
   const commonLabel = lang === "vi" ? "Khi học theo cách tách rời:" : "With a fragmented approach:";
@@ -362,6 +373,24 @@ for (const en of [false, true]) {
   });
 }
 
+for (const en of [false, true]) {
+  const path = en ? "/en/xuong-hinh" : "/xuong-hinh";
+  const title = en ? "Workshop" : "Xưởng hình";
+  const lead = en
+    ? "Construct plane and solid figures, trace loci and measure a river or a tree. Explore angle errors and practise with your own readings."
+    : "Dựng hình phẳng và hình không gian, vẽ quỹ tích, đo bề rộng sông và chiều cao cây. Khảo sát sai số góc và luyện tập với số đo của bạn.";
+  const tools = [
+    { href: path + "?khu=thuc-dia&cong-cu=tram-do", label: en ? "Survey station" : "Trạm đo" },
+    { href: path + "?khu=dung-hinh&cong-cu=quy-tich", label: en ? "Loci" : "Quỹ tích" },
+    { href: path + "?khu=khoi&cong-cu=duong-di", label: en ? "Paths on a box" : "Đường đi trên hộp" }
+  ];
+  addPage({
+    path, interactive: true, title: title + " · Bàn Toán", description: lead,
+    body: `<article>${breadcrumb(path, title, en)}<h1>${title}</h1>${paragraph(lead)}${linkList(tools)}</article>`,
+    structuredData: [learningResource(title, path, lead, "Practice", en ? "en" : "vi"), breadcrumbData(path, title)],
+  });
+}
+
 // Trang SPA tĩnh: metadata riêng cho mỗi route, không index trang tìm kiếm.
 const spaPages: Array<{ path: string; title: string; description: string; noindex?: boolean }> = [
   { path: "/nang-cap", title: "Nâng cấp Premium · Bàn Toán", description: "Gói Premium mở toàn bộ tài liệu, tệp tải về và tính năng học tập trên Bàn Toán." },
@@ -373,10 +402,16 @@ const spaPages: Array<{ path: string; title: string; description: string; noinde
   { path: "/on-loi-sai", title: "Góp ý và báo lỗi · Bàn Toán", description: "Gửi phản hồi, báo lỗi hoặc đề xuất cải thiện cho Bàn Toán." },
   { path: "/so-cong-thuc", title: "Sổ công thức Toán · Bàn Toán", description: "Tổng hợp công thức Toán lớp 1–12: đại số, hình học, xác suất, thống kê, hàm số và dữ liệu." },
   { path: "/danh-gia", title: "Đánh giá kiến thức · Bàn Toán", description: "Làm bài đánh giá ngắn để kiểm tra kiến thức và nhận lộ trình học tập phù hợp." },
-  { path: "/xuong-hinh", title: "Xưởng hình · Bàn Toán", description: "Dựng hình phẳng và hình không gian, kéo thả các đỉnh, kiểm tra tính chất và xem chứng minh hình học từng bước." },
+  { path: "/thi-nghiem", title: "Thí nghiệm Toán · Bàn Toán", description: "14 phòng thí nghiệm Toán THPT với 94 thử thách: đặt hình, đoán trước kết quả, kéo thanh trượt rồi kiểm bằng phép tính." },
+  { path: "/tu-duy", title: "Tư duy và sáng tạo · Bàn Toán", description: "Bài toán để nghĩ chứ không chỉ để tính: tìm lỗi sai, tìm phản ví dụ, tự ra đề, thử nhiều cách giải và ước lượng, theo lớp 1–12 và chuyên đề THPT." },
   { path: "/luyen", title: "Luyện tập Toán · Bàn Toán", description: "Bài tập thể hình theo từng chuyên đề, tự động chấm điểm và giải thích lỗi." },
+  { path: "/hom-nay", title: "Hôm nay · Bàn Toán", description: "Vòng học hằng ngày khoảng 20 phút: một bài gợi ý, vài câu tự làm, ôn lại chỗ sai và đếm ngược đến kỳ thi." },
+  { path: "/lop-hoc", title: "Giao bài · Bàn Toán", description: "Giáo viên soạn bài luyện lớp 1–12, gửi đường dẫn cho học sinh và nhận mã kết quả để xem bảng điểm, không cần tài khoản." },
+  { path: "/lam-bai", title: "Làm bài · Bàn Toán", description: "Làm bài thầy cô giao trên Bàn Toán và gửi lại mã kết quả.", noindex: true },
   { path: "/so-loi", title: "Tổ chức sai lầm · Bàn Toán", description: "Xem và phân loại các lỗi hay gặp khi học Toán, với cách khắc phục từng loại." },
   { path: "/gioi-thieu-ban-be", title: "Giới thiệu bạn bè · Bàn Toán", description: "Chia sẻ link giới thiệu Bàn Toán; hoa hồng ghi khi bạn bè trả Premium và được duyệt chi.", noindex: true },
+  { path: "/blog", title: "Blog · Bàn Toán", description: "Đọc bài viết, chia sẻ cách giải và trò chuyện về toán học cùng cộng đồng." },
+  { path: "/en/blog", title: "Blog · Bàn Toán", description: "Read, share and discuss mathematical ideas with fellow learners." },
   { path: "/nghien-cuu", title: "Nghiên cứu Toán · Bàn Toán", description: "Các bài nghiên cứu, mở rộng và ý tưởng toán học cao cấp trên Bàn Toán." },
   { path: "/soan-tai-lieu", title: "Soạn tài liệu · Bàn Toán", description: "Tạo tài liệu học tập tùy chỉnh theo lớp và chuyên đề trên Bàn Toán." },
   { path: "/may-tinh", title: "Máy tính Toán · Bàn Toán", description: "Công cụ tính toán hỗ trợ giải phương trình, hàm số và hình học trên Bàn Toán." },
@@ -384,6 +419,7 @@ const spaPages: Array<{ path: string; title: string; description: string; noinde
 ];
 for (const page of spaPages) {
   addPage({
+    interactive: true,
     path: page.path,
     title: page.title,
     description: page.description,
@@ -399,7 +435,7 @@ addPage({
   path: aboutPath,
   title: "Giới thiệu Bàn Toán · Bàn Toán",
   description: ABOUT_STORY.vi.lead,
-  body: `<article>${breadcrumb(aboutPath, "Giới thiệu")}<h1>Giới thiệu Bàn Toán</h1>${paragraph(ABOUT_STORY.vi.lead)}${aboutStory("vi")}${aboutDifferences("vi")}<section><h2>Câu hỏi thường gặp</h2>${ABOUT_FAQ.map((item) => `<h3>${escapeHtml(plainText(item.q))}</h3>${paragraph(item.a)}`).join("")}</section>${linkList([
+  body: `<article>${breadcrumb(aboutPath, "Giới thiệu")}<h1>Giới thiệu Bàn Toán</h1>${paragraph(ABOUT_STORY.vi.lead)}${aboutStory("vi")}${aboutApplications("vi")}${aboutDifferences("vi")}<section><h2>Câu hỏi thường gặp</h2>${ABOUT_FAQ.map((item) => `<h3>${escapeHtml(plainText(item.q))}</h3>${paragraph(item.a)}`).join("")}</section>${linkList([
     { href: "/kien-thuc", label: "Kiến thức lớp 1–12" },
     { href: "/phuong-phap", label: "Phương pháp giải" },
     { href: "/so-cong-thuc", label: "Sổ công thức" },
@@ -413,7 +449,7 @@ addPage({
   path: englishAbout,
   title: "About Bàn Toán · Bàn Toán",
   description: ABOUT_STORY.en.lead,
-  body: `<article>${breadcrumb(englishAbout, "About", true)}<h1>About Bàn Toán</h1>${paragraph(ABOUT_STORY.en.lead)}${aboutStory("en")}${aboutDifferences("en")}<section><h2>Frequently asked questions</h2>${ABOUT_FAQ.map((item) => `<h3>${escapeHtml(item.qEn)}</h3>${paragraph(item.aEn)}`).join("")}</section>${linkList([
+  body: `<article>${breadcrumb(englishAbout, "About", true)}<h1>About Bàn Toán</h1>${paragraph(ABOUT_STORY.en.lead)}${aboutStory("en")}${aboutApplications("en")}${aboutDifferences("en")}<section><h2>Frequently asked questions</h2>${ABOUT_FAQ.map((item) => `<h3>${escapeHtml(item.qEn)}</h3>${paragraph(item.aEn)}`).join("")}</section>${linkList([
     { href: "/en/kien-thuc", label: "Mathematics by grade" },
     { href: "/en/phuong-phap", label: "Solving methods" },
     { href: aboutPath, label: "Tiếng Việt" },
@@ -612,6 +648,11 @@ for (const topic of topics) {
 }
 
 const template = await readFile(join(dist, "index.html"), "utf8");
+// Lesson pages render formulas at once, so let the browser fetch KaTeX with the app's own code.
+// Other pages (home, Hôm nay, Máy tính…) load it only if they show a formula.
+const katexChunk = (await readdir(join(dist, "assets"))).find((name) => /^katex-[\w-]+\.js$/.test(name));
+const katexPreload = katexChunk ? `<link rel="modulepreload" crossorigin href="/assets/${katexChunk}">` : "";
+const showsFormulas = (path: string) => /^\/(?:t|kien-thuc)\//.test(routePath(path));
 for (const page of pages) {
   const file = page.path === "/"
     ? join(dist, "index.html")
@@ -622,6 +663,7 @@ for (const page of pages) {
   const en = englishHref("/en", vi);
   const paired = pages.some((candidate) => candidate.path === vi) && pages.some((candidate) => candidate.path === en);
   let html = pageHtml(page, template);
+  if (katexPreload && showsFormulas(page.path)) html = html.replace("</head>", `${katexPreload}\n</head>`);
   if (paired) {
     // Keep the interactive About page on direct visits, including its language switch.
     if (english && page.path !== englishAbout && !page.interactive) {

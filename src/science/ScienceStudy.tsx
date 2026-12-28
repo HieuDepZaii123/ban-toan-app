@@ -9,6 +9,7 @@ import { PhysicsConceptsLab } from "./PhysicsConceptsLab.tsx";
 import { Exercise } from "./ScienceExercise.tsx";
 import { ProgrammingDesk } from "./ProgrammingDesk.tsx";
 import { ModelLab } from "./ModelLab.tsx";
+import { ScienceModels } from "./ScienceModels.tsx";
 import { RegressionLab } from "./RegressionLab.tsx";
 import { FinanceGlossary } from "./FinanceGlossary.tsx";
 import { FinanceFormulas } from "./FinanceFormulas.tsx";
@@ -16,12 +17,16 @@ import { useState } from "react";
 import type { ScienceId } from "./catalog.ts";
 import { scienceLessons, type ScienceLayer } from "./lessons.ts";
 import { MathText } from "../ui/MathText.tsx";
+import { CodeTrace } from "./CodeTrace.tsx";
 import { t } from "../lib/text.ts";
 import { useLang } from "../ui/useLang.ts";
 import { FinanceLab } from "./FinanceLab.tsx";
 import { scienceFoundations } from "./scienceFoundations.ts";
 import { EconomicsMathLab } from "./EconomicsMathLab.tsx";
+import { BookFairLab } from "./BookFairLab.tsx";
+import { PositionLab } from "./PositionLab.tsx";
 import { ScienceFieldwork } from "./Fieldwork.tsx";
+import { ScienceChuyenDe } from "./ScienceChuyenDe.tsx";
 
 const LAYERS = [
   ["basic", "Cơ bản", "Foundations"],
@@ -55,7 +60,11 @@ export function ScienceStudy({ id }: { id: ScienceId }) {
           </ul>
         </section>
       ) : null}
-      {id === "kinh-te" && <EconomicsMathLab lang={lang} />}
+      <ScienceModels area={id} lang={lang} />
+      {id === "kinh-te" && <>
+        <EconomicsMathLab lang={lang} />
+        <BookFairLab lang={lang} />
+      </>}
       {id === "vat-ly" && <PhysicsConceptsLab lang={lang} />}
       {id === "vat-ly" && <PricePhysicsBridge lang={lang} />}
       <div className="read-switch" role="tablist" aria-label={uiText(reading.language, "Mức bài", "Lesson level")}>
@@ -71,7 +80,8 @@ export function ScienceStudy({ id }: { id: ScienceId }) {
       {id === "tai-chinh" && <PricePhysicsLab lang={lang} />}
       <LayerBody language={reading.language} key={id + layer} layer={translateLayer(lesson[layer], reading.translate)} lang={lang} />
       {id === "ke-toan" && layer === "adv" && <NotebookLab lang={lang} />}
-      {id === "tai-chinh" ? <><FinanceLab /><RegressionLab /></> : null}
+      {id === "tai-chinh" ? <><FinanceLab /><RegressionLab /><PositionLab lang={lang} /></> : null}
+      <ScienceChuyenDe area={id} lang={lang} />
       <ScienceFieldwork id={id} />
     </section>
   );
@@ -150,7 +160,7 @@ function LayerBody({ layer, lang, language }: { language: ReturnType<typeof useR
         </section>
       )}
       {bits.map((bit) => <p key={bit}><MathText text={bit} /></p>)}
-      {layer.code ? <pre className="code-block">{layer.code}</pre> : null}
+      {layer.code ? <CodeTrace code={layer.code} lang={lang} /> : null}
       {drills.map((drill, i) => (
         <Exercise key={drill.q} drill={drill} lang={lang} number={drills.length > 1 ? i + 1 : undefined} />
       ))}

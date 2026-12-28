@@ -1,25 +1,25 @@
 import type {BoardRequest, BoardResult, LeanScope} from "./boardRequest.ts";
-import type {Relation} from "./symbolic.ts";
-
-export const LEAN_KINDS = [
-  "parallel",
-  "perpendicular",
-  "equal",
-  "half",
-  "collinear",
-  "midpoint",
-  "cyclic",
-  "circle",
-] as const;
-
-export type LeanKind = (typeof LEAN_KINDS)[number];
-export function isLeanKind(kind: Relation): kind is LeanKind {
-  return (LEAN_KINDS as readonly string[]).includes(kind);
-}
+export {LEAN_KINDS, isLeanKind, type LeanKind} from "./boardRequest.ts";
 
 export type LeanResult =
   | {status: "verified" | "rejected"; scope: LeanScope}
   | {status: "catalog" | "invalid" | "busy" | "unavailable"};
+
+// A single, empty request on entering the analysis tool. No background
+// timers and no board data until the user asks for a specific proof.
+let nextPrepare = 0;
+export async function prepareLean() {
+  if (!import.meta.env.PROD || Date.now() < nextPrepare || !navigator.onLine) return;
+  nextPrepare = Date.now() + 10 * 60_000;
+  try {
+    await fetch("/api/board-lean", {
+      method:"POST", headers:{"Content-Type":"application/json","X-Lean-Prepare":"1"},
+      credentials:"omit", cache:"no-store",
+    });
+  } catch {
+    // Optional optimization. A real check always runs independently.
+  }
+}
 
 // makeBoardRequest keeps just the points and links needed by the goal.
 export async function checkBoardLean(request: BoardRequest): Promise<LeanResult> {

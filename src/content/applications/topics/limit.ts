@@ -148,6 +148,28 @@ const bank: Applications = {
       en: ["Let $f(x)=x^2+5$ for $x<2$ and $f(x)=mx+1$ for $x\\ge2$. Find $m$ so the graph is continuous at $x=2$.", "Set the left-hand limit equal to the value of the right branch at the join.", "The left-hand limit is $2^2+5=9$. The right-hand limit and $f(2)$ both equal $2m+1$. Solving $2m+1=9$ gives $m=4$."],
     },
   },
+  "Định lí kẹp và giới hạn của biểu thức dao động": {
+    "Định lí kẹp": {
+      answer: 5,
+      vi: ["Biết $5-2/n\\le u_n\\le 5+1/n$ với mọi $n\\ge1$. Tìm giới hạn của dãy.","Tìm giới hạn của hai biên.","Hai biên đều tiến tới 5 nên định lí kẹp cho giới hạn 5."],
+      en: ["Given $5-2/n\\le u_n\\le 5+1/n$ for all $n\\ge1$, find the limit.","Take the limits of both bounds.","Both bounds approach 5, so the squeeze theorem gives 5."],
+    },
+    "Ước lượng độ lệch": {
+      answer: 21,
+      vi: ["Biết $|u_n-7|\\le4/n$. Từ chỉ số nào cận này bắt đầu bảo đảm sai số nhỏ hơn 0,2?","Dùng bất đẳng thức nghiêm ngặt.","Điều kiện $4/n<0.2$ cho $n>20$, nên chọn 21."],
+      en: ["If $|u_n-7|\\le4/n$, when does this bound first guarantee an error below 0.2?","Use a strict inequality.","We need $4/n<0.2$, so $n>20$ and the first index is 21."],
+    },
+    "Dao động trong một dải hẹp": {
+      answer: 0,
+      vi: ["Tìm giới hạn của $x^2\\sin(5/x)$ khi $x$ tiến về 0.","Chặn trị tuyệt đối của sin.","Giá trị tuyệt đối không quá $x^2$ nên giới hạn là 0."],
+      en: ["Find the limit of $x^2\\sin(5/x)$ as $x$ approaches zero.","Bound the absolute value of sine.","The magnitude is at most $x^2$, so the limit is 0."],
+    },
+    "Hai biên khác nhau": {
+      answer: 4,
+      vi: ["Với $u_n=2(-1)^n$, hiệu giữa giới hạn dãy con chẵn và giới hạn dãy con lẻ bằng bao nhiêu?","Thay chỉ số chẵn rồi chỉ số lẻ.","Hai dãy con có giá trị 2 và $-2$, hiệu là 4. Dãy gốc phân kì."],
+      en: ["For $u_n=2(-1)^n$, subtract the odd subsequence limit from the even one.","Substitute even and odd indices.","The two values are 2 and $-2$, giving a difference of 4. The sequence diverges."],
+    },
+  },
 };
 
 export default bank;

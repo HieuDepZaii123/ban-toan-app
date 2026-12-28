@@ -28,3 +28,17 @@ test("with drill backup turned off on this device, nothing is written", async ()
     localStorage.removeItem("bt-drill-sync");
   }
 });
+
+test("turning off backup before the queued write prevents it", async () => {
+  upsert.mockClear();
+  device.mockReturnValue("browser-123");
+  localStorage.removeItem("bt-drill-sync");
+  try {
+    mirrorDrill({ example: 3 }, 4);
+    localStorage.setItem("bt-drill-sync", "off");
+    await new Promise(resolve => setTimeout(resolve, 0));
+    expect(upsert).not.toHaveBeenCalled();
+  } finally {
+    localStorage.removeItem("bt-drill-sync");
+  }
+});

@@ -5,7 +5,8 @@ export function drillSyncOn(): boolean {
   try {
     return localStorage.getItem(KEY) !== "off";
   } catch {
-    return true;
+    // Without readable storage we cannot verify that backup was permitted.
+    return false;
   }
 }
 

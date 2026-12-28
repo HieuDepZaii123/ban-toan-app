@@ -8,6 +8,8 @@ import { fourPoints, inPlane, linePlane, planeFrom3, planeIntersection, type Pla
 
 import { SpaceReview } from "./ReasoningPanel.tsx";
 import { QuadReview } from "./QuadReview.tsx";
+import { SpacePtolemy } from "./LeanFigureCheck.tsx";
+import { prepareLean } from "./leanCheck.ts";
 import { classifyQuad } from "./quadrilateral.ts";
 import { pyramid } from "./space.ts";
 type Mode = "mp" | "tuyến" | "giao" | "check" | "pyramid";
@@ -77,8 +79,8 @@ export function SolidConstruct() {
       : mode === "check"
         ? t(
             lang,
-            "Chọn hai cặp điểm để xét vectơ, hai đường, đường tròn và chóp tam giác. Thử A, B, C, D. Để phân loại tứ giác, chọn theo thứ tự quanh hình.",
-            "Select two pairs to analyze vectors, lines, a circle and a triangular pyramid. Try A, B, C, D. Pick in boundary order to classify a quadrilateral.",
+            "Chọn bốn điểm để xét Ptolemy, vectơ, đường thẳng, đường tròn và tứ diện. Thử A, B, C, D. Để phân loại tứ giác, chọn theo thứ tự quanh hình.",
+            "Pick four points to check Ptolemy, vectors, lines, a circle and a tetrahedron. Try A, B, C, D. Pick in boundary order to classify a quadrilateral.",
           )
         : mode === "mp"
           ? t(
@@ -281,6 +283,7 @@ export function SolidConstruct() {
             type="button"
             aria-pressed={mode === item}
             onClick={() => {
+              if (item === "check") void prepareLean();
               setMode(item);
               setPractice(null);
               check([]);
@@ -315,6 +318,12 @@ export function SolidConstruct() {
         ))}
       </div>
       <p role="status">{message}</p>
+      {mode === "check" && query.length === 4 && (
+        <section className="spaceResult">
+          <h3>Ptolemy · {query.map(pointName).join(" · ")}</h3>
+          <SpacePtolemy path={query.map(i => ({name:pointName(i), ...points[i]!}))}/>
+        </section>
+      )}
       <SpaceReview mode={mode} f={f} />
       {(mode === "check" || mode === "pyramid") && (
         <>
@@ -528,7 +537,7 @@ export function SolidConstruct() {
           </section>
         ) : (
           <p role="alert">
-            {t(lang, "Mỗi cặp phải gồm hai điểm khác nhau.", "Each pair must contain two different points.")}
+            {t(lang, "Để xét hai đường thẳng, mỗi cặp cần hai điểm khác nhau.", "Each line needs two distinct points.")}
           </p>
         ))}
       {mode !== "check" && (

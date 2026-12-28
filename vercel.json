@@ -1,9 +1,9 @@
 {
-  "buildCommand": "node scripts/prepare-sympy.mjs && node scripts/prepare-lean-bundle.mjs && npm run build",
+  "buildCommand": "node scripts/prepare-sympy.mjs && node scripts/prepare-lean-bundle.mjs --zstd && npm run build",
   "functions": {
     "api/chat.ts": {
       "maxDuration": 60,
-      "includeFiles": "{node_modules/pyodide/**,server/chat/sympy_check.py,server/chat/sympyWorker.mjs,api/lean-core.tar.gz}"
+      "includeFiles": "{node_modules/pyodide/**,server/chat/sympy_check.py,server/chat/sympyWorker.mjs,api/lean-core.tar.zst}"
     }
   },
   "outputDirectory": "dist",
@@ -32,6 +32,15 @@
           "value": "base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src-attr 'none'; worker-src 'self'"
         }
       ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     }
   ],
   "crons": [
@@ -48,6 +57,14 @@
     {
       "source": "/api/health",
       "destination": "/api/chat?do=health"
+    },
+    {
+      "source": "/api/newsletter",
+      "destination": "/api/chat?do=newsletter"
+    },
+    {
+      "source": "/api/blog",
+      "destination": "/api/chat?do=blog"
     },
     {
       "source": "/api/board-lean",
@@ -131,6 +148,42 @@
     },
     {
       "source": "/xuong-hinh",
+      "destination": "/xuong-hinh/index.html"
+    },
+    {
+      "source": "/en/xuong-hinh",
+      "destination": "/en/xuong-hinh/index.html"
+    },
+    {
+      "source": "/thi-nghiem",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/en/thi-nghiem",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tu-duy",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/kien-thuc/:grade/tu-duy",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/en/tu-duy",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/en/kien-thuc/:grade/tu-duy",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/kien-thuc/:grade/dang",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/en/kien-thuc/:grade/dang",
       "destination": "/index.html"
     },
     {
@@ -139,6 +192,18 @@
     },
     {
       "source": "/so-loi",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/hom-nay",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/lop-hoc",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/lam-bai",
       "destination": "/index.html"
     },
     {
@@ -152,6 +217,18 @@
     {
       "source": "/gioi-thieu-ban-be",
       "destination": "/index.html"
+    },
+    {
+      "source": "/huy-nhan-tin",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog",
+      "destination": "/blog/index.html"
+    },
+    {
+      "source": "/en/blog",
+      "destination": "/en/blog/index.html"
     },
     {
       "source": "/nghien-cuu",

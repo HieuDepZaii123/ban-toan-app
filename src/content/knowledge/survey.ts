@@ -46,7 +46,7 @@ export const surveyKnowledge: TopicKnowledge = {
         },
         {
           kind: "tinh-chat", title: "Điểm uốn",
-          text: R`Điểm uốn là điểm mà $y''$ đổi dấu, nơi đồ thị đổi chiều cong. Với hàm bậc ba, điểm uốn là tâm đối xứng của đồ thị và nằm đúng giữa hai điểm cực trị khi có cực trị.`,
+          text: R`Tại điểm uốn, đồ thị đổi chiều cong. Với hàm khả vi quanh điểm đang xét, có thể nhận biết sự thay đổi này khi $f''$ mang hai dấu trái nhau trên hai khoảng sát hai bên. Với hàm bậc ba, điểm uốn là tâm đối xứng của đồ thị.`,
           suy: [
             R`Khi $y''>0$, độ dốc đang tăng nên đồ thị cong ngửa lên như lòng bát. Khi $y''<0$, độ dốc đang giảm nên đồ thị cong úp xuống. Chỗ $y''$ đổi dấu là chỗ đồ thị chuyển từ kiểu cong này sang kiểu kia.`,
             R`Với hàm bậc ba, $y''=6ax+2b$ là biểu thức bậc nhất nên đổi dấu đúng một lần, tại $x=-\frac{b}{3a}$. Vậy hàm bậc ba có đúng một điểm uốn.`,
@@ -54,6 +54,21 @@ export const surveyKnowledge: TopicKnowledge = {
           ],
         },
         { kind: "luu-y", text: R`Đừng bỏ bước giới hạn và tiệm cận. Không có chúng thì bảng biến thiên không cho biết đồ thị đi đến đâu ở hai đầu, và bài vẽ sẽ sai dù cực trị đúng.` },
+        {
+          kind: "cach-lam",
+          title: "Từ độ dốc đến chiều cong",
+          text: R`Trên một khoảng, nếu $f''>0$ thì $f'$ tăng, các tiếp tuyến có độ dốc tăng dần. Nếu $f''<0$ thì độ dốc giảm dần. Khi lập bảng dấu, xét cả nơi $f''$ bằng không hoặc không tồn tại và loại các điểm ngoài miền xác định của $f$.`,
+        },
+        {
+          kind: "vi-du",
+          title: "Một nghiệm chưa đủ",
+          text: R`Với $f(x)=x^4$, ta có $f''(x)=12x^2$. Dù $f''(0)=0$, đạo hàm cấp hai dương ở cả hai phía của $0$ nên đồ thị không đổi chiều cong. Gốc tọa độ là điểm cực tiểu trên đồ thị.`,
+        },
+        {
+          kind: "vi-du",
+          question: R`Tìm điểm uốn của $f(x)=x^3-3x$. Đồ thị có đi xuyên qua tiếp tuyến tại đó không?`,
+          text: R`Ta có $f'(x)=3x^2-3$ và $f''(x)=6x$. Đạo hàm cấp hai đổi từ âm sang dương qua $0$, nên điểm uốn là $(0,0)$. Vì $f'(0)=-3$, tiếp tuyến tại đó là $y=-3x$. Hiệu $f(x)-(-3x)=x^3$ đổi dấu qua $0$, nên đồ thị xuyên qua tiếp tuyến.`,
+        },
       ],
     },
     {
@@ -205,15 +220,20 @@ export const surveyKnowledge: TopicKnowledge = {
         { kind: "cach-lam", title: "Biện luận số nghiệm theo tham số", text: R`Số nghiệm bằng số giao điểm của đồ thị $y=f(x)$ với đường ngang $y=m$. Đọc từ bảng biến thiên: cho $m$ chạy từ thấp lên cao và đếm số lần cắt.` },
         {
           kind: "tinh-chat", title: "Điều kiện tiếp xúc",
-          text: R`Hai đồ thị tiếp xúc nhau tại hoành độ $x_0$ khi hệ $f(x_0)=g(x_0)$ và $f'(x_0)=g'(x_0)$ có nghiệm chung. Khi đó phương trình hoành độ có nghiệm kép tại $x_0$.`,
+          text: R`Hai hàm khả vi có chung tiếp tuyến tại hoành độ $a$ khi và chỉ khi $f(a)=g(a)$ và $f'(a)=g'(a)$. Nếu hiệu $f-g$ là đa thức khác đa thức không thì $a$ là nghiệm bội ít nhất hai của hiệu. Bội có thể lớn hơn hai.`,
           suy: [
             R`Hai đồ thị tiếp xúc nhau tại một điểm nghĩa là chúng có điểm chung và tại đó có chung tiếp tuyến. Có điểm chung tại $x_0$ là $f(x_0)=g(x_0)$.`,
             R`Hai tiếp tuyến cùng đi qua điểm chung nên trùng nhau đúng khi chúng có cùng độ dốc, tức $f'(x_0)=g'(x_0)$.`,
-            R`Về nghiệm kép: đặt $h=f-g$, khi đó $h(x_0)=0$ và $h'(x_0)=0$. Với đa thức, $h(x)=(x-x_0)q(x)$ nên $h'(x)=q(x)+(x-x_0)q'(x)$ và $h'(x_0)=q(x_0)=0$. Vậy $q$ cũng chia hết cho $x-x_0$, và $h$ chứa nhân tử $(x-x_0)^2$.`,
+            R`Xét bội của nghiệm. Đặt $h=f-g$, khi đó $h(x_0)=0$ và $h'(x_0)=0$. Với đa thức, $h(x)=(x-x_0)q(x)$ nên $h'(x)=q(x)+(x-x_0)q'(x)$ và $h'(x_0)=q(x_0)=0$. Vậy $q$ cũng chia hết cho $x-x_0$, và $h$ chứa nhân tử $(x-x_0)^2$.`,
           ],
         },
         { kind: "luu-y", text: R`Khi tách tham số $m$ về một vế để dùng bảng biến thiên, phải giữ nguyên miền của $x$. Mất một điểm của miền sẽ làm sai số nghiệm.` },
         { kind: "vi-du", text: R`Đường thẳng $y=x+m$ và đồ thị $y=\frac{2x+1}{x-1}$ cho phương trình $2x+1=(x+m)(x-1)$, tức $x^2+(m-3)x-m-1=0$. Có $\Delta=(m-1)^2+12>0$ với mọi $m$, và $x=1$ không là nghiệm, nên luôn có hai giao điểm.` },
+        {
+          kind: "vi-du",
+          question: R`Chứng minh $y=x^3+x$ và $y=1$ có đúng một giao điểm bằng định lí giá trị trung gian và định lí Rolle.`,
+          text: R`Đa thức $h(x)=x^3+x-1$ liên tục, có $h(0)=-1$ và $h(1)=1$ nên có nghiệm trong $(0,1)$. Nếu có hai nghiệm phân biệt, định lí Rolle cho một điểm giữa chúng với $h'(c)=0$. Điều này vô lí vì $h'(x)=3x^2+1>0$ trên $\mathbb R$.`,
+        },
       ],
     },
     {
@@ -251,7 +271,7 @@ export const surveyKnowledge: TopicKnowledge = {
     R`Hàm $\frac{ax+b}{cx+d}$ không có cực trị; đơn điệu trên từng khoảng theo dấu của $ad-bc$.`,
     R`Tiệm cận của $\frac{ax+b}{cx+d}$: đứng $x=-\frac{d}{c}$, ngang $y=\frac{a}{c}$.`,
     R`Số nghiệm của $f(x)=m$ là số giao điểm của đồ thị với đường ngang $y=m$.`,
-    R`Tương giao: giải phương trình hoành độ giao điểm; tiếp xúc khi có nghiệm kép.`,
+    R`Hai đồ thị khả vi có chung tiếp tuyến tại một điểm nếu tại đó cả giá trị hàm và đạo hàm tương ứng bằng nhau.`,
     R`Cực đại chỉ là lớn nhất ở lân cận; giá trị lớn nhất trên đoạn so thêm cả đầu mút.`,
   ],
   lienQuan: [
@@ -287,5 +307,12 @@ export const surveyKnowledge: TopicKnowledge = {
     { expr: "simplify(expand((x+m)*(x-1)-(2*x+1))-(x**2+(m-3)*x-m-1))", expect: "0" },
     { expr: "simplify(discriminant(x**2+(m-3)*x-m-1, x)-((m-1)**2+12))", expect: "0" },
     { expr: "simplify(1**2+(m-3)*1-m-1)", expect: "-3" },
+    { expr: "diff(x**4,x,2)", expect: "12*x**2" },
+    { expr: "diff(x**3-3*x,x,2)", expect: "6*x" },
+    { expr: "diff(x**3-3*x,x).subs(x,0)", expect: "-3" },
+    { expr: "(x**3-3*x)-(-3*x)", expect: "x**3" },
+    { expr: "(x**3+x-1).subs(x,0)", expect: "-1" },
+    { expr: "(x**3+x-1).subs(x,1)", expect: "1" },
+    { expr: "diff(x**3+x-1,x)", expect: "3*x**2+1" },
   ],
 };

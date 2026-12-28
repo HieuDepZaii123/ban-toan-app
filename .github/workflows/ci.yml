@@ -13,6 +13,30 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  board-lean:
+    name: Lean board relations and proof catalog
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Prepare the pinned Lean core used in production
+        run: |
+          node scripts/prepare-lean-bundle.mjs
+          mkdir -p "$RUNNER_TEMP/lean"
+          tar -xzf api/lean-core.tar.gz -C "$RUNNER_TEMP/lean"
+      - name: Check native proofs and simulate a missing worker for fallback tests
+        run: |
+          export LEAN_BIN_DIR="$RUNNER_TEMP/lean/bin"
+          export LEAN_PATH="$RUNNER_TEMP/lean/lib/lean"
+          export LD_LIBRARY_PATH="$LEAN_PATH"
+          export LEAN_CORE_ARCHIVE="$RUNNER_TEMP/no-worker.tar.gz"
+          npm run check:board-lean
+
   server:
     name: API (pay, chat, bridge)
     runs-on: ubuntu-latest

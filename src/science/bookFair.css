@@ -1,0 +1,57 @@
+.fair-lab {
+  --fair-tint: color-mix(in srgb, var(--accent) 8%, var(--sheet));
+  max-width: min(68ch, 100%);
+  min-width: 0;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  margin: 2rem 0;
+  color: var(--ink);
+}
+.fair-lab header { border-top: 3px solid var(--accent); padding-top: 1.2rem; }
+.fair-lab #fair-title { scroll-margin-top: 7rem; }
+.fair-lab .fair-kicker { color: var(--accent); font-size: .82rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.fair-lab header h2, .fair-lab article h3 {
+  font: 700 clamp(1.5rem, 4vw, 2rem)/1.23 Georgia, serif;
+  margin: .55rem 0;
+  text-wrap: balance;
+}
+.fair-lab header p { color: var(--muted); margin: .5rem 0 1.1rem; }
+.fair-lab nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); gap: .38rem; scroll-margin-top: 8rem; }
+.fair-lab button {
+  font: inherit; font-size: .93rem; font-weight: 600; cursor: pointer;
+  min-height: 44px; min-width: 0; padding: .5rem .64rem;
+  background: var(--sheet); color: var(--ink); border: 1px solid var(--line);
+  border-radius: .55rem; white-space: normal; line-height: 1.42;
+}
+.fair-lab button[aria-pressed=true], .fair-lab .fair-actions button:first-child { background: var(--accent); color: var(--sheet); border-color: var(--accent); }
+.fair-lab button:hover { border-color: var(--accent); }
+.fair-lab button:disabled { opacity: .55; cursor: default; }
+.fair-lab :is(input, button):focus-visible { outline: 3px solid var(--clay); outline-offset: 3px; }
+.fair-lab article { margin: 1.4rem 0; }
+.fair-lab article p { margin: .82rem 0; }
+.fair-lab article p:last-child { color: var(--clay); font-weight: 600; }
+.fair-board { background: var(--fair-tint); padding: clamp(.8rem, 3vw, 1.4rem); border: 1px solid var(--line); border-radius: .85rem; font-variant-numeric: tabular-nums; }
+.fair-board h4 { font-size: 1.1rem; margin: 0 0 .9rem; line-height: 1.4; }
+.fair-board p { margin: .9rem 0 .4rem; font-size: .95rem; }
+.fair-board small { display: block; color: var(--clay); margin-top: .8rem; }
+.fair-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .6rem 1.2rem; }
+.fair-range { display: grid; align-content: end; min-width: 0; font-size: .94rem; }
+.fair-range span, .fair-board dl div { display: flex; align-items: baseline; justify-content: space-between; gap: .4rem; }
+.fair-range b { color: var(--accent); }
+.fair-range input { width: 100%; min-width: 0; height: 32px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.fair-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .7rem; }
+.fair-lab .fair-order { color: var(--muted); font-size: .88rem; margin: 1rem 0; padding-bottom: .7rem; border-bottom: 1px dashed var(--line); }
+.fair-board svg { display: block; width: min(100%, 28rem); margin: .3rem auto; }
+.fair-board .fair-cloth { max-width: 23rem; }
+.fair-bar { display: grid; grid-template-columns: 1fr auto; font-size: .93rem; gap: .2rem; margin: .7rem 0; }
+.fair-bar div { grid-column: 1 / -1; background: var(--line); border-radius: .3rem; }
+.fair-bar i { height: .65rem; display: block; border-radius: .3rem; }
+.fair-lab .fair-result { font-size: 1.08rem; font-weight: 700; color: var(--accent); }
+.fair-board dl { margin: .7rem 0; font-size: .93rem; }
+.fair-board dl div { border-bottom: 1px solid var(--line); padding: .25rem 0; }
+.fair-board dd { text-align: right; margin: 0; }
+.fair-lab .fair-next { display: block; margin: .8rem 0 0 auto; color: var(--accent); }
+@media (max-width: 460px) {
+  .fair-lab nav { grid-template-columns: 1fr 1fr; }
+  .fair-lab .fair-actions button { width: 100%; }
+}

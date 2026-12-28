@@ -24,11 +24,15 @@ export function mirrorDrill(picks: Record<string, number>, index: number): void 
   // With no per-browser ID there is no private row to update.
   if (!id) return;
   supabase()
-    .then((db) => db.from("ban_toan_drill").upsert({
-      device_id: id,
-      picks,
-      at: index,
-      updated_at: new Date().toISOString(),
-    }))
+    .then((db) => {
+      // The learner may turn backup off while the SDK is loading.
+      if (!drillSyncOn()) return;
+      return db.from("ban_toan_drill").upsert({
+        device_id: id,
+        picks,
+        at: index,
+        updated_at: new Date().toISOString(),
+      });
+    })
     .then(() => undefined, () => undefined);
 }

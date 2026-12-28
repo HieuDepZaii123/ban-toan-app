@@ -16,6 +16,8 @@ import { A } from "../lib/route.tsx";
 import { simulationHref, titleFor, topicSimulations } from "../simulations/catalog.ts";
 import type { CardId } from "../content/cards.ts";
 import { MathText } from "../ui/MathText.tsx";
+import { RealWorldCard } from "../ui/RealWorldCard.tsx";
+import type { RealWorld } from "../content/realWorldCalc.ts";
 import { useLang } from "../ui/useLang.ts";
 
 const KIND_LABEL: Record<KnowKind, string> = {
@@ -88,6 +90,7 @@ export function KnowledgeRead({ topicId }: { topicId: string }) {
   const [loaded, setLoaded] = useState<{ id: string; data: TopicKnowledge | null } | null>(null);
 
   const [practice, setPractice] = useState<{ id: string; bank: Applications }>();
+  const [realWorld, setRealWorld] = useState<{ id: string; of: (title: string) => RealWorld | undefined }>();
 
   useEffect(() => {
     if (!hasKnowledge(topicId)) return;
@@ -100,6 +103,9 @@ export function KnowledgeRead({ topicId }: { topicId: string }) {
     void loadApplications(topicId).then((bank) => {
       if (live) setPractice({ id: topicId, bank });
     }).catch(() => { if (live) setPractice(undefined); });
+    void import("../content/applications/realWorldTopics.ts").then(({ realWorldForSection }) => {
+      if (live) setRealWorld({ id: topicId, of: (title) => realWorldForSection(topicId, title) });
+    }).catch(() => { if (live) setRealWorld(undefined); });
     return () => { live = false; };
   }, [topicId]);
 
@@ -217,7 +223,17 @@ export function KnowledgeRead({ topicId }: { topicId: string }) {
               {t(lang, "Mô phỏng", "Simulate")} · {titleFor(sim, lang)} <span aria-hidden="true">→</span>
             </A>
           )}
-          {section.items.map((item, at) => (
+          {section.items.map((item, at) => item.question ? (
+            <div key={item.question} className="kn-item kn-check">
+              <p><span className="kn-tag">{t(ui, "Tự kiểm", "Self-check")}</span>{" "}
+                <MathText text={item.question} />
+              </p>
+              <details>
+                <summary>{t(ui, "Lời giải", "Solution")}</summary>
+                <p><MathText text={item.text} /></p>
+              </details>
+            </div>
+          ) : (
             <div key={`${at}-${item.title ?? item.kind}`} className={`kn-item kn-${item.kind}`}>
               <p>
                 <span className="kn-tag">{t(ui, KIND_LABEL[item.kind], kindLabel[item.kind])}</span>
@@ -244,6 +260,11 @@ export function KnowledgeRead({ topicId }: { topicId: string }) {
               <ConceptPractice exercise={exerciseFor(index, at)} name={item.title ?? section.title + " · " + (at + 1)} />
             </div>
           ))}
+          {(() => {
+            const original = rawPack?.sections[index]?.title;
+            const example = lang === "vi" && original && realWorld?.id === topicId ? realWorld.of(original) : undefined;
+            return example ? <RealWorldCard example={example} id={`thuc-te-${index + 1}`} level={3} reveal="Xem cách dùng kiến thức của mục" /> : null;
+          })()}
         </details>
       ))}
       <div className="kn-recap">

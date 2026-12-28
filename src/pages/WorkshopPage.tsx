@@ -4,6 +4,7 @@ import { PageFrame } from "../ui/PageFrame.tsx";
 import { useRoute } from "../lib/useRoute.ts";
 import { useLang } from "../ui/useLang.ts";
 import "../workshop/navigation.css";
+import { WorkshopNav } from "../workshop/WorkshopNav.tsx";
 import "../workshop/studio.css";
 import { BoardContext, TriangleLesson, type Triangle } from "../workshop/TriangleBridge.tsx";
 import { StudyDesk, StudySurface } from "../workshop/FigureStudy.tsx";
@@ -18,6 +19,25 @@ const CircleTask = lazy(() => import("../workshop/CircleTask.tsx").then(m => ({ 
 const CubeLab = lazy(() => import("../workshop/CubeLab.tsx").then(m => ({ default: m.CubeLab })));
 const Composite = lazy(() => import("../workshop/Composite.tsx").then(m => ({ default: m.Composite })));
 const SolidConstruct = lazy(() => import("../workshop/SolidConstruct.tsx").then(m => ({ default: m.SolidConstruct })));
+const SymmetryStudio = lazy(() => import("../workshop/SymmetryStudio.tsx").then(m => ({ default: m.SymmetryStudio })));
+const TriangleSolver = lazy(() => import("../workshop/TriangleSolver.tsx").then(m => ({ default: m.TriangleSolver })));
+const CircleSolver = lazy(() => import("../workshop/CircleSolver.tsx").then(m => ({ default: m.CircleSolver })));
+const QuadSolver = lazy(() => import("../workshop/QuadSolver.tsx").then(m => ({ default: m.QuadSolver })));
+const CoordSolver = lazy(() => import("../workshop/CoordSolver.tsx").then(m => ({ default: m.CoordSolver })));
+const SolidSolver = lazy(() => import("../workshop/SolidSolver.tsx").then(m => ({ default: m.SolidSolver })));
+const RoundSolver = lazy(() => import("../workshop/RoundSolver.tsx").then(m => ({ default: m.RoundSolver })));
+const ProblemMap = lazy(() => import("../workshop/ProblemMap.tsx").then(m => ({ default: m.ProblemMap })));
+const VectorTool = lazy(() => import("../workshop/VectorTool.tsx").then(m => ({ default: m.VectorTool })));
+const IntegralArea = lazy(() => import("../workshop/IntegralArea.tsx").then(m => ({ default: m.IntegralArea })));
+const PlaneEquations = lazy(() => import("../workshop/PlaneEquations.tsx").then(m => ({ default: m.PlaneEquations })));
+const SpaceEquations = lazy(() => import("../workshop/SpaceEquations.tsx").then(m => ({ default: m.SpaceEquations })));
+const OxyzSolver = lazy(() => import("../workshop/OxyzSolver.tsx").then(m => ({ default: m.OxyzSolver })));
+const Challenges = lazy(() => import("../workshop/Challenges.tsx").then(m => ({ default: m.Challenges })));
+
+const Locus = lazy(() => import("../workshop/Locus.tsx"));
+const SurfaceRoute = lazy(() => import("../workshop/SurfaceRoute.tsx"));
+const OrderLab = lazy(() => import("../workshop/OrderLab.tsx"));
+const SurveyLab = lazy(() => import("../workshop/SurveyLab.tsx"));
 
 const areas = [
   {
@@ -27,6 +47,8 @@ const areas = [
     tools: [
       { label: ["Mặt phẳng 2D", "Plane"], id: "mat-phang", View: PlaneShop },
       { label: ["Hình phức hợp", "Composite figure"], id: "phuc-hop", View: Composite },
+      { label: ["Quỹ tích", "Loci"], id: "quy-tich", View: Locus },
+      { label: ["Ghép phép biến hình", "Compose transformations"], id: "bien-hinh", View: OrderLab },
       { label: ["Không gian 3D", "Space"], id: "khong-gian", View: SolidConstruct },
     ],
   },
@@ -44,6 +66,7 @@ const areas = [
         id: "da-dien", View: Studio,
       },
       { label: ["Khối tròn xoay", "Round solids"], id: "tron-xoay", View: RoundLab },
+      { label: ["Đường đi trên hộp", "Paths on a box"], id: "duong-di", View: SurfaceRoute },
       { label: ["Khám phá lập phương", "Cube lab"], id: "lap-phuong", View: CubeLab },
     ],
   },
@@ -58,11 +81,43 @@ const areas = [
     icon: "M4 8V4h12v4M4 8v13h13v-3M9 16l1-4L20 2l3 3L13 15ZM17 5l3 3",
     label: ["Bài tập", "Practice"],
     tools: [
+      { label: ["Bản đồ dạng bài", "Problem map"], id: "dang-bai", View: ProblemMap },
+      { label: ["Giải tam giác", "Solve a triangle"], id: "giai-tam-giac", View: TriangleSolver },
+      { label: ["Dây cung và hình quạt", "Chords and sectors"], id: "day-cung", View: CircleSolver },
+      { label: ["Tứ giác đặc biệt", "Special quadrilaterals"], id: "tu-giac", View: QuadSolver },
+      { label: ["Vectơ", "Vectors"], id: "vecto", View: VectorTool },
+      { label: ["Tọa độ Oxy", "Coordinates"], id: "toa-do", View: CoordSolver },
+      { label: ["Phương trình Oxy", "Equations in the plane"], id: "phuong-trinh-oxy", View: PlaneEquations },
+      { label: ["Tọa độ Oxyz", "Coordinates in space"], id: "oxyz", View: OxyzSolver },
+      { label: ["Phương trình Oxyz", "Equations in space"], id: "phuong-trinh-oxyz", View: SpaceEquations },
+      { label: ["Hình chóp, lăng trụ", "Pyramids and prisms"], id: "chop-lang-tru", View: SolidSolver },
+      { label: ["Nón, trụ, cầu", "Cones, cylinders, spheres"], id: "non-tru-cau", View: RoundSolver },
+      { label: ["Tích phân: diện tích, thể tích", "Integrals: area, volume"], id: "tich-phan", View: IntegralArea },
       { label: ["Đường tròn ngoại tiếp", "Circumcircle"], id: "ngoai-tiep", View: CircleTask },
       { label: ["Các tâm tam giác", "Triangle centers"], id: "tam-giac", View: Centers },
+      { label: ["Thử thách thước và compa", "Ruler and compass"], id: "thu-thach", View: Challenges },
     ],
   },
+  {
+    id: "sang-tao",
+    icon: "M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4",
+    label: ["Sáng tạo", "Create"],
+    tools: [{ label: ["Hoa văn đối xứng", "Symmetry patterns"], id: "hoa-van", View: SymmetryStudio }],
+  },
+  {
+    id: "thuc-dia",
+    icon: "M2 19H22M4 19L12 5L20 19M12 5V19M8 10H16M2 4H6V8",
+    label: ["Thực địa", "Fieldwork"],
+    tools: [{ label: ["Trạm đo", "Survey station"], id: "tram-do", View: SurveyLab }],
+  },
 ] as const;
+
+const catalog = areas.flatMap((group,i) => group.tools.map(({id,label},j) => ({
+  id,label,group:group.label,i,j,
+  icon:id==="quy-tich"?"M2 12a10 6 0 1 0 20 0 10 6 0 1 0-20 0 M6 11v2 M18 11v2":
+    id==="duong-di"?"M2 6l10-4 10 4v12l-10 4-10-4zM2 6l10 4 10-4M12 10v12M2 18l10-3 10-9":
+    id==="bien-hinh"?"M3 20V9l9 11zM12 4h9v11zM3 5h5m-2-2 2 2-2 2":group.icon
+})));
 
 export function WorkshopPage() {
   const lang = useLang();
@@ -88,57 +143,32 @@ export function WorkshopPage() {
   }
   const current = areas[area]!;
   const [triangle,publish] = useState<Triangle>(null);
-  const label = ([vi, en]: readonly [string, string]) => t(lang, vi, en);
+  const activeId = current.tools[active]!.id;
   return (
     <PageFrame
       kicker={null}
       title={t(lang, "Xưởng hình", "Workshop")}
     >
-      <div className="workshopNav">
-        <div className="read-switch workshopTools" role="group" aria-label={t(lang, "Công cụ Xưởng hình", "Workshop tools")}>
-          {areas.map((item, i) => item.tools.map((tool, j) => (
-            <button
-              type="button"
-              key={tool.id}
-              aria-pressed={area === i && active === j}
-              onClick={() => select(i, j)}
-            >
-              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-                <path d={item.icon} />
-              </svg>
-              {label(tool.label)}
-            </button>
-          )))}
-        </div>
-        <select
-          aria-label={t(lang, "Chọn công cụ", "Choose tool")}
-          value={current.tools[active]!.id}
-          onChange={event => {
-            const id = event.currentTarget.value;
-            const i = areas.findIndex(item => item.tools.some(tool => tool.id === id));
-            if (i >= 0) select(i, areas[i]!.tools.findIndex(tool => tool.id === id));
-          }}
-        >
-          {areas.map(item => item.tools.map(tool => (
-            <option key={tool.id} value={tool.id}>{label(tool.label)}</option>
-          )))}
-        </select>
-      </div>
+      <WorkshopNav tools={catalog} id={activeId} lang={lang} select={target=>{
+        const tool=catalog.find(entry=>entry.id===target);
+        if(tool) select(tool.i,tool.j);
+      }}/>
+      <div id="wbActive" tabIndex={-1} role="region" aria-label={current.tools[active]!.label[lang==="vi"?0:1]}>
       <StudyDesk>
       <BoardContext.Provider value={{triangle,publish}}>
       {areas.map((item, i) =>
         item.tools.map(({ View, id }, j) => (area === i && active === j) || visited.has(id) ? (
           <StudySurface key={id} id={id} visible={area === i && active === j}>
-              {(item.id === "dinh-ly" || item.id === "bai-tap") && <TriangleLesson />}
+              {(item.id === "dinh-ly" || (item.id === "bai-tap" && id !== "thu-thach" && id !== "dang-bai")) && <TriangleLesson />}
               <Suspense fallback={<p role="status">{t(lang, "Đang mở công cụ…", "Opening tool…")}</p>}>
-                <View />
+                <View lang={lang} />
               </Suspense>
           </StudySurface>
         ) : null),
       )}
       </BoardContext.Provider>
       </StudyDesk>
+      </div>
     </PageFrame>
   );
 }

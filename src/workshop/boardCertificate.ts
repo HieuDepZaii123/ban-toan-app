@@ -378,6 +378,20 @@ class Construction {
 const finish = "\n#print axioms boardGoal\n";
 export function boardSource(request: BoardRequest): Certificate {
   const {kind,path,links,roots} = prepareBoard(request);
+  if (kind === "ptolemy" && path[0]!.z !== undefined) {
+    // ptolemy3D in lean/Ptolemy.lean. Give Lean the coordinates, not
+    // precomputed distances, and retain the sign before squaring.
+    const xyz = integers(path.flatMap(p => [p.x,p.y,p.z!]));
+    const point = (i:number,k:number) => "(" + xyz[3*i+k] + " : Int)";
+    const d = (i:number,j:number) => "(" + [0,1,2].map(k =>
+      "(" + point(i,k) + " - " + point(j,k) + ")^2").join(" + ") + ")";
+    const source = `theorem boardGoal :
+  let s := ${d(0,1)} * ${d(2,3)}
+  let t := ${d(0,3)} * ${d(1,2)}
+  let q := ${d(0,2)} * ${d(1,3)} - s - t
+  q^2 = 4*s*t ∧ 0 ≤ q := by decide +kernel` + finish;
+    return {scope:"snapshot", variables:{}, source};
+  }
   if (!links.length) {
     const ints = integers(path.flatMap(p => [p.x,p.y]));
     const coords = path.map((_,j) => pair(i => "(" + ints[2*j+i] + " : Int)"));
@@ -386,10 +400,6 @@ export function boardSource(request: BoardRequest): Certificate {
     return {scope:"snapshot", variables:{},
       source: "theorem boardGoal :\n  " + goal + " := by decide +kernel" + finish};
   }
-  // Ptolemy needs the convex order of the four points; an unordered field
-  // admits crossing orders where the other product is the sum. Only the
-  // exact-coordinate snapshot path can check that order condition.
-  if (kind === "ptolemy") throw new BoardError("unsupported");
   const model = new Construction();
   const required = new Set([...path.map(p => p.name), ...links.flatMap(link => link.anchors)]);
   const frame = roots.length >= 2 ? roots.slice(0,2) : [];

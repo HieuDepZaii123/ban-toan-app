@@ -15,7 +15,9 @@ test("Vietnamese entries support retry, independent hints, solutions and equival
   renderAt("/t/quadratic", <KnowledgeRead topicId="quadratic" />);
   const toggle = await screen.findByRole("button", { name: /Bài tập vận dụng · Hàm số bậc hai/ }, { timeout: 10000 });
   fireEvent.click(toggle);
-  const form = within(screen.getByRole("form"));
+  // The section also holds a real-world example with its own answer form, so stay inside this practice.
+  const practice = within(toggle.closest(".concept-practice") as HTMLElement);
+  const form = within(practice.getByRole("form"));
   const answer = form.getByRole("textbox");
   const submit = () => fireEvent.click(form.getByText("Kiểm tra"));
   expect(form.queryByText(/Cần/)).toBeNull();
@@ -34,9 +36,9 @@ test("Vietnamese entries support retry, independent hints, solutions and equival
   expect(form.getByText("Ẩn lời giải")).toBeVisible();
   fireEvent.click(toggle);
   fireEvent.click(toggle);
-  expect(screen.getByRole("textbox")).toHaveValue("6 / 2");
-  fireEvent.click(screen.getByText("Làm lại"));
-  expect(screen.getByRole("textbox")).toHaveValue("");
+  expect(practice.getByRole("textbox")).toHaveValue("6 / 2");
+  fireEvent.click(practice.getByText("Làm lại"));
+  expect(practice.getByRole("textbox")).toHaveValue("");
   expect(screen.queryByText("Ẩn lời giải")).toBeNull();
 });
 
@@ -52,7 +54,8 @@ test("English distributions loads its reading and a practice question under Bino
 
 test("science choices are scoped to their own concepts", () => {
   setLang("vi");
-  render(<ScienceStudy id="sinh-hoc" />);
+  // The science page now holds lesson links, so it renders inside the router as in the app.
+  renderAt("/khoa-hoc/sinh-hoc", <ScienceStudy id="sinh-hoc" />);
   fireEvent.click(screen.getByRole("button", { name: /Bài tập vận dụng · Tế bào/ }));
   fireEvent.click(screen.getByRole("button", { name: /Bài tập vận dụng · Màng tế bào/ }));
   const [one, two] = screen.getAllByRole("radiogroup");

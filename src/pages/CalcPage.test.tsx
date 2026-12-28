@@ -89,3 +89,17 @@ for (const en of [false, true]) {
     }
   });
 }
+
+test("advanced calculator solves a quadratic and keeps the basic keypad separate", () => {
+  localStorage.clear();
+  const view = renderAt("/may-tinh", <CalcPage />);
+  fireEvent.click(view.getByRole("button", {name: "Phương trình, thống kê và giải tích"}));
+  expect(view.container.querySelector("#may-tinh-nang-cao")).toBeTruthy();
+  fireEvent.click(view.getByRole("tab", {name: "Phương trình"}));
+  const out = view.container.querySelector(".calc-out")!;
+  expect(out.textContent).toMatch(/2/);
+  expect(out.textContent).toMatch(/3/);
+  fireEvent.click(view.getByRole("button", {name: "Máy tính và đồ thị"}));
+  expect(view.container.querySelector("#may-tinh-nang-cao")).toBeNull();
+  expect(view.container.querySelector("#may-tinh input")).toBeTruthy();
+});

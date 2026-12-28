@@ -2,13 +2,16 @@ import {afterEach, expect, test, vi} from "vitest";
 import {fireEvent, render, screen} from "@testing-library/react";
 import {setLang} from "../lib/store.ts";
 import {BoardProof} from "./FreeFigure.tsx";
+import {SolidConstruct} from "./SolidConstruct.tsx";
 import {FigureProof} from "./FigureProof.tsx";
 import {LeanFigureCheck} from "./LeanFigureCheck.tsx";
 import {makeBoardRequest, prepareBoard} from "./boardRequest.ts";
-import {checkBoardLean} from "./leanCheck.ts";
+import {checkBoardLean, isLeanKind, prepareLean} from "./leanCheck.ts";
+import {relations} from "./symbolic.ts";
 import type {Named, FigureLink} from "./linkedFigures.ts";
 
 afterEach(() => {
+  vi.unstubAllEnvs();
   vi.unstubAllGlobals();
 });
 
@@ -25,6 +28,91 @@ function mockLean(result: unknown, ok = true) {
   vi.stubGlobal("fetch", fetch);
   return fetch;
 }
+
+test("3D Ptolemy keeps heights, handles repeated points and resets stale results", async () => {
+  setLang("en");
+  const fetch = mockLean({scope:"snapshot",verified:false});
+  render(<SolidConstruct/>);
+  fireEvent.click(screen.getByRole("button",{name:"Analyze four points"}));
+  const pick = (name:string) => fireEvent.click(screen.getByRole("button",{name:new RegExp("^"+name+" ")}));
+  for (const label of "ABCD") pick(label);
+  expect(screen.getByText("AC·BD < AB·CD + AD·BC")).toBeTruthy();
+  fireEvent.click(screen.getByRole("button",{name:"Verify with Lean 4"}));
+  expect(await screen.findByText(/inequality still holds/)).toBeTruthy();
+  const [,init] = fetch.mock.calls[0] as unknown as [string,RequestInit];
+  expect(JSON.parse(String(init.body)).path[3]).toEqual({name:"D",x:0,y:0,z:2});
+  for (const label of "AABC") pick(label);
+  expect(screen.queryByText(/inequality still holds/)).toBeNull();
+  expect(screen.getByText("AB·AC = AA·BC + AC·AB")).toBeTruthy();
+  fireEvent.click(screen.getByRole("button",{name:"Square example"}));
+  expect(screen.getByText(/At the stored coordinates/).textContent).toContain(" = ");
+});
+
+test("preparing Lean sends no points, is throttled and does not replace verification", async () => {
+  vi.stubEnv("PROD",true);
+  const fetch = mockLean({scope:"snapshot",verified:true});
+  await prepareLean();
+  await prepareLean();
+  expect(fetch).toHaveBeenCalledTimes(1);
+  const [, init] = fetch.mock.calls[0] as unknown as [string,RequestInit];
+  expect(init.body).toBeUndefined();
+  expect(init.headers).toMatchObject({"X-Lean-Prepare":"1"});
+  expect(await checkBoardLean(makeBoardRequest("midpoint",points,[]))).toEqual({scope:"snapshot",status:"verified"});
+  expect(fetch).toHaveBeenCalledTimes(2);
+});
+
+test("offers Lean for all 34 board relations", () => {
+  const kinds = Object.keys(relations);
+  expect(kinds).toHaveLength(34);
+  expect(kinds.filter(kind => !isLeanKind(kind))).toEqual([]);
+});
+
+test("Ptolemy keeps the construction and states the order condition", async () => {
+  setLang("en");
+  const fetch = mockLean({scope:"construction", verified:true});
+  const corners = [...points.slice(0,2), {name:"C",x:4,y:-4}, {name:"D",x:0,y:-4}];
+  const square: FigureLink = {shape:"square", anchors:["A","B"], outputs:{C:"C",D:"D"}, sides:4};
+  render(<LeanFigureCheck kind="ptolemy" path={corners} links={[square]}/>);
+  expect(screen.getByText(/inequality for any four points/)).toBeTruthy();
+  fireEvent.click(screen.getByRole("button", {name:"Verify with Lean 4"}));
+  expect(await screen.findByText(/while this convex order is preserved/)).toBeTruthy();
+  const [, init] = fetch.mock.calls[0] as unknown as [string, RequestInit];
+  expect(JSON.parse(String(init.body))).toEqual(makeBoardRequest("ptolemy",corners,[square]));
+  const toggle = screen.getByRole("checkbox", {name:"Check current coordinates only"});
+  fireEvent.click(toggle);
+  expect(screen.queryByText(/while this convex order is preserved/)).toBeNull();
+  const snapshot = mockLean({scope:"snapshot", verified:true});
+  fireEvent.click(screen.getByRole("button", {name:"Verify with Lean 4"}));
+  expect(await screen.findByText(/verified equality at the current coordinates/)).toBeTruthy();
+  const [, next] = snapshot.mock.calls[0] as unknown as [string, RequestInit];
+  expect(JSON.parse(String(next.body))).toEqual({kind:"ptolemy",path:corners,links:[]});
+  fireEvent.click(toggle);
+  expect(screen.queryByText(/verified equality at the current coordinates/)).toBeNull();
+});
+
+test("crossed Ptolemy order checks only exact equality and preserves the inequality", async () => {
+  setLang("en");
+  const fetch = mockLean({scope:"snapshot",verified:false});
+  const crossed = [points[0]!,{name:"C",x:4,y:-4},points[1]!,{name:"D",x:0,y:-4}];
+  render(<LeanFigureCheck kind="ptolemy" path={crossed}
+    links={[{shape:"square",anchors:["A","B"],outputs:{C:"C",D:"D"},sides:4}]}/>);
+  expect(screen.getByText("AB·CD ≤ AC·BD + AD·CB")).toBeTruthy();
+  expect(screen.getByText("AB·CD < AC·BD + AD·CB")).toBeTruthy();
+  fireEvent.click(screen.getByRole("button",{name:"Verify with Lean 4"}));
+  expect(await screen.findByText(/inequality still holds/)).toBeTruthy();
+  const [, init] = fetch.mock.calls[0] as unknown as [string, RequestInit];
+  expect(JSON.parse(String(init.body))).toEqual({kind:"ptolemy",path:crossed,links:[]});
+});
+
+test("Ptolemy on a collinear board bypasses the convex-only classical proof", async () => {
+  setLang("en");
+  const path = [points[0]!,points[2]!,points[1]!,{name:"D",x:6,y:0}];
+  render(<BoardProof board={{points:path,links:[],selected:path.map(p=>p.name)}}/>);
+  fireEvent.click(screen.getByText("Reason from board constructions"));
+  fireEvent.change(await screen.findByLabelText("Relation to check"), {target:{value:"ptolemy"}});
+  expect(await screen.findByText("AB·MD = AM·BD + AD·MB")).toBeTruthy();
+  expect(screen.getByRole("button",{name:"Verify with Lean 4"})).toBeTruthy();
+});
 
 test("verifies a midpoint from construction with the local Lean endpoint", async () => {
   setLang("en");

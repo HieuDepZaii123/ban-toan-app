@@ -116,6 +116,29 @@ export const derivativeKnowledge: TopicKnowledge = {
         },
         { kind: "luu-y", text: R`Công thức $(x^n)'=nx^{n-1}$ chỉ dùng khi số mũ là hằng số. Với hàm mũ $2^x$ biến nằm ở số mũ, đạo hàm là $2^x\ln 2$ chứ không phải $x\cdot 2^{x-1}$.` },
         { kind: "vi-du", text: R`$(x^5)'=5x^4$, $(3\sqrt{x})'=\frac{3}{2\sqrt{x}}$ và $(\sin x+e^x)'=\cos x+e^x$. Đạo hàm của một tổng là tổng các đạo hàm.` },
+        {
+          kind: "dinh-ly",
+          title: "Đạo hàm của hàm ngược",
+          text: R`Cho $f$ liên tục và đơn điệu nghiêm ngặt trên một khoảng mở chứa $a$. Nếu $f$ khả vi tại $a$ và $f'(a)\ne0$ thì với $b=f(a)$ ta có $(f^{-1})'(b)=1/f'(a)$. Hai đồ thị đối xứng qua $y=x$ nên vai trò của độ tăng theo hai trục đổi chỗ.`,
+          suy: [
+            R`Đặt $y=f(x)$ và $b=f(a)$. Vì hàm liên tục và đơn điệu nghiêm ngặt, ảnh của hai điểm hai bên $a$ kẹp một khoảng quanh $b$. Do đó $y\to b$ kéo theo $x\to a$.`,
+            R`Với $y\ne b$, thương sai phân của hàm ngược là $(x-a)/(f(x)-f(a))$. Lấy nghịch đảo giới hạn của thương sai phân gốc được $1/f'(a)$ vì $f'(a)\ne0$.`,
+          ],
+          suyKhac: [{ cach: "Tuyến tính hóa quanh điểm gốc", buoc: [
+            R`Viết $k=f(a+h)-f(a)=mh+r(h)$ với $m=f'(a)\ne0$ và $r(h)=o(h)$. Khi $k\to0$, tính liên tục của hàm ngược cho $h\to0$.`,
+            R`Với $h$ đủ nhỏ, $|r(h)|\le |mh|/2$ nên $|h|\le2|k|/|m|$. Do đó $r(h)=o(k)$ và $h=k/m+o(k)$, tức hệ số tuyến tính của hàm ngược là $1/m$.`,
+          ] }],
+        },
+        {
+          kind: "vi-du",
+          title: "Tìm điểm gốc trước khi lấy nghịch đảo",
+          text: R`Với $f(x)=x^3$, ta có $f(2)=8$ và $f'(2)=12$. Vì thế đạo hàm của hàm căn bậc ba tại $8$ là $1/12$. Tại $0$, thương sai phân $\sqrt[3]{h}/h=1/|h|^{2/3}$ với $h\ne0$ tăng vô hạn khi $h\to0$, nên không có đạo hàm hữu hạn.`,
+        },
+        {
+          kind: "vi-du",
+          question: R`Cho $f(x)=x^3+x$. Tính $(f^{-1})'(2)$ mà không giải phương trình bậc ba tổng quát.`,
+          text: R`Trên $\mathbb R$, hàm $f$ liên tục và đồng biến vì $f'(x)=3x^2+1>0$. Từ $f(1)=2$ và $f'(1)=4$ suy ra $(f^{-1})'(2)=1/4$. Thay $2$ thẳng vào đạo hàm của hàm gốc sẽ chọn sai điểm.`,
+        },
       ],
     },
     {
@@ -210,6 +233,21 @@ export const derivativeKnowledge: TopicKnowledge = {
         { kind: "luu-y", text: R`Phân biệt «tiếp tuyến tại điểm $A$» với «tiếp tuyến đi qua điểm $A$». Trường hợp sau, $A$ có thể không là tiếp điểm và có thể không nằm trên đồ thị.` },
         { kind: "vi-du", text: R`Với $y=x^3-3x$ tại $x=2$: $f(2)=2$, $f'(x)=3x^2-3$ nên $f'(2)=9$, và tiếp tuyến là $y=9(x-2)+2=9x-16$.` },
         { kind: "vi-du", text: R`Tiếp tuyến của $y=x^2$ song song với đường thẳng $y=4x+1$ có hệ số góc $4$. Giải $2x=4$ được $x=2$, tiếp điểm là $(2;4)$ và tiếp tuyến là $y=4(x-2)+4=4x-4$.` },
+        {
+          kind: "dinh-ly",
+          title: "Định lí giá trị trung bình Lagrange",
+          text: R`Nếu $a<b$, hàm $f$ liên tục trên $[a,b]$ và khả vi trên $(a,b)$ thì tồn tại $c\in(a,b)$ sao cho $f'(c)=\frac{f(b)-f(a)}{b-a}$. Tiếp tuyến tại đó có cùng hệ số góc với cát tuyến qua hai đầu mút. Khi $f(a)=f(b)$ ta được định lí Rolle với $f'(c)=0$.`,
+          suy: [
+            R`Đặt $m=(f(b)-f(a))/(b-a)$ và $g(x)=f(x)-m(x-a)$. Hàm này liên tục trên đoạn, khả vi trong khoảng và $g(a)=g(b)$.`,
+            R`Nếu $g$ hằng thì mọi điểm trong khoảng đều có $g'=0$. Nếu không, một giá trị lớn nhất hoặc nhỏ nhất của $g$ đạt tại điểm trong $c$ vì hai giá trị biên bằng nhau. Theo định lí Fermat, $g'(c)=0$.`,
+            R`Suy ra $f'(c)=m$. Khi hai đầu cùng độ cao, ta có $m=0$, đúng như kết luận của Rolle.`,
+          ],
+          suyKhac: [{ cach: "Dùng tính chất trung gian của đạo hàm", buoc: [
+            R`Gọi $m$ là hệ số góc cát tuyến. Nếu đạo hàm không nhận giá trị $m$ thì theo định lí Darboux, nó luôn lớn hơn hoặc luôn nhỏ hơn $m$ trong khoảng.`,
+            R`Khi $f'>m$, đặt $g(x)=f(x)-mx$. Vì $g'>0$, giá trị ngay bên phải mỗi điểm trong lớn hơn giá trị tại điểm đó. Cực đại trên đoạn chỉ có thể ở biên. Do $g(a)=g(b)$, cực đại ở cả hai biên.`,
+            R`Khi đó hoặc $g$ hằng, hoặc cực tiểu đạt trong khoảng. Cả hai đều mâu thuẫn với $g'>0$. Trường hợp $f'<m$ áp dụng cùng lập luận cho $-f$.`,
+          ] }],
+        },
       ],
     },
     {
@@ -344,5 +382,10 @@ export const derivativeKnowledge: TopicKnowledge = {
     { expr: "diff(x*(12-2*x)**2, x)", expect: "(12-2*x)*(12-6*x)" },
     { expr: "2*(12-2*2)**2", expect: "128" },
     { expr: "diff(100+2*q+Rational(1,100)*q**2, q).subs(q,100)", expect: "4" },
+    { expr: "diff(x**3,x).subs(x,2)", expect: "12" },
+    { expr: "limit(real_root(x,3)/x,x,0,'+')", expect: "oo" },
+    { expr: "limit(real_root(x,3)/x,x,0,'-')", expect: "oo" },
+    { expr: "(x**3+x).subs(x,1)", expect: "2" },
+    { expr: "1/diff(x**3+x,x).subs(x,1)", expect: "Rational(1,4)" },
   ],
 };

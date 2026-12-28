@@ -67,6 +67,13 @@ export async function disableParentMode(pin: string): Promise<boolean> {
   return true;
 }
 
+/** Checks the PIN without changing anything. With parent mode off there is nothing to check. */
+export async function verifyParentPin(pin: string): Promise<boolean> {
+  const saved = read();
+  if (!saved) return true;
+  return (await hashPin(pin, saved.salt)) === saved.hash;
+}
+
 export function useParentMode(): boolean {
   const [on, setOn] = useState(parentModeOn);
   useEffect(() => {

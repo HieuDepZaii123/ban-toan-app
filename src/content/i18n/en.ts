@@ -4,8 +4,10 @@ import type { TopicKnowledge } from "../knowledge/types.ts";
 /** A Vietnamese string mapped to its English edition. Keys are the original text, so a missing key simply keeps Vietnamese. */
 export type EnDict = Record<string, string>;
 
+const YES_NO_EN: Record<string, string> = { "Có.": "Yes.", "Không.": "No." };
+
 export function enText(dict: EnDict | null | undefined, value: string): string {
-  return dict?.[value] ?? value;
+  return dict?.[value] ?? YES_NO_EN[value] ?? value;
 }
 
 function titleOf(dict: EnDict | null | undefined, item: { title: string; titleEn?: string }): string {
@@ -39,7 +41,9 @@ function drill(dict: EnDict, item: GradeDrill): GradeDrill {
     ...(item.hints ? { hints: item.hints.map((hint) => enText(dict, hint)) } : {}),
     ...(item.ask?.kind === "choice"
       ? { ask: { ...item.ask, options: item.ask.options.map((option) => enText(dict, option)) } }
-      : {}),
+      : item.ask?.kind === "truefalse"
+        ? { ask: { ...item.ask, statements: item.ask.statements.map((statement) => enText(dict, statement)) } }
+        : {}),
   };
 }
 
@@ -80,6 +84,7 @@ export function localizeKnowledge(pack: TopicKnowledge, dict: EnDict): TopicKnow
       items: section.items.map((item) => ({
         ...item,
         ...(item.title ? { title: enText(dict, item.title) } : {}),
+        ...(item.question ? { question: enText(dict, item.question) } : {}),
         text: enText(dict, item.text),
       })),
     })),

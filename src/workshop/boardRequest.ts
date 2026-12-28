@@ -1,6 +1,6 @@
 import {anchorCount, maxSides, proofs, type Shape} from "./construction.ts";
 import {derive, type FigureLink, type Named, type Operation} from "./linkedFigures.ts";
-import {integers} from "./quadrilateral.ts";
+import {classifyQuad, integers} from "./quadrilateral.ts";
 import {sources} from "./reasoning.ts";
 import type {Relation} from "./symbolic.ts";
 import {extended, goalSizes, measureGoal} from "./theoremGoals.ts";
@@ -18,7 +18,8 @@ export const isLeanKind = (kind: string): kind is LeanKind =>
   (LEAN_KINDS as readonly string[]).includes(kind);
 
 type Link = {shape: string; anchors: string[]; outputs: Record<string, string>; sides?: number};
-export type BoardRequest = {kind: string; path: Named[]; links: Link[]; inputs?: Named[]};
+type BoardPoint = Named & {z?: number};
+export type BoardRequest = {kind: string; path: BoardPoint[]; links: Link[]; inputs?: BoardPoint[]};
 export type LeanScope = "construction" | "snapshot";
 export type BoardResult =
   | {scope: LeanScope; verified: boolean; via?: never}
@@ -33,7 +34,9 @@ export class BoardError extends Error {
   }
 }
 
-const operations: Record<Operation, number> = {
+// Đa giác đều quanh tâm, phép quay và tịnh tiến chưa có bản dịch sang Lean.
+const UNVERIFIED: readonly string[] = ["polyAround", "turn", "shift"] satisfies readonly Operation[];
+const operations: Record<Exclude<Operation, "polyAround" | "turn" | "shift">, number> = {
   mid: 2, halfTurn: 2, mediatrix: 2, mirror: 3, perp: 3, parallelLine: 3, bisect: 3,
   centers: 3, invert: 3, tangents: 3, intersect: 4, lineCircle: 4, circleCircle: 4,
 };
@@ -64,7 +67,8 @@ function checkedLinks(raw: Link[]): FigureLink[] {
     const {shape, anchors, outputs, sides} = link;
     if (typeof shape !== "string" || !Array.isArray(anchors) || !anchors.every(label) ||
         !outputs || typeof outputs !== "object" || Array.isArray(outputs)) throw new BoardError("invalid");
-    const arity = Object.hasOwn(operations, shape) ? operations[shape as Operation] :
+    if (UNVERIFIED.includes(shape)) throw new BoardError("unsupported");
+    const arity = Object.hasOwn(operations, shape) ? operations[shape as keyof typeof operations] :
       Object.hasOwn(proofs, shape) ? anchorCount(shape as Shape) : 0;
     if (!arity || anchors.length !== arity || (shape === "regular" &&
         (typeof sides !== "number" || !Number.isInteger(sides) || sides < 3 || sides > maxSides)))
@@ -83,6 +87,12 @@ function checkedLinks(raw: Link[]): FigureLink[] {
 }
 
 function checkDomain(kind: LeanKind, path: Named[], linked: boolean) {
+  if (kind === "ptolemy") {
+    // The construction corollary needs convex order. The exact coordinate
+    // criterion applies to any order, including collinear or repeated points.
+    if (linked && !classifyQuad(path.map(point))) throw new BoardError("degenerate");
+    return;
+  }
   if (extended(kind)) {
     if (!measureGoal(kind, path)) throw new BoardError("degenerate");
     return;
@@ -115,11 +125,17 @@ export function prepareBoard(data: BoardRequest) {
   const n = extended(kind) ? goalSizes[kind] : ["circle", "midpoint", "collinear"].includes(kind) ? 3 : 4;
   if (!Array.isArray(path) || path.length !== n || !Array.isArray(inputs) || inputs.length > 256)
     throw new BoardError("invalid");
-  const known = new Map<string, Named>();
+  // Spatial requests use all three coordinates. Never project a 3D claim
+  // onto the 2D construction engine or infer a missing coordinate.
+  const spatial = [...path,...inputs].some(p => p?.z !== undefined);
+  if (spatial && (kind !== "ptolemy" || inputs.length || !Array.isArray(data.links) || data.links.length))
+    throw new BoardError("invalid");
+  const known = new Map<string, BoardPoint>();
   for (const p of [...path, ...inputs]) {
     if (!p || !label(p.name) || !coord(p.x) || !coord(p.y)) throw new BoardError("invalid");
+    if (spatial && (p.z === undefined || !coord(p.z))) throw new BoardError("invalid");
     const old = known.get(p.name);
-    if (old && (old.x !== p.x || old.y !== p.y)) throw new BoardError("inconsistent");
+    if (old && (old.x !== p.x || old.y !== p.y || old.z !== p.z)) throw new BoardError("inconsistent");
     known.set(p.name, p);
   }
   const {used: links, inputs: roots} = sources(path.map(p => p.name), checkedLinks(data.links));
@@ -147,5 +163,11 @@ export function prepareBoard(data: BoardRequest) {
     }
   }
   checkDomain(kind, path, links.length > 0);
+  if (kind === "ptolemy" && links.length) {
+    checkDomain(kind, path.map(p => built.get(p.name)!), true);
+    // The normalized coordinate frame must be an invertible similarity.
+    const [a,b] = roots.map(name => built.get(name)!);
+    if (a && b && a.x === b.x && a.y === b.y) throw new BoardError("degenerate");
+  }
   return {kind, path, links, roots};
 }

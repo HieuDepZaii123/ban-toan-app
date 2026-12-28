@@ -58,7 +58,7 @@ let plain = 0;
 let proofs = 0;
 let altProofs = 0;
 /** Chuyên đề đã viết xong cách chứng minh thứ hai cho mọi định lí; thêm id vào đây khi làm xong từng chuyên đề. */
-const MULTI_PROOF = new Set<string>(["trig", "derivative", "integral", "quadratic", "ineq", "exp", "sequence", "limit", "survey", "vector", "analytic", "triangle", "combo", "probability"]);
+const MULTI_PROOF = new Set<string>(["trig", "derivative", "integral", "quadratic", "ineq", "exp", "sequence", "limit", "survey", "vector", "analytic", "triangle", "combo", "probability", "thong-ke", "distributions"]);
 let wordTotal = 0;
 
 for (const id of ids) {
@@ -117,6 +117,7 @@ for (const id of ids) {
     assert(section.items.length >= 3 && section.items.length <= 8, `${id} «${section.title}» cần 3–8 mục, có ${section.items.length}`);
     for (const item of section.items) {
       items += 1;
+      if (item.question) prose(id + " câu tự kiểm", item.question);
       kinds.set(item.kind, (kinds.get(item.kind) ?? 0) + 1);
       prose(`${id} «${section.title}» ${item.title ?? item.kind}`, item.text, item.kind === "cong-thuc" || item.kind === "tinh-chat" || item.kind === "dinh-ly" || item.kind === "vi-du");
       assert(item.text.length >= 40, `${id} «${section.title}» mục quá ngắn: ${item.text.slice(0, 40)}`);

@@ -15,6 +15,7 @@
 - [Xưởng hình](XUONG-HINH.md)
 - [Trợ lý toán](TRO-LY.md)
 - [Thanh toán](THANH-TOAN.md)
+- [Danh sách nhận tin qua email](NHAN-TIN.md)
 - [Thương hiệu và SEO](brand-seo.md)
 
 ## Tài liệu bổ sung

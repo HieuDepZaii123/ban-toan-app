@@ -8,6 +8,7 @@ import { appliedProblem } from "./applied.ts";
 import { studyCard } from "./studyCards.ts";
 import { checkedEquation, findEquation, verifiedNote } from "./facts.ts";
 import { replyLanguage, type TutorMode } from "./policy.ts";
+import { answerOf, matchChoice, splitChoices, stemToTask } from "./examFormat.ts";
 
 type Turn = { role: "user" | "assistant"; content: string };
 type Pair = [bigint, bigint];
@@ -61,10 +62,40 @@ export function arithmetic(text: string, en: boolean) {
 
 const followup = /^(?:tiếp tục|gợi ý tiếp|giải thích lại|giải thích cách khác|next hint|explain again|explain another way|continue)[.!?]?$/iu;
 
-export function tutorMath(messages: Turn[], language: unknown, mode: TutorMode, activity: unknown) {
+export function tutorMath(messages: Turn[], language: unknown, mode: TutorMode, activity: unknown): TutorReply {
   const last = messages.at(-1)!.content;
   const next = followup.test(last);
   const problem = next ? messages.slice(0,-1).reverse().find(m => m.role === "user" && !followup.test(m.content))?.content ?? "" : last;
+  const choice = multipleChoice(messages, problem, language, mode, activity);
+  if (choice) return choice;
+  return solveTurn(messages, last, next, problem, language, mode, activity);
+}
+
+type TutorReply = { fallback: string; note: string; verified?: boolean; certificate?: Certificate };
+
+/**
+ * Câu trắc nghiệm A–D theo dạng đề tốt nghiệp: giải phần đề như một câu hỏi thường,
+ * rồi chỉ ra phương án trùng với đáp số đã kiểm. Gợi ý thì không lộ phương án.
+ */
+function multipleChoice(messages: Turn[], problem: string, language: unknown, mode: TutorMode, activity: unknown): TutorReply | null {
+  const split = splitChoices(problem);
+  if (!split) return null;
+  const task = stemToTask(split.stem);
+  const inner = tutorMath(messages.map(m => m.role === "user" && m.content === problem ? { ...m, content: task } : m), language, mode, activity);
+  if (!inner.fallback) return null;
+  const solved = mode === "solve" ? inner.fallback : tutorMath([{ role: "user", content: task }], language, "solve", "ask").fallback;
+  const answer = answerOf(solved);
+  const letter = answer && matchChoice(answer, split.choices);
+  // Unsure which option it is: answer as if there were no options rather than guess.
+  if (!letter) return null;
+  const en = replyLanguage(problem) === "en" || (language === "en" && !/[à-ỹđ]/iu.test(problem));
+  const tail = mode === "solve"
+    ? (en ? `\nCompare with the options: the answer matches ${letter}. Choose ${letter}.` : `\nĐối chiếu với các phương án: đáp số trùng với phương án ${letter}. Chọn ${letter}.`)
+    : (en ? "\nOnce you have a result, compare it with the four options." : "\nCó kết quả rồi thì so với bốn phương án A, B, C, D.");
+  return { ...inner, fallback: inner.fallback + tail, note: inner.note + `\nVerified option for this multiple-choice question: ${letter}. Keep it private in hints.` };
+}
+
+function solveTurn(messages: Turn[], last: string, next: boolean, problem: string, language: unknown, mode: TutorMode, activity: unknown): TutorReply {
   const en = /\p{L}/u.test(problem.replace(/x|\\d?frac|\\cdot/gi, "")) ? replyLanguage(problem) === "en" : language === "en";
   const previous = messages.at(-2);
   const prior = previous?.role === "assistant" ? previous.content : "";

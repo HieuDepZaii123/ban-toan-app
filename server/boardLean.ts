@@ -84,6 +84,7 @@ function authorized(header: string | undefined, secret: string) {
 type LeanHandlerOptions = {
   loopbackOnly?: boolean;
   serviceToken?: string;
+  prepare?: () => Promise<boolean>;
   verify?: (data: BoardRequest) => Promise<BoardResult>;
 };
 export function leanHandler(options: LeanHandlerOptions = {}) {
@@ -103,6 +104,17 @@ export function leanHandler(options: LeanHandlerOptions = {}) {
     const type = String(req.headers["content-type"]??"").split(";")[0]!.trim().toLowerCase();
     if (req.method !== "POST" || !hostOk || !originOk || type !== "application/json") {
       send(403); return;
+    }
+    // No theorem, coordinates or proof result. A verification arriving
+    // during extraction shares leanRuntimeEnv's promise instead of a 429.
+    if (req.headers["x-lean-prepare"] === "1") {
+      if (req.headers["transfer-encoding"] || Number(req.headers["content-length"] ?? 0) !== 0) {
+        send(400); return;
+      }
+      try {
+        send(!options.prepare || await options.prepare() ? 204 : 503);
+      } catch { send(503); }
+      return;
     }
     if (busy) {send(429); return}
     busy = true;

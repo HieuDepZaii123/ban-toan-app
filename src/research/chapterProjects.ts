@@ -16,6 +16,14 @@ export const chapterProjects: Record<string, { vi: string; en: string }> = {
     vi: "Bàn dài mấy gang tay? Hai người đo cùng cạnh bàn rồi đo lại bằng một chiếc bút.",
     en: "How many hand spans long is a desk? Have two people measure one edge, then both use the same pencil.",
   },
+  "1/so-20": {
+    vi: "Có mấy cách tách 15 thành hai số không quá 10? Chia 15 hạt vào hai khung 10 ô, ghi từng cặp số.",
+    en: "How many ways can 15 split into two numbers up to 10? Share 15 beads between two ten-frames and list each pair.",
+  },
+  "1/hinh-vi-tri-1": {
+    vi: "Hai khối lập phương ghép lại còn mấy mặt bên ngoài? Dán hai hộp vuông bằng nhau sát nhau rồi đếm từng mặt vuông.",
+    en: "How many square faces stay outside when two cubes join? Tape two equal cubes together and count each square.",
+  },
   "1/kinh-te-1": {
     vi: "Đổi 2 thẻ lấy 1 nhãn, 9 thẻ được bao nhiêu nhãn? Ghép từng cặp và đếm thẻ dư.",
     en: "How many stickers can 9 tokens buy at 2 per sticker? Pair the tokens and count leftovers.",
@@ -31,6 +39,10 @@ export const chapterProjects: Record<string, { vi: string; en: string }> = {
   "2/den-1000": {
     vi: "Số nào lớn nhất từ 0, 3, 7? Lập mọi số có ba chữ số dùng mỗi thẻ một lần, rồi sắp thứ tự.",
     en: "What is the largest number using 0, 3 and 7? List and order all three-digit numbers using each card once.",
+  },
+  "2/duong-2": {
+    vi: "Ba điểm trên giấy có thẳng hàng không? Đoán bằng mắt với năm bộ ba điểm rồi kiểm tra bằng thước và ghi số lần đoán đúng.",
+    en: "Are three dots on paper in line? Guess by eye for five sets of three, then check with a ruler and count correct guesses.",
   },
   "2/do-dai": {
     vi: "Bẻ đường đi có làm nó dài hơn? Vẽ hai đường gấp khúc cùng hai đầu, đo và cộng từng đoạn rồi so với đoạn thẳng.",
@@ -55,6 +67,10 @@ export const chapterProjects: Record<string, { vi: string; en: string }> = {
   "3/mot-phan": {
     vi: "Một phần ba có lớn hơn một phần tư? Gấp hai dải giấy bằng nhau thành 3 và 4 phần đều rồi chồng một phần mỗi dải.",
     en: "Is a third bigger than a quarter? Fold equal strips into thirds and quarters and overlay one piece of each.",
+  },
+  "3/goc-hinh-3": {
+    vi: "Hình bốn cạnh bằng nhau có luôn là hình vuông? Ghép bốn que bằng nhau, đẩy nghiêng khung rồi thử từng góc bằng ê ke.",
+    en: "Is a shape with four equal sides always a square? Join four equal sticks, tilt the frame and test each corner with a set square.",
   },
   "3/do": {
     vi: "Cùng chu vi 20 cm có cùng hình dạng? Vẽ các hình chữ nhật cạnh nguyên trên giấy ô vuông và đo lại.",
@@ -92,6 +108,14 @@ export const chapterProjects: Record<string, { vi: string; en: string }> = {
     vi: "Đổi chỗ hai chữ số ảnh hưởng ra sao? Trong 2 345 678, đổi 2 với 3 rồi thử đổi 7 với 8 từ số gốc, so độ chênh.",
     en: "What does swapping digits change? In 2,345,678 swap 2 and 3, then separately swap 7 and 8 and compare the differences.",
   },
+  "4/chia-het-4": {
+    vi: "Số trang của cuốn sách nào chia hết cho 3? Chọn mười cuốn, đoán bằng tổng các chữ số rồi kiểm tra bằng phép chia.",
+    en: "Which books have a number of pages divisible by 3? Pick ten books, predict with the digit sum, then check by dividing.",
+  },
+  "4/bieu-thuc-chu-4": {
+    vi: "Que tính xếp n hình vuông rời nhau cần bao nhiêu que? Xếp với n từ 1 đến 5, viết biểu thức rồi thử với các hình chung cạnh.",
+    en: "How many sticks make n separate squares? Build n from 1 to 5, write an expression, then try squares that share sides.",
+  },
   "4/phan-so": {
     vi: "Có bao nhiêu cách tô đúng nửa băng giấy bằng các phần đầu liên tiếp? Chia lần lượt thành 2, 3, 4, 6, 8 phần bằng nhau, chỉ tô phần nguyên.",
     en: "Which strips can be shaded exactly halfway? Split strips into 2, 3, 4, 6 and 8 equal parts and shade whole parts from the left.",
@@ -99,6 +123,10 @@ export const chapterProjects: Record<string, { vi: string; en: string }> = {
   "4/goc-duong": {
     vi: "Mặt bàn có gần hình chữ nhật? Dùng ê ke kiểm tra bốn góc rồi đo khoảng cách hai cạnh đối tại ba vị trí.",
     en: "Is a desktop nearly rectangular? Check four corners with a set square and measure the gap between opposite sides at three points.",
+  },
+  "4/du-lieu-4": {
+    vi: "Mặt nào của xúc xắc ra nhiều nhất? Gieo 30 lần, ghi bằng vạch, vẽ biểu đồ cột rồi so với kết quả của một bạn khác.",
+    en: "Which face of a die comes up most? Roll 30 times, tally, draw a bar chart and compare with a classmate's results.",
   },
   "4/thong-ke-4": {
     vi: "Cùng trung bình có cùng nhịp đọc? Vẽ cột cho số trang mỗi ngày của hai bạn (4,4,4) và (1,4,7), so trung bình và độ chênh.",
@@ -124,6 +152,10 @@ export const chapterProjects: Record<string, { vi: string; en: string }> = {
     vi: "Hộp nào chứa nhiều hơn? So hai hộp có kích thước trong 3×4×6 và 2×6×6 cm bằng cách đếm khối lập phương đơn vị theo lớp.",
     en: "Which box holds more? Count unit cubes by layer in boxes with inside dimensions 3×4×6 and 2×6×6 cm.",
   },
+  "5/hinh-khoi-5": {
+    vi: "Chu vi đáy lon gấp khoảng mấy lần đường kính? Quấn dây quanh năm lon khác nhau, đo dây và đường kính rồi lập bảng thương.",
+    en: "How many times the diameter is the distance around a can? Wrap string around five cans, measure both and tabulate the quotients.",
+  },
   "5/ti-so": {
     vi: "Trên bản đồ 1:5 000, đi đường nào ngắn hơn? Đổi hai lộ trình 3 + 4 cm và 2 + 4,5 cm ra mét.",
     en: "Which route is shorter on a 1:5,000 map? Convert routes of 3 + 4 cm and 2 + 4.5 cm to metres.",
@@ -139,6 +171,10 @@ export const chapterProjects: Record<string, { vi: string; en: string }> = {
   "5/kinh-te-5": {
     vi: "Giảm 20% hay bớt 30 nghìn lợi hơn? Tính giá cuối cho ba mức 100, 150, 200 nghìn đồng.",
     en: "Which saves more, 20% off or 30 units off? Compare final prices for 100, 150 and 200 units.",
+  },
+  "6/tap-hop-6": {
+    vi: "Số La Mã nào từ 1 đến 30 dài nhất? Viết cả 30 số, đếm kí hiệu rồi lập tập hợp các số cần ít nhất năm kí hiệu.",
+    en: "Which Roman numeral from 1 to 30 is longest? Write all 30, count symbols and list the set of those needing at least five.",
   },
   "6/so-tu-nhien": {
     vi: "Đặt ngoặc đổi kết quả thế nào? Tìm mọi kết quả của 8 + 4 × 3 − 2 khi giữ thứ tự và thay cách nhóm.",
@@ -164,6 +200,10 @@ export const chapterProjects: Record<string, { vi: string; en: string }> = {
     vi: "Tăng rồi giảm 10% có trở về ban đầu? Thử với 100 và 250 điểm, ghi rõ cơ sở tính từng lần.",
     en: "Do a 10% rise and a 10% fall cancel? Try 100 and 250 points and record each percentage base.",
   },
+  "6/hinh-phang-6": {
+    vi: "Hình nào quanh nhà có tâm đối xứng? Vẽ lại mười hình lên giấy trong, xoay nửa vòng và lập bảng trục, tâm đối xứng.",
+    en: "Which shapes at home have a centre of symmetry? Trace ten shapes, give each a half turn and tabulate axes and centres.",
+  },
   "6/hinh": {
     vi: "Đa giác đều nào lát kín quanh một đỉnh? Ghép các bản sao của từng hình tam giác đều, vuông, ngũ giác đều và lục giác đều rồi cộng góc.",
     en: "Which regular tiles fit around a point? Try identical triangles, squares, regular pentagons and regular hexagons and total the angles.",
@@ -188,9 +228,21 @@ export const chapterProjects: Record<string, { vi: string; en: string }> = {
     vi: "Viền ô vuông rộng một ô cần bao nhiêu viên? Đếm viền ngoài các bảng cạnh 2, 3, 4 rồi so hai cách tính bằng đa thức.",
     en: "How many tiles make a one-tile border? Count outside squares of side 2, 3 and 4 and compare two polynomial counts.",
   },
+  "7/pheptinh-da-thuc-7": {
+    vi: "Vì sao 23 × 27 tính nhẩm được ngay? Đặt hai số là 10a + b và 10a + 10 − b, nhân ra rồi thử quy tắc với mười cặp số.",
+    en: "Why is 23 × 27 easy to do mentally? Write the numbers as 10a + b and 10a + 10 − b, expand, then test the rule on ten pairs.",
+  },
   "7/tam-giac": {
     vi: "Ba que nào ghép được tam giác? Chọn ba trong các độ dài 2, 3, 5, 6 cm, dựng thử rồi kiểm tra bất đẳng thức tam giác.",
     en: "Which sticks form a triangle? Choose three of 2, 3, 5 and 6 cm, build each set and check the triangle inequality.",
+  },
+  "7/quan-he-tam-giac-7": {
+    vi: "Ba que bất kì ghép được tam giác thường xuyên đến mức nào? Cắt que dài từ 3 đến 12 cm, rút 30 bộ ba, đoán trước rồi ghép thử.",
+    en: "How often do three random sticks form a triangle? Cut sticks from 3 to 12 cm, draw 30 triples, predict each one, then build it.",
+  },
+  "7/dong-quy-7": {
+    vi: "Tấm bìa tam giác thăng bằng ở điểm nào? Cắt năm tấm khác dạng, kẻ ba trung tuyến, đo hai phần của mỗi đường rồi lập bảng tỉ số.",
+    en: "Where does a cardboard triangle balance? Cut five different shapes, draw the medians, measure both parts of each and tabulate the ratios.",
   },
   "7/thong-ke": {
     vi: "Đoạn nào tăng nhanh nhất? Vẽ đường biểu diễn số lượt đọc 10, 14, 13, 21, 24 trong năm ngày rồi so từng hiệu.",
@@ -208,6 +260,14 @@ export const chapterProjects: Record<string, { vi: string; en: string }> = {
     vi: "Tính nhẩm 99² và 101² có chung mẹo nào? Khai triển quanh 100 rồi khái quát tổng hai bình phương đối xứng.",
     en: "What shortcut links 99² and 101²? Expand around 100 and generalise the sum of symmetric squares.",
   },
+  "8/da-thuc-8": {
+    vi: "Cắt bốn góc vuông của tờ bìa thế nào để gấp được hộp chứa nhiều nhất? Viết thể tích theo kích thước bìa và cạnh góc cắt, rồi thử năm cách cắt.",
+    en: "Which corner cuts turn a card into the open box that holds most? Write the volume in terms of the card size and the cut, then test five cuts.",
+  },
+  "8/phan-thuc-8": {
+    vi: "Đi nhanh rồi về chậm trên cùng một đường, tốc độ trung bình là bao nhiêu? Đo thời gian mỗi lượt, tính tốc độ trung bình cả chuyến rồi so với trung bình cộng hai tốc độ.",
+    en: "What is your average speed if you walk out fast and back slowly? Time each part, find the average speed of the whole trip and compare it with the mean of the two speeds.",
+  },
   "8/pt-ham": {
     vi: "Gói nào rẻ hơn theo số lượt x? Vẽ hai đường phí 20 + 3x và 5 + 6x, kiểm tra các số nguyên không âm quanh giao điểm.",
     en: "Which plan costs less for x trips? Plot 20 + 3x and 5 + 6x and test nonnegative integers around the crossing.",
@@ -216,9 +276,21 @@ export const chapterProjects: Record<string, { vi: string; en: string }> = {
     vi: "Cột cờ cao bao nhiêu? Trên nền phẳng, cọc đứng 1,5 m có bóng 2 m, cột đứng có bóng 8 m cùng lúc. Dùng đồng dạng rồi thử sai số bóng cột ±0,1 m.",
     en: "How tall is a flagpole? On level ground upright objects cast simultaneous shadows of 2 m for a 1.5 m stick and 8 m for the pole. Use similarity and vary the latter shadow by ±0.1 m.",
   },
+  "8/dong-dang-8": {
+    vi: "Bóng nắng hay gương đo chiều cao cây chính xác hơn? Đo cùng một cây bằng cả hai cách, so sánh hai kết quả và giải thích sai số.",
+    en: "Does a shadow or a mirror measure a tree more accurately? Measure one tree both ways, compare the results and explain the error.",
+  },
   "8/tu-giac": {
     vi: "Nối trung điểm bốn cạnh được hình gì? Thử trên hình thang và tứ giác lồi bất kỳ rồi chứng minh bằng đường trung bình.",
     en: "What shape joins four side midpoints? Try a trapezoid and another convex quadrilateral, then prove it with triangle midsegments.",
+  },
+  "8/tu-giac-dac-biet-8": {
+    vi: "Chỉ có một sợi dây, làm sao kiểm tra khung cửa có vuông không? Lập quy trình đo cạnh và đường chéo, rồi thử với năm đồ vật trong nhà.",
+    en: "With only a string, how can you check that a frame is square? Plan which sides and diagonals to measure, then test five objects at home.",
+  },
+  "8/du-lieu-8": {
+    vi: "Loại biểu đồ nào kể rõ nhất thời gian dùng màn hình? Ghi lại trong hai tuần, vẽ cùng số liệu bằng ba loại biểu đồ, rồi hỏi năm bạn xem biểu đồ nào dễ hiểu nhất cho từng câu hỏi.",
+    en: "Which chart tells the story of your screen time best? Record two weeks, draw the same data as three kinds of chart, then ask five friends which chart answers each question best.",
   },
   "8/kinh-te-8": {
     vi: "In bao nhiêu bản thì chi phí bình quân dưới 3 nghìn? Lập biểu thức từ phí cố định 40 nghìn và 2 nghìn mỗi bản, kiểm tra 40 và 41 bản.",
@@ -359,5 +431,157 @@ export const chapterProjects: Record<string, { vi: string; en: string }> = {
   "12/xs-12": {
     vi: "Biết ít nhất một viên ra 6 thì xác suất cả hai ra 6 là bao nhiêu? Với hai xúc xắc cân đối độc lập, lọc 36 cặp rồi so với điều kiện viên đầu ra 6.",
     en: "Given at least one six, how likely are two sixes? Filter the 36 pairs of two independent fair dice and compare with knowing the first die shows six.",
+  },
+  "12/ung-dung-dh": {
+    vi: "Hàng rào 60 m nên rào khu đất theo hình nào? Dựa vào tường, khảo sát diện tích x(60 − 2x) rồi đổi thành rào đủ bốn cạnh và so hai kết quả.",
+    en: "How should 60 m of fence enclose a plot? Against a wall, optimise x(60 − 2x), then fence all four sides and compare the two results.",
+  },
+  "12/do-thi-ham": {
+    vi: "Chỉ nhìn đồ thị có đoán được dấu các hệ số? Vẽ y = ax³ + bx² + cx + d với bốn bộ hệ số, ghi giao điểm với trục tung, chiều hai đầu và vị trí cực trị.",
+    en: "Can a graph alone reveal the signs of the coefficients? Plot y = ax³ + bx² + cx + d for four sets, noting the y-intercept, end behaviour and turning points.",
+  },
+  "12/tuong-giao-12": {
+    vi: "Đường thẳng y = m cắt y = x³ − 3x mấy lần khi m thay đổi? Trượt m từ −3 tới 3 theo bước 0,5, đếm giao điểm và đánh dấu hai mức tiếp xúc.",
+    en: "How many times does y = m meet y = x³ − 3x as m changes? Slide m from −3 to 3 in steps of 0.5, count the crossings and mark the two tangent levels.",
+  },
+  "12/vecto-kg-12": {
+    vi: "Ba lực vuông góc cho hợp lực lớn bao nhiêu? Dựng hình hộp từ ba lực 3 N, 4 N, 12 N, đo đường chéo bằng tích vô hướng rồi đổi một lực thành chếch 60°.",
+    en: "How large is the resultant of three perpendicular forces? Build a box from 3 N, 4 N and 12 N, measure its diagonal with dot products, then tilt one force by 60°.",
+  },
+  "12/vecto-ung-dung-12": {
+    vi: "Đặt hệ trục vào hình có làm bài dễ hơn? Với lập phương cạnh 1, tính góc giữa hai đường chéo mặt bằng cách vẽ hình rồi bằng tọa độ, so số bước của hai cách.",
+    en: "Does a coordinate system make a solid easier? In a unit cube find the angle between two face diagonals by sketching and by coordinates, then compare the steps.",
+  },
+  "12/ky-thuat-tp": {
+    vi: "Đổi biến và từng phần có cho cùng kết quả với máy tính? Tính ∫ 2t(t² + 1)³ và ∫ t·eᵗ trên [0; 1] bằng tay rồi so với tổng hình thang 10 khoảng.",
+    en: "Do substitution and parts agree with a numerical sum? Integrate 2t(t² + 1)³ and t·eᵗ over [0, 1] by hand, then compare with a 10-strip trapezoid sum.",
+  },
+  "12/tp-nang-cao": {
+    vi: "Khi nào tích phân bằng 0 mà diện tích khác 0? Thử hàm lẻ, hàm chẵn và hàm có trị tuyệt đối trên [−2; 2], ghi riêng tích phân có dấu và diện tích.",
+    en: "When is an integral zero while the area is not? Try odd, even and absolute-value functions on [−2, 2], recording the signed integral and the area separately.",
+  },
+  "12/tp-van-dung": {
+    vi: "Cổng parabol cần bao nhiêu sơn? Đo chiều rộng và chiều cao một cổng thật, viết parabol, tính diện tích bằng tích phân rồi so với công thức hai phần ba.",
+    en: "How much paint does a parabolic gate need? Measure a real gate, write its parabola, integrate the area and compare with the two-thirds rule.",
+  },
+  "12/tich-co-huong": {
+    vi: "Tích có hướng đo diện tích có đúng không? Lấy ba điểm trên giấy kẻ ô, tính diện tích tam giác bằng tích có hướng rồi đếm ô để đối chiếu.",
+    en: "Does the cross product really measure area? Pick three points on grid paper, find the triangle area with a cross product, then count squares to check.",
+  },
+  "12/pt-oxyz": {
+    vi: "Một đường bay có những cách viết nào? Từ hai điểm cho trước, viết phương trình tham số và chính tắc, rồi kiểm tra ba điểm trên đường bằng cả hai dạng.",
+    en: "How many ways can one flight path be written? From two given points, write parametric and symmetric equations, then test three points with both forms.",
+  },
+  "12/quan-he-oxyz": {
+    vi: "Mái nhà dốc bao nhiêu độ? Chọn pháp tuyến mái và sàn, tính góc giữa hai mặt, rồi đổi độ dốc mái để xem góc thay đổi ra sao.",
+    en: "How steep is a roof? Choose normals for the roof and the floor, compute the angle between the planes, then change the slope and watch the angle.",
+  },
+  "12/dt-oxyz-nc": {
+    vi: "Hai đường ống có gặp nhau không? Với ba cặp đường thẳng, tính tích hỗn tạp để phân loại cắt nhau, song song hay chéo nhau, rồi tìm giao điểm khi có.",
+    en: "Do two pipes meet? For three pairs of lines use the mixed product to sort intersecting, parallel or skew, then find the meeting point when there is one.",
+  },
+  "12/dt-oxyz-kc": {
+    vi: "Dây điện và ống nước cách nhau bao xa? Tính khoảng cách hai đường chéo nhau bằng công thức, rồi kiểm tra bằng cách tìm đoạn vuông góc chung.",
+    en: "How far apart are a cable and a pipe? Compute the distance between skew lines by formula, then confirm it by finding the common perpendicular.",
+  },
+  "12/mat-cau-vtt": {
+    vi: "Mặt phẳng cắt quả cầu theo đường tròn lớn cỡ nào? Cho khoảng cách tới tâm tăng từ 0 tới bán kính, ghi bán kính đường tròn giao và vẽ đồ thị.",
+    en: "How big is the circle where a plane cuts a sphere? Increase the distance from the centre from 0 to the radius, record the circle radius and plot it.",
+  },
+  "12/mat-cau-nc": {
+    vi: "Hai quả bóng ở vị trí nào khi dịch lại gần? Giữ bán kính 4 và 6, giảm khoảng cách hai tâm từ 14 xuống 0 và ghi từng vị trí tương đối.",
+    en: "How do two balls relate as they move closer? Keep radii 4 and 6, reduce the centre distance from 14 to 0 and record each relative position.",
+  },
+  "12/oxyz-tong-hop": {
+    vi: "Tia sáng phản xạ đi đường ngắn nhất qua đâu? Đặt hai điểm trên một mặt phẳng, lấy điểm đối xứng, tìm điểm phản xạ rồi so với năm điểm khác trên mặt phẳng.",
+    en: "Where does the shortest reflected ray touch? Put two points above a plane, reflect one, find the touching point and compare with five other points on the plane.",
+  },
+  "12/oxyz-van-dung-cao": {
+    vi: "Điểm nào trên mặt cầu xa vệ tinh nhất? Với tâm, bán kính và vị trí vệ tinh cho trước, tìm điểm xa và gần nhất trên đường qua tâm, rồi thử một điểm khác để so.",
+    en: "Which point on a sphere is farthest from a satellite? Given centre, radius and satellite, find the far and near points on the line through the centre, then test another point.",
+  },
+  "12/oxyz-thuc-te": {
+    vi: "Máy bay bay trong vùng radar bao lâu? Với tầm quét 13 km và đường bay cách trạm 5 km, tính độ dài đoạn trong vùng, rồi đổi khoảng cách để tìm lúc chỉ chạm biên.",
+    en: "How long does a plane stay inside radar range? With 13 km range and a path 5 km from the station, find the inside length, then vary the distance until it only touches.",
+  },
+  "12/tk-12-nc": {
+    vi: "Máy đóng gói nào ổn định hơn? Ghép nhóm khối lượng 40 gói của hai máy, tính phương sai bằng công thức rút gọn rồi đổi đơn vị gam sang kilôgam để xem kết luận có đổi.",
+    en: "Which packing machine is steadier? Group the weights of 40 packs from two machines, compute variances with the short formula, then convert grams to kilograms and recheck.",
+  },
+  "12/xs-12-nc": {
+    vi: "Lấy có hoàn lại hay không làm xác suất khác bao nhiêu? Với hộp 3 pin tốt và 2 pin hỏng, vẽ sơ đồ cây cho hai cách lấy và so xác suất hai pin đều tốt.",
+    en: "How much does replacement change a probability? With 3 good and 2 faulty batteries, draw trees for drawing with and without replacement and compare both-good chances.",
+  },
+  "12/xs-12-ud": {
+    vi: "Xét nghiệm dương tính đáng tin đến đâu? Giữ độ chính xác 90%, đổi tỉ lệ mắc bệnh từ 1% tới 50% và tính xác suất mắc bệnh khi dương tính bằng sơ đồ cây.",
+    en: "How far can a positive test be trusted? Keep 90% accuracy, vary prevalence from 1% to 50% and use a tree to find the chance of disease after a positive result.",
+  },
+  "10/ham-so-10": {
+    vi: "Quy tắc tính tiền có thể vẽ thành đồ thị không? Ghi giá gửi xe theo số giờ ở một bãi xe gần nhà, tìm tập xác định và tập giá trị, rồi vẽ đồ thị bậc thang.",
+    en: "Can a pricing rule be drawn as a graph? Record parking fees by hours at a nearby car park, find the domain and range, then draw the step graph.",
+  },
+  "10/bac-hai-nc": {
+    vi: "Giá bán nào cho doanh thu lớn nhất? Hỏi một quầy bán nước số ly bán được ở ba mức giá, lập hàm bậc hai của doanh thu rồi tìm đỉnh parabol.",
+    en: "Which price gives the most revenue? Ask a drinks stall how many cups sell at three prices, fit a quadratic revenue function and find its vertex.",
+  },
+  "10/tam-giac-nc": {
+    vi: "Có đo được khoảng cách qua một cái hồ mà không bơi qua? Chọn ba điểm quanh hồ hoặc sân trường, đo hai cạnh và góc xen giữa bằng thước dây và thước đo góc, rồi tính cạnh còn lại.",
+    en: "Can you measure across a pond without crossing it? Pick three points around a pond or schoolyard, measure two sides and the included angle, then compute the third side.",
+  },
+  "10/vt-toa-do-10": {
+    vi: "Robot đi đường nào thì ngắn nhất? Vẽ sơ đồ lớp học trên giấy kẻ ô, ghi tọa độ bàn ghế, rồi cộng các vectơ di chuyển để so sánh hai lộ trình.",
+    en: "Which route is shortest for a robot? Draw the classroom on grid paper, note the coordinates of the desks and add the movement vectors to compare two routes.",
+  },
+  "10/duong-thang-nc": {
+    vi: "Hai vạch kẻ đường có thật sự song song? Chụp ảnh một đoạn đường có vạch kẻ, đặt hệ trục lên ảnh, lập phương trình hai vạch rồi so sánh hệ số và tính khoảng cách.",
+    en: "Are two road markings really parallel? Photograph a stretch of road, put axes on the picture, write equations for the two lines, compare coefficients and compute their distance.",
+  },
+  "10/duong-tron-nc": {
+    vi: "Đặt cột wifi ở đâu để phủ cả sân trường? Đo vị trí ba góc sân, vẽ đường tròn đi qua ba điểm và so bán kính với tầm phủ ghi trên hộp thiết bị.",
+    en: "Where should a wifi mast go to cover the schoolyard? Measure three corners, draw the circle through them and compare its radius with the range on the device’s box.",
+  },
+  "10/conic-nc": {
+    vi: "Quỹ đạo các hành tinh dẹt đến đâu? Tra trục lớn và trục nhỏ quỹ đạo của ba hành tinh, tính tâm sai rồi vẽ ba elip cùng tỉ lệ để so sánh.",
+    en: "How stretched are planetary orbits? Look up the major and minor axes of three planets’ orbits, compute the eccentricities and draw the three ellipses to scale.",
+  },
+  "10/conic-ud": {
+    vi: "Bếp mặt trời bằng bìa có nấu nóng được không? Cắt bìa theo mặt cắt parabol, dán giấy bạc, tính tiêu điểm rồi đo nhiệt độ ở tiêu điểm và ở chỗ khác.",
+    en: "Can a cardboard solar cooker get hot? Cut card to a parabolic profile, cover it with foil, compute the focus and compare temperatures at the focus and elsewhere.",
+  },
+  "10/thong-ke-nc": {
+    vi: "Số trung bình hay trung vị nói đúng hơn về giá nhà? Thu thập giá 20 căn nhà rao bán trong một khu, vẽ biểu đồ hộp, tìm ngoại lệ và so sánh hai số đặc trưng.",
+    en: "Does the mean or the median describe house prices better? Collect 20 listed prices in one area, draw a box plot, find outliers and compare the two measures.",
+  },
+  "11/pt-lg-nc": {
+    vi: "Hai âm thanh cùng tần số cộng lại thành âm thanh to bao nhiêu? Dùng phần mềm vẽ đồ thị, vẽ a sin x, b cos x và tổng của chúng với vài cặp a, b, rồi so biên độ với √(a² + b²).",
+    en: "How loud is the sum of two sounds of the same frequency? Plot a sin x, b cos x and their sum for several pairs a, b and compare the amplitude with √(a² + b²).",
+  },
+  "11/day-so-nc": {
+    vi: "Tiết kiệm đều đặn hay gửi một lần thì có nhiều tiền hơn? Lập bảng 24 tháng cho hai cách tiết kiệm với cùng tổng tiền gửi, tính tổng bằng công thức cấp số rồi so sánh.",
+    en: "Is saving monthly or depositing once worth more? Make a 24-month table for both plans with the same total deposit, sum them with sequence formulas and compare.",
+  },
+  "11/mu-log-nc": {
+    vi: "Gửi tiết kiệm bao lâu thì số tiền gấp đôi? Lấy lãi suất của ba ngân hàng, giải (1 + r)ⁿ = 2 bằng logarit và so với quy tắc ước lượng 72 chia cho lãi suất.",
+    en: "How long until savings double? Take three banks’ interest rates, solve (1 + r)ⁿ = 2 with logarithms and compare with the rule of 72.",
+  },
+  "11/dai-cuong-kg-11": {
+    vi: "Mô hình kim tự tháp cần bao nhiêu bìa? Thiết kế hình chóp tứ giác đều từ chiều cao và cạnh đáy tự chọn, tính cạnh bên và trung đoạn, cắt bìa và dựng mô hình để kiểm tra.",
+    en: "How much card does a pyramid model need? Design a regular square pyramid from a chosen height and base, compute the lateral edge and slant height, then cut and build it to check.",
+  },
+  "11/song-song-kg-11": {
+    vi: "Bóng nắng có giữ được tỉ lệ của vật không? Dựng một que có vạch chia đều dưới nắng, đo bóng của từng đoạn vào ba thời điểm trong ngày và kiểm tra tỉ số các đoạn bóng.",
+    en: "Does a sun shadow keep an object’s proportions? Stand a stick with evenly spaced marks in the sun, measure the shadow of each part at three times of day and check the ratios.",
+  },
+  "11/goc-kg-11": {
+    vi: "Dốc nào trong trường dốc nhất? Đo chiều dài và độ cao của ba đoạn dốc hoặc cầu thang, tính góc với mặt đất rồi so với quy định độ dốc lối đi cho xe lăn.",
+    en: "Which slope at school is steepest? Measure the length and rise of three ramps or staircases, compute their angles with the ground and compare with wheelchair ramp guidelines.",
+  },
+  "11/the-tich-kg-11": {
+    vi: "Rót nước đến nửa chiều cao một ly hình nón thì được bao nhiêu phần ly? Đoán trước, rồi đong nước bằng ống đong để kiểm tra với tỉ số k³.",
+    en: "How full is a conical glass filled to half its height? Guess first, then measure with a graduated cylinder and check against the k³ ratio.",
+  },
+  "11/khoang-cach-11": {
+    vi: "Dây điện và ống nước trong phòng cách nhau bao xa? Chọn hai cạnh chéo nhau của một căn phòng, đo các kích thước, tính khoảng cách và kiểm tra bằng thước dây.",
+    en: "How far apart are a cable and a pipe in a room? Pick two skew edges of a room, measure its dimensions, compute the distance and check it with a tape measure.",
   },
 };
