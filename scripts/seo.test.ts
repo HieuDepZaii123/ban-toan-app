@@ -24,6 +24,9 @@ const doc = (path: string) => {
   documents.set(path, document);
   return document;
 };
+for (const path of ["blog/index.html", "en/blog/index.html"]) {
+  assert.ok(doc(path).querySelector('script[type="module"][src]'), path + " must load the discussion app");
+}
 const home = doc("index.html");
 const english = doc("en/index.html");
 const search = doc("tim-kiem/index.html");
