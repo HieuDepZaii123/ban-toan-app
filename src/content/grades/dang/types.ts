@@ -20,6 +20,10 @@ export type GradeDang = {
   use?: Bi;
   /** Kỹ năng học sinh rèn được qua dạng bài. */
   skill?: Bi;
+  /** Giải thích thật dễ hiểu bằng ví dụ đời thường. */
+  easy?: Bi;
+  /** Câu chuyện hoặc mẩu lịch sử ngắn gắn với dạng bài. */
+  story?: Bi;
 };
 
 export const b = (vi: string, en: string): Bi => ({ vi, en });
