@@ -12,6 +12,7 @@ export const TOOL_NAMES: Record<string, Duo> = {
   "giai-tam-giac": ["Giải tam giác", "Solve a triangle"],
   "day-cung": ["Dây cung và hình quạt", "Chords and sectors"],
   "tu-giac": ["Tứ giác đặc biệt", "Special quadrilaterals"],
+  vecto: ["Vectơ", "Vectors"],
   "toa-do": ["Tọa độ Oxy", "Coordinates"],
   "phuong-trinh-oxy": ["Phương trình Oxy", "Equations in the plane"],
   oxyz: ["Tọa độ Oxyz", "Coordinates in space"],
@@ -67,6 +68,9 @@ export const CHAPTERS: Chapter[] = [
     grade: 10,
     name: ["Vectơ và tọa độ trong mặt phẳng", "Vectors and coordinates in the plane"],
     types: [
+      T(["Tọa độ vectơ, tổng, hiệu, tích với một số", "Vector coordinates, sums and scalar multiples"], "vecto", ["Gõ A, B, C rồi hỏi tọa độ(2AB - 3AC).", "Enter A, B, C, then ask tọa độ(2AB - 3AC)."]),
+      T(["Tìm điểm thỏa đẳng thức vectơ, đỉnh hình bình hành", "Points from a vector equation, parallelogram vertex"], "vecto", ["Gõ M: MA + 2MB = 0 hoặc D: ABCD hình bình hành.", "Type M: MA + 2MB = 0 or D: ABCD hình bình hành."]),
+      T(["Ba điểm thẳng hàng, hai vectơ cùng phương, phân tích vectơ", "Collinear points, parallel vectors, decomposition"], "vecto", ["Hỏi thẳng hàng(A, B, C) hoặc phân tích(u, AB, AC).", "Ask thẳng hàng(A, B, C) or phân tích(u, AB, AC)."]),
       T(["Trung điểm, trọng tâm, trực tâm, tâm ngoại tiếp", "Midpoint, centroid, orthocentre, circumcentre"], "toa-do", ["Nhập tọa độ A, B, C.", "Enter the coordinates of A, B, C."]),
       T(["Độ dài, góc giữa hai vectơ, diện tích tam giác", "Lengths, angles between vectors, triangle area"], "toa-do", ["Nhập ba điểm, kết quả có lời giải từng bước.", "Enter three points for step-by-step results."]),
       T(["Ba tâm của tam giác và đường thẳng Euler", "Triangle centres and the Euler line"], "tam-giac", ["Kéo đỉnh để thấy ba tâm luôn thẳng hàng.", "Drag a vertex to see the centres stay collinear."]),
