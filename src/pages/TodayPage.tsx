@@ -215,6 +215,7 @@ export function TodayPage() {
         <h2 id="today-more">{t(lang, "Muốn đi xa hơn", "Going further")}</h2>
         <ul>
           <li><A href="/xuong-hinh">{t(lang, "Xưởng hình: dựng hình và kiểm chứng bằng Lean", "Workshop: build figures and check them with Lean")}</A></li>
+          <li><A href="/sang-tao">{t(lang, "Xưởng sáng tạo: vẽ bằng toán và tự ra câu đố gửi bạn bè", "Creative studio: draw with maths and make puzzles for friends")}</A></li>
           <li><A href="/khoa-hoc">{t(lang, "Khoa học: toán trong vật lý, dữ liệu và tài chính", "Science: maths in physics, data and finance")}</A></li>
           <li><A href="/lop-hoc">{t(lang, "Giao bài cho lớp qua đường dẫn, không cần tài khoản", "Assign work to your class by link, no accounts")}</A></li>
           <li><A href="/soan-tai-lieu">{t(lang, "Soạn phiếu học cho lớp của bạn", "Make worksheets for your class")}</A></li>
