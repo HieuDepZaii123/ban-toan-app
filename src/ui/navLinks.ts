@@ -49,6 +49,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: "/kien-thuc", id: "grades", label: "Lớp 1–12", en: "Grades 1–12", nested: true },
       { href: "/so-cong-thuc", id: "formula", label: "Công thức", en: "Formulas" },
       { href: "/phuong-phap", id: "methods", label: "Phương pháp giải", en: "Methods", nested: true },
+      { href: "/hoc-lech", id: "hoclech", label: "Toán cho người học lệch", en: "Learn from your strengths", nested: true },
       { href: "/tai-lieu", id: "packs", label: "Tài liệu ôn tập", en: "Study notes", nested: true },
     ],
   },
@@ -73,8 +74,10 @@ export const NAV_GROUPS: NavGroup[] = [
     top: true,
     pages: [
       { href: "/xuong-hinh", id: "workshop", label: "Xưởng hình", en: "Workshop" },
+      { href: "/sang-tao", id: "create", label: "Xưởng sáng tạo", en: "Creative studio" },
       { href: "/thi-nghiem", id: "labs", label: "Thí nghiệm", en: "Labs" },
       { href: "/tu-duy", id: "think", label: "Tư duy và sáng tạo", en: "Thinking and creating" },
+      { href: "/to-mo", id: "curious", label: "Góc tò mò", en: "Curiosity corner" },
       { href: "/khoa-hoc", id: "science", label: "Khoa học", en: "Science", nested: true },
       { href: "/blog", id: "blog", label: "Blog", en: "Blog" },
       { href: "/nghien-cuu", id: "research", label: "Nghiên cứu", en: "Research" },

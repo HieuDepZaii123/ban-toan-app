@@ -10,6 +10,7 @@ import { GRADES, loadGradeBook } from "../src/content/grades/load.ts";
 import { localizeGradeBook, localizeKnowledge, type EnDict } from "../src/content/i18n/en.ts";
 import { loadKnowledge } from "../src/content/knowledge/index.ts";
 import { methodsData } from "../src/methods/catalog.ts";
+import { hocLech } from "../src/hoclech/catalog.ts";
 import { sciences } from "../src/science/catalog.ts";
 import { renderSeoHead, resolveSeoSiteUrl, SITE_DESCRIPTION, SITE_TITLE } from "./seo-meta.ts";
 import { staticPolicy } from "./build/scriptPolicy.ts";
@@ -347,6 +348,35 @@ for (const method of methodsData.methods) {
   });
 }
 
+// Toán cho người học lệch: trang chọn môn và một trang cho mỗi môn mạnh, cả hai thứ tiếng.
+for (const english of [false, true]) {
+  const root = english ? "/en/hoc-lech" : "/hoc-lech";
+  const heading = english ? hocLech.titleEn : hocLech.title;
+  const lead = english ? hocLech.leadEn : hocLech.lead;
+  addPage({
+    path: root,
+    interactive: true,
+    title: `${heading} · Bàn Toán`,
+    description: lead,
+    body: `<article>${breadcrumb(root, heading, english)}<h1>${escapeHtml(heading)}</h1>${paragraph(lead)}${list(english ? hocLech.gentleEn : hocLech.gentle)}${linkList(hocLech.paths.map((item) => ({ href: `${root}/${item.id}`, label: english ? item.titleEn : item.title })))}</article>`,
+    structuredData: [learningResource(heading, root, lead, "Course", english ? "en" : "vi"), breadcrumbData(root, heading)],
+  });
+  for (const item of hocLech.paths) {
+    const path = `${root}/${item.id}`;
+    const title = english ? item.titleEn : item.title;
+    const blurb = english ? item.blurbEn : item.blurb;
+    const bridges = item.bridges.map((bridge) => `<section><h2>${escapeHtml(bridge.title)}</h2>${paragraph(bridge.know)}${paragraph(bridge.math)}${paragraph(bridge.example.prompt)}${list(bridge.example.steps)}${paragraph(bridge.example.result)}</section>`).join("");
+    addPage({
+      path,
+      interactive: true,
+      title: `${title} · Bàn Toán`,
+      description: blurb,
+      body: `<article>${breadcrumb(path, title, english)}<h1>${escapeHtml(title)}</h1>${paragraph(blurb)}${english ? "" : paragraph(item.opener) + bridges}<p><a href="${root}">${english ? "All subjects" : "Chọn môn khác"}</a></p></article>`,
+      structuredData: [learningResource(title, path, blurb, "Study guide", english ? "en" : "vi"), breadcrumbData(path, title)],
+    });
+  }
+}
+
 addPage({
   path: "/tim-kiem",
   title: "Tìm kiếm · Bàn Toán",
@@ -404,8 +434,10 @@ const spaPages: Array<{ path: string; title: string; description: string; noinde
   { path: "/danh-gia", title: "Đánh giá kiến thức · Bàn Toán", description: "Làm bài đánh giá ngắn để kiểm tra kiến thức và nhận lộ trình học tập phù hợp." },
   { path: "/thi-nghiem", title: "Thí nghiệm Toán · Bàn Toán", description: "14 phòng thí nghiệm Toán THPT với 94 thử thách: đặt hình, đoán trước kết quả, kéo thanh trượt rồi kiểm bằng phép tính." },
   { path: "/tu-duy", title: "Tư duy và sáng tạo · Bàn Toán", description: "Bài toán để nghĩ chứ không chỉ để tính: tìm lỗi sai, tìm phản ví dụ, tự ra đề, thử nhiều cách giải và ước lượng, theo lớp 1–12 và chuyên đề THPT." },
+  { path: "/to-mo", title: "Góc tò mò · Bàn Toán", description: "Mỗi ngày một câu đố toán nhỏ và những kết quả bất ngờ như trùng ngày sinh, gấp giấy tới Mặt Trăng, đổi cửa hay giữ cửa: đoán trước rồi tự kéo để kiểm tra." },
   { path: "/luyen", title: "Luyện tập Toán · Bàn Toán", description: "Bài tập thể hình theo từng chuyên đề, tự động chấm điểm và giải thích lỗi." },
   { path: "/hom-nay", title: "Hôm nay · Bàn Toán", description: "Vòng học hằng ngày khoảng 20 phút: một bài gợi ý, vài câu tự làm, ôn lại chỗ sai và đếm ngược đến kỳ thi." },
+  { path: "/sang-tao", title: "Xưởng sáng tạo · Bàn Toán", description: "Tự làm ra thứ của mình bằng toán: vẽ hoa văn từ công thức, tìm nhiều cách tạo một số, tìm hết đáp án của bài nhiều nghiệm và tự ra câu đố gửi bạn bè." },
   { path: "/lop-hoc", title: "Giao bài · Bàn Toán", description: "Giáo viên soạn bài luyện lớp 1–12, gửi đường dẫn cho học sinh và nhận mã kết quả để xem bảng điểm, không cần tài khoản." },
   { path: "/lam-bai", title: "Làm bài · Bàn Toán", description: "Làm bài thầy cô giao trên Bàn Toán và gửi lại mã kết quả.", noindex: true },
   { path: "/so-loi", title: "Tổ chức sai lầm · Bàn Toán", description: "Xem và phân loại các lỗi hay gặp khi học Toán, với cách khắc phục từng loại." },

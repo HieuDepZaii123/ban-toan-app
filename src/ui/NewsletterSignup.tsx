@@ -51,8 +51,8 @@ export function NewsletterSignup({ source }: { source: string }) {
       {state === "done" ? (
         <p className="chat-note" role="status">
           {t(lang,
-            "Đã ghi nhận. Mỗi thư Bàn Toán gửi đều có link để hủy nhận tin.",
-            "Thanks, you're on the list. Every email from Bàn Toán has a link to unsubscribe.")}
+            "Đã ghi nhận. Hãy mở thư xác nhận Bàn Toán vừa gửi và bấm Xác nhận để bắt đầu nhận tin. Mỗi thư đều có link để hủy.",
+            "Thanks. Open the confirmation email Bàn Toán just sent and press Confirm to start. Every email has a link to unsubscribe.")}
         </p>
       ) : (
         <form onSubmit={(event) => void submit(event)} noValidate>
@@ -86,7 +86,7 @@ export function NewsletterSignup({ source }: { source: string }) {
           </p>
           {note ? <p className="chat-note" role="alert">{note}</p> : null}
           <small>
-            {t(lang, "Bàn Toán lưu email, vai trò và thời điểm bạn đồng ý. ", "Bàn Toán stores your email, role and when you agreed. ")}
+            {t(lang, "Bàn Toán lưu email, vai trò, thời điểm bạn đồng ý và xác nhận. ", "Bàn Toán stores your email, role, and when you agreed and confirmed. ")}
             <A href="/chinh-sach">{t(lang, "Xem chính sách", "Read the policy")}</A>
           </small>
         </form>
