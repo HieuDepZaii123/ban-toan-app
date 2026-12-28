@@ -22,7 +22,7 @@ export function DataProject({ project }: { project: Project }) {
       {checked && <small>{correct[i] ? "✓" : question.hint[lang]}</small>}
     </label>)}
     <fieldset>
-      <legend>{lang === "vi" ? "Bạn đề xuất gì?" : "What do you recommend?"}</legend>
+      <legend>{lang === "vi" ? "Bạn kết luận thế nào?" : "What do you conclude?"}</legend>
       {project.options.map((option, i) => <label key={i}>
         <input type="radio" name="recommendation" required checked={choice === i} onChange={() => { setChecked(false); setChoice(i); }} />
         {option[lang]}

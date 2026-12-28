@@ -4,6 +4,7 @@ export type Project = {
   brief: Text;
   data: string;
   frequency: boolean;
+  secondsFromZero?: boolean;
   questions: { prompt: Text; answer: number; hint: Text }[];
   options: Text[];
   correct: number;
@@ -52,5 +53,24 @@ export const projects: Project[] = [
     options: [both("Hai ngày bị thiếu chắc chắn không dùng điện.", "No electricity was used on the two unmeasured days."), both("Báo cáo số ngày có dữ liệu và tìm lại hai bản ghi.", "Report coverage and recover the two missing readings.")],
     correct: 1,
     reasoning: both("Chỉ biết tổng 96 kWh trong 8 ngày. Chưa thể xác định tổng cho cả 10 ngày nếu chưa có hai số đo còn lại.", "The known total is 96 kWh over eight days. The ten-day total requires the two other readings."),
+  },
+  {
+    title: both("Xe phanh trước vạch dừng", "Braking before a stop line"),
+    brief: both(
+      "Một xe bắt đầu phanh tại x₀ = 5 m với vận tốc 12 m/s theo chiều dương. Gia tốc không đổi a = −2 m/s² cho đến khi xe dừng. Cảm biến ghi tọa độ mỗi giây từ t = 0 đến 4 s. Dùng x(t) = x₀ + v₀t + ½at² và v(t) = v₀ + at để dự đoán xe có vượt vạch x = 45 m không.",
+      "A car starts braking at x₀ = 5 m with velocity 12 m/s in the positive direction. Acceleration is −2 m/s² until it stops. A sensor records position every second from t = 0 to 4 s. Use x(t) = x₀ + v₀t + ½at² and v(t) = v₀ + at to predict whether the car crosses the line at x = 45 m."),
+    data: "5; 16; 25; 32; 37",
+    frequency: false,
+    secondsFromZero: true,
+    questions: [
+      { prompt: both("Xe đi được bao nhiêu mét trong 4 giây đầu?", "Distance travelled in the first 4 seconds (m)"), answer: 32, hint: both("Lấy tọa độ cuối trên đồ thị trừ tọa độ ban đầu.", "Subtract the initial position from the last recorded position.") },
+      { prompt: both("Xe dừng sau bao nhiêu giây kể từ lúc phanh?", "Time from braking to rest (s)"), answer: 6, hint: both("Giải 12 − 2t = 0. Xe vẫn chạy ở giây thứ 4.", "Solve 12 − 2t = 0. The car is still moving at 4 s.") },
+      { prompt: both("Tọa độ khi xe dừng (m)", "Position at rest (m)"), answer: 41, hint: both("Thay thời điểm dừng vào x(t) = 5 + 12t − t².", "Substitute the stopping time into x(t) = 5 + 12t − t².") },
+    ],
+    options: [both("Xe dừng trước vạch.", "The car stops before the line."), both("Xe chạm hoặc vượt vạch.", "The car reaches or crosses the line.")],
+    correct: 0,
+    reasoning: both(
+      "Trong 4 giây đầu xe đi 37 − 5 = 32 m. Mỗi giây xe đi lần lượt 11, 9, 7 và 5 m. Quãng đường giảm đều 2 m mỗi giây, phù hợp với mô hình. Khi v(t) = 12 − 2t = 0, ta có t = 6 s. Tọa độ dừng x(6) = 5 + 12 × 6 − 6² = 41 m. Xe đi tổng cộng 41 − 5 = 36 m và còn cách vạch 45 − 41 = 4 m. Sau đó xe đứng yên, không áp dụng tiếp phương trình phanh.",
+      "The first four seconds cover 37 − 5 = 32 m. Successive distances of 11, 9, 7 and 5 m fall by 2 m each second, consistent with the model. Setting v(t) = 12 − 2t = 0 gives t = 6 s. The final position is x(6) = 5 + 12 × 6 − 6² = 41 m. The car travels 41 − 5 = 36 m and stops 45 − 41 = 4 m short. It then stays at rest, so the braking equation no longer applies."),
   },
 ];

@@ -16,7 +16,8 @@ export function DataReview() {
   const result = reviewData(raw);
   const stats = result?.stats;
   const fmt = (v: number) => v.toLocaleString(lang, { maximumSignificantDigits: 5 });
-  const plot = t("Theo thứ tự nhập", "Input order");
+  const timed = project?.secondsFromZero;
+  const plot = timed ? t("Tọa độ theo thời gian", "Position over time") : t("Theo thứ tự nhập", "Input order");
   const frequency = t("Tần số", "Frequency");
   const n = result?.points.length ?? 0;
   const x = (row: number) => !result || result.total <= 1 ? 200 : 16 + 368 * (row - 1) / (result.total - 1);
@@ -74,13 +75,13 @@ export function DataReview() {
                 {result.points.map(p => <circle key={p.row} cx={x(p.row)} cy={y(p.value)}
                   r={stats.flagged.includes(p) ? 7 : n > 50 ? 2 : 4} fill="var(--sheet)"
                   stroke={stats.flagged.includes(p) ? "currentColor" : "var(--accent)"} strokeWidth="3">
-                  <title>{p.row} · {p.value}</title>
+                  <title>{timed ? (p.row - 1) + " s · " + p.value + " m" : p.row + " · " + p.value}</title>
                 </circle>)}
               </svg>
               <div className="review-axis">{result.total <= 8 ? Array.from({ length: result.total }, (_, i) =>
-                <span key={i}>{i + 1}</span>) : <><span>1</span><span>{result.total}</span></>}</div>
+                <span key={i}>{timed ? i : i + 1}</span>) : <><span>{timed ? 0 : 1}</span><span>{timed ? result.total - 1 : result.total}</span></>}</div>
             </div>
-            <figcaption>{t("Trục ngang là vị trí ô. Nét đứt là trung vị, vòng lớn là điểm cần kiểm tra.", "The horizontal axis shows cell position. Dashes mark the median and larger rings flag values to check.")}</figcaption>
+            <figcaption>{timed ? t("Trục ngang là thời gian t (s), trục dọc là tọa độ x (m). Các đoạn thẳng nối số đo từng giây. Nét đứt là trung vị.", "Horizontal axis: time t (s). Vertical axis: position x (m). Lines join consecutive readings. Dashes mark the median.") : t("Trục ngang là vị trí ô. Nét đứt là trung vị, vòng lớn là điểm cần kiểm tra.", "The horizontal axis shows cell position. Dashes mark the median and larger rings flag values to check.")}</figcaption>
           </> : <>
             <div className="review-bars">{Array.from(stats.frequencies, ([value, count]) =>
               <div key={value}><span>{value}</span><i style={{ width: count / peak * 100 + "%" }} /><b>{count}</b></div>)}</div>

@@ -69,3 +69,21 @@ test("projects load the right chart, grade reports and preserve the learner's ow
   fireEvent.click(screen.getByText("Dữ liệu của bạn"));
   expect(screen.getByLabelText("Dãy số")).toHaveValue("9;8;7");
 });
+
+test("braking project plots elapsed seconds and distinguishes position from distance", () => {
+  renderAt("/khoa-hoc/du-lieu", <DataReview />);
+  fireEvent.click(screen.getByText(/Dự án 4 · Xe phanh/));
+  const chart = screen.getByRole("img", { name: "Tọa độ theo thời gian" });
+  const positions = [0, 1, 2, 3, 4].map(t => 5 + 12 * t - t ** 2);
+  expect(Array.from(chart.querySelectorAll("title"), el => el.textContent))
+    .toEqual(positions.map((x, t) => t + " s · " + x + " m"));
+  const fields = screen.getAllByRole("textbox").slice(1);
+  ["32", "6", "36"].forEach((value, i) => fireEvent.change(fields[i]!, { target: { value } }));
+  fireEvent.click(screen.getByLabelText("Xe dừng trước vạch."));
+  fireEvent.click(screen.getByText("Kiểm tra báo cáo"));
+  expect(screen.getByRole("status")).toHaveTextContent("kiểm tra lại");
+  fireEvent.change(fields[2]!, { target: { value: "41" } });
+  fireEvent.click(screen.getByText("Kiểm tra báo cáo"));
+  expect(screen.getByRole("status")).toHaveTextContent("Hoàn thành dự án!");
+  expect(screen.getByRole("status")).toHaveTextContent("45 − 41 = 4 m");
+});
