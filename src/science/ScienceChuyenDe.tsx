@@ -5,7 +5,7 @@ import type { ScienceId } from "./catalog.ts";
 import { chuyenDeFor, type ChuyenDe } from "./chuyenDe.ts";
 import { Graph, Slider, type Pt } from "./EconomicsMathLab.tsx";
 import { Exercise } from "./ScienceExercise.tsx";
-import { ACCOUNTS, balances, equation, minVarianceWeight, portfolio, type AccountId, type Entry } from "./chuyenDeMath.ts";
+import { ACCOUNTS, balances, equation, minVarianceWeight, portfolio, statements, type AccountId, type Entry } from "./chuyenDeMath.ts";
 
 type Lang = "vi" | "en";
 
@@ -104,6 +104,13 @@ const PRESETS: Entry[][] = [
   ],
   [{ debit: "rent", credit: "cash", amount: 5, vi: "Trả tiền thuê cửa hàng", en: "Pay shop rent" }],
   [{ debit: "payable", credit: "cash", amount: 10, vi: "Trả nợ người bán", en: "Pay the supplier" }],
+  [{ debit: "cash", credit: "loan", amount: 30, vi: "Vay ngân hàng nhận tiền mặt", en: "Borrow cash from the bank" }],
+  [{ debit: "fixed", credit: "cash", amount: 60, vi: "Mua máy dùng 5 năm, trả tiền ngay", en: "Buy a machine with a 5-year life for cash" }],
+  [{ debit: "depExp", credit: "accDep", amount: 12, vi: "Khấu hao máy một năm: 60 chia 5", en: "One year of depreciation: 60 over 5" }],
+  [{ debit: "receivable", credit: "revenue", amount: 40, vi: "Làm dịch vụ, khách trả sau", en: "Do a job on credit" }],
+  [{ debit: "badDebt", credit: "allowance", amount: 4, vi: "Lập dự phòng 10% phải thu", en: "Set up a 10% allowance" }],
+  [{ debit: "allowance", credit: "receivable", amount: 3, vi: "Xóa sổ khoản không thu được", en: "Write off an amount that will not be paid" }],
+  [{ debit: "cash", credit: "receivable", amount: 20, vi: "Thu tiền khách nợ", en: "Collect from customers" }],
 ];
 const PRESET_LABELS: [string, string][] = [
   ["Góp vốn 50", "Invest 50"],
@@ -111,7 +118,16 @@ const PRESET_LABELS: [string, string][] = [
   ["Bán hàng 25", "Sell goods 25"],
   ["Trả thuê 5", "Pay rent 5"],
   ["Trả nợ 10", "Repay 10"],
+  ["Vay 30", "Borrow 30"],
+  ["Mua máy 60", "Buy machine 60"],
+  ["Khấu hao 12", "Depreciate 12"],
+  ["Bán chịu 40", "Sell on credit 40"],
+  ["Lập dự phòng 4", "Allowance 4"],
+  ["Xóa sổ nợ 3", "Write off 3"],
+  ["Thu nợ 20", "Collect 20"],
 ];
+/** Năm nghiệp vụ đầu là phần cơ bản; phần sau thêm vay, khấu hao, bán chịu và nợ xấu. */
+const BASIC_COUNT = 5;
 
 const KEY = "ban-toan:ke-toan:so-cai";
 function load(): Entry[] {
@@ -161,11 +177,15 @@ function LedgerSandbox({ lang }: { lang: Lang }) {
     <fieldset className="ledger">
       <legend>{t(lang, "Phòng thử sổ cái · triệu đồng", "Ledger sandbox · million VND")}</legend>
       <p>{t(lang, "Bấm một nghiệp vụ có sẵn hoặc tự ghi Nợ/Có. Sổ cái và phương trình kế toán cập nhật ngay.", "Tap a ready-made transaction or write your own debit and credit. The ledger and the accounting equation update at once.")}</p>
-      <div className="read-switch">
-        {PRESETS.map((group, i) => (
-          <button key={i} type="button" onClick={() => save([...entries, ...group])}>{t(lang, ...PRESET_LABELS[i]!)}</button>
-        ))}
-      </div>
+      {[[0, BASIC_COUNT], [BASIC_COUNT, PRESETS.length]].map(([from, to], row) => (
+        <div key={row} className="read-switch" role="group"
+          aria-label={row === 0 ? t(lang, "Nghiệp vụ cơ bản", "Basic transactions") : t(lang, "Vay, khấu hao, bán chịu và nợ xấu", "Loans, depreciation, credit sales and bad debts")}>
+          <small>{row === 0 ? t(lang, "Cơ bản:", "Basics:") : t(lang, "Mở rộng:", "More:")}</small>
+          {PRESETS.slice(from, to).map((group, i) => (
+            <button key={from! + i} type="button" onClick={() => save([...entries, ...group])}>{t(lang, ...PRESET_LABELS[from! + i]!)}</button>
+          ))}
+        </div>
+      ))}
       <div className="ledger-form">
         <label>{t(lang, "Nợ", "Debit")}
           <select value={debit} onChange={(e) => setDebit(e.currentTarget.value as AccountId)}>
@@ -214,10 +234,42 @@ function LedgerSandbox({ lang }: { lang: Lang }) {
           `Tài sản ${eq.assets} = Nợ phải trả và vốn chủ sở hữu ${eq.sources}. ${eq.assets === eq.sources ? "Sổ cân." : "Sổ chưa cân."}`,
           `Assets ${eq.assets} = liabilities and equity ${eq.sources}. ${eq.assets === eq.sources ? "The books balance." : "The books do not balance."}`)}
       </output>
+      <LedgerReport entries={entries} lang={lang} />
       <div className="read-switch">
         <button type="button" disabled={entries.length === 0} onClick={() => save(entries.slice(0, -1))}>{t(lang, "Bỏ bút toán cuối", "Undo last entry")}</button>
         <button type="button" disabled={entries.length === 0} onClick={() => save([])}>{t(lang, "Xóa sổ", "Clear ledger")}</button>
       </div>
     </fieldset>
+  );
+}
+
+/** Kết quả kinh doanh và bảng cân đối thu gọn, tính lại sau mỗi bút toán. */
+function LedgerReport({ entries, lang }: { entries: Entry[]; lang: Lang }) {
+  const r = statements(entries);
+  const row = (vi: string, en: string, value: number, strong = false) => (
+    <li className={strong ? "ledger-total" : undefined}><span>{t(lang, vi, en)}</span><span>{value}</span></li>
+  );
+  return (
+    <div className="ledger-report">
+      <section aria-label={t(lang, "Kết quả kinh doanh", "Income statement")}>
+        <strong>{t(lang, "Kết quả kinh doanh", "Income statement")}</strong>
+        <ul>
+          {row("Doanh thu", "Revenue", r.revenue)}
+          {row("Chi phí", "Expenses", r.expenses)}
+          {row("Lợi nhuận", "Profit", r.profit, true)}
+        </ul>
+      </section>
+      <section aria-label={t(lang, "Bảng cân đối kế toán", "Balance sheet")}>
+        <strong>{t(lang, "Bảng cân đối kế toán", "Balance sheet")}</strong>
+        <ul>
+          {row("Tài sản ngắn hạn", "Current assets", r.current)}
+          {row("Tài sản dài hạn (giá trị còn lại)", "Non-current assets (book value)", r.nonCurrent)}
+          {row("Tổng tài sản", "Total assets", r.assets, true)}
+          {row("Nợ phải trả", "Liabilities", r.liabilities)}
+          {row("Vốn chủ sở hữu (gồm lợi nhuận)", "Equity (with profit)", r.equity)}
+          {row("Tổng nguồn vốn", "Total sources", r.liabilities + r.equity, true)}
+        </ul>
+      </section>
+    </div>
   );
 }

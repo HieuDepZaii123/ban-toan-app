@@ -17,16 +17,26 @@ export function minVarianceWeight(rho: number): number {
   return Math.min(1, Math.max(0, (A2.s ** 2 - c) / denom));
 }
 
-type Kind = "asset" | "liability" | "equity" | "revenue" | "expense";
-export type AccountId = "cash" | "inventory" | "payable" | "capital" | "revenue" | "cogs" | "rent";
+type Kind = "asset" | "contra" | "liability" | "equity" | "revenue" | "expense";
+export type AccountId =
+  | "cash" | "receivable" | "allowance" | "inventory" | "fixed" | "accDep"
+  | "payable" | "loan" | "capital" | "revenue" | "cogs" | "rent" | "depExp" | "badDebt";
+/** Tài khoản của phòng thử. "contra" là tài khoản điều chỉnh giảm tài sản (dự phòng, hao mòn lũy kế). */
 export const ACCOUNTS: { id: AccountId; kind: Kind; vi: string; en: string }[] = [
   { id: "cash", kind: "asset", vi: "Tiền mặt", en: "Cash" },
+  { id: "receivable", kind: "asset", vi: "Phải thu khách hàng", en: "Receivables" },
+  { id: "allowance", kind: "contra", vi: "Dự phòng phải thu khó đòi", en: "Allowance for doubtful accounts" },
   { id: "inventory", kind: "asset", vi: "Hàng tồn kho", en: "Inventory" },
+  { id: "fixed", kind: "asset", vi: "Tài sản cố định (nguyên giá)", en: "Fixed assets (cost)" },
+  { id: "accDep", kind: "contra", vi: "Hao mòn lũy kế", en: "Accumulated depreciation" },
   { id: "payable", kind: "liability", vi: "Phải trả người bán", en: "Payables" },
+  { id: "loan", kind: "liability", vi: "Vay ngân hàng", en: "Bank loan" },
   { id: "capital", kind: "equity", vi: "Vốn chủ sở hữu", en: "Owner's equity" },
   { id: "revenue", kind: "revenue", vi: "Doanh thu", en: "Revenue" },
   { id: "cogs", kind: "expense", vi: "Giá vốn hàng bán", en: "Cost of goods sold" },
   { id: "rent", kind: "expense", vi: "Chi phí thuê", en: "Rent expense" },
+  { id: "depExp", kind: "expense", vi: "Chi phí khấu hao", en: "Depreciation expense" },
+  { id: "badDebt", kind: "expense", vi: "Chi phí dự phòng nợ xấu", en: "Bad debt expense" },
 ];
 export type Entry = { debit: AccountId; credit: AccountId; amount: number; vi: string; en: string };
 
@@ -50,9 +60,23 @@ export function equation(entries: Entry[]): { assets: number; sources: number } 
   let sources = 0;
   for (const a of ACCOUNTS) {
     if (a.kind === "asset") assets += b[a.id];
+    else if (a.kind === "contra") assets -= b[a.id];
     else if (a.kind === "expense") sources -= b[a.id];
     else sources += b[a.id];
   }
   return { assets, sources };
 }
 
+
+/** Báo cáo rút từ sổ: kết quả kinh doanh và bảng cân đối thu gọn. */
+export function statements(entries: Entry[]) {
+  const b = balances(entries);
+  const revenue = b.revenue;
+  const expenses = b.cogs + b.rent + b.depExp + b.badDebt;
+  const profit = revenue - expenses;
+  const current = b.cash + (b.receivable - b.allowance) + b.inventory;
+  const nonCurrent = b.fixed - b.accDep;
+  const liabilities = b.payable + b.loan;
+  const equity = b.capital + profit;
+  return { revenue, expenses, profit, current, nonCurrent, assets: current + nonCurrent, liabilities, equity };
+}
