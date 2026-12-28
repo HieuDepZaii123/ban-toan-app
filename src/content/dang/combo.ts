@@ -199,6 +199,90 @@ export const comboDang: TopicDang = {
         ],
       },
     },
+    {
+      name: "Chia kẹo và số nghiệm nguyên của phương trình tổng",
+      nhanDang: R`Đề hỏi có bao nhiêu cách chia $n$ vật giống nhau cho $k$ người, hoặc số nghiệm nguyên không âm của $x_1+\dots+x_k=n$.`,
+      phuongPhap: R`Xếp $n$ ngôi sao thành hàng và chèn $k-1$ vách ngăn: mỗi cách chọn vị trí vách cho đúng một cách chia. Có $n+k-1$ chỗ, chọn $k-1$ chỗ làm vách, nên số cách là $C_{n+k-1}^{k-1}$. Nếu mỗi người phải nhận ít nhất một vật, chia trước cho mỗi người một vật rồi chia phần còn lại, được $C_{n-1}^{k-1}$.`,
+      viDu: {
+        prompt: R`Phương trình $x+y+z=10$ có bao nhiêu nghiệm nguyên không âm?`,
+        steps: [
+          { claim: R`Mỗi nghiệm ứng với một dãy gồm $10$ ngôi sao và $2$ vách ngăn.`, why: R`Số sao trước vách thứ nhất là $x$, giữa hai vách là $y$, sau vách thứ hai là $z$, và cách đọc này là một song ánh.` },
+          { claim: R`Chọn $2$ vị trí vách trong $12$ chỗ được $C_{12}^2=66$.`, why: R`Dãy có tổng cộng $12$ ký hiệu, và chỉ cần chọn chỗ nào là vách vì các sao giống nhau.` },
+        ],
+        ket: R`Có $66$ nghiệm nguyên không âm.`,
+        checks: [{ expr: "binomial(12,2)", expect: "66" }],
+      },
+      loi: "Dùng công thức nghiệm không âm cho bài đòi mỗi người ít nhất một vật, hoặc ngược lại.",
+      ungDung: "Đếm số cách phân bổ ngân sách theo đơn vị nguyên cho nhiều hạng mục, hoặc số cách chia việc cho các nhóm.",
+      kyNang: "Mã hóa bài toán thành một dãy ký hiệu để đếm, và phân biệt ràng buộc không âm với dương.",
+      luyen: {
+        kind: "luyen",
+        prompt: R`Có bao nhiêu nghiệm nguyên dương của $x+y+z+t=10$?`,
+        think: R`Mỗi ẩn ít nhất bằng $1$, nên trừ trước $1$ cho mỗi ẩn rồi đếm nghiệm không âm của phương trình mới.`,
+        answer: R`Có $84$ nghiệm nguyên dương.`,
+        steps: [
+          { claim: R`Đặt $x=x'+1$ và tương tự, được $x'+y'+z'+t'=6$ với các ẩn không âm.`, why: R`Phép đổi ẩn này giữ đúng số nghiệm, vì mỗi nghiệm dương ứng với đúng một nghiệm không âm của phương trình mới.` },
+          { claim: R`Số nghiệm là $C_{9}^{3}=84$.`, why: R`Có $6$ ngôi sao và $3$ vách ngăn, tổng cộng $9$ chỗ, chọn $3$ chỗ làm vách.` },
+        ],
+        checks: [{ expr: "binomial(9,3)", expect: "84" }],
+      },
+    },
+    {
+      name: "Nguyên lí bù trừ",
+      nhanDang: R`Đề hỏi số phần tử thỏa ít nhất một trong vài điều kiện, như chia hết cho $2$ hoặc cho $3$, và các điều kiện có thể cùng xảy ra.`,
+      phuongPhap: R`Cộng số phần tử của từng tập rồi trừ phần đếm trùng: $|A\cup B|=|A|+|B|-|A\cap B|$. Với ba tập, cộng lại phần giao của cả ba: $|A\cup B\cup C|=|A|+|B|+|C|-|A\cap B|-|B\cap C|-|C\cap A|+|A\cap B\cap C|$. Số bội của $m$ trong $1$ đến $N$ là phần nguyên của $\frac Nm$.`,
+      viDu: {
+        prompt: R`Từ $1$ đến $100$ có bao nhiêu số chia hết cho $2$ hoặc cho $3$?`,
+        steps: [
+          { claim: R`Có $50$ số chia hết cho $2$, $33$ số chia hết cho $3$, và $16$ số chia hết cho $6$.`, why: R`Chia hết cho cả $2$ và $3$ nghĩa là chia hết cho $6$, và mỗi số lượng là phần nguyên của $100$ chia cho số chia.` },
+          { claim: R`Số cần tìm là $50+33-16=67$.`, why: R`Các bội của $6$ được đếm hai lần, một lần trong mỗi tập, nên phải trừ đi một lần.` },
+        ],
+        ket: R`Có $67$ số.`,
+        checks: [{ expr: "floor(100/2)+floor(100/3)-floor(100/6)", expect: "67" }],
+      },
+      loi: "Cộng thẳng số phần tử của hai tập mà quên trừ phần chung.",
+      ungDung: "Thống kê khảo sát khi một người có thể chọn nhiều đáp án, như số học sinh học thêm Toán hoặc Anh.",
+      kyNang: "Nhận ra phần bị đếm trùng và sửa lại bằng phép trừ có hệ thống.",
+      luyen: {
+        kind: "luyen",
+        prompt: R`Từ $1$ đến $1000$ có bao nhiêu số chia hết cho $3$ hoặc cho $5$?`,
+        think: R`Đếm bội của $3$, bội của $5$, rồi trừ bội của $15$ vì chúng bị đếm hai lần.`,
+        answer: R`Có $467$ số.`,
+        steps: [
+          { claim: R`Có $333$ bội của $3$, $200$ bội của $5$ và $66$ bội của $15$.`, why: R`Lấy phần nguyên của $1000$ chia cho từng số, và bội chung của $3$ với $5$ là bội của $15$.` },
+          { claim: R`Số cần tìm là $333+200-66=467$.`, why: R`Theo nguyên lí bù trừ, phần giao bị đếm hai lần nên trừ đi đúng một lần.` },
+        ],
+        checks: [{ expr: "floor(1000/3)+floor(1000/5)-floor(1000/15)", expect: "467" }],
+      },
+    },
+    {
+      name: "Số hạng không chứa x trong khai triển",
+      nhanDang: R`Khai triển $\left(ax^p+\frac b{x^q}\right)^n$, đề hỏi số hạng không chứa $x$ hoặc hệ số của một lũy thừa cho trước.`,
+      phuongPhap: R`Viết số hạng tổng quát $T_{k+1}=C_n^k(ax^p)^{n-k}\left(\frac b{x^q}\right)^k=C_n^ka^{n-k}b^kx^{p(n-k)-qk}$. Cho số mũ của $x$ bằng số mũ cần tìm (bằng $0$ nếu hỏi số hạng tự do), giải ra $k$ nguyên trong $[0;n]$, rồi thay vào để lấy hệ số. Nếu $k$ không nguyên thì không có số hạng đó.`,
+      viDu: {
+        prompt: R`Tìm số hạng không chứa $x$ trong khai triển $\left(x+\frac2{x^2}\right)^6$.`,
+        steps: [
+          { claim: R`Số hạng tổng quát là $C_6^k\,2^k\,x^{6-3k}$.`, why: R`Lũy thừa của $x$ là $6-k$ từ thừa số đầu và $-2k$ từ thừa số sau, cộng lại được $6-3k$.` },
+          { claim: R`Cho $6-3k=0$ được $k=2$, và số hạng là $C_6^2\cdot 2^2=60$.`, why: R`Số mũ bằng $0$ nghĩa là không chứa $x$, và $k=2$ là số nguyên thuộc đoạn $[0;6]$ nên hợp lệ.` },
+        ],
+        ket: R`Số hạng không chứa $x$ bằng $60$.`,
+        checks: [{ expr: "expand((x+2/x**2)**6).coeff(x,0)", expect: "60" }],
+      },
+      loi: "Viết sai số mũ của x ở thừa số có x dưới mẫu, hoặc quên dấu trừ khi b âm.",
+      ungDung: "Tính xác suất có đúng một số lần thành công trong nhiều lần thử, và xấp xỉ nhanh các biểu thức dạng lũy thừa.",
+      kyNang: "Tổng quát hóa bằng số hạng thứ k, rồi giải phương trình theo chỉ số để tìm đúng số hạng cần.",
+      luyen: {
+        kind: "luyen",
+        prompt: R`Tìm số hạng không chứa $x$ trong khai triển $\left(x^2-\frac1x\right)^9$.`,
+        think: R`Viết số hạng tổng quát, tính số mũ của $x$, cho bằng $0$, và chú ý dấu của $(-1)^k$.`,
+        answer: R`Số hạng không chứa $x$ bằng $84$.`,
+        steps: [
+          { claim: R`Số hạng tổng quát là $C_9^k(-1)^kx^{18-3k}$.`, why: R`Thừa số đầu góp $x^{2(9-k)}$ và thừa số sau góp $x^{-k}$, nên số mũ là $18-3k$.` },
+          { claim: R`Cho $18-3k=0$ được $k=6$, số hạng là $C_9^6(-1)^6=84$.`, why: R`Số $k=6$ chẵn nên dấu dương, và $C_9^6=C_9^3=84$.` },
+        ],
+        checks: [{ expr: "expand((x**2-1/x)**9).coeff(x,0)", expect: "84" }],
+      },
+    },
   ],
   sangTao: [
     {
