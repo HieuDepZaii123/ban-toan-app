@@ -8,11 +8,27 @@ Mã nguồn: `src/ui/NewsletterSignup.tsx`, `server/news/newsletter.ts`, bảng 
 - Phụ huynh, giáo viên, học sinh và sinh viên từ 18 tuổi. Học sinh dưới 18 tuổi được nhắc nhờ bố mẹ đăng ký bằng email của bố mẹ.
 - Ô đồng ý luôn để trống. Máy chủ từ chối mọi lượt không có `consent: true`.
 - Máy chủ lưu email (viết thường), vai trò, trang đăng ký, thời điểm và phiên bản lời đồng ý (`NEWS_CONSENT_VERSION` trong `src/lib/newsletterText.ts`). Đổi chữ lời đồng ý thì đổi cả phiên bản.
-- Mỗi địa chỉ mạng được 10 lượt mỗi giờ. Chưa có bước xác nhận qua email, nên vẫn có thể có người ghi email của người khác; thư đầu tiên nên nói rõ cách hủy.
+- Mỗi địa chỉ mạng được 10 lượt mỗi giờ. Người đăng ký phải bấm Xác nhận trong thư xác nhận thì mới vào danh sách, nên ai ghi email của người khác cũng không làm người đó nhận tin.
 
-## Lấy danh sách và gửi thư
+## Thư app tự gửi
 
-Bản này không gửi thư nào. Khi có công cụ gửi thư, xuất danh sách người đã đồng ý và chưa hủy:
+Khi đặt đủ các biến dưới đây trên Vercel, app tự gửi hai loại thư qua [Resend](https://resend.com):
+
+1. **Thư xác nhận** ngay sau lượt đăng ký, có link `/xac-nhan-tin?t=...`. Không gửi lại cho cùng email trong 24 giờ.
+2. **Thư chào** theo vai trò (A1, B1 hoặc C1 trong bộ thư chiến dịch), chỉ sau khi người nhận bấm Xác nhận, đúng một lần. Tiêu đề mở đầu bằng `[QC]`, cuối thư có thông tin người gửi rồi đến link hủy.
+
+| Biến | Dùng để |
+| --- | --- |
+| `RESEND_API_KEY` | Khóa API của Resend. Đặt là Sensitive. |
+| `NEWS_FROM` | Địa chỉ gửi đã xác minh ở Resend, ví dụ `Bàn Toán <tin@ten-mien-cua-ban>`. |
+| `NEWS_SENDER_INFO` | Tên, điện thoại, email, địa chỉ, website của người gửi. Thiếu thì không gửi thư chào. |
+| `NEWS_SITE` | Địa chỉ trang trong link của thư. Để trống thì dùng địa chỉ trang người đăng ký đang mở. |
+
+Thiếu `RESEND_API_KEY` hoặc `NEWS_FROM` thì không gửi thư nào, và người đăng ký chưa thể xác nhận. Nội dung thư nằm trong `server/news/emails.ts`.
+
+## Lấy danh sách và gửi các thư sau
+
+Các thư tiếp theo trong chiến dịch vẫn do bạn gửi bằng công cụ riêng. Xuất danh sách người đã đồng ý, đã xác nhận email và chưa hủy:
 
 ```bash
 npm run news:export -- https://ban-toan.vercel.app > nhan-tin.csv
