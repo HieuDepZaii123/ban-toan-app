@@ -1,16 +1,19 @@
 /**
- * Bản đồ dạng bài hình học theo chương trình lớp 9 đến 12: mỗi dạng chỉ tới công cụ Xưởng hình giải được nó
+ * Bản đồ dạng bài hình học theo chương trình lớp 8 đến 12: mỗi dạng chỉ tới công cụ Xưởng hình giải được nó
  * và cách gõ đề cho công cụ đó.
  */
 import { fold, matchesTerms, searchTerms } from "../lib/text.ts";
 
 type Duo = readonly [string, string];
 export type ProblemType = { name: Duo; tool: string; tip: Duo };
-export type Chapter = { grade: 9 | 10 | 11 | 12; name: Duo; types: ProblemType[] };
+export type Chapter = { grade: 8 | 9 | 10 | 11 | 12; name: Duo; types: ProblemType[] };
 
 export const TOOL_NAMES: Record<string, Duo> = {
   "de-bai": ["Từ đề bài: vẽ và chứng minh", "From a problem: draw and prove"],
   "giai-tam-giac": ["Giải tam giác", "Solve a triangle"],
+  "tam-giac-vuong": ["Tam giác vuông", "Right triangles"],
+  "ta-let": ["Ta-lét và đồng dạng", "Thales and similarity"],
+  "da-giac-deu": ["Đa giác đều", "Regular polygons"],
   "day-cung": ["Dây cung và hình quạt", "Chords and sectors"],
   "tu-giac": ["Tứ giác đặc biệt", "Special quadrilaterals"],
   vecto: ["Vectơ", "Vectors"],
@@ -33,6 +36,16 @@ const T = (name: Duo, tool: string, tip: Duo): ProblemType => ({ name, tool, tip
 
 export const CHAPTERS: Chapter[] = [
   {
+    grade: 8,
+    name: ["Định lí Pythagore, định lí Ta-lét, tam giác đồng dạng", "Pythagoras, Thales and similar triangles"],
+    types: [
+      T(["Định lí Pythagore: tìm cạnh tam giác vuông", "Pythagoras: find a side of a right triangle"], "tam-giac-vuong", ["Nhập hai cạnh đã biết, ví dụ AB và AC.", "Enter the two known sides, such as AB and AC."]),
+      T(["Định lí Ta-lét, hệ quả: tính đoạn thẳng khi DE ∥ BC", "Thales and its corollary: lengths when DE ∥ BC"], "ta-let", ["Nhập các đoạn đã biết trên AB, AC hoặc DE, BC.", "Enter the known lengths on AB, AC or DE, BC."]),
+      T(["Ta-lét đảo: chứng minh hai đường thẳng song song", "Converse of Thales: prove two lines parallel"], "ta-let", ["Nhập đủ AD, DB, AE, EC để so sánh hai tỉ số.", "Enter AD, DB, AE, EC to compare the two ratios."]),
+      T(["Tam giác đồng dạng: cạnh, chu vi, tỉ số diện tích", "Similar triangles: sides, perimeter, area ratio"], "ta-let", ["Chọn Hai tam giác đồng dạng, nhập cạnh hoặc chu vi, diện tích đã biết.", "Pick Similar triangles, then enter known sides, perimeters or areas."]),
+    ],
+  },
+  {
     grade: 9,
     name: ["Chứng minh hình học phẳng", "Plane geometry proofs"],
     types: [
@@ -45,7 +58,8 @@ export const CHAPTERS: Chapter[] = [
     grade: 9,
     name: ["Hệ thức lượng trong tam giác vuông", "Right-triangle relations"],
     types: [
-      T(["Tính cạnh, góc, đường cao của tam giác vuông", "Sides, angles and altitude of a right triangle"], "giai-tam-giac", ["Chọn hai cạnh và góc xen giữa, nhập góc 90°.", "Pick two sides and the included angle, with 90°."]),
+      T(["Tính cạnh, đường cao, hình chiếu của tam giác vuông", "Sides, altitude and projections of a right triangle"], "tam-giac-vuong", ["Nhập hai yếu tố bất kì, ví dụ BH và CH, hoặc cạnh huyền và đường cao.", "Enter any two elements, such as BH and CH, or the hypotenuse and altitude."]),
+      T(["Tỉ số lượng giác của góc nhọn, giải tam giác vuông", "Trig ratios of an acute angle, solving right triangles"], "tam-giac-vuong", ["Nhập một cạnh và góc B hoặc C; lời giải ghi sin, cos, tan, cot.", "Enter one side and angle B or C; the solution lists sin, cos, tan, cot."]),
     ],
   },
   {
@@ -56,6 +70,7 @@ export const CHAPTERS: Chapter[] = [
       T(["Độ dài cung, diện tích hình quạt, hình viên phân", "Arc length, sector and segment area"], "day-cung", ["Nhập bán kính và góc ở tâm.", "Enter the radius and the central angle."]),
       T(["Góc nội tiếp, tứ giác nội tiếp, tiếp tuyến", "Inscribed angles, cyclic quadrilaterals, tangents"], "dinh-ly", ["Kéo các điểm trên hình để thấy định lí luôn đúng.", "Drag the points to see the theorem hold."]),
       T(["Đường tròn ngoại tiếp, nội tiếp tam giác", "Circumcircle and incircle of a triangle"], "ngoai-tiep", ["Dựng ba điểm, công cụ dựng tâm và bán kính.", "Place three points; the tool builds the centre and radius."]),
+      T(["Đa giác đều: cạnh, bán kính, góc, diện tích", "Regular polygons: side, radii, angles, area"], "da-giac-deu", ["Nhập số cạnh và một đại lượng: cạnh, R, r, chu vi hoặc diện tích.", "Enter n and one of side, R, r, perimeter or area."]),
     ],
   },
   {
