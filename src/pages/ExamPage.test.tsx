@@ -6,6 +6,8 @@ import { setLang } from "../lib/store.ts";
 import { fakeServer, renderAt } from "../test/render.tsx";
 import { ExamPage } from "./ExamPage.tsx";
 import { LICENSE_KEY } from "../premium/license.ts";
+import { thptById } from "../thpt/bank.ts";
+import { buildPaper } from "../thpt/exam2025.ts";
 import { REVIEW_KEY } from "../thpt/review.ts";
 
 beforeEach(() => {
@@ -142,6 +144,41 @@ describe("ExamPage", () => {
     expect(screen.getByRole("heading", { name: "Weak-topic focus paper" })).toBeInTheDocument();
     expect(screen.getByText("Focus papers are Premium.", { exact: false })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Start a focus paper" })).not.toBeInTheDocument();
+  });
+
+  test("lets Premium learners lay out a new paper for printing, with its answer key", async () => {
+    const user = userEvent.setup();
+    const now = Date.now();
+    const license = "bt_abcdefghijklmnop";
+    localStorage.setItem(LICENSE_KEY, license);
+    localStorage.setItem("ban-toan-premium-cache", JSON.stringify({ key: license, until: now + 86_400_000 }));
+    fakeServer({ "GET /api/premium/status": () => ({ body: { active: true, premiumUntil: now + 86_400_000 } }) });
+    vi.spyOn(crypto, "getRandomValues").mockImplementation(<T extends ArrayBufferView | null>(array: T): T => { (array as unknown as Uint32Array)[0] = 1679615; return array; });
+    const print = vi.spyOn(window, "print").mockImplementation(() => {});
+    renderAt("/thi-thu", <ExamPage />);
+
+    await user.click(screen.getByRole("button", { name: "Make a paper to print" }));
+
+    expect(screen.getByRole("heading", { level: 1, name: "THPT mathematics mock paper · Code ZZZZ" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Answer key · Paper code ZZZZ" })).toBeInTheDocument();
+    const paper = buildPaper(1679615);
+    const key = screen.getByRole("table", { name: "Part I (0.25 points each)" });
+    expect(within(key).getAllByRole("cell").map((cell) => cell.textContent)).toEqual(paper.mcq.map((id) => "ABCD"[thptById.get(id)!.answer]));
+    expect(screen.getByRole("table", { name: /^Part II \(1 right/ })).toBeInTheDocument();
+    expect(within(screen.getByRole("table", { name: "Part III (0.5 points each)" })).getAllByRole("cell")).toHaveLength(6);
+    await user.click(screen.getByRole("button", { name: "Print or save as PDF" }));
+    expect(print).toHaveBeenCalledTimes(1);
+    expect(localStorage.getItem(EXAM_KEY)).toBeNull();
+
+    await user.click(screen.getByRole("button", { name: "Back" }));
+    expect(screen.getByRole("heading", { level: 1, name: "2025 THPT mock exam" })).toBeInTheDocument();
+  });
+
+  test("keeps printing papers for Premium", () => {
+    renderAt("/thi-thu", <ExamPage />);
+    expect(screen.getByRole("heading", { name: "Print a paper" })).toBeInTheDocument();
+    expect(screen.getByText("Printing papers is Premium.", { exact: false })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Make a paper to print" })).not.toBeInTheDocument();
   });
 
   test("stays in the paper when the learner cancels an early submit", async () => {

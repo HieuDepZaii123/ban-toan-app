@@ -85,3 +85,23 @@ test("the Vietnamese edition uses comma decimals and its own wording", () => {
   expect(screen.getByRole("status")).toHaveTextContent("Cắt lỗ chạm trước giá thanh lý");
   expect(screen.getByRole("img", { name: /Tài khoản theo giá/ })).toBeInTheDocument();
 });
+test("flat short has no negative zero, but an adverse move still shows a loss", () => {
+  render(<PositionLab lang="vi" />);
+  fireEvent.click(screen.getByRole("button", { name: "Short" }));
+  expect(value("Lãi lỗ nổi")).toBe("0,00");
+  expect(value("Lãi lỗ trên ký quỹ")).toBe("0,0%");
+  slide("Biến động giá (%)", 1);
+  expect(value("Lãi lỗ nổi")).toBe("-1,96");
+});
+
+test("the ladder uses the selected margin mode and available pool", () => {
+  render(<PositionLab lang="en" />);
+  const cells = (n: number) => screen.getByRole("rowheader", { name: n + "×" }).closest("tr")!.cells;
+  slide("Fee per side (%)", 0);
+  expect(cells(1)[2]).toHaveTextContent("—");
+  expect(cells(20)[4]).toHaveTextContent("No");
+  fireEvent.click(screen.getByRole("button", { name: "Cross" }));
+  expect(cells(20)[4]).toHaveTextContent("✓");
+  slide("Other positions’ floating loss (% of wallet)", 90);
+  expect(cells(1)[4]).toHaveTextContent("No funds");
+});
