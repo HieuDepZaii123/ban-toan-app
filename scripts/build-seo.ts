@@ -10,6 +10,7 @@ import { GRADES, loadGradeBook } from "../src/content/grades/load.ts";
 import { localizeGradeBook, localizeKnowledge, type EnDict } from "../src/content/i18n/en.ts";
 import { loadKnowledge } from "../src/content/knowledge/index.ts";
 import { methodsData } from "../src/methods/catalog.ts";
+import { hocLech } from "../src/hoclech/catalog.ts";
 import { sciences } from "../src/science/catalog.ts";
 import { renderSeoHead, resolveSeoSiteUrl, SITE_DESCRIPTION, SITE_TITLE } from "./seo-meta.ts";
 import { staticPolicy } from "./build/scriptPolicy.ts";
@@ -345,6 +346,35 @@ for (const method of methodsData.methods) {
     body: `<article>${breadcrumb(path, method.title)}<h1>${escapeHtml(method.title)}</h1>${paragraph(method.blurb)}<h2>Khi nào dùng</h2>${list(method.spot)}<h2>Cách suy nghĩ</h2>${list(method.thinking)}<h2>Điều cần kiểm tra</h2>${list(method.care)}<h2>Công thức</h2>${list(method.formulas)}${method.examples.map((example) => `<section><h2>${escapeHtml(example.title)}</h2>${paragraph(example.prompt)}${list(example.steps)}${paragraph(example.result)}</section>`).join("")}<h2>Lỗi thường gặp</h2>${list(method.mistakes)}<p><a href="/phuong-phap">Xem mọi phương pháp</a></p></article>`,
     structuredData: [learningResource(method.title, path, method.blurb, "Study guide"), breadcrumbData(path, method.title), howToData(`Cách áp dụng ${method.title}`, method.thinking, method.blurb)],
   });
+}
+
+// Toán cho người học lệch: trang chọn môn và một trang cho mỗi môn mạnh, cả hai thứ tiếng.
+for (const english of [false, true]) {
+  const root = english ? "/en/hoc-lech" : "/hoc-lech";
+  const heading = english ? hocLech.titleEn : hocLech.title;
+  const lead = english ? hocLech.leadEn : hocLech.lead;
+  addPage({
+    path: root,
+    interactive: true,
+    title: `${heading} · Bàn Toán`,
+    description: lead,
+    body: `<article>${breadcrumb(root, heading, english)}<h1>${escapeHtml(heading)}</h1>${paragraph(lead)}${list(english ? hocLech.gentleEn : hocLech.gentle)}${linkList(hocLech.paths.map((item) => ({ href: `${root}/${item.id}`, label: english ? item.titleEn : item.title })))}</article>`,
+    structuredData: [learningResource(heading, root, lead, "Course", english ? "en" : "vi"), breadcrumbData(root, heading)],
+  });
+  for (const item of hocLech.paths) {
+    const path = `${root}/${item.id}`;
+    const title = english ? item.titleEn : item.title;
+    const blurb = english ? item.blurbEn : item.blurb;
+    const bridges = item.bridges.map((bridge) => `<section><h2>${escapeHtml(bridge.title)}</h2>${paragraph(bridge.know)}${paragraph(bridge.math)}${paragraph(bridge.example.prompt)}${list(bridge.example.steps)}${paragraph(bridge.example.result)}</section>`).join("");
+    addPage({
+      path,
+      interactive: true,
+      title: `${title} · Bàn Toán`,
+      description: blurb,
+      body: `<article>${breadcrumb(path, title, english)}<h1>${escapeHtml(title)}</h1>${paragraph(blurb)}${english ? "" : paragraph(item.opener) + bridges}<p><a href="${root}">${english ? "All subjects" : "Chọn môn khác"}</a></p></article>`,
+      structuredData: [learningResource(title, path, blurb, "Study guide", english ? "en" : "vi"), breadcrumbData(path, title)],
+    });
+  }
 }
 
 addPage({

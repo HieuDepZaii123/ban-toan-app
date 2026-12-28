@@ -99,8 +99,14 @@ export const trail = {
     hint:["Đường vuông góc từ tâm chia đôi dây.","The perpendicular from the center bisects the chord."],
     solution:["Nửa dây dài √(5² − 3²) = 4 cm nên dây dài 8 cm.","Half the chord is √(5² − 3²) = 4 cm, so the chord is 8 cm long."],answer:8
   },
+  "goc-duong-tron":{
+    tags:"góc nội tiếp góc ở tâm cung bị chắn tiếp tuyến tứ giác nội tiếp cát tuyến inscribed angle central angle arc tangent cyclic quadrilateral secant",
+    prompt:["Góc nội tiếp chắn cung có số đo 110°. Góc đó bằng bao nhiêu độ?","An inscribed angle subtends an arc of 110°. How many degrees is the angle?"],
+    hint:["Góc nội tiếp bằng nửa số đo cung bị chắn.","An inscribed angle is half its arc."],
+    solution:["110° / 2 = 55°.","110° / 2 = 55°."],answer:55
+  },
   "tu-giac":{
-    tags:"hình thoi đường chéo diện tích rhombus diagonals area",
+    tags:"hình thoi hình thang vuông đường chéo diện tích rhombus trapezoid diagonals area",
     prompt:["Hình thoi có hai đường chéo dài 6 và 10 cm. Diện tích bằng bao nhiêu cm²?","A rhombus has diagonals of 6 and 10 cm. Find its area in cm²."],
     hint:["Hai đường chéo vuông góc và chia đôi nhau.","The diagonals bisect each other at right angles."],
     solution:["Bốn tam giác vuông có tổng diện tích 4 × 3 × 5 / 2 = 30 cm².","The four right triangles have total area 4 × 3 × 5 / 2 = 30 cm²."],answer:30
