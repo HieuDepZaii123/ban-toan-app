@@ -75,6 +75,24 @@ export const trail = {
     hint:["Dùng định lý Pythagore.","Use the Pythagorean theorem."],
     solution:["Cạnh huyền dài √(6² + 8²) = 10 cm.","The hypotenuse is √(6² + 8²) = 10 cm."],answer:10
   },
+  "tam-giac-vuong":{
+    tags:"hệ thức lượng đường cao hình chiếu tỉ số lượng giác sin cos tan cot góc nhọn altitude projection trig ratio acute angle",
+    prompt:["Tam giác ABC vuông tại A có đường cao AH, BH = 4 và CH = 9. Tính AH.","Right triangle ABC has its right angle at A and altitude AH, with BH = 4 and CH = 9. Find AH."],
+    hint:["Đường cao ứng với cạnh huyền: AH² = BH · CH.","For the altitude to the hypotenuse, AH² = BH · CH."],
+    solution:["AH² = 4 · 9 = 36 nên AH = 6.","AH² = 4 · 9 = 36, so AH = 6."],answer:6
+  },
+  "ta-let":{
+    tags:"talet ta-lét thales song song tỉ lệ đồng dạng tỉ số đồng dạng parallel proportional similar triangles ratio",
+    prompt:["D thuộc AB, E thuộc AC, DE ∥ BC. Biết AD = 4, DB = 2, AE = 6. Tính EC.","D lies on AB, E on AC, and DE ∥ BC. Given AD = 4, DB = 2, AE = 6, find EC."],
+    hint:["Định lí Ta-lét: AD/DB = AE/EC.","Thales' theorem: AD/DB = AE/EC."],
+    solution:["EC = AE · DB / AD = 6 · 2 / 4 = 3.","EC = AE · DB / AD = 6 · 2 / 4 = 3."],answer:3
+  },
+  "da-giac-deu":{
+    tags:"đa giác đều lục giác ngũ giác góc trong bán kính nội tiếp ngoại tiếp regular polygon hexagon pentagon interior angle inradius circumradius",
+    prompt:["Mỗi góc trong của ngũ giác đều bằng bao nhiêu độ?","How many degrees is each interior angle of a regular pentagon?"],
+    hint:["Tổng các góc trong của n-giác là (n − 2) · 180°.","An n-gon's interior angles add up to (n − 2) · 180°."],
+    solution:["(5 − 2) · 180° / 5 = 108°.","(5 − 2) · 180° / 5 = 108°."],answer:108
+  },
   "day-cung":{
     tags:"đường tròn bán kính dây cung chord arc circle radius",
     prompt:["Đường tròn bán kính 5 cm có một dây cách tâm 3 cm. Dây dài bao nhiêu cm?","A chord lies 3 cm from the center of a circle of radius 5 cm. Find its length in cm."],

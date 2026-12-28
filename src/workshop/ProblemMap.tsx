@@ -5,7 +5,7 @@ import { useLang } from "../ui/useLang.ts";
 import { filterMap, TOOL_NAMES } from "./problemMap.ts";
 import "./triangleSolver.css";
 
-const GRADES = [9, 10, 11, 12] as const;
+const GRADES = [8, 9, 10, 11, 12] as const;
 
 /** Bản đồ dạng bài: chọn lớp hoặc gõ tên dạng, rồi mở đúng công cụ. */
 export function ProblemMap() {
