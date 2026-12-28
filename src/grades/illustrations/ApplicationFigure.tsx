@@ -3,10 +3,11 @@ import type { Scenes } from "./drawing.tsx";
 import { primary } from "./primary.tsx";
 import { middle } from "./middle.tsx";
 import { upper } from "./upper.tsx";
+import { moi } from "./moi.tsx";
 import { mountDiagram } from "./motion.ts";
 import "./illustrations.css";
 
-const scenes: Scenes = { ...primary, ...middle, ...upper };
+const scenes: Scenes = { ...primary, ...middle, ...upper, ...moi };
 
 export const ApplicationFigure = memo(function ApplicationFigure({ lesson }: { lesson: string }) {
   const host = useRef<HTMLElement>(null);

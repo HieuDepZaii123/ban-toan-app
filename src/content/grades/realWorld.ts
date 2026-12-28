@@ -503,6 +503,19 @@ export const realWorldRows: Record<string, Row> = {
   "9/on10-vi-et": ["Khung cửa", "Hai cạnh khung cửa, tính theo mét, là nghiệm của $x^2-7x+m=0$. Đường chéo dài 5 m. Tìm $m$.", "Ta có $x_1^2+x_2^2=49-2m=25$ nên $m=12$. Khi đó $\\Delta=1>0$, hai cạnh là 3 m và 4 m.", "(7**2-5**2)/2"],
   "9/on10-lap-he": ["Trộn cà phê", "Trộn cà phê 200 nghìn/kg với loại 300 nghìn/kg được 10 kg giá 240 nghìn/kg. Cần bao nhiêu kg loại 300 nghìn?", "Ta có $x+y=10$ và $200x+300y=2400$. Giải hệ được $y=4$, cần 4 kg.", "(2400-200*10)/100"],
   "9/on10-hinh": ["Lối đi quanh bồn hoa", "Từ cổng A kẻ hai lối đi tiếp xúc với bồn hoa tròn tâm O tại B và C. Góc BAC bằng 50°. Góc BOC bằng bao nhiêu độ?", "Tứ giác ABOC có hai góc vuông tại B và C nên nội tiếp. Góc BOC là $180^\\circ-50^\\circ=130^\\circ$.", "180-50"],
+  "1/thu-tu-10": ["Xếp hàng mua vé", "Bạn Nam đứng thứ 7 trong hàng mua vé. Bạn đứng ngay trước Nam đứng thứ mấy?", "Người đứng ngay trước có số thứ tự là số liền trước: $7-1=6$. Bạn đó đứng thứ 6.", "7-1"],
+  "1/o-trong-10": ["Đếm kẹo", "Bé có một ít kẹo trong túi. Mẹ cho thêm 3 cái thì bé có 8 cái. Lúc đầu túi có mấy cái kẹo?", "Số kẹo lúc đầu cộng 3 thành 8, nên lúc đầu là $8-3=5$. Túi có 5 cái kẹo.", "8-3"],
+  "1/sap-xep-20": ["Chọn hộp bút", "Hộp xanh có 12 cây bút, hộp đỏ có 16 cây, hộp vàng có 9 cây. Bé muốn lấy hộp nhiều bút nhất. Hộp đó có mấy cây?", "Số 9 bé nhất, còn 12 và 16 cùng một chục nên so hàng đơn vị: $16>12$. Hộp đỏ có 16 cây bút.", "16"],
+  "2/thanh-phan-nhan-chia": ["Chia bánh", "Mẹ có 24 cái bánh, xếp đều vào các hộp, mỗi hộp 4 cái. Cần mấy hộp?", "Đây là phép chia $24:4=6$, trong đó 24 là số bị chia, 4 là số chia và thương là 6. Cần 6 hộp.", "24/4"],
+  "2/tu-giac-2": ["Rào vườn rau", "Luống rau hình tứ giác có bốn cạnh dài 3 m, 4 m, 3 m và 5 m. Cần bao nhiêu mét dây để rào một vòng?", "Cộng bốn cạnh: $3+4+3+5=15$. Cần 15 m dây.", "3+4+3+5"],
+  "2/tia-so-2": ["Đọc đồng hồ điện", "Kim đồng hồ điện chỉ vào vạch nằm giữa vạch 300 và vạch 500, các vạch là số tròn trăm. Kim chỉ số nào?", "Giữa 300 và 500 chỉ có một số tròn trăm là $300+100=400$. Kim chỉ số 400.", "300+100"],
+  "2/kha-nang-2": ["Bốc thăm", "Hộp thăm có 5 lá thăm đều ghi chữ Quà. Bạn bốc một lá. Có mấy lá thăm không ghi chữ Quà?", "Mọi lá đều ghi chữ Quà nên bốc lá nào cũng có quà, việc đó chắc chắn. Số lá không ghi Quà là $5-5=0$.", "5-5"],
+  "4/lam-tron-4": ["Đọc tin tức", "Bản tin viết một buổi hòa nhạc có 47 360 khán giả. Phóng viên làm tròn đến hàng nghìn. Bản tin ghi khoảng bao nhiêu người?", "Chữ số hàng trăm là 3, nhỏ hơn 5, nên giữ nguyên hàng nghìn. Bản tin ghi khoảng 47 000 người.", "47000"],
+  "4/binh-hanh-thoi-4": ["Làm diều", "Khung diều hình thoi có mỗi cạnh dài 35 cm. Cần bao nhiêu xăng-ti-mét nan tre để làm viền diều?", "Hình thoi có bốn cạnh bằng nhau nên viền dài $35\\times 4=140$ cm. Cần 140 cm nan tre.", "35*4"],
+  "4/phan-so-cua-so-4": ["Tiền tiết kiệm", "Bạn Minh có 250 nghìn đồng tiền mừng tuổi và để dành $\\frac{3}{5}$ số tiền đó. Minh để dành bao nhiêu nghìn đồng?", "Một phần năm là $250:5=50$ nghìn, ba phần là $50\\times 3=150$ nghìn. Minh để dành 150 nghìn đồng.", "250/5*3"],
+  "5/hinh-ghep-5": ["Lát sàn", "Phòng khách hình chữ L gồm một phần 5 m nhân 4 m và một phần 2 m nhân 3 m. Cần lát gạch bao nhiêu mét vuông?", "Hai phần có diện tích $5\\times 4=20$ m² và $2\\times 3=6$ m². Cần lát 26 m².", "5*4+2*3"],
+  "5/don-vi-the-tich-5": ["Bể nước nhà", "Bồn nước trên mái có thể tích 1,5 m³. Bồn chứa đầy được bao nhiêu lít nước?", "Ta có $1{,}5$ m³ $=1500$ dm³, mà mỗi đề-xi-mét khối là một lít. Bồn chứa 1500 lít nước.", "1.5*1000"],
+  "5/nhan-chia-thoi-gian-5": ["Học bơi", "Mỗi buổi học bơi dài 1 giờ 15 phút. Một tuần học 3 buổi thì học bao nhiêu phút?", "Mỗi buổi 75 phút, ba buổi là $75\\times 3=225$ phút, tức 3 giờ 45 phút. Học 225 phút.", "75*3"],
 };
 
 export function realWorldFor(grade: number, id: string): RealWorld | undefined {

@@ -496,6 +496,19 @@ export const applications: Record<string, [prompt:string, hint:string, why:strin
   "9/on10-vi-et": ["Hai cạnh mảnh đất chữ nhật, tính theo mét, là hai nghiệm của x² − 14x + m = 0. Diện tích đất là 45 m². Cạnh dài mấy mét?","Tích hai nghiệm bằng m","m = 45, hai nghiệm là 5 và 9", 9],
   "9/on10-lap-he": ["Rạp bán 90 vé gồm loại 50 nghìn và loại 80 nghìn, thu 5 400 nghìn đồng. Bán được mấy vé 80 nghìn?","Lập hệ theo số vé và số tiền","30y = 5 400 − 4 500 nên y = 30", 30],
   "9/on10-hinh": ["Mái vòm là một cung tròn có dây AB dài 24 m. Tâm cách dây AB 5 m. Bán kính mái vòm dài mấy mét?","Đường vuông góc từ tâm chia đôi dây","√(12² + 5²) = 13", 13],
+  "1/thu-tu-10": ["Toa tàu thứ 8 chở hành lý. Toa ngay sau nó là toa thứ mấy?", "Đếm thêm một", "8 + 1 = 9", 9],
+  "1/o-trong-10": ["Lọ có một số bông hoa, cắm thêm 4 bông thì lọ có 9 bông. Lúc đầu lọ có mấy bông?", "Lấy tổng bớt phần thêm vào", "9 − 4 = 5", 5],
+  "1/sap-xep-20": ["Ba cây bút chì dài 13 cm, 18 cm và 15 cm. Cây dài nhất dài mấy cm?", "Cùng một chục thì so hàng đơn vị", "18 lớn hơn 15 và 13", 18],
+  "2/thanh-phan-nhan-chia": ["Thương của phép chia có số bị chia 32 và số chia 4 là bao nhiêu?", "Tìm số nhân 4 được 32", "4 × 8 = 32", 8],
+  "2/tu-giac-2": ["Mảnh vải hình tứ giác có các cạnh 6 dm, 5 dm, 6 dm, 7 dm. Viền quanh mảnh vải dài mấy dm?", "Cộng cả bốn cạnh", "6 + 5 + 6 + 7 = 24", 24],
+  "2/tia-so-2": ["Trên tia số chia theo từng trăm, vạch ngay sau vạch 600 ghi số nào?", "Hai vạch liền nhau cách nhau 100", "600 + 100 = 700", 700],
+  "2/kha-nang-2": ["Túi có 6 viên kẹo đều vị cam. Có mấy viên kẹo vị dâu?", "Trong túi chỉ có kẹo cam", "Lấy được kẹo dâu là không thể", 0],
+  "4/lam-tron-4": ["Một con đường dài 18 650 m. Làm tròn đến hàng nghìn thì dài khoảng mấy mét?", "Nhìn chữ số hàng trăm", "6 lớn hơn 5 nên lên 19 000", 19000],
+  "4/binh-hanh-thoi-4": ["Tấm bìa hình bình hành có hai cạnh liền nhau 14 cm và 9 cm. Chu vi tấm bìa là mấy cm?", "Cạnh đối bằng nhau", "(14 + 9) × 2 = 46", 46],
+  "4/phan-so-cua-so-4": ["Cửa hàng nhập 180 kg gạo, đã bán 5/6 số gạo. Đã bán mấy kg gạo?", "Chia 6 phần rồi lấy 5 phần", "180 : 6 × 5 = 150", 150],
+  "5/hinh-ghep-5": ["Tấm thảm hình chữ nhật 6 m nhân 4 m được khoét một ô vuông cạnh 1 m ở góc. Diện tích còn lại là mấy mét vuông?", "Lấy hình lớn bớt phần khoét", "24 − 1 = 23", 23],
+  "5/don-vi-the-tich-5": ["Một can nước chứa 20 lít. Can đó chứa mấy đề-xi-mét khối nước?", "1 lít bằng 1 dm³", "20 lít là 20 dm³", 20],
+  "5/nhan-chia-thoi-gian-5": ["Ba bạn trực nhật chia đều 1 giờ 30 phút. Mỗi bạn trực mấy phút?", "Đổi ra phút rồi chia", "90 : 3 = 30", 30],
 };
 
 export function applicationFor(grade:number, id:string): GradeDrill | undefined {
