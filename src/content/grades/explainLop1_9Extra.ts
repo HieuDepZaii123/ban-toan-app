@@ -108,6 +108,54 @@ export const EXPLAIN_LOP1_9_EXTRA: Record<string, Explain> = {
     why: R`Đối xứng qua tâm $O$ đưa mỗi đỉnh sang một đỉnh đối diện, cách $O$ một khoảng như nhau. Các đỉnh phải ghép thành từng cặp nên số đỉnh là số chẵn, còn tam giác có $3$ đỉnh nên không thể có tâm đối xứng.`,
     pit: R`Nhầm tâm đối xứng với trục đối xứng. Trục đối xứng là một đường thẳng để gấp, còn tâm đối xứng là một điểm để quay nửa vòng; hình thang cân có trục nhưng không có tâm đối xứng.`,
   },
+  "so-0": {
+    why: R`Đếm số đồ vật trong một cái hộp rỗng thì không có gì để đếm, nên cần một số riêng cho trường hợp đó. Thêm một nhóm rỗng vào không làm nhóm kia nhiều lên.`,
+    pit: R`Cho rằng $0$ không phải là một số. Số $0$ vẫn là một số, dùng để nói rằng không có gì.`,
+  },
+  "tach-gop": {
+    why: R`Chia một nhóm đồ vật ra hai phần không làm mất đi vật nào. Vì thế hai phần gộp lại luôn bằng cả nhóm, và đây là gốc của cả phép cộng lẫn phép trừ.`,
+    pit: R`Chỉ nhớ một cách tách. Số $5$ tách được thành $4$ và $1$, cũng tách được thành $3$ và $2$.`,
+  },
+  "toan-them": {
+    why: R`Thêm vào là gộp hai nhóm thành một nhóm lớn hơn, và gộp nhóm chính là phép cộng. Vì thế đề nói thêm, tặng thêm hay mua thêm thì mình cộng.`,
+    pit: R`Thấy hai số trong đề là vội trừ. Phải đọc xem đồ vật nhiều lên hay ít đi: nhiều lên thì cộng, ít đi mới trừ.`,
+  },
+  "toan-bot": {
+    why: R`Bớt đi là lấy một phần ra khỏi nhóm, và lấy ra thì phần còn lại ít hơn ban đầu. Phép trừ cho đúng số đồ vật còn lại, và cộng lại phần đã bớt thì được số ban đầu.`,
+    pit: R`Cộng hai số trong đề thay vì trừ. Hãy hỏi xem đồ vật bị lấy đi hay thêm vào, rồi mới chọn phép tính.`,
+  },
+  "cong-tru-1000": {
+    why: R`Số có ba chữ số vẫn chỉ gồm trăm, chục và đơn vị. Cộng hay trừ từng hàng, rồi đổi mười đơn vị thành một chục, mười chục thành một trăm khi cần.`,
+    pit: R`Đặt số có hai chữ số lệch sang trái khi cộng với số có ba chữ số. Chữ số hàng đơn vị phải thẳng cột với hàng đơn vị.`,
+  },
+  "kg-lit": {
+    why: R`Đơn vị đo là một lượng mẫu mọi người thống nhất dùng chung. Vật nặng mấy kilôgam nghĩa là nặng bằng ngần ấy quả cân một kilôgam.`,
+    pit: R`Cộng số kilôgam với số lít. Hai đơn vị đo hai thứ khác nhau nên không cộng với nhau được.`,
+  },
+  "gio-phut": {
+    why: R`Kim phút đi hết một vòng mặt đồng hồ là $60$ phút, và mặt đồng hồ chia thành $12$ số. Từ số này sang số kế tiếp, kim phút đi $60:12=5$ phút.`,
+    pit: R`Thấy kim phút chỉ số $6$ thì đọc là $6$ phút. Số $6$ trên mặt đồng hồ ứng với $30$ phút.`,
+  },
+  "hinh-khoi": {
+    why: R`Tên gọi của hình và khối dựa trên đặc điểm đếm được và nhìn được: số cạnh, số đỉnh, mặt phẳng hay mặt cong. Xoay hình hay đổi kích thước không làm đổi các đặc điểm ấy.`,
+    pit: R`Chỉ gọi hình vuông và hình chữ nhật là hình tứ giác. Mọi hình khép kín có bốn cạnh thẳng đều là hình tứ giác, kể cả khi méo.`,
+  },
+  "bieu-do-tranh": {
+    why: R`Mỗi hình vẽ ứng với đúng một đồ vật, nên hàng dài hơn là hàng có nhiều đồ vật hơn. Nhìn độ dài các hàng là so sánh được ngay, chưa cần đếm.`,
+    pit: R`Vẽ các hình to nhỏ khác nhau hoặc không thẳng cột. Khi đó hàng dài hơn chưa chắc có nhiều hình hơn.`,
+  },
+  "nhieu-hon": {
+    why: R`Hai nhóm xếp thành từng đôi thì phần thừa ra của nhóm lớn chính là hiệu hai số. Vì vậy hỏi nhiều hơn bao nhiêu thì lấy số lớn trừ số bé.`,
+    pit: R`Thấy từ ít hơn là trừ ngay. Khi đề cho số bé và hỏi số lớn thì phải cộng, vì số lớn bằng số bé cộng phần chênh lệch.`,
+  },
+  "bang-nhan-3-9": {
+    why: R`Bảng nhân nào cũng dựng được từ phép cộng lặp. Không cần nhớ rời từng dòng: từ một tích đã biết, thêm hoặc bớt một lần thừa số là ra tích bên cạnh.`,
+    pit: R`Nhầm $6\times 8$ với $7\times 8$ vì hai kết quả $48$ và $56$ đứng gần nhau. Kiểm tra bằng cách thêm một lần $8$ vào $48$.`,
+  },
+  "rut-ve-don-vi": {
+    why: R`Các đơn vị giống nhau thì có giá trị bằng nhau, nên chia tổng cho số đơn vị cho giá trị của một đơn vị. Nhiều đơn vị hơn thì giá trị gấp lên cùng số lần đó, nên nhân lên.`,
+    pit: R`Chỉ làm một phép tính rồi dừng. Cần chia để biết giá trị của một đơn vị trước, rồi mới nhân với số đơn vị mới.`,
+  },
   "cong-tru-da-thuc-7": {
     why: R`Mỗi hạng tử có dạng $ax^n$, nên hai hạng tử cùng số mũ là $ax^n$ và $bx^n$. Đặt $x^n$ làm thừa số chung, ta có $ax^n+bx^n=(a+b)x^n$, nghĩa là chỉ cộng hệ số.`,
     pit: R`Quên đổi dấu mọi hạng tử trong ngoặc khi trừ đa thức. Dấu trừ trước ngoặc làm $-(x-4)$ thành $-x+4$ chứ không phải $-x-4$.`,

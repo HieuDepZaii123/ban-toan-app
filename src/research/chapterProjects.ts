@@ -588,4 +588,20 @@ export const chapterProjects: Record<string, { vi: string; en: string }> = {
     vi: "Dây điện và ống nước trong phòng cách nhau bao xa? Chọn hai cạnh chéo nhau của một căn phòng, đo các kích thước, tính khoảng cách và kiểm tra bằng thước dây.",
     en: "How far apart are a cable and a pipe in a room? Pick two skew edges of a room, measure its dimensions, compute the distance and check it with a tape measure.",
   },
+  "1/bai-toan-1": {
+    vi: "Một phép tính kể được mấy câu chuyện? Chọn 6 + 2 và 6 − 2, vẽ cho mỗi phép tính hai tranh khác nhau rồi kể lại.",
+    en: "How many stories fit one calculation? Take 6 + 2 and 6 − 2, draw two different pictures for each and tell the stories.",
+  },
+  "2/do-luong-2": {
+    vi: "Một chai rót được mấy cốc? Đoán trước cho ba chai khác nhau, rót nước để đếm rồi so với số đã đoán.",
+    en: "How many cups fill a bottle? Guess for three different bottles, pour water to count, then compare with your guesses.",
+  },
+  "2/hinh-so-lieu-2": {
+    vi: "Trong bếp có nhiều khối trụ hay khối cầu hơn? Tìm mười đồ vật, vẽ biểu đồ tranh theo từng loại khối rồi so sánh.",
+    en: "Does your kitchen hold more cylinders or spheres? Find ten objects, draw a picture chart by shape and compare.",
+  },
+  "3/bang-nhan-3": {
+    vi: "Chữ số tận cùng trong bảng nhân 9 thay đổi ra sao? Viết các tích từ 9 × 1 đến 9 × 10, cộng hai chữ số của mỗi tích rồi tìm quy luật.",
+    en: "How do the last digits of the 9 times table change? Write 9 × 1 to 9 × 10, add the two digits of each product and find the pattern.",
+  },
 };

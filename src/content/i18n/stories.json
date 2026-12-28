@@ -3136,5 +3136,137 @@
   "ja": [
    "風車を回そう。羽が4まいなら、4分の1回転すると、動いていないように見えるね。"
   ]
+ },
+ {
+  "ids": [
+   "so-0"
+  ],
+  "fr": [
+   "Tu ranges tous tes jouets dans la boîte. Sur la table, il n’en reste plus aucun : c’est le nombre 0."
+  ],
+  "ja": [
+   "おもちゃを ぜんぶ はこに しまったよ。つくえの 上には ひとつも ない。それが 0だよ。"
+  ]
+ },
+ {
+  "ids": [
+   "tach-gop"
+  ],
+  "fr": [
+   "Prends quelques cailloux dans tes deux mains. Tu peux en mettre plus à gauche ou plus à droite, le total ne change pas."
+  ],
+  "ja": [
+   "小石を りょうてに わけて もとう。ひだりを ふやしても みぎを ふやしても、ぜんぶの かずは おなじだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "toan-them"
+  ],
+  "fr": [
+   "Des amis arrivent dans le jeu : on est plus nombreux. Quand un groupe grandit, on ajoute."
+  ],
+  "ja": [
+   "あそびに ともだちが くわわると、人が ふえるね。ふえる ときは たしざんだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "toan-bot"
+  ],
+  "fr": [
+   "Tu avais des biscuits et tu en manges. Il en reste moins : on enlève, donc on soustrait."
+  ],
+  "ja": [
+   "クッキーを たべると、のこりは すくなく なるね。へる ときは ひきざんだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "cong-tru-1000"
+  ],
+  "fr": [
+   "Pense à des billets de cent, des pièces de dix et des pièces de un. Compte chaque sorte à part. Avec dix pièces de un, tu fais un échange contre une pièce de dix."
+  ],
+  "ja": [
+   "100の カード、10の カード、1の カードを、しゅるいごとに 数えよう。1が 10まいに なったら、10の カード 1まいに とりかえるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "kg-lit"
+  ],
+  "fr": [
+   "La balance dit si le sac est lourd : ce sont des kilogrammes. La bouteille dit combien d’eau elle contient : ce sont des litres. On ne mélange pas les deux."
+  ],
+  "ja": [
+   "ふくろの 重さは はかりで はかって、キログラム。びんに 入る 水は リットル。ちがう ものだから、たしたり しないよ。"
+  ]
+ },
+ {
+  "ids": [
+   "gio-phut"
+  ],
+  "fr": [
+   "La grande aiguille fait un tour du cadran en une heure. À chaque nombre qu’elle passe, cinq minutes se sont écoulées."
+  ],
+  "ja": [
+   "長い はりは、1時間で とけいを 1まわり するよ。数字を ひとつ すすむと、5分 たったんだね。"
+  ]
+ },
+ {
+  "ids": [
+   "hinh-khoi"
+  ],
+  "fr": [
+   "Une balle roule partout. Une boîte de conserve roule sur le côté, mais tient debout sur ses faces rondes."
+  ],
+  "ja": [
+   "ボールは どちらへも ころがるよ。かんは 横に すると ころがるけれど、まるい 面を 下に すれば 立つよ。"
+  ]
+ },
+ {
+  "ids": [
+   "bieu-do-tranh"
+  ],
+  "fr": [
+   "Dessine une petite image pour chaque objet, bien en rang. La rangée la plus longue montre tout de suite ce qu’il y a le plus."
+  ],
+  "ja": [
+   "ひとつの ものに 絵を ひとつ、きちんと ならべて かこう。いちばん 長い れつが、いちばん 多いよ。"
+  ]
+ },
+ {
+  "ids": [
+   "nhieu-hon"
+  ],
+  "fr": [
+   "Mets les objets de deux enfants face à face, un par un. Ce qui n’a pas de partenaire, c’est la différence."
+  ],
+  "ja": [
+   "二人の ものを、ひとつずつ むかい合わせに ならべよう。あいてが いない 分が、ちがいだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "bang-nhan-3-9"
+  ],
+  "fr": [
+   "Monte un escalier en sautant toujours le même nombre de marches. Les marches où tu te poses forment une table de multiplication."
+  ],
+  "ja": [
+   "かいだんを、いつも 同じ 数ずつ とんで 上がろう。足を ついた 数が、九九の だんに なるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "rut-ve-don-vi"
+  ],
+  "fr": [
+   "Si tu connais le prix d’un paquet de gommes, cherche d’abord le prix d’une seule. Ensuite, tu peux trouver le prix de n’importe quel nombre."
+  ],
+  "ja": [
+   "けしゴム 何こかの ねだんが わかったら、まず 1この ねだんを 出そう。そうすれば、何こ分でも わかるよ。"
+  ]
  }
 ]

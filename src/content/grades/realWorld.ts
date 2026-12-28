@@ -451,6 +451,18 @@ export const realWorldRows: Record<string, Row> = {
   "11/kc-diem-duong": ["Đo đạc", "Sợi dây căng thẳng giữa hai đỉnh cột A và B. Một con chim đậu ở điểm C với CA = 9 m, CB = 12 m và AB = 15 m. Con chim cách sợi dây bao nhiêu mét?", "Vì 9² + 12² = 15², tam giác vuông tại C, nên khoảng cách bằng 9 · 12 / 15 = 7,2 m.", "9*12/15"],
   "11/kc-song-song-kg": ["Cầu vượt", "Mặt dưới cầu vượt song song với mặt đường. Từ một điểm trên mép cầu, dây dọi buông thẳng xuống đường dài 5,5 m. Xe tải cao 4 m chạy dưới cầu còn cách mặt dưới cầu bao nhiêu mét?", "Mọi điểm của mặt dưới cầu cách mặt đường cùng một khoảng 5,5 m, nên khoảng trống còn 5,5 − 4 = 1,5 m.", "5.5-4"],
   "11/kc-cheo-nhau": ["Kiến trúc", "Thanh xà chạy dọc mép trần theo chiều dài phòng, cây cột đứng thẳng ở góc phòng phía bên kia bề rộng. Phòng rộng 5 m. Khoảng cách ngắn nhất từ xà tới cột là bao nhiêu mét?", "Hai đường chéo nhau có đoạn vuông góc chung là cạnh rộng 5 m của trần, nên khoảng cách ngắn nhất bằng 5 m.", "5"],
+  "1/so-0": ["Bảng tỉ số", "Đội Đỏ chưa ghi được bàn nào, bảng ghi số 0. Rồi đội Đỏ ghi 2 bàn. Bảng ghi số mấy?", "Lúc đầu là 0 bàn. Ta có $0+2=2$. Bảng ghi số 2.", "0+2"],
+  "1/tach-gop": ["Chia khăn", "Có 8 cái khăn, cất 5 cái ở ngăn trên. Còn lại cất ở ngăn dưới. Ngăn dưới có mấy cái?", "Số 8 tách thành 5 và 3. Ngăn dưới có 3 cái.", "8-5"],
+  "1/toan-them": ["Tưới cây", "Buổi sáng bé tưới 4 chậu cây, buổi chiều tưới thêm 5 chậu. Bé đã tưới mấy chậu?", "Tưới thêm thì cộng: $4+5=9$. Bé đã tưới 9 chậu.", "4+5"],
+  "1/toan-bot": ["Gửi thư", "Có 10 tấm thiệp, bé đã gửi 7 tấm. Còn mấy tấm chưa gửi?", "Đã gửi đi thì trừ: $10-7=3$. Còn 3 tấm.", "10-7"],
+  "2/cong-tru-1000": ["Quãng đường", "Từ nhà đến chợ 350 m, từ chợ đến trường 480 m. Đi từ nhà qua chợ tới trường hết bao nhiêu mét?", "Cộng hai đoạn đường: $350+480=830$. Đi hết 830 m.", "350+480"],
+  "2/kg-lit": ["Hành lí", "Va li nặng 12 kg, ba lô nặng 5 kg. Hai món nặng tất cả bao nhiêu kilôgam?", "Cùng đơn vị nên cộng được: $12+5=17$. Hai món nặng 17 kg.", "12+5"],
+  "2/gio-phut": ["Nấu cơm", "Nồi cơm bật khi kim phút chỉ số 12, chín khi kim phút chỉ số 5 trong cùng giờ đó. Nấu cơm hết bao nhiêu phút?", "Từ số 12 đến số 5 có 5 khoảng, mỗi khoảng 5 phút. Nấu cơm hết 25 phút.", "5*5"],
+  "2/hinh-khoi": ["Làm đèn lồng", "Mỗi khung đèn lồng hình tứ giác cần một que tre cho mỗi cạnh. Làm 5 khung rời nhau cần bao nhiêu que?", "Mỗi hình tứ giác có 4 cạnh. Ta có $4\\times 5=20$. Cần 20 que.", "4*5"],
+  "2/bieu-do-tranh": ["Theo dõi thời tiết", "Bảng thời tiết có 9 hình mặt trời và 5 hình đám mây, mỗi hình ứng với một ngày. Ngày nắng nhiều hơn ngày mây bao nhiêu ngày?", "Lấy hàng dài trừ hàng ngắn: $9-5=4$. Nhiều hơn 4 ngày.", "9-5"],
+  "2/nhieu-hon": ["So chiều cao", "Cây cau cao 12 m, cây chuối thấp hơn cây cau 8 m. Cây chuối cao bao nhiêu mét?", "Thấp hơn nên bớt đi: $12-8=4$. Cây chuối cao 4 m.", "12-8"],
+  "3/bang-nhan-3-9": ["Uống thuốc", "Mỗi ngày uống 3 viên thuốc theo đơn, uống trong 9 ngày. Cần tất cả bao nhiêu viên?", "Mỗi ngày số viên như nhau nên nhân: $3\\times 9=27$. Cần 27 viên.", "3*9"],
+  "3/rut-ve-don-vi": ["Nấu ăn", "Nấu cơm cho 4 người cần 8 cốc nước. Nấu cho 6 người cần bao nhiêu cốc nước, nếu mỗi người như nhau?", "Một người cần $8:4=2$ cốc. Sáu người cần 12 cốc.", "8/4*6"],
 };
 
 export function realWorldFor(grade: number, id: string): RealWorld | undefined {
