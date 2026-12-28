@@ -99,6 +99,48 @@ export const trail = {
     hint:["Tính tổng bình phương cả ba tọa độ.","Sum the squares of all three coordinates."],
     solution:["Độ dài OM = √(2² + (−3)² + 6²) = 7.","The distance OM = √(2² + (−3)² + 6²) = 7."],answer:7
   },
+  "chop-lang-tru":{
+    tags:"hình chóp lăng trụ thể tích khoảng cách góc mặt phẳng tọa độ hóa pyramid prism volume distance angle plane",
+    prompt:["Hình chóp tứ giác đều có cạnh đáy 6 và cạnh bên √34. Thể tích của khối chóp bằng bao nhiêu?","A regular square pyramid has base edge 6 and lateral edge √34. What is its volume?"],
+    hint:["Nửa đường chéo đáy là 3√2. Tìm chiều cao bằng định lí Pythagore rồi dùng V = S·h/3.","Half the base diagonal is 3√2. Find the height with Pythagoras, then use V = S·h/3."],
+    solution:["h = √(34 − 18) = 4, nên V = 36 · 4 / 3 = 48.","h = √(34 − 18) = 4, so V = 36 · 4 / 3 = 48."],answer:48
+  },
+  "non-tru-cau":{
+    tags:"hình nón hình trụ mặt cầu thiết diện đường sinh diện tích xung quanh cone cylinder sphere cross-section slant lateral area",
+    prompt:["Hình nón có bán kính đáy 3 và chiều cao 4. Diện tích xung quanh bằng kπ. Tìm k.","A cone has base radius 3 and height 4. Its lateral area is kπ. Find k."],
+    hint:["Tìm đường sinh l = √(r² + h²), rồi dùng S = πrl.","Find the slant height l = √(r² + h²), then use S = πrl."],
+    solution:["l = √(9 + 16) = 5, nên S = π · 3 · 5 = 15π, k = 15.","l = √(9 + 16) = 5, so S = π · 3 · 5 = 15π and k = 15."],answer:15
+  },
+  "dang-bai":{
+    tags:"bản đồ dạng bài lớp 9 10 11 12 chương trình đề thi problem map exam types grade",
+    prompt:["Tra bản đồ để mở đúng công cụ: khoảng cách từ A(1; 0; 2) đến (P): 2x − y + 2z + 3 = 0 bằng bao nhiêu?","Use the map to open the right tool: the distance from A(1; 0; 2) to (P): 2x − y + 2z + 3 = 0 is?"],
+    hint:["Dạng này thuộc Lớp 12, Phương trình Oxyz: d(A, (P)) = |2x − y + 2z + 3| / √(2² + 1² + 2²).","This is Grade 12, Equations in space: d(A, (P)) = |2x − y + 2z + 3| / √(2² + 1² + 2²)."],
+    solution:["|2 − 0 + 4 + 3| / 3 = 9 / 3 = 3.","|2 − 0 + 4 + 3| / 3 = 9 / 3 = 3."],answer:3
+  },
+  "vecto":{
+    tags:"vectơ tích vô hướng cùng phương thẳng hàng phân tích vector dot product collinear",
+    prompt:["Cho A(1; 2), B(4; 3), C(2; −1). Tính tích vô hướng của vectơ AB và vectơ CB.","Given A(1; 2), B(4; 3), C(2; −1), find the dot product of AB and CB."],
+    hint:["AB = (3; 1), CB = (2; 4); nhân tọa độ tương ứng rồi cộng.","AB = (3; 1), CB = (2; 4); multiply matching coordinates and add."],
+    solution:["3·2 + 1·4 = 10.","3·2 + 1·4 = 10."],answer:10
+  },
+  "tich-phan":{
+    tags:"tích phân diện tích hình phẳng thể tích khối tròn xoay nguyên hàm integral area volume revolution",
+    prompt:["Tính diện tích hình phẳng giới hạn bởi y = x² và y = x + 2.","Find the area between y = x² and y = x + 2."],
+    hint:["Giao điểm tại x = −1 và x = 2; lấy tích phân của |x² − x − 2| trên [−1; 2].","They meet at x = −1 and x = 2; integrate |x² − x − 2| over [−1; 2]."],
+    solution:["S = 9/2 = 4,5.","S = 9/2 = 4.5."],answer:4.5
+  },
+  "phuong-trinh-oxy":{
+    tags:"phương trình đường thẳng đường tròn elip hypebol parabol conic line circle ellipse hyperbola parabola",
+    prompt:["Elip (E): x²/25 + y²/9 = 1 có tiêu cự bằng bao nhiêu?","The ellipse x²/25 + y²/9 = 1 has what focal distance 2c?"],
+    hint:["Với elip, c² = a² − b².","For an ellipse, c² = a² − b²."],
+    solution:["c = √(25 − 9) = 4, nên tiêu cự 2c = 8.","c = √(25 − 9) = 4, so 2c = 8."],answer:8
+  },
+  "phuong-trinh-oxyz":{
+    tags:"phương trình mặt phẳng đường thẳng mặt cầu giao điểm hình chiếu đối xứng khoảng cách plane line sphere equation intersection projection",
+    prompt:["Khoảng cách từ A(1; 2; 3) đến mặt phẳng (P): 2x + 2y − z + 6 = 0 bằng bao nhiêu?","What is the distance from A(1; 2; 3) to the plane 2x + 2y − z + 6 = 0?"],
+    hint:["Dùng d = |ax₀ + by₀ + cz₀ + d| / √(a² + b² + c²).","Use d = |ax₀ + by₀ + cz₀ + d| / √(a² + b² + c²)."],
+    solution:["d = |2 + 4 − 3 + 6| / √(4 + 4 + 1) = 9/3 = 3.","d = |2 + 4 − 3 + 6| / √(4 + 4 + 1) = 9/3 = 3."],answer:3
+  },
   "ngoai-tiep":{
     tags:"bán kính tâm đường kính vuông circumcenter radius diameter",
     prompt:["Tam giác vuông có cạnh huyền 10. Đường tròn ngoại tiếp có bán kính bao nhiêu?","A right triangle has hypotenuse 10. What is the circumradius?"],

@@ -95,6 +95,36 @@ const checks: Record<SimulationId, Check> = {
     return [fp, (100 * 90 * a) / (90 * a + fp)];
   },
   distributions: (a, b) => [(a * b) / 10, a * (b / 10) * (1 - b / 10)],
+  sectors: (a, b) => {
+    // Diện tích đa giác đều theo công thức dây giày, không qua sin của góc ở tâm.
+    const n = 2 * a;
+    const pts = series(n).map((k) => [b * Math.cos((2 * Math.PI * k) / n), b * Math.sin((2 * Math.PI * k) / n)]);
+    const area = Math.abs(pts.reduce((s, [u, v], i) => { const [p, q] = pts[(i + 1) % n]!; return s + u! * q! - p! * v!; }, 0)) / 2;
+    return [area, Math.PI * b * b - area];
+  },
+  cylinder: (a, b) => {
+    const n = 2 * a, half = Math.PI / n;
+    // Đáy tam giác: đáy là dây cung 2r·sin(π/n), chiều cao r·cos(π/n).
+    const base = n * 0.5 * (2 * 2 * Math.sin(half)) * (2 * Math.cos(half));
+    return [base * b, 4 * Math.PI * b];
+  },
+  compose: (a, b) => {
+    // Đếm nghiệm bằng biệt thức của x³ − 3x − u: Δ = 4·27 − 27u² dương thì ba nghiệm.
+    const count = (u: number) => { const d = 108 - 27 * u * u; return d > 0 ? 3 : d === 0 ? 2 : 1; };
+    const us = b === 1 ? (a === 0 ? [0] : [a, -a]) : b === 2 ? (a === 0 ? [0] : [Math.sqrt(a), -Math.sqrt(a)]) : a > 0 ? [Math.log(a) / Math.log(2)] : [];
+    return [us.reduce((s, u) => s + count(u), 0), [2, 4, 0.25][b - 1]!];
+  },
+  limits: (a, b) => {
+    const h = b / 10;
+    return a === 1 ? [1, -1] : a === 2 ? [h, -h] : [1 / Math.sqrt(h), -1 / Math.sqrt(h)];
+  },
+  differential: (a, b) => [2 * a * (b / 10) + (b / 10) ** 2, 2 * a * (b / 10)],
+  basis: (a, b) => [Math.hypot(a, b, 2), a + b + 2],
+  sphere: (a, b) => {
+    // Quy tắc điểm giữa lệch đúng 2πr³ : (3n²) với hàm bậc hai.
+    const exact = (4 / 3) * Math.PI * b ** 3;
+    return [exact + (2 * Math.PI * b ** 3) / (3 * a * a), 50 / (a * a)];
+  },
   "probability-advanced": (a, b) => {
     let scores = [0];
     for (let i = 0; i < a; i++) scores = scores.flatMap((x) => [x, x + b]);
@@ -158,6 +188,13 @@ const third: Record<SimulationId, (a: number, b: number) => number> = {
   "calculus-advanced": (a, b) => Math.hypot(2 * a, 2 * b),
   "probability-advanced": (a, b) => b * a,
   distributions: (a, b) => Math.sqrt((a * b * (10 - b)) / 100),
+  compose: (_a, b) => (b === 1 ? 2 : 4),
+  limits: (a, b) => (a === 1 ? 2 : a === 2 ? (2 * b) / 10 : 2 * Math.sqrt(10 / b)),
+  differential: (_a, b) => (b * b) / 100,
+  basis: (a) => 0 - a,
+  sectors: (_a, b) => Math.PI * 2 * b,
+  cylinder: (_a, b) => Math.PI * 2 * 2 * b * 1000,
+  sphere: (_a, b) => 2 * Math.PI * b * (2 * b),
 };
 
 test.each(simulations)(

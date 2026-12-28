@@ -228,9 +228,21 @@ export const chapterProjects: Record<string, { vi: string; en: string }> = {
     vi: "Viền ô vuông rộng một ô cần bao nhiêu viên? Đếm viền ngoài các bảng cạnh 2, 3, 4 rồi so hai cách tính bằng đa thức.",
     en: "How many tiles make a one-tile border? Count outside squares of side 2, 3 and 4 and compare two polynomial counts.",
   },
+  "7/pheptinh-da-thuc-7": {
+    vi: "Vì sao 23 × 27 tính nhẩm được ngay? Đặt hai số là 10a + b và 10a + 10 − b, nhân ra rồi thử quy tắc với mười cặp số.",
+    en: "Why is 23 × 27 easy to do mentally? Write the numbers as 10a + b and 10a + 10 − b, expand, then test the rule on ten pairs.",
+  },
   "7/tam-giac": {
     vi: "Ba que nào ghép được tam giác? Chọn ba trong các độ dài 2, 3, 5, 6 cm, dựng thử rồi kiểm tra bất đẳng thức tam giác.",
     en: "Which sticks form a triangle? Choose three of 2, 3, 5 and 6 cm, build each set and check the triangle inequality.",
+  },
+  "7/quan-he-tam-giac-7": {
+    vi: "Ba que bất kì ghép được tam giác thường xuyên đến mức nào? Cắt que dài từ 3 đến 12 cm, rút 30 bộ ba, đoán trước rồi ghép thử.",
+    en: "How often do three random sticks form a triangle? Cut sticks from 3 to 12 cm, draw 30 triples, predict each one, then build it.",
+  },
+  "7/dong-quy-7": {
+    vi: "Tấm bìa tam giác thăng bằng ở điểm nào? Cắt năm tấm khác dạng, kẻ ba trung tuyến, đo hai phần của mỗi đường rồi lập bảng tỉ số.",
+    en: "Where does a cardboard triangle balance? Cut five different shapes, draw the medians, measure both parts of each and tabulate the ratios.",
   },
   "7/thong-ke": {
     vi: "Đoạn nào tăng nhanh nhất? Vẽ đường biểu diễn số lượt đọc 10, 14, 13, 21, 24 trong năm ngày rồi so từng hiệu.",
@@ -248,6 +260,14 @@ export const chapterProjects: Record<string, { vi: string; en: string }> = {
     vi: "Tính nhẩm 99² và 101² có chung mẹo nào? Khai triển quanh 100 rồi khái quát tổng hai bình phương đối xứng.",
     en: "What shortcut links 99² and 101²? Expand around 100 and generalise the sum of symmetric squares.",
   },
+  "8/da-thuc-8": {
+    vi: "Cắt bốn góc vuông của tờ bìa thế nào để gấp được hộp chứa nhiều nhất? Viết thể tích theo kích thước bìa và cạnh góc cắt, rồi thử năm cách cắt.",
+    en: "Which corner cuts turn a card into the open box that holds most? Write the volume in terms of the card size and the cut, then test five cuts.",
+  },
+  "8/phan-thuc-8": {
+    vi: "Đi nhanh rồi về chậm trên cùng một đường, tốc độ trung bình là bao nhiêu? Đo thời gian mỗi lượt, tính tốc độ trung bình cả chuyến rồi so với trung bình cộng hai tốc độ.",
+    en: "What is your average speed if you walk out fast and back slowly? Time each part, find the average speed of the whole trip and compare it with the mean of the two speeds.",
+  },
   "8/pt-ham": {
     vi: "Gói nào rẻ hơn theo số lượt x? Vẽ hai đường phí 20 + 3x và 5 + 6x, kiểm tra các số nguyên không âm quanh giao điểm.",
     en: "Which plan costs less for x trips? Plot 20 + 3x and 5 + 6x and test nonnegative integers around the crossing.",
@@ -256,9 +276,21 @@ export const chapterProjects: Record<string, { vi: string; en: string }> = {
     vi: "Cột cờ cao bao nhiêu? Trên nền phẳng, cọc đứng 1,5 m có bóng 2 m, cột đứng có bóng 8 m cùng lúc. Dùng đồng dạng rồi thử sai số bóng cột ±0,1 m.",
     en: "How tall is a flagpole? On level ground upright objects cast simultaneous shadows of 2 m for a 1.5 m stick and 8 m for the pole. Use similarity and vary the latter shadow by ±0.1 m.",
   },
+  "8/dong-dang-8": {
+    vi: "Bóng nắng hay gương đo chiều cao cây chính xác hơn? Đo cùng một cây bằng cả hai cách, so sánh hai kết quả và giải thích sai số.",
+    en: "Does a shadow or a mirror measure a tree more accurately? Measure one tree both ways, compare the results and explain the error.",
+  },
   "8/tu-giac": {
     vi: "Nối trung điểm bốn cạnh được hình gì? Thử trên hình thang và tứ giác lồi bất kỳ rồi chứng minh bằng đường trung bình.",
     en: "What shape joins four side midpoints? Try a trapezoid and another convex quadrilateral, then prove it with triangle midsegments.",
+  },
+  "8/tu-giac-dac-biet-8": {
+    vi: "Chỉ có một sợi dây, làm sao kiểm tra khung cửa có vuông không? Lập quy trình đo cạnh và đường chéo, rồi thử với năm đồ vật trong nhà.",
+    en: "With only a string, how can you check that a frame is square? Plan which sides and diagonals to measure, then test five objects at home.",
+  },
+  "8/du-lieu-8": {
+    vi: "Loại biểu đồ nào kể rõ nhất thời gian dùng màn hình? Ghi lại trong hai tuần, vẽ cùng số liệu bằng ba loại biểu đồ, rồi hỏi năm bạn xem biểu đồ nào dễ hiểu nhất cho từng câu hỏi.",
+    en: "Which chart tells the story of your screen time best? Record two weeks, draw the same data as three kinds of chart, then ask five friends which chart answers each question best.",
   },
   "8/kinh-te-8": {
     vi: "In bao nhiêu bản thì chi phí bình quân dưới 3 nghìn? Lập biểu thức từ phí cố định 40 nghìn và 2 nghìn mỗi bản, kiểm tra 40 và 41 bản.",
