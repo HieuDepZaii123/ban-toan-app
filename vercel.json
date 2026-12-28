@@ -42,6 +42,8 @@
     { "source": "/gioi-thieu", "destination": "/gioi-thieu/index.html" },
     { "source": "/en/gioi-thieu", "destination": "/en/gioi-thieu/index.html" },
     { "source": "/gioi-thieu-ban-be", "destination": "/index.html" },
+    { "source": "/blog", "destination": "/blog/index.html" },
+    { "source": "/en/blog", "destination": "/en/blog/index.html" },
     { "source": "/nghien-cuu", "destination": "/index.html" },
     { "source": "/soan-tai-lieu", "destination": "/index.html" },
     { "source": "/may-tinh", "destination": "/index.html" },

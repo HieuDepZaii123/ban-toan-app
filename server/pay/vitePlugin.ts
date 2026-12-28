@@ -5,7 +5,9 @@ import { adaptNode } from "./nodeAdapter.ts";
 
 type Route = { prefix: string; handle: (req: IncomingMessage, res: ServerResponse) => Promise<void> };
 
+import { localBlog } from "../blogLocal.ts";
 const ROUTES: Route[] = [
+  { prefix: "/api/blog", handle: localBlog },
   { prefix: "/api/chat", handle: adaptChat },
   { prefix: "/api/premium", handle: adaptNode },
 ];

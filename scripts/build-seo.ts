@@ -362,6 +362,8 @@ const spaPages: Array<{ path: string; title: string; description: string; noinde
   { path: "/luyen", title: "Luyện tập Toán · Bàn Toán", description: "Bài tập thể hình theo từng chuyên đề, tự động chấm điểm và giải thích lỗi." },
   { path: "/so-loi", title: "Tổ chức sai lầm · Bàn Toán", description: "Xem và phân loại các lỗi hay gặp khi học Toán, với cách khắc phục từng loại." },
   { path: "/gioi-thieu-ban-be", title: "Giới thiệu bạn bè · Bàn Toán", description: "Chia sẻ link giới thiệu Bàn Toán; hoa hồng ghi khi bạn bè trả Premium và được duyệt chi.", noindex: true },
+  { path: "/blog", title: "Blog · Bàn Toán", description: "Đọc bài viết, chia sẻ cách giải và trò chuyện về toán học cùng cộng đồng." },
+  { path: "/en/blog", title: "Blog · Bàn Toán", description: "Read, share and discuss mathematical ideas with fellow learners." },
   { path: "/nghien-cuu", title: "Nghiên cứu Toán · Bàn Toán", description: "Các bài nghiên cứu, mở rộng và ý tưởng toán học cao cấp trên Bàn Toán." },
   { path: "/soan-tai-lieu", title: "Soạn tài liệu · Bàn Toán", description: "Tạo tài liệu học tập tùy chỉnh theo lớp và chuyên đề trên Bàn Toán." },
   { path: "/may-tinh", title: "Máy tính Toán · Bàn Toán", description: "Công cụ tính toán hỗ trợ giải phương trình, hàm số và hình học trên Bàn Toán." },
