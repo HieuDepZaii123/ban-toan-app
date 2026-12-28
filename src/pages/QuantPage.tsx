@@ -1,3 +1,4 @@
+import { A } from "../lib/route.tsx";
 import { useEffect, useState } from "react";
 import { PageFrame } from "../ui/PageFrame.tsx";
 import { useLang } from "../ui/useLang.ts";
@@ -51,6 +52,7 @@ export default function QuantPage() {
   }
   return <PageFrame kicker={tr("Luyện tập", "Practice")} title={title}
     lead={tr("Đọc biểu đồ, chọn phép tính và kiểm tra kết luận bằng dữ liệu mô phỏng trong 5 ngày.", "Read the chart, choose a calculation and check your conclusion with five days of simulated data.")}>
+    <A href="/so-cong-thuc?xstk=24">{tr("Thực hành kiểm định Chi-square, nhị thức và Z", "Practise chi-square, binomial and Z tests (Vietnamese)")} →</A>
     <div className="quant">
       <section className="tool-card">
         <h2>{tr("Dữ liệu mẫu", "Sample data")}</h2>

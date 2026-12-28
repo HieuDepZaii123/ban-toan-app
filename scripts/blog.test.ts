@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { testClient } from "./testDb.ts";
 import { blogApi } from "../server/blog.ts";
+import { extra } from "../src/blog/readings.ts";
 
 const db = testClient();
 const api = blogApi(db);
@@ -19,6 +20,24 @@ try {
   const a = (await call()).cookie!,
     b = (await call()).cookie!;
   assert.ok(a && b && a !== b);
+  for (const thread of ["hop-va-giao", "boi-chung-nho-nhat", "to-hop-chinh-hop", "ky-vong", "tuong-quan", "tich-phan-la-gi"]) {
+    assert.equal((await call(a, thread)).status, 200);
+  }
+  for (const thread of ["diem-phan-tram", "vecto-do-dich-chuyen", "logarit-la-gi", "doc-lap-xung-khac", "do-lech-chuan", "phan-vi-du"]) {
+    assert.equal((await call(a, thread)).status, 200);
+  }
+  for (const thread of ["bien-va-an", "ham-so-la-gi", "tri-tuyet-doi", "can-va-du", "gioi-han-la-gi", "dao-ham-la-gi"]) {
+    assert.equal((await call(a, thread)).status, 200);
+  }
+  for (const thread of ["pizza", "toc-do", "sinh-nhat", "so-chin", "day-quanh-dat"]) {
+    assert.equal((await call(a, thread)).status, 200);
+  }
+  for (const thread of ["xet-nghiem-bayes", "gap-giay-mat-trang", "backtest-trend-dao-chieu"]) {
+    assert.equal((await call(a, thread)).status, 200);
+  }
+  for (const { id: thread } of extra) {
+    assert.equal((await call(a, thread)).status, 200, thread);
+  }
   const post = { action: "publish", title: "Test", body: "Example" };
   assert.equal((await call(a, "", post, "https://other.test")).status, 403);
   assert.equal((await call(a, "", { ...post, title: " " })).status, 400);
