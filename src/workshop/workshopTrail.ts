@@ -105,6 +105,12 @@ export const trail = {
     hint:["Nửa đường chéo đáy là 3√2. Tìm chiều cao bằng định lí Pythagore rồi dùng V = S·h/3.","Half the base diagonal is 3√2. Find the height with Pythagoras, then use V = S·h/3."],
     solution:["h = √(34 − 18) = 4, nên V = 36 · 4 / 3 = 48.","h = √(34 − 18) = 4, so V = 36 · 4 / 3 = 48."],answer:48
   },
+  "non-tru-cau":{
+    tags:"hình nón hình trụ mặt cầu thiết diện đường sinh diện tích xung quanh cone cylinder sphere cross-section slant lateral area",
+    prompt:["Hình nón có bán kính đáy 3 và chiều cao 4. Diện tích xung quanh bằng kπ. Tìm k.","A cone has base radius 3 and height 4. Its lateral area is kπ. Find k."],
+    hint:["Tìm đường sinh l = √(r² + h²), rồi dùng S = πrl.","Find the slant height l = √(r² + h²), then use S = πrl."],
+    solution:["l = √(9 + 16) = 5, nên S = π · 3 · 5 = 15π, k = 15.","l = √(9 + 16) = 5, so S = π · 3 · 5 = 15π and k = 15."],answer:15
+  },
   "ngoai-tiep":{
     tags:"bán kính tâm đường kính vuông circumcenter radius diameter",
     prompt:["Tam giác vuông có cạnh huyền 10. Đường tròn ngoại tiếp có bán kính bao nhiêu?","A right triangle has hypotenuse 10. What is the circumradius?"],
