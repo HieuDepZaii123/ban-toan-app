@@ -2,16 +2,16 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { createElement } from "react";
 import { beforeEach, expect, test } from "vitest";
 import { setLang } from "../lib/store.ts";
-import { examine } from "./analyzeFigure.ts";
 import { ProblemFigure } from "./ProblemFigure.tsx";
-import { parseProblem, PROBLEM_PRESETS } from "./problemText.ts";
+import { takeBoard, sendBoard } from "./boardHandoff.ts";
+import { parseProblem, PROBLEM_PRESETS, proveGoal, toBoard } from "./problemText.ts";
 
 beforeEach(() => setLang("vi"));
 
 const statuses = (text: string) => {
   const pb = parseProblem(text);
   expect(pb.errors, text).toEqual([]);
-  return pb.goals.map((g) => [g.text, examine(g.kind, g.names.map((n) => pb.points.find((p) => p.name === n)!), pb.links)?.status]);
+  return pb.goals.map((g) => [g.text, proveGoal(pb, g)?.status]);
 };
 
 test("every example draws and proves every claim", () => {
@@ -56,4 +56,34 @@ test("shows the figure and opens a proof", () => {
   expect(screen.getAllByText("Đã chứng minh").length).toBe(2);
   fireEvent.click(screen.getByText("Hai đường cao"));
   expect(screen.getByText("CH ⊥ AB")).toBeInTheDocument();
+});
+
+test("circles, chords, tangents and angles", () => {
+  expect(statuses("Cho đường tròn (O), điểm M nằm ngoài (O). Từ M kẻ hai tiếp tuyến MA, MB với (O) (A, B là các tiếp điểm). Chứng minh MA = MB và O, A, M, B cùng thuộc một đường tròn")).toEqual([
+    ["MA = MB", "proved"],
+    ["O, A, M, B cùng thuộc một đường tròn", "proved"],
+  ]);
+  expect(statuses("Cho đường tròn (O) đường kính AB, C thuộc (O). Chứng minh AC ⊥ BC")).toEqual([["AC ⊥ BC", "proved"]]);
+  expect(statuses("Cho đường tròn (O), dây AB, M là trung điểm AB. Chứng minh OM ⊥ AB")).toEqual([["OM ⊥ AB", "proved"]]);
+  expect(statuses("Cho đường tròn (O), hai dây AB và CD cắt nhau tại I. Chứng minh góc BAD = góc BCD")).toEqual([["∠BAD = ∠BCD", "proved"]]);
+  expect(statuses("Cho tam giác ABC nội tiếp (O), H là trực tâm. Chứng minh góc BAH = góc OAC")).toEqual([["∠BAH = ∠OAC", "proved"]]);
+  expect(statuses("Cho tam giác ABC, M, N lần lượt là trung điểm AB, AC. Chứng minh MN ∥ BC và M, N, A thẳng hàng")).toEqual([
+    ["MN ∥ BC", "proved"],
+    ["M, N, A thẳng hàng", "different"],
+  ]);
+});
+
+test("a helper point gets a letter the problem does not use", () => {
+  const pb = parseProblem("Cho đường tròn (O), điểm M nằm ngoài (O). Từ M kẻ hai tiếp tuyến MA, MB với (O).");
+  expect(pb.errors).toEqual([]);
+  expect(pb.givens).toContain("Lấy thêm điểm K trên (O) để vẽ bán kính");
+});
+
+test("hands the figure to the construction board once", () => {
+  const pb = parseProblem(PROBLEM_PRESETS[0]!.text);
+  expect(sendBoard(toBoard(pb))).toBe(true);
+  const board = takeBoard()!;
+  expect(board.points.map((p) => p.name)).toEqual(["A", "B", "C", "M", "N"]);
+  expect(board.links.map((l) => l.shape)).toEqual(["mid", "mid"]);
+  expect(takeBoard()).toBeNull();
 });
