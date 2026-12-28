@@ -28,6 +28,7 @@ const SolidSolver = lazy(() => import("../workshop/SolidSolver.tsx").then(m => (
 const RoundSolver = lazy(() => import("../workshop/RoundSolver.tsx").then(m => ({ default: m.RoundSolver })));
 const ProblemMap = lazy(() => import("../workshop/ProblemMap.tsx").then(m => ({ default: m.ProblemMap })));
 const VectorTool = lazy(() => import("../workshop/VectorTool.tsx").then(m => ({ default: m.VectorTool })));
+const ProblemFigure = lazy(() => import("../workshop/ProblemFigure.tsx").then(m => ({ default: m.ProblemFigure })));
 const IntegralArea = lazy(() => import("../workshop/IntegralArea.tsx").then(m => ({ default: m.IntegralArea })));
 const PlaneEquations = lazy(() => import("../workshop/PlaneEquations.tsx").then(m => ({ default: m.PlaneEquations })));
 const SpaceEquations = lazy(() => import("../workshop/SpaceEquations.tsx").then(m => ({ default: m.SpaceEquations })));
@@ -82,6 +83,7 @@ const areas = [
     label: ["Bài tập", "Practice"],
     tools: [
       { label: ["Bản đồ dạng bài", "Problem map"], id: "dang-bai", View: ProblemMap },
+      { label: ["Từ đề bài: vẽ và chứng minh", "From a problem: draw and prove"], id: "de-bai", View: ProblemFigure },
       { label: ["Giải tam giác", "Solve a triangle"], id: "giai-tam-giac", View: TriangleSolver },
       { label: ["Dây cung và hình quạt", "Chords and sectors"], id: "day-cung", View: CircleSolver },
       { label: ["Tứ giác đặc biệt", "Special quadrilaterals"], id: "tu-giac", View: QuadSolver },
