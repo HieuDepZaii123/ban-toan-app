@@ -406,6 +406,7 @@ const spaPages: Array<{ path: string; title: string; description: string; noinde
   { path: "/tu-duy", title: "Tư duy và sáng tạo · Bàn Toán", description: "Bài toán để nghĩ chứ không chỉ để tính: tìm lỗi sai, tìm phản ví dụ, tự ra đề, thử nhiều cách giải và ước lượng, theo lớp 1–12 và chuyên đề THPT." },
   { path: "/luyen", title: "Luyện tập Toán · Bàn Toán", description: "Bài tập thể hình theo từng chuyên đề, tự động chấm điểm và giải thích lỗi." },
   { path: "/hom-nay", title: "Hôm nay · Bàn Toán", description: "Vòng học hằng ngày khoảng 20 phút: một bài gợi ý, vài câu tự làm, ôn lại chỗ sai và đếm ngược đến kỳ thi." },
+  { path: "/bam-lop", title: "Bám lớp · Bàn Toán", description: "Tự học theo đúng chương đang học trên lớp, lớp 1–12: các buổi tự học, kiểm tra 15 phút, ôn giữa kỳ và cuối kỳ chấm ngay trên thang 10, miễn phí." },
   { path: "/lop-hoc", title: "Giao bài · Bàn Toán", description: "Giáo viên soạn bài luyện lớp 1–12, gửi đường dẫn cho học sinh và nhận mã kết quả để xem bảng điểm, không cần tài khoản." },
   { path: "/lam-bai", title: "Làm bài · Bàn Toán", description: "Làm bài thầy cô giao trên Bàn Toán và gửi lại mã kết quả.", noindex: true },
   { path: "/so-loi", title: "Tổ chức sai lầm · Bàn Toán", description: "Xem và phân loại các lỗi hay gặp khi học Toán, với cách khắc phục từng loại." },

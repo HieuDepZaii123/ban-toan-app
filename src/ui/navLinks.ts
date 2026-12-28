@@ -34,6 +34,7 @@ export const NAV_GROUPS: NavGroup[] = [
     top: true,
     pages: [
       { href: "/hom-nay", id: "today", label: "Hôm nay", en: "Today" },
+      { href: "/bam-lop", id: "bamlop", label: "Bám lớp", en: "Keep up with class" },
       { href: "/so-loi", id: "miss", label: "Sổ lỗi", en: "Miss book" },
       { href: "/on-loi-sai", id: "review", label: "Ôn lỗi sai", en: "Mistake review" },
       { href: "/danh-gia", id: "assess", label: "Đánh giá", en: "Assess" },
