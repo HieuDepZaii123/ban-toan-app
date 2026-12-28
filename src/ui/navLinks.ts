@@ -76,6 +76,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: "/thi-nghiem", id: "labs", label: "Thí nghiệm", en: "Labs" },
       { href: "/tu-duy", id: "think", label: "Tư duy và sáng tạo", en: "Thinking and creating" },
       { href: "/khoa-hoc", id: "science", label: "Khoa học", en: "Science", nested: true },
+      { href: "/blog", id: "blog", label: "Blog", en: "Blog" },
       { href: "/nghien-cuu", id: "research", label: "Nghiên cứu", en: "Research" },
       { href: "/dai-hoc", id: "university", label: "Đại học", en: "University" },
       { href: "/may-tinh", id: "calc", label: "Máy tính", en: "Calculator" },

@@ -24,6 +24,11 @@ const TriangleSolver = lazy(() => import("../workshop/TriangleSolver.tsx").then(
 const CircleSolver = lazy(() => import("../workshop/CircleSolver.tsx").then(m => ({ default: m.CircleSolver })));
 const QuadSolver = lazy(() => import("../workshop/QuadSolver.tsx").then(m => ({ default: m.QuadSolver })));
 const CoordSolver = lazy(() => import("../workshop/CoordSolver.tsx").then(m => ({ default: m.CoordSolver })));
+const SolidSolver = lazy(() => import("../workshop/SolidSolver.tsx").then(m => ({ default: m.SolidSolver })));
+const RoundSolver = lazy(() => import("../workshop/RoundSolver.tsx").then(m => ({ default: m.RoundSolver })));
+const ProblemMap = lazy(() => import("../workshop/ProblemMap.tsx").then(m => ({ default: m.ProblemMap })));
+const PlaneEquations = lazy(() => import("../workshop/PlaneEquations.tsx").then(m => ({ default: m.PlaneEquations })));
+const SpaceEquations = lazy(() => import("../workshop/SpaceEquations.tsx").then(m => ({ default: m.SpaceEquations })));
 const OxyzSolver = lazy(() => import("../workshop/OxyzSolver.tsx").then(m => ({ default: m.OxyzSolver })));
 const Challenges = lazy(() => import("../workshop/Challenges.tsx").then(m => ({ default: m.Challenges })));
 
@@ -74,11 +79,16 @@ const areas = [
     icon: "M4 8V4h12v4M4 8v13h13v-3M9 16l1-4L20 2l3 3L13 15ZM17 5l3 3",
     label: ["Bài tập", "Practice"],
     tools: [
+      { label: ["Bản đồ dạng bài", "Problem map"], id: "dang-bai", View: ProblemMap },
       { label: ["Giải tam giác", "Solve a triangle"], id: "giai-tam-giac", View: TriangleSolver },
       { label: ["Dây cung và hình quạt", "Chords and sectors"], id: "day-cung", View: CircleSolver },
       { label: ["Tứ giác đặc biệt", "Special quadrilaterals"], id: "tu-giac", View: QuadSolver },
       { label: ["Tọa độ Oxy", "Coordinates"], id: "toa-do", View: CoordSolver },
+      { label: ["Phương trình Oxy", "Equations in the plane"], id: "phuong-trinh-oxy", View: PlaneEquations },
       { label: ["Tọa độ Oxyz", "Coordinates in space"], id: "oxyz", View: OxyzSolver },
+      { label: ["Phương trình Oxyz", "Equations in space"], id: "phuong-trinh-oxyz", View: SpaceEquations },
+      { label: ["Hình chóp, lăng trụ", "Pyramids and prisms"], id: "chop-lang-tru", View: SolidSolver },
+      { label: ["Nón, trụ, cầu", "Cones, cylinders, spheres"], id: "non-tru-cau", View: RoundSolver },
       { label: ["Đường tròn ngoại tiếp", "Circumcircle"], id: "ngoai-tiep", View: CircleTask },
       { label: ["Các tâm tam giác", "Triangle centers"], id: "tam-giac", View: Centers },
       { label: ["Thử thách thước và compa", "Ruler and compass"], id: "thu-thach", View: Challenges },
@@ -145,7 +155,7 @@ export function WorkshopPage() {
       {areas.map((item, i) =>
         item.tools.map(({ View, id }, j) => (area === i && active === j) || visited.has(id) ? (
           <StudySurface key={id} id={id} visible={area === i && active === j}>
-              {(item.id === "dinh-ly" || (item.id === "bai-tap" && id !== "thu-thach")) && <TriangleLesson />}
+              {(item.id === "dinh-ly" || (item.id === "bai-tap" && id !== "thu-thach" && id !== "dang-bai")) && <TriangleLesson />}
               <Suspense fallback={<p role="status">{t(lang, "Đang mở công cụ…", "Opening tool…")}</p>}>
                 <View lang={lang} />
               </Suspense>
