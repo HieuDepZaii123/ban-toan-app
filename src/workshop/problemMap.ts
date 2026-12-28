@@ -19,6 +19,7 @@ export const TOOL_NAMES: Record<string, Duo> = {
   "phuong-trinh-oxyz": ["Phương trình Oxyz", "Equations in space"],
   "chop-lang-tru": ["Hình chóp, lăng trụ", "Pyramids and prisms"],
   "non-tru-cau": ["Nón, trụ, cầu", "Cones, cylinders, spheres"],
+  "tich-phan": ["Tích phân: diện tích, thể tích", "Integrals: area, volume"],
   "ngoai-tiep": ["Đường tròn ngoại tiếp", "Circumcircle"],
   "tam-giac": ["Các tâm tam giác", "Triangle centers"],
   "dinh-ly": ["Định lý", "Theorems"],
@@ -142,6 +143,16 @@ export const CHAPTERS: Chapter[] = [
     ],
   },
 ];
+
+CHAPTERS.push({
+  grade: 12,
+  name: ["Ứng dụng tích phân", "Applications of integrals"],
+  types: [
+    T(["Diện tích hình phẳng giới hạn bởi hai đồ thị", "Area between two graphs"], "tich-phan", ["Nhập f(x), g(x); bỏ trống cận để tự lấy giao điểm.", "Enter f(x), g(x); leave the bounds empty to use the intersections."]),
+    T(["Diện tích hình phẳng với đường x = a, x = b", "Area with the lines x = a and x = b"], "tich-phan", ["Nhập f(x), để g = 0, rồi nhập hai cận.", "Enter f(x), keep g = 0, then the bounds."]),
+    T(["Thể tích khối tròn xoay khi quay quanh Ox", "Volume of revolution about the x-axis"], "tich-phan", ["Kết quả thể tích hiện cùng diện tích, kèm mặt cắt.", "The volume shows next to the area, with its cross-section."]),
+  ],
+});
 
 /** Lọc dạng bài theo lớp và từ khóa, bỏ dấu khi so. */
 export function filterMap(grade: number | null, query: string): Chapter[] {
