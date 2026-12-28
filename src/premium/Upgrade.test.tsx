@@ -200,6 +200,7 @@ describe("Upgrade", () => {
     }
     expect(screen.getByText("Photo of a problem")).toBeInTheDocument();
     expect(screen.getByText("Full worked solutions")).toBeInTheDocument();
+    expect(screen.getByText("Print mock papers")).toBeInTheDocument();
     expect(screen.getAllByText("Weak-topic focus papers").length).toBeGreaterThan(0);
   });
 
