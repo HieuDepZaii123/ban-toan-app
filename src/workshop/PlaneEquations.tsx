@@ -99,7 +99,7 @@ function Plot({ objs, hot, label }: { objs: Shape[]; hot: Shape[]; label: string
       : o.kind === "ellipse" ? { x: o.c.x - o.a * 0.75, y: o.c.y + o.b * 0.75 }
       : o.kind === "hyperbola" ? (o.axis === "x" ? { x: o.c.x + o.a, y: o.c.y } : { x: o.c.x, y: o.c.y + o.a })
       : o.kind === "parabola" ? (o.axis === "x" ? { x: o.c.x + o.p / 2, y: o.c.y + Math.abs(o.p) } : { x: o.c.x + Math.abs(o.p), y: o.c.y + o.p / 2 })
-      : o.p;
+      : { x: 0, y: 0 };
     const at = P(spot);
     const dx = o.kind === "hyperbola" && o.axis === "x" ? 8 : o.kind === "circle" || o.kind === "ellipse" ? -30 : 8;
     const tag = { x: Math.min(W - 34, Math.max(4, at.x + dx)), y: Math.min(H - 6, Math.max(14, at.y + (o.kind === "hyperbola" ? 16 : -6))) };
