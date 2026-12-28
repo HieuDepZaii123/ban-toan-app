@@ -70,4 +70,25 @@ export const moi: Scenes = {
   "9/ung-dung-lg-9": ["Cầu trượt dài 4 m nghiêng 30 độ so với mặt đất.", ()=><>
     {path("M60 146 H300 L300 46Z",sky,blue,3)}{line(60,146,300,46,rust,5)}{label(170,80,"4 m",rust,18)}
     {label(112,136,"30°",teal,16)}{label(326,96,"?",rust,22)}{path("M282 146 v-18 h18","none",ink,2)}</>],
+  "10/do-dac-thuc-te-10": ["Từ điểm C nhìn hai đầu A, B của cây cầu, CA dài 5 km, CB dài 8 km, góc C bằng 60 độ.", ()=><>
+    <ellipse cx={210} cy={60} rx={130} ry={26} fill={sky} stroke={blue} strokeWidth={2}/>
+    {line(110,60,310,60,rust,5)}{line(180,150,110,60,teal,2.5)}{line(180,150,310,60,teal,2.5)}
+    {label(98,46,"A",ink,16)}{label(322,46,"B",ink,16)}{label(180,164,"C",ink,16)}{label(126,110,"5 km",teal,16)}{label(268,114,"8 km",teal,16)}
+    {label(180,128,"60°",ink,14)}{label(210,34,"? km",rust,18)}</>],
+  "10/duong-di-ngan-nhat-10": ["Hai điểm A và B ở hai phía đường thẳng y bằng 1, đoạn AB cắt đường thẳng tại M.", ()=><>
+    {line(20,100,340,100,blue,3)}{label(318,86,"y = 1",blue,14)}{dot(90,40,7,rust)}{dot(250,150,7,teal)}
+    {line(90,40,250,150,ink,2.5,true)}{dot(177,100,6,ink)}{label(78,30,"A",ink,16)}{label(264,160,"B",ink,16)}{label(190,86,"M",ink,16)}
+    {label(180,166,"MA + MB nhỏ nhất = ?",rust,16)}</>],
+  "11/day-so-thuc-te-11": ["Tiền tiết kiệm mỗi tháng tăng 200 nghìn đồng, tháng đầu 1 triệu đồng.", ()=><>
+    {repeat(10,i=>box(30+30*i,130-9*i-14,22,14+9*i,i%2 ? gold : mint,i%2 ? rust : teal,2))}{line(24,131,336,131)}
+    {label(41,150,"1",ink,13)}{label(311,150,"10",ink,13)}{label(180,28,"Tổng 10 tháng: ? triệu",rust,16)}</>],
+  "11/goc-nghieng-thuc-te-11": ["Dây neo dài 10 m nối đỉnh cột cao 5 m xuống mặt đất.", ()=><>
+    {line(30,150,330,150,guide,3)}{line(260,150,260,50,ink,5)}{line(260,50,80,150,rust,3)}
+    {label(282,100,"5 m",ink,16)}{label(160,88,"10 m",rust,16)}{label(116,138,"?",rust,20)}{path("M244 150 v-16 h16","none",ink,2)}</>],
+  "12/nguyen-ham-thuc-te-12": ["Đồ thị vận tốc v bằng 10 trừ 2t giảm dần từ 10 về 0 sau 5 giây.", ()=><>
+    {arrow(50,150,330,150,ink)}{arrow(60,160,60,14,ink)}{path("M60 40 L260 150 L60 150Z",mint,teal,2.5)}
+    {label(44,40,"10",ink,14)}{label(260,164,"5",ink,14)}{label(318,164,"t",ink,14)}{label(74,18,"v",ink,14)}{label(130,124,"? m",rust,20)}</>],
+  "12/mat-cau-thuc-te-12": ["Quả bóng bán kính 0,15 m nằm trên sàn.", ()=><>
+    {line(30,150,330,150,guide,3)}{dot(180,98,52,peach,rust)}{line(180,98,180,150,ink,2,true)}{dot(180,98,4,ink)}
+    {label(214,128,"0,15 m",ink,15)}{label(180,30,"Cao độ của tâm = ?",teal,16)}</>],
 };

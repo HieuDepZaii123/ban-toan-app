@@ -3,6 +3,8 @@
  * xếp thành chương 2 đến 4 bài theo mạch chương trình 2018.
  */
 import { lop12 as source } from "./lop12.ts";
+import { noiBai } from "./lopMoi1_5.ts";
+import { matCauThucTe12, nguyenHamThucTe12 } from "./lopMoi10_12.ts";
 import type { GradeBook, GradeChapter, GradeLesson } from "./types.ts";
 import * as m0 from "./lop12extra.ts";
 import * as m1 from "./lop12extra2.ts";
@@ -158,4 +160,7 @@ for (const id of pool.keys()) {
   if (!placed.has(id)) throw new Error("Bài lớp 12 chưa được xếp vào chương: " + id);
 }
 
-export const lop12: GradeBook = { ...source, chapters };
+export const lop12: GradeBook = noiBai({ ...source, chapters }, [
+  ["ky-thuat-tp", nguyenHamThucTe12, ["Kĩ thuật tính tích phân, chuyển động và tốc độ thay đổi", "Integration techniques, motion and rates of change"]],
+  ["mat-cau-nc", matCauThucTe12, ["Hai mặt cầu, tiếp diện và mặt cầu trong thực tế", "Two spheres, tangent planes and spheres in real life"]],
+]);

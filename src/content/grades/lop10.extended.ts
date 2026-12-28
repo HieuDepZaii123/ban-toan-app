@@ -3,6 +3,8 @@
  * xếp thành chương 2 đến 4 bài. Bài nào đã có trong lop10.ts thì giữ bản của main.
  */
 import { lop10 as source } from "./lop10.ts";
+import { noiBai } from "./lopMoi1_5.ts";
+import { doDacThucTe10, duongDiNganNhat10 } from "./lopMoi10_12.ts";
 import type { GradeBook, GradeChapter, GradeLesson } from "./types.ts";
 import * as m0 from "./lop1011extra.ts";
 import * as m1 from "./lop1011extra2.ts";
@@ -113,4 +115,7 @@ for (const id of [...original, ...extra.keys()]) {
   if (!placed.has(id)) throw new Error("Bài lớp 10 chưa được xếp vào chương: " + id);
 }
 
-export const lop10: GradeBook = { ...source, chapters };
+export const lop10: GradeBook = noiBai({ ...source, chapters }, [
+  ["tam-giac-nc", doDacThucTe10, ["Định lí côsin, diện tích tam giác và đo đạc thực tế", "The cosine rule, triangle area and surveying"]],
+  ["toa-do", duongDiNganNhat10],
+]);
