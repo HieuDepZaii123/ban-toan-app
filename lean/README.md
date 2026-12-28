@@ -56,3 +56,11 @@ RealWorkshop.lean dùng bình phương khoảng cách. Phép tịnh tiến chung
 Trên bảng dựng, chọn quan hệ và các điểm rồi mở phần tìm sâu. Chọn Đối xứng trục hoặc Tịnh tiến để quy định bước đầu tiên. Những bước sau vẫn được tìm tự động. Tọa độ dùng để sàng lọc, bộ đại số ký hiệu kiểm tra quan hệ cần thiết. Khi có cách dựng đường tròn đường kính cho hai cạnh chung đỉnh, mở Tự chứng minh góc vuông để thực hành ba bước có phản hồi. Đây là bài trắc nghiệm theo hình, chưa chấm chứng minh tự luận.
 
 
+
+## Kiểm chứng nội dung bài học
+
+Chạy `npm run check:content-lean`. Lệnh dùng Lean 4.24 lõi, không cần Mathlib, nên chạy được với gói Lean rút gọn mà CI và máy chủ đã dùng. Lean lấy theo biến LEAN_BIN, hoặc LEAN_BIN_DIR/lean, hoặc lean trên PATH. Cần python3.
+
+- `lean/content/*.lean` chứa định lý tổng quát và ví dụ của các dạng bài: biểu thức đối xứng Vi-ét, quy nạp tổng dãy số, đếm trực tiếp cho tổ hợp, tâm tỉ cự và tổng bình phương khoảng cách, đường trung bình, đẳng thức đường chéo hình bình hành, nguyên hàm đa thức bằng số đối ngẫu, mệnh đề Modigliani–Miller có và không có thuế, cực đại của lý thuyết đánh đổi. Lệnh biên dịch với `-DwarningAsError=true`, nên một `sorry` hay một cảnh báo cũng làm lệnh thất bại.
+- `scripts/lean_checks.py` chuyển mọi phép kiểm SymPy dạng số học trong dạng bài, bài nâng cao, dạng bài lớp 1–12 và chuyên đề mở rộng sang Lean rồi chứng minh bằng `grind`. Phạm vi gồm số hữu tỉ, đa thức với biến lấy mọi giá trị hữu tỉ, và vectơ một chiều. Tích phân, giới hạn, căn, logarit, hàm mũ, lượng giác, số thập phân và phép chia cho biểu thức có biến nằm ngoài phạm vi và vẫn do SymPy kiểm.
+- Lean lõi không có số thực, nên các kết quả về tích phân, giới hạn và hàm siêu việt chưa được hình thức hóa ở đây. Phần đó cần Mathlib như `RealWorkshop.lean`.
