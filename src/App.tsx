@@ -56,6 +56,7 @@ const CalcPage = lazy(() => import("./pages/CalcPage.tsx").then((mod) => ({ defa
 const ClassroomPage = lazy(() => import("./pages/ClassroomPage.tsx").then((mod) => ({ default: mod.ClassroomPage })));
 const AssignmentPage = lazy(() => import("./pages/AssignmentPage.tsx").then((mod) => ({ default: mod.AssignmentPage })));
 const TodayPage = lazy(() => import("./pages/TodayPage.tsx").then((mod) => ({ default: mod.TodayPage })));
+const BamLopPage = lazy(() => import("./pages/BamLopPage.tsx").then((mod) => ({ default: mod.BamLopPage })));
 const ProgressReportPage = lazy(() => import("./pages/ProgressReportPage.tsx").then((mod) => ({ default: mod.ProgressReportPage })));
 
 export default function App() {
@@ -125,6 +126,7 @@ function Shell() {
   const route = routePath(path);
   if (route.startsWith("/t/")) return <TopicDesk id={topicId(route)} />;
   if (route === "/hom-nay") return <TodayPage />;
+  if (route === "/bam-lop") return <BamLopPage />;
   if (route === "/lop-hoc") return <ClassroomPage />;
   if (route === "/lam-bai") return <AssignmentPage />;
   if (route === "/nang-cap") return <Upgrade />;

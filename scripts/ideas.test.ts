@@ -14,6 +14,7 @@ const ROUTES = new Set([
   "/",
   "/blog",
   "/hom-nay",
+  "/bam-lop",
   "/lop-hoc",
   "/kien-thuc",
   "/dai-hoc",
