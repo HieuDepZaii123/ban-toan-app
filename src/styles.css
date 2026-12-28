@@ -1866,6 +1866,8 @@ html[data-lamp="on"] body::before {
 }
 .prefs-row { min-width: 0; overflow-wrap: anywhere; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 0.92rem; }
 .prefs-row.prefs-divider { border-top: 1px solid var(--line); padding-top: 12px; }
+.prefs-note { margin: -4px 0 0; font-size: 0.8rem; color: var(--muted); line-height: 1.4; }
+.prefs-install { min-height: 42px; padding: 0 12px; border: 1px solid var(--accent); border-radius: 8px; background: var(--sheet); color: var(--ink); font: inherit; font-size: 0.92rem; cursor: pointer; }
 .prefs-row select { min-height: 42px; padding: 0 8px; border: 1px solid var(--muted); border-radius: 8px; background: var(--sheet); color: var(--ink); font: inherit; }
 .prefs-row input[type="checkbox"] { flex: none; width: 24px; height: 24px; accent-color: var(--accent); }
 .prefs-row .rain-vol { min-width: 0; width: min(140px, 48%); accent-color: var(--accent); }
