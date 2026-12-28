@@ -3708,5 +3708,148 @@
   "ja": [
    "大きな図を見たら、まず直角をさがそう。2つの直角が同じ線分を見ていたら、そこに円がかくれているよ。"
   ]
+ },
+ {
+  "ids": [
+   "thu-tu-10"
+  ],
+  "fr": [
+   "Quand tu comptes, chaque nombre vient juste après celui qui a 1 de moins. Le nombre d’après, c’est ajouter 1 ; le nombre d’avant, c’est enlever 1."
+  ],
+  "ja": [
+   "かぞえると つぎの かずは 1 ふえるよ。すぐ あとの かずは 1 たす、すぐ まえの かずは 1 ひく。"
+  ]
+ },
+ {
+  "ids": [
+   "o-trong-10"
+  ],
+  "fr": [
+   "Une boîte cache quelques billes. Si tu connais le total et une partie, enlève cette partie du total pour trouver les billes cachées."
+  ],
+  "ja": [
+   "はこに ビーだまが かくれているよ。ぜんぶの かずと わかっている かずが あれば、ひきざんで かくれた かずが わかるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "sap-xep-20"
+  ],
+  "fr": [
+   "Pour comparer deux nombres, regarde d’abord les dizaines, puis les unités. Range-les ensuite du plus petit au plus grand, comme des enfants par taille."
+  ],
+  "ja": [
+   "くらべる ときは さきに 十のくらい、つぎに 一のくらいを みよう。ちいさい じゅんに ならべるのは せの じゅんに ならぶのと おなじだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "thanh-phan-nhan-chia"
+  ],
+  "fr": [
+   "Dans 3 × 5 = 15, 3 et 5 sont les facteurs et 15 le produit. Dans 15 : 5 = 3, 15 est le dividende, 5 le diviseur et 3 le quotient."
+  ],
+  "ja": [
+   "3×5=15 の 3と5を かけられる かず・かける かず、15を こたえと いうよ。わりざんは かけざんの ぎゃくだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "tu-giac-2"
+  ],
+  "fr": [
+   "Un quadrilatère a 4 côtés et 4 sommets. Le carré et le rectangle en sont, mais un cerf-volant tordu aussi."
+  ],
+  "ja": [
+   "四かくけいは へんが 4つ、かどが 4つ ある かたち。ましかくや ながしかくも そうだし、ゆがんだ かたちも そうだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "tia-so-2"
+  ],
+  "fr": [
+   "Une droite graduée est comme une longue règle : plus on va à droite, plus les nombres sont grands. Les dizaines rondes finissent par 0, les centaines rondes par 00."
+  ],
+  "ja": [
+   "かずの せんは ながい ものさし みたい。みぎへ いくほど かずが おおきく なるよ。10, 20, 30 や 100, 200 の めもりを たどろう。"
+  ]
+ },
+ {
+  "ids": [
+   "kha-nang-2"
+  ],
+  "fr": [
+   "Regarde ce qu’il y a dans la boîte. Si tout convient, c’est certain ; si rien ne convient, c’est impossible ; sinon, c’est possible."
+  ],
+  "ja": [
+   "はこの なかを みよう。ぜんぶ あてはまれば かならず、ひとつも なければ ぜったい ない、まざっていれば かもしれない だよ。"
+  ]
+ },
+ {
+  "ids": [
+   "lam-tron-4"
+  ],
+  "fr": [
+   "Arrondir, c’est dire un grand nombre plus simplement. Regarde le chiffre juste à droite : moins de 5, on garde ; 5 ou plus, on ajoute 1."
+  ],
+  "ja": [
+   "おおきな かずを かんたんに いうのが がいすう。すぐ みぎの すうじが 5より ちいさければ そのまま、5いじょうなら 1 ふやすよ。"
+  ]
+ },
+ {
+  "ids": [
+   "binh-hanh-thoi-4"
+  ],
+  "fr": [
+   "Pousse un rectangle sur le côté : tu obtiens un parallélogramme, aux côtés opposés égaux. Si les quatre côtés sont égaux, c’est un losange."
+  ],
+  "ja": [
+   "ながしかくを よこに おすと へいこうしへんけいに なるよ。むかいあう へんは おなじ ながさ。4つの へんが みんな おなじなら ひしがただよ。"
+  ]
+ },
+ {
+  "ids": [
+   "phan-so-cua-so-4"
+  ],
+  "fr": [
+   "Pour prendre les 2/5 d’une somme, partage-la en 5 parts égales puis prends-en 2. C’est utile pour compter son argent de poche."
+  ],
+  "ja": [
+   "おかねの 5ぶんの2を もとめるには、5つに おなじように わけて 2つ ぶん とるよ。おこづかいの けいさんに べんりだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "hinh-ghep-5"
+  ],
+  "fr": [
+   "Une pièce en forme de L se coupe en rectangles. Calcule l’aire de chaque morceau puis additionne, ou enlève la partie en trop d’un grand rectangle."
+  ],
+  "ja": [
+   "Lの かたちの へやは ながしかくに わけられるよ。それぞれの めんせきを たすか、おおきな ながしかくから よぶんな ところを ひこう。"
+  ]
+ },
+ {
+  "ids": [
+   "don-vi-the-tich-5"
+  ],
+  "fr": [
+   "Un cube de 1 dm de côté contient 1000 petits cubes de 1 cm de côté, donc 1 dm³ = 1000 cm³, soit exactement 1 litre."
+  ],
+  "ja": [
+   "1dmの さいころには 1cmの さいころが 1000こ はいるよ。だから 1dm³=1000cm³ で、ちょうど 1リットルだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "nhan-chia-thoi-gian-5"
+  ],
+  "fr": [
+   "Une heure fait 60 minutes, pas 100. Calcule séparément les heures et les minutes, puis change 60 minutes en 1 heure."
+  ],
+  "ja": [
+   "1じかんは 60ぷん。じかんと ふんを べつべつに けいさんして、60ぷんに なったら 1じかんに なおそう。"
+  ]
  }
 ]

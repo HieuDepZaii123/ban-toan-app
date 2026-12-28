@@ -216,6 +216,74 @@ export const them1to5: Record<number, GradeDang[]> = {
         checks: [{ expr: "(30-6)/3", expect: "8" }],
       },
     },
+    {
+      name: b(R`Tìm thừa số, số bị chia chưa biết`, R`Finding an unknown factor or dividend`),
+      easy: b(
+        R`Hãy nghĩ tới những túi kẹo bằng nhau. Biết có $4$ túi và tất cả $28$ cái kẹo thì mỗi túi có $28:4=7$ cái. Biết mỗi phần có $6$ cái và có $3$ phần thì lúc đầu có $6\times 3=18$ cái. Nhân và chia luôn đi cặp với nhau, nên cái này giúp tìm cái kia.`,
+        R`Think of equal bags of sweets. With $4$ bags and $28$ sweets in all, each bag holds $28:4=7$. With $3$ shares of $6$ each, there were $6\times 3=18$ sweets to start with. Multiplying and dividing always come in pairs, so one finds the other.`,
+      ),
+      story: b(
+        R`Người Ai Cập cổ đại giải bài tìm số chưa biết bằng cách thử một số rồi sửa dần, gọi là phép đoán rồi sửa. Trong cuộn giấy cói Rhind viết cách đây gần bốn nghìn năm có nhiều bài như vậy, chép lại để dạy các thầy thư lại tương lai.`,
+        R`Ancient Egyptians solved for an unknown number by trying a guess and adjusting it, a method called false position. The Rhind papyrus, written almost four thousand years ago, holds many such problems copied out to train future scribes.`,
+      ),
+      spot: b(R`Phép nhân hoặc phép chia có một ô trống hay một chữ $x$, như $x\times 4=28$ hoặc $x:3=6$.`, R`A multiplication or division with a blank or a letter $x$, such as $x\times 4=28$ or $x:3=6$.`),
+      method: [
+        b(R`Muốn tìm một thừa số, lấy tích chia cho thừa số kia.`, R`To find a factor, divide the product by the other factor.`),
+        b(R`Muốn tìm số bị chia, lấy thương nhân với số chia.`, R`To find the dividend, multiply the quotient by the divisor.`),
+        b(R`Thay số vừa tìm vào phép tính ban đầu để thử lại.`, R`Put the number back into the original calculation to check.`),
+      ],
+      example: {
+        prompt: b(R`Tìm $x$, biết $x\times 6=42$.`, R`Find $x$ if $x\times 6=42$.`),
+        steps: [
+          b(R`Số $x$ là một thừa số, nên $x=42:6$.`, R`The number $x$ is a factor, so $x=42:6$.`),
+          b(R`Ta có $42:6=7$, thử lại $7\times 6=42$.`, R`We get $42:6=7$, and $7\times 6=42$ checks.`),
+        ],
+        ket: b(R`Vậy $x=7$.`, R`So $x=7$.`),
+        checks: [{ expr: "42/6", expect: "7" }],
+      },
+      mistake: b(R`Gặp $x:3=6$ lại lấy $6:3=2$. Ở đây $x$ là số bị chia, phải lấy thương nhân số chia: $6\times 3=18$.`, R`Meeting $x:3=6$ and working out $6:3=2$. Here $x$ is the dividend, so multiply the quotient by the divisor: $6\times 3=18$.`),
+      use: b(R`Biết tổng tiền và giá một món thì tìm được số món đã mua; biết mỗi người được bao nhiêu và có mấy người thì tìm được số ban đầu đem chia.`, R`Knowing the total paid and the price of one item gives the number of items; knowing each share and the number of people gives the amount that was shared.`),
+      skill: b(R`Hiểu quan hệ ngược giữa nhân và chia, và thói quen thử lại kết quả.`, R`Seeing multiplication and division as inverses, and the habit of checking an answer.`),
+      drill: {
+        prompt: b(R`Tìm $x$, biết $x:4=9$.`, R`Find $x$ if $x:4=9$.`),
+        answer: b(R`Ta có $x=9\times 4=36$.`, R`We get $x=9\times 4=36$.`),
+        checks: [{ expr: "9*4", expect: "36" }],
+      },
+    },
+    {
+      name: b(R`So sánh số lớn gấp mấy lần số bé`, R`How many times bigger one number is than another`),
+      easy: b(
+        R`Bố cao gấp mấy lần con mèo? Hãy xem chiều cao của mèo vừa đúng mấy lần trong chiều cao của bố. Muốn biết số lớn gấp mấy lần số bé, ta lấy số lớn chia cho số bé. Ví dụ $20$ quả cam gấp $5$ quả cam số lần là $20:5=4$ lần.`,
+        R`How many times taller is Dad than the cat? See how many cat heights fit into Dad's height. To find how many times bigger a number is, divide the bigger number by the smaller one. For example, $20$ oranges is $20:5=4$ times as many as $5$ oranges.`,
+      ),
+      story: b(
+        R`Con voi châu Phi nặng khoảng $6$ tấn, còn chú voi con mới sinh nặng khoảng $100$ ki-lô-gam. Người ta hay so sánh bằng số lần như thế vì nó cho thấy ngay độ chênh, chẳng hạn voi mẹ nặng gấp khoảng $60$ lần voi con.`,
+        R`An African elephant weighs about $6$ tonnes, while a newborn calf weighs about $100$ kilograms. People like comparing by how many times because it shows the gap at once: the mother weighs about $60$ times as much as the calf.`,
+      ),
+      spot: b(R`Đề hỏi số này gấp mấy lần số kia, hoặc hỏi số bé bằng một phần mấy số lớn.`, R`The question asks how many times one number is the other, or what fraction of the bigger number the smaller one is.`),
+      method: [
+        b(R`Xác định số lớn và số bé, cùng một đơn vị.`, R`Pick out the bigger and the smaller number, in the same unit.`),
+        b(R`Lấy số lớn chia cho số bé để được số lần.`, R`Divide the bigger number by the smaller to get how many times.`),
+        b(R`Nếu đề hỏi số bé bằng một phần mấy số lớn, dùng đúng số lần vừa tìm.`, R`If it asks what fraction the smaller is, use the same number of times.`),
+      ],
+      example: {
+        prompt: b(R`Sợi dây đỏ dài $24$ m, sợi dây xanh dài $6$ m. Dây đỏ dài gấp mấy lần dây xanh?`, R`A red rope is $24$ m long and a blue rope is $6$ m long. How many times as long as the blue rope is the red rope?`),
+        steps: [
+          b(R`Hai sợi cùng đo bằng mét, số lớn là $24$, số bé là $6$.`, R`Both are in metres; the bigger number is $24$ and the smaller is $6$.`),
+          b(R`Ta có $24:6=4$.`, R`We get $24:6=4$.`),
+        ],
+        ket: b(R`Dây đỏ dài gấp $4$ lần dây xanh.`, R`The red rope is $4$ times as long as the blue rope.`),
+        checks: [{ expr: "24/6", expect: "4" }],
+      },
+      mistake: b(R`Lấy hiệu $24-6=18$ rồi trả lời là gấp $18$ lần. Hiệu cho biết hơn bao nhiêu, còn số lần phải dùng phép chia.`, R`Working out $24-6=18$ and answering $18$ times. A difference tells how much more; how many times needs division.`),
+      use: b(R`So sánh giá hai món đồ, quãng đường đi bộ và đi xe, hay số trang hai quyển sách bằng số lần giúp thấy rõ cái nào nhiều hơn hẳn.`, R`Comparing two prices, a walk and a drive, or two books' pages by how many times shows clearly which is far bigger.`),
+      skill: b(R`Phân biệt so sánh hơn kém bằng phép trừ với so sánh số lần bằng phép chia.`, R`Telling apart comparing by subtraction and comparing by division.`),
+      drill: {
+        prompt: b(R`Lớp có $35$ học sinh, trong đó $7$ bạn đeo kính. Số học sinh cả lớp gấp mấy lần số bạn đeo kính?`, R`A class has $35$ pupils and $7$ wear glasses. How many times the number of pupils with glasses is the whole class?`),
+        answer: b(R`Gấp $5$ lần, vì $35:7=5$.`, R`It is $5$ times, because $35:7=5$.`),
+        checks: [{ expr: "35/7", expect: "5" }],
+      },
+    },
   ],
   4: [
     {
