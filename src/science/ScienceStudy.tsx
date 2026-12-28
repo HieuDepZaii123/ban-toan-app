@@ -20,11 +20,18 @@ import { scienceLessons, type ScienceLayer } from "./lessons.ts";
 import { MathText } from "../ui/MathText.tsx";
 import { t } from "../lib/text.ts";
 import { useLang } from "../ui/useLang.ts";
+import { AccountingMath } from "./accountingMath/AccountingMath.tsx";
+import { UiDesign } from "./uiDesign/UiDesign.tsx";
+import { PersonalFinance } from "./personalFinance/PersonalFinance.tsx";
 import { FinancePractice } from "./appliedFinance/FinancePractice.tsx";
+import { DcfStreams } from "./appliedFinance/DcfStreams.tsx";
+import { InterestComparison } from "./appliedFinance/InterestComparison.tsx";
 import { FinanceLab } from "./FinanceLab.tsx";
 import { scienceFoundations } from "./scienceFoundations.ts";
 import { ScienceFieldwork } from "./Fieldwork.tsx";
 import { EconomicsMathLab } from "./EconomicsMathLab.tsx";
+import { MmEasyProof } from "./MmEasyProof.tsx";
+import { VietnamTax } from "./VietnamTax.tsx";
 import { MmTheoremLab } from "./MmTheoremLab.tsx";
 import { StatArbLab } from "./StatArbLab.tsx";
 import { DataLab } from "./DataLab.tsx";
@@ -50,6 +57,13 @@ export function ScienceStudy({ id }: { id: ScienceId }) {
       {isLabSubject(id) && <ScienceLab key={id} subject={id} level={layer} choose={setLayer} lang={lang} />}
       {intro}
       {id === "tai-chinh" && <FinancePractice locale={reading.comparing ? "en" : reading.language} />}
+      {(id === "tai-chinh" || id === "dinh-gia") && <>
+        <InterestComparison lang={reading.comparing ? "en" : reading.language} />
+        <DcfStreams lang={reading.comparing ? "en" : reading.language} />
+      </>}
+      {id === "tai-chinh" && <PersonalFinance lang={lang} />}
+      {id === "ke-toan" && <AccountingMath lang={reading.comparing ? "en" : reading.language} />}
+      {id === "lap-trinh-web" && <UiDesign lang={reading.comparing ? "en" : reading.language} />}
       {foundation ? (
         <section className="policy" aria-labelledby={`science-foundations-${id}`}>
           <h2 id={`science-foundations-${id}`}>{reading.translate(foundation.title)}</h2>
@@ -63,6 +77,9 @@ export function ScienceStudy({ id }: { id: ScienceId }) {
       ) : null}
       {id === "kinh-te" && <EconomicsMathLab lang={lang} />}
       {id === "kinh-te" && <MmTheoremLab lang={lang} />}
+      {id === "cau-truc-von" && <MmEasyProof lang={lang} />}
+      {id === "cau-truc-von" && <VietnamTax lang={reading.comparing ? "en" : reading.language} />}
+      {id === "cau-truc-von" && <MmTheoremLab lang={lang} />}
       {id === "kinh-te" && <StatArbLab lang={lang} />}
       {id === "vat-ly" && <PhysicsConceptsLab lang={lang} />}
       {id === "vat-ly" && <PricePhysicsBridge lang={lang} />}
