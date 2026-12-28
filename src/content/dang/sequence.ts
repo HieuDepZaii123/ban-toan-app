@@ -215,7 +215,7 @@ export const sequenceDang: TopicDang = {
       },
       loi: "Bỏ bước cơ sở, hoặc trong bước quy nạp lại dùng chính điều cần chứng minh cho n bằng k cộng một.",
       ungDung: "Chứng minh một thuật toán lặp luôn cho kết quả đúng, và kiểm tra công thức tính lãi hay tổng thanh toán qua nhiều kỳ.",
-      kyNang: "Lập luận theo chuỗi, tách rõ giả thiết và điều phải chứng minh.",
+      kyNang: "Lập luận từng bước nối tiếp nhau, tách rõ giả thiết và điều phải chứng minh.",
       luyen: {
         kind: "luyen",
         prompt: R`Chứng minh $1+3+5+\dots+(2n-1)=n^2$ với mọi $n\ge 1$.`,
