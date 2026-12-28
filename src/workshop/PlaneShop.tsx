@@ -3,6 +3,7 @@ import { t } from "../lib/text.ts";
 import { useLang } from "../ui/useLang.ts";
 import { Construction } from "./Construction.tsx";
 import type { ExampleBoard } from "./theoremExamples.ts";
+import { takeBoard } from "./boardHandoff.ts";
 import { anchorCount, type Drawing, type Shape } from "./construction.ts";
 import { derive, freshName, type Operation, isDerived, moveLinked, removeLinks, type FigureLink } from "./linkedFigures.ts";
 import { angleAt, nearIndex, solveQuadratic, transformPoint, vertex, type Pt } from "./plane.ts";
@@ -372,7 +373,12 @@ export function PlaneShop() {
     drag.current = null;
     setMovingPoint(null);
     setSelected(null);
-  }
+  }  // Hình gửi sang từ công cụ "Từ đề bài": mở một lần khi bảng vừa hiện.
+  useEffect(() => {
+    const board = takeBoard();
+    if (board) loadExample(board);
+  }, []);
+
 
   function join(names:string[], withMids:boolean) {
     const ids = names.map(name => pointsRef.current.findIndex(p=>p.name===name));

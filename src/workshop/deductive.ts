@@ -351,6 +351,13 @@ function seedShapeAxioms(db: DeductionDB, link: FigureLink) {
       }
       break;
     }
+    case "turn": {
+      const Q = out("Q");
+      if (Q) emitCircle(db, A, B, Q,
+        `${Q} thuộc đường tròn tâm ${A} đi qua ${B} (theo phép dựng), nên ${A}${Q} = ${A}${B}.`,
+        `${Q} lies on the circle centred at ${A} through ${B} (by construction), so ${A}${Q} = ${A}${B}.`);
+      break;
+    }
     case "halfTurn": {
       const Q = out("Q");
       if (Q) emitMid(db, B, Q, A,

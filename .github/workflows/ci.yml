@@ -36,6 +36,12 @@ jobs:
           export LD_LIBRARY_PATH="$LEAN_PATH"
           export LEAN_CORE_ARCHIVE="$RUNNER_TEMP/no-worker.tar.gz"
           npm run check:board-lean
+      - name: Check content theorems and arithmetic answers with Lean
+        run: |
+          export LEAN_BIN_DIR="$RUNNER_TEMP/lean/bin"
+          export LEAN_PATH="$RUNNER_TEMP/lean/lib/lean"
+          export LD_LIBRARY_PATH="$LEAN_PATH"
+          npm run check:content-lean
 
   server:
     name: API (pay, chat, bridge)

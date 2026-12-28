@@ -1,0 +1,14 @@
+.pf { margin-block: 12px 16px; padding: clamp(14px, 2.5vw, 26px); border: 1px solid var(--line); border-block-start: 4px solid var(--accent); border-radius: 4px 4px 14px 14px; background: var(--plot-bg); color: var(--ink); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.pf-knowledge { padding-inline-start: 1.1rem; }
+.pf-knowledge li { margin-block: .5rem; }
+.pf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+.pf-card { border: 1px solid var(--line); border-radius: 10px; padding: 14px; background: var(--sheet); }
+.pf-card h3 span { font-weight: 400; font-size: .85em; }
+.pf-field { display: grid; gap: 3px; margin-block: 8px; }
+.pf-field input { min-height: 44px; border: 1px solid var(--muted); border-radius: 7px; padding: 7px 12px; background: var(--sheet); color: inherit; max-width: 100%; }
+.pf-field input[aria-invalid="true"] { border-color: #b3261e; }
+.pf-field small { color: #b3261e; }
+.pf :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.pf-out { margin-block-start: 10px; padding-block-start: 8px; border-block-start: 1px dashed var(--line); }
+.pf-note { font-size: .85rem; opacity: .85; }
+.pf-debt { border: 1px solid var(--line); border-radius: 8px; margin-block: 8px; padding: 4px 10px 8px; }

@@ -1131,5 +1131,21 @@
  "After counting sort on 4, 1, 3, 4, 2, 4, 1, at which position, counting from 1, does the 3 stand?": "4, 1, 3, 4, 2, 4, 1 を計数ソートすると、3 は 1 から数えて何番目に来ますか。",
  "Make a frequency table for the values 1, 2, 3 and 4.": "値 1, 2, 3, 4 の度数表をつくりましょう。",
  "1 appears twice, 2 once, 3 once and 4 three times.": "1 は 2 回、2 は 1 回、3 は 1 回、4 は 3 回現れます。",
- "There are $2+1=3$ items before the 3, so it stands at position 4.": "3 の前には $2+1=3$ 個の要素があるので、3 は 4 番目です。"
+ "There are $2+1=3$ items before the 3, so it stands at position 4.": "3 の前には $2+1=3$ 個の要素があるので、3 は 4 番目です。",
+ "Paste values, read a box plot and investigate outliers. Practise data cleaning, SQL joins, pooled rates and regression residuals.": "数値を貼り付け、箱ひげ図を読んで外れ値を調べよう。データの整理、SQL による表の結合、全体の割合の計算、回帰分析の残差の読み取りを練習する。",
+ "Eight deliveries took 2, 3, 3, 4, 4, 5, 5 and 20 minutes. If the last one actually took 6 minutes, how do the mean and median change?": "8 回の配達にかかった時間は 2、3、3、4、4、5、5、20 分だった。最後の配達が実際には 6 分だった場合、平均値と中央値はどう変わるか。",
+ "The mean falls from 5.75 to 4 minutes. The median stays at 4 minutes.": "平均値は 5.75 分から 4 分に下がる。中央値は 4 分のまま。",
+ "The original total is 46 minutes. Divide by 8 to get 5.75.": "修正前の合計は 46 分。8 で割ると 5.75 分になる。",
+ "Replacing 20 with 6 reduces the total to 32. Divide by 8 to get 4.": "20 を 6 に直すと合計は 32 分。8 で割ると 4 分になる。",
+ "Both middle values are still 4.": "中央の 2 つの値はどちらも 4 のまま。",
+ "Given Q1 = 3 and Q3 = 5 minutes, apply the 1.5 × IQR rule. Which of 8 and 9 minutes needs review?": "Q1 = 3 分、Q3 = 5 分のとき、1.5 × IQR の基準を使うと、8 分と 9 分のうち確認が必要なのはどちらか。",
+ "Only 9 minutes.": "9 分だけ。",
+ "IQR = 5 − 3 = 2 minutes.": "IQR = 5 − 3 = 2 分。",
+ "The fences are 3 − 3 = 0 and 5 + 3 = 8 minutes.": "下限は 3 − 3 = 0 分、上限は 5 + 3 = 8 分。",
+ "8 lies on the upper fence. Only 9 exceeds it.": "8 は上限に等しい。上限を超えるのは 9 だけ。",
+ "Nine trades earned 11 units in total. The remaining trade lost 15 units, a verified loss. Should it be omitted from actual results?": "9 回の取引で合計 11 単位の利益が出た。残る 1 回では 15 単位の損失が確認された。実績を報告するときに、この取引を除いてよいか。",
+ "Keep all 10 trades. The total loss is 4 units.": "10 回すべてを含める。合計で 4 単位の損失となる。",
+ "Total P/L is 11 − 15 = −4, averaging −0.4 per trade.": "損益の合計は 11 − 15 = −4 で、1 回当たりの平均は −0.4 単位。",
+ "Omitting the loss gives a mean of 11/9 ≈ 1.22.": "損失を除くと平均は 11/9 ≈ 1.22 になる。",
+ "Show the comparison as a sensitivity check and retain the loss in actual results.": "損失の有無で結果がどれほど変わるかを比較して示してもよいが、実績には損失を含める。"
 }
