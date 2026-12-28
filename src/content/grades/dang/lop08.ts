@@ -836,6 +836,90 @@ const lop08: GradeDang[] = [
       R`Turning a real situation into a diagram, setting up a correctly paired proportion and checking that the answer is sensible.`,
     ),
   },
+  {
+    name: b(
+      R`Tính chất và dấu hiệu nhận biết hình bình hành`,
+      R`Properties of a parallelogram and how to recognise one`,
+    ),
+    spot: b(
+      R`Đề cho một hình bình hành và hỏi cạnh, góc, đoạn trên đường chéo; hoặc yêu cầu chứng minh một tứ giác là hình bình hành, hình chữ nhật, hình thoi hay hình vuông.`,
+      R`A parallelogram is given and sides, angles or diagonal pieces are asked for; or a quadrilateral must be proved to be a parallelogram, a rectangle, a rhombus or a square.`,
+    ),
+    method: [
+      b(
+        R`Tính chất: hai cặp cạnh đối bằng nhau, $AB=CD$ và $AD=BC$; các góc đối bằng nhau và hai góc kề một cạnh bù nhau, $\hat A+\hat B=180^\circ$; hai đường chéo cắt nhau tại trung điểm $O$ của mỗi đường, nên $O$ là tâm đối xứng. Tất cả suy ra từ hai cặp cạnh đối song song bằng cách kẻ một đường chéo và chứng minh hai tam giác bằng nhau.`,
+        R`Properties: both pairs of opposite sides are equal, $AB=CD$ and $AD=BC$; opposite angles are equal and two angles next to one side are supplementary, $\hat A+\hat B=180^\circ$; the diagonals cut each other at the midpoint $O$ of each, so $O$ is a centre of symmetry. All of these follow from the two pairs of parallel sides by drawing a diagonal and proving two triangles equal.`,
+      ),
+      b(
+        R`Năm dấu hiệu nhận biết: hai cặp cạnh đối song song; hai cặp cạnh đối bằng nhau; một cặp cạnh đối vừa song song vừa bằng nhau; hai cặp góc đối bằng nhau; hai đường chéo cắt nhau tại trung điểm mỗi đường. Có trung điểm thì dùng đường chéo, có tọa độ thì kiểm hai đường chéo cùng trung điểm.`,
+        R`Five tests: both pairs of opposite sides parallel; both pairs of opposite sides equal; one pair of opposite sides both parallel and equal; both pairs of opposite angles equal; diagonals that cut each other at their midpoints. With midpoints use the diagonals, with coordinates check that both diagonals share a midpoint.`,
+      ),
+      b(
+        R`Hình bình hành có một góc vuông hoặc hai đường chéo bằng nhau là hình chữ nhật. Hình bình hành có hai cạnh kề bằng nhau, hai đường chéo vuông góc hoặc một đường chéo là phân giác một góc là hình thoi.`,
+        R`A parallelogram with one right angle or equal diagonals is a rectangle. A parallelogram with two equal adjacent sides, perpendicular diagonals or a diagonal bisecting an angle is a rhombus.`,
+      ),
+      b(
+        R`Hình vừa là hình chữ nhật vừa là hình thoi là hình vuông. Luôn chứng minh là hình bình hành trước, rồi mới thêm điều kiện đặc biệt. Công cụ Tứ giác đặc biệt trong Xưởng hình cho bạn nhập vài số đo rồi xem hình cùng các số đo còn lại.`,
+        R`A shape that is both a rectangle and a rhombus is a square. Always prove it is a parallelogram first, then add the special condition. The Special quadrilaterals tool in the Workshop lets you enter a few measurements and see the figure with the remaining ones.`,
+      ),
+    ],
+    example: {
+      prompt: b(
+        R`Cho $A(0;0)$, $B(4;1)$, $C(5;5)$, $D(1;4)$. Chứng minh $ABCD$ là hình thoi. Hình này có là hình vuông không?`,
+        R`Let $A(0;0)$, $B(4;1)$, $C(5;5)$, $D(1;4)$. Prove that $ABCD$ is a rhombus. Is it a square?`,
+      ),
+      steps: [
+        b(
+          R`Trung điểm $AC$ và trung điểm $BD$ cùng là $\left(\frac{5}{2};\frac{5}{2}\right)$, nên $ABCD$ là hình bình hành.`,
+          R`The midpoints of $AC$ and $BD$ are both $\left(\frac{5}{2};\frac{5}{2}\right)$, so $ABCD$ is a parallelogram.`,
+        ),
+        b(
+          R`Ta có $AB^2=16+1=17$ và $AD^2=1+16=17$, hai cạnh kề bằng nhau nên đây là hình thoi.`,
+          R`We have $AB^2=16+1=17$ and $AD^2=1+16=17$; two adjacent sides are equal, so it is a rhombus.`,
+        ),
+        b(
+          R`Hai đường chéo có $AC^2=50$ và $BD^2=9+9=18$ khác nhau, nên hình thoi này không là hình chữ nhật, cũng không là hình vuông.`,
+          R`The diagonals have $AC^2=50$ and $BD^2=9+9=18$, which differ, so this rhombus is not a rectangle and not a square.`,
+        ),
+      ],
+      ket: b(
+        R`Tứ giác $ABCD$ là hình thoi nhưng không là hình vuông.`,
+        R`Quadrilateral $ABCD$ is a rhombus but not a square.`,
+      ),
+      checks: [
+        { expr: "Rational(0+5,2)-Rational(4+1,2)", expect: "0" },
+        { expr: "(4**2+1**2)-(1**2+4**2)", expect: "0" },
+        { expr: "5**2+5**2-((1-4)**2+(4-1)**2)", expect: "32" },
+      ],
+    },
+    mistake: b(
+      R`Thấy hai đường chéo vuông góc rồi kết luận ngay là hình thoi, quên kiểm trước rằng tứ giác là hình bình hành; một cánh diều cũng có hai đường chéo vuông góc. Cũng đừng cho rằng mọi hình bình hành có đường chéo bằng nhau.`,
+      R`Seeing perpendicular diagonals and concluding a rhombus at once, forgetting to first check it is a parallelogram; a kite also has perpendicular diagonals. Nor should you assume every parallelogram has equal diagonals.`,
+    ),
+    drill: {
+      prompt: b(
+        R`Hình bình hành $ABCD$ có $\hat A-\hat B=40^\circ$ và chu vi $28$ cm với $AB=8$ cm. Tính bốn góc và cạnh $AD$.`,
+        R`Parallelogram $ABCD$ has $\hat A-\hat B=40^\circ$ and perimeter $28$ cm with $AB=8$ cm. Find the four angles and side $AD$.`,
+      ),
+      answer: b(
+        R`Các góc là $\hat A=\hat C=110^\circ$, $\hat B=\hat D=70^\circ$, và $AD=6$ cm.`,
+        R`The angles are $\hat A=\hat C=110^\circ$, $\hat B=\hat D=70^\circ$, and $AD=6$ cm.`,
+      ),
+      checks: [
+        { expr: "(180+40)/Integer(2)", expect: "110" },
+        { expr: "(180-40)/Integer(2)", expect: "70" },
+        { expr: "Integer(28)/2-8", expect: "6" },
+      ],
+    },
+    use: b(
+      R`Thợ xây kiểm khung cửa có vuông không bằng cách đo hai đường chéo; cơ cấu nâng song song như tay đèn bàn hay cửa xếp giữ mặt trên song song mặt dưới nhờ các cạnh đối luôn bằng nhau.`,
+      R`Builders check whether a door frame is square by measuring its diagonals; parallel linkages such as desk lamp arms or folding gates keep the top parallel to the base because opposite sides stay equal.`,
+    ),
+    skill: b(
+      R`Dựng lại mọi tính chất từ một định nghĩa, chọn đúng dấu hiệu theo dữ kiện, và lập luận theo bậc từ hình bình hành lên hình đặc biệt.`,
+      R`Rebuilding every property from one definition, choosing the right test from the data, and reasoning step by step from a parallelogram up to a special shape.`,
+    ),
+  },
 ];
 
 export default lop08;

@@ -18,6 +18,14 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
   },
   "du-lieu": {
     basic: {
+      extraDrills: [{
+        q: "Tám lần giao hàng mất 2, 3, 3, 4, 4, 5, 5, 20 phút. Nếu lần cuối thực ra mất 6 phút, trung bình và trung vị đổi thế nào?",
+        answer: "Trung bình giảm từ 5,75 xuống 4 phút. Trung vị vẫn là 4 phút.",
+        steps: ["Tổng ban đầu là 46 phút. Chia 8 được 5,75 phút.", "Sửa 20 thành 6 làm tổng còn 32 phút. Chia 8 được 4 phút.", "Hai số giữa vẫn là 4 và 4."],
+        qEn: "Eight deliveries took 2, 3, 3, 4, 4, 5, 5 and 20 minutes. If the last one actually took 6 minutes, how do the mean and median change?",
+        answerEn: "The mean falls from 5.75 to 4 minutes. The median stays at 4 minutes.",
+        stepsEn: ["The original total is 46 minutes. Divide by 8 to get 5.75.", "Replacing 20 with 6 reduces the total to 32. Divide by 8 to get 4.", "Both middle values are still 4."],
+      }],
       bits: [
         "Trung bình cộng là tổng chia cho số phần tử.",
         "Trung vị là số đứng giữa sau khi xếp tăng. Dãy chẵn lấy trung bình hai số giữa.",
@@ -33,6 +41,14 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
       },
     },
     exam: {
+      extraDrills: [{
+        q: "Với Q1 = 3 và Q3 = 5 phút, dùng quy tắc 1,5 × IQR. Trong 8 và 9 phút, giá trị nào cần kiểm tra?",
+        answer: "Chỉ 9 phút.",
+        steps: ["IQR = 5 − 3 = 2 phút.", "Hai ngưỡng là 3 − 3 = 0 và 5 + 3 = 8 phút.", "8 đúng bằng ngưỡng trên. Chỉ 9 vượt ngưỡng."],
+        qEn: "Given Q1 = 3 and Q3 = 5 minutes, apply the 1.5 × IQR rule. Which of 8 and 9 minutes needs review?",
+        answerEn: "Only 9 minutes.",
+        stepsEn: ["IQR = 5 − 3 = 2 minutes.", "The fences are 3 − 3 = 0 and 5 + 3 = 8 minutes.", "8 lies on the upper fence. Only 9 exceeds it."],
+      }],
       bits: [
         "Phương sai quần thể: $\\dfrac1n\\sum (x_i-\\bar x)^2$.",
         "Độ lệch chuẩn là căn của phương sai.",
@@ -48,6 +64,14 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
       },
     },
     adv: {
+      extraDrills: [{
+        q: "Chín giao dịch lãi ròng tổng cộng 11 đơn vị. Lệnh còn lại lỗ 15 đơn vị, đã xác minh. Có nên bỏ lệnh đó để báo cáo kết quả thực tế?",
+        answer: "Giữ đủ 10 lệnh. Tổng lỗ 4 đơn vị.",
+        steps: ["Tổng là 11 − 15 = −4, trung bình −0,4 đơn vị mỗi lệnh.", "Bỏ lệnh lỗ sẽ cho trung bình 11/9 ≈ 1,22.", "Có thể báo cáo thêm phép so sánh để thấy độ nhạy, nhưng số liệu thực tế phải giữ khoản lỗ."],
+        qEn: "Nine trades earned 11 units in total. The remaining trade lost 15 units, a verified loss. Should it be omitted from actual results?",
+        answerEn: "Keep all 10 trades. The total loss is 4 units.",
+        stepsEn: ["Total P/L is 11 − 15 = −4, averaging −0.4 per trade.", "Omitting the loss gives a mean of 11/9 ≈ 1.22.", "Show the comparison as a sensitivity check and retain the loss in actual results."],
+      }],
       bits: [
         "Một điểm lệch xa kéo trung bình, trung vị có thể đứng yên hơn.",
         "Đọc biểu đồ: nhìn đơn vị trục trước khi so sánh cột.",

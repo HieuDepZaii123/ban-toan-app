@@ -1,3 +1,4 @@
+import { TestLab } from "./TestLab.tsx";
 import { useState } from "react";
 import { pages, refs } from "../../content/statisticsHandbook.json";
 import { A } from "../../lib/route.tsx";
@@ -26,6 +27,7 @@ export function HandbookIntro() {
       <p>70 mục có giải thích, chứng minh và ví dụ</p></div>
     <A href={href(14)}>Vì sao chia cho n − 1?</A>
     <A href={href(21)}>ANOVA</A>
+    <A href={href(24)}>Chi-square và thực hành kiểm định</A>
     <a href={pdf} download>Tải PDF · 25 trang</a>
   </aside>;
 }
@@ -89,6 +91,7 @@ export function StatisticsHandbook({ n }: { n: number }) {
         })}
         {n === 4 && <DiceExperiment />}
         {n === 9 && <OutlierExperiment />}
+        {n === 24 && <TestLab />}
         {n < 25 && <A className="stat-next" href={href(n+1)}>Đọc tiếp · {pages[n-1]?.title} →</A>}
       </article> : <>
         <p>Chọn một trang để xem công thức, điều kiện dùng và cách suy ra kết quả. Số trang trùng với bản PDF.</p>

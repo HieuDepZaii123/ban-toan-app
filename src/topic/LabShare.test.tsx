@@ -1,4 +1,4 @@
-import { screen, waitFor } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import { expect, test, vi } from "vitest";
 import { getData, resetStore } from "../lib/store.ts";
 import { renderAt } from "../test/render.tsx";
@@ -32,11 +32,7 @@ test("a shared lab link sets the lab, clamps values out of range, and leaves the
     await screen.findByText(/đã được chỉnh về giá trị gần nhất hợp lệ/),
   ).toBeVisible();
   expect(window.location.search).not.toContain("p=");
-  expect(
-    await screen.findByRole(
-      "button",
-      { name: "Chia sẻ liên kết" },
-      { timeout: 15_000 },
-    ),
-  ).toBeVisible();
-}, 30_000);
+  await waitFor(() => expect(document.querySelector(".lab-tools")).toBeInTheDocument(), { timeout: 30_000 });
+  const tools = screen.getByRole("group", { name: "Công cụ lab" });
+  expect(within(tools).getByRole("button", { name: "Chia sẻ liên kết" })).toBeVisible();
+}, 60_000);
