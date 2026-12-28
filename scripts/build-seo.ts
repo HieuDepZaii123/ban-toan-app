@@ -434,6 +434,8 @@ const spaPages: Array<{ path: string; title: string; description: string; noinde
   { path: "/danh-gia", title: "Đánh giá kiến thức · Bàn Toán", description: "Làm bài đánh giá ngắn để kiểm tra kiến thức và nhận lộ trình học tập phù hợp." },
   { path: "/thi-nghiem", title: "Thí nghiệm Toán · Bàn Toán", description: "14 phòng thí nghiệm Toán THPT với 94 thử thách: đặt hình, đoán trước kết quả, kéo thanh trượt rồi kiểm bằng phép tính." },
   { path: "/tu-duy", title: "Tư duy và sáng tạo · Bàn Toán", description: "Bài toán để nghĩ chứ không chỉ để tính: tìm lỗi sai, tìm phản ví dụ, tự ra đề, thử nhiều cách giải và ước lượng, theo lớp 1–12 và chuyên đề THPT." },
+  { path: "/vi-sao", title: "Vì sao công thức đúng · Bàn Toán", description: "Tự dựng lại 16 công thức Toán hay dùng từng bước: hằng đẳng thức, nghiệm bậc hai, Viète, Pythagore, định lý cosin, cấp số, tổ hợp, đạo hàm, logarit và xác suất có điều kiện." },
+  { path: "/khong-may-tinh", title: "Vòng không máy tính · Bàn Toán", description: "Mười câu tính nhẩm bằng một ý hay, đoán cỡ đáp số trước khi tính và tập nhận ra khi máy tính hiện một con số vô lý." },
   { path: "/to-mo", title: "Góc tò mò · Bàn Toán", description: "Mỗi ngày một câu đố toán nhỏ và những kết quả bất ngờ như trùng ngày sinh, gấp giấy tới Mặt Trăng, đổi cửa hay giữ cửa: đoán trước rồi tự kéo để kiểm tra." },
   { path: "/luyen", title: "Luyện tập Toán · Bàn Toán", description: "Bài tập thể hình theo từng chuyên đề, tự động chấm điểm và giải thích lỗi." },
   { path: "/hom-nay", title: "Hôm nay · Bàn Toán", description: "Vòng học hằng ngày khoảng 20 phút: một bài gợi ý, vài câu tự làm, ôn lại chỗ sai và đếm ngược đến kỳ thi." },

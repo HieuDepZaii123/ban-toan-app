@@ -39,6 +39,25 @@ export function ThinkHub() {
         </ul>
       </section>
       <section className="stream">
+        <h2>{t(lang, "Hiểu thay vì thuộc", "Understand instead of memorise")}</h2>
+        <div className="study-list">
+          <A className="study-card" href="/vi-sao">
+            <span>
+              <strong>{t(lang, "Vì sao công thức đúng", "Why formulas are true")}</strong>
+              <small className="lecture-note">{t(lang, "Tự dựng lại công thức từng bước, thử bằng số, rồi giải thích bằng lời của mình.", "Rebuild a formula step by step, test it with numbers, then explain it in your own words.")}</small>
+            </span>
+            <span aria-hidden="true">→</span>
+          </A>
+          <A className="study-card" href="/khong-may-tinh">
+            <span>
+              <strong>{t(lang, "Vòng không máy tính", "No-calculator round")}</strong>
+              <small className="lecture-note">{t(lang, "Đoán cỡ đáp số trước, tính nhẩm bằng một ý hay, và soát số máy tính hiện ra.", "Guess the size first, compute with a good idea, and check what a calculator shows.")}</small>
+            </span>
+            <span aria-hidden="true">→</span>
+          </A>
+        </div>
+      </section>
+      <section className="stream">
         <h2>{t(lang, "Theo lớp", "By grade")}</h2>
         <div className="study-list">
           {Array.from({ length: 12 }, (_, i) => i + 1).map((grade) => (
