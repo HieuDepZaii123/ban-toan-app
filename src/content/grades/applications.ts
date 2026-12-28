@@ -517,6 +517,12 @@ export const applications: Record<string, [prompt:string, hint:string, why:strin
   "8/phan-tram-mua-ban-8": ["Giá sau khi giảm 20% của một chiếc cặp là 280 nghìn đồng. Giá ban đầu là mấy nghìn đồng?", "Lập phương trình 0,8x = 280", "x = 280 : 0,8 = 350", 350],
   "9/lap-pt-bac-hai-9": ["Tích của hai số tự nhiên liên tiếp là 132. Số lớn hơn là bao nhiêu?", "Gọi số nhỏ là x, giải x(x + 1) = 132", "x = 11, số lớn là 12", 12],
   "9/ung-dung-lg-9": ["Cầu trượt dài 4 m nghiêng 30 độ so với mặt đất. Đỉnh cầu trượt cao mấy mét?", "Chiều cao là cạnh đối", "4 · sin 30° = 2", 2],
+  "10/do-dac-thuc-te-10": ["Từ điểm C nhìn hai đầu A, B của một cây cầu, đo được CA = 5 km, CB = 8 km và góc C bằng 60 độ. Cây cầu dài mấy km?", "Dùng định lí côsin", "25 + 64 − 40 = 49, nên AB = 7", 7],
+  "10/duong-di-ngan-nhat-10": ["Cho A(0; 3) và B(4; 0) nằm khác phía đường thẳng y = 1. Giá trị nhỏ nhất của MA + MB với M trên đường đó là bao nhiêu?", "Hai điểm khác phía thì nối thẳng", "AB = √(16 + 9) = 5", 5],
+  "11/day-so-thuc-te-11": ["Một người tiết kiệm tháng đầu 1 triệu đồng, mỗi tháng sau nhiều hơn tháng trước 200 nghìn đồng. Sau 10 tháng tiết kiệm được mấy triệu đồng?", "Tổng 10 số hạng của cấp số cộng", "10 · (1 + 2,8) : 2 = 19", 19],
+  "11/goc-nghieng-thuc-te-11": ["Dây neo dài 10 m nối đỉnh cột cao 5 m xuống mặt đất. Dây tạo với mặt đất góc mấy độ?", "Sin bằng cạnh đối chia cạnh huyền", "sin α = 5/10 nên α = 30", 30],
+  "12/nguyen-ham-thuc-te-12": ["Xe chạy với vận tốc v(t) = 10 − 2t m/s cho đến khi dừng. Từ lúc hãm phanh đến lúc dừng xe đi được mấy mét?", "Xe dừng khi v = 0, tức t = 5", "Tích phân từ 0 đến 5 của 10 − 2t bằng 25", 25],
+  "12/mat-cau-thuc-te-12": ["Quả bóng bán kính 0,15 m nằm trên sàn z = 0. Tâm quả bóng có cao độ bằng mấy mét?", "Bóng chạm sàn", "Khoảng cách từ tâm tới sàn bằng bán kính", 0.15],
 };
 
 export function applicationFor(grade:number, id:string): GradeDrill | undefined {

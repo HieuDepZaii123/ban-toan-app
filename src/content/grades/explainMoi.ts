@@ -88,4 +88,28 @@ export const EXPLAIN_MOI: Record<string, Explain> = {
     why: R`Mắt người đo, chân vật và đỉnh vật tạo thành tam giác vuông khi vật đứng thẳng trên mặt đất phẳng. Tỉ số lượng giác của một góc nhọn chỉ phụ thuộc vào góc, nên biết một cạnh và góc nâng là tính được các cạnh còn lại.`,
     pit: R`Dùng sin thay cho tang khi biết khoảng cách trên mặt đất. Khoảng cách trên mặt đất là cạnh kề, chiều cao là cạnh đối, nên dùng tang; quên cộng chiều cao tầm mắt cũng là lỗi hay gặp.`,
   },
+  "do-dac-thuc-te-10": {
+    why: R`Một tam giác được xác định khi biết một cạnh và hai góc, hoặc hai cạnh và góc xen giữa. Định lí sin và định lí côsin chính là các công thức tính phần còn lại từ những dữ kiện ấy, nên chỉ cần đo ở những chỗ đi tới được.`,
+    pit: R`Dùng góc đo được ở $A$ làm góc đối diện cạnh $AC$. Cạnh $AC$ đối diện góc ở $B$, nên phải ghép đúng cạnh với sin của góc đối diện nó.`,
+  },
+  "duong-di-ngan-nhat-10": {
+    why: R`Phép đối xứng qua đường thẳng $d$ giữ nguyên khoảng cách, nên mọi điểm $M$ trên $d$ có $MA=MA'$. Tổng $MA'+MB$ là độ dài một đường gấp khúc nối $A'$ với $B$, luôn không nhỏ hơn đoạn thẳng $A'B$.`,
+    pit: R`Lấy đối xứng cả khi hai điểm đã ở khác phía của $d$. Khi đó đoạn $AB$ đã cắt $d$, nên giá trị nhỏ nhất là $AB$ luôn.`,
+  },
+  "day-so-thuc-te-11": {
+    why: R`Cộng thêm cùng một lượng mỗi kì thì hiệu hai số hạng liên tiếp không đổi, đó là cấp số cộng. Nhân với cùng một số mỗi kì thì thương hai số hạng liên tiếp không đổi, đó là cấp số nhân, và tăng hay giảm theo phần trăm thuộc loại này.`,
+    pit: R`Coi giảm $10\%$ mỗi năm là mỗi năm trừ đi cùng một số tiền. Mỗi năm giảm $10\%$ của giá trị năm trước nên số tiền giảm nhỏ dần, phải nhân với $0{,}9$ chứ không trừ.`,
+  },
+  "goc-nghieng-thuc-te-11": {
+    why: R`Góc giữa đường thẳng và mặt phẳng là góc nhỏ nhất mà đường đó tạo với các đường trong mặt phẳng, và đạt được với hình chiếu của nó. Hạ đường vuông góc từ một điểm của vật xuống mặt đất thì được tam giác vuông chứa đúng góc đó.`,
+    pit: R`Lấy góc giữa dây cáp với cột thay cho góc với mặt đất. Hai góc này phụ nhau, nên phải xác định đúng cạnh nằm trên mặt đất trước khi tính.`,
+  },
+  "nguyen-ham-thuc-te-12": {
+    why: R`Nếu $Q'=r$ thì $Q$ là một nguyên hàm của $r$, và theo công thức Newton–Leibniz $\int_a^b r(t)\,dt=Q(b)-Q(a)$. Tích phân của tốc độ vì thế cho đúng lượng đã thay đổi, còn giá trị ban đầu cho biết hằng số cộng.`,
+    pit: R`Quên cộng giá trị ban đầu, như chi phí cố định, khi được hỏi giá trị của đại lượng chứ không phải lượng thay đổi.`,
+  },
+  "mat-cau-thuc-te-12": {
+    why: R`Mặt cầu tâm $I$ bán kính $R$ gồm các điểm cách $I$ đúng $R$, còn khối cầu gồm các điểm cách $I$ không quá $R$. Một mặt phẳng tiếp xúc mặt cầu khi khoảng cách từ tâm tới mặt phẳng bằng bán kính.`,
+    pit: R`So sánh bình phương khoảng cách với bán kính thay vì bình phương bán kính, như so $IM^2=25$ với $R=5$. Phải so cùng một loại: $IM$ với $R$, hoặc $IM^2$ với $R^2$.`,
+  },
 };

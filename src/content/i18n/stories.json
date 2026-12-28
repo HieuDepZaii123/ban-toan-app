@@ -3939,5 +3939,71 @@
   "ja": [
    "きに のぼらずに たかさを はかるには、きから はなれた きょりと てっぺんを みあげる かくどを はかろう。たかさは きょり × タンジェント だよ。"
   ]
+ },
+ {
+  "ids": [
+   "do-dac-thuc-te-10"
+  ],
+  "fr": [
+   "Pour connaître la distance d’un arbre de l’autre côté de la rivière, mesure une base de ce côté-ci et deux angles. La loi des sinus fait le reste."
+  ],
+  "ja": [
+   "かわの むこうの きまでの きょりは、こちらがわで 二てんの きょりと 二つの かくどを はかれば わかるよ。せいげんていりが のこりを けいさんしてくれる。"
+  ]
+ },
+ {
+  "ids": [
+   "duong-di-ngan-nhat-10"
+  ],
+  "fr": [
+   "Pour aller d’un village à la rivière puis à l’autre village par le plus court chemin, imagine le reflet du premier village dans l’eau et trace une ligne droite."
+  ],
+  "ja": [
+   "むらから かわへ いって べつの むらへ いく いちばん みじかい みちは、さいしょの むらを かわに うつした かげと まっすぐ むすぶと わかるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "day-so-thuc-te-11"
+  ],
+  "fr": [
+   "Un salaire qui augmente de la même somme chaque année forme une suite arithmétique ; une machine qui garde 90 % de sa valeur chaque année forme une suite géométrique."
+  ],
+  "ja": [
+   "まいとし おなじ がく ふえる きゅうりょうは とうさすうれつ。まいとし 90% の ねうちが のこる きかいは とうひすうれつ だよ。"
+  ]
+ },
+ {
+  "ids": [
+   "goc-nghieng-thuc-te-11"
+  ],
+  "fr": [
+   "Pour l’angle d’un câble avec le sol, regarde son ombre au sol quand le soleil est juste au-dessus : l’angle entre le câble et cette ombre est l’angle cherché."
+  ],
+  "ja": [
+   "ケーブルと じめんの かくどは、まうえから ひかりを あてた ときの かげと ケーブルの あいだの かくど だよ。"
+  ]
+ },
+ {
+  "ids": [
+   "nguyen-ham-thuc-te-12"
+  ],
+  "fr": [
+   "Si tu sais combien de litres entrent chaque minute dans un bassin, l’intégrale de ce débit te dit combien de litres sont entrés au total."
+  ],
+  "ja": [
+   "1ぷんごとに プールに はいる みずの りょうが わかれば、それを せきぶん すると ぜんぶで はいった みずの りょうが わかるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "mat-cau-thuc-te-12"
+  ],
+  "fr": [
+   "Un émetteur couvre tous les points à moins de R kilomètres : c’est une boule. Une balle posée contre un mur a son centre à une distance du mur égale à son rayon."
+  ],
+  "ja": [
+   "でんぱの とどく ところは きょりが R いないの ボールの かたち。かべに くっついた ボールの ちゅうしんは かべから はんけい ぶん はなれているよ。"
+  ]
  }
 ]
