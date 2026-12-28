@@ -55,3 +55,20 @@ test("changing the maximum preserves the middle pair", () => {
   fireEvent.change(view.getByRole("slider"), {target:{value:"12"}});
   expect(view.container).toHaveTextContent("8 = 5. Trung vị = (4 + 5) / 2 = 4,5. Điểm 12 không vượt");
 });
+test("Chi-square is searchable and the lab resets feedback after edits", () => {
+  const search = renderAt("/so-cong-thuc?q=chi-square", <FormulaPage />);
+  expect(search.container.querySelector('a[href="/so-cong-thuc?xstk=24"]')).toBeTruthy();
+  search.unmount();
+  const view = renderAt("/so-cong-thuc?xstk=24", <FormulaPage />);
+  expect(view.getByRole("status")).toHaveTextContent("16,6667");
+  fireEvent.click(view.getByText("Bác bỏ H₀"));
+  expect(view.getByText("Đúng rồi.")).toBeVisible();
+  fireEvent.change(view.getAllByRole("textbox")[0]!, { target: {value: ""} });
+  expect(view.queryByText("Đúng rồi.")).toBeNull();
+  expect(view.getByRole("alert")).toHaveTextContent("Nhập đủ");
+  fireEvent.click(view.getByText("Nhị thức chính xác"));
+  expect(view.getByRole("status")).toHaveTextContent("0,0214844");
+  fireEvent.change(view.getByRole("combobox"), {target: {value: "0.01"}});
+  fireEvent.click(view.getByText("Chưa bác bỏ H₀"));
+  expect(view.getByText("Đúng rồi.")).toBeVisible();
+});

@@ -53,3 +53,14 @@
 .stat-table th, .stat-table td { padding: 9px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .stat-table th { background: var(--accent-soft); }
 .stat-next { display: block; padding: 16px 0; text-align: right; font-weight: 600; }
+
+.test-lab { margin-top: 24px; padding: clamp(12px, 3vw, 24px); background: var(--sheet); border: 1px solid var(--line); border-radius: 16px; }
+.stat-book .test-lab h2 { margin-top: 0; }
+.test-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.test-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
+.test-fields label { display: grid; align-content: end; gap: 4px; }
+.test-lab :is(input, select, button) { background: var(--sheet); color: var(--ink); font: inherit; border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; min-height: 44px; }
+.test-lab input { width: 100%; min-width: 0; box-sizing: border-box; }
+.test-lab button { cursor: pointer; }
+.test-lab button[aria-pressed=true] { background: var(--accent); color: var(--sheet); }
+.test-lab small { color: var(--ink-soft); }
