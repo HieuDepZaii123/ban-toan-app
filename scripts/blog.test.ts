@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { testClient } from "./testDb.ts";
 import { blogApi } from "../server/blog.ts";
+import { extra } from "../src/blog/readings.ts";
 
 const db = testClient();
 const api = blogApi(db);
@@ -33,6 +34,9 @@ try {
   }
   for (const thread of ["xet-nghiem-bayes", "gap-giay-mat-trang", "backtest-trend-dao-chieu"]) {
     assert.equal((await call(a, thread)).status, 200);
+  }
+  for (const { id: thread } of extra) {
+    assert.equal((await call(a, thread)).status, 200, thread);
   }
   const post = { action: "publish", title: "Test", body: "Example" };
   assert.equal((await call(a, "", post, "https://other.test")).status, 403);
