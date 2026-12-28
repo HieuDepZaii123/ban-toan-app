@@ -146,7 +146,7 @@ const mailer: Mailer = async (mail) => {
 const SENDER = "Bàn Toán · 0900 000 000 · lienhe@example.vn · 1 Đường Số 1, Hà Nội · https://ban-toan.vercel.app";
 const mailDeps: NewsDeps = { ...deps, quota: null, mailer, senderInfo: SENDER, site: "https://ban-toan.vercel.app", log: () => {} };
 const mom = { ...good, email: "mom@x.vn", role: "parent" };
-const linkIn = (mail: Mail, path: string) => {
+const linkIn = (mail: Mail, path: string): string => {
   const found = mail.text.match(new RegExp(`https://ban-toan\\.vercel\\.app${path}\\?t=[A-Za-z0-9_-]{43}`));
   assert.ok(found, `${path} link in mail`);
   return tokenFrom(new URL(found[0]).search);
@@ -188,15 +188,15 @@ for (const [role, subject, path] of [
   ["teacher", "[QC] Giao bài cho cả lớp bằng một đường link", "/lop-hoc"],
   ["adult", "[QC] 20 phút mỗi ngày với Bàn Toán", "/hom-nay"],
 ] as const) {
-  const before = sent.length;
+  const start: number = sent.length;
   await call({ ...good, email: `${role}@y.vn`, role }, {}, mailDeps);
-  await call({ action: "confirm", token: linkIn(sent[before]!, "/xac-nhan-tin") }, {}, mailDeps);
-  assert.equal(sent.length, before + 2, role);
-  assert.equal(sent[before + 1]!.subject, subject);
-  assert.ok(sent[before + 1]!.text.includes(`https://ban-toan.vercel.app${path}`), role);
+  await call({ action: "confirm", token: linkIn(sent[start]!, "/xac-nhan-tin") }, {}, mailDeps);
+  assert.equal(sent.length, start + 2, role);
+  assert.equal(sent[start + 1]!.subject, subject);
+  assert.ok(sent[start + 1]!.text.includes(`https://ban-toan.vercel.app${path}`), role);
 }
 /* Chưa điền thông tin người gửi: vẫn xác nhận được nhưng không gửi thư chào. */
-let before = sent.length;
+let before: number = sent.length;
 await call({ ...good, email: "noinfo@y.vn" }, {}, { ...mailDeps, senderInfo: "" });
 const noInfo = linkIn(sent[before]!, "/xac-nhan-tin");
 assert.equal((await call({ action: "confirm", token: noInfo }, {}, { ...mailDeps, senderInfo: "" })).body.status, "confirmed");
