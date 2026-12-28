@@ -84,6 +84,90 @@ export const calculusAdvancedDang: TopicDang = {
         kind: "luyen",
       },
     },
+    {
+      name: "Khai triển Taylor và xấp xỉ",
+      nhanDang: R`Đề yêu cầu xấp xỉ một hàm quanh một điểm bằng đa thức, tính gần đúng một giá trị như $\ln 1{,}1$ hay $\sin 0{,}2$, hoặc tìm giới hạn bằng khai triển.`,
+      phuongPhap: R`Quanh $x=0$: $f(x)\approx f(0)+f'(0)x+\frac{f''(0)}{2!}x^2+\frac{f'''(0)}{3!}x^3$. Nhớ sẵn $e^x=1+x+\frac{x^2}2+\frac{x^3}6+\dots$, $\sin x=x-\frac{x^3}6+\dots$, $\ln(1+x)=x-\frac{x^2}2+\frac{x^3}3-\dots$. Sai số cỡ số hạng đầu tiên bị bỏ đi, nên $x$ càng nhỏ thì xấp xỉ càng tốt.`,
+      viDu: {
+        prompt: R`Viết khai triển Taylor bậc ba của $\ln(1+x)$ quanh $0$ và dùng nó để tính gần đúng $\ln 1{,}1$.`,
+        steps: [
+          { claim: R`Đạo hàm tại $0$ lần lượt là $f'(0)=1$, $f''(0)=-1$, $f'''(0)=2$, nên $\ln(1+x)\approx x-\frac{x^2}2+\frac{x^3}3$.`, why: R`Đạo hàm của $\ln(1+x)$ là $\frac1{1+x}$, đạo hàm tiếp theo đổi dấu và nhân thêm hệ số, rồi chia cho giai thừa tương ứng.` },
+          { claim: R`Với $x=0{,}1$ được $0{,}1-0{,}005+0{,}000333\approx 0{,}09533$.`, why: R`Giá trị đúng là $0{,}09531$, sai lệch cỡ số hạng $\frac{x^4}4=0{,}000025$ đã bỏ đi.` },
+        ],
+        ket: R`Khai triển là $x-\frac{x^2}2+\frac{x^3}3$ và $\ln 1{,}1\approx 0{,}0953$.`,
+        checks: [{ expr: "series(log(1+x),x,0,4).removeO()", expect: "x - x**2/2 + x**3/3" }],
+      },
+      loi: "Quên chia cho giai thừa, hoặc dùng khai triển quanh 0 cho một điểm ở xa 0.",
+      ungDung: "Máy tính bỏ túi và phần mềm tính sin, log bằng đa thức; kỹ sư dùng xấp xỉ góc nhỏ khi tính con lắc và cầu.",
+      kyNang: "Thay một hàm khó bằng đa thức dễ tính, và ước lượng sai số của phép xấp xỉ.",
+      luyen: {
+        kind: "luyen",
+        prompt: R`Dùng khai triển Taylor bậc ba của $\sin x$ quanh $0$ để tính gần đúng $\sin 0{,}2$.`,
+        think: R`Khai triển $\sin x\approx x-\frac{x^3}6$, rồi thay $x=0{,}2$ (đơn vị radian).`,
+        answer: R`Giá trị gần đúng là $\sin 0{,}2\approx 0{,}19867$.`,
+        steps: [
+          { claim: R`Khai triển bậc ba là $\sin x\approx x-\frac{x^3}6$.`, why: R`Các đạo hàm tại $0$ lần lượt là $0$, $1$, $0$, $-1$, nên chỉ còn các số hạng bậc lẻ.` },
+          { claim: R`Thay vào được $0{,}2-\frac{0{,}008}6\approx 0{,}19867$.`, why: R`Số hạng bỏ đi là $\frac{x^5}{120}$, cỡ $0{,}0000027$, nên kết quả đúng đến năm chữ số thập phân.` },
+        ],
+        checks: [{ expr: "series(sin(x),x,0,4).removeO()", expect: "x - x**3/6" }],
+      },
+    },
+    {
+      name: "Cực trị của hàm hai biến",
+      nhanDang: R`Cho $f(x,y)$, đề hỏi điểm cực đại, cực tiểu hoặc điểm yên ngựa.`,
+      phuongPhap: R`Giải hệ $f_x=0$, $f_y=0$ để tìm điểm dừng. Tại mỗi điểm dừng tính $D=f_{xx}f_{yy}-f_{xy}^2$. Nếu $D>0$ và $f_{xx}>0$ thì cực tiểu; $D>0$ và $f_{xx}<0$ thì cực đại; $D<0$ thì điểm yên ngựa; $D=0$ thì phép thử không kết luận.`,
+      viDu: {
+        prompt: R`Tìm cực trị của $f(x,y)=x^2+y^2-2x+4y$.`,
+        steps: [
+          { claim: R`Hệ $f_x=2x-2=0$, $f_y=2y+4=0$ cho điểm dừng duy nhất $(1;-2)$.`, why: R`Tại điểm cực trị bên trong miền, mặt phẳng tiếp xúc nằm ngang nên mọi đạo hàm riêng bằng $0$.` },
+          { claim: R`Ta có $f_{xx}=2$, $f_{yy}=2$, $f_{xy}=0$, nên $D=4>0$ và đây là cực tiểu, $f(1;-2)=-5$.`, why: R`Định thức dương với $f_{xx}$ dương nghĩa là mặt cong lõm lên theo mọi hướng quanh điểm đó.` },
+        ],
+        ket: R`Hàm đạt cực tiểu $-5$ tại $(1;-2)$.`,
+        checks: [{ expr: "(x**2+y**2-2*x+4*y).subs({x:1,y:-2})", expect: "-5" }],
+      },
+      loi: "Kết luận cực trị chỉ từ đạo hàm riêng bằng 0 mà không xét D, bỏ sót điểm yên ngựa.",
+      ungDung: "Chọn hai mức giá hay hai lượng nguyên liệu để lợi nhuận lớn nhất, hoặc khớp đường thẳng với dữ liệu bằng bình phương nhỏ nhất.",
+      kyNang: "Mở rộng phép thử cực trị từ một biến sang nhiều biến, và phân loại điểm dừng bằng một đại lượng duy nhất.",
+      luyen: {
+        kind: "luyen",
+        prompt: R`Tìm và phân loại các điểm dừng của $f(x,y)=x^3-3x+y^2$.`,
+        think: R`Giải $f_x=3x^2-3=0$ và $f_y=2y=0$, rồi tính $D$ tại từng điểm.`,
+        answer: R`Điểm $(1;0)$ là cực tiểu với $f=-2$, điểm $(-1;0)$ là điểm yên ngựa.`,
+        steps: [
+          { claim: R`Điểm dừng là $(1;0)$ và $(-1;0)$, với $f_{xx}=6x$, $f_{yy}=2$, $f_{xy}=0$.`, why: R`Phương trình $3x^2=3$ cho $x=\pm1$, còn $2y=0$ cho $y=0$, nên có đúng hai điểm dừng.` },
+          { claim: R`Tại $(1;0)$ có $D=12>0$, $f_{xx}=6>0$ nên cực tiểu $f=-2$; tại $(-1;0)$ có $D=-12<0$ nên là điểm yên ngựa.`, why: R`Dấu của $D$ cho biết mặt cong cong cùng chiều hay ngược chiều theo hai hướng, và ngược chiều là yên ngựa.` },
+        ],
+        checks: [{ expr: "(x**3-3*x+y**2).subs({x:1,y:0})", expect: "-2" }, { expr: "6*(-1)*2", expect: "-12" }],
+      },
+    },
+    {
+      name: "Phương trình vi phân tách biến",
+      nhanDang: R`Đề cho tốc độ thay đổi của một đại lượng dạng $y'=g(x)h(y)$, như $y'=ky$, kèm giá trị ban đầu, và hỏi $y$ theo $x$.`,
+      phuongPhap: R`Tách biến: $\frac{dy}{h(y)}=g(x)\,dx$, lấy nguyên hàm hai vế, rồi dùng điều kiện ban đầu để tìm hằng số. Trường hợp $y'=ky$ cho $y=y_0e^{kx}$, mô tả tăng trưởng khi $k>0$ và phân rã khi $k<0$. Cuối cùng thay lại vào phương trình để kiểm tra.`,
+      viDu: {
+        prompt: R`Giải $y'=2xy$ với $y(0)=3$.`,
+        steps: [
+          { claim: R`Tách biến được $\frac{dy}{y}=2x\,dx$, lấy nguyên hàm có $\ln|y|=x^2+C$, tức $y=Ae^{x^2}$.`, why: R`Đưa mọi thứ chứa $y$ về một vế và mọi thứ chứa $x$ về vế kia thì mỗi vế lấy nguyên hàm được riêng.` },
+          { claim: R`Điều kiện $y(0)=3$ cho $A=3$, nên $y=3e^{x^2}$.`, why: R`Thay $x=0$ được $y=A$, và kiểm tra lại thấy $y'=6xe^{x^2}=2x\cdot y$ đúng.` },
+        ],
+        ket: R`Nghiệm là $y=3e^{x^2}$.`,
+        checks: [{ expr: "diff(3*exp(x**2),x) - 2*x*3*exp(x**2)", expect: "0" }],
+      },
+      loi: "Quên hằng số tích phân, hoặc chia cho y mà không xét nghiệm y bằng 0.",
+      ungDung: "Mô tả dân số tăng, thuốc đào thải khỏi cơ thể, chất phóng xạ phân rã và nhiệt độ nguội dần.",
+      kyNang: "Lập mô hình từ một quy luật thay đổi, và dùng dữ kiện ban đầu để cố định nghiệm.",
+      luyen: {
+        kind: "luyen",
+        prompt: R`Một quần thể giảm theo $N'=-0{,}1N$ (thời gian tính bằng năm) với $N(0)=500$. Sau $10$ năm còn khoảng bao nhiêu cá thể?`,
+        think: R`Đây là dạng $y'=ky$ với $k=-0{,}1$, nên $N=500e^{-0{,}1t}$. Thay $t=10$.`,
+        answer: R`Sau mười năm còn khoảng $184$ cá thể.`,
+        steps: [
+          { claim: R`Nghiệm là $N(t)=500e^{-0{,}1t}$.`, why: R`Tốc độ giảm tỉ lệ với số cá thể hiện có, nên nghiệm là hàm mũ với số mũ âm.` },
+          { claim: R`Với $t=10$ có $N=500e^{-1}\approx 183{,}94$, làm tròn khoảng $184$ cá thể.`, why: R`Số mũ bằng $-1$ nên còn lại khoảng $36{,}8\%$ của $500$.` },
+        ],
+        checks: [{ expr: "floor(100*500*exp(-1)+Rational(1,2))", expect: "18394" }],
+      },
+    },
   ],
   sangTao: [
     {
