@@ -111,6 +111,12 @@ export const trail = {
     hint:["Tìm đường sinh l = √(r² + h²), rồi dùng S = πrl.","Find the slant height l = √(r² + h²), then use S = πrl."],
     solution:["l = √(9 + 16) = 5, nên S = π · 3 · 5 = 15π, k = 15.","l = √(9 + 16) = 5, so S = π · 3 · 5 = 15π and k = 15."],answer:15
   },
+  "dang-bai":{
+    tags:"bản đồ dạng bài lớp 9 10 11 12 chương trình đề thi problem map exam types grade",
+    prompt:["Tra bản đồ để mở đúng công cụ: khoảng cách từ A(1; 0; 2) đến (P): 2x − y + 2z + 3 = 0 bằng bao nhiêu?","Use the map to open the right tool: the distance from A(1; 0; 2) to (P): 2x − y + 2z + 3 = 0 is?"],
+    hint:["Dạng này thuộc Lớp 12, Phương trình Oxyz: d(A, (P)) = |2x − y + 2z + 3| / √(2² + 1² + 2²).","This is Grade 12, Equations in space: d(A, (P)) = |2x − y + 2z + 3| / √(2² + 1² + 2²)."],
+    solution:["|2 − 0 + 4 + 3| / 3 = 9 / 3 = 3.","|2 − 0 + 4 + 3| / 3 = 9 / 3 = 3."],answer:3
+  },
   "phuong-trinh-oxy":{
     tags:"phương trình đường thẳng đường tròn elip hypebol parabol conic line circle ellipse hyperbola parabola",
     prompt:["Elip (E): x²/25 + y²/9 = 1 có tiêu cự bằng bao nhiêu?","The ellipse x²/25 + y²/9 = 1 has what focal distance 2c?"],
