@@ -2474,3 +2474,6 @@ html[data-lamp="on"] body::before {
 .cmp th, .cmp td { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--line); }
 .cmp tr.changed td:last-child { background: var(--accent-soft); font-weight: 600; }
 .lab-keys ul { margin: 6px 0 0; padding-left: 1.1rem; }
+
+.dang-story { border-left: 3px solid var(--accent); padding: 2px 12px; margin: 8px 0; background: color-mix(in srgb, var(--accent) 6%, transparent); border-radius: 0 8px 8px 0; }
+.dang-story h3 { margin-top: 4px; }
