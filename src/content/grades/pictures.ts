@@ -25,6 +25,21 @@ export type Picture =
   | { k: "tiles"; items: { top: string; bottom: string }[]; alt: string };
 
 const basePictures: Record<string, Picture> = {
+  "3/cong-tru-100000": {"k": "bars", "values": [26845, 15736], "labels": ["26845", "15736"], "alt": "Hai số hạng 26 845 và 15 736."},
+  "3/bieu-thuc-3": {"k": "bars", "values": [24, 6, 6, 6], "labels": ["24", "6", "6", "6"], "alt": "Một phần 24 và ba phần 6."},
+  "3/nhan-chia-100000": {"k": "bars", "values": [12345, 12345, 12345], "labels": ["12345", "12345", "12345"], "alt": "Ba nhóm bằng nhau, mỗi nhóm 12 345."},
+  "3/thoi-gian-3": {"k": "clock", "h": 8, "m": 10, "alt": "Đồng hồ chỉ tám giờ mười phút khi bắt đầu đọc sách."},
+  "3/goc-vuong-3": {"k": "grid", "w": 4, "h": 2, "unit": "", "outline": true, "alt": "Hình chữ nhật có bốn góc vuông."},
+  "3/khoi-luong-3": {"k": "bars", "values": [2000, 500], "labels": ["2000", "500"], "alt": "Hai túi gạo nặng 2 000 gam và 500 gam."},
+  "3/dung-tich-3": {"k": "bars", "values": [1000, 200], "labels": ["1000", "200"], "alt": "Có 1 000 mililít nước, rót ra 200 mililít."},
+  "3/on-cong-ba-chu": {"k": "bars", "values": [125, 234], "labels": ["125", "234"], "alt": "Hai số hạng 125 và 234."},
+  "3/on-tru-ba-chu": {"k": "bars", "values": [456, 123], "labels": ["456", "123"], "alt": "Lấy 456 trừ đi 123."},
+  "3/so-sanh-hieu": {"k": "bars", "values": [80, 35], "labels": ["80", "35"], "alt": "Lan có 80 tem, Mai có 35 tem."},
+  "3/tim-phan-con-lai": {"k": "bars", "values": [48, 16], "labels": ["48", "16"], "alt": "Giỏ có 48 quả cam, đã bán 16 quả."},
+  "3/tien-viet-3": {"k": "bars", "values": [6, 4, 20], "labels": ["6", "4", "20"], "alt": "Vở giá 6 nghìn, bút giá 4 nghìn, trả bằng tờ 20 nghìn đồng."},
+  "3/hai-buoc-3": {"k": "bars", "values": [120, 30, 40], "labels": ["120", "30", "40"], "alt": "Có 120 quyển sách, thêm 30 rồi cho mượn 40 quyển."},
+  "3/tong-hai-o-3": {"k": "bars", "values": [12, 16], "labels": ["12", "16"], "alt": "Tổ một trồng 12 cây, tổ hai trồng 16 cây."},
+  "3/chenh-lech-so-lieu": {"k": "bars", "values": [36, 24], "labels": ["36", "24"], "alt": "Lớp A đọc 36 quyển sách, lớp B đọc 24 quyển."},
   "1/hoc-may-1": {"k": "bars", "values": [4, 1], "labels": ["4", "1"], "alt": "Bốn thẻ số không và một thẻ số một."},
   "1/hoc-may-tiep-1": {"k": "bars", "values": [3, 2], "labels": ["3", "2"], "alt": "Ba phiếu xanh và hai phiếu vàng."},
   "1/doi-the": {"k": "bars", "values": [4, 2], "labels": ["4", "2"], "alt": "Sáu thẻ chia thành bốn thẻ còn lại và hai thẻ đã đổi."},
@@ -94,7 +109,7 @@ const basePictures: Record<string, Picture> = {
   "1/toan-them": { k: "groups", items: [{ n: 5, tone: "orange" }, { n: 3, tone: "blue" }], op: "+", alt: "Năm quả bóng cam và ba quả bóng xanh: gộp lại được tám quả." },
   "1/toan-bot": { k: "groups", items: [{ n: 9, tone: "green", gone: 4 }], op: "-", alt: "Chín cái bánh, gạch đi bốn cái, còn năm cái." },
   "2/nhieu-hon": { k: "rows", rows: [{ n: 15, tone: "orange", name: "Lan" }, { n: 9, tone: "blue", name: "Mai" }], alt: "Hàng của Lan có mười lăm chấm, hàng của Mai có chín chấm; Lan nhiều hơn sáu chấm." },
-  "2/chia-deu": { k: "share", total: 10, groups: 2, alt: "Mười cái kẹo chia đều thành hai phần, mỗi phần năm cái." },
+  "2/chia-deu-2": { k: "share", total: 10, groups: 2, alt: "Mười cái kẹo chia đều thành hai phần, mỗi phần năm cái." },
   "3/rut-ve-don-vi": { k: "share", total: 24, groups: 4, alt: "Hai mươi bốn nghìn đồng chia đều cho bốn quyển vở, mỗi quyển sáu nghìn đồng." },
   "3/hai-buoc": { k: "bars", values: [45, 33, 12], labels: ["Ban đầu", "Đã bán", "Còn lại"], unit: "kg", alt: "Ba cột: bốn mươi lăm ki-lô-gam gạo ban đầu, ba mươi ba ki-lô-gam đã bán, mười hai ki-lô-gam còn lại." },
 };

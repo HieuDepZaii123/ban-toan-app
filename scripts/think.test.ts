@@ -3,7 +3,7 @@
  * văn phong đúng, số liệu qua sympy. Chạy: tsx scripts/think.test.ts
  */
 import { execFileSync } from "node:child_process";
-import { allLabSpecs } from "../src/content/labSpecs.ts";
+import { cards } from "../src/content/cards.ts";
 import { collectThinkChecks, KIND_LABEL, thinkByGrade, thinkByTopic, type Bi, type Think } from "../src/content/think/index.ts";
 
 const fails: string[] = [];
@@ -40,7 +40,9 @@ function item(where: string, t: Think): void {
 }
 
 let total = 0;
-for (const id of Object.keys(allLabSpecs)) {
+const LAB_TOPICS = ["quadratic", "ineq", "exp", "sequence", "trig", "limit", "derivative", "survey", "integral", "probability", "vector", "analytic", "triangle", "combo"];
+const CARD_IDS = new Set<string>(cards.map((card) => card.id));
+for (const id of LAB_TOPICS) {
   const list = thinkByTopic[id] ?? [];
   if (list.length !== 4) fail(`chuyên đề ${id}`, `có ${list.length} bài, cần đúng 4`);
   const titles = new Set<string>();
@@ -52,7 +54,10 @@ for (const id of Object.keys(allLabSpecs)) {
   });
   if (new Set(list.map((t) => t.kind)).size < 3) fail(`chuyên đề ${id}`, "cần ít nhất 3 loại bài khác nhau");
 }
-for (const id of Object.keys(thinkByTopic)) if (!allLabSpecs[id]) fail(`chuyên đề ${id}`, "không có lab tương ứng");
+for (const id of Object.keys(thinkByTopic)) {
+  if (!LAB_TOPICS.includes(id)) fail(`chuyên đề ${id}`, "không thuộc 14 chuyên đề có phòng thí nghiệm");
+  if (!CARD_IDS.has(id)) fail(`chuyên đề ${id}`, "không có thẻ chuyên đề");
+}
 for (let g = 1; g <= 12; g += 1) {
   const list = thinkByGrade[g] ?? [];
   if (list.length < 5 || list.length > 12) fail(`lớp ${g}`, `có ${list.length} bài, cần từ 5 đến 12`);

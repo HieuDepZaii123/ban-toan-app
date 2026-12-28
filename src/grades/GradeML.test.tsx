@@ -14,7 +14,9 @@ for (const { grade, chapters } of gradeBooks) {
       await waitFor(() => expect(container.querySelector(".model-lab input[type=range]")).toBeTruthy(), { timeout: 15000 });
       expect(container.textContent).toContain(lang === "vi" ? lesson.title : lesson.titleEn);
       expect(container.textContent?.includes(lesson.summary)).toBe(lang === "vi");
-      expect(lesson.drills).toHaveLength(3);
+      // A chapter exercise can follow the three lab drills.
+      expect(lesson.drills.filter(d => !d.prompt.startsWith("Vận dụng: "))).toHaveLength(3);
+      expect(lesson.drills.length).toBeLessThanOrEqual(4);
       cleanup();
     }, 20000);
   }

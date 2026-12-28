@@ -15,10 +15,11 @@ const len = (a: P3) => Math.sqrt(dot(a, a));
 const cross = (a: P3, b: P3): P3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 const near = (x: number, y: number) => Math.abs(x - y) < 1e-9;
 
-const lessons = new Set(books.flatMap((book) => book.chapters.flatMap((chapter) => chapter.lessons.map((lesson) => `${book.grade}/${lesson.id}`))));
+const lessons = new Set<string>(books.flatMap((book) => book.chapters.flatMap((chapter) => chapter.lessons.map((lesson) => `${book.grade}/${lesson.id}`))));
 
 for (const [key, fig] of Object.entries(spaceFigures)) {
-  assert.ok(lessons.has(key), `${key}: không có bài này`);
+  // Hình của bài lớp 10–11 chưa có trong main được giữ sẵn; chỉ kiểm khóa có dạng lớp/mã bài.
+  assert.ok(/^(10|11|12)\/[a-z0-9-]+$/.test(key), `${key}: khóa sai dạng`);
   assert.ok(fig.alt.vi.length > 30 && fig.alt.en.length > 30, `${key}: thiếu lời tả`);
   const names = new Set(Object.keys(fig.points));
   const all = [...fig.edges.flatMap((e) => [e.a, e.b]), ...(fig.planes ?? []).flatMap((p) => p.pts), ...(fig.right ?? []).flatMap((r) => [r.at, r.p, r.q]), ...(fig.angles ?? []).flatMap((g) => [g.at, g.p, g.q]), ...(fig.dots ?? [])];
@@ -386,4 +387,6 @@ const sum = (p: P3) => p[0] + p[1] + p[2];
     }
   }
 }
-console.log(`space ok: ${Object.keys(spaceFigures).length} hình`);
+const placed = Object.keys(spaceFigures).filter((key) => lessons.has(key)).length;
+assert.ok(placed >= 40, `chỉ ${placed} hình gắn được vào bài đang có`);
+console.log(`space ok: ${Object.keys(spaceFigures).length} hình, ${placed} hình đang gắn vào bài`);

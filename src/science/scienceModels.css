@@ -1,0 +1,42 @@
+/* Bài "Mô hình toán có mô phỏng" trong các mảng Khoa học. */
+.science-models { margin: 28px 0; }
+.model-lesson { background: var(--sheet); border: 1px solid var(--line); border-radius: 12px; padding: 4px 16px 14px; margin: 14px 0; }
+.model-lesson > summary { cursor: pointer; display: grid; gap: 2px; padding: 12px 0; min-height: 44px; }
+.model-lesson > summary small { color: var(--accent); font-weight: 600; }
+.model-lesson > summary strong { font-size: 1.15rem; }
+.model-question { font-size: 1.05rem; }
+.model-lab { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 720px) { .model-lab { grid-template-columns: minmax(0, 1fr); } }
+.model-chart { width: 100%; height: auto; background: var(--plot-bg); border-radius: 8px; }
+.model-chart text { fill: var(--muted); font-size: 12px; }
+.model-chart .axis { fill: var(--ink-soft); font-weight: 600; }
+.model-chart .grid { stroke: var(--plot-grid); }
+.model-chart .curve { fill: none; stroke: var(--plot-curve); stroke-width: 3; }
+.model-chart .guide { stroke: var(--clay); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.model-chart .dot { fill: var(--clay); stroke: var(--sheet); stroke-width: 2; }
+.model-metrics { margin: 12px 0 0; display: grid; gap: 8px; }
+.model-metrics div { display: grid; gap: 0; }
+.model-metrics dt { color: var(--muted); font-size: .9rem; }
+.model-metrics dd { margin: 0; font-size: 1.4rem; font-weight: 700; color: var(--accent); }
+.model-formula { background: var(--accent-soft); border-radius: 8px; padding: 2px 12px; overflow-x: auto; }
+.model-steps li { margin: 8px 0; }
+.model-steps .why { display: block; color: var(--muted); font-size: .95rem; }
+.model-exam { margin-top: 18px; }
+.model-q { border-top: 1px solid var(--line); padding: 10px 0; }
+.model-q .part { margin: 0; font-size: .85rem; font-weight: 700; color: var(--clay); }
+.model-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr)); gap: 8px; }
+.model-options button, .model-tf button, .model-check { min-height: 44px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; cursor: pointer; }
+.model-options button[aria-pressed="true"], .model-tf button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.model-check { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; margin-top: 6px; }
+.model-check:disabled { opacity: .55; cursor: default; }
+.model-tf { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; margin: 6px 0; }
+.model-tf > p { margin: 0; }
+.model-tf > span { display: flex; gap: 6px; }
+.model-tf .fb { grid-column: 1 / -1; }
+.model-short { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.model-short input { min-height: 44px; width: 10em; font: inherit; font-size: 16px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); }
+.model-q .fb { margin: 6px 0 0; }
+.model-q .fb.good { color: var(--ok); }
+.model-q .fb.bad { color: var(--clay); }
+.model-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.model-links a { color: var(--accent); font-weight: 600; }

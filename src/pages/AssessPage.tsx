@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { assessBanks, gradeNumber, shownLetter, type AssessQuestion } from "../content/assessBank.ts";
+import { A } from "../lib/route.tsx";
 import { displayOrder } from "../lib/prng.ts";
 import { t } from "../lib/text.ts";
 import { MathText } from "../ui/MathText.tsx";
@@ -56,6 +57,7 @@ export function AssessPage() {
       title={t(lang, "Năm bộ tự chấm", "Five self-marked sets")}
       lead={t(lang, "Tư duy, tổng hợp, đội tuyển, ĐGNL và ĐGTD. Lời giải mở sau khi chấm.", "Reasoning, mixed, olympiad, ĐGNL and ĐGTD sets. Solutions open after marking.")}
     >
+      <p><A href="/phan-tich-dinh-luong">{t(lang, "Luyện phân tích định lượng", "Practise quantitative analysis")} →</A></p>
       <div className="read-switch" role="tablist" aria-label={t(lang, "Bộ đánh giá", "Assessment set")}>
         {assessBanks.map((item) => {
           const got = Object.values(state.ans[item.id] ?? {}).filter((row) => row.ok).length;

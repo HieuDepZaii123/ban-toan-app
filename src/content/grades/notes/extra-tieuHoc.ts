@@ -17,7 +17,7 @@ export const tieuHocExtraNotes: NoteBook = {
     R`Hai nhóm xếp thành từng đôi thì phần thừa ra của nhóm lớn chính là hiệu hai số. Vì vậy hỏi nhiều hơn bao nhiêu thì lấy số lớn trừ số bé.`,
     R`Thấy từ ít hơn là trừ ngay. Khi đề cho số bé và hỏi số lớn thì phải cộng, vì số lớn bằng số bé cộng phần chênh lệch.`,
   ),
-  "2/chia-deu": note(
+  "2/chia-deu-2": note(
     R`Chia đều là lấy từng phần bằng nhau cho đến hết nhóm, nên số phần nhân với số đồ vật trong mỗi phần bằng cả nhóm. Phép chia là phép làm ngược lại phép nhân đó.`,
     R`Lấy số bé chia cho số lớn, hoặc chia xong quên kiểm tra. Số bị chia là tổng số đồ vật, và có thể thử lại bằng phép nhân.`,
   ),

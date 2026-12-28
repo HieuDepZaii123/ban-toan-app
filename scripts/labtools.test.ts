@@ -5,7 +5,12 @@
 import { allLabSpecs } from "../src/content/labSpecs.ts";
 import { History, sig } from "../src/labs/history.ts";
 import { toTex } from "../src/lib/tex.ts";
-import { decodeParams, encodeParams, sanitizeParams, shareAdjusted } from "../src/labs/shared.ts";
+import {
+  decodeParams,
+  encodeParams,
+  sanitizeParams,
+  shareAdjusted,
+} from "../src/labs/shared.ts";
 
 const fails: string[] = [];
 const expect = (cond: boolean, what: string): void => {
@@ -26,7 +31,10 @@ expect(h.future.length === 0, "ghi mới phải xóa nhánh làm lại");
 const cap = new History({ n: 0 }, 5);
 for (let i = 1; i <= 20; i += 1) cap.record({ n: i });
 expect(cap.past.length === 5, "lịch sử bị chặn ở giới hạn");
-expect(sig({ b: 1, a: 2 }) === sig({ a: 2, b: 1 }), "chữ ký không phụ thuộc thứ tự khóa");
+expect(
+  sig({ b: 1, a: 2 }) === sig({ a: 2, b: 1 }),
+  "chữ ký không phụ thuộc thứ tự khóa",
+);
 
 const tex: [string, string][] = [
   ["−√3/2", "$-\\frac{\\sqrt{3}}{2}$"],
@@ -75,39 +83,91 @@ const tex: [string, string][] = [
   ["∛8", "$\\sqrt[3]{8}$"],
   ["½ + ¼", "$\\frac{1}{2} + \\frac{1}{4}$"],
 ];
-for (const [input, want] of tex) expect(toTex(input) === want, `toTex(${input}) = ${toTex(input)}, cần ${want}`);
+for (const [input, want] of tex)
+  expect(
+    toTex(input) === want,
+    `toTex(${input}) = ${toTex(input)}, cần ${want}`,
+  );
 
 {
   const spec = allLabSpecs.ineq!;
-  expect(sanitizeParams(null, spec.init, spec.range) === null, "sanitizeParams: null phải bị từ chối");
-  expect(sanitizeParams([1, 2], spec.init, spec.range) === null, "sanitizeParams: mảng phải bị từ chối");
-  expect(sanitizeParams({ a: "x", zzz: 5 }, spec.init, spec.range) === null, "sanitizeParams: giá trị không phải số, khóa lạ");
-  const wild = sanitizeParams({ scene: 99, a: Number.NaN, b: 1e9, zzz: 5 }, spec.init, spec.range);
-  expect(wild !== null && (wild.scene ?? 0) <= 2 && wild.a === spec.init.a && !("zzz" in wild), "sanitizeParams: kẹp khoảng, bỏ NaN và khóa lạ");
-  expect(shareAdjusted("scene:99", spec.init, spec.range), "shareAdjusted: giá trị ngoài khoảng phải được báo");
-  expect(shareAdjusted("zzz:1", spec.init, spec.range), "shareAdjusted: khóa lạ phải được báo");
-  expect(!shareAdjusted(encodeParams(spec.init), spec.init, spec.range), "shareAdjusted: liên kết hợp lệ không bị báo");
+  expect(
+    sanitizeParams(null, spec.init, spec.range) === null,
+    "sanitizeParams: null phải bị từ chối",
+  );
+  expect(
+    sanitizeParams([1, 2], spec.init, spec.range) === null,
+    "sanitizeParams: mảng phải bị từ chối",
+  );
+  expect(
+    sanitizeParams({ a: "x", zzz: 5 }, spec.init, spec.range) === null,
+    "sanitizeParams: giá trị không phải số, khóa lạ",
+  );
+  const wild = sanitizeParams(
+    { scene: 99, a: Number.NaN, b: 1e9, zzz: 5 },
+    spec.init,
+    spec.range,
+  );
+  expect(
+    wild !== null &&
+      (wild.scene ?? 0) <= 2 &&
+      wild.a === spec.init.a &&
+      !("zzz" in wild),
+    "sanitizeParams: kẹp khoảng, bỏ NaN và khóa lạ",
+  );
+  expect(
+    shareAdjusted("scene:99", spec.init, spec.range),
+    "shareAdjusted: giá trị ngoài khoảng phải được báo",
+  );
+  expect(
+    shareAdjusted("zzz:1", spec.init, spec.range),
+    "shareAdjusted: khóa lạ phải được báo",
+  );
+  expect(
+    !shareAdjusted(encodeParams(spec.init), spec.init, spec.range),
+    "shareAdjusted: liên kết hợp lệ không bị báo",
+  );
 }
 
 for (const [id, spec] of Object.entries(allLabSpecs)) {
   const code = encodeParams(spec.init);
   const back = decodeParams(code, spec.init, spec.range);
-  expect(back !== null && sig(back) === sig(spec.init), `${id}: mã hóa rồi giải mã phải trả lại cấu hình gốc`);
+  expect(
+    back !== null && sig(back) === sig(spec.init),
+    `${id}: mã hóa rồi giải mã phải trả lại cấu hình gốc`,
+  );
   for (const c of spec.challenges) {
     const full = { ...spec.init, ...c.sol };
     const round = decodeParams(encodeParams(full), spec.init, spec.range);
-    expect(round !== null && sig(round) === sig(full), `${id}/${c.id}: đáp án mẫu không qua được liên kết chia sẻ`);
+    expect(
+      round !== null && sig(round) === sig(full),
+      `${id}/${c.id}: đáp án mẫu không qua được liên kết chia sẻ`,
+    );
   }
   const key = Object.keys(spec.init)[1] ?? "scene";
   const range = spec.range[key];
-  const wild = decodeParams(`${key}:99999,evil:1,__proto__:2,x`, spec.init, spec.range);
-  expect(wild !== null && range !== undefined && (wild[key] ?? 0) <= range[1], `${id}: giá trị quá lớn phải bị kẹp vào khoảng`);
+  const wild = decodeParams(
+    `${key}:99999,evil:1,__proto__:2,x`,
+    spec.init,
+    spec.range,
+  );
+  expect(
+    wild !== null && range !== undefined && (wild[key] ?? 0) <= range[1],
+    `${id}: giá trị quá lớn phải bị kẹp vào khoảng`,
+  );
   expect(wild !== null && !("evil" in wild), `${id}: khóa lạ phải bị bỏ`);
-  expect(decodeParams("rac:roi,,;;", spec.init, spec.range) === null, `${id}: chuỗi rác phải bị từ chối`);
+  expect(
+    decodeParams("rac:roi,,;;", spec.init, spec.range) === null,
+    `${id}: chuỗi rác phải bị từ chối`,
+  );
 }
 
 if (fails.length) {
-  console.error(`labtools: ${fails.length} lỗi\n${fails.map((line) => `  - ${line}`).join("\n")}`);
+  console.error(
+    `labtools: ${fails.length} lỗi\n${fails.map((line) => `  - ${line}`).join("\n")}`,
+  );
   process.exit(1);
 }
-console.log(`labtools ok: lịch sử, chia sẻ, ${Object.keys(allLabSpecs).length} lab`);
+console.log(
+  `labtools ok: lịch sử, chia sẻ, ${Object.keys(allLabSpecs).length} lab`,
+);

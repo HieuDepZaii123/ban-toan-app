@@ -1,8 +1,9 @@
 import type { CardId } from "../../content/cards.ts";
+import type { ConceptId } from "./concepts.ts";
 import type { Lang } from "../../lib/math.ts";
 import { points, task, workshop, type Frame, type Point } from "./model.ts";
 
-export function topics(id: CardId, a: number, b: number, lang: Lang): Frame {
+export function topics(id: Exclude<CardId, ConceptId>, a: number, b: number, lang: Lang): Frame {
   const { frame, t, box, ball, path, face, rod } = workshop(lang);
   const pi = Math.PI;
   switch (id) {

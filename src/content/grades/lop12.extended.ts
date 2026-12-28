@@ -1,5 +1,5 @@
 import { lop12 as source } from "./lop12.ts";
-import { extendBook, lessonReader } from "./merge.ts";
+import { arrangeChapters, extendBook, lessonReader } from "./merge.ts";
 import type { GradeBook } from "./types.ts";
 import { chuong } from "./types.ts";
 import { lop12KyThuat, lop12UngDung } from "./lop12extra.ts";
@@ -60,7 +60,7 @@ const lop12Base: GradeBook = {
 };
 
 /** Hai chương bổ sung xen vào sau chương cùng mạch: ứng dụng đạo hàm sau khảo sát, kĩ thuật tích phân sau tích phân. */
-export const lop12: GradeBook = extendBook(source, {
+const fullBook: GradeBook = extendBook(source, {
   ...lop12Base,
   chapters: lop12Base.chapters.flatMap((chapter) => {
     if (chapter.id === "khao-sat") return [{ ...chapter, lessons: [...chapter.lessons, vdcGtlnThamSo] }, lop12UngDung, gop(lop12DoThi, null, lop12TuongGiao), gop(lop12VectoKg, "Vectơ trong không gian và ứng dụng", lop12VectoUngDung)];
@@ -78,3 +78,33 @@ export const lop12: GradeBook = extendBook(source, {
     return [chapter];
   }),
 });
+
+export const lop12 = arrangeChapters(fullBook, [
+  ["khao-sat", "Khảo sát hàm số", "Studying functions and their graphs", ["cuc-tri", "gtln", "tiem-can", "bbt"]],
+  ["ung-dung-dh", "Bài toán thực tế và tham số với đạo hàm", "Real-world problems and parameters with derivatives", ["toi-uu", "tham-so-dd", "boi-cuc-tri", "vdc-gtln-tham-so"]],
+  ["do-thi-ham", "Đồ thị hàm số, tương giao và tiếp tuyến", "Graphs, intersections and tangent lines", ["nhan-dang-do-thi", "tuong-giao", "tham-so-cuc-tri", "tiep-tuyen-hs"]],
+  ["tuong-giao-12", "Tương giao và tiếp xúc của hai đồ thị", "Intersection and tangency of two graphs", ["giao-do-thi-duong-thang", "tuong-giao-tham-so", "tiep-xuc-hai-do-thi"]],
+  ["vecto-kg-12", "Vectơ trong không gian", "Vectors in space", ["quy-tac-vecto-kg", "phan-tich-vecto", "tich-vo-huong-hinh", "dong-phang-3-vecto"]],
+  ["vecto-ung-dung-12", "Ứng dụng vectơ trong không gian", "Applications of vectors in space", ["chung-minh-vecto-kg", "tinh-goc-do-dai-vecto", "toa-do-hoa-hinh"]],
+  ["tich-phan", "Nguyên hàm và tích phân", "Antiderivatives and integrals", ["nguyen-ham", "tich-phan-bai", "dien-tich", "the-tich-tp"]],
+  ["ky-thuat-tp", "Kĩ thuật tính tích phân và chuyển động", "Integration techniques and motion", ["doi-bien-tp", "tung-phan-bai", "van-toc-qd"]],
+  ["tp-nang-cao", "Tích phân nâng cao và diện tích", "Advanced integrals and area", ["tp-tuyet-doi", "tp-chan-le", "dt-hai-do-thi"]],
+  ["tp-van-dung", "Tích phân hàm hữu tỉ, tích phân có tham số và ứng dụng", "Integrals of rational functions, integrals with a parameter and applications", ["tp-huu-ti", "vdc-tp-tham-so", "ung-dung-tp-12"]],
+  ["oxyz", "Phương pháp tọa độ trong không gian", "Coordinates in space", ["vecto-kg", "mat-phang", "duong-cau", "goc-kc-12"]],
+  ["tich-co-huong", "Tích có hướng và ứng dụng", "The cross product and its applications", ["tinh-tich-co-huong", "dien-tich-tam-giac", "the-tich-hon-tap", "mp-qua-ba-diem"]],
+  ["pt-oxyz", "Phương trình đường thẳng và mặt phẳng trong Oxyz", "Equations of lines and planes in Oxyz", ["pt-dt-oxyz", "doan-thang-oxyz", "pt-mp-dang", "lap-dt-mp"]],
+  ["quan-he-oxyz", "Góc và quan hệ song song, vuông góc trong Oxyz", "Angles, parallelism and perpendicularity in Oxyz", ["tich-vo-huong-kg", "goc-hai-dt-kg", "song-song-vuong-goc-mp", "duong-mat-quan-he"]],
+  ["dt-oxyz-nc", "Vị trí tương đối và giao của hai đường thẳng", "Relative position and intersection of two lines", ["vtt-hai-dt", "giao-hai-dt", "duong-cat-hai-dt"]],
+  ["dt-oxyz-kc", "Đường thẳng trong mặt phẳng, khoảng cách và hình chiếu", "Lines in a plane, distances and projections", ["dt-trong-mp", "kc-hai-dt", "hinh-chieu-dx"]],
+  ["mat-cau-vtt", "Phương trình mặt cầu và giao với mặt phẳng, đường thẳng", "Equations of spheres and their intersections with planes and lines", ["mat-cau-tx", "pt-mat-cau-tq", "cau-cat-mp-dt"]],
+  ["mat-cau-nc", "Hai mặt cầu và tiếp diện", "Two spheres and tangent planes", ["hai-cau-kc-ss", "tiep-dien-cau"]],
+  ["oxyz-tong-hop", "Oxyz tổng hợp: khoảng cách, cực trị và bài toán nhiều bước", "Oxyz review: distances, extremal problems and multi-step problems", ["kc-diem-oxyz", "mp-cuc-tri-oxyz", "cuc-tri-hieu-oxyz", "tong-hop-oxyz"]],
+  ["oxyz-van-dung-cao", "Oxyz vận dụng cao: mặt phẳng chứa đường thẳng và cực trị với mặt cầu", "Advanced Oxyz: planes through a line and extremes with a sphere", ["mp-chua-dt-cuc-tri", "cuc-tri-mat-cau", "vdc-dung-hinh-oxyz"]],
+  ["oxyz-thuc-te", "Cực trị tổng bình phương và Oxyz trong thực tế", "Sums of squares and Oxyz in real situations", ["vdc-cuc-tri-binh-phuong", "ung-dung-oxyz-thuc-te"]],
+  ["tk-12", "Thống kê mẫu ghép nhóm", "Statistics for grouped data", ["khoang-12", "lech-chuan", "hoc-may-12", "trung-vi-nhom"]],
+  ["tk-12-nc", "So sánh, biến đổi mẫu số liệu và ứng dụng", "Comparing and transforming samples, with applications", ["phuong-sai-ngan", "so-sanh-hai-mau", "bien-doi-mau", "ung-dung-tk-12"]],
+  ["kiem-dinh", "Kiểm định giả thuyết", "Hypothesis testing", ["z-test", "t-test", "f-test"]],
+  ["xs-12", "Xác suất", "Probability", ["co-dieu-kien", "toan-phan", "bayes", "hoc-may-tiep-12"]],
+  ["xs-12-nc", "Sơ đồ cây, quy tắc nhân và biến cố độc lập", "Tree diagrams, the multiplication rule and independent events", ["cay-xac-suat", "cong-thuc-nhan", "doc-lap-12"]],
+  ["xs-12-ud", "Bayes trên sơ đồ cây và ứng dụng", "Bayes on a tree diagram, with applications", ["bayes-cay", "ung-dung-xs-12"]],
+]);

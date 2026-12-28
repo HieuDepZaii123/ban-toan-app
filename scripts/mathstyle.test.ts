@@ -47,7 +47,7 @@ for (const source of sources) {
   }
 }
 
-if (inherited.size) console.warn("Existing math formatting findings from main (218a9ea):", inherited.size, "· npm run test:math for the full audit");
+if (inherited.size) console.warn("Existing math formatting findings from the parent branches:", inherited.size, "· npm run test:math for the full audit");
 if (byRule.size) {
   const all = process.argv.includes("--list");
   for (const [rule, rows] of byRule) {

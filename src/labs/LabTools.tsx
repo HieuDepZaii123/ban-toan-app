@@ -68,9 +68,10 @@ export function LabTools({ id, onPreset }: { id: string; onPreset: () => void })
   const [status, setStatus] = useState("");
   const [keysOn, setKeysOnState] = useState<boolean>(() => {
     try {
-      return window.localStorage.getItem("ban-toan:lab-keys") !== "off";
+      // Lab nằm ngay trong trang bài học, nên phím một chạm (dấu cách, mũi tên) tắt sẵn để không giành phím cuộn trang.
+      return window.localStorage.getItem("ban-toan:lab-keys") === "on";
     } catch {
-      return true;
+      return false;
     }
   });
   const keysOnRef = useRef(keysOn);
@@ -89,7 +90,11 @@ export function LabTools({ id, onPreset }: { id: string; onPreset: () => void })
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
   const [rows, setRows] = useState<Row[]>([]);
 
-  const main = () => rootRef.current?.parentElement?.querySelector(".lab-main") ?? null;
+  // Lab nằm cạnh thanh công cụ: trong khung .lab-main nếu có, nếu không thì là khối .stage cùng cấp.
+  const main = () => {
+    const parent = rootRef.current?.parentElement;
+    return parent?.querySelector(".lab-main") ?? parent?.querySelector(":scope > .stage") ?? null;
+  };
 
   useEffect(() => {
     hist.current = new History(readParams(id, spec?.init ?? {}, spec?.range ?? {}));
@@ -152,6 +157,8 @@ export function LabTools({ id, onPreset }: { id: string; onPreset: () => void })
       const singleKeysOn = keysOnRef.current;
       const typing = (el instanceof HTMLInputElement && el.type !== "range") || el instanceof HTMLTextAreaElement || el.isContentEditable;
       if (typing) return;
+      // Chỉ nhận phím khi chưa chọn gì trên trang hoặc đang ở trong lab, để Ctrl+Z ở chỗ khác không đổi lab.
+      if (el !== document.body && !main()?.contains(el) && !rootRef.current?.contains(el)) return;
       const mod = event.ctrlKey || event.metaKey;
       const key = event.key.toLowerCase();
       if (mod && key === "z" && !event.shiftKey) {
@@ -225,7 +232,6 @@ export function LabTools({ id, onPreset }: { id: string; onPreset: () => void })
 
   const share = async () => {
     const url = new URL(`/t/${id}`, window.location.origin);
-    url.searchParams.set("tab", "tn");
     url.searchParams.set("p", encodeParams(current));
     setShareUrl(url.toString());
     try {
@@ -346,7 +352,7 @@ export function LabTools({ id, onPreset }: { id: string; onPreset: () => void })
           </table>
         </div>
       ) : null}
-      <details className="lab-keys" open>
+      <details className="lab-keys">
         <summary>{t(lang, "Phím tắt", "Keyboard shortcuts")}</summary>
         <label className="lab-keys-switch">
           <input type="checkbox" checked={keysOn} onChange={(event) => setKeysOn(event.target.checked)} />

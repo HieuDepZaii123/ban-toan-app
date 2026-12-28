@@ -1,6 +1,6 @@
 import type { FigureKind } from "../content/grades/types.ts";
 
-const LABEL: Record<FigureKind, string> = {
+const LABEL: Record<FigureKind, string> & Record<string, string> = {
   count: "Năm chấm tròn xếp thành một nhóm",
   segment: "Một đoạn thẳng có hai đầu mút",
   angle: "Một góc tạo bởi hai tia",
@@ -37,9 +37,20 @@ const LABEL: Record<FigureKind, string> = {
   cylinder: "Hình trụ",
   cone: "Một hình nón",
   "trapezoid": "Hình thang",
+  "cone-truncated": "Hình nón cụt",
+  "pyramid-truncated": "Hình chóp cụt",
+  "graph-quadratic": "Đồ thị hàm bậc hai",
+  "graph-exponential": "Đồ thị hàm mũ",
+  "graph-absolute": "Đồ thị hàm giá trị tuyệt đối",
+  "word-problem": "Bài toán có lời văn",
+  "proof-step": "Bước chứng minh",
+  "inequality": "Bất đẳng thức",
+  "sequence": "Dãy số",
+  "logic": "Lập luận logic",
+  "statistics": "Thống kê",
 };
 
-const LABEL_EN: Record<FigureKind, string> = {
+const LABEL_EN: Record<FigureKind, string> & Record<string, string> = {
   count: "Five dots grouped together",
   segment: "A line segment with two endpoints",
   angle: "An angle formed by two rays",
@@ -76,6 +87,17 @@ const LABEL_EN: Record<FigureKind, string> = {
   cylinder: "A cylinder",
   cone: "A cone",
   "trapezoid": "A trapezoid",
+  "cone-truncated": "Truncated cone",
+  "pyramid-truncated": "Truncated pyramid",
+  "graph-quadratic": "Quadratic graph",
+  "graph-exponential": "Exponential graph",
+  "graph-absolute": "Absolute value graph",
+  "word-problem": "Word problem",
+  "proof-step": "Proof step",
+  "inequality": "Inequality",
+  "sequence": "Sequence",
+  "logic": "Logic",
+  "statistics": "Statistics",
 };
 
 type Lang = "vi" | "en";
@@ -505,11 +527,15 @@ function Parabola() {
 }
 
 function Symmetry({ lang }: { lang: Lang }) {
+  const points = Array.from({ length: 17 }, (_, index) => {
+    const x = -4 + index * 0.5;
+    return `${80 + 11 * x},${68 - 3.5 * x * x}`;
+  }).join(" ");
   return (
     <>
       <line x1="20" y1="68" x2="142" y2="68" className="grade-stroke" />
       <line x1="80" y1="10" x2="80" y2="82" className="grade-stroke" strokeDasharray="4 3" />
-      <polyline points="34,20 46,40 58,54 70,62 80,64 90,62 102,54 114,40 126,20" className="grade-ink" fill="none" />
+      <polyline points={points} className="grade-ink" fill="none" />
       <circle cx="58" cy="54" r="3" className="grade-ink" />
       <circle cx="102" cy="54" r="3" className="grade-ink" />
       <path d="M58 54 H102" className="grade-stroke" strokeDasharray="3 3" />

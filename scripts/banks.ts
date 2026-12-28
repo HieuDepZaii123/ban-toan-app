@@ -21,6 +21,7 @@ import { vectorLesson, vectorQuestions } from "../src/content/vector.ts";
 import { thongKeLesson, thongKeQuestions } from "../src/content/thong-ke.ts";
 import { linearAlgebraLesson, linearAlgebraQuestions } from "../src/content/linear-algebra.ts";
 import { calculusAdvancedLesson, calculusAdvancedQuestions } from "../src/content/calculus-advanced.ts";
+import { lesson as distributionLesson, questions as distributionQuestions } from "../src/content/distributions.ts";
 import { probabilityAdvancedLesson, probabilityAdvancedQuestions } from "../src/content/probability-advanced.ts";
 import { analyticConceptQuestions } from "../src/content/vary/concept/analytic.ts";
 import { comboConceptQuestions } from "../src/content/vary/concept/combo.ts";
@@ -77,6 +78,7 @@ const banks = {
   "thong-ke": { lesson: thongKeLesson, questions: [...thongKeQuestions, ...thongKeConceptQuestions, ...thongKeDssQuestions] },
   "linear-algebra": { lesson: linearAlgebraLesson, questions: [...linearAlgebraQuestions, ...linearAlgebraConceptQuestions, ...linearAlgebraDssQuestions] },
   "calculus-advanced": { lesson: calculusAdvancedLesson, questions: [...calculusAdvancedQuestions, ...calculusAdvancedConceptQuestions, ...calculusAdvancedDssQuestions] },
+  distributions: { lesson: distributionLesson, questions: distributionQuestions },
   "probability-advanced": { lesson: probabilityAdvancedLesson, questions: [...probabilityAdvancedQuestions, ...probabilityAdvancedConceptQuestions, ...probabilityAdvancedDssQuestions] },
 } satisfies Record<CardId, { lesson: Lesson; questions: Question[] }>;
 

@@ -1,5 +1,5 @@
 import { lop11 as source } from "./lop11.ts";
-import { extendBook, lessonReader } from "./merge.ts";
+import { arrangeChapters, extendBook, lessonReader } from "./merge.ts";
 import type { GradeBook } from "./types.ts";
 import { chuong, luyen } from "./types.ts";
 import { lop11GocKhongGian } from "./lopExtra.ts";
@@ -79,7 +79,7 @@ const lop11Base: GradeBook = {
 };
 
 /** Chương bổ sung xen vào cạnh chương cùng mạch. */
-export const lop11: GradeBook = extendBook(source, {
+const fullBook: GradeBook = extendBook(source, {
   ...lop11Base,
   chapters: lop11Base.chapters.flatMap((chapter) => {
     if (chapter.id === "khong-gian") {
@@ -94,3 +94,22 @@ export const lop11: GradeBook = extendBook(source, {
     return [chapter];
   }),
 });
+
+export const lop11 = arrangeChapters(fullBook, [
+  ["luong-giac", "Lượng giác", "Trigonometry", ["goc-lg", "cong-thuc", "do-thi-lg", "pt-lg"]],
+  ["pt-lg-nc", "Phương trình lượng giác nâng cao", "Advanced trigonometric equations", ["pt-asin-bcos", "pt-bac-hai-lg", "nghiem-trong-khoang", "gtln-lg"]],
+  ["day-so", "Dãy số", "Sequences", ["cap-so", "don-dieu", "hoc-may-11"]],
+  ["day-so-nc", "Dãy số tổng quát và tổng cấp số", "General sequences and sums of progressions", ["day-so-tq", "tong-cap-so"]],
+  ["gioi-han", "Giới hạn", "Limits", ["gh-day", "gh-ham", "lien-tuc"]],
+  ["mu-log", "Hàm số mũ và logarit", "Exponential and logarithmic functions", ["phep-tinh-log", "ham-mu", "pt-log", "hoc-may-tiep-11"]],
+  ["mu-log-nc", "Mũ và logarit nâng cao", "Advanced exponents and logarithms", ["pt-mu-an-phu", "bpt-log-dk", "ung-dung-mu-log", "so-sanh-mu-log"]],
+  ["dao-ham", "Đạo hàm", "Derivatives", ["dinh-nghia-dh", "tich-thuong", "dh-lg-mu", "cap-hai"]],
+  ["dai-cuong-kg-11", "Đại cương hình học không gian", "Foundations of solid geometry", ["vi-tri-tuong-doi-kg", "giao-tuyen", "thiet-dien", "hinh-chop-deu"]],
+  ["khong-gian", "Quan hệ song song và vuông góc trong không gian", "Parallel and perpendicular lines and planes in space", ["song-song", "vuong-goc", "goc-kc", "the-tich-11"]],
+  ["song-song-kg-11", "Phép chiếu song song, hình hộp và Ta-lét", "Parallel projection, parallelepipeds and Thales", ["phep-chieu-ss", "hinh-hop-11", "thales-kg", "thiet-dien-ss"]],
+  ["goc-kg-11", "Góc trong không gian", "Angles in space", ["goc-hai-dt-cheo", "goc-duong-mat-11", "goc-nhi-dien-11"]],
+  ["the-tich-kg-11", "Thể tích, tỉ số thể tích và bài toán thực tế", "Volume, volume ratios and real problems", ["the-tich-goc", "ty-so-the-tich", "vdc-hinh-kg-11", "ung-dung-kg-11"]],
+  ["khoang-cach-11", "Khoảng cách trong không gian", "Distance in space", ["kc-diem-mp", "kc-diem-duong", "kc-song-song-kg", "kc-cheo-nhau"]],
+  ["tk-11", "Thống kê mẫu ghép nhóm", "Statistics for grouped data", ["tb-nhom", "tu-phan-vi-11"]],
+  ["xs-11", "Xác suất", "Probability", ["hop-giao", "quy-tac-cong", "doc-lap"]],
+]);

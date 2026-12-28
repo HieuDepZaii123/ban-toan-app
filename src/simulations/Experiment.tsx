@@ -4,11 +4,11 @@ import { readParams, writeParams } from "../lib/store.ts";
 import { Live } from "../ui/Live.tsx";
 import { useLang } from "../ui/useLang.ts";
 import { simulations, titleFor, type SimulationId } from "./catalog.ts";
-import { spaceTitles } from "./space/titles.ts";
 import { experiments } from "./experiments.ts";
 import { Dot } from "./Marks.tsx";
 import { bounds, context, normalize, settings, type Frame, type Handle, type Values } from "./model.ts";
 import { clay, teal } from "./plot.ts";
+import { spaceTitles } from "./space/titles.ts";
 import "./simulations.css";
 
 function MovePoint({ handle, change }: { handle: Handle; change: (patch: Values) => void }) {

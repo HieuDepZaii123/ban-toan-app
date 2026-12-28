@@ -1,4 +1,5 @@
 import "./methodSigns.css";
+import { LearningMethods } from "../study/LearningMethods.tsx";
 import { useEffect, useState } from "react";
 import { methodById, methodsData, type PracticeItem } from "../methods/catalog.ts";
 import { guideEn, methodEn, type MethodPracticeEn } from "../methods/methods-en.ts";
@@ -43,6 +44,7 @@ function Chooser() {
       lead={t(lang, methodsData.lead, methodsData.leadEn)}
     >
       <a href="/en/phuong-phap" lang="en">English edition</a>
+      <LearningMethods />
       <section className="tool-card">
         <h2>{t(lang, "Chọn cách", "Choose a method")}</h2>
         <ul className="method-guide">

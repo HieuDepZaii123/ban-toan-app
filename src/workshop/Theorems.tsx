@@ -1,5 +1,7 @@
+import {K12Library} from "./K12Library.tsx";
 ﻿import { useState } from "react";
 import { useLang } from "../ui/useLang.ts";
+import { StudyButton } from "./FigureStudy.tsx";
 import { Centers } from "./Centers.tsx";
 import { Pythagoras } from "./Pythagoras.tsx";
 export function Theorems() {
@@ -81,8 +83,19 @@ export function Theorems() {
   const k = values[i] ?? initial;
   const n = (x: number) => +x.toFixed(4);
   const angle = (k * Math.PI) / 180;
+  const examples:Record<number,[string,string,number,string]>={
+    2:["BC = 10 · DE ∥ BC · AD/AB = "+k,"DE",10*k,"DE/BC = AD/AB"],
+    3:["b = 3 · c = 4 · A = "+k+"°","a",Math.sqrt(25-24*Math.cos(angle)),"a² = b²+c²−2bc cos A"],
+    4:["BD/DC = "+k+" · CE/EA = 2","AF/FB",1/(2*k),"BD/DC × CE/EA × AF/FB = 1"],
+    5:["BD/DC = "+k+" · CE/EA = 2 · "+t("E ngoài CA","E outside CA"),"AF/FB",1/(2*k),"|BD/DC × CE/EA × AF/FB| = 1"],
+    7:["B = 12 · x/h = "+k,"S",12*k*k,"S = B(x/h)²"],
+    8:["R = 1 · z = "+k,"S",Math.PI*(1-k*k),"S = π(R²−z²)"],
+    9:["A(0,0,0) B(1,1,"+k+") u(1,0,0) v(0,1,0)","d",Math.abs(k),"d = |AB·(u×v)| / ‖u×v‖"]
+  };
+  const ex=examples[i];
   return (
     <div className="geometryStudio">
+      <K12Library/>
       <select aria-label={t("Định lý", "Theorem")} value={i} onChange={(e) => I(+e.target.value)}>
         {entries.map(([s], j) => (
           <option key={j} value={j}>
@@ -97,6 +110,7 @@ export function Theorems() {
       ) : (
         <>
           <h2>{entries[i]![0]}</h2>
+          {ex && <StudyButton data={{title:entries[i]![0]!,given:ex[0],tasks:[[ex[1],ex[2],ex[3]]]}}/>}
           {i === 6 ? (
             <Perpendiculars />
           ) : (
@@ -156,6 +170,7 @@ function Perpendiculars() {
   const product = +(4 * Math.cos(rad)).toFixed(4);
   return (
     <div className="studioGrid">
+      <StudyButton data={{title:vi?"Ba đường vuông góc":"Three perpendiculars",given:"AH = 4 · SH ⟂ (Oxy) · SH = "+height+" · AH ⊂ (Oxy)",tasks:[["AS",Math.hypot(4,height),"AS² = AH² + SH²"]]}}/>
       <svg
         viewBox="0 0 520 330"
         role="img"

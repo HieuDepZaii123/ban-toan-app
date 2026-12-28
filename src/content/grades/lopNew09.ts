@@ -1,4 +1,5 @@
 /** Bài bổ sung lớp 9: trục căn thức ở mẫu, vị trí tương đối trong đường tròn, đường tròn ngoại tiếp và nội tiếp tam giác, đa giác đều và phép quay. */
+import { num } from "./lopNewShared.ts";
 import type { GradeChapter, GradeLesson } from "./types.ts";
 import { bai, buoc, chuong, luyen, vd } from "./types.ts";
 
@@ -51,6 +52,7 @@ export const trucCanMau: GradeLesson = bai(
       },
     },
   ],
+  { titleEn: "Rationalising the denominator" },
 );
 
 export const viTriDuongThangDuongTron: GradeLesson = bai(
@@ -80,9 +82,9 @@ export const viTriDuongThangDuongTron: GradeLesson = bai(
     ),
   ],
   [
-    luyen(R`Đường tròn $(O;7)$ và đường thẳng $a$ cách $O$ một khoảng $9$. Cần tăng bán kính thêm ít nhất bao nhiêu để $a$ trở thành tiếp tuyến?`, R`Cần tăng thêm $2$.`, [{ expr: "9-7", expect: "2" }], R`Ban đầu $d=9>R=7$ nên không giao nhau. Khi bán kính bằng $9$ thì $a$ tiếp xúc, tức tăng thêm $9-7=2$.`),
-    luyen(R`Đường thẳng $a$ cách tâm của đường tròn $(O;13)$ một khoảng $5$. Tính độ dài dây cung mà $a$ cắt trên đường tròn.`, R`Dây cung dài $24$.`, [{ expr: "2*sqrt(13**2-5**2)", expect: "24" }], R`Nửa dây cung là $\sqrt{13^2-5^2}=12$, nên dây cung dài $2\cdot 12=24$.`),
-    luyen(R`Đường thẳng $a$ cắt đường tròn $(O;10)$ tại $A$ và $B$ với $AB=12$. Tính khoảng cách từ $O$ đến $a$.`, R`Khoảng cách bằng $8$.`, [{ expr: "sqrt(10**2-(12/2)**2)", expect: "8" }], R`Chân đường vuông góc là trung điểm của $AB$ nên nửa dây là $6$. Khoảng cách là $\sqrt{10^2-6^2}=8$.`),
+    num(luyen(R`Đường tròn $(O;7)$ và đường thẳng $a$ cách $O$ một khoảng $9$. Cần tăng bán kính thêm ít nhất bao nhiêu để $a$ trở thành tiếp tuyến?`, R`Cần tăng thêm $2$.`, [{ expr: "9-7", expect: "2" }], R`Ban đầu $d=9>R=7$ nên không giao nhau. Khi bán kính bằng $9$ thì $a$ tiếp xúc, tức tăng thêm $9-7=2$.`), 2),
+    num(luyen(R`Đường thẳng $a$ cách tâm của đường tròn $(O;13)$ một khoảng $5$. Tính độ dài dây cung mà $a$ cắt trên đường tròn.`, R`Dây cung dài $24$.`, [{ expr: "2*sqrt(13**2-5**2)", expect: "24" }], R`Nửa dây cung là $\sqrt{13^2-5^2}=12$, nên dây cung dài $2\cdot 12=24$.`), 24),
+    num(luyen(R`Đường thẳng $a$ cắt đường tròn $(O;10)$ tại $A$ và $B$ với $AB=12$. Tính khoảng cách từ $O$ đến $a$.`, R`Khoảng cách bằng $8$.`, [{ expr: "sqrt(10**2-(12/2)**2)", expect: "8" }], R`Chân đường vuông góc là trung điểm của $AB$ nên nửa dây là $6$. Khoảng cách là $\sqrt{10^2-6^2}=8$.`), 8),
     {
       ...luyen(
         R`Cho đường tròn $(O;5)$ và đường thẳng $a$ cách $O$ một khoảng $d$. Xét tính đúng sai của từng ý.`,
@@ -102,7 +104,7 @@ export const viTriDuongThangDuongTron: GradeLesson = bai(
       },
     },
   ],
-  { figure: "circle" },
+  { titleEn: "A line and a circle: relative positions", figure: "circle" },
 );
 
 export const viTriHaiDuongTron: GradeLesson = bai(
@@ -131,9 +133,9 @@ export const viTriHaiDuongTron: GradeLesson = bai(
     ),
   ],
   [
-    luyen(R`Hai đường tròn $(O;6)$ và $(O';2)$ có $OO'=10$. Khoảng cách ngắn nhất giữa hai điểm, mỗi điểm nằm trên một đường tròn, bằng bao nhiêu?`, R`Khoảng cách ngắn nhất bằng $2$.`, [{ expr: "10-6-2", expect: "2" }], R`Vì $10>6+2$ nên hai đường tròn ngoài nhau. Hai điểm gần nhau nhất nằm trên đoạn $OO'$, cách nhau $10-6-2=2$.`),
-    luyen(R`Hai đường tròn $(O;7)$ và $(O';3)$ tiếp xúc trong. Tính $OO'$.`, R`Khoảng cách hai tâm bằng $4$.`, [{ expr: "7-3", expect: "4" }], R`Tiếp xúc trong thì $OO'=R-r=7-3=4$.`),
-    luyen(R`Hai đường tròn $(O;5)$ và $(O';8)$ cắt nhau tại hai điểm. Khoảng cách $OO'$ là số nguyên. Có bao nhiêu giá trị có thể của $OO'$?`, R`Có $9$ giá trị.`, [{ expr: "(13-1)-(3+1)+1", expect: "9" }], R`Cắt nhau khi $8-5<OO'<8+5$, tức $3<OO'<13$. Các số nguyên là $4;\ 5;\ \ldots;\ 12$, tổng cộng $9$ số.`),
+    num(luyen(R`Hai đường tròn $(O;6)$ và $(O';2)$ có $OO'=10$. Khoảng cách ngắn nhất giữa hai điểm, mỗi điểm nằm trên một đường tròn, bằng bao nhiêu?`, R`Khoảng cách ngắn nhất bằng $2$.`, [{ expr: "10-6-2", expect: "2" }], R`Vì $10>6+2$ nên hai đường tròn ngoài nhau. Hai điểm gần nhau nhất nằm trên đoạn $OO'$, cách nhau $10-6-2=2$.`), 2),
+    num(luyen(R`Hai đường tròn $(O;7)$ và $(O';3)$ tiếp xúc trong. Tính $OO'$.`, R`Khoảng cách hai tâm bằng $4$.`, [{ expr: "7-3", expect: "4" }], R`Tiếp xúc trong thì $OO'=R-r=7-3=4$.`), 4),
+    num(luyen(R`Hai đường tròn $(O;5)$ và $(O';8)$ cắt nhau tại hai điểm. Khoảng cách $OO'$ là số nguyên. Có bao nhiêu giá trị có thể của $OO'$?`, R`Có $9$ giá trị.`, [{ expr: "(13-1)-(3+1)+1", expect: "9" }], R`Cắt nhau khi $8-5<OO'<8+5$, tức $3<OO'<13$. Các số nguyên là $4;\ 5;\ \ldots;\ 12$, tổng cộng $9$ số.`), 9),
     {
       ...luyen(
         R`Cho hai đường tròn $(O;5)$ và $(O';3)$ có $OO'=d$. Xét tính đúng sai của từng ý.`,
@@ -153,10 +155,10 @@ export const viTriHaiDuongTron: GradeLesson = bai(
       },
     },
   ],
-  { figure: "circle" },
+  { titleEn: "Two circles: relative positions" },
 );
 
-export const ngoaiNoiTiepTamGiac: GradeLesson = bai(
+const ngoaiNoiTiepTamGiac: GradeLesson = bai(
   "ngoai-noi-tiep-tg",
   "Đường tròn ngoại tiếp và nội tiếp tam giác",
   R`Đường tròn ngoại tiếp tam giác đi qua ba đỉnh, tâm của nó là giao điểm ba đường trung trực. Đường tròn nội tiếp tam giác tiếp xúc với ba cạnh, tâm của nó là giao điểm ba đường phân giác. Với tam giác vuông, tâm đường tròn ngoại tiếp là trung điểm cạnh huyền nên bán kính bằng nửa cạnh huyền. Với tam giác đều cạnh $a$ thì $R=\frac{a\sqrt{3}}{3}$ và $r=\frac{a\sqrt{3}}{6}$.`,
@@ -184,8 +186,8 @@ export const ngoaiNoiTiepTamGiac: GradeLesson = bai(
     ),
   ],
   [
-    luyen(R`Tam giác vuông có cạnh huyền bằng $26$. Tính bán kính đường tròn ngoại tiếp.`, R`Bán kính bằng $13$.`, [{ expr: "26/2", expect: "13" }], R`Tâm đường tròn ngoại tiếp là trung điểm cạnh huyền nên bán kính bằng nửa cạnh huyền.`),
-    luyen(R`Tam giác vuông có hai cạnh góc vuông là $5$ và $12$. Tính bán kính đường tròn nội tiếp.`, R`Bán kính bằng $2$.`, [{ expr: "Rational(1,2)*5*12*2/(5+12+13)", expect: "2" }], R`Cạnh huyền là $13$, diện tích là $30$ và chu vi là $30$. Từ $S=\frac{1}{2}r\cdot 30$ suy ra $r=\frac{2\cdot 30}{30}=2$.`),
+    num(luyen(R`Tam giác vuông có cạnh huyền bằng $26$. Tính bán kính đường tròn ngoại tiếp.`, R`Bán kính bằng $13$.`, [{ expr: "26/2", expect: "13" }], R`Tâm đường tròn ngoại tiếp là trung điểm cạnh huyền nên bán kính bằng nửa cạnh huyền.`), 13),
+    num(luyen(R`Tam giác vuông có hai cạnh góc vuông là $5$ và $12$. Tính bán kính đường tròn nội tiếp.`, R`Bán kính bằng $2$.`, [{ expr: "Rational(1,2)*5*12*2/(5+12+13)", expect: "2" }], R`Cạnh huyền là $13$, diện tích là $30$ và chu vi là $30$. Từ $S=\frac{1}{2}r\cdot 30$ suy ra $r=\frac{2\cdot 30}{30}=2$.`), 2),
     luyen(R`Tam giác đều cạnh $9$ có bán kính đường tròn ngoại tiếp bằng bao nhiêu?`, R`Bán kính bằng $3\sqrt{3}$.`, [{ expr: "9*sqrt(3)/3", expect: "3*sqrt(3)" }], R`Dùng công thức $R=\frac{a\sqrt{3}}{3}$ với $a=9$, được $R=3\sqrt{3}$.`),
     {
       ...luyen(
@@ -205,10 +207,10 @@ export const ngoaiNoiTiepTamGiac: GradeLesson = bai(
       },
     },
   ],
-  { figure: "circle" },
+  { titleEn: "Circumscribed and inscribed circles of a triangle", figure: "circle" },
 );
 
-export const daGiacDeu: GradeLesson = bai(
+const daGiacDeu: GradeLesson = bai(
   "da-giac-deu",
   "Đa giác đều",
   R`Đa giác đều có tất cả các cạnh bằng nhau và tất cả các góc bằng nhau. Mỗi đa giác đều $n$ cạnh nội tiếp một đường tròn, và các đỉnh chia đường tròn thành $n$ cung bằng nhau. Góc ở tâm chắn một cạnh bằng $\frac{360^\circ}{n}$, còn mỗi góc của đa giác bằng $\frac{(n-2)\cdot 180^\circ}{n}$.`,
@@ -234,9 +236,9 @@ export const daGiacDeu: GradeLesson = bai(
     ),
   ],
   [
-    luyen(R`Tính góc ở tâm chắn một cạnh của ngũ giác đều.`, R`Góc ở tâm bằng $72^\circ$.`, [{ expr: "360/5", expect: "72" }], R`Năm đỉnh chia đường tròn thành năm cung bằng nhau, mỗi cung ứng với $\frac{360^\circ}{5}=72^\circ$.`),
-    luyen(R`Tính số đo mỗi góc của bát giác đều.`, R`Mỗi góc bằng $135^\circ$.`, [{ expr: "(8-2)*180/8", expect: "135" }], R`Tổng các góc của bát giác là $6\cdot 180^\circ=1080^\circ$, chia cho $8$ góc bằng nhau được $135^\circ$.`),
-    luyen(R`Một đa giác đều có góc ở tâm chắn một cạnh bằng $40^\circ$. Đa giác đó có bao nhiêu cạnh?`, R`Đa giác đó có $9$ cạnh.`, [{ expr: "360/40", expect: "9" }], R`Từ $\frac{360^\circ}{n}=40^\circ$ suy ra $n=9$.`),
+    num(luyen(R`Tính góc ở tâm chắn một cạnh của ngũ giác đều.`, R`Góc ở tâm bằng $72^\circ$.`, [{ expr: "360/5", expect: "72" }], R`Năm đỉnh chia đường tròn thành năm cung bằng nhau, mỗi cung ứng với $\frac{360^\circ}{5}=72^\circ$.`), 72),
+    num(luyen(R`Tính số đo mỗi góc của bát giác đều.`, R`Mỗi góc bằng $135^\circ$.`, [{ expr: "(8-2)*180/8", expect: "135" }], R`Tổng các góc của bát giác là $6\cdot 180^\circ=1080^\circ$, chia cho $8$ góc bằng nhau được $135^\circ$.`), 135),
+    num(luyen(R`Một đa giác đều có góc ở tâm chắn một cạnh bằng $40^\circ$. Đa giác đó có bao nhiêu cạnh?`, R`Đa giác đó có $9$ cạnh.`, [{ expr: "360/40", expect: "9" }], R`Từ $\frac{360^\circ}{n}=40^\circ$ suy ra $n=9$.`), 9),
     {
       ...luyen(
         R`Xét các phát biểu về đa giác đều. Xét tính đúng sai của từng ý.`,
@@ -256,10 +258,10 @@ export const daGiacDeu: GradeLesson = bai(
       },
     },
   ],
-  { figure: "circle" },
+  { titleEn: "Regular polygons" },
 );
 
-export const phepQuay: GradeLesson = bai(
+const phepQuay: GradeLesson = bai(
   "phep-quay",
   "Phép quay",
   R`Phép quay tâm $O$ góc $\alpha$ biến mỗi điểm $M$ thành điểm $M'$ sao cho $OM'=OM$ và góc $MOM'$ bằng $\alpha$, theo một chiều quay cho trước. Phép quay giữ nguyên khoảng cách giữa hai điểm, nên biến đoạn thẳng thành đoạn thẳng bằng nó và biến tam giác thành tam giác bằng nó. Đa giác đều $n$ cạnh tâm $O$ được giữ nguyên qua phép quay tâm $O$ góc $\frac{360^\circ}{n}$.`,
@@ -284,8 +286,8 @@ export const phepQuay: GradeLesson = bai(
     ),
   ],
   [
-    luyen(R`Tìm góc quay nhỏ nhất lớn hơn $0^\circ$ để phép quay quanh tâm biến ngũ giác đều thành chính nó.`, R`Góc quay nhỏ nhất bằng $72^\circ$.`, [{ expr: "360/5", expect: "72" }], R`Ngũ giác đều có năm đỉnh cách đều, nên quay mỗi lần $\frac{360^\circ}{5}=72^\circ$ thì đỉnh này rơi vào đỉnh kế tiếp.`),
-    luyen(R`Các phép quay quanh tâm với góc $\alpha$ thỏa $0^\circ<\alpha<360^\circ$ biến tam giác đều thành chính nó. Tổng các giá trị của $\alpha$ bằng bao nhiêu độ?`, R`Tổng bằng $360^\circ$.`, [{ expr: "120+240", expect: "360" }], R`Góc quay phải là bội của $\frac{360^\circ}{3}=120^\circ$ và nhỏ hơn $360^\circ$, nên chỉ có $120^\circ$ và $240^\circ$.`),
+    num(luyen(R`Tìm góc quay nhỏ nhất lớn hơn $0^\circ$ để phép quay quanh tâm biến ngũ giác đều thành chính nó.`, R`Góc quay nhỏ nhất bằng $72^\circ$.`, [{ expr: "360/5", expect: "72" }], R`Ngũ giác đều có năm đỉnh cách đều, nên quay mỗi lần $\frac{360^\circ}{5}=72^\circ$ thì đỉnh này rơi vào đỉnh kế tiếp.`), 72),
+    num(luyen(R`Các phép quay quanh tâm với góc $\alpha$ thỏa $0^\circ<\alpha<360^\circ$ biến tam giác đều thành chính nó. Tổng các giá trị của $\alpha$ bằng bao nhiêu độ?`, R`Tổng bằng $360^\circ$.`, [{ expr: "120+240", expect: "360" }], R`Góc quay phải là bội của $\frac{360^\circ}{3}=120^\circ$ và nhỏ hơn $360^\circ$, nên chỉ có $120^\circ$ và $240^\circ$.`), 360),
     luyen(R`Điểm $M$ cách tâm $O$ một khoảng $5$. Quay $M$ quanh $O$ một góc $90^\circ$ được điểm $M'$. Tính $MM'$.`, R`Độ dài $MM'$ bằng $5\sqrt{2}$.`, [{ expr: "sqrt(5**2+5**2)", expect: "5*sqrt(2)" }], R`Tam giác $OMM'$ có $OM=OM'=5$ và góc $O$ vuông, nên $MM'=\sqrt{5^2+5^2}=5\sqrt{2}$.`),
     {
       ...luyen(
@@ -305,8 +307,9 @@ export const phepQuay: GradeLesson = bai(
       },
     },
   ],
-  { figure: "circle" },
+  { titleEn: "Rotations" },
 );
 
-/** Chương mới: đa giác đều và phép quay. */
-export const lop9DaGiacDeu: GradeChapter = chuong("da-giac-deu-9", "Đa giác đều và phép quay", [daGiacDeu, phepQuay]);
+/** Chương mới: đường tròn ngoại tiếp, đa giác đều và phép quay. */
+export const lop9DaGiacDeu: GradeChapter = chuong("da-giac-deu-9", "Đường tròn ngoại tiếp, đa giác đều và phép quay",
+  [ngoaiNoiTiepTamGiac, daGiacDeu, phepQuay], "Circumscribed circles, regular polygons and rotations");

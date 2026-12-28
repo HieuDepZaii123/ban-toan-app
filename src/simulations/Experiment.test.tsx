@@ -174,10 +174,10 @@ test("the conditional probability section contains the dice link", async () => {
   expect(link).toHaveAttribute("href", "/t/probability?tab=mo-phong");
 });
 
-test("each of the six research diagrams follows its own preset and changes without writing to the notebook", () => {
-  const ids = ["linear-algebra", "calculus-advanced", "probability-advanced"];
+test("all ten guided diagrams follow the current control without writing to the notebook", () => {
+  const ids = ["linear-algebra", "calculus-advanced", "probability-advanced", "thong-ke", "distributions"];
   const studies = ids.flatMap(studiesFor);
-  expect(studies).toHaveLength(6);
+  expect(studies).toHaveLength(10);
   for (const study of studies) {
     const page = render(<ResearchDiagram studyId={study.id} values={study.preset}/>);
     const chart = screen.getByRole("img");
@@ -189,6 +189,35 @@ test("each of the six research diagrams follows its own preset and changes witho
     page.unmount();
   }
   expect(getData().params).toEqual({});
+});
+
+test("the statistics investigation draws the same transformed sample that it records", async () => {
+  window.history.replaceState(null, "", "/t/thong-ke?tab=nc&n=thong-ke-r-scale");
+  render(<RouteProvider><Research topicId="thong-ke" Lab={() => <p>Free-form lab</p>}/></RouteProvider>);
+  const diagram = await screen.findByRole("img", { name: /Dãy mới 1 · 2 · 3 · 4 · 5/ });
+  expect(screen.queryByText("Free-form lab")).toBeNull();
+  field("s", -2);
+  expect(diagram).toHaveAccessibleName(/−2 · −4 · −6 · −8 · −10.*trung bình −6.*Phương sai 8/);
+  fireEvent.click(screen.getByRole("button", { name: /^Ghi/ }));
+  expect(Object.values(getData().studies)[0]?.rows[0]).toMatchObject({ s: -2, mean: -6, variance: 8 });
+});
+
+test("the partial sum on the diagram stays distinct from the recorded series limit", async () => {
+  window.history.replaceState(null, "", "/t/calculus-advanced?tab=nc&n=ca-r-geom");
+  render(<RouteProvider><Research topicId="calculus-advanced" Lab={null}/></RouteProvider>);
+  const diagram = await screen.findByRole("img", { name: /20 số hạng đầu/ });
+  field("r", 0.9);
+  expect(diagram).toHaveAccessibleName(/8,7842.*giới hạn 10/);
+  fireEvent.click(screen.getByRole("button", { name: /^Ghi/ }));
+  expect(Object.values(getData().studies)[0]?.rows[0]?.sum).toBeCloseTo(10, 10);
+});
+
+test("the English distribution diagram separates zero successes from at least one", () => {
+  setLang("en");
+  const chart = render(<ResearchDiagram studyId="pa-r-at-least-one" values={{ p: 0.5 }}/>);
+  expect(screen.getByRole("img")).toHaveAccessibleName(/three failures 0\.125.*other three bars sum to 0\.875/);
+  chart.rerender(<ResearchDiagram studyId="pa-r-at-least-one" values={{ p: 1 }}/>);
+  expect(screen.getByRole("img")).toHaveAccessibleName(/three failures 0\..*other three bars sum to 1\./);
 });
 
 test("a research slider updates the same diagram and values used for recording", async () => {

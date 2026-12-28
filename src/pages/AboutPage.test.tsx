@@ -11,25 +11,23 @@ function StoryPages() {
   return path.endsWith("/gioi-thieu") ? <AboutPage /> : <WhyDifferent />;
 }
 
-test("the home introduction leads to the desk, the founder and the double meaning of bàn", () => {
+test("the home introduction leads to the student story and its benefits", () => {
   setLang("vi");
   renderAt("/", <StoryPages />);
-  expect(screen.getByText("Một chiếc bàn, vô vàn khả năng.")).toBeInTheDocument();
+  expect(screen.getByText("Kéo một đỉnh, sửa một bước, hiểu thêm một lý do.")).toBeInTheDocument();
   const link = screen.getByRole("link", { name: "Đọc câu chuyện Bàn Toán" });
   expect(link).toHaveAttribute("href", "/gioi-thieu");
   fireEvent.click(link);
-  const story = within(screen.getByRole("region", { name: "Câu chuyện và cảm hứng của Bàn Toán" }));
+  const story = within(screen.getByRole("region", { name: "Một tối, ba lần đổi ý" }));
   expect(story.getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual([
-    "Chiếc bàn nhỏ, những ý tưởng lớn",
-    "Vì sao mình tạo ra Bàn Toán?",
-    "Bàn Toán, một cái tên mang hai ý nghĩa",
-    "Từ kiến thức đến điều có thể tự tay khám phá",
-    "Tìm hiểu cả điều kiện lẫn giới hạn",
+    "Lần một: tin bằng mắt thì chưa đủ",
+    "Lần hai: lời giải đi cùng điều kiện",
+    "Lần ba: có người bàn, nhưng vẫn tự kiểm",
   ]);
-  expect(story.getByText(/Hôm nay mình muốn khám phá điều gì/)).toBeInTheDocument();
-  expect(story.getByText(/Một công thức sẽ dễ nhớ hơn khi ta biết nó dùng để làm gì/)).toBeInTheDocument();
-  expect(story.getByText(/Trợ lý AI có thể gợi ý và vẫn có thể nhầm/)).toBeInTheDocument();
-  expect(story.getByText("Kéo ghế lại. Chúng ta còn nhiều chuyện để bàn.")).toBeInTheDocument();
+  expect(story.getByText(/Bài đọc, hình vẽ, chỗ luyện và ô lời giải nằm cạnh nhau/)).toBeInTheDocument();
+  expect(story.getByText(/Sổ công thức hay Xưởng Hình/)).toBeInTheDocument();
+  expect(story.getByText(/nó cũng có thể nhầm, nên tự kiểm lại trước khi tin/)).toBeInTheDocument();
+  expect(story.getByText("Ở Bàn Toán, một câu hỏi không cần vội có đáp số. Nó cần có lý do.")).toBeInTheDocument();
   expect(screen.getByRole("heading", { name: "Bàn Toán khác gì so với cách học rời rạc?" })).toBeInTheDocument();
   expect(screen.getByRole("heading", { name: "Từ học liệu tách rời đến một mạch học" })).toBeInTheDocument();
   expect(screen.getByText(/không có một công cụ phù hợp với tất cả/)).toBeInTheDocument();
@@ -43,13 +41,12 @@ test("English home links to the English story even for readers who normally use 
   expect(link).toHaveAttribute("href", "/en/gioi-thieu");
   fireEvent.click(link);
   expect(window.location.pathname).toBe("/en/gioi-thieu");
-  const story = within(screen.getByRole("region", { name: "The story behind Bàn Toán" }));
-  expect(story.getAllByRole("heading", { level: 3 })).toHaveLength(5);
-  expect(story.getByText(/bàn can mean a desk/)).toBeInTheDocument();
-  expect(story.getByText(/Bàn also means to discuss/)).toBeInTheDocument();
-  expect(story.getByText(/From knowledge to hands-on discovery/)).toBeInTheDocument();
-  expect(story.getByText(/the Policy so you can see what is stored/)).toBeInTheDocument();
-  expect(story.getByText("Pull up a chair. We have plenty to talk about.")).toBeInTheDocument();
+  const story = within(screen.getByRole("region", { name: "One evening, three changes of mind" }));
+  expect(story.getAllByRole("heading", { level: 3 })).toHaveLength(3);
+  expect(story.getByText(/The lesson, the figure, the practice and the answer box sit on one page/)).toBeInTheDocument();
+  expect(story.getByText(/the Formula Book or building a figure in the Geometry Workshop/)).toBeInTheDocument();
+  expect(story.getByText(/No account is needed to start and progress stays on the device/)).toBeInTheDocument();
+  expect(story.getByText("On Bàn Toán, a question does not need an answer in a hurry. It needs a reason.")).toBeInTheDocument();
   expect(screen.getByRole("heading", { name: "How is Bàn Toán different from a fragmented study routine?" })).toBeInTheDocument();
   expect(screen.getByRole("heading", { name: "From separate materials to one learning flow" })).toBeInTheDocument();
 });
@@ -69,22 +66,34 @@ test("Settings follows the English URL and switches the story both ways without 
   fireEvent.click(screen.getByRole("button", { name: "Tiếng Việt" }));
   expect(window.location.pathname).toBe("/gioi-thieu");
   expect(screen.getByRole("button", { name: "Tiếng Việt", pressed: true })).toBeInTheDocument();
-  expect(screen.getByText(/Chúng ta còn nhiều chuyện để bàn/)).toBeInTheDocument();
+  expect(screen.getByText(/Ở Bàn Toán, một câu hỏi/)).toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "English" }));
   expect(window.location.pathname).toBe("/en/gioi-thieu");
   expect(window.location.search).toBe("?from=home");
   expect(window.location.hash).toBe("#about-story");
   expect(window.history.length).toBe(entries);
-  expect(screen.getByText(/Pull up a chair/)).toBeInTheDocument();
+  expect(screen.getByText(/On Bàn Toán, a question/)).toBeInTheDocument();
 });
 
 test("changing language on the About page replaces the whole story in place", () => {
   setLang("vi");
   renderAt("/gioi-thieu", <AboutPage />);
   act(() => setLang("en"));
-  expect(screen.queryByText(/Chúng ta còn nhiều chuyện để bàn/)).not.toBeInTheDocument();
-  expect(screen.getByText(/Pull up a chair/)).toBeInTheDocument();
+  expect(screen.queryByText(/Ở Bàn Toán, một câu hỏi/)).not.toBeInTheDocument();
+  expect(screen.getByText(/On Bàn Toán, a question/)).toBeInTheDocument();
   act(() => setLang("vi"));
-  expect(screen.queryByText(/Pull up a chair/)).not.toBeInTheDocument();
-  expect(screen.getByText(/Chúng ta còn nhiều chuyện để bàn/)).toBeInTheDocument();
+  expect(screen.queryByText(/On Bàn Toán, a question/)).not.toBeInTheDocument();
+  expect(screen.getByText(/Ở Bàn Toán, một câu hỏi/)).toBeInTheDocument();
+});
+
+test("the About page tells what learners take into everyday life and links each use to a lesson", () => {
+  setLang("vi");
+  renderAt("/gioi-thieu", <AboutPage />);
+  const later = within(screen.getByRole("region", { name: "Vài năm sau, ở ngoài lớp học" }));
+  expect(later.getAllByRole("heading", { level: 3 })).toHaveLength(3);
+  expect(later.getByText(/không phải lời kể của người dùng thật/)).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: "Học trên Bàn Toán để được gì" })).toBeInTheDocument();
+  const uses = within(screen.getByRole("region", { name: "Toán đi vào đời" }));
+  expect(uses.getByRole("link", { name: "Hàm số mũ và logarit" })).toHaveAttribute("href", "/kien-thuc/11/ham-mu");
+  expect(uses.getAllByRole("link")).toHaveLength(9);
 });

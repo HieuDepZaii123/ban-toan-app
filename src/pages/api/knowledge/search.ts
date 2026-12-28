@@ -7,7 +7,7 @@ export default async function handler(req: QueryRequest, res: ApiResponse) {
   try {
     if (!topic) return res.status(400).json({ error: "Missing topic" });
     const dict = await loadKnowledgeEn(topic as string);
-
+    
     if (!dict) return res.status(404).json({ error: "Topic not found" });
     // Simple text search through dictionary values
     const results = Object.entries(dict)

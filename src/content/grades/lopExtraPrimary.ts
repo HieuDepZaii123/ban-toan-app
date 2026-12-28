@@ -77,7 +77,7 @@ export const lop2BaiToan: GradeChapter = chuong("bai-toan-2", "Bài toán nhiề
       luyen(R`Nga có $20$ cái kẹo, ít hơn Hà $8$ cái. Hà có bao nhiêu cái kẹo?`, R`Hà có $28$ cái kẹo.`, [{ expr: "20+8", expect: "28" }], R`Hà nhiều hơn Nga $8$ cái nên $20+8=28$.`),
       luyen(R`Sáng bán được $34$ cái bánh, chiều bán ít hơn sáng $9$ cái. Cả ngày bán được bao nhiêu cái bánh?`, R`Cả ngày bán được $59$ cái bánh.`, [{ expr: "34+(34-9)", expect: "59" }], R`Buổi chiều bán $34-9=25$ cái, cả ngày bán $34+25=59$ cái.`),
     ]),
-  bai("chia-deu", "Chia đều thành các phần",
+  bai("chia-deu-2", "Chia đều thành các phần",
     R`Chia đều là chia thành các phần bằng nhau. Biết có bao nhiêu đồ vật và chia thành mấy phần thì mỗi phần có số vật tìm được bằng phép chia.`,
     [
       vd(R`Có $10$ cái kẹo chia đều cho $2$ bạn. Mỗi bạn được mấy cái kẹo?`,

@@ -191,7 +191,7 @@ const thuTu: Record<string, GradeDrill> = {
   "hinh-khoi": luyen(R`Có $4$ khối cầu và $6$ khối trụ. Khối trụ nhiều hơn khối cầu mấy khối?`, R`Nhiều hơn $2$ khối.`, [{ expr: "6-4", expect: "2" }], R`Lấy số khối trụ trừ số khối cầu: $6-4=2$.`),
   "bieu-do-tranh": luyen(R`Hàng táo vẽ $9$ quả, hàng cam vẽ $4$ quả. Cần vẽ thêm mấy quả cam để hai hàng bằng nhau?`, R`Cần vẽ thêm $5$ quả cam.`, [{ expr: "9-4", expect: "5" }], R`Cam kém táo $9-4=5$ quả, nên cần vẽ thêm $5$ quả cam.`),
   "nhieu-hon": luyen(R`Lan có $15$ nhãn vở, Mai có nhiều hơn Lan $6$ nhãn vở. Hà có ít hơn Mai $4$ nhãn vở. Hà có bao nhiêu nhãn vở?`, R`Hà có $17$ nhãn vở.`, [{ expr: "15+6-4", expect: "17" }], R`Mai có $15+6=21$ nhãn vở. Hà ít hơn Mai $4$ nên có $21-4=17$.`),
-  "chia-deu": luyen(R`Có $35$ quả xoài xếp vào các túi, mỗi túi $5$ quả. Cần bao nhiêu túi?`, R`Cần $7$ túi.`, [{ expr: "35/5", expect: "7" }], R`Chia $35$ quả thành các nhóm $5$ quả: $35:5=7$ nhóm.`),
+  "chia-deu-2": luyen(R`Có $35$ quả xoài xếp vào các túi, mỗi túi $5$ quả. Cần bao nhiêu túi?`, R`Cần $7$ túi.`, [{ expr: "35/5", expect: "7" }], R`Chia $35$ quả thành các nhóm $5$ quả: $35:5=7$ nhóm.`),
 };
 
 function themBaiLuyen(book: GradeBook): GradeBook {
@@ -464,7 +464,7 @@ const thuNam: Record<string, GradeDrill> = {
       truth: [true, false, true, false],
     },
   },
-  "chia-deu": {
+  "chia-deu-2": {
     prompt: R`Có $24$ chiếc kẹo chia đều cho $4$ bạn. Muốn kiểm tra phép chia đều, ta nhân lại. Xét các ý sau:`,
     answer: R`Ý a sai, ý b đúng, ý c đúng, ý d đúng.`,
     why: R`Số bị chia là tổng số kẹo nên $24:4=6$ chiếc, và kiểm tra $4\times 6=24$. Khi cô cho thêm $3$ chiếc thì mỗi bạn có $6+3=9$ chiếc. Xếp xoài là chia theo nhóm: $35:5=7$ túi. Không thể viết $4:24$.`,

@@ -281,6 +281,64 @@ export const derivativeDang: TopicDang = {
         ],
       },
     },
+    {
+      name: "Ý nghĩa của vi phân: thay đổi theo tiếp tuyến",
+      nhanDang: R`Đề hỏi vi phân $\mathrm{d}y$, hỏi giá trị gần đúng của một biểu thức gần một điểm dễ tính, hoặc hỏi sai số khi một đại lượng thay đổi một chút.`,
+      phuongPhap: R`Khi $x$ đổi một lượng $\mathrm{d}x$, độ thay đổi thật là $\Delta y=f(x+\mathrm{d}x)-f(x)$. Vi phân $\mathrm{d}y=f'(x)\,\mathrm{d}x$ là độ thay đổi nếu đi theo tiếp tuyến thay cho đồ thị. Hai số này gần nhau, và phần chênh $\Delta y-\mathrm{d}y$ nhỏ hơn $\mathrm{d}x$ rất nhiều khi $\mathrm{d}x$ nhỏ: chia cho $\mathrm{d}x$ thì nó dần về không, đó chính là định nghĩa đạo hàm. Vì vậy $f(x+\mathrm{d}x)\approx f(x)+f'(x)\,\mathrm{d}x$.`,
+      viDu: {
+        prompt: R`Tính gần đúng $\sqrt{4{,}02}$ bằng vi phân.`,
+        steps: [
+          { claim: R`Lấy $f(x)=\sqrt{x}$, $x=4$, $\mathrm{d}x=0{,}02$, thì $f'(4)=\frac{1}{2\sqrt{4}}=\frac{1}{4}$.`, why: "Chọn điểm gần mà căn tính đúng được, rồi đo độ lệch nhỏ từ điểm đó." },
+          { claim: R`Vậy $\mathrm{d}y=\frac{1}{4}\cdot 0{,}02=0{,}005$, nên $\sqrt{4{,}02}\approx 2{,}005$.`, why: "Đi theo tiếp tuyến tại bốn một đoạn bằng vi phân." },
+          { claim: R`Giá trị đúng là khoảng $2{,}004994$, sai số khoảng $0{,}000006$, nhỏ hơn $\mathrm{d}x$ hàng nghìn lần.`, why: "Phần chênh giữa đồ thị và tiếp tuyến tỉ lệ với bình phương của dx." },
+        ],
+        ket: R`Giá trị gần đúng là $\sqrt{4{,}02}\approx 2{,}005$.`,
+        checks: [{ expr: "2+Rational(1,4)*Rational(2,100)", expect: "Rational(401,200)" }, { expr: "floor(10**6*(Rational(401,200)-sqrt(Rational(402,100))))", expect: "6" }],
+      },
+      loi: R`Coi $\mathrm{d}y$ là độ thay đổi đúng. Nó chỉ là phần tuyến tính, đúng gần đúng khi $\mathrm{d}x$ nhỏ.`,
+      ungDung: "Kỹ sư ước lượng sai số đo: đo bán kính lệch một chút thì thể tích lệch bao nhiêu, máy tính bỏ túi cũng dùng xấp xỉ tuyến tính bên trong.",
+      kyNang: "Thay một đường cong bằng tiếp tuyến của nó trong một vùng nhỏ, ý tưởng nền tảng của giải tích.",
+      luyen: {
+        kind: "luyen",
+        prompt: R`Một hình vuông cạnh $10$ cm, cạnh tăng thêm $0{,}1$ cm. So sánh vi phân $\mathrm{d}S$ với độ tăng thật $\Delta S$ của diện tích.`,
+        think: R`Với $S=x^2$, $\mathrm{d}S=2x\,\mathrm{d}x$. Vẽ hình: hai dải dài và một ô vuông nhỏ ở góc.`,
+        answer: R`Vi phân là $\mathrm{d}S=2$ cm vuông, độ tăng thật là $\Delta S=2{,}01$ cm vuông, phần chênh $0{,}01$ là ô vuông nhỏ ở góc.`,
+        steps: [
+          { claim: R`Ta có $\mathrm{d}S=2\cdot 10\cdot 0{,}1=2$, ứng với hai dải $10\times 0{,}1$ dọc hai cạnh.`, why: "Đạo hàm của diện tích theo cạnh là hai lần cạnh, nhân với độ tăng của cạnh." },
+          { claim: R`Độ tăng thật là $10{,}1^2-10^2=2{,}01$, hơn vi phân đúng $0{,}1^2=0{,}01$.`, why: "Ô vuông nhỏ ở góc có diện tích bằng bình phương của dx, nhỏ hơn hẳn phần tuyến tính." },
+        ],
+        checks: [{ expr: "Rational(101,10)**2-10**2", expect: "Rational(201,100)" }, { expr: "2*10*Rational(1,10)", expect: "2" }],
+      },
+    },
+    {
+      name: "Tối ưu bằng giải tích trong bài toán chi phí",
+      nhanDang: "Một đại lượng thực tế như chi phí, thời gian hay vật liệu phụ thuộc một biến có thể chọn, và có hai xu hướng ngược nhau.",
+      phuongPhap: R`Đặt biến, viết hàm mục tiêu, ghi miền xác định thực tế. Tính đạo hàm, giải $f'(x)=0$. Trên đoạn đóng, so giá trị tại điểm dừng và hai đầu mút. Trên khoảng mở, dùng dấu đạo hàm hay giới hạn ở hai đầu để chắc điểm dừng là tốt nhất. Diễn giải kết quả bằng đơn vị của đề.`,
+      viDu: {
+        prompt: R`Số liệu giả định. Sông rộng $3$ km. Kéo cáp từ trạm $A$ bên này sông tới nhà máy $B$ bên kia, $B$ cách điểm đối diện $A$ là $8$ km dọc bờ. Cáp dưới nước giá $5$ tỉ đồng mỗi km, trên bờ $4$ tỉ đồng mỗi km. Cáp chạy dưới nước tới điểm cách điểm đối diện $x$ km rồi đi dọc bờ. Chọn $x$ để chi phí nhỏ nhất.`,
+        steps: [
+          { claim: R`Chi phí là $C(x)=5\sqrt{9+x^2}+4(8-x)$ với $0\le x\le 8$.`, why: "Đoạn dưới nước là cạnh huyền của tam giác vuông có cạnh ba và x." },
+          { claim: R`Ta có $C'(x)=\frac{5x}{\sqrt{9+x^2}}-4=0$ khi $25x^2=16(9+x^2)$, tức $x=4$.`, why: "Bình phương hai vế khi cả hai không âm, chỉ lấy nghiệm dương." },
+          { claim: R`So $C(0)=47$, $C(4)=41$, $C(8)=5\sqrt{73}\approx 42{,}7$, nhỏ nhất là $41$ tại $x=4$.`, why: "Trên đoạn đóng phải so cả hai đầu mút." },
+        ],
+        ket: R`Chọn $x=4$ km, chi phí nhỏ nhất là $41$ tỉ đồng.`,
+        checks: [{ expr: "minimum(5*sqrt(9+x**2)+4*(8-x), x, Interval(0, 8))", expect: "41" }],
+      },
+      loi: "Quên so với đầu mút, hoặc lấy nghiệm âm khi bình phương hai vế.",
+      ungDung: "Đi cáp, làm đường ống, chọn đường chạy cứu hộ qua cát và nước, đều cân hai loại chi phí như thế này.",
+      kyNang: "Lập mô hình từ một hình vẽ thực tế và kiểm kết quả với các phương án cực đoan.",
+      luyen: {
+        kind: "luyen",
+        prompt: R`Số liệu giả định. Làm hộp không nắp đáy vuông chứa $32$ dm khối. Tìm cạnh đáy để tốn ít vật liệu nhất.`,
+        think: R`Với cạnh đáy $x$, chiều cao $\frac{32}{x^2}$, diện tích $S=x^2+\frac{128}{x}$.`,
+        answer: R`Cạnh đáy $4$ dm, cao $2$ dm, diện tích nhỏ nhất $48$ dm vuông.`,
+        steps: [
+          { claim: R`Ta có $S'(x)=2x-\frac{128}{x^2}=0$ khi $x^3=64$, tức $x=4$.`, why: "Điểm dừng duy nhất trên miền dương." },
+          { claim: R`Vậy $S(4)=16+32=48$, và đây là giá trị nhỏ nhất vì $S'$ đổi dấu từ âm sang dương.`, why: "S tăng vô hạn khi x gần không hay rất lớn, nên điểm dừng là cực tiểu toàn cục." },
+        ],
+        checks: [{ expr: "minimum(x**2+128/x, x, Interval.open(0, oo))", expect: "48" }],
+      },
+    },
   ],
   sangTao: [
     {

@@ -6,7 +6,7 @@ import type { Lesson, LessonKind, Question, TopicMeta } from "../content/types.t
 import type { Vary } from "../content/vary/types.ts";
 import { A } from "../lib/route.tsx";
 import { useRoute } from "../lib/useRoute.ts";
-import { setLast, toggleThink, useSlice, EMPTY_THINK } from "../lib/store.ts";
+import { setLast, toggleThink, useSlice, writeParams, EMPTY_THINK } from "../lib/store.ts";
 import { matchesTerms, searchTerms, t } from "../lib/text.ts";
 import { MathText } from "../ui/MathText.tsx";
 import { SiteHeader } from "../ui/SiteHeader.tsx";
@@ -19,19 +19,20 @@ import { Motion } from "../motion/Motion.tsx";
 import { Notebook } from "./Notebook.tsx";
 import { Practice } from "./Practice.tsx";
 import { DangHoc } from "./DangHoc.tsx";
+import { NangCaoHoc } from "./NangCaoHoc.tsx";
 import { DailyGoal } from "./DailyGoal.tsx";
 import { FocusBar } from "./FocusBar.tsx";
 import { KnowledgeRead } from "./KnowledgeRead.tsx";
 import { LectureVideos } from "./LectureVideos.tsx";
-import { writeParams } from "../lib/store.ts";
 import { SangTao } from "./SangTao.tsx";
+import { TheoremReasoningList } from "./TheoremReasoning.tsx";
 import { titleFor, topicSimulations } from "../simulations/catalog.ts";
 import "../simulations/links.css";
 
-const LabChallenges = lazy(() => import("../labs/LabChallenges.tsx").then((mod) => ({ default: mod.LabChallenges })));
-const LabTools = lazy(() => import("../labs/LabTools.tsx").then((mod) => ({ default: mod.LabTools })));
-const ThinkSet = lazy(() => import("./ThinkSet.tsx").then((mod) => ({ default: mod.ThinkSet })));
 const SimulationDesk = lazy(() => import("../simulations/SimulationDesk.tsx"));
+const LabTools = lazy(() => import("../labs/LabTools.tsx").then((mod) => ({ default: mod.LabTools })));
+const LabChallenges = lazy(() => import("../labs/LabChallenges.tsx").then((mod) => ({ default: mod.LabChallenges })));
+const ThinkSet = lazy(() => import("./ThinkSet.tsx").then((mod) => ({ default: mod.ThinkSet })));
 const FromZero = lazy(() => import("./zero/FromZero.tsx"));
 const Research = lazy(() => import("./Research.tsx").then((mod) => ({ default: mod.Research })));
 
@@ -80,7 +81,7 @@ export function TopicDesk({ id }: { id: string }) {
   const lang = useLang();
   const { search, go } = useRoute();
   const tabParam = new URLSearchParams(search).get("tab");
-  const tab = tabParam === "lam" || tabParam === "so" || tabParam === "nc" || tabParam === "tn" || tabParam === "mo-phong" ? tabParam : "hoc";
+  const tab = tabParam === "tn" || tabParam === "lam" || tabParam === "so" || tabParam === "nc" || tabParam === "mo-phong" ? tabParam : "hoc";
   const [pack, setPack] = useState<Loaded | null>(null);
   const [focus, setFocus] = useState(false);
   const [labRun, setLabRun] = useState(0);
@@ -91,10 +92,7 @@ export function TopicDesk({ id }: { id: string }) {
     if (topic) setLast(topic.id);
   }, [topic]);
 
-  useEffect(() => {
-    document.querySelector(".topic-bar .tab[aria-current=page]")?.scrollIntoView?.({ inline: "center", block: "nearest" });
-  }, [tab, topic?.id]);
-
+  // Liên kết chia sẻ cấu hình lab (?p=scene:1,a:2): đọc một lần, kiểm từng giá trị, rồi bỏ khỏi thanh địa chỉ.
   const shared = new URLSearchParams(search).get("p");
   const appliedShare = useRef("");
   useEffect(() => {
@@ -114,7 +112,6 @@ export function TopicDesk({ id }: { id: string }) {
       } else {
         setShareBad("bad");
       }
-      // The link has been read once, good or bad: take it off the address bar so a refresh does not reapply it.
       const here = new URL(window.location.href);
       here.searchParams.delete("p");
       window.history.replaceState(window.history.state, "", here.toString());
@@ -147,6 +144,10 @@ export function TopicDesk({ id }: { id: string }) {
       ? titleFor(topic.id, lang, search) : lang === "en" ? topic.titleEn : topic.title;
     document.title = `${title} · Bàn Toán`;
   }, [topic, lang, tab, search]);
+
+  useEffect(() => {
+    document.querySelector(".topic-bar .tab[aria-current=page]")?.scrollIntoView?.({ inline: "center", block: "nearest" });
+  }, [tab, topic?.id]);
 
   const ready = pack?.id === topic?.id ? pack : null;
   const lesson = ready?.lesson ?? null;
@@ -192,17 +193,15 @@ export function TopicDesk({ id }: { id: string }) {
                 >
                   {item === "mo-phong" ? t(lang, "Mô phỏng", "Simulate") : item === "hoc"
                     ? t(lang, "Học", "Study")
-                    : item === "tn"
-                      ? t(lang, "Thí nghiệm", "Lab")
-                      : item === "lam"
-                      ? t(lang, "Luyện tập", "Practice")
+                    : item === "tn" ? t(lang, "Thí nghiệm", "Lab") : item === "lam"
+                      ? t(lang, "Làm", "Practice")
                       : item === "so"
-                        ? t(lang, "Sổ tay", "Notebook")
+                        ? t(lang, "Sổ", "Notebook")
                         : t(lang, "Nghiên cứu", "Research")}
                 </A>
               ))}
             </nav>
-            <button type="button" className="text-btn topic-focus" onClick={() => { setFocus(true); if (tab !== "mo-phong") go(`/t/${topic.id}?tab=hoc`); }}>
+            <button type="button" className="text-btn topic-focus" onClick={() => { setFocus(true); if (tab !== "mo-phong" && tab !== "tn") go(`/t/${topic.id}?tab=hoc`); }}>
               {t(lang, "Tập trung", "Focus")}
             </button>
           </div>
@@ -215,6 +214,13 @@ export function TopicDesk({ id }: { id: string }) {
           </Suspense>
         ) : <DailyGoal />}
         {tab === "hoc" ? <TopicHandbookLinks topic={topic.id} /> : null}
+        {tab === "hoc" && shareBad ? (
+          <p className="note lab-share-note" role="status">
+            {shareBad === "adjusted"
+              ? t(lang, "Liên kết có giá trị ngoài khoảng cho phép hoặc khóa lạ nên đã được chỉnh về giá trị gần nhất hợp lệ.", "The link had values outside the allowed range or unknown keys, so they were adjusted to the nearest valid values.")
+              : t(lang, "Liên kết chia sẻ không dùng được nên lab mở ở cấu hình đã lưu hoặc mặc định.", "The shared link could not be used, so the lab opened with your saved or default setup.")}
+          </p>
+        ) : null}
         {tab === "hoc" ? (
           <div className="hoc">
             <Motion id={topic.id} variant="stage" label={captionFor(topic.id, lang === "en")} />
@@ -236,13 +242,17 @@ export function TopicDesk({ id }: { id: string }) {
               )}
               {topic.grade !== "university" && <AlgorithmDemo key={topic.id} topicId={topic.id} />}
               <KnowledgeRead topicId={topic.id} />
+              <TheoremReasoningList topicId={topic.id} />
               <DangHoc topicId={topic.id} />
+              <NangCaoHoc topicId={topic.id} />
               <LectureVideos topicId={topic.id} />
               <SangTao topicId={topic.id} />
             </div>
             {Lab ? (
               <Suspense fallback={<div className="graph-wrap skeleton" aria-hidden="true" />}>
-                <Lab />
+                <Lab key={`${topic.id}:${labRun}`} />
+                <LabTools key={topic.id} id={topic.id} onPreset={() => setLabRun((n) => n + 1)} />
+                <LabChallenges key={topic.id} id={topic.id} onPreset={() => setLabRun((n) => n + 1)} />
               </Suspense>
             ) : isCardId(topic.id) ? (
               <Suspense fallback={<div className="graph-wrap skeleton" aria-hidden="true" />}>

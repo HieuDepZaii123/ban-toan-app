@@ -73,7 +73,7 @@ export const g2ExtraEn: Record<string, LessonEn> = {
       [R`Nga has $20$ sweets, which is $8$ fewer than Ha has. Consider these statements:`, R`Statement a is true, b is false, c is true, d is false.`, R`Nga has $8$ fewer than Ha, so Ha has more and we add: $20+8=28$, not $12$. Together they have $20+28=48$. Nga is the one with fewer, so we cannot say Nga has more than Ha.`, [], [R`The two girls have $48$ sweets in all.`, R`Nga has $8$ more sweets than Ha.`, R`Ha has $28$ sweets.`, R`Ha has $12$ sweets.`]],
     ],
   },
-  "chia-deu": {
+  "chia-deu-2": {
     s: R`Sharing equally means making equal parts, all exactly alike. Sharing $10$ sweets between $2$ children gives each child $10:2=5$ sweets. To check, multiply back: $2\times5=10$.`,
     w: R`Sharing equally gives out equal parts until the group is used up, so the number of parts times the amount in each part equals the whole group. Division is the operation that undoes that multiplication.`,
     p: R`Dividing the smaller number by the larger, or not checking after dividing. The number divided is the total amount, and the result can be checked by multiplying.`,

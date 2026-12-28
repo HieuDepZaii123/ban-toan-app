@@ -1,5 +1,5 @@
 import { lop10 as source } from "./lop10.ts";
-import { extendBook, lessonReader } from "./merge.ts";
+import { arrangeChapters, extendBook, lessonReader } from "./merge.ts";
 import type { GradeBook } from "./types.ts";
 import { chuong } from "./types.ts";
 import { lop10UngDung } from "./lopExtra.ts";
@@ -104,7 +104,7 @@ const lop10Base: GradeBook = {
 };
 
 /** Chương bổ sung xen vào cạnh chương cùng mạch. */
-export const lop10: GradeBook = withPed(moveLessonToStart(extendBook(source, {
+const fullBook: GradeBook = withPed(moveLessonToStart(extendBook(source, {
   ...lop10Base,
   chapters: lop10Base.chapters.flatMap((chapter) => {
     if (chapter.id === "ham-bac-hai") return [lop10HamSo, { ...chapter, lessons: [...chapter.lessons, bptThamSo, vdcBacHai10] }, lop10UngDung];
@@ -121,3 +121,25 @@ export const lop10: GradeBook = withPed(moveLessonToStart(extendBook(source, {
     return [chapter];
   }),
 }), "ba-conic", "conic-nc"));
+
+export const lop10 = arrangeChapters(fullBook, [
+  ["menh-de", "Mệnh đề và tập hợp", "Propositions and sets", ["menh-de-bai", "phep-tap", "menh-de-luong-tu"]],
+  ["bpt-hai-an", "Bất phương trình và hệ bất phương trình bậc nhất hai ẩn", "Linear inequalities and systems in two variables", ["bpt-hai", "he-bpt"]],
+  ["ham-so-10", "Hàm số và các tính chất", "Functions and their properties", ["tap-xac-dinh", "chan-le", "tinh-tien-do-thi", "don-dieu-bac-hai"]],
+  ["ham-bac-hai", "Hàm số bậc hai", "Quadratic functions", ["do-thi", "dau-tam-thuc", "bpt-bac-hai", "quy-ve-bac-hai"]],
+  ["bac-hai-nc", "Bậc hai có tham số và ứng dụng", "Quadratics with a parameter, and applications", ["bpt-tham-so", "vdc-bac-hai-10", "doanh-thu-b2", "quy-dao-b2"]],
+  ["luong-giac", "Hệ thức lượng trong tam giác", "Trigonometry in triangles", ["gtlg", "dinh-li-sin", "giai-tam-giac"]],
+  ["tam-giac-nc", "Định lí côsin và diện tích tam giác", "The cosine rule and the area of a triangle", ["dinh-li-cosin", "dien-tich-heron"]],
+  ["vecto", "Vectơ", "Vectors", ["quy-tac-vecto-mp", "tong-hieu", "tich-vh", "hoc-may-tiep-10"]],
+  ["vt-toa-do-10", "Tọa độ của vectơ trong mặt phẳng", "Coordinates of vectors in the plane", ["toa-do-vt", "trung-diem-trong-tam", "goc-hai-vt", "dk-song-song-vuong"]],
+  ["toa-do", "Phương pháp tọa độ trong mặt phẳng", "Coordinate geometry in the plane", ["duong-thang", "duong-tron", "ba-conic"]],
+  ["duong-thang-nc", "Vị trí, góc và khoảng cách của đường thẳng", "Position, angle and distance of lines", ["vi-tri-hai-dt", "goc-hai-dt", "kc-hai-song-song", "lap-pt-dt"]],
+  ["duong-tron-nc", "Đường tròn, tiếp tuyến và hai đường tròn", "Circles, tangents and two circles", ["vtt-dt-tron", "tiep-tuyen-tron", "hai-duong-tron", "duong-tron-3-diem"]],
+  ["conic-nc", "Elip, hypebol và parabol: tiêu điểm và tâm sai", "Ellipse, hyperbola and parabola: foci and eccentricity", ["elip-tieu-diem", "hypebol-tieu-diem", "parabol-chuan"]],
+  ["conic-ud", "Lập phương trình cônic và ứng dụng", "Writing conic equations, and applications", ["lap-pt-conic", "ung-dung-conic"]],
+  ["to-hop", "Đại số tổ hợp", "Combinatorics", ["quy-tac", "hoan-vi", "to-hop-bai", "nhi-thuc"]],
+  ["hinh-khoi-10", "Hình khối trong không gian", "Solids in space", ["hinh-hop-10", "da-dien-10"]],
+  ["thong-ke", "Thống kê", "Statistics", ["sai-so", "trung-vi", "phuong-sai", "hoc-may-10"]],
+  ["thong-ke-nc", "Số gần đúng, số trung bình và giá trị ngoại lệ", "Approximations, averages and outliers", ["so-gan-dung-quy-tron", "so-trung-binh", "so-ngoai-le"]],
+  ["xs", "Xác suất", "Probability", ["liet-ke", "bien-co-doi", "vdc-xs-10"]],
+]);

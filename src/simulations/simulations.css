@@ -223,6 +223,8 @@
   .sim-graph { forced-color-adjust: none; }
 }
 
+/* Chuyển giữa mô phỏng 2D và mô hình 3D có bài vận dụng. */
+
 .sim-modes { display: flex; gap: .35rem; flex-wrap: wrap; margin-block: 1rem .25rem; }
 .sim-modes a {
   display: inline-flex;

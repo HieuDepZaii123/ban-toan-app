@@ -1,16 +1,20 @@
+import { parentModeOn } from "../parent/parentMode.ts";
 import { dayKey } from "./studyTime.ts";
 
 /**
- * Khóa của phụ huynh trên máy này: mã PIN, giới hạn phút học mỗi ngày, và tắt trợ lý AI.
+ * Giờ học do phụ huynh đặt trên máy này: giới hạn phút học mỗi ngày, nhắc nghỉ mắt và tắt trợ lý AI.
+ * Giới hạn và việc tắt trợ lý chỉ có hiệu lực khi chế độ phụ huynh đang bật, và dùng chung mã PIN của chế độ đó.
  * Đây là rào chắn nhẹ nhàng trong trình duyệt (xóa dữ liệu trang là mất), không phải bảo mật thật.
  */
 const KEY = "bt-parent";
 const EXTRA = "bt-parent-extra";
 export const PARENT_EVENT = "bt-parent";
 
-export type ParentSettings = { pinHash: string; salt: string; limitMin: number; tutorOff: boolean };
+export type ParentSettings = { limitMin: number; tutorOff: boolean; breakMin: number };
 
-const NONE: ParentSettings = { pinHash: "", salt: "", limitMin: 0, tutorOff: false };
+const NONE: ParentSettings = { limitMin: 0, tutorOff: false, breakMin: 25 };
+export const LIMITS = [0, 30, 45, 60, 90, 120] as const;
+export const BREAKS = [0, 20, 25, 45] as const;
 
 export function parseParent(raw: string | null): ParentSettings {
   try {
@@ -18,12 +22,8 @@ export function parseParent(raw: string | null): ParentSettings {
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return { ...NONE };
     const row = parsed as Record<string, unknown>;
     const limit = typeof row.limitMin === "number" && Number.isInteger(row.limitMin) && row.limitMin >= 0 && row.limitMin <= 600 ? row.limitMin : 0;
-    return {
-      pinHash: typeof row.pinHash === "string" ? row.pinHash.slice(0, 128) : "",
-      salt: typeof row.salt === "string" ? row.salt.slice(0, 64) : "",
-      limitMin: limit,
-      tutorOff: row.tutorOff === true,
-    };
+    const pause = typeof row.breakMin === "number" && (BREAKS as readonly number[]).includes(row.breakMin) ? row.breakMin : NONE.breakMin;
+    return { limitMin: limit, tutorOff: row.tutorOff === true, breakMin: pause };
   } catch {
     return { ...NONE };
   }
@@ -46,47 +46,9 @@ export function writeParent(next: ParentSettings): void {
   window.dispatchEvent(new Event(PARENT_EVENT));
 }
 
-export function validPin(pin: string): boolean {
-  return /^\d{4,8}$/.test(pin);
-}
-
-export async function hashPin(pin: string, salt: string): Promise<string> {
-  const bytes = new TextEncoder().encode(`${salt}:${pin}`);
-  if (typeof crypto !== "undefined" && crypto.subtle) {
-    const digest = await crypto.subtle.digest("SHA-256", bytes);
-    return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
-  }
-  // Trình duyệt không có Web Crypto (trang không chạy trên https): băm đơn giản, vẫn đủ làm rào chắn.
-  let hash = 2166136261;
-  for (const byte of bytes) hash = Math.imul(hash ^ byte, 16777619) >>> 0;
-  return `f${hash.toString(16)}`;
-}
-
-function newSalt(): string {
-  const bytes = new Uint8Array(8);
-  crypto.getRandomValues(bytes);
-  return [...bytes].map((byte) => byte.toString(16).padStart(2, "0")).join("");
-}
-
-export async function setPin(pin: string): Promise<void> {
-  const salt = newSalt();
-  writeParent({ ...readParent(), salt, pinHash: await hashPin(pin, salt) });
-}
-
-export async function checkPin(pin: string): Promise<boolean> {
-  const now = readParent();
-  if (!now.pinHash) return true;
-  return (await hashPin(pin, now.salt)) === now.pinHash;
-}
-
-export function clearParent(): void {
-  try {
-    localStorage.removeItem(KEY);
-    localStorage.removeItem(EXTRA);
-  } catch {
-    /* ignore */
-  }
-  window.dispatchEvent(new Event(PARENT_EVENT));
+/** Trợ lý AI bị tắt: phụ huynh chọn tắt và chế độ phụ huynh đang bật. */
+export function tutorBlocked(settings: ParentSettings = readParent(), on: boolean = parentModeOn()): boolean {
+  return on && settings.tutorOff;
 }
 
 function extraSeconds(now: Date): number {
@@ -111,7 +73,7 @@ export function grantExtra(minutes: number, now: Date = new Date()): void {
 }
 
 /** Hôm nay đã học hết số phút phụ huynh cho phép chưa. */
-export function limitReached(todaySeconds: number, settings: ParentSettings = readParent(), now: Date = new Date()): boolean {
-  if (!settings.pinHash || settings.limitMin <= 0) return false;
+export function limitReached(todaySeconds: number, settings: ParentSettings = readParent(), on: boolean = parentModeOn(), now: Date = new Date()): boolean {
+  if (!on || settings.limitMin <= 0) return false;
   return todaySeconds >= settings.limitMin * 60 + extraSeconds(now);
 }

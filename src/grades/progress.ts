@@ -1,26 +1,37 @@
 const KEY = "ban-toan-grade-done";
+// Keep completions across page navigation even when storage is full or blocked.
+const pending = new Set<string>();
 
-export function readDone(): string[] {
-  if (typeof window === "undefined") return [];
+function stored(): string[] | null {
   try {
     const raw = window.localStorage.getItem(KEY);
-    const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? parsed.filter((item) => typeof item === "string") : [];
+    if (raw === null) return [];
+    const parsed: unknown = JSON.parse(raw);
+    return Array.isArray(parsed) && parsed.every(item => typeof item === "string") ? parsed : null;
   } catch {
-    return [];
+    return null;
   }
 }
 
-export function markDone(grade: number, lessonId: string): string[] {
-  const id = `${grade}/${lessonId}`;
-  const next = Array.from(new Set([...readDone(), id]));
-  try {
-    window.localStorage.setItem(KEY, JSON.stringify(next));
-  } catch {
-    /* Storage full or blocked: the lesson still counts for this visit. */
+export function readDone(): string[] {
+  return Array.from(new Set([...(stored() ?? []), ...pending]));
+}
+
+/** Returns whether the completion was saved beyond this visit. Never overwrite unreadable data. */
+export function markDone(grade: number, lessonId: string): boolean {
+  const previous = stored();
+  pending.add(`${grade}/${lessonId}`);
+  if (previous) {
+    try {
+      const next = Array.from(new Set([...previous, ...pending]));
+      window.localStorage.setItem(KEY, JSON.stringify(next));
+      pending.clear();
+    } catch {
+      // Retry pending completions together on the next successful write.
+    }
   }
   window.dispatchEvent(new Event("grade-progress"));
-  return next;
+  return pending.size === 0;
 }
 
 export function doneCount(grade: number, lessonIds: string[], done: string[]): number {

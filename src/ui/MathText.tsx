@@ -1,6 +1,5 @@
 import katex from "katex";
 import { useMemo } from "react";
-import "katex/dist/katex.min.css";
 import { plotFromToken } from "../lib/plotSvg.ts";
 
 function escapeHtml(value: string): string {

@@ -20,6 +20,14 @@ describe("grade exercise feedback", () => {
     expect(matchesGradeAnswer("0", zero)).toBe(true);
   });
 
+  it("accepts typographic minus and decimal commas in fractions but rejects malformed literals", () => {
+    const half = { kind: "number", value: -0.5 } as const;
+    for (const answer of ["−0,5", "−1 / 2", "1 / -2", "−1,5 / 3", "−.5"]) expect(matchesGradeAnswer(answer, half)).toBe(true);
+    for (const answer of ["0x10", "1/0", "1/2/3", "1/1e999", " /2", "1//2", "-0,5.0"]) {
+      expect(matchesGradeAnswer(answer, { kind: "number", value: answer === "0x10" ? 16 : 0 })).toBe(false);
+    }
+  });
+
   it("requires the simplified fraction for the grade 4 reduction task", () => {
     const ask = drills(lop04).find((d) => d.prompt.includes("\\frac{4}{10}") && d.ask?.kind === "reducedFraction")?.ask;
     if (ask?.kind !== "reducedFraction") throw new Error("Missing fraction task");

@@ -79,7 +79,7 @@ export function theoremRules(db: DeductionDB, links: FigureLink[], emit: Emit, b
   const secants: { center: string; rim: string; start: string; p: string; q: string }[] = [];
   for (const { shape, anchors, outputs: o } of links) {
     const [a, b, c, d] = anchors as [string, string, string, string];
-    if (shape === "perp" && o.H) {
+    if ((shape === "perp" || shape === "mirror") && o.H) {
       record("altitude", c, a, b, [c, o.H]);
       for (const x of [a, b])
         emit(
@@ -186,7 +186,7 @@ export function theoremRules(db: DeductionDB, links: FigureLink[], emit: Emit, b
       );
     }
   for (const { shape, anchors, outputs } of links) {
-    if (shape !== "perp" || !outputs.H) continue;
+    if ((shape !== "perp" && shape !== "mirror") || !outputs.H) continue;
     const [a, b, c] = anchors as [string, string, string];
     const h = outputs.H;
     // A tangent and a secant must refer to exactly the same circle.

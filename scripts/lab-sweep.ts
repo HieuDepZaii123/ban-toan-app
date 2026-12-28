@@ -46,9 +46,13 @@ function inspect(): { rule: string; detail: string }[] {
     const parent = node.parentElement;
     if (!parent || parent.closest(".katex, canvas, script, style")) continue;
     // Chữ chỉ dành cho trình đọc màn hình (ẩn khỏi mắt) được đọc thành tiếng, không phải ký hiệu in ra.
+    // A closed details panel can still have a layout box in Chromium.
+    if (typeof parent.checkVisibility === "function" && !parent.checkVisibility()) continue;
     const box = parent.getBoundingClientRect();
     if (parent.closest(".sr, .sr-only, [aria-live]") || box.width < 2 || box.height < 2) continue;
     const text = node.nodeValue ?? "";
+    // A standalone middle dot separates a control caption from its title.
+    if (text.trim() === "·" && parent.matches("button, summary")) continue;
     if (/[√×÷·≤≥≠≈∞π²³ˣⁿ₀-₉′∫Δ]|[−]\s*\d/.test(text)) out.push({ rule: "ký tự toán Unicode hiện thô", detail: text.trim().slice(0, 80) });
     if (/\$|\\(?:frac|sqrt|cdot|times|le|ge|vec|mathrm|text)\b/.test(text)) out.push({ rule: "công thức hiện thô", detail: text.trim().slice(0, 80) });
   }

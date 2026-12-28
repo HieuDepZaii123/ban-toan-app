@@ -59,3 +59,18 @@ export function moveLessonToStart(book: GradeBook, lessonId: string, chapterId: 
       : { ...c, lessons: c.lessons.filter((l) => l.id !== lessonId) }),
   };
 }
+
+/** Keep the chapter links used by progress, research projects and insight cards. */
+export function arrangeChapters(book: GradeBook, outline: [string, string, string, string[]][]): GradeBook {
+  const lookup = lessonReader(book);
+  const remaining = new Set(book.chapters.flatMap(c => c.lessons.map(l => l.id)));
+  const chapters = outline.map(([id, title, titleEn, ids]) => ({
+    id, title, ...(titleEn ? { titleEn } : {}),
+    lessons: ids.map(key => {
+      if (!remaining.delete(key)) throw new Error("Duplicate or missing lesson: " + key);
+      return lookup(key);
+    }),
+  }));
+  if (remaining.size) throw new Error("Unplaced lessons: " + [...remaining].join(", "));
+  return { ...book, chapters };
+}

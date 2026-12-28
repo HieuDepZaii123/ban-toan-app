@@ -1,0 +1,53 @@
+.wbLab,.wbGauge,.wbPractice { color:var(--ink);line-height:1.55;overflow-wrap:anywhere;font-variant-numeric:tabular-nums }
+.wbLab h2,.wbGauge h3 {font:bold clamp(1.35rem,3vw,1.85rem)/1.24 "Be Vietnam Pro",system-ui,sans-serif;margin:16px 0 6px}
+.wbLab p,.wbGauge p,.wbPractice p {margin:6px 0 12px}
+.wbLab summary,.wbGauge summary,.wbPractice summary {color:var(--accent);cursor:pointer;padding:10px 0;font-weight:650}
+.wbSplit,.wbFillGrid {display:grid;grid-template-columns:minmax(0,1.35fr) minmax(310px,1fr);gap:18px;align-items:start}
+.wbGraph {color:#f5fbfa;background:#102f38;border-radius:14px;overflow:hidden;min-width:0}
+.wbKey {display:flex;gap:6px 14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 14px;font-weight:650;font-size:.93rem}
+.wbGraph svg {display:block;width:100%;max-height:510px;user-select:none}
+.wbLab .wbGraph svg {cursor:crosshair;touch-action:none;font:600 21px system-ui}
+.wbLab .wbGraph text {stroke:#102f38;stroke-width:4px;paint-order:stroke}
+.wbButtons,.wbPractice form,.wbPractice label,.wbResult {display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.wbAdjust {display:grid;gap:16px;min-width:0}
+.wbSliders {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
+.wbSliders input {display:block;width:100%;accent-color:var(--accent);min-height:40px;margin:0}
+.wbGauge {border-block:1px solid var(--line);margin-block:16px}
+.wbGauge .wbGraph svg text {font-size:15px}
+.wbFillGrid {grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+.wbBar {display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.wbBar input {flex:1;min-width:0}
+.wbBar :is(button,input),.wbButtons button,.wbResult button,.wbPractice :is(input,button) {
+  padding:7px 12px;font:inherit;font-size:.93rem;line-height:1.35;background:var(--plot-bg);color:var(--ink);
+  border:1px solid var(--accent);border-radius:9px;min-height:44px;max-width:100%
+}
+.wbButtons button,.wbBar button,.wbPractice button,.wbResult button {font-weight:600;cursor:pointer;color:var(--accent)}
+.wbBar input::placeholder {color:var(--ink);opacity:.8}
+.wbResult {justify-content:space-between;margin-bottom:8px}
+.wbPractice {background:var(--accent-soft);padding:14px;margin-block:10px;border-inline-start:4px solid var(--accent)}
+.wbPractice input {width:7rem}
+.wbPractice small,#wbResponse:not(:empty) {display:block;margin-top:10px}
+.wbBar button[aria-expanded=true]:last-child,.wbButtons button[aria-pressed=true],.wbPractice form button:first-of-type,
+.workshopNav .workshopTools button[aria-pressed=true] {background:var(--accent);color:var(--on-accent)}
+.wbBar button:hover,.wbButtons button:hover,.wbPractice button:hover,.wbResult button:hover {text-decoration:underline}
+.workshopNav[data-folded=true] > .workshopTools {display:none}
+.workshopNav .workshopTools button span {margin-inline-start:auto}
+.workshopNav .workshopTools button[aria-pressed=true] {box-shadow:none}
+.wbSkip:not(:focus) {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wbSkip:focus {color:var(--on-accent);background:var(--accent);padding:10px;margin-block:8px;border-radius:8px;font:inherit}
+#wbActive {scroll-margin-block-start:12px}
+#wbActive:focus-visible {outline:3px solid var(--focus);outline-offset:4px}
+@media(min-width:900px) {
+  .workshopNav > #wbTools {grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:899px){
+  .wbFold,.wbCurrent,.workshopNav[data-filter=true] > select {display:none}
+  .workshopNav[data-filter=true] > .workshopTools {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr))}
+}
+@media(max-width:740px){
+  .wbSplit,.wbFillGrid {grid-template-columns:100%;gap:12px}
+  .wbBar {gap:5px}
+  .wbBar :is(input,button) {padding-inline:7px;font-size:.88rem}
+  .wbBar input {font-size:1rem}
+  .wbAdjust {gap:10px}
+}

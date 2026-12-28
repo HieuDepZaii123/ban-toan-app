@@ -85,16 +85,18 @@ function numberAsk(drill: GradeDrill): number | null {
  * Câu hỏi đang chỉ có đáp án chữ: nếu là so sánh hai số hoặc hỏi có/không thì cho học sinh tự chọn
  * thay vì chỉ xem đáp án.
  */
-function choiceAsk(drill: GradeDrill): GradeDrill["ask"] | null {
+export function choiceAsk(drill: GradeDrill): GradeDrill["ask"] | null {
   const answer = drill.answer.trim();
   const which = drill.prompt.match(/^Số nào (lớn|nhỏ) hơn,\s*\$(.+?)\$\s*hay\s*\$(.+?)\$\s*\?$/);
   if (which) {
-    const [, , a = "", b = ""] = which;
-    const ia = answer.indexOf("$" + a + "$");
-    const ib = answer.indexOf("$" + b + "$");
-    if (ia < 0 && ib < 0) return null;
-    const first = ia >= 0 && (ib < 0 || ia < ib) ? 0 : 1;
-    return { kind: "choice", options: ["$" + a + "$", "$" + b + "$"], correct: first };
+    const [, size = "", a = "", b = ""] = which;
+    const x = Number(a.replace("{,}", "."));
+    const y = Number(b.replace("{,}", "."));
+    if (!Number.isFinite(x) || !Number.isFinite(y) || x === y) return null;
+    // Chọn theo giá trị, rồi đối chiếu với đáp án viết sẵn: hai bên phải cùng chỉ một số.
+    const correct = (size === "lớn") === x > y ? 0 : 1;
+    if (!answer.includes("$" + (correct ? b : a) + "$")) return null;
+    return { kind: "choice", options: ["$" + a + "$", "$" + b + "$"], correct };
   }
   const compare = drill.prompt.match(/^(?:So sánh|Điền dấu giữa)\s*\$(.+?)\$\s*và\s*\$(.+?)\$\.$/);
   if (compare) {
@@ -108,8 +110,9 @@ function choiceAsk(drill: GradeDrill): GradeDrill["ask"] | null {
     };
   }
   if (/\?$/.test(drill.prompt) && /(có phải|có thuộc|có nội tiếp|có là|đúng không|hay không|có .* không\s*\?$)/i.test(drill.prompt)) {
-    if (/^Có\b/.test(answer)) return { kind: "choice", options: ["Có.", "Không."], correct: 0 };
-    if (/^Không\b/.test(answer)) return { kind: "choice", options: ["Có.", "Không."], correct: 1 };
+    // \b không dùng được sau chữ có dấu như "ó", nên xét chữ cái kế tiếp bằng \p{L}.
+    if (/^Có(?!\p{L})/u.test(answer)) return { kind: "choice", options: ["Có.", "Không."], correct: 0 };
+    if (/^Không(?!\p{L})/u.test(answer)) return { kind: "choice", options: ["Có.", "Không."], correct: 1 };
   }
   return null;
 }

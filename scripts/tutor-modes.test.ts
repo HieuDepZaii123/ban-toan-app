@@ -2,6 +2,10 @@
  * Premium tutor modes: full solution, check my work, photo of a problem.
  * Run with: tsx scripts/tutor-modes.test.ts
  */
+import { exercises } from "../src/workshop/solidExercises.ts";
+import { markets } from "../src/science/markets.ts";
+import { appliedExamples } from "../src/chat/appliedExamples.ts";
+import { appliedProblem } from "../server/chat/applied.ts";
 import assert from "node:assert/strict";
 import { FREE_CATALOG } from "../server/chat/freeCatalog.ts";
 import { FREE_PROVIDERS, freeCandidates } from "../server/chat/free.ts";
@@ -70,7 +74,8 @@ const photo = await post(paid, { ...PREMIUM, image: JPEG });
 assert.equal(photo.status, 200);
 assert.equal(calls.at(-1)?.image?.mediaType, "image/jpeg");
 assert.equal(calls.at(-1)?.image?.data[0], 0xff, "JPEG bytes decoded");
-assert.ok(calls.at(-1)?.instructions.includes("attached a photo"));
+assert.ok(calls.at(-1)?.instructions.includes("Đọc ảnh đề bài trước"));
+assert.ok(calls.at(-1)?.instructions.includes("Nếu ảnh mờ, hỏi lại"));
 
 // Bad images are refused, even for Premium.
 for (const bad of ["data:image/gif;base64,R0lGOD", "data:text/html;base64,PGgxPg==", "https://example.com/a.jpg", `data:image/png;base64,${"A".repeat(2_000_001)}`, 42]) {
@@ -171,4 +176,43 @@ for (const unsafe of ["sin x=0", "x=1 hoặc x=2", "999999999999999999999x²+1=0
 }
 await post(env(), { ...solve, activity: "plan" });
 assert.ok(calls.at(-1)?.instructions.includes("Learning activity: ask."));
+for (const lang of ["vi","en"] as const) {
+  const expected = { sale:212500, trip:36, tank:120, boxes:11, tiles:150, futures:-225, call:-2, fund:10000 };
+  for (const key of Object.keys(expected) as (keyof typeof expected)[]) {
+    const text = appliedExamples[key][lang][1];
+    const task = appliedProblem(text)!;
+    assert.equal(task.value, expected[key], text);
+    assert.equal(appliedProblem(text + " + tax"), undefined);
+    const response = await post(failed(), { ...solve, messages:[msg(text)] });
+    assert.equal(response.json.reply, task.full);
+    const hint = await post(offline(), { ...guide, language:lang, messages:[msg(text)] });
+    assert.equal(hint.json.reply, task.hint);
+    assert.doesNotMatch(task.hint,/Đáp số|Answer:/);
+  }
+}
+const changed = appliedExamples.tank.vi[1].replace("75%", "25%");
+assert.equal(appliedProblem(changed)?.value,40);
+assert.equal(appliedProblem(changed.replace("25%", "125%"))?.value,null);
+assert.equal(appliedProblem(changed.replace("cm","m")),undefined);
+assert.equal(appliedProblem(appliedExamples.tiles.en[1].replace("40 cm","41 cm"))?.value,null);
+assert.equal(appliedProblem(appliedExamples.boxes.vi[1].replace("125","120"))?.value,10);
+assert.equal(appliedProblem(appliedExamples.call.vi[1].replace("104","80"))?.value,-6);
+assert.equal(appliedProblem(appliedExamples.futures.en[1].replace("118.5","121.25"))?.value,187.5);
+for (const [attempt,pattern] of [["40 ml",/đổi kết quả/],["40 lít",/đúng rồi/],["41",/Kiểm tra lại/],["Gợi ý tiếp",/1000 cm³/]] as const) {
+  const r = await post(failed(),{...guide,messages:[msg(changed),assistant("Thử tính"),msg(attempt)]});
+  assert.match(String(r.json.reply),pattern);
+}
+for (const i of [0,1] as const) {
+  for (const entry of exercises) {
+    const p = appliedProblem(entry.question[i])!;
+    assert.equal(p.hint,entry.hint[i]);
+    assert.ok(p.full.includes(entry.answer[i]));
+  }
+  for (const {drill} of Object.values(markets).flat()) {
+    const p = appliedProblem(i ? drill.qEn! : drill.q)!;
+    assert.ok(p.full.includes(i ? drill.answerEn! : drill.answer));
+  }
+}
+assert.equal(appliedProblem(exercises[0].question[0].replace("160","200")),undefined);
+assert.equal(appliedProblem(appliedExamples.trip.en[1].replace(/\d+/g,"#")),undefined);
 console.log("tutor modes ok");

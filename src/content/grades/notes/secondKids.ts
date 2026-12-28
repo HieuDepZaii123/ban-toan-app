@@ -546,7 +546,7 @@ export const secondKids: Record<string, GradeExample> = {
     R`Kết quả bằng $4700$.`,
     [{ expr: "47*36+47*64", expect: "4700" }],
   ),
-  "4/tong-hieu": vd(
+  "4/tong-hieu-4": vd(
     R`Hai thùng có tất cả $96$ lít dầu. Thùng thứ nhất nhiều hơn thùng thứ hai $14$ lít. Mỗi thùng có bao nhiêu lít?`,
     [
       buoc(R`Số bé bằng tổng trừ hiệu rồi chia hai: $(96-14):2=41$ lít.`, R`Bớt phần hơn ở thùng lớn thì hai thùng bằng nhau.`),

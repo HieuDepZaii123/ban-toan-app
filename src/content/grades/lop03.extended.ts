@@ -1,4 +1,4 @@
-import { lop03 as source } from "./lop03.ts";
+import { lop03 as generated } from "./lop03.ts";
 import { extendBook, lessonReader, moveChapterAfter } from "./merge.ts";
 import { lop3BaiToan } from "./lopExtraPrimary.ts";
 import { applyNew03 } from "./lopNew03.ts";
@@ -7,6 +7,11 @@ import { bai, buoc, chuong, luyen, vd } from "./types.ts";
 
 const R = String.raw;
 
+// An existing area lesson is placed in its own chapter below.
+const source: GradeBook = {
+  ...generated,
+  chapters: generated.chapters.map(ch => ({...ch, lessons: ch.lessons.filter(l => l.id !== "dien-tich-3")})),
+};
 const lesson = lessonReader(source);
 const lop03Base: GradeBook = {
   grade: 3,

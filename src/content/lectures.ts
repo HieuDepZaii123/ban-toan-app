@@ -87,6 +87,10 @@ export const lectures: Record<CardId, [LectureVideo, LectureVideo]> = {
     { slot: "calculus-advanced-basic", youtubeId: "", title: "Chuỗi và hội tụ", level: "basic" },
     { slot: "calculus-advanced-exam", youtubeId: "", title: "Đạo hàm riêng và tích phân bội", level: "exam" },
   ],
+  distributions: [
+    { slot: "distributions-basic", youtubeId: "", title: "Nhị thức và Poisson", level: "basic" },
+    { slot: "distributions-exam", youtubeId: "", title: "Phân phối liên tục", level: "exam" },
+  ],
   "probability-advanced": [
     { slot: "probability-advanced-basic", youtubeId: "", title: "Biến ngẫu nhiên, kỳ vọng và phương sai", level: "basic" },
     { slot: "probability-advanced-exam", youtubeId: "", title: "Phân phối chuẩn và định lý giới hạn trung tâm", level: "exam" },
@@ -106,22 +110,6 @@ export const scienceLectures: Record<ScienceId, [LectureVideo, LectureVideo]> = 
   chuyen: [
     { slot: "chuyen-basic", youtubeId: "", title: "Cách đọc một đề trường chuyên", level: "basic" },
     { slot: "chuyen-exam", youtubeId: "", title: "Một bài số học và một bài hình", level: "exam" },
-  ],
-  sinh: [
-    { slot: "sinh-basic", youtubeId: "", title: "Lai Aa × Aa và tỉ lệ ba trội một lặn", level: "basic" },
-    { slot: "sinh-exam", youtubeId: "", title: "Hardy–Weinberg và đếm nuclêôtit", level: "exam" },
-  ],
-  "thuat-toan": [
-    { slot: "thuat-toan-basic", youtubeId: "", title: "Hệ nhị phân và vòng lặp while", level: "basic" },
-    { slot: "thuat-toan-exam", youtubeId: "", title: "Tìm kiếm nhị phân và độ phức tạp", level: "exam" },
-  ],
-  "song-quang": [
-    { slot: "song-quang-basic", youtubeId: "", title: "Sóng, bước sóng và tần số", level: "basic" },
-    { slot: "song-quang-exam", youtubeId: "", title: "Khúc xạ và thấu kính hội tụ", level: "exam" },
-  ],
-  "nhiet-khi": [
-    { slot: "nhiet-khi-basic", youtubeId: "", title: "Nhiệt lượng và nhiệt dung riêng", level: "basic" },
-    { slot: "nhiet-khi-exam", youtubeId: "", title: "Ba quá trình đẳng của chất khí", level: "exam" },
   ],
   "vat-ly": [
     { slot: "vat-ly-basic", youtubeId: "", title: "Rơi tự do và vận tốc theo thời gian", level: "basic" },
@@ -162,6 +150,18 @@ export const scienceLectures: Record<ScienceId, [LectureVideo, LectureVideo]> = 
   "ke-toan": [
     { slot: "ke-toan-basic", youtubeId: "", title: "Tài sản, nợ và vốn chủ sở hữu", level: "basic" },
     { slot: "ke-toan-exam", youtubeId: "", title: "Doanh thu, lợi nhuận và dòng tiền", level: "exam" },
+  ],
+  "dinh-luong": [
+    { slot: "dinh-luong-basic", youtubeId: "", title: "Biến động theo điểm phần trăm", level: "basic" },
+    { slot: "dinh-luong-exam", youtubeId: "", title: "So sánh các kịch bản rủi ro", level: "exam" },
+  ],
+  "thuat-toan": [
+    { slot: "thuat-toan-basic", youtubeId: "", title: "Chi phí của một vòng lặp", level: "basic" },
+    { slot: "thuat-toan-exam", youtubeId: "", title: "Tìm kiếm nhị phân trên dãy đã sắp", level: "exam" },
+  ],
+  "lap-trinh-web": [
+    { slot: "lap-trinh-web-basic", youtubeId: "", title: "Từ tệp HTML đến trang web", level: "basic" },
+    { slot: "lap-trinh-web-exam", youtubeId: "", title: "Đo thời gian chờ và kiểm tra phản hồi", level: "exam" },
   ],
   "may-hoc": [
     { slot: "may-hoc-basic", youtubeId: "", title: "Dữ liệu, ma trận và một mô hình dự đoán", level: "basic" },

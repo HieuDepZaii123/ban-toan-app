@@ -2,28 +2,50 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { PhotoStudio } from "./PhotoStudio.tsx";
+import { fileToCanvas } from "./photo.ts";
 
 vi.mock("../ui/useLang.ts", () => ({ useLang: () => "en" }));
 vi.mock("./photo.ts", async (importOriginal) => ({
   ...await importOriginal<typeof import("./photo.ts")>(),
   toCanvas: () => document.createElement("canvas"),
-  renderCrop: () => null,
+  renderCrop: () => ({ toDataURL: () => "data:image/jpeg;base64,AQ==" }),
+  exportPhoto: () => "data:image/jpeg;base64,AQ==",
+  fileToCanvas: vi.fn(),
 }));
 
 const originalDevices = Object.getOwnPropertyDescriptor(navigator, "mediaDevices");
 const originalHidden = Object.getOwnPropertyDescriptor(document, "hidden");
-function media(torch = true) {
-  const track = { stop: vi.fn(), getCapabilities: () => ({ torch }), applyConstraints: vi.fn(async (_constraints: MediaTrackConstraints) => {}) };
+function media(torch = true, settings: MediaTrackSettings & { torch?: boolean } = {}) {
+  const track = Object.assign(new EventTarget(), {
+    stop: vi.fn(), getCapabilities: () => ({ torch }), getSettings: () => settings,
+    applyConstraints: vi.fn(async (_constraints: MediaTrackConstraints) => {}),
+  });
   const stream = { getTracks: () => [track], getVideoTracks: () => [track] } as unknown as MediaStream;
   return { track, stream };
 }
 function devices(getUserMedia: ReturnType<typeof vi.fn>) {
   Object.defineProperty(navigator, "mediaDevices", { configurable: true, value: {
-    getUserMedia, enumerateDevices: vi.fn(async () => [{ kind: "videoinput" }, { kind: "videoinput" }]),
+    getUserMedia, enumerateDevices: vi.fn(async () => [
+      { kind: "videoinput", deviceId: "rear" }, { kind: "audioinput" }, { kind: "videoinput", deviceId: "front" },
+    ]),
   } });
 }
-function studio() {
-  return render(<PhotoStudio start={{ kind: "camera" }} onDone={vi.fn()} onClose={vi.fn()} />);
+function studio(onDone = vi.fn()) {
+  const view = render(<PhotoStudio start={{ kind: "camera" }} onDone={onDone} onClose={() => view.unmount()} />);
+  return view;
+}
+function chooseFile() {
+  const input = document.querySelector("input[type=file]")!;
+  fireEvent.change(input, { target: { files: [new File(["?"], "photo.jpg", { type: "image/jpeg" })] } });
+}
+async function takePhoto() {
+  const video = await screen.findByLabelText<HTMLVideoElement>("Camera viewfinder");
+  await waitFor(() => expect(video.srcObject).toBeTruthy());
+  Object.defineProperties(video, { videoWidth: { value: 640 }, videoHeight: { value: 480 } });
+  fireEvent.loadedData(video);
+  fireEvent.click(screen.getByRole("button", { name: "Take photo" }));
+  await screen.findByText("Crop");
+  return video;
 }
 beforeEach(() => {
   Object.defineProperty(document, "hidden", { configurable: true, value: false });
@@ -45,10 +67,12 @@ describe("camera lifecycle", () => {
     studio();
     expect(await screen.findByText("Choose a saved picture")).toBeTruthy();
   });
-  test("handles denied permission", async () => {
-    devices(vi.fn().mockRejectedValue(new DOMException("denied", "NotAllowedError")));
+  test.each(["NotAllowedError", "SecurityError"])("handles denied permission (%s)", async (name) => {
+    devices(vi.fn().mockRejectedValue(new DOMException("denied", name)));
     studio();
-    expect(await screen.findByText(/Camera access was refused/)).toBeTruthy();
+    expect(await screen.findByRole("alert")).toHaveTextContent(/Camera access was refused/);
+    expect(screen.getByRole("button", { name: "Retry" })).toHaveFocus();
+    expect(screen.getByRole("button", { name: "Choose a saved picture" })).toBeEnabled();
   });
   test.each(["visibility", "retry"])("recovers after permission is granted (%s)", async (way) => {
     const rear = media();
@@ -86,6 +110,21 @@ describe("camera lifecycle", () => {
     view.unmount();
     expect(rear.track.stop).toHaveBeenCalledTimes(1);
   });
+  test("disconnecting releases every track and offers a new request", async () => {
+    const first = media(), next = media();
+    const other = media();
+    Object.assign(first.stream, { getTracks: () => [first.track, other.track] });
+    devices(vi.fn().mockResolvedValueOnce(first.stream).mockResolvedValueOnce(next.stream));
+    studio();
+    await screen.findByRole("button", { name: "Light" });
+    act(() => { first.track.dispatchEvent(new Event("ended")); });
+    expect(await screen.findByRole("alert")).toHaveTextContent("camera disconnected");
+    expect(first.track.stop).toHaveBeenCalledTimes(1);
+    expect(other.track.stop).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+    const video = await screen.findByLabelText<HTMLVideoElement>("Camera viewfinder");
+    await waitFor(() => expect(video.srcObject).toBe(next.stream));
+  });
   test("discards a late stream after resuming the page without replacing the live preview", async () => {
     const stale = media(), current = media();
     let resolve!: (stream: MediaStream) => void;
@@ -104,18 +143,82 @@ describe("camera lifecycle", () => {
     view.unmount();
     expect(current.track.stop).toHaveBeenCalledTimes(1);
   });
-  test("switches facing mode, stops the old stream and releases the new one on close", async () => {
-    const rear = media(), front = media(false);
-    const get = vi.fn().mockResolvedValueOnce(rear.stream).mockResolvedValueOnce(front.stream);
+  test("switches rear to front and back, stopping the previous stream each time", async () => {
+    const rear = media(), front = media(false), again = media();
+    const get = vi.fn().mockResolvedValueOnce(rear.stream).mockResolvedValueOnce(front.stream).mockResolvedValueOnce(again.stream);
     devices(get);
     const view = studio();
     fireEvent.click(await screen.findByRole("button", { name: "Switch" }));
     await waitFor(() => expect(get).toHaveBeenCalledTimes(2));
     expect(get.mock.calls[1]?.[0].video.facingMode.ideal).toBe("user");
     expect(rear.track.stop).toHaveBeenCalledTimes(1);
-    await waitFor(() => expect(screen.queryByRole("button", { name: "Light" })).toBeNull());
-    view.unmount();
+    const back = await screen.findByRole("button", { name: "Switch" });
+    expect(screen.queryByRole("button", { name: "Light" })).toBeNull();
+    fireEvent.click(back);
+    await screen.findByRole("button", { name: "Light" });
+    expect(get.mock.calls[2]?.[0].video.facingMode.ideal).toBe("environment");
     expect(front.track.stop).toHaveBeenCalledTimes(1);
+    view.unmount();
+    expect(again.track.stop).toHaveBeenCalledTimes(1);
+  });
+  test("switches twice from the actual lens, even if the browser opened the front camera first", async () => {
+    const front = media(false, { facingMode: "user", deviceId: "front" });
+    const rear = media(true, { facingMode: "environment", deviceId: "rear" });
+    const again = media(false, { facingMode: "user", deviceId: "front" });
+    const get = vi.fn().mockResolvedValueOnce(front.stream).mockResolvedValueOnce(rear.stream).mockResolvedValueOnce(again.stream);
+    devices(get);
+    studio();
+    const switchButton = await screen.findByRole("button", { name: "Switch" });
+    expect(screen.getByLabelText("Camera viewfinder")).toHaveClass("is-mirror");
+    fireEvent.click(switchButton);
+    await screen.findByRole("button", { name: "Light" });
+    expect(get.mock.calls[1]?.[0].video.facingMode.ideal).toBe("environment");
+    expect(front.track.stop).toHaveBeenCalledTimes(1);
+    expect(screen.getByLabelText("Camera viewfinder")).not.toHaveClass("is-mirror");
+    fireEvent.click(await screen.findByRole("button", { name: "Switch" }));
+    await screen.findByRole("button", { name: "Switch" });
+    expect(get.mock.calls[2]?.[0].video.facingMode.ideal).toBe("user");
+    expect(rear.track.stop).toHaveBeenCalledTimes(1);
+    expect(screen.getByLabelText("Camera viewfinder")).toHaveClass("is-mirror");
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    expect(again.track.stop).toHaveBeenCalledTimes(1);
+  });
+  test("asks for a different webcam and does not mirror an unchanged device", async () => {
+    const rear = media(false, { deviceId: "rear" }), same = media(false, { deviceId: "rear" });
+    const get = vi.fn().mockResolvedValueOnce(rear.stream).mockResolvedValueOnce(same.stream);
+    devices(get);
+    studio();
+    fireEvent.click(await screen.findByRole("button", { name: "Switch" }));
+    await screen.findByText(/still facing the same way/);
+    expect(get.mock.calls[1]?.[0].video.deviceId.ideal).toBe("front");
+    expect(screen.getByLabelText("Camera viewfinder")).not.toHaveClass("is-mirror");
+    expect(same.track.stop).not.toHaveBeenCalled();
+  });
+  test("a missing capabilities API leaves a usable camera without light controls", async () => {
+    const rear = media();
+    rear.track.getCapabilities = () => { throw new Error("unavailable"); };
+    devices(vi.fn().mockResolvedValue(rear.stream));
+    studio();
+    await screen.findByRole("button", { name: "Switch" });
+    expect(screen.queryByRole("button", { name: "Light" })).toBeNull();
+    fireEvent.loadedData(screen.getByLabelText("Camera viewfinder"));
+    expect(screen.getByRole("button", { name: "Take photo" })).toBeEnabled();
+  });
+  test.each(["rejected", "ignored"])("reports when a torch request is %s and supports another try", async (result) => {
+    const settings = { torch: false };
+    const rear = media(true, settings);
+    if (result === "rejected") rear.track.applyConstraints.mockRejectedValueOnce(new Error("busy"));
+    devices(vi.fn().mockResolvedValue(rear.stream));
+    studio();
+    const light = await screen.findByRole("button", { name: "Light" });
+    fireEvent.click(light);
+    expect(await screen.findByRole("alert")).toHaveTextContent("Could not change the light");
+    expect(light).toHaveAttribute("aria-pressed", "false");
+    expect(light).toBeEnabled();
+    rear.track.applyConstraints.mockImplementationOnce(async () => { settings.torch = true; });
+    fireEvent.click(light);
+    await waitFor(() => expect(light).toHaveAttribute("aria-pressed", "true"));
+    expect(screen.queryByRole("alert")).toBeNull();
   });
   test("applies torch constraints and ignores stale completion after switching", async () => {
     const rear = media(), front = media();
@@ -123,7 +226,11 @@ describe("camera lifecycle", () => {
     rear.track.applyConstraints.mockImplementation(() => new Promise<void>(r => { resolve = r; }));
     devices(vi.fn().mockResolvedValueOnce(rear.stream).mockResolvedValueOnce(front.stream));
     studio();
-    fireEvent.click(await screen.findByRole("button", { name: "Light" }));
+    const light = await screen.findByRole("button", { name: "Light" });
+    fireEvent.click(light);
+    expect(light).toBeDisabled();
+    fireEvent.click(light);
+    expect(rear.track.applyConstraints).toHaveBeenCalledTimes(1);
     await waitFor(() => expect(rear.track.applyConstraints).toHaveBeenCalledWith({ advanced: [{ torch: true }] }));
     fireEvent.click(await screen.findByRole("button", { name: "Switch" }));
     await act(async () => { resolve(); });
@@ -157,14 +264,14 @@ describe("camera lifecycle", () => {
       expect(rear.track.stop).toHaveBeenCalledTimes(1);
     } finally { vi.useRealTimers(); }
   });
-  test("stops a stream returned after unmount", async () => {
+  test("stops a stream returned after closing while permission is pending", async () => {
     const late = media();
     let resolve!: (stream: MediaStream) => void;
     const get = vi.fn(() => new Promise<MediaStream>(r => { resolve = r; }));
     devices(get);
-    const view = studio();
+    studio();
     await waitFor(() => expect(get).toHaveBeenCalled());
-    view.unmount();
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
     await act(async () => { resolve(late.stream); });
     expect(late.track.stop).toHaveBeenCalledTimes(1);
   });
@@ -177,15 +284,63 @@ describe("camera lifecycle", () => {
     fireEvent(document, new Event("visibilitychange"));
     await waitFor(() => expect(rear.track.stop).toHaveBeenCalledTimes(1));
   });
-  test("releases camera after taking a photo", async () => {
-    const rear = media();
-    devices(vi.fn().mockResolvedValue(rear.stream));
+  test("releases the camera before decoding a broken file and lets the user reopen it", async () => {
+    const rear = media(), next = media();
+    devices(vi.fn().mockResolvedValueOnce(rear.stream).mockResolvedValueOnce(next.stream));
+    let resolve!: (value: null) => void;
+    vi.mocked(fileToCanvas).mockImplementationOnce(() => new Promise(done => { resolve = done; }));
     studio();
-    const video = await screen.findByLabelText("Camera viewfinder");
     await screen.findByRole("button", { name: "Light" });
-    Object.defineProperties(video, { videoWidth: { value: 640 }, videoHeight: { value: 480 } });
-    fireEvent.loadedData(video);
-    fireEvent.click(screen.getByRole("button", { name: "Take photo" }));
-    await waitFor(() => expect(rear.track.stop).toHaveBeenCalledTimes(1));
+    chooseFile();
+    expect(rear.track.stop).toHaveBeenCalledTimes(1);
+    await act(async () => { resolve(null); });
+    expect(screen.getByRole("alert")).toHaveTextContent("could not be read");
+    fireEvent.click(screen.getByRole("button", { name: "Open camera" }));
+    await screen.findByRole("button", { name: "Light" });
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+  test("can crop a saved photo after permission denial and keep it if its replacement fails", async () => {
+    const get = vi.fn().mockRejectedValue(new DOMException("denied", "NotAllowedError"));
+    devices(get);
+    vi.mocked(fileToCanvas).mockResolvedValueOnce(document.createElement("canvas")).mockResolvedValueOnce(null);
+    studio();
+    fireEvent.click(await screen.findByRole("button", { name: "Choose a saved picture" }));
+    chooseFile();
+    const keep = await screen.findByRole("button", { name: "Use this photo" });
+    expect(keep).toBeEnabled();
+    fireEvent.click(screen.getByRole("button", { name: "Choose another" }));
+    chooseFile();
+    expect(keep).toBeDisabled();
+    expect(await screen.findByRole("alert")).toHaveTextContent("previous photo is still here");
+    expect(keep).toBeEnabled();
+    expect(get).toHaveBeenCalledTimes(1);
+  });
+  test("releases the camera on capture, starts fresh on retake and releases again on close", async () => {
+    const first = media(), second = media();
+    devices(vi.fn().mockResolvedValueOnce(first.stream).mockResolvedValueOnce(second.stream));
+    studio();
+    const light = await screen.findByRole("button", { name: "Light" });
+    fireEvent.click(light);
+    await waitFor(() => expect(light).toHaveAttribute("aria-pressed", "true"));
+    const video = await takePhoto();
+    expect(video.srcObject).toBeNull();
+    expect(first.track.stop).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByRole("button", { name: "Retake" }));
+    expect(await screen.findByRole("button", { name: "Light" })).toHaveAttribute("aria-pressed", "false");
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    expect(second.track.stop).toHaveBeenCalledTimes(1);
+  });
+  test("does not attach a photo after the crop editor was closed", async () => {
+    const onDone = vi.fn();
+    devices(vi.fn().mockResolvedValue(media().stream));
+    studio(onDone);
+    await takePhoto();
+    vi.useFakeTimers();
+    try {
+      fireEvent.click(screen.getByRole("button", { name: "Use this photo" }));
+      fireEvent.click(screen.getByRole("button", { name: "Close" }));
+      act(() => { vi.advanceTimersByTime(100); });
+      expect(onDone).not.toHaveBeenCalled();
+    } finally { vi.useRealTimers(); }
   });
 });

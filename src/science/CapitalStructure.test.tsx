@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { expect, test } from "vitest";
 import { setLang } from "../lib/store.ts";
 import { ScienceStudy } from "./ScienceStudy.tsx";
@@ -11,7 +11,7 @@ test.each(["vi", "en"] as const)("MM lessons and worked returns (%s)", lang => {
   const wacc = (cost * equity + 40 * 0.05 * 0.75) / 110;
   const results = ["11%", "15%", (cost * 100).toFixed(2).replace(".", lang === "vi" ? "," : ".") + "%"];
   expect(wacc).toBeCloseTo(0.10);
-  const tabs = screen.getAllByRole("tab");
+  const tabs = within(screen.getByRole("tablist", { name: lang === "vi" ? "Mức bài" : "Lesson level" })).getAllByRole("tab");
   expect(tabs).toHaveLength(3);
   tabs.forEach((tab, i) => {
     fireEvent.click(tab);

@@ -1,5 +1,7 @@
 # Đánh giá vòng 1: 100 người đóng vai các thành phần xã hội
 
+Bản lưu lịch sử từ PR #29. Các điểm dưới đây do tác tử AI đóng vai người đánh giá trên phiên bản lúc đó.
+
 | Chỉ số | Giá trị |
 |---|---|
 | Số bài hợp lệ | 100/100 |

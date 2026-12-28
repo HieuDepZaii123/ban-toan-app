@@ -1,3 +1,5 @@
+import { ConceptPractice } from "../ui/ConceptPractice.tsx";
+import { useFinancePractice } from "./useFinancePractice.ts";
 import { useState } from "react";
 import { MathText } from "../ui/MathText.tsx";
 import { useLang } from "../ui/useLang.ts";
@@ -9,6 +11,7 @@ function normalize(text: string) {
 
 export function FinanceFormulas() {
   const vi = useLang() === "vi";
+  const { bank, onToggle } = useFinancePractice("formulas");
   const [query, setQuery] = useState("");
   const key = normalize(query);
   const matches = financeFormulas.map(({ title, items }) => ({
@@ -18,7 +21,7 @@ export function FinanceFormulas() {
   }));
   const count = matches.reduce((n, group) => n + group.items.length, 0);
   return (
-    <details style={{ marginBlock: "1rem" }}>
+    <details onToggle={onToggle} style={{ marginBlock: "1rem" }}>
       <summary style={{ cursor: "pointer", fontWeight: 600 }}>
         {vi ? "Sổ công thức tài chính và kế toán" : "Finance and accounting formula book"}
       </summary>
@@ -50,6 +53,7 @@ export function FinanceFormulas() {
                 <p style={{ margin: "0.25rem 0" }}><strong>{vi ? "Cách đọc cho đúng" : "How to read it"}.</strong> {item.read[vi ? 0 : 1]}</p>
                 <p style={{ margin: "0.25rem 0" }}><strong>{vi ? "Ví dụ" : "Example"}.</strong> {item.example[vi ? 0 : 1]}</p>
               </div>
+              <ConceptPractice name={item.name[vi ? 0 : 1]} exercise={bank?.[item.name[0]]} />
             </article>
           ))}
         </section>

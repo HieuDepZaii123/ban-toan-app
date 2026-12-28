@@ -8,7 +8,10 @@ import type { EnDict } from "./en.ts";
 const gradeLoaders: Record<number, () => Promise<{ default: EnDict }>> = {
   1: () => import("./grades/grade-1.json"),
   2: () => import("./grades/grade-2.json"),
-  3: () => import("./grades/grade-3.json"),
+  3: async () => {
+    const [core, extra] = await Promise.all([import("./grades/grade-3.json"), import("./supplements/grade-3.json")]);
+    return { default: { ...extra.default, ...core.default } };
+  },
   4: () => import("./grades/grade-4.json"),
   5: () => import("./grades/grade-5.json"),
   6: () => import("./grades/grade-6.json"),
@@ -35,10 +38,11 @@ const knowledgeLoaders: Record<string, () => Promise<{ default: EnDict }>> = {
   triangle: () => import("./knowledge/triangle.json"),
   combo: () => import("./knowledge/combo.json"),
   probability: () => import("./knowledge/probability.json"),
+  distributions: () => import("./knowledge/distributions.json"),
   "thong-ke": () => import("./knowledge/thong-ke.json"),
-  "linear-algebra": () => import("./knowledge-university/linear-algebra.json"),
-  "calculus-advanced": () => import("./knowledge-university/calculus-advanced.json"),
-  "probability-advanced": () => import("./knowledge-university/probability-advanced.json"),
+  "linear-algebra": () => import("./knowledge/linear-algebra.json"),
+  "calculus-advanced": () => import("./knowledge/calculus-advanced.json"),
+  "probability-advanced": () => import("./knowledge/probability-advanced.json"),
   optimization: () => import("./knowledge-university/optimization.json"),
   "stochastic-calculus": () => import("./knowledge-university/stochastic-calculus.json"),
 };

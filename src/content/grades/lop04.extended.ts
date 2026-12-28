@@ -176,7 +176,7 @@ const lop04Base: GradeBook = {
         },
       ),
       bai(
-        "tong-hieu",
+        "tong-hieu-4",
         "Tìm hai số khi biết tổng và hiệu",
         R`Biết tổng và hiệu của hai số thì số lớn bằng tổng cộng hiệu, rồi chia $2$. Số bé bằng tổng trừ hiệu, rồi chia $2$.`,
         [vd(
@@ -287,7 +287,10 @@ const lop04Base: GradeBook = {
 export const lop04: GradeBook = extendBook(source, {
   ...lop04Base,
   chapters: [
-    ...lop04Base.chapters.flatMap((c) => c.id === "thong-ke-4" ? [{ ...c, lessons: [lop4KiemDem, ...c.lessons] }]
+    ...lop04Base.chapters.flatMap((c) => c.id === "thong-ke-4" ? [
+      chuong("du-lieu-4", "Kiểm đếm và biểu đồ cột", [lop4KiemDem, c.lessons.find(l => l.id === "bieu-do-cot-4")!], "Tallies and bar charts"),
+      { ...c, title: "Trung bình cộng", titleEn: "Averages", lessons: c.lessons.filter(l => l.id !== "bieu-do-cot-4") },
+    ]
       : c.id === "bon-phep-tinh" ? [c, lop4ChiaHet, lop4BieuThucChu] : [c]),
     lop4HinhBinhHanh,
   ],

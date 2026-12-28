@@ -18,7 +18,7 @@ function walk(dir: string, out: string[]): void {
   for (const name of readdirSync(dir)) {
     const path = `${dir}/${name}`;
     if (statSync(path).isDirectory()) walk(path, out);
-    else if (/\.ts$/.test(name) && !/(types|index|depth|loadTopic|load)\.ts$/.test(name)) out.push(path);
+    else if (/\.ts$/.test(name) && !/\.(test|spec)\.ts$/.test(name) && !/(types|index|depth|loadTopic|load)\.ts$/.test(name)) out.push(path);
   }
 }
 
@@ -36,7 +36,7 @@ function collect(value: unknown, vi: string[], en: string[], seen: Set<unknown>,
 }
 
 function levelOf(file: string): Level {
-  if (/lop0[1-5](?:\.extended)?\.ts$|tieuHoc\.ts$|kidVoice\.ts$|secondKids\.ts$|lopExtraPrimary\.ts$|lopNew0[1-5]\.ts$|newG46\.ts$|newLower\.ts$/.test(file)) return "primary";
+  if (/lop0[1-5](?:\.extended)?\.ts$|tieuHoc\.ts$|kidVoice\.ts$|secondKids\.ts$|lopExtraPrimary\.ts$|lopNew0[1-5]\.ts$|insights\/primary\.ts$|newG46\.ts$|newLower\.ts$/.test(file)) return "primary";
   return "upper";
 }
 
@@ -51,7 +51,31 @@ export async function loadSources(root: string): Promise<Source[]> {
     const mod: unknown = await import(pathToFileURL(path).href);
     const strings: string[] = [];
     const english: string[] = [];
-    collect(mod, strings, english, new Set());
+    // These records contain non-display calculation strings or raw TeX wrapped by InsightCard.
+    if (file.endsWith("/grades/applications.ts")) {
+      const rows = (mod as typeof import("../src/content/grades/applications.ts")).applications;
+      const primary: string[] = [];
+      for (const [id, row] of Object.entries(rows)) {
+        collect(row, /^[1-5]\//.test(id) ? primary : strings, english, new Set());
+      }
+      sources.push({ file, level: "primary", allowTimes: false, combo: false, prose: true, strings: [...new Set(primary)], english: [] });
+    } else if (file.endsWith("/grades/realWorld.ts")) {
+      const rows = (mod as typeof import("../src/content/grades/realWorld.ts")).realWorldRows;
+      for (const row of Object.values(rows)) collect(row.slice(0, 3), strings, english, new Set());
+    } else if (/\/insights\/(primary|middle|high)\.ts$/.test(file)) {
+      const collections = mod as Record<string, Record<string, import("../src/content/insights/types.ts").Insight>>;
+      for (const items of Object.values(collections)) {
+        for (const item of Object.values(items)) {
+          for (const row of [item.idea, item.question, item.hint, item.takeaway]) {
+            strings.push(row[0]);
+            english.push(row[1]);
+          }
+          for (const tex of [item.example, ...item.choices, ...item.steps]) strings.push("$" + tex + "$");
+        }
+      }
+    } else {
+      collect(mod, strings, english, new Set());
+    }
     const vi = new Set(strings);
     sources.push({
       file, level: levelOf(file), allowTimes: TIMES_OK.test(file), combo: COMBO_FILES.test(file), prose: !BLURBS.test(file),

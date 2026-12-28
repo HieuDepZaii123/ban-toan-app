@@ -254,9 +254,24 @@ const hook = await post("/api/premium/bank", { content: `CK ${code} tien hoc`, a
 assert(hook.status === 400 && hook.json.error === "amount", "bank amount mismatch");
 const unauth = await post("/api/premium/bank", { content: code, amount: 49000, transactionId: "tx-2" }, { "x-bank-secret": "nope" });
 assert(unauth.status === 401, "bank secret rejected");
-const sepay = await post("/api/premium/bank", { content: code, transferAmount: 49000, id: "tx-3" }, { authorization: "Apikey hook-secret" });
-assert(sepay.status === 200 && sepay.json.applied === true, "SePay-shaped webhook applies");
-const replay = await post("/api/premium/bank", { description: code, amount: 49000, id: "tx-3" }, { "x-bank-secret": "hook-secret" });
+const sepayBase = { gateway: "Vietcombank", transactionDate: "2026-12-26 08:00:00", accountNumber: "0000000000", subAccount: null, code: null, transferType: "in", description: "", accumulated: 0, referenceCode: "FT1" };
+const sepayOut = await post("/api/premium/bank", { ...sepayBase, content: code, transferAmount: 49000, transferType: "out", id: 901 }, { authorization: "Apikey hook-secret" });
+assert(sepayOut.status === 200 && JSON.stringify(sepayOut.json) === '{"success":true}', "SePay money going out is acknowledged");
+const sepayOther = await post("/api/premium/bank", { ...sepayBase, accountNumber: "999888777", content: code, transferAmount: 49000, id: 902 }, { authorization: "Apikey hook-secret" });
+assert(JSON.stringify(sepayOther.json) === '{"success":true}', "SePay transfer to another linked account is acknowledged");
+const sepayStranger = await post("/api/premium/bank", { ...sepayBase, content: "chuyen tien an trua", transferAmount: 50000, id: 903 }, { authorization: "Apikey hook-secret" });
+assert(sepayStranger.status === 200 && sepayStranger.json.success === true, "SePay unrelated incoming transfer is acknowledged");
+assert((await get(`/api/premium/status?orderId=${tampered.json.orderId}`)).json.status === "pending", "ignored SePay notices do not pay");
+const sepayShort = await post("/api/premium/bank", { ...sepayBase, content: code, transferAmount: 1000, id: 904 }, { authorization: "Apikey hook-secret" });
+assert(sepayShort.status === 200 && sepayShort.json.success === false && sepayShort.json.error === "amount", "SePay wrong amount stays a failed delivery");
+const sepayBadKey = await post("/api/premium/bank", { ...sepayBase, content: code, transferAmount: 49000, id: 905 }, { authorization: "Apikey nope" });
+assert(sepayBadKey.status === 401, "SePay wrong API key rejected");
+const sepay = await post("/api/premium/bank", { ...sepayBase, content: `IBFT ${code} tien hoc`, transferAmount: 49000, id: 3 }, { authorization: "Apikey hook-secret" });
+assert(sepay.status === 200 && JSON.stringify(sepay.json) === '{"success":true}', "SePay webhook applies and answers exactly {success:true}");
+assert((await get(`/api/premium/status?orderId=${tampered.json.orderId}`)).json.status === "paid", "SePay notice pays the order");
+const sepayAgain = await post("/api/premium/bank", { ...sepayBase, content: code, transferAmount: 49000, id: 3 }, { authorization: "Apikey hook-secret" });
+assert(JSON.stringify(sepayAgain.json) === '{"success":true}', "SePay retry is acknowledged");
+const replay = await post("/api/premium/bank", { description: code, amount: 49000, id: "3" }, { "x-bank-secret": "hook-secret" });
 assert(replay.status === 200 && replay.json.applied === false, "bank replay does not grant twice");
 
 const anchor = clock;

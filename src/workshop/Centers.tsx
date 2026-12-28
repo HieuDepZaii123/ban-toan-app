@@ -1,5 +1,6 @@
 ﻿import { useState } from "react";
 import { useLang } from "../ui/useLang.ts";
+import { StudyButton, polygonStudy } from "./FigureStudy.tsx";
 import { midpoint, foot, type Pt } from "./plane.ts";
 import { construction, distance, grade } from "./triangleCenters.ts";
 
@@ -51,6 +52,7 @@ export function Centers({ explore = false }: { explore?: boolean }) {
             )
           : t("Dựng tâm tam giác", "Construct a triangle center")}
       </h2>
+      <StudyButton data={polygonStudy("△ABC",vertex,vi)}/>
       {!explore && (
         <div className="read-switch">
           {titles.map((s, i) => (

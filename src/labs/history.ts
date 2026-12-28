@@ -1,6 +1,10 @@
 export type Params = Record<string, number>;
 
-export const sig = (p: Params): string => Object.keys(p).sort().map((k) => `${k}=${p[k] ?? 0}`).join("&");
+export const sig = (p: Params): string =>
+  Object.keys(p)
+    .sort()
+    .map((k) => `${k}=${p[k] ?? 0}`)
+    .join("&");
 
 /** Undo and redo for lab settings. `now` is the last settled state; `record` is called when the person stops dragging. */
 export class History {

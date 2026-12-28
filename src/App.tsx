@@ -7,14 +7,12 @@ import { routePath } from "./lib/langPath.ts";
 import { A, RouteProvider } from "./lib/route.tsx";
 import { PageFrame } from "./ui/PageFrame.tsx";
 import { useRoute } from "./lib/useRoute.ts";
-import { setLang, setTheme, useSlice } from "./lib/store.ts";
+import { setTheme, useSlice } from "./lib/store.ts";
 import { t } from "./lib/text.ts";
 import { StudyPlayer } from "./study/StudyPlayer.tsx";
 import { useScrollDirection } from "./ui/scrollDirection.ts";
 import { Atmosphere } from "./ui/Atmosphere.tsx";
-import { Dock } from "./ui/Dock.tsx";
 import { StudyClock } from "./ui/StudyClock.tsx";
-import { applyPrefs } from "./ui/prefs.ts";
 import { RightMenu } from "./ui/RightMenu.tsx";
 import { effectiveTheme, hasThemeMode, readThemeMode, writeThemeMode } from "./ui/themeMode.ts";
 import { SiteHeader } from "./ui/SiteHeader.tsx";
@@ -29,11 +27,14 @@ const PolicyPage = lazy(() => import("./pages/PolicyPage.tsx").then((mod) => ({ 
 const ScienceDesk = lazy(() => import("./science/ScienceDesk.tsx").then((mod) => ({ default: mod.ScienceDesk })));
 const GradeDesk = lazy(() => import("./grades/GradeDesk.tsx").then((mod) => ({ default: mod.GradeDesk })));
 const FormulaPage = lazy(() => import("./pages/FormulaPage.tsx").then((mod) => ({ default: mod.FormulaPage })));
+const QuantPage = lazy(() => import("./pages/QuantPage.tsx"));
 const AssessPage = lazy(() => import("./pages/AssessPage.tsx").then((mod) => ({ default: mod.AssessPage })));
 const WorkshopPage = lazy(() => import("./pages/WorkshopPage.tsx").then((mod) => ({ default: mod.WorkshopPage })));
 const DrillPage = lazy(() => import("./pages/DrillPage.tsx").then((mod) => ({ default: mod.DrillPage })));
 const MissPage = lazy(() => import("./pages/MissPage.tsx").then((mod) => ({ default: mod.MissPage })));
 const ReferPage = lazy(() => import("./pages/ReferPage.tsx").then((mod) => ({ default: mod.ReferPage })));
+const UnsubscribePage = lazy(() => import("./pages/UnsubscribePage.tsx").then((mod) => ({ default: mod.UnsubscribePage })));
+const Blog = lazy(() => import("./blog/Blog.tsx"));
 const AboutPage = lazy(() => import("./pages/AboutPage.tsx").then((mod) => ({ default: mod.AboutPage })));
 const ResearchIdeasPage = lazy(() => import("./pages/ResearchIdeasPage.tsx").then((mod) => ({ default: mod.ResearchIdeasPage })));
 const DataPage = lazy(() => import("./pages/DataPage.tsx").then((mod) => ({ default: mod.DataPage })));
@@ -49,29 +50,19 @@ const GradePracticePage = lazy(() => import("./pages/GradePracticePage.tsx").the
 const LabsHub = lazy(() => import("./pages/LabsHub.tsx").then((mod) => ({ default: mod.LabsHub })));
 const ThinkHub = lazy(() => import("./pages/ThinkHub.tsx").then((mod) => ({ default: mod.ThinkHub })));
 const CalcPage = lazy(() => import("./pages/CalcPage.tsx").then((mod) => ({ default: mod.CalcPage })));
+const ClassroomPage = lazy(() => import("./pages/ClassroomPage.tsx").then((mod) => ({ default: mod.ClassroomPage })));
+const AssignmentPage = lazy(() => import("./pages/AssignmentPage.tsx").then((mod) => ({ default: mod.AssignmentPage })));
+const TodayPage = lazy(() => import("./pages/TodayPage.tsx").then((mod) => ({ default: mod.TodayPage })));
 const ProgressReportPage = lazy(() => import("./pages/ProgressReportPage.tsx").then((mod) => ({ default: mod.ProgressReportPage })));
 
 export default function App() {
   useScrollDirection();
-  useEffect(() => {
-    captureReferral();
-    applyPrefs();
-    try {
-      // index.html ghi "en" ở lần mở đầu tiên trên trình duyệt không đặt tiếng Việt.
-      if (localStorage.getItem("bt-lang-auto") === "en") {
-        localStorage.setItem("bt-lang-auto", "done");
-        setLang("en");
-      }
-    } catch {
-      /* giữ tiếng Việt */
-    }
-  }, []);
+  useEffect(() => { captureReferral(); }, []);
   return (
     <RouteProvider>
       <Atmosphere />
       <ThemeBridge />
       <Guarded />
-      <Dock />
       <StudyPlayer />
       <ChatEntry />
       <RightMenu />
@@ -83,8 +74,12 @@ export default function App() {
 function Guarded() {
   const { path } = useRoute();
   const lang = useLang();
+  // Preserve the order in the economics lesson and the current drawings and
+  // practice answers in the workshop while changing editions.
+  const page = routePath(path);
+  const pageKey = page === "/khoa-hoc/kinh-te" || page === "/xuong-hinh" ? page : path;
   return (
-    <Boundary key={path}>
+    <Boundary key={pageKey}>
       <Suspense fallback={<PageLoading label={t(lang, "Đang mở trang…", "Opening this page…")} />}>
         <Shell />
       </Suspense>
@@ -126,18 +121,22 @@ function Shell() {
   useEffect(clearChunkRetryOnNavigation, [path]);
   const route = routePath(path);
   if (route.startsWith("/t/")) return <TopicDesk id={topicId(route)} />;
+  if (route === "/hom-nay") return <TodayPage />;
+  if (route === "/lop-hoc") return <ClassroomPage />;
+  if (route === "/lam-bai") return <AssignmentPage />;
   if (route === "/nang-cap") return <Upgrade />;
   if (route === "/chinh-sach") return <PolicyPage />;
   if (route === "/thi-thu") return <ExamPage />;
   if (route === "/cham-bai") return <CheckPage />;
-  if (route === "/thi-nghiem") return <LabsHub />;
-  if (route === "/tu-duy") return <ThinkHub />;
   if (route === "/du-lieu") return <DataPage />;
   if (route === "/phu-huynh") return <ParentPage />;
   if (route === "/bao-cao") return <ReportPage />;
   if (route === "/on-loi-sai") return <ReviewPage />;
   if (route === "/tai-lieu" || route.startsWith("/tai-lieu/")) return <StudyPackPage path={route} />;
   if (route === "/so-cong-thuc") return <FormulaPage />;
+  if (route === "/phan-tich-dinh-luong") return <QuantPage />;
+  if (route === "/thi-nghiem") return <LabsHub />;
+  if (route === "/tu-duy") return <ThinkHub />;
   if (route === "/danh-gia") return <AssessPage />;
   if (route === "/xuong-hinh") return <WorkshopPage />;
   if (route === "/luyen") return <DrillPage />;
@@ -145,6 +144,8 @@ function Shell() {
   if (route === "/so-loi") return <MissPage />;
   if (route === "/gioi-thieu") return <AboutPage />;
   if (route === "/gioi-thieu-ban-be") return <ReferPage />;
+  if (route === "/huy-nhan-tin") return <UnsubscribePage />;
+  if (route === "/blog") return <Blog />;
   if (route === "/nghien-cuu") return <ResearchIdeasPage />;
   if (route === "/tim-kiem") return <SearchPage />;
   if (route === "/soan-tai-lieu") return <DocPage />;
@@ -156,7 +157,7 @@ function Shell() {
   if (route === "/luyen-thpt") return <ThptPracticePage />;
   if (route === "/en/luyen-thpt") return <ThptPracticePage />;
   if (route === "/khoa-hoc" || route.startsWith("/khoa-hoc/")) return <ScienceDesk path={route} />;
-  if (route === "/dai-hoc") return <UniversityPage />;
+  if (route === "/dai-hoc" || route.startsWith("/dai-hoc/")) return <UniversityPage path={route} />;
   if (route === "/kien-thuc" || route.startsWith("/kien-thuc/")) return <GradeDesk />;
   if (route === "/" || route === "") return <HomeDesk />;
   return <NotFound />;

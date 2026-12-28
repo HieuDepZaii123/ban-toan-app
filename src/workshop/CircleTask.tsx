@@ -1,5 +1,6 @@
 ﻿import { useState } from "react";
 import { useLang } from "../ui/useLang.ts";
+import { StudyButton, polygonStudy, diskStudy } from "./FigureStudy.tsx";
 import { midpoint, intersectLines, type Pt } from "./plane.ts";
 
 export function CircleTask() {
@@ -46,6 +47,8 @@ export function CircleTask() {
           "Construct the circumcircle of ABC",
         )}
       </h2>
+      <StudyButton data={polygonStudy("△ABC",[a,b,c],vi)}/>
+      {done && equal && <StudyButton data={diskStudy(t("Ngoại tiếp","Circumcircle"),distance(a))}/>}
       <p>
         {t(
           "Chọn hai đường, lấy giao điểm rồi dùng compa. Dịch C để thử lại.",

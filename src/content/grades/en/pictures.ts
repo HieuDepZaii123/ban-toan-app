@@ -3,6 +3,21 @@ import type { Picture } from "../pictures.ts";
 import { pictureTextEnNew } from "../picturesNew.ts";
 
 const pictureTextEnBase: Record<string, string> = {
+  "Hai số hạng 26 845 và 15 736.": "The addends are 26,845 and 15,736.",
+  "Một phần 24 và ba phần 6.": "One part of 24 and three parts of 6.",
+  "Ba nhóm bằng nhau, mỗi nhóm 12 345.": "Three equal groups of 12,345.",
+  "Đồng hồ chỉ tám giờ mười phút khi bắt đầu đọc sách.": "The clock shows 8:10 at the start of reading time.",
+  "Hình chữ nhật có bốn góc vuông.": "A rectangle has four right angles.",
+  "Hai túi gạo nặng 2 000 gam và 500 gam.": "The bags of rice weigh 2,000 grams and 500 grams.",
+  "Có 1 000 mililít nước, rót ra 200 mililít.": "There are 1,000 millilitres of water and 200 are poured out.",
+  "Hai số hạng 125 và 234.": "The addends are 125 and 234.",
+  "Lấy 456 trừ đi 123.": "Subtract 123 from 456.",
+  "Lan có 80 tem, Mai có 35 tem.": "Lan has 80 stamps and Mai has 35.",
+  "Giỏ có 48 quả cam, đã bán 16 quả.": "The basket held 48 oranges and 16 were sold.",
+  "Vở giá 6 nghìn, bút giá 4 nghìn, trả bằng tờ 20 nghìn đồng.": "The notebook costs 6 thousand dong and the pen 4 thousand. A 20 thousand dong note is used.",
+  "Có 120 quyển sách, thêm 30 rồi cho mượn 40 quyển.": "There are 120 books, 30 arrive and 40 are lent out.",
+  "Tổ một trồng 12 cây, tổ hai trồng 16 cây.": "Team one planted 12 trees and team two planted 16 trees.",
+  "Lớp A đọc 36 quyển sách, lớp B đọc 24 quyển.": "Class A read 36 books and class B read 24.",
   "Bốn thẻ số không và một thẻ số một.": "Four zero cards and one one card.",
   "Ba phiếu xanh và hai phiếu vàng.": "Three blue votes and two yellow votes.",
   "Sáu thẻ chia thành bốn thẻ còn lại và hai thẻ đã đổi.": "Six tickets split into four kept and two spent.",

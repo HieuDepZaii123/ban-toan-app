@@ -119,7 +119,7 @@ test("preserves a keyboard construction across tabs and restores solid edits", a
   fireEvent.click(button("Move here"));
   expect(screen.getByText("A (96, 72)")).toBeVisible();
 
-  fireEvent.click(button("Solids"));
+  fireEvent.click(button("Dimensions and volume"));
   expect(await screen.findByRole("button",{name:"Undo"},{timeout:3000})).toBeDisabled();
   fireEvent.click(button("Prism"));
   const a = screen.getByLabelText("Thanh a");
@@ -139,11 +139,11 @@ test("preserves a keyboard construction across tabs and restores solid edits", a
   fireEvent.change(a, { target: { value: "4" } });
   expect(button("Redo")).toBeDisabled();
   fireEvent.click(button("Slice and unfold polyhedra"));
-  fireEvent.click(button("Construct"));
+  fireEvent.click(button("Plane"));
   expect(button("Plane")).toHaveAttribute("aria-pressed", "true");
-  fireEvent.click(button("Solids"));
+  fireEvent.click(button("Slice and unfold polyhedra"));
   expect(button("Slice and unfold polyhedra")).toHaveAttribute("aria-pressed", "true");
-  fireEvent.click(button("Construct"));
+  fireEvent.click(button("Plane"));
   expect(screen.getByText("A (96, 72)")).toBeVisible();
 });
 
@@ -166,8 +166,8 @@ test("keeps a measured triangle across tabs and recomputes after rescaling and d
   expect(result()).toHaveTextContent("Perimeter ≈ 12.00");
   expect(result()).toHaveTextContent("Area ≈ 6.00");
   expect(result()).toHaveTextContent("∠A ≈ 90.0°");
-  tool("Solids");
-  tool("Construct");
+  tool("Dimensions and volume");
+  tool("Plane");
   expect(result()).toBeVisible();
   fireEvent.click(screen.getByText("Grid and axes"));
   tool("Larger grid");
@@ -208,12 +208,61 @@ test("opens a workshop tool by URL and keeps other query parameters", async () =
     const {container} = render(<RouteProvider><WorkshopPage /></RouteProvider>);
     expect(await screen.findByText("Explore a cube", {}, {timeout: 3000})).toBeVisible();
     expect(container.querySelector(".plane-canvas")).toBeNull();
-    fireEvent.click(screen.getByRole("button",{name:"Practice"}));
+    const tools = screen.getByRole("group", { name: "Workshop tools" });
+    expect(tools.querySelectorAll("button")).toHaveLength(28);
+    expect(tools.querySelectorAll('[aria-pressed="true"]')).toHaveLength(1);
+    fireEvent.click(screen.getByRole("button",{name:"Theorems"}));
+    expect(new URLSearchParams(location.search).get("cong-cu")).toBe("dinh-ly");
+    fireEvent.click(screen.getByRole("button",{name:"Circumcircle"}));
     expect(new URLSearchParams(location.search).get("view")).toBe("wide");
     expect(new URLSearchParams(location.search).get("cong-cu")).toBe("ngoai-tiep");
-    fireEvent.click(screen.getByRole("button",{name:"Solids"}));
+    const picker = container.querySelector<HTMLSelectElement>(".workshopNav select")!;
+    expect(picker.options).toHaveLength(28);
+    expect(picker.value).toBe("ngoai-tiep");
+    fireEvent.change(picker, { target: { value: "quy-tich" } });
+    expect(new URLSearchParams(location.search).get("cong-cu")).toBe("quy-tich");
+    expect(await screen.findByText("Trace point M", {}, {timeout: 5000})).toBeVisible();
+    fireEvent.change(picker, { target: { value: "lap-phuong" } });
     expect(screen.getByText("Explore a cube")).toBeVisible();
   } finally {
     history.replaceState(null, "", previous);
   }
+});
+
+function freshBoard() {
+  vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
+  setLang("en");
+  const { container } = render(<PlaneShop />);
+  const canvas = container.querySelector("canvas")!;
+  return {
+    tool: (name: string) => fireEvent.click(screen.getByRole("button", { name })),
+    tap: (x: number, y: number) => fireEvent.pointerDown(canvas, { clientX: x, clientY: y }),
+  };
+}
+
+test("builds a regular polygon from a centre and a vertex", () => {
+  const { tool, tap } = freshBoard();
+  tool("Regular polygon");
+  tool("4 sides");
+  tap(96, 96);
+  tap(144, 96);
+  expect(screen.getByText(/is a regular 4-gon centred at A\. Each interior angle is 90° and each central angle 90°/)).toBeTruthy();
+});
+
+test("rotates a point about a centre by the chosen angle", () => {
+  const { tool, tap } = freshBoard();
+  tool("Rotation");
+  tool("90°");
+  tap(96, 96);
+  tap(144, 96);
+  expect(screen.getByText(/C is the image of B under the rotation about A by 90°: AB = AC/)).toBeTruthy();
+});
+
+test("translates a point by a vector, even on the vector's own line", () => {
+  const { tool, tap } = freshBoard();
+  tool("Translation");
+  tap(48, 96);
+  tap(96, 96);
+  tap(144, 96);
+  expect(screen.getByText(/D is the image of C under the translation by vector AB/)).toBeTruthy();
 });

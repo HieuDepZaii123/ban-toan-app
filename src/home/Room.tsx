@@ -1,4 +1,5 @@
 import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
+import { DISPLAY_EVENT, prefersCalmMotion, useCalmMotion } from "../lib/displayPrefs.ts";
 import { t } from "../lib/text.ts";
 import { useLang } from "../ui/useLang.ts";
 import { isSceneMode, sceneFromHour, SCENES, ZONES, type SceneId, type SceneMode } from "./day.ts";
@@ -94,6 +95,7 @@ function shrinkImage(file: File): Promise<string> {
 
 function Window({ mode, onMode, img, onImg }: { mode: SceneMode; onMode: (mode: SceneMode) => void; img: string; onImg: (value: string) => void }) {
   const lang = useLang();
+  const calm = useCalmMotion();
   const frame = useRef<HTMLDivElement>(null);
   const [hour, setHour] = useState(() => new Date().getHours());
   const [note, setNote] = useState("");
@@ -122,8 +124,7 @@ function Window({ mode, onMode, img, onImg }: { mode: SceneMode; onMode: (mode: 
     const node = frame.current;
     const host = node?.parentElement;
     if (!node || !host) return;
-    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const max = calm ? 0 : 8;
+    let max = prefersCalmMotion() ? 0 : 8;
     let tx = 0;
     let ty = 0;
     let cx = 0;
@@ -147,11 +148,28 @@ function Window({ mode, onMode, img, onImg }: { mode: SceneMode; onMode: (mode: 
       kick();
     };
     const reset = () => { tx = 0; ty = 0; kick(); };
+    const syncMotion = () => {
+      max = prefersCalmMotion() ? 0 : 8;
+      if (!max) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+        tx = ty = cx = cy = 0;
+        node.style.setProperty("--rx", "0deg");
+        node.style.setProperty("--ry", "0deg");
+      }
+    };
+    const motionQuery = typeof window.matchMedia === "function"
+      ? window.matchMedia("(prefers-reduced-motion: reduce)")
+      : null;
     host.addEventListener("pointermove", move);
     host.addEventListener("pointerleave", reset);
+    window.addEventListener(DISPLAY_EVENT, syncMotion);
+    motionQuery?.addEventListener?.("change", syncMotion);
     return () => {
       host.removeEventListener("pointermove", move);
       host.removeEventListener("pointerleave", reset);
+      window.removeEventListener(DISPLAY_EVENT, syncMotion);
+      motionQuery?.removeEventListener?.("change", syncMotion);
       cancelAnimationFrame(raf);
     };
   }, []);
@@ -191,7 +209,7 @@ function Window({ mode, onMode, img, onImg }: { mode: SceneMode; onMode: (mode: 
           <button type="button" className="text-btn" aria-pressed={open} onClick={toggle}>
             {open ? t(lang, "Đóng cửa sổ", "Close the window") : t(lang, "Mở cửa sổ", "Open the window")}
           </button>
-          <small>{t(lang, "Rê chuột để nghiêng", "Move the pointer to tilt")}</small>
+          {calm ? null : <small>{t(lang, "Rê chuột để nghiêng", "Move the pointer to tilt")}</small>}
         </div>
       </div>
       <div className="chips scene-switch" role="group" aria-label={t(lang, "Cảnh ngoài cửa sổ", "View outside")}>
@@ -251,15 +269,8 @@ function Window({ mode, onMode, img, onImg }: { mode: SceneMode; onMode: (mode: 
 
 function Clocks() {
   const lang = useLang();
-  const [calm, setCalm] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const calm = useCalmMotion();
   const [now, setNow] = useState(() => new Date());
-
-  useEffect(() => {
-    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const onChange = () => setCalm(query.matches);
-    query.addEventListener("change", onChange);
-    return () => query.removeEventListener("change", onChange);
-  }, []);
 
   useEffect(() => {
     const tick = () => {

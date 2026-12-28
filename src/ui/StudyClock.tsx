@@ -1,22 +1,15 @@
 import { useEffect, useState } from "react";
-import { checkPin, grantExtra, limitReached, PARENT_EVENT, readParent } from "../lib/parent.ts";
+import { grantExtra, limitReached, PARENT_EVENT, readParent } from "../lib/parent.ts";
 import { addTime, todaySeconds } from "../lib/studyTime.ts";
 import { t } from "../lib/text.ts";
-import { readPref } from "./prefs.ts";
+import { verifyParentPin } from "../parent/parentMode.ts";
 import { useLang } from "./useLang.ts";
 
 const TICK = 15;
 
-/** Số phút học liền thì nhắc nghỉ mắt. 0 là tắt; mặc định 25. */
-function breakMinutes(): number {
-  const raw = readPref("bt-break");
-  if (raw === "off") return 0;
-  return raw === "20" || raw === "45" ? Number(raw) : 25;
-}
-
 /**
  * Đồng hồ học chạy ngầm trên mọi trang: cộng thời gian học của ngày, nhắc nghỉ mắt sau một quãng học liền,
- * và khi phụ huynh có đặt giới hạn thì khóa màn hình lúc hết giờ (phụ huynh nhập PIN để cho thêm).
+ * và khi chế độ phụ huynh bật kèm giới hạn phút thì khóa màn hình lúc hết giờ (phụ huynh nhập PIN để cho thêm).
  */
 export function StudyClock() {
   const lang = useLang();
@@ -39,18 +32,20 @@ export function StudyClock() {
       if (document.visibilityState !== "visible" || idle > 90_000) return;
       const book = addTime(TICK);
       run += TICK;
-      const every = breakMinutes();
+      const every = readParent().breakMin;
       if (every > 0 && run >= every * 60) {
         run = 0;
         setBreakDue(true);
       }
       setLocked(limitReached(todaySeconds(book)));
     }, TICK * 1000);
-    const onParent = () => setLocked(limitReached(todaySeconds()));
-    window.addEventListener(PARENT_EVENT, onParent);
+    const sync = () => setLocked(limitReached(todaySeconds()));
+    window.addEventListener(PARENT_EVENT, sync);
+    window.addEventListener("ban-toan-parent", sync);
     return () => {
       window.clearInterval(id);
-      window.removeEventListener(PARENT_EVENT, onParent);
+      window.removeEventListener(PARENT_EVENT, sync);
+      window.removeEventListener("ban-toan-parent", sync);
       for (const name of names) window.removeEventListener(name, touch);
     };
   }, []);
@@ -63,10 +58,9 @@ export function StudyClock() {
           <h2 id="time-lock-title">{t(lang, "Hôm nay học đủ rồi", "That is enough for today")}</h2>
           <p>{t(lang, `Phụ huynh đặt giới hạn ${limit} phút mỗi ngày trên máy này. Nghỉ ngơi nhé, mai mình học tiếp.`, `A parent set a limit of ${limit} minutes a day on this device. Take a rest; we continue tomorrow.`)}</p>
           <form
-            className="data-row"
             onSubmit={(event) => {
               event.preventDefault();
-              void checkPin(pin).then((ok) => {
+              void verifyParentPin(pin).then((ok) => {
                 setWrong(!ok);
                 setPin("");
                 if (ok) grantExtra(15);
@@ -75,11 +69,11 @@ export function StudyClock() {
           >
             <label>
               <span>{t(lang, "Phụ huynh: nhập mã PIN để cho thêm 15 phút", "Parents: enter the PIN to allow 15 more minutes")}</span>
-              <input type="password" inputMode="numeric" autoComplete="off" value={pin} onChange={(event) => setPin(event.target.value)} />
+              <input type="password" inputMode="numeric" autoComplete="off" value={pin} onChange={(event) => setPin(event.target.value.replace(/\D/g, ""))} />
             </label>
             <button type="submit" className="text-btn" disabled={pin === ""}>{t(lang, "Cho thêm 15 phút", "Allow 15 minutes")}</button>
           </form>
-          {wrong ? <p className="ask-miss" role="status">{t(lang, "Mã PIN chưa đúng.", "That PIN is not right.")}</p> : null}
+          {wrong ? <p role="status">{t(lang, "Mã PIN chưa đúng.", "That PIN is not right.")}</p> : null}
         </div>
       </div>
     );

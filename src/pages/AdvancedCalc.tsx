@@ -147,7 +147,7 @@ export function AdvancedCalc() {
       </div>
 
       {tab === "tinh" ? (
-        <section className="calc" id="may-tinh" aria-label={t(lang, "Máy tính khoa học", "Scientific calculator")}>
+        <section className="calc" id="may-tinh-nang-cao" aria-label={t(lang, "Máy tính khoa học", "Scientific calculator")}>
           <div className="calc-screen">
             <input
               ref={field}

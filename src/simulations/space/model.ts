@@ -123,6 +123,58 @@ export const axes: Record<SimulationId, [Axis, Axis]> = {
     ["Số lần tung", "Flips", 2, 8, 4],
     ["Điểm mỗi mặt ngửa", "Points per head", 1, 5, 2],
   ],
+  growth: [
+    ["Lãi suất (%/năm)", "Interest rate (% a year)", 3, 9, 6],
+    ["Số năm", "Years", 2, 12, 8],
+  ],
+  secant: [
+    ["Thời điểm a (giây)", "Time a (seconds)", 1, 4, 2],
+    ["Khoảng h (phần mười giây)", "Gap h (tenths of a second)", 1, 10, 5],
+  ],
+  riemann: [
+    ["Số khối n", "Blocks n", 2, 10, 4],
+    ["Thời gian b (giây)", "Time b (seconds)", 1, 3, 2],
+  ],
+  coins: [
+    ["Xác suất ngửa (phần mười)", "Chance of heads (tenths)", 1, 9, 5],
+    ["Số lần tung (chục)", "Flips (tens)", 1, 10, 5],
+  ],
+  bayes: [
+    ["Tỉ lệ mắc bệnh (%)", "How common (%)", 1, 20, 10],
+    ["Độ đặc hiệu trên 90 (%)", "Specificity above 90 (%)", 0, 9, 5],
+  ],
+  sectors: [
+    ["Số cặp tam giác", "Pairs of triangles", 2, 12, 4],
+    ["Bán kính r", "Radius r", 1, 4, 2],
+  ],
+  cylinder: [
+    ["Số cặp lát", "Pairs of wedges", 2, 12, 4],
+    ["Chiều cao h", "Height h", 1, 5, 3],
+  ],
+  sphere: [
+    ["Số lát n", "Discs n", 2, 12, 4],
+    ["Bán kính r", "Radius r", 1, 4, 2],
+  ],
+  compose: [
+    ["Mức m", "Level m", 0, 3, 1],
+    ["Hàm ngoài: 1 là |u|, 2 là u², 3 là 2ᵘ", "Outer: 1 is |u|, 2 is u², 3 is 2ᵘ", 1, 3, 1],
+  ],
+  limits: [
+    ["Hàm: 1 là |x|, 2 là x², 3 là √|x|", "Function: 1 is |x|, 2 is x², 3 is √|x|", 1, 3, 1],
+    ["Khoảng h (phần mười)", "Gap h (tenths)", 1, 10, 5],
+  ],
+  differential: [
+    ["Điểm x", "Point x", 1, 4, 2],
+    ["Độ tăng dx (phần mười)", "Step dx (tenths)", 1, 10, 5],
+  ],
+  basis: [
+    ["Hệ số a của i", "Coefficient a of i", -3, 3, 2],
+    ["Hệ số b của j", "Coefficient b of j", -3, 3, 1],
+  ],
+  distributions: [
+    ["Số phép thử n", "Trials n", 2, 10, 6],
+    ["Xác suất thành công (phần mười)", "Chance of success (tenths)", 1, 9, 5],
+  ],
 };
 
 export type Point = [number, number, number];
@@ -134,7 +186,7 @@ export type Shape =
   | { kind: "face"; points: Point[]; color: Color };
 
 export type Task = { prompt: string; answer: number; hint: string; work: string };
-export type Frame = { caption: string; shapes: Shape[]; tasks: [Task, Task] };
+export type Frame = { caption: string; shapes: Shape[]; tasks: [Task, Task] | [Task, Task, Task] };
 export const task = (prompt: string, answer: number, hint: string, work: string): Task => ({
   prompt,
   answer,

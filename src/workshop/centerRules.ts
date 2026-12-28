@@ -84,7 +84,7 @@ export function centerRules(
   const projected = new Set<string>();
   const id = (p: string, x: string, y: string) => p + "|" + [x, y].sort().join(":");
   for (const {shape, anchors, outputs} of links) {
-    if (shape !== "perp" || !outputs.H) continue;
+    if ((shape !== "perp" && shape !== "mirror") || !outputs.H) continue;
     const [x, y, p] = anchors as [string, string, string];
     feet.set(id(p, x, y), outputs.H);
     projected.add(p);

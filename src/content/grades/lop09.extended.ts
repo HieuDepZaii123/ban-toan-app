@@ -4,7 +4,7 @@ import { withFifthDrill, withFourthDrill } from "./lop09.drills.ts";
 import type { GradeBook, GradeChapter, GradeLesson } from "./types.ts";
 import { bai, buoc, chuong, luyen, vd } from "./types.ts";
 import { lop9ThucTe } from "./lopExtra.ts";
-import { lop9DaGiacDeu, ngoaiNoiTiepTamGiac, trucCanMau, viTriDuongThangDuongTron, viTriHaiDuongTron } from "./lopNew09.ts";
+import { lop9DaGiacDeu, trucCanMau, viTriDuongThangDuongTron, viTriHaiDuongTron } from "./lopNew09.ts";
 
 const R = String.raw;
 
@@ -271,7 +271,7 @@ function withNewLessons(chapter: GradeChapter): GradeChapter {
   const place = (before: string, ...added: GradeLesson[]) => chapter.lessons.flatMap((item) => (item.id === before ? [...added, item] : [item]));
   if (chapter.id === "can") return { ...chapter, lessons: [...chapter.lessons.slice(0, 2), trucCanMau, ...chapter.lessons.slice(2)] };
   if (chapter.id === "tron") {
-    const lessons = place("tiep-tuyen", viTriDuongThangDuongTron).flatMap((item) => (item.id === "tiep-tuyen" ? [item, viTriHaiDuongTron] : item.id === "goc-noi-tiep" ? [item, ngoaiNoiTiepTamGiac] : [item]));
+    const lessons = place("tiep-tuyen", viTriDuongThangDuongTron).flatMap((item) => (item.id === "tiep-tuyen" ? [item, viTriHaiDuongTron] : [item]));
     return { ...chapter, lessons };
   }
   return chapter;

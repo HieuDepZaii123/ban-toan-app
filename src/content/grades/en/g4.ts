@@ -290,7 +290,7 @@ export const g4En: Record<string, LessonEn> = {
       [R`Calculate quickly with the properties of operations. Decide whether each statement is true or false.`, R`Statements a and c are true, statements b and d are false.`, R`Group $36+64=100$ and add $47$ to get $147$. To multiply a number by a sum, multiply by each term: $8\times(10+5)=8\times 10+8\times 5=120$. Take out the common factor $19$: $19\times(6+4)=190$. Group $25\times 4=100$ and multiply by $7$ to get $700$, not $170$.`, [], [R`$36+47+64=147$.`, R`$8\times(10+5)=8\times 10+5$.`, R`$19\times 6+19\times 4=190$.`, R`$25\times 7\times 4=170$.`]],
     ],
   },
-  "tong-hieu": {
+  "tong-hieu-4": {
     s: R`When you know the sum and difference of two numbers, the bigger number is the sum plus the difference, divided by $2$. The smaller number is the sum minus the difference, divided by $2$.`,
     w: R`Draw two bars, the longer one longer than the shorter by exactly the difference. Cut off the extra and you have two bars equal to the smaller number, so the sum minus the difference is twice the smaller number.`,
     p: R`Halving the sum and calling it one of the numbers. Halving the sum only gives the number exactly in the middle of the two.`,

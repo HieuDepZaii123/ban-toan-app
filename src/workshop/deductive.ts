@@ -351,6 +351,28 @@ function seedShapeAxioms(db: DeductionDB, link: FigureLink) {
       }
       break;
     }
+    case "halfTurn": {
+      const Q = out("Q");
+      if (Q) emitMid(db, B, Q, A,
+        `Đối xứng tâm ${A} biến ${B} thành ${Q}, nên ${A} là trung điểm của ${B}${Q}.`,
+        `The half-turn about ${A} maps ${B} to ${Q}, so ${A} is the midpoint of ${B}${Q}.`);
+      break;
+    }
+    case "mirror": {
+      const H = out("H"), Q = out("Q");
+      if (H) {
+        registerLinePoints(db, [A,B,H], "");
+        emitPerp(db,C,H,A,B,`${H} là hình chiếu của ${C} trên ${A}${B}.`,`${H} is the foot from ${C} to ${A}${B}.`);
+      }
+      if (!Q) break;
+      if (H) emitMid(db,C,Q,H,
+        `Theo cách dựng ảnh đối xứng, ${H} là trung điểm của ${C}${Q}.`,
+        `By reflection, ${H} is the midpoint of ${C}${Q}.`);
+      emitPerp(db,C,Q,A,B,
+        `Trục đối xứng ${A}${B} vuông góc với đoạn nối hai điểm đối xứng ${C}, ${Q}.`,
+        `The reflection axis ${A}${B} is perpendicular to ${C}${Q}.`);
+      break;
+    }
     case "perp": {
       const H = out("H");
       if (H) {
@@ -590,7 +612,8 @@ function seedShapeAxioms(db: DeductionDB, link: FigureLink) {
 
 }
 
-function forwardChain(db: DeductionDB) {
+function forwardChain(db: DeductionDB, links: FigureLink[]) {
+  const feet = links.filter(l => (l.shape === "perp" || l.shape === "mirror") && l.outputs.H);
   for (let pass = 0; pass < 4; pass++) {
     let changed = false;
 
@@ -647,7 +670,33 @@ function forwardChain(db: DeductionDB) {
       }
     }
 
-    // 3. Thales & Right Triangle median & Chord midpoint
+    // Projecting an equidistant point onto the base bisects it.
+    const beforeMedian = db.facts.size;
+    for (const link of feet) {
+      const [a,b,p] = link.anchors as [string,string,string];
+      const h = link.outputs.H!;
+      const deps = [canonicalKey("equal",[p,a,p,b]), canonicalKey("perpendicular",[p,h,a,b]), canonicalKey("collinear",[a,b,h])];
+      if (!deps.every(key => db.facts.has(key))) continue;
+      emitMid(db,a,b,h,
+        `Vì ${p}${a} = ${p}${b}, đường cao ${p}${h} của tam giác cân cũng là trung tuyến. Vậy ${h} là trung điểm ${a}${b}.`,
+        `Since ${p}${a} = ${p}${b}, altitude ${p}${h} of the isosceles triangle is a median. Thus ${h} bisects ${a}${b}.`,
+        deps);
+    }
+    for (const {a,b,m,key} of mids) {
+      for (const {l1,l2,key:right} of db.perps) {
+        const p = l1.find(x => l2.includes(x));
+        if (!p || p === m || p === a || p === b) continue;
+        if (!(l1.includes(a) && l2.includes(b)) && !(l1.includes(b) && l2.includes(a))) continue;
+        const deps = [key,right];
+        emitCircle(db,m,a,p,
+          `Tam giác ${a}${p}${b} vuông tại ${p} nên ${p} thuộc đường tròn đường kính ${a}${b}, tâm ${m}.`,
+          `The angle at ${p} is right, so ${p} lies on the circle with diameter ${a}${b} and center ${m}.`,deps);
+        emitHalf(db,p,m,a,b,
+          `Trung tuyến ${p}${m} ứng với cạnh huyền ${a}${b} bằng nửa cạnh huyền, do đó 2${p}${m} = ${a}${b}.`,
+          `The median to the hypotenuse equals half its length, so 2${p}${m} = ${a}${b}.`,deps);
+      }
+    }
+    if (db.facts.size > beforeMedian) changed = true;
 
     for (const e of db.equals) {
       const [a, b] = e.p1, [c, d] = e.p2;
@@ -658,15 +707,18 @@ function forwardChain(db: DeductionDB) {
         const r1 = center === a ? b : a;
         const r2 = center === c ? d : c;
         for (const m of mids) {
-          if (m.m === center && (m.a === r1 || m.b === r1) && r2 !== m.a && r2 !== m.b) {
+          const firstOnBase = m.a === r1 || m.b === r1;
+          const secondOnBase = m.a === r2 || m.b === r2;
+          if (m.m === center && firstOnBase !== secondOnBase) {
+            const vertex = firstOnBase ? r2 : r1;
             emitPerp(
               db,
-              r2,
+              vertex,
               m.a,
-              r2,
+              vertex,
               m.b,
-              `${center} là trung điểm ${m.a}${m.b} và ${center}${r2} = ${center}${r1}, nên △${m.a}${r2}${m.b} vuông tại ${r2} (${r2}${m.a} ⟂ ${r2}${m.b}).`,
-              `${center} is the midpoint of ${m.a}${m.b} and ${center}${r2} = ${center}${r1}, so △${m.a}${r2}${m.b} is right at ${r2} (${r2}${m.a} ⟂ ${r2}${m.b}).`,
+              `${center} là trung điểm ${m.a}${m.b} và ${center}${r2} = ${center}${r1}. Góc tại ${vertex} chắn đường kính ${m.a}${m.b} nên là góc vuông.`,
+              `${center} bisects ${m.a}${m.b} and ${center}${r2} = ${center}${r1}. The angle at ${vertex} subtends diameter ${m.a}${m.b} and is right.`,
               [m.key, e.key],
             );
           }
@@ -876,6 +928,26 @@ export function deduce(links: FigureLink[], admissible?: DeductionDB["admissible
     halves: [],
   };
   for (const link of links) seedShapeAxioms(db, link);
+  const images = new Map<string, [string,string][]>();
+  for (const {shape, anchors, outputs} of links) {
+    if ((shape !== "mirror" && shape !== "halfTurn") || !outputs.Q) continue;
+    const axis = shape === "mirror";
+    const [a,b] = anchors as [string,string];
+    const source = axis ? anchors[2]! : b;
+    const image = outputs.Q;
+    const group = axis ? "axis|" + segKey(a,b) : "center|" + a;
+    const pairs = images.get(group) ?? [];
+    for (const [p,q] of pairs) {
+      if (p === source) continue;
+      const vi = axis ? `Đối xứng qua ${a}${b}` : `Đối xứng tâm ${a}`;
+      const en = axis ? `Reflection across ${a}${b}` : `A half-turn about ${a}`;
+      emitEqual(db,p,source,q,image,
+        `${vi} biến ${p} thành ${q}, ${source} thành ${image} và bảo toàn độ dài, nên ${p}${source} = ${q}${image}.`,
+        `${en} maps ${p} to ${q} and ${source} to ${image}, preserving length. Thus ${p}${source} = ${q}${image}.`);
+    }
+    pairs.push([source,image]);
+    images.set(group,pairs);
+  }
   // A midpoint of a subsegment stays on the parent line. Using a proven
   // midpoint ensures the two shared points are distinct by construction.
   const initialLines=[...db.lines];
@@ -892,7 +964,24 @@ export function deduce(links: FigureLink[], admissible?: DeductionDB["admissible
       }))db.lines.push(new Set(names));
     }
   }
-  forwardChain(db);
+  // Use incidence proved from the construction, never a visual alignment.
+  for (const {shape, anchors, outputs} of links) {
+    if (shape !== "mirror" && shape !== "mediatrix") continue;
+    const [a,b,c] = anchors;
+    const [u,v,p,q] = shape === "mirror" ? [a,b,c,outputs.Q] : [outputs.M,outputs.P,a,b];
+    if (!u || !v || !p || !q) continue;
+    const onAxis = new Set([u,v]);
+    for (const line of db.lines) if (line.has(u) && line.has(v)) {
+      for (const x of line) onAxis.add(x);
+    }
+    for (const x of onAxis) {
+      const deps = x === u || x === v ? [] : [canonicalKey("collinear",[u,v,x])];
+      emitEqual(db,x,p,x,q,
+        `${x} thuộc đường trung trực ${u}${v} của ${p}${q} nên ${x}${p} = ${x}${q}.`,
+        `${x} lies on the perpendicular bisector ${u}${v} of ${p}${q}, so ${x}${p} = ${x}${q}.`,deps);
+    }
+  }
+  forwardChain(db, links);
   theoremRules(db,links,(kind,names,vi,en,deps=[],steps) => {
     addFact(db,{ kind,names,key:canonicalKey(kind,names),vi,en,deps,steps });
   },boardNames);

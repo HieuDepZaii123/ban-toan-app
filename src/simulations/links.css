@@ -32,7 +32,3 @@
 @media (max-height: 500px) {
   .desk .bar:has(.with-sim) { position: static; }
 }
-@media (max-width: 380px) {
-  .desk:has(.sim-experiment) .bar:has(> .area-nav) { column-gap: 4px; }
-  .desk:has(.sim-experiment) .bar:has(> .area-nav) .head-btn { padding-inline: 4px; font-size: .8rem; }
-}

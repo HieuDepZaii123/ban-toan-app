@@ -1,3 +1,4 @@
+import { EXPLAIN } from "../src/content/grades/explain.ts";
 /**
  * Kiến thức lớp 1–12: cấu trúc, văn phong, và đáp số qua sympy.
  * Chạy: tsx scripts/grade.test.ts
@@ -196,6 +197,35 @@ assert(new Set(whys).size === whys.length, "có hai bài dùng chung một câu 
 for (const card of cards) {
   if (card.grade === "university") continue;
   assert(linked.has(card.id), `chuyên đề ${card.id} chưa được nối từ lớp 10–12`);
+}
+
+const lessonIds = gradeBooks.flatMap(book => lessonsOf(book).map(({ lesson }) => lesson.id));
+const uniqueIds = new Set(lessonIds);
+assert(uniqueIds.size === lessonIds.length, "mã bài trùng giữa các lớp");
+for (const [id, entry] of Object.entries(EXPLAIN)) {
+  assert(uniqueIds.has(id), `mục giải thích thừa: ${id}`);
+  assert(!!entry.why.trim() && !!entry.pit.trim(), `bài ${id} thiếu giải thích riêng`);
+}
+for (const [grade, oldId, newId] of [[2, "chia-deu", "chia-deu-2"], [4, "tong-hieu", "tong-hieu-4"]] as const) {
+  const book = gradeBooks.find(item => item.grade === grade)!;
+  assert(findLesson(book, oldId)?.lesson.id === newId, `lớp ${grade} mất liên kết ${oldId}`);
+}
+// Các liên kết cũ vẫn mở được bài mới, nhưng không dùng lại mã tiến độ cũ.
+const grade3 = gradeBooks.find((book) => book.grade === 3)!;
+for (const [legacy, current] of [["buoc-dao-ham", "on-cong-ba-chu"], ["trung-vi-phat-so", "tong-hai-o-3"]] as const) {
+  assert(!uniqueIds.has(legacy) && findLesson(grade3, legacy)?.lesson.id === current, `liên kết cũ lớp 3 sai: ${legacy}`);
+}
+for (const id of ["so-lon-hon", "kien-tra-dang-nhap"]) {
+  assert(findLesson(grade3, id)?.lesson.id === id, `lớp 3 mất ID ${id}`);
+}
+for (const { lesson } of lessonsOf(grade3)) {
+  assert(!/phương sai|đạo hàm|hàm số|variance|derivative/i.test(JSON.stringify(lesson)), `lớp 3 vượt chương trình: ${lesson.id}`);
+}
+const expressions = findLesson(grade3, "bieu-thuc-3")?.lesson.drills;
+for (const [expr, value] of [["12+4*5", 32], ["(12+4)*5", 80]] as const) {
+  const drill = expressions?.find((item) => item.checks[0]?.expr === expr);
+  assert(drill?.ask?.kind === "number" && drill.ask.value === value && !/cam|giỏ/i.test(drill.answer),
+    `lớp 3 sai thứ tự phép tính hoặc lẫn đơn vị: ${expr}`);
 }
 
 const allBlob = JSON.stringify(gradeBooks);

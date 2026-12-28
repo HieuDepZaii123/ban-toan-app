@@ -28,9 +28,16 @@ export const dangByGrade: Record<number, GradeDang[]> = {
   12: lop12,
 };
 
-export function collectDangChecks(): { where: string; expr: string; expect: string }[] {
+export function collectDangChecks(): {
+  where: string;
+  expr: string;
+  expect: string;
+}[] {
   const rows: { where: string; expr: string; expect: string }[] = [];
-  const push = (where: string, checks: GradeCheck[]) => checks.forEach((c, i) => rows.push({ where: `${where}#${i}`, expr: c.expr, expect: c.expect }));
+  const push = (where: string, checks: GradeCheck[]) =>
+    checks.forEach((c, i) =>
+      rows.push({ where: `${where}#${i}`, expr: c.expr, expect: c.expect }),
+    );
   for (const [g, list] of Object.entries(dangByGrade)) {
     list.forEach((d, i) => {
       push(`D${g}/${i}/vd`, d.example.checks);

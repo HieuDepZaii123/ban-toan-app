@@ -44,7 +44,7 @@ export const g3En: Record<string, LessonEn> = {
       [R`Round $860$ to the nearest hundred.`, R`The result is $900$.`, R`The tens digit is $6$, so the hundreds go up from $8$ to $9$.`],
       [R`Round $820$ to the nearest hundred.`, R`The result is $800$.`, R`The tens digit is $2$, less than $5$, so the hundreds stay the same.`],
       [R`Round $74$ to the nearest ten.`, R`The result is $70$.`, R`The ones digit is $4$, so by this rule the nearest round ten is $70$.`],
-      [R`Round $4\,560$ to the nearest thousand.`, R`The result is $5\,000$.`, R`The hundreds digit is $5$, and from $5$ up we round up, so $4\,560$ becomes $5\,000$.`],
+      [R`Round $46\,720$ to the nearest thousand.`, R`The result is $47\,000$.`, R`The hundreds digit is $7$, so raise the thousands digit from $6$ to $7$ and replace the three digits to its right with $0$.`],
       [R`Rounding means finding the nearest round number: look at the digit just to the right of the place being rounded; $5$ or more rounds up and less than $5$ rounds down. Consider these statements:`, R`Statement a is false, b is false, c is true, d is true.`, R`The number $46$ has $6$ in the ones place, which is $5$ or more, so it rounds up to $50$. The number $820$ has $2$ in the tens place, which is less than $5$, so it rounds down to $800$, not $900$. The number $74$ has $4$ in the ones place so it rounds down to $70$. The number $4\,560$ has $5$ in the hundreds place so it rounds up to $5\,000$.`, [], [R`Rounding $820$ to the nearest hundred gives $900$.`, R`Rounding $74$ to the nearest ten gives $80$.`, R`Rounding $4\,560$ to the nearest thousand gives $5\,000$.`, R`Rounding $46$ to the nearest ten gives $50$.`]],
     ],
   },

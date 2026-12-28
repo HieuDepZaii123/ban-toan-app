@@ -9,6 +9,23 @@ export type Trace = { code: string; run: string; note: string; steps: TraceStep[
 /** Bản ghi chạy thật bằng Python lúc kiểm thử (scripts/make_traces.py), phát lại từng bước. */
 export const traces = raw as Trace[];
 
+/** Ghi chú của bản ghi chỉ viết bằng tiếng Việt trong scripts/make_traces.py; đây là bản tiếng Anh. */
+const NOTE_EN: Record<string, string> = {
+  "Chạy ví dụ mặc định trong bàn lập trình.": "Runs the default example of the programming desk.",
+  "Chạy đúng đoạn code trong bài.": "Runs exactly the code in the lesson.",
+  "Chạy với a = 1, b = -5, c = 6, tức phương trình x² − 5x + 6 = 0.": "Runs with a = 1, b = -5, c = 6, that is the equation x² − 5x + 6 = 0.",
+  "Chạy với n = 5 thay cho 100 để số bước vừa đủ xem hết; với n = 100 thì s ≈ 0,338.": "Runs with n = 5 instead of 100 so the steps fit on screen; with n = 100, s ≈ 0.338.",
+  "Gọi ucln(48, 18).": "Calls ucln(48, 18).",
+  "Gọi chia_doi với f(x) = x² − 2 trên đoạn [1; 2], 5 bước, để tìm √2.": "Calls chia_doi with f(x) = x² − 2 on [1, 2] for 5 steps, to find √2.",
+  "Đổi số 13 sang nhị phân: các số dư ghi từ dưới lên cho 1101.": "Converts 13 to binary: the remainders read from the bottom up give 1101.",
+  "Tìm số 11 trong dãy 8 số đã sắp xếp; biến dem đếm số lần so sánh.": "Looks for 11 in a sorted list of 8 numbers; the variable dem counts the comparisons.",
+  "Đếm cách leo 6 bậc thang, mỗi lần bước 1 hoặc 2 bậc.": "Counts the ways to climb 6 stairs, taking 1 or 2 stairs at a time.",
+};
+
+export function traceNote(trace: Trace, lang: Lang): string {
+  return lang === "en" ? NOTE_EN[trace.note] ?? "" : trace.note;
+}
+
 export function traceFor(code: string): Trace | undefined {
   return traces.find((item) => item.code === code);
 }
@@ -60,7 +77,7 @@ export function CodeTrace({ code, lang }: { code: string; lang: Lang }) {
               </tbody>
             </table>
           ) : <p className="lecture-note">{t(lang, "Chưa có biến nào.", "No variables yet.")}</p>}
-          <p className="lecture-note">{trace.note}</p>
+          {traceNote(trace, lang) ? <p className="lecture-note">{traceNote(trace, lang)}</p> : null}
         </div>
       ) : null}
     </div>

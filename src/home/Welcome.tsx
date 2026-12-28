@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import { QUESTION_TOTAL } from "../content/cards.ts";
 import { simulationHref } from "../simulations/catalog.ts";
 import { A } from "../lib/route.tsx";
@@ -9,15 +9,35 @@ import { useLang } from "../ui/useLang.ts";
 const CURVE_KEY = "bt-curve";
 const NOTE_KEY = "bt-notes-pad";
 
-/** Lối tắt theo chủ đề trong phần Khám phá. */
-export function Welcome() {
+/**
+ * Đầu trang chủ: tiêu đề, một câu "Không …, hãy …", rồi `start` (học tiếp và tìm tờ: việc chính nên nằm ngay dưới tiêu đề),
+ * rồi ba lối vào chính và phần miễn phí / Premium.
+ */
+export function Welcome({ start, searching = false }: { start?: ReactNode; searching?: boolean }) {
   const lang = useLang();
   return (
     <section className="hero-welcome">
+      <div className="home-opening">
+      <div className="home-intro">
       <p className="kicker">{t(lang, "Toán lớp 1–12", "Maths, grades 1–12")}</p>
-
-      <>
-      {/* Counts are the app's real numbers (15 topics, 432 grade lessons, 30 studies). */}
+      <h1>
+        <span className="no">{t(lang, "Không học thuộc công thức toán học,", "Don't memorise maths formulas.")}</span>{" "}
+        <span className="yes">{t(lang, "hãy hiểu nó.", "Understand them.")}</span>
+      </h1>
+      <p className="lead">
+        {t(
+          lang,
+          "Có 189 bài học từ lớp 1 đến lớp 12, 15 chuyên đề ôn thi THPT và 30 bài tự khám phá. Kèm gợi ý và lời giải.",
+          "189 lessons from grade 1 to 12, 15 topics for the upper-secondary exam and 30 hands-on investigations. With hints and worked solutions.",
+        )}{" "}
+        <a href="#vi-sao">{t(lang, "Cách Bàn Toán hoạt động", "How Bàn Toán works")}</a>
+      </p>
+      </div>
+      {start}
+      </div>
+      {/* While searching, the results come straight after the search box. */}
+      {searching ? null : <>
+      {/* Counts are the app's real numbers (15 topics, 189 grade lessons, 30 studies). */}
       <div className="pillars">
         {PILLARS.map((pillar) => (
           <article key={pillar.id} className="pillar" aria-labelledby={`pillar-${pillar.id}`}>
@@ -38,6 +58,7 @@ export function Welcome() {
           </article>
         ))}
       </div>
+      <details className="home-plan"><summary>{t(lang,"Miễn phí và Premium","Free and Premium")}</summary>
       <p className="lead home-premium">
         {t(
           lang,
@@ -46,7 +67,8 @@ export function Welcome() {
         )}{" "}
         <A href="/nang-cap">{t(lang, "Xem Premium", "See Premium")}</A>
       </p>
-      </>
+      </details>
+      </>}
     </section>
   );
 }
@@ -73,7 +95,7 @@ const PILLARS: {
       { href: "#chuyen-de", vi: "Chuyên đề", en: "Topics" },
       { href: simulationHref("quadratic"), vi: "Mô phỏng", en: "Simulations" },
       { href: "/kien-thuc", vi: "Lớp 1–12", en: "Grades 1–12" },
-      { href: "/thi-thu", vi: "Thi thử 2025", en: "2025 mock exam" },
+      { href: "/thi-thu", vi: "Thi thử", en: "Mock exam" },
       { href: "/bao-cao-ca-nhan", vi: "Báo cáo", en: "Report" },
     ],
   },
@@ -177,7 +199,7 @@ function FormulaPeek() {
   return (
     <section className="tool-card peek" tabIndex={0}>
       <b>{t(lang, "Tiếp tuyến của y = x²", "Tangent to y = x²")}</b>
-      <p className="lecture-note">{t(lang, "Rê vào thẻ: tiếp tuyến chạy theo x.", "Hover the card: the tangent follows x.")}</p>
+      <p className="lecture-note">{t(lang, "Kéo thanh trượt: đường tiếp tuyến chạy theo x.", "Move the slider: the tangent line follows x.")}</p>
       <div className="peek-stage">
         <svg viewBox="-2.2 -0.4 4.4 4.6" className="peek-plot" aria-hidden="true">
           <line x1="-2" y1="0" x2="2" y2="0" className="axis" />

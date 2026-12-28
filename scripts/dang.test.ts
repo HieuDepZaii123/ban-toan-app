@@ -42,6 +42,8 @@ function walk(topic: TopicDang): void {
     checkProse(`${topic.id} ${dang.name} ví dụ`, dang.viDu.prompt);
     checkProse(`${topic.id} ${dang.name} kết`, dang.viDu.ket);
     checkProse(`${topic.id} ${dang.name} lỗi`, dang.loi);
+    if (dang.ungDung !== undefined) checkProse(`${topic.id} ${dang.name} ứng dụng`, dang.ungDung);
+    if (dang.kyNang !== undefined) checkProse(`${topic.id} ${dang.name} kỹ năng`, dang.kyNang);
     assert(dang.viDu.steps.length >= 2, `${topic.id} ví dụ thiếu bước`);
     for (const step of dang.viDu.steps) {
       checkProse(`${topic.id} bước`, step.claim);
@@ -234,7 +236,7 @@ function controlChars(value: unknown, where: string): void {
 
 assert(hasControl(String.fromCharCode(11)), "bộ dò ký tự điều khiển");
 assert(!hasControl("ok"), "bộ dò ký tự điều khiển");
-assert(allDang.length === 18, "đủ 18 chủ đề");
+assert(allDang.length === cards.length, "đủ dạng bài cho từng chủ đề");
 // The page loads one topic through load.ts: every topic must load, and load the same object the tests check.
 assert(DANG_IDS.length === allDang.length && allDang.every((topic) => DANG_IDS.includes(topic.id)), "load.ts có đủ các chủ đề của index.ts");
 for (const topic of allDang) assert((await loadDang(topic.id)) === topic, `${topic.id}: load.ts trả đúng dạng bài`);

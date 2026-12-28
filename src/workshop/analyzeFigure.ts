@@ -1,3 +1,5 @@
+import {searchBridge} from "./bridgeSearch.ts";
+import {auxiliary,type Auxiliary} from "./auxiliary.ts";
 import {
   canonicalKey,
   deduce,
@@ -10,6 +12,7 @@ import { moveLinked, type FigureLink, type Named } from "./linkedFigures.ts";
 import { extended, measureGoal, type GoalMeasurement } from "./theoremGoals.ts";
 import type { Pt } from "./plane.ts";
 import { arity, certify, type ProofCertificate, type Relation } from "./symbolic.ts";
+import { checkSnapshot, sources } from "./reasoning.ts";
 
 const diff = (a: Pt, b: Pt) => ({ x: b.x - a.x, y: b.y - a.y });
 const det = (p: Pt, q: Pt) => p.x * q.y - p.y * q.x;
@@ -98,10 +101,43 @@ export function boardDeductions(points: Named[], links: FigureLink[]) {
 }
 
 export type ExaminationResult = GoalMeasurement & {
+  auxiliary?: Auxiliary;
+  alternative?: Auxiliary;
+  snapshot?: boolean;
   status: "proved" | "observed" | "different";
   proof: ProofCertificate;
   synthetic: ProofStep[] | null;
 };
+
+function conflictingPoint(points:Named[]){
+  const seen=new Map<string,Named>();
+  for(const p of points){
+    const old=seen.get(p.name);
+    if(old && (old.x!==p.x || old.y!==p.y))return p;
+    seen.set(p.name,p);
+  }
+}
+
+export function constructionIssue(kind:Relation,points:Named[],vi:boolean){
+  const t=(v:string,e:string)=>vi?v:e;
+  const conflict=conflictingPoint(points);
+  if(conflict)return t("Hai vị trí khác nhau cùng mang tên ","Two positions share the name ")+conflict.name+".";
+  if(extended(kind)||points.length!==arity(kind)||!points.every(finite))return;
+  const [a,b,c,d]=points as [Named,Named,Named,Named?];
+  const size=Math.max(1,distance(a,b),distance(a,c),distance(c,d??a));
+  const pairs: [Named,Named][]=[[a,b],[c,d??a]];
+  if(["cyclic","collinear","midpoint"].includes(kind)){
+    for(const [i,p] of points.entries())for(const q of points.slice(i+1))pairs.push([p,q]);
+  }
+  for(const [p,q] of pairs)if(distance(p,q)<=eps*size)
+    return t("Tách hai điểm trùng hoặc quá gần nhau","Separate coincident or very close points")+" ("+p.name+", "+q.name+").";
+  if(kind==="parallel"&&distance(a,c)<=eps*size)
+    return t("Hai đường có chung điểm đầu hoặc hai điểm đầu quá gần nhau. Hãy chọn hai đường phân biệt không giao nhau.",
+      "The lines share a starting point or their starting points are too close. Choose two distinct nonintersecting lines.");
+  if((kind==="parallel"||kind==="cyclic")&&Math.abs(sine(diff(a,b),diff(a,c)))<=eps)
+    return t("Di chuyển "+c.name+" ra xa đường "+a.name+b.name+". Ba điểm đầu đang thẳng hàng hoặc gần thẳng hàng.",
+      "Move "+c.name+" away from line "+a.name+b.name+". The first three points are collinear or nearly so.");
+}
 
 export function examine(
   kind: Relation,
@@ -109,15 +145,24 @@ export function examine(
   links: FigureLink[],
   existingDb?: DeductionDB,
 ): ExaminationResult | null {
-  const num = measureRelation(kind, points);
+  if (points.length!==arity(kind)||!points.every(finite)||conflictingPoint(points)) return null;
+  const snapshot = checkSnapshot(kind,points,links);
+  let num = measureRelation(kind, points);
+  // Two very close parallel lines can fall inside the screen tolerance.
+  if (!num && kind === "parallel" && snapshot === true) {
+    const [a,b,c,d] = points.map(p => p.name);
+    num = { goal: `${a}${b} ∥ ${c}${d}`, formula: `det(${a}${b}, ${c}${d}) = 0`, error: 0 };
+  }
   if (!num) return null;
   const names = points.map((p) => p.name);
   const db = existingDb ?? deduce(links,undefined,names);
-  const synthetic = explainSynthetic(kind, names, db);
+  const extra = snapshot!==false && num.error<=eps ? auxiliary(kind,points,links) ?? searchBridge(kind,points,links) : null;
+  const synthetic = explainSynthetic(kind, names, db) ?? extra?.steps ?? null;
   const proof = certify(kind, names, links);
-  const proved = proof.zero || !!synthetic;
-  const status = num.error > eps ? "different" : proved ? "proved" : "observed";
-  return { ...num, status, proof, synthetic };
+  const proved = (proof.zero && !proof.incomplete && !proof.limited) || !!synthetic?.length;
+  const status = num.error > eps && snapshot!==true ? "different" : proved && snapshot!==false ? "proved" : "observed";
+  const alternative=extra?.radius ? searchBridge(kind,points,links) : null;
+  return { ...num, status, proof, synthetic, snapshot, ...(extra?{auxiliary:extra}:{}), ...(alternative?{alternative}:{}) };
 }
 
 export type StabilityProbe = {
@@ -142,14 +187,7 @@ export function probeCounterexample(
 ): StabilityProbe {
   // Follow dependencies back to the actual inputs of this goal. Moving
   // unrelated points cannot provide evidence either way.
-  const relevant = new Set(targetNames);
-  for (let i = links.length - 1; i >= 0; i--) {
-    const { anchors, outputs } = links[i]!;
-    const targets = Object.values(outputs);
-    if (!targets.some(name => relevant.has(name))) continue;
-    for (const name of targets) relevant.delete(name);
-    for (const name of anchors) relevant.add(name);
-  }
+  const relevant = new Set(sources(targetNames,links).inputs);
   const freeAnchors = boardPoints.filter(p => relevant.has(p.name));
   let tested = false;
   let maxError = 0;
@@ -203,7 +241,9 @@ export function discoverProperties(
     if (!num || num.error > eps) continue;
     const hasSynthetic = direct || !!explainSynthetic(kind, names, db);
     if (!hasSynthetic && ++expansions > 24) break;
-    const status = hasSynthetic || certify(kind, names, links).zero ? "proved" : "observed";
+    if (checkSnapshot(kind,pts,links) === false) continue;
+    const proof = hasSynthetic ? null : certify(kind, names, links);
+    const status = hasSynthetic || (proof?.zero && !proof.incomplete && !proof.limited) ? "proved" : "observed";
     const item = { kind, names, goal: num.goal, status, hasSynthetic } as const;
     if (status === "proved" && proved.length < maxProved) proved.push(item);
     if (status === "observed" && observed.length < maxObserved) observed.push(item);

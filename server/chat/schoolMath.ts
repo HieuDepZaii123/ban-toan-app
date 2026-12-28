@@ -1,4 +1,4 @@
-// Exact school-mathematics solver for plain-text exercises (grades 1–12).
+﻿// Exact school-mathematics solver for plain-text exercises (grades 1–12).
 // Strategy: read the goal and the given quantities, build an exact model (BigInt rationals
 // or polynomials), compute, then check domain conditions before answering.
 // No dynamic code evaluation and no floating-point decisions on exact results.

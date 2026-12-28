@@ -69,6 +69,7 @@ export const captions = {
     "Tổng riêng của chuỗi tiến gần giá trị hội tụ khi thêm số hạng.",
     "Partial sums of a series approach the convergent value as terms are added.",
   ],
+  distributions: ["Mật độ chuẩn có dạng chuông đối xứng quanh trung bình.", "The normal density is symmetric about its mean."],
   "probability-advanced": [
     "Đường cong chuẩn mô tả xác suất tập trung quanh trung bình.",
     "The normal curve describes probability concentrated around the mean.",
