@@ -4,11 +4,24 @@ import { replyLanguage } from "../../server/chat/policy.ts";
 const DIRECT = /(muốn|định|nghĩ đến|sẽ|sắp)\s+(tự tử|tự sát|tự vẫn|tự hại|chết)|chết cho xong|chết đi cho|(không|chẳng|chả|ko) muốn sống|kết liễu|tự làm đau|rạch tay|cắt tay(?!\s*áo)|muon chet|khong muon song|kill myself|want to die|end my life|suicidal|hurt(ing)? myself|cut(ting)? myself(?! (a|an|some|the)\b)|harm(ing)? myself/i;
 /** Từ cũng có thể nằm trong đề thống kê ("tỉ lệ học sinh bị bắt nạt"), nên bỏ qua khi tin rõ là đề toán. */
 const TOPIC = /tự tử|tự sát|tự vẫn|tự hại|bị (xâm hại|lạm dụng|quấy rối|bạo hành|đánh đập|bắt nạt)|suicide|self[- ]?harm|(abus(es?|ed|ing)|molest(s|ed|ing)?|bull(y|ies|ied|ying)) me\b|(being|get|getting|got|am|was) (bullied|abused|molested)/i;
+// First-person disclosures must not be discarded merely for mentioning statistics.
+const PERSONAL = /(?:\bem|\btôi|\bmình|\bcon|\btớ|\bcháu)\s+(?:đang\s+)?bị\s+(?:xâm hại|lạm dụng|quấy rối|bạo hành|đánh đập|bắt nạt)|\b(?:I (?:am|was|got|have been|am being) (?:bullied|abused|molested)|(?:bullied|abused|molested) me)\b/i;
 const STATISTICS = /%|tỉ lệ|tỷ lệ|xác suất|khảo sát|thống kê|phần trăm|probability|percent|survey|statistic|\brate\b/i;
 
 export function inDistress(raw: string): boolean {
   const text = raw.normalize("NFC");
-  return DIRECT.test(text) || (TOPIC.test(text) && !STATISTICS.test(text));
+  return DIRECT.test(text) || PERSONAL.test(text) || (TOPIC.test(text) && !STATISTICS.test(text));
+}
+
+/** Keep a private exchange visible in memory only; never persist or forward either turn. */
+export function shareableTurns<T extends { role: string; content: string; private?: boolean }>(turns: readonly T[]): T[] {
+  let previousPrivateUser = false;
+  return turns.filter(turn => {
+    const privateUser = turn.role === "user" && (turn.private === true || inDistress(turn.content));
+    const omit = turn.private === true || privateUser || (turn.role === "assistant" && previousPrivateUser);
+    previousPrivateUser = privateUser;
+    return !omit;
+  });
 }
 
 /**

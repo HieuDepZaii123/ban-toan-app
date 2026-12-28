@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { normalizeMath } from "./format.ts";
 import { advancedAnswer, checkWithSympy } from "./sympyCheck.ts";
 import { tutorMath } from "./tutorMath.ts";
-import { inDistress, safetyReply } from "../../src/chat/safety.ts";
+import { safetyReply, shareableTurns } from "../../src/chat/safety.ts";
 
 import type { Limit, Quota } from "./limit.ts";
 import type { ChatImage } from "./model.ts";
@@ -86,7 +86,7 @@ export async function handleChat(request: Request, env: ChatEnv): Promise<Respon
   const safe = safetyReply(last.content);
   if (safe) return json(200, { reply: safe, mode: env.mode, safety: true });
   // Tin riêng tư ở các lượt trước cũng không được gửi cho nhà cung cấp mô hình.
-  const messages = all.filter((turn) => turn.role !== "user" || !inDistress(turn.content));
+  const messages = shareableTurns(all);
 
   const askedMode = typeof body.mode === "string" ? body.mode : "hint";
   const mode: TutorMode = MODES.includes(askedMode as TutorMode) ? (askedMode as TutorMode) : "hint";

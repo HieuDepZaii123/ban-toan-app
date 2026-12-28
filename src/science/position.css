@@ -1,0 +1,51 @@
+.pos-lab {
+  --pos-tint: color-mix(in srgb, var(--accent) 8%, var(--sheet));
+  max-width: min(68ch, 100%);
+  min-width: 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  margin: 2rem 0;
+  color: var(--ink);
+}
+.pos-lab header { border-top: 3px solid var(--accent); padding-top: 1.2rem; }
+.pos-lab .pos-kicker { color: var(--accent); font-size: .82rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.pos-lab header h2 { font: 700 clamp(1.45rem, 4vw, 1.9rem)/1.25 Georgia, serif; margin: .55rem 0; text-wrap: balance; }
+.pos-lab header p { color: var(--muted); margin: .5rem 0 1rem; }
+.pos-terms { margin: 0 0 1rem; }
+.pos-terms summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.pos-terms dl, .pos-out { margin: .4rem 0; font-size: .93rem; }
+.pos-terms dl div, .pos-out div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem .8rem; border-bottom: 1px solid var(--line); padding: .3rem 0; }
+.pos-terms dt { font-weight: 700; flex: 0 0 auto; }
+.pos-terms dd { margin: 0; flex: 1 1 14rem; color: var(--muted); }
+.pos-out dt { color: var(--muted); }
+.pos-out dd { margin: 0; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.pos-board { background: var(--pos-tint); padding: clamp(.8rem, 3vw, 1.4rem); border: 1px solid var(--line); border-radius: .85rem; }
+.pos-board h4 { font-size: 1.05rem; margin: 1.2rem 0 .3rem; }
+.pos-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr)); gap: .4rem; margin-bottom: .8rem; }
+.pos-lab button {
+  font: inherit; font-size: .93rem; font-weight: 600; cursor: pointer;
+  min-height: 44px; padding: .45rem .7rem;
+  background: var(--sheet); color: var(--ink); border: 1px solid var(--line); border-radius: .55rem;
+}
+.pos-lab button[aria-pressed=true] { background: var(--accent); color: var(--sheet); border-color: var(--accent); }
+.pos-lab button:hover { border-color: var(--accent); }
+.pos-lab :is(input, button, summary):focus-visible { outline: 3px solid var(--clay); outline-offset: 3px; }
+.pos-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .5rem 1.2rem; }
+.pos-range { display: grid; align-content: end; min-width: 0; font-size: .93rem; }
+.pos-range span { display: flex; justify-content: space-between; gap: .4rem; align-items: baseline; }
+.pos-range b { color: var(--accent); font-variant-numeric: tabular-nums; }
+.pos-range input { width: 100%; min-width: 0; height: 32px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.pos-move { margin-top: .6rem; }
+.pos-status { margin: .9rem 0; padding: .6rem .8rem; border-radius: .55rem; border-left: 4px solid var(--accent); background: var(--sheet); font-weight: 600; font-size: .95rem; }
+.pos-status[data-bad=true] { border-left-color: var(--clay); color: var(--clay); }
+.pos-chart { display: block; width: min(100%, 30rem); margin: .6rem auto; }
+.pos-scroll { overflow-x: auto; }
+.pos-scroll table { border-collapse: collapse; width: 100%; font-size: .88rem; font-variant-numeric: tabular-nums; }
+.pos-scroll caption { text-align: left; color: var(--muted); padding-bottom: .3rem; }
+.pos-scroll th, .pos-scroll td { padding: .3rem .45rem; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+.pos-scroll thead th, .pos-scroll tbody th { text-align: left; }
+.pos-scroll tr[aria-current=true] { background: var(--accent-soft); font-weight: 700; }
+.pos-lessons { margin: 1rem 0 .6rem; padding-left: 1.2rem; font-size: .93rem; }
+.pos-lab .pos-reset { margin-top: .5rem; }
+.pos-board small { display: block; color: var(--muted); margin-top: .9rem; }
+@media (max-width: 460px) { .pos-lab .pos-reset { width: 100%; } }

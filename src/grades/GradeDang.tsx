@@ -7,7 +7,7 @@ import { MathText } from "../ui/MathText.tsx";
 import { PageFrame } from "../ui/PageFrame.tsx";
 import { useLang } from "../ui/useLang.ts";
 
-/** Dạng bài và phương pháp giải của một lớp: mười dạng, mỗi dạng nhận dạng, cách giải, ví dụ, lỗi hay gặp và bài luyện. */
+/** Dạng bài và phương pháp giải của một lớp: mỗi dạng nhận dạng, cách giải, ví dụ, lỗi hay gặp và bài luyện. */
 export function DangView({ book }: { book: GradeBook }) {
   const lang = useLang();
   const list = dangByGrade[book.grade] ?? [];
@@ -23,7 +23,7 @@ export function DangView({ book }: { book: GradeBook }) {
       lead={t(
         lang,
         "Các dạng bài thường gặp của lớp này. Nhận ra dạng trước, làm theo các bước, rồi tự luyện một bài.",
-        "Ten common problem types for this grade. Recognise the type first, follow the steps, then try one yourself.",
+        "Common problem types for this grade. Recognise the type first, follow the steps, then try one yourself.",
       )}
     >
       <p>
@@ -71,6 +71,22 @@ export function DangView({ book }: { book: GradeBook }) {
           <p>
             <MathText text={say(dang.mistake)} />
           </p>
+          {dang.use ? (
+            <>
+              <h3>{t(lang, "Ứng dụng thực tế", "Real-life use")}</h3>
+              <p>
+                <MathText text={say(dang.use)} />
+              </p>
+            </>
+          ) : null}
+          {dang.skill ? (
+            <>
+              <h3>{t(lang, "Kỹ năng rèn được", "Skills you build")}</h3>
+              <p>
+                <MathText text={say(dang.skill)} />
+              </p>
+            </>
+          ) : null}
           <h3>{t(lang, "Tự luyện", "Try it")}</h3>
           <p>
             <MathText text={say(dang.drill.prompt)} />

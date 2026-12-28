@@ -87,6 +87,24 @@ export const MIGRATIONS: readonly (readonly string[])[] = [
       created_at BIGINT NOT NULL
     )`,
   ],
+  [
+    // Blog và thảo luận (server/blog.ts). Bật RLS và không tạo policy: khóa anon của Supabase (Data API)
+    // không đọc hay ghi được, chỉ máy chủ nối trực tiếp bằng chủ bảng mới dùng được.
+    `CREATE TABLE IF NOT EXISTS bt_blog (
+      id TEXT PRIMARY KEY,
+      thread TEXT NOT NULL,
+      post_id TEXT REFERENCES bt_blog(id) ON DELETE CASCADE,
+      target TEXT NOT NULL,
+      title TEXT NOT NULL,
+      body TEXT NOT NULL,
+      owner_key TEXT NOT NULL,
+      stamp BIGINT NOT NULL,
+      flagged BOOLEAN DEFAULT FALSE
+    )`,
+    "CREATE INDEX IF NOT EXISTS bt_blog_thread ON bt_blog (thread, stamp DESC)",
+    "CREATE INDEX IF NOT EXISTS bt_blog_owner ON bt_blog (owner_key, stamp DESC)",
+    "ALTER TABLE bt_blog ENABLE ROW LEVEL SECURITY",
+  ],
 ];
 
 /** Khóa advisory riêng của app (số tùy chọn, cố định). */

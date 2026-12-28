@@ -1,6 +1,6 @@
 import "./tutorLayout.css";
 import { localReply } from "./localTutor.ts";
-import { safetyReply } from "./safety.ts";
+import { safetyReply, shareableTurns } from "./safety.ts";
 import { useEffect, useRef, useState } from "react";
 import { routePath } from "../lib/langPath.ts";
 import { A } from "../lib/route.tsx";
@@ -21,7 +21,7 @@ import { useSlice } from "../lib/store.ts";
 import { skills, topics } from "./adaptiveTasks.ts";
 import { coach, commands, defaults, loadProfile, recommend, storageKey, type Round, type Profile, type Action } from "./personalCoach.ts";
 
-type Turn = { role: "user" | "assistant"; content: string };
+type Turn = { role: "user" | "assistant"; content: string; private?: boolean };
 type TutorMode = "hint" | "solve" | "check";
 type ChatState = {
   transcription?: string;
@@ -83,13 +83,13 @@ function loadHistory(): Turn[] {
     const raw = localStorage.getItem(HISTORY) || sessionStorage.getItem(HISTORY) || "[]";
     const parsed: unknown = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
-    return parsed.flatMap((item) => {
+    return shareableTurns(parsed.flatMap((item) => {
       if (!item || typeof item !== "object") return [];
       const row = item as { role?: string; content?: string };
       if ((row.role !== "user" && row.role !== "assistant") || typeof row.content !== "string") return [];
       const role: Turn["role"] = row.role === "assistant" ? "assistant" : "user";
       return [{ role, content: row.content }];
-    }).slice(-12);
+    })).slice(-12);
   } catch {
     return [];
   }
@@ -242,7 +242,7 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
   }, [onClose, studio]);
 
   useEffect(() => {
-    try { localStorage.setItem(HISTORY, JSON.stringify(turns)); } catch { /* ignore */ }
+    try { localStorage.setItem(HISTORY, JSON.stringify(shareableTurns(turns))); } catch { /* ignore */ }
   }, [turns, busy]);
   useEffect(()=>{
     scroller.current?.scrollTo({top:scroller.current.scrollHeight});
@@ -302,7 +302,7 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
     // Tin có dấu hiệu tự hại hay bị xâm hại được trả lời ngay trên máy: không gửi đi đâu, không tính lượt.
     const safe = safetyReply(typed);
     if (safe) {
-      (learning ? setSession : setTurns)((current) => [...current, { role: "user" as const, content: typed }, { role: "assistant" as const, content: safe }].slice(-12));
+      (learning ? setSession : setTurns)((current) => [...current, { role: "user" as const, content: typed, private: true }, { role: "assistant" as const, content: safe, private: true }].slice(-12));
       if (text === undefined) setDraft("");
       setNote("");
       return;
@@ -314,7 +314,7 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
       setNote(t(lang, `Hết ${LOCAL_LIMIT} tin mẫu hôm nay. Mai tiếp, hoặc bỏ chế độ mẫu để dùng máy chủ.`, `The ${LOCAL_LIMIT} sample messages for today are used.`));
       return;
     }
-    const next = [...turns, { role: "user" as const, content }].slice(-12);
+    const next = [...shareableTurns(turns), { role: "user" as const, content }].slice(-12);
     const sentMode: TutorMode = text === undefined ? tutorMode : "hint";
     const label = attached ? t(lang, "(kèm ảnh) ", "(photo attached) ") : "";
     const asked: Turn = { role: "user", content: label + content };

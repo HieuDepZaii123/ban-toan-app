@@ -43,6 +43,8 @@ export function DangHoc({ topicId }: { topicId: string }) {
           <p><b>Phương pháp.</b> <MathText text={dang.phuongPhap} /></p>
           <WorkedBlock item={dang.viDu} />
           <p><b>Lỗi hay gặp.</b> <MathText text={dang.loi} /></p>
+          {dang.ungDung ? <p><b>Ứng dụng thực tế.</b> <MathText text={dang.ungDung} /></p> : null}
+          {dang.kyNang ? <p><b>Kỹ năng rèn được.</b> <MathText text={dang.kyNang} /></p> : null}
           <DrillBlock item={dang.luyen} />
         </article>
       ))}

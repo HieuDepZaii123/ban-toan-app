@@ -2,7 +2,7 @@
  * Math tutor: bilingual demo replies, open chat, and rate / daily limits.
  * Run with: tsx scripts/chat.test.ts
  */
-import { inDistress } from "../src/chat/safety.ts";
+import { inDistress, shareableTurns } from "../src/chat/safety.ts";
 import { cards } from "../src/content/cards.ts";
 import { isYoutubeId, lectures } from "../src/content/lectures.ts";
 import { handleChat, type ChatEnv, type ChatTurn } from "../server/chat/handlers.ts";
@@ -204,11 +204,15 @@ assert(String(unverifiedPhoto.json.reply).includes("chưa xác minh"),"flag unve
   for (const plain of ["Khảo sát 200 bạn, tỉ lệ học sinh bị bắt nạt là 12%. Tính số bạn.", "I cut myself a slice, 1/8 of the pie", "cắt tay áo dài 30 cm", "Hôm nay là sinh nhật mình"]) {
     assert(!inDistress(plain), `not distress: ${plain}`);
   }
+  assert(inDistress("Em bị bắt nạt, trong khảo sát có 12% bạn giống em."), "first-person disclosure overrides statistics exception");
+  assert(inDistress("I was bullied and read a survey about it"), "English first-person disclosure");
+  const publicTurns = shareableTurns([{ role:"user", content:"em bị bắt nạt" }, { role:"assistant", content:"private reply" }, { role:"user", content:"Hình học" }]);
+  assert(publicTurns.length === 1 && publicTurns[0]?.content === "Hình học", "private exchange excluded from history");
   let sent = "";
   await post(env({ mode: "live", complete: async (_, turns) => { sent = JSON.stringify(turns); return "Một gợi ý."; } }), { messages: [
     { role: "user", content: "em muốn chết" }, { role: "assistant", content: "111" }, { role: "user", content: "Vì sao người ta học hình học?" },
   ] });
-  assert(sent.includes("hình học") && !sent.includes("muốn chết"), "an earlier private message is not forwarded to the model");
+  assert(sent.includes("hình học") && !sent.includes("muốn chết") && !sent.includes("111"), "an earlier private message is not forwarded to the model");
 }
 assert(!demoReply("Hôm nay là sinh nhật mình").includes("/t/trig"), "birthday is not trigonometry");
 assert(demoReply("sin 30 độ bằng bao nhiêu").includes("/t/trig"), "sin on its own is still trigonometry");

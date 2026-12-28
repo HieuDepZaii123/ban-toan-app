@@ -108,4 +108,112 @@ export const EXPLAIN_LOP1_9_EXTRA: Record<string, Explain> = {
     why: R`Đối xứng qua tâm $O$ đưa mỗi đỉnh sang một đỉnh đối diện, cách $O$ một khoảng như nhau. Các đỉnh phải ghép thành từng cặp nên số đỉnh là số chẵn, còn tam giác có $3$ đỉnh nên không thể có tâm đối xứng.`,
     pit: R`Nhầm tâm đối xứng với trục đối xứng. Trục đối xứng là một đường thẳng để gấp, còn tâm đối xứng là một điểm để quay nửa vòng; hình thang cân có trục nhưng không có tâm đối xứng.`,
   },
+  "cong-tru-da-thuc-7": {
+    why: R`Mỗi hạng tử có dạng $ax^n$, nên hai hạng tử cùng số mũ là $ax^n$ và $bx^n$. Đặt $x^n$ làm thừa số chung, ta có $ax^n+bx^n=(a+b)x^n$, nghĩa là chỉ cộng hệ số.`,
+    pit: R`Quên đổi dấu mọi hạng tử trong ngoặc khi trừ đa thức. Dấu trừ trước ngoặc làm $-(x-4)$ thành $-x+4$ chứ không phải $-x-4$.`,
+  },
+  "nhan-da-thuc-7": {
+    why: R`Phép nhân phân phối đối với phép cộng: $(a+b)\cdot C=a\cdot C+b\cdot C$. Áp dụng liên tiếp cho từng hạng tử của đa thức thứ nhất, ta phải nhân nó với cả đa thức thứ hai.`,
+    pit: R`Chỉ nhân hạng tử đầu với hạng tử đầu và hạng tử cuối với hạng tử cuối, bỏ sót các tích chéo. Tích $(x+2)(x+3)$ có bốn tích riêng, không phải hai.`,
+  },
+  "chia-da-thuc-7": {
+    why: R`Phép chia là phép ngược của phép nhân: $A:B=Q$ khi $A=B\cdot Q$. Vì thế sau mỗi phép chia, thương nhân với số chia phải trả lại đúng số bị chia.`,
+    pit: R`Quên chia một hạng tử cho đơn thức, hoặc trừ sai dấu khi lấy số bị chia trừ tích riêng. Sau khi chia nên nhân thương với số chia để kiểm tra.`,
+  },
+  "bdt-tam-giac-7": {
+    why: R`Đường thẳng là đường ngắn nhất nối hai điểm. Đi thẳng từ $B$ đến $C$ ngắn hơn đi vòng qua $A$, nên $BC<AB+AC$.`,
+    pit: R`Chỉ so sánh hai cạnh ngắn với nhau, hoặc nhận cả trường hợp bằng nhau. Nếu tổng hai cạnh bằng cạnh còn lại thì ba điểm thẳng hàng, không có tam giác.`,
+  },
+  "goc-canh-doi-7": {
+    why: R`Giả sử $AC>AB$. Lấy $D$ trên cạnh $AC$ sao cho $AD=AB$, thì tam giác $ABD$ cân nên $\widehat{ABD}=\widehat{ADB}$. Góc $ADB$ là góc ngoài của tam giác $BDC$ nên lớn hơn góc $C$, suy ra $\widehat{B}>\widehat{C}$.`,
+    pit: R`Nhầm cạnh lớn nhất với cạnh kề góc lớn nhất. Cạnh lớn nhất nằm đối diện với góc lớn nhất, tức là không đi qua đỉnh của góc đó.`,
+  },
+  "vuong-goc-xien-7": {
+    why: R`Trong tam giác $AHB$ vuông tại $H$, hai góc còn lại đều nhọn nên góc vuông là góc lớn nhất. Cạnh đối diện góc lớn nhất là cạnh lớn nhất, suy ra $AB>AH$.`,
+    pit: R`Cho rằng đường xiên nào cũng ngắn hơn hoặc bằng đường vuông góc. Đoạn $AH$ vuông góc với $d$ mới là đoạn ngắn nhất, vì mọi đường xiên đều dài hơn nó.`,
+  },
+  "trung-tuyen-7": {
+    why: R`Ba trung tuyến chia tam giác thành sáu tam giác nhỏ có diện tích bằng nhau. Phần từ đỉnh đến $G$ chứa hai tam giác, phần từ $G$ đến trung điểm chứa một tam giác, và các tam giác này cùng chiều cao, nên tỉ lệ hai đoạn là $2:1$.`,
+    pit: R`Lấy $\frac{2}{3}$ của đoạn từ trọng tâm đến trung điểm, hoặc lấy $\frac{2}{3}$ từ phía trung điểm. Tỉ lệ $\frac{2}{3}$ luôn tính trên cả đường trung tuyến và đo từ đỉnh.`,
+  },
+  "phan-giac-3-duong-7": {
+    why: R`Điểm nằm trên tia phân giác của một góc thì cách đều hai cạnh của góc. Giao điểm $I$ của hai đường phân giác cách đều ba cạnh, nên $I$ cũng nằm trên đường phân giác thứ ba.`,
+    pit: R`Nhầm điểm cách đều ba cạnh với điểm cách đều ba đỉnh. Giao ba đường phân giác cách đều ba cạnh, còn điểm cách đều ba đỉnh là giao ba đường trung trực.`,
+  },
+  "trung-truc-3-duong-7": {
+    why: R`Gọi $I$ là trung điểm của $AB$ và $M$ nằm trên trung trực của $AB$. Hai tam giác vuông $MIA$ và $MIB$ có chung $MI$ và $IA=IB$, nên bằng nhau, suy ra $MA=MB$.`,
+    pit: R`Nhầm giao ba đường trung trực với giao ba đường phân giác. Điểm cách đều ba đỉnh nằm trên các đường trung trực, còn điểm cách đều ba cạnh nằm trên các đường phân giác.`,
+  },
+  "duong-cao-3-duong-7": {
+    why: R`Qua mỗi đỉnh kẻ đường thẳng song song với cạnh đối diện, ta được một tam giác lớn hơn. Ba đường cao của tam giác ban đầu là ba đường trung trực của tam giác lớn đó, mà ba đường trung trực cùng đi qua một điểm nên ba đường cao cũng vậy.`,
+    pit: R`Cho rằng đường cao luôn nằm trong tam giác. Với tam giác tù có hai đường cao nằm ngoài tam giác, và đường cao chỉ trùng với trung tuyến khi tam giác cân tại đỉnh đó.`,
+  },
+  "thu-thap-du-lieu-7": {
+    why: R`Muốn kết luận đúng về cả nhóm, dữ liệu phải lấy từ các đối tượng đại diện cho nhóm đó. Mỗi đối tượng chỉ ghi vào một nhóm, nên tổng các phần phải bằng số đối tượng được khảo sát.`,
+    pit: R`Khảo sát một nhóm quá nhỏ hoặc toàn những bạn giống nhau rồi kết luận cho cả trường. Nên cộng lại các số trong bảng để kiểm tra có khớp với tổng số đối tượng hay không.`,
+  },
+  "don-thuc-nhieu-bien": {
+    why: R`Đơn thức là một tích, nên có thể đổi chỗ và nhóm các thừa số: nhân hệ số với hệ số, và nhân các lũy thừa cùng cơ số bằng cách cộng số mũ. Cộng trừ chỉ làm được với các đơn thức đồng dạng, vì khi đó đặt được phần biến chung ra ngoài: $3x^2y+5x^2y=(3+5)x^2y$.`,
+    pit: R`Gộp hai đơn thức không đồng dạng, chẳng hạn viết $x^2y+xy^2=2x^2y^2$. Chỉ gộp được khi phần biến giống hệt nhau. Khi nhân, hay nhầm cộng hệ số hoặc nhân số mũ.`,
+  },
+  "da-thuc-nhieu-bien": {
+    why: R`Đa thức là tổng các đơn thức, nên các quy tắc quen thuộc của số vẫn dùng được: giao hoán, kết hợp và bỏ ngoặc. Trừ một đa thức là cộng với đa thức đối của nó, tức là đổi dấu mọi hạng tử trong ngoặc.`,
+    pit: R`Chỉ đổi dấu hạng tử đầu tiên khi bỏ ngoặc có dấu trừ đứng trước. Chẳng hạn $-(x-3)=-x+3$, không phải $-x-3$.`,
+  },
+  "nhan-da-thuc": {
+    why: R`Nhân đa thức dựa vào tính chất phân phối $a(b+c)=ab+ac$. Nhân hai đa thức là dùng tính chất này hai lần, nên phải có mọi tích của một hạng tử với một hạng tử. Chia cho đơn thức là phép ngược của nhân, nên chia được từng hạng tử.`,
+    pit: R`Bỏ sót các tích chéo khi nhân hai đa thức, hoặc sai dấu khi nhân với một hạng tử âm. Cần đếm đủ số tích: hai đa thức có $m$ và $n$ hạng tử thì có $m\cdot n$ tích.`,
+  },
+  "pt-cong-tru": {
+    why: R`Phân thức cũng là phân số mà tử và mẫu là đa thức, nên chỉ cộng trừ được khi cùng mẫu. Quy đồng là nhân cả tử và mẫu với cùng một đa thức khác $0$, nên không làm đổi giá trị của phân thức.`,
+    pit: R`Cộng cả tử lẫn mẫu, chẳng hạn $\frac{1}{x}+\frac{1}{y}=\frac{2}{x+y}$, hoặc quên đổi dấu mọi hạng tử của tử khi trừ.`,
+  },
+  "pt-nhan-chia": {
+    why: R`Phân thức nhân và chia theo đúng quy tắc của phân số vì chúng là phân số có tử và mẫu là đa thức. Chia cho một phân thức bằng nhân với nghịch đảo của nó, vì $\frac{A}{B}\cdot\frac{B}{A}=1$.`,
+    pit: R`Quên điều kiện: ngoài các mẫu, phân thức đứng sau dấu chia cũng phải khác $0$. Hay gạch nhầm các hạng tử trong một tổng, như gạch $x$ trong $\frac{x+2}{x}$, thay vì chỉ gạch nhân tử chung.`,
+  },
+  "hinh-thang-can": {
+    why: R`Hai góc kề một đáy bằng nhau làm hình thang đối xứng qua đường trung trực của hai đáy. Phép đối xứng này đưa cạnh bên này sang cạnh bên kia và đường chéo này sang đường chéo kia, nên chúng bằng nhau.`,
+    pit: R`Nghĩ rằng hình thang có hai cạnh bên bằng nhau thì là hình thang cân. Hình bình hành cũng có hai cạnh bên bằng nhau nhưng các góc kề đáy không bằng nhau.`,
+  },
+  "hinh-thoi-dau-hieu": {
+    why: R`Trong hình bình hành, hai đường chéo cắt nhau tại trung điểm. Nếu chúng vuông góc thì mỗi đường chéo là đường trung trực của đường chéo kia, nên $AB=AD$. Hình bình hành có hai cạnh kề bằng nhau thì cả bốn cạnh bằng nhau, tức là hình thoi.`,
+    pit: R`Kết luận một tứ giác là hình thoi chỉ vì hai đường chéo vuông góc. Phải có thêm điều kiện đó là hình bình hành, tức là hai đường chéo cắt nhau tại trung điểm mỗi đường.`,
+  },
+  "hinh-vuong-dau-hieu": {
+    why: R`Hình vuông thỏa cả điều kiện của hình chữ nhật (bốn góc vuông) và của hình thoi (bốn cạnh bằng nhau). Vì vậy một hình chữ nhật chỉ cần thêm hai cạnh kề bằng nhau, và một hình thoi chỉ cần thêm một góc vuông, là thành hình vuông.`,
+    pit: R`Nhầm hai đường chéo vuông góc là dấu hiệu của hình vuông. Tính chất này mọi hình thoi đều có nên chưa đủ; cần thêm một góc vuông hoặc hai đường chéo bằng nhau.`,
+  },
+  "dd-gg": {
+    why: R`Hai góc bằng nhau thì góc thứ ba cũng bằng nhau vì tổng ba góc của tam giác là $180^\circ$. Khi cả ba góc bằng nhau thì hai tam giác có cùng hình dạng, chỉ khác kích thước, nên các cạnh tương ứng tỉ lệ.`,
+    pit: R`Viết sai thứ tự các đỉnh nên lập sai tỉ số. Các đỉnh tương ứng là những đỉnh có góc bằng nhau, và các cạnh tương ứng là những cạnh đối diện với các góc bằng nhau.`,
+  },
+  "dd-cgc": {
+    why: R`Hai cạnh kề một góc cùng với góc đó xác định hoàn toàn hình dạng của tam giác. Nếu hai cạnh tỉ lệ và góc xen giữa bằng nhau thì cạnh thứ ba cũng tỉ lệ với cùng tỉ số, nên hai tam giác đồng dạng.`,
+    pit: R`Dùng góc không xen giữa hai cạnh đã cho. Với hai cạnh tỉ lệ và một góc không xen giữa bằng nhau thì chưa kết luận được hai tam giác đồng dạng.`,
+  },
+  "dd-ccc": {
+    why: R`Ba cạnh tỉ lệ nghĩa là tam giác này là bản phóng to hoặc thu nhỏ của tam giác kia theo một tỉ số cố định. Khi đó hình dạng giữ nguyên nên các góc tương ứng bằng nhau, và hai tam giác đồng dạng.`,
+    pit: R`Chỉ kiểm tra hai cặp cạnh rồi kết luận, hoặc ghép các cạnh không tương ứng. Nên sắp các cạnh của mỗi tam giác theo thứ tự từ nhỏ đến lớn rồi mới lập tỉ số, và phải đủ cả ba cặp.`,
+  },
+  "dd-ung-dung": {
+    why: R`Tia nắng mặt trời coi như song song nên cùng một lúc, các vật thẳng đứng và bóng của chúng tạo thành các tam giác vuông có góc nhọn bằng nhau. Các tam giác đó đồng dạng nên chiều cao tỉ lệ với độ dài bóng.`,
+    pit: R`Lập tỉ lệ sai cặp cạnh tương ứng, chẳng hạn nhân chiều cao với bóng thay vì lập tỉ số. Chiều cao phải so với chiều cao và bóng phải so với bóng.`,
+  },
+  "bieu-do-cot-kep": {
+    why: R`Hai cột cạnh nhau cùng đo theo một trục nên so sánh trực tiếp bằng chiều cao. Mỗi giá trị đọc từ đỉnh cột trên trục tung, nên tổng, hiệu và tỉ lệ đều được tính từ chính các số này.`,
+    pit: R`Chỉ so sánh một cột rồi kết luận cho cả nhóm, hoặc đọc sai giá trị vì không nhìn đơn vị và chia vạch trên trục.`,
+  },
+  "bieu-do-doan-thang": {
+    why: R`Mỗi điểm cho giá trị tại một mốc thời gian, đoạn nối hai điểm liên tiếp cho thấy xu hướng giữa hai mốc. Hiệu hai giá trị liên tiếp là mức tăng hoặc giảm, và đoạn càng dốc thì thay đổi càng nhanh.`,
+    pit: R`Tính phần trăm tăng giảm so với giá trị sau thay vì giá trị trước. Chẳng hạn từ $50$ lên $60$ là tăng $\frac{10}{50}=20\%$, không phải $\frac{10}{60}$.`,
+  },
+  "bieu-do-hinh-quat": {
+    why: R`Cả hình tròn ứng với toàn bộ dữ liệu, nên các phần trăm cộng lại bằng $100\%$ và các góc ở tâm cộng lại bằng $360^\circ$. Góc của mỗi hình quạt tỉ lệ thuận với phần trăm của nó.`,
+    pit: R`Đọc hình quạt như số lượng thay vì tỉ lệ, rồi so sánh hai biểu đồ có tổng khác nhau. Cũng hay quên $1\%$ ứng với $3{,}6^\circ$ chứ không phải $1^\circ$.`,
+  },
+  "chon-bieu-do": {
+    why: R`Độ cao cột giúp so sánh, hướng đoạn thẳng cho thấy xu hướng, góc hình quạt cho thấy tỉ lệ trong tổng. Chọn đúng biểu đồ thì điều muốn nói hiện ra rõ và ít gây hiểu nhầm.`,
+    pit: R`Chọn biểu đồ theo vẻ đẹp thay vì mục đích, chẳng hạn dùng hình quạt cho số liệu theo thời gian, hoặc nối đoạn thẳng giữa các nhóm rời rạc, vì đoạn nối khi đó không có ý nghĩa.`,
+  },
 };

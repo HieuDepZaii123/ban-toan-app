@@ -33,6 +33,9 @@ test.each(["ask", "practice"])("gives the helpline on the device when a student 
     }
     await user.type(container.querySelector("textarea")!, "em muốn chết cho xong{Enter}");
     expect(await screen.findByText(/Tổng đài Quốc gia Bảo vệ Trẻ em/)).toBeVisible();
+    const stored = localStorage.getItem("ban-toan-chat-private") ?? "";
+    expect(stored).not.toContain("em muốn chết");
+    expect(stored).not.toContain("Tổng đài Quốc gia Bảo vệ Trẻ em");
     expect(network).not.toHaveBeenCalled();
   } finally { vi.unstubAllGlobals(); }
 });
