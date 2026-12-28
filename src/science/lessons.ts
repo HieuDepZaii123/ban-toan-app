@@ -130,16 +130,16 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
         "Quãng đường rơi tự do tỉ lệ với bình phương thời gian; vận tốc chạm đất $v=gt$ với $g\\approx9{,}8\\ \\mathrm{m/s^2}$.",
       ],
       bitsEn: [
-        "Free fall near the ground: $h=4{,}9t^2$ when air resistance is ignored, with $h$ in metres and $t$ in seconds.",
+        "Free fall near the ground: $h=4.9t^2$ when air resistance is ignored, with $h$ in metres and $t$ in seconds.",
         "Time is taken as the positive root.",
-        "Free-fall distance is proportional to the square of time; impact speed is $v=gt$ with $g\\approx9{,}8\\ \\mathrm{m/s^2}$.",
+        "Free-fall distance is proportional to the square of time; impact speed is $v=gt$ with $g\\approx9.8\\ \\mathrm{m/s^2}$.",
       ],
       drill: {
         q: "Từ 122,5 m, $h=4{,}9t^2$. Sau bao nhiêu giây chạm đất?",
-        qEn: "From 122.5 m, with $h=4{,}9t^2$, how many seconds until it hits the ground?",
+        qEn: "From 122.5 m, with $h=4.9t^2$, how many seconds until it hits the ground?",
         answer: "5",
         steps: ["$4{,}9t^2=122{,}5$.", "$t^2=25$.", "$t=5$."],
-        stepsEn: ["$4{,}9t^2=122{,}5$.", "$t^2=25$.", "$t=5$."],
+        stepsEn: ["$4.9t^2=122.5$.", "$t^2=25$.", "$t=5$."],
       },
       extraDrills: [{
         q: "Vật rơi tự do từ độ cao 45 m, lấy $g=10\\ \\mathrm{m/s^2}$. Tính thời gian rơi và vận tốc chạm đất (bỏ sức cản).",
