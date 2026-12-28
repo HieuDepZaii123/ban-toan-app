@@ -101,3 +101,30 @@
 .solid-method { margin: 8px 0 2px; font-weight: 700; font-size: .9rem; color: var(--accent); }
 .solid-derived { margin: 6px 0; }
 .solid-derived summary { cursor: pointer; font-weight: 600; }
+
+/* Mặt cầu ngoại tiếp. */
+.solid-sphere-outline { fill: rgba(47, 125, 225, .07); stroke: #2f7de1; stroke-width: 1.6; }
+.solid-sphere-ring { fill: none; stroke: #2f7de1; stroke-width: 1.1; stroke-dasharray: 5 4; opacity: .8; }
+.solid-sphere-radius { stroke: #2f7de1; stroke-width: 1.4; stroke-dasharray: 3 3; }
+.solid-ball-toggle { margin: .25rem 0 .5rem; }
+.round-curve { fill: none; }
+.solid-check { display: flex; align-items: center; gap: .4rem; }
+
+/* Phương trình trong Oxyz. */
+.eq-line { stroke-width: 2.4; stroke-linecap: round; }
+.eq-curve { fill: none; stroke-width: 2.2; stroke-linejoin: round; }
+.eq-grid { stroke: var(--ink); stroke-width: .5; opacity: .12; }
+
+/* Bản đồ dạng bài. */
+.map-search { max-width: 360px; margin: 10px 0; }
+.map-chapter h4 { margin: 14px 0 6px; }
+.map-types { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.map-types li { display: flex; gap: 10px; align-items: center; justify-content: space-between; padding: 8px 10px; border: 1px solid var(--line, #ddd); border-radius: 10px; }
+.map-types li div { display: grid; gap: 2px; }
+.map-types li span { font-size: .9rem; opacity: .75; }
+.map-types li button { flex: none; }
+@media (max-width: 560px) { .map-types li { flex-direction: column; align-items: stretch; } }
+.vec-arrow { stroke-width: 2.4; }
+.int-region { fill: color-mix(in srgb, var(--accent) 28%, transparent); stroke: none; }
+.int-mirror { fill: color-mix(in srgb, var(--accent) 12%, transparent); stroke: var(--accent); stroke-dasharray: 4 3; stroke-width: 1; }
+.int-bound { stroke: var(--ink); stroke-dasharray: 3 3; opacity: .45; }

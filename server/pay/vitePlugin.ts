@@ -1,5 +1,6 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { loadEnv, type Connect, type Plugin } from "vite";
+import { localBlog } from "../blogLocal.ts";
 import { adaptChat } from "../chat/nodeAdapter.ts";
 import { healthHandler } from "../http/health.ts";
 import { adaptNewsletter } from "../news/newsletter.ts";
@@ -12,13 +13,14 @@ const ROUTES: Route[] = [
   { prefix: "/api/premium", handle: adaptNode },
   { prefix: "/api/health", handle: healthHandler },
   { prefix: "/api/newsletter", handle: adaptNewsletter },
+  { prefix: "/api/blog", handle: localBlog },
 ];
 
 /** Đường API nào xử lý `path`, hoặc null nếu không phải API. */
 export function routeFor(path: string): Route | null {
   const [pathname, query] = path.split(/\?(.*)/s, 2);
   const action = pathname === "/api/chat" ? new URLSearchParams(query).get("do") : null;
-  const target = action === "health" ? "/api/health" : action === "newsletter" ? "/api/newsletter" : pathname;
+  const target = action === "health" ? "/api/health" : action === "newsletter" ? "/api/newsletter" : action === "blog" ? "/api/blog" : pathname;
   return ROUTES.find(({ prefix }) => target === prefix
     || (prefix !== "/api/health" && target?.startsWith(prefix + "/"))) ?? null;
 }

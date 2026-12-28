@@ -2,7 +2,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, expect, test } from "vitest";
 import { setLang } from "../lib/store.ts";
 import { ScienceStudy } from "./ScienceStudy.tsx";
-import { balances, equation, minVarianceWeight, portfolio, type Entry } from "./chuyenDeMath.ts";
+import { balances, equation, minVarianceWeight, portfolio, statements, type Entry } from "./chuyenDeMath.ts";
 
 beforeEach(() => {
   localStorage.clear();
@@ -63,4 +63,37 @@ test("closed topics render nothing inside, so the lesson's own practice stays un
   render(<ScienceStudy id="ke-toan" />);
   expect(screen.getByText(/Sổ cái, tài khoản chữ T/)).toBeInTheDocument();
   expect(screen.queryByText("Ứng dụng thực tế:")).toBeNull();
+});
+
+test("extended ledger: loan, depreciation, credit sale, allowance and write-off still balance", async () => {
+  render(<ScienceStudy id="ke-toan" />);
+  const box = within(await openTopic(/Sổ cái, tài khoản chữ T/));
+  for (const name of ["Góp vốn 50", "Mua hàng 30", "Bán hàng 25", "Trả thuê 5", "Trả nợ 10", "Vay 30", "Mua máy 60", "Khấu hao 12", "Bán chịu 40", "Lập dự phòng 4", "Xóa sổ nợ 3", "Thu nợ 20"]) {
+    fireEvent.click(box.getByRole("button", { name }));
+  }
+  expect(box.getByRole("status")).toHaveTextContent("Tài sản 109 = Nợ phải trả và vốn chủ sở hữu 109. Sổ cân.");
+  const income = within(box.getByRole("region", { name: "Kết quả kinh doanh" }));
+  expect(income.getByText("Lợi nhuận").nextSibling).toHaveTextContent("29");
+  const sheet = within(box.getByRole("region", { name: "Bảng cân đối kế toán" }));
+  expect(sheet.getByText("Tài sản dài hạn (giá trị còn lại)").nextSibling).toHaveTextContent("48");
+  expect(within(box.getByRole("group", { name: "Dự phòng phải thu khó đòi" })).getByText("Số dư 1")).toBeInTheDocument();
+});
+
+test("statements: write-off leaves net receivables and profit unchanged", () => {
+  const base: Entry[] = [
+    { debit: "receivable", credit: "revenue", amount: 40, vi: "", en: "" },
+    { debit: "badDebt", credit: "allowance", amount: 4, vi: "", en: "" },
+  ];
+  const before = statements(base);
+  const after = statements([...base, { debit: "allowance", credit: "receivable", amount: 3, vi: "", en: "" }]);
+  expect([before.current, before.profit]).toEqual([36, 36]);
+  expect([after.current, after.profit]).toEqual([36, 36]);
+  expect(equation(base)).toEqual({ assets: 36, sources: 36 });
+});
+
+test("accounting page lists the new extended topics", () => {
+  render(<ScienceStudy id="ke-toan" />);
+  for (const title of [/Doanh thu, chi phí, lợi nhuận/, /Khấu hao tài sản cố định/, /Nợ xấu, dự phòng và xóa sổ/, /Bảng cân đối kế toán/]) {
+    expect(screen.getAllByText(title).length).toBeGreaterThan(0);
+  }
 });

@@ -63,6 +63,10 @@
       "destination": "/api/chat?do=newsletter"
     },
     {
+      "source": "/api/blog",
+      "destination": "/api/chat?do=blog"
+    },
+    {
       "source": "/api/board-lean",
       "destination": "/api/chat?do=board-lean"
     },
@@ -217,6 +221,14 @@
     {
       "source": "/huy-nhan-tin",
       "destination": "/index.html"
+    },
+    {
+      "source": "/blog",
+      "destination": "/blog/index.html"
+    },
+    {
+      "source": "/en/blog",
+      "destination": "/en/blog/index.html"
     },
     {
       "source": "/nghien-cuu",

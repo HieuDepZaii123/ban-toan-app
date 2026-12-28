@@ -2894,5 +2894,181 @@
   "ja": [
    "スープの味を見るときは、よくまぜてから一口飲むね。調査でも、いろいろな人にまんべんなく聞くことが大切だよ。"
   ]
+ },
+ {
+  "ids": [
+   "don-thuc-nhieu-bien"
+  ],
+  "fr": [
+   "Une boîte a trois côtés à multiplier. Multiplie d’abord les nombres, puis les lettres. Le calcul devient court."
+  ],
+  "ja": [
+   "箱の体積は3つの長さのかけ算だね。先に数どうし、次に文字どうしをかけると、計算が短くなるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "da-thuc-nhieu-bien"
+  ],
+  "fr": [
+   "Dans ton panier, compte les pommes avec les pommes et les poires avec les poires. Les termes semblables se rangent pareil."
+  ],
+  "ja": [
+   "かごの中のりんごはりんご、なしはなしで数えるね。同類項も、同じ種類どうしでまとめよう。"
+  ]
+ },
+ {
+  "ids": [
+   "nhan-da-thuc"
+  ],
+  "fr": [
+   "Deux tee-shirts et trois pantalons donnent six tenues. Pour un produit de polynômes, forme aussi toutes les paires."
+  ],
+  "ja": [
+   "Tシャツ2枚とズボン3本で、組み合わせは6通り。多項式のかけ算でも、すべての組をつくろう。"
+  ]
+ },
+ {
+  "ids": [
+   "pt-cong-tru"
+  ],
+  "fr": [
+   "Une moitié et un tiers de pizza ne s’additionnent pas tout de suite. Coupe d’abord des parts de même taille."
+  ],
+  "ja": [
+   "ピザの半分と3分の1は、そのままではたせないね。まず同じ大きさに切り分けよう。"
+  ]
+ },
+ {
+  "ids": [
+   "pt-nhan-chia"
+  ],
+  "fr": [
+   "Combien de demi-verres dans trois verres ? Six. Diviser par un demi, c’est multiplier par deux."
+  ],
+  "ja": [
+   "コップ3ばい分の水は、半分ずつだと6回分。2分の1でわるのは、2をかけるのと同じだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "dd-gg"
+  ],
+  "fr": [
+   "Agrandis une photo de triangle sur ton téléphone. Les côtés grandissent, mais les angles ne bougent pas."
+  ],
+  "ja": [
+   "スマホで三角形の写真を大きくしよう。辺は長くなるけれど、角の大きさは変わらないね。"
+  ]
+ },
+ {
+  "ids": [
+   "dd-cgc"
+  ],
+  "fr": [
+   "Ouvre un compas et garde l’ouverture. Avec des branches deux fois plus longues, l’écart entre les pointes double aussi."
+  ],
+  "ja": [
+   "コンパスを開いたまま考えよう。うでの長さが2倍になると、先と先のきょりも2倍になるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "dd-ccc"
+  ],
+  "fr": [
+   "Construis un triangle avec trois pailles. Prends ensuite trois pailles deux fois plus longues : tu obtiens la même forme, en plus grand."
+  ],
+  "ja": [
+   "ストロー3本で三角形を作ろう。次は、それぞれ2倍の長さで作ると、同じ形で大きい三角形になるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "dd-ung-dung"
+  ],
+  "fr": [
+   "Au soleil, mets-toi à côté d’un arbre. Compare ton ombre et la sienne : tu peux trouver sa hauteur sans y grimper."
+  ],
+  "ja": [
+   "晴れた日に木のそばに立とう。自分の影と木の影をくらべると、登らなくても木の高さがわかるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "hinh-thang-can"
+  ],
+  "fr": [
+   "Plie en deux un trapèze isocèle en papier. Les deux moitiés se superposent exactement."
+  ],
+  "ja": [
+   "等脚台形の紙をまん中で折ろう。左右がぴったり重なるね。"
+  ]
+ },
+ {
+  "ids": [
+   "hinh-thoi-dau-hieu"
+  ],
+  "fr": [
+   "Prends quatre bâtons de même longueur et relie-les. Tu peux pencher la figure, elle reste toujours un losange."
+  ],
+  "ja": [
+   "同じ長さの棒4本をつなごう。ななめにかたむけても、いつもひし形のままだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "hinh-vuong-dau-hieu"
+  ],
+  "fr": [
+   "Redresse un losange jusqu’à obtenir un angle droit. Tu as maintenant un carré."
+  ],
+  "ja": [
+   "ひし形を起こして、角を直角にしよう。すると正方形になるね。"
+  ]
+ },
+ {
+  "ids": [
+   "bieu-do-cot-kep"
+  ],
+  "fr": [
+   "Deux amis comptent leurs billes chaque jour. Place leurs barres côte à côte : tu vois tout de suite qui en a le plus."
+  ],
+  "ja": [
+   "2人が毎日ビー玉を数えるよ。棒を2本ならべると、どちらが多いかすぐわかるね。"
+  ]
+ },
+ {
+  "ids": [
+   "bieu-do-doan-thang"
+  ],
+  "fr": [
+   "Note la température chaque matin et relie les points. La ligne te montre quand il fait plus chaud."
+  ],
+  "ja": [
+   "毎朝の気温を点でかいて、線で結ぼう。線を見ると、いつあたたかくなったかがわかるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "bieu-do-hinh-quat"
+  ],
+  "fr": [
+   "Partage un gâteau rond. La moitié du gâteau, c’est un demi-tour. Un quart, c’est un angle droit."
+  ],
+  "ja": [
+   "丸いケーキを分けよう。半分なら半回転、4分の1なら直角になるね。"
+  ]
+ },
+ {
+  "ids": [
+   "chon-bieu-do"
+  ],
+  "fr": [
+   "Pour visser, tu ne prends pas un marteau. Choisis aussi le diagramme selon ce que tu veux montrer."
+  ],
+  "ja": [
+   "ねじを回すのに、かなづちは使わないね。グラフも、伝えたいことに合わせて選ぼう。"
+  ]
  }
 ]

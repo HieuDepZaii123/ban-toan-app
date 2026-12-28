@@ -2,7 +2,9 @@ import { useEffect, useId, useMemo, useState } from "react";
 import { MathText } from "../ui/MathText.tsx";
 import { useLang } from "../ui/useLang.ts";
 import { NOTES, type Mark } from "./solidNotes.ts";
-import { SHAPES, solveSolid, type P3, type Solved } from "./solidSolver.ts";
+import { readCut, section } from "./solidSection.ts";
+import { SHAPES, solveSolid, texA, type P3, type Solved } from "./solidSolver.ts";
+import type { Sphere } from "./solidSphere.ts";
 import "./triangleSolver.css";
 
 const W = 380;
@@ -21,9 +23,12 @@ const mean = (ps: P3[]): P3 => mul(ps.reduce(add, { x: 0, y: 0, z: 0 }), 1 / ps.
 const planeKey = (ns: string[]) => ns.join("");
 
 type FigMark = { kind: Mark["kind"] | "point"; ns: string[] };
-type Focus = { kind: "q"; id: string } | { kind: "h"; i: number };
+type Focus = { kind: "q"; id: string } | { kind: "h"; i: number } | { kind: "cut" };
 
-function Figure({ s, marks, planes, turn, label, extra }: { s: Solved; marks: FigMark[]; planes: string[][]; turn: number; label: string; extra: Record<string, P3> }) {
+/** Mặt phẳng cắt mẫu cho từng hình, dùng điểm phụ có sẵn của hình đó. */
+const CUTS: Record<string, string> = { "chop-deu-4": "A, B, M", "chop-deu-3": "M, B, C", "chop-vuong-hcn": "B, C, M", "chop-vuong-tg": "S, M, B", "lang-tru-deu-3": "A, B, M", hop: "A, B, M" };
+
+function Figure({ s, marks, planes, turn, label, extra, ball }: { s: Solved; marks: FigMark[]; planes: string[][]; turn: number; label: string; extra: Record<string, P3>; ball?: Sphere }) {
   const { built } = s;
   const solidNames = [...new Set(built.faces.flat())];
   const pivot = mean(solidNames.map((n) => built.P[n]!));
@@ -56,6 +61,11 @@ function Figure({ s, marks, planes, turn, label, extra }: { s: Solved; marks: Fi
   const reach = Math.max(...Object.values(s.P).map((p) => Math.hypot(p.x - pivot.x, p.y - pivot.y)));
   const corners: P3[] = [];
   for (const p of Object.values(s.P)) for (const t of [0, 1, 2, 3, 4, 5, 6, 7]) corners.push({ x: pivot.x + reach * Math.cos((t * Math.PI) / 4), y: pivot.y + reach * Math.sin((t * Math.PI) / 4), z: p.z });
+  if (ball) {
+    // Mặt cầu có thể lớn hơn khối: nới khung để thấy trọn đường tròn.
+    const far = Math.hypot(ball.center.x - pivot.x, ball.center.y - pivot.y) + ball.R;
+    for (const z of [ball.center.z - ball.R, ball.center.z, ball.center.z + ball.R]) for (let t = 0; t < 8; t++) corners.push({ x: pivot.x + far * Math.cos((t * Math.PI) / 4), y: pivot.y + far * Math.sin((t * Math.PI) / 4), z });
+  }
   const flat = corners.map(project);
   const xs = flat.map((p) => p.x), ys = flat.map((p) => p.y);
   const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
@@ -96,8 +106,30 @@ function Figure({ s, marks, planes, turn, label, extra }: { s: Solved; marks: Fi
       </g>
     );
   };
+  const sphere = (() => {
+    if (!ball) return null;
+    const o = rot(ball.center);
+    const q = at(o);
+    const ring = Array.from({ length: 49 }, (_, i) => at({ x: o.x + ball.R * Math.cos((i * Math.PI) / 24), y: o.y + ball.R * Math.sin((i * Math.PI) / 24), z: o.z }));
+    const top = solidNames.find((n) => n === "S") ?? solidNames[0]!;
+    // Phép chiếu xiên làm đường viền mặt cầu hơi dẹt; vẽ đường tròn đủ lớn để mọi đỉnh nằm trên hoặc trong nó.
+    const outline = Math.max(ball.R * k, ...solidNames.map((n) => Math.hypot(at(R[n]!).x - q.x, at(R[n]!).y - q.y)));
+    const t = at(R[top]!);
+    return (
+      <g className="solid-sphere">
+        <circle cx={q.x} cy={q.y} r={outline} className="solid-sphere-outline" />
+        <polyline points={ring.map((p) => `${p.x},${p.y}`).join(" ")} className="solid-sphere-ring" />
+        <line x1={q.x} y1={q.y} x2={t.x} y2={t.y} className="solid-sphere-radius" />
+        <circle cx={q.x} cy={q.y} r={3.2} className="solid-hot" />
+        <text x={q.x + 6} y={q.y - 6} className="tri-name">
+          {ball.name}
+        </text>
+      </g>
+    );
+  })();
   return (
     <svg className="tri-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label}>
+      {sphere}
       {planes.filter(has).map((ns, i) => (
         <polygon key={`a${planeKey(ns)}`} points={poly(ns)} className="solid-note-plane" style={{ fill: PLANE_COLORS[i % PLANE_COLORS.length] }} />
       ))}
@@ -153,6 +185,8 @@ export function SolidSolver() {
   const [planesOn, setPlanesOn] = useState<string[]>([]);
   const [turn, setTurn] = useState(0);
   const [spin, setSpin] = useState(false);
+  const [ballOn, setBallOn] = useState(false);
+  const [cut, setCut] = useState(CUTS[SHAPES[0]!.id] ?? "");
   const md = shape.modes.find((m) => m.id === mode) ?? shape.modes[0]!;
 
   useEffect(() => {
@@ -168,6 +202,7 @@ export function SolidSolver() {
     setValues({});
     setAux(sh.aux);
     setQueries(sh.questions.join("\n"));
+    setCut(CUTS[next] ?? "");
     setFocus({ kind: "h", i: 0 });
     setPlanesOn([]);
   };
@@ -176,8 +211,15 @@ export function SolidSolver() {
   const hyps = [...notes.base, ...(modeNote ? [modeNote] : [])];
   let marks: FigMark[] = [];
   let extra: Record<string, P3> = {};
+  const symbolic = unitText.trim() === "" || /^a$/i.test(unitText.trim());
+  const cutResult = result.ok && cut.trim() ? section(result.solved.built, result.solved.P, readCut(cut), (x) => texA(x, 2, symbolic)) : null;
   if (result.ok) {
-    if (focus.kind === "h") marks = hyps[focus.i]?.marks ?? [];
+    if (focus.kind === "cut") {
+      if (cutResult && typeof cutResult !== "string") {
+        marks = [{ kind: "plane", ns: cutResult.names }];
+        extra = cutResult.points;
+      }
+    } else if (focus.kind === "h") marks = hyps[focus.i]?.marks ?? [];
     else {
       const an = result.solved.answers.find((a) => a.query === focus.id);
       marks = an && !("error" in an) ? an.marks : [];
@@ -185,7 +227,7 @@ export function SolidSolver() {
     }
   }
   const shownPlanes = notes.planes.filter((p) => planesOn.includes(planeKey(p.ns))).map((p) => p.ns);
-  const focusName = focus.kind === "q" ? focus.id : (hyps[focus.i]?.title.replace(/\\varphi/g, "φ").replace(/\\perp/g, "⊥").replace(/\$|\\/g, "") ?? "");
+  const focusName = focus.kind === "cut" ? tr("thiết diện", "cross-section") : focus.kind === "q" ? focus.id : (hyps[focus.i]?.title.replace(/\\varphi/g, "φ").replace(/\\perp/g, "⊥").replace(/\$|\\/g, "") ?? "");
   const field = (f: { key: string; label: string; kind: string; init: string }) => {
     const value = values[f.key] ?? f.init;
     return (
@@ -267,7 +309,15 @@ export function SolidSolver() {
       ) : (
         <>
           <div className="solid-stage">
-            <Figure s={result.solved} marks={marks} extra={extra} planes={shownPlanes} turn={turn} label={`${shape.title} ${tr("Đang tô", "Highlighted")}: ${focusName}`} />
+            <Figure
+              s={result.solved}
+              marks={marks}
+              extra={extra}
+              planes={shownPlanes}
+              turn={turn}
+              ball={ballOn && typeof result.solved.sphere !== "string" ? result.solved.sphere : undefined}
+              label={`${shape.title} ${tr("Đang tô", "Highlighted")}: ${ballOn ? tr("mặt cầu ngoại tiếp", "circumscribed sphere") : focusName}`}
+            />
             <div className="solid-turn">
               <label>
                 <span>{tr("Xoay hình", "Turn")}</span>
@@ -363,6 +413,56 @@ export function SolidSolver() {
               </div>
             ))}
           </dl>
+          <h4>{tr("Mặt cầu ngoại tiếp", "Circumscribed sphere")}</h4>
+          {typeof result.solved.sphere === "string" ? (
+            <p className="lecture-note">
+              <MathText text={result.solved.sphere} />
+            </p>
+          ) : (
+            <>
+              <button type="button" className="solid-ball-toggle" aria-pressed={ballOn} onClick={() => setBallOn(!ballOn)}>
+                {ballOn ? tr("Ẩn mặt cầu trên hình", "Hide the sphere") : tr("Vẽ mặt cầu lên hình", "Draw the sphere")}
+              </button>
+              <ol className="tri-steps">
+                {result.solved.sphere.steps.map((step, i) => (
+                  <li key={i}>
+                    <MathText text={step} />
+                  </li>
+                ))}
+              </ol>
+            </>
+          )}
+          <h4>{tr("Thiết diện", "Cross-section")}</h4>
+          <label className="solid-field solid-cut">
+            <span>{tr("Mặt phẳng cắt qua ba điểm", "Cutting plane through three points")}</span>
+            <input
+              aria-label={tr("Mặt phẳng cắt", "Cutting plane")}
+              value={cut}
+              placeholder="A, B, M"
+              onChange={(e) => {
+                setCut(e.target.value);
+                setFocus({ kind: "cut" });
+              }}
+            />
+          </label>
+          {cutResult === null ? null : typeof cutResult === "string" ? (
+            <p className="tri-alert" role="status">
+              <MathText text={cutResult} />
+            </p>
+          ) : (
+            <>
+              <button type="button" className="solid-ball-toggle" aria-pressed={focus.kind === "cut"} onClick={() => setFocus(focus.kind === "cut" ? { kind: "h", i: 0 } : { kind: "cut" })}>
+                {focus.kind === "cut" ? tr("Ẩn thiết diện trên hình", "Hide the cross-section") : tr("Tô thiết diện lên hình", "Shade the cross-section")}
+              </button>
+              <ol className="tri-steps">
+                {cutResult.steps.map((step, i) => (
+                  <li key={i}>
+                    <MathText text={step} />
+                  </li>
+                ))}
+              </ol>
+            </>
+          )}
           <h4>{tr("Đáp số", "Answers")}</h4>
           <ul className="solid-answers">
             {result.solved.answers.map((an) =>
