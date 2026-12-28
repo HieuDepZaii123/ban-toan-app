@@ -12,6 +12,10 @@ import { lop11 } from "./lop11.extended.ts";
 import { lop12 } from "./lop12.extended.ts";
 import { deepen } from "./depth.ts";
 import { withFourth } from "./fourth/apply.ts";
+import { withFifth } from "./fifth/apply.ts";
+import fifth10 from "./fifth/lop10.ts";
+import fifth11 from "./fifth/lop11.ts";
+import fifth12 from "./fifth/lop12.ts";
 import fourth01 from "./fourth/lop01.ts";
 import fourth02 from "./fourth/lop02.ts";
 import fourth03 from "./fourth/lop03.ts";
@@ -29,6 +33,7 @@ import type { GradeBook, GradeCheck } from "./types.ts";
 
 export { lessonsOf } from "./lessons.ts";
 
+const FIFTH: Record<number, Parameters<typeof withFifth>[1]> = { 10: fifth10, 11: fifth11, 12: fifth12 };
 const FOURTH = [fourth01, fourth02, fourth03, fourth04, fourth05, fourth06, fourth07, fourth08, fourth09, fourth10, fourth11, fourth12];
 
 /** All twelve books at once, for tests and tools. Pages load one grade through load.ts. */
@@ -36,7 +41,7 @@ export const gradeBooks: GradeBook[] = [
   lop01, lop02, lop03, lop04, lop05,
   lop06, lop07, lop08, lop09,
   lop10, lop11, lop12,
-].map((book, index) => deepen(withFourth(book, FOURTH[index] ?? {})));
+].map((book, index) => withFifth(deepen(withFourth(book, FOURTH[index] ?? {})), FIFTH[book.grade] ?? {}));
 
 export function collectGradeChecks(): { where: string; expr: string; expect: string }[] {
   const rows: { where: string; expr: string; expect: string }[] = [];
