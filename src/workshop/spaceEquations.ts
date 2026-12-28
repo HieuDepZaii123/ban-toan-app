@@ -428,10 +428,113 @@ const footLine = (P: V3, A: V3, u: V3) => add(A, mul(u, dot(sub(P, A), u) / dot(
 const degTex = (deg: number) => (near(deg, Math.round(deg)) ? `${Math.round(deg)}^\\circ` : `\\approx ${String(Number(deg.toFixed(2))).replace(".", "{,}")}^\\circ`);
 const degPlain = (deg: number) => (near(deg, Math.round(deg)) ? `${Math.round(deg)}°` : `≈ ${String(Number(deg.toFixed(2))).replace(".", ",")}°`);
 
+/** Cực trị khi điểm M chạy trên mặt phẳng hoặc đường thẳng: MA + MB, |MA − MB|, tổng bình phương có hệ số, độ dài tổng vectơ. */
+function extremum(defs: Defined[], fn: string, expr0: string, target0: string, q: string): EqAnswer | string {
+  const isMax = /^(max|gtln)$/.test(fn);
+  const expr = expr0.replace(/\s+/g, "").replace(/²/g, "^2").replace(/[−–]/g, "-").replace(/[·*]/g, "");
+  const T = defs.find((d) => d.obj.name === bare(target0.replace(/^\s*[A-Z]\s*(∈|thuộc|thuoc)\s*/u, "")))?.obj;
+  if (!T) return `Chưa có ${bare(target0)}. Thêm mặt phẳng hoặc đường thẳng chứa điểm di động ở ô dữ kiện trước đã.`;
+  if (T.kind !== "plane" && T.kind !== "line") return "Điểm di động phải nằm trên một mặt phẳng hoặc một đường thẳng.";
+  const mv = /[A-Z]/.exec(expr)?.[0];
+  if (!mv) return `Không đọc được biểu thức "${expr0.trim()}". Viết như MA + MB, |MA - MB|, MA^2 + 2MB^2 hoặc |MA + MB + MC|.`;
+  if (defs.some((d) => d.obj.name === mv)) return `${mv} đã là một điểm cố định trong dữ kiện. Dùng một chữ khác cho điểm di động.`;
+  const pt = (name: string) => {
+    const o = defs.find((d) => d.obj.name === name)?.obj;
+    return o && o.kind === "point" ? o.p : undefined;
+  };
+  const steps: string[] = [];
+  const extra: Obj[] = [];
+  const where = T.kind === "plane" ? `(${T.name})` : T.name;
+  const done = (label: string, value: string): EqAnswer => ({ query: q, label, value, steps, extra });
+  const side = (P: V3) => (T.kind === "plane" ? dot(T.n, P) + T.d : 0);
+  const foot = (P: V3) => (T.kind === "plane" ? footPlane(P, T.n, T.d) : footLine(P, T.p, T.u));
+
+  const pair = new RegExp(`^(\\|?)${mv}([A-Z]\\d*'?)([+-])${mv}([A-Z]\\d*'?)(\\|?)$`).exec(expr);
+  const distSum = pair && !pair[1] && !pair[5] && pair[3] === "+";
+  const distDiff = pair && pair[1] === "|" && pair[5] === "|" && pair[3] === "-" && isMax;
+  if (distSum || distDiff) {
+    const [nA, nB] = [pair![2]!, pair![4]!];
+    const A = pt(nA), B = pt(nB);
+    if (!A || !B) return `Chưa có điểm ${!A ? nA : nB}.`;
+    if (T.kind !== "plane") return "Bài này mới hỗ trợ khi điểm di động nằm trên một mặt phẳng.";
+    if (distSum && isMax) return `${mv}${nA} + ${mv}${nB} không có giá trị lớn nhất khi ${mv} chạy trên cả mặt phẳng.`;
+    if (!distSum && !isMax) return `|${mv}${nA} − ${mv}${nB}| nhỏ nhất bằng 0, tại mọi điểm cách đều ${nA} và ${nB} trên ${where}.`;
+    const sA = side(A), sB = side(B);
+    steps.push(`Thay tọa độ vào vế trái của $${where}$: tại $${nA}$ được $${tn(sA)}$, tại $${nB}$ được $${tn(sB)}$.`);
+    const label = distSum ? `min(${mv}${nA} + ${mv}${nB}), ${mv} ∈ ${where}` : `max |${mv}${nA} − ${mv}${nB}|, ${mv} ∈ ${where}`;
+    const sameSide = sA * sB > 0;
+    let X = A, xName = nA;
+    if (distSum === sameSide && Math.abs(sA) > EPS && Math.abs(sB) > EPS) {
+      X = sub(mul(foot(A), 2), A);
+      xName = `${nA}'`;
+      extra.push({ kind: "point", name: xName, p: X });
+      steps.push(
+        distSum
+          ? `Hai số cùng dấu nên $${nA}, ${nB}$ nằm cùng phía với $${where}$. Lấy $${nA}'${tp(X)}$ đối xứng với $${nA}$ qua $${where}$, khi đó $${mv}${nA} = ${mv}${nA}'$ với mọi $${mv} \\in ${where}$, và $${nA}', ${nB}$ nằm khác phía.`
+          : `Hai số trái dấu nên $${nA}, ${nB}$ nằm khác phía với $${where}$. Lấy $${nA}'${tp(X)}$ đối xứng với $${nA}$ qua $${where}$, khi đó $${mv}${nA} = ${mv}${nA}'$ với mọi $${mv} \\in ${where}$, và $${nA}', ${nB}$ nằm cùng phía.`,
+      );
+    } else if (Math.abs(sA) > EPS && Math.abs(sB) > EPS) {
+      steps.push(distSum ? `Hai số trái dấu nên $${nA}, ${nB}$ nằm khác phía với $${where}$.` : `Hai số cùng dấu nên $${nA}, ${nB}$ nằm cùng phía với $${where}$.`);
+    }
+    const sX = side(X);
+    if (!distSum && near(sX, sB)) return `${xName}${nB} song song với ${where}, nên |${mv}${nA} − ${mv}${nB}| không đạt giá trị lớn nhất.`;
+    const t = Math.abs(sX - sB) < EPS ? 0 : sX / (sX - sB);
+    const M = add(X, mul(sub(B, X), t));
+    const best = len(sub(B, X));
+    steps.push(
+      distSum
+        ? `Ta có $${mv}${xName} + ${mv}${nB} \\ge ${xName}${nB}$, dấu bằng khi $${mv}$ là giao điểm của đoạn $${xName}${nB}$ với $${where}$.`
+        : `Ta có $|${mv}${xName} - ${mv}${nB}| \\le ${xName}${nB}$, dấu bằng khi $${mv}$ là giao điểm của đường thẳng $${xName}${nB}$ với $${where}$.`,
+    );
+    steps.push(`Đường thẳng $${xName}${nB}$ cắt $${where}$ tại $${mv}${tp(M)}$, và $${xName}${nB} = ${tn(best)}$.`);
+    extra.push({ kind: "point", name: mv, p: M });
+    return done(label, `${pn(best)}, tại ${mv}${pp(M)}`);
+  }
+
+  const vec = /^\|(.+)\|$/.exec(expr);
+  const body = vec ? vec[1]! : expr;
+  const re = new RegExp(`([+-]?)(\\d+(?:[.,]\\d+)?)?${mv}([A-Z]\\d*'?)${vec ? "" : "\\^2"}`, "g");
+  const terms = [...body.matchAll(re)];
+  if (!terms.length || terms.map((m) => m[0]).join("") !== body)
+    return `Không đọc được biểu thức "${expr0.trim()}". Viết như MA + MB, |MA - MB|, MA^2 + 2MB^2 hoặc |MA + MB + MC|.`;
+  const parts: { k: number; name: string; p: V3 }[] = [];
+  for (const m of terms) {
+    const p = pt(m[3]!);
+    if (!p) return `Chưa có điểm ${m[3]}.`;
+    parts.push({ k: (m[1] === "-" ? -1 : 1) * (m[2] ? Number(m[2].replace(",", ".")) : 1), name: m[3]!, p });
+  }
+  const K = parts.reduce((s, x) => s + x.k, 0);
+  if (Math.abs(K) < EPS) return "Tổng các hệ số bằng 0 nên không dựng được điểm I. Bài dạng này cần tổng hệ số khác 0.";
+  if (vec && isMax) return "Độ dài này không có giá trị lớn nhất khi điểm chạy trên cả mặt phẳng hoặc đường thẳng.";
+  if (!vec && (K > 0) === isMax) return `Tổng hệ số bằng ${pn(K)} nên biểu thức chỉ có giá trị ${K > 0 ? "nhỏ nhất" : "lớn nhất"}.`;
+  const I = parts.reduce((s, x) => add(s, mul(x.p, x.k / K)), v(0, 0, 0));
+  const kt = (k: number, first: boolean) => `${k < 0 ? (first ? "-" : " - ") : first ? "" : " + "}${Math.abs(k) === 1 ? "" : tn(Math.abs(k))}`;
+  const plus = (x: number) => (x < -EPS ? ` - ${tn(-x)}` : ` + ${tn(x)}`);
+  const sumVec = (P: string) => parts.map((x, i) => `${kt(x.k, i === 0)}\\overrightarrow{${P}${x.name}}`).join("");
+  steps.push(`Gọi $I$ là điểm thỏa $${sumVec("I")} = \\vec 0$, tức $I = \\frac{${parts.map((x, i) => `${kt(x.k, i === 0)}${x.name}`).join("")}}{${tn(K)}} = ${tp(I)}$.`);
+  extra.push({ kind: "point", name: "I", p: I });
+  const H = foot(I);
+  const dI = len(sub(I, H));
+  extra.push({ kind: "point", name: mv, p: H });
+  const label = `${isMax ? "max" : "min"}(${expr0.trim()}), ${mv} ∈ ${where}`;
+  if (vec) {
+    steps.push(`Khi đó $${sumVec(mv)} = ${tn(K)}\\overrightarrow{${mv}I}$, nên biểu thức bằng $${tn(Math.abs(K))} \\cdot ${mv}I$.`);
+    steps.push(`$${mv}I$ nhỏ nhất khi $${mv}$ là hình chiếu của $I$ lên $${where}$: $${mv}${tp(H)}$, $${mv}I = ${tn(dI)}$.`);
+    const best = Math.abs(K) * dI;
+    return done(label, `${pn(best)}, tại ${mv}${pp(H)}`);
+  }
+  const rest = parts.reduce((s, x) => s + x.k * dot(sub(x.p, I), sub(x.p, I)), 0);
+  steps.push(`Tách $\\overrightarrow{${mv}X} = \\overrightarrow{${mv}I} + \\overrightarrow{IX}$ cho từng điểm, các tích chéo triệt tiêu nên biểu thức bằng $${tn(K)}\\,${mv}I^2 + (${parts.map((x, i) => `${kt(x.k, i === 0)}I${x.name}^2`).join("")}) = ${tn(K)}\\,${mv}I^2${plus(rest)}$.`);
+  steps.push(`Phần sau không đổi, nên biểu thức ${K > 0 ? "nhỏ nhất" : "lớn nhất"} khi $${mv}I$ nhỏ nhất, tức $${mv}$ là hình chiếu của $I$ lên $${where}$: $${mv}${tp(H)}$, $${mv}I = ${tn(dI)}$.`);
+  const best = K * dI * dI + rest;
+  steps.push(`Giá trị ${K > 0 ? "nhỏ nhất" : "lớn nhất"} là $${tn(K)} \\cdot \\left(${tn(dI)}\\right)^2${plus(rest)} = ${tn(best)}$.`);
+  return done(label, `${pn(best)}, tại ${mv}${pp(H)}`);
+}
+
 export function ask(defs: Defined[], query: string): EqAnswer | string {
   const q = query.replace(/[’′`´]/g, "'").trim();
   const m = /^([^(]+?)\s*\((.*)\)\s*$/u.exec(q);
-  if (!m) return `Không đọc được câu "${q}". Viết như d(A, (P)), góc(d, (P)), giao(d, (P)), chiếu(A, (P)), đối xứng(A, d), vị trí((S), (P)), tiếp diện((S), M).`;
+  if (!m) return `Không đọc được câu "${q}". Viết như d(A, (P)), góc(d, (P)), giao(d, (P)), chiếu(A, (P)), đối xứng(A, d), vị trí((S), (P)), tiếp diện((S), M), min(MA + MB, (P)).`;
   const fn = m[1]!.toLowerCase().normalize("NFC").replace(/\s+/g, " ").trim();
   const args: string[] = [];
   let depth = 0, cur = "";
@@ -444,6 +547,10 @@ export function ask(defs: Defined[], query: string): EqAnswer | string {
     } else cur += ch;
   }
   args.push(cur);
+  if (/^(min|max|gtnn|gtln)$/.test(fn)) {
+    if (args.length !== 2) return `Viết như min(MA + MB, (P)): biểu thức, dấu phẩy, rồi mặt phẳng hoặc đường thẳng chứa M.`;
+    return extremum(defs, fn === "gtnn" ? "min" : fn, args[0]!, args[1]!, q);
+  }
   if (args.length !== 2) return `Câu "${q}" cần đúng hai đối tượng, cách nhau bằng dấu phẩy.`;
   const objs = args.map((a) => defs.find((d) => d.obj.name === bare(a))?.obj);
   const miss = args.find((_, i) => !objs[i]);
@@ -698,6 +805,11 @@ export const EQ_PRESETS: { label: string; defs: string; questions: string }[] = 
     label: "Dựng từ dữ kiện",
     defs: "A(1; 0; 2)\nB(3; 2; 0)\nC(0; 1; 1)\n(Q): qua A, B, C\nd: qua A vuông góc (Q)\n(R): trung trực AB\n(S): tâm A tiếp xúc (R)",
     questions: "giao(d, (R))\ngóc((Q), (R))\nvị trí(B, (S))",
+  },
+  {
+    label: "Cực trị",
+    defs: "A(1; 2; -1)\nB(3; 1; -2)\nC(2; -2; 1)\n(P): x - y + 2z = 0\nd: x = 1 + t, y = 2 - t, z = 2t",
+    questions: "min(MA + MB, (P))\nmax(|MA - MB|, (P))\nmin(MA^2 + MB^2, (P))\nmin(|MA + MB + MC|, (P))\nmin(MA^2 + 2MB^2, d)",
   },
   {
     label: "Hai đường thẳng",
