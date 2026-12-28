@@ -7,16 +7,16 @@ import type { GradeAsk, GradeBook, GradeCheck, GradeDrill, GradeExample, GradeLe
 
 const R = String.raw;
 
-const n = (value: number): GradeAsk => ({ kind: "number", value, tolerance: 0.001 });
-const c = (options: string[], correct: number): GradeAsk => ({ kind: "choice", options, correct });
-const t = (statements: string[], truth: boolean[]): GradeAsk => ({ kind: "truefalse", statements, truth });
-const k = (expr: string, expect: string): GradeCheck => ({ expr, expect });
+export const n = (value: number): GradeAsk => ({ kind: "number", value, tolerance: 0.001 });
+export const c = (options: string[], correct: number): GradeAsk => ({ kind: "choice", options, correct });
+export const t = (statements: string[], truth: boolean[]): GradeAsk => ({ kind: "truefalse", statements, truth });
+export const k = (expr: string, expect: string): GradeCheck => ({ expr, expect });
 
-function d(prompt: string, answer: string, why: string, checks: GradeCheck[], stars: number, ask?: GradeAsk): GradeDrill {
+export function d(prompt: string, answer: string, why: string, checks: GradeCheck[], stars: number, ask?: GradeAsk): GradeDrill {
   return { prompt, answer, why, checks, stars, ...(ask ? { ask } : {}) };
 }
 
-function v(prompt: string, steps: [string, string][], ket: string, checks: GradeCheck[]): GradeExample {
+export function v(prompt: string, steps: [string, string][], ket: string, checks: GradeCheck[]): GradeExample {
   return { prompt, steps: steps.map(([claim, why]) => ({ claim, why })), ket, checks };
 }
 
