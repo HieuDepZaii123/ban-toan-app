@@ -376,4 +376,28 @@ export const EXPLAIN_LOP1_9_EXTRA: Record<string, Explain> = {
     why: R`Mỗi lần thử có kết quả ngẫu nhiên, nhưng qua rất nhiều lần thử thì tỉ lệ xuất hiện của một biến cố ổn định dần. Giá trị mà tỉ lệ ấy tiến gần tới chính là xác suất của biến cố.`,
     pit: R`Chờ đợi xác suất thực nghiệm bằng đúng xác suất lí thuyết. Hai số chỉ gần nhau, và gần hơn khi số lần thử lớn.`,
   },
+  "truc-can-mau": {
+    why: R`Nhân cả tử và mẫu với cùng một số khác $0$ thì giá trị phân thức không đổi. Chọn số đó là biểu thức liên hợp của mẫu thì mẫu trở thành hiệu hai bình phương $a-b$, không còn căn.`,
+    pit: R`Chỉ nhân mẫu mà quên nhân tử, hoặc nhân với $\sqrt{a}+\sqrt{b}$ khi mẫu cũng là $\sqrt{a}+\sqrt{b}$. Phải nhân với biểu thức có dấu ngược lại.`,
+  },
+  "vi-tri-dt-dtron": {
+    why: R`Mọi điểm của đường tròn cách tâm đúng $R$. Điểm gần tâm nhất trên đường thẳng cách tâm $d$, nên đường thẳng có điểm chung với đường tròn khi $d\le R$, và chạm đúng một điểm khi $d=R$.`,
+    pit: R`Lấy khoảng cách từ tâm đến một điểm bất kì trên đường thẳng làm $d$. Khoảng cách $d$ phải là độ dài đường vuông góc kẻ từ tâm đến đường thẳng.`,
+  },
+  "vi-tri-hai-dtron": {
+    why: R`Một điểm chung của hai đường tròn cách $O$ là $R$ và cách $O'$ là $r$, nên ba điểm $O$, $O'$ và điểm đó lập thành tam giác hoặc thẳng hàng. Bất đẳng thức tam giác cho $R-r\le d\le R+r$, và dấu bằng xảy ra khi tiếp xúc.`,
+    pit: R`Xếp lẫn tiếp xúc trong với tiếp xúc ngoài. Tiếp xúc ngoài dùng tổng hai bán kính, tiếp xúc trong dùng hiệu hai bán kính.`,
+  },
+  "ngoai-noi-tiep-tg": {
+    why: R`Điểm cách đều hai đầu một đoạn thẳng nằm trên trung trực của đoạn đó, nên tâm ngoại tiếp cách đều ba đỉnh là giao ba trung trực. Điểm cách đều hai cạnh của một góc nằm trên phân giác, nên tâm nội tiếp là giao ba phân giác.`,
+    pit: R`Lẫn hai đường tròn: tâm ngoại tiếp ứng với đường trung trực, còn tâm nội tiếp ứng với đường phân giác. Cũng đừng lẫn $R$ và $r$ của tam giác đều.`,
+  },
+  "da-giac-deu": {
+    why: R`Đa giác đều có mọi cạnh bằng nhau nên các đỉnh chia đường tròn ngoại tiếp thành các cung bằng nhau, mỗi cung ứng với $\frac{360^\circ}{n}$. Tổng các góc của đa giác $n$ cạnh là $(n-2)\cdot 180^\circ$, chia đều cho $n$ góc.`,
+    pit: R`Cho rằng cạnh bằng nhau là đủ để đa giác đều. Hình thoi có bốn cạnh bằng nhau nhưng các góc không bằng nhau, nên không phải hình đều.`,
+  },
+  "phep-quay": {
+    why: R`Phép quay chỉ xoay mặt phẳng quanh tâm mà không kéo giãn, nên khoảng cách giữa hai điểm bất kì không đổi. Vì thế hình ảnh luôn bằng hình gốc và đa giác đều trùng với chính nó khi quay đúng một góc ở tâm.`,
+    pit: R`Nhầm chiều quay hoặc đếm sai số đỉnh đi qua. Phải chia góc quay cho góc ở tâm của một cạnh để biết đỉnh đi qua mấy vị trí.`,
+  },
 };
