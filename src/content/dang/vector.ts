@@ -424,8 +424,257 @@ export const vectorDang: TopicDang = {
         checks: [{ expr: "4*Matrix([1,1])+3*Matrix([1,-1])", expect: "Matrix([7,1])" }],
       },
     },
+    {
+      name: "Tâm tỉ cự của hai điểm",
+      nhanDang: R`Đề có đẳng thức dạng $a\overrightarrow{IA}+b\overrightarrow{IB}=\vec 0$ với $a+b\neq 0$, hoặc hỏi điểm chia đoạn $AB$ theo một tỉ số.`,
+      phuongPhap: R`Với hai số $a$, $b$ có $a+b\neq 0$, luôn có đúng một điểm $I$ thỏa $a\overrightarrow{IA}+b\overrightarrow{IB}=\vec 0$, gọi là tâm tỉ cự của $A$, $B$ với hệ số $a$, $b$. Chèn $\overrightarrow{IB}=\overrightarrow{IA}+\overrightarrow{AB}$ được $\overrightarrow{AI}=\frac{b}{a+b}\overrightarrow{AB}$, nên $I$ nằm trên đường thẳng $AB$ và $\frac{IA}{IB}=\frac{|b|}{|a|}$. Khi $a$, $b$ cùng dấu thì $I$ nằm trong đoạn $AB$, lệch về phía điểm có hệ số lớn hơn; khi trái dấu thì $I$ nằm ngoài đoạn. Theo tọa độ, $I=\frac{aA+bB}{a+b}$, tức trung bình có trọng số của hai điểm. Trung điểm là trường hợp $a=b$.`,
+      viDu: {
+        prompt: R`Cho $A(1;2)$ và $B(7;5)$. Tìm điểm $I$ sao cho $\overrightarrow{IA}+2\overrightarrow{IB}=\vec 0$.`,
+        steps: [
+          { claim: R`Ta có $I=\frac{1\cdot A+2\cdot B}{1+2}=\left(\frac{1+14}{3};\frac{2+10}{3}\right)=(5;4)$.`, why: "Tổng hệ số bằng $3$ khác không, nên tâm tỉ cự tồn tại và là trung bình có trọng số của hai điểm." },
+          { claim: R`Thử lại: $\overrightarrow{IA}=(-4;-2)$ và $\overrightarrow{IB}=(2;1)$, nên $\overrightarrow{IA}+2\overrightarrow{IB}=\vec 0$.`, why: "Thay tọa độ vào đẳng thức ban đầu để chắc không nhầm thứ tự hệ số của hai điểm." },
+        ],
+        ket: R`Điểm cần tìm là $I(5;4)$, nằm trên đoạn $AB$ và gần $B$ hơn vì $IA=2IB$.`,
+        checks: [
+          { expr: "(Matrix([1,2])+2*Matrix([7,5]))/3", expect: "Matrix([5,4])" },
+          { expr: "(Matrix([1,2])-Matrix([5,4]))+2*(Matrix([7,5])-Matrix([5,4]))", expect: "Matrix([0,0])" },
+        ],
+      },
+      loi: R`Gắn hệ số nhầm điểm: điểm có hệ số lớn hơn kéo $I$ về phía nó, nên $I$ gần $B$ chứ không gần $A$.`,
+      ungDung: "Tìm điểm cân bằng của một thanh có hai vật nặng khác nhau ở hai đầu, hoặc đặt kho hàng giữa hai cửa hàng theo lượng hàng mỗi nơi.",
+      kyNang: "Nhìn một đẳng thức vectơ như một phép cân có trọng số, và đổi qua lại giữa vectơ, tỉ số độ dài và tọa độ.",
+      luyen: {
+        kind: "luyen",
+        prompt: R`Cho $A(1;1)$ và $B(3;5)$. Tìm $I$ sao cho $2\overrightarrow{IA}-\overrightarrow{IB}=\vec 0$ và cho biết $I$ nằm trong hay ngoài đoạn $AB$.`,
+        think: R`Tổng hệ số bằng $1$. Dùng $I=\frac{2A-B}{2-1}$ rồi xét dấu hai hệ số.`,
+        answer: R`Điểm cần tìm là $I(-1;-3)$, nằm ngoài đoạn $AB$ về phía $A$.`,
+        steps: [
+          { claim: R`Ta có $I=2A-B=(2-3;2-5)=(-1;-3)$.`, why: "Tổng hệ số $2+(-1)=1$ khác không, nên chia cho $1$ và lấy trung bình có trọng số." },
+          { claim: R`Hai hệ số trái dấu nên $I$ nằm ngoài đoạn $AB$, và $IB=2IA$ nên $I$ ở phía $A$.`, why: R`Thử lại: $\overrightarrow{IA}=(2;4)$, $\overrightarrow{IB}=(4;8)=2\overrightarrow{IA}$, đúng với đẳng thức đề cho.` },
+        ],
+        checks: [
+          { expr: "2*Matrix([1,1])-Matrix([3,5])", expect: "Matrix([-1,-3])" },
+          { expr: "2*(Matrix([1,1])-Matrix([-1,-3]))-(Matrix([3,5])-Matrix([-1,-3]))", expect: "Matrix([0,0])" },
+        ],
+      },
+    },
+    {
+      name: "Tâm tỉ cự của ba điểm và tính chất thu gọn",
+      nhanDang: R`Đề có tổng $a\overrightarrow{MA}+b\overrightarrow{MB}+c\overrightarrow{MC}$ với $M$ tùy ý, hoặc hỏi điểm $I$ thỏa $a\overrightarrow{IA}+b\overrightarrow{IB}+c\overrightarrow{IC}=\vec 0$.`,
+      phuongPhap: R`Khi $a+b+c\neq 0$, có duy nhất điểm $I$ với $a\overrightarrow{IA}+b\overrightarrow{IB}+c\overrightarrow{IC}=\vec 0$, và $I=\frac{aA+bB+cC}{a+b+c}$. Tính chất quan trọng nhất là thu gọn: chèn điểm $I$ vào từng vectơ, $\overrightarrow{MA}=\overrightarrow{MI}+\overrightarrow{IA}$, rồi cộng lại được $a\overrightarrow{MA}+b\overrightarrow{MB}+c\overrightarrow{MC}=(a+b+c)\overrightarrow{MI}$ với mọi $M$. Ba vectơ biến thiên được thay bằng một vectơ duy nhất, nên mọi bài hỏi độ dài, cực trị hay tập hợp điểm của tổng ấy quy về khoảng cách $MI$. Trọng tâm tam giác là trường hợp $a=b=c=1$. Công cụ Vectơ trong Xưởng hình dựng được điểm thỏa các đẳng thức như vậy để bạn xem trực quan.`,
+      viDu: {
+        prompt: R`Cho $A(0;0)$, $B(6;0)$, $C(0;6)$. Tìm $I$ sao cho $\overrightarrow{IA}+2\overrightarrow{IB}+3\overrightarrow{IC}=\vec 0$, rồi thu gọn $\overrightarrow{MA}+2\overrightarrow{MB}+3\overrightarrow{MC}$.`,
+        steps: [
+          { claim: R`Ta có $I=\frac{A+2B+3C}{6}=\left(\frac{12}{6};\frac{18}{6}\right)=(2;3)$.`, why: "Tổng hệ số bằng $6$ khác không, nên chia tổng có trọng số của ba điểm cho $6$." },
+          { claim: R`Với mọi $M$, $\overrightarrow{MA}+2\overrightarrow{MB}+3\overrightarrow{MC}=6\overrightarrow{MI}$.`, why: R`Chèn $I$ vào từng vectơ, phần $\overrightarrow{IA}+2\overrightarrow{IB}+3\overrightarrow{IC}$ bằng vectơ không và chỉ còn lại sáu lần $\overrightarrow{MI}$.` },
+        ],
+        ket: R`Điểm $I(2;3)$ và tổng thu gọn thành $6\overrightarrow{MI}$.`,
+        checks: [
+          { expr: "(Matrix([0,0])+2*Matrix([6,0])+3*Matrix([0,6]))/6", expect: "Matrix([2,3])" },
+          { expr: "(Matrix([0,0])-Matrix([1,1]))+2*(Matrix([6,0])-Matrix([1,1]))+3*(Matrix([0,6])-Matrix([1,1]))-6*(Matrix([2,3])-Matrix([1,1]))", expect: "Matrix([0,0])" },
+        ],
+      },
+      loi: R`Thu gọn thành $\overrightarrow{MI}$ mà quên nhân với tổng hệ số $a+b+c$.`,
+      ungDung: "Khối tâm của một hệ vật: vật nặng hơn kéo khối tâm về phía mình, và người ta dùng điều này khi xếp hàng lên xe hay cân bằng cánh quạt.",
+      kyNang: R`Thay nhiều đại lượng biến thiên bằng một đại lượng duy nhất, và biết chèn điểm khéo để thu gọn biểu thức.`,
+      luyen: {
+        kind: "luyen",
+        prompt: R`Với $A(0;0)$, $B(6;0)$, $C(0;6)$, tìm $I$ sao cho $\overrightarrow{IA}+\overrightarrow{IB}+2\overrightarrow{IC}=\vec 0$.`,
+        think: R`Tổng hệ số bằng $4$. Lấy $\frac{A+B+2C}{4}$.`,
+        answer: R`Điểm cần tìm là $I\left(\frac{3}{2};3\right)$.`,
+        steps: [
+          { claim: R`Ta có $I=\frac{(0;0)+(6;0)+2(0;6)}{4}=\left(\frac{6}{4};\frac{12}{4}\right)$.`, why: "Nhân mỗi điểm với hệ số của nó, cộng lại rồi chia cho tổng hệ số bằng $4$." },
+          { claim: R`Rút gọn được $I\left(\frac{3}{2};3\right)$.`, why: "Điểm $C$ có hệ số lớn nhất nên $I$ lệch về phía $C$ so với trọng tâm $(2;2)$." },
+        ],
+        checks: [{ expr: "(Matrix([0,0])+Matrix([6,0])+2*Matrix([0,6]))/4", expect: "Matrix([Rational(3,2),3])" }],
+      },
+    },
+    {
+      name: "Độ dài nhỏ nhất của một tổng vectơ",
+      nhanDang: R`Điểm $M$ chạy trên một đường thẳng, đề hỏi giá trị nhỏ nhất của $\left|a\overrightarrow{MA}+b\overrightarrow{MB}+c\overrightarrow{MC}\right|$.`,
+      phuongPhap: R`Tìm tâm tỉ cự $I$ rồi thu gọn: $\left|a\overrightarrow{MA}+b\overrightarrow{MB}+c\overrightarrow{MC}\right|=|a+b+c|\cdot MI$. Bài toán thành tìm điểm $M$ trên đường thẳng gần $I$ nhất, đó là hình chiếu vuông góc $H$ của $I$ lên đường thẳng. Giá trị nhỏ nhất bằng $|a+b+c|$ nhân khoảng cách từ $I$ tới đường thẳng.`,
+      viDu: {
+        prompt: R`Cho $A(0;0)$, $B(6;0)$, $C(0;6)$. Điểm $M$ chạy trên trục hoành. Tìm giá trị nhỏ nhất của $\left|\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}\right|$.`,
+        steps: [
+          { claim: R`Trọng tâm là $G(2;2)$ và tổng bằng $3\overrightarrow{MG}$.`, why: R`Ba hệ số đều bằng $1$ nên tâm tỉ cự là trọng tâm, và tổng thu gọn thành ba lần $\overrightarrow{MG}$.` },
+          { claim: R`Điểm $M$ gần $G$ nhất trên trục hoành là $H(2;0)$, khi đó $MG=2$.`, why: "Hình chiếu vuông góc cho đoạn ngắn nhất từ một điểm tới một đường thẳng." },
+        ],
+        ket: R`Giá trị nhỏ nhất bằng $3\cdot 2=6$, đạt khi $M(2;0)$.`,
+        checks: [
+          { expr: "3*sqrt((2-2)**2+(2-0)**2)", expect: "6" },
+          { expr: "sqrt(((0-2)+(6-2)+(0-2))**2+((0-0)+(0-0)+(6-0))**2)", expect: "6" },
+        ],
+      },
+      loi: "Đi tìm cực trị của từng vectơ riêng lẻ thay vì thu gọn tổng về một vectơ trước.",
+      ungDung: "Chọn vị trí đặt trạm trên một con đường sao cho lực kéo tổng hợp của các dây cáp nhỏ nhất, hay đặt điểm giao hàng gần khối tâm các khách nhất.",
+      kyNang: "Biến bài cực trị khó thành bài khoảng cách từ điểm tới đường thẳng, nhờ một bước thu gọn đúng.",
+      luyen: {
+        kind: "luyen",
+        prompt: R`Cùng $A(0;0)$, $B(6;0)$, $C(0;6)$, điểm $M$ chạy trên trục tung. Tìm giá trị nhỏ nhất của $\left|\overrightarrow{MA}+2\overrightarrow{MB}+3\overrightarrow{MC}\right|$.`,
+        think: R`Tâm tỉ cự là $I(2;3)$ và tổng bằng $6MI$. Hạ vuông góc từ $I$ xuống trục tung.`,
+        answer: R`Giá trị nhỏ nhất bằng $12$, đạt khi $M(0;3)$.`,
+        steps: [
+          { claim: R`Tổng bằng $6\overrightarrow{MI}$ với $I(2;3)$.`, why: "Đây là tâm tỉ cự đã tìm ở dạng trước, tổng hệ số bằng $6$." },
+          { claim: R`Hình chiếu của $I$ lên trục tung là $(0;3)$, cách $I$ một khoảng $2$, nên giá trị nhỏ nhất là $6\cdot 2=12$.`, why: "Khoảng cách từ $I$ tới trục tung bằng giá trị tuyệt đối hoành độ của $I$." },
+        ],
+        checks: [
+          { expr: "6*2", expect: "12" },
+          { expr: "sqrt(((0-0)+2*(6-0)+3*(0-0))**2+((0-3)+2*(0-3)+3*(6-3))**2)", expect: "12" },
+        ],
+      },
+    },
+    {
+      name: "Tổng bình phương khoảng cách nhỏ nhất",
+      nhanDang: R`Đề hỏi giá trị nhỏ nhất của $aMA^2+bMB^2+cMC^2$ với $a+b+c>0$, khi $M$ chạy trong mặt phẳng hoặc trên một đường.`,
+      phuongPhap: R`Chèn tâm tỉ cự $I$: $MA^2=\left(\overrightarrow{MI}+\overrightarrow{IA}\right)^2=MI^2+2\overrightarrow{MI}\cdot\overrightarrow{IA}+IA^2$. Nhân với hệ số rồi cộng, các tích vô hướng triệt tiêu vì $a\overrightarrow{IA}+b\overrightarrow{IB}+c\overrightarrow{IC}=\vec 0$, còn lại $aMA^2+bMB^2+cMC^2=(a+b+c)MI^2+\left(aIA^2+bIB^2+cIC^2\right)$. Phần trong ngoặc là hằng số, nên biểu thức nhỏ nhất khi $MI$ nhỏ nhất: $M=I$ nếu $M$ tự do, hoặc $M$ là hình chiếu của $I$ nếu $M$ trên một đường thẳng.`,
+      viDu: {
+        prompt: R`Cho $A(0;0)$, $B(6;0)$, $C(0;6)$. Tìm giá trị nhỏ nhất của $MA^2+MB^2+MC^2$.`,
+        steps: [
+          { claim: R`Ta có $MA^2+MB^2+MC^2=3MG^2+GA^2+GB^2+GC^2$ với $G(2;2)$.`, why: "Các hệ số đều bằng $1$, tâm tỉ cự là trọng tâm, và tích vô hướng triệt tiêu vì tổng ba vectơ từ trọng tâm bằng không." },
+          { claim: R`Ta có $GA^2=8$, $GB^2=20$, $GC^2=20$, nên phần hằng số bằng $48$.`, why: "Tính bình phương khoảng cách bằng tọa độ, không cần lấy căn vì đề hỏi bình phương." },
+        ],
+        ket: R`Giá trị nhỏ nhất bằng $48$, đạt khi $M$ trùng trọng tâm $G(2;2)$.`,
+        checks: [
+          { expr: "2**2+2**2+4**2+2**2+2**2+4**2", expect: "48" },
+          { expr: "expand((x**2+y**2)+((x-6)**2+y**2)+(x**2+(y-6)**2)-3*((x-2)**2+(y-2)**2))", expect: "48" },
+        ],
+      },
+      loi: R`Áp dụng khi $a+b+c<0$: lúc đó $(a+b+c)MI^2$ âm và biểu thức không có giá trị nhỏ nhất mà có giá trị lớn nhất.`,
+      ungDung: "Đặt một trạm phát sóng sao cho tổng bình phương khoảng cách tới các khu dân cư nhỏ nhất, cùng ý tưởng với phương pháp bình phương nhỏ nhất trong thống kê.",
+      kyNang: "Khai triển bình phương vô hướng có chủ đích để một phần triệt tiêu và phần còn lại tách thành biến cộng hằng số.",
+      luyen: {
+        kind: "luyen",
+        prompt: R`Cho $A(0;0)$ và $B(3;0)$. Tìm giá trị nhỏ nhất của $MA^2+2MB^2$ và điểm đạt được.`,
+        think: R`Tâm tỉ cự là $I=\frac{A+2B}{3}=(2;0)$. Phần hằng số là $IA^2+2IB^2$.`,
+        answer: R`Giá trị nhỏ nhất bằng $6$, đạt khi $M(2;0)$.`,
+        steps: [
+          { claim: R`Ta có $MA^2+2MB^2=3MI^2+IA^2+2IB^2$ với $I(2;0)$.`, why: "Tổng hệ số $3$ dương nên biểu thức nhỏ nhất khi $M$ trùng tâm tỉ cự." },
+          { claim: R`Phần hằng số bằng $4+2\cdot 1=6$.`, why: "Ta có $IA=2$ và $IB=1$, rồi nhân bình phương với đúng hệ số của từng điểm." },
+        ],
+        checks: [
+          { expr: "expand((x**2+y**2)+2*((x-3)**2+y**2)-3*((x-2)**2+y**2))", expect: "6" },
+        ],
+      },
+    },
+    {
+      name: "Tập hợp điểm và trường hợp tổng hệ số bằng không",
+      nhanDang: R`Đề cho một đẳng thức độ dài giữa hai tổng vectơ theo $M$, hỏi tập hợp điểm $M$; hoặc tổng hệ số bằng $0$ nên không có tâm tỉ cự.`,
+      phuongPhap: R`Nếu $a+b+c=0$ thì tổng $a\overrightarrow{MA}+b\overrightarrow{MB}+c\overrightarrow{MC}$ không phụ thuộc $M$: chèn một đỉnh cố định, chẳng hạn $\overrightarrow{MA}=\overrightarrow{MB}+\overrightarrow{BA}$, phần chứa $M$ có hệ số $a+b+c=0$ nên biến mất, còn lại một vectơ hằng $\vec u$. Với bài tập hợp điểm, thu gọn mỗi vế: vế có tổng hệ số khác không thành $|k|\cdot MI$, vế có tổng hệ số bằng không thành $|\vec u|$. Khi đó $MI=\frac{|\vec u|}{|k|}$ và tập hợp là đường tròn tâm $I$. Nếu cả hai vế đều có tâm tỉ cự thì $MI=MJ$ hoặc tỉ lệ, và tập hợp là đường trung trực hoặc một đường tròn.`,
+      viDu: {
+        prompt: R`Cho $A(0;0)$, $B(6;0)$, $C(0;6)$. Tìm tập hợp điểm $M$ thỏa $\left|\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}\right|=\left|\overrightarrow{MA}-2\overrightarrow{MB}+\overrightarrow{MC}\right|$.`,
+        steps: [
+          { claim: R`Vế phải có tổng hệ số $0$ và bằng $\overrightarrow{BA}+\overrightarrow{BC}=(-12;6)$, dài $6\sqrt5$.`, why: R`Chèn $B$ vào $\overrightarrow{MA}$ và $\overrightarrow{MC}$, các phần chứa $M$ triệt tiêu nên vế phải là hằng số.` },
+          { claim: R`Vế trái bằng $3MG$ với $G(2;2)$, nên $3MG=6\sqrt5$, tức $MG=2\sqrt5$.`, why: "Ba hệ số đều bằng $1$ nên vế trái thu gọn về trọng tâm, rồi chia hai vế cho $3$." },
+        ],
+        ket: R`Tập hợp điểm $M$ là đường tròn tâm $G(2;2)$, bán kính $2\sqrt5$.`,
+        checks: [
+          { expr: "sqrt(12**2+6**2)", expect: "6*sqrt(5)" },
+          { expr: "6*sqrt(5)/3", expect: "2*sqrt(5)" },
+        ],
+      },
+      loi: R`Cố tìm tâm tỉ cự khi tổng hệ số bằng $0$, dẫn tới chia cho không.`,
+      ungDung: "Vùng phủ sóng hay quỹ đạo giữ khoảng cách cố định tới một khối tâm đều là đường tròn, và nhiều cơ cấu máy dùng đúng tính chất này.",
+      kyNang: "Phân loại trước khi làm: nhìn tổng hệ số để biết vế nào là khoảng cách tới một điểm, vế nào là hằng số.",
+      luyen: {
+        kind: "luyen",
+        prompt: R`Cho $A(0;0)$ và $B(4;0)$. Tìm tập hợp điểm $M$ thỏa $\left|\overrightarrow{MA}+\overrightarrow{MB}\right|=\left|\overrightarrow{MA}-\overrightarrow{MB}\right|$.`,
+        think: R`Vế trái là $2MI$ với $I$ trung điểm $AB$. Vế phải là $\left|\overrightarrow{BA}\right|$.`,
+        answer: R`Tập hợp là đường tròn đường kính $AB$, tâm $(2;0)$, bán kính $2$.`,
+        steps: [
+          { claim: R`Vế trái bằng $2MI$ với $I(2;0)$, vế phải bằng $AB=4$.`, why: R`Tổng hệ số vế trái bằng $2$, vế phải có tổng hệ số $0$ nên là vectơ hằng $\overrightarrow{BA}$.` },
+          { claim: R`Suy ra $MI=2$, tức $M$ thuộc đường tròn tâm $I(2;0)$ bán kính $2$.`, why: "Bán kính bằng nửa $AB$, nên đây là đường tròn đường kính $AB$, đúng với góc $AMB$ vuông." },
+        ],
+        checks: [
+          { expr: "4/2", expect: "2" },
+          { expr: "(Matrix([0,0])+Matrix([4,0]))/2", expect: "Matrix([2,0])" },
+        ],
+      },
+    },
+    {
+      name: "Chứng minh ba điểm thẳng hàng bằng vectơ cơ sở",
+      nhanDang: "Bài hình không cho tọa độ, các điểm được dựng theo tỉ số trên cạnh, trung điểm hay trọng tâm, và đề yêu cầu chứng minh ba điểm thẳng hàng.",
+      phuongPhap: R`Chọn hai vectơ không cùng phương làm cơ sở, thường là $\vec a=\overrightarrow{AB}$ và $\vec b=\overrightarrow{AC}$. Viết vị trí mọi điểm dựng được theo $\vec a$, $\vec b$ từ giả thiết. Với ba điểm $M$, $N$, $P$ cần chứng minh, tính $\overrightarrow{MN}=x\vec a+y\vec b$ và $\overrightarrow{MP}=x'\vec a+y'\vec b$. Vì cách viết theo cơ sở là duy nhất, hai vectơ cùng phương khi và chỉ khi hai cặp hệ số tỉ lệ, tức có số $k$ với $\overrightarrow{MP}=k\overrightarrow{MN}$. Hai vectơ chung điểm đầu $M$ lại cùng phương, nên ba điểm nằm trên một đường thẳng. Số $k$ còn cho biết tỉ số độ dài và điểm nào nằm giữa.`,
+      viDu: {
+        prompt: R`Cho tam giác $ABC$, $M$ là trung điểm $AB$, điểm $N$ thỏa $\overrightarrow{AN}=\frac{1}{3}\overrightarrow{AC}$, điểm $P$ thỏa $\overrightarrow{AP}=2\overrightarrow{AB}-\overrightarrow{AC}$. Chứng minh $M$, $N$, $P$ thẳng hàng.`,
+        steps: [
+          { claim: R`Đặt $\vec a=\overrightarrow{AB}$, $\vec b=\overrightarrow{AC}$. Khi đó $\overrightarrow{MN}=\overrightarrow{AN}-\overrightarrow{AM}=-\frac{1}{2}\vec a+\frac{1}{3}\vec b$.`, why: R`Hiệu hai vectơ cùng gốc $A$ cho vectơ nối hai điểm, và $\overrightarrow{AM}$ bằng nửa $\vec a$ vì $M$ là trung điểm.` },
+          { claim: R`Tương tự $\overrightarrow{MP}=2\vec a-\vec b-\frac{1}{2}\vec a=\frac{3}{2}\vec a-\vec b=-3\overrightarrow{MN}$.`, why: R`Nhân $\overrightarrow{MN}$ với $-3$ được đúng hai hệ số $\frac{3}{2}$ và $-1$, nên hai vectơ cùng phương.` },
+        ],
+        ket: R`Ba điểm $M$, $N$, $P$ thẳng hàng, và $MP=3MN$ với $M$ nằm giữa $N$ và $P$.`,
+        checks: [
+          { expr: "-3*Matrix([-Rational(1,2),Rational(1,3)])", expect: "Matrix([Rational(3,2),-1])" },
+          { expr: "Matrix([2,-1])-Matrix([Rational(1,2),0])", expect: "Matrix([Rational(3,2),-1])" },
+        ],
+      },
+      loi: "Chọn hai vectơ cơ sở cùng phương, khi đó cách viết không duy nhất và so hệ số không còn đúng.",
+      ungDung: "Kiểm tra ba cọc mốc, ba trụ đèn hay ba điểm đo có nằm trên một đường thẳng khi chỉ biết chúng được dựng theo tỉ lệ khoảng cách.",
+      kyNang: "Đại số hóa một bài hình: chọn cơ sở, biểu diễn mọi điểm qua cơ sở, rồi so hệ số thay cho vẽ hình phụ.",
+      luyen: {
+        kind: "luyen",
+        prompt: R`Cho tam giác $ABC$ có trọng tâm $G$, $I$ là trung điểm $AG$ và $K$ thỏa $\overrightarrow{AK}=\frac{1}{5}\overrightarrow{AC}$. Chứng minh $B$, $I$, $K$ thẳng hàng.`,
+        think: R`Dùng $\overrightarrow{AG}=\frac{1}{3}(\vec a+\vec b)$, nên $\overrightarrow{AI}=\frac{1}{6}(\vec a+\vec b)$. Tính $\overrightarrow{BI}$ và $\overrightarrow{BK}$ rồi so hệ số.`,
+        answer: R`Ba điểm $B$, $I$, $K$ thẳng hàng vì $\overrightarrow{BI}=\frac{5}{6}\overrightarrow{BK}$.`,
+        steps: [
+          { claim: R`Ta có $\overrightarrow{BI}=\frac{1}{6}\vec a+\frac{1}{6}\vec b-\vec a=-\frac{5}{6}\vec a+\frac{1}{6}\vec b$.`, why: R`Lấy vectơ từ $A$ tới $I$ trừ vectơ từ $A$ tới $B$, với $\overrightarrow{AI}$ bằng nửa $\overrightarrow{AG}$.` },
+          { claim: R`Ta có $\overrightarrow{BK}=-\vec a+\frac{1}{5}\vec b$, và $\frac{5}{6}\overrightarrow{BK}=\overrightarrow{BI}$.`, why: R`Nhân $\overrightarrow{BK}$ với $\frac{5}{6}$ cho đúng hai hệ số của $\overrightarrow{BI}$, nên hai vectơ cùng phương.` },
+        ],
+        checks: [
+          { expr: "Rational(5,6)*Matrix([-1,Rational(1,5)])", expect: "Matrix([-Rational(5,6),Rational(1,6)])" },
+          { expr: "Rational(1,6)*Matrix([1,1])-Matrix([1,0])", expect: "Matrix([-Rational(5,6),Rational(1,6)])" },
+        ],
+      },
+    },
+    {
+      name: "Chứng minh ba điểm thẳng hàng bằng tiên đề Euclid",
+      nhanDang: "Bài hình thuần túy có nhiều đường song song, như đường trung bình hay hình bình hành, và đề yêu cầu chứng minh ba điểm thẳng hàng.",
+      phuongPhap: R`Tiên đề Euclid về đường song song: qua một điểm nằm ngoài một đường thẳng chỉ có đúng một đường thẳng song song với đường thẳng đó. Để chứng minh $A$, $B$, $C$ thẳng hàng, chọn một điểm chung, chẳng hạn $A$, rồi chứng minh cả $AB$ và $AC$ cùng song song với một đường thẳng $d$ không đi qua $A$. Theo tiên đề, hai đường $AB$ và $AC$ phải trùng nhau, nên ba điểm thẳng hàng. Các nguồn song song hay dùng: đường trung bình của tam giác song song với cạnh thứ ba, cạnh đối của hình bình hành, hai góc so le trong hoặc đồng vị bằng nhau. Cách này cùng ý tưởng với cách vectơ: hai vectơ chung gốc cùng phương với một vectơ thứ ba thì chúng cùng phương với nhau.`,
+      viDu: {
+        prompt: R`Cho tam giác $ABC$. Dựng $D$ sao cho $ABCD$ là hình bình hành và $E$ sao cho $ACBE$ là hình bình hành. Chứng minh $D$, $A$, $E$ thẳng hàng.`,
+        steps: [
+          { claim: R`Vì $ABCD$ là hình bình hành nên $AD\parallel BC$, và vì $ACBE$ là hình bình hành nên $AE\parallel BC$.`, why: "Trong hình bình hành, hai cạnh đối song song. Điểm $A$ không thuộc đường $BC$ vì $ABC$ là tam giác." },
+          { claim: R`Qua $A$ chỉ có một đường song song với $BC$, nên $AD$ và $AE$ trùng nhau.`, why: "Đây chính là tiên đề Euclid áp dụng cho điểm $A$ và đường thẳng $BC$." },
+        ],
+        ket: R`Ba điểm $D$, $A$, $E$ thẳng hàng, và $A$ là trung điểm $DE$ vì $AD=BC=AE$.`,
+        checks: [
+          { expr: "Matrix([0,0])+Matrix([1,3])-Matrix([4,0])", expect: "Matrix([-3,3])" },
+          { expr: "(-3)*(-3)-3*3", expect: "0" },
+        ],
+      },
+      loi: R`Chứng minh $AB\parallel d$ và $CD\parallel d$ với bốn điểm khác nhau rồi kết luận thẳng hàng; tiên đề chỉ dùng được khi hai đường cùng đi qua một điểm chung.`,
+      ungDung: "Thợ xây căng dây hay dùng tia laser song song với một mép chuẩn để đặt nhiều điểm trên cùng một hàng thẳng, như hàng gạch hay hàng cột.",
+      kyNang: "Lập luận chặt từ tiên đề, nhận ra điểm chung cần chọn, và gom nhiều kết quả song song thành một kết luận thẳng hàng.",
+      luyen: {
+        kind: "luyen",
+        prompt: R`Cho tam giác $ABC$, $M$ và $N$ là trung điểm $AB$, $AC$. Lấy $H$ tùy ý trên cạnh $BC$ và $K$ là trung điểm $AH$. Chứng minh $M$, $N$, $K$ thẳng hàng.`,
+        think: R`Chọn điểm chung $M$. Tìm hai đường trung bình đi qua $M$ cùng song song với $BC$.`,
+        answer: R`Ba điểm $M$, $N$, $K$ thẳng hàng vì $MN$ và $MK$ cùng song song với $BC$.`,
+        steps: [
+          { claim: R`Đoạn $MN$ là đường trung bình của tam giác $ABC$ nên $MN\parallel BC$.`, why: "Đoạn nối trung điểm hai cạnh song song với cạnh thứ ba của tam giác." },
+          { claim: R`Đoạn $MK$ là đường trung bình của tam giác $ABH$ nên $MK\parallel BH$, tức $MK\parallel BC$, và theo tiên đề Euclid $MN$ trùng $MK$.`, why: "Điểm $H$ nằm trên $BC$ nên đường $BH$ là đường $BC$. Qua $M$ chỉ có một đường song song với $BC$." },
+        ],
+        checks: [
+          { expr: "Matrix([3,2])-Matrix([0,2])", expect: "Matrix([3,0])" },
+          { expr: "3*0-0*1", expect: "0" },
+        ],
+      },
+    },
   ],
   sangTao: [
+    {
+      kind: "thuc-te",
+      sao: 4,
+      prompt: R`Số liệu giả định. Ba cửa hàng ở $A(0;0)$, $B(6;0)$, $C(0;6)$ kilômét, mỗi ngày nhận lần lượt $1$, $2$, $3$ tấn hàng. Công ty muốn đặt kho ở điểm $M$ làm nhỏ nhất tổng $MA^2+2MB^2+3MC^2$. Tìm vị trí kho và giá trị nhỏ nhất.`,
+      think: "Đây là tổng bình phương khoảng cách có trọng số. Tìm tâm tỉ cự với hệ số $1$, $2$, $3$, rồi dùng công thức tách thành biến cộng hằng số.",
+      answer: "Kho đặt tại $(2;3)$ và giá trị nhỏ nhất bằng $102$ tấn nhân kilômét vuông.",
+      steps: [
+        { claim: R`Tâm tỉ cự là $I=\frac{A+2B+3C}{6}=(2;3)$.`, why: "Tổng hệ số bằng $6$ dương, nên tổng nhỏ nhất đạt đúng tại tâm tỉ cự." },
+        { claim: R`Giá trị nhỏ nhất là $IA^2+2IB^2+3IC^2=13+2\cdot 25+3\cdot 13=102$.`, why: "Bình phương khoảng cách tính bằng tọa độ: $IA^2=4+9$, $IB^2=16+9$, $IC^2=4+9$. Diễn giải: đơn vị là tấn nhân kilômét vuông." },
+      ],
+      checks: [
+        { expr: "(2**2+3**2)+2*((2-6)**2+3**2)+3*(2**2+(3-6)**2)", expect: "102" },
+        { expr: "expand((x**2+y**2)+2*((x-6)**2+y**2)+3*(x**2+(y-6)**2)-6*((x-2)**2+(y-3)**2))", expect: "102" },
+      ],
+    },
     {
       kind: "thuc-te",
       sao: 4,
