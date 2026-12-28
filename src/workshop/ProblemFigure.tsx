@@ -1,7 +1,8 @@
 import { useId, useMemo, useState } from "react";
 import { useLang } from "../ui/useLang.ts";
-import { examine } from "./analyzeFigure.ts";
-import { parseProblem, PROBLEM_PRESETS, type Problem, type ProblemGoal } from "./problemText.ts";
+import { useRoute } from "../lib/useRoute.ts";
+import { sendBoard } from "./boardHandoff.ts";
+import { parseProblem, PROBLEM_PRESETS, proveGoal, toBoard, type Problem, type ProblemGoal } from "./problemText.ts";
 import "./triangleSolver.css";
 
 const W = 520;
@@ -29,13 +30,17 @@ function Figure({ pb, focus, label }: { pb: Problem; focus: ProblemGoal | null; 
     hot.add([a, b].sort().join(":"));
     hot.add([c, d].sort().join(":"));
   }
+  if (focus?.kind === "angle") {
+    const [a, b, c, d, e, f] = focus.names;
+    for (const [x, y] of [[a, b], [b, c], [d, e], [e, f]]) hot.add([x, y].sort().join(":"));
+  }
   const ring = new Set(focus ? focus.names : []);
   return (
     <svg className="tri-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label}>
       {rad.map(({ o, r }, i) => (
         <circle key={i} cx={X(o.x)} cy={Y(o.y)} r={r * k} className="pf-circle" />
       ))}
-      {pb.segs.map(([a, b]) => {
+      {[...pb.segs, ...[...hot].map((k) => k.split(":") as [string, string]).filter(([a, b]) => !pb.segs.some(([x, y]) => (x === a && y === b) || (x === b && y === a)))].map(([a, b]) => {
         const p = at.get(a), q = at.get(b);
         if (!p || !q) return null;
         return <line key={a + b} x1={X(p.x)} y1={Y(p.y)} x2={X(q.x)} y2={Y(q.y)} className={hot.has([a, b].sort().join(":")) ? "pf-seg pf-hot" : "pf-seg"} />;
@@ -64,12 +69,15 @@ export function ProblemFigure() {
   const id = useId();
   const [text, setText] = useState(PROBLEM_PRESETS[0]!.text);
   const [focus, setFocus] = useState<number | null>(null);
+  const { go } = useRoute();
+  const openOnBoard = () => {
+    if (sendBoard(toBoard(pb))) go("/xuong-hinh?khu=dung-hinh&cong-cu=mat-phang");
+  };
   const pb = useMemo(() => parseProblem(text), [text]);
   const results = useMemo(
     () =>
       pb.goals.map((g) => {
-        const pts = g.names.map((n) => pb.points.find((p) => p.name === n)!);
-        return examine(g.kind, pts, pb.links);
+        return proveGoal(pb, g);
       }),
     [pb],
   );
@@ -79,7 +87,7 @@ export function ProblemFigure() {
       <h3 id={`${id}-title`}>{tr("Từ đề bài: vẽ hình và chứng minh", "From a problem: draw and prove")}</h3>
       <p className="lecture-note">
         {tr(
-          "Gõ đề như trong sách: cho tam giác, tứ giác, trung điểm, đường cao, trung tuyến, phân giác, hình chiếu, giao điểm, điểm đối xứng, trọng tâm, trực tâm, đường tròn ngoại tiếp, đường kính. Sau chữ \"Chứng minh\", ghi điều cần chứng minh: song song, vuông góc, bằng nhau, bằng nửa, thẳng hàng, trung điểm, cùng thuộc một đường tròn, tam giác cân hoặc vuông, hình bình hành, hình chữ nhật.",
+          "Gõ đề như trong sách: cho tam giác, tứ giác, trung điểm, đường cao, trung tuyến, phân giác, hình chiếu, giao điểm, điểm đối xứng, trọng tâm, trực tâm, đường tròn, dây, đường kính, điểm thuộc đường tròn, hai tiếp tuyến từ một điểm. Sau chữ \"Chứng minh\", ghi điều cần chứng minh: song song, vuông góc, bằng nhau, bằng nửa, góc bằng nhau, phân giác, thẳng hàng, trung điểm, cùng thuộc một đường tròn, tam giác cân hoặc vuông, hình bình hành, hình chữ nhật.",
           "Type a problem in Vietnamese as in a textbook. After \"Chứng minh\", list what to prove: parallel, perpendicular, equal, half, collinear, midpoint, concyclic, isosceles or right triangle, parallelogram, rectangle.",
         )}
       </p>
@@ -111,6 +119,11 @@ export function ProblemFigure() {
       {pb.points.length > 0 && (
         <div className="solid-stage">
           <Figure pb={pb} focus={focused} label={tr("Hình vẽ theo đề", "Figure from the problem")} />
+          {pb.links.length > 0 && (
+            <button type="button" className="solid-ball-toggle" onClick={openOnBoard}>
+              {tr("Mở trên bảng dựng hình để kéo thử", "Open on the construction board to drag")}
+            </button>
+          )}
         </div>
       )}
       {pb.givens.length > 0 && (

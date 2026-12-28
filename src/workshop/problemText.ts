@@ -5,8 +5,10 @@
  */
 import { derive, type FigureLink, type Named } from "./linkedFigures.ts";
 import type { Relation } from "./symbolic.ts";
+import { examine } from "./analyzeFigure.ts";
+import type { ExampleBoard } from "./theoremExamples.ts";
 
-export type ProblemGoal = { kind: Relation; names: string[]; text: string; group?: string };
+export type ProblemGoal = { kind: Relation; names: string[]; text: string; group?: string; alt?: string[] };
 export type ProblemCircle = { center: string; through: string };
 export type Problem = {
   points: Named[];
@@ -49,8 +51,10 @@ function prepare(text: string) {
 }
 
 /** Cắt cả hai bản theo cùng chỗ, bỏ chữ nối ở đầu và dấu câu ở cuối. */
-function pieces(folded: string, orig: string, re: RegExp, lead: RegExp) {
+function pieces(folded0: string, orig: string, re: RegExp, lead: RegExp) {
   const out: { f: string; o: string }[] = [];
+  // Dấu phẩy trong danh sách tên điểm ("A, B, C thuộc (O)") không phải chỗ ngắt câu.
+  const folded = folded0.replace(/(?<=(?:^|[,(\u0001.\n] ?|\b(?:cho|lay|goi|va|minh|rang|biet) )[A-Z]\d?'?),(?= ?[A-Z]\d?'?(?:,| va | thang| la | lan | thuoc| nam| tren| cung| o tren|\)))/g, "\u0001");
   let from = 0;
   const g = new RegExp(re.source, "g");
   const take = (end: number) => {
@@ -60,13 +64,16 @@ function pieces(folded: string, orig: string, re: RegExp, lead: RegExp) {
     f = f.slice(l, f.length - t);
     o = o.slice(l, o.length - t);
     const ls = f.length - f.trimStart().length;
-    if (f.trim()) out.push({ f: f.trim(), o: o.slice(ls).trim() });
+    if (f.trim()) out.push({ f: f.trim().replace(/\u0001/g, ","), o: o.slice(ls).trim() });
   };
   for (let m = g.exec(folded); m; m = g.exec(folded)) {
     if (m[0].length === 0) {
       g.lastIndex++;
       continue;
     }
+    // Không cắt bên trong dấu ngoặc, ví dụ "(A, B là các tiếp điểm)".
+    const before = folded.slice(from, m.index);
+    if ((before.match(/\(/g)?.length ?? 0) > (before.match(/\)/g)?.length ?? 0)) continue;
     take(m.index);
     from = m.index + m[0].length;
   }
@@ -83,6 +90,8 @@ type Ctx = {
   givens: string[];
   errors: string[];
   triangles: string[][];
+  onCircle: Map<string, number>;
+  reserved: Set<string>;
 };
 
 function seg(ctx: Ctx, a: string, b: string) {
@@ -122,16 +131,12 @@ function link(ctx: Ctx, shape: FigureLink["shape"], anchors: string[], outputs: 
   ctx.links.push({ shape, sides, anchors, outputs });
   return true;
 }
+/** Điểm phụ: lấy một chữ cái chưa xuất hiện trong đề, để lời chứng minh vẫn đọc được. */
 function helper(ctx: Ctx) {
-  const used = new Set(ctx.pts.keys());
-  for (let i = ALPHA.length - 1; i >= 0; i--) {
-    const n = ALPHA[i]! + "9";
-    if (!used.has(n)) {
-      ctx.hidden.push(n);
-      return n;
-    }
-  }
-  return "Z9";
+  const used = new Set([...ctx.pts.keys(), ...ctx.reserved]);
+  const n = [..."KLPQRSTUVXYEFGJ"].find((x) => !used.has(x)) ?? [...ALPHA].map((x) => x + "1").find((x) => !used.has(x)) ?? "Z1";
+  ctx.reserved.add(n);
+  return n;
 }
 
 // Vị trí đẹp cho các điểm tự do, theo tọa độ màn hình (trục y hướng xuống).
@@ -202,6 +207,13 @@ function hypothesis(ctx: Ctx, s0: string, said = s0): boolean {
 
   if ((m = new RegExp(`^tam giac ${P}${P}${P}(?: (?:co ba goc )?nhon)?(?: (vuong can|vuong|can) tai ${P}| (deu))?(?: noi tiep (?:duong tron )?\\(?${P}\\)?)?$`).exec(s))) {
     const n = [m[1]!, m[2]!, m[3]!];
+    if (m[7] && ctx.circles.some((k) => k.center === m![7]) && !m[4] && !m[6]) {
+      for (const X of n) onCircle(ctx, m[7], X);
+      outline(ctx, n);
+      ctx.triangles.push(n);
+      ctx.givens.push(`Tam giác ${n.join("")} nội tiếp (${m[7]})`);
+      return true;
+    }
     triangle(ctx, n, m[6] ? "deu" : m[4] ?? "", m[5]);
     ctx.givens.push(`Tam giác ${n.join("")}${m[6] ? " đều" : m[4] ? ` ${m[4] === "vuong" ? "vuông" : m[4] === "can" ? "cân" : "vuông cân"} tại ${m[5]}` : ""}`);
     if (m[7]) circumcenter(ctx, m[7], n);
@@ -344,8 +356,85 @@ function hypothesis(ctx: Ctx, s0: string, said = s0): boolean {
     }
     return true;
   }
+  // "Cho đường tròn (O)", "đường tròn (O; R)", "đường tròn tâm O".
+  if ((m = new RegExp(`^duong tron (?:tam ${P}|\\(${P}(?:; ?R)?\\))(?: ban kinh R)?$`).exec(s))) {
+    circleAt(ctx, m[1] ?? m[2]!);
+    return true;
+  }
+  if ((m = new RegExp(`^duong tron (?:tam ${P}|\\(${P}\\)) duong kinh ${PAIR}$`).exec(s))) {
+    const O = m[1] ?? m[2]!;
+    return hypothesis(ctx, `duong tron (${O})`) && hypothesis(ctx, `${m[3]}${m[4]} la duong kinh cua (${O})`);
+  }
+  // "dây AB", "dây cung CD của (O)", "hai dây AB và CD cắt nhau tại I".
+  if ((m = new RegExp(`^(?:mot |hai |cac )?day (?:cung )?${PAIR}(?: va ${PAIR})?(?: (?:cua|thuoc) (?:duong tron )?\\(?${P}\\)?)?(?: cat nhau tai ${P})?$`).exec(s))) {
+    const O = m[5] ?? ctx.circles[ctx.circles.length - 1]?.center;
+    if (!O) {
+      ctx.errors.push(`Chưa có đường tròn để lấy dây ${m[1]}${m[2]}.`);
+      return true;
+    }
+    const ends = [m[1]!, m[2]!, ...(m[3] ? [m[3], m[4]!] : [])];
+    // Hai dây cắt nhau: đặt bốn đầu mút xen kẽ trên đường tròn.
+    const at = m[6] && m[3] ? [120, 330, 215, 35] : [];
+    ends.forEach((X, i) => {
+      if (!ctx.pts.has(X)) onCircle(ctx, O, X, at[i]);
+    });
+    seg(ctx, m[1]!, m[2]!);
+    if (m[3]) seg(ctx, m[3], m[4]!);
+    if (m[6] && m[3] && fresh(ctx, m[6], "làm giao điểm") && link(ctx, "intersect", ends, { P: m[6] })) {
+      ctx.givens.push(`${m[1]}${m[2]} cắt ${m[3]}${m[4]} tại ${m[6]}`);
+    }
+    return true;
+  }
+  // "A, B là hai điểm thuộc (O)", "lấy C trên (O)", "C là điểm bất kì trên đường tròn (O)".
+  if ((m = new RegExp(`^(${P}(?:, ?${P})*(?: va ${P})?) (?:la )?(?:hai |ba |bon |cac )?(?:diem )?(?:bat ki |bat ky |tuy y |phan biet |di dong )?(?:thuoc|nam tren|tren|o tren) (?:duong tron )?\\(?${P}\\)?(?: \\(.*\\))?$`).exec(s))) {
+    const O = m[m.length - 1]!;
+    const names = m[1]!.split(/, ?| va /).filter(Boolean);
+    if (!ctx.circles.some((k) => k.center === O) && !circleAt(ctx, O)) return true;
+    for (const X of names) onCircle(ctx, O, X);
+    return true;
+  }
+  // "M nằm ngoài (O)", "điểm M ở ngoài đường tròn (O)".
+  if ((m = new RegExp(`^(?:diem )?${P} (?:nam |o )?ngoai (?:duong tron )?\\(?${P}\\)?$`).exec(s))) {
+    const [M, O] = [m[1]!, m[2]!];
+    if (!circleAt(ctx, O) || !fresh(ctx, M, "làm điểm ngoài đường tròn")) return true;
+    const c = ctx.circles.find((k) => k.center === O)!;
+    const o = ctx.pts.get(O)!, t = c.through ? ctx.pts.get(c.through)! : null;
+    const R = t ? Math.hypot(t.x - o.x, t.y - o.y) : RADIUS;
+    free(ctx, M, o.x + 2.3 * R, o.y + 0.35 * R);
+    ctx.givens.push(`${M} nằm ngoài (${O})`);
+    return true;
+  }
+  // "Từ M kẻ hai tiếp tuyến MA, MB với (O) (A, B là các tiếp điểm)".
+  if ((m = new RegExp(`^(?:tu (?:diem )?${P},? )?(?:ke |ve )?(?:hai )?tiep tuyen ${P}${P}, ?${P}${P} (?:voi|den|toi|cua) (?:duong tron )?\\(?${P}\\)?(?: \\(.*\\))?$`).exec(s))) {
+    const [M, A, M2, B, O] = [m[2]!, m[3]!, m[4]!, m[5]!, m[6]!];
+    if (M2 !== M || (m[1] && m[1] !== M)) {
+      ctx.errors.push(`Hai tiếp tuyến phải cùng đi qua một điểm, ví dụ MA, MB.`);
+      return true;
+    }
+    const c = ctx.circles.find((k) => k.center === O);
+    if (!c) {
+      ctx.errors.push(`Chưa có đường tròn (${O}).`);
+      return true;
+    }
+    if (!has(ctx, M) || !fresh(ctx, A, "làm tiếp điểm") || !fresh(ctx, B, "làm tiếp điểm")) return true;
+    if (link(ctx, "tangents", [O, throughOf(ctx, O)!, M], { T: A, U: B })) {
+      seg(ctx, M, A);
+      seg(ctx, M, B);
+      seg(ctx, O, A);
+      seg(ctx, O, B);
+      ctx.givens.push(`${M}${A}, ${M}${B} là hai tiếp tuyến của (${O}) tại ${A}, ${B}`);
+    }
+    return true;
+  }
   if ((m = new RegExp(`^${PAIR} la duong kinh (?:cua )?(?:duong tron )?\\(?${P}\\)?$`).exec(s))) {
     const [A, B, O] = [m[1]!, m[2]!, m[3]!];
+    if (ctx.circles.some((k) => k.center === O)) {
+      if ((ctx.pts.has(A) || onCircle(ctx, O, A)) && fresh(ctx, B, "làm đầu mút đường kính") && link(ctx, "halfTurn", [O, A], { Q: B })) {
+        seg(ctx, A, B);
+        ctx.givens.push(`${A}${B} là đường kính của (${O})`);
+      }
+      return true;
+    }
     if (!ctx.pts.has(A) && !ctx.pts.has(B)) {
       free(ctx, A, 110, 230);
       free(ctx, B, 430, 230);
@@ -365,7 +454,8 @@ function hypothesis(ctx: Ctx, s0: string, said = s0): boolean {
       return true;
     }
     if (!fresh(ctx, X, "làm giao điểm") || !has(ctx, A, B)) return true;
-    const made = derive("lineCircle", [A, B, O, c.through].map((n) => ctx.pts.get(n)!));
+    const T = throughOf(ctx, O)!;
+    const made = derive("lineCircle", [A, B, O, T].map((n) => ctx.pts.get(n)!));
     if (!made) {
       ctx.errors.push(`Đường thẳng ${A}${B} không cắt (${O}).`);
       return true;
@@ -377,7 +467,7 @@ function hypothesis(ctx: Ctx, s0: string, said = s0): boolean {
       ctx.errors.push(`Đường thẳng ${A}${B} không cắt (${O}) tại điểm mới.`);
       return true;
     }
-    link(ctx, "lineCircle", [A, B, O, c.through], { [pick]: X });
+    link(ctx, "lineCircle", [A, B, O, T], { [pick]: X });
     seg(ctx, A, X);
     seg(ctx, B, X);
     ctx.givens.push(`${A}${B} cắt (${O}) tại ${X}`);
@@ -387,6 +477,7 @@ function hypothesis(ctx: Ctx, s0: string, said = s0): boolean {
     const [M, kind, B, C, X, Y, N] = [m[1]!, m[2]!, m[3]!, m[4]!, m[5]!, m[6]!, m[7]!];
     if (!fresh(ctx, N, "làm giao điểm")) return true;
     const h = helper(ctx);
+    ctx.givens.push(`Lấy thêm điểm ${h} trên đường thẳng qua ${M} ${kind === "song song" ? "song song" : "vuông góc"} với ${B}${C}`);
     const ok = kind === "song song" ? link(ctx, "parallelLine", [B, C, M], { D: h }) : link(ctx, "perp", [B, C, M], { H: h });
     if (ok && link(ctx, "intersect", [M, h, X, Y], { P: N })) {
       seg(ctx, M, N);
@@ -401,6 +492,58 @@ function hypothesis(ctx: Ctx, s0: string, said = s0): boolean {
     return true;
   }
   return false;
+}
+
+const CIRCLE_ANGLES = [125, 235, 320, 45, 180, 270, 90, 0];
+/** Đặt một điểm mới trên đường tròn (O), mỗi điểm một góc khác nhau cho hình dễ nhìn. */
+function onCircle(ctx: Ctx, O: string, X: string, deg?: number) {
+  const c = ctx.circles.find((k) => k.center === O);
+  if (!c) {
+    ctx.errors.push(`Chưa có đường tròn (${O}). Hãy cho đường tròn trước, ví dụ "Cho đường tròn (${O})".`);
+    return false;
+  }
+  if (!fresh(ctx, X, "đặt trên đường tròn")) return false;
+  const used = ctx.onCircle.get(O) ?? 0;
+  if (!c.through) {
+    const o = ctx.pts.get(O)!;
+    const r = ((deg ?? CIRCLE_ANGLES[0]!) * Math.PI) / 180;
+    free(ctx, X, o.x + RADIUS * Math.cos(r), o.y - RADIUS * Math.sin(r));
+    c.through = X;
+    ctx.onCircle.set(O, 1);
+    ctx.givens.push(`${X} thuộc (${O})`);
+    return true;
+  }
+  const through = ctx.pts.get(c.through)!, center = ctx.pts.get(O)!;
+  // Góc của điểm đi qua đã có, tính theo cùng chiều với phép quay của bảng dựng hình.
+  const base = (Math.atan2(-(through.y - center.y), through.x - center.x) * 180) / Math.PI;
+  const angle = (((deg ?? CIRCLE_ANGLES[used % CIRCLE_ANGLES.length]!) - base) % 360 + 360) % 360 || 200;
+  ctx.onCircle.set(O, used + 1);
+  if (!link(ctx, "turn", [O, c.through], { Q: X }, angle)) return false;
+  ctx.givens.push(`${X} thuộc (${O})`);
+  return true;
+}
+function circleAt(ctx: Ctx, O: string) {
+  if (ctx.circles.some((k) => k.center === O)) return true;
+  if (!fresh(ctx, O, "làm tâm đường tròn")) return false;
+  free(ctx, O, 280, 220);
+  ctx.circles.push({ center: O, through: "" });
+  ctx.onCircle.set(O, 0);
+  ctx.givens.push(`Đường tròn (${O})`);
+  return true;
+}
+const RADIUS = 150;
+/** Điểm cố định trên đường tròn dùng làm bán kính; nếu đề chưa có, lấy thêm một điểm phụ. */
+function throughOf(ctx: Ctx, O: string) {
+  const c = ctx.circles.find((k) => k.center === O);
+  if (!c) return undefined;
+  if (!c.through) {
+    const t = helper(ctx);
+    const o = ctx.pts.get(O)!;
+    free(ctx, t, o.x - RADIUS * 0.6, o.y + RADIUS * 0.8);
+    c.through = t;
+    ctx.givens.push(`Lấy thêm điểm ${t} trên (${O}) để vẽ bán kính`);
+  }
+  return c.through;
 }
 
 const CEV_WORD: Record<string, string> = { cao: "đường cao", "trung tuyen": "trung tuyến", "phan giac": "phân giác", "phan giac trong": "phân giác" };
@@ -460,6 +603,20 @@ function goal(s0: string, out: ProblemGoal[]): boolean {
     push("equal", [m[1]!, m[2]!, m[3]!, m[4]!], `${m[1]}${m[2]} = ${m[3]}${m[4]}`);
     return true;
   }
+  const ANG = `(?:goc |∠ ?|\\\\widehat\\{?)${P}${P}${P}\\}?`;
+  if ((m = new RegExp(`^${ANG} = ${ANG}$`).exec(s))) {
+    const [a, b, c, d, e, f] = [m[1]!, m[2]!, m[3]!, m[4]!, m[5]!, m[6]!];
+    push("angle", [a, b, c, d, e, f], `∠${a}${b}${c} = ∠${d}${e}${f}`);
+    out[out.length - 1]!.alt = [a, b, c, f, e, d];
+    return true;
+  }
+  if ((m = new RegExp(`^${P}${P} la (?:tia |duong )?phan giac (?:cua )?goc ${P}${P}${P}$`).exec(s))) {
+    const [v, x, a, b, c] = [m[1]!, m[2]!, m[3]!, m[4]!, m[5]!];
+    if (b !== v) return false;
+    push("angle", [a, v, x, x, v, c], `∠${a}${v}${x} = ∠${x}${v}${c}`, `${v}${x} là phân giác góc ${a}${b}${c}`);
+    out[out.length - 1]!.alt = [a, v, x, c, v, x];
+    return true;
+  }
   if ((m = new RegExp(`^${P}, ?${P},? (?:va )?${P} thang hang$`).exec(s))) {
     push("collinear", [m[1]!, m[2]!, m[3]!], `${m[1]}, ${m[2]}, ${m[3]} thẳng hàng`);
     return true;
@@ -500,15 +657,16 @@ function goal(s0: string, out: ProblemGoal[]): boolean {
 
 /** Tách đề thành từng mệnh đề và đọc lần lượt. */
 export function parseProblem(text: string): Problem {
-  const ctx: Ctx = { pts: new Map(), links: [], segs: [], circles: [], hidden: [], givens: [], errors: [], triangles: [] };
+  const ctx: Ctx = { pts: new Map(), links: [], segs: [], circles: [], hidden: [], givens: [], errors: [], triangles: [], onCircle: new Map(), reserved: new Set() };
   const goals: ProblemGoal[] = [];
   const { folded, orig } = prepare(text);
+  for (const x of folded.match(/[A-Z]\d?'?/g) ?? []) ctx.reserved.add(x);
   const proveAt = folded.search(/\b(hay chung minh|chung minh|c\/m)\b/);
   const cut = proveAt < 0 ? folded.length : proveAt;
   const hypo = pieces(
     folded.slice(0, cut),
     orig.slice(0, cut),
-    /\n|[.;]\s*(?=[A-Za-z]|$)|,\s*(?=(?:cho|goi|lay|ke|ve|dung|tren|biet|va|cac|hai|ba|duong thang|qua|duong cao|duong trung tuyen|trung tuyen|phan giac|duong phan giac)\b)|,\s*(?=[A-Z]\d?'? (?!lan luot)|[A-Z]{2,4} )|\s+va\s+(?=[A-Z]\d?'? la\b)|\b[a-e]\)\s*/,
+    /\n|[.;]\s*(?=[A-Za-z]|$)|,\s*(?=(?:cho|goi|lay|ke|ve|dung|tren|tu|biet|va|cac|hai|ba|diem|day|duong thang|duong tron|qua|duong cao|duong trung tuyen|trung tuyen|phan giac|duong phan giac)\b)|,\s*(?=[A-Z]\d?'? (?!lan luot)|[A-Z]{2,4} (?!voi |den |toi |cua ))|,\s*(?=(?:[A-Z]\d?'?\u0001 ?)+(?:va )?[A-Z]\d?'? (?:la|thuoc|nam|lan luot|tren|o tren))|\s+va\s+(?=[A-Z]\d?'? la\b)|\b[a-e]\)\s*/,
     /^(?:va|,)?\s*/,
   );
   for (const p of hypo) if (!hypothesis(ctx, p.f, p.o)) ctx.errors.push(`Chưa hiểu câu "${p.o}".`);
@@ -516,7 +674,7 @@ export function parseProblem(text: string): Problem {
     const wants = pieces(
       folded.slice(cut),
       orig.slice(cut),
-      /\n|;|\.\s*|\b[a-e]\)\s*|\s+va\s+(?=(?:[A-Z]{2}|[A-Z]\d?'?,|tam giac|tu giac|[A-Z]\d?'? la))|,\s*(?=(?:[A-Z]{2}|tam giac|tu giac))/,
+      /\n|;|\.\s*|\b[a-e]\)\s*|\s+va\s+(?=(?:[A-Z]{2}|[A-Z]\d?'?[,\u0001]|goc|∠|tam giac|tu giac|[A-Z]\d?'? la))|,\s*(?=(?:[A-Z]{2}|tam giac|tu giac))/,
       /^(?:(?:va|,|hay|chung minh|c\/m|rang|:)\s*)*/,
     );
     for (const w of wants) if (!goal(w.f, goals)) ctx.errors.push(`Chưa hiểu điều cần chứng minh "${w.o}".`);
@@ -539,11 +697,33 @@ export function parseProblem(text: string): Problem {
   };
 }
 
+/** Chứng minh một ý; với góc, thử cả hai chiều vì đề viết góc không định hướng. */
+export function proveGoal(pb: Problem, g: ProblemGoal) {
+  const at = (names: string[]) => names.map((n) => pb.points.find((p) => p.name === n)!);
+  const first = examine(g.kind, at(g.names), pb.links);
+  if (!g.alt || (first && first.status !== "different")) return first;
+  return examine(g.kind, at(g.alt), pb.links) ?? first;
+}
+
+/** Chuyển hình của đề sang dạng bảng dựng hình dùng để mở và kéo thử. */
+export function toBoard(pb: Problem): ExampleBoard {
+  const index = new Map(pb.points.map((p, i) => [p.name, i]));
+  const segs = pb.segs
+    .map(([a, b]) => [index.get(a)!, index.get(b)!] as const)
+    .map(([x, y]) => ({ a: Math.min(x, y), b: Math.max(x, y) }));
+  const circles = pb.circles.map((c) => ({ a: index.get(c.center)!, b: index.get(c.through)! }));
+  return { points: pb.points.map((p) => ({ ...p })), segs, circles, links: pb.links.map((l) => ({ ...l, anchors: [...l.anchors], outputs: { ...l.outputs } })) };
+}
+
+
 export const PROBLEM_PRESETS: { label: string; text: string }[] = [
   { label: "Đường trung bình", text: "Cho tam giác ABC, M là trung điểm AB, N là trung điểm AC. Chứng minh MN ∥ BC và MN = 1/2 BC." },
   { label: "Trung tuyến tam giác vuông", text: "Cho tam giác ABC vuông tại A, M là trung điểm BC. Chứng minh MA = MB." },
   { label: "Hình bình hành từ trung điểm", text: "Cho tam giác ABC, M là trung điểm BC. D đối xứng với A qua M. Chứng minh ABDC là hình bình hành." },
   { label: "Varignon", text: "Cho tứ giác ABCD. M, N, P, Q lần lượt là trung điểm AB, BC, CD, DA. Chứng minh MNPQ là hình bình hành." },
   { label: "Hai đường cao", text: "Cho tam giác ABC, AD vuông góc BC tại D, BE vuông góc AC tại E, AD cắt BE tại H. Chứng minh CH ⊥ AB và A, B, D, E cùng thuộc một đường tròn." },
+  { label: "Hai tiếp tuyến", text: "Cho đường tròn (O), điểm M nằm ngoài (O). Từ M kẻ hai tiếp tuyến MA, MB với (O) (A, B là các tiếp điểm). Chứng minh MA = MB và OM ⊥ AB." },
+  { label: "Góc chắn đường kính", text: "Cho đường tròn (O), AB là đường kính của (O), C thuộc (O). Chứng minh AC ⊥ BC." },
+  { label: "Góc ở đáy tam giác cân", text: "Cho tam giác ABC cân tại A, AM là trung tuyến. Chứng minh góc ABC = góc ACB và AM là phân giác góc BAC." },
   { label: "Góc nội tiếp chắn nửa đường tròn", text: "Cho tam giác ABC nội tiếp đường tròn (O), D đối xứng với A qua O. Chứng minh DB ⊥ AB và DC ⊥ AC." },
 ];
