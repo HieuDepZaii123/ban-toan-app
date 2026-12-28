@@ -58,6 +58,19 @@ Ba tính năng chỉ mở khi mã Premium còn hạn. Server kiểm mã trước
 
 Với phương trình bậc nhất, bậc hai có trong tin nhắn, server tự tính $\Delta$, $\Delta'$, nghiệm và Vi-ét (`server/chat/facts.ts`) rồi đưa cho model làm số đã kiểm, ở mọi chế độ.
 
+## Tư liệu Bàn Toán (`server/chat/grounding.ts`)
+
+Trước khi gọi mô hình, server tìm dạng bài gần nhất với câu hỏi trong chính nội dung app: 193 dạng bài theo chủ đề (`src/content/dang`) và 159 dạng bài lớp 1–12 (`src/content/grades/dang`). Mỗi dạng có cách nhận dạng, phương pháp, lỗi hay gặp và một ví dụ đã kiểm bằng SymPy. Một hoặc hai dạng khớp nhất được nối vào lời dặn, kèm đường dẫn tờ trong app. Câu ngoài toán hoặc không đủ giống thì không gắn gì.
+
+- Tìm bằng BM25 trên chữ đã bỏ dấu, bỏ số (đề khác số vẫn cùng dạng); lớp học sinh tự chọn được ưu tiên. Chạy ngay trên server, không gọi dịch vụ ngoài, không lưu câu hỏi.
+- Ở chế độ gợi ý, nếu học sinh hỏi đúng ví dụ mẫu thì bỏ đáp số mẫu khỏi lời dặn.
+- Lời dặn thêm cách trình bày theo cấp học (tiểu học, THCS, THPT) khi biết lớp (`gradeGuide` trong `server/chat/learning.ts`).
+- Đây không phải huấn luyện mô hình: không gửi dữ liệu học sinh đi đâu để huấn luyện.
+
+Đo: `tsx scripts/tutor/grounding-eval.ts [out.json] [--plain]` dùng 352 bài luyện của app (không nằm trong chỉ mục) làm câu hỏi. `scripts/tutor-grounding.test.ts` chặn khi mức tìm đúng tụt.
+
+Đo với mô hình thật: `tsx scripts/tutor/live-eval.ts out.json --n=40` (cần khóa mô hình, khoảng 160 lượt gọi), hoặc chạy tay workflow **Tutor live eval** trên GitHub sau khi thêm secret `AI_GATEWAY_API_KEY` hoặc `GROQ_API_KEY`. Báo cáo tỉ lệ đúng đáp số (chế độ giải) và tỉ lệ lộ đáp số (chế độ gợi ý), trước và sau tư liệu.
+
 ## Video bài giảng
 
 Mỗi chủ đề có hai chỗ video trong `src/content/lectures.ts`: `basic` (Cơ bản) và `exam` (Chuẩn thi). `youtubeId` đang là chuỗi mẫu dài hơn 11 ký tự, nên trang không nhúng iframe.

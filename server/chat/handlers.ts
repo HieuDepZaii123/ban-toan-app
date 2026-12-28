@@ -1,4 +1,4 @@
-import { demoReply, MODE_INSTRUCTIONS, TUTOR_INSTRUCTIONS, type TutorMode } from "./policy.ts";
+import { demoReply, MODE_INSTRUCTIONS, replyLanguage, TUTOR_INSTRUCTIONS, type TutorMode } from "./policy.ts";
 import { tutorTopics } from "./topics.ts";
 import { createHash } from "node:crypto";
 import { normalizeMath } from "./format.ts";
@@ -7,7 +7,7 @@ import { tutorMath } from "./tutorMath.ts";
 
 import type { Limit, Quota } from "./limit.ts";
 import type { ChatImage } from "./model.ts";
-import { learningInstructions } from "./learning.ts";
+import { learnerGrade, learningInstructions } from "./learning.ts";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const MAX_TURNS = 8;
@@ -177,8 +177,14 @@ export async function handleChat(request: Request, env: ChatEnv): Promise<Respon
         ...(unclear?{}:{transcription}),mode:env.mode,remaining,limit:dailyLimit,premium});
     }
     const photo=image?"\nĐọc ảnh đề bài trước. Chỉ dùng chữ và ký hiệu được đánh dấu rõ, không suy góc hay độ dài từ hình dáng. Nếu ảnh mờ, hỏi lại.":"";
+    // Tư liệu Bàn Toán: dạng bài gần nhất trong nội dung app (tìm ngay trên server, không gửi đi đâu thêm).
+    const english = /[A-Za-z]/.test(last.content) ? replyLanguage(last.content) === "en" : body.language === "en";
+    // Nạp chỉ mục khi cần gọi mô hình, để các câu bộ giải tự trả lời không phải tải nội dung dạng bài.
+    const ground = image || env.mode === "demo" ? "" : await import("./grounding.ts")
+      .then(({ groundingNote, groundQuery }) => groundingNote(groundQuery(messages), { mode, en: english, grade: learnerGrade(body.learner) }).note)
+      .catch(() => "");
     const reply=env.mode==="demo"?demoReply(last.content,topicId)
-      :await env.complete(TUTOR_INSTRUCTIONS+learningInstructions(body.activity,body.learner,mode,body.language)+MODE_INSTRUCTIONS[mode]+note+photo+(math?.note??""),messages,image??undefined);
+      :await env.complete(TUTOR_INSTRUCTIONS+learningInstructions(body.activity,body.learner,mode,body.language)+MODE_INSTRUCTIONS[mode]+note+photo+ground+(math?.note??""),messages,image??undefined);
     const text=normalizeMath(reply).trim();
     if (!text) return fallback();
     return json(200, { reply: text, mode: env.mode, remaining, limit: dailyLimit, premium });
