@@ -3,7 +3,7 @@
  * đẳng thức vectơ, trung điểm, trọng tâm, đỉnh thứ tư của hình bình hành; rồi trả lời tọa độ, độ dài,
  * tích vô hướng, góc, cùng phương, thẳng hàng và phân tích vectơ, kèm lời giải từng bước.
  */
-import { pn, tn } from "./spaceEquations.ts";
+import { pn, term, tn } from "./spaceEquations.ts";
 
 export type V2 = { x: number; y: number };
 export type Arrow = { from: V2; to: V2; name: string };
@@ -18,6 +18,8 @@ const mul = (a: V2, k: number) => v(a.x * k, a.y * k);
 const dot = (a: V2, b: V2) => a.x * b.x + a.y * b.y;
 const cross = (a: V2, b: V2) => a.x * b.y - a.y * b.x;
 const len = (a: V2) => Math.hypot(a.x, a.y);
+/** Số trong phép nhân, lũy thừa: số âm có ngoặc. */
+const tf = (x: number) => (x < -EPS ? `(${tn(x)})` : tn(x));
 const tp = (p: V2) => `(${tn(p.x)};\\ ${tn(p.y)})`;
 const pp = (p: V2) => `(${pn(p.x)}; ${pn(p.y)})`;
 const vec = (name: string) => (/^[A-Z]/.test(name) ? `\\overrightarrow{${name}}` : `\\vec{${name}}`);
@@ -212,7 +214,7 @@ export function askVec(env: Env, query: string): VecAnswer | string {
     const steps = [`$${exprTex(r.ts)} = ${tp(r.v)}$ (mỗi $${vec("PQ")} = (x_Q - x_P;\\ y_Q - y_P)$).`];
     if (kind === "tọa độ") return { ...base, value: pp(r.v), steps, arrows: arrowsOf(r.ts, env, r.v, xs[0]!) };
     const L = len(r.v);
-    steps.push(`Độ dài $\\sqrt{${tn(r.v.x)}^2 + ${tn(r.v.y)}^2} = ${tn(L)}$.`);
+    steps.push(`Độ dài $\\sqrt{${tf(r.v.x)}^2 + ${tf(r.v.y)}^2} = ${tn(L)}$.`);
     return { ...base, value: pn(L), steps, arrows: arrowsOf(r.ts, env, r.v, xs[0]!) };
   }
   if (kind === "tích vô hướng" || kind === "góc" || kind === "cùng phương") {
@@ -225,7 +227,7 @@ export function askVec(env: Env, query: string): VecAnswer | string {
     const steps = [`$${exprTex(a.ts)} = ${tp(a.v)}$, $${exprTex(b.ts)} = ${tp(b.v)}$.`];
     if (kind === "cùng phương") {
       const c = cross(a.v, b.v);
-      steps.push(`Xét $x_1y_2 - x_2y_1 = ${tn(a.v.x)}\\cdot ${tn(b.v.y)} - ${tn(b.v.x)}\\cdot ${tn(a.v.y)} = ${tn(c)}$.`);
+      steps.push(`Xét $x_1y_2 - x_2y_1 = ${tf(a.v.x)}\\cdot ${tf(b.v.y)} - ${tf(b.v.x)}\\cdot ${tf(a.v.y)} = ${tn(c)}$.`);
       const same = Math.abs(c) < EPS * Math.max(1, len(a.v) * len(b.v));
       if (same && len(b.v) > EPS) {
         const k = Math.abs(b.v.x) > EPS ? a.v.x / b.v.x : a.v.y / b.v.y;
@@ -235,13 +237,13 @@ export function askVec(env: Env, query: string): VecAnswer | string {
       steps.push(same ? "Một vectơ là vectơ không, nên cùng phương với mọi vectơ." : "Khác 0 nên hai vectơ không cùng phương.");
       return { ...base, value: same ? "cùng phương" : "không cùng phương", steps, arrows };
     }
-    steps.push(`Tích vô hướng $= x_1x_2 + y_1y_2 = ${tn(a.v.x)}\\cdot ${tn(b.v.x)} + ${tn(a.v.y)}\\cdot ${tn(b.v.y)} = ${tn(d)}$.`);
+    steps.push(`Tích vô hướng $= x_1x_2 + y_1y_2 = ${tf(a.v.x)}\\cdot ${tf(b.v.x)} + ${tf(a.v.y)}\\cdot ${tf(b.v.y)} = ${tn(d)}$.`);
     if (kind === "tích vô hướng") return { ...base, value: pn(d), steps, arrows };
     const la = len(a.v), lb = len(b.v);
     if (la < EPS || lb < EPS) return "Có vectơ bằng vectơ không, nên góc không xác định.";
     const cos = d / (la * lb);
     const ang = deg(Math.acos(Math.max(-1, Math.min(1, cos))));
-    steps.push(`$\\cos = \\frac{${tn(d)}}{${tn(la)}\\cdot ${tn(lb)}} = ${tn(cos)}$, nên góc $\\approx ${tn(Math.round(ang * 100) / 100)}^\\circ$${Math.abs(d) < EPS ? ": hai vectơ vuông góc" : ""}.`);
+    steps.push(`$\\cos = \\frac{${tn(d)}}{${tf(la)}\\cdot ${tf(lb)}} = ${tn(cos)}$, nên góc $\\approx ${tn(Math.round(ang * 100) / 100)}^\\circ$${Math.abs(d) < EPS ? ": hai vectơ vuông góc" : ""}.`);
     const round = Math.abs(ang - Math.round(ang)) < 1e-6;
     return { ...base, value: `${round ? "" : "≈ "}${String(Math.round(ang * 100) / 100).replace(".", ",")}°`, steps, arrows };
   }
@@ -254,7 +256,7 @@ export function askVec(env: Env, query: string): VecAnswer | string {
     const yes = Math.abs(c) < EPS * Math.max(1, len(u) * len(w));
     const steps = [
       `$${vec(`${xs[0]}${xs[1]}`)} = ${tp(u)}$, $${vec(`${xs[0]}${xs[2]}`)} = ${tp(w)}$.`,
-      `$${tn(u.x)}\\cdot ${tn(w.y)} - ${tn(w.x)}\\cdot ${tn(u.y)} = ${tn(c)}$${yes ? ", hai vectơ cùng phương nên ba điểm thẳng hàng" : ", khác 0 nên ba điểm không thẳng hàng"}.`,
+      `$${tf(u.x)}\\cdot ${tf(w.y)} - ${tf(w.x)}\\cdot ${tf(u.y)} = ${tn(c)}$${yes ? ", hai vectơ cùng phương nên ba điểm thẳng hàng" : ", khác 0 nên ba điểm không thẳng hàng"}.`,
     ];
     return { ...base, value: yes ? "thẳng hàng" : "không thẳng hàng", steps, arrows: [{ from: A, to: B, name: `${xs[0]}${xs[1]}` }, { from: A, to: C, name: `${xs[0]}${xs[2]}` }] };
   }
@@ -266,9 +268,10 @@ export function askVec(env: Env, query: string): VecAnswer | string {
     const det = cross(A, B);
     if (Math.abs(det) < EPS) return `${xs[1]} và ${xs[2]} cùng phương, nên không phân tích theo hai vectơ này được.`;
     const x = cross(T, B) / det, y = cross(A, T) / det;
+    const row = (p: number, q: number) => `${term(p, "x", true)}${term(q, "y", !term(p, "x", true))}` || "0";
     const steps = [
       `Đặt $${vec(xs[0]!)} = x${vec(xs[1]!)} + y${vec(xs[2]!)}$ với $${vec(xs[0]!)} = ${tp(T)}$, $${vec(xs[1]!)} = ${tp(A)}$, $${vec(xs[2]!)} = ${tp(B)}$.`,
-      `Hệ $\\begin{cases} ${tn(A.x)}x + ${tn(B.x)}y = ${tn(T.x)} \\\\ ${tn(A.y)}x + ${tn(B.y)}y = ${tn(T.y)} \\end{cases}$ cho $x = ${tn(x)}$, $y = ${tn(y)}$.`.replace(/\+ -/g, "- "),
+      `Hệ $\\begin{cases} ${row(A.x, B.x)} = ${tn(T.x)} \\\\ ${row(A.y, B.y)} = ${tn(T.y)} \\end{cases}$ cho $x = ${tn(x)}$, $y = ${tn(y)}$.`,
     ];
     const ax = arrowsOf((a as { ts: Term[] }).ts, env, A, xs[1]!), bx = arrowsOf((b as { ts: Term[] }).ts, env, B, xs[2]!);
     const part = (c: number, n: string, first: boolean) => {
