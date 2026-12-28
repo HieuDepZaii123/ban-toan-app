@@ -117,6 +117,18 @@ export const trail = {
     hint:["Dạng này thuộc Lớp 12, Phương trình Oxyz: d(A, (P)) = |2x − y + 2z + 3| / √(2² + 1² + 2²).","This is Grade 12, Equations in space: d(A, (P)) = |2x − y + 2z + 3| / √(2² + 1² + 2²)."],
     solution:["|2 − 0 + 4 + 3| / 3 = 9 / 3 = 3.","|2 − 0 + 4 + 3| / 3 = 9 / 3 = 3."],answer:3
   },
+  "vecto":{
+    tags:"vectơ tích vô hướng cùng phương thẳng hàng phân tích vector dot product collinear",
+    prompt:["Cho A(1; 2), B(4; 3), C(2; −1). Tính tích vô hướng của vectơ AB và vectơ CB.","Given A(1; 2), B(4; 3), C(2; −1), find the dot product of AB and CB."],
+    hint:["AB = (3; 1), CB = (2; 4); nhân tọa độ tương ứng rồi cộng.","AB = (3; 1), CB = (2; 4); multiply matching coordinates and add."],
+    solution:["3·2 + 1·4 = 10.","3·2 + 1·4 = 10."],answer:10
+  },
+  "tich-phan":{
+    tags:"tích phân diện tích hình phẳng thể tích khối tròn xoay nguyên hàm integral area volume revolution",
+    prompt:["Tính diện tích hình phẳng giới hạn bởi y = x² và y = x + 2.","Find the area between y = x² and y = x + 2."],
+    hint:["Giao điểm tại x = −1 và x = 2; lấy tích phân của |x² − x − 2| trên [−1; 2].","They meet at x = −1 and x = 2; integrate |x² − x − 2| over [−1; 2]."],
+    solution:["S = 9/2 = 4,5.","S = 9/2 = 4.5."],answer:4.5
+  },
   "phuong-trinh-oxy":{
     tags:"phương trình đường thẳng đường tròn elip hypebol parabol conic line circle ellipse hyperbola parabola",
     prompt:["Elip (E): x²/25 + y²/9 = 1 có tiêu cự bằng bao nhiêu?","The ellipse x²/25 + y²/9 = 1 has what focal distance 2c?"],
