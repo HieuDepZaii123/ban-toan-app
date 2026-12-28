@@ -27,6 +27,7 @@ const CoordSolver = lazy(() => import("../workshop/CoordSolver.tsx").then(m => (
 const SolidSolver = lazy(() => import("../workshop/SolidSolver.tsx").then(m => ({ default: m.SolidSolver })));
 const RoundSolver = lazy(() => import("../workshop/RoundSolver.tsx").then(m => ({ default: m.RoundSolver })));
 const ProblemMap = lazy(() => import("../workshop/ProblemMap.tsx").then(m => ({ default: m.ProblemMap })));
+const VectorTool = lazy(() => import("../workshop/VectorTool.tsx").then(m => ({ default: m.VectorTool })));
 const PlaneEquations = lazy(() => import("../workshop/PlaneEquations.tsx").then(m => ({ default: m.PlaneEquations })));
 const SpaceEquations = lazy(() => import("../workshop/SpaceEquations.tsx").then(m => ({ default: m.SpaceEquations })));
 const OxyzSolver = lazy(() => import("../workshop/OxyzSolver.tsx").then(m => ({ default: m.OxyzSolver })));
@@ -83,6 +84,7 @@ const areas = [
       { label: ["Giải tam giác", "Solve a triangle"], id: "giai-tam-giac", View: TriangleSolver },
       { label: ["Dây cung và hình quạt", "Chords and sectors"], id: "day-cung", View: CircleSolver },
       { label: ["Tứ giác đặc biệt", "Special quadrilaterals"], id: "tu-giac", View: QuadSolver },
+      { label: ["Vectơ", "Vectors"], id: "vecto", View: VectorTool },
       { label: ["Tọa độ Oxy", "Coordinates"], id: "toa-do", View: CoordSolver },
       { label: ["Phương trình Oxy", "Equations in the plane"], id: "phuong-trinh-oxy", View: PlaneEquations },
       { label: ["Tọa độ Oxyz", "Coordinates in space"], id: "oxyz", View: OxyzSolver },
