@@ -82,6 +82,7 @@ export const insightChecks: Record<string, readonly [string, string, string]> = 
   "9/bpt": ["floor(Rational(7,3))+1","floor(Rational(11,4))","2"],
   "9/lg-vuong": ["sqrt(13**2-5**2)","Rational(3,5)/Rational(4,5)","3/4"],
   "9/tron": ["90-(180-80)/2","(180-120)/2","30"],
+  "9/da-giac-deu-9": ["360/(180-(360-2*135))","360/60","6"],
   "9/khoi": ["(2**2*3)/(1**2*3)","3**2*2","18"],
   "9/tan-so": ["48*100/80-24*100/50","60-52","8"],
   "9/kinh-te-9": ["ceiling(100/(15-7))","120/(20-8)","10"],
