@@ -3073,6 +3073,72 @@
  },
  {
   "ids": [
+   "truc-can-mau"
+  ],
+  "fr": [
+   "Partager entre deux amis, c’est facile. Partager par √2, beaucoup moins ! On change donc la fraction pour diviser par un nombre simple."
+  ],
+  "ja": [
+   "2人で分けるのは簡単。でも√2でわるのはむずかしいね。だから、わりやすい数になるように分数を書きかえよう。"
+  ]
+ },
+ {
+  "ids": [
+   "vi-tri-dt-dtron"
+  ],
+  "fr": [
+   "Fais rouler une pièce vers une règle. D’abord elle ne la touche pas, puis elle la touche en un point. Imagine qu’elle continue : la règle la coupe en deux points."
+  ],
+  "ja": [
+   "コインを定規に近づけよう。はじめははなれていて、やがて1点でふれる。さらに進むと考えると、2点で交わるね。"
+  ]
+ },
+ {
+  "ids": [
+   "vi-tri-hai-dtron"
+  ],
+  "fr": [
+   "Fais deux ronds avec tes doigts et rapproche-les. Ils se touchent, puis se croisent. Un petit rond peut même entrer dans un grand."
+  ],
+  "ja": [
+   "指で2つの輪を作って近づけよう。ふれて、次に重なるね。小さい輪は大きい輪の中にも入れるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "ngoai-noi-tiep-tg"
+  ],
+  "fr": [
+   "Dans un triangle en papier, trace le plus grand rond possible : il touche les trois côtés. Un autre rond, plus grand, passe par les trois coins."
+  ],
+  "ja": [
+   "紙の三角形の中に、いちばん大きい円をかこう。3つの辺にふれるね。もっと大きい円なら、3つの角を通るよ。"
+  ]
+ },
+ {
+  "ids": [
+   "da-giac-deu"
+  ],
+  "fr": [
+   "Regarde un rayon de miel. Les abeilles font des cases à six côtés égaux, qui se rangent sans laisser de trou."
+  ],
+  "ja": [
+   "ハチの巣を見てみよう。6つの辺が等しい形が、すき間なくならんでいるね。"
+  ]
+ },
+ {
+  "ids": [
+   "phep-quay"
+  ],
+  "fr": [
+   "Fais tourner un moulin à vent. Après un quart de tour, un moulin à quatre ailes a l’air de ne pas avoir bougé."
+  ],
+  "ja": [
+   "風車を回そう。羽が4まいなら、4分の1回転すると、動いていないように見えるね。"
+  ]
+ },
+ {
+  "ids": [
    "so-0"
   ],
   "fr": [

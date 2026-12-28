@@ -168,7 +168,7 @@ export function SpaceEquations() {
       </label>
       <label className="solid-area">
         <span>{tr("Câu hỏi (mỗi dòng một câu)", "Questions (one per line)")}</span>
-        <textarea rows={4} aria-label={tr("Câu hỏi", "Questions")} value={questions} onChange={(e) => setQuestions(e.target.value)} placeholder={"d(A, (P))\ngóc(d, (P))\ngiao(d, (P))\nchiếu(A, (P))\nđối xứng(A, d)\nvị trí((S), (P))\ntiếp diện((S), M)"} />
+        <textarea rows={4} aria-label={tr("Câu hỏi", "Questions")} value={questions} onChange={(e) => setQuestions(e.target.value)} placeholder={"d(A, (P))\ngóc(d, (P))\ngiao(d, (P))\nchiếu(A, (P))\nđối xứng(A, d)\nvị trí((S), (P))\ntiếp diện((S), M)\nmin(MA + MB, (P))"} />
       </label>
       {parsed.errors.map((e) => (
         <p key={e} className="tri-alert" role="status">

@@ -324,6 +324,10 @@ export const chapterProjects: Record<string, { vi: string; en: string }> = {
     vi: "Từ một điểm kẻ được mấy tiếp tuyến? Vẽ đường tròn bán kính 4 cm, thử điểm cách tâm 3, 4, 5 cm rồi dùng tính vuông góc tại tiếp điểm.",
     en: "How many tangents pass through a point? Try distances 3, 4 and 5 cm from the centre of a radius 4 cm circle and use perpendicularity at contact.",
   },
+  "9/da-giac-deu-9": {
+    vi: "Những đa giác đều nào lát kín được mặt phẳng? Cắt giấy các hình 3, 4, 5, 6, 8 cạnh, ghép quanh một điểm rồi giải thích bằng số đo góc.",
+    en: "Which regular polygons tile a flat surface? Cut paper shapes with 3, 4, 5, 6 and 8 sides, fit them around a point and explain with angles.",
+  },
   "9/khoi": {
     vi: "Bao nhiêu nón nước đầy một trụ? So thể tích khi cùng bán kính 3 cm và chiều cao 8 cm, rồi giảm nửa bán kính nón.",
     en: "How many cones fill a cylinder? Use radius 3 cm and height 8 cm for both, then halve only the cone radius.",
