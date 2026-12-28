@@ -54,7 +54,7 @@ function prepare(text: string) {
 function pieces(folded0: string, orig: string, re: RegExp, lead: RegExp) {
   const out: { f: string; o: string }[] = [];
   // Dấu phẩy trong danh sách tên điểm ("A, B, C thuộc (O)") không phải chỗ ngắt câu.
-  const folded = folded0.replace(/(?<=(?:^|[,(\u0001.\n] ?|\b(?:cho|lay|goi|va|minh|rang|biet) )[A-Z]\d?'?),(?= ?[A-Z]\d?'?(?:,| va | thang| la | lan | thuoc| nam| tren| cung| o tren|\)))/g, "\u0001");
+  const folded = folded0.replace(/(?<=(?:^|[,(\uE000.\n] ?|\b(?:cho|lay|goi|va|minh|rang|biet) )[A-Z]\d?'?),(?= ?[A-Z]\d?'?(?:,| va | thang| la | lan | thuoc| nam| tren| cung| o tren|\)))/g, "\uE000");
   let from = 0;
   const g = new RegExp(re.source, "g");
   const take = (end: number) => {
@@ -64,7 +64,7 @@ function pieces(folded0: string, orig: string, re: RegExp, lead: RegExp) {
     f = f.slice(l, f.length - t);
     o = o.slice(l, o.length - t);
     const ls = f.length - f.trimStart().length;
-    if (f.trim()) out.push({ f: f.trim().replace(/\u0001/g, ","), o: o.slice(ls).trim() });
+    if (f.trim()) out.push({ f: f.trim().replace(/\uE000/g, ","), o: o.slice(ls).trim() });
   };
   for (let m = g.exec(folded); m; m = g.exec(folded)) {
     if (m[0].length === 0) {
@@ -666,7 +666,7 @@ export function parseProblem(text: string): Problem {
   const hypo = pieces(
     folded.slice(0, cut),
     orig.slice(0, cut),
-    /\n|[.;]\s*(?=[A-Za-z]|$)|,\s*(?=(?:cho|goi|lay|ke|ve|dung|tren|tu|biet|va|cac|hai|ba|diem|day|duong thang|duong tron|qua|duong cao|duong trung tuyen|trung tuyen|phan giac|duong phan giac)\b)|,\s*(?=[A-Z]\d?'? (?!lan luot)|[A-Z]{2,4} (?!voi |den |toi |cua ))|,\s*(?=(?:[A-Z]\d?'?\u0001 ?)+(?:va )?[A-Z]\d?'? (?:la|thuoc|nam|lan luot|tren|o tren))|\s+va\s+(?=[A-Z]\d?'? la\b)|\b[a-e]\)\s*/,
+    /\n|[.;]\s*(?=[A-Za-z]|$)|,\s*(?=(?:cho|goi|lay|ke|ve|dung|tren|tu|biet|va|cac|hai|ba|diem|day|duong thang|duong tron|qua|duong cao|duong trung tuyen|trung tuyen|phan giac|duong phan giac)\b)|,\s*(?=[A-Z]\d?'? (?!lan luot)|[A-Z]{2,4} (?!voi |den |toi |cua ))|,\s*(?=(?:[A-Z]\d?'?\uE000 ?)+(?:va )?[A-Z]\d?'? (?:la|thuoc|nam|lan luot|tren|o tren))|\s+va\s+(?=[A-Z]\d?'? la\b)|\b[a-e]\)\s*/,
     /^(?:va|,)?\s*/,
   );
   for (const p of hypo) if (!hypothesis(ctx, p.f, p.o)) ctx.errors.push(`Chưa hiểu câu "${p.o}".`);
@@ -674,7 +674,7 @@ export function parseProblem(text: string): Problem {
     const wants = pieces(
       folded.slice(cut),
       orig.slice(cut),
-      /\n|;|\.\s*|\b[a-e]\)\s*|\s+va\s+(?=(?:[A-Z]{2}|[A-Z]\d?'?[,\u0001]|goc|∠|tam giac|tu giac|[A-Z]\d?'? la))|,\s*(?=(?:[A-Z]{2}|tam giac|tu giac))/,
+      /\n|;|\.\s*|\b[a-e]\)\s*|\s+va\s+(?=(?:[A-Z]{2}|[A-Z]\d?'?[,\uE000]|goc|∠|tam giac|tu giac|[A-Z]\d?'? la))|,\s*(?=(?:[A-Z]{2}|tam giac|tu giac))/,
       /^(?:(?:va|,|hay|chung minh|c\/m|rang|:)\s*)*/,
     );
     for (const w of wants) if (!goal(w.f, goals)) ctx.errors.push(`Chưa hiểu điều cần chứng minh "${w.o}".`);

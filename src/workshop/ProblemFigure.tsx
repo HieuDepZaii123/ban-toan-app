@@ -1,6 +1,6 @@
-import { useId, useMemo, useState } from "react";
+import { useContext, useId, useMemo, useState } from "react";
 import { useLang } from "../ui/useLang.ts";
-import { useRoute } from "../lib/useRoute.ts";
+import { RouteContext } from "../lib/routeContext.ts";
 import { sendBoard } from "./boardHandoff.ts";
 import { parseProblem, PROBLEM_PRESETS, proveGoal, toBoard, type Problem, type ProblemGoal } from "./problemText.ts";
 import "./triangleSolver.css";
@@ -69,9 +69,12 @@ export function ProblemFigure() {
   const id = useId();
   const [text, setText] = useState(PROBLEM_PRESETS[0]!.text);
   const [focus, setFocus] = useState<number | null>(null);
-  const { go } = useRoute();
+  const route = useContext(RouteContext);
   const openOnBoard = () => {
-    if (sendBoard(toBoard(pb))) go("/xuong-hinh?khu=dung-hinh&cong-cu=mat-phang");
+    const url = "/xuong-hinh?khu=dung-hinh&cong-cu=mat-phang";
+    if (!sendBoard(toBoard(pb))) return;
+    if (route) route.go(url);
+    else window.location.assign(url);
   };
   const pb = useMemo(() => parseProblem(text), [text]);
   const results = useMemo(
