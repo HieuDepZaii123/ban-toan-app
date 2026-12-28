@@ -109,3 +109,6 @@
 .solid-ball-toggle { margin: .25rem 0 .5rem; }
 .round-curve { fill: none; }
 .solid-check { display: flex; align-items: center; gap: .4rem; }
+
+/* Phương trình trong Oxyz. */
+.eq-line { stroke-width: 2.4; stroke-linecap: round; }
