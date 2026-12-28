@@ -6,6 +6,7 @@ import { setLang } from "../lib/store.ts";
 import { fakeServer, renderAt } from "../test/render.tsx";
 import { ExamPage } from "./ExamPage.tsx";
 import { LICENSE_KEY } from "../premium/license.ts";
+import { REVIEW_KEY } from "../thpt/review.ts";
 
 beforeEach(() => {
   localStorage.clear();
@@ -107,6 +108,40 @@ describe("ExamPage", () => {
     expect(screen.getByRole("heading", { level: 2, name: "Past papers" })).toBeInTheDocument();
     expect(screen.getByText("You have used your free paper.")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Start/ })).not.toBeInTheDocument();
+  });
+
+  test("offers Premium learners a focus paper on their weakest topics and keeps it across a reload", async () => {
+    const user = userEvent.setup();
+    const now = Date.now();
+    localStorage.setItem(REVIEW_KEY, JSON.stringify({ cards: [], mastered: 0, lost: { "g12-tich-phan": 2.5, "g11-mu-log": 1, "g10-vecto": 0.25, "g12-khoi": 0.5 }, papers: 2 }));
+    localStorage.setItem(EXAM_KEY, JSON.stringify({ active: null, last: null, history: [{ at: now - 86_400_000, total: 6, mcq: 2, tf: 2, short: 2 }] }));
+    const license = "bt_abcdefghijklmnop";
+    localStorage.setItem(LICENSE_KEY, license);
+    localStorage.setItem("ban-toan-premium-cache", JSON.stringify({ key: license, until: now + 86_400_000 }));
+    fakeServer({ "GET /api/premium/status": () => ({ body: { active: true, premiumUntil: now + 86_400_000 } }) });
+
+    const first = renderAt("/thi-thu", <ExamPage />);
+    expect(screen.getByRole("heading", { name: "Weak-topic focus paper" })).toBeInTheDocument();
+    expect(screen.getByText(/Antiderivatives and integrals, Exponents and logarithms, Solids\.$/)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Start a focus paper" }));
+    expect(screen.getByRole("heading", { level: 1, name: "Paper in progress" })).toBeInTheDocument();
+    const saved = JSON.parse(localStorage.getItem(EXAM_KEY)!) as { active: { focus: string[] } };
+    expect(saved.active.focus).toEqual(["g12-tich-phan", "g11-mu-log", "g12-khoi"]);
+    first.unmount();
+
+    renderAt("/thi-thu", <ExamPage />);
+    expect(screen.getByRole("heading", { name: "Paper in progress" })).toBeInTheDocument();
+    expect(JSON.parse(localStorage.getItem(EXAM_KEY)!).active.focus).toEqual(["g12-tich-phan", "g11-mu-log", "g12-khoi"]);
+  });
+
+  test("shows free learners their weak topics but keeps the focus paper for Premium", () => {
+    localStorage.setItem(REVIEW_KEY, JSON.stringify({ cards: [], mastered: 0, lost: { "g12-tich-phan": 2.5 }, papers: 1 }));
+    localStorage.setItem(EXAM_KEY, JSON.stringify({ active: null, last: null, history: [{ at: Date.now(), total: 6, mcq: 2, tf: 2, short: 2 }] }));
+    renderAt("/thi-thu", <ExamPage />);
+
+    expect(screen.getByRole("heading", { name: "Weak-topic focus paper" })).toBeInTheDocument();
+    expect(screen.getByText("Focus papers are Premium.", { exact: false })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Start a focus paper" })).not.toBeInTheDocument();
   });
 
   test("stays in the paper when the learner cancels an early submit", async () => {

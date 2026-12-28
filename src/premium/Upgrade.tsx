@@ -554,6 +554,7 @@ function ExamHighlight() {
   const lang = useLang();
   const items = [
     [t(lang, "Thi thử theo cấu trúc đề tốt nghiệp", "Mock exams in the graduation-exam format"), t(lang, "Ba phần như đề từ năm 2025: 12 câu trắc nghiệm, 4 câu đúng sai, 6 câu trả lời ngắn, 90 phút. Làm bao nhiêu đề cũng được.", "The three parts used since 2025: 12 multiple choice, 4 true/false, 6 short answer, 90 minutes. As many papers as you like."), "/thi-thu"],
+    [t(lang, "Đề tập trung chủ đề yếu", "Weak-topic focus papers"), t(lang, "Đề đủ ba phần, 90 phút, nhưng nhiều câu hơn ở ba chủ đề bạn mất điểm nhiều nhất qua các đề đã làm.", "A full three-part, 90-minute paper with more questions from the three topics that cost you the most points so far."), "/thi-thu"],
     [t(lang, "Ôn lỗi sai theo lịch", "Scheduled mistake review"), t(lang, "Câu sai tự quay lại sau 1, 3, 7 và 14 ngày, kèm chủ đề mất điểm nhiều nhất.", "Missed questions come back after 1, 3, 7 and 14 days, with the topics that cost the most points."), "/on-loi-sai"],
     [t(lang, "Biểu đồ tiến bộ", "Progress chart"), t(lang, "Điểm tổng qua 10 đề gần nhất cho biết bạn đang lên hay xuống.", "Total scores across your 10 latest papers show whether you are rising."), "/thi-thu"],
     [t(lang, "Lời giải đầy đủ và chấm bài", "Full solutions and marking"), t(lang, "Sau khi tự thử, xem trọn từng bước. Chấm 40 lượt mỗi ngày, chỉ ra bước sai đầu tiên.", "After trying, see every step. 40 markings a day that point to the first wrong step."), "/cham-bai"],
@@ -581,6 +582,7 @@ function ComparePlans() {
     [t(lang, "Bài học, luyện tập, máy tính", "Lessons, practice, calculator"), t(lang, "Mở", "Open"), t(lang, "Mở", "Open")],
     [t(lang, "Trợ lý", "Tutor"), t(lang, "Gợi ý, 8 câu mỗi ngày", "Hints, 8 questions a day"), t(lang, "Lời giải đầy đủ, kiểm tra bài làm, ảnh đề, 40 câu mỗi ngày", "Full solutions, checking work, photos, 40 questions a day")],
     [t(lang, "Thi thử THPT 2025", "2025 mock exam"), t(lang, "Đề đầu, đủ 90 phút. Bảng điểm từng phần, chủ đề mất điểm và lời giải xem được ngay", "The first paper, full 90 minutes. The score table, topics and solutions stay visible"), t(lang, "Làm thêm đề, không giới hạn. Bảng điểm mỗi đề vẫn xem như đề miễn phí", "Further papers, without a cap. Each paper's score table stays visible, as on the free paper")],
+    [t(lang, "Đề tập trung chủ đề yếu", "Weak-topic focus papers"), t(lang, "Xem ba chủ đề mất điểm nhiều nhất", "See your three weakest topics"), t(lang, "Làm đề đủ cấu trúc, nhiều câu hơn ở các chủ đề đó", "Full-format papers with more questions from those topics")],
     [t(lang, "Ôn lỗi sai", "Mistake review"), t(lang, "Câu sai được ghi lại. Lịch ôn thì khóa", "Missed questions are recorded. The review schedule is locked"), t(lang, "Ôn theo lịch 1, 3, 7 và 14 ngày", "Review on days 1, 3, 7 and 14")],
     [t(lang, "Tiến bộ thi thử", "Mock-exam progress"), t(lang, "Bảng điểm các đề đã làm", "Score table for papers sat"), t(lang, "Biểu đồ điểm tổng qua 10 đề gần nhất", "Total-score trend across the 10 latest papers")],
     [t(lang, "Tài liệu ôn tập", "Study notes"), t(lang, "Phần «Ý chính»", "The “Main idea” section"), t(lang, "Đủ bộ, tải PDF và Word", "The full set, PDF and Word downloads")],
@@ -622,6 +624,13 @@ function PremiumBenefits() {
           {t(lang,
             ": ba phần như đề thật (12 câu trắc nghiệm, 4 câu Đúng/Sai, 6 câu trả lời ngắn), 90 phút, chấm theo thang điểm của Bộ, xem lại từng câu kèm lời giải. Mỗi đề rút mới từ ngân hàng, làm bao nhiêu đề cũng được.",
             ": the three parts of the real paper (12 multiple choice, 4 true/false, 6 short answer), 90 minutes, scored on the Ministry's scale, with every question reviewable with its solution. Each paper is drawn fresh from the bank, as many as you like.")}
+        </li>
+        <li>
+          <b>{t(lang, "Đề tập trung chủ đề yếu", "Weak-topic focus papers")}</b>
+          {t(lang,
+            ": sau mỗi đề, Bàn Toán cộng điểm bạn mất theo chủ đề. Đề tập trung giữ đúng cấu trúc đề thật nhưng rút nhiều câu hơn từ ba chủ đề yếu nhất, để bạn luyện đúng chỗ đang mất điểm.",
+            ": after each paper, Bàn Toán adds up the points you lost per topic. A focus paper keeps the real structure but draws more questions from your three weakest topics, so you practise where you lose points.")}
+          {" "}<A href="/thi-thu">{t(lang, "Làm đề", "Take a paper")}</A>
         </li>
         <li>
           <b>{t(lang, "Bảng điểm của đề đã làm", "Scores for papers you sat")}</b>
