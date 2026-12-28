@@ -22,6 +22,7 @@ const TopicDesk = lazy(() => import("./topic/TopicDesk.tsx").then((mod) => ({ de
 const Upgrade = lazy(() => import("./premium/Upgrade.tsx").then((mod) => ({ default: mod.Upgrade })));
 const ExamPage = lazy(() => import("./pages/ExamPage.tsx").then((mod) => ({ default: mod.ExamPage })));
 const LabsHub = lazy(() => import("./pages/LabsHub.tsx").then((mod) => ({ default: mod.LabsHub })));
+const CuriousPage = lazy(() => import("./curious/CuriousPage.tsx").then((mod) => ({ default: mod.CuriousPage })));
 const ThinkHub = lazy(() => import("./pages/ThinkHub.tsx").then((mod) => ({ default: mod.ThinkHub })));
 const WhyPage = lazy(() => import("./pages/WhyPage.tsx").then((mod) => ({ default: mod.WhyPage })));
 const NoCalcPage = lazy(() => import("./pages/NoCalcPage.tsx").then((mod) => ({ default: mod.NoCalcPage })));
@@ -33,6 +34,7 @@ const GradeDesk = lazy(() => import("./grades/GradeDesk.tsx").then((mod) => ({ d
 const FormulaPage = lazy(() => import("./pages/FormulaPage.tsx").then((mod) => ({ default: mod.FormulaPage })));
 const QuantPage = lazy(() => import("./pages/QuantPage.tsx"));
 const AssessPage = lazy(() => import("./pages/AssessPage.tsx").then((mod) => ({ default: mod.AssessPage })));
+const CreatePage = lazy(() => import("./create/CreatePage.tsx").then((mod) => ({ default: mod.CreatePage })));
 const WorkshopPage = lazy(() => import("./pages/WorkshopPage.tsx").then((mod) => ({ default: mod.WorkshopPage })));
 const DrillPage = lazy(() => import("./pages/DrillPage.tsx").then((mod) => ({ default: mod.DrillPage })));
 const MissPage = lazy(() => import("./pages/MissPage.tsx").then((mod) => ({ default: mod.MissPage })));
@@ -140,8 +142,10 @@ function Shell() {
   if (route === "/tu-duy") return <ThinkHub />;
   if (route === "/vi-sao") return <WhyPage />;
   if (route === "/khong-may-tinh") return <NoCalcPage />;
+  if (route === "/to-mo") return <CuriousPage />;
   if (route === "/danh-gia") return <AssessPage />;
   if (route === "/xuong-hinh") return <WorkshopPage />;
+  if (route === "/sang-tao") return <CreatePage />;
   if (route === "/luyen") return <DrillPage />;
   if (route === "/en/luyen") return <DrillPage />;
   if (route === "/so-loi") return <MissPage />;
