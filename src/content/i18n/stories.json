@@ -3268,5 +3268,203 @@
   "ja": [
    "けしゴム 何こかの ねだんが わかったら、まず 1この ねだんを 出そう。そうすれば、何こ分でも わかるよ。"
   ]
+ },
+ {
+  "ids": [
+   "quy-dong"
+  ],
+  "fr": [
+   "Pour comparer deux gâteaux coupés autrement, recoupe-les en parts de même taille. Ensuite, il suffit de compter les parts."
+  ],
+  "ja": [
+   "ちがう 切り方の ケーキは、同じ 大きさに 切り直そう。そうすれば、いくつ分か 数えるだけで くらべられるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "cong-tru-phan-so"
+  ],
+  "fr": [
+   "On ne mélange pas de grandes parts et de petites parts. Quand toutes les parts ont la même taille, on les compte ensemble."
+  ],
+  "ja": [
+   "大きい 1切れと 小さい 1切れは、そのままでは たせないよ。同じ 大きさに そろえてから 数えよう。"
+  ]
+ },
+ {
+  "ids": [
+   "nhan-hai-chu-so"
+  ],
+  "fr": [
+   "Range des chaises en beaucoup de rangées. Compte d’abord les paquets de dix rangées, puis les rangées qui restent, et réunis les deux."
+  ],
+  "ja": [
+   "いすの 列が たくさん あるね。10列ずつの まとまりと のこりの 列を べつべつに 数えて、あとで たそう。"
+  ]
+ },
+ {
+  "ids": [
+   "chia-hai-chu-so"
+  ],
+  "fr": [
+   "Tu remplis des boîtes avec beaucoup de livres. Essaie un nombre de boîtes, vérifie avec une multiplication, puis corrige s’il le faut."
+  ],
+  "ja": [
+   "たくさんの 本を 箱に 入れるよ。何箱か 見当を つけて、かけ算で たしかめ、ちがったら 直そう。"
+  ]
+ },
+ {
+  "ids": [
+   "tinh-chat"
+  ],
+  "fr": [
+   "Range des billes en rectangle et tourne la feuille : il y en a toujours autant. Choisis donc l’ordre le plus facile pour calculer."
+  ],
+  "ja": [
+   "ビー玉を 長方形に ならべて 紙を 回しても、数は 同じ。だから 計算しやすい じゅんを えらんで いいんだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "tong-hieu-4"
+  ],
+  "fr": [
+   "Deux rubans n’ont pas la même longueur. Coupe ce qui dépasse : les deux deviennent égaux, et tu peux partager le reste en deux."
+  ],
+  "ja": [
+   "長さの ちがう リボンが 2本。はみ出した 分を 切ると 同じに なるから、のこりを 半分に すれば いいね。"
+  ]
+ },
+ {
+  "ids": [
+   "yen-ta-tan"
+  ],
+  "fr": [
+   "Un camion se pèse en tonnes, un gros sac en kilogrammes. Pour les ajouter, choisis d’abord une seule unité."
+  ],
+  "ja": [
+   "トラックは トン、ふくろは キログラムで はかるよ。たす 前に、一つの 単位に そろえよう。"
+  ]
+ },
+ {
+  "ids": [
+   "giay-the-ki"
+  ],
+  "fr": [
+   "Dis lentement « un crocodile » : cela dure à peu près une seconde. Un siècle, c’est cent anniversaires."
+  ],
+  "ja": [
+   "ゆっくり「いーち」と 言うと、だいたい 1秒。100回 たんじょう日が 来ると、1世紀だよ。"
+  ]
+ },
+ {
+  "ids": [
+   "dien-tich-4"
+  ],
+  "fr": [
+   "Dessine un grand carré et remplis-le de petits carrés, dix dans un sens et dix dans l’autre. Il en faut cent, pas dix."
+  ],
+  "ja": [
+   "大きい 正方形を 小さい 正方形で うめよう。たてに 10、横に 10 ならぶから、10こではなく 100こ いるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "cong-tru-thap-phan"
+  ],
+  "fr": [
+   "Pense à des euros et des centimes. On met les euros avec les euros et les centimes avec les centimes : c’est la virgule qui montre la place."
+  ],
+  "ja": [
+   "1 mの ぼうと 10 cmの ぼうを 分けて 数えるように、同じ 位どうしを たそう。小数点が 目じるしだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "chia-thap-phan"
+  ],
+  "fr": [
+   "Partager 3 mètres de ruban en morceaux d’un demi-mètre, ou 30 décimètres en morceaux de 5, c’est la même chose. Change d’unité et la virgule disparaît."
+  ],
+  "ja": [
+   "3 mを 0.5 mずつ 切るのと、30 dmを 5 dmずつ 切るのは 同じ。単位を かえれば、小数点が なくなるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "tong-ti"
+  ],
+  "fr": [
+   "Un sirop se prépare avec une part de sirop et quelques parts d’eau. Compte toutes les parts, puis trouve ce que vaut une seule."
+  ],
+  "ja": [
+   "ジュースは、もとの 1つ分と 水の 何つ分かで 作るよ。ぜんぶで 何つ分かを 数えて、1つ分を 出そう。"
+  ]
+ },
+ {
+  "ids": [
+   "hieu-ti"
+  ],
+  "fr": [
+   "Dessine deux tours avec des cubes égaux. Les cubes que la grande a en plus valent toute la différence : trouve la valeur d’un cube."
+  ],
+  "ja": [
+   "同じ つみ木で 二つの とうを 作ろう。高い とうの 多い 分が、二つの 差だよ。そこから 1こ分が わかるね。"
+  ]
+ },
+ {
+  "ids": [
+   "chuyen-dong-2"
+  ],
+  "fr": [
+   "Deux amis marchent l’un vers l’autre : chacun fait une partie du chemin. Si l’un poursuit l’autre, il ne gagne que ce qu’il fait en plus."
+  ],
+  "ja": [
+   "向かい合って 歩くと、二人とも 道を ちぢめるよ。追いかける ときは、速い 分だけしか 近づかないね。"
+  ]
+ },
+ {
+  "ids": [
+   "lai-lo"
+  ],
+  "fr": [
+   "Tu achètes des gâteaux pour les revendre. Ce qui reste après avoir remboursé l’achat, c’est ton bénéfice. Compare-le à ce que tu avais payé."
+  ],
+  "ja": [
+   "おかしを 買って 売ったよ。買った お金を 引いて のこった 分が もうけ。はじめに はらった お金と くらべよう。"
+  ]
+ },
+ {
+  "ids": [
+   "cong-tru-phan-so-6"
+  ],
+  "fr": [
+   "Un quart d’heure et une demi-heure ne s’ajoutent pas tels quels. Compte tout en quarts d’heure, et c’est simple."
+  ],
+  "ja": [
+   "15分と 30分を たすなら、どちらも 15分が いくつ分かで 数えよう。分数の 通分も 同じ 考えだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "nhan-chia-phan-so-6"
+  ],
+  "fr": [
+   "Diviser par un quart, c’est demander combien de quarts entrent dans la quantité. Dans une seule pizza, il y en a déjà quatre."
+  ],
+  "ja": [
+   "4分の1で わるのは、4分の1が いくつ 入るかを 聞くこと。ピザ 1まいに 4つ 入るから、答えは 大きく なるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "tinh-nhanh"
+  ],
+  "fr": [
+   "Un prix de 99 est presque 100. Compte comme si c’était 100, puis enlève ce que tu as compté en trop."
+  ],
+  "ja": [
+   "99円は、ほとんど 100円。100円として 計算して、多く 数えた 分を あとで 引こう。"
+  ]
  }
 ]

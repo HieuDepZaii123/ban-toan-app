@@ -604,4 +604,20 @@ export const chapterProjects: Record<string, { vi: string; en: string }> = {
     vi: "Chữ số tận cùng trong bảng nhân 9 thay đổi ra sao? Viết các tích từ 9 × 1 đến 9 × 10, cộng hai chữ số của mỗi tích rồi tìm quy luật.",
     en: "How do the last digits of the 9 times table change? Write 9 × 1 to 9 × 10, add the two digits of each product and find the pattern.",
   },
+  "4/bon-phep-tinh": {
+    vi: "Nhân nhẩm với 25 nhanh nhất bằng cách nào? Thử ba cách với mười số, bấm giờ rồi so sánh.",
+    en: "What is the fastest way to multiply by 25 in your head? Try three methods on ten numbers, time them and compare.",
+  },
+  "4/do-luong-4": {
+    vi: "Nền lớp rộng bao nhiêu mét vuông? Đếm gạch trên hai cạnh, đo một viên, tính diện tích rồi kiểm tra bằng thước dây.",
+    en: "How many square metres is the classroom floor? Count tiles along two sides, measure one, find the area and check with a tape.",
+  },
+  "5/chia-lam-tron": {
+    vi: "Bước chân của bạn dài bao nhiêu? Đi 10 bước, đo quãng đường, chia rồi làm tròn; lặp lại năm lần và so sánh.",
+    en: "How long is your step? Walk 10 steps, measure, divide and round; repeat five times and compare.",
+  },
+  "5/giai-toan-5": {
+    vi: "Pha nước chanh theo tỉ số nào ngon nhất? Pha ba cốc 200 ml theo tỉ số khác nhau, tính lượng từng phần rồi cho người nhà chấm điểm.",
+    en: "Which ratio makes the best lemonade? Mix three 200 ml glasses in different ratios, work out each part and let your family score them.",
+  },
 };

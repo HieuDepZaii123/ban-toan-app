@@ -361,4 +361,16 @@ export const middle: Scenes = {
     {label(283,97,"…",ink,30)}{label(179,146,"? món",rust)}</>],
   "9/he-gia-ve": ["Hàng trên hai vé lớn và một vé nhỏ giá 170 nghìn. Hàng dưới một lớn một nhỏ giá 100 nghìn.", ()=><>
     {tickets(2,170,50)}{tickets(1,100,125)}</>],
+  "6/cong-tru-phan-so-6": ["Bể nước có hai vòi: mỗi giờ vòi A chảy 1/3 bể, vòi B chảy 1/6 bể.", ()=><>
+    {box(110,40,140,110,paper,ink)}{repeat(6,i=>line(110,40+110*i/6,250,40+110*i/6,guide,1,true))}
+    {box(110,95,140,55,sky,blue)}{line(110,113.3,250,113.3,rust,2)}
+    {label(180,132,"A: 1/3",blue,16)}{label(180,104,"B: 1/6",rust,14)}
+    {label(54,70,"Vòi A",blue,17)}{arrow(30,92,98,92,blue)}{label(306,70,"Vòi B",rust,17)}{arrow(330,92,262,92,rust)}
+    {label(180,20,"Sau 1 giờ",ink,17)}</>],
+  "6/nhan-chia-phan-so-6": ["Chai dầu có 3/4 lít, mỗi lần dùng 1/16 lít.", ()=><>
+    {span(30,330,46,"1 lít")}{repeat(16,i=>box(30+18.75*i,62,18.75,42,i<12 ? gold : paper,rust))}{box(30,62,18.75,42,mint,teal)}
+    {label(82,130,"1 lần: 1/16 lít",teal,16)}{label(262,130,"Có 3/4 lít",rust,17)}</>],
+  "6/tinh-nhanh": ["Mười lăm quyển sổ, mỗi quyển giá 98 nghìn đồng, thiếu 2 nghìn là tròn 100.", ()=><>
+    {picture("book",74,72,92)}{label(74,138,"15 quyển",teal)}{label(142,76,"×",ink,24)}
+    {box(166,58,150,38,mint)}{box(316,58,14,38,peach,rust)}{label(241,77,"98 nghìn",teal)}{label(300,118,"thiếu 2",rust,16)}{label(248,146,"tròn 100 nghìn",ink,17)}</>],
 };
