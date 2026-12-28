@@ -1,12 +1,13 @@
 /**
- * Giải tứ giác đặc biệt: hình vuông, hình chữ nhật, hình thoi, hình bình hành và hình thang cân.
+ * Giải tứ giác đặc biệt: hình vuông, hình chữ nhật, hình thoi, hình bình hành, hình thang cân, hình thang
+ * và hình thang vuông.
  * Mỗi hình nhận vài số đo quen thuộc, tìm các số đo còn lại, chu vi, diện tích, kèm lời giải
  * từng bước (KaTeX) và tọa độ bốn đỉnh A, B, C, D để vẽ. Góc tính bằng độ.
  */
 import type { Pt } from "./plane.ts";
 import { num } from "./triangleSolver.ts";
 
-export type QuadKind = "vuong" | "chu-nhat" | "thoi" | "binh-hanh" | "thang-can";
+export type QuadKind = "vuong" | "chu-nhat" | "thoi" | "binh-hanh" | "thang-can" | "thang" | "thang-vuong";
 export type QuadField = { key: string; vi: string; en: string };
 export type QuadSolved = { facts: { label: string; value: number; unit?: string }[]; steps: string[]; points: [Pt, Pt, Pt, Pt] };
 export type QuadResult = { ok: true; solved: QuadSolved } | { ok: false; message: string };
@@ -275,7 +276,126 @@ const trapezoid: QuadShape = {
   },
 };
 
-export const QUAD_SHAPES: QuadShape[] = [square, rectangle, rhombus, parallel, trapezoid];
+/** Các số đo chung của hình thang ABCD (AB ∥ CD) khi đã biết tọa độ bốn đỉnh. */
+function trapezoidFacts(a: number, b: number, h: number, D: Pt, C: Pt, steps: string[]): QuadResult {
+  const A = { x: 0, y: 0 }, B = { x: a, y: 0 };
+  const AD = Math.hypot(D.x, D.y), BC = Math.hypot(C.x - a, C.y);
+  const angA = Math.atan2(h, D.x) / RAD, angB = Math.atan2(h, a - C.x) / RAD;
+  const AC = Math.hypot(C.x, C.y), BD = Math.hypot(D.x - a, D.y);
+  const S = ((a + b) * h) / 2;
+  steps.push(
+    `Góc ở đáy: $\\widehat{A} \\approx ${deg(angA)}$, $\\widehat{B} \\approx ${deg(angB)}$; hai góc kề một cạnh bên bù nhau nên $\\widehat{D} \\approx ${deg(180 - angA)}$, $\\widehat{C} \\approx ${deg(180 - angB)}$.`,
+    `Đường chéo: $AC \\approx ${num(AC)}$, $BD \\approx ${num(BD)}$. Đường trung bình: $\\frac{AB + CD}{2} = ${num((a + b) / 2)}$.`,
+    `Diện tích: $S = \\frac{(AB + CD)h}{2} = \\frac{(${num(a)} + ${num(b)})\\cdot ${num(h)}}{2} \\approx ${num(S)}$. Chu vi: $P \\approx ${num(a + b + AD + BC)}$.`,
+  );
+  return {
+    ok: true,
+    solved: {
+      facts: [
+        { label: "Chiều cao", value: h },
+        { label: "AD", value: AD },
+        { label: "BC", value: BC },
+        { label: "Góc A", value: angA, unit: "°" },
+        { label: "Góc B", value: angB, unit: "°" },
+        { label: "AC", value: AC },
+        { label: "BD", value: BD },
+        { label: "Đường trung bình", value: (a + b) / 2 },
+        { label: "Chu vi", value: a + b + AD + BC },
+        { label: "Diện tích", value: S },
+      ],
+      steps,
+      points: [A, B, C, D],
+    },
+  };
+}
+
+const anyTrapezoid: QuadShape = {
+  kind: "thang",
+  vi: "Hình thang",
+  en: "Trapezoid",
+  hint: "AB ∥ CD, AB là đáy lớn. Nhập hai đáy và hai trong bốn số đo: chiều cao, cạnh bên AD, cạnh bên BC, góc A.",
+  fields: [
+    { key: "a", vi: "Đáy lớn AB", en: "Long base AB" },
+    { key: "b", vi: "Đáy nhỏ CD", en: "Short base CD" },
+    { key: "h", vi: "Chiều cao h", en: "Height h" },
+    { key: "c", vi: "Cạnh bên AD", en: "Leg AD" },
+    { key: "d", vi: "Cạnh bên BC", en: "Leg BC" },
+    { key: "alpha", vi: "Góc A (độ)", en: "Angle A (°)" },
+  ],
+  example: { a: 12, b: 5, c: 5, d: 6 },
+  solve(v) {
+    if (v.a === undefined || v.b === undefined || count(v, ["h", "c", "d", "alpha"]) !== 2) {
+      return fail("Nhập hai đáy và đúng hai trong bốn số đo: chiều cao, cạnh bên $AD$, cạnh bên $BC$, góc $A$.");
+    }
+    const { a, b } = v as { a: number; b: number };
+    if (b >= a) return fail("Đáy nhỏ phải ngắn hơn đáy lớn.");
+    const e = a - b;
+    // D = (x, h), C = (a − y, h) với x + y = a − b; x âm khi góc A tù.
+    let x: number, h: number;
+    const steps = [`Hạ $DH \\perp AB$, $CK \\perp AB$. Đặt $AH = x$, $KB = y$ thì $x + y = AB - CD = ${num(e)}$ và $DH = CK = h$.`];
+    if (v.c !== undefined && v.d !== undefined) {
+      const c = v.c, d = v.d;
+      x = (e + (c * c - d * d) / e) / 2;
+      h = Math.sqrt(c * c - x * x);
+      if (!(c * c - x * x > 1e-12)) return fail(`Không có hình thang với hai cạnh bên $${num(c)}$ và $${num(d)}$: tam giác tạo bởi hai cạnh bên và đoạn $${num(e)}$ không tồn tại.`);
+      steps.push(`$h^2 = AD^2 - x^2 = BC^2 - y^2$, nên $x - y = \\frac{AD^2 - BC^2}{x + y} = ${num((c * c - d * d) / e)}$, suy ra $x = ${num(x)}$, $y = ${num(e - x)}$.`,
+        `Định lí Pythagore: $h = \\sqrt{AD^2 - x^2} \\approx ${num(h)}$.`);
+    } else if (v.h !== undefined && v.alpha !== undefined) {
+      if (v.alpha >= 180) return fail("Góc $A$ phải nhỏ hơn $180^\\circ$.");
+      h = v.h; x = h / Math.tan(v.alpha * RAD);
+      steps.push(`Tam giác vuông $AHD$: $x = \\frac{h}{\\tan A} = ${num(x)}$${v.alpha > 90 ? " (âm vì góc A tù, H nằm ngoài đoạn AB)" : ""}.`);
+    } else if (v.c !== undefined && v.alpha !== undefined) {
+      if (v.alpha >= 180) return fail("Góc $A$ phải nhỏ hơn $180^\\circ$.");
+      x = v.c * Math.cos(v.alpha * RAD); h = v.c * Math.sin(v.alpha * RAD);
+      steps.push(`Tam giác vuông $AHD$: $h = AD\\sin A \\approx ${num(h)}$, $x = AD\\cos A \\approx ${num(x)}$.`);
+    } else if (v.h !== undefined && (v.c !== undefined || v.d !== undefined)) {
+      h = v.h;
+      const leg = (v.c ?? v.d)!;
+      if (leg <= h) return fail("Cạnh bên phải dài hơn chiều cao.");
+      const p = Math.sqrt(leg * leg - h * h);
+      x = v.c !== undefined ? p : e - p;
+      steps.push(`Định lí Pythagore: $${v.c !== undefined ? "x" : "y"} = \\sqrt{${v.c !== undefined ? "AD" : "BC"}^2 - h^2} \\approx ${num(p)}$ (xem góc ${v.c !== undefined ? "A" : "B"} nhọn).`);
+    } else {
+      return fail("Với cạnh bên $BC$ và góc $A$, hãy nhập thêm chiều cao hoặc cạnh bên $AD$ thay cho một trong hai.");
+    }
+    const y = e - x;
+    if (!(h > 0)) return fail("Chiều cao phải dương.");
+    if (v.c === undefined || v.d === undefined) steps.push(`Định lí Pythagore: $AD = \\sqrt{x^2 + h^2} \\approx ${num(Math.hypot(x, h))}$, $BC = \\sqrt{y^2 + h^2} \\approx ${num(Math.hypot(y, h))}$.`);
+    return trapezoidFacts(a, b, h, { x, y: h }, { x: a - y, y: h }, steps);
+  },
+};
+
+const rightTrapezoid: QuadShape = {
+  kind: "thang-vuong",
+  vi: "Hình thang vuông",
+  en: "Right trapezoid",
+  hint: "Vuông tại A và D, AB ∥ CD, AB là đáy lớn. Nhập hai đáy và một trong hai: chiều cao AD hoặc cạnh bên BC.",
+  fields: [
+    { key: "a", vi: "Đáy lớn AB", en: "Long base AB" },
+    { key: "b", vi: "Đáy nhỏ CD", en: "Short base CD" },
+    { key: "h", vi: "Chiều cao AD", en: "Height AD" },
+    { key: "c", vi: "Cạnh bên BC", en: "Slanted leg BC" },
+  ],
+  example: { a: 9, b: 5, h: 3 },
+  solve(v) {
+    if (v.a === undefined || v.b === undefined || count(v, ["h", "c"]) !== 1) return fail("Nhập hai đáy và đúng một trong hai: chiều cao $AD$ hoặc cạnh bên $BC$.");
+    const { a, b } = v as { a: number; b: number };
+    if (b >= a) return fail("Đáy nhỏ phải ngắn hơn đáy lớn.");
+    const e = a - b;
+    const steps = [`Hạ $CK \\perp AB$: $ADCK$ là hình chữ nhật nên $AK = CD$, $KB = AB - CD = ${num(e)}$ và $CK = AD$.`];
+    let h = v.h;
+    if (h === undefined) {
+      if (v.c! <= e) return fail(`Cạnh bên $BC$ phải dài hơn $KB = ${num(e)}$.`);
+      h = Math.sqrt(v.c! * v.c! - e * e);
+      steps.push(`Định lí Pythagore trong tam giác vuông $CKB$: $AD = CK = \\sqrt{BC^2 - KB^2} \\approx ${num(h)}$.`);
+    } else {
+      steps.push(`Định lí Pythagore trong tam giác vuông $CKB$: $BC = \\sqrt{h^2 + KB^2} \\approx ${num(Math.hypot(h, e))}$.`);
+    }
+    return trapezoidFacts(a, b, h, { x: 0, y: h }, { x: b, y: h }, steps);
+  },
+};
+
+export const QUAD_SHAPES: QuadShape[] = [square, rectangle, rhombus, parallel, trapezoid, anyTrapezoid, rightTrapezoid];
 
 export function solveQuad(kind: QuadKind, values: Record<string, number | undefined>): QuadResult {
   const shape = QUAD_SHAPES.find((s) => s.kind === kind);
