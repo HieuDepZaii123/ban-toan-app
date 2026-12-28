@@ -12,12 +12,14 @@ export const TOOL_NAMES: Record<string, Duo> = {
   "giai-tam-giac": ["Giải tam giác", "Solve a triangle"],
   "day-cung": ["Dây cung và hình quạt", "Chords and sectors"],
   "tu-giac": ["Tứ giác đặc biệt", "Special quadrilaterals"],
+  vecto: ["Vectơ", "Vectors"],
   "toa-do": ["Tọa độ Oxy", "Coordinates"],
   "phuong-trinh-oxy": ["Phương trình Oxy", "Equations in the plane"],
   oxyz: ["Tọa độ Oxyz", "Coordinates in space"],
   "phuong-trinh-oxyz": ["Phương trình Oxyz", "Equations in space"],
   "chop-lang-tru": ["Hình chóp, lăng trụ", "Pyramids and prisms"],
   "non-tru-cau": ["Nón, trụ, cầu", "Cones, cylinders, spheres"],
+  "tich-phan": ["Tích phân: diện tích, thể tích", "Integrals: area, volume"],
   "ngoai-tiep": ["Đường tròn ngoại tiếp", "Circumcircle"],
   "tam-giac": ["Các tâm tam giác", "Triangle centers"],
   "dinh-ly": ["Định lý", "Theorems"],
@@ -67,6 +69,9 @@ export const CHAPTERS: Chapter[] = [
     grade: 10,
     name: ["Vectơ và tọa độ trong mặt phẳng", "Vectors and coordinates in the plane"],
     types: [
+      T(["Tọa độ vectơ, tổng, hiệu, tích với một số", "Vector coordinates, sums and scalar multiples"], "vecto", ["Gõ A, B, C rồi hỏi tọa độ(2AB - 3AC).", "Enter A, B, C, then ask tọa độ(2AB - 3AC)."]),
+      T(["Tìm điểm thỏa đẳng thức vectơ, đỉnh hình bình hành", "Points from a vector equation, parallelogram vertex"], "vecto", ["Gõ M: MA + 2MB = 0 hoặc D: ABCD hình bình hành.", "Type M: MA + 2MB = 0 or D: ABCD hình bình hành."]),
+      T(["Ba điểm thẳng hàng, hai vectơ cùng phương, phân tích vectơ", "Collinear points, parallel vectors, decomposition"], "vecto", ["Hỏi thẳng hàng(A, B, C) hoặc phân tích(u, AB, AC).", "Ask thẳng hàng(A, B, C) or phân tích(u, AB, AC)."]),
       T(["Trung điểm, trọng tâm, trực tâm, tâm ngoại tiếp", "Midpoint, centroid, orthocentre, circumcentre"], "toa-do", ["Nhập tọa độ A, B, C.", "Enter the coordinates of A, B, C."]),
       T(["Độ dài, góc giữa hai vectơ, diện tích tam giác", "Lengths, angles between vectors, triangle area"], "toa-do", ["Nhập ba điểm, kết quả có lời giải từng bước.", "Enter three points for step-by-step results."]),
       T(["Ba tâm của tam giác và đường thẳng Euler", "Triangle centres and the Euler line"], "tam-giac", ["Kéo đỉnh để thấy ba tâm luôn thẳng hàng.", "Drag a vertex to see the centres stay collinear."]),
@@ -126,6 +131,7 @@ export const CHAPTERS: Chapter[] = [
       T(["Khoảng cách, góc, giao điểm trong không gian", "Distance, angle, intersection in space"], "phuong-trinh-oxyz", ["Hỏi d(A, (P)), góc(d, (P)), giao(d, (P)).", "Ask d(A, (P)), góc(d, (P)), giao(d, (P))."]),
       T(["Hình chiếu, điểm đối xứng qua mặt phẳng, đường thẳng", "Projection and reflection in space"], "phuong-trinh-oxyz", ["Hỏi chiếu(A, (P)) hoặc đối xứng(A, d).", "Ask chiếu(A, (P)) or đối xứng(A, d)."]),
       T(["Mặt cầu: tâm, bán kính, tiếp diện, giao với mặt phẳng", "Spheres: centre, radius, tangent planes, sections"], "phuong-trinh-oxyz", ["Gõ (S): tâm I tiếp xúc (P) rồi hỏi tiếp diện.", "Type (S): tâm I tiếp xúc (P), then ask for the tangent plane."]),
+      T(["Cực trị: điểm M trên mặt phẳng để MA + MB, MA² + MB² nhỏ nhất", "Extremum: point M on a plane minimising MA + MB or MA² + MB²"], "phuong-trinh-oxyz", ["Hỏi min(MA + MB, (P)) hoặc min(MA^2 + 2MB^2, d).", "Ask min(MA + MB, (P)) or min(MA^2 + 2MB^2, d)."]),
     ],
   },
   {
@@ -138,6 +144,16 @@ export const CHAPTERS: Chapter[] = [
     ],
   },
 ];
+
+CHAPTERS.push({
+  grade: 12,
+  name: ["Ứng dụng tích phân", "Applications of integrals"],
+  types: [
+    T(["Diện tích hình phẳng giới hạn bởi hai đồ thị", "Area between two graphs"], "tich-phan", ["Nhập f(x), g(x); bỏ trống cận để tự lấy giao điểm.", "Enter f(x), g(x); leave the bounds empty to use the intersections."]),
+    T(["Diện tích hình phẳng với đường x = a, x = b", "Area with the lines x = a and x = b"], "tich-phan", ["Nhập f(x), để g = 0, rồi nhập hai cận.", "Enter f(x), keep g = 0, then the bounds."]),
+    T(["Thể tích khối tròn xoay khi quay quanh Ox", "Volume of revolution about the x-axis"], "tich-phan", ["Kết quả thể tích hiện cùng diện tích, kèm mặt cắt.", "The volume shows next to the area, with its cross-section."]),
+  ],
+});
 
 /** Lọc dạng bài theo lớp và từ khóa, bỏ dấu khi so. */
 export function filterMap(grade: number | null, query: string): Chapter[] {
