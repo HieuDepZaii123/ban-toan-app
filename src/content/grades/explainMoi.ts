@@ -56,4 +56,36 @@ export const EXPLAIN_MOI: Record<string, Explain> = {
     why: R`Một giờ bằng sáu mươi phút chứ không phải một trăm phút, nên không thể viết số đo thời gian như số thập phân. Tính riêng từng đơn vị rồi đổi phút dư ra giờ thì kết quả không đổi.`,
     pit: R`Viết kết quả $6$ giờ $75$ phút mà không đổi. Số phút từ $60$ trở lên phải đổi ra giờ, như $75$ phút là $1$ giờ $15$ phút.`,
   },
+  "ucln-bcnn-thuc-te-6": {
+    why: R`Chia đều mỗi loại đồ vào một số phần thì số phần phải là ước của số đồ mỗi loại, tức là ước chung. Hai việc lặp lại cùng diễn ra ở những thời điểm là bội của cả hai chu kì, tức là bội chung, và lần gần nhất là bội chung nhỏ nhất.`,
+    pit: R`Dùng nhầm khái niệm: hỏi "sau bao lâu lại cùng" mà đi tìm ước chung lớn nhất. Câu hỏi chia thành nhiều phần nhất dùng ước chung lớn nhất, câu hỏi lặp lại cùng lúc dùng bội chung nhỏ nhất.`,
+  },
+  "tim-so-biet-phan-6": {
+    why: R`Gọi số cần tìm là $x$ thì $x\cdot\frac{m}{n}=a$. Muốn tìm thừa số chưa biết, ta lấy tích chia cho thừa số kia, nên $x=a:\frac{m}{n}$.`,
+    pit: R`Lấy $a$ nhân với phân số như bài tìm phân số của một số. Biết phần, tìm cả thì phải chia; kết quả phải lớn hơn $a$ khi phân số nhỏ hơn $1$.`,
+  },
+  "lam-tron-so-thuc-7": {
+    why: R`Số cần làm tròn nằm giữa hai mốc liền nhau của hàng làm tròn, và ta chọn mốc gần hơn. Chữ số ngay sau hàng đó cho biết số đã vượt quá điểm giữa hai mốc hay chưa, nên sai số không quá nửa đơn vị của hàng.`,
+    pit: R`Làm tròn dần từng chữ số từ phải sang trái, như $2{,}2449$ làm tròn thành $2{,}245$ rồi $2{,}25$. Phải làm tròn một lần, xét đúng chữ số ngay sau hàng cần làm tròn, được $2{,}24$.`,
+  },
+  "tam-giac-vuong-bang-nhau-7": {
+    why: R`Hai tam giác vuông đã có góc vuông bằng nhau. Biết thêm hai cạnh góc vuông là trường hợp cạnh góc cạnh, biết một cạnh và góc nhọn kề là trường hợp góc cạnh góc, còn biết cạnh huyền và một góc nhọn thì góc nhọn còn lại cũng bằng nhau nên lại là góc cạnh góc.`,
+    pit: R`Cho rằng hai tam giác vuông có hai góc nhọn bằng nhau là bằng nhau. Cần ít nhất một cặp cạnh bằng nhau, vì tam giác lớn và tam giác nhỏ có thể cùng các góc.`,
+  },
+  "mat-phang-toa-do-8": {
+    why: R`Hai trục vuông góc chia mặt phẳng thành lưới ô vuông, nên mỗi điểm được xác định đúng bằng một cặp số: đi ngang bao nhiêu và đi dọc bao nhiêu từ gốc. Đồ thị hàm số là tập hợp các điểm có tung độ bằng giá trị của hàm số tại hoành độ, nên thay số vào là kiểm tra được.`,
+    pit: R`Đổi chỗ hoành độ và tung độ, như đọc $M(-3;4)$ thành điểm có hoành độ $4$. Số đứng trước luôn là hoành độ, đọc trên trục nằm ngang.`,
+  },
+  "phan-tram-mua-ban-8": {
+    why: R`Mỗi lần giảm giá nhân giá hiện tại với một số nhỏ hơn $1$, như $0{,}8$ rồi $0{,}9$. Giảm hai lần là nhân với $0{,}8\cdot 0{,}9=0{,}72$, tức là giảm $28\%$, ít hơn $30\%$ vì lần thứ hai tính trên giá đã nhỏ hơn.`,
+    pit: R`Cộng hai mức giảm, cho rằng giảm $20\%$ rồi $10\%$ là giảm $30\%$. Mỗi lần phải tính trên giá mới.`,
+  },
+  "lap-pt-bac-hai-9": {
+    why: R`Khi các đại lượng trong bài được biểu diễn đúng theo ẩn, phương trình lập được là một cách viết khác của điều kiện đề bài. Vì vậy nghiệm của phương trình chứa mọi giá trị có thể, nhưng còn phải kiểm tra điều kiện thực tế của ẩn.`,
+    pit: R`Giữ cả hai nghiệm của phương trình bậc hai làm đáp số, kể cả nghiệm âm hay nghiệm làm độ dài, vận tốc vô nghĩa. Luôn đối chiếu với điều kiện đặt ra ở bước chọn ẩn.`,
+  },
+  "ung-dung-lg-9": {
+    why: R`Mắt người đo, chân vật và đỉnh vật tạo thành tam giác vuông khi vật đứng thẳng trên mặt đất phẳng. Tỉ số lượng giác của một góc nhọn chỉ phụ thuộc vào góc, nên biết một cạnh và góc nâng là tính được các cạnh còn lại.`,
+    pit: R`Dùng sin thay cho tang khi biết khoảng cách trên mặt đất. Khoảng cách trên mặt đất là cạnh kề, chiều cao là cạnh đối, nên dùng tang; quên cộng chiều cao tầm mắt cũng là lỗi hay gặp.`,
+  },
 };
