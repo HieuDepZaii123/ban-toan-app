@@ -2,7 +2,8 @@
 
 Đầu vào (stdin): JSON danh sách {expr, expect, where}. Hỗ trợ: số nguyên, Rational, Integer,
 + − × ÷, lũy thừa số mũ nguyên không âm, biến một chữ cái (lượng từ với mọi số hữu tỉ),
-expand(...), và vectơ Matrix([...]) một chiều. Phép chia cho biểu thức chứa biến, số thực dấu phẩy,
+expand(...), và vectơ Matrix([...]) một chiều. Biểu thức số nguyên không có biến còn được dùng
+Mod(a, n) với n là số dương, igcd(a, b) và lũy thừa số mũ lớn (đến 10000), kiểm trên Int. Phép chia cho biểu thức chứa biến, số thực dấu phẩy,
 hàm siêu việt, tích phân, giới hạn... được bỏ qua và để SymPy kiểm.
 """
 import ast, json, os, re, subprocess, sys, tempfile
@@ -80,7 +81,44 @@ def tr(node, vars_):
         raise Unsupported(f"hàm {f}")
     raise Unsupported(type(node).__name__)
 
+def tri(node):
+    """Dịch biểu thức số nguyên không biến sang Int của Lean: + − ×, lũy thừa, Mod, igcd."""
+    if isinstance(node, ast.Constant) and isinstance(node.value, int) and not isinstance(node.value, bool):
+        return f"({node.value}:Int)"
+    if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.USub, ast.UAdd)):
+        v = tri(node.operand)
+        return f"(-{v})" if isinstance(node.op, ast.USub) else v
+    if isinstance(node, ast.BinOp):
+        if isinstance(node.op, ast.Pow):
+            if not (isinstance(node.right, ast.Constant) and isinstance(node.right.value, int) and 0 <= node.right.value <= 10000):
+                raise Unsupported("số mũ")
+            return f"({tri(node.left)})^{node.right.value}"
+        ops = {ast.Add: "+", ast.Sub: "-", ast.Mult: "*"}
+        for k, op in ops.items():
+            if isinstance(node.op, k):
+                return f"({tri(node.left)} {op} {tri(node.right)})"
+        raise Unsupported("toán tử")
+    if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and not node.keywords:
+        f, args = node.func.id, node.args
+        if f in ("Integer", "S") and len(args) == 1:
+            return tri(args[0])
+        if f == "Mod" and len(args) == 2:
+            n = args[1]
+            if not (isinstance(n, ast.Constant) and isinstance(n.value, int) and n.value > 0):
+                raise Unsupported("mô-đun")
+            return f"({tri(args[0])} % {tri(n)})"
+        if f == "igcd" and len(args) == 2:
+            return f"((Int.gcd {tri(args[0])} {tri(args[1])} : Nat) : Int)"
+    raise Unsupported("ngoài số nguyên")
+
 def translate(expr, expect):
+    try:
+        return translate_rat(expr, expect)
+    except Unsupported:
+        a, b = ast.parse(expr, mode="eval").body, ast.parse(expect, mode="eval").body
+        return f"example : {tri(a)} = {tri(b)} := by native_decide"
+
+def translate_rat(expr, expect):
     vars_ = set()
     a = tr(ast.parse(expr, mode="eval").body, vars_)
     b = tr(ast.parse(expect, mode="eval").body, vars_)
