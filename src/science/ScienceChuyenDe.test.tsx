@@ -2,7 +2,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, expect, test } from "vitest";
 import { setLang } from "../lib/store.ts";
 import { ScienceStudy } from "./ScienceStudy.tsx";
-import { balances, equation, minVarianceWeight, portfolio, statements, type Entry } from "./chuyenDeMath.ts";
+import { balances, caesar, equation, letterCounts, minVarianceWeight, modInverse, portfolio, powMod, rsaToy, statements, type Entry } from "./chuyenDeMath.ts";
 
 beforeEach(() => {
   localStorage.clear();
@@ -96,4 +96,31 @@ test("accounting page lists the new extended topics", () => {
   for (const title of [/Doanh thu, chi phí, lợi nhuận/, /Khấu hao tài sản cố định/, /Nợ xấu, dự phòng và xóa sổ/, /Bảng cân đối kế toán/]) {
     expect(screen.getAllByText(title).length).toBeGreaterThan(0);
   }
+});
+
+test("small-number RSA lab finds the private key and decrypts", async () => {
+  render(<ScienceStudy id="thuat-toan" />);
+  const box = within(await openTopic(/An ninh mạng: RSA và trao đổi khóa/));
+  expect(box.getByRole("status")).toHaveTextContent("e · d = 161 = 4 · 40 + 1. Giải mã ra 2, đúng tin 2.");
+  fireEvent.change(box.getByRole("combobox", { name: "e" }), { target: { value: "5" } });
+  expect(box.getByRole("status")).toHaveTextContent("e = 5 có ước chung với φ = 40");
+});
+
+test("Caesar lab shifts the text and guesses the key from letter frequency", async () => {
+  render(<ScienceStudy id="thuat-toan" />);
+  const box = within(await openTopic(/An ninh mạng: mật mã Caesar/));
+  expect(box.getByText(/^PHHW PH DW/)).toBeInTheDocument();
+  expect(box.getByRole("status")).toHaveTextContent("Chữ gặp nhiều nhất là H, nên đoán k = 3. Đoán đúng.");
+});
+
+test("cybersecurity maths matches the worked examples", () => {
+  expect(powMod(2790, 2753, 3233)).toBe(65);
+  expect(powMod(65, 17, 3233)).toBe(2790);
+  expect(powMod(19, 6, 23)).toBe(powMod(8, 15, 23));
+  expect(modInverse(17, 3120)).toBe(2753);
+  expect(modInverse(4, 26)).toBeNull();
+  expect(rsaToy(5, 11, 7)).toEqual({ n: 55, phi: 40, d: 23 });
+  expect(caesar("Hello, Việt Nam", 3)).toBe("KHOOR, YLHW QDP");
+  expect(caesar(caesar("ATTACK AT DAWN", 7), -7)).toBe("ATTACK AT DAWN");
+  expect(letterCounts("aab")[0]).toBe(2);
 });

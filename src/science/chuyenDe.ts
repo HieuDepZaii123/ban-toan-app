@@ -6,6 +6,7 @@
 import type { ScienceId } from "./catalog.ts";
 import { keToan } from "./chuyenDeKeToan.ts";
 import { cauTrucVon } from "./chuyenDeVon.ts";
+import { baoMat } from "./chuyenDeBaoMat.ts";
 
 const R = String.raw;
 
@@ -25,7 +26,7 @@ export type ChuyenDe = {
   ungDung: Pair;
   kyNang: Pair;
   /** Hình hoặc phòng thử đi kèm, vẽ trong ScienceChuyenDe. */
-  lab?: "portfolio" | "ledger";
+  lab?: "portfolio" | "ledger" | "rsa" | "caesar";
   luyen: ChuyenDeDrill[];
 };
 
@@ -646,6 +647,7 @@ export const chuyenDe: ChuyenDe[] = [
   },
   ...keToan,
   ...cauTrucVon,
+  ...baoMat,
 ];
 
 export function chuyenDeFor(area: ScienceId): ChuyenDe[] {
