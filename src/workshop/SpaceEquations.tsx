@@ -83,7 +83,7 @@ function Scene({ objs, hot, label }: { objs: Obj[]; hot: Obj[]; label: string })
       return (
         <g key={`l${o.name}${isHot}`}>
           <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} className="eq-line" style={{ stroke: color }} />
-          <text x={b.x + 4} y={b.y - 4} className="tri-name" style={{ fill: color }}>{o.name}</text>
+          <text x={a.x + (b.x - a.x) * 0.12 + 7} y={a.y + (b.y - a.y) * 0.12} className="tri-name" style={{ fill: color }}>{o.name}</text>
         </g>
       );
     }
@@ -206,7 +206,7 @@ export function SpaceEquations() {
                 <li key={q}>
                   <details open={focus === q} onToggle={(e) => (e.currentTarget.open ? setFocus(q) : focus === q ? setFocus(null) : undefined)}>
                     <summary>
-                      <span>{a.label}</span> <strong>= {a.value}</strong>
+                      <span>{a.label}</span> <strong>{a.value.startsWith("≈") ? a.value : `= ${a.value}`}</strong>
                     </summary>
                     <ol className="tri-steps">
                       {a.steps.map((s, i) => (
