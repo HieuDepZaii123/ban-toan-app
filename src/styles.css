@@ -2481,3 +2481,22 @@ html[data-lamp="on"] body::before {
 
 .dang-story { border-left: 3px solid var(--accent); padding: 2px 12px; margin: 8px 0; background: color-mix(in srgb, var(--accent) 6%, transparent); border-radius: 0 8px 8px 0; }
 .dang-story h3 { margin-top: 4px; }
+
+/* Vì sao công thức đúng và Vòng không máy tính. */
+.why-link { display: inline-block; margin-top: 4px; font-size: .88rem; font-weight: 600; color: var(--accent); }
+.derive-goal .tex-block { margin: 4px 0 8px; }
+.derive-steps { list-style: none; margin: 1rem 0; padding: 0; display: grid; gap: 10px; }
+.derive-done { border-left: 3px solid var(--ok); }
+.derive-done p { margin: 0 0 4px; }
+.derive-why-wrong { border-left: 3px dashed var(--clay); padding-left: 10px; }
+.derive-try { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; margin: 6px 0; }
+.derive-try label { display: grid; gap: 4px; }
+.derive-try input { min-width: 8rem; }
+.derive-ok { color: var(--ok); font-weight: 600; }
+.derive-bad { color: var(--clay); font-weight: 600; }
+.derive-ideas { display: grid; gap: 6px; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.derive-ideas label { display: flex; gap: 8px; align-items: baseline; }
+.nocalc-card { display: grid; gap: 10px; }
+.nocalc-card .chips .choice { width: auto; }
+.nocalc-prompt { font-size: 1.15rem; margin: 0; }
+.nocalc-screen { font-family: ui-monospace, monospace; font-size: 1.4rem; text-align: right; background: var(--sheet); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin: 0; max-width: 18rem; }

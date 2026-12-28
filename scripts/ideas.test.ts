@@ -33,6 +33,8 @@ const ROUTES = new Set([
   "/phan-tich-dinh-luong",
   "/thi-nghiem",
   "/tu-duy",
+  "/vi-sao",
+  "/khong-may-tinh",
   "/danh-gia",
   "/so-cong-thuc",
   "/may-tinh",
