@@ -22,6 +22,7 @@ const TopicDesk = lazy(() => import("./topic/TopicDesk.tsx").then((mod) => ({ de
 const Upgrade = lazy(() => import("./premium/Upgrade.tsx").then((mod) => ({ default: mod.Upgrade })));
 const ExamPage = lazy(() => import("./pages/ExamPage.tsx").then((mod) => ({ default: mod.ExamPage })));
 const LabsHub = lazy(() => import("./pages/LabsHub.tsx").then((mod) => ({ default: mod.LabsHub })));
+const CuriousPage = lazy(() => import("./curious/CuriousPage.tsx").then((mod) => ({ default: mod.CuriousPage })));
 const ThinkHub = lazy(() => import("./pages/ThinkHub.tsx").then((mod) => ({ default: mod.ThinkHub })));
 const ReviewPage = lazy(() => import("./pages/ReviewPage.tsx").then((mod) => ({ default: mod.ReviewPage })));
 const StudyPackPage = lazy(() => import("./pages/StudyPackPage.tsx").then((mod) => ({ default: mod.StudyPackPage })));
@@ -136,6 +137,7 @@ function Shell() {
   if (route === "/phan-tich-dinh-luong") return <QuantPage />;
   if (route === "/thi-nghiem") return <LabsHub />;
   if (route === "/tu-duy") return <ThinkHub />;
+  if (route === "/to-mo") return <CuriousPage />;
   if (route === "/danh-gia") return <AssessPage />;
   if (route === "/xuong-hinh") return <WorkshopPage />;
   if (route === "/luyen") return <DrillPage />;
