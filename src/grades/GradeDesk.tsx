@@ -296,7 +296,7 @@ function LessonView({ book, chapterId, chapterTitle, lesson, reading }: { chapte
       <article className="tool-card">
         <h2>{t(ui, "Tóm tắt", "Summary")}</h2>
         <Speak speech={lang === "en" ? "en" : "vi"} text={[lesson.summary, lesson.whyTrue, lesson.pitfalls].filter(Boolean).join(". ")} />
-        {lesson.dataNote ? <p className="lecture-note">{lesson.dataNote}</p> : null}
+        {lesson.dataNote ? <p className="lecture-note"><MathText text={lesson.dataNote} /></p> : null}
         <p><MathText text={lesson.summary} /></p>
         {sim && <A className="sim-link" href={`/kien-thuc/${book.grade}/${lesson.id}?tab=mo-phong`}>
           {t(ui, "Mô phỏng", "Simulate")} · {titleFor(sim, lang)} <span aria-hidden="true">→</span>

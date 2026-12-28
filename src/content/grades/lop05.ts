@@ -321,7 +321,7 @@ export const lop05: GradeBook = {
                   "why": "Lấy số lần đúng chia cho tổng số lần thử."
                 },
                 {
-                  "claim": "Ta tính được 16 × 100 ÷ 20 = 80.",
+                  "claim": "Ta tính được $16\\times 100:20=80$.",
                   "why": "Nhân tỉ số với 100 để đổi sang phần trăm."
                 }
               ],
@@ -338,7 +338,7 @@ export const lop05: GradeBook = {
             {
               "prompt": "Trong 10 lần thử, số lần đúng là 7. Tính độ chính xác theo phần trăm.",
               "answer": "Kết quả là 70 %.",
-              "why": "Nhân tỉ số với 100 để đổi sang phần trăm. Ta tính được 7 × 100 ÷ 10 = 70.",
+              "why": "Nhân tỉ số với 100 để đổi sang phần trăm. Ta tính được $7\\times 100:10=70$.",
               "checks": [
                 {
                   "expr": "7*100/10",
@@ -357,7 +357,7 @@ export const lop05: GradeBook = {
             {
               "prompt": "Trong 25 lần thử, số lần đúng là 23. Tính độ chính xác theo phần trăm.",
               "answer": "Kết quả là 92 %.",
-              "why": "Nhân tỉ số với 100 để đổi sang phần trăm. Ta tính được 23 × 100 ÷ 25 = 92.",
+              "why": "Nhân tỉ số với 100 để đổi sang phần trăm. Ta tính được $23\\times 100:25=92$.",
               "checks": [
                 {
                   "expr": "23*100/25",
@@ -376,7 +376,7 @@ export const lop05: GradeBook = {
             {
               "prompt": "Trong 50 lần thử, số lần đúng là 41. Tính độ chính xác theo phần trăm.",
               "answer": "Kết quả là 82 %.",
-              "why": "Nhân tỉ số với 100 để đổi sang phần trăm. Ta tính được 41 × 100 ÷ 50 = 82.",
+              "why": "Nhân tỉ số với 100 để đổi sang phần trăm. Ta tính được $41\\times 100:50=82$.",
               "checks": [
                 {
                   "expr": "41*100/50",
@@ -405,11 +405,11 @@ export const lop05: GradeBook = {
               "prompt": "Máy đoán đúng 17 lần trong 20 lần. Tỉ lệ sai là bao nhiêu phần trăm? Nhập số.",
               "steps": [
                 {
-                  "claim": "Có 20 − 17 = 3 lần sai.",
+                  "claim": "Có $20-17=3$ lần sai.",
                   "why": "Lấy số lần dự đoán trừ số lần đúng để tìm số lần sai."
                 },
                 {
-                  "claim": "Ta tính được (20-17) × 100 ÷ 20 = 15.",
+                  "claim": "Ta tính được $(20-17)\\times 100:20=15$.",
                   "why": "Chia số sai cho tổng số lần rồi nhân 100."
                 }
               ],
@@ -426,7 +426,7 @@ export const lop05: GradeBook = {
             {
               "prompt": "Máy đoán đúng 10 lần trong 10 lần. Tỉ lệ sai là bao nhiêu phần trăm? Nhập số.",
               "answer": "Kết quả là 0 %.",
-              "why": "Chia số sai cho tổng số lần rồi nhân 100. Ta tính được (10-10) × 100 ÷ 10 = 0.",
+              "why": "Chia số sai cho tổng số lần rồi nhân 100. Ta tính được $(10-10)\\times 100:10=0$.",
               "checks": [
                 {
                   "expr": "(10-10)*100/10",
@@ -445,7 +445,7 @@ export const lop05: GradeBook = {
             {
               "prompt": "Máy đoán đúng 21 lần trong 25 lần. Tỉ lệ sai là bao nhiêu phần trăm? Nhập số.",
               "answer": "Kết quả là 16 %.",
-              "why": "Chia số sai cho tổng số lần rồi nhân 100. Ta tính được (25-21) × 100 ÷ 25 = 16.",
+              "why": "Chia số sai cho tổng số lần rồi nhân 100. Ta tính được $(25-21)\\times 100:25=16$.",
               "checks": [
                 {
                   "expr": "(25-21)*100/25",
@@ -464,7 +464,7 @@ export const lop05: GradeBook = {
             {
               "prompt": "Máy đoán đúng 60 lần trong 80 lần. Tỉ lệ sai là bao nhiêu phần trăm? Nhập số.",
               "answer": "Kết quả là 25 %.",
-              "why": "Chia số sai cho tổng số lần rồi nhân 100. Ta tính được (80-60) × 100 ÷ 80 = 25.",
+              "why": "Chia số sai cho tổng số lần rồi nhân 100. Ta tính được $(80-60)\\times 100:80=25$.",
               "checks": [
                 {
                   "expr": "(80-60)*100/80",
@@ -1311,7 +1311,7 @@ export const lop05: GradeBook = {
                   "why": "Giá gốc gồm phần được giảm và phần phải trả. Hai phần cộng lại bằng 100% giá gốc."
                 },
                 {
-                  "claim": "Ta tính được $150\\times (100-20)\\div 100=120$.",
+                  "claim": "Ta tính được $150\\times (100-20):100=120$.",
                   "why": "Tìm phần trăm còn phải trả rồi nhân với giá gốc."
                 }
               ],
@@ -1328,7 +1328,7 @@ export const lop05: GradeBook = {
             {
               "prompt": "Ba lô giá 80 nghìn đồng, giảm 10%. Phải trả bao nhiêu nghìn đồng?",
               "answer": "Kết quả là 72 nghìn đồng.",
-              "why": "Tìm phần trăm còn phải trả rồi nhân với giá gốc. Ta tính được $80\\times (100-10)\\div 100=72$.",
+              "why": "Tìm phần trăm còn phải trả rồi nhân với giá gốc. Ta tính được $80\\times (100-10):100=72$.",
               "checks": [
                 {
                   "expr": "80*(100-10)/100",
@@ -1347,7 +1347,7 @@ export const lop05: GradeBook = {
             {
               "prompt": "Ba lô giá 120 nghìn đồng, giảm 25%. Phải trả bao nhiêu nghìn đồng?",
               "answer": "Kết quả là 90 nghìn đồng.",
-              "why": "Tìm phần trăm còn phải trả rồi nhân với giá gốc. Ta tính được $120\\times (100-25)\\div 100=90$.",
+              "why": "Tìm phần trăm còn phải trả rồi nhân với giá gốc. Ta tính được $120\\times (100-25):100=90$.",
               "checks": [
                 {
                   "expr": "120*(100-25)/100",
@@ -1366,7 +1366,7 @@ export const lop05: GradeBook = {
             {
               "prompt": "Ba lô giá 350 nghìn đồng, giảm 16%. Phải trả bao nhiêu nghìn đồng?",
               "answer": "Kết quả là 294 nghìn đồng.",
-              "why": "Tìm phần trăm còn phải trả rồi nhân với giá gốc. Ta tính được $350\\times (100-16)\\div 100=294$.",
+              "why": "Tìm phần trăm còn phải trả rồi nhân với giá gốc. Ta tính được $350\\times (100-16):100=294$.",
               "checks": [
                 {
                   "expr": "350*(100-16)/100",
@@ -1399,7 +1399,7 @@ export const lop05: GradeBook = {
                   "why": "Chia khoản chi cho tổng quỹ dương rồi nhân với 100 để biểu diễn theo phần trăm."
                 },
                 {
-                  "claim": "Ta tính được $30\\div 120\\times 100=25$.",
+                  "claim": "Ta tính được $30:120\\times 100=25$.",
                   "why": "Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100."
                 }
               ],
@@ -1416,7 +1416,7 @@ export const lop05: GradeBook = {
             {
               "prompt": "Chi 20 nghìn đồng mua giấy từ quỹ 100 nghìn đồng. Tiền giấy chiếm bao nhiêu phần trăm quỹ ban đầu?",
               "answer": "Kết quả là 20 phần trăm.",
-              "why": "Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100. Ta tính được $20\\div 100\\times 100=20$.",
+              "why": "Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100. Ta tính được $20:100\\times 100=20$.",
               "checks": [
                 {
                   "expr": "20/100*100",
@@ -1435,7 +1435,7 @@ export const lop05: GradeBook = {
             {
               "prompt": "Chi 45 nghìn đồng mua giấy từ quỹ 150 nghìn đồng. Tiền giấy chiếm bao nhiêu phần trăm quỹ ban đầu?",
               "answer": "Kết quả là 30 phần trăm.",
-              "why": "Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100. Ta tính được $45\\div 150\\times 100=30$.",
+              "why": "Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100. Ta tính được $45:150\\times 100=30$.",
               "checks": [
                 {
                   "expr": "45/150*100",
@@ -1454,7 +1454,7 @@ export const lop05: GradeBook = {
             {
               "prompt": "Chi 72 nghìn đồng mua giấy từ quỹ 160 nghìn đồng. Tiền giấy chiếm bao nhiêu phần trăm quỹ ban đầu?",
               "answer": "Kết quả là 45 phần trăm.",
-              "why": "Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100. Ta tính được $72\\div 160\\times 100=45$.",
+              "why": "Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100. Ta tính được $72:160\\times 100=45$.",
               "checks": [
                 {
                   "expr": "72/160*100",

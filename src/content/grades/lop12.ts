@@ -930,7 +930,7 @@ export const lop12: GradeBook = {
           "summary": "Mẫu ghép nhóm có các mút nhóm $a_1<a_2<\\cdots<a_{k+1}$. Khoảng biến thiên là $R=a_{k+1}-a_1$. Tứ phân vị tính bằng nội suy trong nhóm chứa mốc: $Q_1=a+\\frac{\\frac{n}{4}-N}{n_i}h$ và $Q_3=a+\\frac{\\frac{3n}{4}-N}{n_i}h$, với $a$ là mút trái của nhóm, $N$ là tần số tích lũy trước nhóm, $n_i$ là tần số nhóm và $h$ là độ dài nhóm.",
           "examples": [
             {
-              "prompt": "Ba nhóm $[0;10)$, $[10;20)$, $[20;30)$ có tần số $2, 3, 5$. Tính $R$, $Q_1$ và $Q_3$.",
+              "prompt": "Ba nhóm $[0;10)$, $[10;20)$, $[20;30)$ có tần số $2;\\ 3;\\ 5$. Tính $R$, $Q_1$ và $Q_3$.",
               "steps": [
                 {
                   "claim": "Khoảng biến thiên $R=a_{k+1}-a_1=30-0=30$.",
@@ -1007,7 +1007,7 @@ export const lop12: GradeBook = {
           "summary": "Với giá trị đại diện $c_i$ và tần số $n_i$, số trung bình là $\\bar x=\\frac{1}{n}\\sum n_i c_i$. Phương sai là $\\frac{1}{n}\\sum n_i(c_i-\\bar x)^2$. Độ lệch chuẩn là căn không âm của phương sai.",
           "examples": [
             {
-              "prompt": "Cùng ba nhóm $[0;10)$, $[10;20)$, $[20;30)$, tần số $2, 3, 5$ và giá trị đại diện $5, 15, 25$. Tính số trung bình, phương sai và độ lệch chuẩn.",
+              "prompt": "Cùng ba nhóm $[0;10)$, $[10;20)$, $[20;30)$, tần số $2;\\ 3;\\ 5$ và giá trị đại diện $5;\\ 15;\\ 25$. Tính số trung bình, phương sai và độ lệch chuẩn.",
               "steps": [
                 {
                   "claim": "Số trung bình bằng $\\frac{2\\cdot 5+3\\cdot 15+5\\cdot 25}{10}=18$.",
@@ -1078,18 +1078,18 @@ export const lop12: GradeBook = {
           "id": "hoc-may-12",
           "title": "Một bước giảm theo đạo hàm",
           "titleEn": "One gradient descent step",
-          "summary": "Xét hàm mất mát L(w) = (w − c)². Với tốc độ học 1/4, cập nhật bằng cách trừ một phần tư đạo hàm tại w.",
+          "summary": "Xét hàm mất mát $L(w)=(w-c)^2$. Với tốc độ học $\\frac{1}{4}$, cập nhật bằng cách trừ một phần tư đạo hàm tại $w$.",
           "dataNote": "Thử trên mô phỏng với bộ số riêng. Đổi tốc độ học và tìm bước có lỗi xác thực thấp nhất trong ví dụ mô phỏng.",
           "examples": [
             {
-              "prompt": "Ban đầu w = 10 và c = 2. Sau một bước, w mới bằng bao nhiêu?",
+              "prompt": "Ban đầu $w=10$ và $c=2$. Sau một bước, $w$ mới bằng bao nhiêu?",
               "steps": [
                 {
-                  "claim": "Đạo hàm bằng 2 × (10 − 2) = 16.",
-                  "why": "Tính đạo hàm tại điểm hiện tại bằng 2(w − c)."
+                  "claim": "Đạo hàm bằng $2\\cdot (10-2)=16$.",
+                  "why": "Tính đạo hàm tại điểm hiện tại bằng $2(w-c)$."
                 },
                 {
-                  "claim": "Ta tính được 10-2 × (10-2) ÷ 4 = 6.",
+                  "claim": "Ta tính được $10-2\\cdot (10-2):4=6$.",
                   "why": "Trừ một phần tư đạo hàm để đi về phía cực tiểu."
                 }
               ],
@@ -1104,9 +1104,9 @@ export const lop12: GradeBook = {
           ],
           "drills": [
             {
-              "prompt": "Ban đầu w = 6 và c = 0. Sau một bước, w mới bằng bao nhiêu?",
+              "prompt": "Ban đầu $w=6$ và $c=0$. Sau một bước, $w$ mới bằng bao nhiêu?",
               "answer": "Kết quả là 3.",
-              "why": "Trừ một phần tư đạo hàm để đi về phía cực tiểu. Ta tính được 6-2 × (6-0) ÷ 4 = 3.",
+              "why": "Trừ một phần tư đạo hàm để đi về phía cực tiểu. Ta tính được $6-2\\cdot (6-0):4=3$.",
               "checks": [
                 {
                   "expr": "6-2*(6-0)/4",
@@ -1115,7 +1115,7 @@ export const lop12: GradeBook = {
               ],
               "stars": 1,
               "hints": [
-                "Tính đạo hàm tại điểm hiện tại bằng 2(w − c)."
+                "Tính đạo hàm tại điểm hiện tại bằng $2(w-c)$."
               ],
               "ask": {
                 "kind": "number",
@@ -1123,9 +1123,9 @@ export const lop12: GradeBook = {
               }
             },
             {
-              "prompt": "Ban đầu w = 2 và c = 8. Sau một bước, w mới bằng bao nhiêu?",
+              "prompt": "Ban đầu $w=2$ và $c=8$. Sau một bước, $w$ mới bằng bao nhiêu?",
               "answer": "Kết quả là 5.",
-              "why": "Trừ một phần tư đạo hàm để đi về phía cực tiểu. Ta tính được 2-2 × (2-8) ÷ 4 = 5.",
+              "why": "Trừ một phần tư đạo hàm để đi về phía cực tiểu. Ta tính được $2-2\\cdot (2-8):4=5$.",
               "checks": [
                 {
                   "expr": "2-2*(2-8)/4",
@@ -1134,7 +1134,7 @@ export const lop12: GradeBook = {
               ],
               "stars": 2,
               "hints": [
-                "Tính đạo hàm tại điểm hiện tại bằng 2(w − c)."
+                "Tính đạo hàm tại điểm hiện tại bằng $2(w-c)$."
               ],
               "ask": {
                 "kind": "number",
@@ -1142,9 +1142,9 @@ export const lop12: GradeBook = {
               }
             },
             {
-              "prompt": "Ban đầu w = -6 và c = 4. Sau một bước, w mới bằng bao nhiêu?",
+              "prompt": "Ban đầu $w=-6$ và $c=4$. Sau một bước, $w$ mới bằng bao nhiêu?",
               "answer": "Kết quả là -1.",
-              "why": "Trừ một phần tư đạo hàm để đi về phía cực tiểu. Ta tính được -6-2 × (-6-4) ÷ 4 = -1.",
+              "why": "Trừ một phần tư đạo hàm để đi về phía cực tiểu. Ta tính được $-6-2\\cdot (-6-4):4=-1$.",
               "checks": [
                 {
                   "expr": "-6-2*(-6-4)/4",
@@ -1153,7 +1153,7 @@ export const lop12: GradeBook = {
               ],
               "stars": 3,
               "hints": [
-                "Tính đạo hàm tại điểm hiện tại bằng 2(w − c)."
+                "Tính đạo hàm tại điểm hiện tại bằng $2(w-c)$."
               ],
               "ask": {
                 "kind": "number",
@@ -1172,22 +1172,22 @@ export const lop12: GradeBook = {
         {
           "id": "z-test",
           "title": "Kiểm định z",
-          "summary": "Kiểm định $z$ so sánh trung bình mẫu với một giá trị giả định $\\mu_0$ khi đã biết độ lệch chuẩn tổng thể $\\sigma$, hoặc khi mẫu lớn. Thống kê là $z=\\frac{\\bar x-\\mu_0}{\\sigma/\\sqrt n}$. Với mức ý nghĩa $\\alpha=5\\%$ hai phía, ngưỡng là $1,96$.",
+          "summary": "Kiểm định $z$ so sánh trung bình mẫu với một giá trị giả định $\\mu_0$ khi đã biết độ lệch chuẩn tổng thể $\\sigma$, hoặc khi mẫu lớn. Thống kê là $z=(\\bar x-\\mu_0):\\frac{\\sigma}{\\sqrt n}$. Với mức ý nghĩa $\\alpha=5\\%$ hai phía, ngưỡng là $1{,}96$.",
           "examples": [
             {
-              "prompt": "Mẫu $n=36$ có trung bình $\\bar x=7,5$. Giả thuyết $H_0$: $\\mu_0=8$ và $\\sigma=1$. Kiểm định ở mức $5\\%$.",
+              "prompt": "Mẫu $n=36$ có trung bình $\\bar x=7{,}5$. Giả thuyết $H_0$: $\\mu_0=8$ và $\\sigma=1$. Kiểm định ở mức $5\\%$.",
               "steps": [
                 {
-                  "claim": "Sai số chuẩn bằng $\\sigma/\\sqrt n=1/6$.",
+                  "claim": "Sai số chuẩn bằng $\\frac{\\sigma}{\\sqrt n}=\\frac{1}{6}$.",
                   "why": "Sai số chuẩn đo độ dao động của trung bình mẫu, nhỏ hơn độ lệch chuẩn của từng quan sát."
                 },
                 {
-                  "claim": "Thống kê $z=(7,5-8)/(1/6)=-3$.",
+                  "claim": "Thống kê $z=(7{,}5-8):\\frac{1}{6}=-3$.",
                   "why": "Tử là khoảng cách từ trung bình mẫu tới giá trị giả định, mẫu là sai số chuẩn."
                 },
                 {
-                  "claim": "Vì $|z|=3>1,96$ nên bác bỏ $H_0$ ở mức $5\\%$.",
-                  "why": "Ngưỡng hai phía $1,96$ ứng với $5\\%$. Giá trị tuyệt đối vượt ngưỡng thì kết luận có khác biệt."
+                  "claim": "Vì $|z|=3>1{,}96$ nên bác bỏ $H_0$ ở mức $5\\%$.",
+                  "why": "Ngưỡng hai phía $1{,}96$ ứng với $5\\%$. Giá trị tuyệt đối vượt ngưỡng thì kết luận có khác biệt."
                 }
               ],
               "ket": "Trung bình khác $8$ ở mức ý nghĩa $5\\%$.",
@@ -1209,7 +1209,7 @@ export const lop12: GradeBook = {
                   "expect": "2"
                 }
               ],
-              "why": "Sai số chuẩn bằng $7/7=1$, tử bằng $2$, nên thống kê $z$ bằng $2$."
+              "why": "Sai số chuẩn bằng $\\frac{7}{7}=1$, tử bằng $2$, nên thống kê $z$ bằng $2$."
             },
             {
               "prompt": "Mẫu $n=100$ có $\\sigma=10$. Sai số chuẩn bằng bao nhiêu?",
@@ -1224,7 +1224,7 @@ export const lop12: GradeBook = {
             },
             {
               "prompt": "Mẫu $n=64$ có $\\bar x=48$, $\\mu_0=50$ và $\\sigma=8$. Tính $z$ và cho biết có bác bỏ $H_0$ ở mức $5\\%$ không.",
-              "answer": "Ta có $z=-2$ nên bác bỏ $H_0$ vì $|z|>1,96$.",
+              "answer": "Ta có $z=-2$ nên bác bỏ $H_0$ vì $|z|>1{,}96$.",
               "checks": [
                 {
                   "expr": "(48-50)/(8/sqrt(64))",
@@ -1235,7 +1235,7 @@ export const lop12: GradeBook = {
                   "expect": "2"
                 }
               ],
-              "why": "Sai số chuẩn bằng $8/8=1$. Giá trị tuyệt đối $2$ vượt ngưỡng $1,96$ nên bác bỏ.",
+              "why": "Sai số chuẩn bằng $\\frac{8}{8}=1$. Giá trị tuyệt đối $2$ vượt ngưỡng $1{,}96$ nên bác bỏ.",
               "stars": 2
             }
           ],
@@ -1250,7 +1250,7 @@ export const lop12: GradeBook = {
         {
           "id": "t-test",
           "title": "Kiểm định t",
-          "summary": "Kiểm định $t$ dùng khi chưa biết độ lệch chuẩn tổng thể và mẫu nhỏ. Thống kê là $t=\\frac{\\bar x-\\mu_0}{s/\\sqrt n}$ với $s$ là độ lệch chuẩn mẫu và bậc tự do $df=n-1$. So sánh $|t|$ với giá trị tới hạn $t_{\\alpha/2,\\,df}$.",
+          "summary": "Kiểm định $t$ dùng khi chưa biết độ lệch chuẩn tổng thể và mẫu nhỏ. Thống kê là $t=(\\bar x-\\mu_0):\\frac{s}{\\sqrt n}$ với $s$ là độ lệch chuẩn mẫu và bậc tự do $df=n-1$. So sánh $|t|$ với giá trị tới hạn $t_{\\alpha/2;\\,df}$.",
           "examples": [
             {
               "prompt": "Mẫu $n=16$ có $\\bar x=52$ và $s=4$. Giả thuyết $H_0$: $\\mu_0=50$. Kiểm định hai phía ở mức $5\\%$.",
@@ -1260,12 +1260,12 @@ export const lop12: GradeBook = {
                   "why": "Bậc tự do là số quan sát trừ một, vì đã dùng dữ liệu để tính trung bình mẫu."
                 },
                 {
-                  "claim": "Thống kê $t=(52-50)/(4/\\sqrt{16})=2$.",
-                  "why": "Sai số chuẩn bằng $4/4=1$, tử bằng $2$, nên thống kê $t$ bằng $2$."
+                  "claim": "Thống kê $t=(52-50):\\frac{4}{\\sqrt{16}}=2$.",
+                  "why": "Sai số chuẩn bằng $\\frac{4}{4}=1$, tử bằng $2$, nên thống kê $t$ bằng $2$."
                 },
                 {
-                  "claim": "Giá trị tới hạn $t_{0,025;\\,15}=2,131$. Vì $2<2,131$ nên chưa bác bỏ $H_0$.",
-                  "why": "Với mẫu nhỏ, ngưỡng tới hạn lớn hơn $1,96$. Chưa đủ bằng chứng để kết luận trung bình khác $50$."
+                  "claim": "Giá trị tới hạn $t_{0{,}025;\\,15}=2{,}131$. Vì $2<2{,}131$ nên chưa bác bỏ $H_0$.",
+                  "why": "Với mẫu nhỏ, ngưỡng tới hạn lớn hơn $1{,}96$. Chưa đủ bằng chứng để kết luận trung bình khác $50$."
                 }
               ],
               "ket": "Chưa bác bỏ $H_0$ ở mức ý nghĩa $5\\%$.",
@@ -1283,7 +1283,7 @@ export const lop12: GradeBook = {
           ],
           "drills": [
             {
-              "prompt": "Mẫu $n=25$ có $\\bar x=10,6$, $\\mu_0=10$ và $s=3$. Tính $t$.",
+              "prompt": "Mẫu $n=25$ có $\\bar x=10{,}6$, $\\mu_0=10$ và $s=3$. Tính $t$.",
               "answer": "Ta có $t=1$.",
               "checks": [
                 {
@@ -1291,7 +1291,7 @@ export const lop12: GradeBook = {
                   "expect": "1"
                 }
               ],
-              "why": "Sai số chuẩn bằng $3/5$. Tử bằng $0,6$, nên thương bằng đúng $1$."
+              "why": "Sai số chuẩn bằng $\\frac{3}{5}$. Tử bằng $0{,}6$, nên thương bằng đúng $1$."
             },
             {
               "prompt": "Mẫu có $n=25$. Bậc tự do của kiểm định $t$ bằng bao nhiêu?",
@@ -1305,8 +1305,8 @@ export const lop12: GradeBook = {
               "why": "Bậc tự do bằng cỡ mẫu trừ một. Giá trị này quyết định cột tra bảng tới hạn."
             },
             {
-              "prompt": "Một kiểm định cho $t=2,5$ với $df=20$; giá trị tới hạn hai phía ở $5\\%$ là $2,086$. Kết luận thế nào?",
-              "answer": "Bác bỏ $H_0$ vì $2,5>2,086$.",
+              "prompt": "Một kiểm định cho $t=2{,}5$ với $df=20$; giá trị tới hạn hai phía ở $5\\%$ là $2{,}086$. Kết luận thế nào?",
+              "answer": "Bác bỏ $H_0$ vì $2{,}5>2{,}086$.",
               "checks": [
                 {
                   "expr": "Abs(-5/2)",
@@ -1325,7 +1325,7 @@ export const lop12: GradeBook = {
           "figure": undefined,
           "topicId": "thong-ke",
           "whyTrue": "Khi phương sai tổng thể chưa biết, ta thay bằng phương sai mẫu, nên thống kê dao động rộng hơn. Phân phối $t$ có đuôi dày hơn phân phối chuẩn và tiến về chuẩn khi bậc tự do tăng.",
-          "pitfalls": "Tra bảng $t$ với bậc tự do sai, hoặc dùng ngưỡng $1,96$ của phân phối chuẩn cho mẫu nhỏ. Bậc tự do phải là $n-1$ với kiểm định một mẫu.",
+          "pitfalls": "Tra bảng $t$ với bậc tự do sai, hoặc dùng ngưỡng $1{,}96$ của phân phối chuẩn cho mẫu nhỏ. Bậc tự do phải là $n-1$ với kiểm định một mẫu.",
           "dataNote": undefined,
           "widget": undefined
         },
@@ -1338,7 +1338,7 @@ export const lop12: GradeBook = {
               "prompt": "Hai mẫu có $n_1=10$, $s_1^2=9$ và $n_2=13$, $s_2^2=3$. Kiểm định hai phương sai bằng nhau ở mức $5\\%$.",
               "steps": [
                 {
-                  "claim": "Tỉ số $F=9/3=3$.",
+                  "claim": "Tỉ số $F=\\frac{9}{3}=3$.",
                   "why": "Đặt phương sai lớn hơn ở tử để $Fge 1$. Tỉ số càng xa $1$ thì hai phương sai càng khác nhau."
                 },
                 {
@@ -1346,7 +1346,7 @@ export const lop12: GradeBook = {
                   "why": "Mỗi bậc tự do bằng cỡ mẫu tương ứng trừ một. Cần cả hai để tra bảng $F$."
                 },
                 {
-                  "claim": "Giá trị tới hạn $F_{0,05;\\,9;\\,12}=2,80$. Vì $3>2,80$ nên bác bỏ $H_0$.",
+                  "claim": "Giá trị tới hạn $F_{0{,}05;\\,9;\\,12}=2{,}80$. Vì $3>2{,}80$ nên bác bỏ $H_0$.",
                   "why": "Thống kê vượt ngưỡng tới hạn thì kết luận hai phương sai khác nhau có ý nghĩa."
                 }
               ],
@@ -1652,7 +1652,7 @@ export const lop12: GradeBook = {
                   "why": "Đếm số thư có từ khóa riêng trong mỗi nhóm."
                 },
                 {
-                  "claim": "Ta tính được 100 × 8 × 20 ÷ (8 × 20+80) = 200/3.",
+                  "claim": "Ta tính được $100\\cdot 8\\cdot 20:(8\\cdot 20+80)=\\frac{200}{3}$.",
                   "why": "Chia số thư rác khớp cho tổng số thư khớp dương. Nhân cả tử và mẫu với 10 để bỏ số thập phân."
                 }
               ],
@@ -1669,7 +1669,7 @@ export const lop12: GradeBook = {
             {
               "prompt": "Có 10 thư rác và 80 thư thường. Đúng 80% thư rác và 10% thư thường có từ khóa. Chọn đều một thư trong nhóm có từ khóa. Xác suất là thư rác bằng bao nhiêu phần trăm? Nhập số.",
               "answer": "Kết quả là 50 %.",
-              "why": "Chia số thư rác khớp cho tổng số thư khớp dương. Nhân cả tử và mẫu với 10 để bỏ số thập phân. Ta tính được 100 × 8 × 10 ÷ (8 × 10+80) = 50.",
+              "why": "Chia số thư rác khớp cho tổng số thư khớp dương. Nhân cả tử và mẫu với 10 để bỏ số thập phân. Ta tính được $100\\cdot 8\\cdot 10:(8\\cdot 10+80)=50$.",
               "checks": [
                 {
                   "expr": "100*8*10/(8*10+80)",
@@ -1688,7 +1688,7 @@ export const lop12: GradeBook = {
             {
               "prompt": "Có 15 thư rác và 40 thư thường. Đúng 80% thư rác và 10% thư thường có từ khóa. Chọn đều một thư trong nhóm có từ khóa. Xác suất là thư rác bằng bao nhiêu phần trăm? Nhập số.",
               "answer": "Kết quả là 75 %.",
-              "why": "Chia số thư rác khớp cho tổng số thư khớp dương. Nhân cả tử và mẫu với 10 để bỏ số thập phân. Ta tính được 100 × 8 × 15 ÷ (8 × 15+40) = 75.",
+              "why": "Chia số thư rác khớp cho tổng số thư khớp dương. Nhân cả tử và mẫu với 10 để bỏ số thập phân. Ta tính được $100\\cdot 8\\cdot 15:(8\\cdot 15+40)=75$.",
               "checks": [
                 {
                   "expr": "100*8*15/(8*15+40)",
@@ -1707,7 +1707,7 @@ export const lop12: GradeBook = {
             {
               "prompt": "Có 5 thư rác và 160 thư thường. Đúng 80% thư rác và 10% thư thường có từ khóa. Chọn đều một thư trong nhóm có từ khóa. Xác suất là thư rác bằng bao nhiêu phần trăm? Nhập số.",
               "answer": "Kết quả là 20 %.",
-              "why": "Chia số thư rác khớp cho tổng số thư khớp dương. Nhân cả tử và mẫu với 10 để bỏ số thập phân. Ta tính được 100 × 8 × 5 ÷ (8 × 5+160) = 20.",
+              "why": "Chia số thư rác khớp cho tổng số thư khớp dương. Nhân cả tử và mẫu với 10 để bỏ số thập phân. Ta tính được $100\\cdot 8\\cdot 5:(8\\cdot 5+160)=20$.",
               "checks": [
                 {
                   "expr": "100*8*5/(8*5+160)",
