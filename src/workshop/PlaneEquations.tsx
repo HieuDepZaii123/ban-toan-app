@@ -93,13 +93,22 @@ function Plot({ objs, hot, label }: { objs: Shape[]; hot: Shape[]; label: string
       );
     }
     const parts = samples(o, span).map((pts) => pts.filter((p) => p.x >= x0 - span && p.x <= x1 + span && p.y >= y0 - span && p.y <= y1 + span).map(P));
-    const tag = parts[0]?.[Math.floor((parts[0]?.length ?? 0) * 0.12)];
+    // Chỗ đặt tên: góc trên trái của elip, đường tròn; cạnh đỉnh của hypebol; điểm (p/2; p) của parabol.
+    const spot: V2 =
+      o.kind === "circle" ? { x: o.c.x - o.R * 0.75, y: o.c.y + o.R * 0.75 }
+      : o.kind === "ellipse" ? { x: o.c.x - o.a * 0.75, y: o.c.y + o.b * 0.75 }
+      : o.kind === "hyperbola" ? (o.axis === "x" ? { x: o.c.x + o.a, y: o.c.y } : { x: o.c.x, y: o.c.y + o.a })
+      : o.kind === "parabola" ? (o.axis === "x" ? { x: o.c.x + o.p / 2, y: o.c.y + Math.abs(o.p) } : { x: o.c.x + Math.abs(o.p), y: o.c.y + o.p / 2 })
+      : o.p;
+    const at = P(spot);
+    const dx = o.kind === "hyperbola" && o.axis === "x" ? 8 : o.kind === "circle" || o.kind === "ellipse" ? -30 : 8;
+    const tag = { x: Math.min(W - 34, Math.max(4, at.x + dx)), y: Math.min(H - 6, Math.max(14, at.y + (o.kind === "hyperbola" ? 16 : -6))) };
     return (
       <g key={`c${o.name}${isHot}${i}`}>
         {parts.map((pts, j) => (
           <polyline key={j} points={pts.map((p) => `${p.x},${p.y}`).join(" ")} className="eq-curve" style={{ stroke: color }} />
         ))}
-        {tag ? <text x={tag.x + 6} y={tag.y - 6} className="solid-plane-name" style={{ fill: color }}>({o.name})</text> : null}
+        <text x={tag.x} y={tag.y} className="solid-plane-name" style={{ fill: color }}>({o.name})</text>
       </g>
     );
   };

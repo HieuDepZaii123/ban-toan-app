@@ -88,16 +88,18 @@ function classify(name: string, eq: Poly, src: string): { obj: Shape; steps: str
       return { obj: { kind: "circle", name, c, R: Math.sqrt(R2), q }, steps };
     }
     const X = K / q.A, Y = K / q.B;
+    const canon = Math.abs(c.x) < EPS && Math.abs(c.y) < EPS && Math.abs(K - 1) < 1e-9;
+    const how = (what: string) => (canon ? `Phương trình đã ở dạng chính tắc của ${what}.` : `Nhóm bình phương${Math.abs(K - 1) < 1e-9 ? "" : ` rồi chia hai vế cho $${tn(K)}$`} được dạng chính tắc của ${what}.`);
     if (X > EPS && Y > EPS) {
-      steps.push(`Nhóm bình phương rồi chia hai vế cho $${tn(K)}$ được dạng chính tắc của elip.`);
+      steps.push(how("elip"));
       return { obj: { kind: "ellipse", name, c, a: Math.sqrt(X), b: Math.sqrt(Y), q }, steps };
     }
     if (X > EPS && Y < -EPS) {
-      steps.push(`Nhóm bình phương rồi chia hai vế cho $${tn(K)}$ được dạng chính tắc của hypebol.`);
+      steps.push(how("hypebol"));
       return { obj: { kind: "hyperbola", name, c, a: Math.sqrt(X), b: Math.sqrt(-Y), axis: "x", q }, steps };
     }
     if (X < -EPS && Y > EPS) {
-      steps.push(`Nhóm bình phương rồi chia hai vế cho $${tn(K)}$ được dạng chính tắc của hypebol.`);
+      steps.push(how("hypebol"));
       return { obj: { kind: "hyperbola", name, c, a: Math.sqrt(Y), b: Math.sqrt(-X), axis: "y", q }, steps };
     }
     throw new Error(`"${src}" không biểu diễn một đường cong thật (vế phải sau khi nhóm bình phương không phù hợp).`);
