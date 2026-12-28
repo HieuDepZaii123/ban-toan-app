@@ -336,4 +336,44 @@ export const EXPLAIN_LOP1_9_EXTRA: Record<string, Explain> = {
     why: R`Độ cao cột giúp so sánh, hướng đoạn thẳng cho thấy xu hướng, góc hình quạt cho thấy tỉ lệ trong tổng. Chọn đúng biểu đồ thì điều muốn nói hiện ra rõ và ít gây hiểu nhầm.`,
     pit: R`Chọn biểu đồ theo vẻ đẹp thay vì mục đích, chẳng hạn dùng hình quạt cho số liệu theo thời gian, hoặc nối đoạn thẳng giữa các nhóm rời rạc, vì đoạn nối khi đó không có ý nghĩa.`,
   },
+  "doi-dinh": {
+    why: R`Hai góc đối đỉnh cùng kề bù với một góc thứ ba. Cả hai đều bằng $180^\circ$ trừ đi góc đó, nên chúng bằng nhau.`,
+    pit: R`Gọi hai góc bằng nhau có chung đỉnh là đối đỉnh. Các cạnh phải làm thành hai cặp tia đối nhau thì mới là góc đối đỉnh.`,
+  },
+  "song-song-7": {
+    why: R`Qua một điểm nằm ngoài một đường thẳng chỉ có đúng một đường thẳng song song với đường thẳng đó. Vì chỉ có một đường như vậy, góc mà nó tạo với cát tuyến bị cố định và bằng đúng góc so le trong.`,
+    pit: R`Dùng tính chất góc so le trong bằng nhau khi chưa biết hai đường thẳng song song. Tính chất ấy chỉ đúng sau khi đã có song song.`,
+  },
+  "luy-thua-huu-ti": {
+    why: R`Lũy thừa là phép nhân lặp, nên nhân hai lũy thừa cùng cơ số là cộng số lượng thừa số, tức cộng số mũ. Chia thì bớt thừa số, tức trừ số mũ.`,
+    pit: R`Nhân số mũ khi nhân hai lũy thừa cùng cơ số. Với $2^3\cdot2^2$ là cộng số mũ được $2^5$, không phải $2^6$.`,
+  },
+  "chia-ti-le": {
+    why: R`Các phần tỉ lệ với $a$, $b$, $c$ nghĩa là chúng bằng $ka$, $kb$, $kc$ với cùng một hệ số $k$. Cộng lại được $k(a+b+c)$ bằng tổng, từ đó tìm được $k$.`,
+    pit: R`Lấy tổng chia cho số các tỉ số mà không cộng các tỉ số. Phải chia cho $a+b+c$, tức tổng các phần.`,
+  },
+  "lap-pt": {
+    why: R`Phương trình là câu văn của đề bài được viết lại bằng kí hiệu. Mỗi mối quan hệ như tổng, hiệu, gấp mấy lần trở thành một phép tính trên ẩn, nên giải phương trình là giải đề bài.`,
+    pit: R`Giải xong phương trình rồi dừng. Còn phải đối chiếu điều kiện của ẩn và trả lời đúng đại lượng đề hỏi.`,
+  },
+  "thales": {
+    why: R`Chia cạnh $AB$ thành các đoạn bằng nhau rồi kẻ qua các điểm chia những đường thẳng song song với $BC$. Các đường này cũng chia cạnh $AC$ thành các đoạn bằng nhau, nên tỉ số số đoạn trên hai cạnh là như nhau.`,
+    pit: R`Lập hai tỉ số lệch nhau: một bên lấy đoạn trên so với cả cạnh, bên kia lấy đoạn trên so với đoạn dưới. Hai tỉ số phải được lập theo cùng một cách.`,
+  },
+  "duong-trung-binh": {
+    why: R`Vì $\frac{AM}{AB}=\frac{AN}{AC}=\frac{1}{2}$ nên theo định lí Thalès đảo, $MN$ song song với $BC$. Tam giác $AMN$ đồng dạng với tam giác $ABC$ theo tỉ số $\frac{1}{2}$, nên $MN$ bằng nửa $BC$.`,
+    pit: R`Nhầm đường trung bình với đường trung tuyến. Đường trung tuyến nối một đỉnh với trung điểm cạnh đối diện, đường trung bình nối hai trung điểm.`,
+  },
+  "phan-giac": {
+    why: R`Qua $B$ kẻ đường thẳng song song với $AD$, cắt đường thẳng $AC$ tại $E$. Tam giác $ABE$ cân tại $A$ nên $AE=AB$, và định lí Thalès cho $\frac{DB}{DC}=\frac{AE}{AC}=\frac{AB}{AC}$.`,
+    pit: R`Ghép sai cặp cạnh. Đoạn $DB$ đi với cạnh $AB$, đoạn $DC$ đi với cạnh $AC$.`,
+  },
+  "xs-ti-so": {
+    why: R`Các kết quả đồng khả năng chia đều toàn bộ khả năng, mỗi kết quả nhận một phần bằng nhau. Biến cố gồm bao nhiêu kết quả thì nhận bấy nhiêu phần.`,
+    pit: R`Quên kiểm tra các kết quả có đồng khả năng không. Một con xúc xắc bị lệch thì không dùng được công thức này.`,
+  },
+  "xs-thuc-nghiem-8": {
+    why: R`Mỗi lần thử có kết quả ngẫu nhiên, nhưng qua rất nhiều lần thử thì tỉ lệ xuất hiện của một biến cố ổn định dần. Giá trị mà tỉ lệ ấy tiến gần tới chính là xác suất của biến cố.`,
+    pit: R`Chờ đợi xác suất thực nghiệm bằng đúng xác suất lí thuyết. Hai số chỉ gần nhau, và gần hơn khi số lần thử lớn.`,
+  },
 };

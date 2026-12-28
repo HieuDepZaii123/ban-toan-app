@@ -468,6 +468,16 @@ export const applications: Record<string, [prompt:string, hint:string, why:strin
   "6/cong-tru-phan-so-6": ["Vòi A chảy một giờ được 1/3 bể, vòi B chảy một giờ được 1/6 bể. Mở cả hai vòi vào bể cạn thì mấy giờ đầy bể?","Tìm phần bể đầy thêm sau mỗi giờ","1/3 + 1/6 = 1/2, 1 : 1/2 = 2", 2],
   "6/nhan-chia-phan-so-6": ["Chai dầu có 3/4 lít. Mỗi lần dùng 1/16 lít. Dùng được mấy lần?","Nhân với phân số nghịch đảo","3/4 · 16 = 12", 12],
   "6/tinh-nhanh": ["Mua 15 quyển sổ, mỗi quyển 98 nghìn đồng. Hết mấy nghìn đồng?","Viết 98 = 100 − 2","1 500 − 30 = 1 470", 1470],
+  "7/doi-dinh": ["Hai lưỡi kéo mở ra một góc 35°. Góc kề bù với góc đó bằng mấy độ?","Hai góc kề bù có tổng 180°","180 − 35 = 145", 145],
+  "7/song-song-7": ["Hai mép đường song song. Một vạch sơn cắt mép thứ nhất tạo góc 72° ở phía trong lòng đường. Góc trong cùng phía ở mép kia bằng mấy độ?","Hai góc trong cùng phía bù nhau","180 − 72 = 108", 108],
+  "7/luy-thua-huu-ti": ["Tờ giấy dày 0,1 mm được gấp đôi 7 lần liên tiếp. Tập giấy dày mấy milimét?","Mỗi lần gấp, độ dày nhân với 2","0,1 · 2⁷ = 0,1 · 128 = 12,8", 12.8],
+  "7/chia-ti-le": ["Trộn xi măng, cát, đá theo tỉ lệ 1 : 3 : 5 được 45 kg hỗn hợp khô. Cần mấy ki-lô-gam đá?","Có tất cả 1 + 3 + 5 phần","45 : 9 · 5 = 25", 25],
+  "8/lap-pt": ["Đi bộ đến trường với vận tốc 5 km/h lâu hơn đạp xe 15 km/h là 20 phút. Nhà cách trường mấy ki-lô-mét?","Đổi 20 phút ra giờ","x/5 − x/15 = 1/3, 2x = 5, x = 2,5", 2.5],
+  "8/thales": ["Khung mái nhà hình tam giác ABC có thanh giằng MN song song với xà BC. AM = 1,2 m, MB = 1,8 m, AN = 1,4 m. NC dài mấy mét?","Lập tỉ lệ thức AM/MB = AN/NC","1,4 · 1,8 : 1,2 = 2,1", 2.1],
+  "8/duong-trung-binh": ["B và C ở hai bờ hồ. Từ điểm A trên bờ, đo được đoạn nối trung điểm của AB và AC dài 35 m. BC dài mấy mét?","Đoạn đo được là đường trung bình","2 · 35 = 70", 70],
+  "8/phan-giac": ["Vườn tam giác ABC có AB = 20 m, AC = 30 m, BC = 40 m. Lối đi AD là phân giác góc A, D nằm trên BC. BD dài mấy mét?","DB và DC tỉ lệ với AB và AC","40 · 20 : (20 + 30) = 16", 16],
+  "8/xs-ti-so": ["Vòng quay chia thành 12 phần bằng nhau, 3 phần có quà. Quay một lần, xác suất trúng quà bằng mấy phần trăm?","Đếm phần có quà trên tổng số phần","3/12 = 25%", 25],
+  "8/xs-thuc-nghiem-8": ["Gieo thử 200 hạt giống thì 184 hạt nảy mầm. Gieo 1 500 hạt cùng loại, ước lượng mấy hạt nảy mầm?","Tính tỉ lệ nảy mầm của đợt gieo thử","184/200 = 0,92; 0,92 · 1 500 = 1 380", 1380],
 };
 
 export function applicationFor(grade:number, id:string): GradeDrill | undefined {

@@ -3400,5 +3400,115 @@
   "ja": [
    "99円は、ほとんど 100円。100円として 計算して、多く 数えた 分を あとで 引こう。"
   ]
+ },
+ {
+  "ids": [
+   "doi-dinh"
+  ],
+  "fr": [
+   "Ouvre des ciseaux : quand les lames s’écartent, les poignées s’écartent d’autant. Les deux angles face à face sont toujours égaux."
+  ],
+  "ja": [
+   "はさみを開いてみよう。刃が開いた分だけ、持ち手も開く。向かい合う2つの角は、いつも同じ大きさだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "song-song-7"
+  ],
+  "fr": [
+   "Regarde une échelle : le montant coupe chaque barreau sous le même angle. C’est ce qui arrive quand les droites sont parallèles."
+  ],
+  "ja": [
+   "はしごを見てみよう。縦の棒は、どの段とも同じ角度で交わっている。段が平行だからだね。"
+  ]
+ },
+ {
+  "ids": [
+   "luy-thua-huu-ti"
+  ],
+  "fr": [
+   "Plie une feuille en deux, encore et encore. Le nombre de couches double à chaque pli : 2, 4, 8, 16. L’exposant compte les plis."
+  ],
+  "ja": [
+   "紙を半分に折ることをくり返そう。重なりは2、4、8、16枚とふえる。指数は、折った回数を数えているんだ。"
+  ]
+ },
+ {
+  "ids": [
+   "chia-ti-le"
+  ],
+  "fr": [
+   "Trois amis partagent des bonbons. Pour chaque bonbon du premier, le deuxième en prend deux et le troisième trois. Fais des tours jusqu’à la fin du paquet."
+  ],
+  "ja": [
+   "3人でお菓子を分けよう。1人目が1個、2人目が2個、3人目が3個で1周。なくなるまで何周できるかを数えればいいね。"
+  ]
+ },
+ {
+  "ids": [
+   "lap-pt"
+  ],
+  "fr": [
+   "Une équation, c’est une devinette écrite en maths. Donne un nom au nombre caché, puis traduis chaque phrase."
+  ],
+  "ja": [
+   "方程式は、数当てゲームを式で書いたもの。かくれた数に名前をつけて、文を1つずつ式に直そう。"
+  ]
+ },
+ {
+  "ids": [
+   "thales"
+  ],
+  "fr": [
+   "Pose une règle en biais sur les lignes de ton cahier. Les lignes, toutes à la même distance, coupent aussi la règle en morceaux égaux."
+  ],
+  "ja": [
+   "ノートの線の上に定規をななめに置こう。線の間隔が同じなら、定規もどこも同じ長さに区切られるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "duong-trung-binh"
+  ],
+  "fr": [
+   "Découpe un triangle en papier et rabats la pointe sur le côté du bas. Le pli passe par le milieu des deux autres côtés, et il est deux fois plus court."
+  ],
+  "ja": [
+   "紙の三角形の頂点を、下の辺に合わせて折ろう。折り目はほかの2辺の真ん中を通り、下の辺の半分の長さになるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "phan-giac"
+  ],
+  "fr": [
+   "Plie un triangle pour superposer deux côtés. Le pli coupe le troisième côté, et le morceau le plus long est près du côté le plus long."
+  ],
+  "ja": [
+   "三角形の2つの辺が重なるように折ろう。折り目は残りの辺を2つに分ける。長い辺の側のほうが、長く残るよ。"
+  ]
+ },
+ {
+  "ids": [
+   "xs-ti-so"
+  ],
+  "fr": [
+   "Une roue a des parts égales. Plus il y a de parts gagnantes, plus tu as de chances. Il suffit de compter ces parts et de les comparer au total."
+  ],
+  "ja": [
+   "同じ大きさに分けたルーレットを思いうかべよう。当たりが多いほど当たりやすい。当たりの数と全体の数を比べればいいね。"
+  ]
+ },
+ {
+  "ids": [
+   "xs-thuc-nghiem-8"
+  ],
+  "fr": [
+   "Lance une pièce dix fois : tu peux avoir sept faces. Lance-la mille fois : tu seras presque toujours près de la moitié."
+  ],
+  "ja": [
+   "硬貨を10回投げると、表が7回出ることもある。1000回投げると、たいてい半分くらいに近づくよ。"
+  ]
  }
 ]

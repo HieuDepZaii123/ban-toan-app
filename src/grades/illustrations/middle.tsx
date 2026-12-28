@@ -349,4 +349,36 @@ export const middle: Scenes = {
   "6/tinh-nhanh": ["Mười lăm quyển sổ, mỗi quyển giá 98 nghìn đồng, thiếu 2 nghìn là tròn 100.", ()=><>
     {picture("book",74,72,92)}{label(74,138,"15 quyển",teal)}{label(142,76,"×",ink,24)}
     {box(166,58,150,38,mint)}{box(316,58,14,38,peach,rust)}{label(241,77,"98 nghìn",teal)}{label(300,118,"thiếu 2",rust,16)}{label(248,146,"tròn 100 nghìn",ink,17)}</>],
+  "7/doi-dinh": ["Hai lưỡi kéo bắt chéo nhau, góc mở 35 độ, góc kề bù cần tìm.", ()=><>
+    {line(65.6,51.9,294.4,124.1,teal,6)}{line(65.6,124.1,294.4,51.9,blue,6)}{dot(180,88,7,gold,ink)}
+    {label(262,88,"35°",rust,20)}{label(180,46,"?",rust,24)}</>],
+  "7/song-song-7": ["Hai mép đường song song bị một vạch sơn cắt. Góc phía trong ở mép trên là 72 độ, góc trong cùng phía ở mép dưới cần tìm.", ()=><>
+    {line(30,45,330,45,ink,4)}{line(30,130,330,130,ink,4)}{line(156.3,160,203.3,15,gold,6)}
+    {label(162,64,"72°",rust,19)}{label(144,112,"?",rust,24)}{label(275,88,"Lòng đường",guide,16)}</>],
+  "7/luy-thua-huu-ti": ["Tờ giấy dày 0,1 mm được gấp đôi 7 lần.", ()=>flow("0,1 mm","× 2","? mm",["Tờ giấy","Gấp 7 lần","Độ dày"])],
+  "7/chia-ti-le": ["Hỗn hợp 45 kg gồm 1 phần xi măng, 3 phần cát và 5 phần đá bằng nhau.", ()=><>
+    {span(36,324,46,"45 kg")}{repeat(9,i=>box(36+32*i,64,32,40,i<1 ? sky : i<4 ? gold : mint,ink))}
+    {label(56,124,"Xi măng",blue,15)}{label(140,124,"Cát",rust,17)}{label(244,124,"Đá: ? kg",teal,18)}</>],
+  "8/lap-pt": ["Cùng quãng đường từ nhà đến trường: đi bộ 5 km/h, đạp xe 15 km/h. Đi bộ lâu hơn 20 phút.", ()=><>
+    {picture("home",48,74,76)}{box(284,42,62,58,peach,rust)}{label(315,71,"Trường",rust,15)}
+    {arrow(94,56,274,56,teal)}{arrow(94,92,274,92,blue)}{label(184,38,"Đi bộ 5 km/h",teal,17)}{label(184,110,"Đạp xe 15 km/h",blue,17)}
+    {label(180,148,"Đi bộ lâu hơn 20 phút",ink,17)}</>],
+  "8/thales": ["Tam giác ABC có MN song song với BC. AM dài 1,2 m, MB dài 1,8 m, AN dài 1,4 m.", ()=><>
+    {path("M180 28 L60 150 H300Z",mint)}{line(132,76.8,228,76.8,rust,4)}
+    {label(180,12,"A",ink,16)}{label(114,78,"M",ink,16)}{label(246,78,"N",ink,16)}{label(46,152,"B",ink,16)}{label(314,152,"C",ink,16)}
+    {label(124,46,"1,2 m",teal,16)}{label(62,112,"1,8 m",teal,16)}{label(236,46,"1,4 m",teal,16)}{label(296,112,"? m",rust,18)}</>],
+  "8/duong-trung-binh": ["Hồ nước nằm giữa B và C. M, N là trung điểm của AB và AC, MN dài 35 m.", ()=><>
+    <ellipse cx={180} cy={134} rx={84} ry={17} fill={sky} stroke={blue} strokeWidth={2}/>
+    {line(180,22,56,140)}{line(180,22,304,140)}{line(56,140,304,140,guide,2,true)}{line(118,81,242,81,rust,4)}
+    {label(198,20,"A",ink,16)}{label(100,78,"M",ink,16)}{label(260,78,"N",ink,16)}{label(40,142,"B",ink,16)}{label(320,142,"C",ink,16)}
+    {label(180,62,"35 m",rust,17)}{label(180,128,"Hồ",blue,16)}{label(180,163,"BC = ? m",teal,17)}</>],
+  "8/phan-giac": ["Tam giác ABC có AB 20 m, AC 30 m, BC 40 m. AD là phân giác góc A, D nằm trên BC.", ()=><>
+    {path("M139.4 50.6 L50 145 H310Z",mint)}{line(139.4,50.6,154,145,rust,3,true)}{dot(154,145,4,rust)}
+    {label(139,34,"A",ink,16)}{label(36,146,"B",ink,16)}{label(324,146,"C",ink,16)}{label(154,162,"D",ink,16)}
+    {label(68,92,"20 m",teal,17)}{label(252,88,"30 m",teal,17)}{label(100,162,"? m",rust,17)}{label(250,162,"BC = 40 m",ink,16)}</>],
+  "8/xs-ti-so": ["Vòng quay chia 12 phần bằng nhau, 3 phần được tô màu là phần có quà.", ()=><>
+    {repeat(12,i=>{const at=(k: number)=>(110+68*Math.cos(k*Math.PI/6)).toFixed(1)+" "+(88+68*Math.sin(k*Math.PI/6)).toFixed(1);
+      return path("M110 88 L"+at(i)+" A68 68 0 0 1 "+at(i+1)+"Z",i%4 ? paper : gold,ink,1.8);})}
+    {dot(110,88,6,rust)}{label(268,68,"12 phần",ink,19)}{label(268,104,"3 phần có quà",rust,18)}</>],
+  "8/xs-thuc-nghiem-8": ["Trong 200 hạt gieo thử có 184 hạt nảy mầm.", ()=>portion(184,200,"200 hạt gieo thử","184 nảy mầm","16 không")],
 };
