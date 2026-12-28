@@ -26,6 +26,7 @@ const QuadSolver = lazy(() => import("../workshop/QuadSolver.tsx").then(m => ({ 
 const CoordSolver = lazy(() => import("../workshop/CoordSolver.tsx").then(m => ({ default: m.CoordSolver })));
 const SolidSolver = lazy(() => import("../workshop/SolidSolver.tsx").then(m => ({ default: m.SolidSolver })));
 const RoundSolver = lazy(() => import("../workshop/RoundSolver.tsx").then(m => ({ default: m.RoundSolver })));
+const PlaneEquations = lazy(() => import("../workshop/PlaneEquations.tsx").then(m => ({ default: m.PlaneEquations })));
 const SpaceEquations = lazy(() => import("../workshop/SpaceEquations.tsx").then(m => ({ default: m.SpaceEquations })));
 const OxyzSolver = lazy(() => import("../workshop/OxyzSolver.tsx").then(m => ({ default: m.OxyzSolver })));
 const Challenges = lazy(() => import("../workshop/Challenges.tsx").then(m => ({ default: m.Challenges })));
@@ -81,6 +82,7 @@ const areas = [
       { label: ["Dây cung và hình quạt", "Chords and sectors"], id: "day-cung", View: CircleSolver },
       { label: ["Tứ giác đặc biệt", "Special quadrilaterals"], id: "tu-giac", View: QuadSolver },
       { label: ["Tọa độ Oxy", "Coordinates"], id: "toa-do", View: CoordSolver },
+      { label: ["Phương trình Oxy", "Equations in the plane"], id: "phuong-trinh-oxy", View: PlaneEquations },
       { label: ["Tọa độ Oxyz", "Coordinates in space"], id: "oxyz", View: OxyzSolver },
       { label: ["Phương trình Oxyz", "Equations in space"], id: "phuong-trinh-oxyz", View: SpaceEquations },
       { label: ["Hình chóp, lăng trụ", "Pyramids and prisms"], id: "chop-lang-tru", View: SolidSolver },

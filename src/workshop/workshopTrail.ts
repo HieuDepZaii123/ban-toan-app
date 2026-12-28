@@ -111,6 +111,12 @@ export const trail = {
     hint:["Tìm đường sinh l = √(r² + h²), rồi dùng S = πrl.","Find the slant height l = √(r² + h²), then use S = πrl."],
     solution:["l = √(9 + 16) = 5, nên S = π · 3 · 5 = 15π, k = 15.","l = √(9 + 16) = 5, so S = π · 3 · 5 = 15π and k = 15."],answer:15
   },
+  "phuong-trinh-oxy":{
+    tags:"phương trình đường thẳng đường tròn elip hypebol parabol conic line circle ellipse hyperbola parabola",
+    prompt:["Elip (E): x²/25 + y²/9 = 1 có tiêu cự bằng bao nhiêu?","The ellipse x²/25 + y²/9 = 1 has what focal distance 2c?"],
+    hint:["Với elip, c² = a² − b².","For an ellipse, c² = a² − b²."],
+    solution:["c = √(25 − 9) = 4, nên tiêu cự 2c = 8.","c = √(25 − 9) = 4, so 2c = 8."],answer:8
+  },
   "phuong-trinh-oxyz":{
     tags:"phương trình mặt phẳng đường thẳng mặt cầu giao điểm hình chiếu đối xứng khoảng cách plane line sphere equation intersection projection",
     prompt:["Khoảng cách từ A(1; 2; 3) đến mặt phẳng (P): 2x + 2y − z + 6 = 0 bằng bao nhiêu?","What is the distance from A(1; 2; 3) to the plane 2x + 2y − z + 6 = 0?"],
