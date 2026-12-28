@@ -1,0 +1,154 @@
+/**
+ * Bản đồ dạng bài hình học theo chương trình lớp 9 đến 12: mỗi dạng chỉ tới công cụ Xưởng hình giải được nó
+ * và cách gõ đề cho công cụ đó.
+ */
+import { fold, matchesTerms, searchTerms } from "../lib/text.ts";
+
+type Duo = readonly [string, string];
+export type ProblemType = { name: Duo; tool: string; tip: Duo };
+export type Chapter = { grade: 9 | 10 | 11 | 12; name: Duo; types: ProblemType[] };
+
+export const TOOL_NAMES: Record<string, Duo> = {
+  "giai-tam-giac": ["Giải tam giác", "Solve a triangle"],
+  "day-cung": ["Dây cung và hình quạt", "Chords and sectors"],
+  "tu-giac": ["Tứ giác đặc biệt", "Special quadrilaterals"],
+  "toa-do": ["Tọa độ Oxy", "Coordinates"],
+  "phuong-trinh-oxy": ["Phương trình Oxy", "Equations in the plane"],
+  oxyz: ["Tọa độ Oxyz", "Coordinates in space"],
+  "phuong-trinh-oxyz": ["Phương trình Oxyz", "Equations in space"],
+  "chop-lang-tru": ["Hình chóp, lăng trụ", "Pyramids and prisms"],
+  "non-tru-cau": ["Nón, trụ, cầu", "Cones, cylinders, spheres"],
+  "ngoai-tiep": ["Đường tròn ngoại tiếp", "Circumcircle"],
+  "tam-giac": ["Các tâm tam giác", "Triangle centers"],
+  "dinh-ly": ["Định lý", "Theorems"],
+  "bien-hinh": ["Ghép phép biến hình", "Compose transformations"],
+  "quy-tich": ["Quỹ tích", "Loci"],
+  "tron-xoay": ["Khối tròn xoay", "Round solids"],
+};
+
+const T = (name: Duo, tool: string, tip: Duo): ProblemType => ({ name, tool, tip });
+
+export const CHAPTERS: Chapter[] = [
+  {
+    grade: 9,
+    name: ["Hệ thức lượng trong tam giác vuông", "Right-triangle relations"],
+    types: [
+      T(["Tính cạnh, góc, đường cao của tam giác vuông", "Sides, angles and altitude of a right triangle"], "giai-tam-giac", ["Chọn hai cạnh và góc xen giữa, nhập góc 90°.", "Pick two sides and the included angle, with 90°."]),
+    ],
+  },
+  {
+    grade: 9,
+    name: ["Đường tròn", "Circles"],
+    types: [
+      T(["Dây cung, khoảng cách từ tâm đến dây", "Chords and distance from the centre"], "day-cung", ["Nhập bán kính và độ dài dây hoặc góc ở tâm.", "Enter the radius and the chord or central angle."]),
+      T(["Độ dài cung, diện tích hình quạt, hình viên phân", "Arc length, sector and segment area"], "day-cung", ["Nhập bán kính và góc ở tâm.", "Enter the radius and the central angle."]),
+      T(["Góc nội tiếp, tứ giác nội tiếp, tiếp tuyến", "Inscribed angles, cyclic quadrilaterals, tangents"], "dinh-ly", ["Kéo các điểm trên hình để thấy định lí luôn đúng.", "Drag the points to see the theorem hold."]),
+      T(["Đường tròn ngoại tiếp, nội tiếp tam giác", "Circumcircle and incircle of a triangle"], "ngoai-tiep", ["Dựng ba điểm, công cụ dựng tâm và bán kính.", "Place three points; the tool builds the centre and radius."]),
+    ],
+  },
+  {
+    grade: 9,
+    name: ["Hình trụ, hình nón, hình cầu", "Cylinders, cones, spheres"],
+    types: [
+      T(["Diện tích xung quanh, toàn phần, thể tích", "Lateral and total area, volume"], "non-tru-cau", ["Chọn hình, nhập bán kính và chiều cao hoặc đường sinh.", "Pick the solid and enter radius and height or slant."]),
+      T(["Bài toán thực tế: cốc, bể, mực nước", "Real-life: cups, tanks, water level"], "tron-xoay", ["Kéo mực nước để thấy thể tích đổi theo.", "Drag the water level to watch the volume."]),
+    ],
+  },
+  {
+    grade: 10,
+    name: ["Hệ thức lượng trong tam giác", "Triangle relations"],
+    types: [
+      T(["Định lí sin, côsin, giải tam giác", "Laws of sines and cosines"], "giai-tam-giac", ["Nhập ba yếu tố: ba cạnh, hai cạnh một góc, hoặc một cạnh hai góc.", "Enter three elements of the triangle."]),
+      T(["Diện tích, bán kính R, r, đường trung tuyến, phân giác", "Area, R, r, medians, bisectors"], "giai-tam-giac", ["Giải tam giác rồi bật các đường đặc biệt trên hình.", "Solve, then switch on the special lines."]),
+      T(["Hình bình hành, hình thoi, hình thang cân", "Parallelogram, rhombus, isosceles trapezoid"], "tu-giac", ["Chọn hình và cách cho dữ kiện như trong đề.", "Pick the shape and how the data is given."]),
+    ],
+  },
+  {
+    grade: 10,
+    name: ["Vectơ và tọa độ trong mặt phẳng", "Vectors and coordinates in the plane"],
+    types: [
+      T(["Trung điểm, trọng tâm, trực tâm, tâm ngoại tiếp", "Midpoint, centroid, orthocentre, circumcentre"], "toa-do", ["Nhập tọa độ A, B, C.", "Enter the coordinates of A, B, C."]),
+      T(["Độ dài, góc giữa hai vectơ, diện tích tam giác", "Lengths, angles between vectors, triangle area"], "toa-do", ["Nhập ba điểm, kết quả có lời giải từng bước.", "Enter three points for step-by-step results."]),
+      T(["Ba tâm của tam giác và đường thẳng Euler", "Triangle centres and the Euler line"], "tam-giac", ["Kéo đỉnh để thấy ba tâm luôn thẳng hàng.", "Drag a vertex to see the centres stay collinear."]),
+    ],
+  },
+  {
+    grade: 10,
+    name: ["Phương trình đường thẳng, đường tròn, ba đường conic", "Lines, circles and conics"],
+    types: [
+      T(["Viết phương trình đường thẳng qua hai điểm, vuông góc, song song", "Line through two points, perpendicular, parallel"], "phuong-trinh-oxy", ["Gõ: d: qua A, B hoặc Δ: qua A vuông góc d.", "Type d: qua A, B or Δ: qua A vuông góc d."]),
+      T(["Khoảng cách, góc, giao điểm, hình chiếu, điểm đối xứng", "Distance, angle, intersection, projection, reflection"], "phuong-trinh-oxy", ["Hỏi d(A, d), góc(d1, d2), chiếu(A, d), đối xứng(A, d).", "Ask d(A, d), góc(d1, d2), chiếu(A, d), đối xứng(A, d)."]),
+      T(["Phương trình đường tròn, tâm và bán kính", "Circle equation, centre and radius"], "phuong-trinh-oxy", ["Gõ (C): x^2 + y^2 - 4x + 2y - 4 = 0 hoặc (C): tâm I bán kính 3.", "Type the circle in either form."]),
+      T(["Tiếp tuyến của đường tròn tại điểm, qua điểm, song song", "Tangents to a circle"], "phuong-trinh-oxy", ["Hỏi tiếp tuyến((C), M) hoặc tiếp tuyến((C), d).", "Ask tiếp tuyến((C), M) or tiếp tuyến((C), d)."]),
+      T(["Elip, hypebol, parabol: tiêu điểm, tâm sai, đường chuẩn", "Ellipse, hyperbola, parabola: foci, eccentricity, directrix"], "phuong-trinh-oxy", ["Gõ (E): x^2/25 + y^2/9 = 1 rồi hỏi yếu tố((E)).", "Type the conic, then ask yếu tố((E))."]),
+    ],
+  },
+  {
+    grade: 11,
+    name: ["Phép biến hình và quỹ tích", "Transformations and loci"],
+    types: [
+      T(["Phép tịnh tiến, quay, đối xứng, vị tự và hợp của chúng", "Translations, rotations, reflections, dilations"], "bien-hinh", ["Chọn hai phép và đổi thứ tự để so sánh.", "Pick two maps and swap their order."]),
+      T(["Tìm quỹ tích của một điểm", "Find the locus of a point"], "quy-tich", ["Kéo điểm và xem vết để đoán quỹ tích.", "Drag the point and watch its trace."]),
+    ],
+  },
+  {
+    grade: 11,
+    name: ["Quan hệ song song trong không gian", "Parallelism in space"],
+    types: [
+      T(["Giao tuyến, thiết diện qua ba điểm", "Intersections and cross-sections through three points"], "chop-lang-tru", ["Chọn hình, thêm điểm phụ như M: trung điểm SC, rồi gõ A, B, M ở mục Thiết diện.", "Pick the solid, add M: trung điểm SC, then type A, B, M under Cross-section."]),
+      T(["Tỉ số đoạn thẳng khi mặt phẳng cắt cạnh", "Ratios where a plane cuts an edge"], "chop-lang-tru", ["Mục Thiết diện ghi tỉ số trên từng cạnh bị cắt.", "The cross-section gives the ratio on each cut edge."]),
+    ],
+  },
+  {
+    grade: 11,
+    name: ["Quan hệ vuông góc, khoảng cách, thể tích", "Perpendicularity, distance, volume"],
+    types: [
+      T(["Góc giữa đường thẳng và mặt phẳng", "Angle between a line and a plane"], "chop-lang-tru", ["Hỏi góc(SC, (ABCD)).", "Ask góc(SC, (ABCD))."]),
+      T(["Góc nhị diện, góc giữa hai mặt phẳng", "Dihedral angles"], "chop-lang-tru", ["Hỏi góc((SBC), (ABCD)).", "Ask góc((SBC), (ABCD))."]),
+      T(["Khoảng cách từ điểm đến mặt phẳng", "Distance from a point to a plane"], "chop-lang-tru", ["Hỏi d(A, (SBC)).", "Ask d(A, (SBC))."]),
+      T(["Khoảng cách giữa hai đường thẳng chéo nhau", "Distance between skew lines"], "chop-lang-tru", ["Hỏi d(AB, SC).", "Ask d(AB, SC)."]),
+      T(["Thể tích khối chóp, lăng trụ, hộp", "Volume of pyramids, prisms, boxes"], "chop-lang-tru", ["Chọn hình và dữ kiện thêm, thể tích hiện ngay.", "Pick the solid and datum; the volume shows at once."]),
+    ],
+  },
+  {
+    grade: 12,
+    name: ["Tọa độ trong không gian Oxyz", "Coordinates in space"],
+    types: [
+      T(["Tọa độ vectơ, tích vô hướng, tích có hướng", "Vector coordinates, dot and cross products"], "oxyz", ["Nhập A, B, C, D.", "Enter A, B, C, D."]),
+      T(["Diện tích tam giác, thể tích tứ diện bằng tọa độ", "Triangle area and tetrahedron volume by coordinates"], "oxyz", ["Nhập bốn điểm, công cụ tính tích hỗn tạp.", "Enter four points; the tool uses the triple product."]),
+    ],
+  },
+  {
+    grade: 12,
+    name: ["Phương trình mặt phẳng, đường thẳng, mặt cầu", "Planes, lines and spheres"],
+    types: [
+      T(["Viết phương trình mặt phẳng qua ba điểm, vuông góc, song song", "Plane through three points, perpendicular, parallel"], "phuong-trinh-oxyz", ["Gõ (P): qua A, B, C hoặc (P): qua A vuông góc d.", "Type (P): qua A, B, C or (P): qua A vuông góc d."]),
+      T(["Khoảng cách, góc, giao điểm trong không gian", "Distance, angle, intersection in space"], "phuong-trinh-oxyz", ["Hỏi d(A, (P)), góc(d, (P)), giao(d, (P)).", "Ask d(A, (P)), góc(d, (P)), giao(d, (P))."]),
+      T(["Hình chiếu, điểm đối xứng qua mặt phẳng, đường thẳng", "Projection and reflection in space"], "phuong-trinh-oxyz", ["Hỏi chiếu(A, (P)) hoặc đối xứng(A, d).", "Ask chiếu(A, (P)) or đối xứng(A, d)."]),
+      T(["Mặt cầu: tâm, bán kính, tiếp diện, giao với mặt phẳng", "Spheres: centre, radius, tangent planes, sections"], "phuong-trinh-oxyz", ["Gõ (S): tâm I tiếp xúc (P) rồi hỏi tiếp diện.", "Type (S): tâm I tiếp xúc (P), then ask for the tangent plane."]),
+    ],
+  },
+  {
+    grade: 12,
+    name: ["Mặt cầu ngoại tiếp và khối tròn xoay", "Circumscribed spheres and round solids"],
+    types: [
+      T(["Mặt cầu ngoại tiếp hình chóp, lăng trụ", "Sphere through every vertex of a pyramid or prism"], "chop-lang-tru", ["Chọn hình, mục Mặt cầu ngoại tiếp dựng tâm theo cách trong sách.", "The circumscribed sphere section builds the centre step by step."]),
+      T(["Thiết diện qua trục, qua đỉnh của hình nón, hình trụ", "Axial and apex sections of cones and cylinders"], "non-tru-cau", ["Chọn hình, bật thiết diện qua đỉnh hoặc song song trục.", "Switch on the section through the apex or parallel to the axis."]),
+      T(["Nón, trụ, cầu: diện tích và thể tích", "Cones, cylinders, spheres: area and volume"], "non-tru-cau", ["Nhập dữ kiện như trong đề, kể cả góc ở đỉnh.", "Enter the data as given, apex angle included."]),
+    ],
+  },
+];
+
+/** Lọc dạng bài theo lớp và từ khóa, bỏ dấu khi so. */
+export function filterMap(grade: number | null, query: string): Chapter[] {
+  const words = searchTerms(query);
+  return CHAPTERS.filter((c) => grade === null || c.grade === grade)
+    .map((c) => ({
+      ...c,
+      types: c.types.filter((p) => {
+        const hay = fold([...c.name, ...p.name, ...(TOOL_NAMES[p.tool] ?? []), ...p.tip].join(" "));
+        return matchesTerms(hay, words);
+      }),
+    }))
+    .filter((c) => c.types.length > 0);
+}
