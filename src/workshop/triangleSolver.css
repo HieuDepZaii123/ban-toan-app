@@ -112,3 +112,5 @@
 
 /* Phương trình trong Oxyz. */
 .eq-line { stroke-width: 2.4; stroke-linecap: round; }
+.eq-curve { fill: none; stroke-width: 2.2; stroke-linejoin: round; }
+.eq-grid { stroke: var(--ink); stroke-width: .5; opacity: .12; }

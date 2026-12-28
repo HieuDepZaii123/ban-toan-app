@@ -28,7 +28,7 @@ const near = (a: number, b: number) => Math.abs(a - b) < 1e-7 * Math.max(1, Math
 /* ---------- Số đẹp ---------- */
 
 /** Phân số p/q với q ≤ max, hoặc null. */
-function frac(x: number, max = 60): [number, number] | null {
+export function frac(x: number, max = 60): [number, number] | null {
   for (let q = 1; q <= max; q++) {
     const p = Math.round(x * q);
     if (Math.abs(x * q - p) < 1e-9 * Math.max(1, Math.abs(x * q))) return [p, q];
@@ -58,7 +58,19 @@ export function pn(x: number): string {
   if (f) return f[1] === 1 ? `${sign}${f[0]}` : `${sign}${f[0]}/${f[1]}`;
   const e = exact(x);
   if (e) return `${sign}${e.p === 1 ? "" : e.p}√${e.q}${e.r === 1 ? "" : `/${e.r}`}`;
-  return `${sign}≈ ${String(Number(Math.abs(x).toFixed(3))).replace(".", ",")}`;
+  return `≈ ${sign}${String(Number(Math.abs(x).toFixed(3))).replace(".", ",")}`;
+}
+/** Số dạng r0 + r1 với r0 hữu tỉ và r1 là căn thức, như 6 + 4√2 (KaTeX). */
+export function tsurd(r0: number, r1: number): string {
+  if (frac(r0 + r1, 1000) || Math.abs(r1) < EPS || !frac(r0, 1000) || !exact(r1)) return tn(r0 + r1);
+  if (Math.abs(r0) < EPS) return tn(r1);
+  return `${tn(r0)} ${r1 < 0 ? "-" : "+"} ${tn(Math.abs(r1))}`;
+}
+/** Như tsurd, cho ô kết quả. */
+export function psurd(r0: number, r1: number): string {
+  if (frac(r0 + r1, 1000) || Math.abs(r1) < EPS || !frac(r0, 1000) || !exact(r1)) return pn(r0 + r1);
+  if (Math.abs(r0) < EPS) return pn(r1);
+  return `${pn(r0)} ${r1 < 0 ? "−" : "+"} ${pn(Math.abs(r1))}`;
 }
 /** Viết a·x0 + b·y0 + c·z0 + d với dấu gọn và ngoặc cho số âm. */
 function subst(n: V3, p: V3, d: number): string {
@@ -76,7 +88,7 @@ const tp = (p: V3) => `(${tn(p.x)};\\ ${tn(p.y)};\\ ${tn(p.z)})`;
 const pp = (p: V3) => `(${pn(p.x)}; ${pn(p.y)}; ${pn(p.z)})`;
 
 /** Đưa bộ hệ số về số nguyên nhỏ nhất, hệ số khác 0 đầu tiên dương. */
-function integerize(cs: number[]): number[] {
+export function integerize(cs: number[]): number[] {
   let den = 1;
   for (const c of cs) {
     const f = frac(c, 1000);
@@ -94,7 +106,7 @@ function nice(u: V3): V3 {
   const [x, y, z] = integerize([u.x, u.y, u.z]);
   return v(x!, y!, z!);
 }
-function term(c: number, name: string, first: boolean): string {
+export function term(c: number, name: string, first: boolean): string {
   if (Math.abs(c) < EPS) return "";
   const sign = c < 0 ? (first ? "-" : " - ") : first ? "" : " + ";
   const a = Math.abs(c);
@@ -108,7 +120,7 @@ export function planeTex(n: V3, d: number): string {
   for (const [k, name] of [[a!, "x"], [b!, "y"], [c!, "z"], [e!, ""]] as [number, string][]) s += term(k, name, s === "");
   return `${s || "0"} = 0`;
 }
-const plainEq = (t: string) => t.replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, "$1/$2").replace(/\\sqrt\{(\d+)\}/g, "√$1").replace(/\{,\}/g, ",").replace(/-/g, "−");
+export const plainEq = (t: string) => t.replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, "$1/$2").replace(/\\sqrt\{(\d+)\}/g, "√$1").replace(/\{,\}/g, ",").replace(/-/g, "−");
 /** Phương trình chính tắc (hoặc tham số nếu có thành phần 0). */
 export function lineTex(p: V3, u0: V3): string {
   const u = nice(u0);
@@ -127,7 +139,7 @@ export function sphereTex(c: V3, R: number): string {
 
 /* ---------- Đọc biểu thức đa thức bậc ≤ 2 ---------- */
 
-type Poly = Map<string, number>;
+export type Poly = Map<string, number>;
 const key = (vars: string) => [...vars].sort().join("");
 function padd(a: Poly, b: Poly, k = 1): Poly {
   const r = new Map(a);
@@ -139,9 +151,9 @@ function pmul(a: Poly, b: Poly): Poly {
   for (const [m1, c1] of a) for (const [m2, c2] of b) r.set(key(m1 + m2), (r.get(key(m1 + m2)) ?? 0) + c1 * c2);
   return r;
 }
-const constOf = (p: Poly): number | null => ([...p].every(([m, c]) => m === "" || Math.abs(c) < EPS) ? (p.get("") ?? 0) : null);
+export const constOf = (p: Poly): number | null => ([...p].every(([m, c]) => m === "" || Math.abs(c) < EPS) ? (p.get("") ?? 0) : null);
 
-function parsePoly(src: string, vars: string): Poly {
+export function parsePoly(src: string, vars: string): Poly {
   const s = src.replace(/[−–]/g, "-").replace(/[·×]/g, "*").replace(/²/g, "^2").replace(/\s+/g, "").replace(/(\d),(\d)/g, "$1.$2");
   let i = 0;
   const fail = (): never => {
@@ -214,7 +226,7 @@ function parsePoly(src: string, vars: string): Poly {
   if (i < s.length) fail();
   return r;
 }
-function parseEquation(src: string, vars: string): Poly {
+export function parseEquation(src: string, vars: string): Poly {
   const parts = src.split("=");
   if (parts.length !== 2) throw new Error(`Phương trình "${src.trim()}" cần đúng một dấu "=".`);
   return padd(parsePoly(parts[0]!, vars), parsePoly(parts[1]!, vars), -1);
