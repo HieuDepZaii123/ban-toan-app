@@ -378,17 +378,17 @@ export const nhanChiaThoiGian5: GradeLesson = {
 // ---------- Ghép vào sách ----------
 
 
-/** Thêm bài vào cuối một chương đã có; đổi tên chương khi có tên mới. */
-export function noiBai(book: GradeBook, rows: [chapterId: string, lesson: GradeLesson, rename?: [vi: string, en: string]][]): GradeBook {
+/** Thêm bài vào cuối (hoặc đầu, với "dau") một chương đã có; đổi tên chương khi có tên mới. */
+export function noiBai(book: GradeBook, rows: [chapterId: string, lesson: GradeLesson, rename?: [vi: string, en: string] | null, first?: "dau"][]): GradeBook {
   let out = book;
-  for (const [chapterId, lesson, rename] of rows) {
+  for (const [chapterId, lesson, rename, first] of rows) {
     if (!out.chapters.some((chapter) => chapter.id === chapterId)) throw new Error(`Lớp ${book.grade} không có chương ${chapterId}`);
     out = {
       ...out,
       chapters: out.chapters.map((chapter) => chapter.id !== chapterId ? chapter : {
         ...chapter,
         ...(rename ? { title: rename[0], titleEn: rename[1] } : {}),
-        lessons: [...chapter.lessons, lesson],
+        lessons: first ? [lesson, ...chapter.lessons] : [...chapter.lessons, lesson],
       }),
     };
   }

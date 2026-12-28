@@ -3851,5 +3851,93 @@
   "ja": [
    "1じかんは 60ぷん。じかんと ふんを べつべつに けいさんして、60ぷんに なったら 1じかんに なおそう。"
   ]
+ },
+ {
+  "ids": [
+   "ucln-bcnn-thuc-te-6"
+  ],
+  "fr": [
+   "Partager des objets en un maximum de parts égales, c’est chercher le plus grand diviseur commun. Attendre que deux événements répétés tombent ensemble, c’est chercher le plus petit multiple commun."
+  ],
+  "ja": [
+   "いくつかの ものを おなじように いちばん おおく わけるときは さいだいこうやくすう。くりかえす 二つの ことが また いっしょに なるのは さいしょうこうばいすう だよ。"
+  ]
+ },
+ {
+  "ids": [
+   "tim-so-biet-phan-6"
+  ],
+  "fr": [
+   "Si les 2/3 de la classe font 18 élèves, la classe entière compte 18 : 2/3 = 27 élèves. On connaît une part et on cherche le tout : on divise."
+  ],
+  "ja": [
+   "クラスの 3ぶんの2が 18にん なら、ぜんいんは 18÷3ぶんの2=27にん。ぶぶんが わかって ぜんたいを もとめる ときは わりざんだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "lam-tron-so-thuc-7"
+  ],
+  "fr": [
+   "Des nombres comme π ont une infinité de chiffres, alors on arrondit. Regarde le chiffre juste après le rang voulu : moins de 5, on coupe ; 5 ou plus, on ajoute 1."
+  ],
+  "ja": [
+   "πの ように かぎりなく つづく かずは まるめて つかうよ。まるめる くらいの すぐ みぎの すうじが 5より ちいさければ きりすて、5いじょうなら 1 ふやすよ。"
+  ]
+ },
+ {
+  "ids": [
+   "tam-giac-vuong-bang-nhau-7"
+  ],
+  "fr": [
+   "Deux triangles rectangles ont déjà un angle droit en commun, donc il faut moins d’informations pour qu’ils soient égaux : par exemple l’hypoténuse et un côté de l’angle droit."
+  ],
+  "ja": [
+   "二つの ちょっかくさんかくけいは もう ちょっかくが おなじ。だから しゃへんと ほかの へんが ひとつ おなじなら、ぴったり かさなるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "mat-phang-toa-do-8"
+  ],
+  "fr": [
+   "Un repère, c’est comme une place de cinéma : la rangée et le numéro du siège. Le premier nombre se lit sur l’axe horizontal, le second sur l’axe vertical."
+  ],
+  "ja": [
+   "ざひょうは えいがかんの せきばんごう みたい。さいしょの かずは よこの じく、つぎの かずは たての じくで よむよ。"
+  ]
+ },
+ {
+  "ids": [
+   "phan-tram-mua-ban-8"
+  ],
+  "fr": [
+   "Une remise de 20 % puis de 10 % ne fait pas 30 % : la seconde remise se calcule sur le nouveau prix, donc le total fait 28 %."
+  ],
+  "ja": [
+   "20%びき の あとに 10%びき しても 30%びき には ならないよ。2かいめは あたらしい ねだんから ひくので、ぜんぶで 28%びき だよ。"
+  ]
+ },
+ {
+  "ids": [
+   "lap-pt-bac-hai-9"
+  ],
+  "fr": [
+   "Un jardin dont la longueur dépasse la largeur de 4 m et dont l’aire vaut 96 m² mène à une équation du second degré. On garde seulement la solution qui a un sens, ici la positive."
+  ],
+  "ja": [
+   "たてより よこが 4m ながく、めんせきが 96m² の にわは 2じほうていしきに なるよ。こたえは いみの ある ほう、ここでは プラスの ほうだけ のこそう。"
+  ]
+ },
+ {
+  "ids": [
+   "ung-dung-lg-9"
+  ],
+  "fr": [
+   "Pour mesurer un arbre sans grimper, éloigne-toi d’une distance connue et mesure l’angle vers le sommet. La hauteur vaut la distance fois la tangente de l’angle."
+  ],
+  "ja": [
+   "きに のぼらずに たかさを はかるには、きから はなれた きょりと てっぺんを みあげる かくどを はかろう。たかさは きょり × タンジェント だよ。"
+  ]
  }
 ]

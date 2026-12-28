@@ -3,6 +3,8 @@ import { lop08 as source } from "./lop08.ts";
 import { lop8DaThuc, lop8DongDang, lop8DuLieu, lop8PhanThuc, lop8TuGiacDacBiet } from "./lopNew08.ts";
 import { themChuong } from "./lopNewShared.ts";
 import { duongTrungBinh, lapPt, phanGiac, thales, xsThucNghiem8, xsTiSo } from "./lopThem08.ts";
+import { noiBai } from "./lopMoi1_5.ts";
+import { matPhangToaDo8, phanTramMuaBan8 } from "./lopMoi6_9.ts";
 import type { GradeBook } from "./types.ts";
 import { chuong } from "./types.ts";
 
@@ -32,7 +34,12 @@ const sau: [Parameters<typeof themChuong>[1], string][] = [
 ];
 
 // Đơn thức và đa thức nhiều biến mở đầu sách, trước các hằng đẳng thức.
-export const lop08: GradeBook = sau.reduce(
+const old: GradeBook = sau.reduce(
   (book, [chapter, afterId]) => themChuong(book, chapter, afterId),
   { ...base, chapters: [lop8DaThuc, ...base.chapters] },
 );
+
+export const lop08: GradeBook = noiBai(old, [
+  ["pt-ham", matPhangToaDo8, ["Mặt phẳng tọa độ và hàm số bậc nhất", "The coordinate plane and linear functions"], "dau"],
+  ["kinh-te-8", phanTramMuaBan8],
+]);

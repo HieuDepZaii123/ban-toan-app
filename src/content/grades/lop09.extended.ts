@@ -3,6 +3,8 @@ import { lop09 as source } from "./lop09.ts";
 import { lop9DaGiacDeu, trucCanMau, viTriDuongThangDuongTron, viTriHaiDuongTron } from "./lopNew09.ts";
 import { chenBai, themBai, themChuong } from "./lopNewShared.ts";
 import { canBacBa, doDaiCung, dongNuoc, khongGianMau9, laiSuat, on10Hinh, on10LapHe, on10RutGon, on10ViEt, ptMau, ptTich, tuGiacNoiTiep } from "./lopThem09.ts";
+import { noiBai } from "./lopMoi1_5.ts";
+import { lapPtBacHai9, ungDungLg9 } from "./lopMoi6_9.ts";
 import type { GradeBook, GradeChapter } from "./types.ts";
 import { chuong } from "./types.ts";
 
@@ -36,4 +38,9 @@ const withChapters = themVao.reduce(
 );
 const withLessons = chenBai(chenBai(withChapters, dongNuoc, { after: "he-the" }), laiSuat, { after: "he-gia-ve" });
 
-export const lop09: GradeBook = themBai(withLessons, "tan-so", khongGianMau9, "Tần số tương đối và xác suất", "Relative frequency and probability");
+const old: GradeBook = themBai(withLessons, "tan-so", khongGianMau9, "Tần số tương đối và xác suất", "Relative frequency and probability");
+
+export const lop09: GradeBook = noiBai(old, [
+  ["pt-b2", lapPtBacHai9],
+  ["lg-vuong", ungDungLg9, ["Tỉ số lượng giác của góc nhọn và ứng dụng", "Trigonometric ratios of acute angles and their uses"]],
+]);

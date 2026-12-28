@@ -509,6 +509,14 @@ export const applications: Record<string, [prompt:string, hint:string, why:strin
   "5/hinh-ghep-5": ["Tấm thảm hình chữ nhật 6 m nhân 4 m được khoét một ô vuông cạnh 1 m ở góc. Diện tích còn lại là mấy mét vuông?", "Lấy hình lớn bớt phần khoét", "24 − 1 = 23", 23],
   "5/don-vi-the-tich-5": ["Một can nước chứa 20 lít. Can đó chứa mấy đề-xi-mét khối nước?", "1 lít bằng 1 dm³", "20 lít là 20 dm³", 20],
   "5/nhan-chia-thoi-gian-5": ["Ba bạn trực nhật chia đều 1 giờ 30 phút. Mỗi bạn trực mấy phút?", "Đổi ra phút rồi chia", "90 : 3 = 30", 30],
+  "6/ucln-bcnn-thuc-te-6": ["Có 54 quả cam và 72 quả quýt, chia đều vào nhiều giỏ nhất sao cho số cam và số quýt mỗi giỏ như nhau. Có mấy giỏ?", "Tìm ước chung lớn nhất", "ƯCLN của 54 và 72 là 18", 18],
+  "6/tim-so-biet-phan-6": ["Đội bóng đã thắng 12 trận, bằng 3/4 số trận đã đấu. Đội đã đấu mấy trận?", "Chia số trận thắng cho phân số", "12 : 3/4 = 16", 16],
+  "7/lam-tron-so-thuc-7": ["Làm tròn số 7,0849 đến hàng phần trăm thì được bao nhiêu?", "Xét chữ số hàng phần nghìn", "4 nhỏ hơn 5 nên được 7,08", 7.08],
+  "7/tam-giac-vuong-bang-nhau-7": ["Tam giác vuông có một góc nhọn 37 độ. Góc nhọn còn lại bằng mấy độ?", "Hai góc nhọn có tổng 90 độ", "90 − 37 = 53", 53],
+  "8/mat-phang-toa-do-8": ["Đồ thị y = ax − 1 đi qua điểm (3; 8). Hệ số a bằng bao nhiêu?", "Thay tọa độ vào công thức", "8 = 3a − 1 nên a = 3", 3],
+  "8/phan-tram-mua-ban-8": ["Giá sau khi giảm 20% của một chiếc cặp là 280 nghìn đồng. Giá ban đầu là mấy nghìn đồng?", "Lập phương trình 0,8x = 280", "x = 280 : 0,8 = 350", 350],
+  "9/lap-pt-bac-hai-9": ["Tích của hai số tự nhiên liên tiếp là 132. Số lớn hơn là bao nhiêu?", "Gọi số nhỏ là x, giải x(x + 1) = 132", "x = 11, số lớn là 12", 12],
+  "9/ung-dung-lg-9": ["Cầu trượt dài 4 m nghiêng 30 độ so với mặt đất. Đỉnh cầu trượt cao mấy mét?", "Chiều cao là cạnh đối", "4 · sin 30° = 2", 2],
 };
 
 export function applicationFor(grade:number, id:string): GradeDrill | undefined {
