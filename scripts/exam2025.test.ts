@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import katex from "katex";
-import { buildPaper, declared, emptyAnswers, parseShort, scorePaper, shortValue, tfPoints, TF_TOPIC_NAMES, type Answers } from "../src/thpt/exam2025.ts";
+import { buildPaper, cleanFocus, declared, emptyAnswers, parseShort, scorePaper, shortValue, tfPoints, TF_TOPIC_NAMES, type Answers } from "../src/thpt/exam2025.ts";
 import { thptById, topicById } from "../src/thpt/bank.ts";
 import { HARD_KEYS, templateKeyOf } from "../src/grades/practiceGen.ts";
 
@@ -65,4 +65,36 @@ for (let seed = 1; seed <= 300; seed += 1) {
   assert.equal(scorePaper(paper, three, name).total, 9.5);
 }
 assert.equal(plotCount, 300);
+// A focus paper keeps the real structure but leans on the weak topics.
+assert.deepEqual(cleanFocus(["g12-tich-phan", "g12-tich-phan", "BAD id", 3, "g11-mu-log", "g12-khoi", "g10-vecto"]), ["g12-tich-phan", "g11-mu-log", "g12-khoi"]);
+assert.deepEqual(cleanFocus("g12-khoi"), []);
+const focus = ["g12-tich-phan", "g12-khong-gian", "integral"];
+let plainHits = 0;
+let focusHits = 0;
+for (let seed = 1; seed <= 200; seed += 1) {
+  const plain = buildPaper(seed);
+  assert.deepEqual(buildPaper(seed, []), plain, `seed ${seed}: an empty focus changes the paper`);
+  const paper = buildPaper(seed, focus);
+  assert.deepEqual(buildPaper(seed, focus), paper, `seed ${seed}: same seed and focus, same paper`);
+  assert.equal(paper.mcq.length, 12, `focus seed ${seed} part I`);
+  assert.equal(paper.tf.length, 4, `focus seed ${seed} part II`);
+  assert.equal(paper.short.length, 6, `focus seed ${seed} part III`);
+  assert.equal(new Set([...paper.mcq, ...paper.short]).size, 18, `focus seed ${seed} repeats a question`);
+  const kinds = [...paper.mcq, ...paper.short].map((id) => templateKeyOf(id));
+  assert.equal(new Set(kinds).size, kinds.length, `focus seed ${seed} has two questions of the same kind`);
+  assert.equal(paper.mcq.filter((id) => HARD_KEYS.has(templateKeyOf(id))).length, 4, `focus seed ${seed} part I application questions`);
+  assert.equal(paper.short.filter((id) => HARD_KEYS.has(templateKeyOf(id))).length, 2, `focus seed ${seed} part III application questions`);
+  assert.ok(paper.mcq.filter((id) => thptById.get(id)!.grade === 12).length >= 8, `focus seed ${seed} part I is not mostly grade 12`);
+  for (const t of focus.slice(0, 2)) {
+    assert.ok(paper.mcq.filter((id) => thptById.get(id)!.topic === t).length <= 3, `focus seed ${seed}: more than 3 ${t} in part I`);
+    assert.ok(paper.short.filter((id) => thptById.get(id)!.topic === t).length <= 2, `focus seed ${seed}: more than 2 ${t} in part III`);
+  }
+  assert.ok(paper.tf.some((q) => q.topic === "integral"), `focus seed ${seed}: the integral true/false family is missing`);
+  const hits = (p: typeof paper) => [...p.mcq, ...p.short].filter((id) => focus.includes(thptById.get(id)!.topic)).length;
+  plainHits += hits(plain);
+  focusHits += hits(paper);
+}
+assert.ok(focusHits >= plainHits * 1.8, `focus papers carry too few weak-topic questions: ${focusHits} vs ${plainHits}`);
+console.log(`focus papers ok (${focusHits} weak-topic questions in 200 focus papers vs ${plainHits} in ordinary ones)`);
+
 console.log(`exam 2025 ok (300 papers, ${plotCount} có đồ thị vẽ thật)`);

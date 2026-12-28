@@ -987,6 +987,9 @@ html[data-lamp="on"] body::before {
 .exam-intro > p:has(> .pay-btn) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 6px 0 0; }
 .exam-intro .pay-btn { min-height: 48px; padding: 0 20px; }
 .exam-free { color: var(--muted); }
+.exam-focus { margin-top: 6px; padding-top: 10px; border-top: 1px solid var(--line); display: grid; gap: 6px; }
+.exam-focus > h3, .exam-focus > p { margin: 0; }
+.exam-focus-tag { margin: 0; color: var(--muted); }
 .exam-free { color: var(--muted); }
 .exam-bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; padding: 8px 12px; margin: 0 0 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--sheet); font-variant-numeric: tabular-nums; }
 .exam-part h2 { margin-top: 28px; }
