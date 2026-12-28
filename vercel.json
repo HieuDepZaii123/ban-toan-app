@@ -223,6 +223,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/xac-nhan-tin",
+      "destination": "/index.html"
+    },
+    {
       "source": "/blog",
       "destination": "/blog/index.html"
     },

@@ -118,6 +118,15 @@ export const MIGRATIONS: readonly (readonly string[])[] = [
     "ALTER TABLE newsletter_subscribers ENABLE ROW LEVEL SECURITY",
     "ALTER TABLE schema_migrations ENABLE ROW LEVEL SECURITY",
   ],
+  [
+    // Xác nhận email trước khi gửi tin (server/news/newsletter.ts): mã trong thư xác nhận, lúc gửi thư đó,
+    // lúc người nhận bấm Xác nhận và lúc đã gửi thư chào. Người đăng ký trước bản này chưa xác nhận.
+    "ALTER TABLE newsletter_subscribers ADD COLUMN IF NOT EXISTS confirm_token TEXT",
+    "ALTER TABLE newsletter_subscribers ADD COLUMN IF NOT EXISTS confirm_sent_at BIGINT",
+    "ALTER TABLE newsletter_subscribers ADD COLUMN IF NOT EXISTS confirmed_at BIGINT",
+    "ALTER TABLE newsletter_subscribers ADD COLUMN IF NOT EXISTS welcome_sent_at BIGINT",
+    "CREATE UNIQUE INDEX IF NOT EXISTS newsletter_confirm_token ON newsletter_subscribers (confirm_token)",
+  ],
 ];
 
 /** Khóa advisory riêng của app (số tùy chọn, cố định). */

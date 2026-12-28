@@ -1,6 +1,6 @@
 /**
  * Đăng ký nhận tin: chỉ lưu khi có dấu đồng ý, không nhận học sinh dưới 18 tuổi, hủy bằng mã riêng,
- * và danh sách xuất ra chỉ gồm người chưa hủy. Chạy trên PGlite.
+ * xác nhận email trước khi có thư chào, và danh sách xuất ra chỉ gồm người đã xác nhận, chưa hủy. Chạy trên PGlite.
  * Run with: tsx scripts/newsletter.test.ts
  */
 import assert from "node:assert/strict";
@@ -10,7 +10,8 @@ import type { AddressInfo } from "node:net";
 import chatEndpoint from "../api/chat.ts";
 import { createQuota } from "../server/chat/limit.ts";
 import { activeSubscribers, removeSubscriber, subscribersCsv, unsubscribeUrl } from "../server/news/list.ts";
-import { handleNewsletter, isNewsletter, NEWS_LIMIT, newToken, normalizeEmail, type NewsDeps } from "../server/news/newsletter.ts";
+import type { Mail, Mailer } from "../server/news/mailer.ts";
+import { CONFIRM_RESEND_MS, handleNewsletter, isNewsletter, NEWS_LIMIT, newToken, normalizeEmail, type NewsDeps } from "../server/news/newsletter.ts";
 import { routeFor } from "../server/pay/vitePlugin.ts";
 import { NEWS_CONSENT_VERSION, NEWS_ROLES, tokenFrom } from "../src/lib/newsletterText.ts";
 import { testClient } from "./testDb.ts";
@@ -37,7 +38,7 @@ async function call(body: unknown, headers: Record<string, string> = {}, over: P
 
 type Row = { email: string; role: string; source: string; consent_version: string; consented_at: number; unsubscribe_token: string; unsubscribed_at: number | null; created_at: number };
 async function rows(): Promise<Row[]> {
-  return (await client.query<Row>("SELECT * FROM newsletter_subscribers ORDER BY email")).rows.map((row) => ({
+  return (await client.query<Row>("SELECT email, role, source, consent_version, consented_at, unsubscribe_token, unsubscribed_at, created_at FROM newsletter_subscribers ORDER BY email")).rows.map((row) => ({
     ...row, consented_at: Number(row.consented_at), created_at: Number(row.created_at), unsubscribed_at: row.unsubscribed_at === null ? null : Number(row.unsubscribed_at),
   }));
 }
@@ -104,14 +105,18 @@ assert.equal((await rows()).find((row) => row.email === "me@example.vn")?.unsubs
 await call({ action: "unsubscribe", token: first }, {}, { now: () => NOW + 9000 });
 assert.equal((await rows()).find((row) => row.email === "me@example.vn")?.unsubscribed_at, NOW + 1000);
 
-/* ---------- danh sách xuất ra chỉ gồm người chưa hủy ---------- */
+/* ---------- danh sách xuất ra chỉ gồm người đã xác nhận, chưa hủy ---------- */
+assert.deepEqual(await activeSubscribers(client, ORIGIN), [], "chưa ai xác nhận email thì danh sách trống");
+const confirmTokenOf = async (email: string) =>
+  (await client.query<{ confirm_token: string }>("SELECT confirm_token FROM newsletter_subscribers WHERE email = $1", [email])).rows[0]!.confirm_token;
+assert.equal((await call({ action: "confirm", token: await confirmTokenOf("teacher@school.edu.vn") })).body.status, "confirmed");
 let active = await activeSubscribers(client, ORIGIN);
 assert.deepEqual(active.map((row) => row.email), ["teacher@school.edu.vn"]);
-assert.equal(active[0]!.unsubscribeUrl, unsubscribeUrl(ORIGIN, "tok0000000000000000000000000000000000000003"));
-assert.equal(tokenFrom(new URL(active[0]!.unsubscribeUrl).search), "tok0000000000000000000000000000000000000003");
+assert.equal(active[0]!.unsubscribeUrl, unsubscribeUrl(ORIGIN, "tok0000000000000000000000000000000000000005"));
+assert.equal(tokenFrom(new URL(active[0]!.unsubscribeUrl).search), "tok0000000000000000000000000000000000000005");
 assert.equal(tokenFrom("?t=bad"), "");
 const csv = subscribersCsv([...active, { ...active[0]!, email: "=cmd()@x.vn" }]);
-assert.equal(csv.split("\n")[0], "email,role,source,consent_version,consented_at,unsubscribe_url");
+assert.equal(csv.split("\n")[0], "email,role,source,consent_version,consented_at,confirmed_at,unsubscribe_url");
 assert.ok(csv.includes(`"teacher@school.edu.vn","teacher","web","${NEWS_CONSENT_VERSION}"`));
 assert.ok(csv.includes(`"'=cmd()@x.vn"`), "ô bắt đầu bằng = không thành công thức");
 /* Đăng ký lại sau khi hủy là một lần đồng ý mới. */
@@ -119,12 +124,110 @@ await call(good, {}, { now: () => NOW + 50_000 });
 const back = (await rows()).find((row) => row.email === "me@example.vn");
 assert.equal(back?.unsubscribed_at, null);
 assert.equal(back?.consented_at, NOW + 50_000);
+assert.equal(await confirmTokenOf("me@example.vn"), "tok0000000000000000000000000000000000000002", "mã xác nhận giữ nguyên khi đăng ký lại");
+await call({ action: "confirm", token: await confirmTokenOf("me@example.vn") });
 active = await activeSubscribers(client, ORIGIN);
 assert.equal(active.length, 2);
 /* Xóa hẳn theo yêu cầu. */
 assert.equal(await removeSubscriber(client, " ME@example.vn "), true);
 assert.equal(await removeSubscriber(client, "me@example.vn"), false);
 assert.deepEqual((await rows()).map((row) => row.email), ["teacher@school.edu.vn"]);
+
+/* ---------- thư xác nhận và thư chào ---------- */
+const sent: Mail[] = [];
+let failNext = false;
+const mailer: Mailer = async (mail) => {
+  if (failNext) {
+    failNext = false;
+    throw new Error("provider down");
+  }
+  sent.push(mail);
+};
+const SENDER = "Bàn Toán · 0900 000 000 · lienhe@example.vn · 1 Đường Số 1, Hà Nội · https://ban-toan.vercel.app";
+const mailDeps: NewsDeps = { ...deps, quota: null, mailer, senderInfo: SENDER, site: "https://ban-toan.vercel.app", log: () => {} };
+const mom = { ...good, email: "mom@x.vn", role: "parent" };
+const linkIn = (mail: Mail, path: string) => {
+  const found = mail.text.match(new RegExp(`https://ban-toan\\.vercel\\.app${path}\\?t=[A-Za-z0-9_-]{43}`));
+  assert.ok(found, `${path} link in mail`);
+  return tokenFrom(new URL(found[0]).search);
+};
+await call(mom, {}, mailDeps);
+assert.equal(sent.length, 1);
+assert.equal(sent[0]!.to, "mom@x.vn");
+assert.equal(sent[0]!.subject, "Xác nhận nhận tin từ Bàn Toán");
+const momConfirm = linkIn(sent[0]!, "/xac-nhan-tin");
+assert.equal(momConfirm, await confirmTokenOf("mom@x.vn"));
+/* Đăng ký lại trong 24 giờ không gửi thêm thư xác nhận; sau 24 giờ thì gửi lại cùng mã. */
+await call(mom, {}, { ...mailDeps, now: () => NOW + 3_600_000 });
+assert.equal(sent.length, 1);
+await call(mom, {}, { ...mailDeps, now: () => NOW + CONFIRM_RESEND_MS });
+assert.equal(sent.length, 2);
+assert.equal(linkIn(sent[1]!, "/xac-nhan-tin"), momConfirm);
+assert.ok(!(await activeSubscribers(client, ORIGIN)).some((row) => row.email === "mom@x.vn"), "chưa xác nhận thì chưa vào danh sách");
+/* Mã sai. */
+assert.equal((await call({ action: "confirm", token: "short" }, {}, mailDeps)).body.error, "token");
+assert.equal((await call({ action: "confirm", token: "y".repeat(43) }, {}, mailDeps)).status, 404);
+assert.equal((await call({ action: "confirm", token: momConfirm }, {}, { ...mailDeps, db: null })).status, 503);
+/* Xác nhận: một thư chào [QC] theo vai trò, có thông tin người gửi đặt trước phần từ chối. */
+assert.deepEqual(await call({ action: "confirm", token: momConfirm }, {}, mailDeps), { status: 200, body: { status: "confirmed" } });
+assert.equal(sent.length, 3);
+const welcome = sent[2]!;
+assert.equal(welcome.to, "mom@x.vn");
+assert.equal(welcome.subject, "[QC] Bàn Toán giữ lời giải cho tới khi con tự làm");
+assert.ok(welcome.text.startsWith("Chào anh chị,"));
+assert.ok(welcome.text.includes("https://ban-toan.vercel.app/phu-huynh"));
+const momUnsub = linkIn(welcome, "/huy-nhan-tin");
+assert.ok(welcome.text.indexOf(SENDER) > 0 && welcome.text.indexOf(SENDER) < welcome.text.indexOf("/huy-nhan-tin?t="), "thông tin người gửi đứng trước phần từ chối");
+assert.equal(welcome.headers?.["List-Unsubscribe"], `<https://ban-toan.vercel.app/huy-nhan-tin?t=${momUnsub}>`);
+assert.ok((await activeSubscribers(client, ORIGIN)).some((row) => row.email === "mom@x.vn"));
+/* Bấm Xác nhận lần nữa không gửi thêm thư chào. */
+assert.equal((await call({ action: "confirm", token: momConfirm }, {}, mailDeps)).status, 200);
+assert.equal(sent.length, 3);
+/* Thư chào theo vai trò giáo viên và người học từ 18 tuổi. */
+for (const [role, subject, path] of [
+  ["teacher", "[QC] Giao bài cho cả lớp bằng một đường link", "/lop-hoc"],
+  ["adult", "[QC] 20 phút mỗi ngày với Bàn Toán", "/hom-nay"],
+] as const) {
+  const before = sent.length;
+  await call({ ...good, email: `${role}@y.vn`, role }, {}, mailDeps);
+  await call({ action: "confirm", token: linkIn(sent[before]!, "/xac-nhan-tin") }, {}, mailDeps);
+  assert.equal(sent.length, before + 2, role);
+  assert.equal(sent[before + 1]!.subject, subject);
+  assert.ok(sent[before + 1]!.text.includes(`https://ban-toan.vercel.app${path}`), role);
+}
+/* Chưa điền thông tin người gửi: vẫn xác nhận được nhưng không gửi thư chào. */
+let before = sent.length;
+await call({ ...good, email: "noinfo@y.vn" }, {}, { ...mailDeps, senderInfo: "" });
+const noInfo = linkIn(sent[before]!, "/xac-nhan-tin");
+assert.equal((await call({ action: "confirm", token: noInfo }, {}, { ...mailDeps, senderInfo: "" })).body.status, "confirmed");
+assert.equal(sent.length, before + 1);
+/* Người đã hủy rồi mới bấm Xác nhận: không có thư chào. */
+before = sent.length;
+await call({ ...good, email: "gone@y.vn" }, {}, mailDeps);
+const goneConfirm = linkIn(sent[before]!, "/xac-nhan-tin");
+const goneUnsub = (await client.query<{ unsubscribe_token: string }>("SELECT unsubscribe_token FROM newsletter_subscribers WHERE email = 'gone@y.vn'")).rows[0]!.unsubscribe_token;
+await call({ action: "unsubscribe", token: goneUnsub }, {}, mailDeps);
+await call({ action: "confirm", token: goneConfirm }, {}, mailDeps);
+assert.equal(sent.length, before + 1);
+/* Dịch vụ thư lỗi: đăng ký vẫn thành công, và lần đăng ký sau gửi lại ngay vì chưa ghi là đã gửi. */
+before = sent.length;
+failNext = true;
+assert.equal((await call({ ...good, email: "retry@y.vn" }, {}, mailDeps)).status, 200);
+assert.equal(sent.length, before);
+await call({ ...good, email: "retry@y.vn" }, {}, mailDeps);
+assert.equal(sent.length, before + 1);
+/* Thư chào lỗi: bỏ dấu đã gửi, lần bấm sau gửi lại. */
+const retryConfirm = linkIn(sent[before]!, "/xac-nhan-tin");
+failNext = true;
+assert.equal((await call({ action: "confirm", token: retryConfirm }, {}, mailDeps)).status, 200);
+assert.equal(sent.length, before + 1);
+await call({ action: "confirm", token: retryConfirm }, {}, mailDeps);
+assert.equal(sent.length, before + 2);
+assert.ok(sent[before + 1]!.subject.startsWith("[QC] "));
+/* Không cấu hình dịch vụ thư: không gửi gì. */
+before = sent.length;
+await call({ ...good, email: "quiet@y.vn" }, {}, { ...mailDeps, mailer: null });
+assert.equal(sent.length, before);
 
 /* ---------- giới hạn mỗi địa chỉ mạng ---------- */
 const limited: NewsDeps = { ...deps, quota: createQuota() };
@@ -145,6 +248,7 @@ const config: { rewrites: { source: string; destination: string }[] } =
   JSON.parse(readFileSync(new URL("../vercel.json", import.meta.url), "utf8"));
 assert.equal(config.rewrites.find(({ source }) => source === "/api/newsletter")?.destination, "/api/chat?do=newsletter");
 assert.equal(config.rewrites.find(({ source }) => source === "/huy-nhan-tin")?.destination, "/index.html");
+assert.equal(config.rewrites.find(({ source }) => source === "/xac-nhan-tin")?.destination, "/index.html");
 
 /* Hàm chung api/chat.ts chuyển cả hai đường tới ô đăng ký; không có Postgres thì 503. */
 const saved = { DATABASE_URL: process.env.DATABASE_URL, POSTGRES_URL: process.env.POSTGRES_URL };

@@ -36,6 +36,7 @@ const DrillPage = lazy(() => import("./pages/DrillPage.tsx").then((mod) => ({ de
 const MissPage = lazy(() => import("./pages/MissPage.tsx").then((mod) => ({ default: mod.MissPage })));
 const ReferPage = lazy(() => import("./pages/ReferPage.tsx").then((mod) => ({ default: mod.ReferPage })));
 const UnsubscribePage = lazy(() => import("./pages/UnsubscribePage.tsx").then((mod) => ({ default: mod.UnsubscribePage })));
+const ConfirmNewsPage = lazy(() => import("./pages/ConfirmNewsPage.tsx").then((mod) => ({ default: mod.ConfirmNewsPage })));
 const Blog = lazy(() => import("./blog/Blog.tsx"));
 const AboutPage = lazy(() => import("./pages/AboutPage.tsx").then((mod) => ({ default: mod.AboutPage })));
 const ResearchIdeasPage = lazy(() => import("./pages/ResearchIdeasPage.tsx").then((mod) => ({ default: mod.ResearchIdeasPage })));
@@ -143,6 +144,7 @@ function Shell() {
   if (route === "/gioi-thieu") return <AboutPage />;
   if (route === "/gioi-thieu-ban-be") return <ReferPage />;
   if (route === "/huy-nhan-tin") return <UnsubscribePage />;
+  if (route === "/xac-nhan-tin") return <ConfirmNewsPage />;
   if (route === "/blog") return <Blog />;
   if (route === "/nghien-cuu") return <ResearchIdeasPage />;
   if (route === "/tim-kiem") return <SearchPage />;
