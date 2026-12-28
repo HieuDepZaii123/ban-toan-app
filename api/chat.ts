@@ -1,3 +1,4 @@
+import { adaptBlog } from "../server/blogEndpoint.ts";
 import { adaptChat } from "../server/chat/nodeAdapter.ts";
 import { healthHandler } from "../server/http/health.ts";
 import { keepaliveHandler } from "../server/http/keepalive.ts";
@@ -26,5 +27,9 @@ export default async function handler(req: Req, res: Res): Promise<void> {
     return keepaliveHandler(req, res);
   }
   if (isNewsletter(url)) return adaptNewsletter(req, res);
+  if (url.pathname === "/api/blog" ||
+      (url.pathname === "/api/chat" && url.searchParams.get("do") === "blog")) {
+    return adaptBlog(req, res);
+  }
   return adaptChat(req, res);
 }

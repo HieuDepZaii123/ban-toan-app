@@ -209,7 +209,7 @@ test("opens a workshop tool by URL and keeps other query parameters", async () =
     expect(await screen.findByText("Explore a cube", {}, {timeout: 3000})).toBeVisible();
     expect(container.querySelector(".plane-canvas")).toBeNull();
     const tools = screen.getByRole("group", { name: "Workshop tools" });
-    expect(tools.querySelectorAll("button")).toHaveLength(22);
+    expect(tools.querySelectorAll("button")).toHaveLength(28);
     expect(tools.querySelectorAll('[aria-pressed="true"]')).toHaveLength(1);
     fireEvent.click(screen.getByRole("button",{name:"Theorems"}));
     expect(new URLSearchParams(location.search).get("cong-cu")).toBe("dinh-ly");
@@ -217,7 +217,7 @@ test("opens a workshop tool by URL and keeps other query parameters", async () =
     expect(new URLSearchParams(location.search).get("view")).toBe("wide");
     expect(new URLSearchParams(location.search).get("cong-cu")).toBe("ngoai-tiep");
     const picker = container.querySelector<HTMLSelectElement>(".workshopNav select")!;
-    expect(picker.options).toHaveLength(22);
+    expect(picker.options).toHaveLength(28);
     expect(picker.value).toBe("ngoai-tiep");
     fireEvent.change(picker, { target: { value: "quy-tich" } });
     expect(new URLSearchParams(location.search).get("cong-cu")).toBe("quy-tich");
