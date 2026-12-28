@@ -131,6 +131,7 @@ export const CHAPTERS: Chapter[] = [
       T(["Khoảng cách, góc, giao điểm trong không gian", "Distance, angle, intersection in space"], "phuong-trinh-oxyz", ["Hỏi d(A, (P)), góc(d, (P)), giao(d, (P)).", "Ask d(A, (P)), góc(d, (P)), giao(d, (P))."]),
       T(["Hình chiếu, điểm đối xứng qua mặt phẳng, đường thẳng", "Projection and reflection in space"], "phuong-trinh-oxyz", ["Hỏi chiếu(A, (P)) hoặc đối xứng(A, d).", "Ask chiếu(A, (P)) or đối xứng(A, d)."]),
       T(["Mặt cầu: tâm, bán kính, tiếp diện, giao với mặt phẳng", "Spheres: centre, radius, tangent planes, sections"], "phuong-trinh-oxyz", ["Gõ (S): tâm I tiếp xúc (P) rồi hỏi tiếp diện.", "Type (S): tâm I tiếp xúc (P), then ask for the tangent plane."]),
+      T(["Cực trị: điểm M trên mặt phẳng để MA + MB, MA² + MB² nhỏ nhất", "Extremum: point M on a plane minimising MA + MB or MA² + MB²"], "phuong-trinh-oxyz", ["Hỏi min(MA + MB, (P)) hoặc min(MA^2 + 2MB^2, d).", "Ask min(MA + MB, (P)) or min(MA^2 + 2MB^2, d)."]),
     ],
   },
   {
