@@ -658,6 +658,41 @@ export const vectorDang: TopicDang = {
         ],
       },
     },
+    {
+      name: "Hình bình hành qua vectơ: đường chéo, diện tích và hình đặc biệt",
+      nhanDang: R`Đề cho hình bình hành bằng hai cạnh và góc xen giữa, hoặc bằng tọa độ ba đỉnh, rồi hỏi độ dài đường chéo, diện tích hay hình có đặc biệt không.`,
+      phuongPhap: R`Đặt $\vec a=\overrightarrow{AB}$ và $\vec b=\overrightarrow{AD}$. Quy tắc hình bình hành cho $\overrightarrow{AC}=\vec a+\vec b$ và $\overrightarrow{DB}=\vec a-\vec b$. Bình phương vô hướng rồi cộng, trừ được $AC^2+BD^2=2\left(AB^2+AD^2\right)$ và $AC^2-BD^2=4\,\vec a\cdot\vec b$. Từ đó hình bình hành là hình chữ nhật khi $\vec a\cdot\vec b=0$, tương đương hai đường chéo bằng nhau, và là hình thoi khi $|\vec a|=|\vec b|$, tương đương $(\vec a+\vec b)\cdot(\vec a-\vec b)=0$, tức hai đường chéo vuông góc. Diện tích bằng $AB\cdot AD\cdot\sin A$, và với tọa độ $\vec a=(a_1;a_2)$, $\vec b=(b_1;b_2)$ thì diện tích bằng $|a_1b_2-a_2b_1|$.`,
+      viDu: {
+        prompt: R`Hình bình hành $ABCD$ có $AB=5$, $AD=3$ và $\hat A=60^\circ$. Tính hai đường chéo và diện tích.`,
+        steps: [
+          { claim: R`Ta có $\vec a\cdot\vec b=5\cdot 3\cdot\cos 60^\circ=\frac{15}{2}$, nên $AC^2=25+9+15=49$ và $BD^2=25+9-15=19$.`, why: R`Khai triển $(\vec a\pm\vec b)^2=a^2\pm 2\,\vec a\cdot\vec b+b^2$ cho cả hai đường chéo cùng lúc.` },
+          { claim: R`Vậy $AC=7$, $BD=\sqrt{19}$, và diện tích bằng $5\cdot 3\cdot\sin 60^\circ=\frac{15\sqrt3}{2}$.`, why: R`Thử lại bằng đẳng thức đường chéo: $49+19=68=2(25+9)$, khớp với tổng hai bình phương cạnh nhân hai.` },
+        ],
+        ket: R`Hai đường chéo dài $7$ và $\sqrt{19}$, diện tích bằng $\frac{15\sqrt3}{2}$.`,
+        checks: [
+          { expr: "25+9+2*15*cos(pi/3)", expect: "49" },
+          { expr: "25+9-2*15*cos(pi/3)", expect: "19" },
+          { expr: "15*sin(pi/3)", expect: "15*sqrt(3)/2" },
+        ],
+      },
+      loi: R`Dùng $BD^2=AB^2+AD^2+2\,\vec a\cdot\vec b$ cho đường chéo ngắn; đường chéo đối diện góc nhọn mang dấu trừ.`,
+      ungDung: "Hai lực cùng tác dụng vào một vật được cộng theo quy tắc hình bình hành, và độ lớn của lực tổng hợp chính là độ dài đường chéo tính như trên.",
+      kyNang: "Thấy một hình học quen thuộc dưới dạng hai vectơ, rồi đọc ra mọi tính chất bằng một vài phép tính vô hướng.",
+      luyen: {
+        kind: "luyen",
+        prompt: R`Cho $A(0;0)$, $B(4;1)$, $D(1;3)$. Tìm đỉnh $C$ của hình bình hành $ABCD$ và tính diện tích.`,
+        think: R`Dùng $\overrightarrow{AC}=\overrightarrow{AB}+\overrightarrow{AD}$, rồi công thức $|a_1b_2-a_2b_1|$.`,
+        answer: R`Đỉnh $C(5;4)$ và diện tích bằng $11$.`,
+        steps: [
+          { claim: R`Ta có $C=A+\overrightarrow{AB}+\overrightarrow{AD}=(5;4)$.`, why: "Quy tắc hình bình hành: đường chéo từ $A$ bằng tổng hai cạnh xuất phát từ $A$." },
+          { claim: R`Diện tích bằng $|4\cdot 3-1\cdot 1|=11$.`, why: R`Áp dụng công thức diện tích theo tọa độ với $\vec a=(4;1)$ và $\vec b=(1;3)$.` },
+        ],
+        checks: [
+          { expr: "Matrix([4,1])+Matrix([1,3])", expect: "Matrix([5,4])" },
+          { expr: "Abs(4*3-1*1)", expect: "11" },
+        ],
+      },
+    },
   ],
   sangTao: [
     {
