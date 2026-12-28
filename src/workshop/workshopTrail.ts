@@ -123,6 +123,12 @@ export const trail = {
     hint:["AB = (3; 1), CB = (2; 4); nhân tọa độ tương ứng rồi cộng.","AB = (3; 1), CB = (2; 4); multiply matching coordinates and add."],
     solution:["3·2 + 1·4 = 10.","3·2 + 1·4 = 10."],answer:10
   },
+  "tich-phan":{
+    tags:"tích phân diện tích hình phẳng thể tích khối tròn xoay nguyên hàm integral area volume revolution",
+    prompt:["Tính diện tích hình phẳng giới hạn bởi y = x² và y = x + 2.","Find the area between y = x² and y = x + 2."],
+    hint:["Giao điểm tại x = −1 và x = 2; lấy tích phân của |x² − x − 2| trên [−1; 2].","They meet at x = −1 and x = 2; integrate |x² − x − 2| over [−1; 2]."],
+    solution:["S = 9/2 = 4,5.","S = 9/2 = 4.5."],answer:4.5
+  },
   "phuong-trinh-oxy":{
     tags:"phương trình đường thẳng đường tròn elip hypebol parabol conic line circle ellipse hyperbola parabola",
     prompt:["Elip (E): x²/25 + y²/9 = 1 có tiêu cự bằng bao nhiêu?","The ellipse x²/25 + y²/9 = 1 has what focal distance 2c?"],
