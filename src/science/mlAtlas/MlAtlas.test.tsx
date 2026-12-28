@@ -23,7 +23,7 @@ test.each(["vi", "en"] as const)("every new algorithm has a working simulation, 
     for (const value of [slider.min, slider.max]) {
       fireEvent.change(slider, { target: { value } });
       expect(svg.outerHTML).not.toMatch(/NaN|Infinity|undefined/);
-      expect(panel.getByRole("status").textContent).not.toMatch(/NaN|undefined/);
+      expect(card.querySelector(".ml-metrics")!.textContent).not.toMatch(/NaN|undefined/);
     }
     fireEvent.click(panel.getByText(en ? "Reset" : "Đặt lại"));
     expect(slider.value).toBe(initial);
@@ -49,6 +49,6 @@ test("the chooser filters by job and constraints and opens the chosen card", () 
   fireEvent.click(picks.getByRole("link", { name: "DBSCAN · phân cụm theo mật độ" }));
   expect((document.getElementById("ml-dbscan") as HTMLDetailsElement).open).toBe(true);
   fireEvent.click(chooser.getByRole("button", { name: "Phân loại có nhãn" }));
-  expect(picks.getByText("Hồi quy logistic")).toBeInTheDocument();
+  expect(picks.getByText("Hồi quy logistic · Cơ bản")).toBeInTheDocument();
   expect(screen.getByText("So sánh cả 33 thuật toán")).toBeInTheDocument();
 });

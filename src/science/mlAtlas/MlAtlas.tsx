@@ -70,7 +70,7 @@ function Chooser({ lang }: { lang: Lang }) {
               <li key={a.id}><a href={`#ml-${a.id}`} onClick={() => openCard(a.id)}>{pick(a.title, lang)}</a>: <MathText text={pick(a.strengths[0]!, lang)} /> <em><MathText text={pick(a.use[0]!, lang)} /></em></li>
             ))}
             {old.map((k) => (
-              <li key={k.lab}><strong>{pick(k.title, lang)}</strong> ({en ? "see" : "xem tab"} {pick(LEVEL_TAB[k.level], lang)}): {pick(k.plus, lang)} <em>{pick(k.use, lang)}</em></li>
+              <li key={k.lab}><strong>{`${pick(k.title, lang)} · ${pick(LEVEL_TAB[k.level], lang)}`}</strong>: {pick(k.plus, lang)} <em>{pick(k.use, lang)}</em></li>
             ))}
           </ul>
         )}
@@ -227,7 +227,8 @@ function Compare({ lang }: { lang: Lang }) {
   const en = lang === "en";
   const rows = [
     ...algorithms.map((a) => ({ key: a.id, title: a.title, tasks: a.tasks, fit: a.fit, isNew: true })),
-    ...known.map((k) => ({ key: k.lab, title: k.title, tasks: k.tasks, fit: k.fit, isNew: false })),
+    // Ghi kèm mức bài để phân biệt với tiêu đề bài gốc ở các tab phía trên.
+    ...known.map((k) => ({ key: k.lab, title: [`${k.title[0]} · ${LEVEL_TAB[k.level][0]}`, `${k.title[1]} · ${LEVEL_TAB[k.level][1]}`] as Pair, tasks: k.tasks, fit: k.fit, isNew: false })),
   ];
   return (
     <details className="ml-compare">
