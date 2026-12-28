@@ -160,4 +160,7 @@ export const insightChecks: Record<string, readonly [string, string, string]> = 
   "8/pt-bac-nhat-8": ["72/3-1","3*15","45"],
   "8/thales": ["20*2/(2+3)","15/3","5"],
   "8/xac-suat-8": ["100/2","3/6","1/2"],
+  "9/pt-quy-ve-bac-nhat": ["3+4","3*(4-4)","0"],
+  "9/tu-giac-noi-tiep-9": ["22*18*140/(7*180)+2*18","10+2*6","22"],
+  "9/on-vao-10": ["9-9","5**2-4*4","9"],
 };

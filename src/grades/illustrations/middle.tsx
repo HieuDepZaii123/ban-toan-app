@@ -405,4 +405,39 @@ export const middle: Scenes = {
       return path("M110 88 L"+at(i)+" A68 68 0 0 1 "+at(i+1)+"Z",i%4 ? paper : gold,ink,1.8);})}
     {dot(110,88,6,rust)}{label(268,68,"12 phần",ink,19)}{label(268,104,"3 phần có quà",rust,18)}</>],
   "8/xs-thuc-nghiem-8": ["Trong 200 hạt gieo thử có 184 hạt nảy mầm.", ()=>portion(184,200,"200 hạt gieo thử","184 nảy mầm","16 không")],
+  "9/pt-tich": ["Mảnh vườn vuông cạnh x được nối thêm 3 m, tổng diện tích 40 m².", ()=><>
+    {box(96,34,104,104,mint)}{box(200,34,62,104,gold,rust)}{label(148,86,"Vườn vuông",teal,16)}{label(231,86,"Thêm",rust,16)}
+    {label(80,86,"x",ink,19)}{label(148,156,"x",ink,19)}{label(231,156,"3 m",ink)}{label(180,17,"Tất cả 40 m²",blue)}</>],
+  "9/pt-mau": ["12 g muối hòa với nước thành dung dịch nồng độ 8%.", ()=>flow("12 g","+ ? g","8%",["Muối","Nước","Dung dịch"])],
+  "9/can-bac-ba": ["Bể cá hình lập phương có dung tích 343 lít.", ()=><>
+    {box(125,52,92,92,sky,blue)}{path("M125 52 L157 24 H249 L217 52Z",paper,blue)}{path("M217 52 L249 24 V116 L217 144Z",mint,blue)}
+    {label(171,98,"343 lít",blue)}{label(171,161,"? dm",rust,19)}</>],
+  "9/tu-giac-noi-tiep": ["Tứ giác ABCD có bốn đỉnh trên đường tròn. Góc A bằng 82 độ, góc C cần tìm.", ()=><>
+    <circle cx={180} cy={88} r={72} fill={sky} stroke={blue} strokeWidth={2.5}/>{path("M108 88 L190 16.7 L250.9 100.5 L190 159.3Z",mint)}
+    {label(94,88,"A",ink,16)}{label(206,11,"B",ink,16)}{label(266,103,"C",ink,16)}{label(206,166,"D",ink,16)}
+    {label(136,88,"82°",rust,19)}{label(230,99,"?",rust,24)}</>],
+  "9/do-dai-cung": ["Con lắc dài 60 cm quét góc 30 độ, đầu con lắc vạch một cung.", ()=><>
+    {line(148.9,131.9,180,16,teal)}{line(211.1,131.9,180,16,teal)}{path("M148.9 131.9 A120 120 0 0 0 211.1 131.9","none",rust,4)}
+    {dot(180,16,5,ink)}{dot(148.9,131.9,8,gold,rust)}{dot(211.1,131.9,8,gold,rust)}
+    {label(126,72,"60 cm",teal)}{label(180,92,"30°",ink,17)}{label(180,161,"Cung dài ?π cm",rust)}</>],
+  "9/khong-gian-mau-9": ["Bảng ghép 3 món cơm với 4 loại nước.", ()=><>
+    {repeat(4,i=>label(136+i*60,22,"Nước "+(i+1),blue,15))}{repeat(3,i=>label(62,58+i*42,"Cơm "+(i+1),rust,16))}
+    {repeat(12,i=>box(110+(i%4)*60,42+Math.floor(i/4)*42,52,32,mint))}</>],
+  "9/lai-suat": ["Gửi 20 triệu đồng, mỗi năm số tiền nhân với 1,05, trong 2 năm.", ()=>flow("20 triệu","× 1,05","? triệu",["Ban đầu","Mỗi năm","Sau 2 năm"])],
+  "9/dong-nuoc": ["Ca nô xuôi dòng 28 km/h, ngược dòng 22 km/h. Cần tìm vận tốc dòng nước.", ()=><>
+    {box(20,14,320,148,sky,blue,8)}{arrow(60,56,300,56,teal,4)}{arrow(300,104,60,104,rust,4)}
+    {label(180,36,"Xuôi dòng 28 km/h",teal)}{label(180,84,"Ngược dòng 22 km/h",rust)}
+    {arrow(60,140,104,140,blue)}{label(210,140,"Dòng nước ? km/h",blue)}</>],
+  "9/on10-rut-gon": ["Khung vuông nhỏ có diện tích x cm², khung lớn có cạnh dài hơn 3 cm.", ()=><>
+    {box(66,58,80,80,mint)}{box(208,24,114,114,peach,rust)}{label(106,98,"x cm²",teal)}{label(265,81,"x = 49",ink)}
+    {label(106,156,"√x cm",teal)}{label(265,156,"√x + 3 = ? cm",rust)}</>],
+  "9/on10-vi-et": ["Mảnh đất chữ nhật có hai cạnh là hai nghiệm x₁, x₂, diện tích 45 m².", ()=><>
+    {box(88,30,184,102,mint)}{label(180,81,"45 m²",teal,20)}{label(180,151,"x₁",rust,20)}{label(68,81,"x₂",rust,20)}</>],
+  "9/on10-lap-he": ["Có 90 vé gồm loại 50 nghìn và loại 80 nghìn, tổng tiền 5 400 nghìn đồng.", ()=><>
+    {badge(100,52,128,"50 nghìn")}{badge(260,52,128,"80 nghìn",true)}{label(180,52,"+",ink,24)}
+    {label(100,98,"x vé",teal)}{label(260,98,"y vé",rust)}{label(180,142,"90 vé, thu 5 400 nghìn",ink)}</>],
+  "9/on10-hinh": ["Mái vòm là cung tròn tâm O, dây AB dài 24 m, tâm cách dây 5 m.", ()=><>
+    {path("M72 105 A117 117 0 0 1 288 105Z",sky,blue,3)}{line(180,150,180,105,teal,2.5,true)}{line(180,150,72,105,rust,3)}
+    {dot(180,150,4,ink)}{label(180,86,"24 m",blue)}{label(204,128,"5 m",teal,17)}{label(110,142,"? m",rust,19)}
+    {label(56,106,"A",ink,16)}{label(304,106,"B",ink,16)}{label(196,162,"O",ink,16)}</>],
 };

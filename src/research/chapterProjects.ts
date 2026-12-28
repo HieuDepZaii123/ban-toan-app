@@ -636,4 +636,16 @@ export const chapterProjects: Record<string, { vi: string; en: string }> = {
     vi: "Nắp chai rơi ngửa với xác suất bao nhiêu? Tung 100 lần, vẽ tần suất sau mỗi 10 lần rồi xem nó ổn định quanh số nào.",
     en: "How likely is a bottle cap to land open side up? Toss it 100 times, plot the frequency every 10 tosses and see where it settles.",
   },
+  "9/pt-quy-ve-bac-nhat": {
+    vi: "Pha nước chanh thế nào cho vừa? Lập phương trình chứa ẩn ở mẫu để đạt nồng độ đường 10%, pha thử ba mẫu rồi so vị.",
+    en: "How do you mix lemonade to taste? Write an equation with the unknown in the denominator for 10% sugar, mix three samples and compare.",
+  },
+  "9/tu-giac-noi-tiep-9": {
+    vi: "Bánh xe đạp đi được bao xa khi quay một góc? Đo bán kính, tính độ dài cung cho ba góc rồi lăn thật để so sánh.",
+    en: "How far does a bike wheel roll through an angle? Measure the radius, compute three arc lengths, then roll it and compare.",
+  },
+  "9/on-vao-10": {
+    vi: "Bạn mất điểm ở đâu khi ôn vào 10? Chấm lại ba đề đã làm, phân loại lỗi theo bốn dạng bài rồi lập kế hoạch sửa trong hai tuần.",
+    en: "Where do you lose marks in exam practice? Re-mark three papers, sort the errors by the four problem types and plan two weeks of fixes.",
+  },
 };
