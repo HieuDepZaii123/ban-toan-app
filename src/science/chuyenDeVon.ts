@@ -38,8 +38,8 @@ export const cauTrucVon: ChuyenDe[] = [
     ],
     luyen: [
       {
-        q: "Cùng hai công ty U và L (EBIT 150, giá trị 1000, lãi vay 10%, không thuế), nhưng L vay 300 thay vì 500. Tính giá trị cổ phần L, lợi suất cổ phần r_E bằng dòng tiền và bằng MM II, rồi kiểm tra WACC.",
-        qEn: "Use the same firms U and L (EBIT 150, value 1000, interest 10%, no taxes), but L borrows 300 instead of 500. Find L's equity value, its equity return r_E from cash flows and from MM II, and check WACC.",
+        q: "Cùng hai công ty U và L (EBIT 150, giá trị 1000, lãi vay 10%, không thuế), nhưng L vay 300 thay vì 500. Tính giá trị cổ phần L, lợi suất cổ phần bằng dòng tiền và bằng MM II, rồi kiểm tra WACC.",
+        qEn: "Use the same firms U and L (EBIT 150, value 1000, interest 10%, no taxes), but L borrows 300 instead of 500. Find L's equity value, its equity return from cash flows and from MM II, and check WACC.",
         answer: R`Cổ phần L đáng giá $700$, $r_E=\frac{120}{700}\approx 17{,}14\%$ theo cả hai cách, và WACC vẫn bằng $15\%$.`,
         answerEn: R`L's equity is worth $700$, $r_E=\frac{120}{700}\approx 17.14\%$ by both methods, and WACC is still $15\%$.`,
         steps: [
@@ -58,8 +58,8 @@ export const cauTrucVon: ChuyenDe[] = [
         ],
       },
       {
-        q: "Giả sử cổ phần L (nợ 500) bị định giá chỉ 400, tức V_L = 900. Bạn đang giữ 10% cổ phần U. Hãy lập giao dịch kinh doanh chênh lệch giá và tính khoản lãi chắc chắn.",
-        qEn: "Suppose L's equity (debt 500) is priced at only 400, so V_L = 900. You hold 10% of U. Set up the arbitrage and find the sure profit.",
+        q: "Giả sử cổ phần L (nợ 500) bị định giá chỉ 400, tức giá trị công ty L chỉ còn 900. Bạn đang giữ 10% cổ phần U. Hãy lập giao dịch kinh doanh chênh lệch giá và tính khoản lãi chắc chắn.",
+        qEn: "Suppose L's equity (debt 500) is priced at only 400, so firm L is valued at only 900. You hold 10% of U. Set up the arbitrage and find the sure profit.",
         answer: R`Bán $10\%$ cổ phần U được $100$, mua $10\%$ cổ phần L ($40$) và $10\%$ trái phiếu L ($50$), lãi chắc $10$ mà dòng tiền vẫn là $15$ mỗi năm.`,
         answerEn: R`Sell $10\%$ of U for $100$, buy $10\%$ of L's shares ($40$) and $10\%$ of L's bonds ($50$): a sure profit of $10$ with the same $15$ a year.`,
         steps: [
@@ -107,8 +107,8 @@ export const cauTrucVon: ChuyenDe[] = [
     ],
     luyen: [
       {
-        q: "Với công ty U như trên (V_U = 1000, r_U = 12%, thuế suất 20%), công ty L vay 800 với lãi 10%. Tính V_L, giá trị cổ phần, r_E theo dòng tiền và theo MM II.",
-        qEn: "With firm U as above (V_U = 1000, r_U = 12%, tax rate 20%), firm L borrows 800 at 10%. Find V_L, equity value, and r_E from cash flows and from MM II.",
+        q: "Với công ty U như trên (giá trị 1000, chi phí vốn 12%, thuế suất 20%), công ty L vay 800 với lãi 10%. Tính giá trị công ty L, giá trị cổ phần, và lợi suất cổ phần theo dòng tiền và theo MM II.",
+        qEn: "With firm U as above (value 1000, cost of capital 12%, tax rate 20%), firm L borrows 800 at 10%. Find firm L's value, its equity value, and the equity return from cash flows and from MM II.",
         answer: R`Ta có $V_L=1160$, cổ phần $360$, và $r_E=\frac{56}{360}\approx 15{,}56\%$ theo cả hai cách.`,
         answerEn: R`We get $V_L=1160$, equity $360$, and $r_E=\frac{56}{360}\approx 15.56\%$ by both methods.`,
         steps: [
@@ -174,8 +174,8 @@ export const cauTrucVon: ChuyenDe[] = [
     ],
     luyen: [
       {
-        q: "Một công ty có V_U = 1000 và thuế suất 20%. Chi phí kiệt quệ tài chính có giá trị hiện tại 0,0005·D². Tìm mức nợ tối ưu và giá trị doanh nghiệp lớn nhất.",
-        qEn: "A firm has V_U = 1000 and a 20% tax rate. Financial distress costs have present value 0.0005·D². Find the optimal debt and the largest firm value.",
+        q: "Một công ty khi không nợ có giá trị 1000 và chịu thuế suất 20%. Chi phí kiệt quệ tài chính có giá trị hiện tại 0,0005·D². Tìm mức nợ tối ưu và giá trị doanh nghiệp lớn nhất.",
+        qEn: "A firm is worth 1000 with no debt and faces a 20% tax rate. Financial distress costs have present value 0.0005·D². Find the optimal debt and the largest firm value.",
         answer: R`Nợ tối ưu là $D=200$ và giá trị lớn nhất là $V_L=1020$.`,
         answerEn: R`The optimal debt is $D=200$ and the largest value is $V_L=1020$.`,
         steps: [
