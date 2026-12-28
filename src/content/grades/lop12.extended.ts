@@ -139,7 +139,7 @@ const plan: [id: string, title: string | null, titleEn: string | null, lessons: 
   ["oxyz-thuc-te", "Cực trị tổng bình phương và Oxyz trong thực tế", "Sums of squares and Oxyz in real situations", ["vdc-cuc-tri-binh-phuong", "ung-dung-oxyz-thuc-te"]],
   ["tk-12", null, null, ["khoang-12", "lech-chuan", "hoc-may-12", "trung-vi-nhom"]],
   ["tk-12-nc", "So sánh, biến đổi mẫu số liệu và ứng dụng", "Comparing and transforming samples, with applications", ["phuong-sai-ngan", "so-sanh-hai-mau", "bien-doi-mau", "ung-dung-tk-12"]],
-  ["kiem-dinh", null, null, ["z-test", "t-test", "f-test"]],
+  ["kiem-dinh", "Kiểm định giả thuyết (mở rộng, ngoài chương trình)", "Hypothesis testing (extension, beyond the curriculum)", ["z-test", "t-test", "f-test"]],
   ["xs-12", null, null, ["co-dieu-kien", "toan-phan", "bayes", "hoc-may-tiep-12"]],
   ["xs-12-nc", "Sơ đồ cây, quy tắc nhân và biến cố độc lập", "Tree diagrams, the multiplication rule and independent events", ["cay-xac-suat", "cong-thuc-nhan", "doc-lap-12"]],
   ["xs-12-ud", "Bayes trên sơ đồ cây và ứng dụng", "Bayes on a tree diagram, with applications", ["bayes-cay", "ung-dung-xs-12"]],
