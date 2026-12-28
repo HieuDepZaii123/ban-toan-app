@@ -13,6 +13,7 @@ import { RecallList } from "../study/RecallList.tsx";
 import { Motion } from "../motion/Motion.tsx";
 import { Room } from "./Room.tsx";
 import { DeskTools, Welcome } from "./Welcome.tsx";
+import { GradeStart } from "./GradeStart.tsx";
 import { WhyDifferent } from "./WhyDifferent.tsx";
 
 export function HomeDesk() {
@@ -71,7 +72,7 @@ export function HomeDesk() {
                 </form>
                 <ProgressLine />
               </div>
-              {!terms.length && <Continue />}
+              {!terms.length && <StartOrContinue />}
             </section>
           }
         />
@@ -171,6 +172,12 @@ function ProgressLine() {
         : t(lang, `${done}/${QUESTION_TOTAL} câu đúng, ${streaks} ngày liên tiếp.`, `${done}/${QUESTION_TOTAL} correct, ${streaks}-day streak.`)}
     </p>
   );
+}
+
+/** A newcomer picks a grade first; someone with a sheet open goes back to it. */
+function StartOrContinue() {
+  const lastId = useSlice((data) => data.lastId);
+  return lastId ? <Continue /> : <GradeStart />;
 }
 
 function Continue() {

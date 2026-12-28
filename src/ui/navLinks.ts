@@ -49,6 +49,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: "/kien-thuc", id: "grades", label: "Lớp 1–12", en: "Grades 1–12", nested: true },
       { href: "/so-cong-thuc", id: "formula", label: "Công thức", en: "Formulas" },
       { href: "/phuong-phap", id: "methods", label: "Phương pháp giải", en: "Methods", nested: true },
+      { href: "/hoc-lech", id: "hoclech", label: "Toán cho người học lệch", en: "Learn from your strengths", nested: true },
       { href: "/tai-lieu", id: "packs", label: "Tài liệu ôn tập", en: "Study notes", nested: true },
     ],
   },
