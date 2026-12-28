@@ -296,6 +296,8 @@ export const middle: Scenes = {
   "9/rut-gon-can": ["Tấm vuông có diện tích 72 xentimét vuông, cạnh bằng a căn hai xentimét.", ()=>square("a√2 cm","72 cm²")],
   "9/nhan-can": ["Vườn chữ nhật có cạnh dài căn 27 m và cạnh ngắn căn 12 m.", ()=><>
     {box(106,40,174,116,mint)}{label(193,20,"√27 m")}{label(62,98,"√12 m")}{label(193,98,"? m²",teal,22)}</>],
+  "9/truc-can-mau": ["Tấm gỗ chữ nhật diện tích 12 đề-xi-mét vuông, một cạnh dài căn 6 đề-xi-mét.", ()=><>
+    {box(84,54,200,100,gold,rust)}{label(184,104,"12 dm²")}{label(184,32,"a√6 dm",rust,20)}{label(42,104,"√6 dm",teal)}</>],
   "9/y-ax2": ["Đồ thị quãng đường s bằng 1,5 lần bình phương thời gian, đánh dấu t bằng 6.", ()=>
     plot({x:[0,7],y:[0,75],f:t=>1.5*t*t,axes:["t","s"],marks:[[6,"6"]],notes:["1,5t²","s(6) = ?"]})],
   "9/doi-xung": ["Parabol y bằng ax², đánh dấu hai điểm đối xứng tại âm 3 và 3. Giá trị tại 3 là 12 cm.", ()=>
@@ -321,10 +323,32 @@ export const middle: Scenes = {
     {line(115,88,271,23)}{path("M115 37 H129 V23","none",ink,2)}
     {dot(115,88,4,ink)}{dot(271,23,5,rust)}{label(85,65,"5 cm",ink,16)}
     {label(216,78,"13 cm")}{label(304,23,"?",rust,22)}</>],
+  "9/vi-tri-dt-dtron": ["Bồn hoa tròn bán kính 10 m, lối đi thẳng cách tâm 6 m cắt qua bồn.", ()=><>
+    {dot(150,84,66,mint,teal)}{line(24,123.6,336,123.6,guide,7)}{line(97.2,123.6,202.8,123.6,rust,7)}
+    {line(150,84,150,123.6,blue,2.5,true)}{line(150,84,97.2,123.6,ink,2.5)}{path("M150 113 H160 V123","none",blue,2)}{dot(150,84,4,ink)}
+    {label(150,68,"O")}{label(180,102,"6 m",blue,17)}{label(114,88,"10 m",ink,14)}{label(250,96,"? m",rust,20)}{line(238,106,196,119,rust,1.5)}{label(290,144,"Lối đi",ink,16)}</>],
+  "9/vi-tri-hai-dtron": ["Hai bánh răng tròn bán kính 7 cm và 4 cm tiếp xúc ngoài với nhau.", ()=><>
+    {dot(112,78,63,mint,teal)}{dot(211,78,36,peach,rust)}{line(112,78,211,78,ink,2.5)}{dot(112,78,4,ink)}{dot(211,78,4,ink)}{dot(175,78,4,blue)}
+    {label(143,62,"7 cm",teal,17)}{label(212,60,"4 cm",rust,15)}{span(112,211,168,"")}{label(244,164,"? cm",rust)}</>],
   "9/goc-noi-tiep": ["Hai bán kính tạo góc 116°. Góc có đỉnh trên cung lớn cùng chắn cung nhỏ ấy.", ()=><>
     {dot(180,88,74,sky,blue)}{path("M117.24 48.79 L180 88 L242.76 48.79 A74 74 0 0 0 117.24 48.79Z",gold,rust)}
     {path("M117.24 48.79 L180 162 L242.76 48.79","none",teal,3)}{dot(180,88,4,rust)}
     {label(180,49,"116°",ink,16)}{label(180,128,"?",teal,20)}</>],
+  "9/ngoai-noi-tiep-tg": ["Vườn tam giác vuông có hai cạnh góc vuông 30 m và 40 m, vòi tưới cách đều ba góc.", ()=><>
+    <circle cx={180} cy={88} r={70} fill={sky} stroke={blue} strokeWidth="2" strokeDasharray="5 5"/>
+    {path("M124 130 V46 L236 130Z",mint)}{path("M124 120 H134 V130","none",teal,2)}
+    {line(180,88,124,130,rust,2.5,true)}{line(124,46,236,130,rust,2.5)}{dot(180,88,6,blue)}
+    {label(82,88,"30 m",teal)}{label(180,144,"40 m",teal,16)}{label(288,58,"Vòi tưới",blue,17)}{line(256,62,188,85,blue,1.5)}</>],
+  "9/da-giac-deu": ["Vòng đu quay có mười hai ca-bin cách đều nhau, hai nan liền nhau được tô đậm.", ()=><>
+    {dot(180,88,70,paper,teal)}
+    {repeat(12,i=>{ const a=i*Math.PI/6, x=180+70*Math.sin(a), y=88-70*Math.cos(a);
+      return <>{line(180,88,x,y,i<2?rust:guide,i<2?3.5:1.5)}{dot(x,y,8,i<2?gold:mint,i<2?rust:teal)}</>; })}
+    {dot(180,88,5,ink)}{label(238,20,"?°",rust,20)}{label(306,88,"12 ca-bin",ink,17)}</>],
+  "9/phep-quay": ["Mặt đồng hồ, kim phút quay từ số 12 đến số 5 theo chiều kim đồng hồ.", ()=><>
+    {dot(180,88,82,paper,ink)}
+    {repeat(12,i=>label(180+68*Math.sin((i+1)*Math.PI/6),88-68*Math.cos((i+1)*Math.PI/6),i+1,ink,15))}
+    {line(180,88,180,36,guide,3,true)}{line(180,88,206,133,teal,4)}{path("M180 60 A28 28 0 0 1 194 112.25","none",rust,2.5)}
+    {dot(180,88,5,ink)}{label(228,88,"?°",rust,20)}</>],
   "9/tru": ["Lòng ống hình trụ có bán kính đáy 3 cm và chiều cao 10 cm.", ()=>roundSolid(false)],
   "9/non-cau": ["Hình nón có bán kính đáy 6 cm, chiều cao vuông góc với đáy 9 cm.", ()=>roundSolid(true)],
   "9/hinh-cau-9": ["Mặt cầu có bán kính nối tâm đến bề mặt dài 7 cm.", ()=><>

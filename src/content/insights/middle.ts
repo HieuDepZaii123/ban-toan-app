@@ -419,6 +419,17 @@ export const middleInsights: Record<string, Insight> = {
     takeaway: ["Góc 50° nằm giữa bán kính và dây. Góc cần tìm là phần còn lại của góc vuông.","The 50° angle lies between the radius and chord. The desired angle is the rest of the right angle.","Les 50° sont entre le rayon et la corde. L’angle cherché complète l’angle droit.","50°は半径と弦の間の角。求めるのは直角の残りの部分だ。"],
     link: "9/tiep-tuyen",
   },
+  "9/da-giac-deu-9": {
+    idea: ["Các hình ghép khít quanh một điểm khi tổng các góc ở điểm đó bằng 360°.","Shapes fit around a point with no gap when the angles there add up to 360°.","Des figures s’assemblent sans trou autour d’un point quand la somme des angles y vaut 360°.","1点に集まる角の和が360°になると、図形はすき間なくならぶよ。"],
+    example: "360^\\circ:60^\\circ=6",
+    question: ["Quanh một điểm có hai hình bát giác đều và một đa giác đều nữa ghép khít nhau. Đa giác kia có mấy cạnh?","Two regular octagons and one more regular polygon fit exactly around a point. How many sides does that polygon have?","Deux octogones réguliers et un autre polygone régulier s’assemblent exactement autour d’un point. Combien de côtés a ce polygone ?","正八角形2つと、もう1つの正多角形が、1点のまわりにぴったりならぶ。その正多角形の辺は何本かな。"],
+    hint: ["Tính góc của bát giác đều trước.","Find the angle of a regular octagon first.","Calcule d’abord l’angle d’un octogone régulier.","まず、正八角形の1つの角を求めよう。"],
+    choices: ["3","5","6","4"],
+    answer: 3,
+    steps: ["2\\cdot 135^\\circ=270^\\circ","360^\\circ-270^\\circ=90^\\circ\\Rightarrow n=4"],
+    takeaway: ["Góc 90° là góc của hình vuông. Kiểu lát bát giác xen hình vuông hay gặp ở sàn nhà.","A 90° angle belongs to a square. Octagons with squares are a common floor pattern.","L’angle de 90° est celui d’un carré. Ce motif d’octogones et de carrés est courant sur les sols.","90°は正方形の角だね。正八角形と正方形を組み合わせたゆかは、よく見かけるよ。"],
+    link: "9/da-giac-deu",
+  },
   "9/khoi": {
     idea: ["Thể tích hình trụ tròn đứng bằng diện tích đáy nhân chiều cao. Bán kính ảnh hưởng qua bình phương, chiều cao ảnh hưởng theo tỉ lệ thuận.","The volume of a right circular cylinder is its base area times its height. Radius enters quadratically and height linearly.","Le volume d’un cylindre droit est l’aire de sa base multipliée par sa hauteur. Le rayon intervient au carré et la hauteur au premier degré.","直円柱の体積は底面積に高さをかけたもの。半径は2乗、高さはそのまま体積に効く。"],
     example: "r=3,\\ h=2\\Rightarrow V=18\\pi",

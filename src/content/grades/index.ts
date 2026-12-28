@@ -6,7 +6,7 @@ import { lop05 } from "./lop05.extended.ts";
 import { lop06 } from "./lop06.extended.ts";
 import { lop07 } from "./lop07.extended.ts";
 import { lop08 } from "./lop08.extended.ts";
-import { lop09 } from "./lop09.ts";
+import { lop09 } from "./lop09.extended.ts";
 import { lop10 } from "./lop10.extended.ts";
 import { lop11 } from "./lop11.extended.ts";
 import { lop12 } from "./lop12.extended.ts";
