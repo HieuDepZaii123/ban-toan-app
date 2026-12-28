@@ -26,6 +26,7 @@ const QuadSolver = lazy(() => import("../workshop/QuadSolver.tsx").then(m => ({ 
 const CoordSolver = lazy(() => import("../workshop/CoordSolver.tsx").then(m => ({ default: m.CoordSolver })));
 const SolidSolver = lazy(() => import("../workshop/SolidSolver.tsx").then(m => ({ default: m.SolidSolver })));
 const RoundSolver = lazy(() => import("../workshop/RoundSolver.tsx").then(m => ({ default: m.RoundSolver })));
+const SpaceEquations = lazy(() => import("../workshop/SpaceEquations.tsx").then(m => ({ default: m.SpaceEquations })));
 const OxyzSolver = lazy(() => import("../workshop/OxyzSolver.tsx").then(m => ({ default: m.OxyzSolver })));
 const Challenges = lazy(() => import("../workshop/Challenges.tsx").then(m => ({ default: m.Challenges })));
 
@@ -81,6 +82,7 @@ const areas = [
       { label: ["Tứ giác đặc biệt", "Special quadrilaterals"], id: "tu-giac", View: QuadSolver },
       { label: ["Tọa độ Oxy", "Coordinates"], id: "toa-do", View: CoordSolver },
       { label: ["Tọa độ Oxyz", "Coordinates in space"], id: "oxyz", View: OxyzSolver },
+      { label: ["Phương trình Oxyz", "Equations in space"], id: "phuong-trinh-oxyz", View: SpaceEquations },
       { label: ["Hình chóp, lăng trụ", "Pyramids and prisms"], id: "chop-lang-tru", View: SolidSolver },
       { label: ["Nón, trụ, cầu", "Cones, cylinders, spheres"], id: "non-tru-cau", View: RoundSolver },
       { label: ["Đường tròn ngoại tiếp", "Circumcircle"], id: "ngoai-tiep", View: CircleTask },

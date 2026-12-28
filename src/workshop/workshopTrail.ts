@@ -111,6 +111,12 @@ export const trail = {
     hint:["Tìm đường sinh l = √(r² + h²), rồi dùng S = πrl.","Find the slant height l = √(r² + h²), then use S = πrl."],
     solution:["l = √(9 + 16) = 5, nên S = π · 3 · 5 = 15π, k = 15.","l = √(9 + 16) = 5, so S = π · 3 · 5 = 15π and k = 15."],answer:15
   },
+  "phuong-trinh-oxyz":{
+    tags:"phương trình mặt phẳng đường thẳng mặt cầu giao điểm hình chiếu đối xứng khoảng cách plane line sphere equation intersection projection",
+    prompt:["Khoảng cách từ A(1; 2; 3) đến mặt phẳng (P): 2x + 2y − z + 6 = 0 bằng bao nhiêu?","What is the distance from A(1; 2; 3) to the plane 2x + 2y − z + 6 = 0?"],
+    hint:["Dùng d = |ax₀ + by₀ + cz₀ + d| / √(a² + b² + c²).","Use d = |ax₀ + by₀ + cz₀ + d| / √(a² + b² + c²)."],
+    solution:["d = |2 + 4 − 3 + 6| / √(4 + 4 + 1) = 9/3 = 3.","d = |2 + 4 − 3 + 6| / √(4 + 4 + 1) = 9/3 = 3."],answer:3
+  },
   "ngoai-tiep":{
     tags:"bán kính tâm đường kính vuông circumcenter radius diameter",
     prompt:["Tam giác vuông có cạnh huyền 10. Đường tròn ngoại tiếp có bán kính bao nhiêu?","A right triangle has hypotenuse 10. What is the circumradius?"],
