@@ -7,7 +7,7 @@ import { solveAngles } from "./circleAngles.ts";
 
 beforeEach(() => setLang("vi"));
 
-function values(mode: Parameters<typeof solveAngles>[0], v: Record<string, number>) {
+function values(mode: Parameters<typeof solveAngles>[0], v: Record<string, number | undefined>) {
   const r = solveAngles(mode, v);
   if (!r.ok) throw new Error(r.message);
   return r.solved.values;
