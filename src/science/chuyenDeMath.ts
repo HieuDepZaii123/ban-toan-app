@@ -80,3 +80,68 @@ export function statements(entries: Entry[]) {
   const equity = b.capital + profit;
   return { revenue, expenses, profit, current, nonCurrent, assets: current + nonCurrent, liabilities, equity };
 }
+
+/* ---------- An ninh mạng: số học đồng dư, RSA nhỏ, Caesar ---------- */
+
+/** Lũy thừa theo mô-đun bằng bình phương liên tiếp, dùng BigInt để không tràn số. */
+export function powMod(base: number, exp: number, mod: number): number {
+  let b = BigInt(base) % BigInt(mod);
+  let e = BigInt(exp);
+  const m = BigInt(mod);
+  let r = 1n % m;
+  while (e > 0n) {
+    if (e & 1n) r = (r * b) % m;
+    b = (b * b) % m;
+    e >>= 1n;
+  }
+  return Number(r);
+}
+
+export function gcd(a: number, b: number): number {
+  while (b) [a, b] = [b, a % b];
+  return Math.abs(a);
+}
+
+/** Nghịch đảo của a theo mô-đun m bằng thuật toán Euclid mở rộng; null khi không tồn tại. */
+export function modInverse(a: number, m: number): number | null {
+  let [r0, r1, s0, s1] = [a % m, m, 1, 0];
+  while (r1) {
+    const q = Math.floor(r0 / r1);
+    [r0, r1] = [r1, r0 - q * r1];
+    [s0, s1] = [s1, s0 - q * s1];
+  }
+  return r0 === 1 ? ((s0 % m) + m) % m : null;
+}
+
+export function isPrime(n: number): boolean {
+  if (n < 2) return false;
+  for (let i = 2; i * i <= n; i++) if (n % i === 0) return false;
+  return true;
+}
+
+/** Khóa RSA đồ chơi từ hai số nguyên tố nhỏ và số mũ công khai e. */
+export function rsaToy(p: number, q: number, e: number) {
+  const n = p * q;
+  const phi = (p - 1) * (q - 1);
+  const d = gcd(e, phi) === 1 ? modInverse(e, phi) : null;
+  return { n, phi, d };
+}
+
+/** Dịch các chữ cái A–Z đi k vị trí, giữ nguyên ký tự khác; chữ có dấu tiếng Việt được bỏ dấu trước. */
+export function caesar(text: string, k: number): string {
+  const shift = ((k % 26) + 26) % 26;
+  return text
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D")
+    .toUpperCase()
+    .replace(/[A-Z]/g, (c) => String.fromCharCode(((c.charCodeAt(0) - 65 + shift) % 26) + 65));
+}
+
+/** Số lần xuất hiện của từng chữ A–Z. */
+export function letterCounts(text: string): number[] {
+  const counts = new Array<number>(26).fill(0);
+  for (const c of caesar(text, 0)) {
+    const i = c.charCodeAt(0) - 65;
+    if (i >= 0 && i < 26) counts[i]!++;
+  }
+  return counts;
+}

@@ -111,6 +111,90 @@ export const thongKeDang: TopicDang = {
         kind: "luyen",
       },
     },
+    {
+      name: "Mốt của mẫu số liệu ghép nhóm",
+      nhanDang: R`Số liệu cho theo các nhóm cùng độ dài kèm tần số, đề hỏi mốt, tức giá trị xuất hiện dày nhất.`,
+      phuongPhap: R`Chọn nhóm có tần số lớn nhất $[a;a+h)$ với tần số $n_m$. Gọi $n_{m-1}$, $n_{m+1}$ là tần số nhóm liền trước và liền sau. Mốt là $M_0=a+\frac{n_m-n_{m-1}}{(n_m-n_{m-1})+(n_m-n_{m+1})}\cdot h$. Công thức dời mốt về phía nhóm bên cạnh có tần số lớn hơn.`,
+      viDu: {
+        prompt: R`Thời gian chờ xe buýt (phút) của $25$ người: nhóm $[0;10)$ có $5$ người, $[10;20)$ có $12$ người, $[20;30)$ có $8$ người. Tìm mốt.`,
+        steps: [
+          { claim: R`Nhóm có tần số lớn nhất là $[10;20)$ với $n_m=12$, $n_{m-1}=5$, $n_{m+1}=8$, $h=10$.`, why: R`Mốt nằm trong nhóm dày đặc nhất, nên trước hết phải xác định đúng nhóm đó cùng hai nhóm kề.` },
+          { claim: R`Ta có $M_0=10+\frac{7}{7+4}\cdot 10=\frac{180}{11}\approx 16{,}36$.`, why: R`Hiệu với nhóm trước là $7$, với nhóm sau là $4$, nên mốt lệch về phía nhóm trước nhiều hơn một chút so với giữa nhóm.` },
+        ],
+        ket: R`Mốt xấp xỉ $16{,}36$ phút.`,
+        checks: [{ expr: "10+Rational(12-5, (12-5)+(12-8))*10", expect: "Rational(180,11)" }],
+      },
+      loi: "Lấy luôn trung điểm của nhóm có tần số lớn nhất làm mốt, hoặc đảo thứ tự hai nhóm kề.",
+      ungDung: "Xác định cỡ giày, khung giờ hay mức giá được chọn nhiều nhất để nhập hàng và xếp lịch.",
+      kyNang: "Đọc bảng tần số, nội suy trong một khoảng và hiểu ý nghĩa của từng số trong công thức.",
+      luyen: {
+        kind: "luyen",
+        prompt: R`Điểm của một lớp: $[40;50)$ có $3$ bạn, $[50;60)$ có $9$ bạn, $[60;70)$ có $15$ bạn, $[70;80)$ có $6$ bạn. Tìm mốt.`,
+        think: R`Nhóm dày nhất là $[60;70)$. Lấy hiệu tần số với nhóm trước và nhóm sau rồi thay vào công thức.`,
+        answer: R`Mốt bằng $64$ điểm.`,
+        steps: [
+          { claim: R`Với nhóm $[60;70)$ có $n_m=15$, $n_{m-1}=9$, $n_{m+1}=6$.`, why: R`Đây là nhóm có tần số lớn nhất, và hai nhóm kề là $[50;60)$ và $[70;80)$.` },
+          { claim: R`Vậy $M_0=60+\frac{6}{6+9}\cdot 10=64$.`, why: R`Hiệu với nhóm trước là $6$ và với nhóm sau là $9$, nên mốt nằm gần đầu trái của nhóm hơn.` },
+        ],
+        checks: [{ expr: "60+Rational(15-9,(15-9)+(15-6))*10", expect: "64" }],
+      },
+    },
+    {
+      name: "Trung vị của mẫu số liệu ghép nhóm",
+      nhanDang: R`Số liệu ghép nhóm, đề hỏi trung vị, tức giá trị chia đôi số quan sát.`,
+      phuongPhap: R`Tính tần số tích lũy và tìm nhóm $[a;a+h)$ đầu tiên có tần số tích lũy đạt $\frac n2$. Gọi $f$ là tần số nhóm đó và $c$ là tần số tích lũy của các nhóm đứng trước. Trung vị là $M_e=a+\frac{\frac n2-c}{f}\cdot h$, nghĩa là ta nội suy tuyến tính bên trong nhóm.`,
+      viDu: {
+        prompt: R`Với dữ liệu thời gian chờ ở dạng trên ($5$, $12$, $8$ người trong các nhóm $[0;10)$, $[10;20)$, $[20;30)$), tìm trung vị.`,
+        steps: [
+          { claim: R`Có $n=25$ nên $\frac n2=12{,}5$. Tần số tích lũy là $5$, $17$, $25$, nên trung vị nằm trong nhóm $[10;20)$.`, why: R`Nhóm đầu chỉ có $5$ người, chưa đủ một nửa, còn đến hết nhóm thứ hai đã có $17$ người.` },
+          { claim: R`Ta có $M_e=10+\frac{12{,}5-5}{12}\cdot 10=16{,}25$.`, why: R`Cần thêm $7{,}5$ người trong số $12$ người của nhóm, nên đi thêm $\frac{7{,}5}{12}$ độ dài nhóm.` },
+        ],
+        ket: R`Trung vị là $16{,}25$ phút.`,
+        checks: [{ expr: "10+(Rational(25,2)-5)/12*10", expect: "Rational(65,4)" }],
+      },
+      loi: "Chọn nhóm theo tần số lớn nhất thay vì theo tần số tích lũy, nhầm trung vị với mốt.",
+      ungDung: "Báo cáo thu nhập hay giá nhà, nơi trung vị ít bị kéo lệch bởi vài giá trị rất lớn.",
+      kyNang: "Dùng tần số tích lũy để định vị, rồi nội suy tuyến tính trong một khoảng.",
+      luyen: {
+        kind: "luyen",
+        prompt: R`Với bảng điểm ở dạng trên ($3$, $9$, $15$, $6$ bạn trong các nhóm $[40;50)$ đến $[70;80)$), tìm trung vị.`,
+        think: R`Tính $\frac n2$, lập tần số tích lũy để tìm nhóm chứa trung vị, rồi nội suy trong nhóm đó.`,
+        answer: R`Trung vị bằng $63$ điểm.`,
+        steps: [
+          { claim: R`Có $n=33$, $\frac n2=16{,}5$, tần số tích lũy là $3$, $12$, $27$, $33$, nên trung vị thuộc $[60;70)$.`, why: R`Đến hết nhóm $[50;60)$ mới có $12$ bạn, chưa đủ một nửa, còn đến hết nhóm $[60;70)$ đã có $27$ bạn.` },
+          { claim: R`Vậy $M_e=60+\frac{16{,}5-12}{15}\cdot 10=63$.`, why: R`Cần thêm $4{,}5$ bạn trong $15$ bạn của nhóm, tức ba phần mười độ dài nhóm.` },
+        ],
+        checks: [{ expr: "60+(Rational(33,2)-12)/15*10", expect: "63" }],
+      },
+    },
+    {
+      name: "Khoảng tứ phân vị và giá trị ngoại lai",
+      nhanDang: R`Đề cho một mẫu số liệu có giá trị khác thường, hỏi khoảng biến thiên, khoảng tứ phân vị, hoặc giá trị nào là ngoại lai.`,
+      phuongPhap: R`Sắp xếp số liệu, tìm $Q_1$, $Q_3$ và $\Delta_Q=Q_3-Q_1$. Giá trị $x$ là ngoại lai nếu $x<Q_1-1{,}5\Delta_Q$ hoặc $x>Q_3+1{,}5\Delta_Q$. Khoảng biến thiên là giá trị lớn nhất trừ nhỏ nhất, nên rất nhạy với ngoại lai, còn khoảng tứ phân vị chỉ dùng nửa giữa của dữ liệu nên ổn định hơn.`,
+      viDu: {
+        prompt: R`Số phút đến trường của bảy bạn là $2$, $4$, $5$, $7$, $8$, $9$, $30$. Tìm khoảng biến thiên, khoảng tứ phân vị và giá trị ngoại lai.`,
+        steps: [
+          { claim: R`Khoảng biến thiên là $30-2=28$. Trung vị là $7$, nửa dưới $2,4,5$ cho $Q_1=4$, nửa trên $8,9,30$ cho $Q_3=9$, nên $\Delta_Q=5$.`, why: R`Với số quan sát lẻ, ta bỏ trung vị rồi lấy trung vị của từng nửa, theo cách sách giáo khoa dùng.` },
+          { claim: R`Ngưỡng trên là $9+1{,}5\cdot 5=16{,}5$, nên $30$ là ngoại lai.`, why: R`Không giá trị nào nhỏ hơn ngưỡng dưới $4-7{,}5=-3{,}5$, còn $30$ vượt xa ngưỡng trên.` },
+        ],
+        ket: R`Khoảng biến thiên $28$, khoảng tứ phân vị $5$, giá trị $30$ là ngoại lai.`,
+        checks: [{ expr: "9+Rational(3,2)*(9-4)", expect: "Rational(33,2)" }, { expr: "30-2", expect: "28" }],
+      },
+      loi: "Coi mọi giá trị lớn là ngoại lai mà không tính ngưỡng, hoặc tính tứ phân vị trên dữ liệu chưa sắp xếp.",
+      ungDung: "Phát hiện số đo nhập sai, giao dịch bất thường trong tài khoản, hay một ngày tiêu thụ điện tăng vọt.",
+      kyNang: "Dùng một quy tắc rõ ràng để quyết định thay vì cảm tính, và chọn đại lượng đo độ phân tán phù hợp.",
+      luyen: {
+        kind: "luyen",
+        prompt: R`Mẫu số liệu: $10$, $12$, $13$, $15$, $16$, $18$, $19$, $40$. Tìm khoảng tứ phân vị và cho biết có giá trị ngoại lai không.`,
+        think: R`Có $8$ giá trị nên chia đôi thành hai nửa bốn số. Tìm $Q_1$, $Q_3$, rồi so sánh với hai ngưỡng.`,
+        answer: R`Khoảng tứ phân vị bằng $6$, và $40$ là giá trị ngoại lai.`,
+        steps: [
+          { claim: R`Nửa dưới $10,12,13,15$ cho $Q_1=12{,}5$; nửa trên $16,18,19,40$ cho $Q_3=18{,}5$; nên $\Delta_Q=6$.`, why: R`Số quan sát chẵn nên hai nửa có cùng bốn số, và tứ phân vị là trung bình của hai số giữa mỗi nửa.` },
+          { claim: R`Ngưỡng trên là $18{,}5+9=27{,}5$, nên $40$ là ngoại lai.`, why: R`Ngưỡng dưới là $12{,}5-9=3{,}5$ nên không có ngoại lai ở phía dưới, còn $40$ vượt ngưỡng trên.` },
+        ],
+        checks: [{ expr: "Rational(37,2)-Rational(25,2)", expect: "6" }, { expr: "Rational(37,2)+Rational(3,2)*6", expect: "Rational(55,2)" }],
+      },
+    },
   ],
   sangTao: [
     {

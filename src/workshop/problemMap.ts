@@ -9,6 +9,7 @@ export type ProblemType = { name: Duo; tool: string; tip: Duo };
 export type Chapter = { grade: 9 | 10 | 11 | 12; name: Duo; types: ProblemType[] };
 
 export const TOOL_NAMES: Record<string, Duo> = {
+  "de-bai": ["Từ đề bài: vẽ và chứng minh", "From a problem: draw and prove"],
   "giai-tam-giac": ["Giải tam giác", "Solve a triangle"],
   "day-cung": ["Dây cung và hình quạt", "Chords and sectors"],
   "tu-giac": ["Tứ giác đặc biệt", "Special quadrilaterals"],
@@ -31,6 +32,15 @@ export const TOOL_NAMES: Record<string, Duo> = {
 const T = (name: Duo, tool: string, tip: Duo): ProblemType => ({ name, tool, tip });
 
 export const CHAPTERS: Chapter[] = [
+  {
+    grade: 9,
+    name: ["Chứng minh hình học phẳng", "Plane geometry proofs"],
+    types: [
+      T(["Chứng minh song song, vuông góc, bằng nhau", "Prove parallel, perpendicular, equal"], "de-bai", ["Gõ đề như trong sách, ví dụ: Cho tam giác ABC, M là trung điểm AB… Chứng minh MN ∥ BC.", "Type the problem in Vietnamese, then what to prove after Chứng minh."]),
+      T(["Chứng minh trung điểm, thẳng hàng, hình bình hành", "Prove midpoints, collinearity, parallelograms"], "de-bai", ["Ghi điều cần chứng minh sau chữ Chứng minh, mỗi ý cách nhau bằng chữ và.", "List each claim after Chứng minh, joined by và."]),
+      T(["Bốn điểm cùng thuộc một đường tròn", "Four concyclic points"], "de-bai", ["Ví dụ: các đường cao BE và CF cắt nhau tại H. Chứng minh B, C, E, F cùng thuộc một đường tròn.", "Example: altitudes BE and CF meet at H; prove B, C, E, F concyclic."]),
+    ],
+  },
   {
     grade: 9,
     name: ["Hệ thức lượng trong tam giác vuông", "Right-triangle relations"],
