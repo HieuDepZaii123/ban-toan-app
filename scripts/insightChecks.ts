@@ -156,4 +156,8 @@ export const insightChecks: Record<string, readonly [string, string, string]> = 
   "4/do-luong-4": ["(10/2)*(10/2)","10*10","100"],
   "5/chia-lam-tron": ["floor(5/Rational(2,5))","6/Rational(1,2)","12"],
   "5/giai-toan-5": ["18/(5-2)*2","40/(3+5)","5"],
+  "7/goc-song-song": ["40+35","180-65","115"],
+  "8/pt-bac-nhat-8": ["72/3-1","3*15","45"],
+  "8/thales": ["20*2/(2+3)","15/3","5"],
+  "8/xac-suat-8": ["100/2","3/6","1/2"],
 };

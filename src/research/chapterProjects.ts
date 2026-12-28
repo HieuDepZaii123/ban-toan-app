@@ -620,4 +620,20 @@ export const chapterProjects: Record<string, { vi: string; en: string }> = {
     vi: "Pha nước chanh theo tỉ số nào ngon nhất? Pha ba cốc 200 ml theo tỉ số khác nhau, tính lượng từng phần rồi cho người nhà chấm điểm.",
     en: "Which ratio makes the best lemonade? Mix three 200 ml glasses in different ratios, work out each part and let your family score them.",
   },
+  "7/goc-song-song": {
+    vi: "Hai mép bàn có thật sự song song không? Đặt thước chéo, đo hai góc so le trong ở ba vị trí, ghi sai số rồi kết luận.",
+    en: "Are two table edges really parallel? Lay a ruler across, measure the alternate angles in three places, record the error and conclude.",
+  },
+  "8/pt-bac-nhat-8": {
+    vi: "Gói cước nào hợp với gia đình bạn? Lập phương trình chi phí cho hai gói, tìm mức dùng làm hai gói bằng tiền rồi so với số liệu một tháng.",
+    en: "Which phone plan suits your family? Write cost equations for two plans, find where they cost the same and compare with one month of real use.",
+  },
+  "8/thales": {
+    vi: "Cây trong sân cao bao nhiêu? Đo bóng cây và bóng một cọc cùng lúc, tính chiều cao; lặp lại ở ba thời điểm và so sánh.",
+    en: "How tall is a tree in the yard? Measure its shadow and a stake's shadow together, compute the height; repeat at three times and compare.",
+  },
+  "8/xac-suat-8": {
+    vi: "Nắp chai rơi ngửa với xác suất bao nhiêu? Tung 100 lần, vẽ tần suất sau mỗi 10 lần rồi xem nó ổn định quanh số nào.",
+    en: "How likely is a bottle cap to land open side up? Toss it 100 times, plot the frequency every 10 tosses and see where it settles.",
+  },
 };
