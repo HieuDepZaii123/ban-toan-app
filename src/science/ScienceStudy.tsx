@@ -36,6 +36,7 @@ import { PositionLab } from "./PositionLab.tsx";
 import { DataLab } from "./DataLab.tsx";
 import { ScienceFieldwork } from "./Fieldwork.tsx";
 import { ScienceChuyenDe } from "./ScienceChuyenDe.tsx";
+import { MlAtlas } from "./mlAtlas/MlAtlas.tsx";
 
 const LAYERS = [
   ["basic", "Cơ bản", "Foundations"],
@@ -101,6 +102,7 @@ export function ScienceStudy({ id }: { id: ScienceId }) {
       <LayerBody language={reading.language} key={id + layer} layer={translateLayer(lesson[layer], reading.translate)} lang={lang} />
       {id === "ke-toan" && layer === "adv" && <NotebookLab lang={lang} />}
       {id === "tai-chinh" ? <><FinanceLab /><RegressionLab /><PositionLab lang={lang} /></> : null}
+      {id === "may-hoc" && <MlAtlas lang={lang} />}
       <ScienceChuyenDe area={id} lang={lang} />
       <ScienceFieldwork id={id} />
     </section>
