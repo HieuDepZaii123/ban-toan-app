@@ -165,6 +165,16 @@ async function create(request: Request, env: PayEnv, store: PayStore): Promise<R
   if (!EMAIL.test(email) || email.length > 120) return json(400, { error: "email" });
   if (!plan || !method) return json(400, { error: "plan" });
   if ((method === "wallet" || method === "qr") && !env.momoReady) return json(503, { error: "momo_not_configured" });
+  // Người mua tự khai: từ 18 tuổi, hoặc 16–17 tuổi đã được cha mẹ đồng ý. Dưới 16 tuổi thì cha mẹ mua giúp.
+  if (body.buyer !== "adult" && body.buyer !== "teen") {
+    return json(403, {
+      error: "buyer",
+      message: "Người dưới 16 tuổi cần cha mẹ hoặc người giám hộ mua giúp. / Buyers under 16 need a parent or guardian to buy for them.",
+    });
+  }
+  if (method === "crypto" && body.buyer !== "adult") {
+    return json(403, { error: "buyer", message: "Tiền mã hóa chỉ dành cho người mua từ 18 tuổi. / Crypto is for buyers aged 18 or older only." });
+  }
   const open = openMethods(env);
   if (method === "bank" && !open.bank) {
     return json(503, { error: "bank_not_configured", message: "Chuyển khoản chưa mở: chưa có tài khoản nhận tiền thật. Bank transfer is not open yet." });
@@ -594,6 +604,10 @@ function optionalEmail(value: unknown): string | null {
 async function affiliateRoute(request: Request, env: PayEnv, store: PayStore): Promise<Response> {
   const body = await readJson(request);
   const action = body.action;
+  // Mở mã và xem hoa hồng chỉ dành cho người từ 18 tuổi (tự khai ở trang Giới thiệu). Đếm lượt khách thì không cần.
+  if ((action === "open" || action === "stats") && body.adult !== true) {
+    return json(403, { error: "adult_only", message: "Chương trình giới thiệu chỉ dành cho người từ 18 tuổi. / The referral programme is for adults (18+)." });
+  }
   if (action === "open") {
     const owner = secretHash(body.ownerSecret);
     if (!owner) return json(400, { error: "secret" });

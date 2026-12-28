@@ -18,7 +18,7 @@ async function call(env: ReturnType<typeof payEnv>, path: string, body?: unknown
   return { status: res.status, json: (await res.json()) as Record<string, unknown> };
 }
 
-const order = (method: string, chain?: string) => ({ email: "hoc.sinh@example.vn", plan: "month", method, ...(chain ? { chain } : {}) });
+const order = (method: string, chain?: string) => ({ buyer: "adult", email: "hoc.sinh@example.vn", plan: "month", method, ...(chain ? { chain } : {}) });
 
 // 1. Live, nothing configured (today's production): every way to pay is closed, and refused.
 const bare = withTestStore(payEnv({ VERCEL_ENV: "production", CRYPTO_RATE_URL: "" }, () => clock, noFetch));

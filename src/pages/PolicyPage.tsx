@@ -360,8 +360,8 @@ export function PolicyPage({ onReload = () => window.location.reload() }: { onRe
       <section className="policy" aria-labelledby="p-kids">
         <h2 id="p-kids">{t(lang, "4. Học sinh dưới 16 tuổi", "4. Students under 16")}</h2>
         <p>{t(lang,
-          "Học sinh dưới 16 tuổi cần cha mẹ hoặc người giám hộ đồng ý trước khi mua Premium hoặc tham gia chương trình giới thiệu.",
-          "Students under 16 need a parent or guardian's consent before buying Premium or joining the referral programme.")}</p>
+          "Người dưới 16 tuổi không tự mua Premium: cha mẹ hoặc người giám hộ mua giúp. Người từ 16 đến dưới 18 tuổi cần cha mẹ hoặc người giám hộ đồng ý, và không trả bằng tiền mã hóa. Chương trình giới thiệu chỉ dành cho người từ 18 tuổi.",
+          "People under 16 cannot buy Premium themselves: a parent or guardian buys it for them. Buyers aged 16 or 17 need the agreement of a parent or guardian and cannot pay with crypto. The referral programme is only for people aged 18 or older.")}</p>
         <p>{t(lang,
           `Nếu trẻ đã mua mà cha mẹ không biết, cha mẹ được hoàn đủ 100% trong ${PARENT_REFUND_DAYS} ngày kể từ lúc thanh toán, không tính vào giới hạn một lần ở mục 4.`,
           `If a child bought Premium without a parent knowing, the parent gets a full refund within ${PARENT_REFUND_DAYS} days of payment, separate from the one-refund limit in section 4.`)}</p>
