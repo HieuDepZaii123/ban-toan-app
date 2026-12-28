@@ -168,6 +168,7 @@ export function parseVecDefs(text: string): { defs: VecDef[]; errors: string[]; 
         steps.push(`Đẳng thức: $${exprTex(tl)} = ${exprTex(tr)}$. Viết $${vec("PQ")} = Q - P$ cho mỗi vectơ, gom các số hạng chứa $${X}$.`);
         steps.push(`Được $${tn(k)}\\cdot ${X} = ${tp(sub(R.c, L.c))}$, nên $${X} = ${tp(p)}$.`);
       } else throw new Error(`Chưa đọc được "${body}". Dùng: trung điểm AB, trọng tâm ABC, ABCD hình bình hành, hoặc một đẳng thức như MA + 2MB = 0.`);
+      p = v(p.x + 0, p.y + 0); // bỏ −0 do phép chia
       env.points.set(X, p);
       defs.push({ kind: "point", name: X, p, steps });
     } catch (e) {
