@@ -352,8 +352,8 @@ pub(super) static LOP11: Node = Object(&[
                                     ("why", Text("Lấy phần dư ban đầu làm số hạng ở bước 0.")),
                                 ]),
                                 Object(&[
-                                    ("claim", Text("Ta tính được 24 ÷ (2^3) = 3.")),
-                                    ("why", Text("Mỗi cây chia đôi phần dư nên sau n cây ta chia cho 2 mũ n.")),
+                                    ("claim", Text("Ta tính được $24:2^3=3$.")),
+                                    ("why", Text("Mỗi cây chia đôi phần dư nên sau $n$ cây ta chia cho $2^n$.")),
                                 ]),
                             ])),
                             ("ket", Text("Kết quả là 3.")),
@@ -369,7 +369,7 @@ pub(super) static LOP11: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Phần dư ban đầu là 12. Sau 1 cây, phần dư còn bao nhiêu?")),
                             ("answer", Text("Kết quả là 6.")),
-                            ("why", Text("Mỗi cây chia đôi phần dư nên sau n cây ta chia cho 2 mũ n. Ta tính được 12 ÷ (2^1) = 6.")),
+                            ("why", Text("Mỗi cây chia đôi phần dư nên sau $n$ cây ta chia cho $2^n$. Ta tính được $12:2^1=6$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("12/2**1")),
@@ -388,7 +388,7 @@ pub(super) static LOP11: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Phần dư ban đầu là 40. Sau 3 cây, phần dư còn bao nhiêu?")),
                             ("answer", Text("Kết quả là 5.")),
-                            ("why", Text("Mỗi cây chia đôi phần dư nên sau n cây ta chia cho 2 mũ n. Ta tính được 40 ÷ (2^3) = 5.")),
+                            ("why", Text("Mỗi cây chia đôi phần dư nên sau $n$ cây ta chia cho $2^n$. Ta tính được $40:2^3=5$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("40/2**3")),
@@ -407,7 +407,7 @@ pub(super) static LOP11: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Phần dư ban đầu là 96. Sau 5 cây, phần dư còn bao nhiêu?")),
                             ("answer", Text("Kết quả là 3.")),
-                            ("why", Text("Mỗi cây chia đôi phần dư nên sau n cây ta chia cho 2 mũ n. Ta tính được 96 ÷ (2^5) = 3.")),
+                            ("why", Text("Mỗi cây chia đôi phần dư nên sau $n$ cây ta chia cho $2^n$. Ta tính được $96:2^5=3$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("96/2**5")),
@@ -765,10 +765,10 @@ pub(super) static LOP11: Node = Object(&[
                             ("steps", List(&[
                                 Object(&[
                                     ("claim", Text("Hai giá trị mũ là 3 và 1, tổng bằng 4.")),
-                                    ("why", Text("Với số dương a, exp(ln(a)) = a.")),
+                                    ("why", Text("Với số dương $a$, $\\exp(\\ln a)=a$.")),
                                 ]),
                                 Object(&[
-                                    ("claim", Text("Ta tính được 100 × 3 ÷ (3+1) = 75.")),
+                                    ("claim", Text("Ta tính được $100\\cdot 3:(3+1)=75$.")),
                                     ("why", Text("Chia giá trị mũ thứ nhất cho tổng cả hai rồi nhân 100.")),
                                 ]),
                             ])),
@@ -785,7 +785,7 @@ pub(super) static LOP11: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Hai điểm là ln(1) và ln(1). Ở nhiệt độ 1, trọng số thứ nhất bằng bao nhiêu phần trăm? Nhập số.")),
                             ("answer", Text("Kết quả là 50 %.")),
-                            ("why", Text("Chia giá trị mũ thứ nhất cho tổng cả hai rồi nhân 100. Ta tính được 100 × 1 ÷ (1+1) = 50.")),
+                            ("why", Text("Chia giá trị mũ thứ nhất cho tổng cả hai rồi nhân 100. Ta tính được $100\\cdot 1:(1+1)=50$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("100*1/(1+1)")),
@@ -794,7 +794,7 @@ pub(super) static LOP11: Node = Object(&[
                             ])),
                             ("stars", Int(1)),
                             ("hints", List(&[
-                                Text("Với số dương a, exp(ln(a)) = a."),
+                                Text("Với số dương $a$, $\\exp(\\ln a)=a$."),
                             ])),
                             ("ask", Object(&[
                                 ("kind", Text("number")),
@@ -804,7 +804,7 @@ pub(super) static LOP11: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Hai điểm là ln(2) và ln(8). Ở nhiệt độ 1, trọng số thứ nhất bằng bao nhiêu phần trăm? Nhập số.")),
                             ("answer", Text("Kết quả là 20 %.")),
-                            ("why", Text("Chia giá trị mũ thứ nhất cho tổng cả hai rồi nhân 100. Ta tính được 100 × 2 ÷ (2+8) = 20.")),
+                            ("why", Text("Chia giá trị mũ thứ nhất cho tổng cả hai rồi nhân 100. Ta tính được $100\\cdot 2:(2+8)=20$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("100*2/(2+8)")),
@@ -813,7 +813,7 @@ pub(super) static LOP11: Node = Object(&[
                             ])),
                             ("stars", Int(2)),
                             ("hints", List(&[
-                                Text("Với số dương a, exp(ln(a)) = a."),
+                                Text("Với số dương $a$, $\\exp(\\ln a)=a$."),
                             ])),
                             ("ask", Object(&[
                                 ("kind", Text("number")),
@@ -823,7 +823,7 @@ pub(super) static LOP11: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Hai điểm là ln(7) và ln(13). Ở nhiệt độ 1, trọng số thứ nhất bằng bao nhiêu phần trăm? Nhập số.")),
                             ("answer", Text("Kết quả là 35 %.")),
-                            ("why", Text("Chia giá trị mũ thứ nhất cho tổng cả hai rồi nhân 100. Ta tính được 100 × 7 ÷ (7+13) = 35.")),
+                            ("why", Text("Chia giá trị mũ thứ nhất cho tổng cả hai rồi nhân 100. Ta tính được $100\\cdot 7:(7+13)=35$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("100*7/(7+13)")),
@@ -832,7 +832,7 @@ pub(super) static LOP11: Node = Object(&[
                             ])),
                             ("stars", Int(3)),
                             ("hints", List(&[
-                                Text("Với số dương a, exp(ln(a)) = a."),
+                                Text("Với số dương $a$, $\\exp(\\ln a)=a$."),
                             ])),
                             ("ask", Object(&[
                                 ("kind", Text("number")),
@@ -1266,7 +1266,7 @@ pub(super) static LOP11: Node = Object(&[
                     ("summary", Text("Số trung bình của mẫu ghép nhóm dùng giá trị đại diện của mỗi nhóm nhân với tần số, rồi chia cho cỡ mẫu. Nhóm chứa trung vị là nhóm mà tần số tích lũy lần đầu đạt ít nhất một nửa cỡ mẫu.")),
                     ("examples", List(&[
                         Object(&[
-                            ("prompt", Text("Ba nhóm có giá trị đại diện $5, 15, 25$ và tần số $2, 3, 5$. Tính số trung bình và chỉ nhóm chứa trung vị.")),
+                            ("prompt", Text("Ba nhóm có giá trị đại diện $5;\\ 15;\\ 25$ và tần số $2;\\ 3;\\ 5$. Tính số trung bình và chỉ nhóm chứa trung vị.")),
                             ("steps", List(&[
                                 Object(&[
                                     ("claim", Text("Số trung bình bằng $\\frac{2\\cdot 5+3\\cdot 15+5\\cdot 25}{10}=18$.")),
@@ -1289,7 +1289,7 @@ pub(super) static LOP11: Node = Object(&[
                             ("why", Text("Cộng lần lượt các tần số. Mốc này vừa bằng một nửa cỡ mẫu.")),
                         ]),
                         Object(&[
-                            ("prompt", Text("Cỡ mẫu của các tần số $2, 3, 5$ bằng bao nhiêu?")),
+                            ("prompt", Text("Cỡ mẫu của các tần số $2;\\ 3;\\ 5$ bằng bao nhiêu?")),
                             ("answer", Text("Cỡ mẫu bằng $10$.")),
                             ("checks", List(&[Object(&[("expr", Text("2+3+5")), ("expect", Text("10"))])])),
                             ("why", Text("Cỡ mẫu là tổng tần số, dùng làm mẫu số của số trung bình.")),
@@ -1315,7 +1315,7 @@ pub(super) static LOP11: Node = Object(&[
                     ("summary", Text("Nhóm chứa mốt là nhóm có tần số lớn nhất. Nhóm chứa tứ phân vị thứ nhất là nhóm mà tần số tích lũy lần đầu đạt ít nhất một phần tư cỡ mẫu. Nhóm chứa tứ phân vị thứ ba ứng với ba phần tư cỡ mẫu.")),
                     ("examples", List(&[
                         Object(&[
-                            ("prompt", Text("Cỡ mẫu $10$, các tần số $2, 3, 5$. Nhóm nào chứa mốt, và tần số tích lũy nào chạm mốc một phần tư?")),
+                            ("prompt", Text("Cỡ mẫu $10$, các tần số $2;\\ 3;\\ 5$. Nhóm nào chứa mốt, và tần số tích lũy nào chạm mốc một phần tư?")),
                             ("steps", List(&[
                                 Object(&[
                                     ("claim", Text("Tần số lớn nhất là $5$, nên nhóm thứ ba chứa mốt.")),
@@ -1344,7 +1344,7 @@ pub(super) static LOP11: Node = Object(&[
                             ("why", Text("Tần số tích lũy cuối cùng phải bằng cả cỡ mẫu.")),
                         ]),
                         Object(&[
-                            ("prompt", Text("Trong các tần số $4, 4, 1$, có một nhóm tần số lớn nhất duy nhất không?")),
+                            ("prompt", Text("Trong các tần số $4;\\ 4;\\ 1$, có một nhóm tần số lớn nhất duy nhất không?")),
                             ("answer", Text("Không, có hai nhóm cùng tần số $4$.")),
                             ("checks", List(&[Object(&[("expr", Text("Max(4,4,1)")), ("expect", Text("4"))])])),
                             ("why", Text("Khi hai nhóm cùng tần số lớn nhất, không có một nhóm chứa mốt duy nhất.")),

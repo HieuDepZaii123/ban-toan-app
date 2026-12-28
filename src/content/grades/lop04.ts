@@ -465,7 +465,7 @@ export const lop04: GradeBook = {
           "summary": "Trung bình cộng của vài số là tổng các số đó chia cho số các số. Mỗi số được cộng một lần.",
           "examples": [
             {
-              "prompt": "Điểm bốn bài là $6, 7, 7, 8$. Trung bình cộng bằng bao nhiêu?",
+              "prompt": "Điểm bốn bài là $6;\\ 7;\\ 7;\\ 8$. Trung bình cộng bằng bao nhiêu?",
               "steps": [
                 {
                   "claim": "Tổng bằng $6+7+7+8=28$.",
@@ -487,7 +487,7 @@ export const lop04: GradeBook = {
           ],
           "drills": [
             {
-              "prompt": "Trung bình cộng của $4, 6, 8$ bằng bao nhiêu?",
+              "prompt": "Trung bình cộng của $4;\\ 6;\\ 8$ bằng bao nhiêu?",
               "answer": "Trung bình bằng $6$.",
               "checks": [
                 {
@@ -560,7 +560,7 @@ export const lop04: GradeBook = {
           ],
           "drills": [
             {
-              "prompt": "Biểu đồ có các cột $4, 4, 1$. Có một cột cao nhất duy nhất không?",
+              "prompt": "Biểu đồ có các cột $4;\\ 4;\\ 1$. Có một cột cao nhất duy nhất không?",
               "answer": "Không. Hai cột cùng cao $4$.",
               "checks": [
                 {
@@ -582,7 +582,7 @@ export const lop04: GradeBook = {
               "why": "Hiệu hai độ cao là phần cột này nhô hơn cột kia."
             },
             {
-              "prompt": "Ba cột $1, 2, 3$ có tổng bằng bao nhiêu?",
+              "prompt": "Ba cột $1;\\ 2;\\ 3$ có tổng bằng bao nhiêu?",
               "answer": "Tổng bằng $6$.",
               "checks": [
                 {
@@ -612,11 +612,11 @@ export const lop04: GradeBook = {
               "prompt": "Một nhóm có ba điểm ở 2, 4, 9. Tâm mới ở số nào?",
               "steps": [
                 {
-                  "claim": "Tổng vị trí là 2 + 4 + 9 = 15.",
+                  "claim": "Tổng vị trí là $2+4+9=15$.",
                   "why": "Cộng cả ba vị trí trong cùng nhóm."
                 },
                 {
-                  "claim": "Ta tính được (2+4+9) ÷ 3 = 5.",
+                  "claim": "Ta tính được $(2+4+9):3=5$.",
                   "why": "Chia tổng cho đúng số điểm đã cộng."
                 }
               ],
@@ -633,7 +633,7 @@ export const lop04: GradeBook = {
             {
               "prompt": "Một nhóm có ba điểm ở 1, 3, 5. Tâm mới ở số nào?",
               "answer": "Kết quả là 3.",
-              "why": "Chia tổng cho đúng số điểm đã cộng. Ta tính được (1+3+5) ÷ 3 = 3.",
+              "why": "Chia tổng cho đúng số điểm đã cộng. Ta tính được $(1+3+5):3=3$.",
               "checks": [
                 {
                   "expr": "(1+3+5)/3",
@@ -652,7 +652,7 @@ export const lop04: GradeBook = {
             {
               "prompt": "Một nhóm có ba điểm ở 4, 7, 13. Tâm mới ở số nào?",
               "answer": "Kết quả là 8.",
-              "why": "Chia tổng cho đúng số điểm đã cộng. Ta tính được (4+7+13) ÷ 3 = 8.",
+              "why": "Chia tổng cho đúng số điểm đã cộng. Ta tính được $(4+7+13):3=8$.",
               "checks": [
                 {
                   "expr": "(4+7+13)/3",
@@ -671,7 +671,7 @@ export const lop04: GradeBook = {
             {
               "prompt": "Một nhóm có ba điểm ở 6, 6, 15. Tâm mới ở số nào?",
               "answer": "Kết quả là 9.",
-              "why": "Chia tổng cho đúng số điểm đã cộng. Ta tính được (6+6+15) ÷ 3 = 9.",
+              "why": "Chia tổng cho đúng số điểm đã cộng. Ta tính được $(6+6+15):3=9$.",
               "checks": [
                 {
                   "expr": "(6+6+15)/3",
@@ -700,11 +700,11 @@ export const lop04: GradeBook = {
               "prompt": "Ba điểm trên trục số có trung bình 4. Thêm điểm 12 vào nhóm. Tâm mới ở số nào?",
               "steps": [
                 {
-                  "claim": "Tổng cũ bằng 3 × 4 = 12. Tổng mới bằng 24.",
+                  "claim": "Tổng cũ bằng $3\\times 4=12$. Tổng mới bằng 24.",
                   "why": "Nhân trung bình cũ với 3 để lấy tổng cũ."
                 },
                 {
-                  "claim": "Ta tính được (3 × 4+12) ÷ 4 = 6.",
+                  "claim": "Ta tính được $(3\\times 4+12):4=6$.",
                   "why": "Chia tổng mới cho 4 vì bốn điểm có vai trò ngang nhau."
                 }
               ],
@@ -721,7 +721,7 @@ export const lop04: GradeBook = {
             {
               "prompt": "Ba điểm trên trục số có trung bình 6. Thêm điểm 6 vào nhóm. Tâm mới ở số nào?",
               "answer": "Kết quả là 6.",
-              "why": "Chia tổng mới cho 4 vì bốn điểm có vai trò ngang nhau. Ta tính được (3 × 6+6) ÷ 4 = 6.",
+              "why": "Chia tổng mới cho 4 vì bốn điểm có vai trò ngang nhau. Ta tính được $(3\\times 6+6):4=6$.",
               "checks": [
                 {
                   "expr": "(3*6+6)/4",
@@ -740,7 +740,7 @@ export const lop04: GradeBook = {
             {
               "prompt": "Ba điểm trên trục số có trung bình 8. Thêm điểm 4 vào nhóm. Tâm mới ở số nào?",
               "answer": "Kết quả là 7.",
-              "why": "Chia tổng mới cho 4 vì bốn điểm có vai trò ngang nhau. Ta tính được (3 × 8+4) ÷ 4 = 7.",
+              "why": "Chia tổng mới cho 4 vì bốn điểm có vai trò ngang nhau. Ta tính được $(3\\times 8+4):4=7$.",
               "checks": [
                 {
                   "expr": "(3*8+4)/4",
@@ -759,7 +759,7 @@ export const lop04: GradeBook = {
             {
               "prompt": "Ba điểm trên trục số có trung bình 13. Thêm điểm 1 vào nhóm. Tâm mới ở số nào?",
               "answer": "Kết quả là 10.",
-              "why": "Chia tổng mới cho 4 vì bốn điểm có vai trò ngang nhau. Ta tính được (3 × 13+1) ÷ 4 = 10.",
+              "why": "Chia tổng mới cho 4 vì bốn điểm có vai trò ngang nhau. Ta tính được $(3\\times 13+1):4=10$.",
               "checks": [
                 {
                   "expr": "(3*13+1)/4",
@@ -800,7 +800,7 @@ export const lop04: GradeBook = {
                   "why": "Mẫu số cho biết số phần bằng nhau của cả quỹ. Tử số đếm số phần được chọn."
                 },
                 {
-                  "claim": "Ta tính được $120\\div 4\\times 3=90$.",
+                  "claim": "Ta tính được $120:4\\times 3=90$.",
                   "why": "Tìm giá trị một phần rồi nhân với số phần dành cho sách."
                 }
               ],
@@ -817,7 +817,7 @@ export const lop04: GradeBook = {
             {
               "prompt": "Quỹ có 60 nghìn đồng. Chia đều thành 3 phần và dành 1 phần mua sách. Tiền sách là bao nhiêu nghìn đồng?",
               "answer": "Kết quả là 20 nghìn đồng.",
-              "why": "Tìm giá trị một phần rồi nhân với số phần dành cho sách. Ta tính được $60\\div 3\\times 1=20$.",
+              "why": "Tìm giá trị một phần rồi nhân với số phần dành cho sách. Ta tính được $60:3\\times 1=20$.",
               "checks": [
                 {
                   "expr": "60/3*1",
@@ -836,7 +836,7 @@ export const lop04: GradeBook = {
             {
               "prompt": "Quỹ có 150 nghìn đồng. Chia đều thành 5 phần và dành 2 phần mua sách. Tiền sách là bao nhiêu nghìn đồng?",
               "answer": "Kết quả là 60 nghìn đồng.",
-              "why": "Tìm giá trị một phần rồi nhân với số phần dành cho sách. Ta tính được $150\\div 5\\times 2=60$.",
+              "why": "Tìm giá trị một phần rồi nhân với số phần dành cho sách. Ta tính được $150:5\\times 2=60$.",
               "checks": [
                 {
                   "expr": "150/5*2",
@@ -855,7 +855,7 @@ export const lop04: GradeBook = {
             {
               "prompt": "Quỹ có 280 nghìn đồng. Chia đều thành 8 phần và dành 5 phần mua sách. Tiền sách là bao nhiêu nghìn đồng?",
               "answer": "Kết quả là 175 nghìn đồng.",
-              "why": "Tìm giá trị một phần rồi nhân với số phần dành cho sách. Ta tính được $280\\div 8\\times 5=175$.",
+              "why": "Tìm giá trị một phần rồi nhân với số phần dành cho sách. Ta tính được $280:8\\times 5=175$.",
               "checks": [
                 {
                   "expr": "280/8*5",
