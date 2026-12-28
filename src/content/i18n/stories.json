@@ -3576,5 +3576,137 @@
   "ja": [
    "硬貨を10回投げると、表が7回出ることもある。1000回投げると、たいてい半分くらいに近づくよ。"
   ]
+ },
+ {
+  "ids": [
+   "pt-tich"
+  ],
+  "fr": [
+   "Deux interrupteurs sont sur le même fil. Si l’un des deux est coupé, la lampe s’éteint. Un produit fait pareil : un seul facteur nul suffit pour donner zéro."
+  ],
+  "ja": [
+   "1本の電線にスイッチが2つある。どちらか1つでも切れると、明かりは消える。積も同じで、因数が1つでも0なら答えは0になるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "pt-mau"
+  ],
+  "fr": [
+   "Tu ne peux pas partager un gâteau entre zéro personne. Avant de résoudre, barre donc les valeurs qui donneraient zéro en bas de la fraction."
+  ],
+  "ja": [
+   "ケーキを0人で分けることはできない。だから解く前に、分母が0になる値を先に消しておこう。"
+  ]
+ },
+ {
+  "ids": [
+   "can-bac-ba"
+  ],
+  "fr": [
+   "Construis un cube avec 27 petits cubes. Il en faut 3 par côté. La racine cubique répond à cette question : combien de petits cubes sur une arête ?"
+  ],
+  "ja": [
+   "小さな立方体27個で大きな立方体を作ろう。1辺に3個ならぶね。3乗根は「1辺に何個ならぶか」を答える数だよ。"
+  ]
+ },
+ {
+  "ids": [
+   "tu-giac-noi-tiep"
+  ],
+  "fr": [
+   "Pose quatre jetons sur le bord d’une assiette et relie-les. Déplace un jeton le long du bord : son angle ne change pas tant qu’il reste entre ses deux voisins."
+  ],
+  "ja": [
+   "お皿のふちにコインを4枚置いて線で結ぼう。1枚をとなりの2枚の間でふちにそって動かしても、その角の大きさは変わらないよ。"
+  ]
+ },
+ {
+  "ids": [
+   "do-dai-cung"
+  ],
+  "fr": [
+   "Coupe une pizza en parts égales. Une part sur six a un sixième de la croûte et un sixième de la surface."
+  ],
+  "ja": [
+   "ピザを同じ大きさに切ろう。6切れのうちの1切れは、ふちの長さも面積も、全体の6分の1だね。"
+  ]
+ },
+ {
+  "ids": [
+   "khong-gian-mau-9"
+  ],
+  "fr": [
+   "Tu as deux pantalons et trois tee-shirts. Écris toutes les tenues dans un tableau : tu en trouves six, et aucune n’est oubliée."
+  ],
+  "ja": [
+   "ズボンが2本、Tシャツが3枚。組み合わせを表に書くと6通り。表にすれば、書き忘れがないね。"
+  ]
+ },
+ {
+  "ids": [
+   "lai-suat"
+  ],
+  "fr": [
+   "Une boule de neige roule. Plus elle est grosse, plus elle ramasse de neige à chaque tour. Les intérêts composés grandissent de la même façon."
+  ],
+  "ja": [
+   "雪玉を転がすと、大きくなるほど1回転でつく雪もふえる。複利のお金も、同じようにふえていくよ。"
+  ]
+ },
+ {
+  "ids": [
+   "dong-nuoc"
+  ],
+  "fr": [
+   "Marche sur un tapis roulant. Dans son sens, tu avances vite ; dans l’autre sens, tu avances lentement. Le courant d’une rivière agit pareil."
+  ],
+  "ja": [
+   "動く歩道を歩いてみよう。同じ向きなら速く、反対向きならおそく進む。川の流れも同じはたらきをするよ。"
+  ]
+ },
+ {
+  "ids": [
+   "on10-rut-gon"
+  ],
+  "fr": [
+   "Avant un voyage, tu vides ton sac de ce qui ne sert pas. Simplifier une expression, c’est pareil : le calcul devient plus léger."
+  ],
+  "ja": [
+   "旅の前に、かばんからいらない物を出すと軽くなる。式を簡単にするのも同じで、あとの計算が楽になるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "on10-vi-et"
+  ],
+  "fr": [
+   "Tu connais la somme et le produit de deux nombres cachés. Tu peux déjà dire beaucoup de choses sur eux sans les trouver."
+  ],
+  "ja": [
+   "かくれた2つの数の、和と積だけを知っているとしよう。2つの数を求めなくても、いろいろなことがわかるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "on10-lap-he"
+  ],
+  "fr": [
+   "Deux achats au même magasin donnent deux indices. Avec un seul, il y a plusieurs prix possibles ; avec les deux, tu trouves chaque prix."
+  ],
+  "ja": [
+   "同じ店での2回の買い物は、2つのヒントになる。1つでは値段が決まらないけれど、2つあればそれぞれの値段がわかるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "on10-hinh"
+  ],
+  "fr": [
+   "Devant une grande figure, repère d’abord les angles droits. Deux angles droits qui regardent le même segment cachent un cercle."
+  ],
+  "ja": [
+   "大きな図を見たら、まず直角をさがそう。2つの直角が同じ線分を見ていたら、そこに円がかくれているよ。"
+  ]
  }
 ]

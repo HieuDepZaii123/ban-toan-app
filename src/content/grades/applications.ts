@@ -484,6 +484,18 @@ export const applications: Record<string, [prompt:string, hint:string, why:strin
   "8/phan-giac": ["Vườn tam giác ABC có AB = 20 m, AC = 30 m, BC = 40 m. Lối đi AD là phân giác góc A, D nằm trên BC. BD dài mấy mét?","DB và DC tỉ lệ với AB và AC","40 · 20 : (20 + 30) = 16", 16],
   "8/xs-ti-so": ["Vòng quay chia thành 12 phần bằng nhau, 3 phần có quà. Quay một lần, xác suất trúng quà bằng mấy phần trăm?","Đếm phần có quà trên tổng số phần","3/12 = 25%", 25],
   "8/xs-thuc-nghiem-8": ["Gieo thử 200 hạt giống thì 184 hạt nảy mầm. Gieo 1 500 hạt cùng loại, ước lượng mấy hạt nảy mầm?","Tính tỉ lệ nảy mầm của đợt gieo thử","184/200 = 0,92; 0,92 · 1 500 = 1 380", 1380],
+  "9/pt-tich": ["Mảnh vườn vuông được nối dài thêm 3 m về một phía, thành hình chữ nhật diện tích 40 m². Cạnh vườn vuông dài mấy mét?","Đưa về tích bằng 0, chỉ nhận số dương","x(x + 3) = 40 nên (x − 5)(x + 8) = 0, x = 5", 5],
+  "9/pt-mau": ["Hòa 12 g muối vào nước được dung dịch nồng độ 8%. Cần mấy gam nước?","Khối lượng dung dịch gồm cả muối","12/(x + 12) = 0,08 nên x + 12 = 150, x = 138", 138],
+  "9/can-bac-ba": ["Bể cá hình lập phương chứa đầy được 343 lít. Cạnh trong của bể dài mấy đề-xi-mét?","1 lít bằng 1 dm³","7³ = 343 nên cạnh là 7", 7],
+  "9/tu-giac-noi-tiep": ["Bốn cọc A, B, C, D cắm theo thứ tự trên mép một hồ tròn. Góc A của tứ giác ABCD bằng 82°. Góc C bằng mấy độ?","Hai góc đối bù nhau","180 − 82 = 98", 98],
+  "9/do-dai-cung": ["Con lắc dài 60 cm quét một góc 30°. Đầu con lắc vạch cung dài bằng bao nhiêu lần π cm?","Dùng công thức πRn/180","60 × 30 : 180 = 10", 10],
+  "9/khong-gian-mau-9": ["Quán có 3 món cơm và 4 loại nước. Chọn ngẫu nhiên một món cơm và một loại nước. Không gian mẫu có mấy phần tử?","Ghép mỗi món với từng loại nước","3 × 4 = 12", 12],
+  "9/lai-suat": ["Gửi 20 triệu đồng, lãi kép 5% một năm. Sau 2 năm có mấy triệu đồng?","Mỗi năm nhân với 1,05","20 × 1,05² = 22,05", 22.05],
+  "9/dong-nuoc": ["Ca nô đi xuôi dòng 28 km/h, ngược dòng 22 km/h. Dòng nước chảy mấy km/h?","Lấy nửa hiệu hai vận tốc","(28 − 22) : 2 = 3", 3],
+  "9/on10-rut-gon": ["Khung ảnh vuông nhỏ có diện tích x cm². Khung lớn có cạnh dài hơn 3 cm. Khi x = 49, cạnh khung lớn dài mấy xentimét?","Cạnh khung nhỏ là √x","√49 + 3 = 10", 10],
+  "9/on10-vi-et": ["Hai cạnh mảnh đất chữ nhật, tính theo mét, là hai nghiệm của x² − 14x + m = 0. Diện tích đất là 45 m². Cạnh dài mấy mét?","Tích hai nghiệm bằng m","m = 45, hai nghiệm là 5 và 9", 9],
+  "9/on10-lap-he": ["Rạp bán 90 vé gồm loại 50 nghìn và loại 80 nghìn, thu 5 400 nghìn đồng. Bán được mấy vé 80 nghìn?","Lập hệ theo số vé và số tiền","30y = 5 400 − 4 500 nên y = 30", 30],
+  "9/on10-hinh": ["Mái vòm là một cung tròn có dây AB dài 24 m. Tâm cách dây AB 5 m. Bán kính mái vòm dài mấy mét?","Đường vuông góc từ tâm chia đôi dây","√(12² + 5²) = 13", 13],
 };
 
 export function applicationFor(grade:number, id:string): GradeDrill | undefined {

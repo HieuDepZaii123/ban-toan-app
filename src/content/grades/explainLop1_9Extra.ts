@@ -400,4 +400,52 @@ export const EXPLAIN_LOP1_9_EXTRA: Record<string, Explain> = {
     why: R`Phép quay chỉ xoay mặt phẳng quanh tâm mà không kéo giãn, nên khoảng cách giữa hai điểm bất kì không đổi. Vì thế hình ảnh luôn bằng hình gốc và đa giác đều trùng với chính nó khi quay đúng một góc ở tâm.`,
     pit: R`Nhầm chiều quay hoặc đếm sai số đỉnh đi qua. Phải chia góc quay cho góc ở tâm của một cạnh để biết đỉnh đi qua mấy vị trí.`,
   },
+  "pt-tich": {
+    why: R`Một tích bằng $0$ thì ít nhất một thừa số bằng $0$, vì tích của hai số khác $0$ thì khác $0$. Do đó chỉ cần cho từng thừa số bằng $0$ rồi giải riêng.`,
+    pit: R`Chia hai vế cho $x$ nên mất nghiệm $x=0$. Với $x^2-5x=0$ phải đặt nhân tử chung $x(x-5)=0$, không được chia.`,
+  },
+  "pt-mau": {
+    why: R`Phân thức chỉ có nghĩa khi mẫu khác $0$, nên điều kiện được tìm trước. Khử mẫu có thể sinh ra nghiệm làm mẫu bằng $0$, nên mọi nghiệm phải được đối chiếu với điều kiện.`,
+    pit: R`Giải xong và nhận luôn nghiệm mà không đối chiếu điều kiện. Nghiệm làm mẫu bằng $0$ là nghiệm ngoại lai và phải bị loại.`,
+  },
+  "can-bac-ba": {
+    why: R`Hàm số $y=x^3$ luôn tăng và nhận mọi giá trị thực. Vì thế với mỗi số $a$ có đúng một số $x$ thỏa $x^3=a$, kể cả khi $a$ âm.`,
+    pit: R`Cho rằng số âm không có căn bậc ba, giống như căn bậc hai. Căn bậc ba của số âm tồn tại và là số âm.`,
+  },
+  "tu-giac-noi-tiep": {
+    why: R`Hai góc đối của tứ giác nội tiếp là hai góc nội tiếp chắn hai cung ghép lại thành cả đường tròn $360^\circ$. Mỗi góc bằng nửa số đo cung bị chắn, nên tổng hai góc bằng $180^\circ$.`,
+    pit: R`Cho rằng tứ giác nào cũng nội tiếp được. Hình bình hành không phải hình chữ nhật có hai góc đối bằng nhau và khác $90^\circ$, nên không nội tiếp.`,
+  },
+  "do-dai-cung": {
+    why: R`Cả đường tròn ứng với $360^\circ$ và có chu vi $2\pi R$. Cung $n^\circ$ chiếm $\frac{n}{360}$ đường tròn, nên độ dài cung và diện tích hình quạt lần lượt bằng $\frac{n}{360}$ của chu vi và của diện tích hình tròn.`,
+    pit: R`Dùng mẫu $360$ cho độ dài cung. Công thức độ dài cung đã rút gọn số $2$ nên có mẫu $180$, còn diện tích hình quạt có mẫu $360$.`,
+  },
+  "khong-gian-mau-9": {
+    why: R`Liệt kê đầy đủ không gian mẫu bảo đảm không bỏ sót và không đếm trùng kết quả nào. Khi mọi kết quả đồng khả năng, chỉ cần đếm là tính được xác suất.`,
+    pit: R`Coi SN và NS là một kết quả. Hai đồng xu phân biệt nên đó là hai kết quả khác nhau của không gian mẫu.`,
+  },
+  "lai-suat": {
+    why: R`Mỗi kỳ, số tiền được nhân với cùng một hệ số $1+r$, vì lãi của kỳ trước cũng sinh lãi. Nhân $n$ lần liên tiếp cho lũy thừa bậc $n$ của hệ số đó.`,
+    pit: R`Cộng lãi theo lãi đơn: $100+10+10=120$ thay vì $121$. Lãi kép tính trên cả tiền lãi đã có, nên phải nhân với $1{,}1$ từng kỳ.`,
+  },
+  "dong-nuoc": {
+    why: R`Dòng nước chảy theo chiều xuôi nên giúp ca nô nhanh thêm, và cản khi ngược dòng. Cộng hai phương trình thì vận tốc dòng nước mất đi, còn trừ hai phương trình thì vận tốc riêng mất đi.`,
+    pit: R`Dùng vận tốc riêng cho cả hai chiều. Xuôi dòng phải cộng vận tốc dòng nước, ngược dòng phải trừ, nên hai vận tốc thực khác nhau.`,
+  },
+  "on10-rut-gon": {
+    why: R`Rút gọn chỉ đổi cách viết, không đổi giá trị, khi mọi bước chia đều chia cho số khác $0$. Vì vậy phải viết điều kiện xác định trước tiên: nó cho biết được phép chia cho những gì.`,
+    pit: R`Tìm được $x$ rồi quên đối chiếu với điều kiện xác định. Giá trị làm mẫu bằng $0$ hoặc làm số dưới căn âm phải bị loại.`,
+  },
+  "on10-vi-et": {
+    why: R`Nếu $x_1$, $x_2$ là hai nghiệm thì $x^2+bx+c=(x-x_1)(x-x_2)$. Nhân vế phải ra và so hệ số, ta được tổng hai nghiệm bằng $-b$ và tích bằng $c$.`,
+    pit: R`Giải ra $m$ mà không đối chiếu điều kiện $\Delta\ge 0$, nhận cả giá trị làm phương trình vô nghiệm.`,
+  },
+  "on10-lap-he": {
+    why: R`Mỗi câu trong đề mô tả một quan hệ giữa các đại lượng. Viết quan hệ đó bằng ẩn là chuyển câu chữ thành phương trình, nên nghiệm của hệ chính là các đại lượng cần tìm.`,
+    pit: R`Quên điều kiện của ẩn và đơn vị, hoặc trả lời sai đại lượng: đề hỏi vận tốc dòng nước nhưng lại trả lời vận tốc ca nô.`,
+  },
+  "on10-hinh": {
+    why: R`Một tứ giác nội tiếp khi bốn đỉnh cùng cách đều một điểm. Hai góc vuông cùng nhìn một đoạn thẳng thì hai đỉnh đó nằm trên đường tròn nhận đoạn ấy làm đường kính, vì góc nội tiếp chắn nửa đường tròn là góc vuông.`,
+    pit: R`Vẽ hình đặc biệt, như tam giác cân hay vuông, rồi dùng tính chất của hình đặc biệt đó cho trường hợp tổng quát.`,
+  },
 };
