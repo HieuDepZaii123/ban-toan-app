@@ -21,6 +21,7 @@ import {
   type PaperScore,
 } from "../thpt/exam2025.ts";
 import { addPaper, loadReview, saveReview, schedule } from "../thpt/review.ts";
+import { ExamPrint } from "./ExamPrint.tsx";
 import { MathText } from "../ui/MathText.tsx";
 import { PageFrame } from "../ui/PageFrame.tsx";
 import { useLang } from "../ui/useLang.ts";
@@ -95,6 +96,8 @@ export function ExamPage() {
     document.title = t(lang, "Đề thi thử THPT 2025 · Bàn Toán", "2025 THPT mock exam · Bàn Toán");
   }, [lang]);
 
+  // Seed of the paper laid out for printing, Premium only; null when the page shows the online paper.
+  const [printSeed, setPrintSeed] = useState<number | null>(null);
   const freeLeft = saved.history.length === 0 && saved.last === null;
   const canStart = premium.kind === "active" || freeLeft;
 
@@ -117,6 +120,17 @@ export function ExamPage() {
       history: [{ at: finishedAt, total: score.total, mcq: score.mcq, tf: score.tf, short: score.short }, ...saved.history].slice(0, HISTORY),
     });
     window.scrollTo(0, 0);
+  }
+
+  function printNew() {
+    const buf = new Uint32Array(1);
+    crypto.getRandomValues(buf);
+    setPrintSeed(buf[0] ?? Date.now());
+    window.scrollTo(0, 0);
+  }
+
+  if (printSeed !== null && premium.kind === "active" && !saved.active) {
+    return <ExamPrint seed={printSeed} onAnother={printNew} onClose={() => setPrintSeed(null)} />;
   }
 
   if (saved.active) {
@@ -192,6 +206,18 @@ export function ExamPage() {
         </section>
       ) : null}
       {premium.kind === "active" && saved.history.length >= 2 ? <ScoreTrend history={saved.history} /> : null}
+      <section className="exam-print-offer" aria-labelledby="exam-print-title">
+        <h2 id="exam-print-title">{t(lang, "In đề ra giấy", "Print a paper")}</h2>
+        <p>{t(lang, "Một đề mới cùng cấu trúc, trình bày để làm bằng bút như ngày thi, kèm đáp án và lời giải in ở trang riêng. In thẳng hoặc lưu PDF.", "A new paper in the same format, laid out for pen and paper like exam day, with the answer key and solutions on separate pages. Print it or save a PDF.")}</p>
+        {premium.kind === "active" ? (
+          <p><button type="button" className="text-btn" onClick={printNew}>{t(lang, "Tạo đề để in", "Make a paper to print")}</button></p>
+        ) : (
+          <p className="exam-free">
+            {premium.kind === "checking" ? t(lang, "Đang kiểm mã Premium…", "Checking your Premium key…") : t(lang, "In đề là Premium.", "Printing papers is Premium.")}{" "}
+            <A href="/nang-cap">{t(lang, "Xem Premium", "See Premium")}</A>
+          </p>
+        )}
+      </section>
     </PageFrame>
   );
 }

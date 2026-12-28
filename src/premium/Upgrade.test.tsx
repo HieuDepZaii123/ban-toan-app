@@ -200,6 +200,7 @@ describe("Upgrade", () => {
     }
     expect(screen.getByText("Photo of a problem")).toBeInTheDocument();
     expect(screen.getByText("Full worked solutions")).toBeInTheDocument();
+    expect(screen.getByText("Print mock papers")).toBeInTheDocument();
   });
 
   test("rejects a malformed license key without asking the server", async () => {
