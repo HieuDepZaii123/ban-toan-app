@@ -419,6 +419,7 @@ const spaPages: Array<{ path: string; title: string; description: string; noinde
 ];
 for (const page of spaPages) {
   addPage({
+    interactive: true,
     path: page.path,
     title: page.title,
     description: page.description,
