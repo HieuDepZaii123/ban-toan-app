@@ -2,6 +2,7 @@
  * Math tutor: bilingual demo replies, open chat, and rate / daily limits.
  * Run with: tsx scripts/chat.test.ts
  */
+import { inDistress, shareableTurns } from "../src/chat/safety.ts";
 import { cards } from "../src/content/cards.ts";
 import { isYoutubeId, lectures } from "../src/content/lectures.ts";
 import { handleChat, type ChatEnv, type ChatTurn } from "../server/chat/handlers.ts";
@@ -187,6 +188,35 @@ const misread = await post(env({mode:"live",complete:async()=>"Đề từ ảnh:
 assert(String(misread.json.reply).includes("dấu mũ")&&!String(misread.json.reply).includes("Đáp án giả"),"ambiguous OCR exponent blocks answer");
 const unverifiedPhoto = await post(env({mode:"live",complete:async()=>"Đề từ ảnh: Cho tam giac ABC. Chung minh AC = BC.\nThử giải."}),photoTask);
 assert(String(unverifiedPhoto.json.reply).includes("chưa xác minh"),"flag unverified photo");
+
+// Lưới an toàn: câu trả lời cố định có Tổng đài 111, không gọi mô hình và không tính lượt.
+{
+  const before = calls;
+  const target = env({ mode: "live", freeDaily: 1 });
+  const sad = await post(target, ask("bài khó quá, em muốn chết cho xong"));
+  assert(sad.status === 200 && sad.json.safety === true, "distress gets the safety reply");
+  assert(String(sad.json.reply).includes("111"), "safety reply names the child helpline");
+  assert(calls === before, "distress never reaches the model");
+  assert((await post(target, ask("Đạo hàm của x mũ 2"))).status === 200, "the safety reply does not use up the free question");
+  assert(String((await post(env(), ask("I want to die"))).json.reply).includes("trust"), "English safety reply");
+  assert(inDistress("em không muốn sống nữa".normalize("NFD")), "decomposed Vietnamese is recognised");
+  assert(inDistress("em bị bắt nạt ở lớp") && inDistress("muon chet qua"), "bullying and unaccented text");
+  for (const plain of ["Khảo sát 200 bạn, tỉ lệ học sinh bị bắt nạt là 12%. Tính số bạn.", "I cut myself a slice, 1/8 of the pie", "cắt tay áo dài 30 cm", "Hôm nay là sinh nhật mình"]) {
+    assert(!inDistress(plain), `not distress: ${plain}`);
+  }
+  assert(inDistress("Em bị bắt nạt, trong khảo sát có 12% bạn giống em."), "first-person disclosure overrides statistics exception");
+  assert(inDistress("I was bullied and read a survey about it"), "English first-person disclosure");
+  const publicTurns = shareableTurns([{ role:"user", content:"em bị bắt nạt" }, { role:"assistant", content:"private reply" }, { role:"user", content:"Hình học" }]);
+  assert(publicTurns.length === 1 && publicTurns[0]?.content === "Hình học", "private exchange excluded from history");
+  let sent = "";
+  await post(env({ mode: "live", complete: async (_, turns) => { sent = JSON.stringify(turns); return "Một gợi ý."; } }), { messages: [
+    { role: "user", content: "em muốn chết" }, { role: "assistant", content: "111" }, { role: "user", content: "Vì sao người ta học hình học?" },
+  ] });
+  assert(sent.includes("hình học") && !sent.includes("muốn chết") && !sent.includes("111"), "an earlier private message is not forwarded to the model");
+}
+assert(!demoReply("Hôm nay là sinh nhật mình").includes("/t/trig"), "birthday is not trigonometry");
+assert(demoReply("sin 30 độ bằng bao nhiêu").includes("/t/trig"), "sin on its own is still trigonometry");
+
 if (fails.length > 0) {
   console.error(fails.join("\n"));
   process.exit(1);
