@@ -26,6 +26,7 @@ const QuadSolver = lazy(() => import("../workshop/QuadSolver.tsx").then(m => ({ 
 const CoordSolver = lazy(() => import("../workshop/CoordSolver.tsx").then(m => ({ default: m.CoordSolver })));
 const SolidSolver = lazy(() => import("../workshop/SolidSolver.tsx").then(m => ({ default: m.SolidSolver })));
 const RoundSolver = lazy(() => import("../workshop/RoundSolver.tsx").then(m => ({ default: m.RoundSolver })));
+const ProblemMap = lazy(() => import("../workshop/ProblemMap.tsx").then(m => ({ default: m.ProblemMap })));
 const PlaneEquations = lazy(() => import("../workshop/PlaneEquations.tsx").then(m => ({ default: m.PlaneEquations })));
 const SpaceEquations = lazy(() => import("../workshop/SpaceEquations.tsx").then(m => ({ default: m.SpaceEquations })));
 const OxyzSolver = lazy(() => import("../workshop/OxyzSolver.tsx").then(m => ({ default: m.OxyzSolver })));
@@ -78,6 +79,7 @@ const areas = [
     icon: "M4 8V4h12v4M4 8v13h13v-3M9 16l1-4L20 2l3 3L13 15ZM17 5l3 3",
     label: ["Bài tập", "Practice"],
     tools: [
+      { label: ["Bản đồ dạng bài", "Problem map"], id: "dang-bai", View: ProblemMap },
       { label: ["Giải tam giác", "Solve a triangle"], id: "giai-tam-giac", View: TriangleSolver },
       { label: ["Dây cung và hình quạt", "Chords and sectors"], id: "day-cung", View: CircleSolver },
       { label: ["Tứ giác đặc biệt", "Special quadrilaterals"], id: "tu-giac", View: QuadSolver },
@@ -153,7 +155,7 @@ export function WorkshopPage() {
       {areas.map((item, i) =>
         item.tools.map(({ View, id }, j) => (area === i && active === j) || visited.has(id) ? (
           <StudySurface key={id} id={id} visible={area === i && active === j}>
-              {(item.id === "dinh-ly" || (item.id === "bai-tap" && id !== "thu-thach")) && <TriangleLesson />}
+              {(item.id === "dinh-ly" || (item.id === "bai-tap" && id !== "thu-thach" && id !== "dang-bai")) && <TriangleLesson />}
               <Suspense fallback={<p role="status">{t(lang, "Đang mở công cụ…", "Opening tool…")}</p>}>
                 <View lang={lang} />
               </Suspense>
