@@ -367,7 +367,7 @@ export const nhanChiaThoiGian5: GradeLesson = {
     ], R`Kết quả là $1$ giờ $20$ phút.`, [k("(5*60+20)/4", "80")]),
   ],
   drills: [
-    d(R`Tính $1$ giờ $15$ phút $\times 2$.`, R`Kết quả là $2$ giờ $30$ phút.`, "Một giờ nhân hai là hai giờ, mười lăm phút nhân hai là ba mươi phút.", [k("(60+15)*2", "150")], 1, n(150)),
+    d(R`Tính $1$ giờ $15$ phút $\times 2$. Viết kết quả bằng phút.`, R`Kết quả là $2$ giờ $30$ phút, tức là $150$ phút.`, "Một giờ nhân hai là hai giờ, mười lăm phút nhân hai là ba mươi phút.", [k("(60+15)*2", "150")], 1, n(150)),
     d(R`Tính $6$ giờ $30$ phút $:3$. Viết kết quả bằng phút.`, "Kết quả là $130$ phút.", "Sáu giờ ba mươi phút là ba trăm chín mươi phút, chia ba được một trăm ba mươi phút.", [k("(6*60+30)/3", "130")], 1, n(130)),
     d(R`Mỗi tiết học dài $40$ phút. Bốn tiết học dài bao nhiêu phút? Viết dạng giờ và phút.`, R`Bốn tiết dài $160$ phút, tức là $2$ giờ $40$ phút.`, "Bốn nhân bốn mươi là một trăm sáu mươi phút, trong đó có hai lần sáu mươi phút.", [k("40*4", "160")], 2, n(160)),
     d(R`Một người làm $3$ sản phẩm hết $2$ giờ $15$ phút. Trung bình mỗi sản phẩm làm hết bao nhiêu phút?`, "Mỗi sản phẩm làm hết $45$ phút.", "Hai giờ mười lăm phút là một trăm ba mươi lăm phút, chia đều cho ba sản phẩm.", [k("(2*60+15)/3", "45")], 2, n(45)),
