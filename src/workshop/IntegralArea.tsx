@@ -22,7 +22,8 @@ function Plot({ f, g, a, b, spin, label }: { f: P; g: P; a: number; b: number; s
   const kx = (W - 2 * PAD) / (x1 - x0), ky = (H - 2 * PAD) / (y1 - y0);
   const X = (x: number) => PAD + (x - x0) * kx;
   const Y = (y: number) => H - PAD - (y - y0) * ky;
-  const clampY = (y: number) => Math.max(y0, Math.min(y1, y));
+  // Ngoài khung thì cắt bằng clipPath, không ép phẳng đường cong.
+  const clampY = (y: number) => Math.max(y0 - 4 * (y1 - y0), Math.min(y1 + 4 * (y1 - y0), y));
   const path = (p: P) => xs.map((x, i) => `${i ? "L" : "M"}${X(x).toFixed(1)},${Y(clampY(peval(p, x))).toFixed(1)}`).join("");
   const shade = (sign: 1 | -1) =>
     [...inside.map((x) => `${X(x)},${Y(sign * peval(f, x))}`), ...[...inside].reverse().map((x) => `${X(x)},${Y(sign * peval(g, x))}`)].join(" ");
@@ -31,6 +32,11 @@ function Plot({ f, g, a, b, spin, label }: { f: P; g: P; a: number; b: number; s
   for (let t = Math.ceil(x0 / step) * step; t <= x1; t += step) grid.push(<line key={`gx${t}`} x1={X(t)} y1={Y(y0)} x2={X(t)} y2={Y(y1)} className="eq-grid" />);
   return (
     <svg className="tri-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label}>
+      <defs>
+        <clipPath id="int-clip">
+          <rect x={PAD} y={PAD} width={W - 2 * PAD} height={H - 2 * PAD} />
+        </clipPath>
+      </defs>
       {grid}
       <line x1={X(x0)} y1={Y(0)} x2={X(x1)} y2={Y(0)} className="coord-axis" />
       <line x1={X(0)} y1={Y(y0)} x2={X(0)} y2={Y(y1)} className="coord-axis" />
@@ -38,19 +44,23 @@ function Plot({ f, g, a, b, spin, label }: { f: P; g: P; a: number; b: number; s
       <text x={X(0) + 6} y={Y(y1) + 12} className="coord-tick">y</text>
       {spin ? <polygon points={shade(-1)} className="int-mirror" /> : null}
       <polygon points={shade(1)} className="int-region" />
-      <path d={path(f)} className="eq-curve" style={{ stroke: "#2f7de1" }} />
-      <path d={path(g)} className="eq-curve" style={{ stroke: "#d9822b" }} />
+      <g clipPath="url(#int-clip)">
+        <path d={path(f)} className="eq-curve" style={{ stroke: "#2f7de1" }} />
+        <path d={path(g)} className="eq-curve" style={{ stroke: "#d9822b" }} />
+      </g>
       {[a, b].map((x, i) => (
         <g key={i}>
           <line x1={X(x)} y1={Y(y0)} x2={X(x)} y2={Y(y1)} className="int-bound" />
           <text x={X(x) + 4} y={H - 4} className="coord-tick">
-            x = {String(Math.round(x * 100) / 100).replace(".", ",")}
+            x = {String(Math.round(x * 100) / 100).replace(".", ",").replace("-", "−")}
           </text>
         </g>
       ))}
     </svg>
   );
 }
+
+const plainP = (p: P) => ptex(p).replace(/\^\{(\d+)\}/g, "^$1").replace(/\\frac\{(\d+)\}\{(\d+)\}/g, "$1/$2");
 
 /** Diện tích hình phẳng và thể tích khối tròn xoay quanh Ox bằng tích phân. */
 export function IntegralArea() {
@@ -114,7 +124,7 @@ export function IntegralArea() {
       ) : (
         <>
           <div className="solid-stage">
-            <Plot f={r.f} g={r.g} a={r.a} b={r.b} spin={spin} label={`${tr("Hình phẳng giữa", "Region between")} y = ${ptex(r.f)}, y = ${ptex(r.g)}`} />
+            <Plot f={r.f} g={r.g} a={r.a} b={r.b} spin={spin} label={`${tr("Hình phẳng giữa", "Region between")} y = ${plainP(r.f)}, y = ${plainP(r.g)}`} />
             <button type="button" className="solid-ball-toggle" aria-pressed={spin} onClick={() => setSpin(!spin)}>
               {spin ? tr("Ẩn hình đối xứng qua Ox", "Hide the mirror image") : tr("Xem mặt cắt khối tròn xoay", "Show the solid's cross-section")}
             </button>
