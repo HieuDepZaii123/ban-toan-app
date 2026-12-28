@@ -5,6 +5,7 @@
  */
 import type { ScienceId } from "./catalog.ts";
 import { keToan } from "./chuyenDeKeToan.ts";
+import { cauTrucVon } from "./chuyenDeVon.ts";
 
 const R = String.raw;
 
@@ -644,6 +645,7 @@ export const chuyenDe: ChuyenDe[] = [
     ],
   },
   ...keToan,
+  ...cauTrucVon,
 ];
 
 export function chuyenDeFor(area: ScienceId): ChuyenDe[] {
