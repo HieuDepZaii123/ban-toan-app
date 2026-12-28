@@ -1,4 +1,4 @@
-import { arrow, axis, badge, blue, box, dot, gold, guide, ink, label, line, mint, paper, path, peach,
+import { arrow, badge, blue, box, dot, gold, guide, ink, label, line, mint, paper, path, peach,
   repeat, rust, sky, span, strip, teal, tiles, type Scenes } from "./drawing.tsx";
 
 // Hình minh họa cho bài vận dụng của các bài bổ sung đợt tháng 12/2026 (lopMoi*.ts).
