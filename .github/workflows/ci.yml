@@ -158,3 +158,27 @@ jobs:
         env:
           SEO_SITE_URL: https://seo-test.example
       - run: npm audit --audit-level=moderate
+
+  camera-browser:
+    name: Camera privacy smoke (Chromium)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Check browser track lifecycle with a synthetic camera
+        run: |
+          npm run dev > "$RUNNER_TEMP/camera-vite.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true; cat "$RUNNER_TEMP/camera-vite.log"' EXIT
+          for attempt in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:43123/ > /dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:43123/ > /dev/null
+          node scripts/camera-smoke.mjs
