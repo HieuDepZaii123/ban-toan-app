@@ -1,0 +1,48 @@
+import { fireEvent, screen } from "@testing-library/react";
+import { expect, test } from "vitest";
+import { renderAt } from "../test/render.tsx";
+import { reviewData } from "./dataReview.ts";
+import { DataReview } from "./DataReview.tsx";
+import { ScienceDesk } from "./ScienceDesk.tsx";
+
+test("matches the wait-time exercise, keeping flagged observations", () => {
+  const s = reviewData("1;2;4;5;6;8;10;30")!.stats!;
+  expect(s.fences).toEqual({ low: -6, high: 18, q1: 3, q3: 9 });
+  expect(s.flagged).toEqual([{ row: 8, value: 30 }]);
+  expect(s.mean).toBe(8.25);
+  expect(s.median).toBe(5.5);
+});
+
+test("preserves cell positions, repeats and zero, ignoring only missing or malformed values", () => {
+  const r = reviewData("-2,5\tNA\t0\r\n\r\noops;0;2.5\n")!;
+  expect(r.missing).toEqual([2, 4]);
+  expect(r.invalid).toEqual([5]);
+  expect(r.stats!.frequencies.get(0)).toBe(2);
+  expect(r.stats!.sd).toBeCloseTo(Math.sqrt(12.5 / 4));
+  expect(reviewData("1;1;1;1;1")!.stats!.flagged).toEqual([]);
+  expect(reviewData("4")!.stats!.fences).toBeNull();
+  expect(reviewData(" ;invalid")!.stats).toBeNull();
+  expect(reviewData("1;".repeat(500))).toBeNull();
+});
+
+test("opens on the data analysis route, updates both charts and clears stale results", () => {
+  const path = "/khoa-hoc/du-lieu";
+  renderAt(path, <ScienceDesk path={path} />);
+  expect(screen.getByText(/ô 8 \(30\)/)).toBeVisible();
+  fireEvent.change(screen.getByLabelText("Dãy số"), { target: { value: "0;;0;bad" } });
+  expect(screen.getByText("2/4 ô hợp lệ")).toBeVisible();
+  const chart = screen.getByRole("img", { name: "Theo thứ tự nhập" });
+  expect(chart.querySelector("path[fill=none]")?.getAttribute("d")).toMatch(/^M[^L]+M/);
+  fireEvent.click(screen.getByRole("button", { name: "Tần số" }));
+  expect(screen.getByText("2", { selector: ".review-bars b" })).toBeVisible();
+  fireEvent.click(screen.getByRole("button", { name: "Xóa" }));
+  expect(screen.queryByText("2/4 ô hợp lệ")).toBeNull();
+  expect(screen.getByText("Nhập số để bắt đầu.")).toBeVisible();
+});
+
+test("English labels and constant-value plot", () => {
+  renderAt("/en/khoa-hoc/du-lieu", <DataReview />);
+  fireEvent.change(screen.getByLabelText("Values"), { target: { value: "0;0;0;0" } });
+  expect(screen.getByRole("img").innerHTML).not.toMatch(/NaN|Infinity/);
+  expect(screen.getByText(/No values outside/)).toBeVisible();
+});

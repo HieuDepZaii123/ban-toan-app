@@ -1,3 +1,4 @@
+import { DataReview } from "./DataReview.tsx";
 import { ConceptPractice } from "../ui/ConceptPractice.tsx";
 import foundations from "../content/applications/foundations.ts";
 import { uiText } from "../ui/interfaceLanguage.ts";
@@ -46,6 +47,7 @@ export function ScienceStudy({ id }: { id: ScienceId }) {
   return (
     <section className="sang-tao" aria-label={uiText(reading.language, "Bài luyện", "Practice")}>
       {intro}
+      {id === "du-lieu" && <DataReview />}
       {editions && foundation ? (
         <section className="policy" aria-labelledby={`science-foundations-${id}`}>
           <h2 id={`science-foundations-${id}`}>{reading.translate(foundation.title)}</h2>
