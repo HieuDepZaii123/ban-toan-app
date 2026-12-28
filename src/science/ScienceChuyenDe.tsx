@@ -301,7 +301,7 @@ function RsaLab({ lang }: { lang: Lang }) {
     <fieldset className="ledger">
       <legend>{t(lang, "Phòng thử RSA với số nhỏ", "Small-number RSA lab")}</legend>
       <p>{t(lang, "Chọn hai số nguyên tố và số mũ công khai e, rồi chọn tin nhắn m (một số nhỏ hơn n). Phòng thử tính khóa bí mật, mã hóa rồi giải mã.", "Pick two primes and a public exponent e, then a message m (a number below n). The lab finds the private key, encrypts and decrypts.")}</p>
-      <div className="ledger-form">
+      <div className="ledger-form crypto-form">
         {pick("p", p, SMALL_PRIMES.filter((x) => isPrime(x) && x !== q), setP)}
         {pick("q", q, SMALL_PRIMES.filter((x) => isPrime(x) && x !== p), setQ)}
         {pick("e", e, EXPONENTS, setE)}
@@ -321,8 +321,8 @@ function RsaLab({ lang }: { lang: Lang }) {
           <strong>{t(lang, "Gửi tin", "Sending")}</strong>
           <ul>
             <li><span>{t(lang, "Tin nhắn m", "Message m")}</span><span>{msg}</span></li>
-            <li><span>c = m^{e} mod {n}</span><span>{c}</span></li>
-            <li className="ledger-total"><span>c^d mod {n}</span><span>{back ?? "—"}</span></li>
+            <li><span>c = m<sup>{e}</sup> mod {n}</span><span>{c}</span></li>
+            <li className="ledger-total"><span>c<sup>d</sup> mod {n}</span><span>{back ?? "—"}</span></li>
           </ul>
         </section>
       </div>
@@ -353,7 +353,7 @@ function CaesarLab({ lang }: { lang: Lang }) {
     <fieldset className="ledger">
       <legend>{t(lang, "Phòng thử mật mã Caesar", "Caesar cipher lab")}</legend>
       <label className="econ-slider">{t(lang, "Bản rõ (chữ tiếng Anh cho tần suất đúng hơn)", "Plaintext (English words give truer frequencies)")}
-        <input type="text" value={text} maxLength={200} onChange={(ev) => setText(ev.currentTarget.value)} />
+        <input type="text" className="crypto-text" value={text} maxLength={200} onChange={(ev) => setText(ev.currentTarget.value)} />
       </label>
       <Slider label={t(lang, "Khóa k", "Key k")} min={0} max={25} step={1} value={k} onChange={setK} />
       <p><b>{t(lang, "Bản mã:", "Ciphertext:")}</b> <code style={{ overflowWrap: "anywhere" }}>{coded || "—"}</code></p>
