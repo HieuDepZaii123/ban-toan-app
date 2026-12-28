@@ -5,6 +5,7 @@ import { fold } from "../lib/text.ts";
 import { PageFrame } from "../ui/PageFrame.tsx";
 import { useLang } from "../ui/useLang.ts";
 import "./blog.css";
+import { extra } from "./readings.ts";
 
 type Item = {
   id: string;
@@ -21,6 +22,7 @@ const link = (id: string) => "/blog?bai=" + encodeURIComponent(id);
 
 function readings(t: Translate) {
   return [
+    ...extra.map((p) => ({ id: p.id, title: t(...p.title), body: t(...p.body) })),
     {
       id: "hop-va-giao",
       title: t("Hai danh sách có 50 lượt đăng ký. Sao chỉ cần 42 thẻ tên?", "Fifty sign-ups but only 42 name tags?"),
