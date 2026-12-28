@@ -7,7 +7,8 @@ test("built-in posts have unique ids and both languages", () => {
   expect(new Set(extra.map((p) => p.id)).size).toBe(extra.length);
   for (const p of extra) {
     expect(VI.test(p.title[0] + p.body[0]), p.id).toBe(true);
-    expect(VI.test(p.title[1] + p.body[1]), p.id).toBe(false);
+    // Tên app giữ dấu trong cả bản tiếng Anh, như giao diện.
+    expect(VI.test((p.title[1] + p.body[1]).replaceAll("Bàn Toán", "")), p.id).toBe(false);
     expect(p.body[0].split("\n\n").length, p.id).toBe(p.body[1].split("\n\n").length);
   }
   expect(extra.find((p) => p.id === "tang-giam-phan-tram")?.title[1]).toMatch(/10%/);
