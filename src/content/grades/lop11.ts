@@ -479,8 +479,8 @@ export const lop11: GradeBook = {
                   "why": "Lấy phần dư ban đầu làm số hạng ở bước 0."
                 },
                 {
-                  "claim": "Ta tính được 24 ÷ (2^3) = 3.",
-                  "why": "Mỗi cây chia đôi phần dư nên sau n cây ta chia cho 2 mũ n."
+                  "claim": "Ta tính được $24:2^3=3$.",
+                  "why": "Mỗi cây chia đôi phần dư nên sau $n$ cây ta chia cho $2^n$."
                 }
               ],
               "ket": "Kết quả là 3.",
@@ -496,7 +496,7 @@ export const lop11: GradeBook = {
             {
               "prompt": "Phần dư ban đầu là 12. Sau 1 cây, phần dư còn bao nhiêu?",
               "answer": "Kết quả là 6.",
-              "why": "Mỗi cây chia đôi phần dư nên sau n cây ta chia cho 2 mũ n. Ta tính được 12 ÷ (2^1) = 6.",
+              "why": "Mỗi cây chia đôi phần dư nên sau $n$ cây ta chia cho $2^n$. Ta tính được $12:2^1=6$.",
               "checks": [
                 {
                   "expr": "12/2**1",
@@ -515,7 +515,7 @@ export const lop11: GradeBook = {
             {
               "prompt": "Phần dư ban đầu là 40. Sau 3 cây, phần dư còn bao nhiêu?",
               "answer": "Kết quả là 5.",
-              "why": "Mỗi cây chia đôi phần dư nên sau n cây ta chia cho 2 mũ n. Ta tính được 40 ÷ (2^3) = 5.",
+              "why": "Mỗi cây chia đôi phần dư nên sau $n$ cây ta chia cho $2^n$. Ta tính được $40:2^3=5$.",
               "checks": [
                 {
                   "expr": "40/2**3",
@@ -534,7 +534,7 @@ export const lop11: GradeBook = {
             {
               "prompt": "Phần dư ban đầu là 96. Sau 5 cây, phần dư còn bao nhiêu?",
               "answer": "Kết quả là 3.",
-              "why": "Mỗi cây chia đôi phần dư nên sau n cây ta chia cho 2 mũ n. Ta tính được 96 ÷ (2^5) = 3.",
+              "why": "Mỗi cây chia đôi phần dư nên sau $n$ cây ta chia cho $2^n$. Ta tính được $96:2^5=3$.",
               "checks": [
                 {
                   "expr": "96/2**5",
@@ -1012,10 +1012,10 @@ export const lop11: GradeBook = {
               "steps": [
                 {
                   "claim": "Hai giá trị mũ là 3 và 1, tổng bằng 4.",
-                  "why": "Với số dương a, exp(ln(a)) = a."
+                  "why": "Với số dương $a$, $\\exp(\\ln a)=a$."
                 },
                 {
-                  "claim": "Ta tính được 100 × 3 ÷ (3+1) = 75.",
+                  "claim": "Ta tính được $100\\cdot 3:(3+1)=75$.",
                   "why": "Chia giá trị mũ thứ nhất cho tổng cả hai rồi nhân 100."
                 }
               ],
@@ -1032,7 +1032,7 @@ export const lop11: GradeBook = {
             {
               "prompt": "Hai điểm là ln(1) và ln(1). Ở nhiệt độ 1, trọng số thứ nhất bằng bao nhiêu phần trăm? Nhập số.",
               "answer": "Kết quả là 50 %.",
-              "why": "Chia giá trị mũ thứ nhất cho tổng cả hai rồi nhân 100. Ta tính được 100 × 1 ÷ (1+1) = 50.",
+              "why": "Chia giá trị mũ thứ nhất cho tổng cả hai rồi nhân 100. Ta tính được $100\\cdot 1:(1+1)=50$.",
               "checks": [
                 {
                   "expr": "100*1/(1+1)",
@@ -1041,7 +1041,7 @@ export const lop11: GradeBook = {
               ],
               "stars": 1,
               "hints": [
-                "Với số dương a, exp(ln(a)) = a."
+                "Với số dương $a$, $\\exp(\\ln a)=a$."
               ],
               "ask": {
                 "kind": "number",
@@ -1051,7 +1051,7 @@ export const lop11: GradeBook = {
             {
               "prompt": "Hai điểm là ln(2) và ln(8). Ở nhiệt độ 1, trọng số thứ nhất bằng bao nhiêu phần trăm? Nhập số.",
               "answer": "Kết quả là 20 %.",
-              "why": "Chia giá trị mũ thứ nhất cho tổng cả hai rồi nhân 100. Ta tính được 100 × 2 ÷ (2+8) = 20.",
+              "why": "Chia giá trị mũ thứ nhất cho tổng cả hai rồi nhân 100. Ta tính được $100\\cdot 2:(2+8)=20$.",
               "checks": [
                 {
                   "expr": "100*2/(2+8)",
@@ -1060,7 +1060,7 @@ export const lop11: GradeBook = {
               ],
               "stars": 2,
               "hints": [
-                "Với số dương a, exp(ln(a)) = a."
+                "Với số dương $a$, $\\exp(\\ln a)=a$."
               ],
               "ask": {
                 "kind": "number",
@@ -1070,7 +1070,7 @@ export const lop11: GradeBook = {
             {
               "prompt": "Hai điểm là ln(7) và ln(13). Ở nhiệt độ 1, trọng số thứ nhất bằng bao nhiêu phần trăm? Nhập số.",
               "answer": "Kết quả là 35 %.",
-              "why": "Chia giá trị mũ thứ nhất cho tổng cả hai rồi nhân 100. Ta tính được 100 × 7 ÷ (7+13) = 35.",
+              "why": "Chia giá trị mũ thứ nhất cho tổng cả hai rồi nhân 100. Ta tính được $100\\cdot 7:(7+13)=35$.",
               "checks": [
                 {
                   "expr": "100*7/(7+13)",
@@ -1079,7 +1079,7 @@ export const lop11: GradeBook = {
               ],
               "stars": 3,
               "hints": [
-                "Với số dương a, exp(ln(a)) = a."
+                "Với số dương $a$, $\\exp(\\ln a)=a$."
               ],
               "ask": {
                 "kind": "number",
@@ -1675,7 +1675,7 @@ export const lop11: GradeBook = {
           "summary": "Số trung bình của mẫu ghép nhóm dùng giá trị đại diện của mỗi nhóm nhân với tần số, rồi chia cho cỡ mẫu. Nhóm chứa trung vị là nhóm mà tần số tích lũy lần đầu đạt ít nhất một nửa cỡ mẫu.",
           "examples": [
             {
-              "prompt": "Ba nhóm có giá trị đại diện $5, 15, 25$ và tần số $2, 3, 5$. Tính số trung bình và chỉ nhóm chứa trung vị.",
+              "prompt": "Ba nhóm có giá trị đại diện $5;\\ 15;\\ 25$ và tần số $2;\\ 3;\\ 5$. Tính số trung bình và chỉ nhóm chứa trung vị.",
               "steps": [
                 {
                   "claim": "Số trung bình bằng $\\frac{2\\cdot 5+3\\cdot 15+5\\cdot 25}{10}=18$.",
@@ -1708,7 +1708,7 @@ export const lop11: GradeBook = {
               "why": "Cộng lần lượt các tần số. Mốc này vừa bằng một nửa cỡ mẫu."
             },
             {
-              "prompt": "Cỡ mẫu của các tần số $2, 3, 5$ bằng bao nhiêu?",
+              "prompt": "Cỡ mẫu của các tần số $2;\\ 3;\\ 5$ bằng bao nhiêu?",
               "answer": "Cỡ mẫu bằng $10$.",
               "checks": [
                 {
@@ -1744,7 +1744,7 @@ export const lop11: GradeBook = {
           "summary": "Nhóm chứa mốt là nhóm có tần số lớn nhất. Nhóm chứa tứ phân vị thứ nhất là nhóm mà tần số tích lũy lần đầu đạt ít nhất một phần tư cỡ mẫu. Nhóm chứa tứ phân vị thứ ba ứng với ba phần tư cỡ mẫu.",
           "examples": [
             {
-              "prompt": "Cỡ mẫu $10$, các tần số $2, 3, 5$. Nhóm nào chứa mốt, và tần số tích lũy nào chạm mốc một phần tư?",
+              "prompt": "Cỡ mẫu $10$, các tần số $2;\\ 3;\\ 5$. Nhóm nào chứa mốt, và tần số tích lũy nào chạm mốc một phần tư?",
               "steps": [
                 {
                   "claim": "Tần số lớn nhất là $5$, nên nhóm thứ ba chứa mốt.",
@@ -1788,7 +1788,7 @@ export const lop11: GradeBook = {
               "why": "Tần số tích lũy cuối cùng phải bằng cả cỡ mẫu."
             },
             {
-              "prompt": "Trong các tần số $4, 4, 1$, có một nhóm tần số lớn nhất duy nhất không?",
+              "prompt": "Trong các tần số $4;\\ 4;\\ 1$, có một nhóm tần số lớn nhất duy nhất không?",
               "answer": "Không, có hai nhóm cùng tần số $4$.",
               "checks": [
                 {

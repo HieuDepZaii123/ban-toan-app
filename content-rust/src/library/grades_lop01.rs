@@ -13,7 +13,7 @@ pub(super) static LOP01: Node = Object(&[
                 Object(&[
                     ("id", Text("dem-10")),
                     ("title", Text("Đếm các số từ 1 đến 10")),
-                    ("summary", Text("Các số $1, 2, 3, 4, 5, 6, 7, 8, 9, 10$ đi liền nhau. Số đứng sau lớn hơn số đứng trước đúng $1$.")),
+                    ("summary", Text("Các số $1;\\ 2;\\ 3;\\ 4;\\ 5;\\ 6;\\ 7;\\ 8;\\ 9;\\ 10$ đi liền nhau. Số đứng sau lớn hơn số đứng trước đúng $1$.")),
                     ("examples", List(&[
                         Object(&[
                             ("prompt", Text("Có $4$ ngôi sao. Đếm thêm một ngôi. Hỏi được số mấy?")),
@@ -120,7 +120,7 @@ pub(super) static LOP01: Node = Object(&[
                                     ("why", Text("Bớt số thẻ ghi 0 khỏi cả nhóm.")),
                                 ]),
                                 Object(&[
-                                    ("claim", Text("Ta tính được 5-4 = 1.")),
+                                    ("claim", Text("Ta tính được $5-4=1$.")),
                                     ("why", Text("Mỗi thẻ còn lại đều ghi số 1.")),
                                 ]),
                             ])),
@@ -137,7 +137,7 @@ pub(super) static LOP01: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Có 5 thẻ, trong đó có 1 thẻ ghi 0. Có mấy thẻ ghi 1?")),
                             ("answer", Text("Kết quả là 4 thẻ.")),
-                            ("why", Text("Mỗi thẻ còn lại đều ghi số 1. Ta tính được 5-1 = 4.")),
+                            ("why", Text("Mỗi thẻ còn lại đều ghi số 1. Ta tính được $5-1=4$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("5-1")),
@@ -156,7 +156,7 @@ pub(super) static LOP01: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Có 5 thẻ, trong đó có 3 thẻ ghi 0. Có mấy thẻ ghi 1?")),
                             ("answer", Text("Kết quả là 2 thẻ.")),
-                            ("why", Text("Mỗi thẻ còn lại đều ghi số 1. Ta tính được 5-3 = 2.")),
+                            ("why", Text("Mỗi thẻ còn lại đều ghi số 1. Ta tính được $5-3=2$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("5-3")),
@@ -175,7 +175,7 @@ pub(super) static LOP01: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Có 5 thẻ, trong đó có 5 thẻ ghi 0. Có mấy thẻ ghi 1?")),
                             ("answer", Text("Kết quả là 0 thẻ.")),
-                            ("why", Text("Mỗi thẻ còn lại đều ghi số 1. Ta tính được 5-5 = 0.")),
+                            ("why", Text("Mỗi thẻ còn lại đều ghi số 1. Ta tính được $5-5=0$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("5-5")),
@@ -307,7 +307,7 @@ pub(super) static LOP01: Node = Object(&[
                                     ("why", Text("Ghép mỗi phiếu vàng với đúng một phiếu xanh.")),
                                 ]),
                                 Object(&[
-                                    ("claim", Text("Ta tính được 3-2 = 1.")),
+                                    ("claim", Text("Ta tính được $3-2=1$.")),
                                     ("why", Text("Mỗi đôi bỏ đi một phiếu mỗi bên nên số hơn kém vẫn giữ nguyên.")),
                                 ]),
                             ])),
@@ -324,7 +324,7 @@ pub(super) static LOP01: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Xanh có 4 phiếu, vàng có 1 phiếu. Xanh hơn vàng mấy phiếu?")),
                             ("answer", Text("Kết quả là 3 phiếu.")),
-                            ("why", Text("Mỗi đôi bỏ đi một phiếu mỗi bên nên số hơn kém vẫn giữ nguyên. Ta tính được 4-1 = 3.")),
+                            ("why", Text("Mỗi đôi bỏ đi một phiếu mỗi bên nên số hơn kém vẫn giữ nguyên. Ta tính được $4-1=3$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("4-1")),
@@ -343,7 +343,7 @@ pub(super) static LOP01: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Xanh có 5 phiếu, vàng có 0 phiếu. Xanh hơn vàng mấy phiếu?")),
                             ("answer", Text("Kết quả là 5 phiếu.")),
-                            ("why", Text("Mỗi đôi bỏ đi một phiếu mỗi bên nên số hơn kém vẫn giữ nguyên. Ta tính được 5-0 = 5.")),
+                            ("why", Text("Mỗi đôi bỏ đi một phiếu mỗi bên nên số hơn kém vẫn giữ nguyên. Ta tính được $5-0=5$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("5-0")),
@@ -362,7 +362,7 @@ pub(super) static LOP01: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Xanh có 5 phiếu, vàng có 4 phiếu. Xanh hơn vàng mấy phiếu?")),
                             ("answer", Text("Kết quả là 1 phiếu.")),
-                            ("why", Text("Mỗi đôi bỏ đi một phiếu mỗi bên nên số hơn kém vẫn giữ nguyên. Ta tính được 5-4 = 1.")),
+                            ("why", Text("Mỗi đôi bỏ đi một phiếu mỗi bên nên số hơn kém vẫn giữ nguyên. Ta tính được $5-4=1$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("5-4")),
