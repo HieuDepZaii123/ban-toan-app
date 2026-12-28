@@ -10,8 +10,8 @@ export const sciences = [
     id: "du-lieu",
     title: "Phân tích dữ liệu",
     titleEn: "Data analysis",
-    blurb: "Từ trung vị và phương sai đến làm sạch dữ liệu, nối bảng SQL, tính tỉ lệ gộp và đọc phần dư hồi quy.",
-    blurbEn: "From medians and variance to cleaning data, SQL joins, pooled rates and regression residuals.",
+    blurb: "Dán dãy số, đọc biểu đồ hộp và kiểm tra ngoại lệ. Thực hành làm sạch dữ liệu, nối bảng SQL, tính tỉ lệ gộp và đọc phần dư hồi quy.",
+    blurbEn: "Paste values, read a box plot and investigate outliers. Practise data cleaning, SQL joins, pooled rates and regression residuals.",
   },
   {
     id: "chuyen",
