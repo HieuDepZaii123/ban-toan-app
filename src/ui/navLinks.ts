@@ -34,6 +34,7 @@ export const NAV_GROUPS: NavGroup[] = [
     top: true,
     pages: [
       { href: "/hom-nay", id: "today", label: "Hôm nay", en: "Today" },
+      { href: "/bam-lop", id: "bamlop", label: "Bám lớp", en: "Keep up with class" },
       { href: "/so-loi", id: "miss", label: "Sổ lỗi", en: "Miss book" },
       { href: "/on-loi-sai", id: "review", label: "Ôn lỗi sai", en: "Mistake review" },
       { href: "/danh-gia", id: "assess", label: "Đánh giá", en: "Assess" },
@@ -77,6 +78,8 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: "/sang-tao", id: "create", label: "Xưởng sáng tạo", en: "Creative studio" },
       { href: "/thi-nghiem", id: "labs", label: "Thí nghiệm", en: "Labs" },
       { href: "/tu-duy", id: "think", label: "Tư duy và sáng tạo", en: "Thinking and creating" },
+      { href: "/vi-sao", id: "why", label: "Vì sao công thức đúng", en: "Why formulas are true" },
+      { href: "/khong-may-tinh", id: "nocalc", label: "Không máy tính", en: "No calculator" },
       { href: "/to-mo", id: "curious", label: "Góc tò mò", en: "Curiosity corner" },
       { href: "/khoa-hoc", id: "science", label: "Khoa học", en: "Science", nested: true },
       { href: "/blog", id: "blog", label: "Blog", en: "Blog" },

@@ -13,7 +13,10 @@ for (const { grade, chapters } of gradeBooks) {
       const { container } = render(<RouteProvider><GradeDesk /></RouteProvider>);
       await waitFor(() => expect(container.querySelector(".model-lab input[type=range]")).toBeTruthy(), { timeout: 15000 });
       expect(container.textContent).toContain(lang === "vi" ? lesson.title : lesson.titleEn);
-      expect(container.textContent?.includes(lesson.summary)).toBe(lang === "vi");
+      // Formulas render as KaTeX, so compare the prose around them.
+      const prose = lesson.summary.split(/\$[^$]*\$/).map(part => part.trim()).filter(part => /\p{L}{2}/u.test(part));
+      expect(prose.length).toBeGreaterThan(0);
+      expect(prose.every(part => container.textContent?.includes(part))).toBe(lang === "vi");
       // A chapter exercise can follow the three lab drills.
       expect(lesson.drills.filter(d => !d.prompt.startsWith("Vận dụng: "))).toHaveLength(3);
       expect(lesson.drills.length).toBeLessThanOrEqual(4);
