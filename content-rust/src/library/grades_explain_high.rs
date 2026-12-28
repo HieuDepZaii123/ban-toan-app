@@ -130,7 +130,7 @@ pub(super) static EXPLAIN_HIGH: Node = Object(&[
         ("pit", Text("Quên dấu của $c$ khi tính biệt thức. Với $x^2+2x-3=0$, viết $\\Delta=4-12$ là sai; đúng là $\\Delta=4+12=16$.")),
     ])),
     ("viete", Object(&[
-        ("why", Text("Nếu hai nghiệm là $x_1, x_2$ thì $x^2+bx+c=(x-x_1)(x-x_2)=x^2-(x_1+x_2)x+x_1x_2$. So sánh hệ số thì tổng bằng $-b$ và tích bằng $c$.")),
+        ("why", Text("Nếu hai nghiệm là $x_1;\\ x_2$ thì $x^2+bx+c=(x-x_1)(x-x_2)=x^2-(x_1+x_2)x+x_1x_2$. So sánh hệ số thì tổng bằng $-b$ và tích bằng $c$.")),
         ("pit", Text("Lấy tổng hai nghiệm bằng $b$, quên dấu trừ. Với $x^2-5x+6=0$, tổng là $5$, không phải $-5$.")),
     ])),
     ("bpt-mot-an", Object(&[
@@ -506,12 +506,12 @@ pub(super) static EXPLAIN_HIGH: Node = Object(&[
         ("pit", Text("Khi so sánh phép chia, cần tính trọng số theo kích thước lá.")),
     ])),
     ("hoc-may-11", Object(&[
-        ("why", Text("Lấy phần dư ban đầu làm số hạng ở bước 0. Mỗi cây chia đôi phần dư nên sau n cây ta chia cho 2 mũ n.")),
+        ("why", Text("Lấy phần dư ban đầu làm số hạng ở bước 0. Mỗi cây chia đôi phần dư nên sau $n$ cây ta chia cho $2^n$.")),
         ("pit", Text("Hệ số giảm cố định chỉ đúng theo giả thiết của bài.")),
     ])),
     ("hoc-may-12", Object(&[
-        ("why", Text("Tính đạo hàm tại điểm hiện tại bằng 2(w − c). Trừ một phần tư đạo hàm để đi về phía cực tiểu.")),
-        ("pit", Text("Đạo hàm âm làm w tăng. Giảm lỗi huấn luyện chưa đảm bảo giảm lỗi xác thực.")),
+        ("why", Text("Tính đạo hàm tại điểm hiện tại bằng $2(w-c)$. Trừ một phần tư đạo hàm để đi về phía cực tiểu.")),
+        ("pit", Text("Đạo hàm âm làm $w$ tăng. Giảm lỗi huấn luyện chưa đảm bảo giảm lỗi xác thực.")),
     ])),
     ("hoc-may-tiep-7", Object(&[
         ("why", Text("Khoanh nhóm đã lấy rồi đếm tài liệu đúng trong nhóm. Lấy số đúng chia số đã lấy rồi nhân 100. Ở đây số đã lấy luôn dương.")),
@@ -530,7 +530,7 @@ pub(super) static EXPLAIN_HIGH: Node = Object(&[
         ("pit", Text("Đầu ra phải nằm giữa hai giá trị, kể cả hai đầu mút.")),
     ])),
     ("hoc-may-tiep-11", Object(&[
-        ("why", Text("Với số dương a, exp(ln(a)) = a. Chia giá trị mũ thứ nhất cho tổng cả hai rồi nhân 100.")),
+        ("why", Text("Với số dương $a$, $\\exp(\\ln a)=a$. Chia giá trị mũ thứ nhất cho tổng cả hai rồi nhân 100.")),
         ("pit", Text("Không chia trực tiếp hai logarit. Cả hai có thể bằng 0 mà Softmax vẫn xác định.")),
     ])),
     ("hoc-may-tiep-12", Object(&[

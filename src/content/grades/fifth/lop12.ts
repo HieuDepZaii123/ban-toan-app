@@ -2165,7 +2165,7 @@ const fifth: Record<string, GradeDrill> = {
         "expect": "2"
       }
     ],
-    "why": "Thống kê kiểm định là $z=\\frac{\\bar x-\\mu_0}{\\sigma/\\sqrt n}$. Sai số chuẩn là $\\frac{10}{\\sqrt{25}}=2$ nên $z=\\frac52$. Lời giải sai đã quên chia cho $\\sqrt n$.",
+    "why": "Thống kê kiểm định là $z=(\\bar x-\\mu_0):\\frac{\\sigma}{\\sqrt n}$. Sai số chuẩn là $\\frac{10}{\\sqrt{25}}=2$ nên $z=\\frac52$. Lời giải sai đã quên chia cho $\\sqrt n$.",
     "stars": 3,
     "ask": {
       "kind": "choice",

@@ -14,7 +14,7 @@ export const lop01: GradeBook = {
         {
           "id": "dem-10",
           "title": "Đếm các số từ 1 đến 10",
-          "summary": "Các số $1, 2, 3, 4, 5, 6, 7, 8, 9, 10$ đi liền nhau. Số đứng sau lớn hơn số đứng trước đúng $1$.",
+          "summary": "Các số $1;\\ 2;\\ 3;\\ 4;\\ 5;\\ 6;\\ 7;\\ 8;\\ 9;\\ 10$ đi liền nhau. Số đứng sau lớn hơn số đứng trước đúng $1$.",
           "examples": [
             {
               "prompt": "Có $4$ ngôi sao. Đếm thêm một ngôi. Hỏi được số mấy?",
@@ -168,7 +168,7 @@ export const lop01: GradeBook = {
                   "why": "Bớt số thẻ ghi 0 khỏi cả nhóm."
                 },
                 {
-                  "claim": "Ta tính được 5-4 = 1.",
+                  "claim": "Ta tính được $5-4=1$.",
                   "why": "Mỗi thẻ còn lại đều ghi số 1."
                 }
               ],
@@ -185,7 +185,7 @@ export const lop01: GradeBook = {
             {
               "prompt": "Có 5 thẻ, trong đó có 1 thẻ ghi 0. Có mấy thẻ ghi 1?",
               "answer": "Kết quả là 4 thẻ.",
-              "why": "Mỗi thẻ còn lại đều ghi số 1. Ta tính được 5-1 = 4.",
+              "why": "Mỗi thẻ còn lại đều ghi số 1. Ta tính được $5-1=4$.",
               "checks": [
                 {
                   "expr": "5-1",
@@ -204,7 +204,7 @@ export const lop01: GradeBook = {
             {
               "prompt": "Có 5 thẻ, trong đó có 3 thẻ ghi 0. Có mấy thẻ ghi 1?",
               "answer": "Kết quả là 2 thẻ.",
-              "why": "Mỗi thẻ còn lại đều ghi số 1. Ta tính được 5-3 = 2.",
+              "why": "Mỗi thẻ còn lại đều ghi số 1. Ta tính được $5-3=2$.",
               "checks": [
                 {
                   "expr": "5-3",
@@ -223,7 +223,7 @@ export const lop01: GradeBook = {
             {
               "prompt": "Có 5 thẻ, trong đó có 5 thẻ ghi 0. Có mấy thẻ ghi 1?",
               "answer": "Kết quả là 0 thẻ.",
-              "why": "Mỗi thẻ còn lại đều ghi số 1. Ta tính được 5-5 = 0.",
+              "why": "Mỗi thẻ còn lại đều ghi số 1. Ta tính được $5-5=0$.",
               "checks": [
                 {
                   "expr": "5-5",
@@ -401,7 +401,7 @@ export const lop01: GradeBook = {
                   "why": "Ghép mỗi phiếu vàng với đúng một phiếu xanh."
                 },
                 {
-                  "claim": "Ta tính được 3-2 = 1.",
+                  "claim": "Ta tính được $3-2=1$.",
                   "why": "Mỗi đôi bỏ đi một phiếu mỗi bên nên số hơn kém vẫn giữ nguyên."
                 }
               ],
@@ -418,7 +418,7 @@ export const lop01: GradeBook = {
             {
               "prompt": "Xanh có 4 phiếu, vàng có 1 phiếu. Xanh hơn vàng mấy phiếu?",
               "answer": "Kết quả là 3 phiếu.",
-              "why": "Mỗi đôi bỏ đi một phiếu mỗi bên nên số hơn kém vẫn giữ nguyên. Ta tính được 4-1 = 3.",
+              "why": "Mỗi đôi bỏ đi một phiếu mỗi bên nên số hơn kém vẫn giữ nguyên. Ta tính được $4-1=3$.",
               "checks": [
                 {
                   "expr": "4-1",
@@ -437,7 +437,7 @@ export const lop01: GradeBook = {
             {
               "prompt": "Xanh có 5 phiếu, vàng có 0 phiếu. Xanh hơn vàng mấy phiếu?",
               "answer": "Kết quả là 5 phiếu.",
-              "why": "Mỗi đôi bỏ đi một phiếu mỗi bên nên số hơn kém vẫn giữ nguyên. Ta tính được 5-0 = 5.",
+              "why": "Mỗi đôi bỏ đi một phiếu mỗi bên nên số hơn kém vẫn giữ nguyên. Ta tính được $5-0=5$.",
               "checks": [
                 {
                   "expr": "5-0",
@@ -456,7 +456,7 @@ export const lop01: GradeBook = {
             {
               "prompt": "Xanh có 5 phiếu, vàng có 4 phiếu. Xanh hơn vàng mấy phiếu?",
               "answer": "Kết quả là 1 phiếu.",
-              "why": "Mỗi đôi bỏ đi một phiếu mỗi bên nên số hơn kém vẫn giữ nguyên. Ta tính được 5-4 = 1.",
+              "why": "Mỗi đôi bỏ đi một phiếu mỗi bên nên số hơn kém vẫn giữ nguyên. Ta tính được $5-4=1$.",
               "checks": [
                 {
                   "expr": "5-4",
