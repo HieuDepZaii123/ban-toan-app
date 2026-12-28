@@ -503,7 +503,7 @@ export function ask2(defs: Defined2[], query: string): Answer2 | string {
       steps.push(`Gọi $\\Delta: a(x - ${tn(M!.p.x)}) + b(y - ${tn(M!.p.y)}) = 0$ qua $${M!.name}$. Điều kiện $d(I, \\Delta) = R$ cho hai tiếp tuyến; tiếp điểm $T_1$, $T_2$. Độ dài tiếp tuyến $${M!.name}T = \\sqrt{${M!.name}I^2 - R^2} = ${tn(Math.sqrt(d * d - C.R * C.R))}$.`);
     }
     const eqs = L
-      ? lines.map((l, i) => {
+      ? lines.map((_l, i) => {
           // m = m0 ± R·|n| viết bằng căn thức.
           const [a, b] = integerize([L.n.x, L.n.y]);
           const f = Math.abs(L.n.x) > 1e-9 ? a! / L.n.x : b! / L.n.y;
