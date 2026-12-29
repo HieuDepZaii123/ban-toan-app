@@ -13,6 +13,7 @@ import { SiteHeader } from "../ui/SiteHeader.tsx";
 import { SiteFooter } from "../ui/SiteFooter.tsx";
 import { useLang } from "../ui/useLang.ts";
 import { Recall } from "../study/Recall.tsx";
+import { HookQuestion } from "./HookQuestion.tsx";
 import { TopicHandbookLinks } from "../pages/handbooks/TopicalHandbooks.tsx";
 import { captionFor } from "../motion/captions.ts";
 import { Motion } from "../motion/Motion.tsx";
@@ -219,6 +220,7 @@ export function TopicDesk({ id }: { id: string }) {
         ) : null}
         {tab === "hoc" ? (
           <div className="hoc">
+            <HookQuestion key={`hook-${topic.id}`} topicId={topic.id} />
             <Motion id={topic.id} variant="stage" label={captionFor(topic.id, lang === "en")} />
             <div className="concept">
               {!ready ? (
