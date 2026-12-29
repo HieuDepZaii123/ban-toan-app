@@ -103,6 +103,7 @@ export function ExamPage() {
 
   // Seed of the paper laid out for printing, Plus only; null when the page shows the online paper.
   const [printSeed, setPrintSeed] = useState<number | null>(null);
+  const [printSet, setPrintSet] = useState<number[]>([]);
   const freeLeft = saved.history.length === 0 && saved.last === null;
   const canStart = premium.kind === "active" || freeLeft;
 
@@ -134,12 +135,25 @@ export function ExamPage() {
   function printNew() {
     const buf = new Uint32Array(1);
     crypto.getRandomValues(buf);
+    setPrintSet([]);
     setPrintSeed(buf[0] ?? Date.now());
+    track({ event: "feature", feature: "exam-print", tier: premium.kind === "active" ? premium.tier : "free" });
+    window.scrollTo(0, 0);
+  }
+
+  /** Teacher: bốn mã đề khác nhau trong một lần in, cho cả lớp. */
+  function printClassSet() {
+    const buf = new Uint32Array(4);
+    crypto.getRandomValues(buf);
+    const seeds = [...new Set(Array.from(buf))];
+    setPrintSet(seeds);
+    setPrintSeed(seeds[0] ?? Date.now());
+    track({ event: "feature", feature: "exam-print", tier: "teacher" });
     window.scrollTo(0, 0);
   }
 
   if (printSeed !== null && premium.kind === "active" && !saved.active) {
-    return <ExamPrint seed={printSeed} onAnother={printNew} onClose={() => setPrintSeed(null)} />;
+    return <ExamPrint seed={printSeed} seeds={premium.tier === "teacher" ? printSet : []} onAnother={printSet.length > 1 ? printClassSet : printNew} onClose={() => { setPrintSeed(null); setPrintSet([]); }} />;
   }
 
   if (saved.active) {
@@ -221,7 +235,10 @@ export function ExamPage() {
         <h2 id="exam-print-title">{t(lang, "In đề ra giấy", "Print a paper")}</h2>
         <p>{t(lang, "Một đề mới cùng cấu trúc, trình bày để làm bằng bút như ngày thi, kèm đáp án và lời giải in ở trang riêng. In thẳng hoặc lưu PDF.", "A new paper in the same format, laid out for pen and paper like exam day, with the answer key and solutions on separate pages. Print it or save a PDF.")}</p>
         {premium.kind === "active" ? (
-          <p><button type="button" className="text-btn" onClick={printNew}>{t(lang, "Tạo đề để in", "Make a paper to print")}</button></p>
+          <p>
+            <button type="button" className="text-btn" onClick={printNew}>{t(lang, "Tạo đề để in", "Make a paper to print")}</button>
+            {premium.tier === "teacher" ? <>{" "}<button type="button" className="text-btn" onClick={printClassSet}>{t(lang, "In 4 mã đề cho cả lớp", "Print 4 paper versions for a class")}</button></> : null}
+          </p>
         ) : (
           <p className="exam-free">
             {premium.kind === "checking" ? t(lang, "Đang kiểm mã gói…", "Checking your plan key…") : t(lang, "In đề là Plus.", "Printing papers is Plus.")}{" "}

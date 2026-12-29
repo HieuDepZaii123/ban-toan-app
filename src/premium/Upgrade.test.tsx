@@ -204,7 +204,7 @@ describe("Upgrade", () => {
 
     const headings = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
     expect(headings[0]).toBe("Revise for the graduation exam");
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Upgrade to Plus");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Upgrade Bàn Toán");
     expect(screen.getByRole("link", { name: "Mock exams in the graduation-exam format" })).toHaveAttribute("href", "/thi-thu");
     expect(screen.getByText(/not official Ministry papers/)).toBeInTheDocument();
     await screen.findByRole("button", { name: "Create the payment" });
