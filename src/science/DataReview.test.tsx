@@ -87,3 +87,9 @@ test("braking project plots elapsed seconds and distinguishes position from dist
   expect(screen.getByRole("status")).toHaveTextContent("Hoàn thành dự án!");
   expect(screen.getByRole("status")).toHaveTextContent("45 − 41 = 4 m");
 });
+
+test("decimal IQR fences include both endpoints but not values beyond them", () => {
+  const middle = ";0.1;0.1;0.2;0.2;0.3;0.3;";
+  expect(reviewData("-0.2" + middle + "0.6")!.stats!.flagged).toEqual([]);
+  expect(reviewData("-0.2001" + middle + "0.6001")!.stats!.flagged.map(p => p.row)).toEqual([1, 8]);
+});
