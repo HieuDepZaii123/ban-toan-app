@@ -7,6 +7,7 @@ import { captureReferral } from "./lib/referral.ts";
 import { routePath } from "./lib/langPath.ts";
 import { A, RouteProvider } from "./lib/route.tsx";
 import { PageFrame } from "./ui/PageFrame.tsx";
+import { prerenderPreview } from "./lib/prerenderPreview.ts";
 import { useRoute } from "./lib/useRoute.ts";
 import { setTheme, useSlice } from "./lib/store.ts";
 import { t } from "./lib/text.ts";
@@ -91,6 +92,19 @@ function Guarded() {
  * with one line of text (which read as broken on a slow connection).
  */
 function PageLoading({ label }: { label: string }) {
+  const preview = prerenderPreview();
+  if (preview) {
+    // First visit: keep the readable text written by the static build instead of grey bars.
+    return (
+      <div className="desk">
+        <SiteHeader />
+        <main className="page-preview" role="status" aria-live="polite" aria-busy="true">
+          <article className="page-preview-text" dangerouslySetInnerHTML={{ __html: preview }} />
+          <p className="page-preview-note"><span className="page-preview-dot" aria-hidden="true" />{label}</p>
+        </main>
+      </div>
+    );
+  }
   return (
     <div className="desk">
       <SiteHeader />
