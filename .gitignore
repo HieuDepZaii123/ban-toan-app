@@ -37,3 +37,4 @@ dist-check
 
 # Dữ liệu học của gia sư sinh từ nội dung app (scripts/tutor/export-train.ts), được commit.
 !training/data/
+__pycache__/
