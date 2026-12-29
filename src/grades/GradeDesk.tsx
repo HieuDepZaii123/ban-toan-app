@@ -2,7 +2,8 @@ import { DangView } from "./GradeDang.tsx";
 import { ChapterInsight } from "./ChapterInsight.tsx";
 import { Speak } from "../ui/Speak.tsx";
 import { ThinkView } from "./GradeThink.tsx";
-import { matchesGradeAnswer } from "./gradeAnswer.ts";
+import { AskForm } from "./AskForm.tsx";
+import { recordLearn, guessFor, itemId } from "../learn/mastery.ts";
 import { applicationFor } from "../content/grades/applications.ts";
 import { realWorldFor } from "../content/grades/realWorld.ts";
 import { RealWorldCard } from "../ui/RealWorldCard.tsx";
@@ -12,7 +13,7 @@ import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { cards } from "../content/cards.ts";
 import { findLesson, lessonsOf } from "../content/grades/lessons.ts";
 import { GRADES, hasGrade, loadGradeBook } from "../content/grades/load.ts";
-import type { GradeAsk, GradeBook, GradeDrill, GradeExample, GradeLesson } from "../content/grades/types.ts";
+import type { GradeBook, GradeDrill, GradeExample, GradeLesson } from "../content/grades/types.ts";
 import { localizeGradeBook } from "../content/i18n/en.ts";
 import { useGradeEn } from "../content/i18n/useEn.ts";
 import { routePath } from "../lib/langPath.ts";
@@ -163,7 +164,7 @@ function GradeHome({ books }: { books: GradeBook[] }) {
       title={t(ui, "Kiến thức lớp 1–12", "Grades 1–12")}
       lead={t(ui, "Tiểu học lớp 1–5, THCS lớp 6–9, THPT lớp 10–12. Mỗi bài có ví dụ tính được và bài luyện.", "Primary grades 1–5, lower secondary 6–9, upper secondary 10–12. Each lesson has a worked example and practice.")}
     >
-      <p><A href="/luyen-lop">{t(ui, "Luyện nhanh lớp 1–9", "Quick practice, grades 1–9")}</A>{" · "}<A href="/luyen-thpt">{t(ui, "Luyện THPT lớp 10–12", "Upper-secondary practice, 10–12")}</A>{lang === "vi" ? <>{" · "}<a href="/en/kien-thuc" lang="en">English edition</a></> : null}</p>
+      <p><A href="/luyen-lop">{t(ui, "Luyện nhanh lớp 1–9", "Quick practice, grades 1–9")}</A>{" · "}<A href="/luyen-thpt">{t(ui, "Luyện THPT lớp 10–12", "Upper-secondary practice, 10–12")}</A>{" · "}<A href="/ban-do-kien-thuc">{t(ui, "Bản đồ kiến thức", "Knowledge map")}</A>{" · "}<A href="/luyen-thich-ung">{t(ui, "Luyện thích ứng", "Adaptive practice")}</A>{" · "}<A href="/lam-lai">{t(ui, "Làm lại bài đã làm", "Retry past exercises")}</A>{lang === "vi" ? <>{" · "}<a href="/en/kien-thuc" lang="en">English edition</a></> : null}</p>
       {bands.map((band) => (
         <section key={band.id} className="stream">
           <h2>{band.title}</h2>
@@ -288,7 +289,7 @@ function LessonView({ book, chapterId, chapterTitle, lesson, reading }: { chapte
   }
   return (
     <PageFrame kicker={<MathText text={`${t(ui, `Lớp ${book.grade}`, `Grade ${book.grade}`)} · ${chapterTitle}`} />} title={<MathText text={tr(lang, lesson)} />}>
-      <p><A href={`/kien-thuc/${book.grade}`}>{t(ui, `Về các bài lớp ${book.grade}`, `Back to grade ${book.grade} lessons`)}</A>{lang === "vi" ? <>{" · "}<a href={`/en/kien-thuc/${book.grade}/${lesson.id}`} lang="en">English edition</a></> : null}</p>
+      <p><A href={`/kien-thuc/${book.grade}`}>{t(ui, `Về các bài lớp ${book.grade}`, `Back to grade ${book.grade} lessons`)}</A>{" · "}<A href={`/ban-do-kien-thuc?k=${encodeURIComponent(`${book.grade}.${chapterId}`)}`}>{t(ui, "Kiến thức cần trước", "What comes first")}</A>{lang === "vi" ? <>{" · "}<a href={`/en/kien-thuc/${book.grade}/${lesson.id}`} lang="en">English edition</a></> : null}</p>
       <Everyday id={lesson.id} reading={reading} />
       <Recall key={book.grade + "/" + lesson.id} path={`/kien-thuc/${book.grade}/${lesson.id}`}
         title={lesson.title} titleEn={lesson.titleEn} answer={lesson.summary} trap={lesson.pitfalls}
@@ -416,7 +417,8 @@ function DrillBlock({ drill, lesson, index, correct, onCorrect, illustration }: 
       </p>
       <Speak speech={speech} text={drill.prompt} />
       {illustration && <ApplicationFigure lesson={illustration} />}
-      {drill.ask ? <AskForm ask={drill.ask} index={index} correct={correct} onCorrect={onCorrect} pitfall={lesson.pitfalls} onNote={setNote} /> :
+      {drill.ask ? <AskForm ask={drill.ask} index={index} correct={correct} onCorrect={onCorrect} pitfall={lesson.pitfalls} onNote={setNote}
+        onFirstCheck={index < lesson.drills.length ? (ok) => { recordLearn({ s: lesson.id, i: itemId(lesson.id, index), ok, m: "l", g: guessFor(drill.ask!) }); } : undefined} /> :
         <p className="lecture-note">{correct ? t(ui, "Đã tự đối chiếu", "Self-reviewed")
           : t(ui, "Thử giải rồi mở đáp án để tự đối chiếu.", "Try it first, then reveal the answer to check your work.")}</p>}
       {note ? <p role="status"><MathText text={note} /></p> : null}
@@ -439,80 +441,6 @@ function DrillBlock({ drill, lesson, index, correct, onCorrect, illustration }: 
         </>
       ) : null}
     </div>
-  );
-}
-
-function AskForm({ ask, index, correct, onCorrect, onNote, pitfall }: { ask: GradeAsk; index: number; correct: boolean; onCorrect: () => void; onNote: (text: string) => void; pitfall?: string | undefined }) {
-  const ui = useInterfaceLanguage();
-  const [text, setText] = useState("");
-  const [choice, setChoice] = useState(-1);
-  const [marks, setMarks] = useState<(boolean | null)[]>(() => (ask.kind === "truefalse" ? ask.statements.map(() => null) : []));
-  function check() {
-    if (ask.kind === "truefalse") {
-      if (marks.some((mark) => mark === null)) {
-        onNote(t(ui, "Hãy chọn Đúng hoặc Sai cho mọi ý trước khi kiểm tra.", "Choose True or False for every statement before checking."));
-        return;
-      }
-      const right = marks.filter((mark, i) => mark === ask.truth[i]).length;
-      const all = right === ask.truth.length;
-      // Thang điểm Phần II của đề tốt nghiệp THPT từ 2025: đúng 1, 2, 3, 4 ý được 0,1; 0,25; 0,5; 1 điểm.
-      const SCALE = [0, 0.1, 0.25, 0.5, 1];
-      const score = ask.truth.length === 4 ? SCALE[right]! : right / ask.truth.length;
-      onNote(all
-        ? t(ui, "Đúng cả, được trọn điểm.", "All correct, full marks.")
-        : t(ui, `Đúng ${right}/${ask.truth.length} ý, được ${String(score).replace(".", ",")} trên 1 điểm theo thang đề thi từ 2025. Xem lại các ý còn lại rồi thử lại.`,
-          `${right} of ${ask.truth.length} correct, worth ${score} out of 1 mark on the exam scale used since 2025. Check the others and try again.`));
-      if (all) onCorrect();
-      return;
-    }
-    const ok = ask.kind === "choice" ? choice === ask.correct : matchesGradeAnswer(text, ask);
-    onNote(ok ? t(ui, "Đúng.", "Correct.") : pitfall
-      ? t(ui, `Chưa đúng. Lỗi hay gặp ở bài này: ${pitfall}`, `Not quite. A common slip in this lesson: ${pitfall}`)
-      : t(ui, "Chưa đúng. Hãy thử lại.", "Not quite. Try again."));
-    if (ok) onCorrect();
-  }
-  if (ask.kind === "truefalse") {
-    return (
-      <fieldset className="grade-ask grade-tf">
-        <legend>{t(ui, `Chọn Đúng hoặc Sai cho từng ý của bài ${index + 1}`, `Choose True or False for each statement of exercise ${index + 1}`)}</legend>
-        {ask.statements.map((statement, i) => (
-          <div key={statement} className="tf-row" role="group" aria-label={t(ui, `Ý ${String.fromCharCode(97 + i)}`, `Statement ${String.fromCharCode(97 + i)}`)}>
-            <span className="tf-text"><b>{String.fromCharCode(97 + i)})</b> <MathText text={statement} /></span>
-            {[true, false].map((value) => (
-              <label key={String(value)} className="tf-pick">
-                <input type="radio" name={`tf-${index}-${i}`} checked={marks[i] === value} disabled={correct}
-                  onChange={() => { setMarks((all) => all.map((mark, j) => (j === i ? value : mark))); onNote(""); }} />
-                {value ? t(ui, "Đúng", "True") : t(ui, "Sai", "False")}
-              </label>
-            ))}
-          </div>
-        ))}
-        <button type="button" className="text-btn" onClick={check} disabled={correct}>{t(ui, "Kiểm tra", "Check")}</button>
-      </fieldset>
-    );
-  }
-  if (ask.kind === "choice") {
-    return (
-      <fieldset className="grade-ask">
-        <legend>{t(ui, `Chọn một kết luận cho bài ${index + 1}`, `Choose a conclusion for exercise ${index + 1}`)}</legend>
-        {ask.options.map((option, optionIndex) => (
-          <label key={option}>
-            <input type="radio" name={`ask-${index}`} checked={choice === optionIndex} disabled={correct} onChange={() => { setChoice(optionIndex); onNote(""); }} />
-            <MathText text={ui === "en" ? ({ "Có.": "Yes.", "Không.": "No." } as Record<string, string>)[option] ?? option : option} />
-          </label>
-        ))}
-        <button type="button" className="text-btn" onClick={check} disabled={correct || choice < 0}>{t(ui, "Kiểm tra", "Check")}</button>
-      </fieldset>
-    );
-  }
-  return (
-    <form className="grade-ask" onSubmit={(event) => { event.preventDefault(); if (!correct) check(); }}>
-      <label>
-        {t(ui, `Nhập đáp số cho bài ${index + 1}`, `Enter the answer to exercise ${index + 1}`)}
-        <input inputMode={ask.kind === "reducedFraction" || ask.value < 0 || !Number.isInteger(ask.value) ? "text" : "decimal"} aria-label={t(ui, `Đáp số bài ${index + 1}`, `Answer to exercise ${index + 1}`)} value={text} readOnly={correct} onChange={(event) => { setText(event.target.value); onNote(""); }} />
-      </label>
-      <button type="submit" className="text-btn" disabled={correct}>{t(ui, "Kiểm tra", "Check")}</button>
-    </form>
   );
 }
 

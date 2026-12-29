@@ -1,0 +1,48 @@
+/* Bản đồ kiến thức, Luyện thích ứng và Làm lại. Màu mức vững: chưa làm (đường kẻ), đang học (đất sét),
+   gần vững (vàng), vững (xanh). Mỗi mức có cả chữ đi kèm, không chỉ dựa vào màu. */
+.learn-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.learn-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.learn-actions .pay-btn, .concept-card .pay-btn, .learn-item .pay-btn, .pay-card .pay-btn { display: inline-flex; align-items: center; text-decoration: none; padding: 0 18px; }
+.grade-picks { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 6px; }
+.grade-picks .text-btn { min-height: 40px; min-width: 64px; justify-content: center; border: 1px solid var(--line); border-radius: 999px; padding: 0 12px; display: inline-flex; align-items: center; text-decoration: none; }
+.grade-picks .is-on { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.learn-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; color: var(--ink-soft); font-size: 0.9rem; }
+.learn-legend i, .skill-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--line); vertical-align: -1px; flex: none; }
+.is-learning > i, .is-learning > .skill-dot { border-color: var(--clay); background: var(--clay-soft); }
+.is-close > i, .is-close > .skill-dot { border-color: #b8862b; background: #f6e7c6; }
+.is-mastered > i, .is-mastered > .skill-dot { border-color: var(--ok); background: var(--ok); }
+.concept-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); align-items: start; }
+.concept-card h3 { margin: 0 0 8px; font-size: 1.05rem; }
+.concept-card h3 a { color: inherit; }
+.concept-card.is-open { grid-column: 1 / -1; border-color: var(--accent); }
+.concept-bar { height: 8px; border-radius: 999px; background: color-mix(in srgb, var(--line) 70%, transparent); overflow: hidden; }
+.concept-bar i { display: block; height: 100%; background: var(--ok); border-radius: inherit; }
+.concept-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0 0; }
+.concept-chip { display: inline-flex; align-items: baseline; gap: 4px; padding: 4px 10px; min-height: 32px; border-radius: 999px; border: 1px solid var(--line); background: var(--sheet); color: var(--ink); text-decoration: none; font-size: 0.9rem; }
+.concept-chip.is-learning { border-color: var(--clay); background: var(--clay-soft); }
+.concept-chip.is-close { border-color: #b8862b; }
+.concept-chip.is-mastered { border-color: var(--ok); background: var(--ok-soft); }
+.concept-grade { color: var(--muted); font-size: 0.8rem; }
+.concept-warn { padding: 8px 12px; border-radius: 10px; background: var(--clay-soft); color: var(--ink); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.learn-reason { padding: 8px 12px; border-radius: 10px; background: var(--ok-soft); }
+.skill-list { list-style: none; padding: 0; margin: 10px 0; display: grid; gap: 4px; }
+.skill-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 6px 0; border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent); }
+.skill-list li > a:first-of-type { flex: 1 1 200px; }
+.skill-level { color: var(--ink-soft); font-size: 0.88rem; }
+.skill-list .text-btn { min-height: 40px; }
+.path-rows { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 8px; }
+.path-rows li { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.path-rows li > b { min-width: 64px; }
+.learn-meter { color: var(--ink-soft); }
+.learn-item-head { color: var(--ink-soft); margin-top: 0; }
+.learn-grade select { min-height: 40px; font: inherit; }
+.retry-group { border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; margin: 8px 0; background: var(--sheet); }
+.retry-group summary { cursor: pointer; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; min-height: 40px; }
+.learn-share label { display: flex; gap: 8px; align-items: flex-start; font-weight: 600; }
+.learn-share input { margin-top: 4px; width: 20px; height: 20px; flex: none; }
+@media (max-width: 560px) {
+  .learn-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .concept-card.is-open { grid-column: auto; }
+  .path-rows li > b { min-width: 100%; }
+}
+:root[data-theme="night"] .is-close > i, :root[data-theme="night"] .is-close > .skill-dot { border-color: #e0b56a; background: #4a3a1c; }
