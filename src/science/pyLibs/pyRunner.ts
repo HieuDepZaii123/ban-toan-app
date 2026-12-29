@@ -34,6 +34,9 @@ function spawn() {
 /** Packages đã nạp trong luồng hiện tại; dùng để biết lần chạy tới có phải tải thêm không. */
 export const warmPackages = new Set<string>();
 let pythonWarm = false;
+export function isPythonWarm() {
+  return pythonWarm;
+}
 export function isWarm(packages: readonly string[]) {
   return pythonWarm && packages.every(name => warmPackages.has(name));
 }

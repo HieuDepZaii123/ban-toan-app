@@ -10,6 +10,7 @@ const calls = vi.hoisted(() => [] as { code: string; packages: readonly string[]
 // Không tải Pyodide khi kiểm tra giao diện: thay bộ chạy bằng một bản giả.
 vi.mock("./pyRunner.ts", () => ({
   isWarm: () => false,
+  isPythonWarm: () => false,
   stopPython: () => {},
   runPython: async (code: string, packages: readonly string[], onPhase: (phase: string) => void) => {
     calls.push({ code, packages });

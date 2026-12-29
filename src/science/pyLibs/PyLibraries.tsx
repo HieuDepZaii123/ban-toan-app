@@ -7,7 +7,7 @@ import { pyLibraries, type Pair, type PyExample, type PyLibrary } from "./librar
 import { pyLibTopics, type PyLibId } from "./pyLibIndex.ts";
 import outputs from "./outputs.json";
 import { CORE_MB, LIBRARY_MB } from "./sizes.ts";
-import { isWarm, runPython, stopPython, type RunPhase, type RunResult } from "./pyRunner.ts";
+import { isPythonWarm, isWarm, runPython, stopPython, type RunPhase, type RunResult } from "./pyRunner.ts";
 import "./pyLibs.css";
 
 type Lang = "vi" | "en";
@@ -98,7 +98,9 @@ function Example({ example, library, lang, number }: { example: PyExample; libra
   const busy = live !== null && "phase" in live;
   const saved = stored[example.id]!;
   const extra = LIBRARY_MB[library.id];
-  const download = isWarm(library.packages) ? 0 : CORE_MB + extra;
+  // Python đã tải thì chỉ còn phần thư viện; thư viện đã nạp thì không tải gì nữa.
+  const warm = isPythonWarm();
+  const download = isWarm(library.packages) ? 0 : (warm ? 0 : CORE_MB) + extra;
   const result = live && "result" in live ? live.result : null;
 
   async function run() {
@@ -124,7 +126,9 @@ function Example({ example, library, lang, number }: { example: PyExample; libra
           {busy
             ? <button type="button" onClick={() => { stopPython(); setLive({ result: { ok: false, error: "stop" } }); }}>{en ? "Stop" : "Dừng"}</button>
             : <button type="button" className="pylib-run" onClick={run}>
-              {en ? "Run" : "Chạy"}{download > 0 && <>{" "}<small>{en ? `(first time about ${download} MB)` : `(lần đầu tải khoảng ${download} MB)`}</small></>}
+              {en ? "Run" : "Chạy"}{download > 0 && <>{" "}<small>{warm
+                ? (en ? `(about ${download} MB more)` : `(tải thêm khoảng ${download} MB)`)
+                : (en ? `(first time about ${download} MB)` : `(lần đầu tải khoảng ${download} MB)`)}</small></>}
             </button>}
           <button type="button" className="prog-link" disabled={code === example.code}
             onClick={() => { setCode(example.code); setLive(null); }}>{en ? "Restore code" : "Khôi phục mã"}</button>
