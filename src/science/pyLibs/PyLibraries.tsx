@@ -124,7 +124,7 @@ function Example({ example, library, lang, number }: { example: PyExample; libra
           {busy
             ? <button type="button" onClick={() => { stopPython(); setLive({ result: { ok: false, error: "stop" } }); }}>{en ? "Stop" : "Dừng"}</button>
             : <button type="button" className="pylib-run" onClick={run}>
-              {en ? "Run" : "Chạy"}{download > 0 && <small>{en ? ` (first time about ${download} MB)` : ` (lần đầu tải khoảng ${download} MB)`}</small>}
+              {en ? "Run" : "Chạy"}{download > 0 && <>{" "}<small>{en ? `(first time about ${download} MB)` : `(lần đầu tải khoảng ${download} MB)`}</small></>}
             </button>}
           <button type="button" className="prog-link" disabled={code === example.code}
             onClick={() => { setCode(example.code); setLive(null); }}>{en ? "Restore code" : "Khôi phục mã"}</button>
