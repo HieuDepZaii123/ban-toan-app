@@ -101,15 +101,18 @@ const DEFAULT_PRICES: Record<TierId, { month: number; year: number }> = {
   teacher: { month: 99000, year: 799000 },
 };
 
-/** PLUS_PRICE_MONTH, PRO_PRICE_YEAR, ... Plus còn đọc tên cũ PREMIUM_PRICE_MONTH/YEAR. */
+/**
+ * PRICE_PLUS_MONTH, PRICE_PRO_YEAR, PRICE_PREMIUM_MONTH, ... Tên cũ PREMIUM_PRICE_MONTH/YEAR là giá của
+ * gói Premium cũ, nay là Plus, nên chỉ Plus đọc nó; gói Premium mới không bao giờ đọc tên cũ.
+ */
 function tierPrices(source: NodeJS.ProcessEnv): Record<TierId, { month: number; year: number }> {
   const out = {} as Record<TierId, { month: number; year: number }>;
   for (const id of TIER_IDS) {
     const name = id.toUpperCase();
     const legacy = id === "plus";
     out[id] = {
-      month: integer(source[`${name}_PRICE_MONTH`] ?? (legacy ? source.PREMIUM_PRICE_MONTH : undefined), DEFAULT_PRICES[id].month),
-      year: integer(source[`${name}_PRICE_YEAR`] ?? (legacy ? source.PREMIUM_PRICE_YEAR : undefined), DEFAULT_PRICES[id].year),
+      month: integer(source[`PRICE_${name}_MONTH`] ?? (legacy ? source.PREMIUM_PRICE_MONTH : undefined), DEFAULT_PRICES[id].month),
+      year: integer(source[`PRICE_${name}_YEAR`] ?? (legacy ? source.PREMIUM_PRICE_YEAR : undefined), DEFAULT_PRICES[id].year),
     };
   }
   return out;
