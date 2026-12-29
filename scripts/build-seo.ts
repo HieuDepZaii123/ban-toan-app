@@ -504,6 +504,26 @@ for (const page of spaPages) {
   });
 }
 
+// Direct visits from the bilingual education examples must load the interactive
+// tools in their own edition, including after refreshing a shared URL.
+const englishEducationTools = [
+  { path: "/en/vi-sao", title: "Why formulas are true", description: "Derive familiar mathematics formulas step by step, including Pythagoras’ theorem." },
+  { path: "/en/ban-do-kien-thuc", title: "Knowledge map", description: "Explore prerequisites for mathematics skills in grades 1–12 and find topics to review." },
+  { path: "/en/lam-lai", title: "Retry past exercises", description: "Review recorded exercises, retry mistakes and practise again after a break." },
+  { path: "/en/so-loi", title: "Questions still wrong", description: "Review missed mixed-drill questions, possible causes and related lessons." },
+  { path: "/en/phu-huynh", title: "Parents", description: "Explore parent mode and see the weekly learning report on your child’s device." },
+];
+for (const page of englishEducationTools) {
+  addPage({
+    interactive: true,
+    path: page.path,
+    title: page.title + " · Bàn Toán",
+    description: page.description,
+    body: `<article>${breadcrumb(page.path, page.title, true)}<h1>${escapeHtml(page.title)}</h1>${paragraph(page.description)}<p><a href="/en">Bàn Toán home</a></p></article>`,
+    structuredData: [learningResource(page.title, page.path, page.description, "Study guide", "en"), breadcrumbData(page.path, page.title)],
+  });
+}
+
 // Trang Giới thiệu: phần FAQ hiển thị trên giao diện, kèm FAQPage khớp đúng câu chữ.
 const aboutPath = STORY_PREVIEW.vi.href;
 addPage({

@@ -52,7 +52,9 @@ for (const lang of ["vi", "en"] as const) {
     for (const item of items) {
       const target = new URL(item.href, site);
       assert.equal(target.origin, site.origin);
-      assert.ok(read(target.pathname.slice(1) + "/index.html").includes("<html"), item.href);
+      const destination = doc(target.pathname.slice(1) + "/index.html");
+      assert.equal(destination.documentElement.lang, lang, item.href);
+      assert.ok(destination.querySelector('script[type="module"][src]'), item.href);
     }
     assert.deepEqual([...section.querySelectorAll("a")].map(link => link.getAttribute("href")), items.map(item => item.href));
     for (const item of items) {
