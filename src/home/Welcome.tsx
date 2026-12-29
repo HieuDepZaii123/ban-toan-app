@@ -4,25 +4,27 @@ import { simulationHref } from "../simulations/catalog.ts";
 import { A } from "../lib/route.tsx";
 import { countRight, useSlice } from "../lib/store.ts";
 import { t } from "../lib/text.ts";
+import { uiText, useInterfaceLanguage } from "../ui/interfaceLanguage.ts";
 import { useLang } from "../ui/useLang.ts";
 
 const CURVE_KEY = "bt-curve";
 const NOTE_KEY = "bt-notes-pad";
 
 /**
- * Đầu trang chủ: tiêu đề, một câu "Không …, hãy …", rồi `start` (học tiếp và tìm tờ: việc chính nên nằm ngay dưới tiêu đề),
+ * Đầu trang chủ: tiêu đề là câu định vị "Không chỉ giải được bài toán, mà còn hiểu được Toán học.", rồi `start` (học tiếp và tìm tờ: việc chính nên nằm ngay dưới tiêu đề),
  * rồi ba lối vào chính và phần miễn phí / Premium.
  */
 export function Welcome({ start, searching = false }: { start?: ReactNode; searching?: boolean }) {
   const lang = useLang();
+  const ui = useInterfaceLanguage();
   return (
     <section className="hero-welcome">
       <div className="home-opening">
       <div className="home-intro">
       <p className="kicker">{t(lang, "Toán lớp 1–12", "Maths, grades 1–12")}</p>
       <h1>
-        <span className="no">{t(lang, "Không học thuộc công thức toán học,", "Don't memorise maths formulas.")}</span>{" "}
-        <span className="yes">{t(lang, "hãy hiểu nó.", "Understand them.")}</span>
+        <span className="no">{uiText(ui, "Không chỉ giải được bài toán,", "Not just solving the problem,")}</span>{" "}
+        <span className="yes">{uiText(ui, "mà còn hiểu được Toán học.", "but understanding mathematics.")}</span>
       </h1>
       <p className="lead">
         {t(

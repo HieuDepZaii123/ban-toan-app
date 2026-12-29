@@ -194,6 +194,7 @@ for (const [role, subject, path] of [
   assert.equal(sent.length, start + 2, role);
   assert.equal(sent[start + 1]!.subject, subject);
   assert.ok(sent[start + 1]!.text.includes(`https://ban-toan.vercel.app${path}`), role);
+  assert.ok(sent[start + 1]!.text.includes("Bàn Toán\nKhông chỉ giải được bài toán, mà còn hiểu được Toán học."), role + ": câu định vị dưới chữ ký");
 }
 /* Chưa điền thông tin người gửi: vẫn xác nhận được nhưng không gửi thư chào. */
 let before: number = sent.length;
