@@ -61,6 +61,7 @@ const GradePracticePage = lazy(() => import("./pages/GradePracticePage.tsx").the
 const CalcPage = lazy(() => import("./pages/CalcPage.tsx").then((mod) => ({ default: mod.CalcPage })));
 const ClassroomPage = lazy(() => import("./pages/ClassroomPage.tsx").then((mod) => ({ default: mod.ClassroomPage })));
 const AssignmentPage = lazy(() => import("./pages/AssignmentPage.tsx").then((mod) => ({ default: mod.AssignmentPage })));
+const PhieuPage = lazy(() => import("./pages/PhieuPage.tsx").then((mod) => ({ default: mod.PhieuPage })));
 const TodayPage = lazy(() => import("./pages/TodayPage.tsx").then((mod) => ({ default: mod.TodayPage })));
 const BamLopPage = lazy(() => import("./pages/BamLopPage.tsx").then((mod) => ({ default: mod.BamLopPage })));
 const ProgressReportPage = lazy(() => import("./pages/ProgressReportPage.tsx").then((mod) => ({ default: mod.ProgressReportPage })));
@@ -136,6 +137,7 @@ function Shell() {
   if (route === "/bam-lop") return <BamLopPage />;
   if (route === "/lop-hoc") return <ClassroomPage />;
   if (route === "/lam-bai") return <AssignmentPage />;
+  if (route === "/phieu") return <PhieuPage />;
   if (route === "/nang-cap") return <Upgrade />;
   if (route === "/chinh-sach") return <PolicyPage />;
   if (route === "/tai-khoan") return <AccountPage />;
