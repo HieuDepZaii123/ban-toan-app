@@ -110,7 +110,7 @@ export const triangleKnowledge: TopicKnowledge = {
           ],
           suyKhac: [
             {
-              cach: "Bằng lát tam giác nhỏ",
+              cach: "Bằng lát tam giác nhỏ (phần diện tích)",
               buoc: [
                 R`Với $k=n$ nguyên: chia mỗi cạnh của tam giác lớn thành $n$ phần bằng nhau rồi kẻ các đường song song với ba cạnh qua các điểm chia. Tam giác lớn được lát kín bởi $\frac{n(n+1)}{2}$ tam giác cùng chiều với tam giác nhỏ và $\frac{n(n-1)}{2}$ tam giác ngược chiều, tất cả đều bằng tam giác nhỏ, tổng cộng $n^2$ tam giác.`,
                 R`Vậy khi $k=n$ nguyên, diện tích tăng đúng $n^2$ lần. Với $k=\frac{m}{n}$ hữu tỉ: gọi $T'$ là tam giác đồng dạng với $T$ tỉ số $\frac mn$. Phóng $T'$ lên $n$ lần được tam giác đồng dạng với $T$ tỉ số $m$, nên $n^2S(T')=m^2S(T)$ và $\frac{S(T')}{S(T)}=\frac{m^2}{n^2}=k^2$.`,
