@@ -28,7 +28,13 @@ export type LearnRow = {
   g: number;
 };
 
-export const BKT = { start: 0.25, learn: 0.12, slip: 0.1 } as const;
+/**
+ * start: xác suất đã biết trước khi làm câu nào; learn: xác suất học được sau mỗi câu; slip: biết mà vẫn
+ * sai. Khả năng đúng mà chưa biết hẳn lấy ít nhất 0,25 cả với câu điền số (làm theo mẫu, nhớ đáp số), nên
+ * cần khoảng bốn câu đúng liền mới tới mức vững, không phải hai.
+ */
+export const BKT = { start: 0.2, learn: 0.1, slip: 0.1 } as const;
+export const MIN_GUESS = 0.25;
 export const MASTERED = 0.95;
 
 export type Level = "new" | "learning" | "close" | "mastered";
@@ -42,7 +48,7 @@ export function levelOf(p: number | undefined): Level {
 
 /** Cập nhật một bước BKT. */
 export function bktStep(p: number, ok: boolean, guess: number): number {
-  const g = Math.min(Math.max(guess, 0.01), 0.6);
+  const g = Math.min(Math.max(guess, MIN_GUESS), 0.6);
   const s = BKT.slip;
   const post = ok ? (p * (1 - s)) / (p * (1 - s) + (1 - p) * g) : (p * s) / (p * s + (1 - p) * (1 - g));
   return post + (1 - post) * BKT.learn;
