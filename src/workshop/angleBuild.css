@@ -1,0 +1,16 @@
+.compositeStudio .angleBuild {
+  border-inline-start: 3px solid var(--accent);
+  padding: .75rem;
+  margin-block: .6rem;
+  background: var(--plot-bg);
+  font-variant-numeric: tabular-nums;
+}
+.angleBuild .read-switch { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin:0; }
+.angleBuild .read-switch + .read-switch { margin-top:.65rem; }
+.angleBuild label { white-space:nowrap; }
+.angleBuild input, .angleBuild select {
+  width:5rem; font:inherit; color:inherit; background:var(--sheet);
+  border:1px solid var(--line); padding:.45rem; border-radius:.4rem;
+}
+.angleBuild strong { color:var(--accent); }
+.angleBuild button:disabled { opacity:.55; cursor:default; }

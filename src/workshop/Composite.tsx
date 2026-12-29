@@ -14,6 +14,7 @@ import { evaluateSteps, unpack, validSteps, baseNames, firstId, secondId, pointN
   free, hidden, kindOf, references, limit, stepColor, unit as UNIT } from "./buildSteps.ts";
 import { initialFigure } from "./figureDraft.ts";
 import { FigureAddress } from "./FigureAddress.tsx";
+import { useAngleBuild } from "./AngleBuild.tsx";
 
 const VIEW = { w: 640, h: 480 };
 // Leave room for the full circumcircle of all four presets. Keep the same
@@ -351,6 +352,7 @@ export function Composite() {
   const t = (a: string, b: string) => (vi ? a : b);
   const [drawing,setDrawing] = useState(restore);
   const {tri,on,steps} = drawing;
+  const angleBuild = useAngleBuild(tri,vi,bounds);
   const replay = useStepReplay(steps.length);
   const reviewing = replay.at !== null;
   const shown = steps.slice(0,replay.at ?? steps.length);
@@ -645,6 +647,7 @@ export function Composite() {
       <div className="studioGrid" onKeyDown={e=>{
         if (e.key==="Escape") {
           if (reviewing) replay.close();
+          else if (angleBuild.open) angleBuild.show(false);
           else if (editor.picking!==null) editor.pick(null);
           else editor.reset();
         }
@@ -656,11 +659,13 @@ export function Composite() {
               onClick={()=>{
                 setDrag(null);
                 if (reviewing) replay.close();
-                else replay.seek(1);
+                else { angleBuild.show(false); replay.seek(1); }
               }}>
               {reviewing ? t("Trở lại dựng hình","Back to drawing") : t("Xem từng bước","Review steps")}
             </button>}
             {!reviewing && <>
+            <button type="button" aria-expanded={angleBuild.open} disabled={editor.editing!==null || editor.picking!==null}
+              onClick={()=>angleBuild.show(!angleBuild.open)}>{t("Dựng theo hai góc","Build from two angles")}</button>
             <button type="button" disabled={steps.length>=limit || editor.editing!==null} onClick={addFreePoint}>{t("+ Điểm tự do","+ Free point")}</button>
             <button type="button" onClick={()=>edit({on:sidesOnly})}>{t("Chỉ giữ lớp ABC","Keep only ABC layer")}</button>
             </>}
@@ -672,6 +677,7 @@ export function Composite() {
                 (editor.picking ? " · "+editor.refs.slice(0,editor.picking).map(pointName).join(" → ") : "")}
             <button type="button" onClick={()=>editor.pick(null)}>{t("Dừng","Stop")}</button>
           </div>}
+          {!reviewing && angleBuild.panel(next=>edit({tri:next}))}
           <svg
             data-replay={reviewing}
             data-picking={editor.picking!==null}
@@ -865,6 +871,7 @@ export function Composite() {
                 </g>
               );
             })}
+            {!reviewing && angleBuild.preview}
             {!reviewing && <StepOverlay editor={editor} vi={vi} targets={targets} marker={marker}/>}
             {!!replay.at && !hidden(shown.at(-1)![0]!) && <g data-editor="" pointerEvents="none"
               stroke={stepColor(replay.at-1)} fill="none" strokeWidth={2*marker}>
