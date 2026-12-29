@@ -127,6 +127,11 @@ export const MIGRATIONS: readonly (readonly string[])[] = [
     "ALTER TABLE newsletter_subscribers ADD COLUMN IF NOT EXISTS welcome_sent_at BIGINT",
     "CREATE UNIQUE INDEX IF NOT EXISTS newsletter_confirm_token ON newsletter_subscribers (confirm_token)",
   ],
+  [
+    // Gói của đơn (src/premium/tiers.ts). Đơn có trước bản này là gói Premium cũ, nay gọi là Plus,
+    // nên mặc định 'plus': người đã mua giữ đúng quyền đã trả tiền.
+    "ALTER TABLE orders ADD COLUMN IF NOT EXISTS tier TEXT NOT NULL DEFAULT 'plus'",
+  ],
 ];
 
 /** Khóa advisory riêng của app (số tùy chọn, cố định). */

@@ -983,6 +983,11 @@ html[data-lamp="on"] body::before {
 .pay-benefits { border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; background: var(--sheet); margin: 12px 0; }
 .pay-benefits h2 { font-size: 1.1rem; margin: 0 0 6px; }
 .pay-benefits li { margin: 6px 0; line-height: 1.55; }
+.pay-tiers { margin: 12px 0; }
+.pay-tiers h2 { font-size: 1.1rem; margin: 0 0 8px; }
+.pay-tiers ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.pay-tiers li { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; background: var(--sheet); display: grid; gap: 4px; line-height: 1.45; }
+.pay-tiers li small { color: var(--muted, inherit); font-weight: 600; }
 .license-box { margin: 12px 0; }
 .exam-intro ul, .exam-losses { line-height: 1.6; }
 .exam-intro { margin-top: 18px; padding: 14px 16px; background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; display: grid; gap: 8px; }

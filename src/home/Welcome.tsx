@@ -11,7 +11,7 @@ const NOTE_KEY = "bt-notes-pad";
 
 /**
  * Đầu trang chủ: tiêu đề, một câu "Không …, hãy …", rồi `start` (học tiếp và tìm tờ: việc chính nên nằm ngay dưới tiêu đề),
- * rồi ba lối vào chính và phần miễn phí / Premium.
+ * rồi ba lối vào chính và phần miễn phí / Plus.
  */
 export function Welcome({ start, searching = false }: { start?: ReactNode; searching?: boolean }) {
   const lang = useLang();
@@ -58,14 +58,14 @@ export function Welcome({ start, searching = false }: { start?: ReactNode; searc
           </article>
         ))}
       </div>
-      <details className="home-plan"><summary>{t(lang,"Miễn phí và Premium","Free and Premium")}</summary>
+      <details className="home-plan"><summary>{t(lang,"Miễn phí và Plus","Free and Plus")}</summary>
       <p className="lead home-premium">
         {t(
           lang,
-          "Bài học và luyện tập miễn phí. Đề thi thử đầu tiên cũng miễn phí. Gói Premium mở thêm: làm đề không giới hạn, tự nhắc ôn câu sai và trợ lý có lời giải đầy đủ.",
-          "Lessons and practice are free. The first mock exam is free too. Premium adds unlimited papers, reminders to review what you missed and full solutions from the tutor.",
+          "Bài học và luyện tập miễn phí. Đề thi thử đầu tiên cũng miễn phí. Gói Plus mở thêm: làm đề không giới hạn, tự nhắc ôn câu sai và trợ lý có lời giải đầy đủ.",
+          "Lessons and practice are free. The first mock exam is free too. Plus adds unlimited papers, reminders to review what you missed and full solutions from the tutor.",
         )}{" "}
-        <A href="/nang-cap">{t(lang, "Xem Premium", "See Premium")}</A>
+        <A href="/nang-cap">{t(lang, "Xem Plus", "See Plus")}</A>
       </p>
       </details>
       </>}

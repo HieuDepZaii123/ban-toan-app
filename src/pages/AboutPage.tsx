@@ -104,7 +104,7 @@ export function AboutPage() {
           <li>{t(lang, "Kiểm tra điều kiện: chia cho 0, căn, logarit, bình phương hai vế, đơn vị và trường hợp biên.", "Conditions are checked: division by zero, roots, logarithms, squaring, units and boundary cases.")}</li>
           <li>{t(lang, "Không bịa số liệu, nguồn hay kết quả; chi tiết dữ liệu nằm trong Chính sách.", "No invented numbers, sources or results; data details are in the Policy.")}</li>
           <li>{t(lang, "Không cần tài khoản để bắt đầu; tiến độ và bài làm lưu trên máy của bạn (xem Chính sách).", "No account to start; progress and work stay on your device (see Policy).")}</li>
-          <li>{t(lang, "Dùng thử miễn phí; Premium mở thêm chế độ lời giải đầy đủ và kiểm tra bài làm.", "Free to try; Premium adds full worked solutions and checking your work.")}</li>
+          <li>{t(lang, "Dùng thử miễn phí; Plus mở thêm chế độ lời giải đầy đủ và kiểm tra bài làm.", "Free to try; Plus adds full worked solutions and checking your work.")}</li>
           <li>{t(lang, "Trải nghiệm 'một trang': bài đọc, hình, bài luyện, lời giải nằm chung một nơi — học tập liên tục không bị gián đoạn.", "A 'one-page' experience: lessons, figures, practice and solutions together — continuous learning without interruption.")}</li>
         </ul>
       </section>
@@ -129,7 +129,7 @@ export function AboutPage() {
           <li>{t(lang, "Chọn lớp hoặc chuyên đề phù hợp với mục tiêu ôn tập hoặc học mới.", "Pick a grade or topic that matches review goals or new material.")}</li>
           <li>{t(lang, "Đọc ví dụ, làm theo các bước và kéo thao tác hình khi bài có mô phỏng.", "Read examples, follow the steps and move figures when a simulation is available.")}</li>
           <li>{t(lang, "Làm bài luyện, xem lỗi sai và đối chiếu lời giải từng bước; chú ý điều kiện và giả thiết khi có.", "Do practice, review mistakes and compare with step-by-step solutions; note assumptions and conditions when stated.")}</li>
-          <li>{t(lang, "Dùng trợ lý khi bí: gợi ý từng bước trước, lời giải đầy đủ có thể nằm trong Premium. Xem Chính sách để biết dữ liệu nào được gửi đi.", "Use the tutor when stuck: it hints step by step first; full solutions may require Premium. See Policy for what data is sent.")}</li>
+          <li>{t(lang, "Dùng trợ lý khi bí: gợi ý từng bước trước, lời giải đầy đủ có thể nằm trong Plus. Xem Chính sách để biết dữ liệu nào được gửi đi.", "Use the tutor when stuck: it hints step by step first; full solutions may require Plus. See Policy for what data is sent.")}</li>
           <li>{t(lang, "Ôn lại câu đã làm sai theo gợi ý ôn tập nếu có, để củng cố đúng chỗ còn hổng.", "Revisit missed questions through review prompts when available to reinforce weak spots.")}</li>
         </ol>
       </section>
@@ -150,7 +150,7 @@ export function AboutPage() {
           <li><A href="/kien-thuc">{t(lang, "Kiến thức lớp 1–12 theo GDPT 2018", "Grade 1–12 lessons under GDPT 2018")}</A></li>
           <li><A href="/phuong-phap">{t(lang, "Phương pháp giải toán", "Problem-solving methods")}</A></li>
           <li><A href="/xuong-hinh">{t(lang, "Xưởng hình phẳng và không gian", "Flat and spatial geometry workshop")}</A></li>
-          <li><A href="/nang-cap">{t(lang, "Premium", "Premium")}</A></li>
+          <li><A href="/nang-cap">{t(lang, "Plus", "Plus")}</A></li>
         </ul>
       </section>
 

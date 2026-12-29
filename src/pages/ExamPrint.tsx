@@ -13,7 +13,7 @@ function paperCode(seed: number): string {
 }
 
 /**
- * Premium: a fresh 2025-format paper laid out for paper and pen, with the answer key and the
+ * Plus: a fresh 2025-format paper laid out for paper and pen, with the answer key and the
  * worked solutions on their own pages after it. The browser's print dialog prints it or saves a PDF.
  */
 export function ExamPrint({ seed, onAnother, onClose }: { seed: number; onAnother: () => void; onClose: () => void }) {
@@ -25,7 +25,7 @@ export function ExamPrint({ seed, onAnother, onClose }: { seed: number; onAnothe
   }, [lang, code]);
 
   return (
-    <PageFrame kicker={t(lang, "Premium · In đề thi thử", "Premium · Print a mock paper")} title={t(lang, `Đề thi thử THPT môn Toán · Mã đề ${code}`, `THPT mathematics mock paper · Code ${code}`)}>
+    <PageFrame kicker={t(lang, "Plus · In đề thi thử", "Plus · Print a mock paper")} title={t(lang, `Đề thi thử THPT môn Toán · Mã đề ${code}`, `THPT mathematics mock paper · Code ${code}`)}>
       <div className="exam-print-tools">
         <button type="button" className="pay-btn" onClick={() => window.print()}>{t(lang, "In hoặc lưu PDF", "Print or save as PDF")}</button>
         <button type="button" className="text-btn" onClick={onAnother}>{t(lang, "Đề khác", "Another paper")}</button>

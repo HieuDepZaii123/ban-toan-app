@@ -1,4 +1,5 @@
 import type { PayStore } from "./store.ts";
+import { TIER_IDS, type TierId } from "../../src/premium/tiers.ts";
 import { SAMPLE_BSC_ADDRESS, SAMPLE_SOL_ADDRESS, SAMPLE_TRON_ADDRESS } from "./crypto.ts";
 
 export type PlanId = "month" | "year";
@@ -9,8 +10,11 @@ export type PayEnv = {
   accessKey: string;
   secretKey: string;
   endpoint: string;
+  /** Giá gói Plus (gói Premium cũ). */
   priceMonth: number;
   priceYear: number;
+  /** Giá từng gói theo kỳ. Plus trùng priceMonth/priceYear. */
+  prices: Record<TierId, { month: number; year: number }>;
   publicBaseUrl: string;
   bankBin: string;
   bankAccountNo: string;
@@ -89,6 +93,28 @@ function bounded(value: string | undefined, fallback: number, min: number, max: 
   return parsed;
 }
 
+/** Giá mặc định khi chưa đặt biến môi trường. Plus giữ giá của gói Premium cũ. */
+const DEFAULT_PRICES: Record<TierId, { month: number; year: number }> = {
+  plus: { month: 49000, year: 399000 },
+  pro: { month: 69000, year: 549000 },
+  premium: { month: 89000, year: 699000 },
+  teacher: { month: 99000, year: 799000 },
+};
+
+/** PLUS_PRICE_MONTH, PRO_PRICE_YEAR, ... Plus còn đọc tên cũ PREMIUM_PRICE_MONTH/YEAR. */
+function tierPrices(source: NodeJS.ProcessEnv): Record<TierId, { month: number; year: number }> {
+  const out = {} as Record<TierId, { month: number; year: number }>;
+  for (const id of TIER_IDS) {
+    const name = id.toUpperCase();
+    const legacy = id === "plus";
+    out[id] = {
+      month: integer(source[`${name}_PRICE_MONTH`] ?? (legacy ? source.PREMIUM_PRICE_MONTH : undefined), DEFAULT_PRICES[id].month),
+      year: integer(source[`${name}_PRICE_YEAR`] ?? (legacy ? source.PREMIUM_PRICE_YEAR : undefined), DEFAULT_PRICES[id].year),
+    };
+  }
+  return out;
+}
+
 export function payEnv(source: NodeJS.ProcessEnv = process.env, now: () => number = Date.now, fetchImpl: typeof fetch = fetch): PayEnv {
   const bankAccountNo = source.BANK_ACCOUNT_NO?.trim() || SAMPLE_ACCOUNT;
   const bankAccountName = source.BANK_ACCOUNT_NAME?.trim() || "NGUOI DUNG MAU";
@@ -101,8 +127,10 @@ export function payEnv(source: NodeJS.ProcessEnv = process.env, now: () => numbe
     accessKey: source.MOMO_ACCESS_KEY?.trim() || MOMO_SANDBOX.accessKey,
     secretKey,
     endpoint,
-    priceMonth: integer(source.PREMIUM_PRICE_MONTH, 49000),
-    priceYear: integer(source.PREMIUM_PRICE_YEAR, 399000),
+    ...(() => {
+      const prices = tierPrices(source);
+      return { prices, priceMonth: prices.plus.month, priceYear: prices.plus.year };
+    })(),
     publicBaseUrl: (source.PUBLIC_BASE_URL?.trim() || "http://127.0.0.1:43123").replace(/\/$/, ""),
     bankBin: source.BANK_BIN?.trim() || "970422",
     bankAccountNo,
@@ -137,8 +165,9 @@ export function payEnv(source: NodeJS.ProcessEnv = process.env, now: () => numbe
   };
 }
 
-export function priceOf(env: PayEnv, plan: PlanId): number {
-  const amount = plan === "month" ? env.priceMonth : env.priceYear;
+export function priceOf(env: PayEnv, plan: PlanId, tier: TierId = "plus"): number {
+  const prices = tier === "plus" || !env.prices ? { month: env.priceMonth, year: env.priceYear } : env.prices[tier];
+  const amount = plan === "month" ? prices.month : prices.year;
   if (!Number.isInteger(amount) || amount < 1000 || amount > 50_000_000) {
     throw new Error("premium price is outside MoMo's 1.000–50.000.000 VND range");
   }

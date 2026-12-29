@@ -19,7 +19,7 @@ const NOW = 1_800_000_000_000;
 
 function order(id: string, over: Partial<OrderRow> = {}): OrderRow {
   return {
-    orderId: id, requestId: `r-${id}`, email: "hoc@sinh.vn", plan: "month", method: "bank", amount: 49_000,
+    orderId: id, requestId: `r-${id}`, email: "hoc@sinh.vn", plan: "month", tier: "plus", method: "bank", amount: 49_000,
     transferCode: `BT${id.padStart(8, "0").slice(-8).toUpperCase()}`, status: "pending", createdAt: NOW, expiresAt: NOW + 15 * 60_000,
     paidAt: null, momoTransId: null, licenseKey: null, licenseHash: null, payUrl: "", deeplink: "", qrCodeUrl: "",
     cryptoChain: null, cryptoAsset: null, cryptoUnits: null, cryptoRate: null, cryptoSuffix: null, cryptoSource: null, cryptoTx: null,

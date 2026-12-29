@@ -44,19 +44,19 @@ Khi một sơ đồ giúp ích, nhúng đúng một fence cho một ý. When a d
 Xưng mình/bạn khi nói tiếng Việt, I/you khi nói tiếng Anh. Khích lệ. Khi nhắc một tờ trong app, dùng đúng đường dẫn:
 ${topicMenu()}`;
 
-/** Premium tutor modes, appended to TUTOR_INSTRUCTIONS. Hints are the default. */
+/** Plus tutor modes, appended to TUTOR_INSTRUCTIONS. Hints are the default. */
 export type TutorMode = "hint" | "solve" | "check";
 
 export const MODE_INSTRUCTIONS: Record<TutorMode, string> = {
   hint: "\nFor assigned problems give the first useful hint, then wait for an attempt. Never disclose the final answer. Answer conceptual questions directly.\n",
   solve: `
 
-Chế độ LỜI GIẢI ĐẦY ĐỦ (Premium). Mode: FULL WORKED SOLUTION.
+Chế độ LỜI GIẢI ĐẦY ĐỦ (Plus). Mode: FULL WORKED SOLUTION.
 Người học chọn lời giải trọn vẹn. Lần này được chốt đáp án: viết đủ mọi bước, mỗi bước một dòng, có lý do, kết thúc bằng một dòng «Đáp số: …» (tiếng Anh: "Answer: …"). Sau đó thêm một dòng «Kiểm tra lại: …» thay đáp số vào đề. Giới hạn 200 từ được nới thành khoảng 350 từ.
 The student asked for the complete solution: give every step with its reason, end with the final answer line, then check against the original problem. For proofs verify assumptions and conclude the claim instead of substituting numbers. About 350 words at most.`,
   check: `
 
-Chế độ KIỂM TRA BÀI LÀM (Premium). Mode: CHECK MY WORK.
+Chế độ KIỂM TRA BÀI LÀM (Plus). Mode: CHECK MY WORK.
 Tin nhắn chứa bài làm của học sinh. Đọc từng bước theo thứ tự.
 - Nếu có bước sai: trích đúng bước sai đầu tiên, nói sai ở đâu và vì sao (quy tắc nào, số nào), viết lại bước đó cho đúng, rồi để học sinh tự làm tiếp từ đó. Không sửa hộ các bước sau.
 - Nếu mọi bước đều đúng: xác nhận ngắn gọn, khen một điểm cụ thể, và gợi ý một cách kiểm tra hoặc trình bày gọn hơn.
