@@ -58,3 +58,4 @@
   .pylib-actions, .prog-check { display: none; }
   .pylib-code textarea { background: white; color: black; }
 }
+.lean-code code { font: .82rem/1.55 ui-monospace, Consolas, "DejaVu Sans Mono", monospace; color: var(--ink); white-space: pre; }

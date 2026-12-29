@@ -14,6 +14,8 @@ import { programTopics } from "../src/science/programmingIndex.ts";
 import { scienceById } from "../src/science/catalog.ts";
 import { topicById } from "../src/content/catalog.ts";
 import { searchSite } from "../src/lib/search.ts";
+import { BLANK, leanDrills, leanExamples, tactics } from "../src/science/mathlib/lessons.ts";
+import { leanWebHref } from "../src/science/mathlib/leanWeb.ts";
 import { MARK, mathProblems } from "./testkit.ts";
 
 const stored = outputs as Record<string, { stdout: string; figure?: string }>;
@@ -94,6 +96,28 @@ for (const library of pyLibraries) {
 }
 for (const id of Object.keys(stored)) if (!exampleIds.has(id)) fails.push(`outputs.json thừa ${id}`);
 
+// Bài Mathlib (Lean): chữ, liên kết, đáp số. Lean biên dịch mã trong scripts/mathlib-lessons.test.ts.
+assert.ok(leanExamples.length >= 6 && leanDrills.length >= 3);
+for (const tactic of tactics) checkPair(tactic.name, tactic.what);
+for (const example of leanExamples) {
+  assert.ok(!exampleIds.has(example.id), example.id);
+  exampleIds.add(example.id);
+  for (const pair of [example.title, example.note, example.lesson.label]) checkPair(example.id, pair);
+  checkHref(example.id, example.lesson.href);
+  assert.match(example.code, /^import Mathlib\./, example.id);
+  assert.ok(/:= by|:= [A-Za-z]/.test(example.code), example.id);
+  const href = new URL(leanWebHref(example.code));
+  assert.equal(href.origin, "https://live.lean-lang.org");
+  assert.equal(decodeURIComponent(href.hash.slice("#code=".length)), example.code);
+}
+for (const drill of leanDrills) {
+  checkPair(drill.id, [drill.q, drill.qEn]);
+  drill.steps.forEach((step, i) => checkPair(drill.id, [step, drill.stepsEn[i]!]));
+  assert.ok(drill.q.includes(BLANK) && drill.qEn.includes(BLANK) && drill.template.includes(BLANK), drill.id);
+  assert.ok(drill.template.endsWith(drill.q.slice(drill.q.indexOf("example"))), drill.id + ": đề phải trùng mã được kiểm");
+  if (!exact(drill.answer)) fails.push(`${drill.id}: đáp số không phải số`);
+}
+
 for (const topic of pyLibTopics) {
   for (const lang of ["vi", "en"] as const) {
     const query = topic.id === "math" ? topic[lang] : pyLibraries.find(item => item.id === topic.id)!.name;
@@ -101,9 +125,13 @@ for (const topic of pyLibTopics) {
     if (!results.some(item => item.href === pyLibHref(topic.id))) fails.push(`tìm kiếm "${query}" không ra ${topic.id}`);
   }
 }
+for (const lang of ["vi", "en"] as const) {
+  const results = await searchSite("Mathlib", lang);
+  if (!results.some(item => item.href === "/khoa-hoc/python?thu-vien=mathlib")) fails.push("tìm kiếm Mathlib không ra bài Lean");
+}
 
 if (fails.length) {
   console.error(fails.join("\n"));
   process.exit(1);
 }
-console.log(`pylibs ok (${pyLibraries.length} thư viện, ${exampleIds.size} ví dụ, ${drillIds.size} bài luyện)`);
+console.log(`pylibs ok (${pyLibraries.length} thư viện Python và Mathlib, ${exampleIds.size} ví dụ, ${drillIds.size + leanDrills.length} bài luyện)`);

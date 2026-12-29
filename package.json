@@ -13,6 +13,7 @@
     "serve:lean": "tsx scripts/serve-lean.ts",
     "setup:mathlib": "node scripts/mathlib.mjs setup",
     "check:mathlib": "node scripts/mathlib.mjs check",
+    "check:mathlib-lessons": "tsx scripts/mathlib-lessons.test.ts",
     "check:content-lean": "tsx scripts/content-lean.test.ts",
     "content:generate": "cargo run --locked --manifest-path content-rust/Cargo.toml -- --write",
     "content:check": "cargo run --locked --manifest-path content-rust/Cargo.toml",

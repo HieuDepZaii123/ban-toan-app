@@ -38,6 +38,7 @@ import { ScienceFieldwork } from "./Fieldwork.tsx";
 import { ScienceChuyenDe } from "./ScienceChuyenDe.tsx";
 import { MlAtlas } from "./mlAtlas/MlAtlas.tsx";
 import { PyLibraries } from "./pyLibs/PyLibraries.tsx";
+import { MathlibLessons } from "./mathlib/MathlibLessons.tsx";
 
 const LAYERS = [
   ["basic", "Cơ bản", "Foundations"],
@@ -53,7 +54,7 @@ export function ScienceStudy({ id }: { id: ScienceId }) {
   const [layer, setLayer] = useState<(typeof LAYERS)[number][0]>("basic");
   const reading = useReading("science");
   const intro = <Everyday id={id} reading={reading} />;
-  if (id === "python") return <>{intro}<ProgrammingDesk translate={reading.translate} lang={lang} levels={LAYERS} /><PyLibraries lang={lang} /><ScienceFieldwork id={id} /></>;
+  if (id === "python") return <>{intro}<ProgrammingDesk translate={reading.translate} lang={lang} levels={LAYERS} /><PyLibraries lang={lang} /><MathlibLessons lang={lang} /><ScienceFieldwork id={id} /></>;
   return (
     <section className="sang-tao" aria-label={uiText(reading.language, "Bài luyện", "Practice")}>
       {intro}

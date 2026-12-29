@@ -247,6 +247,16 @@ function staticDocs(): SearchDoc[] {
       weight: 1.8,
     }, [topic.vi, topic.en], ["Python", topic.id, topic.tags]));
   }
+  docs.push(doc({
+    id: "science:python-lib:mathlib",
+    kind: "science",
+    title: "Mathlib: chứng minh toán bằng Lean",
+    titleEn: "Mathlib: maths proofs in Lean",
+    detail: "Toán trong lập trình · Lean",
+    detailEn: "Maths in programming · Lean",
+    href: "/khoa-hoc/python?thu-vien=mathlib",
+    weight: 1.8,
+  }, ["Mathlib Lean", "Mathlib Lean"], ["Lean Mathlib chứng minh hình thức kiểm chứng định lý formal proof theorem prover"]));
 
   for (const method of methodsData.methods) {
     docs.push(
