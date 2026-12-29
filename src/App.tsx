@@ -22,6 +22,7 @@ import { useLang } from "./ui/useLang.ts";
 const TopicDesk = lazy(() => import("./topic/TopicDesk.tsx").then((mod) => ({ default: mod.TopicDesk })));
 const Upgrade = lazy(() => import("./premium/Upgrade.tsx").then((mod) => ({ default: mod.Upgrade })));
 const ExamPage = lazy(() => import("./pages/ExamPage.tsx").then((mod) => ({ default: mod.ExamPage })));
+const DeThiPage = lazy(() => import("./pages/DeThiPage.tsx").then((mod) => ({ default: mod.DeThiPage })));
 const LabsHub = lazy(() => import("./pages/LabsHub.tsx").then((mod) => ({ default: mod.LabsHub })));
 const CuriousPage = lazy(() => import("./curious/CuriousPage.tsx").then((mod) => ({ default: mod.CuriousPage })));
 const ThinkHub = lazy(() => import("./pages/ThinkHub.tsx").then((mod) => ({ default: mod.ThinkHub })));
@@ -140,6 +141,7 @@ function Shell() {
   if (route === "/tai-khoan") return <AccountPage />;
   if (route === "/lo-trinh") return <StudyPlanPage />;
   if (route === "/thi-thu") return <ExamPage />;
+  if (route === "/de-thi" || route.startsWith("/de-thi/")) return <DeThiPage path={route} />;
   if (route === "/cham-bai") return <CheckPage />;
   if (route === "/phu-huynh") return <ParentPage />;
   if (route === "/bao-cao") return <ReportPage />;

@@ -425,6 +425,7 @@ for (const en of [false, true]) {
 const spaPages: Array<{ path: string; title: string; description: string; noindex?: boolean }> = [
   { path: "/nang-cap", title: "Nâng cấp Premium · Bàn Toán", description: "Gói Premium mở toàn bộ tài liệu, tệp tải về và tính năng học tập trên Bàn Toán." },
   { path: "/chinh-sach", title: "Chính sách · Bàn Toán", description: "Chính sách bảo mật, hoàn tiền và yêu cầu dữ liệu cá nhân của Bàn Toán." },
+  { path: "/de-thi", title: "Đề thi Toán theo lớp và chủ đề · Bàn Toán", description: "Đề kiểm tra giữa kì, cuối kì và đề từng chương cho lớp 1–12, đề theo chủ đề THPT và đại học, mỗi đề ba mã đề, chấm ngay, có lời giải và in được, miễn phí." },
   { path: "/thi-thu", title: "Thi thử Toán · Bàn Toán", description: "Làm bài thi thử Toán theo lớp, tự chấm điểm và xem lời giải từng bước." },
   { path: "/cham-bai", title: "Chấm bài Toán · Bàn Toán", description: "Gửi bài làm để nhận nhận xét, điểm và gợi ý cải thiện từ Bàn Toán." },
   { path: "/phu-huynh", title: "Phòng phụ huynh · Bàn Toán", description: "Theo dõi tiến độ học tập của con, đóng học phí và quản lý gói Premium." },
@@ -513,6 +514,20 @@ for (const grade of GRADES) {
     description: `Bài tập thể hình Toán lớp ${grade}, tự động chấm điểm và giải thích lỗi từng bước.`,
     body: `<article>${breadcrumb(path, `Lớp ${grade}`)}<h1>Luyện tập Toán lớp ${grade}</h1>${paragraph(`Bài tập thể hình Toán lớp ${grade}, tự động chấm điểm và giải thích lỗi từng bước.`)}<p><a href="/kien-thuc/${grade}">Xem kiến thức lớp ${grade}</a> · <a href="/luyen">Xem mọi bài tập luyện</a></p></article>`,
     structuredData: [learningResource(`Luyện tập Toán lớp ${grade}`, path, `Bài tập thể hình Toán lớp ${grade}`, "Quiz"), breadcrumbData(path, `Lớp ${grade}`)],
+  });
+}
+
+// Thư viện đề thi theo lớp: /de-thi/lop-:grade
+for (const grade of GRADES) {
+  const path = `/de-thi/lop-${grade}`;
+  const lead = `Đề kiểm tra giữa học kì, cuối học kì và đề kiểm tra từng chương môn Toán lớp ${grade}${grade >= 10 ? " theo cấu trúc đề thi từ 2025" : ""}, ba mã đề mỗi đề, chấm ngay, có lời giải và in được.`;
+  addPage({
+    path,
+    interactive: true,
+    title: `Đề thi Toán lớp ${grade} · Bàn Toán`,
+    description: lead,
+    body: `<article>${breadcrumb(path, `Đề thi lớp ${grade}`)}<h1>Đề thi Toán lớp ${grade}</h1>${paragraph(lead)}<p><a href="/de-thi">Mọi đề thi</a> · <a href="/kien-thuc/${grade}">Kiến thức lớp ${grade}</a></p></article>`,
+    structuredData: [learningResource(`Đề thi Toán lớp ${grade}`, path, lead, "Quiz"), breadcrumbData(path, `Đề thi lớp ${grade}`)],
   });
 }
 
@@ -744,7 +759,7 @@ const urlXml = (page: SeoPage): string => {
   const loc = escapeHtml(new URL(page.path, siteUrl).href);
   const path = routePath(page.path);
   const isHome = path === "/";
-  const isTopicOrLesson = path.startsWith("/khoa-hoc/") || path.startsWith("/t/") || path.startsWith("/kien-thuc/") || path.startsWith("/phuong-phap/") || path.startsWith("/tai-lieu/") || path.startsWith("/luyen-lop/");
+  const isTopicOrLesson = path.startsWith("/khoa-hoc/") || path.startsWith("/t/") || path.startsWith("/kien-thuc/") || path.startsWith("/phuong-phap/") || path.startsWith("/tai-lieu/") || path.startsWith("/luyen-lop/") || path.startsWith("/de-thi/");
   const priority = isHome ? "1.0" : isTopicOrLesson ? "0.8" : "0.6";
   const changefreq = isHome || isTopicOrLesson ? "weekly" : "monthly";
   return `  <url><loc>${loc}</loc><changefreq>${changefreq}</changefreq><priority>${priority}</priority></url>`;
