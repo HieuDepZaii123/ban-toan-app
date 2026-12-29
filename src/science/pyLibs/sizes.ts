@@ -10,8 +10,8 @@ export const CORE_MB = 12;
 export const LIBRARY_MB: Record<PyLibId, number> = {
   math: 0,
   numpy: 3,
-  sympy: 7,
-  pandas: 15,
-  matplotlib: 16,
-  scipy: 20,
+  sympy: 4,
+  pandas: 8,
+  matplotlib: 13,
+  scipy: 18,
 };
