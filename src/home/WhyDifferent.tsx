@@ -32,8 +32,8 @@ const REASONS: { id: string; noVi: string; noEn: string; yesVi: string; yesEn: s
     id: "so-moi",
     noVi: "Không học vẹt đáp án,", noEn: "Don't memorise answers.",
     yesVi: "hãy hiểu vì sao nó đúng.", yesEn: "Know why they are right.",
-    bodyVi: "Mỗi lần làm lại là một bộ số mới và đáp án đúng đổi chỗ, nên không thể nhớ đáp án. Các lựa chọn sai là những lỗi hay gặp. Câu Đúng / Sai / Chưa đủ / Không liên quan tập cho em xem đề đã cho đủ dữ kiện chưa, và mệnh đề có dùng dữ kiện của đề hay không.",
-    bodyEn: "Each try has new numbers and the right answer moves, so you cannot just remember it. The wrong choices are common mistakes. True / False / Not enough / Unrelated questions train you to check whether you have enough information, and whether a statement uses the problem's data at all.",
+    bodyVi: "Nhiều bài luyện có bộ số mới và thứ tự đáp án thay đổi, để em tập vận dụng cách giải. Các lựa chọn sai là những lỗi hay gặp. Câu Đúng / Sai / Chưa đủ / Không liên quan tập cho em xem đề đã cho đủ dữ kiện chưa, và mệnh đề có dùng dữ kiện của đề hay không.",
+    bodyEn: "Many practice exercises vary the numbers and shuffle answers, encouraging you to apply the method. The wrong choices are common mistakes. True / False / Not enough / Unrelated questions train you to check whether you have enough information, and whether a statement uses the problem's data at all.",
   },
   {
     // scripts/*: SymPy oracles run in CI on every change
@@ -56,8 +56,8 @@ const REASONS: { id: string; noVi: string; noEn: string; yesVi: string; yesEn: s
     id: "tro-ly",
     noVi: "Không chép lời giải,", noEn: "Don't copy a solution.",
     yesVi: "hãy tự tìm chỗ mình sai.", yesEn: "Find where you went wrong.",
-    bodyVi: "Trợ lý chỉ trả lời câu hỏi về toán. Bản miễn phí gợi ý từng bước; lời giải đầy đủ có trong Plus. Máy tự tính trước các con số chính, như nghiệm của phương trình, để AI không tính nhầm. Gửi bài làm, máy chấm chỉ ra bước sai đầu tiên.",
-    bodyEn: "The tutor only answers maths questions. The free version gives hints step by step; full solutions come with Plus. The computer works out key numbers first, such as the roots of an equation, so the AI does not get them wrong. Send your working and the marker points to the first wrong step.",
+    bodyVi: "Trợ lý chỉ trả lời câu hỏi về toán. Bản miễn phí gợi ý từng bước; lời giải đầy đủ có trong Plus. Máy tự tính trước các con số chính, như nghiệm của phương trình, để hỗ trợ kiểm tra kết quả. AI vẫn có thể nhầm. Gửi bài làm, máy chấm chỉ ra bước sai đầu tiên.",
+    bodyEn: "The tutor only answers maths questions. The free version gives hints step by step; full solutions come with Plus. The computer works out key numbers first, such as the roots of an equation, to help check the results. AI can still make mistakes. Send your working and the marker points to the first wrong step.",
   },
 ];
 
@@ -102,8 +102,8 @@ const BENEFITS: { id: string; vi: string; en: string; aimVi: string; aimEn: stri
   {
     id: "giao-vien",
     vi: "Giáo viên", en: "Teachers",
-    aimVi: "Dạy với công cụ hiện đại mà không mất thêm thời gian chuẩn bị.",
-    aimEn: "Teach with modern tools without spending more time preparing.",
+    aimVi: "Có thêm công cụ minh họa và tài liệu để hỗ trợ chuẩn bị bài.",
+    aimEn: "Use interactive tools and materials to support lesson preparation.",
     items: [
       // src/labs/*, /xuong-hinh
       {

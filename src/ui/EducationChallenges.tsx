@@ -3,10 +3,11 @@ import { A } from "../lib/route.tsx";
 import { useLang } from "./useLang.ts";
 
 export function EducationChallenges() {
-  const { title, items } = educationChallenges(useLang());
+  const { title, lead, note, items } = educationChallenges(useLang());
   return (
     <section className="education" aria-labelledby="van-de-giao-duc">
       <h2 id="van-de-giao-duc">{title}</h2>
+      <p className="education-lead">{lead}</p>
       {items.map(item => (
         <article key={item.href}>
           <div>
@@ -19,6 +20,7 @@ export function EducationChallenges() {
           </div>
         </article>
       ))}
+      <p className="education-note">{note}</p>
     </section>
   );
 }

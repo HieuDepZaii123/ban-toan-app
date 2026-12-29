@@ -1,0 +1,120 @@
+{"id":"t:derivative:3","q":"Tung độ cực đại của $y=x^3-3x+2$ bằng bao nhiêu?","key":4,"answer":"Đáp số là $4$."}
+{"id":"t:survey:0","q":"Hàm $y=x^3-3x+2$ có tung độ cực đại bằng bao nhiêu?","key":4,"answer":"Đáp số là $4$."}
+{"id":"t:integral:0","q":"Tính $\\int_1^e \\frac{1}{x}\\,dx$.","key":1,"answer":"Đáp số là $1$."}
+{"id":"t:exp:0","q":"Giải $3^{2x}=81$.","key":2,"answer":"Đáp số là $x=2$."}
+{"id":"t:analytic:0","q":"Tính khoảng cách từ gốc $O$ đến mặt phẳng $2x+y-2z-6=0$.","key":2,"answer":"Đáp số là $2$."}
+{"id":"t:probability:0","q":"Tung ba đồng xu cân đối. Xác suất có ít nhất một mặt ngửa bằng bao nhiêu?","key":0.875,"answer":"Đáp số là $\\frac{7}{8}$."}
+{"id":"t:combo:0","q":"Một phần ăn gồm một món trong $3$ món và một đồ uống trong $4$ loại. Có bao nhiêu phần ăn?","key":12,"answer":"Có $12$ phần ăn."}
+{"id":"t:trig:0","q":"Tính $\\sin\\frac{5\\pi}{6}$.","key":0.5,"answer":"Đáp số là $\\frac{1}{2}$."}
+{"id":"t:sequence:0","q":"Cấp số cộng $u_1=2$, $d=3$. Tính $S_{10}$.","key":155,"answer":"Đáp số là $155$."}
+{"id":"t:limit:0","q":"Tính $\\lim_{x\\to 0}\\frac{\\sqrt{x+4}-2}{x}$.","key":0.25,"answer":"Đáp số là $\\frac{1}{4}$."}
+{"id":"t:vector:1","q":"Tìm $x,y$ để $(4;0)=x(1;1)+y(1;-1)$.","key":2,"answer":"Đáp số là $x=2$ và $y=2$."}
+{"id":"t:triangle:0","q":"Hai cạnh $5$ và $5$ kẹp góc $60^\\circ$. Tính cạnh còn lại.","key":5,"answer":"Cạnh còn lại bằng $5$."}
+{"id":"t:quadratic:0","q":"Giải $0\\cdot x^2+2x-6=0$.","key":3,"answer":"Vì $a=0$ và $b=2\\neq 0$, nghiệm duy nhất là $x=3$."}
+{"id":"t:ineq:2","q":"Với cùng bốn đỉnh $(0;0)$, $(3;0)$, $(3;1)$ và $(0;4)$, tìm giá trị lớn nhất của $x+y$ và các đỉnh đạt giá trị đó.","key":4,"answer":"Giá trị lớn nhất bằng $4$, đạt tại cả $(3;1)$ và $(0;4)$."}
+{"id":"t:thong-ke:0","q":"Bảng tần số: giá trị 6 có tần số 2, giá trị 8 có tần số 3. Tính số trung bình.","key":7.2,"answer":"Số trung bình bằng 7,2."}
+{"id":"t:linear-algebra:0","q":"Tính định thức của $B=\\begin{pmatrix}1&4\\\\2&3\\end{pmatrix}$.","key":-5,"answer":"Định thức bằng $-5$."}
+{"id":"t:calculus-advanced:0","q":"Tính tổng $\\sum_{n=0}^{\\infty}\\left(\\frac{1}{2}\\right)^n$.","key":2,"answer":"Tổng chuỗi bằng $2$."}
+{"id":"t:probability-advanced:0","q":"Biến $Y$ nhận $1,2,3$ với xác suất $0{,}2;0{,}3;0{,}5$. Tính $E[Y]$.","key":2.3,"answer":"Kỳ vọng bằng $2{,}3$."}
+{"id":"t:distributions:0","q":"Tung đồng xu cân đối bốn lần độc lập. Xác suất có ít nhất một mặt ngửa bằng bao nhiêu?","key":0.9375,"answer":"Xác suất bằng $15/16$."}
+{"id":"g:1:0","q":"Số nào đứng ngay sau $9$?","key":10,"answer":"Số $10$."}
+{"id":"g:2:0","q":"Tính $67+25$.","key":92,"answer":"Kết quả là $92$."}
+{"id":"g:3:0","q":"Tính $26\\times 4$.","key":104,"answer":"Kết quả là $104$."}
+{"id":"g:4:0","q":"Số nào lớn hơn, $9\\,870\\,000$ hay $9\\,780\\,000$?","key":9870000,"answer":"Số $9\\,870\\,000$."}
+{"id":"g:5:0","q":"Tính $8{,}4-2{,}75$.","key":5.65,"answer":"Bằng $5{,}65$."}
+{"id":"g:6:0","q":"Tính $2^3+4\\cdot(10-6)$.","key":24,"answer":"Bằng $24$."}
+{"id":"g:7:0","q":"Tính $\\frac{2}{3}-\\left(-\\frac{1}{6}\\right)\\cdot 2$.","key":1,"answer":"Bằng $1$."}
+{"id":"g:8:4","q":"Giải $3(x-2)=2x+5$.","key":11,"answer":"Nghiệm $x=11$."}
+{"id":"g:10:0","q":"Cho $n(A)=12$, $n(B)=9$ và $n(A\\cap B)=4$. Tính $n(A\\cup B)$.","key":17,"answer":"Bằng $17$."}
+{"id":"g:12:1","q":"Hàm $y=x^3-3x$ có cực đại bằng bao nhiêu?","key":2,"answer":"Bằng $2$, tại $x=-1$."}
+{"id":"t:derivative:4","q":"Một dây dài $20$ m là chu vi một hình chữ nhật. Diện tích lớn nhất bằng bao nhiêu?","key":25,"answer":"Đáp số là $25$ mét vuông, khi hình là hình vuông cạnh $5$ mét."}
+{"id":"t:survey:2","q":"Tiệm cận ngang của $y=\\frac{5x-1}{2x+3}$ là đường nào?","key":2.5,"answer":"Đáp số là đường $y=\\frac{5}{2}$."}
+{"id":"t:integral:1","q":"Tính $\\int_0^1 (3x^2+2x)\\,dx$.","key":2,"answer":"Đáp số là $2$."}
+{"id":"t:exp:1","q":"Giải $\\log_3(x+2)=2$.","key":7,"answer":"Đáp số là $x=7$."}
+{"id":"t:analytic:1","q":"Tính tích vô hướng của $(1;0;2)$ và $(2;1;-1)$.","key":0,"answer":"Đáp số là $0$, nên hai vectơ vuông góc."}
+{"id":"t:probability:1","q":"Biết tổng hai xúc xắc phân biệt bằng $7$, tính xác suất xúc xắc thứ nhất ra $1$.","key":0.16666666666666666,"answer":"Đáp số là $\\frac{1}{6}$."}
+{"id":"t:combo:1","q":"Lập mã ba chữ số khác nhau từ $\\{1;2;3;4;5\\}$, chữ số cuối chẵn. Có bao nhiêu mã?","key":24,"answer":"Có $24$ mã."}
+{"id":"t:trig:1","q":"Biết $\\cos x=-\\frac{4}{5}$ và $x$ ở góc phần tư thứ hai. Tính $\\sin x$.","key":0.6,"answer":"Đáp số là $\\frac{3}{5}$."}
+{"id":"t:sequence:1","q":"Tính tổng vô hạn $1+\\frac{1}{2}+\\frac{1}{4}+\\cdots$.","key":2,"answer":"Đáp số là $2$."}
+{"id":"t:limit:1","q":"Tính $\\lim_{x\\to +\\infty}\\frac{x+1}{x^2+1}$ và $\\lim_{x\\to -\\infty}\\frac{x+1}{x^2+1}$.","key":0,"answer":"Cả hai giới hạn đều bằng $0$."}
+{"id":"t:vector:3","q":"Tính độ dài vectơ $\\vec u=(6;8)$ trong mặt phẳng.","key":10,"answer":"Độ dài bằng $10$."}
+{"id":"t:triangle:1","q":"Cạnh đối diện góc $30^\\circ$ bằng $6$. Đường kính đường tròn ngoại tiếp bằng bao nhiêu?","key":12,"answer":"Đường kính bằng $12$."}
+{"id":"t:quadratic:1","q":"Giải $\\sqrt{x}=x-2$.","key":4,"answer":"Nghiệm duy nhất là $x=4$. Giá trị $x=1$ bị loại."}
+{"id":"t:ineq:3","q":"Với $x>0$, chứng minh $x+\\frac{1}{x}\\ge 2$ và tìm chỗ dấu bằng.","key":1,"answer":"Bất đẳng thức đúng, và dấu bằng đạt tại $x=1$."}
+{"id":"t:thong-ke:1","q":"Mẫu đã sắp xếp 1, 3, 5, 6, 8, 10, 12, 15. Tính khoảng tứ phân vị.","key":7,"answer":"Khoảng tứ phân vị bằng 7."}
+{"id":"t:linear-algebra:2","q":"Tìm giá trị riêng của $B=\\begin{pmatrix}2&0\\\\0&7\\end{pmatrix}$.","key":7,"answer":"Giá trị riêng là $2$ và $7$."}
+{"id":"t:calculus-advanced:1","q":"Cho $f(x,y)=x^2+xy$. Tính $\\frac{\\partial f}{\\partial y}$ tại $(3,1)$.","key":3,"answer":"Giá trị bằng $3$."}
+{"id":"t:probability-advanced:1","q":"Cho $E[X]=1$ và $E[X^2]=2$. Tính $\\operatorname{Var}(X)$.","key":1,"answer":"Phương sai bằng $1$."}
+{"id":"t:distributions:1","q":"Tung đồng xu cân đối $4$ lần. Tính xác suất được đúng $2$ mặt ngửa và kỳ vọng số mặt ngửa.","key":2,"answer":"Xác suất được đúng hai mặt ngửa là $\\frac38$, kỳ vọng là $2$ mặt ngửa."}
+{"id":"g:1:2","q":"Số $10$ tách thành $6$ và mấy?","key":4,"answer":"Tách thành $6$ và $4$."}
+{"id":"g:2:1","q":"Tính $53-18$.","key":35,"answer":"Kết quả là $35$."}
+{"id":"g:3:1","q":"Tính $756:6$.","key":126,"answer":"Thương bằng $126$."}
+{"id":"g:4:1","q":"Rút gọn $\\frac{15}{25}$.","key":0.6,"answer":"Bằng $\\frac{3}{5}$."}
+{"id":"g:5:1","q":"Tính $2{,}5\\times 0{,}4$.","key":1,"answer":"Bằng $1$."}
+{"id":"g:6:1","q":"Viết $3^4\\cdot 3^2$ dưới dạng một lũy thừa rồi tính.","key":729,"answer":"Bằng $3^6=729$."}
+{"id":"g:7:1","q":"Tính $\\sqrt{49}+\\sqrt{0{,}16}$.","key":7.4,"answer":"Bằng $7{,}4$."}
+{"id":"g:8:5","q":"Đường thẳng $y=2x-3$ cắt trục hoành tại điểm có hoành độ bao nhiêu?","key":1.5,"answer":"Hoành độ bằng $\\frac{3}{2}$."}
+{"id":"g:9:1","q":"Tính $\\sqrt[3]{-8}+\\sqrt[3]{125}$.","key":3,"answer":"Bằng $3$."}
+{"id":"g:10:2","q":"Tìm giá trị nhỏ nhất của $y=x^2-6x+5$.","key":-4,"answer":"Bằng $-4$, tại $x=3$."}
+{"id":"g:11:1","q":"Tính $\\cos 2a$ biết $\\cos a=\\frac{1}{3}$.","key":-0.7777777777777778,"answer":"Bằng $-\\frac{7}{9}$."}
+{"id":"g:12:2","q":"Tìm giá trị lớn nhất của $y=-x^2+4x$ trên $[0;3]$.","key":4,"answer":"Bằng $4$, tại $x=2$."}
+{"id":"t:derivative:5","q":"Tìm giá trị lớn nhất và giá trị nhỏ nhất của $y=x^3-3x$ trên đoạn $[-2;2]$.","key":2,"answer":"Giá trị lớn nhất bằng $2$, giá trị nhỏ nhất bằng $-2$."}
+{"id":"t:survey:5","q":"Phương trình $x^3-3x=2$ có bao nhiêu nghiệm phân biệt?","key":2,"answer":"Có hai nghiệm phân biệt, $x=-1$ và $x=2$."}
+{"id":"t:integral:3","q":"Tính $\\int_1^e \\ln x\\,dx$.","key":1,"answer":"Đáp số là $1$."}
+{"id":"t:exp:2","q":"Tính $\\log_3 9+\\log_3 27$.","key":5,"answer":"Đáp số là $5$."}
+{"id":"t:analytic:2","q":"Viết mặt phẳng qua gốc $O$ với pháp tuyến $(1;2;2)$.","key":0,"answer":"Đáp số là $x+2y+2z=0$."}
+{"id":"t:probability:2","q":"Một hộp có $3$ bi đỏ và $2$ bi xanh, tổng $5$ bi. Lấy một bi. Xác suất được bi đỏ hoặc bi xanh bằng bao nhiêu?","key":1,"answer":"Đáp số là $1$."}
+{"id":"t:combo:2","q":"Số mật khẩu $3$ chữ số khác nhau lập từ $\\{1;2;3;4;5\\}$, có kể thứ tự, bằng bao nhiêu?","key":60,"answer":"Có $60$ mật khẩu."}
+{"id":"t:sequence:4","q":"Cấp số cộng thỏa $u_1+u_3=10$ và $d=2$. Tìm $u_1$.","key":3,"answer":"Đáp số là $u_1=3$."}
+{"id":"t:limit:2","q":"Tính $\\lim_{n\\to +\\infty}\\frac{n}{n+1}$.","key":1,"answer":"Đáp số là $1$."}
+{"id":"t:vector:4","q":"Tính tích vô hướng của $(1;2)$ và $(2;1)$.","key":4,"answer":"Tích vô hướng bằng $4$."}
+{"id":"t:triangle:2","q":"Tam giác có đáy $6$ và đường cao tương ứng $4$. Diện tích bằng bao nhiêu?","key":12,"answer":"Diện tích bằng $12$."}
+{"id":"t:quadratic:2","q":"Xét dấu $g(x)=-x^2+1$.","key":0,"answer":"Tam thức dương trên $(-1;1)$, âm ngoài hai nghiệm, và bằng $0$ tại $-1$ và $1$."}
+{"id":"t:ineq:4","q":"Với $x>0$, $y>0$ và $x+y=6$, tìm giá trị lớn nhất của $xy$.","key":9,"answer":"Giá trị lớn nhất của tích bằng $9$, đạt tại $x=y=3$."}
+{"id":"t:thong-ke:2","q":"Mẫu số liệu 2, 4, 4, 4, 5, 5, 7, 9 có độ lệch chuẩn bằng bao nhiêu?","key":2,"answer":"Độ lệch chuẩn bằng 2."}
+{"id":"t:linear-algebra:3","q":"Tính định thức của $B=\\begin{pmatrix}2&0&1\\\\1&3&2\\\\1&1&1\\end{pmatrix}$ và cho biết $B$ có khả nghịch không.","key":0,"answer":"Định thức bằng $0$ nên $B$ không khả nghịch."}
+{"id":"t:calculus-advanced:2","q":"Tính $J=\\int_0^1\\int_0^1 (x+y)\\,dx\\,dy$.","key":1,"answer":"Giá trị bằng $1$."}
+{"id":"t:probability-advanced:2","q":"Với $X\\sim \\operatorname{Bin}(3,0{,}5)$, tính $P(X=1)$.","key":0.375,"answer":"Xác suất bằng $\\frac{3}{8}$."}
+{"id":"g:1:3","q":"Lan có $5$ cái kẹo, mẹ cho thêm $4$ cái. Lan có tất cả mấy cái?","key":9,"answer":"Lan có $9$ cái kẹo."}
+{"id":"g:2:2","q":"Mỗi con thỏ có $2$ tai. $7$ con thỏ có bao nhiêu tai?","key":14,"answer":"Có $14$ cái tai."}
+{"id":"g:3:2","q":"Tính $29:6$. Thương và số dư là bao nhiêu?","key":5,"answer":"Thương $4$, dư $5$."}
+{"id":"g:4:2","q":"Tính $\\frac{1}{3}+\\frac{1}{4}$.","key":0.5833333333333334,"answer":"Bằng $\\frac{7}{12}$."}
+{"id":"g:5:2","q":"Tính $15\\%$ của $240$.","key":36,"answer":"Bằng $36$."}
+{"id":"g:6:2","q":"Phân tích $84$ ra thừa số nguyên tố.","key":84,"answer":"Ta có $84=2^2\\cdot 3\\cdot 7$."}
+{"id":"g:7:2","q":"Tìm $x$ biết $\\frac{x}{9}=\\frac{4}{6}$.","key":6,"answer":"Ta có $x=6$."}
+{"id":"g:8:6","q":"Một số cộng với gấp ba của nó bằng $52$. Tìm số đó.","key":13,"answer":"Số đó là $13$."}
+{"id":"g:9:3","q":"Hai số có tổng $40$ và hiệu $6$. Tìm hai số.","key":17,"answer":"Hai số là $23$ và $17$."}
+{"id":"g:10:4","q":"Giải $\\sqrt{2x+3}=3$.","key":3,"answer":"Nghiệm $x=3$."}
+{"id":"g:11:3","q":"Cấp số cộng $u_1=5$, $d=3$. Tính $u_{10}$.","key":32,"answer":"Bằng $32$."}
+{"id":"g:12:3","q":"Tiệm cận ngang của $y=\\frac{3x+1}{x}$ khi $x\\to+\\infty$ là gì?","key":3,"answer":"Đường $y=3$."}
+{"id":"t:derivative:7","q":"Một hình vuông cạnh $10$ cm, cạnh tăng thêm $0{,}1$ cm. So sánh vi phân $\\mathrm{d}S$ với độ tăng thật $\\Delta S$ của diện tích.","key":0.01,"answer":"Vi phân là $\\mathrm{d}S=2$ cm vuông, độ tăng thật là $\\Delta S=2{,}01$ cm vuông, phần chênh $0{,}01$ là ô vuông nhỏ ở góc."}
+{"id":"t:survey:9","q":"Hàm $y=x+\\frac{1}{x}$ có giá trị cực đại và giá trị cực tiểu bằng bao nhiêu? Hàm có giá trị lớn nhất trên tập xác định không?","key":1,"answer":"Giá trị cực đại là $-2$ tại $x=-1$, giá trị cực tiểu là $2$ tại $x=1$, và hàm không có giá trị lớn nhất."}
+{"id":"t:integral:4","q":"Tính $\\int_{-2}^{1} |x+1|\\,dx$.","key":2.5,"answer":"Đáp số là $\\frac{5}{2}$."}
+{"id":"t:exp:3","q":"Tính $\\log_8 4$.","key":0.6666666666666666,"answer":"Đáp số là $\\frac{2}{3}$."}
+{"id":"t:probability:3","q":"Tung hai đồng xu cân đối, độc lập. Xác suất cả hai mặt ngửa bằng bao nhiêu?","key":0.25,"answer":"Đáp số là $\\frac{1}{4}$."}
+{"id":"t:combo:3","q":"Tìm hệ số của $x^3$ trong khai triển $(1+x)^5$.","key":10,"answer":"Hệ số bằng $10$."}
+{"id":"t:sequence:5","q":"Viết $0{,}444\\ldots$ thành phân số tối giản.","key":0.4444444444444444,"answer":"Đáp số là $\\frac{4}{9}$."}
+{"id":"t:limit:3","q":"Tính $\\lim_{x\\to 0^+}\\frac{|x|}{x}$.","key":1,"answer":"Đáp số là $1$."}
+{"id":"t:vector:11","q":"Hai vectơ có độ dài $3$ và $4$, góc giữa chúng bằng $90^\\circ$. Tích vô hướng bằng bao nhiêu?","key":0,"answer":"Tích vô hướng bằng $0$."}
+{"id":"t:triangle:3","q":"Hai cạnh góc vuông bằng $3$ và $4$. Tính cạnh huyền và diện tích.","key":5,"answer":"Cạnh huyền bằng $5$ và diện tích bằng $6$."}
+{"id":"t:quadratic:5","q":"Phương trình $x^2-3x-5=0$ có hai nghiệm $x_1,x_2$. Tính $\\frac1{x_1}+\\frac1{x_2}$ và $x_1^2+x_2^2$.","key":19,"answer":"Tổng nghịch đảo là $-\\frac35$, tổng bình phương là $19$."}
+{"id":"t:ineq:5","q":"Cho $x^2+y^2=1$. Tìm giá trị lớn nhất của $3x+4y$.","key":0.8,"answer":"Giá trị lớn nhất là $5$, đạt tại $x=\\frac{3}{5}$, $y=\\frac{4}{5}$."}
+{"id":"t:thong-ke:3","q":"Nhóm [0; 10), [10; 20), [20; 30), [30; 40) có tần số 2, 5, 8, 5. Tính số trung bình.","key":23,"answer":"Số trung bình bằng 23."}
+{"id":"t:calculus-advanced:5","q":"Một quần thể giảm theo $N'=-0{,}1N$ (thời gian tính bằng năm) với $N(0)=500$. Sau $10$ năm còn khoảng bao nhiêu cá thể?","key":184,"answer":"Sau mười năm còn khoảng $184$ cá thể."}
+{"id":"t:probability-advanced:3","q":"Thu nhập một ngày là $Y=2X+1$ (trăm nghìn đồng), với $X$ là số đơn hàng, $E[X]=3$ và $\\operatorname{Var}(X)=1{,}5$. Tính $E[Y]$ và $\\operatorname{Var}(Y)$.","key":7,"answer":"Ta có $E[Y]=7$ và $\\operatorname{Var}(Y)=6$."}
+{"id":"g:1:4","q":"Trên cây có $9$ con chim, bay đi $4$ con. Còn mấy con?","key":5,"answer":"Còn $5$ con chim."}
+{"id":"g:2:3","q":"Có $18$ cái bánh xếp đều vào $2$ đĩa. Mỗi đĩa có mấy cái?","key":9,"answer":"Mỗi đĩa có $9$ cái bánh."}
+{"id":"g:3:3","q":"Làm tròn $3\\,562$ đến hàng trăm.","key":3600,"answer":"Được $3\\,600$."}
+{"id":"g:4:3","q":"Tính $\\frac{4}{7}:\\frac{2}{3}$.","key":0.8571428571428571,"answer":"Bằng $\\frac{6}{7}$."}
+{"id":"g:5:4","q":"Tam giác có đáy $10$ cm và chiều cao $6$ cm. Diện tích là bao nhiêu?","key":30,"answer":"Bằng $30$ xentimét vuông."}
+{"id":"g:6:3","q":"Có $30$ cái bút và $45$ quyển vở chia vào các túi như nhau, không thừa. Nhiều nhất bao nhiêu túi?","key":15,"answer":"Nhiều nhất $15$ túi."}
+{"id":"g:7:3","q":"Một vòi chảy $12$ lít trong $4$ phút. Trong $10$ phút chảy được bao nhiêu lít?","key":30,"answer":"Chảy được $30$ lít."}
+{"id":"g:8:7","q":"Tam giác vuông có cạnh huyền $17$ và một cạnh góc vuông $8$. Cạnh còn lại bằng bao nhiêu?","key":15,"answer":"Bằng $15$."}
+{"id":"g:9:4","q":"Giải $x^2-5x+4=0$.","key":1,"answer":"Hai nghiệm $1$ và $4$."}
+{"id":"g:10:5","q":"Tam giác có cạnh $a=10$ đối diện góc $30^\\circ$. Bán kính đường tròn ngoại tiếp là bao nhiêu?","key":10,"answer":"Bằng $10$."}
+{"id":"g:11:4","q":"Tính tổng $1+\\frac{1}{3}+\\frac{1}{9}+\\cdots$.","key":1.5,"answer":"Bằng $\\frac{3}{2}$."}
+{"id":"g:12:5","q":"Tính $\\int_0^{\\pi}\\sin x\\,dx$.","key":2,"answer":"Bằng $2$."}
+{"id":"t:derivative:8","q":"Số liệu giả định. Làm hộp không nắp đáy vuông chứa $32$ dm khối. Tìm cạnh đáy để tốn ít vật liệu nhất.","key":48,"answer":"Cạnh đáy $4$ dm, cao $2$ dm, diện tích nhỏ nhất $48$ dm vuông."}
+{"id":"t:survey:10","q":"Tìm các tiệm cận của $y=\\frac{2x^2-x}{x^2-4}$ và cho biết đồ thị có cắt tiệm cận ngang không.","key":8,"answer":"Đồ thị có hai tiệm cận đứng $x=\\pm 2$, tiệm cận ngang $y=2$, và cắt tiệm cận ngang tại $x=8$."}
+{"id":"t:integral:5","q":"Tính diện tích miền nằm dưới parabol $y=2x-x^2$ và trên trục hoành, trên đoạn $[0;2]$.","key":1.3333333333333333,"answer":"Đáp số là $\\frac{4}{3}$."}
+{"id":"t:exp:5","q":"Giải $\\ln(x-1)=0$.","key":2,"answer":"Nghiệm là $x=2$."}

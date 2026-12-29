@@ -180,11 +180,11 @@ function howToData(name: string, steps: string[], text: string): Record<string, 
 }
 
 function educationSection(lang: "vi" | "en"): string {
-  const { title, items } = educationChallenges(lang);
+  const { title, lead, note, items } = educationChallenges(lang);
   const rows = items.map(item =>
     `<article><div><h3>${escapeHtml(item.title)}</h3>${paragraph(item.problem)}</div><div>${paragraph(item.solution)}<a href="${escapeHtml(item.href)}">${escapeHtml(item.action)} <span aria-hidden="true">→</span></a></div></article>`,
   ).join("");
-  return `<section class="education" aria-labelledby="van-de-giao-duc"><h2 id="van-de-giao-duc">${escapeHtml(title)}</h2>${rows}</section>`;
+  return `<section class="education" aria-labelledby="van-de-giao-duc"><h2 id="van-de-giao-duc">${escapeHtml(title)}</h2><p class="education-lead">${escapeHtml(lead)}</p>${rows}<p class="education-note">${escapeHtml(note)}</p></section>`;
 }
 
 function storyPreview(lang: "vi" | "en"): string {

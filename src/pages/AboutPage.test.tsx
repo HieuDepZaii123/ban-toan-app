@@ -4,6 +4,11 @@ import { WhyDifferent } from "../home/WhyDifferent.tsx";
 import { setLang } from "../lib/store.ts";
 import { useRoute } from "../lib/useRoute.ts";
 import { renderAt } from "../test/render.tsx";
+import { NangLucPage } from "./NangLucPage.tsx";
+import { RetryPage } from "../learn/RetryPage.tsx";
+import { MissPage } from "./MissPage.tsx";
+import { routePath } from "../lib/langPath.ts";
+import { educationChallenges } from "../content/about/educationChallenges.ts";
 import { AboutPage } from "./AboutPage.tsx";
 
 function StoryPages() {
@@ -105,7 +110,7 @@ test.each(["/", "/gioi-thieu", "/en", "/en/gioi-thieu"])("education challenges o
   const name = en ? /Challenges in education today/ : /Vấn đề của giáo dục hiện nay/;
   const section = within(screen.getByRole("region", { name }));
   const examples = section.getAllByRole("article");
-  const destinations = ["/vi-sao?f=pythagore", "/t/limit?tab=nc&n=lim-r-cool", "/ban-do-kien-thuc?k=6.phan-so", "/phu-huynh"];
+  const destinations = ["/vi-sao?f=pythagore", "/t/limit?tab=nc&n=lim-r-cool", "/ban-do-kien-thuc?k=6.phan-so", "/nang-luc/phan-vi-du?khoi=1-5", "/lam-lai", "/so-loi", "/phu-huynh"];
   expect(examples).toHaveLength(destinations.length);
   for (const [i, example] of examples.entries()) {
     const row = within(example);
@@ -116,4 +121,46 @@ test.each(["/", "/gioi-thieu", "/en", "/en/gioi-thieu"])("education challenges o
   fireEvent.click(section.getByRole("link", { name: en ? /cooling tea/ : /cốc trà nguội/ }));
   expect(window.location.pathname).toBe(en ? "/en/t/limit" : "/t/limit");
   expect(window.location.search).toBe("?tab=nc&n=lim-r-cool");
+});
+
+
+test("education examples and caveats update together when changing edition", () => {
+  setLang("vi");
+  renderAt("/gioi-thieu", <AboutPage />);
+  for (const lang of ["en", "vi"] as const) {
+    act(() => setLang(lang));
+    const { title, items, lead, note } = educationChallenges(lang);
+    const section = within(screen.getByRole("region", { name: title }));
+    expect(section.getByText(lead)).toBeVisible();
+    expect(section.getByText(note)).toBeVisible();
+    expect(section.getAllByRole("link").map(link => link.getAttribute("href"))).toEqual(items.map(item => item.href));
+    expect(screen.getAllByRole("region", { name: title })).toHaveLength(1);
+  }
+});
+
+function EducationDestinations() {
+  const path = routePath(useRoute().path);
+  if (path.startsWith("/nang-luc/")) return <NangLucPage path={path} />;
+  if (path === "/lam-lai") return <RetryPage />;
+  if (path === "/so-loi") return <MissPage />;
+  return <AboutPage />;
+}
+
+test.each(["vi", "en"] as const)("new education examples open usable activities (%s)", lang => {
+  setLang("vi");
+  const prefix = lang === "en" ? "/en" : "";
+  const { title, items } = educationChallenges(lang);
+  for (const [index, target] of [
+    [3, lang === "en" ? /Four equal sides/ : /Bốn cạnh bằng nhau/],
+    [4, lang === "en" ? /Retry past exercises/ : /Làm lại bài đã làm/],
+    [5, lang === "en" ? /Questions still wrong/ : /Những câu còn sai/],
+  ] as const) {
+    const view = renderAt(prefix + "/gioi-thieu", <EducationDestinations />);
+    const item = items[index]!;
+    const section = within(screen.getByRole("region", { name: title }));
+    fireEvent.click(section.getByRole("link", { name: new RegExp(item.action, "i") }));
+    expect(window.location.pathname + window.location.search).toBe(item.href);
+    expect(screen.getAllByText(target).length).toBeGreaterThan(0);
+    view.unmount();
+  }
 });

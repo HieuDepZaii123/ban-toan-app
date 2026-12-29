@@ -40,12 +40,20 @@ for (const [page, path, lang] of [[home, "/", "vi"], [english, "/en", "en"], [se
 }
 // Home and About share the same localised examples before JavaScript loads.
 for (const lang of ["vi", "en"] as const) {
-  const { title, items } = educationChallenges(lang);
+  const { title, lead, note, items } = educationChallenges(lang);
   for (const page of [lang === "vi" ? home : english, doc((lang === "en" ? "en/" : "") + "gioi-thieu/index.html")]) {
     const section = page.querySelector('section[aria-labelledby="van-de-giao-duc"]');
     assert.ok(section);
     assert.equal(section.querySelector("h2")?.textContent, title);
     assert.equal(page.querySelectorAll("#van-de-giao-duc").length, 1);
+    assert.equal(section.querySelector(".education-lead")?.textContent, lead);
+    assert.equal(section.querySelector(".education-note")?.textContent, note);
+    assert.equal(section.querySelectorAll("article").length, 7);
+    for (const item of items) {
+      const target = new URL(item.href, site);
+      assert.equal(target.origin, site.origin);
+      assert.ok(read(target.pathname.slice(1) + "/index.html").includes("<html"), item.href);
+    }
     assert.deepEqual([...section.querySelectorAll("a")].map(link => link.getAttribute("href")), items.map(item => item.href));
     for (const item of items) {
       assert.ok(section.textContent?.includes(item.problem));

@@ -1,0 +1,41 @@
+name: Tutor live eval
+
+# Chạy tay: đo gia sư với mô hình thật, trước và sau tư liệu Bàn Toán (scripts/tutor/live-eval.ts).
+# Cần một secret của repo: AI_GATEWAY_API_KEY hoặc GROQ_API_KEY. Mỗi lần chạy gọi mô hình khoảng 160 lượt.
+# Câu hỏi là bài luyện của app, không có tin nhắn của học sinh.
+on:
+  workflow_dispatch:
+    inputs:
+      n:
+        description: "Số câu (mỗi câu 4 lượt gọi mô hình)"
+        default: "40"
+      model:
+        description: "Model trên AI Gateway (bỏ trống để dùng mặc định của app)"
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Run
+        env:
+          AI_GATEWAY_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          AI_MODEL: ${{ inputs.model }}
+        run: npx tsx scripts/tutor/live-eval.ts tutor-live-eval.json --n=${{ inputs.n }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tutor-live-eval
+          path: tutor-live-eval.json
+          if-no-files-found: ignore

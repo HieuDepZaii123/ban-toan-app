@@ -8,6 +8,23 @@ const ACTIVITIES = {
   plan: "Build a maths study plan using the stated goal, time budget and observed attempts. If the topic or goal is missing, ask one focused question. If no performance evidence is available, label the plan provisional and start with a diagnostic task. Give 3 short stages in prerequisite order, each with a concrete objective, practice task, approximate sessions fitting the time budget, and an observable completion criterion. Schedule a review and adapt after new attempts. Do not promise grades or mastery, invent app links, or present guessed ability as fact.",
 } as const;
 
+/** Lớp học sinh tự chọn (1–12), nếu có. */
+export function learnerGrade(learner: unknown): number | undefined {
+  const grade = learner && typeof learner === "object" ? (learner as Record<string, unknown>).grade : undefined;
+  return typeof grade === "number" && Number.isInteger(grade) && grade >= 1 && grade <= 12 ? grade : undefined;
+}
+
+/**
+ * Cách trình bày theo cấp học ở Việt Nam (Chương trình GDPT 2018), để lời giảng giống sách giáo khoa
+ * học sinh đang dùng. Chỉ là lời dặn cách trình bày, không phải dữ liệu huấn luyện.
+ */
+export function gradeGuide(grade: number | undefined): string {
+  if (!grade) return "Vietnamese school level unknown: follow the vocabulary of the question and of any Bàn Toán material below.";
+  if (grade <= 5) return "Tiểu học (lớp " + grade + "): câu ngắn, số nhỏ, đồ vật quen thuộc (que tính, quả, tiền). Không dùng ẩn x trừ khi đề có ô trống. Bài có lời văn trình bày kiểu tiểu học: «Bài giải», từng phép tính kèm câu lời giải, cuối cùng «Đáp số: …» có đơn vị.";
+  if (grade <= 9) return "THCS (lớp " + grade + "): trình bày như sách giáo khoa THCS. Bài có lời văn: gọi ẩn, nêu đơn vị và điều kiện của ẩn, lập phương trình, giải, đối chiếu điều kiện, kết luận «Vậy …». Hình học: nêu giả thiết, kết luận, lý do mỗi bước (định lý, tính chất).";
+  return "THPT (lớp " + grade + "): trình bày như sách giáo khoa THPT. Nêu điều kiện xác định hoặc tập xác định trước khi biến đổi, kết luận «Vậy tập nghiệm S = …» hoặc «Vậy …». Khi học sinh ôn thi tốt nghiệp, gọi đúng dạng câu của đề từ 2025: trắc nghiệm bốn lựa chọn, đúng/sai, trả lời ngắn.";
+}
+
 export function learningInstructions(activity: unknown, learner: unknown, style: "hint" | "solve" | "check" = "hint", language?: unknown): string {
   const key = style === "hint" && typeof activity === "string" && Object.hasOwn(ACTIVITIES, activity)
     ? activity as keyof typeof ACTIVITIES : "ask";
@@ -20,6 +37,7 @@ export function learningInstructions(activity: unknown, learner: unknown, style:
     : "Break the explanation into small, ordered steps.";
   return `\nLearning activity: ${key}. ${style === "hint" ? ACTIVITIES[key] : "Use the selected answer style without adding a lesson or assessment."}\nDefault language for formula-only turns: ${language === "en" ? "English" : "Vietnamese"}.
 Learner preferences (self-reported, not evidence of ability): grade=${grade}; minutes per session=${minutes}; goal=${goal}.
+${gradeGuide(learnerGrade(learner))}
 ${format} For exam preparation prioritise independent attempts and self-checks. For foundations revisit a prerequisite. For practice vary the data.
 Use only the conversation evidence available. Ask at most one focused question at a time. Never claim that this configuration trained or fine-tuned the model. Assessment and plans are formative guidance, not standardized test results.
 Before mathematical transformations, check assumptions and domain. Check division by zero, square roots, logarithms, extraneous/lost solutions, units and boundary cases. Distinguish proof from examples and exact results from approximations. When uncertain, say what needs checking. In primary grades use objects, groups and words before symbols. For secondary grades link symbols to diagrams or tables. In advanced work name the theorem and check its hypotheses. If grade is unknown follow the question’s vocabulary.
