@@ -226,6 +226,75 @@ export const MIGRATIONS: readonly (readonly string[])[] = [
     END
     $$`,
   ],
+  [
+    // Đo hiệu quả học thật, ẩn danh (server/learn/learn.ts). Chỉ người học tự bật mới gửi (mặc định tắt).
+    // learner là mã ngẫu nhiên của một máy, không gắn tài khoản; không có tên, email, địa chỉ mạng, chữ gõ.
+    // RLS bật, không policy: khóa anon của Supabase không đọc, không ghi được; chỉ máy chủ ghi qua /api/learn.
+    // Các view dùng security_invoker nên cũng theo RLS của bảng; chủ app đọc trong SQL Editor của Supabase.
+    `CREATE TABLE IF NOT EXISTS learning_events (
+      id BIGSERIAL PRIMARY KEY,
+      at BIGINT NOT NULL,
+      day TEXT NOT NULL,
+      learner TEXT NOT NULL,
+      skill TEXT NOT NULL,
+      item TEXT NOT NULL,
+      correct BOOLEAN NOT NULL,
+      mode TEXT NOT NULL CHECK (mode IN ('l', 'a', 'p', 'r')),
+      mastery SMALLINT NOT NULL CHECK (mastery BETWEEN 0 AND 100),
+      gap_days INTEGER CHECK (gap_days >= 0),
+      attempt INTEGER NOT NULL CHECK (attempt >= 1)
+    )`,
+    "CREATE INDEX IF NOT EXISTS learning_events_learner ON learning_events (learner, skill, at)",
+    "CREATE INDEX IF NOT EXISTS learning_events_skill ON learning_events (skill, at)",
+    "CREATE INDEX IF NOT EXISTS learning_events_at ON learning_events (at)",
+    "ALTER TABLE learning_events ENABLE ROW LEVEL SECURITY",
+    // Mỗi ngày: bao nhiêu câu, bao nhiêu người học, tỉ lệ đúng.
+    `CREATE OR REPLACE VIEW learning_daily WITH (security_invoker = true) AS
+      SELECT day, COUNT(*) AS answers, COUNT(DISTINCT learner) AS learners,
+        ROUND(AVG(CASE WHEN correct THEN 100 ELSE 0 END), 1) AS pct_correct
+      FROM learning_events GROUP BY day`,
+    // Tỉ lệ đúng theo chế độ: học trong bài, luyện thích ứng, quay về kiến thức cần trước, làm lại.
+    `CREATE OR REPLACE VIEW learning_by_mode WITH (security_invoker = true) AS
+      SELECT mode, COUNT(*) AS answers, COUNT(DISTINCT learner) AS learners,
+        ROUND(AVG(CASE WHEN correct THEN 100 ELSE 0 END), 1) AS pct_correct
+      FROM learning_events GROUP BY mode`,
+    // Từng kỹ năng: số câu, số người học, tỉ lệ đúng, bao nhiêu người đã đạt mức vững (95).
+    `CREATE OR REPLACE VIEW learning_skills WITH (security_invoker = true) AS
+      SELECT skill, COUNT(*) AS answers, COUNT(DISTINCT learner) AS learners,
+        ROUND(AVG(CASE WHEN correct THEN 100 ELSE 0 END), 1) AS pct_correct,
+        COUNT(DISTINCT learner) FILTER (WHERE mastery >= 95) AS learners_mastered
+      FROM learning_events GROUP BY skill`,
+    // Tiến bộ trước–sau trên cùng kỹ năng: tỉ lệ đúng ở 3 lần đầu so với lần thứ 6 đến 15, chỉ tính người
+    // học có cả hai đoạn. gain_points là điểm phần trăm tăng thêm.
+    `CREATE OR REPLACE VIEW learning_gain WITH (security_invoker = true) AS
+      WITH per AS (
+        SELECT skill, learner,
+          AVG(CASE WHEN correct THEN 100 ELSE 0 END) FILTER (WHERE attempt <= 3) AS early,
+          AVG(CASE WHEN correct THEN 100 ELSE 0 END) FILTER (WHERE attempt BETWEEN 6 AND 15) AS later
+        FROM learning_events GROUP BY skill, learner
+      )
+      SELECT skill, COUNT(*) AS learners, ROUND(AVG(early), 1) AS pct_early, ROUND(AVG(later), 1) AS pct_later,
+        ROUND(AVG(later - early), 1) AS gain_points
+      FROM per WHERE early IS NOT NULL AND later IS NOT NULL GROUP BY skill`,
+    // Nhớ được bao lâu: tỉ lệ đúng khi làm lại một câu đã làm, theo số ngày cách lần trước.
+    `CREATE OR REPLACE VIEW learning_retention WITH (security_invoker = true) AS
+      SELECT CASE WHEN gap_days = 0 THEN '0 ngày' WHEN gap_days < 3 THEN '1-2 ngày' WHEN gap_days < 7 THEN '3-6 ngày'
+                  WHEN gap_days < 14 THEN '7-13 ngày' WHEN gap_days < 30 THEN '14-29 ngày' ELSE '30+ ngày' END AS gap,
+        MIN(gap_days) AS from_days, COUNT(*) AS answers, COUNT(DISTINCT learner) AS learners,
+        ROUND(AVG(CASE WHEN correct THEN 100 ELSE 0 END), 1) AS pct_correct
+      FROM learning_events WHERE gap_days IS NOT NULL GROUP BY 1`,
+    // Mất bao lâu để vững: với người đã đạt 95 ở một kỹ năng, trung vị số câu và số ngày từ câu đầu.
+    `CREATE OR REPLACE VIEW learning_time_to_mastery WITH (security_invoker = true) AS
+      WITH first_seen AS (
+        SELECT skill, learner, MIN(at) AS started FROM learning_events GROUP BY skill, learner
+      ), reached AS (
+        SELECT skill, learner, MIN(attempt) AS attempts, MIN(at) AS at FROM learning_events WHERE mastery >= 95 GROUP BY skill, learner
+      )
+      SELECT r.skill, COUNT(*) AS learners,
+        percentile_cont(0.5) WITHIN GROUP (ORDER BY r.attempts) AS median_attempts,
+        ROUND((percentile_cont(0.5) WITHIN GROUP (ORDER BY (r.at - f.started) / 86400000.0))::numeric, 1) AS median_days
+      FROM reached r JOIN first_seen f ON f.skill = r.skill AND f.learner = r.learner GROUP BY r.skill`,
+  ],
 ];
 
 /** Khóa advisory riêng của app (số tùy chọn, cố định). */

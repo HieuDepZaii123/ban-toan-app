@@ -1,0 +1,248 @@
+import { b, maker, R, type Item } from "./types.ts";
+
+const logic = maker("logic");
+const critical = maker("phan-bien");
+
+/** Tư duy logic: đi từ điều đã biết tới điều chắc chắn đúng. */
+export const logicItems: Item[] = [
+  logic({
+    id: "logic-meo", band: "1-5", grade: 2,
+    title: b(R`Mèo có mấy chân`, R`How many legs`),
+    prompt: b(R`Mọi con mèo đều có $4$ chân. Mimi là một con mèo. Điều nào chắc chắn đúng?`, R`Every cat has $4$ legs. Mimi is a cat. Which statement is certainly true?`),
+    ask: { type: "choice", correct: 0, options: [b(R`Mimi có $4$ chân.`, R`Mimi has $4$ legs.`), b(R`Con vật nào có $4$ chân cũng là mèo.`, R`Every animal with $4$ legs is a cat.`), b(R`Mimi có lông màu trắng.`, R`Mimi has white fur.`)] },
+    hint: b(R`Chỉ dùng hai câu đề bài cho, không thêm điều gì khác.`, R`Use only the two sentences given and add nothing else.`),
+    solution: [
+      b(R`Mimi là mèo, mà mèo nào cũng có $4$ chân, nên Mimi có $4$ chân.`, R`Mimi is a cat, and every cat has $4$ legs, so Mimi has $4$ legs.`),
+      b(R`Con chó cũng có $4$ chân mà không phải mèo, nên câu thứ hai sai. Đề không nói gì về màu lông.`, R`A dog also has $4$ legs but is not a cat, so the second statement is false. Nothing is said about fur colour.`),
+    ],
+    takeaway: b(R`Từ "mọi A là B" và "x là A" ta suy ra "x là B", nhưng không đảo ngược được.`, R`From "every A is B" and "x is A" we get "x is B", but it cannot be turned around.`),
+  }),
+  logic({
+    id: "logic-xep-hang", band: "1-5", grade: 3,
+    title: b(R`Ai thấp nhất`, R`Who is shortest`),
+    prompt: b(R`An cao hơn Bình. Chi thấp hơn Bình. Dũng cao hơn An. Xếp bốn bạn từ cao đến thấp thì Chi đứng thứ mấy?`, R`An is taller than Binh. Chi is shorter than Binh. Dung is taller than An. Lined up from tallest to shortest, where does Chi stand?`),
+    ask: { type: "choice", correct: 2, options: [b(R`Thứ hai`, R`Second`), b(R`Thứ ba`, R`Third`), b(R`Thứ tư`, R`Fourth`)] },
+    hint: b(R`Vẽ một cái thang và đặt từng bạn lên theo mỗi câu.`, R`Draw a ladder and place each child on it, one sentence at a time.`),
+    solution: [
+      b(R`Dũng cao hơn An, An cao hơn Bình, nên thứ tự đầu là Dũng, An, Bình.`, R`Dung is taller than An, An is taller than Binh, so the order begins Dung, An, Binh.`),
+      b(R`Chi thấp hơn Bình nên đứng cuối: Chi đứng thứ tư.`, R`Chi is shorter than Binh, so Chi is last: fourth.`),
+    ],
+    takeaway: b(R`"Cao hơn" có tính bắc cầu: nối các câu lại thành một chuỗi rồi mới kết luận.`, R`"Taller than" chains: link the sentences into one line before concluding.`),
+  }),
+  logic({
+    id: "logic-hai-chu-so", band: "1-5", grade: 4,
+    title: b(R`Đoán số có hai chữ số`, R`Guess the two-digit number`),
+    prompt: b(R`Một số có hai chữ số. Chữ số hàng chục gấp đôi chữ số hàng đơn vị, và tổng hai chữ số là $9$. Số đó là bao nhiêu?`, R`A number has two digits. The tens digit is twice the units digit, and the two digits add up to $9$. What is the number?`),
+    ask: { type: "number", value: "63" },
+    hint: b(R`Nếu hàng đơn vị là một phần thì hàng chục là hai phần.`, R`If the units digit is one part, the tens digit is two parts.`),
+    solution: [
+      b(R`Tổng hai chữ số là $3$ phần bằng nhau, mỗi phần $9:3=3$.`, R`The two digits make $3$ equal parts, each worth $9:3=3$.`),
+      b(R`Hàng đơn vị là $3$, hàng chục là $6$, số đó là $63$.`, R`The units digit is $3$, the tens digit is $6$, so the number is $63$.`),
+    ],
+    takeaway: b(R`Mỗi điều kiện loại bớt khả năng; đủ điều kiện thì chỉ còn một đáp án.`, R`Each condition removes possibilities; with enough of them only one answer is left.`),
+    checks: [["10*6+3", "63"], ["6+3", "9"], ["6/3", "2"]],
+  }),
+  logic({
+    id: "logic-phan-dao", band: "6-9", grade: 6,
+    title: b(R`Câu nào cũng đúng`, R`Which one also holds`),
+    prompt: b(R`Biết rằng: nếu một số chia hết cho $6$ thì nó chia hết cho $3$. Câu nào chắc chắn cũng đúng?`, R`We know: if a number is divisible by $6$, it is divisible by $3$. Which statement is certainly also true?`),
+    ask: { type: "choice", correct: 1, options: [b(R`Nếu một số chia hết cho $3$ thì nó chia hết cho $6$.`, R`If a number is divisible by $3$, it is divisible by $6$.`), b(R`Nếu một số không chia hết cho $3$ thì nó không chia hết cho $6$.`, R`If a number is not divisible by $3$, it is not divisible by $6$.`), b(R`Nếu một số không chia hết cho $6$ thì nó không chia hết cho $3$.`, R`If a number is not divisible by $6$, it is not divisible by $3$.`)] },
+    hint: b(R`Thử số $9$ với từng câu.`, R`Test the number $9$ against each statement.`),
+    solution: [
+      b(R`Số $9$ chia hết cho $3$ nhưng không chia hết cho $6$, nên câu thứ nhất và câu thứ ba sai.`, R`The number $9$ is divisible by $3$ but not by $6$, so the first and third statements are false.`),
+      b(R`Câu thứ hai là câu phản đảo: nếu số đó chia hết cho $6$ thì nó đã phải chia hết cho $3$, nên không chia hết cho $3$ thì cũng không thể chia hết cho $6$.`, R`The second is the contrapositive: if the number were divisible by $6$ it would have to be divisible by $3$, so not divisible by $3$ means not divisible by $6$.`),
+    ],
+    takeaway: b(R`"Nếu P thì Q" luôn đi cùng "nếu không Q thì không P", còn "nếu Q thì P" là một câu khác.`, R`"If P then Q" always comes with "if not Q then not P"; "if Q then P" is a different claim.`),
+    checks: [["Mod(9,3)", "0"], ["Mod(9,6)", "3"]],
+  }),
+  logic({
+    id: "logic-dao-that-doi", band: "6-9", grade: 7,
+    title: b(R`Đảo người thật và người dối`, R`The island of truth-tellers and liars`),
+    prompt: b(R`Trên một hòn đảo, người Thật luôn nói thật còn người Dối luôn nói dối. Bạn gặp A và B. A nói: "Cả hai chúng tôi đều là người Dối." A và B là ai?`, R`On an island, Truth-tellers always tell the truth and Liars always lie. You meet A and B. A says: "We are both Liars." Who are A and B?`),
+    ask: { type: "choice", correct: 1, options: [b(R`A là người Thật, B là người Dối.`, R`A is a Truth-teller, B is a Liar.`), b(R`A là người Dối, B là người Thật.`, R`A is a Liar, B is a Truth-teller.`), b(R`Cả hai đều là người Dối.`, R`Both are Liars.`)] },
+    hint: b(R`Giả sử A là người Thật rồi xem câu của A có thể đúng không.`, R`Suppose A is a Truth-teller and see whether A's sentence could be true.`),
+    solution: [
+      b(R`Nếu A là người Thật thì câu "cả hai là người Dối" phải đúng, tức A là người Dối: vô lý. Vậy A là người Dối.`, R`If A were a Truth-teller, "we are both Liars" would be true, so A would be a Liar: impossible. So A is a Liar.`),
+      b(R`A nói dối nên câu "cả hai là người Dối" sai. A đã là người Dối, vậy B phải là người Thật.`, R`A lies, so "we are both Liars" is false. A is a Liar, so B must be a Truth-teller.`),
+    ],
+    takeaway: b(R`Khi không chắc, thử một giả thiết và đi tiếp cho tới khi gặp mâu thuẫn.`, R`When unsure, assume one case and follow it until it contradicts itself.`),
+  }),
+  logic({
+    id: "logic-boi-chung", band: "6-9", grade: 6,
+    title: b(R`Ba điều kiện cùng lúc`, R`Three conditions at once`),
+    prompt: b(R`Tìm số tự nhiên $x$ biết $x$ chia hết cho $4$, $x$ chia hết cho $6$ và $30<x<40$.`, R`Find the whole number $x$ such that $x$ is divisible by $4$, $x$ is divisible by $6$ and $30<x<40$.`),
+    ask: { type: "number", value: "36" },
+    hint: b(R`Một số chia hết cho cả $4$ và $6$ thì chia hết cho số nào?`, R`A number divisible by both $4$ and $6$ is divisible by what?`),
+    solution: [
+      b(R`Chia hết cho cả $4$ và $6$ nghĩa là chia hết cho bội chung nhỏ nhất của chúng, là $12$.`, R`Divisible by both $4$ and $6$ means divisible by their least common multiple, $12$.`),
+      b(R`Các bội của $12$ là $12$, $24$, $36$, $48$; chỉ có $36$ nằm giữa $30$ và $40$.`, R`The multiples of $12$ are $12$, $24$, $36$, $48$; only $36$ lies between $30$ and $40$.`),
+    ],
+    takeaway: b(R`Gộp các điều kiện thành một điều kiện gọn hơn trước khi thử từng số.`, R`Combine the conditions into a simpler one before trying numbers.`),
+    checks: [["lcm(4,6)*3", "36"]],
+  }),
+  logic({
+    id: "logic-phu-dinh", band: "10-12", grade: 10,
+    title: b(R`Phủ định một mệnh đề có "với mọi"`, R`Negating a "for all" statement`),
+    prompt: b(R`Phủ định của mệnh đề $\forall x\in\mathbb{R},\ x^2+1>0$ là gì?`, R`What is the negation of the statement $\forall x\in\mathbb{R},\ x^2+1>0$?`),
+    ask: { type: "choice", correct: 0, options: [b(R`$\exists x\in\mathbb{R},\ x^2+1\le 0$`, R`$\exists x\in\mathbb{R},\ x^2+1\le 0$`), b(R`$\forall x\in\mathbb{R},\ x^2+1<0$`, R`$\forall x\in\mathbb{R},\ x^2+1<0$`), b(R`$\exists x\in\mathbb{R},\ x^2+1<0$`, R`$\exists x\in\mathbb{R},\ x^2+1<0$`)] },
+    hint: b(R`Muốn bác bỏ "mọi số đều thế này", chỉ cần một số không như vậy.`, R`To refute "every number does this", one number that does not is enough.`),
+    solution: [
+      b(R`"Với mọi" đổi thành "tồn tại", và điều kiện đổi thành điều ngược lại.`, R`"For all" becomes "there exists", and the condition becomes its opposite.`),
+      b(R`Ngược lại của $x^2+1>0$ là $x^2+1\le 0$, có cả dấu bằng.`, R`The opposite of $x^2+1>0$ is $x^2+1\le 0$, equality included.`),
+    ],
+    takeaway: b(R`Phủ định đổi lượng từ và đổi điều kiện; quên dấu bằng là lỗi hay gặp nhất.`, R`Negation swaps the quantifier and the condition; forgetting equality is the most common slip.`),
+  }),
+  logic({
+    id: "logic-can-du", band: "10-12", grade: 10,
+    title: b(R`Điều kiện cần hay đủ`, R`Necessary or sufficient`),
+    prompt: b(R`Với số thực $x$, điều kiện $x>2$ là điều kiện gì của $x^2>4$?`, R`For a real number $x$, what kind of condition is $x>2$ for $x^2>4$?`),
+    ask: { type: "choice", correct: 1, options: [b(R`Cần nhưng không đủ`, R`Necessary but not sufficient`), b(R`Đủ nhưng không cần`, R`Sufficient but not necessary`), b(R`Cần và đủ`, R`Necessary and sufficient`)] },
+    hint: b(R`Xét hai chiều: từ $x>2$ có ra $x^2>4$ không, và từ $x^2>4$ có ra $x>2$ không.`, R`Check both directions: does $x>2$ give $x^2>4$, and does $x^2>4$ give $x>2$?`),
+    solution: [
+      b(R`Nếu $x>2$ thì $x^2>4$, nên $x>2$ là điều kiện đủ.`, R`If $x>2$ then $x^2>4$, so $x>2$ is sufficient.`),
+      b(R`Với $x=-3$ thì $x^2=9>4$ mà $x<2$, nên nó không phải điều kiện cần.`, R`With $x=-3$, $x^2=9>4$ yet $x<2$, so it is not necessary.`),
+    ],
+    takeaway: b(R`"Đủ" là một chiều suy ra, "cần" là chiều ngược lại; mỗi chiều phải kiểm riêng.`, R`"Sufficient" is one direction, "necessary" is the reverse; check each separately.`),
+    checks: [["(-3)**2-4", "5"]],
+  }),
+  logic({
+    id: "logic-tri-tuyet-doi", band: "10-12", grade: 10,
+    title: b(R`Đếm số nguyên thỏa hai điều kiện`, R`Count integers meeting two conditions`),
+    prompt: b(R`Có bao nhiêu số nguyên $x$ thỏa mãn đồng thời $|x-1|<4$ và $x$ là số chẵn?`, R`How many integers $x$ satisfy both $|x-1|<4$ and $x$ is even?`),
+    ask: { type: "number", value: "4" },
+    hint: b(R`$|x-1|<4$ nghĩa là $x$ cách $1$ ít hơn $4$ đơn vị.`, R`$|x-1|<4$ means $x$ is less than $4$ units away from $1$.`),
+    solution: [
+      b(R`$|x-1|<4$ tương đương $-3<x<5$, nên $x$ là một trong $-2,-1,0,1,2,3,4$.`, R`$|x-1|<4$ is the same as $-3<x<5$, so $x$ is one of $-2,-1,0,1,2,3,4$.`),
+      b(R`Các số chẵn trong đó là $-2$, $0$, $2$, $4$: có $4$ số.`, R`The even ones are $-2$, $0$, $2$, $4$: there are $4$.`),
+    ],
+    takeaway: b(R`"Đồng thời" là "và": lấy phần chung của hai tập hợp.`, R`"Both" means "and": take what the two sets share.`),
+    checks: [["Abs(-2-1)", "3"], ["Abs(4-1)", "3"], ["Abs(-3-1)", "4"]],
+  }),
+];
+
+/** Tư duy phản biện: không tin ngay, soát căn cứ và điều kiện. */
+export const criticalItems: Item[] = [
+  critical({
+    id: "phan-bien-nham", band: "1-5", grade: 3,
+    title: b(R`Bạn Minh tính nhẩm`, R`Minh does mental maths`),
+    prompt: b(R`Minh tính $25+18$ như sau. Dòng nào sai?`, R`Minh works out $25+18$ like this. Which line is wrong?`),
+    shown: [b(R`$25+18=25+20-2$`, R`$25+18=25+20-2$`), b(R`$25+20=45$`, R`$25+20=45$`), b(R`$45+2=47$, vậy $25+18=47$.`, R`$45+2=47$, so $25+18=47$.`)],
+    ask: { type: "flaw", correct: 2 },
+    hint: b(R`Ở dòng đầu, Minh cộng $20$ là cộng thừa bao nhiêu?`, R`In the first line, adding $20$ adds how much too much?`),
+    solution: [
+      b(R`Cộng $20$ là thừa $2$, nên phải trừ bớt $2$.`, R`Adding $20$ is $2$ too much, so $2$ must be taken away.`),
+      b(R`Đúng phải là $45-2=43$.`, R`It should be $45-2=43$.`),
+    ],
+    takeaway: b(R`Soát từng dòng xem nó có làm đúng điều dòng trước đã hứa không.`, R`Check each line does what the line before it promised.`),
+    checks: [["25+18", "43"]],
+  }),
+  critical({
+    id: "phan-bien-giam-gia", band: "1-5", grade: 5,
+    title: b(R`Giảm hai lần một nửa`, R`Half off, twice`),
+    prompt: b(R`Một cửa hàng treo biển: "Giảm $50\%$, rồi giảm tiếp $50\%$, vậy là miễn phí!". Bạn nghĩ sao?`, R`A shop sign says: "$50\%$ off, then another $50\%$ off, so it is free!". What do you think?`),
+    ask: { type: "choice", correct: 1, options: [b(R`Đúng, vì $50\%+50\%=100\%$.`, R`True, because $50\%+50\%=100\%$.`), b(R`Sai, món hàng còn $25\%$ giá gốc.`, R`False, the item still costs $25\%$ of the price.`), b(R`Sai, món hàng còn $50\%$ giá gốc.`, R`False, the item still costs $50\%$ of the price.`)] },
+    hint: b(R`Lần giảm thứ hai tính trên giá nào?`, R`The second discount is taken from which price?`),
+    solution: [
+      b(R`Món giá $100$ nghìn: giảm một nửa còn $50$ nghìn.`, R`An item at $100$ thousand: half off leaves $50$ thousand.`),
+      b(R`Giảm tiếp một nửa của $50$ nghìn còn $25$ nghìn, tức $25\%$ giá gốc.`, R`Half off $50$ thousand again leaves $25$ thousand, which is $25\%$ of the price.`),
+    ],
+    takeaway: b(R`Hỏi "phần trăm của cái gì?" trước khi cộng các phần trăm.`, R`Ask "percent of what?" before adding percentages.`),
+    checks: [["(1-1/2)*(1-1/2)", "1/4"]],
+  }),
+  critical({
+    id: "phan-bien-chu-vi", band: "1-5", grade: 4,
+    title: b(R`Chu vi và diện tích`, R`Perimeter and area`),
+    prompt: b(R`Lan lập luận như sau. Dòng nào là chỗ Lan kết luận quá vội?`, R`Lan argues as below. Which line jumps to a conclusion?`),
+    shown: [b(R`Hình vuông cạnh $4$ cm có chu vi $4\cdot4=16$ cm.`, R`A square of side $4$ cm has perimeter $4\cdot4=16$ cm.`), b(R`Hình vuông đó có diện tích $4\cdot4=16$ cm².`, R`That square has area $4\cdot4=16$ cm².`), b(R`Vậy hình vuông nào cũng có số đo chu vi bằng số đo diện tích.`, R`So every square has the same number for perimeter and area.`)],
+    ask: { type: "flaw", correct: 2 },
+    hint: b(R`Thử với hình vuông cạnh $3$ cm.`, R`Try a square of side $3$ cm.`),
+    solution: [
+      b(R`Cạnh $3$ cm: chu vi $12$ cm, diện tích $9$ cm², hai số khác nhau.`, R`Side $3$ cm: perimeter $12$ cm, area $9$ cm², two different numbers.`),
+      b(R`Một ví dụ đúng không đủ để nói "mọi hình vuông". Hơn nữa cm và cm² là hai đơn vị khác nhau.`, R`One example that works is not enough to say "every square". Also cm and cm² are different units.`),
+    ],
+    takeaway: b(R`Một trường hợp đúng chưa phải là quy luật.`, R`One case that works is not yet a rule.`),
+    checks: [["4*4", "16"], ["3*4", "12"], ["3*3", "9"]],
+  }),
+  critical({
+    id: "phan-bien-chia-x", band: "6-9", grade: 8,
+    title: b(R`Mất một nghiệm`, R`A lost solution`),
+    prompt: b(R`Bạn Hùng giải phương trình $x^2=5x$ như sau. Dòng nào sai?`, R`Hung solves the equation $x^2=5x$ as below. Which line is wrong?`),
+    shown: [b(R`Đề bài: $x^2=5x$.`, R`Given: $x^2=5x$.`), b(R`Chia hai vế cho $x$, được $x=5$.`, R`Divide both sides by $x$ to get $x=5$.`), b(R`Tập nghiệm $S=\{5\}$.`, R`Solution set $S=\{5\}$.`)],
+    ask: { type: "flaw", correct: 1 },
+    hint: b(R`Được phép chia cho $x$ khi nào?`, R`When may you divide by $x$?`),
+    solution: [
+      b(R`Chỉ chia được cho $x$ khi $x\ne0$, mà $x=0$ cũng thỏa $0^2=5\cdot0$.`, R`You may divide by $x$ only when $x\ne0$, yet $x=0$ also satisfies $0^2=5\cdot0$.`),
+      b(R`Đúng cách: $x^2-5x=0$, tức $x(x-5)=0$, nên $x=0$ hoặc $x=5$.`, R`The right way: $x^2-5x=0$, so $x(x-5)=0$, giving $x=0$ or $x=5$.`),
+    ],
+    takeaway: b(R`Mỗi lần chia hay bình phương, hỏi: điều kiện để làm vậy có được bảo đảm không?`, R`Each time you divide or square, ask: is the condition for doing that guaranteed?`),
+    checks: [["solve(x**2-5*x, x)", "[0, 5]"]],
+  }),
+  critical({
+    id: "phan-bien-trung-binh", band: "6-9", grade: 9,
+    title: b(R`Lương trung bình`, R`The average salary`),
+    prompt: b(R`Lương tháng của $5$ người trong một công ty là $6$, $7$, $7$, $8$ và $72$ triệu đồng. Công ty quảng cáo: "Lương trung bình $20$ triệu". Con số nào cho biết người làm điển hình ở đây nhận bao nhiêu tốt hơn?`, R`The monthly pay of $5$ people in a company is $6$, $7$, $7$, $8$ and $72$ million dong. The company advertises: "Average pay $20$ million". Which number says better what a typical worker there earns?`),
+    ask: { type: "choice", correct: 1, options: [b(R`Trung bình cộng, $20$ triệu`, R`The mean, $20$ million`), b(R`Trung vị, $7$ triệu`, R`The median, $7$ million`), b(R`Lương cao nhất, $72$ triệu`, R`The top pay, $72$ million`)] },
+    hint: b(R`Có bao nhiêu người thật sự nhận khoảng $20$ triệu?`, R`How many people actually earn about $20$ million?`),
+    solution: [
+      b(R`Trung bình cộng là $(6+7+7+8+72):5=20$, nhưng không ai nhận gần $20$ triệu.`, R`The mean is $(6+7+7+8+72):5=20$, but nobody earns close to $20$ million.`),
+      b(R`Một mức lương rất cao kéo trung bình lên. Trung vị là số đứng giữa khi xếp thứ tự, $7$ triệu, gần với bốn trên năm người.`, R`One very high salary pulls the mean up. The median, the middle value in order, is $7$ million, close to four of the five.`),
+    ],
+    takeaway: b(R`Với số liệu có giá trị rất lệch, hỏi xem trung vị là bao nhiêu.`, R`When data has an extreme value, ask what the median is.`),
+    checks: [["(6+7+7+8+72)/5", "20"]],
+  }),
+  critical({
+    id: "phan-bien-tang-giam", band: "6-9", grade: 7,
+    title: b(R`Tăng rồi giảm cùng phần trăm`, R`Up and down by the same percent`),
+    prompt: b(R`Có người nói: "Giá tăng $20\%$ rồi giảm $20\%$ thì về giá cũ." Họ tính như dưới đây. Dòng nào sai?`, R`Someone says: "A price that rises $20\%$ and then falls $20\%$ is back where it was." Their working is below. Which line is wrong?`),
+    shown: [b(R`Giá ban đầu là $100$ nghìn.`, R`The starting price is $100$ thousand.`), b(R`Tăng $20\%$: $100+20=120$ nghìn.`, R`Up $20\%$: $100+20=120$ thousand.`), b(R`Giảm $20\%$: $120-20=100$ nghìn, về giá cũ.`, R`Down $20\%$: $120-20=100$ thousand, back to the start.`)],
+    ask: { type: "flaw", correct: 2 },
+    hint: b(R`$20\%$ của $120$ là bao nhiêu?`, R`What is $20\%$ of $120$?`),
+    solution: [
+      b(R`Lần giảm tính trên $120$ nghìn: $20\%$ của $120$ là $24$.`, R`The fall is taken from $120$ thousand: $20\%$ of $120$ is $24$.`),
+      b(R`Giá mới là $120-24=96$ nghìn, thấp hơn giá cũ.`, R`The new price is $120-24=96$ thousand, below the start.`),
+    ],
+    takeaway: b(R`Hai phần trăm giống nhau nhưng tính trên hai cái gốc khác nhau thì không triệt tiêu nhau.`, R`Equal percentages of different bases do not cancel.`),
+    checks: [["100*(1+1/5)*(1-1/5)", "96"]],
+  }),
+  critical({
+    id: "phan-bien-log", band: "10-12", grade: 11,
+    title: b(R`Nghiệm ngoại lai của phương trình logarit`, R`An extra root of a log equation`),
+    prompt: b(R`Bạn Trang giải $\log_2 x+\log_2(x-2)=3$ như sau. Dòng nào sai?`, R`Trang solves $\log_2 x+\log_2(x-2)=3$ as below. Which line is wrong?`),
+    shown: [b(R`Gộp lại: $\log_2[x(x-2)]=3$.`, R`Combine: $\log_2[x(x-2)]=3$.`), b(R`Suy ra $x(x-2)=8$, tức $x^2-2x-8=0$.`, R`So $x(x-2)=8$, that is $x^2-2x-8=0$.`), b(R`Nghiệm là $x=4$ và $x=-2$, cả hai đều nhận.`, R`The roots are $x=4$ and $x=-2$, and both are accepted.`)],
+    ask: { type: "flaw", correct: 2 },
+    hint: b(R`$\log_2 x$ có nghĩa khi nào?`, R`When is $\log_2 x$ defined?`),
+    solution: [
+      b(R`Điều kiện là $x>0$ và $x-2>0$, tức $x>2$.`, R`The conditions are $x>0$ and $x-2>0$, so $x>2$.`),
+      b(R`$x=-2$ không thỏa nên bị loại; chỉ có $x=4$, và thử lại $\log_2 4+\log_2 2=2+1=3$.`, R`$x=-2$ fails, so it is rejected; only $x=4$, and checking gives $\log_2 4+\log_2 2=2+1=3$.`),
+    ],
+    takeaway: b(R`Bước gộp logarit mở rộng miền xác định, nên phải đối chiếu điều kiện ban đầu.`, R`Combining logarithms widens the domain, so check the original conditions.`),
+    checks: [["solve(x**2-2*x-8, x)", "[-2, 4]"], ["log(4,2)+log(2,2)", "3"]],
+  }),
+  critical({
+    id: "phan-bien-cuc-tri", band: "10-12", grade: 12,
+    title: b(R`Đạo hàm bằng $0$ là cực trị?`, R`A derivative of $0$ means an extremum?`),
+    prompt: b(R`Một lời giải về hàm $f(x)=x^3$. Dòng nào sai?`, R`A solution about the function $f(x)=x^3$. Which line is wrong?`),
+    shown: [b(R`$f'(x)=3x^2$.`, R`$f'(x)=3x^2$.`), b(R`$f'(0)=0$.`, R`$f'(0)=0$.`), b(R`Vậy $x=0$ là điểm cực trị của $f$.`, R`So $x=0$ is an extremum of $f$.`)],
+    ask: { type: "flaw", correct: 2 },
+    hint: b(R`Xét dấu của $f'(x)$ ở hai bên $0$.`, R`Look at the sign of $f'(x)$ on each side of $0$.`),
+    solution: [
+      b(R`$f'(x)=3x^2\ge0$ ở cả hai bên $0$, nên $f$ luôn tăng.`, R`$f'(x)=3x^2\ge0$ on both sides of $0$, so $f$ keeps increasing.`),
+      b(R`Đạo hàm bằng $0$ mà không đổi dấu thì không có cực trị.`, R`A derivative equal to $0$ that does not change sign gives no extremum.`),
+    ],
+    takeaway: b(R`$f'(x_0)=0$ là điều kiện cần, chưa phải điều kiện đủ để có cực trị.`, R`$f'(x_0)=0$ is necessary for an extremum, not sufficient.`),
+    checks: [["diff(x**3, x)", "3*x**2"]],
+  }),
+  critical({
+    id: "phan-bien-xet-nghiem", band: "10-12", grade: 12,
+    title: b(R`Xét nghiệm dương tính`, R`A positive test`),
+    prompt: b(R`Một xét nghiệm cho kết quả đúng ở $99\%$ người bệnh và đúng ở $99\%$ người khỏe. Bệnh này gặp ở $1\%$ dân số. Một người xét nghiệm ra dương tính. Khả năng người đó thật sự mắc bệnh là bao nhiêu?`, R`A test is right for $99\%$ of sick people and right for $99\%$ of healthy people. The illness affects $1\%$ of the population. Someone tests positive. How likely is it that they are actually ill?`),
+    ask: { type: "choice", correct: 1, options: [b(R`Khoảng $99\%$`, R`About $99\%$`), b(R`Khoảng $50\%$`, R`About $50\%$`), b(R`Khoảng $1\%$`, R`About $1\%$`)] },
+    hint: b(R`Hình dung $10\,000$ người và đếm có bao nhiêu người dương tính.`, R`Picture $10\,000$ people and count how many test positive.`),
+    solution: [
+      b(R`Trong $10\,000$ người có $100$ người bệnh, $99$ người ra dương tính. Trong $9\,900$ người khỏe có $99$ người dương tính nhầm.`, R`Of $10\,000$ people, $100$ are ill and $99$ of them test positive. Of the $9\,900$ healthy, $99$ test positive by mistake.`),
+      b(R`Có $198$ người dương tính, $99$ người thật sự bệnh: khả năng là $\frac{99}{198}=\frac{1}{2}$.`, R`There are $198$ positives and $99$ are truly ill: the chance is $\frac{99}{198}=\frac{1}{2}$.`),
+    ],
+    takeaway: b(R`Con số nghe thuyết phục ($99\%$) có thể trả lời một câu hỏi khác với câu bạn đang hỏi.`, R`A convincing number ($99\%$) may answer a different question from the one you are asking.`),
+    checks: [["(1/100*99/100)/(1/100*99/100+99/100*1/100)", "1/2"]],
+  }),
+];

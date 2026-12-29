@@ -7,6 +7,7 @@ import { entries as fieldworkEntries } from "../science/fieldwork/entries.ts";
 import { projectIndex } from "../science/fieldwork/projectIndex.ts";
 import { studySkills } from "../science/fieldwork/studySkills.ts";
 import { programHref, programTopics } from "../science/programmingIndex.ts";
+import { pyLibHref, pyLibTopics } from "../science/pyLibs/pyLibIndex.ts";
 import { NAV_GROUPS } from "../ui/navLinks.ts";
 import { simulations, simulationHref } from "../simulations/catalog.ts";
 import type { Lang } from "./math.ts";
@@ -233,6 +234,29 @@ function staticDocs(): SearchDoc[] {
       weight: 1.8,
     }, [topic.vi, topic.en], ["Python", topic.tags]));
   }
+
+  for (const topic of pyLibTopics) {
+    docs.push(doc({
+      id: `science:python-lib:${topic.id}`,
+      kind: "science",
+      title: topic.vi,
+      titleEn: topic.en,
+      detail: "Toán trong lập trình · Thư viện Python",
+      detailEn: "Maths in programming · Python libraries",
+      href: pyLibHref(topic.id),
+      weight: 1.8,
+    }, [topic.vi, topic.en], ["Python", topic.id, topic.tags]));
+  }
+  docs.push(doc({
+    id: "science:python-lib:mathlib",
+    kind: "science",
+    title: "Mathlib: chứng minh toán bằng Lean",
+    titleEn: "Mathlib: maths proofs in Lean",
+    detail: "Toán trong lập trình · Lean",
+    detailEn: "Maths in programming · Lean",
+    href: "/khoa-hoc/python?thu-vien=mathlib",
+    weight: 1.8,
+  }, ["Mathlib Lean", "Mathlib Lean"], ["Lean Mathlib chứng minh hình thức kiểm chứng định lý formal proof theorem prover"]));
 
   for (const method of methodsData.methods) {
     docs.push(

@@ -1,43 +1,85 @@
-import { AccountingMath } from "./accountingMath/AccountingMath.tsx";
-import { UiDesign } from "./uiDesign/UiDesign.tsx";
-import { PersonalFinance } from "./personalFinance/PersonalFinance.tsx";
-import { DcfStreams } from "./appliedFinance/DcfStreams.tsx";
-import { InterestComparison } from "./appliedFinance/InterestComparison.tsx";
-import { MmEasyProof } from "./MmEasyProof.tsx";
-import { VietnamTax } from "./VietnamTax.tsx";
-import { MmTheoremLab } from "./MmTheoremLab.tsx";
+import { lazy, Suspense, useEffect, useRef, useState, type ComponentProps, type ComponentType, type LazyExoticComponent, type ReactNode } from "react";
 import { ConceptPractice } from "../ui/ConceptPractice.tsx";
 import foundations from "../content/applications/foundations.ts";
 import { uiText } from "../ui/interfaceLanguage.ts";
 import { Everyday } from "../content/i18n/Everyday.tsx";
 import { useReading } from "../content/i18n/useReading.ts";
-import { MarketLab } from "./MarketLab.tsx";
-import { PricePhysicsBridge, PricePhysicsLab } from "./PricePhysicsLab.tsx";
-import { PhysicsConceptsLab } from "./PhysicsConceptsLab.tsx";
 import { Exercise } from "./ScienceExercise.tsx";
-import { ProgrammingDesk } from "./ProgrammingDesk.tsx";
-import { ModelLab } from "./ModelLab.tsx";
 import { ScienceModels } from "./ScienceModels.tsx";
-import { RegressionLab } from "./RegressionLab.tsx";
-import { FinanceGlossary } from "./FinanceGlossary.tsx";
-import { FinanceFormulas } from "./FinanceFormulas.tsx";
-import { useState } from "react";
 import type { ScienceId } from "./catalog.ts";
 import { scienceLessons, type ScienceLayer } from "./lessons.ts";
 import { MathText } from "../ui/MathText.tsx";
 import { CodeTrace } from "./CodeTrace.tsx";
 import { t } from "../lib/text.ts";
 import { useLang } from "../ui/useLang.ts";
-import { FinanceLab } from "./FinanceLab.tsx";
 import { scienceFoundations } from "./scienceFoundations.ts";
-import { EconomicsMathLab } from "./EconomicsMathLab.tsx";
-import { BookFairLab } from "./BookFairLab.tsx";
-import { PositionLab } from "./PositionLab.tsx";
-import { DataLab } from "./DataLab.tsx";
 import { ScienceFieldwork } from "./Fieldwork.tsx";
-import { ScienceChuyenDe } from "./ScienceChuyenDe.tsx";
-import { MlAtlas } from "./mlAtlas/MlAtlas.tsx";
+import { registerToolPreload } from "./toolPreload.ts";
 
+// Each area's tools load on their own, so a phone on a slow network downloads only the area it opens.
+// A tool that has already loaded renders at once; otherwise it suspends until its file arrives.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function named<M extends Record<K, ComponentType<any>>, K extends keyof M>(load: () => Promise<M>, key: K): ComponentType<ComponentProps<M[K]>> {
+  let ready: M[K] | null = null;
+  const fetch = () => load().then((mod) => { ready = mod[key]; return mod; });
+  const Lazy: LazyExoticComponent<M[K]> = lazy(() => fetch().then((mod) => ({ default: mod[key] })));
+  registerToolPreload(fetch);
+  function Tool(props: ComponentProps<M[K]>) {
+    const [Loaded] = useState(() => ready);
+    const C = (Loaded ?? Lazy) as ComponentType<ComponentProps<M[K]>>;
+    return <C {...props} />;
+  }
+  return Tool;
+}
+const AccountingMath = named(() => import("./accountingMath/AccountingMath.tsx"), "AccountingMath");
+const UiDesign = named(() => import("./uiDesign/UiDesign.tsx"), "UiDesign");
+const PersonalFinance = named(() => import("./personalFinance/PersonalFinance.tsx"), "PersonalFinance");
+const DcfStreams = named(() => import("./appliedFinance/DcfStreams.tsx"), "DcfStreams");
+const InterestComparison = named(() => import("./appliedFinance/InterestComparison.tsx"), "InterestComparison");
+const MmEasyProof = named(() => import("./MmEasyProof.tsx"), "MmEasyProof");
+const VietnamTax = named(() => import("./VietnamTax.tsx"), "VietnamTax");
+const MmTheoremLab = named(() => import("./MmTheoremLab.tsx"), "MmTheoremLab");
+const MarketLab = named(() => import("./MarketLab.tsx"), "MarketLab");
+const PricePhysicsBridge = named(() => import("./PricePhysicsLab.tsx"), "PricePhysicsBridge");
+const PricePhysicsLab = named(() => import("./PricePhysicsLab.tsx"), "PricePhysicsLab");
+const PhysicsConceptsLab = named(() => import("./PhysicsConceptsLab.tsx"), "PhysicsConceptsLab");
+const ProgrammingDesk = named(() => import("./ProgrammingDesk.tsx"), "ProgrammingDesk");
+const ModelLab = named(() => import("./ModelLab.tsx"), "ModelLab");
+const RegressionLab = named(() => import("./RegressionLab.tsx"), "RegressionLab");
+const FinanceGlossary = named(() => import("./FinanceGlossary.tsx"), "FinanceGlossary");
+const FinanceFormulas = named(() => import("./FinanceFormulas.tsx"), "FinanceFormulas");
+const FinanceLab = named(() => import("./FinanceLab.tsx"), "FinanceLab");
+const EconomicsMathLab = named(() => import("./EconomicsMathLab.tsx"), "EconomicsMathLab");
+const BookFairLab = named(() => import("./BookFairLab.tsx"), "BookFairLab");
+const PositionLab = named(() => import("./PositionLab.tsx"), "PositionLab");
+const ScienceChuyenDe = named(() => import("./ScienceChuyenDe.tsx"), "ScienceChuyenDe");
+const MlAtlas = named(() => import("./mlAtlas/MlAtlas.tsx"), "MlAtlas");
+const PyLibraries = named(() => import("./pyLibs/PyLibraries.tsx"), "PyLibraries");
+const MathlibLessons = named(() => import("./mathlib/MathlibLessons.tsx"), "MathlibLessons");
+const DataLab = named(() => import("./DataLab.tsx"), "DataLab");
+
+/** A visible line while a tool's code arrives, then a jump to a #link that points inside the tool. */
+function Lab({ lang, children }: { lang: "vi" | "en"; children: ReactNode }) {
+  return (
+    <Suspense fallback={<p className="lab-loading" role="status"><span className="page-preview-dot" aria-hidden="true" />{t(lang, "Đang tải công cụ…", "Loading the tool…")}</p>}>
+      {children}
+      <ScrollToHash />
+    </Suspense>
+  );
+}
+
+function ScrollToHash() {
+  const done = useRef(false);
+  useEffect(() => {
+    if (done.current || typeof window === "undefined" || !window.location.hash) return;
+    done.current = true;
+    let id = "";
+    try { id = decodeURIComponent(window.location.hash.slice(1)); } catch { return; }
+    const target = document.getElementById(id);
+    if (target && target.getBoundingClientRect().top > window.innerHeight) target.scrollIntoView?.({ block: "start" });
+  }, []);
+  return null;
+}
 const LAYERS = [
   ["basic", "Cơ bản", "Foundations"],
   ["exam", "Chuẩn thi", "Exam practice"],
@@ -52,20 +94,22 @@ export function ScienceStudy({ id }: { id: ScienceId }) {
   const [layer, setLayer] = useState<(typeof LAYERS)[number][0]>("basic");
   const reading = useReading("science");
   const intro = <Everyday id={id} reading={reading} />;
-  if (id === "python") return <>{intro}<ProgrammingDesk translate={reading.translate} lang={lang} levels={LAYERS} /><ScienceFieldwork id={id} /></>;
+  if (id === "python") return <>{intro}<Lab lang={lang}><ProgrammingDesk translate={reading.translate} lang={lang} levels={LAYERS} /><PyLibraries lang={lang} /><MathlibLessons lang={lang} /></Lab><ScienceFieldwork id={id} /></>;
   return (
     <section className="sang-tao" aria-label={uiText(reading.language, "Bài luyện", "Practice")}>
       {intro}
-      {(id === "tai-chinh" || id === "dinh-gia") && <>
+      {(id === "tai-chinh" || id === "dinh-gia") && <Lab lang={lang}>
         <InterestComparison lang={reading.comparing ? "en" : reading.language} />
         <DcfStreams lang={reading.comparing ? "en" : reading.language} />
-      </>}
-      {id === "tai-chinh" && <PersonalFinance lang={lang} />}
-      {id === "ke-toan" && <AccountingMath lang={reading.comparing ? "en" : reading.language} />}
-      {id === "lap-trinh-web" && <UiDesign lang={reading.comparing ? "en" : reading.language} />}
-      {id === "cau-truc-von" && <MmEasyProof lang={lang} />}
-      {id === "cau-truc-von" && <VietnamTax lang={reading.comparing ? "en" : reading.language} />}
-      {id === "cau-truc-von" && <MmTheoremLab lang={lang} />}
+        {id === "tai-chinh" && <PersonalFinance lang={lang} />}
+      </Lab>}
+      {id === "ke-toan" && <Lab lang={lang}><AccountingMath lang={reading.comparing ? "en" : reading.language} /></Lab>}
+      {id === "lap-trinh-web" && <Lab lang={lang}><UiDesign lang={reading.comparing ? "en" : reading.language} /></Lab>}
+      {id === "cau-truc-von" && <Lab lang={lang}>
+        <MmEasyProof lang={lang} />
+        <VietnamTax lang={reading.comparing ? "en" : reading.language} />
+        <MmTheoremLab lang={lang} />
+      </Lab>}
       {editions && foundation ? (
         <section className="policy" aria-labelledby={`science-foundations-${id}`}>
           <h2 id={`science-foundations-${id}`}>{reading.translate(foundation.title)}</h2>
@@ -81,13 +125,15 @@ export function ScienceStudy({ id }: { id: ScienceId }) {
         </section>
       ) : null}
       <ScienceModels area={id} lang={lang} />
-      {id === "du-lieu" && <DataLab lang={lang} />}
-      {id === "kinh-te" && <>
+      {id === "du-lieu" && <Lab lang={lang}><DataLab lang={lang} /></Lab>}
+      {id === "kinh-te" && <Lab lang={lang}>
         <EconomicsMathLab lang={lang} />
         <BookFairLab lang={lang} />
-      </>}
-      {id === "vat-ly" && <PhysicsConceptsLab lang={lang} />}
-      {id === "vat-ly" && <PricePhysicsBridge lang={lang} />}
+      </Lab>}
+      {id === "vat-ly" && <Lab lang={lang}>
+        <PhysicsConceptsLab lang={lang} />
+        <PricePhysicsBridge lang={lang} />
+      </Lab>}
       <div className="read-switch" role="tablist" aria-label={uiText(reading.language, "Mức bài", "Lesson level")}>
         {LAYERS.map(([key, label, labelEn]) => (
           <button key={key} type="button" role="tab" aria-selected={layer === key} onClick={() => setLayer(key)}>
@@ -95,15 +141,19 @@ export function ScienceStudy({ id }: { id: ScienceId }) {
           </button>
         ))}
       </div>
-      {["tai-chinh", "dinh-gia", "ke-toan", "cau-truc-von"].includes(id) && <FinanceGlossary />}
-      {["tai-chinh", "dinh-gia", "ke-toan", "cau-truc-von"].includes(id) && <FinanceFormulas />}
-      {id === "tai-chinh" && <MarketLab key={layer} level={layer} lang={lang} />}
-      {id === "tai-chinh" && <PricePhysicsLab lang={lang} />}
+      {["tai-chinh", "dinh-gia", "ke-toan", "cau-truc-von"].includes(id) && <Lab lang={lang}>
+        <FinanceGlossary />
+        <FinanceFormulas />
+      </Lab>}
+      {id === "tai-chinh" && <Lab lang={lang}>
+        <MarketLab key={layer} level={layer} lang={lang} />
+        <PricePhysicsLab lang={lang} />
+      </Lab>}
       <LayerBody language={reading.language} key={id + layer} layer={translateLayer(lesson[layer], reading.translate)} lang={lang} />
       {id === "ke-toan" && layer === "adv" && <NotebookLab lang={lang} />}
-      {id === "tai-chinh" ? <><FinanceLab /><RegressionLab /><PositionLab lang={lang} /></> : null}
-      {id === "may-hoc" && <MlAtlas lang={lang} />}
-      <ScienceChuyenDe area={id} lang={lang} />
+      {id === "tai-chinh" ? <Lab lang={lang}><FinanceLab /><RegressionLab /><PositionLab lang={lang} /></Lab> : null}
+      {id === "may-hoc" && <Lab lang={lang}><MlAtlas lang={lang} /></Lab>}
+      <Suspense fallback={null}><ScienceChuyenDe area={id} lang={lang} /><ScrollToHash /></Suspense>
       <ScienceFieldwork id={id} />
     </section>
   );
@@ -174,7 +224,7 @@ function LayerBody({ layer, lang, language }: { language: ReturnType<typeof useR
             <details key={model.title}>
               <summary><strong>{t(lang, model.title, model.titleEn)}</strong></summary>
               {(lang === "en" ? model.bitsEn : model.bits).map(bit => <p key={bit}><MathText text={bit} /></p>)}
-              <ModelLab lab={model.lab} lang={lang} />
+              <Lab lang={lang}><ModelLab lab={model.lab} lang={lang} /></Lab>
               <Exercise drill={model.drill} lang={lang} />
             </details>
           ))}
