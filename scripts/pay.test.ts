@@ -357,8 +357,9 @@ for (const tier of ["pro", "premium", "teacher", "gold"]) {
 assert(active.json.tier === "plus", "a paid key reports its tier");
 const legacy = payEnv({ PREMIUM_PRICE_MONTH: "59000", PREMIUM_PRICE_YEAR: "499000" });
 assert(legacy.prices.plus.month === 59000 && legacy.prices.plus.year === 499000, "old PREMIUM_PRICE_* still set the Plus price");
-assert(payEnv({ PLUS_PRICE_MONTH: "45000", PREMIUM_PRICE_MONTH: "59000" }).prices.plus.month === 45000, "PLUS_PRICE_MONTH wins over the old name");
-assert(payEnv({ PRO_PRICE_MONTH: "70000" }).prices.pro.month === 70000 && payEnv({}).prices.premium.month === 89000, "each tier has its own price");
+assert(payEnv({ PRICE_PLUS_MONTH: "45000", PREMIUM_PRICE_MONTH: "59000" }).prices.plus.month === 45000, "PRICE_PLUS_MONTH wins over the old name");
+assert(payEnv({ PRICE_PRO_MONTH: "70000" }).prices.pro.month === 70000 && payEnv({}).prices.premium.month === 89000, "each tier has its own price");
+assert(payEnv({ PREMIUM_PRICE_MONTH: "59000" }).prices.premium.month === 89000, "the old Premium price variable never prices the new Premium tier");
 
 if (fails.length > 0) {
   console.error(fails.join("\n"));
