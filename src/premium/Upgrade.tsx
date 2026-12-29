@@ -177,6 +177,13 @@ export function Upgrade() {
       <main id="content" className="pay">
         <p className="kicker">{tierName(tier)}</p>
         <h1>{t(lang, "Nâng cấp Bàn Toán", "Upgrade Bàn Toán")}</h1>
+        <p className="lead">
+          {t(
+            lang,
+            "Không chỉ giải được bài toán, mà còn hiểu được Toán học. Các gói trả phí thêm đề thi thử và lịch ôn câu sai để bạn đi xa hơn trên đúng tinh thần ấy.",
+            "Not just solving the problem, but understanding mathematics. The paid plans add mock exams and scheduled review of missed questions to take you further in the same spirit.",
+          )}
+        </p>
         <TierLadder tiers={plans?.tiers} picked={tier} onPick={(id) => { setTier(id); track({ event: "plan_pick", tier: id, plan }); }} />
         <PriceQuestion />
         <ExamHighlight />
