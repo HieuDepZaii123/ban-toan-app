@@ -13,6 +13,7 @@ import { SiteHeader } from "../ui/SiteHeader.tsx";
 import { SiteFooter } from "../ui/SiteFooter.tsx";
 import { useLang } from "../ui/useLang.ts";
 import { Recall } from "../study/Recall.tsx";
+import { HookQuestion } from "./HookQuestion.tsx";
 import { TopicHandbookLinks } from "../pages/handbooks/TopicalHandbooks.tsx";
 import { captionFor } from "../motion/captions.ts";
 import { Motion } from "../motion/Motion.tsx";
@@ -209,7 +210,6 @@ export function TopicDesk({ id }: { id: string }) {
             <SimulationDesk id={topic.id}/>
           </Suspense>
         ) : <DailyGoal />}
-        {tab === "hoc" ? <TopicHandbookLinks topic={topic.id} /> : null}
         {tab === "hoc" && shareBad ? (
           <p className="note lab-share-note" role="status">
             {shareBad === "adjusted"
@@ -219,6 +219,7 @@ export function TopicDesk({ id }: { id: string }) {
         ) : null}
         {tab === "hoc" ? (
           <div className="hoc">
+            <HookQuestion key={`hook-${topic.id}`} topicId={topic.id} />
             <Motion id={topic.id} variant="stage" label={captionFor(topic.id, lang === "en")} />
             <div className="concept">
               {!ready ? (
@@ -247,8 +248,8 @@ export function TopicDesk({ id }: { id: string }) {
             {Lab ? (
               <Suspense fallback={<div className="graph-wrap skeleton" aria-hidden="true" />}>
                 <Lab key={`${topic.id}:${labRun}`} />
-                <LabTools key={topic.id} id={topic.id} onPreset={() => setLabRun((n) => n + 1)} />
-                <LabChallenges key={topic.id} id={topic.id} onPreset={() => setLabRun((n) => n + 1)} />
+                <LabTools key={"tools:" + topic.id} id={topic.id} onPreset={() => setLabRun((n) => n + 1)} />
+                <LabChallenges key={"challenges:" + topic.id} id={topic.id} onPreset={() => setLabRun((n) => n + 1)} />
               </Suspense>
             ) : isCardId(topic.id) ? (
               <Suspense fallback={<div className="graph-wrap skeleton" aria-hidden="true" />}>
@@ -256,6 +257,7 @@ export function TopicDesk({ id }: { id: string }) {
               </Suspense>
             ) : null}
             <Guide topic={topic} />
+            <TopicHandbookLinks topic={topic.id} />
           </div>
         ) : null}
         {tab === "lam" ? (

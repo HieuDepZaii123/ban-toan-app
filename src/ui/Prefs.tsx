@@ -1,5 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { setTextSize, setMotionPreference, useDisplayPrefs, type TextSize } from "../lib/displayPrefs.ts";
+import { useCanInstall, installApp } from "../lib/installApp.ts";
+import { readOfflineChoice, writeOfflineChoice, type OfflineChoice } from "../lib/offlineDownload.ts";
 import { A } from "../lib/route.tsx";
 import { setTheme, useSlice } from "../lib/store.ts";
 import { uiText as t, useInterfaceLanguage } from "./interfaceLanguage.ts";
@@ -20,6 +22,8 @@ export function Prefs() {
   const [volume, setVolume] = useState(() => {
     try { return localStorage.getItem("bt-rain-vol") || "40"; } catch { return "40"; }
   });
+  const [offline, setOffline] = useState<OfflineChoice>(readOfflineChoice);
+  const canInstall = useCanInstall();
   const box = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
   const panelId = useId();
@@ -65,7 +69,8 @@ export function Prefs() {
         aria-controls={open ? panelId : undefined}
         onClick={() => setOpen((value) => !value)}
       >
-        {t(lang, "Tùy chọn", "Settings")}
+        <svg className="head-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" /><circle cx="16" cy="7" r="2" /><circle cx="10" cy="17" r="2" /></svg>
+        <span className="head-label">{t(lang, "Tùy chọn", "Settings")}</span>
       </button>
       {open ? (
         <div className="prefs-panel" id={panelId} role="group" aria-label={t(lang, "Tùy chọn", "Settings")}>
@@ -125,6 +130,33 @@ export function Prefs() {
             <span>{t(lang, "Ngôn ngữ", "Language")}</span>
             <LangSwitch className="seg" />
           </div>
+          <label className="prefs-row prefs-divider">
+            <span>{t(lang, "Tải sẵn để học khi mất mạng", "Download for offline study")}</span>
+            <select
+              value={offline}
+              onChange={(event) => {
+                const next = event.target.value as OfflineChoice;
+                setOffline(next);
+                writeOfflineChoice(next);
+              }}
+            >
+              <option value="auto">{t(lang, "Tự động", "Automatic")}</option>
+              <option value="on">{t(lang, "Luôn tải", "Always")}</option>
+              <option value="off">{t(lang, "Không tải", "Never")}</option>
+            </select>
+          </label>
+          <p className="prefs-note">
+            {offline === "auto"
+              ? t(lang, "Tự động: không tải sẵn khi máy dùng dữ liệu di động hoặc bật tiết kiệm dữ liệu.", "Automatic: skips the download on mobile data or with Data Saver on.")
+              : offline === "on"
+                ? t(lang, "Bản học khi mất mạng tải một lần, tối đa khoảng 23 MB.", "The offline copy downloads once, up to about 23 MB.")
+                : t(lang, "Bài vẫn mở khi có mạng. Bản đã tải trên máy này sẽ được xóa.", "Lessons still open online. Any copy saved on this device is removed.")}
+          </p>
+          {canInstall ? (
+            <button type="button" className="prefs-install" onClick={() => { void installApp(); }}>
+              {t(lang, "Thêm Bàn Toán vào màn hình chính", "Add Bàn Toán to the home screen")}
+            </button>
+          ) : null}
           <A
             className="prefs-backup"
             href="/chinh-sach?section=backup"
@@ -153,7 +185,8 @@ export function Prefs() {
           window.dispatchEvent(new Event(OPEN_MENU_EVENT));
         }}
       >
-        {t(lang, "Mục lục", "Menu")}
+        <svg className="head-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12" /><circle cx="4" cy="6" r="1" /><circle cx="4" cy="12" r="1" /><circle cx="4" cy="18" r="1" /></svg>
+        <span className="head-label">{t(lang, "Mục lục", "Menu")}</span>
       </button>
     </div>
   );

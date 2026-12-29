@@ -31,7 +31,7 @@ function PackIndex() {
   }, [lang]);
   return (
     <PageFrame
-      kicker={t(lang, "Premium · Tài liệu", "Premium · Materials")}
+      kicker={t(lang, "Plus · Tài liệu", "Plus · Materials")}
       title={t(lang, "Tài liệu ôn tập", "Study notes")}
       lead={t(
         lang,
@@ -49,7 +49,7 @@ function PackIndex() {
           </li>
         ))}
       </ul>
-      <p className="lecture-note">{t(lang, "Phần «Ý chính» của mỗi bộ đọc miễn phí. Toàn bộ tài liệu và tệp tải về là tính năng Premium.", "The “Key ideas” part of every pack is free. The full notes and the downloads are a Premium feature.")}</p>
+      <p className="lecture-note">{t(lang, "Phần «Ý chính» của mỗi bộ đọc miễn phí. Toàn bộ tài liệu và tệp tải về là tính năng Plus.", "The “Key ideas” part of every pack is free. The full notes and the downloads are a Plus feature.")}</p>
     </PageFrame>
   );
 }
@@ -106,7 +106,7 @@ function PackView({ id }: { id: string }) {
 
   return (
     <PageFrame
-      kicker={t(lang, "Premium · Tài liệu ôn tập", "Premium · Study notes")}
+      kicker={t(lang, "Plus · Tài liệu ôn tập", "Plus · Study notes")}
       title={lang === "en" ? meta.titleEn : meta.title}
       lead={contents
         ? t(lang, `${contents.notes} mục bài giảng, ${contents.examples} ví dụ có lời giải, ${contents.selfTest} câu tự luyện kèm đáp án.`, `${contents.notes} lecture notes, ${contents.examples} worked examples, ${contents.selfTest} self-test questions with answers.`)
@@ -132,15 +132,15 @@ function PackView({ id }: { id: string }) {
       ) : null}
       {pack && !isPremium ? (
         <p className="pay-card">
-          <b>{t(lang, "Phần còn lại là Premium.", "The rest is Premium.")}</b>
+          <b>{t(lang, "Phần còn lại là Plus.", "The rest is Plus.")}</b>
           <span>
             {premium.kind === "checking"
-              ? t(lang, " Đang kiểm mã Premium…", " Checking your Premium key…")
+              ? t(lang, " Đang kiểm mã gói…", " Checking your plan key…")
               : contents
                 ? t(lang, ` Bài giảng viết ${contents.notes} mục, ${contents.examples} ví dụ giải từng bước, ${contents.selfTest} câu tự luyện có đáp án và gợi ý, tải về PDF hoặc Word.`, ` ${contents.notes} written lecture notes, ${contents.examples} examples solved step by step, ${contents.selfTest} self-test questions with answers and hints, as a PDF or Word download.`)
                 : ""}
           </span>{" "}
-          <A href="/nang-cap">{t(lang, "Xem Premium", "See Premium")}</A>
+          <A href="/nang-cap">{t(lang, "Xem Plus", "See Plus")}</A>
         </p>
       ) : null}
       <LectureVideos topicId={id} />

@@ -257,7 +257,7 @@ export function KnowledgeRead({ topicId }: { topicId: string }) {
                   </ol>
                 </details>
               ))}
-              <ConceptPractice exercise={exerciseFor(index, at)} name={item.title ?? section.title + " · " + (at + 1)} />
+              <ConceptPractice exercises={exerciseFor(index, at)} name={item.title ?? section.title + " · " + (at + 1)} />
             </div>
           ))}
           {(() => {

@@ -35,3 +35,11 @@ test("subnavigation closes on Escape and restores focus",()=>{
   expect(trigger).toHaveFocus();
   expect(trigger).toHaveAttribute("aria-expanded","false");
 });
+test("subnavigation names the page once when it shares the section's name",()=>{
+  setLang("vi");
+  const today=renderAt("/hom-nay",<AreaNav/>);
+  expect(today.container.querySelector(".section-toggle")!.textContent).toBe("Hôm nay");
+  today.unmount();
+  const learn=renderAt("/",<AreaNav/>);
+  expect(learn.container.querySelector(".section-toggle")!.textContent).toBe("Học / Chuyên đề");
+});

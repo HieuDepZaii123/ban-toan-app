@@ -1,5 +1,6 @@
 import { licenseHash, storeFor } from "../pay/store.ts";
 import { payEnv } from "../pay/env.ts";
+import type { TierId } from "../../src/premium/tiers.ts";
 import { demoReply } from "./policy.ts";
 import { sharedClient } from "../db/sql.ts";
 import { createQuota, pgQuota, type Quota } from "./limit.ts";
@@ -14,15 +15,20 @@ function integer(value: string | undefined, fallback: number): number {
   return Number.isInteger(parsed) && parsed > 0 ? parsed : fallback;
 }
 
-async function premiumNow(license: string, now = Date.now()): Promise<boolean> {
+/** Gói của một mã còn hạn, hoặc null. */
+async function tierNow(license: string, now = Date.now()): Promise<TierId | null> {
   try {
     const order = await storeFor(payEnv()).getByLicense(licenseHash(license));
-    if (!order?.paidAt) return false;
+    if (!order?.paidAt) return null;
     const term = (order.plan === "year" ? 365 : 30) * DAY;
-    return now < order.paidAt + term;
+    return now < order.paidAt + term ? order.tier : null;
   } catch {
-    return false;
+    return null;
   }
+}
+
+async function premiumNow(license: string, now = Date.now()): Promise<boolean> {
+  return (await tierNow(license, now)) !== null;
 }
 
 /** Có Postgres thì đếm lượt chung cho mọi instance; không thì đếm trong bộ nhớ của tiến trình. */
@@ -40,6 +46,14 @@ export function chatEnv(source: NodeJS.ProcessEnv = process.env, quota: Quota = 
       ? (instructions, messages, image) => completeLive(instructions, messages, source, undefined, undefined, image)
       : (_instructions: string, messages: ChatTurn[]) => Promise.resolve(demoReply(messages.at(-1)?.content ?? "")),
     premium: (license) => premiumNow(license),
+    tier: (license) => tierNow(license),
+    // Plus giữ 40 như gói Premium cũ; Pro 60, Premium 100, Teacher như Plus.
+    tierDaily: {
+      plus: integer(source.CHAT_PREMIUM_DAILY, 40),
+      pro: integer(source.CHAT_PRO_DAILY, 60),
+      premium: integer(source.CHAT_TOP_DAILY, 100),
+      teacher: integer(source.CHAT_PREMIUM_DAILY, 40),
+    },
     quota,
     freeDaily: integer(source.CHAT_FREE_DAILY, 8),
     premiumDaily: integer(source.CHAT_PREMIUM_DAILY, 40),
@@ -55,6 +69,12 @@ export function checkEnv(source: NodeJS.ProcessEnv = process.env, quota: Quota =
     ...chatEnv(source, quota),
     freeChecksWeekly: integer(source.CHECK_FREE_WEEKLY, 3),
     premiumChecksDaily: integer(source.CHECK_PREMIUM_DAILY, 40),
+    tierChecksDaily: {
+      plus: integer(source.CHECK_PREMIUM_DAILY, 40),
+      pro: integer(source.CHECK_PRO_DAILY, 60),
+      premium: integer(source.CHECK_TOP_DAILY, 100),
+      teacher: integer(source.CHECK_PREMIUM_DAILY, 40),
+    },
   };
 }
 

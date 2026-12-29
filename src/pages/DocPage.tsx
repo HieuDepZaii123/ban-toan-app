@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
+import { useRoute } from "../lib/useRoute.ts";
 import { exportDoc } from "../docs/exportFile.ts";
 import { downloadBytes } from "../docs/download.ts";
 import { clearDocDraft, readDocDraft, writeDocDraft } from "../docs/draft.ts";
@@ -18,7 +19,43 @@ function prefixLines(text: string, start: number, end: number, mark: (line: stri
   return { next: text.slice(0, lineStart) + nextBlock + text.slice(until), cursor: lineStart + nextBlock.length };
 }
 
+const TeachEditor = lazy(() => import("../teach/Editor.tsx").then((mod) => ({ default: mod.TeachEditor })));
+
+/**
+ * Soạn tài liệu có hai phần: Văn bản in (ô gõ chữ, xuất PDF/Word) và Bài giảng, phiếu và mô phỏng
+ * (khối câu hỏi tự chấm, mô phỏng tự dựng, chia sẻ và giao cho lớp). ?tab=bai-giang mở phần thứ hai.
+ */
 export function DocPage() {
+  const lang = useLang();
+  const { search, go } = useRoute();
+  const teach = new URLSearchParams(search).get("tab") === "bai-giang";
+  const tabs = (
+    <div className="read-switch doc-tabs" role="group" aria-label={t(lang, "Phần soạn", "Editor")}>
+      <button type="button" aria-pressed={!teach} onClick={() => go("/soan-tai-lieu", "replace")}>{t(lang, "Văn bản in", "Print document")}</button>
+      <button type="button" aria-pressed={teach} onClick={() => go("/soan-tai-lieu?tab=bai-giang", "replace")}>{t(lang, "Bài giảng, phiếu và mô phỏng", "Lessons, worksheets and simulations")}</button>
+    </div>
+  );
+  useEffect(() => {
+    document.title = t(lang, "Soạn tài liệu · Bàn Toán", "Documents · Bàn Toán");
+  }, [lang]);
+  if (teach) {
+    return (
+      <PageFrame
+        kicker={t(lang, "Soạn tài liệu", "Documents")}
+        title={t(lang, "Bài giảng, phiếu và mô phỏng", "Lessons, worksheets and simulations")}
+        lead={t(lang, "Thầy cô tự dựng bài giảng và phiếu bài tập: đoạn chữ có công thức, ảnh, câu trắc nghiệm, đúng/sai, điền số tự chấm, câu có sẵn của Bàn Toán, và mô phỏng kéo thả từ mẫu. Xem như học sinh, in PDF hay Word, chia sẻ đường dẫn hoặc giao cho lớp rồi nhận bảng điểm. Không cần tài khoản.", "Build your own lessons and worksheets: text with formulas, images, self-marking multiple choice, true/false and numeric questions, Bàn Toán bank questions, and interactive simulations from templates. Preview as a student, print to PDF or Word, share a link, or assign to a class and get a score table. No account needed.")}
+      >
+        {tabs}
+        <Suspense fallback={<p className="lecture-note" role="status">{t(lang, "Đang mở trình soạn…", "Opening the editor…")}</p>}>
+          <TeachEditor />
+        </Suspense>
+      </PageFrame>
+    );
+  }
+  return <PrintEditor tabs={tabs} />;
+}
+
+function PrintEditor({ tabs }: { tabs: ReactNode }) {
   const lang = useLang();
   const area = useRef<HTMLTextAreaElement>(null);
   const [text, setText] = useState(() => readDocDraft(localStorage));
@@ -26,10 +63,6 @@ export function DocPage() {
   const [note, setNote] = useState("");
   const [confirmClear, setConfirmClear] = useState(false);
   const [figureOpen, setFigureOpen] = useState(false);
-
-  useEffect(() => {
-    document.title = t(lang, "Soạn tài liệu · Bàn Toán", "Documents · Bàn Toán");
-  }, [lang]);
 
   useEffect(() => {
     writeDocDraft(text, localStorage);
@@ -115,6 +148,7 @@ export function DocPage() {
       title={t(lang, "Soạn tài liệu", "Write a document")}
       lead={t(lang, "Gõ tiếng Việt thoải mái. Đậm, nghiêng, tiêu đề và danh sách nằm trên thanh. Công thức đặt trong $...$ hoặc $$...$$. Nút Chèn hình vẽ tam giác, đồ thị, trục số hay biểu đồ từ mô tả. Lưu giữ chữ khi đổi trang. Xuất PDF, TXT hoặc Word đúng bản đang soạn, kể cả mẫu đang mở.", "Type in Vietnamese. Bold, italic, headings, and lists are on the toolbar. Put formulas in $...$ or $$...$$. Insert figure draws triangles, graphs, number lines or charts from a description. Save keeps the text across pages. Export PDF, TXT, or Word for the draft you are writing, including an open sample.")}
     >
+      {tabs}
       <div className="doc-tools">
         <label>
           {t(lang, "Mẫu", "Sample")}

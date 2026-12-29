@@ -172,6 +172,90 @@ export const sequenceDang: TopicDang = {
         checks: [{ expr: "Rational(4,9)*10-Rational(4,9)", expect: "4" }],
       },
     },
+    {
+      name: "Tổng n số hạng đầu của cấp số cộng",
+      nhanDang: R`Đề hỏi tổng của nhiều số cách đều nhau, hoặc cho cấp số cộng và hỏi $S_n=u_1+u_2+\dots+u_n$.`,
+      phuongPhap: R`Ghép số hạng đầu với số hạng cuối, số thứ hai với số áp cuối, mỗi cặp có cùng tổng $u_1+u_n$. Có $\frac n2$ cặp, nên $S_n=\frac{n(u_1+u_n)}2=\frac n2\left(2u_1+(n-1)d\right)$. Trước hết phải đếm đúng số số hạng $n=\frac{u_n-u_1}d+1$.`,
+      viDu: {
+        prompt: R`Tính $1+3+5+\dots+99$.`,
+        steps: [
+          { claim: R`Đây là cấp số cộng với $u_1=1$, $d=2$, $u_n=99$, nên $n=\frac{99-1}2+1=50$.`, why: R`Số số hạng bằng số bước cộng thêm một, và mỗi bước tăng thêm đúng công sai $2$.` },
+          { claim: R`Tổng là $S_{50}=\frac{50(1+99)}2=2500$.`, why: R`Mỗi cặp đầu cuối có tổng $100$, và $50$ số hạng tạo thành $25$ cặp như vậy.` },
+        ],
+        ket: R`Tổng bằng $2500$.`,
+        checks: [{ expr: "summation(2*k-1,(k,1,50))", expect: "2500" }],
+      },
+      loi: "Đếm sai số số hạng, thường quên cộng thêm một khi tính n từ hai đầu mút.",
+      ungDung: "Tính tổng tiền khi mỗi tháng góp thêm một khoản cố định, hoặc số ghế trong khán phòng có các hàng tăng đều.",
+      kyNang: "Ghép cặp để thấy cấu trúc, và kiểm tra lại số phần tử trước khi áp dụng công thức.",
+      luyen: {
+        kind: "luyen",
+        prompt: R`Cấp số cộng có $u_1=5$ và $d=3$. Tính tổng $20$ số hạng đầu.`,
+        think: R`Dùng dạng $S_n=\frac n2\left(2u_1+(n-1)d\right)$ vì đã biết $u_1$ và $d$.`,
+        answer: R`Tổng $20$ số hạng đầu bằng $670$.`,
+        steps: [
+          { claim: R`Số hạng thứ hai mươi là $u_{20}=5+19\cdot 3=62$.`, why: R`Từ số hạng đầu đến số hạng thứ hai mươi có $19$ bước, mỗi bước cộng thêm công sai.` },
+          { claim: R`Vậy $S_{20}=\frac{20(5+62)}2=670$.`, why: R`Mười cặp đầu cuối, mỗi cặp có tổng $67$, cho kết quả $670$.` },
+        ],
+        checks: [{ expr: "summation(5+3*(k-1),(k,1,20))", expect: "670" }],
+      },
+    },
+    {
+      name: "Chứng minh bằng quy nạp toán học",
+      nhanDang: R`Đề yêu cầu chứng minh một mệnh đề đúng với mọi số tự nhiên $n\ge n_0$, như một công thức tổng hay một bất đẳng thức theo $n$.`,
+      phuongPhap: R`Bước cơ sở: kiểm tra mệnh đề đúng với $n=n_0$. Bước quy nạp: giả sử mệnh đề đúng với $n=k$ (giả thiết quy nạp), chứng minh nó đúng với $n=k+1$ bằng cách dùng giả thiết đó. Hai bước cùng đúng thì mệnh đề đúng với mọi $n\ge n_0$, giống hàng domino đổ liên tiếp.`,
+      viDu: {
+        prompt: R`Chứng minh $1+2+\dots+n=\frac{n(n+1)}2$ với mọi $n\ge 1$.`,
+        steps: [
+          { claim: R`Với $n=1$, vế trái bằng $1$ và vế phải bằng $\frac{1\cdot 2}2=1$.`, why: R`Bước cơ sở bảo đảm quân domino đầu tiên đổ, nên phải kiểm tra trực tiếp chứ không suy ra.` },
+          { claim: R`Giả sử $1+\dots+k=\frac{k(k+1)}2$. Cộng thêm $k+1$ được $\frac{k(k+1)}2+(k+1)=\frac{(k+1)(k+2)}2$.`, why: R`Đặt nhân tử chung $k+1$ ta được đúng công thức với $n=k+1$, nên mệnh đề truyền từ $k$ sang $k+1$.` },
+        ],
+        ket: R`Theo nguyên lí quy nạp, công thức đúng với mọi $n\ge 1$.`,
+        checks: [{ expr: "summation(k,(k,1,n)) - n*(n+1)/2", expect: "0" }],
+      },
+      loi: "Bỏ bước cơ sở, hoặc trong bước quy nạp lại dùng chính điều cần chứng minh cho n bằng k cộng một.",
+      ungDung: "Chứng minh một thuật toán lặp luôn cho kết quả đúng, và kiểm tra công thức tính lãi hay tổng thanh toán qua nhiều kỳ.",
+      kyNang: "Lập luận từng bước nối tiếp nhau, tách rõ giả thiết và điều phải chứng minh.",
+      luyen: {
+        kind: "luyen",
+        prompt: R`Chứng minh $1+3+5+\dots+(2n-1)=n^2$ với mọi $n\ge 1$.`,
+        think: R`Kiểm tra $n=1$, rồi giả sử đúng với $n=k$ và cộng thêm số lẻ tiếp theo là $2k+1$.`,
+        answer: R`Công thức đúng với mọi $n\ge 1$ theo nguyên lí quy nạp.`,
+        steps: [
+          { claim: R`Với $n=1$, hai vế cùng bằng $1$.`, why: R`Tổng chỉ có một số hạng là $1$, và $1^2$ cũng bằng $1$, nên bước cơ sở đúng.` },
+          { claim: R`Giả sử tổng $k$ số lẻ đầu bằng $k^2$. Thêm $2k+1$ được $k^2+2k+1=(k+1)^2$.`, why: R`Số lẻ thứ $k+1$ là $2(k+1)-1=2k+1$, và tổng mới là một bình phương đúng như công thức đòi hỏi.` },
+        ],
+        checks: [{ expr: "summation(2*k-1,(k,1,n))", expect: "n**2" }],
+      },
+    },
+    {
+      name: "Lãi kép và gửi góp đều bằng cấp số nhân",
+      nhanDang: R`Một khoản tiền hoặc một đại lượng tăng theo cùng một tỉ lệ phần trăm mỗi kỳ, đề hỏi giá trị sau nhiều kỳ hoặc tổng của nhiều khoản góp.`,
+      phuongPhap: R`Tăng $r\%$ mỗi kỳ nghĩa là nhân với $q=1+r$. Một khoản $A$ sau $n$ kỳ thành $A q^n$. Góp đều $a$ ở đầu mỗi kỳ trong $n$ kỳ thì cuối kỳ thứ $n$ có $a(q+q^2+\dots+q^n)=aq\frac{q^n-1}{q-1}$, là tổng một cấp số nhân.`,
+      viDu: {
+        prompt: R`Gửi $100$ triệu đồng, lãi kép $6\%$ một năm. Sau $5$ năm có bao nhiêu tiền (làm tròn đến hàng chục nghìn)?`,
+        steps: [
+          { claim: R`Mỗi năm số tiền nhân với $q=1{,}06$, nên sau $5$ năm có $100\cdot 1{,}06^5$.`, why: R`Lãi năm sau tính trên cả gốc và lãi năm trước, nên số tiền là một cấp số nhân công bội $1{,}06$.` },
+          { claim: R`Tính ra $1{,}06^5\approx 1{,}33823$, nên số tiền khoảng $133{,}82$ triệu đồng.`, why: R`Nhân liên tiếp năm lần hoặc dùng máy tính, rồi làm tròn theo yêu cầu của đề bài.` },
+        ],
+        ket: R`Sau $5$ năm có khoảng $133{,}82$ triệu đồng.`,
+        checks: [{ expr: "floor(100*100*Rational(106,100)**5+Rational(1,2))", expect: "13382" }],
+      },
+      loi: "Cộng lãi theo kiểu lãi đơn, tức cộng 6 phần trăm của gốc ban đầu mỗi năm, thay vì nhân dồn.",
+      ungDung: "So sánh các gói tiết kiệm, ước lượng dân số hay số vi khuẩn tăng theo tỉ lệ, và hiểu vì sao bắt đầu tiết kiệm sớm có lợi.",
+      kyNang: "Nhận ra phép nhân lặp lại, và dùng công thức tổng cấp số nhân để tính nhanh thay vì cộng từng kỳ.",
+      luyen: {
+        kind: "luyen",
+        prompt: R`Đầu mỗi năm góp $10$ triệu đồng vào quỹ có lãi kép $5\%$ một năm. Cuối năm thứ $3$ quỹ có bao nhiêu (làm tròn đến hàng chục nghìn)?`,
+        think: R`Khoản góp đầu tiên sinh lãi $3$ năm, khoản thứ hai $2$ năm, khoản thứ ba $1$ năm. Cộng ba lũy thừa của $1{,}05$.`,
+        answer: R`Cuối năm thứ ba quỹ có khoảng $33{,}10$ triệu đồng.`,
+        steps: [
+          { claim: R`Tổng là $10(1{,}05+1{,}05^2+1{,}05^3)=10\cdot 1{,}05\cdot\frac{1{,}05^3-1}{0{,}05}$.`, why: R`Ba khoản sinh lãi số năm khác nhau, và các thừa số tạo thành cấp số nhân công bội $1{,}05$.` },
+          { claim: R`Tính được $10\cdot 3{,}310125=33{,}10125$, làm tròn $33{,}10$ triệu đồng.`, why: R`Cộng ba số $1{,}05$, $1{,}1025$ và $1{,}157625$ rồi nhân với $10$, sau đó làm tròn theo yêu cầu.` },
+        ],
+        checks: [{ expr: "floor(100*10*(Rational(105,100)+Rational(105,100)**2+Rational(105,100)**3)+Rational(1,2))", expect: "3310" }],
+      },
+    },
   ],
   sangTao: [
     {

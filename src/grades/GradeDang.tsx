@@ -40,6 +40,22 @@ export function DangView({ book }: { book: GradeBook }) {
           <summary>
             <b>{index + 1}.</b> <MathText text={say(dang.name)} />
           </summary>
+          {dang.easy ? (
+            <>
+              <h3>{t(lang, "Hiểu thật dễ", "In plain words")}</h3>
+              <p>
+                <MathText text={say(dang.easy)} />
+              </p>
+            </>
+          ) : null}
+          {dang.story ? (
+            <aside className="dang-story">
+              <h3>{t(lang, "Câu chuyện", "A story")}</h3>
+              <p>
+                <MathText text={say(dang.story)} />
+              </p>
+            </aside>
+          ) : null}
           <h3>{t(lang, "Nhận dạng", "How to recognise it")}</h3>
           <p>
             <MathText text={say(dang.spot)} />

@@ -70,7 +70,7 @@ export default defineConfig({
       manifest: {
         name: "Bàn Toán",
         short_name: "Bàn Toán",
-        description: "Không học thuộc công thức toán học, hãy hiểu nó. Toán lớp 1–12: kéo hình, làm bài, xem lời giải từng bước.",
+        description: "Không chỉ giải được bài toán, mà còn hiểu được Toán học. Toán lớp 1–12: kéo hình, làm bài, xem lời giải từng bước.",
         lang: "vi",
         start_url: "/",
         scope: "/",
@@ -85,7 +85,7 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ["**/*.{js,css,html,svg,png,webp,webmanifest,woff2}"],
-        globIgnores: ["**/404.html", "**/tesseract-core-*.js", "**/elk-worker.min-*.js"],
+        globIgnores: ["**/404.html", "**/tesseract-core-*.js", "**/elk-worker.min-*.js", "**/hinh-python/**"],
         // Use the actual dependency graph. A generated name such as es-*.js can be pdf-lib.
         manifestTransforms: [async (entries) => ({
           manifest: entries.filter(({ url }) => !onDemandFiles.has(url)),

@@ -1,7 +1,12 @@
 .concept-practice { font-size: 1rem; line-height: 1.55; overflow-wrap: anywhere; }
 .concept-practice button { min-height: 44px; font-weight: 600; color: var(--accent); background: none; border: 0; }
 .concept-practice .concept-toggle { display: inline-flex; align-items: center; gap: 7px; padding: 0 4px; font-size: .92rem; }
-.concept-toggle span { font-size: 1.2rem; }
+.concept-toggle > span:first-child { font-size: 1.2rem; }
+.concept-toggle .concept-score { padding: 1px 8px; border-radius: 12px; color: var(--ink-soft); background: var(--bg); font-size: .82rem; font-variant-numeric: tabular-nums; }
+.concept-toggle .concept-score[data-complete="true"] { color: var(--ok); background: var(--ok-soft); }
+.concept-picker { display: flex; flex-wrap: wrap; gap: 4px; padding: 3px; background: var(--bg); border-radius: 10px; }
+.concept-picker button { flex: 1 1 6rem; padding: 6px; border-radius: 8px; font-size: .92rem; color: var(--ink-soft); }
+.concept-picker [aria-pressed="true"] { color: var(--on-accent); background: var(--accent); }
 .concept-toggle:hover { text-decoration: underline; }
 .concept-task { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 12px; background: var(--plot-bg); border: 1px solid var(--line); border-radius: 12px; }
 .concept-task p { margin: 0; max-width: 100%; overflow-x: auto; }
