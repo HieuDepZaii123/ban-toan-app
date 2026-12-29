@@ -13,6 +13,7 @@ import {
 } from "../lib/backup.ts";
 import { applyDisplayPrefs } from "../lib/displayPrefs.ts";
 import { clearDeviceData } from "../lib/privacy.ts";
+import { setUsageOff, usageOff } from "../lib/usage.ts";
 import { reloadStoreFromDisk } from "../lib/store.ts";
 import { t } from "../lib/text.ts";
 import { PageFrame } from "../ui/PageFrame.tsx";
@@ -235,8 +236,8 @@ export function PolicyPage({ onReload = () => window.location.reload() }: { onRe
       <section className="policy" aria-labelledby="p-data">
         <h2 id="p-data">{t(lang, "1. Dữ liệu ở lại trên máy", "1. Data that stays on your device")}</h2>
         <p>{t(lang,
-          "Tiến độ, câu đã làm, ghi chú, lịch sử trò chuyện với trợ lý và mã gói được lưu trong bộ nhớ trình duyệt (localStorage) của máy này. Bàn Toán không có tài khoản và không dùng công cụ phân tích hay quảng cáo. Xóa dữ liệu trang web trong trình duyệt là xóa hết những thứ này.",
-          "Progress, answers, notes, tutor chat history and the plan key are kept in this browser's storage (localStorage). Bàn Toán has no accounts and uses no analytics or advertising tools. Clearing this site's data in the browser removes all of it.")}</p>
+          "Tiến độ, câu đã làm, ghi chú, lịch sử trò chuyện với trợ lý và mã gói được lưu trong bộ nhớ trình duyệt (localStorage) của máy này. Bàn Toán không có tài khoản, không dùng công cụ quảng cáo hay công cụ phân tích của bên thứ ba; số đếm lượt dùng ẩn danh ở mục 3 do chính máy chủ Bàn Toán giữ và tắt được. Xóa dữ liệu trang web trong trình duyệt là xóa hết những thứ này.",
+          "Progress, answers, notes, tutor chat history and the plan key are kept in this browser's storage (localStorage). Bàn Toán has no accounts and uses no advertising or third-party analytics tools; the anonymous usage counts in section 3 are kept by the Bàn Toán server itself and can be turned off. Clearing this site's data in the browser removes all of it.")}</p>
         <p>{t(lang,
           "Trên máy dùng chung, hãy xóa dữ liệu trang khi dùng xong nếu không muốn người khác thấy ghi chú hay mã gói.",
           "On a shared device, clear the site data when you finish if you do not want others to see your notes or plan key.")}</p>
@@ -351,6 +352,10 @@ export function PolicyPage({ onReload = () => window.location.reload() }: { onRe
           <li id="p-news">{t(lang,
             "Nhận tin qua email: chỉ khi bạn tự đánh dấu ô đồng ý ở ô đăng ký nhận tin, máy chủ mới lưu email, vai trò (phụ huynh, giáo viên hoặc người học từ 18 tuổi), trang bạn đăng ký, thời điểm và phiên bản lời đồng ý. Bàn Toán gửi một thư xác nhận và chỉ gửi tin sau khi bạn bấm Xác nhận trong thư đó; thư đi qua dịch vụ gửi email Resend, nơi xử lý địa chỉ email và nội dung thư để chuyển đi. Học sinh dưới 18 tuổi nhờ bố mẹ đăng ký bằng email của bố mẹ. Email chỉ dùng để Bàn Toán gửi tin của chính mình, không bán hay chia sẻ cho ai. Mỗi thư có link hủy; sau khi hủy, Bàn Toán ngừng gửi ngay. Muốn xóa hẳn email khỏi danh sách, hãy liên hệ theo mục 7.",
             "Email news: only when you tick the consent box in the signup form does the server store your email, role (parent, teacher or learner aged 18 or over), the page you signed up on, and the time and version of your consent. Bàn Toán sends one confirmation email and sends news only after you press Confirm in it; emails go through the Resend email service, which handles your address and the message to deliver it. Students under 18 ask a parent to sign up with the parent's email. Your email is used only for Bàn Toán's own news and is never sold or shared. Every email has an unsubscribe link, and Bàn Toán stops sending as soon as you use it. To have your email removed from the list entirely, use the contact in section 7.")}</li>
+          <li id="p-usage">{t(lang,
+            "Đếm lượt dùng ẩn danh: để biết tính năng nào được dùng và nên định giá các gói thế nào, trình duyệt gửi tới máy chủ Bàn Toán loại việc (mở trang nào, dùng thi thử, trợ lý, chấm bài hay Lớp học), gói và kỳ bạn xem hay bấm mua, cách trả bạn chọn, và câu trả lời nếu bạn tự chọn mức giá sẵn sàng trả. Kèm một mã ngẫu nhiên của tab, mất khi đóng tab. Không gửi tên, email, địa chỉ mạng, điểm, đáp án, chữ bạn gõ hay mã gói. Số liệu giữ tối đa 365 ngày, không bán hay chia sẻ cho ai. Trình duyệt bật Do Not Track hoặc Global Privacy Control thì không gửi gì.",
+            "Anonymous usage counts: to learn which features are used and how to price the plans, your browser sends the Bàn Toán server the kind of action (which page you open, whether you use mock exams, the tutor, marking or the Classroom), the plan and term you view or pick, the payment method you choose, and your answer if you choose a price you would pay. A random tab id comes with it and is lost when the tab closes. No name, email, network address, scores, answers, typed text or plan key is sent. The counts are kept for at most 365 days and are never sold or shared. Nothing is sent when the browser has Do Not Track or Global Privacy Control on.")}
+            {" "}<UsageSwitch /></li>
           <li>{t(lang,
             "Nhạc học: chỉ phát tệp được lưu trên chính máy chủ Bàn Toán, không tải dịch vụ video bên ngoài.",
             "Study music: only files hosted on the Bàn Toán server are played; no outside video service is loaded.")}</li>
@@ -468,5 +473,17 @@ export function PolicyPage({ onReload = () => window.location.reload() }: { onRe
         <p><A href="/nang-cap">{t(lang, "Về trang Nâng cấp", "Back to Upgrade")}</A></p>
       </section>
     </PageFrame>
+  );
+}
+
+/** Tắt hoặc bật đếm lượt dùng ẩn danh trên máy này (src/lib/usage.ts). */
+function UsageSwitch() {
+  const lang = useLang();
+  const [off, setOff] = useState(() => usageOff());
+  return (
+    <label className="policy-switch">
+      <input type="checkbox" checked={!off} onChange={(event) => { setUsageOff(!event.target.checked); setOff(usageOff()); }} />
+      {" "}{t(lang, "Gửi số đếm ẩn danh từ máy này", "Send anonymous counts from this device")}
+    </label>
   );
 }

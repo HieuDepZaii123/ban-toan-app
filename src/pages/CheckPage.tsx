@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { deviceId } from "../lib/device.ts";
+import { track } from "../lib/usage.ts";
 import { criteria, isCriterion, markingPrompts, type Criterion } from "../check/criteria.ts";
 import { A } from "../lib/route.tsx";
 import { t } from "../lib/text.ts";
@@ -45,6 +46,7 @@ export function CheckPage() {
 
   async function submit(): Promise<void> {
     if (!problem.trim() || steps.length === 0) return;
+    track({ event: "feature", feature: "check" });
     setBusy(true);
     setResult(null);
     const sent = steps.slice(0, MAX_STEPS);

@@ -132,6 +132,35 @@ export const MIGRATIONS: readonly (readonly string[])[] = [
     // nên mặc định 'plus': người đã mua giữ đúng quyền đã trả tiền.
     "ALTER TABLE orders ADD COLUMN IF NOT EXISTS tier TEXT NOT NULL DEFAULT 'plus'",
   ],
+  [
+    // Đo mức sử dụng và nhu cầu trả phí, ẩn danh (server/usage/usage.ts). Không có tên, email, địa chỉ mạng
+    // hay chữ người dùng gõ. RLS bật, không policy: khóa anon của Supabase không đọc, không ghi được;
+    // chỉ máy chủ ghi qua /api/usage. Hai view dùng security_invoker nên cũng theo RLS của bảng.
+    `CREATE TABLE IF NOT EXISTS usage_events (
+      id BIGSERIAL PRIMARY KEY,
+      at BIGINT NOT NULL,
+      day TEXT NOT NULL,
+      event TEXT NOT NULL,
+      path TEXT,
+      feature TEXT,
+      tier TEXT,
+      plan TEXT,
+      method TEXT,
+      amount INTEGER,
+      session TEXT,
+      lang TEXT
+    )`,
+    "CREATE INDEX IF NOT EXISTS usage_events_event_at ON usage_events (event, at)",
+    "CREATE INDEX IF NOT EXISTS usage_events_at ON usage_events (at)",
+    "ALTER TABLE usage_events ENABLE ROW LEVEL SECURITY",
+    `CREATE OR REPLACE VIEW usage_daily WITH (security_invoker = true) AS
+      SELECT day, event, COALESCE(path, feature, tier) AS what, COUNT(*) AS n, COUNT(DISTINCT session) AS sessions
+      FROM usage_events GROUP BY day, event, COALESCE(path, feature, tier)`,
+    `CREATE OR REPLACE VIEW usage_pay_interest WITH (security_invoker = true) AS
+      SELECT tier, event, plan, amount, COUNT(*) AS n, COUNT(DISTINCT session) AS sessions
+      FROM usage_events WHERE event IN ('plan_view', 'plan_pick', 'plan_interest', 'checkout', 'wtp')
+      GROUP BY tier, event, plan, amount`,
+  ],
 ];
 
 /** Khóa advisory riêng của app (số tùy chọn, cố định). */

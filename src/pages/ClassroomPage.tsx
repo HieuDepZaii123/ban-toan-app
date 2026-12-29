@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { track } from "../lib/usage.ts";
 import { assignmentLink, bankById, questionsFor } from "../classroom/bank.ts";
 import { decodeResult, findResultCodes, newAssignmentId, MAX_ITEMS, MAX_TITLE, type Assignment, type Result } from "../classroom/codec.ts";
 import {
@@ -66,7 +67,7 @@ export function ClassroomPage() {
         </p>
       </aside>
 
-      <NewAssignment onCreate={(item) => { update(addAssignment(book, item)); setOpen(item.id); }} />
+      <NewAssignment onCreate={(item) => { track({ event: "feature", feature: "classroom" }); update(addAssignment(book, item)); setOpen(item.id); }} />
 
       <section className="class-list" aria-labelledby="class-list">
         <h2 id="class-list">{t(lang, "Bài đã giao", "Your assignments")}</h2>
