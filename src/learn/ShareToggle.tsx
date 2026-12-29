@@ -17,8 +17,8 @@ export function ShareToggle({ compact = false }: { compact?: boolean }) {
       </label>
       <p className="lecture-note">
         {t(lang,
-          "Mặc định tắt. Khi bật, máy gửi mã kỹ năng, mã câu, đúng hay sai, mức thành thạo và số ngày từ lần làm trước, kèm một mã ngẫu nhiên của máy này. Không gửi tên, email, tài khoản, lớp hay chữ bạn gõ. Nếu bạn dưới 16 tuổi, hãy hỏi bố mẹ trước khi bật.",
-          "Off by default. When on, this device sends the skill and exercise ids, right or wrong, the mastery level and the days since your last try, with a random id for this device. No name, email, account, grade or typed text is sent. If you are under 16, ask a parent before turning it on.")}
+          "Mặc định tắt. Khi bật, máy gửi mã kỹ năng, mã câu, đúng hay sai, điểm luyện tập (chưa xác nhận vận dụng) và số ngày từ lần làm trước, kèm một mã ngẫu nhiên của máy này. Không gửi tên, email, tài khoản, lớp hay chữ bạn gõ. Nếu bạn dưới 16 tuổi, hãy hỏi bố mẹ trước khi bật.",
+          "Off by default. When on, this device sends the skill and exercise ids, right or wrong, the practice score (transfer not verified) and the days since your last try, with a random id for this device. No name, email, account, grade or typed text is sent. If you are under 16, ask a parent before turning it on.")}
         {blocked ? ` ${t(lang, "Trình duyệt đang bật Do Not Track hoặc Global Privacy Control nên không gửi gì.", "Your browser has Do Not Track or Global Privacy Control on, so nothing is sent.")}` : ""}
       </p>
       {!compact && learnerId() ? (

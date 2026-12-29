@@ -3,7 +3,7 @@ import { ChapterInsight } from "./ChapterInsight.tsx";
 import { Speak } from "../ui/Speak.tsx";
 import { ThinkView } from "./GradeThink.tsx";
 import { AskForm } from "./AskForm.tsx";
-import { recordLearn, guessFor, itemId } from "../learn/mastery.ts";
+import { recordLearn, guessFor, itemId, markLearnExposure } from "../learn/mastery.ts";
 import { applicationFor } from "../content/grades/applications.ts";
 import { realWorldFor } from "../content/grades/realWorld.ts";
 import { RealWorldCard } from "../ui/RealWorldCard.tsx";
@@ -418,17 +418,17 @@ function DrillBlock({ drill, lesson, index, correct, onCorrect, illustration }: 
       <Speak speech={speech} text={drill.prompt} />
       {illustration && <ApplicationFigure lesson={illustration} />}
       {drill.ask ? <AskForm ask={drill.ask} index={index} correct={correct} onCorrect={onCorrect} pitfall={lesson.pitfalls} onNote={setNote}
-        onFirstCheck={index < lesson.drills.length ? (ok) => { recordLearn({ s: lesson.id, i: itemId(lesson.id, index), ok, m: "l", g: guessFor(drill.ask!) }); } : undefined} /> :
+        onFirstCheck={index < lesson.drills.length ? (ok) => { recordLearn({ s: lesson.id, i: itemId(lesson.id, index), ok, m: "l", g: guessFor(drill.ask!), assisted: hints > 0 || open }); } : undefined} /> :
         <p className="lecture-note">{correct ? t(ui, "Đã tự đối chiếu", "Self-reviewed")
           : t(ui, "Thử giải rồi mở đáp án để tự đối chiếu.", "Try it first, then reveal the answer to check your work.")}</p>}
       {note ? <p role="status"><MathText text={note} /></p> : null}
       {hints < hintList.length ? (
-        <button type="button" className="text-btn" aria-expanded={hints > 0} onClick={() => setHints((value) => value + 1)}>
+        <button type="button" className="text-btn" aria-expanded={hints > 0} onClick={() => { if (index < lesson.drills.length && drill.ask) markLearnExposure(itemId(lesson.id, index)); setHints((value) => value + 1); }}>
           {t(ui, `Gợi ý ${hints + 1}`, `Hint ${hints + 1}`)}
         </button>
       ) : null}
       {hintList.slice(0, hints).map((hint) => <p key={hint} className="lecture-note">{t(ui, "Gợi ý:", "Hint:")} <MathText text={hint} /></p>)}
-      <button type="button" className="text-btn" aria-expanded={open} onClick={() => setOpen((value) => !value)}>
+      <button type="button" className="text-btn" aria-expanded={open} onClick={() => { if (!open && index < lesson.drills.length && drill.ask) markLearnExposure(itemId(lesson.id, index)); setOpen((value) => !value); }}>
         {open ? t(ui, "Ẩn đáp án", "Hide the answer") : t(ui, "Xem đáp án", "Show the answer")}
       </button>
       {open ? (

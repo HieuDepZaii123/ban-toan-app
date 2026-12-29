@@ -3,7 +3,8 @@ import { expect, test } from "vitest";
 import { renderAt } from "../test/render.tsx";
 import { AdaptivePage } from "./AdaptivePage.tsx";
 import { KnowledgeMapPage } from "./KnowledgeMapPage.tsx";
-import { learnLog, resetLearnForTest } from "./mastery.ts";
+import { learnLog, resetLearnForTest, skillStates } from "./mastery.ts";
+import fifth05 from "../content/grades/fifth/lop05.ts";
 import { RetryPage } from "./RetryPage.tsx";
 
 test("the map lists a grade's concepts with what each needs first", () => {
@@ -58,4 +59,30 @@ test("retry puts a missed exercise first and counts the retry", async () => {
   expect(learnLog()[2]).toMatchObject({ i: "cong-10#0", ok: true, m: "r" });
   fireEvent.click(screen.getByRole("button", { name: "Xong" }));
   expect(await screen.findByText("Hôm nay không còn câu nào đến hạn.")).toBeInTheDocument();
+});
+
+test("two correct checks do not label the skill as mastered", async () => {
+  resetLearnForTest([0, 1].map((index) => ({
+    s: "cong-10", i: `cong-10#${index}`, ok: true, t: 1_800_000_000_000 + index, m: "a" as const, g: 0.05,
+  })));
+  renderAt("/luyen-thich-ung?bai=cong-10", <AdaptivePage />);
+  expect(screen.getByText("Cần thêm bằng chứng")).toBeInTheDocument();
+  expect(screen.queryByText("Vững", { exact: true })).not.toBeInTheDocument();
+  expect(screen.getByText(/đúng 2 câu mới không trợ giúp/)).toBeInTheDocument();
+});
+
+test("a single-item bank remains retryable after the recent-history limit and never certifies mastery", async () => {
+  renderAt("/luyen-thich-ung?bai=lam-tron", <AdaptivePage />);
+  const { ask } = fifth05["lam-tron"]!;
+  if (ask?.kind !== "choice") throw new Error("Expected a single graded choice");
+  for (let i = 0; i < 5; i++) {
+    const radios = await screen.findAllByRole("radio", {}, { timeout: 8000 });
+    expect(radios[ask.correct]).not.toBeChecked();
+    fireEvent.click(radios[ask.correct]!);
+    fireEvent.click(screen.getByRole("button", { name: "Kiểm tra" }));
+    await waitFor(() => expect(learnLog()).toHaveLength(i + 1));
+    fireEvent.click(screen.getByRole("button", { name: "Câu tiếp" }));
+  }
+  expect(skillStates(learnLog()).get("lam-tron")?.freshRight).toBe(1);
+  expect(screen.getByText(/Đã hết câu chưa gặp/)).toBeInTheDocument();
 });
