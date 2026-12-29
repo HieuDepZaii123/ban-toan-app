@@ -63,6 +63,23 @@ a.study-card:hover { box-shadow: var(--shadow-raise); transform: translateY(-1px
 :root[data-motion="reduce"] a.study-card { transition: none; }
 :root[data-motion="reduce"] a.study-card:hover { transform: none; }
 
+/* Mục tiêu hôm nay trên tờ: một dòng mảnh (tên, số câu, thanh tiến độ), huy hiệu gấp lại bên dưới. */
+.daily-goal {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 6px 14px;
+  margin: 10px 0 16px; padding: 8px 14px;
+}
+.daily-goal .daily-head { display: contents; }
+.daily-goal .daily-head b { grid-column: 1; font-size: .92rem; }
+.daily-goal .daily-head span { grid-column: 2; justify-self: end; }
+.daily-goal .daily-track { grid-column: 1 / -1; margin: 0; height: 6px; }
+.daily-goal .daily-badges { grid-column: 1 / -1; }
+.daily-badges summary {
+  width: fit-content; cursor: pointer; color: var(--ink-soft); font-size: .84rem;
+  min-height: 32px; display: flex; align-items: center;
+}
+.daily-badges[open] summary { margin-bottom: 6px; }
+@media (pointer: coarse) { .daily-badges summary { min-height: var(--touch); } }
+
 @media print {
   :is(.today-card, .tool-card, .why-card, .review-card, .uni-card, .fz-card, .study-card) { box-shadow: none; }
 }

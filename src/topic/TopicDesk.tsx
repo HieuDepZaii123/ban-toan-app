@@ -210,7 +210,6 @@ export function TopicDesk({ id }: { id: string }) {
             <SimulationDesk id={topic.id}/>
           </Suspense>
         ) : <DailyGoal />}
-        {tab === "hoc" ? <TopicHandbookLinks topic={topic.id} /> : null}
         {tab === "hoc" && shareBad ? (
           <p className="note lab-share-note" role="status">
             {shareBad === "adjusted"
@@ -258,6 +257,7 @@ export function TopicDesk({ id }: { id: string }) {
               </Suspense>
             ) : null}
             <Guide topic={topic} />
+            <TopicHandbookLinks topic={topic.id} />
           </div>
         ) : null}
         {tab === "lam" ? (
