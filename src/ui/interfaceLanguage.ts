@@ -35,6 +35,10 @@ export function useInterfaceLanguage(): InterfaceLanguage {
 }
 
 const labels: Record<string, [string, string]> = {
+  // Câu định vị thương hiệu, tách hai nửa như trên trang chủ.
+  "Not just solving the problem,": ["Pas seulement résoudre le problème,", "問題が解けるだけでなく、"],
+  "but understanding mathematics.": ["mais comprendre les mathématiques.", "数学そのものが分かる。"],
+  "Not just solving the problem, but understanding mathematics.": ["Pas seulement résoudre le problème, mais comprendre les mathématiques.", "問題が解けるだけでなく、数学そのものが分かる。"],
   "Areas alongside maths.": ["Les sciences et les maths", "数学とつながる分野"],
   "From programming, data, physics, chemistry and biology to statistics, finance, accounting, everyday life and machine learning. Each area offers three levels of study, case studies, an applied project and study skills.": [
     "Explore la programmation, les données, la physique, la chimie, la biologie, les statistiques, la finance, la comptabilité, la vie quotidienne ou l’apprentissage automatique. Chaque domaine propose trois niveaux d’étude, des études de cas, un projet appliqué et des méthodes d’apprentissage.",
