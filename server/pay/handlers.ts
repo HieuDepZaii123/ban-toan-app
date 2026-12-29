@@ -19,6 +19,7 @@ import {
 } from "./crypto.ts";
 import { commissionOf, normalizeCode, sameReferrer, secretHash } from "./affiliate.ts";
 import { priceOf, type PayEnv, type PayMethod, type PlanId } from "./env.ts";
+import { TIER_IDS, TIERS, tierName, tierOf } from "../../src/premium/tiers.ts";
 import { createMomoPayment, ipnSignatureOk, readIpn } from "./momo.ts";
 import { CryptoAmountTaken, licenseHash, storeFor, type OrderRow, type PayStore } from "./store.ts";
 import { buildVietQr, emvName } from "./vietqr.ts";
@@ -91,6 +92,7 @@ function publicOrder(env: PayEnv, order: OrderRow, extras: Json = {}): Json {
   return {
     orderId: order.orderId,
     plan: order.plan,
+    tier: order.tier,
     method: order.method,
     amount: order.amount,
     status: order.status,
@@ -132,6 +134,16 @@ function plans(env: PayEnv): Response {
       { id: "month", amount: priceOf(env, "month"), days: 30 },
       { id: "year", amount: priceOf(env, "year"), days: 365 },
     ],
+    // Mọi gói, kể cả gói chưa mở bán (sellable: false) để trang Nâng cấp ghi «sắp có».
+    tiers: TIER_IDS.map((id) => ({
+      id,
+      name: tierName(id),
+      sellable: TIERS[id].sellable,
+      plans: [
+        { id: "month", amount: priceOf(env, "month", id), days: 30 },
+        { id: "year", amount: priceOf(env, "year", id), days: 365 },
+      ],
+    })),
     open: openMethods(env),
     bank: {
       sample: env.sampleBank,
@@ -164,6 +176,8 @@ async function create(request: Request, env: PayEnv, store: PayStore): Promise<R
   const method = methodOf(body.method);
   if (!EMAIL.test(email) || email.length > 120) return json(400, { error: "email" });
   if (!plan || !method) return json(400, { error: "plan" });
+  const tier = body.tier === undefined ? "plus" : tierOf(body.tier);
+  if (!tier || !TIERS[tier].sellable) return json(400, { error: "tier", message: "Gói này chưa mở bán. / This plan is not on sale yet." });
   if ((method === "wallet" || method === "qr") && !env.momoReady) return json(503, { error: "momo_not_configured" });
   // Người mua tự khai: từ 18 tuổi, hoặc 16–17 tuổi đã được cha mẹ đồng ý. Dưới 16 tuổi thì cha mẹ mua giúp.
   if (body.buyer !== "adult" && body.buyer !== "teen") {
@@ -182,7 +196,7 @@ async function create(request: Request, env: PayEnv, store: PayStore): Promise<R
   if (method === "crypto" && isCryptoChain(body.chain) && !open.crypto[body.chain]) {
     return json(503, { error: "crypto_not_configured", message: "Mạng này chưa có ví nhận thật. This network has no live receiving wallet yet." });
   }
-  const amount = priceOf(env, plan);
+  const amount = priceOf(env, plan, tier);
   const now = env.now();
   const referred = await acceptedRef(store, body, email, env.affiliateRateBps);
   const orderId = `BT${idPart(16)}`;
@@ -193,6 +207,7 @@ async function create(request: Request, env: PayEnv, store: PayStore): Promise<R
     requestId: `RQ${idPart(8)}`,
     email,
     plan,
+    tier,
     method,
     amount,
     transferCode: `BT${idPart(4).toUpperCase()}`,
@@ -249,7 +264,7 @@ async function create(request: Request, env: PayEnv, store: PayStore): Promise<R
       orderId: order.orderId,
       requestId: order.requestId,
       amount,
-      orderInfo: plan === "year" ? "Ban Toan Premium nam" : "Ban Toan Premium thang",
+      orderInfo: `Ban Toan ${tierName(order.tier)} ${plan === "year" ? "nam" : "thang"}`,
       method,
     });
     order.payUrl = session.payUrl;
@@ -331,7 +346,7 @@ async function status(request: Request, url: URL, env: PayEnv, store: PayStore):
     const order = await store.getByLicense(licenseHash(license));
     if (!order || order.status !== "paid" || order.paidAt === null) return json(200, { active: false });
     const until = order.paidAt + termMs(order.plan);
-    return json(200, { active: env.now() < until, premiumUntil: until, plan: order.plan });
+    return json(200, { active: env.now() < until, premiumUntil: until, plan: order.plan, tier: order.tier });
   }
   const ids = url.searchParams.getAll("orderId");
   const order = ids.length === 1 ? await ownedOrder(request, env, store, ids[0]!) : null;

@@ -67,6 +67,22 @@
       "destination": "/api/chat?do=blog"
     },
     {
+      "source": "/api/usage/summary",
+      "destination": "/api/chat?do=usage&view=summary"
+    },
+    {
+      "source": "/api/usage",
+      "destination": "/api/chat?do=usage"
+    },
+    {
+      "source": "/api/learn",
+      "destination": "/api/chat?do=learn"
+    },
+    {
+      "source": "/api/account",
+      "destination": "/api/chat?do=account"
+    },
+    {
       "source": "/api/board-lean",
       "destination": "/api/chat?do=board-lean"
     },
@@ -204,6 +220,10 @@
     },
     {
       "source": "/lam-bai",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/phieu",
       "destination": "/index.html"
     },
     {

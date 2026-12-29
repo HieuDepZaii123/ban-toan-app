@@ -303,7 +303,7 @@ export function paymentUri(spec: ChainSpec, address: string, display: string, sm
     const query = new URLSearchParams({
       amount: display,
       "spl-token": spec.contract,
-      label: "Ban Toan Premium",
+      label: "Ban Toan",
       message: orderId,
     });
     return `solana:${address}?${query.toString()}`;

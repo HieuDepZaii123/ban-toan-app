@@ -1,4 +1,5 @@
 import { demoReply, MODE_INSTRUCTIONS, TUTOR_INSTRUCTIONS, type TutorMode } from "./policy.ts";
+import type { TierId } from "../../src/premium/tiers.ts";
 import { tutorTopics } from "./topics.ts";
 import { createHash } from "node:crypto";
 import { normalizeMath } from "./format.ts";
@@ -23,6 +24,10 @@ export type ChatEnv = {
   mode: "live" | "demo";
   complete: (instructions: string, messages: ChatTurn[], image?: ChatImage) => Promise<string>;
   premium: (license: string) => Promise<boolean>;
+  /** Gói của mã (plus, pro, premium, teacher). Bỏ trống thì mọi mã trả phí dùng premiumDaily. */
+  tier?: (license: string) => Promise<TierId | null>;
+  /** Lượt hỏi mỗi ngày theo gói; gói không có ở đây dùng premiumDaily. */
+  tierDaily?: Partial<Record<TierId, number>>;
   quota: Quota;
   freeDaily: number;
   premiumDaily: number;
@@ -102,10 +107,10 @@ export async function handleChat(request: Request, env: ChatEnv): Promise<Respon
     return json(403, {
       error: "premium",
       message: image
-        ? "Gửi ảnh đề bài là tính năng Premium."
+        ? "Gửi ảnh đề bài là tính năng Plus."
         : mode === "solve"
-          ? "Lời giải đầy đủ là tính năng Premium. Bản miễn phí gợi ý từng bước."
-          : "Kiểm tra bài làm là tính năng Premium.",
+          ? "Lời giải đầy đủ là tính năng Plus. Bản miễn phí gợi ý từng bước."
+          : "Kiểm tra bài làm là tính năng Plus.",
       premium,
     });
   }
@@ -116,7 +121,8 @@ export async function handleChat(request: Request, env: ChatEnv): Promise<Respon
       premium,
     });
   }
-  const dailyLimit = premium ? env.premiumDaily : env.freeDaily;
+  const tier = premium && env.tier ? await env.tier(license) : null;
+  const dailyLimit = premium ? (tier && env.tierDaily?.[tier]) || env.premiumDaily : env.freeDaily;
   const device = typeof body.device === "string" && DEVICE_ID.test(body.device) ? body.device : "";
   // Count per learner, not per IP: a paid license has its own allowance, a free learner is counted per device.
   const who = premium
@@ -143,8 +149,8 @@ export async function handleChat(request: Request, env: ChatEnv): Promise<Respon
     return json(429, {
       error: "quota",
       message: premium
-        ? "Hết lượt Premium trong hôm nay. Mai mình học tiếp."
-        : "Hết lượt miễn phí hôm nay. Premium được hỏi nhiều hơn.",
+        ? "Hết lượt Plus trong hôm nay. Mai mình học tiếp."
+        : "Hết lượt miễn phí hôm nay. Plus được hỏi nhiều hơn.",
       premium,
       limit: dailyLimit,
       remaining: 0,

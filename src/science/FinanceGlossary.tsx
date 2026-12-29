@@ -145,7 +145,7 @@ export function FinanceGlossary() {
               <div key={vn} style={{marginBottom:"1rem"}}>
                 <dt><strong>{vi ? vn : en}</strong> · {vi ? en : vn}</dt>
                 <dd style={{margin:"0.25rem 0"}}>{vi ? meaning : translation}
-                  <ConceptPractice name={vi ? vn : en} exercise={bank?.[vn]} />
+                  <ConceptPractice name={vi ? vn : en} exercises={bank?.[vn]} />
                 </dd>
               </div>
             ))}

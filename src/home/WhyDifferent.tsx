@@ -55,8 +55,8 @@ const REASONS: { id: string; noVi: string; noEn: string; yesVi: string; yesEn: s
     id: "tro-ly",
     noVi: "Không chép lời giải,", noEn: "Don't copy a solution.",
     yesVi: "hãy tự tìm chỗ mình sai.", yesEn: "Find where you went wrong.",
-    bodyVi: "Trợ lý chỉ trả lời câu hỏi về toán. Bản miễn phí gợi ý từng bước; lời giải đầy đủ có trong Premium. Máy tự tính trước các con số chính, như nghiệm của phương trình, để AI không tính nhầm. Gửi bài làm, máy chấm chỉ ra bước sai đầu tiên.",
-    bodyEn: "The tutor only answers maths questions. The free version gives hints step by step; full solutions come with Premium. The computer works out key numbers first, such as the roots of an equation, so the AI does not get them wrong. Send your working and the marker points to the first wrong step.",
+    bodyVi: "Trợ lý chỉ trả lời câu hỏi về toán. Bản miễn phí gợi ý từng bước; lời giải đầy đủ có trong Plus. Máy tự tính trước các con số chính, như nghiệm của phương trình, để AI không tính nhầm. Gửi bài làm, máy chấm chỉ ra bước sai đầu tiên.",
+    bodyEn: "The tutor only answers maths questions. The free version gives hints step by step; full solutions come with Plus. The computer works out key numbers first, such as the roots of an equation, so the AI does not get them wrong. Send your working and the marker points to the first wrong step.",
   },
 ];
 
@@ -155,8 +155,8 @@ const BENEFITS: { id: string; vi: string; en: string; aimVi: string; aimEn: stri
       // /nang-cap
       {
         vi: "Tốn ít tiền.", en: "Costs little.",
-        howVi: "Toàn bộ bài học và luyện tập miễn phí. Premium chỉ cần cho đề thi không giới hạn, ôn lỗi theo lịch và trợ lý sâu hơn.",
-        howEn: "All lessons and practice are free. Premium is only for unlimited papers, scheduled review and a deeper tutor.",
+        howVi: "Toàn bộ bài học và luyện tập miễn phí. Plus chỉ cần cho đề thi không giới hạn, ôn lỗi theo lịch và trợ lý sâu hơn.",
+        howEn: "All lessons and practice are free. Plus is only for unlimited papers, scheduled review and a deeper tutor.",
       },
       // /phu-huynh, /bao-cao
       {

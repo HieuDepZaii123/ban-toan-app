@@ -3,10 +3,11 @@
  * Marking (/api/chat?do=check): the student sends the problem and their own lines of working; we find the first wrong step.
  *
  * Free learners get a few markings a week so the checker can prove itself before anyone pays;
- * Premium gets a daily allowance. In parent mode the reply never carries the corrected step, only a hint,
+ * Plus gets a daily allowance. In parent mode the reply never carries the corrected step, only a hint,
  * and that is enforced here, not left to the model.
  */
 import { createHash } from "node:crypto";
+import type { TierId } from "../../src/premium/tiers.ts";
 import { clientIp, type ChatEnv } from "./handlers.ts";
 import { firstWrongStep } from "../../src/check/arith.ts";
 import { isCriterion, markingPrompts, type Criterion } from "../../src/check/criteria.ts";
@@ -21,8 +22,10 @@ const DEVICE_ID = /^[A-Za-z0-9-]{8,64}$/;
 export type CheckEnv = ChatEnv & {
   /** Free markings per learner per 7 days. */
   freeChecksWeekly: number;
-  /** Premium markings per licence per day. */
+  /** Plus markings per licence per day. */
   premiumChecksDaily: number;
+  /** Lượt chấm mỗi ngày theo gói; gói không có ở đây dùng premiumChecksDaily. */
+  tierChecksDaily?: Partial<Record<TierId, number>>;
 };
 
 type CheckVerdict = "ok" | "wrong" | "unclear";
@@ -153,7 +156,8 @@ export async function handleCheck(request: Request, env: CheckEnv): Promise<Resp
   const who = premium
     ? `lic:${createHash("sha256").update(license).digest("hex").slice(0, 32)}`
     : device ? `dev:${device}` : `ip:${ip}`;
-  const limit = premium ? env.premiumChecksDaily : env.freeChecksWeekly;
+  const tier = premium && env.tier ? await env.tier(license) : null;
+  const limit = premium ? (tier && env.tierChecksDaily?.[tier]) || env.premiumChecksDaily : env.freeChecksWeekly;
   const windowMs = premium ? DAY_MS : WEEK_MS;
   const period = premium ? "day" : "week";
 
@@ -175,8 +179,8 @@ export async function handleCheck(request: Request, env: CheckEnv): Promise<Resp
     return reply(429, {
       error: "quota",
       message: premium
-        ? "Hết lượt chấm Premium hôm nay. Mai chấm tiếp."
-        : `Bạn đã dùng ${limit} lượt chấm miễn phí của tuần này. Premium chấm không giới hạn trong ngày.`,
+        ? "Hết lượt chấm Plus hôm nay. Mai chấm tiếp."
+        : `Bạn đã dùng ${limit} lượt chấm miễn phí của tuần này. Plus chấm không giới hạn trong ngày.`,
       premium,
       limit,
       period,

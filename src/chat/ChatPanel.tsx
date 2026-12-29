@@ -15,6 +15,7 @@ import { parentModeOn, useParentMode } from "../parent/parentMode.ts";
 import { canUseCamera, thumbnail } from "./photo.ts";
 import { PhotoStudio, type StudioStart } from "./PhotoStudio.tsx";
 import { usePremium } from "../premium/license.ts";
+import { track } from "../lib/usage.ts";
 import { appliedExamples } from "./appliedExamples.ts";
 import { TOPIC_QUICK, topicById } from "./tutorCopy.ts";
 import { useSlice } from "../lib/store.ts";
@@ -316,6 +317,7 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
     }
     const next = [...shareableTurns(turns), { role: "user" as const, content }].slice(-12);
     const sentMode: TutorMode = text === undefined ? tutorMode : "hint";
+    track({ event: "feature", feature: attached ? "photo" : sentMode === "hint" ? "tutor" : "tutor-full", tier: premiumState.kind === "active" ? premiumState.tier : "free" });
     const label = attached ? t(lang, "(kèm ảnh) ", "(photo attached) ") : "";
     const asked: Turn = { role: "user", content: label + content };
     setTurns([...turns, asked].slice(-12));
@@ -399,11 +401,11 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
   const outOfQuestions = known && meta.remaining === 0 && !meta.premium;
   const quota = known
     ? meta.premium
-      ? t(lang, `Premium: còn ${meta.remaining} câu hỏi hôm nay.`, `Premium: ${meta.remaining} questions left today.`)
+      ? t(lang, `Plus: còn ${meta.remaining} câu hỏi hôm nay.`, `Plus: ${meta.remaining} questions left today.`)
       : outOfQuestions
-        ? t(lang, "Hết 8 câu hỏi miễn phí hôm nay. Mai hỏi tiếp, hoặc Premium được 40 câu mỗi ngày.", "Your 8 free questions for today are used. Come back tomorrow, or Premium gives 40 a day.")
+        ? t(lang, "Hết 8 câu hỏi miễn phí hôm nay. Mai hỏi tiếp, hoặc Plus được 40 câu mỗi ngày.", "Your 8 free questions for today are used. Come back tomorrow, or Plus gives 40 a day.")
         : t(lang, `Còn ${meta.remaining} câu hỏi miễn phí hôm nay.`, `${meta.remaining} free questions left today.`)
-    : t(lang, "8 câu hỏi miễn phí mỗi ngày, Premium 40.", "8 free questions a day, Premium 40.");
+    : t(lang, "8 câu hỏi miễn phí mỗi ngày, Plus 40.", "8 free questions a day, Plus 40.");
 
   return (
     <section
@@ -434,7 +436,7 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
       {offline ? <p className="chat-quota">{t(lang, "Gia sư trên máy · Văn bản và ảnh in · Không gửi câu hỏi ra ngoài", "On-device tutor · Text and printed images · Questions stay here")}</p> : <p className="chat-quota">
         {quota}{" "}
         {mock || url.trim() ? <span>{t(lang, `Mẫu trên máy: còn ${localLeft}/${LOCAL_LIMIT}.`, `On this device: ${localLeft}/${LOCAL_LIMIT} left.`)} </span> : null}
-        {meta.premium ? null : <A href="/nang-cap" className={outOfQuestions ? "pay-btn" : undefined}>{outOfQuestions ? t(lang, "Xem Premium", "See Premium") : t(lang, "Nâng cấp", "Upgrade")}</A>}
+        {meta.premium ? null : <A href="/nang-cap" className={outOfQuestions ? "pay-btn" : undefined}>{outOfQuestions ? t(lang, "Xem Plus", "See Plus") : t(lang, "Nâng cấp", "Upgrade")}</A>}
       </p>}
       {studying ? <p className="chat-context">{t(lang, `Đang học: ${studying.title}`, `Studying: ${studying.title}`)}</p> : null}
       <details className="chat-learning">
@@ -529,8 +531,8 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
         {note ? <p className="chat-note" role="status">{note}</p> : null}
         {premiumAsk ? (
           <p className="chat-note" role="status">
-            {t(lang, "Lời giải đầy đủ, kiểm tra bài làm và ảnh đề là Premium. ", "Full solutions, checking work and problem photos are Premium. ")}
-            <A href="/nang-cap">{t(lang, "Xem Premium", "See Premium")}</A>
+            {t(lang, "Lời giải đầy đủ, kiểm tra bài làm và ảnh đề là Plus. ", "Full solutions, checking work and problem photos are Plus. ")}
+            <A href="/nang-cap">{t(lang, "Xem Plus", "See Plus")}</A>
           </p>
         ) : null}
       </div>
@@ -579,7 +581,7 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
             {label}
             {id === "solve" && parentOn
               ? <span className="chat-lock"> · {t(lang, "khóa", "locked")}</span>
-              : id !== "hint" && !isPremium ? <span className="chat-lock"> · Premium</span> : null}
+              : id !== "hint" && !isPremium ? <span className="chat-lock"> · Plus</span> : null}
           </button>
         ))}
       </div>
@@ -642,7 +644,7 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
           type="button"
           className="text-btn chat-photo-btn"
           disabled={busy}
-          title={offline || isPremium ? t(lang, "Chụp ảnh đề bài bằng máy ảnh", "Take a photo of the problem with the camera") : t(lang, "Chụp ảnh đề bài (Premium)", "Photo of a problem (Premium)")}
+          title={offline || isPremium ? t(lang, "Chụp ảnh đề bài bằng máy ảnh", "Take a photo of the problem with the camera") : t(lang, "Chụp ảnh đề bài (Plus)", "Photo of a problem (Plus)")}
           onClick={openCamera}
         >
           <CameraIcon /> {t(lang, "Chụp ảnh", "Take photo")}
@@ -651,12 +653,12 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
           type="button"
           className="text-btn chat-photo-btn"
           disabled={busy}
-          title={offline || isPremium ? t(lang, "Chọn ảnh đề bài có sẵn", "Choose a saved photo of the problem") : t(lang, "Ảnh đề bài (Premium)", "Photo of a problem (Premium)")}
+          title={offline || isPremium ? t(lang, "Chọn ảnh đề bài có sẵn", "Choose a saved photo of the problem") : t(lang, "Ảnh đề bài (Plus)", "Photo of a problem (Plus)")}
           onClick={() => (offline || isPremium ? picker.current?.click() : premiumOnly())}
         >
           {t(lang, "Chọn ảnh", "Choose photo")}
         </button>
-        {offline || isPremium ? null : <span className="chat-lock">Premium</span>}
+        {offline || isPremium ? null : <span className="chat-lock">Plus</span>}
         <small className="chat-photo-hint">{t(lang, "hoặc dán (Ctrl+V), kéo ảnh vào đây", "or paste (Ctrl+V) or drop a picture here")}</small>
       </div>}
       {photo && !offline && tutorMode==="solve" && <small>{t(lang,"Đọc ảnh và gửi đề đã xác nhận dùng hai lượt hỏi.","Reading the photo and sending the checked text use two requests.")}</small>}

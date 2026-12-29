@@ -42,7 +42,7 @@ assert(
 );
 assert(
   paymentUri(sol, SAMPLE_SOL_ADDRESS, quoted.display, quoted.units6, "BT1")
-    === `solana:${SAMPLE_SOL_ADDRESS}?amount=1.961234&spl-token=${sol.contract}&label=Ban+Toan+Premium&message=BT1`,
+    === `solana:${SAMPLE_SOL_ADDRESS}?amount=1.961234&spl-token=${sol.contract}&label=Ban+Toan&message=BT1`,
   "Solana Pay URI",
 );
 const tronUri = paymentUri(tron, SAMPLE_TRON_ADDRESS, quoted.display, quoted.units6, "BT1");

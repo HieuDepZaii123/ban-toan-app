@@ -12,6 +12,7 @@ import { loadKnowledge } from "../src/content/knowledge/index.ts";
 import { methodsData } from "../src/methods/catalog.ts";
 import { hocLech } from "../src/hoclech/catalog.ts";
 import { sciences } from "../src/science/catalog.ts";
+import { COMPETENCIES, itemsFor } from "../src/content/nangLuc/index.ts";
 import { renderSeoHead, resolveSeoSiteUrl, SITE_DESCRIPTION, SITE_TITLE } from "./seo-meta.ts";
 import { staticPolicy } from "./build/scriptPolicy.ts";
 import { ABOUT_FAQ } from "../src/content/about/aboutFaq.ts";
@@ -421,14 +422,43 @@ for (const en of [false, true]) {
   });
 }
 
+// Tám năng lực tư duy: trang chính và một trang cho mỗi năng lực, hai bản Việt và Anh.
+for (const en of [false, true]) {
+  const root = en ? "/en/nang-luc" : "/nang-luc";
+  const hubTitle = en ? "Eight mathematical thinking skills" : "Tám năng lực tư duy toán học";
+  const hubLead = en
+    ? "Logical, critical and abstract thinking, generalisation, counterexamples, proof, modelling real problems and comparing methods, each with a worked example and practice for grades 1–12."
+    : "Tư duy logic, phản biện, trừu tượng, khái quát hóa, tìm phản ví dụ, chứng minh, mô hình hóa thực tế và so sánh cách giải, mỗi năng lực có ví dụ mẫu và bài luyện lớp 1–12.";
+  addPage({
+    path: root, interactive: true, title: hubTitle + " · Bàn Toán", description: hubLead,
+    body: `<article>${breadcrumb(root, hubTitle, en)}<h1>${escapeHtml(hubTitle)}</h1>${paragraph(hubLead)}${linkList(COMPETENCIES.map((c) => ({ href: `${root}/${c.id}`, label: en ? c.name.en : c.name.vi })))}</article>`,
+    structuredData: [learningResource(hubTitle, root, hubLead, "Practice", en ? "en" : "vi"), breadcrumbData(root, hubTitle)],
+  });
+  for (const c of COMPETENCIES) {
+    const path = `${root}/${c.id}`;
+    const title = en ? c.name.en : c.name.vi;
+    const lead = en ? c.what.en : c.what.vi;
+    const items = itemsFor(c.id).map((item) => (en ? item.title.en : item.title.vi));
+    addPage({
+      path, interactive: true, title: `${title} · Bàn Toán`, description: lead,
+      body: `<article>${breadcrumb(path, title, en)}<h1>${escapeHtml(title)}</h1>${paragraph(lead)}${paragraph(en ? c.why.en : c.why.vi)}${list(items)}</article>`,
+      structuredData: [learningResource(title, path, lead, "Practice", en ? "en" : "vi"), breadcrumbData(path, title)],
+    });
+  }
+}
+
 // Trang SPA tĩnh: metadata riêng cho mỗi route, không index trang tìm kiếm.
 const spaPages: Array<{ path: string; title: string; description: string; noindex?: boolean }> = [
   { path: "/nang-cap", title: "Nâng cấp Premium · Bàn Toán", description: "Gói Premium mở toàn bộ tài liệu, tệp tải về và tính năng học tập trên Bàn Toán." },
   { path: "/chinh-sach", title: "Chính sách · Bàn Toán", description: "Chính sách bảo mật, hoàn tiền và yêu cầu dữ liệu cá nhân của Bàn Toán." },
+  { path: "/de-thi", title: "Đề thi Toán theo lớp và chủ đề · Bàn Toán", description: "Đề kiểm tra giữa kì, cuối kì và đề từng chương cho lớp 1–12, đề theo chủ đề THPT và đại học, mỗi đề ba mã đề, chấm ngay, có lời giải và in được, miễn phí." },
   { path: "/thi-thu", title: "Thi thử Toán · Bàn Toán", description: "Làm bài thi thử Toán theo lớp, tự chấm điểm và xem lời giải từng bước." },
   { path: "/cham-bai", title: "Chấm bài Toán · Bàn Toán", description: "Gửi bài làm để nhận nhận xét, điểm và gợi ý cải thiện từ Bàn Toán." },
   { path: "/phu-huynh", title: "Phòng phụ huynh · Bàn Toán", description: "Theo dõi tiến độ học tập của con, đóng học phí và quản lý gói Premium." },
   { path: "/bao-cao", title: "Báo cáo học tập · Bàn Toán", description: "Xem báo cáo chi tiết về kết quả học tập, thời gian và điểm số từng chuyên đề." },
+  { path: "/ban-do-kien-thuc", title: "Bản đồ kiến thức Toán lớp 1–12 · Bàn Toán", description: "162 khái niệm và 521 kỹ năng Toán lớp 1–12 nối với nhau bằng quan hệ cần trước: thấy mình hổng ở đâu, luyện thích ứng theo mức thành thạo và làm lại bài đã làm." },
+  { path: "/luyen-thich-ung", title: "Luyện thích ứng theo mức thành thạo · Bàn Toán", description: "Câu dễ hay khó tùy bạn đang ở đâu; làm sai liền ở bài khó thì quay về đúng phần còn hổng, luyện cho chắc rồi trở lại. Miễn phí, chạy cả khi không có mạng." },
+  { path: "/lam-lai", title: "Làm lại bài đã làm · Bàn Toán", description: "Câu sai làm lại ngay, câu đúng quay lại sau 1, 3, 7, 14 và 30 ngày để nhớ lâu." },
   { path: "/on-loi-sai", title: "Góp ý và báo lỗi · Bàn Toán", description: "Gửi phản hồi, báo lỗi hoặc đề xuất cải thiện cho Bàn Toán." },
   { path: "/so-cong-thuc", title: "Sổ công thức Toán · Bàn Toán", description: "Tổng hợp công thức Toán lớp 1–12: đại số, hình học, xác suất, thống kê, hàm số và dữ liệu." },
   { path: "/danh-gia", title: "Đánh giá kiến thức · Bàn Toán", description: "Làm bài đánh giá ngắn để kiểm tra kiến thức và nhận lộ trình học tập phù hợp." },
@@ -443,12 +473,13 @@ const spaPages: Array<{ path: string; title: string; description: string; noinde
   { path: "/sang-tao", title: "Xưởng sáng tạo · Bàn Toán", description: "Tự làm ra thứ của mình bằng toán: vẽ hoa văn từ công thức, tìm nhiều cách tạo một số, tìm hết đáp án của bài nhiều nghiệm và tự ra câu đố gửi bạn bè." },
   { path: "/lop-hoc", title: "Giao bài · Bàn Toán", description: "Giáo viên soạn bài luyện lớp 1–12, gửi đường dẫn cho học sinh và nhận mã kết quả để xem bảng điểm, không cần tài khoản." },
   { path: "/lam-bai", title: "Làm bài · Bàn Toán", description: "Làm bài thầy cô giao trên Bàn Toán và gửi lại mã kết quả.", noindex: true },
+  { path: "/phieu", title: "Phiếu bài tập · Bàn Toán", description: "Mở bài giảng, phiếu bài tập và mô phỏng thầy cô tự soạn trên Bàn Toán.", noindex: true },
   { path: "/so-loi", title: "Tổ chức sai lầm · Bàn Toán", description: "Xem và phân loại các lỗi hay gặp khi học Toán, với cách khắc phục từng loại." },
   { path: "/gioi-thieu-ban-be", title: "Giới thiệu bạn bè · Bàn Toán", description: "Chia sẻ link giới thiệu Bàn Toán; hoa hồng ghi khi bạn bè trả Premium và được duyệt chi.", noindex: true },
   { path: "/blog", title: "Blog · Bàn Toán", description: "Đọc bài viết, chia sẻ cách giải và trò chuyện về toán học cùng cộng đồng." },
   { path: "/en/blog", title: "Blog · Bàn Toán", description: "Read, share and discuss mathematical ideas with fellow learners." },
   { path: "/nghien-cuu", title: "Nghiên cứu Toán · Bàn Toán", description: "Các bài nghiên cứu, mở rộng và ý tưởng toán học cao cấp trên Bàn Toán." },
-  { path: "/soan-tai-lieu", title: "Soạn tài liệu · Bàn Toán", description: "Tạo tài liệu học tập tùy chỉnh theo lớp và chuyên đề trên Bàn Toán." },
+  { path: "/soan-tai-lieu", title: "Soạn tài liệu · Bàn Toán", description: "Soạn văn bản in, bài giảng, phiếu bài tập tự chấm và mô phỏng kéo thả, rồi in, chia sẻ hoặc giao cho lớp trên Bàn Toán." },
   { path: "/may-tinh", title: "Máy tính Toán · Bàn Toán", description: "Công cụ tính toán hỗ trợ giải phương trình, hàm số và hình học trên Bàn Toán." },
   { path: "/bao-cao-ca-nhan", title: "Báo cáo cá nhân · Bàn Toán", description: "Báo cáo tiến độ học tập cá nhân, điểm số và thời gian dành cho từng chuyên đề." },
 ];
@@ -513,6 +544,20 @@ for (const grade of GRADES) {
     description: `Bài tập thể hình Toán lớp ${grade}, tự động chấm điểm và giải thích lỗi từng bước.`,
     body: `<article>${breadcrumb(path, `Lớp ${grade}`)}<h1>Luyện tập Toán lớp ${grade}</h1>${paragraph(`Bài tập thể hình Toán lớp ${grade}, tự động chấm điểm và giải thích lỗi từng bước.`)}<p><a href="/kien-thuc/${grade}">Xem kiến thức lớp ${grade}</a> · <a href="/luyen">Xem mọi bài tập luyện</a></p></article>`,
     structuredData: [learningResource(`Luyện tập Toán lớp ${grade}`, path, `Bài tập thể hình Toán lớp ${grade}`, "Quiz"), breadcrumbData(path, `Lớp ${grade}`)],
+  });
+}
+
+// Thư viện đề thi theo lớp: /de-thi/lop-:grade
+for (const grade of GRADES) {
+  const path = `/de-thi/lop-${grade}`;
+  const lead = `Đề kiểm tra giữa học kì, cuối học kì và đề kiểm tra từng chương môn Toán lớp ${grade}${grade >= 10 ? " theo cấu trúc đề thi từ 2025" : ""}, ba mã đề mỗi đề, chấm ngay, có lời giải và in được.`;
+  addPage({
+    path,
+    interactive: true,
+    title: `Đề thi Toán lớp ${grade} · Bàn Toán`,
+    description: lead,
+    body: `<article>${breadcrumb(path, `Đề thi lớp ${grade}`)}<h1>Đề thi Toán lớp ${grade}</h1>${paragraph(lead)}<p><a href="/de-thi">Mọi đề thi</a> · <a href="/kien-thuc/${grade}">Kiến thức lớp ${grade}</a></p></article>`,
+    structuredData: [learningResource(`Đề thi Toán lớp ${grade}`, path, lead, "Quiz"), breadcrumbData(path, `Đề thi lớp ${grade}`)],
   });
 }
 
@@ -609,7 +654,7 @@ const englishGradeIndex = "/en/kien-thuc";
 addPage({
   path: englishRoot,
   title: "Bàn Toán — Math grades 1–12, topics and step-by-step solutions",
-  description: "Learn mathematics by understanding it. Lessons for grades 1–12 with worked examples, interactive figures, practice and step-by-step solutions.",
+  description: "Not just solving the problem, but understanding mathematics. Lessons for grades 1–12 with worked examples, interactive figures, practice and step-by-step solutions.",
   body: `<article><h1>Learn math with Bàn Toán</h1>${enParagraph("Bàn Toán is a living desk for mathematics from grade 1 to grade 12: read a lesson, move the figures, practise, and read step-by-step solutions on the same page.")}<h2>Mathematics by grade</h2>${linkList(GRADES.map((grade) => ({ href: `${englishGradeIndex}/${grade}`, label: `Grade ${grade}` })))}<h2>Upper-secondary topics</h2>${linkList(topics.filter((topic) => topic.status === "ready").map((topic) => ({ href: `/en/t/${topic.id}`, label: topic.titleEn })))}<h2>Applications</h2><p><a href="/en/khoa-hoc">Applied mathematics in science</a></p><h2>Solving methods</h2><p><a href="${englishMethods}">Solving methods in English</a></p>${storyPreview("en")}</article>`,
   structuredData: [{
     "@context": "https://schema.org",
@@ -744,7 +789,7 @@ const urlXml = (page: SeoPage): string => {
   const loc = escapeHtml(new URL(page.path, siteUrl).href);
   const path = routePath(page.path);
   const isHome = path === "/";
-  const isTopicOrLesson = path.startsWith("/khoa-hoc/") || path.startsWith("/t/") || path.startsWith("/kien-thuc/") || path.startsWith("/phuong-phap/") || path.startsWith("/tai-lieu/") || path.startsWith("/luyen-lop/");
+  const isTopicOrLesson = path.startsWith("/khoa-hoc/") || path.startsWith("/t/") || path.startsWith("/kien-thuc/") || path.startsWith("/phuong-phap/") || path.startsWith("/tai-lieu/") || path.startsWith("/luyen-lop/") || path.startsWith("/de-thi/");
   const priority = isHome ? "1.0" : isTopicOrLesson ? "0.8" : "0.6";
   const changefreq = isHome || isTopicOrLesson ? "weekly" : "monthly";
   return `  <url><loc>${loc}</loc><changefreq>${changefreq}</changefreq><priority>${priority}</priority></url>`;

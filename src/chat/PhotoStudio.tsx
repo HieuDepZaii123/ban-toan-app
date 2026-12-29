@@ -141,8 +141,12 @@ function CameraStage(props: CameraProps) {
   const [active, setActive] = useState(() => !document.hidden);
 
   useEffect(() => {
-    const visibility = () => setActive(!document.hidden);
-    const hide = () => setActive(false);
+    const hide = () => {
+      setActive(false);
+      // Remount even when hide and resume are batched in one React update.
+      setAttempt((n) => n + 1);
+    };
+    const visibility = () => { if (document.hidden) hide(); else setActive(true); };
     document.addEventListener("visibilitychange", visibility);
     window.addEventListener("pagehide", hide);
     window.addEventListener("pageshow", visibility);
@@ -183,17 +187,37 @@ function CameraSession({ onShot, onLibrary, onClose, request, onSwitch, onRetry 
   const [notice, setNotice] = useState("");
   const [flash, setFlash] = useState(false);
   const shotTimer = useRef<number | null>(null);
+  const releaseCamera = useRef<(() => void) | null>(null);
   const view = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ width: 0, height: 0 });
   const frame = useFit(view, size.width, size.height, 0);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const videoEl = video.current;
     if (failed || !videoEl) return;
     const devices = navigator.mediaDevices;
     let live = true;
     let media: MediaStream | null = null;
     const ended = () => { if (live) setFailure("ended"); };
+    // Stop synchronously on page suspension, not after React commits.
+    const release = () => {
+      if (!live) return;
+      live = false;
+      const current = media;
+      media = null;
+      current?.getVideoTracks()[0]?.removeEventListener?.("ended", ended);
+      if (videoEl.srcObject === current) videoEl.srcObject = null;
+      current?.getTracks().forEach((item) => item.stop());
+    };
+    const cancelShot = () => {
+      if (shotTimer.current !== null) window.clearTimeout(shotTimer.current);
+      shotTimer.current = null;
+    };
+    const suspend = () => { cancelShot(); release(); };
+    const visibility = () => { if (document.hidden) suspend(); };
+    releaseCamera.current = release;
+    document.addEventListener("visibilitychange", visibility);
+    window.addEventListener("pagehide", suspend);
     void Promise.resolve().then(async () => {
       if (!live) return;
       const stream = await devices.getUserMedia({
@@ -227,11 +251,11 @@ function CameraSession({ onShot, onLibrary, onClose, request, onSwitch, onRetry 
       setFailure(!media && (name === "NotAllowedError" || name === "SecurityError") ? "denied" : "none");
     });
     return () => {
-      live = false;
-      if (shotTimer.current !== null) window.clearTimeout(shotTimer.current);
-      media?.getVideoTracks()[0]?.removeEventListener?.("ended", ended);
-      if (videoEl.srcObject === media) videoEl.srcObject = null;
-      media?.getTracks().forEach((item) => item.stop());
+      document.removeEventListener("visibilitychange", visibility);
+      window.removeEventListener("pagehide", suspend);
+      cancelShot();
+      release();
+      if (releaseCamera.current === release) releaseCamera.current = null;
     };
   }, [request, failed]);
 
@@ -271,6 +295,8 @@ function CameraSession({ onShot, onLibrary, onClose, request, onSwitch, onRetry 
     if (!ready || shotTimer.current !== null || !el || !el.videoWidth) return;
     const canvas = toCanvas(el, el.videoWidth, el.videoHeight);
     if (!canvas) return setNotice(t(lang, "Chưa chụp được ảnh. Thử lại hoặc chọn ảnh có sẵn.", "Could not take the photo. Retry or choose a saved picture."));
+    // The frame is copied; the flash animation must not keep the camera on.
+    releaseCamera.current?.();
     setFlash(true);
     shotTimer.current = window.setTimeout(() => {
       shotTimer.current = null;

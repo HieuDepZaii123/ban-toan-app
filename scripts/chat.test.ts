@@ -120,6 +120,14 @@ assert(stopped.status === 429 && stopped.json.error === "quota" && stopped.json.
 const raised = await post(daily, { ...ask("tích phân là gì"), license: "bt_premium" }, "198.51.100.8");
 assert(raised.status === 200 && raised.json.premium === true && raised.json.limit === 40, `premium ${JSON.stringify(raised.json)}`);
 
+// Gói cao hơn có nhiều lượt hơn; mã cũ (Plus) giữ 40.
+const tiered = env({ windowLimit: 10, tier: async () => "pro", tierDaily: { plus: 40, pro: 60, premium: 100 } });
+const pro = await post(tiered, { ...ask("tích phân là gì"), license: "bt_premium" }, "198.51.100.9");
+assert(pro.status === 200 && pro.json.limit === 60, `pro limit ${JSON.stringify(pro.json)}`);
+const unknownTier = env({ windowLimit: 10, tier: async () => null, tierDaily: { pro: 60 } });
+const plusLike = await post(unknownTier, { ...ask("tích phân là gì"), license: "bt_premium" }, "198.51.100.10");
+assert(plusLike.status === 200 && plusLike.json.limit === 40, `no tier falls back to premiumDaily ${JSON.stringify(plusLike.json)}`);
+
 // Two students on one school network each get their own free allowance.
 const school = env({ windowLimit: 10, freeDaily: 1 });
 const lan = await post(school, { ...ask("tích phân là gì"), device: "device-lan-0001" }, "203.0.113.9");

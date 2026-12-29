@@ -19,7 +19,7 @@ const NOW = 1_800_000_000_000;
 
 function order(id: string, over: Partial<OrderRow> = {}): OrderRow {
   return {
-    orderId: id, requestId: `r-${id}`, email: "hoc@sinh.vn", plan: "month", method: "bank", amount: 49_000,
+    orderId: id, requestId: `r-${id}`, email: "hoc@sinh.vn", plan: "month", tier: "plus", method: "bank", amount: 49_000,
     transferCode: `BT${id.padStart(8, "0").slice(-8).toUpperCase()}`, status: "pending", createdAt: NOW, expiresAt: NOW + 15 * 60_000,
     paidAt: null, momoTransId: null, licenseKey: null, licenseHash: null, payUrl: "", deeplink: "", qrCodeUrl: "",
     cryptoChain: null, cryptoAsset: null, cryptoUnits: null, cryptoRate: null, cryptoSuffix: null, cryptoSource: null, cryptoTx: null,
@@ -33,7 +33,7 @@ assert.deepEqual(await migrate(client, () => NOW), MIGRATIONS.map((_, index) => 
 assert.deepEqual(await migrate(client), [], "migrate chạy lại không làm gì");
 assert.deepEqual(await Promise.all([migrate(client), migrate(client)]), [[], []], "hai lần song song vẫn an toàn");
 const tables = (await client.query<{ table_name: string }>("SELECT table_name FROM information_schema.tables WHERE table_schema = current_schema() ORDER BY 1")).rows.map((row) => row.table_name);
-assert.deepEqual(tables, ["affiliate_commissions", "affiliate_visits", "affiliates", "bt_blog", "chat_hits", "newsletter_subscribers", "orders", "payment_events", "schema_migrations"]);
+assert.deepEqual(tables, ["account_profiles", "affiliate_commissions", "affiliate_visits", "affiliates", "bt_blog", "chat_hits", "class_members", "entitlements", "learning_by_mode", "learning_daily", "learning_events", "learning_gain", "learning_retention", "learning_skills", "learning_time_to_mastery", "newsletter_subscribers", "orders", "payment_events", "schema_migrations", "teacher_classes", "usage_daily", "usage_events", "usage_pay_interest"]);
 // Bảng nào thiếu RLS thì khóa anon của Supabase đọc ghi được qua Data API. Bảng mới cũng phải bật.
 const noRls = (await client.query<{ relname: string }>(
   "SELECT c.relname FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE n.nspname = current_schema() AND c.relkind = 'r' AND NOT c.relrowsecurity ORDER BY 1",

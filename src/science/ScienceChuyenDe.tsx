@@ -5,7 +5,7 @@ import type { ScienceId } from "./catalog.ts";
 import { chuyenDeFor, type ChuyenDe } from "./chuyenDe.ts";
 import { Graph, Slider, type Pt } from "./EconomicsMathLab.tsx";
 import { Exercise } from "./ScienceExercise.tsx";
-import { ACCOUNTS, balances, caesar, equation, isPrime, letterCounts, minVarianceWeight, portfolio, powMod, rsaToy, statements, type AccountId, type Entry } from "./chuyenDeMath.ts";
+import { ACCOUNTS, balances, caesar, decayLeft, equation, hardyWeinberg, isPrime, letterCounts, minVarianceWeight, pendulumPeriod, portfolio, powMod, recessiveAfter, rsaToy, statements, type AccountId, type Entry } from "./chuyenDeMath.ts";
 
 type Lang = "vi" | "en";
 
@@ -41,6 +41,10 @@ function TopicBody({ item, lang }: { item: ChuyenDe; lang: Lang }) {
       {item.lab === "ledger" && <><LedgerFigure lang={lang} /><LedgerSandbox lang={lang} /></>}
       {item.lab === "rsa" && <RsaLab lang={lang} />}
       {item.lab === "caesar" && <CaesarLab lang={lang} />}
+      {item.lab === "pendulum" && <PendulumLab lang={lang} />}
+      {item.lab === "hardy" && <HardyLab lang={lang} />}
+      {item.lab === "decay" && <DecayLab lang={lang} />}
+      {item.lab === "selection" && <SelectionLab lang={lang} />}
       <p><b>{t(lang, "Ứng dụng thực tế:", "Real-life use:")}</b> {t(lang, ...item.ungDung)}</p>
       <p><b>{t(lang, "Kỹ năng rèn được:", "Skills you build:")}</b> <MathText text={t(lang, ...item.kyNang)} /></p>
       {item.luyen.map((drill, i) => (
@@ -385,5 +389,154 @@ function CaesarLab({ lang }: { lang: Lang }) {
             `The most common letter is ${letter(most)}, so the guess is k = ${guess}. ${guess === k ? "The guess is right." : `The real key is ${k}: short texts can mislead the statistics.`}`)}
       </output>
     </fieldset>
+  );
+}
+
+/* ---------- Con lắc đơn ---------- */
+
+function PendulumLab({ lang }: { lang: Lang }) {
+  const [l, setL] = useState(1);
+  const points: Pt[] = Array.from({ length: 81 }, (_, i) => {
+    const x = (i / 80) * 2;
+    return [x, pendulumPeriod(x)];
+  });
+  const T = pendulumPeriod(l);
+  const quarter = pendulumPeriod(l / 4);
+  const fmt = (x: number) => x.toLocaleString(lang === "en" ? "en-US" : "vi-VN", { maximumFractionDigits: 2 });
+  return (
+    <figure className="econ-figure">
+      <Graph
+        title={t(lang, "Chu kì con lắc đơn theo chiều dài dây, g = 9,8 m/s²", "Pendulum period against string length, g = 9.8 m/s²")}
+        xLabel={t(lang, "Chiều dài l (m)", "Length l (m)")}
+        yLabel={t(lang, "Chu kì T (s)", "Period T (s)")}
+        xDomain={[0, 2]} yDomain={[0, 3]} xTicks={[0, 0.5, 1, 1.5, 2]} yTicks={[0, 1, 2, 3]}
+        curves={[{ points, color: "var(--accent)", label: "T = 2π√(l/g)" }]}
+        markers={[
+          { x: l, y: T, color: "var(--clay)", label: t(lang, "dây đang chọn", "chosen length") },
+          { x: l / 4, y: quarter, color: "var(--ok)", label: t(lang, "một phần tư dây", "quarter length") },
+        ]}
+      />
+      <Slider label={t(lang, "Chiều dài dây l (m)", "String length l (m)")} min={0.1} max={2} step={0.05} value={l} onChange={setL} />
+      <output role="status">
+        {t(lang,
+          `Dây ${fmt(l)} m dao động với chu kì ${fmt(T)} s. Dây ${fmt(l / 4)} m có chu kì ${fmt(quarter)} s, đúng một nửa.`,
+          `A ${fmt(l)} m string swings with period ${fmt(T)} s. A ${fmt(l / 4)} m string has period ${fmt(quarter)} s, exactly half.`)}
+      </output>
+      <figcaption>
+        {t(lang,
+          "Đường cong là căn bậc hai: chu kì tăng chậm dần khi dây dài ra. Khối lượng quả nặng không có trong công thức, nên đổi quả nặng không làm đồng hồ chạy nhanh hay chậm.",
+          "The curve is a square root: the period grows more and more slowly as the string lengthens. The bob's mass is not in the formula, so changing the bob does not make a clock run fast or slow.")}
+      </figcaption>
+    </figure>
+  );
+}
+
+/* ---------- Hardy–Weinberg ---------- */
+
+function HardyLab({ lang }: { lang: Lang }) {
+  const [p, setP] = useState(0.6);
+  const curve = (pick: (x: ReturnType<typeof hardyWeinberg>) => number): Pt[] =>
+    Array.from({ length: 51 }, (_, i) => [i / 50, pick(hardyWeinberg(i / 50))]);
+  const now = hardyWeinberg(p);
+  const pct = (x: number) => (x * 100).toLocaleString(lang === "en" ? "en-US" : "vi-VN", { maximumFractionDigits: 1 }) + "%";
+  return (
+    <figure className="econ-figure">
+      <Graph
+        title={t(lang, "Tỉ lệ kiểu gen AA, Aa, aa theo tần số alen p ở trạng thái cân bằng", "Equilibrium shares of AA, Aa and aa against allele frequency p")}
+        xLabel={t(lang, "Tần số alen A (p)", "Frequency of A (p)")}
+        yLabel={t(lang, "Tỉ lệ", "Share")}
+        xDomain={[0, 1]} yDomain={[0, 1]} xTicks={[0, 0.25, 0.5, 0.75, 1]} yTicks={[0, 0.25, 0.5, 0.75, 1]}
+        curves={[
+          { points: curve((x) => x.AA), color: "var(--accent)", label: "AA = p²" },
+          { points: curve((x) => x.Aa), color: "var(--clay)", label: "Aa = 2pq" },
+          { points: curve((x) => x.aa), color: "var(--ok)", label: "aa = q²", dashed: true },
+        ]}
+        markers={[
+          { x: p, y: now.AA, color: "var(--accent)" },
+          { x: p, y: now.Aa, color: "var(--clay)" },
+          { x: p, y: now.aa, color: "var(--ok)" },
+        ]}
+      />
+      <Slider label={t(lang, "Tần số alen A (p)", "Frequency of A (p)")} min={0} max={1} step={0.05} value={p} onChange={setP} />
+      <output role="status">
+        {t(lang,
+          `Với p = ${pct(p)} và q = ${pct(1 - p)}: AA ${pct(now.AA)}, Aa ${pct(now.Aa)}, aa ${pct(now.aa)}.`,
+          `With p = ${pct(p)} and q = ${pct(1 - p)}: AA ${pct(now.AA)}, Aa ${pct(now.Aa)}, aa ${pct(now.aa)}.`)}
+      </output>
+      <figcaption>
+        {t(lang,
+          "Kéo p lên gần 1 để alen a hiếm đi: tỉ lệ aa giảm rất nhanh nhưng tỉ lệ người mang gen Aa giảm chậm hơn nhiều. Tỉ lệ dị hợp lớn nhất là 50% khi p = q = 0,5.",
+          "Push p close to 1 so allele a becomes rare: aa falls very fast while the carrier share Aa falls much more slowly. The heterozygote share peaks at 50% when p = q = 0.5.")}
+      </figcaption>
+    </figure>
+  );
+}
+
+/* ---------- Phóng xạ ---------- */
+
+function DecayLab({ lang }: { lang: Lang }) {
+  const [T, setT] = useState(8);
+  const span = 40;
+  const points: Pt[] = Array.from({ length: 81 }, (_, i) => {
+    const t = (i / 80) * span;
+    return [t, decayLeft(t, T) * 100];
+  });
+  const marks = [1, 2, 3].map((k) => ({ x: k * T, y: 100 / 2 ** k, color: "var(--clay)" })).filter((m) => m.x <= span);
+  const fmt = (x: number) => x.toLocaleString(lang === "en" ? "en-US" : "vi-VN", { maximumFractionDigits: 1 });
+  return (
+    <figure className="econ-figure">
+      <Graph
+        title={t(lang, "Phần trăm hạt nhân còn lại theo thời gian", "Percentage of nuclei left over time")}
+        xLabel={t(lang, "Thời gian (ngày)", "Time (days)")}
+        yLabel={t(lang, "Còn lại (%)", "Left (%)")}
+        xDomain={[0, span]} yDomain={[0, 100]} xTicks={[0, 10, 20, 30, 40]} yTicks={[0, 25, 50, 75, 100]}
+        curves={[{ points, color: "var(--accent)", label: "N/N₀ = 2^(−t/T)" }]}
+        markers={marks}
+      />
+      <Slider label={t(lang, "Chu kì bán rã T (ngày)", "Half-life T (days)")} min={2} max={20} step={1} value={T} onChange={setT} />
+      <output role="status">
+        {t(lang,
+          `Với T = ${T} ngày: sau ${T} ngày còn 50%, sau ${2 * T} ngày còn 25%, sau 30 ngày còn ${fmt(decayLeft(30, T) * 100)}%.`,
+          `With T = ${T} days: 50% is left after ${T} days, 25% after ${2 * T} days and ${fmt(decayLeft(30, T) * 100)}% after 30 days.`)}
+      </output>
+      <figcaption>
+        {t(lang,
+          "Mỗi chấm đỏ đánh dấu một chu kì bán rã: lượng còn lại giảm một nửa sau mỗi chu kì, dù ban đầu nhiều hay ít. Chu kì càng ngắn, đường càng dốc.",
+          "Each red dot marks one half-life: the amount halves every period, however much there was to start. The shorter the half-life, the steeper the curve.")}
+      </figcaption>
+    </figure>
+  );
+}
+
+/* ---------- Chọn lọc tự nhiên ---------- */
+
+function SelectionLab({ lang }: { lang: Lang }) {
+  const [q0, setQ0] = useState(0.5);
+  const span = 40;
+  const points: Pt[] = Array.from({ length: span + 1 }, (_, n) => [n, recessiveAfter(q0, n)]);
+  const fmt = (x: number) => x.toLocaleString(lang === "en" ? "en-US" : "vi-VN", { maximumFractionDigits: 3 });
+  const half = Math.ceil(1 / q0);
+  return (
+    <figure className="econ-figure">
+      <Graph
+        title={t(lang, "Tần số allele a qua các thế hệ khi aa bị đào thải", "Frequency of allele a over generations when aa is removed")}
+        xLabel={t(lang, "Thế hệ", "Generation")}
+        yLabel="q"
+        xDomain={[0, span]} yDomain={[0, 1]} xTicks={[0, 10, 20, 30, 40]} yTicks={[0, 0.25, 0.5, 0.75, 1]}
+        curves={[{ points, color: "var(--accent)", label: "qₙ = q₀/(1 + n·q₀)" }]}
+        markers={[{ x: Math.min(half, span), y: recessiveAfter(q0, Math.min(half, span)), color: "var(--clay)", label: t(lang, "q còn một nửa", "q halved") }]}
+      />
+      <Slider label={t(lang, "Tần số ban đầu q₀", "Starting frequency q₀")} min={0.05} max={0.95} step={0.05} value={q0} onChange={setQ0} />
+      <output role="status">
+        {t(lang,
+          `Từ q₀ = ${fmt(q0)}: sau 10 thế hệ còn ${fmt(recessiveAfter(q0, 10))}, sau 40 thế hệ còn ${fmt(recessiveAfter(q0, 40))}. Cần khoảng ${half} thế hệ để q giảm một nửa.`,
+          `From q₀ = ${fmt(q0)}: after 10 generations q is ${fmt(recessiveAfter(q0, 10))} and after 40 it is ${fmt(recessiveAfter(q0, 40))}. It takes about ${half} generations to halve q.`)}
+      </output>
+      <figcaption>
+        {t(lang,
+          "Allele càng hiếm thì càng ẩn nhiều trong cá thể dị hợp, nên chọn lọc chậm dần và không xóa hẳn được allele lặn.",
+          "The rarer the allele, the more of it hides in heterozygotes, so selection slows down and never quite removes the recessive allele.")}
+      </figcaption>
+    </figure>
   );
 }

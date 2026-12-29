@@ -27,6 +27,7 @@ export function confirmMail(to: string, site: string, confirmToken: string): Mai
       "Nếu không phải bạn, cứ bỏ qua thư này. Bàn Toán sẽ không gửi thêm thư nào tới địa chỉ này.",
       "",
       "Bàn Toán",
+      "Không chỉ giải được bài toán, mà còn hiểu được Toán học.",
     ].join("\n"),
   };
 }
@@ -94,6 +95,7 @@ export function welcomeMail(to: string, role: NewsRole, site: string, unsubscrib
       ...welcome.body,
       "",
       "Bàn Toán",
+      "Không chỉ giải được bài toán, mà còn hiểu được Toán học.",
       "",
       "--",
       senderInfo,

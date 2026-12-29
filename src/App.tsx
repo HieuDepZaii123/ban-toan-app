@@ -1,4 +1,5 @@
 import { Component, lazy, Suspense, useEffect, type ReactNode } from "react";
+import { trackVisit } from "./lib/usage.ts";
 import { ChatEntry } from "./chat/ChatEntry.tsx";
 import { StudyClock } from "./ui/StudyClock.tsx";
 import { HomeDesk } from "./home/HomeDesk.tsx";
@@ -22,13 +23,20 @@ import { useLang } from "./ui/useLang.ts";
 const TopicDesk = lazy(() => import("./topic/TopicDesk.tsx").then((mod) => ({ default: mod.TopicDesk })));
 const Upgrade = lazy(() => import("./premium/Upgrade.tsx").then((mod) => ({ default: mod.Upgrade })));
 const ExamPage = lazy(() => import("./pages/ExamPage.tsx").then((mod) => ({ default: mod.ExamPage })));
+const DeThiPage = lazy(() => import("./pages/DeThiPage.tsx").then((mod) => ({ default: mod.DeThiPage })));
 const LabsHub = lazy(() => import("./pages/LabsHub.tsx").then((mod) => ({ default: mod.LabsHub })));
 const CuriousPage = lazy(() => import("./curious/CuriousPage.tsx").then((mod) => ({ default: mod.CuriousPage })));
 const ThinkHub = lazy(() => import("./pages/ThinkHub.tsx").then((mod) => ({ default: mod.ThinkHub })));
+const NangLucPage = lazy(() => import("./pages/NangLucPage.tsx").then((mod) => ({ default: mod.NangLucPage })));
 const WhyPage = lazy(() => import("./pages/WhyPage.tsx").then((mod) => ({ default: mod.WhyPage })));
 const NoCalcPage = lazy(() => import("./pages/NoCalcPage.tsx").then((mod) => ({ default: mod.NoCalcPage })));
+const KnowledgeMapPage = lazy(() => import("./learn/KnowledgeMapPage.tsx").then((mod) => ({ default: mod.KnowledgeMapPage })));
+const AdaptivePage = lazy(() => import("./learn/AdaptivePage.tsx").then((mod) => ({ default: mod.AdaptivePage })));
+const RetryPage = lazy(() => import("./learn/RetryPage.tsx").then((mod) => ({ default: mod.RetryPage })));
 const ReviewPage = lazy(() => import("./pages/ReviewPage.tsx").then((mod) => ({ default: mod.ReviewPage })));
 const StudyPackPage = lazy(() => import("./pages/StudyPackPage.tsx").then((mod) => ({ default: mod.StudyPackPage })));
+const AccountPage = lazy(() => import("./pages/AccountPage.tsx").then((mod) => ({ default: mod.AccountPage })));
+const StudyPlanPage = lazy(() => import("./pages/StudyPlanPage.tsx").then((mod) => ({ default: mod.StudyPlanPage })));
 const PolicyPage = lazy(() => import("./pages/PolicyPage.tsx").then((mod) => ({ default: mod.PolicyPage })));
 const ScienceDesk = lazy(() => import("./science/ScienceDesk.tsx").then((mod) => ({ default: mod.ScienceDesk })));
 const GradeDesk = lazy(() => import("./grades/GradeDesk.tsx").then((mod) => ({ default: mod.GradeDesk })));
@@ -58,6 +66,7 @@ const GradePracticePage = lazy(() => import("./pages/GradePracticePage.tsx").the
 const CalcPage = lazy(() => import("./pages/CalcPage.tsx").then((mod) => ({ default: mod.CalcPage })));
 const ClassroomPage = lazy(() => import("./pages/ClassroomPage.tsx").then((mod) => ({ default: mod.ClassroomPage })));
 const AssignmentPage = lazy(() => import("./pages/AssignmentPage.tsx").then((mod) => ({ default: mod.AssignmentPage })));
+const PhieuPage = lazy(() => import("./pages/PhieuPage.tsx").then((mod) => ({ default: mod.PhieuPage })));
 const TodayPage = lazy(() => import("./pages/TodayPage.tsx").then((mod) => ({ default: mod.TodayPage })));
 const BamLopPage = lazy(() => import("./pages/BamLopPage.tsx").then((mod) => ({ default: mod.BamLopPage })));
 const ProgressReportPage = lazy(() => import("./pages/ProgressReportPage.tsx").then((mod) => ({ default: mod.ProgressReportPage })));
@@ -137,6 +146,7 @@ function topicId(path: string): string {
 
 function Shell() {
   const { path } = useRoute();
+  useEffect(() => trackVisit(path), [path]);
   // A nested lazy view can fail after the shell mounts. Only reset on a different page.
   useEffect(clearChunkRetryOnNavigation, [path]);
   const route = routePath(path);
@@ -145,18 +155,26 @@ function Shell() {
   if (route === "/bam-lop") return <BamLopPage />;
   if (route === "/lop-hoc") return <ClassroomPage />;
   if (route === "/lam-bai") return <AssignmentPage />;
+  if (route === "/phieu") return <PhieuPage />;
   if (route === "/nang-cap") return <Upgrade />;
   if (route === "/chinh-sach") return <PolicyPage />;
+  if (route === "/tai-khoan") return <AccountPage />;
+  if (route === "/lo-trinh") return <StudyPlanPage />;
   if (route === "/thi-thu") return <ExamPage />;
+  if (route === "/de-thi" || route.startsWith("/de-thi/")) return <DeThiPage path={route} />;
   if (route === "/cham-bai") return <CheckPage />;
   if (route === "/phu-huynh") return <ParentPage />;
   if (route === "/bao-cao") return <ReportPage />;
   if (route === "/on-loi-sai") return <ReviewPage />;
+  if (route === "/ban-do-kien-thuc") return <KnowledgeMapPage />;
+  if (route === "/luyen-thich-ung") return <AdaptivePage />;
+  if (route === "/lam-lai") return <RetryPage />;
   if (route === "/tai-lieu" || route.startsWith("/tai-lieu/")) return <StudyPackPage path={route} />;
   if (route === "/so-cong-thuc") return <FormulaPage />;
   if (route === "/phan-tich-dinh-luong") return <QuantPage />;
   if (route === "/thi-nghiem") return <LabsHub />;
   if (route === "/tu-duy") return <ThinkHub />;
+  if (route === "/nang-luc" || route.startsWith("/nang-luc/")) return <NangLucPage path={route} />;
   if (route === "/vi-sao") return <WhyPage />;
   if (route === "/khong-may-tinh") return <NoCalcPage />;
   if (route === "/to-mo") return <CuriousPage />;

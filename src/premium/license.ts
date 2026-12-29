@@ -1,16 +1,17 @@
 import { useEffect, useState } from "react";
+import { storedTier, type TierId } from "./tiers.ts";
 
-/** Where the Premium key lives on this device. Upgrade.tsx and ChatPanel.tsx read the same key. */
+/** Where the plan key lives on this device. Upgrade.tsx and ChatPanel.tsx read the same key. */
 export const LICENSE_KEY = "ban-toan-license";
 const CACHE_KEY = "ban-toan-premium-cache";
 
 type PremiumState =
   | { kind: "none" }
   | { kind: "checking" }
-  | { kind: "active"; until: number }
+  | { kind: "active"; until: number; tier: TierId }
   | { kind: "inactive" };
 
-type Cache = { key: string; until: number };
+type Cache = { key: string; until: number; tier?: string };
 
 export function savedLicense(): string {
   try {
@@ -20,37 +21,38 @@ export function savedLicense(): string {
   }
 }
 
-function readCache(key: string): number | null {
+function readCache(key: string): { until: number; tier: TierId } | null {
   try {
     const raw = JSON.parse(localStorage.getItem(CACHE_KEY) || "null") as Partial<Cache> | null;
     if (!raw || raw.key !== key || typeof raw.until !== "number") return null;
-    return raw.until > Date.now() ? raw.until : null;
+    return raw.until > Date.now() ? { until: raw.until, tier: storedTier(raw.tier) } : null;
   } catch {
     return null;
   }
 }
 
-function writeCache(key: string, until: number | null): void {
+function writeCache(key: string, until: number | null, tier: TierId = "plus"): void {
   try {
     if (until === null) localStorage.removeItem(CACHE_KEY);
-    else localStorage.setItem(CACHE_KEY, JSON.stringify({ key, until }));
+    else localStorage.setItem(CACHE_KEY, JSON.stringify({ key, until, tier }));
   } catch {
     /* storage blocked: the check simply runs again next time */
   }
 }
 
 /** Ask the server whether a key is a paid, unexpired, unrefunded licence. */
-async function checkLicense(key: string): Promise<{ active: boolean; until: number | null } | "offline"> {
+async function checkLicense(key: string): Promise<{ active: boolean; until: number | null; tier: TierId } | "offline"> {
   try {
-    if (!/^bt_[A-Za-z0-9_-]{16,128}$/.test(key)) return { active: false, until: null };
+    if (!/^bt_[A-Za-z0-9_-]{16,128}$/.test(key)) return { active: false, until: null, tier: "plus" };
     const res = await fetch("/api/premium/status", {
       headers: { accept: "application/json", authorization: `Bearer ${key}` },
       cache: "no-store", credentials: "omit", redirect: "error",
     });
     if (!res.ok) return "offline";
-    const body = (await res.json()) as { active?: unknown; premiumUntil?: unknown };
+    const body = (await res.json()) as { active?: unknown; premiumUntil?: unknown; tier?: unknown };
     const until = typeof body.premiumUntil === "number" ? body.premiumUntil : null;
-    return { active: body.active === true && until !== null, until };
+    // Máy chủ cũ không gửi gói: mọi mã cũ là Plus.
+    return { active: body.active === true && until !== null, until, tier: storedTier(body.tier) };
   } catch {
     return "offline";
   }
@@ -68,22 +70,22 @@ export async function activateLicense(raw: string): Promise<number | null | "off
   } catch {
     /* ignore */
   }
-  writeCache(key, result.until);
+  writeCache(key, result.until, result.tier);
   window.dispatchEvent(new Event("ban-toan-premium"));
   return result.until;
 }
 
 /**
- * Premium status for this device. A confirmed licence is remembered until its term ends, so
- * Premium features keep working offline; online, the server is asked again on each visit
+ * Plus status for this device. A confirmed licence is remembered until its term ends, so
+ * Plus features keep working offline; online, the server is asked again on each visit
  * (a refunded key stops working).
  */
 export function usePremium(): PremiumState {
   const [state, setState] = useState<PremiumState>(() => {
     const key = savedLicense();
     if (!key) return { kind: "none" };
-    const until = readCache(key);
-    return until ? { kind: "active", until } : { kind: "checking" };
+    const cached = readCache(key);
+    return cached ? { kind: "active", ...cached } : { kind: "checking" };
   });
   useEffect(() => {
     let live = true;
@@ -98,12 +100,12 @@ export function usePremium(): PremiumState {
       void checkLicense(key).then((result) => {
         if (!live || ticket !== generation || savedLicense() !== key) return;
         if (result === "offline") {
-          const until = readCache(key);
-          setState(until ? { kind: "active", until } : { kind: "inactive" });
+          const cached = readCache(key);
+          setState(cached ? { kind: "active", ...cached } : { kind: "inactive" });
           return;
         }
-        writeCache(key, result.active ? result.until : null);
-        setState(result.active && result.until ? { kind: "active", until: result.until } : { kind: "inactive" });
+        writeCache(key, result.active ? result.until : null, result.tier);
+        setState(result.active && result.until ? { kind: "active", until: result.until, tier: result.tier } : { kind: "inactive" });
       });
     };
     run();

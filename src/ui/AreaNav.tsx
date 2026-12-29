@@ -31,7 +31,7 @@ export function AreaNav({ sub }: { sub?: ReactNode }) {
           }} aria-label={lang === "fr" || lang === "ja" ? t(lang, here.group.label, here.group.en) : t(lang, `Trong mục ${here.group.label}`, `In ${here.group.en}`)}>
           <button type="button" className="section-toggle" aria-expanded={expanded}
             onClick={()=>setExpanded(!expanded)}>
-            <span>{t(lang,here.group.label,here.group.en)} / <strong>{t(lang,here.page.label,here.page.en)}</strong></span>
+            <span>{here.group.label === here.page.label ? null : <>{t(lang,here.group.label,here.group.en)} / </>}<strong>{t(lang,here.page.label,here.page.en)}</strong></span>
             <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="m4 7 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2"/></svg>
           </button>
           {here.group.pages.map((page) => (

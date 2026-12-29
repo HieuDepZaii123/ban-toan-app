@@ -26,7 +26,7 @@ function paperBar() {
 }
 
 describe("ExamPage", () => {
-  test("shows the score trend only to Premium learners with multiple papers", async () => {
+  test("shows the score trend only to Plus learners with multiple papers", async () => {
     const now = Date.now();
     const history = [
       { at: now - 2 * 86_400_000, total: 5.5, mcq: 1.5, tf: 2, short: 2 },
@@ -62,7 +62,7 @@ describe("ExamPage", () => {
     expect(screen.queryByRole("heading", { name: "Score progress" })).not.toBeInTheDocument();
   });
 
-  test("caps the Premium chart at ten papers and spaces date labels", async () => {
+  test("caps the Plus chart at ten papers and spaces date labels", async () => {
     const now = Date.now();
     const license = "bt_abcdefghijklmnop";
     localStorage.setItem(EXAM_KEY, JSON.stringify({
@@ -112,7 +112,7 @@ describe("ExamPage", () => {
     expect(screen.queryByRole("button", { name: /Start/ })).not.toBeInTheDocument();
   });
 
-  test("offers Premium learners a focus paper on their weakest topics and keeps it across a reload", async () => {
+  test("offers Plus learners a focus paper on their weakest topics and keeps it across a reload", async () => {
     const user = userEvent.setup();
     const now = Date.now();
     localStorage.setItem(REVIEW_KEY, JSON.stringify({ cards: [], mastered: 0, lost: { "g12-tich-phan": 2.5, "g11-mu-log": 1, "g10-vecto": 0.25, "g12-khoi": 0.5 }, papers: 2 }));
@@ -136,17 +136,17 @@ describe("ExamPage", () => {
     expect(JSON.parse(localStorage.getItem(EXAM_KEY)!).active.focus).toEqual(["g12-tich-phan", "g11-mu-log", "g12-khoi"]);
   });
 
-  test("shows free learners their weak topics but keeps the focus paper for Premium", () => {
+  test("shows free learners their weak topics but keeps the focus paper for Plus", () => {
     localStorage.setItem(REVIEW_KEY, JSON.stringify({ cards: [], mastered: 0, lost: { "g12-tich-phan": 2.5 }, papers: 1 }));
     localStorage.setItem(EXAM_KEY, JSON.stringify({ active: null, last: null, history: [{ at: Date.now(), total: 6, mcq: 2, tf: 2, short: 2 }] }));
     renderAt("/thi-thu", <ExamPage />);
 
     expect(screen.getByRole("heading", { name: "Weak-topic focus paper" })).toBeInTheDocument();
-    expect(screen.getByText("Focus papers are Premium.", { exact: false })).toBeInTheDocument();
+    expect(screen.getByText("Focus papers are Plus.", { exact: false })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Start a focus paper" })).not.toBeInTheDocument();
   });
 
-  test("lets Premium learners lay out a new paper for printing, with its answer key", async () => {
+  test("lets Plus learners lay out a new paper for printing, with its answer key", async () => {
     const user = userEvent.setup();
     const now = Date.now();
     const license = "bt_abcdefghijklmnop";
@@ -174,10 +174,10 @@ describe("ExamPage", () => {
     expect(screen.getByRole("heading", { level: 1, name: "2025 THPT mock exam" })).toBeInTheDocument();
   });
 
-  test("keeps printing papers for Premium", () => {
+  test("keeps printing papers for Plus", () => {
     renderAt("/thi-thu", <ExamPage />);
     expect(screen.getByRole("heading", { name: "Print a paper" })).toBeInTheDocument();
-    expect(screen.getByText("Printing papers is Premium.", { exact: false })).toBeInTheDocument();
+    expect(screen.getByText("Printing papers is Plus.", { exact: false })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Make a paper to print" })).not.toBeInTheDocument();
   });
 

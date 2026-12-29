@@ -989,6 +989,22 @@ html[data-lamp="on"] body::before {
 .pay-benefits { border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; background: var(--sheet); margin: 12px 0; }
 .pay-benefits h2 { font-size: 1.1rem; margin: 0 0 6px; }
 .pay-benefits li { margin: 6px 0; line-height: 1.55; }
+.pay-tiers { margin: 12px 0; }
+.plan-day { display: grid; gap: 4px; max-width: 220px; margin: 10px 0; }
+.plan-weeks { display: grid; gap: 8px; padding-left: 1.4em; }
+.plan-weeks li { line-height: 1.5; }
+.account-box { border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; background: var(--sheet); margin: 12px 0; display: grid; gap: 10px; }
+.account-box label { display: grid; gap: 4px; }
+.account-box .account-consent { display: block; }
+.account-role { border: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
+.account-role label { display: inline-flex; gap: 6px; align-items: center; }
+.pay-wtp { border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; margin: 12px 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.pay-wtp legend { padding: 0 4px; }
+.pay-tiers h2 { font-size: 1.1rem; margin: 0 0 8px; }
+.pay-tiers ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.pay-tiers li { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; background: var(--sheet); display: grid; gap: 4px; line-height: 1.45; }
+.pay-tiers li[data-on="true"] { border-color: var(--accent, currentColor); border-width: 2px; }
+.pay-tiers li small { color: var(--muted, inherit); font-weight: 600; }
 .license-box { margin: 12px 0; }
 .exam-intro ul, .exam-losses { line-height: 1.6; }
 .exam-intro { margin-top: 18px; padding: 14px 16px; background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; display: grid; gap: 8px; }
@@ -1026,6 +1042,7 @@ html[data-lamp="on"] body::before {
   .exam-print-tools, .exam-print-offer { display: none !important; }
   .exam-print { border: 0; border-radius: 0; padding: 0; background: #fff; color: #000; }
   .exam-print-key { break-before: page; }
+  .exam-print + .exam-print { break-before: page; }
   .exam-print-grid th, .exam-print-grid td { border-color: #000; }
 }
 .exam-bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; padding: 8px 12px; margin: 0 0 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--sheet); font-variant-numeric: tabular-nums; }
@@ -1954,6 +1971,7 @@ html[data-lamp="on"] body::before {
 }
 .site-foot p { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; min-width: 0; }
 .site-foot b { color: var(--ink-soft); font-weight: 600; }
+.site-foot .site-foot-tag { color: var(--ink-soft); font-style: italic; }
 .site-foot nav { display: flex; gap: 4px 16px; }
 .site-foot a { color: var(--ink-soft); text-decoration: none; min-height: 32px; display: inline-flex; align-items: center; }
 .site-foot a:hover { color: var(--accent); text-decoration: underline; }

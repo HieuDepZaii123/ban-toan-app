@@ -7,6 +7,7 @@ import { sharedClient } from "../db/sql.ts";
 import { newAffiliateCode } from "./affiliate.ts";
 import { pgStore } from "./pgStore.ts";
 import type { PayMethod, PlanId } from "./env.ts";
+import { storedTier, type TierId } from "../../src/premium/tiers.ts";
 
 type OrderStatus = "pending" | "paid" | "expired" | "refunded";
 
@@ -15,6 +16,8 @@ export type OrderRow = {
   requestId: string;
   email: string;
   plan: PlanId;
+  /** Gói đã mua. Đơn cũ (trước khi có cột) là Plus. */
+  tier: TierId;
   method: PayMethod;
   amount: number;
   transferCode: string;
@@ -57,6 +60,7 @@ export type SqlOrder = {
   request_id: string;
   email: string;
   plan: string;
+  tier?: string | null;
   method: string;
   amount: number;
   transfer_code: string;
@@ -167,6 +171,7 @@ export function fromSql(row: SqlOrder, now: number): OrderRow {
     requestId: row.request_id,
     email: row.email,
     plan: row.plan === "year" ? "year" : "month",
+    tier: storedTier(row.tier),
     method: storedMethod(row.method),
     amount: row.amount,
     transferCode: row.transfer_code,
@@ -270,6 +275,7 @@ function openSqlite(dbPath: string): SyncStore {
     ["crypto_tx", "TEXT"],
     ["ref_code", "TEXT"],
     ["ref_bps", "INTEGER"],
+    ["tier", "TEXT NOT NULL DEFAULT 'plus'"],
   ];
   for (const [name, type] of added) {
     if (!columns.has(name)) db.exec(`ALTER TABLE orders ADD COLUMN ${name} ${type}`);
@@ -278,8 +284,8 @@ function openSqlite(dbPath: string): SyncStore {
   const insert = db.prepare(`
     INSERT INTO orders (
       order_id, request_id, email, plan, method, amount, transfer_code, status, created_at, expires_at,
-      crypto_chain, crypto_asset, crypto_units, crypto_rate, crypto_suffix, crypto_source, ref_code, ref_bps, license_hash
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      crypto_chain, crypto_asset, crypto_units, crypto_rate, crypto_suffix, crypto_source, ref_code, ref_bps, license_hash, tier
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `);
   const byId = db.prepare("SELECT * FROM orders WHERE order_id = ?");
   const byTransfer = db.prepare("SELECT * FROM orders WHERE transfer_code = ?");
@@ -358,6 +364,7 @@ function openSqlite(dbPath: string): SyncStore {
         row.refCode,
         row.refBps,
         row.licenseHash,
+        row.tier,
       );
     },
     getOrder(orderId, now) {

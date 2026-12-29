@@ -69,7 +69,8 @@ export function Prefs() {
         aria-controls={open ? panelId : undefined}
         onClick={() => setOpen((value) => !value)}
       >
-        {t(lang, "Tùy chọn", "Settings")}
+        <svg className="head-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" /><circle cx="16" cy="7" r="2" /><circle cx="10" cy="17" r="2" /></svg>
+        <span className="head-label">{t(lang, "Tùy chọn", "Settings")}</span>
       </button>
       {open ? (
         <div className="prefs-panel" id={panelId} role="group" aria-label={t(lang, "Tùy chọn", "Settings")}>
@@ -184,7 +185,8 @@ export function Prefs() {
           window.dispatchEvent(new Event(OPEN_MENU_EVENT));
         }}
       >
-        {t(lang, "Mục lục", "Menu")}
+        <svg className="head-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12" /><circle cx="4" cy="6" r="1" /><circle cx="4" cy="12" r="1" /><circle cx="4" cy="18" r="1" /></svg>
+        <span className="head-label">{t(lang, "Mục lục", "Menu")}</span>
       </button>
     </div>
   );

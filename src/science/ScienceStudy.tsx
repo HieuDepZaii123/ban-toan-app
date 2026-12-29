@@ -54,6 +54,8 @@ const BookFairLab = named(() => import("./BookFairLab.tsx"), "BookFairLab");
 const PositionLab = named(() => import("./PositionLab.tsx"), "PositionLab");
 const ScienceChuyenDe = named(() => import("./ScienceChuyenDe.tsx"), "ScienceChuyenDe");
 const MlAtlas = named(() => import("./mlAtlas/MlAtlas.tsx"), "MlAtlas");
+const PyLibraries = named(() => import("./pyLibs/PyLibraries.tsx"), "PyLibraries");
+const MathlibLessons = named(() => import("./mathlib/MathlibLessons.tsx"), "MathlibLessons");
 const DataLab = named(() => import("./DataLab.tsx"), "DataLab");
 
 /** A visible line while a tool's code arrives, then a jump to a #link that points inside the tool. */
@@ -92,7 +94,7 @@ export function ScienceStudy({ id }: { id: ScienceId }) {
   const [layer, setLayer] = useState<(typeof LAYERS)[number][0]>("basic");
   const reading = useReading("science");
   const intro = <Everyday id={id} reading={reading} />;
-  if (id === "python") return <>{intro}<Lab lang={lang}><ProgrammingDesk translate={reading.translate} lang={lang} levels={LAYERS} /></Lab><ScienceFieldwork id={id} /></>;
+  if (id === "python") return <>{intro}<Lab lang={lang}><ProgrammingDesk translate={reading.translate} lang={lang} levels={LAYERS} /><PyLibraries lang={lang} /><MathlibLessons lang={lang} /></Lab><ScienceFieldwork id={id} /></>;
   return (
     <section className="sang-tao" aria-label={uiText(reading.language, "Bài luyện", "Practice")}>
       {intro}
@@ -116,7 +118,7 @@ export function ScienceStudy({ id }: { id: ScienceId }) {
             {foundation.concepts.map((concept, index) => (
               <li key={concept.title}>
                 <strong>{reading.translate(concept.title)}:</strong> {reading.translate(concept.description)}
-                <ConceptPractice name={reading.translate(concept.title)} exercise={foundations[id]?.[editions.vi.concepts[index]!.title]} />
+                <ConceptPractice name={reading.translate(concept.title)} exercises={foundations[id]?.[editions.vi.concepts[index]!.title]} />
               </li>
             ))}
           </ul>

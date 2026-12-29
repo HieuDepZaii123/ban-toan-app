@@ -343,6 +343,26 @@ for (const buyer of [undefined, "child", "teen"]) {
 }
 assert((await post("/api/premium/create", { buyer: "teen", email: "teen@example.com", plan: "month", method: "bank" })).status === 200, "a 16-17 year old with consent may buy");
 
+// Gói: đơn không ghi gói là Plus (gói Premium cũ, cùng giá). Gói chưa mở bán thì không tạo được đơn.
+const tierList = (plans.json.tiers ?? []) as { id: string; sellable: boolean; plans: { id: string; amount: number }[] }[];
+assert(tierList.map((tier) => tier.id).join(",") === "plus,pro,premium,teacher", "plans lists the four tiers");
+assert(tierList.find((tier) => tier.id === "plus")?.plans.find((item) => item.id === "month")?.amount === 49000, "Plus keeps the old Premium price");
+assert(tierList.every((tier) => tier.sellable), "all four tiers are on sale");
+const plusOrder = await post("/api/premium/create", { buyer: "adult", email: "plus@example.com", plan: "month", method: "bank" });
+assert(plusOrder.status === 200 && plusOrder.json.tier === "plus" && plusOrder.json.amount === 49000, "an order without a tier is Plus");
+for (const [tier, amount] of [["pro", 69000], ["premium", 89000], ["teacher", 99000]] as const) {
+  const made = await post("/api/premium/create", { buyer: "adult", email: `${tier}@example.com`, plan: "month", method: "bank", tier });
+  assert(made.status === 200 && made.json.tier === tier && made.json.amount === amount, `tier "${tier}" costs ${amount}: ${JSON.stringify(made.json)}`);
+}
+const gold = await post("/api/premium/create", { buyer: "adult", email: "tier@example.com", plan: "month", method: "bank", tier: "gold" });
+assert(gold.status === 400 && gold.json.error === "tier", "an unknown tier is refused");
+assert(active.json.tier === "plus", "a paid key reports its tier");
+const legacy = payEnv({ PREMIUM_PRICE_MONTH: "59000", PREMIUM_PRICE_YEAR: "499000" });
+assert(legacy.prices.plus.month === 59000 && legacy.prices.plus.year === 499000, "old PREMIUM_PRICE_* still set the Plus price");
+assert(payEnv({ PRICE_PLUS_MONTH: "45000", PREMIUM_PRICE_MONTH: "59000" }).prices.plus.month === 45000, "PRICE_PLUS_MONTH wins over the old name");
+assert(payEnv({ PRICE_PRO_MONTH: "70000" }).prices.pro.month === 70000 && payEnv({}).prices.premium.month === 89000, "each tier has its own price");
+assert(payEnv({ PREMIUM_PRICE_MONTH: "59000" }).prices.premium.month === 89000, "the old Premium price variable never prices the new Premium tier");
+
 if (fails.length > 0) {
   console.error(fails.join("\n"));
   process.exit(1);
