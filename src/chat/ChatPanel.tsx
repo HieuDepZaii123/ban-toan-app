@@ -15,6 +15,7 @@ import { parentModeOn, useParentMode } from "../parent/parentMode.ts";
 import { canUseCamera, thumbnail } from "./photo.ts";
 import { PhotoStudio, type StudioStart } from "./PhotoStudio.tsx";
 import { usePremium } from "../premium/license.ts";
+import { track } from "../lib/usage.ts";
 import { appliedExamples } from "./appliedExamples.ts";
 import { TOPIC_QUICK, topicById } from "./tutorCopy.ts";
 import { useSlice } from "../lib/store.ts";
@@ -316,6 +317,7 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
     }
     const next = [...shareableTurns(turns), { role: "user" as const, content }].slice(-12);
     const sentMode: TutorMode = text === undefined ? tutorMode : "hint";
+    track({ event: "feature", feature: attached ? "photo" : sentMode === "hint" ? "tutor" : "tutor-full", tier: premiumState.kind === "active" ? premiumState.tier : "free" });
     const label = attached ? t(lang, "(kèm ảnh) ", "(photo attached) ") : "";
     const asked: Turn = { role: "user", content: label + content };
     setTurns([...turns, asked].slice(-12));

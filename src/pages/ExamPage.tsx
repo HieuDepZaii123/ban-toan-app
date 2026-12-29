@@ -27,6 +27,7 @@ import { ExamPrint } from "./ExamPrint.tsx";
 import { MathText } from "../ui/MathText.tsx";
 import { PageFrame } from "../ui/PageFrame.tsx";
 import { useLang } from "../ui/useLang.ts";
+import { track } from "../lib/usage.ts";
 
 const KEY = EXAM_KEY;
 const HISTORY = 30;
@@ -109,6 +110,7 @@ export function ExamPage() {
   const [weak] = useState(() => weakTopics(loadReview(), FOCUS_TOPICS));
 
   function start(focus: string[] = []) {
+    track({ event: "feature", feature: "exam", tier: premium.kind === "active" ? premium.tier : "free" });
     const buf = new Uint32Array(1);
     crypto.getRandomValues(buf);
     update({ ...saved, active: { seed: buf[0] ?? Date.now(), startedAt: Date.now(), answers: emptyAnswers(), ...(focus.length ? { focus } : {}) } });

@@ -1,4 +1,5 @@
 import { Component, lazy, Suspense, useEffect, type ReactNode } from "react";
+import { trackVisit } from "./lib/usage.ts";
 import { ChatEntry } from "./chat/ChatEntry.tsx";
 import { StudyClock } from "./ui/StudyClock.tsx";
 import { HomeDesk } from "./home/HomeDesk.tsx";
@@ -123,6 +124,7 @@ function topicId(path: string): string {
 
 function Shell() {
   const { path } = useRoute();
+  useEffect(() => trackVisit(path), [path]);
   // A nested lazy view can fail after the shell mounts. Only reset on a different page.
   useEffect(clearChunkRetryOnNavigation, [path]);
   const route = routePath(path);

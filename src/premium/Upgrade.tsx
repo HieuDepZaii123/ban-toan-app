@@ -12,6 +12,7 @@ import { expiredOrderNote } from "./orderNote.ts";
 import { yearSavings } from "./savings.ts";
 import { REFUND_DAYS } from "./terms.ts";
 import { tierName, type TierId } from "./tiers.ts";
+import { track } from "../lib/usage.ts";
 
 type PlanId = "month" | "year";
 type PayMethod = "wallet" | "qr" | "bank" | "crypto";
@@ -92,6 +93,11 @@ export function Upgrade() {
   useEffect(() => {
     document.title = lang === "en" ? "Upgrade · Bàn Toán" : "Nâng cấp · Bàn Toán";
   }, [lang]);
+  const current = usePremium();
+  useEffect(() => {
+    if (!orderId) track({ event: "plan_view", tier: current.kind === "active" ? current.tier : "free" });
+    // Một lần mỗi lần mở trang, không đếm lại khi trạng thái mã đổi.
+  }, [orderId]);
 
   useEffect(() => {
     let live = true;
@@ -121,6 +127,7 @@ export function Upgrade() {
 
   async function submit(): Promise<void> {
     if (!mayBuy) return;
+    track({ event: "checkout", tier: "plus", plan, method });
     setFormError("");
     setBusy(true);
     try {
@@ -172,6 +179,7 @@ export function Upgrade() {
           )}
         </p>
         <TierLadder tiers={plans?.tiers} />
+        <PriceQuestion />
         <ExamHighlight />
         <ComparePlans />
         <PremiumBenefits />
@@ -205,8 +213,8 @@ export function Upgrade() {
             }}
           >
             <div className="pay-grid two" role="radiogroup" aria-label={t(lang, "Gói", "Plan")}>
-              <PlanCard id="month" title={t(lang, "Một tháng", "One month")} days={month?.days ?? 30} amount={month?.amount} sample={plans?.sample === true} on={plan === "month"} onPick={() => setPlan("month")} />
-              <PlanCard id="year" title={t(lang, "Một năm", "One year")} days={year?.days ?? 365} amount={year?.amount} sample={plans?.sample === true} savings={month && year ? yearSavings(month.amount, year.amount) : null} on={plan === "year"} onPick={() => setPlan("year")} />
+              <PlanCard id="month" title={t(lang, "Một tháng", "One month")} days={month?.days ?? 30} amount={month?.amount} sample={plans?.sample === true} on={plan === "month"} onPick={() => { setPlan("month"); track({ event: "plan_pick", tier: "plus", plan: "month" }); }} />
+              <PlanCard id="year" title={t(lang, "Một năm", "One year")} days={year?.days ?? 365} amount={year?.amount} sample={plans?.sample === true} savings={month && year ? yearSavings(month.amount, year.amount) : null} on={plan === "year"} onPick={() => { setPlan("year"); track({ event: "plan_pick", tier: "plus", plan: "year" }); }} />
             </div>
             <label className="pay-row">
               <span>{t(lang, "Email", "Email")}</span>
@@ -739,6 +747,7 @@ const TIER_LINES: Record<TierId, [string, string]> = {
 
 function TierLadder({ tiers }: { tiers: Plans["tiers"] }) {
   const lang = useLang();
+  const [noted, setNoted] = useState<TierId[]>([]);
   if (!tiers || tiers.length < 2) return null;
   return (
     <section className="pay-tiers" aria-labelledby="tiers-title">
@@ -752,11 +761,38 @@ function TierLadder({ tiers }: { tiers: Plans["tiers"] }) {
               {month ? <span className="pay-price">{t(lang, `${vnd(month.amount)} / ${month.days} ngày`, `${vnd(month.amount)} / ${month.days} days`)}</span> : null}
               <span>{t(lang, ...TIER_LINES[tier.id])}</span>
               {tier.sellable ? null : <small>{t(lang, "Sắp mở bán", "Coming soon")}</small>}
+              {tier.sellable ? null : noted.includes(tier.id)
+                ? <span role="status">{t(lang, "Đã ghi nhận, cảm ơn bạn.", "Noted, thank you.")}</span>
+                : <button type="button" className="text-btn" onClick={() => { track({ event: "plan_interest", tier: tier.id }); setNoted((list) => [...list, tier.id]); }}>{t(lang, "Tôi quan tâm gói này", "I'm interested in this plan")}</button>}
             </li>
           );
         })}
       </ul>
     </section>
+  );
+}
+
+/** Câu hỏi tùy chọn, ẩn danh: không hỏi tên, không hỏi email, chỉ một mức giá. */
+const PRICE_CHOICES: [number, string, string][] = [
+  [0, "Không trả", "Nothing"],
+  [20000, "Dưới 20.000 đ", "Under 20,000 đ"],
+  [50000, "20.000 – 50.000 đ", "20,000 – 50,000 đ"],
+  [80000, "50.000 – 80.000 đ", "50,000 – 80,000 đ"],
+  [120000, "80.000 – 120.000 đ", "80,000 – 120,000 đ"],
+  [200000, "Trên 120.000 đ", "Over 120,000 đ"],
+];
+
+function PriceQuestion() {
+  const lang = useLang();
+  const [done, setDone] = useState(false);
+  if (done) return <p className="pay-note" role="status">{t(lang, "Cảm ơn bạn đã trả lời.", "Thanks for answering.")}</p>;
+  return (
+    <fieldset className="pay-wtp">
+      <legend>{t(lang, "Bạn sẵn sàng trả tối đa bao nhiêu mỗi tháng cho Bàn Toán? (không bắt buộc, ẩn danh)", "What is the most you would pay per month for Bàn Toán? (optional, anonymous)")}</legend>
+      {PRICE_CHOICES.map(([amount, vi, en]) => (
+        <button key={amount} type="button" className="text-btn" onClick={() => { track({ event: "wtp", amount }); setDone(true); }}>{t(lang, vi, en)}</button>
+      ))}
+    </fieldset>
   );
 }
 
