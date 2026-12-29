@@ -21,9 +21,9 @@ export type TierInfo = {
 
 export const TIERS: Record<TierId, TierInfo> = {
   plus: { id: "plus", name: "Plus", rank: 1, sellable: true },
-  pro: { id: "pro", name: "Pro", rank: 2, sellable: false },
-  premium: { id: "premium", name: "Premium", rank: 3, sellable: false },
-  teacher: { id: "teacher", name: "Teacher", rank: 1, sellable: false },
+  pro: { id: "pro", name: "Pro", rank: 2, sellable: true },
+  premium: { id: "premium", name: "Premium", rank: 3, sellable: true },
+  teacher: { id: "teacher", name: "Teacher", rank: 1, sellable: true },
 };
 
 /** Đọc gói từ dữ liệu ngoài (body, cột database). Giá trị trống hay lạ là null. */

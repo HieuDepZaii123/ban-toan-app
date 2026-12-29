@@ -7,6 +7,7 @@
  * and that is enforced here, not left to the model.
  */
 import { createHash } from "node:crypto";
+import type { TierId } from "../../src/premium/tiers.ts";
 import { clientIp, type ChatEnv } from "./handlers.ts";
 import { firstWrongStep } from "../../src/check/arith.ts";
 import { isCriterion, markingPrompts, type Criterion } from "../../src/check/criteria.ts";
@@ -23,6 +24,8 @@ export type CheckEnv = ChatEnv & {
   freeChecksWeekly: number;
   /** Plus markings per licence per day. */
   premiumChecksDaily: number;
+  /** Lượt chấm mỗi ngày theo gói; gói không có ở đây dùng premiumChecksDaily. */
+  tierChecksDaily?: Partial<Record<TierId, number>>;
 };
 
 type CheckVerdict = "ok" | "wrong" | "unclear";
@@ -153,7 +156,8 @@ export async function handleCheck(request: Request, env: CheckEnv): Promise<Resp
   const who = premium
     ? `lic:${createHash("sha256").update(license).digest("hex").slice(0, 32)}`
     : device ? `dev:${device}` : `ip:${ip}`;
-  const limit = premium ? env.premiumChecksDaily : env.freeChecksWeekly;
+  const tier = premium && env.tier ? await env.tier(license) : null;
+  const limit = premium ? (tier && env.tierChecksDaily?.[tier]) || env.premiumChecksDaily : env.freeChecksWeekly;
   const windowMs = premium ? DAY_MS : WEEK_MS;
   const period = premium ? "day" : "week";
 

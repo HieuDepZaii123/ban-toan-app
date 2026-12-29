@@ -124,3 +124,25 @@ export function resultsCsv(item: Assignment, results: readonly Result[], answers
   });
   return "\ufeff" + [head, ...rows].map((row) => row.map(csvCell).join(",")).join("\n");
 }
+
+/**
+ * Teacher: sổ điểm cả lớp qua mọi bài đã giao. Mỗi dòng một học sinh (theo tên học sinh tự ghi),
+ * mỗi cột một bài, ô là điểm /10. Cột cuối là điểm trung bình các bài đã nộp.
+ */
+export function gradebookCsv(book: ClassBook, answersOf: (item: Assignment) => readonly number[]): string {
+  const items = book.assignments;
+  const names = [...new Set(items.flatMap((item) => (book.results[item.id] ?? []).map((result) => result.name)))].sort((a, b) => a.localeCompare(b, "vi"));
+  const head = ["Tên", ...items.map((item) => item.title), "Trung bình /10"];
+  const rows = names.map((name) => {
+    const marks = items.map((item) => {
+      const result = (book.results[item.id] ?? []).find((row) => row.name === name);
+      if (!result || item.ids.length === 0) return null;
+      return Math.round((rightCount(result, answersOf(item)) / item.ids.length) * 100) / 10;
+    });
+    const done = marks.filter((mark): mark is number => mark !== null);
+    const mean = done.length ? Math.round((done.reduce((sum, mark) => sum + mark, 0) / done.length) * 10) / 10 : null;
+    const show = (mark: number | null) => (mark === null ? "" : mark.toString().replace(".", ","));
+    return [name, ...marks.map(show), show(mean)];
+  });
+  return "\ufeff" + [head, ...rows].map((row) => row.map(csvCell).join(",")).join("\n");
+}
