@@ -1,5 +1,5 @@
 ---
-description: Enforce TDD workflow for React. Write React Testing Library tests first (behavior-focused, accessibility-first), then implement components. Detects Vitest or Jest and verifies coverage targets.
+description: Enforce TDD workflow for React. Write React Testing Library tests first (behavior-focused, accessibility-first) with Vitest, then implement components.
 ---
 
 # React TDD Command
@@ -262,4 +262,4 @@ CI=true vitest run --coverage
 
 - Skills: `skills/react-testing/`, `skills/tdd-workflow/`, `skills/accessibility/`, `skills/e2e-testing/`
 - Rules: `rules/react/testing.md`
-- Agents: `react-reviewer` (reviews test quality), `tdd-guide` (enforces TDD process)
+- Agents: `react-reviewer` (reviews test quality), the `tdd-workflow` skill (enforces the TDD process)

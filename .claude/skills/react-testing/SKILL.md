@@ -1,9 +1,11 @@
 ---
 name: react-testing
-description: React component testing with React Testing Library, Vitest/Jest, MSW for network mocking, accessibility assertions with axe, and the decision boundary between component tests and Playwright/Cypress end-to-end runs. Use when writing or fixing tests for React components, hooks, or pages.
+description: React component testing with React Testing Library and Vitest, accessibility assertions, and the boundary between component tests and end-to-end runs. Use when writing or fixing tests for React components, hooks, or pages.
 metadata:
   origin: ECC
 ---
+
+> **ban-toan-app:** This repo uses Vitest + RTL + jsdom with the local `fakeServer` helper in `src/test/render.tsx` — **not Jest and not MSW**. Server/content logic is tested with `tsx scripts/*.test.ts`. Do not enforce an 80% coverage target. See [ban-toan-conventions](../ban-toan-conventions/SKILL.md).
 
 # React Testing
 
@@ -357,7 +359,7 @@ CI=true vitest run --coverage
 
 - Rules: [rules/react/testing.md](../../rules/react/testing.md)
 - Skills: [react-patterns](../react-patterns/SKILL.md), [accessibility](../accessibility/SKILL.md), [e2e-testing](../e2e-testing/SKILL.md), [tdd-workflow](../tdd-workflow/SKILL.md)
-- Agents: `react-reviewer` (reviews test quality during code review), `tdd-guide` (enforces TDD process)
+- Agents: `react-reviewer` (reviews test quality during code review), the `tdd-workflow` skill (enforces the TDD process)
 - Commands: `/react-test`, `/react-review`
 
 ## Examples

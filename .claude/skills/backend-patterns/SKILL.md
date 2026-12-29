@@ -1,9 +1,11 @@
 ---
 name: backend-patterns
-description: Backend architecture patterns, API design, database optimization, and server-side best practices for Node.js, Express, and Next.js API routes. Use when building or reviewing Node.js, Express, or Next.js API routes and their data access.
+description: Backend architecture patterns, API design, database optimization, and server-side best practices for Node.js, Express, and Vercel serverless API routes. Use when building or reviewing server-side handlers and their data access.
 metadata:
   origin: ECC
 ---
+
+> **ban-toan-app:** API handlers live in `server/**` and are wrapped by `api/*.ts`; limits use atomic `Quota.claim`. See [ban-toan-conventions](../ban-toan-conventions/SKILL.md). Ignore Next.js-specific parts.
 
 # Backend Development Patterns
 

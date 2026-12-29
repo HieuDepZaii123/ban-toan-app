@@ -141,7 +141,7 @@ Set a mental checkpoint:
 - After finishing a component
 - Before moving to next task
 
-Run: /verify
+Run: the `verification-loop` skill (this file)
 ```
 
 ## Integration with Hooks

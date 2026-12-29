@@ -9,7 +9,7 @@ paths:
 ---
 # React Coding Style
 
-> This file extends [typescript/coding-style.md](../typescript/coding-style.md) and [common/coding-style.md](../common/coding-style.md) with React specific content.
+> React-specific rules for this repo. Repo conventions live in [skills/ban-toan-conventions](../../skills/ban-toan-conventions/SKILL.md) and win when they differ.
 
 ## File Extensions
 

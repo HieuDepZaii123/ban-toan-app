@@ -112,10 +112,10 @@ npx eslint . --fix
 
 ## When NOT to Use
 
-- Code needs refactoring → use `refactor-cleaner`
+- Code needs refactoring → do it as a separate, reviewed change (not part of a build fix)
 - Architecture changes needed → use `architect`
 - New features required → use `planner`
-- Tests failing → use `tdd-guide`
+- Tests failing → use the `tdd-workflow` skill
 - Security issues → use `security-reviewer`
 
 ---

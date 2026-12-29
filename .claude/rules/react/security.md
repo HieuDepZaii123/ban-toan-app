@@ -8,7 +8,7 @@ paths:
 ---
 # React Security
 
-> This file extends [typescript/security.md](../typescript/security.md) and [common/security.md](../common/security.md) with React specific content.
+> React-specific rules for this repo. Repo conventions live in [skills/ban-toan-conventions](../../skills/ban-toan-conventions/SKILL.md) and win when they differ.
 
 ## XSS via `dangerouslySetInnerHTML`
 

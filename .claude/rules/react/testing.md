@@ -9,13 +9,13 @@ paths:
 ---
 # React Testing
 
-> This file extends [typescript/testing.md](../typescript/testing.md) and [common/testing.md](../common/testing.md) with React specific content.
+> React-specific rules for this repo. Repo conventions live in [skills/ban-toan-conventions](../../skills/ban-toan-conventions/SKILL.md) and win when they differ.
 
 ## Library Choice
 
 - **React Testing Library (RTL)** — the standard for component testing. Tests behavior through the rendered DOM.
 - **Vitest** — preferred runner for new Vite-based projects. Faster than Jest, native ESM, same API.
-- **Jest** — still the default for Next.js / CRA projects. RTL works identically.
+- **Jest** — not used in this repo.
 - **Playwright Component Testing** — when component tests need a real browser engine (animation, layout, complex events)
 - **Cypress Component Testing** — alternative real-browser component runner
 

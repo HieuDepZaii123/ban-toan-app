@@ -1,9 +1,11 @@
 ---
 name: react-performance
-description: React and Next.js performance optimization patterns adapted from Vercel Engineering's React Best Practices (https://github.com/vercel-labs/agent-skills). Organizes 70+ rules across 8 priority categories — waterfalls, bundle size, server-side, client fetching, re-render, rendering, JS micro-perf, advanced. Use when writing, reviewing, or refactoring React/Next.js code for performance.
+description: React performance optimization patterns adapted from Vercel Engineering's React Best Practices. Covers waterfalls, bundle size, client fetching, re-renders and rendering. Use when writing, reviewing, or refactoring React code for performance.
 metadata:
   origin: ECC
 ---
+
+> **ban-toan-app:** Vite SPA: the server-side rules (RSC, `React.cache`, `after()`, Next.js config) do not apply. Heavy libraries are intentionally lazy chunks; see [ban-toan-conventions](../ban-toan-conventions/SKILL.md).
 
 # React Performance
 
@@ -563,7 +565,7 @@ When the project ships React Compiler, demote `rerender-*` manual memoization ru
 
 ## Related
 
-- Skills: [react-patterns](../react-patterns/SKILL.md), [react-testing](../react-testing/SKILL.md), [frontend-patterns](../frontend-patterns/SKILL.md), [accessibility](../accessibility/SKILL.md), [nextjs-turbopack](../nextjs-turbopack/SKILL.md)
+- Skills: [react-patterns](../react-patterns/SKILL.md), [react-testing](../react-testing/SKILL.md), [frontend-patterns](../frontend-patterns/SKILL.md), [accessibility](../accessibility/SKILL.md)
 - Rules: [rules/react/](../../rules/react/)
 - Agents: `react-reviewer` enforces these rules in code review; `react-build-resolver` handles related build failures
 - Commands: `/react-review`, `/react-build`, `/react-test`

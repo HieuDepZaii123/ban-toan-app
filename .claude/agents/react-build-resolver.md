@@ -1,6 +1,6 @@
 ---
 name: react-build-resolver
-description: Diagnose and fix React build failures across Vite, webpack, Next.js, CRA, Parcel, esbuild, and Bun. Handles JSX/TSX compile errors, hydration mismatches, server/client component boundary failures, missing types, and bundler-specific configuration issues with minimal, surgical changes.
+description: Diagnose and fix React build failures (this repo: Vite 8 + `tsc -b`). Handles JSX/TSX compile errors, missing types, and bundler configuration issues with minimal, surgical changes.
 tools: Read, Write, Edit, Bash, Grep, Glob
 model: sonnet
 ---
