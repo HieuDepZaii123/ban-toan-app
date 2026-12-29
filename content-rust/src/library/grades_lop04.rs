@@ -335,7 +335,7 @@ pub(super) static LOP04: Node = Object(&[
                     ("summary", Text("Trung bình cộng của vài số là tổng các số đó chia cho số các số. Mỗi số được cộng một lần.")),
                     ("examples", List(&[
                         Object(&[
-                            ("prompt", Text("Điểm bốn bài là $6, 7, 7, 8$. Trung bình cộng bằng bao nhiêu?")),
+                            ("prompt", Text("Điểm bốn bài là $6;\\ 7;\\ 7;\\ 8$. Trung bình cộng bằng bao nhiêu?")),
                             ("steps", List(&[
                                 Object(&[("claim", Text("Tổng bằng $6+7+7+8=28$.")), ("why", Text("Hai bài điểm $7$ đều được cộng."))]),
                                 Object(&[
@@ -349,7 +349,7 @@ pub(super) static LOP04: Node = Object(&[
                     ])),
                     ("drills", List(&[
                         Object(&[
-                            ("prompt", Text("Trung bình cộng của $4, 6, 8$ bằng bao nhiêu?")),
+                            ("prompt", Text("Trung bình cộng của $4;\\ 6;\\ 8$ bằng bao nhiêu?")),
                             ("answer", Text("Trung bình bằng $6$.")),
                             ("checks", List(&[Object(&[("expr", Text("Rational(4+6+8,3)")), ("expect", Text("6"))])])),
                             ("why", Text("Tổng ba số là $18$. Chia cho ba số được $6$.")),
@@ -395,7 +395,7 @@ pub(super) static LOP04: Node = Object(&[
                     ])),
                     ("drills", List(&[
                         Object(&[
-                            ("prompt", Text("Biểu đồ có các cột $4, 4, 1$. Có một cột cao nhất duy nhất không?")),
+                            ("prompt", Text("Biểu đồ có các cột $4;\\ 4;\\ 1$. Có một cột cao nhất duy nhất không?")),
                             ("answer", Text("Không. Hai cột cùng cao $4$.")),
                             ("checks", List(&[Object(&[("expr", Text("Max(4,4,1)")), ("expect", Text("4"))])])),
                             ("why", Text("Giá trị lớn nhất xuất hiện hai lần, nên không có một cột cao nhất duy nhất.")),
@@ -407,7 +407,7 @@ pub(super) static LOP04: Node = Object(&[
                             ("why", Text("Hiệu hai độ cao là phần cột này nhô hơn cột kia.")),
                         ]),
                         Object(&[
-                            ("prompt", Text("Ba cột $1, 2, 3$ có tổng bằng bao nhiêu?")),
+                            ("prompt", Text("Ba cột $1;\\ 2;\\ 3$ có tổng bằng bao nhiêu?")),
                             ("answer", Text("Tổng bằng $6$.")),
                             ("checks", List(&[Object(&[("expr", Text("1+2+3")), ("expect", Text("6"))])])),
                             ("why", Text("Cộng các số đọc được trên biểu đồ cột.")),
@@ -432,11 +432,11 @@ pub(super) static LOP04: Node = Object(&[
                             ("prompt", Text("Một nhóm có ba điểm ở 2, 4, 9. Tâm mới ở số nào?")),
                             ("steps", List(&[
                                 Object(&[
-                                    ("claim", Text("Tổng vị trí là 2 + 4 + 9 = 15.")),
+                                    ("claim", Text("Tổng vị trí là $2+4+9=15$.")),
                                     ("why", Text("Cộng cả ba vị trí trong cùng nhóm.")),
                                 ]),
                                 Object(&[
-                                    ("claim", Text("Ta tính được (2+4+9) ÷ 3 = 5.")),
+                                    ("claim", Text("Ta tính được $(2+4+9):3=5$.")),
                                     ("why", Text("Chia tổng cho đúng số điểm đã cộng.")),
                                 ]),
                             ])),
@@ -453,7 +453,7 @@ pub(super) static LOP04: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Một nhóm có ba điểm ở 1, 3, 5. Tâm mới ở số nào?")),
                             ("answer", Text("Kết quả là 3.")),
-                            ("why", Text("Chia tổng cho đúng số điểm đã cộng. Ta tính được (1+3+5) ÷ 3 = 3.")),
+                            ("why", Text("Chia tổng cho đúng số điểm đã cộng. Ta tính được $(1+3+5):3=3$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("(1+3+5)/3")),
@@ -472,7 +472,7 @@ pub(super) static LOP04: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Một nhóm có ba điểm ở 4, 7, 13. Tâm mới ở số nào?")),
                             ("answer", Text("Kết quả là 8.")),
-                            ("why", Text("Chia tổng cho đúng số điểm đã cộng. Ta tính được (4+7+13) ÷ 3 = 8.")),
+                            ("why", Text("Chia tổng cho đúng số điểm đã cộng. Ta tính được $(4+7+13):3=8$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("(4+7+13)/3")),
@@ -491,7 +491,7 @@ pub(super) static LOP04: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Một nhóm có ba điểm ở 6, 6, 15. Tâm mới ở số nào?")),
                             ("answer", Text("Kết quả là 9.")),
-                            ("why", Text("Chia tổng cho đúng số điểm đã cộng. Ta tính được (6+6+15) ÷ 3 = 9.")),
+                            ("why", Text("Chia tổng cho đúng số điểm đã cộng. Ta tính được $(6+6+15):3=9$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("(6+6+15)/3")),
@@ -520,11 +520,11 @@ pub(super) static LOP04: Node = Object(&[
                             ("prompt", Text("Ba điểm trên trục số có trung bình 4. Thêm điểm 12 vào nhóm. Tâm mới ở số nào?")),
                             ("steps", List(&[
                                 Object(&[
-                                    ("claim", Text("Tổng cũ bằng 3 × 4 = 12. Tổng mới bằng 24.")),
+                                    ("claim", Text("Tổng cũ bằng $3\\times 4=12$. Tổng mới bằng 24.")),
                                     ("why", Text("Nhân trung bình cũ với 3 để lấy tổng cũ.")),
                                 ]),
                                 Object(&[
-                                    ("claim", Text("Ta tính được (3 × 4+12) ÷ 4 = 6.")),
+                                    ("claim", Text("Ta tính được $(3\\times 4+12):4=6$.")),
                                     ("why", Text("Chia tổng mới cho 4 vì bốn điểm có vai trò ngang nhau.")),
                                 ]),
                             ])),
@@ -541,7 +541,7 @@ pub(super) static LOP04: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Ba điểm trên trục số có trung bình 6. Thêm điểm 6 vào nhóm. Tâm mới ở số nào?")),
                             ("answer", Text("Kết quả là 6.")),
-                            ("why", Text("Chia tổng mới cho 4 vì bốn điểm có vai trò ngang nhau. Ta tính được (3 × 6+6) ÷ 4 = 6.")),
+                            ("why", Text("Chia tổng mới cho 4 vì bốn điểm có vai trò ngang nhau. Ta tính được $(3\\times 6+6):4=6$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("(3*6+6)/4")),
@@ -560,7 +560,7 @@ pub(super) static LOP04: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Ba điểm trên trục số có trung bình 8. Thêm điểm 4 vào nhóm. Tâm mới ở số nào?")),
                             ("answer", Text("Kết quả là 7.")),
-                            ("why", Text("Chia tổng mới cho 4 vì bốn điểm có vai trò ngang nhau. Ta tính được (3 × 8+4) ÷ 4 = 7.")),
+                            ("why", Text("Chia tổng mới cho 4 vì bốn điểm có vai trò ngang nhau. Ta tính được $(3\\times 8+4):4=7$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("(3*8+4)/4")),
@@ -579,7 +579,7 @@ pub(super) static LOP04: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Ba điểm trên trục số có trung bình 13. Thêm điểm 1 vào nhóm. Tâm mới ở số nào?")),
                             ("answer", Text("Kết quả là 10.")),
-                            ("why", Text("Chia tổng mới cho 4 vì bốn điểm có vai trò ngang nhau. Ta tính được (3 × 13+1) ÷ 4 = 10.")),
+                            ("why", Text("Chia tổng mới cho 4 vì bốn điểm có vai trò ngang nhau. Ta tính được $(3\\times 13+1):4=10$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("(3*13+1)/4")),
@@ -620,7 +620,7 @@ pub(super) static LOP04: Node = Object(&[
                                     ("why", Text("Mẫu số cho biết số phần bằng nhau của cả quỹ. Tử số đếm số phần được chọn.")),
                                 ]),
                                 Object(&[
-                                    ("claim", Text("Ta tính được $120\\div 4\\times 3=90$.")),
+                                    ("claim", Text("Ta tính được $120:4\\times 3=90$.")),
                                     ("why", Text("Tìm giá trị một phần rồi nhân với số phần dành cho sách.")),
                                 ]),
                             ])),
@@ -637,7 +637,7 @@ pub(super) static LOP04: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Quỹ có 60 nghìn đồng. Chia đều thành 3 phần và dành 1 phần mua sách. Tiền sách là bao nhiêu nghìn đồng?")),
                             ("answer", Text("Kết quả là 20 nghìn đồng.")),
-                            ("why", Text("Tìm giá trị một phần rồi nhân với số phần dành cho sách. Ta tính được $60\\div 3\\times 1=20$.")),
+                            ("why", Text("Tìm giá trị một phần rồi nhân với số phần dành cho sách. Ta tính được $60:3\\times 1=20$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("60/3*1")),
@@ -656,7 +656,7 @@ pub(super) static LOP04: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Quỹ có 150 nghìn đồng. Chia đều thành 5 phần và dành 2 phần mua sách. Tiền sách là bao nhiêu nghìn đồng?")),
                             ("answer", Text("Kết quả là 60 nghìn đồng.")),
-                            ("why", Text("Tìm giá trị một phần rồi nhân với số phần dành cho sách. Ta tính được $150\\div 5\\times 2=60$.")),
+                            ("why", Text("Tìm giá trị một phần rồi nhân với số phần dành cho sách. Ta tính được $150:5\\times 2=60$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("150/5*2")),
@@ -675,7 +675,7 @@ pub(super) static LOP04: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Quỹ có 280 nghìn đồng. Chia đều thành 8 phần và dành 5 phần mua sách. Tiền sách là bao nhiêu nghìn đồng?")),
                             ("answer", Text("Kết quả là 175 nghìn đồng.")),
-                            ("why", Text("Tìm giá trị một phần rồi nhân với số phần dành cho sách. Ta tính được $280\\div 8\\times 5=175$.")),
+                            ("why", Text("Tìm giá trị một phần rồi nhân với số phần dành cho sách. Ta tính được $280:8\\times 5=175$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("280/8*5")),

@@ -1,0 +1,207 @@
+/* Xưởng sáng tạo: dùng màu và chữ của tờ giấy chung. */
+.make-card {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin-top: 24px;
+}
+
+.make-grid .make-card {
+  margin-top: 0;
+}
+
+.make-card h2 {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+}
+
+.make-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+
+.make-card h4 {
+  margin: 0 0 4px;
+}
+
+.make-section {
+  margin-top: 28px;
+}
+
+.make-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 16px;
+}
+
+.make-art {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  margin-top: 12px;
+}
+
+@media (max-width: 640px) {
+  .make-art {
+    grid-template-columns: 1fr;
+  }
+}
+
+.make-art svg {
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--sheet);
+}
+
+.make-art path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+}
+
+.make-controls {
+  display: grid;
+  gap: 10px;
+}
+
+.make-slider {
+  display: grid;
+  gap: 4px;
+}
+
+.make-slider input {
+  width: 100%;
+}
+
+.make-fact {
+  background: var(--accent-soft);
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin: 0;
+}
+
+.make-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px;
+}
+
+.make-row label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.make-card input,
+.make-card textarea {
+  min-height: 44px;
+  padding: 6px 10px;
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--sheet);
+  color: var(--ink);
+  max-width: 100%;
+}
+
+.make-num input {
+  width: 4.5em;
+}
+
+.make-game .make-row input {
+  width: 15em;
+}
+
+.make-msg:empty {
+  display: none;
+}
+
+.make-msg {
+  font-weight: 600;
+}
+
+.make-targets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+  margin: 8px 0;
+}
+
+.make-targets li {
+  min-width: 2.2em;
+  padding: 4px 8px;
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+}
+
+.make-targets li.is-done {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+  color: var(--ink);
+}
+
+.make-found {
+  margin: 6px 0 0;
+  padding-left: 1.4em;
+  font-variant-numeric: tabular-nums;
+}
+
+.make-why {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+}
+
+.make-form {
+  display: grid;
+  gap: 10px;
+  max-width: 640px;
+}
+
+.make-form label {
+  display: grid;
+  gap: 4px;
+}
+
+.make-form .text-btn {
+  justify-self: start;
+}
+
+.make-link {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.make-link input {
+  flex: 1 1 260px;
+}
+
+.make-friend {
+  border-left: 4px solid var(--accent);
+}
+
+.make-pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.make-hint {
+  background: var(--accent-soft);
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+.make-more {
+  margin-top: 28px;
+}

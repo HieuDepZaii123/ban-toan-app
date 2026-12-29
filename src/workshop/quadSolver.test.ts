@@ -30,6 +30,17 @@ test("parallelogram and isosceles trapezoid", () => {
   expect(facts("thang-can", { a: 10, b: 4, c: 5 })).toMatchObject({ "Chiều cao": 4 });
 });
 
+test("trapezoid from two legs, from height and angle, and a right trapezoid", () => {
+  const legs = facts("thang", { a: 12, b: 5, c: 5, d: Math.sqrt(32) });
+  expect(legs).toMatchObject({ "Chiều cao": 4, "Góc A": 53.13, "Góc B": 45, "Diện tích": 34, "Đường trung bình": 8.5 });
+  expect(facts("thang", { a: 12, b: 5, h: 4, alpha: 45 })).toMatchObject({ AD: 5.66, BC: 5, "Diện tích": 34 });
+  expect(facts("thang", { a: 12, b: 5, h: 4, alpha: 120 })["AD"]).toBeCloseTo(4.62, 2);
+  expect(facts("thang-vuong", { a: 9, b: 5, h: 3 })).toMatchObject({ BC: 5, "Góc A": 90, "Diện tích": 21 });
+  expect(facts("thang-vuong", { a: 9, b: 5, c: 5 })).toMatchObject({ "Chiều cao": 3 });
+  expect(solveQuad("thang", { a: 12, b: 5, c: 1, d: 1 })).toMatchObject({ ok: false });
+  expect(solveQuad("thang-vuong", { a: 9, b: 5, c: 3 })).toMatchObject({ ok: false });
+});
+
 test("explains impossible inputs", () => {
   expect(solveQuad("chu-nhat", { b: 12, d: 10 })).toMatchObject({ ok: false });
   expect(solveQuad("thang-can", { a: 4, b: 10, h: 4 })).toMatchObject({ ok: false, message: expect.stringContaining("Đáy nhỏ") });

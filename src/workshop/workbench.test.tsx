@@ -47,7 +47,7 @@ test("volume graph agrees with physical solids, inverse and best one-percent set
 
 test("both languages have complete checks and exact numeric grading",()=>{
   const ids=Object.keys(trail) as ToolId[];
-  expect(ids).toHaveLength(28);
+  expect(ids).toHaveLength(33);
   for(const id of ids){
     const q=trail[id];
     for(const entry of [...q.prompt,...q.hint,...q.solution])expect(entry.trim().length).toBeGreaterThan(5);
@@ -69,10 +69,12 @@ test("filter, keyboard selection, wrong and correct answers, saved progress and 
   const view=render(nav);
   const search=screen.getByRole("searchbox");
   fireEvent.change(search,{target:{value:"tiep tuyen"}});
+  expect(within(screen.getByRole("group")).getAllByRole("button").map(b=>b.textContent)).toEqual(["quy-tich","goc-duong-tron"]);
+  fireEvent.change(search,{target:{value:"phan xa"}});
   expect(within(screen.getByRole("group")).getAllByRole("button")).toHaveLength(1);
   fireEvent.keyDown(search,{key:"Enter"});
   expect(select).toHaveBeenCalledWith("quy-tich");
-  fireEvent.click(screen.getByText(/Tự kiểm · 0\/28/));
+  fireEvent.click(screen.getByText(/Tự kiểm · 0\/33/));
   const check=()=>fireEvent.click(screen.getByText("Chấm bài"));
   check();
   expect(screen.getByRole("textbox")).toHaveAttribute("aria-invalid","true");
@@ -82,7 +84,7 @@ test("filter, keyboard selection, wrong and correct answers, saved progress and 
   expect(screen.getByText(/Đúng!/)).toBeVisible();
   view.unmount();
   const second=render(nav);
-  fireEvent.click(screen.getByText(/Tự kiểm · 1\/28/));
+  fireEvent.click(screen.getByText(/Tự kiểm · 1\/33/));
   vi.spyOn(Storage.prototype,"setItem").mockImplementation(()=>{throw Error()});
   fireEvent.change(screen.getByRole("textbox"),{target:{value:"87.5"}});check();
   expect(screen.getByText(/chặn lưu/)).toBeVisible();

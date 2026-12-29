@@ -296,6 +296,8 @@ export const middle: Scenes = {
   "9/rut-gon-can": ["Tấm vuông có diện tích 72 xentimét vuông, cạnh bằng a căn hai xentimét.", ()=>square("a√2 cm","72 cm²")],
   "9/nhan-can": ["Vườn chữ nhật có cạnh dài căn 27 m và cạnh ngắn căn 12 m.", ()=><>
     {box(106,40,174,116,mint)}{label(193,20,"√27 m")}{label(62,98,"√12 m")}{label(193,98,"? m²",teal,22)}</>],
+  "9/truc-can-mau": ["Tấm gỗ chữ nhật diện tích 12 đề-xi-mét vuông, một cạnh dài căn 6 đề-xi-mét.", ()=><>
+    {box(84,54,200,100,gold,rust)}{label(184,104,"12 dm²")}{label(184,32,"a√6 dm",rust,20)}{label(42,104,"√6 dm",teal)}</>],
   "9/y-ax2": ["Đồ thị quãng đường s bằng 1,5 lần bình phương thời gian, đánh dấu t bằng 6.", ()=>
     plot({x:[0,7],y:[0,75],f:t=>1.5*t*t,axes:["t","s"],marks:[[6,"6"]],notes:["1,5t²","s(6) = ?"]})],
   "9/doi-xung": ["Parabol y bằng ax², đánh dấu hai điểm đối xứng tại âm 3 và 3. Giá trị tại 3 là 12 cm.", ()=>
@@ -321,10 +323,32 @@ export const middle: Scenes = {
     {line(115,88,271,23)}{path("M115 37 H129 V23","none",ink,2)}
     {dot(115,88,4,ink)}{dot(271,23,5,rust)}{label(85,65,"5 cm",ink,16)}
     {label(216,78,"13 cm")}{label(304,23,"?",rust,22)}</>],
+  "9/vi-tri-dt-dtron": ["Bồn hoa tròn bán kính 10 m, lối đi thẳng cách tâm 6 m cắt qua bồn.", ()=><>
+    {dot(150,84,66,mint,teal)}{line(24,123.6,336,123.6,guide,7)}{line(97.2,123.6,202.8,123.6,rust,7)}
+    {line(150,84,150,123.6,blue,2.5,true)}{line(150,84,97.2,123.6,ink,2.5)}{path("M150 113 H160 V123","none",blue,2)}{dot(150,84,4,ink)}
+    {label(150,68,"O")}{label(180,102,"6 m",blue,17)}{label(114,88,"10 m",ink,14)}{label(250,96,"? m",rust,20)}{line(238,106,196,119,rust,1.5)}{label(290,144,"Lối đi",ink,16)}</>],
+  "9/vi-tri-hai-dtron": ["Hai bánh răng tròn bán kính 7 cm và 4 cm tiếp xúc ngoài với nhau.", ()=><>
+    {dot(112,78,63,mint,teal)}{dot(211,78,36,peach,rust)}{line(112,78,211,78,ink,2.5)}{dot(112,78,4,ink)}{dot(211,78,4,ink)}{dot(175,78,4,blue)}
+    {label(143,62,"7 cm",teal,17)}{label(212,60,"4 cm",rust,15)}{span(112,211,168,"")}{label(244,164,"? cm",rust)}</>],
   "9/goc-noi-tiep": ["Hai bán kính tạo góc 116°. Góc có đỉnh trên cung lớn cùng chắn cung nhỏ ấy.", ()=><>
     {dot(180,88,74,sky,blue)}{path("M117.24 48.79 L180 88 L242.76 48.79 A74 74 0 0 0 117.24 48.79Z",gold,rust)}
     {path("M117.24 48.79 L180 162 L242.76 48.79","none",teal,3)}{dot(180,88,4,rust)}
     {label(180,49,"116°",ink,16)}{label(180,128,"?",teal,20)}</>],
+  "9/ngoai-noi-tiep-tg": ["Vườn tam giác vuông có hai cạnh góc vuông 30 m và 40 m, vòi tưới cách đều ba góc.", ()=><>
+    <circle cx={180} cy={88} r={70} fill={sky} stroke={blue} strokeWidth="2" strokeDasharray="5 5"/>
+    {path("M124 130 V46 L236 130Z",mint)}{path("M124 120 H134 V130","none",teal,2)}
+    {line(180,88,124,130,rust,2.5,true)}{line(124,46,236,130,rust,2.5)}{dot(180,88,6,blue)}
+    {label(82,88,"30 m",teal)}{label(180,144,"40 m",teal,16)}{label(288,58,"Vòi tưới",blue,17)}{line(256,62,188,85,blue,1.5)}</>],
+  "9/da-giac-deu": ["Vòng đu quay có mười hai ca-bin cách đều nhau, hai nan liền nhau được tô đậm.", ()=><>
+    {dot(180,88,70,paper,teal)}
+    {repeat(12,i=>{ const a=i*Math.PI/6, x=180+70*Math.sin(a), y=88-70*Math.cos(a);
+      return <>{line(180,88,x,y,i<2?rust:guide,i<2?3.5:1.5)}{dot(x,y,8,i<2?gold:mint,i<2?rust:teal)}</>; })}
+    {dot(180,88,5,ink)}{label(238,20,"?°",rust,20)}{label(306,88,"12 ca-bin",ink,17)}</>],
+  "9/phep-quay": ["Mặt đồng hồ, kim phút quay từ số 12 đến số 5 theo chiều kim đồng hồ.", ()=><>
+    {dot(180,88,82,paper,ink)}
+    {repeat(12,i=>label(180+68*Math.sin((i+1)*Math.PI/6),88-68*Math.cos((i+1)*Math.PI/6),i+1,ink,15))}
+    {line(180,88,180,36,guide,3,true)}{line(180,88,206,133,teal,4)}{path("M180 60 A28 28 0 0 1 194 112.25","none",rust,2.5)}
+    {dot(180,88,5,ink)}{label(228,88,"?°",rust,20)}</>],
   "9/tru": ["Lòng ống hình trụ có bán kính đáy 3 cm và chiều cao 10 cm.", ()=>roundSolid(false)],
   "9/non-cau": ["Hình nón có bán kính đáy 6 cm, chiều cao vuông góc với đáy 9 cm.", ()=>roundSolid(true)],
   "9/hinh-cau-9": ["Mặt cầu có bán kính nối tâm đến bề mặt dài 7 cm.", ()=><>
@@ -337,4 +361,83 @@ export const middle: Scenes = {
     {label(283,97,"…",ink,30)}{label(179,146,"? món",rust)}</>],
   "9/he-gia-ve": ["Hàng trên hai vé lớn và một vé nhỏ giá 170 nghìn. Hàng dưới một lớn một nhỏ giá 100 nghìn.", ()=><>
     {tickets(2,170,50)}{tickets(1,100,125)}</>],
+  "6/cong-tru-phan-so-6": ["Bể nước có hai vòi: mỗi giờ vòi A chảy 1/3 bể, vòi B chảy 1/6 bể.", ()=><>
+    {box(110,40,140,110,paper,ink)}{repeat(6,i=>line(110,40+110*i/6,250,40+110*i/6,guide,1,true))}
+    {box(110,95,140,55,sky,blue)}{line(110,113.3,250,113.3,rust,2)}
+    {label(180,132,"A: 1/3",blue,16)}{label(180,104,"B: 1/6",rust,14)}
+    {label(54,70,"Vòi A",blue,17)}{arrow(30,92,98,92,blue)}{label(306,70,"Vòi B",rust,17)}{arrow(330,92,262,92,rust)}
+    {label(180,20,"Sau 1 giờ",ink,17)}</>],
+  "6/nhan-chia-phan-so-6": ["Chai dầu có 3/4 lít, mỗi lần dùng 1/16 lít.", ()=><>
+    {span(30,330,46,"1 lít")}{repeat(16,i=>box(30+18.75*i,62,18.75,42,i<12 ? gold : paper,rust))}{box(30,62,18.75,42,mint,teal)}
+    {label(82,130,"1 lần: 1/16 lít",teal,16)}{label(262,130,"Có 3/4 lít",rust,17)}</>],
+  "6/tinh-nhanh": ["Mười lăm quyển sổ, mỗi quyển giá 98 nghìn đồng, thiếu 2 nghìn là tròn 100.", ()=><>
+    {picture("book",74,72,92)}{label(74,138,"15 quyển",teal)}{label(142,76,"×",ink,24)}
+    {box(166,58,150,38,mint)}{box(316,58,14,38,peach,rust)}{label(241,77,"98 nghìn",teal)}{label(300,118,"thiếu 2",rust,16)}{label(248,146,"tròn 100 nghìn",ink,17)}</>],
+  "7/doi-dinh": ["Hai lưỡi kéo bắt chéo nhau, góc mở 35 độ, góc kề bù cần tìm.", ()=><>
+    {line(65.6,51.9,294.4,124.1,teal,6)}{line(65.6,124.1,294.4,51.9,blue,6)}{dot(180,88,7,gold,ink)}
+    {label(262,88,"35°",rust,20)}{label(180,46,"?",rust,24)}</>],
+  "7/song-song-7": ["Hai mép đường song song bị một vạch sơn cắt. Góc phía trong ở mép trên là 72 độ, góc trong cùng phía ở mép dưới cần tìm.", ()=><>
+    {line(30,45,330,45,ink,4)}{line(30,130,330,130,ink,4)}{line(156.3,160,203.3,15,gold,6)}
+    {label(162,64,"72°",rust,19)}{label(144,112,"?",rust,24)}{label(275,88,"Lòng đường",guide,16)}</>],
+  "7/luy-thua-huu-ti": ["Tờ giấy dày 0,1 mm được gấp đôi 7 lần.", ()=>flow("0,1 mm","× 2","? mm",["Tờ giấy","Gấp 7 lần","Độ dày"])],
+  "7/chia-ti-le": ["Hỗn hợp 45 kg gồm 1 phần xi măng, 3 phần cát và 5 phần đá bằng nhau.", ()=><>
+    {span(36,324,46,"45 kg")}{repeat(9,i=>box(36+32*i,64,32,40,i<1 ? sky : i<4 ? gold : mint,ink))}
+    {label(56,124,"Xi măng",blue,15)}{label(140,124,"Cát",rust,17)}{label(244,124,"Đá: ? kg",teal,18)}</>],
+  "8/lap-pt": ["Cùng quãng đường từ nhà đến trường: đi bộ 5 km/h, đạp xe 15 km/h. Đi bộ lâu hơn 20 phút.", ()=><>
+    {picture("home",48,74,76)}{box(284,42,62,58,peach,rust)}{label(315,71,"Trường",rust,15)}
+    {arrow(94,56,274,56,teal)}{arrow(94,92,274,92,blue)}{label(184,38,"Đi bộ 5 km/h",teal,17)}{label(184,110,"Đạp xe 15 km/h",blue,17)}
+    {label(180,148,"Đi bộ lâu hơn 20 phút",ink,17)}</>],
+  "8/thales": ["Tam giác ABC có MN song song với BC. AM dài 1,2 m, MB dài 1,8 m, AN dài 1,4 m.", ()=><>
+    {path("M180 28 L60 150 H300Z",mint)}{line(132,76.8,228,76.8,rust,4)}
+    {label(180,12,"A",ink,16)}{label(114,78,"M",ink,16)}{label(246,78,"N",ink,16)}{label(46,152,"B",ink,16)}{label(314,152,"C",ink,16)}
+    {label(124,46,"1,2 m",teal,16)}{label(62,112,"1,8 m",teal,16)}{label(236,46,"1,4 m",teal,16)}{label(296,112,"? m",rust,18)}</>],
+  "8/duong-trung-binh": ["Hồ nước nằm giữa B và C. M, N là trung điểm của AB và AC, MN dài 35 m.", ()=><>
+    <ellipse cx={180} cy={134} rx={84} ry={17} fill={sky} stroke={blue} strokeWidth={2}/>
+    {line(180,22,56,140)}{line(180,22,304,140)}{line(56,140,304,140,guide,2,true)}{line(118,81,242,81,rust,4)}
+    {label(198,20,"A",ink,16)}{label(100,78,"M",ink,16)}{label(260,78,"N",ink,16)}{label(40,142,"B",ink,16)}{label(320,142,"C",ink,16)}
+    {label(180,62,"35 m",rust,17)}{label(180,128,"Hồ",blue,16)}{label(180,163,"BC = ? m",teal,17)}</>],
+  "8/phan-giac": ["Tam giác ABC có AB 20 m, AC 30 m, BC 40 m. AD là phân giác góc A, D nằm trên BC.", ()=><>
+    {path("M139.4 50.6 L50 145 H310Z",mint)}{line(139.4,50.6,154,145,rust,3,true)}{dot(154,145,4,rust)}
+    {label(139,34,"A",ink,16)}{label(36,146,"B",ink,16)}{label(324,146,"C",ink,16)}{label(154,162,"D",ink,16)}
+    {label(68,92,"20 m",teal,17)}{label(252,88,"30 m",teal,17)}{label(100,162,"? m",rust,17)}{label(250,162,"BC = 40 m",ink,16)}</>],
+  "8/xs-ti-so": ["Vòng quay chia 12 phần bằng nhau, 3 phần được tô màu là phần có quà.", ()=><>
+    {repeat(12,i=>{const at=(k: number)=>(110+68*Math.cos(k*Math.PI/6)).toFixed(1)+" "+(88+68*Math.sin(k*Math.PI/6)).toFixed(1);
+      return path("M110 88 L"+at(i)+" A68 68 0 0 1 "+at(i+1)+"Z",i%4 ? paper : gold,ink,1.8);})}
+    {dot(110,88,6,rust)}{label(268,68,"12 phần",ink,19)}{label(268,104,"3 phần có quà",rust,18)}</>],
+  "8/xs-thuc-nghiem-8": ["Trong 200 hạt gieo thử có 184 hạt nảy mầm.", ()=>portion(184,200,"200 hạt gieo thử","184 nảy mầm","16 không")],
+  "9/pt-tich": ["Mảnh vườn vuông cạnh x được nối thêm 3 m, tổng diện tích 40 m².", ()=><>
+    {box(96,34,104,104,mint)}{box(200,34,62,104,gold,rust)}{label(148,86,"Vườn vuông",teal,16)}{label(231,86,"Thêm",rust,16)}
+    {label(80,86,"x",ink,19)}{label(148,156,"x",ink,19)}{label(231,156,"3 m",ink)}{label(180,17,"Tất cả 40 m²",blue)}</>],
+  "9/pt-mau": ["12 g muối hòa với nước thành dung dịch nồng độ 8%.", ()=>flow("12 g","+ ? g","8%",["Muối","Nước","Dung dịch"])],
+  "9/can-bac-ba": ["Bể cá hình lập phương có dung tích 343 lít.", ()=><>
+    {box(125,52,92,92,sky,blue)}{path("M125 52 L157 24 H249 L217 52Z",paper,blue)}{path("M217 52 L249 24 V116 L217 144Z",mint,blue)}
+    {label(171,98,"343 lít",blue)}{label(171,161,"? dm",rust,19)}</>],
+  "9/tu-giac-noi-tiep": ["Tứ giác ABCD có bốn đỉnh trên đường tròn. Góc A bằng 82 độ, góc C cần tìm.", ()=><>
+    <circle cx={180} cy={88} r={72} fill={sky} stroke={blue} strokeWidth={2.5}/>{path("M108 88 L190 16.7 L250.9 100.5 L190 159.3Z",mint)}
+    {label(94,88,"A",ink,16)}{label(206,11,"B",ink,16)}{label(266,103,"C",ink,16)}{label(206,166,"D",ink,16)}
+    {label(136,88,"82°",rust,19)}{label(230,99,"?",rust,24)}</>],
+  "9/do-dai-cung": ["Con lắc dài 60 cm quét góc 30 độ, đầu con lắc vạch một cung.", ()=><>
+    {line(148.9,131.9,180,16,teal)}{line(211.1,131.9,180,16,teal)}{path("M148.9 131.9 A120 120 0 0 0 211.1 131.9","none",rust,4)}
+    {dot(180,16,5,ink)}{dot(148.9,131.9,8,gold,rust)}{dot(211.1,131.9,8,gold,rust)}
+    {label(126,72,"60 cm",teal)}{label(180,92,"30°",ink,17)}{label(180,161,"Cung dài ?π cm",rust)}</>],
+  "9/khong-gian-mau-9": ["Bảng ghép 3 món cơm với 4 loại nước.", ()=><>
+    {repeat(4,i=>label(136+i*60,22,"Nước "+(i+1),blue,15))}{repeat(3,i=>label(62,58+i*42,"Cơm "+(i+1),rust,16))}
+    {repeat(12,i=>box(110+(i%4)*60,42+Math.floor(i/4)*42,52,32,mint))}</>],
+  "9/lai-suat": ["Gửi 20 triệu đồng, mỗi năm số tiền nhân với 1,05, trong 2 năm.", ()=>flow("20 triệu","× 1,05","? triệu",["Ban đầu","Mỗi năm","Sau 2 năm"])],
+  "9/dong-nuoc": ["Ca nô xuôi dòng 28 km/h, ngược dòng 22 km/h. Cần tìm vận tốc dòng nước.", ()=><>
+    {box(20,14,320,148,sky,blue,8)}{arrow(60,56,300,56,teal,4)}{arrow(300,104,60,104,rust,4)}
+    {label(180,36,"Xuôi dòng 28 km/h",teal)}{label(180,84,"Ngược dòng 22 km/h",rust)}
+    {arrow(60,140,104,140,blue)}{label(210,140,"Dòng nước ? km/h",blue)}</>],
+  "9/on10-rut-gon": ["Khung vuông nhỏ có diện tích x cm², khung lớn có cạnh dài hơn 3 cm.", ()=><>
+    {box(66,58,80,80,mint)}{box(208,24,114,114,peach,rust)}{label(106,98,"x cm²",teal)}{label(265,81,"x = 49",ink)}
+    {label(106,156,"√x cm",teal)}{label(265,156,"√x + 3 = ? cm",rust)}</>],
+  "9/on10-vi-et": ["Mảnh đất chữ nhật có hai cạnh là hai nghiệm x₁, x₂, diện tích 45 m².", ()=><>
+    {box(88,30,184,102,mint)}{label(180,81,"45 m²",teal,20)}{label(180,151,"x₁",rust,20)}{label(68,81,"x₂",rust,20)}</>],
+  "9/on10-lap-he": ["Có 90 vé gồm loại 50 nghìn và loại 80 nghìn, tổng tiền 5 400 nghìn đồng.", ()=><>
+    {badge(100,52,128,"50 nghìn")}{badge(260,52,128,"80 nghìn",true)}{label(180,52,"+",ink,24)}
+    {label(100,98,"x vé",teal)}{label(260,98,"y vé",rust)}{label(180,142,"90 vé, thu 5 400 nghìn",ink)}</>],
+  "9/on10-hinh": ["Mái vòm là cung tròn tâm O, dây AB dài 24 m, tâm cách dây 5 m.", ()=><>
+    {path("M72 105 A117 117 0 0 1 288 105Z",sky,blue,3)}{line(180,150,180,105,teal,2.5,true)}{line(180,150,72,105,rust,3)}
+    {dot(180,150,4,ink)}{label(180,86,"24 m",blue)}{label(204,128,"5 m",teal,17)}{label(110,142,"? m",rust,19)}
+    {label(56,106,"A",ink,16)}{label(304,106,"B",ink,16)}{label(196,162,"O",ink,16)}</>],
 };

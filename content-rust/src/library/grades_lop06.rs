@@ -39,13 +39,13 @@ pub(super) static LOP06: Node = Object(&[
                             ("why", Text("Ngoặc bắt buộc cộng hai số trước. Tổng $5$ nhân với $4$ bằng $20$.")),
                         ]),
                         Object(&[
-                            ("prompt", Text("Tính $20-6\\div 2$.")),
+                            ("prompt", Text("Tính $20-6:2$.")),
                             ("answer", Text("Giá trị bằng $17$.")),
                             ("checks", List(&[Object(&[("expr", Text("20-6/2")), ("expect", Text("17"))])])),
                             ("why", Text("Phép chia đứng trước phép trừ. Thương $3$ được trừ khỏi $20$.")),
                         ]),
                         Object(&[
-                            ("prompt", Text("Tính $8\\div 2+1$.")),
+                            ("prompt", Text("Tính $8:2+1$.")),
                             ("answer", Text("Giá trị bằng $5$.")),
                             ("checks", List(&[Object(&[("expr", Text("8/2+1")), ("expect", Text("5"))])])),
                             ("why", Text("Chia trước được $4$, rồi cộng $1$. Không cộng $2$ với $1$ trước khi chia.")),
@@ -335,11 +335,11 @@ pub(super) static LOP06: Node = Object(&[
                             ("prompt", Text("Nhiệt độ thật là -2 °C, dự báo là -5 °C. Phần dư bằng bao nhiêu độ C?")),
                             ("steps", List(&[
                                 Object(&[
-                                    ("claim", Text("Phép trừ cần tính là −2 − (−5).")),
+                                    ("claim", Text("Phép trừ cần tính là $-2-(-5)$.")),
                                     ("why", Text("Viết nhiệt độ thật trước dấu trừ.")),
                                 ]),
                                 Object(&[
-                                    ("claim", Text("Ta tính được -2-(-5) = 3.")),
+                                    ("claim", Text("Ta tính được $-2-(-5)=3$.")),
                                     ("why", Text("Trừ số âm tương đương cộng số đối của nó.")),
                                 ]),
                             ])),
@@ -356,7 +356,7 @@ pub(super) static LOP06: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Nhiệt độ thật là 6 °C, dự báo là 8 °C. Phần dư bằng bao nhiêu độ C?")),
                             ("answer", Text("Kết quả là -2 °C.")),
-                            ("why", Text("Trừ một số là cộng với số đối của nó. Ta tính được 6-(8) = -2.")),
+                            ("why", Text("Trừ một số là cộng với số đối của nó. Ta tính được $6-8=-2$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("6-(8)")),
@@ -375,7 +375,7 @@ pub(super) static LOP06: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Nhiệt độ thật là -3 °C, dự báo là 4 °C. Phần dư bằng bao nhiêu độ C?")),
                             ("answer", Text("Kết quả là -7 °C.")),
-                            ("why", Text("Trừ một số là cộng với số đối của nó. Ta tính được -3-(4) = -7.")),
+                            ("why", Text("Trừ một số là cộng với số đối của nó. Ta tính được $-3-4=-7$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("-3-(4)")),
@@ -394,7 +394,7 @@ pub(super) static LOP06: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Nhiệt độ thật là -9 °C, dự báo là -2 °C. Phần dư bằng bao nhiêu độ C?")),
                             ("answer", Text("Kết quả là -7 °C.")),
-                            ("why", Text("Trừ số âm tương đương cộng số đối của nó. Ta tính được -9-(-2) = -7.")),
+                            ("why", Text("Trừ số âm tương đương cộng số đối của nó. Ta tính được $-9-(-2)=-7$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("-9-(-2)")),
@@ -416,7 +416,7 @@ pub(super) static LOP06: Node = Object(&[
                     ("id", Text("hoc-may-tiep-6")),
                     ("title", Text("Tìm biên ảnh bằng phép trừ")),
                     ("titleEn", Text("Detecting edges by subtraction")),
-                    ("summary", Text("Trong ảnh nhị phân, ô sáng mang giá trị 1, ô tối mang giá trị 0. Bộ lọc lấy tổng cột phải trừ tổng cột trái của khung 3 × 3.")),
+                    ("summary", Text("Trong ảnh nhị phân, ô sáng mang giá trị 1, ô tối mang giá trị 0. Bộ lọc lấy tổng cột phải trừ tổng cột trái của khung $3\\times 3$.")),
                     ("dataNote", Text("Thử trên mô phỏng với bộ số riêng. Tìm vị trí cho kết quả lớn nhất rồi kiểm tra hai cột ngoài.")),
                     ("examples", List(&[
                         Object(&[
@@ -427,7 +427,7 @@ pub(super) static LOP06: Node = Object(&[
                                     ("why", Text("Viết số bên phải trước dấu trừ.")),
                                 ]),
                                 Object(&[
-                                    ("claim", Text("Ta tính được 1-3 = -2.")),
+                                    ("claim", Text("Ta tính được $1-3=-2$.")),
                                     ("why", Text("Dấu âm cho biết bên trái có nhiều ô sáng hơn. Hai tổng bằng nhau cho kết quả 0.")),
                                 ]),
                             ])),
@@ -444,7 +444,7 @@ pub(super) static LOP06: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Cột trái có 0 ô sáng, cột phải có 3 ô sáng. Đáp ứng của bộ lọc bằng bao nhiêu?")),
                             ("answer", Text("Kết quả là 3.")),
-                            ("why", Text("Dấu âm cho biết bên trái có nhiều ô sáng hơn. Hai tổng bằng nhau cho kết quả 0. Ta tính được 3-0 = 3.")),
+                            ("why", Text("Dấu âm cho biết bên trái có nhiều ô sáng hơn. Hai tổng bằng nhau cho kết quả 0. Ta tính được $3-0=3$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("3-0")),
@@ -463,7 +463,7 @@ pub(super) static LOP06: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Cột trái có 2 ô sáng, cột phải có 2 ô sáng. Đáp ứng của bộ lọc bằng bao nhiêu?")),
                             ("answer", Text("Kết quả là 0.")),
-                            ("why", Text("Dấu âm cho biết bên trái có nhiều ô sáng hơn. Hai tổng bằng nhau cho kết quả 0. Ta tính được 2-2 = 0.")),
+                            ("why", Text("Dấu âm cho biết bên trái có nhiều ô sáng hơn. Hai tổng bằng nhau cho kết quả 0. Ta tính được $2-2=0$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("2-2")),
@@ -482,7 +482,7 @@ pub(super) static LOP06: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Cột trái có 3 ô sáng, cột phải có 0 ô sáng. Đáp ứng của bộ lọc bằng bao nhiêu?")),
                             ("answer", Text("Kết quả là -3.")),
-                            ("why", Text("Dấu âm cho biết bên trái có nhiều ô sáng hơn. Hai tổng bằng nhau cho kết quả 0. Ta tính được 0-3 = -3.")),
+                            ("why", Text("Dấu âm cho biết bên trái có nhiều ô sáng hơn. Hai tổng bằng nhau cho kết quả 0. Ta tính được $0-3=-3$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("0-3")),
@@ -1189,7 +1189,7 @@ pub(super) static LOP06: Node = Object(&[
                                     ("why", Text("Nhân đơn giá với khối lượng ban đầu sẽ thu lại giá gói.")),
                                 ]),
                                 Object(&[
-                                    ("claim", Text("Ta tính được $48\\div 2-63\\div 3=3$.")),
+                                    ("claim", Text("Ta tính được $48:2-63:3=3$.")),
                                     ("why", Text("Chia giá từng gói cho khối lượng rồi lấy đơn giá A trừ đơn giá B.")),
                                 ]),
                             ])),
@@ -1206,7 +1206,7 @@ pub(super) static LOP06: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Gói A giá 30 nghìn đồng nặng 2 kg. Gói B giá 42 nghìn đồng nặng 3 kg. Mỗi kg của A đắt hơn B bao nhiêu nghìn đồng?")),
                             ("answer", Text("Kết quả là 1 nghìn đồng mỗi kg.")),
-                            ("why", Text("Chia giá từng gói cho khối lượng rồi lấy đơn giá A trừ đơn giá B. Ta tính được $30\\div 2-42\\div 3=1$.")),
+                            ("why", Text("Chia giá từng gói cho khối lượng rồi lấy đơn giá A trừ đơn giá B. Ta tính được $30:2-42:3=1$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("30/2-42/3")),
@@ -1225,7 +1225,7 @@ pub(super) static LOP06: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Gói A giá 84 nghìn đồng nặng 3 kg. Gói B giá 125 nghìn đồng nặng 5 kg. Mỗi kg của A đắt hơn B bao nhiêu nghìn đồng?")),
                             ("answer", Text("Kết quả là 3 nghìn đồng mỗi kg.")),
-                            ("why", Text("Chia giá từng gói cho khối lượng rồi lấy đơn giá A trừ đơn giá B. Ta tính được $84\\div 3-125\\div 5=3$.")),
+                            ("why", Text("Chia giá từng gói cho khối lượng rồi lấy đơn giá A trừ đơn giá B. Ta tính được $84:3-125:5=3$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("84/3-125/5")),
@@ -1244,7 +1244,7 @@ pub(super) static LOP06: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Gói A giá 135 nghìn đồng nặng 6 kg. Gói B giá 78 nghìn đồng nặng 4 kg. Mỗi kg của A đắt hơn B bao nhiêu nghìn đồng?")),
                             ("answer", Text("Kết quả là 3 nghìn đồng mỗi kg.")),
-                            ("why", Text("Chia giá từng gói cho khối lượng rồi lấy đơn giá A trừ đơn giá B. Ta tính được $135\\div 6-78\\div 4=3$.")),
+                            ("why", Text("Chia giá từng gói cho khối lượng rồi lấy đơn giá A trừ đơn giá B. Ta tính được $135:6-78:4=3$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("135/6-78/4")),

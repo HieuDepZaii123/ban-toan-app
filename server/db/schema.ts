@@ -105,6 +105,28 @@ export const MIGRATIONS: readonly (readonly string[])[] = [
     "CREATE INDEX IF NOT EXISTS bt_blog_owner ON bt_blog (owner_key, stamp DESC)",
     "ALTER TABLE bt_blog ENABLE ROW LEVEL SECURITY",
   ],
+  [
+    // Bật RLS trên mọi bảng của app, không tạo policy. Trên Supabase, bảng ở schema public không bật RLS
+    // thì ai có khóa anon (publishable) cũng đọc, sửa, xóa được qua Data API: newsletter_subscribers
+    // từng như vậy (email và mã hủy). Máy chủ nối trực tiếp bằng chủ bảng nên vẫn đọc ghi như cũ.
+    "ALTER TABLE orders ENABLE ROW LEVEL SECURITY",
+    "ALTER TABLE payment_events ENABLE ROW LEVEL SECURITY",
+    "ALTER TABLE affiliates ENABLE ROW LEVEL SECURITY",
+    "ALTER TABLE affiliate_visits ENABLE ROW LEVEL SECURITY",
+    "ALTER TABLE affiliate_commissions ENABLE ROW LEVEL SECURITY",
+    "ALTER TABLE chat_hits ENABLE ROW LEVEL SECURITY",
+    "ALTER TABLE newsletter_subscribers ENABLE ROW LEVEL SECURITY",
+    "ALTER TABLE schema_migrations ENABLE ROW LEVEL SECURITY",
+  ],
+  [
+    // Xác nhận email trước khi gửi tin (server/news/newsletter.ts): mã trong thư xác nhận, lúc gửi thư đó,
+    // lúc người nhận bấm Xác nhận và lúc đã gửi thư chào. Người đăng ký trước bản này chưa xác nhận.
+    "ALTER TABLE newsletter_subscribers ADD COLUMN IF NOT EXISTS confirm_token TEXT",
+    "ALTER TABLE newsletter_subscribers ADD COLUMN IF NOT EXISTS confirm_sent_at BIGINT",
+    "ALTER TABLE newsletter_subscribers ADD COLUMN IF NOT EXISTS confirmed_at BIGINT",
+    "ALTER TABLE newsletter_subscribers ADD COLUMN IF NOT EXISTS welcome_sent_at BIGINT",
+    "CREATE UNIQUE INDEX IF NOT EXISTS newsletter_confirm_token ON newsletter_subscribers (confirm_token)",
+  ],
 ];
 
 /** Khóa advisory riêng của app (số tùy chọn, cố định). */

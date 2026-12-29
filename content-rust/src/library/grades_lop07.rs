@@ -237,7 +237,7 @@ pub(super) static LOP07: Node = Object(&[
                                     ("why", Text("Chỉ đếm tài liệu liên quan trong kết quả.")),
                                 ]),
                                 Object(&[
-                                    ("claim", Text("Ta tính được 6 × 100 ÷ 8 = 75.")),
+                                    ("claim", Text("Ta tính được $6\\cdot 100:8=75$.")),
                                     ("why", Text("Chia cho số tài liệu liên quan trong toàn kho rồi nhân 100.")),
                                 ]),
                             ])),
@@ -254,7 +254,7 @@ pub(super) static LOP07: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Kho có 4 tài liệu liên quan. Máy trả 10 tài liệu, trong đó 2 tài liệu liên quan. Độ bao phủ là bao nhiêu phần trăm?")),
                             ("answer", Text("Kết quả là 50 %.")),
-                            ("why", Text("Chia cho số tài liệu liên quan trong toàn kho rồi nhân 100. Ta tính được 2 × 100 ÷ 4 = 50.")),
+                            ("why", Text("Chia cho số tài liệu liên quan trong toàn kho rồi nhân 100. Ta tính được $2\\cdot 100:4=50$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("2*100/4")),
@@ -273,7 +273,7 @@ pub(super) static LOP07: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Kho có 20 tài liệu liên quan. Máy trả 10 tài liệu, trong đó 7 tài liệu liên quan. Độ bao phủ là bao nhiêu phần trăm?")),
                             ("answer", Text("Kết quả là 35 %.")),
-                            ("why", Text("Chia cho số tài liệu liên quan trong toàn kho rồi nhân 100. Ta tính được 7 × 100 ÷ 20 = 35.")),
+                            ("why", Text("Chia cho số tài liệu liên quan trong toàn kho rồi nhân 100. Ta tính được $7\\cdot 100:20=35$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("7*100/20")),
@@ -292,7 +292,7 @@ pub(super) static LOP07: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Kho có 25 tài liệu liên quan. Máy trả 10 tài liệu, trong đó 9 tài liệu liên quan. Độ bao phủ là bao nhiêu phần trăm?")),
                             ("answer", Text("Kết quả là 36 %.")),
-                            ("why", Text("Chia cho số tài liệu liên quan trong toàn kho rồi nhân 100. Ta tính được 9 × 100 ÷ 25 = 36.")),
+                            ("why", Text("Chia cho số tài liệu liên quan trong toàn kho rồi nhân 100. Ta tính được $9\\cdot 100:25=36$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("9*100/25")),
@@ -325,7 +325,7 @@ pub(super) static LOP07: Node = Object(&[
                                     ("why", Text("Khoanh nhóm đã lấy rồi đếm tài liệu đúng trong nhóm.")),
                                 ]),
                                 Object(&[
-                                    ("claim", Text("Ta tính được 100 × 4 ÷ 5 = 80.")),
+                                    ("claim", Text("Ta tính được $100\\cdot 4:5=80$.")),
                                     ("why", Text("Lấy số đúng chia số đã lấy rồi nhân 100. Ở đây số đã lấy luôn dương.")),
                                 ]),
                             ])),
@@ -342,7 +342,7 @@ pub(super) static LOP07: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Máy lấy 4 tài liệu, trong đó 1 tài liệu liên quan. Precision bằng bao nhiêu phần trăm? Nhập số.")),
                             ("answer", Text("Kết quả là 25 %.")),
-                            ("why", Text("Lấy số đúng chia số đã lấy rồi nhân 100. Ở đây số đã lấy luôn dương. Ta tính được 100 × 1 ÷ 4 = 25.")),
+                            ("why", Text("Lấy số đúng chia số đã lấy rồi nhân 100. Ở đây số đã lấy luôn dương. Ta tính được $100\\cdot 1:4=25$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("100*1/4")),
@@ -361,7 +361,7 @@ pub(super) static LOP07: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Máy lấy 8 tài liệu, trong đó 6 tài liệu liên quan. Precision bằng bao nhiêu phần trăm? Nhập số.")),
                             ("answer", Text("Kết quả là 75 %.")),
-                            ("why", Text("Lấy số đúng chia số đã lấy rồi nhân 100. Ở đây số đã lấy luôn dương. Ta tính được 100 × 6 ÷ 8 = 75.")),
+                            ("why", Text("Lấy số đúng chia số đã lấy rồi nhân 100. Ở đây số đã lấy luôn dương. Ta tính được $100\\cdot 6:8=75$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("100*6/8")),
@@ -380,7 +380,7 @@ pub(super) static LOP07: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Máy lấy 20 tài liệu, trong đó 13 tài liệu liên quan. Precision bằng bao nhiêu phần trăm? Nhập số.")),
                             ("answer", Text("Kết quả là 65 %.")),
-                            ("why", Text("Lấy số đúng chia số đã lấy rồi nhân 100. Ở đây số đã lấy luôn dương. Ta tính được 100 × 13 ÷ 20 = 65.")),
+                            ("why", Text("Lấy số đúng chia số đã lấy rồi nhân 100. Ở đây số đã lấy luôn dương. Ta tính được $100\\cdot 13:20=65$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("100*13/20")),
@@ -696,7 +696,7 @@ pub(super) static LOP07: Node = Object(&[
                             ("why", Text("Đi từ trái sang phải theo thời gian. Mốc sau lớn hơn mốc trước nên đoạn đi lên.")),
                         ]),
                         Object(&[
-                            ("prompt", Text("Ba mốc $2, 5, 5$. Đoạn thứ hai đi lên, đi xuống hay nằm ngang?")),
+                            ("prompt", Text("Ba mốc $2;\\ 5;\\ 5$. Đoạn thứ hai đi lên, đi xuống hay nằm ngang?")),
                             ("answer", Text("Đoạn thứ hai nằm ngang.")),
                             ("checks", List(&[Object(&[("expr", Text("5-5")), ("expect", Text("0"))])])),
                             ("why", Text("Hai mốc bằng nhau thì hiệu bằng $0$. Đoạn thẳng nằm ngang.")),
@@ -938,11 +938,11 @@ pub(super) static LOP07: Node = Object(&[
                             ("prompt", Text("Có 3 máy in xong một đơn hàng trong 8 giờ. Dùng 4 máy cùng năng suất, chia đều việc và không có thời gian chờ thì cần mấy giờ?")),
                             ("steps", List(&[
                                 Object(&[
-                                    ("claim", Text("Đơn hàng cần 3 × 8 = 24 giờ máy.")),
+                                    ("claim", Text("Đơn hàng cần $3\\cdot 8=24$ giờ máy.")),
                                     ("why", Text("Tổng số giờ máy cần cho đơn hàng không đổi. Hai máy chạy một giờ làm được bằng một máy chạy hai giờ.")),
                                 ]),
                                 Object(&[
-                                    ("claim", Text("Ta tính được $3\\times 8\\div 4=6$.")),
+                                    ("claim", Text("Ta tính được $3\\cdot 8:4=6$.")),
                                     ("why", Text("Nhân số máy ban đầu với số giờ rồi chia cho số máy mới.")),
                                 ]),
                             ])),
@@ -959,7 +959,7 @@ pub(super) static LOP07: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Có 2 máy in xong một đơn hàng trong 6 giờ. Dùng 3 máy cùng năng suất, chia đều việc và không có thời gian chờ thì cần mấy giờ?")),
                             ("answer", Text("Kết quả là 4 giờ.")),
-                            ("why", Text("Nhân số máy ban đầu với số giờ rồi chia cho số máy mới. Ta tính được $2\\times 6\\div 3=4$.")),
+                            ("why", Text("Nhân số máy ban đầu với số giờ rồi chia cho số máy mới. Ta tính được $2\\cdot 6:3=4$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("2*6/3")),
@@ -978,7 +978,7 @@ pub(super) static LOP07: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Có 5 máy in xong một đơn hàng trong 6 giờ. Dùng 2 máy cùng năng suất, chia đều việc và không có thời gian chờ thì cần mấy giờ?")),
                             ("answer", Text("Kết quả là 15 giờ.")),
-                            ("why", Text("Nhân số máy ban đầu với số giờ rồi chia cho số máy mới. Ta tính được $5\\times 6\\div 2=15$.")),
+                            ("why", Text("Nhân số máy ban đầu với số giờ rồi chia cho số máy mới. Ta tính được $5\\cdot 6:2=15$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("5*6/2")),
@@ -997,7 +997,7 @@ pub(super) static LOP07: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Có 6 máy in xong một đơn hàng trong 14 giờ. Dùng 7 máy cùng năng suất, chia đều việc và không có thời gian chờ thì cần mấy giờ?")),
                             ("answer", Text("Kết quả là 12 giờ.")),
-                            ("why", Text("Nhân số máy ban đầu với số giờ rồi chia cho số máy mới. Ta tính được $6\\times 14\\div 7=12$.")),
+                            ("why", Text("Nhân số máy ban đầu với số giờ rồi chia cho số máy mới. Ta tính được $6\\cdot 14:7=12$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("6*14/7")),
@@ -1026,11 +1026,11 @@ pub(super) static LOP07: Node = Object(&[
                             ("prompt", Text("Một đơn giá 180 nghìn đồng cho 3 áo. Cùng đơn giá, mua 5 áo hết bao nhiêu nghìn đồng?")),
                             ("steps", List(&[
                                 Object(&[
-                                    ("claim", Text("Giá mỗi áo là 180 ÷ 3 = 60 nghìn đồng.")),
+                                    ("claim", Text("Giá mỗi áo là $180:3=60$ nghìn đồng.")),
                                     ("why", Text("Chia tổng tiền cho số sản phẩm dương luôn cho cùng một đơn giá.")),
                                 ]),
                                 Object(&[
-                                    ("claim", Text("Ta tính được $180\\div 3\\times 5=300$.")),
+                                    ("claim", Text("Ta tính được $180:3\\cdot 5=300$.")),
                                     ("why", Text("Tìm giá một áo rồi nhân với số áo mới.")),
                                 ]),
                             ])),
@@ -1047,7 +1047,7 @@ pub(super) static LOP07: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Một đơn giá 120 nghìn đồng cho 4 áo. Cùng đơn giá, mua 6 áo hết bao nhiêu nghìn đồng?")),
                             ("answer", Text("Kết quả là 180 nghìn đồng.")),
-                            ("why", Text("Tìm giá một áo rồi nhân với số áo mới. Ta tính được $120\\div 4\\times 6=180$.")),
+                            ("why", Text("Tìm giá một áo rồi nhân với số áo mới. Ta tính được $120:4\\cdot 6=180$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("120/4*6")),
@@ -1066,7 +1066,7 @@ pub(super) static LOP07: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Một đơn giá 315 nghìn đồng cho 7 áo. Cùng đơn giá, mua 9 áo hết bao nhiêu nghìn đồng?")),
                             ("answer", Text("Kết quả là 405 nghìn đồng.")),
-                            ("why", Text("Tìm giá một áo rồi nhân với số áo mới. Ta tính được $315\\div 7\\times 9=405$.")),
+                            ("why", Text("Tìm giá một áo rồi nhân với số áo mới. Ta tính được $315:7\\cdot 9=405$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("315/7*9")),
@@ -1085,7 +1085,7 @@ pub(super) static LOP07: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Một đơn giá 450 nghìn đồng cho 12 áo. Cùng đơn giá, mua 8 áo hết bao nhiêu nghìn đồng?")),
                             ("answer", Text("Kết quả là 300 nghìn đồng.")),
-                            ("why", Text("Tìm giá một áo rồi nhân với số áo mới. Ta tính được $450\\div 12\\times 8=300$.")),
+                            ("why", Text("Tìm giá một áo rồi nhân với số áo mới. Ta tính được $450:12\\cdot 8=300$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("450/12*8")),

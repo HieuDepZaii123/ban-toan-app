@@ -5,7 +5,7 @@ import type { ScienceId } from "./catalog.ts";
 import { chuyenDeFor, type ChuyenDe } from "./chuyenDe.ts";
 import { Graph, Slider, type Pt } from "./EconomicsMathLab.tsx";
 import { Exercise } from "./ScienceExercise.tsx";
-import { ACCOUNTS, balances, equation, minVarianceWeight, portfolio, statements, type AccountId, type Entry } from "./chuyenDeMath.ts";
+import { ACCOUNTS, balances, caesar, equation, isPrime, letterCounts, minVarianceWeight, portfolio, powMod, rsaToy, statements, type AccountId, type Entry } from "./chuyenDeMath.ts";
 
 type Lang = "vi" | "en";
 
@@ -39,6 +39,8 @@ function TopicBody({ item, lang }: { item: ChuyenDe; lang: Lang }) {
       {(lang === "en" ? item.giaiThich.en : item.giaiThich.vi).map((text) => <p key={text}><MathText text={text} /></p>)}
       {item.lab === "portfolio" && <PortfolioLab lang={lang} />}
       {item.lab === "ledger" && <><LedgerFigure lang={lang} /><LedgerSandbox lang={lang} /></>}
+      {item.lab === "rsa" && <RsaLab lang={lang} />}
+      {item.lab === "caesar" && <CaesarLab lang={lang} />}
       <p><b>{t(lang, "Ứng dụng thực tế:", "Real-life use:")}</b> {t(lang, ...item.ungDung)}</p>
       <p><b>{t(lang, "Kỹ năng rèn được:", "Skills you build:")}</b> <MathText text={t(lang, ...item.kyNang)} /></p>
       {item.luyen.map((drill, i) => (
@@ -271,5 +273,117 @@ function LedgerReport({ entries, lang }: { entries: Entry[]; lang: Lang }) {
         </ul>
       </section>
     </div>
+  );
+}
+
+/* ---------- RSA với số nhỏ ---------- */
+
+const SMALL_PRIMES = [5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61];
+const EXPONENTS = [3, 5, 7, 11, 13, 17];
+
+function RsaLab({ lang }: { lang: Lang }) {
+  const [p, setP] = useState(5);
+  const [q, setQ] = useState(11);
+  const [e, setE] = useState(7);
+  const [m, setM] = useState(2);
+  const { n, phi, d } = rsaToy(p, q, e);
+  const msg = Math.min(m, n - 1);
+  const c = powMod(msg, e, n);
+  const back = d === null ? null : powMod(c, d, n);
+  const pick = (label: string, value: number, options: number[], set: (v: number) => void) => (
+    <label>{label}
+      <select aria-label={label} value={value} onChange={(ev) => set(Number(ev.currentTarget.value))}>
+        {options.map((o) => <option key={o} value={o}>{o}</option>)}
+      </select>
+    </label>
+  );
+  return (
+    <fieldset className="ledger">
+      <legend>{t(lang, "Phòng thử RSA với số nhỏ", "Small-number RSA lab")}</legend>
+      <p>{t(lang, "Chọn hai số nguyên tố và số mũ công khai e, rồi chọn tin nhắn m (một số nhỏ hơn n). Phòng thử tính khóa bí mật, mã hóa rồi giải mã.", "Pick two primes and a public exponent e, then a message m (a number below n). The lab finds the private key, encrypts and decrypts.")}</p>
+      <div className="ledger-form crypto-form">
+        {pick("p", p, SMALL_PRIMES.filter((x) => isPrime(x) && x !== q), setP)}
+        {pick("q", q, SMALL_PRIMES.filter((x) => isPrime(x) && x !== p), setQ)}
+        {pick("e", e, EXPONENTS, setE)}
+      </div>
+      <Slider label={t(lang, "Tin nhắn m", "Message m")} min={0} max={n - 1} step={1} value={msg} onChange={setM} />
+      <div className="ledger-report">
+        <section aria-label={t(lang, "Khóa", "Keys")}>
+          <strong>{t(lang, "Khóa", "Keys")}</strong>
+          <ul>
+            <li><span>n = p · q</span><span>{n}</span></li>
+            <li><span>φ = (p − 1)(q − 1)</span><span>{phi}</span></li>
+            <li><span>{t(lang, "Khóa công khai", "Public key")}</span><span>({n}, {e})</span></li>
+            <li className="ledger-total"><span>{t(lang, "Khóa bí mật d", "Private key d")}</span><span>{d ?? "—"}</span></li>
+          </ul>
+        </section>
+        <section aria-label={t(lang, "Gửi tin", "Sending")}>
+          <strong>{t(lang, "Gửi tin", "Sending")}</strong>
+          <ul>
+            <li><span>{t(lang, "Tin nhắn m", "Message m")}</span><span>{msg}</span></li>
+            <li><span>c = m<sup>{e}</sup> mod {n}</span><span>{c}</span></li>
+            <li className="ledger-total"><span>c<sup>d</sup> mod {n}</span><span>{back ?? "—"}</span></li>
+          </ul>
+        </section>
+      </div>
+      <output role="status">
+        {d === null
+          ? t(lang, `e = ${e} có ước chung với φ = ${phi}, nên không có khóa bí mật. Chọn e khác.`, `e = ${e} shares a factor with φ = ${phi}, so there is no private key. Pick another e.`)
+          : t(lang, `e · d = ${e * d} = ${Math.floor((e * d) / phi)} · ${phi} + 1. Giải mã ra ${back}, đúng tin ${msg}.`, `e · d = ${e * d} = ${Math.floor((e * d) / phi)} · ${phi} + 1. Decryption gives ${back}, the message ${msg}.`)}
+      </output>
+    </fieldset>
+  );
+}
+
+/* ---------- Mật mã Caesar và phân tích tần suất ---------- */
+
+const SAMPLE = "MEET ME AT THE TREE NEAR THE GREEN GATE AT SEVEN";
+
+function CaesarLab({ lang }: { lang: Lang }) {
+  const [text, setText] = useState(SAMPLE);
+  const [k, setK] = useState(3);
+  const coded = caesar(text, k);
+  const counts = letterCounts(coded);
+  const top = Math.max(...counts);
+  const most = counts.indexOf(top);
+  const guess = (most - 4 + 26) % 26;
+  const W = 400, H = 170, base = 140, bar = W / 26;
+  const letter = (i: number) => String.fromCharCode(65 + i);
+  return (
+    <fieldset className="ledger">
+      <legend>{t(lang, "Phòng thử mật mã Caesar", "Caesar cipher lab")}</legend>
+      <label className="econ-slider">{t(lang, "Bản rõ (chữ tiếng Anh cho tần suất đúng hơn)", "Plaintext (English words give truer frequencies)")}
+        <input type="text" className="crypto-text" value={text} maxLength={200} onChange={(ev) => setText(ev.currentTarget.value)} />
+      </label>
+      <Slider label={t(lang, "Khóa k", "Key k")} min={0} max={25} step={1} value={k} onChange={setK} />
+      <p><b>{t(lang, "Bản mã:", "Ciphertext:")}</b> <code style={{ overflowWrap: "anywhere" }}>{coded || "—"}</code></p>
+      <figure className="econ-figure">
+        <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" className="econ-svg"
+          aria-label={t(lang, `Biểu đồ tần suất chữ của bản mã. Chữ gặp nhiều nhất là ${letter(most)}.`, `Letter frequency chart of the ciphertext. The most common letter is ${letter(most)}.`)}>
+          <line x1="0" y1={base} x2={W} y2={base} stroke="var(--muted)" />
+          {top > 0 && counts.map((v, i) => {
+            const h = (v / top) * 110;
+            return <rect key={i} x={i * bar + 2} y={base - h} width={bar - 4} height={h} rx="2"
+              fill={i === most ? "var(--clay)" : "var(--accent)"} />;
+          })}
+          {counts.map((_, i) => (
+            <text key={i} x={i * bar + bar / 2} y={base + 16} textAnchor="middle" fontSize="11"
+              fontWeight={i === most ? 700 : 400} fill={i === most ? "var(--clay)" : "var(--muted)"}>{letter(i)}</text>
+          ))}
+        </svg>
+        <figcaption>
+          {t(lang,
+            "Cột đậm là chữ gặp nhiều nhất trong bản mã. Trong tiếng Anh, chữ hay gặp nhất là E, nên khóa đoán được là khoảng cách từ E đến cột đậm.",
+            "The highlighted bar is the most common ciphertext letter. In English the most common letter is E, so the guessed key is the distance from E to that bar.")}
+        </figcaption>
+      </figure>
+      <output role="status">
+        {top === 0
+          ? t(lang, "Gõ vài chữ để thấy biểu đồ.", "Type some letters to see the chart.")
+          : t(lang,
+            `Chữ gặp nhiều nhất là ${letter(most)}, nên đoán k = ${guess}. ${guess === k ? "Đoán đúng." : `Khóa thật là ${k}: văn bản ngắn có thể làm sai thống kê.`}`,
+            `The most common letter is ${letter(most)}, so the guess is k = ${guess}. ${guess === k ? "The guess is right." : `The real key is ${k}: short texts can mislead the statistics.`}`)}
+      </output>
+    </fieldset>
   );
 }

@@ -2,6 +2,7 @@
 import { lop03 as source } from "./lop03.ts";
 import { gapGiam, hinhChuNhatVuong, nhietDo } from "./lopNew03.ts";
 import { themBai, themChuong } from "./lopNewShared.ts";
+import { bangNhan39, rutVeDonVi } from "./lopThem03.ts";
 import type { GradeBook } from "./types.ts";
 import { chuong } from "./types.ts";
 
@@ -19,5 +20,8 @@ const base: GradeBook = {
 const gocHinh = chuong("goc-hinh-3", "Góc vuông, hình chữ nhật và hình vuông", [gocVuong, hinhChuNhatVuong], "Right angles, rectangles and squares");
 const withRatio = themBai(themChuong(base, gocHinh, "mot-phan"), "mot-phan", gapGiam,
   "Một phần mấy, gấp và giảm một số lần", "Unit fractions, times as many and times as few");
-export const lop03: GradeBook = themBai(withRatio, "dai-luong-3", nhietDo,
+const withTemperature = themBai(withRatio, "dai-luong-3", nhietDo,
   "Khối lượng, dung tích và nhiệt độ", "Mass, capacity and temperature");
+
+const bangNhan = chuong("bang-nhan-3", "Bảng nhân từ 3 đến 9 và bài toán rút về đơn vị", [bangNhan39, rutVeDonVi], "Times tables from 3 to 9 and unit value problems");
+export const lop03: GradeBook = themChuong(withTemperature, bangNhan, "so-sanh");

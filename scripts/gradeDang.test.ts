@@ -70,6 +70,8 @@ for (let grade = 1; grade <= 12; grade += 1) {
     bi(`${at} luyện đáp`, d.drill.answer, 4);
     if (d.use) bi(`${at} ứng dụng`, d.use);
     if (d.skill) bi(`${at} kỹ năng`, d.skill);
+    if (d.easy) bi(`${at} dễ hiểu`, d.easy);
+    if (d.story) bi(`${at} câu chuyện`, d.story);
     if (!d.use !== !d.skill) fail(at, "cần có cả ứng dụng và kỹ năng");
     if (!d.example.checks.length || !d.drill.checks.length)
       fail(at, "thiếu phép kiểm sympy");

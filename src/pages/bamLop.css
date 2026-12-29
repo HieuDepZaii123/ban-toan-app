@@ -1,0 +1,106 @@
+/* Trang Bám lớp: các bước chọn lớp, buổi tự học và bài kiểm tra, dùng màu của tờ giấy chung. */
+.bam-card {
+  margin-top: 20px;
+}
+
+.bam-card h2 {
+  margin: 0 0 10px;
+  font-size: 1.1rem;
+}
+
+.bam-plan {
+  border-left: 4px solid var(--accent);
+}
+
+.bam-select {
+  display: grid;
+  gap: 6px;
+  max-width: 34rem;
+}
+
+.bam-select select,
+.bam-input input {
+  min-height: 40px;
+  padding: 0 8px;
+  font: inherit;
+}
+
+.bam-input {
+  display: grid;
+  gap: 6px;
+  max-width: 18rem;
+}
+
+.bam-covered {
+  margin-top: 12px;
+}
+
+.bam-list,
+.bam-tests,
+.bam-steps {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.bam-steps li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.bam-tick {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  font-weight: 600;
+}
+
+.bam-steps li.is-done .bam-tick {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--sheet);
+}
+
+.bam-clock {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-weight: 600;
+}
+
+.bam-questions {
+  display: grid;
+  gap: 18px;
+  padding-left: 1.4rem;
+}
+
+.bam-questions li.is-right {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+
+.bam-questions li.is-wrong {
+  border-left: 3px solid var(--line);
+  padding-left: 10px;
+}
+
+.bam-answer {
+  margin-top: 8px;
+}
+
+.bam-why,
+.bam-note,
+.bam-ahead {
+  margin-top: 16px;
+}
