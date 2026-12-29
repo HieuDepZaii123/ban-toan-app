@@ -115,8 +115,8 @@ export const sciences = [
     id: "lap-trinh-web",
     title: "Lập trình web và thực hành phát triển phần mềm",
     titleEn: "Web development and software practice",
-    blurb: "Từ HTML, CSS và JavaScript đến API Node.js. Tự làm bảng theo dõi đơn hàng, tìm lỗi, viết kiểm thử và rà thay đổi bằng Git.",
-    blurbEn: "From HTML, CSS and JavaScript to a Node.js API. Build an order dashboard, debug it, write tests and review changes with Git.",
+    blurb: "Từ HTML, CSS và JavaScript đến API Node.js. Tự làm bảng theo dõi đơn hàng, tìm lỗi, viết kiểm thử và học DevOps: Linux, Git, commit, GitHub, Pull Request (PR), test và CI/CD.",
+    blurbEn: "From HTML, CSS and JavaScript to a Node.js API. Build an order dashboard, debug it, write tests and learn DevOps: Linux, Git, commits, GitHub, pull requests (PR), testing and CI/CD.",
   },
 ] as const;
 

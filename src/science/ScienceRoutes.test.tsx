@@ -52,3 +52,10 @@ test("switching language on a science page keeps the topic and search parameters
   flushSave();
   expect(JSON.parse(localStorage.getItem("ban-toan")!).lang).toBe("en");
 });
+
+test("DevOps is available on the web development page", async () => {
+  setLang("vi");
+  const path = "/khoa-hoc/lap-trinh-web";
+  renderAt(path, <ScienceDesk path={path} />);
+  expect(await screen.findByRole("heading", { name: "DevOps: từ mã nguồn đến phát hành an toàn" }, { timeout: 5000 })).toBeVisible();
+});

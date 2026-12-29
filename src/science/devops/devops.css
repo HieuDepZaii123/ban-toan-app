@@ -1,0 +1,9 @@
+.devops { scroll-margin-top: 5rem; min-width: 0; }
+.devops-topics, .devops-choices { display: flex; flex-wrap: wrap; gap: .5rem; }
+.devops-topics button, .devops-choices button { min-height: 44px; max-width: 100%; white-space: normal; text-align: start; overflow-wrap: anywhere; }
+.devops button[aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: -2px; font-weight: bold; }
+.devops-lesson { min-width: 0; }
+.devops pre { max-width: 100%; overflow-x: auto; padding: .75rem; border: 1px solid currentColor; border-radius: .5rem; }
+.devops fieldset { min-width: 0; }
+.devops legend { max-width: 100%; overflow-wrap: anywhere; }
+.devops details { margin-top: 1rem; }
