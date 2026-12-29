@@ -1,6 +1,7 @@
 import { Fragment, useEffect } from "react";
 import { A } from "../lib/route.tsx";
 import { t } from "../lib/text.ts";
+import { EducationChallenges } from "../ui/EducationChallenges.tsx";
 import { PageFrame } from "../ui/PageFrame.tsx";
 import { useLang } from "../ui/useLang.ts";
 import { ABOUT_APPLICATIONS } from "../content/about/aboutApplications.ts";
@@ -24,6 +25,7 @@ export function AboutPage() {
       title={t(lang, "Về Bàn Toán", "About Bàn Toán")}
       lead={story.lead}
     >
+      <EducationChallenges />
       <div className="about-reveal">
       <section className="policy stream why-story" aria-labelledby="about-story">
         <h2 id="about-story">{story.title}</h2>

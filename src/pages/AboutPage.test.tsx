@@ -97,3 +97,23 @@ test("the About page tells what learners take into everyday life and links each 
   expect(uses.getByRole("link", { name: "Hàm số mũ và logarit" })).toHaveAttribute("href", "/kien-thuc/11/ham-mu");
   expect(uses.getAllByRole("link")).toHaveLength(9);
 });
+
+test.each(["/", "/gioi-thieu", "/en", "/en/gioi-thieu"])("education challenges on %s lead to the matching activities", path => {
+  setLang("vi");
+  renderAt(path, <StoryPages />);
+  const en = path.startsWith("/en");
+  const name = en ? /Challenges in education today/ : /Vấn đề của giáo dục hiện nay/;
+  const section = within(screen.getByRole("region", { name }));
+  const examples = section.getAllByRole("article");
+  const destinations = ["/vi-sao?f=pythagore", "/t/limit?tab=nc&n=lim-r-cool", "/ban-do-kien-thuc?k=6.phan-so", "/phu-huynh"];
+  expect(examples).toHaveLength(destinations.length);
+  for (const [i, example] of examples.entries()) {
+    const row = within(example);
+    expect(row.getByRole("heading", { level: 3 })).toHaveTextContent(/\S/);
+    expect(row.getAllByRole("paragraph")).toHaveLength(2);
+    expect(row.getByRole("link")).toHaveAttribute("href", (en ? "/en" : "") + destinations[i]);
+  }
+  fireEvent.click(section.getByRole("link", { name: en ? /cooling tea/ : /cốc trà nguội/ }));
+  expect(window.location.pathname).toBe(en ? "/en/t/limit" : "/t/limit");
+  expect(window.location.search).toBe("?tab=nc&n=lim-r-cool");
+});

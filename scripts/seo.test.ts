@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { Resvg } from "@resvg/resvg-js";
 import { JSDOM } from "jsdom";
+import { educationChallenges } from "../src/content/about/educationChallenges.ts";
 import { courses } from "../src/content/university/courses.ts";
 import { grade3Bookmarks } from "../src/content/grades/lessons.ts";
 import { sciences } from "../src/science/catalog.ts";
@@ -36,6 +37,21 @@ for (const [page, path, lang] of [[home, "/", "vi"], [english, "/en", "en"], [se
   assert.equal(page.querySelector('link[rel="icon"]')?.getAttribute("href"), "/favicon.svg");
   assert.equal(page.querySelector('link[rel="apple-touch-icon"]')?.getAttribute("href"), "/icon-180.png");
   for (const data of page.querySelectorAll('script[type="application/ld+json"]')) JSON.parse(data.textContent ?? "");
+}
+// Home and About share the same localised examples before JavaScript loads.
+for (const lang of ["vi", "en"] as const) {
+  const { title, items } = educationChallenges(lang);
+  for (const page of [lang === "vi" ? home : english, doc((lang === "en" ? "en/" : "") + "gioi-thieu/index.html")]) {
+    const section = page.querySelector('section[aria-labelledby="van-de-giao-duc"]');
+    assert.ok(section);
+    assert.equal(section.querySelector("h2")?.textContent, title);
+    assert.equal(page.querySelectorAll("#van-de-giao-duc").length, 1);
+    assert.deepEqual([...section.querySelectorAll("a")].map(link => link.getAttribute("href")), items.map(item => item.href));
+    for (const item of items) {
+      assert.ok(section.textContent?.includes(item.problem));
+      assert.ok(section.textContent?.includes(item.solution));
+    }
+  }
 }
 /* Câu định vị thương hiệu đứng đầu mô tả trang chủ ở cả hai bản. */
 assert.ok(home.querySelector('meta[name="description"]')?.getAttribute("content")?.startsWith("Không chỉ giải được bài toán, mà còn hiểu được Toán học."));
