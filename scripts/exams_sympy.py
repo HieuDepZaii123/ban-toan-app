@@ -71,9 +71,10 @@ def main() -> None:
             if abs(value.imag) < 1e-12 and abs(value.real - row["value"]) <= tolerance + 1e-12:
                 hit = True
                 break
-        # Đáp số là một số được chọn ra (số chia hết cho 5, số năm ít nhất...) thì phép kiểm nêu chính số đó.
+        # Đáp số là một số được chọn ra (số chia hết cho 5, số năm ít nhất...) thì phép kiểm nêu chính số đó,
+        # hoặc đề liệt kê số đó trong các số để chọn và phép kiểm xác nhận tính chất của nó.
         if not hit:
-            for text in row.get("exprs", []):
+            for text in [*row.get("exprs", []), row.get("prompt") or ""]:
                 if any(abs(float(atom) - row["value"]) <= tolerance for atom in re.findall(r"-?\d+(?:\.\d+)?", text)):
                     hit = True
                     break

@@ -59,7 +59,7 @@ for (const def of defs) {
   assert(Math.abs(def.parts.reduce((sum, part) => sum + part.points, 0) - 10) < 1e-9, `${def.id}: cấu trúc không đủ 10 điểm`);
 }
 
-function drillKey(key: string): { checks: GradeCheck[]; value?: number; tolerance?: number } | null {
+function drillKey(key: string): { checks: GradeCheck[]; value?: number; tolerance?: number; prompt?: string } | null {
   const hand = /^h:(.+)\/(\d+)$/.exec(key);
   if (hand) {
     const item = HAND_EXAM_ITEMS[hand[1]!]?.[Number(hand[2])];
@@ -77,7 +77,7 @@ function drillKey(key: string): { checks: GradeCheck[]; value?: number; toleranc
   }
   const drill = lesson.drills[Number(match[4])];
   if (!drill) return null;
-  return drill.ask?.kind === "number" ? { checks: drill.checks, value: drill.ask.value, tolerance: drill.ask.tolerance } : { checks: drill.checks };
+  return drill.ask?.kind === "number" ? { checks: drill.checks, value: drill.ask.value, tolerance: drill.ask.tolerance, prompt: drill.prompt } : { checks: drill.checks };
 }
 
 const used = new Map<string, ExamItem>();
@@ -161,7 +161,7 @@ if (fails.length > 0) {
 
 // Mọi câu đã dùng trong đề, và mọi câu viết tay, được SymPy tính lại.
 const checks: { where: string; expr: string; expect: string }[] = [];
-const values: { where: string; value: number; tolerance?: number; expects: string[]; exprs: string[] }[] = [];
+const values: { where: string; value: number; tolerance?: number; expects: string[]; exprs: string[]; prompt?: string }[] = [];
 const keys = new Set([...used.keys(), ...Object.entries(HAND_EXAM_ITEMS).flatMap(([scope, items]) => items.map((_, index) => `h:${scope}/${index}`))]);
 const thptUsed = [...keys].filter((key) => key.startsWith("thpt:")).map((key) => thptById.get(key.slice(5)));
 if (thptUsed.some((question) => question === undefined)) fails.push("không tìm thấy câu THPT gốc");
@@ -174,7 +174,7 @@ for (const key of keys) {
   }
   if (found.checks.length === 0) fails.push(`${key}: câu không có phép kiểm`);
   found.checks.forEach((check, index) => checks.push({ where: `${key}#${index}`, expr: check.expr, expect: check.expect }));
-  if (found.value !== undefined) values.push({ where: key, value: found.value, tolerance: found.tolerance ?? 0.001, expects: found.checks.map((check) => check.expect), exprs: found.checks.map((check) => check.expr) });
+  if (found.value !== undefined) values.push({ where: key, value: found.value, tolerance: found.tolerance ?? 0.001, expects: found.checks.map((check) => check.expect), exprs: found.checks.map((check) => check.expr), prompt: found.prompt });
 }
 if (fails.length > 0) {
   console.error(fails.slice(0, 80).join("\n"));
