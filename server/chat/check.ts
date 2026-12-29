@@ -3,7 +3,7 @@
  * Marking (/api/chat?do=check): the student sends the problem and their own lines of working; we find the first wrong step.
  *
  * Free learners get a few markings a week so the checker can prove itself before anyone pays;
- * Premium gets a daily allowance. In parent mode the reply never carries the corrected step, only a hint,
+ * Plus gets a daily allowance. In parent mode the reply never carries the corrected step, only a hint,
  * and that is enforced here, not left to the model.
  */
 import { createHash } from "node:crypto";
@@ -21,7 +21,7 @@ const DEVICE_ID = /^[A-Za-z0-9-]{8,64}$/;
 export type CheckEnv = ChatEnv & {
   /** Free markings per learner per 7 days. */
   freeChecksWeekly: number;
-  /** Premium markings per licence per day. */
+  /** Plus markings per licence per day. */
   premiumChecksDaily: number;
 };
 
@@ -175,8 +175,8 @@ export async function handleCheck(request: Request, env: CheckEnv): Promise<Resp
     return reply(429, {
       error: "quota",
       message: premium
-        ? "Hết lượt chấm Premium hôm nay. Mai chấm tiếp."
-        : `Bạn đã dùng ${limit} lượt chấm miễn phí của tuần này. Premium chấm không giới hạn trong ngày.`,
+        ? "Hết lượt chấm Plus hôm nay. Mai chấm tiếp."
+        : `Bạn đã dùng ${limit} lượt chấm miễn phí của tuần này. Plus chấm không giới hạn trong ngày.`,
       premium,
       limit,
       period,

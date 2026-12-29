@@ -69,8 +69,8 @@ export function ReferPage() {
       title={t(lang, "Giới thiệu bạn bè", "Refer a friend")}
       lead={t(
         lang,
-        "Dành cho phụ huynh, thầy cô và người lớn tự học. Hoa hồng được ghi khi người bạn giới thiệu mua Premium, và chỉ chi sau khi được duyệt.",
-        "For parents, teachers and adult learners. Commission is recorded when someone you referred buys Premium, and it is paid only after approval.",
+        "Dành cho phụ huynh, thầy cô và người lớn tự học. Hoa hồng được ghi khi người bạn giới thiệu mua Plus, và chỉ chi sau khi được duyệt.",
+        "For parents, teachers and adult learners. Commission is recorded when someone you referred buys Plus, and it is paid only after approval.",
       )}
     >
       {!adult ? (

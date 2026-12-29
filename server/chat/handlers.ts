@@ -102,10 +102,10 @@ export async function handleChat(request: Request, env: ChatEnv): Promise<Respon
     return json(403, {
       error: "premium",
       message: image
-        ? "Gửi ảnh đề bài là tính năng Premium."
+        ? "Gửi ảnh đề bài là tính năng Plus."
         : mode === "solve"
-          ? "Lời giải đầy đủ là tính năng Premium. Bản miễn phí gợi ý từng bước."
-          : "Kiểm tra bài làm là tính năng Premium.",
+          ? "Lời giải đầy đủ là tính năng Plus. Bản miễn phí gợi ý từng bước."
+          : "Kiểm tra bài làm là tính năng Plus.",
       premium,
     });
   }
@@ -143,8 +143,8 @@ export async function handleChat(request: Request, env: ChatEnv): Promise<Respon
     return json(429, {
       error: "quota",
       message: premium
-        ? "Hết lượt Premium trong hôm nay. Mai mình học tiếp."
-        : "Hết lượt miễn phí hôm nay. Premium được hỏi nhiều hơn.",
+        ? "Hết lượt Plus trong hôm nay. Mai mình học tiếp."
+        : "Hết lượt miễn phí hôm nay. Plus được hỏi nhiều hơn.",
       premium,
       limit: dailyLimit,
       remaining: 0,

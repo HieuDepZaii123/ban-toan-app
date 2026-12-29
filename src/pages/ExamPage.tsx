@@ -100,7 +100,7 @@ export function ExamPage() {
     document.title = t(lang, "Đề thi thử THPT 2025 · Bàn Toán", "2025 THPT mock exam · Bàn Toán");
   }, [lang]);
 
-  // Seed of the paper laid out for printing, Premium only; null when the page shows the online paper.
+  // Seed of the paper laid out for printing, Plus only; null when the page shows the online paper.
   const [printSeed, setPrintSeed] = useState<number | null>(null);
   const freeLeft = saved.history.length === 0 && saved.last === null;
   const canStart = premium.kind === "active" || freeLeft;
@@ -119,7 +119,7 @@ export function ExamPage() {
     const paper = buildPaper(sitting.seed, sitting.focus);
     const score = scorePaper(paper, sitting.answers, thptTopicName);
     const finishedAt = Math.min(Date.now(), sitting.startedAt + LIMIT_MS);
-    // Missed questions go into the review plan (kept for everyone; reviewing them is Premium).
+    // Missed questions go into the review plan (kept for everyone; reviewing them is Plus).
     saveReview(addPaper(loadReview(), paper, sitting.answers, score.losses, Date.now()));
     update({
       active: null,
@@ -146,7 +146,7 @@ export function ExamPage() {
 
   return (
     <PageFrame
-      kicker={t(lang, "Premium · Luyện THPT", "Premium · THPT practice")}
+      kicker={t(lang, "Plus · Luyện THPT", "Plus · THPT practice")}
       title={t(lang, "Đề thi thử THPT 2025", "2025 THPT mock exam")}
       lead={t(
         lang,
@@ -180,9 +180,9 @@ export function ExamPage() {
         {canStart ? null : (
           <p className="pay-card">
             <b>{t(lang, "Bạn đã dùng đề miễn phí.", "You have used your free paper.")}</b>
-            <span>{premium.kind === "checking" ? t(lang, " Đang kiểm mã Premium…", " Checking your Premium key…") : t(lang, " Premium mở thêm đề, không giới hạn. Bảng điểm đề đã làm vẫn xem được.", " Premium opens further papers, without a cap. The score table of a paper you sat stays visible.")}</span>
+            <span>{premium.kind === "checking" ? t(lang, " Đang kiểm mã gói…", " Checking your plan key…") : t(lang, " Plus mở thêm đề, không giới hạn. Bảng điểm đề đã làm vẫn xem được.", " Plus opens further papers, without a cap. The score table of a paper you sat stays visible.")}</span>
             {" "}
-            <A href="/nang-cap">{t(lang, "Xem Premium", "See Premium")}</A>
+            <A href="/nang-cap">{t(lang, "Xem Plus", "See Plus")}</A>
           </p>
         )}
         {weak.length > 0 ? <FocusStart weak={weak.map((item) => item.topic)} premium={premium.kind === "active"} checking={premium.kind === "checking"} onStart={start} /> : null}
@@ -222,8 +222,8 @@ export function ExamPage() {
           <p><button type="button" className="text-btn" onClick={printNew}>{t(lang, "Tạo đề để in", "Make a paper to print")}</button></p>
         ) : (
           <p className="exam-free">
-            {premium.kind === "checking" ? t(lang, "Đang kiểm mã Premium…", "Checking your Premium key…") : t(lang, "In đề là Premium.", "Printing papers is Premium.")}{" "}
-            <A href="/nang-cap">{t(lang, "Xem Premium", "See Premium")}</A>
+            {premium.kind === "checking" ? t(lang, "Đang kiểm mã gói…", "Checking your plan key…") : t(lang, "In đề là Plus.", "Printing papers is Plus.")}{" "}
+            <A href="/nang-cap">{t(lang, "Xem Plus", "See Plus")}</A>
           </p>
         )}
       </section>
@@ -297,7 +297,7 @@ function topicList(ids: readonly string[], lang: "vi" | "en"): string {
   return ids.map((id) => thptTopicName(id)[lang]).join(", ");
 }
 
-/** Premium: a paper in the real format whose questions lean on the topics that cost the learner most points. */
+/** Plus: a paper in the real format whose questions lean on the topics that cost the learner most points. */
 function FocusStart({ weak, premium, checking, onStart }: { weak: string[]; premium: boolean; checking: boolean; onStart: (focus: string[]) => void }) {
   const lang = useLang();
   return (
@@ -314,8 +314,8 @@ function FocusStart({ weak, premium, checking, onStart }: { weak: string[]; prem
         </p>
       ) : (
         <p className="exam-free">
-          {checking ? t(lang, "Đang kiểm mã Premium…", "Checking your Premium key…") : t(lang, "Đề tập trung là Premium.", "Focus papers are Premium.")}{" "}
-          <A href="/nang-cap">{t(lang, "Xem Premium", "See Premium")}</A>
+          {checking ? t(lang, "Đang kiểm mã gói…", "Checking your plan key…") : t(lang, "Đề tập trung là Plus.", "Focus papers are Plus.")}{" "}
+          <A href="/nang-cap">{t(lang, "Xem Plus", "See Plus")}</A>
         </p>
       )}
     </div>
@@ -571,8 +571,8 @@ function Result({ finished }: { finished: Finished }) {
       {premium.kind !== "active" ? (
         <aside className="pay-card exam-premium-card">
           <b>{t(lang, "Làm thêm đề và ôn câu vừa sai", "Further papers and the questions you just missed")}</b>
-          <span>{t(lang, " Bảng điểm đề này xem được ngay. Premium mở đề tiếp theo và lịch ôn câu sai.", " This paper's score table is already visible. Premium opens the next paper and the review schedule.")}</span>{" "}
-          <A href="/nang-cap">{t(lang, "Xem Premium", "See Premium")}</A>
+          <span>{t(lang, " Bảng điểm đề này xem được ngay. Plus mở đề tiếp theo và lịch ôn câu sai.", " This paper's score table is already visible. Plus opens the next paper and the review schedule.")}</span>{" "}
+          <A href="/nang-cap">{t(lang, "Xem Plus", "See Plus")}</A>
         </aside>
       ) : null}
       <details className="exam-review">

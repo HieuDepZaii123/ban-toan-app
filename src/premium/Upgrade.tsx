@@ -11,6 +11,7 @@ import { activateLicense, LICENSE_KEY, usePremium } from "./license.ts";
 import { expiredOrderNote } from "./orderNote.ts";
 import { yearSavings } from "./savings.ts";
 import { REFUND_DAYS } from "./terms.ts";
+import { tierName, type TierId } from "./tiers.ts";
 
 type PlanId = "month" | "year";
 type PayMethod = "wallet" | "qr" | "bank" | "crypto";
@@ -19,6 +20,8 @@ type Plans = {
   sample: boolean;
   lockContent: boolean;
   plans: { id: PlanId; amount: number; days: number }[];
+  /** Mọi gói và giá. Máy chủ cũ không gửi: chỉ có Plus. */
+  tiers?: { id: TierId; name: string; sellable: boolean; plans: { id: PlanId; amount: number; days: number }[] }[];
   bank?: { sample: boolean };
   crypto?: { chains: { id: string; sample: boolean }[] };
   /** Methods and networks that can take real money; older servers send nothing, meaning all open. */
@@ -159,15 +162,16 @@ export function Upgrade() {
         <A className="back" href="/">{t(lang, "Về bàn", "Back to the desk")}</A>
       </header>
       <main id="content" className="pay">
-        <p className="kicker">Premium</p>
-        <h1>{t(lang, "Nâng cấp Premium", "Upgrade to Premium")}</h1>
+        <p className="kicker">Plus</p>
+        <h1>{t(lang, "Nâng cấp Plus", "Upgrade to Plus")}</h1>
         <p className="lead">
           {t(
             lang,
-            "Không chỉ giải được bài toán, mà còn hiểu được Toán học. Premium thêm đề thi thử và lịch ôn câu sai để bạn đi xa hơn trên đúng tinh thần ấy.",
-            "Not just solving the problem, but understanding mathematics. Premium adds mock exams and scheduled review of missed questions to take you further in the same spirit.",
+            "Không chỉ giải được bài toán, mà còn hiểu được Toán học. Các gói trả phí thêm đề thi thử và lịch ôn câu sai để bạn đi xa hơn trên đúng tinh thần ấy.",
+            "Not just solving the problem, but understanding mathematics. The paid plans add mock exams and scheduled review of missed questions to take you further in the same spirit.",
           )}
         </p>
+        <TierLadder tiers={plans?.tiers} />
         <ExamHighlight />
         <ComparePlans />
         <PremiumBenefits />
@@ -190,7 +194,7 @@ export function Upgrade() {
           <A href="/gioi-thieu-ban-be">{t(lang, "Giới thiệu bạn bè", "Refer a friend")}</A>
         </p>
         <LicenseBox />
-        {!orderId && <p className="pay-note">{t(lang, "Mở lại đơn bằng trình duyệt này trong 48 giờ và giữ cookie cho tới khi đã chép mã. Mã Premium dùng được suốt thời hạn gói.", "Keep cookies enabled and reopen your order in this browser within 48 hours to copy the key. The key lasts for the full plan term.")}</p>}
+        {!orderId && <p className="pay-note">{t(lang, "Mở lại đơn bằng trình duyệt này trong 48 giờ và giữ cookie cho tới khi đã chép mã. Mã gói dùng được suốt thời hạn gói.", "Keep cookies enabled and reopen your order in this browser within 48 hours to copy the key. The key lasts for the full plan term.")}</p>}
         {loadError ? <p className="empty">{t(lang, "Không tải được bảng giá.", "The price list did not load.")}</p> : null}
         {!orderId ? (
           <form
@@ -212,7 +216,7 @@ export function Upgrade() {
                 autoComplete="email"
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
-                aria-label={t(lang, "Email nhận quyền Premium", "Email for the Premium license")}
+                aria-label={t(lang, "Email nhận quyền Plus", "Email for the Plus license")}
               />
             </label>
             <fieldset className="pay-buyer">
@@ -424,7 +428,7 @@ function CheckoutStatus({ orderId }: { orderId: string }) {
           "This order could not be opened. Allow cookies and use the original browser within 48 hours. If you already paid, do not pay again. Use your saved key or contact support.",
         )}</p>
         <A href="/chinh-sach">{t(lang, "Liên hệ hỗ trợ", "Contact support")}</A>
-        <A href="/nang-cap">{t(lang, "Về trang Premium", "Back to Premium")}</A>
+        <A href="/nang-cap">{t(lang, "Về trang Plus", "Back to Plus")}</A>
       </section>
     ) : orderError === "network" ? (
       <p role="status">{t(lang, "Đang kết nối lại để kiểm tra đơn. Đừng thanh toán lần nữa.", "Reconnecting to check the order. Please do not pay again.")}</p>
@@ -461,7 +465,7 @@ function OrderPanel({
     <section className="pay" aria-live="polite">
       <p className="status" role="status" data-beat={beat}>
         {order.status === "paid"
-          ? t(lang, "Đã thanh toán. Quyền Premium đã bật.", "Paid. Premium is on.")
+          ? t(lang, "Đã thanh toán. Quyền Plus đã bật.", "Paid. Plus is on.")
           : order.status === "expired"
             ? t(lang, "Đơn đã hết hạn sau 15 phút.", "The order expired after 15 minutes.")
             : t(lang, `Đang chờ thanh toán · còn ${remain}`, `Waiting for payment · ${remain} left`)}
@@ -471,7 +475,7 @@ function OrderPanel({
         <p className="pay-card">
           <b>{t(lang, "Mã kích hoạt", "License key")}</b>
           <code>{order.licenseKey}</code>
-          <small>{t(lang, "Chép mã này lại. Trên máy khác, nhập mã ở ô «Đã có mã Premium?» trên trang này.", "Copy this key. On another device, enter it in the “Already have a key?” box on this page.")}</small>
+          <small>{t(lang, "Chép mã này lại. Trên máy khác, nhập mã ở ô «Đã có mã gói?» trên trang này.", "Copy this key. On another device, enter it in the “Already have a key?” box on this page.")}</small>
         </p>
       ) : null}
       {order.status === "pending" && (
@@ -580,7 +584,7 @@ function BankBlock({
   );
 }
 
-/** Phần ôn thi tốt nghiệp THPT, gom lên đầu trang Premium. Chỉ nêu những gì Premium đã có. */
+/** Phần ôn thi tốt nghiệp THPT, gom lên đầu trang Plus. Chỉ nêu những gì Plus đã có. */
 function ExamHighlight() {
   const lang = useLang();
   const items = [
@@ -593,7 +597,7 @@ function ExamHighlight() {
   ] as const;
   return (
     <section className="pay-exam" aria-labelledby="exam-title">
-      <p className="pay-exam-tag">{t(lang, "Nổi bật trong Premium", "Highlighted in Premium")}</p>
+      <p className="pay-exam-tag">{t(lang, "Nổi bật trong Plus", "Highlighted in Plus")}</p>
       <h2 id="exam-title">{t(lang, "Ôn thi tốt nghiệp THPT", "Revise for the graduation exam")}</h2>
       <ul>
         {items.map(([title, body, href]) => (
@@ -622,13 +626,13 @@ function ComparePlans() {
   ] as const;
   return (
     <section className="pay-compare" aria-labelledby="compare-title">
-      <h2 id="compare-title">{t(lang, "Miễn phí và Premium", "Free and Premium")}</h2>
+      <h2 id="compare-title">{t(lang, "Miễn phí và Plus", "Free and Plus")}</h2>
       <table>
         <thead>
           <tr>
             <th>{t(lang, "Việc", "What")}</th>
             <th>{t(lang, "Miễn phí", "Free")}</th>
-            <th>Premium</th>
+            <th>Plus</th>
           </tr>
         </thead>
         <tbody>
@@ -636,7 +640,7 @@ function ComparePlans() {
             <tr key={what}>
               <th scope="row">{what}</th>
               <td data-label={t(lang, "Miễn phí", "Free")}>{free}</td>
-              <td data-label="Premium">{paid}</td>
+              <td data-label="Plus">{paid}</td>
             </tr>
           ))}
         </tbody>
@@ -650,7 +654,7 @@ function PremiumBenefits() {
   const lang = useLang();
   return (
     <section className="pay-benefits" aria-labelledby="benefits-title">
-      <h2 id="benefits-title">{t(lang, "Premium gồm", "Premium includes")}</h2>
+      <h2 id="benefits-title">{t(lang, "Plus gồm", "Plus includes")}</h2>
       <ul>
         <li>
           <b>{t(lang, "Đề thi thử chuẩn THPT 2025", "2025 THPT mock exams")}</b>
@@ -667,7 +671,7 @@ function PremiumBenefits() {
         </li>
         <li>
           <b>{t(lang, "Bảng điểm của đề đã làm", "Scores for papers you sat")}</b>
-          {t(lang, ": đề miễn phí cũng xem điểm từng phần và chủ đề mất điểm. Premium là làm thêm đề, rồi ôn câu sai theo lịch.", ": the free paper also shows the score of each part and the topics that cost points. Premium is further papers, then reviewing missed questions on a schedule.")}
+          {t(lang, ": đề miễn phí cũng xem điểm từng phần và chủ đề mất điểm. Plus là làm thêm đề, rồi ôn câu sai theo lịch.", ": the free paper also shows the score of each part and the topics that cost points. Plus is further papers, then reviewing missed questions on a schedule.")}
         </li>
         <li>
           <b>{t(lang, "Biểu đồ tiến bộ thi thử", "Mock-exam progress chart")}</b>
@@ -718,8 +722,39 @@ function PremiumBenefits() {
         </li>
         <li>
           <b>{t(lang, "Dùng trên mọi máy", "Use it on any device")}</b>
-          {t(lang, ": nhập mã Premium ở trang này trên máy khác.", ": enter the Premium key on this page on another device.")}
+          {t(lang, ": nhập mã gói ở trang này trên máy khác.", ": enter the plan key on this page on another device.")}
         </li>
+      </ul>
+    </section>
+  );
+}
+
+/** Bốn gói, giá do máy chủ gửi. Gói chưa mở bán ghi «Sắp mở bán» và không có nút mua. */
+const TIER_LINES: Record<TierId, [string, string]> = {
+  plus: ["Gói Premium trước đây, đủ mọi quyền lợi liệt kê bên dưới.", "The former Premium plan, with every benefit listed below."],
+  pro: ["Plus, thêm lộ trình ôn tới ngày thi và nhiều lượt trợ lý, chấm bài hơn.", "Plus, with a study plan up to exam day and more tutor and marking uses."],
+  premium: ["Pro, thêm nhiều lượt trợ lý và chấm bài nhất mỗi ngày.", "Pro, with the most tutor and marking uses a day."],
+  teacher: ["Plus, thêm công cụ cho thầy cô: in đề nhiều mã cho cả lớp, xuất kết quả Lớp học.", "Plus, with teacher tools: multi-version papers for a class and class results export."],
+};
+
+function TierLadder({ tiers }: { tiers: Plans["tiers"] }) {
+  const lang = useLang();
+  if (!tiers || tiers.length < 2) return null;
+  return (
+    <section className="pay-tiers" aria-labelledby="tiers-title">
+      <h2 id="tiers-title">{t(lang, "Các gói", "Plans")}</h2>
+      <ul>
+        {tiers.map((tier) => {
+          const month = tier.plans.find((item) => item.id === "month");
+          return (
+            <li key={tier.id} data-tier={tier.id}>
+              <b>{tier.name}</b>
+              {month ? <span className="pay-price">{t(lang, `${vnd(month.amount)} / ${month.days} ngày`, `${vnd(month.amount)} / ${month.days} days`)}</span> : null}
+              <span>{t(lang, ...TIER_LINES[tier.id])}</span>
+              {tier.sellable ? null : <small>{t(lang, "Sắp mở bán", "Coming soon")}</small>}
+            </li>
+          );
+        })}
       </ul>
     </section>
   );
@@ -734,7 +769,7 @@ function LicenseBox() {
   if (premium.kind === "active") {
     return (
       <p className="pay-card" role="status">
-        <b>{t(lang, "Premium đang bật trên máy này", "Premium is on for this device")}</b>
+        <b>{t(lang, `${tierName(premium.tier)} đang bật trên máy này`, `${tierName(premium.tier)} is on for this device`)}</b>
         <span>{t(lang, `đến ${new Date(premium.until).toLocaleDateString("vi-VN")}.`, `until ${new Date(premium.until).toLocaleDateString("en-GB")}.`)}</span>
         {" "}
         <A href="/thi-thu">{t(lang, "Làm đề thi thử 2025", "Take a 2025 mock exam")}</A>
@@ -757,7 +792,7 @@ function LicenseBox() {
       }}
     >
       <label>
-        <span>{t(lang, "Đã có mã Premium?", "Already have a key?")}</span>
+        <span>{t(lang, "Đã có mã gói?", "Already have a key?")}</span>
         <input value={draft} onChange={(event) => setDraft(event.target.value)} placeholder="bt_…" autoComplete="off" spellCheck={false} />
       </label>
       <button type="submit" className="text-btn" disabled={busy || draft.trim() === ""}>{t(lang, "Kích hoạt", "Activate")}</button>

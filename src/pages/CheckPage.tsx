@@ -69,7 +69,7 @@ export function CheckPage() {
 
   const quota = result && typeof result.remaining === "number" && typeof result.limit === "number"
     ? result.period === "day"
-      ? t(lang, `Premium: còn ${result.remaining}/${result.limit} lượt chấm hôm nay.`, `Premium: ${result.remaining}/${result.limit} markings left today.`)
+      ? t(lang, `Plus: còn ${result.remaining}/${result.limit} lượt chấm hôm nay.`, `Plus: ${result.remaining}/${result.limit} markings left today.`)
       : t(lang, `Miễn phí: còn ${result.remaining}/${result.limit} lượt chấm tuần này.`, `Free: ${result.remaining}/${result.limit} markings left this week.`)
     : "";
 
@@ -79,8 +79,8 @@ export function CheckPage() {
       title={t(lang, "Chấm bài làm", "Mark my working")}
       lead={t(
         lang,
-        "Ghi đề và các bước con tự làm, mỗi dòng một bước. Bàn Toán tìm bước sai đầu tiên và gợi ý để con tự sửa. Miễn phí 3 lượt mỗi tuần; Premium chấm 40 lượt mỗi ngày.",
-        "Write the problem and your own working, one step per line. Bàn Toán finds the first wrong step and gives a hint so you can fix it yourself. 3 free markings a week; Premium marks 40 a day.",
+        "Ghi đề và các bước con tự làm, mỗi dòng một bước. Bàn Toán tìm bước sai đầu tiên và gợi ý để con tự sửa. Miễn phí 3 lượt mỗi tuần; Plus chấm 40 lượt mỗi ngày.",
+        "Write the problem and your own working, one step per line. Bàn Toán finds the first wrong step and gives a hint so you can fix it yourself. 3 free markings a week; Plus marks 40 a day.",
       )}
     >
       <form
@@ -121,7 +121,7 @@ export function CheckPage() {
       {result?.error ? (
         <p className="pay-card" role="status">
           <span>{result.message}</span>
-          {result.error === "quota" && !result.premium ? <> <A href="/nang-cap">{t(lang, "Xem Premium", "See Premium")}</A></> : null}
+          {result.error === "quota" && !result.premium ? <> <A href="/nang-cap">{t(lang, "Xem Plus", "See Plus")}</A></> : null}
         </p>
       ) : null}
 

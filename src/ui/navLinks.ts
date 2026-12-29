@@ -101,11 +101,11 @@ export const NAV_GROUPS: NavGroup[] = [
   },
   {
     id: "premium",
-    label: "Premium",
-    en: "Premium",
+    label: "Nâng cấp",
+    en: "Upgrade",
     top: true,
     pages: [
-      { href: "/nang-cap", id: "premium", label: "Premium", en: "Premium" },
+      { href: "/nang-cap", id: "premium", label: "Các gói", en: "Plans" },
     ],
   },
   {

@@ -118,7 +118,7 @@ const labels: Record<string, [string, string]> = {
   "Main sections": ["Rubriques principales", "メインメニュー"],
   Learn: ["Apprendre", "学習"], Practice: ["Exercices", "演習"], Tools: ["Outils", "ツール"],
   Today: ["Aujourd’hui", "今日"], Explore: ["Explorer", "探究"], Classroom: ["Classe", "クラス"],
-  Premium: ["Premium", "プレミアム"], More: ["Plus", "その他"], Topics: ["Thèmes", "単元"],
+  Premium: ["Premium", "プレミアム"], Upgrade: ["Mettre à niveau", "アップグレード"], Plans: ["Formules", "プラン"], More: ["Plus", "その他"], Topics: ["Thèmes", "単元"],
   "Grades 1–12": ["Classes 1 à 12", "1～12年生"], University: ["Université", "大学"],
   Formulas: ["Formules", "公式集"], Methods: ["Méthodes", "解法"], "Study notes": ["Fiches de révision", "復習資料"],
   Science: ["Sciences", "科学"], Research: ["Recherche", "研究"], "Mixed drill": ["Exercices variés", "総合演習"],
