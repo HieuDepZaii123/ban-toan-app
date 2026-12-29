@@ -223,6 +223,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/phieu",
+      "destination": "/index.html"
+    },
+    {
       "source": "/gioi-thieu",
       "destination": "/gioi-thieu/index.html"
     },
