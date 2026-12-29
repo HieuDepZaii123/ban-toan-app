@@ -1,3 +1,4 @@
+import { lineThroughPoints } from "./lineThroughPoints.ts";
 import { verifiedEquation, type Certificate } from "./verifiedEquation.ts";
 import { wordMath } from "./wordMath.ts";
 import { trigSigns } from "./trigSigns.ts";
@@ -100,6 +101,8 @@ function solveTurn(messages: Turn[], last: string, next: boolean, problem: strin
   const previous = messages.at(-2);
   const prior = previous?.role === "assistant" ? previous.content : "";
   if (mode === "solve" || (mode === "hint" && (!activity || activity === "guide" || activity === "ask"))) {
+    const line = lineThroughPoints(problem, mode === "hint");
+    if (line) return { fallback: line, note: "", verified: true };
     let certificate: Certificate | undefined;
     const exact = verifiedEquation(problem, language === "en", mode === "hint", next, data => { certificate = data; });
     if (exact) return { fallback: exact, note: "", verified: true, certificate };

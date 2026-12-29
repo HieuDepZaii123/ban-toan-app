@@ -32,6 +32,10 @@ export function localReply(...args: Parameters<typeof tutorMath>) {
     : reply;
   const math = tutorMath(...args);
   if (math?.verified) return math.fallback;
+  if (!math?.fallback && args[2] !== "check" && /(?:\bhpt\b|\bh[ệe]\s+(?:pt|phương trình|phuong trinh)\b)/iu.test(text) && text.includes("=")) {
+    return en ? "I couldn't parse the system. For two linear equations in x and y, separate them with a semicolon. Include any extra conditions." :
+      "Mình chưa đọc được đầy đủ hệ này. Nếu là hệ hai phương trình bậc nhất theo x và y, hãy ngăn cách chúng bằng dấu chấm phẩy và giữ nguyên các điều kiện bổ sung.";
+  }
   const topic=classify(text);
   if(!en && args[2]==="solve"){
     const verified=examTools(text)??sequence(text,topic)??methodSolve(text);

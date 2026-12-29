@@ -3,6 +3,7 @@ import { useLang } from "../ui/useLang.ts";
 import { A } from "../lib/route.tsx";
 import { MathText } from "../ui/MathText.tsx";
 import { diagramBlocks, sanitizeSvg } from "./diagram.ts";
+import { saveDrawing } from "./saveImage.ts";
 
 type Piece =
   | { kind: "text"; text: string }
@@ -67,6 +68,9 @@ function DiagramImage({ svg, fallback }: { svg: string; fallback: string }) {
         style={{ maxWidth: "100%", height: "auto" }}
         onError={() => setBad(true)}
       />
+      <button type="button" className="text-btn" onClick={() => void saveDrawing(drawing.url)}>
+        {lang === "en" ? "Save image" : "Tải ảnh về"}
+      </button>
     </div>
   );
 }

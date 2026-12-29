@@ -1,4 +1,6 @@
 import "./tutorLayout.css";
+import { DocumentReview } from "./DocumentReview.tsx";
+import { acceptedDocuments, isDocument } from "./documentReader.ts";
 import { localReply } from "./localTutor.ts";
 import { useEffect, useRef, useState } from "react";
 import { routePath } from "../lib/langPath.ts";
@@ -12,6 +14,7 @@ import { mockTutor } from "./mock.ts";
 import { deviceId } from "../lib/device.ts";
 import { parentModeOn, useParentMode } from "../parent/parentMode.ts";
 import { canUseCamera, thumbnail } from "./photo.ts";
+import { saveImage } from "./saveImage.ts";
 import { PhotoStudio, type StudioStart } from "./PhotoStudio.tsx";
 import { usePremium } from "../premium/license.ts";
 import { appliedExamples } from "./appliedExamples.ts";
@@ -203,7 +206,7 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
   const [photo, setPhoto] = useState<string | null>(null);
   const [studio, setStudio] = useState<StudioStart | null>(null);
   /** Small copies of photos sent this session, shown in the log (not saved: photos stay off the device's storage). */
-  const [shots, setShots] = useState<Map<Turn, string>>(() => new Map());
+  const [shots, setShots] = useState<Map<Turn, { small: string; full: string }>>(() => new Map());
   const [dragging, setDragging] = useState(false);
   const premiumState = usePremium();
   const [modelFile, setModelFile] = useState<File|null>(null);
@@ -211,6 +214,11 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
   const isPremium = premiumState.kind === "active" || meta.premium === true;
   const parentOn = useParentMode();
   const picker = useRef<HTMLInputElement>(null);
+  const documentPicker = useRef<HTMLInputElement>(null);
+  const [attachment,setAttachment] = useState<{file:File;id:number}|null>(null);
+  function attachDocument(file:File) {
+    setAttachment(old=>({file,id:(old?.id ?? 0)+1}));
+  }
   /** The device's own camera app, for browsers without a live camera view. */
   const snap = useRef<HTMLInputElement>(null);
   const box = useRef<HTMLTextAreaElement>(null);
@@ -311,7 +319,7 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
     setTurns([...turns, asked].slice(-12));
     if (attached) {
       void thumbnail(attached).then((small) => {
-        if (small) setShots((current) => new Map(current).set(asked, small));
+        if (small) setShots((current) => new Map(current).set(asked, { small, full: attached }));
       });
     }
     if (text === undefined) setDraft("");
@@ -413,7 +421,12 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
         if (!Array.from(event.dataTransfer.types).includes("Files")) return;
         event.preventDefault();
         setDragging(false);
-        openPhoto(imageIn(event.dataTransfer.items) ?? event.dataTransfer.files[0]);
+        const file = event.dataTransfer.files[0];
+        if (isDocument(file)) {
+          if (!busy && !review && !learning && !photo && file) attachDocument(file);
+          return;
+        }
+        openPhoto(imageIn(event.dataTransfer.items) ?? file);
       }}
     >
       <header className="chat-head">
@@ -499,7 +512,10 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
         {visible.map((turn, index) => (
           <article key={`${learning}-${turn.role}-${index}-${turn.content.slice(0,32)}`} className={`chat-turn is-${turn.role}`}>
             <b>{turn.role === "user" ? t(lang, "Bạn", "You") : t(lang, "Trợ lý", "Tutor")}</b>
-            {shots.get(turn) ? <img className="chat-shot" src={shots.get(turn)} alt={t(lang, "Ảnh đề bài đã gửi", "Photo you sent")} /> : null}
+            {shots.get(turn) ? <>
+              <img className="chat-shot" src={shots.get(turn)!.small} alt={t(lang, "Ảnh đề bài đã gửi", "Photo you sent")} />
+              <button type="button" className="text-btn" onClick={() => saveImage(shots.get(turn)!.full, "de-bai")}>{t(lang, "Tải ảnh về", "Save image")}</button>
+            </> : null}
             <Bubble role={turn.role} content={turn.content} />
             {turn.role === "assistant" && index === visible.length - 1 ? (
               learning && round ? <div className="coach-actions">{actions.map(action=>{
@@ -582,6 +598,7 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
             <span>
               <button type="button" className="text-btn" onClick={() => void fetch(photo).then((res) => res.blob()).then((blob) => setStudio({ kind: "file", file: blob }))}>{t(lang, "Sửa", "Edit")}</button>
               <button type="button" className="text-btn" onClick={() => setPhoto(null)}>{t(lang, "Bỏ ảnh", "Remove photo")}</button>
+              <button type="button" className="text-btn" onClick={() => saveImage(photo, "de-bai")}>{t(lang, "Tải ảnh về", "Save image")}</button>
             </span>
           </span>
         </div>
@@ -647,13 +664,26 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
           {t(lang, "Chọn ảnh", "Choose photo")}
         </button>
         {offline || isPremium ? null : <span className="chat-lock">Premium</span>}
+        {!photo && <>
+          <input hidden ref={documentPicker} type="file" accept={acceptedDocuments} onChange={e=>{
+            const file=e.currentTarget.files?.[0];
+            if (file) attachDocument(file);
+            e.currentTarget.value="";
+          }}/>
+          <button type="button" className="text-btn chat-photo-btn" disabled={busy} onClick={()=>documentPicker.current?.click()}>
+            {t(lang,"Tải PDF, Word","Upload PDF, Word")}
+          </button>
+        </>}
         <small className="chat-photo-hint">{t(lang, "hoặc dán (Ctrl+V), kéo ảnh vào đây", "or paste (Ctrl+V) or drop a picture here")}</small>
       </div>}
       {photo && !offline && tutorMode==="solve" && <small>{t(lang,"Đọc ảnh và gửi đề đã xác nhận dùng hai lượt hỏi.","Reading the photo and sending the checked text use two requests.")}</small>}
+      {attachment && !photo && !review && !learning && <DocumentReview key={attachment.id} file={attachment.file} lang={lang} draft={draft} busy={busy}
+        close={()=>setAttachment(null)} insert={value=>{setDraft(value);setAttachment(null);box.current?.focus();}}/>}
       {review && <div className="chat-photo-review">
         <strong>{t(lang,"Ảnh gốc","Original image")}</strong>
         {note && <p role="status">{note}</p>}
         <img src={review.image} alt={t(lang,"Ảnh đề gốc","Original problem")} style={{width:"100%",maxHeight:"25vh",objectFit:"contain"}} />
+        <button type="button" className="text-btn" onClick={()=>saveImage(review.image,"de-bai")}>{t(lang,"Tải ảnh về","Save image")}</button>
         <p role="status" id="review-signs">{t(lang,"So sánh = và ≠, < và ≤, dấu âm, số mũ, ⊥ và ∥. Sửa đề bên dưới nếu cần.","Compare = and ≠, < and ≤, minus signs, powers, ⊥ and ∥. Edit the text below if needed.")}</p>
         {draft.length>1500 && <p role="alert">{t(lang,"Rút gọn còn 1.500 ký tự.","Shorten to 1,500 characters.")}</p>}
       </div>}

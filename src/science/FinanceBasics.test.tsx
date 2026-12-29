@@ -54,3 +54,15 @@ for (const lang of ["vi", "en"] as const) {
     }
   });
 }
+
+test.each(["vi", "en"] as const)("%s compounding drills show their worked answers", lang => {
+  setLang(lang);
+  renderAt("/khoa-hoc/tai-chinh", <ScienceStudy id="tai-chinh" />);
+  fireEvent.click(screen.getAllByRole("tab")[1]!);
+  const blocks = screen.getAllByRole("group", {name: lang === "vi" ? /^Bài luyện / : /^Practice /}).slice(-2);
+  const answers = lang === "vi" ? ["418,75 và 984,27", "17,18 triệu"] : ["418.75 and 984.27", "17.18 million"];
+  blocks.forEach((block, i) => {
+    fireEvent.click(within(block).getByRole("button", {name: lang === "vi" ? "Lời giải" : "Solution"}));
+    expect(block).toHaveTextContent(answers[i]!);
+  });
+});

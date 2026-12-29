@@ -1,0 +1,19 @@
+.uid-prototype {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--sheet);
+  padding: 8px;
+  gap: 8px;
+  box-sizing: border-box;
+}
+.uid-prototype[data-mobile="true"] {
+  grid-template-columns: minmax(0,1fr);
+  width: min(100%, 23rem);
+  justify-self: center;
+}
+.uid-prototype > div { padding: 14px; min-width: 0; }
+.uid-prototype > div + div { background: var(--accent-soft); border-radius: 10px; }
+.uid-prototype strong { display: block; margin-bottom: 8px; color: var(--accent); }
+.uid-prototype button { margin-top: 12px; width: 100%; min-height: 44px; white-space: normal; }
