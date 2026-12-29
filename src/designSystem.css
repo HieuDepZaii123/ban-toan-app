@@ -55,6 +55,19 @@ a.study-card:hover { box-shadow: var(--shadow-raise); transform: translateY(-1px
 }
 .today-date input { border-radius: var(--radius-control); }
 
+/* Trang chủ trên điện thoại: lối vào các khu là nút bấm rõ ràng; thẻ Khoa học chỉ giữ hai dòng mô tả để danh sách ngắn lại. */
+@media screen and (max-width: 720px) {
+  .app-home .pillar .pillar-links { gap: 8px; }
+  .app-home .pillar .pillar-links a {
+    min-height: var(--touch); padding: 0 14px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent); font-weight: 600; text-decoration: none;
+  }
+  .app-home .science-list { gap: 8px; }
+  .app-home .science-list .lecture-note {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+  }
+}
+
 /* Tiêu điểm bàn phím rõ ràng ở mọi nơi. */
 :focus-visible { outline: 3px solid var(--focus, var(--accent)); outline-offset: 2px; }
 
