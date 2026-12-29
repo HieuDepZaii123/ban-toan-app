@@ -12,6 +12,9 @@ export type Attempt = { name: string; picks: Record<number, number>; startedAt: 
 
 const empty = (): ClassBook => ({ assignments: [], results: {} });
 
+// Cùng quy tắc nhận diện tên ở lúc nhận bài và lúc xuất sổ điểm.
+const studentKey = (name: string) => name.trim().normalize("NFC").toLocaleLowerCase("vi");
+
 export function parseClassBook(raw: string | null): ClassBook {
   if (!raw) return empty();
   try {
@@ -52,8 +55,8 @@ export function addResults(book: ClassBook, id: string, incoming: Result[]): { b
   let added = 0;
   let replaced = 0;
   for (const result of incoming) {
-    const key = result.name.toLocaleLowerCase("vi");
-    const at = list.findIndex((old) => old.name.toLocaleLowerCase("vi") === key);
+    const key = studentKey(result.name);
+    const at = list.findIndex((old) => studentKey(old.name) === key);
     const old = at === -1 ? undefined : list[at];
     if (!old) {
       list.push(result);
@@ -103,9 +106,12 @@ export function perQuestion(results: readonly Result[], answers: readonly number
   }));
 }
 
+// Tên và tiêu đề do người dùng nhập phải được đọc như văn bản, không phải công thức bảng tính.
+const csvText = (text: string) => /^\s*[=+\-@＝＋－＠\t\r\n]/u.test(text) ? "'" + text : text;
+
 const csvCell = (value: string | number) => {
   const text = String(value);
-  return /[",\n;]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+  return /[",\t\r\n;]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 };
 
 /** Bảng điểm CSV, mở được bằng Excel hoặc Google Trang tính. */
@@ -114,7 +120,7 @@ export function resultsCsv(item: Assignment, results: readonly Result[], answers
   const rows = results.map((result) => {
     const right = rightCount(result, answers);
     return [
-      result.name,
+      csvText(result.name),
       right,
       item.ids.length,
       (Math.round((right / item.ids.length) * 100) / 10).toString().replace(".", ","),
@@ -131,18 +137,29 @@ export function resultsCsv(item: Assignment, results: readonly Result[], answers
  */
 export function gradebookCsv(book: ClassBook, answersOf: (item: Assignment) => readonly number[]): string {
   const items = book.assignments;
-  const names = [...new Set(items.flatMap((item) => (book.results[item.id] ?? []).map((result) => result.name)))].sort((a, b) => a.localeCompare(b, "vi"));
-  const head = ["Tên", ...items.map((item) => item.title), "Trung bình /10"];
-  const rows = names.map((name) => {
-    const marks = items.map((item) => {
-      const result = (book.results[item.id] ?? []).find((row) => row.name === name);
+  const names = new Map<string, string>();
+  const byAssignment = items.map((item) => {
+    const latest = new Map<string, Result>();
+    for (const result of book.results[item.id] ?? []) {
+      const key = studentKey(result.name);
+      if (!names.has(key)) names.set(key, result.name);
+      const previous = latest.get(key);
+      if (!previous || result.at >= previous.at) latest.set(key, result);
+    }
+    return latest;
+  });
+  const students = [...names.entries()].sort((a, b) => a[1].localeCompare(b[1], "vi"));
+  const head = ["Tên", ...items.map((item) => csvText(item.title)), "Trung bình /10"];
+  const rows = students.map(([key, name]) => {
+    const marks = items.map((item, index) => {
+      const result = byAssignment[index]?.get(key);
       if (!result || item.ids.length === 0) return null;
       return Math.round((rightCount(result, answersOf(item)) / item.ids.length) * 100) / 10;
     });
     const done = marks.filter((mark): mark is number => mark !== null);
     const mean = done.length ? Math.round((done.reduce((sum, mark) => sum + mark, 0) / done.length) * 10) / 10 : null;
     const show = (mark: number | null) => (mark === null ? "" : mark.toString().replace(".", ","));
-    return [name, ...marks.map(show), show(mean)];
+    return [csvText(name), ...marks.map(show), show(mean)];
   });
   return "\ufeff" + [head, ...rows].map((row) => row.map(csvCell).join(",")).join("\n");
 }
