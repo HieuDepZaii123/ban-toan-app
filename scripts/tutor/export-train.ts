@@ -32,10 +32,6 @@ function pick<T>(list: T[], key: string): T {
   return list[h[0]! % list.length]!;
 }
 
-function steps(reasons: string[]): string {
-  return reasons.slice(0, 5).map((r, i) => `${i + 1}. ${r.trim()}`).join("\n");
-}
-
 const WHY_ASK = [
   (t: string) => `Vì sao ${lower(t)} lại như vậy ạ?`,
   (t: string) => `Thầy ơi, em chưa hiểu lý do của «${t}», giảng giúp em được không?`,
@@ -51,12 +47,6 @@ const USE_ASK = [
   (t: string) => `${t} dùng để làm gì?`,
   (t: string) => `Học ${lower(t)} thì ngoài đời dùng vào việc gì?`,
 ];
-const CHECK = [
-  "Bạn thử nói lại bằng lời của mình vì sao bước 1 đúng nhé?",
-  "Bạn thử tự nghĩ một ví dụ khác với số khác rồi kiểm tra lại xem?",
-  "Nếu bỏ điều kiện ở trên thì kết luận còn đúng không, bạn thử nghĩ xem?",
-];
-
 function explainRows(card: ExplainCard): Row[] {
   const out: Row[] = [];
   const title = plainTitle(card.title);
