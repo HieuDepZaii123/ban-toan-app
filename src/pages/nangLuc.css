@@ -1,0 +1,26 @@
+/* Tám năng lực tư duy (/nang-luc). Dùng lại thẻ, nút chọn và màu chung; ở đây chỉ có phần riêng. */
+.nl-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); margin: 16px 0 24px; }
+.nl-card > span:first-child { display: grid; gap: 4px; }
+.nl-num { color: var(--accent); font-variant-numeric: tabular-nums; font-weight: 600; }
+.nl-progress { color: var(--muted); font-size: 0.85rem; }
+.nl-item { margin-top: 12px; }
+.nl-item.is-solved { border-color: var(--ok); }
+.nl-badge { margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: var(--ok-soft); color: var(--ok); font-size: 0.8rem; }
+.nl-shown { margin: 8px 0; padding-left: 1.2rem; }
+.nl-steps { display: grid; gap: 6px; margin: 10px 0; padding-left: 1.4rem; }
+.nl-steps li { padding: 6px 8px; border-left: 3px solid var(--ok); background: var(--ok-soft); border-radius: 4px; }
+.nl-answer { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; margin: 10px 0; }
+.nl-answer label { display: grid; gap: 4px; }
+.nl-answer input { min-height: var(--touch, 44px); min-width: 9rem; font-size: 1rem; }
+.nl-unit { color: var(--muted); padding-bottom: 10px; }
+.nl-ok { color: var(--ok); font-weight: 600; }
+.nl-bad { color: var(--clay); }
+.nl-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.nl-solution { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+.nl-methods { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); margin: 10px 0; }
+.nl-methods section { padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; }
+.nl-methods h4 { margin: 0 0 6px; }
+.nl-follow { margin: 12px 0; }
+.nl-limits { padding: 8px 10px; border-left: 3px solid var(--clay); background: var(--clay-soft); border-radius: 4px; }
+.nl-takeaway { padding: 8px 10px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 4px; }
+.nl-pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin: 24px 0; }

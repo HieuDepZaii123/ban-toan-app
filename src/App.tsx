@@ -26,6 +26,7 @@ const DeThiPage = lazy(() => import("./pages/DeThiPage.tsx").then((mod) => ({ de
 const LabsHub = lazy(() => import("./pages/LabsHub.tsx").then((mod) => ({ default: mod.LabsHub })));
 const CuriousPage = lazy(() => import("./curious/CuriousPage.tsx").then((mod) => ({ default: mod.CuriousPage })));
 const ThinkHub = lazy(() => import("./pages/ThinkHub.tsx").then((mod) => ({ default: mod.ThinkHub })));
+const NangLucPage = lazy(() => import("./pages/NangLucPage.tsx").then((mod) => ({ default: mod.NangLucPage })));
 const WhyPage = lazy(() => import("./pages/WhyPage.tsx").then((mod) => ({ default: mod.WhyPage })));
 const NoCalcPage = lazy(() => import("./pages/NoCalcPage.tsx").then((mod) => ({ default: mod.NoCalcPage })));
 const ReviewPage = lazy(() => import("./pages/ReviewPage.tsx").then((mod) => ({ default: mod.ReviewPage })));
@@ -153,6 +154,7 @@ function Shell() {
   if (route === "/phan-tich-dinh-luong") return <QuantPage />;
   if (route === "/thi-nghiem") return <LabsHub />;
   if (route === "/tu-duy") return <ThinkHub />;
+  if (route === "/nang-luc" || route.startsWith("/nang-luc/")) return <NangLucPage path={route} />;
   if (route === "/vi-sao") return <WhyPage />;
   if (route === "/khong-may-tinh") return <NoCalcPage />;
   if (route === "/to-mo") return <CuriousPage />;

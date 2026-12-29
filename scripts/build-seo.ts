@@ -12,6 +12,7 @@ import { loadKnowledge } from "../src/content/knowledge/index.ts";
 import { methodsData } from "../src/methods/catalog.ts";
 import { hocLech } from "../src/hoclech/catalog.ts";
 import { sciences } from "../src/science/catalog.ts";
+import { COMPETENCIES, itemsFor } from "../src/content/nangLuc/index.ts";
 import { renderSeoHead, resolveSeoSiteUrl, SITE_DESCRIPTION, SITE_TITLE } from "./seo-meta.ts";
 import { staticPolicy } from "./build/scriptPolicy.ts";
 import { ABOUT_FAQ } from "../src/content/about/aboutFaq.ts";
@@ -419,6 +420,31 @@ for (const en of [false, true]) {
     body: `<article>${breadcrumb(path, title, en)}<h1>${title}</h1>${paragraph(lead)}${linkList(tools)}</article>`,
     structuredData: [learningResource(title, path, lead, "Practice", en ? "en" : "vi"), breadcrumbData(path, title)],
   });
+}
+
+// Tám năng lực tư duy: trang chính và một trang cho mỗi năng lực, hai bản Việt và Anh.
+for (const en of [false, true]) {
+  const root = en ? "/en/nang-luc" : "/nang-luc";
+  const hubTitle = en ? "Eight mathematical thinking skills" : "Tám năng lực tư duy toán học";
+  const hubLead = en
+    ? "Logical, critical and abstract thinking, generalisation, counterexamples, proof, modelling real problems and comparing methods, each with a worked example and practice for grades 1–12."
+    : "Tư duy logic, phản biện, trừu tượng, khái quát hóa, tìm phản ví dụ, chứng minh, mô hình hóa thực tế và so sánh cách giải, mỗi năng lực có ví dụ mẫu và bài luyện lớp 1–12.";
+  addPage({
+    path: root, interactive: true, title: hubTitle + " · Bàn Toán", description: hubLead,
+    body: `<article>${breadcrumb(root, hubTitle, en)}<h1>${escapeHtml(hubTitle)}</h1>${paragraph(hubLead)}${linkList(COMPETENCIES.map((c) => ({ href: `${root}/${c.id}`, label: en ? c.name.en : c.name.vi })))}</article>`,
+    structuredData: [learningResource(hubTitle, root, hubLead, "Practice", en ? "en" : "vi"), breadcrumbData(root, hubTitle)],
+  });
+  for (const c of COMPETENCIES) {
+    const path = `${root}/${c.id}`;
+    const title = en ? c.name.en : c.name.vi;
+    const lead = en ? c.what.en : c.what.vi;
+    const items = itemsFor(c.id).map((item) => (en ? item.title.en : item.title.vi));
+    addPage({
+      path, interactive: true, title: `${title} · Bàn Toán`, description: lead,
+      body: `<article>${breadcrumb(path, title, en)}<h1>${escapeHtml(title)}</h1>${paragraph(lead)}${paragraph(en ? c.why.en : c.why.vi)}${list(items)}</article>`,
+      structuredData: [learningResource(title, path, lead, "Practice", en ? "en" : "vi"), breadcrumbData(path, title)],
+    });
+  }
 }
 
 // Trang SPA tĩnh: metadata riêng cho mỗi route, không index trang tìm kiếm.
