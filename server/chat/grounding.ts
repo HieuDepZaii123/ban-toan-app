@@ -85,7 +85,7 @@ export function groundCards(): GroundCard[] {
 }
 
 const STOP = new Set(
-  ("hom nay cho la cua va voi mot cac nhung bao nhieu bang hay thi khi de duoc nay do co trong tren the nao gi ban minh em "
+  ("vay oi nhi day nao hom nay cho la cua va voi mot cac nhung bao nhieu bang hay thi khi de duoc nay do co trong tren the nao gi ban minh em "
     + "anh chi oi giup vay ra roi nua sau truoc neu ma vi nen cung tu den o tai theo nhu sao lam di nhe a "
     + "the what is are of the to and for with how find a an in on by from that this be please help me").split(" "),
 );
@@ -119,9 +119,45 @@ export function groundTokens(text: string): string[] {
   return out;
 }
 
-type Index = { cards: GroundCard[]; docs: Map<string, number>[]; lengths: number[]; avg: number; df: Map<string, number> };
+/** BM25 trên các túi từ đã tách; dùng chung cho dạng bài và thẻ giải thích. */
+export class Bm25 {
+  private readonly docs: Map<string, number>[];
+  private readonly lengths: number[];
+  private readonly avg: number;
+  private readonly df = new Map<string, number>();
+  constructor(tokens: string[][]) {
+    this.docs = tokens.map((list) => {
+      const counts = new Map<string, number>();
+      for (const t of list) counts.set(t, (counts.get(t) ?? 0) + 1);
+      return counts;
+    });
+    this.lengths = this.docs.map((d) => [...d.values()].reduce((a, b) => a + b, 0));
+    this.avg = this.lengths.reduce((a, b) => a + b, 0) / Math.max(1, this.lengths.length);
+    for (const d of this.docs) for (const t of d.keys()) this.df.set(t, (this.df.get(t) ?? 0) + 1);
+  }
+  /** Điểm của từng tài liệu có ít nhất một từ chung, kèm số từ đơn khớp. */
+  search(query: string[]): { i: number; score: number; matched: number }[] {
+    const terms = [...new Set(query)];
+    const n = this.docs.length;
+    const out: { i: number; score: number; matched: number }[] = [];
+    this.docs.forEach((doc, i) => {
+      let score = 0;
+      let matched = 0;
+      for (const t of terms) {
+        const tf = doc.get(t);
+        if (!tf) continue;
+        if (!t.includes("_")) matched++;
+        const df = this.df.get(t) ?? 0;
+        const idf = Math.log(1 + (n - df + 0.5) / (df + 0.5));
+        score += idf * (tf * (K1 + 1)) / (tf + K1 * (1 - B + B * this.lengths[i]! / this.avg));
+      }
+      if (score > 0) out.push({ i, score, matched });
+    });
+    return out;
+  }
+}
 
-let cached: Index | undefined;
+let cached: { cards: GroundCard[]; bm: Bm25 } | undefined;
 
 function documentOf(card: GroundCard): string[] {
   // Tên và dấu hiệu nhận dạng nặng hơn: đó là chỗ học sinh hay gọi đúng tên dạng bài.
@@ -131,19 +167,10 @@ function documentOf(card: GroundCard): string[] {
   return [...heavy, ...light, ...en].flatMap(groundTokens);
 }
 
-function index(): Index {
+function index() {
   if (cached) return cached;
   const cards = groundCards();
-  const docs = cards.map((card) => {
-    const counts = new Map<string, number>();
-    for (const t of documentOf(card)) counts.set(t, (counts.get(t) ?? 0) + 1);
-    return counts;
-  });
-  const lengths = docs.map((d) => [...d.values()].reduce((a, b) => a + b, 0));
-  const avg = lengths.reduce((a, b) => a + b, 0) / Math.max(1, lengths.length);
-  const df = new Map<string, number>();
-  for (const d of docs) for (const t of d.keys()) df.set(t, (df.get(t) ?? 0) + 1);
-  cached = { cards, docs, lengths, avg, df };
+  cached = { cards, bm: new Bm25(cards.map(documentOf)) };
   return cached;
 }
 
@@ -155,36 +182,22 @@ export const MIN_SCORE = 6;
 const MATH_SIGN = /[0-9=+*/^√∫$<>≤≥]|\\[a-z]/;
 
 /** Đủ giống một dạng bài: điểm đủ cao và, nếu câu không có ký hiệu toán, khớp ít nhất ba từ. */
-export function grounded(question: string, hit: GroundHit): boolean {
+export function grounded(question: string, hit: { score: number; matched: number }): boolean {
   return hit.score >= MIN_SCORE && hit.matched >= (MATH_SIGN.test(question) ? 2 : 3);
 }
 
 /** Xếp hạng dạng bài theo BM25. `grade` (nếu có) ưu tiên dạng cùng lớp hoặc lớp kề. */
 export function retrieve(text: string, grade?: number, limit = 3): GroundHit[] {
-  const query = [...new Set(groundTokens(text))];
+  const query = groundTokens(text);
   if (!query.length) return [];
-  const { cards, docs, lengths, avg, df } = index();
-  const n = cards.length;
-  const hits: GroundHit[] = [];
-  docs.forEach((doc, i) => {
-    let score = 0;
-    let matched = 0;
-    for (const t of query) {
-      const tf = doc.get(t);
-      if (!tf) continue;
-      if (!t.includes("_")) matched++;
-      const idf = Math.log(1 + (n - (df.get(t) ?? 0) + 0.5) / ((df.get(t) ?? 0) + 0.5));
-      score += idf * (tf * (K1 + 1)) / (tf + K1 * (1 - B + B * lengths[i]! / avg));
-    }
-    if (score <= 0) return;
+  const { cards, bm } = index();
+  return bm.search(query).map(({ i, score, matched }) => {
     const card = cards[i]!;
-    if (grade && Math.abs(card.grade - grade) <= 1) score *= 1.25;
-    hits.push({ card, score, matched });
-  });
-  return hits.sort((a, b) => b.score - a.score).slice(0, limit);
+    return { card, matched, score: grade && Math.abs(card.grade - grade) <= 1 ? score * 1.25 : score };
+  }).sort((a, b) => b.score - a.score).slice(0, limit);
 }
 
-function cut(text: string, max: number): string {
+export function cut(text: string, max: number): string {
   const one = text.replace(/\s+/g, " ").trim();
   if (one.length <= max) return one;
   const head = one.slice(0, max);

@@ -71,6 +71,18 @@ Trước khi gọi mô hình, server tìm dạng bài gần nhất với câu h�
 
 Đo với mô hình thật: `tsx scripts/tutor/live-eval.ts out.json --n=40` (cần khóa mô hình, khoảng 160 lượt gọi), hoặc chạy tay workflow **Tutor live eval** trên GitHub sau khi thêm secret `AI_GATEWAY_API_KEY` hoặc `GROQ_API_KEY`. Báo cáo tỉ lệ đúng đáp số (chế độ giải) và tỉ lệ lộ đáp số (chế độ gợi ý), trước và sau tư liệu.
 
+## Thắc mắc của người học (`server/chat/doubts.ts`, `server/chat/explainCards.ts`)
+
+Gia sư nhận ra câu hỏi «vì sao», «là gì», «để làm gì», «khi nào dùng», «khác gì», «sai ở đâu» và trả lời bằng lý do, theo câu «Không chỉ giải được bài toán, mà còn hiểu được Toán học». Server tìm trong 1.375 thẻ giải thích của app (bài lớp 1–12, kiến thức chuyên đề THPT và đại học, «Vì sao công thức đúng», định lý, chuyên đề Lý, Hóa, Sinh, Kinh tế) và nối một hai thẻ khớp nhất vào lời dặn, kèm cách trả lời theo kiểu thắc mắc.
+
+Khi không có mô hình (chế độ mẫu) hoặc mô hình lỗi, thắc mắc được trả lời bằng thẻ khớp nhất, ghi rõ là phần gần nhất trong Bàn Toán và đường dẫn tờ.
+
+Đo: `tsx scripts/tutor/doubt-eval.ts` trên 101 câu thắc mắc kiểu học sinh (`scripts/tutor/doubts.json`, do người soạn bộ đo viết, không lấy từ tin nhắn thật). `scripts/tutor-doubts.test.ts` chặn khi mức tụt.
+
+## Huấn luyện mô hình riêng (`training/`)
+
+Xem `training/README.md`: dữ liệu chỉ từ nội dung app, sổ Colab tinh chỉnh LoRA trên GPU miễn phí, chấm trước và sau, thẻ mô hình và script đăng Hugging Face (chỉ khi chủ dự án quyết định).
+
 ## Video bài giảng
 
 Mỗi chủ đề có hai chỗ video trong `src/content/lectures.ts`: `basic` (Cơ bản) và `exam` (Chuẩn thi). `youtubeId` đang là chuỗi mẫu dài hơn 11 ký tự, nên trang không nhúng iframe.

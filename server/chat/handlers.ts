@@ -195,17 +195,35 @@ export async function handleChat(request: Request, env: ChatEnv): Promise<Respon
     // Tư liệu Bàn Toán: dạng bài gần nhất trong nội dung app (tìm ngay trên server, không gửi đi đâu thêm).
     const english = /[A-Za-z]/.test(last.content) ? replyLanguage(last.content) === "en" : body.language === "en";
     // Nạp chỉ mục khi cần gọi mô hình, để các câu bộ giải tự trả lời không phải tải nội dung dạng bài.
-    const ground = image || env.mode === "demo" ? "" : await import("./grounding.ts")
-      .then(({ groundingNote, groundQuery }) => groundingNote(groundQuery(messages), { mode, en: english, grade: learnerGrade(body.learner) }).note)
-      .catch(() => "");
+    const grade = learnerGrade(body.learner);
+    // Thắc mắc («vì sao», «là gì», …) không cần mô hình vẫn được trả lời bằng thẻ giải thích của app.
+    if (!image && env.mode === "demo") {
+      const offline = await offlineAnswer(last.content, english, grade);
+      if (offline) return json(200, { reply: offline, mode: "math", remaining, limit: dailyLimit, premium });
+    }
+    const ground = image || env.mode === "demo" ? "" : await Promise.all([
+      import("./grounding.ts").then(({ groundingNote, groundQuery }) => groundingNote(groundQuery(messages), { mode, en: english, grade }).note),
+      import("./doubts.ts").then(({ doubtNote }) => doubtNote(last.content, { en: english, grade })).then((d) => d.note),
+    ]).then((parts) => parts.join("")).catch(() => "");
     const reply=env.mode==="demo"?demoReply(last.content,topicId)
       :await env.complete(TUTOR_INSTRUCTIONS+learningInstructions(body.activity,body.learner,mode,body.language)+MODE_INSTRUCTIONS[mode]+note+photo+ground+(math?.note??""),messages,image??undefined);
     const text=normalizeMath(reply).trim();
-    if (!text) return fallback();
+    if (!text) return await offlineOr(last.content, english, grade);
     return json(200, { reply: text, mode: env.mode, remaining, limit: dailyLimit, premium });
   } catch {
-    return fallback();
+    return await offlineOr(last.content, /[A-Za-z]/.test(last.content) ? replyLanguage(last.content) === "en" : body.language === "en", learnerGrade(body.learner));
   }
+
+  /** Mô hình không trả lời được: thắc mắc thì đáp bằng thẻ giải thích của app, còn lại như cũ. */
+  async function offlineOr(question: string, en: boolean, grade: number | undefined): Promise<Response> {
+    if (image || math?.fallback) return fallback();
+    const offline = await offlineAnswer(question, en, grade);
+    return offline ? json(200, { reply: offline, mode: "math", remaining, limit: dailyLimit, premium }) : fallback();
+  }
+}
+
+async function offlineAnswer(question: string, en: boolean, grade: number | undefined): Promise<string | null> {
+  return import("./doubts.ts").then(({ offlineDoubtAnswer }) => offlineDoubtAnswer(question, { en, grade })).catch(() => null);
 }
 
 function readMessages(value: unknown): ChatTurn[] {
