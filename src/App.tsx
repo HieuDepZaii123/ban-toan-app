@@ -23,7 +23,10 @@ const TopicDesk = lazy(() => import("./topic/TopicDesk.tsx").then((mod) => ({ de
 const Upgrade = lazy(() => import("./premium/Upgrade.tsx").then((mod) => ({ default: mod.Upgrade })));
 const ExamPage = lazy(() => import("./pages/ExamPage.tsx").then((mod) => ({ default: mod.ExamPage })));
 const LabsHub = lazy(() => import("./pages/LabsHub.tsx").then((mod) => ({ default: mod.LabsHub })));
+const CuriousPage = lazy(() => import("./curious/CuriousPage.tsx").then((mod) => ({ default: mod.CuriousPage })));
 const ThinkHub = lazy(() => import("./pages/ThinkHub.tsx").then((mod) => ({ default: mod.ThinkHub })));
+const WhyPage = lazy(() => import("./pages/WhyPage.tsx").then((mod) => ({ default: mod.WhyPage })));
+const NoCalcPage = lazy(() => import("./pages/NoCalcPage.tsx").then((mod) => ({ default: mod.NoCalcPage })));
 const ReviewPage = lazy(() => import("./pages/ReviewPage.tsx").then((mod) => ({ default: mod.ReviewPage })));
 const StudyPackPage = lazy(() => import("./pages/StudyPackPage.tsx").then((mod) => ({ default: mod.StudyPackPage })));
 const PolicyPage = lazy(() => import("./pages/PolicyPage.tsx").then((mod) => ({ default: mod.PolicyPage })));
@@ -32,11 +35,13 @@ const GradeDesk = lazy(() => import("./grades/GradeDesk.tsx").then((mod) => ({ d
 const FormulaPage = lazy(() => import("./pages/FormulaPage.tsx").then((mod) => ({ default: mod.FormulaPage })));
 const QuantPage = lazy(() => import("./pages/QuantPage.tsx"));
 const AssessPage = lazy(() => import("./pages/AssessPage.tsx").then((mod) => ({ default: mod.AssessPage })));
+const CreatePage = lazy(() => import("./create/CreatePage.tsx").then((mod) => ({ default: mod.CreatePage })));
 const WorkshopPage = lazy(() => import("./pages/WorkshopPage.tsx").then((mod) => ({ default: mod.WorkshopPage })));
 const DrillPage = lazy(() => import("./pages/DrillPage.tsx").then((mod) => ({ default: mod.DrillPage })));
 const MissPage = lazy(() => import("./pages/MissPage.tsx").then((mod) => ({ default: mod.MissPage })));
 const ReferPage = lazy(() => import("./pages/ReferPage.tsx").then((mod) => ({ default: mod.ReferPage })));
 const UnsubscribePage = lazy(() => import("./pages/UnsubscribePage.tsx").then((mod) => ({ default: mod.UnsubscribePage })));
+const ConfirmNewsPage = lazy(() => import("./pages/ConfirmNewsPage.tsx").then((mod) => ({ default: mod.ConfirmNewsPage })));
 const Blog = lazy(() => import("./blog/Blog.tsx"));
 const AboutPage = lazy(() => import("./pages/AboutPage.tsx").then((mod) => ({ default: mod.AboutPage })));
 const ResearchIdeasPage = lazy(() => import("./pages/ResearchIdeasPage.tsx").then((mod) => ({ default: mod.ResearchIdeasPage })));
@@ -44,6 +49,7 @@ const SearchPage = lazy(() => import("./pages/SearchPage.tsx").then((mod) => ({ 
 const DocPage = lazy(() => import("./pages/DocPage.tsx").then((mod) => ({ default: mod.DocPage })));
 const UniversityPage = lazy(() => import("./pages/UniversityPage.tsx").then((mod) => ({ default: mod.UniversityPage })));
 const MethodsPage = lazy(() => import("./pages/MethodsPage.tsx").then((mod) => ({ default: mod.MethodsPage })));
+const HocLechPage = lazy(() => import("./pages/HocLechPage.tsx").then((mod) => ({ default: mod.HocLechPage })));
 const ThptPracticePage = lazy(() => import("./pages/ThptPracticePage.tsx").then((mod) => ({ default: mod.ThptPracticePage })));
 const CheckPage = lazy(() => import("./pages/CheckPage.tsx").then((mod) => ({ default: mod.CheckPage })));
 const ParentPage = lazy(() => import("./pages/ParentPage.tsx").then((mod) => ({ default: mod.ParentPage })));
@@ -53,6 +59,7 @@ const CalcPage = lazy(() => import("./pages/CalcPage.tsx").then((mod) => ({ defa
 const ClassroomPage = lazy(() => import("./pages/ClassroomPage.tsx").then((mod) => ({ default: mod.ClassroomPage })));
 const AssignmentPage = lazy(() => import("./pages/AssignmentPage.tsx").then((mod) => ({ default: mod.AssignmentPage })));
 const TodayPage = lazy(() => import("./pages/TodayPage.tsx").then((mod) => ({ default: mod.TodayPage })));
+const BamLopPage = lazy(() => import("./pages/BamLopPage.tsx").then((mod) => ({ default: mod.BamLopPage })));
 const ProgressReportPage = lazy(() => import("./pages/ProgressReportPage.tsx").then((mod) => ({ default: mod.ProgressReportPage })));
 
 export default function App() {
@@ -135,6 +142,7 @@ function Shell() {
   const route = routePath(path);
   if (route.startsWith("/t/")) return <TopicDesk id={topicId(route)} />;
   if (route === "/hom-nay") return <TodayPage />;
+  if (route === "/bam-lop") return <BamLopPage />;
   if (route === "/lop-hoc") return <ClassroomPage />;
   if (route === "/lam-bai") return <AssignmentPage />;
   if (route === "/nang-cap") return <Upgrade />;
@@ -149,14 +157,19 @@ function Shell() {
   if (route === "/phan-tich-dinh-luong") return <QuantPage />;
   if (route === "/thi-nghiem") return <LabsHub />;
   if (route === "/tu-duy") return <ThinkHub />;
+  if (route === "/vi-sao") return <WhyPage />;
+  if (route === "/khong-may-tinh") return <NoCalcPage />;
+  if (route === "/to-mo") return <CuriousPage />;
   if (route === "/danh-gia") return <AssessPage />;
   if (route === "/xuong-hinh") return <WorkshopPage />;
+  if (route === "/sang-tao") return <CreatePage />;
   if (route === "/luyen") return <DrillPage />;
   if (route === "/en/luyen") return <DrillPage />;
   if (route === "/so-loi") return <MissPage />;
   if (route === "/gioi-thieu") return <AboutPage />;
   if (route === "/gioi-thieu-ban-be") return <ReferPage />;
   if (route === "/huy-nhan-tin") return <UnsubscribePage />;
+  if (route === "/xac-nhan-tin") return <ConfirmNewsPage />;
   if (route === "/blog") return <Blog />;
   if (route === "/nghien-cuu") return <ResearchIdeasPage />;
   if (route === "/tim-kiem") return <SearchPage />;
@@ -164,6 +177,7 @@ function Shell() {
   if (route === "/may-tinh") return <CalcPage />;
   if (route === "/bao-cao-ca-nhan") return <ProgressReportPage />;
   if (route === "/phuong-phap" || route.startsWith("/phuong-phap/")) return <MethodsPage path={route} />;
+  if (route === "/hoc-lech" || route.startsWith("/hoc-lech/")) return <HocLechPage path={route} />;
   if (route === "/luyen-lop" || route.startsWith("/luyen-lop/")) return <GradePracticePage path={route} />;
   if (route === "/en/luyen-lop" || route.startsWith("/en/luyen-lop/")) return <GradePracticePage path={route} />;
   if (route === "/luyen-thpt") return <ThptPracticePage />;

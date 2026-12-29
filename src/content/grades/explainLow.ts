@@ -247,8 +247,8 @@ export const EXPLAIN_LOW: Record<string, Explain> = {
     "pit": "Chia cho $100$ thay vì $360$ khi đề cho số đo góc. Số đo góc so với $360^\\circ$, phần trăm mới so với $100$."
   },
   "thu-tu-tinh": {
-    "why": "Nhân là cách viết gọn của một phép cộng lặp, nên nó được gộp lại thành một số trước. Ví dụ $2+3\\times 4$ là $2$ cộng với ba số $4$.",
-    "pit": "Tính từ trái sang phải bất kể phép tính, như $2+3\\times 4=20$. Nhân trước cộng sau cho $14$."
+    "why": "Nhân là cách viết gọn của một phép cộng lặp, nên nó được gộp lại thành một số trước. Ví dụ $2+3\\cdot 4$ là $2$ cộng với ba số $4$.",
+    "pit": "Tính từ trái sang phải bất kể phép tính, như $2+3\\cdot 4=20$. Nhân trước cộng sau cho $14$."
   },
   "luy-thua": {
     "why": "Lũy thừa là cách viết gọn tích của nhiều thừa số bằng nhau. Số mũ đếm số thừa số, nên $2^5$ có năm thừa số $2$.",

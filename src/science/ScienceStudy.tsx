@@ -17,7 +17,6 @@ import { ScienceFieldwork } from "./Fieldwork.tsx";
 import { registerToolPreload } from "./toolPreload.ts";
 
 // Each area's tools load on their own, so a phone on a slow network downloads only the area it opens.
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 // A tool that has already loaded renders at once; otherwise it suspends until its file arrives.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function named<M extends Record<K, ComponentType<any>>, K extends keyof M>(load: () => Promise<M>, key: K): ComponentType<ComponentProps<M[K]>> {
@@ -54,6 +53,7 @@ const EconomicsMathLab = named(() => import("./EconomicsMathLab.tsx"), "Economic
 const BookFairLab = named(() => import("./BookFairLab.tsx"), "BookFairLab");
 const PositionLab = named(() => import("./PositionLab.tsx"), "PositionLab");
 const ScienceChuyenDe = named(() => import("./ScienceChuyenDe.tsx"), "ScienceChuyenDe");
+const MlAtlas = named(() => import("./mlAtlas/MlAtlas.tsx"), "MlAtlas");
 const DataLab = named(() => import("./DataLab.tsx"), "DataLab");
 
 /** A visible line while a tool's code arrives, then a jump to a #link that points inside the tool. */
@@ -150,6 +150,7 @@ export function ScienceStudy({ id }: { id: ScienceId }) {
       <LayerBody language={reading.language} key={id + layer} layer={translateLayer(lesson[layer], reading.translate)} lang={lang} />
       {id === "ke-toan" && layer === "adv" && <NotebookLab lang={lang} />}
       {id === "tai-chinh" ? <Lab lang={lang}><FinanceLab /><RegressionLab /><PositionLab lang={lang} /></Lab> : null}
+      {id === "may-hoc" && <Lab lang={lang}><MlAtlas lang={lang} /></Lab>}
       <Suspense fallback={null}><ScienceChuyenDe area={id} lang={lang} /><ScrollToHash /></Suspense>
       <ScienceFieldwork id={id} />
     </section>

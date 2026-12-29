@@ -3,11 +3,16 @@
  * phân tích dạng đề, lỗi hay gặp. Văn bản thuần, đoạn cách nhau một dòng trống; số liệu được kiểm
  * trong readings.test.ts. Blog.tsx đặt các bài này lên đầu danh sách. Bài của bạn đọc đi qua /api/blog, không nằm ở đây.
  */
+import { essays } from "./essays.ts";
+import { guides } from "./guides.ts";
+
 type Pair = [vi: string, en: string];
 export type Reading = { id: string; title: Pair; body: Pair };
 
-/** Bài mới, hiện trước các bài cũ. */
+/** Bài mới, hiện trước các bài cũ. Bài làm quen với app (guides.ts) và bài luận, phân tích (essays.ts) đứng đầu. */
 export const extra: Reading[] = [
+  ...guides,
+  ...essays,
   {
     id: "bi-mat-qua-kenh-nghe-len",
     title: ["Hai người lạ làm sao chung một bí mật khi có người nghe lén?", "How can two strangers share a secret while someone listens in?"],

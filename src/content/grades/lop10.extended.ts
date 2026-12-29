@@ -3,6 +3,8 @@
  * xếp thành chương 2 đến 4 bài. Bài nào đã có trong lop10.ts thì giữ bản của main.
  */
 import { lop10 as source } from "./lop10.ts";
+import { noiBai } from "./lopMoi1_5.ts";
+import { doDacThucTe10, duongDiNganNhat10 } from "./lopMoi10_12.ts";
 import type { GradeBook, GradeChapter, GradeLesson } from "./types.ts";
 import * as m0 from "./lop1011extra.ts";
 import * as m1 from "./lop1011extra2.ts";
@@ -86,10 +88,10 @@ const plan: [id: string, title: string | null, titleEn: string | null, lessons: 
   ["tam-giac-nc", "Định lí côsin và diện tích tam giác", "The cosine rule and the area of a triangle", ["dinh-li-cosin", "dien-tich-heron"]],
   ["vecto", null, null, ["quy-tac-vecto-mp", "tong-hieu", "tich-vh", "hoc-may-tiep-10"]],
   ["vt-toa-do-10", "Tọa độ của vectơ trong mặt phẳng", "Coordinates of vectors in the plane", ["toa-do-vt", "trung-diem-trong-tam", "goc-hai-vt", "dk-song-song-vuong"]],
-  ["toa-do", null, null, null],
+  ["toa-do", null, null, ["duong-thang", "duong-tron"]],
   ["duong-thang-nc", "Vị trí, góc và khoảng cách của đường thẳng", "Position, angle and distance of lines", ["vi-tri-hai-dt", "goc-hai-dt", "kc-hai-song-song", "lap-pt-dt"]],
   ["duong-tron-nc", "Đường tròn, tiếp tuyến và hai đường tròn", "Circles, tangents and two circles", ["vtt-dt-tron", "tiep-tuyen-tron", "hai-duong-tron", "duong-tron-3-diem"]],
-  ["conic-nc", "Elip, hypebol và parabol: tiêu điểm và tâm sai", "Ellipse, hyperbola and parabola: foci and eccentricity", ["elip-tieu-diem", "hypebol-tieu-diem", "parabol-chuan"]],
+  ["conic-nc", "Elip, hypebol và parabol: tiêu điểm và tâm sai", "Ellipse, hyperbola and parabola: foci and eccentricity", ["ba-conic", "elip-tieu-diem", "hypebol-tieu-diem", "parabol-chuan"]],
   ["conic-ud", "Lập phương trình cônic và ứng dụng", "Writing conic equations, and applications", ["lap-pt-conic", "ung-dung-conic"]],
   ["to-hop", null, null, null],
   ["hinh-khoi-10", null, null, null],
@@ -113,4 +115,7 @@ for (const id of [...original, ...extra.keys()]) {
   if (!placed.has(id)) throw new Error("Bài lớp 10 chưa được xếp vào chương: " + id);
 }
 
-export const lop10: GradeBook = { ...source, chapters };
+export const lop10: GradeBook = noiBai({ ...source, chapters }, [
+  ["tam-giac-nc", doDacThucTe10, ["Định lí côsin, diện tích tam giác và đo đạc thực tế", "The cosine rule, triangle area and surveying"]],
+  ["toa-do", duongDiNganNhat10],
+]);

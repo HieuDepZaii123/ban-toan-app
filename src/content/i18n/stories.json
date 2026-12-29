@@ -3136,5 +3136,874 @@
   "ja": [
    "風車を回そう。羽が4まいなら、4分の1回転すると、動いていないように見えるね。"
   ]
+ },
+ {
+  "ids": [
+   "so-0"
+  ],
+  "fr": [
+   "Tu ranges tous tes jouets dans la boîte. Sur la table, il n’en reste plus aucun : c’est le nombre 0."
+  ],
+  "ja": [
+   "おもちゃを ぜんぶ はこに しまったよ。つくえの 上には ひとつも ない。それが 0だよ。"
+  ]
+ },
+ {
+  "ids": [
+   "tach-gop"
+  ],
+  "fr": [
+   "Prends quelques cailloux dans tes deux mains. Tu peux en mettre plus à gauche ou plus à droite, le total ne change pas."
+  ],
+  "ja": [
+   "小石を りょうてに わけて もとう。ひだりを ふやしても みぎを ふやしても、ぜんぶの かずは おなじだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "toan-them"
+  ],
+  "fr": [
+   "Des amis arrivent dans le jeu : on est plus nombreux. Quand un groupe grandit, on ajoute."
+  ],
+  "ja": [
+   "あそびに ともだちが くわわると、人が ふえるね。ふえる ときは たしざんだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "toan-bot"
+  ],
+  "fr": [
+   "Tu avais des biscuits et tu en manges. Il en reste moins : on enlève, donc on soustrait."
+  ],
+  "ja": [
+   "クッキーを たべると、のこりは すくなく なるね。へる ときは ひきざんだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "cong-tru-1000"
+  ],
+  "fr": [
+   "Pense à des billets de cent, des pièces de dix et des pièces de un. Compte chaque sorte à part. Avec dix pièces de un, tu fais un échange contre une pièce de dix."
+  ],
+  "ja": [
+   "100の カード、10の カード、1の カードを、しゅるいごとに 数えよう。1が 10まいに なったら、10の カード 1まいに とりかえるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "kg-lit"
+  ],
+  "fr": [
+   "La balance dit si le sac est lourd : ce sont des kilogrammes. La bouteille dit combien d’eau elle contient : ce sont des litres. On ne mélange pas les deux."
+  ],
+  "ja": [
+   "ふくろの 重さは はかりで はかって、キログラム。びんに 入る 水は リットル。ちがう ものだから、たしたり しないよ。"
+  ]
+ },
+ {
+  "ids": [
+   "gio-phut"
+  ],
+  "fr": [
+   "La grande aiguille fait un tour du cadran en une heure. À chaque nombre qu’elle passe, cinq minutes se sont écoulées."
+  ],
+  "ja": [
+   "長い はりは、1時間で とけいを 1まわり するよ。数字を ひとつ すすむと、5分 たったんだね。"
+  ]
+ },
+ {
+  "ids": [
+   "hinh-khoi"
+  ],
+  "fr": [
+   "Une balle roule partout. Une boîte de conserve roule sur le côté, mais tient debout sur ses faces rondes."
+  ],
+  "ja": [
+   "ボールは どちらへも ころがるよ。かんは 横に すると ころがるけれど、まるい 面を 下に すれば 立つよ。"
+  ]
+ },
+ {
+  "ids": [
+   "bieu-do-tranh"
+  ],
+  "fr": [
+   "Dessine une petite image pour chaque objet, bien en rang. La rangée la plus longue montre tout de suite ce qu’il y a le plus."
+  ],
+  "ja": [
+   "ひとつの ものに 絵を ひとつ、きちんと ならべて かこう。いちばん 長い れつが、いちばん 多いよ。"
+  ]
+ },
+ {
+  "ids": [
+   "nhieu-hon"
+  ],
+  "fr": [
+   "Mets les objets de deux enfants face à face, un par un. Ce qui n’a pas de partenaire, c’est la différence."
+  ],
+  "ja": [
+   "二人の ものを、ひとつずつ むかい合わせに ならべよう。あいてが いない 分が、ちがいだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "bang-nhan-3-9"
+  ],
+  "fr": [
+   "Monte un escalier en sautant toujours le même nombre de marches. Les marches où tu te poses forment une table de multiplication."
+  ],
+  "ja": [
+   "かいだんを、いつも 同じ 数ずつ とんで 上がろう。足を ついた 数が、九九の だんに なるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "rut-ve-don-vi"
+  ],
+  "fr": [
+   "Si tu connais le prix d’un paquet de gommes, cherche d’abord le prix d’une seule. Ensuite, tu peux trouver le prix de n’importe quel nombre."
+  ],
+  "ja": [
+   "けしゴム 何こかの ねだんが わかったら、まず 1この ねだんを 出そう。そうすれば、何こ分でも わかるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "quy-dong"
+  ],
+  "fr": [
+   "Pour comparer deux gâteaux coupés autrement, recoupe-les en parts de même taille. Ensuite, il suffit de compter les parts."
+  ],
+  "ja": [
+   "ちがう 切り方の ケーキは、同じ 大きさに 切り直そう。そうすれば、いくつ分か 数えるだけで くらべられるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "cong-tru-phan-so"
+  ],
+  "fr": [
+   "On ne mélange pas de grandes parts et de petites parts. Quand toutes les parts ont la même taille, on les compte ensemble."
+  ],
+  "ja": [
+   "大きい 1切れと 小さい 1切れは、そのままでは たせないよ。同じ 大きさに そろえてから 数えよう。"
+  ]
+ },
+ {
+  "ids": [
+   "nhan-hai-chu-so"
+  ],
+  "fr": [
+   "Range des chaises en beaucoup de rangées. Compte d’abord les paquets de dix rangées, puis les rangées qui restent, et réunis les deux."
+  ],
+  "ja": [
+   "いすの 列が たくさん あるね。10列ずつの まとまりと のこりの 列を べつべつに 数えて、あとで たそう。"
+  ]
+ },
+ {
+  "ids": [
+   "chia-hai-chu-so"
+  ],
+  "fr": [
+   "Tu remplis des boîtes avec beaucoup de livres. Essaie un nombre de boîtes, vérifie avec une multiplication, puis corrige s’il le faut."
+  ],
+  "ja": [
+   "たくさんの 本を 箱に 入れるよ。何箱か 見当を つけて、かけ算で たしかめ、ちがったら 直そう。"
+  ]
+ },
+ {
+  "ids": [
+   "tinh-chat"
+  ],
+  "fr": [
+   "Range des billes en rectangle et tourne la feuille : il y en a toujours autant. Choisis donc l’ordre le plus facile pour calculer."
+  ],
+  "ja": [
+   "ビー玉を 長方形に ならべて 紙を 回しても、数は 同じ。だから 計算しやすい じゅんを えらんで いいんだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "tong-hieu-4"
+  ],
+  "fr": [
+   "Deux rubans n’ont pas la même longueur. Coupe ce qui dépasse : les deux deviennent égaux, et tu peux partager le reste en deux."
+  ],
+  "ja": [
+   "長さの ちがう リボンが 2本。はみ出した 分を 切ると 同じに なるから、のこりを 半分に すれば いいね。"
+  ]
+ },
+ {
+  "ids": [
+   "yen-ta-tan"
+  ],
+  "fr": [
+   "Un camion se pèse en tonnes, un gros sac en kilogrammes. Pour les ajouter, choisis d’abord une seule unité."
+  ],
+  "ja": [
+   "トラックは トン、ふくろは キログラムで はかるよ。たす 前に、一つの 単位に そろえよう。"
+  ]
+ },
+ {
+  "ids": [
+   "giay-the-ki"
+  ],
+  "fr": [
+   "Dis lentement « un crocodile » : cela dure à peu près une seconde. Un siècle, c’est cent anniversaires."
+  ],
+  "ja": [
+   "ゆっくり「いーち」と 言うと、だいたい 1秒。100回 たんじょう日が 来ると、1世紀だよ。"
+  ]
+ },
+ {
+  "ids": [
+   "dien-tich-4"
+  ],
+  "fr": [
+   "Dessine un grand carré et remplis-le de petits carrés, dix dans un sens et dix dans l’autre. Il en faut cent, pas dix."
+  ],
+  "ja": [
+   "大きい 正方形を 小さい 正方形で うめよう。たてに 10、横に 10 ならぶから、10こではなく 100こ いるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "cong-tru-thap-phan"
+  ],
+  "fr": [
+   "Pense à des euros et des centimes. On met les euros avec les euros et les centimes avec les centimes : c’est la virgule qui montre la place."
+  ],
+  "ja": [
+   "1 mの ぼうと 10 cmの ぼうを 分けて 数えるように、同じ 位どうしを たそう。小数点が 目じるしだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "chia-thap-phan"
+  ],
+  "fr": [
+   "Partager 3 mètres de ruban en morceaux d’un demi-mètre, ou 30 décimètres en morceaux de 5, c’est la même chose. Change d’unité et la virgule disparaît."
+  ],
+  "ja": [
+   "3 mを 0.5 mずつ 切るのと、30 dmを 5 dmずつ 切るのは 同じ。単位を かえれば、小数点が なくなるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "tong-ti"
+  ],
+  "fr": [
+   "Un sirop se prépare avec une part de sirop et quelques parts d’eau. Compte toutes les parts, puis trouve ce que vaut une seule."
+  ],
+  "ja": [
+   "ジュースは、もとの 1つ分と 水の 何つ分かで 作るよ。ぜんぶで 何つ分かを 数えて、1つ分を 出そう。"
+  ]
+ },
+ {
+  "ids": [
+   "hieu-ti"
+  ],
+  "fr": [
+   "Dessine deux tours avec des cubes égaux. Les cubes que la grande a en plus valent toute la différence : trouve la valeur d’un cube."
+  ],
+  "ja": [
+   "同じ つみ木で 二つの とうを 作ろう。高い とうの 多い 分が、二つの 差だよ。そこから 1こ分が わかるね。"
+  ]
+ },
+ {
+  "ids": [
+   "chuyen-dong-2"
+  ],
+  "fr": [
+   "Deux amis marchent l’un vers l’autre : chacun fait une partie du chemin. Si l’un poursuit l’autre, il ne gagne que ce qu’il fait en plus."
+  ],
+  "ja": [
+   "向かい合って 歩くと、二人とも 道を ちぢめるよ。追いかける ときは、速い 分だけしか 近づかないね。"
+  ]
+ },
+ {
+  "ids": [
+   "lai-lo"
+  ],
+  "fr": [
+   "Tu achètes des gâteaux pour les revendre. Ce qui reste après avoir remboursé l’achat, c’est ton bénéfice. Compare-le à ce que tu avais payé."
+  ],
+  "ja": [
+   "おかしを 買って 売ったよ。買った お金を 引いて のこった 分が もうけ。はじめに はらった お金と くらべよう。"
+  ]
+ },
+ {
+  "ids": [
+   "cong-tru-phan-so-6"
+  ],
+  "fr": [
+   "Un quart d’heure et une demi-heure ne s’ajoutent pas tels quels. Compte tout en quarts d’heure, et c’est simple."
+  ],
+  "ja": [
+   "15分と 30分を たすなら、どちらも 15分が いくつ分かで 数えよう。分数の 通分も 同じ 考えだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "nhan-chia-phan-so-6"
+  ],
+  "fr": [
+   "Diviser par un quart, c’est demander combien de quarts entrent dans la quantité. Dans une seule pizza, il y en a déjà quatre."
+  ],
+  "ja": [
+   "4分の1で わるのは、4分の1が いくつ 入るかを 聞くこと。ピザ 1まいに 4つ 入るから、答えは 大きく なるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "tinh-nhanh"
+  ],
+  "fr": [
+   "Un prix de 99 est presque 100. Compte comme si c’était 100, puis enlève ce que tu as compté en trop."
+  ],
+  "ja": [
+   "99円は、ほとんど 100円。100円として 計算して、多く 数えた 分を あとで 引こう。"
+  ]
+ },
+ {
+  "ids": [
+   "doi-dinh"
+  ],
+  "fr": [
+   "Ouvre des ciseaux : quand les lames s’écartent, les poignées s’écartent d’autant. Les deux angles face à face sont toujours égaux."
+  ],
+  "ja": [
+   "はさみを開いてみよう。刃が開いた分だけ、持ち手も開く。向かい合う2つの角は、いつも同じ大きさだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "song-song-7"
+  ],
+  "fr": [
+   "Regarde une échelle : le montant coupe chaque barreau sous le même angle. C’est ce qui arrive quand les droites sont parallèles."
+  ],
+  "ja": [
+   "はしごを見てみよう。縦の棒は、どの段とも同じ角度で交わっている。段が平行だからだね。"
+  ]
+ },
+ {
+  "ids": [
+   "luy-thua-huu-ti"
+  ],
+  "fr": [
+   "Plie une feuille en deux, encore et encore. Le nombre de couches double à chaque pli : 2, 4, 8, 16. L’exposant compte les plis."
+  ],
+  "ja": [
+   "紙を半分に折ることをくり返そう。重なりは2、4、8、16枚とふえる。指数は、折った回数を数えているんだ。"
+  ]
+ },
+ {
+  "ids": [
+   "chia-ti-le"
+  ],
+  "fr": [
+   "Trois amis partagent des bonbons. Pour chaque bonbon du premier, le deuxième en prend deux et le troisième trois. Fais des tours jusqu’à la fin du paquet."
+  ],
+  "ja": [
+   "3人でお菓子を分けよう。1人目が1個、2人目が2個、3人目が3個で1周。なくなるまで何周できるかを数えればいいね。"
+  ]
+ },
+ {
+  "ids": [
+   "lap-pt"
+  ],
+  "fr": [
+   "Une équation, c’est une devinette écrite en maths. Donne un nom au nombre caché, puis traduis chaque phrase."
+  ],
+  "ja": [
+   "方程式は、数当てゲームを式で書いたもの。かくれた数に名前をつけて、文を1つずつ式に直そう。"
+  ]
+ },
+ {
+  "ids": [
+   "thales"
+  ],
+  "fr": [
+   "Pose une règle en biais sur les lignes de ton cahier. Les lignes, toutes à la même distance, coupent aussi la règle en morceaux égaux."
+  ],
+  "ja": [
+   "ノートの線の上に定規をななめに置こう。線の間隔が同じなら、定規もどこも同じ長さに区切られるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "duong-trung-binh"
+  ],
+  "fr": [
+   "Découpe un triangle en papier et rabats la pointe sur le côté du bas. Le pli passe par le milieu des deux autres côtés, et il est deux fois plus court."
+  ],
+  "ja": [
+   "紙の三角形の頂点を、下の辺に合わせて折ろう。折り目はほかの2辺の真ん中を通り、下の辺の半分の長さになるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "phan-giac"
+  ],
+  "fr": [
+   "Plie un triangle pour superposer deux côtés. Le pli coupe le troisième côté, et le morceau le plus long est près du côté le plus long."
+  ],
+  "ja": [
+   "三角形の2つの辺が重なるように折ろう。折り目は残りの辺を2つに分ける。長い辺の側のほうが、長く残るよ。"
+  ]
+ },
+ {
+  "ids": [
+   "xs-ti-so"
+  ],
+  "fr": [
+   "Une roue a des parts égales. Plus il y a de parts gagnantes, plus tu as de chances. Il suffit de compter ces parts et de les comparer au total."
+  ],
+  "ja": [
+   "同じ大きさに分けたルーレットを思いうかべよう。当たりが多いほど当たりやすい。当たりの数と全体の数を比べればいいね。"
+  ]
+ },
+ {
+  "ids": [
+   "xs-thuc-nghiem-8"
+  ],
+  "fr": [
+   "Lance une pièce dix fois : tu peux avoir sept faces. Lance-la mille fois : tu seras presque toujours près de la moitié."
+  ],
+  "ja": [
+   "硬貨を10回投げると、表が7回出ることもある。1000回投げると、たいてい半分くらいに近づくよ。"
+  ]
+ },
+ {
+  "ids": [
+   "pt-tich"
+  ],
+  "fr": [
+   "Deux interrupteurs sont sur le même fil. Si l’un des deux est coupé, la lampe s’éteint. Un produit fait pareil : un seul facteur nul suffit pour donner zéro."
+  ],
+  "ja": [
+   "1本の電線にスイッチが2つある。どちらか1つでも切れると、明かりは消える。積も同じで、因数が1つでも0なら答えは0になるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "pt-mau"
+  ],
+  "fr": [
+   "Tu ne peux pas partager un gâteau entre zéro personne. Avant de résoudre, barre donc les valeurs qui donneraient zéro en bas de la fraction."
+  ],
+  "ja": [
+   "ケーキを0人で分けることはできない。だから解く前に、分母が0になる値を先に消しておこう。"
+  ]
+ },
+ {
+  "ids": [
+   "can-bac-ba"
+  ],
+  "fr": [
+   "Construis un cube avec 27 petits cubes. Il en faut 3 par côté. La racine cubique répond à cette question : combien de petits cubes sur une arête ?"
+  ],
+  "ja": [
+   "小さな立方体27個で大きな立方体を作ろう。1辺に3個ならぶね。3乗根は「1辺に何個ならぶか」を答える数だよ。"
+  ]
+ },
+ {
+  "ids": [
+   "tu-giac-noi-tiep"
+  ],
+  "fr": [
+   "Pose quatre jetons sur le bord d’une assiette et relie-les. Déplace un jeton le long du bord : son angle ne change pas tant qu’il reste entre ses deux voisins."
+  ],
+  "ja": [
+   "お皿のふちにコインを4枚置いて線で結ぼう。1枚をとなりの2枚の間でふちにそって動かしても、その角の大きさは変わらないよ。"
+  ]
+ },
+ {
+  "ids": [
+   "do-dai-cung"
+  ],
+  "fr": [
+   "Coupe une pizza en parts égales. Une part sur six a un sixième de la croûte et un sixième de la surface."
+  ],
+  "ja": [
+   "ピザを同じ大きさに切ろう。6切れのうちの1切れは、ふちの長さも面積も、全体の6分の1だね。"
+  ]
+ },
+ {
+  "ids": [
+   "khong-gian-mau-9"
+  ],
+  "fr": [
+   "Tu as deux pantalons et trois tee-shirts. Écris toutes les tenues dans un tableau : tu en trouves six, et aucune n’est oubliée."
+  ],
+  "ja": [
+   "ズボンが2本、Tシャツが3枚。組み合わせを表に書くと6通り。表にすれば、書き忘れがないね。"
+  ]
+ },
+ {
+  "ids": [
+   "lai-suat"
+  ],
+  "fr": [
+   "Une boule de neige roule. Plus elle est grosse, plus elle ramasse de neige à chaque tour. Les intérêts composés grandissent de la même façon."
+  ],
+  "ja": [
+   "雪玉を転がすと、大きくなるほど1回転でつく雪もふえる。複利のお金も、同じようにふえていくよ。"
+  ]
+ },
+ {
+  "ids": [
+   "dong-nuoc"
+  ],
+  "fr": [
+   "Marche sur un tapis roulant. Dans son sens, tu avances vite ; dans l’autre sens, tu avances lentement. Le courant d’une rivière agit pareil."
+  ],
+  "ja": [
+   "動く歩道を歩いてみよう。同じ向きなら速く、反対向きならおそく進む。川の流れも同じはたらきをするよ。"
+  ]
+ },
+ {
+  "ids": [
+   "on10-rut-gon"
+  ],
+  "fr": [
+   "Avant un voyage, tu vides ton sac de ce qui ne sert pas. Simplifier une expression, c’est pareil : le calcul devient plus léger."
+  ],
+  "ja": [
+   "旅の前に、かばんからいらない物を出すと軽くなる。式を簡単にするのも同じで、あとの計算が楽になるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "on10-vi-et"
+  ],
+  "fr": [
+   "Tu connais la somme et le produit de deux nombres cachés. Tu peux déjà dire beaucoup de choses sur eux sans les trouver."
+  ],
+  "ja": [
+   "かくれた2つの数の、和と積だけを知っているとしよう。2つの数を求めなくても、いろいろなことがわかるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "on10-lap-he"
+  ],
+  "fr": [
+   "Deux achats au même magasin donnent deux indices. Avec un seul, il y a plusieurs prix possibles ; avec les deux, tu trouves chaque prix."
+  ],
+  "ja": [
+   "同じ店での2回の買い物は、2つのヒントになる。1つでは値段が決まらないけれど、2つあればそれぞれの値段がわかるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "on10-hinh"
+  ],
+  "fr": [
+   "Devant une grande figure, repère d’abord les angles droits. Deux angles droits qui regardent le même segment cachent un cercle."
+  ],
+  "ja": [
+   "大きな図を見たら、まず直角をさがそう。2つの直角が同じ線分を見ていたら、そこに円がかくれているよ。"
+  ]
+ },
+ {
+  "ids": [
+   "thu-tu-10"
+  ],
+  "fr": [
+   "Quand tu comptes, chaque nombre vient juste après celui qui a 1 de moins. Le nombre d’après, c’est ajouter 1 ; le nombre d’avant, c’est enlever 1."
+  ],
+  "ja": [
+   "かぞえると つぎの かずは 1 ふえるよ。すぐ あとの かずは 1 たす、すぐ まえの かずは 1 ひく。"
+  ]
+ },
+ {
+  "ids": [
+   "o-trong-10"
+  ],
+  "fr": [
+   "Une boîte cache quelques billes. Si tu connais le total et une partie, enlève cette partie du total pour trouver les billes cachées."
+  ],
+  "ja": [
+   "はこに ビーだまが かくれているよ。ぜんぶの かずと わかっている かずが あれば、ひきざんで かくれた かずが わかるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "sap-xep-20"
+  ],
+  "fr": [
+   "Pour comparer deux nombres, regarde d’abord les dizaines, puis les unités. Range-les ensuite du plus petit au plus grand, comme des enfants par taille."
+  ],
+  "ja": [
+   "くらべる ときは さきに 十のくらい、つぎに 一のくらいを みよう。ちいさい じゅんに ならべるのは せの じゅんに ならぶのと おなじだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "thanh-phan-nhan-chia"
+  ],
+  "fr": [
+   "Dans 3 × 5 = 15, 3 et 5 sont les facteurs et 15 le produit. Dans 15 : 5 = 3, 15 est le dividende, 5 le diviseur et 3 le quotient."
+  ],
+  "ja": [
+   "3×5=15 の 3と5を かけられる かず・かける かず、15を こたえと いうよ。わりざんは かけざんの ぎゃくだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "tu-giac-2"
+  ],
+  "fr": [
+   "Un quadrilatère a 4 côtés et 4 sommets. Le carré et le rectangle en sont, mais un cerf-volant tordu aussi."
+  ],
+  "ja": [
+   "四かくけいは へんが 4つ、かどが 4つ ある かたち。ましかくや ながしかくも そうだし、ゆがんだ かたちも そうだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "tia-so-2"
+  ],
+  "fr": [
+   "Une droite graduée est comme une longue règle : plus on va à droite, plus les nombres sont grands. Les dizaines rondes finissent par 0, les centaines rondes par 00."
+  ],
+  "ja": [
+   "かずの せんは ながい ものさし みたい。みぎへ いくほど かずが おおきく なるよ。10, 20, 30 や 100, 200 の めもりを たどろう。"
+  ]
+ },
+ {
+  "ids": [
+   "kha-nang-2"
+  ],
+  "fr": [
+   "Regarde ce qu’il y a dans la boîte. Si tout convient, c’est certain ; si rien ne convient, c’est impossible ; sinon, c’est possible."
+  ],
+  "ja": [
+   "はこの なかを みよう。ぜんぶ あてはまれば かならず、ひとつも なければ ぜったい ない、まざっていれば かもしれない だよ。"
+  ]
+ },
+ {
+  "ids": [
+   "lam-tron-4"
+  ],
+  "fr": [
+   "Arrondir, c’est dire un grand nombre plus simplement. Regarde le chiffre juste à droite : moins de 5, on garde ; 5 ou plus, on ajoute 1."
+  ],
+  "ja": [
+   "おおきな かずを かんたんに いうのが がいすう。すぐ みぎの すうじが 5より ちいさければ そのまま、5いじょうなら 1 ふやすよ。"
+  ]
+ },
+ {
+  "ids": [
+   "binh-hanh-thoi-4"
+  ],
+  "fr": [
+   "Pousse un rectangle sur le côté : tu obtiens un parallélogramme, aux côtés opposés égaux. Si les quatre côtés sont égaux, c’est un losange."
+  ],
+  "ja": [
+   "ながしかくを よこに おすと へいこうしへんけいに なるよ。むかいあう へんは おなじ ながさ。4つの へんが みんな おなじなら ひしがただよ。"
+  ]
+ },
+ {
+  "ids": [
+   "phan-so-cua-so-4"
+  ],
+  "fr": [
+   "Pour prendre les 2/5 d’une somme, partage-la en 5 parts égales puis prends-en 2. C’est utile pour compter son argent de poche."
+  ],
+  "ja": [
+   "おかねの 5ぶんの2を もとめるには、5つに おなじように わけて 2つ ぶん とるよ。おこづかいの けいさんに べんりだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "hinh-ghep-5"
+  ],
+  "fr": [
+   "Une pièce en forme de L se coupe en rectangles. Calcule l’aire de chaque morceau puis additionne, ou enlève la partie en trop d’un grand rectangle."
+  ],
+  "ja": [
+   "Lの かたちの へやは ながしかくに わけられるよ。それぞれの めんせきを たすか、おおきな ながしかくから よぶんな ところを ひこう。"
+  ]
+ },
+ {
+  "ids": [
+   "don-vi-the-tich-5"
+  ],
+  "fr": [
+   "Un cube de 1 dm de côté contient 1000 petits cubes de 1 cm de côté, donc 1 dm³ = 1000 cm³, soit exactement 1 litre."
+  ],
+  "ja": [
+   "1dmの さいころには 1cmの さいころが 1000こ はいるよ。だから 1dm³=1000cm³ で、ちょうど 1リットルだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "nhan-chia-thoi-gian-5"
+  ],
+  "fr": [
+   "Une heure fait 60 minutes, pas 100. Calcule séparément les heures et les minutes, puis change 60 minutes en 1 heure."
+  ],
+  "ja": [
+   "1じかんは 60ぷん。じかんと ふんを べつべつに けいさんして、60ぷんに なったら 1じかんに なおそう。"
+  ]
+ },
+ {
+  "ids": [
+   "ucln-bcnn-thuc-te-6"
+  ],
+  "fr": [
+   "Partager des objets en un maximum de parts égales, c’est chercher le plus grand diviseur commun. Attendre que deux événements répétés tombent ensemble, c’est chercher le plus petit multiple commun."
+  ],
+  "ja": [
+   "いくつかの ものを おなじように いちばん おおく わけるときは さいだいこうやくすう。くりかえす 二つの ことが また いっしょに なるのは さいしょうこうばいすう だよ。"
+  ]
+ },
+ {
+  "ids": [
+   "tim-so-biet-phan-6"
+  ],
+  "fr": [
+   "Si les 2/3 de la classe font 18 élèves, la classe entière compte 18 : 2/3 = 27 élèves. On connaît une part et on cherche le tout : on divise."
+  ],
+  "ja": [
+   "クラスの 3ぶんの2が 18にん なら、ぜんいんは 18÷3ぶんの2=27にん。ぶぶんが わかって ぜんたいを もとめる ときは わりざんだよ。"
+  ]
+ },
+ {
+  "ids": [
+   "lam-tron-so-thuc-7"
+  ],
+  "fr": [
+   "Des nombres comme π ont une infinité de chiffres, alors on arrondit. Regarde le chiffre juste après le rang voulu : moins de 5, on coupe ; 5 ou plus, on ajoute 1."
+  ],
+  "ja": [
+   "πの ように かぎりなく つづく かずは まるめて つかうよ。まるめる くらいの すぐ みぎの すうじが 5より ちいさければ きりすて、5いじょうなら 1 ふやすよ。"
+  ]
+ },
+ {
+  "ids": [
+   "tam-giac-vuong-bang-nhau-7"
+  ],
+  "fr": [
+   "Deux triangles rectangles ont déjà un angle droit en commun, donc il faut moins d’informations pour qu’ils soient égaux : par exemple l’hypoténuse et un côté de l’angle droit."
+  ],
+  "ja": [
+   "二つの ちょっかくさんかくけいは もう ちょっかくが おなじ。だから しゃへんと ほかの へんが ひとつ おなじなら、ぴったり かさなるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "mat-phang-toa-do-8"
+  ],
+  "fr": [
+   "Un repère, c’est comme une place de cinéma : la rangée et le numéro du siège. Le premier nombre se lit sur l’axe horizontal, le second sur l’axe vertical."
+  ],
+  "ja": [
+   "ざひょうは えいがかんの せきばんごう みたい。さいしょの かずは よこの じく、つぎの かずは たての じくで よむよ。"
+  ]
+ },
+ {
+  "ids": [
+   "phan-tram-mua-ban-8"
+  ],
+  "fr": [
+   "Une remise de 20 % puis de 10 % ne fait pas 30 % : la seconde remise se calcule sur le nouveau prix, donc le total fait 28 %."
+  ],
+  "ja": [
+   "20%びき の あとに 10%びき しても 30%びき には ならないよ。2かいめは あたらしい ねだんから ひくので、ぜんぶで 28%びき だよ。"
+  ]
+ },
+ {
+  "ids": [
+   "lap-pt-bac-hai-9"
+  ],
+  "fr": [
+   "Un jardin dont la longueur dépasse la largeur de 4 m et dont l’aire vaut 96 m² mène à une équation du second degré. On garde seulement la solution qui a un sens, ici la positive."
+  ],
+  "ja": [
+   "たてより よこが 4m ながく、めんせきが 96m² の にわは 2じほうていしきに なるよ。こたえは いみの ある ほう、ここでは プラスの ほうだけ のこそう。"
+  ]
+ },
+ {
+  "ids": [
+   "ung-dung-lg-9"
+  ],
+  "fr": [
+   "Pour mesurer un arbre sans grimper, éloigne-toi d’une distance connue et mesure l’angle vers le sommet. La hauteur vaut la distance fois la tangente de l’angle."
+  ],
+  "ja": [
+   "きに のぼらずに たかさを はかるには、きから はなれた きょりと てっぺんを みあげる かくどを はかろう。たかさは きょり × タンジェント だよ。"
+  ]
+ },
+ {
+  "ids": [
+   "do-dac-thuc-te-10"
+  ],
+  "fr": [
+   "Pour connaître la distance d’un arbre de l’autre côté de la rivière, mesure une base de ce côté-ci et deux angles. La loi des sinus fait le reste."
+  ],
+  "ja": [
+   "かわの むこうの きまでの きょりは、こちらがわで 二てんの きょりと 二つの かくどを はかれば わかるよ。せいげんていりが のこりを けいさんしてくれる。"
+  ]
+ },
+ {
+  "ids": [
+   "duong-di-ngan-nhat-10"
+  ],
+  "fr": [
+   "Pour aller d’un village à la rivière puis à l’autre village par le plus court chemin, imagine le reflet du premier village dans l’eau et trace une ligne droite."
+  ],
+  "ja": [
+   "むらから かわへ いって べつの むらへ いく いちばん みじかい みちは、さいしょの むらを かわに うつした かげと まっすぐ むすぶと わかるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "day-so-thuc-te-11"
+  ],
+  "fr": [
+   "Un salaire qui augmente de la même somme chaque année forme une suite arithmétique ; une machine qui garde 90 % de sa valeur chaque année forme une suite géométrique."
+  ],
+  "ja": [
+   "まいとし おなじ がく ふえる きゅうりょうは とうさすうれつ。まいとし 90% の ねうちが のこる きかいは とうひすうれつ だよ。"
+  ]
+ },
+ {
+  "ids": [
+   "goc-nghieng-thuc-te-11"
+  ],
+  "fr": [
+   "Pour l’angle d’un câble avec le sol, regarde son ombre au sol quand le soleil est juste au-dessus : l’angle entre le câble et cette ombre est l’angle cherché."
+  ],
+  "ja": [
+   "ケーブルと じめんの かくどは、まうえから ひかりを あてた ときの かげと ケーブルの あいだの かくど だよ。"
+  ]
+ },
+ {
+  "ids": [
+   "nguyen-ham-thuc-te-12"
+  ],
+  "fr": [
+   "Si tu sais combien de litres entrent chaque minute dans un bassin, l’intégrale de ce débit te dit combien de litres sont entrés au total."
+  ],
+  "ja": [
+   "1ぷんごとに プールに はいる みずの りょうが わかれば、それを せきぶん すると ぜんぶで はいった みずの りょうが わかるよ。"
+  ]
+ },
+ {
+  "ids": [
+   "mat-cau-thuc-te-12"
+  ],
+  "fr": [
+   "Un émetteur couvre tous les points à moins de R kilomètres : c’est une boule. Une balle posée contre un mur a son centre à une distance du mur égale à son rayon."
+  ],
+  "ja": [
+   "でんぱの とどく ところは きょりが R いないの ボールの かたち。かべに くっついた ボールの ちゅうしんは かべから はんけい ぶん はなれているよ。"
+  ]
  }
 ]

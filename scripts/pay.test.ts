@@ -172,13 +172,13 @@ assert(plans.json.lockContent === false, "content lock defaults off");
 assert(plans.json.sample === false, "sample price label stays off unless PREMIUM_SAMPLE=1");
 assert((plans.json.plans as { amount: number }[])[0]?.amount === 49000, "month price is server config");
 
-const newOrder = { email: "reader@example.invalid", method: "bank", plan: "month" };
+const newOrder = { buyer: "adult", email: "reader@example.invalid", method: "bank", plan: "month" };
 const createPath = "/api/premium/create";
 assert((await post(createPath, newOrder, { origin: "https://other.example" })).status === 403, "check origin without fetch metadata");
 assert((await post(createPath, newOrder, { origin: "null" })).status === 403, "reject opaque browser origins");
 assert((await post(createPath, newOrder, { "sec-fetch-site": "cross-site" })).status === 403, "refuse cross-site creation");
 assert((await post(createPath, newOrder, { "content-type": "text/plain" })).status === 415, "checkout requires JSON");
-const tampered = await post("/api/premium/create", { email: "hieu@example.com", plan: "month", method: "bank", amount: 1000 });
+const tampered = await post("/api/premium/create", { buyer: "adult", email: "hieu@example.com", plan: "month", method: "bank", amount: 1000 });
 assert(tampered.status === 200, "bank order created");
 assert(tampered.json.amount === 49000, "client amount was ignored");
 assert(tampered.json.samplePrices === false, "a configured order is not marked as sample prices");
@@ -188,7 +188,7 @@ assert(bankQr?.qrDataUrl?.startsWith("data:image/png;base64,") === true, "VietQR
 assert(bankQr?.accountNo === "0000000000", "sample account");
 assert(bankQr?.sample === true, "sample bank flag");
 
-const wallet = await post("/api/premium/create", { email: "hieu@example.com", plan: "month", method: "wallet" });
+const wallet = await post("/api/premium/create", { buyer: "adult", email: "hieu@example.com", plan: "month", method: "wallet" });
 assert(wallet.status === 200, `wallet create ${wallet.status} ${JSON.stringify(wallet.json)}`);
 assert(wallet.json.payUrl === "https://test-payment.momo.vn/pay/demo", "payUrl");
 assert(wallet.json.amount === 49000, "wallet amount");
@@ -275,7 +275,7 @@ const replay = await post("/api/premium/bank", { description: code, amount: 4900
 assert(replay.status === 200 && replay.json.applied === false, "bank replay does not grant twice");
 
 const anchor = clock;
-const fresh = await post("/api/premium/create", { email: "hieu@example.com", plan: "year", method: "bank" });
+const fresh = await post("/api/premium/create", { buyer: "adult", email: "hieu@example.com", plan: "year", method: "bank" });
 const freshId = String(fresh.json.orderId);
 clock = anchor + 16 * 60 * 1000;
 const late = await post("/api/premium/confirm", { orderId: freshId }, { authorization: "Bearer admin-secret" });
@@ -284,7 +284,7 @@ const noAdmin = await post("/api/premium/confirm", { orderId: freshId });
 assert(noAdmin.status === 401, "admin token required");
 
 clock = anchor + 1000;
-const manual = await post("/api/premium/create", { email: "hieu@example.com", plan: "month", method: "bank" });
+const manual = await post("/api/premium/create", { buyer: "adult", email: "hieu@example.com", plan: "month", method: "bank" });
 const allowed = await post("/api/premium/confirm", { orderId: manual.json.orderId }, { authorization: "Bearer admin-secret" });
 assert(allowed.status === 200 && allowed.json.applied === true, "admin confirm");
 const allowedAgain = await post("/api/premium/confirm", { orderId: manual.json.orderId }, { authorization: "Bearer admin-secret" });
@@ -296,7 +296,7 @@ assert(ret.headers.get("location") === "http://pay.local/nang-cap?orderId=BTDEMO
 
 // Refund: the licence stops working and the order reads as refunded.
 {
-  const order = await post("/api/premium/create", { email: "refund@example.com", plan: "month", method: "bank" });
+  const order = await post("/api/premium/create", { buyer: "adult", email: "refund@example.com", plan: "month", method: "bank" });
   const id = String(order.json.orderId);
   const paid = await post("/api/premium/confirm", { orderId: id }, { authorization: "Bearer admin-secret" });
   assert(paid.status === 200, "refund setup: paid");
@@ -322,9 +322,9 @@ assert(prod.live && !prod.momoReady, "live deploy without MoMo secret is not MoM
 assert(prod.adminToken === "" && prod.webhookSecret === "", "placeholder or short secrets are refused when live");
 const forged = await handlePremium(new Request("http://pay.local/api/premium/ipn", { method: "POST", body: "{}" }), prod);
 assert(forged.status === 503, `ipn refused without a real MoMo secret ${forged.status}`);
-const walletProd = await handlePremium(new Request("http://pay.local/api/premium/create", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: "a@b.vn", plan: "month", method: "wallet" }) }), prod);
+const walletProd = await handlePremium(new Request("http://pay.local/api/premium/create", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ buyer: "adult", email: "a@b.vn", plan: "month", method: "wallet" }) }), prod);
 assert(walletProd.status === 503, "wallet order refused without MoMo");
-const bankProd = await handlePremium(new Request("http://pay.local/api/premium/create", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: "a@b.vn", plan: "month", method: "bank" }) }), prod);
+const bankProd = await handlePremium(new Request("http://pay.local/api/premium/create", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ buyer: "adult", email: "a@b.vn", plan: "month", method: "bank" }) }), prod);
 assert(bankProd.status === 200, `bank transfer still works without MoMo ${bankProd.status}`);
 const receipt = bankProd.headers.get("set-cookie") ?? "";
 assert(receipt.startsWith("__Host-") && ["; Secure", "; HttpOnly", "; SameSite=Lax", "; Path=/;", "; Max-Age=172800"].every(flag => receipt.includes(flag)), "live receipt is secure, host-only, time limited and HttpOnly");
@@ -334,6 +334,14 @@ assert(!dev.live && dev.momoReady && dev.adminToken === "", "sandbox works local
 assert(dev.samplePrices === false, "PREMIUM_SAMPLE defaults off");
 assert(payEnv({ PREMIUM_SAMPLE: "1" }).samplePrices === true, "PREMIUM_SAMPLE=1 marks demo prices");
 assert(payEnv({ PREMIUM_SAMPLE: "0" }).samplePrices === false, "PREMIUM_SAMPLE=0 stays off");
+
+// Người mua dưới 16 tuổi hoặc không khai thì không tạo được đơn; 16–17 tuổi có cha mẹ đồng ý thì được, trừ tiền mã hóa.
+for (const buyer of [undefined, "child", "teen"]) {
+  const body = { buyer, email: "tre@example.com", plan: "month", method: buyer === "teen" ? "crypto" : "bank", chain: "bsc-usdt" };
+  const refused = await post("/api/premium/create", body);
+  assert(refused.status === 403 && refused.json.error === "buyer", `buyer "${buyer}" is refused`);
+}
+assert((await post("/api/premium/create", { buyer: "teen", email: "teen@example.com", plan: "month", method: "bank" })).status === 200, "a 16-17 year old with consent may buy");
 
 if (fails.length > 0) {
   console.error(fails.join("\n"));

@@ -76,6 +76,7 @@ export function Upgrade() {
   const lang = useLang();
   const { search, go } = useRoute();
   const orderId = new URLSearchParams(search).get("orderId") ?? "";
+  const [buyer, setBuyer] = useState<"" | "adult" | "teen" | "child">("");
   const [plans, setPlans] = useState<Plans | null>(null);
   const [loadError, setLoadError] = useState(false);
   const [email, setEmail] = useState("");
@@ -116,13 +117,14 @@ export function Upgrade() {
   }, []);
 
   async function submit(): Promise<void> {
+    if (!mayBuy) return;
     setFormError("");
     setBusy(true);
     try {
       const res = await fetch("/api/premium/create", {
         method: "POST", cache: "no-store", credentials: "same-origin", redirect: "error",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ email, plan, method, chain: method === "crypto" ? chain : undefined, ...checkoutRef() }),
+        body: JSON.stringify({ buyer, email, plan, method, chain: method === "crypto" ? chain : undefined, ...checkoutRef() }),
       });
       const body = await res.json() as OrderView & { message?: string };
       if (!res.ok || !body.orderId) {
@@ -144,6 +146,9 @@ export function Upgrade() {
   const chainOpen = (id: string): boolean => !open || open.crypto[id] === true;
   const nothingOpen = !!open && !(["wallet", "qr", "bank", "crypto"] as const).some(methodOpen);
   const canPay = methodOpen(method) && (method !== "crypto" || chainOpen(chain));
+  const mayBuy = buyer === "adult" || (buyer === "teen" && method !== "crypto");
+  // Đổi khỏi tiền mã hóa khi người mua dưới 18 tuổi.
+  const otherMethod = (["wallet", "qr", "bank"] as const).find(methodOpen) ?? "wallet";
   const month = plans?.plans.find((item) => item.id === "month");
   const year = plans?.plans.find((item) => item.id === "year");
   return (
@@ -203,12 +208,31 @@ export function Upgrade() {
                 aria-label={t(lang, "Email nhận quyền Premium", "Email for the Premium license")}
               />
             </label>
+            <fieldset className="pay-buyer">
+              <legend>{t(lang, "Ai đang mua?", "Who is buying?")}</legend>
+              <label>
+                <input type="radio" name="buyer" required checked={buyer === "adult"} onChange={() => setBuyer("adult")} />
+                <span>{t(lang, "Tôi từ 18 tuổi trở lên (mua cho mình hoặc cho con)", "I am 18 or older (buying for myself or for my child)")}</span>
+              </label>
+              <label>
+                <input type="radio" name="buyer" checked={buyer === "teen"} onChange={() => { setBuyer("teen"); if (method === "crypto") setMethod(otherMethod); }} />
+                <span>{t(lang, "Tôi từ 16 đến dưới 18 tuổi, cha mẹ hoặc người giám hộ đã đồng ý", "I am 16 or 17 and a parent or guardian has agreed")}</span>
+              </label>
+              <label>
+                <input type="radio" name="buyer" checked={buyer === "child"} onChange={() => { setBuyer("child"); if (method === "crypto") setMethod(otherMethod); }} />
+                <span>{t(lang, "Tôi dưới 16 tuổi", "I am under 16")}</span>
+              </label>
+              {buyer === "child" ? (
+                <p className="pay-warn" role="status">
+                  {t(lang, "Bạn chưa tự mua được. Hãy đưa máy cho cha mẹ hoặc người giám hộ để họ mua giúp, hoặc gửi họ địa chỉ trang này. Mọi bài học và bài luyện vẫn miễn phí.", "You cannot buy this yourself yet. Hand the device to a parent or guardian so they can buy it, or send them this page. All lessons and practice stay free.")}
+                </p>
+              ) : null}
+            </fieldset>
             <label className="pay-consent">
               <input type="checkbox" required checked={agreed} onChange={(event) => setAgreed(event.target.checked)} />
               <span>
                 {t(lang, "Tôi đã đọc ", "I have read the ")}
                 <A href="/chinh-sach">{t(lang, "chính sách và điều kiện hoàn tiền", "policy and refund terms")}</A>
-                {t(lang, ". Nếu tôi dưới 16 tuổi, cha mẹ hoặc người giám hộ đã đồng ý.", ". If I am under 16, a parent or guardian has agreed.")}
               </span>
             </label>
             <div className="pay-grid methods" role="radiogroup" aria-label={t(lang, "Cách thanh toán", "Payment method")}>
@@ -241,7 +265,7 @@ export function Upgrade() {
               <MethodCard
                 id="crypto"
                 on={method === "crypto"}
-                closed={!methodOpen("crypto")}
+                closed={!methodOpen("crypto") || buyer === "teen" || buyer === "child"}
                 title={t(lang, "Tiền mã hóa (ngoài Việt Nam)", "Crypto (outside Vietnam)")}
                 body={t(lang, "Dành cho người mua ở nước ngoài: USDT hoặc USDC chuyển thẳng vào ví của Bàn Toán. Ở Việt Nam hãy dùng MoMo hoặc chuyển khoản. Đơn chờ 15 phút.", "For buyers outside Vietnam: USDT or USDC sent straight to the Bàn Toán wallet. In Vietnam, use MoMo or a bank transfer. The order waits 15 minutes.")}
                 onPick={() => setMethod("crypto")}
@@ -266,7 +290,7 @@ export function Upgrade() {
               <p className="pay-warn" role="status">{t(lang, "Thanh toán đang được thiết lập và chưa nhận đơn. Bạn vẫn dùng miễn phí mọi bài học, luyện tập và trợ lý 8 câu mỗi ngày.", "Payments are being set up and are not taking orders yet. All lessons, practice and 8 tutor questions a day stay free.")}</p>
             ) : null}
             {formError ? <p className="pay-warn" role="alert">{formError}</p> : null}
-            <button className="pay-btn" type="submit" disabled={busy || !plans || !agreed || !canPay}>
+            <button className="pay-btn" type="submit" disabled={busy || !plans || !agreed || !canPay || !mayBuy}>
               {busy ? t(lang, "Đang tạo đơn…", "Creating the order…") : t(lang, "Tạo đơn thanh toán", "Create the payment")}
             </button>
           </form>

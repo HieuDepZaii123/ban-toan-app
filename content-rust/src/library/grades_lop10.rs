@@ -711,7 +711,7 @@ pub(super) static LOP10: Node = Object(&[
                                     ("why", Text("Hãy coi giá trị thứ hai xuất hiện ba lần và giá trị đầu xuất hiện một lần.")),
                                 ]),
                                 Object(&[
-                                    ("claim", Text("Ta tính được (4+3 × 12) ÷ 4 = 10.")),
+                                    ("claim", Text("Ta tính được $(4+3\\cdot 12):4=10$.")),
                                     ("why", Text("Giá trị thứ hai đóng góp ba phần, giá trị đầu đóng góp một phần.")),
                                 ]),
                             ])),
@@ -728,7 +728,7 @@ pub(super) static LOP10: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Hai giá trị 0 và 8 có trọng số lần lượt 1/4 và 3/4. Tính đầu ra.")),
                             ("answer", Text("Kết quả là 6.")),
-                            ("why", Text("Giá trị thứ hai đóng góp ba phần, giá trị đầu đóng góp một phần. Ta tính được (0+3 × 8) ÷ 4 = 6.")),
+                            ("why", Text("Giá trị thứ hai đóng góp ba phần, giá trị đầu đóng góp một phần. Ta tính được $(0+3\\cdot 8):4=6$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("(0+3*8)/4")),
@@ -747,7 +747,7 @@ pub(super) static LOP10: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Hai giá trị 16 và 4 có trọng số lần lượt 1/4 và 3/4. Tính đầu ra.")),
                             ("answer", Text("Kết quả là 7.")),
-                            ("why", Text("Giá trị thứ hai đóng góp ba phần, giá trị đầu đóng góp một phần. Ta tính được (16+3 × 4) ÷ 4 = 7.")),
+                            ("why", Text("Giá trị thứ hai đóng góp ba phần, giá trị đầu đóng góp một phần. Ta tính được $(16+3\\cdot 4):4=7$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("(16+3*4)/4")),
@@ -766,7 +766,7 @@ pub(super) static LOP10: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Hai giá trị -4 và 8 có trọng số lần lượt 1/4 và 3/4. Tính đầu ra.")),
                             ("answer", Text("Kết quả là 5.")),
-                            ("why", Text("Giá trị thứ hai đóng góp ba phần, giá trị đầu đóng góp một phần. Ta tính được (-4+3 × 8) ÷ 4 = 5.")),
+                            ("why", Text("Giá trị thứ hai đóng góp ba phần, giá trị đầu đóng góp một phần. Ta tính được $(-4+3\\cdot 8):4=5$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("(-4+3*8)/4")),
@@ -1026,7 +1026,7 @@ pub(super) static LOP10: Node = Object(&[
                     ])),
                     ("drills", List(&[
                         Object(&[
-                            ("prompt", Text("Số mật khẩu $3$ chữ số khác nhau lập từ năm chữ số $1,2,3,4,5$ bằng bao nhiêu?")),
+                            ("prompt", Text("Số mật khẩu $3$ chữ số khác nhau lập từ năm chữ số $1;\\ 2;\\ 3;\\ 4;\\ 5$ bằng bao nhiêu?")),
                             ("answer", Text("Có $60$ mật khẩu.")),
                             ("checks", List(&[Object(&[("expr", Text("5*4*3")), ("expect", Text("60"))])])),
                             ("why", Text("Hoán vị xếp đủ và có thứ tự. Chỉnh hợp chọn một phần và vẫn kể thứ tự.")),
@@ -1324,14 +1324,14 @@ pub(super) static LOP10: Node = Object(&[
                     ("summary", Text("Sắp dãy tăng. Nếu số phần tử chẵn, trung vị là trung bình của hai số giữa, rồi chia dãy thành hai nửa bằng nhau. Tứ phân vị thứ nhất là trung vị của nửa dưới, tứ phân vị thứ ba là trung vị của nửa trên. Mốt là giá trị có tần số lớn nhất.")),
                     ("examples", List(&[
                         Object(&[
-                            ("prompt", Text("Dãy đã xếp $1, 3, 5, 7, 9, 11$. Tìm trung vị, tứ phân vị thứ nhất và tứ phân vị thứ ba.")),
+                            ("prompt", Text("Dãy đã xếp $1;\\ 3;\\ 5;\\ 7;\\ 9;\\ 11$. Tìm trung vị, tứ phân vị thứ nhất và tứ phân vị thứ ba.")),
                             ("steps", List(&[
                                 Object(&[
                                     ("claim", Text("Hai số giữa là $5$ và $7$, nên trung vị bằng $6$.")),
                                     ("why", Text("Sáu số, vị trí giữa là số thứ ba và thứ tư. Trung vị là trung bình của đúng hai số đó.")),
                                 ]),
                                 Object(&[
-                                    ("claim", Text("Nửa dưới $1, 3, 5$ có số giữa $3$. Nửa trên $7, 9, 11$ có số giữa $9$.")),
+                                    ("claim", Text("Nửa dưới $1;\\ 3;\\ 5$ có số giữa $3$. Nửa trên $7;\\ 9;\\ 11$ có số giữa $9$.")),
                                     ("why", Text("Mỗi nửa giữ một trong hai số đứng giữa. Số giữa của nửa là tứ phân vị tương ứng.")),
                                 ]),
                             ])),
@@ -1341,22 +1341,22 @@ pub(super) static LOP10: Node = Object(&[
                     ])),
                     ("drills", List(&[
                         Object(&[
-                            ("prompt", Text("Dãy $2, 4, 4, 6$ có mốt bằng bao nhiêu?")),
+                            ("prompt", Text("Dãy $2;\\ 4;\\ 4;\\ 6$ có mốt bằng bao nhiêu?")),
                             ("answer", Text("Mốt bằng $4$, vì giá trị này xuất hiện $2$ lần, nhiều hơn mỗi giá trị còn lại.")),
                             ("checks", List(&[Object(&[("expr", Text("(2==4)+(4==4)+(4==4)+(6==4)")), ("expect", Text("2"))])])),
                             ("why", Text("Mốt là giá trị có tần số lớn nhất. Đếm số lần xuất hiện của $4$ trong dãy được hai lần.")),
                         ]),
                         Object(&[
-                            ("prompt", Text("Dãy đã xếp $1, 2, 3, 4$. Trung vị bằng bao nhiêu?")),
+                            ("prompt", Text("Dãy đã xếp $1;\\ 2;\\ 3;\\ 4$. Trung vị bằng bao nhiêu?")),
                             ("answer", Text("Trung vị bằng $\\frac{5}{2}$.")),
                             ("checks", List(&[Object(&[("expr", Text("Rational(2+3,2)")), ("expect", Text("Rational(5,2)"))])])),
                             ("why", Text("Bốn số, hai số giữa là số thứ hai và số thứ ba.")),
                         ]),
                         Object(&[
-                            ("prompt", Text("Với dãy $1, 3, 5, 7, 9, 11$, tứ phân vị thứ nhất bằng bao nhiêu?")),
+                            ("prompt", Text("Với dãy $1;\\ 3;\\ 5;\\ 7;\\ 9;\\ 11$, tứ phân vị thứ nhất bằng bao nhiêu?")),
                             ("answer", Text("Tứ phân vị thứ nhất bằng $3$.")),
                             ("checks", List(&[Object(&[("expr", Text("Rational(1+5,2)")), ("expect", Text("3"))])])),
-                            ("why", Text("Nửa dưới gồm ba số $1, 3, 5$. Số giữa của nửa này là tứ phân vị thứ nhất.")),
+                            ("why", Text("Nửa dưới gồm ba số $1;\\ 3;\\ 5$. Số giữa của nửa này là tứ phân vị thứ nhất.")),
                         ]),
                     ])),
                     ("titleEn", Text("Median, quartiles and mode")),
@@ -1373,7 +1373,7 @@ pub(super) static LOP10: Node = Object(&[
                     ("summary", Text("Khoảng biến thiên là hiệu giữa giá trị lớn nhất và giá trị nhỏ nhất. Phương sai là $\\frac{1}{n}\\sum (x_i-\\bar x)^2$. Độ lệch chuẩn là căn không âm của phương sai.")),
                     ("examples", List(&[
                         Object(&[
-                            ("prompt", Text("Với dãy điểm $2, 4, 4, 6, 9$, tính khoảng biến thiên và phương sai.")),
+                            ("prompt", Text("Với dãy điểm $2;\\ 4;\\ 4;\\ 6;\\ 9$, tính khoảng biến thiên và phương sai.")),
                             ("steps", List(&[
                                 Object(&[
                                     ("claim", Text("Khoảng biến thiên bằng $9-2=7$ điểm.")),
@@ -1381,7 +1381,7 @@ pub(super) static LOP10: Node = Object(&[
                                 ]),
                                 Object(&[
                                     ("claim", Text("Trung bình bằng $5$. Phương sai bằng $\\frac{9+1+1+1+16}{5}=\\frac{28}{5}$ điểm$^2$.")),
-                                    ("why", Text("Các độ lệch so với trung bình là $-3,-1,-1,1,4$. Chia tổng bình phương cho số phần tử.")),
+                                    ("why", Text("Các độ lệch so với trung bình là $-3;\\ -1;\\ -1;\\ 1;\\ 4$. Chia tổng bình phương cho số phần tử.")),
                                 ]),
                             ])),
                             ("ket", Text("Khoảng biến thiên bằng $7$ điểm và phương sai bằng $\\frac{28}{5}$ điểm$^2$.")),
@@ -1401,13 +1401,13 @@ pub(super) static LOP10: Node = Object(&[
                             ("why", Text("Phương sai chia tổng bình phương độ lệch cho số phần tử. Độ lệch chuẩn là căn không âm của phương sai.")),
                         ]),
                         Object(&[
-                            ("prompt", Text("Dãy $1, 2, 3$ có phương sai bằng bao nhiêu?")),
+                            ("prompt", Text("Dãy $1;\\ 2;\\ 3$ có phương sai bằng bao nhiêu?")),
                             ("answer", Text("Phương sai bằng $\\frac{2}{3}$ điểm$^2$.")),
                             ("checks", List(&[Object(&[("expr", Text("Rational((1-2)**2+(2-2)**2+(3-2)**2,3)")), ("expect", Text("Rational(2,3)"))])])),
                             ("why", Text("Trung bình bằng $2$. Chia tổng bình phương hai độ lệch khác không cho ba phần tử.")),
                         ]),
                         Object(&[
-                            ("prompt", Text("Dãy $4, 7, 10$ có khoảng biến thiên bằng bao nhiêu?")),
+                            ("prompt", Text("Dãy $4;\\ 7;\\ 10$ có khoảng biến thiên bằng bao nhiêu?")),
                             ("answer", Text("Khoảng biến thiên bằng $6$.")),
                             ("checks", List(&[Object(&[("expr", Text("10-4")), ("expect", Text("6"))])])),
                             ("why", Text("Hiệu giữa số lớn nhất và số nhỏ nhất của mẫu.")),
@@ -1425,7 +1425,7 @@ pub(super) static LOP10: Node = Object(&[
                     ("id", Text("hoc-may-10")),
                     ("title", Text("Độ hỗn tạp Gini")),
                     ("titleEn", Text("Gini impurity")),
-                    ("summary", Text("Với hai nhãn có tỉ lệ p và 1 − p, Gini bằng 2p(1 − p). Đây là xác suất hai lần rút độc lập có hoàn lại cho nhãn khác nhau.")),
+                    ("summary", Text("Với hai nhãn có tỉ lệ $p$ và $1-p$, Gini bằng $2p(1-p)$. Đây là xác suất hai lần rút độc lập có hoàn lại cho nhãn khác nhau.")),
                     ("dataNote", Text("Thử trên mô phỏng với bộ số riêng. Tìm một lá chỉ có nhãn A và đọc Gini của lá đó.")),
                     ("examples", List(&[
                         Object(&[
@@ -1436,7 +1436,7 @@ pub(super) static LOP10: Node = Object(&[
                                     ("why", Text("Đếm số mẫu B bằng cách lấy 10 trừ số mẫu A.")),
                                 ]),
                                 Object(&[
-                                    ("claim", Text("Ta tính được 100 × 2 × (3/10) × (7/10) = 42.")),
+                                    ("claim", Text("Ta tính được $100\\cdot 2\\cdot\\frac{3}{10}\\cdot\\frac{7}{10}=42$.")),
                                     ("why", Text("Hai thứ tự AB và BA có xác suất bằng nhau nên cần nhân đôi.")),
                                 ]),
                             ])),
@@ -1453,7 +1453,7 @@ pub(super) static LOP10: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Lá có 10 mẫu gồm 1 mẫu A và các mẫu còn lại là B. Tính 100 lần chỉ số Gini.")),
                             ("answer", Text("Kết quả là 18.")),
-                            ("why", Text("Hai thứ tự AB và BA có xác suất bằng nhau nên cần nhân đôi. Ta tính được 100 × 2 × (1/10) × (9/10) = 18.")),
+                            ("why", Text("Hai thứ tự AB và BA có xác suất bằng nhau nên cần nhân đôi. Ta tính được $100\\cdot 2\\cdot\\frac{1}{10}\\cdot\\frac{9}{10}=18$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("2*1*(10-1)")),
@@ -1472,7 +1472,7 @@ pub(super) static LOP10: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Lá có 10 mẫu gồm 5 mẫu A và các mẫu còn lại là B. Tính 100 lần chỉ số Gini.")),
                             ("answer", Text("Kết quả là 50.")),
-                            ("why", Text("Hai thứ tự AB và BA có xác suất bằng nhau nên cần nhân đôi. Ta tính được 100 × 2 × (5/10) × (5/10) = 50.")),
+                            ("why", Text("Hai thứ tự AB và BA có xác suất bằng nhau nên cần nhân đôi. Ta tính được $100\\cdot 2\\cdot\\frac{5}{10}\\cdot\\frac{5}{10}=50$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("2*5*(10-5)")),
@@ -1491,7 +1491,7 @@ pub(super) static LOP10: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Lá có 10 mẫu gồm 8 mẫu A và các mẫu còn lại là B. Tính 100 lần chỉ số Gini.")),
                             ("answer", Text("Kết quả là 32.")),
-                            ("why", Text("Hai thứ tự AB và BA có xác suất bằng nhau nên cần nhân đôi. Ta tính được 100 × 2 × (8/10) × (2/10) = 32.")),
+                            ("why", Text("Hai thứ tự AB và BA có xác suất bằng nhau nên cần nhân đôi. Ta tính được $100\\cdot 2\\cdot\\frac{8}{10}\\cdot\\frac{2}{10}=32$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("2*8*(10-8)")),
@@ -1554,7 +1554,7 @@ pub(super) static LOP10: Node = Object(&[
                             ("prompt", Text("Một xúc xắc cân đối. Xác suất ra mặt chẵn bằng bao nhiêu?")),
                             ("answer", Text("Xác suất bằng $\\frac{1}{2}$.")),
                             ("checks", List(&[Object(&[("expr", Text("Rational(3,6)")), ("expect", Text("Rational(1,2)"))])])),
-                            ("why", Text("Sáu mặt đồng khả năng, ba mặt chẵn. Liệt kê mặt chẵn là $2, 4, 6$.")),
+                            ("why", Text("Sáu mặt đồng khả năng, ba mặt chẵn. Liệt kê mặt chẵn là $2;\\ 4;\\ 6$.")),
                         ]),
                     ])),
                     ("titleEn", Text("Classical probability by listing outcomes")),
