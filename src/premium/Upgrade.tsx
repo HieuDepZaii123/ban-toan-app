@@ -161,6 +161,13 @@ export function Upgrade() {
       <main id="content" className="pay">
         <p className="kicker">Premium</p>
         <h1>{t(lang, "Nâng cấp Premium", "Upgrade to Premium")}</h1>
+        <p className="lead">
+          {t(
+            lang,
+            "Không chỉ giải được bài toán, mà còn hiểu được Toán học. Premium thêm đề thi thử và lịch ôn câu sai để bạn đi xa hơn trên đúng tinh thần ấy.",
+            "Not just solving the problem, but understanding mathematics. Premium adds mock exams and scheduled review of missed questions to take you further in the same spirit.",
+          )}
+        </p>
         <ExamHighlight />
         <ComparePlans />
         <PremiumBenefits />
