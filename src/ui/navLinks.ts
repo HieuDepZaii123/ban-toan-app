@@ -106,6 +106,7 @@ export const NAV_GROUPS: NavGroup[] = [
     top: true,
     pages: [
       { href: "/nang-cap", id: "premium", label: "Các gói", en: "Plans" },
+      { href: "/tai-khoan", id: "account", label: "Tài khoản", en: "Account" },
     ],
   },
   {

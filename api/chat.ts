@@ -4,6 +4,7 @@ import { healthHandler } from "../server/http/health.ts";
 import { keepaliveHandler } from "../server/http/keepalive.ts";
 import { adaptNewsletter, isNewsletter } from "../server/news/newsletter.ts";
 import { adaptUsage } from "../server/usageEndpoint.ts";
+import { adaptAccount } from "../server/accountEndpoint.ts";
 
 type Req = Parameters<typeof adaptChat>[0];
 type Res = Parameters<typeof adaptChat>[1];
@@ -31,6 +32,10 @@ export default async function handler(req: Req, res: Res): Promise<void> {
   if (url.pathname === "/api/usage" || url.pathname === "/api/usage/summary" ||
       (url.pathname === "/api/chat" && url.searchParams.get("do") === "usage")) {
     return adaptUsage(req, res);
+  }
+  if (url.pathname === "/api/account" ||
+      (url.pathname === "/api/chat" && url.searchParams.get("do") === "account")) {
+    return adaptAccount(req, res);
   }
   if (url.pathname === "/api/blog" ||
       (url.pathname === "/api/chat" && url.searchParams.get("do") === "blog")) {

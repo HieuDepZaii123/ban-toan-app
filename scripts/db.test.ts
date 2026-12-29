@@ -33,7 +33,7 @@ assert.deepEqual(await migrate(client, () => NOW), MIGRATIONS.map((_, index) => 
 assert.deepEqual(await migrate(client), [], "migrate chạy lại không làm gì");
 assert.deepEqual(await Promise.all([migrate(client), migrate(client)]), [[], []], "hai lần song song vẫn an toàn");
 const tables = (await client.query<{ table_name: string }>("SELECT table_name FROM information_schema.tables WHERE table_schema = current_schema() ORDER BY 1")).rows.map((row) => row.table_name);
-assert.deepEqual(tables, ["affiliate_commissions", "affiliate_visits", "affiliates", "bt_blog", "chat_hits", "newsletter_subscribers", "orders", "payment_events", "schema_migrations", "usage_daily", "usage_events", "usage_pay_interest"]);
+assert.deepEqual(tables, ["account_profiles", "affiliate_commissions", "affiliate_visits", "affiliates", "bt_blog", "chat_hits", "class_members", "entitlements", "newsletter_subscribers", "orders", "payment_events", "schema_migrations", "teacher_classes", "usage_daily", "usage_events", "usage_pay_interest"]);
 // Bảng nào thiếu RLS thì khóa anon của Supabase đọc ghi được qua Data API. Bảng mới cũng phải bật.
 const noRls = (await client.query<{ relname: string }>(
   "SELECT c.relname FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE n.nspname = current_schema() AND c.relkind = 'r' AND NOT c.relrowsecurity ORDER BY 1",
