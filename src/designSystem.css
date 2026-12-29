@@ -12,6 +12,8 @@
   --radius-card: 18px;
   --radius-control: 12px;
   --touch: 44px;
+  /* Viền ô nhập, ô chọn: đủ tương phản 3:1 với nền giấy (WCAG 1.4.11). --line (1,35:1) chỉ dùng cho viền thẻ. */
+  --control-line: #857a69;
   --dur-fast: .15s;
   --dur: .22s;
   --ease-out: cubic-bezier(.2, .7, .2, 1);
@@ -19,6 +21,7 @@
   --shadow-raise: 0 2px 0 color-mix(in srgb, var(--line) 85%, transparent), 0 16px 30px -18px rgb(28 22 16 / 45%);
 }
 :root[data-theme="night"] {
+  --control-line: #857360;
   --shadow-card: 0 1px 0 rgb(0 0 0 / 35%), 0 12px 28px -18px rgb(0 0 0 / 70%);
   --shadow-raise: 0 2px 0 rgb(0 0 0 / 35%), 0 18px 34px -18px rgb(0 0 0 / 80%);
 }
@@ -62,6 +65,57 @@ a.study-card:hover { box-shadow: var(--shadow-raise); transform: translateY(-1px
 }
 :root[data-motion="reduce"] a.study-card { transition: none; }
 :root[data-motion="reduce"] a.study-card:hover { transform: none; }
+
+/* Ô nhập, ô chọn và ô viết: viền rõ để nhận ra chỗ gõ. Không đè viền khi đang gõ hoặc khi ô báo lỗi. */
+:is(input:not([type="range"], [type="checkbox"], [type="radio"], [type="file"], [type="color"]), select, textarea):not(:focus):not([aria-invalid="true"]) {
+  border-color: var(--control-line);
+}
+
+/* Nút đầu trang: biểu tượng kèm chữ; trên điện thoại chỉ còn biểu tượng (chữ vẫn là tên của nút cho trình đọc màn hình). */
+.head-btn { display: inline-flex; align-items: center; gap: 6px; }
+.head-icon { flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+@media screen and (max-width: 720px) {
+  html body .prefs > .head-btn {
+    width: var(--touch); min-width: var(--touch); height: var(--touch); min-height: var(--touch);
+    padding: 0; justify-content: center; border-radius: 999px;
+  }
+  .prefs > .head-btn .head-label {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  html body .bar .quick-search-trigger { min-width: var(--touch); min-height: var(--touch); }
+}
+@media screen and (min-width: 721px) {
+  .head-icon { display: none; }
+}
+
+/* Hàng tab của tờ (Học, Mô phỏng, Làm, Sổ, Nghiên cứu): vừa một hàng trên điện thoại, mờ dần ở mép khi vẫn còn chữ khuất. */
+@media screen and (max-width: 520px) {
+  .topic-bar .tabs {
+    mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
+    padding-right: 20px;
+  }
+  .topic-bar .tab { flex: 1 0 auto; padding: 0 6px; font-size: .9rem; min-height: var(--touch); }
+}
+
+/* Nút nổi trên điện thoại: nhạc và Hỏi toán xếp chồng ở góc phải, nhỏ gọn, để chữ và đáp án bên trái không bị che.
+   Cuối trang chừa thêm chỗ để đoạn cuối cuộn lên khỏi hai nút. */
+@media screen and (max-width: 720px) {
+  body:has(.bottom-nav) .study-player:not(.is-open) {
+    left: auto; right: 12px; width: auto;
+    bottom: calc(76px + 52px + env(safe-area-inset-bottom));
+  }
+  body:has(.bottom-nav) .chat-fab {
+    right: 12px; min-height: var(--touch); padding: 0 14px; font-size: .92rem;
+  }
+  body:has(.bottom-nav) main { padding-bottom: 112px; }
+}
+
+/* Chạm: các nút nhỏ hay dùng đủ 44 px (48 px trên màn cảm ứng). */
+@media (pointer: coarse) {
+  :is(.library-jump a, .app-home .topic-bookmark-btn, .sub-nav a, .bar .quick-search-trigger) { min-height: var(--touch); }
+  .app-home .topic-bookmark-btn { min-width: var(--touch); }
+}
 
 @media print {
   :is(.today-card, .tool-card, .why-card, .review-card, .uni-card, .fz-card, .study-card) { box-shadow: none; }
