@@ -101,6 +101,8 @@ export function ClassroomPage() {
       <p className="lecture-note">
         {t(lang, "Cần phiếu in thay cho bài làm trên máy? ", "Need a printed worksheet instead? ")}
         <A href="/soan-tai-lieu">{t(lang, "Mở Soạn tài liệu", "Open Documents")}</A>
+        {t(lang, ". Muốn tự viết câu hỏi, thêm ảnh hay mô phỏng rồi giao cho lớp? ", ". Want to write your own questions, add images or simulations and assign them? ")}
+        <A href="/soan-tai-lieu?tab=bai-giang">{t(lang, "Soạn bài giảng và phiếu", "Build a lesson or worksheet")}</A>
       </p>
 
       <NewsletterSignup source="lop-hoc" />

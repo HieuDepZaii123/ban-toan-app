@@ -1,5 +1,5 @@
 import { ScienceStudy } from "../../science/ScienceStudy.tsx";
-import { cleanup, fireEvent, screen } from "@testing-library/react";
+import { cleanup, fireEvent, screen, within } from "@testing-library/react";
 import { afterEach, expect, test } from "vitest";
 import { GradeDesk } from "../../grades/GradeDesk.tsx";
 import { renderAt } from "../../test/render.tsx";
@@ -80,7 +80,8 @@ test.each([
   saveInterfaceLanguage(locale);
   renderAt("/en/khoa-hoc/python", <ScienceStudy id="python" />);
   expect(await screen.findByRole("heading", { name: title }, { timeout: 5000 })).toBeVisible();
-  fireEvent.click(screen.getByRole("button", { name: reveal }));
+  // Phần thư viện Python bên dưới cũng có nút lời giải; chỉ tìm trong bài lập trình.
+  fireEvent.click(within(document.querySelector<HTMLElement>(".prog")!).getByRole("button", { name: reveal }));
   expect(document.querySelector("ol.steps")).toHaveTextContent("n(n+1)/2");
   fireEvent.click(screen.getByRole("button", { name: compare }));
   expect(await screen.findByRole("heading", { name: "Loops and sums" })).toBeVisible();

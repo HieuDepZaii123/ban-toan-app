@@ -86,10 +86,11 @@ test("a shared link keeps the lesson when changing language, then navigates acro
   fireEvent.click(button("Tiếng Việt"));
   expect(location.pathname + location.search).toBe(programHref("insertion"));
   expect(screen.getByRole("heading", { name: "Sắp xếp chèn" })).toBeInTheDocument();
-  fireEvent.click(button("Lời giải"));
-  fireEvent.click(button("Ẩn lời giải"));
+  // Phần thư viện Python bên dưới cũng có nút Lời giải, nên chỉ tìm trong bài lập trình.
+  fireEvent.click(prog.getByRole("button", { name: "Lời giải" }));
+  fireEvent.click(prog.getByRole("button", { name: "Ẩn lời giải" }));
   expect(screen.queryByText("Đáp số:")).toBeNull();
-  fireEvent.click(button("Lời giải"));
+  fireEvent.click(prog.getByRole("button", { name: "Lời giải" }));
   fireEvent.click(button(/Bài tiếp theo/));
   expect(screen.getByRole("heading", { name: "Tích phân số" })).toHaveFocus();
   expect(prog.getByRole("tab", { selected: true })).toHaveTextContent("Nâng cao");

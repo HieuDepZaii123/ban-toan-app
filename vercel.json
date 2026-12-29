@@ -75,6 +75,10 @@
       "destination": "/api/chat?do=usage"
     },
     {
+      "source": "/api/learn",
+      "destination": "/api/chat?do=learn"
+    },
+    {
       "source": "/api/account",
       "destination": "/api/chat?do=account"
     },
@@ -216,6 +220,10 @@
     },
     {
       "source": "/lam-bai",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/phieu",
       "destination": "/index.html"
     },
     {

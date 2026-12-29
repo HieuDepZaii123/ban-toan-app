@@ -2,15 +2,19 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App.tsx";
 import { initDisplayPrefs } from "./lib/displayPrefs.ts";
+import { capturePrerenderPreview } from "./lib/prerenderPreview.ts";
 import { listenForInstall } from "./lib/installApp.ts";
 import { networkInfo, OFFLINE_EVENT, offlineAllowed, readOfflineChoice, removeOfflineCopy } from "./lib/offlineDownload.ts";
+import { startOutcomes } from "./learn/outcomes.ts";
 import "./styles.css";
 import "./designSystem.css";
 
 initDisplayPrefs();
 listenForInstall();
+startOutcomes();
 const root = document.getElementById("root");
 if (!root) throw new Error("root");
+capturePrerenderPreview(root);
 
 createRoot(root).render(
   <StrictMode>

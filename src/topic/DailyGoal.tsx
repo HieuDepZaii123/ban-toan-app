@@ -5,7 +5,7 @@ import { useLang } from "../ui/useLang.ts";
 
 type Badge = { id: string; label: string; earned: boolean };
 
-/** Today's goal and a row of milestones built from the saved progress. */
+/** Today's goal as one thin line above the lesson; the milestones fold away under it so the lesson starts higher. */
 export function DailyGoal() {
   const lang = useLang();
   const daily = useDaily();
@@ -20,6 +20,7 @@ export function DailyGoal() {
     { id: "streak3", label: t(lang, "3 ngày liền", "3-day streak"), earned: streak >= 3 },
     { id: "streak7", label: t(lang, "7 ngày liền", "7-day streak"), earned: streak >= 7 },
   ];
+  const earned = badges.filter((badge) => badge.earned).length;
   return (
     <section className="daily-goal" aria-label={t(lang, "Mục tiêu hôm nay", "Today's goal")}>
       <div className="daily-head">
@@ -39,13 +40,16 @@ export function DailyGoal() {
       >
         <span style={{ width: `${pct}%` }} />
       </div>
-      <ul className="badges">
-        {badges.map((badge) => (
-          <li key={badge.id} className={badge.earned ? "is-earned" : ""} title={badge.earned ? t(lang, "Đã đạt", "Earned") : t(lang, "Chưa đạt", "Locked")}>
-            <span aria-hidden="true">{badge.earned ? "★" : "☆"}</span> {badge.label}
-          </li>
-        ))}
-      </ul>
+      <details className="daily-badges">
+        <summary>{t(lang, "Huy hiệu", "Milestones")} · {earned}/{badges.length}</summary>
+        <ul className="badges">
+          {badges.map((badge) => (
+            <li key={badge.id} className={badge.earned ? "is-earned" : ""} title={badge.earned ? t(lang, "Đã đạt", "Earned") : t(lang, "Chưa đạt", "Locked")}>
+              <span aria-hidden="true">{badge.earned ? "★" : "☆"}</span> {badge.label}
+            </li>
+          ))}
+        </ul>
+      </details>
     </section>
   );
 }
