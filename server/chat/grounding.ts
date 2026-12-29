@@ -7,6 +7,7 @@
  * Không phải huấn luyện mô hình. Chỉ có bài luyện (drill) không được đưa vào chỉ mục, để bộ đo
  * scripts/tutor/grounding-eval.ts dùng chúng làm câu hỏi chưa từng thấy.
  */
+import { skillCues } from "../../src/lib/skillCues.ts";
 import { allDang } from "../../src/content/dang/index.ts";
 import { dangByGrade } from "../../src/content/grades/dang/index.ts";
 import { cards as topicCards } from "../../src/content/cards.ts";
@@ -187,13 +188,24 @@ export function grounded(question: string, hit: { score: number; matched: number
 }
 
 /** Xếp hạng dạng bài theo BM25. `grade` (nếu có) ưu tiên dạng cùng lớp hoặc lớp kề. */
+export let CUE_WEIGHT = 0.3;
+export function setCueWeight(w: number): void { CUE_WEIGHT = w; }
+
 export function retrieve(text: string, grade?: number, limit = 3): GroundHit[] {
   const query = groundTokens(text);
   if (!query.length) return [];
   const { cards, bm } = index();
-  return bm.search(query).map(({ i, score, matched }) => {
+  // Structural signs of the skill (an equation's shape, a story's quantities) name the textbook skill;
+  // its cards get a share of that match, so a reworded problem still reaches the same method.
+  const cues = skillCues(text);
+  const boost = new Map<number, number>();
+  if (cues.length) for (const { i, score } of bm.search(groundTokens(cues.join(" ")))) boost.set(i, score);
+  const base = new Map(bm.search(query).map((h) => [h.i, h]));
+  for (const i of boost.keys()) if (!base.has(i)) base.set(i, { i, score: 0, matched: 0 });
+  return [...base.values()].map(({ i, score, matched }) => {
     const card = cards[i]!;
-    return { card, matched, score: grade && Math.abs(card.grade - grade) <= 1 ? score * 1.25 : score };
+    const s = score + CUE_WEIGHT * (boost.get(i) ?? 0);
+    return { card, matched: matched + (boost.has(i) ? 1 : 0), score: grade && Math.abs(card.grade - grade) <= 1 ? s * 1.25 : s };
   }).sort((a, b) => b.score - a.score).slice(0, limit);
 }
 

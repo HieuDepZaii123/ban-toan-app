@@ -18,10 +18,13 @@ import { dangByGrade } from "../../src/content/grades/dang/index.ts";
 import { doubtItems, norm } from "./doubt-eval.ts";
 import { teachAnswer } from "../../server/chat/doubts.ts";
 import { pickItems } from "./live-eval.ts";
+import { allSkills, skillOf } from "../../src/content/skills.ts";
+import { HELD_FRAMINGS, TRAIN_FRAMINGS, TRAIN_SEEDS, TRANSFER_SEEDS, variants, wrongVariants } from "./variants.ts";
+import { mistakeItems } from "./mistake-eval.ts";
 
-export const SYSTEM = "Bạn là gia sư toán của Bàn Toán. Mục tiêu: không chỉ giải được bài toán, mà còn hiểu được Toán học. Trả lời thẳng điều được hỏi, giải thích vì sao từng bước, chỉ chỗ hay nhầm và kết thúc bằng một câu hỏi để học sinh tự kiểm tra. Khi giải trọn một bài, kết thúc bằng dòng «Đáp số: …». Khi học sinh xin gợi ý, chỉ gợi ý bước kế tiếp và không nêu đáp số. Công thức viết trong $...$.";
+export const SYSTEM = "Bạn là gia sư toán của Bàn Toán. Mục tiêu: không chỉ giải được bài toán, mà còn hiểu được Toán học. Trả lời thẳng điều được hỏi, giải thích vì sao từng bước, chỉ chỗ hay nhầm và kết thúc bằng một câu hỏi để học sinh tự kiểm tra. Khi giải trọn một bài, kết thúc bằng dòng «Đáp số: …». Khi học sinh xin gợi ý, chỉ gợi ý bước kế tiếp và không nêu đáp số. Khi bài làm có lỗi, chỉ ra bước sai đầu tiên, gọi tên nguyên nhân (đọc nhầm đề, thiếu kiến thức nền, áp quy tắc ra ngoài chỗ nó đúng, nhầm dấu khi biến đổi, tính nhầm, bỏ qua điều kiện, chọn sai cách làm, sai đơn vị), đưa một cách sửa và một câu tự kiểm tra. Công thức viết trong $...$.";
 
-type Row = { kind: string; source: string; user: string; assistant: string };
+type Row = { kind: string; source: string; user: string; assistant: string; skill?: string };
 
 const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 const plainTitle = (s: string) => s.replace(/\s*\([^)]*\)\s*$/, "").replace(/^Lớp \d+ · /, "");
@@ -103,9 +106,25 @@ function dangRows(): Row[] {
   return out;
 }
 
+/** The same skill reworded and renumbered: only training framings and seeds, so the transfer set stays unseen. */
+function variantRows(): Row[] {
+  const title = new Map(allSkills().map((s) => [s.id, s.title]));
+  return variants(TRAIN_SEEDS, TRAIN_FRAMINGS).map((v) => ({
+    kind: "variant", source: `${v.family}:${v.seed}:${v.framing}`, skill: v.skill, user: v.prompt,
+    assistant: `Nhận dạng: đây là dạng «${title.get(v.skill) ?? v.family}», dù đề viết theo cách khác.\n\n${v.steps.map((s, k) => `${k + 1}) ${s}`).join("\n")}\n\nĐáp số: ${String(v.answer).replace(".", ",")}\n\nTự kiểm tra: ${v.check} Bạn thử đổi số trong đề rồi làm lại theo đúng các bước này xem?`,
+  }));
+}
+
+/** A typical wrong attempt and the answer that names its thinking cause. */
+function mistakeRows(): Row[] {
+  return wrongVariants(TRAIN_SEEDS).map((w) => ({ kind: "mistake", source: `${w.family}:${w.seed}`, skill: w.skill,
+    user: `Đề: ${w.prompt}\nBài làm của em:\n${w.work}\nEm sai ở đâu?`, assistant: w.answer }));
+}
+
 export async function buildTrain(): Promise<Row[]> {
-  const held = new Set(doubtItems().map((d) => norm(d.q).trim()));
-  const rows = [...(await explainCards()).flatMap(explainRows), ...dangRows()];
+  const held = new Set([...doubtItems().map((d) => d.q), ...mistakeItems().map((m) => m.q), ...variants(TRANSFER_SEEDS, HELD_FRAMINGS).map((v) => v.prompt)].map((q) => norm(q).trim()));
+  const rows = [...(await explainCards()).flatMap(explainRows), ...dangRows(), ...variantRows(), ...mistakeRows()]
+    .map((r) => (r.skill || !skillOf(r.source) ? r : { ...r, skill: skillOf(r.source) }));
   const seen = new Set<string>();
   return rows.filter((r) => {
     const k = norm(r.user).trim();
@@ -118,25 +137,30 @@ export async function buildTrain(): Promise<Row[]> {
 export function buildEval() {
   const doubts = doubtItems().map(({ q, type, key, grade }) => ({ q, type, key: key.map(norm), grade }));
   const drills = pickItems(200).filter((d) => !/\\sqrt|\\pi|π|√/.test(d.answer)).slice(0, 120).map(({ id, prompt, key, answer }) => ({ id, q: prompt, key, answer }));
-  return { doubts, drills };
+  const mistakes = mistakeItems().filter((m) => m.cause !== "none").map(({ q, work, cause, split }) => ({ q, work, cause, split }));
+  const transfer = variants(TRANSFER_SEEDS, HELD_FRAMINGS).map(({ family, skill, framing, prompt, answer }) => ({ family, skill, framing, q: prompt, answer }));
+  return { doubts, drills, mistakes, transfer };
 }
 
 const jsonl = (rows: unknown[]) => rows.map((r) => JSON.stringify(r)).join("\n") + "\n";
 
 async function main() {
   const train = await buildTrain();
-  const { doubts, drills } = buildEval();
+  const { doubts, drills, mistakes, transfer } = buildEval();
   const files: Record<string, string> = {
     "training/data/train.jsonl": jsonl(train),
     "training/data/system.txt": SYSTEM + "\n",
     "training/data/eval-doubts.jsonl": jsonl(doubts),
     "training/data/eval-drills.jsonl": jsonl(drills),
+    "training/data/eval-mistakes.jsonl": jsonl(mistakes),
+    "training/data/eval-transfer.jsonl": jsonl(transfer),
   };
   const counts: Record<string, number> = {};
   for (const r of train) counts[r.kind] = (counts[r.kind] ?? 0) + 1;
   if (process.argv.includes("--check")) {
     for (const [path, text] of Object.entries(files)) {
-      const have = readFileSync(path, "utf8");
+      let have = "";
+      try { have = readFileSync(path, "utf8"); } catch { /* missing file is a difference */ }
       if (have !== text) throw new Error(`${path} khác bản sinh lại: chạy tsx scripts/tutor/export-train.ts`);
     }
     console.log(`training data: in sync (${train.length} rows)`);
@@ -144,7 +168,7 @@ async function main() {
   }
   mkdirSync("training/data", { recursive: true });
   for (const [path, text] of Object.entries(files)) writeFileSync(path, text);
-  console.log(JSON.stringify({ train: train.length, kinds: counts, evalDoubts: doubts.length, evalDrills: drills.length }));
+  console.log(JSON.stringify({ train: train.length, kinds: counts, evalDoubts: doubts.length, evalDrills: drills.length, evalMistakes: mistakes.length, evalTransfer: transfer.length }));
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) main().catch((error) => { console.error(error); process.exit(1); });

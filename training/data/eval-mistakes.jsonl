@@ -1,0 +1,99 @@
+{"q":"Khai triển (x+3)^2","work":"(x+3)^2 = x^2 + 9","cause":"tong-quat-sai","split":"dev"}
+{"q":"Tính √(9+16)","work":"√(9+16) = √9 + √16 = 3 + 4 = 7","cause":"tong-quat-sai","split":"dev"}
+{"q":"Rút gọn log2(4+4)","work":"log2(4+4) = log2 4 + log2 4 = 2 + 2 = 4","cause":"tong-quat-sai","split":"dev"}
+{"q":"Rút gọn (x+2)/(x+5)","work":"(x+2)/(x+5) = 2/5","cause":"tong-quat-sai","split":"dev"}
+{"q":"Tính 2^3 · 2^4","work":"2^3 · 2^4 = 2^12","cause":"tong-quat-sai","split":"dev"}
+{"q":"Giải bất phương trình -2x < 6","work":"-2x < 6\nx < -3","cause":"tong-quat-sai","split":"dev"}
+{"q":"Khai triển (2a - b)^2","work":"(2a-b)^2 = 4a^2 - b^2","cause":"tong-quat-sai","split":"test"}
+{"q":"Tính sin(30° + 60°)","work":"sin(30°+60°) = sin30° + sin60° = 1/2 + √3/2","cause":"tong-quat-sai","split":"test"}
+{"q":"Tính 1/(2+3)","work":"1/(2+3) = 1/2 + 1/3 = 5/6","cause":"tong-quat-sai","split":"test"}
+{"q":"Rút gọn (a^2)^3","work":"(a^2)^3 = a^5","cause":"tong-quat-sai","split":"test"}
+{"q":"Giải -3x ≥ 12","work":"-3x ≥ 12\nx ≥ -4","cause":"tong-quat-sai","split":"test"}
+{"q":"Giải phương trình x + 7 = 12","work":"x + 7 = 12\nx = 12 + 7\nx = 19","cause":"nham-dau","split":"dev"}
+{"q":"Bỏ ngoặc: 5 - (x - 3)","work":"5 - (x - 3) = 5 - x - 3 = 2 - x","cause":"nham-dau","split":"dev"}
+{"q":"Tính giá trị -x^2 tại x = -3","work":"-x^2 = -(-3)^2 = 9","cause":"nham-dau","split":"dev"}
+{"q":"Giải 3x - 4 = 11","work":"3x - 4 = 11\n3x = 11 - 4\n3x = 7\nx = 7/3","cause":"nham-dau","split":"dev"}
+{"q":"Tính (-5)^2","work":"(-5)^2 = -25","cause":"nham-dau","split":"dev"}
+{"q":"Giải 2x + 9 = 1","work":"2x + 9 = 1\n2x = 1 + 9 = 10\nx = 5","cause":"nham-dau","split":"dev"}
+{"q":"Giải x - 8 = 3","work":"x - 8 = 3\nx = 3 - 8\nx = -5","cause":"nham-dau","split":"test"}
+{"q":"Rút gọn 10 - (2x + 4)","work":"10 - (2x + 4) = 10 - 2x + 4 = 14 - 2x","cause":"nham-dau","split":"test"}
+{"q":"Giải 4x + 5 = 21","work":"4x + 5 = 21\n4x = 21 + 5\n4x = 26\nx = 6,5","cause":"nham-dau","split":"test"}
+{"q":"Tính (-2)^4","work":"(-2)^4 = -16","cause":"nham-dau","split":"test"}
+{"q":"Đạo hàm của y = -3x^2 + 2x","work":"y' = 6x + 2","cause":"nham-dau","split":"test"}
+{"q":"Tính 17 · 6","work":"17 · 6 = 112","cause":"tinh-nham","split":"dev"}
+{"q":"Giải x^2 - 5x + 6 = 0","work":"Δ = 25 - 24 = 1\nx = (5 ± 1)/2\nx = 3 hoặc x = 3","cause":"tinh-nham","split":"dev"}
+{"q":"Tính 3/4 + 1/6","work":"3/4 + 1/6 = 9/12 + 2/12 = 12/12 = 1","cause":"tinh-nham","split":"dev"}
+{"q":"Tính diện tích hình chữ nhật 12 cm × 15 cm","work":"S = 12 × 15 = 170 cm²","cause":"tinh-nham","split":"dev"}
+{"q":"Tính 2,5 × 4,2","work":"2,5 × 4,2 = 11,5","cause":"tinh-nham","split":"dev"}
+{"q":"Tính 144 : 12","work":"144 : 12 = 14","cause":"tinh-nham","split":"dev"}
+{"q":"Tính 23 · 7","work":"23 · 7 = 151","cause":"tinh-nham","split":"test"}
+{"q":"Tính 5/6 - 1/4","work":"5/6 - 1/4 = 10/12 - 3/12 = 6/12 = 1/2","cause":"tinh-nham","split":"test"}
+{"q":"Tính Δ của x^2 + 3x - 4 = 0","work":"Δ = 3^2 - 4·1·(-4) = 9 + 16 = 24","cause":"tinh-nham","split":"test"}
+{"q":"Tính 0,6 × 0,5","work":"0,6 × 0,5 = 3","cause":"tinh-nham","split":"test"}
+{"q":"Tính 81 : 9 + 4","work":"81 : 9 + 4 = 9 + 4 = 12","cause":"tinh-nham","split":"test"}
+{"q":"Giải phương trình x^2 = 3x","work":"x^2 = 3x\nChia hai vế cho x: x = 3","cause":"quen-dieu-kien","split":"dev"}
+{"q":"Giải √(x + 2) = x","work":"Bình phương hai vế: x + 2 = x^2\nx^2 - x - 2 = 0\nx = 2 hoặc x = -1","cause":"quen-dieu-kien","split":"dev"}
+{"q":"Giải log(x - 1) + log(x + 1) = log 3","work":"log((x-1)(x+1)) = log 3\nx^2 - 1 = 3\nx = 2 hoặc x = -2","cause":"quen-dieu-kien","split":"dev"}
+{"q":"Giải (x^2 - 1)/(x - 1) = 0","work":"x^2 - 1 = 0\nx = 1 hoặc x = -1","cause":"quen-dieu-kien","split":"dev"}
+{"q":"Giải x(x - 4) = 5x","work":"x(x-4) = 5x\nx - 4 = 5\nx = 9","cause":"quen-dieu-kien","split":"dev"}
+{"q":"Giải 2x^2 = 8x","work":"2x^2 = 8x\nx = 4","cause":"quen-dieu-kien","split":"test"}
+{"q":"Giải √(2x + 3) = x","work":"2x + 3 = x^2\nx^2 - 2x - 3 = 0\nx = 3 hoặc x = -1","cause":"quen-dieu-kien","split":"test"}
+{"q":"Giải ln(x) + ln(x - 2) = ln 3","work":"ln(x(x-2)) = ln 3\nx^2 - 2x - 3 = 0\nx = 3 hoặc x = -1","cause":"quen-dieu-kien","split":"test"}
+{"q":"Giải (x^2 - 4)/(x + 2) = 0","work":"x^2 - 4 = 0\nx = 2 hoặc x = -2","cause":"quen-dieu-kien","split":"test"}
+{"q":"Giải 1/x = x","work":"1 = x^2\nx = 1","cause":"quen-dieu-kien","split":"test"}
+{"q":"Tính tổng các nghiệm của x^2 - 7x + 10 = 0","work":"x = 2 hoặc x = 5\nĐáp số: x = 2, x = 5","cause":"doc-de","split":"dev"}
+{"q":"Hình tròn có đường kính 10 cm. Tính bán kính.","work":"r = 10 cm","cause":"doc-de","split":"dev"}
+{"q":"Tính chu vi hình chữ nhật dài 8 cm, rộng 5 cm.","work":"Diện tích = 8 × 5 = 40 cm²","cause":"doc-de","split":"dev"}
+{"q":"Phương trình x^2 - 4x + 3 = 0 có bao nhiêu nghiệm?","work":"x = 1 hoặc x = 3","cause":"doc-de","split":"dev"}
+{"q":"Tính tích các nghiệm của x^2 + x - 6 = 0","work":"x = 2 hoặc x = -3","cause":"doc-de","split":"dev"}
+{"q":"Hình tròn bán kính 4 cm. Tính đường kính.","work":"d = 4 cm","cause":"doc-de","split":"test"}
+{"q":"Tính diện tích hình vuông cạnh 6 cm.","work":"Chu vi = 4 × 6 = 24 cm","cause":"doc-de","split":"test"}
+{"q":"Tìm giá trị nhỏ nhất của y = x^2 - 4x + 7","work":"Đỉnh tại x = 2\nGiá trị nhỏ nhất đạt tại x = 2","cause":"doc-de","split":"test"}
+{"q":"Tính tổng hai nghiệm của x^2 - 9x + 14 = 0","work":"x = 2 hoặc x = 7","cause":"doc-de","split":"test"}
+{"q":"Phương trình x^2 + 2x + 1 = 0 có mấy nghiệm?","work":"x = -1","cause":"doc-de","split":"test"}
+{"q":"Một xe đi 90 km trong 90 phút. Tính vận tốc theo km/h.","work":"v = 90 : 90 = 1 km/h","cause":"don-vi","split":"dev"}
+{"q":"Hình chữ nhật dài 2 m, rộng 50 cm. Tính diện tích theo m².","work":"S = 2 × 50 = 100 m²","cause":"don-vi","split":"dev"}
+{"q":"Đổi 0,35 ra phần trăm","work":"0,35 = 0,35%","cause":"don-vi","split":"dev"}
+{"q":"Một bao gạo nặng 25 kg, lấy ra 500 g. Còn lại bao nhiêu kg?","work":"25 - 500 = -475 kg","cause":"don-vi","split":"dev"}
+{"q":"Một vòi chảy 12 lít mỗi phút. Sau 2 giờ chảy được bao nhiêu lít?","work":"12 × 2 = 24 lít","cause":"don-vi","split":"dev"}
+{"q":"Tính thể tích hộp dài 1 m, rộng 40 cm, cao 30 cm theo m³","work":"V = 1 × 40 × 30 = 1200 m³","cause":"don-vi","split":"test"}
+{"q":"Một người đi bộ 6 km trong 45 phút. Tính vận tốc km/h.","work":"v = 6 : 45 ≈ 0,13 km/h","cause":"don-vi","split":"test"}
+{"q":"Đổi 3/4 ra phần trăm","work":"3/4 = 0,75%","cause":"don-vi","split":"test"}
+{"q":"Đoạn thẳng dài 1,2 m và 30 cm. Tổng dài bao nhiêu cm?","work":"1,2 + 30 = 31,2 cm","cause":"don-vi","split":"test"}
+{"q":"Máy bơm 3 lít mỗi giây. Một phút bơm bao nhiêu lít?","work":"3 × 1 = 3 lít","cause":"don-vi","split":"test"}
+{"q":"Giải x^2 - 6x + 5 = 0","work":"Em không biết Δ là gì nên không làm tiếp được","cause":"thieu-nen","split":"dev"}
+{"q":"Tính 2/3 + 1/4","work":"Em chưa học quy đồng mẫu số","cause":"thieu-nen","split":"dev"}
+{"q":"Tính đạo hàm của y = sin x","work":"Em không nhớ công thức đạo hàm của sin","cause":"thieu-nen","split":"dev"}
+{"q":"Tính log2 8","work":"Em không hiểu logarit là gì","cause":"thieu-nen","split":"dev"}
+{"q":"Tính √50","work":"Em quên cách đưa thừa số ra ngoài dấu căn","cause":"thieu-nen","split":"test"}
+{"q":"Tìm số đo góc còn lại của tam giác có hai góc 50° và 60°","work":"Em không biết tổng ba góc tam giác bằng bao nhiêu","cause":"thieu-nen","split":"test"}
+{"q":"Tính xác suất gieo xúc xắc ra mặt 6","work":"Em chưa hiểu không gian mẫu là gì","cause":"thieu-nen","split":"test"}
+{"q":"Giải x^3 - 8 = 0","work":"Δ = 0 - 4·1·(-8) = 32\nx = ±√32/2","cause":"sai-chien-luoc","split":"dev"}
+{"q":"Tam giác ABC có AB = 5, AC = 7, góc A = 60°. Tính BC.","work":"Theo Pytago: BC^2 = 5^2 + 7^2 = 74\nBC = √74","cause":"sai-chien-luoc","split":"dev"}
+{"q":"Tính tích phân ∫ x·e^x dx","work":"∫ x e^x dx = (x^2/2)·e^x + C","cause":"sai-chien-luoc","split":"dev"}
+{"q":"Giải x^4 - 5x^2 + 4 = 0","work":"Δ = 25 - 16 = 9\nx = (5 ± 3)/2 = 4 hoặc 1","cause":"sai-chien-luoc","split":"test"}
+{"q":"Tam giác có hai cạnh 3 và 4, góc xen giữa 120°. Tính cạnh thứ ba.","work":"Pytago: c = √(9 + 16) = 5","cause":"sai-chien-luoc","split":"test"}
+{"q":"Tính ∫ x·sin x dx","work":"= (x^2/2)·(-cos x) + C","cause":"sai-chien-luoc","split":"test"}
+{"q":"Expand (y + 5)^2","work":"(y+5)^2 = y^2 + 25","cause":"tong-quat-sai","split":"test2"}
+{"q":"Rút gọn $\\sqrt{16+9}$","work":"$\\sqrt{16+9} = \\sqrt{16} + \\sqrt{9} = 7$","cause":"tong-quat-sai","split":"test2"}
+{"q":"Tính 3^2 · 3^3","work":"3² · 3³ = 3⁶","cause":"tong-quat-sai","split":"test2"}
+{"q":"Giải bất phương trình −4x > 8","work":"−4x > 8\nx > −2","cause":"tong-quat-sai","split":"test2"}
+{"q":"Tìm x biết x + 15 = 40","work":"x + 15 = 40\nx = 40 + 15 = 55","cause":"nham-dau","split":"test2"}
+{"q":"Tính (−3)^2","work":"(−3)² = −9","cause":"nham-dau","split":"test2"}
+{"q":"Bỏ ngoặc 7 − (a + 2)","work":"7 − (a + 2) = 7 − a + 2 = 9 − a","cause":"nham-dau","split":"test2"}
+{"q":"Tính 36 · 4","work":"36 · 4 = 154","cause":"tinh-nham","split":"test2"}
+{"q":"Tính 7/8 − 1/2","work":"7/8 − 1/2 = 7/8 − 4/8 = 2/8","cause":"tinh-nham","split":"test2"}
+{"q":"Tính 1,5 × 3,0","work":"1,5 × 3,0 = 5,5","cause":"tinh-nham","split":"test2"}
+{"q":"Giải phương trình 5x^2 = 10x","work":"5x² = 10x\nx = 2","cause":"quen-dieu-kien","split":"test2"}
+{"q":"Giải √(3x + 4) = x","work":"3x + 4 = x²\nx² − 3x − 4 = 0\nx = 4 hoặc x = −1","cause":"quen-dieu-kien","split":"test2"}
+{"q":"Giải (x^2 − 9)/(x − 3) = 0","work":"x² − 9 = 0\nx = 3 hoặc x = −3","cause":"quen-dieu-kien","split":"test2"}
+{"q":"Tính tổng các nghiệm của phương trình x^2 − 11x + 30 = 0","work":"x = 5 hoặc x = 6","cause":"doc-de","split":"test2"}
+{"q":"Một bánh xe có bán kính 35 cm. Tìm đường kính.","work":"d = 35 cm","cause":"doc-de","split":"test2"}
+{"q":"Tính chu vi hình vuông cạnh 9 m.","work":"Diện tích = 9 × 9 = 81 m²","cause":"doc-de","split":"test2"}
+{"q":"Một ô tô đi 120 km trong 150 phút. Tính vận tốc theo km/h.","work":"v = 120 : 150 = 0,8 km/h","cause":"don-vi","split":"test2"}
+{"q":"Đổi 0,08 ra phần trăm","work":"0,08 = 0,08%","cause":"don-vi","split":"test2"}
+{"q":"Sợi dây dài 3 m, cắt đi 40 cm. Còn lại bao nhiêu mét?","work":"3 − 40 = −37 m","cause":"don-vi","split":"test2"}
+{"q":"Tính cos 60°","work":"Em chưa học cos là gì","cause":"thieu-nen","split":"test2"}
+{"q":"Tìm ƯCLN(12, 18)","work":"Em không hiểu ước chung là gì","cause":"thieu-nen","split":"test2"}
+{"q":"Giải x^3 − 27 = 0","work":"Δ = 0 + 108 = 108\nx = ±√108/2","cause":"sai-chien-luoc","split":"test2"}
+{"q":"Tính nguyên hàm ∫ x·cos x dx","work":"= (x²/2)·sin x + C","cause":"sai-chien-luoc","split":"test2"}

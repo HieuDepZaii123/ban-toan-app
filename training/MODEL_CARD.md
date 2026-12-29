@@ -45,7 +45,8 @@ trong dữ liệu học. Bài luyện thì mô hình chưa từng thấy. Điể
 chính, không đo hết độ đúng của lập luận. 
 
 Độ dễ hiểu (thang 0–100: trả lời thẳng, ví dụ, lý do, lỗi hay gặp, câu tự kiểm tra, đủ ngắn) trước và sau nằm ở mục
-`clarity` trong tệp `ket-qua.json` đi kèm. Thang này chỉ đo cấu trúc câu trả lời, không đo độ đúng.
+`clarity` trong tệp `ket-qua.json` đi kèm, cùng `mistakes` (gọi đúng nguyên nhân lỗi, chấm bằng từ khóa) và `transfer`
+(đúng đáp số trên bài viết theo cách chưa từng học). Thang này chỉ đo cấu trúc câu trả lời, không đo độ đúng.
 
 ## Giới hạn
 

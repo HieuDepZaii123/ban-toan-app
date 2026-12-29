@@ -1,0 +1,120 @@
+{"family":"linear","skill":"lop8/pt-bac-nhat","framing":3,"q":"Một số nhân với 2 rồi cộng 7 thì được 3. Số đó là bao nhiêu?","answer":-2}
+{"family":"linear","skill":"lop8/pt-bac-nhat","framing":4,"q":"Cho 3 = 7 + 2y. Tính y.","answer":-2}
+{"family":"linear","skill":"lop8/pt-bac-nhat","framing":3,"q":"Một số nhân với 8 rồi cộng 23 thì được 71. Số đó là bao nhiêu?","answer":6}
+{"family":"linear","skill":"lop8/pt-bac-nhat","framing":4,"q":"Cho 71 = 23 + 8y. Tính y.","answer":6}
+{"family":"linear","skill":"lop8/pt-bac-nhat","framing":3,"q":"Một số nhân với 3 rồi cộng 6 thì được 0. Số đó là bao nhiêu?","answer":-2}
+{"family":"linear","skill":"lop8/pt-bac-nhat","framing":4,"q":"Cho 0 = 6 + 3y. Tính y.","answer":-2}
+{"family":"linear","skill":"lop8/pt-bac-nhat","framing":3,"q":"Một số nhân với 8 rồi cộng 9 thì được 89. Số đó là bao nhiêu?","answer":10}
+{"family":"linear","skill":"lop8/pt-bac-nhat","framing":4,"q":"Cho 89 = 9 + 8y. Tính y.","answer":10}
+{"family":"quadratic-roots","skill":"quadratic/phuong-trinh-bac-hai-va-truong-hop-a-0","framing":3,"q":"Hai số có tổng 5 và tích 4. Số lớn hơn là bao nhiêu?","answer":4}
+{"family":"quadratic-roots","skill":"quadratic/phuong-trinh-bac-hai-va-truong-hop-a-0","framing":4,"q":"Với t thỏa t² + 4 = 5t, tìm giá trị lớn nhất của t.","answer":4}
+{"family":"quadratic-roots","skill":"quadratic/phuong-trinh-bac-hai-va-truong-hop-a-0","framing":3,"q":"Hai số có tổng 19 và tích 88. Số lớn hơn là bao nhiêu?","answer":11}
+{"family":"quadratic-roots","skill":"quadratic/phuong-trinh-bac-hai-va-truong-hop-a-0","framing":4,"q":"Với t thỏa t² + 88 = 19t, tìm giá trị lớn nhất của t.","answer":11}
+{"family":"quadratic-roots","skill":"quadratic/phuong-trinh-bac-hai-va-truong-hop-a-0","framing":3,"q":"Hai số có tổng 7 và tích 10. Số lớn hơn là bao nhiêu?","answer":5}
+{"family":"quadratic-roots","skill":"quadratic/phuong-trinh-bac-hai-va-truong-hop-a-0","framing":4,"q":"Với t thỏa t² + 10 = 7t, tìm giá trị lớn nhất của t.","answer":5}
+{"family":"quadratic-roots","skill":"quadratic/phuong-trinh-bac-hai-va-truong-hop-a-0","framing":3,"q":"Hai số có tổng 20 và tích 96. Số lớn hơn là bao nhiêu?","answer":12}
+{"family":"quadratic-roots","skill":"quadratic/phuong-trinh-bac-hai-va-truong-hop-a-0","framing":4,"q":"Với t thỏa t² + 96 = 20t, tìm giá trị lớn nhất của t.","answer":12}
+{"family":"vieta-sum","skill":"lop9/viete","framing":3,"q":"Gọi a, b là hai nghiệm của 4 − 5x + x² = 0. a + b bằng bao nhiêu?","answer":5}
+{"family":"vieta-sum","skill":"lop9/viete","framing":4,"q":"Hai số là nghiệm của y² − 5y + 4 = 0. Cộng hai số đó được bao nhiêu?","answer":5}
+{"family":"vieta-sum","skill":"lop9/viete","framing":3,"q":"Gọi a, b là hai nghiệm của 96 − 20x + x² = 0. a + b bằng bao nhiêu?","answer":20}
+{"family":"vieta-sum","skill":"lop9/viete","framing":4,"q":"Hai số là nghiệm của y² − 20y + 96 = 0. Cộng hai số đó được bao nhiêu?","answer":20}
+{"family":"vieta-sum","skill":"lop9/viete","framing":3,"q":"Gọi a, b là hai nghiệm của 10 − 7x + x² = 0. a + b bằng bao nhiêu?","answer":7}
+{"family":"vieta-sum","skill":"lop9/viete","framing":4,"q":"Hai số là nghiệm của y² − 7y + 10 = 0. Cộng hai số đó được bao nhiêu?","answer":7}
+{"family":"vieta-sum","skill":"lop9/viete","framing":3,"q":"Gọi a, b là hai nghiệm của 104 − 21x + x² = 0. a + b bằng bao nhiêu?","answer":21}
+{"family":"vieta-sum","skill":"lop9/viete","framing":4,"q":"Hai số là nghiệm của y² − 21y + 104 = 0. Cộng hai số đó được bao nhiêu?","answer":21}
+{"family":"parabola-min","skill":"quadratic/dinh-parabol-bang-cach-hoan-thanh-binh-phuong","framing":3,"q":"Tung độ đỉnh của parabol y = x^2 + 10x + 20 bằng bao nhiêu?","answer":-5}
+{"family":"parabola-min","skill":"quadratic/dinh-parabol-bang-cach-hoan-thanh-binh-phuong","framing":4,"q":"Cho f(t) = t^2 + 10t + 20. Giá trị bé nhất của f là bao nhiêu?","answer":-5}
+{"family":"parabola-min","skill":"quadratic/dinh-parabol-bang-cach-hoan-thanh-binh-phuong","framing":3,"q":"Tung độ đỉnh của parabol y = x^2 - 8x + 21 bằng bao nhiêu?","answer":5}
+{"family":"parabola-min","skill":"quadratic/dinh-parabol-bang-cach-hoan-thanh-binh-phuong","framing":4,"q":"Cho f(t) = t^2 - 8t + 21. Giá trị bé nhất của f là bao nhiêu?","answer":5}
+{"family":"parabola-min","skill":"quadratic/dinh-parabol-bang-cach-hoan-thanh-binh-phuong","framing":3,"q":"Tung độ đỉnh của parabol y = x^2 + 6x + 5 bằng bao nhiêu?","answer":-4}
+{"family":"parabola-min","skill":"quadratic/dinh-parabol-bang-cach-hoan-thanh-binh-phuong","framing":4,"q":"Cho f(t) = t^2 + 6t + 5. Giá trị bé nhất của f là bao nhiêu?","answer":-4}
+{"family":"parabola-min","skill":"quadratic/dinh-parabol-bang-cach-hoan-thanh-binh-phuong","framing":3,"q":"Tung độ đỉnh của parabol y = x^2 - 8x + 26 bằng bao nhiêu?","answer":10}
+{"family":"parabola-min","skill":"quadratic/dinh-parabol-bang-cach-hoan-thanh-binh-phuong","framing":4,"q":"Cho f(t) = t^2 - 8t + 26. Giá trị bé nhất của f là bao nhiêu?","answer":10}
+{"family":"percent","skill":"lop6/ti-so-phan-tram","framing":3,"q":"Lớp có 50 lượt mượn sách, trong đó 15% là sách toán. Có bao nhiêu lượt mượn sách toán?","answer":7.5}
+{"family":"percent","skill":"lop6/ti-so-phan-tram","framing":4,"q":"Lấy 50 nhân với tỉ lệ 15/100. Kết quả bằng mấy?","answer":7.5}
+{"family":"percent","skill":"lop6/ti-so-phan-tram","framing":3,"q":"Lớp có 340 lượt mượn sách, trong đó 30% là sách toán. Có bao nhiêu lượt mượn sách toán?","answer":102}
+{"family":"percent","skill":"lop6/ti-so-phan-tram","framing":4,"q":"Lấy 340 nhân với tỉ lệ 30/100. Kết quả bằng mấy?","answer":102}
+{"family":"percent","skill":"lop6/ti-so-phan-tram","framing":3,"q":"Lớp có 100 lượt mượn sách, trong đó 15% là sách toán. Có bao nhiêu lượt mượn sách toán?","answer":15}
+{"family":"percent","skill":"lop6/ti-so-phan-tram","framing":4,"q":"Lấy 100 nhân với tỉ lệ 15/100. Kết quả bằng mấy?","answer":15}
+{"family":"percent","skill":"lop6/ti-so-phan-tram","framing":3,"q":"Lớp có 340 lượt mượn sách, trong đó 40% là sách toán. Có bao nhiêu lượt mượn sách toán?","answer":136}
+{"family":"percent","skill":"lop6/ti-so-phan-tram","framing":4,"q":"Lấy 340 nhân với tỉ lệ 40/100. Kết quả bằng mấy?","answer":136}
+{"family":"speed","skill":"lop5/dang/chuyen-dong-deu-quang-duong-van-toc-thoi-gian","framing":3,"q":"Đi đều trong 30 phút được 6 km. Một giờ đi được bao nhiêu km?","answer":12}
+{"family":"speed","skill":"lop5/dang/chuyen-dong-deu-quang-duong-van-toc-thoi-gian","framing":4,"q":"Tính v (km/h) khi s = 6 km và t = 30 phút.","answer":12}
+{"family":"speed","skill":"lop5/dang/chuyen-dong-deu-quang-duong-van-toc-thoi-gian","framing":3,"q":"Đi đều trong 150 phút được 100 km. Một giờ đi được bao nhiêu km?","answer":40}
+{"family":"speed","skill":"lop5/dang/chuyen-dong-deu-quang-duong-van-toc-thoi-gian","framing":4,"q":"Tính v (km/h) khi s = 100 km và t = 150 phút.","answer":40}
+{"family":"speed","skill":"lop5/dang/chuyen-dong-deu-quang-duong-van-toc-thoi-gian","framing":3,"q":"Đi đều trong 30 phút được 6 km. Một giờ đi được bao nhiêu km?","answer":12}
+{"family":"speed","skill":"lop5/dang/chuyen-dong-deu-quang-duong-van-toc-thoi-gian","framing":4,"q":"Tính v (km/h) khi s = 6 km và t = 30 phút.","answer":12}
+{"family":"speed","skill":"lop5/dang/chuyen-dong-deu-quang-duong-van-toc-thoi-gian","framing":3,"q":"Đi đều trong 150 phút được 150 km. Một giờ đi được bao nhiêu km?","answer":60}
+{"family":"speed","skill":"lop5/dang/chuyen-dong-deu-quang-duong-van-toc-thoi-gian","framing":4,"q":"Tính v (km/h) khi s = 150 km và t = 150 phút.","answer":60}
+{"family":"rectangle","skill":"lop3/dien-tich-3","framing":3,"q":"Một khung ảnh hình chữ nhật cạnh 4 cm và 2 cm. Dán viền quanh khung thì cần dài bao nhiêu cm?","answer":12}
+{"family":"rectangle","skill":"lop3/dien-tich-3","framing":4,"q":"Đi một vòng quanh sân hình chữ nhật 4 m × 2 m thì đi được bao nhiêu mét?","answer":12}
+{"family":"rectangle","skill":"lop3/dien-tich-3","framing":3,"q":"Một khung ảnh hình chữ nhật cạnh 17 cm và 12 cm. Dán viền quanh khung thì cần dài bao nhiêu cm?","answer":58}
+{"family":"rectangle","skill":"lop3/dien-tich-3","framing":4,"q":"Đi một vòng quanh sân hình chữ nhật 17 m × 12 m thì đi được bao nhiêu mét?","answer":58}
+{"family":"rectangle","skill":"lop3/dien-tich-3","framing":3,"q":"Một khung ảnh hình chữ nhật cạnh 6 cm và 2 cm. Dán viền quanh khung thì cần dài bao nhiêu cm?","answer":16}
+{"family":"rectangle","skill":"lop3/dien-tich-3","framing":4,"q":"Đi một vòng quanh sân hình chữ nhật 6 m × 2 m thì đi được bao nhiêu mét?","answer":16}
+{"family":"rectangle","skill":"lop3/dien-tich-3","framing":3,"q":"Một khung ảnh hình chữ nhật cạnh 18 cm và 16 cm. Dán viền quanh khung thì cần dài bao nhiêu cm?","answer":68}
+{"family":"rectangle","skill":"lop3/dien-tich-3","framing":4,"q":"Đi một vòng quanh sân hình chữ nhật 18 m × 16 m thì đi được bao nhiêu mét?","answer":68}
+{"family":"triangle-angle","skill":"lop7/tong-goc","framing":3,"q":"Biết tổng ba góc của tam giác, tìm góc thứ ba khi hai góc kia là 32° và 41°.","answer":107}
+{"family":"triangle-angle","skill":"lop7/tong-goc","framing":4,"q":"Trong ΔMNP, ∠M = 32°, ∠N = 41°. Tính ∠P.","answer":107}
+{"family":"triangle-angle","skill":"lop7/tong-goc","framing":3,"q":"Biết tổng ba góc của tam giác, tìm góc thứ ba khi hai góc kia là 71° và 60°.","answer":49}
+{"family":"triangle-angle","skill":"lop7/tong-goc","framing":4,"q":"Trong ΔMNP, ∠M = 71°, ∠N = 60°. Tính ∠P.","answer":49}
+{"family":"triangle-angle","skill":"lop7/tong-goc","framing":3,"q":"Biết tổng ba góc của tam giác, tìm góc thứ ba khi hai góc kia là 38° và 41°.","answer":101}
+{"family":"triangle-angle","skill":"lop7/tong-goc","framing":4,"q":"Trong ΔMNP, ∠M = 38°, ∠N = 41°. Tính ∠P.","answer":101}
+{"family":"triangle-angle","skill":"lop7/tong-goc","framing":3,"q":"Biết tổng ba góc của tam giác, tìm góc thứ ba khi hai góc kia là 72° và 72°.","answer":36}
+{"family":"triangle-angle","skill":"lop7/tong-goc","framing":4,"q":"Trong ΔMNP, ∠M = 72°, ∠N = 72°. Tính ∠P.","answer":36}
+{"family":"pythagoras","skill":"lop8/dang/dinh-li-pythagore","framing":3,"q":"Từ nhà đi về hướng đông 3 km rồi rẽ vuông góc về hướng bắc 4 km. Lúc đó cách nhà bao nhiêu km theo đường thẳng?","answer":5}
+{"family":"pythagoras","skill":"lop8/dang/dinh-li-pythagore","framing":4,"q":"Màn hình hình chữ nhật rộng 3 inch, cao 4 inch. Đường chéo dài bao nhiêu inch?","answer":5}
+{"family":"pythagoras","skill":"lop8/dang/dinh-li-pythagore","framing":3,"q":"Từ nhà đi về hướng đông 7 km rồi rẽ vuông góc về hướng bắc 24 km. Lúc đó cách nhà bao nhiêu km theo đường thẳng?","answer":25}
+{"family":"pythagoras","skill":"lop8/dang/dinh-li-pythagore","framing":4,"q":"Màn hình hình chữ nhật rộng 7 inch, cao 24 inch. Đường chéo dài bao nhiêu inch?","answer":25}
+{"family":"pythagoras","skill":"lop8/dang/dinh-li-pythagore","framing":3,"q":"Từ nhà đi về hướng đông 6 km rồi rẽ vuông góc về hướng bắc 8 km. Lúc đó cách nhà bao nhiêu km theo đường thẳng?","answer":10}
+{"family":"pythagoras","skill":"lop8/dang/dinh-li-pythagore","framing":4,"q":"Màn hình hình chữ nhật rộng 6 inch, cao 8 inch. Đường chéo dài bao nhiêu inch?","answer":10}
+{"family":"pythagoras","skill":"lop8/dang/dinh-li-pythagore","framing":3,"q":"Từ nhà đi về hướng đông 7 km rồi rẽ vuông góc về hướng bắc 24 km. Lúc đó cách nhà bao nhiêu km theo đường thẳng?","answer":25}
+{"family":"pythagoras","skill":"lop8/dang/dinh-li-pythagore","framing":4,"q":"Màn hình hình chữ nhật rộng 7 inch, cao 24 inch. Đường chéo dài bao nhiêu inch?","answer":25}
+{"family":"law-of-cosines","skill":"lop10/dang/giai-tam-giac-bang-dinh-li-sin-va-cosin","framing":3,"q":"Một mảnh đất tam giác có hai cạnh 3 m và 8 m, hợp với nhau góc 60°. Cạnh còn lại dài bao nhiêu mét?","answer":7}
+{"family":"law-of-cosines","skill":"lop10/dang/giai-tam-giac-bang-dinh-li-sin-va-cosin","framing":4,"q":"Trong ΔPQR, PQ = 3, PR = 8, ∠P = 60°. Tìm QR.","answer":7}
+{"family":"law-of-cosines","skill":"lop10/dang/giai-tam-giac-bang-dinh-li-sin-va-cosin","framing":3,"q":"Một mảnh đất tam giác có hai cạnh 7 m và 15 m, hợp với nhau góc 60°. Cạnh còn lại dài bao nhiêu mét?","answer":13}
+{"family":"law-of-cosines","skill":"lop10/dang/giai-tam-giac-bang-dinh-li-sin-va-cosin","framing":4,"q":"Trong ΔPQR, PQ = 7, PR = 15, ∠P = 60°. Tìm QR.","answer":13}
+{"family":"law-of-cosines","skill":"lop10/dang/giai-tam-giac-bang-dinh-li-sin-va-cosin","framing":3,"q":"Một mảnh đất tam giác có hai cạnh 5 m và 8 m, hợp với nhau góc 60°. Cạnh còn lại dài bao nhiêu mét?","answer":7}
+{"family":"law-of-cosines","skill":"lop10/dang/giai-tam-giac-bang-dinh-li-sin-va-cosin","framing":4,"q":"Trong ΔPQR, PQ = 5, PR = 8, ∠P = 60°. Tìm QR.","answer":7}
+{"family":"law-of-cosines","skill":"lop10/dang/giai-tam-giac-bang-dinh-li-sin-va-cosin","framing":3,"q":"Một mảnh đất tam giác có hai cạnh 7 m và 15 m, hợp với nhau góc 60°. Cạnh còn lại dài bao nhiêu mét?","answer":13}
+{"family":"law-of-cosines","skill":"lop10/dang/giai-tam-giac-bang-dinh-li-sin-va-cosin","framing":4,"q":"Trong ΔPQR, PQ = 7, PR = 15, ∠P = 60°. Tìm QR.","answer":13}
+{"family":"power-product","skill":"lop7/luy-thua-huu-ti","framing":3,"q":"Nhân 2^3 với 2^3 thì được 2 lũy thừa bậc mấy?","answer":6}
+{"family":"power-product","skill":"lop7/luy-thua-huu-ti","framing":4,"q":"Với a = 2, a^3·a^3 = a^p. Tìm p.","answer":6}
+{"family":"power-product","skill":"lop7/luy-thua-huu-ti","framing":3,"q":"Nhân 10^5 với 10^5 thì được 10 lũy thừa bậc mấy?","answer":10}
+{"family":"power-product","skill":"lop7/luy-thua-huu-ti","framing":4,"q":"Với a = 10, a^5·a^5 = a^p. Tìm p.","answer":10}
+{"family":"power-product","skill":"lop7/luy-thua-huu-ti","framing":3,"q":"Nhân 2^2 với 2^3 thì được 2 lũy thừa bậc mấy?","answer":5}
+{"family":"power-product","skill":"lop7/luy-thua-huu-ti","framing":4,"q":"Với a = 2, a^3·a^2 = a^p. Tìm p.","answer":5}
+{"family":"power-product","skill":"lop7/luy-thua-huu-ti","framing":3,"q":"Nhân 10^3 với 10^6 thì được 10 lũy thừa bậc mấy?","answer":9}
+{"family":"power-product","skill":"lop7/luy-thua-huu-ti","framing":4,"q":"Với a = 10, a^6·a^3 = a^p. Tìm p.","answer":9}
+{"family":"square-sum","skill":"lop8/binh-phuong-tong","framing":3,"q":"Viết (2 + x)² thành đa thức. Hệ số của x bằng bao nhiêu?","answer":4}
+{"family":"square-sum","skill":"lop8/binh-phuong-tong","framing":4,"q":"Cho (t + 2)² = t² + kt + 4. Tìm k.","answer":4}
+{"family":"square-sum","skill":"lop8/binh-phuong-tong","framing":3,"q":"Viết (10 + x)² thành đa thức. Hệ số của x bằng bao nhiêu?","answer":20}
+{"family":"square-sum","skill":"lop8/binh-phuong-tong","framing":4,"q":"Cho (t + 10)² = t² + kt + 100. Tìm k.","answer":20}
+{"family":"square-sum","skill":"lop8/binh-phuong-tong","framing":3,"q":"Viết (3 + x)² thành đa thức. Hệ số của x bằng bao nhiêu?","answer":6}
+{"family":"square-sum","skill":"lop8/binh-phuong-tong","framing":4,"q":"Cho (t + 3)² = t² + kt + 9. Tìm k.","answer":6}
+{"family":"square-sum","skill":"lop8/binh-phuong-tong","framing":3,"q":"Viết (11 + x)² thành đa thức. Hệ số của x bằng bao nhiêu?","answer":22}
+{"family":"square-sum","skill":"lop8/binh-phuong-tong","framing":4,"q":"Cho (t + 11)² = t² + kt + 121. Tìm k.","answer":22}
+{"family":"arith-seq","skill":"sequence/cap-so-cong","framing":3,"q":"Dãy 1, 4, 7, ... Số đứng ở vị trí thứ 11 là bao nhiêu?","answer":31}
+{"family":"arith-seq","skill":"sequence/cap-so-cong","framing":4,"q":"Cho a₁ = 1, aₖ₊₁ = aₖ + 3. Tính a11.","answer":31}
+{"family":"arith-seq","skill":"sequence/cap-so-cong","framing":3,"q":"Dãy 13, 20, 27, ... Số đứng ở vị trí thứ 25 là bao nhiêu?","answer":181}
+{"family":"arith-seq","skill":"sequence/cap-so-cong","framing":4,"q":"Cho a₁ = 13, aₖ₊₁ = aₖ + 7. Tính a25.","answer":181}
+{"family":"arith-seq","skill":"sequence/cap-so-cong","framing":3,"q":"Dãy 3, 6, 9, ... Số đứng ở vị trí thứ 10 là bao nhiêu?","answer":30}
+{"family":"arith-seq","skill":"sequence/cap-so-cong","framing":4,"q":"Cho a₁ = 3, aₖ₊₁ = aₖ + 3. Tính a10.","answer":30}
+{"family":"arith-seq","skill":"sequence/cap-so-cong","framing":3,"q":"Dãy 13, 22, 31, ... Số đứng ở vị trí thứ 12 là bao nhiêu?","answer":112}
+{"family":"arith-seq","skill":"sequence/cap-so-cong","framing":4,"q":"Cho a₁ = 13, aₖ₊₁ = aₖ + 9. Tính a12.","answer":112}
+{"family":"derivative-at","skill":"derivative/tiep-tuyen-tai-mot-diem","framing":3,"q":"Hệ số góc tiếp tuyến của đồ thị y = 1x^3 - 4x tại điểm có hoành độ -2 là bao nhiêu?","answer":8}
+{"family":"derivative-at","skill":"derivative/tiep-tuyen-tai-mot-diem","framing":4,"q":"g(u) = 1u^3 - 4u. Tìm g'(-2).","answer":8}
+{"family":"derivative-at","skill":"derivative/tiep-tuyen-tai-mot-diem","framing":3,"q":"Hệ số góc tiếp tuyến của đồ thị y = 5x^3 + 2x tại điểm có hoành độ 2 là bao nhiêu?","answer":62}
+{"family":"derivative-at","skill":"derivative/tiep-tuyen-tai-mot-diem","framing":4,"q":"g(u) = 5u^3 + 2u. Tìm g'(2).","answer":62}
+{"family":"derivative-at","skill":"derivative/tiep-tuyen-tai-mot-diem","framing":3,"q":"Hệ số góc tiếp tuyến của đồ thị y = 1x^3 - 3x tại điểm có hoành độ -2 là bao nhiêu?","answer":9}
+{"family":"derivative-at","skill":"derivative/tiep-tuyen-tai-mot-diem","framing":4,"q":"g(u) = 1u^3 - 3u. Tìm g'(-2).","answer":9}
+{"family":"derivative-at","skill":"derivative/tiep-tuyen-tai-mot-diem","framing":3,"q":"Hệ số góc tiếp tuyến của đồ thị y = 5x^3 + 5x tại điểm có hoành độ -2 là bao nhiêu?","answer":65}
+{"family":"derivative-at","skill":"derivative/tiep-tuyen-tai-mot-diem","framing":4,"q":"g(u) = 5u^3 + 5u. Tìm g'(-2).","answer":65}
+{"family":"sqrt-equation","skill":"lop10/quy-ve-bac-hai","framing":3,"q":"Số dương nào bằng căn bậc hai của 2 lần nó cộng 3?","answer":3}
+{"family":"sqrt-equation","skill":"lop10/quy-ve-bac-hai","framing":4,"q":"Giải √(3 + 2t) = t.","answer":3}
+{"family":"sqrt-equation","skill":"lop10/quy-ve-bac-hai","framing":3,"q":"Số dương nào bằng căn bậc hai của 3 lần nó cộng 40?","answer":8}
+{"family":"sqrt-equation","skill":"lop10/quy-ve-bac-hai","framing":4,"q":"Giải √(40 + 3t) = t.","answer":8}
+{"family":"sqrt-equation","skill":"lop10/quy-ve-bac-hai","framing":3,"q":"Số dương nào bằng căn bậc hai của 3 lần nó cộng 4?","answer":4}
+{"family":"sqrt-equation","skill":"lop10/quy-ve-bac-hai","framing":4,"q":"Giải √(4 + 3t) = t.","answer":4}
+{"family":"sqrt-equation","skill":"lop10/quy-ve-bac-hai","framing":3,"q":"Số dương nào bằng căn bậc hai của 2 lần nó cộng 48?","answer":8}
+{"family":"sqrt-equation","skill":"lop10/quy-ve-bac-hai","framing":4,"q":"Giải √(48 + 2t) = t.","answer":8}

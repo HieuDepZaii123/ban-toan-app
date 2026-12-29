@@ -85,6 +85,24 @@ Mọi lời dặn gửi mô hình có thêm cách giảng: nối với điều h
 
 Thang dễ hiểu (`clarity`, bản Python ở `training/eval_tutor.py`) chấm cấu trúc câu trả lời: trả lời thẳng ở câu đầu, có ví dụ, có lý do, có lỗi hay gặp, kết bằng câu tự kiểm tra, không quá 220 từ. Thang này không đo độ đúng.
 
+## Nguyên nhân lỗi sai (`src/lib/errorCauses.ts`, `server/chat/mistakes.ts`)
+
+Khi học sinh hỏi «em sai ở đâu» hoặc dùng chế độ Kiểm tra bài làm, gia sư tìm bước sai đầu tiên và gọi tên nguyên nhân
+tư duy theo 8 nhóm: đọc nhầm đề, thiếu kiến thức nền, áp quy tắc ra ngoài chỗ nó đúng, nhầm dấu, tính nhầm, bỏ qua điều kiện,
+chọn sai cách làm, sai đơn vị. Cơ sở: Newman (1977), Radatz (1979), Matz (1982), Brown & Burton (1978), Norman (1981),
+Durkin & Rittle-Johnson (2012). Mỗi câu trả lời có một cách sửa nhắm đúng nguyên nhân, bài ôn trong app, nhắc Sổ lỗi và
+một câu tự kiểm tra. Bộ quy tắc chỉ lên tiếng khi chính dòng của học sinh cho thấy lỗi; còn lại mô hình chọn nhóm và
+hỏi lại khi chưa chắc. Sổ lỗi (`/so-loi`) hiện «Có thể do…» cho từng câu và nút «Hỏi gia sư vì sao sai» (chỉ điền sẵn câu hỏi).
+Đo: `tsx scripts/tutor-mistakes.test.ts` trên 111 bài làm tự soạn (không phải dữ liệu học sinh).
+
+## Một kỹ năng, nhiều cách ra đề (`src/content/skills.ts`, `src/lib/skillCues.ts`)
+
+Mã kỹ năng dùng chung: `<chủ đề>/<tên dạng>`, `lop<lớp>/dang/<tên dạng>`, `lop<lớp>/<bài>`, lấy từ nội dung có sẵn.
+Gia sư nhận dạng bài theo cấu trúc (hình dạng phương trình, đại lượng trong bài toán đố) chứ không chỉ theo chữ, nên đề
+đổi lời, đổi số, đổi bối cảnh vẫn tìm về đúng phương pháp. `scripts/tutor/variants.ts` sinh 15 dạng với số và cách viết
+khác nhau: cách viết 0–2 để học, cách viết 3–4 cùng hạt giống khác để chấm khả năng chuyển giao. Đo:
+`tsx scripts/tutor-transfer.test.ts`, kèm 31 đề viết lại bằng tay chưa dùng để chỉnh quy tắc.
+
 ## Huấn luyện mô hình riêng (`training/`)
 
 Xem `training/README.md`: dữ liệu chỉ từ nội dung app, sổ Colab tinh chỉnh LoRA trên GPU miễn phí, chấm trước và sau, thẻ mô hình và script đăng Hugging Face (chỉ khi chủ dự án quyết định).
