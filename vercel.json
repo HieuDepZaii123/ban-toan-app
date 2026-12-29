@@ -75,6 +75,10 @@
       "destination": "/api/chat?do=usage"
     },
     {
+      "source": "/api/account",
+      "destination": "/api/chat?do=account"
+    },
+    {
       "source": "/api/board-lean",
       "destination": "/api/chat?do=board-lean"
     },
