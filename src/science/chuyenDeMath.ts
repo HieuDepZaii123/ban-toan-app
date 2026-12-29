@@ -145,3 +145,14 @@ export function letterCounts(text: string): number[] {
   }
   return counts;
 }
+
+/** Chu kì con lắc đơn dao động nhỏ, $T=2\pi\sqrt{l/g}$, tính bằng giây. */
+export function pendulumPeriod(length: number, g = 9.8): number {
+  return 2 * Math.PI * Math.sqrt(length / g);
+}
+
+/** Tỉ lệ kiểu gen ở trạng thái cân bằng Hardy–Weinberg khi tần số alen A là p. */
+export function hardyWeinberg(p: number): { AA: number; Aa: number; aa: number } {
+  const q = 1 - p;
+  return { AA: p * p, Aa: 2 * p * q, aa: q * q };
+}
