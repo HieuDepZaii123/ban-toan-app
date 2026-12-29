@@ -28,7 +28,7 @@ export function norm(s: string): string {
 const covers = (text: string, key: string[]) => key.every((k) => norm(text).includes(norm(k)));
 
 export async function scoreDoubts(items = doubtItems()) {
-  const rows = [];
+  const rows: { q: string; type: DoubtType; got: DoubtType | null; typeOk: boolean; before: boolean; after: boolean; offlineBefore: boolean; offlineAfter: boolean; answeredOffline: boolean; cards: string[] }[] = [];
   for (const item of items) {
     const en = /^[\x00-\x7f]*$/.test(item.q) && /\b(what|why|how|is|does)\b/i.test(item.q);
     const grade = item.grade >= 1 && item.grade <= 12 ? item.grade : undefined;
