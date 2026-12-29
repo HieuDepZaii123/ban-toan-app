@@ -12,6 +12,7 @@ import {
   type BackupError,
 } from "../lib/backup.ts";
 import { applyDisplayPrefs } from "../lib/displayPrefs.ts";
+import { drillSyncBlocked, drillSyncOn, setDrillSync } from "../lib/drillSync.ts";
 import { clearDeviceData } from "../lib/privacy.ts";
 import { ShareToggle } from "../learn/ShareToggle.tsx";
 import { setUsageOff, usageOff } from "../lib/usage.ts";
@@ -345,8 +346,9 @@ export function PolicyPage({ onReload = () => window.location.reload() }: { onRe
             "Báo cáo tuần cho phụ huynh: báo cáo nằm trong phần sau dấu # của đường link, trình duyệt không gửi phần này lên máy chủ. Ai có link đều đọc được.",
             "Weekly parent report: the report sits in the part of the link after #, which browsers never send to the server. Anyone with the link can read it.")}</li>
           <li>{t(lang,
-            "Luyện chung (/luyen): lựa chọn đáp án được sao lưu kèm một mã thiết bị ngẫu nhiên, không kèm tên hay email.",
-            "Shared drill (/luyen): your answer choices are backed up with a random device id, with no name or email.")}</li>
+            "Luyện chung (/luyen, mặc định tắt): bình thường đáp án chỉ nằm trên máy này. Chỉ khi bạn tự bật ở đây, mỗi lần chọn đáp án, trình duyệt gửi câu đã làm và đáp án đã chọn tới dịch vụ cơ sở dữ liệu Supabase, kèm mã ngẫu nhiên của máy này, không kèm tên hay email. Trước đây mục này tự gửi, nên máy từng làm trang Luyện chung có thể đã có một bản trên máy chủ. Tắt đi thì máy ngừng gửi nhưng bản đã gửi vẫn còn; muốn xóa, hãy liên hệ theo mục 7 kèm mã máy. App chưa có cách tải bản này về máy: muốn chuyển máy, hãy dùng tệp sao lưu ở mục 2.",
+            "Shared drill (/luyen, off by default): normally your answers stay on this device. Only if you turn it on here, each time you pick an answer your browser sends the questions done and the answers picked to the Supabase database service, with this device's random id and no name or email. This used to be sent automatically, so a device that has used the shared drill may already have a copy on the server. Turning it off stops sending but keeps the copy already sent; to delete it, contact us as in section 7 with the device id. The app cannot download this copy: to move devices, use the backup file in section 2.")}
+            {" "}<DrillSyncSwitch /></li>
           <li>{t(lang,
             "Khi mua gói trả phí, máy chủ lưu email, gói, số tiền, mã đơn và mã giao dịch. Trình duyệt giữ một cookie riêng cho từng đơn trong 48 giờ để bạn lấy mã sau khi thanh toán. Hãy chép mã trước khi xóa dữ liệu trang. Máy chủ kiểm tra mã khi bạn dùng quyền của gói. MoMo, ngân hàng hoặc mạng blockchain (USDT/USDC cho người mua ngoài Việt Nam) xử lý thanh toán theo điều khoản của họ.",
             "When you buy a paid plan, the server stores your email, plan, amount, order ID and transaction ID. A separate browser cookie for each order lets you retrieve the key for 48 hours after creating the order. Copy the key before clearing site data. The server checks your key when you use your plan. MoMo, your bank or a blockchain network (USDT/USDC for buyers outside Vietnam) processes payment under its own terms.")}</li>
@@ -493,5 +495,32 @@ function UsageSwitch() {
       <input type="checkbox" checked={!off} onChange={(event) => { setUsageOff(!event.target.checked); setOff(usageOff()); }} />
       {" "}{t(lang, "Gửi số đếm ẩn danh từ máy này", "Send anonymous counts from this device")}
     </label>
+  );
+}
+
+/** Mã máy đã có sẵn, chỉ đọc: mở trang Chính sách không được tự tạo mã mới. */
+function savedDeviceId(): string {
+  try {
+    return localStorage.getItem("ban-toan-device") ?? "";
+  } catch {
+    return "";
+  }
+}
+
+/** Bật hoặc tắt gửi bản sao đáp án Luyện chung (src/lib/drillSync.ts). Mặc định tắt. */
+function DrillSyncSwitch() {
+  const lang = useLang();
+  const [on, setOn] = useState(() => drillSyncOn());
+  const [id] = useState(savedDeviceId);
+  const blocked = drillSyncBlocked();
+  return (
+    <>
+      <label className="policy-switch">
+        <input type="checkbox" checked={on} disabled={blocked} onChange={(event) => { setDrillSync(event.target.checked); setOn(drillSyncOn()); }} />
+        {" "}{t(lang, "Gửi bản sao đáp án Luyện chung từ máy này", "Send a copy of shared drill answers from this device")}
+      </label>
+      {blocked ? <>{" "}{t(lang, "Trình duyệt đang bật Do Not Track hoặc Global Privacy Control nên không gửi gì.", "Your browser has Do Not Track or Global Privacy Control on, so nothing is sent.")}</> : null}
+      {id ? <>{" "}{t(lang, "Mã máy:", "Device id:")} <code>{id}</code></> : null}
+    </>
   );
 }

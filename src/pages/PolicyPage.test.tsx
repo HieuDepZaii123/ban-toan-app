@@ -264,3 +264,22 @@ test("keeps old data and explains a storage write failure during restore", async
   expect(localStorage.getItem("ban-toan-license")).toBe("BT-SECRET");
   expect(onReload).not.toHaveBeenCalled();
 });
+
+test("the shared drill copy is off by default, can be turned on and off, and shows an existing device id only", () => {
+  setLang("vi");
+  localStorage.clear();
+  const first = renderAt("/chinh-sach", <PolicyPage />);
+  const box = () => screen.getByRole("checkbox", { name: /Gửi bản sao đáp án Luyện chung/ });
+  expect(box()).not.toBeChecked();
+  expect(screen.queryByText("Mã máy:", { exact: false })).toBeNull();
+  expect(localStorage.getItem("ban-toan-device")).toBeNull();
+  fireEvent.click(box());
+  expect(localStorage.getItem("ban-toan-drill-sync")).toBe("on");
+  fireEvent.click(box());
+  expect(localStorage.getItem("ban-toan-drill-sync")).toBeNull();
+  first.unmount();
+
+  localStorage.setItem("ban-toan-device", "device-12345678");
+  renderAt("/chinh-sach", <PolicyPage />);
+  expect(screen.getByText("device-12345678")).toBeInTheDocument();
+});
