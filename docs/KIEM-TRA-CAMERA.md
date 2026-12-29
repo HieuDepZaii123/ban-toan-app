@@ -18,3 +18,14 @@ Dùng bản HTTPS có chứa commit cần kiểm tra. Ghi lại SHA, URL, mẫu 
 | Mở **Thư viện** từ khung ngắm rồi chọn ảnh lớn. Thử thêm với một tệp ảnh hỏng nếu có. | Camera ngừng hoạt động khi chọn tệp. Với tệp hỏng, app báo lỗi và cho phép chọn lại hoặc mở máy ảnh. |
 
 Ghi kết quả từng hàng riêng cho Android và iPhone theo các mức **Đạt**, **Lỗi**, **Không hỗ trợ** hoặc **Chưa thử**. Để **Chưa thử** khi chưa có bằng chứng trên thiết bị đó. Nếu camera sau có đèn vật lý nhưng trình duyệt không hiện nút, ghi rõ cấu hình thiết bị và hành vi quan sát được.
+
+## Kiểm tra trình duyệt và điều kiện phát hành
+
+Chạy `npx playwright install chromium`, mở `npm run dev` ở terminal riêng, rồi chạy `node scripts/camera-smoke.mjs`. CI chạy với camera giả lập của Chromium nhưng dùng MediaStreamTrack thật: chụp, chụp lại, đóng, pagehide và mở lại. Không thay thế kiểm tra trên điện thoại.
+
+| Thiết bị | Tình trạng xác minh 28/12/2026 |
+| --- | --- |
+| Android / Chrome thật | Chưa thử |
+| iPhone / Safari thật | Chưa thử |
+
+Không phát hành rộng rãi nếu chỉ báo camera hoặc đèn còn sáng sau khi chụp, đóng, chuyển camera hay chuyển ứng dụng; đính kèm SHA, mẫu máy và bước tái hiện.

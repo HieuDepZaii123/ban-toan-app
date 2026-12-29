@@ -1578,9 +1578,13 @@
     },
     {
       "section": "XI · SO SÁNH",
-      "title": "Hai biến phân loại có độc lập không?",
+      "title": "Chi-square test (χ²) · Hai biến phân loại có độc lập không?",
       "lead": "Một quan sát được xếp vào đúng một ô của bảng gồm $r$ hàng và $c$ cột. Các quan sát độc lập, cùng phân phối. Giả thuyết gốc là hai biến phân loại độc lập.",
       "body": [
+        {
+          "kind": "idea",
+          "text": "Kiểm định Chi-square (chi bình phương) so sánh số đếm thực tế với số đếm kỳ vọng nếu giả thuyết gốc đúng. Trong bảng dưới, 40% người được hỏi chọn A. Nếu lựa chọn độc lập với khu vực, ta kỳ vọng khoảng 40% ở mỗi khu vực cũng chọn A."
+        },
         {
           "kind": "entry",
           "text": "Tần số kỳ vọng dưới giả thuyết độc lập",
@@ -1628,6 +1632,10 @@
           ]
         },
         {
+          "kind": "p",
+          "text": "Thực tế, 30 trong 50 người ở khu vực I chọn A (60%), so với 10 trong 50 ở khu vực II (20%). Chênh lệch 40 điểm phần trăm mô tả độ lớn khác biệt trong mẫu. Kiểm định giúp đánh giá liệu biến động ngẫu nhiên khi lấy mẫu có dễ tạo ra chênh lệch lớn như vậy dưới giả thuyết độc lập hay không."
+        },
+        {
           "kind": "ex",
           "text": "Mỗi hàng có số kỳ vọng $50\\cdot40/100=20$ và $50\\cdot60/100=30$."
         },
@@ -1655,6 +1663,14 @@
         {
           "kind": "tip",
           "text": "Với bảng thưa, xấp xỉ có thể kém. Cân nhắc kiểm định chính xác Fisher cho bảng $2\\times2$ phù hợp. Bảng này cho biết mức liên hệ, chưa chỉ ra nguyên nhân."
+        },
+        {
+          "kind": "p",
+          "text": "Nếu hai biến độc lập, xác suất thu được thống kê χ² ít nhất lớn như giá trị quan sát xấp xỉ 0,000045. Đó là p-value. Giá trị này không cho biết xác suất giả thuyết gốc đúng. Với mức ý nghĩa 5% đã chọn trước, ta bác bỏ giả thuyết độc lập. Không thể từ đó suy ra nơi ở gây ra lựa chọn."
+        },
+        {
+          "kind": "tip",
+          "text": "Thử đổi cả hai hàng thành 20 người chọn A và 30 người chọn B. Lúc này mọi ô đều khớp kỳ vọng, χ² = 0 và p = 1. Dữ liệu chưa cho thấy liên hệ, nhưng cũng chưa chứng minh hai biến độc lập trong tổng thể."
         }
       ]
     },

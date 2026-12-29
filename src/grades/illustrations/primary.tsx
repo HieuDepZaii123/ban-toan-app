@@ -378,6 +378,103 @@ export const primary: Scenes = {
   "5/giam-gia": ["Áo có giá 180 nghìn, nhãn khuyến mãi ghi giảm 15%.", ()=><>
     {picture("shirt",105,87,141)}{label(260,53,"180 nghìn")}{badge(261,100,111,"−15%",true,23)}</>],
   "5/ti-le-chi": ["Khoản đã chi 72 nghìn là một phần của 240 nghìn.", ()=>portion(72,240,"240 nghìn","Chi 72 nghìn","Còn lại")],
+  "1/so-0": ["Khay có sáu cái bánh, cả sáu cái đều bị gạch vì đã ăn hết.", ()=><>
+    {box(34,34,292,86,"#146055","#a36534",10)}
+    {repeat(6,i=><>{dot(68+45*i,77,17,gold,rust)}{line(54+45*i,91,82+45*i,63,rust,3.5)}</>)}
+    {label(180,148,"Còn ? cái",rust)}</>],
+  "1/tach-gop": ["Bảy quả trứng: năm quả ở trong tô, phần còn lại ở trên đĩa chưa biết.", ()=><>
+    {badge(180,24,96,"7 quả",true)}{arrow(150,46,110,64)}{arrow(210,46,250,64)}
+    {repeat(5,i=><ellipse cx={48+25*i} cy={92} rx={10} ry={14} fill={gold} stroke={rust} strokeWidth="2"/>)}
+    {path("M28 104 H168 Q160 142 98 142 Q36 142 28 104Z",mint)}{label(98,160,"Tô: 5",teal,17)}
+    <ellipse cx={264} cy={112} rx={66} ry={18} fill={paper} stroke={teal} strokeWidth="2.5"/>{label(264,111,"?",rust,24)}{label(264,160,"Đĩa",teal,17)}</>],
+  "1/toan-them": ["Sáu chiếc thuyền ở bến, ba chiếc nữa đang vào.", ()=>{
+    const boat = (x: number, y: number, warm = false) => <>{path("M"+(x-15)+" "+y+" H"+(x+15)+" L"+(x+9)+" "+(y+11)+" H"+(x-9)+"Z",warm ? peach : mint,warm ? rust : teal)}
+      {path("M"+x+" "+(y-2)+" V"+(y-26)+" L"+(x+12)+" "+(y-6)+"Z",paper,warm ? rust : teal)}</>;
+    return <>{box(14,22,160,112,sky,blue,8)}{repeat(6,i=>boat(42+50*(i%3),70+46*Math.floor(i/3)))}
+      {arrow(228,82,186,82)}{repeat(3,i=>boat(252+38*i,86,true))}
+      {label(94,152,"Ở bến: 6",teal,17)}{label(288,152,"Thêm 3",rust,17)}</>;
+  }],
+  "1/toan-bot": ["Tám cái áo treo trên dây, ba cái bên phải được cất đi.", ()=><>
+    {line(12,40,348,40,ink,3)}{repeat(8,i=>picture("shirt",34+42*i,66,42))}
+    <rect x={225} y={30} width={123} height={72} rx={8} fill="none" stroke={rust} strokeWidth="2.5" strokeDasharray="6 5"/>
+    {label(286,124,"Cất 3 áo",rust)}{label(118,124,"Còn ? áo",teal)}</>],
+  "2/cong-tru-1000": ["Đàn 425 con gà, phần 118 con đã bán được tô màu, phần còn lại chưa biết.", ()=>portion(118,425,"425 con gà","Bán 118","Còn ?")],
+  "2/kg-lit": ["Bình có 15 lít nước và bốn ca, mỗi ca chứa 2 lít.", ()=><>
+    {path("M42 34 H118 V138 H42Z",paper)}{box(42,56,76,82,sky,blue)}{label(80,98,"15 l",blue,20)}{arrow(130,90,156,90)}
+    {repeat(4,i=><>{box(170+46*i,74,34,42,sky,blue,4)}{label(187+46*i,96,"2 l",blue,16)}</>)}
+    {label(256,142,"4 ca",teal)}</>],
+  "2/gio-phut": ["Hai đồng hồ: kim phút chỉ số 3 lúc bắt đầu và chỉ số 7 lúc kết thúc.", ()=>{
+    const face = (x: number, n: number) => <>{dot(x,76,64,paper,teal)}
+      {repeat(12,i=>label(x+50*Math.sin(i*Math.PI/6),76-50*Math.cos(i*Math.PI/6),i || 12,i===n ? rust : ink,14))}
+      {line(x,76,x+36*Math.sin(n*Math.PI/6),76-36*Math.cos(n*Math.PI/6),blue,4)}{dot(x,76,5,ink)}</>;
+    return <>{face(90,3)}{face(270,7)}{arrow(162,76,198,76)}{label(90,160,"Bắt đầu",teal,17)}{label(270,160,"Kết thúc",teal,17)}</>;
+  }],
+  "2/hinh-khoi": ["Ba khối trụ và hai khối cầu của tháp xếp thành hàng.", ()=><>
+    {repeat(3,i=><>{path("M"+(24+66*i)+" 58 V112 A25 8 0 0 0 "+(74+66*i)+" 112 V58",mint)}
+      <ellipse cx={49+66*i} cy={58} rx={25} ry={8} fill={sky} stroke={teal} strokeWidth="2.5"/></>)}
+    {repeat(2,i=>dot(254+62*i,88,27,gold,rust))}
+    {label(115,146,"3 khối trụ",teal)}{label(285,146,"2 khối cầu",rust)}</>],
+  "2/bieu-do-tranh": ["Hàng của tổ Một có bốn hình cây, chú thích mỗi hình cây là 5 cây.", ()=>{
+    const tree = (x: number, y: number) => <>{line(x,y+8,x,y+26,"#895126",6)}{dot(x,y,17,mint,teal)}</>;
+    return <>{box(16,28,328,72,paper,blue)}{label(62,64,"Tổ Một",ink,17)}{line(108,28,108,100,blue,2)}
+      {repeat(4,i=>tree(140+56*i,56))}{tree(122,130)}{label(196,136,"= 5 cây",rust)}</>;
+  }],
+  "2/nhieu-hon": ["Hai thanh so chiều cao: anh cao 132 cm, em thấp hơn anh 17 cm.", ()=><>
+    {label(38,58,"Anh",ink,17)}{box(70,42,264,32,mint)}{label(202,58,"132 cm",teal)}
+    {label(38,112,"Em",ink,17)}{box(70,96,230,32,peach,rust)}{label(185,112,"? cm",rust)}
+    {line(334,74,334,134,guide,1.8,true)}{label(302,150,"kém 17 cm",rust,16)}</>],
+  "3/bang-nhan-3-9": ["Tám hàng ghế, mỗi hàng có bảy ghế.", ()=><>
+    {repeat(56,i=>box(92+26*(i%7),14+17*Math.floor(i/7),18,12,i%7%2 ? sky : mint,teal,3))}
+    {label(46,80,"8 hàng",teal,17)}{label(179,164,"Mỗi hàng 7 ghế",rust,17)}</>],
+  "3/rut-ve-don-vi": ["Năm túi cam như nhau nặng 15 kg, cần tìm cân nặng của tám túi.", ()=><>
+    {repeat(5,i=>box(26+30*i,34,24,30,gold,rust,5))}{label(262,50,"= 15 kg",rust,20)}
+    {repeat(8,i=>box(26+30*i,100,24,30,mint,teal,5))}{label(306,116,"= ? kg",teal,20)}</>],
+  "4/quy-dong": ["Hai thanh dài bằng nhau: Bình đọc 2 trong 3 phần, Hoa đọc 3 trong 4 phần.", ()=><>
+    {label(38,52,"Bình",ink,17)}{repeat(3,i=>box(74+88*i,32,88,40,i<2 ? sky : paper,blue))}{label(162,20,"2/3 cuốn",blue,16)}
+    {label(38,112,"Hoa",ink,17)}{repeat(4,i=>box(74+66*i,92,66,40,i<3 ? gold : paper,rust))}{label(173,150,"3/4 = ?/12",rust)}</>],
+  "4/cong-tru-phan-so": ["Bể 60 lít chia thành 12 phần, 3 phần để tưới cây và 4 phần để lau nhà.", ()=><>
+    {span(30,330,53,"60 lít")}{repeat(12,i=>box(30+25*i,67,25,43,i<3 ? mint : i<7 ? gold : paper,teal))}
+    {label(68,134,"Tưới 1/4",teal,17)}{label(155,154,"Lau nhà 1/3",rust,17)}{label(268,134,"Còn lại",ink,17)}</>],
+  "4/nhan-hai-chu-so": ["Phép nhân 25 với 36 tách thành hai phần: 25 nhân 30 và 25 nhân 6.", ()=><>
+    {box(54,34,210,92,mint)}{box(264,34,62,92,gold,rust)}{label(159,80,"25 × 30",teal,22)}{label(295,80,"25 × 6",rust,16)}
+    {label(28,80,"25",ink,20)}{label(159,146,"30 bao",teal,17)}{label(295,146,"6 bao",rust,17)}</>],
+  "4/chia-hai-chu-so": ["Nhóm 375 học sinh lên các xe, mỗi xe chở nhiều nhất 45 bạn.", ()=><>
+    {badge(74,82,112,"375 bạn",true)}{arrow(138,82,174,82)}{picture("bus",250,70,130)}{label(250,146,"Nhiều nhất 45 bạn",teal,17)}</>],
+  "4/tinh-chat": ["Hai loại hộp bút: 25 hộp 7 chiếc và 25 hộp 3 chiếc.", ()=>pair(["25 hộp","7 chiếc / hộp","pencil"],["25 hộp","3 chiếc / hộp","pencil"],"+")],
+  "4/tong-hieu-4": ["Hai đoạn dây có tổng 90 cm, đoạn dài hơn đoạn ngắn 16 cm.", ()=><>
+    {label(40,48,"Dài",ink,17)}{box(72,32,166,32,mint)}{box(238,32,52,32,peach,rust)}{label(264,48,"16",rust,17)}
+    {label(40,102,"Ngắn",ink,17)}{box(72,86,166,32,mint)}{label(155,102,"? cm",teal)}
+    {path("M302 32 H312 V118 H302","none",ink,2)}{label(336,75,"90",ink,18)}{label(180,146,"Đơn vị: cm",guide,15)}</>],
+  "4/yen-ta-tan": ["Thanh tải trọng 5 tấn, xe và hàng đã chiếm 3 tấn 8 tạ.", ()=>portion(38,50,"Tối đa 5 tấn","3 tấn 8 tạ","Thêm ? tạ")],
+  "4/giay-the-ki": ["Trục thời gian gồm hai đoạn 1 phút và một đoạn 30 giây.", ()=><>
+    {span(24,336,52,"? giọt",rust)}{box(24,70,125,38,mint)}{box(149,70,125,38,mint)}{box(274,70,62,38,gold,rust)}
+    {label(86,89,"1 phút",teal,17)}{label(211,89,"1 phút",teal,17)}{label(305,89,"30 giây",rust,14)}{label(180,138,"Mỗi giây một giọt",ink,17)}</>],
+  "4/dien-tich-4": ["Bức tường dài 4 m, cao 3 m và một viên gạch vuông cạnh 2 dm.", ()=><>
+    {box(60,26,152,114,mint)}{label(136,156,"4 m",teal)}{label(34,83,"3 m",teal)}
+    {box(268,62,38,38,gold,rust)}{label(287,120,"2 dm",rust,17)}{label(287,42,"1 viên",ink,17)}</>],
+  "5/cong-tru-thap-phan": ["Ba lượt bơi hết 31,5 giây, 32,25 giây và 30,75 giây, dấu phẩy viết thẳng cột.", ()=><>
+    {["Lượt 1","Lượt 2","Lượt 3"].map((s,i)=><g key={s}>{label(80,34+36*i,s,ink,17)}
+      <text x={226} y={34+36*i} dy="0.35em" fill={teal} fontSize={22} fontWeight={600} textAnchor="end">{["31","32","30"][i]}</text>
+      <text x={226} y={34+36*i} dy="0.35em" fill={teal} fontSize={22} fontWeight={600}>{[",5",",25",",75"][i]}</text></g>)}
+    {line(170,126,290,126,ink,2.5)}{label(80,148,"Tổng",rust,17)}{label(230,148,"? giây",rust,20)}</>],
+  "5/chia-thap-phan": ["Cuộn dây dài 10,5 m, mỗi đoạn cắt dài 0,75 m.", ()=><>
+    {span(24,336,52,"10,5 m")}{box(24,70,312,30,mint)}{repeat(3,i=><>{box(24+22.3*i,70,22.3,30,gold,rust)}</>)}
+    {line(35,102,60,124,rust,1.8)}{label(104,140,"Mỗi đoạn 0,75 m",rust,17)}{label(262,140,"? đoạn",teal)}</>],
+  "5/tong-ti": ["Xi măng 2 phần, cát 5 phần bằng nhau, tổng khối lượng 35 kg.", ()=><>
+    {label(52,48,"Xi măng",ink,16)}{repeat(2,i=>box(96+40*i,32,40,32,sky,blue))}
+    {label(52,104,"Cát",ink,16)}{repeat(5,i=>box(96+40*i,88,40,32,gold,rust))}{label(196,138,"? kg",rust)}
+    {path("M306 32 H314 V120 H306","none",ink,2)}{label(336,76,"35",ink)}{label(336,96,"kg",ink,16)}</>],
+  "5/hieu-ti": ["Bao đỗ 1 phần, bao gạo 4 phần bằng nhau, chênh nhau 24 kg.", ()=><>
+    {label(40,48,"Đỗ",ink,17)}{box(78,32,60,32,sky,blue)}{span(138,318,50,"Hơn 24 kg",rust)}
+    {label(40,104,"Gạo",ink,17)}{repeat(4,i=>box(78+60*i,88,60,32,gold,rust))}{label(198,142,"? kg",rust)}</>],
+  "5/chuyen-dong-2": ["Lan và Mai cách nhau 1 800 m, đi lại gần nhau.", ()=><>
+    {span(40,320,44,"1 800 m")}{line(40,92,320,92,guide,2,true)}{dot(40,92,8,teal)}{dot(320,92,8,rust)}
+    {arrow(54,92,130,92,teal,3.5)}{arrow(306,92,240,92,rust,3.5)}
+    {label(66,122,"Lan",teal)}{label(84,146,"65 m/phút",teal,16)}{label(296,122,"Mai",rust)}{label(278,146,"55 m/phút",rust,16)}</>],
+  "5/lai-lo": ["Hai thanh so sánh giá vốn 800 nghìn đồng và tiền bán 1 000 nghìn đồng.", ()=><>
+    {label(42,50,"Vốn",ink,17)}{box(78,34,200,32,sky,blue)}{label(178,50,"800 nghìn",blue,17)}
+    {label(42,106,"Bán",ink,17)}{box(78,90,200,32,sky,blue)}{box(278,90,50,32,gold,rust)}{label(178,106,"1 000 nghìn",blue,17)}
+    {label(290,144,"Lãi ? %",rust)}</>],
 };
 
 export const rightAngle = () => splitAngle(37,90);

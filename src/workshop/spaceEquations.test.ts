@@ -78,3 +78,21 @@ test("draws the figure and highlights an answer", () => {
   fireEvent.click(screen.getByRole("button", { name: "Mặt cầu" }));
   expect(screen.getByText("= cắt nhau")).toBeInTheDocument();
 });
+
+test("extremum with M on a plane or a line", () => {
+  const defs = "A(1; 2; -1)\nB(3; 1; -2)\nC(2; -2; 1)\n(P): x - y + 2z = 0\nd: x = 1 + t, y = 2 - t, z = 2t";
+  expect(solve(defs, "min(MA + MB, (P))")).toBe("√10, tại M(13/5; 1; −4/5)");
+  expect(solve(defs, "max(|MA - MB|, (P))")).toBe("√6, tại M(7; −1; −4)");
+  expect(solve(defs, "min(MA^2 + MB^2, (P))")).toBe("61/12, tại M(29/12; 13/12; −2/3)");
+  expect(solve(defs, "min(|MA + MB + MC|, (P))")).toBe("√6/6, tại M(35/18; 7/18; −7/9)");
+  expect(solve(defs, "min(MA² + 2MB², d)")).toBe("163/9, tại M(7/9; 20/9; −4/9)");
+  const p = parseDefs(defs).defs;
+  expect(ask(p, "min(MA^2 - MB^2, (P))")).toContain("Tổng các hệ số bằng 0");
+  expect(ask(p, "max(MA + MB, (P))")).toContain("không có giá trị lớn nhất");
+  expect(ask(p, "min(MA + MX, (P))")).toContain("Chưa có điểm X");
+});
+
+test("extremum with A and B on opposite sides needs no reflection", () => {
+  const defs = "A(0; 0; 2)\nB(2; 0; -2)\n(P): z = 0";
+  expect(solve(defs, "min(MA + MB, (P))")).toBe("2√5, tại M(1; 0; 0)");
+});

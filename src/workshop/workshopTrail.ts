@@ -75,14 +75,38 @@ export const trail = {
     hint:["Dùng định lý Pythagore.","Use the Pythagorean theorem."],
     solution:["Cạnh huyền dài √(6² + 8²) = 10 cm.","The hypotenuse is √(6² + 8²) = 10 cm."],answer:10
   },
+  "tam-giac-vuong":{
+    tags:"hệ thức lượng đường cao hình chiếu tỉ số lượng giác sin cos tan cot góc nhọn altitude projection trig ratio acute angle",
+    prompt:["Tam giác ABC vuông tại A có đường cao AH, BH = 4 và CH = 9. Tính AH.","Right triangle ABC has its right angle at A and altitude AH, with BH = 4 and CH = 9. Find AH."],
+    hint:["Đường cao ứng với cạnh huyền: AH² = BH · CH.","For the altitude to the hypotenuse, AH² = BH · CH."],
+    solution:["AH² = 4 · 9 = 36 nên AH = 6.","AH² = 4 · 9 = 36, so AH = 6."],answer:6
+  },
+  "ta-let":{
+    tags:"talet ta-lét thales song song tỉ lệ đồng dạng tỉ số đồng dạng parallel proportional similar triangles ratio",
+    prompt:["D thuộc AB, E thuộc AC, DE ∥ BC. Biết AD = 4, DB = 2, AE = 6. Tính EC.","D lies on AB, E on AC, and DE ∥ BC. Given AD = 4, DB = 2, AE = 6, find EC."],
+    hint:["Định lí Ta-lét: AD/DB = AE/EC.","Thales' theorem: AD/DB = AE/EC."],
+    solution:["EC = AE · DB / AD = 6 · 2 / 4 = 3.","EC = AE · DB / AD = 6 · 2 / 4 = 3."],answer:3
+  },
+  "da-giac-deu":{
+    tags:"đa giác đều lục giác ngũ giác góc trong bán kính nội tiếp ngoại tiếp regular polygon hexagon pentagon interior angle inradius circumradius",
+    prompt:["Mỗi góc trong của ngũ giác đều bằng bao nhiêu độ?","How many degrees is each interior angle of a regular pentagon?"],
+    hint:["Tổng các góc trong của n-giác là (n − 2) · 180°.","An n-gon's interior angles add up to (n − 2) · 180°."],
+    solution:["(5 − 2) · 180° / 5 = 108°.","(5 − 2) · 180° / 5 = 108°."],answer:108
+  },
   "day-cung":{
     tags:"đường tròn bán kính dây cung chord arc circle radius",
     prompt:["Đường tròn bán kính 5 cm có một dây cách tâm 3 cm. Dây dài bao nhiêu cm?","A chord lies 3 cm from the center of a circle of radius 5 cm. Find its length in cm."],
     hint:["Đường vuông góc từ tâm chia đôi dây.","The perpendicular from the center bisects the chord."],
     solution:["Nửa dây dài √(5² − 3²) = 4 cm nên dây dài 8 cm.","Half the chord is √(5² − 3²) = 4 cm, so the chord is 8 cm long."],answer:8
   },
+  "goc-duong-tron":{
+    tags:"góc nội tiếp góc ở tâm cung bị chắn tiếp tuyến tứ giác nội tiếp cát tuyến inscribed angle central angle arc tangent cyclic quadrilateral secant",
+    prompt:["Góc nội tiếp chắn cung có số đo 110°. Góc đó bằng bao nhiêu độ?","An inscribed angle subtends an arc of 110°. How many degrees is the angle?"],
+    hint:["Góc nội tiếp bằng nửa số đo cung bị chắn.","An inscribed angle is half its arc."],
+    solution:["110° / 2 = 55°.","110° / 2 = 55°."],answer:55
+  },
   "tu-giac":{
-    tags:"hình thoi đường chéo diện tích rhombus diagonals area",
+    tags:"hình thoi hình thang vuông đường chéo diện tích rhombus trapezoid diagonals area",
     prompt:["Hình thoi có hai đường chéo dài 6 và 10 cm. Diện tích bằng bao nhiêu cm²?","A rhombus has diagonals of 6 and 10 cm. Find its area in cm²."],
     hint:["Hai đường chéo vuông góc và chia đôi nhau.","The diagonals bisect each other at right angles."],
     solution:["Bốn tam giác vuông có tổng diện tích 4 × 3 × 5 / 2 = 30 cm².","The four right triangles have total area 4 × 3 × 5 / 2 = 30 cm²."],answer:30
@@ -122,6 +146,12 @@ export const trail = {
     prompt:["Cho A(1; 2), B(4; 3), C(2; −1). Tính tích vô hướng của vectơ AB và vectơ CB.","Given A(1; 2), B(4; 3), C(2; −1), find the dot product of AB and CB."],
     hint:["AB = (3; 1), CB = (2; 4); nhân tọa độ tương ứng rồi cộng.","AB = (3; 1), CB = (2; 4); multiply matching coordinates and add."],
     solution:["3·2 + 1·4 = 10.","3·2 + 1·4 = 10."],answer:10
+  },
+  "de-bai":{
+    tags:"đề bài chứng minh tự vẽ hình trung điểm song song vuông góc thẳng hàng hình bình hành proof from a problem draw",
+    prompt:["Cho tam giác ABC, M là trung điểm AB, N là trung điểm AC, BC = 10. MN dài bao nhiêu?","In triangle ABC, M and N are the midpoints of AB and AC, BC = 10. How long is MN?"],
+    hint:["MN là đường trung bình của tam giác ABC.","MN is a midsegment of triangle ABC."],
+    solution:["MN = BC/2 = 5.","MN = BC/2 = 5."],answer:5
   },
   "tich-phan":{
     tags:"tích phân diện tích hình phẳng thể tích khối tròn xoay nguyên hàm integral area volume revolution",

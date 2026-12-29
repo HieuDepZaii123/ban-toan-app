@@ -1,5 +1,5 @@
 /**
- * Kế hoạch ôn lỗi sai (Premium): câu sai trong đề thi thử quay lại theo lịch giãn cách.
+ * Kế hoạch ôn lỗi sai (Plus): câu sai trong đề thi thử quay lại theo lịch giãn cách.
  * Mỗi câu nằm trong một hộp; trả lời đúng thì sang hộp sau và hẹn xa hơn (1, 3, 7, 14 ngày),
  * sai thì về hộp đầu, hẹn ngày mai. Đúng ở hộp cuối là thuộc bài, câu rời kế hoạch.
  * Chỉ là hàm thuần và localStorage, để test được không cần trình duyệt.

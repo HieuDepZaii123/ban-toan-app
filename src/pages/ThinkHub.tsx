@@ -39,6 +39,32 @@ export function ThinkHub() {
         </ul>
       </section>
       <section className="stream">
+        <h2>{t(lang, "Hiểu thay vì thuộc", "Understand instead of memorise")}</h2>
+        <div className="study-list">
+          <A className="study-card" href="/nang-luc">
+            <span>
+              <strong>{t(lang, "Tám năng lực tư duy toán học", "Eight mathematical thinking skills")}</strong>
+              <small className="lecture-note">{t(lang, "Logic, phản biện, trừu tượng, khái quát hóa, phản ví dụ, chứng minh, mô hình hóa và so sánh cách giải, mỗi năng lực có bài theo lớp.", "Logic, critical and abstract thinking, generalising, counterexamples, proof, modelling and comparing methods, each with practice by grade.")}</small>
+            </span>
+            <span aria-hidden="true">→</span>
+          </A>
+          <A className="study-card" href="/vi-sao">
+            <span>
+              <strong>{t(lang, "Vì sao công thức đúng", "Why formulas are true")}</strong>
+              <small className="lecture-note">{t(lang, "Tự dựng lại công thức từng bước, thử bằng số, rồi giải thích bằng lời của mình.", "Rebuild a formula step by step, test it with numbers, then explain it in your own words.")}</small>
+            </span>
+            <span aria-hidden="true">→</span>
+          </A>
+          <A className="study-card" href="/khong-may-tinh">
+            <span>
+              <strong>{t(lang, "Vòng không máy tính", "No-calculator round")}</strong>
+              <small className="lecture-note">{t(lang, "Đoán cỡ đáp số trước, tính nhẩm bằng một ý hay, và soát số máy tính hiện ra.", "Guess the size first, compute with a good idea, and check what a calculator shows.")}</small>
+            </span>
+            <span aria-hidden="true">→</span>
+          </A>
+        </div>
+      </section>
+      <section className="stream">
         <h2>{t(lang, "Theo lớp", "By grade")}</h2>
         <div className="study-list">
           {Array.from({ length: 12 }, (_, i) => i + 1).map((grade) => (

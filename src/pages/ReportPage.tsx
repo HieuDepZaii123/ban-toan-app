@@ -39,7 +39,7 @@ export function ReportPage() {
       <p className="pay-note">
         <A href="/phu-huynh">{t(lang, "Chế độ phụ huynh là gì?", "What is parent mode?")}</A>
         {" · "}
-        <A href="/nang-cap">Premium</A>
+        <A href="/nang-cap">Plus</A>
       </p>
     </PageFrame>
   );

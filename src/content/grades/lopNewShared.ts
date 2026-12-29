@@ -37,3 +37,18 @@ export function themBai(book: GradeBook, chapterId: string, lesson: GradeLesson,
       chapter.id === chapterId ? { ...chapter, title, titleEn, lessons: [...chapter.lessons, lesson] } : chapter),
   };
 }
+
+/** Chèn một bài ngay trước hoặc ngay sau bài đã có, giữ nguyên tên chương. */
+export function chenBai(book: GradeBook, lesson: GradeLesson, where: { before: string } | { after: string }): GradeBook {
+  const anchor = "before" in where ? where.before : where.after;
+  if (!book.chapters.some((chapter) => chapter.lessons.some((item) => item.id === anchor))) throw new Error(`Lớp ${book.grade} không có bài ${anchor}`);
+  return {
+    ...book,
+    chapters: book.chapters.map((chapter) => {
+      const at = chapter.lessons.findIndex((item) => item.id === anchor);
+      if (at < 0) return chapter;
+      const cut = "before" in where ? at : at + 1;
+      return { ...chapter, lessons: [...chapter.lessons.slice(0, cut), lesson, ...chapter.lessons.slice(cut)] };
+    }),
+  };
+}

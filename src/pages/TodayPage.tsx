@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { cards } from "../content/cards.ts";
+import { PUZZLES, puzzleIndexOn } from "../curious/puzzles.ts";
 import { DAILY_GOAL, useDaily } from "../lib/daily.ts";
 import { loadMisses } from "../lib/missBook.ts";
 import { A } from "../lib/route.tsx";
@@ -60,6 +61,7 @@ export function TodayPage() {
   const days = daysUntil(plan.exam);
   const goalDone = Math.min(daily.count, DAILY_GOAL);
   const [examThisWeek] = useState(readExamThisWeek);
+  const [puzzle] = useState(() => PUZZLES[puzzleIndexOn(Date.now())] ?? PUZZLES[0]!);
   const lessonDone = topic ? Object.keys(right).some((key) => key.startsWith(`${topic.id}:`)) : false;
   const steps = loopSteps({ lessonDone, goalDone, goal: DAILY_GOAL, misses, examThisWeek });
   const left = steps.filter((state) => state !== "done").length;
@@ -211,10 +213,17 @@ export function TodayPage() {
         </li>
       </ol>
 
+      <section className="today-card today-plan today-curious" aria-labelledby="today-curious">
+        <h2 id="today-curious">{t(lang, "Câu đố hôm nay", "Today's puzzle")}</h2>
+        <p>{lang === "en" ? puzzle.title.en : puzzle.title.vi}: {lang === "en" ? puzzle.ask.en : puzzle.ask.vi}</p>
+        <A className="practice-link" href="/to-mo">{t(lang, "Thử giải ở Góc tò mò", "Try it in the curiosity corner")} →</A>
+      </section>
+
       <section className="today-more" aria-labelledby="today-more">
         <h2 id="today-more">{t(lang, "Muốn đi xa hơn", "Going further")}</h2>
         <ul>
           <li><A href="/xuong-hinh">{t(lang, "Xưởng hình: dựng hình và kiểm chứng bằng Lean", "Workshop: build figures and check them with Lean")}</A></li>
+          <li><A href="/sang-tao">{t(lang, "Xưởng sáng tạo: vẽ bằng toán và tự ra câu đố gửi bạn bè", "Creative studio: draw with maths and make puzzles for friends")}</A></li>
           <li><A href="/khoa-hoc">{t(lang, "Khoa học: toán trong vật lý, dữ liệu và tài chính", "Science: maths in physics, data and finance")}</A></li>
           <li><A href="/lop-hoc">{t(lang, "Giao bài cho lớp qua đường dẫn, không cần tài khoản", "Assign work to your class by link, no accounts")}</A></li>
           <li><A href="/soan-tai-lieu">{t(lang, "Soạn phiếu học cho lớp của bạn", "Make worksheets for your class")}</A></li>

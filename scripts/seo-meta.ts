@@ -1,5 +1,5 @@
 export const SITE_TITLE = "Bàn Toán — Toán lớp 1–12, chuyên đề và lời giải";
-export const SITE_DESCRIPTION = "Không học thuộc công thức toán học, hãy hiểu nó. Toán lớp 1–12 với bài học có ví dụ, hình tương tác, bài luyện và lời giải từng bước.";
+export const SITE_DESCRIPTION = "Không chỉ giải được bài toán, mà còn hiểu được Toán học. Toán lớp 1–12 với bài học có ví dụ, hình tương tác, bài luyện và lời giải từng bước.";
 
 export const PRODUCTION_SITE_URL = "https://ban-toan.vercel.app";
 
@@ -41,7 +41,8 @@ export function renderSeoHead({
   article?: boolean;
 }): string {
   const canonical = siteUrl ? new URL(path, siteUrl).href : "";
-  const imageUrl = siteUrl ? new URL("/icon-512.png", siteUrl).href : "";
+  // A 1200×630 card, the size Zalo, Facebook and Messenger show as a large preview.
+  const imageUrl = siteUrl ? new URL("/og-cover.png", siteUrl).href : "";
   // build-seo replaces these defaults with reciprocal links for translated routes.
   const hreflang = siteUrl
     ? [`<link rel="alternate" hreflang="vi" href="${escapeHtml(canonical)}" />`,
@@ -63,10 +64,10 @@ export function renderSeoHead({
     `<meta property="og:description" content="${escapeHtml(description)}" />`,
     canonical ? `<meta property="og:url" content="${escapeHtml(canonical)}" />` : "",
     imageUrl ? `<meta property="og:image" content="${escapeHtml(imageUrl)}" />` : "",
-    imageUrl ? '<meta property="og:image:alt" content="Logo Bàn Toán — biểu tượng compa" />' : "",
-    canonical ? '<meta property="og:image:width" content="512" />' : "",
-    canonical ? '<meta property="og:image:height" content="512" />' : "",
-    `<meta name="twitter:card" content="summary" />`,
+    imageUrl ? '<meta property="og:image:alt" content="Bàn Toán: Không chỉ giải được bài toán, mà còn hiểu được Toán học. Toán lớp 1–12." />' : "",
+    canonical ? '<meta property="og:image:width" content="1200" />' : "",
+    canonical ? '<meta property="og:image:height" content="630" />' : "",
+    `<meta name="twitter:card" content="${imageUrl ? "summary_large_image" : "summary"}" />`,
     imageUrl ? `<meta name="twitter:image" content="${escapeHtml(imageUrl)}" />` : "",
     `<meta name="twitter:title" content="${escapeHtml(title)}" />`,
     `<meta name="twitter:description" content="${escapeHtml(description)}" />`,

@@ -2,7 +2,7 @@ import { isRecord } from "./isRecord.ts";
 import { isStudySnapshot, studySnapshotForBackup } from "./store.ts";
 
 /**
- * Portable backup of this browser's Bàn Toán study data. Premium credentials are deliberately
+ * Portable backup of this browser's Bàn Toán study data. Plus credentials are deliberately
  * excluded: a backup is a plain, unencrypted file a learner may copy between devices or keep.
  */
 export type BackupFile = {
@@ -64,6 +64,7 @@ const rules: Record<string, (raw: string) => boolean> = {
   "ban-toan-drill-at": numeric,
   "ban-toan-drill-id": () => true,
   "ban-toan-misses": list,
+  "ban-toan-learn-v1": record,
   "ban-toan-discover": record,
   "ban-toan-geo-quiz": record,
   "ban-toan-soan-v1": record,
@@ -220,7 +221,7 @@ export async function readBackupFile(file: Blob): Promise<ParseBackupResult> {
 export class RollbackError extends Error {}
 
 /**
- * Replace saved study data with the snapshot while leaving Premium keys, foreign site data and
+ * Replace saved study data with the snapshot while leaving plan keys, foreign site data and
  * browser-managed storage untouched. A quota error rolls back every key touched so far.
  */
 export function restoreBackup(

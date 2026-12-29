@@ -1,46 +1,72 @@
 import { useId, useState } from "react";
-import type { Application } from "../content/applications/types.ts";
+import type { Application, ExerciseSet } from "../content/applications/types.ts";
 import { parseNumericAnswer } from "../lib/parseNumericAnswer.ts";
 import { uiText as t, useInterfaceLanguage } from "./interfaceLanguage.ts";
 import { MathText } from "./MathText.tsx";
 import "./conceptPractice.css";
 
-export function ConceptPractice({ exercise, name }: { exercise?: Application; name: string }) {
-  return exercise ? <Practice key={exercise.vi[0]} exercise={exercise} name={name} /> : null;
+type Attempt = { raw: string; checked: boolean; help: "hint" | "solution" | null };
+const blank: Attempt = { raw: "", checked: false, help: null };
+
+function grade(exercise: Application, attempt: Attempt) {
+  if (!attempt.checked) return null;
+  const value = parseNumericAnswer(attempt.raw);
+  if (value === null) return "invalid";
+  // Accept recurring decimals to six places, without accepting zero for a small probability.
+  const tolerance = exercise.choices ? 0 : Math.min(1e-6, Math.abs(exercise.answer) * 1e-4);
+  return Math.abs(value - exercise.answer) <= tolerance ? "correct" : "wrong";
 }
 
-function Practice({ exercise, name }: { exercise: Application; name: string }) {
+export function ConceptPractice({ exercises, name }: { exercises?: ExerciseSet; name: string }) {
+  return exercises ? <Practice key={exercises[0].vi[0]} exercises={exercises} name={name} /> : null;
+}
+
+function Practice({ exercises, name }: { exercises: ExerciseSet; name: string }) {
   const ui = useInterfaceLanguage();
   const lang = ui === "vi" ? "vi" : "en";
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(0);
+  const [attempts, setAttempts] = useState(() => exercises.map(() => blank));
+  const exercise = exercises[active]!;
   const [question, hint, solution] = exercise[lang];
   const choices = exercise.choices?.[lang];
-  const [open, setOpen] = useState(false);
-  const [raw, setRaw] = useState("");
-  const [checked, setChecked] = useState(false);
-  const [help, setHelp] = useState<"hint" | "solution" | null>(null);
+  const { raw, checked, help } = attempts[active]!;
+  const results = exercises.map((item, index) => grade(item, attempts[index]!));
+  const solved = results.filter(result => result === "correct").length;
+  const correct = results[active] === "correct";
   const id = useId();
-  const value = parseNumericAnswer(raw);
-  // Accept recurring decimals to six places, without accepting zero for a small probability.
-  const tolerance = choices ? 0 : Math.min(1e-6, Math.abs(exercise.answer) * 1e-4);
-  const correct = checked && value !== null && Math.abs(value - exercise.answer) <= tolerance;
   const label = t(ui, "Bài tập vận dụng", "Apply it");
+
+  function update(change: Partial<Attempt>) {
+    setAttempts(previous => previous.map((state, i) => i === active ? { ...state, ...change } : state));
+  }
+
   function edit(next: string) {
-    setRaw(next);
-    setChecked(false);
-    if (help === "solution") setHelp(null);
+    update({ raw: next, checked: false, help: help === "solution" ? null : help });
   }
 
   return <div className="concept-practice">
     <button type="button" className="concept-toggle" aria-expanded={open} aria-label={label + " · " + name}
-      onClick={() => setOpen(!open)}>
+      aria-describedby={id + "-score"} onClick={() => setOpen(!open)}>
       <span aria-hidden="true">{open ? "−" : "+"}</span> {label}
-      {correct && <span aria-hidden="true">✓</span>}
+      <span className="concept-score" id={id + "-score"} data-complete={solved === exercises.length}>
+        <span className="sr-only">{t(ui, "Đã làm đúng", "Solved")} </span>
+        {solved === exercises.length && "✓ "}{solved}/{exercises.length}
+      </span>
     </button>
     {open && <form className="concept-task" aria-labelledby={id} onSubmit={event => {
       event.preventDefault();
-      setChecked(true);
+      update({ checked: true });
     }}>
-      <p id={id} lang={lang}><MathText text={question} /></p>
+      <div className="concept-picker" role="group" aria-label={t(ui, "Chọn bài tập", "Choose an exercise")}>
+        {exercises.map((_, i) => (
+          <button type="button" key={i} aria-pressed={active === i} onClick={() => setActive(i)}>
+            {t(ui, `Bài ${i + 1}`, `Exercise ${i + 1}`)}
+            {results[i] === "correct" && <span role="img" aria-label={t(ui, "Đã làm đúng", "Solved")}> ✓</span>}
+          </button>
+        ))}
+      </div>
+      <p id={id} lang={lang} aria-live="polite"><MathText text={question} /></p>
       {choices ? (
         <div role="radiogroup" aria-labelledby={id} lang={lang} className="concept-choices">
           {choices.map((choice, index) => (
@@ -58,18 +84,18 @@ function Practice({ exercise, name }: { exercise: Application; name: string }) {
       )}
       <div className="concept-actions">
         <button type="submit">{t(ui, "Kiểm tra", "Check")}</button>
-        <button type="button" aria-expanded={help === "hint"} onClick={() => setHelp(help === "hint" ? null : "hint")}>
+        <button type="button" aria-expanded={help === "hint"} onClick={() => update({ help: help === "hint" ? null : "hint" })}>
           {t(ui, "Gợi ý", "Hint")}
         </button>
-        <button type="button" aria-expanded={help === "solution"} onClick={() => setHelp(help === "solution" ? null : "solution")}>
+        <button type="button" aria-expanded={help === "solution"} onClick={() => update({ help: help === "solution" ? null : "solution" })}>
           {help === "solution" ? t(ui, "Ẩn lời giải", "Hide solution") : t(ui, "Lời giải", "Solution")}
         </button>
-        {(checked || help === "solution") && <button type="button" onClick={() => { edit(""); setHelp(null); }}>
+        {(checked || help === "solution") && <button type="button" onClick={() => update(blank)}>
           {t(ui, "Làm lại", "Reset")}
         </button>}
       </div>
       <p role="status" id={id + "-feedback"} className={correct ? "concept-right" : "concept-error"}>
-        {checked && (correct ? t(ui, "Chính xác!", "Correct!") : value !== null
+        {checked && (correct ? t(ui, "Chính xác!", "Correct!") : results[active] === "wrong"
           ? t(ui, "Chưa đúng. Thử lại nhé.", "Not quite. Try again.")
           : choices ? t(ui, "Hãy chọn một đáp án.", "Choose an answer.")
           : t(ui, "Nhập một số hoặc phân số có mẫu khác 0, chẳng hạn 3/4.", "Enter a number or a fraction with a nonzero denominator, such as 3/4."))}

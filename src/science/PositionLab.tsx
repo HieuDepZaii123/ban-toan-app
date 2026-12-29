@@ -18,7 +18,9 @@ export function PositionLab({ lang }: { lang: Lang }) {
 
   const run = scenario(inputs);
   const { sized, liq } = run;
-  const rows = ladder(inputs);
+  const rows = ladder(inputs).map(row => ({ ...row, selected: row[inputs.mode] }));
+  const ladderPrice = (item: typeof liq) => !item.affordable ? tr("Thiếu vốn", "No funds")
+    : item.instant ? tr("Ngay", "At once") : item.price === null ? "—" : num(item.price);
   const other = inputs.mode === "isolated" ? "cross" : "isolated";
   const isolated = scenario({ ...inputs, mode: "isolated" }).liq;
   const cross = scenario({ ...inputs, mode: "cross" }).liq;
@@ -164,15 +166,15 @@ export function PositionLab({ lang }: { lang: Lang }) {
               <th scope="col">{tr("Ký quỹ", "Margin")}</th>
               <th scope="col">{tr("Thanh lý isolated", "Isolated liquidation")}</th>
               <th scope="col">{tr("Thanh lý cross", "Cross liquidation")}</th>
-              <th scope="col">{tr("Cắt lỗ an toàn?", "Stop safe?")}</th>
+              <th scope="col">{tr("Cắt lỗ an toàn?", "Stop safe?")} ({inputs.mode})</th>
             </tr></thead>
-            <tbody>{rows.map(({ leverage, isolated: iso, cross: crs }) => (
+            <tbody>{rows.map(({ leverage, isolated: iso, cross: crs, selected }) => (
               <tr key={leverage} aria-current={leverage === inputs.leverage ? "true" : undefined}>
                 <th scope="row">{leverage}×</th>
-                <td>{num(iso.initial)}{!iso.affordable && " ✕"}</td>
-                <td>{iso.instant ? tr("Ngay", "At once") : num(iso.price!)}</td>
-                <td>{crs.instant ? tr("Ngay", "At once") : crs.price === null ? "—" : num(crs.price)}</td>
-                <td>{!iso.affordable ? tr("Thiếu vốn", "No funds") : iso.stopSafe ? "✓" : tr("Không", "No")}</td>
+                <td>{num(selected.initial)}{!selected.affordable && " ✕"}</td>
+                <td>{ladderPrice(iso)}</td>
+                <td>{ladderPrice(crs)}</td>
+                <td>{!selected.affordable ? tr("Thiếu vốn", "No funds") : selected.stopSafe ? "✓" : tr("Không", "No")}</td>
               </tr>))}</tbody>
           </table>
         </div>

@@ -3,6 +3,8 @@
  * xếp thành chương 2 đến 4 bài theo mạch chương trình 2018.
  */
 import { lop12 as source } from "./lop12.ts";
+import { noiBai } from "./lopMoi1_5.ts";
+import { matCauThucTe12, nguyenHamThucTe12 } from "./lopMoi10_12.ts";
 import type { GradeBook, GradeChapter, GradeLesson } from "./types.ts";
 import * as m0 from "./lop12extra.ts";
 import * as m1 from "./lop12extra2.ts";
@@ -139,7 +141,7 @@ const plan: [id: string, title: string | null, titleEn: string | null, lessons: 
   ["oxyz-thuc-te", "Cực trị tổng bình phương và Oxyz trong thực tế", "Sums of squares and Oxyz in real situations", ["vdc-cuc-tri-binh-phuong", "ung-dung-oxyz-thuc-te"]],
   ["tk-12", null, null, ["khoang-12", "lech-chuan", "hoc-may-12", "trung-vi-nhom"]],
   ["tk-12-nc", "So sánh, biến đổi mẫu số liệu và ứng dụng", "Comparing and transforming samples, with applications", ["phuong-sai-ngan", "so-sanh-hai-mau", "bien-doi-mau", "ung-dung-tk-12"]],
-  ["kiem-dinh", null, null, ["z-test", "t-test", "f-test"]],
+  ["kiem-dinh", "Kiểm định giả thuyết (mở rộng, ngoài chương trình)", "Hypothesis testing (extension, beyond the curriculum)", ["z-test", "t-test", "f-test"]],
   ["xs-12", null, null, ["co-dieu-kien", "toan-phan", "bayes", "hoc-may-tiep-12"]],
   ["xs-12-nc", "Sơ đồ cây, quy tắc nhân và biến cố độc lập", "Tree diagrams, the multiplication rule and independent events", ["cay-xac-suat", "cong-thuc-nhan", "doc-lap-12"]],
   ["xs-12-ud", "Bayes trên sơ đồ cây và ứng dụng", "Bayes on a tree diagram, with applications", ["bayes-cay", "ung-dung-xs-12"]],
@@ -158,4 +160,7 @@ for (const id of pool.keys()) {
   if (!placed.has(id)) throw new Error("Bài lớp 12 chưa được xếp vào chương: " + id);
 }
 
-export const lop12: GradeBook = { ...source, chapters };
+export const lop12: GradeBook = noiBai({ ...source, chapters }, [
+  ["ky-thuat-tp", nguyenHamThucTe12, ["Kĩ thuật tính tích phân, chuyển động và tốc độ thay đổi", "Integration techniques, motion and rates of change"]],
+  ["mat-cau-nc", matCauThucTe12, ["Hai mặt cầu, tiếp diện và mặt cầu trong thực tế", "Two spheres, tangent planes and spheres in real life"]],
+]);

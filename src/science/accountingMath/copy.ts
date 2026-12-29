@@ -1,0 +1,28 @@
+export type Pair = readonly [string, string];
+/** Lesson items: [title, body] each as [vi, en]. All amounts are hypothetical, in million VND unless stated. */
+export const lessons: readonly (readonly [Pair, Pair])[] = [
+  [["Sổ cái phải cân và lỗi chuyển vị", "A ledger must balance, and transposition errors"],
+   ["Mỗi bút toán có tổng Nợ bằng tổng Có, nên tổng Nợ trừ tổng Có của cả sổ phải bằng 0. Nếu lệch, hãy chia chênh lệch cho 9: ghi nhầm 54 thành 45 lệch 9, 721 thành 271 lệch 450. Chênh lệch của lỗi đảo hai chữ số luôn chia hết cho 9, vì 10a + b − (10b + a) = 9(a − b). Chia hết cho 9 là gợi ý, không phải chứng minh nguyên nhân. Sổ cân vẫn có thể sai, ví dụ ghi nhầm tài khoản.",
+    "Every entry has equal debits and credits, so total debits minus total credits across the ledger must be 0. If not, divide the gap by 9: recording 54 as 45 is off by 9, 721 as 271 by 450. A swapped-digit error always differs by a multiple of 9 because 10a + b − (10b + a) = 9(a − b). Divisibility by 9 is a hint, not proof of the cause. A ledger can balance and still be wrong, for example when posted to the wrong account."]],
+  [["Khấu hao đường thẳng", "Straight-line depreciation"],
+   ["Máy giá 120, giá trị thanh lý 20, dùng 5 năm: mỗi năm khấu hao (120 − 20)/5 = 20. Giá trị còn lại giảm đều 120, 100, 80, 60, 40, 20. Khấu hao phân bổ chi phí qua các năm dùng, không phải khoản chi tiền.",
+    "A machine costs 120, salvage 20, life 5 years: each year (120 − 20)/5 = 20. Book value steps down 120, 100, 80, 60, 40, 20. Depreciation spreads cost over the years of use; it is not a cash payment."]],
+  [["Khấu hao số dư giảm dần kép", "Double-declining balance"],
+   ["Cùng máy trên, tỷ lệ 2/5 = 40% trên giá trị còn lại đầu năm: 48, 28,8, 17,28. Năm 4 chỉ được trích 5,92 vì giá trị còn lại không được xuống dưới giá trị thanh lý 20, năm 5 là 0. Tổng vẫn là 100. Phương pháp này dồn chi phí về những năm đầu.",
+    "Same machine, 2/5 = 40% of opening book value: 48, 28.8, 17.28. Year 4 is limited to 5.92 because book value cannot fall below the salvage value of 20, and year 5 is 0. The total is still 100. The method front-loads the expense."]],
+  [["Giá vốn hàng tồn kho: FIFO và bình quân", "Inventory costing: FIFO and average"],
+   ["Mua 3 lô, mỗi lô 100 đơn vị giá 10, 12 và 14. Bán 150 đơn vị. FIFO xuất lô cũ trước: giá vốn 100 × 10 + 50 × 12 = 1.600, tồn cuối 2.000. Bình quân gia quyền: giá trung bình 12, giá vốn 1.800, tồn cuối 1.800. Tổng hàng sẵn sàng bán 3.600 chia đúng cho hai phần ở mỗi phương pháp. Khi giá tăng, FIFO cho giá vốn thấp hơn và lợi nhuận cao hơn. Phương pháp nào được phép phụ thuộc chuẩn mực áp dụng.",
+    "Three purchases of 100 units at 10, 12 and 14. Sell 150 units. FIFO takes the oldest first: cost of goods sold 100 × 10 + 50 × 12 = 1,600, ending inventory 2,000. Weighted average uses a cost of 12: COGS 1,800, ending 1,800. Goods available (3,600) split exactly under each method. When prices rise, FIFO gives lower COGS and higher profit. Which methods are allowed depends on the standards you apply."]],
+  [["Bút toán điều chỉnh", "Adjusting entries"],
+   ["Trả trước bảo hiểm 24 cho 12 tháng. Sau 5 tháng, chi phí đã dùng là 24 × 5/12 = 10 và còn 14 là tài sản trả trước. Lãi dồn tích: vay 100, lãi 9%/năm, 30 ngày: 100 × 0,09 × 30/365 ≈ 0,74. Bút toán điều chỉnh làm lợi nhuận đúng kỳ dù chưa có dòng tiền.",
+    "Insurance of 24 prepaid for 12 months. After 5 months the expense used is 24 × 5/12 = 10 and 14 remains a prepaid asset. Accrued interest: 100 borrowed at 9% a year for 30 days is 100 × 0.09 × 30/365 ≈ 0.74. Adjusting entries put profit in the right period before any cash moves."]],
+  [["Tỷ số thanh khoản", "Liquidity ratios"],
+   ["Tài sản ngắn hạn 300, hàng tồn kho 120, nợ ngắn hạn 150. Tỷ số thanh toán hiện hành = 300/150 = 2,0. Tỷ số nhanh = (300 − 120)/150 = 1,2. Loại hàng tồn kho vì nó khó đổi thành tiền ngay. Không có ngưỡng đúng cho mọi ngành: so với trung bình ngành và với chính doanh nghiệp qua các kỳ.",
+    "Current assets 300, inventory 120, current liabilities 150. Current ratio = 300/150 = 2.0. Quick ratio = (300 − 120)/150 = 1.2. Inventory is excluded because it is hard to turn into cash quickly. No threshold fits every industry: compare with the sector and with the firm over time."]],
+  [["DuPont: tách ROE thành ba nhân tố", "DuPont: splitting ROE into three factors"],
+   ["Lợi nhuận ròng 60, doanh thu 600, tài sản 400, vốn chủ 200. Biên lợi nhuận = 10%, vòng quay tài sản = 1,5, đòn bẩy vốn = 2. ROE = 10% × 1,5 × 2 = 30%, đúng bằng 60/200. Ba nhân tố nhân lại vì các mẫu số triệt tiêu: (NI/Rev)(Rev/A)(A/E) = NI/E. Cùng ROE 30% có thể đến từ biên cao hoặc từ nợ nhiều, hai tình huống rủi ro khác nhau.",
+    "Net income 60, revenue 600, assets 400, equity 200. Net margin = 10%, asset turnover = 1.5, equity multiplier = 2. ROE = 10% × 1.5 × 2 = 30%, exactly 60/200. The factors multiply because denominators cancel: (NI/Rev)(Rev/A)(A/E) = NI/E. The same 30% ROE can come from high margin or from heavy debt, two very different risks."]],
+  [["Ước tính và làm tròn", "Estimates and rounding"],
+   ["Dự phòng nợ khó đòi 3% trên khoản phải thu 200 là 6, một ước tính chứ không phải số đo. Làm tròn cũng gây lệch: chia 100 thành ba phần 33,33 rồi cộng chỉ được 99,99. Quy ước tốt là làm tròn ở bước cuối và ghi chênh lệch làm tròn vào một dòng riêng.",
+    "An allowance for doubtful debts of 3% on receivables of 200 is 6, an estimate rather than a measurement. Rounding also leaves gaps: splitting 100 into three parts of 33.33 adds up to 99.99. Good practice is to round at the last step and post the rounding difference to its own line."]],
+];

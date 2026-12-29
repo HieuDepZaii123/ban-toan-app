@@ -10,7 +10,9 @@ import { EXAM_KEY } from "../parent/report.ts";
 import { thptById } from "../thpt/bank.ts";
 import {
   buildPaper,
+  cleanFocus,
   emptyAnswers,
+  FOCUS_TOPICS,
   EXAM_MINUTES_2025,
   scorePaper,
   shortRight,
@@ -20,16 +22,19 @@ import {
   type Paper,
   type PaperScore,
 } from "../thpt/exam2025.ts";
-import { addPaper, loadReview, saveReview, schedule } from "../thpt/review.ts";
+import { addPaper, loadReview, saveReview, schedule, weakTopics } from "../thpt/review.ts";
+import { ExamPrint } from "./ExamPrint.tsx";
 import { MathText } from "../ui/MathText.tsx";
 import { PageFrame } from "../ui/PageFrame.tsx";
 import { useLang } from "../ui/useLang.ts";
+import { track } from "../lib/usage.ts";
 
 const KEY = EXAM_KEY;
 const HISTORY = 30;
 const LIMIT_MS = EXAM_MINUTES_2025 * 60_000;
 
-type Sitting = { seed: number; startedAt: number; answers: Answers };
+/** `focus` lists the weak topics a focus paper aims at; an ordinary paper has none. */
+type Sitting = { seed: number; startedAt: number; answers: Answers; focus?: string[] };
 type Finished = Sitting & { finishedAt: number };
 type HistoryRow = { at: number; total: number; mcq: number; tf: number; short: number };
 type Saved = { active: Sitting | null; last: Finished | null; history: HistoryRow[] };
@@ -48,7 +53,8 @@ function readAnswers(value: unknown): Answers {
 
 function readSitting(value: unknown): Sitting | null {
   if (!isRecord(value) || typeof value.seed !== "number" || typeof value.startedAt !== "number") return null;
-  return { seed: value.seed >>> 0, startedAt: value.startedAt, answers: readAnswers(value.answers) };
+  const focus = cleanFocus(value.focus);
+  return { seed: value.seed >>> 0, startedAt: value.startedAt, answers: readAnswers(value.answers), ...(focus.length ? { focus } : {}) };
 }
 
 function load(): Saved {
@@ -95,21 +101,28 @@ export function ExamPage() {
     document.title = t(lang, "Đề thi thử THPT 2025 · Bàn Toán", "2025 THPT mock exam · Bàn Toán");
   }, [lang]);
 
+  // Seed of the paper laid out for printing, Plus only; null when the page shows the online paper.
+  const [printSeed, setPrintSeed] = useState<number | null>(null);
+  const [printSet, setPrintSet] = useState<number[]>([]);
   const freeLeft = saved.history.length === 0 && saved.last === null;
   const canStart = premium.kind === "active" || freeLeft;
 
-  function start() {
+  // Weak topics come from every scored paper (the review plan keeps the running totals).
+  const [weak] = useState(() => weakTopics(loadReview(), FOCUS_TOPICS));
+
+  function start(focus: string[] = []) {
+    track({ event: "feature", feature: "exam", tier: premium.kind === "active" ? premium.tier : "free" });
     const buf = new Uint32Array(1);
     crypto.getRandomValues(buf);
-    update({ ...saved, active: { seed: buf[0] ?? Date.now(), startedAt: Date.now(), answers: emptyAnswers() } });
+    update({ ...saved, active: { seed: buf[0] ?? Date.now(), startedAt: Date.now(), answers: emptyAnswers(), ...(focus.length ? { focus } : {}) } });
     window.scrollTo(0, 0);
   }
 
   function finish(sitting: Sitting) {
-    const paper = buildPaper(sitting.seed);
+    const paper = buildPaper(sitting.seed, sitting.focus);
     const score = scorePaper(paper, sitting.answers, thptTopicName);
     const finishedAt = Math.min(Date.now(), sitting.startedAt + LIMIT_MS);
-    // Missed questions go into the review plan (kept for everyone; reviewing them is Premium).
+    // Missed questions go into the review plan (kept for everyone; reviewing them is Plus).
     saveReview(addPaper(loadReview(), paper, sitting.answers, score.losses, Date.now()));
     update({
       active: null,
@@ -119,13 +132,37 @@ export function ExamPage() {
     window.scrollTo(0, 0);
   }
 
+  function printNew() {
+    const buf = new Uint32Array(1);
+    crypto.getRandomValues(buf);
+    setPrintSet([]);
+    setPrintSeed(buf[0] ?? Date.now());
+    track({ event: "feature", feature: "exam-print", tier: premium.kind === "active" ? premium.tier : "free" });
+    window.scrollTo(0, 0);
+  }
+
+  /** Teacher: bốn mã đề khác nhau trong một lần in, cho cả lớp. */
+  function printClassSet() {
+    const buf = new Uint32Array(4);
+    crypto.getRandomValues(buf);
+    const seeds = [...new Set(Array.from(buf))];
+    setPrintSet(seeds);
+    setPrintSeed(seeds[0] ?? Date.now());
+    track({ event: "feature", feature: "exam-print", tier: "teacher" });
+    window.scrollTo(0, 0);
+  }
+
+  if (printSeed !== null && premium.kind === "active" && !saved.active) {
+    return <ExamPrint seed={printSeed} seeds={premium.tier === "teacher" ? printSet : []} onAnother={printSet.length > 1 ? printClassSet : printNew} onClose={() => { setPrintSeed(null); setPrintSet([]); }} />;
+  }
+
   if (saved.active) {
-    return <SittingView sitting={saved.active} onChange={(answers) => saved.active && update({ ...saved, active: { ...saved.active, answers } })} onFinish={finish} onStart={start} />;
+    return <SittingView sitting={saved.active} onChange={(answers) => saved.active && update({ ...saved, active: { ...saved.active, answers } })} onFinish={finish} onStart={() => start()} />;
   }
 
   return (
     <PageFrame
-      kicker={t(lang, "Premium · Luyện THPT", "Premium · THPT practice")}
+      kicker={t(lang, "Plus · Luyện THPT", "Plus · THPT practice")}
       title={t(lang, "Đề thi thử THPT 2025", "2025 THPT mock exam")}
       lead={t(
         lang,
@@ -150,19 +187,21 @@ export function ExamPage() {
         </ul>
         {canStart ? (
           <p>
-            <button type="button" className="pay-btn" onClick={start}>
+            <button type="button" className="pay-btn" onClick={() => start()}>
               {saved.last ? t(lang, "Làm đề mới", "Start a new paper") : t(lang, "Bắt đầu làm bài (90 phút)", "Start the paper (90 minutes)")}
             </button>
             {premium.kind !== "active" ? <small className="exam-free"> {t(lang, "Đề đầu tiên miễn phí.", "Your first paper is free.")}</small> : null}
           </p>
-        ) : (
+        ) : null}
+        {canStart ? null : (
           <p className="pay-card">
             <b>{t(lang, "Bạn đã dùng đề miễn phí.", "You have used your free paper.")}</b>
-            <span>{premium.kind === "checking" ? t(lang, " Đang kiểm mã Premium…", " Checking your Premium key…") : t(lang, " Premium mở thêm đề, không giới hạn. Bảng điểm đề đã làm vẫn xem được.", " Premium opens further papers, without a cap. The score table of a paper you sat stays visible.")}</span>
+            <span>{premium.kind === "checking" ? t(lang, " Đang kiểm mã gói…", " Checking your plan key…") : t(lang, " Plus mở thêm đề, không giới hạn. Bảng điểm đề đã làm vẫn xem được.", " Plus opens further papers, without a cap. The score table of a paper you sat stays visible.")}</span>
             {" "}
-            <A href="/nang-cap">{t(lang, "Xem Premium", "See Premium")}</A>
+            <A href="/nang-cap">{t(lang, "Xem Plus", "See Plus")}</A>
           </p>
         )}
+        {weak.length > 0 ? <FocusStart weak={weak.map((item) => item.topic)} premium={premium.kind === "active"} checking={premium.kind === "checking"} onStart={start} /> : null}
       </section>
       {saved.history.length > 0 ? (
         <section className="exam-history" aria-labelledby="exam-hist">
@@ -192,6 +231,21 @@ export function ExamPage() {
         </section>
       ) : null}
       {premium.kind === "active" && saved.history.length >= 2 ? <ScoreTrend history={saved.history} /> : null}
+      <section className="exam-print-offer" aria-labelledby="exam-print-title">
+        <h2 id="exam-print-title">{t(lang, "In đề ra giấy", "Print a paper")}</h2>
+        <p>{t(lang, "Một đề mới cùng cấu trúc, trình bày để làm bằng bút như ngày thi, kèm đáp án và lời giải in ở trang riêng. In thẳng hoặc lưu PDF.", "A new paper in the same format, laid out for pen and paper like exam day, with the answer key and solutions on separate pages. Print it or save a PDF.")}</p>
+        {premium.kind === "active" ? (
+          <p>
+            <button type="button" className="text-btn" onClick={printNew}>{t(lang, "Tạo đề để in", "Make a paper to print")}</button>
+            {premium.tier === "teacher" ? <>{" "}<button type="button" className="text-btn" onClick={printClassSet}>{t(lang, "In 4 mã đề cho cả lớp", "Print 4 paper versions for a class")}</button></> : null}
+          </p>
+        ) : (
+          <p className="exam-free">
+            {premium.kind === "checking" ? t(lang, "Đang kiểm mã gói…", "Checking your plan key…") : t(lang, "In đề là Plus.", "Printing papers is Plus.")}{" "}
+            <A href="/nang-cap">{t(lang, "Xem Plus", "See Plus")}</A>
+          </p>
+        )}
+      </section>
     </PageFrame>
   );
 }
@@ -258,9 +312,38 @@ function ScoreTrend({ history }: { history: HistoryRow[] }) {
   );
 }
 
+function topicList(ids: readonly string[], lang: "vi" | "en"): string {
+  return ids.map((id) => thptTopicName(id)[lang]).join(", ");
+}
+
+/** Plus: a paper in the real format whose questions lean on the topics that cost the learner most points. */
+function FocusStart({ weak, premium, checking, onStart }: { weak: string[]; premium: boolean; checking: boolean; onStart: (focus: string[]) => void }) {
+  const lang = useLang();
+  return (
+    <div className="exam-focus">
+      <h3>{t(lang, "Đề tập trung chủ đề yếu", "Weak-topic focus paper")}</h3>
+      <p>
+        {t(lang,
+          `Vẫn đủ ba phần, 90 phút và cách chấm như đề thật, nhưng nhiều câu hơn ở các chủ đề bạn mất điểm nhiều nhất: ${topicList(weak, "vi")}.`,
+          `The same three parts, 90 minutes and scoring as the real paper, with more questions from the topics that cost you the most points: ${topicList(weak, "en")}.`)}
+      </p>
+      {premium ? (
+        <p>
+          <button type="button" className="pay-btn" onClick={() => onStart(weak)}>{t(lang, "Làm đề tập trung", "Start a focus paper")}</button>
+        </p>
+      ) : (
+        <p className="exam-free">
+          {checking ? t(lang, "Đang kiểm mã gói…", "Checking your plan key…") : t(lang, "Đề tập trung là Plus.", "Focus papers are Plus.")}{" "}
+          <A href="/nang-cap">{t(lang, "Xem Plus", "See Plus")}</A>
+        </p>
+      )}
+    </div>
+  );
+}
+
 function SittingView({ sitting, onChange, onFinish, onStart }: { sitting: Sitting; onChange: (answers: Answers) => void; onFinish: (sitting: Sitting) => void; onStart: () => void }) {
   const lang = useLang();
-  const paper = useMemo(() => buildPaper(sitting.seed), [sitting.seed]);
+  const paper = useMemo(() => buildPaper(sitting.seed, sitting.focus), [sitting.seed, sitting.focus]);
   const [now, setNow] = useState(() => Date.now());
   const left = sitting.startedAt + LIMIT_MS - now;
   useEffect(() => {
@@ -478,7 +561,7 @@ function ReviewLink() {
 function Result({ finished }: { finished: Finished }) {
   const lang = useLang();
   const premium = usePremium();
-  const paper: Paper = useMemo(() => buildPaper(finished.seed), [finished.seed]);
+  const paper: Paper = useMemo(() => buildPaper(finished.seed, finished.focus), [finished.seed, finished.focus]);
   const score: PaperScore = useMemo(() => scorePaper(paper, finished.answers, thptTopicName), [paper, finished.answers]);
   const { answers } = finished;
   const parent = useParentMode();
@@ -487,6 +570,7 @@ function Result({ finished }: { finished: Finished }) {
   return (
     <section className="exam-result" aria-labelledby="exam-score">
       <h2 id="exam-score">{t(lang, `Điểm lần gần nhất: ${decimalComma(score.total, lang)}/10`, `Last score: ${decimalComma(score.total, lang)}/10`)}</h2>
+      {finished.focus?.length ? <p className="exam-focus-tag">{t(lang, "Đề tập trung: ", "Focus paper: ")}{topicList(finished.focus, lang)}</p> : null}
       <p>
         {t(lang,
           `Phần I ${decimalComma(score.mcq, lang)}/3 (${score.mcqRight}/12 câu) · Phần II ${decimalComma(score.tf, lang)}/4 (${score.tfStatementsRight}/16 ý) · Phần III ${decimalComma(score.short, lang)}/3 (${score.shortRight}/6 câu) · ${minutes} phút`,
@@ -506,8 +590,8 @@ function Result({ finished }: { finished: Finished }) {
       {premium.kind !== "active" ? (
         <aside className="pay-card exam-premium-card">
           <b>{t(lang, "Làm thêm đề và ôn câu vừa sai", "Further papers and the questions you just missed")}</b>
-          <span>{t(lang, " Bảng điểm đề này xem được ngay. Premium mở đề tiếp theo và lịch ôn câu sai.", " This paper's score table is already visible. Premium opens the next paper and the review schedule.")}</span>{" "}
-          <A href="/nang-cap">{t(lang, "Xem Premium", "See Premium")}</A>
+          <span>{t(lang, " Bảng điểm đề này xem được ngay. Plus mở đề tiếp theo và lịch ôn câu sai.", " This paper's score table is already visible. Plus opens the next paper and the review schedule.")}</span>{" "}
+          <A href="/nang-cap">{t(lang, "Xem Plus", "See Plus")}</A>
         </aside>
       ) : null}
       <details className="exam-review">

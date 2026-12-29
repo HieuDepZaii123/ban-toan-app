@@ -72,11 +72,11 @@ export function pgStore(client: SqlClient): PayStore {
         await client.query(
           `INSERT INTO orders (
             order_id, request_id, email, plan, method, amount, transfer_code, status, created_at, expires_at,
-            crypto_chain, crypto_asset, crypto_units, crypto_rate, crypto_suffix, crypto_source, ref_code, ref_bps, license_hash
-          ) VALUES ($1, $2, $3, $4, $5, $6, $7, 'pending', $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18)`,
+            crypto_chain, crypto_asset, crypto_units, crypto_rate, crypto_suffix, crypto_source, ref_code, ref_bps, license_hash, tier
+          ) VALUES ($1, $2, $3, $4, $5, $6, $7, 'pending', $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19)`,
           [
             row.orderId, row.requestId, row.email, row.plan, row.method, row.amount, row.transferCode, row.createdAt, row.expiresAt,
-            row.cryptoChain, row.cryptoAsset, row.cryptoUnits, row.cryptoRate, row.cryptoSuffix, row.cryptoSource, row.refCode, row.refBps, row.licenseHash,
+            row.cryptoChain, row.cryptoAsset, row.cryptoUnits, row.cryptoRate, row.cryptoSuffix, row.cryptoSource, row.refCode, row.refBps, row.licenseHash, row.tier,
           ],
         );
       } catch (error) {

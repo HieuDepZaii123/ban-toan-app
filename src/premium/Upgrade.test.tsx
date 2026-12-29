@@ -56,18 +56,36 @@ describe("Upgrade", () => {
     expect(await screen.findByText(/399\.000 đ for 365 days/)).toBeInTheDocument();
     const pay = screen.getByRole("button", { name: "Create the payment" });
     await user.click(screen.getByRole("radio", { name: /One year/ }));
-    await user.type(screen.getByRole("textbox", { name: "Email for the Premium license" }), "hs@example.com");
+    await user.type(screen.getByRole("textbox", { name: "Email for the Plus license" }), "hs@example.com");
     expect(pay).toBeDisabled();
 
+    await user.click(screen.getByRole("radio", { name: /I am 18 or older/ }));
     await user.click(screen.getByRole("checkbox", { name: /I have read the policy/ }));
     await user.click(pay);
 
     expect(await screen.findByText(/Waiting for payment/)).toBeInTheDocument();
-    expect(server.sent("POST /api/premium/create")[0]).toMatchObject({ email: "hs@example.com", plan: "year", method: "wallet" });
+    expect(server.sent("POST /api/premium/create")[0]).toMatchObject({ buyer: "adult", email: "hs@example.com", plan: "year", method: "wallet" });
     expect(server.fetch.mock.calls.find(([url]) => url === "/api/premium/create")?.[1])
       .toMatchObject({ credentials: "same-origin", cache: "no-store", redirect: "error" });
     expect(window.location.search).toBe("?orderId=ord_1");
     expect(screen.getByRole("link", { name: "Open MoMo" })).toHaveAttribute("href", "https://pay.example/ord_1");
+  });
+
+  test("asks a buyer under 16 to hand over to a parent", async () => {
+    const user = userEvent.setup();
+    const server = fakeServer({ "GET /api/premium/plans": () => plans() });
+    renderAt("/nang-cap", <Upgrade />);
+    const pay = await screen.findByRole("button", { name: "Create the payment" });
+    await user.type(screen.getByRole("textbox", { name: "Email for the Plus license" }), "hs@example.com");
+    await user.click(screen.getByRole("checkbox", { name: /I have read the policy/ }));
+    expect(pay).toBeDisabled();
+    await user.click(screen.getByRole("radio", { name: "I am under 16" }));
+    expect(screen.getByText(/Hand the device to a parent/)).toBeInTheDocument();
+    expect(pay).toBeDisabled();
+    expect(screen.getByRole("radio", { name: /Crypto/ })).toBeDisabled();
+    await user.click(screen.getByRole("radio", { name: /I am 16 or 17/ }));
+    expect(pay).toBeEnabled();
+    expect(server.sent("POST /api/premium/create")).toHaveLength(0);
   });
 
   test("keeps the license key on this device once the order is paid", async () => {
@@ -79,7 +97,7 @@ describe("Upgrade", () => {
     });
     renderAt("/nang-cap?orderId=ord_1", <Upgrade />);
 
-    expect(await screen.findByText("Paid. Premium is on.")).toBeInTheDocument();
+    expect(await screen.findByText("Paid. Plus is on.")).toBeInTheDocument();
     expect(screen.getByText("bt_abcdefghijklmnop")).toBeInTheDocument();
     expect(localStorage.getItem(LICENSE_KEY)).toBe("bt_abcdefghijklmnop");
   });
@@ -107,7 +125,7 @@ describe("Upgrade", () => {
     expect(localStorage.getItem(LICENSE_KEY)).toBeNull();
   });
 
-  test("an order for another ID does not activate Premium", async () => {
+  test("an order for another ID does not activate Plus", async () => {
     const server = fakeServer({
       "GET /api/premium/plans": () => plans(),
       "GET /api/premium/status": () => order("paid", { orderId: "ord_2", licenseKey: "bt_abcdefghijklmnop" }),
@@ -148,6 +166,7 @@ describe("Upgrade", () => {
     renderAt("/nang-cap", <Upgrade />);
 
     expect(await screen.findByRole("status")).toHaveTextContent("Payments are being set up");
+    await user.click(screen.getByRole("radio", { name: /I am 18 or older/ }));
     await user.click(screen.getByRole("checkbox", { name: /I have read the policy/ }));
     expect(screen.getByRole("button", { name: "Create the payment" })).toBeDisabled();
     expect(screen.getByRole("radio", { name: /MoMo wallet/ })).toBeDisabled();
@@ -162,7 +181,8 @@ describe("Upgrade", () => {
     renderAt("/nang-cap", <Upgrade />);
 
     await screen.findByText(/399\.000 đ for 365 days/);
-    await user.type(screen.getByRole("textbox", { name: "Email for the Premium license" }), "hs@example.com");
+    await user.type(screen.getByRole("textbox", { name: "Email for the Plus license" }), "hs@example.com");
+    await user.click(screen.getByRole("radio", { name: /I am 18 or older/ }));
     await user.click(screen.getByRole("checkbox", { name: /I have read the policy/ }));
     await user.click(screen.getByRole("button", { name: "Create the payment" }));
 
@@ -178,13 +198,13 @@ describe("Upgrade", () => {
     expect(screen.getByRole("button", { name: "Create the payment" })).toBeDisabled();
   });
 
-  test("puts graduation-exam revision first, inside Premium", async () => {
+  test("puts graduation-exam revision first, inside Plus", async () => {
     fakeServer({ "GET /api/premium/plans": () => plans() });
     renderAt("/nang-cap", <Upgrade />);
 
     const headings = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
     expect(headings[0]).toBe("Revise for the graduation exam");
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Upgrade to Premium");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Upgrade Bàn Toán");
     expect(screen.getByRole("link", { name: "Mock exams in the graduation-exam format" })).toHaveAttribute("href", "/thi-thu");
     expect(screen.getByText(/not official Ministry papers/)).toBeInTheDocument();
     await screen.findByRole("button", { name: "Create the payment" });
@@ -200,6 +220,8 @@ describe("Upgrade", () => {
     }
     expect(screen.getByText("Photo of a problem")).toBeInTheDocument();
     expect(screen.getByText("Full worked solutions")).toBeInTheDocument();
+    expect(screen.getByText("Print mock papers")).toBeInTheDocument();
+    expect(screen.getAllByText("Weak-topic focus papers").length).toBeGreaterThan(0);
   });
 
   test("rejects a malformed license key without asking the server", async () => {

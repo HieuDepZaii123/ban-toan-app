@@ -1,0 +1,41 @@
+/* Thư viện đề thi: danh sách đề theo lớp và chủ đề, đề làm trên máy và bản in. */
+.de-card { margin-top: 20px; }
+.de-card h2 { margin: 0 0 10px; font-size: 1.1rem; }
+.de-grid { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.de-tile { display: grid; gap: 2px; min-height: 64px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--ink); background: var(--sheet); }
+.de-tile span { color: var(--muted); font-size: 0.85rem; }
+.de-list { margin: 0; padding-left: 1.2rem; display: grid; gap: 6px; }
+.de-list small { color: var(--muted); }
+.de-best { color: var(--ok); }
+.de-note { color: var(--muted); font-size: 0.9rem; margin: 12px 0 0; }
+.de-head p { margin: 0 0 6px; }
+.de-structure { color: var(--muted); font-size: 0.92rem; }
+.de-tools { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin: 12px 0 16px; }
+.de-tools a[aria-current="page"] { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+.de-progress { color: var(--muted); font-variant-numeric: tabular-nums; }
+.de-questions { padding-left: 1.6rem; }
+.de-choices { display: grid; gap: 6px; border: 0; padding: 0; margin: 0; }
+.de-choices label { display: flex; gap: 6px; align-items: baseline; min-height: 36px; }
+.de-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.de-solution { margin-top: 10px; }
+.de-steps { margin: 6px 0; padding-left: 1.3rem; display: grid; gap: 4px; }
+.de-why { color: var(--muted); }
+.de-self { display: flex; flex-wrap: wrap; gap: 6px 14px; border: 1px dashed var(--line); border-radius: 10px; padding: 8px 12px; margin: 8px 0 0; }
+.de-self legend { font-weight: 600; padding: 0 4px; }
+.de-self label { display: flex; gap: 6px; align-items: center; min-height: 36px; }
+.de-source { font-size: 0.9rem; }
+.de-submit { margin-top: 24px; }
+.de-key-only, .de-print-only { display: none; }
+.de-paper-lines { min-height: 0; margin: 0; }
+
+@media print {
+  .bar, .kicker, .de-tools, .de-progress, .de-submit, .de-result, .de-solution, .de-source, .bottom-nav, .skip { display: none !important; }
+  .de-print-only { display: block; }
+  .de-with-key .de-key-only { display: block; }
+  .de-with-key .de-key-only .de-solution { display: block !important; }
+  .de-paper-lines { display: block; min-height: 9rem; border-bottom: 1px dotted #999; }
+  .exam-q { break-inside: avoid; }
+  .exam-q.is-right, .exam-q.is-wrong { color: #000; }
+}
+.de-questions .exam-q.is-right { border-left: 3px solid var(--ok); padding-left: 10px; }
+.de-questions .exam-q.is-wrong { border-left: 3px dashed var(--clay); padding-left: 10px; }
