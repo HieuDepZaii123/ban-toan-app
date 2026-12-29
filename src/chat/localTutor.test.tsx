@@ -39,3 +39,17 @@ test.each(["ask", "practice"])("gives the helpline on the device when a student 
     expect(network).not.toHaveBeenCalled();
   } finally { vi.unstubAllGlobals(); }
 });
+
+test("names the cause of a wrong attempt on the device, with no request", async () => {
+  setLang("vi");
+  const user = userEvent.setup();
+  const network = vi.fn().mockRejectedValue(new Error("offline"));
+  vi.stubGlobal("fetch", network);
+  try {
+    renderAt("/", <ChatPanel onClose={() => undefined} />);
+    await user.type(screen.getByRole("textbox", { name: "Câu hỏi toán" }), "Khai triển (2a - b)^2. Em làm (2a - b)^2 = 4a^2 - b^2. Em sai ở đâu?");
+    await user.click(screen.getByRole("button", { name: "Gửi" }));
+    expect(await screen.findByText(/Áp quy tắc ra ngoài chỗ nó đúng/, {}, { timeout: 8000 })).toBeVisible();
+    expect(network).not.toHaveBeenCalled();
+  } finally { vi.unstubAllGlobals(); }
+}, 15000);
