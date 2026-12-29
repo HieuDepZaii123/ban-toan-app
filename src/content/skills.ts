@@ -3,7 +3,8 @@
  * Ids come from content that already exists, so they stay stable while text is edited:
  * - a dạng in a topic sheet: `<topic id>/<slug of the dạng name>`, e.g. `quadratic/tim-dinh-parabol`
  * - a dạng in a grade book: `lop<grade>/dang/<slug of its name>`
- * - a grade lesson: `lop<grade>/<lesson id>`, e.g. `lop8/binh-phuong-tong`
+ * - a grade lesson: its lesson id alone, e.g. `binh-phuong-tong`, the same id the knowledge map
+ *   (src/learn/conceptMap.ts in PR #249) uses; lesson ids are unique across grades
  * Load this from scripts or the server; it imports all content.
  */
 import { allDang } from "./dang/index.ts";
@@ -23,7 +24,7 @@ export function slug(text: string): string {
 
 export const topicSkillId = (topicId: string, dangName: string) => `${topicId}/${slug(dangName)}`;
 export const gradeDangSkillId = (grade: number, name: string) => `lop${grade}/dang/${slug(name)}`;
-export const lessonSkillId = (grade: number, lessonId: string) => `lop${grade}/${lessonId}`;
+export const lessonSkillId = (_grade: number, lessonId: string) => lessonId;
 
 let cache: Skill[] | undefined;
 

@@ -28,7 +28,7 @@ type Family = {
 
 export const FAMILIES: Family[] = [
   {
-    id: "linear", skill: "lop8/pt-bac-nhat",
+    id: "linear", skill: "pt-bac-nhat",
     make: (seed) => {
       const r = rng(seed); const a = r.int(2, 9), x = r.int(-6, 12), b = r.int(1, 30), c = a * x + b; const who = r.pick(NAMES);
       return {
@@ -66,7 +66,7 @@ export const FAMILIES: Family[] = [
     },
   },
   {
-    id: "vieta-sum", skill: "lop9/viete",
+    id: "vieta-sum", skill: "viete",
     make: (seed) => {
       const r = rng(seed); const p = r.int(1, 9), q = r.int(p + 1, 13), s = p + q, m = p * q;
       return {
@@ -104,7 +104,7 @@ export const FAMILIES: Family[] = [
     },
   },
   {
-    id: "percent", skill: "lop6/ti-so-phan-tram",
+    id: "percent", skill: "ti-so-phan-tram",
     make: (seed) => {
       const r = rng(seed); const price = r.int(4, 40) * 10, pct = r.pick([10, 15, 20, 25, 30, 40]), off = (price * pct) / 100;
       return {
@@ -141,7 +141,7 @@ export const FAMILIES: Family[] = [
     },
   },
   {
-    id: "rectangle", skill: "lop3/dien-tich-3",
+    id: "rectangle", skill: "dien-tich-3",
     make: (seed) => {
       const r = rng(seed); const a = r.int(4, 20), b = r.int(2, a - 1);
       return {
@@ -160,7 +160,7 @@ export const FAMILIES: Family[] = [
     },
   },
   {
-    id: "triangle-angle", skill: "lop7/tong-goc",
+    id: "triangle-angle", skill: "tong-goc",
     make: (seed) => {
       const r = rng(seed); const A = r.int(30, 80), B = r.int(20, 150 - A);
       return {
@@ -215,7 +215,7 @@ export const FAMILIES: Family[] = [
     },
   },
   {
-    id: "power-product", skill: "lop7/luy-thua-huu-ti",
+    id: "power-product", skill: "luy-thua-huu-ti",
     make: (seed) => {
       const r = rng(seed); const base = r.pick([2, 3, 5, 7, 10]), m = r.int(2, 6), n = r.int(2, 6);
       return {
@@ -234,7 +234,7 @@ export const FAMILIES: Family[] = [
     },
   },
   {
-    id: "square-sum", skill: "lop8/binh-phuong-tong",
+    id: "square-sum", skill: "binh-phuong-tong",
     make: (seed) => {
       const r = rng(seed); const a = r.int(2, 12);
       return {
@@ -290,7 +290,7 @@ export const FAMILIES: Family[] = [
     },
   },
   {
-    id: "sqrt-equation", skill: "lop10/quy-ve-bac-hai",
+    id: "sqrt-equation", skill: "quy-ve-bac-hai",
     make: (seed) => {
       const r = rng(seed); const x = r.int(3, 9), neg = r.int(1, x - 2), a = x * neg, k = x - neg; const kx = k === 1 ? "x" : `${k}x`;
       // x² = kx + a has roots x and -neg; only x satisfies √(kx + a) = x.

@@ -97,7 +97,8 @@ hỏi lại khi chưa chắc. Sổ lỗi (`/so-loi`) hiện «Có thể do…» 
 
 ## Một kỹ năng, nhiều cách ra đề (`src/content/skills.ts`, `src/lib/skillCues.ts`)
 
-Mã kỹ năng dùng chung: `<chủ đề>/<tên dạng>`, `lop<lớp>/dang/<tên dạng>`, `lop<lớp>/<bài>`, lấy từ nội dung có sẵn.
+Mã kỹ năng dùng chung: `<chủ đề>/<tên dạng>`, `lop<lớp>/dang/<tên dạng>`, và mã bài học để nguyên (như bản đồ kiến thức),
+lấy từ nội dung có sẵn.
 Gia sư nhận dạng bài theo cấu trúc (hình dạng phương trình, đại lượng trong bài toán đố) chứ không chỉ theo chữ, nên đề
 đổi lời, đổi số, đổi bối cảnh vẫn tìm về đúng phương pháp. `scripts/tutor/variants.ts` sinh 15 dạng với số và cách viết
 khác nhau: cách viết 0–2 để học, cách viết 3–4 cùng hạt giống khác để chấm khả năng chuyển giao. Đo:

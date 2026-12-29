@@ -17,8 +17,10 @@ import { setCueWeight } from "../server/chat/grounding.ts";
 const skills = allSkills();
 assert.ok(skills.length > 800, `skills ${skills.length}`);
 assert.equal(new Set(skills.map((s) => s.id)).size, skills.length);
-for (const s of skills) assert.match(s.id, /^[a-z0-9-]+(\/[a-z0-9-]+)+$/, s.id);
-assert.equal(skillOf("b:8:binh-phuong-tong"), "lop8/binh-phuong-tong");
+for (const s of skills) assert.match(s.id, s.kind === "lesson" ? /^[a-z0-9-]+$/ : /^[a-z0-9-]+(\/[a-z0-9-]+)+$/, s.id);
+// Grade lessons use the bare lesson id, as the knowledge map does.
+assert.equal(skillOf("b:8:binh-phuong-tong"), "binh-phuong-tong");
+assert.ok(skills.filter((s) => s.kind === "lesson").every((s) => !/-\d+$/.test(s.id) || s.id === s.ref.split(":")[2]), "lesson ids are not renamed");
 const ids = new Set(skills.map((s) => s.id));
 for (const f of FAMILIES) assert.ok(ids.has(f.skill), `${f.id} → ${f.skill}`);
 
