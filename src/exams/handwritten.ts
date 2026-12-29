@@ -445,7 +445,7 @@ export const HAND_EXAM_ITEMS: Record<string, HandItem[]> = {
       tolerance: 0.005,
       answer: "Giới hạn bằng $e^3\\approx 20{,}09$.",
       solution: ["Dùng $\\lim_{x\\to+\\infty}\\left(1+\\frac{a}{x}\\right)^x=e^a$ với $a=3$.", "$e^3\\approx 20{,}0855$, làm tròn được $20{,}09$."],
-      checks: [c("limit((1+3/x)**x, x, oo)", "exp(3)"), c("N(exp(3)).round(2)", "20.09")],
+      checks: [c("limit((1+3/x)**x, x, oo)", "exp(3)"), c("floor(100*exp(3) + Rational(1,2))/100", "Rational(2009,100)")],
     },
     {
       kind: "number",
@@ -584,7 +584,7 @@ export const HAND_EXAM_ITEMS: Record<string, HandItem[]> = {
       tolerance: 0.005,
       answer: "$P(X>2)=e^{-2}\\approx 0{,}14$.",
       solution: ["$P(X>2)=\\int_2^{+\\infty}e^{-x}\\,dx=e^{-2}$.", "$e^{-2}\\approx 0{,}1353$, làm tròn được $0{,}14$."],
-      checks: [c("integrate(exp(-x), (x, 2, oo))", "exp(-2)"), c("N(exp(-2)).round(2)", "0.14")],
+      checks: [c("integrate(exp(-x), (x, 2, oo))", "exp(-2)"), c("floor(100*exp(-2) + Rational(1,2))/100", "Rational(14,100)")],
     },
     {
       kind: "number",
@@ -630,7 +630,7 @@ export const HAND_EXAM_ITEMS: Record<string, HandItem[]> = {
       correct: 0,
       answer: "Xác suất xấp xỉ $0{,}95$.",
       solution: ["$P(-z<Z<z)=\\operatorname{erf}\\left(\\frac{z}{\\sqrt{2}}\\right)$.", "Với $z=1{,}96$ giá trị là $0{,}9500\\ldots$"],
-      checks: [c("N(erf(Rational(196,100)/sqrt(2))).round(2)", "0.95")],
+      checks: [c("floor(100*erf(Rational(196,100)/sqrt(2)) + Rational(1,2))/100", "Rational(95,100)")],
     },
     {
       kind: "choice",
@@ -676,7 +676,7 @@ export const HAND_EXAM_ITEMS: Record<string, HandItem[]> = {
         "Chuẩn hóa: $\\frac{12-10}{2}=1$, nên $P(X<12)=P(Z<1)$.",
       ],
       answer: "Ý a đúng, ý b đúng, ý c đúng, ý d sai.",
-      checks: [c("(1+erf(0))/2", "Rational(1,2)"), c("(1-erf(1/sqrt(2)))/2 - (1+erf(-1/sqrt(2)))/2", "0"), c("N(erf(1/sqrt(2))).round(2)", "0.68"), c("(12-10)/Integer(2)", "1")],
+      checks: [c("(1+erf(0))/2", "Rational(1,2)"), c("(1-erf(1/sqrt(2)))/2 - (1+erf(-1/sqrt(2)))/2", "0"), c("floor(100*erf(1/sqrt(2)) + Rational(1,2))/100", "Rational(68,100)"), c("(12-10)/Integer(2)", "1")],
     },
     {
       kind: "number",
@@ -685,7 +685,7 @@ export const HAND_EXAM_ITEMS: Record<string, HandItem[]> = {
       tolerance: 0.005,
       answer: "$P(X=0)=0{,}8^5\\approx 0{,}33$.",
       solution: ["Không lần nào thành công: $(1-0{,}2)^5$.", "$0{,}8^5=0{,}32768$, làm tròn được $0{,}33$."],
-      checks: [c("Rational(4,5)**5", "Rational(1024,3125)"), c("N(Rational(4,5)**5).round(2)", "0.33")],
+      checks: [c("Rational(4,5)**5", "Rational(1024,3125)"), c("floor(100*Rational(4,5)**5 + Rational(1,2))/100", "Rational(33,100)")],
     },
     {
       kind: "number",
