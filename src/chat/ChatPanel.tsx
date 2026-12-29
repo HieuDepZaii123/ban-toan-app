@@ -506,11 +506,29 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
       {storageIssue && <p role="alert" className="chat-note">{t(lang,"Không cập nhật được bộ nhớ trình duyệt. Bản lưu cũ có thể vẫn còn.","Browser storage could not be updated. Previous data may remain.")}</p>}
       <div className="chat-log" ref={scroller} aria-live="polite">
         {learning && !session.length ? <p className="chat-note">{t(lang,"Chọn chủ đề trong Bài mẫu hoặc nhập tên chủ đề. Mức đề xuất chỉ dựa trên bài luyện, không phải điểm năng lực.","Pick a topic in Examples or type its name. Suggested levels guide practice and are not ability scores.")}</p> : visible.length === 0 ? (
-          <p className="chat-note">{offline ? t(lang, "Nhập đề toán hoặc công thức. ", "Enter a problem or formula. ") : t(lang, "Câu hỏi được gửi tới nhà cung cấp AI bên ngoài. ", "Questions go to an external AI provider. ")}<A href="/chinh-sach">{t(lang, "Chính sách", "Policy")}</A></p>
+          <div className="chat-welcome">
+            <div className="chat-welcome-head">
+              <span className="chat-avatar" aria-hidden="true">BT</span>
+              <p className="chat-welcome-title">{t(lang, "Chào bạn, mình là gia sư Bàn Toán.", "Hi, I'm the Bàn Toán tutor.")}</p>
+            </div>
+            <p className="chat-welcome-copy">
+              {studying
+                ? t(lang, `Bạn đang học ${studying.title}. Gửi một câu đang vướng, mình gợi bước tiếp theo để bạn tự làm ra.`, `You're studying ${studying.title}. Send a step you're stuck on and I'll hint the next move.`)
+                : t(lang, "Gửi đề bài, một công thức hay ảnh chụp đề. Mình gợi bước tiếp theo để bạn tự làm ra, và giải đầy đủ khi bạn cần.", "Send a problem, a formula or a photo. I'll hint the next move so you solve it yourself, and solve it in full when you need that.")}
+            </p>
+            <div className="chat-starters" role="group" aria-label={t(lang, "Thử ngay", "Try one")}>
+              {quick.slice(0, 3).map((item) => (
+                <button key={item} type="button" className="chat-starter" disabled={busy || !!photo} onClick={() => { setDraft(item); box.current?.focus(); }}>
+                  <span className="chat-starter-tag">{t(lang, "Thử:", "Try:")}</span> <MathText text={item} />
+                </button>
+              ))}
+            </div>
+            <p className="chat-note">{offline ? t(lang, "Nhập đề toán hoặc công thức. Câu hỏi ở lại trên máy này. ", "Enter a problem or formula. Questions stay on this device. ") : t(lang, "Câu hỏi được gửi tới nhà cung cấp AI bên ngoài. ", "Questions go to an external AI provider. ")}<A href="/chinh-sach">{t(lang, "Chính sách", "Policy")}</A></p>
+          </div>
         ) : null}
         {visible.map((turn, index) => (
           <article key={`${learning}-${turn.role}-${index}-${turn.content.slice(0,32)}`} className={`chat-turn is-${turn.role}`}>
-            <b>{turn.role === "user" ? t(lang, "Bạn", "You") : t(lang, "Trợ lý", "Tutor")}</b>
+            <b className="chat-who">{turn.role === "assistant" ? <span className="chat-avatar is-small" aria-hidden="true">BT</span> : null}{turn.role === "user" ? t(lang, "Bạn", "You") : t(lang, "Trợ lý", "Tutor")}</b>
             {shots.get(turn) ? <img className="chat-shot" src={shots.get(turn)} alt={t(lang, "Ảnh đề bài đã gửi", "Photo you sent")} /> : null}
             <Bubble role={turn.role} content={turn.content} />
             {turn.role === "assistant" && index === visible.length - 1 ? (
@@ -525,7 +543,7 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
             ) : null}
           </article>
         ))}
-        {busy ? <p className="chat-typing">{t(lang, "Đang soạn…", "Typing…")}</p> : null}
+        {busy ? <p className="chat-typing"><span className="chat-dots" aria-hidden="true"><i /><i /><i /></span>{t(lang, "Đang soạn…", "Typing…")}</p> : null}
         {meta.mode === "math" ? <p className="chat-note">{t(lang, "AI chưa sẵn sàng. Bàn Toán đang dùng bài mẫu và phép tính có sẵn.", "AI unavailable. Using built-in lessons and calculations.")}</p> : null}
         {meta.mode === "demo" ? <p className="chat-note">{t(lang, "Đang dùng câu trả lời mẫu; chưa đánh giá hay cá nhân hóa bằng AI.", "Sample replies only; AI assessment and personalization are not active.")}</p> : null}
         {note ? <p className="chat-note" role="status">{note}</p> : null}
@@ -585,6 +603,13 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
           </button>
         ))}
       </div>
+      <p className="chat-mode-note" aria-live="polite">
+        {tutorMode === "hint"
+          ? t(lang, "Gợi ý: mỗi lần một bước, bạn tự làm tiếp. Bấm Gợi ý tiếp khi vẫn vướng.", "Hints: one step at a time, you carry on. Ask for the next hint when stuck.")
+          : tutorMode === "solve"
+            ? t(lang, "Lời giải đầy đủ: từng bước có lý do. Mở dần từng bước để tự kiểm tra trước khi xem.", "Full solution: every step with its reason. Reveal one step at a time to check yourself first.")
+            : t(lang, "Kiểm tra bài làm: dán đề rồi bài làm, mỗi bước một dòng; mình chỉ ra bước đầu tiên không khớp.", "Check my work: paste the problem then your working, one step per line; I point to the first step that does not hold.")}
+      </p>
       </>}
       {photo ? (
         <div className="chat-photo">
@@ -782,6 +807,11 @@ function Bubble({ role, content }: { role: Turn["role"]; content: string }) {
       ))}
       <div className="chat-tools">
         <button type="button" className="text-btn" onClick={() => void copy()}>{copied ? t(lang, "Đã chép", "Copied") : t(lang, "Chép", "Copy")}</button>
+        {steps.length > 1 && !allOpen ? (
+          <button type="button" className="text-btn" onClick={() => setOpen((current) => { const k = current.indexOf(false); return current.map((v, i) => v || i === k); })}>
+            {t(lang, `Mở bước tiếp (${open.filter(Boolean).length}/${steps.length})`, `Next step (${open.filter(Boolean).length}/${steps.length})`)}
+          </button>
+        ) : null}
         {steps.length > 1 ? (
           <button type="button" className="text-btn" onClick={() => setOpen(steps.map(() => !allOpen))}>
             {allOpen ? t(lang, "Gộp hết", "Collapse") : t(lang, "Mở hết", "Expand")}

@@ -17,6 +17,7 @@ import { ShareToggle } from "../learn/ShareToggle.tsx";
 import { setUsageOff, usageOff } from "../lib/usage.ts";
 import { reloadStoreFromDisk } from "../lib/store.ts";
 import { t } from "../lib/text.ts";
+import { MyData } from "../ui/MyData.tsx";
 import { PageFrame } from "../ui/PageFrame.tsx";
 import { useLang } from "../ui/useLang.ts";
 import { PARENT_REFUND_DAYS, PAYBACK_WORKING_DAYS, REFUND_DAYS, REPLY_WORKING_DAYS, SUPPORT_EMAIL } from "../premium/terms.ts";
@@ -249,6 +250,7 @@ export function PolicyPage({ onReload = () => window.location.reload() }: { onRe
         <p>{t(lang,
           "Dữ liệu trong bộ nhớ trình duyệt không được Bàn Toán mã hóa riêng. Nếu dùng máy chung, hãy dùng hồ sơ trình duyệt riêng, khóa màn hình khi rời máy và không lưu thông tin nhạy cảm trong ghi chú hay cuộc trò chuyện.",
           "Bàn Toán does not separately encrypt data in browser storage. On a shared computer, use your own browser profile, lock the screen when you step away, and avoid putting sensitive information in notes or chats.")}</p>
+        <MyData lang={lang} />
         <section className="backup-card" aria-labelledby="p-backup">
           <h3 id="p-backup" tabIndex={-1} ref={backupHeading}>{t(lang, "Sao lưu và khôi phục dữ liệu học tập", "Back up and restore study data")}</h3>
           <p className="backup-note">{t(
@@ -345,17 +347,17 @@ export function PolicyPage({ onReload = () => window.location.reload() }: { onRe
             "Báo cáo tuần cho phụ huynh: báo cáo nằm trong phần sau dấu # của đường link, trình duyệt không gửi phần này lên máy chủ. Ai có link đều đọc được.",
             "Weekly parent report: the report sits in the part of the link after #, which browsers never send to the server. Anyone with the link can read it.")}</li>
           <li>{t(lang,
-            "Luyện chung (/luyen): lựa chọn đáp án được sao lưu kèm một mã thiết bị ngẫu nhiên, không kèm tên hay email.",
-            "Shared drill (/luyen): your answer choices are backed up with a random device id, with no name or email.")}</li>
+            "Luyện chung (/luyen): lựa chọn đáp án được sao lưu kèm một mã thiết bị ngẫu nhiên, không kèm tên hay email. Bạn tắt được việc này ở mục Dữ liệu của tôi phía trên.",
+            "Shared drill (/luyen): your answer choices are backed up with a random device id, with no name or email. You can turn this off under My data above.")}</li>
           <li>{t(lang,
             "Khi mua gói trả phí, máy chủ lưu email, gói, số tiền, mã đơn và mã giao dịch. Trình duyệt giữ một cookie riêng cho từng đơn trong 48 giờ để bạn lấy mã sau khi thanh toán. Hãy chép mã trước khi xóa dữ liệu trang. Máy chủ kiểm tra mã khi bạn dùng quyền của gói. MoMo, ngân hàng hoặc mạng blockchain (USDT/USDC cho người mua ngoài Việt Nam) xử lý thanh toán theo điều khoản của họ.",
             "When you buy a paid plan, the server stores your email, plan, amount, order ID and transaction ID. A separate browser cookie for each order lets you retrieve the key for 48 hours after creating the order. Copy the key before clearing site data. The server checks your key when you use your plan. MoMo, your bank or a blockchain network (USDT/USDC for buyers outside Vietnam) processes payment under its own terms.")}</li>
           <li id="p-news">{t(lang,
-            "Nhận tin qua email: chỉ khi bạn tự đánh dấu ô đồng ý ở ô đăng ký nhận tin, máy chủ mới lưu email, vai trò (phụ huynh, giáo viên hoặc người học từ 18 tuổi), trang bạn đăng ký, thời điểm và phiên bản lời đồng ý. Bàn Toán gửi một thư xác nhận và chỉ gửi tin sau khi bạn bấm Xác nhận trong thư đó; thư đi qua dịch vụ gửi email Resend, nơi xử lý địa chỉ email và nội dung thư để chuyển đi. Học sinh dưới 18 tuổi nhờ bố mẹ đăng ký bằng email của bố mẹ. Email chỉ dùng để Bàn Toán gửi tin của chính mình, không bán hay chia sẻ cho ai. Mỗi thư có link hủy; sau khi hủy, Bàn Toán ngừng gửi ngay. Muốn xóa hẳn email khỏi danh sách, hãy liên hệ theo mục 7.",
-            "Email news: only when you tick the consent box in the signup form does the server store your email, role (parent, teacher or learner aged 18 or over), the page you signed up on, and the time and version of your consent. Bàn Toán sends one confirmation email and sends news only after you press Confirm in it; emails go through the Resend email service, which handles your address and the message to deliver it. Students under 18 ask a parent to sign up with the parent's email. Your email is used only for Bàn Toán's own news and is never sold or shared. Every email has an unsubscribe link, and Bàn Toán stops sending as soon as you use it. To have your email removed from the list entirely, use the contact in section 7.")}</li>
+            "Nhận tin qua email: chỉ khi bạn tự đánh dấu ô đồng ý ở ô đăng ký nhận tin, máy chủ mới lưu email, vai trò (phụ huynh, giáo viên hoặc người học từ 18 tuổi), trang bạn đăng ký, thời điểm và phiên bản lời đồng ý. Bàn Toán gửi một thư xác nhận và chỉ gửi tin sau khi bạn bấm Xác nhận trong thư đó; thư đi qua dịch vụ gửi email Resend, nơi xử lý địa chỉ email và nội dung thư để chuyển đi. Học sinh dưới 18 tuổi nhờ bố mẹ đăng ký bằng email của bố mẹ. Email chỉ dùng để Bàn Toán gửi tin của chính mình, không bán hay chia sẻ cho ai. Mỗi thư có link hủy; sau khi hủy, Bàn Toán ngừng gửi ngay. Muốn xóa hẳn email khỏi danh sách, hãy liên hệ theo mục 8.",
+            "Email news: only when you tick the consent box in the signup form does the server store your email, role (parent, teacher or learner aged 18 or over), the page you signed up on, and the time and version of your consent. Bàn Toán sends one confirmation email and sends news only after you press Confirm in it; emails go through the Resend email service, which handles your address and the message to deliver it. Students under 18 ask a parent to sign up with the parent's email. Your email is used only for Bàn Toán's own news and is never sold or shared. Every email has an unsubscribe link, and Bàn Toán stops sending as soon as you use it. To have your email removed from the list entirely, use the contact in section 8.")}</li>
           <li id="p-account">{t(lang,
-            "Tài khoản (không bắt buộc, /tai-khoan): đăng nhập bằng email qua Supabase Auth. Supabase lưu email và lúc đăng nhập; máy chủ Bàn Toán lưu vai trò bạn chọn (học sinh, phụ huynh, giáo viên), gói đã gắn vào tài khoản kèm thời hạn, và nếu là giáo viên thì tên lớp và id tài khoản của học sinh đã vào lớp. Không lưu tên, ngày sinh hay điểm của học sinh. Người dưới 16 tuổi chỉ tạo tài khoản khi cha mẹ hoặc người giám hộ đồng ý. Nút «Xóa dữ liệu tài khoản» ở trang Tài khoản xóa vai trò, lớp và liên kết gói; muốn xóa cả email ở Supabase thì liên hệ mục 7.",
-            "Account (optional, /tai-khoan): sign-in by email through Supabase Auth. Supabase stores your email and sign-in times; the Bàn Toán server stores the role you pick (student, parent, teacher), the plans linked to the account with their dates, and for teachers the class names and the account ids of students who joined. No student names, birth dates or scores are stored. People under 16 create an account only with a parent's or guardian's agreement. The “Delete account data” button on the Account page removes the role, classes and plan links; to delete the email at Supabase too, use section 7.")}</li>
+            "Tài khoản (không bắt buộc, /tai-khoan): đăng nhập bằng email qua Supabase Auth. Supabase lưu email và lúc đăng nhập; máy chủ Bàn Toán lưu vai trò bạn chọn (học sinh, phụ huynh, giáo viên), gói đã gắn vào tài khoản kèm thời hạn, và nếu là giáo viên thì tên lớp và id tài khoản của học sinh đã vào lớp. Không lưu tên, ngày sinh hay điểm của học sinh. Người dưới 16 tuổi chỉ tạo tài khoản khi cha mẹ hoặc người giám hộ đồng ý. Nút «Xóa dữ liệu tài khoản» ở trang Tài khoản xóa vai trò, lớp và liên kết gói; muốn xóa cả email ở Supabase thì liên hệ mục 8.",
+            "Account (optional, /tai-khoan): sign-in by email through Supabase Auth. Supabase stores your email and sign-in times; the Bàn Toán server stores the role you pick (student, parent, teacher), the plans linked to the account with their dates, and for teachers the class names and the account ids of students who joined. No student names, birth dates or scores are stored. People under 16 create an account only with a parent's or guardian's agreement. The “Delete account data” button on the Account page removes the role, classes and plan links; to delete the email at Supabase too, use section 8.")}</li>
           <li id="p-usage">{t(lang,
             "Đếm lượt dùng ẩn danh: để biết tính năng nào được dùng và nên định giá các gói thế nào, trình duyệt gửi tới máy chủ Bàn Toán loại việc (mở trang nào, dùng thi thử, trợ lý, chấm bài hay Lớp học), gói và kỳ bạn xem hay bấm mua, cách trả bạn chọn, và câu trả lời nếu bạn tự chọn mức giá sẵn sàng trả. Kèm một mã ngẫu nhiên của tab, mất khi đóng tab. Không gửi tên, email, địa chỉ mạng, điểm, đáp án, chữ bạn gõ hay mã gói. Số liệu giữ tối đa 365 ngày, không bán hay chia sẻ cho ai. Trình duyệt bật Do Not Track hoặc Global Privacy Control thì không gửi gì.",
             "Anonymous usage counts: to learn which features are used and how to price the plans, your browser sends the Bàn Toán server the kind of action (which page you open, whether you use mock exams, the tutor, marking or the Classroom), the plan and term you view or pick, the payment method you choose, and your answer if you choose a price you would pay. A random tab id comes with it and is lost when the tab closes. No name, email, network address, scores, answers, typed text or plan key is sent. The counts are kept for at most 365 days and are never sold or shared. Nothing is sent when the browser has Do Not Track or Global Privacy Control on.")}
@@ -475,8 +477,35 @@ export function PolicyPage({ onReload = () => window.location.reload() }: { onRe
         </ul>
       </section>
 
+      <section className="policy" aria-labelledby="p-rights">
+        <h2 id="p-rights">{t(lang, "7. Quyền của bạn với dữ liệu cá nhân", "7. Your rights over personal data")}</h2>
+        <p>{t(lang,
+          "Bàn Toán xử lý dữ liệu cá nhân theo Luật Bảo vệ dữ liệu cá nhân (Luật số 91/2025/QH15, hiệu lực từ 01/01/2026) và Nghị định 356/2025/NĐ-CP. Các loại dữ liệu, mục đích xử lý và tùy chọn chia sẻ được mô tả ở mục 1 đến 3. Bàn Toán không bán dữ liệu hay dùng để quảng cáo.",
+          "Bàn Toán handles personal data under Vietnam's Personal Data Protection Law (Law 91/2025/QH15, in force from 1 January 2026) and Decree 356/2025/ND-CP. The types of data, their purposes and sharing options are described in sections 1 to 3. We do not sell data or use it for advertising.")}</p>
+        <h3>{t(lang, "Bạn có quyền", "You have the right to")}</h3>
+        <ul>
+          <li>{t(lang, "Được biết Bàn Toán xử lý dữ liệu nào của bạn, để làm gì và gửi cho ai (mục 1 đến 3 ở trên).", "Know what data of yours we process, why, and who receives it (sections 1 to 3 above).")}</li>
+          <li>{t(lang, "Đồng ý, từ chối hoặc rút lại sự đồng ý. Bạn dùng được bài học, đề luyện và Xưởng hình mà không cần đưa dữ liệu cá nhân nào.", "Consent, refuse, or withdraw consent. Lessons, drills and the Workshop work without giving any personal data.")}</li>
+          <li>{t(lang, "Xem, sửa, yêu cầu cung cấp bản sao, xóa, hạn chế hoặc phản đối việc xử lý dữ liệu của bạn ở máy chủ.", "See, correct, get a copy of, delete, restrict or object to the processing of your data on our server.")}</li>
+          <li>{t(lang, "Khiếu nại, tố cáo hoặc khởi kiện theo quy định của pháp luật.", "Complain or take legal action as the law provides.")}</li>
+        </ul>
+        <h3>{t(lang, "Cách thực hiện và thời hạn", "How to ask, and how long it takes")}</h3>
+        <p>{t(lang,
+          "Dữ liệu trên máy: bạn tự xem, tải về và xóa ở mục 2, ngay lập tức. Dữ liệu ở máy chủ (ví dụ: đơn mua gói trả phí, tài khoản, bản sao lưu Đề luyện chung): gửi email theo mục 8, kèm mã đơn hoặc email mua hàng, hoặc mã thiết bị trong bản sao lưu. Bàn Toán xác nhận đã nhận yêu cầu trong 2 ngày làm việc, rồi thực hiện: xem, sửa hoặc cung cấp bản sao trong 10 ngày; rút đồng ý, hạn chế hoặc phản đối trong 15 ngày; xóa trong 20 ngày. Phần luật kế toán buộc phải lưu sẽ được giữ đến hết thời hạn luật định.",
+          "Data on your device: you can see, download and delete it yourself in section 2, right away. Data on our server (e.g. paid plan orders, accounts, shared-drill backups): email us as in section 8 with your order id or checkout email, or the device id in your backup. We confirm receipt within 2 working days, then act: viewing, correcting or sending a copy within 10 days; withdrawing consent, restricting or objecting within 15 days; deleting within 20 days. Records that accounting law requires us to keep are held until that period ends.")}</p>
+        <h3>{t(lang, "Trẻ em", "Children")}</h3>
+        <p>{t(lang,
+          "Với trẻ từ đủ 7 tuổi, việc xử lý dữ liệu cá nhân cần sự đồng ý của cả trẻ và cha mẹ hoặc người giám hộ. Cha mẹ hoặc người giám hộ thực hiện các quyền trên thay cho con. Bàn Toán không yêu cầu trẻ nhập tên, ngày sinh hay ảnh chân dung để học.",
+          "For a child aged 7 or older, processing personal data needs the consent of both the child and a parent or guardian. Parents or guardians exercise the rights above on the child's behalf. Bàn Toán does not ask children for a name, date of birth or photo of themselves in order to study.")}</p>
+        <h3>{t(lang, "Gửi ra nước ngoài và khi có sự cố", "Transfers abroad and incidents")}</h3>
+        <p>{t(lang,
+          `Câu hỏi gửi trợ lý được chuyển cho nhà cung cấp AI ở nước ngoài (${AI_PROVIDERS}). Máy chủ và cơ sở dữ liệu của Bàn Toán có thể đặt ở ngoài Việt Nam. Dữ liệu đi qua kết nối mã hóa (HTTPS). Nếu xảy ra sự cố làm lộ dữ liệu cá nhân, Bàn Toán sẽ thông báo cho cơ quan có thẩm quyền và cho người bị ảnh hưởng theo quy định.`,
+          `Questions to the tutor go to AI providers outside Vietnam (${AI_PROVIDERS}). Bàn Toán's servers and database may be located outside Vietnam. Data travels over encrypted connections (HTTPS). If an incident exposes personal data, we will notify the authorities and the people affected as the law requires.`)}</p>
+        <p className="policy-updated">{t(lang, "Cập nhật lần cuối: 29/12/2026.", "Last updated: 29 December 2026.")}</p>
+      </section>
+
       <section className="policy" aria-labelledby="p-contact">
-        <h2 id="p-contact">{t(lang, "7. Liên hệ", "7. Contact")}</h2>
+        <h2 id="p-contact">{t(lang, "8. Liên hệ", "8. Contact")}</h2>
         <p>{t(lang, "Hỏi đáp, hoàn tiền, xem hoặc xóa dữ liệu: ", "Questions, refunds, seeing or deleting data: ")}{contact}.</p>
         <p><A href="/nang-cap">{t(lang, "Về trang Nâng cấp", "Back to Upgrade")}</A></p>
       </section>
