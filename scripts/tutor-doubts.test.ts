@@ -4,7 +4,7 @@
  * Run with: tsx scripts/tutor-doubts.test.ts
  */
 import assert from "node:assert/strict";
-import { doubtNote, doubtType, offlineDoubtAnswer } from "../server/chat/doubts.ts";
+import { doubtNote, doubtType, offlineDoubtAnswer, offlineDoubtReply } from "../server/chat/doubts.ts";
 import { explainCards } from "../server/chat/explainCards.ts";
 import { handleChat, type ChatEnv } from "../server/chat/handlers.ts";
 import { createQuota } from "../server/chat/limit.ts";
@@ -42,6 +42,11 @@ const offline = await offlineDoubtAnswer("Định lý Pythagore vì sao đúng?"
 assert.ok(offline && /Pythagore/.test(offline) && /Vì sao:/.test(offline), offline ?? "no answer");
 assert.equal(await offlineDoubtAnswer("Bàn Toán là gì?", { en: false }), null, "app questions keep the intro");
 assert.equal(await offlineDoubtAnswer("Kể chuyện cười đi", { en: false }), null);
+// A loose match is said to be unsure, with the nearest lesson, instead of a confident answer on another topic.
+const loose = await offlineDoubtReply("Vì sao (a+b)^2 không bằng a^2 + b^2?", { en: false, grade: 8 });
+assert.notEqual(loose?.kind, "answer", loose?.text);
+if (loose) assert.match(loose.text, /chưa chắc/);
+assert.equal((await offlineDoubtReply("Phân số bằng nhau là gì?", { en: false, grade: 4 }))?.kind, "answer");
 
 // Chế độ mẫu (không có khóa mô hình): thắc mắc được trả lời bằng thẻ của app; mô hình lỗi cũng vậy.
 const seen: string[] = [];

@@ -28,9 +28,10 @@ export async function mistakeNote(message: string, previous: string | undefined,
   return { note: note + causeGuide(options.en), diagnosis, lesson };
 }
 
-/** The tutor's answer without a model, when the rules are sure of the cause. */
+/** The tutor's answer without a model: the cause the rules found, hedged when they are only fairly sure. */
 export async function offlineMistakeAnswer(message: string, previous: string | undefined, options: { en: boolean; grade?: number }): Promise<string | null> {
   const diagnosis = diagnose(splitAttempt(message, previous));
-  if (!diagnosis || diagnosis.confidence !== "high") return null;
+  // Without a model, a medium-confidence cause is still worth saying, as a likely cause (explainDiagnosis hedges it).
+  if (!diagnosis) return null;
   return explainDiagnosis(diagnosis, { en: options.en, lesson: await lessonFor(diagnosis, options.grade) });
 }

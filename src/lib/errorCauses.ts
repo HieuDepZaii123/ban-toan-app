@@ -566,9 +566,13 @@ export function prettyLine(l: string): string {
 export function explainDiagnosis(d: Diagnosis, opts: { en?: boolean; lesson?: { title: string; link: string } } = {}): string {
   const c = CAUSES[d.cause];
   const en = opts.en === true;
+  // A medium-confidence finding is offered as a likely cause, not stated as fact.
+  const sure = d.confidence === "high";
   const out = [
-    en ? `The first step that goes wrong is: ${prettyLine(d.line)}` : `Bước sai đầu tiên: ${prettyLine(d.line)}`,
-    en ? `Cause: ${c.en}. ${d.whyEn}` : `Nguyên nhân: ${c.vi}. ${d.whyVi}`,
+    en ? `The first step that ${sure ? "goes" : "may go"} wrong is: ${prettyLine(d.line)}` : `Bước ${sure ? "" : "có thể "}sai đầu tiên: ${prettyLine(d.line)}`,
+    sure
+      ? (en ? `Cause: ${c.en}. ${d.whyEn}` : `Nguyên nhân: ${c.vi}. ${d.whyVi}`)
+      : (en ? `Likely cause: ${c.en}. ${d.whyEn} If that is not it, tell me how you got this line.` : `Có thể bạn sai do: ${c.vi}. ${d.whyVi} Nếu không phải vậy, bạn kể mình nghe vì sao ra dòng này nhé.`),
     en ? `How to fix it: ${c.fixEn}` : `Cách sửa: ${c.fixVi}`,
   ];
   if (opts.lesson) out.push(en ? `Review: «${opts.lesson.title}» at ${opts.lesson.link}.` : `Ôn lại: «${opts.lesson.title}» ở ${opts.lesson.link}.`);

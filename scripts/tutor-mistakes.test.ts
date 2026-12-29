@@ -91,3 +91,12 @@ assert.match(seen.at(-1) ?? "", /gọi tên nguyên nhân theo một trong các 
 
 const s = (k: "dev" | "test" | "test2") => scoreMistakes(all.filter((i) => i.split === k));
 console.log(`tutor mistakes: ok (dev ${s("dev").accuracy}%, held-out ${s("test").accuracy}% and ${s("test2").accuracy}%, chat forms ${s("test2").chat}%, no cause on correct work)`);
+
+// Without a model, a fairly-sure cause (here units) is offered as likely, not stated as fact.
+{
+  const { offlineMistakeAnswer } = await import("../server/chat/mistakes.ts");
+  const hedged = await offlineMistakeAnswer("Tính thể tích hộp dài 1 m, rộng 40 cm, cao 30 cm theo m³\nEm làm: V = 1 × 40 × 30 = 1200 m³\nEm sai ở đâu?", undefined, { en: false });
+  assert.ok(hedged && /Có thể bạn sai do:/.test(hedged), hedged ?? "no answer");
+  const sure = await offlineMistakeAnswer("Khai triển (2a - b)^2\nEm làm: (2a - b)^2 = 4a^2 - b^2\nEm sai ở đâu?", undefined, { en: false });
+  assert.ok(sure && /^Bước sai đầu tiên/.test(sure) && /Nguyên nhân:/.test(sure), sure ?? "no answer");
+}
