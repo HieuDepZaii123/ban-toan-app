@@ -115,6 +115,42 @@ jobs:
       - run: npm run test:ui
       - run: npm run build
 
+  pylibs:
+    name: Python library lessons in Pyodide
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run test:pylibs
+
+  mathlib-lessons:
+    name: Mathlib lessons in Lean
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Keep Mathlib packages and build cache between runs
+        uses: actions/cache@v4
+        with:
+          path: lean/.lake
+          key: mathlib-lessons-${{ hashFiles('lean/lake-manifest.json', 'lean/lean-toolchain', 'lean/lakefile.toml') }}
+      - name: Install elan (Lean version manager)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: npm run check:mathlib-lessons
+
   brand-seo:
     name: Brand and SEO regression
     runs-on: ubuntu-latest

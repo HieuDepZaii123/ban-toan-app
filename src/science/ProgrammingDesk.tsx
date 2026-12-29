@@ -199,7 +199,7 @@ function exactNumber(raw: string) {
   return [BigInt(decimal[1]! + tail), 10n ** BigInt(tail.length)] as const;
 }
 
-function CheckAnswer({ answer }: { answer: string }) {
+export function CheckAnswer({ answer }: { answer: string }) {
   const [value, setValue] = useState("");
   const [feedback, setFeedback] = useState<"invalid" | "right" | "wrong" | null>(null);
   const ui = useInterfaceLanguage();
