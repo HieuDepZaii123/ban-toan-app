@@ -7,6 +7,7 @@ import { entries as fieldworkEntries } from "../science/fieldwork/entries.ts";
 import { projectIndex } from "../science/fieldwork/projectIndex.ts";
 import { studySkills } from "../science/fieldwork/studySkills.ts";
 import { programHref, programTopics } from "../science/programmingIndex.ts";
+import { pyLibHref, pyLibTopics } from "../science/pyLibs/pyLibIndex.ts";
 import { NAV_GROUPS } from "../ui/navLinks.ts";
 import { simulations, simulationHref } from "../simulations/catalog.ts";
 import type { Lang } from "./math.ts";
@@ -232,6 +233,19 @@ function staticDocs(): SearchDoc[] {
       href: programHref(topic.id),
       weight: 1.8,
     }, [topic.vi, topic.en], ["Python", topic.tags]));
+  }
+
+  for (const topic of pyLibTopics) {
+    docs.push(doc({
+      id: `science:python-lib:${topic.id}`,
+      kind: "science",
+      title: topic.vi,
+      titleEn: topic.en,
+      detail: "Toán trong lập trình · Thư viện Python",
+      detailEn: "Maths in programming · Python libraries",
+      href: pyLibHref(topic.id),
+      weight: 1.8,
+    }, [topic.vi, topic.en], ["Python", topic.id, topic.tags]));
   }
 
   for (const method of methodsData.methods) {

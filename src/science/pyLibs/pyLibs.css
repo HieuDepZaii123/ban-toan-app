@@ -1,0 +1,60 @@
+.pylib { display: grid; gap: 14px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.pylib h2 { font-size: clamp(1.35rem, 2vw, 1.7rem); scroll-margin-top: 100px; }
+.pylib p { max-width: 72ch; }
+.pylib .katex { white-space: normal; }
+.pylib-note { color: var(--ink-soft); font-size: .9rem; }
+.pylib-tabs { flex-wrap: wrap; }
+.pylib-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.pylib-panel h3 { font-size: 1.25rem; }
+.pylib-panel h4 { font-size: 1.04rem; }
+.pylib-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; margin: 0; font-size: .92rem; }
+.pylib-facts dt { font-weight: 600; color: var(--ink-soft); }
+.pylib-facts dd { margin: 0; }
+.pylib-facts code { font: .85rem ui-monospace, Consolas, monospace; }
+.pylib-example { display: grid; gap: 10px; padding: 14px 16px; background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; }
+.pylib-code { display: grid; gap: 6px; }
+.pylib-code-label { font-size: .8rem; color: var(--ink-soft); }
+.pylib-code textarea {
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #172b2a;
+  color: #f8f2dd;
+  font: .8rem/1.65 ui-monospace, Consolas, monospace;
+  tab-size: 4;
+  white-space: pre;
+  overflow: auto;
+}
+.pylib-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+.pylib-actions > button:first-child {
+  min-height: 44px;
+  padding: 6px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-weight: 600;
+}
+.pylib-actions small { font-weight: 400; }
+.pylib-actions .prog-link:disabled { color: var(--muted); text-decoration: none; cursor: default; }
+.pylib-output { display: grid; gap: 4px; font-size: .83rem; color: var(--ink-soft); min-width: 0; }
+.pylib-output pre { margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--plot-bg); border: 1px solid var(--line); overflow: auto; max-height: 22rem; }
+.pylib-output samp { color: var(--ink); font: .82rem/1.55 ui-monospace, Consolas, monospace; white-space: pre; }
+.pylib-output img { max-width: 100%; height: auto; justify-self: start; background: white; border-radius: 6px; }
+.pylib-error, .pylib-error samp { color: var(--clay); }
+.pylib-lesson { font-size: .9rem; }
+.pylib-drill [role="group"] { display: grid; gap: 12px; padding: 16px; background: var(--sheet); border-left: 4px solid var(--accent); }
+@media (max-width: 690px) {
+  .pylib-example { padding: 12px 10px; }
+  .pylib-facts { grid-template-columns: minmax(0, 1fr); }
+  .pylib-facts dd { margin-bottom: 6px; }
+  .pylib-drill [role="group"] { padding: 12px; }
+}
+@media print {
+  .pylib-actions, .prog-check { display: none; }
+  .pylib-code textarea { background: white; color: black; }
+}
