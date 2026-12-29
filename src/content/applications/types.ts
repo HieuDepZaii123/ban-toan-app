@@ -7,5 +7,7 @@ export type Application = { vi: ExerciseText; en: ExerciseText } & (
   | { answer: 0 | 1 | 2; choices: { vi: Options; en: Options } }
 );
 
+export type ExerciseSet = readonly [Application, Application, ...Application[]];
+
 // Key by the original section and item titles so reordering cannot change a question.
-export type Applications = Record<string, Record<string, Application>>;
+export type Applications = Record<string, Record<string, ExerciseSet>>;

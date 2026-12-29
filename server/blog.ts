@@ -2,13 +2,16 @@ import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { pgQuota } from "./chat/limit.ts";
 import { ensureSchema } from "./db/schema.ts";
 import type { SqlClient } from "./db/sql.ts";
+import { extra } from "../src/blog/readings.ts";
 
 const seeds = ["xuc-xac", "so-le", "trung-vi", "leo-nui", "luat-72", "hang-rao",
   "pizza", "toc-do", "sinh-nhat", "so-chin", "day-quanh-dat",
   "hop-va-giao", "boi-chung-nho-nhat", "to-hop-chinh-hop", "ky-vong", "tuong-quan", "tich-phan-la-gi",
   "diem-phan-tram", "vecto-do-dich-chuyen", "logarit-la-gi", "doc-lap-xung-khac", "do-lech-chuan", "phan-vi-du",
   "bien-va-an", "ham-so-la-gi", "tri-tuyet-doi", "can-va-du", "gioi-han-la-gi", "dao-ham-la-gi",
-  "xet-nghiem-bayes", "gap-giay-mat-trang", "backtest-trend-dao-chieu"];
+  "xet-nghiem-bayes", "gap-giay-mat-trang", "backtest-trend-dao-chieu",
+  // Bài viết có sẵn trong src/blog/readings.ts cũng có khung trò chuyện riêng.
+  ...extra.map((r) => r.id)];
 const hash = (s: string) => createHash("sha256").update(s).digest("hex");
 const clean = (s: unknown) => (typeof s === "string" ? s.trim() : "");
 /** Cookie có thể bị xóa, nên còn chặn đăng hàng loạt theo địa chỉ mạng (chỉ lưu mã băm). */

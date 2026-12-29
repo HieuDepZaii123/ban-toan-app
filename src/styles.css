@@ -937,6 +937,10 @@ html[data-lamp="on"] body::before {
 .pay-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .pay-consent { display: flex; gap: 10px; align-items: flex-start; font-size: 0.92rem; line-height: 1.5; margin: 8px 0; }
 .pay-consent input { width: 22px; height: 22px; flex: none; margin-top: 2px; accent-color: var(--accent); }
+.pay-buyer { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 0; display: grid; gap: 4px; }
+.pay-buyer legend { font-weight: 600; padding: 0 6px; }
+.pay-buyer label { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.pay-buyer input { flex: none; width: 20px; height: 20px; accent-color: var(--accent); }
 .policy { max-width: min(68ch, 100%); min-width: 0; overflow-wrap: anywhere; }
 .policy .mathline { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: bottom; }
 /* Trong lời giải đánh số, để số thứ tự đứng ngang dòng đầu của bước thay vì dòng cuối. */
@@ -1862,6 +1866,8 @@ html[data-lamp="on"] body::before {
 }
 .prefs-row { min-width: 0; overflow-wrap: anywhere; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 0.92rem; }
 .prefs-row.prefs-divider { border-top: 1px solid var(--line); padding-top: 12px; }
+.prefs-note { margin: -4px 0 0; font-size: 0.8rem; color: var(--muted); line-height: 1.4; }
+.prefs-install { min-height: 42px; padding: 0 12px; border: 1px solid var(--accent); border-radius: 8px; background: var(--sheet); color: var(--ink); font: inherit; font-size: 0.92rem; cursor: pointer; }
 .prefs-row select { min-height: 42px; padding: 0 8px; border: 1px solid var(--muted); border-radius: 8px; background: var(--sheet); color: var(--ink); font: inherit; }
 .prefs-row input[type="checkbox"] { flex: none; width: 24px; height: 24px; accent-color: var(--accent); }
 .prefs-row .rain-vol { min-width: 0; width: min(140px, 48%); accent-color: var(--accent); }
@@ -1983,6 +1989,11 @@ html[data-lamp="on"] body::before {
   font-size: 0.92rem; white-space: nowrap;
 }
 .home-start .continue:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgb(28 22 16 / 10%); }
+.home-start .grade-start:hover { transform: none; box-shadow: 0 2px 10px rgb(28 22 16 / 6%); }
+.grade-pick { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+.grade-pick button { min-height: 44px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+.grade-pick button:hover, .grade-pick button:focus-visible { border-color: var(--accent); }
+.grade-start-more { margin: 6px 0 0; font-size: 0.88rem; color: var(--muted); }
 .home-search input { min-height: 48px; }
 .topic-anchor { scroll-margin-top: 120px; }
 @media (max-width: 860px) {
@@ -2477,3 +2488,22 @@ html[data-lamp="on"] body::before {
 
 .dang-story { border-left: 3px solid var(--accent); padding: 2px 12px; margin: 8px 0; background: color-mix(in srgb, var(--accent) 6%, transparent); border-radius: 0 8px 8px 0; }
 .dang-story h3 { margin-top: 4px; }
+
+/* Vì sao công thức đúng và Vòng không máy tính. */
+.why-link { display: inline-block; margin-top: 4px; font-size: .88rem; font-weight: 600; color: var(--accent); }
+.derive-goal .tex-block { margin: 4px 0 8px; }
+.derive-steps { list-style: none; margin: 1rem 0; padding: 0; display: grid; gap: 10px; }
+.derive-done { border-left: 3px solid var(--ok); }
+.derive-done p { margin: 0 0 4px; }
+.derive-why-wrong { border-left: 3px dashed var(--clay); padding-left: 10px; }
+.derive-try { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; margin: 6px 0; }
+.derive-try label { display: grid; gap: 4px; }
+.derive-try input { min-width: 8rem; }
+.derive-ok { color: var(--ok); font-weight: 600; }
+.derive-bad { color: var(--clay); font-weight: 600; }
+.derive-ideas { display: grid; gap: 6px; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.derive-ideas label { display: flex; gap: 8px; align-items: baseline; }
+.nocalc-card { display: grid; gap: 10px; }
+.nocalc-card .chips .choice { width: auto; }
+.nocalc-prompt { font-size: 1.15rem; margin: 0; }
+.nocalc-screen { font-family: ui-monospace, monospace; font-size: 1.4rem; text-align: right; background: var(--sheet); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin: 0; max-width: 18rem; }

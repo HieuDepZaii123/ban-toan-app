@@ -1,6 +1,8 @@
 import katex from "katex";
 import { useEffect, useMemo, useState } from "react";
 import { formulaGroups, searchFormulas } from "../content/formulaBook.ts";
+import { whyForBook } from "../content/whyFormula.ts";
+import { A } from "../lib/route.tsx";
 import { useRoute } from "../lib/useRoute.ts";
 import { t } from "../lib/text.ts";
 import { PageFrame } from "../ui/PageFrame.tsx";
@@ -60,6 +62,7 @@ export function FormulaPage() {
         />
       </form>
       {!query.trim() && <>
+        <p className="note">{t(lang, "Đừng chỉ học thuộc: công thức nào có nút «Vì sao đúng?» thì bạn có thể tự dựng lại từng bước. ", "Do not just memorise: a formula with a \"Why is it true?\" button can be rebuilt step by step. ")}<A href="/vi-sao">{t(lang, "Xem tất cả", "See them all")}</A></p>
         <HandbookIntro />
         <TopicalHandbookShelf />
       </>}
@@ -81,6 +84,12 @@ export function FormulaPage() {
                 <small>{t(lang, item.name, item.nameEn ?? item.name)}</small>
                 {item.note ? <p className="lecture-note">{t(lang, item.note, item.noteEn ?? item.note)}</p> : null}
                 <Tex tex={item.tex} />
+                {whyForBook(group.title, item.name).map((why) => (
+                  <A key={why.id} className="why-link" href={`/vi-sao?f=${why.id}`}>
+                    {t(lang, "Vì sao đúng?", "Why is it true?")}
+                    {whyForBook(group.title, item.name).length > 1 ? ` (${(lang === "en" ? why.name.en : why.name.vi).replace(/\$/g, "")})` : ""}
+                  </A>
+                ))}
               </article>
             ))}
           </section>

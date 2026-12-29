@@ -94,8 +94,8 @@ export const sciences = [
     id: "may-hoc",
     title: "Toán trong học máy",
     titleEn: "Maths in machine learning",
-    blurb: "Cơ bản học hồi quy, K-means, KNN và ma trận nhầm lẫn. Chuẩn thi có Ridge, SVM, Naive Bayes, cây quyết định, Random Forest, Gradient Boosting và mạng nơ-ron. Nâng cao có CNN, PCA, Transformer, fine-tuning và RAG.",
-    blurbEn: "Foundations covers regression, K-means, KNN and confusion matrices. Exam practice covers ridge, SVM, Naive Bayes, decision trees, random forests, gradient boosting and neural networks. Advanced explores CNN, PCA, Transformers, fine-tuning and RAG.",
+    blurb: "Cơ bản học hồi quy, K-means, KNN và ma trận nhầm lẫn. Chuẩn thi có Ridge, SVM, Naive Bayes, cây quyết định, Random Forest, Gradient Boosting và mạng nơ-ron. Nâng cao có CNN, PCA, Transformer, fine-tuning và RAG. Thêm 16 thuật toán như Lasso, DBSCAN, EM, rừng cô lập, Apriori, Q-learning, mô hình khuếch tán và PageRank, mỗi thuật toán có đánh giá và trường hợp sử dụng.",
+    blurbEn: "Foundations covers regression, K-means, KNN and confusion matrices. Exam practice covers ridge, SVM, Naive Bayes, decision trees, random forests, gradient boosting and neural networks. Advanced explores CNN, PCA, Transformers, fine-tuning and RAG. Sixteen more algorithms, from Lasso, DBSCAN and EM to isolation forests, Apriori, Q-learning, diffusion models and PageRank, each come with an evaluation and use cases.",
   },
   {
     id: "dinh-luong",

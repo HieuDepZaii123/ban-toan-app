@@ -12,7 +12,7 @@ const pages: Record<string, string> = {
   luyen: "DrillPage", "so-loi": "MissPage", "gioi-thieu": "AboutPage",
   "gioi-thieu-ban-be": "ReferPage", "nghien-cuu": "ResearchIdeasPage", "tim-kiem": "SearchPage",
   "soan-tai-lieu": "DocPage", "may-tinh": "CalcPage", "bao-cao-ca-nhan": "ProgressReportPage",
-  "phuong-phap": "MethodsPage", "luyen-thpt": "ThptPracticePage", "khoa-hoc": "ScienceDesk",
+  "phuong-phap": "MethodsPage", "hoc-lech": "HocLechPage", "luyen-thpt": "ThptPracticePage", "khoa-hoc": "ScienceDesk",
   "dai-hoc": "UniversityPage", "chinh-sach": "PolicyPage", "nang-cap": "Upgrade",
 };
 

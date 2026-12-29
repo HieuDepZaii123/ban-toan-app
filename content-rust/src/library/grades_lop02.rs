@@ -135,7 +135,7 @@ pub(super) static LOP02: Node = Object(&[
                                     ("why", Text("Đếm các thẻ từ 1 đến mốc trước.")),
                                 ]),
                                 Object(&[
-                                    ("claim", Text("Ta tính được 8-3 = 5.")),
+                                    ("claim", Text("Ta tính được $8-3=5$.")),
                                     ("why", Text("Lấy tổng số thẻ trừ số thẻ bên trái.")),
                                 ]),
                             ])),
@@ -152,7 +152,7 @@ pub(super) static LOP02: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Các thẻ mang số từ 1 đến 8, mỗi số một thẻ. Với mốc 2, có mấy thẻ đi sang phải?")),
                             ("answer", Text("Kết quả là 6 thẻ.")),
-                            ("why", Text("Lấy tổng số thẻ trừ số thẻ bên trái. Ta tính được 8-2 = 6.")),
+                            ("why", Text("Lấy tổng số thẻ trừ số thẻ bên trái. Ta tính được $8-2=6$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("8-2")),
@@ -171,7 +171,7 @@ pub(super) static LOP02: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Các thẻ mang số từ 1 đến 8, mỗi số một thẻ. Với mốc 6, có mấy thẻ đi sang phải?")),
                             ("answer", Text("Kết quả là 2 thẻ.")),
-                            ("why", Text("Lấy tổng số thẻ trừ số thẻ bên trái. Ta tính được 8-6 = 2.")),
+                            ("why", Text("Lấy tổng số thẻ trừ số thẻ bên trái. Ta tính được $8-6=2$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("8-6")),
@@ -190,7 +190,7 @@ pub(super) static LOP02: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Các thẻ mang số từ 1 đến 8, mỗi số một thẻ. Với mốc 7, có mấy thẻ đi sang phải?")),
                             ("answer", Text("Kết quả là 1 thẻ.")),
-                            ("why", Text("Lấy tổng số thẻ trừ số thẻ bên trái. Ta tính được 8-7 = 1.")),
+                            ("why", Text("Lấy tổng số thẻ trừ số thẻ bên trái. Ta tính được $8-7=1$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("8-7")),
@@ -324,11 +324,11 @@ pub(super) static LOP02: Node = Object(&[
                             ("prompt", Text("Khung có 3 hàng, mỗi hàng 3 ô. Máy nhìn thấy mấy ô trong một lần?")),
                             ("steps", List(&[
                                 Object(&[
-                                    ("claim", Text("Ba hàng cho 3 + 3 + 3 ô.")),
+                                    ("claim", Text("Ba hàng cho $3+3+3$ ô.")),
                                     ("why", Text("Đếm số ô của một hàng rồi cộng lại cho đủ số hàng.")),
                                 ]),
                                 Object(&[
-                                    ("claim", Text("Ta tính được 3 × 3 = 9.")),
+                                    ("claim", Text("Ta tính được $3\\times 3=9$.")),
                                     ("why", Text("Phép nhân viết gọn phép cộng các nhóm bằng nhau.")),
                                 ]),
                             ])),
@@ -345,7 +345,7 @@ pub(super) static LOP02: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Khung có 2 hàng, mỗi hàng 4 ô. Máy nhìn thấy mấy ô trong một lần?")),
                             ("answer", Text("Kết quả là 8 ô.")),
-                            ("why", Text("Phép nhân viết gọn phép cộng các nhóm bằng nhau. Ta tính được 2 × 4 = 8.")),
+                            ("why", Text("Phép nhân viết gọn phép cộng các nhóm bằng nhau. Ta tính được $2\\times 4=8$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("2*4")),
@@ -364,7 +364,7 @@ pub(super) static LOP02: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Khung có 5 hàng, mỗi hàng 3 ô. Máy nhìn thấy mấy ô trong một lần?")),
                             ("answer", Text("Kết quả là 15 ô.")),
-                            ("why", Text("Phép nhân viết gọn phép cộng các nhóm bằng nhau. Ta tính được 5 × 3 = 15.")),
+                            ("why", Text("Phép nhân viết gọn phép cộng các nhóm bằng nhau. Ta tính được $5\\times 3=15$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("5*3")),
@@ -383,7 +383,7 @@ pub(super) static LOP02: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Khung có 4 hàng, mỗi hàng 5 ô. Máy nhìn thấy mấy ô trong một lần?")),
                             ("answer", Text("Kết quả là 20 ô.")),
-                            ("why", Text("Phép nhân viết gọn phép cộng các nhóm bằng nhau. Ta tính được 4 × 5 = 20.")),
+                            ("why", Text("Phép nhân viết gọn phép cộng các nhóm bằng nhau. Ta tính được $4\\times 5=20$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("4*5")),

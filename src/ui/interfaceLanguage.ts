@@ -43,6 +43,7 @@ const labels: Record<string, [string, string]> = {
   "Skip to content": ["Aller au contenu", "本文へ"], "Science · Bàn Toán": ["Sciences · Bàn Toán", "科学 · Bàn Toán"],
   "← Science areas": ["← Domaines scientifiques", "← 科学の分野"], "Back to Science": ["Retour aux sciences", "科学に戻る"],
   "This area is not on the desk.": ["Ce domaine est introuvable.", "この分野は見つかりません。"],
+  "Choose an exercise": ["Choisir un exercice", "問題を選ぶ"], "Solved": ["Résolu", "正解済み"],
   "Apply it": ["Mise en pratique", "応用問題"], "Choose an answer.": ["Choisis une réponse.", "答えを選んでください。"],
   "Try the algorithm": ["Essayer l’algorithme", "アルゴリズムを試す"], Reset: ["Réinitialiser", "リセット"],
   "Back to example": ["Revenir à l’exemple", "例に戻る"], "Try it": ["Essayer", "試してみよう"],
@@ -101,6 +102,12 @@ const labels: Record<string, [string, string]> = {
   Large: ["Grande", "大きい"], "Extra large": ["Très grande", "特大"],
   "Backup and restore": ["Sauvegarde et restauration", "バックアップと復元"],
   "Reduce motion": ["Réduire les animations", "動きを減らす"],
+  "Download for offline study": ["Télécharger pour réviser hors ligne", "オフラインで学ぶためにダウンロード"],
+  "Automatic": ["Automatique", "自動"], "Always": ["Toujours", "いつも"], "Never": ["Jamais", "しない"],
+  "Automatic: skips the download on mobile data or with Data Saver on.": ["Automatique : rien n’est téléchargé sur les données mobiles ou avec l’économiseur de données.", "自動：モバイルデータやデータセーバーのときはダウンロードしません。"],
+  "The offline copy downloads once, up to about 23 MB.": ["La copie hors ligne se télécharge une fois, environ 23 Mo au plus.", "オフライン用データは一度だけダウンロードします（最大約23MB）。"],
+  "Lessons still open online. Any copy saved on this device is removed.": ["Les leçons restent accessibles en ligne. La copie enregistrée sur cet appareil est supprimée.", "レッスンはオンラインで開けます。この端末に保存したデータは消えます。"],
+  "Add Bàn Toán to the home screen": ["Ajouter Bàn Toán à l’écran d’accueil", "Bàn Toán をホーム画面に追加"],
   "Rain sound": ["Bruit de pluie", "雨音"], "Rain volume": ["Volume de la pluie", "雨音の音量"],
   Language: ["Langue", "言語"], Close: ["Fermer", "閉じる"], "Close menu": ["Fermer le menu", "メニューを閉じる"],
   "Study music": ["Musique pour étudier", "勉強用BGM"], Sections: ["Rubriques", "カテゴリー"],
@@ -166,6 +173,7 @@ export function uiText(lang: InterfaceLanguage, vi: string, en: string) {
     case "Example #": return i ? "れい " + n : "Exemple " + n;
     case "Show step #": return i ? "ステップ " + n + " を みる" : "Voir l’étape " + n;
     case "Hint #": return i ? "ヒント " + n : "Indice " + n;
+    case "Exercise #":
     case "Exercise #.": return i ? "もんだい " + n : "Exercice " + n;
     case "Answer to exercise #": return i ? "もんだい " + n + " の こたえ" : "Réponse à l’exercice " + n;
     case "Enter the answer to exercise #": return i ? "もんだい " + n + " の こたえを かこう" : "Écris la réponse à l’exercice " + n;

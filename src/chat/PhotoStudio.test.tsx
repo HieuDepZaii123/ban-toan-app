@@ -259,6 +259,8 @@ describe("camera lifecycle", () => {
     try {
       fireEvent.click(screen.getByRole("button", { name: "Take photo" }));
       expect((screen.getByRole("button", { name: "Take photo" }) as HTMLButtonElement).disabled).toBe(true);
+      expect(rear.track.stop).toHaveBeenCalledTimes(1);
+      expect((video as HTMLVideoElement).srcObject).toBeNull();
       view.unmount();
       expect(vi.getTimerCount()).toBe(0);
       expect(rear.track.stop).toHaveBeenCalledTimes(1);
@@ -275,14 +277,33 @@ describe("camera lifecycle", () => {
     await act(async () => { resolve(late.stream); });
     expect(late.track.stop).toHaveBeenCalledTimes(1);
   });
+  test("stops synchronously on pagehide even when resume is batched", async () => {
+    const rear = media(), fresh = media();
+    devices(vi.fn().mockResolvedValueOnce(rear.stream).mockResolvedValueOnce(fresh.stream));
+    const view = studio();
+    const first = await screen.findByLabelText<HTMLVideoElement>("Camera viewfinder");
+    await waitFor(() => expect(first.srcObject).toBe(rear.stream));
+    act(() => {
+      window.dispatchEvent(new Event("pagehide"));
+      expect(rear.track.stop).toHaveBeenCalledTimes(1);
+      expect(first.srcObject).toBeNull();
+      window.dispatchEvent(new Event("pageshow"));
+    });
+    await waitFor(() => expect(screen.getByLabelText<HTMLVideoElement>("Camera viewfinder").srcObject).toBe(fresh.stream));
+    view.unmount();
+    expect(rear.track.stop).toHaveBeenCalledTimes(1);
+    expect(fresh.track.stop).toHaveBeenCalledTimes(1);
+  });
   test("releases camera when the page is hidden", async () => {
     const rear = media();
     devices(vi.fn().mockResolvedValue(rear.stream));
     studio();
     await screen.findByRole("button", { name: "Light" });
     Object.defineProperty(document, "hidden", { configurable: true, value: true });
-    fireEvent(document, new Event("visibilitychange"));
-    await waitFor(() => expect(rear.track.stop).toHaveBeenCalledTimes(1));
+    act(() => {
+      document.dispatchEvent(new Event("visibilitychange"));
+      expect(rear.track.stop).toHaveBeenCalledTimes(1);
+    });
   });
   test("releases the camera before decoding a broken file and lets the user reopen it", async () => {
     const rear = media(), next = media();
