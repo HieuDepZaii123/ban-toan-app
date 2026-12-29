@@ -3,6 +3,8 @@
  * xếp thành chương 2 đến 4 bài. Bài nào đã có trong lop11.ts thì giữ bản của main.
  */
 import { lop11 as source } from "./lop11.ts";
+import { noiBai } from "./lopMoi1_5.ts";
+import { daySoThucTe11, gocNghiengThucTe11 } from "./lopMoi10_12.ts";
 import type { GradeBook, GradeChapter, GradeLesson } from "./types.ts";
 import * as m0 from "./lop1011extra.ts";
 import * as m1 from "./lop1011extra2.ts";
@@ -104,4 +106,7 @@ for (const id of [...original, ...extra.keys()]) {
   if (!placed.has(id)) throw new Error("Bài lớp 11 chưa được xếp vào chương: " + id);
 }
 
-export const lop11: GradeBook = { ...source, chapters };
+export const lop11: GradeBook = noiBai({ ...source, chapters }, [
+  ["day-so-nc", daySoThucTe11, ["Dãy số tổng quát, tổng cấp số và ứng dụng", "General sequences, sums of progressions and applications"]],
+  ["goc-kg-11", gocNghiengThucTe11],
+]);

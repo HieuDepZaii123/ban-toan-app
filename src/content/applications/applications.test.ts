@@ -7,9 +7,9 @@ import { loadApplications } from "./load.ts";
 import formulas from "./formulas.ts";
 import foundations from "./foundations.ts";
 import glossary from "./glossary.ts";
-import type { Application } from "./types.ts";
+import type { ExerciseSet } from "./types.ts";
 
-test.each(KNOWLEDGE_IDS)("%s covers each concept exactly once in its own section", async id => {
+test.each(KNOWLEDGE_IDS)("%s covers each concept with its own exercise set in its own section", async id => {
   const [pack, bank] = await Promise.all([loadKnowledge(id), loadApplications(id)]);
   const sections = pack!.sections;
   expect(Object.keys(bank).sort()).toEqual(sections.map(section => section.title).sort());
@@ -33,8 +33,10 @@ test("foundations and finance formulas have matching practice keys", () => {
 
 test("all applications have distinct bilingual prompts, hints, worked solutions and renderable math", async () => {
   const topics = await Promise.all(KNOWLEDGE_IDS.map(loadApplications));
-  const exercises: Application[] = [...topics, foundations].flatMap(bank => Object.values(bank).flatMap(section => Object.values(section)));
-  exercises.push(...Object.values(glossary), ...Object.values(formulas));
+  const sets: ExerciseSet[] = [...topics, foundations].flatMap(bank => Object.values(bank).flatMap(section => Object.values(section)));
+  sets.push(...Object.values(glossary), ...Object.values(formulas));
+  for (const set of sets) expect(set.length).toBeGreaterThanOrEqual(2);
+  const exercises = sets.flat();
   for (const lang of ["vi", "en"] as const) {
     expect(new Set(exercises.map(e => e[lang][0])).size).toBe(exercises.length);
     for (const item of exercises) {

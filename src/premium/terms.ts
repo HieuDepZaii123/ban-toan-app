@@ -4,7 +4,7 @@ export const SUPPORT_EMAIL = (import.meta.env.VITE_SUPPORT_EMAIL as string | und
 /** Days after payment in which a refund can be requested for any reason. The policy page and Upgrade page read this. */
 export const REFUND_DAYS = 7;
 
-/** Days in which a parent can get a full refund when a child under 16 bought Premium without them knowing. */
+/** Days in which a parent can get a full refund when a child under 16 bought Plus without them knowing. */
 export const PARENT_REFUND_DAYS = 30;
 
 /** Working days to answer a refund or data request, and to send the money back once agreed. */

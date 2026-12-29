@@ -1,5 +1,5 @@
 /**
- * Tài liệu ôn tập (Premium): một bản ghi bài giảng cho mỗi tờ, ghép từ nội dung đã kiểm của tờ đó
+ * Tài liệu ôn tập (Plus): một bản ghi bài giảng cho mỗi tờ, ghép từ nội dung đã kiểm của tờ đó
  * (ý chính, bài giảng viết, lỗi hay gặp, ví dụ có lời giải, đề tự luyện kèm đáp án). Không có nội
  * dung mới ở đây, nên số trong tài liệu luôn khớp với tờ. Kết quả là văn bản theo cú pháp của
  * src/docs/model.ts, xem trước bằng renderDoc và tải về PDF / DOCX bằng bộ xuất sẵn có.

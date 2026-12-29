@@ -62,7 +62,7 @@ export function ReviewPage() {
 
   return (
     <PageFrame
-      kicker={t(lang, "Premium · Luyện THPT", "Premium · THPT practice")}
+      kicker={t(lang, "Plus · Luyện THPT", "Plus · THPT practice")}
       title={t(lang, "Kế hoạch ôn lỗi sai", "Mistake review plan")}
       lead={t(
         lang,
@@ -90,10 +90,10 @@ export function ReviewPage() {
               <b>{t(lang, `${plan.total} câu sai đang chờ ôn.`, `${plan.total} missed questions are waiting.`)}</b>
               <span>
                 {premium.kind === "checking"
-                  ? t(lang, " Đang kiểm mã Premium…", " Checking your Premium key…")
-                  : t(lang, " Kế hoạch ôn lỗi sai là tính năng Premium: ôn đúng câu mình sai, đúng ngày cần ôn.", " The review plan is a Premium feature: the questions you missed, on the day you need them.")}
+                  ? t(lang, " Đang kiểm mã gói…", " Checking your plan key…")
+                  : t(lang, " Kế hoạch ôn lỗi sai là tính năng Plus: ôn đúng câu mình sai, đúng ngày cần ôn.", " The review plan is a Plus feature: the questions you missed, on the day you need them.")}
               </span>{" "}
-              <A href="/nang-cap">{t(lang, "Xem Premium", "See Premium")}</A>
+              <A href="/nang-cap">{t(lang, "Xem Plus", "See Plus")}</A>
             </p>
           ) : question && activeId ? (
             <section className="review-card" aria-labelledby="review-q">

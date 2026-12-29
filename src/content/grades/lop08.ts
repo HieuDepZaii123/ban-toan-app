@@ -448,18 +448,18 @@ export const lop08: GradeBook = {
           "id": "hoc-may-8",
           "title": "Dự đoán bằng đường thẳng",
           "titleEn": "Predicting with a line",
-          "summary": "Mô hình tuyến tính dự đoán theo quy tắc y = wx + b. Tăng x một đơn vị làm dự đoán thay đổi w đơn vị.",
+          "summary": "Mô hình tuyến tính dự đoán theo quy tắc $y=wx+b$. Tăng $x$ một đơn vị làm dự đoán thay đổi $w$ đơn vị.",
           "dataNote": "Thử trên mô phỏng với bộ số riêng. Đổi độ dốc rồi quan sát giao điểm với trục tung.",
           "examples": [
             {
-              "prompt": "Với w = 2 và b = 3, giá trị dự đoán tại x = 4 là bao nhiêu?",
+              "prompt": "Với $w=2$ và $b=3$, giá trị dự đoán tại $x=4$ là bao nhiêu?",
               "steps": [
                 {
-                  "claim": "Phần phụ thuộc vào x là 2 × 4 = 8.",
+                  "claim": "Phần phụ thuộc vào $x$ là $2\\cdot 4=8$.",
                   "why": "Thay đầu vào bằng 4 rồi nhân với hệ số góc."
                 },
                 {
-                  "claim": "Ta tính được 2 × 4+(3) = 11.",
+                  "claim": "Ta tính được $2\\cdot 4+3=11$.",
                   "why": "Cộng hệ số tự do sau phép nhân."
                 }
               ],
@@ -474,9 +474,9 @@ export const lop08: GradeBook = {
           ],
           "drills": [
             {
-              "prompt": "Với w = 3 và b = 1, giá trị dự đoán tại x = 4 là bao nhiêu?",
+              "prompt": "Với $w=3$ và $b=1$, giá trị dự đoán tại $x=4$ là bao nhiêu?",
               "answer": "Kết quả là 13.",
-              "why": "Cộng hệ số tự do sau phép nhân. Ta tính được 3 × 4+(1) = 13.",
+              "why": "Cộng hệ số tự do sau phép nhân. Ta tính được $3\\cdot 4+1=13$.",
               "checks": [
                 {
                   "expr": "3*4+(1)",
@@ -493,9 +493,9 @@ export const lop08: GradeBook = {
               }
             },
             {
-              "prompt": "Với w = 5 và b = -7, giá trị dự đoán tại x = 4 là bao nhiêu?",
+              "prompt": "Với $w=5$ và $b=-7$, giá trị dự đoán tại $x=4$ là bao nhiêu?",
               "answer": "Kết quả là 13.",
-              "why": "Cộng hệ số tự do sau phép nhân. Ta tính được 5 × 4+(-7) = 13.",
+              "why": "Cộng hệ số tự do sau phép nhân. Ta tính được $5\\cdot 4+(-7)=13$.",
               "checks": [
                 {
                   "expr": "5*4+(-7)",
@@ -512,9 +512,9 @@ export const lop08: GradeBook = {
               }
             },
             {
-              "prompt": "Với w = -2 và b = 12, giá trị dự đoán tại x = 4 là bao nhiêu?",
+              "prompt": "Với $w=-2$ và $b=12$, giá trị dự đoán tại $x=4$ là bao nhiêu?",
               "answer": "Kết quả là 4.",
-              "why": "Cộng hệ số tự do sau phép nhân. Ta tính được -2 × 4+(12) = 4.",
+              "why": "Cộng hệ số tự do sau phép nhân. Ta tính được $-2\\cdot 4+12=4$.",
               "checks": [
                 {
                   "expr": "-2*4+(12)",
@@ -536,18 +536,18 @@ export const lop08: GradeBook = {
           "id": "hoc-may-tiep-8",
           "title": "Khi nào nơ-ron bật?",
           "titleEn": "When does a neuron activate?",
-          "summary": "Hàm ReLU giữ nguyên số dương và đưa các giá trị còn lại về 0. Với đầu vào x − 1, đồ thị nằm ngang bên trái mốc 1 rồi đi lên.",
-          "dataNote": "Thử trên mô phỏng với bộ số riêng. Theo dõi riêng nhánh x − 1 khi kéo x qua 1. So sánh với tổng hai nhánh.",
+          "summary": "Hàm ReLU giữ nguyên số dương và đưa các giá trị còn lại về 0. Với đầu vào $x-1$, đồ thị nằm ngang bên trái mốc 1 rồi đi lên.",
+          "dataNote": "Thử trên mô phỏng với bộ số riêng. Theo dõi riêng nhánh $x-1$ khi kéo $x$ qua 1. So sánh với tổng hai nhánh.",
           "examples": [
             {
-              "prompt": "Tính ReLU(x − 1) khi x = -2.",
+              "prompt": "Tính $\\text{ReLU}(x-1)$ khi $x=-2$.",
               "steps": [
                 {
-                  "claim": "Đầu vào của ReLU là −2 − 1 = −3.",
+                  "claim": "Đầu vào của ReLU là $-2-1=-3$.",
                   "why": "Trừ 1 trước, sau đó so sánh với 0."
                 },
                 {
-                  "claim": "Ta tính được max(0, -2 − 1) = 0.",
+                  "claim": "Ta tính được $\\max(0;-2-1)=0$.",
                   "why": "Chọn số lớn hơn giữa 0 và hiệu vừa tính, hoặc 0 khi hai số bằng nhau."
                 }
               ],
@@ -562,9 +562,9 @@ export const lop08: GradeBook = {
           ],
           "drills": [
             {
-              "prompt": "Tính ReLU(x − 1) khi x = 3.",
+              "prompt": "Tính $\\text{ReLU}(x-1)$ khi $x=3$.",
               "answer": "Kết quả là 2.",
-              "why": "Chọn số lớn hơn giữa 0 và hiệu vừa tính, hoặc 0 khi hai số bằng nhau. Ta tính được max(0, 3 − 1) = 2.",
+              "why": "Chọn số lớn hơn giữa 0 và hiệu vừa tính, hoặc 0 khi hai số bằng nhau. Ta tính được $\\max(0;3-1)=2$.",
               "checks": [
                 {
                   "expr": "Max(0,3-1)",
@@ -581,9 +581,9 @@ export const lop08: GradeBook = {
               }
             },
             {
-              "prompt": "Tính ReLU(x − 1) khi x = 1.",
+              "prompt": "Tính $\\text{ReLU}(x-1)$ khi $x=1$.",
               "answer": "Kết quả là 0.",
-              "why": "Chọn số lớn hơn giữa 0 và hiệu vừa tính, hoặc 0 khi hai số bằng nhau. Ta tính được max(0, 1 − 1) = 0.",
+              "why": "Chọn số lớn hơn giữa 0 và hiệu vừa tính, hoặc 0 khi hai số bằng nhau. Ta tính được $\\max(0;1-1)=0$.",
               "checks": [
                 {
                   "expr": "Max(0,1-1)",
@@ -600,9 +600,9 @@ export const lop08: GradeBook = {
               }
             },
             {
-              "prompt": "Tính ReLU(x − 1) khi x = 9.",
+              "prompt": "Tính $\\text{ReLU}(x-1)$ khi $x=9$.",
               "answer": "Kết quả là 8.",
-              "why": "Chọn số lớn hơn giữa 0 và hiệu vừa tính, hoặc 0 khi hai số bằng nhau. Ta tính được max(0, 9 − 1) = 8.",
+              "why": "Chọn số lớn hơn giữa 0 và hiệu vừa tính, hoặc 0 khi hai số bằng nhau. Ta tính được $\\max(0;9-1)=8$.",
               "checks": [
                 {
                   "expr": "Max(0,9-1)",
@@ -710,7 +710,7 @@ export const lop08: GradeBook = {
                 },
                 {
                   "claim": "Cạnh huyền bằng $\\sqrt{25}=5$.",
-                  "why": "Độ dài là căn không âm của tổng vừa tính. Bộ $3, 4, 5$ là một tam giác vuông."
+                  "why": "Độ dài là căn không âm của tổng vừa tính. Bộ $3;\\ 4;\\ 5$ là một tam giác vuông."
                 }
               ],
               "ket": "Cạnh huyền bằng $5$.",
@@ -746,7 +746,7 @@ export const lop08: GradeBook = {
               "why": "Hai cạnh góc vuông bằng nhau. Tổng hai bình phương bằng $2$, căn không âm là $\\sqrt{2}$."
             },
             {
-              "prompt": "Kiểm tra bộ độ dài $6, 8, 10$ có phải tam giác vuông không.",
+              "prompt": "Kiểm tra bộ độ dài $6;\\ 8;\\ 10$ có phải tam giác vuông không.",
               "answer": "Có, vì $6^2+8^2=10^2$.",
               "checks": [
                 {
@@ -1002,7 +1002,7 @@ export const lop08: GradeBook = {
                   "why": "Trừ phí cố định khỏi tổng tiền sẽ còn chi phí in. Chia phần này cho đơn giá dương để tìm số tờ."
                 },
                 {
-                  "claim": "Ta tính được $(90-30)\\div 3=20$.",
+                  "claim": "Ta tính được $(90-30):3=20$.",
                   "why": "Trừ phí thiết kế rồi chia cho giá in mỗi tờ."
                 }
               ],
@@ -1019,7 +1019,7 @@ export const lop08: GradeBook = {
             {
               "prompt": "Tổng tiền là 60 nghìn đồng, gồm phí thiết kế 20 nghìn đồng và 2 nghìn đồng mỗi tờ. Đã in bao nhiêu tờ?",
               "answer": "Kết quả là 20 tờ.",
-              "why": "Trừ phí thiết kế rồi chia cho giá in mỗi tờ. Ta tính được $(60-20)\\div 2=20$.",
+              "why": "Trừ phí thiết kế rồi chia cho giá in mỗi tờ. Ta tính được $(60-20):2=20$.",
               "checks": [
                 {
                   "expr": "(60-20)/2",
@@ -1038,7 +1038,7 @@ export const lop08: GradeBook = {
             {
               "prompt": "Tổng tiền là 145 nghìn đồng, gồm phí thiết kế 25 nghìn đồng và 4 nghìn đồng mỗi tờ. Đã in bao nhiêu tờ?",
               "answer": "Kết quả là 30 tờ.",
-              "why": "Trừ phí thiết kế rồi chia cho giá in mỗi tờ. Ta tính được $(145-25)\\div 4=30$.",
+              "why": "Trừ phí thiết kế rồi chia cho giá in mỗi tờ. Ta tính được $(145-25):4=30$.",
               "checks": [
                 {
                   "expr": "(145-25)/4",
@@ -1057,7 +1057,7 @@ export const lop08: GradeBook = {
             {
               "prompt": "Tổng tiền là 255 nghìn đồng, gồm phí thiết kế 45 nghìn đồng và 6 nghìn đồng mỗi tờ. Đã in bao nhiêu tờ?",
               "answer": "Kết quả là 35 tờ.",
-              "why": "Trừ phí thiết kế rồi chia cho giá in mỗi tờ. Ta tính được $(255-45)\\div 6=35$.",
+              "why": "Trừ phí thiết kế rồi chia cho giá in mỗi tờ. Ta tính được $(255-45):6=35$.",
               "checks": [
                 {
                   "expr": "(255-45)/6",
@@ -1090,7 +1090,7 @@ export const lop08: GradeBook = {
                   "why": "Khoản chênh lệch phí ban đầu được bù dần bằng phần tiết kiệm mỗi giờ."
                 },
                 {
-                  "claim": "Ta tính được $(40-10)\\div (15-10)=6$.",
+                  "claim": "Ta tính được $(40-10):(15-10)=6$.",
                   "why": "Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ."
                 }
               ],
@@ -1107,7 +1107,7 @@ export const lop08: GradeBook = {
             {
               "prompt": "Gói A thu trước 30 nghìn đồng và gói B thu trước 10 nghìn đồng. Mỗi giờ B thu 12 nghìn đồng còn A thu 7 nghìn đồng. Sau mấy giờ hai gói có giá bằng nhau?",
               "answer": "Kết quả là 4 giờ.",
-              "why": "Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ. Ta tính được $(30-10)\\div (12-7)=4$.",
+              "why": "Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ. Ta tính được $(30-10):(12-7)=4$.",
               "checks": [
                 {
                   "expr": "(30-10)/(12-7)",
@@ -1126,7 +1126,7 @@ export const lop08: GradeBook = {
             {
               "prompt": "Gói A thu trước 55 nghìn đồng và gói B thu trước 15 nghìn đồng. Mỗi giờ B thu 18 nghìn đồng còn A thu 10 nghìn đồng. Sau mấy giờ hai gói có giá bằng nhau?",
               "answer": "Kết quả là 5 giờ.",
-              "why": "Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ. Ta tính được $(55-15)\\div (18-10)=5$.",
+              "why": "Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ. Ta tính được $(55-15):(18-10)=5$.",
               "checks": [
                 {
                   "expr": "(55-15)/(18-10)",
@@ -1145,7 +1145,7 @@ export const lop08: GradeBook = {
             {
               "prompt": "Gói A thu trước 78 nghìn đồng và gói B thu trước 18 nghìn đồng. Mỗi giờ B thu 25 nghìn đồng còn A thu 19 nghìn đồng. Sau mấy giờ hai gói có giá bằng nhau?",
               "answer": "Kết quả là 10 giờ.",
-              "why": "Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ. Ta tính được $(78-18)\\div (25-19)=10$.",
+              "why": "Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ. Ta tính được $(78-18):(25-19)=10$.",
               "checks": [
                 {
                   "expr": "(78-18)/(25-19)",

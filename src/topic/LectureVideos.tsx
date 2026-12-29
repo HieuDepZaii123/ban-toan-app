@@ -16,7 +16,7 @@ export function LectureVideos({ topicId }: { topicId: string }) {
   const ready = all.filter((video) => embedUrl(video.youtubeId) !== null && video.youtubeId !== SAMPLE_YOUTUBE_ID);
   if (ready.length === 0) return null;
   const list = ready.filter((video) => video.level === level);
-  // Basics lectures are free; exam-level lectures are part of Premium.
+  // Basics lectures are free; exam-level lectures are part of Plus.
   const locked = level === "exam" && premium.kind !== "active";
   return (
     <section className="lectures" aria-labelledby="lecture-title">
@@ -34,9 +34,9 @@ export function LectureVideos({ topicId }: { topicId: string }) {
       </div>
       {locked && list.length > 0 ? (
         <p className="pay-card">
-          <b>{t(lang, `${list.length} video chuẩn thi là Premium.`, `${list.length} exam-level videos are Premium.`)}</b>
-          <span>{premium.kind === "checking" ? t(lang, " Đang kiểm mã Premium…", " Checking your Premium key…") : t(lang, " Video cơ bản xem miễn phí.", " Basics videos are free to watch.")}</span>{" "}
-          <A href="/nang-cap">{t(lang, "Xem Premium", "See Premium")}</A>
+          <b>{t(lang, `${list.length} video chuẩn thi là Plus.`, `${list.length} exam-level videos are Plus.`)}</b>
+          <span>{premium.kind === "checking" ? t(lang, " Đang kiểm mã gói…", " Checking your plan key…") : t(lang, " Video cơ bản xem miễn phí.", " Basics videos are free to watch.")}</span>{" "}
+          <A href="/nang-cap">{t(lang, "Xem Plus", "See Plus")}</A>
         </p>
       ) : null}
       {(locked ? [] : list).map((video) => {

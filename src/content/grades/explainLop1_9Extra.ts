@@ -108,6 +108,126 @@ export const EXPLAIN_LOP1_9_EXTRA: Record<string, Explain> = {
     why: R`Đối xứng qua tâm $O$ đưa mỗi đỉnh sang một đỉnh đối diện, cách $O$ một khoảng như nhau. Các đỉnh phải ghép thành từng cặp nên số đỉnh là số chẵn, còn tam giác có $3$ đỉnh nên không thể có tâm đối xứng.`,
     pit: R`Nhầm tâm đối xứng với trục đối xứng. Trục đối xứng là một đường thẳng để gấp, còn tâm đối xứng là một điểm để quay nửa vòng; hình thang cân có trục nhưng không có tâm đối xứng.`,
   },
+  "so-0": {
+    why: R`Đếm số đồ vật trong một cái hộp rỗng thì không có gì để đếm, nên cần một số riêng cho trường hợp đó. Thêm một nhóm rỗng vào không làm nhóm kia nhiều lên.`,
+    pit: R`Cho rằng $0$ không phải là một số. Số $0$ vẫn là một số, dùng để nói rằng không có gì.`,
+  },
+  "tach-gop": {
+    why: R`Chia một nhóm đồ vật ra hai phần không làm mất đi vật nào. Vì thế hai phần gộp lại luôn bằng cả nhóm, và đây là gốc của cả phép cộng lẫn phép trừ.`,
+    pit: R`Chỉ nhớ một cách tách. Số $5$ tách được thành $4$ và $1$, cũng tách được thành $3$ và $2$.`,
+  },
+  "toan-them": {
+    why: R`Thêm vào là gộp hai nhóm thành một nhóm lớn hơn, và gộp nhóm chính là phép cộng. Vì thế đề nói thêm, tặng thêm hay mua thêm thì mình cộng.`,
+    pit: R`Thấy hai số trong đề là vội trừ. Phải đọc xem đồ vật nhiều lên hay ít đi: nhiều lên thì cộng, ít đi mới trừ.`,
+  },
+  "toan-bot": {
+    why: R`Bớt đi là lấy một phần ra khỏi nhóm, và lấy ra thì phần còn lại ít hơn ban đầu. Phép trừ cho đúng số đồ vật còn lại, và cộng lại phần đã bớt thì được số ban đầu.`,
+    pit: R`Cộng hai số trong đề thay vì trừ. Hãy hỏi xem đồ vật bị lấy đi hay thêm vào, rồi mới chọn phép tính.`,
+  },
+  "cong-tru-1000": {
+    why: R`Số có ba chữ số vẫn chỉ gồm trăm, chục và đơn vị. Cộng hay trừ từng hàng, rồi đổi mười đơn vị thành một chục, mười chục thành một trăm khi cần.`,
+    pit: R`Đặt số có hai chữ số lệch sang trái khi cộng với số có ba chữ số. Chữ số hàng đơn vị phải thẳng cột với hàng đơn vị.`,
+  },
+  "kg-lit": {
+    why: R`Đơn vị đo là một lượng mẫu mọi người thống nhất dùng chung. Vật nặng mấy kilôgam nghĩa là nặng bằng ngần ấy quả cân một kilôgam.`,
+    pit: R`Cộng số kilôgam với số lít. Hai đơn vị đo hai thứ khác nhau nên không cộng với nhau được.`,
+  },
+  "gio-phut": {
+    why: R`Kim phút đi hết một vòng mặt đồng hồ là $60$ phút, và mặt đồng hồ chia thành $12$ số. Từ số này sang số kế tiếp, kim phút đi $60:12=5$ phút.`,
+    pit: R`Thấy kim phút chỉ số $6$ thì đọc là $6$ phút. Số $6$ trên mặt đồng hồ ứng với $30$ phút.`,
+  },
+  "hinh-khoi": {
+    why: R`Tên gọi của hình và khối dựa trên đặc điểm đếm được và nhìn được: số cạnh, số đỉnh, mặt phẳng hay mặt cong. Xoay hình hay đổi kích thước không làm đổi các đặc điểm ấy.`,
+    pit: R`Chỉ gọi hình vuông và hình chữ nhật là hình tứ giác. Mọi hình khép kín có bốn cạnh thẳng đều là hình tứ giác, kể cả khi méo.`,
+  },
+  "bieu-do-tranh": {
+    why: R`Mỗi hình vẽ ứng với đúng một đồ vật, nên hàng dài hơn là hàng có nhiều đồ vật hơn. Nhìn độ dài các hàng là so sánh được ngay, chưa cần đếm.`,
+    pit: R`Vẽ các hình to nhỏ khác nhau hoặc không thẳng cột. Khi đó hàng dài hơn chưa chắc có nhiều hình hơn.`,
+  },
+  "nhieu-hon": {
+    why: R`Hai nhóm xếp thành từng đôi thì phần thừa ra của nhóm lớn chính là hiệu hai số. Vì vậy hỏi nhiều hơn bao nhiêu thì lấy số lớn trừ số bé.`,
+    pit: R`Thấy từ ít hơn là trừ ngay. Khi đề cho số bé và hỏi số lớn thì phải cộng, vì số lớn bằng số bé cộng phần chênh lệch.`,
+  },
+  "bang-nhan-3-9": {
+    why: R`Bảng nhân nào cũng dựng được từ phép cộng lặp. Không cần nhớ rời từng dòng: từ một tích đã biết, thêm hoặc bớt một lần thừa số là ra tích bên cạnh.`,
+    pit: R`Nhầm $6\times 8$ với $7\times 8$ vì hai kết quả $48$ và $56$ đứng gần nhau. Kiểm tra bằng cách thêm một lần $8$ vào $48$.`,
+  },
+  "rut-ve-don-vi": {
+    why: R`Các đơn vị giống nhau thì có giá trị bằng nhau, nên chia tổng cho số đơn vị cho giá trị của một đơn vị. Nhiều đơn vị hơn thì giá trị gấp lên cùng số lần đó, nên nhân lên.`,
+    pit: R`Chỉ làm một phép tính rồi dừng. Cần chia để biết giá trị của một đơn vị trước, rồi mới nhân với số đơn vị mới.`,
+  },
+  "quy-dong": {
+    why: R`Chia mỗi phần của hình thành các phần nhỏ bằng nhau thì số phần lấy và tổng số phần cùng gấp lên, lượng được lấy không đổi. Rút gọn là làm ngược lại, gộp các phần nhỏ thành phần lớn.`,
+    pit: R`Chỉ nhân mẫu mà quên nhân tử. Khi đó phân số mới nhỏ hơn phân số ban đầu.`,
+  },
+  "cong-tru-phan-so": {
+    why: R`Phân số cùng mẫu là các phần to bằng nhau, nên cộng chúng giống như cộng số quả táo. Nhân với $\frac{3}{4}$ là lấy ba phần tư của một lượng: mẫu nhân lên vì chia nhỏ thêm, tử nhân lên vì lấy nhiều phần.`,
+    pit: R`Cộng tử với tử và mẫu với mẫu. Tổng $\frac{1}{2}+\frac{1}{3}$ là $\frac{5}{6}$, không phải $\frac{2}{5}$.`,
+  },
+  "nhan-hai-chu-so": {
+    why: R`Nhân với $23$ là lấy $23$ lần, gồm $3$ lần và $20$ lần. Tính riêng từng phần rồi cộng lại, đó là tính chất phân phối của phép nhân đối với phép cộng.`,
+    pit: R`Viết tích riêng thứ hai thẳng cột với tích riêng thứ nhất. Tích riêng thứ hai là số chục nên phải lùi sang trái một cột.`,
+  },
+  "chia-hai-chu-so": {
+    why: R`Phép chia hỏi số chia được lấy bao nhiêu lần thì vừa bằng số bị chia. Chia từng phần từ hàng cao xuống hàng thấp là trả lời câu hỏi đó theo từng chục, rồi từng đơn vị.`,
+    pit: R`Quên viết chữ số $0$ vào thương khi phần vừa hạ nhỏ hơn số chia. Với $240:12$, thương là $20$ chứ không phải $2$.`,
+  },
+  "tinh-chat": {
+    why: R`Xếp các chấm tròn thành $3$ hàng, mỗi hàng $5$ chấm. Đếm theo hàng được $3\times 5$, đếm theo cột được $5\times 3$, và số chấm vẫn như cũ. Tách mỗi hàng thành hai đoạn thì thấy tính chất phân phối.`,
+    pit: R`Dùng tính chất giao hoán cho phép trừ và phép chia. Hiệu $8-3$ khác $3-8$, thương $8:2$ khác $2:8$.`,
+  },
+  "tong-hieu-4": {
+    why: R`Vẽ hai đoạn thẳng, đoạn dài hơn đoạn ngắn đúng bằng hiệu. Cắt bỏ phần hơn thì còn hai đoạn bằng số bé, nên tổng trừ hiệu bằng hai lần số bé.`,
+    pit: R`Chia đôi tổng rồi coi đó là một trong hai số. Chia đôi tổng chỉ cho số nằm chính giữa hai số cần tìm.`,
+  },
+  "yen-ta-tan": {
+    why: R`Các đơn vị đo khối lượng xếp theo bậc mười, giống các hàng của số tự nhiên. Mỗi đơn vị gấp $10$ lần đơn vị bé hơn liền sau nó.`,
+    pit: R`Nhầm một tạ là $1000$ kilôgam. Tạ là $100$ kilôgam, tấn mới là $1000$ kilôgam.`,
+  },
+  "giay-the-ki": {
+    why: R`Thế kỉ thứ nhất bắt đầu từ năm $1$, không có năm $0$. Vì vậy mỗi thế kỉ kết thúc ở một năm tròn trăm, và năm tròn trăm thuộc về thế kỉ cũ.`,
+    pit: R`Lấy hai chữ số đầu của năm làm số thế kỉ. Năm $1945$ thuộc thế kỉ thứ $20$, không phải thế kỉ thứ $19$.`,
+  },
+  "dien-tich-4": {
+    why: R`Hình vuông cạnh $1$ đềximét có cạnh dài $10$ xentimét, nên chia được thành $10$ hàng, mỗi hàng $10$ ô vuông cạnh $1$ xentimét. Vì thế hai đơn vị diện tích liền nhau gấp nhau $100$ lần, không phải $10$ lần.`,
+    pit: R`Đổi đơn vị diện tích theo bậc $10$ như đơn vị độ dài. Một mét bằng $10$ đềximét, nhưng một mét vuông bằng $100$ đềximét vuông.`,
+  },
+  "cong-tru-thap-phan": {
+    why: R`Dấu phẩy thẳng cột bảo đảm đơn vị cộng với đơn vị, phần mười cộng với phần mười. Đó vẫn là quy tắc cộng từng hàng của số tự nhiên, mở rộng sang bên phải dấu phẩy.`,
+    pit: R`Căn thẳng theo chữ số cuối cùng thay vì theo dấu phẩy. Khi đó $3{,}45+1{,}8$ bị tính thành $3{,}63$.`,
+  },
+  "chia-thap-phan": {
+    why: R`Thương cho biết số bị chia gấp mấy lần số chia. Gấp cả hai số lên cùng một số lần thì tỉ lệ giữa chúng không đổi, nên thương giữ nguyên.`,
+    pit: R`Chỉ dời dấu phẩy của số chia mà quên dời ở số bị chia. Phải nhân cả hai số với cùng $10$ hoặc $100$.`,
+  },
+  "tong-ti": {
+    why: R`Tỉ số cho biết hai số được ghép từ những phần bằng nhau, số này mấy phần và số kia mấy phần. Tổng hai số chính là giá trị của tất cả các phần đó gộp lại.`,
+    pit: R`Lấy tổng chia cho mẫu số của tỉ số. Phải chia cho tổng số phần, tức tử cộng mẫu.`,
+  },
+  "hieu-ti": {
+    why: R`Hai số gồm các phần bằng nhau, nên phần hơn của số lớn cũng là một số nguyên phần. Hiệu hai số chính là giá trị của những phần hơn đó.`,
+    pit: R`Chia hiệu cho tổng số phần như bài tổng và tỉ. Bài cho hiệu thì chia cho hiệu số phần.`,
+  },
+  "chuyen-dong-2": {
+    why: R`Hai vật đi ngược chiều thì mỗi giờ khoảng cách giữa chúng giảm đi tổng hai vận tốc. Đi cùng chiều thì khoảng cách giảm đi hiệu hai vận tốc, nên thời gian gặp nhau là khoảng cách chia cho tổng hoặc hiệu đó.`,
+    pit: R`Dùng tổng hai vận tốc cho hai xe cùng chiều, hoặc hiệu cho hai xe ngược chiều. Hãy vẽ sơ đồ để xem hai xe đang lại gần hay đuổi nhau.`,
+  },
+  "lai-lo": {
+    why: R`Phần trăm so sánh một số với giá vốn, nên giá vốn là $100\%$. Lãi $25\%$ nghĩa là giá bán bằng $125\%$ giá vốn.`,
+    pit: R`So sánh tiền lãi với giá bán thay vì giá vốn. Đề nói lãi so với giá vốn thì phải chia cho giá vốn.`,
+  },
+  "cong-tru-phan-so-6": {
+    why: R`Mẫu số cho biết đơn vị được chia thành mấy phần bằng nhau. Chỉ khi các phần to bằng nhau, tức cùng mẫu, thì cộng số phần mới có nghĩa.`,
+    pit: R`Chọn mẫu chung quá lớn rồi quên rút gọn. Với hai mẫu $6$ và $4$, mẫu chung nhỏ nhất là $12$, không cần dùng $24$.`,
+  },
+  "nhan-chia-phan-so-6": {
+    why: R`Nhân với $\frac{1}{n}$ là chia thành $n$ phần bằng nhau rồi lấy một phần. Phép chia là phép ngược của phép nhân, nên chia cho $\frac{a}{b}$ là nhân với $\frac{b}{a}$, vì hai số này có tích bằng $1$.`,
+    pit: R`Đảo ngược cả hai phân số khi chia. Chỉ đảo phân số đứng sau dấu chia.`,
+  },
+  "tinh-nhanh": {
+    why: R`Các tính chất giao hoán, kết hợp và phân phối luôn đúng với mọi số, nên đổi thứ tự hoặc nhóm lại không làm thay đổi kết quả. Ta chỉ chọn cách nhóm sao cho phép tính ra số tròn.`,
+    pit: R`Đặt thừa số chung sai, chẳng hạn $45\cdot99+45$ thành $45\cdot99$. Số hạng cuối $45$ chính là $45\cdot1$, nên nhóm lại là $45\cdot(99+1)$.`,
+  },
   "cong-tru-da-thuc-7": {
     why: R`Mỗi hạng tử có dạng $ax^n$, nên hai hạng tử cùng số mũ là $ax^n$ và $bx^n$. Đặt $x^n$ làm thừa số chung, ta có $ax^n+bx^n=(a+b)x^n$, nghĩa là chỉ cộng hệ số.`,
     pit: R`Quên đổi dấu mọi hạng tử trong ngoặc khi trừ đa thức. Dấu trừ trước ngoặc làm $-(x-4)$ thành $-x+4$ chứ không phải $-x-4$.`,
@@ -216,6 +336,46 @@ export const EXPLAIN_LOP1_9_EXTRA: Record<string, Explain> = {
     why: R`Độ cao cột giúp so sánh, hướng đoạn thẳng cho thấy xu hướng, góc hình quạt cho thấy tỉ lệ trong tổng. Chọn đúng biểu đồ thì điều muốn nói hiện ra rõ và ít gây hiểu nhầm.`,
     pit: R`Chọn biểu đồ theo vẻ đẹp thay vì mục đích, chẳng hạn dùng hình quạt cho số liệu theo thời gian, hoặc nối đoạn thẳng giữa các nhóm rời rạc, vì đoạn nối khi đó không có ý nghĩa.`,
   },
+  "doi-dinh": {
+    why: R`Hai góc đối đỉnh cùng kề bù với một góc thứ ba. Cả hai đều bằng $180^\circ$ trừ đi góc đó, nên chúng bằng nhau.`,
+    pit: R`Gọi hai góc bằng nhau có chung đỉnh là đối đỉnh. Các cạnh phải làm thành hai cặp tia đối nhau thì mới là góc đối đỉnh.`,
+  },
+  "song-song-7": {
+    why: R`Qua một điểm nằm ngoài một đường thẳng chỉ có đúng một đường thẳng song song với đường thẳng đó. Vì chỉ có một đường như vậy, góc mà nó tạo với cát tuyến bị cố định và bằng đúng góc so le trong.`,
+    pit: R`Dùng tính chất góc so le trong bằng nhau khi chưa biết hai đường thẳng song song. Tính chất ấy chỉ đúng sau khi đã có song song.`,
+  },
+  "luy-thua-huu-ti": {
+    why: R`Lũy thừa là phép nhân lặp, nên nhân hai lũy thừa cùng cơ số là cộng số lượng thừa số, tức cộng số mũ. Chia thì bớt thừa số, tức trừ số mũ.`,
+    pit: R`Nhân số mũ khi nhân hai lũy thừa cùng cơ số. Với $2^3\cdot2^2$ là cộng số mũ được $2^5$, không phải $2^6$.`,
+  },
+  "chia-ti-le": {
+    why: R`Các phần tỉ lệ với $a$, $b$, $c$ nghĩa là chúng bằng $ka$, $kb$, $kc$ với cùng một hệ số $k$. Cộng lại được $k(a+b+c)$ bằng tổng, từ đó tìm được $k$.`,
+    pit: R`Lấy tổng chia cho số các tỉ số mà không cộng các tỉ số. Phải chia cho $a+b+c$, tức tổng các phần.`,
+  },
+  "lap-pt": {
+    why: R`Phương trình là câu văn của đề bài được viết lại bằng kí hiệu. Mỗi mối quan hệ như tổng, hiệu, gấp mấy lần trở thành một phép tính trên ẩn, nên giải phương trình là giải đề bài.`,
+    pit: R`Giải xong phương trình rồi dừng. Còn phải đối chiếu điều kiện của ẩn và trả lời đúng đại lượng đề hỏi.`,
+  },
+  "thales": {
+    why: R`Chia cạnh $AB$ thành các đoạn bằng nhau rồi kẻ qua các điểm chia những đường thẳng song song với $BC$. Các đường này cũng chia cạnh $AC$ thành các đoạn bằng nhau, nên tỉ số số đoạn trên hai cạnh là như nhau.`,
+    pit: R`Lập hai tỉ số lệch nhau: một bên lấy đoạn trên so với cả cạnh, bên kia lấy đoạn trên so với đoạn dưới. Hai tỉ số phải được lập theo cùng một cách.`,
+  },
+  "duong-trung-binh": {
+    why: R`Vì $\frac{AM}{AB}=\frac{AN}{AC}=\frac{1}{2}$ nên theo định lí Thalès đảo, $MN$ song song với $BC$. Tam giác $AMN$ đồng dạng với tam giác $ABC$ theo tỉ số $\frac{1}{2}$, nên $MN$ bằng nửa $BC$.`,
+    pit: R`Nhầm đường trung bình với đường trung tuyến. Đường trung tuyến nối một đỉnh với trung điểm cạnh đối diện, đường trung bình nối hai trung điểm.`,
+  },
+  "phan-giac": {
+    why: R`Qua $B$ kẻ đường thẳng song song với $AD$, cắt đường thẳng $AC$ tại $E$. Tam giác $ABE$ cân tại $A$ nên $AE=AB$, và định lí Thalès cho $\frac{DB}{DC}=\frac{AE}{AC}=\frac{AB}{AC}$.`,
+    pit: R`Ghép sai cặp cạnh. Đoạn $DB$ đi với cạnh $AB$, đoạn $DC$ đi với cạnh $AC$.`,
+  },
+  "xs-ti-so": {
+    why: R`Các kết quả đồng khả năng chia đều toàn bộ khả năng, mỗi kết quả nhận một phần bằng nhau. Biến cố gồm bao nhiêu kết quả thì nhận bấy nhiêu phần.`,
+    pit: R`Quên kiểm tra các kết quả có đồng khả năng không. Một con xúc xắc bị lệch thì không dùng được công thức này.`,
+  },
+  "xs-thuc-nghiem-8": {
+    why: R`Mỗi lần thử có kết quả ngẫu nhiên, nhưng qua rất nhiều lần thử thì tỉ lệ xuất hiện của một biến cố ổn định dần. Giá trị mà tỉ lệ ấy tiến gần tới chính là xác suất của biến cố.`,
+    pit: R`Chờ đợi xác suất thực nghiệm bằng đúng xác suất lí thuyết. Hai số chỉ gần nhau, và gần hơn khi số lần thử lớn.`,
+  },
   "truc-can-mau": {
     why: R`Nhân cả tử và mẫu với cùng một số khác $0$ thì giá trị phân thức không đổi. Chọn số đó là biểu thức liên hợp của mẫu thì mẫu trở thành hiệu hai bình phương $a-b$, không còn căn.`,
     pit: R`Chỉ nhân mẫu mà quên nhân tử, hoặc nhân với $\sqrt{a}+\sqrt{b}$ khi mẫu cũng là $\sqrt{a}+\sqrt{b}$. Phải nhân với biểu thức có dấu ngược lại.`,
@@ -239,5 +399,53 @@ export const EXPLAIN_LOP1_9_EXTRA: Record<string, Explain> = {
   "phep-quay": {
     why: R`Phép quay chỉ xoay mặt phẳng quanh tâm mà không kéo giãn, nên khoảng cách giữa hai điểm bất kì không đổi. Vì thế hình ảnh luôn bằng hình gốc và đa giác đều trùng với chính nó khi quay đúng một góc ở tâm.`,
     pit: R`Nhầm chiều quay hoặc đếm sai số đỉnh đi qua. Phải chia góc quay cho góc ở tâm của một cạnh để biết đỉnh đi qua mấy vị trí.`,
+  },
+  "pt-tich": {
+    why: R`Một tích bằng $0$ thì ít nhất một thừa số bằng $0$, vì tích của hai số khác $0$ thì khác $0$. Do đó chỉ cần cho từng thừa số bằng $0$ rồi giải riêng.`,
+    pit: R`Chia hai vế cho $x$ nên mất nghiệm $x=0$. Với $x^2-5x=0$ phải đặt nhân tử chung $x(x-5)=0$, không được chia.`,
+  },
+  "pt-mau": {
+    why: R`Phân thức chỉ có nghĩa khi mẫu khác $0$, nên điều kiện được tìm trước. Khử mẫu có thể sinh ra nghiệm làm mẫu bằng $0$, nên mọi nghiệm phải được đối chiếu với điều kiện.`,
+    pit: R`Giải xong và nhận luôn nghiệm mà không đối chiếu điều kiện. Nghiệm làm mẫu bằng $0$ là nghiệm ngoại lai và phải bị loại.`,
+  },
+  "can-bac-ba": {
+    why: R`Hàm số $y=x^3$ luôn tăng và nhận mọi giá trị thực. Vì thế với mỗi số $a$ có đúng một số $x$ thỏa $x^3=a$, kể cả khi $a$ âm.`,
+    pit: R`Cho rằng số âm không có căn bậc ba, giống như căn bậc hai. Căn bậc ba của số âm tồn tại và là số âm.`,
+  },
+  "tu-giac-noi-tiep": {
+    why: R`Hai góc đối của tứ giác nội tiếp là hai góc nội tiếp chắn hai cung ghép lại thành cả đường tròn $360^\circ$. Mỗi góc bằng nửa số đo cung bị chắn, nên tổng hai góc bằng $180^\circ$.`,
+    pit: R`Cho rằng tứ giác nào cũng nội tiếp được. Hình bình hành không phải hình chữ nhật có hai góc đối bằng nhau và khác $90^\circ$, nên không nội tiếp.`,
+  },
+  "do-dai-cung": {
+    why: R`Cả đường tròn ứng với $360^\circ$ và có chu vi $2\pi R$. Cung $n^\circ$ chiếm $\frac{n}{360}$ đường tròn, nên độ dài cung và diện tích hình quạt lần lượt bằng $\frac{n}{360}$ của chu vi và của diện tích hình tròn.`,
+    pit: R`Dùng mẫu $360$ cho độ dài cung. Công thức độ dài cung đã rút gọn số $2$ nên có mẫu $180$, còn diện tích hình quạt có mẫu $360$.`,
+  },
+  "khong-gian-mau-9": {
+    why: R`Liệt kê đầy đủ không gian mẫu bảo đảm không bỏ sót và không đếm trùng kết quả nào. Khi mọi kết quả đồng khả năng, chỉ cần đếm là tính được xác suất.`,
+    pit: R`Coi SN và NS là một kết quả. Hai đồng xu phân biệt nên đó là hai kết quả khác nhau của không gian mẫu.`,
+  },
+  "lai-suat": {
+    why: R`Mỗi kỳ, số tiền được nhân với cùng một hệ số $1+r$, vì lãi của kỳ trước cũng sinh lãi. Nhân $n$ lần liên tiếp cho lũy thừa bậc $n$ của hệ số đó.`,
+    pit: R`Cộng lãi theo lãi đơn: $100+10+10=120$ thay vì $121$. Lãi kép tính trên cả tiền lãi đã có, nên phải nhân với $1{,}1$ từng kỳ.`,
+  },
+  "dong-nuoc": {
+    why: R`Dòng nước chảy theo chiều xuôi nên giúp ca nô nhanh thêm, và cản khi ngược dòng. Cộng hai phương trình thì vận tốc dòng nước mất đi, còn trừ hai phương trình thì vận tốc riêng mất đi.`,
+    pit: R`Dùng vận tốc riêng cho cả hai chiều. Xuôi dòng phải cộng vận tốc dòng nước, ngược dòng phải trừ, nên hai vận tốc thực khác nhau.`,
+  },
+  "on10-rut-gon": {
+    why: R`Rút gọn chỉ đổi cách viết, không đổi giá trị, khi mọi bước chia đều chia cho số khác $0$. Vì vậy phải viết điều kiện xác định trước tiên: nó cho biết được phép chia cho những gì.`,
+    pit: R`Tìm được $x$ rồi quên đối chiếu với điều kiện xác định. Giá trị làm mẫu bằng $0$ hoặc làm số dưới căn âm phải bị loại.`,
+  },
+  "on10-vi-et": {
+    why: R`Nếu $x_1$, $x_2$ là hai nghiệm thì $x^2+bx+c=(x-x_1)(x-x_2)$. Nhân vế phải ra và so hệ số, ta được tổng hai nghiệm bằng $-b$ và tích bằng $c$.`,
+    pit: R`Giải ra $m$ mà không đối chiếu điều kiện $\Delta\ge 0$, nhận cả giá trị làm phương trình vô nghiệm.`,
+  },
+  "on10-lap-he": {
+    why: R`Mỗi câu trong đề mô tả một quan hệ giữa các đại lượng. Viết quan hệ đó bằng ẩn là chuyển câu chữ thành phương trình, nên nghiệm của hệ chính là các đại lượng cần tìm.`,
+    pit: R`Quên điều kiện của ẩn và đơn vị, hoặc trả lời sai đại lượng: đề hỏi vận tốc dòng nước nhưng lại trả lời vận tốc ca nô.`,
+  },
+  "on10-hinh": {
+    why: R`Một tứ giác nội tiếp khi bốn đỉnh cùng cách đều một điểm. Hai góc vuông cùng nhìn một đoạn thẳng thì hai đỉnh đó nằm trên đường tròn nhận đoạn ấy làm đường kính, vì góc nội tiếp chắn nửa đường tròn là góc vuông.`,
+    pit: R`Vẽ hình đặc biệt, như tam giác cân hay vuông, rồi dùng tính chất của hình đặc biệt đó cho trường hợp tổng quát.`,
   },
 };

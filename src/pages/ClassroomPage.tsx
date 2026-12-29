@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
+import { track } from "../lib/usage.ts";
+import { usePremium } from "../premium/license.ts";
 import { assignmentLink, bankById, questionsFor } from "../classroom/bank.ts";
 import { decodeResult, findResultCodes, newAssignmentId, MAX_ITEMS, MAX_TITLE, type Assignment, type Result } from "../classroom/codec.ts";
 import {
@@ -11,6 +13,7 @@ import {
   resultsCsv,
   rightCount,
   saveClassBook,
+  gradebookCsv,
   type ClassBook,
 } from "../classroom/store.ts";
 import { downloadBytes } from "../docs/download.ts";
@@ -66,10 +69,11 @@ export function ClassroomPage() {
         </p>
       </aside>
 
-      <NewAssignment onCreate={(item) => { update(addAssignment(book, item)); setOpen(item.id); }} />
+      <NewAssignment onCreate={(item) => { track({ event: "feature", feature: "classroom" }); update(addAssignment(book, item)); setOpen(item.id); }} />
 
       <section className="class-list" aria-labelledby="class-list">
         <h2 id="class-list">{t(lang, "Bài đã giao", "Your assignments")}</h2>
+        <Gradebook book={book} />
         {book.assignments.length === 0 ? (
           <p>{t(lang, "Chưa có bài nào. Bài bạn soạn ở trên sẽ hiện ở đây.", "No assignments yet. The ones you build above appear here.")}</p>
         ) : (
@@ -337,5 +341,35 @@ function AssignmentCard({ item, results, open, onToggle, onAdd, onRemoveResult, 
         </>
       ) : null}
     </article>
+  );
+}
+
+/** Teacher: tải sổ điểm cả lớp qua mọi bài, mở bằng Excel. Các gói khác thấy lời mời. */
+function Gradebook({ book }: { book: ClassBook }) {
+  const lang = useLang();
+  const premium = usePremium();
+  const hasResults = book.assignments.some((item) => (book.results[item.id] ?? []).length > 0);
+  if (!hasResults) return null;
+  if (premium.kind === "active" && premium.tier === "teacher") {
+    return (
+      <p>
+        <button
+          type="button"
+          className="text-btn"
+          onClick={() => {
+            const csv = gradebookCsv(book, (item) => item.ids.map((id) => bankById.get(id)?.answer ?? -1));
+            downloadBytes(new TextEncoder().encode(csv), "so-diem-ca-lop.csv", "text/csv;charset=utf-8");
+          }}
+        >
+          {t(lang, "Tải sổ điểm cả lớp (Excel)", "Download the class gradebook (Excel)")}
+        </button>
+      </p>
+    );
+  }
+  return (
+    <p className="lecture-note">
+      {t(lang, "Sổ điểm gộp mọi bài của cả lớp trong một tệp Excel có trong gói Teacher. ", "A gradebook of every assignment in one Excel file is part of the Teacher plan. ")}
+      <A href="/nang-cap">{t(lang, "Xem các gói", "See the plans")}</A>
+    </p>
   );
 }

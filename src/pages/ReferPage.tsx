@@ -14,12 +14,19 @@ type Stats = {
   commissionApproved: number;
 };
 
+/** Người dùng đã khai mình từ 18 tuổi trên máy này. Học sinh không tham gia chương trình giới thiệu. */
+const ADULT_KEY = "bt-refer-adult";
+
 function vnd(amount: number): string {
   return `${new Intl.NumberFormat("vi-VN").format(amount)}đ`;
 }
 
 export function ReferPage() {
   const lang = useLang();
+  const [adult, setAdult] = useState(() => {
+    try { return localStorage.getItem(ADULT_KEY) === "1"; } catch { return false; }
+  });
+  const [ticked, setTicked] = useState(false);
   const [stats, setStats] = useState<Stats | null>(null);
   const [error, setError] = useState<"" | "code" | "network">("");
   const [copied, setCopied] = useState(false);
@@ -29,21 +36,24 @@ export function ReferPage() {
   }, [lang]);
 
   useEffect(() => {
-    const secret = ownerSecret();
+    if (!adult) return;
+    let live = true;
     void fetch("/api/premium/affiliate", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ action: "stats", ownerSecret: secret }),
+      body: JSON.stringify({ action: "stats", adult: true, ownerSecret: ownerSecret() }),
     }).then(async (res) => {
       const body = await res.json() as Stats & { error?: string };
+      if (!live) return;
       if (!res.ok || !body.code) {
         setError("code");
         return;
       }
       rememberCode(body.code);
       setStats(body);
-    }).catch(() => setError("network"));
-  }, []);
+    }).catch(() => { if (live) setError("network"); });
+    return () => { live = false; };
+  }, [adult]);
 
   const link = stats ? `${window.location.origin}/?ref=${stats.code}` : "";
   const rate = stats ? stats.rateBps / 100 : 0;
@@ -59,12 +69,33 @@ export function ReferPage() {
       title={t(lang, "Giới thiệu bạn bè", "Refer a friend")}
       lead={t(
         lang,
-        "Link của bạn. Hoa hồng ghi khi bạn bè trả Premium. Admin duyệt rồi mới chi.",
-        "Your link. Commission is recorded when a friend pays for Premium. It is paid out once an admin approves it.",
+        "Dành cho phụ huynh, thầy cô và người lớn tự học. Hoa hồng được ghi khi người bạn giới thiệu mua Plus, và chỉ chi sau khi được duyệt.",
+        "For parents, teachers and adult learners. Commission is recorded when someone you referred buys Plus, and it is paid only after approval.",
       )}
     >
+      {!adult ? (
+        <section className="tool-card" aria-labelledby="refer-gate">
+          <h2 id="refer-gate">{t(lang, "Chỉ dành cho người từ 18 tuổi", "For adults aged 18 or older only")}</h2>
+          <p>{t(lang, "Học sinh không tham gia chương trình này và không nhận hoa hồng. Nếu bạn là học sinh, bạn vẫn có thể gửi địa chỉ Bàn Toán cho bạn bè mà không cần mã nào.", "Students do not take part in this programme and do not earn commission. If you are a student, you can still share Bàn Toán with friends without any code.")}</p>
+          <label className="pay-consent">
+            <input type="checkbox" checked={ticked} onChange={(event) => setTicked(event.target.checked)} />
+            <span>{t(lang, "Tôi từ 18 tuổi trở lên.", "I am 18 or older.")}</span>
+          </label>
+          <button
+            type="button"
+            className="pay-btn"
+            disabled={!ticked}
+            onClick={() => {
+              try { localStorage.setItem(ADULT_KEY, "1"); } catch { /* cho lần mở này */ }
+              setAdult(true);
+            }}
+          >
+            {t(lang, "Mở link giới thiệu", "Open my referral link")}
+          </button>
+        </section>
+      ) : null}
       {errorText ? <p className="empty">{errorText}</p> : null}
-      {!stats && !error ? <p className="loading">{t(lang, "Đang mở mã…", "Loading your code…")}</p> : null}
+      {adult && !stats && !error ? <p className="loading">{t(lang, "Đang mở mã…", "Loading your code…")}</p> : null}
       {stats ? (
         <>
           <section className="tool-card">

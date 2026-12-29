@@ -75,19 +75,19 @@ describe("ChatPanel", () => {
     });
   });
 
-  test("keeps free users on hints and points them to Premium for full solutions", async () => {
+  test("keeps free users on hints and points them to Plus for full solutions", async () => {
     const user = userEvent.setup();
     fakeServer({});
     renderAt("/", <ChatPanel onClose={() => undefined} />);
 
     await user.click(screen.getByRole("radio", { name: /Full solution/ }));
 
-    expect(screen.getByRole("status")).toHaveTextContent("Full solutions, checking work and problem photos are Premium.");
+    expect(screen.getByRole("status")).toHaveTextContent("Full solutions, checking work and problem photos are Plus.");
     expect(screen.getByRole("radio", { name: /Hints/ })).toHaveAttribute("aria-checked", "true");
     expect(screen.getByRole("radio", { name: /Full solution/ })).toHaveAttribute("aria-checked", "false");
   });
 
-  test("offers Premium once the free questions for the day are used", async () => {
+  test("offers Plus once the free questions for the day are used", async () => {
     const user = userEvent.setup();
     fakeServer({
       "POST /api/chat": () => ({ body: { message: "No questions left today.", remaining: 0, limit: 8, premium: false } }),
@@ -98,7 +98,7 @@ describe("ChatPanel", () => {
 
     expect(await screen.findByText(/Your 8 free questions for today are used/)).toBeInTheDocument();
     expect(screen.getByRole("status")).toHaveTextContent("No questions left today.");
-    expect(screen.getAllByRole("link", { name: "See Premium" })[0]).toHaveAttribute("href", "/nang-cap");
+    expect(screen.getAllByRole("link", { name: "See Plus" })[0]).toHaveAttribute("href", "/nang-cap");
   });
 
   test("tells the learner to retry when the tutor cannot be reached", async () => {

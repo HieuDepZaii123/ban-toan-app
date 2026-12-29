@@ -26,9 +26,9 @@ export const ABOUT_FAQ: AboutFaqItem[] = [
   },
   {
     q: "Bàn Toán có miễn phí không?",
-    a: "Có bản dùng thử miễn phí. Gói Premium mở thêm chế độ lời giải đầy đủ và kiểm tra bài làm; xem trang Nâng cấp để biết quyền lợi.",
+    a: "Có bản dùng thử miễn phí. Gói Plus mở thêm chế độ lời giải đầy đủ và kiểm tra bài làm; xem trang Nâng cấp để biết quyền lợi.",
     qEn: "Is Bàn Toán free?",
-    aEn: "There is a free version to try. Premium adds full worked solutions and checking your work; see the Upgrade page for what each plan includes.",
+    aEn: "There is a free version to try. Plus adds full worked solutions and checking your work; see the Upgrade page for what each plan includes.",
   },
   {
     q: "Nên bắt đầu học từ đâu?",

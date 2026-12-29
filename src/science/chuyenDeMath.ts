@@ -145,3 +145,24 @@ export function letterCounts(text: string): number[] {
   }
   return counts;
 }
+
+/** Chu kì con lắc đơn dao động nhỏ, $T=2\pi\sqrt{l/g}$, tính bằng giây. */
+export function pendulumPeriod(length: number, g = 9.8): number {
+  return 2 * Math.PI * Math.sqrt(length / g);
+}
+
+/** Tỉ lệ kiểu gen ở trạng thái cân bằng Hardy–Weinberg khi tần số alen A là p. */
+export function hardyWeinberg(p: number): { AA: number; Aa: number; aa: number } {
+  const q = 1 - p;
+  return { AA: p * p, Aa: 2 * p * q, aa: q * q };
+}
+
+/** Phần hạt nhân còn lại sau thời gian t với chu kì bán rã T: $2^{-t/T}$. */
+export function decayLeft(t: number, halfLife: number): number {
+  return Math.pow(2, -t / halfLife);
+}
+
+/** Tần số allele lặn sau n thế hệ khi aa bị đào thải hoàn toàn: $q_n=q_0/(1+nq_0)$. */
+export function recessiveAfter(q0: number, n: number): number {
+  return q0 / (1 + n * q0);
+}

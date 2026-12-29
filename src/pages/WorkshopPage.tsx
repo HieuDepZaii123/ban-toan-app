@@ -22,6 +22,10 @@ const SolidConstruct = lazy(() => import("../workshop/SolidConstruct.tsx").then(
 const SymmetryStudio = lazy(() => import("../workshop/SymmetryStudio.tsx").then(m => ({ default: m.SymmetryStudio })));
 const TriangleSolver = lazy(() => import("../workshop/TriangleSolver.tsx").then(m => ({ default: m.TriangleSolver })));
 const CircleSolver = lazy(() => import("../workshop/CircleSolver.tsx").then(m => ({ default: m.CircleSolver })));
+const RightTriangle = lazy(() => import("../workshop/RightTriangle.tsx").then(m => ({ default: m.RightTriangle })));
+const Thales = lazy(() => import("../workshop/Thales.tsx").then(m => ({ default: m.Thales })));
+const RegularPolygon = lazy(() => import("../workshop/RegularPolygon.tsx").then(m => ({ default: m.RegularPolygon })));
+const CircleAngles = lazy(() => import("../workshop/CircleAngles.tsx").then(m => ({ default: m.CircleAngles })));
 const QuadSolver = lazy(() => import("../workshop/QuadSolver.tsx").then(m => ({ default: m.QuadSolver })));
 const CoordSolver = lazy(() => import("../workshop/CoordSolver.tsx").then(m => ({ default: m.CoordSolver })));
 const SolidSolver = lazy(() => import("../workshop/SolidSolver.tsx").then(m => ({ default: m.SolidSolver })));
@@ -85,8 +89,12 @@ const areas = [
       { label: ["Bản đồ dạng bài", "Problem map"], id: "dang-bai", View: ProblemMap },
       { label: ["Từ đề bài: vẽ và chứng minh", "From a problem: draw and prove"], id: "de-bai", View: ProblemFigure },
       { label: ["Giải tam giác", "Solve a triangle"], id: "giai-tam-giac", View: TriangleSolver },
+      { label: ["Tam giác vuông", "Right triangles"], id: "tam-giac-vuong", View: RightTriangle },
+      { label: ["Ta-lét và đồng dạng", "Thales and similarity"], id: "ta-let", View: Thales },
       { label: ["Dây cung và hình quạt", "Chords and sectors"], id: "day-cung", View: CircleSolver },
+      { label: ["Góc với đường tròn", "Angles and circles"], id: "goc-duong-tron", View: CircleAngles },
       { label: ["Tứ giác đặc biệt", "Special quadrilaterals"], id: "tu-giac", View: QuadSolver },
+      { label: ["Đa giác đều", "Regular polygons"], id: "da-giac-deu", View: RegularPolygon },
       { label: ["Vectơ", "Vectors"], id: "vecto", View: VectorTool },
       { label: ["Tọa độ Oxy", "Coordinates"], id: "toa-do", View: CoordSolver },
       { label: ["Phương trình Oxy", "Equations in the plane"], id: "phuong-trinh-oxy", View: PlaneEquations },

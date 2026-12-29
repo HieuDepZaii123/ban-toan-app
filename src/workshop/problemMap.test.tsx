@@ -14,7 +14,7 @@ test("every problem type points to a real workshop tool", () => {
     expect(tools.has(p.tool), p.tool).toBe(true);
     expect(TOOL_NAMES[p.tool], p.tool).toBeDefined();
   }
-  expect(new Set(CHAPTERS.map((c) => c.grade))).toEqual(new Set([9, 10, 11, 12]));
+  expect(new Set(CHAPTERS.map((c) => c.grade))).toEqual(new Set([8, 9, 10, 11, 12]));
 });
 
 test("filters by grade and by words without accents", () => {
