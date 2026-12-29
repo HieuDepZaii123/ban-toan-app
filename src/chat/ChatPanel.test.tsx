@@ -138,5 +138,25 @@ describe("ChatPanel", () => {
     expect(screen.getByText("Vertex?")).toBeInTheDocument();
     expect(screen.getByText("Use the vertex formula.")).toBeInTheDocument();
   });
+  test("greets with starter questions and explains the chosen answer style", async () => {
+    const user = userEvent.setup();
+    fakeServer({});
+    renderAt("/", <ChatPanel onClose={() => undefined} />);
+    expect(screen.getByText("Hi, I'm the Bàn Toán tutor.")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Try: What is a fraction?" }));
+    expect(question()).toHaveValue("What is a fraction?");
+    expect(screen.getByText(/one step at a time/)).toBeInTheDocument();
+  });
+
+  test("reveals a worked solution one step at a time", async () => {
+    const user = userEvent.setup();
+    fakeServer({ "POST /api/chat": () => ({ body: { reply: "Solve it.\n1. Move 3 across.\n2. Divide by 2.\n3. x = 4." } }) });
+    renderAt("/", <ChatPanel onClose={() => undefined} />);
+    await user.type(question(), "2x + 3 = 11{Enter}");
+    await screen.findByText("Solve it.");
+    await user.click(screen.getByRole("button", { name: "Next step (0/3)" }));
+    expect(screen.getByRole("button", { name: "Next step (1/3)" })).toBeInTheDocument();
+    expect(screen.getByText("Move 3 across.")).toBeVisible();
+  });
 });
 

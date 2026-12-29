@@ -264,3 +264,35 @@ test("keeps old data and explains a storage write failure during restore", async
   expect(localStorage.getItem("ban-toan-license")).toBe("BT-SECRET");
   expect(onReload).not.toHaveBeenCalled();
 });
+
+test("My data lists what this device holds and can stop the shared-drill backup", () => {
+  setLang("vi");
+  localStorage.setItem("ban-toan-misses", "[1,2]");
+  localStorage.setItem("ban-toan-license", "KEY");
+  renderAt("/chinh-sach", <PolicyPage />);
+
+  expect(screen.getByRole("heading", { name: "Dữ liệu của tôi" })).toBeInTheDocument();
+  expect(screen.getByRole("rowheader", { name: /Tiến độ và bài làm/ })).toBeInTheDocument();
+  expect(screen.getByRole("rowheader", { name: /Premium và giới thiệu/ })).toBeInTheDocument();
+  expect(screen.queryByRole("rowheader", { name: /Trò chuyện với gia sư/ })).not.toBeInTheDocument();
+  expect(screen.queryByText("KEY")).not.toBeInTheDocument();
+
+  const sync = screen.getByRole("checkbox", { name: /Sao lưu lựa chọn ở Đề luyện chung/ });
+  expect(sync).toBeChecked();
+  fireEvent.click(sync);
+  expect(sync).not.toBeChecked();
+  expect(localStorage.getItem("bt-drill-sync")).toBe("off");
+  expect(screen.getByText(/Đã tắt trên máy này/)).toBeInTheDocument();
+  fireEvent.click(sync);
+  expect(localStorage.getItem("bt-drill-sync")).toBeNull();
+});
+
+test("states the rights under the personal data law and how long each request takes", () => {
+  setLang("vi");
+  renderAt("/chinh-sach", <PolicyPage />);
+  expect(screen.getByRole("heading", { name: "7. Quyền của bạn với dữ liệu cá nhân" })).toBeInTheDocument();
+  expect(screen.getByText(/Luật số 91\/2025\/QH15/)).toBeInTheDocument();
+  expect(screen.getByText(/xóa trong 20 ngày/)).toBeInTheDocument();
+  expect(screen.getByText(/trẻ từ đủ 7 tuổi/)).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: "8. Liên hệ" })).toBeInTheDocument();
+});
