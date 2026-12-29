@@ -149,3 +149,19 @@ Khi `VITE_TUTOR_ONLINE` khác `"true"` (trang hiện tại), khung chat chạy h
 | Bài làm đúng bị báo sai (8 bài) | 0 | 0 |
 | Thắc mắc có đủ ý chính (101 câu) | 4% | 38,6% |
 | Bài luyện giải đúng (120 bài) | 3,3% | 3,3% |
+
+### Bản sửa: nói «chưa chắc» thay vì trả lời lạc đề
+
+Thắc mắc chỉ được giảng đầy đủ khi khớp rõ một thẻ (`clearMatch` trong `server/chat/doubts.ts`); khớp lỏng thì gia sư nói thẳng là chưa chắc và chỉ bài gần nhất. Lỗi mà bộ kiểm tra chỉ khá chắc (thường là đơn vị, đọc đề) được nói như khả năng: «Có thể bạn sai do…».
+
+Đọc tay từng câu trả lời (người chấm là trợ lý soạn bản sửa, nên là đánh giá của một người):
+
+| | Trước | Sau |
+| :-- | --: | --: |
+| 101 thắc mắc cũ: trả lời chắc chắn mà lạc đề | 24 trên 79 | 4 trên 28 |
+| 40 thắc mắc mới (`scripts/tutor/doubts-held2.json`, viết sau khi chọn ngưỡng): trả lời chắc chắn mà lạc đề | khoảng 12 trên 37 | 1 trên 12 |
+| Bài làm sai gọi đúng nguyên nhân (59) | 52 | 58 |
+| Bài làm đúng bị báo sai (12) | 0 | 0 |
+
+Ngưỡng được chọn khi nhìn bộ 101 câu, nên con số trên bộ đó lạc quan; bộ 40 câu mới chưa dùng để chọn gì.
+

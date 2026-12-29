@@ -170,10 +170,48 @@ export async function doubtNote(question: string, options: { en: boolean; grade?
  * là câu tiếng Anh (thẻ viết bằng tiếng Việt), hoặc không thẻ nào khớp đủ rõ.
  */
 export async function offlineDoubtAnswer(question: string, options: { en: boolean; grade?: number }): Promise<string | null> {
+  const reply = await offlineDoubtReply(question, options);
+  return reply?.text ?? null;
+}
+
+/**
+ * Như trên, nhưng nói rõ mức chắc chắn. «answer»: câu hỏi khớp rõ một thẻ, trả lời đầy đủ. «unsure»: chỉ khớp lỏng,
+ * nên không giảng như thể chắc, mà nói thẳng là chưa chắc và chỉ bài gần nhất để học sinh tự xem hoặc hỏi lại.
+ * Trả lời đúng chủ đề nhưng sai khía cạnh (hỏi «là gì» mà nhận một mẹo giải) còn hại hơn không trả lời.
+ */
+export async function offlineDoubtReply(question: string, options: { en: boolean; grade?: number }): Promise<{ kind: "answer" | "unsure"; text: string; card: ExplainCard } | null> {
   if (options.en || /bàn toán|ban toan|premium|\bplus\b|gói|tài khoản|đăng nhập/iu.test(question)) return null;
   const type = doubtType(question);
   if (!type || type === "wrong") return null;
-  const [top] = await retrieveExplain(question, options.grade, 1);
+  const ranked = await retrieveExplain(question, options.grade, 2);
+  const [top, second] = ranked;
   if (!top || !explainGrounded(question, top) || top.score < 8 || top.inTitle < 1) return null;
-  return teachAnswer(top.card, type);
+  if (clearMatch(question, top, second)) return { kind: "answer", text: teachAnswer(top.card, type), card: top.card };
+  return { kind: "unsure", text: unsureAnswer(top.card), card: top.card };
+}
+
+/**
+ * Khớp rõ: mọi từ nội dung của câu hỏi có trong tên hoặc phần chính của thẻ, phần lớn cụm hai từ cũng vậy,
+ * và thẻ đứng đầu bỏ xa thẻ thứ hai (không phải hai thẻ gần ngang nhau mà chọn đại một).
+ */
+/** Từ đệm trong câu hỏi («sao lại phải…», «có đúng không») không nói câu hỏi về khái niệm nào. */
+const FILLER = new Set(["phai", "khong", "lai", "dung", "chac", "duoc", "luon", "ra", "the", "nao", "vay", "oi", "em", "minh", "nhu", "hon", "co", "thi", "ma"]);
+
+export function clearMatch(question: string, top: ExplainHit, second?: ExplainHit): boolean {
+  const query = groundTokens(stripAsk(question)).filter((t) => !t.split("_").some((w) => FILLER.has(w)));
+  const head = new Set(groundTokens(`${top.card.title} ${top.card.text} ${top.card.plain ?? ""}`));
+  const uni = [...new Set(query.filter((t) => !t.includes("_")))];
+  const bi = [...new Set(query.filter((t) => t.includes("_")))];
+  const uniCover = uni.length ? uni.filter((t) => head.has(t)).length / uni.length : 0;
+  const biCover = bi.length ? bi.filter((t) => head.has(t)).length / bi.length : 1;
+  const gap = second ? top.score / second.score : Infinity;
+  return uniCover === 1 && biCover >= 0.6 && gap >= 1.15;
+}
+
+function unsureAnswer(card: ExplainCard): string {
+  return [
+    "Mình chưa chắc đã hiểu đúng ý câu hỏi, nên chưa giảng để tránh nói sai.",
+    `Phần gần nhất trong Bàn Toán là «${card.title}», xem ở ${card.link}. Ý chính của phần đó: ${cut(card.text, 200)}`,
+    "Nếu chưa đúng điều bạn hỏi, bạn ghi rõ hơn tên khái niệm hoặc chép một ví dụ, mình sẽ tìm lại.",
+  ].join("\n\n");
 }
