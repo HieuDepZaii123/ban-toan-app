@@ -32,8 +32,8 @@ def text(xy,t,font,fill):
     flush()
 x=450
 text((x,150),"Bàn Toán",font=F(b,96),fill="#1c1915")
-text((x,282),"Không học thuộc công thức,",font=F(b,44),fill="#8d3d32")
-text((x,336),"hãy hiểu nó.",font=F(b,44),fill="#0e6b5e")
+text((x,282),"Không chỉ giải được bài toán,",font=F(b,40),fill="#8d3d32")
+text((x,334),"mà còn hiểu được Toán học.",font=F(b,40),fill="#0e6b5e")
 text((x,420),"Toán lớp 1–12: bài học có ví dụ,",font=F(r,32),fill="#4e493f")
 text((x,462),"hình kéo thả và lời giải từng bước.",font=F(r,32),fill="#4e493f")
 img.quantize(colors=96,method=Image.Quantize.MEDIANCUT).save(f"{root}/public/og-cover.png",optimize=True)
