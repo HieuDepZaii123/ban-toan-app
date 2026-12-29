@@ -25,10 +25,10 @@ test("preserves cell positions, repeats and zero, ignoring only missing or malfo
   expect(reviewData("1;".repeat(500))).toBeNull();
 });
 
-test("opens on the data analysis route, updates both charts and clears stale results", () => {
+test("opens on the data analysis route, updates both charts and clears stale results", async () => {
   const path = "/khoa-hoc/du-lieu";
   renderAt(path, <ScienceDesk path={path} />);
-  expect(screen.getByText(/ô 8 \(30\)/)).toBeVisible();
+  expect(await screen.findByText(/ô 8 \(30\)/)).toBeVisible();
   fireEvent.change(screen.getByLabelText("Dãy số"), { target: { value: "0;;0;bad" } });
   expect(screen.getByText("2/4 ô hợp lệ")).toBeVisible();
   const chart = screen.getByRole("img", { name: "Theo thứ tự nhập" });

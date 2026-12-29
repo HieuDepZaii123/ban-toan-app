@@ -1,0 +1,101 @@
+{"q":"Vì sao đếm tiếp thì số sau lại lớn hơn số trước?","type":"why","key":["them","mot"],"grade":1}
+{"q":"sao 34 lại là 3 chục 4 đơn vị mà không phải 4 chục","type":"why","key":["chuc","ben trai"],"grade":1}
+{"q":"Phép cộng có nhớ là gì vậy ạ?","type":"meaning","key":["nho","chuc"],"grade":2}
+{"q":"Tại sao đổi chỗ hai số trong phép cộng thì tổng không đổi?","type":"why","key":["tong","doi cho"],"grade":2}
+{"q":"Vì sao nhân với 10 thì chỉ cần thêm một chữ số 0?","type":"why","key":["hang","chuc"],"grade":3}
+{"q":"Phép chia có dư là gì, số dư phải thế nào?","type":"meaning","key":["du","be hon"],"grade":3}
+{"q":"Chu vi với diện tích khác nhau chỗ nào ạ?","type":"compare","key":["chu vi","dien tich"],"grade":3}
+{"q":"Tại sao muốn so sánh hai số có nhiều chữ số thì phải so hàng cao nhất trước?","type":"why","key":["hang","lon"],"grade":4}
+{"q":"Phân số bằng nhau là gì?","type":"meaning","key":["phan so","cung"],"grade":4}
+{"q":"Vì sao nhân cả tử và mẫu với cùng một số thì phân số không đổi?","type":"why","key":["tu","mau"],"grade":4}
+{"q":"Số thập phân dùng để làm gì ngoài đời?","type":"purpose","key":["thap phan"],"grade":5}
+{"q":"Vì sao chia cho 0,5 lại bằng nhân với 2?","type":"why","key":["nghich dao","chia"],"grade":5}
+{"q":"Tỉ số phần trăm là gì?","type":"meaning","key":["phan tram","100"],"grade":5}
+{"q":"Tại sao a mũ 0 bằng 1?","type":"why","key":["mu","1"],"grade":6}
+{"q":"Số nguyên tố là gì, số 1 có phải số nguyên tố không?","type":"meaning","key":["nguyen to","uoc"],"grade":6}
+{"q":"Vì sao nhân hai số âm lại ra số dương?","type":"why","key":["am","duong"],"grade":6}
+{"q":"ƯCLN với BCNN khác nhau thế nào?","type":"compare","key":["uoc","boi"],"grade":6}
+{"q":"Thứ tự thực hiện phép tính để làm gì, sao không tính từ trái sang phải luôn?","type":"why","key":["ngoac","nhan"],"grade":6}
+{"q":"Số hữu tỉ là gì vậy?","type":"meaning","key":["phan so","mau"],"grade":7}
+{"q":"Tại sao 1/2 + 1/3 không bằng 2/5?","type":"why","key":["quy dong","mau"],"grade":7}
+{"q":"Căn bậc hai số học là gì, sao căn 9 không bằng -3?","type":"meaning","key":["can","khong am"],"grade":7}
+{"q":"Đại lượng tỉ lệ thuận là gì?","type":"meaning","key":["ti le","he so"],"grade":7}
+{"q":"Vì sao tổng ba góc trong tam giác bằng 180 độ?","type":"why","key":["song song","180"],"grade":7}
+{"q":"Hai tam giác bằng nhau khi nào?","type":"when","key":["canh","goc"],"grade":7}
+{"q":"Vì sao (a+b)^2 không bằng a^2 + b^2?","type":"why","key":["2ab"],"grade":8}
+{"q":"Hằng đẳng thức dùng để làm gì?","type":"purpose","key":["hang dang thuc"],"grade":8}
+{"q":"Phân tích đa thức thành nhân tử là gì?","type":"meaning","key":["nhan tu","tich"],"grade":8}
+{"q":"Định lý Pythagore vì sao đúng?","type":"why","key":["canh huyen","binh phuong"],"grade":8}
+{"q":"Tại sao giải phương trình bậc nhất được chuyển vế đổi dấu?","type":"why","key":["hai ve","cung"],"grade":8}
+{"q":"Khi nào thì hai tam giác đồng dạng?","type":"when","key":["dong dang","ti le"],"grade":8}
+{"q":"Vì sao chia hai vế bất phương trình cho số âm phải đổi chiều?","type":"why","key":["doi chieu","am"],"grade":9}
+{"q":"Hệ phương trình bậc nhất hai ẩn vô nghiệm nghĩa là gì?","type":"meaning","key":["song song","nghiem"],"grade":9}
+{"q":"Vì sao trục căn thức ở mẫu thì nhân với biểu thức liên hợp?","type":"why","key":["lien hop","mau"],"grade":9}
+{"q":"Hệ thức Vi-ét để làm gì?","type":"purpose","key":["tong","tich"],"grade":9}
+{"q":"Tại sao góc nội tiếp bằng nửa góc ở tâm?","type":"why","key":["noi tiep","o tam"],"grade":9}
+{"q":"Tứ giác nội tiếp là gì, khi nào một tứ giác nội tiếp được?","type":"when","key":["noi tiep","180"],"grade":9}
+{"q":"sin cos tan trong tam giác vuông là gì","type":"meaning","key":["doi","ke"],"grade":9}
+{"q":"Vì sao delta âm thì phương trình bậc hai vô nghiệm?","type":"why","key":["binh phuong","am"],"grade":10}
+{"q":"Tại sao a>0 thì parabol quay lên?","type":"why","key":["parabol","thap nhat"],"grade":10}
+{"q":"Đỉnh của parabol có ý nghĩa gì?","type":"meaning","key":["dinh","lon nhat"],"grade":10}
+{"q":"Vì sao giải phương trình chứa căn xong phải thử lại nghiệm?","type":"why","key":["binh phuong","ngoai lai"],"grade":10}
+{"q":"Tích vô hướng của hai vectơ là gì, sao ra một số chứ không phải vectơ?","type":"meaning","key":["vo huong","cos"],"grade":10}
+{"q":"Khi nào thì hai vectơ vuông góc?","type":"when","key":["vo huong","0"],"grade":10}
+{"q":"Bất đẳng thức Cô-si dùng khi nào?","type":"when","key":["khong am","dau bang"],"grade":10}
+{"q":"Vì sao bất đẳng thức AM-GM đúng?","type":"why","key":["binh phuong","khong am"],"grade":10}
+{"q":"Hoán vị, chỉnh hợp và tổ hợp khác nhau thế nào?","type":"compare","key":["thu tu","chon"],"grade":10}
+{"q":"Tại sao tổ hợp không quan tâm thứ tự?","type":"why","key":["thu tu","to hop"],"grade":10}
+{"q":"Xác suất có điều kiện là gì?","type":"meaning","key":["dieu kien","p(b)"],"grade":11}
+{"q":"Vì sao P(A|B) không bằng P(B|A)?","type":"why","key":["dieu kien","bayes"],"grade":11}
+{"q":"Phương sai dùng để làm gì?","type":"purpose","key":["phan tan","trung binh"],"grade":11}
+{"q":"Trung vị với trung bình cộng khác nhau thế nào?","type":"compare","key":["trung vi","trung binh"],"grade":11}
+{"q":"Vì sao sin^2 x + cos^2 x = 1?","type":"why","key":["duong tron","pythagore"],"grade":11}
+{"q":"Radian là gì, sao không dùng độ cho tiện?","type":"meaning","key":["ban kinh","cung"],"grade":11}
+{"q":"Cấp số cộng với cấp số nhân khác nhau chỗ nào?","type":"compare","key":["cong sai","cong boi"],"grade":11}
+{"q":"Vì sao tổng n số hạng đầu của cấp số cộng là n(u1+un)/2?","type":"why","key":["cap","ghep"],"grade":11}
+{"q":"Logarit là gì vậy?","type":"meaning","key":["logarit","mu"],"grade":11}
+{"q":"Tại sao cơ số của logarit phải dương và khác 1?","type":"why","key":["co so","khac 1"],"grade":11}
+{"q":"Vì sao log(ab) = log a + log b?","type":"why","key":["mu","cong"],"grade":11}
+{"q":"Giới hạn của dãy số nghĩa là gì?","type":"meaning","key":["gioi han","gan"],"grade":11}
+{"q":"Hàm số liên tục là gì?","type":"meaning","key":["lien tuc","gioi han"],"grade":11}
+{"q":"Đạo hàm có ý nghĩa gì?","type":"meaning","key":["toc do","tiep tuyen"],"grade":11}
+{"q":"Vì sao đạo hàm của x^2 là 2x?","type":"why","key":["gioi han","2x"],"grade":11}
+{"q":"Đạo hàm dùng để làm gì ngoài đời?","type":"purpose","key":["toc do","thay doi"],"grade":11}
+{"q":"Tại sao đạo hàm bằng 0 chưa chắc là cực trị?","type":"why","key":["doi dau","cuc tri"],"grade":12}
+{"q":"Tiệm cận ngang là gì?","type":"meaning","key":["tiem can","vo cuc"],"grade":12}
+{"q":"Vì sao hàm đồng biến khi đạo hàm dương?","type":"why","key":["dong bien","dao ham"],"grade":12}
+{"q":"Nguyên hàm là gì?","type":"meaning","key":["nguyen ham","dao ham"],"grade":12}
+{"q":"Vì sao tích phân lại tính được diện tích?","type":"why","key":["dien tich","tong"],"grade":12}
+{"q":"Tích phân và nguyên hàm khác nhau thế nào?","type":"compare","key":["nguyen ham","tich phan"],"grade":12}
+{"q":"Tại sao tính diện tích phải lấy trị tuyệt đối của f(x)?","type":"why","key":["tri tuyet doi","dien tich"],"grade":12}
+{"q":"Vectơ pháp tuyến của mặt phẳng là gì?","type":"meaning","key":["phap tuyen","vuong goc"],"grade":12}
+{"q":"Khi nào dùng công thức khoảng cách từ điểm đến mặt phẳng?","type":"when","key":["khoang cach","mat phang"],"grade":12}
+{"q":"Thể tích khối chóp sao lại bằng 1/3 đáy nhân cao?","type":"why","key":["1/3","lang tru"],"grade":12}
+{"q":"Ma trận khả nghịch là gì?","type":"meaning","key":["dinh thuc","nghich dao"],"grade":13}
+{"q":"Định thức bằng 0 có nghĩa là gì?","type":"meaning","key":["dinh thuc","nghiem"],"grade":13}
+{"q":"Kỳ vọng của biến ngẫu nhiên là gì?","type":"meaning","key":["ky vong","trung binh"],"grade":13}
+{"q":"Phân phối chuẩn dùng để làm gì?","type":"purpose","key":["chuan","trung binh"],"grade":13}
+{"q":"Chuỗi số hội tụ nghĩa là gì?","type":"meaning","key":["hoi tu","tong"],"grade":13}
+{"q":"Vì sao con lắc đơn dài hơn thì dao động chậm hơn?","type":"why","key":["chu ky","chieu dai"],"grade":0}
+{"q":"Chu kỳ bán rã là gì?","type":"meaning","key":["ban ra","mot nua"],"grade":0}
+{"q":"Vì sao định luật Hardy–Weinberg cho p^2 + 2pq + q^2 = 1?","type":"why","key":["tan so","alen"],"grade":0}
+{"q":"pH là gì, sao pH càng nhỏ càng chua?","type":"meaning","key":["ph","log"],"grade":0}
+{"q":"Lãi kép khác lãi đơn thế nào?","type":"compare","key":["lai","goc"],"grade":0}
+{"q":"Lạm phát là gì?","type":"meaning","key":["lam phat","gia"],"grade":0}
+{"q":"Cung và cầu quyết định giá thế nào?","type":"why","key":["cung","cau"],"grade":0}
+{"q":"Vì sao giá trái phiếu giảm khi lãi suất tăng?","type":"why","key":["loi suat","gia"],"grade":0}
+{"q":"Khấu hao tài sản là gì?","type":"meaning","key":["khau hao","tai san"],"grade":0}
+{"q":"Phương trình cân bằng hóa học để làm gì?","type":"purpose","key":["nguyen tu","can bang"],"grade":0}
+{"q":"Mol là gì vậy?","type":"meaning","key":["mol"],"grade":0}
+{"q":"Vì sao động lượng được bảo toàn khi hai vật va chạm?","type":"why","key":["dong luong","bao toan"],"grade":0}
+{"q":"GDP là gì?","type":"meaning","key":["gdp"],"grade":0}
+{"q":"Em giải x^2 = 4 ra x = 2 thôi, sai ở đâu ạ?","type":"wrong","key":["-2","nghiem"],"grade":9}
+{"q":"Em tính 1/2 + 1/3 = 2/5, em sai chỗ nào?","type":"wrong","key":["quy dong","mau"],"grade":6}
+{"q":"Mình bình phương hai vế căn(x+1)=x-1 được x=0 và x=3, sai ở đâu?","type":"wrong","key":["thu lai","ngoai lai"],"grade":10}
+{"q":"Em chia hai vế -2x > 6 cho -2 được x > -3, em sai ở đâu?","type":"wrong","key":["doi chieu","am"],"grade":9}
+{"q":"Em khai triển (x+3)^2 = x^2 + 9 có đúng không?","type":"wrong","key":["2ab","6x"],"grade":8}
+{"q":"vi sao chia cho so am thi doi chieu bat dang thuc","type":"why","key":["doi chieu","am"],"grade":9}
+{"q":"dao ham la gi vay","type":"meaning","key":["toc do","tiep tuyen"],"grade":11}
+{"q":"tai sao log co so phai khac 1","type":"why","key":["co so","khac 1"],"grade":11}
+{"q":"Why is the derivative of x^2 equal to 2x?","type":"why","key":["limit","2x"],"grade":11}
+{"q":"What does conditional probability mean?","type":"meaning","key":["given","p(b)"],"grade":11}

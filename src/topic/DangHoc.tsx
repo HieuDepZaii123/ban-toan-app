@@ -38,7 +38,7 @@ export function DangHoc({ topicId }: { topicId: string }) {
       <p className="lecture-note">Mỗi bước có một lý do. Nếu điều kiện chỉ là cần, hãy thử lại vào đề.</p>
       {pack.dang.map((dang) => (
         <article key={dang.name} className="tool-card">
-          <h3>{dang.name}</h3>
+          <h3><MathText text={dang.name} /></h3>
           <p><b>Nhận dạng.</b> <MathText text={dang.nhanDang} /></p>
           <p><b>Phương pháp.</b> <MathText text={dang.phuongPhap} /></p>
           <WorkedBlock item={dang.viDu} />

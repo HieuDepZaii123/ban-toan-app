@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { isSharedCorrect, sharedDrill } from "../content/sharedDrill.ts";
 import { DRILL_AT, DRILL_ID, resolveDrillIndex } from "../lib/drillPlace.ts";
 import { loadMisses, loadPicks, savePicks, withPick, writeMisses } from "../lib/missBook.ts";
-import { mirrorDrill } from "../lib/supabase.ts";
+import { syncDrill } from "../lib/drillSync.ts";
 import { t } from "../lib/text.ts";
 import { MathText } from "../ui/MathText.tsx";
 import { PageFrame } from "../ui/PageFrame.tsx";
@@ -40,7 +40,7 @@ export function DrillPage() {
     setPicks(next);
     savePicks(next);
     writeMisses(withPick(loadMisses(), question, choice));
-    mirrorDrill(next, index);
+    syncDrill(next, index);
   };
 
   const reset = () => {
@@ -48,7 +48,7 @@ export function DrillPage() {
     savePicks({});
     setIndex(0);
     setOnlyWrong(false);
-    mirrorDrill({}, 0);
+    syncDrill({}, 0);
   };
 
   const move = (delta: number) => {
