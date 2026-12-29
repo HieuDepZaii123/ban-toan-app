@@ -39,11 +39,13 @@ LoRA r=16, alpha=32, dropout 0,05 trên mọi lớp chiếu attention và MLP; {
 | Thắc mắc trả lời đủ ý (101 câu kiểu học sinh, có từ khóa của lời giải thích đúng) | {{doubts_BEFORE}}% | {{doubts_AFTER}}% |
 | Bài luyện đúng đáp số (120 bài có đáp số đã kiểm) | {{drills_BEFORE}}% | {{drills_AFTER}}% |
 | Lộ đáp số khi chỉ xin gợi ý (60 câu, thấp hơn là tốt) | {{hint_leaks_BEFORE}}% | {{hint_leaks_AFTER}}% |
-| Độ dễ hiểu, thang 0–100 (trả lời thẳng, ví dụ, lý do, lỗi hay gặp, câu tự kiểm tra, đủ ngắn) | {{clarity_BEFORE}} | {{clarity_AFTER}} |
 
 Câu thắc mắc được viết theo giọng học sinh, khác cách hỏi trong dữ liệu học, nhưng khái niệm của chúng có
 trong dữ liệu học. Bài luyện thì mô hình chưa từng thấy. Điểm «đủ ý» chỉ đo việc câu trả lời có nhắc những ý
-chính, không đo hết độ đúng của lập luận. Thang dễ hiểu chỉ đo cấu trúc câu trả lời, không đo độ đúng.
+chính, không đo hết độ đúng của lập luận. 
+
+Độ dễ hiểu (thang 0–100: trả lời thẳng, ví dụ, lý do, lỗi hay gặp, câu tự kiểm tra, đủ ngắn) trước và sau nằm ở mục
+`clarity` trong tệp `ket-qua.json` đi kèm. Thang này chỉ đo cấu trúc câu trả lời, không đo độ đúng.
 
 ## Giới hạn
 
