@@ -7,6 +7,8 @@ import { ScienceStudy } from "./ScienceStudy.tsx";
 const examples = [
   ["tai-chinh", 0, "Premium 2%", "2% premium"],
   ["tai-chinh", 1, "188 đơn vị tiền", "188 monetary units"],
+  ["tai-chinh", 1, "418,75 và 984,27", "418.75 and 984.27", 3],
+  ["tai-chinh", 1, "17,18 triệu", "17.18 million", 4],
   ["tai-chinh", 2, "1,8 điểm phần trăm", "1.8 percentage points"],
   ["ke-toan", 0, "55 triệu đồng", "55 million VND"],
   ["ke-toan", 1, "Có Phải trả người bán 7", "credit Accounts Payable 7"],
@@ -16,14 +18,14 @@ const examples = [
 
 for (const lang of ["vi", "en"] as const) {
   const vi = lang === "vi";
-  for (const [id, level, vn, en] of examples) {
+  for (const [id, level, vn, en, number = 2] of examples) {
     test(`${lang} ${id} level ${level} shows a hint before the worked answer`, () => {
       setLang(lang);
       renderAt(`/khoa-hoc/${id}`, <ScienceStudy id={id} />);
       expect(screen.getByRole("heading", {name: /Giá so với|Price versus|ghi sổ kép|double entry|z-score/i})).toBeVisible();
       const tabs = screen.getAllByRole("tab");
       fireEvent.click(tabs[level]!);
-      const block = screen.getByRole("group", {name: vi ? "Bài luyện 2" : "Practice 2"});
+      const block = screen.getByRole("group", {name: vi ? "Bài luyện " + number : "Practice " + number});
       const click = (name: string) => fireEvent.click(within(block).getByRole("button", {name}));
       click(vi ? "Gợi ý" : "Hint");
       expect(block).not.toHaveTextContent(vi ? vn : en);
