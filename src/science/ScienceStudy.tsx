@@ -1,3 +1,11 @@
+import { AccountingMath } from "./accountingMath/AccountingMath.tsx";
+import { UiDesign } from "./uiDesign/UiDesign.tsx";
+import { PersonalFinance } from "./personalFinance/PersonalFinance.tsx";
+import { DcfStreams } from "./appliedFinance/DcfStreams.tsx";
+import { InterestComparison } from "./appliedFinance/InterestComparison.tsx";
+import { MmEasyProof } from "./MmEasyProof.tsx";
+import { VietnamTax } from "./VietnamTax.tsx";
+import { MmTheoremLab } from "./MmTheoremLab.tsx";
 import { ConceptPractice } from "../ui/ConceptPractice.tsx";
 import foundations from "../content/applications/foundations.ts";
 import { uiText } from "../ui/interfaceLanguage.ts";
@@ -25,8 +33,10 @@ import { scienceFoundations } from "./scienceFoundations.ts";
 import { EconomicsMathLab } from "./EconomicsMathLab.tsx";
 import { BookFairLab } from "./BookFairLab.tsx";
 import { PositionLab } from "./PositionLab.tsx";
+import { DataLab } from "./DataLab.tsx";
 import { ScienceFieldwork } from "./Fieldwork.tsx";
 import { ScienceChuyenDe } from "./ScienceChuyenDe.tsx";
+import { MlAtlas } from "./mlAtlas/MlAtlas.tsx";
 
 const LAYERS = [
   ["basic", "Cơ bản", "Foundations"],
@@ -46,6 +56,16 @@ export function ScienceStudy({ id }: { id: ScienceId }) {
   return (
     <section className="sang-tao" aria-label={uiText(reading.language, "Bài luyện", "Practice")}>
       {intro}
+      {(id === "tai-chinh" || id === "dinh-gia") && <>
+        <InterestComparison lang={reading.comparing ? "en" : reading.language} />
+        <DcfStreams lang={reading.comparing ? "en" : reading.language} />
+      </>}
+      {id === "tai-chinh" && <PersonalFinance lang={lang} />}
+      {id === "ke-toan" && <AccountingMath lang={reading.comparing ? "en" : reading.language} />}
+      {id === "lap-trinh-web" && <UiDesign lang={reading.comparing ? "en" : reading.language} />}
+      {id === "cau-truc-von" && <MmEasyProof lang={lang} />}
+      {id === "cau-truc-von" && <VietnamTax lang={reading.comparing ? "en" : reading.language} />}
+      {id === "cau-truc-von" && <MmTheoremLab lang={lang} />}
       {editions && foundation ? (
         <section className="policy" aria-labelledby={`science-foundations-${id}`}>
           <h2 id={`science-foundations-${id}`}>{reading.translate(foundation.title)}</h2>
@@ -61,6 +81,7 @@ export function ScienceStudy({ id }: { id: ScienceId }) {
         </section>
       ) : null}
       <ScienceModels area={id} lang={lang} />
+      {id === "du-lieu" && <DataLab lang={lang} />}
       {id === "kinh-te" && <>
         <EconomicsMathLab lang={lang} />
         <BookFairLab lang={lang} />
@@ -81,6 +102,7 @@ export function ScienceStudy({ id }: { id: ScienceId }) {
       <LayerBody language={reading.language} key={id + layer} layer={translateLayer(lesson[layer], reading.translate)} lang={lang} />
       {id === "ke-toan" && layer === "adv" && <NotebookLab lang={lang} />}
       {id === "tai-chinh" ? <><FinanceLab /><RegressionLab /><PositionLab lang={lang} /></> : null}
+      {id === "may-hoc" && <MlAtlas lang={lang} />}
       <ScienceChuyenDe area={id} lang={lang} />
       <ScienceFieldwork id={id} />
     </section>

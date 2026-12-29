@@ -156,6 +156,94 @@ export const quadraticDang: TopicDang = {
         checks: [{ expr: "(1-1)**2-4", expect: "-4" }],
       },
     },
+    {
+      name: "Định lí Vi-ét và biểu thức đối xứng của hai nghiệm",
+      nhanDang: R`Đề cho phương trình bậc hai có hai nghiệm $x_1,x_2$ và hỏi một biểu thức không đổi khi đổi chỗ hai nghiệm, như $x_1^2+x_2^2$ hay $\frac{1}{x_1}+\frac{1}{x_2}$, mà không cần giải ra nghiệm.`,
+      phuongPhap: R`Kiểm tra $\Delta\ge 0$ để chắc hai nghiệm thực tồn tại. Đặt $S=x_1+x_2=-\frac ba$ và $P=x_1x_2=\frac ca$. Viết biểu thức theo $S$ và $P$: $x_1^2+x_2^2=S^2-2P$, $x_1^3+x_2^3=S^3-3PS$, $\frac1{x_1}+\frac1{x_2}=\frac SP$ khi $P\neq 0$. Mọi biểu thức đối xứng đều viết được theo $S$ và $P$.`,
+      viDu: {
+        prompt: R`Phương trình $x^2-5x+3=0$ có hai nghiệm $x_1,x_2$. Tính $x_1^2+x_2^2$ và $x_1^3+x_2^3$.`,
+        steps: [
+          { claim: R`Ta có $\Delta=25-12=13>0$, nên có hai nghiệm thực, với $S=5$ và $P=3$.`, why: R`Vi-ét chỉ cho số thực khi hai nghiệm thực tồn tại, nên phải xét dấu biệt thức trước khi dùng $S$ và $P$.` },
+          { claim: R`Khi đó $x_1^2+x_2^2=S^2-2P=25-6=19$.`, why: R`Khai triển $(x_1+x_2)^2$ được $x_1^2+x_2^2+2x_1x_2$, nên bớt đi $2P$ là còn tổng bình phương.` },
+          { claim: R`Và $x_1^3+x_2^3=S^3-3PS=125-45=80$.`, why: R`Khai triển $(x_1+x_2)^3$ có thêm $3x_1x_2(x_1+x_2)$, tức $3PS$, nên bớt đi phần đó.` },
+        ],
+        ket: R`Tổng bình phương là $19$, tổng lập phương là $80$.`,
+        checks: [
+          { expr: "5**2-2*3", expect: "19" },
+          { expr: "expand(((5+sqrt(13))/2)**3+((5-sqrt(13))/2)**3)", expect: "80" },
+        ],
+      },
+      loi: "Dùng Vi-ét khi biệt thức âm rồi kết luận về nghiệm thực, hoặc quên điều kiện P khác 0 khi chia.",
+      ungDung: "Kiểm tra nhanh nghiệm của phương trình trong vật lí và kinh tế mà không cần tính căn, và rút gọn bài toán tham số trong đề thi.",
+      kyNang: "Biến đổi về đại lượng trung gian S và P, nhìn ra tính đối xứng để tránh tính toán dài.",
+      luyen: {
+        kind: "luyen",
+        prompt: R`Phương trình $x^2-3x-5=0$ có hai nghiệm $x_1,x_2$. Tính $\frac1{x_1}+\frac1{x_2}$ và $x_1^2+x_2^2$.`,
+        think: R`Kiểm tra biệt thức, viết $S$ và $P$, rồi đưa từng biểu thức về $S$ và $P$.`,
+        answer: R`Tổng nghịch đảo là $-\frac35$, tổng bình phương là $19$.`,
+        steps: [
+          { claim: R`Có $\Delta=9+20=29>0$, nên $S=3$ và $P=-5$.`, why: R`Biệt thức dương nên có hai nghiệm thực, và $P$ khác $0$ nên được phép chia cho $P$.` },
+          { claim: R`Vậy $\frac1{x_1}+\frac1{x_2}=\frac SP=-\frac35$ và $x_1^2+x_2^2=9+10=19$.`, why: R`Quy đồng hai phân số được $\frac{x_1+x_2}{x_1x_2}$, còn tổng bình phương dùng $S^2-2P$ như ví dụ.` },
+        ],
+        checks: [{ expr: "Rational(3,-5)", expect: "-Rational(3,5)" }, { expr: "3**2-2*(-5)", expect: "19" }],
+      },
+    },
+    {
+      name: "Phương trình trùng phương",
+      nhanDang: R`Phương trình có dạng $ax^4+bx^2+c=0$, chỉ chứa lũy thừa chẵn của $x$.`,
+      phuongPhap: R`Đặt $t=x^2$ với điều kiện $t\ge 0$. Giải phương trình bậc hai $at^2+bt+c=0$, loại nghiệm $t<0$. Mỗi nghiệm $t>0$ cho hai nghiệm $x=\pm\sqrt t$, nghiệm $t=0$ cho một nghiệm $x=0$. Số nghiệm của phương trình gốc vì vậy là $0$, $1$, $2$, $3$ hoặc $4$.`,
+      viDu: {
+        prompt: R`Giải $x^4-5x^2+4=0$.`,
+        steps: [
+          { claim: R`Đặt $t=x^2\ge 0$, được $t^2-5t+4=0$, nên $t=1$ hoặc $t=4$.`, why: R`Thay $x^2$ bằng một ẩn mới đưa phương trình bậc bốn về bậc hai, và cả hai nghiệm đều không âm nên được giữ.` },
+          { claim: R`Với $t=1$ có $x=\pm1$; với $t=4$ có $x=\pm2$.`, why: R`Mỗi giá trị dương của $x^2$ ứng với hai giá trị đối nhau của $x$, nên ta lấy căn rồi thêm dấu cộng trừ.` },
+        ],
+        ket: R`Phương trình có bốn nghiệm $x=\pm1$ và $x=\pm2$.`,
+        checks: [{ expr: "2**4-5*2**2+4", expect: "0" }, { expr: "1-5+4", expect: "0" }],
+      },
+      loi: "Quên điều kiện t không âm và giữ cả nghiệm t âm, hoặc quên nghiệm âm của x.",
+      ungDung: "Bài toán tìm kích thước khi diện tích hay năng lượng phụ thuộc bình phương của một đại lượng, như dao động và quỹ đạo.",
+      kyNang: "Đặt ẩn phụ kèm điều kiện, và đếm số nghiệm theo nghiệm của phương trình trung gian.",
+      luyen: {
+        kind: "luyen",
+        prompt: R`Giải $x^4-x^2-12=0$.`,
+        think: R`Đặt $t=x^2\ge 0$, giải phương trình bậc hai theo $t$, rồi loại nghiệm âm trước khi lấy căn.`,
+        answer: R`Phương trình có hai nghiệm $x=\pm2$.`,
+        steps: [
+          { claim: R`Phương trình theo $t$ là $t^2-t-12=0$, cho $t=4$ hoặc $t=-3$.`, why: R`Phân tích thành $(t-4)(t+3)=0$, nên hai nghiệm là $4$ và $-3$.` },
+          { claim: R`Loại $t=-3$ vì $x^2$ không âm, còn $t=4$ cho $x=\pm2$.`, why: R`Không số thực nào có bình phương âm, nên chỉ nghiệm dương của $t$ sinh ra nghiệm $x$.` },
+        ],
+        checks: [{ expr: "2**4-2**2-12", expect: "0" }],
+      },
+    },
+    {
+      name: "Giá trị lớn nhất, nhỏ nhất của hàm bậc hai trên một đoạn",
+      nhanDang: R`Cho $f(x)=ax^2+bx+c$ và một đoạn $[m;n]$, hỏi giá trị lớn nhất hoặc nhỏ nhất của $f$ trên đoạn đó.`,
+      phuongPhap: R`Tìm hoành độ đỉnh $x_0=-\frac b{2a}$. Nếu $x_0$ nằm trong đoạn thì so sánh $f(x_0)$, $f(m)$, $f(n)$. Nếu $x_0$ nằm ngoài đoạn thì hàm đơn điệu trên đoạn, nên hai giá trị cần tìm nằm ở hai đầu mút. Khi $a>0$, đỉnh là điểm thấp nhất; khi $a<0$, đỉnh là điểm cao nhất.`,
+      viDu: {
+        prompt: R`Tìm giá trị lớn nhất và nhỏ nhất của $f(x)=x^2-4x+1$ trên đoạn $[0;3]$.`,
+        steps: [
+          { claim: R`Đỉnh có hoành độ $x_0=2$, nằm trong đoạn, và $f(2)=-3$.`, why: R`Hệ số $a=1$ dương nên đỉnh là điểm thấp nhất của parabol, và đỉnh thuộc đoạn nên giá trị nhỏ nhất đạt tại đó.` },
+          { claim: R`Hai đầu mút cho $f(0)=1$ và $f(3)=-2$, nên giá trị lớn nhất là $1$.`, why: R`Parabol mở lên đạt lớn nhất trên đoạn tại đầu mút xa đỉnh hơn, và $0$ cách $2$ xa hơn $3$.` },
+        ],
+        ket: R`Giá trị nhỏ nhất là $-3$ tại $x=2$, giá trị lớn nhất là $1$ tại $x=0$.`,
+        checks: [{ expr: "2**2-4*2+1", expect: "-3" }, { expr: "3**2-4*3+1", expect: "-2" }],
+      },
+      loi: "Lấy luôn giá trị tại đỉnh dù đỉnh nằm ngoài đoạn đang xét.",
+      ungDung: "Rào một mảnh vườn để diện tích lớn nhất, đặt giá bán để doanh thu cao nhất khi giá chỉ được nằm trong một khoảng cho phép.",
+      kyNang: "Đối chiếu vị trí đỉnh với miền cho phép, và biết khi nào phải kiểm tra đầu mút.",
+      luyen: {
+        kind: "luyen",
+        prompt: R`Tìm giá trị lớn nhất và nhỏ nhất của $f(x)=-x^2+2x+3$ trên đoạn $[2;4]$.`,
+        think: R`Tìm đỉnh trước. Nếu đỉnh nằm ngoài đoạn thì chỉ cần so sánh hai đầu mút.`,
+        answer: R`Giá trị lớn nhất là $3$ tại $x=2$, giá trị nhỏ nhất là $-5$ tại $x=4$.`,
+        steps: [
+          { claim: R`Đỉnh có hoành độ $x_0=1$, nằm ngoài đoạn $[2;4]$.`, why: R`Công thức $-\frac b{2a}$ cho $-\frac{2}{-2}=1$, nhỏ hơn đầu mút trái $2$.` },
+          { claim: R`Trên đoạn này hàm giảm, nên $f(2)=3$ lớn nhất và $f(4)=-5$ nhỏ nhất.`, why: R`Với $a<0$, parabol giảm ở bên phải đỉnh, và cả đoạn nằm bên phải đỉnh.` },
+        ],
+        checks: [{ expr: "-2**2+2*2+3", expect: "3" }, { expr: "-4**2+2*4+3", expect: "-5" }],
+      },
+    },
   ],
   sangTao: [
     {

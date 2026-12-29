@@ -247,8 +247,8 @@ export function TopicDesk({ id }: { id: string }) {
             {Lab ? (
               <Suspense fallback={<div className="graph-wrap skeleton" aria-hidden="true" />}>
                 <Lab key={`${topic.id}:${labRun}`} />
-                <LabTools key={topic.id} id={topic.id} onPreset={() => setLabRun((n) => n + 1)} />
-                <LabChallenges key={topic.id} id={topic.id} onPreset={() => setLabRun((n) => n + 1)} />
+                <LabTools key={"tools:" + topic.id} id={topic.id} onPreset={() => setLabRun((n) => n + 1)} />
+                <LabChallenges key={"challenges:" + topic.id} id={topic.id} onPreset={() => setLabRun((n) => n + 1)} />
               </Suspense>
             ) : isCardId(topic.id) ? (
               <Suspense fallback={<div className="graph-wrap skeleton" aria-hidden="true" />}>

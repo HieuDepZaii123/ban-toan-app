@@ -963,7 +963,7 @@ export const lop10: GradeBook = {
                   "why": "Hãy coi giá trị thứ hai xuất hiện ba lần và giá trị đầu xuất hiện một lần."
                 },
                 {
-                  "claim": "Ta tính được (4+3 × 12) ÷ 4 = 10.",
+                  "claim": "Ta tính được $(4+3\\cdot 12):4=10$.",
                   "why": "Giá trị thứ hai đóng góp ba phần, giá trị đầu đóng góp một phần."
                 }
               ],
@@ -980,7 +980,7 @@ export const lop10: GradeBook = {
             {
               "prompt": "Hai giá trị 0 và 8 có trọng số lần lượt 1/4 và 3/4. Tính đầu ra.",
               "answer": "Kết quả là 6.",
-              "why": "Giá trị thứ hai đóng góp ba phần, giá trị đầu đóng góp một phần. Ta tính được (0+3 × 8) ÷ 4 = 6.",
+              "why": "Giá trị thứ hai đóng góp ba phần, giá trị đầu đóng góp một phần. Ta tính được $(0+3\\cdot 8):4=6$.",
               "checks": [
                 {
                   "expr": "(0+3*8)/4",
@@ -999,7 +999,7 @@ export const lop10: GradeBook = {
             {
               "prompt": "Hai giá trị 16 và 4 có trọng số lần lượt 1/4 và 3/4. Tính đầu ra.",
               "answer": "Kết quả là 7.",
-              "why": "Giá trị thứ hai đóng góp ba phần, giá trị đầu đóng góp một phần. Ta tính được (16+3 × 4) ÷ 4 = 7.",
+              "why": "Giá trị thứ hai đóng góp ba phần, giá trị đầu đóng góp một phần. Ta tính được $(16+3\\cdot 4):4=7$.",
               "checks": [
                 {
                   "expr": "(16+3*4)/4",
@@ -1018,7 +1018,7 @@ export const lop10: GradeBook = {
             {
               "prompt": "Hai giá trị -4 và 8 có trọng số lần lượt 1/4 và 3/4. Tính đầu ra.",
               "answer": "Kết quả là 5.",
-              "why": "Giá trị thứ hai đóng góp ba phần, giá trị đầu đóng góp một phần. Ta tính được (-4+3 × 8) ÷ 4 = 5.",
+              "why": "Giá trị thứ hai đóng góp ba phần, giá trị đầu đóng góp một phần. Ta tính được $(-4+3\\cdot 8):4=5$.",
               "checks": [
                 {
                   "expr": "(-4+3*8)/4",
@@ -1366,7 +1366,7 @@ export const lop10: GradeBook = {
           ],
           "drills": [
             {
-              "prompt": "Số mật khẩu $3$ chữ số khác nhau lập từ năm chữ số $1,2,3,4,5$ bằng bao nhiêu?",
+              "prompt": "Số mật khẩu $3$ chữ số khác nhau lập từ năm chữ số $1;\\ 2;\\ 3;\\ 4;\\ 5$ bằng bao nhiêu?",
               "answer": "Có $60$ mật khẩu.",
               "checks": [
                 {
@@ -1780,14 +1780,14 @@ export const lop10: GradeBook = {
           "summary": "Sắp dãy tăng. Nếu số phần tử chẵn, trung vị là trung bình của hai số giữa, rồi chia dãy thành hai nửa bằng nhau. Tứ phân vị thứ nhất là trung vị của nửa dưới, tứ phân vị thứ ba là trung vị của nửa trên. Mốt là giá trị có tần số lớn nhất.",
           "examples": [
             {
-              "prompt": "Dãy đã xếp $1, 3, 5, 7, 9, 11$. Tìm trung vị, tứ phân vị thứ nhất và tứ phân vị thứ ba.",
+              "prompt": "Dãy đã xếp $1;\\ 3;\\ 5;\\ 7;\\ 9;\\ 11$. Tìm trung vị, tứ phân vị thứ nhất và tứ phân vị thứ ba.",
               "steps": [
                 {
                   "claim": "Hai số giữa là $5$ và $7$, nên trung vị bằng $6$.",
                   "why": "Sáu số, vị trí giữa là số thứ ba và thứ tư. Trung vị là trung bình của đúng hai số đó."
                 },
                 {
-                  "claim": "Nửa dưới $1, 3, 5$ có số giữa $3$. Nửa trên $7, 9, 11$ có số giữa $9$.",
+                  "claim": "Nửa dưới $1;\\ 3;\\ 5$ có số giữa $3$. Nửa trên $7;\\ 9;\\ 11$ có số giữa $9$.",
                   "why": "Mỗi nửa giữ một trong hai số đứng giữa. Số giữa của nửa là tứ phân vị tương ứng."
                 }
               ],
@@ -1802,7 +1802,7 @@ export const lop10: GradeBook = {
           ],
           "drills": [
             {
-              "prompt": "Dãy $2, 4, 4, 6$ có mốt bằng bao nhiêu?",
+              "prompt": "Dãy $2;\\ 4;\\ 4;\\ 6$ có mốt bằng bao nhiêu?",
               "answer": "Mốt bằng $4$, vì giá trị này xuất hiện $2$ lần, nhiều hơn mỗi giá trị còn lại.",
               "checks": [
                 {
@@ -1813,7 +1813,7 @@ export const lop10: GradeBook = {
               "why": "Mốt là giá trị có tần số lớn nhất. Đếm số lần xuất hiện của $4$ trong dãy được hai lần."
             },
             {
-              "prompt": "Dãy đã xếp $1, 2, 3, 4$. Trung vị bằng bao nhiêu?",
+              "prompt": "Dãy đã xếp $1;\\ 2;\\ 3;\\ 4$. Trung vị bằng bao nhiêu?",
               "answer": "Trung vị bằng $\\frac{5}{2}$.",
               "checks": [
                 {
@@ -1824,7 +1824,7 @@ export const lop10: GradeBook = {
               "why": "Bốn số, hai số giữa là số thứ hai và số thứ ba."
             },
             {
-              "prompt": "Với dãy $1, 3, 5, 7, 9, 11$, tứ phân vị thứ nhất bằng bao nhiêu?",
+              "prompt": "Với dãy $1;\\ 3;\\ 5;\\ 7;\\ 9;\\ 11$, tứ phân vị thứ nhất bằng bao nhiêu?",
               "answer": "Tứ phân vị thứ nhất bằng $3$.",
               "checks": [
                 {
@@ -1832,7 +1832,7 @@ export const lop10: GradeBook = {
                   "expect": "3"
                 }
               ],
-              "why": "Nửa dưới gồm ba số $1, 3, 5$. Số giữa của nửa này là tứ phân vị thứ nhất."
+              "why": "Nửa dưới gồm ba số $1;\\ 3;\\ 5$. Số giữa của nửa này là tứ phân vị thứ nhất."
             }
           ],
           "titleEn": "Median, quartiles and mode",
@@ -1849,7 +1849,7 @@ export const lop10: GradeBook = {
           "summary": "Khoảng biến thiên là hiệu giữa giá trị lớn nhất và giá trị nhỏ nhất. Phương sai là $\\frac{1}{n}\\sum (x_i-\\bar x)^2$. Độ lệch chuẩn là căn không âm của phương sai.",
           "examples": [
             {
-              "prompt": "Với dãy điểm $2, 4, 4, 6, 9$, tính khoảng biến thiên và phương sai.",
+              "prompt": "Với dãy điểm $2;\\ 4;\\ 4;\\ 6;\\ 9$, tính khoảng biến thiên và phương sai.",
               "steps": [
                 {
                   "claim": "Khoảng biến thiên bằng $9-2=7$ điểm.",
@@ -1857,7 +1857,7 @@ export const lop10: GradeBook = {
                 },
                 {
                   "claim": "Trung bình bằng $5$. Phương sai bằng $\\frac{9+1+1+1+16}{5}=\\frac{28}{5}$ điểm$^2$.",
-                  "why": "Các độ lệch so với trung bình là $-3,-1,-1,1,4$. Chia tổng bình phương cho số phần tử."
+                  "why": "Các độ lệch so với trung bình là $-3;\\ -1;\\ -1;\\ 1;\\ 4$. Chia tổng bình phương cho số phần tử."
                 }
               ],
               "ket": "Khoảng biến thiên bằng $7$ điểm và phương sai bằng $\\frac{28}{5}$ điểm$^2$.",
@@ -1882,7 +1882,7 @@ export const lop10: GradeBook = {
               "why": "Phương sai chia tổng bình phương độ lệch cho số phần tử. Độ lệch chuẩn là căn không âm của phương sai."
             },
             {
-              "prompt": "Dãy $1, 2, 3$ có phương sai bằng bao nhiêu?",
+              "prompt": "Dãy $1;\\ 2;\\ 3$ có phương sai bằng bao nhiêu?",
               "answer": "Phương sai bằng $\\frac{2}{3}$ điểm$^2$.",
               "checks": [
                 {
@@ -1893,7 +1893,7 @@ export const lop10: GradeBook = {
               "why": "Trung bình bằng $2$. Chia tổng bình phương hai độ lệch khác không cho ba phần tử."
             },
             {
-              "prompt": "Dãy $4, 7, 10$ có khoảng biến thiên bằng bao nhiêu?",
+              "prompt": "Dãy $4;\\ 7;\\ 10$ có khoảng biến thiên bằng bao nhiêu?",
               "answer": "Khoảng biến thiên bằng $6$.",
               "checks": [
                 {
@@ -1916,7 +1916,7 @@ export const lop10: GradeBook = {
           "id": "hoc-may-10",
           "title": "Độ hỗn tạp Gini",
           "titleEn": "Gini impurity",
-          "summary": "Với hai nhãn có tỉ lệ p và 1 − p, Gini bằng 2p(1 − p). Đây là xác suất hai lần rút độc lập có hoàn lại cho nhãn khác nhau.",
+          "summary": "Với hai nhãn có tỉ lệ $p$ và $1-p$, Gini bằng $2p(1-p)$. Đây là xác suất hai lần rút độc lập có hoàn lại cho nhãn khác nhau.",
           "dataNote": "Thử trên mô phỏng với bộ số riêng. Tìm một lá chỉ có nhãn A và đọc Gini của lá đó.",
           "examples": [
             {
@@ -1927,7 +1927,7 @@ export const lop10: GradeBook = {
                   "why": "Đếm số mẫu B bằng cách lấy 10 trừ số mẫu A."
                 },
                 {
-                  "claim": "Ta tính được 100 × 2 × (3/10) × (7/10) = 42.",
+                  "claim": "Ta tính được $100\\cdot 2\\cdot\\frac{3}{10}\\cdot\\frac{7}{10}=42$.",
                   "why": "Hai thứ tự AB và BA có xác suất bằng nhau nên cần nhân đôi."
                 }
               ],
@@ -1944,7 +1944,7 @@ export const lop10: GradeBook = {
             {
               "prompt": "Lá có 10 mẫu gồm 1 mẫu A và các mẫu còn lại là B. Tính 100 lần chỉ số Gini.",
               "answer": "Kết quả là 18.",
-              "why": "Hai thứ tự AB và BA có xác suất bằng nhau nên cần nhân đôi. Ta tính được 100 × 2 × (1/10) × (9/10) = 18.",
+              "why": "Hai thứ tự AB và BA có xác suất bằng nhau nên cần nhân đôi. Ta tính được $100\\cdot 2\\cdot\\frac{1}{10}\\cdot\\frac{9}{10}=18$.",
               "checks": [
                 {
                   "expr": "2*1*(10-1)",
@@ -1963,7 +1963,7 @@ export const lop10: GradeBook = {
             {
               "prompt": "Lá có 10 mẫu gồm 5 mẫu A và các mẫu còn lại là B. Tính 100 lần chỉ số Gini.",
               "answer": "Kết quả là 50.",
-              "why": "Hai thứ tự AB và BA có xác suất bằng nhau nên cần nhân đôi. Ta tính được 100 × 2 × (5/10) × (5/10) = 50.",
+              "why": "Hai thứ tự AB và BA có xác suất bằng nhau nên cần nhân đôi. Ta tính được $100\\cdot 2\\cdot\\frac{5}{10}\\cdot\\frac{5}{10}=50$.",
               "checks": [
                 {
                   "expr": "2*5*(10-5)",
@@ -1982,7 +1982,7 @@ export const lop10: GradeBook = {
             {
               "prompt": "Lá có 10 mẫu gồm 8 mẫu A và các mẫu còn lại là B. Tính 100 lần chỉ số Gini.",
               "answer": "Kết quả là 32.",
-              "why": "Hai thứ tự AB và BA có xác suất bằng nhau nên cần nhân đôi. Ta tính được 100 × 2 × (8/10) × (2/10) = 32.",
+              "why": "Hai thứ tự AB và BA có xác suất bằng nhau nên cần nhân đôi. Ta tính được $100\\cdot 2\\cdot\\frac{8}{10}\\cdot\\frac{2}{10}=32$.",
               "checks": [
                 {
                   "expr": "2*8*(10-8)",
@@ -2065,7 +2065,7 @@ export const lop10: GradeBook = {
                   "expect": "Rational(1,2)"
                 }
               ],
-              "why": "Sáu mặt đồng khả năng, ba mặt chẵn. Liệt kê mặt chẵn là $2, 4, 6$."
+              "why": "Sáu mặt đồng khả năng, ba mặt chẵn. Liệt kê mặt chẵn là $2;\\ 4;\\ 6$."
             }
           ],
           "titleEn": "Classical probability by listing outcomes",

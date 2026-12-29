@@ -1,16 +1,21 @@
 /**
- * Bản đồ dạng bài hình học theo chương trình lớp 9 đến 12: mỗi dạng chỉ tới công cụ Xưởng hình giải được nó
+ * Bản đồ dạng bài hình học theo chương trình lớp 8 đến 12: mỗi dạng chỉ tới công cụ Xưởng hình giải được nó
  * và cách gõ đề cho công cụ đó.
  */
 import { fold, matchesTerms, searchTerms } from "../lib/text.ts";
 
 type Duo = readonly [string, string];
 export type ProblemType = { name: Duo; tool: string; tip: Duo };
-export type Chapter = { grade: 9 | 10 | 11 | 12; name: Duo; types: ProblemType[] };
+export type Chapter = { grade: 8 | 9 | 10 | 11 | 12; name: Duo; types: ProblemType[] };
 
 export const TOOL_NAMES: Record<string, Duo> = {
+  "de-bai": ["Từ đề bài: vẽ và chứng minh", "From a problem: draw and prove"],
   "giai-tam-giac": ["Giải tam giác", "Solve a triangle"],
+  "tam-giac-vuong": ["Tam giác vuông", "Right triangles"],
+  "ta-let": ["Ta-lét và đồng dạng", "Thales and similarity"],
+  "da-giac-deu": ["Đa giác đều", "Regular polygons"],
   "day-cung": ["Dây cung và hình quạt", "Chords and sectors"],
+  "goc-duong-tron": ["Góc với đường tròn", "Angles and circles"],
   "tu-giac": ["Tứ giác đặc biệt", "Special quadrilaterals"],
   vecto: ["Vectơ", "Vectors"],
   "toa-do": ["Tọa độ Oxy", "Coordinates"],
@@ -32,10 +37,31 @@ const T = (name: Duo, tool: string, tip: Duo): ProblemType => ({ name, tool, tip
 
 export const CHAPTERS: Chapter[] = [
   {
+    grade: 8,
+    name: ["Định lí Pythagore, định lí Ta-lét, tam giác đồng dạng", "Pythagoras, Thales and similar triangles"],
+    types: [
+      T(["Định lí Pythagore: tìm cạnh tam giác vuông", "Pythagoras: find a side of a right triangle"], "tam-giac-vuong", ["Nhập hai cạnh đã biết, ví dụ AB và AC.", "Enter the two known sides, such as AB and AC."]),
+      T(["Định lí Ta-lét, hệ quả: tính đoạn thẳng khi DE ∥ BC", "Thales and its corollary: lengths when DE ∥ BC"], "ta-let", ["Nhập các đoạn đã biết trên AB, AC hoặc DE, BC.", "Enter the known lengths on AB, AC or DE, BC."]),
+      T(["Ta-lét đảo: chứng minh hai đường thẳng song song", "Converse of Thales: prove two lines parallel"], "ta-let", ["Nhập đủ AD, DB, AE, EC để so sánh hai tỉ số.", "Enter AD, DB, AE, EC to compare the two ratios."]),
+      T(["Hình thang, hình thang cân, hình thang vuông", "Trapezoids: general, isosceles, right"], "tu-giac", ["Chọn loại hình thang, nhập hai đáy và các số đo đã biết.", "Pick the trapezoid, enter both bases and the known values."]),
+      T(["Tam giác đồng dạng: cạnh, chu vi, tỉ số diện tích", "Similar triangles: sides, perimeter, area ratio"], "ta-let", ["Chọn Hai tam giác đồng dạng, nhập cạnh hoặc chu vi, diện tích đã biết.", "Pick Similar triangles, then enter known sides, perimeters or areas."]),
+    ],
+  },
+  {
+    grade: 9,
+    name: ["Chứng minh hình học phẳng", "Plane geometry proofs"],
+    types: [
+      T(["Chứng minh song song, vuông góc, bằng nhau", "Prove parallel, perpendicular, equal"], "de-bai", ["Gõ đề như trong sách, ví dụ: Cho tam giác ABC, M là trung điểm AB… Chứng minh MN ∥ BC.", "Type the problem in Vietnamese, then what to prove after Chứng minh."]),
+      T(["Chứng minh trung điểm, thẳng hàng, hình bình hành", "Prove midpoints, collinearity, parallelograms"], "de-bai", ["Ghi điều cần chứng minh sau chữ Chứng minh, mỗi ý cách nhau bằng chữ và.", "List each claim after Chứng minh, joined by và."]),
+      T(["Bốn điểm cùng thuộc một đường tròn", "Four concyclic points"], "de-bai", ["Ví dụ: các đường cao BE và CF cắt nhau tại H. Chứng minh B, C, E, F cùng thuộc một đường tròn.", "Example: altitudes BE and CF meet at H; prove B, C, E, F concyclic."]),
+    ],
+  },
+  {
     grade: 9,
     name: ["Hệ thức lượng trong tam giác vuông", "Right-triangle relations"],
     types: [
-      T(["Tính cạnh, góc, đường cao của tam giác vuông", "Sides, angles and altitude of a right triangle"], "giai-tam-giac", ["Chọn hai cạnh và góc xen giữa, nhập góc 90°.", "Pick two sides and the included angle, with 90°."]),
+      T(["Tính cạnh, đường cao, hình chiếu của tam giác vuông", "Sides, altitude and projections of a right triangle"], "tam-giac-vuong", ["Nhập hai yếu tố bất kì, ví dụ BH và CH, hoặc cạnh huyền và đường cao.", "Enter any two elements, such as BH and CH, or the hypotenuse and altitude."]),
+      T(["Tỉ số lượng giác của góc nhọn, giải tam giác vuông", "Trig ratios of an acute angle, solving right triangles"], "tam-giac-vuong", ["Nhập một cạnh và góc B hoặc C; lời giải ghi sin, cos, tan, cot.", "Enter one side and angle B or C; the solution lists sin, cos, tan, cot."]),
     ],
   },
   {
@@ -44,8 +70,13 @@ export const CHAPTERS: Chapter[] = [
     types: [
       T(["Dây cung, khoảng cách từ tâm đến dây", "Chords and distance from the centre"], "day-cung", ["Nhập bán kính và độ dài dây hoặc góc ở tâm.", "Enter the radius and the chord or central angle."]),
       T(["Độ dài cung, diện tích hình quạt, hình viên phân", "Arc length, sector and segment area"], "day-cung", ["Nhập bán kính và góc ở tâm.", "Enter the radius and the central angle."]),
-      T(["Góc nội tiếp, tứ giác nội tiếp, tiếp tuyến", "Inscribed angles, cyclic quadrilaterals, tangents"], "dinh-ly", ["Kéo các điểm trên hình để thấy định lí luôn đúng.", "Drag the points to see the theorem hold."]),
+      T(["Góc nội tiếp, góc ở tâm, góc tạo bởi tiếp tuyến và dây", "Inscribed, central and tangent–chord angles"], "goc-duong-tron", ["Chọn Góc và cung bị chắn, nhập một số đo góc hoặc cung.", "Pick Angles and their arc, enter one angle or arc."]),
+      T(["Góc có đỉnh bên trong, bên ngoài đường tròn", "Angles with the vertex inside or outside"], "goc-duong-tron", ["Nhập góc và một cung, hoặc hai cung bị chắn.", "Enter the angle and one arc, or both arcs."]),
+      T(["Tứ giác nội tiếp: tính góc, nhận biết", "Cyclic quadrilaterals: angles and the test"], "goc-duong-tron", ["Nhập hai góc kề nhau; nhập hai góc đối để kiểm tra có nội tiếp không.", "Enter two adjacent angles; two opposite angles to test."]),
+      T(["Hai tiếp tuyến cắt nhau", "Two tangents from a point"], "goc-duong-tron", ["Nhập hai trong R, OM, MA, góc AMB.", "Enter two of R, OM, MA, angle AMB."]),
+      T(["Chứng minh góc nội tiếp, tứ giác nội tiếp trên hình kéo được", "See the theorems hold on a draggable figure"], "dinh-ly", ["Kéo các điểm trên hình để thấy định lí luôn đúng.", "Drag the points to see the theorem hold."]),
       T(["Đường tròn ngoại tiếp, nội tiếp tam giác", "Circumcircle and incircle of a triangle"], "ngoai-tiep", ["Dựng ba điểm, công cụ dựng tâm và bán kính.", "Place three points; the tool builds the centre and radius."]),
+      T(["Đa giác đều: cạnh, bán kính, góc, diện tích", "Regular polygons: side, radii, angles, area"], "da-giac-deu", ["Nhập số cạnh và một đại lượng: cạnh, R, r, chu vi hoặc diện tích.", "Enter n and one of side, R, r, perimeter or area."]),
     ],
   },
   {
@@ -131,6 +162,7 @@ export const CHAPTERS: Chapter[] = [
       T(["Khoảng cách, góc, giao điểm trong không gian", "Distance, angle, intersection in space"], "phuong-trinh-oxyz", ["Hỏi d(A, (P)), góc(d, (P)), giao(d, (P)).", "Ask d(A, (P)), góc(d, (P)), giao(d, (P))."]),
       T(["Hình chiếu, điểm đối xứng qua mặt phẳng, đường thẳng", "Projection and reflection in space"], "phuong-trinh-oxyz", ["Hỏi chiếu(A, (P)) hoặc đối xứng(A, d).", "Ask chiếu(A, (P)) or đối xứng(A, d)."]),
       T(["Mặt cầu: tâm, bán kính, tiếp diện, giao với mặt phẳng", "Spheres: centre, radius, tangent planes, sections"], "phuong-trinh-oxyz", ["Gõ (S): tâm I tiếp xúc (P) rồi hỏi tiếp diện.", "Type (S): tâm I tiếp xúc (P), then ask for the tangent plane."]),
+      T(["Cực trị: điểm M trên mặt phẳng để MA + MB, MA² + MB² nhỏ nhất", "Extremum: point M on a plane minimising MA + MB or MA² + MB²"], "phuong-trinh-oxyz", ["Hỏi min(MA + MB, (P)) hoặc min(MA^2 + 2MB^2, d).", "Ask min(MA + MB, (P)) or min(MA^2 + 2MB^2, d)."]),
     ],
   },
   {

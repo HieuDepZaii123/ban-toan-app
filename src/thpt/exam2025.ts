@@ -124,18 +124,28 @@ export function shortRight(question: ThptQuestion, typed: string | undefined): b
   return expected !== null && got !== null && Math.abs(got - expected) < 1e-9;
 }
 
-function pickByGrade(pool: readonly ThptQuestion[], slots: readonly Slot[], rng: () => number, used: Set<string>, kinds: Set<string>): string[] {
+/** At most this many questions of one weak topic per part of a focus paper, so the paper still spans the course. */
+const FOCUS_CAP = { mcq: 3, short: 2 } as const;
+/** A focus paper aims at the learner's three weakest topics. */
+export const FOCUS_TOPICS = 3;
+
+function pickByGrade(pool: readonly ThptQuestion[], slots: readonly Slot[], rng: () => number, used: Set<string>, kinds: Set<string>, focus: ReadonlySet<string> = new Set(), cap = 0): string[] {
   const out: string[] = [];
   const topics = new Set<string>();
+  const focusCount = new Map<string, number>();
   for (const { grade, hard, graph } of slots) {
     // One paper never carries two questions of the same kind (two "length of AB", two "cos x = 0").
     const options = shuffle(pool.filter((item) => item.grade === grade && !used.has(item.id) && !kinds.has(templateKeyOf(item.id)) && (graph ? GRAPH_KEYS.has(templateKeyOf(item.id)) : !GRAPH_KEYS.has(templateKeyOf(item.id))) && (hard ? HARD_KEYS.has(templateKeyOf(item.id)) : !HARD_KEYS.has(templateKeyOf(item.id)))), rng);
-    // Prefer a topic not used yet, so one paper covers the chapters instead of repeating one.
-    const pick = options.find((item) => !topics.has(item.topic)) ?? options[0];
+    // A focus paper first fills the slot from a weak topic, up to the cap for this part.
+    // Otherwise prefer a topic not used yet, so one paper covers the chapters instead of repeating one.
+    const pick = options.find((item) => focus.has(item.topic) && (focusCount.get(item.topic) ?? 0) < cap)
+      ?? options.find((item) => !topics.has(item.topic))
+      ?? options[0];
     if (!pick) continue;
     used.add(pick.id);
     kinds.add(templateKeyOf(pick.id));
     topics.add(pick.topic);
+    if (focus.has(pick.topic)) focusCount.set(pick.topic, (focusCount.get(pick.topic) ?? 0) + 1);
     out.push(pick.id);
   }
   return out;
@@ -160,15 +170,30 @@ export function declared(context: string, statement: string): boolean {
   return [...mathLetters(statement)].every((name) => STANDARD_NAMES.has(name) || known.has(name));
 }
 
-export function buildPaper(seed: number): Paper {
+/** Keep only well-formed topic ids, at most FOCUS_TOPICS of them, for a focus paper read back from storage. */
+export function cleanFocus(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  const out: string[] = [];
+  for (const item of value) if (typeof item === "string" && /^[a-z0-9-]{1,40}$/.test(item) && !out.includes(item)) out.push(item);
+  return out.slice(0, FOCUS_TOPICS);
+}
+
+/**
+ * Build the paper for a seed. With `focus` (topic ids), Part I and Part III fill their slots from
+ * those topics first and Part II puts their true/false families first, so the paper drills the
+ * learner's weak topics while keeping the real structure and grade mix. Without it, the paper is
+ * exactly the ordinary one for that seed.
+ */
+export function buildPaper(seed: number, focus: readonly string[] = []): Paper {
   const rng = mulberry32(seed >>> 0);
   const used = new Set<string>();
   const kinds = new Set<string>();
-  const mcq = pickByGrade(thptBank, MCQ_SLOTS, rng, used, kinds);
-  const short = pickByGrade(SHORT_POOL, SHORT_SLOTS, rng, used, kinds);
+  const focusSet = new Set(cleanFocus(focus));
+  const mcq = pickByGrade(thptBank, MCQ_SLOTS, rng, used, kinds, focusSet, FOCUS_CAP.mcq);
+  const short = pickByGrade(SHORT_POOL, SHORT_SLOTS, rng, used, kinds, focusSet, FOCUS_CAP.short);
   // Part II is built from data-reading families (a function and its derivative, coordinates, a counting table, a sequence),
   // so each statement needs a short calculation, instead of the bare statements of the in-app true/false sheets.
-  const tf: TfQuestion[] = (() => { const all = shuffle(TF_FAMILIES, rng); const graphFamily = all.find((family) => family.topic === "graph-reading"); return shuffle([graphFamily!, ...all.filter((family) => family !== graphFamily)].slice(0, 4), rng); })().map((family, index) => {
+  const tf: TfQuestion[] = (() => { const all = shuffle(TF_FAMILIES, rng); const graphFamily = all.find((family) => family.topic === "graph-reading"); const rest = all.filter((family) => family !== graphFamily); const ordered = [...rest.filter((family) => focusSet.has(family.topic)), ...rest.filter((family) => !focusSet.has(family.topic))]; return shuffle([graphFamily!, ...ordered].slice(0, 4), rng); })().map((family, index) => {
     const made = family.make(rng);
     return {
       id: `${family.topic}#${index}`,

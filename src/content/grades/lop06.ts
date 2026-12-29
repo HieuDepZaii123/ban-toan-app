@@ -50,7 +50,7 @@ export const lop06: GradeBook = {
               "why": "Ngoặc bắt buộc cộng hai số trước. Tổng $5$ nhân với $4$ bằng $20$."
             },
             {
-              "prompt": "Tính $20-6\\div 2$.",
+              "prompt": "Tính $20-6:2$.",
               "answer": "Giá trị bằng $17$.",
               "checks": [
                 {
@@ -61,7 +61,7 @@ export const lop06: GradeBook = {
               "why": "Phép chia đứng trước phép trừ. Thương $3$ được trừ khỏi $20$."
             },
             {
-              "prompt": "Tính $8\\div 2+1$.",
+              "prompt": "Tính $8:2+1$.",
               "answer": "Giá trị bằng $5$.",
               "checks": [
                 {
@@ -462,11 +462,11 @@ export const lop06: GradeBook = {
               "prompt": "Nhiệt độ thật là -2 °C, dự báo là -5 °C. Phần dư bằng bao nhiêu độ C?",
               "steps": [
                 {
-                  "claim": "Phép trừ cần tính là −2 − (−5).",
+                  "claim": "Phép trừ cần tính là $-2-(-5)$.",
                   "why": "Viết nhiệt độ thật trước dấu trừ."
                 },
                 {
-                  "claim": "Ta tính được -2-(-5) = 3.",
+                  "claim": "Ta tính được $-2-(-5)=3$.",
                   "why": "Trừ số âm tương đương cộng số đối của nó."
                 }
               ],
@@ -483,7 +483,7 @@ export const lop06: GradeBook = {
             {
               "prompt": "Nhiệt độ thật là 6 °C, dự báo là 8 °C. Phần dư bằng bao nhiêu độ C?",
               "answer": "Kết quả là -2 °C.",
-              "why": "Trừ một số là cộng với số đối của nó. Ta tính được 6-(8) = -2.",
+              "why": "Trừ một số là cộng với số đối của nó. Ta tính được $6-8=-2$.",
               "checks": [
                 {
                   "expr": "6-(8)",
@@ -502,7 +502,7 @@ export const lop06: GradeBook = {
             {
               "prompt": "Nhiệt độ thật là -3 °C, dự báo là 4 °C. Phần dư bằng bao nhiêu độ C?",
               "answer": "Kết quả là -7 °C.",
-              "why": "Trừ một số là cộng với số đối của nó. Ta tính được -3-(4) = -7.",
+              "why": "Trừ một số là cộng với số đối của nó. Ta tính được $-3-4=-7$.",
               "checks": [
                 {
                   "expr": "-3-(4)",
@@ -521,7 +521,7 @@ export const lop06: GradeBook = {
             {
               "prompt": "Nhiệt độ thật là -9 °C, dự báo là -2 °C. Phần dư bằng bao nhiêu độ C?",
               "answer": "Kết quả là -7 °C.",
-              "why": "Trừ số âm tương đương cộng số đối của nó. Ta tính được -9-(-2) = -7.",
+              "why": "Trừ số âm tương đương cộng số đối của nó. Ta tính được $-9-(-2)=-7$.",
               "checks": [
                 {
                   "expr": "-9-(-2)",
@@ -543,7 +543,7 @@ export const lop06: GradeBook = {
           "id": "hoc-may-tiep-6",
           "title": "Tìm biên ảnh bằng phép trừ",
           "titleEn": "Detecting edges by subtraction",
-          "summary": "Trong ảnh nhị phân, ô sáng mang giá trị 1, ô tối mang giá trị 0. Bộ lọc lấy tổng cột phải trừ tổng cột trái của khung 3 × 3.",
+          "summary": "Trong ảnh nhị phân, ô sáng mang giá trị 1, ô tối mang giá trị 0. Bộ lọc lấy tổng cột phải trừ tổng cột trái của khung $3\\times 3$.",
           "dataNote": "Thử trên mô phỏng với bộ số riêng. Tìm vị trí cho kết quả lớn nhất rồi kiểm tra hai cột ngoài.",
           "examples": [
             {
@@ -554,7 +554,7 @@ export const lop06: GradeBook = {
                   "why": "Viết số bên phải trước dấu trừ."
                 },
                 {
-                  "claim": "Ta tính được 1-3 = -2.",
+                  "claim": "Ta tính được $1-3=-2$.",
                   "why": "Dấu âm cho biết bên trái có nhiều ô sáng hơn. Hai tổng bằng nhau cho kết quả 0."
                 }
               ],
@@ -571,7 +571,7 @@ export const lop06: GradeBook = {
             {
               "prompt": "Cột trái có 0 ô sáng, cột phải có 3 ô sáng. Đáp ứng của bộ lọc bằng bao nhiêu?",
               "answer": "Kết quả là 3.",
-              "why": "Dấu âm cho biết bên trái có nhiều ô sáng hơn. Hai tổng bằng nhau cho kết quả 0. Ta tính được 3-0 = 3.",
+              "why": "Dấu âm cho biết bên trái có nhiều ô sáng hơn. Hai tổng bằng nhau cho kết quả 0. Ta tính được $3-0=3$.",
               "checks": [
                 {
                   "expr": "3-0",
@@ -590,7 +590,7 @@ export const lop06: GradeBook = {
             {
               "prompt": "Cột trái có 2 ô sáng, cột phải có 2 ô sáng. Đáp ứng của bộ lọc bằng bao nhiêu?",
               "answer": "Kết quả là 0.",
-              "why": "Dấu âm cho biết bên trái có nhiều ô sáng hơn. Hai tổng bằng nhau cho kết quả 0. Ta tính được 2-2 = 0.",
+              "why": "Dấu âm cho biết bên trái có nhiều ô sáng hơn. Hai tổng bằng nhau cho kết quả 0. Ta tính được $2-2=0$.",
               "checks": [
                 {
                   "expr": "2-2",
@@ -609,7 +609,7 @@ export const lop06: GradeBook = {
             {
               "prompt": "Cột trái có 3 ô sáng, cột phải có 0 ô sáng. Đáp ứng của bộ lọc bằng bao nhiêu?",
               "answer": "Kết quả là -3.",
-              "why": "Dấu âm cho biết bên trái có nhiều ô sáng hơn. Hai tổng bằng nhau cho kết quả 0. Ta tính được 0-3 = -3.",
+              "why": "Dấu âm cho biết bên trái có nhiều ô sáng hơn. Hai tổng bằng nhau cho kết quả 0. Ta tính được $0-3=-3$.",
               "checks": [
                 {
                   "expr": "0-3",
@@ -1590,7 +1590,7 @@ export const lop06: GradeBook = {
                   "why": "Nhân đơn giá với khối lượng ban đầu sẽ thu lại giá gói."
                 },
                 {
-                  "claim": "Ta tính được $48\\div 2-63\\div 3=3$.",
+                  "claim": "Ta tính được $48:2-63:3=3$.",
                   "why": "Chia giá từng gói cho khối lượng rồi lấy đơn giá A trừ đơn giá B."
                 }
               ],
@@ -1607,7 +1607,7 @@ export const lop06: GradeBook = {
             {
               "prompt": "Gói A giá 30 nghìn đồng nặng 2 kg. Gói B giá 42 nghìn đồng nặng 3 kg. Mỗi kg của A đắt hơn B bao nhiêu nghìn đồng?",
               "answer": "Kết quả là 1 nghìn đồng mỗi kg.",
-              "why": "Chia giá từng gói cho khối lượng rồi lấy đơn giá A trừ đơn giá B. Ta tính được $30\\div 2-42\\div 3=1$.",
+              "why": "Chia giá từng gói cho khối lượng rồi lấy đơn giá A trừ đơn giá B. Ta tính được $30:2-42:3=1$.",
               "checks": [
                 {
                   "expr": "30/2-42/3",
@@ -1626,7 +1626,7 @@ export const lop06: GradeBook = {
             {
               "prompt": "Gói A giá 84 nghìn đồng nặng 3 kg. Gói B giá 125 nghìn đồng nặng 5 kg. Mỗi kg của A đắt hơn B bao nhiêu nghìn đồng?",
               "answer": "Kết quả là 3 nghìn đồng mỗi kg.",
-              "why": "Chia giá từng gói cho khối lượng rồi lấy đơn giá A trừ đơn giá B. Ta tính được $84\\div 3-125\\div 5=3$.",
+              "why": "Chia giá từng gói cho khối lượng rồi lấy đơn giá A trừ đơn giá B. Ta tính được $84:3-125:5=3$.",
               "checks": [
                 {
                   "expr": "84/3-125/5",
@@ -1645,7 +1645,7 @@ export const lop06: GradeBook = {
             {
               "prompt": "Gói A giá 135 nghìn đồng nặng 6 kg. Gói B giá 78 nghìn đồng nặng 4 kg. Mỗi kg của A đắt hơn B bao nhiêu nghìn đồng?",
               "answer": "Kết quả là 3 nghìn đồng mỗi kg.",
-              "why": "Chia giá từng gói cho khối lượng rồi lấy đơn giá A trừ đơn giá B. Ta tính được $135\\div 6-78\\div 4=3$.",
+              "why": "Chia giá từng gói cho khối lượng rồi lấy đơn giá A trừ đơn giá B. Ta tính được $135:6-78:4=3$.",
               "checks": [
                 {
                   "expr": "135/6-78/4",

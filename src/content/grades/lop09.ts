@@ -321,11 +321,11 @@ export const lop09: GradeBook = {
               "prompt": "Với giá trị thật 5 và dự đoán 8, bình phương sai số bằng bao nhiêu?",
               "steps": [
                 {
-                  "claim": "Phần dư là 5 − 8 = −3.",
+                  "claim": "Phần dư là $5-8=-3$.",
                   "why": "Tính hiệu giữa giá trị thật và dự đoán."
                 },
                 {
-                  "claim": "Ta tính được (5-8)² = 9.",
+                  "claim": "Ta tính được $(5-8)^2=9$.",
                   "why": "Bình phương toàn bộ hiệu vừa tính."
                 }
               ],
@@ -342,7 +342,7 @@ export const lop09: GradeBook = {
             {
               "prompt": "Với giá trị thật 7 và dự đoán 5, bình phương sai số bằng bao nhiêu?",
               "answer": "Kết quả là 4.",
-              "why": "Bình phương toàn bộ hiệu vừa tính. Ta tính được (7-5)² = 4.",
+              "why": "Bình phương toàn bộ hiệu vừa tính. Ta tính được $(7-5)^2=4$.",
               "checks": [
                 {
                   "expr": "(7-5)**2",
@@ -361,7 +361,7 @@ export const lop09: GradeBook = {
             {
               "prompt": "Với giá trị thật 2 và dự đoán 10, bình phương sai số bằng bao nhiêu?",
               "answer": "Kết quả là 64.",
-              "why": "Bình phương toàn bộ hiệu vừa tính. Ta tính được (2-10)² = 64.",
+              "why": "Bình phương toàn bộ hiệu vừa tính. Ta tính được $(2-10)^2=64$.",
               "checks": [
                 {
                   "expr": "(2-10)**2",
@@ -380,7 +380,7 @@ export const lop09: GradeBook = {
             {
               "prompt": "Với giá trị thật -3 và dự đoán 6, bình phương sai số bằng bao nhiêu?",
               "answer": "Kết quả là 81.",
-              "why": "Bình phương toàn bộ hiệu vừa tính. Ta tính được (-3-6)² = 81.",
+              "why": "Bình phương toàn bộ hiệu vừa tính. Ta tính được $(-3-6)^2=81$.",
               "checks": [
                 {
                   "expr": "(-3-6)**2",
@@ -413,7 +413,7 @@ export const lop09: GradeBook = {
                   "why": "Bình phương từng số trước khi cộng."
                 },
                 {
-                  "claim": "Ta tính được ((-3)²+(3)²) ÷ 2 = 9.",
+                  "claim": "Ta tính được $((-3)^2+3^2):2=9$.",
                   "why": "Có hai dự đoán nên chia tổng bình phương cho 2."
                 }
               ],
@@ -430,7 +430,7 @@ export const lop09: GradeBook = {
             {
               "prompt": "Hai phần dư là 0 và 4. Tính MSE của hai dự đoán.",
               "answer": "Kết quả là 8.",
-              "why": "Có hai dự đoán nên chia tổng bình phương cho 2. Ta tính được ((0)²+(4)²) ÷ 2 = 8.",
+              "why": "Có hai dự đoán nên chia tổng bình phương cho 2. Ta tính được $(0^2+4^2):2=8$.",
               "checks": [
                 {
                   "expr": "((0)**2+(4)**2)/2",
@@ -449,7 +449,7 @@ export const lop09: GradeBook = {
             {
               "prompt": "Hai phần dư là -1 và 5. Tính MSE của hai dự đoán.",
               "answer": "Kết quả là 13.",
-              "why": "Có hai dự đoán nên chia tổng bình phương cho 2. Ta tính được ((-1)²+(5)²) ÷ 2 = 13.",
+              "why": "Có hai dự đoán nên chia tổng bình phương cho 2. Ta tính được $((-1)^2+5^2):2=13$.",
               "checks": [
                 {
                   "expr": "((-1)**2+(5)**2)/2",
@@ -468,7 +468,7 @@ export const lop09: GradeBook = {
             {
               "prompt": "Hai phần dư là -6 và -2. Tính MSE của hai dự đoán.",
               "answer": "Kết quả là 20.",
-              "why": "Có hai dự đoán nên chia tổng bình phương cho 2. Ta tính được ((-6)²+(-2)²) ÷ 2 = 20.",
+              "why": "Có hai dự đoán nên chia tổng bình phương cho 2. Ta tính được $((-6)^2+(-2)^2):2=20$.",
               "checks": [
                 {
                   "expr": "((-6)**2+(-2)**2)/2",
@@ -1583,7 +1583,7 @@ export const lop09: GradeBook = {
               "why": "Cộng các tỉ số tần số trên cùng một cỡ mẫu. Tử cộng lại đúng bằng mẫu."
             },
             {
-              "prompt": "Trung bình của các giá trị đại diện $1, 2, 3$ với tần số $1, 1, 2$ bằng bao nhiêu?",
+              "prompt": "Trung bình của các giá trị đại diện $1;\\ 2;\\ 3$ với tần số $1;\\ 1;\\ 2$ bằng bao nhiêu?",
               "answer": "Trung bình bằng $\\frac{9}{4}$.",
               "checks": [
                 {
@@ -1625,7 +1625,7 @@ export const lop09: GradeBook = {
                   "why": "Mỗi sản phẩm bán ra giúp bù một phần chi phí cố định bằng giá bán trừ chi phí biến đổi của sản phẩm đó."
                 },
                 {
-                  "claim": "Ta tính được $120\\div (20-12)=15$.",
+                  "claim": "Ta tính được $120:(20-12)=15$.",
                   "why": "Chia tiền thuê cho phần mỗi túi đóng góp sau khi trừ chi phí làm túi."
                 }
               ],
@@ -1642,7 +1642,7 @@ export const lop09: GradeBook = {
             {
               "prompt": "Tiền thuê quầy là 90 nghìn đồng. Mỗi túi bán 15 nghìn đồng và tốn 10 nghìn đồng để làm. Không có chi phí khác. Bán bao nhiêu túi thì hòa vốn?",
               "answer": "Kết quả là 18 túi.",
-              "why": "Chia tiền thuê cho phần mỗi túi đóng góp sau khi trừ chi phí làm túi. Ta tính được $90\\div (15-10)=18$.",
+              "why": "Chia tiền thuê cho phần mỗi túi đóng góp sau khi trừ chi phí làm túi. Ta tính được $90:(15-10)=18$.",
               "checks": [
                 {
                   "expr": "90/(15-10)",
@@ -1661,7 +1661,7 @@ export const lop09: GradeBook = {
             {
               "prompt": "Tiền thuê quầy là 240 nghìn đồng. Mỗi túi bán 32 nghìn đồng và tốn 20 nghìn đồng để làm. Không có chi phí khác. Bán bao nhiêu túi thì hòa vốn?",
               "answer": "Kết quả là 20 túi.",
-              "why": "Chia tiền thuê cho phần mỗi túi đóng góp sau khi trừ chi phí làm túi. Ta tính được $240\\div (32-20)=20$.",
+              "why": "Chia tiền thuê cho phần mỗi túi đóng góp sau khi trừ chi phí làm túi. Ta tính được $240:(32-20)=20$.",
               "checks": [
                 {
                   "expr": "240/(32-20)",
@@ -1680,7 +1680,7 @@ export const lop09: GradeBook = {
             {
               "prompt": "Tiền thuê quầy là 375 nghìn đồng. Mỗi túi bán 40 nghìn đồng và tốn 25 nghìn đồng để làm. Không có chi phí khác. Bán bao nhiêu túi thì hòa vốn?",
               "answer": "Kết quả là 25 túi.",
-              "why": "Chia tiền thuê cho phần mỗi túi đóng góp sau khi trừ chi phí làm túi. Ta tính được $375\\div (40-25)=25$.",
+              "why": "Chia tiền thuê cho phần mỗi túi đóng góp sau khi trừ chi phí làm túi. Ta tính được $375:(40-25)=25$.",
               "checks": [
                 {
                   "expr": "375/(40-25)",
@@ -1713,7 +1713,7 @@ export const lop09: GradeBook = {
                   "why": "Nếu tạm tính tất cả theo giá thấp, mỗi vé giá cao làm tổng tiền tăng đúng bằng chênh lệch hai giá."
                 },
                 {
-                  "claim": "Ta tính được $(160-10\\times 10)\\div (20-10)=6$.",
+                  "claim": "Ta tính được $(160-10\\cdot 10):(20-10)=6$.",
                   "why": "Trừ tiền giả định nếu toàn vé thường rồi chia cho chênh lệch giá vé."
                 }
               ],
@@ -1730,7 +1730,7 @@ export const lop09: GradeBook = {
             {
               "prompt": "Thu 90 nghìn đồng từ 6 vé. Vé thường giá 10 nghìn đồng, vé đặc biệt giá 20 nghìn đồng. Đã bán bao nhiêu vé đặc biệt?",
               "answer": "Kết quả là 3 vé đặc biệt.",
-              "why": "Trừ tiền giả định nếu toàn vé thường rồi chia cho chênh lệch giá vé. Ta tính được $(90-6\\times 10)\\div (20-10)=3$.",
+              "why": "Trừ tiền giả định nếu toàn vé thường rồi chia cho chênh lệch giá vé. Ta tính được $(90-6\\cdot 10):(20-10)=3$.",
               "checks": [
                 {
                   "expr": "(90-6*10)/(20-10)",
@@ -1749,7 +1749,7 @@ export const lop09: GradeBook = {
             {
               "prompt": "Thu 225 nghìn đồng từ 12 vé. Vé thường giá 15 nghìn đồng, vé đặc biệt giá 30 nghìn đồng. Đã bán bao nhiêu vé đặc biệt?",
               "answer": "Kết quả là 3 vé đặc biệt.",
-              "why": "Trừ tiền giả định nếu toàn vé thường rồi chia cho chênh lệch giá vé. Ta tính được $(225-12\\times 15)\\div (30-15)=3$.",
+              "why": "Trừ tiền giả định nếu toàn vé thường rồi chia cho chênh lệch giá vé. Ta tính được $(225-12\\cdot 15):(30-15)=3$.",
               "checks": [
                 {
                   "expr": "(225-12*15)/(30-15)",
@@ -1768,7 +1768,7 @@ export const lop09: GradeBook = {
             {
               "prompt": "Thu 560 nghìn đồng từ 25 vé. Vé thường giá 20 nghìn đồng, vé đặc biệt giá 35 nghìn đồng. Đã bán bao nhiêu vé đặc biệt?",
               "answer": "Kết quả là 4 vé đặc biệt.",
-              "why": "Trừ tiền giả định nếu toàn vé thường rồi chia cho chênh lệch giá vé. Ta tính được $(560-25\\times 20)\\div (35-20)=4$.",
+              "why": "Trừ tiền giả định nếu toàn vé thường rồi chia cho chênh lệch giá vé. Ta tính được $(560-25\\cdot 20):(35-20)=4$.",
               "checks": [
                 {
                   "expr": "(560-25*20)/(35-20)",

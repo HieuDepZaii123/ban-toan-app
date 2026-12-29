@@ -76,6 +76,7 @@ export function Upgrade() {
   const lang = useLang();
   const { search, go } = useRoute();
   const orderId = new URLSearchParams(search).get("orderId") ?? "";
+  const [buyer, setBuyer] = useState<"" | "adult" | "teen" | "child">("");
   const [plans, setPlans] = useState<Plans | null>(null);
   const [loadError, setLoadError] = useState(false);
   const [email, setEmail] = useState("");
@@ -116,13 +117,14 @@ export function Upgrade() {
   }, []);
 
   async function submit(): Promise<void> {
+    if (!mayBuy) return;
     setFormError("");
     setBusy(true);
     try {
       const res = await fetch("/api/premium/create", {
         method: "POST", cache: "no-store", credentials: "same-origin", redirect: "error",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ email, plan, method, chain: method === "crypto" ? chain : undefined, ...checkoutRef() }),
+        body: JSON.stringify({ buyer, email, plan, method, chain: method === "crypto" ? chain : undefined, ...checkoutRef() }),
       });
       const body = await res.json() as OrderView & { message?: string };
       if (!res.ok || !body.orderId) {
@@ -144,6 +146,9 @@ export function Upgrade() {
   const chainOpen = (id: string): boolean => !open || open.crypto[id] === true;
   const nothingOpen = !!open && !(["wallet", "qr", "bank", "crypto"] as const).some(methodOpen);
   const canPay = methodOpen(method) && (method !== "crypto" || chainOpen(chain));
+  const mayBuy = buyer === "adult" || (buyer === "teen" && method !== "crypto");
+  // Đổi khỏi tiền mã hóa khi người mua dưới 18 tuổi.
+  const otherMethod = (["wallet", "qr", "bank"] as const).find(methodOpen) ?? "wallet";
   const month = plans?.plans.find((item) => item.id === "month");
   const year = plans?.plans.find((item) => item.id === "year");
   return (
@@ -203,12 +208,31 @@ export function Upgrade() {
                 aria-label={t(lang, "Email nhận quyền Premium", "Email for the Premium license")}
               />
             </label>
+            <fieldset className="pay-buyer">
+              <legend>{t(lang, "Ai đang mua?", "Who is buying?")}</legend>
+              <label>
+                <input type="radio" name="buyer" required checked={buyer === "adult"} onChange={() => setBuyer("adult")} />
+                <span>{t(lang, "Tôi từ 18 tuổi trở lên (mua cho mình hoặc cho con)", "I am 18 or older (buying for myself or for my child)")}</span>
+              </label>
+              <label>
+                <input type="radio" name="buyer" checked={buyer === "teen"} onChange={() => { setBuyer("teen"); if (method === "crypto") setMethod(otherMethod); }} />
+                <span>{t(lang, "Tôi từ 16 đến dưới 18 tuổi, cha mẹ hoặc người giám hộ đã đồng ý", "I am 16 or 17 and a parent or guardian has agreed")}</span>
+              </label>
+              <label>
+                <input type="radio" name="buyer" checked={buyer === "child"} onChange={() => { setBuyer("child"); if (method === "crypto") setMethod(otherMethod); }} />
+                <span>{t(lang, "Tôi dưới 16 tuổi", "I am under 16")}</span>
+              </label>
+              {buyer === "child" ? (
+                <p className="pay-warn" role="status">
+                  {t(lang, "Bạn chưa tự mua được. Hãy đưa máy cho cha mẹ hoặc người giám hộ để họ mua giúp, hoặc gửi họ địa chỉ trang này. Mọi bài học và bài luyện vẫn miễn phí.", "You cannot buy this yourself yet. Hand the device to a parent or guardian so they can buy it, or send them this page. All lessons and practice stay free.")}
+                </p>
+              ) : null}
+            </fieldset>
             <label className="pay-consent">
               <input type="checkbox" required checked={agreed} onChange={(event) => setAgreed(event.target.checked)} />
               <span>
                 {t(lang, "Tôi đã đọc ", "I have read the ")}
                 <A href="/chinh-sach">{t(lang, "chính sách và điều kiện hoàn tiền", "policy and refund terms")}</A>
-                {t(lang, ". Nếu tôi dưới 16 tuổi, cha mẹ hoặc người giám hộ đã đồng ý.", ". If I am under 16, a parent or guardian has agreed.")}
               </span>
             </label>
             <div className="pay-grid methods" role="radiogroup" aria-label={t(lang, "Cách thanh toán", "Payment method")}>
@@ -241,7 +265,7 @@ export function Upgrade() {
               <MethodCard
                 id="crypto"
                 on={method === "crypto"}
-                closed={!methodOpen("crypto")}
+                closed={!methodOpen("crypto") || buyer === "teen" || buyer === "child"}
                 title={t(lang, "Tiền mã hóa (ngoài Việt Nam)", "Crypto (outside Vietnam)")}
                 body={t(lang, "Dành cho người mua ở nước ngoài: USDT hoặc USDC chuyển thẳng vào ví của Bàn Toán. Ở Việt Nam hãy dùng MoMo hoặc chuyển khoản. Đơn chờ 15 phút.", "For buyers outside Vietnam: USDT or USDC sent straight to the Bàn Toán wallet. In Vietnam, use MoMo or a bank transfer. The order waits 15 minutes.")}
                 onPick={() => setMethod("crypto")}
@@ -266,7 +290,7 @@ export function Upgrade() {
               <p className="pay-warn" role="status">{t(lang, "Thanh toán đang được thiết lập và chưa nhận đơn. Bạn vẫn dùng miễn phí mọi bài học, luyện tập và trợ lý 8 câu mỗi ngày.", "Payments are being set up and are not taking orders yet. All lessons, practice and 8 tutor questions a day stay free.")}</p>
             ) : null}
             {formError ? <p className="pay-warn" role="alert">{formError}</p> : null}
-            <button className="pay-btn" type="submit" disabled={busy || !plans || !agreed || !canPay}>
+            <button className="pay-btn" type="submit" disabled={busy || !plans || !agreed || !canPay || !mayBuy}>
               {busy ? t(lang, "Đang tạo đơn…", "Creating the order…") : t(lang, "Tạo đơn thanh toán", "Create the payment")}
             </button>
           </form>
@@ -554,8 +578,10 @@ function ExamHighlight() {
   const lang = useLang();
   const items = [
     [t(lang, "Thi thử theo cấu trúc đề tốt nghiệp", "Mock exams in the graduation-exam format"), t(lang, "Ba phần như đề từ năm 2025: 12 câu trắc nghiệm, 4 câu đúng sai, 6 câu trả lời ngắn, 90 phút. Làm bao nhiêu đề cũng được.", "The three parts used since 2025: 12 multiple choice, 4 true/false, 6 short answer, 90 minutes. As many papers as you like."), "/thi-thu"],
+    [t(lang, "Đề tập trung chủ đề yếu", "Weak-topic focus papers"), t(lang, "Đề đủ ba phần, 90 phút, nhưng nhiều câu hơn ở ba chủ đề bạn mất điểm nhiều nhất qua các đề đã làm.", "A full three-part, 90-minute paper with more questions from the three topics that cost you the most points so far."), "/thi-thu"],
     [t(lang, "Ôn lỗi sai theo lịch", "Scheduled mistake review"), t(lang, "Câu sai tự quay lại sau 1, 3, 7 và 14 ngày, kèm chủ đề mất điểm nhiều nhất.", "Missed questions come back after 1, 3, 7 and 14 days, with the topics that cost the most points."), "/on-loi-sai"],
     [t(lang, "Biểu đồ tiến bộ", "Progress chart"), t(lang, "Điểm tổng qua 10 đề gần nhất cho biết bạn đang lên hay xuống.", "Total scores across your 10 latest papers show whether you are rising."), "/thi-thu"],
+    [t(lang, "In đề làm bằng bút", "Papers to sit with pen and paper"), t(lang, "In đề mới hoặc lưu PDF, đáp án và lời giải ở trang riêng để tự chấm.", "Print a new paper or save a PDF, with the answer key and solutions on separate pages to mark yourself."), "/thi-thu"],
     [t(lang, "Lời giải đầy đủ và chấm bài", "Full solutions and marking"), t(lang, "Sau khi tự thử, xem trọn từng bước. Chấm 40 lượt mỗi ngày, chỉ ra bước sai đầu tiên.", "After trying, see every step. 40 markings a day that point to the first wrong step."), "/cham-bai"],
   ] as const;
   return (
@@ -581,9 +607,11 @@ function ComparePlans() {
     [t(lang, "Bài học, luyện tập, máy tính", "Lessons, practice, calculator"), t(lang, "Mở", "Open"), t(lang, "Mở", "Open")],
     [t(lang, "Trợ lý", "Tutor"), t(lang, "Gợi ý, 8 câu mỗi ngày", "Hints, 8 questions a day"), t(lang, "Lời giải đầy đủ, kiểm tra bài làm, ảnh đề, 40 câu mỗi ngày", "Full solutions, checking work, photos, 40 questions a day")],
     [t(lang, "Thi thử THPT 2025", "2025 mock exam"), t(lang, "Đề đầu, đủ 90 phút. Bảng điểm từng phần, chủ đề mất điểm và lời giải xem được ngay", "The first paper, full 90 minutes. The score table, topics and solutions stay visible"), t(lang, "Làm thêm đề, không giới hạn. Bảng điểm mỗi đề vẫn xem như đề miễn phí", "Further papers, without a cap. Each paper's score table stays visible, as on the free paper")],
+    [t(lang, "Đề tập trung chủ đề yếu", "Weak-topic focus papers"), t(lang, "Xem ba chủ đề mất điểm nhiều nhất", "See your three weakest topics"), t(lang, "Làm đề đủ cấu trúc, nhiều câu hơn ở các chủ đề đó", "Full-format papers with more questions from those topics")],
     [t(lang, "Ôn lỗi sai", "Mistake review"), t(lang, "Câu sai được ghi lại. Lịch ôn thì khóa", "Missed questions are recorded. The review schedule is locked"), t(lang, "Ôn theo lịch 1, 3, 7 và 14 ngày", "Review on days 1, 3, 7 and 14")],
     [t(lang, "Tiến bộ thi thử", "Mock-exam progress"), t(lang, "Bảng điểm các đề đã làm", "Score table for papers sat"), t(lang, "Biểu đồ điểm tổng qua 10 đề gần nhất", "Total-score trend across the 10 latest papers")],
     [t(lang, "Tài liệu ôn tập", "Study notes"), t(lang, "Phần «Ý chính»", "The “Main idea” section"), t(lang, "Đủ bộ, tải PDF và Word", "The full set, PDF and Word downloads")],
+    [t(lang, "In đề thi thử", "Printed mock papers"), "—", t(lang, "Đề mới để in hoặc lưu PDF, đáp án và lời giải ở trang riêng", "New papers to print or save as PDF, answer key and solutions on separate pages")],
   ] as const;
   return (
     <section className="pay-compare" aria-labelledby="compare-title">
@@ -624,6 +652,13 @@ function PremiumBenefits() {
             ": the three parts of the real paper (12 multiple choice, 4 true/false, 6 short answer), 90 minutes, scored on the Ministry's scale, with every question reviewable with its solution. Each paper is drawn fresh from the bank, as many as you like.")}
         </li>
         <li>
+          <b>{t(lang, "Đề tập trung chủ đề yếu", "Weak-topic focus papers")}</b>
+          {t(lang,
+            ": sau mỗi đề, Bàn Toán cộng điểm bạn mất theo chủ đề. Đề tập trung giữ đúng cấu trúc đề thật nhưng rút nhiều câu hơn từ ba chủ đề yếu nhất, để bạn luyện đúng chỗ đang mất điểm.",
+            ": after each paper, Bàn Toán adds up the points you lost per topic. A focus paper keeps the real structure but draws more questions from your three weakest topics, so you practise where you lose points.")}
+          {" "}<A href="/thi-thu">{t(lang, "Làm đề", "Take a paper")}</A>
+        </li>
+        <li>
           <b>{t(lang, "Bảng điểm của đề đã làm", "Scores for papers you sat")}</b>
           {t(lang, ": đề miễn phí cũng xem điểm từng phần và chủ đề mất điểm. Premium là làm thêm đề, rồi ôn câu sai theo lịch.", ": the free paper also shows the score of each part and the topics that cost points. Premium is further papers, then reviewing missed questions on a schedule.")}
         </li>
@@ -635,6 +670,13 @@ function PremiumBenefits() {
           <b>{t(lang, `Tài liệu ôn tập ${packCount} chuyên đề`, `Study notes for ${packCount} topics`)}</b>
           {t(lang, ": bài giảng viết, lỗi hay gặp, ví dụ giải từng bước và đề tự luyện có đáp án, đọc trên trang hoặc tải PDF, Word để in.", ": written lecture notes, common mistakes, examples solved step by step and a self-test with answers, to read here or download as PDF or Word.")}
           {" "}<A href="/tai-lieu">{t(lang, "Xem tài liệu", "See the notes")}</A>
+        </li>
+        <li>
+          <b>{t(lang, "In đề thi thử ra giấy", "Print mock papers")}</b>
+          {t(lang,
+            ": tạo đề mới cùng cấu trúc, trình bày để làm bằng bút như ngày thi, có mã đề, đáp án và lời giải in ở trang riêng. In thẳng hoặc lưu PDF.",
+            ": make a new paper in the same format, laid out for pen and paper like exam day, with a paper code and the answer key and solutions on separate pages. Print it or save a PDF.")}
+          {" "}<A href="/thi-thu">{t(lang, "Tạo đề", "Make one")}</A>
         </li>
         <li>
           <b>{t(lang, "Kế hoạch ôn lỗi sai", "Mistake review plan")}</b>

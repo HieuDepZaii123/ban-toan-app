@@ -237,7 +237,7 @@ pub(super) static LOP05: Node = Object(&[
                                     ("why", Text("Lấy số lần đúng chia cho tổng số lần thử.")),
                                 ]),
                                 Object(&[
-                                    ("claim", Text("Ta tính được 16 × 100 ÷ 20 = 80.")),
+                                    ("claim", Text("Ta tính được $16\\times 100:20=80$.")),
                                     ("why", Text("Nhân tỉ số với 100 để đổi sang phần trăm.")),
                                 ]),
                             ])),
@@ -254,7 +254,7 @@ pub(super) static LOP05: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Trong 10 lần thử, số lần đúng là 7. Tính độ chính xác theo phần trăm.")),
                             ("answer", Text("Kết quả là 70 %.")),
-                            ("why", Text("Nhân tỉ số với 100 để đổi sang phần trăm. Ta tính được 7 × 100 ÷ 10 = 70.")),
+                            ("why", Text("Nhân tỉ số với 100 để đổi sang phần trăm. Ta tính được $7\\times 100:10=70$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("7*100/10")),
@@ -273,7 +273,7 @@ pub(super) static LOP05: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Trong 25 lần thử, số lần đúng là 23. Tính độ chính xác theo phần trăm.")),
                             ("answer", Text("Kết quả là 92 %.")),
-                            ("why", Text("Nhân tỉ số với 100 để đổi sang phần trăm. Ta tính được 23 × 100 ÷ 25 = 92.")),
+                            ("why", Text("Nhân tỉ số với 100 để đổi sang phần trăm. Ta tính được $23\\times 100:25=92$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("23*100/25")),
@@ -292,7 +292,7 @@ pub(super) static LOP05: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Trong 50 lần thử, số lần đúng là 41. Tính độ chính xác theo phần trăm.")),
                             ("answer", Text("Kết quả là 82 %.")),
-                            ("why", Text("Nhân tỉ số với 100 để đổi sang phần trăm. Ta tính được 41 × 100 ÷ 50 = 82.")),
+                            ("why", Text("Nhân tỉ số với 100 để đổi sang phần trăm. Ta tính được $41\\times 100:50=82$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("41*100/50")),
@@ -321,11 +321,11 @@ pub(super) static LOP05: Node = Object(&[
                             ("prompt", Text("Máy đoán đúng 17 lần trong 20 lần. Tỉ lệ sai là bao nhiêu phần trăm? Nhập số.")),
                             ("steps", List(&[
                                 Object(&[
-                                    ("claim", Text("Có 20 − 17 = 3 lần sai.")),
+                                    ("claim", Text("Có $20-17=3$ lần sai.")),
                                     ("why", Text("Lấy số lần dự đoán trừ số lần đúng để tìm số lần sai.")),
                                 ]),
                                 Object(&[
-                                    ("claim", Text("Ta tính được (20-17) × 100 ÷ 20 = 15.")),
+                                    ("claim", Text("Ta tính được $(20-17)\\times 100:20=15$.")),
                                     ("why", Text("Chia số sai cho tổng số lần rồi nhân 100.")),
                                 ]),
                             ])),
@@ -342,7 +342,7 @@ pub(super) static LOP05: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Máy đoán đúng 10 lần trong 10 lần. Tỉ lệ sai là bao nhiêu phần trăm? Nhập số.")),
                             ("answer", Text("Kết quả là 0 %.")),
-                            ("why", Text("Chia số sai cho tổng số lần rồi nhân 100. Ta tính được (10-10) × 100 ÷ 10 = 0.")),
+                            ("why", Text("Chia số sai cho tổng số lần rồi nhân 100. Ta tính được $(10-10)\\times 100:10=0$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("(10-10)*100/10")),
@@ -361,7 +361,7 @@ pub(super) static LOP05: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Máy đoán đúng 21 lần trong 25 lần. Tỉ lệ sai là bao nhiêu phần trăm? Nhập số.")),
                             ("answer", Text("Kết quả là 16 %.")),
-                            ("why", Text("Chia số sai cho tổng số lần rồi nhân 100. Ta tính được (25-21) × 100 ÷ 25 = 16.")),
+                            ("why", Text("Chia số sai cho tổng số lần rồi nhân 100. Ta tính được $(25-21)\\times 100:25=16$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("(25-21)*100/25")),
@@ -380,7 +380,7 @@ pub(super) static LOP05: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Máy đoán đúng 60 lần trong 80 lần. Tỉ lệ sai là bao nhiêu phần trăm? Nhập số.")),
                             ("answer", Text("Kết quả là 25 %.")),
-                            ("why", Text("Chia số sai cho tổng số lần rồi nhân 100. Ta tính được (80-60) × 100 ÷ 80 = 25.")),
+                            ("why", Text("Chia số sai cho tổng số lần rồi nhân 100. Ta tính được $(80-60)\\times 100:80=25$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("(80-60)*100/80")),
@@ -998,7 +998,7 @@ pub(super) static LOP05: Node = Object(&[
                                     ("why", Text("Giá gốc gồm phần được giảm và phần phải trả. Hai phần cộng lại bằng 100% giá gốc.")),
                                 ]),
                                 Object(&[
-                                    ("claim", Text("Ta tính được $150\\times (100-20)\\div 100=120$.")),
+                                    ("claim", Text("Ta tính được $150\\times (100-20):100=120$.")),
                                     ("why", Text("Tìm phần trăm còn phải trả rồi nhân với giá gốc.")),
                                 ]),
                             ])),
@@ -1015,7 +1015,7 @@ pub(super) static LOP05: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Ba lô giá 80 nghìn đồng, giảm 10%. Phải trả bao nhiêu nghìn đồng?")),
                             ("answer", Text("Kết quả là 72 nghìn đồng.")),
-                            ("why", Text("Tìm phần trăm còn phải trả rồi nhân với giá gốc. Ta tính được $80\\times (100-10)\\div 100=72$.")),
+                            ("why", Text("Tìm phần trăm còn phải trả rồi nhân với giá gốc. Ta tính được $80\\times (100-10):100=72$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("80*(100-10)/100")),
@@ -1034,7 +1034,7 @@ pub(super) static LOP05: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Ba lô giá 120 nghìn đồng, giảm 25%. Phải trả bao nhiêu nghìn đồng?")),
                             ("answer", Text("Kết quả là 90 nghìn đồng.")),
-                            ("why", Text("Tìm phần trăm còn phải trả rồi nhân với giá gốc. Ta tính được $120\\times (100-25)\\div 100=90$.")),
+                            ("why", Text("Tìm phần trăm còn phải trả rồi nhân với giá gốc. Ta tính được $120\\times (100-25):100=90$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("120*(100-25)/100")),
@@ -1053,7 +1053,7 @@ pub(super) static LOP05: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Ba lô giá 350 nghìn đồng, giảm 16%. Phải trả bao nhiêu nghìn đồng?")),
                             ("answer", Text("Kết quả là 294 nghìn đồng.")),
-                            ("why", Text("Tìm phần trăm còn phải trả rồi nhân với giá gốc. Ta tính được $350\\times (100-16)\\div 100=294$.")),
+                            ("why", Text("Tìm phần trăm còn phải trả rồi nhân với giá gốc. Ta tính được $350\\times (100-16):100=294$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("350*(100-16)/100")),
@@ -1086,7 +1086,7 @@ pub(super) static LOP05: Node = Object(&[
                                     ("why", Text("Chia khoản chi cho tổng quỹ dương rồi nhân với 100 để biểu diễn theo phần trăm.")),
                                 ]),
                                 Object(&[
-                                    ("claim", Text("Ta tính được $30\\div 120\\times 100=25$.")),
+                                    ("claim", Text("Ta tính được $30:120\\times 100=25$.")),
                                     ("why", Text("Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100.")),
                                 ]),
                             ])),
@@ -1103,7 +1103,7 @@ pub(super) static LOP05: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Chi 20 nghìn đồng mua giấy từ quỹ 100 nghìn đồng. Tiền giấy chiếm bao nhiêu phần trăm quỹ ban đầu?")),
                             ("answer", Text("Kết quả là 20 phần trăm.")),
-                            ("why", Text("Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100. Ta tính được $20\\div 100\\times 100=20$.")),
+                            ("why", Text("Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100. Ta tính được $20:100\\times 100=20$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("20/100*100")),
@@ -1122,7 +1122,7 @@ pub(super) static LOP05: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Chi 45 nghìn đồng mua giấy từ quỹ 150 nghìn đồng. Tiền giấy chiếm bao nhiêu phần trăm quỹ ban đầu?")),
                             ("answer", Text("Kết quả là 30 phần trăm.")),
-                            ("why", Text("Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100. Ta tính được $45\\div 150\\times 100=30$.")),
+                            ("why", Text("Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100. Ta tính được $45:150\\times 100=30$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("45/150*100")),
@@ -1141,7 +1141,7 @@ pub(super) static LOP05: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Chi 72 nghìn đồng mua giấy từ quỹ 160 nghìn đồng. Tiền giấy chiếm bao nhiêu phần trăm quỹ ban đầu?")),
                             ("answer", Text("Kết quả là 45 phần trăm.")),
-                            ("why", Text("Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100. Ta tính được $72\\div 160\\times 100=45$.")),
+                            ("why", Text("Lấy tiền giấy chia cho quỹ ban đầu rồi nhân với 100. Ta tính được $72:160\\times 100=45$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("72/160*100")),

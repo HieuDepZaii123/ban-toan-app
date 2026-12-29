@@ -186,7 +186,7 @@ export const lop02: GradeBook = {
                   "why": "Đếm các thẻ từ 1 đến mốc trước."
                 },
                 {
-                  "claim": "Ta tính được 8-3 = 5.",
+                  "claim": "Ta tính được $8-3=5$.",
                   "why": "Lấy tổng số thẻ trừ số thẻ bên trái."
                 }
               ],
@@ -203,7 +203,7 @@ export const lop02: GradeBook = {
             {
               "prompt": "Các thẻ mang số từ 1 đến 8, mỗi số một thẻ. Với mốc 2, có mấy thẻ đi sang phải?",
               "answer": "Kết quả là 6 thẻ.",
-              "why": "Lấy tổng số thẻ trừ số thẻ bên trái. Ta tính được 8-2 = 6.",
+              "why": "Lấy tổng số thẻ trừ số thẻ bên trái. Ta tính được $8-2=6$.",
               "checks": [
                 {
                   "expr": "8-2",
@@ -222,7 +222,7 @@ export const lop02: GradeBook = {
             {
               "prompt": "Các thẻ mang số từ 1 đến 8, mỗi số một thẻ. Với mốc 6, có mấy thẻ đi sang phải?",
               "answer": "Kết quả là 2 thẻ.",
-              "why": "Lấy tổng số thẻ trừ số thẻ bên trái. Ta tính được 8-6 = 2.",
+              "why": "Lấy tổng số thẻ trừ số thẻ bên trái. Ta tính được $8-6=2$.",
               "checks": [
                 {
                   "expr": "8-6",
@@ -241,7 +241,7 @@ export const lop02: GradeBook = {
             {
               "prompt": "Các thẻ mang số từ 1 đến 8, mỗi số một thẻ. Với mốc 7, có mấy thẻ đi sang phải?",
               "answer": "Kết quả là 1 thẻ.",
-              "why": "Lấy tổng số thẻ trừ số thẻ bên trái. Ta tính được 8-7 = 1.",
+              "why": "Lấy tổng số thẻ trừ số thẻ bên trái. Ta tính được $8-7=1$.",
               "checks": [
                 {
                   "expr": "8-7",
@@ -415,11 +415,11 @@ export const lop02: GradeBook = {
               "prompt": "Khung có 3 hàng, mỗi hàng 3 ô. Máy nhìn thấy mấy ô trong một lần?",
               "steps": [
                 {
-                  "claim": "Ba hàng cho 3 + 3 + 3 ô.",
+                  "claim": "Ba hàng cho $3+3+3$ ô.",
                   "why": "Đếm số ô của một hàng rồi cộng lại cho đủ số hàng."
                 },
                 {
-                  "claim": "Ta tính được 3 × 3 = 9.",
+                  "claim": "Ta tính được $3\\times 3=9$.",
                   "why": "Phép nhân viết gọn phép cộng các nhóm bằng nhau."
                 }
               ],
@@ -436,7 +436,7 @@ export const lop02: GradeBook = {
             {
               "prompt": "Khung có 2 hàng, mỗi hàng 4 ô. Máy nhìn thấy mấy ô trong một lần?",
               "answer": "Kết quả là 8 ô.",
-              "why": "Phép nhân viết gọn phép cộng các nhóm bằng nhau. Ta tính được 2 × 4 = 8.",
+              "why": "Phép nhân viết gọn phép cộng các nhóm bằng nhau. Ta tính được $2\\times 4=8$.",
               "checks": [
                 {
                   "expr": "2*4",
@@ -455,7 +455,7 @@ export const lop02: GradeBook = {
             {
               "prompt": "Khung có 5 hàng, mỗi hàng 3 ô. Máy nhìn thấy mấy ô trong một lần?",
               "answer": "Kết quả là 15 ô.",
-              "why": "Phép nhân viết gọn phép cộng các nhóm bằng nhau. Ta tính được 5 × 3 = 15.",
+              "why": "Phép nhân viết gọn phép cộng các nhóm bằng nhau. Ta tính được $5\\times 3=15$.",
               "checks": [
                 {
                   "expr": "5*3",
@@ -474,7 +474,7 @@ export const lop02: GradeBook = {
             {
               "prompt": "Khung có 4 hàng, mỗi hàng 5 ô. Máy nhìn thấy mấy ô trong một lần?",
               "answer": "Kết quả là 20 ô.",
-              "why": "Phép nhân viết gọn phép cộng các nhóm bằng nhau. Ta tính được 4 × 5 = 20.",
+              "why": "Phép nhân viết gọn phép cộng các nhóm bằng nhau. Ta tính được $4\\times 5=20$.",
               "checks": [
                 {
                   "expr": "4*5",

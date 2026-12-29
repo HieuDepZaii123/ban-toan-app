@@ -1,6 +1,8 @@
 import { deepen } from "./depth.ts";
 import { withFourth } from "./fourth/apply.ts";
 import { fourthLoaders } from "./fourth/index.ts";
+import { withFifth } from "./fifth/apply.ts";
+import { fifthLoaders } from "./fifth/index.ts";
 import type { GradeBook } from "./types.ts";
 
 /**
@@ -16,7 +18,7 @@ const loaders: Record<number, () => Promise<GradeBook>> = {
   6: () => import("./lop06.extended.ts").then((mod) => mod.lop06),
   7: () => import("./lop07.extended.ts").then((mod) => mod.lop07),
   8: () => import("./lop08.extended.ts").then((mod) => mod.lop08),
-  9: () => import("./lop09.ts").then((mod) => mod.lop09),
+  9: () => import("./lop09.extended.ts").then((mod) => mod.lop09),
   10: () => import("./lop10.extended.ts").then((mod) => mod.lop10),
   11: () => import("./lop11.extended.ts").then((mod) => mod.lop11),
   12: () => import("./lop12.extended.ts").then((mod) => mod.lop12),
@@ -35,7 +37,7 @@ export function loadGradeBook(grade: number): Promise<GradeBook | null> {
   if (!hasGrade(grade)) return Promise.resolve(null);
   let book = cache.get(grade);
   if (!book) {
-    book = Promise.all([loaders[grade]!(), fourthLoaders[grade]?.() ?? Promise.resolve({})]).then(([raw, fourth]) => deepen(withFourth(raw, fourth)));
+    book = Promise.all([loaders[grade]!(), fourthLoaders[grade]?.() ?? Promise.resolve({}), fifthLoaders[grade]?.() ?? Promise.resolve({})]).then(([raw, fourth, fifth]) => withFifth(deepen(withFourth(raw, fourth)), fifth));
     book.catch(() => cache.delete(grade)); // a failed chunk load can be retried on the next visit
     cache.set(grade, book);
   }

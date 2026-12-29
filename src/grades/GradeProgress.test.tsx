@@ -2,6 +2,8 @@ import { fireEvent, screen, within } from "@testing-library/react";
 import { expect, test, vi } from "vitest";
 import { renderAt } from "../test/render.tsx";
 import { GradeDesk } from "./GradeDesk.tsx";
+import fifth02 from "../content/grades/fifth/lop02.ts";
+import fifth05 from "../content/grades/fifth/lop05.ts";
 import { doneCount, markDone, readDone } from "./progress.ts";
 
 const key = "ban-toan-grade-done";
@@ -11,24 +13,39 @@ async function practice() {
   return within(title.closest("article")!);
 }
 
-test("a lesson with only written work needs explicit review for each answer", async () => {
-  const before = ["5/khai-niem-thap-phan", "5/hang-thap-phan", "5/nhan-thap-phan"];
+type Practice = Awaited<ReturnType<typeof practice>>;
+
+/** Trả lời câu "xét đúng sai", là câu cuối của bài: mỗi ý có hai nút Đúng, Sai theo thứ tự. */
+function judge(drills: Practice, truth: boolean[]) {
+  const radios = drills.getAllByRole("radio").slice(-2 * truth.length);
+  truth.forEach((yes, i) => fireEvent.click(radios[2 * i + (yes ? 0 : 1)]!));
+  fireEvent.click(drills.getAllByText("Kiểm tra").at(-1)!);
+}
+
+test("written work needs explicit review for each answer before the lesson counts", async () => {
+  const before = ["5/khai-niem-thap-phan", "5/hang-thap-phan", "5/cong-tru-thap-phan", "5/nhan-thap-phan", "5/chia-thap-phan"];
   localStorage.setItem(key, JSON.stringify(before));
   renderAt("/kien-thuc/5/lam-tron", <GradeDesk />);
   const drills = await practice();
-  expect(drills.queryByText(/Chấm đúng/)).toBeNull();
   expect(drills.queryByText("Tôi đã đối chiếu lời giải")).toBeNull();
-  for (const reveal of drills.getAllByText("Xem đáp án")) {
+  // Bốn câu đầu tự đối chiếu, câu thứ năm chọn một đáp án và được chấm.
+  for (const reveal of drills.getAllByText("Xem đáp án").slice(0, 4)) {
     fireEvent.click(reveal);
     expect(readDone()).toEqual(before);
     fireEvent.click(drills.getByText("Tôi đã đối chiếu lời giải"));
   }
   expect(drills.getByText("4/4")).toBeVisible();
+  expect(drills.getByText("0/1")).toBeVisible();
+  expect(readDone()).toEqual(before);
+  const { ask } = fifth05["lam-tron"]!;
+  if (ask?.kind !== "choice") throw new Error("Câu thứ năm phải là câu chọn");
+  fireEvent.click(drills.getAllByRole("radio")[ask.correct]!);
+  fireEvent.click(drills.getByText("Kiểm tra"));
   expect(readDone()).toEqual([...before, "5/lam-tron"]);
   fireEvent.click(screen.getByText("Về các bài lớp 5"));
   const resume = await screen.findByRole("link", { name: /Học tiếp/ });
   expect(resume).toHaveAttribute("href", "/kien-thuc/5/mot-phan-tram");
-  expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "4");
+  expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "6");
 });
 
 test("revealing a graded answer earns no credit, and retries preserve the last correct value", async () => {
@@ -49,7 +66,10 @@ test("revealing a graded answer earns no credit, and retries preserve the last c
     expect(inputs[i]).toHaveAttribute("readonly");
     expect(buttons[i]).toBeDisabled();
   }
-  expect(drills.getByText("4/4")).toBeVisible();
+  expect(drills.getByText("4/5")).toBeVisible();
+  expect(readDone()).toEqual([]);
+  judge(drills, [true, false, true, false]);
+  expect(drills.getByText("5/5")).toBeVisible();
   expect(readDone()).toEqual(["1/dem-10"]);
   expect(screen.getByRole("link", { name: /Bài tiếp theo/ })).toHaveAttribute("href", "/kien-thuc/1/so-sanh");
 });
@@ -90,7 +110,7 @@ test("mixed practice requires both self-review and a correct answer, even if sto
   for (const reveal of drills.getAllByText("Xem đáp án")) fireEvent.click(reveal);
   for (const button of drills.getAllByText("Tôi đã đối chiếu lời giải")) fireEvent.click(button);
   expect(drills.getByText("1/1")).toBeVisible();
-  expect(drills.getByText("0/3")).toBeVisible();
+  expect(drills.getByText("0/4")).toBeVisible();
   // "Số nào lớn hơn" nay là câu chọn có chấm điểm; bài luyện thứ tư là ô điền số.
   const bigger = drills.getAllByRole("radio").find((radio) => radio.closest("label")?.textContent?.startsWith("802"))!;
   fireEvent.click(bigger);
@@ -98,6 +118,9 @@ test("mixed practice requires both self-review and a correct answer, even if sto
   const [first, fourth] = drills.getAllByRole("textbox");
   fireEvent.change(fourth!, { target: { value: "400" } });
   fireEvent.click(drills.getAllByText("Kiểm tra")[2]!);
+  const { ask } = fifth02["so-sanh-tram"]!;
+  if (ask?.kind !== "truefalse") throw new Error("Câu thứ năm phải là câu xét đúng sai");
+  judge(drills, ask.truth);
   expect(readDone()).toEqual([]);
   fireEvent.change(first!, { target: { value: "708" } });
   vi.spyOn(Storage.prototype, "setItem").mockImplementationOnce(() => { throw new DOMException("Full", "QuotaExceededError"); });

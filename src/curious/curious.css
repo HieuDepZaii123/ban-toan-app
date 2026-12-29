@@ -1,0 +1,154 @@
+/* Góc tò mò: thẻ câu đố và thẻ "đoán rồi kéo", dùng màu và chữ của tờ giấy chung. */
+.curious-today,
+.curious-wonders {
+  margin-top: 28px;
+}
+
+.curious-card {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+
+.curious-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.08rem;
+}
+
+.curious-card h4 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+.curious-puzzle {
+  border-left: 4px solid var(--accent);
+}
+
+.curious-answer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.curious-answer label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.curious-answer input {
+  min-height: 44px;
+  width: 9em;
+  padding: 0 10px;
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--sheet);
+  color: var(--ink);
+}
+
+.curious-answer > em {
+  align-self: center;
+
+  font-style: normal;
+  color: var(--muted);
+}
+
+.curious-verdict:empty {
+  display: none;
+}
+
+.curious-verdict {
+  font-weight: 600;
+}
+
+.curious-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.curious-hint {
+  background: var(--accent-soft);
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+.curious-why {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+}
+
+.curious-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.curious-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 16px;
+}
+
+.curious-options {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.curious-options button {
+  min-height: 44px;
+  padding: 8px 12px;
+  text-align: left;
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--sheet);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.curious-options button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.curious-options button.is-answer {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+}
+
+.curious-options button:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.curious-slider {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.curious-slider input {
+  width: 100%;
+  min-height: 32px;
+}
+
+.curious-output {
+  margin: 8px 0 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.curious-more {
+  margin-top: 28px;
+}

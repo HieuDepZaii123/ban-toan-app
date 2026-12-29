@@ -664,7 +664,7 @@ pub(super) static LOP12: Node = Object(&[
                     ("summary", Text("Mẫu ghép nhóm có các mút nhóm $a_1<a_2<\\cdots<a_{k+1}$. Khoảng biến thiên là $R=a_{k+1}-a_1$. Tứ phân vị tính bằng nội suy trong nhóm chứa mốc: $Q_1=a+\\frac{\\frac{n}{4}-N}{n_i}h$ và $Q_3=a+\\frac{\\frac{3n}{4}-N}{n_i}h$, với $a$ là mút trái của nhóm, $N$ là tần số tích lũy trước nhóm, $n_i$ là tần số nhóm và $h$ là độ dài nhóm.")),
                     ("examples", List(&[
                         Object(&[
-                            ("prompt", Text("Ba nhóm $[0;10)$, $[10;20)$, $[20;30)$ có tần số $2, 3, 5$. Tính $R$, $Q_1$ và $Q_3$.")),
+                            ("prompt", Text("Ba nhóm $[0;10)$, $[10;20)$, $[20;30)$ có tần số $2;\\ 3;\\ 5$. Tính $R$, $Q_1$ và $Q_3$.")),
                             ("steps", List(&[
                                 Object(&[
                                     ("claim", Text("Khoảng biến thiên $R=a_{k+1}-a_1=30-0=30$.")),
@@ -717,7 +717,7 @@ pub(super) static LOP12: Node = Object(&[
                     ("summary", Text("Với giá trị đại diện $c_i$ và tần số $n_i$, số trung bình là $\\bar x=\\frac{1}{n}\\sum n_i c_i$. Phương sai là $\\frac{1}{n}\\sum n_i(c_i-\\bar x)^2$. Độ lệch chuẩn là căn không âm của phương sai.")),
                     ("examples", List(&[
                         Object(&[
-                            ("prompt", Text("Cùng ba nhóm $[0;10)$, $[10;20)$, $[20;30)$, tần số $2, 3, 5$ và giá trị đại diện $5, 15, 25$. Tính số trung bình, phương sai và độ lệch chuẩn.")),
+                            ("prompt", Text("Cùng ba nhóm $[0;10)$, $[10;20)$, $[20;30)$, tần số $2;\\ 3;\\ 5$ và giá trị đại diện $5;\\ 15;\\ 25$. Tính số trung bình, phương sai và độ lệch chuẩn.")),
                             ("steps", List(&[
                                 Object(&[
                                     ("claim", Text("Số trung bình bằng $\\frac{2\\cdot 5+3\\cdot 15+5\\cdot 25}{10}=18$.")),
@@ -767,18 +767,18 @@ pub(super) static LOP12: Node = Object(&[
                     ("id", Text("hoc-may-12")),
                     ("title", Text("Một bước giảm theo đạo hàm")),
                     ("titleEn", Text("One gradient descent step")),
-                    ("summary", Text("Xét hàm mất mát L(w) = (w − c)². Với tốc độ học 1/4, cập nhật bằng cách trừ một phần tư đạo hàm tại w.")),
+                    ("summary", Text("Xét hàm mất mát $L(w)=(w-c)^2$. Với tốc độ học $\\frac{1}{4}$, cập nhật bằng cách trừ một phần tư đạo hàm tại $w$.")),
                     ("dataNote", Text("Thử trên mô phỏng với bộ số riêng. Đổi tốc độ học và tìm bước có lỗi xác thực thấp nhất trong ví dụ mô phỏng.")),
                     ("examples", List(&[
                         Object(&[
-                            ("prompt", Text("Ban đầu w = 10 và c = 2. Sau một bước, w mới bằng bao nhiêu?")),
+                            ("prompt", Text("Ban đầu $w=10$ và $c=2$. Sau một bước, $w$ mới bằng bao nhiêu?")),
                             ("steps", List(&[
                                 Object(&[
-                                    ("claim", Text("Đạo hàm bằng 2 × (10 − 2) = 16.")),
-                                    ("why", Text("Tính đạo hàm tại điểm hiện tại bằng 2(w − c).")),
+                                    ("claim", Text("Đạo hàm bằng $2\\cdot (10-2)=16$.")),
+                                    ("why", Text("Tính đạo hàm tại điểm hiện tại bằng $2(w-c)$.")),
                                 ]),
                                 Object(&[
-                                    ("claim", Text("Ta tính được 10-2 × (10-2) ÷ 4 = 6.")),
+                                    ("claim", Text("Ta tính được $10-2\\cdot (10-2):4=6$.")),
                                     ("why", Text("Trừ một phần tư đạo hàm để đi về phía cực tiểu.")),
                                 ]),
                             ])),
@@ -793,9 +793,9 @@ pub(super) static LOP12: Node = Object(&[
                     ])),
                     ("drills", List(&[
                         Object(&[
-                            ("prompt", Text("Ban đầu w = 6 và c = 0. Sau một bước, w mới bằng bao nhiêu?")),
+                            ("prompt", Text("Ban đầu $w=6$ và $c=0$. Sau một bước, $w$ mới bằng bao nhiêu?")),
                             ("answer", Text("Kết quả là 3.")),
-                            ("why", Text("Trừ một phần tư đạo hàm để đi về phía cực tiểu. Ta tính được 6-2 × (6-0) ÷ 4 = 3.")),
+                            ("why", Text("Trừ một phần tư đạo hàm để đi về phía cực tiểu. Ta tính được $6-2\\cdot (6-0):4=3$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("6-2*(6-0)/4")),
@@ -804,7 +804,7 @@ pub(super) static LOP12: Node = Object(&[
                             ])),
                             ("stars", Int(1)),
                             ("hints", List(&[
-                                Text("Tính đạo hàm tại điểm hiện tại bằng 2(w − c)."),
+                                Text("Tính đạo hàm tại điểm hiện tại bằng $2(w-c)$."),
                             ])),
                             ("ask", Object(&[
                                 ("kind", Text("number")),
@@ -812,9 +812,9 @@ pub(super) static LOP12: Node = Object(&[
                             ])),
                         ]),
                         Object(&[
-                            ("prompt", Text("Ban đầu w = 2 và c = 8. Sau một bước, w mới bằng bao nhiêu?")),
+                            ("prompt", Text("Ban đầu $w=2$ và $c=8$. Sau một bước, $w$ mới bằng bao nhiêu?")),
                             ("answer", Text("Kết quả là 5.")),
-                            ("why", Text("Trừ một phần tư đạo hàm để đi về phía cực tiểu. Ta tính được 2-2 × (2-8) ÷ 4 = 5.")),
+                            ("why", Text("Trừ một phần tư đạo hàm để đi về phía cực tiểu. Ta tính được $2-2\\cdot (2-8):4=5$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("2-2*(2-8)/4")),
@@ -823,7 +823,7 @@ pub(super) static LOP12: Node = Object(&[
                             ])),
                             ("stars", Int(2)),
                             ("hints", List(&[
-                                Text("Tính đạo hàm tại điểm hiện tại bằng 2(w − c)."),
+                                Text("Tính đạo hàm tại điểm hiện tại bằng $2(w-c)$."),
                             ])),
                             ("ask", Object(&[
                                 ("kind", Text("number")),
@@ -831,9 +831,9 @@ pub(super) static LOP12: Node = Object(&[
                             ])),
                         ]),
                         Object(&[
-                            ("prompt", Text("Ban đầu w = -6 và c = 4. Sau một bước, w mới bằng bao nhiêu?")),
+                            ("prompt", Text("Ban đầu $w=-6$ và $c=4$. Sau một bước, $w$ mới bằng bao nhiêu?")),
                             ("answer", Text("Kết quả là -1.")),
-                            ("why", Text("Trừ một phần tư đạo hàm để đi về phía cực tiểu. Ta tính được -6-2 × (-6-4) ÷ 4 = -1.")),
+                            ("why", Text("Trừ một phần tư đạo hàm để đi về phía cực tiểu. Ta tính được $-6-2\\cdot (-6-4):4=-1$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("-6-2*(-6-4)/4")),
@@ -842,7 +842,7 @@ pub(super) static LOP12: Node = Object(&[
                             ])),
                             ("stars", Int(3)),
                             ("hints", List(&[
-                                Text("Tính đạo hàm tại điểm hiện tại bằng 2(w − c)."),
+                                Text("Tính đạo hàm tại điểm hiện tại bằng $2(w-c)$."),
                             ])),
                             ("ask", Object(&[
                                 ("kind", Text("number")),
@@ -861,22 +861,22 @@ pub(super) static LOP12: Node = Object(&[
                 Object(&[
                     ("id", Text("z-test")),
                     ("title", Text("Kiểm định z")),
-                    ("summary", Text("Kiểm định $z$ so sánh trung bình mẫu với một giá trị giả định $\\mu_0$ khi đã biết độ lệch chuẩn tổng thể $\\sigma$, hoặc khi mẫu lớn. Thống kê là $z=\\frac{\\bar x-\\mu_0}{\\sigma/\\sqrt n}$. Với mức ý nghĩa $\\alpha=5\\%$ hai phía, ngưỡng là $1,96$.")),
+                    ("summary", Text("Kiểm định $z$ so sánh trung bình mẫu với một giá trị giả định $\\mu_0$ khi đã biết độ lệch chuẩn tổng thể $\\sigma$, hoặc khi mẫu lớn. Thống kê là $z=(\\bar x-\\mu_0):\\frac{\\sigma}{\\sqrt n}$. Với mức ý nghĩa $\\alpha=5\\%$ hai phía, ngưỡng là $1{,}96$.")),
                     ("examples", List(&[
                         Object(&[
-                            ("prompt", Text("Mẫu $n=36$ có trung bình $\\bar x=7,5$. Giả thuyết $H_0$: $\\mu_0=8$ và $\\sigma=1$. Kiểm định ở mức $5\\%$.")),
+                            ("prompt", Text("Mẫu $n=36$ có trung bình $\\bar x=7{,}5$. Giả thuyết $H_0$: $\\mu_0=8$ và $\\sigma=1$. Kiểm định ở mức $5\\%$.")),
                             ("steps", List(&[
                                 Object(&[
-                                    ("claim", Text("Sai số chuẩn bằng $\\sigma/\\sqrt n=1/6$.")),
+                                    ("claim", Text("Sai số chuẩn bằng $\\frac{\\sigma}{\\sqrt n}=\\frac{1}{6}$.")),
                                     ("why", Text("Sai số chuẩn đo độ dao động của trung bình mẫu, nhỏ hơn độ lệch chuẩn của từng quan sát.")),
                                 ]),
                                 Object(&[
-                                    ("claim", Text("Thống kê $z=(7,5-8)/(1/6)=-3$.")),
+                                    ("claim", Text("Thống kê $z=(7{,}5-8):\\frac{1}{6}=-3$.")),
                                     ("why", Text("Tử là khoảng cách từ trung bình mẫu tới giá trị giả định, mẫu là sai số chuẩn.")),
                                 ]),
                                 Object(&[
-                                    ("claim", Text("Vì $|z|=3>1,96$ nên bác bỏ $H_0$ ở mức $5\\%$.")),
-                                    ("why", Text("Ngưỡng hai phía $1,96$ ứng với $5\\%$. Giá trị tuyệt đối vượt ngưỡng thì kết luận có khác biệt.")),
+                                    ("claim", Text("Vì $|z|=3>1{,}96$ nên bác bỏ $H_0$ ở mức $5\\%$.")),
+                                    ("why", Text("Ngưỡng hai phía $1{,}96$ ứng với $5\\%$. Giá trị tuyệt đối vượt ngưỡng thì kết luận có khác biệt.")),
                                 ]),
                             ])),
                             ("ket", Text("Trung bình khác $8$ ở mức ý nghĩa $5\\%$.")),
@@ -888,7 +888,7 @@ pub(super) static LOP12: Node = Object(&[
                             ("prompt", Text("Mẫu $n=49$ có $\\bar x=102$, $\\mu_0=100$ và $\\sigma=7$. Tính $z$.")),
                             ("answer", Text("Ta có $z=2$.")),
                             ("checks", List(&[Object(&[("expr", Text("(102-100)/(7/sqrt(49))")), ("expect", Text("2"))])])),
-                            ("why", Text("Sai số chuẩn bằng $7/7=1$, tử bằng $2$, nên thống kê $z$ bằng $2$.")),
+                            ("why", Text("Sai số chuẩn bằng $\\frac{7}{7}=1$, tử bằng $2$, nên thống kê $z$ bằng $2$.")),
                         ]),
                         Object(&[
                             ("prompt", Text("Mẫu $n=100$ có $\\sigma=10$. Sai số chuẩn bằng bao nhiêu?")),
@@ -898,12 +898,12 @@ pub(super) static LOP12: Node = Object(&[
                         ]),
                         Object(&[
                             ("prompt", Text("Mẫu $n=64$ có $\\bar x=48$, $\\mu_0=50$ và $\\sigma=8$. Tính $z$ và cho biết có bác bỏ $H_0$ ở mức $5\\%$ không.")),
-                            ("answer", Text("Ta có $z=-2$ nên bác bỏ $H_0$ vì $|z|>1,96$.")),
+                            ("answer", Text("Ta có $z=-2$ nên bác bỏ $H_0$ vì $|z|>1{,}96$.")),
                             ("checks", List(&[
                                 Object(&[("expr", Text("(48-50)/(8/sqrt(64))")), ("expect", Text("-2"))]),
                                 Object(&[("expr", Text("Abs(-2)")), ("expect", Text("2"))]),
                             ])),
-                            ("why", Text("Sai số chuẩn bằng $8/8=1$. Giá trị tuyệt đối $2$ vượt ngưỡng $1,96$ nên bác bỏ.")),
+                            ("why", Text("Sai số chuẩn bằng $\\frac{8}{8}=1$. Giá trị tuyệt đối $2$ vượt ngưỡng $1{,}96$ nên bác bỏ.")),
                             ("stars", Int(2)),
                         ]),
                     ])),
@@ -918,7 +918,7 @@ pub(super) static LOP12: Node = Object(&[
                 Object(&[
                     ("id", Text("t-test")),
                     ("title", Text("Kiểm định t")),
-                    ("summary", Text("Kiểm định $t$ dùng khi chưa biết độ lệch chuẩn tổng thể và mẫu nhỏ. Thống kê là $t=\\frac{\\bar x-\\mu_0}{s/\\sqrt n}$ với $s$ là độ lệch chuẩn mẫu và bậc tự do $df=n-1$. So sánh $|t|$ với giá trị tới hạn $t_{\\alpha/2,\\,df}$.")),
+                    ("summary", Text("Kiểm định $t$ dùng khi chưa biết độ lệch chuẩn tổng thể và mẫu nhỏ. Thống kê là $t=(\\bar x-\\mu_0):\\frac{s}{\\sqrt n}$ với $s$ là độ lệch chuẩn mẫu và bậc tự do $df=n-1$. So sánh $|t|$ với giá trị tới hạn $t_{\\alpha/2;\\,df}$.")),
                     ("examples", List(&[
                         Object(&[
                             ("prompt", Text("Mẫu $n=16$ có $\\bar x=52$ và $s=4$. Giả thuyết $H_0$: $\\mu_0=50$. Kiểm định hai phía ở mức $5\\%$.")),
@@ -928,12 +928,12 @@ pub(super) static LOP12: Node = Object(&[
                                     ("why", Text("Bậc tự do là số quan sát trừ một, vì đã dùng dữ liệu để tính trung bình mẫu.")),
                                 ]),
                                 Object(&[
-                                    ("claim", Text("Thống kê $t=(52-50)/(4/\\sqrt{16})=2$.")),
-                                    ("why", Text("Sai số chuẩn bằng $4/4=1$, tử bằng $2$, nên thống kê $t$ bằng $2$.")),
+                                    ("claim", Text("Thống kê $t=(52-50):\\frac{4}{\\sqrt{16}}=2$.")),
+                                    ("why", Text("Sai số chuẩn bằng $\\frac{4}{4}=1$, tử bằng $2$, nên thống kê $t$ bằng $2$.")),
                                 ]),
                                 Object(&[
-                                    ("claim", Text("Giá trị tới hạn $t_{0,025;\\,15}=2,131$. Vì $2<2,131$ nên chưa bác bỏ $H_0$.")),
-                                    ("why", Text("Với mẫu nhỏ, ngưỡng tới hạn lớn hơn $1,96$. Chưa đủ bằng chứng để kết luận trung bình khác $50$.")),
+                                    ("claim", Text("Giá trị tới hạn $t_{0{,}025;\\,15}=2{,}131$. Vì $2<2{,}131$ nên chưa bác bỏ $H_0$.")),
+                                    ("why", Text("Với mẫu nhỏ, ngưỡng tới hạn lớn hơn $1{,}96$. Chưa đủ bằng chứng để kết luận trung bình khác $50$.")),
                                 ]),
                             ])),
                             ("ket", Text("Chưa bác bỏ $H_0$ ở mức ý nghĩa $5\\%$.")),
@@ -945,10 +945,10 @@ pub(super) static LOP12: Node = Object(&[
                     ])),
                     ("drills", List(&[
                         Object(&[
-                            ("prompt", Text("Mẫu $n=25$ có $\\bar x=10,6$, $\\mu_0=10$ và $s=3$. Tính $t$.")),
+                            ("prompt", Text("Mẫu $n=25$ có $\\bar x=10{,}6$, $\\mu_0=10$ và $s=3$. Tính $t$.")),
                             ("answer", Text("Ta có $t=1$.")),
                             ("checks", List(&[Object(&[("expr", Text("(Rational(53,5)-10)/(3/sqrt(25))")), ("expect", Text("1"))])])),
-                            ("why", Text("Sai số chuẩn bằng $3/5$. Tử bằng $0,6$, nên thương bằng đúng $1$.")),
+                            ("why", Text("Sai số chuẩn bằng $\\frac{3}{5}$. Tử bằng $0{,}6$, nên thương bằng đúng $1$.")),
                         ]),
                         Object(&[
                             ("prompt", Text("Mẫu có $n=25$. Bậc tự do của kiểm định $t$ bằng bao nhiêu?")),
@@ -957,8 +957,8 @@ pub(super) static LOP12: Node = Object(&[
                             ("why", Text("Bậc tự do bằng cỡ mẫu trừ một. Giá trị này quyết định cột tra bảng tới hạn.")),
                         ]),
                         Object(&[
-                            ("prompt", Text("Một kiểm định cho $t=2,5$ với $df=20$; giá trị tới hạn hai phía ở $5\\%$ là $2,086$. Kết luận thế nào?")),
-                            ("answer", Text("Bác bỏ $H_0$ vì $2,5>2,086$.")),
+                            ("prompt", Text("Một kiểm định cho $t=2{,}5$ với $df=20$; giá trị tới hạn hai phía ở $5\\%$ là $2{,}086$. Kết luận thế nào?")),
+                            ("answer", Text("Bác bỏ $H_0$ vì $2{,}5>2{,}086$.")),
                             ("checks", List(&[
                                 Object(&[("expr", Text("Abs(-5/2)")), ("expect", Text("Rational(5,2)"))]),
                                 Object(&[("expr", Text("Rational(25,10)-Rational(2086,1000)")), ("expect", Text("Rational(207,500)"))]),
@@ -971,7 +971,7 @@ pub(super) static LOP12: Node = Object(&[
                     ("figure", Undefined),
                     ("topicId", Text("thong-ke")),
                     ("whyTrue", Text("Khi phương sai tổng thể chưa biết, ta thay bằng phương sai mẫu, nên thống kê dao động rộng hơn. Phân phối $t$ có đuôi dày hơn phân phối chuẩn và tiến về chuẩn khi bậc tự do tăng.")),
-                    ("pitfalls", Text("Tra bảng $t$ với bậc tự do sai, hoặc dùng ngưỡng $1,96$ của phân phối chuẩn cho mẫu nhỏ. Bậc tự do phải là $n-1$ với kiểm định một mẫu.")),
+                    ("pitfalls", Text("Tra bảng $t$ với bậc tự do sai, hoặc dùng ngưỡng $1{,}96$ của phân phối chuẩn cho mẫu nhỏ. Bậc tự do phải là $n-1$ với kiểm định một mẫu.")),
                     ("dataNote", Undefined),
                     ("widget", Undefined),
                 ]),
@@ -984,7 +984,7 @@ pub(super) static LOP12: Node = Object(&[
                             ("prompt", Text("Hai mẫu có $n_1=10$, $s_1^2=9$ và $n_2=13$, $s_2^2=3$. Kiểm định hai phương sai bằng nhau ở mức $5\\%$.")),
                             ("steps", List(&[
                                 Object(&[
-                                    ("claim", Text("Tỉ số $F=9/3=3$.")),
+                                    ("claim", Text("Tỉ số $F=\\frac{9}{3}=3$.")),
                                     ("why", Text("Đặt phương sai lớn hơn ở tử để $Fge 1$. Tỉ số càng xa $1$ thì hai phương sai càng khác nhau.")),
                                 ]),
                                 Object(&[
@@ -992,7 +992,7 @@ pub(super) static LOP12: Node = Object(&[
                                     ("why", Text("Mỗi bậc tự do bằng cỡ mẫu tương ứng trừ một. Cần cả hai để tra bảng $F$.")),
                                 ]),
                                 Object(&[
-                                    ("claim", Text("Giá trị tới hạn $F_{0,05;\\,9;\\,12}=2,80$. Vì $3>2,80$ nên bác bỏ $H_0$.")),
+                                    ("claim", Text("Giá trị tới hạn $F_{0{,}05;\\,9;\\,12}=2{,}80$. Vì $3>2{,}80$ nên bác bỏ $H_0$.")),
                                     ("why", Text("Thống kê vượt ngưỡng tới hạn thì kết luận hai phương sai khác nhau có ý nghĩa.")),
                                 ]),
                             ])),
@@ -1219,7 +1219,7 @@ pub(super) static LOP12: Node = Object(&[
                                     ("why", Text("Đếm số thư có từ khóa riêng trong mỗi nhóm.")),
                                 ]),
                                 Object(&[
-                                    ("claim", Text("Ta tính được 100 × 8 × 20 ÷ (8 × 20+80) = 200/3.")),
+                                    ("claim", Text("Ta tính được $100\\cdot 8\\cdot 20:(8\\cdot 20+80)=\\frac{200}{3}$.")),
                                     ("why", Text("Chia số thư rác khớp cho tổng số thư khớp dương. Nhân cả tử và mẫu với 10 để bỏ số thập phân.")),
                                 ]),
                             ])),
@@ -1236,7 +1236,7 @@ pub(super) static LOP12: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Có 10 thư rác và 80 thư thường. Đúng 80% thư rác và 10% thư thường có từ khóa. Chọn đều một thư trong nhóm có từ khóa. Xác suất là thư rác bằng bao nhiêu phần trăm? Nhập số.")),
                             ("answer", Text("Kết quả là 50 %.")),
-                            ("why", Text("Chia số thư rác khớp cho tổng số thư khớp dương. Nhân cả tử và mẫu với 10 để bỏ số thập phân. Ta tính được 100 × 8 × 10 ÷ (8 × 10+80) = 50.")),
+                            ("why", Text("Chia số thư rác khớp cho tổng số thư khớp dương. Nhân cả tử và mẫu với 10 để bỏ số thập phân. Ta tính được $100\\cdot 8\\cdot 10:(8\\cdot 10+80)=50$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("100*8*10/(8*10+80)")),
@@ -1255,7 +1255,7 @@ pub(super) static LOP12: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Có 15 thư rác và 40 thư thường. Đúng 80% thư rác và 10% thư thường có từ khóa. Chọn đều một thư trong nhóm có từ khóa. Xác suất là thư rác bằng bao nhiêu phần trăm? Nhập số.")),
                             ("answer", Text("Kết quả là 75 %.")),
-                            ("why", Text("Chia số thư rác khớp cho tổng số thư khớp dương. Nhân cả tử và mẫu với 10 để bỏ số thập phân. Ta tính được 100 × 8 × 15 ÷ (8 × 15+40) = 75.")),
+                            ("why", Text("Chia số thư rác khớp cho tổng số thư khớp dương. Nhân cả tử và mẫu với 10 để bỏ số thập phân. Ta tính được $100\\cdot 8\\cdot 15:(8\\cdot 15+40)=75$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("100*8*15/(8*15+40)")),
@@ -1274,7 +1274,7 @@ pub(super) static LOP12: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Có 5 thư rác và 160 thư thường. Đúng 80% thư rác và 10% thư thường có từ khóa. Chọn đều một thư trong nhóm có từ khóa. Xác suất là thư rác bằng bao nhiêu phần trăm? Nhập số.")),
                             ("answer", Text("Kết quả là 20 %.")),
-                            ("why", Text("Chia số thư rác khớp cho tổng số thư khớp dương. Nhân cả tử và mẫu với 10 để bỏ số thập phân. Ta tính được 100 × 8 × 5 ÷ (8 × 5+160) = 20.")),
+                            ("why", Text("Chia số thư rác khớp cho tổng số thư khớp dương. Nhân cả tử và mẫu với 10 để bỏ số thập phân. Ta tính được $100\\cdot 8\\cdot 5:(8\\cdot 5+160)=20$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("100*8*5/(8*5+160)")),
