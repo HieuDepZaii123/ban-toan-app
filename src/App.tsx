@@ -28,6 +28,9 @@ const CuriousPage = lazy(() => import("./curious/CuriousPage.tsx").then((mod) =>
 const ThinkHub = lazy(() => import("./pages/ThinkHub.tsx").then((mod) => ({ default: mod.ThinkHub })));
 const WhyPage = lazy(() => import("./pages/WhyPage.tsx").then((mod) => ({ default: mod.WhyPage })));
 const NoCalcPage = lazy(() => import("./pages/NoCalcPage.tsx").then((mod) => ({ default: mod.NoCalcPage })));
+const KnowledgeMapPage = lazy(() => import("./learn/KnowledgeMapPage.tsx").then((mod) => ({ default: mod.KnowledgeMapPage })));
+const AdaptivePage = lazy(() => import("./learn/AdaptivePage.tsx").then((mod) => ({ default: mod.AdaptivePage })));
+const RetryPage = lazy(() => import("./learn/RetryPage.tsx").then((mod) => ({ default: mod.RetryPage })));
 const ReviewPage = lazy(() => import("./pages/ReviewPage.tsx").then((mod) => ({ default: mod.ReviewPage })));
 const StudyPackPage = lazy(() => import("./pages/StudyPackPage.tsx").then((mod) => ({ default: mod.StudyPackPage })));
 const AccountPage = lazy(() => import("./pages/AccountPage.tsx").then((mod) => ({ default: mod.AccountPage })));
@@ -146,6 +149,9 @@ function Shell() {
   if (route === "/phu-huynh") return <ParentPage />;
   if (route === "/bao-cao") return <ReportPage />;
   if (route === "/on-loi-sai") return <ReviewPage />;
+  if (route === "/ban-do-kien-thuc") return <KnowledgeMapPage />;
+  if (route === "/luyen-thich-ung") return <AdaptivePage />;
+  if (route === "/lam-lai") return <RetryPage />;
   if (route === "/tai-lieu" || route.startsWith("/tai-lieu/")) return <StudyPackPage path={route} />;
   if (route === "/so-cong-thuc") return <FormulaPage />;
   if (route === "/phan-tich-dinh-luong") return <QuantPage />;

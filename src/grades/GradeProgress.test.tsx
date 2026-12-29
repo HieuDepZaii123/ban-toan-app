@@ -123,10 +123,12 @@ test("mixed practice requires both self-review and a correct answer, even if sto
   judge(drills, ask.truth);
   expect(readDone()).toEqual([]);
   fireEvent.change(first!, { target: { value: "708" } });
-  vi.spyOn(Storage.prototype, "setItem").mockImplementationOnce(() => { throw new DOMException("Full", "QuotaExceededError"); });
+  // Bộ nhớ đầy cho mọi lần ghi của lần kiểm tra này (cả nhật ký mức thành thạo lẫn tiến độ bài).
+  const full = vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => { throw new DOMException("Full", "QuotaExceededError"); });
   fireEvent.click(drills.getAllByText("Kiểm tra")[1]!);
   expect(drills.getByText(/chỉ giữ tiến độ/)).toBeVisible();
   expect(readDone()).toEqual(["2/so-sanh-tram"]);
   expect(localStorage.getItem(key)).toBeNull();
+  full.mockRestore();
   expect(markDone(2, "so-sanh-tram")).toBe(true);
 });
