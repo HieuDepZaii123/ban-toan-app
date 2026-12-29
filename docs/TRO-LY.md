@@ -58,6 +58,56 @@ Ba tính năng chỉ mở khi mã Premium còn hạn. Server kiểm mã trước
 
 Với phương trình bậc nhất, bậc hai có trong tin nhắn, server tự tính $\Delta$, $\Delta'$, nghiệm và Vi-ét (`server/chat/facts.ts`) rồi đưa cho model làm số đã kiểm, ở mọi chế độ.
 
+## Tư liệu Bàn Toán (`server/chat/grounding.ts`)
+
+Trước khi gọi mô hình, server tìm dạng bài gần nhất với câu hỏi trong chính nội dung app: 193 dạng bài theo chủ đề (`src/content/dang`) và 159 dạng bài lớp 1–12 (`src/content/grades/dang`). Mỗi dạng có cách nhận dạng, phương pháp, lỗi hay gặp và một ví dụ đã kiểm bằng SymPy. Một hoặc hai dạng khớp nhất được nối vào lời dặn, kèm đường dẫn tờ trong app. Câu ngoài toán hoặc không đủ giống thì không gắn gì.
+
+- Tìm bằng BM25 trên chữ đã bỏ dấu, bỏ số (đề khác số vẫn cùng dạng); lớp học sinh tự chọn được ưu tiên. Chạy ngay trên server, không gọi dịch vụ ngoài, không lưu câu hỏi.
+- Ở chế độ gợi ý, nếu học sinh hỏi đúng ví dụ mẫu thì bỏ đáp số mẫu khỏi lời dặn.
+- Lời dặn thêm cách trình bày theo cấp học (tiểu học, THCS, THPT) khi biết lớp (`gradeGuide` trong `server/chat/learning.ts`).
+- Đây không phải huấn luyện mô hình: không gửi dữ liệu học sinh đi đâu để huấn luyện.
+
+Đo: `tsx scripts/tutor/grounding-eval.ts [out.json] [--plain]` dùng 352 bài luyện của app (không nằm trong chỉ mục) làm câu hỏi. `scripts/tutor-grounding.test.ts` chặn khi mức tìm đúng tụt.
+
+Đo với mô hình thật: `tsx scripts/tutor/live-eval.ts out.json --n=40` (cần khóa mô hình, khoảng 160 lượt gọi), hoặc chạy tay workflow **Tutor live eval** trên GitHub sau khi thêm secret `AI_GATEWAY_API_KEY` hoặc `GROQ_API_KEY`. Báo cáo tỉ lệ đúng đáp số (chế độ giải) và tỉ lệ lộ đáp số (chế độ gợi ý), trước và sau tư liệu.
+
+## Thắc mắc của người học (`server/chat/doubts.ts`, `server/chat/explainCards.ts`)
+
+Gia sư nhận ra câu hỏi «vì sao», «là gì», «để làm gì», «khi nào dùng», «khác gì», «sai ở đâu» và trả lời bằng lý do, theo câu «Không chỉ giải được bài toán, mà còn hiểu được Toán học». Server tìm trong 1.375 thẻ giải thích của app (bài lớp 1–12, kiến thức chuyên đề THPT và đại học, «Vì sao công thức đúng», định lý, chuyên đề Lý, Hóa, Sinh, Kinh tế) và nối một hai thẻ khớp nhất vào lời dặn, kèm cách trả lời theo kiểu thắc mắc.
+
+Khi không có mô hình (chế độ mẫu) hoặc mô hình lỗi, thắc mắc được trả lời bằng thẻ khớp nhất, ghi rõ là phần gần nhất trong Bàn Toán và đường dẫn tờ.
+
+Đo: `tsx scripts/tutor/doubt-eval.ts` trên 101 câu thắc mắc kiểu học sinh (`scripts/tutor/doubts.json`, do người soạn bộ đo viết, không lấy từ tin nhắn thật). `scripts/tutor-doubts.test.ts` chặn khi mức tụt.
+
+### Cách giảng dễ hiểu (`server/chat/pedagogy.ts`)
+
+Mọi lời dặn gửi mô hình có thêm cách giảng: nối với điều học sinh đã biết, ví dụ cụ thể trước quy tắc, mỗi lượt một ý, mời đoán trước và hỏi một câu dẫn khi học sinh đang làm bài, nêu lỗi hay gặp cạnh cách đúng, kết bằng câu hỏi tự kiểm tra. Câu trả lời không cần mô hình và dữ liệu huấn luyện theo cùng khuôn (`teachAnswer` trong `server/chat/doubts.ts`). Nguồn nghiên cứu ghi ở đầu `pedagogy.ts`.
+
+Thang dễ hiểu (`clarity`, bản Python ở `training/eval_tutor.py`) chấm cấu trúc câu trả lời: trả lời thẳng ở câu đầu, có ví dụ, có lý do, có lỗi hay gặp, kết bằng câu tự kiểm tra, không quá 220 từ. Thang này không đo độ đúng.
+
+## Nguyên nhân lỗi sai (`src/lib/errorCauses.ts`, `server/chat/mistakes.ts`)
+
+Khi học sinh hỏi «em sai ở đâu» hoặc dùng chế độ Kiểm tra bài làm, gia sư tìm bước sai đầu tiên và gọi tên nguyên nhân
+tư duy theo 8 nhóm: đọc nhầm đề, thiếu kiến thức nền, áp quy tắc ra ngoài chỗ nó đúng, nhầm dấu, tính nhầm, bỏ qua điều kiện,
+chọn sai cách làm, sai đơn vị. Cơ sở: Newman (1977), Radatz (1979), Matz (1982), Brown & Burton (1978), Norman (1981),
+Durkin & Rittle-Johnson (2012). Mỗi câu trả lời có một cách sửa nhắm đúng nguyên nhân, bài ôn trong app, nhắc Sổ lỗi và
+một câu tự kiểm tra. Bộ quy tắc chỉ lên tiếng khi chính dòng của học sinh cho thấy lỗi; còn lại mô hình chọn nhóm và
+hỏi lại khi chưa chắc. Sổ lỗi (`/so-loi`) hiện «Có thể do…» cho từng câu và nút «Hỏi gia sư vì sao sai» (chỉ điền sẵn câu hỏi).
+Đo: `tsx scripts/tutor-mistakes.test.ts` trên 111 bài làm tự soạn (không phải dữ liệu học sinh).
+
+## Một kỹ năng, nhiều cách ra đề (`src/content/skills.ts`, `src/lib/skillCues.ts`)
+
+Mã kỹ năng dùng chung: `<chủ đề>/<tên dạng>`, `lop<lớp>/dang/<tên dạng>`, và mã bài học để nguyên (như bản đồ kiến thức),
+lấy từ nội dung có sẵn.
+Gia sư nhận dạng bài theo cấu trúc (hình dạng phương trình, đại lượng trong bài toán đố) chứ không chỉ theo chữ, nên đề
+đổi lời, đổi số, đổi bối cảnh vẫn tìm về đúng phương pháp. `scripts/tutor/variants.ts` sinh 15 dạng với số và cách viết
+khác nhau: cách viết 0–2 để học, cách viết 3–4 cùng hạt giống khác để chấm khả năng chuyển giao. Đo:
+`tsx scripts/tutor-transfer.test.ts`, kèm 31 đề viết lại bằng tay chưa dùng để chỉnh quy tắc.
+
+## Huấn luyện mô hình riêng (`training/`)
+
+Xem `training/README.md`: dữ liệu chỉ từ nội dung app, sổ Colab tinh chỉnh LoRA trên GPU miễn phí, chấm trước và sau, thẻ mô hình và script đăng Hugging Face (chỉ khi chủ dự án quyết định).
+
 ## Video bài giảng
 
 Mỗi chủ đề có hai chỗ video trong `src/content/lectures.ts`: `basic` (Cơ bản) và `exam` (Chuẩn thi). `youtubeId` đang là chuỗi mẫu dài hơn 11 ký tự, nên trang không nhúng iframe.
