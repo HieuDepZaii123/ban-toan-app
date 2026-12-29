@@ -517,7 +517,8 @@ export function diagnose(a: Attempt): Diagnosis | null {
 
 /** The learner asks where their own working went wrong. */
 export function asksWhyWrong(text: string): boolean {
-  return /(sai (ở|o) (đâu|dau|chỗ nào|cho nao)|sai chỗ nào|sai cho nao|(mình|em|tôi|minh|toi) (làm|lam|giải|giai)[^?]{0,40}(đúng|dung|sai) (không|khong|chưa|chua)|bị sai|bi sai|vì sao (em|mình) sai|tại sao (em|mình) sai|where did i go wrong|what did i do wrong|why is (my|this) (answer|working) wrong|is (my|this) (answer|working) (right|correct))/iu.test(text);
+  return /(sai (ở|o) (đâu|dau|chỗ nào|cho nao)|sai chỗ nào|sai cho nao|(mình|em|tôi|minh|toi) (làm|lam|giải|giai)[^?]{0,40}(đúng|dung|sai) (không|khong|chưa|chua)|bị sai|bi sai|vì sao (em|mình) sai|tại sao (em|mình) sai|where did i go wrong|what did i do wrong|why is (my|this) (answer|working) wrong|is (my|this) (answer|working) (right|correct))/iu.test(text)
+    || /[=<>][^?]{0,60}(có )?(đúng|sai) (không|chưa)\s*(ạ|vậy|nhỉ)?\s*\?*\s*$/iu.test(text.trim());
 }
 
 /** Split one chat message into the problem and the learner's working when both are in it. */

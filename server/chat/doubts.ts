@@ -12,8 +12,9 @@ import { explainCards, type ExplainCard } from "./explainCards.ts";
 export type DoubtType = "why" | "meaning" | "purpose" | "when" | "compare" | "wrong";
 
 const PATTERNS: [DoubtType, RegExp][] = [
-  ["wrong", /(sai (ở|o) (đâu|dau|chỗ nào|cho nao)|sai chỗ nào|sai cho nao|(mình|em|tôi|minh|toi) (làm|lam|giải|giai)[^?]{0,40}(đúng|dung|sai) (không|khong|chưa|chua)|bị sai|bi sai|where did i go wrong|what did i do wrong|is (my|this) (answer|working) (right|correct))/iu],
-  ["compare", /(khác (gì|nhau)|khac (gi|nhau)|giống (gì|nhau)|giong (gi|nhau)|phân biệt|phan biet|difference between|differ from|vs\.?\s)/iu],
+  ["wrong", /(sai (ở|o) (đâu|dau|chỗ nào|cho nao)|sai chỗ nào|sai cho nao|(mình|em|tôi|minh|toi) (làm|lam|giải|giai)[^?]{0,40}(đúng|dung|sai) (không|khong|chưa|chua)|bị sai|bi sai|where did i go wrong|what did i do wrong|is (my|this) (answer|working) (right|correct)|[=<>][^?]{0,60}(có )?(đúng|sai) (không|chưa)\s*(ạ|vậy|nhỉ)?\s*\?*\s*$)/iu],
+  // «khác nhau», «phân biệt» also mean "distinct" in a problem (ba chữ số khác nhau, nghiệm phân biệt), so ask for a comparison.
+  ["compare", /(khác (gì|nhau (thế nào|như thế nào|ra sao|chỗ nào|điểm nào|ở (đâu|điểm nào|chỗ nào)|gì))|khác [^?.]{1,30} (thế nào|ra sao|chỗ nào|ở đâu)|khac (gi|nhau (the nao|ra sao|o dau))|giống (gì|nhau (thế nào|ở))|giong (gi|nhau)|giống và khác|phân biệt (giữa|thế nào|như thế nào|giúp|hộ|cho)|phan biet (giua|the nao)|difference between|differ from|vs\.?\s)/iu],
   ["why", /(vì sao|vi sao|tại sao|tai sao|sao lại|sao lai|do đâu|do dau|lý do|ly do|why\b|how come|cơ sở nào|co so nao|từ đâu ra|tu dau ra|ở đâu ra|o dau ra)/iu],
   ["purpose", /(để làm gì|de lam gi|học .{0,20}làm gì|hoc .{0,20}lam gi|ứng dụng|ung dung|ngoài đời|ngoai doi|thực tế dùng|what (is it|are they) (for|used for)|real life|in real world)/iu],
   ["when", /(khi nào|khi nao|lúc nào|luc nao|dùng khi|dung khi|trường hợp nào|truong hop nao|when (do|should|can) (i|we|you) use)/iu],
@@ -21,8 +22,16 @@ const PATTERNS: [DoubtType, RegExp][] = [
 ];
 
 /** Kiểu thắc mắc, hoặc null nếu tin nhắn là một bài cần giải hay chuyện khác. */
+/** A task on a concrete expression or set of numbers, as in "Tiệm cận ngang của $y=…$ là gì?": a problem, not a doubt. */
+const CONCRETE = /\$[^$]*(\d|=)[^$]*\$|[a-z]\s*=\s*-?\d|\d\s*[+\-*/^=]\s*\d/iu;
+const TASK = /(^|\s)(tính|tinh|giải|giai|tìm|tim|có bao nhiêu|bằng bao nhiêu|có mấy|bao nhiêu|chứng minh|rút gọn|khai triển|calculate|compute|solve|find|how many)(\s|$)/iu;
+
 export function doubtType(text: string): DoubtType | null {
-  for (const [type, re] of PATTERNS) if (re.test(text)) return type;
+  for (const [type, re] of PATTERNS) {
+    if (!re.test(text)) continue;
+    if (type !== "why" && type !== "wrong" && CONCRETE.test(text) && (TASK.test(text) || type === "meaning")) return null;
+    return type;
+  }
   return null;
 }
 

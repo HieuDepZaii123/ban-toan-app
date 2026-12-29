@@ -19,6 +19,12 @@ assert.equal(doubtType("Khi nào dùng Cô-si?"), "when");
 assert.equal(doubtType("Tổ hợp với chỉnh hợp khác nhau thế nào?"), "compare");
 assert.equal(doubtType("Em tính 1/2+1/3=2/5, em sai ở đâu?"), "wrong");
 assert.equal(doubtType("Giải x^2-5x+6=0"), null);
+// «khác nhau», «phân biệt», «là gì» inside a concrete problem mean "distinct" or "find", not a doubt.
+assert.equal(doubtType("Lập mã ba chữ số khác nhau từ $\\{1;2;3;4;5\\}$. Có bao nhiêu mã?"), null);
+assert.equal(doubtType("Phương trình $x^3-3x=2$ có bao nhiêu nghiệm phân biệt?"), null);
+assert.equal(doubtType("Tiệm cận ngang của $y=\\frac{3x+1}{x}$ là gì?"), null);
+assert.equal(doubtType("Cấp số cộng với cấp số nhân khác nhau chỗ nào?"), "compare");
+assert.equal(doubtType("Em khai triển (x+3)^2 = x^2 + 9 có đúng không?"), "wrong");
 
 const cards = await explainCards();
 assert.ok(cards.length >= 1300, `cards ${cards.length}`);
