@@ -16,6 +16,7 @@ import { GRADES, hasGrade, loadGradeBook } from "../content/grades/load.ts";
 import type { GradeBook, GradeDrill, GradeExample, GradeLesson } from "../content/grades/types.ts";
 import { localizeGradeBook } from "../content/i18n/en.ts";
 import { useGradeEn } from "../content/i18n/useEn.ts";
+import { plainMath } from "../lib/plainMath.ts";
 import { routePath } from "../lib/langPath.ts";
 import { A } from "../lib/route.tsx";
 import { uiText as t, useInterfaceLanguage } from "../ui/interfaceLanguage.ts";
@@ -448,13 +449,6 @@ function DrillBlock({ drill, lesson, index, correct, onCorrect, illustration }: 
 function tr(lang: "vi" | "en", item: { title: string; titleEn?: string }): string {
   return lang === "en" && item.titleEn ? item.titleEn : item.title;
 }
-
-/** A title for the browser tab, where formulas cannot render: "$y=ax^2$" becomes "y=ax^2". */
-function plainMath(text: string): string {
-  return text.replace(/\$([^$]*)\$/g, "$1").replace(/\\circ/g, "°").replace(/\^°/g, "°");
-}
-
-
 
 function parseGradePath(path: string): { grade?: number; lesson?: string } {
   if (path === "/kien-thuc") return {};

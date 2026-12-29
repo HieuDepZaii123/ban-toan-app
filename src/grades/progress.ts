@@ -1,3 +1,5 @@
+import { renamedLessonKeys } from "../content/grades/lessons.ts";
+
 const KEY = "ban-toan-grade-done";
 // Keep completions across page navigation even when storage is full or blocked.
 const pending = new Set<string>();
@@ -14,7 +16,9 @@ function stored(): string[] | null {
 }
 
 export function readDone(): string[] {
-  return Array.from(new Set([...(stored() ?? []), ...pending]));
+  // Resolve aliases in memory so backups and other clients retain their original keys.
+  const keys = [...(stored() ?? []), ...pending];
+  return Array.from(new Set(keys.map(key => renamedLessonKeys.get(key) ?? key)));
 }
 
 /** Returns whether the completion was saved beyond this visit. Never overwrite unreadable data. */

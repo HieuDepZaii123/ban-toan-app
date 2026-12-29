@@ -1,4 +1,4 @@
-import { fireEvent, screen, within } from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { expect, test, vi } from "vitest";
 import { renderAt } from "../test/render.tsx";
 import { GradeDesk } from "./GradeDesk.tsx";
@@ -82,6 +82,31 @@ test("an old link opens a replacement without assigning the old score to it", as
   expect(doneCount(3, ["on-cong-ba-chu", "tong-hai-o-3"], readDone())).toBe(0);
   expect(markDone(3, "on-cong-ba-chu")).toBe(true);
   expect(readDone()).toEqual(["3/buoc-dao-ham", "3/trung-vi-phat-so", "3/on-cong-ba-chu"]);
+});
+
+test("the grade 4 bookmark keeps its completion without granting a grade 10 credit", async () => {
+  const original = ["4/tong-hieu", "3/chia-deu"];
+  localStorage.setItem(key, JSON.stringify(original));
+  const page = renderAt("/kien-thuc/4", <GradeDesk />);
+  expect(await screen.findByRole("progressbar")).toHaveAttribute("aria-valuenow", "1");
+  expect(screen.getByLabelText("Đã xong").closest("a")).toHaveAttribute("href", "/kien-thuc/4/tong-hieu-4");
+  expect(doneCount(10, ["tong-hieu"], readDone())).toBe(0);
+  expect(localStorage.getItem(key)).toBe(JSON.stringify(original));
+  page.unmount();
+
+  const both = [...original, "4/tong-hieu-4", "10/tong-hieu"];
+  localStorage.setItem(key, JSON.stringify(both));
+  renderAt("/kien-thuc/4/tong-hieu", <GradeDesk />);
+  await practice();
+  expect(screen.getByText("English edition")).toHaveAttribute("href", "/en/kien-thuc/4/tong-hieu-4");
+  expect(readDone()).toEqual(["4/tong-hieu-4", "3/chia-deu", "10/tong-hieu"]);
+  expect(localStorage.getItem(key)).toBe(JSON.stringify(both));
+});
+
+test("the trigonometry lesson uses a readable browser title", async () => {
+  renderAt("/kien-thuc/11/pt-asin-bcos", <GradeDesk />);
+  await practice();
+  await waitFor(() => expect(document.title).toBe("Phương trình a sin x+b cos x=c · Lớp 11"));
 });
 
 test("the English next lesson stays in the English edition", async () => {

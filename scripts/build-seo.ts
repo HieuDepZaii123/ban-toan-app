@@ -5,7 +5,7 @@ import { methodEn } from "../src/methods/methods-en.ts";
 import { copyFile, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { topics, streams, streamName } from "../src/content/catalog.ts";
-import { grade3Bookmarks } from "../src/content/grades/lessons.ts";
+import { lessonBookmarks } from "../src/content/grades/lessons.ts";
 import { GRADES, loadGradeBook } from "../src/content/grades/load.ts";
 import { localizeGradeBook, localizeKnowledge, type EnDict } from "../src/content/i18n/en.ts";
 import { loadKnowledge } from "../src/content/knowledge/index.ts";
@@ -20,6 +20,7 @@ import { ABOUT_APPLICATIONS } from "../src/content/about/aboutApplications.ts";
 import { ABOUT_DIFFERENCES } from "../src/content/about/aboutDifferences.ts";
 import { ABOUT_STORY } from "../src/content/about/aboutStory.ts";
 import { STORY_PREVIEW } from "../src/home/storyPreview.ts";
+import { plainMath } from "../src/lib/plainMath.ts";
 import { englishHref, isEnglishPath, routePath } from "../src/lib/langPath.ts";
 
 type SeoPage = {
@@ -276,14 +277,15 @@ for (const grade of GRADES) {
     path: gradePath,
     title: `Toán lớp ${grade}: bài học và ví dụ · Bàn Toán`,
     description: `${book.title}. ${lessons.length} bài học Toán lớp ${grade}, gồm tóm tắt, ví dụ và bài luyện.`,
-    body: `<article>${breadcrumb(gradePath, `Lớp ${grade}`)}<h1>Toán lớp ${grade}</h1>${paragraph(book.title)}<h2>Các bài học</h2>${linkList(lessons.map(({ lesson }) => ({ href: `${gradePath}/${lesson.id}`, label: lesson.title })))}</article>`,
+    body: `<article>${breadcrumb(gradePath, `Lớp ${grade}`)}<h1>Toán lớp ${grade}</h1>${paragraph(book.title)}<h2>Các bài học</h2>${linkList(lessons.map(({ lesson }) => ({ href: `${gradePath}/${lesson.id}`, label: plainMath(lesson.title) })))}</article>`,
     structuredData: [learningResource(`Toán lớp ${grade}`, gradePath, book.title, "Course"), breadcrumbData(gradePath, `Lớp ${grade}`)],
   });
   for (const { chapter, lesson } of lessons) {
     const path = `${gradePath}/${lesson.id}`;
-    const title = `${plainText(lesson.title)} — Toán lớp ${grade} · Bàn Toán`;
+    const lessonTitle = plainText(plainMath(lesson.title));
+    const title = `${lessonTitle} — Toán lớp ${grade} · Bàn Toán`;
     const details = [
-      `<article>${breadcrumb(path, lesson.title)}<h1>${escapeHtml(plainText(lesson.title))}</h1><p><strong>${escapeHtml(chapter.title)}</strong></p>`,
+      `<article>${breadcrumb(path, lessonTitle)}<h1>${escapeHtml(lessonTitle)}</h1><p><strong>${escapeHtml(chapter.title)}</strong></p>`,
       paragraph(lesson.summary),
       lesson.whyTrue ? `<h2>Vì sao đúng</h2>${paragraph(lesson.whyTrue)}` : "",
       lesson.pitfalls ? `<h2>Lỗi thường gặp</h2>${paragraph(lesson.pitfalls)}` : "",
@@ -295,7 +297,7 @@ for (const grade of GRADES) {
       title,
       description: `${lesson.summary} ${lesson.whyTrue ?? ""}`,
       body: details,
-      structuredData: [learningResource(title, path, lesson.summary, "Lesson"), breadcrumbData(path, lesson.title)],
+      structuredData: [learningResource(title, path, lesson.summary, "Lesson"), breadcrumbData(path, lessonTitle)],
     });
   }
 }
@@ -683,14 +685,15 @@ for (const grade of GRADES) {
     path: gradePath,
     title: `Grade ${grade} math: lessons and examples · Bàn Toán`,
     description: `${enBook.title} ${lessons.length} mathematics lessons for grade ${grade}, with summaries, examples and practice.`,
-    body: `<article>${breadcrumb(gradePath, `Grade ${grade}`, true)}<h1>Grade ${grade} mathematics</h1>${enParagraph(enBook.title)}<h2>Lessons</h2>${linkList(lessons.map(({ lesson }) => ({ href: `${gradePath}/${lesson.id}`, label: lesson.title })))}</article>`,
+    body: `<article>${breadcrumb(gradePath, `Grade ${grade}`, true)}<h1>Grade ${grade} mathematics</h1>${enParagraph(enBook.title)}<h2>Lessons</h2>${linkList(lessons.map(({ lesson }) => ({ href: `${gradePath}/${lesson.id}`, label: plainMath(lesson.title) })))}</article>`,
     structuredData: [learningResource(`Grade ${grade} mathematics`, gradePath, enBook.title, "Course", "en"), breadcrumbData(gradePath, `Grade ${grade}`)],
   });
   for (const { chapter, lesson } of lessons) {
     const path = `${gradePath}/${lesson.id}`;
-    const title = `${plainText(lesson.title)} — Grade ${grade} math · Bàn Toán`;
+    const lessonTitle = plainText(plainMath(lesson.title));
+    const title = `${lessonTitle} — Grade ${grade} math · Bàn Toán`;
     const details = [
-      `<article>${breadcrumb(path, lesson.title, true)}<h1>${escapeHtml(plainText(lesson.title))}</h1><p><strong>${escapeHtml(plainText(chapter.title))}</strong></p>`,
+      `<article>${breadcrumb(path, lessonTitle, true)}<h1>${escapeHtml(lessonTitle)}</h1><p><strong>${escapeHtml(plainText(chapter.title))}</strong></p>`,
       enParagraph(lesson.summary),
       lesson.whyTrue ? `<h2>Why it works</h2>${enParagraph(lesson.whyTrue)}` : "",
       lesson.pitfalls ? `<h2>Common mistake</h2>${enParagraph(lesson.pitfalls)}` : "",
@@ -703,7 +706,7 @@ for (const grade of GRADES) {
       description: `${lesson.summary} ${lesson.whyTrue ?? ""}`,
       body: details,
       interactive: true,
-      structuredData: [learningResource(title, path, lesson.summary, "Lesson", "en"), breadcrumbData(path, lesson.title)],
+      structuredData: [learningResource(title, path, lesson.summary, "Lesson", "en"), breadcrumbData(path, lessonTitle)],
     });
   }
 }
@@ -767,8 +770,8 @@ for (const page of pages) {
 
 // Static hosts need a file for bookmarked routes before the client router can take over.
 // Reuse the new page's canonical URL and leave the aliases out of the sitemap.
-for (const prefix of ["kien-thuc/3", "en/kien-thuc/3"]) {
-  for (const [legacy, current] of grade3Bookmarks) {
+for (const prefix of ["kien-thuc", "en/kien-thuc"]) {
+  for (const [legacy, current] of lessonBookmarks) {
     const folder = join(dist, prefix, legacy);
     await mkdir(folder, { recursive: true });
     await copyFile(join(dist, prefix, current, "index.html"), join(folder, "index.html"));

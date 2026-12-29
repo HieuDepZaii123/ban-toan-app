@@ -3,7 +3,6 @@ import { readFileSync } from "node:fs";
 import { Resvg } from "@resvg/resvg-js";
 import { JSDOM } from "jsdom";
 import { courses } from "../src/content/university/courses.ts";
-import { grade3Bookmarks } from "../src/content/grades/lessons.ts";
 import { sciences } from "../src/science/catalog.ts";
 import { renderSeoHead, resolveSeoSiteUrl } from "./seo-meta.ts";
 
@@ -27,6 +26,9 @@ const doc = (path: string) => {
 for (const path of ["blog/index.html", "en/blog/index.html"]) {
   assert.ok(doc(path).querySelector('script[type="module"][src]'), path + " must load the discussion app");
 }
+const trig = doc("kien-thuc/11/pt-asin-bcos/index.html");
+assert.ok(trig.title.startsWith("Phương trình a sin x+b cos x=c"));
+assert.equal(trig.querySelector("h1")?.textContent, "Phương trình a sin x+b cos x=c");
 const home = doc("index.html");
 const english = doc("en/index.html");
 const search = doc("tim-kiem/index.html");
@@ -83,10 +85,18 @@ for (const lang of ["en", "vi"]) {
   assert.equal(page.querySelector("h1")?.textContent, lang === "en" ? "Quantitative analysis" : "Phân tích định lượng");
 }
 
-for (const prefix of ["kien-thuc/3", "en/kien-thuc/3"]) {
-  for (const [legacy, current] of grade3Bookmarks) {
+// Check the public URLs independently of the map used to build them.
+const bookmarkedLessons = [
+  ["3/buoc-dao-ham", "3/on-cong-ba-chu"],
+  ["3/trung-vi-phat-so", "3/tong-hai-o-3"],
+  ["4/tong-hieu", "4/tong-hieu-4"],
+] as const;
+for (const prefix of ["kien-thuc", "en/kien-thuc"]) {
+  for (const [legacy, current] of bookmarkedLessons) {
     const canonical = new URL(prefix + "/" + current, site).href;
-    assert.equal(doc(prefix + "/" + legacy + "/index.html").querySelector('link[rel="canonical"]')?.getAttribute("href"), canonical);
+    const file = prefix + "/" + legacy + "/index.html";
+    assert.equal(read(file), read(prefix + "/" + current + "/index.html"), file);
+    assert.equal(doc(file).querySelector('link[rel="canonical"]')?.getAttribute("href"), canonical);
     assert.ok(indexed.has(canonical));
     assert.ok(!indexed.has(new URL(prefix + "/" + legacy, site).href));
   }
