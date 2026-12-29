@@ -14,7 +14,7 @@ export const hoa: ChuyenDe[] = [
     title: ["Lớp 10 · Tính theo phương trình: chất dư và hiệu suất", "Grade 10 · Reaction stoichiometry: excess reagent and yield"],
     giaiThich: {
       vi: [
-        R`Phương trình hóa học đã cân bằng cho tỉ lệ số mol, không phải tỉ lệ khối lượng. Với $2\mathrm{H_2}+\mathrm{O_2}\to2\mathrm{H_2O}$, cứ $2$ mol hiđro phản ứng với $1$ mol oxi tạo $2$ mol nước. Vì vậy bước đầu luôn là đổi khối lượng sang mol bằng $n=\dfrac mM$.`,
+        R`Phương trình hóa học đã cân bằng cho tỉ lệ số mol, không phải tỉ lệ khối lượng. Với $2\mathrm{H_2}+\mathrm{O_2}\to2\mathrm{H_2O}$, cứ $2$ mol hydrogen phản ứng với $1$ mol oxygen tạo $2$ mol nước. Vì vậy bước đầu luôn là đổi khối lượng sang mol bằng $n=\dfrac mM$.`,
         R`Khi cho biết lượng của hai chất tham gia, chia số mol mỗi chất cho hệ số của nó trong phương trình. Chất có thương nhỏ hơn hết trước, gọi là chất hạn chế; chất kia còn dư. Mọi sản phẩm phải tính theo chất hạn chế.`,
         R`Lượng tính được theo phương trình là lượng lí thuyết. Thực tế thường thu ít hơn vì phản ứng không hoàn toàn hoặc hao hụt. Hiệu suất $H=\dfrac{m_{tt}}{m_{lt}}\cdot100\%$ với $m_{tt}$ là lượng thực tế, $m_{lt}$ là lượng lí thuyết, luôn không vượt quá $100\%$.`,
         R`Khi cần tính lượng chất ban đầu để thu được một lượng sản phẩm với hiệu suất $H$, chia cho $H$ chứ không nhân: cần nhiều nguyên liệu hơn mức lí thuyết.`,
@@ -36,14 +36,14 @@ export const hoa: ChuyenDe[] = [
     ],
     luyen: [
       {
-        q: R`Đốt $4\ \mathrm g$ khí hiđro trong bình chứa $48\ \mathrm g$ khí oxi. Chất nào còn dư và dư bao nhiêu gam? Tính khối lượng nước tạo thành ($\mathrm H=1$, $\mathrm O=16$).`,
+        q: R`Đốt $4\ \mathrm g$ khí hydrogen trong bình chứa $48\ \mathrm g$ khí oxygen. Chất nào còn dư và dư bao nhiêu gam? Tính khối lượng nước tạo thành ($\mathrm H=1$, $\mathrm O=16$).`,
         qEn: R`Burn $4\ \mathrm g$ of hydrogen in a vessel with $48\ \mathrm g$ of oxygen. Which gas is left over and by how many grams? Find the mass of water formed ($\mathrm H=1$, $\mathrm O=16$).`,
-        answer: R`Oxi dư $16\ \mathrm g$; thu được $36\ \mathrm g$ nước.`,
+        answer: R`Oxygen dư $16\ \mathrm g$; thu được $36\ \mathrm g$ nước.`,
         answerEn: R`Oxygen is in excess by $16\ \mathrm g$; $36\ \mathrm g$ of water forms.`,
         steps: [
           R`Đổi ra số mol: $n_{\mathrm{H_2}}=4/2=2$, $n_{\mathrm{O_2}}=48/32=1{,}5$.`,
-          R`Chia cho hệ số: $2/2=1$ và $1{,}5/1=1{,}5$. Hiđro hết trước, chỉ cần $1$ mol oxi nên oxi dư $0{,}5$ mol, tức $16\ \mathrm g$.`,
-          R`Nước tính theo hiđro: $2$ mol, khối lượng $2\cdot18=36\ \mathrm g$. Kiểm khối lượng: $4+48=36+16$.`,
+          R`Chia cho hệ số: $2/2=1$ và $1{,}5/1=1{,}5$. Hydrogen hết trước, chỉ cần $1$ mol oxygen nên oxygen dư $0{,}5$ mol, tức $16\ \mathrm g$.`,
+          R`Nước tính theo hydrogen: $2$ mol, khối lượng $2\cdot18=36\ \mathrm g$. Kiểm khối lượng: $4+48=36+16$.`,
         ],
         stepsEn: [
           R`$n_{\mathrm{H_2}}=4/2=2$ mol, $n_{\mathrm{O_2}}=48/32=1.5$ mol.`,
@@ -103,13 +103,13 @@ export const hoa: ChuyenDe[] = [
     ],
     luyen: [
       {
-        q: R`Trong phản ứng $\mathrm{Br_2}+\mathrm{HCOOH}\to2\mathrm{HBr}+\mathrm{CO_2}$, nồng độ brom giảm từ $0{,}20$ xuống $0{,}12\ \mathrm{mol/L}$ sau $40$ giây. Tính tốc độ trung bình của phản ứng và tốc độ tạo thành $\mathrm{HBr}$.`,
+        q: R`Trong phản ứng $\mathrm{Br_2}+\mathrm{HCOOH}\to2\mathrm{HBr}+\mathrm{CO_2}$, nồng độ bromine giảm từ $0{,}20$ xuống $0{,}12\ \mathrm{mol/L}$ sau $40$ giây. Tính tốc độ trung bình của phản ứng và tốc độ tạo thành $\mathrm{HBr}$.`,
         qEn: R`In $\mathrm{Br_2}+\mathrm{HCOOH}\to2\mathrm{HBr}+\mathrm{CO_2}$, the bromine concentration falls from $0.20$ to $0.12\ \mathrm{mol/L}$ in $40$ seconds. Find the average reaction rate and the rate at which $\mathrm{HBr}$ forms.`,
         answer: R`Tốc độ phản ứng $0{,}002\ \mathrm{mol/(L\cdot s)}$; $\mathrm{HBr}$ tạo thành với tốc độ $0{,}004\ \mathrm{mol/(L\cdot s)}$.`,
         answerEn: R`The reaction rate is $0.002\ \mathrm{mol/(L\cdot s)}$; $\mathrm{HBr}$ forms at $0.004\ \mathrm{mol/(L\cdot s)}$.`,
         steps: [
           R`Brom giảm $0{,}20-0{,}12=0{,}08\ \mathrm{mol/L}$.`,
-          R`Hệ số của brom là $1$ nên tốc độ phản ứng là $0{,}08/40=0{,}002\ \mathrm{mol/(L\cdot s)}$.`,
+          R`Hệ số của bromine là $1$ nên tốc độ phản ứng là $0{,}08/40=0{,}002\ \mathrm{mol/(L\cdot s)}$.`,
           R`Hệ số của $\mathrm{HBr}$ là $2$ nên nó tạo thành nhanh gấp đôi: $0{,}004\ \mathrm{mol/(L\cdot s)}$.`,
         ],
         stepsEn: [
@@ -163,7 +163,7 @@ export const hoa: ChuyenDe[] = [
       ],
     },
     ungDung: [
-      "Hiểu vì sao nhà máy sản xuất amoniac chạy ở áp suất cao, vì sao nước ngọt có ga sủi bọt khi mở nắp, và giải các câu cân bằng hóa học lớp 11.",
+      "Hiểu vì sao nhà máy sản xuất ammonia chạy ở áp suất cao, vì sao nước ngọt có ga sủi bọt khi mở nắp, và giải các câu cân bằng hóa học lớp 11.",
       "Understand why ammonia plants run at high pressure and why fizzy drinks bubble when opened, and solve grade 11 equilibrium questions.",
     ],
     kyNang: [
@@ -215,9 +215,9 @@ export const hoa: ChuyenDe[] = [
     giaiThich: {
       vi: [
         R`Từ phần trăm khối lượng các nguyên tố và khối lượng mol $M$, số nguyên tử của nguyên tố X trong phân tử là $\dfrac{M\cdot\%\mathrm X}{100\cdot A_{\mathrm X}}$ với $A_{\mathrm X}$ là nguyên tử khối. Kết quả phải là số nguyên; nếu không, kiểm tra lại số liệu.`,
-        R`Đốt cháy hoàn toàn hợp chất chứa C, H (và có thể O) cho $\mathrm{CO_2}$ và $\mathrm{H_2O}$. Bảo toàn nguyên tố: $n_{\mathrm C}=n_{\mathrm{CO_2}}$, $n_{\mathrm H}=2n_{\mathrm{H_2O}}$. Với ankan $\mathrm{C_nH_{2n+2}}$ luôn có $n_{\mathrm{H_2O}}>n_{\mathrm{CO_2}}$ và $n_{\text{ankan}}=n_{\mathrm{H_2O}}-n_{\mathrm{CO_2}}$.`,
-        R`Lên men rượu biến glucozơ thành etanol: $\mathrm{C_6H_{12}O_6}\to2\mathrm{C_2H_5OH}+2\mathrm{CO_2}$. Một mol glucozơ ($180\ \mathrm g$) cho tối đa $2$ mol etanol ($92\ \mathrm g$). Hiệu suất lên men thường dưới $100\%$ vì men còn dùng đường để sống.`,
-        R`Este tạo thành từ axit cacboxylic và ancol: $\mathrm{RCOOH}+\mathrm{R'OH}\rightleftharpoons\mathrm{RCOOR'}+\mathrm{H_2O}$. Phản ứng thuận nghịch nên hiệu suất bị giới hạn bởi cân bằng, không đạt $100\%$ dù để lâu.`,
+        R`Đốt cháy hoàn toàn hợp chất chứa C, H (và có thể O) cho $\mathrm{CO_2}$ và $\mathrm{H_2O}$. Bảo toàn nguyên tố: $n_{\mathrm C}=n_{\mathrm{CO_2}}$, $n_{\mathrm H}=2n_{\mathrm{H_2O}}$. Với alkane $\mathrm{C_nH_{2n+2}}$ luôn có $n_{\mathrm{H_2O}}>n_{\mathrm{CO_2}}$ và $n_{\text{alkane}}=n_{\mathrm{H_2O}}-n_{\mathrm{CO_2}}$.`,
+        R`Lên men rượu biến glucose thành ethanol: $\mathrm{C_6H_{12}O_6}\to2\mathrm{C_2H_5OH}+2\mathrm{CO_2}$. Một mol glucose ($180\ \mathrm g$) cho tối đa $2$ mol ethanol ($92\ \mathrm g$). Hiệu suất lên men thường dưới $100\%$ vì men còn dùng đường để sống.`,
+        R`Ester tạo thành từ carboxylic acid và alcohol: $\mathrm{RCOOH}+\mathrm{R'OH}\rightleftharpoons\mathrm{RCOOR'}+\mathrm{H_2O}$. Phản ứng thuận nghịch nên hiệu suất bị giới hạn bởi cân bằng, không đạt $100\%$ dù để lâu.`,
       ],
       en: [
         R`From the mass percentages of the elements and the molar mass $M$, the number of atoms of element X per molecule is $\dfrac{M\cdot\%\mathrm X}{100\cdot A_{\mathrm X}}$, where $A_{\mathrm X}$ is the atomic mass. It must be a whole number; if not, recheck the data.`,
@@ -236,13 +236,13 @@ export const hoa: ChuyenDe[] = [
     ],
     luyen: [
       {
-        q: R`Một axit hữu cơ có $M=60\ \mathrm{g/mol}$, chứa $40\%$ C, $\tfrac{20}{3}\%\approx6{,}67\%$ H, còn lại là O theo khối lượng. Tìm công thức phân tử.`,
+        q: R`Một acid hữu cơ có $M=60\ \mathrm{g/mol}$, chứa $40\%$ C, $\tfrac{20}{3}\%\approx6{,}67\%$ H, còn lại là O theo khối lượng. Tìm công thức phân tử.`,
         qEn: R`An organic acid has $M=60\ \mathrm{g/mol}$ and contains by mass $40\%$ C, $\tfrac{20}{3}\%\approx6.67\%$ H and the rest O. Find its molecular formula.`,
-        answer: R`$\mathrm{C_2H_4O_2}$, chính là axit axetic $\mathrm{CH_3COOH}$.`,
+        answer: R`$\mathrm{C_2H_4O_2}$, chính là acetic acid $\mathrm{CH_3COOH}$.`,
         answerEn: R`$\mathrm{C_2H_4O_2}$, which is acetic acid $\mathrm{CH_3COOH}$.`,
         steps: [
           R`Số C: $\dfrac{60\cdot40}{100\cdot12}=2$. Số H: $\dfrac{60\cdot20/3}{100\cdot1}=4$.`,
-          R`Oxi chiếm $100-40-\tfrac{20}{3}=\tfrac{160}{3}\%$. Số O: $\dfrac{60\cdot160/3}{100\cdot16}=2$.`,
+          R`Oxygen chiếm $100-40-\tfrac{20}{3}=\tfrac{160}{3}\%$. Số O: $\dfrac{60\cdot160/3}{100\cdot16}=2$.`,
           R`Kiểm lại: $2\cdot12+4\cdot1+2\cdot16=60$.`,
         ],
         stepsEn: [
@@ -257,14 +257,14 @@ export const hoa: ChuyenDe[] = [
         ],
       },
       {
-        q: R`Đốt cháy hoàn toàn $0{,}1$ mol một ankan thu được $0{,}3$ mol $\mathrm{CO_2}$. Tìm công thức ankan và số mol nước tạo thành.`,
+        q: R`Đốt cháy hoàn toàn $0{,}1$ mol một alkane thu được $0{,}3$ mol $\mathrm{CO_2}$. Tìm công thức alkane và số mol nước tạo thành.`,
         qEn: R`Burning $0.1$ mol of an alkane completely gives $0.3$ mol of $\mathrm{CO_2}$. Find the alkane and the moles of water formed.`,
-        answer: R`Propan $\mathrm{C_3H_8}$; tạo $0{,}4$ mol nước.`,
+        answer: R`Propane $\mathrm{C_3H_8}$; tạo $0{,}4$ mol nước.`,
         answerEn: R`Propane $\mathrm{C_3H_8}$; $0.4$ mol of water forms.`,
         steps: [
-          R`Số C trong phân tử: $0{,}3/0{,}1=3$, vậy ankan là $\mathrm{C_3H_8}$.`,
+          R`Số C trong phân tử: $0{,}3/0{,}1=3$, vậy alkane là $\mathrm{C_3H_8}$.`,
           R`Mỗi phân tử có $8$ nguyên tử H nên cho $4$ phân tử nước: $0{,}1\cdot4=0{,}4$ mol.`,
-          R`Kiểm: $n_{\mathrm{H_2O}}-n_{\mathrm{CO_2}}=0{,}4-0{,}3=0{,}1$ đúng bằng số mol ankan.`,
+          R`Kiểm: $n_{\mathrm{H_2O}}-n_{\mathrm{CO_2}}=0{,}4-0{,}3=0{,}1$ đúng bằng số mol alkane.`,
         ],
         stepsEn: [
           R`Carbon atoms per molecule: $0.3/0.1=3$, so the alkane is $\mathrm{C_3H_8}$.`,
@@ -277,12 +277,12 @@ export const hoa: ChuyenDe[] = [
         ],
       },
       {
-        q: R`Lên men $360\ \mathrm g$ glucozơ với hiệu suất $75\%$. Tính khối lượng etanol thu được ($\mathrm C=12$, $\mathrm H=1$, $\mathrm O=16$).`,
+        q: R`Lên men $360\ \mathrm g$ glucose với hiệu suất $75\%$. Tính khối lượng ethanol thu được ($\mathrm C=12$, $\mathrm H=1$, $\mathrm O=16$).`,
         qEn: R`Ferment $360\ \mathrm g$ of glucose at $75\%$ yield. Find the mass of ethanol obtained ($\mathrm C=12$, $\mathrm H=1$, $\mathrm O=16$).`,
-        answer: R`Thu được $138\ \mathrm g$ etanol.`,
+        answer: R`Thu được $138\ \mathrm g$ ethanol.`,
         answerEn: R`$138\ \mathrm g$ of ethanol is obtained.`,
         steps: [
-          R`$n_{\mathrm{C_6H_{12}O_6}}=360/180=2$ mol, lí thuyết cho $4$ mol etanol.`,
+          R`$n_{\mathrm{C_6H_{12}O_6}}=360/180=2$ mol, lí thuyết cho $4$ mol ethanol.`,
           R`Khối lượng lí thuyết: $4\cdot46=184\ \mathrm g$.`,
           R`Nhân hiệu suất: $184\cdot0{,}75=138\ \mathrm g$.`,
         ],

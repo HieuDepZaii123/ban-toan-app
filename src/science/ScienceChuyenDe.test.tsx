@@ -3,7 +3,7 @@ import { beforeEach, expect, test } from "vitest";
 import { setLang } from "../lib/store.ts";
 import { renderAt } from "../test/render.tsx";
 import { ScienceStudy } from "./ScienceStudy.tsx";
-import { balances, caesar, equation, hardyWeinberg, letterCounts, pendulumPeriod, minVarianceWeight, modInverse, portfolio, powMod, rsaToy, statements, type Entry } from "./chuyenDeMath.ts";
+import { balances, caesar, decayLeft, equation, hardyWeinberg, letterCounts, pendulumPeriod, recessiveAfter, minVarianceWeight, modInverse, portfolio, powMod, rsaToy, statements, type Entry } from "./chuyenDeMath.ts";
 
 beforeEach(() => {
   localStorage.clear();
@@ -131,7 +131,7 @@ test("physics, chemistry and biology topics carry their grade and open with work
   const box = within(await openTopic(/Lớp 10 · Tính theo phương trình/));
   expect(box.getAllByRole("group", { name: /Bài luyện/ }).length).toBe(2);
   fireEvent.click(box.getAllByRole("button", { name: "Lời giải" })[0]!);
-  expect(box.getByText(/Oxi dư/)).toBeInTheDocument();
+  expect(box.getByText(/Oxygen dư/)).toBeInTheDocument();
 });
 
 test("pendulum lab shows a quarter-length string halves the period", async () => {
@@ -157,4 +157,35 @@ test("pendulum and Hardy–Weinberg maths", () => {
   expect(g.AA).toBeCloseTo(0.49, 12);
   expect(g.Aa).toBeCloseTo(0.42, 12);
   expect(g.AA + g.Aa + g.aa).toBeCloseTo(1, 12);
+});
+
+test("radioactive decay lab halves every half-life", async () => {
+  renderAt("/khoa-hoc/vat-ly", <ScienceStudy id="vat-ly" />);
+  const box = within(await openTopic(/Lớp 12 · Hạt nhân nguyên tử/));
+  expect(box.getByRole("status")).toHaveTextContent("Với T = 8 ngày: sau 8 ngày còn 50%, sau 16 ngày còn 25%");
+  fireEvent.change(box.getByRole("slider", { name: "Chu kì bán rã T (ngày)" }), { target: { value: "10" } });
+  expect(box.getByRole("status")).toHaveTextContent("sau 30 ngày còn 12,5%");
+});
+
+test("selection lab follows q/(1 + nq)", async () => {
+  renderAt("/khoa-hoc/sinh-hoc", <ScienceStudy id="sinh-hoc" />);
+  const box = within(await openTopic(/chọn lọc tự nhiên làm thay đổi/));
+  expect(box.getByRole("status")).toHaveTextContent("Từ q₀ = 0,5: sau 10 thế hệ còn 0,083");
+  expect(box.getByRole("status")).toHaveTextContent("Cần khoảng 2 thế hệ để q giảm một nửa.");
+});
+
+test("economics topics follow the grade 10–12 economics and law strand", async () => {
+  renderAt("/khoa-hoc/kinh-te", <ScienceStudy id="kinh-te" />);
+  for (const title of [/Lớp 10 · Ngân sách nhà nước và thuế/, /Lớp 11 · Lạm phát và thất nghiệp/, /Lớp 12 · Bảo hiểm và an sinh xã hội/]) {
+    expect(screen.getAllByText(title).length).toBeGreaterThan(0);
+  }
+  const box = within(await openTopic(/Lớp 10 · Tín dụng, lãi suất danh nghĩa/));
+  fireEvent.click(box.getAllByRole("button", { name: "Lời giải" })[1]!);
+  expect(box.getAllByText("Đáp số:")).toHaveLength(1);
+});
+
+test("decay and selection maths", () => {
+  expect(decayLeft(24, 8)).toBeCloseTo(0.125, 12);
+  expect(recessiveAfter(0.5, 3)).toBeCloseTo(0.2, 12);
+  expect(recessiveAfter(0.02, 50)).toBeCloseTo(0.01, 12);
 });

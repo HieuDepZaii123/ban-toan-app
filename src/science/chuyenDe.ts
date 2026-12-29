@@ -10,6 +10,10 @@ import { baoMat } from "./chuyenDeBaoMat.ts";
 import { vatLy } from "./chuyenDeVatLy.ts";
 import { hoa } from "./chuyenDeHoa.ts";
 import { sinh } from "./chuyenDeSinh.ts";
+import { vatLy12 } from "./chuyenDeLy12.ts";
+import { hoa12 } from "./chuyenDeHoa12.ts";
+import { sinh12 } from "./chuyenDeSinh12.ts";
+import { kinhTe } from "./chuyenDeKinhTe.ts";
 
 const R = String.raw;
 
@@ -29,7 +33,7 @@ export type ChuyenDe = {
   ungDung: Pair;
   kyNang: Pair;
   /** Hình hoặc phòng thử đi kèm, vẽ trong ScienceChuyenDe. */
-  lab?: "portfolio" | "ledger" | "rsa" | "caesar" | "pendulum" | "hardy";
+  lab?: "portfolio" | "ledger" | "rsa" | "caesar" | "pendulum" | "hardy" | "decay" | "selection";
   luyen: ChuyenDeDrill[];
 };
 
@@ -652,8 +656,12 @@ export const chuyenDe: ChuyenDe[] = [
   ...cauTrucVon,
   ...baoMat,
   ...vatLy,
+  ...vatLy12,
   ...hoa,
+  ...hoa12,
   ...sinh,
+  ...sinh12,
+  ...kinhTe,
 ];
 
 export function chuyenDeFor(area: ScienceId): ChuyenDe[] {

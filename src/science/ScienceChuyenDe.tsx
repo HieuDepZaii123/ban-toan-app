@@ -5,7 +5,7 @@ import type { ScienceId } from "./catalog.ts";
 import { chuyenDeFor, type ChuyenDe } from "./chuyenDe.ts";
 import { Graph, Slider, type Pt } from "./EconomicsMathLab.tsx";
 import { Exercise } from "./ScienceExercise.tsx";
-import { ACCOUNTS, balances, caesar, equation, hardyWeinberg, isPrime, letterCounts, minVarianceWeight, pendulumPeriod, portfolio, powMod, rsaToy, statements, type AccountId, type Entry } from "./chuyenDeMath.ts";
+import { ACCOUNTS, balances, caesar, decayLeft, equation, hardyWeinberg, isPrime, letterCounts, minVarianceWeight, pendulumPeriod, portfolio, powMod, recessiveAfter, rsaToy, statements, type AccountId, type Entry } from "./chuyenDeMath.ts";
 
 type Lang = "vi" | "en";
 
@@ -43,6 +43,8 @@ function TopicBody({ item, lang }: { item: ChuyenDe; lang: Lang }) {
       {item.lab === "caesar" && <CaesarLab lang={lang} />}
       {item.lab === "pendulum" && <PendulumLab lang={lang} />}
       {item.lab === "hardy" && <HardyLab lang={lang} />}
+      {item.lab === "decay" && <DecayLab lang={lang} />}
+      {item.lab === "selection" && <SelectionLab lang={lang} />}
       <p><b>{t(lang, "Ứng dụng thực tế:", "Real-life use:")}</b> {t(lang, ...item.ungDung)}</p>
       <p><b>{t(lang, "Kỹ năng rèn được:", "Skills you build:")}</b> <MathText text={t(lang, ...item.kyNang)} /></p>
       {item.luyen.map((drill, i) => (
@@ -465,6 +467,75 @@ function HardyLab({ lang }: { lang: Lang }) {
         {t(lang,
           "Kéo p lên gần 1 để alen a hiếm đi: tỉ lệ aa giảm rất nhanh nhưng tỉ lệ người mang gen Aa giảm chậm hơn nhiều. Tỉ lệ dị hợp lớn nhất là 50% khi p = q = 0,5.",
           "Push p close to 1 so allele a becomes rare: aa falls very fast while the carrier share Aa falls much more slowly. The heterozygote share peaks at 50% when p = q = 0.5.")}
+      </figcaption>
+    </figure>
+  );
+}
+
+/* ---------- Phóng xạ ---------- */
+
+function DecayLab({ lang }: { lang: Lang }) {
+  const [T, setT] = useState(8);
+  const span = 40;
+  const points: Pt[] = Array.from({ length: 81 }, (_, i) => {
+    const t = (i / 80) * span;
+    return [t, decayLeft(t, T) * 100];
+  });
+  const marks = [1, 2, 3].map((k) => ({ x: k * T, y: 100 / 2 ** k, color: "var(--clay)" })).filter((m) => m.x <= span);
+  const fmt = (x: number) => x.toLocaleString(lang === "en" ? "en-US" : "vi-VN", { maximumFractionDigits: 1 });
+  return (
+    <figure className="econ-figure">
+      <Graph
+        title={t(lang, "Phần trăm hạt nhân còn lại theo thời gian", "Percentage of nuclei left over time")}
+        xLabel={t(lang, "Thời gian (ngày)", "Time (days)")}
+        yLabel={t(lang, "Còn lại (%)", "Left (%)")}
+        xDomain={[0, span]} yDomain={[0, 100]} xTicks={[0, 10, 20, 30, 40]} yTicks={[0, 25, 50, 75, 100]}
+        curves={[{ points, color: "var(--accent)", label: "N/N₀ = 2^(−t/T)" }]}
+        markers={marks}
+      />
+      <Slider label={t(lang, "Chu kì bán rã T (ngày)", "Half-life T (days)")} min={2} max={20} step={1} value={T} onChange={setT} />
+      <output role="status">
+        {t(lang,
+          `Với T = ${T} ngày: sau ${T} ngày còn 50%, sau ${2 * T} ngày còn 25%, sau 30 ngày còn ${fmt(decayLeft(30, T) * 100)}%.`,
+          `With T = ${T} days: 50% is left after ${T} days, 25% after ${2 * T} days and ${fmt(decayLeft(30, T) * 100)}% after 30 days.`)}
+      </output>
+      <figcaption>
+        {t(lang,
+          "Mỗi chấm đỏ đánh dấu một chu kì bán rã: lượng còn lại giảm một nửa sau mỗi chu kì, dù ban đầu nhiều hay ít. Chu kì càng ngắn, đường càng dốc.",
+          "Each red dot marks one half-life: the amount halves every period, however much there was to start. The shorter the half-life, the steeper the curve.")}
+      </figcaption>
+    </figure>
+  );
+}
+
+/* ---------- Chọn lọc tự nhiên ---------- */
+
+function SelectionLab({ lang }: { lang: Lang }) {
+  const [q0, setQ0] = useState(0.5);
+  const span = 40;
+  const points: Pt[] = Array.from({ length: span + 1 }, (_, n) => [n, recessiveAfter(q0, n)]);
+  const fmt = (x: number) => x.toLocaleString(lang === "en" ? "en-US" : "vi-VN", { maximumFractionDigits: 3 });
+  const half = Math.ceil(1 / q0);
+  return (
+    <figure className="econ-figure">
+      <Graph
+        title={t(lang, "Tần số allele a qua các thế hệ khi aa bị đào thải", "Frequency of allele a over generations when aa is removed")}
+        xLabel={t(lang, "Thế hệ", "Generation")}
+        yLabel="q"
+        xDomain={[0, span]} yDomain={[0, 1]} xTicks={[0, 10, 20, 30, 40]} yTicks={[0, 0.25, 0.5, 0.75, 1]}
+        curves={[{ points, color: "var(--accent)", label: "qₙ = q₀/(1 + n·q₀)" }]}
+        markers={[{ x: Math.min(half, span), y: recessiveAfter(q0, Math.min(half, span)), color: "var(--clay)", label: t(lang, "q còn một nửa", "q halved") }]}
+      />
+      <Slider label={t(lang, "Tần số ban đầu q₀", "Starting frequency q₀")} min={0.05} max={0.95} step={0.05} value={q0} onChange={setQ0} />
+      <output role="status">
+        {t(lang,
+          `Từ q₀ = ${fmt(q0)}: sau 10 thế hệ còn ${fmt(recessiveAfter(q0, 10))}, sau 40 thế hệ còn ${fmt(recessiveAfter(q0, 40))}. Cần khoảng ${half} thế hệ để q giảm một nửa.`,
+          `From q₀ = ${fmt(q0)}: after 10 generations q is ${fmt(recessiveAfter(q0, 10))} and after 40 it is ${fmt(recessiveAfter(q0, 40))}. It takes about ${half} generations to halve q.`)}
+      </output>
+      <figcaption>
+        {t(lang,
+          "Allele càng hiếm thì càng ẩn nhiều trong cá thể dị hợp, nên chọn lọc chậm dần và không xóa hẳn được allele lặn.",
+          "The rarer the allele, the more of it hides in heterozygotes, so selection slows down and never quite removes the recessive allele.")}
       </figcaption>
     </figure>
   );
