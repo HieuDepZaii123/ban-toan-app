@@ -136,3 +136,16 @@ Cài đặt trên máy, khóa bằng mã PIN 4–8 số (băm SHA-256 kèm salt,
 - Đề thi thử chỉ hiện lời giải ở câu học sinh đã làm.
 
 Báo cáo tuần (`src/parent/report.ts`) dựng trên máy từ lịch sử thi thử và các lượt chấm, mã hóa vào phần `#r=` của link nên server không nhận được. Đây không phải khóa chống gian lận: xóa dữ liệu trình duyệt sẽ tắt chế độ phụ huynh, và báo cáo ghi rõ chế độ có bật suốt tuần hay không.
+
+## Gia sư trên máy (bản đang chạy trên trang)
+
+Khi `VITE_TUTOR_ONLINE` khác `"true"` (trang hiện tại), khung chat chạy hoàn toàn trên máy học sinh: `src/chat/localTutor.ts` (bộ giải có kiểm chứng), rồi `src/chat/deviceTutor.ts` khi bộ giải chưa kiểm chứng được. Bước sau đọc bài làm sai để gọi tên nguyên nhân (`server/chat/mistakes.ts`) hoặc trả lời thắc mắc bằng thẻ giải thích (`server/chat/doubts.ts`), tải khi cần, không gửi câu hỏi ra ngoài.
+
+Đo bằng `tsx scripts/tutor/live-device-eval.ts` (trước) và `--after` (sau), trên bộ giữ kín:
+
+| | Trước | Sau |
+| :-- | --: | --: |
+| Bài làm sai gọi đúng nguyên nhân (59 bài) | 0% | 88,1% |
+| Bài làm đúng bị báo sai (8 bài) | 0 | 0 |
+| Thắc mắc có đủ ý chính (101 câu) | 4% | 38,6% |
+| Bài luyện giải đúng (120 bài) | 3,3% | 3,3% |

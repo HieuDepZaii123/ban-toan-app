@@ -334,6 +334,13 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
       let reply = "";
       if (offline) {
         reply = localReply(next, lang, sentMode, activity);
+        // Bộ giải chưa kiểm chứng được: đọc bài làm sai hoặc trả lời thắc mắc bằng thẻ giải thích, vẫn ngay trên máy.
+        if (!attached && /chưa kiểm chứng được|cannot verify this yet/i.test(reply)) {
+          const better = await import("./deviceTutor.ts")
+            .then((deep) => deep.deeperReply(next, { en: lang === "en", mode: sentMode, grade: grade ? Number(grade) : undefined }))
+            .catch(() => null);
+          if (better) reply = better;
+        }
         if (generate && /chưa kiểm chứng được|cannot verify this yet/i.test(reply)) {
           try {
             reply = await (await import("./generateLocal.ts")).generate(content, lang === "en", sentMode, modelFile);
