@@ -7,7 +7,7 @@ export const DATA_GROUPS: readonly DataGroup[] = ["study", "chat", "premium", "d
 
 export type GroupSummary = { group: DataGroup; items: number; bytes: number };
 
-const STUDY = /^(ban-toan|ban-toan-(progress|grade-done|misses|review-v\d+|warmup-v\d+|daily|thi2025-v\d+|thpt-v\d+|lop-practice-v\d+|checks|geo-quiz|shared-drill|drill-at|discover|soan-v\d+|calc-history|calc-registers|calc-ans|calc-plot)|bt-(notes-pad|today-plan|curve))$/;
+const STUDY = /^(ban-toan|ban-toan-(progress|grade-done|misses|review-v\d+|warmup-v\d+|daily|thi2025-v\d+|thpt-v\d+|lop-practice-v\d+|checks|geo-quiz|shared-drill|drill-at|learn-v\d+|room|discover|soan-v\d+|calc-history|calc-registers|calc-ans|calc-plot)|ban-toan\.recall\.v\d+|ban-toan:ke-toan:books|bt-(notes-pad|today-plan|curve))$/;
 const CHAT = /^ban-toan-chat/;
 const PREMIUM = /^(ban-toan-(license|premium.*|aff-.*|ref.*)|bt-access-token)$/;
 const DEVICE = /^ban-toan-(device|drill-id|visitor)$/;

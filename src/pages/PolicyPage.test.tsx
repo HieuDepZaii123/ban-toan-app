@@ -92,7 +92,7 @@ test("shows the privacy controls and backup notes in English", () => {
   expect(screen.getByRole("button", { name: "Download backup (.json)" })).toBeInTheDocument();
   expect(screen.getByLabelText(/Restore from file/)).toBeInTheDocument();
   expect(screen.getByText(/plain, unencrypted JSON/)).toBeInTheDocument();
-  expect(screen.getByText(/does not contain the Premium key/)).toBeInTheDocument();
+  expect(screen.getByText(/does not contain the plan key/)).toBeInTheDocument();
 });
 
 test("downloads a plain JSON backup of study data without secrets and revokes its URL on close", async () => {

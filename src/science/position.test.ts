@@ -137,3 +137,9 @@ test("invalid inputs are rejected instead of producing numbers", () => {
     expect(() => sizePosition(make(bad))).toThrow(RangeError);
   }
 });
+test("exact maintenance at entry liquidates even if the next price is favorable", () => {
+  const i = make({ wallet: 100, feePct: 0.1, mmrPct: 1.9, leverage: 50, movePct: 1 });
+  expect(scenario(i).liq.instant).toBe(true);
+  expect(scenario(i).liquidated).toBe(true);
+  expect(scenario({ ...i, feePct: 0.09 }).liq.instant).toBe(false);
+});

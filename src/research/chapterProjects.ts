@@ -324,6 +324,10 @@ export const chapterProjects: Record<string, { vi: string; en: string }> = {
     vi: "Từ một điểm kẻ được mấy tiếp tuyến? Vẽ đường tròn bán kính 4 cm, thử điểm cách tâm 3, 4, 5 cm rồi dùng tính vuông góc tại tiếp điểm.",
     en: "How many tangents pass through a point? Try distances 3, 4 and 5 cm from the centre of a radius 4 cm circle and use perpendicularity at contact.",
   },
+  "9/da-giac-deu-9": {
+    vi: "Những đa giác đều nào lát kín được mặt phẳng? Cắt giấy các hình 3, 4, 5, 6, 8 cạnh, ghép quanh một điểm rồi giải thích bằng số đo góc.",
+    en: "Which regular polygons tile a flat surface? Cut paper shapes with 3, 4, 5, 6 and 8 sides, fit them around a point and explain with angles.",
+  },
   "9/khoi": {
     vi: "Bao nhiêu nón nước đầy một trụ? So thể tích khi cùng bán kính 3 cm và chiều cao 8 cm, rồi giảm nửa bán kính nón.",
     en: "How many cones fill a cylinder? Use radius 3 cm and height 8 cm for both, then halve only the cone radius.",
@@ -583,5 +587,65 @@ export const chapterProjects: Record<string, { vi: string; en: string }> = {
   "11/khoang-cach-11": {
     vi: "Dây điện và ống nước trong phòng cách nhau bao xa? Chọn hai cạnh chéo nhau của một căn phòng, đo các kích thước, tính khoảng cách và kiểm tra bằng thước dây.",
     en: "How far apart are a cable and a pipe in a room? Pick two skew edges of a room, measure its dimensions, compute the distance and check it with a tape measure.",
+  },
+  "1/bai-toan-1": {
+    vi: "Một phép tính kể được mấy câu chuyện? Chọn 6 + 2 và 6 − 2, vẽ cho mỗi phép tính hai tranh khác nhau rồi kể lại.",
+    en: "How many stories fit one calculation? Take 6 + 2 and 6 − 2, draw two different pictures for each and tell the stories.",
+  },
+  "2/do-luong-2": {
+    vi: "Một chai rót được mấy cốc? Đoán trước cho ba chai khác nhau, rót nước để đếm rồi so với số đã đoán.",
+    en: "How many cups fill a bottle? Guess for three different bottles, pour water to count, then compare with your guesses.",
+  },
+  "2/hinh-so-lieu-2": {
+    vi: "Trong bếp có nhiều khối trụ hay khối cầu hơn? Tìm mười đồ vật, vẽ biểu đồ tranh theo từng loại khối rồi so sánh.",
+    en: "Does your kitchen hold more cylinders or spheres? Find ten objects, draw a picture chart by shape and compare.",
+  },
+  "3/bang-nhan-3": {
+    vi: "Chữ số tận cùng trong bảng nhân 9 thay đổi ra sao? Viết các tích từ 9 × 1 đến 9 × 10, cộng hai chữ số của mỗi tích rồi tìm quy luật.",
+    en: "How do the last digits of the 9 times table change? Write 9 × 1 to 9 × 10, add the two digits of each product and find the pattern.",
+  },
+  "4/bon-phep-tinh": {
+    vi: "Nhân nhẩm với 25 nhanh nhất bằng cách nào? Thử ba cách với mười số, bấm giờ rồi so sánh.",
+    en: "What is the fastest way to multiply by 25 in your head? Try three methods on ten numbers, time them and compare.",
+  },
+  "4/do-luong-4": {
+    vi: "Nền lớp rộng bao nhiêu mét vuông? Đếm gạch trên hai cạnh, đo một viên, tính diện tích rồi kiểm tra bằng thước dây.",
+    en: "How many square metres is the classroom floor? Count tiles along two sides, measure one, find the area and check with a tape.",
+  },
+  "5/chia-lam-tron": {
+    vi: "Bước chân của bạn dài bao nhiêu? Đi 10 bước, đo quãng đường, chia rồi làm tròn; lặp lại năm lần và so sánh.",
+    en: "How long is your step? Walk 10 steps, measure, divide and round; repeat five times and compare.",
+  },
+  "5/giai-toan-5": {
+    vi: "Pha nước chanh theo tỉ số nào ngon nhất? Pha ba cốc 200 ml theo tỉ số khác nhau, tính lượng từng phần rồi cho người nhà chấm điểm.",
+    en: "Which ratio makes the best lemonade? Mix three 200 ml glasses in different ratios, work out each part and let your family score them.",
+  },
+  "7/goc-song-song": {
+    vi: "Hai mép bàn có thật sự song song không? Đặt thước chéo, đo hai góc so le trong ở ba vị trí, ghi sai số rồi kết luận.",
+    en: "Are two table edges really parallel? Lay a ruler across, measure the alternate angles in three places, record the error and conclude.",
+  },
+  "8/pt-bac-nhat-8": {
+    vi: "Gói cước nào hợp với gia đình bạn? Lập phương trình chi phí cho hai gói, tìm mức dùng làm hai gói bằng tiền rồi so với số liệu một tháng.",
+    en: "Which phone plan suits your family? Write cost equations for two plans, find where they cost the same and compare with one month of real use.",
+  },
+  "8/thales": {
+    vi: "Cây trong sân cao bao nhiêu? Đo bóng cây và bóng một cọc cùng lúc, tính chiều cao; lặp lại ở ba thời điểm và so sánh.",
+    en: "How tall is a tree in the yard? Measure its shadow and a stake's shadow together, compute the height; repeat at three times and compare.",
+  },
+  "8/xac-suat-8": {
+    vi: "Nắp chai rơi ngửa với xác suất bao nhiêu? Tung 100 lần, vẽ tần suất sau mỗi 10 lần rồi xem nó ổn định quanh số nào.",
+    en: "How likely is a bottle cap to land open side up? Toss it 100 times, plot the frequency every 10 tosses and see where it settles.",
+  },
+  "9/pt-quy-ve-bac-nhat": {
+    vi: "Pha nước chanh thế nào cho vừa? Lập phương trình chứa ẩn ở mẫu để đạt nồng độ đường 10%, pha thử ba mẫu rồi so vị.",
+    en: "How do you mix lemonade to taste? Write an equation with the unknown in the denominator for 10% sugar, mix three samples and compare.",
+  },
+  "9/tu-giac-noi-tiep-9": {
+    vi: "Bánh xe đạp đi được bao xa khi quay một góc? Đo bán kính, tính độ dài cung cho ba góc rồi lăn thật để so sánh.",
+    en: "How far does a bike wheel roll through an angle? Measure the radius, compute three arc lengths, then roll it and compare.",
+  },
+  "9/on-vao-10": {
+    vi: "Bạn mất điểm ở đâu khi ôn vào 10? Chấm lại ba đề đã làm, phân loại lỗi theo bốn dạng bài rồi lập kế hoạch sửa trong hai tuần.",
+    en: "Where do you lose marks in exam practice? Re-mark three papers, sort the errors by the four problem types and plan two weeks of fixes.",
   },
 };

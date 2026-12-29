@@ -13,6 +13,8 @@ import {
 } from "../lib/backup.ts";
 import { applyDisplayPrefs } from "../lib/displayPrefs.ts";
 import { clearDeviceData } from "../lib/privacy.ts";
+import { ShareToggle } from "../learn/ShareToggle.tsx";
+import { setUsageOff, usageOff } from "../lib/usage.ts";
 import { reloadStoreFromDisk } from "../lib/store.ts";
 import { t } from "../lib/text.ts";
 import { MyData } from "../ui/MyData.tsx";
@@ -167,8 +169,8 @@ export function PolicyPage({ onReload = () => window.location.reload() }: { onRe
     const when = formatBackupDate(parsed.summary.exportedAt, lang);
     const confirmed = window.confirm(t(
       lang,
-      `Khôi phục bản sao lưu ngày ${when} (${parsed.summary.count} mục)? Dữ liệu học tập và tùy chọn trên máy sẽ bị thay thế. Các mục cũ không có trong tệp sẽ bị xóa. Mã Premium và PIN phụ huynh được giữ nguyên. Không thể hoàn tác.`,
-      `Restore the backup from ${when} (${parsed.summary.count} items)? This replaces study data and preferences on this device and removes existing items missing from the file. The Premium key and parent PIN are kept. This cannot be undone.`,
+      `Khôi phục bản sao lưu ngày ${when} (${parsed.summary.count} mục)? Dữ liệu học tập và tùy chọn trên máy sẽ bị thay thế. Các mục cũ không có trong tệp sẽ bị xóa. Mã gói và PIN phụ huynh được giữ nguyên. Không thể hoàn tác.`,
+      `Restore the backup from ${when} (${parsed.summary.count} items)? This replaces study data and preferences on this device and removes existing items missing from the file. The plan key and parent PIN are kept. This cannot be undone.`,
     ));
     if (!alive.current) return;
     if (!confirmed) {
@@ -222,8 +224,8 @@ export function PolicyPage({ onReload = () => window.location.reload() }: { onRe
       title={t(lang, "Chính sách", "Policy")}
       lead={t(
         lang,
-        "Bàn Toán dành cho học sinh lớp 1–12. Trang này nói rõ dữ liệu nào ở lại trên máy, dữ liệu nào rời máy, và cách mua, hoàn tiền Premium.",
-        "Bàn Toán is for students in grades 1–12. This page says which data stays on your device, which leaves it, and how buying and refunding Premium works.",
+        "Bàn Toán dành cho học sinh lớp 1–12. Trang này nói rõ dữ liệu nào ở lại trên máy, dữ liệu nào rời máy, và cách mua, hoàn tiền gói trả phí.",
+        "Bàn Toán is for students in grades 1–12. This page says which data stays on your device, which leaves it, and how buying and refunding a paid plan works.",
       )}
     >
       <p>
@@ -236,11 +238,11 @@ export function PolicyPage({ onReload = () => window.location.reload() }: { onRe
       <section className="policy" aria-labelledby="p-data">
         <h2 id="p-data">{t(lang, "1. Dữ liệu ở lại trên máy", "1. Data that stays on your device")}</h2>
         <p>{t(lang,
-          "Tiến độ, câu đã làm, ghi chú, lịch sử trò chuyện với trợ lý và mã Premium được lưu trong bộ nhớ trình duyệt (localStorage) của máy này. Bàn Toán không có tài khoản và không dùng công cụ phân tích hay quảng cáo. Xóa dữ liệu trang web trong trình duyệt là xóa hết những thứ này.",
-          "Progress, answers, notes, tutor chat history and the Premium key are kept in this browser's storage (localStorage). Bàn Toán has no accounts and uses no analytics or advertising tools. Clearing this site's data in the browser removes all of it.")}</p>
+          "Tiến độ, câu đã làm, mức thành thạo từng kỹ năng ở bản đồ kiến thức, ghi chú, lịch sử trò chuyện với trợ lý và mã gói được lưu trong bộ nhớ trình duyệt (localStorage) của máy này. Tài khoản là tùy chọn (mục 3). Bàn Toán không dùng công cụ quảng cáo hay công cụ phân tích của bên thứ ba; số đếm lượt dùng ẩn danh ở mục 3 do chính máy chủ Bàn Toán giữ và tắt được. Xóa dữ liệu trang web trong trình duyệt là xóa hết những thứ này.",
+          "Progress, answers, the per-skill mastery shown on the knowledge map, notes, tutor chat history and the plan key are kept in this browser's storage (localStorage). Accounts are optional (section 3). Bàn Toán uses no advertising or third-party analytics tools; the anonymous usage counts in section 3 are kept by the Bàn Toán server itself and can be turned off. Clearing this site's data in the browser removes all of it.")}</p>
         <p>{t(lang,
-          "Trên máy dùng chung, hãy xóa dữ liệu trang khi dùng xong nếu không muốn người khác thấy ghi chú hay mã Premium.",
-          "On a shared device, clear the site data when you finish if you do not want others to see your notes or Premium key.")}</p>
+          "Trên máy dùng chung, hãy xóa dữ liệu trang khi dùng xong nếu không muốn người khác thấy ghi chú hay mã gói.",
+          "On a shared device, clear the site data when you finish if you do not want others to see your notes or plan key.")}</p>
       </section>
 
       <section className="policy" aria-labelledby="p-protect">
@@ -258,8 +260,8 @@ export function PolicyPage({ onReload = () => window.location.reload() }: { onRe
           )}</p>
           <p id="p-backup-note" className="backup-note">{t(
             lang,
-            "Khôi phục sẽ thay thế dữ liệu học tập trên máy. Tệp không chứa mã Premium, mã thiết bị, mã giới thiệu hay PIN phụ huynh. Các mã này được giữ nguyên trên máy.",
-            "Restoring replaces study data on this device. The file does not contain the Premium key, device ID, referral codes or parent PIN. These stay on the device.",
+            "Khôi phục sẽ thay thế dữ liệu học tập trên máy. Tệp không chứa mã gói, mã thiết bị, mã giới thiệu hay PIN phụ huynh. Các mã này được giữ nguyên trên máy.",
+            "Restoring replaces study data on this device. The file does not contain the plan key, device ID, referral codes or parent PIN. These stay on the device.",
           )}</p>
           <div className="backup-tools">
             <button type="button" className="text-btn" disabled={backupBusy} onClick={downloadBackup}>
@@ -293,8 +295,8 @@ export function PolicyPage({ onReload = () => window.location.reload() }: { onRe
 
         <h3>{t(lang, "Xóa dữ liệu đã lưu", "Clear saved data")}</h3>
         <p>{t(lang,
-          "Bạn có thể xóa dữ liệu Bàn Toán đang lưu trên trình duyệt này. Thao tác sẽ xóa tiến độ, ghi chú, lịch sử trò chuyện, mã Premium và tùy chọn đã lưu trên thiết bị; không thể khôi phục từ trình duyệt sau khi xóa.",
-          "You can clear Bàn Toán data saved in this browser. This removes progress, notes, chat history, the Premium key and saved preferences from this device; the browser cannot restore them afterward.")}</p>
+          "Bạn có thể xóa dữ liệu Bàn Toán đang lưu trên trình duyệt này. Thao tác sẽ xóa tiến độ, ghi chú, lịch sử trò chuyện, mã gói và tùy chọn đã lưu trên thiết bị; không thể khôi phục từ trình duyệt sau khi xóa.",
+          "You can clear Bàn Toán data saved in this browser. This removes progress, notes, chat history, the plan key and saved preferences from this device; the browser cannot restore them afterward.")}</p>
         <p>{t(lang,
           "Nút này chỉ xóa localStorage và sessionStorage của trang trên thiết bị hiện tại. Nó không xóa bản sao bài luyện đã đồng bộ lên máy chủ, hồ sơ thanh toán, cookie khôi phục đơn hàng hoặc nội dung đã gửi tới nhà cung cấp AI. Hãy liên hệ Bàn Toán để hỏi về dữ liệu ở máy chủ; dữ liệu nhà cung cấp AI tuân theo chính sách riêng của họ.",
           "This button only clears this site's localStorage and sessionStorage on this device. It does not delete drill backups synced to the server, payment records, order-recovery cookies or content already sent to an AI provider. Contact Bàn Toán about server-held data; AI-provider data is governed by their own policies.")}</p>
@@ -305,8 +307,8 @@ export function PolicyPage({ onReload = () => window.location.reload() }: { onRe
           onClick={() => {
             if (!window.confirm(t(
               lang,
-              "Xóa tiến độ, ghi chú, lịch sử trò chuyện, mã Premium và tùy chọn đang lưu trên thiết bị này? Không thể hoàn tác.",
-              "Clear saved progress, notes, chat history, Premium key and preferences from this device? This cannot be undone.",
+              "Xóa tiến độ, ghi chú, lịch sử trò chuyện, mã gói và tùy chọn đang lưu trên thiết bị này? Không thể hoàn tác.",
+              "Clear saved progress, notes, chat history, plan key and preferences from this device? This cannot be undone.",
             ))) return;
             try {
               clearDeviceData();
@@ -339,8 +341,8 @@ export function PolicyPage({ onReload = () => window.location.reload() }: { onRe
             "Chấm bài làm (/cham-bai): đề và các bước con ghi được gửi tới máy chủ Bàn Toán rồi tới một nhà cung cấp AI như trên. Kết quả chấm chỉ lưu trên máy này.",
             "Marking (/cham-bai): the problem and the steps you write go to the Bàn Toán server and then to one AI provider, as above. The marking result is stored only on this device.")}</li>
           <li>{t(lang,
-            "Giới hạn lượt hỏi và lượt chấm: máy chủ đếm lượt theo một mã ngẫu nhiên của trình duyệt (hoặc mã Premium đã băm) và địa chỉ mạng, giữ tối đa tám ngày rồi xóa.",
-            "Question and marking limits: the server counts uses by a random browser id (or a hashed Premium key) and network address, kept for at most eight days and then deleted.")}</li>
+            "Giới hạn lượt hỏi và lượt chấm: máy chủ đếm lượt theo một mã ngẫu nhiên của trình duyệt (hoặc mã gói đã băm) và địa chỉ mạng, giữ tối đa tám ngày rồi xóa.",
+            "Question and marking limits: the server counts uses by a random browser id (or a hashed plan key) and network address, kept for at most eight days and then deleted.")}</li>
           <li>{t(lang,
             "Báo cáo tuần cho phụ huynh: báo cáo nằm trong phần sau dấu # của đường link, trình duyệt không gửi phần này lên máy chủ. Ai có link đều đọc được.",
             "Weekly parent report: the report sits in the part of the link after #, which browsers never send to the server. Anyone with the link can read it.")}</li>
@@ -348,11 +350,22 @@ export function PolicyPage({ onReload = () => window.location.reload() }: { onRe
             "Luyện chung (/luyen): lựa chọn đáp án được sao lưu kèm một mã thiết bị ngẫu nhiên, không kèm tên hay email. Bạn tắt được việc này ở mục Dữ liệu của tôi phía trên.",
             "Shared drill (/luyen): your answer choices are backed up with a random device id, with no name or email. You can turn this off under My data above.")}</li>
           <li>{t(lang,
-            "Khi mua Premium, máy chủ lưu email, gói, số tiền, mã đơn và mã giao dịch. Trình duyệt giữ một cookie riêng cho từng đơn trong 48 giờ để bạn lấy mã sau khi thanh toán. Hãy chép mã trước khi xóa dữ liệu trang. Máy chủ kiểm tra mã khi bạn dùng quyền Premium. MoMo, ngân hàng hoặc mạng blockchain (USDT/USDC cho người mua ngoài Việt Nam) xử lý thanh toán theo điều khoản của họ.",
-            "When you buy Premium, the server stores your email, plan, amount, order ID and transaction ID. A separate browser cookie for each order lets you retrieve the key for 48 hours after creating the order. Copy the key before clearing site data. The server checks your key when you use Premium. MoMo, your bank or a blockchain network (USDT/USDC for buyers outside Vietnam) processes payment under its own terms.")}</li>
+            "Khi mua gói trả phí, máy chủ lưu email, gói, số tiền, mã đơn và mã giao dịch. Trình duyệt giữ một cookie riêng cho từng đơn trong 48 giờ để bạn lấy mã sau khi thanh toán. Hãy chép mã trước khi xóa dữ liệu trang. Máy chủ kiểm tra mã khi bạn dùng quyền của gói. MoMo, ngân hàng hoặc mạng blockchain (USDT/USDC cho người mua ngoài Việt Nam) xử lý thanh toán theo điều khoản của họ.",
+            "When you buy a paid plan, the server stores your email, plan, amount, order ID and transaction ID. A separate browser cookie for each order lets you retrieve the key for 48 hours after creating the order. Copy the key before clearing site data. The server checks your key when you use your plan. MoMo, your bank or a blockchain network (USDT/USDC for buyers outside Vietnam) processes payment under its own terms.")}</li>
           <li id="p-news">{t(lang,
-            "Nhận tin qua email: chỉ khi bạn tự đánh dấu ô đồng ý ở ô đăng ký nhận tin, máy chủ mới lưu email, vai trò (phụ huynh, giáo viên hoặc người học từ 18 tuổi), trang bạn đăng ký, thời điểm và phiên bản lời đồng ý. Học sinh dưới 18 tuổi nhờ bố mẹ đăng ký bằng email của bố mẹ. Email chỉ dùng để Bàn Toán gửi tin của chính mình, không bán hay chia sẻ cho ai. Mỗi thư có link hủy; sau khi hủy, Bàn Toán ngừng gửi ngay. Muốn xóa hẳn email khỏi danh sách, hãy liên hệ theo mục 8.",
-            "Email news: only when you tick the consent box in the signup form does the server store your email, role (parent, teacher or learner aged 18 or over), the page you signed up on, and the time and version of your consent. Students under 18 ask a parent to sign up with the parent's email. Your email is used only for Bàn Toán's own news and is never sold or shared. Every email has an unsubscribe link, and Bàn Toán stops sending as soon as you use it. To have your email removed from the list entirely, use the contact in section 8.")}</li>
+            "Nhận tin qua email: chỉ khi bạn tự đánh dấu ô đồng ý ở ô đăng ký nhận tin, máy chủ mới lưu email, vai trò (phụ huynh, giáo viên hoặc người học từ 18 tuổi), trang bạn đăng ký, thời điểm và phiên bản lời đồng ý. Bàn Toán gửi một thư xác nhận và chỉ gửi tin sau khi bạn bấm Xác nhận trong thư đó; thư đi qua dịch vụ gửi email Resend, nơi xử lý địa chỉ email và nội dung thư để chuyển đi. Học sinh dưới 18 tuổi nhờ bố mẹ đăng ký bằng email của bố mẹ. Email chỉ dùng để Bàn Toán gửi tin của chính mình, không bán hay chia sẻ cho ai. Mỗi thư có link hủy; sau khi hủy, Bàn Toán ngừng gửi ngay. Muốn xóa hẳn email khỏi danh sách, hãy liên hệ theo mục 8.",
+            "Email news: only when you tick the consent box in the signup form does the server store your email, role (parent, teacher or learner aged 18 or over), the page you signed up on, and the time and version of your consent. Bàn Toán sends one confirmation email and sends news only after you press Confirm in it; emails go through the Resend email service, which handles your address and the message to deliver it. Students under 18 ask a parent to sign up with the parent's email. Your email is used only for Bàn Toán's own news and is never sold or shared. Every email has an unsubscribe link, and Bàn Toán stops sending as soon as you use it. To have your email removed from the list entirely, use the contact in section 8.")}</li>
+          <li id="p-account">{t(lang,
+            "Tài khoản (không bắt buộc, /tai-khoan): đăng nhập bằng email qua Supabase Auth. Supabase lưu email và lúc đăng nhập; máy chủ Bàn Toán lưu vai trò bạn chọn (học sinh, phụ huynh, giáo viên), gói đã gắn vào tài khoản kèm thời hạn, và nếu là giáo viên thì tên lớp và id tài khoản của học sinh đã vào lớp. Không lưu tên, ngày sinh hay điểm của học sinh. Người dưới 16 tuổi chỉ tạo tài khoản khi cha mẹ hoặc người giám hộ đồng ý. Nút «Xóa dữ liệu tài khoản» ở trang Tài khoản xóa vai trò, lớp và liên kết gói; muốn xóa cả email ở Supabase thì liên hệ mục 8.",
+            "Account (optional, /tai-khoan): sign-in by email through Supabase Auth. Supabase stores your email and sign-in times; the Bàn Toán server stores the role you pick (student, parent, teacher), the plans linked to the account with their dates, and for teachers the class names and the account ids of students who joined. No student names, birth dates or scores are stored. People under 16 create an account only with a parent's or guardian's agreement. The “Delete account data” button on the Account page removes the role, classes and plan links; to delete the email at Supabase too, use section 8.")}</li>
+          <li id="p-usage">{t(lang,
+            "Đếm lượt dùng ẩn danh: để biết tính năng nào được dùng và nên định giá các gói thế nào, trình duyệt gửi tới máy chủ Bàn Toán loại việc (mở trang nào, dùng thi thử, trợ lý, chấm bài hay Lớp học), gói và kỳ bạn xem hay bấm mua, cách trả bạn chọn, và câu trả lời nếu bạn tự chọn mức giá sẵn sàng trả. Kèm một mã ngẫu nhiên của tab, mất khi đóng tab. Không gửi tên, email, địa chỉ mạng, điểm, đáp án, chữ bạn gõ hay mã gói. Số liệu giữ tối đa 365 ngày, không bán hay chia sẻ cho ai. Trình duyệt bật Do Not Track hoặc Global Privacy Control thì không gửi gì.",
+            "Anonymous usage counts: to learn which features are used and how to price the plans, your browser sends the Bàn Toán server the kind of action (which page you open, whether you use mock exams, the tutor, marking or the Classroom), the plan and term you view or pick, the payment method you choose, and your answer if you choose a price you would pay. A random tab id comes with it and is lost when the tab closes. No name, email, network address, scores, answers, typed text or plan key is sent. The counts are kept for at most 365 days and are never sold or shared. Nothing is sent when the browser has Do Not Track or Global Privacy Control on.")}
+            {" "}<UsageSwitch /></li>
+          <li id="p-learn">{t(lang,
+            "Góp kết quả học ẩn danh (mặc định tắt): chỉ khi bạn tự bật ở đây hoặc ở bản đồ kiến thức, mỗi lần trả lời một câu luyện chấm tự động, trình duyệt gửi tới máy chủ Bàn Toán mã kỹ năng, mã câu, đúng hay sai, chế độ luyện, mức thành thạo sau câu đó, số ngày từ lần làm trước của câu và đây là lần thứ mấy làm kỹ năng, kèm một mã ngẫu nhiên của máy này. Mã đó không gắn với tài khoản, tên, email hay địa chỉ mạng; không gửi lớp, đáp án đã nhập hay chữ bạn gõ. Bàn Toán chỉ dùng số liệu này để đo việc học có tiến bộ thật không (tỉ lệ đúng trước và sau, nhớ được sau bao nhiêu ngày, mất bao lâu để vững) và sửa bài cho tốt hơn; không bán hay chia sẻ cho ai. Giữ tối đa 365 ngày. Nút «Xóa kết quả đã gửi» xóa ngay mọi dòng của mã máy này. Người dưới 16 tuổi chỉ bật khi cha mẹ hoặc người giám hộ đồng ý. Trình duyệt bật Do Not Track hoặc Global Privacy Control thì không gửi gì.",
+            "Share anonymous learning results (off by default): only if you turn it on here or on the knowledge map, each time you answer an auto-marked exercise your browser sends the Bàn Toán server the skill id, exercise id, right or wrong, the practice mode, your mastery after that answer, the days since your last try of that exercise and how many times you have practised the skill, with a random id for this device. That id is not linked to an account, name, email or network address; no grade, typed answer or text is sent. Bàn Toán uses these numbers only to measure whether learning really improves (accuracy before and after, what is remembered after how many days, how long mastery takes) and to improve the lessons; they are never sold or shared. They are kept for at most 365 days. The “Delete the results already sent” button removes every row for this device's id at once. People under 16 turn it on only with a parent's or guardian's agreement. Nothing is sent when the browser has Do Not Track or Global Privacy Control on.")}
+            <ShareToggle compact={false} /></li>
           <li>{t(lang,
             "Nhạc học: chỉ phát tệp được lưu trên chính máy chủ Bàn Toán, không tải dịch vụ video bên ngoài.",
             "Study music: only files hosted on the Bàn Toán server are played; no outside video service is loaded.")}</li>
@@ -362,21 +375,21 @@ export function PolicyPage({ onReload = () => window.location.reload() }: { onRe
       <section className="policy" aria-labelledby="p-kids">
         <h2 id="p-kids">{t(lang, "4. Học sinh dưới 16 tuổi", "4. Students under 16")}</h2>
         <p>{t(lang,
-          "Học sinh dưới 16 tuổi cần cha mẹ hoặc người giám hộ đồng ý trước khi mua Premium hoặc tham gia chương trình giới thiệu.",
-          "Students under 16 need a parent or guardian's consent before buying Premium or joining the referral programme.")}</p>
+          "Người dưới 16 tuổi không tự mua gói trả phí: cha mẹ hoặc người giám hộ mua giúp. Người từ 16 đến dưới 18 tuổi cần cha mẹ hoặc người giám hộ đồng ý, và không trả bằng tiền mã hóa. Chương trình giới thiệu chỉ dành cho người từ 18 tuổi.",
+          "People under 16 cannot buy a paid plan themselves: a parent or guardian buys it for them. Buyers aged 16 or 17 need the agreement of a parent or guardian and cannot pay with crypto. The referral programme is only for people aged 18 or older.")}</p>
         <p>{t(lang,
           `Nếu trẻ đã mua mà cha mẹ không biết, cha mẹ được hoàn đủ 100% trong ${PARENT_REFUND_DAYS} ngày kể từ lúc thanh toán, không tính vào giới hạn một lần ở mục 4.`,
-          `If a child bought Premium without a parent knowing, the parent gets a full refund within ${PARENT_REFUND_DAYS} days of payment, separate from the one-refund limit in section 4.`)}</p>
+          `If a child bought a paid plan without a parent knowing, the parent gets a full refund within ${PARENT_REFUND_DAYS} days of payment, separate from the one-refund limit in section 4.`)}</p>
         <p>{t(lang,
           `Cha mẹ có thể yêu cầu xem hoặc xóa bản ghi đơn của con, kèm mã đơn hoặc email đã dùng khi mua. Bàn Toán trả lời trong ${REPLY_WORKING_DAYS} ngày làm việc và xóa trong 7 ngày, trừ phần luật kế toán buộc phải lưu.`,
           `Parents can ask to see or delete their child's order record, giving the order id or the email used at checkout. We reply within ${REPLY_WORKING_DAYS} working days and delete within 7 days, except records accounting law requires us to keep.`)}</p>
       </section>
 
       <section className="policy" aria-labelledby="p-buy">
-        <h2 id="p-buy">{t(lang, "5. Premium và hoàn tiền", "5. Premium and refunds")}</h2>
+        <h2 id="p-buy">{t(lang, "5. Gói trả phí và hoàn tiền", "5. Paid plans and refunds")}</h2>
         <p>{t(lang,
-          "Premium mua một lần theo kỳ 30 hoặc 365 ngày, không tự gia hạn. Quyền gắn với mã Premium, nhập được trên máy khác ở trang Nâng cấp.",
-          "Premium is bought once for 30 or 365 days and never renews automatically. It is tied to the Premium key, which can be entered on another device on the Upgrade page.")}</p>
+          "Gói trả phí mua một lần theo kỳ 30 hoặc 365 ngày, không tự gia hạn. Quyền gắn với mã gói, nhập được trên máy khác ở trang Nâng cấp.",
+          "Paid plans are bought once for 30 or 365 days and never renews automatically. It is tied to the plan key, which can be entered on another device on the Upgrade page.")}</p>
 
         <h3>{t(lang, "Khi nào được hoàn", "When you can get a refund")}</h3>
         <ul>
@@ -387,14 +400,14 @@ export function PolicyPage({ onReload = () => window.location.reload() }: { onRe
             `Gói 365 ngày, sau ${REFUND_DAYS} ngày đầu: hoàn phần tháng chưa dùng, tính theo số tháng tròn còn lại nhân 1/12 giá gói. Ví dụ: mua 399.000đ, xin hoàn khi còn 8 tháng tròn → hoàn 266.000đ.`,
             `365-day plan after the first ${REFUND_DAYS} days: a refund for the unused whole months, at 1/12 of the price per month. Example: 399,000 VND with 8 whole months left returns 266,000 VND.`)}</li>
           <li>{t(lang,
-            "Tiền đến sau khi đơn hết hạn 15 phút: nếu hệ thống đã nhận tiền, bạn vẫn được cấp Premium. Nếu sau 24 giờ vẫn chưa thấy, hãy liên hệ kèm mã đơn và chọn nhận Premium hoặc hoàn tiền.",
-            "Payment that arrived after the 15-minute order window: Premium is still issued once the money is received. If nothing appears within 24 hours, contact us with the order id and choose Premium or a refund.")}</li>
+            "Tiền đến sau khi đơn hết hạn 15 phút: nếu hệ thống đã nhận tiền, bạn vẫn được cấp quyền của gói. Nếu sau 24 giờ vẫn chưa thấy, hãy liên hệ kèm mã đơn và chọn nhận gói hoặc hoàn tiền.",
+            "Payment that arrived after the 15-minute order window: the plan is still issued once the money is received. If nothing appears within 24 hours, contact us with the order id and choose the plan or a refund.")}</li>
           <li>{t(lang,
             "Bị trừ tiền hai lần cho cùng một đơn: lần thừa được hoàn đủ, không tính vào giới hạn một lần.",
             "Charged twice for one order: the extra payment is refunded in full and does not count as your one refund.")}</li>
           <li>{t(lang,
-            "Lỗi từ phía Bàn Toán (trừ tiền mà không cấp quyền, Premium không hoạt động): luôn hoàn đủ, không phụ thuộc thời hạn.",
-            "Any fault on our side (charged without Premium, Premium not working): always a full refund, with no time limit.")}</li>
+            "Lỗi từ phía Bàn Toán (trừ tiền mà không cấp quyền, gói không hoạt động): luôn hoàn đủ, không phụ thuộc thời hạn.",
+            "Any fault on our side (charged without the plan, the plan not working): always a full refund, with no time limit.")}</li>
         </ul>
 
         <h3>{t(lang, "Cách xin hoàn", "How to ask")}</h3>
@@ -440,13 +453,13 @@ export function PolicyPage({ onReload = () => window.location.reload() }: { onRe
           <li>{t(lang,
             "Tiền mã hóa gửi sai mạng, sai loại token, sai địa chỉ ví hay sai số lượng: khoản đó có thể không lấy lại được, và Bàn Toán không chịu trách nhiệm. Phần đã về ví Bàn Toán được hoàn trừ phí mạng.",
             "Crypto sent on the wrong network, token, address or amount may be unrecoverable, and Bàn Toán cannot take responsibility for it. Anything that reaches our wallet is returned minus network fees.")}</li>
-          <li>{t(lang, "Giao dịch bị ngân hàng hoặc MoMo đánh dấu gian lận, hoặc mã Premium bị chia sẻ công khai.", "Payments flagged as fraud by the bank or MoMo, or a Premium key shared publicly.")}</li>
+          <li>{t(lang, "Giao dịch bị ngân hàng hoặc MoMo đánh dấu gian lận, hoặc mã gói bị chia sẻ công khai.", "Payments flagged as fraud by the bank or MoMo, or a plan key shared publicly.")}</li>
         </ul>
 
         <h3>{t(lang, "Sau khi hoàn tiền", "After a refund")}</h3>
         <p>{t(lang,
-          "Mã Premium ngừng hoạt động trên mọi máy. Tiến độ, điểm các đề đã làm và ghi chú vẫn nằm trên máy của bạn. Hoa hồng giới thiệu chưa chi của đơn bị hủy. Bản ghi đơn được giữ để đối soát kế toán; bạn có thể yêu cầu xóa, trừ phần luật buộc phải lưu. Bạn có thể mua lại Premium bất cứ lúc nào.",
-          "The Premium key stops working on every device. Progress, scores and notes stay on your device. An unpaid referral commission for the order is cancelled. The order record is kept for accounting; you can ask us to delete it except where the law requires us to keep it. You can buy Premium again at any time.")}</p>
+          "Mã gói ngừng hoạt động trên mọi máy. Tiến độ, điểm các đề đã làm và ghi chú vẫn nằm trên máy của bạn. Hoa hồng giới thiệu chưa chi của đơn bị hủy. Bản ghi đơn được giữ để đối soát kế toán; bạn có thể yêu cầu xóa, trừ phần luật buộc phải lưu. Bạn có thể mua lại gói bất cứ lúc nào.",
+          "The plan key stops working on every device. Progress, scores and notes stay on your device. An unpaid referral commission for the order is cancelled. The order record is kept for accounting; you can ask us to delete it except where the law requires us to keep it. You can buy a plan again at any time.")}</p>
       </section>
 
       <section className="policy" aria-labelledby="p-use">
@@ -467,8 +480,8 @@ export function PolicyPage({ onReload = () => window.location.reload() }: { onRe
       <section className="policy" aria-labelledby="p-rights">
         <h2 id="p-rights">{t(lang, "7. Quyền của bạn với dữ liệu cá nhân", "7. Your rights over personal data")}</h2>
         <p>{t(lang,
-          "Bàn Toán xử lý dữ liệu cá nhân theo Luật Bảo vệ dữ liệu cá nhân (Luật số 91/2025/QH15, hiệu lực từ 01/01/2026) và Nghị định 356/2025/NĐ-CP. Bàn Toán chỉ thu những gì cần cho việc bạn đang làm: câu hỏi khi bạn hỏi trợ lý, email khi bạn mua Premium. Bàn Toán không bán dữ liệu, không dùng để quảng cáo và không tự bật sẵn sự đồng ý thay bạn.",
-          "Bàn Toán handles personal data under Vietnam's Personal Data Protection Law (Law 91/2025/QH15, in force from 1 January 2026) and Decree 356/2025/ND-CP. We only collect what the task in front of you needs: your question when you ask the tutor, your email when you buy Premium. We do not sell data, use it for advertising, or pre-tick consent for you.")}</p>
+          "Bàn Toán xử lý dữ liệu cá nhân theo Luật Bảo vệ dữ liệu cá nhân (Luật số 91/2025/QH15, hiệu lực từ 01/01/2026) và Nghị định 356/2025/NĐ-CP. Các loại dữ liệu, mục đích xử lý và tùy chọn chia sẻ được mô tả ở mục 1 đến 3. Bàn Toán không bán dữ liệu hay dùng để quảng cáo.",
+          "Bàn Toán handles personal data under Vietnam's Personal Data Protection Law (Law 91/2025/QH15, in force from 1 January 2026) and Decree 356/2025/ND-CP. The types of data, their purposes and sharing options are described in sections 1 to 3. We do not sell data or use it for advertising.")}</p>
         <h3>{t(lang, "Bạn có quyền", "You have the right to")}</h3>
         <ul>
           <li>{t(lang, "Được biết Bàn Toán xử lý dữ liệu nào của bạn, để làm gì và gửi cho ai (mục 1 đến 3 ở trên).", "Know what data of yours we process, why, and who receives it (sections 1 to 3 above).")}</li>
@@ -478,8 +491,8 @@ export function PolicyPage({ onReload = () => window.location.reload() }: { onRe
         </ul>
         <h3>{t(lang, "Cách thực hiện và thời hạn", "How to ask, and how long it takes")}</h3>
         <p>{t(lang,
-          "Dữ liệu trên máy: bạn tự xem, tải về và xóa ở mục 2, ngay lập tức. Dữ liệu ở máy chủ (đơn Premium, bản sao lưu Đề luyện chung): gửi email theo mục 8, kèm mã đơn hoặc email mua hàng, hoặc mã thiết bị trong bản sao lưu. Bàn Toán xác nhận đã nhận yêu cầu trong 2 ngày làm việc, rồi thực hiện: xem, sửa hoặc cung cấp bản sao trong 10 ngày; rút đồng ý, hạn chế hoặc phản đối trong 15 ngày; xóa trong 20 ngày. Phần luật kế toán buộc phải lưu sẽ được giữ đến hết thời hạn luật định.",
-          "Data on your device: you can see, download and delete it yourself in section 2, right away. Data on our server (Premium orders, shared-drill backups): email us as in section 8 with your order id or checkout email, or the device id in your backup. We confirm receipt within 2 working days, then act: viewing, correcting or sending a copy within 10 days; withdrawing consent, restricting or objecting within 15 days; deleting within 20 days. Records that accounting law requires us to keep are held until that period ends.")}</p>
+          "Dữ liệu trên máy: bạn tự xem, tải về và xóa ở mục 2, ngay lập tức. Dữ liệu ở máy chủ (ví dụ: đơn mua gói trả phí, tài khoản, bản sao lưu Đề luyện chung): gửi email theo mục 8, kèm mã đơn hoặc email mua hàng, hoặc mã thiết bị trong bản sao lưu. Bàn Toán xác nhận đã nhận yêu cầu trong 2 ngày làm việc, rồi thực hiện: xem, sửa hoặc cung cấp bản sao trong 10 ngày; rút đồng ý, hạn chế hoặc phản đối trong 15 ngày; xóa trong 20 ngày. Phần luật kế toán buộc phải lưu sẽ được giữ đến hết thời hạn luật định.",
+          "Data on your device: you can see, download and delete it yourself in section 2, right away. Data on our server (e.g. paid plan orders, accounts, shared-drill backups): email us as in section 8 with your order id or checkout email, or the device id in your backup. We confirm receipt within 2 working days, then act: viewing, correcting or sending a copy within 10 days; withdrawing consent, restricting or objecting within 15 days; deleting within 20 days. Records that accounting law requires us to keep are held until that period ends.")}</p>
         <h3>{t(lang, "Trẻ em", "Children")}</h3>
         <p>{t(lang,
           "Với trẻ từ đủ 7 tuổi, việc xử lý dữ liệu cá nhân cần sự đồng ý của cả trẻ và cha mẹ hoặc người giám hộ. Cha mẹ hoặc người giám hộ thực hiện các quyền trên thay cho con. Bàn Toán không yêu cầu trẻ nhập tên, ngày sinh hay ảnh chân dung để học.",
@@ -488,7 +501,7 @@ export function PolicyPage({ onReload = () => window.location.reload() }: { onRe
         <p>{t(lang,
           `Câu hỏi gửi trợ lý được chuyển cho nhà cung cấp AI ở nước ngoài (${AI_PROVIDERS}). Máy chủ và cơ sở dữ liệu của Bàn Toán có thể đặt ở ngoài Việt Nam. Dữ liệu đi qua kết nối mã hóa (HTTPS). Nếu xảy ra sự cố làm lộ dữ liệu cá nhân, Bàn Toán sẽ thông báo cho cơ quan có thẩm quyền và cho người bị ảnh hưởng theo quy định.`,
           `Questions to the tutor go to AI providers outside Vietnam (${AI_PROVIDERS}). Bàn Toán's servers and database may be located outside Vietnam. Data travels over encrypted connections (HTTPS). If an incident exposes personal data, we will notify the authorities and the people affected as the law requires.`)}</p>
-        <p className="policy-updated">{t(lang, "Cập nhật lần cuối: 25/12/2026.", "Last updated: 25 December 2026.")}</p>
+        <p className="policy-updated">{t(lang, "Cập nhật lần cuối: 29/12/2026.", "Last updated: 29 December 2026.")}</p>
       </section>
 
       <section className="policy" aria-labelledby="p-contact">
@@ -497,5 +510,17 @@ export function PolicyPage({ onReload = () => window.location.reload() }: { onRe
         <p><A href="/nang-cap">{t(lang, "Về trang Nâng cấp", "Back to Upgrade")}</A></p>
       </section>
     </PageFrame>
+  );
+}
+
+/** Tắt hoặc bật đếm lượt dùng ẩn danh trên máy này (src/lib/usage.ts). */
+function UsageSwitch() {
+  const lang = useLang();
+  const [off, setOff] = useState(() => usageOff());
+  return (
+    <label className="policy-switch">
+      <input type="checkbox" checked={!off} onChange={(event) => { setUsageOff(!event.target.checked); setOff(usageOff()); }} />
+      {" "}{t(lang, "Gửi số đếm ẩn danh từ máy này", "Send anonymous counts from this device")}
+    </label>
   );
 }

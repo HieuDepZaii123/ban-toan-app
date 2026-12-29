@@ -324,18 +324,18 @@ pub(super) static LOP08: Node = Object(&[
                     ("id", Text("hoc-may-8")),
                     ("title", Text("Dự đoán bằng đường thẳng")),
                     ("titleEn", Text("Predicting with a line")),
-                    ("summary", Text("Mô hình tuyến tính dự đoán theo quy tắc y = wx + b. Tăng x một đơn vị làm dự đoán thay đổi w đơn vị.")),
+                    ("summary", Text("Mô hình tuyến tính dự đoán theo quy tắc $y=wx+b$. Tăng $x$ một đơn vị làm dự đoán thay đổi $w$ đơn vị.")),
                     ("dataNote", Text("Thử trên mô phỏng với bộ số riêng. Đổi độ dốc rồi quan sát giao điểm với trục tung.")),
                     ("examples", List(&[
                         Object(&[
-                            ("prompt", Text("Với w = 2 và b = 3, giá trị dự đoán tại x = 4 là bao nhiêu?")),
+                            ("prompt", Text("Với $w=2$ và $b=3$, giá trị dự đoán tại $x=4$ là bao nhiêu?")),
                             ("steps", List(&[
                                 Object(&[
-                                    ("claim", Text("Phần phụ thuộc vào x là 2 × 4 = 8.")),
+                                    ("claim", Text("Phần phụ thuộc vào $x$ là $2\\cdot 4=8$.")),
                                     ("why", Text("Thay đầu vào bằng 4 rồi nhân với hệ số góc.")),
                                 ]),
                                 Object(&[
-                                    ("claim", Text("Ta tính được 2 × 4+(3) = 11.")),
+                                    ("claim", Text("Ta tính được $2\\cdot 4+3=11$.")),
                                     ("why", Text("Cộng hệ số tự do sau phép nhân.")),
                                 ]),
                             ])),
@@ -350,9 +350,9 @@ pub(super) static LOP08: Node = Object(&[
                     ])),
                     ("drills", List(&[
                         Object(&[
-                            ("prompt", Text("Với w = 3 và b = 1, giá trị dự đoán tại x = 4 là bao nhiêu?")),
+                            ("prompt", Text("Với $w=3$ và $b=1$, giá trị dự đoán tại $x=4$ là bao nhiêu?")),
                             ("answer", Text("Kết quả là 13.")),
-                            ("why", Text("Cộng hệ số tự do sau phép nhân. Ta tính được 3 × 4+(1) = 13.")),
+                            ("why", Text("Cộng hệ số tự do sau phép nhân. Ta tính được $3\\cdot 4+1=13$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("3*4+(1)")),
@@ -369,9 +369,9 @@ pub(super) static LOP08: Node = Object(&[
                             ])),
                         ]),
                         Object(&[
-                            ("prompt", Text("Với w = 5 và b = -7, giá trị dự đoán tại x = 4 là bao nhiêu?")),
+                            ("prompt", Text("Với $w=5$ và $b=-7$, giá trị dự đoán tại $x=4$ là bao nhiêu?")),
                             ("answer", Text("Kết quả là 13.")),
-                            ("why", Text("Cộng hệ số tự do sau phép nhân. Ta tính được 5 × 4+(-7) = 13.")),
+                            ("why", Text("Cộng hệ số tự do sau phép nhân. Ta tính được $5\\cdot 4+(-7)=13$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("5*4+(-7)")),
@@ -388,9 +388,9 @@ pub(super) static LOP08: Node = Object(&[
                             ])),
                         ]),
                         Object(&[
-                            ("prompt", Text("Với w = -2 và b = 12, giá trị dự đoán tại x = 4 là bao nhiêu?")),
+                            ("prompt", Text("Với $w=-2$ và $b=12$, giá trị dự đoán tại $x=4$ là bao nhiêu?")),
                             ("answer", Text("Kết quả là 4.")),
-                            ("why", Text("Cộng hệ số tự do sau phép nhân. Ta tính được -2 × 4+(12) = 4.")),
+                            ("why", Text("Cộng hệ số tự do sau phép nhân. Ta tính được $-2\\cdot 4+12=4$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("-2*4+(12)")),
@@ -412,18 +412,18 @@ pub(super) static LOP08: Node = Object(&[
                     ("id", Text("hoc-may-tiep-8")),
                     ("title", Text("Khi nào nơ-ron bật?")),
                     ("titleEn", Text("When does a neuron activate?")),
-                    ("summary", Text("Hàm ReLU giữ nguyên số dương và đưa các giá trị còn lại về 0. Với đầu vào x − 1, đồ thị nằm ngang bên trái mốc 1 rồi đi lên.")),
-                    ("dataNote", Text("Thử trên mô phỏng với bộ số riêng. Theo dõi riêng nhánh x − 1 khi kéo x qua 1. So sánh với tổng hai nhánh.")),
+                    ("summary", Text("Hàm ReLU giữ nguyên số dương và đưa các giá trị còn lại về 0. Với đầu vào $x-1$, đồ thị nằm ngang bên trái mốc 1 rồi đi lên.")),
+                    ("dataNote", Text("Thử trên mô phỏng với bộ số riêng. Theo dõi riêng nhánh $x-1$ khi kéo $x$ qua 1. So sánh với tổng hai nhánh.")),
                     ("examples", List(&[
                         Object(&[
-                            ("prompt", Text("Tính ReLU(x − 1) khi x = -2.")),
+                            ("prompt", Text("Tính $\\text{ReLU}(x-1)$ khi $x=-2$.")),
                             ("steps", List(&[
                                 Object(&[
-                                    ("claim", Text("Đầu vào của ReLU là −2 − 1 = −3.")),
+                                    ("claim", Text("Đầu vào của ReLU là $-2-1=-3$.")),
                                     ("why", Text("Trừ 1 trước, sau đó so sánh với 0.")),
                                 ]),
                                 Object(&[
-                                    ("claim", Text("Ta tính được max(0, -2 − 1) = 0.")),
+                                    ("claim", Text("Ta tính được $\\max(0;-2-1)=0$.")),
                                     ("why", Text("Chọn số lớn hơn giữa 0 và hiệu vừa tính, hoặc 0 khi hai số bằng nhau.")),
                                 ]),
                             ])),
@@ -438,9 +438,9 @@ pub(super) static LOP08: Node = Object(&[
                     ])),
                     ("drills", List(&[
                         Object(&[
-                            ("prompt", Text("Tính ReLU(x − 1) khi x = 3.")),
+                            ("prompt", Text("Tính $\\text{ReLU}(x-1)$ khi $x=3$.")),
                             ("answer", Text("Kết quả là 2.")),
-                            ("why", Text("Chọn số lớn hơn giữa 0 và hiệu vừa tính, hoặc 0 khi hai số bằng nhau. Ta tính được max(0, 3 − 1) = 2.")),
+                            ("why", Text("Chọn số lớn hơn giữa 0 và hiệu vừa tính, hoặc 0 khi hai số bằng nhau. Ta tính được $\\max(0;3-1)=2$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("Max(0,3-1)")),
@@ -457,9 +457,9 @@ pub(super) static LOP08: Node = Object(&[
                             ])),
                         ]),
                         Object(&[
-                            ("prompt", Text("Tính ReLU(x − 1) khi x = 1.")),
+                            ("prompt", Text("Tính $\\text{ReLU}(x-1)$ khi $x=1$.")),
                             ("answer", Text("Kết quả là 0.")),
-                            ("why", Text("Chọn số lớn hơn giữa 0 và hiệu vừa tính, hoặc 0 khi hai số bằng nhau. Ta tính được max(0, 1 − 1) = 0.")),
+                            ("why", Text("Chọn số lớn hơn giữa 0 và hiệu vừa tính, hoặc 0 khi hai số bằng nhau. Ta tính được $\\max(0;1-1)=0$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("Max(0,1-1)")),
@@ -476,9 +476,9 @@ pub(super) static LOP08: Node = Object(&[
                             ])),
                         ]),
                         Object(&[
-                            ("prompt", Text("Tính ReLU(x − 1) khi x = 9.")),
+                            ("prompt", Text("Tính $\\text{ReLU}(x-1)$ khi $x=9$.")),
                             ("answer", Text("Kết quả là 8.")),
-                            ("why", Text("Chọn số lớn hơn giữa 0 và hiệu vừa tính, hoặc 0 khi hai số bằng nhau. Ta tính được max(0, 9 − 1) = 8.")),
+                            ("why", Text("Chọn số lớn hơn giữa 0 và hiệu vừa tính, hoặc 0 khi hai số bằng nhau. Ta tính được $\\max(0;9-1)=8$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("Max(0,9-1)")),
@@ -566,7 +566,7 @@ pub(super) static LOP08: Node = Object(&[
                                 ]),
                                 Object(&[
                                     ("claim", Text("Cạnh huyền bằng $\\sqrt{25}=5$.")),
-                                    ("why", Text("Độ dài là căn không âm của tổng vừa tính. Bộ $3, 4, 5$ là một tam giác vuông.")),
+                                    ("why", Text("Độ dài là căn không âm của tổng vừa tính. Bộ $3;\\ 4;\\ 5$ là một tam giác vuông.")),
                                 ]),
                             ])),
                             ("ket", Text("Cạnh huyền bằng $5$.")),
@@ -587,7 +587,7 @@ pub(super) static LOP08: Node = Object(&[
                             ("why", Text("Hai cạnh góc vuông bằng nhau. Tổng hai bình phương bằng $2$, căn không âm là $\\sqrt{2}$.")),
                         ]),
                         Object(&[
-                            ("prompt", Text("Kiểm tra bộ độ dài $6, 8, 10$ có phải tam giác vuông không.")),
+                            ("prompt", Text("Kiểm tra bộ độ dài $6;\\ 8;\\ 10$ có phải tam giác vuông không.")),
                             ("answer", Text("Có, vì $6^2+8^2=10^2$.")),
                             ("checks", List(&[Object(&[("expr", Text("6**2+8**2-10**2")), ("expect", Text("0"))])])),
                             ("why", Text("Đảo định lí Pythagore: nếu bình phương một cạnh bằng tổng bình phương hai cạnh kia thì tam giác vuông tại góc giữa hai cạnh đó.")),
@@ -778,7 +778,7 @@ pub(super) static LOP08: Node = Object(&[
                                     ("why", Text("Trừ phí cố định khỏi tổng tiền sẽ còn chi phí in. Chia phần này cho đơn giá dương để tìm số tờ.")),
                                 ]),
                                 Object(&[
-                                    ("claim", Text("Ta tính được $(90-30)\\div 3=20$.")),
+                                    ("claim", Text("Ta tính được $(90-30):3=20$.")),
                                     ("why", Text("Trừ phí thiết kế rồi chia cho giá in mỗi tờ.")),
                                 ]),
                             ])),
@@ -795,7 +795,7 @@ pub(super) static LOP08: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Tổng tiền là 60 nghìn đồng, gồm phí thiết kế 20 nghìn đồng và 2 nghìn đồng mỗi tờ. Đã in bao nhiêu tờ?")),
                             ("answer", Text("Kết quả là 20 tờ.")),
-                            ("why", Text("Trừ phí thiết kế rồi chia cho giá in mỗi tờ. Ta tính được $(60-20)\\div 2=20$.")),
+                            ("why", Text("Trừ phí thiết kế rồi chia cho giá in mỗi tờ. Ta tính được $(60-20):2=20$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("(60-20)/2")),
@@ -814,7 +814,7 @@ pub(super) static LOP08: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Tổng tiền là 145 nghìn đồng, gồm phí thiết kế 25 nghìn đồng và 4 nghìn đồng mỗi tờ. Đã in bao nhiêu tờ?")),
                             ("answer", Text("Kết quả là 30 tờ.")),
-                            ("why", Text("Trừ phí thiết kế rồi chia cho giá in mỗi tờ. Ta tính được $(145-25)\\div 4=30$.")),
+                            ("why", Text("Trừ phí thiết kế rồi chia cho giá in mỗi tờ. Ta tính được $(145-25):4=30$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("(145-25)/4")),
@@ -833,7 +833,7 @@ pub(super) static LOP08: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Tổng tiền là 255 nghìn đồng, gồm phí thiết kế 45 nghìn đồng và 6 nghìn đồng mỗi tờ. Đã in bao nhiêu tờ?")),
                             ("answer", Text("Kết quả là 35 tờ.")),
-                            ("why", Text("Trừ phí thiết kế rồi chia cho giá in mỗi tờ. Ta tính được $(255-45)\\div 6=35$.")),
+                            ("why", Text("Trừ phí thiết kế rồi chia cho giá in mỗi tờ. Ta tính được $(255-45):6=35$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("(255-45)/6")),
@@ -866,7 +866,7 @@ pub(super) static LOP08: Node = Object(&[
                                     ("why", Text("Khoản chênh lệch phí ban đầu được bù dần bằng phần tiết kiệm mỗi giờ.")),
                                 ]),
                                 Object(&[
-                                    ("claim", Text("Ta tính được $(40-10)\\div (15-10)=6$.")),
+                                    ("claim", Text("Ta tính được $(40-10):(15-10)=6$.")),
                                     ("why", Text("Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ.")),
                                 ]),
                             ])),
@@ -883,7 +883,7 @@ pub(super) static LOP08: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Gói A thu trước 30 nghìn đồng và gói B thu trước 10 nghìn đồng. Mỗi giờ B thu 12 nghìn đồng còn A thu 7 nghìn đồng. Sau mấy giờ hai gói có giá bằng nhau?")),
                             ("answer", Text("Kết quả là 4 giờ.")),
-                            ("why", Text("Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ. Ta tính được $(30-10)\\div (12-7)=4$.")),
+                            ("why", Text("Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ. Ta tính được $(30-10):(12-7)=4$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("(30-10)/(12-7)")),
@@ -902,7 +902,7 @@ pub(super) static LOP08: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Gói A thu trước 55 nghìn đồng và gói B thu trước 15 nghìn đồng. Mỗi giờ B thu 18 nghìn đồng còn A thu 10 nghìn đồng. Sau mấy giờ hai gói có giá bằng nhau?")),
                             ("answer", Text("Kết quả là 5 giờ.")),
-                            ("why", Text("Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ. Ta tính được $(55-15)\\div (18-10)=5$.")),
+                            ("why", Text("Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ. Ta tính được $(55-15):(18-10)=5$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("(55-15)/(18-10)")),
@@ -921,7 +921,7 @@ pub(super) static LOP08: Node = Object(&[
                         Object(&[
                             ("prompt", Text("Gói A thu trước 78 nghìn đồng và gói B thu trước 18 nghìn đồng. Mỗi giờ B thu 25 nghìn đồng còn A thu 19 nghìn đồng. Sau mấy giờ hai gói có giá bằng nhau?")),
                             ("answer", Text("Kết quả là 10 giờ.")),
-                            ("why", Text("Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ. Ta tính được $(78-18)\\div (25-19)=10$.")),
+                            ("why", Text("Chia phần phí ban đầu A cao hơn cho số tiền A tiết kiệm mỗi giờ. Ta tính được $(78-18):(25-19)=10$.")),
                             ("checks", List(&[
                                 Object(&[
                                     ("expr", Text("(78-18)/(25-19)")),

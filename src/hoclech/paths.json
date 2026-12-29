@@ -1,0 +1,952 @@
+{
+  "title": "Toán cho người học lệch",
+  "titleEn": "Maths for students strong in other subjects",
+  "lead": "Bạn giỏi Văn, Sử, Ngoại ngữ, nghệ thuật hay thể thao nhưng ngại Toán? Chọn môn bạn mạnh. Mỗi ý toán ở đây được giải thích bằng điều bạn đã làm tốt ở môn đó, kèm một ví dụ và một câu thử nhẹ.",
+  "leadEn": "Good at literature, history, languages, art or sport but wary of maths? Pick the subject you are strong in. Each idea here starts from something you already do well there, with one example and one gentle try.",
+  "gentle": [
+    "Mỗi lần chỉ một bài, khoảng 10 phút. Không cần học hết trong một buổi.",
+    "Đọc phần “Bạn đã giỏi” trước. Nếu thấy đúng là mình, phần toán chỉ là gọi tên lại điều đó.",
+    "Nói lời giải thành câu trước khi viết ký hiệu. Câu đúng thì ký hiệu sẽ đúng.",
+    "Làm sai câu thử là chuyện bình thường. Mở lời giải, đọc chậm, rồi hôm sau làm lại đúng câu đó."
+  ],
+  "gentleEn": [
+    "One idea at a time, about 10 minutes. No need to finish in one sitting.",
+    "Read “What you already do well” first. If it sounds like you, the maths only gives it a new name.",
+    "Say the solution as a sentence before writing symbols. A right sentence makes right symbols.",
+    "Missing the try question is normal. Open the solution, read slowly, and redo that same question tomorrow."
+  ],
+  "paths": [
+    {
+      "id": "van",
+      "subject": "Ngữ văn",
+      "subjectEn": "Literature",
+      "title": "Toán qua con mắt người mê Văn",
+      "titleEn": "Maths for literature lovers",
+      "blurb": "Phương trình là câu đố có một chỗ trống, đồ thị là cốt truyện, chứng minh là một bài nghị luận ngắn.",
+      "blurbEn": "An equation is a riddle with one blank, a graph is a plot line, a proof is a short argument essay.",
+      "opener": "Bạn đã quen đọc kỹ từng chữ, tìm ý chính và lập luận cho chặt. Đó cũng là ba việc chính khi làm toán. Mỗi ý toán dưới đây đi cùng một việc bạn vẫn làm tốt trong giờ Văn.",
+      "bridges": [
+        {
+          "id": "cau-do",
+          "title": "Phương trình là câu đố có chỗ trống",
+          "know": "Đọc truyện trinh thám, bạn gom manh mối để đoán ai là thủ phạm. Tác giả giấu tên nhưng để lại đủ dấu vết.",
+          "math": "Ẩn $x$ là nhân vật bị giấu tên, còn phương trình là manh mối. Giải phương trình là lần ngược từng bước cho tới khi $x$ lộ mặt.",
+          "example": {
+            "prompt": "Một số nhân đôi rồi cộng thêm 3 thì được 11. Số đó là bao nhiêu?",
+            "steps": [
+              "Viết manh mối thành câu toán: $2x + 3 = 11$.",
+              "Gỡ việc làm sau cùng trước: bớt 3 ở cả hai vế, còn $2x = 8$.",
+              "Gỡ việc nhân đôi: chia cả hai vế cho 2, được $x = 4$.",
+              "Đọc lại manh mối để soát: $2 \\cdot 4 + 3 = 11$, đúng."
+            ],
+            "result": "$x = 4$."
+          },
+          "practice": {
+            "prompt": "Một số bớt đi 5 rồi nhân với 3 thì được 21. Tìm số đó.",
+            "steps": [
+              "Câu toán: $3(x - 5) = 21$.",
+              "Gỡ phép nhân với 3: $x - 5 = 7$.",
+              "Gỡ phép bớt 5: $x = 12$."
+            ],
+            "answer": "$x = 12$."
+          },
+          "link": {
+            "href": "/kien-thuc/8",
+            "label": "Phương trình bậc nhất ở lớp 8"
+          },
+          "verify": [
+            {
+              "where": "cau-do: ví dụ",
+              "lhs": "2*4 + 3",
+              "rhs": "11"
+            },
+            {
+              "where": "cau-do: câu thử",
+              "lhs": "3*(12 - 5)",
+              "rhs": "21"
+            }
+          ]
+        },
+        {
+          "id": "cot-truyen",
+          "title": "Đồ thị là cốt truyện",
+          "know": "Một truyện ngắn có mở đầu, lúc căng nhất và kết thúc. Bạn vẽ được đường tâm trạng của nhân vật lên xuống ra sao.",
+          "math": "Hàm số ghép mỗi giá trị $x$ với đúng một giá trị $f(x)$, như mỗi chương truyện có một mức tâm trạng. Đồ thị là đường tâm trạng ấy vẽ trên giấy kẻ ô. Điểm thấp nhất hay cao nhất là cao trào của câu chuyện.",
+          "example": {
+            "prompt": "Tâm trạng của nhân vật ở chương $x$ được cho bởi $f(x) = x^2 - 4x + 3$. Ở chương nào nhân vật buồn nhất, và mức thấp nhất là bao nhiêu?",
+            "steps": [
+              "Tính thử vài chương: $f(0) = 3$, $f(1) = 0$, $f(2) = -1$, $f(3) = 0$, $f(4) = 3$.",
+              "Đường đi xuống rồi đi lên, cân đối hai bên chương 2, như một đoạn trầm rồi hồi phục.",
+              "Đỉnh của parabol nằm ở $x = -\\dfrac{b}{2a} = \\dfrac{4}{2} = 2$.",
+              "Giá trị thấp nhất là $f(2) = 4 - 8 + 3 = -1$."
+            ],
+            "result": "Chương 2, mức thấp nhất là $-1$."
+          },
+          "practice": {
+            "prompt": "Với $g(x) = -x^2 + 6x$, chương nào nhân vật vui nhất, và mức cao nhất là bao nhiêu?",
+            "steps": [
+              "Hệ số của $x^2$ là $-1$, số âm, nên đồ thị đi lên rồi đi xuống.",
+              "Đỉnh ở $x = -\\dfrac{6}{2 \\cdot (-1)} = 3$.",
+              "Mức cao nhất: $g(3) = -9 + 18 = 9$."
+            ],
+            "answer": "Chương 3, mức cao nhất là $9$."
+          },
+          "link": {
+            "href": "/t/quadratic",
+            "label": "Hàm số bậc hai"
+          },
+          "verify": [
+            {
+              "where": "cot-truyen: đỉnh f",
+              "lhs": "solve(diff(x**2 - 4*x + 3, x), x)[0]",
+              "rhs": "2"
+            },
+            {
+              "where": "cot-truyen: giá trị f(2)",
+              "lhs": "2**2 - 4*2 + 3",
+              "rhs": "-1"
+            },
+            {
+              "where": "cot-truyen: đỉnh g",
+              "lhs": "solve(diff(-x**2 + 6*x, x), x)[0]",
+              "rhs": "3"
+            },
+            {
+              "where": "cot-truyen: giá trị g(3)",
+              "lhs": "-(3**2) + 6*3",
+              "rhs": "9"
+            }
+          ]
+        },
+        {
+          "id": "nghi-luan",
+          "title": "Chứng minh là bài nghị luận",
+          "know": "Bài nghị luận cần luận điểm, luận cứ và kết luận. Một dẫn chứng hay chưa đủ thuyết phục, bạn phải lập luận cho mọi trường hợp.",
+          "math": "Chứng minh trong toán cũng vậy: nêu điều cần chứng minh, lấy những điều đã biết làm luận cứ, nối chúng bằng “nên”, “vì vậy”, rồi kết luận. Thử vài số mới chỉ là dẫn chứng, chưa phải lập luận.",
+          "example": {
+            "prompt": "Chứng minh rằng tổng của hai số lẻ bất kỳ là một số chẵn.",
+            "steps": [
+              "Luận cứ: số lẻ nào cũng viết được dạng $2a + 1$ với $a$ là số nguyên.",
+              "Gọi hai số lẻ là $2a + 1$ và $2b + 1$.",
+              "Cộng lại: $(2a + 1) + (2b + 1) = 2a + 2b + 2 = 2(a + b + 1)$.",
+              "Kết luận: tổng bằng 2 nhân với một số nguyên, nên là số chẵn."
+            ],
+            "result": "Điều cần chứng minh đúng với mọi cặp số lẻ, không chỉ với vài cặp đã thử."
+          },
+          "practice": {
+            "prompt": "Chứng minh rằng tích của hai số lẻ là một số lẻ.",
+            "steps": [
+              "Hai số lẻ: $2a + 1$ và $2b + 1$.",
+              "Nhân ra: $(2a + 1)(2b + 1) = 4ab + 2a + 2b + 1$.",
+              "Viết lại: $2(2ab + a + b) + 1$, có dạng $2k + 1$ với $k$ là số nguyên."
+            ],
+            "answer": "Tích có dạng $2k + 1$ nên là số lẻ."
+          },
+          "link": {
+            "href": "/tu-duy",
+            "label": "Tư duy và sáng tạo"
+          },
+          "verify": [
+            {
+              "where": "nghi-luan: tổng hai số lẻ",
+              "lhs": "expand((2*a + 1) + (2*b + 1))",
+              "rhs": "2*(a + b + 1)"
+            },
+            {
+              "where": "nghi-luan: tích hai số lẻ",
+              "lhs": "expand((2*a + 1)*(2*b + 1))",
+              "rhs": "2*(2*a*b + a + b) + 1"
+            }
+          ]
+        },
+        {
+          "id": "phan-vi-du",
+          "title": "Phản ví dụ là phản biện bằng dẫn chứng",
+          "know": "Khi ai đó nói “ai cũng thích mùa hè”, chỉ cần một người không thích là câu đó sai. Bạn đã phản biện như thế trong bài văn.",
+          "math": "Một câu toán mở đầu bằng “mọi” chỉ cần một phản ví dụ là đổ. Còn muốn khẳng định nó đúng thì phải chứng minh như một bài nghị luận.",
+          "example": {
+            "prompt": "Có người nói: mọi số nguyên tố đều là số lẻ. Câu này đúng hay sai?",
+            "steps": [
+              "Số nguyên tố là số lớn hơn 1 và chỉ chia hết cho 1 và chính nó.",
+              "Thử số nhỏ nhất: 2 chỉ chia hết cho 1 và 2, nên 2 là số nguyên tố.",
+              "Nhưng 2 là số chẵn."
+            ],
+            "result": "Câu đó sai, phản ví dụ là số 2."
+          },
+          "practice": {
+            "prompt": "Câu “với mọi số thực $x$, ta có $x^2 > x$” đúng hay sai?",
+            "steps": [
+              "Thử $x = 1$: $1^2 = 1$, không lớn hơn 1.",
+              "Thử thêm $x = \\dfrac{1}{2}$: $\\left(\\dfrac{1}{2}\\right)^2 = \\dfrac{1}{4}$, còn nhỏ hơn $\\dfrac{1}{2}$."
+            ],
+            "answer": "Sai. Một phản ví dụ là $x = 1$."
+          },
+          "link": {
+            "href": "/kien-thuc/6",
+            "label": "Số nguyên tố ở lớp 6"
+          },
+          "verify": [
+            {
+              "where": "phan-vi-du: 2 có đúng hai ước",
+              "lhs": "divisor_count(2)",
+              "rhs": "2"
+            },
+            {
+              "where": "phan-vi-du: x = 1",
+              "lhs": "1**2 - 1",
+              "rhs": "0"
+            },
+            {
+              "where": "phan-vi-du: x = 1/2",
+              "lhs": "Rational(1, 2)**2",
+              "rhs": "Rational(1, 4)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "su-dia",
+      "subject": "Lịch sử và Địa lí",
+      "subjectEn": "History and geography",
+      "title": "Toán cho người mê Sử và Địa",
+      "titleEn": "Maths for history and geography lovers",
+      "blurb": "Trục số là trục thời gian, tỉ lệ bản đồ là phân số, dân số tăng theo hàm mũ, lượng mưa là bảng thống kê.",
+      "blurbEn": "The number line is a timeline, a map scale is a fraction, population grows exponentially, rainfall is a statistics table.",
+      "opener": "Bạn nhớ mốc năm, đọc được bản đồ và so sánh số liệu giữa các vùng. Đó là toán đội lốt Sử và Địa. Mỗi bài dưới đây bắt đầu từ một việc bạn đã quen.",
+      "bridges": [
+        {
+          "id": "truc-thoi-gian",
+          "title": "Số âm trên trục thời gian",
+          "know": "Trên trục thời gian lịch sử, các năm trước Công nguyên nằm bên trái mốc Công nguyên, các năm sau Công nguyên nằm bên phải.",
+          "math": "Trục số giống hệt thế: số âm nằm bên trái số 0, số dương nằm bên phải. Khoảng cách giữa hai mốc là số lớn trừ số nhỏ, kể cả khi số nhỏ là số âm.",
+          "example": {
+            "prompt": "Một đêm ở Sa Pa nhiệt độ là $-2^\\circ\\text{C}$, trưa hôm sau lên $9^\\circ\\text{C}$. Nhiệt độ tăng bao nhiêu độ?",
+            "steps": [
+              "Đặt hai mốc lên trục số: $-2$ bên trái số 0, $9$ bên phải số 0.",
+              "Từ mốc âm lên 0 là 2 độ, từ 0 lên mốc dương là 9 độ.",
+              "Cộng lại, hoặc tính thẳng: $9 - (-2) = 9 + 2 = 11$."
+            ],
+            "result": "Tăng $11^\\circ\\text{C}$."
+          },
+          "practice": {
+            "prompt": "Đáy một hang động ở độ cao $-35$ m so với mặt nước biển, còn đỉnh núi gần đó cao $120$ m. Hai nơi chênh nhau bao nhiêu mét?",
+            "steps": [
+              "Chênh lệch là số lớn trừ số nhỏ: $120 - (-35)$.",
+              "Trừ một số âm là cộng số đối của nó: $120 + 35 = 155$."
+            ],
+            "answer": "$155$ m."
+          },
+          "link": {
+            "href": "/kien-thuc/6",
+            "label": "Số nguyên ở lớp 6"
+          },
+          "verify": [
+            {
+              "where": "truc-thoi-gian: nhiệt độ",
+              "lhs": "9 - (-2)",
+              "rhs": "11"
+            },
+            {
+              "where": "truc-thoi-gian: hang động",
+              "lhs": "120 - (-35)",
+              "rhs": "155"
+            },
+            {
+              "where": "truc-thoi-gian: không có năm 0",
+              "lhs": "938 + 111 - 1",
+              "rhs": "1048"
+            }
+          ],
+          "aside": "Chuyện bên lề cho người mê Sử: lịch không có năm 0. Vì vậy từ năm 111 trước Công nguyên đến năm 938 (trận Bạch Đằng của Ngô Quyền) là $938 + 111 - 1 = 1048$ năm, ít hơn phép trừ trên trục số đúng 1 năm."
+        },
+        {
+          "id": "ti-le-ban-do",
+          "title": "Tỉ lệ bản đồ là phân số",
+          "know": "Bạn đã gặp dòng chữ nhỏ ở góc bản đồ, chẳng hạn tỉ lệ $1:1\\,000\\,000$.",
+          "math": "Tỉ lệ $1:1\\,000\\,000$ nghĩa là 1 cm trên bản đồ ứng với $1\\,000\\,000$ cm ngoài thực tế, tức 10 km. Đó là một phân số: độ dài trên bản đồ bằng $\\dfrac{1}{1\\,000\\,000}$ độ dài thật.",
+          "example": {
+            "prompt": "Trên bản đồ tỉ lệ $1:1\\,000\\,000$, hai thành phố cách nhau $3{,}5$ cm. Khoảng cách thật là bao nhiêu ki-lô-mét?",
+            "steps": [
+              "Mỗi xăng-ti-mét trên bản đồ ứng với 10 km ngoài thực tế.",
+              "Nhân lên: $3{,}5 \\cdot 10 = 35$."
+            ],
+            "result": "$35$ km."
+          },
+          "practice": {
+            "prompt": "Hai thị trấn cách nhau 24 km. Trên bản đồ tỉ lệ $1:200\\,000$, chúng cách nhau bao nhiêu xăng-ti-mét?",
+            "steps": [
+              "$1$ cm trên bản đồ ứng với $200\\,000$ cm, tức 2 km.",
+              "Số xăng-ti-mét trên bản đồ: $24 : 2 = 12$."
+            ],
+            "answer": "$12$ cm."
+          },
+          "link": {
+            "href": "/kien-thuc/7",
+            "label": "Tỉ lệ thức ở lớp 7"
+          },
+          "verify": [
+            {
+              "where": "ti-le-ban-do: ví dụ, đổi cm ra km",
+              "lhs": "Rational(35, 10)*1000000/100000",
+              "rhs": "35"
+            },
+            {
+              "where": "ti-le-ban-do: câu thử, đổi km ra cm",
+              "lhs": "24*100000/Rational(200000)",
+              "rhs": "12"
+            }
+          ]
+        },
+        {
+          "id": "dan-so",
+          "title": "Dân số tăng theo hàm mũ",
+          "know": "Trong giờ Địa, bạn đọc những số liệu kiểu “dân số tăng khoảng $1\\%$ mỗi năm”.",
+          "math": "Tăng $1\\%$ nghĩa là nhân với $1{,}01$. Tăng nhiều năm liền là nhân nhiều lần: sau $n$ năm, số dân là $P \\cdot 1{,}01^n$. Đó là hàm mũ, và đó là lý do dân số càng về sau càng tăng nhanh.",
+          "example": {
+            "prompt": "Một tỉnh có 2 triệu dân, mỗi năm tăng $1\\%$. Sau 2 năm tỉnh có bao nhiêu người?",
+            "steps": [
+              "Sau năm thứ nhất: $2\\,000\\,000 \\cdot 1{,}01 = 2\\,020\\,000$.",
+              "Sau năm thứ hai: $2\\,020\\,000 \\cdot 1{,}01 = 2\\,040\\,200$.",
+              "Viết gọn: $2\\,000\\,000 \\cdot 1{,}01^2 = 2\\,040\\,200$.",
+              "Năm thứ hai tăng $20\\,200$ người, nhiều hơn năm đầu $200$ người, vì số dân làm gốc đã lớn hơn."
+            ],
+            "result": "$2\\,040\\,200$ người."
+          },
+          "practice": {
+            "prompt": "Một khu rừng có $10\\,000$ cây, mỗi năm mất đi $10\\%$ số cây đang có. Sau 2 năm còn bao nhiêu cây?",
+            "steps": [
+              "Mất $10\\%$ là còn lại $90\\%$, tức nhân với $0{,}9$.",
+              "Sau 2 năm: $10\\,000 \\cdot 0{,}9^2 = 10\\,000 \\cdot 0{,}81 = 8\\,100$."
+            ],
+            "answer": "$8\\,100$ cây."
+          },
+          "link": {
+            "href": "/t/exp",
+            "label": "Mũ và logarit"
+          },
+          "verify": [
+            {
+              "where": "dan-so: dân số",
+              "lhs": "2000000*Rational(101, 100)**2",
+              "rhs": "2040200"
+            },
+            {
+              "where": "dan-so: tăng năm hai",
+              "lhs": "2040200 - 2020000 - (2020000 - 2000000)",
+              "rhs": "200"
+            },
+            {
+              "where": "dan-so: rừng",
+              "lhs": "10000*Rational(9, 10)**2",
+              "rhs": "8100"
+            }
+          ]
+        },
+        {
+          "id": "luong-mua",
+          "title": "Lượng mưa và số trung bình",
+          "know": "Bạn đã đọc biểu đồ lượng mưa các tháng để biết một vùng mưa nhiều vào mùa nào.",
+          "math": "Số trung bình cộng gom nhiều số liệu thành một con số đại diện: cộng hết lại rồi chia cho số lượng. Khi có một tháng mưa rất lớn, trung bình bị kéo lên, nên người ta xem thêm trung vị, là số đứng giữa khi xếp từ nhỏ đến lớn.",
+          "example": {
+            "prompt": "Lượng mưa ba tháng mùa mưa ở một vùng là 200 mm, 350 mm và 290 mm. Trung bình mỗi tháng mưa bao nhiêu?",
+            "steps": [
+              "Cộng lại: $200 + 350 + 290 = 840$.",
+              "Chia cho 3 tháng: $840 : 3 = 280$."
+            ],
+            "result": "$280$ mm mỗi tháng."
+          },
+          "practice": {
+            "prompt": "Lượng mưa 5 tháng là 10, 20, 30, 40 và 400 mm. Tính trung bình và trung vị. Số nào nói đúng hơn về một tháng bình thường?",
+            "steps": [
+              "Trung bình: $\\dfrac{10 + 20 + 30 + 40 + 400}{5} = \\dfrac{500}{5} = 100$.",
+              "Xếp tăng dần, số đứng giữa là 30, nên trung vị là 30.",
+              "Chỉ một tháng mưa 400 mm đã kéo trung bình lên 100, cao hơn cả bốn tháng còn lại."
+            ],
+            "answer": "Trung bình $100$ mm, trung vị $30$ mm. Trung vị gần với một tháng bình thường hơn."
+          },
+          "link": {
+            "href": "/t/thong-ke",
+            "label": "Thống kê mô tả"
+          },
+          "verify": [
+            {
+              "where": "luong-mua: trung bình ba tháng",
+              "lhs": "Rational(200 + 350 + 290, 3)",
+              "rhs": "280"
+            },
+            {
+              "where": "luong-mua: trung bình năm tháng",
+              "lhs": "Rational(10 + 20 + 30 + 40 + 400, 5)",
+              "rhs": "100"
+            },
+            {
+              "where": "luong-mua: trung vị",
+              "lhs": "sorted([10, 20, 30, 40, 400])[2]",
+              "rhs": "30"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ngoai-ngu",
+      "subject": "Ngoại ngữ",
+      "subjectEn": "Languages",
+      "title": "Toán là một ngôn ngữ",
+      "titleEn": "Maths as a language",
+      "blurb": "Dịch câu thành biểu thức, thứ tự phép tính là ngữ pháp, gốc từ gợi tên hình, biến đổi tương đương là viết lại câu cùng nghĩa.",
+      "blurbEn": "Translate sentences into expressions, treat order of operations as grammar, read shape names from word roots, rewrite equations like sentences.",
+      "opener": "Bạn học từ mới, nắm ngữ pháp và dịch qua lại giữa hai thứ tiếng. Ký hiệu toán cũng là một thứ tiếng, với ít từ hơn tiếng Anh rất nhiều. Hãy học nó như học một ngôn ngữ.",
+      "bridges": [
+        {
+          "id": "dich-cau",
+          "title": "Dịch câu sang ký hiệu",
+          "know": "Bạn dịch “I have twice as many books as you” sang tiếng Việt mà không phải nghĩ lâu.",
+          "math": "Dịch sang ký hiệu toán cũng thế. “Gấp đôi một số” là $2x$, “bớt đi 5” là $- 5$, “thì được” là dấu $=$. Dịch xong, một câu dài thành một dòng ngắn.",
+          "example": {
+            "prompt": "Dịch rồi giải: “A number increased by 7 equals 20.”",
+            "steps": [
+              "“A number” là $x$, “increased by 7” là $+ 7$, “equals 20” là $= 20$.",
+              "Câu toán: $x + 7 = 20$.",
+              "Bớt 7 ở hai vế: $x = 13$."
+            ],
+            "result": "$x = 13$."
+          },
+          "practice": {
+            "prompt": "Dịch rồi giải: “Ba lần một số, trừ đi 4, thì bằng 11.”",
+            "steps": [
+              "Dịch: $3x - 4 = 11$.",
+              "Cộng 4 vào hai vế: $3x = 15$.",
+              "Chia hai vế cho 3: $x = 5$."
+            ],
+            "answer": "$x = 5$."
+          },
+          "link": {
+            "href": "/kien-thuc/7",
+            "label": "Biểu thức đại số ở lớp 7"
+          },
+          "verify": [
+            {
+              "where": "dich-cau: ví dụ",
+              "lhs": "13 + 7",
+              "rhs": "20"
+            },
+            {
+              "where": "dich-cau: câu thử",
+              "lhs": "3*5 - 4",
+              "rhs": "11"
+            }
+          ]
+        },
+        {
+          "id": "ngu-phap",
+          "title": "Thứ tự phép tính là ngữ pháp",
+          "know": "Trong tiếng Anh, đổi trật tự từ là đổi nghĩa: “dog bites man” khác hẳn “man bites dog”.",
+          "math": "Biểu thức toán có ngữ pháp riêng: trong ngoặc làm trước, rồi đến lũy thừa, rồi nhân chia, sau cùng mới cộng trừ. Đọc sai ngữ pháp thì ra đáp số khác.",
+          "example": {
+            "prompt": "Tính $3 + 4 \\cdot 2$.",
+            "steps": [
+              "Nhân trước: $4 \\cdot 2 = 8$.",
+              "Rồi mới cộng: $3 + 8 = 11$.",
+              "Nếu cộng trước sẽ ra $7 \\cdot 2 = 14$: sai ngữ pháp nên sai kết quả.",
+              "Muốn cộng trước thì phải viết ngoặc: $(3 + 4) \\cdot 2 = 14$."
+            ],
+            "result": "$11$."
+          },
+          "practice": {
+            "prompt": "Tính $20 - 2 \\cdot 3^2$.",
+            "steps": [
+              "Lũy thừa trước: $3^2 = 9$.",
+              "Rồi nhân: $2 \\cdot 9 = 18$.",
+              "Sau cùng trừ: $20 - 18 = 2$."
+            ],
+            "answer": "$2$."
+          },
+          "link": {
+            "href": "/kien-thuc/6",
+            "label": "Thứ tự thực hiện phép tính ở lớp 6"
+          },
+          "verify": [
+            {
+              "where": "ngu-phap: ví dụ",
+              "lhs": "3 + 4*2",
+              "rhs": "11"
+            },
+            {
+              "where": "ngu-phap: có ngoặc",
+              "lhs": "(3 + 4)*2",
+              "rhs": "14"
+            },
+            {
+              "where": "ngu-phap: câu thử",
+              "lhs": "20 - 2*3**2",
+              "rhs": "2"
+            }
+          ]
+        },
+        {
+          "id": "goc-tu",
+          "title": "Gốc từ trong tên hình",
+          "know": "Bạn đoán được nghĩa từ mới nhờ gốc từ: “tri-” là ba như tricycle, “penta-” là năm như pentathlon, “poly-” là nhiều.",
+          "math": "Tên hình cũng ghép từ gốc: triangle là hình ba góc, pentagon là hình năm góc, polygon là đa giác. Nhớ gốc từ giúp nhớ hình, và một công thức dùng chung cho mọi đa giác: tổng các góc trong của hình $n$ cạnh là $(n - 2) \\cdot 180^\\circ$.",
+          "example": {
+            "prompt": "Pentagon có bao nhiêu cạnh, và tổng các góc trong của nó là bao nhiêu độ?",
+            "steps": [
+              "“Penta-” là năm, nên pentagon có 5 cạnh.",
+              "Kẻ các đường chéo từ một đỉnh, hình được chia thành $5 - 2 = 3$ tam giác.",
+              "Mỗi tam giác có tổng ba góc là $180^\\circ$, nên tổng là $3 \\cdot 180^\\circ = 540^\\circ$."
+            ],
+            "result": "$5$ cạnh, tổng các góc trong là $540^\\circ$."
+          },
+          "practice": {
+            "prompt": "“Hexa-” là sáu. Tổng các góc trong của hexagon là bao nhiêu, và mỗi góc bằng bao nhiêu nếu hình đều?",
+            "steps": [
+              "Hexagon có 6 cạnh: tổng là $(6 - 2) \\cdot 180^\\circ = 720^\\circ$.",
+              "Hình đều có 6 góc bằng nhau: $720^\\circ : 6 = 120^\\circ$."
+            ],
+            "answer": "Tổng $720^\\circ$, mỗi góc $120^\\circ$."
+          },
+          "link": {
+            "href": "/t/triangle",
+            "label": "Hình phẳng và không gian"
+          },
+          "verify": [
+            {
+              "where": "goc-tu: ngũ giác",
+              "lhs": "(5 - 2)*180",
+              "rhs": "540"
+            },
+            {
+              "where": "goc-tu: lục giác",
+              "lhs": "(6 - 2)*180",
+              "rhs": "720"
+            },
+            {
+              "where": "goc-tu: góc lục giác đều",
+              "lhs": "Rational(720, 6)",
+              "rhs": "120"
+            }
+          ]
+        },
+        {
+          "id": "viet-lai-cau",
+          "title": "Biến đổi tương đương là viết lại câu cùng nghĩa",
+          "know": "Bạn quen dạng bài viết lại câu: đổi câu chủ động sang bị động mà nghĩa vẫn giữ nguyên.",
+          "math": "Giải phương trình là viết lại nhiều lần cho tới khi câu thật ngắn: $x = \\dots$. Mỗi lần viết lại phải giữ nguyên nghĩa: làm gì ở vế trái thì làm đúng như thế ở vế phải, như một chiếc cân luôn thăng bằng.",
+          "example": {
+            "prompt": "Giải $5x - 3 = 2x + 9$.",
+            "steps": [
+              "Viết lại: bớt $2x$ ở hai vế, được $3x - 3 = 9$.",
+              "Viết lại: cộng 3 vào hai vế, được $3x = 12$.",
+              "Viết lại: chia hai vế cho 3, được $x = 4$.",
+              "Thử lại câu gốc: vế trái $5 \\cdot 4 - 3 = 17$, vế phải $2 \\cdot 4 + 9 = 17$."
+            ],
+            "result": "$x = 4$."
+          },
+          "practice": {
+            "prompt": "Giải $7 - x = 3x - 5$.",
+            "steps": [
+              "Cộng $x$ vào hai vế: $7 = 4x - 5$.",
+              "Cộng 5 vào hai vế: $12 = 4x$.",
+              "Chia hai vế cho 4: $x = 3$."
+            ],
+            "answer": "$x = 3$."
+          },
+          "link": {
+            "href": "/kien-thuc/8",
+            "label": "Phương trình bậc nhất ở lớp 8"
+          },
+          "verify": [
+            {
+              "where": "viet-lai-cau: ví dụ",
+              "lhs": "solve(5*x - 3 - (2*x + 9), x)[0]",
+              "rhs": "4"
+            },
+            {
+              "where": "viet-lai-cau: thử lại",
+              "lhs": "5*4 - 3 - (2*4 + 9)",
+              "rhs": "0"
+            },
+            {
+              "where": "viet-lai-cau: câu thử",
+              "lhs": "solve(7 - x - (3*x - 5), x)[0]",
+              "rhs": "3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nghe-thuat",
+      "subject": "Âm nhạc và Mỹ thuật",
+      "subjectEn": "Music and art",
+      "title": "Toán trong âm nhạc và hội họa",
+      "titleEn": "Maths in music and art",
+      "blurb": "Trường độ nốt nhạc là phân số, quãng tám là phép nhân đôi, phóng to tranh là tỉ lệ, hoa văn là phép đối xứng.",
+      "blurbEn": "Note lengths are fractions, an octave doubles the frequency, enlarging a drawing is scaling, a pattern is a reflection.",
+      "opener": "Bạn cảm được nhịp, nghe ra nốt lệch và nhìn ra bố cục cân hay lệch. Những cảm giác đó đều có số đo cụ thể. Ở đây ta gọi tên các con số ấy.",
+      "bridges": [
+        {
+          "id": "not-nhac",
+          "title": "Nốt nhạc là phân số",
+          "know": "Trong ô nhịp $\\dfrac{4}{4}$, nốt tròn ngân trọn ô, nốt trắng ngân nửa ô, nốt đen một phần tư ô, nốt móc đơn một phần tám ô.",
+          "math": "Mỗi nốt là một phân số của ô nhịp. Viết một ô nhịp đủ phách chính là cộng các phân số sao cho tổng bằng 1.",
+          "example": {
+            "prompt": "Một ô nhịp $\\dfrac{4}{4}$ có một nốt trắng, một nốt đen và hai nốt móc đơn. Ô nhịp đã đủ chưa?",
+            "steps": [
+              "Đổi ra phân số: $\\dfrac{1}{2}$, $\\dfrac{1}{4}$, $\\dfrac{1}{8}$ và $\\dfrac{1}{8}$.",
+              "Quy đồng mẫu 8: $\\dfrac{4}{8} + \\dfrac{2}{8} + \\dfrac{1}{8} + \\dfrac{1}{8} = \\dfrac{8}{8} = 1$."
+            ],
+            "result": "Đủ, tổng đúng bằng một ô nhịp."
+          },
+          "practice": {
+            "prompt": "Một ô nhịp $\\dfrac{3}{4}$ đã có một nốt trắng. Còn thiếu bao nhiêu, và một nốt gì lấp vừa chỗ trống?",
+            "steps": [
+              "Ô nhịp $\\dfrac{3}{4}$ dài bằng $\\dfrac{3}{4}$ nốt tròn.",
+              "Nốt trắng chiếm $\\dfrac{1}{2} = \\dfrac{2}{4}$.",
+              "Còn thiếu $\\dfrac{3}{4} - \\dfrac{2}{4} = \\dfrac{1}{4}$, đúng bằng một nốt đen."
+            ],
+            "answer": "Thiếu $\\dfrac{1}{4}$, thêm một nốt đen là đủ."
+          },
+          "link": {
+            "href": "/kien-thuc/6",
+            "label": "Phân số ở lớp 6"
+          },
+          "verify": [
+            {
+              "where": "not-nhac: ô nhịp 4/4",
+              "lhs": "Rational(1, 2) + Rational(1, 4) + 2*Rational(1, 8)",
+              "rhs": "1"
+            },
+            {
+              "where": "not-nhac: ô nhịp 3/4",
+              "lhs": "Rational(3, 4) - Rational(1, 2)",
+              "rhs": "Rational(1, 4)"
+            }
+          ]
+        },
+        {
+          "id": "quang-tam",
+          "title": "Quãng tám là phép nhân đôi",
+          "know": "Hai nốt La cách nhau một quãng tám nghe như “cùng một nốt”, chỉ là một nốt cao hơn.",
+          "math": "Nốt La chuẩn rung 440 lần mỗi giây, tức $440$ Hz. Lên một quãng tám, tần số nhân đôi thành $880$ Hz. Lên $k$ quãng tám là nhân với $2^k$: đó là hàm mũ ngay trong tai bạn.",
+          "example": {
+            "prompt": "Nốt La chuẩn có tần số $440$ Hz. Nốt La thấp hơn hai quãng tám có tần số bao nhiêu?",
+            "steps": [
+              "Xuống một quãng tám là chia đôi: $440 : 2 = 220$.",
+              "Xuống thêm một quãng tám nữa: $220 : 2 = 110$.",
+              "Viết gọn: $440 \\cdot 2^{-2} = \\dfrac{440}{4} = 110$."
+            ],
+            "result": "$110$ Hz."
+          },
+          "practice": {
+            "prompt": "Một quãng tám chia đều thành 12 nửa cung. Mỗi nửa cung nhân tần số với cùng một số $r$, sao cho $r^{12} = 2$. Đi lên 12 nửa cung từ $440$ Hz thì được bao nhiêu?",
+            "steps": [
+              "Đi lên 12 nửa cung là nhân với $r$ mười hai lần: $440 \\cdot r^{12}$.",
+              "Vì $r^{12} = 2$ nên kết quả là $440 \\cdot 2 = 880$.",
+              "Đó chính là nốt La cao hơn một quãng tám."
+            ],
+            "answer": "$880$ Hz."
+          },
+          "link": {
+            "href": "/t/exp",
+            "label": "Mũ và logarit"
+          },
+          "verify": [
+            {
+              "where": "quang-tam: hai quãng tám",
+              "lhs": "440*Rational(2)**(-2)",
+              "rhs": "110"
+            },
+            {
+              "where": "quang-tam: 12 nửa cung",
+              "lhs": "440*(2**Rational(1, 12))**12",
+              "rhs": "880"
+            }
+          ]
+        },
+        {
+          "id": "phong-tranh",
+          "title": "Phóng to tranh mà không méo",
+          "know": "Khi phóng một bức ký họa lên khổ lớn, bạn biết nếu chỉ kéo dài một chiều thì gương mặt sẽ bị méo.",
+          "math": "Giữ không méo nghĩa là cả hai chiều cùng nhân với một số $k$, gọi là tỉ số đồng dạng. Chiều rộng mới chia chiều rộng cũ bằng chiều cao mới chia chiều cao cũ.",
+          "example": {
+            "prompt": "Một bức ký họa rộng 20 cm, cao 30 cm. Phóng lên để chiều rộng là 50 cm thì chiều cao là bao nhiêu?",
+            "steps": [
+              "Tỉ số phóng: $k = \\dfrac{50}{20} = 2{,}5$.",
+              "Chiều cao mới: $30 \\cdot 2{,}5 = 75$."
+            ],
+            "result": "$75$ cm."
+          },
+          "practice": {
+            "prompt": "Bức tranh ấy được phóng với $k = 2{,}5$. Diện tích tăng lên bao nhiêu lần?",
+            "steps": [
+              "Diện tích cũ: $20 \\cdot 30 = 600$ cm².",
+              "Diện tích mới: $50 \\cdot 75 = 3\\,750$ cm².",
+              "Tỉ số: $\\dfrac{3\\,750}{600} = 6{,}25 = 2{,}5^2$. Diện tích nhân với $k^2$, không phải với $k$."
+            ],
+            "answer": "Gấp $6{,}25$ lần, đúng bằng $k^2$."
+          },
+          "link": {
+            "href": "/kien-thuc/8",
+            "label": "Hình đồng dạng ở lớp 8"
+          },
+          "verify": [
+            {
+              "where": "phong-tranh: chiều cao",
+              "lhs": "30*Rational(50, 20)",
+              "rhs": "75"
+            },
+            {
+              "where": "phong-tranh: diện tích",
+              "lhs": "Rational(50*75, 20*30)",
+              "rhs": "Rational(5, 2)**2"
+            }
+          ]
+        },
+        {
+          "id": "hoa-van",
+          "title": "Hoa văn là phép đối xứng",
+          "know": "Bạn thấy một hoa văn đẹp vì nó lặp lại có quy luật: nửa trái là ảnh soi gương của nửa phải.",
+          "math": "Soi gương qua trục tung là đổi dấu hoành độ: điểm $(x; y)$ thành $(-x; y)$. Soi qua trục hoành là đổi dấu tung độ: $(x; y)$ thành $(x; -y)$. Vẽ một nửa hoa văn rồi dùng quy tắc này là có nửa kia.",
+          "example": {
+            "prompt": "Nửa phải của một hoa văn có các đỉnh $(1; 0)$, $(3; 2)$ và $(2; 4)$. Tìm các đỉnh của nửa trái, đối xứng qua trục tung.",
+            "steps": [
+              "Giữ nguyên tung độ, đổi dấu hoành độ.",
+              "$(1; 0)$ thành $(-1; 0)$, $(3; 2)$ thành $(-3; 2)$, $(2; 4)$ thành $(-2; 4)$."
+            ],
+            "result": "$(-1; 0)$, $(-3; 2)$ và $(-2; 4)$."
+          },
+          "practice": {
+            "prompt": "Điểm $(3; 2)$ đối xứng qua trục tung, rồi đối xứng tiếp qua trục hoành, thì đến đâu? Điểm mới liên hệ thế nào với gốc tọa độ $O$?",
+            "steps": [
+              "Qua trục tung: $(-3; 2)$.",
+              "Qua trục hoành: $(-3; -2)$.",
+              "Trung điểm của đoạn nối $(3; 2)$ và $(-3; -2)$ là $(0; 0)$, tức gốc $O$. Hai lần soi gương bằng một lần quay nửa vòng quanh $O$."
+            ],
+            "answer": "$(-3; -2)$, đối xứng với $(3; 2)$ qua gốc $O$."
+          },
+          "link": {
+            "href": "/t/analytic",
+            "label": "Hình giải tích"
+          },
+          "verify": [
+            {
+              "where": "hoa-van: hoành độ trung điểm",
+              "lhs": "Rational(3 + (-3), 2)",
+              "rhs": "0"
+            },
+            {
+              "where": "hoa-van: tung độ trung điểm",
+              "lhs": "Rational(2 + (-2), 2)",
+              "rhs": "0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-thao",
+      "subject": "Thể thao",
+      "subjectEn": "Sport",
+      "title": "Toán trên sân bóng và đường chạy",
+      "titleEn": "Maths on the pitch and the track",
+      "blurb": "Tốc độ là phép chia, phong độ là trung bình và trung vị, phạt đền là xác suất, đường bóng bay là parabol.",
+      "blurbEn": "Speed is division, form is a mean and a median, a penalty is a probability, a ball's flight is a parabola.",
+      "opener": "Bạn theo dõi tỉ số, thành tích và phong độ cầu thủ. Bình luận viên dùng toán suốt trận mà không gọi tên nó. Ở đây ta gọi tên.",
+      "bridges": [
+        {
+          "id": "toc-do",
+          "title": "Tốc độ là phép chia",
+          "know": "Bạn biết chạy 100 m trong khoảng 10 giây là nhanh cỡ vận động viên điền kinh hàng đầu.",
+          "math": "Tốc độ trung bình là quãng đường chia cho thời gian: $v = \\dfrac{s}{t}$. Muốn đổi từ m/s sang km/h thì nhân với $3{,}6$.",
+          "example": {
+            "prompt": "Bạn chạy 100 m hết $12{,}5$ giây. Tốc độ trung bình là bao nhiêu m/s, và bao nhiêu km/h?",
+            "steps": [
+              "$v = \\dfrac{100}{12{,}5} = 8$ m/s.",
+              "Đổi đơn vị: $8 \\cdot 3{,}6 = 28{,}8$ km/h."
+            ],
+            "result": "$8$ m/s, tức $28{,}8$ km/h."
+          },
+          "practice": {
+            "prompt": "Một cầu thủ chạy đều với tốc độ 6 m/s. Chạy hết chiều dài sân 105 m mất bao lâu?",
+            "steps": [
+              "Thời gian bằng quãng đường chia tốc độ: $t = \\dfrac{s}{v}$.",
+              "$t = \\dfrac{105}{6} = 17{,}5$ giây."
+            ],
+            "answer": "$17{,}5$ giây."
+          },
+          "link": {
+            "href": "/kien-thuc/5",
+            "label": "Chuyển động đều ở lớp 5"
+          },
+          "verify": [
+            {
+              "where": "toc-do: tốc độ",
+              "lhs": "100/Rational(25, 2)",
+              "rhs": "8"
+            },
+            {
+              "where": "toc-do: đổi km/h",
+              "lhs": "8*Rational(18, 5)",
+              "rhs": "Rational(144, 5)"
+            },
+            {
+              "where": "toc-do: thời gian",
+              "lhs": "Rational(105, 6)",
+              "rhs": "Rational(35, 2)"
+            }
+          ]
+        },
+        {
+          "id": "phong-do",
+          "title": "Phong độ: trung bình và trung vị",
+          "know": "Khi bàn xem ai đang có phong độ, bạn nhìn điểm số vài trận gần đây chứ không chỉ một trận.",
+          "math": "Trung bình cộng cho biết mức chung. Trung vị là số đứng giữa khi xếp từ nhỏ đến lớn, nên ít bị một trận đột biến kéo lệch.",
+          "example": {
+            "prompt": "Điểm chấm một cầu thủ trong 5 trận là 7, 9, 6, 10 và 8. Tính trung bình và trung vị.",
+            "steps": [
+              "Trung bình: $\\dfrac{7 + 9 + 6 + 10 + 8}{5} = \\dfrac{40}{5} = 8$.",
+              "Xếp tăng dần: 6, 7, 8, 9, 10. Số đứng giữa là 8."
+            ],
+            "result": "Trung bình $8$, trung vị $8$."
+          },
+          "practice": {
+            "prompt": "Trận thứ sáu, cầu thủ đó chỉ được 2 điểm vì chấn thương sớm. Trung bình và trung vị của 6 trận là bao nhiêu?",
+            "steps": [
+              "Trung bình: $\\dfrac{40 + 2}{6} = 7$.",
+              "Xếp tăng dần: 2, 6, 7, 8, 9, 10. Có 6 số nên trung vị là trung bình của hai số giữa: $\\dfrac{7 + 8}{2} = 7{,}5$.",
+              "Một trận đột biến kéo trung bình tụt 1 điểm, còn trung vị chỉ tụt nửa điểm."
+            ],
+            "answer": "Trung bình $7$, trung vị $7{,}5$."
+          },
+          "link": {
+            "href": "/t/thong-ke",
+            "label": "Thống kê mô tả"
+          },
+          "verify": [
+            {
+              "where": "phong-do: trung bình 5 trận",
+              "lhs": "Rational(7 + 9 + 6 + 10 + 8, 5)",
+              "rhs": "8"
+            },
+            {
+              "where": "phong-do: trung vị 5 trận",
+              "lhs": "sorted([7, 9, 6, 10, 8])[2]",
+              "rhs": "8"
+            },
+            {
+              "where": "phong-do: trung bình 6 trận",
+              "lhs": "Rational(7 + 9 + 6 + 10 + 8 + 2, 6)",
+              "rhs": "7"
+            },
+            {
+              "where": "phong-do: trung vị 6 trận",
+              "lhs": "Rational(sorted([7, 9, 6, 10, 8, 2])[2] + sorted([7, 9, 6, 10, 8, 2])[3], 2)",
+              "rhs": "Rational(15, 2)"
+            }
+          ]
+        },
+        {
+          "id": "phat-den",
+          "title": "Phạt đền và xác suất",
+          "know": "Bạn biết một chân sút “4 quả trúng 3” là đáng tin trên chấm phạt đền.",
+          "math": "Tỉ lệ trúng $\\dfrac{3}{4}$ chính là xác suất trúng của mỗi cú. Hai cú không ảnh hưởng nhau thì xác suất cả hai cùng trúng bằng tích hai xác suất.",
+          "example": {
+            "prompt": "Một cầu thủ sút phạt đền trúng với xác suất $\\dfrac{3}{4}$ mỗi cú, các cú không ảnh hưởng nhau. Xác suất sút trúng cả hai cú liên tiếp là bao nhiêu?",
+            "steps": [
+              "Cả hai cùng trúng thì nhân hai xác suất.",
+              "$\\dfrac{3}{4} \\cdot \\dfrac{3}{4} = \\dfrac{9}{16}$, khoảng $56\\%$."
+            ],
+            "result": "$\\dfrac{9}{16}$."
+          },
+          "practice": {
+            "prompt": "Với cầu thủ đó, xác suất trượt ít nhất một trong hai cú là bao nhiêu?",
+            "steps": [
+              "“Trượt ít nhất một cú” là điều ngược lại của “trúng cả hai”.",
+              "Xác suất bằng $1 - \\dfrac{9}{16} = \\dfrac{7}{16}$."
+            ],
+            "answer": "$\\dfrac{7}{16}$."
+          },
+          "link": {
+            "href": "/t/probability",
+            "label": "Xác suất"
+          },
+          "verify": [
+            {
+              "where": "phat-den: trúng cả hai",
+              "lhs": "Rational(3, 4)**2",
+              "rhs": "Rational(9, 16)"
+            },
+            {
+              "where": "phat-den: trượt ít nhất một",
+              "lhs": "1 - Rational(3, 4)**2",
+              "rhs": "2*Rational(1, 4)*Rational(3, 4) + Rational(1, 4)**2"
+            },
+            {
+              "where": "phat-den: khoảng 56%",
+              "lhs": "floor(100*Rational(9, 16))",
+              "rhs": "56"
+            }
+          ]
+        },
+        {
+          "id": "duong-bong",
+          "title": "Đường bóng bay là parabol",
+          "know": "Bạn thấy quả bóng lốp bổng lên cao, chững lại ở đỉnh rồi rơi xuống.",
+          "math": "Độ cao của bóng theo thời gian là một hàm bậc hai, đồ thị là một parabol úp xuống. Đỉnh parabol là lúc bóng cao nhất, nằm chính giữa lúc bóng rời chân và lúc bóng chạm đất.",
+          "example": {
+            "prompt": "Độ cao quả bóng (tính bằng mét) sau $t$ giây là $h(t) = -5t^2 + 10t$. Sau bao lâu bóng lên cao nhất, cao bao nhiêu, và khi nào chạm đất?",
+            "steps": [
+              "Đỉnh ở $t = -\\dfrac{b}{2a} = -\\dfrac{10}{2 \\cdot (-5)} = 1$ giây.",
+              "Độ cao lúc đó: $h(1) = -5 + 10 = 5$ m.",
+              "Chạm đất khi $h(t) = 0$: $-5t(t - 2) = 0$, nên $t = 0$ hoặc $t = 2$.",
+              "Đỉnh ở giây thứ 1, đúng giữa giây 0 và giây 2."
+            ],
+            "result": "Cao nhất $5$ m sau $1$ giây, chạm đất sau $2$ giây."
+          },
+          "practice": {
+            "prompt": "Một cú sút có $h(t) = -5t^2 + 20t$. Bóng lên cao nhất bao nhiêu mét?",
+            "steps": [
+              "Đỉnh ở $t = -\\dfrac{20}{2 \\cdot (-5)} = 2$.",
+              "$h(2) = -20 + 40 = 20$."
+            ],
+            "answer": "$20$ m, sau $2$ giây."
+          },
+          "link": {
+            "href": "/t/quadratic",
+            "label": "Hàm số bậc hai"
+          },
+          "verify": [
+            {
+              "where": "duong-bong: đỉnh",
+              "lhs": "solve(diff(-5*t**2 + 10*t, t), t)[0]",
+              "rhs": "1"
+            },
+            {
+              "where": "duong-bong: độ cao đỉnh",
+              "lhs": "-5*1**2 + 10*1",
+              "rhs": "5"
+            },
+            {
+              "where": "duong-bong: chạm đất",
+              "lhs": "-5*2**2 + 10*2",
+              "rhs": "0"
+            },
+            {
+              "where": "duong-bong: câu thử, đỉnh",
+              "lhs": "solve(diff(-5*t**2 + 20*t, t), t)[0]",
+              "rhs": "2"
+            },
+            {
+              "where": "duong-bong: câu thử, độ cao",
+              "lhs": "-5*2**2 + 20*2",
+              "rhs": "20"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

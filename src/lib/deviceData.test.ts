@@ -4,6 +4,10 @@ import { formatSize, groupOf, summarizeDeviceData } from "./deviceData.ts";
 test("keys are grouped by what they hold, and other sites' keys are ignored", () => {
   expect(groupOf("ban-toan")).toBe("study");
   expect(groupOf("ban-toan-misses")).toBe("study");
+  expect(groupOf("ban-toan-learn-v1")).toBe("study");
+  expect(groupOf("ban-toan.recall.v1")).toBe("study");
+  expect(groupOf("ban-toan:ke-toan:books")).toBe("study");
+  expect(groupOf("ban-toan-room")).toBe("study");
   expect(groupOf("bt-notes-pad")).toBe("study");
   expect(groupOf("ban-toan-chat-session")).toBe("chat");
   expect(groupOf("ban-toan-license")).toBe("premium");

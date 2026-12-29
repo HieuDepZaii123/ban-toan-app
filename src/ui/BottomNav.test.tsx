@@ -28,7 +28,7 @@ test("More opens every remaining page and closes on Escape", () => {
   expect(more).toHaveAttribute("aria-expanded", "false");
   fireEvent.click(more);
   expect(more).toHaveAttribute("aria-expanded", "true");
-  for (const label of ["Giao bài", "Soạn tài liệu", "Phụ huynh", "Premium", "Chính sách"]) {
+  for (const label of ["Giao bài", "Soạn tài liệu", "Phụ huynh", "Các gói", "Chính sách"]) {
     expect(nav.getByRole("link", { name: label })).toBeInTheDocument();
   }
   expect(nav.getByRole("link", { name: "Giao bài" })).toHaveAttribute("aria-current", "page");

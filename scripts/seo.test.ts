@@ -37,6 +37,10 @@ for (const [page, path, lang] of [[home, "/", "vi"], [english, "/en", "en"], [se
   assert.equal(page.querySelector('link[rel="apple-touch-icon"]')?.getAttribute("href"), "/icon-180.png");
   for (const data of page.querySelectorAll('script[type="application/ld+json"]')) JSON.parse(data.textContent ?? "");
 }
+/* Câu định vị thương hiệu đứng đầu mô tả trang chủ ở cả hai bản. */
+assert.ok(home.querySelector('meta[name="description"]')?.getAttribute("content")?.startsWith("Không chỉ giải được bài toán, mà còn hiểu được Toán học."));
+assert.ok(home.querySelector('meta[property="og:description"]')?.getAttribute("content")?.startsWith("Không chỉ giải được bài toán, mà còn hiểu được Toán học."));
+assert.ok(english.querySelector('meta[name="description"]')?.getAttribute("content")?.startsWith("Not just solving the problem, but understanding mathematics."));
 for (const page of [home, english]) {
   assert.equal(page.querySelector('link[hreflang="vi"]')?.getAttribute("href"), site.href);
   assert.equal(page.querySelector('link[hreflang="en"]')?.getAttribute("href"), new URL("/en", site).href);

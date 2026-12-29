@@ -476,7 +476,7 @@ export const lop03: GradeBook = {
                   "why": "Trừ vị trí nhỏ khỏi vị trí lớn cho từng nhà."
                 },
                 {
-                  "claim": "Ta tính được (8-2) = 6.",
+                  "claim": "Ta tính được $8-2=6$.",
                   "why": "So sánh hai khoảng cách rồi chọn số nhỏ hơn."
                 }
               ],
@@ -493,7 +493,7 @@ export const lop03: GradeBook = {
             {
               "prompt": "Hai nhà ở mét thứ 2 và 20. Từ mét thứ 5, nhà gần nhất cách bao nhiêu mét?",
               "answer": "Kết quả là 3 mét.",
-              "why": "So sánh hai khoảng cách rồi chọn số nhỏ hơn. Ta tính được (5-2) = 3.",
+              "why": "So sánh hai khoảng cách rồi chọn số nhỏ hơn. Ta tính được $5-2=3$.",
               "checks": [
                 {
                   "expr": "(5-2+20-5-Abs((5-2)-(20-5)))/2",
@@ -512,7 +512,7 @@ export const lop03: GradeBook = {
             {
               "prompt": "Hai nhà ở mét thứ 2 và 20. Từ mét thứ 14, nhà gần nhất cách bao nhiêu mét?",
               "answer": "Kết quả là 6 mét.",
-              "why": "So sánh hai khoảng cách rồi chọn số nhỏ hơn. Ta tính được (20-14) = 6.",
+              "why": "So sánh hai khoảng cách rồi chọn số nhỏ hơn. Ta tính được $20-14=6$.",
               "checks": [
                 {
                   "expr": "(14-2+20-14-Abs((14-2)-(20-14)))/2",
@@ -531,7 +531,7 @@ export const lop03: GradeBook = {
             {
               "prompt": "Hai nhà ở mét thứ 2 và 20. Từ mét thứ 19, nhà gần nhất cách bao nhiêu mét?",
               "answer": "Kết quả là 1 mét.",
-              "why": "So sánh hai khoảng cách rồi chọn số nhỏ hơn. Ta tính được (20-19) = 1.",
+              "why": "So sánh hai khoảng cách rồi chọn số nhỏ hơn. Ta tính được $20-19=1$.",
               "checks": [
                 {
                   "expr": "(19-2+20-19-Abs((19-2)-(20-19)))/2",
@@ -564,7 +564,7 @@ export const lop03: GradeBook = {
                   "why": "Từ số hình đã chọn, bớt đi số hình chó."
                 },
                 {
-                  "claim": "Ta tính được 7-2 = 5.",
+                  "claim": "Ta tính được $7-2=5$.",
                   "why": "Hai nhóm không trùng nhau và gộp lại vừa đủ số hình đã chọn."
                 }
               ],
@@ -581,7 +581,7 @@ export const lop03: GradeBook = {
             {
               "prompt": "Trong 3 hình gần nhất có 1 hình chó. Có bao nhiêu phiếu cho mèo?",
               "answer": "Kết quả là 2 phiếu.",
-              "why": "Hai nhóm không trùng nhau và gộp lại vừa đủ số hình đã chọn. Ta tính được 3-1 = 2.",
+              "why": "Hai nhóm không trùng nhau và gộp lại vừa đủ số hình đã chọn. Ta tính được $3-1=2$.",
               "checks": [
                 {
                   "expr": "3-1",
@@ -600,7 +600,7 @@ export const lop03: GradeBook = {
             {
               "prompt": "Trong 7 hình gần nhất có 4 hình chó. Có bao nhiêu phiếu cho mèo?",
               "answer": "Kết quả là 3 phiếu.",
-              "why": "Hai nhóm không trùng nhau và gộp lại vừa đủ số hình đã chọn. Ta tính được 7-4 = 3.",
+              "why": "Hai nhóm không trùng nhau và gộp lại vừa đủ số hình đã chọn. Ta tính được $7-4=3$.",
               "checks": [
                 {
                   "expr": "7-4",
@@ -619,7 +619,7 @@ export const lop03: GradeBook = {
             {
               "prompt": "Trong 9 hình gần nhất có 3 hình chó. Có bao nhiêu phiếu cho mèo?",
               "answer": "Kết quả là 6 phiếu.",
-              "why": "Hai nhóm không trùng nhau và gộp lại vừa đủ số hình đã chọn. Ta tính được 9-3 = 6.",
+              "why": "Hai nhóm không trùng nhau và gộp lại vừa đủ số hình đã chọn. Ta tính được $9-3=6$.",
               "checks": [
                 {
                   "expr": "9-3",
@@ -2629,7 +2629,7 @@ export const lop03: GradeBook = {
               "prompt": "Đưa 50 nghìn đồng mua 3 quyển vở, mỗi quyển 8 nghìn đồng. Được trả lại bao nhiêu nghìn đồng?",
               "steps": [
                 {
-                  "claim": "Tiền vở là 3 × 8 = 24 nghìn đồng.",
+                  "claim": "Tiền vở là $3\\times 8=24$ nghìn đồng.",
                   "why": "Tiền mua hàng và tiền thừa cộng lại bằng số tiền đã đưa."
                 },
                 {
@@ -2721,7 +2721,7 @@ export const lop03: GradeBook = {
                   "why": "Cộng các phần bằng nhau sẽ thu lại toàn bộ tiền vật liệu."
                 },
                 {
-                  "claim": "Ta tính được $36\\div 4=9$.",
+                  "claim": "Ta tính được $36:4=9$.",
                   "why": "Chia tổng số tiền cho số bạn cùng góp."
                 }
               ],
@@ -2738,7 +2738,7 @@ export const lop03: GradeBook = {
             {
               "prompt": "Vật liệu hết 20 nghìn đồng. Có 5 bạn góp đều. Mỗi bạn góp bao nhiêu nghìn đồng?",
               "answer": "Kết quả là 4 nghìn đồng.",
-              "why": "Chia tổng số tiền cho số bạn cùng góp. Ta tính được $20\\div 5=4$.",
+              "why": "Chia tổng số tiền cho số bạn cùng góp. Ta tính được $20:5=4$.",
               "checks": [
                 {
                   "expr": "20/5",
@@ -2757,7 +2757,7 @@ export const lop03: GradeBook = {
             {
               "prompt": "Vật liệu hết 42 nghìn đồng. Có 7 bạn góp đều. Mỗi bạn góp bao nhiêu nghìn đồng?",
               "answer": "Kết quả là 6 nghìn đồng.",
-              "why": "Chia tổng số tiền cho số bạn cùng góp. Ta tính được $42\\div 7=6$.",
+              "why": "Chia tổng số tiền cho số bạn cùng góp. Ta tính được $42:7=6$.",
               "checks": [
                 {
                   "expr": "42/7",
@@ -2776,7 +2776,7 @@ export const lop03: GradeBook = {
             {
               "prompt": "Vật liệu hết 72 nghìn đồng. Có 8 bạn góp đều. Mỗi bạn góp bao nhiêu nghìn đồng?",
               "answer": "Kết quả là 9 nghìn đồng.",
-              "why": "Chia tổng số tiền cho số bạn cùng góp. Ta tính được $72\\div 8=9$.",
+              "why": "Chia tổng số tiền cho số bạn cùng góp. Ta tính được $72:8=9$.",
               "checks": [
                 {
                   "expr": "72/8",

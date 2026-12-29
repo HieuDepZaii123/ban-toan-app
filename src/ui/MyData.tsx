@@ -30,8 +30,8 @@ const LABELS: Record<DataGroup, [string, string, string, string]> = {
     "Used to count free uses and back up the shared drill. No name or email.",
   ],
   prefs: [
-    "Tùy chọn giao diện",
-    "Display preferences",
+    "Tùy chọn và dữ liệu khác",
+    "Preferences and other data",
     "Ngôn ngữ, cỡ chữ, chế độ đêm, nhạc và cách bày bàn học.",
     "Language, text size, night mode, music and desk layout.",
   ],
@@ -49,6 +49,7 @@ function readSummary() {
 export function MyData({ lang }: { lang: Lang }) {
   const [summary, setSummary] = useState(readSummary);
   const [sync, setSync] = useState(drillSyncOn);
+  const [persistFailed, setPersistFailed] = useState(false);
   const vi = lang !== "en";
   const total = summary?.reduce((sum, row) => sum + row.bytes, 0) ?? 0;
 
@@ -64,8 +65,8 @@ export function MyData({ lang }: { lang: Lang }) {
       ) : (
         <>
           <p>{t(lang,
-            `Máy này đang giữ khoảng ${formatSize(total, lang)} dữ liệu Bàn Toán, chỉ trong trình duyệt này.`,
-            `This device holds about ${formatSize(total, lang)} of Bàn Toán data, in this browser only.`)}</p>
+            `Bộ nhớ localStorage của trình duyệt này đang giữ khoảng ${formatSize(total, lang)} dữ liệu Bàn Toán.`,
+            `This browser’s localStorage holds about ${formatSize(total, lang)} of Bàn Toán data.`)}</p>
           <table className="my-data-table">
             <caption className="sr-only">{t(lang, "Dữ liệu trên máy này theo nhóm", "Data on this device by group")}</caption>
             <thead>
@@ -104,7 +105,7 @@ export function MyData({ lang }: { lang: Lang }) {
           checked={sync}
           aria-describedby="p-mine-sync"
           onChange={(event) => {
-            setDrillSync(event.target.checked);
+            setPersistFailed(!setDrillSync(event.target.checked));
             setSync(drillSyncOn());
           }}
         />
@@ -112,7 +113,9 @@ export function MyData({ lang }: { lang: Lang }) {
           "Sao lưu lựa chọn ở Đề luyện chung (/luyen) lên máy chủ, kèm mã thiết bị ngẫu nhiên",
           "Back up shared-drill choices (/luyen) to the server, with a random device ID")}</span>
       </label>
-      <p className="my-data-note" id="p-mine-sync">{sync
+      <p className="my-data-note" id="p-mine-sync">{persistFailed
+        ? t(lang, "Chưa lưu được tùy chọn. Sao lưu bị tạm dừng trong tab này; hãy thử lại trước khi đóng tab.", "Could not save the preference. Backup is paused in this tab; try again before closing the tab.")
+        : sync
         ? t(lang,
           "Đang bật. Tắt đi thì bài luyện chung chỉ nằm trên máy này; bài học và tiến độ khác vẫn như cũ.",
           "On. Turn it off to keep the shared drill on this device only; other lessons and progress are unchanged.")

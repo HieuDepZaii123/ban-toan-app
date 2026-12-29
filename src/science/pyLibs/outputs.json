@@ -1,0 +1,62 @@
+{
+  "math-trig": {
+    "stdout": "0.49999999999999994\nFalse\nTrue\n45.0\n5.0"
+  },
+  "math-combo": {
+    "stdout": "120\n720\n120\nTrue\n265252859812191058636308480000000"
+  },
+  "math-fraction": {
+    "stdout": "1.0\n1\n1/2\n7/16 0.4375"
+  },
+  "numpy-vector": {
+    "stdout": "[ 1  2  3  4  5  6  7  8  9 10]\n[  1   4   9  16  25  36  49  64  81 100]\n385 385\n12"
+  },
+  "numpy-solve": {
+    "stdout": "[1. 3.]\n5.000000000000001\nTrue"
+  },
+  "numpy-rotate": {
+    "stdout": "[0. 1.]\n[-1.  0.]\n1.0"
+  },
+  "numpy-dice": {
+    "stdout": "[[6 2]\n [1 4]\n [3 3]]\n0.166\n0.1667"
+  },
+  "sympy-calculus": {
+    "stdout": "3*x**2 - 3\n[-1, 1]\nx**3/3\n9\n2*sin(x)*cos(x)"
+  },
+  "sympy-solve": {
+    "stdout": "[2, 3]\n[1 - sqrt(2), 1 + sqrt(2)]\n[-0.414214, 2.41421]\n(x - 1)*(x**2 + x + 1)\nx**3 + 6*x**2 + 12*x + 8"
+  },
+  "sympy-limit": {
+    "stdout": "1\nE\n4\n1 + x + x**2/2 + x**3/6 + O(x**4)\n1"
+  },
+  "pandas-table": {
+    "stdout": "     ten  lop  toan\n0     An  10A   8.5\n1   Binh  10A   6.0\n2    Chi  10A   9.0\n3   Dung  10B   7.5\n4  Giang  10B   5.5\n5    Hoa  10B   8.0\n7.416666666666667 7.75\n1.272"
+  },
+  "pandas-group": {
+    "stdout": "   ten  lop  toan\n2  Chi  10A   9.0\n0   An  10A   8.5\n5  Hoa  10B   8.0\n3\nlop\n10A    7.833333\n10B    7.000000\nName: toan, dtype: float64"
+  },
+  "pandas-corr": {
+    "stdout": "0.9954\n      gio  diem\nmean  3.5  6.75\nmin   1.0  5.00\nmax   6.0  8.50"
+  },
+  "mpl-parabola": {
+    "stdout": "2.0 -1.0",
+    "figure": "mpl-parabola.png"
+  },
+  "mpl-trig": {
+    "stdout": "True",
+    "figure": "mpl-trig.png"
+  },
+  "mpl-hist": {
+    "stdout": "11 1.0",
+    "figure": "mpl-hist.png"
+  },
+  "scipy-quad": {
+    "stdout": "2.0 True\n1.7724538509 1.7724538509"
+  },
+  "scipy-root": {
+    "stdout": "1.414213562373 1.414213562373\n2.0 -1.0"
+  },
+  "scipy-stats": {
+    "stdout": "0.1171875 0.1171875\n0.171875\n0.975\n0.95"
+  }
+}

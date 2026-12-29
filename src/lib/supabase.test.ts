@@ -1,4 +1,5 @@
 import { expect, test, vi } from "vitest";
+import { drillSyncOn, setDrillSync } from "./drillSync.ts";
 import { mirrorDrill } from "./supabase.ts";
 
 const { upsert, device } = vi.hoisted(() => ({ upsert: vi.fn(), device: vi.fn() }));
@@ -40,5 +41,22 @@ test("turning off backup before the queued write prevents it", async () => {
     expect(upsert).not.toHaveBeenCalled();
   } finally {
     localStorage.removeItem("bt-drill-sync");
+  }
+});
+
+test("a failed opt-out storage write blocks uploads for the current tab", async () => {
+  upsert.mockClear();
+  device.mockReturnValue("browser-123");
+  setDrillSync(true);
+  const fail = vi.spyOn(Object.getPrototypeOf(localStorage), "setItem").mockImplementation(() => { throw new Error("quota"); });
+  try {
+    mirrorDrill({ example: 3 }, 4);
+    expect(setDrillSync(false)).toBe(false);
+    expect(drillSyncOn()).toBe(false);
+    await new Promise(resolve => setTimeout(resolve, 0));
+    expect(upsert).not.toHaveBeenCalled();
+  } finally {
+    fail.mockRestore();
+    setDrillSync(true);
   }
 });
