@@ -9,6 +9,7 @@ import { explainCards } from "../server/chat/explainCards.ts";
 import { handleChat, type ChatEnv } from "../server/chat/handlers.ts";
 import { createQuota } from "../server/chat/limit.ts";
 import { scoreDoubts } from "./tutor/doubt-eval.ts";
+import { clarity, clarityScore, PEDAGOGY_VI } from "../server/chat/pedagogy.ts";
 
 assert.equal(doubtType("Vì sao chia cho số âm phải đổi chiều?"), "why");
 assert.equal(doubtType("tai sao log co so phai khac 1"), "why");
@@ -63,6 +64,13 @@ assert.match(down.json.reply ?? "", /Pythagore/);
 await ask(env("live"), "Vì sao nhân hai số âm lại ra số dương?");
 assert.match(seen.at(-1) ?? "", /VÌ SAO/);
 assert.match(seen.at(-1) ?? "", /Giải thích trong Bàn Toán/);
+assert.ok((seen.at(-1) ?? "").includes(PEDAGOGY_VI.trim().split("\n")[0]!), "teaching method in the prompt");
+
+// Cách giảng: trả lời thẳng, ví dụ, lý do, lỗi hay gặp, câu tự kiểm tra, đủ ngắn.
+const taught = offline!;
+assert.deepEqual(clarity(taught), { direct: true, example: true, reason: true, mistake: true, check: true, concise: true }, taught);
+assert.match(taught.split("\n").filter(Boolean).at(-1) ?? "", /^Tự kiểm tra:/);
+assert.equal(clarityScore("Chào bạn."), 2 / 6);
 
 const result = await scoreDoubts();
 assert.equal(result.n, 101);
@@ -70,4 +78,5 @@ assert.ok(result.typeOk >= 90, `type ${result.typeOk}`);
 assert.ok(result.after >= 65, `after ${result.after}`);
 assert.ok(result.after >= result.before + 15, `after ${result.after} vs before ${result.before}`);
 assert.ok(result.offlineAfter >= result.offlineBefore + 30, `offline ${result.offlineAfter}`);
-console.log(`tutor doubts: ok (${result.n} questions, type ${result.typeOk}%, explanation in note ${result.before}% → ${result.after}%, offline ${result.offlineBefore}% → ${result.offlineAfter}%)`);
+assert.ok(result.clarityAfter >= 75 && result.clarityAfter >= result.clarityBefore + 20, `clarity ${result.clarityBefore} → ${result.clarityAfter}`);
+console.log(`tutor doubts: ok (${result.n} questions, type ${result.typeOk}%, explanation in note ${result.before}% → ${result.after}%, offline ${result.offlineBefore}% → ${result.offlineAfter}%, clarity ${result.clarityBefore} → ${result.clarityAfter})`);

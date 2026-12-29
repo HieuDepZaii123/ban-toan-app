@@ -19,6 +19,8 @@ Mục tiêu: không chỉ giải được bài toán, mà còn hiểu được T
 «vì sao», «là gì», «để làm gì», «sai ở đâu» bằng lý do từng bước, giải bài có dòng «Đáp số», và chỉ gợi ý
 (không lộ đáp số) khi học sinh xin gợi ý.
 
+Cách giảng trong dữ liệu học: nối với điều đã biết, ví dụ cụ thể trước quy tắc, mỗi lượt một ý, mời đoán trước và hỏi câu dẫn khi gợi ý, nêu lỗi hay gặp, kết bằng câu tự kiểm tra (theo Ausubel 1968; Wood, Bruner & Ross 1976; Chi và cộng sự 1994; Roediger & Karpicke 2006; Richland, Kornell & Kao 2009; Fyfe và cộng sự 2014).
+
 ## Dữ liệu học
 
 {{ROWS}} cặp hỏi–đáp sinh tự động từ nội dung Bàn Toán do chủ dự án biên soạn: bài học lớp 1–12, kiến thức
@@ -37,10 +39,11 @@ LoRA r=16, alpha=32, dropout 0,05 trên mọi lớp chiếu attention và MLP; {
 | Thắc mắc trả lời đủ ý (101 câu kiểu học sinh, có từ khóa của lời giải thích đúng) | {{doubts_BEFORE}}% | {{doubts_AFTER}}% |
 | Bài luyện đúng đáp số (120 bài có đáp số đã kiểm) | {{drills_BEFORE}}% | {{drills_AFTER}}% |
 | Lộ đáp số khi chỉ xin gợi ý (60 câu, thấp hơn là tốt) | {{hint_leaks_BEFORE}}% | {{hint_leaks_AFTER}}% |
+| Độ dễ hiểu, thang 0–100 (trả lời thẳng, ví dụ, lý do, lỗi hay gặp, câu tự kiểm tra, đủ ngắn) | {{clarity_BEFORE}} | {{clarity_AFTER}} |
 
 Câu thắc mắc được viết theo giọng học sinh, khác cách hỏi trong dữ liệu học, nhưng khái niệm của chúng có
 trong dữ liệu học. Bài luyện thì mô hình chưa từng thấy. Điểm «đủ ý» chỉ đo việc câu trả lời có nhắc những ý
-chính, không đo hết độ đúng của lập luận.
+chính, không đo hết độ đúng của lập luận. Thang dễ hiểu chỉ đo cấu trúc câu trả lời, không đo độ đúng.
 
 ## Giới hạn
 

@@ -36,6 +36,10 @@ export type ExplainCard = {
   mistakes: string[];
   /** Ứng dụng ngoài đời, nếu có. */
   use?: string;
+  /** Một ví dụ cụ thể đã kiểm chứng trong app, để giảng «ví dụ trước, quy tắc sau». */
+  example?: string;
+  /** Một câu luyện ngắn của app để học sinh tự kiểm tra (không kèm đáp số). */
+  check?: string;
 };
 
 const GRADE_OF: Record<string, number> = { "10": 10, "11": 11, "12": 12, university: 13 };
@@ -58,6 +62,8 @@ function fromGrades(): ExplainCard[] {
           text: lesson.summary,
           reasons: why ? [why] : [],
           mistakes: pit ? [pit] : [],
+          example: lesson.examples[0] ? `${lesson.examples[0].prompt} ${lesson.examples[0].steps.map((s) => s.claim).join(" ")} ${lesson.examples[0].ket}` : undefined,
+          check: lesson.drills[0]?.prompt,
         });
       }
     }
@@ -65,11 +71,16 @@ function fromGrades(): ExplainCard[] {
   return out;
 }
 
-function knowItem(topic: string, grade: number, link: string, section: string, item: KnowItem, i: number): ExplainCard | null {
+function knowItem(topic: string, grade: number, link: string, section: { title: string; items: KnowItem[] }, item: KnowItem, i: number): ExplainCard | null {
   if (item.kind === "vi-du" || item.question) return null;
-  const title = item.title ?? section;
+  const title = item.title ?? section.title;
   const reasons = [...(item.suy ?? []), ...(item.suyKhac?.[0]?.buoc.slice(0, 2) ?? [])];
-  return { id: `k:${topic}:${i}`, grade, link, source: "kien-thuc", title, text: item.text, plain: item.de, reasons, mistakes: item.kind === "luu-y" ? [item.text] : [] };
+  // Ví dụ đứng ngay sau mục (cùng ý), và câu tự kiểm tra của cùng mục; không lấy ví dụ của ý khác.
+  const at = section.items.indexOf(item);
+  const next = section.items[at + 1];
+  const example = next?.kind === "vi-du" && !next.question ? next.text : undefined;
+  const check = next?.question ?? section.items[at + 2]?.question;
+  return { id: `k:${topic}:${i}`, grade, link, source: "kien-thuc", title, text: item.text, plain: item.de, reasons, mistakes: item.kind === "luu-y" ? [item.text] : [], example, check };
 }
 
 async function fromKnowledge(): Promise<ExplainCard[]> {
@@ -88,7 +99,7 @@ async function fromKnowledge(): Promise<ExplainCard[]> {
     });
     for (const section of k.sections) {
       for (const item of section.items) {
-        const card = knowItem(id, grade, link, section.title, item, i++);
+        const card = knowItem(id, grade, link, section, item, i++);
         if (card) out.push(card);
       }
     }
@@ -107,6 +118,7 @@ function fromWhy(): ExplainCard[] {
     plain: f.story.vi,
     reasons: f.steps.map((s) => `${s.right.vi} ${s.because.vi}`),
     mistakes: f.steps.flatMap((s) => s.wrong.map((w) => `${w.text.vi}: ${w.why.vi}`)).slice(0, 3),
+    check: f.steps[0]?.ask.vi,
   }));
 }
 
@@ -121,6 +133,8 @@ function fromTheorems(): ExplainCard[] {
     plain: t.see.vi,
     reasons: t.proof.map((p) => `${p.say.vi} ${p.why.vi}`),
     mistakes: t.traps.map((x) => x.vi),
+    example: `${t.example.title.vi}: ${t.example.steps.map((x) => x.say.vi).join(" ")}`,
+    check: t.practice.short.q.vi,
   }));
 }
 
@@ -135,6 +149,7 @@ function fromScience(): ExplainCard[] {
     reasons: c.giaiThich.vi.slice(1),
     mistakes: [],
     use: c.ungDung[0],
+    check: c.luyen[0]?.q,
   }));
 }
 

@@ -16,6 +16,7 @@ import { groundCards } from "../../server/chat/grounding.ts";
 import { allDang } from "../../src/content/dang/index.ts";
 import { dangByGrade } from "../../src/content/grades/dang/index.ts";
 import { doubtItems, norm } from "./doubt-eval.ts";
+import { teachAnswer } from "../../server/chat/doubts.ts";
 import { pickItems } from "./live-eval.ts";
 
 export const SYSTEM = "Bạn là gia sư toán của Bàn Toán. Mục tiêu: không chỉ giải được bài toán, mà còn hiểu được Toán học. Trả lời thẳng điều được hỏi, giải thích vì sao từng bước, chỉ chỗ hay nhầm và kết thúc bằng một câu hỏi để học sinh tự kiểm tra. Khi giải trọn một bài, kết thúc bằng dòng «Đáp số: …». Khi học sinh xin gợi ý, chỉ gợi ý bước kế tiếp và không nêu đáp số. Công thức viết trong $...$.";
@@ -59,35 +60,27 @@ const CHECK = [
 function explainRows(card: ExplainCard): Row[] {
   const out: Row[] = [];
   const title = plainTitle(card.title);
-  const link = `Xem thêm ở ${card.link} trong Bàn Toán.`;
-  const check = pick(CHECK, card.id);
+  // Câu trả lời theo cách giảng của Bàn Toán (server/chat/pedagogy.ts): trả lời thẳng, ví dụ, lý do, lỗi hay gặp, tự kiểm tra.
   if (card.reasons.length) {
-    const ask = pick(WHY_ASK, card.id + "why")(title);
-    const body = [card.text, `Vì sao:\n${steps(card.reasons)}`];
-    if (card.mistakes[0]) body.push(`Hay nhầm: ${card.mistakes[0]}`);
-    body.push(`${check} ${link}`);
-    out.push({ kind: "why", source: card.id, user: ask, assistant: body.join("\n\n") });
+    out.push({ kind: "why", source: card.id, user: pick(WHY_ASK, card.id + "why")(title), assistant: teachAnswer(card, "why", 260) });
   }
   if (card.plain || card.source === "kien-thuc" || card.source === "bai") {
-    const ask = pick(MEAN_ASK, card.id + "mean")(title);
-    const body = [card.text];
-    if (card.plain) body.push(`Nói dễ hiểu: ${card.plain}`);
-    if (card.reasons[0]) body.push(`Vì sao: ${card.reasons[0]}`);
-    if (card.mistakes[0]) body.push(`Hay nhầm: ${card.mistakes[0]}`);
-    body.push(`${check} ${link}`);
-    out.push({ kind: "meaning", source: card.id, user: ask, assistant: body.join("\n\n") });
+    const body = teachAnswer(card, "meaning", 260);
+    out.push({ kind: "meaning", source: card.id, user: pick(MEAN_ASK, card.id + "mean")(title), assistant: body });
     // Một biến thể gõ không dấu, như học sinh hay gõ trên điện thoại.
-    out.push({ kind: "meaning", source: card.id, user: noAccent(`${title} la gi vay`).toLowerCase(), assistant: body.join("\n\n") });
+    out.push({ kind: "meaning", source: card.id, user: noAccent(`${title} la gi vay`).toLowerCase(), assistant: body });
   }
   if (card.use) {
-    out.push({ kind: "purpose", source: card.id, user: pick(USE_ASK, card.id + "use")(title),
-      assistant: [`Dùng để: ${card.use}`, card.text, `${check} ${link}`].join("\n\n") });
+    out.push({ kind: "purpose", source: card.id, user: pick(USE_ASK, card.id + "use")(title), assistant: teachAnswer(card, "purpose", 260) });
   }
   const mistake = card.mistakes[0];
   const split = mistake?.match(/^(.{12,220}?[.!?])\s+(.+)$/s);
   if (split) {
+    // Học từ ví dụ sai: gọi tên chỗ sai, vì sao sai, đặt cạnh cách đúng, rồi để học sinh tự làm lại.
     out.push({ kind: "wrong", source: card.id, user: `Em làm thế này: ${lower(split[1]!.replace(/[.!?]$/, ""))}. Em sai ở đâu ạ?`,
-      assistant: [`Chỗ chưa đúng: ${split[1]}`, `Sửa lại: ${split[2]}`, card.reasons[0] ? `Vì sao: ${card.reasons[0]}` : "", `Bạn thử làm lại bước đó rồi gửi mình xem nhé. ${link}`].filter(Boolean).join("\n\n") });
+      assistant: [`Chỗ chưa đúng: ${split[1]}`, card.reasons[0] ? `Vì sao sai: ${card.reasons[0]}` : "", `Cách đúng: ${split[2]}`,
+        card.example ? `Ví dụ đúng: ${card.example}` : "",
+        `Tự kiểm tra: bạn làm lại đúng bước đó rồi gửi mình xem nhé? Xem thêm ở ${card.link}.`].filter(Boolean).join("\n\n") });
   }
   return out;
 }
@@ -100,9 +93,10 @@ function dangRows(): Row[] {
       const id = `t:${topic.id}:${i}`;
       const lines = d.viDu.steps.map((s, k) => `${k + 1}) ${s.claim} Vì: ${s.why}`).join("\n");
       out.push({ kind: "solve", source: id, user: d.viDu.prompt,
-        assistant: `Tư duy giải: ${d.nhanDang}\n\n${lines}\n\nĐáp số: ${d.viDu.ket}\n\nHay nhầm: ${d.loi}` });
+        assistant: `Tư duy giải: ${d.nhanDang}\n\n${lines}\n\nĐáp số: ${d.viDu.ket}\n\nHay nhầm: ${d.loi}\n\nTự kiểm tra: bạn thử giải thích bằng lời của mình vì sao bước 1 được phép?` });
+      // Gợi ý theo giàn giáo: mời đoán trước, một câu hỏi dẫn, một bước, rồi để học sinh làm.
       out.push({ kind: "hint", source: id, user: `${d.viDu.prompt}\nGợi ý cho em bước đầu thôi, đừng giải hết.`,
-        assistant: `Tư duy giải: ${d.nhanDang}\n\nBước đầu: ${d.viDu.steps[0]!.claim.replace(/\$[^$]*=\s*-?\d[^$]*\$/g, "…")} Lý do: ${d.viDu.steps[0]!.why}\n\nBạn thử làm bước này rồi gửi mình xem nhé.` });
+        assistant: `Trước khi làm, bạn đoán xem bài này thuộc dạng nào? Dấu hiệu: ${d.nhanDang}\n\nCâu hỏi dẫn: bước đầu tiên bạn cần làm là gì, và vì sao? Gợi ý: ${d.viDu.steps[0]!.why}\n\nBạn thử làm bước đó rồi gửi mình xem nhé?` });
     });
   }
   for (const [g, list] of Object.entries(dangByGrade)) {
@@ -110,9 +104,9 @@ function dangRows(): Row[] {
       const id = `g:${g}:${i}`;
       const lines = d.example.steps.map((s, k) => `${k + 1}) ${s.vi}`).join("\n");
       out.push({ kind: "solve", source: id, user: d.example.prompt.vi,
-        assistant: `Tư duy giải: ${d.spot.vi} ${d.method.map((m) => m.vi).join(" ")}\n\n${lines}\n\nĐáp số: ${d.example.ket.vi}\n\nHay nhầm: ${d.mistake.vi}` });
+        assistant: `Tư duy giải: ${d.spot.vi} ${d.method.map((m) => m.vi).join(" ")}\n\n${lines}\n\nĐáp số: ${d.example.ket.vi}\n\nHay nhầm: ${d.mistake.vi}\n\nTự kiểm tra: bạn thử giải thích bằng lời của mình vì sao cách làm này đúng?` });
       out.push({ kind: "hint", source: id, user: `${d.example.prompt.vi}\nCho em gợi ý thôi ạ.`,
-        assistant: `Tư duy giải: ${d.spot.vi}\n\nBước đầu: ${d.method[0]!.vi}\n\nBạn thử làm bước này rồi gửi mình xem nhé.` });
+        assistant: `Bạn đoán thử trước: bài này cần làm gì đầu tiên? Dấu hiệu: ${d.spot.vi}\n\nCâu hỏi dẫn: ${d.method[0]!.vi.replace(/\.$/, "")}, bạn làm được bước này chưa?\n\nLàm xong bước đó thì gửi mình xem nhé?` });
     });
   }
   if (out.length < cards.length * 2) throw new Error("thiếu dạng bài");

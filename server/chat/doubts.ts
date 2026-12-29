@@ -90,7 +90,7 @@ export async function retrieveExplain(text: string, grade?: number, limit = 3): 
   }).sort((a, b) => b.score - a.score).slice(0, limit);
 }
 
-const SOURCE_VI: Record<ExplainCard["source"], string> = {
+export const SOURCE_VI: Record<ExplainCard["source"], string> = {
   bai: "bài học", "kien-thuc": "kiến thức chuyên đề", "vi-sao": "Vì sao công thức đúng", "dinh-ly": "định lý", "khoa-hoc": "chuyên đề khoa học",
 };
 
@@ -100,7 +100,38 @@ function renderCard(card: ExplainCard): string {
   if (card.reasons.length) parts.push(`Vì sao: ${card.reasons.slice(0, 4).map((r) => cut(r, 220)).join(" ")}`);
   if (card.mistakes.length) parts.push(`Hay nhầm: ${cut(card.mistakes[0]!, 220)}`);
   if (card.use) parts.push(`Dùng để: ${cut(card.use, 200)}`);
+  if (card.example) parts.push(`Ví dụ cụ thể: ${cut(card.example, 240)}`);
+  if (card.check) parts.push(`Câu tự kiểm tra của app: ${cut(card.check, 160)}`);
   return parts.join(" ");
+}
+
+const words = (s: string) => s.split(/\s+/).filter(Boolean).length;
+
+/**
+ * Câu trả lời theo cách giảng của Bàn Toán (server/chat/pedagogy.ts): trả lời thẳng, ví dụ cụ thể, lý do từng bước,
+ * lỗi hay gặp, rồi một câu tự kiểm tra. Dùng cho câu trả lời không cần mô hình và cho dữ liệu huấn luyện.
+ */
+export function teachAnswer(card: ExplainCard, type: DoubtType, limit = 220): string {
+  const head = type === "meaning" && card.plain ? `${cut(card.text, 260)} Nói dễ hiểu: ${cut(card.plain, 200)}` : cut(card.text, 260);
+  const parts = [head];
+  if (type === "purpose" && card.use) parts.push(`Dùng để: ${cut(card.use, 220)}`);
+  if (card.example) parts.push(`Ví dụ: ${cut(card.example, 240)}`);
+  const tail = [
+    card.mistakes[0] ? `Hay nhầm: ${cut(card.mistakes[0], 200)}` : "",
+    `Nguồn: «${card.title}» trong Bàn Toán, xem ở ${card.link}.`,
+    card.check ? `Tự kiểm tra: ${cut(card.check, 180)}` : "Tự kiểm tra: bạn thử giải thích lại bằng lời của mình vì sao điều trên đúng?",
+  ].filter(Boolean);
+  const reasons: string[] = [];
+  for (const r of card.reasons.slice(0, 3)) {
+    const next = [...parts, `Vì sao:\n${[...reasons, r].map((x, i) => `${i + 1}. ${cut(x, 200)}`).join("\n")}`, ...tail].join("\n\n");
+    if (reasons.length && words(next) > limit) break;
+    reasons.push(r);
+  }
+  if (reasons.length) parts.push(`Vì sao:\n${reasons.map((x, i) => `${i + 1}. ${cut(x, 200)}`).join("\n")}`);
+  let out = [...parts, ...tail];
+  // Quá dài thì bỏ ví dụ trước, rồi phần nói dễ hiểu, để giữ câu trả lời, lý do và câu tự kiểm tra.
+  if (words(out.join(" ")) > limit) out = out.filter((p) => !p.startsWith("Ví dụ:"));
+  return out.join("\n\n");
 }
 
 export type DoubtNote = { note: string; type: DoubtType | null; hits: ExplainHit[] };
@@ -135,12 +166,5 @@ export async function offlineDoubtAnswer(question: string, options: { en: boolea
   if (!type || type === "wrong") return null;
   const [top] = await retrieveExplain(question, options.grade, 1);
   if (!top || !explainGrounded(question, top) || top.score < 8 || top.inTitle < 1) return null;
-  const { card } = top;
-  const lines = [`Trong Bàn Toán, phần gần nhất với câu hỏi của bạn là ${SOURCE_VI[card.source]} «${card.title}».`];
-  lines.push(type === "meaning" && card.plain ? `${cut(card.text, 300)} Nói dễ hiểu: ${cut(card.plain, 240)}` : cut(card.text, 300));
-  if (type === "purpose" && card.use) lines.push(`Dùng để: ${cut(card.use, 260)}`);
-  if (card.reasons.length) lines.push(`Vì sao: ${card.reasons.slice(0, 3).map((r) => cut(r, 240)).join(" ")}`);
-  if (card.mistakes.length) lines.push(`Hay nhầm: ${cut(card.mistakes[0]!, 240)}`);
-  lines.push(`Xem đủ ở ${card.link}. Nếu chưa đúng ý bạn hỏi, bạn nói rõ thêm một chút nhé. Bạn thử nói lại bằng lời của mình vì sao điều này đúng?`);
-  return lines.join("\n");
+  return teachAnswer(top.card, type);
 }

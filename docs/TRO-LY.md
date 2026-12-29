@@ -79,6 +79,12 @@ Khi không có mô hình (chế độ mẫu) hoặc mô hình lỗi, thắc mắ
 
 Đo: `tsx scripts/tutor/doubt-eval.ts` trên 101 câu thắc mắc kiểu học sinh (`scripts/tutor/doubts.json`, do người soạn bộ đo viết, không lấy từ tin nhắn thật). `scripts/tutor-doubts.test.ts` chặn khi mức tụt.
 
+### Cách giảng dễ hiểu (`server/chat/pedagogy.ts`)
+
+Mọi lời dặn gửi mô hình có thêm cách giảng: nối với điều học sinh đã biết, ví dụ cụ thể trước quy tắc, mỗi lượt một ý, mời đoán trước và hỏi một câu dẫn khi học sinh đang làm bài, nêu lỗi hay gặp cạnh cách đúng, kết bằng câu hỏi tự kiểm tra. Câu trả lời không cần mô hình và dữ liệu huấn luyện theo cùng khuôn (`teachAnswer` trong `server/chat/doubts.ts`). Nguồn nghiên cứu ghi ở đầu `pedagogy.ts`.
+
+Thang dễ hiểu (`clarity`, bản Python ở `training/eval_tutor.py`) chấm cấu trúc câu trả lời: trả lời thẳng ở câu đầu, có ví dụ, có lý do, có lỗi hay gặp, kết bằng câu tự kiểm tra, không quá 220 từ. Thang này không đo độ đúng.
+
 ## Huấn luyện mô hình riêng (`training/`)
 
 Xem `training/README.md`: dữ liệu chỉ từ nội dung app, sổ Colab tinh chỉnh LoRA trên GPU miễn phí, chấm trước và sau, thẻ mô hình và script đăng Hugging Face (chỉ khi chủ dự án quyết định).

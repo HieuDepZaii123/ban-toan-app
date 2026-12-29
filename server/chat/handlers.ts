@@ -10,6 +10,7 @@ import { safetyReply, shareableTurns } from "../../src/chat/safety.ts";
 import type { Limit, Quota } from "./limit.ts";
 import type { ChatImage } from "./model.ts";
 import { learnerGrade, learningInstructions } from "./learning.ts";
+import { pedagogy } from "./pedagogy.ts";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const MAX_TURNS = 8;
@@ -206,7 +207,7 @@ export async function handleChat(request: Request, env: ChatEnv): Promise<Respon
       import("./doubts.ts").then(({ doubtNote }) => doubtNote(last.content, { en: english, grade })).then((d) => d.note),
     ]).then((parts) => parts.join("")).catch(() => "");
     const reply=env.mode==="demo"?demoReply(last.content,topicId)
-      :await env.complete(TUTOR_INSTRUCTIONS+learningInstructions(body.activity,body.learner,mode,body.language)+MODE_INSTRUCTIONS[mode]+note+photo+ground+(math?.note??""),messages,image??undefined);
+      :await env.complete(TUTOR_INSTRUCTIONS+learningInstructions(body.activity,body.learner,mode,body.language)+pedagogy(english)+MODE_INSTRUCTIONS[mode]+note+photo+ground+(math?.note??""),messages,image??undefined);
     const text=normalizeMath(reply).trim();
     if (!text) return await offlineOr(last.content, english, grade);
     return json(200, { reply: text, mode: env.mode, remaining, limit: dailyLimit, premium });
