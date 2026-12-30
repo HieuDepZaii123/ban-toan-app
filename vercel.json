@@ -119,6 +119,14 @@
       "destination": "/index.html"
     },
     {
+      "source": "/tai-khoan",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/lo-trinh",
+      "destination": "/index.html"
+    },
+    {
       "source": "/tai-lieu",
       "destination": "/index.html"
     },
