@@ -283,6 +283,14 @@
       "destination": "/index.html"
     },
     {
+      "source": "/phan-tich-thpt",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/en/phan-tich-thpt",
+      "destination": "/index.html"
+    },
+    {
       "source": "/luyen-lop",
       "destination": "/index.html"
     },
