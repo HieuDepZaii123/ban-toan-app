@@ -466,7 +466,6 @@ const spaPages: Array<{ path: string; title: string; description: string; noinde
   { path: "/danh-gia", title: "Đánh giá kiến thức · Bàn Toán", description: "Làm bài đánh giá ngắn để kiểm tra kiến thức và nhận lộ trình học tập phù hợp." },
   { path: "/thi-nghiem", title: "Thí nghiệm Toán · Bàn Toán", description: "14 phòng thí nghiệm Toán THPT với 94 thử thách: đặt hình, đoán trước kết quả, kéo thanh trượt rồi kiểm bằng phép tính." },
   { path: "/tu-duy", title: "Tư duy và sáng tạo · Bàn Toán", description: "Bài toán để nghĩ chứ không chỉ để tính: tìm lỗi sai, tìm phản ví dụ, tự ra đề, thử nhiều cách giải và ước lượng, theo lớp 1–12 và chuyên đề THPT." },
-  { path: "/phan-tich-thpt", title: "Giải mã 15 chuyên đề THPT · Bàn Toán", description: "Khám phá 15 chuyên đề Toán lớp 10–12 bằng câu đố, thí nghiệm, bài giải từng bước và những lỗi dễ mắc từ đại số đến xác suất." },
   { path: "/vi-sao", title: "Vì sao công thức đúng · Bàn Toán", description: "Tự dựng lại 16 công thức Toán hay dùng từng bước: hằng đẳng thức, nghiệm bậc hai, Viète, Pythagore, định lý cosin, cấp số, tổ hợp, đạo hàm, logarit và xác suất có điều kiện." },
   { path: "/khong-may-tinh", title: "Vòng không máy tính · Bàn Toán", description: "Mười câu tính nhẩm bằng một ý hay, đoán cỡ đáp số trước khi tính và tập nhận ra khi máy tính hiện một con số vô lý." },
   { path: "/to-mo", title: "Góc tò mò · Bàn Toán", description: "Mỗi ngày một câu đố toán nhỏ và những kết quả bất ngờ như trùng ngày sinh, gấp giấy tới Mặt Trăng, đổi cửa hay giữ cửa: đoán trước rồi tự kéo để kiểm tra." },
@@ -495,6 +494,22 @@ for (const page of spaPages) {
     noindex: page.noindex,
     body: `<article>${breadcrumb(page.path, page.title.split(" · ")[0] ?? page.title)}<h1>${escapeHtml(page.title)}</h1>${paragraph(page.description)}<p><a href="/">Về trang chủ Bàn Toán</a></p></article>`,
     structuredData: [learningResource(page.title, page.path, page.description, "Study guide"), breadcrumbData(page.path, page.title.split(" · ")[0] ?? page.title)],
+  });
+}
+
+for (const english of [false, true]) {
+  const path = english ? "/en/phan-tich-thpt" : "/phan-tich-thpt";
+  const title = english ? "15 high-school topics decoded" : "Giải mã 15 chuyên đề THPT";
+  const lead = english
+    ? "Explore 15 grade 10–12 math topics through puzzles, experiments, worked solutions, and common mistakes from algebra to probability."
+    : "Khám phá 15 chuyên đề Toán lớp 10–12 bằng câu đố, thí nghiệm, bài giải từng bước và những lỗi dễ mắc từ đại số đến xác suất.";
+  addPage({
+    path,
+    title: `${title} · Bàn Toán`,
+    description: lead,
+    interactive: true,
+    body: `<article>${breadcrumb(path, title, english)}<h1>${escapeHtml(title)}</h1>${paragraph(lead)}<p><a href="${english ? "/en" : "/"}">${english ? "Back to the home page" : "Về trang chủ Bàn Toán"}</a></p></article>`,
+    structuredData: [learningResource(title, path, lead, "Study guide", english ? "en" : "vi"), breadcrumbData(path, title)],
   });
 }
 

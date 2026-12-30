@@ -284,11 +284,11 @@
     },
     {
       "source": "/phan-tich-thpt",
-      "destination": "/index.html"
+      "destination": "/phan-tich-thpt/index.html"
     },
     {
       "source": "/en/phan-tich-thpt",
-      "destination": "/index.html"
+      "destination": "/en/phan-tich-thpt/index.html"
     },
     {
       "source": "/luyen-lop",
