@@ -295,6 +295,26 @@ export const MIGRATIONS: readonly (readonly string[])[] = [
         ROUND((percentile_cont(0.5) WITHIN GROUP (ORDER BY (r.at - f.started) / 86400000.0))::numeric, 1) AS median_days
       FROM reached r JOIN first_seen f ON f.skill = r.skill AND f.learner = r.learner GROUP BY r.skill`,
   ],
+  [
+    // Mã thiết bị của tài khoản (server/account/passes.ts): chỉ giữ bản băm. Xóa tài khoản là xóa hết mã.
+    `CREATE TABLE IF NOT EXISTS account_passes (
+      id BIGSERIAL PRIMARY KEY,
+      pass_hash TEXT NOT NULL UNIQUE,
+      user_id UUID NOT NULL,
+      created_at BIGINT NOT NULL
+    )`,
+    "CREATE INDEX IF NOT EXISTS account_passes_user ON account_passes (user_id, id)",
+    "ALTER TABLE account_passes ENABLE ROW LEVEL SECURITY",
+    `DO $$
+    BEGIN
+      IF EXISTS (SELECT 1 FROM pg_namespace WHERE nspname = 'auth') THEN
+        EXECUTE 'ALTER TABLE account_passes ADD CONSTRAINT account_passes_user_fk FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE';
+      END IF;
+    EXCEPTION WHEN OTHERS THEN
+      RAISE WARNING 'account_passes foreign key skipped: %', SQLERRM;
+    END
+    $$`,
+  ],
 ];
 
 /** Khóa advisory riêng của app (số tùy chọn, cố định). */
