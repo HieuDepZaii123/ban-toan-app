@@ -189,3 +189,17 @@ test("decay and selection maths", () => {
   expect(recessiveAfter(0.5, 3)).toBeCloseTo(0.2, 12);
   expect(recessiveAfter(0.02, 50)).toBeCloseTo(0.01, 12);
 });
+
+test("topics retelling Kiyosaki's \"Fake\" show another view and their sources", async () => {
+  renderAt("/khoa-hoc/kinh-te", <ScienceStudy id="kinh-te" />);
+  for (const title of [/Tiền pháp định, lạm phát và sức mua/, /Tiền sinh ra từ nợ, khoản vay và đòn bẩy/, /"Thầy giả", phí và cách kiểm/]) {
+    expect(screen.getAllByText(title).length).toBeGreaterThan(0);
+  }
+  const box = within(await openTopic(/Tài sản, tiêu sản và dòng tiền/));
+  expect(within(box.getByRole("region", { name: "Góc nhìn phản biện" })).getByText(/tiền thuê ngầm định/)).toBeInTheDocument();
+  const sources = within(box.getByRole("region", { name: "Nguồn" })).getAllByRole("link");
+  expect(sources.length).toBeGreaterThanOrEqual(2);
+  for (const link of sources) expect(link).toHaveAttribute("href", expect.stringMatching(/^https:\/\//));
+  fireEvent.click(box.getAllByRole("button", { name: "Lời giải" })[1]!);
+  expect(box.getByText(/theo chính định nghĩa của Kiyosaki đây đang là tiêu sản/)).toBeInTheDocument();
+});
