@@ -130,7 +130,18 @@ function Window({ mode, onMode, img, onImg }: { mode: SceneMode; onMode: (mode: 
     let cx = 0;
     let cy = 0;
     let raf = 0;
+    // Coalesce pointer events before measuring layout. Read before writing CSS.
+    let pending: PointerEvent | null = null;
+    const measure = (point: PointerEvent) => {
+      const box = node.getBoundingClientRect();
+      if (!box.width || !box.height) return;
+      const nx = Math.max(-1, Math.min(1, (point.clientX - (box.left + box.width / 2)) / (box.width * 0.9)));
+      const ny = Math.max(-1, Math.min(1, (point.clientY - (box.top + box.height / 2)) / (box.height * 1.4)));
+      ty = nx * max;
+      tx = -ny * max * 0.65;
+    };
     const loop = () => {
+      if (pending) { measure(pending); pending = null; }
       cx += (tx - cx) * 0.14;
       cy += (ty - cy) * 0.14;
       node.style.setProperty("--rx", `${cx.toFixed(2)}deg`);
@@ -140,19 +151,16 @@ function Window({ mode, onMode, img, onImg }: { mode: SceneMode; onMode: (mode: 
     const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
     const move = (event: PointerEvent) => {
       if (!max) return;
-      const box = node.getBoundingClientRect();
-      const nx = Math.max(-1, Math.min(1, (event.clientX - (box.left + box.width / 2)) / (box.width * 0.9)));
-      const ny = Math.max(-1, Math.min(1, (event.clientY - (box.top + box.height / 2)) / (box.height * 1.4)));
-      ty = nx * max;
-      tx = -ny * max * 0.65;
+      pending = event;
       kick();
     };
-    const reset = () => { tx = 0; ty = 0; kick(); };
+    const reset = () => { pending = null; if (!max) return; tx = 0; ty = 0; kick(); };
     const syncMotion = () => {
       max = prefersCalmMotion() ? 0 : 8;
       if (!max) {
         cancelAnimationFrame(raf);
         raf = 0;
+        pending = null;
         tx = ty = cx = cy = 0;
         node.style.setProperty("--rx", "0deg");
         node.style.setProperty("--ry", "0deg");
