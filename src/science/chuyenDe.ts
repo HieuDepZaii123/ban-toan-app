@@ -14,6 +14,7 @@ import { vatLy12 } from "./chuyenDeLy12.ts";
 import { hoa12 } from "./chuyenDeHoa12.ts";
 import { sinh12 } from "./chuyenDeSinh12.ts";
 import { kinhTe } from "./chuyenDeKinhTe.ts";
+import { fake } from "./chuyenDeFake.ts";
 
 const R = String.raw;
 
@@ -34,6 +35,10 @@ export type ChuyenDe = {
   kyNang: Pair;
   /** Hình hoặc phòng thử đi kèm, vẽ trong ScienceChuyenDe. */
   lab?: "portfolio" | "ledger" | "rsa" | "caesar" | "pendulum" | "hardy" | "decay" | "selection";
+  /** Góc nhìn phản biện khi chuyên đề kể lại quan điểm của một tác giả; hai thứ tiếng cùng số đoạn. */
+  phanBien?: { vi: string[]; en: string[] };
+  /** Nguồn đã dùng, mỗi nguồn một nhãn và một địa chỉ https. */
+  nguon?: { label: string; url: string }[];
   luyen: ChuyenDeDrill[];
 };
 
@@ -662,6 +667,7 @@ export const chuyenDe: ChuyenDe[] = [
   ...sinh,
   ...sinh12,
   ...kinhTe,
+  ...fake,
 ];
 
 export function chuyenDeFor(area: ScienceId): ChuyenDe[] {

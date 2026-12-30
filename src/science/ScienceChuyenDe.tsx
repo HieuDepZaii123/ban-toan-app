@@ -47,6 +47,20 @@ function TopicBody({ item, lang }: { item: ChuyenDe; lang: Lang }) {
       {item.lab === "selection" && <SelectionLab lang={lang} />}
       <p><b>{t(lang, "Ứng dụng thực tế:", "Real-life use:")}</b> {t(lang, ...item.ungDung)}</p>
       <p><b>{t(lang, "Kỹ năng rèn được:", "Skills you build:")}</b> <MathText text={t(lang, ...item.kyNang)} /></p>
+      {item.phanBien && (
+        <section aria-label={t(lang, "Góc nhìn phản biện", "Another view")}>
+          <p><b>{t(lang, "Góc nhìn phản biện:", "Another view:")}</b></p>
+          {(lang === "en" ? item.phanBien.en : item.phanBien.vi).map((text) => <p key={text}><MathText text={text} /></p>)}
+        </section>
+      )}
+      {item.nguon && (
+        <section aria-label={t(lang, "Nguồn", "Sources")}>
+          <p><b>{t(lang, "Nguồn:", "Sources:")}</b></p>
+          <ul>
+            {item.nguon.map((src) => <li key={src.url + src.label}><a href={src.url} target="_blank" rel="noopener noreferrer">{src.label}</a></li>)}
+          </ul>
+        </section>
+      )}
       {item.luyen.map((drill, i) => (
         <Exercise key={drill.q} drill={drill} lang={lang} number={item.luyen.length > 1 ? i + 1 : undefined} />
       ))}
