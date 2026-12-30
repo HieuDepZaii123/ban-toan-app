@@ -1,3 +1,4 @@
+import { useReading } from "../content/i18n/useReading.ts";
 import { useId, useState } from "react";
 import type { Application, ExerciseSet } from "../content/applications/types.ts";
 import { parseNumericAnswer } from "../lib/parseNumericAnswer.ts";
@@ -28,8 +29,9 @@ function Practice({ exercises, name }: { exercises: ExerciseSet; name: string })
   const [active, setActive] = useState(0);
   const [attempts, setAttempts] = useState(() => exercises.map(() => blank));
   const exercise = exercises[active]!;
-  const [question, hint, solution] = exercise[lang];
-  const choices = exercise.choices?.[lang];
+  const { translate } = useReading("sciencePractice");
+  const [question, hint, solution] = exercise[lang].map(translate) as [string, string, string];
+  const choices = exercise.choices?.[lang].map(translate);
   const { raw, checked, help } = attempts[active]!;
   const results = exercises.map((item, index) => grade(item, attempts[index]!));
   const solved = results.filter(result => result === "correct").length;
@@ -66,9 +68,9 @@ function Practice({ exercises, name }: { exercises: ExerciseSet; name: string })
           </button>
         ))}
       </div>
-      <p id={id} lang={lang} aria-live="polite"><MathText text={question} /></p>
+      <p id={id} lang={ui} aria-live="polite"><MathText text={question} /></p>
       {choices ? (
-        <div role="radiogroup" aria-labelledby={id} lang={lang} className="concept-choices">
+        <div role="radiogroup" aria-labelledby={id} lang={ui} className="concept-choices">
           {choices.map((choice, index) => (
             <label key={index}>
               <input type="radio" name={id} checked={raw === String(index)} onChange={() => edit(String(index))} />
@@ -100,7 +102,7 @@ function Practice({ exercises, name }: { exercises: ExerciseSet; name: string })
           : choices ? t(ui, "Hãy chọn một đáp án.", "Choose an answer.")
           : t(ui, "Nhập một số hoặc phân số có mẫu khác 0, chẳng hạn 3/4.", "Enter a number or a fraction with a nonzero denominator, such as 3/4."))}
       </p>
-      {help && <p className="concept-help" lang={lang}>
+      {help && <p className="concept-help" lang={ui}>
         <MathText text={help === "hint" ? hint : solution} />
       </p>}
     </form>}
