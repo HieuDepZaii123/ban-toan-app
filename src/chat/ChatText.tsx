@@ -3,12 +3,13 @@ import { useLang } from "../ui/useLang.ts";
 import { A } from "../lib/route.tsx";
 import { MathText } from "../ui/MathText.tsx";
 import { diagramBlocks, sanitizeSvg } from "./diagram.ts";
+import { saveDrawing } from "./saveImage.ts";
 
 type Piece =
   | { kind: "text"; text: string }
   | { kind: "link"; href: string; label: string };
 
-const TOKEN = /\$[^$]+\$|\[[^\]]+\]\(\/(?:t\/[a-z0-9-]+|nang-cap)\)/g;
+const TOKEN = /\$[^$]+\$|\[[^\]]+\]\(\/(?:(?:t\/[a-z0-9-]+|kien-thuc\/\d+\/[a-z0-9-]+)(?:\?tab=mo-phong)?|nang-cap)\)/g;
 
 function pieces(text: string): Piece[] {
   const out: Piece[] = [];
@@ -19,7 +20,7 @@ function pieces(text: string): Piece[] {
     const token = match[0];
     if (token.startsWith("$")) out.push({ kind: "text", text: token });
     else {
-      const link = /^\[([^\]]+)\]\((\/(?:t\/[a-z0-9-]+|nang-cap))\)$/.exec(token);
+      const link = /^\[([^\]]+)\]\((\/(?:(?:t\/[a-z0-9-]+|kien-thuc\/\d+\/[a-z0-9-]+)(?:\?tab=mo-phong)?|nang-cap))\)$/.exec(token);
       if (link?.[1] && link[2]) out.push({ kind: "link", label: link[1], href: link[2] });
     }
     cursor = start + token.length;
@@ -67,6 +68,9 @@ function DiagramImage({ svg, fallback }: { svg: string; fallback: string }) {
         style={{ maxWidth: "100%", height: "auto" }}
         onError={() => setBad(true)}
       />
+      <button type="button" className="text-btn" onClick={() => void saveDrawing(drawing.url)}>
+        {lang === "en" ? "Save image" : "Tải ảnh về"}
+      </button>
     </div>
   );
 }

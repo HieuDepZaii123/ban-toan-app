@@ -7,6 +7,8 @@ import { ABOUT_APPLICATIONS } from "../content/about/aboutApplications.ts";
 import { ABOUT_DIFFERENCES } from "../content/about/aboutDifferences.ts";
 import { ABOUT_FAQ } from "../content/about/aboutFaq.ts";
 import { ABOUT_STORY } from "../content/about/aboutStory.ts";
+import { LearningPurpose } from "../content/about/LearningPurpose.tsx";
+import { ClassParty } from "../content/about/ClassParty.tsx";
 
 /** Trang giới thiệu Bàn Toán. Không bịa đội ngũ, số liệu hay giải thưởng. */
 export function AboutPage() {
@@ -25,6 +27,8 @@ export function AboutPage() {
       lead={story.lead}
     >
       <div className="about-reveal">
+      <LearningPurpose />
+      <ClassParty />
       <section className="policy stream why-story" aria-labelledby="about-story">
         <h2 id="about-story">{story.title}</h2>
         {story.chapters.map((chapter) => (

@@ -1,4 +1,6 @@
 import "./tutorLayout.css";
+import { DocumentReview } from "./DocumentReview.tsx";
+import { acceptedDocuments, isDocument } from "./documentReader.ts";
 import { localReply } from "./localTutor.ts";
 import { safetyReply, shareableTurns } from "./safety.ts";
 import { useEffect, useRef, useState } from "react";
@@ -13,13 +15,15 @@ import { mockTutor } from "./mock.ts";
 import { deviceId } from "../lib/device.ts";
 import { parentModeOn, useParentMode } from "../parent/parentMode.ts";
 import { canUseCamera, thumbnail } from "./photo.ts";
+import { saveImage } from "./saveImage.ts";
 import { PhotoStudio, type StudioStart } from "./PhotoStudio.tsx";
 import { usePremium } from "../premium/license.ts";
 import { track } from "../lib/usage.ts";
 import { appliedExamples } from "./appliedExamples.ts";
 import { TOPIC_QUICK, topicById } from "./tutorCopy.ts";
 import { useSlice } from "../lib/store.ts";
-import { skills, topics } from "./adaptiveTasks.ts";
+import { skills, topics, type Skill } from "./adaptiveTasks.ts";
+import { nextStep, roadmap, similarSkill } from "./learningPath.ts";
 import { coach, commands, defaults, loadProfile, recommend, storageKey, type Round, type Profile, type Action } from "./personalCoach.ts";
 
 type Turn = { role: "user" | "assistant"; content: string; private?: boolean };
@@ -195,6 +199,13 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
     setPracticeDraft("");
     box.current?.focus();
   }
+  function practiseSkill(skill:Skill){
+    changeActivity("practice");
+    pickMode("hint");
+    practice(topics[skill][lang==="en"?1:0],"practice");
+  }
+  const upcoming=nextStep(profile.tracks);
+  const similar=similarSkill([...turns].reverse().map(turn=>turn.role==="user"?turn.content:"").find(text=>/\d/.test(text))??"");
   const actions:Action[]=round?.stage==="open"?["hint"]:["next"];
   const canSummarize=round?.stage==="open" && round.completed===round.target;
   if(round?.stage==="open" && round.misses)actions.push("next");
@@ -205,7 +216,7 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
   const [photo, setPhoto] = useState<string | null>(null);
   const [studio, setStudio] = useState<StudioStart | null>(null);
   /** Small copies of photos sent this session, shown in the log (not saved: photos stay off the device's storage). */
-  const [shots, setShots] = useState<Map<Turn, string>>(() => new Map());
+  const [shots, setShots] = useState<Map<Turn, { small: string; full: string }>>(() => new Map());
   const [dragging, setDragging] = useState(false);
   const premiumState = usePremium();
   const [modelFile, setModelFile] = useState<File|null>(null);
@@ -213,6 +224,11 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
   const isPremium = premiumState.kind === "active" || meta.premium === true;
   const parentOn = useParentMode();
   const picker = useRef<HTMLInputElement>(null);
+  const documentPicker = useRef<HTMLInputElement>(null);
+  const [attachment,setAttachment] = useState<{file:File;id:number}|null>(null);
+  function attachDocument(file:File) {
+    setAttachment(old=>({file,id:(old?.id ?? 0)+1}));
+  }
   /** The device's own camera app, for browsers without a live camera view. */
   const snap = useRef<HTMLInputElement>(null);
   const box = useRef<HTMLTextAreaElement>(null);
@@ -323,7 +339,7 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
     setTurns([...turns, asked].slice(-12));
     if (attached) {
       void thumbnail(attached).then((small) => {
-        if (small) setShots((current) => new Map(current).set(asked, small));
+        if (small) setShots((current) => new Map(current).set(asked, { small, full: attached }));
       });
     }
     if (text === undefined) setDraft("");
@@ -345,7 +361,7 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
           try {
             reply = await (await import("./generateLocal.ts")).generate(content, lang === "en", sentMode, modelFile);
           } catch {
-            setNote(t(lang,"Không chạy được mô hình. Kiểm tra tệp GGUF và bộ nhớ.","Cannot run the model. Check the GGUF file and memory."));
+            setNote(t(lang,"Chưa chạy được AI trên máy. Kiểm tra tệp mô hình và dung lượng còn trống.","The on-device AI did not run. Check the model file and free memory."));
           }
         }
       } else if (mock) {
@@ -432,7 +448,12 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
         if (!Array.from(event.dataTransfer.types).includes("Files")) return;
         event.preventDefault();
         setDragging(false);
-        openPhoto(imageIn(event.dataTransfer.items) ?? event.dataTransfer.files[0]);
+        const file = event.dataTransfer.files[0];
+        if (isDocument(file)) {
+          if (!busy && !review && !learning && !photo && file) attachDocument(file);
+          return;
+        }
+        openPhoto(imageIn(event.dataTransfer.items) ?? file);
       }}
     >
       <header className="chat-head">
@@ -493,6 +514,16 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
             pickMode("hint");
             practice(suggested,key);
           }}>{learning? t(lang,"Bắt đầu","Start"):t(lang,"Luyện ngay","Practise now")} · {suggested}</button>
+          <details>
+            <summary>{t(lang,"Lộ trình kiến thức","Knowledge roadmap")}</summary>
+            <p>{upcoming?t(lang,"Nên học tiếp: ","Suggested next: ")+topics[upcoming][lang==="en"?1:0]:t(lang,"Hãy tự thử các bài khó hơn.","Try harder problems.")}</p>
+            <ul>{roadmap(profile.tracks,lang==="en").map(row=><li key={row.skill}>
+              <button type="button" className="text-btn" disabled={busy||!!practiceDraft.trim()||!!photo} onClick={e=>{
+                e.currentTarget.closest("details.chat-learning")?.removeAttribute("open");
+                practiseSkill(row.skill);
+              }}>{row.title}</button> · {row.label}{row.needs?t(lang," · cần: "," · needs: ")+row.needs:""}
+            </li>)}</ul>
+          </details>
           {Object.keys(profile.tracks).length>0 && <details>
             <summary>{t(lang,"Tiến độ theo chủ đề","Progress by topic")}</summary>
             <p>{t(lang,"Đúng lần đầu, không xin thêm gợi ý. Tính tối đa 6 bài gần nhất mỗi chủ đề.","First-try successes without extra hints, over up to six recent tasks per topic.")}</p>
@@ -503,11 +534,11 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
           </details>}
         </div>}
       {offline && <details>
-        <summary>{t(lang,"AI sinh lời giải trên máy","On-device generation")}</summary>
+        <summary>{t(lang,"AI chạy ngay trên máy (thử nghiệm)","AI on your device (experimental)")}</summary>
         <label><input type="checkbox" disabled={busy} checked={generate} onChange={e=>setGenerate(e.target.checked)}/>
           {t(lang,"Thử khi bộ giải chưa có đáp án. Có thể chậm và sai.","Try on unsolved questions. May be slow or incorrect.")}</label>
-        <p>{t(lang,"Máy chủ phát triển dùng Qwen mặc định. Bản dựng cần chọn tệp GGUF tin cậy.","Development uses Qwen by default. Select a trusted GGUF file for built releases.")}</p>
-        <input type="file" accept=".gguf" disabled={busy} aria-label="GGUF" onChange={e=>setModelFile(e.target.files?.[0]??null)}/>
+        <p>{t(lang,"Cần chọn một tệp mô hình AI (đuôi .gguf) đã tải sẵn từ nguồn bạn tin cậy.","Choose an AI model file (.gguf) that you downloaded from a source you trust.")}</p>
+        <input type="file" accept=".gguf" disabled={busy} aria-label={t(lang,"Tệp mô hình AI","AI model file")} onChange={e=>setModelFile(e.target.files?.[0]??null)}/>
       </details>}
       </details>
       {storageIssue && <p role="alert" className="chat-note">{t(lang,"Không cập nhật được bộ nhớ trình duyệt. Bản lưu cũ có thể vẫn còn.","Browser storage could not be updated. Previous data may remain.")}</p>}
@@ -518,7 +549,10 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
         {visible.map((turn, index) => (
           <article key={`${learning}-${turn.role}-${index}-${turn.content.slice(0,32)}`} className={`chat-turn is-${turn.role}`}>
             <b>{turn.role === "user" ? t(lang, "Bạn", "You") : t(lang, "Trợ lý", "Tutor")}</b>
-            {shots.get(turn) ? <img className="chat-shot" src={shots.get(turn)} alt={t(lang, "Ảnh đề bài đã gửi", "Photo you sent")} /> : null}
+            {shots.get(turn) ? <>
+              <img className="chat-shot" src={shots.get(turn)!.small} alt={t(lang, "Ảnh đề bài đã gửi", "Photo you sent")} />
+              <button type="button" className="text-btn" onClick={() => saveImage(shots.get(turn)!.full, "de-bai")}>{t(lang, "Tải ảnh về", "Save image")}</button>
+            </> : null}
             <Bubble role={turn.role} content={turn.content} />
             {turn.role === "assistant" && index === visible.length - 1 ? (
               learning && round ? <div className="coach-actions">{actions.map(action=>{
@@ -528,7 +562,12 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
                   {label}
                 </button>;
               })}</div> :
-                <FollowUps content={turn.content} fallbackId={studying?.id} busy={busy} onAsk={(item) => void send(item)} />
+                <>
+                  <FollowUps content={turn.content} fallbackId={studying?.id} busy={busy} onAsk={(item) => void send(item)} />
+                  {offline && similar ? <button type="button" className="text-btn" disabled={busy||!!practiceDraft.trim()} onClick={()=>practiseSkill(similar)}>
+                    {t(lang,"Bài tương tự","Similar exercise")} · {topics[similar][lang==="en"?1:0]}
+                  </button> : null}
+                </>
             ) : null}
           </article>
         ))}
@@ -601,6 +640,7 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
             <span>
               <button type="button" className="text-btn" onClick={() => void fetch(photo).then((res) => res.blob()).then((blob) => setStudio({ kind: "file", file: blob }))}>{t(lang, "Sửa", "Edit")}</button>
               <button type="button" className="text-btn" onClick={() => setPhoto(null)}>{t(lang, "Bỏ ảnh", "Remove photo")}</button>
+              <button type="button" className="text-btn" onClick={() => saveImage(photo, "de-bai")}>{t(lang, "Tải ảnh về", "Save image")}</button>
             </span>
           </span>
         </div>
@@ -666,13 +706,26 @@ export function ChatPanel({ onClose, question }: { onClose: () => void; question
           {t(lang, "Chọn ảnh", "Choose photo")}
         </button>
         {offline || isPremium ? null : <span className="chat-lock">Plus</span>}
+        {!photo && <>
+          <input hidden ref={documentPicker} type="file" accept={acceptedDocuments} onChange={e=>{
+            const file=e.currentTarget.files?.[0];
+            if (file) attachDocument(file);
+            e.currentTarget.value="";
+          }}/>
+          <button type="button" className="text-btn chat-photo-btn" disabled={busy} onClick={()=>documentPicker.current?.click()}>
+            {t(lang,"Tải PDF, Word","Upload PDF, Word")}
+          </button>
+        </>}
         <small className="chat-photo-hint">{t(lang, "hoặc dán (Ctrl+V), kéo ảnh vào đây", "or paste (Ctrl+V) or drop a picture here")}</small>
       </div>}
       {photo && !offline && tutorMode==="solve" && <small>{t(lang,"Đọc ảnh và gửi đề đã xác nhận dùng hai lượt hỏi.","Reading the photo and sending the checked text use two requests.")}</small>}
+      {attachment && !photo && !review && !learning && <DocumentReview key={attachment.id} file={attachment.file} lang={lang} draft={draft} busy={busy}
+        close={()=>setAttachment(null)} insert={value=>{setDraft(value);setAttachment(null);box.current?.focus();}}/>}
       {review && <div className="chat-photo-review">
         <strong>{t(lang,"Ảnh gốc","Original image")}</strong>
         {note && <p role="status">{note}</p>}
         <img src={review.image} alt={t(lang,"Ảnh đề gốc","Original problem")} style={{width:"100%",maxHeight:"25vh",objectFit:"contain"}} />
+        <button type="button" className="text-btn" onClick={()=>saveImage(review.image,"de-bai")}>{t(lang,"Tải ảnh về","Save image")}</button>
         <p role="status" id="review-signs">{t(lang,"So sánh = và ≠, < và ≤, dấu âm, số mũ, ⊥ và ∥. Sửa đề bên dưới nếu cần.","Compare = and ≠, < and ≤, minus signs, powers, ⊥ and ∥. Edit the text below if needed.")}</p>
         {draft.length>1500 && <p role="alert">{t(lang,"Rút gọn còn 1.500 ký tự.","Shorten to 1,500 characters.")}</p>}
       </div>}
