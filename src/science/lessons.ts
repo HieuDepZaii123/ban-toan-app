@@ -204,8 +204,18 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
   },
   "kinh-te": {
     basic: {
-      bits: ["Đo chi phí cơ hội bằng sản lượng bị bỏ qua khi chỉ có hai lựa chọn loại trừ nhau.", "Ví dụ, cùng một giờ lò có thể nướng 30 ổ bánh mì hoặc 10 bánh ngọt. Chọn cả mẻ bánh mì đồng nghĩa bỏ qua 10 bánh ngọt."],
-      bitsEn: ["With two mutually exclusive options, measure opportunity cost in units of the output forgone.", "For example, an oven can bake 30 loaves or 10 cakes in an hour. Choosing the full batch of bread costs 10 cakes."],
+      bits: [
+        "Đo chi phí cơ hội bằng sản lượng bị bỏ qua khi chỉ có hai lựa chọn loại trừ nhau.",
+        "Ví dụ, cùng một giờ lò có thể nướng 30 ổ bánh mì hoặc 10 bánh ngọt. Chọn cả mẻ bánh mì đồng nghĩa bỏ qua 10 bánh ngọt.",
+        "Điểm hòa vốn là sản lượng mà doanh thu vừa đủ bù chi phí cố định cộng chi phí biến đổi: $Q = F / (P - V)$ với $P > V$.",
+        "Chi phí chìm là khoản đã tiêu và không thể hoàn lại. Khi so sánh hai phương án từ hiện tại, bỏ qua chi phí chìm để tránh quyết định sai.",
+      ],
+      bitsEn: [
+        "With two mutually exclusive options, measure opportunity cost in units of the output forgone.",
+        "For example, an oven can bake 30 loaves or 10 cakes in an hour. Choosing the full batch of bread costs 10 cakes.",
+        "Break-even output is where revenue covers fixed plus variable costs: $Q = F / (P - V)$ for $P > V$.",
+        "Sunk costs are already spent and cannot be recovered. Ignore sunk costs when comparing choices from now on.",
+      ],
       drill: {
         q: "Một ca lò làm được 60 ổ bánh mì hoặc 24 bánh ngọt. Nếu có thể chia thời gian theo tỉ lệ với tốc độ không đổi, làm 20 ổ bánh mì phải bỏ qua bao nhiêu bánh ngọt?",
         qEn: "An oven can produce 60 loaves or 24 cakes per shift. If time can be split at constant production rates, how many cakes are forgone to make 20 loaves?",
@@ -213,10 +223,36 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
         stepsEn: ["Find the fraction of a shift needed for 20 loaves.", "20/60 = 1/3 of a shift.", "In that time the oven could make 24 × 1/3 = 8 cakes."],
         answer: "8 bánh ngọt", answerEn: "8 cakes",
       },
+      extraDrills: [
+        {
+          q: "Một quán ăn có chi phí cố định 30 triệu đồng/tháng. Giá bán 40 nghìn đồng/tô, chi phí biến đổi 25 nghìn đồng/tô. Cần bán bao nhiêu tô mỗi tháng để hòa vốn?",
+          qEn: "A shop has fixed costs of 30 million VND/month, sells bowls at 40 thousand VND each, with variable cost 25 thousand VND/bowl. How many bowls per month are needed to break even?",
+          steps: ["Mỗi tô đóng góp 40 − 25 = 15 nghìn đồng để bù chi phí cố định.", "Số tô hòa vốn = 30.000 / 15 = 2.000 tô."],
+          stepsEn: ["Each bowl contributes 40 − 25 = 15 thousand VND toward fixed costs.", "Break-even quantity = 30,000 / 15 = 2,000 bowls."],
+          answer: "2.000 tô", answerEn: "2,000 bowls",
+        },
+        {
+          q: "Bạn đã mua vé xem phim không hoàn lại giá 100 nghìn đồng. Vào rạp thấy phim quá dở; nếu về sớm bạn làm thêm được 150 nghìn đồng trong 2 giờ đó. Về sớm lợi hơn ở lại bao nhiêu?",
+          qEn: "You bought a non-refundable 100 thousand VND movie ticket. The film is awful; leaving early lets you earn 150 thousand VND in those 2 hours. How much better off are you leaving early?",
+          steps: ["Tiền vé 100 nghìn đồng là chi phí chìm ở cả hai phương án.", "Ở lại thu thêm 0 đồng; về sớm thu thêm 150 nghìn đồng.", "Chênh lệch ròng là 150 nghìn đồng."],
+          stepsEn: ["The 100 thousand VND ticket is a sunk cost under both choices.", "Staying adds 0; leaving early earns 150 thousand VND.", "Leaving early leaves you 150 thousand VND better off."],
+          answer: "150 nghìn đồng", answerEn: "150 thousand VND",
+        },
+      ],
     },
     exam: {
-      bits: ["Gọi p là giá tính bằng nghìn đồng mỗi ổ. Lượng cầu và lượng cung tính bằng ổ mỗi ngày. Chỉ xét giá và lượng không âm.", "Ví dụ, với $Q_d=80-2p$ và $Q_s=20+2p$, cân bằng khi $80-2p=20+2p$. Giá là 15 nghìn đồng mỗi ổ, hai bên cùng đạt 50 ổ mỗi ngày."],
-      bitsEn: ["Let p be the price in thousands of VND per loaf. Both quantities are in loaves per day. Only nonnegative prices and quantities are valid.", "For example, with $Q_d=80-2p$ and $Q_s=20+2p$, equilibrium requires $80-2p=20+2p$. At 15 thousand VND per loaf, both quantities equal 50 loaves per day."],
+      bits: [
+        "Gọi p là giá tính bằng nghìn đồng mỗi ổ. Lượng cầu và lượng cung tính bằng ổ mỗi ngày. Chỉ xét giá và lượng không âm.",
+        "Ví dụ, với $Q_d=80-2p$ và $Q_s=20+2p$, cân bằng khi $80-2p=20+2p$. Giá là 15 nghìn đồng mỗi ổ, hai bên cùng đạt 50 ổ mỗi ngày.",
+        "Độ co giãn của cầu theo giá: $\\varepsilon_d = \\dfrac{\\%\\Delta Q}{\\%\\Delta P}$. Nếu $|\\varepsilon_d| > 1$, cầu co giãn mạnh (doanh thu giảm khi tăng giá).",
+        "Lợi thế so sánh dựa trên chi phí cơ hội thấp hơn, không phải năng suất tuyệt đối cao hơn.",
+      ],
+      bitsEn: [
+        "Let p be the price in thousands of VND per loaf. Both quantities are in loaves per day. Only nonnegative prices and quantities are valid.",
+        "For example, with $Q_d=80-2p$ and $Q_s=20+2p$, equilibrium requires $80-2p=20+2p$. At 15 thousand VND per loaf, both quantities equal 50 loaves per day.",
+        "Price elasticity of demand: $\\varepsilon_d = \\dfrac{\\%\\Delta Q}{\\%\\Delta P}$. When $|\\varepsilon_d| > 1$, demand is elastic (raising price lowers revenue).",
+        "Comparative advantage depends on lower opportunity cost, not higher absolute productivity.",
+      ],
       drill: {
         q: "Với cùng đơn vị, cho $Q_d=100-3p$ và $Q_s=20+p$. Tìm giá và lượng cân bằng.",
         qEn: "Using the same units, suppose $Q_d=100-3p$ and $Q_s=20+p$. Find the equilibrium price and quantity.",
@@ -224,10 +260,36 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
         stepsEn: ["Set quantity demanded equal to quantity supplied.", "100 − 3p = 20 + p gives 4p = 80 and p = 20.", "Check both sides. 100 − 60 = 20 + 20 = 40. Price and quantity are positive."],
         answer: "20 nghìn đồng/ổ, 40 ổ/ngày", answerEn: "20 thousand VND per loaf, 40 loaves per day",
       },
+      extraDrills: [
+        {
+          q: "Khi giá trà sữa tăng từ 40 lên 48 nghìn đồng (tăng 20%), lượng bán giảm từ 500 xuống 350 ly/ngày (giảm 30%). Tính độ co giãn của cầu theo giá.",
+          qEn: "When milk tea rises from 40 to 48 thousand VND (+20%), daily sales fall from 500 to 350 cups (−30%). Find the price elasticity of demand.",
+          steps: ["Áp dụng công thức $\\varepsilon_d = \\%\\Delta Q / \\%\\Delta P$.", "$\\varepsilon_d = (-30\\%) / (+20\\%) = -1{,}5$."],
+          stepsEn: ["Use $\\varepsilon_d = \\%\\Delta Q / \\%\\Delta P$.", "$\\varepsilon_d = (-30\\%) / (+20\\%) = -1.5$."],
+          answer: "-1,5", answerEn: "-1.5",
+        },
+        {
+          q: "Trong 1 giờ, nước A may được 10 áo hoặc 5 đôi giày; nước B may được 4 áo hoặc 4 đôi giày. Nước nào có lợi thế so sánh về giày, với chi phí cơ hội bao nhiêu áo cho 1 đôi giày?",
+          qEn: "In 1 hour, Country A makes 10 shirts or 5 pairs of shoes; Country B makes 4 shirts or 4 pairs of shoes. Which country has a comparative advantage in shoes, and at what opportunity cost per pair?",
+          steps: ["Ở nước A, 1 đôi giày tốn chi phí cơ hội 10/5 = 2 áo.", "Ở nước B, 1 đôi giày tốn 4/4 = 1 áo.", "Nước B có chi phí cơ hội thấp hơn (1 áo < 2 áo)."],
+          stepsEn: ["In Country A, 1 pair of shoes costs 10/5 = 2 shirts.", "In Country B, 1 pair of shoes costs 4/4 = 1 shirt.", "Country B has the lower opportunity cost (1 shirt < 2 shirts)."],
+          answer: "Nước B, 1 áo", answerEn: "Country B, 1 shirt",
+        },
+      ],
     },
     adv: {
-      bits: ["So sánh sức mua bằng số giỏ hàng giống nhau mà thu nhập mua được. Với thu nhập ban đầu và giá giỏ đều dương, nếu thu nhập tăng theo tỉ lệ g và giá tăng theo tỉ lệ i cùng kỳ, mức thay đổi tương đối là $(1+g)/(1+i)-1$ với $i>-1$. Viết các tỉ lệ dưới dạng thập phân.", "Ví dụ, thu nhập tăng 10% và giá giỏ tăng 10% thì 1,10/1,10 = 1. Sức mua theo giỏ này giữ nguyên."],
-      bitsEn: ["Measure purchasing power in identical baskets affordable on a given income. With positive initial income and basket prices, income growth g and basket price growth i over the same period give a relative change of $(1+g)/(1+i)-1$ for $i>-1$. Express rates as decimals.", "For example, if income and the basket price both rise by 10%, then 1.10/1.10 = 1. Purchasing power for this basket is unchanged."],
+      bits: [
+        "So sánh sức mua bằng số giỏ hàng giống nhau mà thu nhập mua được. Với thu nhập ban đầu và giá giỏ đều dương, nếu thu nhập tăng theo tỉ lệ g và giá tăng theo tỉ lệ i cùng kỳ, mức thay đổi tương đối là $(1+g)/(1+i)-1$ với $i>-1$. Viết các tỉ lệ dưới dạng thập phân.",
+        "Ví dụ, thu nhập tăng 10% và giá giỏ tăng 10% thì 1,10/1,10 = 1. Sức mua theo giỏ này giữ nguyên.",
+        "Trong mô hình kinh tế đóng đơn giản (không thuế phụ thuộc thu nhập, lãi suất cố định), hệ số nhân chi tiêu là $k = \\dfrac{1}{1 - MPC}$ với $0 \\le MPC < 1$.",
+        "Đòn bẩy tài chính khuếch đại cả tỷ suất sinh lời lẫn rủi ro thua lỗ trên vốn tự có.",
+      ],
+      bitsEn: [
+        "Measure purchasing power in identical baskets affordable on a given income. With positive initial income and basket prices, income growth g and basket price growth i over the same period give a relative change of $(1+g)/(1+i)-1$ for $i>-1$. Express rates as decimals.",
+        "For example, if income and the basket price both rise by 10%, then 1.10/1.10 = 1. Purchasing power for this basket is unchanged.",
+        "In a simple closed-economy model (no income-dependent taxes, fixed interest rate), the spending multiplier is $k = \\dfrac{1}{1 - MPC}$ for $0 \\le MPC < 1$.",
+        "Financial leverage amplifies both percentage gains and percentage losses on equity.",
+      ],
       drill: {
         q: "Sau một năm, thu nhập tăng 8% và giá cùng giỏ hàng tăng 12,5%. Sức mua theo giỏ này thay đổi bao nhiêu phần trăm?",
         qEn: "Over one year income rises 8% and the same basket costs 12.5% more. What is the percentage change in purchasing power for this basket?",
@@ -235,6 +297,22 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
         stepsEn: ["Divide the income growth factor by the price growth factor.", "1.08/1.125 = 0.96.", "Purchasing power is 96% of its original level, a fall of 4%."],
         answer: "Giảm 4%", answerEn: "Down 4%",
       },
+      extraDrills: [
+        {
+          q: "Trong mô hình đóng đơn giản với xu hướng tiêu dùng cận biên $MPC = 0{,}8$, nếu Nhà nước tăng chi tiêu công thêm 100 tỷ đồng, tổng thu nhập cân bằng tăng thêm bao nhiêu?",
+          qEn: "In a simple closed-economy model with marginal propensity to consume $MPC = 0.8$, if government spending rises by 100 billion VND, how much does equilibrium income rise?",
+          steps: ["Tính hệ số nhân chi tiêu $k = 1 / (1 - 0{,}8) = 5$.", "Mức tăng thu nhập = $5 \\times 100 = 500$ tỷ đồng."],
+          stepsEn: ["Compute the spending multiplier $k = 1 / (1 - 0.8) = 5$.", "Income increase = $5 \\times 100 = 500$ billion VND."],
+          answer: "500 tỷ đồng", answerEn: "500 billion VND",
+        },
+        {
+          q: "Bạn có 1 tỷ đồng vốn tự có, vay thêm 4 tỷ đồng để mua tài sản giá 5 tỷ đồng (bỏ qua lãi vay và thuế). Nếu giá tài sản tăng 10%, tỷ suất sinh lời trên vốn tự có là bao nhiêu?",
+          qEn: "You have 1 billion VND of equity and borrow 4 billion VND to buy a 5 billion VND asset (ignoring interest and tax). If the asset rises 10%, what is the return on equity?",
+          steps: ["Tài sản tăng 10% lên 5,5 tỷ đồng.", "Trả nợ gốc 4 tỷ đồng, vốn còn lại là 1,5 tỷ đồng.", "Lãi 0,5 tỷ trên vốn 1 tỷ ban đầu tương đương 50%."],
+          stepsEn: ["The asset rises 10% to 5.5 billion VND.", "After repaying the 4 billion VND loan, equity is 1.5 billion VND.", "A 0.5 billion gain on 1 billion equity is a 50% return."],
+          answer: "50%", answerEn: "50%",
+        },
+      ],
     },
   },
   "sinh-hoc": {
