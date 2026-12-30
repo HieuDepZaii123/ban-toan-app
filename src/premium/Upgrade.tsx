@@ -180,8 +180,8 @@ export function Upgrade() {
         <p className="lead">
           {t(
             lang,
-            "Không chỉ giải được bài toán, mà còn hiểu được Toán học. Các gói trả phí thêm đề thi thử và lịch ôn câu sai để bạn đi xa hơn trên đúng tinh thần ấy.",
-            "Not just solving the problem, but understanding mathematics. The paid plans add mock exams and scheduled review of missed questions to take you further in the same spirit.",
+            "Học cách tư duy, phân tích và giải quyết vấn đề bằng toán học. Các gói trả phí thêm đề thi thử và lịch ôn câu sai để bạn đi xa hơn trên đúng tinh thần ấy.",
+            "Learn to think, analyse and solve problems with maths. The paid plans add mock exams and scheduled review of missed questions to take you further in the same spirit.",
           )}
         </p>
         <TierLadder tiers={plans?.tiers} picked={tier} onPick={(id) => { setTier(id); track({ event: "plan_pick", tier: id, plan }); }} />

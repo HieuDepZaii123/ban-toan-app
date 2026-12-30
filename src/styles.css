@@ -2532,3 +2532,4 @@ html[data-lamp="on"] body::before {
 .nocalc-card .chips .choice { width: auto; }
 .nocalc-prompt { font-size: 1.15rem; margin: 0; }
 .nocalc-screen { font-family: ui-monospace, monospace; font-size: 1.4rem; text-align: right; background: var(--sheet); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin: 0; max-width: 18rem; }
+.hero-welcome .journey-start { display:inline-flex; align-items:center; min-height:44px; font-weight:600; color:var(--accent); }

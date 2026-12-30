@@ -83,6 +83,7 @@ export function TodayPage() {
         "About 20 minutes: one short lesson, a few questions on your own, then the spots you still miss. Every solution needs a reason.",
       )}
     >
+      <A href="/hom-nay?phan=hanh-trinh">{t(lang, "Đánh giá đầu vào và hồ sơ học tập", "Assessment and learning portfolio")} →</A>
       <section className="today-card today-ring" aria-labelledby="today-ring">
         <svg width="64" height="64" viewBox="0 0 58 58" aria-hidden="true">
           <circle cx="29" cy="29" r="24" className="ring-track" />

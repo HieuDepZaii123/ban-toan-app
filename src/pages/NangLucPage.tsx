@@ -94,8 +94,8 @@ function Hub() {
       title={name(HUB_TITLE)}
       lead={t(
         lang,
-        "Không chỉ giải được bài toán, mà còn hiểu được Toán học. Mỗi năng lực có lời giải thích dễ hiểu, một ví dụ mẫu và bài luyện cho lớp 1–5, 6–9 và 10–12. Đáp số đã được kiểm bằng SymPy, bài chứng minh được kiểm bằng Lean.",
-        "Not just solving the problem, but understanding mathematics. Each skill has a plain explanation, a worked example and practice for grades 1–5, 6–9 and 10–12. Answers are checked with SymPy and proofs with Lean.",
+        "Học cách tư duy, phân tích và giải quyết vấn đề bằng toán học. Mỗi năng lực có lời giải thích dễ hiểu, một ví dụ mẫu và bài luyện cho lớp 1–5, 6–9 và 10–12. Đáp số đã được kiểm bằng SymPy, bài chứng minh được kiểm bằng Lean.",
+        "Learn to think, analyse and solve problems with maths. Each skill has a plain explanation, a worked example and practice for grades 1–5, 6–9 and 10–12. Answers are checked with SymPy and proofs with Lean.",
       )}
     >
       <div className="nl-grid">

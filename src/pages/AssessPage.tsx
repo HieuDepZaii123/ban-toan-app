@@ -56,6 +56,7 @@ export function AssessPage() {
       title={t(lang, "Năm bộ tự chấm", "Five self-marked sets")}
       lead={t(lang, "Tư duy, tổng hợp, đội tuyển, ĐGNL và ĐGTD. Lời giải mở sau khi chấm.", "Reasoning, mixed, olympiad, ĐGNL and ĐGTD sets. Solutions open after marking.")}
     >
+      <A href="/hom-nay?phan=hanh-trinh">{t(lang, "Đánh giá đầu vào và lộ trình cá nhân", "Placement check and personal learning path")} →</A>
       <p><A href="/phan-tich-dinh-luong">{t(lang, "Luyện phân tích định lượng", "Practise quantitative analysis")} →</A></p>
       <div className="read-switch" role="tablist" aria-label={t(lang, "Bộ đánh giá", "Assessment set")}>
         {assessBanks.map((item) => {

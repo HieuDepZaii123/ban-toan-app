@@ -1,7 +1,7 @@
 /** The full story is loaded with the About page. The homepage only needs the preview. */
 export const ABOUT_STORY = {
   vi: {
-    lead: "Không chỉ giải được bài toán, mà còn hiểu được Toán học. Bàn Toán là nơi học toán từ lớp 1 đến lớp 12. Bạn có thể đọc bài, kéo hình, làm bài tập và xem lời giải từng bước ngay trên cùng một trang.",
+    lead: "Học cách tư duy, phân tích và giải quyết vấn đề bằng toán học. Bàn Toán là nơi học toán từ lớp 1 đến lớp 12. Bạn có thể đọc bài, kéo hình, làm bài tập và xem lời giải từng bước ngay trên cùng một trang.",
     title: "Một tối, ba lần đổi ý",
     chapters: [
       {
@@ -29,7 +29,7 @@ export const ABOUT_STORY = {
     closing: "Ở Bàn Toán, một câu hỏi không cần vội có đáp số. Nó cần có lý do.",
   },
   en: {
-    lead: "Not just solving the problem, but understanding mathematics. Bàn Toán is a place to learn maths from grade 1 to grade 12. Read a lesson, move a figure, practise and follow a solution step by step on the same page.",
+    lead: "Learn to think, analyse and solve problems with maths. Bàn Toán is a place to learn maths from grade 1 to grade 12. Read a lesson, move a figure, practise and follow a solution step by step on the same page.",
     title: "One evening, three changes of mind",
     chapters: [
       {

@@ -31,6 +31,7 @@ import type {
   TrackStudy,
 } from "./fieldwork/index.ts";
 import "./fieldwork.css";
+import { ProjectRecord, type Mark } from "../journey/ProjectRecord.tsx";
 
 const ORDER: readonly Level[] = ["basic", "exam", "adv"];
 
@@ -77,7 +78,7 @@ function Sources({ ids, ui, label }: { ids: readonly Source[]; ui: ReturnType<ty
   );
 }
 
-export function CheckpointBox({ item, label, lang }: { item: Checkpoint; label: string; lang: "vi" | "en" }) {
+export function CheckpointBox({ item, label, lang, onMark }: { onMark?: (mark?: Mark) => void; item: Checkpoint; label: string; lang: "vi" | "en" }) {
   const ui = useInterfaceLanguage();
   const inputId = useId();
   const statusId = useId();
@@ -88,7 +89,9 @@ export function CheckpointBox({ item, label, lang }: { item: Checkpoint; label: 
   const unit = pick(item.unit, lang);
   function submit(event: FormEvent) {
     event.preventDefault();
-    setStatus(matchesCheckpoint(raw, item.value, item.tolerance) ? "right" : "wrong");
+    const right = matchesCheckpoint(raw, item.value, item.tolerance);
+    setStatus(right ? "right" : "wrong");
+    onMark?.(raw.trim() ? { answer: raw.trim(), right } : undefined);
   }
   return (
     <div className="fieldwork-check" role="group" aria-label={label}>
@@ -101,7 +104,7 @@ export function CheckpointBox({ item, label, lang }: { item: Checkpoint; label: 
             inputMode="decimal"
             autoComplete="off"
             aria-describedby={statusId}
-            onChange={(event) => { setRaw(event.target.value); setStatus("idle"); }}
+            onChange={(event) => { setRaw(event.target.value); setStatus("idle"); onMark?.(); }}
           />
         </label>
         <button type="submit" className="text-btn">{t(ui, "Kiểm tra", "Check")}</button>
@@ -196,6 +199,7 @@ function csvTable(csv: string) {
 
 function ProjectView({ id, project, lang }: { id: ScienceId; project: Project; lang: "vi" | "en" }) {
   const ui = useInterfaceLanguage();
+  const [marks, setMarks] = useState<(Mark | undefined)[]>([]);
   const rows = csvTable(project.csv);
   const head = rows[0] ?? [];
   const body = rows.slice(1);
@@ -241,10 +245,12 @@ function ProjectView({ id, project, lang }: { id: ScienceId; project: Project; l
         <CheckpointBox
           key={check.prompt[0]}
           item={check}
+          onMark={mark => setMarks(old => project.checks.map((_, i) => index === i ? mark : old[i]))}
           label={`${t(ui, "Kiểm tra", "Check")} ${index + 1}`}
           lang={lang}
         />
       ))}
+      <ProjectRecord id={id} lang={lang} checks={project.checks} marks={marks} />
       <dl className="fieldwork-facts">
         <div>
           <dt>{t(ui, "Sản phẩm", "Deliverable")}</dt>
@@ -470,7 +476,7 @@ export function ScienceFieldwork({ id }: { id: ScienceId }) {
           </h2>
           {openSection === "project" && (
             <div id={`fw-project-${uid}`} className="fieldwork-disclosure-body">
-              <ProjectView id={id} project={project} lang={lang} />
+              <ProjectView key={id} id={id} project={project} lang={lang} />
             </div>
           )}
         </section>
