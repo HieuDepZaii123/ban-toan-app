@@ -490,6 +490,7 @@ function OrderPanel({
           <b>{t(lang, "Mã kích hoạt", "License key")}</b>
           <code>{order.licenseKey}</code>
           <small>{t(lang, "Chép mã này lại. Trên máy khác, nhập mã ở ô «Đã có mã gói?» trên trang này.", "Copy this key. On another device, enter it in the “Already have a key?” box on this page.")}</small>
+          <small>{t(lang, "Để không phải giữ mã:", "To avoid keeping the key:")} <A href="/tai-khoan">{t(lang, "đăng nhập và gắn mã vào tài khoản", "sign in and link it to an account")}</A>.</small>
         </p>
       ) : null}
       {order.status === "pending" && (
@@ -840,6 +841,7 @@ function LicenseBox() {
         <input value={draft} onChange={(event) => setDraft(event.target.value)} placeholder="bt_…" autoComplete="off" spellCheck={false} />
       </label>
       <button type="submit" className="text-btn" disabled={busy || draft.trim() === ""}>{t(lang, "Kích hoạt", "Activate")}</button>
+      <A href="/tai-khoan">{t(lang, "Đã gắn gói vào tài khoản? Đăng nhập", "Plan linked to an account? Sign in")}</A>
       {note ? <p className="chat-note" role="status">{note}</p> : null}
     </form>
   );

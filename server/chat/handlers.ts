@@ -28,6 +28,8 @@ export type ChatEnv = {
   premium: (license: string) => Promise<boolean>;
   /** Gói của mã (plus, pro, premium, teacher). Bỏ trống thì mọi mã trả phí dùng premiumDaily. */
   tier?: (license: string) => Promise<TierId | null>;
+  /** Khóa đếm lượt khi nhiều mã chung một gói (mã thiết bị của tài khoản). Null thì đếm theo chính mã đó. */
+  subject?: (license: string) => Promise<string | null>;
   /** Lượt hỏi mỗi ngày theo gói; gói không có ở đây dùng premiumDaily. */
   tierDaily?: Partial<Record<TierId, number>>;
   quota: Quota;
@@ -38,6 +40,11 @@ export type ChatEnv = {
   /** Free questions per network per day, so one shared school Wi-Fi is not capped at a single student's allowance. */
   networkDaily?: number;
 };
+
+/** Khóa đếm lượt của một mã trả phí; trợ lý và chấm bài dùng chung. */
+export async function licenseSubject(env: Pick<ChatEnv, "subject">, license: string): Promise<string> {
+  return `lic:${await env.subject?.(license) ?? createHash("sha256").update(license).digest("hex").slice(0, 32)}`;
+}
 
 const DEVICE_ID = /^[A-Za-z0-9-]{8,64}$/;
 const MODES: readonly TutorMode[] = ["hint", "solve", "check"];
@@ -128,7 +135,7 @@ export async function handleChat(request: Request, env: ChatEnv): Promise<Respon
   const device = typeof body.device === "string" && DEVICE_ID.test(body.device) ? body.device : "";
   // Count per learner, not per IP: a paid license has its own allowance, a free learner is counted per device.
   const who = premium
-    ? `lic:${createHash("sha256").update(license).digest("hex").slice(0, 32)}`
+    ? await licenseSubject(env, license)
     : device ? `dev:${device}` : `ip:${ip}`;
   const networkDaily = env.networkDaily ?? env.freeDaily * 20;
   const limits: Limit[] = [

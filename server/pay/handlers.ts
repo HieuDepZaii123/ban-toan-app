@@ -1,5 +1,7 @@
 import { randomBytes } from "node:crypto";
 import QRCode from "qrcode";
+import { sharedPlanOfPass } from "../account/passes.ts";
+import { isAccountPass } from "../../src/premium/accountPass.ts";
 import { ownedOrder, reserveReceipt, sameSiteRequest } from "./orderReceipt.ts";
 import {
   CHAINS,
@@ -343,6 +345,10 @@ async function status(request: Request, url: URL, env: PayEnv, store: PayStore):
   if (auth !== null) {
     const license = auth.match(/^Bearer (bt_[A-Za-z0-9_-]{16,128})$/i)?.[1];
     if (!license || url.searchParams.has("orderId")) return json(400, { error: "credentials" });
+    if (isAccountPass(license)) {
+      const held = await (env.accountPlan ?? ((key, now) => sharedPlanOfPass(env.databaseUrl, key, now)))(license, env.now());
+      return json(200, held ? { active: true, premiumUntil: held.until, tier: held.tier } : { active: false });
+    }
     const order = await store.getByLicense(licenseHash(license));
     if (!order || order.status !== "paid" || order.paidAt === null) return json(200, { active: false });
     const until = order.paidAt + termMs(order.plan);

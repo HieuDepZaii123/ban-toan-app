@@ -6,9 +6,8 @@
  * Plus gets a daily allowance. In parent mode the reply never carries the corrected step, only a hint,
  * and that is enforced here, not left to the model.
  */
-import { createHash } from "node:crypto";
 import type { TierId } from "../../src/premium/tiers.ts";
-import { clientIp, type ChatEnv } from "./handlers.ts";
+import { clientIp, licenseSubject, type ChatEnv } from "./handlers.ts";
 import { firstWrongStep } from "../../src/check/arith.ts";
 import { isCriterion, markingPrompts, type Criterion } from "../../src/check/criteria.ts";
 
@@ -154,7 +153,7 @@ export async function handleCheck(request: Request, env: CheckEnv): Promise<Resp
   const premium = license ? await env.premium(license) : false;
   const device = typeof body.device === "string" && DEVICE_ID.test(body.device) ? body.device : "";
   const who = premium
-    ? `lic:${createHash("sha256").update(license).digest("hex").slice(0, 32)}`
+    ? await licenseSubject(env, license)
     : device ? `dev:${device}` : `ip:${ip}`;
   const tier = premium && env.tier ? await env.tier(license) : null;
   const limit = premium ? (tier && env.tierChecksDaily?.[tier]) || env.premiumChecksDaily : env.freeChecksWeekly;

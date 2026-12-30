@@ -3,7 +3,8 @@ import type { Session, SupabaseClient } from "@supabase/supabase-js";
 import { accountCall, authClient, type AccountView } from "../account/auth.ts";
 import { A } from "../lib/route.tsx";
 import { t } from "../lib/text.ts";
-import { savedLicense } from "../premium/license.ts";
+import { leaveDevicePlan, syncDevicePlan, type DevicePlan } from "../account/devicePlan.ts";
+import { dropAccountPass, savedLicense } from "../premium/license.ts";
 import { tierName, tierOf } from "../premium/tiers.ts";
 import { PageFrame } from "../ui/PageFrame.tsx";
 import { useLang } from "../ui/useLang.ts";
@@ -24,6 +25,7 @@ export function AccountPage() {
   const [session, setSession] = useState<Session | null>(null);
   const [view, setView] = useState<AccountView | null>(null);
   const [note, setNote] = useState("");
+  const [device, setDevice] = useState<DevicePlan | null>(null);
 
   useEffect(() => {
     document.title = t(lang, "Tài khoản · Bàn Toán", "Account · Bàn Toán");
@@ -61,17 +63,40 @@ export function AccountPage() {
     };
   }, [session]);
 
-  async function run(action: string, body: unknown, done?: string): Promise<void> {
-    if (!session) return;
+  // Vừa đăng nhập, hoặc gói của tài khoản vừa đổi: cho máy này dùng gói đó.
+  const userId = session?.user.id;
+  const planMark = view ? view.entitlements.map((item) => `${item.tier}:${item.orderId ?? ""}:${item.endsAt}`).join("|") : null;
+  useEffect(() => {
+    if (!session || !view || planMark === null) {
+      setDevice(null);
+      return;
+    }
+    let live = true;
+    void syncDevicePlan(session, view.tier).catch(() => "failed" as const).then((next) => {
+      if (live) setDevice(next);
+    });
+    return () => {
+      live = false;
+    };
+    // Token tự làm mới mỗi giờ đổi session nhưng không đổi người dùng hay gói, nên không chạy lại.
+  }, [userId, planMark]);
+
+  async function run(action: string, body: unknown, done?: string): Promise<boolean> {
+    if (!session) return false;
     setNote("");
     const res = await accountCall(session, action, body).catch(() => null);
-    if (!res) return setNote(t(lang, "Không nối được máy chủ.", "The server did not answer."));
+    if (!res) {
+      setNote(t(lang, "Không nối được máy chủ.", "The server did not answer."));
+      return false;
+    }
     if (!res.ok) {
       const message = typeof res.data.message === "string" ? res.data.message : t(lang, "Chưa làm được. Thử lại sau.", "That did not work. Try again later.");
-      return setNote(message);
+      setNote(message);
+      return false;
     }
     if (res.data.signedIn) setView(res.data as unknown as AccountView);
     if (done) setNote(done);
+    return true;
   }
 
   return (
@@ -100,8 +125,12 @@ export function AccountPage() {
               </label>
             ))}
           </fieldset>
-          {savedLicense() && !view?.entitlements.some((item) => item.source === "order") ? (
+          {device === "account" ? <p role="status">{t(lang, "Máy này đang dùng gói của tài khoản. Đăng xuất thì máy này thôi dùng gói.", "This device is using the account's plan. Signing out ends it on this device.")}</p> : null}
+          {device === "failed" ? <p role="status">{t(lang, "Chưa bật được gói trên máy này. Tải lại trang khi có mạng.", "The plan could not be switched on for this device. Reload the page when you are online.")}</p> : null}
+          {device === "unlinked" ? (
             <p>
+              {t(lang, "Máy này có mã gói chưa gắn. Gắn mã thì đăng nhập ở máy khác là dùng được gói, không cần nhập mã.", "This device has a plan key that is not linked. Link it and the plan works on any device you sign in on, with no key to type.")}
+              {" "}
               <button type="button" className="text-btn" onClick={() => void run("link-key", { key: savedLicense() }, t(lang, "Đã gắn mã gói vào tài khoản.", "The plan key is now linked to your account."))}>
                 {t(lang, "Gắn mã gói trên máy này vào tài khoản", "Link this device's plan key to your account")}
               </button>
@@ -116,14 +145,19 @@ export function AccountPage() {
             </ul>
           ) : null}
           <p className="account-actions">
-            <button type="button" className="text-btn" onClick={() => void auth.auth.signOut()}>{t(lang, "Đăng xuất", "Sign out")}</button>
+            <button type="button" className="text-btn" onClick={() => void leaveDevicePlan(session).then(() => auth.auth.signOut())}>{t(lang, "Đăng xuất", "Sign out")}</button>
             {" "}
             <button
               type="button"
               className="text-btn"
               onClick={() => {
-                if (window.confirm(t(lang, "Xóa vai trò, lớp và liên kết gói của tài khoản này khỏi máy chủ? Mã gói vẫn dùng được.", "Remove this account's role, classes and plan links from the server? Plan keys keep working."))) {
-                  void run("forget", {}, t(lang, "Đã xóa dữ liệu tài khoản trên máy chủ.", "Account data removed from the server."));
+                if (window.confirm(t(lang, "Xóa vai trò, lớp và liên kết gói của tài khoản này khỏi máy chủ? Mọi máy đang dùng gói qua tài khoản sẽ mất gói. Sau đó chỉ còn dùng được bằng mã gói (bt_…), nên hãy chắc là bạn đã chép mã.", "Remove this account's role, classes and plan links from the server? Every device using the plan through this account loses it. After that only the plan key (bt_…) works, so make sure you have copied it."))) {
+                  void run("forget", {}, t(lang, "Đã xóa dữ liệu tài khoản trên máy chủ.", "Account data removed from the server.")).then((ok) => {
+                    if (!ok) return;
+                    dropAccountPass();
+                    // Đọc lại từ máy chủ: gói do quản trị cấp vẫn còn sau khi xóa.
+                    void accountCall(session, "").then((res) => { if (res.ok) setView(res.data as unknown as AccountView); }).catch(() => undefined);
+                  });
                 }
               }}
             >

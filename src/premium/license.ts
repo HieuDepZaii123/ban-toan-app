@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { isAccountPass } from "./accountPass.ts";
 import { storedTier, type TierId } from "./tiers.ts";
 
 /** Where the plan key lives on this device. Upgrade.tsx and ChatPanel.tsx read the same key. */
@@ -73,6 +74,18 @@ export async function activateLicense(raw: string): Promise<number | null | "off
   writeCache(key, result.until, result.tier);
   window.dispatchEvent(new Event("ban-toan-premium"));
   return result.until;
+}
+
+/** Bỏ mã thiết bị của tài khoản khỏi máy này (khi đăng xuất). Mã gói người mua tự nhập thì giữ nguyên. */
+export function dropAccountPass(): void {
+  try {
+    if (!isAccountPass(savedLicense())) return;
+    localStorage.removeItem(LICENSE_KEY);
+    localStorage.removeItem(CACHE_KEY);
+  } catch {
+    /* storage blocked: nothing was saved */
+  }
+  window.dispatchEvent(new Event("ban-toan-premium"));
 }
 
 /**
