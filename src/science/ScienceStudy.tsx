@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState, type ComponentProps, type ComponentType, type LazyExoticComponent, type ReactNode } from "react";
+import { lazy, Suspense, useId, useEffect, useRef, useState, type ComponentProps, type ComponentType, type LazyExoticComponent, type ReactNode } from "react";
 import { ConceptPractice } from "../ui/ConceptPractice.tsx";
 import foundations from "../content/applications/foundations.ts";
 import { uiText } from "../ui/interfaceLanguage.ts";
@@ -92,6 +92,7 @@ export function ScienceStudy({ id }: { id: ScienceId }) {
   const editions = id === "vat-ly" || id === "hoa" || id === "sinh-hoc" || id === "kinh-te" || id === "tai-chinh" || id === "ke-toan" || id === "thong-ke" ? scienceFoundations[id] : null;
   const foundation = editions?.[lang];
   const [layer, setLayer] = useState<(typeof LAYERS)[number][0]>("basic");
+  const levelId = useId();
   const reading = useReading("science");
   const intro = <Everyday id={id} reading={reading} />;
   if (id === "python") return <>{intro}<Lab lang={lang}><ProgrammingDesk translate={reading.translate} lang={lang} levels={LAYERS} /><PyLibraries lang={lang} /><MathlibLessons lang={lang} /></Lab><ScienceFieldwork id={id} /></>;
@@ -135,12 +136,22 @@ export function ScienceStudy({ id }: { id: ScienceId }) {
         <PricePhysicsBridge lang={lang} />
       </Lab>}
       <div className="read-switch" role="tablist" aria-label={uiText(reading.language, "Mức bài", "Lesson level")}>
-        {LAYERS.map(([key, label, labelEn]) => (
-          <button key={key} type="button" role="tab" aria-selected={layer === key} onClick={() => setLayer(key)}>
+        {LAYERS.map(([key, label, labelEn], i) => (
+          <button key={key} type="button" role="tab" aria-selected={layer === key}
+            id={levelId + key} aria-controls={levelId + "panel"} tabIndex={layer === key ? 0 : -1}
+            onKeyDown={event => {
+              const n = LAYERS.length;
+              const next = { ArrowLeft: (i + n - 1) % n, ArrowRight: (i + 1) % n, Home: 0, End: n - 1 }[event.key];
+              if (next === undefined) return;
+              event.preventDefault();
+              setLayer(LAYERS[next]![0]);
+              event.currentTarget.parentElement?.querySelectorAll("button")[next]?.focus();
+            }} onClick={() => setLayer(key)}>
             {uiText(reading.language, label, labelEn)}
           </button>
         ))}
       </div>
+      <div role="tabpanel" tabIndex={0} id={levelId + "panel"} aria-labelledby={levelId + layer}>
       {["tai-chinh", "dinh-gia", "ke-toan", "cau-truc-von"].includes(id) && <Lab lang={lang}>
         <FinanceGlossary />
         <FinanceFormulas />
@@ -151,6 +162,7 @@ export function ScienceStudy({ id }: { id: ScienceId }) {
       </Lab>}
       <LayerBody language={reading.language} key={id + layer} layer={translateLayer(lesson[layer], reading.translate)} lang={lang} />
       {id === "ke-toan" && layer === "adv" && <NotebookLab lang={lang} />}
+      </div>
       {id === "tai-chinh" ? <Lab lang={lang}><FinanceLab /><RegressionLab /><PositionLab lang={lang} /></Lab> : null}
       {id === "may-hoc" && <Lab lang={lang}><MlAtlas lang={lang} /></Lab>}
       <Suspense fallback={null}><ScienceChuyenDe area={id} lang={lang} /><ScrollToHash /></Suspense>
