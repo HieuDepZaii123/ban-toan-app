@@ -497,6 +497,22 @@ for (const page of spaPages) {
   });
 }
 
+for (const english of [false, true]) {
+  const path = english ? "/en/phan-tich-thpt" : "/phan-tich-thpt";
+  const title = english ? "15 high-school topics decoded" : "Giải mã 15 chuyên đề THPT";
+  const lead = english
+    ? "Explore 15 grade 10–12 math topics through puzzles, experiments, worked solutions, and common mistakes from algebra to probability."
+    : "Khám phá 15 chuyên đề Toán lớp 10–12 bằng câu đố, thí nghiệm, bài giải từng bước và những lỗi dễ mắc từ đại số đến xác suất.";
+  addPage({
+    path,
+    title: `${title} · Bàn Toán`,
+    description: lead,
+    interactive: true,
+    body: `<article>${breadcrumb(path, title, english)}<h1>${escapeHtml(title)}</h1>${paragraph(lead)}<p><a href="${english ? "/en" : "/"}">${english ? "Back to the home page" : "Về trang chủ Bàn Toán"}</a></p></article>`,
+    structuredData: [learningResource(title, path, lead, "Study guide", english ? "en" : "vi"), breadcrumbData(path, title)],
+  });
+}
+
 // Trang Giới thiệu: phần FAQ hiển thị trên giao diện, kèm FAQPage khớp đúng câu chữ.
 const aboutPath = STORY_PREVIEW.vi.href;
 addPage({

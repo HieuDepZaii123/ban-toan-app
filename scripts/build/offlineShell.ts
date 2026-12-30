@@ -8,6 +8,7 @@ const pages: Record<string, string> = {
   t: "TopicDesk", "kien-thuc": "GradeDesk", "luyen-lop": "GradePracticePage",
   "so-cong-thuc": "FormulaPage", "xuong-hinh": "WorkshopPage", "tai-lieu": "StudyPackPage",
   "thi-thu": "ExamPage", "cham-bai": "CheckPage", "phu-huynh": "ParentPage",
+  "phan-tich-thpt": "DeepDivePage",
   "bao-cao": "ReportPage", "on-loi-sai": "ReviewPage", "danh-gia": "AssessPage",
   luyen: "DrillPage", "so-loi": "MissPage", "gioi-thieu": "AboutPage",
   "gioi-thieu-ban-be": "ReferPage", "nghien-cuu": "ResearchIdeasPage", "tim-kiem": "SearchPage",
