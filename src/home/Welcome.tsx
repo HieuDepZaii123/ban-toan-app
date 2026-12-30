@@ -22,14 +22,14 @@ export function Welcome({ start, searching = false }: { start?: ReactNode; searc
       <div className="home-intro">
       <p className="kicker">{t(lang, "Toán lớp 1–12", "Maths, grades 1–12")}</p>
       <h1>
-        <span className="no">{t(lang, "Không học thuộc công thức toán học,", "Don't memorise maths formulas.")}</span>{" "}
-        <span className="yes">{t(lang, "hãy hiểu nó.", "Understand them.")}</span>
+        <span className="no">{t(lang, "Học để hiểu.", "Make sense of maths.")}</span>{" "}
+        <span className="yes">{t(lang, "Hiểu để làm được.", "Put it to use.")}</span>
       </h1>
       <p className="lead">
         {t(
           lang,
-          "Chọn bài theo lớp, ôn thi THPT hoặc thử một bài khám phá. Khi bí, mở gợi ý rồi xem từng bước giải.",
-          "Choose a lesson by grade, practise for exams or try an investigation. If you get stuck, open a hint or follow the worked solution.",
+          "Để nhớ lâu, hãy thử kể lại cách làm bằng lời của mình. Đặt câu hỏi, nghĩ thêm một cách giải rồi áp dụng vào việc em gặp hằng ngày.",
+          "To remember an idea, explain it in your own words. Question it, find another approach and try it in everyday life.",
         )}{" "}
         {!searching && <a href="#vi-sao">{t(lang, "Cách Bàn Toán hoạt động", "How Bàn Toán works")}</a>}
       </p>

@@ -2,6 +2,11 @@ import { useState } from "react";
 import type { Triangle } from "./composite.ts";
 import type { Pt } from "./plane.ts";
 import "./angleBuild.css";
+import { useSideBuild } from "./SideBuild.tsx";
+import { useOppositeBuild } from "./OppositeBuild.tsx";
+import { useHeightBuild } from "./HeightBuild.tsx";
+import { useMedianBuild } from "./MedianBuild.tsx";
+import { useAltitudeBuild } from "./AltitudeBuild.tsx";
 
 const bases = { AB:["a","b","c"], BC:["b","c","a"], CA:["c","a","b"] } as const;
 type Base = keyof typeof bases;
@@ -17,7 +22,16 @@ export function apex(p:Pt, q:Pt, a:number, b:number, flip:boolean) {
 }
 
 export function useAngleBuild(tri:Triangle, vi:boolean, bounds:(axis:"x"|"y")=>number) {
-  const [open,show]=useState(false);
+  const [mode,setMode]=useState<"angles"|"sides"|"included"|"opposite"|"height"|"medians"|"altitudes"|null>(null);
+  const open=mode!==null;
+  const show=(value:boolean)=>setMode(value?"angles":null);
+  const threeSides=useSideBuild(vi,bounds,()=>setMode(null));
+  const included=useSideBuild(vi,bounds,()=>setMode(null),true);
+  const opposite=useOppositeBuild(vi,bounds,()=>setMode(null));
+  const height=useHeightBuild(vi,bounds,()=>setMode(null));
+  const medians=useMedianBuild(vi,bounds,()=>setMode(null));
+  const altitudes=useAltitudeBuild(vi,bounds,()=>setMode(null));
+  const sides=mode && mode!=="angles"?{sides:threeSides,included,opposite,height,medians,altitudes}[mode]:null;
   const [base,setBase]=useState<Base>("AB");
   const [angles,setAngles]=useState(["45","45"]);
   const [flip,reverse]=useState(false);
@@ -32,13 +46,13 @@ export function useAngleBuild(tri:Triangle, vi:boolean, bounds:(axis:"x"|"y")=>n
       ? t("Đỉnh nằm ngoài bảng. Thử đổi phía, giảm góc hoặc thu ngắn đáy.","Vertex outside the board. Flip sides, reduce the angles or shorten the base.")
       : "";
   const target=error?null:point;
-  return {open, show,
-    preview:open && target && <g data-editor="" pointerEvents="none" stroke="var(--accent)" strokeWidth="3">
+  return {open, show, mode, setMode,
+    preview:sides?sides.preview:open && target && <g data-editor="" pointerEvents="none" stroke="var(--accent)" strokeWidth="3">
       <polygon points={[p,q,target].map(r=>[r.x,r.y].join(",")).join(" ")}
         fill="var(--accent)" fillOpacity=".1" strokeDasharray="9 5"/>
       <circle cx={target.x} cy={target.y} r="7" fill="var(--sheet)"/>
     </g>,
-    panel:(apply:(next:Triangle)=>void)=>open && <div className="angleBuild">
+    panel:(apply:(next:Triangle)=>void)=>sides?sides.panel(apply):open && <div className="angleBuild">
       <div className="read-switch">
         <label>{t("Giữ cạnh","Fix side")} <select value={base} onChange={e=>setBase(e.target.value as Base)}>
           {Object.keys(bases).map(s=><option key={s}>{s}</option>)}

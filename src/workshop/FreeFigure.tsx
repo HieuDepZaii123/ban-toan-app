@@ -484,7 +484,7 @@ const explanations = {
   ],
 } as const;
 
-function Verdict({
+export function Verdict({
   kind,
   path,
   allPoints,

@@ -14,3 +14,5 @@
 }
 .angleBuild strong { color:var(--accent); }
 .angleBuild button:disabled { opacity:.55; cursor:default; }
+.angleBuild .heightTrack { display:flex; align-items:center; gap:.6rem; flex:1 1 100%; }
+.angleBuild .heightTrack input { flex:1; min-width:0; padding:0; accent-color:var(--accent); }

@@ -1,3 +1,5 @@
+import "./Inquiry.css";
+import {ClassLab} from "./ClassLab.tsx";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { t } from "../lib/text.ts";
 import { useLang } from "../ui/useLang.ts";
@@ -14,12 +16,15 @@ import {
 import "./planeShop.css";
 import { buildPath, hasSide, hitStroke, inks, regionsOf, vertexAt, type Stroke } from "./freePath.ts";
 import { FreePathLayer, PathActions, PenActions } from "./FreePathLayer.tsx";
+import { CircleProperties, CustomProperties, VertexPicker } from "./CustomProperties.tsx";
+import { ShapeBuilder } from "./ShapeBuilder.tsx";
 import { SplitLayer, SplitPanel } from "./AreaSplit.tsx";
 import { useAreaSplit } from "./useAreaSplit.ts";
 import { polygon } from "./planarMeasures.ts";
 import { BoardStudy } from "./BoardStudy.tsx";
 import { TriangleLesson, useBoardTriangle } from "./TriangleBridge.tsx";
 
+const Inquiry = lazy(() => import("./Inquiry.tsx").then(m => ({default:m.Inquiry})));
 const FreeFigure = lazy(() => import("./FreeFigure.tsx").then(m => ({default:m.FreeFigure})));
 
 type Tool = "path" | "pen" | "chon" | "move" | "point" | "seg" | "mid" | "mirror" | "halfTurn" | "perp" | "circle" | "parallel" | "intersect" | "lineCircle" | "circleCircle" | "tangents" | "invert" | "centers" | "bisect" | "mediatrix" | "goc" | "triangle" | "transform" | "extreme" | "root";
@@ -150,6 +155,7 @@ export function PlaneShop() {
   const [keyboardY, setKeyboardY] = useState("72");
   const [movingPoint, setMovingPoint] = useState<number | null>(null);
   const drag = useRef<number | null>(null);
+  const [session,openSession]=useState(false);
   const [analyze, showAnalysis] = useState(false);
   const [links, setLinks] = useState<FigureLink[]>(initial.links);
   const [sampleBoard, setSampleBoard] = useState<ExampleBoard | null>(null);
@@ -677,6 +683,37 @@ export function PlaneShop() {
     setNote(closed ? "" : t(lang,"Đã nối đường gấp khúc.","Open path added."));
   }
 
+  function insertStandardShape(unitPoints:Pt[]) {
+    if (!unitPoints.length) return;
+    const box = canvas.current?.getBoundingClientRect();
+    const width = box?.width || 720, height = box?.height || 420;
+    const visibleCentre = toBoard(width / 2, height / 2);
+    const centre = snap ? snapPoint(visibleCentre) : visibleCentre;
+    const current = structuralRef.current;
+    const used = new Set(current.points.map(p => p.name));
+    const start = current.points.length;
+    const created = unitPoints.map(p => {
+      const name = freshName(used);
+      used.add(name);
+      return { name, x: centre.x + p.x * scale, y: centre.y + p.y * scale };
+    });
+    const edges = created.map((_, i) => {
+      const a = start + i, b = start + (i + 1) % created.length;
+      return { a: Math.min(a, b), b: Math.max(a, b) };
+    });
+    const next: PlaneSnapshot = {
+      ...current,
+      points: [...current.points, ...created],
+      segs: [...current.segs, ...edges],
+      outlines: [created.map(p => p.name), ...current.outlines],
+    };
+    checkpoint();
+    restore(next);
+    areaSplit.choose();
+    chooseTool("move");
+    fitBoard(next.points, next.circles);
+  }
+
   function addVertex(p:Pt) {
     const vertex=vertexAt(points,path,p,14/view.zoom);
     if (path.length>=3 && path[0]!.name===vertex.name) {
@@ -930,7 +967,7 @@ export function PlaneShop() {
     fitBoard(sample.points,[]);
   }
   return (
-    <div className="workshop planeWorkshop">
+    <div className={session?"workshop planeWorkshop inSession":"workshop planeWorkshop"}>
       {compact && <div className="boardPicker">
         <select aria-label={t(lang, "Dụng cụ vẽ", "Drawing tool")} value={tool}
           onChange={e => chooseTool(e.target.value as Tool)}>
@@ -1004,8 +1041,24 @@ export function PlaneShop() {
         </div>}
       </section>
       <section className="planeBoard" aria-labelledby="plane-board-title">
+      <div className="iqBar">
+        <button aria-pressed={session} onClick={()=>openSession(!session)}>{session?t(lang,"Trở về bảng thường","Return to board"):t(lang,"Không gian dựng hình và chứng minh","Construction and proof space")}</button>
+        {session&&<>
+          <select aria-label={t(lang,"Dụng cụ thực hành","Practice tool")} value={tool} onChange={e=>chooseTool(e.target.value as Tool)}>
+            <option value="path">{t(lang,"Hình bất kỳ","Custom shape")}</option>
+            <option value="pen">{t(lang,"Bút tự do","Freehand pen")}</option>
+            {TOOLS.map(item=><option key={item.id} value={item.id}>{t(lang,item.vi,item.en)}</option>)}
+          </select>
+          <small>{hint}</small>
+        </>}
+      </div>
+      <ClassLab en={lang==="en"} board={{...structural,scale,origin,axes,snap}} apply={next=>{
+        checkpoint(); restore(next); setScale(next.scale); setOrigin(next.origin); setSnap(next.snap); setAxes(next.axes);
+        chooseTool("move"); fitBoard(next.points,next.circles,next.strokes??[]);
+      }}/>
       <div className="pathBar">
       <h2 id="plane-board-title">{t(lang, "Bảng dựng hình", "Drawing board")}</h2>
+
         <button type="button" aria-pressed={tool==="path"} onClick={()=>chooseTool(tool==="path"?"point":"path")}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
             <path d="M4 18 7 5 20 8 13 14 19 20Z"/><circle cx="7" cy="5" r="2"/><circle cx="13" cy="14" r="2"/>
@@ -1023,8 +1076,13 @@ export function PlaneShop() {
         </button>
       </div>
       {tool==="path" && <PathActions path={path} scale={scale} finish={finishPath} back={backVertex} cancel={cancelPath}/>}
+      {tool==="path" && <VertexPicker points={points} path={path} pick={p=>{
+        setHover(null);
+        setNote("");
+        setPath([...path,p]);
+      }}/>}
       {tool==="pen" && <PenActions ink={ink} select={setInk}/>}
-      <div className="pathSurface">
+      <div className="iqGrid"><div className="pathSurface">
       <canvas
         ref={canvas}
         tabIndex={tool==="path" || tool==="pen" ? 0 : undefined}
@@ -1050,6 +1108,11 @@ export function PlaneShop() {
       {areaSplit.split && <SplitLayer split={areaSplit.split} index={areaSplit.index} view={view}/>}
       {(path.length>0 || stroke) && <FreePathLayer path={path} hover={hover} view={view} stroke={stroke}/>}
       </div>
+      {session&&<Suspense fallback={<p>…</p>}><Inquiry board={{points,links,circles,segs}} empty={!hasDrawing&&!path.length&&!stroke} load={loadExample} scale={scale} drag={()=>chooseTool("move")}/></Suspense>}
+      </div>
+      {tool==="path" && <ShapeBuilder onInsert={insertStandardShape}/>}
+      <CustomProperties key={JSON.stringify(outlines[0])} regions={regions} path={path} scale={scale}/>
+      {!!circles.length && <CircleProperties key={circles.length} points={points} circles={circles} scale={scale}/>}
       {areaSplit.open && <SplitPanel state={areaSplit} regions={regions} points={points} segs={segs}
         sample={!hasDrawing && !path.length && !stroke ? loadAreaSample : undefined}
         busy={!!path.length || !!stroke}

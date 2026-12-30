@@ -18,6 +18,7 @@ const CircleTask = lazy(() => import("../workshop/CircleTask.tsx").then(m => ({ 
 const CubeLab = lazy(() => import("../workshop/CubeLab.tsx").then(m => ({ default: m.CubeLab })));
 const Composite = lazy(() => import("../workshop/Composite.tsx").then(m => ({ default: m.Composite })));
 const SolidConstruct = lazy(() => import("../workshop/SolidConstruct.tsx").then(m => ({ default: m.SolidConstruct })));
+const CustomSolid = lazy(() => import("../workshop/CustomSolid.tsx"));
 
 const areas = [
   {
@@ -28,6 +29,7 @@ const areas = [
       { label: ["Mặt phẳng 2D", "Plane"], id: "mat-phang", View: PlaneShop },
       { label: ["Hình phức hợp", "Composite figure"], id: "phuc-hop", View: Composite },
       { label: ["Không gian 3D", "Space"], id: "khong-gian", View: SolidConstruct },
+      { label: ["Dựng khối tùy chọn", "Custom solids"], id: "khoi-tu-chon", View: CustomSolid },
     ],
   },
   {

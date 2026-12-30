@@ -1,0 +1,52 @@
+.doc-studio { --wash:color-mix(in srgb,var(--accent) 9%,var(--sheet)); min-width:0; }
+.doc-studio .studio-files { padding:14px; background:var(--sheet); border:1px solid var(--line); border-radius:16px; align-items:end; }
+.studio-files label { flex:1 1 190px; min-width:0; }
+.doc-studio .studio-files :is(input,select) { width:100%; min-width:0; max-width:100%; box-sizing:border-box; color:var(--ink); background:var(--sheet); padding:8px 10px; font:inherit; font-size:1rem; border:1px solid var(--line); border-radius:9px; min-height:44px; }
+.doc-studio .text-btn { padding:7px 11px; min-height:42px; }
+.doc-studio :is(button,select,input,textarea,summary) { scroll-margin-block:100px; }
+.studio-export,.studio-tabs,.studio-math { display:flex; align-items:center; gap:3px; flex-wrap:wrap; }
+.doc-studio #soan-pdf,.studio-tabs button[aria-pressed=true] { background:var(--accent);color:var(--on-accent); }
+.doc-studio button:disabled { opacity:.55;cursor:default; }
+.studio-meta,.studio-controls,.studio-footer,.studio-row { display:flex; align-items:center; gap:8px 16px; flex-wrap:wrap; justify-content:space-between; color:var(--ink-soft);font-size:.84rem; padding:6px 0; overflow-wrap:anywhere; }
+.studio-meta { align-items:baseline; margin-bottom:12px; }
+.studio-saved[open] { flex:1 0 100%; }
+.studio-saved summary { color:var(--accent);cursor:pointer;font-weight:650; }
+.studio-row { border-top:1px solid var(--line); }
+.studio-row button:first-child { flex:1; min-width:140px; text-align:left; white-space:normal; }
+.studio-tabs,.studio-math { padding:3px; border-radius:12px; background:var(--wash); }
+.studio-tabs button { font:inherit; border:none; border-radius:9px; padding:8px 14px; color:var(--ink); background:transparent; min-height:38px; cursor:pointer; }
+.doc-studio .studio-format { align-items:center; gap:4px; margin:5px 0 12px; }
+.studio-math .text-btn { font:italic 1.15rem Georgia,serif; min-width:42px; color:var(--accent); }
+.doc-studio .doc-source,.doc-studio .doc-preview { min-width:0; gap:10px; padding:16px; background:var(--sheet);border:1px solid var(--line);border-radius:14px; }
+.doc-studio .doc-source:focus-within { border-color:var(--accent); }
+.doc-studio .doc-source textarea { box-sizing:border-box; width:100%; resize:vertical; padding:12px; font-size:1rem; line-height:1.8; }
+.doc-studio .doc-preview { display:block; border-top:3px solid var(--accent); }
+.doc-studio .doc-preview>b { color:var(--ink-soft);font-size:.82rem; }
+.doc-studio .doc-sheet { margin:16px auto; max-width:70ch; line-height:1.75;overflow-wrap:anywhere;grid-template-columns:minmax(0,1fr); }
+.doc-studio .doc-sheet .katex-display {overflow-x:auto; padding:6px 0;}
+.doc-studio .doc-sheet .katex { white-space:normal; }
+.doc-studio .doc-sheet h1 {font-size:clamp(1.4rem,3vw,2rem);}
+.doc-studio .doc-sheet h2 {font-size:1.25rem;}
+.doc-studio :focus-visible {outline:2px solid var(--accent);outline-offset:2px;}
+@media screen {
+  .doc-studio[data-view=edit] .doc-preview,.doc-studio[data-view=preview] .doc-source {display:none;}
+  .doc-studio:not([data-view=split]) .doc-split {grid-template-columns:minmax(0,1fr);}
+  .doc-studio .doc-preview {min-height:360px;}
+}
+@media(max-width:600px){
+  .studio-files label { flex-basis:100%; }
+  .studio-tabs button {padding:8px 10px;}
+  .doc-studio .doc-source,.doc-studio .doc-preview {padding:10px;}
+}
+.studio-pick span {color:var(--accent);margin-left:6px;}
+#studio-operators {flex:1 0 100%;box-sizing:border-box;background:var(--wash);padding:12px;border-radius:14px;}
+#studio-operators p {margin:0 0 10px;font-size:.88rem;color:var(--ink-soft);}
+.studio-symbols {display:flex;gap:5px;flex-wrap:wrap;align-items:center;padding:4px 0;}
+.studio-symbols strong {flex:0 0 150px;font-size:.9rem;}
+.studio-symbols .text-btn {background:var(--sheet);font:1.3rem Georgia,serif;min-width:44px;min-height:44px;}
+.studio-symbols .text-btn:hover {background:var(--accent);color:var(--on-accent);}
+@media(max-width:650px){.studio-symbols strong {flex-basis:100%;}}
+@media print {
+  .studio-meta,.studio-footer,.studio-controls {display:none;}
+  .doc-studio .doc-preview {border:0;padding:0;}
+}

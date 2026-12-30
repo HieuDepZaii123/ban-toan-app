@@ -105,3 +105,19 @@ test("all four languages are complete and keep the same placeholders", () => {
     for (const text of tuple) expect(text.trim().length, key).toBeGreaterThan(0);
   }
 });
+
+test("layout switches preserve progress until restart", () => {
+  render(<UiDesign lang="en" />);
+  const click = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
+  click("Show hint");
+  click("Mobile app");
+  expect(screen.getByText(/Multiply each opening/)).toBeVisible();
+  expect(screen.queryByText("121 million VND")).toBeNull();
+  click("Calculate balance");
+  click("Wide web");
+  click("Reveal answer");
+  expect(screen.getByText("121 million VND")).toBeVisible();
+  click("Restart");
+  expect(screen.queryByText(/Multiply each opening/)).toBeNull();
+  expect(screen.getByText("Progress · 0/3")).toBeVisible();
+});

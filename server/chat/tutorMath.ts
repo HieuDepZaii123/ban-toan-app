@@ -1,3 +1,5 @@
+import { coachPlan } from "./coachPlan.ts";
+import { lineThroughPoints } from "./lineThroughPoints.ts";
 import { verifiedEquation, type Certificate } from "./verifiedEquation.ts";
 import { checkLinearAnswer, linearInequality, linearSystem } from "./linearTutor.ts";
 import { wordMath } from "./wordMath.ts";
@@ -77,6 +79,7 @@ export function tutorMath(messages: Turn[], language: unknown, mode: TutorMode, 
   const previous = messages.at(-2);
   const prior = previous?.role === "assistant" ? previous.content : "";
   const linearEnglish = (source: string) =>
+    /\b(?:giai|tim nghiem|tim tap nghiem|he phuong trinh|bat phuong trinh|hpt|bpt)\b/i.test(source) ? false :
     /\p{L}/u.test(source.replace(/\\[a-z]+|[xy]|cases/gi, "")) ? replyLanguage(source) === "en" : language === "en";
   // Stay with the original exercise across retries only if our previous
   // feedback was generated for that exact attempt and exercise.
@@ -109,6 +112,10 @@ export function tutorMath(messages: Turn[], language: unknown, mode: TutorMode, 
   }
   if (mode === "solve" || (mode === "hint" && (!activity || activity === "guide" || activity === "ask"))) {
     const task = next && activity==="guide" ? previousTask(messages) ?? problem : problem;
+    const plan = language==="en" ? undefined : coachPlan(task);
+    if(plan) return {fallback:mode==="solve" ? plan.reason+"\nĐáp số: "+plan.answer : plan.hints[next && prior!==plan.hints[1] ? 1 : 0]!,note:"",verified:true};
+    const line = lineThroughPoints(task, mode === "hint");
+    if (line) return { fallback: line, note: "", verified: true };
     const guided = guidedReply(task,language==="en",mode==="hint",next);
     if(guided)return {fallback:guided,note:"",verified:true};
     let certificate: Certificate | undefined;

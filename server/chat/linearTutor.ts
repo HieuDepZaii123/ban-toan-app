@@ -219,10 +219,24 @@ function normalizeMath(body: string): string {
 
 type Inequality = { left: Lin; right: Lin; op: Rel };
 
+// Match Vietnamese instructions without accents, keeping the original math intact.
+function exerciseBody(raw: string, system: boolean) {
+  const input = raw.normalize("NFC");
+  const folded = input.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/đ/g, "d");
+  if (folded.length !== input.length) return input;
+  const intro = /^(?:(?:ban|thay|co|gia su)\s+(?:oi[,!]?\s+)?)?(?:hay\s+)?(?:(?:giai|tim\s+(?:tap\s+)?nghiem(?:\s+(?:cua|cho))?|tim\s+x\s*(?:,|va)\s*y\s+(?:biet|sao cho|thoa man))\s*(?:(?:giup|ho)\s+(?:minh|em|toi)\s*)?)?/.exec(folded)![0];
+  const label = system ? /^(?:hpt|he(?:\s+(?:pt|phuong trinh))?)(?:\s+bac nhat (?:hai|2) an)?\b/ : /^(?:bpt|bat phuong trinh)\b/;
+  const name = label.exec(folded.slice(intro.length))?.[0] ?? "";
+  if (!name && !/^(?:hay )?(?:tim .*nghiem|tim x\s*(?:,|va)\s*y|giai (?:giup|ho))/.test(intro)) return input;
+  const start = intro.length + name.length;
+  const tail = /^(?:\s+(?:sau(?: day)?|duoi day|nay|gom|la)\b)?\s*[:：]?\s*/.exec(folded.slice(start))![0];
+  return input.slice(start + tail.length).replace(/\s+(?:nhé|nhe|ạ|giúp (?:em|mình|tôi))!?$/iu, "");
+}
+
 function parseInequality(text: string): Inequality | undefined {
   const raw = text.trim().replace(/[?.]$/, "").trim().replace(/^\$(.*)\$$/, "$1").replace(/−/g, "-");
   if (!raw || raw.length > 400) return;
-  let body = raw.replace(
+  let body = exerciseBody(raw, false).replace(
     /^(?:hãy\s+|please\s+)?(?:giải|solve|tìm|find)(?=\s|:)\s*(?:bất\s+phương\s+trình|bpt|the\s+inequality|inequality|nghiệm\s+của\s+bất\s+phương\s+trình|x\s+(?:sao\s+cho|biết|thỏa\s+mãn|để|such\s+that)|x(?=\s*:)|for\s+x)?\s*:?\s*/iu,
     "",
   );
@@ -333,7 +347,7 @@ export function linearInequality(text: string, english: boolean, hint = false, n
 function parseSystem(text: string): Row[] | undefined {
   const raw = text.trim().replace(/[?.]$/, "").replace(/^\$(.*)\$$/, "$1").replace(/−/g, "-");
   if (!raw || raw.length > 600) return;
-  let body = raw
+  let body = exerciseBody(raw, true)
     .replace(/\\begin\{cases\}/gi, " ")
     .replace(/&\s*=/g, "=")
     .replace(/\\end\{cases\}/gi, " ")
@@ -348,7 +362,7 @@ function parseSystem(text: string): Row[] | undefined {
   body = normalizeMath(body.replace(/^(?:giải|solve)(?:\s+|:\s*)/iu, ""));
   if (/[<>≤≥]/.test(body) || !/[xy]/i.test(body)) return;
   const parts = body
-    .split(/;|\n+|\s+(?:và|and)\s+|,(?=\s|[xy])/iu)
+    .split(/;|\n+|\s+(?:và|va|and|đồng thời|dong thoi)\s+|,(?=\s|[xy])/iu)
     .map((s) => s.trim().replace(/\.$/, ""))
     .filter(Boolean);
   if (parts.length !== 2) return;

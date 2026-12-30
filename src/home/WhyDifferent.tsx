@@ -15,8 +15,8 @@ const REASONS: { id: string; noVi: string; noEn: string; yesVi: string; yesEn: s
     id: "hinh-keo",
     noVi: "Không học thuộc công thức,", noEn: "Don't memorise the formula.",
     yesVi: "hãy nhìn nó thay đổi.", yesEn: "Watch it change.",
-    bodyVi: "Đổi một con số là đồ thị và kết quả đổi theo ngay. Hình vẽ và lời giải được tính cùng một cách nên luôn khớp nhau.",
-    bodyEn: "Change one number and the graph and the result change at once. The picture and the solution are worked out the same way, so they always match.",
+    bodyVi: "Trước khi kéo thanh trượt, thử đoán đồ thị sẽ đổi thế nào. Nếu hình vẽ khác dự đoán, hãy chọn một điểm và thay tọa độ vào công thức để kiểm tra.",
+    bodyEn: "Before moving a slider, predict how the graph will change. If it surprises you, pick a point and check its coordinates in the formula.",
   },
   {
     // src/content/dang/types.ts: a step is a claim and its reason
@@ -31,16 +31,16 @@ const REASONS: { id: string; noVi: string; noEn: string; yesVi: string; yesEn: s
     id: "so-moi",
     noVi: "Không học vẹt đáp án,", noEn: "Don't memorise answers.",
     yesVi: "hãy hiểu vì sao nó đúng.", yesEn: "Know why they are right.",
-    bodyVi: "Mỗi lần làm lại là một bộ số mới và đáp án đúng đổi chỗ, nên không thể nhớ đáp án. Các lựa chọn sai là những lỗi hay gặp. Câu Đúng / Sai / Chưa đủ / Không liên quan tập cho em xem đề đã cho đủ dữ kiện chưa, và mệnh đề có dùng dữ kiện của đề hay không.",
-    bodyEn: "Each try has new numbers and the right answer moves, so you cannot just remember it. The wrong choices are common mistakes. True / False / Not enough / Unrelated questions train you to check whether you have enough information, and whether a statement uses the problem's data at all.",
+    bodyVi: "Khi bài đổi số, thử làm lại mà chưa xem đáp án. Nếu đề thiếu dữ kiện, hãy nói rõ cần biết thêm điều gì để kết luận.",
+    bodyEn: "When the numbers change, try the problem again before looking at the answer. If information is missing, say what else you need to reach a conclusion.",
   },
   {
-    // scripts/*: SymPy oracles run in CI on every change
+    // Check whether the data support the conclusion.
     id: "kiem-chung",
     noVi: "Không đoán mò,", noEn: "Don't guess.",
-    yesVi: "hãy học trên số đã được máy kiểm.", yesEn: "Learn from numbers a computer has checked.",
-    bodyVi: "Con số trong bài được hai chương trình tính riêng kiểm lại (một trong hai là SymPy), tổng cộng hơn 1.800 lần kiểm. Mỗi lần sửa bài, máy kiểm lại từ đầu.",
-    bodyEn: "The numbers in lessons are checked by two separate programs (one is SymPy), over 1,800 checks in all. Every time a lesson is edited, the checks run again.",
+    yesVi: "hãy hỏi còn thiếu gì.", yesEn: "Ask what’s missing.",
+    bodyVi: "Hai cửa hàng cùng bán một chiếc ba lô. Một bên giảm 20%, bên kia giảm 30%. Muốn biết bên nào rẻ hơn, em cần hỏi giá ban đầu ở cả hai nơi.",
+    bodyEn: "Two shops sell the same backpack. One offers 20% off, the other 30%. To find the cheaper deal, ask for both original prices.",
   },
   {
     // src/thpt/review.ts: INTERVAL_DAYS = [1, 3, 7, 14]
@@ -55,30 +55,30 @@ const REASONS: { id: string; noVi: string; noEn: string; yesVi: string; yesEn: s
     id: "tro-ly",
     noVi: "Không chép lời giải,", noEn: "Don't copy a solution.",
     yesVi: "hãy tự tìm chỗ mình sai.", yesEn: "Find where you went wrong.",
-    bodyVi: "Trợ lý chỉ trả lời câu hỏi về toán. Bản miễn phí gợi ý từng bước; lời giải đầy đủ có trong Premium. Máy tự tính trước các con số chính, như nghiệm của phương trình, để AI không tính nhầm. Gửi bài làm, máy chấm chỉ ra bước sai đầu tiên.",
-    bodyEn: "The tutor only answers maths questions. The free version gives hints step by step; full solutions come with Premium. The computer works out key numbers first, such as the roots of an equation, so the AI does not get them wrong. Send your working and the marker points to the first wrong step.",
+    bodyVi: "AI cũng có thể nhầm. Hãy xin một gợi ý, tự làm bước tiếp theo rồi thử lại với đề gốc. Nếu lời giải khác cách em làm, hãy tìm bước đầu tiên hai bên lập luận khác nhau.",
+    bodyEn: "AI can make mistakes too. Ask for a hint, work out the next step and check it against the original problem. If the solutions disagree, find the first place where the reasoning differs.",
   },
 ];
 
-/** Thực trạng: the problems Bàn Toán was made to address, in the founder's words. */
+/** Questions each reader can use to recognise progress. */
 const PROBLEMS: { id: string; vi: string; en: string; bodyVi: string; bodyEn: string }[] = [
   {
     id: "hoc-sinh",
     vi: "Học sinh:", en: "Students:",
-    bodyVi: "chỉ học để thi, thi xong rồi quên, không áp dụng được vào đời sống.",
-    bodyEn: "learn only for the exam, forget it afterwards, and cannot use it in everyday life.",
+    bodyVi: "Nếu đề đổi cách hỏi, mình còn biết bắt đầu từ đâu không?",
+    bodyEn: "Would I know where to start if the question were worded differently?",
   },
   {
     id: "giao-vien",
     vi: "Giáo viên:", en: "Teachers:",
-    bodyVi: "nhiều nội dung và cách dạy đã lỗi thời, chưa theo kịp công nghệ.",
-    bodyEn: "much of what is taught, and how, is out of date and has not kept up with technology.",
+    bodyVi: "Học sinh có giải thích được vì sao cách làm này phù hợp không?",
+    bodyEn: "Can students explain why this method fits the problem?",
   },
   {
     id: "phu-huynh",
     vi: "Phụ huynh:", en: "Parents:",
-    bodyVi: "chi nhiều tiền cho việc học của con nhưng không hiệu quả.",
-    bodyEn: "spend a lot on their children's learning without much effect.",
+    bodyVi: "Hôm nay con tự làm được việc gì mà lần trước còn cần giúp?",
+    bodyEn: "What can my child do independently today that needed help last time?",
   },
 ];
 
@@ -97,8 +97,8 @@ const BENEFITS: { id: string; vi: string; en: string; aimVi: string; aimEn: stri
       // src/labs/*
       {
         vi: "Hiểu thay vì học thuộc.", en: "Understand instead of memorising.",
-        howVi: "Kéo hình, đổi một con số là đồ thị đổi theo, nên em tự thấy vì sao công thức đúng.",
-        howEn: "Drag the figure or change a number and the graph follows, so you see for yourself why a formula holds.",
+        howVi: "Kéo hình để tìm quy luật, rồi dùng lời giải từng bước để kiểm tra quy luật ấy đúng trong điều kiện nào.",
+        howEn: "Move the figure to spot a pattern. Use the worked solution to check when that pattern holds.",
       },
       // src/research/briefs.ts
       {
@@ -149,8 +149,8 @@ const BENEFITS: { id: string; vi: string; en: string; aimVi: string; aimEn: stri
   {
     id: "phu-huynh",
     vi: "Phụ huynh", en: "Parents",
-    aimVi: "Biết rõ tiền và thời gian của con đang đi đâu.",
-    aimEn: "Know where your child's time and your money go.",
+    aimVi: "Nhận ra lúc con cần giúp và lúc con đã có thể tự làm.",
+    aimEn: "Notice when your child needs help and when they can work independently.",
     items: [
       // /nang-cap
       {
@@ -184,7 +184,7 @@ export function WhyDifferent() {
         <p>{story.text}</p>
         <p><strong>{story.motto}</strong></p>
         <p><A href={story.href}>{story.link}</A></p>
-        <h3>{t(lang, "Thực trạng học toán hiện nay", "How maths is learned today")}</h3>
+        <h3>{t(lang, "Làm sao biết mình đang tiến bộ?", "How can we recognise progress?")}</h3>
         <ul className="why-problems">
           {PROBLEMS.map((item) => (
             <li key={item.id}>
@@ -192,9 +192,7 @@ export function WhyDifferent() {
             </li>
           ))}
         </ul>
-        <p>{t(lang, "Bàn Toán được làm ra để sửa những vấn đề này.", "Bàn Toán is built to fix these problems.")}</p>
         <h3>{t(lang, "Lợi ích cho từng người", "What each person gets")}</h3>
-        <p>{t(lang, "Mỗi thẻ dưới đây trả lời một vấn đề ở trên.", "Each card below answers one of the problems above.")}</p>
         <div className="why-grid">
           {BENEFITS.map((group) => (
             <article key={group.id} className="why-card" aria-labelledby={`benefit-${group.id}`}>

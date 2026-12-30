@@ -1,3 +1,4 @@
+import { coachPlan } from "./coachPlan.ts";
 import { demoReply, MODE_INSTRUCTIONS, TUTOR_INSTRUCTIONS, type TutorMode } from "./policy.ts";
 import { tutorTopics } from "./topics.ts";
 import { createHash } from "node:crypto";
@@ -153,6 +154,20 @@ export async function handleChat(request: Request, env: ChatEnv): Promise<Respon
         ? "The two solvers disagree. I cannot confirm the solution set."
         : "Hai bộ giải cho kết quả khác nhau. Mình chưa thể xác nhận tập nghiệm.",
         mode:"math", remaining, limit:dailyLimit, premium });
+    }
+    if (math?.verified && mode==="hint" && process.env.BT13_HINTS==="1") {
+      const plan=coachPlan(last.content);
+      if(plan && math.fallback===plan.hints[0]){
+        try {
+          const response=await fetch("http://127.0.0.1:18713/choose",{
+            method:"POST",redirect:"error",signal:AbortSignal.timeout(8000),
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({question:last.content,hints:plan.hints})
+          });
+          if(response.ok && await response.text()==="1")
+            return json(200,{reply:plan.hints[1],mode:"math",remaining,limit:dailyLimit,premium});
+        } catch { /* The first checked hint remains available offline. */ }
+      }
     }
     if (math?.verified) return fallback();
     if (!image && (mode === "solve" || (mode === "hint" && (!body.activity || body.activity === "guide" || body.activity === "ask")))) {

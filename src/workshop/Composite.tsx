@@ -664,8 +664,20 @@ export function Composite() {
               {reviewing ? t("Trở lại dựng hình","Back to drawing") : t("Xem từng bước","Review steps")}
             </button>}
             {!reviewing && <>
-            <button type="button" aria-expanded={angleBuild.open} disabled={editor.editing!==null || editor.picking!==null}
-              onClick={()=>angleBuild.show(!angleBuild.open)}>{t("Dựng theo hai góc","Build from two angles")}</button>
+            {([
+              ["angles","Dựng theo hai góc","Build from two angles"],
+              ["sides","Dựng theo ba cạnh","Build from three sides"],
+              ["included","Hai cạnh và góc xen giữa","Two sides and included angle"],
+              ["opposite","Hai cạnh và góc không xen giữa","Two sides and non-included angle"],
+              ["height","Đáy, chiều cao hoặc diện tích","Base with height or area"],
+              ["medians","Dựng theo ba trung tuyến","Build from three medians"],
+              ["altitudes","Dựng theo ba đường cao","Build from three altitudes"],
+            ] as const).map(([mode,vn,en])=>
+              <button key={mode} type="button" aria-expanded={angleBuild.mode===mode}
+                disabled={editor.editing!==null || editor.picking!==null}
+                onClick={()=>angleBuild.setMode(angleBuild.mode===mode?null:mode)}>
+                {t(vn,en)}
+              </button>)}
             <button type="button" disabled={steps.length>=limit || editor.editing!==null} onClick={addFreePoint}>{t("+ Điểm tự do","+ Free point")}</button>
             <button type="button" onClick={()=>edit({on:sidesOnly})}>{t("Chỉ giữ lớp ABC","Keep only ABC layer")}</button>
             </>}
@@ -677,7 +689,10 @@ export function Composite() {
                 (editor.picking ? " · "+editor.refs.slice(0,editor.picking).map(pointName).join(" → ") : "")}
             <button type="button" onClick={()=>editor.pick(null)}>{t("Dừng","Stop")}</button>
           </div>}
-          {!reviewing && angleBuild.panel(next=>edit({tri:next}))}
+          {!reviewing && angleBuild.panel(next=>{
+            const layer=angleBuild.mode;
+            edit({tri:next,on:layer==="medians" || layer==="altitudes"?{...on,[layer]:true}:on});
+          })}
           <svg
             data-replay={reviewing}
             data-picking={editor.picking!==null}

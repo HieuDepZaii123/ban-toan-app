@@ -12,6 +12,8 @@ function layerDrills(id: "tai-chinh" | "ke-toan" | "thong-ke", level: number) {
 }
 
 const examples = [
+  ["tai-chinh", 1, "418,75 và 984,27", "418.75 and 984.27"],
+  ["tai-chinh", 1, "17,18 triệu", "17.18 million"],
   ["tai-chinh", 0, "Premium 2%", "2% premium"],
   ["tai-chinh", 1, "188 đơn vị tiền", "188 monetary units"],
   ["tai-chinh", 2, "1,8 điểm phần trăm", "1.8 percentage points"],

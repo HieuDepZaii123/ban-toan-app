@@ -1,3 +1,4 @@
+import { rightSideRules } from "./rightSideRules.ts";
 import { centerRules } from "./centerRules.ts";
 import { classicalProof, extendClassical } from "./classicalRules.ts";
 import { theoremRules } from "./theoremRules.ts";
@@ -620,6 +621,8 @@ function forwardChain(db: DeductionDB, links: FigureLink[]) {
   const feet = links.filter(l => (l.shape === "perp" || l.shape === "mirror") && l.outputs.H);
   for (let pass = 0; pass < 4; pass++) {
     let changed = false;
+
+    if (rightSideRules(db, canonicalKey, emitEqual)) changed = true;
 
     // 1. Midsegment theorem: two midpoints sharing a vertex A -> MN || BC and 2MN = BC
     const mids = [...db.midpoints];

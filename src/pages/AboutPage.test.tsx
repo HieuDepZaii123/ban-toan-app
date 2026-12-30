@@ -6,6 +6,68 @@ import { useRoute } from "../lib/useRoute.ts";
 import { renderAt } from "../test/render.tsx";
 import { AboutPage } from "./AboutPage.tsx";
 
+test("compare two plans, examine the poll and revise the budget for guests", () => {
+  setLang("vi");
+  renderAt("/gioi-thieu", <AboutPage />);
+  const party = within(screen.getByRole("region", {name:/Một buổi liên hoan/}));
+  const fruit = party.getByRole("slider", {name:/Số cốc trái cây/});
+  const keep = party.getByRole("button", {name:/Giữ phương án/});
+  fireEvent.click(keep);
+  fireEvent.change(fruit, {target:{value:"15"}});
+  expect(party.getByText(/Phương án mới tốn thêm 20.000 đồng/)).toBeVisible();
+  fireEvent.change(fruit, {target:{value:"16"}});
+  expect(keep).toBeDisabled();
+  fireEvent.click(party.getByText("80% cả lớp"));
+  expect(party.getByText(/8 trong 30/)).toBeVisible();
+  fireEvent.click(party.getByText("80% số bạn trả lời"));
+  expect(party.getByText(/8 chia 10/)).toBeVisible();
+  fireEvent.click(party.getByText("Thêm 4 khách"));
+  const guests = party.getByRole("slider",{name:/34 người/});
+  fireEvent.change(guests,{target:{value:"8"}});
+  expect(party.getByText(/304.000 đồng. Vượt quỹ/)).toBeVisible();
+  fireEvent.change(guests,{target:{value:"7"}});
+  expect(party.getByText(/7 cốc trái cây và 27 phần bánh · 300.000/)).toBeVisible();
+  expect(fruit).toHaveValue("16");
+  expect(party.getByText(/em đổi được 5 tấm/)).not.toBeVisible();
+  fireEvent.click(party.getByText("Đối chiếu cách làm"));
+  expect(party.getByText(/em đổi được 5 tấm/)).toBeVisible();
+});
+
+test("the English activity distinguishes respondents from the class",()=>{
+  renderAt("/en/gioi-thieu",<AboutPage/>);
+  fireEvent.click(screen.getByText("80% of respondents"));
+  expect(screen.getByText(/Eight divided by ten/)).toBeVisible();
+  expect(screen.getByText("Tomorrow, try a different task")).toBeVisible();
+});
+
+test("a learner can question a discount, revise a choice and account for delivery", () => {
+  setLang("vi");
+  renderAt("/gioi-thieu", <AboutPage />);
+  const activity = within(screen.getByRole("region", {name:"Học để hiểu. Hiểu để làm được."}));
+  const click = (name:string) => fireEvent.click(activity.getByRole("button", {name, pressed:false}));
+  click("Cửa hàng B");
+  expect(activity.getByText(/Nếu giá ban đầu bằng nhau/)).toBeVisible();
+  click("Chưa đủ dữ kiện");
+  expect(activity.getByText(/Ta cần biết cả hai giá/)).toBeVisible();
+  fireEvent.click(activity.getByText("Xem giá ban đầu"));
+  const prices=within(activity.getByRole("group",{name:/A niêm yết/}));
+  fireEvent.click(prices.getByText("Cửa hàng B"));
+  expect(activity.getByText(/Thử tính phần còn phải trả/)).toBeVisible();
+  fireEvent.click(prices.getByText("Cửa hàng A"));
+  expect(activity.getByText("A rẻ hơn 8.000 đồng.")).toBeVisible();
+  fireEvent.click(activity.getByText(/Đổi tình huống/));
+  expect(activity.getByText(/B rẻ hơn 2.000 đồng/)).toBeVisible();
+  fireEvent.click(activity.getByText("Thử lại từ đầu"));
+  expect(activity.queryByText(/A niêm yết/)).toBeNull();
+});
+
+test("English practice does not reveal the price before a decision",()=>{
+  renderAt("/en/gioi-thieu",<AboutPage/>);
+  expect(screen.queryByText(/A starts at/)).toBeNull();
+  fireEvent.click(screen.getByRole("button",{name:"Not enough information"}));
+  expect(screen.getByText(/We need both prices/)).toBeVisible();
+});
+
 function StoryPages() {
   const { path } = useRoute();
   return path.endsWith("/gioi-thieu") ? <AboutPage /> : <WhyDifferent />;
