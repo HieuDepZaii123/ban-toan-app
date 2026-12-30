@@ -44,6 +44,98 @@ export type ChuyenDe = {
 
 export const chuyenDe: ChuyenDe[] = [
   {
+    "id": "web-generative-ai",
+    "area": "lap-trinh-web",
+    "title": [
+      "AI tạo sinh cho web: từ mạng nơ-ron đến chi phí mỗi câu trả lời",
+      "Generative AI for the web: from neural networks to cost per reply"
+    ],
+    "giaiThich": {
+      "vi": [
+        "AI tạo sinh học các mẫu trong dữ liệu để tạo văn bản, ảnh hoặc âm thanh mới. Với tin nhắn “Còn bánh chanh không?”, bộ phân loại gắn nhãn “hỏi tồn kho”, còn mô hình tạo sinh có thể soạn cả câu trả lời.",
+        "Mô hình ngôn ngữ chia câu thành token, có thể là một phần của từ hoặc dấu câu. Mỗi token được biểu diễn bằng một dãy số. Trong Transformer, cơ chế chú ý kết hợp thông tin từ các vị trí trong ngữ cảnh, chẳng hạn để liên hệ “loại đó” với “bánh chanh”.",
+        "Một nơ-ron nhân từng đầu vào với trọng số tương ứng, cộng lại rồi cộng độ lệch. Hàm ReLU giữ phần dương và đưa số âm về 0. Ví dụ, với đầu vào 3 và 1, ta có max(0, 2×3 − 1 − 2) = 3. Nhiều lớp như vậy kết hợp được các đặc trưng phức tạp.",
+        "Khi huấn luyện dự đoán token tiếp theo, mô hình bị phạt nhiều nếu gán xác suất thấp cho token thật. Lan truyền ngược tính đạo hàm của hàm mất mát theo các trọng số để bộ tối ưu điều chỉnh chúng. Khi trả lời, mô hình thường giữ nguyên trọng số, chọn một token theo phân bố dự đoán, nối vào câu rồi lặp lại đến khi gặp tín hiệu dừng hoặc hết hạn mức.",
+        "Chi phí mỗi token bằng giá một triệu token chia cho một triệu. Tính riêng đầu vào (kể cả lịch sử gửi lại) và đầu ra rồi cộng tiền. Dùng số token tính phí của dịch vụ vì cùng một câu có thể được chia khác nhau. Các giá dưới đây là giả định, bỏ qua phí khác và giảm giá.",
+        "Đo riêng thời gian đến token đầu tiên và tốc độ sinh sau đó. Nếu token đầu đến sau 2 giây, 100 token tiếp theo ở tốc độ 25 token/giây cần thêm 4 giây. Người đọc chờ tổng cộng 6 giây cho 101 token.",
+        "AI cục bộ chạy mô hình ngay trên máy. Với 4 tỉ tham số lưu ở 4 bit mỗi tham số, riêng trọng số chiếm khoảng 2 GB, chưa kể dữ liệu phụ, bộ nhớ đệm ngữ cảnh và phần mềm. Trước khi chọn máy hay API, thử cùng bộ câu hỏi, so độ đúng, tốc độ và tiền điện. Kiểm tra cả nơi gửi nhật ký nếu cần giữ kín dữ liệu."
+      ],
+      "en": [
+        "Generative AI learns patterns in data to produce new text, images or audio. Given “Any lemon cakes left?”, a classifier might label it as a stock query. A generative model can draft the reply.",
+        "A language model splits text into tokens, which can be word fragments or punctuation. Each becomes a vector of numbers. In a Transformer, attention combines information across positions in context, for instance linking “that kind” to “lemon cake”.",
+        "A neuron weights and sums its inputs, then adds a bias. ReLU keeps positive values and clips negative ones to zero. For inputs 3 and 1, one example is max(0, 2×3 − 1 − 2) = 3. Stacking layers lets the network combine more complex features.",
+        "During next-token training, assigning low probability to the actual token incurs a large loss. Backpropagation computes loss gradients so an optimizer can adjust weights. When answering, weights usually stay fixed. The model selects a token from its predicted distribution, appends it and repeats until a stop signal or length limit.",
+        "Cost per token is the price per million divided by one million. Bill input (including resubmitted history) and output separately, then add. Use the service’s billed counts because tokenization varies. Prices below are illustrative and exclude other fees and discounts.",
+        "Measure time to first token separately from subsequent generation speed. If the first token takes 2 seconds and the next 100 arrive at 25 tokens per second, that adds 4 seconds. The reader waits 6 seconds for 101 tokens.",
+        "Local AI runs the model on your device. At 4 bits each, 4 billion weights alone take about 2 GB, before metadata, context cache and software. Compare local inference and a hosted API on the same questions for accuracy, speed and electricity costs. Check where logs go for sensitive data."
+      ]
+    },
+    "ungDung": [
+      "Tra kho trước khi soạn câu trả lời. Nếu truy vấn lỗi, báo chưa xác nhận được thay vì đoán số bánh.",
+      "Look up stock before drafting. If the lookup fails, say stock is unconfirmed instead of guessing."
+    ],
+    "kyNang": [
+      "Ước tính chi phí và thời gian chờ cho mỗi lượt hỏi.",
+      "Estimate cost and waiting time per request."
+    ],
+    "nguon": [
+      {
+        "label": "Google ML Crash Course",
+        "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/nodes-hidden-layers"
+      },
+      {
+        "label": "OpenAI",
+        "url": "https://openai.com/api/pricing/"
+      },
+      {
+        "label": "llama.cpp",
+        "url": "https://github.com/ggml-org/llama.cpp"
+      }
+    ],
+    "luyen": [
+      {
+        "q": "Một lượt dùng 800 token vào và 200 token ra. Giá mỗi triệu lần lượt là 2 và 8 USD. 1.000 lượt giống nhau tốn bao nhiêu?",
+        "qEn": "One request uses 800 input and 200 output tokens at 2 and 8 USD per million respectively. What do 1,000 identical requests cost?",
+        "steps": [
+          "Tính riêng hai phần cho một lượt.",
+          "Mỗi phần tốn 1.600 phần triệu USD. Tổng là 0,0032 USD mỗi lượt, rồi nhân 1.000."
+        ],
+        "stepsEn": [
+          "Price each part of one request separately.",
+          "Each part costs 1,600 millionths of a dollar. Multiply the combined 0.0032 USD by 1,000."
+        ],
+        "answer": "Tổng chi phí là 3,20 USD.",
+        "answerEn": "The bill is 3.20 USD.",
+        "checks": [
+          {
+            "expr": "1000*(800*2+200*8)/1000000",
+            "expect": "Rational(16,5)"
+          }
+        ]
+      },
+      {
+        "q": "Máy chạy cục bộ trả token đầu sau 1 giây. Muốn xong 121 token trong tối đa 5 giây, cần tốc độ trung bình tối thiểu nào sau token đầu?",
+        "qEn": "A local model takes 1 second for the first token. To finish 121 tokens within 5 seconds, what minimum average speed is needed after that first token?",
+        "steps": [
+          "Trừ thời gian đã chờ và token đã nhận.",
+          "Còn 120 token trong 4 giây. Chia 120 cho 4."
+        ],
+        "stepsEn": [
+          "Subtract elapsed time and the token already received.",
+          "Divide the remaining 120 tokens by the 4 seconds left."
+        ],
+        "answer": "30 token/giây.",
+        "answerEn": "30 tokens per second.",
+        "checks": [
+          {
+            "expr": "(121-1)/(5-1)",
+            "expect": "30"
+          }
+        ]
+      }
+    ]
+  },
+  {
     id: "ytm",
     area: "dinh-gia",
     title: ["Lợi suất đến hạn (YTM) bằng hàm số mũ", "Yield to maturity with exponential functions"],
