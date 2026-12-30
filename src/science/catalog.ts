@@ -52,8 +52,8 @@ export const sciences = [
     id: "kinh-te",
     title: "Kinh tế học",
     titleEn: "Economics",
-    blurb: "Khan hiếm, chi phí cơ hội, cung cầu, giá cân bằng, GDP và lạm phát.",
-    blurbEn: "Scarcity, opportunity cost, supply and demand, equilibrium, GDP and inflation.",
+    blurb: "Khan hiếm, chi phí cơ hội, cung cầu, độ co giãn, GDP, lạm phát, lợi thế so sánh, chính sách vĩ mô và kinh tế học hành vi.",
+    blurbEn: "Scarcity, opportunity cost, supply and demand, elasticity, GDP, inflation, comparative advantage, macro policy and behavioral economics.",
   },
   {
     id: "tai-chinh",
