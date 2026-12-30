@@ -233,7 +233,8 @@ describe("Upgrade", () => {
     await user.click(screen.getByRole("button", { name: "Activate" }));
 
     expect(await screen.findByText("The key is wrong, expired or refunded.")).toBeInTheDocument();
-    await waitFor(() => expect(server.fetch).toHaveBeenCalledTimes(1));
+    // Trang chỉ hỏi bảng giá và việc dùng thử; mã sai không được gửi đi kiểm tra.
+    await waitFor(() => expect(server.fetch.mock.calls.map(([url]) => String(url).split("?")[0]).sort()).toEqual(["/api/premium/plans", "/api/trial"]));
     expect(localStorage.getItem(LICENSE_KEY)).toBeNull();
   });
 });

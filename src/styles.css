@@ -923,6 +923,9 @@ html[data-lamp="on"] body::before {
 }
 .pay-card.is-on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 .pay-card.is-closed { opacity: 0.6; cursor: not-allowed; }
+.pay-trial { border-color: var(--accent); }
+.pay-trial.is-ended { border-color: var(--line); }
+.pay-trial .pay-btn { justify-self: start; }
 .pay-card small, .pay-note { color: var(--ink-soft); }
 .pay-compare { max-width: 100%; }
 .pay-compare table { width: 100%; border-collapse: collapse; table-layout: fixed; }

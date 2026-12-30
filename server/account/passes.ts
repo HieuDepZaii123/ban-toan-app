@@ -10,11 +10,12 @@ import { ensureSchema } from "../db/schema.ts";
 import { licenseHash } from "../pay/store.ts";
 import { ACCOUNT_PASS_PREFIX, isAccountPass } from "../../src/premium/accountPass.ts";
 import { TIERS, tierOf, type TierId } from "../../src/premium/tiers.ts";
+import { activeTrialOfUser } from "../trial/trial.ts";
 
 /** Máy thứ 11 đăng nhập thì mã cũ nhất hết hiệu lực. Mọi máy của một gói chung một hạn mức lượt hỏi. */
 export const MAX_PASSES = 10;
 
-export type Entitlement = { tier: TierId; source: "order" | "admin"; orderId: string | null; startsAt: number; endsAt: number };
+export type Entitlement = { tier: TierId; source: "order" | "admin" | "trial"; orderId: string | null; startsAt: number; endsAt: number };
 type Held = Entitlement & { licenseHash: string | null };
 
 /** `subject` là khóa đếm lượt: trùng với khóa của mã gói gốc, nên thêm máy không thêm lượt. */
@@ -31,13 +32,17 @@ async function held(db: SqlClient, userId: string, now: number): Promise<Held[]>
      ORDER BY e.ends_at DESC`,
     [userId, now],
   );
-  return rows.rows.flatMap((row) => {
+  const list: Held[] = rows.rows.flatMap((row) => {
     const tier = tierOf(row.tier);
     return tier ? [{
       tier, source: row.source === "admin" ? "admin" as const : "order" as const, orderId: row.order_id,
       startsAt: num(row.starts_at), endsAt: num(row.ends_at), licenseHash: row.license_hash,
     }] : [];
   });
+  // Lượt dùng thử đã gắn vào tài khoản: đăng nhập máy khác cũng thử tiếp, chung hạn mức với mã thử gốc.
+  const trial = await activeTrialOfUser(db, userId, now);
+  if (trial) list.push({ tier: trial.tier, source: "trial", orderId: null, startsAt: trial.startedAt, endsAt: trial.endsAt, licenseHash: trial.keyHash });
+  return list;
 }
 
 export async function activeEntitlements(db: SqlClient, userId: string, now: number): Promise<Entitlement[]> {

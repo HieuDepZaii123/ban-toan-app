@@ -2,6 +2,8 @@ import { randomBytes } from "node:crypto";
 import QRCode from "qrcode";
 import { sharedPlanOfPass } from "../account/passes.ts";
 import { isAccountPass } from "../../src/premium/accountPass.ts";
+import { isTrialKey } from "../../src/premium/trialKey.ts";
+import { sharedTrialOfKey } from "../trial/trial.ts";
 import { ownedOrder, reserveReceipt, sameSiteRequest } from "./orderReceipt.ts";
 import {
   CHAINS,
@@ -348,6 +350,12 @@ async function status(request: Request, url: URL, env: PayEnv, store: PayStore):
     if (isAccountPass(license)) {
       const held = await (env.accountPlan ?? ((key, now) => sharedPlanOfPass(env.databaseUrl, key, now)))(license, env.now());
       return json(200, held ? { active: true, premiumUntil: held.until, tier: held.tier } : { active: false });
+    }
+    if (isTrialKey(license)) {
+      const trial = await (env.trialPlan ?? ((key, now) => sharedTrialOfKey(env.databaseUrl, key, now)))(license, env.now());
+      if (!trial) return json(200, { active: false });
+      // Hết hạn thử vẫn báo gói và hạn, để trang Nâng cấp nói rõ «đã hết 7 ngày dùng thử».
+      return json(200, { active: trial.active, premiumUntil: trial.endsAt, tier: trial.tier, trial: true });
     }
     const order = await store.getByLicense(licenseHash(license));
     if (!order || order.status !== "paid" || order.paidAt === null) return json(200, { active: false });

@@ -315,6 +315,31 @@ export const MIGRATIONS: readonly (readonly string[])[] = [
     END
     $$`,
   ],
+  [
+    // Dùng thử 7 ngày (server/trial/trial.ts). Không tên, không email, không địa chỉ mạng: chỉ bản băm mã thử,
+    // bản băm mã ngẫu nhiên của máy (mỗi máy thử một lần), id tài khoản khi người dùng tự gắn, hạn thử và
+    // đơn đã mua sau đó (để biết bao nhiêu người thử rồi trả tiền). RLS bật, không policy: chỉ máy chủ đọc ghi.
+    `CREATE TABLE IF NOT EXISTS trials (
+      id BIGSERIAL PRIMARY KEY,
+      key_hash TEXT NOT NULL UNIQUE,
+      tier TEXT NOT NULL CHECK (tier IN ('pro', 'teacher')),
+      device_hash TEXT NOT NULL UNIQUE,
+      user_id UUID UNIQUE,
+      started_at BIGINT NOT NULL,
+      ends_at BIGINT NOT NULL,
+      converted_order TEXT,
+      converted_tier TEXT,
+      converted_at BIGINT
+    )`,
+    "CREATE INDEX IF NOT EXISTS trials_started ON trials (started_at)",
+    "ALTER TABLE trials ENABLE ROW LEVEL SECURITY",
+    // Mỗi ngày bắt đầu thử: bao nhiêu người thử gói nào, bao nhiêu người đã mua sau đó.
+    `CREATE OR REPLACE VIEW trial_funnel WITH (security_invoker = true) AS
+      SELECT to_char(to_timestamp(started_at / 1000) AT TIME ZONE 'Asia/Ho_Chi_Minh', 'YYYY-MM-DD') AS day, tier,
+        COUNT(*) AS started, COUNT(converted_at) AS converted,
+        COUNT(*) FILTER (WHERE converted_at IS NOT NULL AND converted_at <= ends_at) AS converted_during_trial
+      FROM trials GROUP BY 1, 2`,
+  ],
 ];
 
 /** Khóa advisory riêng của app (số tùy chọn, cố định). */

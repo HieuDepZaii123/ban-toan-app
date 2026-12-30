@@ -29,6 +29,8 @@ export type PayEnv = {
   store?: PayStore;
   /** Tra mã thiết bị của tài khoản (test). Bỏ trống thì đọc từ databaseUrl. */
   accountPlan?: (key: string, now: number) => Promise<{ tier: TierId; until: number } | null>;
+  /** Lượt dùng thử sau một mã bt_trial_…; test thay bằng database thử. */
+  trialPlan?: (key: string, now: number) => Promise<{ tier: TierId; endsAt: number; active: boolean } | null>;
   sampleBank: boolean;
   /** PREMIUM_SAMPLE=1: bảng giá đang là bản mẫu, được phép ghi «giá mẫu». */
   samplePrices: boolean;

@@ -1,6 +1,8 @@
 import { licenseHash, storeFor } from "../pay/store.ts";
 import { sharedPlanOfPass } from "../account/passes.ts";
 import { isAccountPass } from "../../src/premium/accountPass.ts";
+import { isTrialKey } from "../../src/premium/trialKey.ts";
+import { sharedTrialOfKey } from "../trial/trial.ts";
 import { payEnv } from "../pay/env.ts";
 import type { TierId } from "../../src/premium/tiers.ts";
 import { demoReply } from "./policy.ts";
@@ -21,6 +23,10 @@ function integer(value: string | undefined, fallback: number): number {
 async function tierNow(license: string, now = Date.now()): Promise<TierId | null> {
   try {
     if (isAccountPass(license)) return (await sharedPlanOfPass(payEnv().databaseUrl, license, now))?.tier ?? null;
+    if (isTrialKey(license)) {
+      const trial = await sharedTrialOfKey(payEnv().databaseUrl, license, now);
+      return trial?.active ? trial.tier : null;
+    }
     const order = await storeFor(payEnv()).getByLicense(licenseHash(license));
     if (!order?.paidAt) return null;
     const term = (order.plan === "year" ? 365 : 30) * DAY;

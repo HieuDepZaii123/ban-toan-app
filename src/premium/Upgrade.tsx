@@ -13,6 +13,7 @@ import { yearSavings } from "./savings.ts";
 import { REFUND_DAYS } from "./terms.ts";
 import { tierName, type TierId } from "./tiers.ts";
 import { track } from "../lib/usage.ts";
+import { TrialOffer } from "./TrialOffer.tsx";
 
 type PlanId = "month" | "year";
 type PayMethod = "wallet" | "qr" | "bank" | "crypto";
@@ -184,6 +185,7 @@ export function Upgrade() {
             "Not just solving the problem, but understanding mathematics. The paid plans add mock exams and scheduled review of missed questions to take you further in the same spirit.",
           )}
         </p>
+        {!orderId ? <TrialOffer picked={tier} onPick={(id) => { setTier(id); track({ event: "plan_pick", tier: id, plan }); }} /> : null}
         <TierLadder tiers={plans?.tiers} picked={tier} onPick={(id) => { setTier(id); track({ event: "plan_pick", tier: id, plan }); }} />
         <PriceQuestion />
         <ExamHighlight />
@@ -811,7 +813,8 @@ function LicenseBox() {
   const [draft, setDraft] = useState("");
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
-  if (premium.kind === "active") {
+  // Đang dùng thử thì thẻ dùng thử ở đầu trang đã nói hạn; ở đây chỉ chừa ô nhập mã đã mua.
+  if (premium.kind === "active" && !premium.trial) {
     return (
       <p className="pay-card" role="status">
         <b>{t(lang, `${tierName(premium.tier)} đang bật trên máy này`, `${tierName(premium.tier)} is on for this device`)}</b>
