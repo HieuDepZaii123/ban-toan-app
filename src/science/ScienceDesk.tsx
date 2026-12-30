@@ -1,5 +1,5 @@
 import { useReading } from "../content/i18n/useReading.ts";
-import { useContext, useEffect, useRef } from "react";
+import { lazy, Suspense, useContext, useEffect, useRef } from "react";
 import { A } from "../lib/route.tsx";
 import { RouteContext } from "../lib/routeContext.ts";
 import { uiText as t, useInterfaceLanguage } from "../ui/interfaceLanguage.ts";
@@ -8,9 +8,10 @@ import { LectureVideos } from "../topic/LectureVideos.tsx";
 import { SiteHeader } from "../ui/SiteHeader.tsx";
 import { SiteFooter } from "../ui/SiteFooter.tsx";
 import { scienceById, sciences, type ScienceId } from "./catalog.ts";
-import { ScienceStudy } from "./ScienceStudy.tsx";
 import { StudySkillsPanel } from "./Fieldwork.tsx";
 import { tracks, trackTitles } from "./fieldwork/index.ts";
+
+const ScienceStudy = lazy(() => import("./ScienceStudy.tsx").then(m => ({ default: m.ScienceStudy })));
 
 export function ScienceDesk({ path }: { path: string }) {
   const lang = useInterfaceLanguage();
@@ -103,7 +104,16 @@ function ScienceTopic({ id, title, blurb }: { id: string; title: string; blurb: 
       <p>
         <A href="/khoa-hoc">{t(lang, "← Các mảng Khoa học", "← Science areas")}</A>
       </p>
-      <ScienceStudy id={id as ScienceId} />
+      <Suspense fallback={
+        <div className="lesson-placeholder" role="status">
+          <span>{t(lang, "Đang tải bài học…", "Loading lesson…")}</span>
+          <i aria-hidden="true" className="skel skel-line" />
+          <i aria-hidden="true" className="skel skel-line is-short" />
+          <i aria-hidden="true" className="skel skel-card" />
+        </div>
+      }>
+        <ScienceStudy id={id as ScienceId} />
+      </Suspense>
       <LectureVideos topicId={id} />
     </>
   );

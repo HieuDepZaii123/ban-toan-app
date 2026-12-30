@@ -157,8 +157,22 @@ h3 { letter-spacing: -0.01em; line-height: 1.35; }
 }
 .skip:focus { top: 8px; }
 
-.desk { min-height: 100dvh; position: relative; z-index: 1; padding-bottom: calc(var(--study-h) + env(safe-area-inset-bottom)); animation: pageIn .28s cubic-bezier(.2, .7, .2, 1) both; }
-@keyframes pageIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.desk { min-height: 100dvh; position: relative; z-index: 1; padding-bottom: calc(var(--study-h) + env(safe-area-inset-bottom)); }
+@keyframes pageIn { from { opacity: .78; } to { opacity: 1; } }
+@media screen and (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="reduce"]) .desk > main:not(.page-preview, .page-skel) {
+    animation: pageIn 150ms ease-out;
+  }
+  :root:not([data-motion="reduce"]) .science-list a.study-card:active {
+    transform: scale(.99);
+    transition-duration: 70ms;
+  }
+  :root:not([data-motion="reduce"]) .chuyen-de[open] > p:first-of-type {
+    animation: pageIn 120ms ease-out;
+  }
+}
+.lesson-placeholder { display: grid; gap: 14px; padding-block: 20px; min-height: 18rem; align-content: start; }
+.lesson-placeholder .skel-card { height: 9rem; }
 /* Trang Giới thiệu: các phần hiện lần lượt sau khi chuyển cảnh. Tắt hết khi prefers-reduced-motion. */
 .desk:has(.about-reveal) > .kicker,
 .desk:has(.about-reveal) > h1,
