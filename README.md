@@ -69,4 +69,4 @@ Xem trước tại [http://127.0.0.1:43991](http://127.0.0.1:43991). Vite phục
 
 ## Đóng góp
 
-Bắt đầu với [sơ đồ mã nguồn](docs/STRUCTURE.md), [hướng dẫn thêm chuyên đề](docs/THEM-CHUYEN-DE.md) và [mục lục tài liệu](docs/README.md). Các lệnh có thể chạy được khai báo trong [package.json](package.json).
+Bắt đầu với [sơ đồ mã nguồn](docs/development/STRUCTURE.md), [hướng dẫn thêm chuyên đề](docs/development/THEM-CHUYEN-DE.md) và [mục lục tài liệu](docs/README.md). Các lệnh có thể chạy được khai báo trong [package.json](package.json).

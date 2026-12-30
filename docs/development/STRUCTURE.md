@@ -24,7 +24,10 @@ Chạy các lệnh npm từ thư mục gốc chứa `package.json`.
 - `scripts/build/`: các hàm hỗ trợ Vite, chế độ ngoại tuyến và chính sách bảo mật script. Các lệnh build và test chạy từ `scripts/`.
 - `scripts/tutor/`: bộ đánh giá gia sư và dữ liệu câu hỏi. Ví dụ: `node --import tsx scripts/tutor/tutor100-edges.mjs`.
 - `content-rust/`: nguồn Rust và công cụ tạo nội dung. Đối chiếu bằng `npm run content:check`.
-- `docs/`: tài liệu vận hành và cấu trúc.
+- `docs/development/`: cấu trúc mã, bổ sung nội dung và hướng dẫn kiểm thử.
+- `docs/operations/`: vận hành tính năng, thanh toán, trợ lý và SEO.
+- `docs/maintenance/`: kiểm kê nhánh, PR và quy ước đóng góp.
+- `docs/archive/`, `docs/drafts/`, `docs/danh-gia/`: lưu trữ, bản nháp và đánh giá.
 - `vendor/`: dữ liệu bên thứ ba kèm nguồn/license.
 - `.github/`: CI. `.claude/`: skills/editor config của repo, không phải app code.
 

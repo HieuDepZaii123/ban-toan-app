@@ -4,19 +4,23 @@
 
 ## Phát triển và kiểm tra
 
-- [Sơ đồ mã nguồn và quy tắc đặt tệp](STRUCTURE.md)
-- [Thêm chuyên đề](THEM-CHUYEN-DE.md)
+- [Sơ đồ mã nguồn và quy tắc đặt tệp](development/STRUCTURE.md)
+- [Thêm chuyên đề](development/THEM-CHUYEN-DE.md)
 - [Sinh nội dung từ Rust](../content-rust/README.md)
-- [Tiêu chí suy luận](TIEU-CHI-SUY-LUAN.md)
-- [Kiểm tra camera](KIEM-TRA-CAMERA.md)
+- [Tiêu chí suy luận](development/TIEU-CHI-SUY-LUAN.md)
+- [Kiểm tra camera](development/KIEM-TRA-CAMERA.md)
 
 ## Tính năng và vận hành
 
-- [Xưởng hình](XUONG-HINH.md)
-- [Trợ lý toán](TRO-LY.md)
-- [Thanh toán](THANH-TOAN.md)
-- [Danh sách nhận tin qua email](NHAN-TIN.md)
-- [Thương hiệu và SEO](brand-seo.md)
+- [Xưởng hình](operations/XUONG-HINH.md)
+- [Trợ lý toán](operations/TRO-LY.md)
+- [Thanh toán](operations/THANH-TOAN.md)
+- [Danh sách nhận tin qua email](operations/NHAN-TIN.md)
+- [Thương hiệu và SEO](operations/brand-seo.md)
+
+## Quản lý repo
+
+- [Hàng đợi PR, kiểm kê nhánh và quy ước làm việc](maintenance/README.md)
 
 ## Tài liệu bổ sung
 
