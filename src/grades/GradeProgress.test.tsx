@@ -5,6 +5,7 @@ import { GradeDesk } from "./GradeDesk.tsx";
 import fifth02 from "../content/grades/fifth/lop02.ts";
 import fifth05 from "../content/grades/fifth/lop05.ts";
 import { doneCount, markDone, readDone } from "./progress.ts";
+import { learnLog, skillStates } from "../learn/mastery.ts";
 
 const key = "ban-toan-grade-done";
 
@@ -72,6 +73,27 @@ test("revealing a graded answer earns no credit, and retries preserve the last c
   expect(drills.getByText("5/5")).toBeVisible();
   expect(readDone()).toEqual(["1/dem-10"]);
   expect(screen.getByRole("link", { name: /Bài tiếp theo/ })).toHaveAttribute("href", "/kien-thuc/1/so-sanh");
+});
+
+test("opening then hiding an answer or a hint cannot count as unaided BKT evidence", async () => {
+  renderAt("/kien-thuc/1/dem-10", <GradeDesk />);
+  const drills = await practice();
+  fireEvent.click(drills.getAllByText("Xem đáp án")[0]!);
+  fireEvent.click(drills.getByText("Ẩn đáp án"));
+  fireEvent.click(drills.getAllByText("Gợi ý 1")[1]!);
+  expect(learnLog()).toHaveLength(0);
+  const inputs = drills.getAllByRole("textbox");
+  const buttons = drills.getAllByText("Kiểm tra");
+  for (const [i, answer] of ["8", "5", "4"].entries()) {
+    fireEvent.change(inputs[i]!, { target: { value: answer } });
+    fireEvent.click(buttons[i]!);
+  }
+  expect(learnLog().map(({ ok, assisted, first }) => ({ ok, assisted, first }))).toEqual([
+    { ok: true, assisted: true, first: true },
+    { ok: true, assisted: true, first: true },
+    { ok: true, assisted: false, first: true },
+  ]);
+  expect(skillStates(learnLog()).get("dem-10")?.freshRight).toBe(1);
 });
 
 test("an old link opens a replacement without assigning the old score to it", async () => {

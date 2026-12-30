@@ -44,11 +44,11 @@ function ConceptCard({ concept, lang, states, open }: { concept: Concept; lang: 
   return (
     <article className={open ? "tool-card concept-card is-open" : "tool-card concept-card"} id={`k-${concept.id}`}>
       <h3><A href={`/ban-do-kien-thuc?k=${encodeURIComponent(concept.id)}`}><MathText text={name(concept, lang)} /></A></h3>
-      <div className="concept-bar" role="img" aria-label={t(lang, `Vững ${progress.mastered} trên ${progress.total} kỹ năng`, `${progress.mastered} of ${progress.total} skills mastered`)}>
+      <div className="concept-bar" role="img" aria-label={t(lang, `Đủ luyện tập ${progress.mastered} trên ${progress.total} kỹ năng`, `${progress.mastered} of ${progress.total} skills practice-ready`)}>
         <i style={{ width: `${pct}%` }} />
       </div>
       <p className="lecture-note">
-        {t(lang, `Vững ${progress.mastered}/${progress.total} kỹ năng`, `${progress.mastered}/${progress.total} skills mastered`)}
+        {t(lang, `Đủ luyện tập ${progress.mastered}/${progress.total} kỹ năng`, `${progress.mastered}/${progress.total} skills practice-ready`)}
         {progress.started > progress.mastered ? t(lang, ` · đang học ${progress.started - progress.mastered}`, ` · ${progress.started - progress.mastered} in progress`) : ""}
       </p>
       {concept.needs.length > 0 ? (
@@ -71,7 +71,7 @@ function ConceptCard({ concept, lang, states, open }: { concept: Concept; lang: 
                 <li key={lesson.id} className={`is-${level}`}>
                   <span className="skill-dot" aria-hidden="true" />
                   <A href={lessonHref(lesson.id)}><MathText text={lang === "en" && lesson.titleEn ? lesson.titleEn : lesson.title} /></A>
-                  <span className="skill-level">{levelText(level, lang)}{state ? ` · ${Math.round(state.p * 100)}%` : ""}</span>
+                  <span className="skill-level">{levelText(level, lang)}{state ? t(lang, ` · đúng ${state.freshRight} câu mới không trợ giúp`, ` · ${state.freshRight} unseen unassisted answers right`) : ""}</span>
                   {lesson.auto.length > 0 ? <A className="text-btn" href={`/luyen-thich-ung?bai=${encodeURIComponent(lesson.id)}`}>{t(lang, "Luyện", "Practise")}</A> : null}
                 </li>
               );
@@ -108,7 +108,7 @@ function PathTo({ concept, lang, states }: { concept: Concept; lang: "vi" | "en"
       {needs.length === 0 ? <p>{t(lang, "Đây là điểm bắt đầu, không cần gì trước.", "This is a starting point with nothing before it.")}</p> : (
         <>
           <p className="lecture-note">{t(lang,
-            `${needs.length} khái niệm nằm bên dưới, gần nhất ở trên. Màu cho biết bạn đã vững tới đâu.`,
+            `${needs.length} khái niệm nằm bên dưới, gần nhất ở trên. Màu cho biết tiến độ luyện tập.`,
             `${needs.length} concepts sit underneath, nearest first. The colour shows how far you have got.`)}</p>
           {gaps.length > 0 ? <p className="concept-warn">{t(lang, "Chỗ còn hổng:", "Gaps:")} {gaps.slice(0, 4).map((id) => <ConceptChip key={id} id={id} lang={lang} states={states} />)}</p> : null}
           <ol className="path-rows">
@@ -150,11 +150,11 @@ export function KnowledgeMapPage() {
       kicker={t(lang, "Học đúng chỗ hổng", "Fill the right gap")}
       title={t(lang, "Bản đồ kiến thức", "Knowledge map")}
       lead={t(lang,
-        "Mỗi chương là một khái niệm, mỗi bài là một kỹ năng. Mũi tên «cần trước» nối tới phần phải vững trước, từ lớp 1 tới lớp 12. Mức vững tính trên máy bạn từ lần kiểm tra đầu của mỗi câu luyện.",
-        "Each chapter is a concept and each lesson a skill. «Needs first» links point to what has to be solid before, from grade 1 to grade 12. Mastery is worked out on your device from your first check of each exercise.")}
+        "Mỗi chương là một khái niệm, mỗi bài là một kỹ năng. Mũi tên «cần trước» nối tới phần phải vững trước, từ lớp 1 tới lớp 12. Điểm luyện tập tính từ câu mới không mở gợi ý hoặc đáp án; chưa xác nhận khả năng vận dụng độc lập.",
+        "Each chapter is a concept and each lesson a skill. «Needs first» links point to what has to be solid before, from grade 1 to grade 12. Practice evidence comes from first unassisted checks; independent transfer is not verified.")}
     >
       <ul className="review-plan learn-summary">
-        <li><b>{mastered}</b><span>{t(lang, `trên ${skills} kỹ năng vững`, `of ${skills} skills mastered`)}</span></li>
+        <li><b>{mastered}</b><span>{t(lang, `trên ${skills} kỹ năng đủ luyện tập`, `of ${skills} skills practice-ready`)}</span></li>
         <li><b>{due}</b><span>{t(lang, "câu đến hạn làm lại", "exercises due for a retry")}</span></li>
       </ul>
       <p className="learn-actions">

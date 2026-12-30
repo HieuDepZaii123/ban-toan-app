@@ -3,7 +3,7 @@
  *
  * Mặc định TẮT. Chỉ gửi khi người học tự bật ở bản đồ kiến thức hoặc trang Chính sách. Khi bật, mỗi
  * lần trả lời gửi: mã người học ngẫu nhiên của máy này (không gắn tài khoản, tên hay email), mã kỹ năng,
- * mã câu, đúng/sai, chế độ, mức thành thạo sau câu đó (làm tròn 5%), số ngày kể từ lần làm trước của câu
+ * mã câu, đúng/sai, chế độ, điểm luyện tập sau câu đó (làm tròn 5%, tối đa 90 nếu chưa kiểm chứng vận dụng), số ngày kể từ lần làm trước của câu
  * và đây là lần thứ mấy làm kỹ năng này. Không gửi chữ gõ, đáp án đã nhập, lớp hay thời gian trên trang.
  *
  * Không gửi khi trình duyệt bật Do Not Track hoặc Global Privacy Control, hay đang chạy dev/test. Câu chưa
@@ -144,7 +144,8 @@ export function outcomeFor(row: LearnRow, before: readonly LearnRow[], p: number
     item: row.i,
     ok: row.ok,
     mode: row.m,
-    mastery: Math.round((p * 100) / 5) * 5,
+    // 95/100 dành cho kiểm chứng vận dụng độc lập (chưa triển khai).
+    mastery: Math.min(90, Math.round((p * 100) / 5) * 5),
     gap: gapDays(before, row.i, row.t),
     n: Math.min(before.filter((item) => item.s === row.s).length + 1, 999),
   };

@@ -30,9 +30,11 @@ function Reason({ pick, lang }: { pick: Pick; lang: "vi" | "en" }) {
     start: "",
     same: "",
     prereq: t(lang, `«${from}» đang khó. Mình quay về «${here}», phần cần vững trước, rồi trở lại.`, `«${from}» is hard right now. Let's go back to «${here}», which comes first, then return.`),
-    back: t(lang, `Bạn đã chắc «${from}». Trở lại «${here}».`, `You are solid on «${from}». Back to «${here}».`),
-    next: t(lang, `Bạn đã vững «${from}». Sang «${here}».`, `You have mastered «${from}». On to «${here}».`),
-    done: t(lang, "Phần này đã vững hết. Đây là câu ôn để giữ cho chắc.", "Everything here is mastered. This one is a review to keep it solid."),
+    back: t(lang, `Đã đủ luyện tập nền tảng «${from}». Trở lại «${here}».`, `Foundation practice is sufficient for «${from}». Back to «${here}».`),
+    "back-review": t(lang, `«${from}» đã hết câu mới, chưa đủ bằng chứng. Trở lại «${here}» hoặc chọn phần khác.`, `No unseen items left in «${from}»; evidence is insufficient. Return to «${here}» or choose another part.`),
+    next: t(lang, `Đã đủ luyện tập «${from}». Sang «${here}».`, `Practice completed for «${from}». On to «${here}».`),
+    done: t(lang, "Đã đủ luyện tập; chưa xác nhận vận dụng mới. Đây là câu ôn.", "Practice-ready; novel transfer not verified. This is a review."),
+    review: t(lang, "Đã hết câu chưa gặp. Có thể ôn lại hoặc chọn phần khác; cần câu mới để xác nhận thêm.", "No unseen exercises left. Review or choose another part; more new items are needed."),
   }[pick.why];
   return text ? <p className={pick.why === "prereq" ? "concept-warn" : "learn-reason"} role="status"><MathText text={text} /></p> : null;
 }
@@ -67,7 +69,7 @@ function Chooser({ lang }: { lang: "vi" | "en" }) {
                 return (
                   <li key={concept.id}>
                     <A href={`/luyen-thich-ung?k=${encodeURIComponent(concept.id)}`}><MathText text={lang === "en" && concept.titleEn ? concept.titleEn : concept.title} /></A>
-                    <span className="skill-level">{t(lang, `vững ${progress.mastered}/${progress.total}`, `${progress.mastered}/${progress.total} mastered`)}</span>
+                    <span className="skill-level">{t(lang, `đủ luyện tập ${progress.mastered}/${progress.total}`, `${progress.mastered}/${progress.total} practice-ready`)}</span>
                   </li>
                 );
               })}
@@ -88,14 +90,14 @@ export function AdaptivePage() {
   const validConcept = concept && conceptById.has(concept) ? concept : undefined;
   const validSkill = skill && hasAuto(skill) ? skill : undefined;
   const key = `${validConcept ?? ""}|${validSkill ?? ""}`;
-  const [session, setSession] = useState<{ key: string; pick: Pick | null; recent: string[]; count: number; right: number } | null>(null);
+  const [session, setSession] = useState<{ key: string; pick: Pick | null; recent: string[]; count: number; right: number; round: number } | null>(null);
   const log = useLearnLog();
   const states = useMemo(() => skillStates(log), [log]);
   const top = useRef<HTMLDivElement>(null);
 
   const target = useMemo(() => ({ ...(validConcept ? { concept: validConcept } : {}), ...(validSkill ? { skill: validSkill } : {}) }), [validConcept, validSkill]);
   const fresh = useMemo(
-    () => (target.concept || target.skill ? { key, pick: nextPick(learnLog(), target, []), recent: [] as string[], count: 0, right: 0 } : null),
+    () => (target.concept || target.skill ? { key, pick: nextPick(learnLog(), target, []), recent: [] as string[], count: 0, right: 0, round: 0 } : null),
     [key, target],
   );
   const live = session?.key === key ? session : fresh;
@@ -112,13 +114,13 @@ export function AdaptivePage() {
     if (!live || !pick) return;
     const item = `${pick.skill}#${pick.index}`;
     const recent = [...live.recent, item].slice(-3);
-    setSession({ ...live, recent, pick: nextPick(learnLog(), target, pick.stack, recent) });
+    setSession({ ...live, recent, round: live.round + 1, pick: nextPick(learnLog(), target, pick.stack, recent) });
     top.current?.scrollIntoView?.({ block: "start" });
   }
 
   return (
     <PageFrame
-      kicker={t(lang, "Theo mức thành thạo", "By mastery level")}
+      kicker={t(lang, "Theo bằng chứng luyện tập", "By practice evidence")}
       title={t(lang, "Luyện thích ứng", "Adaptive practice")}
       lead={t(lang,
         "Câu dễ hay khó tùy bạn đang ở đâu. Sai liền hai câu ở một bài khó thì máy đưa bạn về đúng phần còn hổng ở bên dưới, luyện cho chắc rồi trở lại.",
@@ -134,9 +136,9 @@ export function AdaptivePage() {
               <Reason pick={pick} lang={lang} />
               <p className="learn-meter">
                 <span>{lessonName(pick.skill, lang) ? <MathText text={lessonName(pick.skill, lang)} /> : null}</span>{" · "}
-                <b>{levelText(levelOf(state?.p), lang)}</b>{state ? ` ${Math.round(state.p * 100)}%` : ""}
+                <b>{levelText(levelOf(state?.p), lang)}</b>{state ? t(lang, ` · đúng ${state.freshRight} câu mới không trợ giúp`, ` · ${state.freshRight} unseen unassisted answers right`) : ""}
               </p>
-              <DrillRunner key={`${pick.skill}#${pick.index}#${live?.recent.length ?? 0}`} skill={pick.skill} index={pick.index} mode={pick.why === "prereq" || pick.stack.length > 1 ? "p" : "a"}
+              <DrillRunner key={`${pick.skill}#${pick.index}#${live?.round ?? 0}`} skill={pick.skill} index={pick.index} mode={pick.why === "prereq" || pick.stack.length > 1 ? "p" : "a"}
                 onAnswered={(ok) => live && setSession({ ...live, count: live.count + 1, right: live.right + (ok ? 1 : 0) })}
                 onNext={advance} />
             </>

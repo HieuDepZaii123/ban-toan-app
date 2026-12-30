@@ -21,7 +21,7 @@ export type Pick = {
   index: number;
   stars: number;
   /** start: bắt đầu; same: tiếp bài; prereq: vừa quay về kiến thức cần trước; back: trở lại bài cũ; next: sang bài mới; done: khái niệm đã vững */
-  why: "start" | "same" | "prereq" | "back" | "next" | "done";
+  why: "start" | "same" | "prereq" | "back" | "next" | "done" | "review" | "back-review";
   /** Bài đang khó khi why = prereq; bài vừa xong khi why = back. */
   from?: string;
   stack: string[];
@@ -51,7 +51,9 @@ export function pickItem(skill: string, rows: readonly LearnRow[], p: number, av
     seen.set(row.i, { last: row.t, right: (prev?.right ?? false) || row.ok });
   }
   const fresh = items.filter((item) => !avoid.includes(`${skill}#${item.index}`));
-  const pool = fresh.length > 0 ? fresh : items;
+  const unseen = fresh.filter((item) => !seen.has(`${skill}#${item.index}`));
+  // Ưu tiên bằng chứng mới trước độ khó; khi hết câu mới mới quay lại câu quen.
+  const pool = unseen.length > 0 ? unseen : fresh.length > 0 ? fresh : items;
   const ranked = [...pool].sort((a, b) => {
     const da = Math.abs(a.stars - want) - Math.abs(b.stars - want);
     if (da !== 0) return da;
@@ -65,14 +67,19 @@ export function pickItem(skill: string, rows: readonly LearnRow[], p: number, av
   return ranked[0] ?? null;
 }
 
+function hasUnseen(skill: string, rows: readonly LearnRow[]): boolean {
+  const seen = new Set(rows.filter(row => row.s === skill).map(row => row.i));
+  return autoItems(skill).some(item => !seen.has(`${skill}#${item.index}`));
+}
+
 /** Kỹ năng cần trước yếu nhất của một bài: chưa vững tới mức 0,8, ưu tiên bài đã làm mà yếu, rồi bài chưa làm. */
-export function weakestPrereq(skill: string, states: ReadonlyMap<string, SkillState>, exclude: readonly string[]): string | null {
+export function weakestPrereq(skill: string, states: ReadonlyMap<string, SkillState>, exclude: readonly string[], rows: readonly LearnRow[] = []): string | null {
   const list = prerequisiteSkills(skill).filter((id) => !exclude.includes(id)).slice(0, 12);
   let best: string | null = null;
   let bestScore = Infinity;
   list.forEach((id, order) => {
     const state = states.get(id);
-    if (state && state.p >= PREREQ_ENOUGH) return;
+    if ((state && state.p >= PREREQ_ENOUGH) || !hasUnseen(id, rows)) return;
     // Đã làm và yếu đứng trước chưa làm; cùng loại thì bài gần hơn đứng trước.
     const score = (state ? state.p : 1) * 100 + order;
     if (score < bestScore) {
@@ -122,9 +129,9 @@ export function nextPick(rows: readonly LearnRow[], target: { concept?: string; 
     const top = current[current.length - 1]!;
     const p = states.get(top)?.p ?? 0;
     const isDetour = current.length > 1;
-    if (isDetour && p >= PREREQ_ENOUGH) {
+    if (isDetour && (p >= PREREQ_ENOUGH || !hasUnseen(top, rows))) {
       current = current.slice(0, -1);
-      why = "back";
+      why = p >= PREREQ_ENOUGH ? "back" : "back-review";
       from = top;
       continue;
     }
@@ -144,13 +151,14 @@ export function nextPick(rows: readonly LearnRow[], target: { concept?: string; 
 
   const top = current[current.length - 1]!;
   // Vừa trở lại bài cũ thì cho làm thử bài đó trước, không quay về ngay lần nữa.
-  if (why !== "back" && struggling(states.get(top)) && current.length <= MAX_DEPTH) {
-    const prereq = weakestPrereq(top, states, current);
+  if (why !== "back" && why !== "back-review" && struggling(states.get(top)) && current.length <= MAX_DEPTH) {
+    const prereq = weakestPrereq(top, states, current, rows);
     if (prereq) {
       const item = pickItem(prereq, rows, states.get(prereq)?.p ?? 0, recent);
       if (item) return { skill: prereq, ...item, why: "prereq", from: top, stack: [...current, prereq] };
     }
   }
   const item = pickItem(top, rows, states.get(top)?.p ?? 0, recent);
-  return item ? { skill: top, ...item, why, ...(from ? { from } : {}), stack: current } : null;
+  const exhausted = !hasUnseen(top, rows);
+  return item ? { skill: top, ...item, why: exhausted && why !== "back" && why !== "back-review" ? "review" : why, ...(from ? { from } : {}), stack: current } : null;
 }
