@@ -11,7 +11,7 @@
 }
 .bar .blog-link:hover, .bar .blog-link[aria-current] { border-color:var(--accent); color:var(--accent); }
 @media screen and (max-width:720px) { .bar .blog-link { min-height:var(--touch); padding:0 10px; } }
-@media screen and (max-width:380px) { .bar .blog-link { padding:0 7px; gap:4px; } }
+@media screen and (max-width:400px) { .bar .blog-link { padding:0 9px; } .bar .blog-link .head-icon { display:none; } }
 .bar :focus-visible, .app-home main :focus-visible {
   outline:3px solid var(--accent); outline-offset:2px;
 }
