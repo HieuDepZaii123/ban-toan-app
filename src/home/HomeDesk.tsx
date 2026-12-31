@@ -12,7 +12,7 @@ import { useLang } from "../ui/useLang.ts";
 import { RecallList } from "../study/RecallList.tsx";
 import { Motion } from "../motion/Motion.tsx";
 import { Room } from "./Room.tsx";
-import { DeskTools, Welcome } from "./Welcome.tsx";
+import { AdaptiveReview, DeskTools, Welcome } from "./Welcome.tsx";
 import { GradeStart } from "./GradeStart.tsx";
 import { WhyDifferent } from "./WhyDifferent.tsx";
 
@@ -77,6 +77,7 @@ export function HomeDesk() {
           }
         />
         {!terms.length && <RecallList />}
+        {!terms.length && <AdaptiveReview />}
         <div id="chuyen-de" className="topic-anchor" />
         <div className="library-heading">
           <h2>{terms.length?t(lang,"Kết quả tìm kiếm","Search results"):t(lang,"Thư viện","Library")}</h2>

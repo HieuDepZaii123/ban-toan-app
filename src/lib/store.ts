@@ -11,6 +11,9 @@ type LangName = "vi" | "en";
 
 type ThinkFlags = { nhin: boolean; lam: boolean; ket: boolean };
 
+/** Loại sai học tập: dùng để phân loại và theo dõi các lỗi thường gặp. */
+export type ErrorType = "knowledge" | "calculation" | "misread" | "method" | "other";
+
 /**
  * One draw of a question. `done` marks that this draw was answered; a miss stays in
  * `wrong` across new draws until a later draw is answered correctly.
@@ -47,6 +50,7 @@ type Stamps = {
   studies: Record<string, number>;
   streaks: number;
   bookmarks: Record<string, number>;
+  error: Record<string, number>;
 };
 
 export type Data = {
@@ -71,6 +75,7 @@ export type Data = {
   lastStudied: string | null;
   /** Bookmarked topic IDs for quick access. */
   bookmarks: Record<string, true>;
+  error: Record<string, ErrorType>;
   /** Per-key edit times. A missing stamp means 0, so an older snapshot still loads. */
   at: Stamps;
 };
@@ -83,7 +88,7 @@ function preferredTheme(): ThemeName {
 }
 
 function emptyAt(): Stamps {
-  return { theme: 0, lang: 0, lastId: 0, lastStudied: 0, notes: {}, right: {}, wrong: {}, think: {}, params: {}, attempts: {}, scores: {}, studies: {}, streaks: 0, bookmarks: {} };
+  return { theme: 0, lang: 0, lastId: 0, lastStudied: 0, notes: {}, right: {}, wrong: {}, think: {}, params: {}, attempts: {}, scores: {}, studies: {}, streaks: 0, bookmarks: {}, error: {} };
 }
 
 function blank(): Data {
@@ -103,6 +108,7 @@ function blank(): Data {
     streaks: 0,
     lastStudied: null,
     bookmarks: {},
+    error: {},
     at: emptyAt(),
   };
 }
@@ -154,6 +160,15 @@ function stampMap(value: unknown): Record<string, number> {
   return out;
 }
 
+function errorMap(value: unknown): Record<string, ErrorType> {
+  if (!isRecord(value)) return {};
+  const out: Record<string, ErrorType> = {};
+  for (const [key, item] of Object.entries(value)) {
+    if (item === "knowledge" || item === "calculation" || item === "misread" || item === "method" || item === "other") out[key] = item;
+  }
+  return out;
+}
+
 function bookmarkMap(value: unknown): Record<string, true> {
   if (!isRecord(value)) return {};
   const out: Record<string, true> = {};
@@ -181,6 +196,7 @@ function loadAt(value: unknown): Stamps {
     studies: stampMap(value.studies),
     streaks: typeof value.streaks === "number" && Number.isFinite(value.streaks) ? value.streaks : 0,
     bookmarks: stampMap(value.bookmarks),
+    error: stampMap(value.error),
   };
 }
 
@@ -301,6 +317,7 @@ export function load(raw: string | null): Data {
       streaks: typeof parsed.streaks === "number" && Number.isFinite(parsed.streaks) ? parsed.streaks : 0,
       lastStudied: typeof parsed.lastStudied === "string" ? parsed.lastStudied : null,
       bookmarks: bookmarkMap(parsed.bookmarks),
+      error: errorMap(parsed.error),
       at: loadAt(parsed.at),
     };
   } catch {
@@ -425,6 +442,7 @@ function mergeData(base: Data, local: Data, disk: Data): Data {
   const studies = mergeMap(base.studies, local.studies, disk.studies, base.at.studies, local.at.studies, disk.at.studies);
   const streaks = pickValue(base.streaks, local.streaks, disk.streaks, base.at.streaks, local.at.streaks, disk.at.streaks);
   const bookmarks = mergeMap(base.bookmarks, local.bookmarks, disk.bookmarks, base.at.bookmarks, local.at.bookmarks, disk.at.bookmarks);
+  const error = mergeMap(base.error, local.error, disk.error, base.at.error, local.at.error, disk.at.error);
   return {
     v: 1,
     theme: theme.value ?? base.theme,
@@ -441,6 +459,7 @@ function mergeData(base: Data, local: Data, disk: Data): Data {
     studies: studies.value,
     streaks: streaks.value ?? base.streaks,
     bookmarks: bookmarks.value,
+    error: error.value,
     at: {
       theme: theme.at,
       lang: lang.at,
@@ -456,6 +475,7 @@ function mergeData(base: Data, local: Data, disk: Data): Data {
       studies: studies.at,
       streaks: streaks.at,
       bookmarks: bookmarks.at,
+      error: error.at,
     },
   };
 }
@@ -474,7 +494,8 @@ function valuesEqual(a: Data, b: Data): boolean {
     && stable(a.attempts) === stable(b.attempts)
     && stable(a.scores) === stable(b.scores)
     && stable(a.studies) === stable(b.studies)
-    && stable(a.bookmarks) === stable(b.bookmarks);
+    && stable(a.bookmarks) === stable(b.bookmarks)
+    && stable(a.error) === stable(b.error);
 }
 
 /**
@@ -519,6 +540,7 @@ function stampChanges(prev: Data, next: Data, now: number): Data {
       studies: touchMap(prev.studies, next.studies, prev.at.studies, now),
       streaks: next.streaks === prev.streaks ? prev.at.streaks : now,
       bookmarks: touchMap(prev.bookmarks, next.bookmarks, prev.at.bookmarks, now),
+      error: touchMap(prev.error, next.error, prev.at.error, now),
     },
   };
 }
@@ -721,14 +743,17 @@ export function recordAnswer(topicId: string, questionId: string, choice: number
   if (correct) {
     const wrong = { ...data.wrong };
     delete wrong[key];
-    commit({ ...data, attempts, right: { ...data.right, [key]: true }, wrong });
+    const error = { ...data.error };
+    delete error[key];
+    commit({ ...data, attempts, right: { ...data.right, [key]: true }, wrong, error });
     recordStudyDay();
     recordDailyAnswer();
     return;
   }
   const right = { ...data.right };
   delete right[key];
-  commit({ ...data, attempts, right, wrong: { ...data.wrong, [key]: choice } });
+  const error = { ...data.error, [key]: data.error[key] ?? "other" };
+  commit({ ...data, attempts, right, wrong: { ...data.wrong, [key]: choice }, error });
 }
 
 const VERDICT_CODE = { dung: 0, sai: 1, thieu: 2, khong: 3 } as const;
@@ -779,6 +804,28 @@ export function dismissWrong(key: string): void {
   const wrong = { ...data.wrong };
   delete wrong[key];
   commit({ ...data, wrong });
+}
+
+export function recordError(topicId: string, questionId: string, errorType: ErrorType): void {
+  const key = `${topicId}:${questionId}`;
+  const error = { ...data.error };
+  error[key] = errorType;
+  commit({ ...data, error });
+}
+
+export function dismissError(key: string): void {
+  const error = { ...data.error };
+  delete error[key];
+  commit({ ...data, error });
+}
+
+export function listErrors(topicId?: string): Record<string, ErrorType> {
+  const prefix = topicId ? `${topicId}:` : "";
+  const out: Record<string, ErrorType> = {};
+  for (const [k, v] of Object.entries(data.error)) {
+    if (!prefix || k.startsWith(prefix)) out[k] = v;
+  }
+  return out;
 }
 
 export function toggleThink(id: string, flag: keyof ThinkFlags): void {
