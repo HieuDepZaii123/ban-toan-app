@@ -2,10 +2,10 @@ import { expect, test } from "vitest";
 import { fireEvent, waitFor } from "@testing-library/react";
 import { cards as topics } from "../content/cards.ts";
 import { GRADES, loadGradeBook } from "../content/grades/load.ts";
-import { chapterProjects } from "../research/chapterProjects.ts";
+import { chapterProjects } from "./chapterProjects.ts";
 import { renderAt } from "../test/render.tsx";
-import { projects } from "../research/projects.ts";
-import { studyBriefs } from "../research/briefs.ts";
+import { projects } from "./projects.ts";
+import { studyBriefs } from "./briefs.ts";
 import { ResearchIdeasPage } from "./ResearchIdeasPage.tsx";
 
 test("each grade chapter and topic has a bilingual project", async () => {

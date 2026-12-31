@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { GradeBook } from "../content/grades/types.ts";
-import { buildExam, itemRatio, scoreExam, type ExamItem, type ExamPaper, type ExamResponse, type ExamSources } from "../exams/build.ts";
-import { examHref, titleIn, VARIANTS, type ExamDef, type PartKind } from "../exams/catalog.ts";
-import { EXAM_TOPICS, loadGradeExam, loadGradeExams, loadTopicExam } from "../exams/load.ts";
-import { readScores, saveScore } from "../exams/scores.ts";
+import { buildExam, itemRatio, scoreExam, type ExamItem, type ExamPaper, type ExamResponse, type ExamSources } from "./build.ts";
+import { examHref, titleIn, VARIANTS, type ExamDef, type PartKind } from "./catalog.ts";
+import { EXAM_TOPICS, loadGradeExam, loadGradeExams, loadTopicExam } from "./load.ts";
+import { readScores, saveScore } from "./scores.ts";
 import { matchesGradeAnswer } from "../grades/gradeAnswer.ts";
 import { loadMisses, writeMisses, type MissRow } from "../lib/missBook.ts";
 import { A } from "../lib/route.tsx";

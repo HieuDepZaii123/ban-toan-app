@@ -6,9 +6,9 @@ import { setLang } from "../lib/store.ts";
 import { fakeServer, renderAt } from "../test/render.tsx";
 import { ExamPage } from "./ExamPage.tsx";
 import { LICENSE_KEY } from "../premium/license.ts";
-import { thptById } from "../thpt/bank.ts";
-import { buildPaper } from "../thpt/exam2025.ts";
-import { REVIEW_KEY } from "../thpt/review.ts";
+import { thptById } from "./bank.ts";
+import { buildPaper } from "./exam2025.ts";
+import { REVIEW_KEY } from "./review.ts";
 
 beforeEach(() => {
   localStorage.clear();

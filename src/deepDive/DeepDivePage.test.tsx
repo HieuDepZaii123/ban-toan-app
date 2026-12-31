@@ -1,7 +1,7 @@
 import { fireEvent, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { DIVES } from "../deepDive/dives.ts";
-import { EXPERIMENTS } from "../deepDive/experiments/index.ts";
+import { DIVES } from "./dives.ts";
+import { EXPERIMENTS } from "./experiments/index.ts";
 import { displayOrder } from "../lib/prng.ts";
 import { renderAt } from "../test/render.tsx";
 import { DeepDivePage } from "./DeepDivePage.tsx";

@@ -7,7 +7,7 @@ import { t } from "../lib/text.ts";
 import { usePremium } from "../premium/license.ts";
 import { useParentMode } from "../parent/parentMode.ts";
 import { EXAM_KEY } from "../parent/report.ts";
-import { thptById } from "../thpt/bank.ts";
+import { thptById } from "./bank.ts";
 import {
   buildPaper,
   cleanFocus,
@@ -21,8 +21,8 @@ import {
   type Answers,
   type Paper,
   type PaperScore,
-} from "../thpt/exam2025.ts";
-import { addPaper, loadReview, saveReview, schedule, weakTopics } from "../thpt/review.ts";
+} from "./exam2025.ts";
+import { addPaper, loadReview, saveReview, schedule, weakTopics } from "./review.ts";
 import { ExamPrint } from "./ExamPrint.tsx";
 import { MathText } from "../ui/MathText.tsx";
 import { PageFrame } from "../ui/PageFrame.tsx";

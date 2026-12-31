@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { hocLech, pathById, type Bridge, type StrongPath } from "../hoclech/catalog.ts";
+import { hocLech, pathById, type Bridge, type StrongPath } from "./catalog.ts";
 import { A } from "../lib/route.tsx";
 import { t } from "../lib/text.ts";
 import { MathText } from "../ui/MathText.tsx";

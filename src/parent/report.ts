@@ -5,7 +5,7 @@ import { isRecord } from "../lib/isRecord.ts";
  * in the link's #fragment, which browsers never send to the server. Bàn Toán stores no copy.
  */
 
-/** Where the mock-exam page keeps its history (src/pages/ExamPage.tsx). */
+/** Where the mock-exam page keeps its history (src/thpt/ExamPage.tsx). */
 export const EXAM_KEY = "ban-toan-thi2025-v1";
 /** Where the marking page logs each result (src/check/CheckPage.tsx). */
 const CHECK_LOG_KEY = "ban-toan-checks";

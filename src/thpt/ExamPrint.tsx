@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from "react";
 import { t } from "../lib/text.ts";
-import { thptById } from "../thpt/bank.ts";
-import { buildPaper, EXAM_MINUTES_2025, shortValue } from "../thpt/exam2025.ts";
+import { thptById } from "./bank.ts";
+import { buildPaper, EXAM_MINUTES_2025, shortValue } from "./exam2025.ts";
 import { MathText } from "../ui/MathText.tsx";
 import { PageFrame } from "../ui/PageFrame.tsx";
 import { useLang } from "../ui/useLang.ts";

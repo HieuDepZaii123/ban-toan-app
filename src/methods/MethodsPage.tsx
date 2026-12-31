@@ -1,8 +1,8 @@
 import "./methodSigns.css";
 import { LearningMethods } from "../study/LearningMethods.tsx";
 import { useEffect, useState } from "react";
-import { methodById, methodsData, type PracticeItem } from "../methods/catalog.ts";
-import { guideEn, methodEn, type MethodPracticeEn } from "../methods/methods-en.ts";
+import { methodById, methodsData, type PracticeItem } from "./catalog.ts";
+import { guideEn, methodEn, type MethodPracticeEn } from "./methods-en.ts";
 import { A } from "../lib/route.tsx";
 import { t } from "../lib/text.ts";
 import { MathText } from "../ui/MathText.tsx";

@@ -4,7 +4,7 @@ import { t } from "../lib/text.ts";
 import { track } from "../lib/usage.ts";
 import { usePremium } from "../premium/license.ts";
 import { TIERS } from "../premium/tiers.ts";
-import { buildStudyPlan, loadExamDay, saveExamDay } from "../plan/studyPlan.ts";
+import { buildStudyPlan, loadExamDay, saveExamDay } from "./studyPlan.ts";
 import { thptTopicName } from "../thpt/exam2025.ts";
 import { thptTopics } from "../thpt/bank.ts";
 import { loadReview, weakTopics } from "../thpt/review.ts";

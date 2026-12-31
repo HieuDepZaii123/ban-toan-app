@@ -5,7 +5,7 @@ Chạy các lệnh npm từ thư mục gốc chứa `package.json`.
 ## Mã nguồn ứng dụng (`src/`)
 
 - `src/pages/`: các trang tổng hợp và trang chưa có module chức năng riêng. Trang chủ nằm trong `src/home/`.
-- Trang chức năng nằm cạnh logic, CSS và test của module: `src/calc/`, `src/classroom/`, `src/account/`, `src/check/`, `src/parent/`, `src/grades/`, `src/workshop/`, `src/docs/`, `src/teach/`. `src/App.tsx` vẫn là nơi nối route và lazy import.
+- Trang chức năng nằm cạnh logic, CSS và test của module: `src/calc/`, `src/classroom/`, `src/account/`, `src/check/`, `src/parent/`, `src/grades/`, `src/workshop/`, `src/docs/`, `src/teach/`, `src/thpt/`, `src/exams/`, `src/deepDive/`, `src/methods/`, `src/hoclech/`, `src/research/`, `src/premium/`, `src/plan/`. `src/App.tsx` vẫn là nơi nối route và lazy import.
 - `src/pages/handbooks/`: giao diện sổ tay, hình minh họa, CSS và kiểm thử. Nội dung chuyên đề nằm trong `src/content/handbooks/`.
 - `src/content/about/`: câu chuyện, điểm khác biệt và câu hỏi thường gặp dùng chung cho trang Giới thiệu và bản HTML do `scripts/build-seo.ts` tạo.
 - `src/content/`: nội dung toán, dữ liệu theo lớp (`grades/`), kho kiến thức (`knowledge/`), dạng bài (`dang/`), đề biến đổi (`vary/`), phương pháp.

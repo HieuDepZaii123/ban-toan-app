@@ -1,10 +1,10 @@
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { expect, test } from "vitest";
 import { gradeBooks } from "../content/grades/index.ts";
-import { buildExam } from "../exams/build.ts";
-import { gradeExams } from "../exams/catalog.ts";
-import { HAND_EXAM_ITEMS } from "../exams/handwritten.ts";
-import { readScores } from "../exams/scores.ts";
+import { buildExam } from "./build.ts";
+import { gradeExams } from "./catalog.ts";
+import { HAND_EXAM_ITEMS } from "./handwritten.ts";
+import { readScores } from "./scores.ts";
 import { renderAt } from "../test/render.tsx";
 import { DeThiPage } from "./DeThiPage.tsx";
 
