@@ -60,7 +60,7 @@ function checkCheckpoint(where: string, item: Checkpoint): void {
 
 // 1. Mọi mảng Khoa học đều có dự án; mọi mục trong bảng dự án đều là mảng thật.
 const scienceIds = new Set(sciences.map((science) => science.id));
-check(sciences.length === 17, `cần 17 mảng Khoa học, đang có ${sciences.length}`);
+check(sciences.length === 18, `cần 18 mảng Khoa học, đang có ${sciences.length}`);
 for (const id of scienceIds) check(projectByTopic[id] !== undefined, `thiếu dự án cho ${id}`);
 for (const id of projectTopics) check(scienceIds.has(id), `dự án thừa cho mảng lạ ${id}`);
 check(projectTopics.length === sciences.length, "số dự án khác số mảng Khoa học");

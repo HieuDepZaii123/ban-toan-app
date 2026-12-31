@@ -30,6 +30,7 @@ import { TheoremReasoningList } from "./TheoremReasoning.tsx";
 import { titleFor, topicSimulations } from "../simulations/catalog.ts";
 import "../simulations/links.css";
 
+const Socrates = lazy(() => import("./SocratesMode.tsx"));
 const SimulationDesk = lazy(() => import("../simulations/SimulationDesk.tsx"));
 const LabTools = lazy(() => import("../labs/LabTools.tsx").then((mod) => ({ default: mod.LabTools })));
 const LabChallenges = lazy(() => import("../labs/LabChallenges.tsx").then((mod) => ({ default: mod.LabChallenges })));
@@ -82,7 +83,7 @@ export function TopicDesk({ id }: { id: string }) {
   const lang = useLang();
   const { search, go } = useRoute();
   const tabParam = new URLSearchParams(search).get("tab");
-  const tab = tabParam === "lam" || tabParam === "so" || tabParam === "nc" || tabParam === "mo-phong" ? tabParam : "hoc";
+  const tab = tabParam === "socrates" || tabParam === "lam" || tabParam === "so" || tabParam === "nc" || tabParam === "mo-phong" ? tabParam : "hoc";
   const [pack, setPack] = useState<Loaded | null>(null);
   const [focus, setFocus] = useState(false);
   const [labRun, setLabRun] = useState(0);
@@ -181,7 +182,7 @@ export function TopicDesk({ id }: { id: string }) {
               <span>{streamName(topic.stream, lang)} · {topic.grade === "university" ? t(lang, "Đại học", "University") : `${t(lang, "Lớp", "Grade")} ${topic.grade}`}</span>
             </div>
             <nav className="tabs with-sim" aria-label={t(lang, "Việc trên tờ", "Work on this sheet")}>
-              {(["hoc", "mo-phong", "lam", "so", "nc"] as const).map((item) => (
+              {(["hoc", "mo-phong", "lam", "so", "nc", "socrates"] as const).map((item) => (
                 <A
                   key={item}
                   aria-current={tab === item ? "page" : undefined}
@@ -194,7 +195,9 @@ export function TopicDesk({ id }: { id: string }) {
                       ? t(lang, "Làm", "Practice")
                       : item === "so"
                         ? t(lang, "Sổ", "Notebook")
-                        : t(lang, "Nghiên cứu", "Research")}
+                        : item === "socrates"
+                          ? t(lang, "Socrates", "Socrates")
+                          : t(lang, "Nghiên cứu", "Research")}
                 </A>
               ))}
             </nav>
@@ -205,7 +208,17 @@ export function TopicDesk({ id }: { id: string }) {
         }
       />
       <main id="content">
-        {tab === "mo-phong" && isCardId(topic.id) ? (
+        {tab === "socrates" ? (
+          <Suspense fallback={<p className="loading">{t(lang, "Đang mở Socrates…", "Opening Socrates…")}</p>}>
+            <Socrates
+              key={topic.id}
+              topicId={topic.id}
+              lang={lang}
+              topicTitle={lang === "en" ? topic.titleEn : topic.title}
+              questions={questions}
+            />
+          </Suspense>
+        ) : tab === "mo-phong" && isCardId(topic.id) ? (
           <Suspense fallback={<p className="loading">{t(lang, "Đang mở mô phỏng…", "Opening simulation…")}</p>}>
             <SimulationDesk id={topic.id}/>
           </Suspense>
