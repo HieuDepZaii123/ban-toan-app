@@ -1,0 +1,20 @@
+{
+  "Generative AI for the web: from neural networks to cost per reply": "ウェブで使う生成AI：ニューラルネットワークから回答単価まで",
+  "Generative AI learns patterns in data to produce new text, images or audio. Given “Any lemon cakes left?”, a classifier might label it as a stock query. A generative model can draft the reply.": "生成AIはデータの規則性を学び、新しい文章や画像、音声を作る。「レモンケーキはまだありますか」に対し、分類器は「在庫の問い合わせ」と判定し、生成モデルは返答の文面を作れる。",
+  "A language model splits text into tokens, which can be word fragments or punctuation. Each becomes a vector of numbers. In a Transformer, attention combines information across positions in context, for instance linking “that kind” to “lemon cake”.": "言語モデルは文をトークンに分ける。単語の一部や句読点もトークンになり、それぞれを数値のベクトルで表す。Transformerの注意機構は文中の各位置の情報を組み合わせ、「その種類」と「レモンケーキ」などを結び付ける。",
+  "A neuron weights and sums its inputs, then adds a bias. ReLU keeps positive values and clips negative ones to zero. For inputs 3 and 1, one example is max(0, 2×3 − 1 − 2) = 3. Stacking layers lets the network combine more complex features.": "ニューロンは入力にそれぞれ重みを掛け、合計にバイアスを足す。ReLUは正の値を保ち、負の値を0にする。入力が3と1なら、例えば max(0, 2×3 − 1 − 2) = 3 となる。層を重ねると複雑な特徴を組み合わせられる。",
+  "During next-token training, assigning low probability to the actual token incurs a large loss. Backpropagation computes loss gradients so an optimizer can adjust weights. When answering, weights usually stay fixed. The model selects a token from its predicted distribution, appends it and repeats until a stop signal or length limit.": "次のトークンを予測する学習では、正解の確率が低いほど損失が大きい。誤差逆伝播で損失の勾配を求め、最適化手法で重みを更新する。回答時は通常、重みを固定し、予測分布に基づいてトークンを選んで末尾に加える。停止信号か長さの上限まで繰り返す。",
+  "Cost per token is the price per million divided by one million. Bill input (including resubmitted history) and output separately, then add. Use the service’s billed counts because tokenization varies. Prices below are illustrative and exclude other fees and discounts.": "100万トークンの料金を100万で割ると単価になる。再送した履歴を含む入力と出力の料金を別々に計算して足す。分割方法が異なるため、サービスの課金対象数を使う。以下は仮の料金で、追加費用や割引は除く。",
+  "Measure time to first token separately from subsequent generation speed. If the first token takes 2 seconds and the next 100 arrive at 25 tokens per second, that adds 4 seconds. The reader waits 6 seconds for 101 tokens.": "最初のトークンまでの時間と、その後の生成速度を分けて測る。最初に2秒かかり、続く100トークンを毎秒25トークンで生成すると、さらに4秒かかる。101トークンで合計6秒だ。",
+  "Local AI runs the model on your device. At 4 bits each, 4 billion weights alone take about 2 GB, before metadata, context cache and software. Compare local inference and a hosted API on the same questions for accuracy, speed and electricity costs. Check where logs go for sensitive data.": "ローカルAIは手元の端末でモデルを動かす。40億個の重みを各4ビットで保存すると、重みだけで約2GBになる。管理情報、文脈のキャッシュ、ソフトウェアにもメモリが必要だ。同じ質問で外部APIと正確さ、速度、電気代を比べる。機密情報を扱うならログの送信先も確認する。",
+  "Look up stock before drafting. If the lookup fails, say stock is unconfirmed instead of guessing.": "回答前に在庫を照会する。失敗したら個数を推測せず、未確認と伝える。",
+  "Estimate cost and waiting time per request.": "リクエストごとの費用と待ち時間を見積もる。",
+  "One request uses 800 input and 200 output tokens at 2 and 8 USD per million respectively. What do 1,000 identical requests cost?": "入力800、出力200トークンで、100万あたり順に2米ドル、8米ドル。同じ処理を1,000回行う料金は？",
+  "Price each part of one request separately.": "まず1回分の入出力を別々に計算する。",
+  "Each part costs 1,600 millionths of a dollar. Multiply the combined 0.0032 USD by 1,000.": "どちらも100万分の1,600米ドル。合計0.0032米ドルに1,000を掛ける。",
+  "The bill is 3.20 USD.": "合計3.20米ドル。",
+  "A local model takes 1 second for the first token. To finish 121 tokens within 5 seconds, what minimum average speed is needed after that first token?": "端末で最初のトークンに1秒かかる。5秒以内に121トークンを出すには、その後の平均速度は最低どれだけ必要か。",
+  "Subtract elapsed time and the token already received.": "経過時間と受信済みの分を引く。",
+  "Divide the remaining 120 tokens by the 4 seconds left.": "残り120トークンを残り4秒で割る。",
+  "30 tokens per second.": "毎秒30トークン。"
+}

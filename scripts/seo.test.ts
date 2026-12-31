@@ -40,7 +40,7 @@ for (const [page, path, lang] of [[home, "/", "vi"], [english, "/en", "en"], [se
 }
 // Home and About share the same localised examples before JavaScript loads.
 for (const lang of ["vi", "en"] as const) {
-  const { title, lead, note, items } = educationChallenges(lang);
+  const { title, lead, note, items, practice, hintLabel, answerLabel } = educationChallenges(lang);
   for (const page of [lang === "vi" ? home : english, doc((lang === "en" ? "en/" : "") + "gioi-thieu/index.html")]) {
     const section = page.querySelector('section[aria-labelledby="van-de-giao-duc"]');
     assert.ok(section);
@@ -49,7 +49,13 @@ for (const lang of ["vi", "en"] as const) {
     assert.equal(section.querySelector(".education-lead")?.textContent, lead);
     assert.equal(section.querySelector(".education-note")?.textContent, note);
     assert.equal(section.querySelectorAll("article").length, 7);
-    for (const item of items) {
+    const tasks = section.querySelectorAll("article details.education-practice");
+    assert.equal(tasks.length, items.length);
+    assert.equal(section.querySelectorAll("details[open]").length, 0);
+    for (const [index, item] of items.entries()) {
+      const task = tasks[index]!;
+      assert.deepEqual([...task.querySelectorAll("summary")].map(el => el.textContent), [practice, hintLabel, answerLabel]);
+      assert.deepEqual([...task.querySelectorAll("p")].map(el => el.textContent), [item.question, item.hint, item.answer]);
       const target = new URL(item.href, site);
       assert.equal(target.origin, site.origin);
       const destination = doc(target.pathname.slice(1) + "/index.html");
@@ -107,6 +113,16 @@ for (const lang of ["en", "vi"]) {
   assert.equal(page.documentElement.lang, lang, path);
   assert.ok(page.querySelector('#root') && page.querySelector('script[type="module"][src]'), path);
   assert.equal(page.querySelector("h1")?.textContent, lang === "en" ? "Quantitative analysis" : "Phân tích định lượng");
+}
+
+for (const lang of ["en", "vi"]) {
+  const path = (lang === "en" ? "/en" : "") + "/phan-tich-thpt";
+  const page = doc(path.slice(1) + "/index.html");
+  assert.ok(indexed.has(new URL(path, site).href), path);
+  assert.equal(page.documentElement.lang, lang, path);
+  assert.equal(page.querySelector("h1")?.textContent, lang === "en" ? "15 high-school topics decoded" : "Giải mã 15 chuyên đề THPT");
+  assert.ok(page.querySelector('#root') && page.querySelector('script[type="module"][src]'), path);
+  assert.equal(config.rewrites.find((r: { source: string }) => r.source === path)?.destination, path + "/index.html");
 }
 
 for (const prefix of ["kien-thuc/3", "en/kien-thuc/3"]) {

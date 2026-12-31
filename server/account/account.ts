@@ -13,7 +13,9 @@ import { num, numOrNull } from "../db/sql.ts";
 import { ensureSchema } from "../db/schema.ts";
 import type { PayStore } from "../pay/store.ts";
 import { licenseHash } from "../pay/store.ts";
-import { TIERS, tierOf, type TierId } from "../../src/premium/tiers.ts";
+import { isAccountPass } from "../../src/premium/accountPass.ts";
+import type { TierId } from "../../src/premium/tiers.ts";
+import { activeEntitlements, bestEntitlement, dropPass, issuePass, ownsPass, type Entitlement } from "./passes.ts";
 
 export const ACCOUNT_MAX_BYTES = 4 * 1024;
 const DAY = 86_400_000;
@@ -29,8 +31,6 @@ export type AccountEnv = {
   verify: (token: string) => Promise<AuthUser | null>;
   store: () => PayStore;
 };
-
-export type Entitlement = { tier: TierId; source: "order" | "admin"; orderId: string | null; startsAt: number; endsAt: number };
 
 const ROLES = ["student", "parent", "teacher"] as const;
 type Role = (typeof ROLES)[number];
@@ -58,28 +58,8 @@ export function supabaseVerifier(url: string, anonKey: string, fetchImpl: typeof
   };
 }
 
-/** Quyền còn hạn của một tài khoản, mới nhất trước. */
-export async function activeEntitlements(db: SqlClient, userId: string, now: number): Promise<Entitlement[]> {
-  await ensureSchema(db);
-  const rows = await db.query<{ tier: string; source: string; order_id: string | null; starts_at: unknown; ends_at: unknown }>(
-    `SELECT tier, source, order_id, starts_at, ends_at FROM entitlements
-     WHERE user_id = $1 AND revoked_at IS NULL AND starts_at <= $2 AND ends_at > $2
-     ORDER BY ends_at DESC`,
-    [userId, now],
-  );
-  return rows.rows.flatMap((row) => {
-    const tier = tierOf(row.tier);
-    return tier ? [{ tier, source: row.source === "admin" ? "admin" as const : "order" as const, orderId: row.order_id, startsAt: num(row.starts_at), endsAt: num(row.ends_at) }] : [];
-  });
-}
-
-/**
- * Gói cao nhất đang có. Teacher đứng riêng (có quyền của Plus và công cụ giáo viên); Pro, Premium
- * xếp trên Plus. Trả về mọi gói đang có để app hỏi từng quyền.
- */
 export function bestTier(list: Entitlement[]): TierId | null {
-  const students = list.filter((item) => item.tier !== "teacher").sort((a, b) => TIERS[b.tier].rank - TIERS[a.tier].rank);
-  return students[0]?.tier ?? (list.some((item) => item.tier === "teacher") ? "teacher" : null);
+  return bestEntitlement(list)?.tier ?? null;
 }
 
 export function accountApi(db: SqlClient, env: AccountEnv) {
@@ -145,6 +125,23 @@ export function accountApi(db: SqlClient, env: AccountEnv) {
     return me(found);
   }
 
+  /** Mã trên máy này (mã gói hoặc mã thiết bị) có thuộc tài khoản đang đăng nhập không, và là gói nào. */
+  async function checkKey(found: AuthUser, body: Record<string, unknown>): Promise<Response> {
+    const key = typeof body.key === "string" ? body.key.trim() : "";
+    if (isAccountPass(key)) return json(200, { linked: await ownsPass(db, found.id, key), tier: null });
+    const order = /^bt_[A-Za-z0-9_-]{16,128}$/.test(key) ? await env.store().getByLicense(licenseHash(key)) : null;
+    if (!order) return json(200, { linked: false, tier: null });
+    await ensureSchema(db);
+    const row = await db.query("SELECT 1 FROM entitlements WHERE order_id = $1 AND user_id = $2", [order.orderId, found.id]);
+    return json(200, { linked: row.rows.length > 0, tier: order.tier });
+  }
+
+  /** Cấp mã để máy đang đăng nhập dùng gói của tài khoản (server/account/passes.ts). */
+  async function pass(found: AuthUser): Promise<Response> {
+    const made = await issuePass(db, found.id, env.now());
+    return made ? json(200, { key: made.key, tier: made.tier, premiumUntil: made.until }) : json(404, { error: "no_plan" });
+  }
+
   /** Lớp của giáo viên: chỉ tài khoản có gói Teacher còn hạn mới tạo được. */
   async function createClass(found: AuthUser, body: Record<string, unknown>): Promise<Response> {
     const name = typeof body.name === "string" ? body.name.trim().slice(0, 80) : "";
@@ -184,6 +181,7 @@ export function accountApi(db: SqlClient, env: AccountEnv) {
       await tx.query("DELETE FROM class_members WHERE user_id = $1", [found.id]);
       await tx.query("DELETE FROM teacher_classes WHERE teacher_id = $1", [found.id]);
       await tx.query("DELETE FROM account_profiles WHERE user_id = $1", [found.id]);
+      await tx.query("DELETE FROM account_passes WHERE user_id = $1", [found.id]);
       // Quyền đã mua tách khỏi tài khoản nhưng đơn vẫn còn: mã gói vẫn dùng được.
       await tx.query("DELETE FROM entitlements WHERE user_id = $1 AND source = 'order'", [found.id]);
     });
@@ -213,6 +211,12 @@ export function accountApi(db: SqlClient, env: AccountEnv) {
     }
     if (action === "role") return setRole(found, body);
     if (action === "link-key") return linkKey(found, body);
+    if (action === "check-key") return checkKey(found, body);
+    if (action === "pass") return pass(found);
+    if (action === "drop-pass") {
+      await dropPass(db, found.id, typeof body.key === "string" ? body.key : "");
+      return json(200, { ok: true });
+    }
     if (action === "class") return createClass(found, body);
     if (action === "join") return joinClass(found, body);
     if (action === "forget") return forget(found);

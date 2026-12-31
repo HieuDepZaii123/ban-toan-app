@@ -119,6 +119,14 @@
       "destination": "/index.html"
     },
     {
+      "source": "/tai-khoan",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/lo-trinh",
+      "destination": "/index.html"
+    },
+    {
       "source": "/tai-lieu",
       "destination": "/index.html"
     },
@@ -273,6 +281,14 @@
     {
       "source": "/luyen-thpt",
       "destination": "/index.html"
+    },
+    {
+      "source": "/phan-tich-thpt",
+      "destination": "/phan-tich-thpt/index.html"
+    },
+    {
+      "source": "/en/phan-tich-thpt",
+      "destination": "/en/phan-tich-thpt/index.html"
     },
     {
       "source": "/luyen-lop",

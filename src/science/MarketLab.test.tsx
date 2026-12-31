@@ -15,7 +15,7 @@ for (const lang of ["vi", "en"] as const) {
       markets[level].forEach(({title,example,drill},n) => {
         fireEvent.click(screen.getByText(title[i]).closest("summary")!);
         expect(screen.getByText((_,el) => el?.tagName === "P" && !!el.textContent?.includes(example[i]))).toBeVisible();
-        const group = screen.getByRole("group",{name:(i ? "Practice " : "Bài luyện ")+(n+3)});
+        const group = screen.getByRole("group",{name:(i ? "Practice " : "Bài luyện ")+(n + (level === "exam" ? 5 : 3))});
         const answer = i ? drill.answerEn! : drill.answer;
         expect(group).not.toHaveTextContent(answer);
         fireEvent.click(within(group).getByText(i ? "Hint" : "Gợi ý"));

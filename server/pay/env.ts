@@ -27,6 +27,8 @@ export type PayEnv = {
   databaseUrl: string;
   /** Kho dựng sẵn (test). Bỏ trống thì handler tự chọn theo databaseUrl / dbPath. */
   store?: PayStore;
+  /** Tra mã thiết bị của tài khoản (test). Bỏ trống thì đọc từ databaseUrl. */
+  accountPlan?: (key: string, now: number) => Promise<{ tier: TierId; until: number } | null>;
   sampleBank: boolean;
   /** PREMIUM_SAMPLE=1: bảng giá đang là bản mẫu, được phép ghi «giá mẫu». */
   samplePrices: boolean;

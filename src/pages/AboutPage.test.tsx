@@ -115,7 +115,7 @@ test.each(["/", "/gioi-thieu", "/en", "/en/gioi-thieu"])("education challenges o
   for (const [i, example] of examples.entries()) {
     const row = within(example);
     expect(row.getByRole("heading", { level: 3 })).toHaveTextContent(/\S/);
-    expect(row.getAllByRole("paragraph")).toHaveLength(2);
+    expect(example.querySelectorAll(":scope > div > p")).toHaveLength(2);
     expect(row.getByRole("link")).toHaveAttribute("href", (en ? "/en" : "") + destinations[i]);
   }
   fireEvent.click(section.getByRole("link", { name: en ? /cooling tea/ : /cốc trà nguội/ }));
@@ -162,5 +162,27 @@ test.each(["vi", "en"] as const)("new education examples open usable activities 
     expect(window.location.pathname + window.location.search).toBe(item.href);
     expect(screen.getAllByText(target).length).toBeGreaterThan(0);
     view.unmount();
+  }
+});
+
+test.each(["vi", "en"] as const)("all seven practice tasks reveal hints and answers independently (%s)", lang => {
+  setLang(lang);
+  renderAt(lang === "en" ? "/en/gioi-thieu" : "/gioi-thieu", <AboutPage />);
+  const { title, items, practice, hintLabel, answerLabel } = educationChallenges(lang);
+  const rows = within(screen.getByRole("region", { name: title })).getAllByRole("article");
+  expect(new Set(items.map(item => item.question)).size).toBe(7);
+  for (const [index, item] of items.entries()) {
+    const row = within(rows[index]!);
+    expect(row.getByText(item.question)).not.toBeVisible();
+    fireEvent.click(row.getByText(practice));
+    expect(row.getByText(item.question)).toBeVisible();
+    expect(row.getByText(item.hint)).not.toBeVisible();
+    fireEvent.click(row.getByText(hintLabel));
+    expect(row.getByText(item.hint)).toBeVisible();
+    expect(row.getByText(item.answer)).not.toBeVisible();
+    fireEvent.click(row.getByText(answerLabel));
+    expect(row.getByText(item.answer)).toBeVisible();
+    fireEvent.click(row.getByText(practice));
+    expect(row.getByText(item.answer)).not.toBeVisible();
   }
 });

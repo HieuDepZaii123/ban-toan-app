@@ -1,3 +1,4 @@
+import { useReading } from "../content/i18n/useReading.ts";
 import { useState } from "react";
 import { MathText } from "../ui/MathText.tsx";
 import { t } from "../lib/text.ts";
@@ -22,13 +23,23 @@ export function ScienceChuyenDe({ area, lang }: { area: ScienceId; lang: Lang })
 }
 
 function Topic({ item, lang }: { item: ChuyenDe; lang: Lang }) {
-  const [vi, en] = item.title;
+  const ai = item.id === "web-generative-ai";
+  const { translate, language } = useReading(ai ? "generativeAI" : "");
+  const localized: ChuyenDe = ai && (language === "fr" || language === "ja") ? {
+    ...item,
+    title: [item.title[0], translate(item.title[1])],
+    giaiThich: { ...item.giaiThich, en: item.giaiThich.en.map(translate) },
+    ungDung: [item.ungDung[0], translate(item.ungDung[1])],
+    kyNang: [item.kyNang[0], translate(item.kyNang[1])],
+    luyen: item.luyen.map(d => ({ ...d, qEn: translate(d.qEn), answerEn: translate(d.answerEn), stepsEn: d.stepsEn.map(translate) })),
+  } : item;
+  const [vi, en] = localized.title;
   // Chỉ dựng nội dung khi mở, để trang nhẹ và các bài luyện, ô trạng thái không trùng với phần bài chính.
   const [open, setOpen] = useState(false);
   return (
-    <details className="chuyen-de" onToggle={(e) => setOpen(e.currentTarget.open)}>
+    <details id={ai ? item.id : undefined} className="chuyen-de" onToggle={(e) => setOpen(e.currentTarget.open)}>
       <summary><strong>{t(lang, vi, en)}</strong></summary>
-      {open && <TopicBody item={item} lang={lang} />}
+      {open && <TopicBody item={localized} lang={lang} />}
     </details>
   );
 }
@@ -47,6 +58,20 @@ function TopicBody({ item, lang }: { item: ChuyenDe; lang: Lang }) {
       {item.lab === "selection" && <SelectionLab lang={lang} />}
       <p><b>{t(lang, "Ứng dụng thực tế:", "Real-life use:")}</b> {t(lang, ...item.ungDung)}</p>
       <p><b>{t(lang, "Kỹ năng rèn được:", "Skills you build:")}</b> <MathText text={t(lang, ...item.kyNang)} /></p>
+      {item.phanBien && (
+        <section aria-label={t(lang, "Góc nhìn phản biện", "Another view")}>
+          <p><b>{t(lang, "Góc nhìn phản biện:", "Another view:")}</b></p>
+          {(lang === "en" ? item.phanBien.en : item.phanBien.vi).map((text) => <p key={text}><MathText text={text} /></p>)}
+        </section>
+      )}
+      {item.nguon && (
+        <section aria-label={t(lang, "Nguồn", "Sources")}>
+          <p><b>{t(lang, "Nguồn:", "Sources:")}</b></p>
+          <ul>
+            {item.nguon.map((src) => <li key={src.url + src.label}><a href={src.url} target="_blank" rel="noopener noreferrer">{src.label}</a></li>)}
+          </ul>
+        </section>
+      )}
       {item.luyen.map((drill, i) => (
         <Exercise key={drill.q} drill={drill} lang={lang} number={item.luyen.length > 1 ? i + 1 : undefined} />
       ))}

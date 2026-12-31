@@ -3,7 +3,8 @@ import { A } from "../lib/route.tsx";
 import { useLang } from "./useLang.ts";
 
 export function EducationChallenges() {
-  const { title, lead, note, items } = educationChallenges(useLang());
+  const lang = useLang();
+  const { title, lead, note, items, practice, hintLabel, answerLabel } = educationChallenges(lang);
   return (
     <section className="education" aria-labelledby="van-de-giao-duc">
       <h2 id="van-de-giao-duc">{title}</h2>
@@ -17,6 +18,12 @@ export function EducationChallenges() {
           <div>
             <p>{item.solution}</p>
             <A href={item.href}>{item.action} <span aria-hidden="true">→</span></A>
+            <details className="education-practice">
+              <summary>{practice}</summary>
+              <p>{item.question}</p>
+              <details><summary>{hintLabel}</summary><p>{item.hint}</p></details>
+              <details><summary>{answerLabel}</summary><p>{item.answer}</p></details>
+            </details>
           </div>
         </article>
       ))}

@@ -75,9 +75,37 @@ test.each(["vi", "en"] as const)("economics practice in %s resets solutions betw
   tabs.forEach((name, i) => {
     fireEvent.click(screen.getByRole("tab", { name }));
     expect(screen.queryByText(vi ? "Đáp số:" : "Answer:")).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: vi ? "Gợi ý" : "Hint" }));
+    fireEvent.click(screen.getAllByRole("button", { name: vi ? "Gợi ý" : "Hint" })[0]!);
     expect(screen.queryByText(vi ? "Đáp số:" : "Answer:")).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: vi ? "Lời giải" : "Solution" }));
+    fireEvent.click(screen.getAllByRole("button", { name: vi ? "Lời giải" : "Solution" })[0]!);
     expect(screen.getByText(vi ? "Đáp số:" : "Answer:").parentElement).toHaveTextContent(answers[i]!);
+  });
+});
+
+test.each(["vi", "en"] as const)("economics shows expanded concepts and extra drills in %s", (lang) => {
+  const vi = lang === "vi";
+  setLang(lang);
+  renderAt(vi ? "/khoa-hoc/kinh-te" : "/en/khoa-hoc/kinh-te", <ScienceStudy id="kinh-te" />);
+
+  expect(screen.getByText(vi ? /Độ co giãn của cầu theo giá/ : /Price elasticity of demand/)).toBeInTheDocument();
+  expect(screen.getByText(vi ? /Kinh tế học hành vi/ : /Behavioral economics/)).toBeInTheDocument();
+  expect(screen.getByText(vi ? "Bẫy thu nhập trung bình:" : "Middle-income trap:")).toBeInTheDocument();
+  expect(screen.getByText(vi ? "Đường cong Phillips:" : "Phillips curve:")).toBeInTheDocument();
+  expect(screen.getByText(vi ? "Kinh tế phi chính thức:" : "Informal economy:")).toBeInTheDocument();
+  expect(screen.getByText(vi ? "Phá hủy sáng tạo:" : "Creative destruction:")).toBeInTheDocument();
+  expect(screen.getByText(vi ? "Nợ công và bội chi:" : "Public debt and the budget deficit:")).toBeInTheDocument();
+
+  const tabs = vi ? ["Cơ bản", "Chuẩn thi", "Nâng cao"] : ["Foundations", "Exam practice", "Advanced"];
+  const extraCounts = [3, 3, 3];
+  const lastAnswers = vi
+    ? ["150 nghìn đồng", "Nước B, 1 áo", "50%"]
+    : ["150 thousand VND", "Country B, 1 shirt", "50%"];
+
+  tabs.forEach((name, i) => {
+    fireEvent.click(screen.getByRole("tab", { name }));
+    const solutionButtons = screen.getAllByRole("button", { name: vi ? "Lời giải" : "Solution" });
+    expect(solutionButtons).toHaveLength(extraCounts[i]!);
+    fireEvent.click(solutionButtons[solutionButtons.length - 1]!);
+    expect(screen.getByText(vi ? "Đáp số:" : "Answer:").parentElement).toHaveTextContent(lastAnswers[i]!);
   });
 });

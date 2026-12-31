@@ -21,6 +21,17 @@ for (const item of chuyenDe) {
   assert(item.luyen.length >= 1, `${item.id}: chưa có bài luyện`);
   const vi = [item.title[0], ...item.giaiThich.vi, item.ungDung[0], item.kyNang[0]];
   const en = [item.title[1], ...item.giaiThich.en, item.ungDung[1], item.kyNang[1]];
+  if (item.phanBien) {
+    assert(item.phanBien.vi.length >= 1 && item.phanBien.vi.length === item.phanBien.en.length, `${item.id}: góc nhìn phản biện cần đủ hai thứ tiếng`);
+    vi.push(...item.phanBien.vi);
+    en.push(...item.phanBien.en);
+  }
+  for (const src of item.nguon ?? []) {
+    assert(src.label.trim().length > 0 && /^https:\/\/[^\s]+$/.test(src.url), `${item.id}: nguồn cần nhãn và địa chỉ https`);
+  }
+  if (item.id.startsWith("fake-")) {
+    assert(!!item.phanBien && (item.nguon?.length ?? 0) >= 2, `${item.id}: chuyên đề kể lại sách phải có góc nhìn phản biện và ít nhất hai nguồn`);
+  }
   item.luyen.forEach((drill, index) => {
     assert(drill.steps.length >= 2 && drill.steps.length === drill.stepsEn.length, `${item.id}#${index}: lời giải cần ít nhất hai bước, đủ hai thứ tiếng`);
     assert(drill.checks.length >= 1, `${item.id}#${index}: thiếu phép kiểm`);

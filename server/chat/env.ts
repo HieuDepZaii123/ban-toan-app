@@ -1,4 +1,6 @@
 import { licenseHash, storeFor } from "../pay/store.ts";
+import { sharedPlanOfPass } from "../account/passes.ts";
+import { isAccountPass } from "../../src/premium/accountPass.ts";
 import { payEnv } from "../pay/env.ts";
 import type { TierId } from "../../src/premium/tiers.ts";
 import { demoReply } from "./policy.ts";
@@ -18,10 +20,21 @@ function integer(value: string | undefined, fallback: number): number {
 /** Gói của một mã còn hạn, hoặc null. */
 async function tierNow(license: string, now = Date.now()): Promise<TierId | null> {
   try {
+    if (isAccountPass(license)) return (await sharedPlanOfPass(payEnv().databaseUrl, license, now))?.tier ?? null;
     const order = await storeFor(payEnv()).getByLicense(licenseHash(license));
     if (!order?.paidAt) return null;
     const term = (order.plan === "year" ? 365 : 30) * DAY;
     return now < order.paidAt + term ? order.tier : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Mã thiết bị đếm lượt chung với mã gói gốc, nên đăng nhập thêm máy không có thêm lượt. */
+async function subjectNow(license: string, now = Date.now()): Promise<string | null> {
+  if (!isAccountPass(license)) return null;
+  try {
+    return (await sharedPlanOfPass(payEnv().databaseUrl, license, now))?.subject ?? null;
   } catch {
     return null;
   }
@@ -47,6 +60,7 @@ export function chatEnv(source: NodeJS.ProcessEnv = process.env, quota: Quota = 
       : (_instructions: string, messages: ChatTurn[]) => Promise.resolve(demoReply(messages.at(-1)?.content ?? "")),
     premium: (license) => premiumNow(license),
     tier: (license) => tierNow(license),
+    subject: (license) => subjectNow(license),
     // Plus giữ 40 như gói Premium cũ; Pro 60, Premium 100, Teacher như Plus.
     tierDaily: {
       plus: integer(source.CHAT_PREMIUM_DAILY, 40),

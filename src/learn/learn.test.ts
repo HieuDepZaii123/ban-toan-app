@@ -1,7 +1,7 @@
 import { afterEach, expect, test } from "vitest";
 import { nextPick, pickItem, targetStars } from "./adaptive.ts";
 import { conceptById, conceptOfSkill, prerequisiteSkills } from "./graph.ts";
-import { bktStep, guessFor, learnLog, MASTERED, recordLearn, resetLearnForTest, skillStates, type LearnRow } from "./mastery.ts";
+import { BKT, bktStep, guessFor, learnLog, MASTERED, recordLearn, resetLearnForTest, skillStates, type LearnRow } from "./mastery.ts";
 import { outcomeFor, setOutcomeSinkForTest, setSharing, startOutcomes, type OutcomeEvent } from "./outcomes.ts";
 import { DAY_MS, dueItems, retryItems } from "./retry.ts";
 
@@ -14,11 +14,13 @@ afterEach(() => {
 });
 
 test("BKT: right answers raise mastery, wrong ones lower it, easy guesses count for less", () => {
-  let p = 0.25;
+  let p: number = BKT.start;
   const steps: number[] = [];
   for (let i = 0; i < 6; i += 1) steps.push((p = bktStep(p, true, 0.05)));
   expect(steps.every((value, i) => i === 0 || value > steps[i - 1]!)).toBe(true);
-  expect(steps.findIndex((value) => value >= MASTERED)).toBeLessThanOrEqual(3);
+  // Four right answers in a row to reach mastery: one or two lucky answers are not enough.
+  expect(steps.findIndex((value) => value >= MASTERED)).toBe(3);
+  expect(steps[1]).toBeLessThan(0.9);
   expect(bktStep(0.8, false, 0.05)).toBeLessThan(0.8);
   // A right answer on a 1-in-2 choice says less than a right typed number.
   expect(bktStep(0.25, true, guessFor({ kind: "choice", options: ["Có.", "Không."] }))).toBeLessThan(bktStep(0.25, true, guessFor({ kind: "number" })));
