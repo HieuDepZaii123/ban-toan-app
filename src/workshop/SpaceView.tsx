@@ -395,7 +395,7 @@ export function SpaceView() {
           <SliceChart pyramid={slice.pyramid} at={cutAt / 100} label={tr("Diện tích lát cắt theo độ cao", "Slice area against height")} />
           <p>
             <MathText text={slice.pyramid
-              ? tr("Xếp chồng các lát mỏng thì được thể tích. Với $B$ là diện tích đáy: $V = \\int_0^h S(z)\\,dz = Bh\\int_0^1 (1-t)^2\\,dt = \\frac{1}{3}Bh$. Phần tô dưới đường cong chiếm đúng một phần ba hình chữ nhật.", "Stack thin slices to get the volume. With base area $B$: $V = \\int_0^h S(z)\\,dz = Bh\\int_0^1 (1-t)^2\\,dt = \\frac{1}{3}Bh$. The shaded region fills exactly a third of the rectangle.")
+              ? tr("Xếp chồng các lát mỏng thì được thể tích. Với $B$ là diện tích đáy: $V = \\int_0^h S(z)\\,dz = Bh\\int_0^1 (1-t)^2\\,dt = \\frac{1}{3}Bh$. Kéo lát cắt lên tới đỉnh thì phần tô dưới đường cong chiếm đúng một phần ba hình chữ nhật.", "Stack thin slices to get the volume. With base area $B$: $V = \\int_0^h S(z)\\,dz = Bh\\int_0^1 (1-t)^2\\,dt = \\frac{1}{3}Bh$. Drag the slice up to the apex and the shaded region fills exactly a third of the rectangle.")
               : tr("Xếp chồng các lát bằng nhau: $V = \\int_0^h B\\,dz = Bh$, với $B$ là diện tích đáy.", "Stack equal slices: $V = \\int_0^h B\\,dz = Bh$, where $B$ is the base area.")} />
           </p>
         </div>
