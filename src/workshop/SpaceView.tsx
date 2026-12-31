@@ -210,7 +210,7 @@ export function SpaceView() {
   if (solved) {
     const { built } = solved;
     const faces = built.faces
-      .map((f) => ({ f, z: mean(f.map((n) => at(built.P[n]!).z)) }))
+      .map((f) => ({ f, z: f.reduce((sum, n) => sum + at(built.P[n]!).z, 0) / f.length }))
       .sort((a, b) => a.z - b.z);
     const edges = edgesSeen(built.P, built.faces, e);
     const segs = visual ? visual.segs.filter((s) => s.step <= shown) : [];
