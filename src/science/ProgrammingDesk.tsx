@@ -50,7 +50,7 @@ export function ProgrammingDesk({ lang, levels, translate = s => s }: Props) {
     title.scrollIntoView?.({ block: "start" });
   }, [topic.id]);
   return <section className="sang-tao prog" aria-label={uiText(ui, "Bài luyện", "Practice")}>
-    <div className="read-switch" role="tablist" aria-label={uiText(ui, "Mức bài", "Lesson level")} ref={tabs}>
+    <div id="muc-bai" className="read-switch topic-anchor" role="tablist" aria-label={uiText(ui, "Mức bài", "Lesson level")} ref={tabs}>
       {levels.map(([key, vn, en], i) => (
         <button type="button" role="tab" key={key} id={"prog-tab-" + key} aria-selected={key === topic.level}
           aria-controls="prog-panel" tabIndex={key === topic.level ? 0 : -1} onClick={() => selectLevel(key)}

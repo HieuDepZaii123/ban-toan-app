@@ -31,10 +31,10 @@ export const MORE_LESSONS: readonly ModelLesson[] = [
       "Dung dịch HCl có nồng độ 0,01 mol/L. pH của nó bằng bao nhiêu, và nếu pha loãng 10 lần thì pH tăng hay giảm, bao nhiêu?",
       "A hydrochloric acid solution is 0.01 mol/L. What is its pH, and if you dilute it tenfold does the pH rise or fall, and by how much?",
     ],
-    model: "\\mathrm{pH}=-\\log_{10}\\left[\\mathrm{H^+}\\right]",
+    model: "\\mathrm{pH}\\approx -\\log_{10}\\left(\\frac{[\\mathrm{H^+}]}{1\\,\\mathrm{mol/L}}\\right)",
     modelNote: [
-      "HCl là axit mạnh nên phân li hết: $[\\mathrm{H^+}]$ bằng nồng độ axit. Thang pH là thang logarit: tăng 1 đơn vị pH nghĩa là $[\\mathrm{H^+}]$ giảm 10 lần.",
-      "HCl is a strong acid, so it dissociates fully: $[\\mathrm{H^+}]$ equals the acid concentration. pH is a log scale: one unit up means $[\\mathrm{H^+}]$ is ten times smaller.",
+      "pH được định nghĩa theo hoạt độ ion H⁺. Với HCl loãng, ta dùng gần đúng giá trị nồng độ H⁺ theo mol/L và coi HCl phân li hoàn toàn. Khi pH tăng 1 đơn vị, nồng độ này giảm 10 lần trong mô hình.",
+      "pH is defined using hydrogen ion activity. For dilute HCl, we approximate activity by the numerical H⁺ concentration in mol/L and assume full dissociation. A rise of one pH unit corresponds to a tenfold fall in concentration in this model.",
     ],
     slider: { label: ["Nồng độ HCl (mmol/L)", "HCl concentration (mmol/L)"], min: 1, max: 100, step: 1, initial: 10, unit: "" },
     chart: { xMax: 100, yMax: 4, xLabel: ["mmol/L", "mmol/L"], yLabel: ["pH", "pH"], xTicks: [0, 25, 50, 75, 100], yTicks: [0, 1, 2, 3, 4] },
@@ -50,26 +50,28 @@ export const MORE_LESSONS: readonly ModelLesson[] = [
       { claim: ["Pha loãng 10 lần: $[\\mathrm{H^+}]=10^{-3}$ nên pH tăng lên 3.", "Dilute tenfold: $[\\mathrm{H^+}]=10^{-3}$, so the pH rises to 3."], why: ["$\\log\\dfrac{c}{10}=\\log c-1$, nên pH tăng đúng 1 đơn vị.", "$\\log\\dfrac{c}{10}=\\log c-1$, so the pH rises by exactly one unit."] },
     ],
     limit: [
-      "Công thức chỉ đúng với axit mạnh và loãng. Khi nồng độ axit xuống gần $10^{-7}$ mol/L, ion $\\mathrm{H^+}$ do nước phân li cũng phải tính vào, nên pH không vượt quá 7 dù pha loãng mãi.",
-      "The formula only holds for dilute strong acids. Near $10^{-7}$ mol/L the $\\mathrm{H^+}$ from water itself counts too, so the pH never passes 7 however much you dilute.",
+      "Ở đây ta xét HCl loãng ở 25 °C. Khi nồng độ axit xuống gần $10^{-7}$ mol/L, ion $\\mathrm{H^+}$ do nước phân li cũng phải tính vào, nên pH không vượt quá 7 dù pha loãng mãi.",
+      "Here we consider dilute HCl at 25 °C. Near $10^{-7}$ mol/L the $\\mathrm{H^+}$ from water itself counts too, so the pH never passes 7 however much you dilute.",
     ],
     mcq: {
       prompt: ["Dung dịch có pH = 3 có $[\\mathrm{H^+}]$ gấp bao nhiêu lần dung dịch có pH = 5?", "A solution at pH 3 has how many times the $[\\mathrm{H^+}]$ of one at pH 5?"],
-      options: ["2 lần", "10 lần", "100 lần", "1000 lần"],
+      options: [["2 lần", "2 times"], ["10 lần", "10 times"], ["100 lần", "100 times"], ["1000 lần", "1000 times"]],
+      hint: ["Mỗi khi pH giảm 1 đơn vị, nồng độ H⁺ tăng gấp 10 trong mô hình này.", "In this model each drop of one pH unit multiplies the H⁺ concentration by ten."],
       answer: 2,
       why: ["Chênh 2 đơn vị pH là $10^2=100$ lần.", "Two pH units apart is $10^2=100$ times."],
     },
     tf: {
-      context: ["Cho dung dịch HCl nồng độ $c$ mol/L với $10^{-5}\\le c\\le 1$, khi đó $\\mathrm{pH}=-\\log c$.", "Take HCl at $c$ mol/L with $10^{-5}\\le c\\le 1$, so $\\mathrm{pH}=-\\log c$."],
+      context: ["Trong mô hình gần đúng cho HCl loãng với nồng độ $c$ mol/L, dùng $\\mathrm{pH}=-\\log c$.", "For dilute HCl at $c$ mol/L, use the approximation $\\mathrm{pH}=-\\log c$."],
       items: [
         { text: ["Với $c=0{,}001$ thì pH = 3.", "With $c=0.001$, the pH is 3."], truth: true, why: ["$-\\log 10^{-3}=3$.", "$-\\log 10^{-3}=3$."] },
         { text: ["pH là hàm số đồng biến theo $c$.", "pH increases with $c$."], truth: false, why: ["$-\\log c$ nghịch biến: axit đặc hơn thì pH nhỏ hơn.", "$-\\log c$ decreases: a stronger acid has a smaller pH."] },
-        { text: ["Tăng nồng độ gấp đôi thì pH giảm khoảng 0,3.", "Doubling the concentration lowers the pH by about 0.3."], truth: true, why: ["$-\\log 2c=-\\log c-\\log 2$ và $\\log 2\\approx 0{,}301$.", "$-\\log 2c=-\\log c-\\log 2$ and $\\log 2\\approx 0.301$."] },
+        { text: ["Tăng nồng độ gấp đôi thì pH tăng khoảng 0,3.", "Doubling the concentration raises the pH by about 0.3."], truth: false, why: ["$-\\log 2c=-\\log c-\\log 2$ và $\\log 2\\approx 0{,}301$.", "$-\\log 2c=-\\log c-\\log 2$ and $\\log 2\\approx 0.301$."] },
         { text: ["pH = 0 nghĩa là dung dịch không có ion $\\mathrm{H^+}$.", "pH 0 means the solution has no $\\mathrm{H^+}$ ions."], truth: false, why: ["pH = 0 ứng với $c=1$ mol/L, rất nhiều $\\mathrm{H^+}$.", "pH 0 means $c=1$ mol/L, a great deal of $\\mathrm{H^+}$."] },
       ],
     },
     short: {
       prompt: ["Dung dịch có $[\\mathrm{H^+}]=0{,}0005$ mol/L. Tính pH, làm tròn đến hàng phần mười.", "A solution has $[\\mathrm{H^+}]=0.0005$ mol/L. Find the pH to one decimal place."],
+      hint: ["Viết 0,0005 thành 5 × 10⁻⁴. Tính 4 − log₁₀(5).", "Write 0.0005 as 5 × 10⁻⁴. Evaluate 4 − log₁₀(5)."],
       answer: 3.3,
       why: ["$-\\log(5\\cdot 10^{-4})=4-\\log 5\\approx 4-0{,}699\\approx 3{,}3$.", "$-\\log(5\\cdot 10^{-4})=4-\\log 5\\approx 4-0.699\\approx 3.3$."],
     },
@@ -112,20 +114,22 @@ export const MORE_LESSONS: readonly ModelLesson[] = [
     mcq: {
       prompt: ["Với thời gian nhân đôi 20 phút, sau 2 giờ số vi khuẩn gấp bao nhiêu lần ban đầu?", "With a 20-minute doubling time, how many times the start is the count after 2 hours?"],
       options: ["6", "12", "32", "64"],
+      hint: ["Đổi hai giờ ra phút rồi chia cho 20. Dùng số lần nhân đôi làm số mũ của 2.", "Convert two hours to minutes and divide by 20. Use this number of doublings as the exponent of 2."],
       answer: 3,
       why: ["2 giờ là 6 lần nhân đôi, nên gấp $2^6=64$ lần.", "Two hours is 6 doublings, so $2^6=64$ times."],
     },
     tf: {
       context: ["Cho $N(t)=100\\cdot 2^{\\frac{t}{20}}$ là số vi khuẩn sau $t$ phút.", "Let $N(t)=100\\cdot 2^{\\frac{t}{20}}$ be the bacteria after $t$ minutes."],
       items: [
-        { text: ["$N(60)=800$.", "$N(60)=800$."], truth: true, why: ["$100\\cdot 2^3=800$.", "$100\\cdot 2^3=800$."] },
         { text: ["Sau 40 phút, số vi khuẩn tăng thêm 200 con.", "After 40 minutes the count has grown by 200."], truth: false, why: ["$N(40)=400$, tức tăng thêm 300 con.", "$N(40)=400$, an increase of 300."] },
+        { text: ["$N(60)=800$.", "$N(60)=800$."], truth: true, why: ["$100\\cdot 2^3=800$.", "$100\\cdot 2^3=800$."] },
         { text: ["Có thể viết $N(t)=100e^{kt}$ với $k=\\dfrac{\\ln 2}{20}\\approx 0{,}0347$.", "We can write $N(t)=100e^{kt}$ with $k=\\dfrac{\\ln 2}{20}\\approx 0.0347$."], truth: true, why: ["$2^{\\frac{t}{20}}=e^{\\frac{t\\ln 2}{20}}$.", "$2^{\\frac{t}{20}}=e^{\\frac{t\\ln 2}{20}}$."] },
         { text: ["Tăng từ 1000 lên 2000 con mất thời gian gấp 10 lần so với tăng từ 100 lên 200 con.", "Going from 1000 to 2000 takes ten times as long as going from 100 to 200."], truth: false, why: ["Mỗi lần nhân đôi đều mất 20 phút, dù đang có bao nhiêu con.", "Every doubling takes 20 minutes, whatever the count."] },
       ],
     },
     short: {
       prompt: ["Sau bao nhiêu phút đĩa có 25 600 vi khuẩn?", "After how many minutes does the dish hold 25,600 bacteria?"],
+      hint: ["Chia 25 600 cho 100 để tìm hệ số tăng. Mỗi lần nhân đôi cần 20 phút.", "Divide 25,600 by 100 to find the growth factor. Each doubling takes 20 minutes."],
       answer: 160,
       why: ["$\\dfrac{25\\,600}{100}=256=2^8$, nên $t=8\\cdot 20=160$ phút.", "$\\dfrac{25\\,600}{100}=256=2^8$, so $t=8\\cdot 20=160$ minutes."],
     },
@@ -167,21 +171,23 @@ export const MORE_LESSONS: readonly ModelLesson[] = [
     ],
     mcq: {
       prompt: ["Mười loa giống nhau, mỗi loa 70 dB, cùng phát thì mức cường độ âm là", "Ten identical speakers at 70 dB each, playing together, give"],
-      options: ["700 dB", "80 dB", "77 dB", "170 dB"],
-      answer: 1,
+      options: ["80 dB", "700 dB", "77 dB", "170 dB"],
+      hint: ["Cộng 10 × log₁₀(số loa) vào mức của một loa.", "Add 10 × log₁₀(number of speakers) to the level of one speaker."],
+      answer: 0,
       why: ["$70+10\\log 10=70+10=80$ dB.", "$70+10\\log 10=70+10=80$ dB."],
     },
     tf: {
       context: ["Cho mức cường độ âm $L=10\\log\\dfrac{I}{I_0}$ (dB).", "Let the sound level be $L=10\\log\\dfrac{I}{I_0}$ (dB)."],
       items: [
         { text: ["Cường độ âm tăng 10 lần thì $L$ tăng 10 dB.", "Ten times the intensity raises $L$ by 10 dB."], truth: true, why: ["$10\\log 10=10$.", "$10\\log 10=10$."] },
-        { text: ["$L=0$ dB nghĩa là không có âm thanh.", "$L=0$ dB means there is no sound."], truth: false, why: ["$L=0$ khi $I=I_0$, tức âm vừa đủ nghe.", "$L=0$ when $I=I_0$, a sound just at the edge of hearing."] },
         { text: ["Âm 90 dB có cường độ gấp 100 lần âm 70 dB.", "A 90 dB sound has 100 times the intensity of a 70 dB sound."], truth: true, why: ["Chênh 20 dB là $10^2$ lần.", "A 20 dB gap is $10^2$ times."] },
+        { text: ["$L=0$ dB nghĩa là không có âm thanh.", "$L=0$ dB means there is no sound."], truth: false, why: ["$L=0$ khi $I=I_0$, tức âm vừa đủ nghe.", "$L=0$ when $I=I_0$, a sound just at the edge of hearing."] },
         { text: ["Hai loa 70 dB cùng phát cho mức 140 dB.", "Two 70 dB speakers together give 140 dB."], truth: false, why: ["Chỉ khoảng 73 dB.", "Only about 73 dB."] },
       ],
     },
     short: {
       prompt: ["Cần bao nhiêu loa giống nhau, mỗi loa 70 dB, để đạt 90 dB?", "How many identical 70 dB speakers are needed to reach 90 dB?"],
+      hint: ["Tính mức tăng 90 − 70 rồi chia cho 10 để tìm log₁₀ của số loa.", "Divide the increase 90 − 70 by 10 to find the base-10 logarithm of the speaker count."],
       answer: 100,
       why: ["$10\\log n=20\\iff n=10^2=100$.", "$10\\log n=20\\iff n=10^2=100$."],
     },
@@ -223,14 +229,15 @@ export const MORE_LESSONS: readonly ModelLesson[] = [
     ],
     mcq: {
       prompt: ["Theo mô hình, cứ lên cao thêm 1000 m thì nhiệt độ", "By the model, each extra 1000 m of height makes the temperature"],
-      options: ["tăng 6,5 °C", "giảm 6,5 °C", "giảm 65 °C", "không đổi"],
+      options: [["tăng 6,5 °C", "rise by 6.5 °C"], ["giảm 6,5 °C", "fall by 6.5 °C"], ["giảm 65 °C", "fall by 65 °C"], ["không đổi", "stay the same"]],
+      hint: ["Đổi 1 000 m thành 1 km rồi xét dấu của hệ số góc.", "Convert 1,000 m to 1 km and check the sign of the slope."],
       answer: 1,
       why: ["1000 m là 1 km, và hệ số góc là $-6{,}5$.", "1000 m is 1 km, and the slope is $-6.5$."],
     },
     tf: {
       context: ["Cho $T(h)=25-6{,}5(h-0{,}3)$ với $h$ là độ cao tính bằng km.", "Let $T(h)=25-6.5(h-0.3)$ with height $h$ in km."],
       items: [
-        { text: ["$T(0{,}3)=25$.", "$T(0.3)=25$."], truth: true, why: ["Thay $h=0{,}3$ thì ngoặc bằng 0.", "At $h=0.3$ the bracket is 0."] },
+        { text: ["$T(0)=25$.", "$T(0)=25$."], truth: false, why: ["Chân núi ở độ cao 0,3 km. Thay $h=0$ ta được $T(0)=26{,}95$ °C.", "The foot is at 0.3 km. Substituting $h=0$ gives $T(0)=26.95$ °C."] },
         { text: ["$T$ là hàm số đồng biến.", "$T$ is an increasing function."], truth: false, why: ["Hệ số góc $-6{,}5<0$ nên hàm nghịch biến.", "The slope $-6.5<0$, so it decreases."] },
         { text: ["Ở độ cao 2 km, nhiệt độ khoảng 14 °C.", "At 2 km it is about 14 °C."], truth: true, why: ["$25-6{,}5\\cdot 1{,}7=13{,}95$.", "$25-6.5\\cdot 1.7=13.95$."] },
         { text: ["Nhiệt độ bằng 0 °C ở độ cao khoảng 5 km.", "It reaches 0 °C at about 5 km."], truth: false, why: ["$h=0{,}3+\\dfrac{25}{6{,}5}\\approx 4{,}1$ km.", "$h=0.3+\\dfrac{25}{6.5}\\approx 4.1$ km."] },
@@ -238,11 +245,12 @@ export const MORE_LESSONS: readonly ModelLesson[] = [
     },
     short: {
       prompt: ["Theo mô hình $T(h)=25-6{,}5(h-0{,}3)$, ở độ cao bao nhiêu mét thì nhiệt độ là 12 °C?", "By $T(h)=25-6.5(h-0.3)$, at what height in metres is it 12 °C?"],
+      hint: ["Chia độ giảm 25 − 12 cho 6,5. Cộng độ cao chân núi rồi đổi từ km sang m.", "Divide the drop 25 − 12 by 6.5. Add the elevation at the foot, then convert km to metres."],
       answer: 2300,
       why: ["$6{,}5(h-0{,}3)=13\\iff h-0{,}3=2\\iff h=2{,}3$ km $=2300$ m.", "$6.5(h-0.3)=13\\iff h-0.3=2\\iff h=2.3$ km $=2300$ m."],
     },
     links: [
-      { href: "/kien-thuc/8/pt-ham", label: ["Lớp 8: Hàm số bậc nhất", "Grade 8: Linear functions"] },
+      { href: "/kien-thuc/8/ham-bac-nhat", label: ["Lớp 8: Hàm số bậc nhất", "Grade 8: Linear functions"] },
     ],
   },
   {
@@ -277,8 +285,9 @@ export const MORE_LESSONS: readonly ModelLesson[] = [
       "The rule only holds for a random sample. Asking only classmates, or whoever answers online, biases the sample, and no number of extra people fixes that.",
     ],
     mcq: {
-      prompt: ["Muốn sai số giảm từ 5% xuống 2,5% thì cỡ mẫu phải", "To cut the margin from 5% to 2.5%, the sample must grow"],
-      options: ["gấp đôi", "gấp ba", "gấp bốn", "gấp tám"],
+      prompt: ["Muốn sai số giảm từ 5% xuống 2,5% thì cỡ mẫu phải", "To cut the margin from 5% to 2.5%, the sample size must"],
+      options: [["gấp đôi", "double"], ["gấp ba", "triple"], ["gấp bốn", "quadruple"], ["gấp tám", "increase eightfold"]],
+      hint: ["Sai số tỉ lệ nghịch với căn bậc hai của cỡ mẫu. Muốn căn bậc hai tăng gấp đôi thì cỡ mẫu tăng bao nhiêu lần?", "The margin varies inversely with the square root of the sample size. What factor doubles that square root?"],
       answer: 2,
       why: ["$\\dfrac{1}{\\sqrt{4n}}=\\dfrac{1}{2}\\cdot\\dfrac{1}{\\sqrt{n}}$.", "$\\dfrac{1}{\\sqrt{4n}}=\\dfrac{1}{2}\\cdot\\dfrac{1}{\\sqrt{n}}$."],
     },
@@ -287,18 +296,19 @@ export const MORE_LESSONS: readonly ModelLesson[] = [
       items: [
         { text: ["Với $n=100$ thì $E\\approx 10\\%$.", "With $n=100$, $E\\approx 10\\%$."], truth: true, why: ["$\\dfrac{1}{\\sqrt{100}}=0{,}1$.", "$\\dfrac{1}{\\sqrt{100}}=0.1$."] },
         { text: ["Tăng cỡ mẫu thì sai số tăng.", "A larger sample gives a larger margin."], truth: false, why: ["$\\dfrac{1}{\\sqrt{n}}$ giảm khi $n$ tăng.", "$\\dfrac{1}{\\sqrt{n}}$ falls as $n$ grows."] },
-        { text: ["Khảo sát 2500 người cho sai số khoảng 2%.", "Asking 2500 people gives a margin near 2%."], truth: true, why: ["$\\dfrac{1}{\\sqrt{2500}}=\\dfrac{1}{50}$.", "$\\dfrac{1}{\\sqrt{2500}}=\\dfrac{1}{50}$."] },
         { text: ["Cỡ mẫu đủ lớn luôn sửa được mẫu chọn lệch.", "A big enough sample always fixes a biased one."], truth: false, why: ["Sai số này chỉ đo độ dao động ngẫu nhiên, không đo độ lệch khi chọn mẫu.", "This margin only measures random wobble, not bias in how people were picked."] },
+        { text: ["Khảo sát 2500 người cho sai số khoảng 2%.", "Asking 2500 people gives a margin near 2%."], truth: true, why: ["$\\dfrac{1}{\\sqrt{2500}}=\\dfrac{1}{50}$.", "$\\dfrac{1}{\\sqrt{2500}}=\\dfrac{1}{50}$."] },
       ],
     },
     short: {
       prompt: ["Cần hỏi ít nhất bao nhiêu người để sai số không quá 4%?", "What is the smallest sample with a margin of at most 4%?"],
+      hint: ["Đổi 4% thành 0,04 rồi giải bất phương trình 1/√n ≤ 0,04.", "Write 4% as 0.04, then solve 1/√n ≤ 0.04."],
       answer: 625,
       why: ["$\\dfrac{1}{\\sqrt{n}}\\le 0{,}04\\iff\\sqrt{n}\\ge 25\\iff n\\ge 625$.", "$\\dfrac{1}{\\sqrt{n}}\\le 0.04\\iff\\sqrt{n}\\ge 25\\iff n\\ge 625$."],
     },
     links: [
-      { href: "/kien-thuc/10/thong-ke", label: ["Lớp 10: Thống kê", "Grade 10: Statistics"] },
-      { href: "/kien-thuc/10/xs", label: ["Lớp 10: Xác suất", "Grade 10: Probability"] },
+      { href: "/kien-thuc/10/so-trung-binh", label: ["Lớp 10: Số trung bình của mẫu số liệu", "Grade 10: Sample mean"] },
+      { href: "/kien-thuc/10/liet-ke", label: ["Lớp 10: Xác suất cổ điển bằng liệt kê", "Grade 10: Probability by enumeration"] },
     ],
   },
 ];

@@ -2,6 +2,7 @@ import { fireEvent, screen } from "@testing-library/react";
 import { expect, test } from "vitest";
 import { setLang } from "../lib/store.ts";
 import { renderAt } from "../test/render.tsx";
+import { sciences } from "./catalog.ts";
 import { ScienceDesk } from "./ScienceDesk.tsx";
 import { ScienceStudy } from "./ScienceStudy.tsx";
 
@@ -108,4 +109,22 @@ test.each(["vi", "en"] as const)("economics shows expanded concepts and extra dr
     fireEvent.click(solutionButtons[solutionButtons.length - 1]!);
     expect(screen.getByText(vi ? "Đáp số:" : "Answer:").parentElement).toHaveTextContent(lastAnswers[i]!);
   });
+});
+
+test("the grouped science index lists each area once and all shortcuts have targets", () => {
+  setLang("vi");
+  const { container } = renderAt("/khoa-hoc", <ScienceDesk path="/khoa-hoc" />);
+  const paths = Array.from(container.querySelectorAll(".science-list a"), a => a.getAttribute("href"));
+  expect(paths.sort()).toEqual(sciences.map(s => "/khoa-hoc/" + s.id).sort());
+  const links = screen.getByRole("navigation", { name: "Nhóm chủ đề" }).querySelectorAll("a");
+  expect(links).toHaveLength(5);
+  for (const link of links) expect(document.getElementById(link.hash.slice(1))).toHaveTextContent(link.textContent!);
+});
+
+test("the chemistry shortcuts lead to the level tabs, models, exercises and project", () => {
+  setLang("vi");
+  renderAt("/khoa-hoc/hoa", <ScienceDesk path="/khoa-hoc/hoa" />);
+  const links = screen.getByRole("navigation", { name: "Trong chủ đề này" }).querySelectorAll("a");
+  expect(links).toHaveLength(4);
+  for (const link of links) expect(document.getElementById(link.hash.slice(1))).not.toBeNull();
 });

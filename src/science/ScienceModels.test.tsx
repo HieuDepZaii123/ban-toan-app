@@ -1,7 +1,9 @@
+import { findLesson } from "../content/grades/lessons.ts";
+import { loadGradeBook } from "../content/grades/load.ts";
 import { fireEvent, screen, within } from "@testing-library/react";
 import { expect, test } from "vitest";
 import { renderAt } from "../test/render.tsx";
-import { MODEL_LESSONS } from "./scienceModels.ts";
+import { flight, MODEL_LESSONS } from "./scienceModels.ts";
 import { ScienceModels } from "./ScienceModels.tsx";
 
 test("every model lesson follows the template and its answers match the model", () => {
@@ -56,4 +58,63 @@ test("the chemistry lesson renders fractions with KaTeX and checks all three exa
 test("an area with no model lessons renders nothing", () => {
   const { container } = renderAt("/khoa-hoc/python", <ScienceModels area="python" lang="en" />);
   expect(container).toBeEmptyDOMElement();
+});
+
+test("a fixed true/false pattern cannot solve the ten model lessons", () => {
+  const positions = [0, 1, 2, 3];
+  const hits = positions.map(i => MODEL_LESSONS.filter(l => l.tf.items[i]!.truth).length);
+  const best = hits.reduce((sum, n) => sum + Math.max(n, MODEL_LESSONS.length - n), 0);
+  expect(best).toBeLessThanOrEqual(0.6 * MODEL_LESSONS.length * 4);
+  for (const i of positions) expect(MODEL_LESSONS.some(l => l.mcq.answer === i)).toBe(true);
+});
+
+test("links back to grade lessons use real lesson IDs", async () => {
+  for (const { links } of MODEL_LESSONS) {
+    for (const { href } of links) {
+      if (!href.startsWith("/kien-thuc/")) continue;
+      const [, , grade, id] = href.split("/");
+      const book = await loadGradeBook(Number(grade));
+      expect(book && findLesson(book, id!), href).toBeTruthy();
+    }
+  }
+});
+
+test.each([
+  ["doi-song", 18, "−0,5", "−10"],
+  ["sinh-hoc", 2.5, "390,6", "400"],
+] as const)("the chart follows the marker beyond the default scale for %s", (area, value, metric, tick) => {
+  const { container } = renderAt("/khoa-hoc/" + area, <ScienceModels area={area} lang="vi" />);
+  const card = container.querySelectorAll(".model-lesson")[area === "doi-song" ? 0 : 1]!;
+  fireEvent.change(card.querySelector("input[type=range]")!, { target: { value } });
+  expect(card.querySelector(".model-metrics")).toHaveTextContent(metric);
+  const chart = card.querySelector(".model-chart")!;
+  expect(chart.querySelector(".dot")).not.toBeNull();
+  expect(chart).toHaveTextContent(tick);
+});
+
+test("English options and hints match the language of the exercise", () => {
+  const { container } = renderAt("/en/khoa-hoc/thong-ke", <ScienceModels area="thong-ke" lang="en" />);
+  const exam = within(container.querySelector<HTMLElement>(".model-exam")!);
+  fireEvent.click(exam.getByRole("button", { name: /double/i }));
+  expect(exam.getByRole("status")).toHaveTextContent(/square root/i);
+  fireEvent.click(exam.getByRole("button", { name: /quadruple/i }));
+  expect(exam.getByRole("status")).toHaveTextContent(/^Correct/);
+  fireEvent.change(exam.getByLabelText("Your answer"), { target: { value: "25" } });
+  fireEvent.click(exam.getAllByRole("button", { name: "Check" })[1]!);
+  expect(exam.getAllByRole("status")[1]).toHaveTextContent(/0\.04/);
+});
+
+test("3D launches agree with the 2D chart at every angle and stop at landing", () => {
+  const model = MODEL_LESSONS.find(lesson => lesson.id === "nem-xien")!;
+  for (let angle = 15; angle <= 75; angle += 5) {
+    const trajectory = flight(angle);
+    const other = flight(90 - angle);
+    const peak = trajectory.at(trajectory.duration / 2);
+    expect(trajectory.distance).toBeCloseTo(other.distance, 9);
+    expect(peak.y).toBeCloseTo(model.metrics(angle)[1]!.value, 9);
+    expect(peak.y).toBeCloseTo(model.curve(peak.x, angle), 9);
+    expect(trajectory.at(10).y).toBe(0);
+    expect(trajectory.at(10).x).toBeCloseTo(trajectory.distance, 9);
+    if (angle < 45) expect(trajectory.duration).toBeLessThan(other.duration);
+  }
 });

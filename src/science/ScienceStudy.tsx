@@ -91,7 +91,18 @@ export function ScienceStudy({ id }: { id: ScienceId }) {
   const lesson = scienceLessons[id];
   const editions = id === "vat-ly" || id === "hoa" || id === "sinh-hoc" || id === "kinh-te" || id === "tai-chinh" || id === "ke-toan" || id === "thong-ke" ? scienceFoundations[id] : null;
   const foundation = editions?.[lang];
-  const [layer, setLayer] = useState<(typeof LAYERS)[number][0]>("basic");
+  type Level = (typeof LAYERS)[number][0];
+  const levelKey = "ban-toan:science:level:" + id;
+  const [layer, selectLayer] = useState<Level>(() => {
+    try {
+      const saved = localStorage.getItem(levelKey);
+      return LAYERS.find(([key]) => key === saved)?.[0] ?? "basic";
+    } catch { return "basic"; }
+  });
+  function setLayer(next: Level) {
+    selectLayer(next);
+    try { localStorage.setItem(levelKey, next); } catch { /* Continue in memory. */ }
+  }
   const levelId = useId();
   const reading = useReading("science");
   const intro = <Everyday id={id} reading={reading} />;
@@ -135,7 +146,7 @@ export function ScienceStudy({ id }: { id: ScienceId }) {
         <PhysicsConceptsLab lang={lang} />
         <PricePhysicsBridge lang={lang} />
       </Lab>}
-      <div className="read-switch" role="tablist" aria-label={uiText(reading.language, "Mức bài", "Lesson level")}>
+      <div id="muc-bai" className="read-switch topic-anchor" role="tablist" aria-label={uiText(reading.language, "Mức bài", "Lesson level")}>
         {LAYERS.map(([key, label, labelEn], i) => (
           <button key={key} type="button" role="tab" aria-selected={layer === key}
             id={levelId + key} aria-controls={levelId + "panel"} tabIndex={layer === key ? 0 : -1}
@@ -245,9 +256,11 @@ function LayerBody({ layer, lang, language }: { language: ReturnType<typeof useR
       )}
       {bits.map((bit) => <p key={bit}><MathText text={bit} /></p>)}
       {layer.code ? <CodeTrace code={layer.code} lang={lang} /> : null}
-      {drills.map((drill, i) => (
-        <Exercise key={drill.q} drill={drill} lang={lang} number={drills.length > 1 ? i + 1 : undefined} />
-      ))}
+      <div id="bai-luyen" className="topic-anchor" tabIndex={-1}>
+        {drills.map((drill, i) => (
+          <Exercise key={drill.q} drill={drill} lang={lang} number={drills.length > 1 ? i + 1 : undefined} />
+        ))}
+      </div>
     </>
   );
 }

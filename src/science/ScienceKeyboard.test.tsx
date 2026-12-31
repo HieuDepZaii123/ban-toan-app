@@ -32,3 +32,15 @@ test("a standalone exercise can hide its answer again", () => {
   expect(button).toHaveAttribute("aria-expanded", "false");
   expect(screen.queryByText("Answer:")).toBeNull();
 });
+
+test("changing level survives reload and stays local to the selected area", () => {
+  setLang("vi");
+  const first = renderAt("/khoa-hoc/hoa", <ScienceStudy id="hoa" />);
+  fireEvent.click(screen.getByRole("tab", { name: "Nâng cao" }));
+  first.unmount();
+  const again = renderAt("/khoa-hoc/hoa", <ScienceStudy id="hoa" />);
+  expect(screen.getByRole("tab", { name: "Nâng cao" })).toHaveAttribute("aria-selected", "true");
+  again.unmount();
+  renderAt("/khoa-hoc/du-lieu", <ScienceStudy id="du-lieu" />);
+  expect(screen.getByRole("tab", { name: "Cơ bản" })).toHaveAttribute("aria-selected", "true");
+});

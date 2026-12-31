@@ -9,6 +9,8 @@ import { MORE_LESSONS } from "./scienceModelsMore.ts";
  */
 export type Pair = readonly [vi: string, en: string];
 
+type Choice = string | Pair;
+
 export type ModelLesson = {
   id: string;
   area: ScienceId;
@@ -24,9 +26,9 @@ export type ModelLesson = {
   metrics: (s: number) => readonly { label: Pair; value: number; digits?: number; unit?: Pair }[];
   steps: readonly { claim: Pair; why: Pair }[];
   limit: Pair;
-  mcq: { prompt: Pair; options: readonly [string, string, string, string]; answer: 0 | 1 | 2 | 3; why: Pair };
+  mcq: { prompt: Pair; options: readonly [Choice, Choice, Choice, Choice]; hint: Pair; answer: 0 | 1 | 2 | 3; why: Pair };
   tf: { context: Pair; items: readonly { text: Pair; truth: boolean; why: Pair }[] };
-  short: { prompt: Pair; answer: number; why: Pair };
+  short: { prompt: Pair; hint: Pair; answer: number; why: Pair };
   links: readonly { href: string; label: Pair }[];
 };
 
@@ -48,6 +50,20 @@ const height = (x: number, angle: number) => {
 };
 const range = (angle: number) => (V * V * Math.sin(2 * rad(angle))) / G;
 const peak = (angle: number) => (V * V * Math.sin(rad(angle)) ** 2) / (2 * G);
+
+/** Motion in seconds with equal launch and landing heights. Stop at the ground. */
+export function flight(angle: number) {
+  const vx = V * Math.cos(rad(angle));
+  const vy = V * Math.sin(rad(angle));
+  const duration = 2 * vy / G;
+  return {
+    duration, distance: range(angle),
+    at(seconds: number) {
+      const t = Math.min(duration, Math.max(0, seconds));
+      return { x: vx * t, y: G * t * (duration - t) / 2 };
+    },
+  };
+}
 
 const BASE_LESSONS: readonly ModelLesson[] = [
   {
@@ -83,7 +99,8 @@ const BASE_LESSONS: readonly ModelLesson[] = [
     ],
     mcq: {
       prompt: ["Sau 11 460 năm, lượng C-14 còn lại bao nhiêu phần trăm so với ban đầu?", "After 11,460 years, what percentage of the carbon-14 is left?"],
-      options: ["50%", "25%", "12,5%", "75%"],
+      options: ["50%", "25%", ["12,5%", "12.5%"], "75%"],
+      hint: ["Chia 11 460 cho 5 730. Sau mỗi chu kì, lượng còn lại giảm một nửa.", "Divide 11,460 by 5,730. Halve the amount for each half-life."],
       answer: 1,
       why: ["11 460 năm là hai chu kì bán rã, nên còn $\\frac{1}{2}\\cdot\\frac{1}{2}=\\frac{1}{4}$.", "11,460 years is two half-lives, so $\\frac{1}{2}\\cdot\\frac{1}{2}=\\frac{1}{4}$ is left."],
     },
@@ -98,6 +115,7 @@ const BASE_LESSONS: readonly ModelLesson[] = [
     },
     short: {
       prompt: ["Một mẫu xương còn 40% lượng C-14. Tuổi của mẫu là bao nhiêu năm, làm tròn đến hàng trăm?", "A bone keeps 40% of its carbon-14. How old is it in years, to the nearest hundred?"],
+      hint: ["Đổi 40% thành 0,4. Tính 5 730 × log₂(1/0,4) rồi làm tròn đến hàng trăm.", "Write 40% as 0.4. Evaluate 5,730 × log₂(1/0.4), then round to the nearest hundred."],
       answer: 7600,
       why: ["$t=5730\\cdot\\log_2 2{,}5\\approx 7575\\approx 7600$.", "$t=5730\\cdot\\log_2 2.5\\approx 7575\\approx 7600$."],
     },
@@ -139,21 +157,23 @@ const BASE_LESSONS: readonly ModelLesson[] = [
     ],
     mcq: {
       prompt: ["Với $P(t)=\\dfrac{1000}{1+19e^{-0{,}5t}}$, số cá ban đầu là", "For $P(t)=\\dfrac{1000}{1+19e^{-0.5t}}$, the starting number of fish is"],
-      options: ["19", "50", "500", "1000"],
-      answer: 1,
+      options: ["50", "19", "500", "1000"],
+      hint: ["Thay t = 0 vào mẫu số. Nhớ rằng e⁰ = 1.", "Substitute t = 0 in the denominator. Remember that e⁰ = 1."],
+      answer: 0,
       why: ["$P(0)=\\dfrac{1000}{1+19}=50$.", "$P(0)=\\dfrac{1000}{1+19}=50$."],
     },
     tf: {
       context: ["Cho $P(t)=\\dfrac{1000}{1+19e^{-0{,}5t}}$ với $t\\ge 0$ tính bằng năm.", "Let $P(t)=\\dfrac{1000}{1+19e^{-0.5t}}$ for $t\\ge 0$ in years."],
       items: [
-        { text: ["$P(t)<1000$ với mọi $t\\ge 0$.", "$P(t)<1000$ for every $t\\ge 0$."], truth: true, why: ["Mẫu số luôn lớn hơn 1.", "The denominator is always greater than 1."] },
         { text: ["$P(t)$ nghịch biến trên $[0;+\\infty)$.", "$P(t)$ decreases on $[0,+\\infty)$."], truth: false, why: ["$e^{-0{,}5t}$ giảm nên mẫu số giảm và $P$ tăng.", "$e^{-0.5t}$ falls, so the denominator falls and $P$ rises."] },
-        { text: ["Quần thể đạt 500 con khi $t=2\\ln 19\\approx 5{,}9$.", "The population reaches 500 when $t=2\\ln 19\\approx 5.9$."], truth: true, why: ["$t=\\dfrac{\\ln 19}{0{,}5}=2\\ln 19$.", "$t=\\dfrac{\\ln 19}{0.5}=2\\ln 19$."] },
+        { text: ["$P(t)<1000$ với mọi $t\\ge 0$.", "$P(t)<1000$ for every $t\\ge 0$."], truth: true, why: ["Mẫu số luôn lớn hơn 1.", "The denominator is always greater than 1."] },
         { text: ["Số cá tăng nhanh nhất khi gần đạt 1000 con.", "The fish grow fastest when close to 1000."], truth: false, why: ["Tăng nhanh nhất khi $P=\\dfrac{K}{2}=500$.", "Growth is fastest at $P=\\dfrac{K}{2}=500$."] },
+        { text: ["Quần thể đạt 500 con khi $t=2\\ln 19\\approx 5{,}9$.", "The population reaches 500 when $t=2\\ln 19\\approx 5.9$."], truth: true, why: ["$t=\\dfrac{\\ln 19}{0{,}5}=2\\ln 19$.", "$t=\\dfrac{\\ln 19}{0.5}=2\\ln 19$."] },
       ],
     },
     short: {
       prompt: ["Tính $P(4)$, làm tròn đến hàng đơn vị.", "Find $P(4)$ to the nearest whole fish."],
+      hint: ["Thay t = 4 để số mũ bằng −2. Tính cả mẫu số trước khi chia.", "Set t = 4 so the exponent is −2. Evaluate the whole denominator before dividing."],
       answer: 280,
       why: ["$P(4)=\\dfrac{1000}{1+19e^{-2}}\\approx\\dfrac{1000}{3{,}571}\\approx 280$.", "$P(4)=\\dfrac{1000}{1+19e^{-2}}\\approx\\dfrac{1000}{3.571}\\approx 280$."],
     },
@@ -196,20 +216,22 @@ const BASE_LESSONS: readonly ModelLesson[] = [
     mcq: {
       prompt: ["Với $I_0=10$ và $R=2$, số ca mới ở thế hệ thứ 3 là", "With $I_0=10$ and $R=2$, the new cases in generation 3 number"],
       options: ["30", "60", "80", "160"],
+      hint: ["Bắt đầu từ thế hệ 0 với 10 ca. Nhân đôi ba lần để tìm số ca mới.", "Start with 10 cases in generation 0. Double three times to count new cases."],
       answer: 2,
       why: ["$10\\cdot 2^3=80$.", "$10\\cdot 2^3=80$."],
     },
     tf: {
       context: ["Số ca mới ở thế hệ $n$ là $I_n=10\\cdot R^n$.", "New cases in generation $n$ are $I_n=10\\cdot R^n$."],
       items: [
+        { text: ["Với $R=1{,}5$, thế hệ thứ 4 có ít hơn 50 ca mới.", "With $R=1.5$, generation 4 has fewer than 50 new cases."], truth: false, why: ["$10\\cdot 1{,}5^4\\approx 50{,}6$.", "$10\\cdot 1.5^4\\approx 50.6$."] },
         { text: ["Với $R=1$, mỗi thế hệ có cùng số ca mới.", "With $R=1$, every generation has the same number of new cases."], truth: true, why: ["$1^n=1$.", "$1^n=1$."] },
         { text: ["Với $R=0{,}8$, dãy $I_n$ là cấp số nhân có công bội $0{,}8$.", "With $R=0.8$, $I_n$ is a geometric sequence with ratio $0.8$."], truth: true, why: ["$I_{n+1}=0{,}8\\cdot I_n$.", "$I_{n+1}=0.8\\cdot I_n$."] },
         { text: ["Với $R=0{,}5$, tổng số ca qua mọi thế hệ là 20.", "With $R=0.5$, all generations together have 20 cases."], truth: true, why: ["$\\dfrac{10}{1-0{,}5}=20$.", "$\\dfrac{10}{1-0.5}=20$."] },
-        { text: ["Với $R=1{,}5$, thế hệ thứ 4 có ít hơn 50 ca mới.", "With $R=1.5$, generation 4 has fewer than 50 new cases."], truth: false, why: ["$10\\cdot 1{,}5^4\\approx 50{,}6$.", "$10\\cdot 1.5^4\\approx 50.6$."] },
       ],
     },
     short: {
       prompt: ["Với $R=1{,}2$, thế hệ $n$ nhỏ nhất có ít nhất 50 ca mới là bao nhiêu?", "With $R=1.2$, what is the smallest generation $n$ with at least 50 new cases?"],
+      hint: ["Tìm số nguyên nhỏ nhất sao cho 1,2ⁿ ≥ 5. Kiểm tra cả thế hệ liền trước.", "Find the least integer with 1.2ⁿ ≥ 5. Check the previous generation too."],
       answer: 9,
       why: ["$1{,}2^n\\ge 5\\iff n\\ge\\dfrac{\\ln 5}{\\ln 1{,}2}\\approx 8{,}83$, nên $n=9$.", "$1.2^n\\ge 5\\iff n\\ge\\dfrac{\\ln 5}{\\ln 1.2}\\approx 8.83$, so $n=9$."],
     },
@@ -252,20 +274,22 @@ const BASE_LESSONS: readonly ModelLesson[] = [
     mcq: {
       prompt: ["Trận động đất 7,0 độ giải phóng năng lượng gấp bao nhiêu lần trận 5,0 độ?", "How many times the energy of a magnitude 5.0 quake does a 7.0 release?"],
       options: ["2", "20", "100", "1000"],
+      hint: ["Lấy chênh lệch độ lớn nhân với 1,5 rồi dùng kết quả làm số mũ của 10.", "Multiply the magnitude difference by 1.5 and use that as the exponent of 10."],
       answer: 3,
       why: ["$10^{1{,}5\\cdot 2}=10^3$.", "$10^{1.5\\cdot 2}=10^3$."],
     },
     tf: {
       context: ["Dùng $\\dfrac{A_2}{A_1}=10^{\\Delta M}$ và $\\dfrac{E_2}{E_1}=10^{1{,}5\\Delta M}$.", "Use $\\dfrac{A_2}{A_1}=10^{\\Delta M}$ and $\\dfrac{E_2}{E_1}=10^{1.5\\Delta M}$."],
       items: [
-        { text: ["Tăng 1 độ thì biên độ gấp 10 lần.", "One unit up multiplies the amplitude by 10."], truth: true, why: ["$10^1=10$.", "$10^1=10$."] },
         { text: ["Tăng 1 độ thì năng lượng gấp 10 lần.", "One unit up multiplies the energy by 10."], truth: false, why: ["$10^{1{,}5}\\approx 31{,}6$.", "$10^{1.5}\\approx 31.6$."] },
-        { text: ["Tăng 2 độ thì năng lượng gấp 1000 lần.", "Two units up multiply the energy by 1000."], truth: true, why: ["$10^{3}=1000$.", "$10^{3}=1000$."] },
         { text: ["Trận 6,0 độ có năng lượng gấp đôi trận 3,0 độ.", "A 6.0 quake has twice the energy of a 3.0."], truth: false, why: ["$10^{4{,}5}\\approx 31\\,623$ lần.", "$10^{4.5}\\approx 31\\,623$ times."] },
+        { text: ["Tăng 1 độ thì biên độ gấp 10 lần.", "One unit up multiplies the amplitude by 10."], truth: true, why: ["$10^1=10$.", "$10^1=10$."] },
+        { text: ["Tăng 2 độ thì năng lượng gấp 1000 lần.", "Two units up multiply the energy by 1000."], truth: true, why: ["$10^{3}=1000$.", "$10^{3}=1000$."] },
       ],
     },
     short: {
       prompt: ["Tăng 0,4 độ thì năng lượng gấp bao nhiêu lần? Làm tròn đến hàng đơn vị.", "How many times the energy does 0.4 units up give? Round to a whole number."],
+      hint: ["Tính 10 mũ (1,5 × 0,4) trước khi làm tròn.", "Raise 10 to the power (1.5 × 0.4) before rounding."],
       answer: 4,
       why: ["$10^{1{,}5\\cdot 0{,}4}=10^{0{,}6}\\approx 3{,}98$.", "$10^{1.5\\cdot 0.4}=10^{0.6}\\approx 3.98$."],
     },
@@ -308,6 +332,7 @@ const BASE_LESSONS: readonly ModelLesson[] = [
     mcq: {
       prompt: ["Với $v=20$ m/s và $g=10$ m/s², góc nào cho tầm xa lớn nhất?", "With $v=20$ m/s and $g=10$ m/s², which angle gives the longest range?"],
       options: ["$30^\\circ$", "$45^\\circ$", "$60^\\circ$", "$75^\\circ$"],
+      hint: ["Tìm góc α để sin(2α) đạt giá trị lớn nhất.", "Find the angle α that maximizes sin(2α)."],
       answer: 1,
       why: ["$\\sin 2\\alpha$ đạt 1 khi $\\alpha=45^\\circ$.", "$\\sin 2\\alpha$ reaches 1 at $\\alpha=45^\\circ$."],
     },
@@ -316,12 +341,13 @@ const BASE_LESSONS: readonly ModelLesson[] = [
       items: [
         { text: ["Quỹ đạo là một phần của parabol.", "The path is part of a parabola."], truth: true, why: ["$y$ là hàm bậc hai của $x$.", "$y$ is a quadratic function of $x$."] },
         { text: ["Góc $30^\\circ$ và $60^\\circ$ cho cùng tầm xa.", "Angles of $30^\\circ$ and $60^\\circ$ give the same range."], truth: true, why: ["$\\sin 60^\\circ=\\sin 120^\\circ$.", "$\\sin 60^\\circ=\\sin 120^\\circ$."] },
-        { text: ["Với $\\alpha=45^\\circ$, tầm xa là 40 m.", "At $\\alpha=45^\\circ$, the range is 40 m."], truth: true, why: ["$40\\sin 90^\\circ=40$.", "$40\\sin 90^\\circ=40$."] },
         { text: ["Tăng góc ném thì tầm xa luôn tăng.", "A steeper angle always gives a longer range."], truth: false, why: ["Qua $45^\\circ$ thì tầm xa giảm.", "Beyond $45^\\circ$ the range falls."] },
+        { text: ["Với $\\alpha=45^\\circ$, tầm xa là 40 m.", "At $\\alpha=45^\\circ$, the range is 40 m."], truth: true, why: ["$40\\sin 90^\\circ=40$.", "$40\\sin 90^\\circ=40$."] },
       ],
     },
     short: {
       prompt: ["Với $\\alpha=30^\\circ$, độ cao lớn nhất của bóng là bao nhiêu mét?", "At $\\alpha=30^\\circ$, what is the ball's greatest height in metres?"],
+      hint: ["Tính vận tốc thẳng đứng ban đầu 20 × sin(30°). Bình phương giá trị đó rồi chia cho 2g.", "Find the initial vertical speed 20 × sin(30°). Square it and divide by 2g."],
       answer: 5,
       why: ["$H=\\dfrac{400\\cdot\\frac{1}{4}}{20}=5$.", "$H=\\dfrac{400\\cdot\\frac{1}{4}}{20}=5$."],
     },

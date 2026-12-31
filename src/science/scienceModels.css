@@ -40,3 +40,9 @@
 .model-q .fb.bad { color: var(--clay); }
 .model-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .model-links a { color: var(--accent); font-weight: 600; }
+
+.flight-toggle { border-block: 1px solid var(--line); margin: 12px 0; }
+.flight-toggle > summary { color: var(--accent); font-weight: 600; padding: 13px 0; cursor: pointer; }
+.flight-compare { max-width: 40rem; margin: auto; }
+.flight-compare .flight-label { font-size: 18px; fill: var(--ink); font-weight: 600; }
+.flight-compare .slider { margin: 12px 0; }

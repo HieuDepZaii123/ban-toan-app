@@ -460,7 +460,8 @@ export function ScienceFieldwork({ id }: { id: ScienceId }) {
           <h2 className="fieldwork-heading">
             <button
               type="button"
-              className="fieldwork-disclosure"
+              id="du-an"
+              className="fieldwork-disclosure topic-anchor"
               aria-expanded={openSection === "project"}
               aria-controls={`fw-project-${uid}`}
               onClick={() => toggleSection("project")}

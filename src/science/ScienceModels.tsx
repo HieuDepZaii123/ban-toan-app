@@ -1,5 +1,5 @@
 import katex from "katex";
-import { useMemo, useState } from "react";
+import { lazy, Suspense, useMemo, useState } from "react";
 import { fmt } from "../lib/format.ts";
 import { A } from "../lib/route.tsx";
 import { MathText } from "../ui/MathText.tsx";
@@ -7,6 +7,8 @@ import { Slider } from "../ui/Slider.tsx";
 import type { ScienceId } from "./catalog.ts";
 import { modelLessonsFor, type ModelLesson, type Pair } from "./scienceModels.ts";
 import "./scienceModels.css";
+
+const ProjectileComparison = lazy(() => import("./ProjectileComparison.tsx"));
 
 type Lang = "vi" | "en";
 const pick = (pair: Pair, lang: Lang) => (lang === "en" ? pair[1] : pair[0]);
@@ -21,7 +23,7 @@ export function ScienceModels({ area, lang }: { area: ScienceId; lang: Lang }) {
   if (lessons.length === 0) return null;
   return (
     <section className="science-models" aria-labelledby={`science-models-${area}`}>
-      <h2 id={`science-models-${area}`}>{lang === "en" ? "Maths models with simulations" : "Mô hình toán có mô phỏng"}</h2>
+      <h2 id={`science-models-${area}`} className="topic-anchor" tabIndex={-1}>{lang === "en" ? "Maths models with simulations" : "Mô hình toán có mô phỏng"}</h2>
       <p>{lang === "en"
         ? "Each lesson starts from a real question, builds the model, lets you move it, then ends with three questions in the graduation-exam format."
         : "Mỗi bài bắt đầu từ một câu hỏi có thật, dựng mô hình, cho bạn thử bằng thanh trượt, rồi kết thúc bằng ba câu theo cấu trúc đề thi tốt nghiệp."}</p>
@@ -31,6 +33,7 @@ export function ScienceModels({ area, lang }: { area: ScienceId; lang: Lang }) {
 }
 
 function Lesson({ lesson, lang, open }: { lesson: ModelLesson; lang: Lang; open: boolean }) {
+  const [compare, setCompare] = useState(false);
   const [value, setValue] = useState(lesson.slider.initial);
   const model = useMemo(() => katex.renderToString(lesson.model, { displayMode: true, throwOnError: false, output: "htmlAndMathml" }), [lesson.model]);
   return (
@@ -55,6 +58,14 @@ function Lesson({ lesson, lang, open }: { lesson: ModelLesson; lang: Lang; open:
           </dl>
         </div>
       </div>
+      {lesson.id === "nem-xien" && (
+        <details className="flight-toggle" onToggle={event => setCompare(event.currentTarget.open)}>
+          <summary>{lang === "en" ? "3D experiment · Compare two launches" : "Thí nghiệm 3D · So sánh hai góc ném"}</summary>
+          {compare && <Suspense fallback={<p role="status">{lang === "en" ? "Loading…" : "Đang tải…"}</p>}>
+            <ProjectileComparison key={value} angle={value} lang={lang} />
+          </Suspense>}
+        </details>
+      )}
       <h3>{lang === "en" ? "The model" : "Mô hình toán"}</h3>
       <div className="model-formula" dangerouslySetInnerHTML={{ __html: model }} />
       <p><MathText text={pick(lesson.modelNote, lang)} /></p>
@@ -80,23 +91,31 @@ function Lesson({ lesson, lang, open }: { lesson: ModelLesson; lang: Lang; open:
 const W = 400, H = 240, L = 48, R = 14, T = 12, B = 34;
 
 function ModelChart({ lesson, value, lang }: { lesson: ModelLesson; value: number; lang: Lang }) {
-  const { xMax, yMax, xTicks, yTicks } = lesson.chart;
+  const { xMax, xTicks, yTicks: ticks, yMax: top } = lesson.chart;
+  const mark = lesson.marker(value);
+  // Extend the scale in whole tick intervals so the selected point stays on the plot.
+  const selected = mark && Number.isFinite(mark[1]) ? mark[1] : 0;
+  const step = ticks[1]! - ticks[0]!;
+  const yMin = selected < 0 ? Math.floor(selected / step) * step : 0;
+  const scale = Math.max(1, Math.ceil(selected / top));
+  const yMax = top * scale;
+  const yTicks = ticks.map(tick => tick * scale);
+  if (yMin < 0) yTicks.unshift(yMin);
   const x = (u: number) => L + ((W - L - R) * u) / xMax;
-  const y = (v: number) => T + (H - T - B) * (1 - v / yMax);
+  const y = (v: number) => T + (H - T - B) * ((yMax - v) / (yMax - yMin));
   let d = "";
   let pen = false;
   for (let i = 0; i <= 240; i++) {
     const u = (xMax * i) / 240;
     const v = lesson.curve(u, value);
-    if (!Number.isFinite(v) || v < -1e-9 || v > yMax) {
+    if (!Number.isFinite(v) || v < yMin - 1e-9 || v > yMax) {
       pen = false;
       continue;
     }
     d += `${pen ? "L" : "M"}${x(u).toFixed(1)} ${y(v).toFixed(1)}`;
     pen = true;
   }
-  const mark = lesson.marker(value);
-  const shown = mark && mark[0] >= 0 && mark[0] <= xMax && mark[1] >= 0 && mark[1] <= yMax ? mark : null;
+  const shown = mark && mark[0] >= 0 && mark[0] <= xMax && Number.isFinite(mark[1]) ? mark : null;
   const caption = lesson.metrics(value).map((metric) => `${pick(metric.label, lang)} ${num(metric.value, metric.digits ?? 2, lang)}${metric.unit ? pick(metric.unit, lang) : ""}`).join(". ");
   return (
     <svg className="model-chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${pick(lesson.title, lang)}. ${caption}.`}>
@@ -137,15 +156,15 @@ function ExamPractice({ lesson, lang }: { lesson: ModelLesson; lang: Lang }) {
         <p><MathText text={pick(lesson.mcq.prompt, lang)} /></p>
         <div className="model-options" role="group" aria-label={en ? "Options" : "Phương án"}>
           {lesson.mcq.options.map((option, i) => (
-            <button key={option} type="button" aria-pressed={mcq === i} onClick={() => setMcq(i)}>
-              {"ABCD"[i]}. <MathText text={option} />
+            <button key={i} type="button" aria-pressed={mcq === i} onClick={() => setMcq(i)}>
+              {"ABCD"[i]}. <MathText text={typeof option === "string" ? option : pick(option, lang)} />
             </button>
           ))}
         </div>
         {mcq !== null ? (
           <p className={mcq === lesson.mcq.answer ? "fb good" : "fb bad"} role="status">
             {mcq === lesson.mcq.answer ? (en ? "Correct. " : "Đúng. ") : (en ? "Not quite. " : "Chưa đúng. ")}
-            {mcq === lesson.mcq.answer ? <MathText text={pick(lesson.mcq.why, lang)} /> : null}
+            <MathText text={pick(mcq === lesson.mcq.answer ? lesson.mcq.why : lesson.mcq.hint, lang)} />
           </p>
         ) : null}
       </div>
@@ -177,8 +196,8 @@ function ExamPractice({ lesson, lang }: { lesson: ModelLesson; lang: Lang }) {
         </div>
         {shortChecked ? (
           <p className={shortRight ? "fb good" : "fb bad"} role="status">
-            {shortRight ? (en ? "Correct. " : "Đúng. ") : (en ? "Not yet. Try again from the model above." : "Chưa đúng. Thử lại từ mô hình phía trên.")}
-            {shortRight ? <MathText text={pick(lesson.short.why, lang)} /> : null}
+            {shortRight ? (en ? "Correct. " : "Đúng. ") : (en ? "Not yet. " : "Chưa đúng. ")}
+            <MathText text={pick(shortRight ? lesson.short.why : lesson.short.hint, lang)} />
           </p>
         ) : null}
       </div>
