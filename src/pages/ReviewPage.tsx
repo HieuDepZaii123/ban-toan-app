@@ -6,6 +6,11 @@ import { usePremium } from "../premium/license.ts";
 import { thptById } from "../thpt/bank.ts";
 import { shortRight, thptTopicName } from "../thpt/exam2025.ts";
 import { answerCard, DAY_MS, dueCards, INTERVAL_DAYS, loadReview, saveReview, schedule, weakTopics, type ReviewKind, type ReviewState } from "../thpt/review.ts";
+import { CAUSE_IDS, CAUSES, causeCounts, loadCauses, noteCause, saveCauses, type CauseId, type CauseRow } from "../effective/causes.ts";
+import "../effective/effective.css";
+import { dangOfQuestion } from "../effective/faded.ts";
+import { keepMastered, loadKeep, saveKeep } from "../effective/mix.ts";
+import { canUse } from "../premium/features.ts";
 import { MathText } from "../ui/MathText.tsx";
 import { PageFrame } from "../ui/PageFrame.tsx";
 import { useLang } from "../ui/useLang.ts";
@@ -29,6 +34,8 @@ export function ReviewPage() {
   const [now, setNow] = useState(() => Date.now());
   const [shown, setShown] = useState<Shown | null>(null);
   const [typed, setTyped] = useState("");
+  const [causes, setCauses] = useState<CauseRow[]>(loadCauses);
+  const [cause, setCause] = useState<CauseId | null>(null);
 
   useEffect(() => {
     document.title = t(lang, "Kế hoạch ôn lỗi sai · Bàn Toán", "Mistake review plan · Bàn Toán");
@@ -50,11 +57,21 @@ export function ReviewPage() {
     const after = next.cards.find((item) => item.id === id);
     setState(next);
     saveReview(next);
+    // Câu vừa thuộc rời kế hoạch; ghi lại để nó quay lại ở ôn trộn sau 30 ngày (chống quên).
+    if (right && !after) saveKeep(keepMastered(loadKeep(), id, at));
     setShown({ id, kind, right, ...extra, days: after ? Math.round((after.due - at) / DAY_MS) : null });
+  }
+
+  function pickCause(id: string, next: CauseId) {
+    const rows = noteCause(causes, id, next, clockNow());
+    setCauses(rows);
+    saveCauses(rows);
+    setCause(next);
   }
 
   function advance() {
     setShown(null);
+    setCause(null);
     setTyped("");
     setNow(clockNow());
     window.scrollTo(0, 0);
@@ -134,6 +151,7 @@ export function ReviewPage() {
                         ? t(lang, `Câu này quay lại sau ${shown.days} ngày.`, `It comes back in ${shown.days} days.`)
                         : t(lang, "Câu này quay lại vào ngày mai, tính lại từ đầu.", "It comes back tomorrow and starts over.")}
                   </p>
+                  {!shown.right && canUse(premium, "mistakeCause") ? <CausePick id={activeId} picked={cause} onPick={pickCause} /> : null}
                   <p>{t(lang, "Đáp án: ", "Answer: ")}<b><MathText text={question.choices[question.answer]} /></b></p>
                   <ol className="steps">{question.steps.map((step) => <li key={step}><MathText text={step} /></li>)}</ol>
                   <p><button type="button" className="pay-btn" onClick={advance}>{due.length > 0 ? t(lang, "Câu tiếp", "Next question") : t(lang, "Xong hôm nay", "Done for today")}</button></p>
@@ -151,6 +169,8 @@ export function ReviewPage() {
               <A href="/thi-thu">{t(lang, "Làm đề mới", "Start a new paper")}</A>
             </p>
           )}
+
+          {isPremium ? <CauseSummary rows={causes} /> : null}
 
           {weak.length > 0 ? (
             <section aria-labelledby="review-weak">
@@ -170,5 +190,47 @@ export function ReviewPage() {
         </>
       )}
     </PageFrame>
+  );
+}
+
+/** Sau một câu sai: người học tự gọi tên vì sao sai, rồi nhận một cách sửa đúng nguyên nhân. */
+function CausePick({ id, picked, onPick }: { id: string; picked: CauseId | null; onPick: (id: string, cause: CauseId) => void }) {
+  const lang = useLang();
+  const dang = dangOfQuestion(id);
+  return (
+    <div className="faded-ask" role="group" aria-labelledby="cause-title">
+      <h3 id="cause-title">{t(lang, "Bạn sai vì đâu?", "Why did you miss it?")}</h3>
+      <div className="cause-pick">
+        {CAUSE_IDS.map((item) => (
+          <button key={item} type="button" className="text-btn" aria-pressed={picked === item} onClick={() => onPick(id, item)}>
+            {t(lang, CAUSES[item].vi, CAUSES[item].en)}
+          </button>
+        ))}
+      </div>
+      {picked ? (
+        <p className="cause-tip" role="status">
+          {t(lang, CAUSES[picked].tipVi, CAUSES[picked].tipEn)}
+          {(picked === "method" || picked === "formula") && dang ? <>{" "}<A href={`/bai-mau/${dang.slug}`}>{t(lang, "Học bài mẫu dạng này", "Study a worked example of this type")}</A></> : null}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+function CauseSummary({ rows }: { rows: CauseRow[] }) {
+  const lang = useLang();
+  const [now] = useState(() => Date.now());
+  const counts = causeCounts(rows, now);
+  if (counts.length === 0) return null;
+  const top = counts[0]!;
+  return (
+    <section aria-labelledby="cause-sum">
+      <h2 id="cause-sum">{t(lang, "Bạn hay sai vì đâu", "Why you miss questions")}</h2>
+      <p className="lecture-note">{t(lang, "Theo những lần bạn tự ghi trong 30 ngày gần đây.", "From what you noted over the last 30 days.")}</p>
+      <ul className="exam-losses">
+        {counts.map((item) => <li key={item.cause}>{t(lang, CAUSES[item.cause].vi, CAUSES[item.cause].en)}: {item.count}</li>)}
+      </ul>
+      <p>{t(lang, "Nhiều nhất là ", "Most often: ")}<b>{t(lang, CAUSES[top.cause].vi.toLowerCase(), CAUSES[top.cause].en.toLowerCase())}</b>. {t(lang, CAUSES[top.cause].tipVi, CAUSES[top.cause].tipEn)}</p>
+    </section>
   );
 }

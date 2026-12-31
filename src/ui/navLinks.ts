@@ -38,6 +38,8 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: "/so-loi", id: "miss", label: "Sổ lỗi", en: "Miss book" },
       { href: "/on-loi-sai", id: "review", label: "Ôn lỗi sai", en: "Mistake review" },
       { href: "/lo-trinh", id: "plan", label: "Lộ trình ôn thi", en: "Study plan" },
+      { href: "/bai-mau", id: "faded", label: "Bài mẫu rồi tự làm", en: "Worked examples" },
+      { href: "/on-tron", id: "mix", label: "Ôn trộn hằng ngày", en: "Daily mixed review" },
       { href: "/danh-gia", id: "assess", label: "Đánh giá", en: "Assess" },
     ],
   },

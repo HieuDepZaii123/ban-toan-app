@@ -131,6 +131,18 @@
       "destination": "/index.html"
     },
     {
+      "source": "/bai-mau",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/bai-mau/:dang",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/on-tron",
+      "destination": "/index.html"
+    },
+    {
       "source": "/tai-lieu",
       "destination": "/index.html"
     },

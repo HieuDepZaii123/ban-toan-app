@@ -69,6 +69,8 @@ const ClassroomPage = lazy(() => import("./pages/ClassroomPage.tsx").then((mod) 
 const AssignmentPage = lazy(() => import("./pages/AssignmentPage.tsx").then((mod) => ({ default: mod.AssignmentPage })));
 const PhieuPage = lazy(() => import("./pages/PhieuPage.tsx").then((mod) => ({ default: mod.PhieuPage })));
 const Journey = lazy(() => import("./journey/Journey.tsx"));
+const FadedPage = lazy(() => import("./pages/FadedPage.tsx").then((mod) => ({ default: mod.FadedPage })));
+const MixPage = lazy(() => import("./pages/MixPage.tsx").then((mod) => ({ default: mod.MixPage })));
 const TodayPage = lazy(() => import("./pages/TodayPage.tsx").then((mod) => ({ default: mod.TodayPage })));
 const BamLopPage = lazy(() => import("./pages/BamLopPage.tsx").then((mod) => ({ default: mod.BamLopPage })));
 const ProgressReportPage = lazy(() => import("./pages/ProgressReportPage.tsx").then((mod) => ({ default: mod.ProgressReportPage })));
@@ -187,6 +189,8 @@ function Shell() {
   if (route === "/luyen") return <DrillPage />;
   if (route === "/en/luyen") return <DrillPage />;
   if (route === "/so-loi") return <MissPage />;
+  if (route === "/bai-mau" || route.startsWith("/bai-mau/")) return <FadedPage path={route} />;
+  if (route === "/on-tron") return <MixPage />;
   if (route === "/gioi-thieu") return <AboutPage />;
   if (route === "/gioi-thieu-ban-be") return <ReferPage />;
   if (route === "/huy-nhan-tin") return <UnsubscribePage />;

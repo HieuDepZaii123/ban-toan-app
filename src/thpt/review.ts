@@ -170,3 +170,14 @@ export function weakTopics(state: ReviewState, limit = 3): { topic: string; lost
     .sort((a, b) => b.lost - a.lost || b.waiting - a.waiting)
     .slice(0, limit);
 }
+
+/**
+ * Đưa một câu (sai ở ôn trộn hay ở câu chống quên) trở lại kế hoạch, hộp đầu, hẹn ngày mai.
+ * Câu đã có trong kế hoạch cũng về hộp đầu.
+ */
+export function requeueCard(state: ReviewState, item: { id: string; kind: ReviewKind; topic: string }, now: number): ReviewState {
+  if (!thptById.has(item.id)) return state;
+  const old = state.cards.find((card) => card.id === item.id);
+  const card: ReviewCard = { ...item, box: 0, due: now + DAY_MS, added: old?.added ?? now, lapses: old ? old.lapses + 1 : 0 };
+  return { ...state, cards: [card, ...state.cards.filter((other) => other.id !== item.id)].slice(0, MAX_CARDS) };
+}
