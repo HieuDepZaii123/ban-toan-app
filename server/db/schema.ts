@@ -315,6 +315,40 @@ export const MIGRATIONS: readonly (readonly string[])[] = [
     END
     $$`,
   ],
+  [
+    // Dùng thử 7 ngày (server/trial/trial.ts). Không tên, không email, không địa chỉ mạng: chỉ bản băm mã thử,
+    // bản băm mã ngẫu nhiên của máy (mỗi máy thử một lần), id tài khoản khi người dùng tự gắn, hạn thử,
+    // nguồn (nhãn chiến dịch như tiktok, nhom-fb, giao-vien lấy từ link ?nguon= hay utm_source) và đơn đã mua
+    // sau đó (để biết bao nhiêu người thử rồi trả tiền). RLS bật, không policy: chỉ máy chủ đọc ghi.
+    `CREATE TABLE IF NOT EXISTS trials (
+      id BIGSERIAL PRIMARY KEY,
+      key_hash TEXT NOT NULL UNIQUE,
+      tier TEXT NOT NULL CHECK (tier IN ('pro', 'teacher')),
+      device_hash TEXT NOT NULL UNIQUE,
+      user_id UUID UNIQUE,
+      source TEXT CHECK (source ~ '^[a-z0-9-]{1,24}$'),
+      started_at BIGINT NOT NULL,
+      ends_at BIGINT NOT NULL,
+      converted_order TEXT,
+      converted_tier TEXT,
+      converted_at BIGINT
+    )`,
+    "CREATE INDEX IF NOT EXISTS trials_started ON trials (started_at)",
+    "ALTER TABLE trials ENABLE ROW LEVEL SECURITY",
+    // Mỗi ngày (giờ Việt Nam), mỗi gói, mỗi nguồn: bao nhiêu người thử, bao nhiêu người đã mua sau đó.
+    `CREATE OR REPLACE VIEW trial_funnel WITH (security_invoker = true) AS
+      SELECT to_char(to_timestamp(started_at / 1000) AT TIME ZONE 'Asia/Ho_Chi_Minh', 'YYYY-MM-DD') AS day, tier,
+        COALESCE(source, 'truc-tiep') AS source,
+        COUNT(*) AS started, COUNT(converted_at) AS converted,
+        COUNT(*) FILTER (WHERE converted_at IS NOT NULL AND converted_at <= ends_at) AS converted_during_trial
+      FROM trials GROUP BY 1, 2, 3`,
+    // Mỗi nguồn: số người thử, số người mua, tỉ lệ mua (%), gói mua nhiều nhất. Để biết kênh nào đáng làm tiếp.
+    `CREATE OR REPLACE VIEW trial_by_source WITH (security_invoker = true) AS
+      SELECT COALESCE(source, 'truc-tiep') AS source, tier, COUNT(*) AS started, COUNT(converted_at) AS converted,
+        ROUND(100.0 * COUNT(converted_at) / NULLIF(COUNT(*), 0), 1) AS conversion_pct,
+        MIN(started_at) AS first_started_at
+      FROM trials GROUP BY 1, 2`,
+  ],
 ];
 
 /** Khóa advisory riêng của app (số tùy chọn, cố định). */

@@ -83,6 +83,10 @@
       "destination": "/api/chat?do=account"
     },
     {
+      "source": "/api/trial",
+      "destination": "/api/chat?do=trial"
+    },
+    {
       "source": "/api/board-lean",
       "destination": "/api/chat?do=board-lean"
     },
