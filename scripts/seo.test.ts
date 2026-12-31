@@ -83,6 +83,16 @@ for (const lang of ["en", "vi"]) {
   assert.equal(page.querySelector("h1")?.textContent, lang === "en" ? "Quantitative analysis" : "Phân tích định lượng");
 }
 
+for (const lang of ["en", "vi"]) {
+  const path = (lang === "en" ? "/en" : "") + "/phan-tich-thpt";
+  const page = doc(path.slice(1) + "/index.html");
+  assert.ok(indexed.has(new URL(path, site).href), path);
+  assert.equal(page.documentElement.lang, lang, path);
+  assert.equal(page.querySelector("h1")?.textContent, lang === "en" ? "15 high-school topics decoded" : "Giải mã 15 chuyên đề THPT");
+  assert.ok(page.querySelector('#root') && page.querySelector('script[type="module"][src]'), path);
+  assert.equal(config.rewrites.find((r: { source: string }) => r.source === path)?.destination, path + "/index.html");
+}
+
 for (const prefix of ["kien-thuc/3", "en/kien-thuc/3"]) {
   for (const [legacy, current] of grade3Bookmarks) {
     const canonical = new URL(prefix + "/" + current, site).href;

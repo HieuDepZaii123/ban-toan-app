@@ -57,6 +57,7 @@ const SearchPage = lazy(() => import("./pages/SearchPage.tsx").then((mod) => ({ 
 const DocPage = lazy(() => import("./pages/DocPage.tsx").then((mod) => ({ default: mod.DocPage })));
 const UniversityPage = lazy(() => import("./pages/UniversityPage.tsx").then((mod) => ({ default: mod.UniversityPage })));
 const MethodsPage = lazy(() => import("./pages/MethodsPage.tsx").then((mod) => ({ default: mod.MethodsPage })));
+const DeepDivePage = lazy(() => import("./pages/DeepDivePage.tsx").then((mod) => ({ default: mod.DeepDivePage })));
 const HocLechPage = lazy(() => import("./pages/HocLechPage.tsx").then((mod) => ({ default: mod.HocLechPage })));
 const ThptPracticePage = lazy(() => import("./pages/ThptPracticePage.tsx").then((mod) => ({ default: mod.ThptPracticePage })));
 const CheckPage = lazy(() => import("./pages/CheckPage.tsx").then((mod) => ({ default: mod.CheckPage })));
@@ -197,6 +198,7 @@ function Shell() {
   if (route === "/may-tinh") return <CalcPage />;
   if (route === "/bao-cao-ca-nhan") return <ProgressReportPage />;
   if (route === "/phuong-phap" || route.startsWith("/phuong-phap/")) return <MethodsPage path={route} />;
+  if (route === "/phan-tich-thpt") return <DeepDivePage />;
   if (route === "/hoc-lech" || route.startsWith("/hoc-lech/")) return <HocLechPage path={route} />;
   if (route === "/luyen-lop" || route.startsWith("/luyen-lop/")) return <GradePracticePage path={route} />;
   if (route === "/en/luyen-lop" || route.startsWith("/en/luyen-lop/")) return <GradePracticePage path={route} />;

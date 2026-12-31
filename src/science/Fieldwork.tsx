@@ -1,3 +1,4 @@
+import { useReading } from "../content/i18n/useReading.ts";
 ﻿import {
   useContext,
   useEffect,
@@ -58,9 +59,9 @@ export function matchesCheckpoint(raw: string, value: number, tolerance = 0.001)
   return Number.isFinite(got) && Math.abs(got - value) <= tolerance;
 }
 
-function formatValue(value: number, lang: "vi" | "en") {
+function formatValue(value: number, lang: string) {
   const rounded = Number.isInteger(value) ? value : Number(value.toPrecision(5));
-  return rounded.toLocaleString(lang === "en" ? "en-US" : "vi-VN", { maximumFractionDigits: 5 });
+  return rounded.toLocaleString(lang, { maximumFractionDigits: 5 });
 }
 
 function Sources({ ids, ui, label }: { ids: readonly Source[]; ui: ReturnType<typeof useInterfaceLanguage>; label?: string }) {
@@ -86,7 +87,8 @@ export function CheckpointBox({ item, label, lang, onMark }: { onMark?: (mark?: 
   const [status, setStatus] = useState<"idle" | "right" | "wrong">("idle");
   const [hint, setHint] = useState(false);
   const [solution, setSolution] = useState(false);
-  const unit = pick(item.unit, lang);
+  const { translate } = useReading("sciencePractice");
+  const unit = translate(pick(item.unit, lang));
   function submit(event: FormEvent) {
     event.preventDefault();
     const right = matchesCheckpoint(raw, item.value, item.tolerance);
@@ -95,7 +97,7 @@ export function CheckpointBox({ item, label, lang, onMark }: { onMark?: (mark?: 
   }
   return (
     <div className="fieldwork-check" role="group" aria-label={label}>
-      <p><strong>{label}.</strong> <MathText text={pick(item.prompt, lang)} /></p>
+      <p><strong>{label}.</strong> <MathText text={translate(pick(item.prompt, lang))} /></p>
       <form className="fieldwork-answer" onSubmit={submit}>
         <label htmlFor={inputId}>{t(ui, "Câu trả lời", "Your answer")}{unit ? ` (${unit})` : ""}
           <input
@@ -121,13 +123,13 @@ export function CheckpointBox({ item, label, lang, onMark }: { onMark?: (mark?: 
           {solution ? t(ui, "Ẩn lời giải", "Hide solution") : t(ui, "Xem lời giải", "Show solution")}
         </button>
       </div>
-      {hint && <p className="lecture-note"><MathText text={pick(item.hint, lang)} /></p>}
+      {hint && <p className="lecture-note"><MathText text={translate(pick(item.hint, lang))} /></p>}
       {solution && (
         <>
           <ol className="steps">
-            {item.steps.map((step) => <li key={step[0]}><MathText text={pick(step, lang)} /></li>)}
+            {item.steps.map((step) => <li key={step[0]}><MathText text={translate(pick(step, lang))} /></li>)}
           </ol>
-          <p><b>{t(ui, "Đáp số:", "Answer:")}</b> {formatValue(item.value, lang)}{unit ? ` ${unit}` : ""}</p>
+          <p><b>{t(ui, "Đáp số:", "Answer:")}</b> {formatValue(item.value, ui)}{unit ? ` ${unit}` : ""}</p>
         </>
       )}
     </div>

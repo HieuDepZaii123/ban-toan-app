@@ -63,7 +63,7 @@ export function DrillRunner({ skill, index, mode, onAnswered, onNext, nextLabel 
         {drill.stars ? <span aria-label={t(lang, `Độ khó ${drill.stars} trên 3`, `Difficulty ${drill.stars} of 3`)}> · {"★".repeat(drill.stars)}</span> : null}
       </p>
       <p><MathText text={drill.prompt} /></p>
-      <AskForm key={itemId(skill, index)} ask={ask} index={index} correct={correct} pitfall={lesson.pitfalls} onNote={setNote}
+      <AskForm key={itemId(skill, index)} alone ask={ask} index={index} correct={correct} pitfall={lesson.pitfalls} onNote={setNote}
         onCorrect={() => setCorrect(true)}
         onFirstCheck={(ok) => {
           const p = recordLearn({ s: skill, i: itemId(skill, index), ok, m: mode, g: guessFor(ask) });

@@ -54,7 +54,8 @@ function ConceptCard({ concept, lang, states, open }: { concept: Concept; lang: 
       {concept.needs.length > 0 ? (
         <p className="concept-links"><b>{t(lang, "Cần trước:", "Needs first:")}</b> {concept.needs.map((id) => <ConceptChip key={id} id={id} lang={lang} states={states} />)}</p>
       ) : null}
-      {weak.length > 0 && progress.mastered < progress.total ? (
+      {/* Chỉ nhắc khi người học đã bắt đầu chương này, để trang không đầy cảnh báo với người mới. */}
+      {weak.length > 0 && progress.started > 0 && progress.mastered < progress.total ? (
         <p className="concept-warn">
           {weak.some((item) => !item.untried)
             ? t(lang, "Kiến thức cần trước còn yếu. Luyện thích ứng sẽ đưa bạn về đó khi cần.", "A prerequisite is still weak. Adaptive practice takes you back there when you need it.")

@@ -8,8 +8,9 @@ import { matchesGradeAnswer } from "./gradeAnswer.ts";
  * Ô trả lời của một câu luyện chấm tự động (điền số, phân số tối giản, chọn, Đúng/Sai).
  * `onFirstCheck` được gọi đúng một lần, ở lần bấm Kiểm tra đầu tiên với câu trả lời đầy đủ: đó là lần
  * tính vào mức thành thạo (src/learn/mastery.ts). Các lần sửa sau vẫn được chấm để người học tự sửa.
+ * `alone`: câu đứng một mình (luyện thích ứng, làm lại), nhãn không ghi «bài N» vì số đó là thứ tự trong bài học.
  */
-export function AskForm({ ask, index, correct, onCorrect, onNote, pitfall, onFirstCheck }: { ask: GradeAsk; index: number; correct: boolean; onCorrect: () => void; onNote: (text: string) => void; pitfall?: string | undefined; onFirstCheck?: (ok: boolean) => void }) {
+export function AskForm({ ask, index, correct, onCorrect, onNote, pitfall, onFirstCheck, alone = false }: { ask: GradeAsk; index: number; correct: boolean; onCorrect: () => void; onNote: (text: string) => void; pitfall?: string | undefined; onFirstCheck?: (ok: boolean) => void; alone?: boolean }) {
   const ui = useInterfaceLanguage();
   const [text, setText] = useState("");
   const [choice, setChoice] = useState(-1);
@@ -53,7 +54,7 @@ export function AskForm({ ask, index, correct, onCorrect, onNote, pitfall, onFir
   if (ask.kind === "truefalse") {
     return (
       <fieldset className="grade-ask grade-tf">
-        <legend>{t(ui, `Chọn Đúng hoặc Sai cho từng ý của bài ${index + 1}`, `Choose True or False for each statement of exercise ${index + 1}`)}</legend>
+        <legend>{alone ? t(ui, "Chọn Đúng hoặc Sai cho từng ý", "Choose True or False for each statement") : t(ui, `Chọn Đúng hoặc Sai cho từng ý của bài ${index + 1}`, `Choose True or False for each statement of exercise ${index + 1}`)}</legend>
         {ask.statements.map((statement, i) => (
           <div key={statement} className="tf-row" role="group" aria-label={t(ui, `Ý ${String.fromCharCode(97 + i)}`, `Statement ${String.fromCharCode(97 + i)}`)}>
             <span className="tf-text"><b>{String.fromCharCode(97 + i)})</b> <MathText text={statement} /></span>
@@ -73,7 +74,7 @@ export function AskForm({ ask, index, correct, onCorrect, onNote, pitfall, onFir
   if (ask.kind === "choice") {
     return (
       <fieldset className="grade-ask">
-        <legend>{t(ui, `Chọn một kết luận cho bài ${index + 1}`, `Choose a conclusion for exercise ${index + 1}`)}</legend>
+        <legend>{alone ? t(ui, "Chọn một kết luận", "Choose a conclusion") : t(ui, `Chọn một kết luận cho bài ${index + 1}`, `Choose a conclusion for exercise ${index + 1}`)}</legend>
         {ask.options.map((option, optionIndex) => (
           <label key={option}>
             <input type="radio" name={`ask-${index}`} checked={choice === optionIndex} disabled={correct} onChange={() => { setChoice(optionIndex); onNote(""); }} />
@@ -87,8 +88,8 @@ export function AskForm({ ask, index, correct, onCorrect, onNote, pitfall, onFir
   return (
     <form className="grade-ask" onSubmit={(event) => { event.preventDefault(); if (!correct) check(); }}>
       <label>
-        {t(ui, `Nhập đáp số cho bài ${index + 1}`, `Enter the answer to exercise ${index + 1}`)}
-        <input inputMode={ask.kind === "reducedFraction" || ask.value < 0 || !Number.isInteger(ask.value) ? "text" : "decimal"} aria-label={t(ui, `Đáp số bài ${index + 1}`, `Answer to exercise ${index + 1}`)} value={text} readOnly={correct} onChange={(event) => { setText(event.target.value); onNote(""); }} />
+        {alone ? t(ui, "Nhập đáp số", "Enter the answer") : t(ui, `Nhập đáp số cho bài ${index + 1}`, `Enter the answer to exercise ${index + 1}`)}
+        <input inputMode={ask.kind === "reducedFraction" || ask.value < 0 || !Number.isInteger(ask.value) ? "text" : "decimal"} aria-label={alone ? t(ui, "Đáp số", "Answer") : t(ui, `Đáp số bài ${index + 1}`, `Answer to exercise ${index + 1}`)} value={text} readOnly={correct} onChange={(event) => { setText(event.target.value); onNote(""); }} />
       </label>
       <button type="submit" className="text-btn" disabled={correct}>{t(ui, "Kiểm tra", "Check")}</button>
     </form>

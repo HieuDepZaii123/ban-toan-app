@@ -3,6 +3,9 @@ import { t } from "../lib/text.ts";
 import { NAV_GROUPS } from "./navLinks.ts";
 import { useLang } from "./useLang.ts";
 
+/** Gia sư gửi câu hỏi lên máy chủ chỉ khi bản dựng bật VITE_TUTOR_ONLINE (như trong ChatPanel); nếu không, nó chạy trên máy. */
+const TUTOR_ONLINE = import.meta.env.VITE_TUTOR_ONLINE === "true";
+
 /** Chân trang chung: tên, một dòng về dữ liệu, và các trang nhóm "Khác" (không có tab trên đầu trang). */
 export function SiteFooter() {
   const lang = useLang();
@@ -12,7 +15,9 @@ export function SiteFooter() {
       <p>
         <b>Bàn Toán</b>
         <span className="site-foot-tag">{t(lang, "Học cách tư duy, phân tích và giải quyết vấn đề bằng toán học.", "Learn to think, analyse and solve problems with maths.")}</span>
-        <span>{t(lang, "Tiến độ nằm trên máy này; câu hỏi gửi trợ lý thì rời máy. Sau lần mở đầu, bàn vẫn dùng được khi mất mạng.", "Progress stays on this device; questions sent to the tutor leave it. After the first load, the desk works offline.")}</span>
+        <span>{TUTOR_ONLINE
+          ? t(lang, "Tiến độ nằm trên máy này; câu hỏi gửi trợ lý thì rời máy. Sau lần mở đầu, bàn vẫn dùng được khi mất mạng.", "Progress stays on this device; questions sent to the tutor leave it. After the first load, the desk works offline.")
+          : t(lang, "Tiến độ và câu hỏi gửi gia sư đều nằm trên máy này. Sau lần mở đầu, bàn vẫn dùng được khi mất mạng.", "Your progress and the questions you ask the tutor stay on this device. After the first load, the desk works offline.")}</span>
       </p>
       <nav aria-label={t(lang, "Trang khác", "More pages")}>
         {more.map((page) => (

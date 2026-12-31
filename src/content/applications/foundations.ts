@@ -294,6 +294,141 @@ const bank: Applications = {
     }],
   },
   "kinh-te": {
+    "Độ co giãn của cầu theo giá": [{
+      answer: -1.5,
+      vi: ["Giá tăng 10%, lượng cầu giảm 15%. Tính độ co giãn có dấu theo tỷ lệ đã cho.","Chia phần trăm thay đổi lượng cho phần trăm thay đổi giá.","−15/10 = −1,5."],
+      en: ["Price rises 10% and quantity demanded falls 15%. Find signed elasticity using these changes.","Divide the quantity change in percent by the price change in percent.","−15/10 = −1.5."],
+    }, {
+      answer: 4,
+      vi: ["Giá giảm 8%, độ co giãn theo mức gốc là −0,5. Lượng cầu tăng bao nhiêu phần trăm?","Nhân độ co giãn với mức thay đổi giá có dấu.","(−0,5) × (−8%) = 4%."],
+      en: ["Price falls 8%. With base-period elasticity of −0.5, by what percentage does quantity demanded rise?","Multiply elasticity by the signed price change.","(−0.5) × (−8%) = 4%."],
+    }],
+    "Lợi ích cận biên giảm dần và chi phí chìm": [{
+      answer: 6,
+      vi: ["Tổng điểm hài lòng sau hai ly là 25, sau ba ly là 31. Ly thứ ba thêm mấy điểm?","So sánh hai mức tổng liên tiếp.","31 − 25 = 6 điểm."],
+      en: ["Total satisfaction is 25 points after two drinks and 31 after three. How many points does the third add?","Compare the two successive totals.","31 − 25 = 6 points."],
+    }, {
+      answer: 70,
+      vi: ["Đã trả 200 nghìn không hoàn lại. Làm tiếp tốn 90 nghìn và thu 160 nghìn. Lợi ích ròng của việc làm tiếp là mấy nghìn đồng?","Bỏ qua khoản đã mất ở cả hai lựa chọn.","160 − 90 = 70 nghìn đồng. Khoản 200 là chi phí chìm."],
+      en: ["A nonrefundable 200 thousand VND has been paid. Finishing costs 90 thousand and earns 160 thousand. Find the net gain from finishing in thousands of VND.","Ignore the cost shared by both choices.","160 − 90 = 70 thousand VND. The 200 is sunk."],
+    }],
+    "Ngoại tác và hàng hóa công": [{
+      answer: 85,
+      vi: ["Làm một sản phẩm tốn 70 nghìn và gây thiệt hại ô nhiễm 15 nghìn cho hàng xóm. Chi phí xã hội là mấy nghìn đồng?","Cộng chi phí của cả hai bên.","70 + 15 = 85 nghìn đồng."],
+      en: ["One unit costs 70 thousand VND to make and causes pollution damage of 15 thousand to neighbours. Find social cost in thousands of VND.","Include costs to both parties.","70 + 15 = 85 thousand VND."],
+    }, {
+      answer: 120,
+      vi: ["Ba hộ cùng hưởng một đèn đường, mỗi hộ định giá lợi ích lần lượt 30, 40, 50 nghìn. Tổng lợi ích là mấy nghìn đồng?","Cả ba cùng hưởng ánh sáng.","30 + 40 + 50 = 120 nghìn đồng."],
+      en: ["Three households value the same streetlight at 30, 40 and 50 thousand VND. Find total benefit in thousands of VND.","All three enjoy the same light.","30 + 40 + 50 = 120 thousand VND."],
+    }],
+    "Bất cân xứng thông tin": [{
+      answer: 76,
+      vi: ["Xe tốt trị giá 100 triệu, xe lỗi 40 triệu. Không phân biệt được chất lượng, xác suất gặp xe tốt là 60%. Giá trị kỳ vọng là mấy triệu đồng?","Dùng xác suất làm trọng số.","0,6 × 100 + 0,4 × 40 = 76 triệu."],
+      en: ["A good car is worth 100 million VND and a defective one 40 million. Quality is hidden and 60% are good. Find expected value in millions of VND.","Weight each value by its probability.","0.6 × 100 + 0.4 × 40 = 76 million."],
+    }, {
+      answer: 2,
+      vi: ["Sau khi mua bảo hiểm, người lái tự chịu 20% hóa đơn 10 triệu. Họ tự trả mấy triệu đồng?","Chỉ xét phần người lái chịu.","10 × 0,2 = 2 triệu. Chưa thể kết luận người lái đã thay đổi hành vi."],
+      en: ["After buying insurance, a driver bears 20% of a 10 million VND bill. How many millions do they pay?","Consider only the driver's share.","10 × 0.2 = 2 million. This alone tells us nothing about a change in behaviour."],
+    }],
+    "Độc quyền, quy mô và hiệu ứng mạng lưới": [{
+      answer: 30,
+      vi: ["Xưởng có chi phí cố định 10 triệu, biến phí 20 nghìn mỗi áo. May 1.000 áo thì bình quân mỗi áo tốn mấy nghìn đồng?","Chia đều chi phí cố định trước.","10.000/1.000 + 20 = 30 nghìn đồng."],
+      en: ["A factory has fixed costs of 10 million VND and variable costs of 20 thousand per shirt. At 1,000 shirts, find average cost in thousands of VND.","Spread fixed costs over output first.","10,000/1,000 + 20 = 30 thousand VND."],
+    }, {
+      answer: 5,
+      vi: ["Mạng có 5 người. Một người mới có thể kết nối với từng người cũ. Có thêm bao nhiêu cặp liên lạc?","Chỉ đếm cặp có người mới.","Mỗi người cũ tạo một cặp mới, tổng cộng 5."],
+      en: ["A network has five users. A newcomer can connect to every existing user. How many new pairs become possible?","Count pairs involving the newcomer only.","Each existing user forms one new pair, giving 5."],
+    }],
+    "Vốn con người, năng suất và bất bình đẳng": [{
+      answer: 25,
+      vi: ["Sau đào tạo, sản lượng mỗi giờ từ 8 lên 10 chiếc. Năng suất tăng bao nhiêu phần trăm?","Lấy năng suất ban đầu làm gốc.","(10 − 8)/8 × 100% = 25%."],
+      en: ["After training, hourly output rises from 8 to 10 units. Find the percentage increase in productivity.","Use initial productivity as the base.","(10 − 8)/8 × 100% = 25%."],
+    }, {
+      answer: 12,
+      vi: ["Gini giảm từ 0,42 xuống 0,30. Trên thang 100, chỉ số giảm bao nhiêu điểm?","Đổi cả hai số sang thang 100.","42 − 30 = 12 điểm."],
+      en: ["Gini falls from 0.42 to 0.30. How many points does it fall on a 100-point scale?","Convert both values to the 100-point scale.","42 − 30 = 12 points."],
+    }],
+    "Lợi thế so sánh và thuế quan": [{
+      answer: 3,
+      vi: ["Xưởng làm được 18 khăn hoặc 6 túi mỗi ca với tỷ lệ chuyển đổi cố định. Một túi có chi phí cơ hội bao nhiêu khăn?","Chia số khăn cho số túi.","18/6 = 3 khăn."],
+      en: ["A workshop can make 18 scarves or 6 bags per shift at a constant trade-off. How many scarves does one bag cost in forgone output?","Divide scarves by bags.","18/6 = 3 scarves."],
+    }, {
+      answer: 24,
+      vi: ["Một kiện hàng có trị giá tính thuế 200 triệu đồng, thuế suất nhập khẩu giả định 12%. Thuế là mấy triệu đồng?","Nhân trị giá tính thuế với thuế suất.","200 × 0,12 = 24 triệu."],
+      en: ["A shipment has a customs value of 200 million VND and a hypothetical tariff of 12%. Find the duty in millions of VND.","Multiply customs value by the tariff rate.","200 × 0.12 = 24 million."],
+    }],
+    "Chính sách vĩ mô, số nhân và nợ công": [{
+      answer: 80,
+      vi: ["Chi công tăng 40 tỷ, số nhân giả định bằng 2. Sản lượng cân bằng tăng mấy tỷ đồng?","Dùng số nhân đã cho.","40 × 2 = 80 tỷ đồng."],
+      en: ["Public spending rises by 40 billion VND with an assumed multiplier of 2. Find the increase in equilibrium output in billions of VND.","Apply the stated multiplier.","40 × 2 = 80 billion VND."],
+    }, {
+      answer: 35,
+      vi: ["Chi công tăng 50 tỷ làm đầu tư tư nhân giảm 15 tỷ. Các khoản khác không đổi. Tổng chi dự kiến tăng trực tiếp mấy tỷ đồng?","Trừ phần đầu tư bị lấn át.","50 − 15 = 35 tỷ trước tác động các vòng sau."],
+      en: ["Public spending rises 50 billion VND and crowds out 15 billion of private investment. Other spending is unchanged. Find the direct increase in planned expenditure in billions of VND.","Subtract displaced investment.","50 − 15 = 35 billion before subsequent rounds."],
+    }],
+    "Chu kỳ kinh tế và nghịch lý tiết kiệm": [{
+      answer: 5,
+      vi: ["GDP thực giảm từ 800 xuống 760 tỷ. Mức giảm tính theo phần trăm là bao nhiêu?","Chia mức giảm cho GDP ban đầu.","40/800 × 100% = 5%."],
+      en: ["Real GDP falls from 800 to 760 billion. What is the percentage decline?","Divide the drop by initial GDP.","40/800 × 100% = 5%."],
+    }, {
+      answer: 10,
+      vi: ["Thu nhập giảm từ 100 xuống 80 triệu khi tiêu dùng giảm từ 90 xuống 70 triệu. Tiết kiệm mới là mấy triệu đồng?","Lấy thu nhập mới trừ tiêu dùng mới.","80 − 70 = 10 triệu, bằng mức cũ dù tiêu dùng giảm."],
+      en: ["Income falls from 100 to 80 million VND as consumption falls from 90 to 70 million. Find new savings in millions of VND.","Subtract new consumption from new income.","80 − 70 = 10 million, unchanged despite lower spending."],
+    }],
+    "Kinh tế học hành vi": [{
+      answer: 60,
+      vi: ["Giá niêm yết 500 nghìn, giá bán 200 nghìn. Mức giảm so với giá neo là bao nhiêu phần trăm?","Lấy giá niêm yết làm gốc.","300/500 × 100% = 60%. Cần so thêm giá thị trường."],
+      en: ["The sticker price is 500 thousand VND and the sale price is 200 thousand. What is the percentage discount from the anchor?","Use the sticker price as the base.","300/500 × 100% = 60%. Compare market prices too."],
+    }, {
+      answer: 20,
+      vi: ["Trong mô hình giả định, được 10 đồng tạo 10 điểm vui, mất 10 đồng gây 20 điểm buồn. Cần được bao nhiêu đồng để bù 20 điểm nếu mỗi đồng được thêm cho một điểm vui?","Cân bằng số điểm cảm nhận.","20/1 = 20 đồng theo mô hình này."],
+      en: ["In a model, gaining 10 coins gives 10 points of joy and losing 10 costs 20 points. How many coins offset that loss at one point per coin gained?","Balance the subjective points.","20/1 = 20 coins under this model."],
+    }],
+    "Bẫy thu nhập trung bình": [{
+      answer: 10,
+      vi: ["Tiền công giờ tăng từ 50 lên 55 nghìn, sản lượng giờ giữ nguyên. Chi phí lao động mỗi sản phẩm tăng bao nhiêu phần trăm?","Sản lượng không đổi nên tỷ lệ tăng bằng tỷ lệ tăng lương.","5/50 × 100% = 10%."],
+      en: ["Hourly pay rises from 50 to 55 thousand VND with unchanged hourly output. By what percentage does unit labour cost rise?","With fixed output, use the wage growth rate.","5/50 × 100% = 10%."],
+    }, {
+      answer: 12,
+      vi: ["Lương giờ tăng từ 100 lên 120 nghìn. Ban đầu làm 10 sản phẩm mỗi giờ. Muốn giữ chi phí lao động mỗi sản phẩm, cần làm bao nhiêu sản phẩm mỗi giờ?","Tìm chi phí lao động ban đầu mỗi sản phẩm.","100/10 = 10 nghìn mỗi sản phẩm. Cần 120/10 = 12 sản phẩm."],
+      en: ["Hourly pay rises from 100 to 120 thousand VND. Initial output is 10 units per hour. What hourly output keeps unit labour cost unchanged?","Find the initial labour cost per unit.","100/10 = 10 thousand per unit. Required output is 120/10 = 12 units."],
+    }],
+    "Đường cong Phillips": [{
+      answer: 3,
+      vi: ["Mô hình giả định cho lạm phát (%) bằng 6 trừ 0,5 lần tỷ lệ thất nghiệp tính bằng %. Thất nghiệp 6% thì lạm phát dự báo bao nhiêu phần trăm?","Thay tỷ lệ thất nghiệp bằng số 6.","6 − 0,5 × 6 = 3%. Đây là dự báo theo giả định."],
+      en: ["A model predicts inflation in percent as 6 minus 0.5 times unemployment in percent. What inflation rate does it predict at 6% unemployment?","Enter unemployment as 6.","6 − 0.5 × 6 = 3%. This is a model prediction."],
+    }, {
+      answer: 2,
+      vi: ["Sau cú sốc nguồn cung, lạm phát từ 4% lên 6%, thất nghiệp từ 5% lên 6%. Lạm phát tăng mấy điểm phần trăm?","Chỉ lấy hiệu hai tỷ lệ lạm phát.","6 − 4 = 2 điểm phần trăm. Hai tỷ lệ có thể cùng tăng."],
+      en: ["After a supply shock, inflation rises from 4% to 6% and unemployment from 5% to 6%. How many percentage points did inflation rise?","Subtract the two inflation rates only.","6 − 4 = 2 percentage points. Both rates can rise together."],
+    }],
+    "Kinh tế phi chính thức": [{
+      answer: 30,
+      vi: ["Khảo sát 400 lao động, 120 người có việc làm phi chính thức theo tiêu chí khảo sát. Tỷ lệ trong mẫu là bao nhiêu phần trăm?","Dùng tổng số người được hỏi.","120/400 × 100% = 30%."],
+      en: ["A survey classifies 120 out of 400 workers as informally employed. What percentage of the sample is this?","Use all respondents as the denominator.","120/400 × 100% = 30%."],
+    }, {
+      answer: 45,
+      vi: ["Trong 300 người có việc làm phi chính thức, 15% làm tại cơ sở đã đăng ký. Nhóm này có bao nhiêu người?","Tình trạng đăng ký của cơ sở khác với tình trạng việc làm.","300 × 0,15 = 45 người."],
+      en: ["Of 300 informally employed workers, 15% work in registered firms. How many workers is that?","Firm registration and employment status are distinct.","300 × 0.15 = 45 workers."],
+    }],
+    "Phá hủy sáng tạo": [{
+      answer: 25,
+      vi: ["Công nghệ mới tạo 90 việc làm và làm mất 65 việc làm cũ. Số việc làm tăng ròng bao nhiêu?","Trừ số việc làm mất đi.","90 − 65 = 25 việc. Người mất việc chưa chắc nhận việc mới."],
+      en: ["A technology creates 90 jobs and displaces 65. What is the net gain in jobs?","Subtract displaced jobs.","90 − 65 = 25 jobs. Displaced workers may not get the new jobs."],
+    }, {
+      answer: 60,
+      vi: ["Trong 80 thợ cần chuyển nghề khi công nghệ đổi mới, 48 người đã học nghề mới. Tỷ lệ đã học là bao nhiêu phần trăm?","Chia cho toàn bộ nhóm cần chuyển nghề.","48/80 × 100% = 60%."],
+      en: ["Of 80 technicians needing retraining after a technology shift, 48 finished training. What percentage finished?","Divide by everyone needing retraining.","48/80 × 100% = 60%."],
+    }],
+    "Nợ công và bội chi": [{
+      answer: 12,
+      vi: ["Ngân sách thu 88 tỷ, chi 100 tỷ gồm cả lãi vay trong năm. Bội chi là mấy tỷ đồng?","So sánh chi với thu cùng kỳ.","100 − 88 = 12 tỷ đồng."],
+      en: ["Annual revenue is 88 billion VND and expenditure including interest is 100 billion. Find the deficit in billions of VND.","Compare expenditure and revenue for the same period.","100 − 88 = 12 billion VND."],
+    }, {
+      answer: 40,
+      vi: ["Cuối năm nợ công là 240 tỷ, GDP danh nghĩa cả năm là 600 tỷ. Nợ bằng bao nhiêu phần trăm GDP?","Chia dư nợ cho GDP cùng đơn vị.","240/600 × 100% = 40%."],
+      en: ["Year-end public debt is 240 billion and annual nominal GDP is 600 billion in the same currency. What percentage of GDP is debt?","Divide debt by GDP in matching units.","240/600 × 100% = 40%."],
+    }],
     "Nền kinh tế và kinh tế học": [{
       answer: 1,
       choices: { vi: ["Mưa đo bằng đơn vị gì?", "Dành bao nhiêu đất cho lúa và rau?", "Lá cây có cấu tạo gì?"], en: ["Which unit measures rainfall?", "How much land goes to rice and vegetables?", "What is the structure of a leaf?"] },
