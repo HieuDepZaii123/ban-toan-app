@@ -67,7 +67,9 @@ export function SpaceView() {
   const [hint, setHint] = useState(false);
   const [cutAt, setCutAt] = useState(40);
   const lookRef = useRef(look);
-  lookRef.current = look;
+  useEffect(() => {
+    lookRef.current = look;
+  }, [look]);
   const anim = useRef(0);
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const pinch = useRef<number | null>(null);
@@ -80,12 +82,23 @@ export function SpaceView() {
   const solved = result.ok ? result.solved : null;
   const answers = solved ? solved.answers.filter(isAnswer) : [];
   const current = answers[Math.min(qi, answers.length - 1)];
-  const solidNames = useMemo(() => (solved ? [...new Set(solved.built.faces.flat())] : []), [solved]);
-  const size = solved ? Math.max(...solidNames.map((n) => len(sub(solved.P[n]!, mean(solidNames.map((m) => solved.P[m]!)))))) : 1;
+  // Tên đỉnh, tâm và cỡ của khối: cố định khi xoay, để hình không nhảy.
+  const geo = useMemo(() => {
+    if (!result.ok) return { names: [] as string[], centre: { x: 0, y: 0, z: 0 }, size: 1 };
+    const { P, built } = result.solved;
+    const names = [...new Set(built.faces.flat())];
+    const centre = mean(names.map((n) => P[n]!));
+    return { names, centre, size: Math.max(...names.map((n) => len(sub(P[n]!, centre)))) };
+  }, [result]);
+  const solidNames = geo.names;
+  const size = geo.size;
   const visual = useMemo(() => {
-    if (!solved || !current || mode !== "ask") return null;
-    return visualize(solved.P, current.marks.slice(0, 2) as [Arg, Arg], current.label.startsWith("góc"), current.value, 2 * size);
-  }, [solved, current, mode, size]);
+    if (!result.ok || mode !== "ask") return null;
+    const list = result.solved.answers.filter(isAnswer);
+    const a = list[Math.min(qi, list.length - 1)];
+    if (!a) return null;
+    return visualize(result.solved.P, a.marks.slice(0, 2) as [Arg, Arg], a.label.startsWith("góc"), a.value, 2 * geo.size);
+  }, [result, qi, mode, geo]);
   const last = visual ? visual.steps.length - 1 : 0;
   const shown = Math.min(step, last);
   const slice = solved && mode === "cut" ? parallelSlice(solved.built, cutAt / 100) : null;
@@ -131,7 +144,7 @@ export function SpaceView() {
 
   /* ---------- Chiếu lên màn hình ---------- */
   const { e, r, u } = screenAxes(look);
-  const centre = solved ? mean(solidNames.map((n) => solved.P[n]!)) : { x: 0, y: 0, z: 0 };
+  const centre = geo.centre;
   const scale = ((Math.min(W, H) / 2 - 30) / (size || 1)) * zoom;
   const at = (p: P3) => {
     const q = sub(p, centre);
