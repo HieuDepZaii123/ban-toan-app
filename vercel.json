@@ -291,6 +291,22 @@
       "destination": "/index.html"
     },
     {
+      "source": "/quan-ly-tai-chinh",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/en/quan-ly-tai-chinh",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/bao-cao-tai-chinh",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/en/bao-cao-tai-chinh",
+      "destination": "/index.html"
+    },
+    {
       "source": "/bao-cao-ca-nhan",
       "destination": "/index.html"
     },

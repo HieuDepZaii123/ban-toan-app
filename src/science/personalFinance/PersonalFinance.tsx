@@ -72,6 +72,7 @@ export function PersonalFinance({ lang }: { lang: Lang }) {
 
   return <section className="pf" aria-labelledby="pf-title">
     <h2 id="pf-title">{p(["Quản lý chi tiêu và quyết định tài chính cá nhân", "Personal spending and financial decisions"])}</h2>
+    <p><a href={p(["/quan-ly-tai-chinh", "/en/quan-ly-tai-chinh"])}>{p(["Vì sao dòng tiền quan trọng: lập luận, chứng minh và sổ dòng tiền một tháng →", "Why cash flow matters: the argument, a proof and a one-month ledger →"])}</a></p>
     <ul className="pf-knowledge">
       {knowledge.map(k => <li key={k.title[0]}><strong>{p(k.title)}:</strong> {p(k.body)}</li>)}
     </ul>
