@@ -47,7 +47,7 @@ assert.equal((await post("start", { tier: "pro", device: "device-aaaa-0001" }, {
 assert.equal((await post("start", { tier: "pro", device: "device-aaaa-0001" }, { authorization: "Bearer token-unknown-000000000000" })).status, 401);
 
 // Bắt đầu thử Pro.
-const res = await post("start", { tier: "pro", device: "device-aaaa-0001" });
+const res = await post("start", { tier: "pro", device: "device-aaaa-0001", source: "tiktok" });
 assert.equal(res.status, 200);
 const first = (await res.json()) as Started;
 assert.ok(isTrialKey(first.key));
@@ -64,12 +64,15 @@ assert.ok(!networkKey(ip).includes(ip));
 assert.deepEqual(await status(first.key), { active: true, premiumUntil: first.endsAt, tier: "pro", trial: true });
 assert.deepEqual(await status("bt_trial_" + "x".repeat(43)), { active: false }, "unknown trial key");
 
+// Nguồn chiến dịch được lưu; nhãn lạ bị bỏ, không chặn việc thử.
+assert.equal((await db.query<{ source: string | null }>("SELECT source FROM trials")).rows[0]?.source, "tiktok");
+
 // Cùng máy không thử lại được, kể cả đổi gói.
 assert.equal((await post("start", { tier: "pro", device: "device-aaaa-0001" })).status, 409);
 assert.equal((await post("start", { tier: "teacher", device: "device-aaaa-0001" })).status, 409);
 
 // Giới hạn theo mạng: tối đa 3 lượt bắt đầu mỗi ngày ở test (một lượt bị từ chối vì máy cũ không tính).
-assert.equal((await post("start", { tier: "teacher", device: "device-bbbb-0002" })).status, 200);
+assert.equal((await post("start", { tier: "teacher", device: "device-bbbb-0002", source: "Giáo viên!<x>" })).status, 200);
 assert.equal((await post("start", { tier: "pro", device: "device-cccc-0003" })).status, 200);
 const capped = await post("start", { tier: "pro", device: "device-dddd-0004" });
 assert.equal(capped.status, 429, "network cap");
@@ -119,6 +122,9 @@ assert.deepEqual(await (await post("convert", { trialKey: first.key, key: paidKe
 assert.deepEqual(await (await post("convert", { trialKey: first.key, key: paidKey })).json(), { ok: true, recorded: false }, "counted once");
 const funnel = (await db.query<{ tier: string; started: unknown; converted: unknown; converted_during_trial: unknown }>("SELECT tier, SUM(started) AS started, SUM(converted) AS converted, SUM(converted_during_trial) AS converted_during_trial FROM trial_funnel GROUP BY tier ORDER BY tier")).rows;
 assert.deepEqual(funnel.map((row) => [row.tier, Number(row.started), Number(row.converted), Number(row.converted_during_trial)]), [["pro", 5, 1, 1], ["teacher", 1, 0, 0]]);
+
+const bySource = (await db.query<{ source: string; tier: string; started: unknown; converted: unknown; conversion_pct: unknown }>("SELECT source, tier, started, converted, conversion_pct FROM trial_by_source ORDER BY source, tier")).rows;
+assert.deepEqual(bySource.map((row) => [row.source, row.tier, Number(row.started), Number(row.converted), Number(row.conversion_pct)]), [["tiktok", "pro", 1, 1, 100], ["truc-tiep", "pro", 4, 0, 0], ["truc-tiep", "teacher", 1, 0, 0]]);
 
 // Ngày thứ 7: mã thử thôi mở gói, trạng thái vẫn nói đó là lượt thử đã hết; không có gì bị trừ tiền.
 NOW = first.endsAt;

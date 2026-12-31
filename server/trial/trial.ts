@@ -140,6 +140,8 @@ export function trialApi(db: SqlClient, env: TrialEnv) {
     if (!tier) return json(400, { error: "tier" });
     const device = typeof body.device === "string" ? body.device : "";
     if (!DEVICE.test(device)) return json(400, { error: "device" });
+    // Nhãn nguồn do link quảng bá đặt (?nguon=tiktok). Lạ hay trống thì bỏ, không bao giờ chặn việc thử.
+    const source = typeof body.source === "string" && /^[a-z0-9-]{1,24}$/.test(body.source) ? body.source : null;
     const who = await user(request);
     if (who === "bad") return json(401, { error: "auth" });
     await ensureSchema(db);
@@ -155,8 +157,8 @@ export function trialApi(db: SqlClient, env: TrialEnv) {
     const endsAt = now + TRIAL_MS;
     try {
       await db.query(
-        "INSERT INTO trials (key_hash, tier, device_hash, user_id, started_at, ends_at) VALUES ($1, $2, $3, $4, $5, $6)",
-        [licenseHash(key), tier, dHash, who ? who.id : null, now, endsAt],
+        "INSERT INTO trials (key_hash, tier, device_hash, user_id, source, started_at, ends_at) VALUES ($1, $2, $3, $4, $5, $6, $7)",
+        [licenseHash(key), tier, dHash, who ? who.id : null, source, now, endsAt],
       );
     } catch (error) {
       await env.quota.release([net], now);

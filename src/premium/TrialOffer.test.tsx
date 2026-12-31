@@ -5,6 +5,7 @@ import { setLang } from "../lib/store.ts";
 import { fakeServer, renderAt } from "../test/render.tsx";
 import { activateLicense, LICENSE_KEY } from "./license.ts";
 import { TRIAL_RECORD_KEY } from "./trial.ts";
+import { rememberSource } from "../lib/source.ts";
 import { Upgrade } from "./Upgrade.tsx";
 
 const TRIAL_KEY = `bt_trial_${"a".repeat(43)}`;
@@ -40,6 +41,8 @@ describe("7-day trial", () => {
         : { status: 404, body: {} },
       "GET /api/premium/status": () => ({ body: { active: true, premiumUntil: ends, tier: "pro", trial: true } }),
     });
+    rememberSource("?utm_source=TikTok");
+    rememberSource("?nguon=nhom-fb");
     renderAt("/nang-cap", <Upgrade />);
 
     expect(await screen.findByText(/No card or email\. After 7 days it simply stops and nothing is charged/)).toBeInTheDocument();
@@ -47,8 +50,9 @@ describe("7-day trial", () => {
 
     expect(await screen.findByText("You are trying Pro: 7 days left")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Open your study plan" })).toHaveAttribute("href", "/lo-trinh");
-    const sent = server.sent("POST /api/trial")[0] as { tier: string; device: string };
+    const sent = server.sent("POST /api/trial")[0] as { tier: string; device: string; source?: string };
     expect(sent.tier).toBe("pro");
+    expect(sent.source).toBe("tiktok");
     expect(sent.device).toMatch(/^[A-Za-z0-9-]{8,64}$/);
     expect(localStorage.getItem(LICENSE_KEY)).toBe(TRIAL_KEY);
     expect(screen.queryByRole("button", { name: "Start the Pro trial" })).not.toBeInTheDocument();

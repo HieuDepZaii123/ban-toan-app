@@ -5,12 +5,12 @@
  * tra gói tự mở. Máy cũng nhớ gói đã thử và lúc hết hạn, để hết 7 ngày trang Nâng cấp nói rõ điều đó.
  */
 import { deviceId } from "../lib/device.ts";
+import { savedSource } from "../lib/source.ts";
 import { activateLicense, savedLicense } from "./license.ts";
 import { isTrialKey, trialTierOf } from "./trialKey.ts";
 import type { TierId } from "./tiers.ts";
 
 export const TRIAL_RECORD_KEY = "ban-toan-trial";
-
 export type TrialRecord = { key: string; tier: TierId; endsAt: number; ended?: boolean };
 
 export function trialRecord(): TrialRecord | null {
@@ -68,7 +68,7 @@ export async function startTrial(tier: TierId, accessToken?: string): Promise<St
     const res = await fetch("/api/trial?action=start", {
       method: "POST", cache: "no-store", credentials: "same-origin", redirect: "error",
       headers: { "content-type": "application/json", ...(accessToken ? { authorization: `Bearer ${accessToken}` } : {}) },
-      body: JSON.stringify({ tier, device }),
+      body: JSON.stringify({ tier, device, ...(savedSource() ? { source: savedSource() } : {}) }),
     });
     const body = (await res.json().catch(() => ({}))) as { key?: unknown; tier?: unknown; endsAt?: unknown; error?: unknown; message?: unknown };
     const message = typeof body.message === "string" ? body.message : undefined;
