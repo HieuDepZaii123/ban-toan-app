@@ -101,3 +101,43 @@ test("exam goal links to the correct plan and a practice hint does not change as
   expect(screen.getByText("4/6")).toBeVisible();
   expect(screen.getByText("Compare plans and prices")).toHaveAttribute("href","/en/nang-cap?goi=pro");
 });
+
+test("another tab can change goals and save an attempt without replacing an open question set", () => {
+  renderAt(journeyHref, <Journey />);
+  const enter = (value: string) => fireEvent.change(screen.getByLabelText("Đáp án của bạn"), { target: { value } });
+  const next = () => fireEvent.click(screen.getByText("Câu tiếp"));
+  fireEvent.click(screen.getByText(/Đánh giá đầu vào/));
+  enter("5");
+  next();
+  enter("13");
+  const other = addAttempt(emptyBook(), { at: 1, draw: 0, correct: Array(6).fill(false) });
+  saveBook({ ...other, goal: 1 });
+  fireEvent(window, new StorageEvent("storage", { key: storageKey }));
+  expect(screen.getByLabelText("Đáp án của bạn")).toHaveValue("13");
+  expect(screen.getByText("2 / 6")).toBeVisible();
+  fireEvent.click(screen.getByText("Câu trước"));
+  expect(screen.getByLabelText("Đáp án của bạn")).toHaveValue("5");
+  next();
+  for (const value of ["2/3", "0.375", "101", "72.5"]) {
+    next();
+    enter(value);
+  }
+  fireEvent.click(screen.getByText("Xem kết quả"));
+  expect(screen.getByText("6/6")).toBeVisible();
+  const result = readBook();
+  expect(result.goal).toBe(1);
+  expect(result.histories[0]).toHaveLength(2);
+  expect(result.histories[0]![0]).toEqual(other.histories[0]![0]);
+  expect(result.histories[0]![1]!.draw).toBe(0);
+  expect(result.histories[1]).toEqual([]);
+});
+
+test("cancelling an in-flight assessment returns to the updated book without saving", () => {
+  renderAt(journeyHref, <Journey />);
+  fireEvent.click(screen.getByText(/Đánh giá đầu vào/));
+  saveBook({ ...emptyBook(), goal: 2 });
+  fireEvent(window, new StorageEvent("storage", { key: storageKey }));
+  fireEvent.click(screen.getByText("Hủy lượt làm"));
+  expect(screen.getByText("Ôn thi THPT")).toHaveAttribute("aria-pressed", "true");
+  expect(readBook().histories).toEqual(emptyBook().histories);
+});

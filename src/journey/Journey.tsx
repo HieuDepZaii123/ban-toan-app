@@ -116,7 +116,8 @@ export default function Journey() {
   const l = en ? 1 : 0;
   const t = (vi: string, eng: string) => en ? eng : vi;
   const [book, setBook] = useState(readBook);
-  const [testing, setTesting] = useState(false);
+  // Keep the question set independent of goal and history updates from other tabs.
+  const [session, setSession] = useState<{ goal: number; draw: number }>();
   const [failed, setFailed] = useState(false);
   const title = t("Hành trình học tập", "My learning journey");
   useEffect(() => { document.title = title + " · Bàn Toán"; }, [title]);
@@ -124,7 +125,6 @@ export default function Journey() {
     function refresh(e: StorageEvent) {
       if (e.key !== storageKey && e.key !== null) return;
       setBook(readBook());
-      setTesting(false);
       setFailed(false);
     }
     window.addEventListener("storage", refresh);
@@ -152,9 +152,13 @@ export default function Journey() {
     lead={t("Học cách tư duy, phân tích và giải quyết vấn đề bằng toán học.", "Learn to think, analyse and solve problems with maths.")}>
     <div className="journey">
       {failed && <p role="alert">{t("Không ghi được vào trình duyệt. Thay đổi có thể mất khi rời trang.", "Browser storage failed. Changes may be lost when you leave.")}</p>}
-      {testing ? <CheckIn goal={goal} draw={draw} cancel={() => setTesting(false)} finish={correct => {
-        update(addAttempt(book, { at: Date.now(), draw, correct }));
-        setTesting(false);
+      {session ? <CheckIn goal={goals[session.goal]!} draw={session.draw} cancel={() => setSession(undefined)} finish={correct => {
+        // Append to the latest records, but show this tab's result without changing another tab's goal.
+        const current = failed ? book : readBook();
+        const next = addAttempt(current, { at: Date.now(), draw: session.draw, correct }, session.goal);
+        setFailed(!saveBook(next));
+        setBook({ ...next, goal: session.goal });
+        setSession(undefined);
       }} /> : <>
         <section className="tool-card">
           <h2>{t("Bạn muốn tập trung vào đâu?", "What is your focus?")}</h2>
@@ -168,7 +172,7 @@ export default function Journey() {
           <div className="journey-actions">
             {latest && <button className="primary" onClick={() => document.getElementById(focus.last === 2 ? "apply-now" : "practice-now")?.scrollIntoView({block:"start"})}>
               {focus.last === 2 ? t("Đến dự án", "Go to project") : t("Luyện ngay", "Practise now")}</button>}
-            <button className={latest ? "" : "primary"} onClick={() => setTesting(true)}>
+            <button className={latest ? "" : "primary"} onClick={() => setSession({ goal: book.goal, draw })}>
             {latest ? t("Đánh giá lại", "Reassess") : t("Đánh giá đầu vào", "Start assessment")} →</button>
             <A href="/hom-nay">{t("Bàn học hôm nay", "Today’s desk")}</A></div>
         </section>

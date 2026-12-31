@@ -34,9 +34,9 @@ export function saveBook(book: RecordBook) {
     return true;
   } catch { return false; }
 }
-export function addAttempt(book: RecordBook, attempt: Attempt): RecordBook {
+export function addAttempt(book: RecordBook, attempt: Attempt, goal = book.goal): RecordBook {
   const histories = book.histories.map((list, i) => {
-    if (i !== book.goal) return list;
+    if (i !== goal) return list;
     // Keep the baseline even after the rolling history fills up.
     return list.length < 20 ? [...list, attempt] : [list[0]!, ...list.slice(-18), attempt];
   });
