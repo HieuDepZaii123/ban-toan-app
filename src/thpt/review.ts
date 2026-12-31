@@ -121,10 +121,17 @@ export function addPaper(state: ReviewState, paper: Paper, answers: Answers, los
   return { cards: [...fresh, ...kept].slice(0, MAX_CARDS), mastered: state.mastered, lost, papers: state.papers + 1 };
 }
 
-/** Record one review answer. */
-export function answerCard(state: ReviewState, id: string, right: boolean, now: number): ReviewState {
+/**
+ * Record one review answer. `guessed`: the learner said they were guessing; a right guess is not
+ * knowledge yet, so the card stays in its box and comes back tomorrow.
+ */
+export function answerCard(state: ReviewState, id: string, right: boolean, now: number, guessed = false): ReviewState {
   const card = state.cards.find((item) => item.id === id);
   if (!card) return state;
+  if (right && guessed) {
+    const again: ReviewCard = { ...card, due: now + DAY_MS };
+    return { ...state, cards: state.cards.map((item) => (item.id === id ? again : item)) };
+  }
   if (!right) {
     const back: ReviewCard = { ...card, box: 0, due: now + DAY_MS, lapses: card.lapses + 1 };
     return { ...state, cards: state.cards.map((item) => (item.id === id ? back : item)) };

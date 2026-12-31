@@ -721,8 +721,8 @@ function PremiumBenefits() {
         <li>
           <b>{t(lang, "Bạn sai vì đâu", "Why you missed it")}</b>
           {t(lang,
-            ": khi ôn lỗi sai, bạn tự chọn nguyên nhân (chưa biết cách làm, quên công thức, tính nhầm, đọc vội) và nhận cách sửa đúng nguyên nhân đó. Trang ôn cộng lại xem bạn hay sai vì đâu nhất.",
-            ": in mistake review you name the cause (method, formula, slip, misreading) and get the fix for that cause. The review page adds up which cause comes most often.")}
+            ": khi ôn lỗi sai, bạn tự chọn nguyên nhân (chưa biết cách làm, quên công thức, tính nhầm, đọc vội) và nhận cách sửa đúng nguyên nhân đó. Trang ôn cộng lại xem bạn hay sai vì đâu nhất. Trước khi chọn, bạn nói mình chắc hay đang đoán: chắc mà sai được chỉ ra là chỗ hiểu sai, đoán mà đúng thì câu gặp lại ngày mai.",
+            ": in mistake review you name the cause (method, formula, slip, misreading) and get the fix for that cause. The review page adds up which cause comes most often. Before choosing you say whether you are sure or guessing: sure-but-wrong is flagged as a misconception, and a right guess comes back tomorrow.")}
         </li>
         <li>
           <b>{t(lang, "Lời giải đầy đủ", "Full worked solutions")}</b>

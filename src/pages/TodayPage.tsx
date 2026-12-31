@@ -166,6 +166,9 @@ export function TodayPage() {
           ) : (
             <A className="practice-link" href="/kien-thuc">{t(lang, "Chọn một bài theo lớp", "Pick a lesson by grade")}</A>
           )}
+          <p className="today-links">
+            <A className="practice-link" href="/bai-mau">{t(lang, "Học một dạng qua bài mẫu", "Learn a problem type from a worked example")}</A>
+          </p>
         </li>
 
         <li className={`today-card is-${steps[1]}`} aria-current={steps[1] === "now" ? "step" : undefined}>
@@ -198,6 +201,8 @@ export function TodayPage() {
           <p className="today-links">
             <A className="practice-link" href="/so-loi">{t(lang, "Mở Sổ lỗi", "Open the miss book")}</A>
             <A className="practice-link" href="/on-loi-sai">{t(lang, "Ôn lỗi sai theo lịch", "Scheduled mistake review")}</A>
+            <A className="practice-link" href="/on-tron">{t(lang, "Ôn trộn hằng ngày", "Daily mixed review")}</A>
+            <A className="practice-link" href="/the-cong-thuc">{t(lang, "Thẻ công thức", "Formula cards")}</A>
           </p>
         </li>
 
