@@ -186,3 +186,44 @@ test.each(["vi", "en"] as const)("all seven practice tasks reveal hints and answ
     expect(row.getByText(item.answer)).not.toBeVisible();
   }
 });
+
+test.each(["vi", "en"] as const)("practice marks each task once and lets learners correct mistakes (%s)", lang => {
+  setLang(lang);
+  renderAt(lang === "en" ? "/en/gioi-thieu" : "/gioi-thieu", <AboutPage />);
+  const { title, items, practice, right, wrong } = educationChallenges(lang);
+  const section = within(screen.getByRole("region", { name: title }));
+  const score = section.getByText(/0\/7/);
+  const answers = lang === "vi"
+    ? ["4 m", "22 °C → 28 °C", "Thấp hơn 1/12 m", "1 × 5 và 2 × 4", "Thứ Ba và thứ Sáu", "x < −4", "Số câu tăng, tỉ lệ giảm"]
+    : ["4 m", "22 °C → 28 °C", "1/12 m lower", "1 × 5 and 2 × 4", "Tuesday and Friday", "x < −4", "The count rises and the rate falls"];
+  const rows = section.getAllByRole("article");
+  for (const [i, article] of rows.entries()) {
+    const row = within(article);
+    fireEvent.click(row.getByText(practice));
+    const check = row.getByRole("button");
+    expect(check).toBeDisabled();
+    const radios = row.getAllByRole("radio");
+    expect(radios).toHaveLength(3);
+    const correct = row.getByRole("radio", { name: answers[i]! });
+    for (const [j, radio] of radios.entries()) {
+      if (radio === correct) continue;
+      fireEvent.click(radio);
+      fireEvent.click(check);
+      expect(row.getByRole("status")).toHaveTextContent(wrong + " " + items[i]!.choices[j]![1]);
+      expect(score).toHaveTextContent(i + "/7");
+    }
+    fireEvent.click(correct);
+    expect(row.getByRole("status")).toBeEmptyDOMElement();
+    fireEvent.click(check);
+    expect(row.getByRole("status")).toHaveTextContent(right);
+    expect(check).toBeDisabled();
+    expect(score).toHaveTextContent((i + 1) + "/7");
+    expect(row.getByText(items[i]!.answer)).not.toBeVisible();
+  }
+  fireEvent.click(within(rows[0]!).getByRole("radio", { name: "13 m" }));
+  expect(score).toHaveTextContent("6/7");
+  if (lang === "vi") {
+    act(() => setLang("en"));
+    expect(screen.getByText(/Correct this session/)).toHaveTextContent("0/7");
+  }
+});

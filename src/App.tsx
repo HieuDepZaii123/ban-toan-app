@@ -68,6 +68,7 @@ const CalcPage = lazy(() => import("./pages/CalcPage.tsx").then((mod) => ({ defa
 const ClassroomPage = lazy(() => import("./pages/ClassroomPage.tsx").then((mod) => ({ default: mod.ClassroomPage })));
 const AssignmentPage = lazy(() => import("./pages/AssignmentPage.tsx").then((mod) => ({ default: mod.AssignmentPage })));
 const PhieuPage = lazy(() => import("./pages/PhieuPage.tsx").then((mod) => ({ default: mod.PhieuPage })));
+const Journey = lazy(() => import("./journey/Journey.tsx"));
 const TodayPage = lazy(() => import("./pages/TodayPage.tsx").then((mod) => ({ default: mod.TodayPage })));
 const BamLopPage = lazy(() => import("./pages/BamLopPage.tsx").then((mod) => ({ default: mod.BamLopPage })));
 const ProgressReportPage = lazy(() => import("./pages/ProgressReportPage.tsx").then((mod) => ({ default: mod.ProgressReportPage })));
@@ -146,12 +147,13 @@ function topicId(path: string): string {
 }
 
 function Shell() {
-  const { path } = useRoute();
+  const { path, search } = useRoute();
   useEffect(() => trackVisit(path), [path]);
   // A nested lazy view can fail after the shell mounts. Only reset on a different page.
   useEffect(clearChunkRetryOnNavigation, [path]);
   const route = routePath(path);
   if (route.startsWith("/t/")) return <TopicDesk id={topicId(route)} />;
+  if (route === "/hom-nay" && new URLSearchParams(search).get("phan") === "hanh-trinh") return <Journey />;
   if (route === "/hom-nay") return <TodayPage />;
   if (route === "/bam-lop") return <BamLopPage />;
   if (route === "/lop-hoc") return <ClassroomPage />;

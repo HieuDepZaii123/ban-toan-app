@@ -1,12 +1,19 @@
 import { englishHref } from "../../lib/langPath.ts";
 
-type Example = { title: string; problem: string; solution: string; action: string; question: string; hint: string; answer: string };
+type Choice = [label: string, feedback: string];
+type Example = { choices: [Choice, Choice, Choice]; title: string; problem: string; solution: string; action: string; question: string; hint: string; answer: string };
 
 // Each example opens the same activity in both editions, including the static pages.
-const examples: { href: string; vi: Example; en: Example }[] = [
+const examples: { correct: 0 | 1 | 2; href: string; vi: Example; en: Example }[] = [
   {
+    correct: 1,
     href: "/vi-sao?f=pythagore",
     vi: {
+      choices: [
+        ["13 m", "Đây là độ dài đường chéo. Đề hỏi quãng đường tiết kiệm được."],
+        ["4 m", "Em đã so sánh cả hai lối đi."],
+        ["17 m", "Đây là tổng hai cạnh. Hãy trừ đi độ dài đường chéo."],
+      ],
       title: "Thuộc công thức rồi quên sau kỳ thi",
       problem: "Em nhớ a² + b² = c² cho tam giác vuông khi làm bài kiểm tra. Nếu quên, em có thể tự tìm lại công thức ấy bằng một hình vẽ không?",
       solution: "Bàn Toán gợi ý xếp bốn tam giác vuông giống nhau vào một khay vuông. Em chọn từng bước để tính diện tích khay theo hai cách và tự suy ra công thức.",
@@ -16,6 +23,11 @@ const examples: { href: string; vi: Example; en: Example }[] = [
       action: "Khám phá định lý Pythagore",
     },
     en: {
+      choices: [
+        ["13 m", "This is the diagonal. Find the distance saved instead."],
+        ["4 m", "You compared the lengths of both paths."],
+        ["17 m", "This is the sum of the two edges. Subtract the diagonal."],
+      ],
       title: "A formula remembered only until the exam",
       problem: "You remember a² + b² = c² for a right triangle during the test. If you forget it later, could you work it out again from a drawing?",
       solution: "Bàn Toán starts with four identical right triangles inside a square. Choose each step to find the square’s area in two ways and derive the formula yourself.",
@@ -26,8 +38,14 @@ const examples: { href: string; vi: Example; en: Example }[] = [
     },
   },
   {
+    correct: 2,
     href: "/t/limit?tab=nc&n=lim-r-cool",
     vi: {
+      choices: [
+        ["16 °C → 28 °C", "16 °C là nhiệt độ sau 10 phút. Còn một khoảng 10 phút nữa."],
+        ["6 °C → 0 °C", "Em vừa tính độ chênh. Hãy tìm nhiệt độ thực của nước."],
+        ["22 °C → 28 °C", "Độ chênh giảm hai lần và tiến dần về 0."],
+      ],
       title: "Làm được bài mẫu, khó áp dụng vào đời sống",
       problem: "Trong một mô hình, cốc trà nóng 85 °C đặt trong phòng giữ ở 25 °C. Để thật lâu, nhiệt độ trà sẽ tiến gần đến mức nào? Câu hỏi này liên quan gì đến giới hạn?",
       solution: "Em dự đoán, kéo thanh thời gian trong mô phỏng rồi ghi lại nhiệt độ trà. Độ chênh lệch với nhiệt độ phòng thay đổi ra sao? Hãy dùng điều em thấy để giải thích giới hạn.",
@@ -37,6 +55,11 @@ const examples: { href: string; vi: Example; en: Example }[] = [
       action: "Mô phỏng cốc trà nguội",
     },
     en: {
+      choices: [
+        ["16 °C → 28 °C", "16 °C is the temperature after 10 minutes. One more interval remains."],
+        ["6 °C → 0 °C", "That is the gap. Find the actual water temperature."],
+        ["22 °C → 28 °C", "The gap halves twice and eventually approaches zero."],
+      ],
       title: "A familiar exercise looks different in real life",
       problem: "In a model, tea starts at 85 °C in a room kept at 25 °C. What temperature will the tea approach over time? How does this relate to limits?",
       solution: "Make a prediction, then move the time slider in the simulation and record the temperature. Watch the gap between the two temperatures change and explain the limit in your own words.",
@@ -47,8 +70,14 @@ const examples: { href: string; vi: Example; en: Example }[] = [
     },
   },
   {
+    correct: 0,
     href: "/ban-do-kien-thuc?k=6.phan-so",
     vi: {
+      choices: [
+        ["Thấp hơn 1/12 m", "Mức giảm lớn hơn mức tăng đúng 1/12 m."],
+        ["Cao hơn 1/12 m", "So sánh 3/4 với 2/3. Lượng nào lớn hơn?"],
+        ["Thấp hơn 17/12 m", "Hai lần thay đổi ngược chiều nên không cộng hai độ lớn."],
+      ],
       title: "Cùng sai một phép tính, mỗi em vướng một chỗ",
       problem: "Cùng tính sai −1/2 + 1/3, một em quên quy đồng, em khác lại nhầm dấu. Thầy cô nên cho từng em ôn gì?",
       solution: "Bản đồ kiến thức cho thấy phân số lớp 6 dựa vào những bài nào. Thầy cô có thể hướng dẫn từng em ôn lại phần quy đồng hoặc số nguyên rồi thử lại phép tính ban đầu.",
@@ -58,6 +87,11 @@ const examples: { href: string; vi: Example; en: Example }[] = [
       action: "Tìm bài ôn về phân số",
     },
     en: {
+      choices: [
+        ["1/12 m lower", "The fall exceeds the rise by 1/12 m."],
+        ["1/12 m higher", "Compare 3/4 with 2/3. Which is larger?"],
+        ["17/12 m lower", "The changes are in opposite directions. Their magnitudes should not be added."],
+      ],
       title: "Two students can stumble at different steps",
       problem: "Two students get −1/2 + 1/3 wrong. One forgets to find a common denominator. The other mixes up the signs. What should their teacher ask each to review?",
       solution: "Teachers and students can use the knowledge map to trace the prerequisites for grade 6 fractions. Each student can review common denominators or integers before trying the original sum again.",
@@ -68,8 +102,14 @@ const examples: { href: string; vi: Example; en: Example }[] = [
     },
   },
   {
+    correct: 1,
     href: "/nang-luc/phan-vi-du?khoi=1-5",
     vi: {
+      choices: [
+        ["2 × 4 và 4 × 2", "Xoay một hình không làm thay đổi diện tích."],
+        ["1 × 5 và 2 × 4", "Hai cặp cạnh đều có tổng 6 nhưng tích khác nhau."],
+        ["1 × 4 và 2 × 4", "Hãy đếm số que cần cho hình thứ nhất. Có đủ 12 que không?"],
+      ],
       title: "Ngại đặt câu hỏi và kiểm tra điều được dạy",
       problem: "Một bạn khẳng định mọi hình có bốn cạnh bằng nhau đều là hình vuông. Làm sao em tự kiểm tra khẳng định này?",
       solution: "Ở phần luyện tư duy phản ví dụ, em thử một hình thoi có góc 60°. Em đối chiếu điều kiện bốn cạnh bằng nhau với yêu cầu góc vuông, rồi giải thích vì sao một phản ví dụ đủ để bác bỏ khẳng định.",
@@ -79,6 +119,11 @@ const examples: { href: string; vi: Example; en: Example }[] = [
       action: "Luyện tìm phản ví dụ",
     },
     en: {
+      choices: [
+        ["2 × 4 and 4 × 2", "Rotating a rectangle preserves its area."],
+        ["1 × 5 and 2 × 4", "Both pairs add to 6 but have different products."],
+        ["1 × 4 and 2 × 4", "Count the sticks around the first rectangle. Does it use all 12?"],
+      ],
       title: "Hesitating to question and test a claim",
       problem: "A classmate claims every shape with four equal sides is a square. How could you test the claim yourself?",
       solution: "In counterexample practice, try a rhombus with a 60° angle. Compare the four equal sides with the right-angle requirement, then explain why one counterexample disproves the claim.",
@@ -89,8 +134,14 @@ const examples: { href: string; vi: Example; en: Example }[] = [
     },
   },
   {
+    correct: 2,
     href: "/lam-lai",
     vi: {
+      choices: [
+        ["Thứ Ba và thứ Năm", "Khoảng chờ 3 ngày bắt đầu từ lần ôn đầu tiên."],
+        ["Thứ Ba và thứ Bảy", "Từ thứ Ba đến thứ Bảy là 4 ngày. Hãy đếm lại."],
+        ["Thứ Ba và thứ Sáu", "Em đã tính khoảng chờ từ lần làm đúng gần nhất."],
+      ],
       title: "Học dồn trước kiểm tra, ít luyện nhớ lại",
       problem: "Em giải được một phép tính hôm nay khi vừa đọc ví dụ. Một tuần nữa, em còn tự làm được khi không mở lời giải không?",
       solution: "Mục Làm lại bài đã làm sắp các câu luyện đã ghi nhận theo lịch ôn 1, 3, 7, 14 và 30 ngày sau các lần làm đúng. Em có thể thử lại câu sai ngay và tự kiểm tra sau một khoảng nghỉ.",
@@ -100,6 +151,11 @@ const examples: { href: string; vi: Example; en: Example }[] = [
       action: "Mở lịch ôn và làm lại",
     },
     en: {
+      choices: [
+        ["Tuesday and Thursday", "The three-day interval starts at the first review."],
+        ["Tuesday and Saturday", "Saturday is four days after Tuesday. Count again."],
+        ["Tuesday and Friday", "You counted from the most recent correct attempt."],
+      ],
       title: "Cramming before a test, little retrieval practice",
       problem: "You can solve a problem today right after reading the example. A week later, could you solve it without opening the solution?",
       solution: "Retry past exercises schedules recorded practice items for review after intervals of 1, 3, 7, 14 and 30 days as you answer correctly. Retry a missed item immediately and test yourself after a break.",
@@ -110,8 +166,14 @@ const examples: { href: string; vi: Example; en: Example }[] = [
     },
   },
   {
+    correct: 0,
     href: "/so-loi",
     vi: {
+      choices: [
+        ["x < −4", "Chia cho số âm đổi chiều bất phương trình và loại x = 0."],
+        ["x > −4", "Thử x = 0. Khi đó vế trái có lớn hơn 12 không?"],
+        ["x ≤ −4", "Thử x = −4. Đề yêu cầu lớn hơn, có cho phép bằng nhau không?"],
+      ],
       title: "Chép lời giải từ AI và bỏ qua nguyên nhân sai",
       problem: "Em chia cả hai vế bất phương trình cho một số âm nhưng quên đổi chiều. Đọc đáp án đúng có đủ để lần sau tránh lỗi này không?",
       solution: "Sổ lỗi lưu những câu đã làm sai trong đề luyện. Khi nhận diện được mẫu lỗi, hệ thống gợi ý nguyên nhân có thể xảy ra. Em có thể hỏi gia sư vì sao sai, tự thử lại và kiểm tra lập luận, kể cả khi AI đưa ra lời giải.",
@@ -121,6 +183,11 @@ const examples: { href: string; vi: Example; en: Example }[] = [
       action: "Mở sổ lỗi và tìm nguyên nhân",
     },
     en: {
+      choices: [
+        ["x < −4", "Division by a negative reverses the inequality and excludes zero."],
+        ["x > −4", "Try x = 0. Is the left side greater than 12?"],
+        ["x ≤ −4", "Try x = −4. Does a strict inequality allow equality?"],
+      ],
       title: "Copying AI answers and overlooking the cause of mistakes",
       problem: "You divide both sides of an inequality by a negative number but forget to reverse the sign. Is reading the right answer enough to avoid the mistake next time?",
       solution: "The miss book records missed mixed-drill questions. When a pattern is recognised, it suggests a possible cause. Ask the tutor why, try again yourself and check the reasoning, including explanations from AI.",
@@ -131,8 +198,14 @@ const examples: { href: string; vi: Example; en: Example }[] = [
     },
   },
   {
+    correct: 1,
     href: "/phu-huynh",
     vi: {
+      choices: [
+        ["Cả hai cùng tăng", "Tổng số câu sai cũng thay đổi. So sánh 3/4 với 4/8."],
+        ["Số câu tăng, tỉ lệ giảm", "Em đã dùng đúng tổng số câu sai của từng tuần."],
+        ["Số câu tăng, tỉ lệ giữ nguyên", "Rút gọn 4/8 rồi kiểm tra xem có bằng 3/4 không."],
+      ],
       title: "Điểm số chưa cho thấy con đã tự sửa được gì",
       problem: "Hai tuần liền con được cùng một điểm. Làm sao để bố mẹ biết con đã tiến bộ ở bước nào và còn cần giúp ở đâu?",
       solution: "Báo cáo tuần trên thiết bị của con cho biết số bài con đã tự sửa đúng. Bố mẹ có thể cùng con chọn một bài và hỏi “Lần này con đã đổi cách làm ở bước nào?”",
@@ -142,6 +215,11 @@ const examples: { href: string; vi: Example; en: Example }[] = [
       action: "Xem báo cáo tuần",
     },
     en: {
+      choices: [
+        ["Both increase", "The total number of mistakes changed too. Compare 3/4 with 4/8."],
+        ["The count rises and the rate falls", "You used the right total for each week."],
+        ["The count rises and the rate stays the same", "Simplify 4/8. Is it equal to 3/4?"],
+      ],
       title: "A score can miss the work behind a correction",
       problem: "Your child gets the same score two weeks in a row. How can you find out what they can now do on their own and where they still need help?",
       solution: "The weekly report on your child’s device counts the problems they corrected themselves. Pick one together and ask “Which step did you change this time?”",
@@ -155,6 +233,8 @@ const examples: { href: string; vi: Example; en: Example }[] = [
 
 export function educationChallenges(lang: "vi" | "en") {
   return {
+    right: lang === "vi" ? "Chính xác!" : "Correct!",
+    wrong: lang === "vi" ? "Chưa đúng." : "Not quite.",
     practice: lang === "vi" ? "Bài tập vận dụng" : "Try it yourself",
     hintLabel: lang === "vi" ? "Gợi ý" : "Hint",
     answerLabel: lang === "vi" ? "Xem lời giải" : "Show solution",
@@ -169,6 +249,7 @@ export function educationChallenges(lang: "vi" | "en") {
       : "The aim is for learners to explain ideas and transfer them to new situations. Activities and reports support learning. Long-term effectiveness needs to be evaluated using actual learning outcomes.",
     items: examples.map(example => ({
       ...example[lang],
+      correct: example.correct,
       href: englishHref(lang === "en" ? "/en" : "/", example.href),
     })),
   };

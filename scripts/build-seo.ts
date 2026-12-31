@@ -180,10 +180,15 @@ function howToData(name: string, steps: string[], text: string): Record<string, 
 }
 
 function educationSection(lang: "vi" | "en"): string {
-  const { title, lead, note, items, practice, hintLabel, answerLabel } = educationChallenges(lang);
-  const rows = items.map(item =>
+  const { title, lead, note, items, practice, hintLabel, answerLabel, right, wrong } = educationChallenges(lang);
+  const rows = items.map((item, index) =>
     `<article><div><h3>${escapeHtml(item.title)}</h3>${paragraph(item.problem)}</div><div>${paragraph(item.solution)}<a href="${escapeHtml(item.href)}">${escapeHtml(item.action)} <span aria-hidden="true">→</span></a>
       <details class="education-practice"><summary>${escapeHtml(practice)}</summary>${paragraph(item.question)}
+        <fieldset><legend>${lang === "vi" ? "Chọn đáp án để tự kiểm tra" : "Choose an answer to check it"}</legend>
+          ${item.choices.map(([label, feedback], choice) =>
+            `<details name="practice-${index}"><summary>${escapeHtml(label)}</summary><div><strong>${escapeHtml(choice === item.correct ? right : wrong)}</strong> ${escapeHtml(feedback)}</div></details>`
+          ).join("")}
+        </fieldset>
         <details><summary>${escapeHtml(hintLabel)}</summary>${paragraph(item.hint)}</details>
         <details><summary>${escapeHtml(answerLabel)}</summary>${paragraph(item.answer)}</details>
       </details></div></article>`,
@@ -705,7 +710,7 @@ const englishGradeIndex = "/en/kien-thuc";
 addPage({
   path: englishRoot,
   title: "Bàn Toán — Math grades 1–12, topics and step-by-step solutions",
-  description: "Not just solving the problem, but understanding mathematics. Lessons for grades 1–12 with worked examples, interactive figures, practice and step-by-step solutions.",
+  description: "Learn to think, analyse and solve problems with maths. Lessons for grades 1–12 with worked examples, interactive figures, practice and step-by-step solutions.",
   body: `<article><h1>Learn math with Bàn Toán</h1>${enParagraph("Bàn Toán is a living desk for mathematics from grade 1 to grade 12: read a lesson, move the figures, practise, and read step-by-step solutions on the same page.")}<h2>Mathematics by grade</h2>${linkList(GRADES.map((grade) => ({ href: `${englishGradeIndex}/${grade}`, label: `Grade ${grade}` })))}<h2>Upper-secondary topics</h2>${linkList(topics.filter((topic) => topic.status === "ready").map((topic) => ({ href: `/en/t/${topic.id}`, label: topic.titleEn })))}<h2>Applications</h2><p><a href="/en/khoa-hoc">Applied mathematics in science</a></p><h2>Solving methods</h2><p><a href="${englishMethods}">Solving methods in English</a></p>${educationSection("en")}${storyPreview("en")}</article>`,
   structuredData: [{
     "@context": "https://schema.org",

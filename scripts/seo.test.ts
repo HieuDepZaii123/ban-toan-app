@@ -40,7 +40,7 @@ for (const [page, path, lang] of [[home, "/", "vi"], [english, "/en", "en"], [se
 }
 // Home and About share the same localised examples before JavaScript loads.
 for (const lang of ["vi", "en"] as const) {
-  const { title, lead, note, items, practice, hintLabel, answerLabel } = educationChallenges(lang);
+  const { title, lead, note, items, practice, hintLabel, answerLabel, right, wrong } = educationChallenges(lang);
   for (const page of [lang === "vi" ? home : english, doc((lang === "en" ? "en/" : "") + "gioi-thieu/index.html")]) {
     const section = page.querySelector('section[aria-labelledby="van-de-giao-duc"]');
     assert.ok(section);
@@ -54,8 +54,15 @@ for (const lang of ["vi", "en"] as const) {
     assert.equal(section.querySelectorAll("details[open]").length, 0);
     for (const [index, item] of items.entries()) {
       const task = tasks[index]!;
-      assert.deepEqual([...task.querySelectorAll("summary")].map(el => el.textContent), [practice, hintLabel, answerLabel]);
+      assert.deepEqual([...task.querySelectorAll(":scope > summary, :scope > details > summary")].map(el => el.textContent), [practice, hintLabel, answerLabel]);
       assert.deepEqual([...task.querySelectorAll("p")].map(el => el.textContent), [item.question, item.hint, item.answer]);
+      const choices = task.querySelectorAll("fieldset details");
+      assert.equal(choices.length, 3);
+      for (const [i, choice] of [...choices].entries()) {
+        assert.equal(choice.getAttribute("name"), "practice-" + index);
+        assert.equal(choice.querySelector("summary")?.textContent, item.choices[i]![0]);
+        assert.equal(choice.querySelector("div")?.textContent, (i === item.correct ? right : wrong) + " " + item.choices[i]![1]);
+      }
       const target = new URL(item.href, site);
       assert.equal(target.origin, site.origin);
       const destination = doc(target.pathname.slice(1) + "/index.html");
@@ -70,9 +77,9 @@ for (const lang of ["vi", "en"] as const) {
   }
 }
 /* Câu định vị thương hiệu đứng đầu mô tả trang chủ ở cả hai bản. */
-assert.ok(home.querySelector('meta[name="description"]')?.getAttribute("content")?.startsWith("Không chỉ giải được bài toán, mà còn hiểu được Toán học."));
-assert.ok(home.querySelector('meta[property="og:description"]')?.getAttribute("content")?.startsWith("Không chỉ giải được bài toán, mà còn hiểu được Toán học."));
-assert.ok(english.querySelector('meta[name="description"]')?.getAttribute("content")?.startsWith("Not just solving the problem, but understanding mathematics."));
+assert.ok(home.querySelector('meta[name="description"]')?.getAttribute("content")?.startsWith("Học cách tư duy, phân tích và giải quyết vấn đề bằng toán học."));
+assert.ok(home.querySelector('meta[property="og:description"]')?.getAttribute("content")?.startsWith("Học cách tư duy, phân tích và giải quyết vấn đề bằng toán học."));
+assert.ok(english.querySelector('meta[name="description"]')?.getAttribute("content")?.startsWith("Learn to think, analyse and solve problems with maths."));
 for (const page of [home, english]) {
   assert.equal(page.querySelector('link[hreflang="vi"]')?.getAttribute("href"), site.href);
   assert.equal(page.querySelector('link[hreflang="en"]')?.getAttribute("href"), new URL("/en", site).href);
