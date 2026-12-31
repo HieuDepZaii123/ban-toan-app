@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { dangOf, gradeDangs } from "../grades/dangTable.ts";
-import { questionsForGrade, type GradeQuestion } from "../grades/practiceBank.ts";
-import { originalPracticeId } from "../grades/practiceId.ts";
+import { dangOf, gradeDangs } from "./dangTable.ts";
+import { questionsForGrade, type GradeQuestion } from "./practiceBank.ts";
+import { originalPracticeId } from "./practiceId.ts";
 import {
   GRADE_PRACTICE_KEY,
   answerGrade,
@@ -10,7 +10,7 @@ import {
   parseGradeBag,
   rememberGrade,
   type GradePracticeBag,
-} from "../grades/practiceStore.ts";
+} from "./practiceStore.ts";
 import { A } from "../lib/route.tsx";
 import { displayOrder } from "../lib/prng.ts";
 import { t } from "../lib/text.ts";

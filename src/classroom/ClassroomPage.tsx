@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { track } from "../lib/usage.ts";
 import { usePremium } from "../premium/license.ts";
-import { assignmentLink, bankById, questionsFor } from "../classroom/bank.ts";
-import { decodeResult, findResultCodes, newAssignmentId, MAX_ITEMS, MAX_TITLE, type Assignment, type Result } from "../classroom/codec.ts";
+import { assignmentLink, bankById, questionsFor } from "./bank.ts";
+import { decodeResult, findResultCodes, newAssignmentId, MAX_ITEMS, MAX_TITLE, type Assignment, type Result } from "./codec.ts";
 import {
   addAssignment,
   addResults,
@@ -15,7 +15,7 @@ import {
   saveClassBook,
   gradebookCsv,
   type ClassBook,
-} from "../classroom/store.ts";
+} from "./store.ts";
 import { downloadBytes } from "../docs/download.ts";
 import { gradeDangs } from "../grades/dangTable.ts";
 import { freshSeed, shuffleIds } from "../lib/prng.ts";

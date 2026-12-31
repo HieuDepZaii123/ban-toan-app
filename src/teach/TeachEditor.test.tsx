@@ -1,8 +1,8 @@
 import { cleanup, fireEvent, screen, within } from "@testing-library/react";
 import { beforeEach, expect, test } from "vitest";
 import { setLang } from "../lib/store.ts";
-import { DocPage } from "../pages/DocPage.tsx";
-import { PhieuPage } from "../pages/PhieuPage.tsx";
+import { DocPage } from "../docs/DocPage.tsx";
+import { PhieuPage } from "./PhieuPage.tsx";
 import { renderAt } from "../test/render.tsx";
 import { openHash } from "./codec.ts";
 import { loadLibrary } from "./store.ts";

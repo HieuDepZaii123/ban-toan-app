@@ -1,8 +1,8 @@
 import { StrictMode } from "react";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { expect, test, vi } from "vitest";
-import { questionsForGrade } from "../grades/practiceBank.ts";
-import { GRADE_PRACTICE_KEY } from "../grades/practiceStore.ts";
+import { questionsForGrade } from "./practiceBank.ts";
+import { GRADE_PRACTICE_KEY } from "./practiceStore.ts";
 import { RouteProvider } from "../lib/route.tsx";
 import { setLang } from "../lib/store.ts";
 import { renderAt } from "../test/render.tsx";

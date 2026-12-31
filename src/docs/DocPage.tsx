@@ -1,12 +1,12 @@
 import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { useRoute } from "../lib/useRoute.ts";
-import { exportDoc } from "../docs/exportFile.ts";
-import { downloadBytes } from "../docs/download.ts";
-import { clearDocDraft, readDocDraft, writeDocDraft } from "../docs/draft.ts";
-import { docSamples } from "../docs/samples.ts";
-import { FigureInsert } from "../docs/FigureInsert.tsx";
-import "../docs/figures.css";
-import { renderDoc } from "../docs/render.ts";
+import { exportDoc } from "./exportFile.ts";
+import { downloadBytes } from "./download.ts";
+import { clearDocDraft, readDocDraft, writeDocDraft } from "./draft.ts";
+import { docSamples } from "./samples.ts";
+import { FigureInsert } from "./FigureInsert.tsx";
+import "./figures.css";
+import { renderDoc } from "./render.ts";
 import { t } from "../lib/text.ts";
 import { PageFrame } from "../ui/PageFrame.tsx";
 import { useLang } from "../ui/useLang.ts";
@@ -114,7 +114,7 @@ function PrintEditor({ tabs }: { tabs: ReactNode }) {
     const filename = `ban-toan.${kind}`;
     try {
       if (kind === "txt") {
-        const { docToTxt } = await import("../docs/plain.ts");
+        const { docToTxt } = await import("./plain.ts");
         downloadBytes(docToTxt(text), filename, "text/plain;charset=utf-8");
       } else {
         await exportDoc(kind, text, "ban-toan");

@@ -10,7 +10,7 @@ assert.equal(routeGroup("C:\\app\\src\\content\\grades\\lop10.ts"), "grade-10");
 assert.equal(routeGroup("/app/src/content/i18n/grades/grade-12.json"), "grade-12");
 assert.equal(routeGroup("/app/src/labs/ShapeLab.tsx"), "topic-triangle");
 assert.equal(routeGroup("/app/src/content/vary/dss/sequence.ts"), "topic-sequence");
-assert.equal(routeGroup("/app/src/pages/WorkshopPage.tsx"), "xuong-hinh");
+assert.equal(routeGroup("/app/src/workshop/WorkshopPage.tsx"), "xuong-hinh");
 assert.equal(routeGroup("/app/src/docs/pdf.ts"), undefined);
 
 const shell = '<meta charset="UTF-8" /><script>one()\r\ntwo()</script><script src="/local.js"></script>';

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { deviceId } from "../lib/device.ts";
 import { track } from "../lib/usage.ts";
-import { criteria, isCriterion, markingPrompts, type Criterion } from "../check/criteria.ts";
+import { criteria, isCriterion, markingPrompts, type Criterion } from "./criteria.ts";
 import { A } from "../lib/route.tsx";
 import { t } from "../lib/text.ts";
 import { savedLicense } from "../premium/license.ts";

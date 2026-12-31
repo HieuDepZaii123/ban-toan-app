@@ -1,11 +1,11 @@
 import { AdvancedCalc } from "./AdvancedCalc.tsx";
-import { CalculatorGuide } from "../calc/CalculatorGuide.tsx";
-import { slots, registerKey, readRegisters, type Slot } from "../calc/memory.ts";
-import { BASES, BASE_INPUT_LIMIT, convertBase } from "../calc/base.ts";
-import { FunctionPlotter } from "../calc/FunctionPlotter.tsx";
+import { CalculatorGuide } from "./CalculatorGuide.tsx";
+import { slots, registerKey, readRegisters, type Slot } from "./memory.ts";
+import { BASES, BASE_INPUT_LIMIT, convertBase } from "./base.ts";
+import { FunctionPlotter } from "./FunctionPlotter.tsx";
 import { useEffect, useRef, useState } from "react";
-import { evaluate, formatCalc, type CalcCode, type CalcMode } from "../calc/evaluate.ts";
-import { pushHistory, readAns, readHistory, readMode, writeAns, writeHistory, writeMode, type CalcEntry } from "../calc/memory.ts";
+import { evaluate, formatCalc, type CalcCode, type CalcMode } from "./evaluate.ts";
+import { pushHistory, readAns, readHistory, readMode, writeAns, writeHistory, writeMode, type CalcEntry } from "./memory.ts";
 import type { Lang } from "../lib/math.ts";
 import { t } from "../lib/text.ts";
 import { PageFrame } from "../ui/PageFrame.tsx";

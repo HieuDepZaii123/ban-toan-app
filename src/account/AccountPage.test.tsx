@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { screen } from "@testing-library/react";
 import { renderAt } from "../test/render.tsx";
-import { resetAuthClientForTest } from "../account/auth.ts";
+import { resetAuthClientForTest } from "./auth.ts";
 import { AccountPage } from "./AccountPage.tsx";
 
 describe("AccountPage", () => {
