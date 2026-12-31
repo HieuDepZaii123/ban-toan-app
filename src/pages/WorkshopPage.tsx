@@ -16,6 +16,7 @@ const Centers = lazy(() => import("../workshop/Centers.tsx").then(m => ({ defaul
 const RoundLab = lazy(() => import("../workshop/RoundLab.tsx").then(m => ({ default: m.RoundLab })));
 const Studio = lazy(() => import("../workshop/Studio.tsx").then(m => ({ default: m.Studio })));
 const CircleTask = lazy(() => import("../workshop/CircleTask.tsx").then(m => ({ default: m.CircleTask })));
+const SpaceView = lazy(() => import("../workshop/SpaceView.tsx").then(m => ({ default: m.SpaceView })));
 const CubeLab = lazy(() => import("../workshop/CubeLab.tsx").then(m => ({ default: m.CubeLab })));
 const Composite = lazy(() => import("../workshop/Composite.tsx").then(m => ({ default: m.Composite })));
 const SolidConstruct = lazy(() => import("../workshop/SolidConstruct.tsx").then(m => ({ default: m.SolidConstruct })));
@@ -62,6 +63,7 @@ const areas = [
     icon: "M12 2 3 7v10l9 5 9-5V7ZM3 7l9 5 9-5M12 12v10",
     label: ["Khảo sát khối", "Solids"],
     tools: [
+      { label: ["Nhìn hình không gian", "See space geometry"], id: "nhin-3d", View: SpaceView },
       {
         label: ["Kích thước và thể tích", "Dimensions and volume"],
         id: "kich-thuoc", View: SolidBench,

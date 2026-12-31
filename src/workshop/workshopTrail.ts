@@ -33,6 +33,12 @@ export const trail = {
     hint:["Chiếu vuông góc xuống Oxy, giữ nguyên x và y.","Keep x and y unchanged in the orthogonal projection."],
     solution:["Chân chiếu là (2, 3, 0). Khoảng cách bằng |4 − 0| = 4.","The foot is (2, 3, 0). The distance is |4 − 0| = 4."],answer:4
   },
+  "nhin-3d":{
+    tags:"hình không gian 3d xoay góc khoảng cách hình chiếu chân đường vuông góc giao tuyến lát cắt thể tích chóp lăng trụ space geometry rotate angle distance projection foot perpendicular slice volume pyramid prism",
+    prompt:["Chóp S.ABCD có SA ⊥ đáy, đáy là hình vuông cạnh 1 và SA = 1. Góc giữa SC và đáy là φ. Tính tan²φ.","Pyramid S.ABCD has SA ⊥ base, a unit square base and SA = 1. Let φ be the angle between SC and the base. Find tan²φ."],
+    hint:["Hình chiếu của SC lên đáy là AC, nên φ là góc SCA.","The projection of SC onto the base is AC, so φ is angle SCA."],
+    solution:["AC = √2 nên tan φ = SA/AC = 1/√2 và tan²φ = 0,5.","AC = √2, so tan φ = SA/AC = 1/√2 and tan²φ = 0.5."],answer:0.5
+  },
   "kich-thuoc":{
     tags:"so sánh khối chóp lăng trụ prism pyramid compare volume",
     prompt:["Hình chóp có diện tích đáy 12 và chiều cao vuông góc 6. Thể tích bằng bao nhiêu?","A pyramid has base area 12 and perpendicular height 6. What is its volume?"],
