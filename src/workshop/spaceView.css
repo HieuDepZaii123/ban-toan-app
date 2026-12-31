@@ -19,8 +19,8 @@
 .sv-value { margin: 0; font-size: 1.05rem; }
 .sv-hint { margin: 0; padding: 6px 10px; border-left: 3px solid var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); border-radius: 6px; }
 .sv-legend { list-style: none; padding: 0; margin: 4px 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .85rem; }
-.sv-legend li { display: flex; align-items: center; gap: 6px; }
-.sv-key { display: inline-block; width: 22px; height: 0; border-top: 3px solid; }
+.sv-legend li { display: flex; align-items: center; justify-content: flex-start; gap: 6px; text-align: left; margin: 0; }
+.sv-key { flex: none; display: inline-block; width: 22px; height: 0; border-top: 3px solid; }
 .sv-key-given { border-color: var(--accent); }
 .sv-key-perp { border-color: #c4552a; }
 .sv-key-proj { border-color: #2e9e6b; }

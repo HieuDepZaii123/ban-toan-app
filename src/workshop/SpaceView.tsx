@@ -229,6 +229,16 @@ export function SpaceView() {
       ...(visual ? Object.entries(visual.points).filter(([, p]) => appear(p) <= shown).map(([name, p]) => ({ name, p, hot: true })) : []),
     ];
     const mid = at(centre);
+    // Các điểm chồng lên nhau trên màn hình (như A và B khi nhìn dọc AB) dùng chung một nhãn "A, B".
+    const groups: { names: string[]; q: { x: number; y: number }; hot: boolean }[] = [];
+    for (const { name, p, hot } of labels) {
+      const q = at(p);
+      const same = groups.find((g) => Math.hypot(g.q.x - q.x, g.q.y - q.y) < 7);
+      if (same) {
+        if (!same.names.includes(name)) same.names.push(name);
+        same.hot ||= hot;
+      } else groups.push({ names: [name], q, hot });
+    }
     figure = (
       <>
         {faces.map(({ f }, i) => (
@@ -243,14 +253,17 @@ export function SpaceView() {
         {segs.map((s, i) => line(s.a, s.b, `sv-${s.role}`, `s${i}`))}
         {rights.map((c, i) => rightMark(c, `r${i}`))}
         {angle && angleMark(angle)}
-        {labels.map(({ name, p, hot }) => {
-          const q = at(p);
+        {groups.map(({ names, q, hot }) => {
           const dx = q.x - mid.x, dy = q.y - mid.y;
           const d = Math.hypot(dx, dy) || 1;
+          const text = names.join(", ");
+          // Nhãn nằm phía ngoài hình; nhãn dài (nhiều điểm trùng nhau khi nhìn dọc) neo theo phía để không đè lên hình.
+          const side = dx / d;
+          const anchor = side < -0.4 ? "end" : side > 0.4 ? "start" : "middle";
           return (
-            <g key={`n${name}`}>
+            <g key={`n${names.join("")}`}>
               <circle cx={q.x} cy={q.y} r={hot ? 4.6 : 3.2} className={hot ? "solid-hot" : "tri-dot"} />
-              <text x={q.x + (dx / d) * 13 - 5} y={q.y + (dy / d) * 13 + 5} className="tri-name">{name}</text>
+              <text x={q.x + side * 11} y={q.y + (dy / d) * 14 + 5} textAnchor={anchor} className="tri-name">{text}</text>
             </g>
           );
         })}
@@ -266,7 +279,7 @@ export function SpaceView() {
   const sliceRatio = slice ? slice.ratio : 0;
 
   return (
-    <section className="tool-card sv" aria-labelledby={`${id}-t`}>
+    <section className="tool-card sv">
       <h3 id={`${id}-t`}>{tr("Nhìn hình không gian", "See space geometry")}</h3>
       <p>{tr("Chọn một khối quen thuộc trong đề THPT, xoay nó bằng tay và xem từng bước dựng hình cho góc, khoảng cách, lát cắt.", "Pick a solid from typical exam problems, turn it by hand, and watch each construction step for angles, distances and slices.")}</p>
 
