@@ -58,7 +58,12 @@ export function SpaceView() {
   const shape = SHAPES.find((s) => s.id === shapeId)!;
   const heightMode = shape.modes.find((m) => m.id === "height")!;
   const [hText, setH] = useState(heightMode.field.init);
-  const [mode, setMode] = useState<"ask" | "cut">("ask");
+  const [mode, setMode] = useState<"ask" | "cut" | "own">("ask");
+  // Tự dựng hình: dữ kiện, điểm thêm và câu hỏi do người học tự đặt.
+  const [ownMode, setOwnMode] = useState(shape.modes[0]!.id);
+  const [ownValues, setOwnValues] = useState<Record<string, string>>({});
+  const [ownAux, setOwnAux] = useState(shape.aux);
+  const [ownQ, setOwnQ] = useState(shape.questions[0]!);
   const [qi, setQi] = useState(0);
   const [step, setStep] = useState(0);
   const [look, setLook] = useState<Look>(START);
@@ -76,9 +81,15 @@ export function SpaceView() {
 
   const hValue = parseLength(hText, 1);
   const result = useMemo(
-    () => solveSolid(shapeId, { [heightMode.field.key]: hText }, heightMode.id, "a", shape.aux, shape.questions.join("\n")),
-    [shapeId, hText, heightMode, shape],
+    () => mode === "own"
+      ? solveSolid(shapeId, ownValues, ownMode, "a", ownAux, ownQ)
+      : solveSolid(shapeId, { [heightMode.field.key]: hText }, heightMode.id, "a", shape.aux, shape.questions.join("\n")),
+    [mode, shapeId, hText, heightMode, shape, ownValues, ownMode, ownAux, ownQ],
   );
+  const ownMd = shape.modes.find((m) => m.id === ownMode) ?? shape.modes[0]!;
+  const ownErrors = mode === "own" && result.ok ? result.solved.answers.filter((a) => !isAnswer(a)) as { query: string; error: string }[] : [];
+  // Tên các điểm người học tự thêm, để luôn hiện nhãn của chúng trên hình.
+  const ownNames = mode === "own" ? ownAux.split(/[\n;]+/).map((l) => /^\s*([A-Z]'?)/.exec(l.replace(/[’′`´]/g, "'"))?.[1]).filter((n): n is string => !!n) : [];
   const solved = result.ok ? result.solved : null;
   const answers = solved ? solved.answers.filter(isAnswer) : [];
   const current = answers[Math.min(qi, answers.length - 1)];
@@ -93,7 +104,7 @@ export function SpaceView() {
   const solidNames = geo.names;
   const size = geo.size;
   const visual = useMemo(() => {
-    if (!result.ok || mode !== "ask") return null;
+    if (!result.ok || mode === "cut") return null;
     const list = result.solved.answers.filter(isAnswer);
     const a = list[Math.min(qi, list.length - 1)];
     if (!a) return null;
@@ -140,6 +151,23 @@ export function SpaceView() {
     setQi(0);
     setStep(0);
     setHint(false);
+    setOwnMode(sh.modes[0]!.id);
+    setOwnValues({});
+    setOwnAux(sh.aux);
+    setOwnQ(sh.questions[0]!);
+  }
+  /** Thêm một dòng mẫu, đặt tên điểm mới chưa dùng. */
+  function addPoint(kind: "mid" | "centroid" | "foot" | "ratio") {
+    const used = new Set([...solidNames, ...ownNames, ...Object.keys(solved?.P ?? {})]);
+    const n = ["M", "N", "P", "Q", "K", "E", "F", "G", "H", "J", "L", "T"].find((x) => !used.has(x)) ?? "X";
+    const [a, b, c] = solidNames;
+    const top = solidNames[solidNames.length - 1]!;
+    const face = solved?.built.faces.find((f) => !f.includes(a!)) ?? solidNames.slice(1, 4);
+    const line = kind === "mid" ? `${n}: trung điểm ${top}${b}`
+      : kind === "centroid" ? `${n}: trọng tâm ${a}${b}${c}`
+      : kind === "foot" ? `${n}: hình chiếu ${a} lên (${face.slice(0, 3).join("")})`
+      : `${n}: trên ${top}${c}, ${top}${n} = 2${n}${c}`;
+    setOwnAux((t) => (t.trim() ? `${t.trimEnd()}\n${line}` : line));
   }
 
   /* ---------- Chiếu lên màn hình ---------- */
@@ -238,7 +266,7 @@ export function SpaceView() {
     };
     const labels: { name: string; p: P3; hot: boolean }[] = [
       ...solidNames.map((n) => ({ name: n, p: built.P[n]!, hot: false })),
-      ...(visual ? visual.named.filter((n) => !solidNames.includes(n) && solved.P[n]).map((n) => ({ name: n, p: solved.P[n]!, hot: false })) : []),
+      ...[...new Set([...(visual ? visual.named : []), ...ownNames])].filter((n) => !solidNames.includes(n) && solved.P[n]).map((n) => ({ name: n, p: solved.P[n]!, hot: false })),
       ...(visual ? Object.entries(visual.points).filter(([, p]) => appear(p) <= shown).map(([name, p]) => ({ name, p, hot: true })) : []),
     ];
     const mid = at(centre);
@@ -305,21 +333,74 @@ export function SpaceView() {
       </div>
       <p className="solid-title">{tr(titleVi, titleEn)}</p>
 
-      <label className="sv-range">
+      {mode !== "own" && <label className="sv-range">
         <span>{tr("Chiều cao", "Height")} h = {Number.isFinite(hValue) ? plain(hValue, 1, true) : hText}</span>
         <input type="range" min={0.3} max={2.5} step={0.05} value={Number.isFinite(hValue) ? hValue : 1}
           aria-valuetext={Number.isFinite(hValue) ? plain(hValue, 1, true) : hText}
           onChange={(ev) => setH(String(Number(ev.target.value)))} />
-      </label>
+      </label>}
 
       <div className="read-switch" role="group" aria-label={tr("Chế độ", "Mode")}>
         <button type="button" aria-pressed={mode === "ask"} onClick={() => setMode("ask")}>{tr("Góc và khoảng cách", "Angles and distances")}</button>
         <button type="button" aria-pressed={mode === "cut"} onClick={() => setMode("cut")}>{tr("Lát cắt và thể tích", "Slices and volume")}</button>
+        <button type="button" aria-pressed={mode === "own"} onClick={() => { setMode("own"); setQi(0); setStep(0); setHint(false); }}>{tr("Tự dựng hình", "Build your own")}</button>
       </div>
+
+      {mode === "own" && (
+        <div className="sv-own">
+          <p>{tr("Đặt dữ kiện theo đề của bạn, thêm điểm và gõ câu hỏi. Độ dài viết theo a, như 2a, a√3 hoặc a√3/2.", "Enter your problem's data, add points and type questions. Write lengths in terms of a, like 2a, a√3 or a√3/2.")}</p>
+          <div className="sv-own-fields">
+            {shape.fields.map((f) => (
+              <label key={f.key} className="sv-range">
+                <span>{f.label}</span>
+                <input type="text" inputMode="text" value={ownValues[f.key] ?? f.init} onChange={(ev) => setOwnValues((v) => ({ ...v, [f.key]: ev.target.value }))} />
+              </label>
+            ))}
+            <label className="sv-range">
+              <span>{tr("Đề cho thêm", "Also given")}</span>
+              <select value={ownMd.id} onChange={(ev) => { setOwnMode(ev.target.value); setOwnValues((v) => { const next = { ...v }; delete next[ownMd.field.key]; return next; }); }}>
+                {shape.modes.map((m) => <option key={m.id} value={m.id}>{m.label}</option>)}
+              </select>
+            </label>
+            <label className="sv-range">
+              <span>{ownMd.field.label}{ownMd.field.kind === "deg" ? " (°)" : ""}</span>
+              <input type="text" inputMode={ownMd.field.kind === "deg" ? "decimal" : "text"} value={ownValues[ownMd.field.key] ?? ownMd.field.init} onChange={(ev) => setOwnValues((v) => ({ ...v, [ownMd.field.key]: ev.target.value }))} />
+            </label>
+          </div>
+          <label className="sv-range">
+            <span>{tr("Điểm thêm (mỗi dòng một điểm)", "Extra points (one per line)")}</span>
+            <textarea rows={3} value={ownAux} onChange={(ev) => setOwnAux(ev.target.value)}
+              placeholder={"M: trung điểm SC\nG: trọng tâm SAB\nH: hình chiếu A lên (SBC)\nN: trên SB, SN = 2NB"} />
+          </label>
+          <div className="solid-turn" role="group" aria-label={tr("Thêm nhanh một điểm", "Quick-add a point")}>
+            <button type="button" onClick={() => addPoint("mid")}>+ {tr("trung điểm", "midpoint")}</button>
+            <button type="button" onClick={() => addPoint("centroid")}>+ {tr("trọng tâm", "centroid")}</button>
+            <button type="button" onClick={() => addPoint("foot")}>+ {tr("hình chiếu", "projection")}</button>
+            <button type="button" onClick={() => addPoint("ratio")}>+ {tr("chia đoạn", "divide a segment")}</button>
+          </div>
+          <label className="sv-range">
+            <span>{tr("Câu hỏi của bạn (mỗi dòng một câu)", "Your questions (one per line)")}</span>
+            <textarea rows={2} value={ownQ} onChange={(ev) => { setOwnQ(ev.target.value); setStep(0); }}
+              placeholder={"d(M, (SAB))\ngóc(SC, (ABCD))\nd(AB, SC)"} />
+          </label>
+          <div className="solid-turn" role="group" aria-label={tr("Câu hỏi mẫu", "Sample questions")}>
+            {shape.questions.slice(0, 4).map((q) => (
+              <button key={q} type="button" onClick={() => setOwnQ((t) => (t.trim() ? `${t.trimEnd()}\n${q}` : q))}>+ {qLabel(q)}</button>
+            ))}
+          </div>
+          {ownErrors.map((e) => <p key={e.query} className="solid-error" role="alert"><MathText text={`${e.query}: ${e.error}`} /></p>)}
+          {result.ok && result.solved.steps.length > 0 && (
+            <details className="sv-own-notes">
+              <summary>{tr("Hình bạn vừa dựng", "Your figure")}</summary>
+              <ul>{result.solved.steps.map((st, i) => <li key={i}><MathText text={st} /></li>)}</ul>
+            </details>
+          )}
+        </div>
+      )}
 
       {!result.ok && <p className="solid-error" role="alert"><MathText text={result.message} /></p>}
 
-      {mode === "ask" && answers.length > 0 && (
+      {mode !== "cut" && answers.length > 0 && (
         <label className="sv-range">
           <span>{tr("Câu hỏi", "Question")}</span>
           <select value={Math.min(qi, answers.length - 1)} onChange={(ev) => { setQi(Number(ev.target.value)); setStep(0); setHint(false); }}>
