@@ -61,9 +61,9 @@ export function dangsByTopic(): { topic: string; grade: number; dangs: Dang[] }[
     .filter((group) => group.dangs.length > 0);
 }
 
-/** Ba dạng mở cho bản miễn phí: dạng đầu tiên của mỗi lớp 10, 11, 12. */
+/** Ba dạng mở cho bản miễn phí: dạng đứng đầu danh sách của mỗi lớp 10, 11, 12. */
 export const FREE_DANGS: readonly string[] = [10, 11, 12]
-  .map((grade) => DANGS.find((dang) => dang.grade === grade)?.slug)
+  .map((grade) => dangsByTopic().find((group) => group.grade === grade)?.dangs[0]?.slug)
   .filter((slug): slug is string => !!slug);
 
 function hash(text: string): number {

@@ -26,3 +26,5 @@
 .pacing td.is-over { color: var(--clay); font-weight: 600; }
 .pacing ul { margin: 0 0 8px; padding-left: 1.2rem; }
 .mix-progress { font-variant-numeric: tabular-nums; }
+/* Phân số trong lựa chọn cao hơn dòng chữ một chút: không hiện thanh cuộn dọc nhỏ cạnh phân số. */
+.review-card .choice-body, .faded-ask .choice-body { overflow-y: hidden; padding-block: 3px; }

@@ -31,6 +31,12 @@ describe("bài mẫu làm mờ dần", () => {
   it("ba dạng miễn phí là một dạng mỗi lớp", () => {
     expect(FREE_DANGS).toHaveLength(3);
     expect(FREE_DANGS.map((slug) => dangBySlug(slug)!.grade)).toEqual([10, 11, 12]);
+    // Đứng đầu danh sách của lớp, để người mới thấy ngay dạng mở miễn phí.
+    const groups = dangsByTopic();
+    for (const slug of FREE_DANGS) {
+      const grade = dangBySlug(slug)!.grade;
+      expect(groups.find((group) => group.grade === grade)!.dangs[0]!.slug).toBe(slug);
+    }
   });
 
   it("tìm được dạng của một câu", () => {
