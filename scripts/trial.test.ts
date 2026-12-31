@@ -106,7 +106,7 @@ assert.equal(((await second.json()) as { error: string }).error, "trial_used");
 // Mua trong lúc thử (ngày thứ 4): máy chủ chỉ ghi khi mã mua là đơn đã trả.
 NOW += 3 * 86_400_000;
 const base: OrderRow = {
-  orderId: "ord-t1", requestId: "r-t1", email: "a@example.com", plan: "month", tier: "pro", method: "bank", amount: 69_000,
+  orderId: "ord-t1", requestId: "r-t1", email: "a@example.com", plan: "month", tier: "pro", method: "bank", amount: 99_000,
   transferCode: "BTTRIA0001", status: "pending", createdAt: NOW, expiresAt: NOW + 15 * 60_000,
   paidAt: null, momoTransId: null, licenseKey: null, licenseHash: null, payUrl: "", deeplink: "", qrCodeUrl: "",
   cryptoChain: null, cryptoAsset: null, cryptoUnits: null, cryptoRate: null, cryptoSuffix: null, cryptoSource: null, cryptoTx: null,
@@ -114,7 +114,7 @@ const base: OrderRow = {
 };
 await store.insertOrder(base);
 assert.equal((await post("convert", { trialKey: first.key, key: "bt_" + "n".repeat(40) })).status, 404, "an unpaid or unknown key is not a sale");
-const paid = await store.markPaid("ord-t1", NOW, 69_000, null, "bank", "tx-t1");
+const paid = await store.markPaid("ord-t1", NOW, 99_000, null, "bank", "tx-t1");
 assert.ok(paid.ok && paid.licenseKey);
 const paidKey = paid.ok ? paid.licenseKey! : "";
 assert.equal((await post("convert", { trialKey: first.key, key: first.key })).status, 400, "a trial key is not a sale");

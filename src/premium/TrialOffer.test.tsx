@@ -17,7 +17,7 @@ const plans = () => ({
     plans: [{ id: "month", amount: 49000, days: 30 }, { id: "year", amount: 399000, days: 365 }],
     tiers: [
       { id: "plus", name: "Plus", sellable: true, plans: [{ id: "month", amount: 49000, days: 30 }, { id: "year", amount: 399000, days: 365 }] },
-      { id: "pro", name: "Pro", sellable: true, plans: [{ id: "month", amount: 69000, days: 30 }, { id: "year", amount: 549000, days: 365 }] },
+      { id: "pro", name: "Pro", sellable: true, plans: [{ id: "month", amount: 99000, days: 30 }, { id: "year", amount: 799000, days: 365 }] },
       { id: "teacher", name: "Teacher", sellable: true, plans: [{ id: "month", amount: 99000, days: 30 }, { id: "year", amount: 799000, days: 365 }] },
     ],
   },
@@ -77,7 +77,7 @@ describe("7-day trial", () => {
     expect(screen.getByText(/Your work, knowledge map and mistake log stay on this device/)).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Start the .* trial/ })).not.toBeInTheDocument();
     await userEvent.setup().click(screen.getByRole("button", { name: "See Pro prices" }));
-    expect(await screen.findByText(/69\.000 đ for 30 days/)).toBeInTheDocument();
+    expect(await screen.findByText(/99\.000 đ for 30 days/)).toBeInTheDocument();
   });
 
   test("tells a device that has already had a trial", async () => {

@@ -100,8 +100,8 @@ function bounded(value: string | undefined, fallback: number, min: number, max: 
 /** Giá mặc định khi chưa đặt biến môi trường. Plus giữ giá của gói Premium cũ. */
 const DEFAULT_PRICES: Record<TierId, { month: number; year: number }> = {
   plus: { month: 49000, year: 399000 },
-  pro: { month: 69000, year: 549000 },
-  premium: { month: 89000, year: 699000 },
+  pro: { month: 99000, year: 799000 },
+  premium: { month: 149000, year: 1199000 },
   teacher: { month: 99000, year: 799000 },
 };
 
