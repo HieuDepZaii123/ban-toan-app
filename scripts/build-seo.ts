@@ -451,6 +451,8 @@ for (const en of [false, true]) {
 const spaPages: Array<{ path: string; title: string; description: string; noindex?: boolean }> = [
   { path: "/nang-cap", title: "Các gói Plus, Pro, Premium, Teacher · Bàn Toán", description: "Bốn gói trả phí của Bàn Toán: Plus, Pro, Premium cho học sinh và Teacher cho thầy cô. Bài học và luyện tập vẫn miễn phí." },
   { path: "/tai-khoan", title: "Tài khoản · Bàn Toán", description: "Đăng nhập bằng email để giữ gói đã mua khi đổi máy. Tài khoản không bắt buộc.", noindex: true },
+  { path: "/bai-mau", title: "Bài mẫu rồi tự làm · Bàn Toán", description: "Học từng dạng toán THPT qua ba chặng: xem bài mẫu và tự giải thích từng bước, làm cùng một câu, rồi tự làm một câu." },
+  { path: "/on-tron", title: "Ôn trộn hằng ngày · Bàn Toán", description: "Tám câu mỗi ngày trộn các chủ đề đã học, không ghi tên chủ đề, kèm câu đã thuộc quay lại sau 30 và 60 ngày để chống quên." },
   { path: "/lo-trinh", title: "Lộ trình ôn thi tới ngày thi · Bàn Toán", description: "Chọn ngày thi, Bàn Toán chia số tuần còn lại theo chủ đề bạn mất điểm nhiều nhất, mỗi tuần một đề thi thử." },
   { path: "/chinh-sach", title: "Chính sách · Bàn Toán", description: "Chính sách bảo mật, hoàn tiền và yêu cầu dữ liệu cá nhân của Bàn Toán." },
   { path: "/de-thi", title: "Đề thi Toán theo lớp và chủ đề · Bàn Toán", description: "Đề kiểm tra giữa kì, cuối kì và đề từng chương cho lớp 1–12, đề theo chủ đề THPT và đại học, mỗi đề ba mã đề, chấm ngay, có lời giải và in được, miễn phí." },

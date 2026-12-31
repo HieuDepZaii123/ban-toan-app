@@ -28,13 +28,16 @@ import { MathText } from "../ui/MathText.tsx";
 import { PageFrame } from "../ui/PageFrame.tsx";
 import { useLang } from "../ui/useLang.ts";
 import { track } from "../lib/usage.ts";
+import "../effective/effective.css";
+import { markAnswers, pacing, readMarks, PART_BUDGET, type Marks } from "../effective/pacing.ts";
+import { canUse } from "../premium/features.ts";
 
 const KEY = EXAM_KEY;
 const HISTORY = 30;
 const LIMIT_MS = EXAM_MINUTES_2025 * 60_000;
 
 /** `focus` lists the weak topics a focus paper aims at; an ordinary paper has none. */
-type Sitting = { seed: number; startedAt: number; answers: Answers; focus?: string[] };
+type Sitting = { seed: number; startedAt: number; answers: Answers; focus?: string[]; marks?: Marks };
 type Finished = Sitting & { finishedAt: number };
 type HistoryRow = { at: number; total: number; mcq: number; tf: number; short: number };
 type Saved = { active: Sitting | null; last: Finished | null; history: HistoryRow[] };
@@ -54,7 +57,8 @@ function readAnswers(value: unknown): Answers {
 function readSitting(value: unknown): Sitting | null {
   if (!isRecord(value) || typeof value.seed !== "number" || typeof value.startedAt !== "number") return null;
   const focus = cleanFocus(value.focus);
-  return { seed: value.seed >>> 0, startedAt: value.startedAt, answers: readAnswers(value.answers), ...(focus.length ? { focus } : {}) };
+  const marks = readMarks(value.marks);
+  return { seed: value.seed >>> 0, startedAt: value.startedAt, answers: readAnswers(value.answers), ...(focus.length ? { focus } : {}), ...(Object.keys(marks).length ? { marks } : {}) };
 }
 
 function load(): Saved {
@@ -157,7 +161,7 @@ export function ExamPage() {
   }
 
   if (saved.active) {
-    return <SittingView sitting={saved.active} onChange={(answers) => saved.active && update({ ...saved, active: { ...saved.active, answers } })} onFinish={finish} onStart={() => start()} />;
+    return <SittingView sitting={saved.active} onChange={(answers) => saved.active && update({ ...saved, active: { ...saved.active, answers, marks: markAnswers(saved.active.marks ?? {}, answers, Date.now() - saved.active.startedAt) } })} onFinish={finish} onStart={() => start()} />;
   }
 
   return (
@@ -586,6 +590,7 @@ function Result({ finished }: { finished: Finished }) {
           </ul>
         </>
       ) : null}
+      <PacingReport paper={paper} finished={finished} />
       <ReviewLink />
       {premium.kind !== "active" ? (
         <aside className="pay-card exam-premium-card">
@@ -651,6 +656,64 @@ function Result({ finished }: { finished: Finished }) {
           );
         })}
       </details>
+    </section>
+  );
+}
+
+/** Pro và Premium: thời gian từng phần so với phân giờ gợi ý, câu ngốn giờ mà vẫn sai, câu sai vì vội. */
+function PacingReport({ paper, finished }: { paper: Paper; finished: Finished }) {
+  const lang = useLang();
+  const premium = usePremium();
+  const result = useMemo(
+    () => pacing(paper, finished.answers, finished.marks ?? {}, finished.finishedAt - finished.startedAt, (id) => thptById.get(id)),
+    [paper, finished],
+  );
+  if (!result) return null;
+  if (!canUse(premium, "pacing")) {
+    if (premium.kind === "checking") return null;
+    return (
+      <p className="pay-note">
+        {t(lang, "Pro và Premium chỉ ra mỗi phần bạn tốn bao nhiêu phút so với phân giờ gợi ý, và câu nào ngốn thời gian mà vẫn mất điểm. ", "Pro and Premium show how many minutes each part took against a suggested split, and which questions ate time and still lost points. ")}
+        <A href="/nang-cap?goi=pro">{t(lang, "Xem Pro", "See Pro")}</A>
+      </p>
+    );
+  }
+  const min = (value: number) => decimalComma(Math.round(value * 10) / 10, lang);
+  const label = (slot: { part: string; number: number }) => t(lang, `Câu ${slot.number} phần ${slot.part}`, `Part ${slot.part} Q${slot.number}`);
+  const slowWrong = result.slow.filter((slot) => !slot.right).slice(0, 4);
+  const slowRight = result.slow.filter((slot) => slot.right).slice(0, 3);
+  return (
+    <section className="pacing" aria-labelledby="pacing-title">
+      <h3 id="pacing-title">{t(lang, "Nhịp làm bài", "Your pacing")}</h3>
+      <table>
+        <thead>
+          <tr><th>{t(lang, "Phần", "Part")}</th><th>{t(lang, "Bạn dùng", "You used")}</th><th>{t(lang, "Gợi ý", "Suggested")}</th><th>{t(lang, "Đã làm", "Done")}</th></tr>
+        </thead>
+        <tbody>
+          {result.parts.map((part) => (
+            <tr key={part.part}>
+              <td>{part.part}</td>
+              <td className={part.minutes > part.budget * 1.15 ? "is-over" : undefined}>{t(lang, `${min(part.minutes)} phút`, `${min(part.minutes)} min`)}</td>
+              <td>{t(lang, `${PART_BUDGET[part.part]} phút`, `${PART_BUDGET[part.part]} min`)}</td>
+              <td>{part.answered}/{part.total}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {slowWrong.length > 0 ? (
+        <>
+          <p><b>{t(lang, "Ngốn thời gian mà vẫn mất điểm:", "Took long and still lost points:")}</b></p>
+          <ul>{slowWrong.map((slot) => <li key={slot.key}>{label(slot)}: {t(lang, `${min(slot.minutes)} phút`, `${min(slot.minutes)} min`)}</li>)}</ul>
+          <p>{t(lang, "Lần sau, câu nào quá gấp đôi thời gian gợi ý thì đánh dấu, làm câu khác trước rồi quay lại. Điểm dễ ở câu sau đáng giá bằng điểm ở câu khó.", "Next time, when a question passes twice its suggested time, mark it, do others first and come back. Easy points later are worth as much as hard ones.")}</p>
+        </>
+      ) : null}
+      {slowRight.length > 0 ? (
+        <p>{t(lang, "Đúng nhưng chậm: ", "Right but slow: ")}{slowRight.map(label).join(", ")}. {t(lang, "Luyện thêm dạng này để làm nhanh hơn.", "Practise these types to get quicker.")}</p>
+      ) : null}
+      {result.hasty.length > 0 ? (
+        <p>{t(lang, "Sai mà làm rất nhanh: ", "Wrong and very quick: ")}{result.hasty.slice(0, 4).map(label).join(", ")}. {t(lang, "Có thể bạn đọc vội; gạch chân điều đề hỏi trước khi chọn.", "You may have read too fast; underline what is asked before choosing.")}</p>
+      ) : null}
+      <p className="lecture-note">{t(lang, `Ước tính từ lúc bạn trả lời xong từng câu. Còn ${min(result.tail)} phút từ câu cuối tới lúc nộp. Phân giờ gợi ý: phần I 25, phần II 30, phần III 30, 5 phút soát.`, `Estimated from when you finished each answer. ${min(result.tail)} min from the last answer to submitting. Suggested split: Part I 25, Part II 30, Part III 30, 5 to check.`)}</p>
     </section>
   );
 }
