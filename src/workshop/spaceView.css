@@ -1,0 +1,35 @@
+/* Nhìn hình không gian: khung vẽ nhận thao tác kéo, chụm mà không cuộn trang. */
+.sv-shapes { flex-wrap: wrap; }
+.sv-stage { display: grid; gap: 6px; justify-items: start; margin: 8px 0; }
+.sv-svg { touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.sv-svg:active { cursor: grabbing; }
+.sv-svg:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.sv-tip { margin: 0; font-size: .85rem; color: var(--ink-soft); }
+.sv-range { display: grid; gap: 4px; margin: 8px 0; max-width: 520px; font-size: .95rem; }
+.sv-range input[type="range"], .sv-range select { width: 100%; min-height: 36px; font: inherit; }
+.sv-face { fill: color-mix(in srgb, var(--accent) 7%, transparent); stroke: none; }
+.sv-slice { fill: color-mix(in srgb, #2f7de1 32%, transparent); stroke: #2f7de1; stroke-width: 2; stroke-linejoin: round; }
+.sv-given { stroke: var(--accent); stroke-width: 3.4; stroke-linecap: round; }
+.sv-perp { stroke: #c4552a; stroke-width: 3; stroke-linecap: round; }
+.sv-proj { stroke: #2e9e6b; stroke-width: 3; stroke-linecap: round; }
+.sv-help { stroke: var(--ink); stroke-width: 1.6; stroke-dasharray: 4 4; opacity: .7; }
+.sv-steps { display: grid; gap: 6px; max-width: 520px; }
+.sv-count { margin: 0; font-size: .85rem; font-weight: 700; color: var(--accent); }
+.sv-caption { margin: 0; min-height: 3em; }
+.sv-value { margin: 0; font-size: 1.05rem; }
+.sv-hint { margin: 0; padding: 6px 10px; border-left: 3px solid var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); border-radius: 6px; }
+.sv-legend { list-style: none; padding: 0; margin: 4px 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .85rem; }
+.sv-legend li { display: flex; align-items: center; gap: 6px; }
+.sv-key { display: inline-block; width: 22px; height: 0; border-top: 3px solid; }
+.sv-key-given { border-color: var(--accent); }
+.sv-key-perp { border-color: #c4552a; }
+.sv-key-proj { border-color: #2e9e6b; }
+.sv-key-help { border-top-style: dashed; border-color: var(--ink); }
+.sv-link { justify-self: start; }
+.sv-chart { width: 100%; max-width: 300px; height: auto; }
+.sv-chart-box { fill: none; stroke: var(--line); stroke-width: 1; }
+.sv-chart-fill { fill: color-mix(in srgb, #2f7de1 28%, transparent); }
+.sv-chart-curve { fill: none; stroke: #2f7de1; stroke-width: 2.2; }
+.sv-chart-now { stroke: #c4552a; stroke-width: 1.6; stroke-dasharray: 3 3; }
+.sv-chart-text { fill: currentColor; font-size: 11px; }
+.sv .solid-turn button, .sv .read-switch button { min-height: 40px; }
