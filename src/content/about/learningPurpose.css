@@ -1,0 +1,19 @@
+.purpose-try {
+  background:color-mix(in srgb,var(--accent) 6%,var(--sheet));
+  border-inline-start:4px solid var(--accent);
+  border-radius:0 14px 14px 0;
+  padding:clamp(14px,3vw,26px);
+  margin-block:20px;
+}
+.purpose-try h3 {margin-top:0}
+.purpose-try [role=group] {display:flex;flex-wrap:wrap;gap:8px}
+.purpose-try button.text-btn {min-height:44px;white-space:normal;padding:8px 14px;border:1px solid var(--line);background:var(--sheet);color:var(--ink)}
+.purpose-try button[aria-pressed=true] {background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.purpose-try button:disabled {cursor:default}
+.purpose-try details {margin-block:16px}
+.purpose-try summary {cursor:pointer;color:var(--accent);font-weight:600}
+.purpose-try :focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+.party-lab label {display:block;margin-block:12px 4px}
+.party-lab input[type=range] {display:block;width:100%;min-height:40px;accent-color:var(--accent);margin:0}
+.party-lab [role=status] + button {margin-top:12px}
+.party-lab button:disabled:not([aria-pressed]) {opacity:.65}

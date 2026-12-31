@@ -1,3 +1,6 @@
+import { coachPlan } from "./coachPlan.ts";
+import { lineThroughPoints } from "./lineThroughPoints.ts";
+import { checkLinearAnswer, linearInequality, linearSystem } from "./linearTutor.ts";
 import { verifiedEquation, type Certificate } from "./verifiedEquation.ts";
 import { wordMath } from "./wordMath.ts";
 import { trigSigns } from "./trigSigns.ts";
@@ -99,7 +102,41 @@ function solveTurn(messages: Turn[], last: string, next: boolean, problem: strin
   const en = /\p{L}/u.test(problem.replace(/x|\\d?frac|\\cdot/gi, "")) ? replyLanguage(problem) === "en" : language === "en";
   const previous = messages.at(-2);
   const prior = previous?.role === "assistant" ? previous.content : "";
+  const linearEnglish = (source: string) =>
+    /\b(?:giai|tim nghiem|tim tap nghiem|he phuong trinh|bat phuong trinh|hpt|bpt)\b/i.test(source) ? false :
+    /\p{L}/u.test(source.replace(/\\[a-z]+|[xy]|cases/gi, "")) ? replyLanguage(source) === "en" : language === "en";
+  // Stay with the original exercise across retries only if our previous
+  // feedback was generated for that exact attempt and exercise.
+  function linearTask() {
+    let source: string | undefined;
+    for (let i=0; i<messages.length-1; i++) {
+      const turn=messages[i]!;
+      if(turn.role!=="user" || followup.test(turn.content))continue;
+      const reply=messages[i+1];
+      if(source && reply?.role==="assistant" && reply.content &&
+        checkLinearAnswer(source,turn.content,linearEnglish(source))===reply.content)continue;
+      source=turn.content;
+    }
+    return source;
+  }
+  if (mode === "check" || (mode === "hint" && activity === "guide" && prior)) {
+    const inline = last.trim().split(/\s*(?:;|\n)\s*(?:đáp số|kết quả|answer)\s*:\s*/iu);
+    const source = inline.length === 2 ? inline[0] : prior && !next ? linearTask() : undefined;
+    if (source && inline.length <= 2) {
+      const feedback = checkLinearAnswer(source, inline.at(-1)!, linearEnglish(source));
+      if (feedback) return {fallback:feedback, note:"", verified:true};
+    }
+  }
   if (mode === "solve" || (mode === "hint" && (!activity || activity === "guide" || activity === "ask"))) {
+    const task = problem;
+    const plan = language==="en" ? undefined : coachPlan(task);
+    if(plan) return {fallback:mode==="solve" ? plan.reason+"\nĐáp số: "+plan.answer : plan.hints[next && prior!==plan.hints[1] ? 1 : 0]!,note:"",verified:true};
+    const line = lineThroughPoints(task, mode === "hint");
+    if (line) return { fallback: line, note: "", verified: true };
+    const linearSource = next ? linearTask() ?? task : task;
+    const linear = linearInequality(linearSource, linearEnglish(linearSource), mode === "hint", next) ??
+      linearSystem(linearSource, linearEnglish(linearSource), mode === "hint", next);
+    if (linear) return { fallback: linear, note: "", verified: true };
     let certificate: Certificate | undefined;
     const exact = verifiedEquation(problem, language === "en", mode === "hint", next, data => { certificate = data; });
     if (exact) return { fallback: exact, note: "", verified: true, certificate };

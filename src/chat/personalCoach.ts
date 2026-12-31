@@ -1,5 +1,6 @@
 import { identify, levels, rules, skills, task, topics, type Level, type Skill } from "./adaptiveTasks.ts";
 import { exact, readNumber, same, tex } from "./exactNumber.ts";
+import { diagnose, gapFor, simulationLink } from "./learningPath.ts";
 
 export const storageKey="ban-toan-coach-v1";
 type Track={level:Level; recent:string; run:number; draw:number};
@@ -61,6 +62,11 @@ export function coach(p:Profile, round:Round|undefined, input:string, activity:s
   const title=(s:Skill)=>topics[s][en?1:0];
   const status=(r:Round)=>`${title(r.skill)} · ${tr("Mức","Level")} ${r.level} · ${r.completed+1}/${r.target}`;
   const problem=(r:Round)=>task(r.skill,r.level,r.draw,en);
+  const gapNote=(profile:Profile,s:Skill)=>{
+    const before=gapFor(profile.tracks,s);
+    return before?tr(`Có thể còn hổng ở ${title(before)}. Gõ "${title(before)}" để kiểm tra phần nền này.`,
+      `There may be a gap in ${title(before)}. Type "${title(before)}" to check it.`):"";
+  };
   const worked=(r:Round)=>{
     const sample=task(r.skill,r.level,6+(r.draw+r.examples)%6,en);
     return tr("Ví dụ khác","Another example")+" · "+sample.question+" "+sample.reason+" → $"+tex(sample.answer)+"$.";
@@ -159,12 +165,14 @@ export function coach(p:Profile, round:Round|undefined, input:string, activity:s
     const reason=next>r.level?tr("Hai bài tự làm đúng liên tiếp. Tăng một mức.","Two consecutive unaided successes. Moving up one level."):
       next<r.level?tr("Hai bài liên tiếp cần hỗ trợ. Ôn lại mức trước.","Two tasks needed help. Review the previous level."):
       tr("Luyện tiếp cùng mức với số liệu khác.","Try new values at this level.");
-    return make(done,[feedback,done.completed===done.target?summary(done):"",reason].filter(Boolean).join("\n"),profile);
+    return make(done,[feedback,done.completed===done.target?summary(done):"",reason,gapNote(profile,key),
+      done.completed===done.target?simulationLink(key,en):""].filter(Boolean).join("\n"),profile);
   }
   let cue=q.hint;
   if(value && key==="probability" && (value.n<0n||value.n>value.d))cue=tr("Xác suất nằm trong đoạn từ 0 đến 1.","Probability is between 0 and 1.");
   if(value && key==="linear" && same(value,exact(-q.answer.n,q.answer.d)))cue=tr("Kiểm tra dấu khi chuyển vế. Thử thay số vừa nhập vào cả hai vế.","Check the sign when moving terms. Substitute your value on both sides.");
+  if(value && cue===q.hint)cue=diagnose(key,r.level,r.draw,value,en)??cue;
   const example=r.helped||hint?worked(r):"";
   return make({...scored,helped:true,examples:r.examples+Number(!!example),misses:r.misses+Number(!hint)},
-    [hint?"":tr("Chưa đúng. Thử lại nhé.","Not quite. Try again."),cue,example,q.question].filter(Boolean).join("\n"),profile);
+    [hint?"":tr("Chưa đúng. Thử lại nhé.","Not quite. Try again."),cue,example,example?simulationLink(key,en):"",gapNote(profile,key),q.question].filter(Boolean).join("\n"),profile);
 }

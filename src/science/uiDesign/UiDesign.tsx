@@ -1,6 +1,10 @@
 import { Fragment, useId, useState, type ReactNode } from "react";
 import "../personalFinance/personalFinance.css";
 import "./uiDesign.css";
+import { WebAppLesson } from "./WebAppLesson.tsx";
+import { DevOpsLesson } from "./DevOpsLesson.tsx";
+import { WebProject } from "./WebProject.tsx";
+import { AiEngineer } from "./AiEngineer.tsx";
 import { colorRoles, uiTranslator, type UiCopyKey, type UiLang } from "./copy.ts";
 import {
   COLORS,
@@ -334,6 +338,10 @@ export function UiDesign({ lang }: { lang: UiLang }) {
           </details>
           <p className="uid-takeaway">{t("takeaway")}</p>
         </section>
+        <WebAppLesson lang={lang} />
+        <DevOpsLesson lang={lang} />
+        <WebProject key={lang} lang={lang} />
+        <AiEngineer lang={lang} />
       </div>
 
       <p className="uid-source">{rich(t("sourceNote"))}</p>
