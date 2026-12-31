@@ -11,7 +11,7 @@ const CURVE_KEY = "bt-curve";
 const NOTE_KEY = "bt-notes-pad";
 
 /**
- * Đầu trang chủ: tiêu đề là câu định vị "Không chỉ giải được bài toán, mà còn hiểu được Toán học.", rồi `start` (học tiếp và tìm tờ: việc chính nên nằm ngay dưới tiêu đề),
+ * Đầu trang chủ: tiêu đề là câu định vị "Học cách tư duy, phân tích và giải quyết vấn đề bằng toán học.", rồi `start` (học tiếp và tìm tờ: việc chính nên nằm ngay dưới tiêu đề),
  * rồi ba lối vào chính và phần miễn phí / Plus.
  */
 export function Welcome({ start, searching = false }: { start?: ReactNode; searching?: boolean }) {
@@ -23,9 +23,10 @@ export function Welcome({ start, searching = false }: { start?: ReactNode; searc
       <div className="home-intro">
       <p className="kicker">{t(lang, "Toán lớp 1–12", "Maths, grades 1–12")}</p>
       <h1>
-        <span className="no">{uiText(ui, "Không chỉ giải được bài toán,", "Not just solving the problem,")}</span>{" "}
-        <span className="yes">{uiText(ui, "mà còn hiểu được Toán học.", "but understanding mathematics.")}</span>
+        <span className="no">{uiText(ui, "Học cách tư duy, phân tích", "Learn to think, analyse")}</span>{" "}
+        <span className="yes">{uiText(ui, "và giải quyết vấn đề bằng toán học.", "and solve problems with maths.")}</span>
       </h1>
+      {!searching && <A className="journey-start" href="/hom-nay?phan=hanh-trinh">{t(lang, "Hành trình học tập · Đánh giá đầu vào", "My learning journey · Start assessment")} →</A>}
       <p className="lead">
         {t(
           lang,
