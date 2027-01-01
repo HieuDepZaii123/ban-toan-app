@@ -93,6 +93,8 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: "/nghien-cuu", id: "research", label: "Nghiên cứu", en: "Research" },
       { href: "/dai-hoc", id: "university", label: "Đại học", en: "University" },
       { href: "/may-tinh", id: "calc", label: "Máy tính", en: "Calculator" },
+      { href: "/quan-ly-tai-chinh", id: "finance", label: "Tài chính cá nhân", en: "Personal finance" },
+      { href: "/bao-cao-tai-chinh", id: "statements", label: "Báo cáo tài chính", en: "Financial statements" },
     ],
   },
   {

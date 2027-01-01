@@ -91,4 +91,9 @@ export const projectIndex: readonly ProjectIndexItem[] = [
     title: ["Nếu nhóm nhỏ trả lời nhiều hơn, con số chung có đại diện cho toàn trường không?", "If a smaller group responds more often, does the pooled result represent the whole school?"],
     tags: "tỉ lệ gộp trọng số nhóm thiên lệch không trả lời pooled proportion nonresponse weighting survey",
   },
+  {
+    topic: "lien-mon",
+    title: ["Chọn phương án vận chuyển nào khi vừa tính thời gian giao hàng vừa tính tổng chi phí?", "Which transport option balances delivery time and total cost?"],
+    tags: "liên môn vận tốc thời gian chi phí hàm bậc nhất kinh tế vật lý interdisciplinary speed cost linear",
+  },
 ];

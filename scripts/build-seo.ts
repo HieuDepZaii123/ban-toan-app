@@ -486,6 +486,10 @@ const spaPages: Array<{ path: string; title: string; description: string; noinde
   { path: "/nghien-cuu", title: "Nghiên cứu Toán · Bàn Toán", description: "Các bài nghiên cứu, mở rộng và ý tưởng toán học cao cấp trên Bàn Toán." },
   { path: "/soan-tai-lieu", title: "Soạn tài liệu · Bàn Toán", description: "Soạn văn bản in, bài giảng, phiếu bài tập tự chấm và mô phỏng kéo thả, rồi in, chia sẻ hoặc giao cho lớp trên Bàn Toán." },
   { path: "/may-tinh", title: "Máy tính Toán · Bàn Toán", description: "Công cụ tính toán hỗ trợ giải phương trình, hàm số và hình học trên Bàn Toán." },
+  { path: "/quan-ly-tai-chinh", title: "Quản lý tài chính cá nhân · Bàn Toán", description: "Sổ dòng tiền cá nhân: ghi thu chi theo ngày, xem số dư thấp nhất, tỷ lệ 50/30/20, quỹ khẩn cấp và dự báo 3 tháng." },
+  { path: "/en/quan-ly-tai-chinh", title: "Personal finance · Bàn Toán", description: "A personal cash-flow ledger: record income and spending by day, find the lowest balance, review 50/30/20, your emergency fund and a 3-month forecast." },
+  { path: "/bao-cao-tai-chinh", title: "Đọc báo cáo tài chính · Bàn Toán", description: "Doanh thu, chi phí, lợi nhuận; cách đọc báo cáo kết quả kinh doanh; mối quan hệ giữa sổ cái và bảng cân đối kế toán, có ví dụ và chứng minh." },
+  { path: "/en/bao-cao-tai-chinh", title: "Reading financial statements · Bàn Toán", description: "Revenue, cost and profit; how to read an income statement; how the ledger becomes a balance sheet, with a worked month and a proof." },
   { path: "/bao-cao-ca-nhan", title: "Báo cáo cá nhân · Bàn Toán", description: "Báo cáo tiến độ học tập cá nhân, điểm số và thời gian dành cho từng chuyên đề." },
 ];
 for (const page of spaPages) {

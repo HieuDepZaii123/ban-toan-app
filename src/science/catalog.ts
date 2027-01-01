@@ -84,6 +84,13 @@ export const sciences = [
     blurbEn: "Discounts, measuring, compound interest, log scales and why maths matters.",
   },
   {
+    id: "lien-mon",
+    title: "Toán liên môn thực tế",
+    titleEn: "Interdisciplinary real-world maths",
+    blurb: "Bài toán thực tế liên ngành từ chuyển động, dung dịch đến tối ưu chi phí, có lời giải từng bước.",
+    blurbEn: "Real-world interdisciplinary problems from motion and solutions to cost optimisation, with step-by-step solutions.",
+  },
+  {
     id: "ke-toan",
     title: "Toán trong kế toán",
     titleEn: "Maths in accounting",

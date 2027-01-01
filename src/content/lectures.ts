@@ -139,6 +139,10 @@ export const scienceLectures: Record<ScienceId, [LectureVideo, LectureVideo]> = 
     { slot: "doi-song-basic", youtubeId: "", title: "Phần trăm, đo đạc và lựa chọn hằng ngày", level: "basic" },
     { slot: "doi-song-exam", youtubeId: "", title: "Lãi kép và thang đo logarit quanh ta", level: "exam" },
   ],
+  "lien-mon": [
+    { slot: "lien-mon-basic", youtubeId: "", title: "Toán kết hợp Vật lý và Hóa học", level: "basic" },
+    { slot: "lien-mon-exam", youtubeId: "", title: "Tối ưu hóa trong Kinh tế và Tài chính", level: "exam" },
+  ],
   "cau-truc-von": [
     { slot: "cau-truc-von-basic", youtubeId: "", title: "Nợ, vốn chủ sở hữu và đòn bẩy", level: "basic" },
     { slot: "cau-truc-von-exam", youtubeId: "", title: "Chứng minh hai mệnh đề Modigliani–Miller", level: "exam" },

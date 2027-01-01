@@ -1,8 +1,9 @@
 import { type ReactNode, useState } from "react";
-import { QUESTION_TOTAL } from "../content/cards.ts";
+import { cards, QUESTION_TOTAL, streams } from "../content/cards.ts";
 import { simulationHref } from "../simulations/catalog.ts";
 import { A } from "../lib/route.tsx";
-import { countRight, useSlice } from "../lib/store.ts";
+import { useRoute } from "../lib/useRoute.ts";
+import { countRight, dismissError, useSlice, type ErrorType } from "../lib/store.ts";
 import { t } from "../lib/text.ts";
 import { uiText, useInterfaceLanguage } from "../ui/interfaceLanguage.ts";
 import { useLang } from "../ui/useLang.ts";
@@ -17,6 +18,10 @@ const NOTE_KEY = "bt-notes-pad";
 export function Welcome({ start, searching = false }: { start?: ReactNode; searching?: boolean }) {
   const lang = useLang();
   const ui = useInterfaceLanguage();
+  const { go } = useRoute();
+  const right = useSlice((data) => data.right);
+  const done = Math.min(countRight(right), QUESTION_TOTAL);
+  const streaks = useSlice((data) => data.streaks);
   return (
     <section className="hero-welcome">
       <div className="home-opening">
@@ -61,6 +66,23 @@ export function Welcome({ start, searching = false }: { start?: ReactNode; searc
           </article>
         ))}
       </div>
+      <div className="lead home-benefits">
+        {t(lang, "Học ở đây, bạn được gì?", "Learn what's in it for you?")}
+        <ul className="benefits-list">
+          <li>
+            {t(lang, "Tự kiểm tra xem mình đã hiểu cách giải chưa.", "Check if you understand how to solve it after finishing.")}
+            {t(lang, "Sau khi giải một bài, mở công cụ soạn câu hỏi, đổi số liệu rồi giải thích bước nào vẫn dùng được và vì sao.", "After solving a question, open the question composer, change the data and explain which steps still work and why.")}
+          </li>
+          <li>
+            {t(lang, "Biết đặt câu hỏi trước khi quyết định.", "Know what to ask before deciding.")}
+            {t(lang, "Trong bài Tài chính, so sánh hai khoản đầu tư có cùng độ biến động nhưng khác khả năng mất vốn. Từ đó, chọn đại lượng phù hợp với điều mình muốn biết.", "In the Finance topic, compare two investment options with the same volatility but different loss risk. Then choose the quantity that matches what you want to know.")}
+          </li>
+          <li>
+            {t(lang, "Biết nên ôn gì trong buổi tới.", "Know what to review in the next session.")}
+            {t(lang, "Mở báo cáo cá nhân ngay trong mục, chọn một dạng bài còn vướng rồi thử giải một câu cùng dạng trước khi xem gợi ý.", "Open your personal report in the section, pick a problematic question type and try solving one before viewing the hint.")}
+          </li>
+        </ul>
+      </div>
       <details className="home-plan"><summary>{t(lang,"Miễn phí và Plus","Free and Plus")}</summary>
       <p className="lead home-premium">
         {t(
@@ -71,6 +93,72 @@ export function Welcome({ start, searching = false }: { start?: ReactNode; searc
         <A href="/nang-cap">{t(lang, "Xem Plus", "See Plus")}</A>
       </p>
       </details>
+      <div className="lead home-packages">
+        {t(lang, "Miễn phí | Plus | Pro | Premium | Teacher", "Free | Plus | Pro | Premium | Teacher")}
+        <table>
+          <thead>
+            <tr>
+              <th>{t(lang, "Gói", "Package")}</th>
+              <th>{t(lang, "Bạn có thể làm gì?", "What can you do?")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>{t(lang, "Miễn phí", "Free")}</td>
+              <td>{t(lang, "Học bài, luyện tập và làm đề thi thử đầu tiên để biết phần nào cần ôn.", "Learn lessons, practice and take the first mock exam to know what needs reviewing.")}</td>
+            </tr>
+            <tr>
+              <td>{t(lang, "Plus", "Plus")}</td>
+              <td>{t(lang, "Làm đề thi thử không giới hạn và ôn lại câu sai theo lịch.", "Unlimited mock exams and review missed questions on a schedule.")}</td>
+            </tr>
+            <tr>
+              <td>{t(lang, "Pro", "Pro")}</td>
+              <td>{t(lang, "Có quyền lợi Plus và lộ trình ôn đến ngày thi. Mỗi ngày được hỏi gia sư 60 câu và gửi chấm bài 60 lượt.", "Plus features and a daily review roadmap to exam day. 60 tutor questions and 60 grading attempts per day.")}</td>
+            </tr>
+            <tr>
+              <td>{t(lang, "Premium", "Premium")}</td>
+              <td>{t(lang, "Có quyền lợi Pro, với hạn mức mỗi ngày là 100 câu hỏi gia sư và 100 lượt chấm bài.", "Pro features with 100 tutor questions and 100 grading attempts per day.")}</td>
+            </tr>
+            <tr>
+              <td>{t(lang, "Teacher", "Teacher")}</td>
+              <td>{t(lang, "Dành cho giáo viên. Có quyền lợi Plus, in bốn mã đề trong một lần và gộp điểm các bài đã giao vào một tệp Excel.", "For teachers. Plus features, print four exam papers at once and combine scores of assigned papers into an Excel file.")}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div className="lead home-knowledge-map">
+        {t(lang, "Bản đồ kiến thức cá nhân", "Personal knowledge map")}
+        <div className="knowledge-map-summary">
+          {done === 0 && streaks === 0
+            ? t(lang, "Chưa ghi câu nào trên máy này.", "No answers saved on this device yet.")
+            : done > 0
+              ? t(
+                  lang,
+                  `Đã giải ${done}/${QUESTION_TOTAL} câu (${Math.round((done / QUESTION_TOTAL) * 100)}%).`,
+                  `Solved ${done}/${QUESTION_TOTAL} questions (${Math.round((done / QUESTION_TOTAL) * 100)}%).`,
+                )
+              : ""}
+          <ul className="knowledge-map-streams">
+            {streams.map((stream) => {
+              const streamTopics = cards.filter((c) => c.stream === stream.id);
+              const streamTotal = streamTopics.reduce((sum, c) => sum + c.questions, 0);
+              const streamDone = Math.min(
+                streamTopics.reduce((sum, c) => sum + countRight(right, c.id), 0),
+                streamTotal,
+              );
+              return (
+                <li key={stream.id}>
+                  <span>{lang === "en" ? stream.en : stream.vi}: </span>
+                  <strong>{streamDone}/{streamTotal}</strong>
+                </li>
+              );
+            })}
+          </ul>
+          <button type="button" className="text-btn" onClick={() => go("/kien-thuc")}>
+            {t(lang, "Xem toàn bộ chuyên đề", "View all topics")}
+          </button>
+        </div>
+      </div>
       </>}
     </section>
   );
@@ -157,13 +245,14 @@ function PillarMark({ id }: { id: PillarId }) {
   );
 }
 
-/** Các tiện ích nhỏ của góc bàn: đường tiến độ, tiếp tuyến, sổ tay. */
+/** Các tiện ích nhỏ của góc bàn: đường tiến độ, tiếp tuyến, sổ tay, sổ lỗi sai. */
 export function DeskTools() {
   return (
     <div className="home-tools">
       <ProgressCurve />
       <FormulaPeek />
       <NotePad />
+      <ErrorNotebook />
     </div>
   );
 }
@@ -269,6 +358,131 @@ function NotePad() {
           try { localStorage.setItem(NOTE_KEY, event.target.value); } catch { /* ignore */ }
         }}
       />
+    </section>
+  );
+}
+
+const ERROR_LABELS: Record<ErrorType, { vi: string; en: string }> = {
+  knowledge: { vi: "Nền tảng", en: "Concept" },
+  calculation: { vi: "Tính toán", en: "Calculation" },
+  misread: { vi: "Đọc nhầm đề", en: "Misread" },
+  method: { vi: "Phương pháp", en: "Method" },
+  other: { vi: "Khác", en: "Other" },
+};
+
+/** Sổ tay lỗi sai thông minh: tổng hợp lỗi theo nhóm và dẫn thẳng tới câu cần sửa. */
+function ErrorNotebook() {
+  const lang = useLang();
+  const errorMap = useSlice((data) => data.error);
+  const entries = Object.entries(errorMap);
+  const counts: Record<ErrorType, number> = {
+    knowledge: 0,
+    calculation: 0,
+    misread: 0,
+    method: 0,
+    other: 0,
+  };
+  for (const [, kind] of entries) {
+    counts[kind] = (counts[kind] ?? 0) + 1;
+  }
+
+  return (
+    <section className="tool-card error-notebook" aria-label={t(lang, "Sổ tay lỗi sai", "Error notebook")}>
+      <b>{t(lang, "Sổ tay lỗi sai", "Error notebook")}</b>
+      <small>
+        {entries.length === 0
+          ? t(lang, "Chưa có lỗi nào được ghi trên máy này.", "No errors recorded on this device yet.")
+          : t(lang, `${entries.length} câu cần xem lại.`, `${entries.length} question(s) to review.`)}
+      </small>
+      {entries.length > 0 ? (
+        <>
+          <div className="error-summary">
+            {(Object.keys(ERROR_LABELS) as ErrorType[]).map((kind) =>
+              counts[kind] > 0 ? (
+                <span key={kind} className="error-chip">
+                  {t(lang, ERROR_LABELS[kind].vi, ERROR_LABELS[kind].en)}: {counts[kind]}
+                </span>
+              ) : null,
+            )}
+          </div>
+          <ul className="error-list">
+            {entries.slice(0, 5).map(([key, kind]) => {
+              const [topicId, questionId] = key.split(":");
+              return (
+                <li key={key}>
+                  <A href={topicId && questionId ? `/t/${topicId}?tab=lam&q=${questionId}` : "/bao-cao-ca-nhan"}>
+                    {topicId ?? key} · {questionId ?? ""} ({t(lang, ERROR_LABELS[kind].vi, ERROR_LABELS[kind].en)})
+                  </A>
+                  <button type="button" className="text-btn small" onClick={() => dismissError(key)}>
+                    {t(lang, "Xóa", "Clear")}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </>
+      ) : null}
+    </section>
+  );
+}
+
+/** Hiển thị gợi ý ôn tập thích nghi dựa trên kết quả đã ghi */
+export function AdaptiveReview() {
+  const lang = useLang();
+  const { go } = useRoute();
+  const done = Math.min(useSlice((data) => countRight(data.right)), QUESTION_TOTAL);
+  const streaks = useSlice((data) => data.streaks);
+  const wrong = useSlice((data) => data.wrong);
+  const error = useSlice((data) => data.error);
+
+  // Đếm lỗi theo topic
+  const errorCountByTopic: Record<string, number> = {};
+  for (const key of Object.keys(error)) {
+    const [topicId] = key.split(":");
+    if (!topicId) continue;
+    errorCountByTopic[topicId] = (errorCountByTopic[topicId] || 0) + 1;
+  }
+
+  // Topics có nhiều lỗi nhất
+  const topErrorTopics = Object.entries(errorCountByTopic)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 3);
+
+  if (done === 0 && streaks === 0 && Object.keys(error).length === 0) {
+    return null;
+  }
+
+  const needsReview = done < QUESTION_TOTAL || Object.keys(wrong).length > 0 || Object.keys(error).length > 0;
+  const reviewHref = topErrorTopics[0] ? `/t/${topErrorTopics[0][0]}?tab=lam` : "/bao-cao-ca-nhan";
+
+  return (
+    <section className="adaptive-review" aria-label={t(lang, "Gợi ý ôn tập", "Adaptive review")}>
+      <h3>{t(lang, "Ở lại mấy câu?", "Review these questions")}</h3>
+      {needsReview ? (
+        <>
+          {topErrorTopics.length > 0 && (
+            <p>{t(lang, "Bạn có " + Object.keys(error).length + " lỗi trên " + topErrorTopics.length + " chủ đề cần ôn lại.", "You have " + Object.keys(error).length + " errors on " + topErrorTopics.length + " topics that need reviewing.")}</p>
+          )}
+          <ul>
+            {topErrorTopics.map(([topicId, count]) => (
+              <li key={topicId}>
+                {t(lang, "Chuyên đề " + topicId + ": " + count + " lỗi", "Topic " + topicId + ": " + count + " errors")}
+                <button type="button" className="text-btn small" onClick={() => go(`/t/${topicId}?tab=lam`)}>
+                  {t(lang, "Xem chuyên đề", "View topic")}
+                </button>
+              </li>
+            ))}
+          </ul>
+          {streaks > 0 && (
+            <p>{t(lang, "Bạn đang có " + streaks + " ngày liên tục học tập.", "You have " + streaks + "-day learning streak.")}</p>
+          )}
+          <button type="button" className="text-btn" onClick={() => go(reviewHref)}>
+            {t(lang, "Bắt đầu ôn tập", "Start review")}
+          </button>
+        </>
+      ) : (
+        <p>{t(lang, "Bạn đã hoàn thành tất cả câu hỏi!", "You have completed all questions!")}</p>
+      )}
     </section>
   );
 }
