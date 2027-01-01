@@ -1622,8 +1622,8 @@
     },
     {
       "id": "diem-roi",
-      "title": "Chọn điểm rơi trong AM-GM",
-      "titleEn": "Choosing the equality case in AM-GM",
+      "title": "Chọn điểm rơi khi dùng bất đẳng thức",
+      "titleEn": "Choosing the equality case in an inequality",
       "blurb": "Tách hoặc thêm bớt sao cho dấu bằng xảy ra được, rồi mới áp dụng bất đẳng thức.",
       "spot": [
         "Tìm giá trị lớn nhất, nhỏ nhất của biểu thức có tổng không đổi hoặc tích không đổi sau khi biến đổi.",
