@@ -345,6 +345,14 @@ export type PathInput = {
   paid?: boolean;
 };
 
+/** Lý do một chủ đề có mặt trong lịch, theo mức nắm hiện có. */
+export function reasonFor(estimate: TopicEstimate | undefined): Reason {
+  if (!estimate?.measured) return "unmeasured";
+  if (estimate.lost > 0) return "lost";
+  if (estimate.p < 0.5) return "weak";
+  return "keep";
+}
+
 /**
  * Hệ số giãn cách theo số ngày từ lần luyện trước: không học một chủ đề hai ngày liền, nghỉ hai ba
  * ngày thì được quay lại (ôn giãn cách giúp nhớ lâu hơn học dồn).
@@ -384,14 +392,7 @@ export function buildPath(input: PathInput): PathDay[] {
   const perDay = input.minutes === 60 ? 2 : 1;
   const out: PathDay[] = [];
 
-  const reasonOf = (topic: string): Reason => {
-    if (scheduled.has(topic)) return "again";
-    const estimate = input.estimates.get(topic);
-    if (!estimate?.measured) return "unmeasured";
-    if (estimate.lost > 0) return "lost";
-    if (estimate.p < 0.5) return "weak";
-    return "keep";
-  };
+  const reasonOf = (topic: string): Reason => (scheduled.has(topic) ? "again" : reasonFor(input.estimates.get(topic)));
   const pick = (day: number, count: number, taken: readonly string[]): string[] => {
     const chosen: string[] = [];
     for (let k = 0; k < count; k += 1) {

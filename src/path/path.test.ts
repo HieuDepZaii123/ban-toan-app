@@ -3,7 +3,7 @@ import { HARD_KEYS, templateKeyOf } from "../grades/practiceGen.ts";
 import { thptBank, thptById, thptTopics } from "../thpt/bank.ts";
 import {
   buildPath, DAY, dayKey, DIAG_TOPICS, emptyPath, estimateTopics, examWeight, lastStudiedBefore, MAX_DAYS, NO_EXAM_DAYS, PATH_GRADES, pickDiagnostic,
-  practiceSet, readPath, scopeTopics, SET_SIZE, taskDone, topicLevel, topicsStartedOn, weekSummary, type PathRow, type PathState, type TopicEstimate,
+  practiceSet, readPath, reasonFor, scopeTopics, SET_SIZE, taskDone, topicLevel, topicsStartedOn, weekSummary, type PathRow, type PathState, type TopicEstimate,
 } from "./path.ts";
 
 const TODAY = new Date(2027, 0, 4, 9, 0).getTime();
@@ -84,6 +84,15 @@ describe("ước lượng mức nắm", () => {
     const viaSure = estimateTopics({ rows: [], sure: [{ id: q.id, sure: true, right: true, at: TODAY }] }, scopeTopics(12)).get("g12-xac-suat")!;
     expect(viaSure.p).toBeGreaterThan(0.5);
     expect(viaSure.measured).toBe(true);
+  });
+});
+
+describe("lý do hiện cho người học", () => {
+  test("chưa đo, mất điểm ở đề thi thử, còn yếu, đã khá", () => {
+    expect(reasonFor(undefined)).toBe("unmeasured");
+    expect(reasonFor(estimates(12, [], { "g12-khoi": 0.5 }).get("g12-khoi"))).toBe("lost");
+    expect(reasonFor(estimates(12, rowsFor("g12-khoi", [false, false])).get("g12-khoi"))).toBe("weak");
+    expect(reasonFor(estimates(12, rowsFor("g12-khoi", [true, true, true])).get("g12-khoi"))).toBe("keep");
   });
 });
 

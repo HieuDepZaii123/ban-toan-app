@@ -14,7 +14,7 @@ import { canUse } from "../premium/features.ts";
 import { usePremium } from "../premium/license.ts";
 import {
   answeredToday, buildPath, dayKey, dayStart, diagAnswered, DIAG_MINUTES_PER_QUESTION, DIAG_TOPICS, estimateTopics, examWeight, FREE_DAYS, lastStudiedBefore,
-  loadPath, markDone, need, PATH_GRADES, PATH_MINUTES, pickDiagnostic, practiceSet, savePath, scopeTopics, SET_SIZE, taskDone, topicLevel,
+  loadPath, markDone, need, PATH_GRADES, PATH_MINUTES, pickDiagnostic, practiceSet, reasonFor, savePath, scopeTopics, SET_SIZE, taskDone, topicLevel,
   topicsStartedOn, weekSummary, type PathDay, type PathGrade, type PathState, type PathTask, type Reason, type TopicEstimate, type TopicLevel,
 } from "../path/path.ts";
 import { thptById } from "../thpt/bank.ts";
@@ -285,6 +285,13 @@ export function PathPage() {
     if (!grade) return new Map<string, TopicEstimate>();
     return estimateTopics({ rows: state.rows, picks: readPicks(), sure: loadSure(), lost: loadReview().lost }, scopeTopics(grade));
   }, [grade, state.rows]);
+  // Lý do của bài đã bắt đầu hôm nay lấy theo mức nắm đầu ngày, để không đổi giữa lúc đang làm.
+  const morning = useMemo(() => {
+    if (!grade) return new Map<string, TopicEstimate>();
+    const rows = state.rows.filter((row) => !(row.m === "p" && dayKey(row.t) === key));
+    return estimateTopics({ rows, picks: readPicks(), sure: loadSure().filter((row) => dayKey(row.at) !== key), lost: loadReview().lost }, scopeTopics(grade));
+  }, [grade, state.rows, key]);
+  const startedToday = topicsStartedOn(state, key);
   const examAt = dayStart(state.exam);
   const days = useMemo(() => {
     if (!grade) return [];
@@ -413,7 +420,11 @@ export function PathPage() {
                         <b>{done ? "✓ " : ""}{taskTitle(task, lang)}</b>
                         <span className="lecture-note">{t(lang, `${task.minutes} phút`, `${task.minutes} min`)}</span>
                       </div>
-                      {task.reason ? <p className="lecture-note">{t(lang, "Vì ", "Because ")}{reasonText(task.reason, estimate, lang)}.</p> : null}
+                      {task.reason ? (() => {
+                        const started = !!task.topic && startedToday.includes(task.topic);
+                        const reason = started ? reasonFor(morning.get(task.topic!)) : task.reason;
+                        return <p className="lecture-note">{t(lang, "Vì ", "Because ")}{reasonText(reason, started ? morning.get(task.topic!) : estimate, lang)}.</p>;
+                      })() : null}
                       {task.kind === "practice" && task.topic ? (
                         open?.topic === task.topic ? (
                           <Practice topic={task.topic} day={key} state={state} estimate={estimate} startP={open.startP} onAnswer={practiceAnswer} onClose={() => setOpen(null)} />
