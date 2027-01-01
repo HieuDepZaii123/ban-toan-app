@@ -84,6 +84,7 @@ export function TodayPage() {
       )}
     >
       <A href="/hom-nay?phan=hanh-trinh">{t(lang, "Đánh giá đầu vào và hồ sơ học tập", "Assessment and learning portfolio")} →</A>
+      <p><A href="/lo-trinh">{t(lang, "Lộ trình riêng tới ngày thi: kiểm tra ngắn, rồi mỗi ngày biết nên học gì", "Your own path to exam day: a short check, then what to study each day")} →</A></p>
       <section className="today-card today-ring" aria-labelledby="today-ring">
         <svg width="64" height="64" viewBox="0 0 58 58" aria-hidden="true">
           <circle cx="29" cy="29" r="24" className="ring-track" />

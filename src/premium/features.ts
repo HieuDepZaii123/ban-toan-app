@@ -3,13 +3,14 @@
  * bảng gói và kiểm thử nói cùng một điều.
  *
  * - Plus (và mọi gói trả phí): bài mẫu làm mờ dần, ghi nguyên nhân sai khi ôn lỗi sai.
- * - Pro và Premium: thêm phân tích nhịp làm đề thi thử.
+ * - Pro và Premium: thêm phân tích nhịp làm đề thi thử, và trọn lộ trình riêng từng ngày tới ngày thi
+ *   (bản miễn phí có kiểm tra đầu vào, việc hôm nay và bảy ngày đầu).
  * - Premium: thêm ôn trộn hằng ngày, gồm câu đã thuộc quay lại sau 30 và 60 ngày để chống quên.
  * Teacher có quyền lợi của Plus.
  */
 import type { TierId } from "./tiers.ts";
 
-export type LearnFeature = "faded" | "mistakeCause" | "pacing" | "mix";
+export type LearnFeature = "faded" | "mistakeCause" | "pacing" | "mix" | "path";
 
 type PlanState = { kind: string; tier?: TierId };
 
@@ -18,6 +19,7 @@ const NEEDS: Record<LearnFeature, readonly TierId[]> = {
   mistakeCause: ["plus", "pro", "premium", "teacher"],
   pacing: ["pro", "premium"],
   mix: ["premium"],
+  path: ["pro", "premium"],
 };
 
 export function tierHas(tier: TierId | null | undefined, feature: LearnFeature): boolean {

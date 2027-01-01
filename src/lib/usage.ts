@@ -11,7 +11,7 @@ export const USAGE_OFF_KEY = "ban-toan-usage-off";
 const SESSION_KEY = "ban-toan-usage-session";
 
 export type UsageFeature =
-  | "exam" | "exam-print" | "review" | "study-pack" | "tutor" | "tutor-full" | "photo" | "check" | "classroom" | "assignment" | "lesson" | "practice" | "faded" | "mix" | "cards";
+  | "exam" | "exam-print" | "review" | "study-pack" | "tutor" | "tutor-full" | "photo" | "check" | "classroom" | "assignment" | "lesson" | "practice" | "faded" | "mix" | "cards" | "path";
 
 export type UsageEvent =
   | { event: "visit"; path: string }
