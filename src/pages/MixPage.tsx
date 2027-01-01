@@ -3,6 +3,8 @@ import "../effective/effective.css";
 import { loadFaded } from "../effective/faded.ts";
 import { answerKeep, buildMix, dayKey, loadKeep, loadMixDay, MIX_PREVIEW, saveKeep, saveMixDay, savedMix, withItems, type MixDay, type MixItem } from "../effective/mix.ts";
 import { promptOf, stepsOf } from "../effective/text.ts";
+import { loadSure, noteSure, saveSure, sureNote, type Sureness } from "../effective/confidence.ts";
+import { SurePick } from "../effective/SurePick.tsx";
 import { A } from "../lib/route.tsx";
 import { t } from "../lib/text.ts";
 import { track } from "../lib/usage.ts";
@@ -37,6 +39,7 @@ export function MixPage() {
   const items = start.items;
   const [mix, setMix] = useState(start.mix);
   const [picked, setPicked] = useState<number | null>(null);
+  const [sure, setSure] = useState<Sureness | null>(null);
   useEffect(() => {
     document.title = t(lang, "Ôn trộn hằng ngày · Bàn Toán", "Daily mixed review · Bàn Toán");
   }, [lang]);
@@ -54,6 +57,7 @@ export function MixPage() {
     const ok = at === current.question.answer;
     const stamp = clockNow();
     setPicked(at);
+    if (sure) saveSure(noteSure(loadSure(), { id: current.question.id, sure: sure === "sure", right: ok, at: stamp }));
     if (current.keep) {
       const next = answerKeep(keep, current.question.id, ok, stamp);
       setKeep(next);
@@ -69,6 +73,7 @@ export function MixPage() {
     setMix(saved);
     saveMixDay(saved);
     setPicked(null);
+    setSure(null);
     window.scrollTo(0, 0);
   }
 
@@ -93,6 +98,7 @@ export function MixPage() {
             {current.keep ? t(lang, " · câu đã thuộc, kiểm tra chống quên", " · learned before, keep-fresh check") : ""}
           </p>
           <h2 id="mix-q" className="review-prompt"><MathText text={promptOf(current.question, lang)} /></h2>
+          <SurePick value={sure} onPick={setSure} disabled={picked !== null} />
           <div className="choices" role="group" aria-label={t(lang, "Lựa chọn", "Choices")}>
             {current.question.choices.map((choice, at) => {
               const mark = picked === null ? "" : at === current.question.answer ? " is-right" : at === picked ? " is-wrong" : "";
@@ -113,6 +119,7 @@ export function MixPage() {
                   ? current.keep ? t(lang, " Vẫn nhớ, câu này hẹn lần sau xa hơn.", " Still remembered; it comes back later.") : ""
                   : t(lang, " Câu này đã vào Ôn lỗi sai, hẹn ngày mai.", " It is now in Mistake review, due tomorrow.")}
               </p>
+              {sureNote(lang, sure, picked === current.question.answer, false) ? <p className="sure-note">{sureNote(lang, sure, picked === current.question.answer, false)}</p> : null}
               <ol className="steps">{stepsOf(current.question, lang).map((step) => <li key={step}><MathText text={step} /></li>)}</ol>
               <p><button type="button" className="pay-btn" onClick={next}>{index + 1 < items.length ? t(lang, "Câu tiếp", "Next question") : t(lang, "Xong hôm nay", "Done for today")}</button></p>
             </div>

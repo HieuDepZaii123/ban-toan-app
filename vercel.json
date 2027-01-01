@@ -143,6 +143,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/the-cong-thuc",
+      "destination": "/index.html"
+    },
+    {
       "source": "/tai-lieu",
       "destination": "/index.html"
     },

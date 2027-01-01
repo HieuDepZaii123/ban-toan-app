@@ -11,6 +11,8 @@ import "../effective/effective.css";
 import { dangOfQuestion } from "../effective/faded.ts";
 import { keepMastered, loadKeep, saveKeep } from "../effective/mix.ts";
 import { canUse } from "../premium/features.ts";
+import { calibration, loadSure, noteSure, saveSure, sureNote, type Sureness, type SureRow } from "../effective/confidence.ts";
+import { SurePick } from "../effective/SurePick.tsx";
 import { MathText } from "../ui/MathText.tsx";
 import { PageFrame } from "../ui/PageFrame.tsx";
 import { useLang } from "../ui/useLang.ts";
@@ -36,6 +38,8 @@ export function ReviewPage() {
   const [typed, setTyped] = useState("");
   const [causes, setCauses] = useState<CauseRow[]>(loadCauses);
   const [cause, setCause] = useState<CauseId | null>(null);
+  const [sure, setSure] = useState<Sureness | null>(null);
+  const [sureRows, setSureRows] = useState<SureRow[]>(loadSure);
 
   useEffect(() => {
     document.title = t(lang, "Kế hoạch ôn lỗi sai · Bàn Toán", "Mistake review plan · Bàn Toán");
@@ -53,7 +57,12 @@ export function ReviewPage() {
 
   function answer(id: string, kind: ReviewKind, right: boolean, extra: { picked?: number; typed?: string }) {
     const at = clockNow();
-    const next = answerCard(state, id, right, at);
+    const next = answerCard(state, id, right, at, sure === "guess");
+    if (sure) {
+      const rows = noteSure(sureRows, { id, sure: sure === "sure", right, at });
+      setSureRows(rows);
+      saveSure(rows);
+    }
     const after = next.cards.find((item) => item.id === id);
     setState(next);
     saveReview(next);
@@ -72,6 +81,7 @@ export function ReviewPage() {
   function advance() {
     setShown(null);
     setCause(null);
+    setSure(null);
     setTyped("");
     setNow(clockNow());
     window.scrollTo(0, 0);
@@ -122,6 +132,7 @@ export function ReviewPage() {
                   : t(lang, `còn ${due.length} câu hôm nay · lần ôn ${(card?.box ?? 0) + 1}/${INTERVAL_DAYS.length}`, `${due.length} left today · review ${(card?.box ?? 0) + 1} of ${INTERVAL_DAYS.length}`)}
               </p>
               <h2 id="review-q" className="review-prompt"><MathText text={question.prompt} /></h2>
+              <SurePick value={sure} onPick={setSure} disabled={!!shown} />
               {kind === "mcq" ? (
                 <div className="choices" role="group" aria-label={t(lang, "Lựa chọn", "Choices")}>
                   {question.choices.map((choice, at) => {
@@ -151,6 +162,7 @@ export function ReviewPage() {
                         ? t(lang, `Câu này quay lại sau ${shown.days} ngày.`, `It comes back in ${shown.days} days.`)
                         : t(lang, "Câu này quay lại vào ngày mai, tính lại từ đầu.", "It comes back tomorrow and starts over.")}
                   </p>
+                  {sureNote(lang, sure, shown.right, true) ? <p className="sure-note">{sureNote(lang, sure, shown.right, true)}</p> : null}
                   {!shown.right && canUse(premium, "mistakeCause") ? <CausePick id={activeId} picked={cause} onPick={pickCause} /> : null}
                   <p>{t(lang, "Đáp án: ", "Answer: ")}<b><MathText text={question.choices[question.answer]} /></b></p>
                   <ol className="steps">{question.steps.map((step) => <li key={step}><MathText text={step} /></li>)}</ol>
@@ -171,6 +183,7 @@ export function ReviewPage() {
           )}
 
           {isPremium ? <CauseSummary rows={causes} /> : null}
+          {isPremium ? <SureSummary rows={sureRows} /> : null}
 
           {weak.length > 0 ? (
             <section aria-labelledby="review-weak">
@@ -231,6 +244,27 @@ function CauseSummary({ rows }: { rows: CauseRow[] }) {
         {counts.map((item) => <li key={item.cause}>{t(lang, CAUSES[item.cause].vi, CAUSES[item.cause].en)}: {item.count}</li>)}
       </ul>
       <p>{t(lang, "Nhiều nhất là ", "Most often: ")}<b>{t(lang, CAUSES[top.cause].vi.toLowerCase(), CAUSES[top.cause].en.toLowerCase())}</b>. {t(lang, CAUSES[top.cause].tipVi, CAUSES[top.cause].tipEn)}</p>
+    </section>
+  );
+}
+
+/** Cảm giác «chắc» của người học đáng tin đến đâu, trong 30 ngày gần đây. */
+function SureSummary({ rows }: { rows: SureRow[] }) {
+  const lang = useLang();
+  const [now] = useState(() => Date.now());
+  const cal = calibration(rows, now);
+  if (cal.sure.total + cal.guess.total < 3) return null;
+  const pct = (part: { right: number; total: number }) => (part.total ? Math.round((100 * part.right) / part.total) : 0);
+  return (
+    <section aria-labelledby="sure-sum">
+      <h2 id="sure-sum">{t(lang, "Bạn chắc đến đâu", "How reliable your sureness is")}</h2>
+      <ul className="exam-losses">
+        {cal.sure.total ? <li>{t(lang, `Khi chắc chắn: đúng ${cal.sure.right}/${cal.sure.total} (${pct(cal.sure)}%)`, `When sure: ${cal.sure.right} of ${cal.sure.total} right (${pct(cal.sure)}%)`)}</li> : null}
+        {cal.guess.total ? <li>{t(lang, `Khi đoán: đúng ${cal.guess.right}/${cal.guess.total} (${pct(cal.guess)}%)`, `When guessing: ${cal.guess.right} of ${cal.guess.total} right (${pct(cal.guess)}%)`)}</li> : null}
+      </ul>
+      {cal.sureWrong > 0 ? (
+        <p>{t(lang, `${cal.sureWrong} lần chắc mà vẫn sai. Đó là những chỗ hiểu sai cần sửa trước tiên, vì trong phòng thi bạn sẽ không kiểm lại chúng.`, `${cal.sureWrong} times sure and still wrong. Those are the misconceptions to fix first, because in the exam you would not double-check them.`)}</p>
+      ) : null}
     </section>
   );
 }

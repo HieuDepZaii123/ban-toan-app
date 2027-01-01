@@ -28,3 +28,11 @@
 .mix-progress { font-variant-numeric: tabular-nums; }
 /* Phân số trong lựa chọn cao hơn dòng chữ một chút: không hiện thanh cuộn dọc nhỏ cạnh phân số. */
 .review-card .choice-body, .faded-ask .choice-body { overflow-y: hidden; padding-block: 3px; }
+.sure-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 10px; }
+.sure-pick span { color: var(--ink-soft); font-size: 0.9rem; }
+.sure-pick .text-btn { min-height: 40px; }
+.sure-pick .text-btn[aria-pressed="true"] { border-color: var(--accent); font-weight: 600; }
+.sure-note { font-weight: 600; }
+.fc-grade .text-btn, .fc-grade .pay-btn { min-height: 44px; }
+.fc-groups { margin: 8px 0 16px; }
+.fc-groups summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }

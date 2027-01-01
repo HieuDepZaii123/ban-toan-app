@@ -23,7 +23,7 @@ export type UsageEventName = (typeof USAGE_EVENTS)[number];
 
 /** Tính năng được đếm. Thêm tên mới ở đây và ở src/lib/usage.ts. */
 export const USAGE_FEATURES = [
-  "exam", "exam-print", "review", "study-pack", "tutor", "tutor-full", "photo", "check", "classroom", "assignment", "lesson", "practice", "faded", "mix",
+  "exam", "exam-print", "review", "study-pack", "tutor", "tutor-full", "photo", "check", "classroom", "assignment", "lesson", "practice", "faded", "mix", "cards",
 ] as const;
 
 /** Mức trả lời cho câu «bạn sẵn sàng trả tối đa bao nhiêu mỗi tháng» (đồng). 0 là «không trả». */

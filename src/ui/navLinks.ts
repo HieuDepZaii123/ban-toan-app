@@ -40,6 +40,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: "/lo-trinh", id: "plan", label: "Lộ trình ôn thi", en: "Study plan" },
       { href: "/bai-mau", id: "faded", label: "Bài mẫu rồi tự làm", en: "Worked examples" },
       { href: "/on-tron", id: "mix", label: "Ôn trộn hằng ngày", en: "Daily mixed review" },
+      { href: "/the-cong-thuc", id: "cards", label: "Thẻ công thức", en: "Formula cards" },
       { href: "/danh-gia", id: "assess", label: "Đánh giá", en: "Assess" },
     ],
   },
