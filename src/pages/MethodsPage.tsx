@@ -35,8 +35,23 @@ export function MethodsPage({ path }: { path: string }) {
   return <MethodView method={method} />;
 }
 
+const grades = [...new Set(methodsData.methods.flatMap((item) => item.grade ?? []))].sort((a, b) => a - b);
+
+/** Lớp đang chọn nằm ở ?lop= để quay lại từ một bài vẫn giữ nguyên danh sách. */
+function gradeFromUrl(): number | undefined {
+  const value = Number(new URLSearchParams(window.location.search).get("lop"));
+  return grades.includes(value) ? value : undefined;
+}
+
 function Chooser() {
   const lang = useLang();
+  const [grade, setGrade] = useState(gradeFromUrl);
+  const shown = methodsData.methods.filter((item) => item.grade === grade);
+  const shownIds = new Set(shown.map((item) => item.id));
+  const pick = (next: number | undefined) => {
+    setGrade(next);
+    window.history.replaceState(window.history.state, "", window.location.pathname + (next ? `?lop=${next}` : ""));
+  };
   return (
     <PageFrame
       kicker={t(lang, "Phương pháp giải", "Solving methods")}
@@ -47,8 +62,14 @@ function Chooser() {
       <LearningMethods />
       <section className="tool-card">
         <h2>{t(lang, "Chọn cách", "Choose a method")}</h2>
+        <div className="chips" role="group" aria-label={t(lang, "Lọc theo lớp", "Filter by grade")}>
+          <button type="button" aria-pressed={grade === undefined} onClick={() => pick(undefined)}>{t(lang, "THPT nâng cao", "Advanced")}</button>
+          {grades.map((value) => (
+            <button key={value} type="button" aria-pressed={grade === value} onClick={() => pick(value)}>{t(lang, `Lớp ${value}`, `Grade ${value}`)}</button>
+          ))}
+        </div>
         <ul className="method-guide">
-          {methodsData.guide.map((row) => {
+          {methodsData.guide.filter((row) => shownIds.has(row.methodId)).map((row) => {
             const target = methodById(row.methodId);
             const guide = lang === "en" ? guideEn(row.methodId) : undefined;
             return (
@@ -65,7 +86,7 @@ function Chooser() {
         </ul>
       </section>
       <div className="study-list">
-        {methodsData.methods.map((item) => (
+        {shown.map((item) => (
           <A key={item.id} className="tool-card" href={`/phuong-phap/${item.id}`}>
             <strong>{t(lang, item.title, item.titleEn)}</strong>
             <span>{t(lang, item.blurb, methodEn(item.id)?.blurb ?? item.blurb)}</span>
@@ -81,11 +102,11 @@ function MethodView({ method }: { method: NonNullable<ReturnType<typeof methodBy
   const en = lang === "en" ? methodEn(method.id) : undefined;
   return (
     <PageFrame
-      kicker={t(lang, "Phương pháp giải", "Solving methods")}
+      kicker={method.grade ? t(lang, `Phương pháp giải · Lớp ${method.grade}`, `Solving methods · Grade ${method.grade}`) : t(lang, "Phương pháp giải", "Solving methods")}
       title={t(lang, method.title, method.titleEn)}
       lead={en?.blurb ?? method.blurb}
     >
-      <p><A href="/phuong-phap">{t(lang, "Về trang chọn cách", "Back to the chooser")}</A></p>
+      <p><A href={method.grade ? `/phuong-phap?lop=${method.grade}` : "/phuong-phap"}>{t(lang, "Về trang chọn cách", "Back to the chooser")}</A></p>
       <a href={`/en/phuong-phap/${method.id}`} lang="en">English edition</a>
       <Block title={t(lang, "Khi nào dùng", "When to use")} lines={en?.spot ?? method.spot} />
       <Block title={t(lang, "Tư duy giải", "Solution strategy")} lines={en?.thinking ?? method.thinking} />

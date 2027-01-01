@@ -4,6 +4,8 @@
  * for the maths; every string here is a translation of the matching entry,
  * with LaTeX kept unchanged. Missing keys fall back to Vietnamese at render time.
  */
+import extra from "./methods-en-extra.json" with { type: "json" };
+
 const R = String.raw;
 
 export type MethodExampleEn = { title: string; prompt: string; steps: string[]; result: string };
@@ -683,10 +685,13 @@ export const methodsEn = {
   } as Record<string, MethodEn>,
 };
 
+/** Các phương pháp thêm sau nằm ở methods-en-extra.json, cùng cấu trúc. */
+const more = extra as { guide: Record<string, { when: string; topicLabel: string }>; methods: Record<string, unknown> };
+
 export function methodEn(id: string): MethodEn | undefined {
-  return methodsEn.methods[id];
+  return methodsEn.methods[id] ?? (more.methods[id] as MethodEn | undefined);
 }
 
 export function guideEn(id: string): { when: string; topicLabel: string } | undefined {
-  return methodsEn.guide[id];
+  return methodsEn.guide[id] ?? more.guide[id];
 }

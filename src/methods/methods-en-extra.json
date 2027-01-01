@@ -1,0 +1,3663 @@
+{
+  "guide": {
+    "xet-dau": {
+      "when": "An inequality that can be written as a product or quotient compared with $0$, or the sign of a derivative.",
+      "topicLabel": "Inequalities"
+    },
+    "co-lap-tham-so": {
+      "when": "A parameter $m$ of degree one, and a question about the number of solutions or a condition for all $x$.",
+      "topicLabel": "Curve sketching"
+    },
+    "ham-dac-trung": {
+      "when": "Both sides share one pattern $f(u)=f(v)$, mixing polynomials with exponentials, logarithms or roots.",
+      "topicLabel": "Derivatives"
+    },
+    "diem-roi": {
+      "when": "A greatest or least value where a sum or product is constant, as with $x$ and $\\dfrac{1}{x}$.",
+      "topicLabel": "Inequalities"
+    },
+    "lien-hop": {
+      "when": "A $\\dfrac{0}{0}$ limit with roots, or an equation with a difference of two roots.",
+      "topicLabel": "Limits"
+    },
+    "vi-et": {
+      "when": "A symmetric expression in the two roots, such as $x_1^2+x_2^2$, or a relation between the roots with a parameter.",
+      "topicLabel": "Quadratic functions"
+    },
+    "toa-do-hoa": {
+      "when": "A figure with a right angle already in it, where you need an angle or a proof that two lines are perpendicular.",
+      "topicLabel": "Vectors"
+    },
+    "phan-bu": {
+      "when": "A counting or probability question that says \"at least one\".",
+      "topicLabel": "Combinatorics"
+    },
+    "quy-nap": {
+      "when": "A formula, divisibility claim or inequality to prove for every positive integer $n$.",
+      "topicLabel": "Sequences"
+    },
+    "tao-binh-phuong": {
+      "when": "A quadratic whose least value, roots or non-negativity you need.",
+      "topicLabel": "Quadratic functions"
+    },
+    "tach-so-qua-chuc": {
+      "when": "Adding or subtracting across $10$ within $20$ when you do not yet know the answer by heart.",
+      "topicLabel": "Grade 2 problem types"
+    },
+    "dat-tinh-co-nho": {
+      "when": "Adding or subtracting two-digit numbers when the units need a carry or a borrow.",
+      "topicLabel": "Grade 2 problem types"
+    },
+    "gap-giam-so-lan": {
+      "when": "The question says \"$n$ times as many\", \"$n$ times fewer\" or \"how many times as many\".",
+      "topicLabel": "Grade 3 problem types"
+    },
+    "doc-bang-so-lieu": {
+      "when": "A table, picture chart or bar chart, with questions about totals, differences or how many times.",
+      "topicLabel": "Grade 3 problem types"
+    },
+    "trung-binh-cong": {
+      "when": "A question about the mean, or a missing number when the mean is known.",
+      "topicLabel": "Grade 4 problem types"
+    },
+    "quy-dong-phan-so": {
+      "when": "Adding, subtracting or comparing fractions with different denominators.",
+      "topicLabel": "Grade 5 problem types"
+    },
+    "phan-tram-tong-phan": {
+      "when": "Discounts, increases and percentages: finding the part or the whole.",
+      "topicLabel": "Grade 5 problem types"
+    },
+    "bieu-do-hinh-quat": {
+      "when": "A pie chart divided into percentages.",
+      "topicLabel": "Grade 5 problem types"
+    },
+    "uoc-boi-ung-dung": {
+      "when": "Sharing into as many equal groups as possible, or two repeating events that coincide.",
+      "topicLabel": "Grade 6 problem types"
+    },
+    "xac-suat-thuc-nghiem": {
+      "when": "Results of many tosses, draws or rolls, and a question about probability.",
+      "topicLabel": "Grade 6 problem types"
+    },
+    "ti-le-thuan-nghich": {
+      "when": "Two quantities change together: workers and days, weight and cost, speed and time.",
+      "topicLabel": "Grade 7 problem types"
+    },
+    "tam-giac-bang-nhau": {
+      "when": "Proving two triangles congruent, or two segments or angles equal.",
+      "topicLabel": "Grade 7 problem types"
+    },
+    "nhan-tu-hang-dang-thuc": {
+      "when": "Simplifying a rational expression or solving a product equation that needs factorising.",
+      "topicLabel": "Grade 8 problem types"
+    },
+    "xac-suat-bien-co": {
+      "when": "The probability of an event when all outcomes are equally likely.",
+      "topicLabel": "Grade 8 problem types"
+    },
+    "tan-so-tuong-doi": {
+      "when": "Comparing proportions in two groups of different sizes.",
+      "topicLabel": "Grade 9 problem types"
+    },
+    "truc-can-thuc": {
+      "when": "A fraction with a square root in the denominator that must be removed.",
+      "topicLabel": "Grade 9 problem types"
+    },
+    "he-pt-cong-the": {
+      "when": "Two linear equations in two unknowns.",
+      "topicLabel": "Grade 9 problem types"
+    },
+    "ti-so-luong-giac-vuong": {
+      "when": "A right triangle with one acute angle and one side known.",
+      "topicLabel": "Grade 9 problem types"
+    },
+    "bpt-bac-hai-dau": {
+      "when": "A quadratic inequality in one unknown.",
+      "topicLabel": "Grade 10 problem types"
+    },
+    "tap-xac-dinh-ham": {
+      "when": "The domain of a function with a denominator or a root.",
+      "topicLabel": "Grade 10 problem types"
+    },
+    "vt-cung-phuong": {
+      "when": "A parameter that makes two vectors parallel or perpendicular.",
+      "topicLabel": "Grade 10 problem types"
+    },
+    "chop-goc-the-tich": {
+      "when": "The volume of a pyramid or prism when an angle with the base is given.",
+      "topicLabel": "Grade 11 problem types"
+    },
+    "pt-lg-bac-nhat": {
+      "when": "An equation with both sine and cosine to the first power, or the greatest value of such an expression.",
+      "topicLabel": "Grade 11 problem types"
+    },
+    "pt-mu-dat-an": {
+      "when": "An exponential equation where one base is the square of the other.",
+      "topicLabel": "Grade 11 problem types"
+    },
+    "khoang-cach-kg-11": {
+      "when": "The distance between two skew lines, between a line and a parallel plane, or from a point to a plane in a pyramid or prism.",
+      "topicLabel": "Grade 11 problem types"
+    },
+    "goc-kg-11": {
+      "when": "The angle between a line and a plane, between two planes, or between two skew lines.",
+      "topicLabel": "Grade 11 problem types"
+    },
+    "tham-so-don-dieu": {
+      "when": "A parameter $m$ that makes a function increasing or decreasing on $\\mathbb{R}$.",
+      "topicLabel": "Grade 12 problem types"
+    },
+    "boi-nghiem-cuc-tri": {
+      "when": "A derivative given in factored form, and a question about the number of extrema.",
+      "topicLabel": "Grade 12 problem types"
+    },
+    "toi-uu-thuc-te": {
+      "when": "A real-life question asking for a greatest or least value.",
+      "topicLabel": "Grade 12 problem types"
+    },
+    "xac-suat-bayes": {
+      "when": "Conditional probability in several steps: the result is known and the cause is asked for.",
+      "topicLabel": "Grade 12 problem types"
+    },
+    "giao-diem-oxyz": {
+      "when": "A line meets a plane in Oxyz and you need the common point.",
+      "topicLabel": "Grade 12 problem types"
+    },
+    "tuong-giao-do-thi": {
+      "when": "The number of roots of a cubic equation with a parameter, or of intersections with a horizontal line.",
+      "topicLabel": "Grade 12 problem types"
+    },
+    "tp-tach-doan": {
+      "when": "An integral with an absolute value, or the area between two graphs that cross several times.",
+      "topicLabel": "Grade 12 problem types"
+    },
+    "khoang-cach-oxyz": {
+      "when": "The distance between two skew lines, or a sphere touching a plane.",
+      "topicLabel": "Grade 12 problem types"
+    },
+    "cay-khong-hoan-lai": {
+      "when": "Items drawn one after another without replacement, and the probability of the same or different colours.",
+      "topicLabel": "Grade 12 problem types"
+    },
+    "so-sanh-phan-tan": {
+      "when": "Comparing how consistent two grouped data tables are.",
+      "topicLabel": "Grade 12 problem types"
+    },
+    "phuong-trinh-hoanh-do": {
+      "when": "The number of common points of two graphs, or a parameter that makes them cross or touch.",
+      "topicLabel": "Grade 12 problem types"
+    },
+    "tich-co-huong-oxyz": {
+      "when": "The area of a triangle, the volume of a tetrahedron or a plane through three points in space.",
+      "topicLabel": "Grade 12 problem types"
+    },
+    "quan-he-vecto-oxyz": {
+      "when": "A parameter that makes lines or planes parallel or perpendicular, and angles in space.",
+      "topicLabel": "Grade 12 problem types"
+    },
+    "vtt-hai-duong-oxyz": {
+      "when": "Whether two lines in Oxyz coincide, are parallel, meet or are skew, or a parameter that makes them meet.",
+      "topicLabel": "Grade 12 problem types"
+    },
+    "lap-duong-oxyz": {
+      "when": "A line that is perpendicular to a plane, lies in a plane, meets two given lines, or is a common perpendicular.",
+      "topicLabel": "Grade 12 problem types"
+    }
+  },
+  "methods": {
+    "xet-dau": {
+      "blurb": "Write the inequality as a product or quotient compared with 0, then read the sign on each interval.",
+      "formulas": [
+        "$\\dfrac{A(x)}{B(x)}\\ge 0\\iff A(x)\\cdot B(x)\\ge 0$ and $B(x)\\neq 0$.",
+        "If $ax^2+bx+c$ has two roots $x_1<x_2$, its sign is opposite to $a$ inside $(x_1,x_2)$ and the same as $a$ outside."
+      ],
+      "spot": [
+        "Use it when the inequality can be written as a product or quotient of linear and quadratic factors compared with $0$.",
+        "It also gives the sign of a derivative when you look for increasing and decreasing intervals."
+      ],
+      "thinking": [
+        "Move everything to one side so the other side is $0$. Do not cross-multiply while the sign of the denominator is unknown.",
+        "Factorise, find where each factor is $0$, and place those points in increasing order on the number line.",
+        "On each interval every factor keeps one sign. Multiply the signs, then keep the intervals that match the inequality."
+      ],
+      "care": [
+        "A point where the denominator is $0$ is always excluded, even when the inequality allows equality.",
+        "A factor with an even power, such as $(x-1)^2$, does not change sign at its root.",
+        "With $\\ge$ or $\\le$, include the roots of the numerator."
+      ],
+      "mistakes": [
+        "Multiplying both sides by the denominator without knowing its sign, which can reverse the inequality.",
+        "Including a zero of the denominator because the inequality allows equality.",
+        "Assuming the signs always alternate, even across a root of even multiplicity."
+      ],
+      "examples": {
+        "xd-1": {
+          "title": "A quotient of three factors",
+          "prompt": "Solve $\\dfrac{(x-1)(x+2)}{x-3}\\ge 0$.",
+          "steps": [
+            "The key points are $x=-2$ and $x=1$, where the numerator is $0$, and $x=3$, where the denominator is $0$.",
+            "On $(-\\infty,-2)$ all three factors are negative, so the quotient is negative.",
+            "On $(-2,1)$ only $x+2$ is positive, so the quotient is positive.",
+            "On $(1,3)$ only $x-3$ is negative, so the quotient is negative. On $(3,+\\infty)$ all three are positive, so the quotient is positive.",
+            "The sign $\\ge$ includes $x=-2$ and $x=1$, but $x=3$ is excluded because the denominator is $0$."
+          ],
+          "result": "$S=[-2,1]\\cup(3,+\\infty)$"
+        },
+        "xd-2": {
+          "title": "A quadratic",
+          "prompt": "Solve $x^2-5x+6<0$.",
+          "steps": [
+            "Factorise: $x^2-5x+6=(x-2)(x-3)$, with roots $2$ and $3$.",
+            "Since $a=1>0$, the quadratic is negative between its roots.",
+            "The inequality is strict, so the endpoints are excluded.",
+            "Check at $x=\\dfrac{5}{2}$: the value is $-\\dfrac{1}{4}<0$, as expected."
+          ],
+          "result": "$S=(2,3)$"
+        }
+      },
+      "practice": {
+        "xd-p1": {
+          "prompt": "Solve $\\dfrac{x+1}{x-2}\\le 0$.",
+          "answer": "$S=[-1,2)$",
+          "steps": [
+            "Key points: $x=-1$ and $x=2$.",
+            "The quotient is negative on $(-1,2)$.",
+            "Include $x=-1$, exclude $x=2$."
+          ]
+        },
+        "xd-p2": {
+          "prompt": "Solve $x(x-4)(x+3)>0$.",
+          "answer": "$S=(-3,0)\\cup(4,+\\infty)$",
+          "steps": [
+            "The key points are $-3$, $0$ and $4$.",
+            "On the four intervals the signs are negative, positive, negative, positive.",
+            "Keep the two positive intervals, without endpoints."
+          ]
+        }
+      },
+      "links": {
+        "/t/ineq": "Inequalities",
+        "/t/quadratic": "Quadratic functions"
+      }
+    },
+    "co-lap-tham-so": {
+      "blurb": "Put the parameter alone on one side and a function on the other. Read the number of solutions from the variation table.",
+      "formulas": [
+        "$f(x)=m$ has a solution in $D\\iff m$ belongs to the range of $f$ on $D$.",
+        "$m\\ge f(x)\\ \\forall x\\in D\\iff m\\ge\\max_D f$, when the maximum exists."
+      ],
+      "spot": [
+        "Use it when the parameter $m$ appears only to the first power and can be isolated.",
+        "It suits questions about the number of solutions, or about an inequality that must hold on a whole interval."
+      ],
+      "thinking": [
+        "Write the equation as $f(x)=m$. The number of solutions is the number of points where the graph $y=f(x)$ meets the horizontal line $y=m$.",
+        "Study $f$: derivative, variation table, extreme values and limits at both ends.",
+        "For inequalities: $m\\ge f(x)$ for all $x$ in $D$ when $m\\ge\\max_D f$, and $m\\le f(x)$ for all $x$ when $m\\le\\min_D f$."
+      ],
+      "care": [
+        "If you divide by an expression in $x$ to isolate $m$, check its sign and treat the points where it is $0$ separately.",
+        "If $f$ does not reach its greatest value on the domain, the equality case in the condition on $m$ may change."
+      ],
+      "mistakes": [
+        "Isolating $m$ by dividing by an expression that can be $0$ or change sign, without splitting into cases.",
+        "Comparing $m$ only with the extreme values and forgetting the limits at the ends of the domain.",
+        "Confusing \"for all $x$\" with \"there exists $x$\": for $m\\ge f(x)$ the first needs the maximum, the second only the minimum."
+      ],
+      "examples": {
+        "cl-1": {
+          "title": "Counting solutions",
+          "prompt": "Find $m$ so that $x^3-3x=m$ has three distinct solutions.",
+          "steps": [
+            "Let $f(x)=x^3-3x$. Its derivative $f'(x)=3x^2-3$ is $0$ at $x=\\pm 1$.",
+            "Variation: $f$ rises to $f(-1)=2$, falls to $f(1)=-2$, then rises without bound.",
+            "The line $y=m$ meets the graph at three points when it lies strictly between the local minimum and the local maximum."
+          ],
+          "result": "$-2<m<2$"
+        },
+        "cl-2": {
+          "title": "An inequality on a closed interval",
+          "prompt": "Find $m$ so that $x^2-4x+m\\ge 0$ for all $x\\in[0,3]$.",
+          "steps": [
+            "Isolate the parameter: $m\\ge -x^2+4x$ for all $x\\in[0,3]$.",
+            "The function $g(x)=-x^2+4x$ has its vertex at $x=2$, inside the interval, and $g(2)=4$.",
+            "The maximum of $g$ on $[0,3]$ is $4$, so we need $m\\ge 4$."
+          ],
+          "result": "$m\\ge 4$"
+        }
+      },
+      "practice": {
+        "cl-p1": {
+          "prompt": "Find $m$ so that $x^2-2x=m$ has two distinct solutions.",
+          "answer": "$m>-1$",
+          "steps": [
+            "The minimum of $f(x)=x^2-2x$ is $f(1)=-1$.",
+            "The line $y=m$ meets the parabola twice when it lies above the vertex."
+          ]
+        },
+        "cl-p2": {
+          "prompt": "Find $m$ so that $m\\le x+\\dfrac{4}{x}$ for all $x>0$.",
+          "answer": "$m\\le 4$",
+          "steps": [
+            "For $x>0$: $x+\\dfrac{4}{x}\\ge 2\\sqrt{4}=4$, with equality at $x=2$.",
+            "The minimum of the right-hand side is $4$."
+          ]
+        }
+      },
+      "links": {
+        "/t/survey": "Curve sketching",
+        "/t/derivative": "Derivatives"
+      }
+    },
+    "ham-dac-trung": {
+      "blurb": "When both sides follow the same pattern, use monotonicity to remove the pattern.",
+      "formulas": [
+        "If $f$ is strictly monotonic on an interval $K$ and $u,v\\in K$, then $f(u)=f(v)\\iff u=v$.",
+        "If $f$ is strictly increasing on $K$, then $f(u)>f(v)\\iff u>v$."
+      ],
+      "spot": [
+        "Both sides can be written as $f(u)=f(v)$ with the same function $f$.",
+        "Common in equations that mix polynomials with exponentials, logarithms or roots, where ordinary algebra cannot separate the unknown."
+      ],
+      "thinking": [
+        "Arrange each side around one expression: $u$ on the left, $v$ on the right, combined in the same way.",
+        "Prove that $f$ is strictly increasing, or strictly decreasing, on a domain containing both $u$ and $v$.",
+        "A strictly monotonic function takes each value at most once, so $f(u)=f(v)$ forces $u=v$."
+      ],
+      "care": [
+        "Monotonicity must hold on an interval containing both $u$ and $v$, not just at a few points.",
+        "After solving $u=v$, still check the domain of the original equation."
+      ],
+      "mistakes": [
+        "Concluding $u=v$ before proving monotonicity. With $f(t)=t^2$, $f(u)=f(v)$ also allows $u=-v$.",
+        "Matching the pattern wrongly, so the two sides are not the same function."
+      ],
+      "examples": {
+        "dt-1": {
+          "title": "A cubic pattern",
+          "prompt": "Solve $x^3+x=(2x-1)^3+(2x-1)$.",
+          "steps": [
+            "Both sides have the form $f(t)=t^3+t$, with $t=x$ on the left and $t=2x-1$ on the right.",
+            "The derivative $f'(t)=3t^2+1>0$ for all $t$, so $f$ is increasing on $\\mathbb{R}$.",
+            "Hence $x=2x-1$, so $x=1$."
+          ],
+          "result": "$x=1$"
+        },
+        "dt-2": {
+          "title": "An exponential pattern",
+          "prompt": "Solve $e^{x}+x=e^{2-x}+2-x$.",
+          "steps": [
+            "Let $f(t)=e^t+t$. The equation is $f(x)=f(2-x)$.",
+            "The derivative $f'(t)=e^t+1>0$, so $f$ is increasing on $\\mathbb{R}$.",
+            "Hence $x=2-x$, so $x=1$. Check: both sides equal $e+1$."
+          ],
+          "result": "$x=1$"
+        }
+      },
+      "practice": {
+        "dt-p1": {
+          "prompt": "Solve $\\sqrt{x+1}+x=\\sqrt{3-x}+2-x$.",
+          "answer": "$x=1$",
+          "steps": [
+            "With $f(t)=\\sqrt{t+1}+t$, the equation is $f(x)=f(2-x)$.",
+            "The function $f$ is increasing on $[-1,+\\infty)$, and the condition $-1\\le x\\le 3$ keeps both $x$ and $2-x$ in that domain.",
+            "Hence $x=2-x$, so $x=1$."
+          ]
+        },
+        "dt-p2": {
+          "prompt": "Solve $\\ln x+x=\\ln(6-x)+6-x$.",
+          "answer": "$x=3$",
+          "steps": [
+            "Domain: $0<x<6$.",
+            "The function $f(t)=\\ln t+t$ is increasing on $(0,+\\infty)$.",
+            "Hence $x=6-x$, so $x=3$."
+          ]
+        }
+      },
+      "links": {
+        "/t/derivative": "Derivatives",
+        "/t/exp": "Exponentials and logarithms"
+      }
+    },
+    "diem-roi": {
+      "blurb": "Split or adjust the terms so that equality can happen, then apply the inequality.",
+      "formulas": [
+        "$a+b\\ge 2\\sqrt{ab}$ for $a,b\\ge 0$. Equality when $a=b$.",
+        "$a+b+c\\ge 3\\sqrt[3]{abc}$ for $a,b,c\\ge 0$. Equality when $a=b=c$.",
+        "$ab\\le\\left(\\dfrac{a+b}{2}\\right)^2$ for all real $a,b$."
+      ],
+      "spot": [
+        "Find the greatest or least value of an expression whose sum or product becomes constant after rewriting.",
+        "One term increases and another decreases in the same variable, such as $x$ and $\\dfrac{1}{x}$."
+      ],
+      "thinking": [
+        "Predict the equality case: the value of the variable that makes the compared terms equal.",
+        "Split or adjust so the product of the terms is constant (to minimise a sum) or the sum is constant (to maximise a product).",
+        "Apply the inequality, then check that equality can happen in the allowed domain."
+      ],
+      "care": [
+        "AM-GM applies only to non-negative numbers.",
+        "If equality cannot happen in the given domain, the bound you found is not the minimum or maximum."
+      ],
+      "mistakes": [
+        "Applying it directly to $x$ and $\\dfrac{1}{x-1}$: the product is not constant, so the bound still contains $x$.",
+        "Not checking equality and giving an unreachable bound as the answer.",
+        "Using it for negative numbers."
+      ],
+      "examples": {
+        "dr-1": {
+          "title": "Adjusting to make the product constant",
+          "prompt": "Find the least value of $x+\\dfrac{1}{x-1}$ for $x>1$.",
+          "steps": [
+            "Rewrite: $x+\\dfrac{1}{x-1}=(x-1)+\\dfrac{1}{x-1}+1$.",
+            "The numbers $x-1$ and $\\dfrac{1}{x-1}$ are positive with product $1$, so their sum is at least $2$.",
+            "The expression is therefore at least $3$. Equality holds when $x-1=\\dfrac{1}{x-1}$, that is $x=2$, which satisfies $x>1$."
+          ],
+          "result": "The least value is $3$, reached at $x=2$."
+        },
+        "dr-2": {
+          "title": "Adding a factor to make the sum constant",
+          "prompt": "Find the greatest value of $x(6-2x)$ for $0<x<3$.",
+          "steps": [
+            "The sum $x+(6-2x)$ still depends on $x$, so it does not help yet. Write $x(6-2x)=\\dfrac{1}{2}\\cdot 2x\\,(6-2x)$.",
+            "The numbers $2x$ and $6-2x$ are positive with sum $6$, so their product is at most $\\left(\\dfrac{6}{2}\\right)^2=9$.",
+            "Hence $x(6-2x)\\le\\dfrac{9}{2}$. Equality holds when $2x=6-2x$, that is $x=\\dfrac{3}{2}$."
+          ],
+          "result": "The greatest value is $\\dfrac{9}{2}$, reached at $x=\\dfrac{3}{2}$."
+        }
+      },
+      "practice": {
+        "dr-p1": {
+          "prompt": "Find the least value of $x^2+\\dfrac{16}{x}$ for $x>0$.",
+          "answer": "$12$, reached at $x=2$",
+          "steps": [
+            "Split: $x^2+\\dfrac{8}{x}+\\dfrac{8}{x}$, three positive numbers with product $64$.",
+            "Their sum is at least $3\\sqrt[3]{64}=12$.",
+            "Equality holds when $x^2=\\dfrac{8}{x}$, that is $x=2$."
+          ]
+        },
+        "dr-p2": {
+          "prompt": "Given $a,b>0$ and $a+b=4$, find the least value of $\\dfrac{1}{a}+\\dfrac{1}{b}$.",
+          "answer": "$1$, reached at $a=b=2$",
+          "steps": [
+            "$\\dfrac{1}{a}+\\dfrac{1}{b}=\\dfrac{a+b}{ab}=\\dfrac{4}{ab}$.",
+            "Since $ab\\le\\left(\\dfrac{a+b}{2}\\right)^2=4$, we get $\\dfrac{4}{ab}\\ge 1$.",
+            "Equality holds when $a=b=2$."
+          ]
+        }
+      },
+      "links": {
+        "/t/ineq": "Inequalities"
+      }
+    },
+    "lien-hop": {
+      "blurb": "Use the difference of two squares to remove the roots where they cause trouble.",
+      "formulas": [
+        "$\\left(\\sqrt{A}-\\sqrt{B}\\right)\\left(\\sqrt{A}+\\sqrt{B}\\right)=A-B$ for $A,B\\ge 0$.",
+        "$\\sqrt{A}-\\sqrt{B}=\\dfrac{A-B}{\\sqrt{A}+\\sqrt{B}}$ when $\\sqrt{A}+\\sqrt{B}\\neq 0$."
+      ],
+      "spot": [
+        "A $\\dfrac{0}{0}$ limit with a root in the numerator or denominator.",
+        "An equation with a difference of two roots, or a denominator that needs rationalising."
+      ],
+      "thinking": [
+        "The conjugate of $\\sqrt{A}-\\sqrt{B}$ is $\\sqrt{A}+\\sqrt{B}$. Their product is $A-B$, with no roots.",
+        "Multiply numerator and denominator by the conjugate so the value does not change.",
+        "After multiplying, the factor that caused $\\dfrac{0}{0}$ usually appears and cancels."
+      ],
+      "care": [
+        "The conjugate must be non-zero on the domain before you multiply and divide by it.",
+        "For cube roots, use the difference of two cubes: multiply by $a^2+ab+b^2$."
+      ],
+      "mistakes": [
+        "Multiplying only the numerator and forgetting the denominator, which changes the value.",
+        "Squaring both sides at once, creating extraneous roots and not checking them."
+      ],
+      "examples": {
+        "lh-1": {
+          "title": "A limit with a root",
+          "prompt": "Find $\\lim\\limits_{x\\to 0}\\dfrac{\\sqrt{x+1}-1}{x}$.",
+          "steps": [
+            "Substituting $x=0$ gives $\\dfrac{0}{0}$. Multiply numerator and denominator by $\\sqrt{x+1}+1$.",
+            "The numerator becomes $(x+1)-1=x$. The expression equals $\\dfrac{x}{x\\left(\\sqrt{x+1}+1\\right)}=\\dfrac{1}{\\sqrt{x+1}+1}$ for $x\\neq 0$.",
+            "As $x\\to 0$, the limit is $\\dfrac{1}{1+1}=\\dfrac{1}{2}$."
+          ],
+          "result": "$\\dfrac{1}{2}$"
+        },
+        "lh-2": {
+          "title": "An equation with a difference of roots",
+          "prompt": "Solve $\\sqrt{x+3}-\\sqrt{x}=1$.",
+          "steps": [
+            "Domain: $x\\ge 0$. By the conjugate, $\\sqrt{x+3}-\\sqrt{x}=\\dfrac{3}{\\sqrt{x+3}+\\sqrt{x}}$.",
+            "The equation becomes $\\sqrt{x+3}+\\sqrt{x}=3$.",
+            "Add the original equation: $2\\sqrt{x+3}=4$, so $x+3=4$ and $x=1$.",
+            "Check: $\\sqrt{4}-\\sqrt{1}=1$, correct."
+          ],
+          "result": "$x=1$"
+        }
+      },
+      "practice": {
+        "lh-p1": {
+          "prompt": "Find $\\lim\\limits_{x\\to 4}\\dfrac{\\sqrt{x}-2}{x-4}$.",
+          "answer": "$\\dfrac{1}{4}$",
+          "steps": [
+            "Multiply by $\\sqrt{x}+2$: the numerator becomes $x-4$.",
+            "This simplifies to $\\dfrac{1}{\\sqrt{x}+2}$.",
+            "At $x=4$ it gives $\\dfrac{1}{4}$."
+          ]
+        },
+        "lh-p2": {
+          "prompt": "Rationalise the denominator: $\\dfrac{1}{\\sqrt{3}-\\sqrt{2}}$.",
+          "answer": "$\\sqrt{3}+\\sqrt{2}$",
+          "steps": [
+            "Multiply numerator and denominator by $\\sqrt{3}+\\sqrt{2}$.",
+            "The denominator becomes $3-2=1$."
+          ]
+        }
+      },
+      "links": {
+        "/t/limit": "Limits"
+      }
+    },
+    "vi-et": {
+      "blurb": "Find symmetric expressions in the two roots from their sum and product, without solving the equation.",
+      "formulas": [
+        "$x_1^2+x_2^2=S^2-2P$.",
+        "$x_1^3+x_2^3=S^3-3SP$.",
+        "$\\dfrac{1}{x_1}+\\dfrac{1}{x_2}=\\dfrac{S}{P}$ and $(x_1-x_2)^2=S^2-4P$."
+      ],
+      "spot": [
+        "The question asks for a symmetric expression in the roots, such as $x_1^2+x_2^2$ or $\\dfrac{1}{x_1}+\\dfrac{1}{x_2}$.",
+        "The question gives a relation between the roots and asks for a parameter."
+      ],
+      "thinking": [
+        "First check that the equation has roots: $a\\neq 0$ and $\\Delta\\ge 0$.",
+        "Let $S=x_1+x_2=-\\dfrac{b}{a}$ and $P=x_1x_2=\\dfrac{c}{a}$.",
+        "Write the required expression in terms of $S$ and $P$, then substitute."
+      ],
+      "care": [
+        "The formulas describe roots only when roots exist. After finding the parameter, still check $\\Delta\\ge 0$.",
+        "An expression with $\\dfrac{1}{x_1}$ also needs non-zero roots, that is $P\\neq 0$."
+      ],
+      "mistakes": [
+        "Finding $m$ without checking $\\Delta\\ge 0$, so values that give no real roots are kept.",
+        "Using the wrong sign for the sum: $S=-\\dfrac{b}{a}$, not $\\dfrac{b}{a}$."
+      ],
+      "examples": {
+        "ve-1": {
+          "title": "Sum of two squares",
+          "prompt": "The equation $x^2-5x+3=0$ has roots $x_1$ and $x_2$. Find $x_1^2+x_2^2$.",
+          "steps": [
+            "$\\Delta=25-12=13>0$, so there are two distinct roots.",
+            "$S=5$ and $P=3$.",
+            "$x_1^2+x_2^2=S^2-2P=25-6=19$."
+          ],
+          "result": "$19$"
+        },
+        "ve-2": {
+          "title": "A parameter from a relation",
+          "prompt": "Find $m$ so that $x^2-2mx+m^2-1=0$ has two roots with $x_1^2+x_2^2=10$.",
+          "steps": [
+            "$\\Delta'=m^2-(m^2-1)=1>0$ for every $m$, so there are always two distinct roots.",
+            "$S=2m$ and $P=m^2-1$.",
+            "$x_1^2+x_2^2=4m^2-2(m^2-1)=2m^2+2$. Setting this equal to $10$ gives $m^2=4$."
+          ],
+          "result": "$m=2$ or $m=-2$"
+        }
+      },
+      "practice": {
+        "ve-p1": {
+          "prompt": "For $x^2-3x-2=0$, find $\\dfrac{1}{x_1}+\\dfrac{1}{x_2}$.",
+          "answer": "$-\\dfrac{3}{2}$",
+          "steps": [
+            "$S=3$ and $P=-2$, which is not $0$.",
+            "$\\dfrac{S}{P}=-\\dfrac{3}{2}$."
+          ]
+        },
+        "ve-p2": {
+          "prompt": "For $x^2-4x+1=0$, find $x_1^3+x_2^3$.",
+          "answer": "$52$",
+          "steps": [
+            "$S=4$ and $P=1$.",
+            "$S^3-3SP=64-12=52$."
+          ]
+        }
+      },
+      "links": {
+        "/t/quadratic": "Quadratic functions"
+      }
+    },
+    "toa-do-hoa": {
+      "blurb": "Place axes on the figure, then use the dot product to prove right angles and find angles.",
+      "spot": [
+        "The figure already has perpendicular edges: a square, rectangle, right triangle, cube or rectangular box.",
+        "The question asks for an angle or a proof of perpendicularity, and no helpful extra line is easy to see."
+      ],
+      "thinking": [
+        "Put the origin at a vertex with a right angle and the axes along the perpendicular edges.",
+        "Write the coordinates of every point you need. A midpoint is the average of the coordinates.",
+        "Perpendicular means the dot product is $0$. Find angles from the cosine."
+      ],
+      "care": [
+        "The axes must be perpendicular in pairs. If the figure has no right angle, construct one before placing the axes.",
+        "For the angle between two lines, take the absolute value of the cosine, because that angle is at most $90^\\circ$."
+      ],
+      "mistakes": [
+        "Placing the axes along two edges that are not perpendicular.",
+        "Subtracting in the wrong order, start minus end, when forming a vector."
+      ],
+      "examples": {
+        "td-1": {
+          "title": "Perpendicular lines in a square",
+          "prompt": "A square $ABCD$ has side $2$. Let $M$ and $N$ be the midpoints of $BC$ and $CD$. Prove that $AM\\perp BN$.",
+          "steps": [
+            "Choose $A(0,0)$, $B(2,0)$, $C(2,2)$, $D(0,2)$.",
+            "The midpoints are $M(2,1)$ and $N(1,2)$.",
+            "$\\overrightarrow{AM}=(2,1)$ and $\\overrightarrow{BN}=(-1,2)$.",
+            "The dot product is $2\\cdot(-1)+1\\cdot 2=0$, so the lines are perpendicular."
+          ],
+          "result": "$AM\\perp BN$"
+        },
+        "td-2": {
+          "title": "An angle in a cube",
+          "prompt": "A cube $ABCD.A'B'C'D'$ has edge $1$. Find the angle between the lines $AC'$ and $BD$.",
+          "steps": [
+            "Choose $A(0,0,0)$, $B(1,0,0)$, $D(0,1,0)$, $A'(0,0,1)$. Then $C'(1,1,1)$.",
+            "$\\overrightarrow{AC'}=(1,1,1)$ and $\\overrightarrow{BD}=(-1,1,0)$.",
+            "The dot product is $-1+1+0=0$."
+          ],
+          "result": "The angle between $AC'$ and $BD$ is $90^\\circ$."
+        }
+      },
+      "practice": {
+        "td-p1": {
+          "prompt": "A rectangle $ABCD$ has $AB=4$, $AD=2$, and $M$ is the midpoint of $CD$. Prove that $MA\\perp MB$.",
+          "answer": "$MA\\perp MB$",
+          "steps": [
+            "Choose $A(0,0)$, $B(4,0)$, $C(4,2)$, $D(0,2)$. Then $M(2,2)$.",
+            "$\\overrightarrow{MA}=(-2,-2)$ and $\\overrightarrow{MB}=(2,-2)$.",
+            "The dot product is $-4+4=0$."
+          ]
+        },
+        "td-p2": {
+          "prompt": "A cube $ABCD.A'B'C'D'$ has edge $1$. Find the angle between the lines $AB'$ and $BC'$.",
+          "answer": "$60^\\circ$",
+          "steps": [
+            "Choose $A(0,0,0)$, $B(1,0,0)$, $D(0,1,0)$, $A'(0,0,1)$.",
+            "$\\overrightarrow{AB'}=(1,0,1)$ and $\\overrightarrow{BC'}=(0,1,1)$.",
+            "$\\cos\\varphi=\\dfrac{1}{\\sqrt2\\cdot\\sqrt2}=\\dfrac{1}{2}$."
+          ]
+        }
+      },
+      "links": {
+        "/t/vector": "Vectors",
+        "/t/analytic": "Coordinate geometry"
+      }
+    },
+    "phan-bu": {
+      "blurb": "When the question says \"at least one\", count the opposite and subtract it from the total.",
+      "spot": [
+        "The question says \"at least one\", \"not all\" or \"contains\".",
+        "Direct counting needs many cases, while the opposite is a single case."
+      ],
+      "thinking": [
+        "Count all outcomes with no condition.",
+        "Count the outcomes that break the condition: the complement.",
+        "Subtract the complement from the total. For probability: $P(A)=1-P(\\overline A)$."
+      ],
+      "care": [
+        "The complement of \"at least one\" is \"none\", not \"exactly one\".",
+        "Count the total and the complement with the same convention about order."
+      ],
+      "mistakes": [
+        "Counting \"at least one\" directly by fixing one position and leaving the others free, which counts some outcomes more than once.",
+        "Taking \"exactly one\" as the complement instead of \"none\"."
+      ],
+      "examples": {
+        "pb-1": {
+          "title": "Numbers containing a given digit",
+          "prompt": "How many three-digit numbers contain at least one digit $5$?",
+          "steps": [
+            "There are $900$ three-digit numbers, from $100$ to $999$.",
+            "With no digit $5$: $8$ choices for the hundreds (not $0$ or $5$), and $9$ for each of the tens and units.",
+            "The complement has $8\\cdot 9\\cdot 9=648$ numbers.",
+            "Result: $900-648=252$."
+          ],
+          "result": "$252$ numbers"
+        },
+        "pb-2": {
+          "title": "Probability of at least one success",
+          "prompt": "Three fair dice are rolled. Find the probability of at least one six.",
+          "steps": [
+            "The complement: no die shows a six.",
+            "Each die misses a six with probability $\\dfrac{5}{6}$, and the dice are independent, so the complement has probability $\\left(\\dfrac{5}{6}\\right)^3=\\dfrac{125}{216}$.",
+            "The required probability is $1-\\dfrac{125}{216}=\\dfrac{91}{216}$."
+          ],
+          "result": "$\\dfrac{91}{216}$"
+        }
+      },
+      "practice": {
+        "pb-p1": {
+          "prompt": "Four fair coins are tossed. Find the probability of at least one head.",
+          "answer": "$\\dfrac{15}{16}$",
+          "steps": [
+            "The complement is four tails, with probability $\\dfrac{1}{16}$.",
+            "$1-\\dfrac{1}{16}=\\dfrac{15}{16}$."
+          ]
+        },
+        "pb-p2": {
+          "prompt": "Choose $3$ students from $5$ boys and $4$ girls. In how many ways is at least one girl chosen?",
+          "answer": "$74$ ways",
+          "steps": [
+            "In total: $C_9^3=84$ ways.",
+            "With no girls: $C_5^3=10$ ways.",
+            "$84-10=74$."
+          ]
+        }
+      },
+      "links": {
+        "/t/combo": "Combinatorics",
+        "/t/probability": "Probability"
+      }
+    },
+    "quy-nap": {
+      "blurb": "Prove a statement for every positive integer in two steps: the base case and the inductive step.",
+      "formulas": [
+        "If $P(1)$ is true and $P(k)\\Rightarrow P(k+1)$ for every $k\\ge 1$, then $P(n)$ is true for every $n\\ge 1$."
+      ],
+      "spot": [
+        "The statement depends on a positive integer $n$ and must be proved for every $n$.",
+        "Common for sum formulas, divisibility and inequalities in $n$."
+      ],
+      "thinking": [
+        "Base case: check the statement for the smallest $n$.",
+        "Induction hypothesis: assume the statement holds for $n=k$.",
+        "Inductive step: use the hypothesis to prove the statement for $n=k+1$. The hypothesis must be used at a specific point."
+      ],
+      "care": [
+        "Without the base case, the inductive step proves nothing.",
+        "The inductive step must work for every $k$ from the first value on, not only for large $k$."
+      ],
+      "mistakes": [
+        "Checking a few first values and concluding for every $n$.",
+        "Writing an inductive step that never uses the hypothesis."
+      ],
+      "examples": {
+        "qn-1": {
+          "title": "A sum formula",
+          "prompt": "Prove $1+2+\\cdots+n=\\dfrac{n(n+1)}{2}$ for every positive integer $n$.",
+          "steps": [
+            "For $n=1$: the left side is $1$ and the right side is $\\dfrac{1\\cdot 2}{2}=1$. True.",
+            "Assume $1+2+\\cdots+k=\\dfrac{k(k+1)}{2}$.",
+            "Add $k+1$ to both sides: $1+2+\\cdots+k+(k+1)=\\dfrac{k(k+1)}{2}+(k+1)=\\dfrac{(k+1)(k+2)}{2}$.",
+            "This is the formula for $n=k+1$, so the statement holds for every $n$."
+          ],
+          "result": "Proved."
+        },
+        "qn-2": {
+          "title": "Divisibility",
+          "prompt": "Prove that $7^n-1$ is divisible by $6$ for every positive integer $n$.",
+          "steps": [
+            "For $n=1$: $7-1=6$, divisible by $6$.",
+            "Assume $7^k-1$ is divisible by $6$.",
+            "Write $7^{k+1}-1=7\\left(7^k-1\\right)+6$.",
+            "The first term is divisible by $6$ by the hypothesis and the second is $6$, so the sum is divisible by $6$."
+          ],
+          "result": "Proved."
+        }
+      },
+      "practice": {
+        "qn-p1": {
+          "prompt": "Prove $1+3+5+\\cdots+(2n-1)=n^2$.",
+          "answer": "True for every $n\\ge 1$.",
+          "steps": [
+            "For $n=1$: $1=1^2$.",
+            "Assume the sum of the first $k$ odd numbers is $k^2$.",
+            "Add $2k+1$: $k^2+2k+1=(k+1)^2$."
+          ]
+        },
+        "qn-p2": {
+          "prompt": "Prove $2^n>n$ for every positive integer $n$.",
+          "answer": "True for every $n\\ge 1$.",
+          "steps": [
+            "For $n=1$: $2>1$.",
+            "Assume $2^k>k$.",
+            "Then $2^{k+1}=2\\cdot 2^k>2k\\ge k+1$, since $k\\ge 1$."
+          ]
+        }
+      },
+      "links": {
+        "/t/sequence": "Sequences"
+      }
+    },
+    "tao-binh-phuong": {
+      "blurb": "Write a quadratic as a square plus a constant to see its least value and roots at once.",
+      "formulas": [
+        "$x^2+px+q=\\left(x+\\dfrac{p}{2}\\right)^2+q-\\dfrac{p^2}{4}$.",
+        "$ax^2+bx+c=a\\left(x+\\dfrac{b}{2a}\\right)^2-\\dfrac{\\Delta}{4a}$ for $a\\neq 0$."
+      ],
+      "spot": [
+        "Find the greatest or least value of a quadratic.",
+        "Solve a quadratic equation, find the centre and radius of a circle from its expanded equation, or prove an expression is non-negative."
+      ],
+      "thinking": [
+        "Take half the coefficient of $x$, square it, then add and subtract that amount.",
+        "The first three terms form a square. What remains is a constant.",
+        "A square is non-negative and equals $0$ at exactly one point, so the least value and where it occurs can be read off."
+      ],
+      "care": [
+        "If the coefficient of $x^2$ is not $1$, factor it out before completing the square.",
+        "If the coefficient of $x^2$ is negative, the square carries a minus sign, so the constant is the greatest value."
+      ],
+      "mistakes": [
+        "Adding an amount and forgetting to subtract it, which changes the value.",
+        "Halving the coefficient of $x$ before factoring out the coefficient of $x^2$."
+      ],
+      "examples": {
+        "bp-1": {
+          "title": "Least value",
+          "prompt": "Find the least value of $x^2-6x+11$.",
+          "steps": [
+            "Half of $-6$ is $-3$, and its square is $9$.",
+            "$x^2-6x+11=\\left(x^2-6x+9\\right)+2=(x-3)^2+2$.",
+            "Since $(x-3)^2\\ge 0$, the expression is at least $2$, and equals $2$ when $x=3$."
+          ],
+          "result": "The least value is $2$, reached at $x=3$."
+        },
+        "bp-2": {
+          "title": "Solving an equation",
+          "prompt": "Solve $x^2+4x-5=0$.",
+          "steps": [
+            "Add and subtract $4$: $x^2+4x+4-9=0$, that is $(x+2)^2=9$.",
+            "So $x+2=3$ or $x+2=-3$.",
+            "Hence $x=1$ or $x=-5$."
+          ],
+          "result": "$x=1$ or $x=-5$"
+        }
+      },
+      "practice": {
+        "bp-p1": {
+          "prompt": "Find the greatest value of $-x^2+4x+1$.",
+          "answer": "$5$, reached at $x=2$",
+          "steps": [
+            "$-x^2+4x+1=-\\left(x^2-4x+4\\right)+5=-(x-2)^2+5$.",
+            "Since $-(x-2)^2\\le 0$, the greatest value is $5$."
+          ]
+        },
+        "bp-p2": {
+          "prompt": "Prove $x^2+y^2-2x+4y+5\\ge 0$ for all $x$ and $y$.",
+          "answer": "The expression equals $(x-1)^2+(y+2)^2$.",
+          "steps": [
+            "Group by variable: $\\left(x^2-2x+1\\right)+\\left(y^2+4y+4\\right)$.",
+            "A sum of two squares is non-negative, and is $0$ when $x=1$ and $y=-2$."
+          ]
+        }
+      },
+      "links": {
+        "/t/quadratic": "Quadratic functions",
+        "/t/analytic": "Coordinate geometry"
+      }
+    },
+    "tach-so-qua-chuc": {
+      "blurb": "Grade 2: make a ten first, then add or subtract what is left.",
+      "formulas": [
+        "$8+5=8+2+3=10+3=13.$",
+        "$15-7=15-5-2=10-2=8.$",
+        "Check with the reverse: $13-5=8$."
+      ],
+      "spot": [
+        "An addition or subtraction within $20$ whose answer crosses $10$, such as $9+6$ or $14-8$.",
+        "You do not know the answer straight away and want a sure method instead of counting one by one."
+      ],
+      "thinking": [
+        "Adding: look at the first number and see how many more it needs to make $10$. Take that from the second number, then add the rest.",
+        "Subtracting: split the number you take away into two parts. Take away the first part to reach exactly $10$, then take away the second.",
+        "Always write two steps, one small calculation each, so every step can be checked."
+      ],
+      "care": [
+        "The two parts must add up to the number you split: $5=2+3$, not $2+2$.",
+        "When you finish, try the reverse calculation: if $9+6=15$, then $15-6$ must be $9$."
+      ],
+      "mistakes": [
+        "Splitting wrongly so the parts do not add up, for example $6=1+4$.",
+        "Doing the first step and forgetting the second, stopping at $10$.",
+        "Adding when you should subtract because you looked at the numbers but not the sign."
+      ],
+      "examples": {
+        "l1-1": {
+          "title": "Adding across ten",
+          "prompt": "Work out $9+6$.",
+          "steps": [
+            "$9$ needs $1$ more to make $10$.",
+            "Split $6=1+5$. So $9+6=9+1+5$.",
+            "$9+1=10$, then $10+5=15$.",
+            "Check: $15-6=9$."
+          ],
+          "result": "$15$"
+        },
+        "l1-2": {
+          "title": "Subtracting across ten",
+          "prompt": "Work out $14-8$.",
+          "steps": [
+            "To reach $10$, take $4$ away from $14$.",
+            "Split $8=4+4$. So $14-8=14-4-4$.",
+            "$14-4=10$, then $10-4=6$.",
+            "Check: $6+8=14$."
+          ],
+          "result": "$6$"
+        }
+      },
+      "practice": {
+        "l1-p1": {
+          "prompt": "Work out $7+8$.",
+          "answer": "$15$",
+          "steps": [
+            "$7$ needs $3$ more to make $10$, so split $8=3+5$.",
+            "$7+3=10$, then $10+5=15$."
+          ]
+        },
+        "l1-p2": {
+          "prompt": "Work out $13-6$.",
+          "answer": "$7$",
+          "steps": [
+            "Take away $3$ to reach $10$, so split $6=3+3$.",
+            "$13-3=10$, then $10-3=7$."
+          ]
+        }
+      },
+      "links": {
+        "/kien-thuc/2": "Grade 2 lessons",
+        "/kien-thuc/2/dang": "Grade 2 problem types"
+      }
+    },
+    "dat-tinh-co-nho": {
+      "blurb": "Grade 2: line up the digits, start from the units, and carry or borrow in the right place.",
+      "formulas": [
+        "$47+38$: units $7+8=15$, write $5$ carry $1$; tens $4+3+1=8$. Answer $85$.",
+        "$82-45$: units $2<5$, borrow to get $12-5=7$; tens $8-1-4=3$. Answer $37$."
+      ],
+      "spot": [
+        "Adding or subtracting two-digit numbers where the units add to $10$ or more, or are too small to subtract.",
+        "The question gives money, fruit or pages and needs an exact answer, not an estimate."
+      ],
+      "thinking": [
+        "Line up the numbers: units under units, tens under tens. Draw a line and work from right to left.",
+        "Adding: if the units add to $10$ or more, write the units digit and carry $1$ to the tens.",
+        "Subtracting: if the units are too small, borrow $1$ ten, which adds $10$ to the units. Remember to take $1$ off the tens."
+      ],
+      "care": [
+        "The carried number must be added to the tens. It is easy to forget.",
+        "After borrowing, the tens of the top number go down by $1$.",
+        "Check: the answer of a subtraction plus the number taken away must give the top number."
+      ],
+      "mistakes": [
+        "Writing the digits out of line, so tens are added to units.",
+        "Forgetting to add the carried number to the tens.",
+        "Borrowing $1$ ten but leaving the tens of the top number unchanged."
+      ],
+      "examples": {
+        "l2-1": {
+          "title": "Adding with a carry",
+          "prompt": "Work out $47+38$.",
+          "steps": [
+            "Units: $7+8=15$, write $5$ and carry $1$.",
+            "Tens: $4+3=7$, plus the carried $1$ makes $8$.",
+            "The answer is $85$. Check: $85-38=47$."
+          ],
+          "result": "$85$"
+        },
+        "l2-2": {
+          "title": "Subtracting with a borrow",
+          "prompt": "Work out $82-45$.",
+          "steps": [
+            "Units: $2$ is too small to take away $5$, so borrow $1$ ten. $12-5=7$.",
+            "Tens: $8$ lent one, so $7$ are left. $7-4=3$.",
+            "The answer is $37$. Check: $37+45=82$."
+          ],
+          "result": "$37$"
+        }
+      },
+      "practice": {
+        "l2-p1": {
+          "prompt": "Work out $56+27$.",
+          "answer": "$83$",
+          "steps": [
+            "Units: $6+7=13$, write $3$ carry $1$.",
+            "Tens: $5+2+1=8$. Answer $83$."
+          ]
+        },
+        "l2-p2": {
+          "prompt": "Work out $71-34$.",
+          "answer": "$37$",
+          "steps": [
+            "Units: borrow $1$ ten, $11-4=7$.",
+            "Tens: $7-1-3=3$. Answer $37$."
+          ]
+        }
+      },
+      "links": {
+        "/kien-thuc/2": "Grade 2 lessons",
+        "/kien-thuc/2/dang": "Grade 2 problem types"
+      }
+    },
+    "gap-giam-so-lan": {
+      "blurb": "Grade 3: tell from the words \"times as many\" and \"times fewer\" whether to multiply or divide.",
+      "formulas": [
+        "Times as many: $a\\times n$.",
+        "Times fewer: $a:n$.",
+        "Number of times: $A:B$ when $A$ is larger than $B$."
+      ],
+      "spot": [
+        "The question says \"$n$ times as many\", \"$n$ times fewer\" or \"how many times as many\".",
+        "Two quantities of the same kind are compared by a factor, not by a difference."
+      ],
+      "thinking": [
+        "\"$n$ times as many\" means $n$ equal groups: multiply. \"$n$ times fewer\" means split into $n$ equal parts: divide.",
+        "\"How many times as many as B is A\" asks how many Bs fit in A: work out $A:B$.",
+        "Draw a bar model: one bar for the smaller number, several equal bars for the larger."
+      ],
+      "care": [
+        "\"$n$ more\" means add $n$, while \"$n$ times as many\" means multiply by $n$. These are different.",
+        "In a \"how many times\" question, divide the larger number by the smaller."
+      ],
+      "mistakes": [
+        "Adding instead of multiplying for \"times as many\".",
+        "Dividing the smaller number by the larger in a \"how many times\" question.",
+        "Forgetting to check with the reverse calculation."
+      ],
+      "examples": {
+        "l3-1": {
+          "title": "Times as many",
+          "prompt": "Lan has $6$ pens. Mai has $4$ times as many. How many pens does Mai have?",
+          "steps": [
+            "$4$ times as many means $4$ groups of $6$ pens.",
+            "$6\\times4=24$."
+          ],
+          "result": "$24$ pens"
+        },
+        "l3-2": {
+          "title": "Times fewer",
+          "prompt": "Tank A holds $36$ litres of water. Tank B holds $4$ times less than tank A. How many litres does tank B hold?",
+          "steps": [
+            "$4$ times less means splitting $36$ into $4$ equal parts and taking one.",
+            "$36:4=9$. Check: $9\\times4=36$."
+          ],
+          "result": "$9$ litres"
+        }
+      },
+      "practice": {
+        "l3-p1": {
+          "prompt": "The top row has $8$ flowers. The bottom row has $5$ times as many. How many are in the bottom row?",
+          "answer": "$40$",
+          "steps": [
+            "$5$ times as many means multiply.",
+            "$8\\times5=40$."
+          ]
+        },
+        "l3-p2": {
+          "prompt": "How many times as heavy as a $6$ kg bag is a $48$ kg bag of rice?",
+          "answer": "$8$",
+          "steps": [
+            "\"How many times\" means divide the larger by the smaller.",
+            "$48:6=8$."
+          ]
+        }
+      },
+      "links": {
+        "/kien-thuc/3": "Grade 3 lessons",
+        "/kien-thuc/3/dang": "Grade 3 problem types"
+      }
+    },
+    "doc-bang-so-lieu": {
+      "blurb": "Grade 3: read what each picture stands for first, then add, subtract or divide.",
+      "formulas": [
+        "Amount $=$ number of pictures $\\times$ value of each picture.",
+        "Difference $=$ larger number $-$ smaller number."
+      ],
+      "spot": [
+        "The question gives a table, picture chart or bar chart and asks for an amount, a difference or a total.",
+        "The numbers you need are in the picture, not in the text."
+      ],
+      "thinking": [
+        "Read the title and the unit first: how much each picture or mark stands for.",
+        "Find the right row or column and turn its value into a calculation.",
+        "For how many more, subtract; for altogether, add; for how many times as many, divide."
+      ],
+      "care": [
+        "One picture can stand for several things, for example $1$ picture for $5$ apples.",
+        "Read the right row or column, not another class or another person."
+      ],
+      "mistakes": [
+        "Forgetting to multiply by the value of each picture.",
+        "Giving the number of pictures instead of the number of apples.",
+        "Subtracting the wrong way round for a difference."
+      ],
+      "examples": {
+        "l3b-1": {
+          "title": "A picture chart",
+          "prompt": "Each picture stands for $5$ apples. An's row has $4$ pictures and Binh's row has $7$. How many more apples does Binh have than An?",
+          "steps": [
+            "An has $4\\times5=20$ apples.",
+            "Binh has $7\\times5=35$ apples.",
+            "The difference is $35-20=15$."
+          ],
+          "result": "$15$ apples"
+        },
+        "l3b-2": {
+          "title": "A table",
+          "prompt": "A table gives the number of students in three classes: $32$ in $3A$, $28$ in $3B$ and $30$ in $3C$. How many students are there altogether?",
+          "steps": [
+            "\"Altogether\" means add.",
+            "$32+28+30=90$."
+          ],
+          "result": "$90$ students"
+        }
+      },
+      "practice": {
+        "l3b-p1": {
+          "prompt": "Each picture stands for $10$ cakes. The first row has $6$ pictures. How many cakes is that?",
+          "answer": "$60$",
+          "steps": [
+            "Each picture is $10$ cakes, so multiply.",
+            "$6\\times10=60$."
+          ]
+        },
+        "l3b-p2": {
+          "prompt": "Column A shows $45$ and column B shows $9$. How many times as much as B is A?",
+          "answer": "$5$",
+          "steps": [
+            "\"How many times\" means divide the larger by the smaller.",
+            "$45:9=5$."
+          ]
+        }
+      },
+      "links": {
+        "/kien-thuc/3": "Grade 3 lessons",
+        "/kien-thuc/3/dang": "Grade 3 problem types"
+      }
+    },
+    "trung-binh-cong": {
+      "blurb": "Grade 4: the mean is the total divided by how many numbers there are; from the mean you can find the total.",
+      "formulas": [
+        "Mean $=$ total $:$ how many numbers.",
+        "Total $=$ mean $\\times$ how many numbers."
+      ],
+      "spot": [
+        "The question asks for the mean, or gives the mean and asks for a missing number.",
+        "A list of data needs comparing with its average level."
+      ],
+      "thinking": [
+        "The mean is the total divided by how many numbers there are.",
+        "If you know the mean and how many numbers there are, the total is their product.",
+        "To find a missing number, subtract the known numbers from the required total."
+      ],
+      "care": [
+        "Divide by the right count, including any $0$ in the list.",
+        "The mean is always between the smallest and largest numbers; an answer outside that range is wrong."
+      ],
+      "mistakes": [
+        "Dividing by the largest number instead of the count.",
+        "Missing one of the numbers when counting.",
+        "Averaging two means without noticing that the groups have different sizes."
+      ],
+      "examples": {
+        "l4b-1": {
+          "title": "Finding the mean",
+          "prompt": "Four children weigh $30$ kg, $34$ kg, $32$ kg and $36$ kg. What is their mean weight?",
+          "steps": [
+            "Total: $30+34+32+36=132$.",
+            "Divide by $4$ children: $132:4=33$."
+          ],
+          "result": "$33$ kg"
+        },
+        "l4b-2": {
+          "title": "Finding a missing number",
+          "prompt": "The mean of five numbers is $20$. Four of them are $18$, $22$, $19$ and $21$. Find the fifth.",
+          "steps": [
+            "The total of five numbers must be $20\\times5=100$.",
+            "The four known numbers total $18+22+19+21=80$.",
+            "The missing number is $100-80=20$."
+          ],
+          "result": "$20$"
+        }
+      },
+      "practice": {
+        "l4b-p1": {
+          "prompt": "Find the mean of $8$, $12$ and $16$.",
+          "answer": "$12$",
+          "steps": [
+            "Total: $8+12+16=36$.",
+            "Divide by $3$: $36:3=12$."
+          ]
+        },
+        "l4b-p2": {
+          "prompt": "The mean of three numbers is $15$. Two of them are $10$ and $20$. Find the third.",
+          "answer": "$15$",
+          "steps": [
+            "Total of the three: $15\\times3=45$.",
+            "Third number: $45-(10+20)=15$."
+          ]
+        }
+      },
+      "links": {
+        "/kien-thuc/4": "Grade 4 lessons",
+        "/kien-thuc/4/dang": "Grade 4 problem types"
+      }
+    },
+    "quy-dong-phan-so": {
+      "blurb": "Grade 5: give the fractions a common denominator, then add, subtract or compare the numerators.",
+      "spot": [
+        "Adding, subtracting or comparing two fractions with different denominators.",
+        "The question asks which fraction is larger, or how much is left after taking part away."
+      ],
+      "thinking": [
+        "Find a common denominator: the smallest number divisible by all the denominators. If you do not see it, the product of the denominators also works.",
+        "Multiply the numerator and denominator of each fraction by the same number. The value does not change.",
+        "Once the denominators match, add or subtract the numerators, keep the denominator, and simplify if you can."
+      ],
+      "care": [
+        "Do not add denominators: $\\frac{1}{3}+\\frac{1}{4}$ is not $\\frac{2}{7}$.",
+        "Multiply both numerator and denominator, not only the denominator.",
+        "An answer greater than $1$ can be written as a mixed number, but still simplify it."
+      ],
+      "mistakes": [
+        "Adding numerator to numerator and denominator to denominator.",
+        "Changing the denominator but forgetting to multiply the numerator.",
+        "Choosing a very large common denominator and then not simplifying."
+      ],
+      "examples": {
+        "l4-1": {
+          "title": "Adding with different denominators",
+          "prompt": "Work out $\\frac{3}{4}+\\frac{5}{6}$.",
+          "steps": [
+            "The smallest number divisible by both $4$ and $6$ is $12$.",
+            "$\\frac{3}{4}=\\frac{9}{12}$ and $\\frac{5}{6}=\\frac{10}{12}$.",
+            "Add the numerators: $\\frac{9+10}{12}=\\frac{19}{12}$."
+          ],
+          "result": "$\\frac{19}{12}$"
+        },
+        "l4-2": {
+          "title": "Subtracting with different denominators",
+          "prompt": "Work out $\\frac{5}{6}-\\frac{3}{8}$.",
+          "steps": [
+            "The smallest number divisible by both $6$ and $8$ is $24$.",
+            "$\\frac{5}{6}=\\frac{20}{24}$ and $\\frac{3}{8}=\\frac{9}{24}$.",
+            "Subtract the numerators: $\\frac{20-9}{24}=\\frac{11}{24}$."
+          ],
+          "result": "$\\frac{11}{24}$"
+        }
+      },
+      "practice": {
+        "l4-p1": {
+          "prompt": "Work out $\\frac{1}{2}+\\frac{3}{10}$.",
+          "answer": "$\\frac{4}{5}$",
+          "steps": [
+            "The common denominator is $10$: $\\frac{5}{10}+\\frac{3}{10}=\\frac{8}{10}$.",
+            "Simplify: $\\frac{8}{10}=\\frac{4}{5}$."
+          ]
+        },
+        "l4-p2": {
+          "prompt": "Compare $\\frac{2}{3}$ and $\\frac{3}{5}$, then find the difference.",
+          "answer": "$\\frac{1}{15}$",
+          "steps": [
+            "Common denominator $15$: $\\frac{10}{15}$ and $\\frac{9}{15}$.",
+            "$\\frac{2}{3}$ is larger, and the difference is $\\frac{1}{15}$."
+          ]
+        }
+      },
+      "links": {
+        "/kien-thuc/5": "Grade 5 lessons",
+        "/kien-thuc/5/dang": "Grade 5 problem types"
+      }
+    },
+    "phan-tram-tong-phan": {
+      "blurb": "Grade 5: turn the percentage into a decimal, then multiply to find the part or divide to find the whole.",
+      "formulas": [
+        "Part $=$ whole $\\times$ ratio.",
+        "Whole $=$ part $:$ ratio.",
+        "Percentage $=$ part $:$ whole $\\times100\\%$."
+      ],
+      "spot": [
+        "The question has a discount, an increase, interest or a pass rate given as a percentage.",
+        "You know the whole and the percentage and want the part, or know the part and the percentage and want the whole."
+      ],
+      "thinking": [
+        "Turn the percentage into a decimal: $15\\%=0.15$.",
+        "For the part, multiply the whole by that decimal.",
+        "For the whole, divide the part by that decimal. For the percentage, divide the part by the whole and multiply by $100$."
+      ],
+      "care": [
+        "A $15\\%$ discount leaves $85\\%$, so multiply by $0.85$.",
+        "A percentage is taken of the current price. Going up $20\\%$ and then down $20\\%$ does not return to the old price."
+      ],
+      "mistakes": [
+        "Working out $200{,}000\\times0.15$ and giving that as the new price.",
+        "Multiplying instead of dividing when looking for the whole.",
+        "Adding two successive percentages instead of multiplying."
+      ],
+      "examples": {
+        "l5-1": {
+          "title": "Price after a discount",
+          "prompt": "A shirt costs $200{,}000$ dong and is reduced by $15\\%$. What is the price after the discount?",
+          "steps": [
+            "After the discount, $100\\%-15\\%=85\\%$ of the old price is left.",
+            "$200{,}000\\times0.85=170{,}000$."
+          ],
+          "result": "$170{,}000$ dong"
+        },
+        "l5-2": {
+          "title": "Finding the whole",
+          "prompt": "In Grade 5, $30$ students won a prize, which is $20\\%$ of the grade. How many students are in the grade?",
+          "steps": [
+            "$20\\%=0.2$.",
+            "Whole $=30:0.2=150$.",
+            "Check: $150\\times0.2=30$."
+          ],
+          "result": "$150$ students"
+        }
+      },
+      "practice": {
+        "l5-p1": {
+          "prompt": "What percentage of $48$ is $12$?",
+          "answer": "$25\\%$",
+          "steps": [
+            "$12:48=0.25$.",
+            "$0.25=25\\%$."
+          ]
+        },
+        "l5-p2": {
+          "prompt": "A price of $50$ thousand dong goes up by $20\\%$. What is the new price?",
+          "answer": "$60$ thousand dong",
+          "steps": [
+            "The new price is $120\\%=1.2$ of the old one.",
+            "$50\\times1.2=60$."
+          ]
+        }
+      },
+      "links": {
+        "/kien-thuc/5": "Grade 5 lessons",
+        "/kien-thuc/5/dang": "Grade 5 problem types"
+      }
+    },
+    "bieu-do-hinh-quat": {
+      "blurb": "Grade 5: the percentages add up to 100%; the size of a part is the whole times its percentage.",
+      "formulas": [
+        "Amount $=$ whole $\\times$ percentage.",
+        "$45\\%=0.45$."
+      ],
+      "spot": [
+        "A circular chart is divided into parts labelled with percentages.",
+        "The question asks for the size of one part when the whole is known, or for the percentage that is left."
+      ],
+      "thinking": [
+        "The percentages must add up to $100\\%$.",
+        "The size of a part is the whole times its percentage.",
+        "For an unknown part, subtract the known parts from $100\\%$."
+      ],
+      "care": [
+        "The percentages total $100\\%$: use this to check you read the chart correctly.",
+        "Each percentage is of the whole, not of another part."
+      ],
+      "mistakes": [
+        "Forgetting that the parts total $100\\%$.",
+        "Taking $45$ students instead of $45\\%$ of $40$ students.",
+        "Taking a percentage of one part instead of the whole."
+      ],
+      "examples": {
+        "l5b-1": {
+          "title": "The size of a part",
+          "prompt": "A class has $40$ students. A pie chart shows that $45\\%$ like football, $30\\%$ like swimming and the rest like chess. How many like football?",
+          "steps": [
+            "$45\\%=0.45$.",
+            "$40\\times0.45=18$."
+          ],
+          "result": "$18$ students"
+        },
+        "l5b-2": {
+          "title": "The part that is left",
+          "prompt": "A class has $40$ students: $45\\%$ like football, $30\\%$ like swimming and the rest like chess. How many like chess?",
+          "steps": [
+            "Chess takes $100\\%-45\\%-30\\%=25\\%$.",
+            "$40\\times0.25=10$."
+          ],
+          "result": "$10$ students"
+        }
+      },
+      "practice": {
+        "l5b-p1": {
+          "prompt": "There are $200$ students and $15\\%$ come by bus. How many come by bus?",
+          "answer": "$30$",
+          "steps": [
+            "$15\\%=0.15$.",
+            "$200\\times0.15=30$."
+          ]
+        },
+        "l5b-p2": {
+          "prompt": "Two parts of a chart are $35\\%$ and $40\\%$. What percentage is the third part?",
+          "answer": "$25\\%$",
+          "steps": [
+            "The parts total $100\\%$.",
+            "$100-35-40=25$."
+          ]
+        }
+      },
+      "links": {
+        "/kien-thuc/5": "Grade 5 lessons",
+        "/kien-thuc/5/dang": "Grade 5 problem types"
+      }
+    },
+    "uoc-boi-ung-dung": {
+      "blurb": "Grade 6: use the GCD for the most equal groups, and the LCM for events that happen together again.",
+      "formulas": [
+        "$24=2^3\\cdot3$ and $36=2^2\\cdot3^2$, so the GCD is $2^2\\cdot3=12$.",
+        "$15=3\\cdot5$ and $20=2^2\\cdot5$, so the LCM is $2^2\\cdot3\\cdot5=60$."
+      ],
+      "spot": [
+        "Splitting two or more amounts into equal groups with as many groups, or as many items per group, as possible: GCD.",
+        "Two events repeat with different periods and you want to know when they next coincide: LCM."
+      ],
+      "thinking": [
+        "Write each number as a product of primes.",
+        "GCD: take the common primes with the smallest exponents. LCM: take every prime with the largest exponent.",
+        "Read the question to choose: \"greatest\" and \"shared equally\" point to the GCD; \"least\" and \"next time together\" point to the LCM. Then check divisibility."
+      ],
+      "care": [
+        "Do not use the GCD when the question asks when two events meet again.",
+        "For two numbers, the product of GCD and LCM equals the product of the numbers, which checks your result.",
+        "State the unit: teams, minutes, metres."
+      ],
+      "mistakes": [
+        "Mixing up GCD and LCM because both come from prime factors.",
+        "Taking common primes with the largest exponents for the GCD.",
+        "Leaving out the non-common primes for the LCM."
+      ],
+      "examples": {
+        "l6-1": {
+          "title": "The most teams",
+          "prompt": "A class has $24$ boys and $36$ girls. Split it into as many teams as possible, each with the same number of boys and the same number of girls. How many teams are there?",
+          "steps": [
+            "Both $24$ and $36$ must be divisible by the number of teams, and that number is the greatest possible: the GCD.",
+            "$24=2^3\\cdot3$ and $36=2^2\\cdot3^2$, so the GCD is $12$.",
+            "Each team has $2$ boys and $3$ girls."
+          ],
+          "result": "$12$ teams"
+        },
+        "l6-2": {
+          "title": "Leaving together again",
+          "prompt": "Two bus lines leave at the same time. Line A runs every $15$ minutes and line B every $20$ minutes. What is the shortest time until they leave together again?",
+          "steps": [
+            "The time must be divisible by $15$ and $20$, and be the least possible: the LCM.",
+            "$15=3\\cdot5$ and $20=2^2\\cdot5$, so the LCM is $2^2\\cdot3\\cdot5=60$."
+          ],
+          "result": "$60$ minutes"
+        }
+      },
+      "practice": {
+        "l6-p1": {
+          "prompt": "Find the GCD of $30$ and $45$.",
+          "answer": "$15$",
+          "steps": [
+            "$30=2\\cdot3\\cdot5$ and $45=3^2\\cdot5$.",
+            "Common primes with the smallest exponents: $3\\cdot5=15$."
+          ]
+        },
+        "l6-p2": {
+          "prompt": "Find the LCM of $6$ and $8$.",
+          "answer": "$24$",
+          "steps": [
+            "$6=2\\cdot3$ and $8=2^3$.",
+            "Take $2^3\\cdot3=24$."
+          ]
+        }
+      },
+      "links": {
+        "/kien-thuc/6": "Grade 6 lessons",
+        "/kien-thuc/6/dang": "Grade 6 problem types"
+      }
+    },
+    "xac-suat-thuc-nghiem": {
+      "blurb": "Grade 6: experimental probability is the number of times an event happens divided by the number of trials.",
+      "formulas": [
+        "Experimental probability $=$ number of times it happened $:$ total number of trials.",
+        "The event does not happen: $1-P$."
+      ],
+      "spot": [
+        "The question gives the results of many trials, such as tossing a coin, drawing a card or rolling a die, and asks for a probability.",
+        "The answer depends only on what was observed, so you do not need the theoretical probability."
+      ],
+      "thinking": [
+        "Count how many times the event happened and the total number of trials.",
+        "Experimental probability is the number of times it happened divided by the total number of trials.",
+        "Give a simplified fraction or a percentage. With more trials it is usually closer to the true probability."
+      ],
+      "care": [
+        "The denominator is the total number of trials, not the number of times the event happened.",
+        "The result is always from $0$ to $1$.",
+        "With few trials, experimental probability can be far from theoretical probability."
+      ],
+      "mistakes": [
+        "Dividing by the number of times the event did not happen.",
+        "Forgetting to simplify the fraction.",
+        "Believing the experimental probability for a coin is always exactly $\\frac{1}{2}$."
+      ],
+      "examples": {
+        "l6b-1": {
+          "title": "Tossing a coin",
+          "prompt": "A coin is tossed $50$ times and lands tails $28$ times. What is the experimental probability of tails?",
+          "steps": [
+            "The event happened $28$ times in $50$ trials.",
+            "$P=\\frac{28}{50}=\\frac{14}{25}$."
+          ],
+          "result": "$\\frac{14}{25}$"
+        },
+        "l6b-2": {
+          "title": "Drawing cards",
+          "prompt": "A card is drawn from a box and put back, $40$ times. A red card appears $10$ times. What is the experimental probability of a card that is not red?",
+          "steps": [
+            "A card was not red $40-10=30$ times.",
+            "$P=\\frac{30}{40}=\\frac{3}{4}$."
+          ],
+          "result": "$\\frac{3}{4}$"
+        }
+      },
+      "practice": {
+        "l6b-p1": {
+          "prompt": "A die is rolled $60$ times and shows a six $9$ times. What is the experimental probability of a six?",
+          "answer": "$\\frac{3}{20}$",
+          "steps": [
+            "It happened $9$ times in $60$ trials.",
+            "$\\frac{9}{60}=\\frac{3}{20}$."
+          ]
+        },
+        "l6b-p2": {
+          "prompt": "In $25$ trials an event happens $5$ times. Give its experimental probability as a percentage.",
+          "answer": "$20\\%$",
+          "steps": [
+            "$\\frac{5}{25}=\\frac{1}{5}$.",
+            "$\\frac{1}{5}=20\\%$."
+          ]
+        }
+      },
+      "links": {
+        "/kien-thuc/6": "Grade 6 lessons",
+        "/kien-thuc/6/dang": "Grade 6 problem types"
+      }
+    },
+    "ti-le-thuan-nghich": {
+      "blurb": "Grade 7: decide whether two quantities are in direct or inverse proportion, then set up the equation.",
+      "formulas": [
+        "Direct: $y=kx$, $\\frac{y_1}{x_1}=\\frac{y_2}{x_2}$.",
+        "Inverse: $y=\\frac{k}{x}$, $x_1y_1=x_2y_2$.",
+        "Splitting $S$ in the ratio $a:b:c$: one part is $\\frac{S}{a+b+c}$."
+      ],
+      "spot": [
+        "Two quantities change together and the question asks for a new value when one of them changes.",
+        "The question asks you to split a number into parts proportional to given numbers."
+      ],
+      "thinking": [
+        "Ask: if this quantity doubles, what happens to the other? If it also doubles and the quotient $y:x$ stays constant, it is direct proportion. If one goes up, the other goes down and the product $xy$ stays constant, it is inverse proportion. Seeing both increase is not enough.",
+        "Direct: $\\frac{y_1}{x_1}=\\frac{y_2}{x_2}$. Inverse: $x_1y_1=x_2y_2$.",
+        "To split in a ratio, add the parts, divide to find one part, then multiply."
+      ],
+      "care": [
+        "If everyone works at the same rate, more workers need fewer days: inverse proportion.",
+        "Cost by weight is direct proportion, but not if there is a fixed fee.",
+        "Check that the answer moves in the sensible direction."
+      ],
+      "mistakes": [
+        "Using direct proportion for workers and days.",
+        "Mixing up the pairs in $x_1y_1=x_2y_2$.",
+        "Rounding too early when splitting in a ratio."
+      ],
+      "examples": {
+        "l7-1": {
+          "title": "Direct proportion",
+          "prompt": "$5$ kg of rice costs $90$ thousand dong. How much do $8$ kg of the same rice cost?",
+          "steps": [
+            "However many times as much you buy, you pay that many times as much: direct proportion.",
+            "$\\frac{90}{5}=\\frac{y}{8}$, so $y=\\frac{90\\cdot8}{5}=144$."
+          ],
+          "result": "$144$ thousand dong"
+        },
+        "l7-2": {
+          "title": "Inverse proportion",
+          "prompt": "$12$ workers finish a job in $10$ days. How many days do $15$ workers need at the same rate?",
+          "steps": [
+            "Multiplying the number of workers divides the number of days by the same factor: inverse proportion.",
+            "$12\\cdot10=15\\cdot y$, so $y=\\frac{120}{15}=8$."
+          ],
+          "result": "$8$ days"
+        }
+      },
+      "practice": {
+        "l7-p1": {
+          "prompt": "Split $90$ into three parts in the ratio $2:3:4$.",
+          "answer": "$20,\\ 30,\\ 40$",
+          "steps": [
+            "The parts total $2+3+4=9$, so one part is $90:9=10$.",
+            "The parts are $20$, $30$ and $40$."
+          ]
+        },
+        "l7-p2": {
+          "prompt": "A car takes $3$ hours at $40$ km/h. How long does the trip take at $60$ km/h?",
+          "answer": "$2$ hours",
+          "steps": [
+            "Speed and time are in inverse proportion.",
+            "$40\\cdot3=60\\cdot t$, so $t=2$."
+          ]
+        }
+      },
+      "links": {
+        "/kien-thuc/7": "Grade 7 lessons",
+        "/kien-thuc/7/dang": "Grade 7 problem types"
+      }
+    },
+    "tam-giac-bang-nhau": {
+      "blurb": "Grade 7: list the equal pairs with reasons, choose the right criterion, then deduce the side or angle.",
+      "formulas": [
+        "Three criteria: SSS, SAS, ASA.",
+        "Congruent triangles have equal corresponding sides and equal corresponding angles."
+      ],
+      "spot": [
+        "You must prove two triangles congruent, or two segments or two angles equal.",
+        "The figure gives some equal sides or angles, a shared side or vertically opposite angles."
+      ],
+      "thinking": [
+        "List each pair of equal sides or angles with its reason: given, shared side, vertically opposite.",
+        "Choose the criterion: side-side-side, side-angle-side with the angle between the sides, or angle-side-angle.",
+        "State the conclusion with matching vertices in order, then deduce the side or angle you need."
+      ],
+      "care": [
+        "In side-angle-side, the angle must lie between the two sides.",
+        "The order of the vertices must match: first with first.",
+        "Three equal angles are not enough for congruence."
+      ],
+      "mistakes": [
+        "Using side-angle-side when the angle is not between the sides.",
+        "Writing the vertices in the wrong order in the conclusion.",
+        "Using three equal angles to claim congruence."
+      ],
+      "examples": {
+        "l7c-1": {
+          "title": "Side-side-side: completing the conditions",
+          "prompt": "Triangle $ABC$ has $AB=5$, $BC=7$, $CA=6$. Triangle $DEF$ has $DE=5$ and $EF=7$. What else is needed for the triangles to be congruent by SSS, and which vertices correspond?",
+          "steps": [
+            "SSS needs three pairs of equal corresponding sides. We already have $AB=DE$ and $BC=EF$.",
+            "The third pair is missing: $CA=FD$, so we need $FD=6$.",
+            "Then $\\triangle ABC=\\triangle DEF$ by SSS, with $A\\leftrightarrow D$, $B\\leftrightarrow E$, $C\\leftrightarrow F$."
+          ],
+          "result": "We need $FD=6$; the triangles are then congruent by SSS"
+        },
+        "l7c-2": {
+          "title": "Side-angle-side",
+          "prompt": "Segments $AB$ and $CD$ meet at $O$ with $OA=OB=3$ and $OC=OD=4$. Prove that $AC=BD$. Given $AC=5$, find the perimeter of triangle $BOD$.",
+          "steps": [
+            "In triangles $AOC$ and $BOD$: $OA=OB$ and $OC=OD$ are given.",
+            "The angles $\\widehat{AOC}$ and $\\widehat{BOD}$ are equal because they are vertically opposite, and they lie between the pairs of sides.",
+            "By SAS the triangles are congruent, so $AC=BD$.",
+            "Since $BD=AC=5$, the perimeter of triangle $BOD$ is $3+4+5=12$."
+          ],
+          "result": "$AC=BD$; the perimeter of triangle $BOD$ is $12$"
+        }
+      },
+      "practice": {
+        "l7c-p1": {
+          "prompt": "Triangles $ABC$ and $DEF$ are congruent with $AB=DE=7$, $BC=EF=9$, and the perimeter of $ABC$ is $24$. Find $DF$.",
+          "answer": "$8$",
+          "steps": [
+            "The triangles are congruent, so $AC=DF$.",
+            "$AC=24-7-9=8$, so $DF=8$."
+          ]
+        },
+        "l7c-p2": {
+          "prompt": "Triangle $ABC$ is isosceles at $A$, $M$ is the midpoint of $BC$ and $BC=6$. Prove that triangles $ABM$ and $ACM$ are congruent, then find $BM$.",
+          "answer": "$BM=3$",
+          "steps": [
+            "The triangles have $AB=AC$, $MB=MC$ and the shared side $AM$, so they are congruent (SSS).",
+            "$BM=\\frac{BC}{2}=3$."
+          ]
+        }
+      },
+      "links": {
+        "/kien-thuc/7": "Grade 7 lessons",
+        "/kien-thuc/7/dang": "Grade 7 problem types"
+      }
+    },
+    "nhan-tu-hang-dang-thuc": {
+      "blurb": "Grade 8: take out a common factor, use an identity, then group terms.",
+      "formulas": [
+        "$a^2-b^2=(a-b)(a+b).$",
+        "$a^2\\pm2ab+b^2=(a\\pm b)^2.$",
+        "Grouping: $x^2-xy+x-y=x(x-y)+(x-y)=(x-y)(x+1).$"
+      ],
+      "spot": [
+        "Simplify a rational expression, solve a product equation or evaluate an expression quickly.",
+        "There is a difference of two squares, a perfect square, or several terms that can be grouped."
+      ],
+      "thinking": [
+        "Try in this order: common factor first, then an identity, and grouping last.",
+        "Expand again to check: the product of the factors must give the original polynomial.",
+        "When you finish, no factor should factorise further."
+      ],
+      "care": [
+        "Taking out a common factor first often reveals an identity.",
+        "$x^2+9$ cannot be factorised over the real numbers.",
+        "When grouping, the groups must give the same common factor."
+      ],
+      "mistakes": [
+        "Writing $a^2-b^2=(a-b)^2$.",
+        "Not taking out the common factor first and missing an identity.",
+        "Grouping with the wrong sign, so the groups share no factor."
+      ],
+      "examples": {
+        "l8-1": {
+          "title": "Difference of two squares",
+          "prompt": "Factorise $4x^2-25$.",
+          "steps": [
+            "$4x^2=(2x)^2$ and $25=5^2$.",
+            "Use $a^2-b^2=(a-b)(a+b)$ with $a=2x$ and $b=5$.",
+            "This gives $(2x-5)(2x+5)$. Check: expanding gives $4x^2-25$."
+          ],
+          "result": "$(2x-5)(2x+5)$"
+        },
+        "l8-2": {
+          "title": "Grouping terms",
+          "prompt": "Factorise $x^2-xy+x-y$.",
+          "steps": [
+            "Group the first two and the last two terms: $x(x-y)+(x-y)$.",
+            "Both groups share the factor $(x-y)$.",
+            "The result is $(x-y)(x+1)$."
+          ],
+          "result": "$(x-y)(x+1)$"
+        }
+      },
+      "practice": {
+        "l8-p1": {
+          "prompt": "Factorise $x^2+10x+25$.",
+          "answer": "$(x+5)^2$",
+          "steps": [
+            "$x^2$, $25=5^2$ and $10x=2\\cdot x\\cdot5$.",
+            "This is the square of $x+5$."
+          ]
+        },
+        "l8-p2": {
+          "prompt": "Factorise $3x^2-12$.",
+          "answer": "$3(x-2)(x+2)$",
+          "steps": [
+            "Take out the common factor $3$: $3(x^2-4)$.",
+            "$x^2-4=(x-2)(x+2)$."
+          ]
+        }
+      },
+      "links": {
+        "/kien-thuc/8": "Grade 8 lessons",
+        "/kien-thuc/8/dang": "Grade 8 problem types"
+      }
+    },
+    "xac-suat-bien-co": {
+      "blurb": "Grade 8: probability is the number of favourable outcomes divided by the number of equally likely outcomes.",
+      "formulas": [
+        "The probability of $A$ is the number of favourable outcomes divided by the number of possible outcomes.",
+        "$P(\\bar A)=1-P(A)$."
+      ],
+      "spot": [
+        "The question tosses a coin, rolls a die, draws a card or picks someone at random and asks for a probability.",
+        "All outcomes are equally likely."
+      ],
+      "thinking": [
+        "List or count all outcomes and check that they are equally likely.",
+        "Count the outcomes favourable to the event.",
+        "The probability is the number of favourable outcomes divided by the total number of outcomes, simplified."
+      ],
+      "care": [
+        "Use this formula only when the outcomes are equally likely.",
+        "Two dice give $36$ outcomes, and $(2,6)$ differs from $(6,2)$.",
+        "A probability is always from $0$ to $1$."
+      ],
+      "mistakes": [
+        "Treating $(2,6)$ and $(6,2)$ as one outcome.",
+        "Missing favourable outcomes because some pairs were forgotten.",
+        "Using the formula when the outcomes are not equally likely."
+      ],
+      "examples": {
+        "l8b-1": {
+          "title": "One die",
+          "prompt": "A fair die is rolled. What is the probability that the number shown is prime?",
+          "steps": [
+            "There are $6$ equally likely outcomes.",
+            "The prime faces are $2$, $3$ and $5$, so there are $3$ favourable outcomes.",
+            "$P=\\frac{3}{6}=\\frac{1}{2}$."
+          ],
+          "result": "$\\frac{1}{2}$"
+        },
+        "l8b-2": {
+          "title": "Two dice",
+          "prompt": "Two fair dice are rolled. What is the probability that the sum is $8$?",
+          "steps": [
+            "There are $6\\cdot6=36$ outcomes.",
+            "A sum of $8$ comes from $(2,6)$, $(3,5)$, $(4,4)$, $(5,3)$ and $(6,2)$: $5$ outcomes.",
+            "$P=\\frac{5}{36}$."
+          ],
+          "result": "$\\frac{5}{36}$"
+        }
+      },
+      "practice": {
+        "l8b-p1": {
+          "prompt": "One card is drawn from $20$ cards numbered $1$ to $20$. What is the probability that its number is divisible by $5$?",
+          "answer": "$\\frac{1}{5}$",
+          "steps": [
+            "The numbers divisible by $5$ are $5$, $10$, $15$ and $20$: $4$ outcomes.",
+            "$P=\\frac{4}{20}=\\frac{1}{5}$."
+          ]
+        },
+        "l8b-p2": {
+          "prompt": "The probability of $A$ is $\\frac{3}{8}$. What is the probability of the complement?",
+          "answer": "$\\frac{5}{8}$",
+          "steps": [
+            "$P(\\bar A)=1-\\frac{3}{8}$.",
+            "$=\\frac{5}{8}$."
+          ]
+        }
+      },
+      "links": {
+        "/kien-thuc/8": "Grade 8 lessons",
+        "/kien-thuc/8/dang": "Grade 8 problem types"
+      }
+    },
+    "tan-so-tuong-doi": {
+      "blurb": "Grade 9: compare samples of different sizes by relative frequency, not by frequency.",
+      "formulas": [
+        "Relative frequency $=$ frequency $:$ total number of data.",
+        "The relative frequencies total $1$, that is $100\\%$."
+      ],
+      "spot": [
+        "There is a table showing how often each value appears.",
+        "The question asks for the proportion of a value, or compares two groups with different totals."
+      ],
+      "thinking": [
+        "Frequency is the number of times a value appears.",
+        "Relative frequency is the frequency divided by the total number of data, usually as a percentage.",
+        "Check: the relative frequencies total $100\\%$."
+      ],
+      "care": [
+        "To compare samples of different sizes, use relative frequency, not frequency.",
+        "Rounded percentages may total slightly more or less than $100\\%$."
+      ],
+      "mistakes": [
+        "Comparing the number of top students instead of the proportion.",
+        "Dividing by the frequency of another value instead of the total.",
+        "Forgetting to give a percentage when asked."
+      ],
+      "examples": {
+        "l7b-1": {
+          "title": "Finding a relative frequency",
+          "prompt": "Among the scores of $20$ students, the score $8$ appears $5$ times. What is the relative frequency of $8$?",
+          "steps": [
+            "The frequency is $5$ and the total is $20$.",
+            "$\\frac{5}{20}=0.25=25\\%$."
+          ],
+          "result": "$25\\%$"
+        },
+        "l7b-2": {
+          "title": "Comparing two classes",
+          "prompt": "In class A, $9$ of $30$ students got a top grade. In class B, $12$ of $50$ did. Which class has the higher proportion?",
+          "steps": [
+            "Class A: $\\frac{9}{30}=30\\%$.",
+            "Class B: $\\frac{12}{50}=24\\%$.",
+            "$30\\%>24\\%$."
+          ],
+          "result": "Class A, because $30\\%>24\\%$"
+        }
+      },
+      "practice": {
+        "l7b-p1": {
+          "prompt": "Among $40$ data, the value $7$ appears $10$ times. What is its relative frequency?",
+          "answer": "$25\\%$",
+          "steps": [
+            "$\\frac{10}{40}=\\frac{1}{4}$.",
+            "$\\frac{1}{4}=25\\%$."
+          ]
+        },
+        "l7b-p2": {
+          "prompt": "The relative frequencies of three values are $30\\%$, $45\\%$ and $x$. Find $x$.",
+          "answer": "$25\\%$",
+          "steps": [
+            "They total $100\\%$.",
+            "$x=100\\%-30\\%-45\\%=25\\%$."
+          ]
+        }
+      },
+      "links": {
+        "/kien-thuc/9": "Grade 9 lessons",
+        "/kien-thuc/9/dang": "Grade 9 problem types"
+      }
+    },
+    "truc-can-thuc": {
+      "blurb": "Grade 9: multiply numerator and denominator by the conjugate so the denominator has no root.",
+      "formulas": [
+        "$\\dfrac{a}{\\sqrt{b}}=\\dfrac{a\\sqrt{b}}{b}$ for $b>0$.",
+        "$\\dfrac{c}{\\sqrt{a}-\\sqrt{b}}=\\dfrac{c(\\sqrt{a}+\\sqrt{b})}{a-b}$ and $\\dfrac{c}{\\sqrt{a}+\\sqrt{b}}=\\dfrac{c(\\sqrt{a}-\\sqrt{b})}{a-b}$."
+      ],
+      "spot": [
+        "A fraction has $\\sqrt{a}$ or $\\sqrt{a}\\pm\\sqrt{b}$ in its denominator.",
+        "The question asks you to simplify, compare or evaluate an expression with a root in the denominator."
+      ],
+      "thinking": [
+        "If the denominator is a single root $\\sqrt{b}$, multiply numerator and denominator by $\\sqrt{b}$.",
+        "If it is $\\sqrt{a}-\\sqrt{b}$ or $\\sqrt{a}+\\sqrt{b}$, multiply numerator and denominator by its conjugate.",
+        "The identity $(\\sqrt{a}-\\sqrt{b})(\\sqrt{a}+\\sqrt{b})=a-b$ removes the roots from the denominator; then simplify."
+      ],
+      "care": [
+        "Multiply both numerator and denominator by the same non-zero expression, so the value does not change.",
+        "The original denominator must not be $0$, for example $\\sqrt{a}\\ne\\sqrt{b}$.",
+        "After rationalising, always cancel any common factor."
+      ],
+      "mistakes": [
+        "Multiplying only the numerator or only the denominator, which changes the value.",
+        "Multiplying by $\\sqrt{a}-\\sqrt{b}$ instead of $\\sqrt{a}+\\sqrt{b}$, so a root remains.",
+        "Forgetting to simplify afterwards."
+      ],
+      "examples": {
+        "truc-can-thuc-1": {
+          "title": "A single root",
+          "prompt": "Rationalise the denominator of $\\dfrac{6}{\\sqrt{3}}$.",
+          "steps": [
+            "Multiply numerator and denominator by $\\sqrt{3}$: $\\dfrac{6\\sqrt{3}}{\\sqrt{3}\\cdot\\sqrt{3}}=\\dfrac{6\\sqrt{3}}{3}$.",
+            "Divide by $3$: $2\\sqrt{3}$."
+          ],
+          "result": "$2\\sqrt{3}$"
+        },
+        "truc-can-thuc-2": {
+          "title": "A difference with a root",
+          "prompt": "Rationalise the denominator of $\\dfrac{4}{\\sqrt{5}-1}$.",
+          "steps": [
+            "The conjugate of $\\sqrt{5}-1$ is $\\sqrt{5}+1$. Multiply numerator and denominator by it.",
+            "Denominator: $(\\sqrt{5}-1)(\\sqrt{5}+1)=5-1=4$. Numerator: $4(\\sqrt{5}+1)$.",
+            "$\\dfrac{4(\\sqrt{5}+1)}{4}=\\sqrt{5}+1$."
+          ],
+          "result": "$\\sqrt{5}+1$"
+        }
+      },
+      "practice": {
+        "truc-can-thuc-p1": {
+          "prompt": "Rationalise the denominator of $\\dfrac{10}{\\sqrt{5}}$.",
+          "answer": "$2\\sqrt{5}$",
+          "steps": [
+            "$\\dfrac{10\\sqrt{5}}{5}$.",
+            "$=2\\sqrt{5}$."
+          ]
+        },
+        "truc-can-thuc-p2": {
+          "prompt": "Rationalise the denominator of $\\dfrac{1}{\\sqrt{3}+\\sqrt{2}}$.",
+          "answer": "$\\sqrt{3}-\\sqrt{2}$",
+          "steps": [
+            "Multiply by $\\sqrt{3}-\\sqrt{2}$: the denominator is $3-2=1$.",
+            "The result is $\\sqrt{3}-\\sqrt{2}$."
+          ]
+        }
+      },
+      "links": {
+        "/kien-thuc/9": "Grade 9 lessons",
+        "/kien-thuc/9/dang": "Grade 9 problem types"
+      }
+    },
+    "he-pt-cong-the": {
+      "blurb": "Grade 9: eliminate one unknown by adding or substituting, then find the other.",
+      "formulas": [
+        "Adding: $\\begin{cases}ax+by=c\\\\a'x-by=c'\\end{cases}\\Rightarrow (a+a')x=c+c'$.",
+        "Substituting: take $y=\\dots$ from one equation and put it into the other."
+      ],
+      "spot": [
+        "The question gives two linear equations in two unknowns and asks for the pair of solutions.",
+        "A word problem has been turned into two equations in two unknowns."
+      ],
+      "thinking": [
+        "Choose the unknown that is easiest to remove: if its coefficients are equal or opposite, subtract or add the equations.",
+        "If not, multiply a whole equation by a suitable number so the coefficients become equal or opposite.",
+        "Solve the equation in one unknown, substitute back for the other, then check both equations."
+      ],
+      "care": [
+        "When multiplying an equation, multiply both sides, including the right-hand side.",
+        "Check the solution in both equations.",
+        "If both unknowns disappear after adding, the system has no solution or infinitely many, depending on the right-hand side."
+      ],
+      "mistakes": [
+        "Multiplying one side and forgetting the other.",
+        "Adding when the coefficients are not opposite, so nothing is eliminated.",
+        "Finding $x$ and then forgetting $y$, or not checking."
+      ],
+      "examples": {
+        "he-pt-cong-the-1": {
+          "title": "Adding directly",
+          "prompt": "Solve the system $x+y=7$ and $x-y=1$.",
+          "steps": [
+            "Add the equations: $2x=8$, so $x=4$.",
+            "Substitute into $x+y=7$: $y=3$.",
+            "Check: $4+3=7$ and $4-3=1$, correct."
+          ],
+          "result": "$(x,y)=(4,3)$"
+        },
+        "he-pt-cong-the-2": {
+          "title": "Multiplying before adding",
+          "prompt": "Solve the system $2x+3y=12$ and $3x-y=7$.",
+          "steps": [
+            "Multiply the second equation by $3$: $9x-3y=21$.",
+            "Add the first equation: $11x=33$, so $x=3$.",
+            "Substitute into $y=3x-7$: $y=2$. Check: $2\\cdot3+3\\cdot2=12$, correct."
+          ],
+          "result": "$(x,y)=(3,2)$"
+        }
+      },
+      "practice": {
+        "he-pt-cong-the-p1": {
+          "prompt": "Solve the system $x+2y=8$ and $x-y=2$.",
+          "answer": "$(4,2)$",
+          "steps": [
+            "Subtract the equations: $3y=6$, so $y=2$.",
+            "$x=2+y=4$."
+          ]
+        },
+        "he-pt-cong-the-p2": {
+          "prompt": "Solve the system $3x+2y=13$ and $x-2y=-1$.",
+          "answer": "$(3,2)$",
+          "steps": [
+            "Add the equations: $4x=12$, so $x=3$.",
+            "$2y=13-9=4$, so $y=2$."
+          ]
+        }
+      },
+      "links": {
+        "/kien-thuc/9": "Grade 9 lessons",
+        "/kien-thuc/9/dang": "Grade 9 problem types"
+      }
+    },
+    "ti-so-luong-giac-vuong": {
+      "blurb": "Grade 9: use the sine, cosine or tangent of an acute angle to find a missing side.",
+      "formulas": [
+        "Sine is opposite over hypotenuse, cosine is adjacent over hypotenuse, tangent is opposite over adjacent.",
+        "$\\sin30^\\circ=\\dfrac{1}{2}$, $\\cos30^\\circ=\\dfrac{\\sqrt{3}}{2}$, $\\tan60^\\circ=\\sqrt{3}$, $\\sin45^\\circ=\\cos45^\\circ=\\dfrac{\\sqrt{2}}{2}$."
+      ],
+      "spot": [
+        "A right triangle with one acute angle and one side given, and the other sides to find.",
+        "The question asks for a height or distance from an angle of sight."
+      ],
+      "thinking": [
+        "Identify the hypotenuse, the opposite side and the adjacent side for the given angle.",
+        "Choose the ratio with the known and the wanted side: $\\sin$ (opposite : hypotenuse), $\\cos$ (adjacent : hypotenuse), $\\tan$ (opposite : adjacent).",
+        "Set up the equation, solve it, and check with the Pythagorean theorem."
+      ],
+      "care": [
+        "Opposite and adjacent swap when you use the other acute angle.",
+        "The special angles $30^\\circ$, $45^\\circ$ and $60^\\circ$ give exact values.",
+        "Set the calculator to degrees when the angle is in degrees."
+      ],
+      "mistakes": [
+        "Swapping opposite and adjacent, which gives the reciprocal ratio.",
+        "Using $\\sin$ instead of $\\cos$ after changing angle.",
+        "Forgetting that $BC$ is the hypotenuse when dividing."
+      ],
+      "examples": {
+        "ti-so-luong-giac-vuong-1": {
+          "title": "Hypotenuse and an angle",
+          "prompt": "Triangle $ABC$ has a right angle at $A$, $BC=10$ and $\\widehat{B}=30^\\circ$. Find $AC$.",
+          "steps": [
+            "$AC$ is opposite angle $B$ and $BC$ is the hypotenuse, so $AC=BC\\cdot\\sin B$.",
+            "$AC=10\\cdot\\dfrac{1}{2}=5$."
+          ],
+          "result": "$AC=5$"
+        },
+        "ti-so-luong-giac-vuong-2": {
+          "title": "A leg and an angle",
+          "prompt": "Triangle $ABC$ has a right angle at $A$, $AC=9$ and $\\widehat{C}=60^\\circ$. Find $AB$ and $BC$.",
+          "steps": [
+            "$AB=AC\\cdot\\tan C=9\\sqrt{3}$.",
+            "$BC=\\dfrac{AC}{\\cos C}=9:\\dfrac{1}{2}=18$."
+          ],
+          "result": "$AB=9\\sqrt{3}$ and $BC=18$"
+        }
+      },
+      "practice": {
+        "ti-so-luong-giac-vuong-p1": {
+          "prompt": "Triangle $ABC$ has a right angle at $A$, $BC=8$ and $\\widehat{B}=45^\\circ$. Find $AB$.",
+          "answer": "$AB=4\\sqrt{2}$",
+          "steps": [
+            "$AB=BC\\cdot\\cos B=8\\cdot\\dfrac{\\sqrt{2}}{2}$.",
+            "$=4\\sqrt{2}$."
+          ]
+        },
+        "ti-so-luong-giac-vuong-p2": {
+          "prompt": "Triangle $ABC$ has a right angle at $A$, $BC=12$ and $\\widehat{C}=30^\\circ$. Find $AB$.",
+          "answer": "$AB=6$",
+          "steps": [
+            "$AB=BC\\cdot\\sin C=12\\cdot\\dfrac{1}{2}$.",
+            "$=6$."
+          ]
+        }
+      },
+      "links": {
+        "/kien-thuc/9": "Grade 9 lessons",
+        "/kien-thuc/9/dang": "Grade 9 problem types"
+      }
+    },
+    "bpt-bac-hai-dau": {
+      "blurb": "Grade 10: find the roots, then read the sign: opposite to a between the roots, the same as a outside.",
+      "formulas": [
+        "If $a>0$ and the roots are $x_1<x_2$, then $ax^2+bx+c<0\\iff x_1<x<x_2$.",
+        "If $a>0$, then $ax^2+bx+c>0\\iff x<x_1$ or $x>x_2$."
+      ],
+      "spot": [
+        "The inequality has the form $ax^2+bx+c>0$, $\\ge0$, $<0$ or $\\le0$.",
+        "The question asks for a domain, a solution set or where a function is positive or negative."
+      ],
+      "thinking": [
+        "Move every term to one side to compare with $0$, keeping $a$ non-zero.",
+        "Find the roots of $ax^2+bx+c=0$ and put them in order.",
+        "Read the sign: if $a>0$, the quadratic is positive outside the roots and negative between them; if $a<0$, the reverse. Write the solution as intervals."
+      ],
+      "care": [
+        "With $\\ge$ or $\\le$, the roots belong to the solution set (square brackets).",
+        "If $a<0$, multiply both sides by $-1$ and reverse the inequality before reading the sign.",
+        "If $\\Delta<0$, the quadratic has the sign of $a$ for all $x$; if $\\Delta=0$, it is $0$ at just one point."
+      ],
+      "mistakes": [
+        "Reading the sign the wrong way round when $a<0$.",
+        "Forgetting square brackets at the ends when equality is allowed.",
+        "Ordering the roots wrongly and writing $(x_2,x_1)$."
+      ],
+      "examples": {
+        "bpt-bac-hai-dau-1": {
+          "title": "Two roots",
+          "prompt": "Solve $x^2-5x+6\\le0$.",
+          "steps": [
+            "$x^2-5x+6=0$ has roots $x=2$ and $x=3$.",
+            "Since $a=1>0$, the quadratic is at most $0$ between the roots, including both roots because of $\\le$."
+          ],
+          "result": "$[2,3]$"
+        },
+        "bpt-bac-hai-dau-2": {
+          "title": "Negative leading coefficient",
+          "prompt": "Solve $-x^2+2x+3>0$.",
+          "steps": [
+            "Multiply both sides by $-1$ and reverse the inequality: $x^2-2x-3<0$.",
+            "The roots are $x=-1$ and $x=3$.",
+            "The quadratic is negative between the roots, without the endpoints."
+          ],
+          "result": "$(-1,3)$"
+        }
+      },
+      "practice": {
+        "bpt-bac-hai-dau-p1": {
+          "prompt": "Solve $x^2-x-6<0$.",
+          "answer": "$(-2,3)$",
+          "steps": [
+            "The roots are $-2$ and $3$.",
+            "$a>0$, so it is negative between them."
+          ]
+        },
+        "bpt-bac-hai-dau-p2": {
+          "prompt": "Solve $2x^2-3x-2\\ge0$.",
+          "answer": "$(-\\infty,-\\frac{1}{2}]\\cup[2,+\\infty)$",
+          "steps": [
+            "The roots are $-\\frac{1}{2}$ and $2$.",
+            "$a>0$, so it is non-negative outside the roots and at the roots."
+          ]
+        }
+      },
+      "links": {
+        "/kien-thuc/10": "Grade 10 lessons",
+        "/kien-thuc/10/dang": "Grade 10 problem types"
+      }
+    },
+    "tap-xac-dinh-ham": {
+      "blurb": "Grade 10: write a condition for each denominator and root, then solve them together.",
+      "formulas": [
+        "$\\sqrt{u}$ is defined when $u\\ge0$ and $\\frac1{\\sqrt u}$ is defined when $u>0$."
+      ],
+      "spot": [
+        "A function is given by a formula with a denominator or a square root and you need its domain.",
+        "The question asks for which $x$ an expression makes sense."
+      ],
+      "thinking": [
+        "List every condition: denominators are not $0$, expressions under roots are non-negative.",
+        "Solve each condition and take what they share.",
+        "Write the domain as intervals."
+      ],
+      "care": [
+        "If a root is in the denominator, the expression under it must be positive, not just non-negative.",
+        "An endpoint where the expression is $0$ stays in the domain if it is only under a root."
+      ],
+      "mistakes": [
+        "Keeping a value that makes the denominator $0$.",
+        "Forgetting the condition for the expression under the root."
+      ],
+      "examples": {
+        "tap-xac-dinh-ham-1": {
+          "title": "With a root",
+          "prompt": "Find the domain of $y=\\sqrt{3-x}$.",
+          "steps": [
+            "We need $3-x\\ge0$.",
+            "Hence $x\\le3$."
+          ],
+          "result": "The domain is $(-\\infty,3]$."
+        },
+        "tap-xac-dinh-ham-2": {
+          "title": "With a denominator",
+          "prompt": "Find the values of $x$ where $y=\\frac{x+1}{x^2-4}$ is undefined.",
+          "steps": [
+            "The denominator is $0$ when $x^2=4$.",
+            "Hence $x=2$ or $x=-2$."
+          ],
+          "result": "Undefined at $x=\\pm2$."
+        }
+      },
+      "practice": {
+        "tap-xac-dinh-ham-p1": {
+          "prompt": "What is the smallest $x$ for which $\\sqrt{2x-6}$ makes sense?",
+          "answer": "It is $3$.",
+          "steps": [
+            "We need $2x-6\\ge0$.",
+            "Hence $x\\ge3$."
+          ]
+        },
+        "tap-xac-dinh-ham-p2": {
+          "prompt": "The function $y=\\frac{1}{\\sqrt{x-1}}$ is defined when $x$ is greater than which number?",
+          "answer": "Greater than $1$.",
+          "steps": [
+            "The expression under the root is in the denominator, so it must be positive.",
+            "Hence $x-1>0$."
+          ]
+        }
+      },
+      "links": {
+        "/t/quadratic": "Quadratic functions",
+        "/kien-thuc/10/dang": "Grade 10 problem types"
+      }
+    },
+    "vt-cung-phuong": {
+      "blurb": "Grade 10: use the determinant for parallel vectors and the dot product for perpendicular ones.",
+      "formulas": [
+        "Two vectors are parallel $\\iff x_1y_2-x_2y_1=0$. For two non-zero vectors: $\\vec a\\perp\\vec b\\iff x_1x_2+y_1y_2=0$."
+      ],
+      "spot": [
+        "The question asks for a parameter $m$ that makes two vectors parallel or perpendicular.",
+        "The question asks whether three points are collinear."
+      ],
+      "thinking": [
+        "Write the coordinates of both vectors; if points are given, subtract start from end.",
+        "Use $x_1y_2-x_2y_1=0$ for parallel or $x_1x_2+y_1y_2=0$ for perpendicular.",
+        "Solve for $m$ and check."
+      ],
+      "care": [
+        "The two conditions use different expressions, so choose the one the question needs.",
+        "Three points are collinear when two vectors from a common point are parallel."
+      ],
+      "mistakes": [
+        "Using the parallel condition when the question asks for perpendicular.",
+        "Testing three points with two vectors that share no point, which shows only that the lines are parallel."
+      ],
+      "examples": {
+        "vt-cung-phuong-1": {
+          "title": "Perpendicular",
+          "prompt": "Find $m$ so that $\\vec a=(1,m)$ is perpendicular to $\\vec b=(2,4)$.",
+          "steps": [
+            "We need $1\\cdot2+m\\cdot4=0$.",
+            "Hence $m=-\\frac12$."
+          ],
+          "result": "The value is $m=-\\frac12$."
+        },
+        "vt-cung-phuong-2": {
+          "title": "Collinear points",
+          "prompt": "The points $A(0,0)$, $B(1,2)$ and $C(3,m)$ are collinear. Find $m$.",
+          "steps": [
+            "The vectors $(1,2)$ and $(3,m)$ must be parallel.",
+            "We need $1\\cdot m-3\\cdot2=0$, so $m=6$."
+          ],
+          "result": "The value is $m=6$."
+        }
+      },
+      "practice": {
+        "vt-cung-phuong-p1": {
+          "prompt": "Find $m$ so that $(2,5)$ is parallel to $(4,m)$.",
+          "answer": "The value is $m=10$.",
+          "steps": [
+            "We need $2\\cdot m-4\\cdot5=0$.",
+            "Hence $m=10$."
+          ]
+        },
+        "vt-cung-phuong-p2": {
+          "prompt": "Find $m$ so that $(m,3)$ is perpendicular to $(2,-1)$.",
+          "answer": "The value is $m=\\frac32$.",
+          "steps": [
+            "We need $2m-3=0$.",
+            "Hence $m=\\frac32$."
+          ]
+        }
+      },
+      "links": {
+        "/t/vector": "Vectors",
+        "/kien-thuc/10/dang": "Grade 10 problem types"
+      }
+    },
+    "chop-goc-the-tich": {
+      "blurb": "Grade 11: find the projection, build a right triangle for the height, then compute the volume.",
+      "formulas": [
+        "Pyramid: $V=\\dfrac{1}{3}\\cdot B\\cdot h$, where $B$ is the base area.",
+        "Prism: $V=B\\cdot h$, where $B$ is the base area."
+      ],
+      "spot": [
+        "A pyramid or prism has an edge perpendicular to the base, and the angle between a line and the base is given.",
+        "The question asks for a volume without giving the height."
+      ],
+      "thinking": [
+        "Find the orthogonal projection of the line on the base, using the edge perpendicular to the base.",
+        "The angle between a line and a plane is the angle between the line and its projection: build the right triangle containing that angle and the height.",
+        "Use $\\tan$ or an isosceles right triangle to get the height, then $V=\\frac{1}{3}Bh$ or $V=Bh$."
+      ],
+      "care": [
+        "The angle must be between the line and its projection, not between any two edges.",
+        "A pyramid has the factor $\\frac{1}{3}$; a prism does not.",
+        "Compute the base area from the shape of the base (square, right triangle, rectangle)."
+      ],
+      "mistakes": [
+        "Using $V=Bh$ for a pyramid, which gives three times the volume.",
+        "Taking the angle between $SB$ and $SA$ instead of the angle between $SB$ and the base.",
+        "Skipping the projection, so there is no right triangle to use."
+      ],
+      "examples": {
+        "chop-goc-the-tich-1": {
+          "title": "Pyramid on a square",
+          "prompt": "The pyramid $S.ABCD$ has a square base of side $3$, $SA\\perp(ABCD)$, and $SB$ makes an angle of $45^\\circ$ with the base. Find its volume.",
+          "steps": [
+            "The projection of $SB$ on the base is $AB$, so $\\widehat{SBA}=45^\\circ$ and triangle $SAB$ is right isosceles at $A$: $SA=AB=3$.",
+            "$V=\\dfrac{1}{3}\\cdot 3^2\\cdot 3=9$."
+          ],
+          "result": "$V=9$"
+        },
+        "chop-goc-the-tich-2": {
+          "title": "Pyramid on a right triangle",
+          "prompt": "The pyramid $S.ABC$ has a base with a right angle at $B$, $AB=3$, $BC=4$, $SA\\perp(ABC)$, and $SC$ makes an angle of $60^\\circ$ with the base. Find its volume.",
+          "steps": [
+            "$AC=5$ and $\\widehat{SCA}=60^\\circ$, so $SA=AC\\cdot\\tan60^\\circ=5\\sqrt{3}$.",
+            "$S_{ABC}=\\dfrac{1}{2}\\cdot3\\cdot4=6$.",
+            "$V=\\dfrac{1}{3}\\cdot 6\\cdot5\\sqrt{3}=10\\sqrt{3}$."
+          ],
+          "result": "$V=10\\sqrt{3}$"
+        }
+      },
+      "practice": {
+        "chop-goc-the-tich-p1": {
+          "prompt": "The right prism $ABC.A'B'C'$ has a base that is right isosceles at $A$ with $AB=4$, and $A'B$ makes an angle of $45^\\circ$ with the base. Find its volume.",
+          "answer": "$V=32$",
+          "steps": [
+            "$\\widehat{A'BA}=45^\\circ$, so $AA'=AB=4$.",
+            "$V=\\dfrac{1}{2}\\cdot4\\cdot4\\cdot4=32$."
+          ]
+        },
+        "chop-goc-the-tich-p2": {
+          "prompt": "The pyramid $S.ABCD$ has a $3\\times4$ rectangular base, $SA\\perp(ABCD)$, and $SC$ makes an angle of $45^\\circ$ with the base. Find its volume.",
+          "answer": "$V=20$",
+          "steps": [
+            "$AC=5$, so $SA=AC=5$.",
+            "$V=\\dfrac{1}{3}\\cdot12\\cdot5=20$."
+          ]
+        }
+      },
+      "links": {
+        "/kien-thuc/11": "Grade 11 lessons",
+        "/kien-thuc/11/dang": "Grade 11 problem types"
+      }
+    },
+    "pt-lg-bac-nhat": {
+      "blurb": "Grade 11: check that solutions exist, then rewrite as a single sine.",
+      "spot": [
+        "The equation contains both $\\sin x$ and $\\cos x$ to the first power.",
+        "The question asks for the greatest or least value of $a\\sin x+b\\cos x$."
+      ],
+      "thinking": [
+        "Compute $a^2+b^2$ and compare it with $c^2$.",
+        "If $c^2\\le a^2+b^2$, divide both sides by $\\sqrt{a^2+b^2}$ and rewrite the left side as $\\sin(x+\\alpha)$.",
+        "For extreme values, the answer is $\\pm\\sqrt{a^2+b^2}$ plus the constant."
+      ],
+      "care": [
+        "If $c^2>a^2+b^2$, the equation has no solution.",
+        "An added constant shifts both bounds."
+      ],
+      "mistakes": [
+        "Solving without checking that solutions exist.",
+        "Forgetting to add the constant to both bounds."
+      ],
+      "examples": {
+        "pt-lg-bac-nhat-1": {
+          "title": "No solution",
+          "prompt": "Does $\\sin x+\\cos x=3$ have a solution?",
+          "steps": [
+            "Here $a^2+b^2=2$ and $c^2=9$.",
+            "Since $9>2$, there is none."
+          ],
+          "result": "The equation has no solution."
+        },
+        "pt-lg-bac-nhat-2": {
+          "title": "Greatest value",
+          "prompt": "Find the greatest value of $y=3\\sin x+4\\cos x$.",
+          "steps": [
+            "Here $\\sqrt{9+16}=5$.",
+            "So $y$ takes every value in $[-5,5]$."
+          ],
+          "result": "The greatest value is $5$."
+        }
+      },
+      "practice": {
+        "pt-lg-bac-nhat-p1": {
+          "prompt": "Find the greatest value of $y=5\\sin x+12\\cos x$.",
+          "answer": "It is $13$.",
+          "steps": [
+            "Here $\\sqrt{25+144}=13$.",
+            "This is the upper bound of the expression, and it is reached."
+          ]
+        },
+        "pt-lg-bac-nhat-p2": {
+          "prompt": "Find the least value of $y=\\sin x-\\cos x+3$.",
+          "answer": "It is $3-\\sqrt2$.",
+          "steps": [
+            "The least value of the trigonometric part is $-\\sqrt2$.",
+            "Add $3$."
+          ]
+        }
+      },
+      "links": {
+        "/t/trig": "Trigonometry",
+        "/kien-thuc/11/dang": "Grade 11 problem types"
+      }
+    },
+    "pt-mu-dat-an": {
+      "blurb": "Grade 11: substitute for the power, solve the quadratic and reject roots that are not positive.",
+      "formulas": [
+        "$a^{2x}+b\\,a^x+c=0\\Rightarrow t^2+bt+c=0$ with $t=a^x>0$."
+      ],
+      "spot": [
+        "The equation contains both $a^{2x}$ and $a^x$.",
+        "One base is the square of the other, such as $4^x$ and $2^x$."
+      ],
+      "thinking": [
+        "Write $a^{2x}=(a^x)^2$ and let $t=a^x>0$.",
+        "Solve the quadratic in $t$ and reject roots that are not positive.",
+        "Return to $a^x=t$ to find $x$."
+      ],
+      "care": [
+        "A power of a positive base is always positive, so $t\\le0$ is impossible.",
+        "After finding $t$, go on to find $x$."
+      ],
+      "mistakes": [
+        "Keeping a negative root $t$.",
+        "Stopping at $t$ without finding $x$."
+      ],
+      "examples": {
+        "pt-mu-dat-an-1": {
+          "title": "Two solutions",
+          "prompt": "Solve $4^x-3\\cdot2^x+2=0$.",
+          "steps": [
+            "Let $t=2^x$: $t^2-3t+2=0$, so $t=1$ or $t=2$.",
+            "Hence $x=0$ or $x=1$."
+          ],
+          "result": "The solutions are $x=0$ and $x=1$."
+        },
+        "pt-mu-dat-an-2": {
+          "title": "Rejecting a root",
+          "prompt": "Solve $4^x+2^x-6=0$.",
+          "steps": [
+            "Let $t=2^x$: $t=2$ or $t=-3$.",
+            "The root $t=-3$ is rejected, so $x=1$."
+          ],
+          "result": "The solution is $x=1$."
+        }
+      },
+      "practice": {
+        "pt-mu-dat-an-p1": {
+          "prompt": "Solve $4^x-5\\cdot2^x+4=0$. What is the larger solution?",
+          "answer": "It is $2$.",
+          "steps": [
+            "Let $t=2^x$: $t=1$ or $t=4$.",
+            "The larger solution comes from $2^x=4$."
+          ]
+        },
+        "pt-mu-dat-an-p2": {
+          "prompt": "What is the solution of $4^x+2^x-2=0$?",
+          "answer": "It is $0$.",
+          "steps": [
+            "Let $t=2^x$: $t=1$ or $t=-2$.",
+            "Only $t=1$ is positive, so $x=0$."
+          ]
+        }
+      },
+      "links": {
+        "/t/exp": "Exponentials and logarithms",
+        "/kien-thuc/11/dang": "Grade 11 problem types"
+      }
+    },
+    "khoang-cach-kg-11": {
+      "blurb": "Grade 11: reduce every distance to one from a point to a plane or line, then use a right triangle or a volume.",
+      "formulas": [
+        "$h=\\frac{3V}{S}$ and the altitude of a right triangle $AH=\\frac{AB\\cdot AC}{BC}$."
+      ],
+      "spot": [
+        "The question asks for the distance between two skew lines, between a line and a parallel plane, or from a point to a plane.",
+        "The pyramid or prism has an edge perpendicular to the base."
+      ],
+      "thinking": [
+        "Find a plane containing one line and parallel to the other, or project a line perpendicular to the base to a single point.",
+        "Reduce to the distance from a point to a plane or a line.",
+        "Compute it as the altitude of a right triangle, or as $\\frac{3V}{S}$ when the perpendicular is hard to draw."
+      ],
+      "care": [
+        "Distance is always measured along the perpendicular, not along a slanted edge.",
+        "In $\\frac{3V}{S}$, use the area of the face you are measuring the distance to."
+      ],
+      "mistakes": [
+        "Using the length of a slanted edge instead of the perpendicular.",
+        "Forgetting the factor $3$ when using the volume."
+      ],
+      "examples": {
+        "khoang-cach-kg-11-1": {
+          "title": "Skew lines",
+          "prompt": "A rectangular box has $AB=6$ and $AD=8$. Find the distance between $AA'$ and $BD$.",
+          "steps": [
+            "The line $AA'$ projects to the point $A$ on the base, so we need $d(A,BD)$.",
+            "Triangle $ABD$ has a right angle at $A$ and $BD=10$, so $d=\\frac{48}{10}=\\frac{24}{5}$."
+          ],
+          "result": "The distance is $\\frac{24}{5}$."
+        },
+        "khoang-cach-kg-11-2": {
+          "title": "Using a volume",
+          "prompt": "A tetrahedron has volume $6$ and one face of area $9$. Find the height from the opposite vertex.",
+          "steps": [
+            "The height is $\\frac{3V}{S}$.",
+            "Substituting gives $\\frac{18}{9}=2$."
+          ],
+          "result": "The height is $2$."
+        }
+      },
+      "practice": {
+        "khoang-cach-kg-11-p1": {
+          "prompt": "Find the distance between $AA'$ and $BD$ in a cube of edge $2$.",
+          "answer": "The distance is $\\sqrt2$.",
+          "steps": [
+            "The distance is $d(A,BD)$.",
+            "It equals $\\frac{2}{\\sqrt2}=\\sqrt2$."
+          ]
+        },
+        "khoang-cach-kg-11-p2": {
+          "prompt": "The tetrahedron $OABC$ has $OA=OB=OC=6$, pairwise perpendicular. Find the distance from $O$ to $(ABC)$.",
+          "answer": "The distance is $2\\sqrt3$.",
+          "steps": [
+            "When the three edges equal $a$, the distance is $\\frac{a}{\\sqrt3}$.",
+            "Hence $\\frac{6}{\\sqrt3}=2\\sqrt3$."
+          ]
+        }
+      },
+      "links": {
+        "/t/triangle": "Geometry",
+        "/kien-thuc/11/dang": "Grade 11 problem types"
+      }
+    },
+    "goc-kg-11": {
+      "blurb": "Grade 11: find the projection or the line of intersection, then compute the angle in a right triangle.",
+      "formulas": [
+        "$\\sin\\varphi=\\frac{h}{AB}$, and $\\tan\\varphi=\\frac{SA}{AB}$ when $SA\\perp(ABC)$."
+      ],
+      "spot": [
+        "The question asks for the angle between a line and a plane, two planes or two skew lines.",
+        "The figure has an edge perpendicular to the base."
+      ],
+      "thinking": [
+        "Line and plane: find the projection of the line on the plane; the angle is between the line and its projection.",
+        "Two planes: find their line of intersection, then a line in each plane perpendicular to it.",
+        "Two skew lines: use direction vectors and take the absolute value of $\\cos$."
+      ],
+      "care": [
+        "The angle between a line and a plane uses sine when you know the distance from a point to the plane.",
+        "The angle between two lines is at most $90^\\circ$."
+      ],
+      "mistakes": [
+        "Using cosine instead of sine when you know the distance from a point to the plane.",
+        "Taking the angle between any two edges instead of two lines perpendicular to the line of intersection."
+      ],
+      "examples": {
+        "goc-kg-11-1": {
+          "title": "Line and plane",
+          "prompt": "The pyramid $S.ABC$ has $SA\\perp(ABC)$, $SA=3$ and $AB=3$. Find the angle between $SB$ and $(ABC)$.",
+          "steps": [
+            "The projection of $SB$ is $AB$, so the angle is $SBA$.",
+            "$\\tan SBA=\\frac33=1$, so the angle is $45^\\circ$."
+          ],
+          "result": "The angle is $45^\\circ$."
+        },
+        "goc-kg-11-2": {
+          "title": "Two planes",
+          "prompt": "The base is a square of side $2$, $SA\\perp(ABCD)$ and $SA=2$. Find the angle between $(SBC)$ and $(ABCD)$.",
+          "steps": [
+            "The planes meet along $BC$, and $BC\\perp(SAB)$, so the angle is $SBA$.",
+            "$\\tan SBA=\\frac22=1$, so the angle is $45^\\circ$."
+          ],
+          "result": "The angle is $45^\\circ$."
+        }
+      },
+      "practice": {
+        "goc-kg-11-p1": {
+          "prompt": "The pyramid $S.ABC$ has $SA\\perp(ABC)$, $SA=2$ and $AB=2\\sqrt3$. Find the angle between $SB$ and $(ABC)$.",
+          "answer": "The angle is $30^\\circ$.",
+          "steps": [
+            "$\\tan SBA=\\frac{2}{2\\sqrt3}=\\frac{1}{\\sqrt3}$.",
+            "Hence the angle is $30^\\circ$."
+          ]
+        },
+        "goc-kg-11-p2": {
+          "prompt": "The point $A$ is at distance $4$ from the plane $(P)$, and $AB=4\\sqrt2$ with $B\\in(P)$. Find the angle between $AB$ and $(P)$.",
+          "answer": "The angle is $45^\\circ$.",
+          "steps": [
+            "$\\sin\\varphi=\\frac{4}{4\\sqrt2}=\\frac{\\sqrt2}{2}$.",
+            "Hence $\\varphi=45^\\circ$."
+          ]
+        }
+      },
+      "links": {
+        "/t/triangle": "Geometry",
+        "/kien-thuc/11/dang": "Grade 11 problem types"
+      }
+    },
+    "tham-so-don-dieu": {
+      "blurb": "Grade 12: require the derivative to be non-negative (or non-positive) for all x, then use the sign of a quadratic.",
+      "formulas": [
+        "For $a\\ne0$: $ax^2+bx+c\\ge0$ for all $x\\iff a>0$ and $\\Delta\\le0$.",
+        "$\\Delta'=\\left(\\dfrac{b}{2}\\right)^2-ac$."
+      ],
+      "spot": [
+        "The question asks for the values of $m$ that make a function increasing or decreasing on $\\mathbb{R}$.",
+        "The question asks how many integers $m$ in a given interval work."
+      ],
+      "thinking": [
+        "Find $y'$, which is a quadratic in $x$ when the function is a cubic.",
+        "Increasing on $\\mathbb{R}$ needs $y'\\ge0$ for all $x$: positive leading coefficient and $\\Delta'\\le0$. Decreasing needs a negative leading coefficient and $\\Delta'\\le0$.",
+        "Solve the inequality in $m$, then count the integers in the interval."
+      ],
+      "care": [
+        "Equality is allowed: if $\\Delta'=0$, then $y'=0$ at just one point and the function is still increasing.",
+        "Count both endpoints of $[p,q]$ if they satisfy the condition.",
+        "If the leading coefficient of $y'$ contains the parameter, treat the case where it is $0$ separately."
+      ],
+      "mistakes": [
+        "Dropping equality and losing the boundary value, such as $m=3$ in Example 1.",
+        "Using $\\Delta'\\ge0$ instead of $\\Delta'\\le0$.",
+        "Miscounting integers at the ends of the interval."
+      ],
+      "examples": {
+        "tham-so-don-dieu-1": {
+          "title": "Increasing everywhere",
+          "prompt": "Find $m$ so that $y=x^3+3x^2+mx+2$ is increasing on $\\mathbb{R}$.",
+          "steps": [
+            "$y'=3x^2+6x+m$ has leading coefficient $3>0$.",
+            "We need $\\Delta'=9-3m\\le0$.",
+            "$m\\ge3$."
+          ],
+          "result": "$m\\ge3$"
+        },
+        "tham-so-don-dieu-2": {
+          "title": "Decreasing everywhere",
+          "prompt": "Find $m$ so that $y=-x^3+3x^2+mx+1$ is decreasing on $\\mathbb{R}$.",
+          "steps": [
+            "$y'=-3x^2+6x+m$ has leading coefficient $-3<0$.",
+            "We need $\\Delta'=9+3m\\le0$.",
+            "$m\\le-3$."
+          ],
+          "result": "$m\\le-3$"
+        }
+      },
+      "practice": {
+        "tham-so-don-dieu-p1": {
+          "prompt": "Find $m$ so that $y=x^3-6x^2+mx$ is increasing on $\\mathbb{R}$.",
+          "answer": "$m\\ge12$",
+          "steps": [
+            "$y'=3x^2-12x+m$.",
+            "$\\Delta'=36-3m\\le0$, so $m\\ge12$."
+          ]
+        },
+        "tham-so-don-dieu-p2": {
+          "prompt": "How many integers $m\\in[0,20]$ make $y=x^3+6x^2+mx$ increasing on $\\mathbb{R}$?",
+          "answer": "$9$",
+          "steps": [
+            "$y'=3x^2+12x+m$, so $\\Delta'=36-3m\\le0$, that is $m\\ge12$.",
+            "The integers from $12$ to $20$: $20-12+1=9$."
+          ]
+        }
+      },
+      "links": {
+        "/t/derivative": "Derivatives",
+        "/kien-thuc/12/dang": "Grade 12 problem types"
+      }
+    },
+    "boi-nghiem-cuc-tri": {
+      "blurb": "Grade 12: roots of odd multiplicity of the derivative are extrema; roots of even multiplicity are not.",
+      "formulas": [
+        "If $f'(x)=(x-a)^k g(x)$ with $g$ continuous and $g(a)\\ne0$, then $f'$ changes sign at $a\\iff k$ is odd."
+      ],
+      "spot": [
+        "The question gives $f'(x)$ as a product of factors $(x-a)^k$ and asks how many extrema $f$ has.",
+        "The question gives the graph or sign table of $f'$ and asks for the number of extrema."
+      ],
+      "thinking": [
+        "Find the distinct roots of $f'(x)=0$ and the multiplicity of each.",
+        "At an odd multiplicity $f'$ changes sign, so the point is an extremum; at an even multiplicity $f'$ keeps its sign, so it is not.",
+        "Count the roots of odd multiplicity."
+      ],
+      "care": [
+        "The question is about extrema of $f$, not of $f'$.",
+        "A root of even multiplicity is still a root of $f'$, but the sign does not change.",
+        "Equal roots count as one root with the multiplicities added."
+      ],
+      "mistakes": [
+        "Counting roots of even multiplicity too.",
+        "Counting the roots of $f'$ instead of the sign changes.",
+        "Forgetting that $x^2-4=(x-2)(x+2)$ gives two more simple roots."
+      ],
+      "examples": {
+        "boi-nghiem-cuc-tri-1": {
+          "title": "One root of even multiplicity",
+          "prompt": "A function $f$ has $f'(x)=(x-1)^2(x+2)(x-3)$. How many extrema does it have?",
+          "steps": [
+            "The root $1$ has multiplicity $2$: no sign change, so reject it.",
+            "The roots $-2$ and $3$ have multiplicity $1$: the sign changes.",
+            "There are $2$ extrema."
+          ],
+          "result": "$2$"
+        },
+        "boi-nghiem-cuc-tri-2": {
+          "title": "Multiplicities three and four",
+          "prompt": "A function $f$ has $f'(x)=x^3(x-2)^4$. How many extrema does it have?",
+          "steps": [
+            "The root $0$ has multiplicity $3$ (odd): the sign changes.",
+            "The root $2$ has multiplicity $4$ (even): no sign change.",
+            "There is $1$ extremum."
+          ],
+          "result": "$1$"
+        }
+      },
+      "practice": {
+        "boi-nghiem-cuc-tri-p1": {
+          "prompt": "$f'(x)=(x+1)(x-1)^2(x-2)^3$. How many extrema are there?",
+          "answer": "$2$",
+          "steps": [
+            "The multiplicities are $1$, $2$ and $3$.",
+            "Two roots have odd multiplicity: $-1$ and $2$."
+          ]
+        },
+        "boi-nghiem-cuc-tri-p2": {
+          "prompt": "$f'(x)=x^2(x^2-4)$. How many extrema are there?",
+          "answer": "$2$",
+          "steps": [
+            "Factorise: $f'(x)=x^2(x-2)(x+2)$.",
+            "The root $0$ has multiplicity $2$ and is rejected; $2$ and $-2$ are simple, so there are $2$ extrema."
+          ]
+        }
+      },
+      "links": {
+        "/t/derivative": "Derivatives",
+        "/kien-thuc/12/dang": "Grade 12 problem types"
+      }
+    },
+    "toi-uu-thuc-te": {
+      "blurb": "Grade 12: choose a variable, write the quantity as a function of it, find the domain, then differentiate.",
+      "formulas": [
+        "Open box from a square of side $a$, cutting corners of side $x$: $V(x)=x(a-2x)^2$ with $0<x<\\dfrac{a}{2}$.",
+        "Three-sided fence of total length $L$: $S(x)=x(L-2x)$ with $0<x<\\dfrac{L}{2}$."
+      ],
+      "spot": [
+        "The question asks for the greatest or least volume, area or cost in a real situation.",
+        "There is a constraint, such as the length of a fence or the side of a metal sheet."
+      ],
+      "thinking": [
+        "Choose a variable $x$ and find its true domain from the geometry.",
+        "Use the constraint to write the quantity as a function $f(x)$ of one variable.",
+        "Find where $f'(x)=0$ in the domain, compare with the ends of the domain, then answer with units."
+      ],
+      "care": [
+        "The domain of $x$ must fit the geometry: box edges are positive, lengths are not negative.",
+        "Reject roots of $f'$ outside the domain.",
+        "Answer with the quantity asked for, not with the value of $x$."
+      ],
+      "mistakes": [
+        "Not finding the domain and keeping an unsuitable root.",
+        "Giving the value of $x$ instead of the volume or area.",
+        "Forgetting to square the side of the box's base."
+      ],
+      "examples": {
+        "toi-uu-thuc-te-1": {
+          "title": "An open box",
+          "prompt": "From a square metal sheet of side $12$ dm, squares of side $x$ are cut from the corners and the sides folded up to make an open box. Find the greatest volume.",
+          "steps": [
+            "$V(x)=x(12-2x)^2$ with $0<x<6$.",
+            "$V'(x)=(12-2x)(12-6x)=0$, so $x=2$ (accepted) or $x=6$ (rejected).",
+            "$V(2)=2\\cdot8^2=128$ dm$^3$."
+          ],
+          "result": "$128$ dm$^3$"
+        },
+        "toi-uu-thuc-te-2": {
+          "title": "A fence against a wall",
+          "prompt": "With $100$ m of fence, three sides of a rectangle are fenced and the fourth is a wall. Find the greatest area.",
+          "steps": [
+            "The two sides perpendicular to the wall are $x$ and the other is $100-2x$, with $0<x<50$.",
+            "$S(x)=x(100-2x)$ and $S'(x)=100-4x=0$, so $x=25$.",
+            "$S(25)=25\\cdot50=1250$ m$^2$."
+          ],
+          "result": "$1250$ m$^2$"
+        }
+      },
+      "practice": {
+        "toi-uu-thuc-te-p1": {
+          "prompt": "From a square metal sheet of side $18$ dm, equal squares are cut from the corners and the sides folded up to make an open box. Find the greatest volume.",
+          "answer": "$432$ dm$^3$",
+          "steps": [
+            "$V(x)=x(18-2x)^2$ with $0<x<9$.",
+            "$x=3$ and $V(3)=3\\cdot12^2=432$."
+          ]
+        },
+        "toi-uu-thuc-te-p2": {
+          "prompt": "With $60$ m of fence, three sides of a rectangle against a wall are fenced. Find the greatest area.",
+          "answer": "$450$ m$^2$",
+          "steps": [
+            "$S(x)=x(60-2x)$ with $0<x<30$.",
+            "$x=15$ and $S(15)=15\\cdot30=450$."
+          ]
+        }
+      },
+      "links": {
+        "/t/derivative": "Derivatives",
+        "/kien-thuc/12/dang": "Grade 12 problem types"
+      }
+    },
+    "xac-suat-bayes": {
+      "blurb": "Grade 12: draw a tree, find the total probability, then the probability of a cause given the result.",
+      "spot": [
+        "The question gives the probability of each cause and of the result under each cause, then asks for a cause once the result is known.",
+        "It uses phrases such as \"given that\", \"if the result is\" or \"the probability that the person really\"."
+      ],
+      "thinking": [
+        "Let $A$ be the cause and $B$ the observed result; write $P(A)$, $P(B\\mid A)$ and $P(B\\mid\\bar A)$ on the tree.",
+        "Find the total probability $P(B)=P(A)P(B\\mid A)+P(\\bar A)P(B\\mid\\bar A)$.",
+        "Find $P(A\\mid B)=\\dfrac{P(A)P(B\\mid A)}{P(B)}$."
+      ],
+      "care": [
+        "$P(A\\mid B)$ is not $P(B\\mid A)$; read carefully which one is asked for.",
+        "The causes must not overlap and must cover every case.",
+        "When using percentages, use the same unit throughout."
+      ],
+      "mistakes": [
+        "Giving $P(B\\mid A)$ when the question asks for $P(A\\mid B)$.",
+        "Leaving the other group out of the denominator.",
+        "Mixing percentages and decimals in one product."
+      ],
+      "examples": {
+        "xac-suat-bayes-1": {
+          "title": "A medical test",
+          "prompt": "A disease affects $10\\%$ of a population. A test is positive for $90\\%$ of people with the disease and $10\\%$ of people without it. Someone tests positive. What is the probability that they have the disease?",
+          "steps": [
+            "$P(A)=\\frac{10}{100}$, $P(B\\mid A)=\\frac{90}{100}$, $P(B\\mid\\bar A)=\\frac{10}{100}$.",
+            "Numerator: $10\\cdot90=900$. People without the disease who test positive: $90\\cdot10=900$.",
+            "$P(A\\mid B)=\\dfrac{900}{900+900}=\\dfrac{1}{2}$."
+          ],
+          "result": "$\\dfrac{1}{2}$"
+        },
+        "xac-suat-bayes-2": {
+          "title": "Two boxes",
+          "prompt": "Box I has $3$ red and $2$ blue balls; box II has $1$ red and $4$ blue. A box is chosen at random and one ball is drawn. It is red. What is the probability that it came from box I?",
+          "steps": [
+            "Red through box I: $\\dfrac{1}{2}\\cdot\\dfrac{3}{5}$. Red through box II: $\\dfrac{1}{2}\\cdot\\dfrac{1}{5}$.",
+            "The probability of red is $P(D)=\\dfrac{3}{10}+\\dfrac{1}{10}=\\dfrac{2}{5}$.",
+            "$P(\\mathrm{I}\\mid D)=\\dfrac{3}{10}:\\dfrac{2}{5}=\\dfrac{3}{4}$."
+          ],
+          "result": "$\\dfrac{3}{4}$"
+        }
+      },
+      "practice": {
+        "xac-suat-bayes-p1": {
+          "prompt": "Machine $A$ makes $60\\%$ of products with $2\\%$ faulty; machine $B$ makes $40\\%$ with $5\\%$ faulty. A product is faulty. What is the probability that machine $A$ made it?",
+          "answer": "$\\dfrac{3}{8}$",
+          "steps": [
+            "Faulty from $A$: $60\\cdot2=120$; from $B$: $40\\cdot5=200$.",
+            "$\\dfrac{120}{120+200}=\\dfrac{3}{8}$."
+          ]
+        },
+        "xac-suat-bayes-p2": {
+          "prompt": "Given $P(A)=30\\%$, $P(B\\mid A)=80\\%$ and $P(B\\mid\\bar A)=20\\%$, find $P(A\\mid B)$.",
+          "answer": "$\\dfrac{12}{19}$",
+          "steps": [
+            "Numerator $30\\cdot80=2400$; the other part is $70\\cdot20=1400$.",
+            "$\\dfrac{2400}{3800}=\\dfrac{12}{19}$."
+          ]
+        }
+      },
+      "links": {
+        "/t/probability": "Probability",
+        "/kien-thuc/12/dang": "Grade 12 problem types"
+      }
+    },
+    "giao-diem-oxyz": {
+      "blurb": "Grade 12: write the line with a parameter, then substitute into the plane to find the parameter.",
+      "formulas": [
+        "$(P):\\ Ax+By+Cz+D=0$ and $d:\\ \\begin{cases}x=x_0+at\\\\y=y_0+bt\\\\z=z_0+ct\\end{cases}$ give $(Aa+Bb+Cc)t+(Ax_0+By_0+Cz_0+D)=0$."
+      ],
+      "spot": [
+        "The question gives a line $d$ (parametric or symmetric form) and a plane $(P)$ and asks for their common point or something about it.",
+        "You need the coordinates of the point shared by a line and a plane."
+      ],
+      "thinking": [
+        "Write $d$ as $x=x_0+at$, $y=y_0+bt$, $z=z_0+ct$.",
+        "Substitute into the plane to get a linear equation in $t$, and solve it.",
+        "Put $t$ back into the three coordinates, then answer what was asked."
+      ],
+      "care": [
+        "If the coefficient of $t$ is $0$ and the constant is not, $d$ is parallel to $(P)$ and there is no common point.",
+        "If both are $0$, $d$ lies in $(P)$.",
+        "For the symmetric form, set all three ratios equal to $t$."
+      ],
+      "mistakes": [
+        "Making a sign error when subtracting a coordinate that contains the parameter.",
+        "Finding $t$ and stopping before the coordinates.",
+        "Not checking the point in $(P)$."
+      ],
+      "examples": {
+        "giao-diem-oxyz-1": {
+          "title": "A direct intersection",
+          "prompt": "Let $d$: $x=1+t$, $y=2-t$, $z=3+2t$ and $(P)$: $x+y+z-10=0$. Find their common point.",
+          "steps": [
+            "Substitute: $(1+t)+(2-t)+(3+2t)-10=2t-4=0$, so $t=2$.",
+            "$I(3,0,7)$."
+          ],
+          "result": "$I(3,0,7)$"
+        },
+        "giao-diem-oxyz-2": {
+          "title": "A negative coefficient",
+          "prompt": "Let $d$: $x=t$, $y=1+2t$, $z=-1+t$ and $(P)$: $2x-y+z+3=0$. Find their common point.",
+          "steps": [
+            "Substitute: $2t-(1+2t)+(-1+t)+3=t+1=0$, so $t=-1$.",
+            "$I(-1,-1,-2)$."
+          ],
+          "result": "$I(-1,-1,-2)$"
+        }
+      },
+      "practice": {
+        "giao-diem-oxyz-p1": {
+          "prompt": "$d$: $x=2t$, $y=1-t$, $z=t$ and $(P)$: $x+2y-z-4=0$. Find their common point.",
+          "answer": "$I(-4,3,-2)$",
+          "steps": [
+            "$2t+2(1-t)-t-4=-t-2=0$, so $t=-2$.",
+            "$I(-4,3,-2)$."
+          ]
+        },
+        "giao-diem-oxyz-p2": {
+          "prompt": "$d$: $x=1+t$, $y=-t$, $z=2$ and $(P)$: $x-y+z-5=0$. Find their common point.",
+          "answer": "$I(2,-1,2)$",
+          "steps": [
+            "$1+t+t+2-5=2t-2=0$, so $t=1$.",
+            "$I(2,-1,2)$."
+          ]
+        }
+      },
+      "links": {
+        "/t/analytic": "Coordinate geometry",
+        "/kien-thuc/12/dang": "Grade 12 problem types"
+      }
+    },
+    "tuong-giao-do-thi": {
+      "blurb": "Grade 12: write the equation as a function equal to a constant, then compare the constant with the extreme values.",
+      "formulas": [
+        "$y_{\\min}<m<y_{\\max}$ (local values) gives three distinct roots of $x^3-3x=m$."
+      ],
+      "spot": [
+        "The question asks how many roots an equation with a parameter $m$ has, or how often a graph meets a horizontal line.",
+        "The equation can be written as $f(x)=m$ with $f$ a cubic.",
+        "The graph is a biquadratic with three extrema and the extreme values are given."
+      ],
+      "thinking": [
+        "Move the parameter to one side to get $f(x)=m$.",
+        "Find the derivative, the extrema and the extreme values.",
+        "Compare $m$ with the two values: between them gives three roots, equal to one of them gives two, outside gives one."
+      ],
+      "care": [
+        "If $m$ equals an extreme value there is a double root, so there are two distinct roots.",
+        "The three, two, one rule above holds only when $f$ is a cubic with two extrema.",
+        "For a biquadratic, both minima have the same value, so if $m$ equals it there are two double roots and just two distinct roots."
+      ],
+      "mistakes": [
+        "Forgetting the case where $m$ equals an extreme value.",
+        "Swapping the local maximum and minimum when comparing."
+      ],
+      "examples": {
+        "tuong-giao-do-thi-1": {
+          "title": "Three roots",
+          "prompt": "How many real roots does $x^3-3x=1$ have?",
+          "steps": [
+            "The function $f(x)=x^3-3x$ has $f'(x)=3x^2-3=0$ at $x=\\pm1$.",
+            "The local maximum is $f(-1)=2$, the local minimum is $f(1)=-2$, and $-2<1<2$."
+          ],
+          "result": "There are $3$ roots."
+        },
+        "tuong-giao-do-thi-2": {
+          "title": "A double root",
+          "prompt": "How many distinct real roots does $x^3-3x=2$ have?",
+          "steps": [
+            "The local maximum of $f(x)=x^3-3x$ is $2$, exactly equal to $m$.",
+            "The line $y=2$ touches the graph at the local maximum and crosses it at one more point."
+          ],
+          "result": "There are $2$ distinct roots."
+        },
+        "tuong-giao-do-thi-3": {
+          "title": "A biquadratic",
+          "prompt": "The graph $y=x^4-2x^2$ has a local maximum $0$ at $x=0$ and two minima $-1$ at $x=\\pm1$. How many roots does $x^4-2x^2=-\\frac12$ have?",
+          "steps": [
+            "The value $-\\frac12$ lies between the minimum $-1$ and the local maximum $0$.",
+            "The line $y=-\\frac12$ meets the graph at four points."
+          ],
+          "result": "There are $4$ roots."
+        }
+      },
+      "practice": {
+        "tuong-giao-do-thi-p1": {
+          "prompt": "How many real roots does $x^3-3x=-3$ have?",
+          "answer": "There is $1$ root.",
+          "steps": [
+            "The local minimum is $-2$ and $-3<-2$, so the line is below it.",
+            "The line $y=-3$ meets the graph exactly once."
+          ]
+        },
+        "tuong-giao-do-thi-p2": {
+          "prompt": "How many real roots does $x^3-3x=0$ have?",
+          "answer": "There are $3$ roots.",
+          "steps": [
+            "The value $0$ lies between $-2$ and $2$.",
+            "The equation $x(x^2-3)=0$ has the roots $0$ and $\\pm\\sqrt3$."
+          ]
+        }
+      },
+      "links": {
+        "/t/survey": "Curve sketching",
+        "/kien-thuc/12/dang": "Grade 12 problem types"
+      }
+    },
+    "tp-tach-doan": {
+      "blurb": "Grade 12: integrals with absolute values and areas between graphs both need the interval split at the roots.",
+      "formulas": [
+        "$\\int_a^b|f(x)|\\,dx=\\int_a^c(-f)\\,dx+\\int_c^b f\\,dx$ when $f\\le0$ on $[a,c]$ and $f\\ge0$ on $[c,b]$."
+      ],
+      "spot": [
+        "The question has $\\int|f(x)|\\,dx$, or asks for the area between two graphs that cross several times.",
+        "The expression inside the absolute value changes sign on the interval."
+      ],
+      "thinking": [
+        "Solve $f(x)=0$ and keep the roots inside the interval.",
+        "Split the interval at those roots and find the sign of $f$ on each piece.",
+        "Remove the absolute value by sign and add the integrals, each of which is non-negative."
+      ],
+      "care": [
+        "Do not integrate $f$ over the whole interval and then take the absolute value.",
+        "For the area between two graphs, take upper minus lower on each piece."
+      ],
+      "mistakes": [
+        "Forgetting to split when there is a root inside the interval.",
+        "Subtracting the functions in one fixed order although the graphs cross in between."
+      ],
+      "examples": {
+        "tp-tach-doan-1": {
+          "title": "One root",
+          "prompt": "Find $\\int_0^3|x-1|\\,dx$.",
+          "steps": [
+            "The root $x=1$ splits the interval into $[0,1]$ and $[1,3]$.",
+            "We get $\\int_0^1(1-x)\\,dx+\\int_1^3(x-1)\\,dx=\\frac12+2$."
+          ],
+          "result": "The value is $\\frac52$."
+        },
+        "tp-tach-doan-2": {
+          "title": "Area between two graphs",
+          "prompt": "Find the area of the region bounded by $y=x^3$ and $y=x$.",
+          "steps": [
+            "The graphs meet at $x=-1$, $x=0$ and $x=1$.",
+            "We get $\\int_{-1}^0(x^3-x)\\,dx+\\int_0^1(x-x^3)\\,dx=\\frac14+\\frac14$."
+          ],
+          "result": "The area is $\\frac12$."
+        }
+      },
+      "practice": {
+        "tp-tach-doan-p1": {
+          "prompt": "Find $\\int_0^4|x-2|\\,dx$.",
+          "answer": "The value is $4$.",
+          "steps": [
+            "Split at $x=2$: $\\int_0^2(2-x)\\,dx=2$.",
+            "And $\\int_2^4(x-2)\\,dx=2$, so the total is $4$."
+          ]
+        },
+        "tp-tach-doan-p2": {
+          "prompt": "Find the area of the region bounded by $y=x^2$ and $y=4$.",
+          "answer": "The area is $\\frac{32}{3}$.",
+          "steps": [
+            "The graphs meet at $x=\\pm2$.",
+            "We get $\\int_{-2}^2(4-x^2)\\,dx=16-\\frac{16}{3}$."
+          ]
+        }
+      },
+      "links": {
+        "/t/integral": "Integration",
+        "/kien-thuc/12/dang": "Grade 12 problem types"
+      }
+    },
+    "khoang-cach-oxyz": {
+      "blurb": "Grade 12: the distance between two skew lines and the radius of a sphere that touches a plane.",
+      "spot": [
+        "The question asks for the distance between two skew lines given by points and direction vectors.",
+        "A sphere touches a plane and the question asks for its radius or a parameter."
+      ],
+      "thinking": [
+        "For two skew lines, find the cross product $\\left[\\vec{u_1},\\vec{u_2}\\right]$ and the vector $\\overrightarrow{AB}$ joining a point on each.",
+        "Take the absolute value of the dot product of those two vectors and divide by the length of the cross product.",
+        "For a sphere touching a plane, the radius is the distance from the centre to the plane."
+      ],
+      "care": [
+        "The numerator needs an absolute value.",
+        "The formula works only when the lines are not parallel, that is when the cross product is not $\\vec0$."
+      ],
+      "mistakes": [
+        "Forgetting the absolute value in the numerator.",
+        "Using the formula for parallel lines, where the denominator is $0$."
+      ],
+      "examples": {
+        "khoang-cach-oxyz-1": {
+          "title": "Two axes",
+          "prompt": "Find the distance between the line through $O$ with $\\vec{u_1}=(1,0,0)$ and the line through $B(0,0,3)$ with $\\vec{u_2}=(0,1,0)$.",
+          "steps": [
+            "The cross product is $(0,0,1)$ and $\\overrightarrow{OB}=(0,0,3)$.",
+            "The dot product is $3$ and the length is $1$."
+          ],
+          "result": "The distance is $3$."
+        },
+        "khoang-cach-oxyz-2": {
+          "title": "A sphere touching a plane",
+          "prompt": "Find the radius of the sphere with centre $I(1,1,1)$ that touches the plane $x+y+z-6=0$.",
+          "steps": [
+            "The distance is $\\frac{|1+1+1-6|}{\\sqrt{3}}$.",
+            "Simplify: $\\frac{3}{\\sqrt3}=\\sqrt3$."
+          ],
+          "result": "The radius is $\\sqrt{3}$."
+        }
+      },
+      "practice": {
+        "khoang-cach-oxyz-p1": {
+          "prompt": "Find the distance from $O$ to the plane $2x+y+2z-9=0$.",
+          "answer": "The distance is $3$.",
+          "steps": [
+            "The numerator is $|-9|=9$.",
+            "The denominator is $\\sqrt{4+1+4}=3$, so the distance is $3$."
+          ]
+        },
+        "khoang-cach-oxyz-p2": {
+          "prompt": "Find the length of the cross product of $(1,0,0)$ and $(0,2,0)$.",
+          "answer": "The length is $2$.",
+          "steps": [
+            "The cross product is $(0,0,2)$.",
+            "Its length is $2$."
+          ]
+        }
+      },
+      "links": {
+        "/t/analytic": "Coordinate geometry",
+        "/kien-thuc/12/dang": "Grade 12 problem types"
+      }
+    },
+    "cay-khong-hoan-lai": {
+      "blurb": "Grade 12: multiply along each path, add the paths in the event, and remember that the denominator shrinks.",
+      "spot": [
+        "Two or three items are drawn one after another and not put back.",
+        "The question asks for the probability of the same colour, different colours, or at least one item of some kind."
+      ],
+      "thinking": [
+        "Draw the branches of the first draw with their probabilities.",
+        "For the next draw, reduce the total by one, and reduce the number of that kind if the item drawn was of that kind.",
+        "Multiply along each path, then add the paths in the event, or use the complement."
+      ],
+      "care": [
+        "The denominator of the second draw is one less than that of the first.",
+        "\"At least one\" is usually easier through the complement."
+      ],
+      "mistakes": [
+        "Using the same denominator for both draws.",
+        "Forgetting to add the different paths of one event."
+      ],
+      "examples": {
+        "cay-khong-hoan-lai-1": {
+          "title": "Two red balls",
+          "prompt": "A bag has $3$ red and $2$ blue balls. Two are drawn one after another without replacement. Find the probability that both are red.",
+          "steps": [
+            "The first is red with probability $\\frac35$.",
+            "Then $2$ of the $4$ remaining balls are red, so the probability is $\\frac24$."
+          ],
+          "result": "The probability is $\\frac{3}{10}$."
+        },
+        "cay-khong-hoan-lai-2": {
+          "title": "At least one red",
+          "prompt": "A bag has $3$ red and $2$ blue balls. Two are drawn one after another without replacement. Find the probability of at least one red ball.",
+          "steps": [
+            "The complement is two blue balls, with probability $\\frac25\\cdot\\frac14=\\frac1{10}$.",
+            "The required probability is $1-\\frac1{10}$."
+          ],
+          "result": "The probability is $\\frac{9}{10}$."
+        }
+      },
+      "practice": {
+        "cay-khong-hoan-lai-p1": {
+          "prompt": "A box has $4$ red and $6$ yellow marbles. Two are drawn without replacement. Find the probability that both are red.",
+          "answer": "The probability is $\\frac{2}{15}$.",
+          "steps": [
+            "We get $\\frac{4}{10}\\cdot\\frac{3}{9}$.",
+            "Simplify: $\\frac{12}{90}=\\frac{2}{15}$."
+          ]
+        },
+        "cay-khong-hoan-lai-p2": {
+          "prompt": "A bag has $3$ red and $2$ blue balls. Two are drawn one after another without replacement. Find the probability that they have different colours.",
+          "answer": "The probability is $\\frac{3}{5}$.",
+          "steps": [
+            "Red then blue: $\\frac35\\cdot\\frac24=\\frac3{10}$.",
+            "Blue then red is also $\\frac3{10}$, so the total is $\\frac35$."
+          ]
+        }
+      },
+      "links": {
+        "/t/probability": "Probability",
+        "/kien-thuc/12/dang": "Grade 12 problem types"
+      }
+    },
+    "so-sanh-phan-tan": {
+      "blurb": "Grade 12: find the variance with the short formula, then compare standard deviations.",
+      "spot": [
+        "The question gives two grouped frequency tables and asks which sample is more consistent or stable.",
+        "The question asks for the ratio of two standard deviations, or the effect of changing units."
+      ],
+      "thinking": [
+        "Find the mean of each sample from class midpoints and frequencies.",
+        "The variance is the mean of the squares minus the square of the mean.",
+        "Compare standard deviations: the smaller one belongs to the more consistent sample."
+      ],
+      "care": [
+        "Compare directly only when the samples have the same unit and similar means.",
+        "When units change by a factor $k$, the variance is multiplied by $k^2$, not $k$."
+      ],
+      "mistakes": [
+        "Comparing variances of samples in different units.",
+        "Forgetting to subtract the square of the mean."
+      ],
+      "examples": {
+        "so-sanh-phan-tan-1": {
+          "title": "Two classes",
+          "prompt": "Class $X$ has midpoints $5,7,9$ and class $Y$ has $3,7,11$, both with frequencies $1,2,1$. Which class is more consistent?",
+          "steps": [
+            "Both means are $7$; the variance of $X$ is $\\frac{4+0+4}{4}=2$ and that of $Y$ is $\\frac{16+0+16}{4}=8$.",
+            "The variance of $X$ is smaller."
+          ],
+          "result": "Class $X$ is more consistent."
+        },
+        "so-sanh-phan-tan-2": {
+          "title": "The short formula",
+          "prompt": "Find the variance of a sample with midpoints $1,3,5$ and frequencies $1,2,1$.",
+          "steps": [
+            "The mean is $3$ and the mean of the squares is $\\frac{1+18+25}{4}=11$.",
+            "The variance is $11-9$."
+          ],
+          "result": "The variance is $2$."
+        }
+      },
+      "practice": {
+        "so-sanh-phan-tan-p1": {
+          "prompt": "What is the variance of a sample with midpoints $2,4$ and frequencies $1,1$?",
+          "answer": "The variance is $1$.",
+          "steps": [
+            "The mean is $3$ and the mean of the squares is $10$.",
+            "The variance is $10-9=1$."
+          ]
+        },
+        "so-sanh-phan-tan-p2": {
+          "prompt": "A sample has variance $4$. Every value is multiplied by $2$. What is the new variance?",
+          "answer": "The variance is $16$.",
+          "steps": [
+            "The variance is multiplied by $k^2=4$.",
+            "The result is $4\\cdot4=16$."
+          ]
+        }
+      },
+      "links": {
+        "/t/thong-ke": "Descriptive statistics",
+        "/kien-thuc/12/dang": "Grade 12 problem types"
+      }
+    },
+    "phuong-trinh-hoanh-do": {
+      "blurb": "Grade 12: set the functions equal, count distinct roots, and use the discriminant when there is a parameter.",
+      "formulas": [
+        "$f(x_0)=g(x_0)$ and $f'(x_0)=g'(x_0)$ is the condition for touching at $x_0$."
+      ],
+      "spot": [
+        "The question asks how many points two graphs share, or for a parameter that makes them cross or touch.",
+        "The question gives a cubic, a quartic or a parabola together with a line."
+      ],
+      "thinking": [
+        "Set $f(x)=g(x)$ and move everything to one side.",
+        "Factorise if there is a fixed root, then count the distinct roots.",
+        "With a parameter and a quadratic, use $\\Delta$: positive means two crossings, $0$ means tangent, negative means no common point."
+      ],
+      "care": [
+        "A double root gives only one common point, and touching needs both $f=g$ and $f'=g'$.",
+        "Check the case where the coefficient of $x^2$ is $0$ if it contains the parameter."
+      ],
+      "mistakes": [
+        "Counting a double root as two common points.",
+        "Ignoring that two roots must differ when one depends on the parameter."
+      ],
+      "examples": {
+        "phuong-trinh-hoanh-do-1": {
+          "title": "Counting common points",
+          "prompt": "How many points do $y=x^3-3x$ and $y=x$ share?",
+          "steps": [
+            "Setting them equal gives $x^3-4x=0$.",
+            "Factorise: $x(x-2)(x+2)=0$, so there are three roots."
+          ],
+          "result": "They share $3$ points."
+        },
+        "phuong-trinh-hoanh-do-2": {
+          "title": "Touching with a parameter",
+          "prompt": "Find $m$ so that $y=2x+m$ touches $y=x^2$.",
+          "steps": [
+            "Setting them equal gives $x^2-2x-m=0$.",
+            "There is a double root when $\\Delta=4+4m=0$, so $m=-1$."
+          ],
+          "result": "The value is $m=-1$."
+        }
+      },
+      "practice": {
+        "phuong-trinh-hoanh-do-p1": {
+          "prompt": "At how many distinct points does $y=x^3-3x$ meet the line $y=-2$?",
+          "answer": "At $2$ points.",
+          "steps": [
+            "The equation is $x^3-3x+2=(x-1)^2(x+2)=0$.",
+            "It has the double root $x=1$ and the simple root $x=-2$."
+          ]
+        },
+        "phuong-trinh-hoanh-do-p2": {
+          "prompt": "Find $m$ so that $y=x^2$ touches $y=4x+m$.",
+          "answer": "The value is $m=-4$.",
+          "steps": [
+            "The equation is $x^2-4x-m=0$.",
+            "There is a double root when $16+4m=0$, so $m=-4$."
+          ]
+        }
+      },
+      "links": {
+        "/t/survey": "Curve sketching",
+        "/kien-thuc/12/dang": "Grade 12 problem types"
+      }
+    },
+    "tich-co-huong-oxyz": {
+      "blurb": "Grade 12: one cross product gives the area of a triangle, the volume of a tetrahedron and a normal to a plane.",
+      "formulas": [
+        "$S_{ABC}=\\frac12\\left|\\left[\\overrightarrow{AB},\\overrightarrow{AC}\\right]\\right|$ and $V_{ABCD}=\\frac16\\left|\\left[\\overrightarrow{AB},\\overrightarrow{AC}\\right]\\cdot\\overrightarrow{AD}\\right|$."
+      ],
+      "spot": [
+        "The question gives the coordinates of three or four points in $Oxyz$ and asks for an area, a volume or a plane.",
+        "The question asks whether three points are collinear or four points coplanar."
+      ],
+      "thinking": [
+        "Form the vectors $\\overrightarrow{AB}$, $\\overrightarrow{AC}$, $\\overrightarrow{AD}$ from one common point.",
+        "Find the cross product $\\left[\\overrightarrow{AB},\\overrightarrow{AC}\\right]$.",
+        "Use its length for the area, its dot product with $\\overrightarrow{AD}$ for the volume, or the vector itself as a normal."
+      ],
+      "care": [
+        "The area of a triangle is half the length; the volume of a tetrahedron is one sixth of the absolute value of the triple product.",
+        "Keep the order: swapping the two vectors changes the sign of the result."
+      ],
+      "mistakes": [
+        "Forgetting to divide by two or by six.",
+        "Swapping the vectors halfway, so the coordinates of the normal have inconsistent signs."
+      ],
+      "examples": {
+        "tich-co-huong-oxyz-1": {
+          "title": "Area",
+          "prompt": "Find the area of triangle $ABC$ with $A(0,0,0)$, $B(3,0,0)$, $C(0,4,0)$.",
+          "steps": [
+            "The cross product of $(3,0,0)$ and $(0,4,0)$ is $(0,0,12)$.",
+            "The area is half its length, which is $6$."
+          ],
+          "result": "The area is $6$."
+        },
+        "tich-co-huong-oxyz-2": {
+          "title": "A plane",
+          "prompt": "Find the plane through $A(1,0,0)$, $B(0,1,0)$ and $C(0,0,1)$.",
+          "steps": [
+            "The cross product of $\\overrightarrow{AB}$ and $\\overrightarrow{AC}$ is $(1,1,1)$.",
+            "The equation is $x+y+z-1=0$."
+          ],
+          "result": "The plane is $x+y+z-1=0$."
+        }
+      },
+      "practice": {
+        "tich-co-huong-oxyz-p1": {
+          "prompt": "The tetrahedron $OABC$ has $A(2,0,0)$, $B(0,3,0)$, $C(0,0,4)$. Find its volume.",
+          "answer": "The volume is $4$.",
+          "steps": [
+            "The triple product is $24$.",
+            "The volume is $\\frac{24}{6}=4$."
+          ]
+        },
+        "tich-co-huong-oxyz-p2": {
+          "prompt": "Find $m$ so that $A(0,0,0)$, $B(1,2,3)$ and $C(2,4,m)$ are collinear.",
+          "answer": "The value is $m=6$.",
+          "steps": [
+            "The cross product of $\\overrightarrow{AB}$ and $\\overrightarrow{AC}$ must be $\\vec0$.",
+            "Its second coordinate is $3\\cdot2-m=0$, so $m=6$."
+          ]
+        }
+      },
+      "links": {
+        "/t/analytic": "Coordinate geometry",
+        "/kien-thuc/12/dang": "Grade 12 problem types"
+      }
+    },
+    "quan-he-vecto-oxyz": {
+      "blurb": "Grade 12: turn every parallel, perpendicular or angle question into a calculation with directions and normals.",
+      "formulas": [
+        "$\\cos\\varphi=\\frac{|\\vec a\\cdot\\vec b|}{|\\vec a|\\,|\\vec b|}$ for two lines or two planes, and $\\sin\\varphi=\\frac{|\\vec u\\cdot\\vec n|}{|\\vec u|\\,|\\vec n|}$ for a line and a plane."
+      ],
+      "spot": [
+        "The question asks for a parameter that makes two lines, two planes, or a line and a plane parallel or perpendicular.",
+        "The question asks for the angle between two lines, two planes, or a line and a plane."
+      ],
+      "thinking": [
+        "Read the direction $\\vec u$ of a line and the normal $\\vec n$ of a plane from the coefficients.",
+        "For two lines or two planes, perpendicular means the dot product is $0$ and parallel means the vectors are parallel.",
+        "Line with line and plane with plane use the absolute value of cosine; line with plane uses sine."
+      ],
+      "care": [
+        "For parallel objects, also check they do not coincide, by testing a point or comparing constants.",
+        "A line is parallel to a plane when its direction is perpendicular to the normal, not parallel to it."
+      ],
+      "mistakes": [
+        "Using cosine for the angle between a line and a plane.",
+        "Concluding parallel without checking whether they coincide."
+      ],
+      "examples": {
+        "quan-he-vecto-oxyz-1": {
+          "title": "Perpendicular planes",
+          "prompt": "Find $m$ so that $x+y+z=0$ is perpendicular to $2x-y+mz+1=0$.",
+          "steps": [
+            "The normals are $(1,1,1)$ and $(2,-1,m)$.",
+            "We need $2-1+m=0$, so $m=-1$."
+          ],
+          "result": "The value is $m=-1$."
+        },
+        "quan-he-vecto-oxyz-2": {
+          "title": "Line and plane",
+          "prompt": "Find the angle between a line with direction $(0,0,1)$ and the plane $x+z=0$.",
+          "steps": [
+            "The normal $(1,0,1)$ gives $\\sin\\varphi=\\frac{1}{\\sqrt2}$.",
+            "Hence $\\varphi=45^\\circ$."
+          ],
+          "result": "The angle is $45^\\circ$."
+        }
+      },
+      "practice": {
+        "quan-he-vecto-oxyz-p1": {
+          "prompt": "Find $m$ so that a line with direction $(1,2,m)$ is perpendicular to a plane with normal $(2,4,6)$.",
+          "answer": "The value is $m=3$.",
+          "steps": [
+            "The direction must be parallel to the normal.",
+            "Hence $\\frac12=\\frac{m}{6}$ and $m=3$."
+          ]
+        },
+        "quan-he-vecto-oxyz-p2": {
+          "prompt": "Find $m$ so that two lines with directions $(m,1,2)$ and $(1,-3,1)$ are perpendicular.",
+          "answer": "The value is $m=1$.",
+          "steps": [
+            "The dot product must be $0$.",
+            "That is $m-3+2=0$, so $m=1$."
+          ]
+        }
+      },
+      "links": {
+        "/t/analytic": "Coordinate geometry",
+        "/kien-thuc/12/dang": "Grade 12 problem types"
+      }
+    },
+    "vtt-hai-duong-oxyz": {
+      "blurb": "Grade 12: use directions and the triple product to tell the four cases apart, then find the common point.",
+      "formulas": [
+        "$\\left[\\vec{u_1},\\vec{u_2}\\right]\\cdot\\overrightarrow{AB}=0$ when the two lines lie in one plane."
+      ],
+      "spot": [
+        "The question asks whether two lines coincide, are parallel, meet or are skew, or for a parameter that makes them meet.",
+        "The question asks for the common point of two lines in parametric form."
+      ],
+      "thinking": [
+        "Compare directions first: if they are parallel, the lines are parallel or coincide, and testing one point decides.",
+        "If not, find $\\left[\\vec{u_1},\\vec{u_2}\\right]\\cdot\\overrightarrow{AB}$: $0$ means the lines meet, non-zero means they are skew.",
+        "To find the common point, give the parameters different names, solve two equations and check the third."
+      ],
+      "care": [
+        "Using the same letter for both parameters gives wrong results.",
+        "For parallel lines, test a point to rule out coincidence."
+      ],
+      "mistakes": [
+        "Concluding parallel from parallel directions without checking coincidence.",
+        "Calling two lines with no common point parallel when they may be skew."
+      ],
+      "examples": {
+        "vtt-hai-duong-oxyz-1": {
+          "title": "Skew lines",
+          "prompt": "The line $d_1$ passes through $A(0,0,0)$ with direction $(1,0,1)$, and $d_2$ passes through $B(1,1,0)$ with direction $(0,1,1)$. Find their relative position.",
+          "steps": [
+            "The directions are not parallel and their cross product is $(-1,-1,1)$.",
+            "With $\\overrightarrow{AB}=(1,1,0)$ the dot product is $-2$, which is not $0$."
+          ],
+          "result": "The lines are skew."
+        },
+        "vtt-hai-duong-oxyz-2": {
+          "title": "A parameter that makes two lines meet",
+          "prompt": "Find $m$ so that $x=1+t,\\ y=t,\\ z=m$ meets $x=1+s,\\ y=2-s,\\ z=1+s$.",
+          "steps": [
+            "From $t=s$ and $t=2-s$ we get $s=1$ and $t=1$.",
+            "The $z$ coordinate gives $m=1+1=2$."
+          ],
+          "result": "The value is $m=2$."
+        }
+      },
+      "practice": {
+        "vtt-hai-duong-oxyz-p1": {
+          "prompt": "The line $d$ passes through $O$ with direction $(1,1,1)$ and $d'$ passes through $B(1,0,0)$ with direction $(1,1,1)$. Do they coincide?",
+          "answer": "No, the lines are parallel.",
+          "steps": [
+            "The directions are equal, so the lines are parallel or coincide.",
+            "The point $B$ is not on $d$, because $y=0$ gives $t=0$ while $x=1$. So they do not coincide."
+          ]
+        },
+        "vtt-hai-duong-oxyz-p2": {
+          "prompt": "Find the triple product $\\left[\\vec{u_1},\\vec{u_2}\\right]\\cdot\\overrightarrow{AB}$ with $\\vec{u_1}=(1,0,0)$, $\\vec{u_2}=(0,1,0)$, $\\overrightarrow{AB}=(0,0,3)$.",
+          "answer": "The result is $3$.",
+          "steps": [
+            "The cross product is $\\left[\\vec{u_1},\\vec{u_2}\\right]=(0,0,1)$.",
+            "Its dot product with $(0,0,3)$ is $3$."
+          ]
+        }
+      },
+      "links": {
+        "/t/analytic": "Coordinate geometry",
+        "/kien-thuc/12/dang": "Grade 12 problem types"
+      }
+    },
+    "lap-duong-oxyz": {
+      "blurb": "Grade 12: reduce every requirement to one point and one direction, using a cross product or collinear points.",
+      "formulas": [
+        "$\\vec u_\\Delta=\\left[\\vec n,\\vec u\\right]$ for a line in a plane with normal $\\vec n$ that is perpendicular to a line with direction $\\vec u$."
+      ],
+      "spot": [
+        "The question asks for a line perpendicular to a plane, lying in a plane, or perpendicular to another line.",
+        "The question asks for a line through a point that meets two given lines, or for a common perpendicular."
+      ],
+      "thinking": [
+        "Find one point and one direction; every other requirement only serves to fix these two.",
+        "If the line is perpendicular to a plane, its direction is the normal. If it lies in a plane and is perpendicular to another line, its direction is the cross product of the normal and that line's direction.",
+        "To meet two given lines, write a point on each with its own parameter and make the three points collinear. For a common perpendicular, set two dot products equal to $0$."
+      ],
+      "care": [
+        "If the line lies in a plane, check that the given point is in that plane.",
+        "Two skew lines have exactly one common perpendicular."
+      ],
+      "mistakes": [
+        "Using one parameter for points on two different lines.",
+        "Mixing the order of the cross product between coordinates, which gives a wrong direction."
+      ],
+      "examples": {
+        "lap-duong-oxyz-1": {
+          "title": "A line in a plane, perpendicular to another line",
+          "prompt": "Find a direction for a line that lies in a plane with normal $(0,0,1)$ and is perpendicular to a line with direction $(1,2,1)$.",
+          "steps": [
+            "The direction is the cross product of those two vectors.",
+            "The result is $(-2,1,0)$."
+          ],
+          "result": "A direction is $(-2,1,0)$."
+        },
+        "lap-duong-oxyz-2": {
+          "title": "A line meeting two lines",
+          "prompt": "Take $P(t,0,0)$ and $Q(0,s,1)$ so that $A(2,1,2)$, $P$ and $Q$ are collinear. Find $s$.",
+          "steps": [
+            "Setting $\\overrightarrow{AP}=k\\overrightarrow{AQ}$, the $z$ coordinate gives $k=2$.",
+            "From $-1=2(s-1)$ we get $s=\\frac12$."
+          ],
+          "result": "The value is $s=\\frac12$."
+        }
+      },
+      "practice": {
+        "lap-duong-oxyz-p1": {
+          "prompt": "A line is perpendicular to the plane $x+2y-z=0$. If the $x$ component of its direction is $1$, what is the $y$ component?",
+          "answer": "The $y$ component is $2$.",
+          "steps": [
+            "The direction is parallel to the normal $(1,2,-1)$.",
+            "With $x$ component $1$, the $y$ component is $2$."
+          ]
+        },
+        "lap-duong-oxyz-p2": {
+          "prompt": "Find $\\left[(1,0,1),(0,1,0)\\right]$ and state its third component.",
+          "answer": "The third component is $1$.",
+          "steps": [
+            "The cross product is $(-1,0,1)$.",
+            "Its third component is $1$."
+          ]
+        }
+      },
+      "links": {
+        "/t/analytic": "Coordinate geometry",
+        "/kien-thuc/12/dang": "Grade 12 problem types"
+      }
+    }
+  }
+}

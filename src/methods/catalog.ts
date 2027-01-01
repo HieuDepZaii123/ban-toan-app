@@ -8,6 +8,8 @@ type GuideRow = { when: string; methodId: string; topicHref: string; topicLabel:
 
 export type Method = {
   id: string;
+  /** Lớp học phương pháp này. Để trống với phương pháp dùng chung cho THPT. */
+  grade?: number;
   title: string;
   titleEn: string;
   blurb: string;
