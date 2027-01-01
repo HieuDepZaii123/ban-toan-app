@@ -185,14 +185,15 @@ function Practice({ topic, day, state, estimate, startP, onAnswer, onClose }: {
   const rows = answeredToday(state, topic, day);
   const right = rows.filter((row) => row.ok).length;
   const ref = useRef<HTMLElement>(null);
+  const doneRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    ref.current?.scrollIntoView?.({ block: "start" });
+    (ref.current ?? doneRef.current)?.scrollIntoView?.({ block: "start" });
   }, [current?.id]);
 
   if (!current) {
     const after = estimate?.p ?? startP;
     return (
-      <div className="pay-card is-on path-practice" role="status">
+      <div ref={doneRef} className="pay-card is-on path-practice" role="status">
         <b>{t(lang, `Xong: đúng ${right}/${rows.length} câu ${topicName(topic, lang)}.`, `Done: ${right} of ${rows.length} right in ${topicName(topic, lang)}.`)}</b>
         <span>{t(lang, ` Mức nắm chủ đề: ${percent(startP)} → ${percent(after)}. Lộ trình đã lập lại theo kết quả này.`, ` Topic level: ${percent(startP)} → ${percent(after)}. Your path has been re-planned from this.`)}</span>{" "}
         <button type="button" className="text-btn" onClick={onClose}>{t(lang, "Đóng", "Close")}</button>
@@ -429,7 +430,7 @@ export function PathPage() {
                         open?.topic === task.topic ? (
                           <Practice topic={task.topic} day={key} state={state} estimate={estimate} startP={open.startP} onAnswer={practiceAnswer} onClose={() => setOpen(null)} />
                         ) : done ? null : (
-                          <button type="button" className="pay-btn" onClick={() => setOpen({ topic: task.topic!, startP: estimate?.p ?? 0.5 })}>
+                          <button type="button" className="pay-btn" onClick={() => setOpen({ topic: task.topic!, startP: morning.get(task.topic!)?.p ?? estimate?.p ?? 0.5 })}>
                             {answeredToday(state, task.topic, key).length > 0 ? t(lang, "Làm tiếp", "Continue") : t(lang, "Làm ngay", "Start")}
                           </button>
                         )
