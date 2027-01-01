@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { cards, streamName, streams } from "../content/cards.ts";
-import { WORKED } from "../deepDive/worked.ts";
-import { ExamStrategy } from "../deepDive/ExamStrategy.tsx";
-import { DIVES, diveOf, unlockedBy } from "../deepDive/dives.ts";
-import { EXPERIMENTS } from "../deepDive/experiments/index.ts";
-import type { Bi, Dive, ThptId } from "../deepDive/types.ts";
+import { WORKED } from "./worked.ts";
+import { ExamStrategy } from "./ExamStrategy.tsx";
+import { DIVES, diveOf, unlockedBy } from "./dives.ts";
+import { EXPERIMENTS } from "./experiments/index.ts";
+import type { Bi, Dive, ThptId } from "./types.ts";
 import { useCalm } from "../labs/clock.ts";
 import type { Lang } from "../lib/math.ts";
 import { displayOrder, freshSeed } from "../lib/prng.ts";
@@ -14,7 +14,7 @@ import { useRoute } from "../lib/useRoute.ts";
 import { MathText } from "../ui/MathText.tsx";
 import { PageFrame } from "../ui/PageFrame.tsx";
 import { useLang } from "../ui/useLang.ts";
-import "../deepDive/deepDive.css";
+import "./deepDive.css";
 
 const STAMP_KEY = "bt-dive-stamps";
 

@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import type { Session, SupabaseClient } from "@supabase/supabase-js";
-import { accountCall, authClient, type AccountView } from "../account/auth.ts";
+import { accountCall, authClient, type AccountView } from "./auth.ts";
 import { A } from "../lib/route.tsx";
 import { t } from "../lib/text.ts";
-import { leaveDevicePlan, syncDevicePlan, type DevicePlan } from "../account/devicePlan.ts";
+import { leaveDevicePlan, syncDevicePlan, type DevicePlan } from "./devicePlan.ts";
 import { dropAccountPass, savedLicense } from "../premium/license.ts";
 import { tierName, tierOf } from "../premium/tiers.ts";
 import { PageFrame } from "../ui/PageFrame.tsx";

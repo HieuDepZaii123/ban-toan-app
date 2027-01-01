@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
-import { bankById, knownQuestion, shownOrder } from "../classroom/bank.ts";
-import { decodeAssignment, encodeResult, MAX_NAME, type Assignment } from "../classroom/codec.ts";
+import { bankById, knownQuestion, shownOrder } from "./bank.ts";
+import { decodeAssignment, encodeResult, MAX_NAME, type Assignment } from "./codec.ts";
 import type { GradeQuestion } from "../grades/practiceBank.ts";
-import { clearAttempt, loadAttempt, saveAttempt, type Attempt } from "../classroom/store.ts";
+import { clearAttempt, loadAttempt, saveAttempt, type Attempt } from "./store.ts";
 import { A } from "../lib/route.tsx";
 import { t } from "../lib/text.ts";
 import { MathText } from "../ui/MathText.tsx";

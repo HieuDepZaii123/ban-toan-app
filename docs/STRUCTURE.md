@@ -4,7 +4,8 @@ Chạy các lệnh npm từ thư mục gốc chứa `package.json`.
 
 ## Mã nguồn ứng dụng (`src/`)
 
-- `src/pages/`: các trang React theo route. Trang chủ nằm trong `src/home/`.
+- `src/pages/`: các trang tổng hợp và trang chưa có module chức năng riêng. Trang chủ nằm trong `src/home/`.
+- Trang chức năng nằm cạnh logic, CSS và test của module: `src/calc/`, `src/classroom/`, `src/account/`, `src/check/`, `src/parent/`, `src/grades/`, `src/workshop/`, `src/docs/`, `src/teach/`, `src/thpt/`, `src/exams/`, `src/deepDive/`, `src/methods/`, `src/hoclech/`, `src/research/`, `src/premium/`. `src/App.tsx` vẫn là nơi nối route và lazy import.
 - `src/pages/handbooks/`: giao diện sổ tay, hình minh họa, CSS và kiểm thử. Nội dung chuyên đề nằm trong `src/content/handbooks/`.
 - `src/content/about/`: câu chuyện, điểm khác biệt và câu hỏi thường gặp dùng chung cho trang Giới thiệu và bản HTML do `scripts/build-seo.ts` tạo.
 - `src/content/`: nội dung toán, dữ liệu theo lớp (`grades/`), kho kiến thức (`knowledge/`), dạng bài (`dang/`), đề biến đổi (`vary/`), phương pháp.
@@ -12,7 +13,7 @@ Chạy các lệnh npm từ thư mục gốc chứa `package.json`.
 - `src/ui/`: component hiển thị dùng lại, header/nav, CSS không tách component.
 - `src/topic/`, `src/grades/`, `src/science/`, `src/methods/`: logic và component theo khu vực.
 - `src/labs/`, `src/motion/`, `src/study/`, `src/workshop/`, `src/docs/`, `src/research/`, `src/thpt/`, `src/calc/`: tính năng lớn tách khỏi `pages/`.
-- `src/parent/`, `src/premium/`, `src/chat/`, `src/check/`: state/logic/component hỗ trợ; page chính đặt trong `src/pages/`.
+- `src/parent/`, `src/premium/`, `src/chat/`, `src/check/`: state, logic, component và trang của từng tính năng.
 - `src/test/`: test harness và fixture (`src/test/fixtures/`).
 
 ## Backend và triển khai
@@ -34,7 +35,7 @@ Chạy các lệnh npm từ thư mục gốc chứa `package.json`.
 
 ## Quy tắc đặt file mới
 
-- Page React mới → `src/pages/<TenPage>.tsx`, route nối trong `src/App.tsx`.
+- Page React mới → module chức năng hiện có; chỉ đặt trang tổng hợp vào `src/pages/`. Route nối trong `src/App.tsx`.
 - Component dùng lại → `src/ui/` hoặc feature folder tương ứng, không đặt rời ở `src/`.
 - Utility dùng chung → `src/lib/`; fixture test → `src/test/fixtures/`.
 - Test component cạnh source `*.test.tsx`; test logic/build trong `scripts/*.test.ts`.

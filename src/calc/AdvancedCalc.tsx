@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { CALC_VARS, evaluate, formatCalc, type CalcCode, type CalcMode, type CalcVars } from "../calc/advanced.ts";
-import { exactTex, numberTex } from "../calc/exact.ts";
-import { CALC_TAB_KEY, pushHistory, readAns, readHistory, readMode, readVars, writeAns, writeHistory, writeMode, writeVars, type CalcEntry } from "../calc/memory.ts";
-import { CalculusPanel, EquationPanel, NumberPanel, StatsPanel, TablePanel } from "../calc/panels.tsx";
+import { CALC_VARS, evaluate, formatCalc, type CalcCode, type CalcMode, type CalcVars } from "./advanced.ts";
+import { exactTex, numberTex } from "./exact.ts";
+import { CALC_TAB_KEY, pushHistory, readAns, readHistory, readMode, readVars, writeAns, writeHistory, writeMode, writeVars, type CalcEntry } from "./memory.ts";
+import { CalculusPanel, EquationPanel, NumberPanel, StatsPanel, TablePanel } from "./panels.tsx";
 import type { Lang } from "../lib/math.ts";
 import { t } from "../lib/text.ts";
 import { MathText } from "../ui/MathText.tsx";

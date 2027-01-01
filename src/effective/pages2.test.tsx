@@ -6,7 +6,7 @@ import { fakeServer, renderAt } from "../test/render.tsx";
 import { LICENSE_KEY } from "../premium/license.ts";
 import { thptById } from "../thpt/bank.ts";
 import { DAY_MS, REVIEW_KEY } from "../thpt/review.ts";
-import { ReviewPage } from "../pages/ReviewPage.tsx";
+import { ReviewPage } from "../thpt/ReviewPage.tsx";
 import { FormulaCardsPage } from "../pages/FormulaCardsPage.tsx";
 import { SURE_KEY } from "./confidence.ts";
 import { DECK_KEY, NEW_PER_DAY } from "./formulaCards.ts";

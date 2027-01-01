@@ -35,7 +35,7 @@ function bi(where: string, text: Bi | undefined, min = 6): void {
 
 // Đường dẫn liên quan phải là trang có thật.
 const ROUTES = new Set(["/to-mo", "/tu-duy", "/khong-may-tinh", "/phuong-phap", "/vi-sao", "/sang-tao", "/khoa-hoc/python", "/khoa-hoc/doi-song"]);
-const WORKSHOP = readFileSync("src/pages/WorkshopPage.tsx", "utf8");
+const WORKSHOP = readFileSync("src/workshop/WorkshopPage.tsx", "utf8");
 const LEAN = readFileSync("lean/content/NangLuc.lean", "utf8");
 const leanNames = new Set([...LEAN.matchAll(/^theorem (\w+)/gm)].map((m) => m[1]));
 

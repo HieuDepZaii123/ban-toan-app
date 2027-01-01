@@ -1,8 +1,8 @@
 import { cleanup, fireEvent, screen } from "@testing-library/react";
 import { beforeEach, expect, test } from "vitest";
-import { bankById, shownOrder } from "../classroom/bank.ts";
-import { encodeResult } from "../classroom/codec.ts";
-import { loadClassBook } from "../classroom/store.ts";
+import { bankById, shownOrder } from "./bank.ts";
+import { encodeResult } from "./codec.ts";
+import { loadClassBook } from "./store.ts";
 import { renderAt } from "../test/render.tsx";
 import { AssignmentPage } from "./AssignmentPage.tsx";
 import { ClassroomPage } from "./ClassroomPage.tsx";

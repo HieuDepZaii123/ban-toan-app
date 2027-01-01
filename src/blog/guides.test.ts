@@ -42,7 +42,7 @@ test("the marking example and quotas", () => {
   const upgrade = source("../premium/Upgrade.tsx");
   for (const phrase of ["3 lượt chấm mỗi tuần", "40 lượt chấm mỗi ngày", "8 câu mỗi ngày", "40 câu mỗi ngày", "Không tự gia hạn", "MoMo, VietQR, chuyển khoản hoặc USDT/USDC"])
     expect(upgrade, phrase).toContain(phrase);
-  expect(source("../pages/CheckPage.tsx")).toContain("Máy chấm có thể nhầm");
+  expect(source("../check/CheckPage.tsx")).toContain("Máy chấm có thể nhầm");
   expect(REFUND_DAYS).toBe(7);
   expect(vi("premium-gom-nhung-gi")).toContain(`hoàn tiền trong ${REFUND_DAYS} ngày`);
 });
@@ -83,8 +83,8 @@ test("expected scores in the guessing analysis", () => {
 
 test("classroom and parent details", () => {
   expect(MAX_ITEMS).toBe(40);
-  expect(source("../pages/ClassroomPage.tsx")).toContain("Mã bắt đầu bằng BT-");
-  expect(source("../pages/AssignmentPage.tsx")).toContain("Bàn Toán không gửi tên hay bài làm của bạn đi đâu");
-  const parent = source("../pages/ParentPage.tsx");
+  expect(source("../classroom/ClassroomPage.tsx")).toContain("Mã bắt đầu bằng BT-");
+  expect(source("../classroom/AssignmentPage.tsx")).toContain("Bàn Toán không gửi tên hay bài làm của bạn đi đâu");
+  const parent = source("../parent/ParentPage.tsx");
   for (const phrase of ["4 đến 8 chữ số", "lời giải chỉ hiện ở câu con đã làm"]) expect(parent, phrase).toContain(phrase);
 });

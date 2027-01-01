@@ -9,8 +9,8 @@ function clockNow(): number {
 import { t } from "../lib/text.ts";
 import { decimalComma } from "../lib/format.ts";
 import type { Lang } from "../lib/math.ts";
-import { thptTopicName } from "../thpt/exam2025.ts";
-import { THPT_GRADES, inScope, thptBank, thptById, thptTopics, topicById, type ThptQuestion } from "../thpt/bank.ts";
+import { thptTopicName } from "./exam2025.ts";
+import { THPT_GRADES, inScope, thptBank, thptById, thptTopics, topicById, type ThptQuestion } from "./bank.ts";
 import {
   EXAM_MINUTES,
   EXAM_SIZES,
@@ -32,7 +32,7 @@ import {
   wrongIds,
   type Tally,
   type ThptBag,
-} from "../thpt/store.ts";
+} from "./store.ts";
 import { MathText } from "../ui/MathText.tsx";
 import { PageFrame } from "../ui/PageFrame.tsx";
 import { CardNav, PracticeBar } from "../ui/PracticeBar.tsx";
