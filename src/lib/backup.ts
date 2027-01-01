@@ -65,6 +65,7 @@ const rules: Record<string, (raw: string) => boolean> = {
   "ban-toan-drill-id": () => true,
   "ban-toan-misses": list,
   "ban-toan-learn-v1": record,
+  "ban-toan-path-v1": record,
   "ban-toan-discover": record,
   "ban-toan-geo-quiz": record,
   "ban-toan-soan-v1": record,

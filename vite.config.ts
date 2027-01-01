@@ -70,7 +70,7 @@ export default defineConfig({
       manifest: {
         name: "Bàn Toán",
         short_name: "Bàn Toán",
-        description: "Không chỉ giải được bài toán, mà còn hiểu được Toán học. Toán lớp 1–12: kéo hình, làm bài, xem lời giải từng bước.",
+        description: "Học cách tư duy, phân tích và giải quyết vấn đề bằng toán học. Toán lớp 1–12: kéo hình, làm bài, xem lời giải từng bước.",
         lang: "vi",
         start_url: "/",
         scope: "/",

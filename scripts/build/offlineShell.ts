@@ -12,7 +12,8 @@ const pages: Record<string, string> = {
   "bao-cao": "ReportPage", "on-loi-sai": "ReviewPage", "danh-gia": "AssessPage",
   luyen: "DrillPage", "so-loi": "MissPage", "gioi-thieu": "AboutPage",
   "gioi-thieu-ban-be": "ReferPage", "nghien-cuu": "ResearchIdeasPage", "tim-kiem": "SearchPage",
-  "soan-tai-lieu": "DocPage", "may-tinh": "CalcPage", "bao-cao-ca-nhan": "ProgressReportPage",
+  "soan-tai-lieu": "DocPage", "may-tinh": "CalcPage", "quan-ly-tai-chinh": "FinancePage",
+  "bao-cao-tai-chinh": "StatementsPage", "bao-cao-ca-nhan": "ProgressReportPage",
   "phuong-phap": "MethodsPage", "hoc-lech": "HocLechPage", "luyen-thpt": "ThptPracticePage", "khoa-hoc": "ScienceDesk",
   "dai-hoc": "UniversityPage", "chinh-sach": "PolicyPage", "nang-cap": "Upgrade",
 };

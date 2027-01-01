@@ -121,10 +121,17 @@ export function addPaper(state: ReviewState, paper: Paper, answers: Answers, los
   return { cards: [...fresh, ...kept].slice(0, MAX_CARDS), mastered: state.mastered, lost, papers: state.papers + 1 };
 }
 
-/** Record one review answer. */
-export function answerCard(state: ReviewState, id: string, right: boolean, now: number): ReviewState {
+/**
+ * Record one review answer. `guessed`: the learner said they were guessing; a right guess is not
+ * knowledge yet, so the card stays in its box and comes back tomorrow.
+ */
+export function answerCard(state: ReviewState, id: string, right: boolean, now: number, guessed = false): ReviewState {
   const card = state.cards.find((item) => item.id === id);
   if (!card) return state;
+  if (right && guessed) {
+    const again: ReviewCard = { ...card, due: now + DAY_MS };
+    return { ...state, cards: state.cards.map((item) => (item.id === id ? again : item)) };
+  }
   if (!right) {
     const back: ReviewCard = { ...card, box: 0, due: now + DAY_MS, lapses: card.lapses + 1 };
     return { ...state, cards: state.cards.map((item) => (item.id === id ? back : item)) };
@@ -169,4 +176,15 @@ export function weakTopics(state: ReviewState, limit = 3): { topic: string; lost
     .map(([topic, lost]) => ({ topic, lost, waiting: state.cards.filter((card) => card.topic === topic).length }))
     .sort((a, b) => b.lost - a.lost || b.waiting - a.waiting)
     .slice(0, limit);
+}
+
+/**
+ * Đưa một câu (sai ở ôn trộn hay ở câu chống quên) trở lại kế hoạch, hộp đầu, hẹn ngày mai.
+ * Câu đã có trong kế hoạch cũng về hộp đầu.
+ */
+export function requeueCard(state: ReviewState, item: { id: string; kind: ReviewKind; topic: string }, now: number): ReviewState {
+  if (!thptById.has(item.id)) return state;
+  const old = state.cards.find((card) => card.id === item.id);
+  const card: ReviewCard = { ...item, box: 0, due: now + DAY_MS, added: old?.added ?? now, lapses: old ? old.lapses + 1 : 0 };
+  return { ...state, cards: [card, ...state.cards.filter((other) => other.id !== item.id)].slice(0, MAX_CARDS) };
 }

@@ -13,6 +13,7 @@ import { yearSavings } from "./savings.ts";
 import { REFUND_DAYS } from "./terms.ts";
 import { tierName, type TierId } from "./tiers.ts";
 import { track } from "../lib/usage.ts";
+import { TrialOffer } from "./TrialOffer.tsx";
 
 type PlanId = "month" | "year";
 type PayMethod = "wallet" | "qr" | "bank" | "crypto";
@@ -180,10 +181,11 @@ export function Upgrade() {
         <p className="lead">
           {t(
             lang,
-            "Không chỉ giải được bài toán, mà còn hiểu được Toán học. Các gói trả phí thêm đề thi thử và lịch ôn câu sai để bạn đi xa hơn trên đúng tinh thần ấy.",
-            "Not just solving the problem, but understanding mathematics. The paid plans add mock exams and scheduled review of missed questions to take you further in the same spirit.",
+            "Học cách tư duy, phân tích và giải quyết vấn đề bằng toán học. Các gói trả phí thêm đề thi thử và lịch ôn câu sai để bạn đi xa hơn trên đúng tinh thần ấy.",
+            "Learn to think, analyse and solve problems with maths. The paid plans add mock exams and scheduled review of missed questions to take you further in the same spirit.",
           )}
         </p>
+        {!orderId ? <TrialOffer picked={tier} onPick={(id) => { setTier(id); track({ event: "plan_pick", tier: id, plan }); }} /> : null}
         <TierLadder tiers={plans?.tiers} picked={tier} onPick={(id) => { setTier(id); track({ event: "plan_pick", tier: id, plan }); }} />
         <PriceQuestion />
         <ExamHighlight />
@@ -710,6 +712,19 @@ function PremiumBenefits() {
           {" "}<A href="/on-loi-sai">{t(lang, "Mở kế hoạch", "Open the plan")}</A>
         </li>
         <li>
+          <b>{t(lang, "Bài mẫu rồi tự làm", "Worked example, then on your own")}</b>
+          {t(lang,
+            ": mỗi dạng toán THPT học qua ba chặng: xem bài mẫu và tự giải thích vì sao có từng bước, làm cùng một câu với bước đầu cho sẵn, rồi tự làm. Bản miễn phí mở ba dạng.",
+            ": every THPT problem type in three stages: study a worked example and explain each step, do one together with the first step given, then solve alone. The free version opens three types.")}
+          {" "}<A href="/bai-mau">{t(lang, "Học bài mẫu", "Try it")}</A>
+        </li>
+        <li>
+          <b>{t(lang, "Bạn sai vì đâu", "Why you missed it")}</b>
+          {t(lang,
+            ": khi ôn lỗi sai, bạn tự chọn nguyên nhân (chưa biết cách làm, quên công thức, tính nhầm, đọc vội) và nhận cách sửa đúng nguyên nhân đó. Trang ôn cộng lại xem bạn hay sai vì đâu nhất. Trước khi chọn, bạn nói mình chắc hay đang đoán: chắc mà sai được chỉ ra là chỗ hiểu sai, đoán mà đúng thì câu gặp lại ngày mai.",
+            ": in mistake review you name the cause (method, formula, slip, misreading) and get the fix for that cause. The review page adds up which cause comes most often. Before choosing you say whether you are sure or guessing: sure-but-wrong is flagged as a misconception, and a right guess comes back tomorrow.")}
+        </li>
+        <li>
           <b>{t(lang, "Lời giải đầy đủ", "Full worked solutions")}</b>
           {t(lang, ": sau khi tự thử, xin trợ lý giải trọn từng bước, có đáp số và bước thử lại. Bản miễn phí chỉ gợi ý.", ": after trying, ask the tutor for every step with the final answer and a check. The free tutor gives hints only.")}
         </li>
@@ -747,8 +762,8 @@ function PremiumBenefits() {
 /** Bốn gói, giá do máy chủ gửi. Gói chưa mở bán ghi «Sắp mở bán» và có nút «Tôi quan tâm» thay cho nút chọn. */
 const TIER_LINES: Record<TierId, [string, string]> = {
   plus: ["Gói Premium trước đây, đủ mọi quyền lợi liệt kê bên dưới.", "The former Premium plan, with every benefit listed below."],
-  pro: ["Plus, thêm lộ trình ôn tới ngày thi, 60 câu hỏi trợ lý và 60 lượt chấm bài mỗi ngày.", "Plus, with a study plan up to exam day, 60 tutor questions and 60 markings a day."],
-  premium: ["Pro, với 100 câu hỏi trợ lý và 100 lượt chấm bài mỗi ngày.", "Pro, with 100 tutor questions and 100 markings a day."],
+  pro: ["Plus, thêm trọn lộ trình riêng từng ngày tới ngày thi (tự lập lại sau mỗi bài), phân tích nhịp làm đề thi thử (phần nào vượt giờ, câu nào ngốn thời gian mà vẫn sai), 60 câu hỏi trợ lý và 60 lượt chấm bài mỗi ngày.", "Plus, with your whole day-by-day path to exam day (re-planned after every set), mock-exam pacing analysis (which part ran over, which questions ate time and still lost points), 60 tutor questions and 60 markings a day."],
+  premium: ["Pro, thêm ôn trộn hằng ngày: 8 câu trộn chủ đề, câu đã thuộc quay lại sau 30 và 60 ngày để không quên trước ngày thi. 100 câu hỏi trợ lý và 100 lượt chấm bài mỗi ngày.", "Pro, with a daily mixed review: 8 questions across topics, and learned questions coming back after 30 and 60 days so nothing fades before exam day. 100 tutor questions and 100 markings a day."],
   teacher: ["Plus, thêm in 4 mã đề cho cả lớp trong một lần và sổ điểm gộp mọi bài giao trong một tệp Excel.", "Plus, with 4 paper versions for a class in one print and a gradebook of every assignment in one Excel file."],
 };
 
@@ -811,7 +826,8 @@ function LicenseBox() {
   const [draft, setDraft] = useState("");
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
-  if (premium.kind === "active") {
+  // Đang dùng thử thì thẻ dùng thử ở đầu trang đã nói hạn; ở đây chỉ chừa ô nhập mã đã mua.
+  if (premium.kind === "active" && !premium.trial) {
     return (
       <p className="pay-card" role="status">
         <b>{t(lang, `${tierName(premium.tier)} đang bật trên máy này`, `${tierName(premium.tier)} is on for this device`)}</b>

@@ -14,7 +14,7 @@ export function SiteFooter() {
     <footer className="site-foot">
       <p>
         <b>Bàn Toán</b>
-        <span className="site-foot-tag">{t(lang, "Không chỉ giải được bài toán, mà còn hiểu được Toán học.", "Not just solving the problem, but understanding mathematics.")}</span>
+        <span className="site-foot-tag">{t(lang, "Học cách tư duy, phân tích và giải quyết vấn đề bằng toán học.", "Learn to think, analyse and solve problems with maths.")}</span>
         <span>{TUTOR_ONLINE
           ? t(lang, "Tiến độ nằm trên máy này; câu hỏi gửi trợ lý thì rời máy. Sau lần mở đầu, bàn vẫn dùng được khi mất mạng.", "Progress stays on this device; questions sent to the tutor leave it. After the first load, the desk works offline.")
           : t(lang, "Tiến độ và câu hỏi gửi gia sư đều nằm trên máy này. Sau lần mở đầu, bàn vẫn dùng được khi mất mạng.", "Your progress and the questions you ask the tutor stay on this device. After the first load, the desk works offline.")}</span>

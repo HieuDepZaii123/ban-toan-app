@@ -451,7 +451,10 @@ for (const en of [false, true]) {
 const spaPages: Array<{ path: string; title: string; description: string; noindex?: boolean }> = [
   { path: "/nang-cap", title: "Các gói Plus, Pro, Premium, Teacher · Bàn Toán", description: "Bốn gói trả phí của Bàn Toán: Plus, Pro, Premium cho học sinh và Teacher cho thầy cô. Bài học và luyện tập vẫn miễn phí." },
   { path: "/tai-khoan", title: "Tài khoản · Bàn Toán", description: "Đăng nhập bằng email để giữ gói đã mua khi đổi máy. Tài khoản không bắt buộc.", noindex: true },
-  { path: "/lo-trinh", title: "Lộ trình ôn thi tới ngày thi · Bàn Toán", description: "Chọn ngày thi, Bàn Toán chia số tuần còn lại theo chủ đề bạn mất điểm nhiều nhất, mỗi tuần một đề thi thử." },
+  { path: "/bai-mau", title: "Bài mẫu rồi tự làm · Bàn Toán", description: "Học từng dạng toán THPT qua ba chặng: xem bài mẫu và tự giải thích từng bước, làm cùng một câu, rồi tự làm một câu." },
+  { path: "/the-cong-thuc", title: "Thẻ công thức · Bàn Toán", description: "Tự nhớ lại công thức Toán THPT từ tên của nó rồi mới xem, ôn giãn cách sau 1, 3, 7 và 21 ngày. Miễn phí." },
+  { path: "/on-tron", title: "Ôn trộn hằng ngày · Bàn Toán", description: "Tám câu mỗi ngày trộn các chủ đề đã học, không ghi tên chủ đề, kèm câu đã thuộc quay lại sau 30 và 60 ngày để chống quên." },
+  { path: "/lo-trinh", title: "Lộ trình học riêng tới ngày thi · Bàn Toán", description: "Làm bài kiểm tra đầu vào ngắn, Bàn Toán biết bạn yếu chủ đề nào rồi xếp việc từng ngày tới ngày thi, tự lập lại sau mỗi bài làm." },
   { path: "/chinh-sach", title: "Chính sách · Bàn Toán", description: "Chính sách bảo mật, hoàn tiền và yêu cầu dữ liệu cá nhân của Bàn Toán." },
   { path: "/de-thi", title: "Đề thi Toán theo lớp và chủ đề · Bàn Toán", description: "Đề kiểm tra giữa kì, cuối kì và đề từng chương cho lớp 1–12, đề theo chủ đề THPT và đại học, mỗi đề ba mã đề, chấm ngay, có lời giải và in được, miễn phí." },
   { path: "/thi-thu", title: "Thi thử Toán · Bàn Toán", description: "Làm bài thi thử Toán theo lớp, tự chấm điểm và xem lời giải từng bước." },
@@ -483,6 +486,10 @@ const spaPages: Array<{ path: string; title: string; description: string; noinde
   { path: "/nghien-cuu", title: "Nghiên cứu Toán · Bàn Toán", description: "Các bài nghiên cứu, mở rộng và ý tưởng toán học cao cấp trên Bàn Toán." },
   { path: "/soan-tai-lieu", title: "Soạn tài liệu · Bàn Toán", description: "Soạn văn bản in, bài giảng, phiếu bài tập tự chấm và mô phỏng kéo thả, rồi in, chia sẻ hoặc giao cho lớp trên Bàn Toán." },
   { path: "/may-tinh", title: "Máy tính Toán · Bàn Toán", description: "Công cụ tính toán hỗ trợ giải phương trình, hàm số và hình học trên Bàn Toán." },
+  { path: "/quan-ly-tai-chinh", title: "Quản lý tài chính cá nhân · Bàn Toán", description: "Sổ dòng tiền cá nhân: ghi thu chi theo ngày, xem số dư thấp nhất, tỷ lệ 50/30/20, quỹ khẩn cấp và dự báo 3 tháng." },
+  { path: "/en/quan-ly-tai-chinh", title: "Personal finance · Bàn Toán", description: "A personal cash-flow ledger: record income and spending by day, find the lowest balance, review 50/30/20, your emergency fund and a 3-month forecast." },
+  { path: "/bao-cao-tai-chinh", title: "Đọc báo cáo tài chính · Bàn Toán", description: "Doanh thu, chi phí, lợi nhuận; cách đọc báo cáo kết quả kinh doanh; mối quan hệ giữa sổ cái và bảng cân đối kế toán, có ví dụ và chứng minh." },
+  { path: "/en/bao-cao-tai-chinh", title: "Reading financial statements · Bàn Toán", description: "Revenue, cost and profit; how to read an income statement; how the ledger becomes a balance sheet, with a worked month and a proof." },
   { path: "/bao-cao-ca-nhan", title: "Báo cáo cá nhân · Bàn Toán", description: "Báo cáo tiến độ học tập cá nhân, điểm số và thời gian dành cho từng chuyên đề." },
 ];
 for (const page of spaPages) {
@@ -672,7 +679,7 @@ const englishGradeIndex = "/en/kien-thuc";
 addPage({
   path: englishRoot,
   title: "Bàn Toán — Math grades 1–12, topics and step-by-step solutions",
-  description: "Not just solving the problem, but understanding mathematics. Lessons for grades 1–12 with worked examples, interactive figures, practice and step-by-step solutions.",
+  description: "Learn to think, analyse and solve problems with maths. Lessons for grades 1–12 with worked examples, interactive figures, practice and step-by-step solutions.",
   body: `<article><h1>Learn math with Bàn Toán</h1>${enParagraph("Bàn Toán is a living desk for mathematics from grade 1 to grade 12: read a lesson, move the figures, practise, and read step-by-step solutions on the same page.")}<h2>Mathematics by grade</h2>${linkList(GRADES.map((grade) => ({ href: `${englishGradeIndex}/${grade}`, label: `Grade ${grade}` })))}<h2>Upper-secondary topics</h2>${linkList(topics.filter((topic) => topic.status === "ready").map((topic) => ({ href: `/en/t/${topic.id}`, label: topic.titleEn })))}<h2>Applications</h2><p><a href="/en/khoa-hoc">Applied mathematics in science</a></p><h2>Solving methods</h2><p><a href="${englishMethods}">Solving methods in English</a></p>${storyPreview("en")}</article>`,
   structuredData: [{
     "@context": "https://schema.org",

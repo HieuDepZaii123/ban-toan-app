@@ -36,7 +36,7 @@ const RetryPage = lazy(() => import("./learn/RetryPage.tsx").then((mod) => ({ de
 const ReviewPage = lazy(() => import("./thpt/ReviewPage.tsx").then((mod) => ({ default: mod.ReviewPage })));
 const StudyPackPage = lazy(() => import("./premium/StudyPackPage.tsx").then((mod) => ({ default: mod.StudyPackPage })));
 const AccountPage = lazy(() => import("./account/AccountPage.tsx").then((mod) => ({ default: mod.AccountPage })));
-const StudyPlanPage = lazy(() => import("./plan/StudyPlanPage.tsx").then((mod) => ({ default: mod.StudyPlanPage })));
+const PathPage = lazy(() => import("./pages/PathPage.tsx").then((mod) => ({ default: mod.PathPage })));
 const PolicyPage = lazy(() => import("./pages/PolicyPage.tsx").then((mod) => ({ default: mod.PolicyPage })));
 const ScienceDesk = lazy(() => import("./science/ScienceDesk.tsx").then((mod) => ({ default: mod.ScienceDesk })));
 const GradeDesk = lazy(() => import("./grades/GradeDesk.tsx").then((mod) => ({ default: mod.GradeDesk })));
@@ -65,9 +65,15 @@ const ParentPage = lazy(() => import("./parent/ParentPage.tsx").then((mod) => ({
 const ReportPage = lazy(() => import("./parent/ReportPage.tsx").then((mod) => ({ default: mod.ReportPage })));
 const GradePracticePage = lazy(() => import("./grades/GradePracticePage.tsx").then((mod) => ({ default: mod.GradePracticePage })));
 const CalcPage = lazy(() => import("./calc/CalcPage.tsx").then((mod) => ({ default: mod.CalcPage })));
+const FinancePage = lazy(() => import("./pages/FinancePage.tsx").then((mod) => ({ default: mod.FinancePage })));
+const StatementsPage = lazy(() => import("./pages/StatementsPage.tsx").then((mod) => ({ default: mod.StatementsPage })));
 const ClassroomPage = lazy(() => import("./classroom/ClassroomPage.tsx").then((mod) => ({ default: mod.ClassroomPage })));
 const AssignmentPage = lazy(() => import("./classroom/AssignmentPage.tsx").then((mod) => ({ default: mod.AssignmentPage })));
 const PhieuPage = lazy(() => import("./teach/PhieuPage.tsx").then((mod) => ({ default: mod.PhieuPage })));
+const Journey = lazy(() => import("./journey/Journey.tsx"));
+const FadedPage = lazy(() => import("./pages/FadedPage.tsx").then((mod) => ({ default: mod.FadedPage })));
+const FormulaCardsPage = lazy(() => import("./pages/FormulaCardsPage.tsx").then((mod) => ({ default: mod.FormulaCardsPage })));
+const MixPage = lazy(() => import("./pages/MixPage.tsx").then((mod) => ({ default: mod.MixPage })));
 const TodayPage = lazy(() => import("./pages/TodayPage.tsx").then((mod) => ({ default: mod.TodayPage })));
 const BamLopPage = lazy(() => import("./pages/BamLopPage.tsx").then((mod) => ({ default: mod.BamLopPage })));
 const ProgressReportPage = lazy(() => import("./pages/ProgressReportPage.tsx").then((mod) => ({ default: mod.ProgressReportPage })));
@@ -146,12 +152,13 @@ function topicId(path: string): string {
 }
 
 function Shell() {
-  const { path } = useRoute();
+  const { path, search } = useRoute();
   useEffect(() => trackVisit(path), [path]);
   // A nested lazy view can fail after the shell mounts. Only reset on a different page.
   useEffect(clearChunkRetryOnNavigation, [path]);
   const route = routePath(path);
   if (route.startsWith("/t/")) return <TopicDesk id={topicId(route)} />;
+  if (route === "/hom-nay" && new URLSearchParams(search).get("phan") === "hanh-trinh") return <Journey />;
   if (route === "/hom-nay") return <TodayPage />;
   if (route === "/bam-lop") return <BamLopPage />;
   if (route === "/lop-hoc") return <ClassroomPage />;
@@ -160,7 +167,7 @@ function Shell() {
   if (route === "/nang-cap") return <Upgrade />;
   if (route === "/chinh-sach") return <PolicyPage />;
   if (route === "/tai-khoan") return <AccountPage />;
-  if (route === "/lo-trinh") return <StudyPlanPage />;
+  if (route === "/lo-trinh") return <PathPage />;
   if (route === "/thi-thu") return <ExamPage />;
   if (route === "/de-thi" || route.startsWith("/de-thi/")) return <DeThiPage path={route} />;
   if (route === "/cham-bai") return <CheckPage />;
@@ -185,6 +192,9 @@ function Shell() {
   if (route === "/luyen") return <DrillPage />;
   if (route === "/en/luyen") return <DrillPage />;
   if (route === "/so-loi") return <MissPage />;
+  if (route === "/bai-mau" || route.startsWith("/bai-mau/")) return <FadedPage path={route} />;
+  if (route === "/on-tron") return <MixPage />;
+  if (route === "/the-cong-thuc") return <FormulaCardsPage />;
   if (route === "/gioi-thieu") return <AboutPage />;
   if (route === "/gioi-thieu-ban-be") return <ReferPage />;
   if (route === "/huy-nhan-tin") return <UnsubscribePage />;
@@ -194,6 +204,8 @@ function Shell() {
   if (route === "/tim-kiem") return <SearchPage />;
   if (route === "/soan-tai-lieu") return <DocPage />;
   if (route === "/may-tinh") return <CalcPage />;
+  if (route === "/quan-ly-tai-chinh") return <FinancePage />;
+  if (route === "/bao-cao-tai-chinh") return <StatementsPage />;
   if (route === "/bao-cao-ca-nhan") return <ProgressReportPage />;
   if (route === "/phuong-phap" || route.startsWith("/phuong-phap/")) return <MethodsPage path={route} />;
   if (route === "/phan-tich-thpt") return <DeepDivePage />;

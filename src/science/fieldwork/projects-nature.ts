@@ -183,4 +183,46 @@ for r in rows:
 print(100*yes/replies, float(100*weighted/pop))
 `,
   },
+  "lien-mon": {
+    question: ["Chọn phương án vận chuyển nào khi vừa tính thời gian giao hàng vừa tính tổng chi phí?","Which transport option balances delivery time and total cost?"],
+    context: ["Hai phương án giao 240 kg hàng trên quãng đường 120 km. Xe tải nhỏ chạy trung bình 60 km/h với chi phí cố định 400 nghìn đồng và 5 nghìn đồng/km; xe tải lớn chạy 40 km/h với chi phí cố định 250 nghìn đồng và 4 nghìn đồng/km.","Two options deliver 240 kg over 120 km. A van averages 60 km/h with VND 400k fixed cost plus VND 5k/km; a truck averages 40 km/h with VND 250k fixed cost plus VND 4k/km."],
+    csv: `option,speed_kmh,fixed_k,per_km_k
+van,60,400,5
+truck,40,250,4
+`,
+    headers: [["Phương án","Option"],["Vận tốc (km/h)","Speed (km/h)"],["Cố định (nghìn đ)","Fixed (k VND)"],["Theo km (nghìn đ/km)","Per km (k VND)"]],
+    tasks: [
+      ["Tính thời gian di chuyển từ quãng đường 120 km và vận tốc trung bình của mỗi xe.","Compute travel time from the 120 km distance and each vehicle’s mean speed."],
+      ["Lập hàm chi phí bậc nhất C(d) = cố định + đơn giá × d tại d = 120 km.","Build the linear cost function C(d) = fixed + rate × d at d = 120 km."],
+      ["So sánh mức chênh lệch thời gian và chi phí để chọn phương án phù hợp ràng buộc thực tế.","Compare the time saved against the extra cost under practical constraints."],
+    ],
+    checks: [
+      {
+        prompt: ["Xe tải nhỏ giao hàng nhanh hơn xe tải lớn bao nhiêu giờ?","How many hours faster is the van than the truck?"],
+        unit: ["giờ","hours"],
+        value: 1,
+        hint: ["Thời gian = quãng đường / vận tốc.","Time equals distance divided by speed."],
+        steps: [["Xe tải nhỏ đi hết 120 / 60 = 2 giờ; xe tải lớn đi hết 120 / 40 = 3 giờ.","The van takes 120 / 60 = 2 hours; the truck takes 120 / 40 = 3 hours."],["Chênh lệch thời gian là 3 − 2 = 1 giờ.","The time saved is 3 − 2 = 1 hour."]],
+      },
+      {
+        prompt: ["Tổng chi phí của xe tải nhỏ là bao nhiêu nghìn đồng?","What is the total cost of the van in thousand VND?"],
+        unit: ["nghìn đồng","thousand VND"],
+        value: 1000,
+        hint: ["Cộng chi phí cố định với 120 × đơn giá theo km.","Add fixed cost to 120 × per-km rate."],
+        steps: [["Chi phí theo quãng đường là 120 × 5 = 600 nghìn đồng.","Distance cost is 120 × 5 = 600 thousand VND."],["Tổng chi phí là 400 + 600 = 1000 nghìn đồng (so với 730 nghìn đồng của xe tải lớn).","Total cost is 400 + 600 = 1000 thousand VND (vs 730 thousand VND for the truck)."]],
+      },
+    ],
+    product: ["Nộp bảng so sánh thời gian và chi phí của hai phương án kèm ngưỡng quãng đường mà chi phí bằng nhau.","Submit a comparison table of time and cost for both options, plus the distance where their costs are equal."],
+    extend: ["Nếu mỗi giờ giao trễ phạt 300 nghìn đồng, phương án nào có tổng chi phí thực tế thấp hơn?","If each hour of delay adds a VND 300k penalty, which option has the lower effective total cost?"],
+    sources: ["motion", "expected"],
+    python: `dist = 120
+by_opt = {r["option"]: (int(r["speed_kmh"]), int(r["fixed_k"]), int(r["per_km_k"])) for r in rows}
+v_van, f_van, r_van = by_opt["van"]
+v_truck, _, _ = by_opt["truck"]
+assert v_van > 0 and v_truck > 0
+time_diff = dist / v_truck - dist / v_van
+van_cost = f_van + r_van * dist
+print(time_diff, van_cost)
+`,
+  },
 } satisfies Partial<Record<ScienceId, Project>>;

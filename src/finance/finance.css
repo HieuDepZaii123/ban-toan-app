@@ -1,0 +1,1099 @@
+/* Personal cash-flow ledger: a warm paper book on the left, a running statement on the right. */
+.cf-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 20px;
+  align-items: start;
+  margin-top: 22px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.cf-workspace :focus-visible,
+.cf-guide :focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.cf-ledger,
+.cf-summary {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px 6px 16px 16px;
+  background: var(--plot-bg);
+  color: var(--ink);
+  box-shadow: 0 1px 0 var(--glow) inset;
+}
+
+.cf-ledger {
+  border-top: 4px solid var(--accent);
+  padding: clamp(14px, 2.2vw, 22px);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 35px,
+    color-mix(in srgb, var(--line) 38%, transparent) 35px,
+    color-mix(in srgb, var(--line) 38%, transparent) 36px
+  );
+}
+
+.cf-summary {
+  border-top: 4px solid var(--ink);
+  padding: clamp(14px, 2.2vw, 20px);
+  position: sticky;
+  /* Below the sticky site header, which is 97px tall wherever this column sits beside the ledger. */
+  top: 112px;
+}
+
+.cf-eyebrow {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.cf-ledger-head,
+.cf-statement-head,
+.cf-entries-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.cf-ledger-head h2,
+.cf-statement-head h2 {
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-top: 2px;
+}
+
+.cf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cf-btn,
+.cf-del {
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--sheet);
+  color: var(--ink);
+  padding: 6px 13px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.25;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.cf-btn:hover:not(:disabled),
+.cf-del:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.cf-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.cf-btn.cf-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.cf-btn.cf-primary:hover {
+  filter: brightness(1.06);
+  background: var(--accent);
+}
+
+.cf-btn.cf-btn-danger {
+  border-color: var(--clay);
+  color: var(--clay);
+  background: var(--clay-soft);
+}
+
+.cf-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px dashed var(--clay);
+  border-radius: 10px;
+  background: var(--clay-soft);
+  font-size: 0.88rem;
+}
+
+.cf-confirm span {
+  flex: 1 1 210px;
+}
+
+.cf-demo-note,
+.cf-footnote,
+.cf-caption,
+.cf-status {
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.cf-demo-note {
+  margin-top: 10px;
+  padding: 7px 10px;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--ink-soft);
+  border-radius: 0 8px 8px 0;
+}
+
+.cf-alert {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--clay);
+  border-radius: 8px;
+  background: var(--clay-soft);
+  color: var(--ink);
+  font-size: 0.84rem;
+}
+
+.cf-setup {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.cf-field {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  min-width: 0;
+}
+
+.cf-field label {
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.cf-field label small {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.cf-field input,
+.cf-field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid var(--muted);
+  border-radius: 8px;
+  padding: 7px 10px;
+  background: var(--sheet);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.92rem;
+}
+
+.cf-field input::placeholder {
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+.cf-field input[aria-invalid="true"] {
+  border-color: var(--clay);
+  background: var(--clay-soft);
+}
+
+.cf-error {
+  color: var(--clay);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.cf-add {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+}
+
+.cf-add h3,
+.cf-entries-head h3,
+.cf-block h3 {
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.cf-add-grid {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 8px;
+  align-items: end;
+  margin-top: 8px;
+}
+
+.cf-add-submit {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-top: 2px;
+}
+
+.cf-form-error {
+  grid-column: 1 / -1;
+}
+
+.cf-hint {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.cf-add .cf-status {
+  margin-top: 2px;
+  min-height: 1.3em;
+}
+
+.cf-entries {
+  margin-top: 16px;
+}
+
+.cf-entries-head {
+  align-items: baseline;
+}
+
+.cf-entries-head span {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.cf-empty {
+  margin-top: 8px;
+  padding: 16px 12px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  background: var(--sheet);
+}
+
+.cf-table-wrap {
+  margin-top: 8px;
+  max-width: 100%;
+}
+
+.cf-table,
+.cf-guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.cf-table th,
+.cf-guide-table th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.cf-table thead th {
+  padding: 7px 6px;
+  border-bottom: 2px solid var(--ink);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.cf-table td {
+  padding: 7px 6px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.cf-num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.cf-table th.cf-num {
+  text-align: right;
+}
+
+.cf-day {
+  color: var(--muted);
+  font-weight: 600;
+  width: 3.2em;
+}
+
+.cf-desc {
+  min-width: 0;
+}
+
+.cf-entry-label {
+  display: block;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.cf-tag {
+  display: inline-block;
+  margin-top: 2px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.cf-tag-in {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.cf-tag-out {
+  background: var(--clay-soft);
+  color: var(--clay);
+}
+
+.cf-amount {
+  font-weight: 600;
+}
+
+.cf-in {
+  color: var(--accent);
+}
+
+.cf-out,
+.cf-neg {
+  color: var(--clay);
+}
+
+.cf-balance {
+  font-weight: 600;
+}
+
+.cf-del-cell {
+  width: 42px;
+  text-align: right;
+}
+
+.cf-del {
+  width: 34px;
+  min-height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.15rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.cf-footnote {
+  margin-top: 12px;
+}
+
+.cf-statement-head {
+  align-items: center;
+}
+
+.cf-stamp {
+  display: inline-block;
+  padding: 3px 9px;
+  border: 2px solid currentColor;
+  border-radius: 5px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  transform: rotate(-2deg);
+  white-space: nowrap;
+}
+
+.cf-stamp-ok {
+  color: var(--ok);
+}
+
+.cf-stamp-warn {
+  color: var(--clay);
+}
+
+.cf-stamp-neutral {
+  color: var(--muted);
+}
+
+.cf-status-detail {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-left: 3px solid var(--line);
+  background: var(--sheet);
+  border-radius: 0 8px 8px 0;
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.cf-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0 0;
+}
+
+.cf-metrics > div {
+  padding: 8px 9px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--sheet);
+  min-width: 0;
+}
+
+.cf-metrics dt {
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+
+.cf-metrics dd {
+  margin: 2px 0 0;
+  font-size: clamp(0.95rem, 1.6vw, 1.12rem);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.cf-metrics small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.68rem;
+  line-height: 1.35;
+}
+
+.cf-metric-key {
+  border-color: var(--accent) !important;
+  background: var(--accent-soft) !important;
+}
+
+.cf-metric-low {
+  border-color: var(--clay) !important;
+  background: var(--clay-soft) !important;
+}
+
+.cf-metric-low dd {
+  color: var(--clay);
+}
+
+.cf-block {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.cf-chart {
+  margin-top: 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--plot-bg);
+  overflow: hidden;
+}
+
+.cf-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cf-band-neg {
+  fill: var(--clay-soft);
+}
+
+.cf-grid-line {
+  stroke: var(--plot-grid);
+  stroke-width: 1;
+}
+
+.cf-zero-line {
+  stroke: var(--clay);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 4;
+}
+
+.cf-axis-line {
+  stroke: var(--plot-axis);
+  stroke-width: 1;
+  opacity: 0.45;
+}
+
+.cf-axis-text {
+  fill: var(--muted);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cf-axis-zero {
+  fill: var(--clay);
+  font-weight: 600;
+}
+
+.cf-curve {
+  fill: none;
+  stroke: var(--plot-curve);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.cf-close-dot {
+  fill: var(--plot-curve);
+  stroke: var(--plot-bg);
+  stroke-width: 1.5;
+}
+
+.cf-low-dot {
+  fill: var(--clay);
+  stroke: var(--plot-bg);
+  stroke-width: 2;
+}
+
+.cf-low-label {
+  fill: var(--ink);
+  font-size: 10.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.cf-caption {
+  margin-top: 5px;
+}
+
+.cf-days {
+  margin-top: 8px;
+  font-size: 0.84rem;
+}
+
+.cf-days summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 600;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  width: fit-content;
+}
+
+.cf-days ol {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(138px, 1fr));
+  gap: 2px 12px;
+}
+
+.cf-days li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 0;
+  border-bottom: 1px dotted var(--line);
+  color: var(--ink-soft);
+}
+
+.cf-days b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.cf-days b.cf-neg {
+  color: var(--clay);
+}
+
+.cf-budget-row {
+  margin-top: 9px;
+}
+
+.cf-budget-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 8px;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.cf-budget-top b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.cf-budget-top b small,
+.cf-budget-top span small {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.92em;
+}
+
+.cf-bar {
+  position: relative;
+  height: 8px;
+  margin-top: 4px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.cf-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 220ms ease;
+}
+
+.cf-bar-fill.cf-bar-neg {
+  background: var(--clay);
+}
+
+.cf-bar i {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 2px;
+  background: var(--ink);
+  opacity: 0.65;
+}
+
+.cf-bar-fund .cf-bar-fill {
+  background: var(--plot-curve);
+}
+
+.cf-note {
+  margin-top: 9px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.cf-note-ok {
+  background: var(--ok-soft);
+  color: var(--ink);
+  border-left: 3px solid var(--ok);
+}
+
+.cf-note-warn {
+  background: var(--clay-soft);
+  color: var(--ink);
+  border-left: 3px solid var(--clay);
+}
+
+.cf-note-neutral {
+  background: var(--sheet);
+  color: var(--ink-soft);
+  border-left: 3px solid var(--muted);
+}
+
+.cf-field-scenario {
+  margin-top: 8px;
+}
+
+.cf-forecast {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.cf-forecast li {
+  display: grid;
+  gap: 1px;
+  padding: 8px 9px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--sheet);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.cf-forecast b {
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.cf-forecast b.cf-neg {
+  color: var(--clay);
+}
+
+.cf-forecast small {
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.cf-forecast small.cf-neg {
+  color: var(--clay);
+  font-weight: 600;
+}
+
+/* Guide: the argument and everyday examples, set as a readable column. */
+.cf-guide {
+  max-width: 880px;
+  margin: 34px auto 0;
+  padding: clamp(16px, 3vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--sheet);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.cf-guide-head {
+  padding-bottom: 16px;
+  border-bottom: 3px double var(--line);
+}
+
+.cf-guide-head .kicker {
+  margin-bottom: 8px;
+}
+
+.cf-guide-head h2 {
+  font-size: clamp(1.3rem, 2.5vw, 1.72rem);
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+  max-width: 46ch;
+}
+
+.cf-guide-head .lead {
+  margin-top: 10px;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  max-width: 70ch;
+}
+
+.cf-guide-body {
+  display: grid;
+  gap: 20px;
+  margin-top: 18px;
+}
+
+.cf-guide-section h3 {
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+
+.cf-guide-section p {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.cf-guide-section p + p,
+.cf-guide-section .cf-formula + p,
+.cf-guide-section .cf-table-wrap + p {
+  margin-top: 8px;
+}
+
+.cf-guide-section ul,
+.cf-guide-section ol {
+  margin: 8px 0 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 6px;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.cf-guide-section li::marker {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.cf-formula {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+#cf-chung-minh .cf-formula div + div {
+  font-weight: 400;
+}
+.cf-formula small {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink-soft);
+  font-weight: 400;
+  font-size: 0.82rem;
+}
+
+.cf-guide-table {
+  margin-top: 4px;
+  background: var(--plot-bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+}
+
+.cf-guide-table caption {
+  text-align: left;
+  padding: 0 0 6px;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.cf-guide-table th,
+.cf-guide-table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.cf-guide-table thead th {
+  background: var(--sheet);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.cf-guide-table tbody th {
+  font-weight: 600;
+  color: var(--ink-soft);
+  width: 4.5em;
+}
+
+.cf-guide-table tbody tr:last-child th,
+.cf-guide-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.cf-guide-table td:last-child {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Switcher between the two personal-finance tools. */
+.cf-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.cf-tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--sheet);
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cf-tab:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.cf-tab[aria-current="page"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.cf-tab:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 940px) {
+  .cf-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cf-summary {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .cf-setup {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .cf-setup .cf-field:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .cf-add-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .cf-field-desc,
+  .cf-field-cat {
+    grid-column: 1 / -1;
+  }
+
+  .cf-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cf-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .cf-table,
+  .cf-table tbody,
+  .cf-table tr,
+  .cf-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .cf-table tr {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 8px;
+    padding: 9px 44px 9px 2px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .cf-table td {
+    padding: 0;
+    border: 0;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .cf-day {
+    grid-column: 1;
+    grid-row: 1;
+    width: auto;
+    font-size: 0.72rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .cf-day::before {
+    content: attr(data-label) " ";
+  }
+
+  .cf-desc {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .cf-balance {
+    grid-column: 1;
+    grid-row: 3;
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+  }
+
+  .cf-balance.cf-neg {
+    color: var(--clay);
+  }
+
+  .cf-balance::before {
+    content: attr(data-label) ": ";
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  .cf-amount {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    align-self: center;
+    text-align: right;
+    font-size: 0.95rem;
+  }
+
+  .cf-amount.cf-in {
+    color: var(--accent);
+  }
+
+  .cf-amount.cf-out {
+    color: var(--clay);
+  }
+
+  .cf-table td.cf-del-cell {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+  }
+
+  .cf-del {
+    width: 36px;
+    min-height: 40px;
+  }
+
+  .cf-guide {
+    padding: 14px;
+  }
+
+  .cf-guide-table th,
+  .cf-guide-table td {
+    padding: 5px 7px;
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .cf-setup,
+  .cf-add-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cf-forecast {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cf-btn,
+  .cf-del,
+  .cf-bar-fill {
+    transition: none;
+  }
+}
