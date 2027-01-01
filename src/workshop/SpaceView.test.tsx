@@ -38,3 +38,18 @@ test("the slice mode explains why a pyramid holds a third of the prism", () => {
   expect(screen.getByText(/k = 0,5\. Diện tích lát cắt bằng k² = 0,25 lần đáy/)).toBeVisible();
   expect(screen.getByRole("img", { name: "Diện tích lát cắt theo độ cao" })).toBeVisible();
 });
+
+test("a learner builds their own figure: own data, an added point and their own question", () => {
+  render(<SpaceView />);
+  fireEvent.click(screen.getByRole("button", { name: "Chóp có SA ⊥ đáy chữ nhật" }));
+  fireEvent.click(screen.getByRole("button", { name: "Tự dựng hình" }));
+  fireEvent.change(screen.getByRole("textbox", { name: "Cạnh AD" }), { target: { value: "a" } });
+  fireEvent.change(screen.getByRole("textbox", { name: /Điểm thêm/ }), { target: { value: "N: trên SC, SN = 2NC" } });
+  fireEvent.change(screen.getByRole("textbox", { name: /Câu hỏi của bạn/ }), { target: { value: "d(N, (ABCD))" } });
+  fireEvent.click(screen.getByRole("button", { name: "Hiện hết" }));
+  expect(screen.getByText(/Khoảng cách là N\w? = a√2\/3/)).toBeVisible();
+  fireEvent.change(screen.getByRole("textbox", { name: /Câu hỏi của bạn/ }), { target: { value: "d(Z, (ABCD))" } });
+  expect(screen.getByText(/Hình chưa có điểm Z/)).toBeVisible();
+  fireEvent.click(screen.getByRole("button", { name: "+ trung điểm" }));
+  expect(screen.getByRole("textbox", { name: /Điểm thêm/ })).toHaveValue("N: trên SC, SN = 2NC\nM: trung điểm SB");
+});

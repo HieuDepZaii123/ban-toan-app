@@ -70,3 +70,16 @@ test("slices of a pyramid shrink with the square of the ratio; prism slices stay
   expect(parallelSlice(prism.solved.built, 0.3).ratio).toBe(1);
   expect(parallelSlice(prism.solved.built, 0.3).pts[0]!.z).toBeCloseTo(0.3 * prism.solved.built.height);
 });
+
+test("own points can divide a segment in a ratio and feed a question", () => {
+  const shape = SHAPES.find((s) => s.id === "chop-vuong-hcn")!;
+  const r = solveSolid(shape.id, {}, "height", "a", "N: trên SC, SN = 2NC\nK: SK = 1/3 SD", "d(N, (ABCD))\nd(K, (ABCD))");
+  if (!r.ok) throw new Error(r.message);
+  const [n, k] = r.solved.answers as Answer[];
+  // SA = a√2, nên N cách đáy SA/3 và K cách đáy 2SA/3.
+  expect(n!.value).toBe("a√2/3");
+  expect(k!.value).toBe("2a√2/3");
+  const v = visualize(r.solved.P, n!.marks.slice(0, 2) as [Arg, Arg], false, n!.value, 2);
+  expect(v!.steps.at(-1)![0]).toContain("a√2/3");
+  expect(r.solved.steps.join(" ")).toContain("$N$ nằm trên $SC$");
+});
