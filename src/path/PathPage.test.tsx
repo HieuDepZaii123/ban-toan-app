@@ -28,10 +28,13 @@ function tier(name: "pro" | "plus") {
 describe("lộ trình riêng", () => {
   test("lấy lớp và ngày thi đã nhập ở Hôm nay", async () => {
     localStorage.setItem("bt-today-plan", JSON.stringify({ grade: "12", exam: examIn(60) }));
+    const user = userEvent.setup();
     renderAt("/lo-trinh", <PathPage />);
-    expect(await screen.findByRole("button", { name: "Grade 12" })).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getByLabelText("Exam day")).toHaveValue(examIn(60));
+    expect(await screen.findByText(/^Grade 12 · exam .* · 20 min a day$/)).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Start with a 12-question check" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Change" }));
+    expect(screen.getByRole("button", { name: "Grade 12" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByLabelText("Exam day")).toHaveValue(examIn(60));
   });
 
   test("kiểm tra đầu vào xong thì có bản đồ mạnh yếu và việc hôm nay; bản miễn phí thấy bảy ngày", async () => {

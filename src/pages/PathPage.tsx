@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import "../effective/effective.css";
 import "../path/path.css";
 import { loadSure, noteSure, saveSure, sureNote, type Sureness } from "../effective/confidence.ts";
@@ -69,7 +69,7 @@ function reasonText(reason: Reason | undefined, estimate: TopicEstimate | undefi
     case "lost":
       return t(lang, `mất ${String(estimate?.lost ?? 0).replace(".", ",")} điểm ở chủ đề này trong đề thi thử`, `you lost ${estimate?.lost ?? 0} points here in mock papers`);
     case "weak":
-      return t(lang, "còn sai nhiều ở các câu gần đây", "recent answers here were mostly wrong");
+      return t(lang, "kết quả gần đây ở chủ đề này còn thấp", "your recent results in this topic are still low");
     case "unmeasured":
       return t(lang, "chưa có kết quả, bài hôm nay sẽ cho biết bạn ở đâu", "no results yet; today's set shows where you are");
     case "again":
@@ -133,15 +133,19 @@ function Diagnostic({ state, onAnswer, onPause }: { state: PathState; onAnswer: 
   const ids = state.diag?.ids ?? [];
   const id = ids.find((item) => !answered.has(item));
   const question = id ? thptById.get(id) : undefined;
+  const ref = useRef<HTMLElement>(null);
+  // Trên điện thoại câu hỏi nằm dưới phần đầu trang: mỗi câu mới thì cuộn tới câu đó.
+  useEffect(() => {
+    ref.current?.scrollIntoView?.({ block: "start" });
+  }, [id]);
   if (!question) return null;
   const at = ids.indexOf(question.id);
   const answer = (choice: number | null) => {
     onAnswer(question.id, choice, choice === null ? null : sure);
     setSure(null);
-    window.scrollTo(0, 0);
   };
   return (
-    <section className="review-card path-diag" aria-labelledby="path-diag-q">
+    <section ref={ref} className="review-card path-diag" aria-labelledby="path-diag-q">
       <p className="lecture-note">
         {t(lang, `Kiểm tra đầu vào · câu ${at + 1}/${ids.length} · ${topicName(question.topic, lang)}`, `Placement check · question ${at + 1} of ${ids.length} · ${topicName(question.topic, lang)}`)}
       </p>
@@ -180,6 +184,10 @@ function Practice({ topic, day, state, estimate, startP, onAnswer, onClose }: {
   const current = questions.find((q) => q.id === shown) ?? questions.find((q) => !done.has(q.id));
   const rows = answeredToday(state, topic, day);
   const right = rows.filter((row) => row.ok).length;
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    ref.current?.scrollIntoView?.({ block: "start" });
+  }, [current?.id]);
 
   if (!current) {
     const after = estimate?.p ?? startP;
@@ -205,7 +213,7 @@ function Practice({ topic, day, state, estimate, startP, onAnswer, onClose }: {
     setShown(null);
   };
   return (
-    <section className="review-card path-practice" aria-labelledby="path-q">
+    <section ref={ref} className="review-card path-practice" aria-labelledby="path-q">
       <p className="lecture-note">{t(lang, `${topicName(topic, lang)} · câu ${at + 1}/${questions.length}`, `${topicName(topic, lang)} · question ${at + 1} of ${questions.length}`)}</p>
       <h2 id="path-q" className="review-prompt"><MathText text={promptOf(current, lang)} /></h2>
       <SurePick value={sure} onPick={setSure} disabled={picked !== null} />
@@ -254,6 +262,7 @@ export function PathPage() {
   const [open, setOpen] = useState<{ topic: string; startP: number } | null>(null);
   const [skipCheck, setSkipCheck] = useState(false);
   const [paused, setPaused] = useState(false);
+  const [editSetup, setEditSetup] = useState(() => !state.grade || !state.exam);
   useEffect(() => {
     document.title = t(lang, "Lộ trình riêng của bạn · Bàn Toán", "Your study path · Bàn Toán");
   }, [lang]);
@@ -338,6 +347,16 @@ export function PathPage() {
         "Take a short check and Bàn Toán sees which topics you have and where the gaps are, then plans each day up to exam day: heavy, weak topics first, topics you just studied come back after a few days, one mock paper a week. After every set you finish, the path re-plans itself.",
       )}
     >
+      {grade && !editSetup ? (
+        <p className="path-card path-summary">
+          <span>
+            {t(lang, `Lớp ${grade}`, `Grade ${grade}`)}
+            {" · "}{state.exam ? t(lang, `thi ngày ${new Date(examAt ?? 0).toLocaleDateString("vi-VN")}`, `exam ${new Date(examAt ?? 0).toLocaleDateString("en-GB")}`) : t(lang, "chưa có ngày thi", "no exam day yet")}
+            {" · "}{t(lang, `${state.minutes} phút/ngày`, `${state.minutes} min a day`)}
+          </span>
+          <button type="button" className="text-btn" onClick={() => setEditSetup(true)}>{t(lang, "Đổi", "Change")}</button>
+        </p>
+      ) : (
       <section className="path-card path-setup" aria-labelledby="path-setup">
         <h2 id="path-setup">{t(lang, "Bạn và kỳ thi", "You and your exam")}</h2>
         <div className="chips" role="group" aria-label={t(lang, "Lớp đang học", "Your grade")}>
@@ -360,7 +379,9 @@ export function PathPage() {
         </div>
         {!state.exam ? <p className="lecture-note">{t(lang, "Chưa có ngày thi: Bàn Toán lập trước bốn tuần. Nhập ngày thi để lịch chạy tới đúng ngày.", "No exam day yet: Bàn Toán plans four weeks ahead. Enter the date so the plan runs right up to it.")}</p> : null}
         {state.exam && days.length === 0 && grade ? <p role="status">{t(lang, "Ngày thi đã qua hoặc là hôm nay.", "The exam day has passed or is today.")}</p> : null}
+        {grade ? <p><button type="button" className="text-btn" onClick={() => setEditSetup(false)}>{t(lang, "Xong", "Done")}</button></p> : null}
       </section>
+      )}
 
       {!grade ? (
         <p className="lecture-note">{t(lang, "Chọn lớp để bắt đầu.", "Pick your grade to begin.")}</p>
