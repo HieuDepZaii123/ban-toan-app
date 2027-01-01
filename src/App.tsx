@@ -36,7 +36,7 @@ const RetryPage = lazy(() => import("./learn/RetryPage.tsx").then((mod) => ({ de
 const ReviewPage = lazy(() => import("./pages/ReviewPage.tsx").then((mod) => ({ default: mod.ReviewPage })));
 const StudyPackPage = lazy(() => import("./pages/StudyPackPage.tsx").then((mod) => ({ default: mod.StudyPackPage })));
 const AccountPage = lazy(() => import("./pages/AccountPage.tsx").then((mod) => ({ default: mod.AccountPage })));
-const StudyPlanPage = lazy(() => import("./pages/StudyPlanPage.tsx").then((mod) => ({ default: mod.StudyPlanPage })));
+const PathPage = lazy(() => import("./pages/PathPage.tsx").then((mod) => ({ default: mod.PathPage })));
 const PolicyPage = lazy(() => import("./pages/PolicyPage.tsx").then((mod) => ({ default: mod.PolicyPage })));
 const ScienceDesk = lazy(() => import("./science/ScienceDesk.tsx").then((mod) => ({ default: mod.ScienceDesk })));
 const GradeDesk = lazy(() => import("./grades/GradeDesk.tsx").then((mod) => ({ default: mod.GradeDesk })));
@@ -167,7 +167,7 @@ function Shell() {
   if (route === "/nang-cap") return <Upgrade />;
   if (route === "/chinh-sach") return <PolicyPage />;
   if (route === "/tai-khoan") return <AccountPage />;
-  if (route === "/lo-trinh") return <StudyPlanPage />;
+  if (route === "/lo-trinh") return <PathPage />;
   if (route === "/thi-thu") return <ExamPage />;
   if (route === "/de-thi" || route.startsWith("/de-thi/")) return <DeThiPage path={route} />;
   if (route === "/cham-bai") return <CheckPage />;
