@@ -8,7 +8,7 @@ import { ACCOUNT_MAX_BYTES, accountApi, supabaseVerifier } from "./account/accou
 let handle: ReturnType<typeof accountApi> | undefined;
 
 /** Dự án Supabase của database (tích hợp Vercel đặt các biến này). Khóa anon là khóa công khai. */
-function supabasePublic(source: NodeJS.ProcessEnv): { url: string; anonKey: string } {
+export function supabasePublic(source: NodeJS.ProcessEnv): { url: string; anonKey: string } {
   const url = source.SUPABASE_URL?.trim() || source.NEXT_PUBLIC_SUPABASE_URL?.trim() || "";
   const anonKey = source.SUPABASE_ANON_KEY?.trim() || source.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim()
     || source.SUPABASE_PUBLISHABLE_KEY?.trim() || source.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY?.trim() || "";

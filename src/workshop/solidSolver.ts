@@ -442,6 +442,37 @@ export function addAux(Pt: Record<string, P3>, text: string): { P: Record<string
     const rest = head[2]!;
     if (Pt[name]) return { P: out, notes, error: `Điểm ${name} đã có trong hình, hãy đặt tên khác.` };
     const lower = rest.toLowerCase();
+    // Điểm chia đoạn theo tỉ số: "M: trên SC, SM = 2MC" (SM = k·MC) hoặc "M: SM = 1/3 SC" (SM = k·SC).
+    if (rest.includes("=")) {
+      const comma = rest.indexOf(",");
+      const eq = (comma >= 0 && !rest.slice(0, comma).includes("=") ? rest.slice(comma + 1) : rest).replace(/\s+/g, "").toUpperCase();
+      const n = name.replace("'", "\\'");
+      const P = `([A-Z]'?)`;
+      const K = `(\\d+(?:[.,]\\d+)?(?:\\/\\d+(?:[.,]\\d+)?)?)?`;
+      const toK = (s: string | undefined) => {
+        if (!s) return 1;
+        const [p, q] = s.replace(/,/g, ".").split("/");
+        return Number(p) / (q === undefined ? 1 : Number(q));
+      };
+      const parts = new RegExp(`^${P}${n}=${K}${n}${P}$`).exec(eq);
+      const whole = new RegExp(`^${P}${n}=${K}${P}${P}$`).exec(eq);
+      let A: string | undefined, B: string | undefined, t = Number.NaN, note = "";
+      if (parts) {
+        const k = toK(parts[2]);
+        [A, B, t] = [parts[1], parts[3], k / (1 + k)];
+        note = `$${name}$ nằm trên $${A}${B}$ với $${A}${name} = ${(parts[2] ?? "").replace(",", "{,}")}${name}${B}$.`;
+      } else if (whole && whole[3] === whole[1]) {
+        [A, B, t] = [whole[1], whole[4], toK(whole[2])];
+        note = `$${name}$ nằm trên $${A}${B}$ với $${A}${name} = ${(whole[2] ?? "").replace(",", "{,}")}${A}${B}$.`;
+      }
+      if (!A || !B || !(t > 0) || !Number.isFinite(t))
+        return { P: out, notes, error: `Viết điểm chia đoạn như "${name}: trên SC, S${name} = 2${name}C" hoặc "${name}: S${name} = 1/3 SC".` };
+      const missing = [A, B].find((p) => !out[p]);
+      if (missing) return { P: out, notes, error: `Chưa có điểm ${missing}.` };
+      out[name] = add(out[A]!, mul(sub(out[B]!, out[A]!), t));
+      notes.push(note);
+      continue;
+    }
     if (/chiếu|chieu/.test(lower)) {
       const m = /^(.*?)(?:lên|len|xuống|xuong|trên|tren)\s*(.*)$/i.exec(rest.replace(/hình chiếu|hinh chieu|chiếu|chieu/gi, "").trim());
       const from = names(m?.[1] ?? "");
