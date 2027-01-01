@@ -4,6 +4,11 @@ import { WhyDifferent } from "../home/WhyDifferent.tsx";
 import { setLang } from "../lib/store.ts";
 import { useRoute } from "../lib/useRoute.ts";
 import { renderAt } from "../test/render.tsx";
+import { NangLucPage } from "./NangLucPage.tsx";
+import { RetryPage } from "../learn/RetryPage.tsx";
+import { MissPage } from "./MissPage.tsx";
+import { routePath } from "../lib/langPath.ts";
+import { educationChallenges } from "../content/about/educationChallenges.ts";
 import { AboutPage } from "./AboutPage.tsx";
 
 function StoryPages() {
@@ -96,4 +101,129 @@ test("the About page tells what learners take into everyday life and links each 
   const uses = within(screen.getByRole("region", { name: "Toán đi vào đời" }));
   expect(uses.getByRole("link", { name: "Hàm số mũ và logarit" })).toHaveAttribute("href", "/kien-thuc/11/ham-mu");
   expect(uses.getAllByRole("link")).toHaveLength(9);
+});
+
+test.each(["/", "/gioi-thieu", "/en", "/en/gioi-thieu"])("education challenges on %s lead to the matching activities", path => {
+  setLang("vi");
+  renderAt(path, <StoryPages />);
+  const en = path.startsWith("/en");
+  const name = en ? /Challenges in education today/ : /Vấn đề của giáo dục hiện nay/;
+  const section = within(screen.getByRole("region", { name }));
+  const examples = section.getAllByRole("article");
+  const destinations = ["/vi-sao?f=pythagore", "/t/limit?tab=nc&n=lim-r-cool", "/ban-do-kien-thuc?k=6.phan-so", "/nang-luc/phan-vi-du?khoi=1-5", "/lam-lai", "/so-loi", "/phu-huynh"];
+  expect(examples).toHaveLength(destinations.length);
+  for (const [i, example] of examples.entries()) {
+    const row = within(example);
+    expect(row.getByRole("heading", { level: 3 })).toHaveTextContent(/\S/);
+    expect(example.querySelectorAll(":scope > div > p")).toHaveLength(2);
+    expect(row.getByRole("link")).toHaveAttribute("href", (en ? "/en" : "") + destinations[i]);
+  }
+  fireEvent.click(section.getByRole("link", { name: en ? /cooling tea/ : /cốc trà nguội/ }));
+  expect(window.location.pathname).toBe(en ? "/en/t/limit" : "/t/limit");
+  expect(window.location.search).toBe("?tab=nc&n=lim-r-cool");
+});
+
+
+test("education examples and caveats update together when changing edition", () => {
+  setLang("vi");
+  renderAt("/gioi-thieu", <AboutPage />);
+  for (const lang of ["en", "vi"] as const) {
+    act(() => setLang(lang));
+    const { title, items, lead, note } = educationChallenges(lang);
+    const section = within(screen.getByRole("region", { name: title }));
+    expect(section.getByText(lead)).toBeVisible();
+    expect(section.getByText(note)).toBeVisible();
+    expect(section.getAllByRole("link").map(link => link.getAttribute("href"))).toEqual(items.map(item => item.href));
+    expect(screen.getAllByRole("region", { name: title })).toHaveLength(1);
+  }
+});
+
+function EducationDestinations() {
+  const path = routePath(useRoute().path);
+  if (path.startsWith("/nang-luc/")) return <NangLucPage path={path} />;
+  if (path === "/lam-lai") return <RetryPage />;
+  if (path === "/so-loi") return <MissPage />;
+  return <AboutPage />;
+}
+
+test.each(["vi", "en"] as const)("new education examples open usable activities (%s)", lang => {
+  setLang("vi");
+  const prefix = lang === "en" ? "/en" : "";
+  const { title, items } = educationChallenges(lang);
+  for (const [index, target] of [
+    [3, lang === "en" ? /Four equal sides/ : /Bốn cạnh bằng nhau/],
+    [4, lang === "en" ? /Retry past exercises/ : /Làm lại bài đã làm/],
+    [5, lang === "en" ? /Questions still wrong/ : /Những câu còn sai/],
+  ] as const) {
+    const view = renderAt(prefix + "/gioi-thieu", <EducationDestinations />);
+    const item = items[index]!;
+    const section = within(screen.getByRole("region", { name: title }));
+    fireEvent.click(section.getByRole("link", { name: new RegExp(item.action, "i") }));
+    expect(window.location.pathname + window.location.search).toBe(item.href);
+    expect(screen.getAllByText(target).length).toBeGreaterThan(0);
+    view.unmount();
+  }
+});
+
+test.each(["vi", "en"] as const)("all seven practice tasks reveal hints and answers independently (%s)", lang => {
+  setLang(lang);
+  renderAt(lang === "en" ? "/en/gioi-thieu" : "/gioi-thieu", <AboutPage />);
+  const { title, items, practice, hintLabel, answerLabel } = educationChallenges(lang);
+  const rows = within(screen.getByRole("region", { name: title })).getAllByRole("article");
+  expect(new Set(items.map(item => item.question)).size).toBe(7);
+  for (const [index, item] of items.entries()) {
+    const row = within(rows[index]!);
+    expect(row.getByText(item.question)).not.toBeVisible();
+    fireEvent.click(row.getByText(practice));
+    expect(row.getByText(item.question)).toBeVisible();
+    expect(row.getByText(item.hint)).not.toBeVisible();
+    fireEvent.click(row.getByText(hintLabel));
+    expect(row.getByText(item.hint)).toBeVisible();
+    expect(row.getByText(item.answer)).not.toBeVisible();
+    fireEvent.click(row.getByText(answerLabel));
+    expect(row.getByText(item.answer)).toBeVisible();
+    fireEvent.click(row.getByText(practice));
+    expect(row.getByText(item.answer)).not.toBeVisible();
+  }
+});
+
+test.each(["vi", "en"] as const)("practice marks each task once and lets learners correct mistakes (%s)", lang => {
+  setLang(lang);
+  renderAt(lang === "en" ? "/en/gioi-thieu" : "/gioi-thieu", <AboutPage />);
+  const { title, items, practice, right, wrong } = educationChallenges(lang);
+  const section = within(screen.getByRole("region", { name: title }));
+  const score = section.getByText(/0\/7/);
+  const answers = lang === "vi"
+    ? ["4 m", "22 °C → 28 °C", "Thấp hơn 1/12 m", "1 × 5 và 2 × 4", "Thứ Ba và thứ Sáu", "x < −4", "Số câu tăng, tỉ lệ giảm"]
+    : ["4 m", "22 °C → 28 °C", "1/12 m lower", "1 × 5 and 2 × 4", "Tuesday and Friday", "x < −4", "The count rises and the rate falls"];
+  const rows = section.getAllByRole("article");
+  for (const [i, article] of rows.entries()) {
+    const row = within(article);
+    fireEvent.click(row.getByText(practice));
+    const check = row.getByRole("button");
+    expect(check).toBeDisabled();
+    const radios = row.getAllByRole("radio");
+    expect(radios).toHaveLength(3);
+    const correct = row.getByRole("radio", { name: answers[i]! });
+    for (const [j, radio] of radios.entries()) {
+      if (radio === correct) continue;
+      fireEvent.click(radio);
+      fireEvent.click(check);
+      expect(row.getByRole("status")).toHaveTextContent(wrong + " " + items[i]!.choices[j]![1]);
+      expect(score).toHaveTextContent(i + "/7");
+    }
+    fireEvent.click(correct);
+    expect(row.getByRole("status")).toBeEmptyDOMElement();
+    fireEvent.click(check);
+    expect(row.getByRole("status")).toHaveTextContent(right);
+    expect(check).toBeDisabled();
+    expect(score).toHaveTextContent((i + 1) + "/7");
+    expect(row.getByText(items[i]!.answer)).not.toBeVisible();
+  }
+  fireEvent.click(within(rows[0]!).getByRole("radio", { name: "13 m" }));
+  expect(score).toHaveTextContent("6/7");
+  if (lang === "vi") {
+    act(() => setLang("en"));
+    expect(screen.getByText(/Correct this session/)).toHaveTextContent("0/7");
+  }
 });

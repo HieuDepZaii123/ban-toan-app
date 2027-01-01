@@ -19,6 +19,7 @@ import { ABOUT_FAQ } from "../src/content/about/aboutFaq.ts";
 import { ABOUT_APPLICATIONS } from "../src/content/about/aboutApplications.ts";
 import { ABOUT_DIFFERENCES } from "../src/content/about/aboutDifferences.ts";
 import { ABOUT_STORY } from "../src/content/about/aboutStory.ts";
+import { educationChallenges } from "../src/content/about/educationChallenges.ts";
 import { STORY_PREVIEW } from "../src/home/storyPreview.ts";
 import { englishHref, isEnglishPath, routePath } from "../src/lib/langPath.ts";
 
@@ -178,6 +179,23 @@ function howToData(name: string, steps: string[], text: string): Record<string, 
   };
 }
 
+function educationSection(lang: "vi" | "en"): string {
+  const { title, lead, note, items, practice, hintLabel, answerLabel, right, wrong } = educationChallenges(lang);
+  const rows = items.map((item, index) =>
+    `<article><div><h3>${escapeHtml(item.title)}</h3>${paragraph(item.problem)}</div><div>${paragraph(item.solution)}<a href="${escapeHtml(item.href)}">${escapeHtml(item.action)} <span aria-hidden="true">→</span></a>
+      <details class="education-practice"><summary>${escapeHtml(practice)}</summary>${paragraph(item.question)}
+        <fieldset><legend>${lang === "vi" ? "Chọn đáp án để tự kiểm tra" : "Choose an answer to check it"}</legend>
+          ${item.choices.map(([label, feedback], choice) =>
+            `<details name="practice-${index}"><summary>${escapeHtml(label)}</summary><div><strong>${escapeHtml(choice === item.correct ? right : wrong)}</strong> ${escapeHtml(feedback)}</div></details>`
+          ).join("")}
+        </fieldset>
+        <details><summary>${escapeHtml(hintLabel)}</summary>${paragraph(item.hint)}</details>
+        <details><summary>${escapeHtml(answerLabel)}</summary>${paragraph(item.answer)}</details>
+      </details></div></article>`,
+  ).join("");
+  return `<section class="education" aria-labelledby="van-de-giao-duc"><h2 id="van-de-giao-duc">${escapeHtml(title)}</h2><p class="education-lead">${escapeHtml(lead)}</p>${rows}<p class="education-note">${escapeHtml(note)}</p></section>`;
+}
+
 function storyPreview(lang: "vi" | "en"): string {
   const story = STORY_PREVIEW[lang];
   const href = escapeHtml(story.href);
@@ -217,7 +235,7 @@ addPage({
   path: "/",
   title: homeTitle,
   description: homeDescription,
-  body: `<article><h1>Học toán lớp 1–12 cùng Bàn Toán</h1>${paragraph(homeDescription)}<h2>Kiến thức theo lớp</h2>${linkList(GRADES.map((grade) => ({ href: `/kien-thuc/${grade}`, label: `Toán lớp ${grade}` })))}<h2>Chuyên đề THPT</h2>${linkList(topics.filter((topic) => topic.status === "ready").map((topic) => ({ href: `/t/${topic.id}`, label: topic.title })))}${storyPreview("vi")}</article>`,
+  body: `<article><h1>Học toán lớp 1–12 cùng Bàn Toán</h1>${paragraph(homeDescription)}<h2>Kiến thức theo lớp</h2>${linkList(GRADES.map((grade) => ({ href: `/kien-thuc/${grade}`, label: `Toán lớp ${grade}` })))}<h2>Chuyên đề THPT</h2>${linkList(topics.filter((topic) => topic.status === "ready").map((topic) => ({ href: `/t/${topic.id}`, label: topic.title })))}${educationSection("vi")}${storyPreview("vi")}</article>`,
   structuredData: [{
     "@context": "https://schema.org",
     "@type": "EducationalOrganization",
@@ -504,6 +522,26 @@ for (const page of spaPages) {
   });
 }
 
+// Direct visits from the bilingual education examples must load the interactive
+// tools in their own edition, including after refreshing a shared URL.
+const englishEducationTools = [
+  { path: "/en/vi-sao", title: "Why formulas are true", description: "Derive familiar mathematics formulas step by step, including Pythagoras’ theorem." },
+  { path: "/en/ban-do-kien-thuc", title: "Knowledge map", description: "Explore prerequisites for mathematics skills in grades 1–12 and find topics to review." },
+  { path: "/en/lam-lai", title: "Retry past exercises", description: "Review recorded exercises, retry mistakes and practise again after a break." },
+  { path: "/en/so-loi", title: "Questions still wrong", description: "Review missed mixed-drill questions, possible causes and related lessons." },
+  { path: "/en/phu-huynh", title: "Parents", description: "Explore parent mode and see the weekly learning report on your child’s device." },
+];
+for (const page of englishEducationTools) {
+  addPage({
+    interactive: true,
+    path: page.path,
+    title: page.title + " · Bàn Toán",
+    description: page.description,
+    body: `<article>${breadcrumb(page.path, page.title, true)}<h1>${escapeHtml(page.title)}</h1>${paragraph(page.description)}<p><a href="/en">Bàn Toán home</a></p></article>`,
+    structuredData: [learningResource(page.title, page.path, page.description, "Study guide", "en"), breadcrumbData(page.path, page.title)],
+  });
+}
+
 for (const english of [false, true]) {
   const path = english ? "/en/phan-tich-thpt" : "/phan-tich-thpt";
   const title = english ? "15 high-school topics decoded" : "Giải mã 15 chuyên đề THPT";
@@ -526,7 +564,7 @@ addPage({
   path: aboutPath,
   title: "Giới thiệu Bàn Toán · Bàn Toán",
   description: ABOUT_STORY.vi.lead,
-  body: `<article>${breadcrumb(aboutPath, "Giới thiệu")}<h1>Giới thiệu Bàn Toán</h1>${paragraph(ABOUT_STORY.vi.lead)}${aboutStory("vi")}${aboutApplications("vi")}${aboutDifferences("vi")}<section><h2>Câu hỏi thường gặp</h2>${ABOUT_FAQ.map((item) => `<h3>${escapeHtml(plainText(item.q))}</h3>${paragraph(item.a)}`).join("")}</section>${linkList([
+  body: `<article>${breadcrumb(aboutPath, "Giới thiệu")}<h1>Giới thiệu Bàn Toán</h1>${paragraph(ABOUT_STORY.vi.lead)}${educationSection("vi")}${aboutStory("vi")}${aboutApplications("vi")}${aboutDifferences("vi")}<section><h2>Câu hỏi thường gặp</h2>${ABOUT_FAQ.map((item) => `<h3>${escapeHtml(plainText(item.q))}</h3>${paragraph(item.a)}`).join("")}</section>${linkList([
     { href: "/kien-thuc", label: "Kiến thức lớp 1–12" },
     { href: "/phuong-phap", label: "Phương pháp giải" },
     { href: "/so-cong-thuc", label: "Sổ công thức" },
@@ -540,7 +578,7 @@ addPage({
   path: englishAbout,
   title: "About Bàn Toán · Bàn Toán",
   description: ABOUT_STORY.en.lead,
-  body: `<article>${breadcrumb(englishAbout, "About", true)}<h1>About Bàn Toán</h1>${paragraph(ABOUT_STORY.en.lead)}${aboutStory("en")}${aboutApplications("en")}${aboutDifferences("en")}<section><h2>Frequently asked questions</h2>${ABOUT_FAQ.map((item) => `<h3>${escapeHtml(item.qEn)}</h3>${paragraph(item.aEn)}`).join("")}</section>${linkList([
+  body: `<article>${breadcrumb(englishAbout, "About", true)}<h1>About Bàn Toán</h1>${paragraph(ABOUT_STORY.en.lead)}${educationSection("en")}${aboutStory("en")}${aboutApplications("en")}${aboutDifferences("en")}<section><h2>Frequently asked questions</h2>${ABOUT_FAQ.map((item) => `<h3>${escapeHtml(item.qEn)}</h3>${paragraph(item.aEn)}`).join("")}</section>${linkList([
     { href: "/en/kien-thuc", label: "Mathematics by grade" },
     { href: "/en/phuong-phap", label: "Solving methods" },
     { href: aboutPath, label: "Tiếng Việt" },
@@ -680,7 +718,7 @@ addPage({
   path: englishRoot,
   title: "Bàn Toán — Math grades 1–12, topics and step-by-step solutions",
   description: "Learn to think, analyse and solve problems with maths. Lessons for grades 1–12 with worked examples, interactive figures, practice and step-by-step solutions.",
-  body: `<article><h1>Learn math with Bàn Toán</h1>${enParagraph("Bàn Toán is a living desk for mathematics from grade 1 to grade 12: read a lesson, move the figures, practise, and read step-by-step solutions on the same page.")}<h2>Mathematics by grade</h2>${linkList(GRADES.map((grade) => ({ href: `${englishGradeIndex}/${grade}`, label: `Grade ${grade}` })))}<h2>Upper-secondary topics</h2>${linkList(topics.filter((topic) => topic.status === "ready").map((topic) => ({ href: `/en/t/${topic.id}`, label: topic.titleEn })))}<h2>Applications</h2><p><a href="/en/khoa-hoc">Applied mathematics in science</a></p><h2>Solving methods</h2><p><a href="${englishMethods}">Solving methods in English</a></p>${storyPreview("en")}</article>`,
+  body: `<article><h1>Learn math with Bàn Toán</h1>${enParagraph("Bàn Toán is a living desk for mathematics from grade 1 to grade 12: read a lesson, move the figures, practise, and read step-by-step solutions on the same page.")}<h2>Mathematics by grade</h2>${linkList(GRADES.map((grade) => ({ href: `${englishGradeIndex}/${grade}`, label: `Grade ${grade}` })))}<h2>Upper-secondary topics</h2>${linkList(topics.filter((topic) => topic.status === "ready").map((topic) => ({ href: `/en/t/${topic.id}`, label: topic.titleEn })))}<h2>Applications</h2><p><a href="/en/khoa-hoc">Applied mathematics in science</a></p><h2>Solving methods</h2><p><a href="${englishMethods}">Solving methods in English</a></p>${educationSection("en")}${storyPreview("en")}</article>`,
   structuredData: [{
     "@context": "https://schema.org",
     "@type": "EducationalOrganization",

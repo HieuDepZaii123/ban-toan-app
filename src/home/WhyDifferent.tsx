@@ -1,6 +1,7 @@
 import { A } from "../lib/route.tsx";
 import { t } from "../lib/text.ts";
 import { useLang } from "../ui/useLang.ts";
+import { EducationChallenges } from "../ui/EducationChallenges.tsx";
 import { STORY_PREVIEW } from "./storyPreview.ts";
 
 /**
@@ -31,8 +32,8 @@ const REASONS: { id: string; noVi: string; noEn: string; yesVi: string; yesEn: s
     id: "so-moi",
     noVi: "Không học vẹt đáp án,", noEn: "Don't memorise answers.",
     yesVi: "hãy hiểu vì sao nó đúng.", yesEn: "Know why they are right.",
-    bodyVi: "Mỗi lần làm lại là một bộ số mới và đáp án đúng đổi chỗ, nên không thể nhớ đáp án. Các lựa chọn sai là những lỗi hay gặp. Câu Đúng / Sai / Chưa đủ / Không liên quan tập cho em xem đề đã cho đủ dữ kiện chưa, và mệnh đề có dùng dữ kiện của đề hay không.",
-    bodyEn: "Each try has new numbers and the right answer moves, so you cannot just remember it. The wrong choices are common mistakes. True / False / Not enough / Unrelated questions train you to check whether you have enough information, and whether a statement uses the problem's data at all.",
+    bodyVi: "Nhiều bài luyện có bộ số mới và thứ tự đáp án thay đổi, để em tập vận dụng cách giải. Các lựa chọn sai là những lỗi hay gặp. Câu Đúng / Sai / Chưa đủ / Không liên quan tập cho em xem đề đã cho đủ dữ kiện chưa, và mệnh đề có dùng dữ kiện của đề hay không.",
+    bodyEn: "Many practice exercises vary the numbers and shuffle answers, encouraging you to apply the method. The wrong choices are common mistakes. True / False / Not enough / Unrelated questions train you to check whether you have enough information, and whether a statement uses the problem's data at all.",
   },
   {
     // scripts/*: SymPy oracles run in CI on every change
@@ -55,30 +56,8 @@ const REASONS: { id: string; noVi: string; noEn: string; yesVi: string; yesEn: s
     id: "tro-ly",
     noVi: "Không chép lời giải,", noEn: "Don't copy a solution.",
     yesVi: "hãy tự tìm chỗ mình sai.", yesEn: "Find where you went wrong.",
-    bodyVi: "Trợ lý chỉ trả lời câu hỏi về toán. Bản miễn phí gợi ý từng bước; lời giải đầy đủ có trong Plus. Máy tự tính trước các con số chính, như nghiệm của phương trình, để AI không tính nhầm. Gửi bài làm, máy chấm chỉ ra bước sai đầu tiên.",
-    bodyEn: "The tutor only answers maths questions. The free version gives hints step by step; full solutions come with Plus. The computer works out key numbers first, such as the roots of an equation, so the AI does not get them wrong. Send your working and the marker points to the first wrong step.",
-  },
-];
-
-/** Thực trạng: the problems Bàn Toán was made to address, in the founder's words. */
-const PROBLEMS: { id: string; vi: string; en: string; bodyVi: string; bodyEn: string }[] = [
-  {
-    id: "hoc-sinh",
-    vi: "Học sinh:", en: "Students:",
-    bodyVi: "chỉ học để thi, thi xong rồi quên, không áp dụng được vào đời sống.",
-    bodyEn: "learn only for the exam, forget it afterwards, and cannot use it in everyday life.",
-  },
-  {
-    id: "giao-vien",
-    vi: "Giáo viên:", en: "Teachers:",
-    bodyVi: "nhiều nội dung và cách dạy đã lỗi thời, chưa theo kịp công nghệ.",
-    bodyEn: "much of what is taught, and how, is out of date and has not kept up with technology.",
-  },
-  {
-    id: "phu-huynh",
-    vi: "Phụ huynh:", en: "Parents:",
-    bodyVi: "chi nhiều tiền cho việc học của con nhưng không hiệu quả.",
-    bodyEn: "spend a lot on their children's learning without much effect.",
+    bodyVi: "Trợ lý chỉ trả lời câu hỏi về toán. Bản miễn phí gợi ý từng bước; lời giải đầy đủ có trong Plus. Máy tự tính trước các con số chính, như nghiệm của phương trình, để hỗ trợ kiểm tra kết quả. AI vẫn có thể nhầm. Gửi bài làm, máy chấm chỉ ra bước sai đầu tiên.",
+    bodyEn: "The tutor only answers maths questions. The free version gives hints step by step; full solutions come with Plus. The computer works out key numbers first, such as the roots of an equation, to help check the results. AI can still make mistakes. Send your working and the marker points to the first wrong step.",
   },
 ];
 
@@ -123,8 +102,8 @@ const BENEFITS: { id: string; vi: string; en: string; aimVi: string; aimEn: stri
   {
     id: "giao-vien",
     vi: "Giáo viên", en: "Teachers",
-    aimVi: "Dạy với công cụ hiện đại mà không mất thêm thời gian chuẩn bị.",
-    aimEn: "Teach with modern tools without spending more time preparing.",
+    aimVi: "Có thêm công cụ minh họa và tài liệu để hỗ trợ chuẩn bị bài.",
+    aimEn: "Use interactive tools and materials to support lesson preparation.",
     items: [
       // src/labs/*, /xuong-hinh
       {
@@ -179,22 +158,13 @@ export function WhyDifferent() {
   const story = STORY_PREVIEW[lang];
   return (
     <section id="vi-sao" className="stream why" aria-labelledby="why-title">
+      <EducationChallenges />
       <div className="why-story">
         <h2 id="why-story-title">{story.title}</h2>
         <p>{story.text}</p>
         <p><strong>{story.motto}</strong></p>
         <p><A href={story.href}>{story.link}</A></p>
-        <h3>{t(lang, "Thực trạng học toán hiện nay", "How maths is learned today")}</h3>
-        <ul className="why-problems">
-          {PROBLEMS.map((item) => (
-            <li key={item.id}>
-              <strong>{t(lang, item.vi, item.en)}</strong> {t(lang, item.bodyVi, item.bodyEn)}
-            </li>
-          ))}
-        </ul>
-        <p>{t(lang, "Bàn Toán được làm ra để sửa những vấn đề này.", "Bàn Toán is built to fix these problems.")}</p>
         <h3>{t(lang, "Lợi ích cho từng người", "What each person gets")}</h3>
-        <p>{t(lang, "Mỗi thẻ dưới đây trả lời một vấn đề ở trên.", "Each card below answers one of the problems above.")}</p>
         <div className="why-grid">
           {BENEFITS.map((group) => (
             <article key={group.id} className="why-card" aria-labelledby={`benefit-${group.id}`}>
