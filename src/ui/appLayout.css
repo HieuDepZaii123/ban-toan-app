@@ -44,6 +44,10 @@
   .bar:has(> .section-pages) .bar-actions {gap:3px}
   .bar:has(> .section-pages) .prefs .head-btn {font-size:.79rem;padding-inline:5px}
 }
+/* Keep the full brand name and touch targets when a scrollbar narrows the header. */
+@media screen and (max-width:340px) {
+  .bar:has(> .area-nav) > .brand .bt-logo { display:none }
+}
 @media screen and (max-height:520px) {
   .bar:has(> .section-pages) {position:relative}
 }
