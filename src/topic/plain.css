@@ -92,3 +92,14 @@
 .plain-part p {
   overflow-x: auto;
 }
+
+/* After a pick, the right answer and a wrong pick must not look alike. */
+.plain-check .hook-options button.is-wrong {
+  border-color: var(--clay);
+  background: var(--clay-soft);
+}
+
+.plain-mark {
+  font-weight: 600;
+  white-space: nowrap;
+}

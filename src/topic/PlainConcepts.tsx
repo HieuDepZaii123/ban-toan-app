@@ -110,10 +110,12 @@ function PlainBody({ concept, pick }: { concept: PlainConcept; pick: (text: Pair
               type="button"
               aria-pressed={guess === i}
               disabled={guess !== null}
-              className={guess !== null && i === check.answer ? "is-answer" : undefined}
+              className={guess === null ? undefined : i === check.answer ? "is-answer" : guess === i ? "is-wrong" : undefined}
               onClick={() => setGuess(i)}
             >
               <MathText text={pick(option)} />
+              {guess !== null && i === check.answer ? <span className="plain-mark"> ✓ {t(lang, "Đáp án đúng", "Right answer")}</span> : null}
+              {guess === i && i !== check.answer ? <span className="plain-mark"> ✗ {t(lang, "Bạn chọn", "Your pick")}</span> : null}
             </button>
           ))}
         </div>
