@@ -1,0 +1,94 @@
+/* Hiểu dễ: thẻ khái niệm ở đầu bài học, cùng màu giấy với câu đoán nhanh. */
+.plain-card {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--ok);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 0 0 18px;
+}
+
+.plain-card h3 {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+}
+
+.plain-lead {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin: 0 0 10px;
+}
+
+.plain-pick {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 12px;
+}
+
+.read-switch.plain-pick button {
+  text-align: left;
+  border-radius: 10px;
+  padding: 8px 12px;
+  line-height: 1.35;
+}
+
+.plain-body h4 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.plain-part {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 12px;
+}
+
+.plain-part > b {
+  color: var(--accent);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.plain-part p,
+.plain-part ol {
+  margin: 0;
+}
+
+.plain-part ol {
+  padding-left: 1.3em;
+  display: grid;
+  gap: 4px;
+}
+
+.plain-life {
+  background: var(--accent-soft);
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+.plain-answer,
+.plain-verdict {
+  font-weight: 600;
+}
+
+.plain-btn {
+  justify-self: start;
+  min-height: 44px;
+  padding: 6px 14px;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.plain-btn:hover {
+  border-color: var(--accent);
+}
+
+/* A long formula scrolls inside its own line instead of widening the page on a phone. */
+.plain-part p {
+  overflow-x: auto;
+}

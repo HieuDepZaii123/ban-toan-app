@@ -24,6 +24,7 @@ import { NangCaoHoc } from "./NangCaoHoc.tsx";
 import { DailyGoal } from "./DailyGoal.tsx";
 import { FocusBar } from "./FocusBar.tsx";
 import { KnowledgeRead } from "./KnowledgeRead.tsx";
+import { PlainConcepts } from "./PlainConcepts.tsx";
 import { LectureVideos } from "./LectureVideos.tsx";
 import { SangTao } from "./SangTao.tsx";
 import { TheoremReasoningList } from "./TheoremReasoning.tsx";
@@ -235,6 +236,7 @@ export function TopicDesk({ id }: { id: string }) {
             <HookQuestion key={`hook-${topic.id}`} topicId={topic.id} />
             <Motion id={topic.id} variant="stage" label={captionFor(topic.id, lang === "en")} />
             <div className="concept">
+              <PlainConcepts key={`plain-${topic.id}`} topicId={topic.id} />
               {!ready ? (
                 <p className="loading">{t(lang, "Đang mở tờ…", "Opening this sheet…")}</p>
               ) : lesson ? (
