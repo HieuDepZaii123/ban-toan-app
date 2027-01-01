@@ -472,6 +472,7 @@ const spaPages: Array<{ path: string; title: string; description: string; noinde
   { path: "/vi-sao", title: "Vì sao công thức đúng · Bàn Toán", description: "Tự dựng lại 16 công thức Toán hay dùng từng bước: hằng đẳng thức, nghiệm bậc hai, Viète, Pythagore, định lý cosin, cấp số, tổ hợp, đạo hàm, logarit và xác suất có điều kiện." },
   { path: "/khong-may-tinh", title: "Vòng không máy tính · Bàn Toán", description: "Mười câu tính nhẩm bằng một ý hay, đoán cỡ đáp số trước khi tính và tập nhận ra khi máy tính hiện một con số vô lý." },
   { path: "/to-mo", title: "Góc tò mò · Bàn Toán", description: "Mỗi ngày một câu đố toán nhỏ và những kết quả bất ngờ như trùng ngày sinh, gấp giấy tới Mặt Trăng, đổi cửa hay giữ cửa: đoán trước rồi tự kéo để kiểm tra." },
+  { path: "/quoc-te", title: "Toán theo chương trình các nước · Bàn Toán", description: "Bài học và bài tập toán theo chương trình phổ thông chính thức của Pháp, Nhật, Mỹ, Anh và Úc, viết bằng tiếng Pháp, tiếng Nhật và tiếng Anh, có ví dụ giải sẵn và chấm ngay." },
   { path: "/luyen", title: "Luyện tập Toán · Bàn Toán", description: "Bài tập thể hình theo từng chuyên đề, tự động chấm điểm và giải thích lỗi." },
   { path: "/hom-nay", title: "Hôm nay · Bàn Toán", description: "Vòng học hằng ngày khoảng 20 phút: một bài gợi ý, vài câu tự làm, ôn lại chỗ sai và đếm ngược đến kỳ thi." },
   { path: "/bam-lop", title: "Bám lớp · Bàn Toán", description: "Tự học theo đúng chương đang học trên lớp, lớp 1–12: các buổi tự học, kiểm tra 15 phút, ôn giữa kỳ và cuối kỳ chấm ngay trên thang 10, miễn phí." },
