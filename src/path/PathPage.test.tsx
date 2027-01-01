@@ -1,4 +1,4 @@
-import { screen } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, test } from "vitest";
 import { setLang } from "../lib/store.ts";
@@ -63,7 +63,7 @@ describe("lộ trình riêng", () => {
     await user.click(await screen.findByRole("button", { name: "Skip, show the path now" }));
     await user.click(screen.getByRole("button", { name: "Start" }));
     for (let i = 0; i < 5; i += 1) {
-      await user.click(screen.getAllByRole("button", { name: /^[A-D]/ })[0]!);
+      await user.click(within(screen.getByRole("group", { name: "Choices" })).getAllByRole("button")[0]!);
       await user.click(screen.getByRole("button", { name: i < 4 ? "Next question" : "See the result" }));
     }
     expect(screen.getByText(/Your path has been re-planned from this/)).toBeInTheDocument();
