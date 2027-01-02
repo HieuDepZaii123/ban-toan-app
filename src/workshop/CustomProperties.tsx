@@ -1,3 +1,6 @@
+import {CircleSteps} from "./CircleSteps.tsx";
+import {TransformSteps} from "./TransformSteps.tsx";
+import {BoardSteps} from "./BoardSteps.tsx";
 import { useState } from "react";
 import type { Pt } from "./plane.ts";
 import type { NamedPoint } from "./planeDraft.ts";
@@ -6,6 +9,9 @@ import { distance } from "./planarMeasures.ts";
 import { useLang } from "../ui/useLang.ts";
 import { customProperties, type SymmetryAxis } from "./customProperties.ts";
 import "./customProperties.css";
+import {TriangleProof} from "./TriangleProof.tsx";
+import {CircleProof,MidpointProof} from "./MoreProofs.tsx";
+import {PolygonProof} from "./VisualProof.tsx";
 
 function angleWedge(center: Pt, prev: Pt, next: Pt, interior: number): string | null {
   if (!Number.isFinite(interior) || interior <= 0 || interior >= 360) return null;
@@ -69,13 +75,15 @@ export function CircleProperties({points,circles,scale}:{points:NamedPoint[];cir
       {groups.map((label,i)=><div key={label}><b>{label}</b> · {buckets[i]!.join(", ")||"∅"}</div>)}
       <small>{t("So sánh khoảng cách đến tâm với bán kính theo tọa độ hiện tại.",
         "Point locations compare the current distance from the center with the radius.")}</small>
+    <CircleSteps key={key(current)} radius={r} center={center.name} vi={vi}/>
+    <CircleProof r={r} vi={vi}/>
     </>:<p>{t("Tâm và điểm trên đường tròn trùng nhau. Kéo hai điểm ra xa nhau.",
       "The center and rim point coincide. Drag them apart.")}</p>}
   </section>;
 }
 
 type Region={vertices:NamedPoint[];names:string[]};
-export function CustomProperties({regions,path,scale}:{regions:Region[];path:NamedPoint[];scale:number}) {
+export function CustomProperties({regions,path,scale,insert}:{insert?:((image:Pt[])=>void)|undefined;regions:Region[];path:NamedPoint[];scale:number}) {
   const vi=useLang()==="vi";
   const t=(vn:string,en:string)=>vi?vn:en;
   const [selection,select]=useState("");
@@ -191,5 +199,10 @@ export function CustomProperties({regions,path,scale}:{regions:Region[];path:Nam
           "Based on current coordinates, not a proof. Drag a vertex to check again.")}</small>
       </div>
     </div>}
+    {facts&&<TransformSteps key={"map"+JSON.stringify(names)} points={pts} scale={scale} vi={vi} insert={insert}/>}
+    {facts&&<BoardSteps key={JSON.stringify(names)} points={pts} scale={scale} vi={vi}/>}
+    {facts&&n===3&&<TriangleProof points={pts} vi={vi} scale={scale}/>}
+    {facts&&n===4&&<MidpointProof points={pts} vi={vi}/>}
+    {facts&&<PolygonProof key={JSON.stringify(names)} points={pts} vi={vi} scale={scale}/>}
   </section>;
 }
