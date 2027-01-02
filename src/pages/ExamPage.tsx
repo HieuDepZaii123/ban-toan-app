@@ -102,7 +102,7 @@ export function ExamPage() {
     save(next);
   };
   useEffect(() => {
-    document.title = t(lang, "Đề thi thử THPT 2025 · Bàn Toán", "2025 THPT mock exam · Bàn Toán");
+    document.title = t(lang, "Đề thi thử THPT · Bàn Toán", "THPT mock exam · Bàn Toán");
   }, [lang]);
 
   // Seed of the paper laid out for printing, Plus only; null when the page shows the online paper.
@@ -167,7 +167,7 @@ export function ExamPage() {
   return (
     <PageFrame
       kicker={t(lang, "Plus · Luyện THPT", "Plus · THPT practice")}
-      title={t(lang, "Đề thi thử THPT 2025", "2025 THPT mock exam")}
+      title={t(lang, "Đề thi thử THPT", "THPT mock exam")}
       lead={t(
         lang,
         "Cấu trúc như đề thật: 12 câu trắc nghiệm, 4 câu Đúng/Sai, 6 câu trả lời ngắn, 90 phút, chấm theo thang 10 điểm của Bộ. Mỗi lần bắt đầu là một đề mới.",
@@ -459,7 +459,7 @@ function SittingView({ sitting, onChange, onFinish, onStart }: { sitting: Sittin
   }
 
   return (
-    <PageFrame kicker={t(lang, "Đề thi thử THPT 2025", "2025 THPT mock exam")} title={t(lang, "Đang làm bài", "Paper in progress")}>
+    <PageFrame kicker={t(lang, "Đề thi thử THPT", "THPT mock exam")} title={t(lang, "Đang làm bài", "Paper in progress")}>
       <div className="exam-bar" role="timer" aria-live="off">
         <span>{t(lang, "Còn", "Left")} <b>{clock(left)}</b></span>
         <span>{t(lang, `Đã làm ${done}/${total}`, `Answered ${done}/${total}`)}</span>

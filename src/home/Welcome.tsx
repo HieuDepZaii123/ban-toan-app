@@ -66,68 +66,69 @@ export function Welcome({ start, searching = false }: { start?: ReactNode; searc
           </article>
         ))}
       </div>
-      <div className="lead home-benefits">
-        {t(lang, "Học ở đây, bạn được gì?", "Learn what's in it for you?")}
+      <section className="home-benefits" aria-labelledby="home-benefits-title">
+        <h2 id="home-benefits-title">{t(lang, "Học ở đây, bạn được gì?", "What you get here")}</h2>
         <ul className="benefits-list">
           <li>
-            {t(lang, "Tự kiểm tra xem mình đã hiểu cách giải chưa.", "Check if you understand how to solve it after finishing.")}
+            <strong>{t(lang, "Tự kiểm tra xem mình đã hiểu cách giải chưa.", "Check if you understand how to solve it after finishing.")}</strong>{" "}
             {t(lang, "Sau khi giải một bài, mở công cụ soạn câu hỏi, đổi số liệu rồi giải thích bước nào vẫn dùng được và vì sao.", "After solving a question, open the question composer, change the data and explain which steps still work and why.")}
           </li>
           <li>
-            {t(lang, "Biết đặt câu hỏi trước khi quyết định.", "Know what to ask before deciding.")}
+            <strong>{t(lang, "Biết đặt câu hỏi trước khi quyết định.", "Know what to ask before deciding.")}</strong>{" "}
             {t(lang, "Trong bài Tài chính, so sánh hai khoản đầu tư có cùng độ biến động nhưng khác khả năng mất vốn. Từ đó, chọn đại lượng phù hợp với điều mình muốn biết.", "In the Finance topic, compare two investment options with the same volatility but different loss risk. Then choose the quantity that matches what you want to know.")}
           </li>
           <li>
-            {t(lang, "Biết nên ôn gì trong buổi tới.", "Know what to review in the next session.")}
+            <strong>{t(lang, "Biết nên ôn gì trong buổi tới.", "Know what to review in the next session.")}</strong>{" "}
             {t(lang, "Mở báo cáo cá nhân ngay trong mục, chọn một dạng bài còn vướng rồi thử giải một câu cùng dạng trước khi xem gợi ý.", "Open your personal report in the section, pick a problematic question type and try solving one before viewing the hint.")}
           </li>
         </ul>
-      </div>
-      <details className="home-plan"><summary>{t(lang,"Miễn phí và Plus","Free and Plus")}</summary>
-      <p className="lead home-premium">
-        {t(
-          lang,
-          "Bài học và luyện tập miễn phí. Đề thi thử đầu tiên cũng miễn phí. Gói Plus mở thêm: làm đề không giới hạn, tự nhắc ôn câu sai và trợ lý có lời giải đầy đủ.",
-          "Lessons and practice are free. The first mock exam is free too. Plus adds unlimited papers, reminders to review what you missed and full solutions from the tutor.",
-        )}{" "}
-        <A href="/nang-cap">{t(lang, "Xem Plus", "See Plus")}</A>
-      </p>
-      </details>
-      <div className="lead home-packages">
-        {t(lang, "Miễn phí | Plus | Pro | Premium | Teacher", "Free | Plus | Pro | Premium | Teacher")}
+      </section>
+      {/* The plans sit inside the fold: opening "Miễn phí và các gói" shows the short note and the table together. */}
+      <details className="home-plan">
+        <summary>{t(lang, "Miễn phí và các gói", "Free and the plans")}</summary>
+        <p className="home-premium">
+          {t(
+            lang,
+            "Bài học và luyện tập miễn phí. Đề thi thử đầu tiên cũng miễn phí. Các gói trả phí mở thêm đề không giới hạn, lịch ôn câu sai và trợ lý có lời giải đầy đủ.",
+            "Lessons and practice are free. The first mock exam is free too. The paid plans add unlimited papers, a review schedule for what you missed and full solutions from the tutor.",
+          )}{" "}
+          <A href="/nang-cap">{t(lang, "Xem các gói", "See the plans")}</A>
+        </p>
+        <div className="home-packages">
         <table>
           <thead>
             <tr>
-              <th>{t(lang, "Gói", "Package")}</th>
-              <th>{t(lang, "Bạn có thể làm gì?", "What can you do?")}</th>
+              <th scope="col">{t(lang, "Gói", "Package")}</th>
+              <th scope="col">{t(lang, "Bạn có thể làm gì?", "What can you do?")}</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>{t(lang, "Miễn phí", "Free")}</td>
+              <th scope="row">{t(lang, "Miễn phí", "Free")}</th>
               <td>{t(lang, "Học bài, luyện tập và làm đề thi thử đầu tiên để biết phần nào cần ôn.", "Learn lessons, practice and take the first mock exam to know what needs reviewing.")}</td>
             </tr>
             <tr>
-              <td>{t(lang, "Plus", "Plus")}</td>
+              <th scope="row">{t(lang, "Plus", "Plus")}</th>
               <td>{t(lang, "Làm đề thi thử không giới hạn và ôn lại câu sai theo lịch.", "Unlimited mock exams and review missed questions on a schedule.")}</td>
             </tr>
             <tr>
-              <td>{t(lang, "Pro", "Pro")}</td>
+              <th scope="row">{t(lang, "Pro", "Pro")}</th>
               <td>{t(lang, "Có quyền lợi Plus và lộ trình ôn đến ngày thi. Mỗi ngày được hỏi gia sư 60 câu và gửi chấm bài 60 lượt.", "Plus features and a daily review roadmap to exam day. 60 tutor questions and 60 grading attempts per day.")}</td>
             </tr>
             <tr>
-              <td>{t(lang, "Premium", "Premium")}</td>
+              <th scope="row">{t(lang, "Premium", "Premium")}</th>
               <td>{t(lang, "Có quyền lợi Pro, với hạn mức mỗi ngày là 100 câu hỏi gia sư và 100 lượt chấm bài.", "Pro features with 100 tutor questions and 100 grading attempts per day.")}</td>
             </tr>
             <tr>
-              <td>{t(lang, "Teacher", "Teacher")}</td>
+              <th scope="row">{t(lang, "Teacher", "Teacher")}</th>
               <td>{t(lang, "Dành cho giáo viên. Có quyền lợi Plus, in bốn mã đề trong một lần và gộp điểm các bài đã giao vào một tệp Excel.", "For teachers. Plus features, print four exam papers at once and combine scores of assigned papers into an Excel file.")}</td>
             </tr>
           </tbody>
         </table>
-      </div>
-      <div className="lead home-knowledge-map">
-        {t(lang, "Bản đồ kiến thức cá nhân", "Personal knowledge map")}
+        </div>
+      </details>
+      <section className="home-knowledge-map" aria-labelledby="home-map-title">
+        <h2 id="home-map-title">{t(lang, "Bản đồ kiến thức cá nhân", "Personal knowledge map")}</h2>
         <div className="knowledge-map-summary">
           {done === 0 && streaks === 0
             ? t(lang, "Chưa ghi câu nào trên máy này.", "No answers saved on this device yet.")
@@ -158,7 +159,7 @@ export function Welcome({ start, searching = false }: { start?: ReactNode; searc
             {t(lang, "Xem toàn bộ chuyên đề", "View all topics")}
           </button>
         </div>
-      </div>
+      </section>
       </>}
     </section>
   );

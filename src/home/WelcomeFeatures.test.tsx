@@ -9,7 +9,7 @@ import { AdaptiveReview, DeskTools, Welcome } from "./Welcome.tsx";
 test("Welcome renders benefits, packages, and bilingual knowledge map", () => {
   setLang("en");
   renderAt("/en", <Welcome />);
-  expect(screen.getByText("Learn what's in it for you?")).toBeVisible();
+  expect(screen.getByRole("heading", { name: "What you get here" })).toBeVisible();
   expect(screen.getAllByText(/Plus features/).length).toBeGreaterThanOrEqual(2);
   expect(screen.getByText("Personal knowledge map")).toBeVisible();
   expect(screen.getByText("View all topics")).toBeVisible();

@@ -108,7 +108,7 @@ function Hub() {
         </ul>
         <p className="de-note">
           {t(lang, "Muốn một đề đủ cấu trúc thi tốt nghiệp THPT, trộn cả ba lớp? Mở ", "Want a full graduation-exam paper mixing all three grades? Open ")}
-          <A href="/thi-thu">{t(lang, "Thi thử 2025", "the 2025 mock exam")}</A>.
+          <A href="/thi-thu">{t(lang, "Thi thử THPT", "the THPT mock exam")}</A>.
         </p>
       </section>
     </PageFrame>
@@ -144,7 +144,7 @@ function GradeList({ grade }: { grade: number }) {
           <section className="tool-card de-card" aria-labelledby="de-term">
             <h2 id="de-term">{t(lang, "Đề giữa kì và cuối kì", "Mid-term and end-of-term papers")}</h2>
             <ul className="de-list">{state.defs.filter((def) => def.kind !== "chuong").map(row)}</ul>
-            {grade === 12 ? <p className="de-note">{t(lang, "Đề thi tốt nghiệp THPT đủ cấu trúc nằm ở ", "The full graduation paper is in ")}<A href="/thi-thu">{t(lang, "Thi thử 2025", "the 2025 mock exam")}</A>.</p> : null}
+            {grade === 12 ? <p className="de-note">{t(lang, "Đề thi tốt nghiệp THPT đủ cấu trúc nằm ở ", "The full graduation paper is in ")}<A href="/thi-thu">{t(lang, "Thi thử THPT", "the THPT mock exam")}</A>.</p> : null}
             <p className="de-note">{t(lang, "Học kì chia theo thứ tự chương trong sách. Trường dạy khác thứ tự thì chọn đề chương bên dưới.", "Terms follow the chapter order of the book. If your school teaches in another order, use the chapter tests below.")}</p>
           </section>
           <section className="tool-card de-card" aria-labelledby="de-chapter">

@@ -68,7 +68,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: "/luyen-lop", id: "lop", label: "Lớp 1–9", en: "Grades 1–9", nested: true },
       { href: "/luyen-thpt", id: "thpt", label: "THPT 10–12", en: "Grades 10–12" },
       { href: "/de-thi", id: "dethi", label: "Đề thi theo lớp", en: "Exam papers", nested: true },
-      { href: "/thi-thu", id: "exam2025", label: "Thi thử 2025", en: "2025 mock exam" },
+      { href: "/thi-thu", id: "exam2025", label: "Thi thử THPT", en: "THPT mock exam" },
       { href: "/cham-bai", id: "check", label: "Chấm bài", en: "Mark my working" },
       { href: "/phan-tich-dinh-luong", id: "quant", label: "Phân tích định lượng", en: "Quantitative analysis" },
     ],

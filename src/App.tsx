@@ -14,6 +14,7 @@ import { setTheme, useSlice } from "./lib/store.ts";
 import { t } from "./lib/text.ts";
 import { StudyPlayer } from "./study/StudyPlayer.tsx";
 import { useScrollDirection } from "./ui/scrollDirection.ts";
+import { useFabGuard } from "./ui/fabGuard.ts";
 import { Atmosphere } from "./ui/Atmosphere.tsx";
 import { RightMenu } from "./ui/RightMenu.tsx";
 import { SiteHeader } from "./ui/SiteHeader.tsx";
@@ -81,6 +82,7 @@ const ProgressReportPage = lazy(() => import("./pages/ProgressReportPage.tsx").t
 
 export default function App() {
   useScrollDirection();
+  useFabGuard();
   useEffect(() => { captureReferral(); }, []);
   return (
     <RouteProvider>

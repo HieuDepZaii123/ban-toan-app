@@ -634,7 +634,7 @@ function ComparePlans() {
   const rows = [
     [t(lang, "Bài học, luyện tập, máy tính", "Lessons, practice, calculator"), t(lang, "Mở", "Open"), t(lang, "Mở", "Open")],
     [t(lang, "Trợ lý", "Tutor"), t(lang, "Gợi ý, 8 câu mỗi ngày", "Hints, 8 questions a day"), t(lang, "Lời giải đầy đủ, kiểm tra bài làm, ảnh đề, 40 câu mỗi ngày", "Full solutions, checking work, photos, 40 questions a day")],
-    [t(lang, "Thi thử THPT 2025", "2025 mock exam"), t(lang, "Đề đầu, đủ 90 phút. Bảng điểm từng phần, chủ đề mất điểm và lời giải xem được ngay", "The first paper, full 90 minutes. The score table, topics and solutions stay visible"), t(lang, "Làm thêm đề, không giới hạn. Bảng điểm mỗi đề vẫn xem như đề miễn phí", "Further papers, without a cap. Each paper's score table stays visible, as on the free paper")],
+    [t(lang, "Thi thử THPT", "THPT mock exam"), t(lang, "Đề đầu, đủ 90 phút. Bảng điểm từng phần, chủ đề mất điểm và lời giải xem được ngay", "The first paper, full 90 minutes. The score table, topics and solutions stay visible"), t(lang, "Làm thêm đề, không giới hạn. Bảng điểm mỗi đề vẫn xem như đề miễn phí", "Further papers, without a cap. Each paper's score table stays visible, as on the free paper")],
     [t(lang, "Đề tập trung chủ đề yếu", "Weak-topic focus papers"), t(lang, "Xem ba chủ đề mất điểm nhiều nhất", "See your three weakest topics"), t(lang, "Làm đề đủ cấu trúc, nhiều câu hơn ở các chủ đề đó", "Full-format papers with more questions from those topics")],
     [t(lang, "Ôn lỗi sai", "Mistake review"), t(lang, "Câu sai được ghi lại. Lịch ôn thì khóa", "Missed questions are recorded. The review schedule is locked"), t(lang, "Ôn theo lịch 1, 3, 7 và 14 ngày", "Review on days 1, 3, 7 and 14")],
     [t(lang, "Tiến bộ thi thử", "Mock-exam progress"), t(lang, "Bảng điểm các đề đã làm", "Score table for papers sat"), t(lang, "Biểu đồ điểm tổng qua 10 đề gần nhất", "Total-score trend across the 10 latest papers")],
@@ -674,7 +674,7 @@ function PremiumBenefits() {
       <h2 id="benefits-title">{t(lang, "Plus gồm", "Plus includes")}</h2>
       <ul>
         <li>
-          <b>{t(lang, "Đề thi thử chuẩn THPT 2025", "2025 THPT mock exams")}</b>
+          <b>{t(lang, "Đề thi thử THPT theo cấu trúc mới", "THPT mock exams in the current format")}</b>
           {t(lang,
             ": ba phần như đề thật (12 câu trắc nghiệm, 4 câu Đúng/Sai, 6 câu trả lời ngắn), 90 phút, chấm theo thang điểm của Bộ, xem lại từng câu kèm lời giải. Mỗi đề rút mới từ ngân hàng, làm bao nhiêu đề cũng được.",
             ": the three parts of the real paper (12 multiple choice, 4 true/false, 6 short answer), 90 minutes, scored on the Ministry's scale, with every question reviewable with its solution. Each paper is drawn fresh from the bank, as many as you like.")}
@@ -761,7 +761,7 @@ function PremiumBenefits() {
 
 /** Bốn gói, giá do máy chủ gửi. Gói chưa mở bán ghi «Sắp mở bán» và có nút «Tôi quan tâm» thay cho nút chọn. */
 const TIER_LINES: Record<TierId, [string, string]> = {
-  plus: ["Gói Premium trước đây, đủ mọi quyền lợi liệt kê bên dưới.", "The former Premium plan, with every benefit listed below."],
+  plus: ["Đề thi thử không giới hạn, lịch ôn câu sai, lời giải đầy đủ và mọi quyền lợi liệt kê bên dưới.", "Unlimited mock exams, a review schedule for missed questions, full solutions and every benefit listed below."],
   pro: ["Plus, thêm trọn lộ trình riêng từng ngày tới ngày thi (tự lập lại sau mỗi bài), phân tích nhịp làm đề thi thử (phần nào vượt giờ, câu nào ngốn thời gian mà vẫn sai), 60 câu hỏi trợ lý và 60 lượt chấm bài mỗi ngày.", "Plus, with your whole day-by-day path to exam day (re-planned after every set), mock-exam pacing analysis (which part ran over, which questions ate time and still lost points), 60 tutor questions and 60 markings a day."],
   premium: ["Pro, thêm ôn trộn hằng ngày: 8 câu trộn chủ đề, câu đã thuộc quay lại sau 30 và 60 ngày để không quên trước ngày thi. 100 câu hỏi trợ lý và 100 lượt chấm bài mỗi ngày.", "Pro, with a daily mixed review: 8 questions across topics, and learned questions coming back after 30 and 60 days so nothing fades before exam day. 100 tutor questions and 100 markings a day."],
   teacher: ["Plus, thêm in 4 mã đề cho cả lớp trong một lần và sổ điểm gộp mọi bài giao trong một tệp Excel.", "Plus, with 4 paper versions for a class in one print and a gradebook of every assignment in one Excel file."],
@@ -833,7 +833,7 @@ function LicenseBox() {
         <b>{t(lang, `${tierName(premium.tier)} đang bật trên máy này`, `${tierName(premium.tier)} is on for this device`)}</b>
         <span>{t(lang, `đến ${new Date(premium.until).toLocaleDateString("vi-VN")}.`, `until ${new Date(premium.until).toLocaleDateString("en-GB")}.`)}</span>
         {" "}
-        <A href="/thi-thu">{t(lang, "Làm đề thi thử 2025", "Take a 2025 mock exam")}</A>
+        <A href="/thi-thu">{t(lang, "Làm đề thi thử THPT", "Take a THPT mock exam")}</A>
       </p>
     );
   }

@@ -1333,11 +1333,19 @@ html[data-lamp="on"] body::before {
 :root[data-theme="night"] .chat-fab { color: #1c140c; }
 /* Floating buttons slide away while scrolling down and return on scroll up (see ui/scrollDirection.ts).
    They stay while the chat or music list is open, or while one of them has keyboard focus. */
-.chat-fab, .study-player { transition: transform .22s ease, opacity .22s ease; }
+.chat-fab, .study-player { transition: transform .22s ease, opacity .22s ease, visibility .22s; }
 :root[data-scroll="down"] .chat-fab:not([aria-expanded="true"]):not(:focus-visible),
 :root[data-scroll="down"] .study-player:not(.is-open):not(:focus-within) {
   transform: translateY(calc(100% + 28px));
   opacity: 0;
+  pointer-events: none;
+}
+/* While a floating button would sit on a control of the page (Câu sau, an answer box, a choice), it fades out
+   in place until the control scrolls away (see ui/fabGuard.ts). It keeps its spot so the check can tell. */
+:root[data-fab-cover="yes"] .chat-fab:not([aria-expanded="true"]):not(:focus-visible),
+:root[data-fab-cover="yes"] .study-player:not(.is-open):not(:focus-within) {
+  opacity: 0;
+  visibility: hidden;
   pointer-events: none;
 }
 @media (prefers-reduced-motion: reduce) { .chat-fab, .study-player { transition: none; } }
