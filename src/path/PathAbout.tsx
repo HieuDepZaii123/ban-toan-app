@@ -34,7 +34,7 @@ const BENEFITS: { vi: [string, string]; en: [string, string] }[] = [
 
 const STEPS: { vi: string; en: string }[] = [
   { vi: "Chọn lớp, ngày thi và số phút học mỗi ngày.", en: "Pick your grade, exam day and minutes a day." },
-  { vi: "Làm 12 câu kiểm tra đầu vào, khoảng 15 phút. Không biết thì chọn «Chưa biết», đừng đoán: đoán mà đúng chỉ được tính nửa câu.", en: "Take the 12-question placement check, about 15 minutes. If you don't know, pick «I don't know» rather than guess: a lucky guess only counts as half." },
+  { vi: "Làm 12 câu kiểm tra đầu vào, khoảng 15 phút. Không biết thì bấm «Chưa biết câu này», đừng đoán: đoán mà đúng chỉ được tính nửa câu.", en: "Take the 12-question placement check, about 15 minutes. If you don't know, press «I don't know this one» rather than guess: a lucky guess only counts as half." },
   { vi: "Làm việc hôm nay: bài 5 câu ngay trên trang, có lời giải từng bước. Câu sai tự vào Ôn lỗi sai.", en: "Do today's tasks: a 5-question set right on the page, with step-by-step solutions. Missed questions go into Mistake review." },
   { vi: "Lộ trình lập lại từ mọi kết quả trên máy: bài trong lộ trình, Luyện THPT, câu ghi «chắc hay đoán» và điểm mất trong đề thi thử.", en: "The path re-plans from every result on this device: path sets, THPT practice, sure-or-guess answers and points lost in mock papers." },
 ];
