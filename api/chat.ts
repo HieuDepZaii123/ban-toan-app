@@ -6,6 +6,7 @@ import { adaptNewsletter, isNewsletter } from "../server/news/newsletter.ts";
 import { adaptUsage } from "../server/usageEndpoint.ts";
 import { adaptAccount } from "../server/accountEndpoint.ts";
 import { adaptLearn } from "../server/learnEndpoint.ts";
+import { adaptTrial } from "../server/trialEndpoint.ts";
 
 type Req = Parameters<typeof adaptChat>[0];
 type Res = Parameters<typeof adaptChat>[1];
@@ -41,6 +42,10 @@ export default async function handler(req: Req, res: Res): Promise<void> {
   if (url.pathname === "/api/account" ||
       (url.pathname === "/api/chat" && url.searchParams.get("do") === "account")) {
     return adaptAccount(req, res);
+  }
+  if (url.pathname === "/api/trial" ||
+      (url.pathname === "/api/chat" && url.searchParams.get("do") === "trial")) {
+    return adaptTrial(req, res);
   }
   if (url.pathname === "/api/blog" ||
       (url.pathname === "/api/chat" && url.searchParams.get("do") === "blog")) {

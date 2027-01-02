@@ -1,3 +1,4 @@
+import { appliedModels } from "./appliedModels.ts";
 import type { ScienceId } from "./catalog.ts";
 import { MORE_LESSONS } from "./scienceModelsMore.ts";
 
@@ -20,7 +21,8 @@ export type ModelLesson = {
   model: string;
   modelNote: Pair;
   slider: { label: Pair; min: number; max: number; step: number; initial: number; unit?: string };
-  chart: { xMax: number; yMax: number; xLabel: Pair; yLabel: Pair; xTicks: number[]; yTicks: number[] };
+  source?: { label: string; href: string };
+  chart: { discrete?: boolean; xMax: number; yMax: number; xLabel: Pair; yLabel: Pair; xTicks: number[]; yTicks: number[] };
   curve: (x: number, s: number) => number;
   marker: (s: number) => readonly [number, number] | null;
   metrics: (s: number) => readonly { label: Pair; value: number; digits?: number; unit?: Pair }[];
@@ -358,7 +360,7 @@ const BASE_LESSONS: readonly ModelLesson[] = [
   },
 ];
 
-export const MODEL_LESSONS: readonly ModelLesson[] = [...BASE_LESSONS, ...MORE_LESSONS];
+export const MODEL_LESSONS: readonly ModelLesson[] = [...BASE_LESSONS, ...MORE_LESSONS, ...appliedModels];
 
 export function modelLessonsFor(area: ScienceId): readonly ModelLesson[] {
   return MODEL_LESSONS.filter((lesson) => lesson.area === area);

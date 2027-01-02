@@ -8,15 +8,19 @@ const ChatPanel = lazy(() => import("./ChatPanel.tsx").then((mod) => ({ default:
 export function ChatEntry() {
   const lang = useLang();
   const [open, setOpen] = useState(false);
-  const [question, setQuestion] = useState<{text:string}>();
+  const [question, setQuestion] = useState<{text:string;guide?:boolean}>();
   useEffect(()=>{
     function draft(event: Event) {
       if (!(event instanceof CustomEvent) || typeof event.detail !== "string") return;
-      setQuestion({text:event.detail});
+      setQuestion({text:event.detail, guide:event.type === "journey:draft"});
       setOpen(true);
     }
     window.addEventListener("workshop:draft", draft);
-    return ()=>window.removeEventListener("workshop:draft", draft);
+    window.addEventListener("journey:draft", draft);
+    return () => {
+      window.removeEventListener("workshop:draft", draft);
+      window.removeEventListener("journey:draft", draft);
+    };
   },[]);
   function close() { setQuestion(undefined); setOpen(false); }
   return (

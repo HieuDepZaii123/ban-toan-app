@@ -1069,4 +1069,90 @@ export const scienceLessons: Record<ScienceId, ScienceLesson> = {
       },
     },
   },
+  "lien-mon": {
+    basic: {
+      bits: [
+        "Toán + Vật lý: khi vật chuyển động qua hai đoạn đường bằng nhau với tốc độ $v_1$ và $v_2$, tốc độ trung bình là trung bình điều hòa $\\dfrac{2v_1v_2}{v_1+v_2}$, luôn nhỏ hơn trung bình cộng khi $v_1\\ne v_2$.",
+        "Hàm bậc hai mô tả quãng đường ném đứng hoặc rơi tự do $h(t)=h_0-\\frac{1}{2}gt^2$; cần kiểm tra nghiệm $t\\ge 0$.",
+      ],
+      bitsEn: [
+        "Maths + Physics: over two equal distances at speeds $v_1$ and $v_2$, the average speed is the harmonic mean $\\dfrac{2v_1v_2}{v_1+v_2}$, strictly less than the arithmetic mean when $v_1\\ne v_2$.",
+        "Quadratics model vertical motion $h(t)=h_0-\\frac{1}{2}gt^2$; always keep only $t\\ge 0$.",
+      ],
+      drill: {
+        q: "Một xe đi từ A đến B với tốc độ $40\\text{ km/h}$ rồi quay về A với tốc độ $60\\text{ km/h}$. Tốc độ trung bình cả đi và về là bao nhiêu km/h?",
+        answer: "48",
+        steps: ["Gọi quãng đường AB là $S>0$. Thời gian đi $S/40$, về $S/60$.", "Tổng thời gian $S(1/40+1/60)=S/24$.", "Tốc độ trung bình $=2S/(S/24)=48\\text{ km/h}$."],
+        qEn: "A car travels from A to B at $40\\text{ km/h}$ and returns at $60\\text{ km/h}$. What is the average speed in km/h?",
+        answerEn: "48",
+        stepsEn: ["Let $S>0$ be distance AB. Time out is $S/40$, back is $S/60$.", "Total time is $S(1/40+1/60)=S/24$.", "Average speed $=2S/(S/24)=48\\text{ km/h}$."],
+      },
+      extraDrills: [
+        {
+          q: "Một mạch điện có hiệu điện thế $U=24\\text{ V}$ và điện trở $R=8\\,\\Omega$. Công suất tỏa nhiệt $P=U^2/R$ bằng bao nhiêu W?",
+          answer: "72",
+          steps: ["$P=24^2/8=576/8=72\\text{ W}$."],
+          qEn: "A circuit has voltage $U=24\\text{ V}$ and resistance $R=8\\,\\Omega$. What is the power $P=U^2/R$ in watts?",
+          answerEn: "72",
+          stepsEn: ["$P=24^2/8=576/8=72\\text{ W}$."],
+        },
+      ],
+    },
+    exam: {
+      bits: [
+        "Toán + Hóa học: pha trộn dung dịch dùng phương trình bậc nhất theo khối lượng chất tan $m_{\\text{ct}}=C\\%\\cdot m_{\\text{dd}}/100$.",
+        "Độ pH dùng logarit cơ số 10: $\\text{pH}=-\\log_{10}[\\text{H}^+]$ với $[\\text{H}^+]>0$; pha loãng 10 lần làm pH dung dịch axit mạnh tăng thêm 1.",
+      ],
+      bitsEn: [
+        "Maths + Chemistry: mixing solutions uses linear equations on solute mass $m_{\\text{solute}}=C\\%\\cdot m_{\\text{sol}}/100$.",
+        "The pH scale uses base-10 logs: $\\text{pH}=-\\log_{10}[\\text{H}^+]$ for $[\\text{H}^+]>0$; diluting 10-fold raises a strong acid's pH by 1.",
+      ],
+      drill: {
+        q: "Cần trộn bao nhiêu gam dung dịch muối $30\\%$ với $200\\text{ g}$ nước tinh khiết để thu được dung dịch muối $10\\%$?",
+        answer: "100",
+        steps: ["Gọi $x>0$ (gam) là khối lượng dung dịch $30\\%$.", "Lượng muối không đổi: $0{,}3x = 0{,}1(x+200)$.", "Giải được $0{,}2x=20\\Rightarrow x=100\\text{ g}$."],
+        qEn: "How many grams of $30\\%$ salt solution must be mixed with $200\\text{ g}$ of pure water to get a $10\\%$ solution?",
+        answerEn: "100",
+        stepsEn: ["Let $x>0$ (g) be the mass of $30\\%$ solution.", "Conserve salt mass: $0.3x = 0.1(x+200)$.", "Solving gives $0.2x=20\\Rightarrow x=100\\text{ g}$."],
+      },
+      extraDrills: [
+        {
+          q: "Dung dịch HCl có $[\\text{H}^+]=10^{-3}\\text{ M}$ được pha loãng bằng nước gấp $100$ lần. Độ pH mới bằng bao nhiêu?",
+          answer: "5",
+          steps: ["Nồng độ mới $[\\text{H}^+]=10^{-3}/100=10^{-5}\\text{ M}$.", "$\\text{pH}=-\\log_{10}(10^{-5})=5$."],
+          qEn: "An HCl solution with $[\\text{H}^+]=10^{-3}\\text{ M}$ is diluted 100-fold with water. What is the new pH?",
+          answerEn: "5",
+          stepsEn: ["New concentration $[\\text{H}^+]=10^{-3}/100=10^{-5}\\text{ M}$.", "$\\text{pH}=-\\log_{10}(10^{-5})=5$."],
+        },
+      ],
+    },
+    adv: {
+      bits: [
+        "Toán + Kinh tế & Tài chính: lợi nhuận $L(q)=R(q)-C(q)$ đạt cực đại khi $L'(q)=0$ và $L''(q)<0$ (doanh thu biên bằng chi phí biên).",
+        "Lãi suất thực xấp xỉ $r_{\\text{thực}}=\\dfrac{1+r_{\\text{danh nghĩa}}}{1+\\pi}-1$, không chỉ trừ thẳng nếu lạm phát $\\pi$ lớn.",
+      ],
+      bitsEn: [
+        "Maths + Economics & Finance: profit $L(q)=R(q)-C(q)$ is maximised where $L'(q)=0$ and $L''(q)<0$ (marginal revenue equals marginal cost).",
+        "Real return is $\\dfrac{1+r_{\\text{nominal}}}{1+\\pi}-1$, not just simple subtraction when inflation $\\pi$ is sizable.",
+      ],
+      drill: {
+        q: "Một xưởng có doanh thu $R(q)=100q-q^2$ và chi phí $C(q)=20q+300$ (triệu đồng), với $q>0$. Sản lượng $q$ bao nhiêu để lợi nhuận lớn nhất?",
+        answer: "40",
+        steps: ["Lợi nhuận $L(q)=R(q)-C(q)=-q^2+80q-300$.", "$L'(q)=-2q+80=0\\Rightarrow q=40$.", "Vì $L''(q)=-2<0$, $q=40$ cho lợi nhuận cực đại."],
+        qEn: "A workshop has revenue $R(q)=100q-q^2$ and cost $C(q)=20q+300$ (million VND), for $q>0$. What output $q$ maximises profit?",
+        answerEn: "40",
+        stepsEn: ["Profit $L(q)=R(q)-C(q)=-q^2+80q-300$.", "$L'(q)=-2q+80=0\\Rightarrow q=40$.", "Since $L''(q)=-2<0$, $q=40$ maximises profit."],
+      },
+      extraDrills: [
+        {
+          q: "Lãi suất tiết kiệm danh nghĩa là $8\\%$/năm và lạm phát là $4\\%$/năm. Tỉ lệ tăng sức mua thực tế là bao nhiêu phần trăm (làm tròn 2 chữ số thập phân)?",
+          answer: "3,85%",
+          steps: ["$1+r_{\\text{thực}}=1{,}08/1{,}04\\approx 1{,}03846$.", "Sức mua tăng khoảng $3{,}85\\%$."],
+          qEn: "Nominal savings rate is $8\\%$/year and inflation is $4\\%$/year. What is the real purchasing power gain in percent (to 2 decimal places)?",
+          answerEn: "3.85%",
+          stepsEn: ["$1+r_{\\text{real}}=1.08/1.04\\approx 1.03846$.", "Real gain is about $3.85\\%$."],
+        },
+      ],
+    },
+  },
 };

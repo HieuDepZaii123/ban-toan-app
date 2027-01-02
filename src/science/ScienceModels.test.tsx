@@ -1,8 +1,11 @@
 import { findLesson } from "../content/grades/lessons.ts";
 import { loadGradeBook } from "../content/grades/load.ts";
 import { fireEvent, screen, within } from "@testing-library/react";
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 import { renderAt } from "../test/render.tsx";
+import { sciences } from "./catalog.ts";
+import { appliedModels } from "./appliedModels.ts";
+import { emptyWork, readWork, saveWork, modelScore } from "./modelProgress.ts";
 import { flight, MODEL_LESSONS } from "./scienceModels.ts";
 import { ScienceModels } from "./ScienceModels.tsx";
 
@@ -55,12 +58,13 @@ test("the chemistry lesson renders fractions with KaTeX and checks all three exa
   expect(exam.getAllByText(/Đúng\./).length).toBeGreaterThanOrEqual(2);
 });
 
-test("an area with no model lessons renders nothing", () => {
+test("every catalog area has a model, including Python", () => {
+  expect(new Set(MODEL_LESSONS.map(l => l.area))).toEqual(new Set(sciences.map(s => s.id)));
   const { container } = renderAt("/khoa-hoc/python", <ScienceModels area="python" lang="en" />);
-  expect(container).toBeEmptyDOMElement();
+  expect(container.querySelector(".model-lesson")).toHaveTextContent("How many stars does the loop print?");
 });
 
-test("a fixed true/false pattern cannot solve the ten model lessons", () => {
+test("a fixed true/false pattern cannot solve the model lessons", () => {
   const positions = [0, 1, 2, 3];
   const hits = positions.map(i => MODEL_LESSONS.filter(l => l.tf.items[i]!.truth).length);
   const best = hits.reduce((sum, n) => sum + Math.max(n, MODEL_LESSONS.length - n), 0);
@@ -117,4 +121,84 @@ test("3D launches agree with the 2D chart at every angle and stop at landing", (
     expect(trajectory.at(10).x).toBeCloseTo(trajectory.distance, 9);
     if (angle < 45) expect(trajectory.duration).toBeLessThan(other.duration);
   }
+});
+
+test("applied lessons match independent example, choice, true/false and challenge answers", () => {
+  const expected: Record<string, [number, number, string, number]> = {
+    "tong-vong-lap": [36, 15, "TFFT", 12],
+    "trung-binh-bon-lan": [10, 8, "FTTF", 30],
+    "vuon-chu-vi": [84, 96, "TFTF", 7],
+    "gia-ve": [1200, 800, "FTFT", 25],
+    "coupon-trai-phieu": [30, 40, "TTFF", 7],
+    "no-tren-von": [1.5, 1, "FFTT", 80],
+    "gia-tri-hien-tai": [100, 121, "TTTF", 1],
+    "hoa-von-so-tay": [-30, 30, "FFFT", 30],
+    "sai-so-tuyet-doi": [7/3, 2, "FTTT", 3],
+    "phuc-hoi-chi-so": [25, 100, "TFFF", 150],
+    "tim-nhi-phan": [6, 3, "FFTF", 31],
+    "luoi-the": [3, 2, "TTFT", 688],
+    "be-nuoc": [50, 35, "TFTF", 20],
+  };
+  expect(appliedModels.map(l => l.id).sort()).toEqual(Object.keys(expected).sort());
+  for (const l of appliedModels) {
+    const [start, choice, truths, short] = expected[l.id]!;
+    const { min, max, step, initial } = l.slider;
+    expect(l.metrics(initial)[0]!.value, l.id).toBeCloseTo(start, 8);
+    expect(l.mcq.options[l.mcq.answer], l.id).toEqual([String(choice), String(choice)]);
+    expect(l.tf.items.map(i => i.truth ? "T" : "F").join(""), l.id).toBe(truths);
+    expect(l.short.answer, l.id).toBe(short);
+    for (let x = min; x <= max; x += step) {
+      const y = l.curve(x, x);
+      expect(l.marker(x), l.id).toEqual([x, y]);
+      expect(y, l.id).toBeGreaterThanOrEqual(l.chart.yTicks[0]!);
+      expect(y, l.id).toBeLessThanOrEqual(l.chart.yMax);
+      expect(l.metrics(x).every(m => Number.isFinite(m.value)), l.id).toBe(true);
+    }
+  }
+});
+
+test("a saved simulation resumes by ID across languages and resets only itself", () => {
+  const lesson = MODEL_LESSONS.find(l => l.id === "coupon-trai-phieu")!;
+  const first = renderAt("/khoa-hoc/tai-chinh", <ScienceModels area="tai-chinh" lang="vi" />);
+  fireEvent.change(screen.getByRole("slider"), { target: { value: "7.5" } });
+  fireEvent.click(screen.getByRole("button", { name: /^B\. 40/ }));
+  ["Đúng", "Đúng", "Sai", "Sai"].forEach((name, i) => {
+    fireEvent.click(within(screen.getByRole("group", { name: "Ý " + "abcd"[i] })).getByRole("button", { name }));
+  });
+  fireEvent.change(screen.getByLabelText("Đáp số của bạn"), { target: { value: "7,0" } });
+  expect(modelScore(lesson, readWork(lesson)).right).toBe(1);
+  screen.getAllByRole("button", { name: "Kiểm tra" }).forEach(b => fireEvent.click(b));
+  first.unmount();
+  const saved = readWork(lesson);
+  expect(modelScore(lesson, saved).right).toBe(6);
+  renderAt("/en/khoa-hoc/tai-chinh?mo-phong=coupon-trai-phieu", <ScienceModels area="tai-chinh" lang="en" />);
+  expect(screen.getByRole("slider")).toHaveValue("7.5");
+  expect(screen.getByLabelText("Your answer")).toHaveValue("7,0");
+  expect(screen.getByRole("button", { name: /^B\. 40/ })).toHaveAttribute("aria-pressed", "true");
+  expect(screen.getByText("4 of 4 statements right.")).toBeInTheDocument();
+  fireEvent.change(screen.getByLabelText("Your answer"), { target: { value: "8" } });
+  expect(modelScore(lesson, readWork(lesson)).right).toBe(5);
+  const other = MODEL_LESSONS[0]!;
+  saveWork(other, { ...emptyWork(other), updated: 5, mcq: 0 });
+  const confirm = vi.spyOn(window, "confirm").mockReturnValue(true);
+  try { fireEvent.click(screen.getByRole("button", { name: "Reset this lesson" })); }
+  finally { confirm.mockRestore(); }
+  expect(readWork(lesson)).toEqual(emptyWork(lesson));
+  expect(readWork(other).mcq).toBe(0);
+});
+
+test("corrupt or blocked storage cannot mark an unfinished answer correct", () => {
+  const lesson = MODEL_LESSONS[0]!;
+  const key = "ban-toan:science:model:v1:" + lesson.id;
+  localStorage.setItem(key, "{");
+  expect(readWork(lesson)).toEqual(emptyWork(lesson));
+  localStorage.setItem(key, JSON.stringify({ updated: 42, value: 500, mcq: -1, tf: [false, "true"], tfChecked: true, shortChecked: true }));
+  expect(readWork(lesson)).toEqual({ ...emptyWork(lesson), updated: 42, tf: { 0: false } });
+  const blocked = vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => { throw Error("blocked"); });
+  try {
+    renderAt("/khoa-hoc/hoa", <ScienceModels area="hoa" lang="vi" />);
+    fireEvent.click(screen.getByRole("button", { name: /^B\. 25%/ }));
+    expect(screen.getByRole("alert")).toHaveTextContent("không thể lưu");
+    expect(screen.getByText(/^Đúng\./)).toBeInTheDocument();
+  } finally { blocked.mockRestore(); }
 });

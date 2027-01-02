@@ -106,10 +106,22 @@ export function ScienceStudy({ id }: { id: ScienceId }) {
   const levelId = useId();
   const reading = useReading("science");
   const intro = <Everyday id={id} reading={reading} />;
-  if (id === "python") return <>{intro}<Lab lang={lang}><ProgrammingDesk translate={reading.translate} lang={lang} levels={LAYERS} /><PyLibraries lang={lang} /><MathlibLessons lang={lang} /></Lab><ScienceFieldwork id={id} /></>;
+  if (id === "python") return (
+    <>
+      {intro}
+      <ScienceModels area={id} lang={lang} />
+      <Lab lang={lang}>
+        <ProgrammingDesk translate={reading.translate} lang={lang} levels={LAYERS} />
+        <PyLibraries lang={lang} />
+        <MathlibLessons lang={lang} />
+      </Lab>
+      <ScienceFieldwork id={id} />
+    </>
+  );
   return (
     <section className="sang-tao" aria-label={uiText(reading.language, "Bài luyện", "Practice")}>
       {intro}
+      <ScienceModels area={id} lang={lang} />
       {(id === "tai-chinh" || id === "dinh-gia") && <Lab lang={lang}>
         <InterestComparison lang={reading.comparing ? "en" : reading.language} />
         <DcfStreams lang={reading.comparing ? "en" : reading.language} />
@@ -136,7 +148,6 @@ export function ScienceStudy({ id }: { id: ScienceId }) {
           </ul>
         </section>
       ) : null}
-      <ScienceModels area={id} lang={lang} />
       {id === "du-lieu" && <Lab lang={lang}><DataLab lang={lang} /></Lab>}
       {id === "kinh-te" && <Lab lang={lang}>
         <EconomicsMathLab lang={lang} />

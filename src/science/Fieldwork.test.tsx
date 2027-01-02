@@ -192,9 +192,9 @@ test("Vietnamese labels render without broken characters", () => {
   expect(screen.getByText("Mở rộng")).toBeVisible();
 });
 
-test("all 17 science areas render a project, optional case studies and study skills", () => {
+test("all 18 science areas render a project, optional case studies and study skills", () => {
   setLang("en");
-  expect(sciences).toHaveLength(17);
+  expect(sciences).toHaveLength(18);
   for (const science of sciences) {
     const view = renderAt(`/en/khoa-hoc/${science.id}`, <ScienceFieldwork id={science.id} />);
     const hasCases = casesFor(science.id as Track).length > 0;

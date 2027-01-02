@@ -3,7 +3,7 @@ import type { Question } from "../content/types.ts";
 import type { Vary } from "../content/vary/types.ts";
 import { mulberry32 } from "../lib/prng.ts";
 import { useRoute } from "../lib/useRoute.ts";
-import { answeredNow, countRight, ensureAttempt, getData, questionKey, recordAnswer, resetAttempt, useSlice } from "../lib/store.ts";
+import { answeredNow, countRight, ensureAttempt, getData, questionKey, recordAnswer, recordError, resetAttempt, useSlice, type ErrorType } from "../lib/store.ts";
 import { soundCorrect, soundWrong } from "../lib/sound.ts";
 import { t } from "../lib/text.ts";
 import { MathText } from "../ui/MathText.tsx";
@@ -31,6 +31,7 @@ export function Practice({ topicId, questions, vary }: { topicId: string; questi
   });
   const [hintFor, setHintFor] = useState<string | null>(null);
   const saved = useSlice((data) => countRight(data.right, topicId));
+  const currentError = useSlice((data) => (key === "" ? undefined : data.error[key]));
 
   useEffect(() => {
     if (!question) return;
@@ -143,6 +144,28 @@ export function Practice({ topicId, questions, vary }: { topicId: string; questi
       {dss ? null : <p className="status" role="status" aria-live="polite">{statusText}</p>}
       {dss ? null : answered ? (
         <div className="solution">
+          {picked !== shown.answer ? (
+            <div className="error-tag-bar" role="group" aria-label={t(lang, "Ghi chú nguyên nhân sai", "Tag mistake reason")}>
+              <span>{t(lang, "Lưu vào sổ lỗi sai:", "Save to error notebook:")}</span>{" "}
+              {([
+                { id: "knowledge", vi: "Nền tảng", en: "Concept" },
+                { id: "calculation", vi: "Tính toán", en: "Calculation" },
+                { id: "misread", vi: "Đọc nhầm đề", en: "Misread" },
+                { id: "method", vi: "Phương pháp", en: "Method" },
+                { id: "other", vi: "Khác", en: "Other" },
+              ] as const satisfies readonly { id: ErrorType; vi: string; en: string }[]).map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={`text-btn small${currentError === item.id ? " is-active" : ""}`}
+                  aria-pressed={currentError === item.id}
+                  onClick={() => recordError(topicId, question.id, item.id)}
+                >
+                  {t(lang, item.vi, item.en)}
+                </button>
+              ))}
+            </div>
+          ) : null}
           <ol>
             {steps.map((step) => (
               <li key={step}><MathText text={step} /></li>

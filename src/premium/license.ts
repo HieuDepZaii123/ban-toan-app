@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { isAccountPass } from "./accountPass.ts";
 import { storedTier, type TierId } from "./tiers.ts";
+import { isTrialKey } from "./trialKey.ts";
+import { noteConversion } from "./trial.ts";
 
 /** Where the plan key lives on this device. Upgrade.tsx and ChatPanel.tsx read the same key. */
 export const LICENSE_KEY = "ban-toan-license";
@@ -9,7 +11,7 @@ const CACHE_KEY = "ban-toan-premium-cache";
 type PremiumState =
   | { kind: "none" }
   | { kind: "checking" }
-  | { kind: "active"; until: number; tier: TierId }
+  | { kind: "active"; until: number; tier: TierId; trial?: boolean }
   | { kind: "inactive" };
 
 type Cache = { key: string; until: number; tier?: string };
@@ -73,6 +75,8 @@ export async function activateLicense(raw: string): Promise<number | null | "off
   }
   writeCache(key, result.until, result.tier);
   window.dispatchEvent(new Event("ban-toan-premium"));
+  // Máy đang hay đã dùng thử vừa kích hoạt mã đã trả tiền: báo máy chủ để đếm người thử rồi mua.
+  if (!isTrialKey(key) && !isAccountPass(key)) noteConversion(key);
   return result.until;
 }
 
@@ -98,7 +102,7 @@ export function usePremium(): PremiumState {
     const key = savedLicense();
     if (!key) return { kind: "none" };
     const cached = readCache(key);
-    return cached ? { kind: "active", ...cached } : { kind: "checking" };
+    return cached ? { kind: "active", ...cached, trial: isTrialKey(key) } : { kind: "checking" };
   });
   useEffect(() => {
     let live = true;
@@ -114,11 +118,11 @@ export function usePremium(): PremiumState {
         if (!live || ticket !== generation || savedLicense() !== key) return;
         if (result === "offline") {
           const cached = readCache(key);
-          setState(cached ? { kind: "active", ...cached } : { kind: "inactive" });
+          setState(cached ? { kind: "active", ...cached, trial: isTrialKey(key) } : { kind: "inactive" });
           return;
         }
         writeCache(key, result.active ? result.until : null, result.tier);
-        setState(result.active && result.until ? { kind: "active", until: result.until, tier: result.tier } : { kind: "inactive" });
+        setState(result.active && result.until ? { kind: "active", until: result.until, tier: result.tier, trial: isTrialKey(key) } : { kind: "inactive" });
       });
     };
     run();

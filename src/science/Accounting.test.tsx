@@ -12,9 +12,10 @@ test("accounting lesson covers cash flow and restores monthly sales", () => {
   fireEvent.click(within(screen.getByRole("group", { name: "Bài luyện 1" })).getByText("Lời giải"));
   expect(screen.getByText(/tiền mặt giảm/)).toBeInTheDocument();
   tab("Nâng cao");
+  const sales = within(screen.getByRole("group", { name: /Thử bán sổ tay/ }));
   for (const [value, result] of [[149,"Lợi nhuận = -20"], [150,"Hòa vốn"], [151,"Lợi nhuận = 20"]] as const) {
-    fireEvent.change(screen.getByRole("slider", { name: /Số cuốn bán được/ }), { target: { value } });
-    expect(screen.getByRole("status")).toHaveTextContent(result);
+    fireEvent.change(sales.getByRole("slider", { name: /Số cuốn bán được/ }), { target: { value } });
+    expect(sales.getByRole("status")).toHaveTextContent(result);
   }
   tab("Cơ bản");
   tab("Nâng cao");

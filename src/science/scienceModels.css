@@ -46,3 +46,24 @@
 .flight-compare { max-width: 40rem; margin: auto; }
 .flight-compare .flight-label { font-size: 18px; fill: var(--ink); font-weight: 600; }
 .flight-compare .slider { margin: 12px 0; }
+
+.science-find { margin-block: 1rem; background: var(--sheet); border: 1px solid var(--line); border-radius: 12px; padding: 1rem; }
+.science-find small, .science-find [role=status] { color: var(--muted); font-size: .9rem; }
+.science-query, .model-result { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.science-query { margin-block: 12px 4px; }
+.science-query input { flex: 1 1 18rem; min-width: 0; min-height: 44px; padding: 8px 10px; font: inherit; font-size: 1rem; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); }
+.science-count { display: block; margin-top: 6px; font-weight: 600; color: var(--accent); }
+.model-chart .sample { fill: var(--plot-curve); }
+.model-lesson > summary { position: relative; padding-right: 24px; }
+.model-lesson > summary::after { content: ""; position: absolute; right: 6px; top: 22px; border: solid var(--accent); border-width: 0 2px 2px 0; width: 8px; height: 8px; transform: rotate(45deg); }
+.model-lesson[open] > summary::after { transform: rotate(225deg); }
+.model-result button, .science-query button { min-height: 44px; }
+.model-result a, .model-result strong { overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .model-tf { grid-template-columns: minmax(0, 1fr); margin-block: 16px; }
+  .model-short input { min-width: 0; max-width: 100%; }
+  .model-lesson { padding-inline: 12px; overflow-wrap: anywhere; }
+}
+.science-matches { display: grid; margin-top: 6px; }
+.science-matches a { display: flex; align-items: center; min-height: 44px; border-top: 1px solid var(--line); color: var(--accent); }
+.science-find + nav { margin-bottom: 18px; }

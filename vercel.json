@@ -83,6 +83,10 @@
       "destination": "/api/chat?do=account"
     },
     {
+      "source": "/api/trial",
+      "destination": "/api/chat?do=trial"
+    },
+    {
       "source": "/api/board-lean",
       "destination": "/api/chat?do=board-lean"
     },
@@ -124,6 +128,22 @@
     },
     {
       "source": "/lo-trinh",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/bai-mau",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/bai-mau/:dang",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/on-tron",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/the-cong-thuc",
       "destination": "/index.html"
     },
     {
@@ -275,6 +295,22 @@
       "destination": "/index.html"
     },
     {
+      "source": "/quan-ly-tai-chinh",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/en/quan-ly-tai-chinh",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/bao-cao-tai-chinh",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/en/bao-cao-tai-chinh",
+      "destination": "/index.html"
+    },
+    {
       "source": "/bao-cao-ca-nhan",
       "destination": "/index.html"
     },
@@ -296,6 +332,26 @@
     },
     {
       "source": "/luyen-lop/:grade",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/quoc-te/:c",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/quoc-te/:c/:l",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/en/quoc-te",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/en/quoc-te/:c",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/en/quoc-te/:c/:l",
       "destination": "/index.html"
     }
   ]

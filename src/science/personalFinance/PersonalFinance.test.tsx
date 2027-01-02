@@ -25,6 +25,7 @@ test("budget and decision outputs react to input and flag invalid fields", () =>
 test("Vietnamese edition renders", () => {
   render(<PersonalFinance lang="vi" />);
   expect(screen.getByText("Trả nợ hay đầu tư?", { selector: "h3" })).toBeTruthy();
+  expect(screen.getByRole("link", { name: /Vì sao dòng tiền quan trọng/ })).toHaveAttribute("href", "/quan-ly-tai-chinh");
 });
 
 test("debt order and net worth tools respond to input", () => {

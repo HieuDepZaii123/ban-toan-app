@@ -1,5 +1,7 @@
 import katex from "katex";
-import { lazy, Suspense, useMemo, useState } from "react";
+import { lazy, Suspense, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { RouteContext } from "../lib/routeContext.ts";
+import { emptyWork, readWork, modelScore, saveWork, type ModelWork } from "./modelProgress.ts";
 import { fmt } from "../lib/format.ts";
 import { A } from "../lib/route.tsx";
 import { MathText } from "../ui/MathText.tsx";
@@ -20,6 +22,9 @@ const num = (value: number, digits: number, lang: Lang) => {
 /** Các bài "Toán trong khoa học" theo khuôn có mô phỏng của một mảng. */
 export function ScienceModels({ area, lang }: { area: ScienceId; lang: Lang }) {
   const lessons = modelLessonsFor(area);
+  const route = useContext(RouteContext);
+  const requested = new URLSearchParams(route?.search ?? "").get("mo-phong");
+  const selected = lessons.find(l => l.id === requested);
   if (lessons.length === 0) return null;
   return (
     <section className="science-models" aria-labelledby={`science-models-${area}`}>
@@ -27,27 +32,51 @@ export function ScienceModels({ area, lang }: { area: ScienceId; lang: Lang }) {
       <p>{lang === "en"
         ? "Each lesson starts from a real question, builds the model, lets you move it, then ends with three questions in the graduation-exam format."
         : "Mỗi bài bắt đầu từ một câu hỏi có thật, dựng mô hình, cho bạn thử bằng thanh trượt, rồi kết thúc bằng ba câu theo cấu trúc đề thi tốt nghiệp."}</p>
-      {lessons.map((lesson, index) => <Lesson key={lesson.id} lesson={lesson} lang={lang} open={index === 0} />)}
+      {lessons.map((lesson, index) => <Lesson key={lesson.id} lesson={lesson} lang={lang} open={selected ? lesson === selected : index === 0}
+        focus={lesson === selected} />)}
     </section>
   );
 }
 
-function Lesson({ lesson, lang, open }: { lesson: ModelLesson; lang: Lang; open: boolean }) {
+function Lesson({ lesson, lang, open, focus }: { lesson: ModelLesson; lang: Lang; open: boolean; focus: boolean }) {
   const [compare, setCompare] = useState(false);
-  const [value, setValue] = useState(lesson.slider.initial);
+  const Link = useContext(RouteContext) ? A : "a";
+  const target = useRef<HTMLDetailsElement>(null);
+  const [work, setWork] = useState(() => readWork(lesson));
+  const [saved, setSaved] = useState(true);
+  const { value } = work;
+  const score = modelScore(lesson, work);
+  const en = lang === "en";
+  useEffect(() => {
+    if (!focus || !target.current) return;
+    target.current.open = true;
+    target.current.scrollIntoView?.({ block: "start" });
+    target.current.querySelector("summary")?.focus({ preventScroll: true });
+  }, [focus]);
+  function change(patch: Partial<ModelWork>) {
+    const next = { ...work, updated: Date.now(), ...patch };
+    setWork(next);
+    setSaved(saveWork(lesson, next));
+  }
+  function reset() {
+    if (window.confirm(en ? "Clear this lesson’s answers and slider?" : "Xóa câu trả lời và đặt lại thanh trượt của riêng bài này?")) {
+      change(emptyWork(lesson));
+    }
+  }
   const model = useMemo(() => katex.renderToString(lesson.model, { displayMode: true, throwOnError: false, output: "htmlAndMathml" }), [lesson.model]);
   return (
-    <details className="model-lesson" open={open}>
+    <details ref={target} className="model-lesson topic-anchor" open={open} id={"model-" + lesson.id}>
       <summary>
         <small>{pick(lesson.strand, lang)}</small>
         <strong>{pick(lesson.title, lang)}</strong>
+        {work.updated > 0 && <small>{en ? "Correct" : "Số ý đúng"} · {score.right}/{score.total}</small>}
       </summary>
       <p className="model-question"><MathText text={pick(lesson.question, lang)} /></p>
       <div className="model-lab">
         <ModelChart lesson={lesson} value={value} lang={lang} />
         <div>
           <Slider label={pick(lesson.slider.label, lang)} value={value} min={lesson.slider.min} max={lesson.slider.max}
-            step={lesson.slider.step} suffix={lesson.slider.unit} onChange={setValue} />
+            step={lesson.slider.step} suffix={lesson.slider.unit} onChange={value => change({ value })} />
           <dl className="model-metrics">
             {lesson.metrics(value).map((metric) => (
               <div key={metric.label[0]}>
@@ -80,9 +109,16 @@ function Lesson({ lesson, lang, open }: { lesson: ModelLesson; lang: Lang; open:
       </ol>
       <h3>{lang === "en" ? "Where the model stops" : "Giới hạn của mô hình"}</h3>
       <p><MathText text={pick(lesson.limit, lang)} /></p>
-      <ExamPractice lesson={lesson} lang={lang} />
+      {lesson.source && <p>{en ? "Reference" : "Tham khảo"} · <a href={lesson.source.href}>{lesson.source.label}</a></p>}
+      <ExamPractice lesson={lesson} lang={lang} work={work} change={change} />
+      <div className="model-result">
+        <strong>{en ? "Correct" : "Số ý đúng"} · {score.right}/{score.total}</strong>
+        {score.complete && <a href="#du-an">{en ? "Try the project" : "Thử sức với dự án"}</a>}
+        {work.updated > 0 && <button type="button" className="text-btn" onClick={reset}>{en ? "Reset this lesson" : "Làm lại bài này"}</button>}
+      </div>
+      {!saved && <p role="alert">{en ? "Storage unavailable. Changes are temporary." : "Trình duyệt không thể lưu. Thay đổi chỉ có hiệu lực tạm thời."}</p>}
       <p className="model-links">
-        {lesson.links.map((link) => <A key={link.href} href={link.href}>{pick(link.label, lang)}</A>)}
+        {lesson.links.map((link) => <Link key={link.href} href={link.href}>{pick(link.label, lang)}</Link>)}
       </p>
     </details>
   );
@@ -96,16 +132,19 @@ function ModelChart({ lesson, value, lang }: { lesson: ModelLesson; value: numbe
   // Extend the scale in whole tick intervals so the selected point stays on the plot.
   const selected = mark && Number.isFinite(mark[1]) ? mark[1] : 0;
   const step = ticks[1]! - ticks[0]!;
-  const yMin = selected < 0 ? Math.floor(selected / step) * step : 0;
+  const yMin = Math.min(ticks[0]!, selected < 0 ? Math.floor(selected / step) * step : 0);
   const scale = Math.max(1, Math.ceil(selected / top));
   const yMax = top * scale;
   const yTicks = ticks.map(tick => tick * scale);
-  if (yMin < 0) yTicks.unshift(yMin);
+  if (yMin < ticks[0]!) yTicks.unshift(yMin);
   const x = (u: number) => L + ((W - L - R) * u) / xMax;
   const y = (v: number) => T + (H - T - B) * ((yMax - v) / (yMax - yMin));
   let d = "";
   let pen = false;
-  for (let i = 0; i <= 240; i++) {
+  const { min, max, step: increment } = lesson.slider;
+  const samples = lesson.chart.discrete ? Array.from({ length: Math.round((max - min) / increment) + 1 },
+    (_, i) => min + i * increment) : null;
+  for (let i = 0; !samples && i <= 240; i++) {
     const u = (xMax * i) / 240;
     const v = lesson.curve(u, value);
     if (!Number.isFinite(v) || v < yMin - 1e-9 || v > yMax) {
@@ -128,7 +167,9 @@ function ModelChart({ lesson, value, lang }: { lesson: ModelLesson; value: numbe
       {xTicks.map((u) => <text key={`x${u}`} x={x(u)} y={H - B + 18} textAnchor="middle">{num(u, 2, lang)}</text>)}
       <text x={W - R} y={H - 4} textAnchor="end" className="axis">{pick(lesson.chart.xLabel, lang)}</text>
       <text x={L} y={T - 2} className="axis">{pick(lesson.chart.yLabel, lang)}</text>
-      <path d={d} className="curve" />
+      {samples ? samples.map(u => (
+        <circle key={u} cx={x(u)} cy={y(lesson.curve(u, value))} r="2.3" className="sample" />
+      )) : <path d={d} className="curve" />}
       {shown ? <>
         <line x1={L} x2={x(shown[0])} y1={y(shown[1])} y2={y(shown[1])} className="guide" />
         <line x1={x(shown[0])} x2={x(shown[0])} y1={y(shown[1])} y2={H - B} className="guide" />
@@ -138,16 +179,12 @@ function ModelChart({ lesson, value, lang }: { lesson: ModelLesson; value: numbe
   );
 }
 
-function ExamPractice({ lesson, lang }: { lesson: ModelLesson; lang: Lang }) {
+function ExamPractice({ lesson, lang, work, change }: {
+  lesson: ModelLesson; lang: Lang; work: ModelWork; change: (patch: Partial<ModelWork>) => void;
+}) {
   const en = lang === "en";
-  const [mcq, setMcq] = useState<number | null>(null);
-  const [tf, setTf] = useState<Record<number, boolean>>({});
-  const [tfChecked, setTfChecked] = useState(false);
-  const [typed, setTyped] = useState("");
-  const [shortChecked, setShortChecked] = useState(false);
-  const tfRight = lesson.tf.items.filter((item, i) => tf[i] === item.truth).length;
-  const typedValue = Number(typed.replace(/\s/g, "").replace(",", "."));
-  const shortRight = typed.trim() !== "" && Math.abs(typedValue - lesson.short.answer) < 1e-9;
+  const { mcq, tf, tfChecked, typed, shortChecked } = work;
+  const { tfRight, shortRight } = modelScore(lesson, work);
   return (
     <section className="model-exam" aria-label={en ? "Exam-format practice" : "Luyện theo cấu trúc đề"}>
       <h3>{en ? "Practice in the graduation-exam format" : "Luyện theo cấu trúc đề thi tốt nghiệp THPT"}</h3>
@@ -156,7 +193,7 @@ function ExamPractice({ lesson, lang }: { lesson: ModelLesson; lang: Lang }) {
         <p><MathText text={pick(lesson.mcq.prompt, lang)} /></p>
         <div className="model-options" role="group" aria-label={en ? "Options" : "Phương án"}>
           {lesson.mcq.options.map((option, i) => (
-            <button key={i} type="button" aria-pressed={mcq === i} onClick={() => setMcq(i)}>
+            <button key={i} type="button" aria-pressed={mcq === i} onClick={() => change({ mcq: i })}>
               {"ABCD"[i]}. <MathText text={typeof option === "string" ? option : pick(option, lang)} />
             </button>
           ))}
@@ -175,13 +212,13 @@ function ExamPractice({ lesson, lang }: { lesson: ModelLesson; lang: Lang }) {
           <div className="model-tf" key={item.text[0]}>
             <p>{"abcd"[i]}) <MathText text={pick(item.text, lang)} /></p>
             <span role="group" aria-label={`${en ? "Statement" : "Ý"} ${"abcd"[i]}`}>
-              <button type="button" aria-pressed={tf[i] === true} onClick={() => { setTf({ ...tf, [i]: true }); setTfChecked(false); }}>{en ? "True" : "Đúng"}</button>
-              <button type="button" aria-pressed={tf[i] === false} onClick={() => { setTf({ ...tf, [i]: false }); setTfChecked(false); }}>{en ? "False" : "Sai"}</button>
+              <button type="button" aria-pressed={tf[i] === true} onClick={() => change({ tf: { ...tf, [i]: true }, tfChecked: false })}>{en ? "True" : "Đúng"}</button>
+              <button type="button" aria-pressed={tf[i] === false} onClick={() => change({ tf: { ...tf, [i]: false }, tfChecked: false })}>{en ? "False" : "Sai"}</button>
             </span>
             {tfChecked ? <p className={tf[i] === item.truth ? "fb good" : "fb bad"}><MathText text={pick(item.why, lang)} /></p> : null}
           </div>
         ))}
-        <button type="button" className="model-check" onClick={() => setTfChecked(true)} disabled={Object.keys(tf).length < lesson.tf.items.length}>
+        <button type="button" className="model-check" onClick={() => change({ tfChecked: true })} disabled={Object.keys(tf).length < lesson.tf.items.length}>
           {en ? "Check" : "Kiểm tra"}
         </button>
         {tfChecked ? <p className="fb" role="status">{en ? `${tfRight} of 4 statements right.` : `Đúng ${tfRight}/4 ý.`}</p> : null}
@@ -190,9 +227,9 @@ function ExamPractice({ lesson, lang }: { lesson: ModelLesson; lang: Lang }) {
         <p className="part">{en ? "Part III · Short answer" : "Phần III · Trả lời ngắn"}</p>
         <p><MathText text={pick(lesson.short.prompt, lang)} /></p>
         <div className="model-short">
-          <input value={typed} inputMode="decimal" aria-label={en ? "Your answer" : "Đáp số của bạn"}
-            onChange={(event) => { setTyped(event.target.value); setShortChecked(false); }} />
-          <button type="button" className="model-check" onClick={() => setShortChecked(true)} disabled={typed.trim() === ""}>{en ? "Check" : "Kiểm tra"}</button>
+          <input maxLength={32} value={typed} inputMode="decimal" aria-label={en ? "Your answer" : "Đáp số của bạn"}
+            onChange={(event) => change({ typed: event.target.value, shortChecked: false })} />
+          <button type="button" className="model-check" onClick={() => change({ shortChecked: true })} disabled={typed.trim() === ""}>{en ? "Check" : "Kiểm tra"}</button>
         </div>
         {shortChecked ? (
           <p className={shortRight ? "fb good" : "fb bad"} role="status">

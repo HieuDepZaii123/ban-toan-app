@@ -128,3 +128,22 @@ test("the chemistry shortcuts lead to the level tabs, models, exercises and proj
   expect(links).toHaveLength(4);
   for (const link of links) expect(document.getElementById(link.hash.slice(1))).not.toBeNull();
 });
+
+test("science search finds simulations without accents, clears empty results and resumes the last lesson", () => {
+  setLang("vi");
+  const first = renderAt("/khoa-hoc/python", <ScienceStudy id="python" />);
+  const slider = first.container.querySelector("#model-tong-vong-lap input[type=range]")!;
+  fireEvent.change(slider, { target: { value: "9" } });
+  first.unmount();
+  const { container } = renderAt("/khoa-hoc", <ScienceDesk path="/khoa-hoc" />);
+  expect(screen.getByRole("link", { name: /^Học tiếp/ })).toHaveAttribute("href", "/khoa-hoc/python?mo-phong=tong-vong-lap");
+  const search = screen.getByRole("searchbox", { name: "Tìm theo chủ đề hoặc mô phỏng" });
+  fireEvent.change(search, { target: { value: "be nuoc" } });
+  expect(container.querySelector(".science-list a[href='/khoa-hoc/lien-mon']")).not.toBeNull();
+  expect(screen.getByRole("link", { name: "Vừa bơm vừa xả, khi nào đầy bể?" })).toHaveAttribute("href", "/khoa-hoc/lien-mon?mo-phong=be-nuoc");
+  fireEvent.change(search, { target: { value: "zzzzz" } });
+  expect(container.querySelectorAll(".science-list a")).toHaveLength(0);
+  expect(screen.getByText("Không tìm thấy mảng phù hợp.")).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Xóa tìm kiếm" }));
+  expect(container.querySelectorAll(".science-list a")).toHaveLength(sciences.length);
+});

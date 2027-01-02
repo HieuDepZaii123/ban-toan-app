@@ -16,6 +16,8 @@ import { licenseHash } from "../pay/store.ts";
 import { isAccountPass } from "../../src/premium/accountPass.ts";
 import type { TierId } from "../../src/premium/tiers.ts";
 import { activeEntitlements, bestEntitlement, dropPass, issuePass, ownsPass, type Entitlement } from "./passes.ts";
+import { isTrialKey } from "../../src/premium/trialKey.ts";
+import { forgetTrialUser, linkTrial, trialLinkedTo } from "../trial/trial.ts";
 
 export const ACCOUNT_MAX_BYTES = 4 * 1024;
 const DAY = 86_400_000;
@@ -109,6 +111,13 @@ export function accountApi(db: SqlClient, env: AccountEnv) {
   async function linkKey(found: AuthUser, body: Record<string, unknown>): Promise<Response> {
     const key = typeof body.key === "string" ? body.key.trim() : "";
     if (!/^bt_[A-Za-z0-9_-]{16,128}$/.test(key)) return json(400, { error: "key" });
+    if (isTrialKey(key)) {
+      const linked = await linkTrial(db, found.id, key);
+      if (linked.ok) return me(found);
+      if (linked.error === "used") return json(409, { error: "trial_used", message: "Tài khoản này đã dùng thử rồi. / This account has already had a trial." });
+      if (linked.error === "linked_elsewhere") return json(409, { error: "linked_elsewhere", message: "Mã này đã gắn với một tài khoản khác. / This key is linked to another account." });
+      return json(404, { error: "key" });
+    }
     const order = await env.store().getByLicense(licenseHash(key));
     if (!order || order.status !== "paid" || order.paidAt === null) return json(404, { error: "key" });
     await ensureSchema(db);
@@ -129,6 +138,7 @@ export function accountApi(db: SqlClient, env: AccountEnv) {
   async function checkKey(found: AuthUser, body: Record<string, unknown>): Promise<Response> {
     const key = typeof body.key === "string" ? body.key.trim() : "";
     if (isAccountPass(key)) return json(200, { linked: await ownsPass(db, found.id, key), tier: null });
+    if (isTrialKey(key)) return json(200, await trialLinkedTo(db, found.id, key));
     const order = /^bt_[A-Za-z0-9_-]{16,128}$/.test(key) ? await env.store().getByLicense(licenseHash(key)) : null;
     if (!order) return json(200, { linked: false, tier: null });
     await ensureSchema(db);
@@ -185,6 +195,7 @@ export function accountApi(db: SqlClient, env: AccountEnv) {
       // Quyền đã mua tách khỏi tài khoản nhưng đơn vẫn còn: mã gói vẫn dùng được.
       await tx.query("DELETE FROM entitlements WHERE user_id = $1 AND source = 'order'", [found.id]);
     });
+    await forgetTrialUser(db, found.id);
     return json(200, { ok: true });
   }
 

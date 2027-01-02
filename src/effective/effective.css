@@ -1,0 +1,38 @@
+/* Bài mẫu, ôn trộn, nhịp làm đề: dùng lại thẻ ôn lỗi sai (.review-card), chỉ thêm phần riêng. */
+.faded-stages { display: flex; gap: 6px; list-style: none; padding: 0; margin: 0 0 14px; flex-wrap: wrap; }
+.faded-stages li { padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 0.85rem; color: var(--ink-soft); }
+.faded-stages li[aria-current="step"] { border-color: var(--accent); color: inherit; font-weight: 600; }
+.faded-stages li.is-done { border-color: var(--ok); color: var(--ok); }
+.faded-steps { margin: 10px 0 12px; padding-left: 1.4rem; }
+.faded-steps li { margin: 0 0 6px; }
+.faded-hidden { display: inline-block; padding: 2px 10px; border: 1px dashed var(--line); border-radius: 8px; color: var(--ink-soft); }
+.faded-ask { margin: 12px 0; padding: 12px 14px; border-radius: 12px; background: var(--sheet); border: 1px solid var(--accent); }
+.faded-ask h3 { margin: 0 0 8px; font-size: 1rem; }
+.faded-ask .choice { margin-bottom: 8px; }
+.faded-note { width: 100%; min-height: 64px; box-sizing: border-box; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; font: inherit; background: var(--paper, transparent); color: inherit; }
+.faded-list { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 8px; }
+.faded-list a { display: grid; gap: 2px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--sheet); color: inherit; text-decoration: none; min-height: 44px; }
+.faded-list a:hover, .faded-list a:focus-visible { border-color: var(--accent); }
+.faded-list small { color: var(--ink-soft); }
+.faded-list .is-solved small { color: var(--ok); }
+.cause-pick { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 10px; }
+.cause-pick .text-btn { min-height: 44px; }
+.cause-pick .text-btn[aria-pressed="true"] { border-color: var(--accent); font-weight: 600; }
+.cause-tip { margin: 0 0 10px; }
+.pacing { border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; margin: 0 0 16px; background: var(--sheet); }
+.pacing h3 { margin: 0 0 8px; }
+.pacing table { width: 100%; border-collapse: collapse; margin: 0 0 10px; font-variant-numeric: tabular-nums; }
+.pacing th, .pacing td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--line); }
+.pacing td.is-over { color: var(--clay); font-weight: 600; }
+.pacing ul { margin: 0 0 8px; padding-left: 1.2rem; }
+.mix-progress { font-variant-numeric: tabular-nums; }
+/* Phân số trong lựa chọn cao hơn dòng chữ một chút: không hiện thanh cuộn dọc nhỏ cạnh phân số. */
+.review-card .choice-body, .faded-ask .choice-body { overflow-y: hidden; padding-block: 3px; }
+.sure-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 10px; }
+.sure-pick span { color: var(--ink-soft); font-size: 0.9rem; }
+.sure-pick .text-btn { min-height: 40px; }
+.sure-pick .text-btn[aria-pressed="true"] { border-color: var(--accent); font-weight: 600; }
+.sure-note { font-weight: 600; }
+.fc-grade .text-btn, .fc-grade .pay-btn { min-height: 44px; }
+.fc-groups { margin: 8px 0 16px; }
+.fc-groups summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }

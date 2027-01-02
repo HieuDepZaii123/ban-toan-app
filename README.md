@@ -14,6 +14,8 @@ Bàn Toán là ứng dụng học và luyện toán từ tiểu học đến đ�
 | Dựng hình, khám phá quỹ tích và luyện đo đạc với sổ thực địa | [Xưởng hình](https://ban-toan.vercel.app/xuong-hinh), [Trạm đo](https://ban-toan.vercel.app/xuong-hinh?khu=thuc-dia&cong-cu=tram-do), [Survey station](https://ban-toan.vercel.app/en/xuong-hinh?khu=thuc-dia&cong-cu=tram-do) |
 | Khám phá ứng dụng của toán trong khoa học, dữ liệu và tài chính | [Khoa học](https://ban-toan.vercel.app/khoa-hoc), [nghiên cứu](https://ban-toan.vercel.app/nghien-cuu) |
 | Soạn và xuất phiếu học PDF hoặc Word | [Soạn tài liệu](https://ban-toan.vercel.app/soan-tai-lieu) |
+| Ghi thu chi theo ngày, xem số dư thấp nhất, quỹ khẩn cấp và dự báo dòng tiền | [Tài chính cá nhân](https://ban-toan.vercel.app/quan-ly-tai-chinh) ([English](https://ban-toan.vercel.app/en/quan-ly-tai-chinh)) |
+| Phân biệt doanh thu, chi phí, lợi nhuận; đọc báo cáo kết quả kinh doanh; nối sổ cái với bảng cân đối kế toán | [Đọc báo cáo tài chính](https://ban-toan.vercel.app/bao-cao-tai-chinh) ([English](https://ban-toan.vercel.app/en/bao-cao-tai-chinh)) |
 
 [Danh mục](src/content/cards.ts) có **19 chuyên đề** Trong đó, 15 chuyên đề THPT thuộc bốn mạch đại số, giải tích, hình học và xác suất thống kê. Bốn chuyên đề bậc đại học gồm đại số tuyến tính, giải tích nâng cao, xác suất nâng cao và các phân phối thường gặp.
 
