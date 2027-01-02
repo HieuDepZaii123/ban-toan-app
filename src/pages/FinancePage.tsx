@@ -26,6 +26,7 @@ import {
   type LedgerEntry,
   type LedgerState,
 } from "../finance/cashflow.ts";
+import { SavingsPlanner } from "../finance/SavingsPlanner.tsx";
 import { FinanceNav } from "../finance/FinanceNav.tsx";
 import { liveParse } from "../finance/format.ts";
 import { GuideSections } from "../finance/GuideBlockView.tsx";
@@ -695,6 +696,8 @@ export function FinancePage() {
           </section>
         </aside>
       </section>
+
+      <SavingsPlanner lang={lang} surplus={summary.net} hasEntries={state.entries.length > 0} cashShortfall={summary.minBalance < 0} />
 
       <article className="cf-guide" aria-labelledby={`${uid}-guide-title`}>
         <header className="cf-guide-head">
