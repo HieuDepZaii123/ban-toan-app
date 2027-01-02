@@ -1,3 +1,4 @@
+import { TopicExtension } from "./TopicExtension.tsx";
 import { ConceptPractice } from "../ui/ConceptPractice.tsx";
 import { loadApplications } from "../content/applications/load.ts";
 import type { Applications } from "../content/applications/types.ts";
@@ -137,6 +138,7 @@ export function KnowledgeRead({ topicId }: { topicId: string }) {
     <section className="knowledge" aria-labelledby="knowledge-title">
       <h2 id="knowledge-title">{t(ui, "Kiến thức tổng quát và chi tiết", "Overview and details")}</h2>
       <Everyday id={topicId} reading={reading} />
+      <TopicExtension key={topicId} topicId={topicId} />
       {KNOWLEDGE_STORIES[topicId] ? (
         <div className="kn-story">
           <h3>{t(ui, "Câu chuyện kiến thức", "The story of this topic")}</h3>
