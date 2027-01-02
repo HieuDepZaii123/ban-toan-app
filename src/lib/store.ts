@@ -775,16 +775,19 @@ export function recordDss(
   if (prev && prev.score === score && prev.picks.every((pick, index) => pick === picks[index])) return;
   const right = { ...data.right };
   const wrong = { ...data.wrong };
+    const error = { ...data.error };
   if (score === 4) {
     right[key] = true;
     delete wrong[key];
-    commit({ ...data, right, wrong, scores: { ...data.scores, [key]: { picks, score } } });
+      delete error[key];
+      commit({ ...data, right, wrong, error, scores: { ...data.scores, [key]: { picks, score } } });
     recordStudyDay();
     recordDailyAnswer();
   } else {
     delete right[key];
     wrong[key] = score;
-    commit({ ...data, right, wrong, scores: { ...data.scores, [key]: { picks, score } } });
+      error[key] ??= "other";
+      commit({ ...data, right, wrong, error, scores: { ...data.scores, [key]: { picks, score } } });
   }
 }
 
