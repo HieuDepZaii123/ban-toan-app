@@ -52,4 +52,4 @@ npm run preview       # local preview of production build
 npm run test:seo      # SEO regression test
 ```
 
-Production canonical URL: `https://ban-toan.vercel.app` (set in `scripts/seo-meta.ts` and `docs/brand-seo.md`).
+Production canonical URL: `https://ban-toan.vercel.app` (set in `scripts/seo-meta.ts` and `docs/operations/brand-seo.md`).

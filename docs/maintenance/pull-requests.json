@@ -1,0 +1,137 @@
+[
+  {
+    "n": 263,
+    "title": "Đăng nhập ở máy khác là dùng được gói đã gắn vào tài khoản",
+    "head": "feat/goi-theo-tai-khoan",
+    "base": "main",
+    "sha": "14956ae9bf128cb992eade8b87133ca3fba15265",
+    "draft": false,
+    "mergeable": true
+  },
+  {
+    "n": 262,
+    "title": "Bản đồ kiến thức: mức vững cần bốn câu đúng, bớt cảnh báo thừa",
+    "head": "fix/ban-do-hieu-chinh",
+    "base": "main",
+    "sha": "e1d15e0e2e3c80a7a7cfb20272ed92d11bfc1bfd",
+    "draft": false,
+    "mergeable": null
+  },
+  {
+    "n": 261,
+    "title": "Mở được /tai-khoan và /lo-trinh khi tải thẳng đường dẫn",
+    "head": "fix/trang-tai-khoan",
+    "base": "main",
+    "sha": "28f8ae44e301607ee779498d8878d3bec0d5b6d0",
+    "draft": false,
+    "mergeable": null
+  },
+  {
+    "n": 260,
+    "title": "feat: DevOps learning track — Linux, Git, GitHub, commits, PRs, tests, CI/CD",
+    "head": "feat/devops-learning-track",
+    "base": "main",
+    "sha": "a2b6f21d2afff42e15cc819c595aa9fe551377fa",
+    "draft": true,
+    "mergeable": true
+  },
+  {
+    "n": 259,
+    "title": "fix(learn): kiểm định BKT bằng câu mới không trợ giúp, tách xác nhận vận dụng",
+    "head": "fix/bkt-evidence-pr249",
+    "base": "main",
+    "sha": "aac4fba45f9dd076b978321df09cba53f83243b9",
+    "draft": true,
+    "mergeable": null
+  },
+  {
+    "n": 257,
+    "title": "Adapt the ECC toolkit in .claude/ to this repo",
+    "head": "claude/nice-newton-3o9qtj",
+    "base": "main",
+    "sha": "78d252c32169d506509c57b14d4e13264a53f0af",
+    "draft": false,
+    "mergeable": null
+  },
+  {
+    "n": 254,
+    "title": "Thêm phần vấn đề của giáo dục hiện nay và giải pháp của Bàn Toán",
+    "head": "feat/education-challenges-20261229",
+    "base": "main",
+    "sha": "1d3f2e6334e5509f6257c24b9311f6ae6fb65b41",
+    "draft": true,
+    "mergeable": null
+  },
+  {
+    "n": 253,
+    "title": "[QA ONLY] Kiểm thử tích hợp PR #99 và #165 trên main",
+    "head": "qa/integration-privacy-tutor-20261229",
+    "base": "main",
+    "sha": "e5ee5ddc3ce3f6e32fcc1d0f1545f9f86957d6bb",
+    "draft": true,
+    "mergeable": null
+  },
+  {
+    "n": 242,
+    "title": "Sửa bảo mật CSV và tổng hợp sổ điểm theo tên nhất quán",
+    "head": "fix/classroom-csv-gradebook-20261229",
+    "base": "main",
+    "sha": "8e178e6508403f4ca8439afa0275699994761c2a",
+    "draft": false,
+    "mergeable": null
+  },
+  {
+    "n": 202,
+    "title": "Phân tích dữ liệu: kiểm tra chất lượng, biểu đồ và bốn dự án thực hành",
+    "head": "feat/data-review-charts",
+    "base": "main",
+    "sha": "b81b6b858531986fcd3a106a2b9986bcca341511",
+    "draft": false,
+    "mergeable": null
+  },
+  {
+    "n": 201,
+    "title": "Kiểm tra độc lập bốn kiểm định thống kê bằng 1.021 mẫu SciPy",
+    "head": "test/statistics-scipy",
+    "base": "main",
+    "sha": "2545275965771ed2d649a79cfbd8dc6ba7242512",
+    "draft": false,
+    "mergeable": null
+  },
+  {
+    "n": 165,
+    "title": "Làm mới giao diện gia sư AI: màn chào, câu thử nhanh, mở lời giải từng bước",
+    "head": "feat/gia-su-giao-dien",
+    "base": "main",
+    "sha": "7c67b07ef5a2e395132c9a9f3242a9ef75d682bb",
+    "draft": true,
+    "mergeable": null
+  },
+  {
+    "n": 140,
+    "title": "Gia sư nhận diện ngộ nhận, giải thích bằng ví dụ và cho thử lại",
+    "head": "feat/tutor-misconceptions-2612",
+    "base": "main",
+    "sha": "c016dc5da4f0eb53c5dbda458df31bcde44c3bb1",
+    "draft": false,
+    "mergeable": null
+  },
+  {
+    "n": 99,
+    "title": "Bảo mật dữ liệu: mục Dữ liệu của tôi, công tắc sao lưu và quyền theo Luật Bảo vệ dữ liệu cá nhân",
+    "head": "feat/du-lieu-cua-toi",
+    "base": "main",
+    "sha": "051473978e3dc138e350d68e4c2afcdbf6f01e1d",
+    "draft": true,
+    "mergeable": null
+  },
+  {
+    "n": 86,
+    "title": "Đồng bộ logo, giữ tên miền Vercel đang hoạt động và sửa cấu hình Supabase",
+    "head": "fix/vercel-production",
+    "base": "main",
+    "sha": "d7f5f032bca8025b0cda7f03db8908ac1af0888f",
+    "draft": false,
+    "mergeable": null
+  }
+]

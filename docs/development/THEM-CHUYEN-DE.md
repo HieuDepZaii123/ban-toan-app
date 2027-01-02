@@ -1,6 +1,6 @@
 # Thêm một chuyên đề
 
-[Quay lại tài liệu](README.md)
+[Quay lại tài liệu](../README.md)
 
 1. Thêm thẻ trong `src/content/cards.ts` và phần Nhìn / Làm / Kết trong `src/content/guides.ts`. `catalog.ts` ghép hai tệp đó cho tờ đang mở.
 2. Chuẩn bị các biến thể trong `src/content/vary/`, gồm cả `concept/` và `dss/`. Viết `src/content/<id>.ts` xuất `lesson` và `questions`, rồi nối vào `src/content/loadTopic.ts`. `scripts/banks.ts` chỉ để `npm test` đối chiếu toàn bộ tờ, trang không import tệp đó. Đặt `status: "ready"` và `questions` bằng số câu.
