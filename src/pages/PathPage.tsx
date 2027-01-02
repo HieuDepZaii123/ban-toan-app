@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import "../effective/effective.css";
 import "../path/path.css";
+import { PathAbout } from "../path/PathAbout.tsx";
 import { loadSure, noteSure, saveSure, sureNote, type Sureness } from "../effective/confidence.ts";
 import { dangsByTopic, FREE_DANGS } from "../effective/faded.ts";
 import { SurePick } from "../effective/SurePick.tsx";
@@ -344,6 +345,8 @@ export function PathPage() {
     : [];
   const measured = ranked.filter((topic) => estimates.get(topic)?.measured).length;
   const diagSize = grade ? DIAG_TOPICS[grade].length : 0;
+  // Người chưa có kết quả nào thấy phần lợi ích mở sẵn ngay sau bước bắt đầu.
+  const newcomer = state.rows.length === 0 && !state.diag && !skipCheck && !!grade;
 
   return (
     <PageFrame
@@ -351,8 +354,8 @@ export function PathPage() {
       title={t(lang, "Lộ trình học của riêng bạn", "A study path made for you")}
       lead={t(
         lang,
-        "Làm một bài kiểm tra ngắn, Bàn Toán biết bạn vững chủ đề nào và còn hổng ở đâu, rồi xếp từng ngày tới ngày thi: chủ đề nặng điểm mà còn yếu học trước, chủ đề vừa học quay lại sau vài ngày, mỗi tuần một đề thi thử. Mỗi bài bạn làm xong, lộ trình tự lập lại.",
-        "Take a short check and Bàn Toán sees which topics you have and where the gaps are, then plans each day up to exam day: heavy, weak topics first, topics you just studied come back after a few days, one mock paper a week. After every set you finish, the path re-plans itself.",
+        "Mỗi người học một lộ trình khác nhau. Bàn Toán xem bạn đang vững và còn hổng ở đâu, rồi mỗi ngày chỉ ra việc đáng làm nhất cho tới ngày thi.",
+        "Every learner gets a different path. Bàn Toán sees where you are solid and where the gaps are, then shows the most useful work for each day up to exam day.",
       )}
     >
       {grade && !editSetup ? (
@@ -407,6 +410,8 @@ export function PathPage() {
               </p>
             </section>
           ) : null}
+
+          {newcomer ? <PathAbout lang={lang} tier={tier} open /> : null}
 
           {today ? (
             <section className="path-card path-today" aria-labelledby="path-today">
@@ -514,12 +519,17 @@ export function PathPage() {
                 );
               })}
             </ul>
+            <p className="lecture-note path-legend">
+              {t(lang, "Vững: từ 75% · Đang lên: 50 đến 75% · Còn yếu: dưới 50%. Con số là khả năng bạn làm đúng một câu thường của chủ đề, tính từ các câu gần đây; câu mới nặng hơn câu cũ.", "Solid: 75% and up · Getting there: 50 to 75% · Weak: under 50%. The figure is your chance of getting an ordinary question in the topic right, from your recent answers; newer answers count more.")}
+            </p>
             {diagEverDone ? (
               <p><button type="button" className="text-btn" onClick={startDiag}>{t(lang, "Làm lại bài kiểm tra đầu vào", "Retake the placement check")}</button></p>
             ) : null}
           </section>
         </>
       )}
+
+      {!newcomer ? <PathAbout lang={lang} tier={tier} open={!grade} /> : null}
 
       <p className="lecture-note">
         {t(lang, "Lộ trình và kết quả chỉ lưu trên máy này, không cần tài khoản. Muốn mang sang máy khác, dùng Sao lưu ở ", "Your path and results stay on this device, no account needed. To move them to another device, use Backup on the ")}
