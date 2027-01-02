@@ -123,7 +123,7 @@ const labels: Record<string, [string, string]> = {
   Formulas: ["Formules", "公式集"], Methods: ["Méthodes", "解法"], "Study notes": ["Fiches de révision", "復習資料"],
   Science: ["Sciences", "科学"], Research: ["Recherche", "研究"], "Mixed drill": ["Exercices variés", "総合演習"],
   "Grades 1–9": ["Classes 1 à 9", "1～9年生"], "Grades 10–12": ["Classes 10 à 12", "10～12年生"],
-  "2025 mock exam": ["Examen blanc 2025", "2025年模試"], "Mistake review": ["Revoir ses erreurs", "間違いの復習"], "Study plan": ["Plan de révision", "学習計画"],
+  "THPT mock exam": ["Examen blanc THPT", "THPT模試"], "Mistake review": ["Revoir ses erreurs", "間違いの復習"], "Study plan": ["Plan de révision", "学習計画"],
   "Mark my working": ["Corriger ma solution", "解答の採点"], "Miss book": ["Carnet d’erreurs", "間違いノート"],
   Assess: ["Évaluation", "実力診断"], Documents: ["Documents", "資料作成"], Workshop: ["Atelier", "図形工房"],
   Calculator: ["Calculatrice", "電卓"], "Personal finance": ["Finances personnelles", "家計管理"],

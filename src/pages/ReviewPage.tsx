@@ -101,7 +101,7 @@ export function ReviewPage() {
         <p className="pay-card">
           <b>{t(lang, "Chưa có đề nào được chấm.", "No scored paper yet.")}</b>
           <span>{t(lang, " Làm một đề thi thử, câu sai sẽ tự vào kế hoạch.", " Sit a mock exam and your missed questions are added to the plan.")}</span>{" "}
-          <A href="/thi-thu">{t(lang, "Làm đề thi thử 2025", "Take a 2025 mock exam")}</A>
+          <A href="/thi-thu">{t(lang, "Làm đề thi thử THPT", "Take a THPT mock exam")}</A>
         </p>
       ) : (
         <>

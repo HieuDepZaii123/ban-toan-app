@@ -168,8 +168,8 @@ export function AccountPage() {
         </section>
       ) : null}
       <p className="pay-note">{t(lang,
-        "Tài khoản chỉ lưu email (ở Supabase, nơi lo đăng nhập), vai trò bạn chọn và gói đã gắn. Xem trang Chính sách mục 3.",
-        "The account stores only your email (at Supabase, which handles sign-in), the role you pick and linked plans. See the Policy page, section 3.")}
+        "Tài khoản chỉ lưu email, vai trò bạn chọn và gói đã gắn. Nơi lưu và cách bảo vệ dữ liệu có ở trang Chính sách, mục 3.",
+        "The account stores only your email, the role you pick and linked plans. Where it is kept and how it is protected is in the Policy page, section 3.")}
         {" "}<A href="/chinh-sach#p-account">{t(lang, "Chính sách", "Policy")}</A></p>
     </PageFrame>
   );

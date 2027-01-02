@@ -148,14 +148,16 @@ export function KnowledgeRead({ topicId }: { topicId: string }) {
       {lang === "vi" ? <p className="lecture-note"><a href={`/en/t/${topicId}`} lang="en">English edition</a></p> : null}
       <div className="kn-path">
         <h3>{t(ui, "Đường dẫn kiến thức", "Knowledge path")}</h3>
-        <p className="lecture-note">{t(ui, "Theo thứ tự phụ thuộc trong math-foundations.txt mục 15.", "Dependency order per math-foundations.txt §15.")}</p>
+        <p className="lecture-note">{t(ui, "Học theo thứ tự từ trên xuống: mỗi chặng dựa vào chặng trước.", "Top to bottom: each stage builds on the one before.")}</p>
         <ol className="kn-stage-list">
           {STAGE_ORDER.map((stage) => {
             const at = stage.stage;
             const current = KNOWLEDGE_STAGE[topicId]?.stage === at;
+            // Only topics that exist, once each: the table also holds old ids without hyphens for saved links.
             const members = Object.entries(KNOWLEDGE_STAGE)
-              .filter(([, info]) => info.stage === at)
-              .map(([id]) => [id, topicById(id)] as [string, ReturnType<typeof topicById>]);
+              .filter(([id, info]) => info.stage === at && topicById(id))
+              .map(([id]) => [id, topicById(id)] as [string, ReturnType<typeof topicById>])
+              .filter(([, topic], i, all) => all.findIndex(([, other]) => (other?.title ?? other?.titleEn) === (topic?.title ?? topic?.titleEn)) === i);
             return (
               <li key={at} className={current ? "kn-stage current" : "kn-stage"}>
                 <span className={`kn-stage-badge ${current ? "is-current" : ""}`}>{at}</span>

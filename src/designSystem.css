@@ -111,9 +111,10 @@ a.study-card:hover { box-shadow: var(--shadow-raise); transform: translateY(-1px
   .topic-bar .tab { flex: 1 0 auto; padding: 0 6px; font-size: .9rem; min-height: var(--touch); }
 }
 
-/* Nút nổi trên điện thoại: nhạc và Hỏi toán xếp chồng ở góc phải, nhỏ gọn, để chữ và đáp án bên trái không bị che.
-   Cuối trang chừa thêm chỗ để đoạn cuối cuộn lên khỏi hai nút. */
+/* Nút nổi trên điện thoại: chỉ còn Hỏi toán ở góc phải. Nút ♪ nhỏ ẩn đi (nhạc vẫn mở được trong Mục lục → Nhạc học),
+   khi nhạc đang phát thì thanh nhạc hiện và xếp trên Hỏi toán. Cuối trang chừa thêm chỗ để đoạn cuối cuộn lên khỏi nút. */
 @media screen and (max-width: 720px) {
+  body:has(.bottom-nav) .study-player.is-mini { display: none; }
   body:has(.bottom-nav) .study-player:not(.is-open) {
     left: auto; right: 12px; width: auto;
     bottom: calc(76px + 52px + env(safe-area-inset-bottom));

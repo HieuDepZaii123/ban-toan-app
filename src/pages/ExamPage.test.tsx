@@ -171,7 +171,7 @@ describe("ExamPage", () => {
     expect(localStorage.getItem(EXAM_KEY)).toBeNull();
 
     await user.click(screen.getByRole("button", { name: "Back" }));
-    expect(screen.getByRole("heading", { level: 1, name: "2025 THPT mock exam" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "THPT mock exam" })).toBeInTheDocument();
   });
 
   test("keeps printing papers for Plus", () => {
