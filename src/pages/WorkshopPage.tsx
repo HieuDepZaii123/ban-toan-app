@@ -10,6 +10,8 @@ import { BoardContext, TriangleLesson, type Triangle } from "../workshop/Triangl
 import { StudyDesk, StudySurface } from "../workshop/FigureStudy.tsx";
 
 const PlaneShop = lazy(() => import("../workshop/PlaneShop.tsx").then(m => ({ default: m.PlaneShop })));
+const ProofBoard = lazy(() => import("../workshop/ProofBoard.tsx").then(m => ({ default: m.ProofBoard })));
+const CustomSolid = lazy(() => import("../workshop/CustomSolid.tsx"));
 const SolidBench = lazy(() => import("../workshop/SolidBench.tsx").then(m => ({ default: m.SolidBench })));
 const Theorems = lazy(() => import("../workshop/Theorems.tsx").then(m => ({ default: m.Theorems })));
 const Centers = lazy(() => import("../workshop/Centers.tsx").then(m => ({ default: m.Centers })));
@@ -52,6 +54,7 @@ const areas = [
     label: ["Dựng hình", "Construct"],
     tools: [
       { label: ["Mặt phẳng 2D", "Plane"], id: "mat-phang", View: PlaneShop },
+      { label: ["Dựng và chứng minh", "Build and prove"], id: "chung-minh", View: ProofBoard },
       { label: ["Hình phức hợp", "Composite figure"], id: "phuc-hop", View: Composite },
       { label: ["Quỹ tích", "Loci"], id: "quy-tich", View: Locus },
       { label: ["Ghép phép biến hình", "Compose transformations"], id: "bien-hinh", View: OrderLab },
@@ -64,6 +67,7 @@ const areas = [
     label: ["Khảo sát khối", "Solids"],
     tools: [
       { label: ["Nhìn hình không gian", "See space geometry"], id: "nhin-3d", View: SpaceView },
+      { label: ["Khối, mặt cắt và chứng minh", "Solids, sections and proofs"], id: "khoi-chung-minh", View: CustomSolid },
       {
         label: ["Kích thước và thể tích", "Dimensions and volume"],
         id: "kich-thuoc", View: SolidBench,

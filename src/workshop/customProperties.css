@@ -1,0 +1,26 @@
+.planeBoard .vertexPicker,.shapeFacts .read-switch,.shapeHeading {
+  display:flex; align-items:center; flex-wrap:wrap; gap:.45rem; margin:.5rem 0;
+}
+.vertexPicker small { flex-basis:100%; overflow-wrap:anywhere; }
+.planeBoard .vertexPicker,.shapeFacts .read-switch { max-height:10rem; overflow:auto; }
+.shapeFacts {
+  background:var(--plot-bg); border:1px solid var(--line); border-radius:12px;
+  margin:.75rem 0; padding:.8rem; font-variant-numeric:tabular-nums; overflow-wrap:anywhere;
+}
+.shapeFacts .shapeHeading { margin-top:0; justify-content:space-between; border-bottom:1px solid var(--line); padding-bottom:.55rem; }
+.shapeHeading select { max-width:100%; color:inherit; background:var(--sheet); padding:.4rem; }
+.shapeReport { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr)); gap:1rem; align-items:center; }
+.shapeFigure { display:grid; gap:.35rem; min-width:0; }
+.shapeReport svg { width:100%; max-height:250px; background:var(--sheet); border-radius:8px; }
+.shapeReport strong,.shapeReport b { color:var(--accent); }
+.shapeReport p { margin:.4rem 0; }
+.shapeReport small { display:block; margin-top:.6rem; }
+.shapeFacts .shapeLayers { justify-content:center; gap:.35rem; margin:.1rem 0 0; max-height:none; overflow:visible; }
+.shapeFacts .shapeLayers button { min-height:34px; padding:0 .7rem; font-size:.82rem; }
+.shapeDiagonals { margin-top:.55rem; padding-top:.55rem; border-top:1px solid var(--line); }
+.shapeDiagonals label { display:inline-flex; flex-wrap:wrap; align-items:center; gap:.4rem; }
+.shapeDiagonals select { color:inherit; background:var(--sheet); border:1px solid var(--line); border-radius:7px; padding:.35rem; max-width:100%; }
+@media (max-width:420px) {
+  .shapeFacts .shapeLayers { max-height:none; }
+  .shapeFacts .shapeLayers button { min-height:44px; }
+}

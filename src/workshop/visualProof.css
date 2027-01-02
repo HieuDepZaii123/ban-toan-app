@@ -1,0 +1,16 @@
+.proofPanel {border:1px solid var(--line);border-radius:14px;background:var(--sheet);color:var(--ink);min-width:0;padding:.8rem;margin:.8rem 0;line-height:1.6;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.proofPanel summary {font-weight:700;cursor:pointer;padding:.3rem;min-height:32px}
+.proofPanel .proofSteps {display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem;margin-top:.6rem}
+.proofPanel .proofNav button[aria-pressed=true] {box-shadow:inset 0 -4px var(--accent);font-weight:bold}
+.proofPanel .proofNav {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.35rem}
+.proofPanel :is(button,select) {border:1px solid currentColor;color:inherit;background:var(--sheet);padding:.35rem .65rem;border-radius:.65rem;font:inherit;min-height:44px;max-width:100%;cursor:pointer}
+.proofPanel button:disabled {opacity:.55;cursor:default}
+.proofPanel :is(input,select,button,summary):focus-visible {outline:3px solid currentColor;outline-offset:3px}
+.proofPanel :is(input,select,button,summary){scroll-margin-block:7rem}
+.proofPanel input[type=range]{display:block;width:100%;min-height:30px;accent-color:var(--accent)}
+.proofPanel p {margin:.35rem 0 .65rem;max-width:65ch}
+.proofPanel .proofFormula {font-size:1.09em;font-weight:650;background:var(--plot-bg);border-left:4px solid var(--accent);padding:.6rem .8rem;border-radius:.35rem}
+.proofPanel svg.proofDiagram {display:block;width:100%;height:auto;max-width:460px;max-height:290px;margin:auto;background:var(--plot-bg);border-radius:.65rem;cursor:default;touch-action:auto}
+.proofPanel .proofDiagram text {font-family:inherit}
+.proofPanel .geRow label {flex:1 1 5rem}
+@media (max-width:450px){.proofPanel {padding:.55rem}.proofPanel .proofNav button {padding:.3rem .4rem}.proofPanel .proofNav {font-size:.93rem}}

@@ -101,3 +101,10 @@
   background: var(--plot-bg); color: var(--ink); border: 1px solid var(--muted);
   border-radius: 8px; min-height: 96px; width: 100%; padding: 8px; font: inherit;
 }
+.leanCheck > * { min-width: 0; overflow-wrap: anywhere; }
+.leanCheck a[download] { display:inline-block; margin-block:5px; text-decoration:underline; color:var(--accent); }
+.writtenProof summary { color:var(--accent); cursor:pointer; font-weight:600; }
+.writtenProof .writtenRefs { color:var(--ink-soft); font-size:.9em; }
+.writtenProof .writtenLines { margin-block:4px; }
+.writtenProof .writtenLines li { padding:4px; border-bottom:1px solid var(--line); }
+.writtenProof .writtenLines li small { opacity:1; }

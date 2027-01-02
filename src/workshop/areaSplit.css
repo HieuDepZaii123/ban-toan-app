@@ -1,0 +1,51 @@
+.planeBoard .areaSplit {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:10px;
+  margin:.65rem 0;
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--plot-bg);
+  font-size:.92rem;
+  font-variant-numeric:tabular-nums;
+  overflow-wrap:anywhere;
+}
+.areaSplit .splitTotal, .areaSplit .splitSave, .areaSplit .splitFormula {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px 16px;
+}
+.areaSplit .splitTotal { justify-content:space-between }
+.areaSplit .splitTotal b, .areaSplit summary { color:var(--accent) }
+.areaSplit summary { cursor:pointer; padding:6px 0; font-weight:600 }
+.areaSplit details small { display:block }
+.areaSplit button,.areaSplit select {
+  justify-self:start;
+  padding:6px 10px;
+  border-radius:9px;
+  border:1px solid var(--line);
+  min-height:44px;
+  max-width:100%;
+  font:inherit;
+  color:var(--ink);
+  background:var(--sheet);
+  cursor:pointer;
+}
+.areaSplit .splitParts { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr)); gap:6px }
+.areaSplit .splitParts button { width:100%; display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; column-gap:6px; text-align:start }
+.areaSplit .splitParts span { grid-row:span 2; border:2px solid; min-width:24px; text-align:center; border-radius:50%; line-height:21px; font-size:.8rem }
+.areaSplit button:hover:enabled, .areaSplit button[aria-pressed=true] { border-color:var(--accent); background:var(--accent-soft) }
+.areaSplit button[aria-pressed=true] { box-shadow:inset 0 0 0 1px var(--accent) }
+.areaSplit button[aria-pressed=true] span { background:var(--ink);color:var(--plot-bg) }
+.areaSplit button:disabled { color:var(--muted); cursor:default }
+.areaSplit .splitFormula span { border-inline-start:4px solid var(--accent); padding-inline-start:7px }
+.areaSplit .splitFormula span+span { border-color:var(--clay) }
+.areaSplit .splitFormula strong { flex-basis:100% }
+.areaSplit .splitSave small { flex:1 1 170px; color:var(--muted) }
+@media(max-width:560px) {
+  .planeBoard .pathBar .splitToggle { flex:1 1 100%; }
+  .areaSplit .splitParts {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .areaSplit .splitParts button {padding:6px;font-size:.86rem}
+}
