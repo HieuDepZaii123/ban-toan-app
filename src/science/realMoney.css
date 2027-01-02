@@ -1,0 +1,7 @@
+.real-money details { margin: 0.5rem 0; padding: 0.5rem 0.75rem; border: 1px solid var(--line, #8884); border-radius: 8px; }
+.real-money summary { cursor: pointer; }
+.real-money label { display: block; margin: 0.75rem 0; }
+.real-money input { display: block; width: 100%; max-width: 20rem; min-height: 44px; font-size: 1rem; }
+.real-money button { min-height: 44px; }
+.real-verdicts { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.real-verdicts button[aria-pressed="true"] { background: var(--accent); color: var(--sheet); }
