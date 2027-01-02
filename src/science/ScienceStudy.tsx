@@ -51,6 +51,7 @@ const FinanceFormulas = named(() => import("./FinanceFormulas.tsx"), "FinanceFor
 const FinanceLab = named(() => import("./FinanceLab.tsx"), "FinanceLab");
 const EconomicsMathLab = named(() => import("./EconomicsMathLab.tsx"), "EconomicsMathLab");
 const BookFairLab = named(() => import("./BookFairLab.tsx"), "BookFairLab");
+const RealMoneyLab = named(() => import("./RealMoneyLab.tsx"), "RealMoneyLab");
 const PositionLab = named(() => import("./PositionLab.tsx"), "PositionLab");
 const ScienceChuyenDe = named(() => import("./ScienceChuyenDe.tsx"), "ScienceChuyenDe");
 const MlAtlas = named(() => import("./mlAtlas/MlAtlas.tsx"), "MlAtlas");
@@ -99,6 +100,7 @@ export function ScienceStudy({ id }: { id: ScienceId }) {
   return (
     <section className="sang-tao" aria-label={uiText(reading.language, "Bài luyện", "Practice")}>
       {intro}
+      {id === "tai-chinh" && <Lab lang={lang}><RealMoneyLab lang={lang} /></Lab>}
       {(id === "tai-chinh" || id === "dinh-gia") && <Lab lang={lang}>
         <InterestComparison lang={reading.comparing ? "en" : reading.language} />
         <DcfStreams lang={reading.comparing ? "en" : reading.language} />

@@ -37,7 +37,7 @@ function Topic({ item, lang }: { item: ChuyenDe; lang: Lang }) {
   // Chỉ dựng nội dung khi mở, để trang nhẹ và các bài luyện, ô trạng thái không trùng với phần bài chính.
   const [open, setOpen] = useState(false);
   return (
-    <details id={ai ? item.id : undefined} className="chuyen-de" onToggle={(e) => setOpen(e.currentTarget.open)}>
+    <details id={ai || item.id.startsWith("fake-") ? item.id : undefined} className="chuyen-de" onToggle={(e) => setOpen(e.currentTarget.open)}>
       <summary><strong>{t(lang, vi, en)}</strong></summary>
       {open && <TopicBody item={localized} lang={lang} />}
     </details>
