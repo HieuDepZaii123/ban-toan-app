@@ -333,6 +333,26 @@
     {
       "source": "/luyen-lop/:grade",
       "destination": "/index.html"
+    },
+    {
+      "source": "/quoc-te/:c",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/quoc-te/:c/:l",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/en/quoc-te",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/en/quoc-te/:c",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/en/quoc-te/:c/:l",
+      "destination": "/index.html"
     }
   ]
 }

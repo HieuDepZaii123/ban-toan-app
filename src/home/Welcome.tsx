@@ -3,7 +3,7 @@ import { cards, QUESTION_TOTAL, streams } from "../content/cards.ts";
 import { simulationHref } from "../simulations/catalog.ts";
 import { A } from "../lib/route.tsx";
 import { useRoute } from "../lib/useRoute.ts";
-import { countRight, dismissError, useSlice, type ErrorType } from "../lib/store.ts";
+import { answeredNow, countRight, dismissError, getData, resetAttempt, useSlice, type ErrorType } from "../lib/store.ts";
 import { t } from "../lib/text.ts";
 import { uiText, useInterfaceLanguage } from "../ui/interfaceLanguage.ts";
 import { useLang } from "../ui/useLang.ts";
@@ -435,17 +435,19 @@ export function AdaptiveReview() {
   const wrong = useSlice((data) => data.wrong);
   const error = useSlice((data) => data.error);
 
-  // Đếm lỗi theo topic
-  const errorCountByTopic: Record<string, number> = {};
+  const topics = new Map<string, { key: string; href: string; count: number }>();
   for (const key of Object.keys(error)) {
-    const [topicId] = key.split(":");
-    if (!topicId) continue;
-    errorCountByTopic[topicId] = (errorCountByTopic[topicId] || 0) + 1;
+    const [topicId, ...parts] = key.split(":");
+    const questionId = parts.join(":");
+    if (!topicId || !questionId) continue;
+    const group = topics.get(topicId);
+    if (group) group.count++;
+    else topics.set(topicId, { key, href: `/t/${topicId}?tab=lam&q=${encodeURIComponent(questionId)}`, count: 1 });
   }
 
   // Topics có nhiều lỗi nhất
-  const topErrorTopics = Object.entries(errorCountByTopic)
-    .sort((a, b) => b[1] - a[1])
+  const topErrorTopics = [...topics]
+    .sort((a, b) => b[1].count - a[1].count)
     .slice(0, 3);
 
   if (done === 0 && streaks === 0 && Object.keys(error).length === 0) {
@@ -453,21 +455,29 @@ export function AdaptiveReview() {
   }
 
   const needsReview = done < QUESTION_TOTAL || Object.keys(wrong).length > 0 || Object.keys(error).length > 0;
-  const reviewHref = topErrorTopics[0] ? `/t/${topErrorTopics[0][0]}?tab=lam` : "/bao-cao-ca-nhan";
+  function startReview() {
+    const first = topErrorTopics[0]?.[1];
+    if (!first) return go("/bao-cao-ca-nhan");
+    const data = getData();
+    if (first.key in data.wrong && (answeredNow(data, first.key) || data.scores[first.key])) {
+      resetAttempt(first.key);
+    }
+    go(first.href);
+  }
 
   return (
     <section className="adaptive-review" aria-label={t(lang, "Gợi ý ôn tập", "Adaptive review")}>
-      <h3>{t(lang, "Ở lại mấy câu?", "Review these questions")}</h3>
+      <h3>{t(lang, "Gợi ý ôn tập", "Review these questions")}</h3>
       {needsReview ? (
         <>
           {topErrorTopics.length > 0 && (
-            <p>{t(lang, "Bạn có " + Object.keys(error).length + " lỗi trên " + topErrorTopics.length + " chủ đề cần ôn lại.", "You have " + Object.keys(error).length + " errors on " + topErrorTopics.length + " topics that need reviewing.")}</p>
+            <p>{t(lang, "Bạn có " + Object.keys(error).length + " lỗi trên " + topics.size + " chủ đề cần ôn lại.", "Questions to review: " + Object.keys(error).length + " · Topics: " + topics.size)}</p>
           )}
           <ul>
-            {topErrorTopics.map(([topicId, count]) => (
+            {topErrorTopics.map(([topicId, { count, href }]) => (
               <li key={topicId}>
                 {t(lang, "Chuyên đề " + topicId + ": " + count + " lỗi", "Topic " + topicId + ": " + count + " errors")}
-                <button type="button" className="text-btn small" onClick={() => go(`/t/${topicId}?tab=lam`)}>
+                <button type="button" className="text-btn small" onClick={() => go(href)}>
                   {t(lang, "Xem chuyên đề", "View topic")}
                 </button>
               </li>
@@ -476,7 +486,7 @@ export function AdaptiveReview() {
           {streaks > 0 && (
             <p>{t(lang, "Bạn đang có " + streaks + " ngày liên tục học tập.", "You have " + streaks + "-day learning streak.")}</p>
           )}
-          <button type="button" className="text-btn" onClick={() => go(reviewHref)}>
+          <button type="button" className="text-btn" onClick={startReview}>
             {t(lang, "Bắt đầu ôn tập", "Start review")}
           </button>
         </>
