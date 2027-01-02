@@ -1,0 +1,14 @@
+.geoExplore,.geoSlice {display:grid;gap:.6rem;padding:.8rem;border:1px solid var(--line);border-radius:14px;background:var(--sheet);font-variant-numeric:tabular-nums;min-width:0;overflow-wrap:anywhere}
+.geoExplore summary {cursor:pointer;font-weight:650;padding:.35rem 0;color:var(--accent)}
+.geoExplore details[open] {display:grid;gap:.55rem}
+.geRow,.geRow label {display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;min-width:0}
+.geRow :is(button,select),.geAction,.geoSlice button {font:inherit;color:var(--ink);border:1px solid var(--line);background:var(--sheet);padding:.4rem .65rem;border-radius:9px;cursor:pointer;min-height:40px;max-width:100%}
+.geoExplore .geAction,.geoSlice .geAction {background:var(--accent);color:var(--sheet);font-weight:650}
+.geoExplore button:disabled,.geoSlice button:disabled {opacity:.58;cursor:default}
+.geoExplore input,.geoSlice input {accent-color:var(--accent);max-width:100%;min-width:0}
+.geoExplore p,.geoSlice p {margin:0}
+.geoSlice {margin:.65rem 0}
+.geoSlice input[type=range] {width:100%;display:block;margin:.65rem 0}
+.geoSlice .geShare {display:flex;height:12px;border-radius:10px;overflow:hidden;background:#dc7626}
+.geoSlice .geShare span {background:var(--accent)}
+.geoSlice .geRow button[aria-pressed=true] {outline:2px solid var(--accent)}

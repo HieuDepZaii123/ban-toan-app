@@ -52,7 +52,7 @@ test("load 2D base, switch solids, change radius and recover invalid input",()=>
   fireEvent.change(screen.getByLabelText("Base radius"),{target:{value:"0"}});
   expect(screen.getByRole("alert")).toBeTruthy();
   click("Reset solid");
-  expect(screen.getByRole("img")).toBeTruthy();
+  expect(screen.getByRole("img",{name:"Custom solid model"})).toBeTruthy();
   click("Top");
   click("Box");
   expect(screen.getByText("≈ 120 cm³")).toBeTruthy();

@@ -1,6 +1,6 @@
 import "./Inquiry.css";
 import {ClassLab} from "./ClassLab.tsx";
-import { lazy, Suspense, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { t } from "../lib/text.ts";
 import { useLang } from "../ui/useLang.ts";
 import { Construction } from "./Construction.tsx";
@@ -16,6 +16,11 @@ import {
 import "./planeShop.css";
 import { buildPath, hasSide, hitStroke, inks, regionsOf, vertexAt, type Stroke } from "./freePath.ts";
 import { FreePathLayer, PathActions, PenActions } from "./FreePathLayer.tsx";
+import { align, drawDirection, type Direction } from "./direction.ts";
+import { ExploreDrag } from "./ExploreDrag.tsx";
+import {solveBars} from "./lockNetwork.ts";
+import { LengthLock } from "./LengthLock.tsx";
+import { projectRadius, type LockedPair } from "./lockedDistance.ts";
 import { CircleProperties, CustomProperties, VertexPicker } from "./CustomProperties.tsx";
 import { ShapeBuilder } from "./ShapeBuilder.tsx";
 import { SplitLayer, SplitPanel } from "./AreaSplit.tsx";
@@ -119,7 +124,7 @@ export function PlaneShop() {
   const [saved] = useState(readPlaneDraft);
   const initial = saved ?? { ...EMPTY_BOARD, scale: 24, origin: { x: 0, y: 0 }, axes: true, snap: true };
   const pointsRef = useRef<Named[]>(initial.points);
-  const [tool, setTool] = useState<Tool>("point");
+  const [tool, setTool] = useState<Tool>(initial.lock||initial.rule?"move":"point");
   const [strokes,setStrokes] = useState<Stroke[]>(initial.strokes ?? []);
   const [ink,setInk] = useState<Stroke["ink"]>(inks[0]);
   const [path,setPath] = useState<Named[]>([]);
@@ -154,25 +159,65 @@ export function PlaneShop() {
   const [keyboardX, setKeyboardX] = useState("48");
   const [keyboardY, setKeyboardY] = useState("72");
   const [movingPoint, setMovingPoint] = useState<number | null>(null);
+  const [extra,setExtra]=useState<LockedPair[]>(initial.extra??[]);
+  const [lock, setLock] = useState<LockedPair | null>(initial.lock??null);
+  const [rule,setRule] = useState<Direction|null>(initial.rule??null);
+  const [trace,setTrace] = useState("");
+  const [trail,setTrail] = useState<Pt[]>([]);
+  function track(name:string) {
+    const p=pointsRef.current.find(p=>p.name===name);
+    setTrace(name);
+    setTrail(p?[p]:[]);
+  }
+  function resetGuides() {
+    setExtra([]);
+    setLock(null);
+    setRule(null);
+    setTrace("");
+    setTrail([]);
+  }
+  function applyDirection(value:Direction|null) {
+    if(value){
+      if(extra.some(e=>[e.a,e.b].includes(value.d))){
+        setNote(t(lang,"Bỏ khóa độ dài ở điểm đích trước khi đặt hướng.","Release distance locks on the follower first."));return;
+      }
+      const next=align(pointsRef.current,links,value);
+      if(!next){
+        setNote(t(lang,"Không thể đặt hướng này. Kiểm tra các điểm trùng hoặc liên kết.","Cannot set direction. Check coincident points or linked figures."));
+        return;
+      }
+      checkpoint();
+      pointsRef.current=next;
+      setPoints(next);
+      fitBoard(next,circles);
+      track(trace);
+    }
+    if(!value && rule) checkpoint();
+    setRule(value);
+    setNote("");
+  }
   const drag = useRef<number | null>(null);
   const [session,openSession]=useState(false);
   const [analyze, showAnalysis] = useState(false);
   const [links, setLinks] = useState<FigureLink[]>(initial.links);
+  const anchors = tool==="move" ? points.filter(p => !isDerived(links, p.name)) : [];
   const [sampleBoard, setSampleBoard] = useState<ExampleBoard | null>(null);
   const pristine = !strokes.length && sampleBoard?.points === points && sampleBoard.links === links &&
     sampleBoard.circles === circles && sampleBoard.segs === segs;
   const [view, setView] = useState({ x: 0, y: 0, zoom: 1 });
   const gridInterval = Math.max(1, Math.ceil(4 / (scale * view.zoom)));
-  const structural: PlaneSnapshot = { points, segs, circles, outlines, links, measurement, strokes };
+  const structural: PlaneSnapshot = { extra,lock,rule,points, segs, circles, outlines, links, measurement, strokes };
   const hasDrawing = points.length>0 || strokes.length>0;
   const regions = useMemo(()=>regionsOf(points,outlines,scale),[points,outlines,scale]);
   const areaSplit = useAreaSplit(regions, scale);
   const structuralRef = useRef(structural);
-  structuralRef.current = structural;
+  useLayoutEffect(() => { structuralRef.current = structural; });
   const history = useRef<{ past: string[]; future: string[] }>({ past: [], future: [] });
-  const [historyVersion, setHistoryVersion] = useState(0);
-  const canUndo = historyVersion >= 0 && history.current.past.length > 0;
-  const canRedo = historyVersion >= 0 && history.current.future.length > 0;
+  const [{canUndo,canRedo},setHistoryState] = useState({canUndo:false,canRedo:false});
+  function refreshHistory(){
+    const {past,future}=history.current;
+    setHistoryState({canUndo:past.length>0,canRedo:future.length>0});
+  }
 
   function checkpoint() {
     if (path.length || pen.current) cancelPath();
@@ -181,7 +226,7 @@ export function PlaneShop() {
     history.current.past.push(key);
     if (history.current.past.length > 100) history.current.past.shift();
     history.current.future = [];
-    setHistoryVersion(version => version + 1);
+    refreshHistory();
   }
 
   function restore(snapshot: PlaneSnapshot) {
@@ -190,6 +235,10 @@ export function PlaneShop() {
     drag.current = null;
     setMovingPoint(null);
     pointsRef.current = snapshot.points;
+    setExtra(snapshot.extra??[]);
+    setLock(snapshot.lock??null);
+    setRule(snapshot.rule??null);
+    track("");
     setPoints(snapshot.points);
     setSegs(snapshot.segs);
     setCircles(snapshot.circles);
@@ -198,7 +247,7 @@ export function PlaneShop() {
     setMeasurement(snapshot.measurement);
     setSelected(null);
     setPending([]);
-    setHistoryVersion(version => version + 1);
+    refreshHistory();
   }
 
   function undo() {
@@ -218,8 +267,8 @@ export function PlaneShop() {
   }
 
   useEffect(() => {
-    writePlaneDraft({ points, segs, circles, outlines, links, measurement, strokes, scale, origin, axes, snap });
-  }, [points, segs, circles, outlines, links, measurement, strokes, scale, origin, axes, snap]);
+    writePlaneDraft({ extra,lock,rule,points, segs, circles, outlines, links, measurement, strokes, scale, origin, axes, snap });
+  }, [points, segs, circles, outlines, links, measurement, strokes, scale, origin, axes, snap,extra,lock,rule]);
 
   function snapPoint(p: Pt): Pt {
     return snap ? {
@@ -417,6 +466,50 @@ export function PlaneShop() {
       ctx.fillStyle = ink;
       if ((!areaSplit.split && span > 45) || on) ctx.fillText(len, (a.x + b.x) / 2 + (-dy / span) * 14, (a.y + b.y) / 2 + (dx / span) * 14);
     });
+    if (tool === "move" && rule) drawDirection(ctx,pixels,rule);
+    if (tool === "move" && trail.length) {
+      ctx.save();
+      ctx.fillStyle="#c45a24";
+      trail.forEach((p,i)=>{
+        const q=project(p);
+        ctx.globalAlpha=.28+.72*(i+1)/trail.length;
+        ctx.beginPath();
+        ctx.arc(q.x,q.y,2.4,0,Math.PI*2);
+        ctx.fill();
+      });
+      ctx.restore();
+    }
+    if(tool==="move"&&extra.length){
+      ctx.save();
+      ctx.lineWidth=3;ctx.strokeStyle="#15877b";ctx.setLineDash([6,4]);
+      for(const e of extra){
+        const a=pixels.find(p=>p.name===e.a),b=pixels.find(p=>p.name===e.b);
+        if(a&&b){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}
+      }
+      ctx.restore();
+    }
+    if (lock && tool === "move") {
+      const a = pixels.find(p => p.name === lock.a);
+      const b = pixels.find(p => p.name === lock.b);
+      if (a && b) {
+        ctx.save();
+        ctx.strokeStyle = teal;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+        ctx.lineWidth = 1.5;
+        ctx.globalAlpha = 0.65;
+        ctx.setLineDash([5, 5]);
+        for (const center of [a, b]) {
+          ctx.beginPath();
+          ctx.arc(center.x, center.y, lock.radius * view.zoom, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+    }
     pixels.forEach((point, index) => {
       const on = selected?.kind === "point" && selected.index === index;
       const grouped = selected?.kind === "seg" && (segs[selected.index]?.a === index || segs[selected.index]?.b === index);
@@ -439,7 +532,7 @@ export function PlaneShop() {
     const observer = new ResizeObserver(() => paint());
     observer.observe(node);
     return () => observer.disconnect();
-  }, [points, segs, circles, pending, selected, axes, origin, scale, measurement, view, gridInterval, strokes, regions, areaSplit.split]);
+  }, [points, segs, circles, pending, selected, axes, origin, scale, measurement, view, gridInterval, strokes, regions, areaSplit.split, extra, lock, tool, rule, trail]);
 
   function addPoint(x: number, y: number, force = false): number {
     const list = pointsRef.current;
@@ -512,6 +605,7 @@ export function PlaneShop() {
     pointsRef.current = board.points;
     setOutlines([]);
     setStrokes([]);
+    resetGuides();
     setPoints(board.points);
     setLinks(board.links);
     setSegs(board.segs);
@@ -525,6 +619,28 @@ export function PlaneShop() {
     drag.current = null;
     setMovingPoint(null);
     setSelected(null);
+  }
+
+  function orbitExample() {
+    const demo:ExampleBoard={
+      points:[{name:"A",x:144,y:144},{name:"B",x:144,y:48},{name:"C",x:336,y:144},{name:"M",x:240,y:96}],
+      segs:[{a:0,b:1},{a:1,b:2},{a:0,b:2}],circles:[{a:0,b:1}],
+      links:[{shape:"mid",sides:0,anchors:["B","C"],outputs:{M:"M"}}],
+    };
+    loadExample(demo);
+    setLock({a:"A",b:"B",radius:96});
+    setTrace("M");
+    setTrail([demo.points[3]!]);
+  }
+
+  function turnLocked(degrees:number){
+    if(!lock)return;
+    const a=points.find(p=>p.name===lock.a);
+    const i=points.findIndex(p=>p.name===lock.b);
+    const b=points[i];
+    if(!a||!b)return;
+    const angle=Math.atan2(b.y-a.y,b.x-a.x)-degrees*Math.PI/180;
+    movePoint(i,a.x+lock.radius*Math.cos(angle),a.y+lock.radius*Math.sin(angle));
   }
 
   function join(names:string[], withMids:boolean) {
@@ -642,6 +758,12 @@ export function PlaneShop() {
     if (!selected) return;
     if (selected.kind === "point") {
       const name = points[selected.index]!.name;
+      if(lock){
+        const left=[lock,...extra].filter(e=>e.a!==name&&e.b!==name);
+        setLock(left[0]??null);setExtra(left.slice(1));
+      }
+      if(rule && [rule.a,rule.b,rule.c,rule.d].includes(name))setRule(null);
+      if(trace===name)track("");
       setLinks(old => removeLinks(old, name));
       const nextPoints = points.filter((_, index) => index !== selected.index);
       pointsRef.current = nextPoints;
@@ -683,7 +805,7 @@ export function PlaneShop() {
     setNote(closed ? "" : t(lang,"Đã nối đường gấp khúc.","Open path added."));
   }
 
-  function insertStandardShape(unitPoints:Pt[]) {
+  function insertStandardShape(unitPoints:Pt[],absolute=false) {
     if (!unitPoints.length) return;
     const box = canvas.current?.getBoundingClientRect();
     const width = box?.width || 720, height = box?.height || 420;
@@ -695,7 +817,7 @@ export function PlaneShop() {
     const created = unitPoints.map(p => {
       const name = freshName(used);
       used.add(name);
-      return { name, x: centre.x + p.x * scale, y: centre.y + p.y * scale };
+      return absolute ? {name,x:p.x,y:p.y} : { name, x: centre.x + p.x * scale, y: centre.y + p.y * scale };
     });
     const edges = created.map((_, i) => {
       const a = start + i, b = start + (i + 1) % created.length;
@@ -769,7 +891,7 @@ export function PlaneShop() {
       return;
     }
     const existing=tool==="path" ? vertexAt(points,path,p,14/view.zoom) : null;
-    const {x,y}=tool==="chon" || (existing && (points.includes(existing) || path.includes(existing)))
+    const {x,y}=tool==="chon" || (tool==="move" && (lock || rule)) || (existing && (points.includes(existing) || path.includes(existing)))
       ? p : snapPoint(p);
     setMovingPoint(null);
     actAt(x, y);
@@ -908,7 +1030,9 @@ export function PlaneShop() {
     const node = canvas.current;
     if (!node) return;
     const box = node.getBoundingClientRect();
-    const {x, y} = snapPoint(toBoard(event.clientX - box.left, event.clientY - box.top));
+    const raw = toBoard(event.clientX - box.left, event.clientY - box.top);
+    const name = pointsRef.current[drag.current]?.name;
+    const {x, y} = (lock && (name === lock.a || name === lock.b)) || rule?.d === name ? raw : snapPoint(raw);
     movePoint(drag.current, x, y, false);
   }
 
@@ -919,12 +1043,45 @@ export function PlaneShop() {
       setNote(t(lang, "Đây là điểm phụ thuộc. Hãy kéo đỉnh gốc hoặc tách liên kết.", "This point follows an anchor. Move the anchor or unlink the figures."));
       return;
     }
-    const next = moveLinked(pointsRef.current, links, name, { x, y });
+    let target = { x, y };
+    if (lock && (name === lock.a || name === lock.b)) {
+      const center = pointsRef.current.find(p => p.name === (name === lock.a ? lock.b : lock.a));
+      if (!center) return;
+      const projected = projectRadius(center, target, lock.radius);
+      if (!projected) {
+        setNote(t(lang, "Hai đầu mút không thể trùng nhau khi khóa độ dài.", "Locked endpoints cannot coincide."));
+        return;
+      }
+      target = projected;
+    }
+    if (rule && rule.d===name && rule.length!==null) {
+      setNote(t(lang,"Điểm này đã khóa cả hướng và độ dài. Hãy kéo điểm mốc.","Direction and length are locked. Drag the reference point."));
+      return;
+    }
+    if (rule && name===rule.d) {
+      const pivot=pointsRef.current.find(p=>p.name===rule.c);
+      const end=pointsRef.current[index];
+      if (pivot && end && (target.x-pivot.x)*(end.x-pivot.x)+(target.y-pivot.y)*(end.y-pivot.y)<=0) {
+        setNote(t(lang,"Kéo về phía trước trên tia hoặc thả hướng để đổi phía.","Drag forward along the ray or release the direction to switch sides."));
+        return;
+      }
+    }
+    const solved=lock&&extra.length?solveBars(pointsRef.current,[lock,...extra],name,target):pointsRef.current;
+    if(!solved){
+      setNote(t(lang,"Chưa tìm được vị trí giữ mọi độ dài. Thử kéo một bước nhỏ hơn.","No stable position found. Try a smaller move."));return;
+    }
+    const adjusted=solved!==pointsRef.current?solved.find(p=>p.name===name)!:target;
+    const next = rule ? align(solved,links,rule,{name,target:adjusted}) : moveLinked(solved, links, name, adjusted);
     if (!next) {
       setNote(t(lang, "Vị trí này làm hình liên kết suy biến. Đã giữ hình trước đó.", "That move would collapse a linked figure. The previous position was kept."));
       return;
     }
     if (record) checkpoint();
+    const sample=next.find(p=>p.name===trace);
+    if(sample) setTrail(old=>{
+      const last=old.at(-1);
+      return last && Math.hypot(last.x-sample.x,last.y-sample.y)*view.zoom<1 ? old : [...old.slice(-599),sample];
+    });
     pointsRef.current = next;
     setPoints(next);
     setNote("");
@@ -1076,12 +1233,49 @@ export function PlaneShop() {
         </button>
       </div>
       {tool==="path" && <PathActions path={path} scale={scale} finish={finishPath} back={backVertex} cancel={cancelPath}/>}
+      {tool==="path"&&<p className="geHelp">{t(lang,
+        "Chạm ít nhất ba điểm theo thứ tự rồi chạm lại điểm đầu. Bên dưới bảng, chọn một cạnh để so sánh hoặc mở phần chứng minh. Bạn cũng có thể nhập kích thước ở mục Dựng nhanh.",
+        "Place at least three points in order and tap the first again. Below the board, compare edges or open the proof. You can also enter dimensions in the shape builder.")}</p>}
       {tool==="path" && <VertexPicker points={points} path={path} pick={p=>{
         setHover(null);
         setNote("");
         setPath([...path,p]);
       }}/>}
       {tool==="pen" && <PenActions ink={ink} select={setInk}/>}
+      {tool === "move" && anchors.length >= 2 &&
+        (!rule || !!lock) && <LengthLock points={anchors} lock={lock} change={value => { checkpoint(); setLock(value??extra[0]??null);setExtra(extra.slice(1));setNote(""); }} vi={lang === "vi"} scale={scale}/>}
+      {tool==="move"&&lock&&anchors.length>2&&<details className="geoExplore">
+        <summary>{t(lang,"Khóa thêm cạnh","Lock more segments")} · {1+extra.length}</summary>
+        <p>{t(lang,"Khi kéo một đỉnh, đầu kia của thanh khóa đầu tiên nối với đỉnh đó đứng yên. Các điểm còn lại tự điều chỉnh.","Drag a joint to pivot around its first locked neighbour. Other joints adjust.")}</p>
+        {extra.map((e,i)=><button key={i} type="button" onClick={()=>{checkpoint();setExtra(extra.filter(v=>v!==e))}}>
+          {t(lang,"Mở khóa ","Release ")}{e.a}–{e.b}</button>)}
+        {extra.length<32&&<LengthLock additional points={anchors.filter(p=>p.name!==rule?.d).sort((a,b)=>Number(a.name===lock.a)-Number(b.name===lock.a))} lock={null} vi={lang==="vi"} scale={scale} change={e=>{
+          if(!e)return;
+          if([lock,...extra].some(q=>[q.a,q.b].includes(e.a)&&[q.a,q.b].includes(e.b))){
+            setNote(t(lang,"Cạnh này đã khóa.","Already locked."));return;
+          }
+          checkpoint();setExtra([...extra,e]);setNote("");
+        }}/>}
+      </details>}
+      {!hasDrawing&&!path.length&&!stroke&&<div className="geoExplore">
+        <strong>{t(lang,"Bí ẩn của trung điểm","The midpoint mystery")}</strong>
+        <span>{t(lang,"Nếu B quay quanh A còn C đứng yên, trung điểm M của BC vẽ nên hình gì?","B orbits A while C stays put. What shape does the midpoint M of BC trace?")}</span>
+        <button type="button" className="geAction" onClick={orbitExample}>{t(lang,"Thử quỹ đạo trung điểm","Try midpoint orbit")}</button>
+      </div>}
+      {tool!=="move"&&(lock||rule)&&<button type="button" className="geAction" onClick={()=>chooseTool("move")}>
+        {t(lang,"Xem khóa đang giữ","View active constraints")} {lock&&lock.a+lock.b} {rule&&rule.degrees+"°"}
+      </button>}
+      {tool==="move"&&lock&&<div className="geRow">
+        {[-15,15].map(angle=><button type="button" key={angle} onClick={()=>turnLocked(angle)}>
+          {t(lang,"Quay ","Rotate ")}{lock.b} {angle>0?"+":""}{angle}°</button>)}
+        {!rule&&trace==="M"&&lock.a==="A"&&lock.b==="B"&&links.some(l=>l.shape==="mid"&&l.outputs.M==="M"&&l.anchors.join("")==="BC")&&
+          <details><summary>{t(lang,"Vì sao lại là đường tròn?","Why a circle?")}</summary>
+            {t(lang,"Giữ A và C cố định. Gọi I là trung điểm AC. Vì M là trung điểm BC nên vectơ IM bằng một nửa vectơ AB. Khi B quay trọn vòng quanh A, M quay trọn vòng quanh I với bán kính AB/2.",
+              "Keep A and C fixed. Let I bisect AC. Since M bisects BC, vector IM is half of vector AB. A full turn of B about A traces a circle of radius AB/2 about I.")}</details>}
+      </div>}
+      {tool==="move" && points.length>0 &&
+        <ExploreDrag points={points} free={anchors} vi={lang==="vi"} scale={scale}
+          lock={lock} rule={rule} apply={applyDirection} trace={trace} track={track} count={trail.length}/>}
       <div className="iqGrid"><div className="pathSurface">
       <canvas
         ref={canvas}
@@ -1111,7 +1305,7 @@ export function PlaneShop() {
       {session&&<Suspense fallback={<p>…</p>}><Inquiry board={{points,links,circles,segs}} empty={!hasDrawing&&!path.length&&!stroke} load={loadExample} scale={scale} drag={()=>chooseTool("move")}/></Suspense>}
       </div>
       {tool==="path" && <ShapeBuilder onInsert={insertStandardShape}/>}
-      <CustomProperties key={JSON.stringify(outlines[0])} regions={regions} path={path} scale={scale}/>
+      <CustomProperties insert={path.length||stroke?undefined:image=>insertStandardShape(image,true)} key={JSON.stringify(outlines[0])} regions={regions} path={path} scale={scale}/>
       {!!circles.length && <CircleProperties key={circles.length} points={points} circles={circles} scale={scale}/>}
       {areaSplit.open && <SplitPanel state={areaSplit} regions={regions} points={points} segs={segs}
         sample={!hasDrawing && !path.length && !stroke ? loadAreaSample : undefined}
@@ -1140,6 +1334,7 @@ export function PlaneShop() {
         <button type="button" disabled={!hasDrawing} onClick={() => {
           checkpoint();
           pointsRef.current = [];
+          resetGuides();
           setPoints([]);
           setSegs([]);
           setCircles([]);

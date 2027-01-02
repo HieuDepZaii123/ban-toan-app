@@ -1,5 +1,7 @@
 import { inks, regionsOf, type Stroke } from "./freePath.ts";
 import type { FigureLink } from "./linkedFigures.ts";
+import type { LockedPair } from "./lockedDistance.ts";
+import type { Direction } from "./direction.ts";
 import type { Pt } from "./plane.ts";
 import type { SegRef } from "./select.ts";
 
@@ -8,6 +10,9 @@ export const PLANE_DRAFT_KEY = "bt.workshop.plane.v1";
 export type NamedPoint = Pt & { name: string };
 export type PlaneMeasurement = { kind: "triangle" | "goc"; ids: [number, number, number] };
 export type PlaneSnapshot = {
+  extra?: LockedPair[];
+  lock?: LockedPair | null;
+  rule?: Direction | null;
   points: NamedPoint[];
   segs: SegRef[];
   circles: SegRef[];
@@ -54,6 +59,30 @@ export function validSnapshot(value: unknown): value is PlaneSnapshot {
   if (!value.links.every(item => record(item) && typeof item.shape === "string" &&
       Array.isArray(item.anchors) && item.anchors.every(name => typeof name === "string") &&
       record(item.outputs) && Object.values(item.outputs).every(name => typeof name === "string"))) return false;
+  const lock=value.lock, rule=value.rule;
+  const points=value.points as NamedPoint[], links=value.links as FigureLink[];
+  const free=(name:unknown)=>points.find(p=>p.name===name && !links.some(l=>Object.values(l.outputs).includes(p.name)));
+  const extra=value.extra??[];
+  if(!Array.isArray(extra)||extra.length>32||(extra.length&&!lock))return false;
+  const seen=new Set<string>();
+  for(const lock of [...extra,...(value.lock==null?[]:[value.lock])]){
+    if(!record(lock)||!finite(lock.radius)||lock.radius<=0||lock.a===lock.b)return false;
+    const a=free(lock.a),b=free(lock.b);
+    const id=JSON.stringify([a?.name,b?.name].sort());
+    if(seen.has(id)||record(rule)&&[lock.a,lock.b].includes(rule.d))return false;
+    seen.add(id);
+    if(!a||!b||Math.abs(Math.hypot(b.x-a.x,b.y-a.y)-lock.radius)>1e-7*Math.max(1,lock.radius))return false;
+  }
+  if(rule!=null){
+    if(!record(rule)||!finite(rule.degrees)||Math.abs(rule.degrees)>180||
+      !(rule.length===null||(finite(rule.length)&&rule.length>0)))return false;
+    const a=free(rule.a),b=free(rule.b),c=free(rule.c),d=free(rule.d);
+    if(!a||!b||!c||!d||c===b||[a,b,c].includes(d)||Math.hypot(b.x-a.x,b.y-a.y)<1e-8||
+      (record(lock)&&[lock.a,lock.b].includes(d.name)))return false;
+    const angle=Math.atan2(b.y-a.y,b.x-a.x)-rule.degrees*Math.PI/180;
+    const len=rule.length??Math.hypot(d.x-c.x,d.y-c.y);
+    if(len<1e-8||Math.hypot(d.x-c.x-len*Math.cos(angle),d.y-c.y-len*Math.sin(angle))>1e-7*Math.max(1,len))return false;
+  }
   const m = value.measurement;
   if (m !== null && m !== undefined) {
     if (!record(m) || (m.kind !== "triangle" && m.kind !== "goc") || !Array.isArray(m.ids) ||
@@ -71,6 +100,7 @@ export function validDraft(value: unknown): value is PlaneDraft {
 
 export function snapshotKey(snapshot: PlaneSnapshot): string {
   return JSON.stringify({
+    extra:snapshot.extra??[], lock:snapshot.lock??null, rule:snapshot.rule??null,
     points: snapshot.points,
     segs: snapshot.segs,
     circles: snapshot.circles,

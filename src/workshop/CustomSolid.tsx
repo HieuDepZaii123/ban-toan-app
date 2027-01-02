@@ -1,10 +1,17 @@
-import { useRef,useState } from "react";
+import {SolidSteps} from "./SolidSteps.tsx";
+import { useMemo,useRef,useState } from "react";
 import { useLang } from "../ui/useLang.ts";
 import { StudyButton } from "./FigureStudy.tsx";
 import { readPlaneDraft } from "./planeDraft.ts";
 import { regionsOf } from "./freePath.ts";
 import { buildSolid,initial,roundKind,type Kind,type Model,type Settings,type Vertex } from "./customSolidMath.ts";
 import "./customSolid.css";
+import { SectionView } from "./SectionView.tsx";
+import { section,type PlaneSpec } from "./planeSection.ts";
+import { ThirdProof } from "./ThirdProof.tsx";
+import { VolumeProof } from "./VisualProof.tsx";
+import { SliceLab } from "./SliceLab.tsx";
+import { cutAt } from "./solidSlice.ts";
 
 const kinds=[
   ["pyramid","Hình chóp","Pyramid"],["cone","Hình nón","Cone"],["box","Hình hộp","Box"],
@@ -21,6 +28,13 @@ function boardBases(){
 
 function Viewport({model,vi}:{model:Model;vi:boolean}) {
   const [orbit,setOrbit]=useState<[number,number]>([-.56,.46]);
+  const [cut,showCut]=useState(false);
+  const [angled,tilt]=useState(false);
+  const [choice,savePlane]=useState<PlaneSpec>({tilt:35,azimuth:25,position:.5});
+  const spec=useMemo(()=>choice.through&&(model.round||choice.through.some(i=>i>=model.vertices.length))
+    ?{tilt:choice.tilt,azimuth:choice.azimuth,position:choice.position}:choice,[choice,model]);
+  const inclined=useMemo(()=>cut&&angled?section(model,spec):null,[model,cut,angled,spec]);
+  const [fraction,setFraction]=useState(.5);
   const [guides,toggle]=useState(true);
   const drag=useRef<{x:number;y:number}|null>(null);
   const [yaw,pitch]=orbit;
@@ -63,6 +77,13 @@ function Viewport({model,vi}:{model:Model;vi:boolean}) {
         return <line key={i} x1={pts[a]!.x} y1={pts[a]!.y} x2={pts[b]!.x} y2={pts[b]!.y}
           stroke="var(--accent)" strokeWidth={front?2:1.3} opacity={front?1:.52} strokeDasharray={front?undefined:"5 4"}/>;
       })}
+      {cut && (!angled||inclined) && <polygon data-section={angled?"angled":"parallel"} points={(inclined?.ring??cutAt(model,fraction).ring).map(p=>{
+        const q=project(p);
+        return q.x+","+q.y;
+      }).join(" ")} fill="#e89135" fillOpacity=".55" stroke="#ac4914" strokeWidth="2.5"/>}
+      {cut&&angled&&spec.through?.map((id,k)=>pts[id]&&<circle key={k} cx={pts[id]!.x} cy={pts[id]!.y} r="6" fill="#dc7626" stroke="currentColor"/>)}
+      {guides&&angled&&cut&&!pointed&&!round&&m<=10&&pts.slice(m).map((p,i)=>
+        <text key={i} x={p.x} y={p.y-8} fill="currentColor" fontSize="14" textAnchor="middle">{vertices[i]!.name??String.fromCharCode(65+i)}′</text>)}
       {guides && <g fontSize="14" fontWeight="bold" fill="currentColor" textAnchor="middle">
         <line x1={foot.x} y1={foot.y} x2={tip.x} y2={tip.y} stroke="#c66b19" strokeDasharray="6 4" strokeWidth="2.5"/>
         <circle cx={foot.x} cy={foot.y} r="3" fill="#c66b19"/>
@@ -76,14 +97,22 @@ function Viewport({model,vi}:{model:Model;vi:boolean}) {
       <button type="button" aria-label={vi?"Xoay phải":"Rotate right"} onClick={()=>rotate(.35,0)}>↷</button>
       <button type="button" onClick={()=>setOrbit([0,Math.PI/2])}>{vi?"Nhìn từ trên":"Top"}</button>
       <button type="button" onClick={()=>setOrbit([-.56,.46])}>{vi?"Góc 3D":"3D view"}</button>
+      <button type="button" aria-pressed={cut} onClick={()=>showCut(!cut)}>{vi?"Cắt khối":"Slice solid"}</button>
       <button type="button" aria-pressed={guides} onClick={()=>toggle(!guides)}>{vi?"Nét phụ":"Guides"}</button>
     </div>
+    {cut&&<div className="read-switch">
+      <button type="button" aria-pressed={!angled} onClick={()=>tilt(false)}>{vi?"Song song đáy":"Parallel to base"}</button>
+      <button type="button" aria-pressed={angled} onClick={()=>tilt(true)}>{vi?"Cắt tùy ý":"Free section"}</button>
+    </div>}
+    {cut&&angled&&<SectionView model={model} vi={vi} spec={spec} update={savePlane} cut={inclined}/>}
+    {cut&&!angled&&<SliceLab key={JSON.stringify(model.vertices)} model={model} vi={vi} t={fraction} set={setFraction}/>}
   </div>;
 }
 
 type Field=Exclude<keyof Settings,"kind"|"outline">;
 export default function CustomSolid(){
   const vi=useLang()==="vi",t=(vn:string,en:string)=>vi?vn:en;
+  const [reset,resetView]=useState(0);
   const [kind,setKind]=useState<Kind>("pyramid");
   const [drafts,save]=useState<Partial<Record<Kind,Record<Field,string>>>>({});
   const [bases,load]=useState(boardBases);
@@ -137,10 +166,10 @@ export default function CustomSolid(){
               value={values[key]||min} onChange={e=>change(e.target.value)}/>
           </div>;
         })}
-        <button type="button" onClick={()=>{save({...drafts,[kind]:undefined});pick(-1)}}>{t("Đặt lại khối","Reset solid")}</button>
+        <button type="button" onClick={()=>{save({...drafts,[kind]:undefined});pick(-1);resetView(reset+1)}}>{t("Đặt lại khối","Reset solid")}</button>
       </div>
       <div>
-        {model?<><Viewport model={model} vi={vi}/>
+        {model?<><Viewport key={reset} model={model} vi={vi}/>
           <p>{t("Kéo hình để xoay. Nét cam chỉ chiều cao vuông góc với đáy.","Drag to rotate. Orange marks the perpendicular height.")}</p>
           <dl aria-live="polite">{[
             [t("Diện tích đáy B","Base area B"),fmt(model.area)+" cm²"],
@@ -152,6 +181,9 @@ export default function CustomSolid(){
             model.vertices.length+t(" đỉnh · "," vertices · ")+model.m*(model.pointed?2:3)+t(" cạnh · "," edges · ")+model.faces.length+t(" mặt"," faces")}</p>
           {!round && <p>{t("Độ lệch tính từ trung bình tọa độ các đỉnh đáy. Giữ nguyên đáy và chiều cao thì thay đổi độ lệch không làm đổi thể tích.",
             "Offsets start at the mean of the base vertices. With base and height fixed, shifting the top preserves volume.")}</p>}
+          <SolidSteps key={kind} model={model} settings={settings} vi={vi}/>
+          {model.pointed&&<ThirdProof vi={vi}/>}
+          <VolumeProof model={model} vi={vi}/>
           <StudyButton data={{title:validTitle,given:"B ≈ "+fmt(model.area)+" cm², h = "+settings.h+" cm"+(kind==="frustum"?", r = "+settings.b+" cm":""),
             tasks:[["V (cm³)",model.volume,"V = "+formula]]}}/>
         </>:<p role="alert">{t("Nhập kích thước dương đến 1000 cm, độ lệch từ −1000 đến 1000 cm và số cạnh nguyên từ 3 đến 12.",
