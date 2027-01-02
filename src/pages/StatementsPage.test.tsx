@@ -72,7 +72,7 @@ test("the written numbers agree with the accounting model", () => {
   expect(month.c25 + month.c26 + month.c24).toBe(50);
 });
 
-test("Vietnamese page shows the four parts, a balanced sheet and the three-statement links", () => {
+test("Vietnamese page shows the five parts, a balanced sheet and the three-statement links", () => {
   setLang("vi");
   const view = renderAt("/bao-cao-tai-chinh", <StatementsPage />);
   const { container } = view;
@@ -84,8 +84,9 @@ test("Vietnamese page shows the four parts, a balanced sheet and the three-state
     "2. Đọc báo cáo kết quả kinh doanh (income statement)",
     "3. Từ sổ cái đến bảng cân đối kế toán",
     "4. Ba báo cáo nối với nhau",
+    "5. Dòng tiền và chỉ số doanh nghiệp",
   ]);
-  expect(all(container, ".fs-toc a").map(item => item.getAttribute("href"))).toEqual(["#lai-lo", "#kqkd", "#so-cai", "#lien-ket"]);
+  expect(all(container, ".fs-toc a").map(item => item.getAttribute("href"))).toEqual(["#lai-lo", "#kqkd", "#so-cai", "#lien-ket", "#von-luu-dong"]);
   expect(view.getByRole("link", { name: "Sổ dòng tiền" }).getAttribute("href")).toBe("/quan-ly-tai-chinh");
   expect(view.getByRole("link", { name: "Lãi lỗ và bảng cân đối" }).getAttribute("aria-current")).toBe("page");
   expect(view.getByRole("link", { name: /Công báo số 1577 \+ 1578/ }).getAttribute("href")).toMatch(/^https:\/\/congbaocdn\.chinhphu\.vn\/.+99-2025-tt-btc\.pdf$/);

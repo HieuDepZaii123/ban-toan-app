@@ -2,6 +2,7 @@ import { useEffect, type ReactNode } from "react";
 import { t } from "../lib/text.ts";
 import { PageFrame } from "../ui/PageFrame.tsx";
 import { useLang } from "../ui/useLang.ts";
+import { BusinessAnalysis } from "../finance/BusinessAnalysis.tsx";
 import { Connections } from "../finance/Connections.tsx";
 import { FinanceNav } from "../finance/FinanceNav.tsx";
 import { GuideSections } from "../finance/GuideBlockView.tsx";
@@ -32,12 +33,13 @@ export function StatementsPage() {
     { id: "kqkd", short: t(lang, "Báo cáo kết quả", "Income statement"), title: t(lang, "Đọc báo cáo kết quả kinh doanh (income statement)", "How to read an income statement") },
     { id: "so-cai", short: t(lang, "Sổ cái và cân đối", "Ledger and balance"), title: t(lang, "Từ sổ cái đến bảng cân đối kế toán", "From the ledger to the balance sheet") },
     { id: "lien-ket", short: t(lang, "Ba báo cáo", "Three statements"), title: t(lang, "Ba báo cáo nối với nhau", "How the three statements connect") },
+    { id: "von-luu-dong", short: t(lang, "Vốn lưu động", "Working capital"), title: t(lang, "Dòng tiền và chỉ số doanh nghiệp", "Business cash flow and ratios") },
   ] as const;
-  const [money, income, ledger, links] = parts;
+  const [money, income, ledger, links, business] = parts;
 
   return (
     <PageFrame
-      kicker={t(lang, "Công cụ · Tài chính cá nhân", "Tools · Personal finance")}
+      kicker={t(lang, "Công cụ · Tài chính doanh nghiệp", "Tools · Business finance")}
       title={t(lang, "Đọc báo cáo tài chính", "Reading financial statements")}
       lead={t(lang, "Một quán cà phê nhỏ, một tháng, 15 bút toán: từ đó tách doanh thu, chi phí, lợi nhuận, đọc báo cáo kết quả kinh doanh và xem sổ cái biến thành bảng cân đối thế nào. Số liệu là giả định để học.", "One small coffee shop, one month, 15 entries: separate revenue, cost and profit, read the income statement and watch the ledger turn into a balance sheet. All figures are made up for learning.")}
     >
@@ -72,6 +74,9 @@ export function StatementsPage() {
 
         <Part id={links.id} title={`4. ${links.title}`} lead={t(lang, "Ba góc máy quay cùng một sổ cái. Nếu chúng kể ba câu chuyện khác nhau thì người mất ngủ là kế toán.", "Three camera angles on one ledger. If they tell three different stories, someone in accounting is not sleeping tonight.")}>
           <Connections lang={lang} />
+        </Part>
+        <Part id={business.id} title={`5. ${business.title}`} lead={t(lang, "Có lãi chưa chắc có tiền: thử thay đổi công nợ và tồn kho.", "Profit does not guarantee cash: experiment with receivables, payables and inventory.")}>
+          <BusinessAnalysis lang={lang} />
         </Part>
       </div>
     </PageFrame>
