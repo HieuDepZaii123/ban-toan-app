@@ -93,6 +93,40 @@ describe("lộ trình riêng", () => {
     expect(screen.getByText(/more days are in your path to exam day/)).toBeInTheDocument();
   });
 
+  test("người mới thấy lợi ích, cách chạy và phần nào miễn phí", async () => {
+    localStorage.setItem("bt-today-plan", JSON.stringify({ grade: "12", exam: examIn(60) }));
+    renderAt("/lo-trinh", <PathPage />);
+    const about = await screen.findByRole("region", { name: "About your path" });
+    expect(within(about).getByRole("heading", { name: "How the path helps you" })).toBeInTheDocument();
+    expect(within(about).getByText("Know what to do each day")).toBeInTheDocument();
+    expect(within(about).getByText("Remember longer than cramming")).toBeInTheDocument();
+    expect(within(about).getAllByRole("listitem").length).toBeGreaterThanOrEqual(13);
+    expect(within(about).getByText("Free · your plan")).toBeInTheDocument();
+    expect(within(about).getByRole("link", { name: "See Pro" })).toHaveAttribute("href", "/nang-cap?goi=pro");
+  });
+
+  test("gói Pro thấy gói của mình, không có lời mời nâng cấp", async () => {
+    tier("pro");
+    localStorage.setItem("bt-today-plan", JSON.stringify({ grade: "12", exam: examIn(60) }));
+    renderAt("/lo-trinh", <PathPage />);
+    const about = await screen.findByRole("region", { name: "About your path" });
+    expect(await within(about).findByText("Pro and Premium · your plan")).toBeInTheDocument();
+    expect(within(about).queryByRole("link", { name: "See Pro" })).not.toBeInTheDocument();
+  });
+
+  test("người đã có kết quả thấy phần giới thiệu gọn lại, mở ra khi bấm", async () => {
+    localStorage.setItem("bt-today-plan", JSON.stringify({ grade: "12", exam: examIn(60) }));
+    const user = userEvent.setup();
+    renderAt("/lo-trinh", <PathPage />);
+    await user.click(await screen.findByRole("button", { name: "Start the check" }));
+    for (let i = 0; i < 12; i += 1) await user.click(screen.getByRole("button", { name: "I don't know this one" }));
+    expect(screen.queryByRole("region", { name: "About your path" })).not.toBeInTheDocument();
+    expect(screen.getByText(/Solid: 75% and up/)).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "How the path helps you" })).not.toBeInTheDocument();
+    await user.click(screen.getByText("How the path helps you, and how it works"));
+    expect(await screen.findByRole("heading", { name: "How the path helps you" })).toBeInTheDocument();
+  });
+
   test("đổi ngày thi ở đây thì trang Hôm nay cũng đổi", async () => {
     const user = userEvent.setup();
     renderAt("/lo-trinh", <PathPage />);

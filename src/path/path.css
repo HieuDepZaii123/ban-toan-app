@@ -45,3 +45,20 @@
 .path-summary { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 16px; }
 /* Đầu trang dính ở trên: chừa chỗ khi cuộn tới câu hỏi. */
 .path-diag, .path-practice { scroll-margin-top: 110px; }
+
+/* Phần giới thiệu: lợi ích, cách chạy, miễn phí và theo gói. */
+.path-about h3 { font-size: 1rem; margin: 14px 0 6px; }
+.path-about h3:first-child, .path-about summary + h3 { margin-top: 4px; }
+.path-about summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+.path-about[open] summary { margin-bottom: 8px; }
+.path-benefits { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.path-benefits li { display: grid; gap: 2px; padding: 10px 12px; border-radius: 10px; background: var(--accent-soft); line-height: 1.45; }
+.path-benefits b { color: var(--ink); }
+.path-benefits span { color: var(--ink-soft); }
+.path-how { margin: 0; padding-left: 1.4em; display: grid; gap: 6px; line-height: 1.5; }
+.path-plans { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.path-plans li { display: grid; gap: 2px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; line-height: 1.45; }
+.path-plans li.is-mine { border-color: var(--accent); }
+.path-plans li.is-mine b { color: var(--accent); }
+.path-plans span { color: var(--ink-soft); }
+.path-legend { margin-top: 10px; }
