@@ -11,11 +11,11 @@ import { quantResearch } from "./quantResearch.ts";
 type Pair = [vi: string, en: string];
 export type Reading = { id: string; title: Pair; body: Pair };
 
-/** Bài mới, hiện trước các bài cũ. Bài làm quen với app (guides.ts), nghiên cứu định lượng (quantResearch.ts), bài luận (essays.ts), rồi bài kinh tế (economics.ts). */
+/** Bài mới, hiện trước các bài cũ. Bài làm quen với app (guides.ts), bài luận (essays.ts), nghiên cứu định lượng (quantResearch.ts), rồi bài kinh tế (economics.ts). */
 export const extra: Reading[] = [
   ...guides,
-  ...quantResearch,
   ...essays,
+  ...quantResearch,
   ...economics,
   {
     id: "bi-mat-qua-kenh-nghe-len",
