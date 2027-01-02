@@ -33,6 +33,7 @@ function named<M extends Record<K, ComponentType<any>>, K extends keyof M>(load:
 }
 const AccountingMath = named(() => import("./accountingMath/AccountingMath.tsx"), "AccountingMath");
 const UiDesign = named(() => import("./uiDesign/UiDesign.tsx"), "UiDesign");
+const DevOps = named(() => import("./devops/DevOps.tsx"), "DevOps");
 const PersonalFinance = named(() => import("./personalFinance/PersonalFinance.tsx"), "PersonalFinance");
 const DcfStreams = named(() => import("./appliedFinance/DcfStreams.tsx"), "DcfStreams");
 const InterestComparison = named(() => import("./appliedFinance/InterestComparison.tsx"), "InterestComparison");
@@ -105,7 +106,7 @@ export function ScienceStudy({ id }: { id: ScienceId }) {
         {id === "tai-chinh" && <PersonalFinance lang={lang} />}
       </Lab>}
       {id === "ke-toan" && <Lab lang={lang}><AccountingMath lang={reading.comparing ? "en" : reading.language} /></Lab>}
-      {id === "lap-trinh-web" && <Lab lang={lang}><UiDesign lang={reading.comparing ? "en" : reading.language} /></Lab>}
+      {id === "lap-trinh-web" && <Lab lang={lang}><UiDesign lang={reading.comparing ? "en" : reading.language} /><DevOps lang={reading.comparing || reading.language !== "vi" ? "en" : "vi"} /></Lab>}
       {id === "cau-truc-von" && <Lab lang={lang}>
         <MmEasyProof lang={lang} />
         <VietnamTax lang={reading.comparing ? "en" : reading.language} />
