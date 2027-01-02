@@ -464,7 +464,7 @@ const spaPages: Array<{ path: string; title: string; description: string; noinde
   { path: "/ban-do-kien-thuc", title: "Bản đồ kiến thức Toán lớp 1–12 · Bàn Toán", description: "162 khái niệm và 521 kỹ năng Toán lớp 1–12 nối với nhau bằng quan hệ cần trước: thấy mình hổng ở đâu, luyện thích ứng theo mức thành thạo và làm lại bài đã làm." },
   { path: "/luyen-thich-ung", title: "Luyện thích ứng theo mức thành thạo · Bàn Toán", description: "Câu dễ hay khó tùy bạn đang ở đâu; làm sai liền ở bài khó thì quay về đúng phần còn hổng, luyện cho chắc rồi trở lại. Miễn phí, chạy cả khi không có mạng." },
   { path: "/lam-lai", title: "Làm lại bài đã làm · Bàn Toán", description: "Câu sai làm lại ngay, câu đúng quay lại sau 1, 3, 7, 14 và 30 ngày để nhớ lâu." },
-  { path: "/on-loi-sai", title: "Góp ý và báo lỗi · Bàn Toán", description: "Gửi phản hồi, báo lỗi hoặc đề xuất cải thiện cho Bàn Toán." },
+  { path: "/on-loi-sai", title: "Kế hoạch ôn lỗi sai · Bàn Toán", description: "Câu sai trong đề thi thử quay lại sau 1, 3, 7 và 14 ngày; chọn vì sao sai, chắc hay đoán, rồi nhận cách sửa đúng chỗ." },
   { path: "/so-cong-thuc", title: "Sổ công thức Toán · Bàn Toán", description: "Tổng hợp công thức Toán lớp 1–12: đại số, hình học, xác suất, thống kê, hàm số và dữ liệu." },
   { path: "/danh-gia", title: "Đánh giá kiến thức · Bàn Toán", description: "Làm bài đánh giá ngắn để kiểm tra kiến thức và nhận lộ trình học tập phù hợp." },
   { path: "/thi-nghiem", title: "Thí nghiệm Toán · Bàn Toán", description: "14 phòng thí nghiệm Toán THPT với 94 thử thách: đặt hình, đoán trước kết quả, kéo thanh trượt rồi kiểm bằng phép tính." },
