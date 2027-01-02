@@ -1,5 +1,6 @@
 import { verifiedEquation, type Certificate } from "./verifiedEquation.ts";
 import { wordMath } from "./wordMath.ts";
+import { checkCue, ideaReply } from "../../src/chat/misconceptions.ts";
 import { trigSigns } from "./trigSigns.ts";
 import { polyTutor } from "../../src/chat/polyTutor.ts";
 import { autoGeo, geometryRequest } from "../../src/workshop/autoGeo.ts";
@@ -64,6 +65,13 @@ const followup = /^(?:tiếp tục|gợi ý tiếp|giải thích lại|giải th
 
 export function tutorMath(messages: Turn[], language: unknown, mode: TutorMode, activity: unknown): TutorReply {
   const last = messages.at(-1)!.content;
+  if(mode!=="solve"){
+    const previous=messages.at(-2), original=messages.at(-3);
+    const follow=previous?.role==="assistant" && original?.role==="user"
+      ?checkCue(previous.content,original.content,last,language==="en"):undefined;
+    const cue=follow??ideaReply(last,language==="en");
+    if(cue)return {fallback:cue,note:"\nPossible rule to explore only if supported by the learner's work. "+cue};
+  }
   const next = followup.test(last);
   const problem = next ? messages.slice(0,-1).reverse().find(m => m.role === "user" && !followup.test(m.content))?.content ?? "" : last;
   const choice = multipleChoice(messages, problem, language, mode, activity);
