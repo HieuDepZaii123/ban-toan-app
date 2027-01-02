@@ -1,5 +1,5 @@
 import { useReading } from "../content/i18n/useReading.ts";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MathText } from "../ui/MathText.tsx";
 import { t } from "../lib/text.ts";
 import type { ScienceId } from "./catalog.ts";
@@ -36,8 +36,33 @@ function Topic({ item, lang }: { item: ChuyenDe; lang: Lang }) {
   const [vi, en] = localized.title;
   // Chỉ dựng nội dung khi mở, để trang nhẹ và các bài luyện, ô trạng thái không trùng với phần bài chính.
   const [open, setOpen] = useState(false);
+  const id = ai || item.id.startsWith("fake-") ? item.id : undefined;
+  const box = useRef<HTMLDetailsElement>(null);
+  // Đến bằng liên kết #id thì mở sẵn và cuộn tới. Cuộn lại vài lần vì công cụ tải chậm phía trên làm trang dịch xuống.
+  useEffect(() => {
+    if (!id) return;
+    let timers: number[] = [];
+    const stop = () => { timers.forEach(clearTimeout); timers = []; };
+    const show = () => {
+      stop();
+      if (window.location.hash !== `#${id}` || !box.current) return;
+      box.current.open = true;
+      setOpen(true);
+      timers = [0, 400, 1200, 2500].map(ms => window.setTimeout(() => box.current?.scrollIntoView?.({ block: "start" }), ms));
+    };
+    // Người đọc đã tự cuộn thì thôi, không kéo họ về.
+    const inputs = ["wheel", "touchstart", "keydown", "pointerdown"];
+    inputs.forEach(name => window.addEventListener(name, stop, { passive: true }));
+    window.addEventListener("hashchange", show);
+    show();
+    return () => {
+      stop();
+      inputs.forEach(name => window.removeEventListener(name, stop));
+      window.removeEventListener("hashchange", show);
+    };
+  }, [id]);
   return (
-    <details id={ai || item.id.startsWith("fake-") ? item.id : undefined} className="chuyen-de" onToggle={(e) => setOpen(e.currentTarget.open)}>
+    <details ref={box} id={id} className="chuyen-de" onToggle={(e) => setOpen(e.currentTarget.open)}>
       <summary><strong>{t(lang, vi, en)}</strong></summary>
       {open && <TopicBody item={localized} lang={lang} />}
     </details>

@@ -203,3 +203,14 @@ test("topics retelling Kiyosaki's \"Fake\" show another view and their sources",
   fireEvent.click(box.getAllByRole("button", { name: "Lời giải" })[1]!);
   expect(box.getByText(/theo chính định nghĩa của Kiyosaki đây đang là tiêu sản/)).toBeInTheDocument();
 });
+
+test("a #link opens the deep-dive topic it points to", async () => {
+  window.location.hash = "#fake-tien-phap-dinh";
+  try {
+    render(<ScienceStudy id="kinh-te" />);
+    await screen.findAllByText("Ứng dụng thực tế:");
+    expect(document.getElementById("fake-tien-phap-dinh")).toHaveAttribute("open");
+  } finally {
+    window.location.hash = "";
+  }
+});
