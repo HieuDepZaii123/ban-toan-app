@@ -56,6 +56,7 @@ const ScienceChuyenDe = named(() => import("./ScienceChuyenDe.tsx"), "ScienceChu
 const MlAtlas = named(() => import("./mlAtlas/MlAtlas.tsx"), "MlAtlas");
 const PyLibraries = named(() => import("./pyLibs/PyLibraries.tsx"), "PyLibraries");
 const MathlibLessons = named(() => import("./mathlib/MathlibLessons.tsx"), "MathlibLessons");
+const DataReview = named(() => import("./DataReview.tsx"), "DataReview");
 const DataLab = named(() => import("./DataLab.tsx"), "DataLab");
 
 /** A visible line while a tool's code arrives, then a jump to a #link that points inside the tool. */
@@ -99,6 +100,7 @@ export function ScienceStudy({ id }: { id: ScienceId }) {
   return (
     <section className="sang-tao" aria-label={uiText(reading.language, "Bài luyện", "Practice")}>
       {intro}
+      {id === "du-lieu" && <Lab lang={lang}><DataReview /></Lab>}
       {(id === "tai-chinh" || id === "dinh-gia") && <Lab lang={lang}>
         <InterestComparison lang={reading.comparing ? "en" : reading.language} />
         <DcfStreams lang={reading.comparing ? "en" : reading.language} />
