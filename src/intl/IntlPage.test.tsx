@@ -65,3 +65,22 @@ test("the English edition keeps links inside /en", () => {
   expect(screen.getByRole("heading", { level: 1, name: "Maths from other countries' curricula" })).toBeInTheDocument();
   expect(screen.getByRole("link", { name: /Senior secondary maths in Australia/ })).toHaveAttribute("href", "/en/quoc-te/uc");
 });
+
+test("collège and 中学 lessons come first, 数学Ⅲ and 数学C last", () => {
+  renderAt("/quoc-te/phap/pythagore", <IntlPage path="/quoc-te/phap/pythagore" />);
+  expect(screen.getByRole("heading", { level: 1, name: "Le théorème de Pythagore" })).toBeInTheDocument();
+  expect(screen.getByText("Collège, cycle 4 (5e, 4e, 3e)")).toBeInTheDocument();
+  expect(screen.queryByRole("link", { name: "← Leçon précédente" })).not.toBeInTheDocument();
+  const card = within(screen.getByRole("article", { name: "Exercice 1" }));
+  fireEvent.change(card.getByLabelText("Ta réponse"), { target: { value: "10" } });
+  fireEvent.click(card.getByRole("button", { name: "Vérifier" }));
+  expect(card.getByRole("status")).toHaveTextContent("Bonne réponse !");
+});
+
+test("the Japanese curriculum lists 中学 grades before 数学Ⅰ and ends with 数学C", () => {
+  renderAt("/quoc-te/nhat", <IntlPage path="/quoc-te/nhat" />);
+  const levels = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
+  expect(levels.slice(0, 4)).toEqual(["中学校第1学年", "中学校第2学年", "中学校第3学年", "数学Ⅰ"]);
+  expect(levels).toContain("数学Ⅲ");
+  expect(screen.getByRole("link", { name: "複素数平面" })).toHaveAttribute("href", "/quoc-te/nhat/fukuso-heimen");
+});

@@ -22,7 +22,10 @@ function prose(text: string): string {
 function checkText(where: string, text: string, c: Curriculum): void {
   if (!text.trim()) return void fails.push(`${where}: rỗng`);
   if (/\$/.test(text.replace(/\$[^$]+\$/g, ""))) fails.push(`${where}: dấu $ lẻ`);
+  // Chuỗi thường (không String.raw) nuốt dấu gạch chéo: "\\t" thành tab, "\\d" thành "d".
+  if (/[\t\f\v\b\r]/.test(text)) fails.push(`${where}: có ký tự điều khiển, có lẽ thiếu String.raw`);
   for (const math of text.match(/\$[^$]+\$/g) ?? []) {
+    if (/(^|[^\\a-zA-Z])(dfrac|frac|sqrt|mathrm|operatorname|infty|limits|overrightarrow|displaystyle)/.test(math)) fails.push(`${where}: lệnh KaTeX mất dấu gạch chéo ở ${math}`);
     try {
       katex.renderToString(math.slice(1, -1), { throwOnError: true, strict: "error" });
     } catch (error) {
@@ -31,7 +34,7 @@ function checkText(where: string, text: string, c: Curriculum): void {
   }
   const words = prose(text);
   if (VI.test(words)) fails.push(`${where}: lẫn chữ Việt: ${text}`);
-  if (c.lang === "ja" && words.replace(/[\s\d.,:;()（）、。「」・→←−+\-=<>]/g, "").length > 0 && !JA.test(words)) fails.push(`${where}: bản Nhật không có chữ Nhật: ${text}`);
+  if (c.lang === "ja" && words.replace(/\b(?:cm|mm|km|m|L|kg|g)\b/g, "").replace(/[\s\d.,:;()（）、。「」・→←−+\-=<>]/g, "").length > 0 && !JA.test(words)) fails.push(`${where}: bản Nhật không có chữ Nhật: ${text}`);
   if (c.lang !== "ja" && JA.test(words)) fails.push(`${where}: lẫn chữ Nhật`);
   // Pháp dùng dấu phẩy thập phân trong công thức; Anh, Mỹ, Úc, Nhật dùng dấu chấm.
   const mathOnly = (text.match(/\$[^$]+\$/g) ?? []).join(" ");
