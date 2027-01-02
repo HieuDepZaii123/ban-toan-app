@@ -6,13 +6,15 @@
 import { economics } from "./economics.ts";
 import { essays } from "./essays.ts";
 import { guides } from "./guides.ts";
+import { quantResearch } from "./quantResearch.ts";
 
 type Pair = [vi: string, en: string];
 export type Reading = { id: string; title: Pair; body: Pair };
 
-/** Bài mới, hiện trước các bài cũ. Bài làm quen với app (guides.ts) và bài luận, phân tích (essays.ts) đứng đầu, rồi đến bài kinh tế (economics.ts). */
+/** Bài mới, hiện trước các bài cũ. Bài làm quen với app (guides.ts), nghiên cứu định lượng (quantResearch.ts), bài luận (essays.ts), rồi bài kinh tế (economics.ts). */
 export const extra: Reading[] = [
   ...guides,
+  ...quantResearch,
   ...essays,
   ...economics,
   {
