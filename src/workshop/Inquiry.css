@@ -1,0 +1,109 @@
+﻿.planeWorkshop.inSession {
+  grid-template-columns: minmax(0, 1fr);
+}
+.inSession > .planeWorkspace,
+.inSession > .boardPicker,
+.inSession .classLab {
+  display: none !important;
+}
+.planeWorkshop.inSession > .planeBoard,
+.planeWorkshop.inSession > details {
+  grid-column: 1;
+  grid-row: auto;
+}
+.inSession .iqGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(330px, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.inSession .iqGrid > .pathSurface {
+  position: sticky;
+  top: 12px;
+}
+.iqBar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.iqBar button,
+.inquiry button,
+.iqBar select,
+.inquiry select,
+.inquiry textarea {
+  font: inherit;
+  color: inherit;
+  background: var(--plot-bg);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 8px;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.iqBar button,
+.inquiry button {
+  cursor: pointer;
+}
+.iqBar button[aria-pressed="true"],
+.inquiry .iqCheck {
+  background: #09665d;
+  color: white;
+}
+.inquiry {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+.inquiry h3 {
+  margin: 14px 0 6px;
+  color: var(--accent);
+}
+.inquiry h3:first-child {
+  margin-top: 0;
+}
+.inquiry p {
+  margin: 6px 0 10px;
+}
+.inquiry label {
+  display: block;
+  margin: 8px 0;
+}
+.inquiry > label select,
+.inquiry textarea,
+.inquiry .iqCheck {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+}
+.inquiry button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.iqPicks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.iqPicks select {
+  margin-left: 3px;
+}
+.iqReading {
+  font-variant-numeric: tabular-nums;
+  background: var(--accent-soft);
+  padding: 8px;
+  border-radius: 8px;
+}
+@media (max-width: 899px) {
+  .inSession .iqGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .inSession .iqGrid > .pathSurface {
+    position: relative;
+    top: auto;
+  }
+}

@@ -1,0 +1,28 @@
+.customSolid { container-type:inline-size; font-variant-numeric:tabular-nums; }
+.customSolid .read-switch { display:flex; flex-wrap:wrap; gap:.45rem; margin-block:.65rem; }
+.csGrid { display:grid; grid-template-columns:minmax(235px,32%) minmax(0,1fr); align-items:start; gap:1.25rem; }
+.csControls { display:grid; min-width:0; gap:.65rem; padding:1rem; border:1px solid var(--line); border-radius:14px; }
+.csControls label { display:flex; align-items:center; justify-content:space-between; gap:.5rem; }
+.csControls input,.csControls select,.csControls button {
+  font:inherit; color:inherit; background:var(--sheet); border:1px solid var(--line); padding:.4rem; border-radius:7px;
+}
+.csControls input[type=number] { width:6rem; }
+.csControls select { min-width:0; max-width:65%; }
+.csControls button { cursor:pointer; color:var(--accent); min-height:42px; }
+.csField input[type=range] { width:100%; accent-color:var(--accent); margin:.15rem 0; padding:0; display:block; }
+.csStage { border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--plot-bg); }
+.csStage svg { width:100%; max-height:390px; touch-action:none; cursor:grab; display:block;
+  background:radial-gradient(circle at center,var(--line) 1px, transparent 1.2px) 0 0/19px 19px; }
+.csStage svg:active { cursor:grabbing; }
+.csStage .read-switch { justify-content:center; padding:0 .4rem; }
+.csGrid dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin:0; gap:.7rem; }
+.csGrid dl div { border-left:3px solid var(--accent); padding-left:.65rem; overflow-wrap:anywhere; }
+.csGrid dt { font-size:.9rem; }
+.csGrid dd { margin:0; color:var(--accent); font-weight:650; font-size:1.12rem; }
+@container (max-width:680px) {
+  .csGrid { grid-template-columns:minmax(0,1fr); }
+  .csControls { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .csControls > :not(.csField) { grid-column:1/-1; }
+  .csField label { align-items:stretch; flex-direction:column; gap:.15rem; }
+  .csControls input[type=number] { width:100%; box-sizing:border-box; }
+}

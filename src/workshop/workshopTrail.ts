@@ -9,6 +9,18 @@ export const trail = {
     hint:["Một vòng chia đều cho sáu cạnh.","Split one turn equally among six sides."],
     solution:["360° ÷ 6 = 60°. Góc trong tại mỗi đỉnh lại là 120°.","360° ÷ 6 = 60°. The interior angle at each vertex is 120°."],answer:60
   },
+  "chung-minh":{
+    tags:"dựng hình chứng minh từng bước lean mặt cắt phép biến đổi build prove proof section transformation",
+    prompt:["Vị tự một hình với tỉ số 3. Diện tích gấp mấy lần?","Dilate a shape by a factor of 3. By what factor does its area grow?"],
+    hint:["Mỗi chiều dài đều nhân 3, diện tích có hai chiều.","Every length is multiplied by 3, and area has two dimensions."],
+    solution:["3² = 9 lần.","3² = 9 times."],answer:9
+  },
+  "khoi-chung-minh":{
+    tags:"khối mặt cắt thiết diện thể tích chóp nón chứng minh solid section volume pyramid cone proof",
+    prompt:["Cắt hình chóp song song với đáy ở nửa chiều cao. Đáy có diện tích 36, thiết diện có diện tích bao nhiêu?","Cut a pyramid parallel to its base at half height. The base area is 36. What is the section area?"],
+    hint:["Mỗi cạnh của thiết diện bằng một nửa cạnh đáy.","Each side of the section is half the matching base side."],
+    solution:["36 × (1/2)² = 9.","36 × (1/2)² = 9."],answer:9
+  },
   "phuc-hop":{
     tags:"ghép hình trung điểm tam giác điểm phụ midpoint auxiliary triangle",
     prompt:["Nối trung điểm hai cạnh của tam giác có cạnh còn lại dài 9. Đoạn nối dài bao nhiêu?","Join the midpoints of two sides of a triangle. The third side measures 9. How long is the joining segment?"],
