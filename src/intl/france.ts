@@ -1,21 +1,25 @@
+import { FRANCE_COLLEGE } from "./franceCollege.ts";
 import { R, type Curriculum } from "./types.ts";
 
-/** Programme de mathématiques du lycée général (Seconde, spécialité de Première et de Terminale). */
+/** Programme de mathématiques du collège (cycle 4) et du lycée général (Seconde, spécialité de Première et de Terminale). */
 export const FRANCE: Curriculum = {
   id: "phap",
   lang: "fr",
-  name: "Mathématiques au lycée",
+  name: "Mathématiques au collège et au lycée",
   country: { vi: "Pháp", en: "France", native: "France" },
-  summary: "Les notions clés du lycée général, de la Seconde à la spécialité de Terminale, dans l’ordre du programme officiel : cours, exemple corrigé et exercices vérifiés.",
+  summary: "Les notions clés du collège (cycle 4) puis du lycée général, de la Seconde à la spécialité de Terminale, dans l’ordre du programme officiel : cours, exemple corrigé et exercices vérifiés.",
   sources: [
+    { label: "Ministère de l’Éducation nationale : programme de mathématiques du cycle 4 (annexe 2)", url: "https://www.education.gouv.fr/sites/default/files/document/Annexe%202%20%E2%80%93%20Programme%20de%20math%C3%A9matiques%20pour%20le%20cycle%204-480716.pdf" },
     { label: "Bulletin officiel spécial n° 1 du 22 janvier 2019 : programmes de Seconde et de Première", url: "https://www.education.gouv.fr/bo/19/Special1/MENE1901632A.htm" },
   ],
   levels: [
+    { id: "cycle4", name: "Collège, cycle 4 (5e, 4e, 3e)", note: "Pythagore, calcul littéral, fonctions affines, Thalès, trigonométrie, statistiques et probabilités." },
     { id: "seconde", name: "Seconde générale et technologique", note: "Géométrie repérée, vecteurs, fonctions de référence." },
     { id: "premiere", name: "Première générale, spécialité mathématiques", note: "Second degré, suites, dérivation, probabilités conditionnelles." },
     { id: "terminale", name: "Terminale générale, spécialité mathématiques", note: "Logarithme, limites, intégration, loi binomiale." },
   ],
   lessons: [
+    ...FRANCE_COLLEGE,
     {
       id: "vecteurs-droites",
       level: "seconde",

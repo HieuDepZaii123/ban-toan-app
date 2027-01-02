@@ -1,23 +1,32 @@
 import { R, type Curriculum } from "./types.ts";
 import { simpson } from "./verify.ts";
+import { JAPAN_ADVANCED } from "./japanAdvanced.ts";
+import { JAPAN_CHUGAKU } from "./japanChugaku.ts";
 
-/** 高等学校学習指導要領（平成30年告示）の数学Ⅰ・A・Ⅱ・B から、柱となる単元を選んだ。 */
+/** 中学校学習指導要領（平成29年告示）と高等学校学習指導要領（平成30年告示）の数学から、柱となる単元を選んだ。 */
 export const JAPAN: Curriculum = {
   id: "nhat",
   lang: "ja",
-  name: "高等学校の数学",
+  name: "中学校・高等学校の数学",
   country: { vi: "Nhật Bản", en: "Japan", native: "日本" },
-  summary: "学習指導要領の数学Ⅰ・数学A・数学Ⅱ・数学Bの中心となる単元を、要点、例題、練習問題の順にまとめた。練習問題はその場で答え合わせができる。",
+  summary: "学習指導要領の中学校数学（第1学年〜第3学年）と、高等学校の数学Ⅰ・A・Ⅱ・B・Ⅲ・Cの中心となる単元を、要点、例題、練習問題の順にまとめた。練習問題はその場で答え合わせができる。",
   sources: [
+    { label: "大日本図書「中学校学習指導要領（平成29年告示）数学 内容一覧」", url: "https://www.dainippon-tosho.co.jp/math/files/cos2017j_sugaku_f.pdf" },
     { label: "文部科学省「高等学校学習指導要領（平成30年告示）解説 数学編」", url: "https://www.mext.go.jp/content/20230217-mxt_kyoiku02-100002620_05.pdf" },
   ],
   levels: [
+    { id: "c1", name: "中学校第1学年", note: "正の数・負の数、文字と式、一元一次方程式、比例と反比例、平面図形・空間図形" },
+    { id: "c2", name: "中学校第2学年", note: "式の計算、連立方程式、一次関数、図形の合同、確率、箱ひげ図" },
+    { id: "c3", name: "中学校第3学年", note: "平方根、展開と因数分解、二次方程式、関数 y=ax²、相似、三平方の定理" },
     { id: "s1", name: "数学Ⅰ", note: "数と式、図形と計量、二次関数、データの分析" },
     { id: "sA", name: "数学A", note: "図形の性質、場合の数と確率" },
     { id: "s2", name: "数学Ⅱ", note: "いろいろな式、図形と方程式、指数関数・対数関数、三角関数、微分・積分の考え" },
     { id: "sB", name: "数学B", note: "数列、統計的な推測" },
+    { id: "s3", name: "数学Ⅲ", note: "極限、微分法、積分法" },
+    { id: "sC", name: "数学C", note: "ベクトル、平面上の曲線と複素数平面" },
   ],
   lessons: [
+    ...JAPAN_CHUGAKU,
     {
       id: "niji-kansu",
       level: "s1",
@@ -361,5 +370,6 @@ export const JAPAN: Curriculum = {
         },
       ],
     },
+    ...JAPAN_ADVANCED,
   ],
 };
